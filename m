@@ -1,52 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798566707;
-	b=lHTEIicy3VD0+ISm/5i/8vZE0QAF5oBXH8fMOf1BLeRuOGSj4dN+t8w749RFnLuOZmcA
-	 WLdF4ktlMn+MaBFTFJ6EhcFpr/eYEcokKTtdg7yW4PUI4vxVC+hb3m7J996FvmFIk00Kq
-	 HNsXtDC4CxcARxyYvL6ixVZR7dJ7VUonEEIgiGWPgywc0jIELqHlhVHOuOQN4JM6MOsig
-	 /VELTsSpvI9660Jqrxw/r/xIpSU6B5sVFqJhXDazLo05/WjSKvpysg7og9BMhl5nauoK2
-	 8bmLFg6zhLpbmHsW6VQ+J/AeElviphgaIaGXllMk+pFZgpFNiJjqoZYjpVmbKugGx/A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798566707;
-	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-ZohoMailClient;
-	bh=PgVuytSTfaBqFdMQKMBELMtWrV3LcKSG8AosYK2vVJY=;
-	b=evooeDEB5SuX05dLuxPCL9zaCDHvXcnFMpuOyCxX1LlpHSwBcgeRu4SQOb7lLP3xyBLp
-	 E6APBFqPlRfiKYNqTVVNiQA8jwM+fw5zywDeZa0VDqJ5QFqDiy/VSjN/C4Jux68cIDj9s
-	 T6iBmoRImdSunajqRy6EdVDuG4eevjCdYOz3/80JvWwFmGUEMAajlmC4spiF2Ux17sbk2
-	 VzvnvJEHUF42RTHy+MX4/LMlo0jlN+sBoc3A4HF0Vo8uZKwKqCDZi8d5yYVOlCd/J+T9Q
-	 fTFg/V+nbtu6T5DvccsKgUZlE4Z8oCHON8iABXSNk7WBKkc8mKr9o3/EAwlYHQJYTVw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=HH2kYbP+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.13
-Received: from sender5-op-o13.zoho.com (sender5-op-o13.zoho.com [165.173.182.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798566733;
+	b=zVHnwp/G3G/qi7+VykVluTuNi9OwkPsUxlBdjstiYv+87RdwpGQHAVqRMyo0niTWguJB
+	 MsgHR/n+zpnZwJN5EP2yfHvUKcOxyE5cgUKjfODBronAC9Xxn1zu18bznFvywD4yYwzIa
+	 ZUEuS6AxpgC3eRWTk1RKhAac5WZZ3YX2d3zeSJhWbWFSL+NXFOVxOq71soW57a4UsCuR+
+	 2cJZqONfdcA9BWV5z8ZzedTvzOkXq/W8LK2+ZkS602HibIxoexkqsN3JtURD4VAP1Bv9W
+	 pO4E1K3ZC0NJnv6FfNkFoTGwyR7lsReIYqASexDfw/k3s+jG2LJzac0IlPIrbl4zO+A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798566733;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=67MI4Da0u7Nx57KNewzqzRe/NqaJ6gTTTeYL8hIUCzI=;
+	b=VDGxDQZp8grh1QvelRe5L+X7GcrBzZZ+6nUmqUV1B/MZo9XU1ZnwoOO2yT+x/vjL8wXt
+	 CuENp1nogIroPsMAbN7Uivi6ICOmhIJX2DS8fVFhnIcaCCVqgE3ZFQqQw9+VxguvnZTlJ
+	 G4d7A6rTtlnBgVgoV9YL4y0JJAIRr03Lw3kDk73w6ypWtUV2F8XAGKpDFoty3Qvg6bGvk
+	 MPXY7uhZfONRY+HoXdtCjES6gBl9AMYfTEErnJ9t11uTbMaP6wfg4550wlKQgRicjQ82L
+	 MjxHWAbfni67nVlDn5WhiaFgTMkaCRbc/CwwlIaTJHjtMYLwxokF+oRiSh9Z22y8nQA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=oebKkA5K;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC779606A31F;
-	Tue, 29 Dec 2026 17:51:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC779606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2E81606A31F;
+	Tue, 29 Dec 2026 17:52:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2E81606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=HH2kYbP+
-ARC-Seal: i=1; a=rsa-sha256; t=1798566691; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=LXKcZRfqV83ErvOEBqziQbk1gtxngFBfUbpGzVCtBMHTxNoW4fBVyZL0E62etQUXRkGULg4GqmSNNwJ5w0P8IzKPwY9G+HxtrWfMvhr0zF9OryGCmuCqgvuiVPKi/ylAo16BLC8c0Uu+Mpyf0gYxUND7bJlTk0OjMu7UJmnsZuc=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798566691; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=PgVuytSTfaBqFdMQKMBELMtWrV3LcKSG8AosYK2vVJY=; 
-	b=Orrvl660j1yKxUfSwz/UXLCfijXPY+M4gb+vYc2GV6N4oTKxXK5uX0P9SaMRcZ49VMc1dfAZLzMtN2999lxVs+pu8NPi9AgtcaO5WF5YYsqtZ/PkuebLTRnrlcoILPeRxmLOyVA6T8ZErQxc4b68zSmtr1yzyzp3UTI6WmacKGo=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=HH2kYbP+eZ3j4RTL9Lrc6pxFrkUd+BipgWZ9VjGxfI0+SXA4KwG1i/X3xLWSc/QCLgax+OMskvJZKJ9b7cQ+ntVReY8rAoKVlohANddtRa9GZqBwFHrRRJuTV5mb4UozaHBXB4qMsLf9YER2WeFgXSeyIgKbJ7DzBYO+l+GCkwHXoYObVvwb9csCkOCtogGsU+oyYqOk2iO6r7ZMR4Oe6R7o0iTuhfa1lsp1Z/nvw57girSHYRydf+oAuoTt0KdQiz9gPlvBnr9a/hiC0mgOjwtEnF6e9pbI3Ouwyg05yKkLOfZdtKm8Aw/uJjqVL3wRZKeAtv6SMZD2pvcTTbNQFQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=PgVuytSTfaBqFdMQKMBELMtWrV3LcKSG8AosYK2vVJY=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798566689113271.37427669398687;
-	Tue, 29 Dec 2026 09:51:29 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=oebKkA5K
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=67MI4Da0u7Nx57KNewzqzRe/NqaJ6gTTTeYL8hIUCzI=; b=oebKkA5KMJHgI7WrCLemTKDVPX
+	JusPLpRqp8nBok4u4x1Vhmg0YDnU2jWUwUYJB/IDvCuPNpRfD5cIO4e6mvrIgxFpGGX+7H9iUrbsV
+	hS2d/TK8ELd4LtQvdhT4UncDSAGPY2bKqx2bI63jnbzhKsyRjM/0R/u+3Ut0D1KR3mXk=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xibMg-007UX1-8y; Tue, 29 Dec 2026 18:52:02 +0100
+Date: Tue, 29 Dec 2026 18:52:02 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Taiqi Ding <yinshibai114@gmail.com>
+Cc: Chas Williams <3chas3@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	linux-atm-general@lists.sourceforge.net, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+3e1326ade397154a22f2@syzkaller.appspotmail.com
+Subject: Re: [PATCH net] atm: copy device type name in __alloc_atm_dev()
+Message-ID: <79124a08-a94e-4c23-9b0d-ee88b9b867c3@lunn.ch>
+References: <179836415049.27068.6011191152364476713@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,45 +68,16 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] platform/x86: thinkpad_acpi: Sync initial switch
- states
-From: Rong Zhang <i@rong.moe>
-To: Karlos Abel <kabel@voidship.net>
-Cc: dmitry.torokhov@gmail.com, mpearson-lenovo@squebb.ca, hmh@hmh.eng.br, 
- derekjohn.clark@gmail.com, hansg@kernel.org, ilpo.jarvinen@linux.intel.com, 
- platform-driver-x86@vger.kernel.org, ibm-acpi-devel@lists.sourceforge.net, 
- linux-kernel@vger.kernel.org, linux-input@vger.kernel.org, 
- stable@vger.kernel.org, sashiko-bot@kernel.org, Rong Zhang <i@rong.moe>
-In-Reply-To: <20261014014409.14579-1-kabel@voidship.net>
-References: <98c68af25f9fc08500eb818a6d77d0d7@gmail.com>
- <20261014014409.14579-1-kabel@voidship.net>
-Date: Wed, 30 Dec 2026 01:51:21 +0800
-Message-Id: <179856668157.638923.12756534975604630227.b4-review@b4>
-X-Mailer: b4 0.17-dev-106ec
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179836415049.27068.6011191152364476713@gmail.com>
 
-Hi Karlos,
+On Sun, Dec 27, 2026 at 05:35:50PM +0800, Taiqi Ding wrote:
+> __alloc_atm_dev() stores the caller-provided type pointer directly into
+> dev->type without copying it. However, usbatm_atm_init() passes
+> instance->driver_name, which is embedded inside the heap-allocated
+> struct usbatm_data.
 
-Thanks for working on this.
+What is the life time of driver->driver_name?
 
-On Tue, 13 Oct 2026 21:44:09 -0400, Karlos Abel wrote:
-On Tue, 13 Oct 2026 21:44:09 -0400, Karlos Abel <kabel@voidship.net> wrote:
-> hotkey_init() reports the initial switch states before registering the
-> input device, but does not terminate the packet with input_sync(). Since
-> input event buffers are allocated before registration, these events can
-> remain queued until a later SYN_REPORT.
-> 
-> On a ThinkPad, a userspace LED update and SYN_REPORT delivered the initial
-> SW_RFKILL_ALL=1 event to the rfkill input handler after registration. This
-> undid a software radio block that had already been applied.
-> 
-> [...]
-
-Reviewed-by: Rong Zhang <i@rong.moe>
-
--- 
-Thanks,
-Rong
-
+     Andrew
