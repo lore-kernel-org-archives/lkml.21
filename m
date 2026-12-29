@@ -1,83 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798569308;
-	b=svKfy2icoRGM4fSvILj+EH+zzxjeqvUXFRvaIskv8fxALNPndonADjjBdywFmiKrg8wF
-	 +5OAKxMw1Yyv5JqOQa2YMw4FRi8IV2qqrk28FCyGMDVvXSUz0YdkbvzzSJijhwC6/92Pr
-	 1hF9D4ATUVnFDCTYZxFbxU5kWfJE93jDAB52Xji04dh7aK/0yRhNkcFNXFb5nl2cEsGQt
-	 Bw91sJRPNrZYqtfhEFS2W6ejtjrpbWsUnGo5zHrsGvlEOJO4Ya+JkurAHX81GUYjKFD+d
-	 FzVnSlhnVBHlaA0uRlO+fZHY5jiXS98HJ+uz1/woztKcT//AySmz3eiRj8/OB9X4DYA==
+	t=1798569356;
+	b=IiRp2AQwe4q/AYkOK3ny3v2xEho3Nell14Dtu6alYJpRzBejEbwmRIH9RGR9xVK6thSq
+	 RIcxGiQ9s9jSEqVPJwsPManntVO156wTEM2JY6mux79kvEnNQO2jHddh9z1wBQ3lQtqB2
+	 QIGGuzdhieMqvkP6e0p9NEl4MMi8CMnZpyH2I17Fb1zKSbacDmmeK1/hXvPTMltXtMQai
+	 w/T9AYLM30uWBsgaP+2WFHnBmc1CTfwdEcJMZPxMHtCnYEKoPTAvwI5Waqono84LmLGqA
+	 oWhD4nwRKBjbI7ZV5GaEEX0vnCX2eGL+sMzyH8M0rss3BNwKI5BKSUea5XjmZ1zRd7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798569308;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=Gj8Hq4zGCJ8CjRab95s5++TtQWmlaZqWnhX7qa9IQKc=;
-	b=tqf0BLReBgLkgGAeNeLrAjoGh7TE5X7ozDNNOXZ6WhFnSPdeTgUNMziytwSl/Pf6kgmH
-	 uwPFz9AQaZzHA9AjhQULRmU3K/5YUaCsY+OY2o9eTAM0y25freOJXe7faWoxXv4QnVjie
-	 C/FmcWp0Ju5TW7yAlRY+0s1P/9bszvQtYbCZPBF7dBp6Nf7YLGtTpED5G/AHc4N/e8EjM
-	 O9AgTi9rz3futmnfsb+5q7PbxmK4w9ucOjlMXaX3FUty9hl/n2mjd3ynrC+xQ5YGETTft
-	 lW92Y0VKMsPEW5AZ0BtheuRhB5Zg65t0Z7xmdnbuREM/pHq2B+8XEbJqYQ5aWIutWeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798569356;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=NxGQjpAP49qnGQjVonsK01+XfDdIU3H11+ezGNr54Ns=;
+	b=AsGVnUJB/vMAIZFajsKhwgdcEJW9u2AlxVLpST7kDqpllK6qs/w+RfcCkRY8EN2p19er
+	 uivewZVigUVHj1uQ/VQ7NdTSYqL7QOkApf7cxU8GtJtiWzgVZxb+4M4+Qy9V5j9REcbXv
+	 AWgg1TLK5En8Ht98Vic+ki4sMi8HWu85icU8WUehWvtoXjCYRAYigbK/aTlnrRB0cpU6r
+	 APcA1dMJbI9+SvI/ZTB5c1bDe/8LSyQA9Sjs9s2zrpZwhgt4Kk7eaTTu0YkuWIXAeJqnx
+	 4T4PT+iItPjof4D+QJqfKAL5BbuLKPQMtWoI8r5xQ4VChx5nOBxPUW2epTvXuHLe00A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T52ibEvZ;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DQkHh7cG;
+	arc=none smtp.remote-ip=91.218.175.13
+Received: from out-13.mta0.migadu.com (out-13.mta0.migadu.com [91.218.175.13])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 221B3606A683;
-	Tue, 29 Dec 2026 18:35:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 221B3606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3104606A687
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 18:35:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3104606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T52ibEvZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798569308; x=1830105308;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Gj8Hq4zGCJ8CjRab95s5++TtQWmlaZqWnhX7qa9IQKc=;
-  b=T52ibEvZfygX2c2yjApBh88EehjXjRP51hkcAumHJHg9CQICiPUsSyET
-   uuWFwHwZ1VP/A2PwV3xlcyYNHt/0iLxH3oK9OPfg2WAGG5YN7p5jFzHqo
-   V8VRJG8i255V7Uq52YI/neUob7NAdLCfHk1gcM75DvprdusDrmyhpbHEz
-   hVHihkiVoxvAtH8puCncAVJ7g2GuWXaeWND3hMmy3/EOnZzBwr06DbCy/
-   488keNSvyBjD1oR5BoNvfDCaWFLepCBEUoWvpuRi0RKpmNwXkMPdYNTgZ
-   WLOO2jIX1lS19/RINB80NkAtoarsCYTHn8oI3ZzRY/pl0y5YhkVnhz0sc
-   w==;
-X-CSE-ConnectionGUID: L9uju8ERT/upNrj0GmrF3g==
-X-CSE-MsgGUID: etiAyLUaQQupyduoAph69Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7511098"
-X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="7511098"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 10:35:08 -0800
-X-CSE-ConnectionGUID: zD29Xtg3TlSKeA8Ph7PCkQ==
-X-CSE-MsgGUID: Ly0/y1KRSb6+Vu3zCiUDqg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
-   d="scan'208";a="20368781"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa003.jf.intel.com with ESMTP; 29 Dec 2026 10:35:05 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xic2I-000000004J9-3IVl;
-	Tue, 29 Dec 2026 18:35:02 +0000
-Date: Tue, 29 Dec 2026 19:34:10 +0100
-From: kernel test robot <lkp@intel.com>
-To: Mathesh Velayudan <123v.mathesh@gmail.com>, mchehab@kernel.org,
-	sakari.ailus@linux.intel.com, dan.scally@ideasonboard.com,
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, git@apitzsch.eu,
-	linux-media@vger.kernel.org, devicetree@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DQkHh7cG
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=cMC2fPpSou3cyK4iCNhiNzr9gvZRffBr/Yj5ssAqwyg=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798569353; v=1; x=1799174153;
+ b=DQkHh7cGNa8f4L2rqocXymX081Zm+H8alAqPLM6ZcslFLJFNSFLqJ3LvV+LhpD79Txjo+HdB
+ nFLhIYJXWy5eAw16CD3go/sp9eoLZkKXifgmKW7A1PIMrQM4y5ZamzaDUW+6mXsI1pky2MQV1uq
+ +MBJe+XSSuBrEGXzHdmCliSQ=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id 626fb8cbd591fee9;
+	Tue, 29 Dec 2026 18:35:53 +0000
+X-Mizu-Trace-ID: 626fb8cbd591fee9
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Zi Yan <ziy@nvidia.com>
+Cc: Usama Arif <usama.arif@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Hugh Dickins <hughd@google.com>,
+	Muchun Song <muchun.song@linux.dev>,
+	Oscar Salvador <osalvador@suse.de>,
+	Alistair Popple <apopple@nvidia.com>,
+	Balbir Singh <balbirs@nvidia.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Barry Song <baohua@kernel.org>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Byungchul Park <byungchul@sk.com>,
+	Dev Jain <dev.jain@arm.com>,
+	Gregory Price <gourry@gourry.net>,
+	Harry Yoo <harry@kernel.org>,
+	Jann Horn <jannh@google.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Lance Yang <lance.yang@linux.dev>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Nico Pache <nico.pache@linux.dev>,
+	Pedro Falcato <pfalcato@suse.de>,
+	Rakie Kim <rakie.kim@sk.com>,
+	Rik van Riel <riel@surriel.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
-	Mathesh Velayudan <123v.mathesh@gmail.com>
-Subject: Re: [PATCH 4/6] media: i2c: ov13855: Add OmniVision OV13855 sensor
- driver
-Message-ID: <20261229193235.XNd2vRos-lkp@intel.com>
-References: <20261229091725.345469-4-123v.mathesh@gmail.com>
+	kexec@lists.infradead.org,
+	dri-devel@lists.freedesktop.org,
+	nouveau@lists.freedesktop.org,
+	linux-btrfs@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	kvm@vger.kernel.org,
+	amd-gfx@lists.freedesktop.org,
+	linux-cxl@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	nvdimm@lists.linux.dev,
+	linux-mips@vger.kernel.org,
+	linux-sh@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>
+Subject: Re: [PATCH for 7.6 23/26] docs/mm: document procfs and pagemap behavior for non-rmappable pages
+Date: Tue, 29 Dec 2026 10:35:45 -0800
+Message-ID: <20261229183546.2500940-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261216-add_pg_folio-v1-23-ee31b3b253a3@nvidia.com>
+References: 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,55 +115,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261229091725.345469-4-123v.mathesh@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Mathesh,
+On Wed, 16 Dec 2026 15:03:14 -0500 Zi Yan <ziy@nvidia.com> wrote:
 
-kernel test robot noticed the following build errors:
+> Pages that are not tracked by reverse mapping (PG_folio clear, e.g., vDSO
+> or driver-allocated pages mapped into userspace) no longer maintain a
+> mapcount or contribute to NR_FILE_MAPPED.
+> 
+> Signed-off-by: Zi Yan <ziy@nvidia.com>
+> To: Andrew Morton <akpm@linux-foundation.org>
+> To: David Hildenbrand <david@kernel.org>
+> To: Jonathan Corbet <corbet@lwn.net>
+> Cc: "Liam R. Howlett" <liam@infradead.org>
+> Cc: Vlastimil Babka <vbabka@kernel.org>
+> Cc: Mike Rapoport <rppt@kernel.org>
+> Cc: Suren Baghdasaryan <surenb@google.com>
+> Cc: Michal Hocko <mhocko@suse.com>
+> Cc: Shuah Khan <skhan@linuxfoundation.org>
+> Cc: Randy Dunlap <rdunlap@infradead.org>
+> Cc: linux-mm@kvack.org
+> Cc: linux-doc@vger.kernel.org
+> Cc: linux-kernel@vger.kernel.org
+> Cc: linux-fsdevel@vger.kernel.org
+> ---
+>  Documentation/admin-guide/mm/pagemap.rst | 12 +++++++++---
+>  Documentation/filesystems/proc.rst       | 13 +++++++++++--
+>  2 files changed, 20 insertions(+), 5 deletions(-)
+> 
+> diff --git a/Documentation/admin-guide/mm/pagemap.rst b/Documentation/admin-guide/mm/pagemap.rst
+> index f000296e5ab37..b48960de5d272 100644
+> --- a/Documentation/admin-guide/mm/pagemap.rst
+> +++ b/Documentation/admin-guide/mm/pagemap.rst
+> @@ -50,7 +50,9 @@ There are four components to pagemap:
+>     process. Bit 56 is clear when any page page of the larger allocation
+>     is *maybe* mapped in a different process. In some cases, a large allocation
+>     might be treated as "maybe mapped by multiple processes" even though this
+> -   is no longer the case.
+> +   is no longer the case. For pages that are not tracked by reverse mapping
+> +   (e.g., vDSO or certain driver-allocated pages mapped into userspace), bit 56
+> +   is always clear.
+>  
+>     Efficient users of this interface will use ``/proc/pid/maps`` to
+>     determine which areas of memory are actually mapped and llseek to
+> @@ -62,7 +64,9 @@ There are four components to pagemap:
+>     (e.g., THP) is mapped. In these configurations, the average number of
+>     mappings per page in this larger allocation is returned instead. However,
+>     if any page of the large allocation is mapped, the returned value will
+> -   be at least 1.
+> +   be at least 1. Pages that are not tracked by reverse mapping (e.g., vDSO or
+> +   certain driver-allocated pages mapped into userspace) report 0 even when
+> +   mapped.
+>  
+>  The page-types tool in the tools/mm directory can be used to query the
+>  number of times a page is mapped.
+> @@ -183,7 +187,9 @@ LRU related page flags
+>  9 - RECLAIM
+>     The page will be reclaimed soon after its pageout IO completed.
+>  11 - MMAP
+> -   A memory mapped page.
+> +   A memory mapped page. Not set for pages that are not tracked by reverse
+> +   mapping (e.g., vDSO or certain driver-allocated pages mapped into
+> +   userspace).
+>  12 - ANON
+>     A memory mapped page that is not part of a file.
+>  13 - SWAPCACHE
+> diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
+> index 8696359b06498..5c7c4c3337fd0 100644
+> --- a/Documentation/filesystems/proc.rst
+> +++ b/Documentation/filesystems/proc.rst
+> @@ -525,6 +525,11 @@ average number of mappings per page in this larger allocation might be used
+>  as an approximation for the number of mappings of a page. The PSS calculation
+>  will be imprecise in this case.
+>  
+> +Pages that are not tracked by reverse mapping (e.g., vDSO or certain
+> +driver-allocated pages mapped into userspace) do not maintain a mapcount.
+> +Such pages are accounted as "private" and contribute their full size to PSS
+> +even when mapped multiple times.
+> +
 
-[auto build test ERROR on robh/for-next]
-[also build test ERROR on linuxtv-media-pending/master linus/master v7.4 next-20261229]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+This makes the vDSO show up as Private_Clean in every process, so it looks
+like memory that only that process uses. Could we account these pages as
+shared instead, like smaps_account() already does for non-present entries
+("maybe shared, but not sure how often")? That would also match pagemap,
+which never reports them as exclusively mapped.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Mathesh-Velayudan/media-i2c-dw9719-Add-support-for-DW9800W/20261229-144719
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/robh/linux.git for-next
-patch link:    https://lore.kernel.org/r/20261229091725.345469-4-123v.mathesh%40gmail.com
-patch subject: [PATCH 4/6] media: i2c: ov13855: Add OmniVision OV13855 sensor driver
-config: sh-allmodconfig (https://download.01.org/0day-ci/archive/20261229/20261229193235.XNd2vRos-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229193235.XNd2vRos-lkp@intel.com/reproduce)
+>  "Referenced" indicates the amount of memory currently marked as referenced or
+>  accessed.
+>  
+> @@ -722,7 +727,9 @@ size, in KB, that is backing the mapping up.
+>  Note that some kernel configurations do not track the precise number of times
+>  a page part of a larger allocation (e.g., THP) is mapped. In these
+>  configurations, "mapmax" might correspond to the average number of mappings
+> -per page in such a larger allocation instead.
+> +per page in such a larger allocation instead. Pages that are not tracked by
+> +reverse mapping (e.g., vDSO or certain driver-allocated pages mapped into
+> +userspace) do not maintain a mapcount and are not reflected in "mapmax".
+>  
+>  1.2 Kernel data
+>  ---------------
+> @@ -1191,7 +1198,9 @@ Mapped
+>                files which have been mmapped, such as libraries. Note that some
+>                kernel configurations might consider all pages part of a larger
+>                allocation (e.g., THP) as "mapped", as soon as a single page is
+> -              mapped.
+> +              mapped. Pages that are not tracked by reverse mapping (e.g.,
+> +              vDSO or certain driver-allocated pages mapped into userspace)
+> +              are not included.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261229193235.XNd2vRos-lkp@intel.com/
+Does Mlocked need the same note? mlock_pte_range() now skips these pages,
+so an mlocked KVM vCPU mapping, for example, still counts in VmLck but no
+longer in Mlocked.
 
-All errors (new ones prefixed by >>):
-
->> drivers/media/i2c/ov13855.c:2697:20: error: initialization of 'int (*)(struct v4l2_subdev *, const struct v4l2_subdev_client_info *, struct v4l2_subdev_state *, struct v4l2_subdev_format *)' from incompatible pointer type 'int (*)(struct v4l2_subdev *, struct v4l2_subdev_state *, struct v4l2_subdev_format *)' [-Wincompatible-pointer-types]
-    2697 |         .set_fmt = ov13855_set_pad_format,
-         |                    ^~~~~~~~~~~~~~~~~~~~~~
-   drivers/media/i2c/ov13855.c:2697:20: note: (near initialization for 'ov13855_pad_ops.set_fmt')
-   drivers/media/i2c/ov13855.c:2456:12: note: 'ov13855_set_pad_format' declared here
-    2456 | static int ov13855_set_pad_format(struct v4l2_subdev *sd,
-         |            ^~~~~~~~~~~~~~~~~~~~~~
-
-
-vim +2697 drivers/media/i2c/ov13855.c
-
-  2693	
-  2694	static const struct v4l2_subdev_pad_ops ov13855_pad_ops = {
-  2695		.enum_mbus_code = ov13855_enum_mbus_code,
-  2696		.get_fmt = ov13855_get_pad_format,
-> 2697		.set_fmt = ov13855_set_pad_format,
-  2698		.enum_frame_size = ov13855_enum_frame_size,
-  2699	};
-  2700	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+>  Shmem
+>                Total memory used by shared memory (shmem) and tmpfs
+>  KReclaimable
+> 
+> -- 
+> 2.53.0
+> 
+> 
