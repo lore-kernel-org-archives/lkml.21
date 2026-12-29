@@ -1,97 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798571206;
-	b=eYcJVXtKQvWmrC02wuWbz7vr7S+ADos56Ysu9fFttKOHr37SgjIaIM1B13mdNyyQjNBA
-	 rXu0nbyf+a5hA2L9OR+i2bBEMZppLr2FhBf/qYisHgdCaTBmUaZ07R8LzFnVrU27wWamL
-	 anX9bzc4Ea+G5XAclg2PjZaJSnVlzjD/Rj+6W8h7nSQoJj14m56mY3s5BGueHUFzXva8G
-	 EZtRm31zs294mwVclMZtz/4AJgrEHJNHf5jeCmjYrlQJFmX5gYsGztl00aC1hKzpWSepd
-	 l/pCVRtFnWsvhQ/YzVK9OcnYSKu4KUZ/INnoWbtFnf4YcFP9CGa2EXifklAWVt8ZIwA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798571206;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798571433;
+	b=bB5Qm6k/uzS5S90bIW38b8aZvaPeSKptwFqSrUM037G6PNBSIqqHaOMPgJQoBBox4cNt
+	 B1FCZnKoq8+p58WXz+Me1DtqI31cksqgqEpNRvsPpppIBor3O07Db4SxL5/kYoDkBoOIB
+	 TYiZVRaVkFaiS3hU8xXN9Sdp7MhuT2JRpo4Ee0oHRsGQeCItm6CDvcb4pOh1kdRuK4zTB
+	 RIIkqRiJHOmizG/U2vrHSdV3h6yOwuXD0+XZGHHtVbqs5Vor8rkCbR8K/DYMhif7ZVkCV
+	 O8WgrAzF5YVuE4PosAvN9Do5JKFejO3TorpQ3ghdpSPmoz/5Tf6JIWansKOKgRdmU6w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798571433;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=zK5mmv5wljJeIRZ5IPtcP16eWaJ5JryED5BZhHOJdY4=;
-	b=TfW/Y7WMd+eFsn8OgaV8bik+JKP30dsh6XCT6FVwvT04hS15by9F1+rFOngHGSCUSkRr
-	 2BBrN7ph0ZpCTJteB9hOBhH2n6VKeJwfOekAYMD8/94BIt64dCi+J54cn+Em29xXyQ22F
-	 IvoiAx3uCggCGFV+ZqR3MhvzGyFMfMvV2pHEeCXoD3uGEXdiNkcgYjS7mk8VMwySpwKis
-	 ISFN6+1Z+Ijoesetj7g3T1+KvpZiZnInQ5uax7prKlTystw7WvBKagiZgi7r4F2rYAh0d
-	 /BP+djfCs+jtsp9Z/O7fUWjnLAqkzJ2q2ru6hJKCFsQkTmtVfyC60zM8qD0gDWkibdQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Vq3oYkML;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=pLHKdmknMWdSUDHuKI5EmkbDtpKWOmfHkJeiwFFM//A=;
+	b=mB19q7S5E1mG4tiAUf1Lca8xaB+UH4WlkULYeJGhh0hq2cVW2BCLXku3So5NXbE6KgMF
+	 td+4c5G/vfNC+t3g8fLKFPC6X8Mbp9UZiSG3XOLRajpQmD+NMSQobmAgk3oZTuskQ9pL5
+	 ORLCkLqGendHuRBqx7T/5FquEdrInjVXD5X79KZpRJVEkSWpL4aSPeAhbShMgYSl/2PkB
+	 tjkuddz8roMf8+NqsJLKYQm1O+GFdcZnHKlSssw+cfTfFK2NKN0biQi4GqimdOMVdZd9x
+	 rT9lZtUBqlELKI+sLqQbt5YS4YrJO+aS+WIBmFdtbf+1kg/4ujwKH7ZPJHM5x0BOK5A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AQVg2D7q;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FC20606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 19:06:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FC20606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C099E606A68B
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 19:10:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C099E606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Vq3oYkML
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8e8253e8cc1so2792753b3a.1
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:06:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AQVg2D7q
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so7909430a12.2
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:10:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798571431; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hbV1HJmJ9APOGHsv4I5LZ5luGF62bBoJ/xNXi6HBNM2cTSa9lxC7IWDJEaCbe/NCM3
+         a3jCoOHH3CQliAN02BVn5K6xoiLKoYCT348U7iwzBXoU3pYdqs+uTRL8+0BF9FWtTjfi
+         e9LVVWMZc/gxhWdZRkQZIS0apHCdWuCGKNH8P80KUKLIpDEVULBNGVZUmo4Mp1V8meFY
+         GainvUi5njSHvMpYW++8Cehjwf0ao+/HXjDB+VvTx0WRMnlY+JQ8JOOhR2Q9VuKMoIz0
+         NzWvRKwQNRMP+tJlqu3l8BzsVOBaF63YBIlRUBhdyw9g4xkteEhCrGec5e8OhPkBh3jR
+         tDIA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=pLHKdmknMWdSUDHuKI5EmkbDtpKWOmfHkJeiwFFM//A=;
+        fh=WLJPgQnOmf6WnUX1K8NdrZfBZ4wlnofS+zmMtV06IJ8=;
+        b=O4zk+AtZ9LC+8wjyiKK5eq9+9ujvaouKN3vHwv6U1tOrPDygBjvzW4HNFaHOwXrgPl
+         B1CGh84sxVw+4fbg9bgknYae2bHbmueNmj5gy7jtdf1ZfefTAfbKzlvzNbR1kY8+kujS
+         k3haQcSd0YSs+XHYFQ8GNcoOfkDh74tOzDwt+gDG1otaEhQLdFwSPf+G7+b7hChD6May
+         nT3F6CepBhfn53NeI9uYmp1CwZLqPChj4wpo6QU730VDZ33mS9m6k8T+hkSEnbjDfDq+
+         zws4N/p3Cdr7iO+mCbo0fRETmhQK0FmwaHF75210/Ds3K7KrMC43Y7FIZR6M/NT9NTep
+         9u7g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1798571206; x=1799176006; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1798571431; x=1799176231; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=zK5mmv5wljJeIRZ5IPtcP16eWaJ5JryED5BZhHOJdY4=;
-        b=Vq3oYkMLzeSSY3FS6AgD7Guj9tm5OYE+w6HflknewD8Y0EIJ7ghqb2ePQ+KP2K0QtV
-         lgkt6NDybI3S/KeBlG0ocFMNl+ri6Dioh2F2ZkDdP4+3A4VULs+Mg9bqGzjQSXzy17Oq
-         FdxGIKB1SottE0KmCZv565qq5HwiKC4npyomI=
+        bh=pLHKdmknMWdSUDHuKI5EmkbDtpKWOmfHkJeiwFFM//A=;
+        b=AQVg2D7qm6h9vKgXT1IC7Zs80U6S2GCSKZcPn7Q+2WHO3w61ulDorKqcbfvt7oT918
+         QDjzAZgIkEYBgIuLAw7tOCisRjQwXBu6KoPqyNrLP6cLod5gOPnMAecSqDCff9EytMna
+         j6DPVR3XIL8w7KT9yo/gI5TA3/7V24oNJ3xD+N1c/MQmAoWq2hMdAtzvG/GdzgKgB6n/
+         Zip64wmvO4zWtYz3r/cJCbHXlgVdJrfrPXysbYUAEsVXAJs1RiYH27oBpuYOYjG2vn47
+         l8lkIYaDqkHrN4eVyKa2ANsjQ7XkSPTtfrTHDgOn+c2XGzBUKlu+oLmm/CX3+BvBJcz7
+         0NFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798571206; x=1799176006;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1798571431; x=1799176231;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zK5mmv5wljJeIRZ5IPtcP16eWaJ5JryED5BZhHOJdY4=;
-        b=w3FtDrw+LEMZp/Me7bF2e6B1klSESCmg8QffT/RojuqWSFClJL3gqzH4T45wcra5WF
-         xtlei4Kgqh8nTgn3jHz0WO9K2Ih5TlQxOqEfaGiS86ppDQUB+qzQjGVNIxkoxUWE6F/U
-         fjsFtW8G2mev12/9ia2NVOYM59099SwUoej88XqG8RbsV2NmYQFpPy9GgsBmV/Fq+4KW
-         lo0ahMCeS41NH+qLdfJR2gbgCRsiR5g2muipNxY/pbmGReNO/+gZqbX+GmOPGM8lGDGH
-         YGVX7iavR2yfJDp8+bryHrdXFl3Ar8+tez07rfB4Sy/Jsh7QB67ey9mZLEjrDbh/ZIRC
-         /r2w==
-X-Forwarded-Encrypted: i=1; AL+hErFGNdPmLtl8DFOcahQEr4J7TLbZEiUCh2QWpqCjkgMpLGCOqYBS+MDR05ihTFx4TZF1DlBwiKiJZ8ShxO8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGj67ir3HWSVpFcgv1dIV5rLshD/KrHf6xQ6+U9zVH7mysXgS8o
-	jGuFILvMgqwBVTZpz5/LLCAtzRyIqgSA6U6Y5HwtQqKj46IX7L3YGlfQ4pxufkTSRg==
-X-Gm-Gg: AZFdTZfF5IjelL30LSsGDMWGDYGd2+UcHhO41ns3hTCtL6uuKngZ2Fe26ZH9b3+Vxpp
-	sf3QZa26g+MzANBTZewNk68YnEG8+zZT1bxxjhwJ5ASw+KmcgCBSZCk3x8zenunT8cwXxv6i+nY
-	CYzo4CVrlTTtB0nHpF7NsPOqCCDGZ9KnacWHxINaIlm0KTzYXBTHc6fuOCvpRRXH89IJmoKOIO9
-	Tc7gvJISoJTXebSERchjcUgGR8utkwwDDuGq3HCF6izAUYBdhC09DHc93RU5BeyuhAbAjwt+uL7
-	deqIXB7lz6TM5yCvWZS9UADgmmO9/vB3W1THEVZJ7WIJpUSbEQoFM4jXIEdFkiKWvS8ereAjwiC
-	C/TwagBUzyr+Sv4+/mNs05Ba/wSSRPPiuU2p61drIsAGrrgN3G9ElmCNU81d7UU8B3opd989W+Q
-	I4jfMV+yPzv+XreuRHYsdhTv1cKXTube546lByIICMbNhVXpl+coVo8JQTAGLSL34v92jum0Ahw
-	At8jev6/kF7R7VONPojjPhLe0c0vLb/Lf6v589Z3ken5bRPSLqj0LOPrOIg5j6Ffo6t1P9Pl1B+
-	JqjgSQf2/2VSo6LVOEoed6FL5u7ckkypChmnZOt3CwQESkyJek+P7UuDkxsFDgtMpVbsuGprJdl
-	PY5xrnFIgWt3GqKYn32YXhzwAreUv37GnyHbw2v4yWJ/9kw==
-X-Received: by 2002:a17:90b:3803:b0:3bc:e1de:f548 with SMTP id 98e67ed59e1d1-3bce1def966mr873425a91.34.1798571205716;
-        Tue, 29 Dec 2026 11:06:45 -0800 (PST)
-Received: from ubiquity (c-67-182-156-18.hsd1.wa.comcast.net. [67.182.156.18])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcad1da1bfsm3848857a91.3.2026.12.29.11.06.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 11:06:45 -0800 (PST)
-Date: Tue, 29 Dec 2026 19:06:43 +0000
-From: Venkatesh Srinivas <venkateshs@chromium.org>
-To: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-Cc: bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com,
-	iommu@lists.linux.dev, joro@8bytes.org, kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, mingo@redhat.com, pbonzini@redhat.com,
-	robin.murphy@arm.com, seanjc@google.com,
-	suravee.suthikulpanit@amd.com, tglx@kernel.org,
-	vasant.hegde@amd.com, will@kernel.org, x86@kernel.org
-Subject: Re: [PATCH v2 2/2] KVM: SVM: Wake vCPUs with pending IRQs when the
- GA log overflows
-Message-ID: <azQEw7cpGwQR9Z9M@ubiquity>
-References: <20261217144344.508071-3-guanghuifeng@linux.alibaba.com>
- <20261224080719.180959-1-guanghuifeng@linux.alibaba.com>
- <20261224080719.180959-3-guanghuifeng@linux.alibaba.com>
+        bh=pLHKdmknMWdSUDHuKI5EmkbDtpKWOmfHkJeiwFFM//A=;
+        b=t5kUFDQ9T1q14BGtQgog5tHFmNk3TsnQVAV0Yh7BewcXrQtqs0m9S+fw/W1f2dQLsn
+         HgUF3eRXitJHF3fIAKnAi3odSXMpTgiQRQL3EC1ed8dfiaaPbLAy0QxzCJLlW+hGhTqh
+         avwjMiOMCMCZZR0xUfDO/7hd+HBDL9xoVEqdsJuAmD7b1U0bAurYlthstaOAaBuWlylC
+         HD2aYkGXr6UxPNBAwjvAM6oP2mgkEIgJxwoDH61yu/eis3oOjZUEes5S19IXkiJG7e5Y
+         yBtkU6qkjfJ11zht98NVtplmC5L3manFRofNcltolT3tXzwtD7bv0PfiQ6qCkAisAPiH
+         yMzQ==
+X-Forwarded-Encrypted: i=1; AL+hErEL1bWZN8m4igH0w8vFdK6wr9xhMnTRZWL4pFx69AZpF3amhiW1VjEw47sNRZxsEriEfdHaBUqz4pj6Ke0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH8WrQvjlIQi5EcNkowG4/enTrM3VmFJ5eBjdi6rw6MNC6MAivX
+	GcLk5UVyWLNibGm1FLgY/IPLJ1LziVF4I3g9O3dzOtq3pnn4oUYjL9dNmbWYc83sFC0Zn4JuXTQ
+	usFqgfFPrL6nK019iZXZB2V7ygo1u63Q=
+X-Gm-Gg: AZFdTZdNVmbeS+H0+XG3btO/eSMSEI5HRkO5oeoPrUk6sBlZqVsWNDdrqxdNKN9qiMl
+	oKb2GUoGSpm1IKfmCYGnlPIwIKdFaQkZz507hdqiABy3WeloSOqqjLgnHcuEbTvQjW3qFxzDPVU
+	TqHMEWiG+53aeDRT7liOyE7KqUOhhHuT/uPM6inI0EhuGi8JF6bsy3q4sZI7LR2TW2+tUGBdzrA
+	Iv6dOgEzCfGa7zb4tsbdTYrT2+sf3Yt5VynkJYB6PKRbjK3ptaE9OX7kpdRA4JdEGXkmWo9kzvs
+	XTimTWhEUtcLbHwOe62jIP5COpf/X40b9I+onB211cfvb64gfMqAteQGBsDcYBtOwHHpVRh6hZk
+	2pdKwkHYfm0p47Me8moVy/LXGNrAFbxahcf3So1/Xa0GBkRoKgWEPYONvlJ5r7RkFjnOipUCjMS
+	qFKuusls4fQyB+ag==
+X-Received: by 2002:a05:6402:1e90:b0:6bc:5423:2976 with SMTP id
+ 4fb4d7f45d1cf-6d2fcc616c2mr11380792a12.2.1798571430931; Tue, 29 Dec 2026
+ 11:10:30 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,37 +105,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261224080719.180959-3-guanghuifeng@linux.alibaba.com>
+References: <CAKy8djRxp33J0PgR3yBhefF93Ma1Yv6riNC+1Q3ab9gOsgR+Vg@mail.gmail.com>
+ <azJrwjyrIkxkaK5I@gmail.com>
+In-Reply-To: <azJrwjyrIkxkaK5I@gmail.com>
+From: Vincenzo Palazzo <vincenzopalazzodev@gmail.com>
+Date: Tue, 29 Dec 2026 20:10:19 +0100
+X-Gm-Features: Aa3M54oR5SJK0qfUdf9kSfGO8csrvrbPZqz_J8X63T0GZ4g_4WTAbKxAeh0i1go
+Message-ID: <CAKy8djQSiYUQHZBS+NLn8M-Z8WpR9pH9TMKsDE9a1ZGRFZQsaQ@mail.gmail.com>
+Subject: Re: [PATCH] wifi: mt76: mt7925: fix NULL dereference in CSA worker
+To: Gris Ge <cnfourt@gmail.com>
+Cc: nbd@nbd.name, lorenzo@kernel.org, ryder.lee@mediatek.com, 
+	matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
+	stable@vger.kernel.org, shayne.chen@mediatek.com, sean.wang@mediatek.com, 
+	mingyen.hsieh@mediatek.com, lucid_duck@justthetip.ca, 
+	yu-ching.liu@mediatek.com, leon.yen@mediatek.com, 
+	linux-wireless@vger.kernel.org, 
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, linux-arm-kernel@lists.infradead.org, 
+	linux-mediatek@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 24, 2026 at 04:07:19PM +0800, Guanghui Feng wrote:
-> Register the GA log overflow notifier exported by the AMD IOMMU driver
-> to compensate for wakeup notifications discarded on overflow, a gap
-> left by commit af47b0a24058 ("iommu/amd: Handle GALog overflows").  A
-> single delayed work item on system_dfl_long_wq coalesces overflow
-> bursts, and scans are rate-limited to a minimum interval of 100ms
-> between admissions under kvm_lock.  That interval separates the starts
-> of two granted scans, not an end-to-end bound on wakeup latency.
-> 
-> The scan walks vm_list under kvm_lock for its whole duration, with no
-> allocation and no VM references, and reads the IRR backing page
-> directly to wake vCPUs with pending interrupts.  It does not filter on
-> blocking state or APICv activation: both checks are racy and a hard
-> filter could skip the wakeup this scan exists to recover.  GA log
-> overflows are rare, so the long lock hold is acceptable; cond_resched()
-> between VMs yields the CPU but not kvm_lock.
-> 
-> On teardown, unregister the notifier and wait for synchronize_rcu()
-> before cancel_delayed_work_sync() so no new work can be queued.
+Hi Gris,
+
+Thanks so much for the feedback!
+
+I checked the Ubuntu nvidia kernel again. The patch does not look
+landed yet. Noble is still on linux-nvidia-7.0, latest in updates is
+7.0.0-1028.29~24.04.1, and the changelog does not mention
+e238cb144718. There is no linux-nvidia-7.1 package, so the stable
+backport to 7.1+ will not reach this Spark by itself.
+
+Cheers!
+
+Vincent
+
+On Mon, Dec 28, 2026 at 3:01=E2=80=AFPM Gris Ge <cnfourt@gmail.com> wrote:
 >
-
-FYI - we've hit this bug internally and were cooking a similar patch
-patch series [1] to fix it.
-
-Tested your series w/ our internal repro (uses XHCI), it at least does
-avoid this problem. Reviewing the patches now.
-
-Thanks,
---
-[1]: https://linux-review.googlesource.com/c/linux/kernel/git/torvalds/linux/+/31402
+> On Mon, Dec 28, 2026 at 02:22:50PM +0100, Vincenzo Palazzo wrote:
+> >
+> > Adding one more data point, this time on aarch64.
+> >   CPU: 9 Comm: kworker/u80:6 Tainted: G O 7.0.0-1025-nvidia #26~24.04.1=
+-Ubuntu
+> >   Hardware name: NVIDIA NVIDIA_DGX_Spark/P4242, BIOS 5.36_0ACUM027 06/1=
+2/2026
+> >   Workqueue: phy0 mt7925_csa_work [mt7925_common]
+> >
+> > Vincent
+>
+> Hi Vincent,
+>
+> The bug does not impact 7.0 vanilla kernel(the `mt7925_csa_work()` only
+> introduced by 7900da40e315 in 7.1), it seems your linux-nvidia-7.0 has
+> backported wifi patches from 7.1+.
+>
+> Anyway, nbd has my patch merged into his/her branch:
+> https://github.com/nbd168/wireless/commit/e238cb144718f05f637162aa81b2e83=
+d78ae5e8f
+>
+> So I would assume it is on its track to upstream. And the linux-stable ro=
+bot
+> will backport to 7.1+ as stated in commit message.
+>
+> --
+> Gris Ge
