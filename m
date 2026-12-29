@@ -1,56 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798574650;
-	b=Xe+BqxHRk6rcSghYpKOru41CDFkAGf1kR4Ip+AmS8Fhg8UW2NRkDk/G0dIgi8QPhbhDz
-	 mScEuIplDvk9wuLbVSHQpc6S5qi0HYnmPlSwDvcTXeG5/RjIzYx0YSxgKhuWzldicg6XE
-	 uZjyfje3cK9aChQTmryFkArwKhY4cSVJXwFVBneQzZ2n5AqvXMrBUyN6Q2S4EPnNvZEkS
-	 z9dgNmxGARXUOypUldSgslCPFQe+3vEMdZgLi3hpNny49SWHezsHYjn6EwZ/kjDFUjaBm
-	 J/tBbmtIf0JaH+i/MXUZ3eWOob73QbZfU+8/gLnzlWiwLETDNZRol+R3+ukUE1bfFLg==
+	t=1798574679;
+	b=xlx6NMKFyFgOk58dqAiS2s/jeG+5cos4Wl/upPvoNme2AAq7RoNebXX3iVeSlgq0zfOl
+	 rWYHUkvdn7DnZOTcdi8ecZb5w1jC1oeC/qWC9UtHDxaTEixMuvaivsahJ9Y7DUi6HBupy
+	 JgKBwMTgTJ5HqTAicPPRfZ0P1R/fNhn3hNknhkvUoGWMg3XaOUXRRQajTvOupNm5dQ9uZ
+	 5wr8oUepnx4+k82liEYggNi8TewckW9OyOml5LQJ4W2Yuj8CAEA/fjnuCowhrd6aJ4jkZ
+	 veIHlUUUJEVWCUxRU7QmxclqBiCv84E7Ie903N+Nv5aFZDyA3xt/alnS2Pjy4sRH05A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798574650;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=s+XCYFFoVOQwXv7PysVcnjb2XVhZnuUvzMJ0O6Hj4/U=;
-	b=YvDRP1v0HOHWTZGJflKkgNNdoI9Fs9/yw2SjpNBn5RLDHNTvZgjh4KzTf6GMvLl+03kr
-	 6gE3UG2U1Ra7XyPpBihEypZxnJCRzeXLQFQ+6VXULi7pybIxdL+jmEaW+caJfFWnVjrJA
-	 iVP6bCIOcNJNFMtmEhGb9x3XNKuxDaYZ9nRc+q/upz24pBfUWlNZFTgb86iwYW+RSMjdm
-	 GgMxApS2adv78xxgGFsAwT8RHwT4fE/UOKZKvSCEOggU7IDI/5a3LOu8aMQnBZfriDgDD
-	 bFyypVHY58GcYgxjqmVZDa5ScGFNCYvI4jzkEvsMcnDlI2fA0qJ3/zPhQtOoUZ+Q1FA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798574679;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=QkYLb4ViOmYL7CTMc4VJL0bc8+KOY8C4jLLvCfrdBME=;
+	b=mz2E62tVTY9uVJuo20hpwKT5/m68U2Bzup/mDTllZ4CgYJ+cMacN6wB/vLD7lznhtPFk
+	 3aj+0KA+KNO0Z/x88xYeui+FjQx3jN0B2OFxB6hmWBl+mHZ6SKkU8g0bIBub7Q8ZB8K4t
+	 EeWJmGz+LoGFBaA9X4DF1uoFbDco19kYqCfxYCl/KZQ8f8+dzS5JuPaSPd+QiVjgQmYtb
+	 3ndWBxf00tM2qCcWt9afa6K8sbWMMTK7pY1wT7mrWMV0ejZ0C3ovQ7zThSk2JTPfIOg1Q
+	 +EV3CYE2q1sEfV2b2z1bIFBZChPOjede4ZxlYpotgjxJ3sC1CkUVtTybiHdMkmCdsng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b="AfbHW/2s";
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ovifpMVR;
+	arc=none smtp.remote-ip=209.85.217.47
+Received: from mail-vs1-f47.google.com (mail-vs1-f47.google.com [209.85.217.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C84BA606A335
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 20:04:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C84BA606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61E06606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 20:04:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61E06606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=AfbHW/2s
-Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 4113553403B0;
-	Tue, 29 Dec 2026 21:04:05 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1798574645;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=s+XCYFFoVOQwXv7PysVcnjb2XVhZnuUvzMJ0O6Hj4/U=;
-	b=AfbHW/2sOYDjBrN5uxc3FWbsvqECVKlnHpZ+/1SdUqPDlcAu4tuWgTvcZrccGuwyKhG3i4
-	5sDE/wfFPc+LvHnZzW66/GbXvkNLP1U0ZJZxhF+la6CoPsFZNyrTc7mdf0iAsU+X8ob3ks
-	7HkvmvFvqUGrTXwx6eOUeETqlxi/nMY=
-Message-ID: <60121d7a-8ccf-4d19-944f-2757b7ebc039@ixit.cz>
-Date: Tue, 29 Dec 2026 21:04:04 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ovifpMVR
+Received: by mail-vs1-f47.google.com with SMTP id ada2fe7eead31-7db2037c561so3236468137.0
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 12:04:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798574678; x=1799179478; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QkYLb4ViOmYL7CTMc4VJL0bc8+KOY8C4jLLvCfrdBME=;
+        b=ovifpMVRkqMvKqaUZXkl2oPUm3QYMVxF9WrwddKvAPare/H3OwHn2XJif6CMDHlfkr
+         GmYaxDnSyUoVrlmoM34f/UP+8FC23CBG23nTPEhDP+/CfxhWXYKzOncUOMWa5d29DHml
+         Q+hYVJGPqhO35knlZpJm0dFBaQ/epbbNsDixW27cTJCxZaAUCx7pews8/FPV61KrnmWz
+         aE02oNH0ymNRKbvamYZ5L/5nITkk/LRM5VM/06SPcWun3IMhguG0BaK8BpaeG8MFcob0
+         mfVMgLDUggNQ2RPHrzAhBbV5icpzt2qFF+nQttZUzoFxoTjaM+fx/pXErlDudIVnQkwn
+         UP9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798574678; x=1799179478;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QkYLb4ViOmYL7CTMc4VJL0bc8+KOY8C4jLLvCfrdBME=;
+        b=eD9zh66bzzIYWEhSfl5reiy5X1uifXuqxcOwR8ESAI0wZ4iVbr+oRLov5te0AsWUPo
+         TMVKrLgPytN2knD1mnp/ahIRAMlOa5aKRgIijuy858pKlry9KdndLaGEEOxR57QAoS3I
+         0V/0hY+z3lg/3mPbjizXdtQS+cQrDf3s922kLQX3vcMSEEUO8zTyyYEDLkOPquR+3rq8
+         68i4iyBtUI7lOpX7FyQQvqcAG2irvGyliWkhaAfgLddBOjh53wwdZcgKF9WKGeA9VTkT
+         /IFDUCQ8kbeG6es7XxC3E7ZzAXcCYXHXcxUPZ5bc/+Q72VOZfSgMS6KGaphyRYs+Wxc2
+         4jiw==
+X-Forwarded-Encrypted: i=1; AL+hErE8/jiXm8NIZZjDxIlV/r4HmPygkhsTQXrPzys+xMAG3LbD5EvULQzJkOfPZ8AR314OQuwigvCw0UDZD3s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHM7BxPVjrOLSnyRLadmQFz+7j6yO5qwdcnhUk75Zvy6fD/FKMG
+	CkjhQei95j59cuYdMeCapGBSFuLuzmx1cKz8jce9eLq49owNW6JW9cIp
+X-Gm-Gg: AZFdTZfGXOJbJNVNnOpKD3oiDcdOs2FZccqfrWACUtgcsx3d7NADpA9HYTs5Rf7dbuM
+	ykrGnALLX/0xTtubA4nj/VpJBg89+9FHc4YtygvIf5HgOKy18ZvR8NuubGS6Xb5WC3fJT3iKhbo
+	6kuID1CzOqQFpCO19PgAfi1qsVmjo8AULTZkVKT/dCvALUnvGDP0VEzNh5odu+euD86oYpkPaLn
+	Q3/LvUMzQfBhSoWOx0C8fL6+/zBMqsFpzjwL69tIHXe328rMZ/bdKSU5RsXvvH9VB1Z7puEKcFK
+	Lom0hq02PLnMKsL/DZk6O08cbcs0sw5rE/Y3K+WJD+37UTvocUGaKbFJMP25ZnX9jz20e7ECHGa
+	I89pJDJ/e5GnbD0sia89zRnjtKxO9hd70dUAyhSd15ZZbkCo/5g76/j4IkshcUhyzjJdnutpxYn
+	74KzE71gX7uwjbRgvE4qgn6r0s7fl9LyD/KRG69vcu6hTZTptP39Vb8rX9P9YwiamPfOc3jPcth
+	7lLWf3TOkafK6OQurDJbs7MOaBaiUc36lNT+4VxDb/asP+Ka7QQ6+TSBgkpM25xmSEJTM787GSA
+	gBs7rsifD6xeKSyqKl4Gar8sUlIqKv9w+LKKxTL0pI8Rv4GabNJJaEm4j/7C0SU5733ANzZ+y9W
+	kYO6W1DIsO+2y/Wa7Tp7JKIrHvmhVaUdFviJiuC7HC0NMxZmEm0YB2X61xv/1DJMJ1HTM4/9qH4
+	CT8C75GESrHUPmcSs=
+X-Received: by 2002:a05:6102:578e:b0:7ce:62a0:6a14 with SMTP id ada2fe7eead31-7ddbffe04c4mr8220464137.9.1798574678229;
+        Tue, 29 Dec 2026 12:04:38 -0800 (PST)
+Received: from instance-20261215-222200.us-east1-c.c.amd-fftz-genesis.internal (106.30.196.104.bc.googleusercontent.com. [104.196.30.106])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd908f8bd3sm9515952137.9.2026.12.29.12.04.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 12:04:37 -0800 (PST)
+From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+To: Hang Suan Wang <hang.suan.wang@altera.com>,
+	Genevieve Chan <genevieve.chan@altera.com>
+Cc: Dinh Nguyen <dinguyen@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+Subject: [PATCH] firmware: socfpga-fcs: zeroize SDOS crypto buffers before freeing
+Date: Tue, 29 Dec 2026 20:04:20 +0000
+Message-ID: <20261229200420.18868-1-davemadmaxxx@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,207 +98,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] nfc: pn533: fix slab-out-of-bounds read in
- pn533_recv_frame()
-To: Chandradhar Kumar <chandradhar.2003@gmail.com>
-Cc: Samuel Ortiz <sameo@linux.intel.com>,
- Michael Thalmeier <michael.thalmeier@hale.at>,
- syzbot+93f169a8e7d66864f800@syzkaller.appspotmail.com,
- oe-linux-nfc@lists.linux.dev, linux-kernel@vger.kernel.org,
- Simon Horman <horms@kernel.org>, Jakub Kicinski <kuba@kernel.org>
-References: <20261014083239.144506-1-chandradhar.2003@gmail.com>
- <avKx-tpX2nBgp57i@TheRealOne>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <avKx-tpX2nBgp57i@TheRealOne>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 10/11/2026 07:09, Chandradhar Kumar wrote:
-> On Wed, Oct 14, 2026 at 02:02:36PM +0530, Chandradhar Kumar wrote:
->> pn533_recv_frame() accesses skb->data to check for ACK frames, dump
->> the received frame via print_hex_dump_debug(), and validate the frame
->> without first verifying that skb->len contains enough bytes for the
->> frame header and payload. When a short or truncated USB packet is
->> received, this results in a slab-out-of-bounds read in
->> hex_dump_to_buffer() or during frame validation.
->>
->> Fix this by verifying that skb->len is at least PN533_STD_FRAME_ACK_SIZE
->> before checking for an ACK frame, passing skb->len instead of the
->> unvalidated rx_frame_size() to print_hex_dump_debug(), and validating
->> that skb->len is large enough to hold the frame header and complete
->> frame before calling rx_is_frame_valid().
->>
->> Fixes: 9815c7cf22da ("NFC: pn533: Separate physical layer from the core implementation")
->> Reported-by: syzbot+93f169a8e7d66864f800@syzkaller.appspotmail.com
->> Closes: https://syzkaller.appspot.com/bug?extid=93f169a8e7d66864f800
-> Hey the correspondig syzbot bug is opened for about a month would you
-> like to look into the patch if it is applicable or tell me if anything
-> is wrong in the patch or there are others way to fix the bug.
+In fcs_sdos(), the temporary kernel staging buffers s_buf and d_buf hold
+user-supplied plaintext and decrypted SDOS output (such as operational
+keys) and are released with kvfree(), leaving sensitive data in kernel
+memory. Use kvfree_sensitive() instead.
 
-Hello Chandradhar,
+Similarly, in fcs_engine_step_locked(), the service-layer pool buffers
+s_buf and d_buf are released via stratix10_svc_free_memory(), which does
+not clear the buffer before returning it to the DMA/genpool allocator.
+Wipe both buffers with memzero_explicit() before freeing them, and avoid
+passing an ERR_PTR to stratix10_svc_free_memory() if allocation fails.
 
-sorry for slow response, in general the patch looks good, thou there is few nits 
-found by Sashiko (below the line), could you check it and try to address it?
-
-Thanks so much!
-David
-
+Fixes: 582960514c4d ("firmware: socfpga-fcs: add Altera SoCFPGA FCS driver with SDOS feature")
+Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
 ---
+ drivers/firmware/socfpga-fcs-core.c | 16 ++++++++++------
+ drivers/firmware/socfpga-fcs.c      |  4 ++--
+ 2 files changed, 12 insertions(+), 8 deletions(-)
 
-commit 21d753ff6071bb1a45cfb87264591e653a6d345b
-Author: Chandradhar Kumar <chandradhar.2003@gmail.com>
-
-nfc: pn533: fix slab-out-of-bounds read in pn533_recv_frame()
-
-This commit adds length checks in pn533_recv_frame() before accessing
-skb->data to ensure the packet is large enough for the frame header and
-payload. This prevents out-of-bounds memory reads when processing truncated
-or short USB packets.
-
-Link: https://syzkaller.appspot.com/bug?extid=93f169a8e7d66864f800
-
- > diff --git a/drivers/nfc/pn533/pn533.c b/drivers/nfc/pn533/pn533.c
- > --- a/drivers/nfc/pn533/pn533.c
- > +++ b/drivers/nfc/pn533/pn533.c
-
-[ ... ]
-
- > @@ -2200,9 +2207,12 @@ void pn533_recv_frame(struct pn533 *dev, struct 
-sk_buff *skb, int status)
- >  	}
- >
- >  	print_hex_dump_debug("PN533 RX: ", DUMP_PREFIX_NONE, 16, 1, skb->data,
- > -			     dev->ops->rx_frame_size(skb->data), false);
- > +			     skb->len, false);
- >
- > -	if (!dev->ops->rx_is_frame_valid(skb->data, dev)) {
- > +	if (skb->len < PN533_STD_FRAME_HEADER_LEN + PN533_STD_FRAME_TAIL_LEN ||
- > +	    skb->len < dev->ops->rx_header_len ||
-
-Does this new check rely on stale state that will drop valid frames?
-
-The dev->ops->rx_header_len value is dynamically updated inside
-pn533_std_rx_frame_is_valid() based on whether the received frame is standard
-or extended.
-
-If the device previously received an extended frame, rx_header_len would be
-updated to 10. If the next frame received is a standard frame with zero
-payload (total length of 9 bytes), this new check evaluates 9 < 10 and
-incorrectly drops the valid standard frame before rx_is_frame_valid() has a
-chance to reset the header length back to 7.
-
-Additionally, can reading dev->ops->rx_header_len here cause race conditions
-between multiple NFC devices?
-
-The dev->ops pointer references a globally shared static structure for all
-standard PN533 devices, as assigned during initialization:
-
-drivers/nfc/pn533/pn533.c:pn53x_common_init() {
-     ...
-     priv->ops = &pn533_std_frame_ops;
-     ...
-}
-
-Because pn533_std_rx_frame_is_valid() mutates this global structure,
-evaluating dev->ops->rx_header_len before frame validation reads a global
-variable that could be concurrently modified by another device instance
-processing an extended frame, potentially corrupting frame processing across
-all connected devices.
-
- > +	    skb->len < dev->ops->rx_frame_size(skb->data) ||
- > +	    !dev->ops->rx_is_frame_valid(skb->data, dev)) {
- >  		nfc_err(dev->dev, "Received an invalid frame\n");
- >  		dev->cmd->status = -EIO;
- >  	} else if (!pn533_rx_frame_is_cmd_response(dev, skb->data)) {
-
-
-
-> 
-> Thanks.
->> Signed-off-by: Chandradhar Kumar <chandradhar.2003@gmail.com>
->> ---
->>   drivers/nfc/pn533/pn533.c | 14 ++++++++++++--
->>   1 file changed, 12 insertions(+), 2 deletions(-)
->>
->> diff --git a/drivers/nfc/pn533/pn533.c b/drivers/nfc/pn533/pn533.c
->> index b0133e51dce9..c730a84f1c62 100644
->> --- a/drivers/nfc/pn533/pn533.c
->> +++ b/drivers/nfc/pn533/pn533.c
->> @@ -2193,6 +2193,13 @@ void pn533_recv_frame(struct pn533 *dev, struct sk_buff *skb, int status)
->>   		goto sched_wq;
->>   	}
->>   
->> +	if (skb->len < PN533_STD_FRAME_ACK_SIZE) {
->> +		nfc_err(dev->dev, "Received a too short frame\n");
->> +		dev->cmd->status = -EIO;
->> +		dev_kfree_skb(skb);
->> +		goto sched_wq;
->> +	}
->> +
->>   	if (pn533_rx_frame_is_ack(skb->data)) {
->>   		dev_dbg(dev->dev, "%s: Received ACK frame\n", __func__);
->>   		dev_kfree_skb(skb);
->> @@ -2200,9 +2207,12 @@ void pn533_recv_frame(struct pn533 *dev, struct sk_buff *skb, int status)
->>   	}
->>   
->>   	print_hex_dump_debug("PN533 RX: ", DUMP_PREFIX_NONE, 16, 1, skb->data,
->> -			     dev->ops->rx_frame_size(skb->data), false);
->> +			     skb->len, false);
->>   
->> -	if (!dev->ops->rx_is_frame_valid(skb->data, dev)) {
->> +	if (skb->len < PN533_STD_FRAME_HEADER_LEN + PN533_STD_FRAME_TAIL_LEN ||
->> +	    skb->len < dev->ops->rx_header_len ||
->> +	    skb->len < dev->ops->rx_frame_size(skb->data) ||
->> +	    !dev->ops->rx_is_frame_valid(skb->data, dev)) {
->>   		nfc_err(dev->dev, "Received an invalid frame\n");
->>   		dev->cmd->status = -EIO;
->>   	} else if (!pn533_rx_frame_is_cmd_response(dev, skb->data)) {
->> -- 
->> 2.56.0
->>
+diff --git a/drivers/firmware/socfpga-fcs-core.c b/drivers/firmware/socfpga-fcs-core.c
+index 365cafb46..c9c83d8e8 100644
+--- a/drivers/firmware/socfpga-fcs-core.c
++++ b/drivers/firmware/socfpga-fcs-core.c
+@@ -8,6 +8,7 @@
+ #include <linux/lockdep.h>
+ #include <linux/random.h>
+ #include <linux/slab.h>
++#include <linux/string.h>
+ #include <linux/unaligned.h>
+ #include <linux/firmware/intel/socfpga-fcs.h>
+ #include <linux/firmware/intel/stratix10-svc-client.h>
+@@ -345,10 +346,8 @@ static int fcs_engine_step_locked(struct socfpga_fcs_priv *priv,
+ 	if (params->src) {
+ 		s_buf = stratix10_svc_allocate_memory(priv->chan,
+ 						      params->src_len);
+-		if (IS_ERR(s_buf)) {
+-			ret = PTR_ERR(s_buf);
+-			goto out;
+-		}
++		if (IS_ERR(s_buf))
++			return PTR_ERR(s_buf);
+ 		memcpy(s_buf, params->src, params->src_len);
+ 		svc.src = s_buf;
+ 	}
+@@ -357,6 +356,7 @@ static int fcs_engine_step_locked(struct socfpga_fcs_priv *priv,
+ 		d_buf = stratix10_svc_allocate_memory(priv->chan, out_cap);
+ 		if (IS_ERR(d_buf)) {
+ 			ret = PTR_ERR(d_buf);
++			d_buf = NULL;
+ 			goto out;
+ 		}
+ 		svc.dst = d_buf;
+@@ -383,10 +383,14 @@ static int fcs_engine_step_locked(struct socfpga_fcs_priv *priv,
+ 	}
+ 
+ out:
+-	if (d_buf)
++	if (d_buf) {
++		memzero_explicit(d_buf, out_cap);
+ 		stratix10_svc_free_memory(priv->chan, d_buf);
+-	if (s_buf)
++	}
++	if (s_buf) {
++		memzero_explicit(s_buf, params->src_len);
+ 		stratix10_svc_free_memory(priv->chan, s_buf);
++	}
+ 	return ret;
+ }
+ 
+diff --git a/drivers/firmware/socfpga-fcs.c b/drivers/firmware/socfpga-fcs.c
+index c4a0c96cc..b96a52e59 100644
+--- a/drivers/firmware/socfpga-fcs.c
++++ b/drivers/firmware/socfpga-fcs.c
+@@ -120,9 +120,9 @@ static long fcs_sdos(struct socfpga_fcs_priv *priv, struct file *file,
+ 			ret = -EFAULT;
+ 	}
+ free_dbuf:
+-	kvfree(d_buf);
++	kvfree_sensitive(d_buf, output_size);
+ free_sbuf:
+-	kvfree(s_buf);
++	kvfree_sensitive(s_buf, u.src_size);
+ 
+ 	return ret;
+ }
+-- 
+2.55.0
 
