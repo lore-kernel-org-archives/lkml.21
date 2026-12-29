@@ -1,84 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798554277;
-	b=BKVxxIvVrW6Y5hXPXI6EX/IicDWgxxwcs+sUtZFsA59HDFfnAjOddk7KIZGDZF+R9odk
-	 9Hbp97UyFyapK+j+1aFrhMeo+xyFPsc0rd/6rzzf6eHI5GkAaWP8zHbGaKfhHiFv4UhQw
-	 S9m1GKcjmmlFo/eokF7mIQJiRqNnYPDLi7GgFwIidq7Lj3v/tFoWFRVDFSFKQBzdsOwiG
-	 A72alxcn0YTFc4kt7bvBUCIxYPgWgwbqRwSC+xWXeHqhwZIn7IGefqC7jgEJboGwNEISA
-	 4hIKVcBuuVNtLBYMj2oHLyHz8mkNWNpE0eA+K1CweDckBW3zEhVvyT3RD2T43XxoYWA==
+	t=1798554352;
+	b=r8w7hRyFkLWMSZgakJno/XdtPj4gcTaeh/lxOg7+Cf/VhMFchwYJvyI1uquR70219lIr
+	 rH6G/pkJxhVmWUZ20vkgnQeqix0BsVqrxCcLW1hJ8li5HgJlakC/zQeJsppf1+d8SojsC
+	 U5wP2J4D+Zj3xdEtcJa2wy2C9yQtICyFoQsDnFgmTSTewT0lUti9yFyqCZL3n6Tk5vZ/v
+	 0HdtuUxPh40yOEwjXugTSD/Fu93M6lFi0hkqRdmU9vXB4vxtKxJ+CLmLYwOSmkJ6UaT3e
+	 HLyjV32TngW3IE6UzG6OOKFIUXsh0K6riMqOuyGlxzIo8+g4cSxV86rsfIyp+eregog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798554277;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798554352;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=LRbjIhL3jDrfhNThO4dRzZJipMlWWL7XdpjHzafp+94=;
-	b=z9IVEXsbtYS/WMfsnbyxkS16LgBUip3CPIfOXI1pa/r8jgiKTTL+MGbDIMepQD82CThk
-	 gbOuKYmYb0h49WXI6iLWLr6kNX3+oVivim7xV07V4nv4F7qFwoPcEf8CDl/7S0OT55vsY
-	 4JMcAiBgqAumfzfFQx7FRR5l3+sXqJOfM7muft0adAhT+WmiXfmMwtmA9Z62Pkm5uKXVR
-	 5AiojA6ZXKFgfpealUFOjmlfuQ4SD1Mvu35MeUpCYuZq2pn3yI2w/fkW9JvmbSzunVPnd
-	 4vr5CQWLhC4q2PmIZOurB6q1fOQXwJYkpkv2JIuhq2bEb8J7JXwHhTqJh4rKqwixZeg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=6UcFd38FgsNArBthueP2v3+iRcaMZzNzEvGWtfahe7o=;
+	b=r+vE8NesoqHdvFJmV8VKyAAyCOz6fM9SDL4tniHL+sHGFCUGzjHy2enuiCX39kGqTO+d
+	 SEruJClvtswoEhzSdlNraXJhXeu/uPl6WlMiC8azVRRQqA0oxveD1fYWVIb5agctcKSo/
+	 Q9+PSnkS7xxIOMmaz7BScBPQVLaEsCHGzZnSRMA+Je66RFYXiMY8SOM9PvXuDynUkyNvB
+	 4tQZL3DfITiSpij7rYBJMRLIQu23LBkPXGY7B56cOmVZ6LJoBxDSqHUrvy6MCSmCDrHBP
+	 gd0jnLsMEx7qM9vIH+Wz9D41KwO+fV8HLP/9ntedGDZblPpAvPvtcRrl1JvMAmOFY8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="DS6ug/x+";
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ec7Y9Ebm;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92BD8606A335
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 14:24:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92BD8606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9068606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 14:25:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9068606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=DS6ug/x+
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1a3c08d6928so7233095c88.0
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 06:24:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ec7Y9Ebm
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38d03109f4cso703244eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 06:25:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1798554275; x=1799159075; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=LRbjIhL3jDrfhNThO4dRzZJipMlWWL7XdpjHzafp+94=;
-        b=DS6ug/x+xQakaBCSvrD3HQ/9XPNwQf8gBAS5dCjV9F4aYSVjj+riz2pyz4+rCmzePl
-         ZjRFdVGMaEcmyH8aceTjEkLtBYWeC5IQLCsLTH4x+NRHOOCYTctPpEJPDBYYbbQZPm/9
-         Q8qhW3wAGG4/L4ydrPR2XU0cH8WLtv40Gx43k=
+        d=gmail.com; s=20260707; t=1798554351; x=1799159151; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6UcFd38FgsNArBthueP2v3+iRcaMZzNzEvGWtfahe7o=;
+        b=Ec7Y9EbmLamh5HfXzIxG40sGEJyfZ3FYB1FtQCRg9EcIPP79CDCJxC2kD8Sr/47/EM
+         czdr4d9k8Fh7rObjiRZb+t4Y4Cf26jAVG0zrZogC9iLgOLT6a7zXKhKe4517S5gH1hIM
+         5thFKyjToH7Hv/CLazBTzsTP+ahVD2rz+ySBkGbn2DfodI9fONw66LulDmwciWPzA932
+         Y62/WlKaJeavojpIVacDZm9B8o+F5gWrhpqrYEbxLKjDojNTahAJZZ8ybpyX7pgBwm7f
+         psTU1/dULiHWYmdamyIP7CydXYYiOvqAzlkuEv7g7Q2wgfX/pza6fwlWvrLmb6bO8laT
+         hK1A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798554275; x=1799159075;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=LRbjIhL3jDrfhNThO4dRzZJipMlWWL7XdpjHzafp+94=;
-        b=ZJns8l+5frgE1nlypKCIlqmnswuXjniRbVkVgwTvuaj2QUhhzi4UIlu0hBRZ26Bdwr
-         06h5nhCjRhU0oeizVxjh9si8l5kaa1Tmr4+SNk6jyvyOWaA7fC08zs1gM/0XqjbyEnOp
-         xmlDGE9nwVMDZ7m96ybpy5/aGQDtQ5N9yf5SuSiRU2G4g8U2OcXj2h6da34+yGbQYUU0
-         p9EPo1Z02JVxqvCoPks3mmIQ0yvi3X+hi0Z+w15iSb1EoHvRUHYXmOugDsZAlKsbIBLc
-         mb9HSbfLpcjdgGqkk/xQyt4Q15RFRbFF91ydh9UuQIUSs2NPfrZMYv7tGwtl4m/mLqrn
-         H+IQ==
-X-Forwarded-Encrypted: i=1; AL+hErFdR+S3wL7qg2m73N+ht+PCEBzklOLjXHegbSB16yIJ0ARsyYaPcC7nLT+32EtUS2gKOPpFgObPE5WHKXE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFiz+ehLIHZDw3sDQzWJtVhT+VncaEkiTTMhXDamIyJHUyNFbSt
-	Hz1dkfbitWA6sBTJNHVx4gChrn4JydFvuhw02BtrFXutTiTGadqFWhiO8f06TUBE7Q==
-X-Gm-Gg: AZFdTZfaeoNMjinMfWlfqb0hLlIIFQXfk/2LMU0/vxjPI9WBYchAAC3U1uhGz9IgnJE
-	F1X52BOnly52Cv+cJTZVv29mFUZG2MosnPIBM6MWWj8Mq6xmXNuMEb9cM3Hcjxqx1aNRjlYqJ6K
-	xltMJdqGxHBp18mLNT8xxtSJ/HgZK0Z6MXP+0eYnI+jUoDsJLRIR8J3xE3to3kBdBGfjiVwUXIp
-	HvXwHDmUHEPTBndHEWq0Ka+9fkv3a3bv1kcT8op8O2T2Ew2lTSyRuuni+/rAacj7l5IyKCAO1X9
-	wk4jxmcZrG8lbuCu7OEVecKdKh3HsOq4kuHc5DykdqHGOrYqY6G8hkRiW6+TLsJ+I5nfmAIRfOT
-	lOdAfas+bD4Id/hBfYVyeGBkmvo+cYS4FbTf3hiie+AwvYdqCgUFZIV5mIblCrmdTIr/mK/WcHV
-	BoeMxFaOCn3dDr+Wd1tkj7ifd8HUCvn/9yxiLU6ccQi2RcUfPkhbutOw6bgJ2MzA2LtCiizuVEE
-	IxbzUfNSP5VK/8ZH+jL8R7hsLwZk1FHbHhgj4qlkmG5AhFQMTmKiZESE3XsD1U7ZuYUOKDrLKwI
-	2DOog0P8X9l2nuD8pXzzqPm0vxMt6xwV3JsG+0lA3Z48D4Kum/yr7HSROHjaWktUb3Hr2gJYwjk
-	odKAUL6ruafiwIkILllB3eBjoj46aUvX4vm5Frg4w
-X-Received: by 2002:a05:701a:cc94:20b0:1b7:8093:dd0b with SMTP id a92af1059eb24-1c9b2109cbamr19987769c88.1.1798554275323;
-        Tue, 29 Dec 2026 06:24:35 -0800 (PST)
-Received: from fshao-cloudtop.c.googlers.com (244.140.236.35.bc.googleusercontent.com. [35.236.140.244])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm80935728c88.2.2026.12.29.06.24.31
+        d=1e100.net; s=20260707; t=1798554351; x=1799159151;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6UcFd38FgsNArBthueP2v3+iRcaMZzNzEvGWtfahe7o=;
+        b=Im32eeKXyjGVU9PN7sWwoouOMGE9BjIbA4mXH965lKr/JxL50+fF14T2tJv+3FEwJg
+         rpxJKCzzqQTOf73lEMV0HKyu6yhYnYV+sy3Ok+TZi6Mj84adhI11es+F8GTohEAtkKEL
+         QoIpi9G354uf3r4KThZQ5A1W6FnfsnuQMHD+2nqb+54ASZmbPBEvkyyuI+IqZHT45ztQ
+         avwl0bSvzpHkb9wfHQo0w1Tag2H/vCpZ6Gcgb7MueuJ67dTYlWsRQYzOS0liobShihia
+         cPIR6qkR+JqFnyU7Nz5ea67mBRDpGD8pd25FfpasGQJrVbWrK8kC/we6dEi1zLZLq1Uv
+         dwXw==
+X-Forwarded-Encrypted: i=1; AL+hErGnRoDwRLXttlAt5u1do9v7QodtIlS1goYdBi723KogmxFnp5vbsWGUJJSoH4wcLTin73pjgiDgY7GfmN8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG77nh0H5XmKbklQhpt23QBcrMGbH3SNT+JVvysOhrYRS02+hXR
+	K8MZhsyphqmJs1DTxGGS8Jmd/kXvJXi2HoVv1LKhpVd7H+FuS7zkh18h
+X-Gm-Gg: AZFdTZdcVp0kZMxICabLbsp8CwNyLHeuI7wQ48yT9dZj7+xDMah4YYw7LPGNS+ilLq2
+	BAofjWEuwqatR5FZbFKCz2+9uLzdMyBnnR2XZmhkubw8Lwbi599NyuZMttTJ56nghekceuslcFW
+	RVKzsm8WasQt7Fl9KYMpckvyImMS01GXjjIkn56gVfMOevO+nCEF71MJUeIAmpXDeU6o5gDmTHP
+	PnJjBgVFdpjpTAG0E09IJQSUPESaji8xU6aBKQ7xNwM4gTCcoQEiGKT3Z7HJ+PhXcwlMK93wSTn
+	aWk70+rStjq68qfmna4ulaFpIjghYD04rO+Os0pPJa2jhPzWNo9TUmLdH7QjCqBSsiAgZJPsLrk
+	Qn/jom5t6xdQNIpIyUf/t2bUIvGabQtz10hPn37KuoOcm5koxJIwv7KBaY7p5oh4v9RTDCDmSPT
+	VLzD7BBa6EPfid4M7L4l80cW4sG8pzG9PmXFNfJAoLuNeif+CoDuRyX6Tho2FT9RmM9Dd4Zqtv1
+	sCeEgxb5YWG6czCZ9P6htZJN3Owwt3qeLUfXw6XnyOc8OIoafTlg3SvoUuiWcEc80ptttao5j6a
+	f1xeeR7wgvPGipPfwR/sbFhkEnjG8/o7T2Zu/hJV8U33nkD7IsDg5L2bhok=
+X-Received: by 2002:a05:7301:5f07:b0:387:4ea2:b362 with SMTP id 5a478bee46e88-38b2783ca19mr34051601eec.30.1798554350840;
+        Tue, 29 Dec 2026 06:25:50 -0800 (PST)
+Received: from predatorphn1671 ([124.123.83.182])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm74172698eec.0.2026.12.29.06.25.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 06:24:34 -0800 (PST)
-From: Fei Shao <fshao@chromium.org>
-Date: Tue, 29 Dec 2026 22:24:10 +0800
-Subject: [PATCH] usb: xhci-mtk: re-enable host on suspend failure
+        Tue, 29 Dec 2026 06:25:50 -0800 (PST)
+From: Mathesh Velayudan <123v.mathesh@gmail.com>
+To: mchehab@kernel.org,
+	sakari.ailus@linux.intel.com,
+	dan.scally@ideasonboard.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: git@apitzsch.eu,
+	linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Mathesh Velayudan <123v.mathesh@gmail.com>
+Subject: [PATCH v2 1/4] dt-bindings: media: dongwoon,dw9719: Add DW9800W
+Date: Tue, 29 Dec 2026 19:55:25 +0530
+Message-ID: <20261229142530.553993-1-123v.mathesh@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261229091725.345469-1-123v.mathesh@gmail.com>
+References: <20261229091725.345469-1-123v.mathesh@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,64 +106,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-b4-xhci-mtk-rollback-port-power-v1-1-5e2dd1d8af9b@chromium.org>
-X-B4-Tracking: v=1; b=H4sIAInCM2sC/yXNQQ6CMBCF4auQWTuJTImNXsW4aMsgI0jJtCgJ4
- e5W3bzk2/xvg8QqnOBSbaD8kiRxKqgPFYTeTXdGaYuBjnSqiQh9g2sfBJ95QI3j6F0YcI6ay7x
- ZsTG2tfZsvHEdlMqs3Mn6e7je/k6Lf3DI3yzs+wcRvMupgwAAAA==
-X-Change-ID: 20261222-b4-xhci-mtk-rollback-port-power-437d7793b3af
-To: Chunfeng Yun <chunfeng.yun@mediatek.com>, 
- Mathias Nyman <mathias.nyman@intel.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Fei Shao <fshao@chromium.org>
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-If xhci_mtk_host_disable() fails, it returns an error without unwinding
-the host controller and port power-down. Because xhci_mtk_suspend()
-aborts on that error, the PM core skips xhci_mtk_resume() and leaves
-them powered down, causing subsequent xHCI commands to time out and
-attached USB devices to be lost.
+Add the dongwoon,dw9800w compatible string for the DW9800W VCM driver,
+which is register-compatible with the DW9800K and differs in its default
+VCM switching frequency.
 
-Explicitly call xhci_mtk_host_enable() in the suspend error path to
-restore the host state before restarting root-hub polling, and skip
-restarting polling if re-enabling fails.
+Constrain dongwoon,sac-mode to values 0..3 with default 1 for both
+dongwoon,dw9800k and dongwoon,dw9800w, matching the 2-bit SAC field at
+bit 6 of the MODE register.
 
-Fixes: 82dad9fb68fb ("usb: xhci-mtk: check return value in suspend/resume hooks")
-Cc: stable@vger.kernel.org
-Signed-off-by: Fei Shao <fshao@chromium.org>
+Also avoid breaking digital-to-analog across lines in the description.
+
+Signed-off-by: Mathesh Velayudan <123v.mathesh@gmail.com>
 ---
- drivers/usb/host/xhci-mtk.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../bindings/media/i2c/dongwoon,dw9719.yaml   | 28 ++++++++++++++++---
+ 1 file changed, 24 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/usb/host/xhci-mtk.c b/drivers/usb/host/xhci-mtk.c
-index 45ec1e98c287..37a19c4a4a8f 100644
---- a/drivers/usb/host/xhci-mtk.c
-+++ b/drivers/usb/host/xhci-mtk.c
-@@ -763,13 +763,15 @@ static int __maybe_unused xhci_mtk_suspend(struct device *dev)
+diff --git a/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9719.yaml b/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9719.yaml
+index 8e8d62436e0d..0b1f51e5603b 100644
+--- a/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9719.yaml
++++ b/Documentation/devicetree/bindings/media/i2c/dongwoon,dw9719.yaml
+@@ -10,10 +10,12 @@ maintainers:
+   - André Apitzsch <git@apitzsch.eu>
  
- 	ret = xhci_mtk_host_disable(mtk);
- 	if (ret)
--		goto restart_poll_rh;
-+		goto enable_host;
+ description:
+-  The Dongwoon DW9718S/9719/9761 is a single 10-bit digital-to-analog converter
+-  with 100 mA output current sink capability, designed for linear control of
+-  voice coil motors (VCM) in camera lenses. This chip provides a Smart Actuator
+-  Control (SAC) mode intended for driving voice coil lenses in camera modules.
++  The Dongwoon DW9718S/9719/9761/9800K/9800W is a single 10-bit
++  digital-to-analog converter with output current sink capability, designed for
++  linear control of voice coil motors (VCM) in camera lenses. These chips
++  provide a Smart Actuator Control (SAC) mode intended for driving voice coil
++  lenses in camera modules. The DW9800W is register-compatible with the DW9800K
++  and differs in its default VCM switching frequency.
  
- 	clk_bulk_disable_unprepare(BULK_CLKS_NUM, mtk->clks);
- 	usb_wakeup_set(mtk, true);
- 	return 0;
+ properties:
+   compatible:
+@@ -22,6 +24,7 @@ properties:
+       - dongwoon,dw9719
+       - dongwoon,dw9761
+       - dongwoon,dw9800k
++      - dongwoon,dw9800w
  
--restart_poll_rh:
-+enable_host:
-+	if (xhci_mtk_host_enable(mtk))
-+		return ret;
- 	xhci_dbg(xhci, "%s: restart port polling\n", __func__);
- 	if (shared_hcd) {
- 		set_bit(HCD_FLAG_POLL_RH, &shared_hcd->flags);
-
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261222-b4-xhci-mtk-rollback-port-power-437d7793b3af
+   reg:
+     maxItems: 1
+@@ -69,6 +72,23 @@ allOf:
+           maximum: 15
+           default: 0
+ 
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - dongwoon,dw9800k
++              - dongwoon,dw9800w
++    then:
++      properties:
++        dongwoon,sac-mode:
++          enum:
++            - 0   # Direct mode
++            - 1   # LSC mode
++            - 2   # SAC1 mode
++            - 3   # SAC2 mode
++          default: 1
++
+ additionalProperties: false
+ 
+ examples:
+-- 
+2.56.1
 
