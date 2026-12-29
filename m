@@ -1,90 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798512647;
-	b=XsbHz/xOoaKILtAsSwgpSxpDm3DXmLcO+U+fPYxadv726KQlR6vl4tOOH08Fv+dJWzwS
-	 I/VWYbPo2lBWSAyNBJc5LbQ9WRKQzb/2FmrVV9/Fvzg/DPCS+W9tArg/1/4toHjxWlrz1
-	 hDAAPDlKH+Ow127cU6MXU1iQERUtI4P8pOzeEVRui3jURWXulSnJnD6X1IqfrwinnR6Ex
-	 qJPr5LJ6UrPxhPadMRBQ2+mRXc9fHVpfv/5OpbDtMs1oDur/UcTXKrqr0NP4its6aJsxg
-	 FLwyEGP18hgRZnZNbU54a6EXGeulFzp9YS+gpUfZ/ekoHkP+oJjzJeO+ECnuN8lpjMw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798512647;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=bD6YgHK8Qd2mq/KyJc9xovpetbDGozvcDJf6K6+ggKI=;
-	b=TvrtqlS1FDwSKIP+mKOLDa0QcYbw7qAThDAAa88XbtWMuQ3s0lzjs3qmT9T4JPXB72Vd
-	 EZGLHrbwpUhREOsgyNZeNxcP+pLh853cukkZ1bVolUn+IvKsGlQlM5hWFM0SbjtQqyLGr
-	 bsUIQIzko7ToM9sh2mkOnJNjqUL14eiyMDeWkudy0/U+a+V50no9uhGf3nMU+XGkuWPfW
-	 k5pKa9Ad7JEHsadcCjAhKDF2/dFympWplYCXpMuiKUZbbBPD8K4ko8loemxPVICNfN96U
-	 bWQKUjooAXzF4LeOSLoUskl5GvdLDvpGVNeSXSRhMgzj0bU020cKZ5jXCHI6dMD7UOQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vDo1yGXG;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.5
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798512707;
+	b=3XC5mHvBgo4mo79iFWUi2QBuHYS/LyYDB3SVfEKOSnxBgwXJIYxbX7tnj+4KQu0ZIW7H
+	 xNLS7Nfm5kjKGvlCfxojzMC4PDd+CyL9PLXg17sujrsO4O5oEns/r6fQcFsreIqmu5d8m
+	 /lVxFhrmn7YYtSiiKqGUhQam4RQQep8PCysKpTKOfIDcvUy4JWihkj1ypN0QzXlBSYEqP
+	 MRBEb2L57vMCYhhjmWiUSbRwV11mN7mqRNV9IaV6dujUhyKjoDeeTUGuCkeh4+jWX2Lne
+	 ADtbzmdC5epcqdg+XPSuuRyowzGDKFyhsXUWxprVDM5Y1ZsFQy7xMuvHmA8TRfkQgQA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798512707;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=hA140l8hs8cArV1VUzB52hkHI8ev0W++ILIsQRcszNc=;
+	b=P6trWsAiueSmkuAanfJd9r3abUhsduk7belpA4HA+lprhXUDSbln6oY5yTA9DOibJZg8
+	 nqBIelEm+ctJoxfpJrmbaYSWac9DNWtazvIPIKJBqLAiOT8eynVo9FtERGxynhAropuYk
+	 /KqL3f48ugKjVLgLRySdy787L38yci7KP0LNsLwvNLt1yRbRvkeQtYig5mjnb3SMEDskA
+	 395Kfr+lsM9QL5z+ITOFfSarO1WfQ+ZishLzBcEEYrO7svmGUW5jKYpPVr2uskbe457Hb
+	 TiwCAQ1mBJJeyrupHCkgoXb2DUlg+75FoSBZhUj366ox2XTKLghjI6W30tKkHUYnMpQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=L0ngSpYN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.5
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013005.outbound.protection.outlook.com [40.93.201.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D1C4606A335
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 02:50:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D1C4606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5581606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 02:51:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5581606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vDo1yGXG
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8dfd7870927so3415951b3a.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 18:50:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798512647; x=1799117447; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bD6YgHK8Qd2mq/KyJc9xovpetbDGozvcDJf6K6+ggKI=;
-        b=vDo1yGXGc3ZMta3bpfgU1KjLgPW0J4TI/GTm046x0ZVWnnna9QHsLLn0fXHgJIRf0Y
-         /3ZGYm/T3pB1WcRlQ7N8nM/M1XNuIcZ/yvdBuw5DgTc3P91Bz3shTVcAhjqnzDOysTJ6
-         9ECia2GvLVKRoTVA04zrFcLlyQ3Jq8f1Isv+WE8vqC3KmcP08lpCNYQdCJAuwa7xUURC
-         ug8Ey/zfJ20sB6sFNXXdDyCtQylDhdgQqQ3lUQZ7guAQZ4XqJNps0GcMyr84P2xmrk2n
-         wBhXWPLpmlzvpZTxyz+/TpI6rA7FcPWD0piV8Ad/QRLnNQg0YzNQjntjGxE7ziZm54lO
-         c7Bg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798512647; x=1799117447;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=bD6YgHK8Qd2mq/KyJc9xovpetbDGozvcDJf6K6+ggKI=;
-        b=lt0KzFG1eGL71DWyZLmjKWACRMRxG63Bo68Ls8ig3ZLanB7/5zhXXr6I/obED7P1zC
-         waFsb0h1aqTtCSQfADJZ1WHrO6dRk4JOpL8ruvOSUduYugR3RCEM0aAaZuVLnUidkLY9
-         kcCX9bP36CGaeCRyfUcllEkQ/krcCqChHkzjxuKRlDUv6cYO11Sw+N9dMrW+PRC1dZFm
-         slcQPMHlnWY4lWdIRpRK1P4Q3S4vj/XNmN9IOIzvuYYWbwcvg8JONaN9lsguUK73uPiG
-         c2sb4jdbPB7zPtqxhKNKn8Q0hAdG3Xd+jlubvO3dlbbnxzga/9OesztH8O0jgWS6Ptn0
-         pr0w==
-X-Forwarded-Encrypted: i=1; AL+hErGeysVnvGitB4w+wpO1xdFeiIPULqg3OsiDN2h4vkEfdE/4p7E9kIcW6oqayNzA+tE0WBlDLDY1aLefnXA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF/N+qSKW8NPxyKOP0tu8Gt/KOWUlnZpy4BLE04Jmx6p9BcglfF
-	lgio39m0/Wm1obJTgjL5nHp00WoFvjFCsL+2bvit0d7ozt0SFWrh8vrY5wb5a0VaQa2BIA==
-X-Gm-Gg: AZFdTZcxWAM+ntozF1G4vL3aYpZ3z7ILcBqYm1PRpl2pF118lQrXsXTh4qMEKInVNFO
-	VpHNdeVs9/JEQ6SFZnjPqIpQksNxAFi0Ea4HR8edzwKlxkmtDU3wh1ipqlhoew9d0rT7wiJBqXw
-	NQDqT/TzGJWlrhPwVh9lDYcZGde8PeTlX0twcQifohe4x9ieew4ju4ZI76cyCZlEpoMafhgZ+ne
-	dXY2c9Qc7F93eJ167wDY1UnMS+AoHRFyop2Zz3dvCyRMtt4F3/46V5ArESDFjsTokp6zw8KHgI8
-	PO+UYwGN0VCK+TEYfKIuhuralFmcbMrTfqeYEeWnl4q6YRtKJTXgvtxR2+T6GdZEBjgDbnu7j7F
-	2W1/FWeIqvvjdou7GR6LwzofmwBeEesSU7kOOQcLjLGxvjrocL0JS199hrdFy7rwsLw4YVhS6m4
-	KBYgVNZiNONZViZy2m+5pVLSN1yuzR5FlpYFnFKsV0l4lwPXo8ojWJyziQEcFHAeoQRJHaePVow
-	rUUZaTop9NZS8rgkkzvpJzTN6vc22MY6zK0xSJPgl8XCmHT5/rMzxuH/BEVn0NhEc8t3tXb4avj
-	wxqCFvLHDFRGELSMiLCPMimxiP8YJ8Olq95WF1Yp1tzpOTWIC/TVE9/+
-X-Received: by 2002:a05:6a00:1704:b0:899:21db:3f6c with SMTP id d2e1a72fcca58-8f274c09440mr16666498b3a.1.1798512646638;
-        Mon, 28 Dec 2026 18:50:46 -0800 (PST)
-Received: from [192.168.1.10] ([129.225.209.75])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2460987basm20982607b3a.3.2026.12.28.18.50.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 18:50:46 -0800 (PST)
-From: Taiqi Ding <yinshibai114@gmail.com>
-To: Johannes Berg <johannes@sipsolutions.net>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] wifi: mac80211: reject unusable rate mask when starting
- AP, mesh, IBSS, or OCB
-Date: Tue, 29 Dec 2026 10:50:31 +0800
-Message-ID: <179851263148.33968.3480872303772565333@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=L0ngSpYN
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ASd6ehf+ZBUCSSN7VvfSptNrXq6iNXsCOEmluo4Bn5cfbwB/MB0T7sOzXV9W/J6kS8B0ERUdEh31wUL4j1zM91Cu4XITHuYG91n2kU0TnM1lAv6GQ+T1YBc6HXGjAzJHY/9GDAQidjnGSP2Tku5HpJ+xJUFSoGg7LGRcVqWe8AwU3UUnSIQ08zWZ8Xd8V/OKjAkrmGr08tjugQUUUOnOisL9YIywv1rWRR/1tT7++AR05FfSCDGggDNg6Qz4lVtuiJ1MiCnBsGY7aNLh3p+pA6nWmfI0+RDxOXAq2m5I03b4jvFbvEvkvlXI/NfSMggnTSPf4i5RYu3Rmc+Nokbtfg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=hA140l8hs8cArV1VUzB52hkHI8ev0W++ILIsQRcszNc=;
+ b=P52ymp9N40m7Jn5jd8l7wMnSpCjbp9t+VpPPy64AdTwHzEfhLGLxMMVY0YTyABvmuBHB7KSTSVx6SGyPk8AbtPBzSe0LJHNIjQFGh/7zlKrNulbapTaqUEhTkQyT8pq6HDSyCmF73GD4kv3K8tUqGr1lfv1ApwhlQPJ8yVSYnYtvvNA+94sZJoepHLOB1bfgsvGVSdYOZUrxCX4Y/OdgIfGUrdfEarqB0eG/ejsfWBCTAuCnnbb2XcXkByOL0TKjgMKnEa+dc51cL0soRcd2rfsNkWLRajxN4dbeFbo5hLMfYqVB22Rfti4reMMGUdgoEMTce8eC8CD9wn07JHyE6w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=hA140l8hs8cArV1VUzB52hkHI8ev0W++ILIsQRcszNc=;
+ b=L0ngSpYNYckWt6tU/KrQl/i6NrKejSaRz6wasvNVwiS9IPqJ1qbPXaqjHmmQiyKTSKXuzoEFCw3hEbX69rqeDsbt9RXdi18hyHkuMZcYhuScW58VbCtMs8YBFJ3KaTCiovEkpwK3PnoqiAxL37dHAg1xmGYBiYVEPHo0Wf9nXc7iApjCdXUIsv1X7+CCOK/vsTUpEWBN1UYRnxlQs4Fqe2cjKF4mkN1mRgm6B9zLYVCDrst56Wsa9j+cNitspbWXzUhOsW8ekXCR1X5ybi6GL3HkFlP/q/AOvhnxiKbIglfa5eGuxqlacI5SV4CaPnCjsUbEJa5S/bWUFdjoW08xbw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SA1PR12MB5614.namprd12.prod.outlook.com (2603:10b6:806:228::7)
+ by IA1PR12MB6458.namprd12.prod.outlook.com (2603:10b6:208:3aa::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Tue, 29 Dec
+ 2026 02:51:43 +0000
+Received: from SA1PR12MB5614.namprd12.prod.outlook.com
+ ([fe80::1a0c:e9e8:f3a5:d9d6]) by SA1PR12MB5614.namprd12.prod.outlook.com
+ ([fe80::1a0c:e9e8:f3a5:d9d6%6]) with mapi id 15.21.0731.011; Tue, 29 Dec 2026
+ 02:51:43 +0000
+Message-ID: <133f5d61-91c6-44f9-9059-90bb12a334a0@nvidia.com>
+Date: Mon, 28 Dec 2026 18:51:42 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/5] gpu: nova-core: gsp: boost clocks when booting GSP-RM
+ on pre-FSP architectures
+To: Alexandre Courbot <acourbot@nvidia.com>,
+ Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>,
+ Eliot Courtney <ecourtney@nvidia.com>, Zhi Wang <zhiw@nvidia.com>,
+ nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org
+References: <20261228-gb-clk-boost-v1-0-d420211c3024@nvidia.com>
+ <20261228-gb-clk-boost-v1-1-d420211c3024@nvidia.com>
+Content-Language: en-US
+From: John Hubbard <jhubbard@nvidia.com>
+In-Reply-To: <20261228-gb-clk-boost-v1-1-d420211c3024@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SJ0PR05CA0017.namprd05.prod.outlook.com
+ (2603:10b6:a03:33b::22) To SA1PR12MB5614.namprd12.prod.outlook.com
+ (2603:10b6:806:228::7)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,306 +103,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB5614:EE_|IA1PR12MB6458:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4decf876-70f2-4807-8f7f-08df6556abdc
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|376014|261223233116899003|1800799024|11063799006|56012099006|4143699003|261009223027099003|22082099003|18002099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	TlGbsL3W3JMIgX9bFHrDOa+NS37gy8DyQURvsO6RQxLfeOWKVbkzrXnAQ6eP3x1h5caOjKyeMnzDLOypL79l3aXz/iayA+dPKDndRD8Ghvy/C4EhgTLV4bH0hzJaU46dkSJG+ptQ99CDBScU/OWeezMxkds7G2tYwvTVy0OpYMSxCuVCzKZmncZVpeSz98sDMIt2bIBUJhNcSrVmSFG90W7co1kjTDNtQjCfxTM39P21lKgqIXb8Zwk/MHlsENY8IPZOoOcZDy0sdHAbOtXaUp8P0fD0qUMyuxkUTufYMovACAkvSw46Iw1BdTsUdu/N9ZnqcOnJoYuBkFWF33AJX3e505riaC2uDFJDw8EZGn9fOXcyGoI/W4TPjej0b2kBfRXCLEdbQz1m+vuhVrUFCPEf0r70bGek0qrFvmwo4v3COHJ2fcCnMR/jCT0ZKmvgNlT/Cbf1Pj/u4Yy7hpwd3ycnUqBTWkWO0VnPEwKzole+Nu1NyUgcopkgoysPNs27WACt0uIX5LLuccOz2AksxNoCGD3QzU40ndrb6ihvu1PXcbp18f88s2VKpJDPAELtH7YHBLrofAm/GQeNXVMRSKqDeegBYvbZYrEU0qeLDktGWuZU3SIuHrF5i3TfU9VmTiS4Wk63QZbnBmJF6gHUi2jdZaKaS92b5HBQRD1HGVk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB5614.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(261223233116899003)(1800799024)(11063799006)(56012099006)(4143699003)(261009223027099003)(22082099003)(18002099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?SU1rTlQvZ0o5czZ4TVljbldRNmh5ZTVXMEpDMDB2QXNHSjFRK1RKWFRLT21U?=
+ =?utf-8?B?MmNsdHRGNC9yc3ZVMWFmSmxvUWNCVXpSZDNDMDFkb0plNXFCVUFETWZndDZP?=
+ =?utf-8?B?MGZKSDNudXBaalhZSVBDakdmeG5ZUmVDdVRDcGpLdS9JWVYvT29Wckg3dGtm?=
+ =?utf-8?B?aWp6NDFpTnVMekMzaHcxT0grNFJIbHE2ZkhtVlNLK0dvd01rczZkM0VTeSts?=
+ =?utf-8?B?OXFFZjByd3V5M1JVTTdrSGxWT1g4Q1pYSEZibkIrK0ErY0d5VkpESnF5Z0M3?=
+ =?utf-8?B?c3RKLy9SckFmREV1UFNpS0wzR2thYlB3c1c2OVUwL1NWVWpaRGZCdm0zMzlZ?=
+ =?utf-8?B?SEplRFZLcVJueGVYQlpNRTlxbWVtWnpndk9QYnlxYVBBbHJGeVB0Q1BYeDVo?=
+ =?utf-8?B?Ly9YV05GekRNNUMzT0duL1JXUE8zL1ZFbVN0Umt1S3k5ZVdpTFdqOVNNSnhZ?=
+ =?utf-8?B?Ym52TEFkM0NsUldwRzZsZlJDd0RNNlBRZmNDOWh5T3dCMHB1U0JmQjZwYUZP?=
+ =?utf-8?B?UFNEMGJFTHl0VjlSMmJaYkNESXNURlE0WDhJRzEvOFpnSkxzS0MrYnhkc2ZR?=
+ =?utf-8?B?Wm10cHpWRzVqMHp1Sm5uamtsMXdsbjdTVU9pSTNXZkpVc09CMnhiQXJDRWIz?=
+ =?utf-8?B?c0RQdDVhN21UbVFFRGw4c3J0SEI5K2E2OWcrWFFTWStyRFptSnNyRmVLdVIv?=
+ =?utf-8?B?NW9qdk9LUGxleUNIMFFBTm1kMmNaajhGanZuUFJhWGlmM3Zsd2FDY2VLRlRh?=
+ =?utf-8?B?TE1mRC9EaWpoSTJsSSs5RkYxaWYxdTRaUXJINzFMQ2haVm1Pclpoemo5RUJK?=
+ =?utf-8?B?cCs4d2d1WnlMYzBUdFpOZkErZmU3RG9PZ2R1VU0vbEF1V016Ym1sMFEzS0Qw?=
+ =?utf-8?B?d3Q1K01JODhNUkNab0NzbTd1eHczQXhTWUl0cmFaaFZ1UGJQWW1zS2FGMXdM?=
+ =?utf-8?B?amZVODlSQzQySFo2bXY2bUdiTEhWVEw4VkRXbE1XOVp3dUZBWUNLSndDeUhL?=
+ =?utf-8?B?QjhEQkhUTVIrZ1BKUU1JNVhPK3dtQXhYbzJ2VndhaU5BR2czeWJubzAzM0Fp?=
+ =?utf-8?B?MWZpNGNwcnFlVFBjbEZIVzVGaU84emxmeEJsSDVheGdGN3ltc3p1R1NQSXdC?=
+ =?utf-8?B?aEk4LzB6ODQyblZxQ1YwOGkwTVc5M2k5V3dDbUVGMjB4VGo0ZjdZdXNSTjds?=
+ =?utf-8?B?MFQzbkowem9JQ3Avem5QbG9pdmg2akFMZVhRbjdvbEVjaGt2SEI4N2JXaGpK?=
+ =?utf-8?B?L3Zpejl4cFRzbkV3bFpQTnFiQTNCWkFHMDg4NU5zR1pMN285WlR2S05UR2M1?=
+ =?utf-8?B?RzdNNExKYkc3VStHbmJnNVg4WkJaRkJCWHRjWVdYczFsZWR1MFFqN2tCM3dx?=
+ =?utf-8?B?bWs2SnFaTmFoZVI1NzZuR0lqNlA1QkJJOUdqaUdBSkpWR0pDSU9KM21ta2Ns?=
+ =?utf-8?B?U1EyYThPQkQ2NTBEMWJvcjFZSmJkZzB5emhqYnVHbk12UjBPSVl6a3llazI0?=
+ =?utf-8?B?MmZnaU92QWdZRW1Ydzc3VnZNQkIwb2Y0eVBFdFZuRzl6bGFkd0VpbUppbStt?=
+ =?utf-8?B?SEV6ZE0xNG9IK1J6bFVNWVBBKzZGbkd0NEw1OU94dnUrajRhWHU0N0lPQ0RS?=
+ =?utf-8?B?YlRjT2w4dXM5TzZVYTFXTkozVmQvVVdWNnhITmhOeTltSGtEUDJaRDlUYUdH?=
+ =?utf-8?B?RWN3eXMwcWI4aXcwVzNUdUMzV2pVcHJWeU53Y1BHNWptS1VoOWFZQ2FvTmVK?=
+ =?utf-8?B?aTA2V1UrZEdSTnRKME5XbTdPN0U0eEc4TUc2YUpET3pwZHpxaURMdEV3RW8w?=
+ =?utf-8?B?SzZrV1YyaWRFL0NBZjZ4NS9oOXlSbFR3aHl1aFpFUm1GOWdHMUNDc21VZ3FH?=
+ =?utf-8?B?OXlZVHdSRkZ6Z2ZUb21yWFByZGt5aGNUR0c2S2E2YkdpZ0daQXBiRGhJVWlY?=
+ =?utf-8?B?clVnM2hadzl0Z2wyM205UGIxdVVqNXgwKzJNblhvTUVKeUQzelJRL2ZUUXBK?=
+ =?utf-8?B?RllJb0RQdStHUGFvaEkzL2RmeWh0amozVUg3NFNZc1R4RFpBQjZrZExteUJJ?=
+ =?utf-8?B?akJVSG8yOVF5Y0FjRHl3cUJqcFBHc01qZzlBVzE5OHY4azVhcW93UU0xeWxR?=
+ =?utf-8?B?MFRkOUlLUWNQWHNZSThXZ01neDFVQUhTcmVORDRudDZ4L0tLS1RVVUxRUlZ3?=
+ =?utf-8?B?NzRSNjVlTkJESGNiazVHUUorT3RmeXUvODRQZkx5ZEJyZkl4QlhXYThyWGdH?=
+ =?utf-8?B?QnQwdURuMUQyYzEwQTRMa1JjZUdWRUxUdjlsaU5IcVl4cmJPMTVxWWt1M3E5?=
+ =?utf-8?B?LzR5dXM5VG9NLzRXTWxVTHh6UW1uYXpiNjA1bkhKeEtyMzF6Mk4wQT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4decf876-70f2-4807-8f7f-08df6556abdc
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB5614.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 02:51:43.6401
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: S+CPlLQJEh/RQep+GWBCzmXA4/xRgPj8LdpJsu0vSudCRaLunqDDEGpYaT9nPSgjSouiDzYx7adzZpb6c9YXgA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6458
 
-Commit e8e4f5280ddd ("mac80211: reject/clear user rate mask if not
-usable") added ieee80211_check_rate_mask() to reset an unusable user
-bitrate mask when associating as a station or updating basic rates via
-NL80211_CMD_SET_BSS, and validated active interfaces in
-ieee80211_set_bitrate_mask().
+On 12/28/26 6:25 AM, Alexandre Courbot wrote:
+...
+>  /// Structure passed to the GSP bootloader, containing the framebuffer layout as well as the DMA
+>  /// addresses of the GSP bootloader and firmware.
+>  #[repr(transparent)]
+> @@ -162,6 +172,9 @@ pub(crate) fn from_ranges<'a>(
+>              frtsSize: ranges.frts.len(),
+>              gspFwWprEnd: ranges.vga_workspace.start.align_down(Alignment::SZ_128K),
+>              gspFwHeapVfPartitionCount: ranges.vf_partition_count,
+> +            flags: GspFwWprMetaFlags::zeroed()
+> +                .with_booter_clock_boost(true)
+> +                .into(),
 
-However, an interface that is UP before starting operation (without a
-chanctx yet) accepts NL80211_CMD_SET_TX_BITRATE_MASK with an empty
-legacy rate mask (for example when HT/VHT/HE/EHT are supported). When
-the interface subsequently starts AP, mesh, IBSS, or OCB, the unusable
-mask is never rejected. For AP beacons, ieee80211_beacon_get_finish()
-falls back to sdata->rc_rateidx_mask[band] == 0 and triggers WARN_ONCE()
-in __rate_control_send_low() ("no supported rates ... in rate_mask 0x0").
 
-Moreover, ieee80211_set_bitrate_mask() only checks sdata->vif.bss_conf,
-misses pending IBSS configurations without a chanctx yet, and fails to
-fall back to all supported legacy rates when basic_rates is zero.
+This needs to *not* do the boost on a particular GA100 SKU that is known
+to not be able to handle the boost. Open RM shows which one it is, in
+kgspPopulateWprMeta_TU102() (kernel_gsp_tu102.c):
 
-Add ieee80211_rate_mask_usable() to check that a proposed or configured
-legacy rate mask overlaps basic_rates (or all supported legacy rates on
-the band when basic_rates is zero), skipping NL80211_BAND_S1GHZ since
-it does not use the legacy rate mask in __rate_control_send_low().
+    if ((pGpu->idInfo.PCIDeviceID == 0x20BB10DE) &&
+        (pGpu->idInfo.PCISubDeviceID == 0x14A110DE))
+    {
+        pKernelGsp->bBootGspRmWithBoostClocks = NV_FALSE;
+    }
 
-Reject unusable configurations with -EINVAL instead of silently clearing
-the user mask:
-- validate before mutating state or acquiring a chanctx in
-  ieee80211_start_ap(), ieee80211_join_mesh(), ieee80211_ibss_join(),
-  and ieee80211_ocb_join();
-- skip discovered IBSS peers in ieee80211_sta_join_ibss() when their
-  band or basic rates are incompatible with the configured mask;
-- validate all active links and pending IBSS configurations in
-  ieee80211_set_bitrate_mask();
-- reset stale link_conf->basic_rates on AP start and OCB join.
+Decoding slightly for convenience, that's device 0x20bb,
+subsystem vendor 0x10de, subsystem device 0x14a1.
 
-Leave ieee80211_check_rate_mask() unchanged for station association and
-NL80211_CMD_SET_BSS where the peer or BSS changes basic rates after the
-interface is already active.
 
-Fixes: e8e4f5280ddd ("mac80211: reject/clear user rate mask if not usable")
-Reported-by: syzbot+c08a37bdf16a0f4e0e39@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/all/6b2c25dc.17e21be8.380889.0512.GAE@google.com/
-Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
----
-Changes in v2:
-- Reject unusable user rate masks with -EINVAL before mutating state or
-  acquiring a chanctx instead of silently clearing them in
-  ieee80211_check_rate_mask(), as suggested by Johannes Berg.
-- Keep ieee80211_check_rate_mask() unchanged for station association and
-  NL80211_CMD_SET_BSS.
-- Validate all active links and pending IBSS configurations in
-  ieee80211_set_bitrate_mask(), and fall back to all supported legacy
-  rates when basic_rates is zero.
-- Skip incompatible discovered IBSS peers in ieee80211_sta_join_ibss()
-  (returning bool) and clear stale basic_rates on AP start and OCB join.
-
-AI assistance: Antigravity/Gemini assisted with reviewing the v1
-feedback, refining and validating the v2 patch (including QEMU x86_64
-mac80211_hwsim tests and the syzbot C reproducer), and drafting the
-changelog.
-
- net/mac80211/cfg.c  | 37 +++++++++++++++++++++++++------------
- net/mac80211/ibss.c | 21 +++++++++++++++++----
- net/mac80211/ocb.c  |  4 ++++
- net/mac80211/rate.c | 24 ++++++++++++++++++++++++
- net/mac80211/rate.h |  4 ++++
- 5 files changed, 74 insertions(+), 16 deletions(-)
-
-diff --git a/net/mac80211/cfg.c b/net/mac80211/cfg.c
-index 9d7c03b6a..a8528c1ba 100644
---- a/net/mac80211/cfg.c
-+++ b/net/mac80211/cfg.c
-@@ -1803,6 +1803,9 @@ static int ieee80211_start_ap(struct wiphy *wiphy, struct net_device *dev,
- 	if (old)
- 		return -EALREADY;
- 
-+	if (!ieee80211_rate_mask_usable(sdata, params->chandef.chan, 0, NULL))
-+		return -EINVAL;
-+
- 	link->smps_mode = IEEE80211_SMPS_OFF;
- 
- 	link->needed_rx_chains = sdata->local->rx_chains;
-@@ -1976,6 +1979,8 @@ static int ieee80211_start_ap(struct wiphy *wiphy, struct net_device *dev,
- 			params->crypto.control_port_no_preauth;
- 	}
- 
-+	/* SET_BSS supplies the basic rates for the new BSS. */
-+	link_conf->basic_rates = 0;
- 	link_conf->dtim_period = params->dtim_period;
- 	link_conf->enable_beacon = true;
- 	link_conf->allow_p2p_go_ps = sdata->vif.p2p;
-@@ -3632,6 +3637,10 @@ static int ieee80211_join_mesh(struct wiphy *wiphy, struct net_device *dev,
- 
- 	lockdep_assert_wiphy(sdata->local->hw.wiphy);
- 
-+	if (!ieee80211_rate_mask_usable(sdata, setup->chandef.chan,
-+					setup->basic_rates, NULL))
-+		return -EINVAL;
-+
- 	memcpy(&ifmsh->mshcfg, conf, sizeof(struct mesh_config));
- 	err = copy_mesh_setup(ifmsh, setup);
- 	if (err)
-@@ -4440,6 +4449,7 @@ static int ieee80211_set_bitrate_mask(struct wiphy *wiphy,
- {
- 	struct ieee80211_sub_if_data *sdata = IEEE80211_DEV_TO_SUB_IF(dev);
- 	struct ieee80211_local *local = wdev_priv(dev->ieee80211_ptr);
-+	struct ieee80211_link_data *link;
- 	int i, ret;
- 
- 	if (!ieee80211_sdata_running(sdata))
-@@ -4448,23 +4458,26 @@ static int ieee80211_set_bitrate_mask(struct wiphy *wiphy,
- 	if (!(sdata->flags & IEEE80211_SDATA_IN_DRIVER))
- 		return -ENETDOWN;
- 
--	/*
--	 * If active validate the setting and reject it if it doesn't leave
--	 * at least one basic rate usable, since we really have to be able
--	 * to send something, and if we're an AP we have to be able to do
--	 * so at a basic rate so that all clients can receive it.
--	 */
--	if (rcu_access_pointer(sdata->vif.bss_conf.chanctx_conf) &&
--	    sdata->vif.bss_conf.chanreq.oper.chan) {
--		u32 basic_rates = sdata->vif.bss_conf.basic_rates;
--		enum nl80211_band band;
-+	/* The per-band masks are shared by all links. */
-+	for_each_link_data(sdata, link) {
-+		struct ieee80211_bss_conf *conf = link->conf;
- 
--		band = sdata->vif.bss_conf.chanreq.oper.chan->band;
-+		if (!rcu_access_pointer(conf->chanctx_conf) ||
-+		    !conf->chanreq.oper.chan)
-+			continue;
- 
--		if (!(mask->control[band].legacy & basic_rates))
-+		if (!ieee80211_rate_mask_usable(sdata, conf->chanreq.oper.chan,
-+						conf->basic_rates, mask))
- 			return -EINVAL;
- 	}
- 
-+	/* IBSS creation is asynchronous and may not have a chanctx yet. */
-+	if (sdata->vif.type == NL80211_IFTYPE_ADHOC && sdata->u.ibss.ssid_len &&
-+	    sdata->u.ibss.chandef.chan &&
-+	    !ieee80211_rate_mask_usable(sdata, sdata->u.ibss.chandef.chan,
-+					sdata->u.ibss.basic_rates, mask))
-+		return -EINVAL;
-+
- 	if (ieee80211_hw_check(&local->hw, HAS_RATE_CONTROL)) {
- 		ret = drv_set_bitrate_mask(local, sdata, mask);
- 		if (ret)
-diff --git a/net/mac80211/ibss.c b/net/mac80211/ibss.c
-index 69c462c71..079c32afa 100644
---- a/net/mac80211/ibss.c
-+++ b/net/mac80211/ibss.c
-@@ -375,7 +375,7 @@ static void __ieee80211_sta_join_ibss(struct ieee80211_sub_if_data *sdata,
- 	cfg80211_ibss_joined(sdata->dev, ifibss->bssid, chan, GFP_KERNEL);
- }
- 
--static void ieee80211_sta_join_ibss(struct ieee80211_sub_if_data *sdata,
-+static bool ieee80211_sta_join_ibss(struct ieee80211_sub_if_data *sdata,
- 				    struct ieee80211_bss *bss)
- {
- 	struct cfg80211_bss *cbss =
-@@ -434,6 +434,10 @@ static void ieee80211_sta_join_ibss(struct ieee80211_sub_if_data *sdata,
- 		}
- 	}
- 
-+	/* A discovered IBSS can use a different band or basic rate set. */
-+	if (!ieee80211_rate_mask_usable(sdata, cbss->channel, basic_rates, NULL))
-+		return false;
-+
- 	rcu_read_lock();
- 	ies = rcu_dereference(cbss->ies);
- 	tsf = ies->tsf;
-@@ -445,6 +449,7 @@ static void ieee80211_sta_join_ibss(struct ieee80211_sub_if_data *sdata,
- 				  basic_rates,
- 				  cbss->capability,
- 				  tsf, false);
-+	return true;
- }
- 
- int ieee80211_ibss_csa_beacon(struct ieee80211_sub_if_data *sdata,
-@@ -1131,7 +1136,9 @@ static void ieee80211_rx_bss_info(struct ieee80211_sub_if_data *sdata,
- 		ibss_dbg(sdata,
- 			 "beacon TSF higher than local TSF - IBSS merge with BSSID %pM\n",
- 			 mgmt->bssid);
--		ieee80211_sta_join_ibss(sdata, bss);
-+		if (!ieee80211_sta_join_ibss(sdata, bss))
-+			goto put_bss;
-+
- 		supp_rates = ieee80211_sta_get_rates(sdata, elems, band, NULL);
- 		ieee80211_ibss_add_sta(sdata, mgmt->bssid, mgmt->sa,
- 				       supp_rates);
-@@ -1407,6 +1414,7 @@ static void ieee80211_sta_find_ibss(struct ieee80211_sub_if_data *sdata)
- 
- 	if (cbss) {
- 		struct ieee80211_bss *bss;
-+		bool joining;
- 
- 		bss = (void *)cbss->priv;
- 		ibss_dbg(sdata,
-@@ -1416,9 +1424,10 @@ static void ieee80211_sta_find_ibss(struct ieee80211_sub_if_data *sdata)
- 			   "Selected IBSS BSSID %pM based on configured SSID\n",
- 			   cbss->bssid);
- 
--		ieee80211_sta_join_ibss(sdata, bss);
-+		joining = ieee80211_sta_join_ibss(sdata, bss);
- 		ieee80211_rx_bss_put(local, bss);
--		return;
-+		if (joining)
-+			return;
- 	}
- 
- 	/* if a fixed bssid and a fixed freq have been provided create the IBSS
-@@ -1735,6 +1744,10 @@ int ieee80211_ibss_join(struct ieee80211_sub_if_data *sdata,
- 	if (ret < 0)
- 		return ret;
- 
-+	if (!ieee80211_rate_mask_usable(sdata, params->chandef.chan,
-+					params->basic_rates, NULL))
-+		return -EINVAL;
-+
- 	if (params->bssid) {
- 		memcpy(sdata->u.ibss.bssid, params->bssid, ETH_ALEN);
- 		sdata->u.ibss.fixed_bssid = true;
-diff --git a/net/mac80211/ocb.c b/net/mac80211/ocb.c
-index 90c43eec6..a37b3e998 100644
---- a/net/mac80211/ocb.c
-+++ b/net/mac80211/ocb.c
-@@ -199,6 +199,9 @@ int ieee80211_ocb_join(struct ieee80211_sub_if_data *sdata,
- 	if (ifocb->joined == true)
- 		return -EINVAL;
- 
-+	if (!ieee80211_rate_mask_usable(sdata, setup->chandef.chan, 0, NULL))
-+		return -EINVAL;
-+
- 	sdata->deflink.operating_11g_mode = true;
- 	sdata->deflink.smps_mode = IEEE80211_SMPS_OFF;
- 	sdata->deflink.needed_rx_chains = sdata->local->rx_chains;
-@@ -208,6 +211,7 @@ int ieee80211_ocb_join(struct ieee80211_sub_if_data *sdata,
- 	if (err)
- 		return err;
- 
-+	sdata->vif.bss_conf.basic_rates = 0;
- 	ieee80211_bss_info_change_notify(sdata, changed);
- 
- 	ifocb->joined = true;
-diff --git a/net/mac80211/rate.c b/net/mac80211/rate.c
-index 10e6ad537..85a2bf9d6 100644
---- a/net/mac80211/rate.c
-+++ b/net/mac80211/rate.c
-@@ -290,6 +290,30 @@ static void rate_control_free(struct ieee80211_local *local,
- 	kfree(ctrl_ref);
- }
- 
-+/* Check a proposed mask, or the configured one if mask is NULL. */
-+bool ieee80211_rate_mask_usable(struct ieee80211_sub_if_data *sdata,
-+				const struct ieee80211_channel *chan,
-+				u32 basic_rates,
-+				const struct cfg80211_bitrate_mask *mask)
-+{
-+	enum nl80211_band band = chan->band;
-+	struct ieee80211_supported_band *sband;
-+	u32 legacy;
-+
-+	if (band == NL80211_BAND_S1GHZ)
-+		return true;
-+
-+	sband = sdata->local->hw.wiphy->bands[band];
-+	if (WARN_ON_ONCE(!sband || !sband->n_bitrates))
-+		return false;
-+
-+	legacy = mask ? mask->control[band].legacy : sdata->rc_rateidx_mask[band];
-+	if (!basic_rates)
-+		basic_rates = BIT_ULL(sband->n_bitrates) - 1;
-+
-+	return legacy & basic_rates;
-+}
-+
- void ieee80211_check_rate_mask(struct ieee80211_link_data *link)
- {
- 	struct ieee80211_sub_if_data *sdata = link->sdata;
-diff --git a/net/mac80211/rate.h b/net/mac80211/rate.h
-index 5e4bde598..d96bb789f 100644
---- a/net/mac80211/rate.h
-+++ b/net/mac80211/rate.h
-@@ -85,6 +85,10 @@ static inline void rate_control_add_debugfs(struct ieee80211_local *local)
- #endif
- }
- 
-+bool ieee80211_rate_mask_usable(struct ieee80211_sub_if_data *sdata,
-+				const struct ieee80211_channel *chan,
-+				u32 basic_rates,
-+				const struct cfg80211_bitrate_mask *mask);
- void ieee80211_check_rate_mask(struct ieee80211_link_data *link);
- 
- /* Get a reference to the rate control algorithm. If `name' is NULL, get the
-
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+thanks,
 -- 
-2.47.3
+John Hubbard
 
