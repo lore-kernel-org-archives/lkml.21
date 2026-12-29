@@ -1,58 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.24
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798534092;
-	b=gGSTWLGeeCtXssXfIqRlCXEtIX7IYZJp219iK0905patsur8DYpRLPdD2KnetPl981TG
-	 EWV1dJC1TRgCjm/EsoXHr3KwFrzOKGE7YU20NZ4PVCmQIwpQTpdcZei1z0njifLZ9+LeX
-	 Lb65ZQk/Rqj/NhHvNeBcp+gBP5FHneM+ikyMZq7YO4K7nNp7Tn1b+UXtAG8tKXvRkp3Ht
-	 Nkf/u7GqanwBEaVFE5HH6jRF0N2/bAJu41MTNOB604lDS+iiW1dzxg57fgxLoi3AM00YH
-	 gNHLcn4/7DLlUV3EcfvsedGSnSmA809UzudeOZ0Qc0dghNmZgU0CoUGyIqpdb2W3uaw==
+	t=1798534093;
+	b=PS0lDqwzoT99NXpQW+dLIwiCeDbkqXFjYr+B5UKDidy/bXbMxJHlLVAg0PjX3knw6lNc
+	 XBYuRuMOHj7GAhELYqNEOCxA2ArsBLDkoz8WQZ2vSw6bXZDKvXTJcY71uvjYjZJIzVJdi
+	 AJ2UyFZ9JtX2+MwwGcHi8m0H4C7rjrRlVTJJsGj74GSZiADxFdtavdqAdKNr/R74T93q/
+	 TKnU66via0HPSANsL0F8g82+9qfus9w/2hqUaScUcIhVyzDGEVxfTc5NOmXiFmrCeFd+R
+	 80z5rTNBuk1/+5xF5BEXuJikvH9tvKWf6cgr9UIITY7AvDH87ySV0CLrHKlIseq1DqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798534092;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Mime-Version:Subject:Reply-To:Sender:From:To:CC:X-Priority:
-	 X-Content-Kind-Code:X-CPGS-Detection:X-Drm-Type:X-Msg-Generator:
-	 X-Msg-Type:X-Reply-Demand:Message-ID:Date:X-CMS-MailID:
-	 Content-Transfer-Encoding:Content-Type:X-Sendblock-Type:CMS-TYPE:
-	 X-CPGSPASS:X-CPGSPASS:X-Hop-Count:X-CMS-RootMailID:References;
-	bh=c01MYWPcs2bUype4YTFzDNDRreVRbSqtTHS8qyT75iA=;
-	b=cllnv0/bsG/UsnTSQ7EdhbiRsS8ab+pKhRjsQNKMmw13js6NkjadTvAmuLerlOo+PSPK
-	 8/qkfZzAwMvbCP14LGqg1iClcHLZTckbeGGLSVeyas3HfPdPEbOi8Z+xfFr2S1YRO/7Ww
-	 8RYYuOxvKJaaMqMJDAvOmaUKhH8lBAJeEbogPK9vYhN+RmIJECnN989Uo3Amk0SDMRwZV
-	 BYir36rGURNkrVD1/23V5A1WzuZw5oatVA2U0pY5V2DJKS6wTuekByzaf/TkQTTTKzjHn
-	 Q+tlarbA0Z2KKs5fnUfBSEPqtsS1njdigKes8aHYD4TuEtQ3uSKXzEG8rYX6mo+yMrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798534093;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=G+iFu312SeqHdEDadFeuMTGLLJ8wFKlvRrsNVyNLVTE=;
+	b=bq7dXmqPpKu+iKHQAktrAYRAQ2eEj9+N2fz84F4/GaOUyWFJEQneVEzmv9ObstmE41LD
+	 bb2TeX/1e0Vrr8ZekC2Umcgd8xS82LuwV0fYEy1ZsVc/r8BCm26GO+GGFRpDazbAOUdg+
+	 sSN+LzZRwkSR75t0ugKOq516HMfEimOohPpYBzjC9v8QFvYNDuqNibsP45ipTPegMUMt8
+	 WPWb6AgmdJO2bxAejHnMkt9mZgZgncleBqcEMMVyZl/ACFWEskcF12KLeNNNxBu9HjYjJ
+	 cbVNWsyxFwSLxPELU96mr0uV5+3GBfaeaR8esfizcKYc7+BNy+VO9tCIspFV82ZG49Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=EWb0wjsH;
-	arc=none smtp.remote-ip=203.254.224.24
-Received: from mailout1.samsung.com (mailout1.samsung.com [203.254.224.24])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VuxpXWt+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B9E0606A330
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 08:48:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B9E0606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1166D606A687;
+	Tue, 29 Dec 2026 08:48:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=EWb0wjsH
-Received: from epcas2p1.samsung.com (unknown [182.195.41.53])
-	by mailout1.samsung.com (KnoxPortal) with ESMTP id 20261229084803epoutp01a426df8305f044023cc1deddfc2480c1~1rTg9_uMU2855628556epoutp01M
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 08:48:03 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.samsung.com 20261229084803epoutp01a426df8305f044023cc1deddfc2480c1~1rTg9_uMU2855628556epoutp01M
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1798534083;
-	bh=c01MYWPcs2bUype4YTFzDNDRreVRbSqtTHS8qyT75iA=;
-	h=Subject:Reply-To:From:To:CC:Date:References:From;
-	b=EWb0wjsHzZbTZcvylDN3NqImEZG90sksEgqmLzqy/ScBOvfnJoL1otyJaOOHSEVv3
-	 +R+BrKWw/ujyXpPrX5Wv25aoJMnvzuD85s5ggEHdwap0dPtXVXVhjnC0nSOTJaJoOz
-	 aLw4URClcUfmWll7C6qbGvo+Ie357OT5NMzh5GiY=
-Received: from epsnrtp02.localdomain (unknown [182.195.42.154]) by
-	epcas2p3.samsung.com (KnoxPortal) with ESMTPS id
-	20261229084802epcas2p33dfd9d559776993b785f541606b53983~1rTgc4BZQ1525715257epcas2p3b;
-	Tue, 29 Dec 2026 08:48:02 +0000 (GMT)
-Received: from epcpadp2new (unknown [182.195.40.142]) by
-	epsnrtp02.localdomain (Postfix) with ESMTP id 4jz6Kt4rZPz2SSKb; Tue, 29 Dec
-	2026 08:48:02 +0000 (GMT)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VuxpXWt+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C3E41F000DB;
+	Tue, 29 Dec 2026 08:48:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798534092;
+	bh=G+iFu312SeqHdEDadFeuMTGLLJ8wFKlvRrsNVyNLVTE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VuxpXWt+35vAUqkXmi1xazLkITpCsurgrzXU2FNHFskmuFTjK9yv8jCLNAqQ9acaB
+	 k6zuZINRyFMNsqSnGnd87gB08/2G0cuIiFp+/XN0Pym6Hvc3BAjk9QNdLQcWoYT6Ov
+	 ELjncKktmkEWtVtdFT1eUKd+1ZbTm1z65LB+Xr5h5qEQierjTCcJRJnLSPREzme77d
+	 6bg6wKgTezevs3wcJNDBMkq9nJSYawluispN5PZjqUbhz6EU5fNjr6v3LM6YlJLNqW
+	 2/6VrVURUxAZiCt1UzC6NkFu0guPfEQAmQEdhTd6akPyRP3xB2kVU4KEMXI/MsRp8d
+	 0IaQ8zWYmw8vw==
+Date: Tue, 29 Dec 2026 09:48:08 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Liu Yufei <lyf98405@gmail.com>
+Cc: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-i2c@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] i2c: hi3516cv610: Add HiSilicon Hi3516CV610 I2C
+ controller driver
+Message-ID: <20261229-uncovered-hedgehog-of-might-8b6b0a@quoll>
+References: <20261228-b4-hi3516cv610-i2c-v1-0-73099003ab35@gmail.com>
+ <20261228-b4-hi3516cv610-i2c-v1-2-73099003ab35@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,87 +58,43 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Subject: [PATCH] scsi: ufs: core: Use div64_ul() for request latency average
-Reply-To: keosung.park@samsung.com
-Sender: Keoseong Park <keosung.park@samsung.com>
-From: Keoseong Park <keosung.park@samsung.com>
-To: Alim Akhtar <alim.akhtar@samsung.com>, "bvanassche@acm.org"
-	<bvanassche@acm.org>, "beanhuo@micron.com" <beanhuo@micron.com>,
-	"stanleyjhu@google.com" <stanleyjhu@google.com>,
-	"James.Bottomley@HansenPartnership.com"
-	<James.Bottomley@HansenPartnership.com>, "mkp@kernel.org" <mkp@kernel.org>,
-	"peter.wang@mediatek.com" <peter.wang@mediatek.com>,
-	"can.guo@oss.qualcomm.com" <can.guo@oss.qualcomm.com>, "hare@kernel.org"
-	<hare@kernel.org>, "john.garry@linux.dev" <john.garry@linux.dev>, Keoseong
-	Park <keosung.park@samsung.com>, "himanshubatra@google.com"
-	<himanshubatra@google.com>, Daejun Park <daejun7.park@samsung.com>
-CC: "linux-scsi@vger.kernel.org" <linux-scsi@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-X-Priority: 3
-X-Content-Kind-Code: NORMAL
-X-CPGS-Detection: blocking_info_exchange
-X-Drm-Type: N,general
-X-Msg-Generator: Mail
-X-Msg-Type: PERSONAL
-X-Reply-Demand: N
-Message-ID: <1860250540.01798534082663.JavaMail.EPCPADP2NEW$@epcpadp2new>
-Date: Tue, 29 Dec 2026 17:10:06 +0900
-X-CMS-MailID: 20261229081006epcms2p5f595a0a0a6da0f9562a32ce0510ccfc0
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="utf-8"
-X-Sendblock-Type: AUTO_CONFIDENTIAL
-CMS-TYPE: 102P
-X-CPGSPASS: Y
-X-CPGSPASS: Y
-X-Hop-Count: 3
-X-CMS-RootMailID: 20261229081006epcms2p5f595a0a0a6da0f9562a32ce0510ccfc0
-References: <CGME20261229081006epcms2p5f595a0a0a6da0f9562a32ce0510ccfc0@epcms2p5>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261228-b4-hi3516cv610-i2c-v1-2-73099003ab35@gmail.com>
 
-read_req_latency_avg_show() and write_req_latency_avg_show() divide the
-latency sum by hba->monitor.nr_req[], an unsigned long, using div_u64(),
-which takes a u32 divisor. On 64-bit systems the request count is
-truncated to 32 bits, so the reported average is wrong once the count
-reaches 2^32, and a division by zero occurs whenever its lower 32 bits
-are zero (e.g. nr_req == 2^32). The existing zero check tests the full
-64-bit value and does not catch this.
+On Mon, Dec 28, 2026 at 05:01:04PM +0800, Liu Yufei wrote:
+> Add driver for the HiSilicon Hi3516CV610 I2C controller.
+> 
+> The controller uses a hardware timing command sequence engine with 64-byte
+> TX/RX FIFOs, supporting standard (100 kHz) and fast (400 kHz) modes, single
+> read/write messages, and combined write-then-read transfers via repeated
+> START.
+> 
+> Public TRM: https://gitcode.com/HiSpark/Hi3516CV610
+> 
+> Signed-off-by: Liu Yufei <lyf98405@gmail.com>
+> ---
+>  drivers/i2c/busses/Kconfig           |  10 +
+>  drivers/i2c/busses/Makefile          |   1 +
+>  drivers/i2c/busses/i2c-hi3516cv610.c | 529 +++++++++++++++++++++++++++++++++++
+>  3 files changed, 540 insertions(+)
+> 
+> diff --git a/drivers/i2c/busses/Kconfig b/drivers/i2c/busses/Kconfig
+> index d7b895083..c6a5b16c9 100644
+> --- a/drivers/i2c/busses/Kconfig
+> +++ b/drivers/i2c/busses/Kconfig
+> @@ -706,6 +706,16 @@ config I2C_GXP
+>  	  This enables support for GXP I2C interface. The I2C engines can be
+>  	  either I2C master or I2C slaves.
+>  
+> +config I2C_HI3516CV610
+> +	tristate "HiSilicon Hi3516CV610 I2C controller"
+> +	depends on ARCH_HISI || COMPILE_TEST
 
-Use div64_ul(), which takes an unsigned long divisor and is the same as
-div_u64() on 32-bit systems.
+Where is the HI3516CV610 SoC patchset? Why would we want a driver for
+hardware which is currently completely unusable?
 
-Fixes: 1d8613a23f3c ("scsi: ufs: core: Introduce HBA performance monitor sysfs nodes")
-Signed-off-by: Keoseong Park <keosung.park@samsung.com>
----
- drivers/ufs/core/ufs-sysfs.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/ufs/core/ufs-sysfs.c b/drivers/ufs/core/ufs-sysfs.c
-index cf49ad0..e4b2bd8 100644
---- a/drivers/ufs/core/ufs-sysfs.c
-+++ b/drivers/ufs/core/ufs-sysfs.c
-@@ -864,8 +864,8 @@ static ssize_t read_req_latency_avg_show(struct device *dev,
- 	if (!m->nr_req[READ])
- 		return sysfs_emit(buf, "0\n");
- 
--	return sysfs_emit(buf, "%llu\n", div_u64(ktime_to_us(m->lat_sum[READ]),
--						 m->nr_req[READ]));
-+	return sysfs_emit(buf, "%llu\n", div64_ul(ktime_to_us(m->lat_sum[READ]),
-+						  m->nr_req[READ]));
- }
- 
- static ssize_t read_req_latency_max_show(struct device *dev,
-@@ -934,8 +934,8 @@ static ssize_t write_req_latency_avg_show(struct device *dev,
- 	if (!m->nr_req[WRITE])
- 		return sysfs_emit(buf, "0\n");
- 
--	return sysfs_emit(buf, "%llu\n", div_u64(ktime_to_us(m->lat_sum[WRITE]),
--						 m->nr_req[WRITE]));
-+	return sysfs_emit(buf, "%llu\n", div64_ul(ktime_to_us(m->lat_sum[WRITE]),
-+						  m->nr_req[WRITE]));
- }
- 
- static ssize_t write_req_latency_max_show(struct device *dev,
--- 
-2.25.1
-
+Best regards,
+Krzysztof
 
