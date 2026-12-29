@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798534424;
-	b=gyVlZDWu1kmbLID4RdtcN+pcx74R2lQSZdyXx2U/bfYNqTeFGvtV5vTZdoYl47Ux8iV1
-	 befgF3vdBS1cKWLK2ZdEaQ+2ztMDo17+17W7RDGyqiShcZMDCWHxs0VrIjYizQhjZTf3x
-	 a5lr1JHmunsVScRgA9w2dXIkeMvALMZwTdG2MMc5DlyXXI46KKv7wsptJOjxKuXb3Va0f
-	 6dxKzI/P2/46Nlvvf7zUES4qGLXmPdcElqPkY4BhdaugysuZW4D+5nWaLFGFa9Zh2/TeT
-	 EyF2cyZlYGMu9pbML/KqMcFZjnpLPZOKWc18EZWuuOlF4afRxrCg/dVcroxW3Z5skGw==
+	t=1798534526;
+	b=QmXVz+c9MvjDctuMO/zKntX1H5XDokY/DEjlj1mpwXak9kKfF/V8Y/sDawvf3OfZgNCz
+	 Kdxo2XmlmoeYNgZZ3RgVgwoFvdFEbZwRR2b0FvPOdMi85I8HjL8rR+cqEQSttIr6rqIBC
+	 lMhEcUjcaEPGe0piSshpbh8xS3UdaYhiBu71XV9CGrYYxqskoErKpI+ReqboUtlIE3GeM
+	 qmu9a1UKU10elmYBmry/28iBlEzZaFICfg0v1oGk4iAwNus/YhuPX3ld7IvC1TNogEbQW
+	 DxUQRri6W4Ra1mkemVt1iNNpGLw9uonaVQw8iVbduvz1/uqWMH1pwh4ZsZ//pgKe1bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798534424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798534526;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=YYdUzJlu5CnqsL4SSEJbXeKRBpc1zq89mHjQPREdlfU=;
-	b=ro2B541Wr4Y8pz5hnYWNq0oeEXQy4ry/M3vlQExdzAg9jxz66kXDp5t5lJtlCzu6IDlr
-	 /BnbFLXdpEOW9wIAf09B3bobDN8fNV74dSPEAlO7bo3k5RK4jrOyTyxLgmMVIy2VF+FVp
-	 CHZ1Gfs62DQruP3J7E3myYmGog4mLe6NWpSHPkrX7gfkQbj4xH4WwGCxyU4bp0IRC/e+C
-	 vYanEBRJbXtPXKReYSgo/dcoI0R1aLabHJd3BqW0zfst17z0r6eL/ORLo4F8iRR5qthEI
-	 3DaYjSi8GJJZ589vGRdJli+PQCnLTCsZYgLgogNVa8SIIbgpnrR5e8zn6h729MGhFPw==
+	bh=AvYYPxNjiS2kqyQsUZcZBBbeupc7cf7CCaFzEf76pG8=;
+	b=ybuXt094z48G+TVHals6hemjlnlYRjFi4/woUzYLqLoWu2Vh2n7acA0X6idDJHz9J5ql
+	 CSp/6N8wnty78Jofw4jcSOXAleVpGJs6qqptgKDUuz3jByIzsq/IwrTE1FSlUgVSOr6Vc
+	 nhywD/OA5uxatBZMAsP6FukD00Ms0MF9FZIIB4/dZY5Z7tbb/r8E5y8EDNcRh2GNbZK11
+	 77Z690dk2TzTBdTLDhUy296IoRwL65q5jLQiPrFYYr/eCeIol3xSES57/FAwvwOVwy7qg
+	 tEcj7pnJ5pJz05Mf4j/LyL1DTi3/rihGsAEz0kiiBWrNeLS6qTOdBYbTlVOdoxGc3GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZsBw3M9i;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k8H0pgos;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CB9D606A698;
-	Tue, 29 Dec 2026 08:53:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65888606A68E;
+	Tue, 29 Dec 2026 08:55:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZsBw3M9i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22EB81F000DA;
-	Tue, 29 Dec 2026 08:53:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k8H0pgos
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF08D1F000D9;
+	Tue, 29 Dec 2026 08:55:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798534424;
-	bh=YYdUzJlu5CnqsL4SSEJbXeKRBpc1zq89mHjQPREdlfU=;
+	s=k20260515; t=1798534526;
+	bh=AvYYPxNjiS2kqyQsUZcZBBbeupc7cf7CCaFzEf76pG8=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ZsBw3M9iWZW2HmsMroTxS1AngmyJrOZzKFKscdYKzjhehuX/4L6NaOAJqWHyzIjI9
-	 9p0fineD5XDGZ62V8n2H4pcRYkAsiB0Vb7C+66MB2PvzhTLg61J0OxTD+YYIJ0nAv+
-	 VI72mAivb6yq4KQ6z/YUd2oZdvJLfa69+a7vm9q9zj57M7s1612Z9aJnfyEYclNwrO
-	 TDQoFA1HOaiJG8j/7dPFF5w7kaiO3BJMVBGz+x2ikmSdVBaxLC5NsCu/bqMt2hn+OQ
-	 E2B8K0wy/IN3464i9viUmYTTp7+xuArF3RX8VaUbxJ+bxD3G7O13KHktA3mn0E1Qzv
-	 29EeS/L6coe9w==
-Message-ID: <72aafd2e-9742-4b07-9d9f-54e748e9a867@kernel.org>
-Date: Tue, 29 Dec 2026 09:53:33 +0100
+	b=k8H0pgoswsQqm4UhhXRWuz5SQqUl3ThqReIOmllr7hUee75zVHKGsVW4tMQFXVtLO
+	 rcNulFViB+PmCUboWwnWHkHzUnPqQ/mXMC/+2rnW53aEFFxZMkXJgAu03RPa5Pfwzm
+	 osfsXomCCf2FfCOBovre39Rd1kPGxI3gMJU/fTtem+l/340pqm14D0kwVxLcVaAiLz
+	 dhXvlKGriYrPCOjLJY2RHpL5VHRecNpXUaHgRNBoExgfpUHlTyROcLkrGCDb7G/AbA
+	 k9pmHdUE5m21Ar3FXHb7834wtXo2xdNo+/o7XYhv15/zEygVDNKr4lxc3GI4wqMs0s
+	 xxv0jOLx7YU+w==
+Message-ID: <a7ac1329-eacf-444c-91a4-b14db503d731@kernel.org>
+Date: Tue, 29 Dec 2026 09:55:17 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,19 +52,17 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] dt-bindings: net: dsa: realtek: require the mdio node
- on MDIO switches
-To: Julius Bairaktaris <julius@bairaktaris.de>, Andrew Lunn <andrew@lunn.ch>,
- Vladimir Oltean <olteanv@gmail.com>, "David S . Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Linus Walleij <linusw@kernel.org>,
- Luiz Angelo Daros de Luca <luizluca@gmail.com>,
- =?UTF-8?Q?Alvin_=C5=A0ipraga?= <alvin.sipraga@analog.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <4f7a5e450a6191302547c1118cf10e5a645cb217.1798035621.git.julius@bairaktaris.de>
+Subject: Re: [PATCH v4] dt-bindings: remoteproc: qcom,ipq8074-wcss-pil:
+ convert to DT schema
+To: Julius Bairaktaris <julius@bairaktaris.de>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Alexandru Gagniuc
+ <mr.nuke.me@gmail.com>, linux-remoteproc@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261228131600.pil-v4-1-julius@bairaktaris.de>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -110,27 +108,38 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <4f7a5e450a6191302547c1118cf10e5a645cb217.1798035621.git.julius@bairaktaris.de>
+In-Reply-To: <20261228131600.pil-v4-1-julius@bairaktaris.de>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 28/12/2026 15:35, Julius Bairaktaris wrote:
-> The driver registers the bus of the internal PHYs from the mdio node of the
-> switch and fails to probe without it ("no MDIO bus node"). Since the commit
-> below it does this for a switch behind MDIO too, but the binding still
-> forbids the node there. dtbs_check rejects the Radxa E54C for having it:
+On 28/12/2026 14:15, Julius Bairaktaris wrote:
+> From: Alexandru Gagniuc <mr.nuke.me@gmail.com>
 > 
->   rk3582-radxa-e54c.dtb: ethernet-switch@29 (realtek,rtl8365mb): False
->   schema does not allow {'#address-cells': 1, '#size-cells': 0,
->   'ethernet-phy@0': [...]
+> Convert the QCS404 and IPQ WCSS Peripheral Image Loader bindings to DT
+> schema.
 > 
-> Require the node on both interfaces and add it to the MDIO example.
+> The text describes the registers, resets and smem states of both SoCs as
+> the same. IPQ8074 nodes have two smem states, "shutdown" and "stop", and
+> QCS404 has only "stop". The driver uses the "rmb" registers and
+> wcss_aon_reset only on IPQ8074.
 > 
-> I found this with dtbs_check on OpenWrt's boards with such a switch. With
-> the change dtbs_check of the E54C is clean and dt_binding_check passes.
+> "q6dsp" and the second "gcc_abhs_cbcr" in the text are mistakes: the
+> driver asks for "qdsp6" and for ten different clocks. smd-edge is dropped
+> because the driver only adds a glink edge.
 > 
+> The example is based on the node that ipq6018.dtsi had while it used this
+> compatible.
+> 
+> Signed-off-by: Alexandru Gagniuc <mr.nuke.me@gmail.com>
+> [julius: describe registers and resets per SoC, require interrupts and
+>  resets, allow a single smem state, reject cx-supply on IPQ8074, correct
+>  the descriptions, add the example]
+> Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+> ---
 
-No, stop using downstream arguments for upstream changes.
+https://lore.kernel.org/all/20260109043352.3072933-3-mr.nuke.me@gmail.com/
+
+It was reviewed, are these above reasons to drop review?
 
 Best regards,
 Krzysztof
