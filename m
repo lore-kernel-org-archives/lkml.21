@@ -1,57 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798531464;
-	b=BBWjhK+AhlNj/6HeFCzg2MN8e6J5ay5r2avmDWeud090t8Ezs1DG98rzyVtZn/r2OnpL
-	 UMG4HgjBnst1b9+GUbLag5Tprs3DcIx1sd49JT7RE6geSGKg+B6hdhA1an35BP6+FN0vE
-	 Je5Zr2rW22m3HyCQRT9AOOf1Cuq/GF3GS2bEFzgXUmbV3SG8OHnaiVhfzkyPtY876wSjw
-	 dNX5CCx6H/w/vI04kLDJUlZ3kvcA4ScCllbdqL8qRTByorpKgfIi1X0ogBON5eI4/OxVN
-	 2+JAZLRGvh3ioWbFtHvDvtfSTCZFZOr+LzxwJJM9bODcpy3lQDWkdNUftNe5ITwOOaQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798531464;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MzGbrZVztyG3oAjm1WCsdiqpD3CRmmLitF4ShFza42g=;
-	b=OCjpXYtnlCqSuX5EZGhr0Xpp5wGmc6THKISGNzA3muXpFq23bKhL5GGbnyBhh2+Bd0sv
-	 +OPZB184ubBa7+GkOXn3L//9rrw3cfqaKqtvvklUGjm5qS+h9TnG7qHDsfUTr3eUQXW11
-	 XfGesarYjhUa0rsV54bN/ZbxPaudTcK2UuXTHKsbkHgT6k8mFVCXakcApfikgKCZrTYCe
-	 JO66Mvk2bARK3qlJz+SDUHZtcu8JuinuxPoSnvneJcdmvCy/HHYTCO3ruOYi1embGYILj
-	 Yw9b0yYI5t9245jcBTX7zA2b+N3IOP0Gscly+LAbFPRoerzoTJpIW/+ecJk3Z5kX1xQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aYi4JJKZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.92
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798531527;
+	b=mXeKZ3JqFTCbOOA130IiojJZWrWE5kl6Nxk97DO/zAjk6kE1SRS9/ZTudGdW4TchuWzK
+	 4UsKudjy8KIlWs+9WqlXpBJDb9OY+zw1FhqQaJU2ckG9XLwVdu5V0OCc+TM+qyVCMsajr
+	 d38MoOXDBBHs3INKl2ftbCdeNWhsgnNpHLWUP7ZPofj9wecBCsvHENfnA/ykYCxST9Hli
+	 7mh8nPRTY0ZZVkder3pYUDZgSLmFv5GkCExKUmnTWnCBuPFvvS2ZaepdX8wRdldh4+ULL
+	 6Lo8rMyk8dHa0s2QWkWdOkPfTV/Pe4A2y0LcoKnbFqqbVx0OmnvvUC9+cmQA7iPtqZQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798531527;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:Feedback-ID:
+	 X-Zoho-CM-AccountID:X-ZohoMailClient;
+	bh=knapUfSwQDgcrC40HvBslT5sU92pUSh10H3n52Cb1Uc=;
+	b=I79Xu7S1c5byKf3qPRNdULPEwNF1/0rx+EXhR9VT44QF8Der1vdF7nz2nL9ANGbQmS3V
+	 JwLa8wVwvkG2OKWneWczE0rMTQs35WxuC3J0r/msLaayyzE+VVO5veF6ttbzU6VCPNkM8
+	 vyNLP6/WUGHv5fc6ED3/g/MQY7To/XdALEjAkXmQPQmt9/kQGraFniLiUn5RFGB6fi1vy
+	 hdRQGM0+ffdsE2U7u0jQeubUS6WsDorcwZ3kfd8wgh2B3HfbArZfHMpwVBWUEYFORZL+y
+	 Dq57iR1gIBRq4UgwS7eHIim5ZfOwwd0bIkdqPuX1O+2E4T/XCArV2/cAgpCJyFBD85Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=zohomail.com;
+	spf=pass smtp.mailfrom=zohomail.com;
+	dkim=pass header.d=zohomail.com header.i=@zohomail.com header.a=rsa-sha256 header.s=zm2022 header.b=D2zlGHXN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.92
+Received: from sender5-pp-o92.zoho.com (sender5-pp-o92.zoho.com [165.173.182.92])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2F87606A31F;
-	Tue, 29 Dec 2026 08:04:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 314C2606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 08:05:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 314C2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=zohomail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zohomail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aYi4JJKZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 162A91F000D9;
-	Tue, 29 Dec 2026 08:04:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798531464;
-	bh=MzGbrZVztyG3oAjm1WCsdiqpD3CRmmLitF4ShFza42g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aYi4JJKZTDROGkmx1kCO54X6yhdtLZ8R1Na6PNx0xjxLtG4+urUTTWY+J1IaEiLcG
-	 VdNu4fmPojftc7p54qceO8qOxMU898cwuNBBpLsXUXLzlP9mrqdpHeq7vGtM6bCijW
-	 mOS3uKzYrmVydL2Dwd75W0U4DqeJqCsUmwC40X3JOMSJHBLdBFdF2ECQUvTDgirXfN
-	 3BnYZ2sWAJ09/ZOdBXNPtzsBE1Bi2Lp9PS60UQTUkrJEsrHXzvpETU6IIk/yhwdkr6
-	 A1dzNheYQ769uOOigRfPSs81KlDgD9Pm1YoER9kGmvtXvQx+P5ivHzpUNdppecc+qk
-	 Y5mU4XfJphGPw==
-Date: Tue, 29 Dec 2026 09:04:19 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Maxim Storetvedt <mstoretv@cern.ch>
-Cc: andersson@kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, lkml@antheas.dev, marcus@nazgul.ch, 
-	marijn.suijten@somainline.org, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, abel.vesa@oss.qualcomm.com, johan@kernel.org, 
-	konradybcio@kernel.org, kirill@korins.ky
-Subject: Re: [PATCH v10 1/2] dt-bindings: display: panel: samsung,atna33xc20:
- Document ATNA40CU07 and ATNA60CL07
-Message-ID: <20261229-cute-turaco-of-plenty-bfc76a@quoll>
-References: <20261228225255.16660-1-mstoretv@cern.ch>
- <20261228225255.16660-2-mstoretv@cern.ch>
+	dkim=pass (1024-bit key) header.d=zohomail.com header.i=@zohomail.com header.a=rsa-sha256 header.s=zm2022 header.b=D2zlGHXN
+ARC-Seal: i=1; a=rsa-sha256; t=1798531493; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=KVXsKYegDIwG4U4BrJjGXjyN7Z5s2s16vbImo6ld3fSDiFYFXv7I0Yz0GPhq6x4mYVzPRewGydnPmmvfZTCxPtBauztdUnRnZFtIKQgENxWlSiVCpXo9YOtB7YgV7V1sh1Y34VaBfaE1YD6OP6yv2NEC2FVCtxbsBijNmG/19Jk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1798531493; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=knapUfSwQDgcrC40HvBslT5sU92pUSh10H3n52Cb1Uc=; 
+	b=fstaMSL4ekA2St2bkb7m1ZO/EHlReaWtyxrUQkU5q58ufsdj17GZxKfgKnVL5WCUfkMnWYbduhg1oFCg+rtDyv41Bn2aj06ersZc6isNPsguvzRh750XzxGzCwAi08rR8woxGB/dpPhrkE02r4q1aQQOTPijqv5gEIBAgyXWcTk=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=zohomail.com;
+	spf=pass  smtp.mailfrom=kingxukai@zohomail.com;
+	dmarc=pass header.from=<kingxukai@zohomail.com>
+DKIM-Signature: a=rsa-sha256; b=D2zlGHXNwODifZZZIq+2WMK63YZic9l71z5u+dsM/098qW0FkzwW+mYPlVURUifQR9k7m4W5wweysE1BELzIDiLcBGYyW6ly5Is6Na39ZPnNbPdXkHRHTJVZosOvlbqTy9noC2wZyzTMrN4p5Th60BEpUydGrg8OyYEr4B/MFqE=; c=relaxed/relaxed; s=zm2022; d=zohomail.com; v=1; bh=knapUfSwQDgcrC40HvBslT5sU92pUSh10H3n52Cb1Uc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1798531492378115.83353660589648;
+	Tue, 29 Dec 2026 00:04:52 -0800 (PST)
+Message-ID: <5f100271-4cea-493c-8182-2d377df58a9c@zohomail.com>
+Date: Tue, 29 Dec 2026 16:04:44 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,20 +59,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261228225255.16660-2-mstoretv@cern.ch>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC v4] sched/core: Separate task selection from donor
+To: "zhidao su (Xiaomi)" <soolaugust@gmail.com>
+Cc: Ingo Molnar <mingo@redhat.com>, John Stultz <jstultz@google.com>,
+ Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>,
+ Vincent Guittot <vincent.guittot@linaro.org>,
+ Dietmar Eggemann <dietmar.eggemann@arm.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
+ K Prateek Nayak <kprateek.nayak@amd.com>, linux-kernel@vger.kernel.org,
+ Tejun Heo <tj@kernel.org>, David Vernet <void@manifault.com>,
+ Andrea Righi <arighi@nvidia.com>, Changwoo Min <changwoo@igalia.com>,
+ sched-ext@lists.linux.dev
+References: <20261227-sched-proxy-v4-1-0c32caf2e939@zohomail.com>
+ <20261229031240.2368545-2-soolaugust@gmail.com>
+ <e2826dcb-ef0b-4553-849e-90856939b6c8@zohomail.com>
+ <20261229060353.2437824-2-soolaugust@gmail.com>
+From: Xukai Wang <kingxukai@zohomail.com>
+Content-Language: en-US
+In-Reply-To: <20261229060353.2437824-2-soolaugust@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Feedback-ID: zu08011227cf651b61384dc1666ab253e10000261c63ba5fe96aa4ce8424a9c456f4a17ecef87e3b86a7b9b4:ZohoMail
+X-Zoho-CM-AccountID: 2ee5dd3c83366259b2ba1e9826250ffebed1ef2dd213857d649ad25aba73b429
+X-ZohoMailClient: External
 
-On Mon, Dec 28, 2026 at 11:52:50PM +0100, Maxim Storetvedt wrote:
-> Panels are 2880x1800p eDP panels used by the 14inch Samsung Galaxy
-> Book4 Edge (ATNA40CU07) and the 16inch Samsung Galaxy Book4 Edge (ATNA60CL07)
+On 2026/12/29 14:03, zhidao su (Xiaomi) wrote:
 
-Please wrap commit message according to Linux coding style / submission
-process (neither too early nor over the limit):
-https://elixir.bootlin.com/linux/v6.4-rc1/source/Documentation/process/submitting-patches.rst#L597
+> On Mon, 29 Dec 2026, Xukai Wang wrote:
+>
+>> idle in those 12 cases? Did the RT donor always take over, or
+>> did some of the retries end up back in SCX?
+> Both. I traced the next __schedule calls after proxy_resched_idle() on
+> 7.4-rc6 + scx_simple: 10 hits in 240 iterations.
+>
+> 7 with why=resched_idle: the retry picked the blocked RT donor as rq->donor
+> (next_class=rt_sched_class, execution task the ext owner) with
+> released=0, and the CPU saw no cpu_release()/cpu_acquire(). Later
+> rq->donor returned to ext, still with neither callback.
+>
+> 3 with why=migrate: pick_again re-picked the original ext task (donor=ext);
+> the next ext -> RT switch did call cpu_release(), then cpu_acquire().
+>
+>> resolution be transparent to the cpu_release()/cpu_acquire() pair?
+> Yes. Skip both callbacks when SCX resumes; emit one cpu_release() with the
+> final donor as args->task when a higher-priority class takes over. That
+> matches the trace and avoids the pre-patch provisional-pick callback.
+>
+> I might be missing another case. One correction: deduplicating dmesg
+> replay, my earlier number was 8/240 hits, all 8 missing cpu_release().
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Thanks for following up and tracing both cases.
 
-Best regards,
-Krzysztof
+The migration case is exactly what I was concerned about, and
+it's particularly helpful to see that both scenarios occur in
+practice.
+
+I'll make the temporary switch to idle transparent to the
+cpu_release()/cpu_acquire() pair in the next revision, with
+cpu_release() reporting the final donor if a higher-priority
+class ultimately takes over.
+
+I'll verify those paths before posting v5.
+
+-- 
+Thanks,
+Xukai
 
