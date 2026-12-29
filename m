@@ -1,101 +1,133 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798577112;
-	b=1kOGZeJZMZ+G7fkp1HK0yZmno7IbZr8grglGqxsZZJ+4h0NgClLgdV+1/VmdYpw5zchM
-	 LNtWu98xBjn65hWWpriY3jpvwgoqegtta7O5PcE4Oml/giUSw5tss+V6FaFEs8jmvPDXS
-	 gu7WGYj5rj9lN0BAqEQzLHMTyUW94pc0v5t2iIC9tEE5KDKjuFO9v1N/cLojz6tFZHTxY
-	 9v0qDsbXeijwTGPnM7dpsQumyfbL5a4FIOM/Yixzq3XUxHbwuaWANb0Y54WYoWhILYC1z
-	 7dPk1TvfMnQiFp7I+Bc1r59r8dYfwiImNQPnYj8mAyRZj5EUIcVJ1mLhCrQx/Nevbhw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798577112;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798577125;
+	b=eTP+dHX+32jow8EcH5vyVKli9cvcbmlq4+nBSo28uk3Q+nCItw9sv4dXNnOwikppvfI2
+	 K/IXd0BSSOZKMKE18F/OGktD+ZhF/bHbcNFsm8ozZm4ffaX9il0lq+QJOig83Kc2NgSJA
+	 ywL8mok5jhO3qOn7iGBPM+UMFUvZ3jkvYb41QW7mdNugSE/YAhsCNq5cW3a5n3da5mbn9
+	 q37Ep4isAJYwnyM5ARcsu+9+DjCOa964ZES5DhSezKftCTUEt8eLvKi0k7qCW/dbi+TnJ
+	 BSBlh0qfa1OLfzgR1By70TtcSq32e8SjvJzsM40CcsABwKuLazUrsT8oKZrfrQQu4Xg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798577125;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=TkfADJqKnx6PhgCLPJVlgk55SLw5/j10cZZefeLVKHA=;
-	b=r2obAFfQlQ6mxoirnO0P/CvnZi+YuYzEkKxKoOfD3sxpHzhHTvr9txTPvHbcvaj0Mrml
-	 utJoYONjL2X5dz/5JNSmx4zyKnJg/0/ezMGbZE4wX8p25iBB9amU4RcTq6YQ2Zew4bC2V
-	 0H+3S3jfyA81HdAKGJyEsqtITRGA9kbnX5KpSTpUlJmAslTTH9U2Pdo5UILJMXBqWHuJH
-	 xNBFZqeg9obWiCuX7n5Ezp78zQdaim9OnRhvTQ1rR/+0NvCu2q7pc5+jbg55B/VWADJub
-	 V1TZlgmTchekcL04P8WRlNokqolZqcq3dBp1mjE8EGx88XvUKPzS6C54nxH/HCTcVWw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K4afaNuS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
-Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=aboo+8249cN5p4vipFFBf8z9IDXlRRD49x6fYPE6TzA=;
+	b=IW4jIplGZ7Vqg8fo+StqMamUtTNRYXio1uKlR3NPSYr9aHL5YrpzoW+CaZWLewKopFbf
+	 0Mgp9683ttulxJE7AMlkEqDX/W6hCHMQTBEi56dvwcQQXVXD6vWTxWX2S08AvEsyNT1fC
+	 DIwmFzuP1qlmFvNeDnbz38gXo4phKJFuJo6Tf6SP7WnM9iUqiIPJa12JOg2ZGwd4chVBm
+	 hohthnViP+9LjqGcp8S8oiMTcKY46R4vM1anuKw8IZWeQB9nUIs5t1hEyXKijwGfAfbhP
+	 ERcTiRiZQbWxFPLLvQH6EsdgdXRghi5TohTNGYWrpxd0MuaLqyc6N32cA6+GRQs7U4A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=dubeyko.com;
+	spf=pass smtp.mailfrom=dubeyko.com;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=iLudXjZi;
+	arc=none smtp.remote-ip=209.85.128.176
+Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9D2E606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 20:45:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9D2E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D25606A335
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 20:45:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7D25606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K4afaNuS
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c5ac734940so5398029e87.1
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 12:45:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798577110; cv=none;
-        d=google.com; s=arc-20260327;
-        b=alrMAkX+Xj3MvYYJsiwoSFaNPGF25gu4ORCibGKV+Rco90df/aqepeENkMrApbY9fS
-         ooN2dBHinCYgU5L1GNJN5jWhf/4HoKDES6p4llyeDC+xH+AW80vptctXA707DDCOr1B5
-         GJu05uwl1Yf27TNwbLC5LW8Ls7/HoYl/b/jumji8Bwigz27+12zn2Oj9/edvqenWnRa3
-         TatFoyniWy/Yeo38atl7GFmzxx54/C9Cxla2QyJuJTmtad1dg0ImqHS5DhBfZkGG0LKc
-         LlPHcPlOofnieyR5GCmeJJhWpv8GeJGz5z8oJbUYAKxKFBkJ+iwppqylJIMAs/FsNBqK
-         AfIQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=TkfADJqKnx6PhgCLPJVlgk55SLw5/j10cZZefeLVKHA=;
-        fh=pqxGLK4MibPJbMQ8YTvhZ/BlIlJwYQf+ZviatW4+5zo=;
-        b=fBcpDtY9mC8APLYibtyLhT5JLW8dNv/iWnhpC1CkG0C4wAsJZhCkNH2Dbusr2FCkRx
-         INDLC9bcVrrbBjabTGA9WCteZ34Pna4Qjerlh9r6zecrL3vkG3iupRMKuWV49cXpHWy1
-         tFLb//jomQzZ1Zz1ODp3D6xFSOHBSWjGskOOzinEN0feSsVVwhHQ7p0Rsx/eNCu+eA4d
-         WsNcEAYatKOEXKboKXjfqTIZOuicmIx7LCWh8qjdoT9aQ+o54/6PKtpPQYegTo2NMAPZ
-         WbeiJsr1VyhgquVykWhxU4qYdZZg3o3daumgDaDD2Qxs5X4AP5GroIbh2zGBGJf2JLXy
-         nYpg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=iLudXjZi
+Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b8e3244f6cso60929157b3.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 12:45:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798577110; x=1799181910; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TkfADJqKnx6PhgCLPJVlgk55SLw5/j10cZZefeLVKHA=;
-        b=K4afaNuS9FvnZanihMJU5HSY/6x49Z1IwFLulNwONyVjn2Z9QS3Y9YzQqeLuPm8eUd
-         MnFsVPieudJsYraGN6Ed5Q8j/iP2/rfq+KDAPqrQZaYiGhFaqDznu+B0ZGCjGR/X3et8
-         bVBuUU5sbCqaQREoQEEuzIsltnqFXkGPdQwccG8S14VXc177HZeMOqFshOgRaMvxke2i
-         o98CKIm0x9HARuSgF2WeOgMqbQCF+dfGmbpuc9ON/yPfR/yRacTdobwXa+eOtM3scTdN
-         iqNXXgQKfuzz9FYyue1n1ib3OOsGJ65WSy0V2kFH6hdg85M5V+78HNSPdt4mBxILJn9Q
-         06gg==
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1798577124; x=1799181924; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=aboo+8249cN5p4vipFFBf8z9IDXlRRD49x6fYPE6TzA=;
+        b=iLudXjZiYMI1JAqefqjvBG6WG6KrrTxKDiNzKonahFk+Rib7DRlX/lFvWxJCAqNfdv
+         OK3GSY0Fet7SEKm9/2L3nHUuB2HBXCcCAW8nOAFC2jM3+zepvD8sBvs1i4oRPF3miAvK
+         5kPlLvIaqa5jIGfNBoWl4HLdyBtsDiuLXzLxff1VPah22s4Ge98ueE9+lIy2BzzqiiH+
+         RIF5WK4TAeqghj+0yi9iXNsLpK9agmeumTN0pXteDGLmSwh92VsnlDNZekZD4N5M02gj
+         3KZWtr+5rmc0lJZ1YwKFi7+35bbrugxvXrEEKFZMypiRKIJX9dcdhbDtSoyExyFd8Cpc
+         sVNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798577110; x=1799181910;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TkfADJqKnx6PhgCLPJVlgk55SLw5/j10cZZefeLVKHA=;
-        b=OYiReTyrDZZ5NKFvV8ziJ8hP3vUEDcOR50zbkwxY6CcKDsJIjIo9+0ICSrZfxb4vi+
-         MEaEzbHLSy1eaiXOKEIMnd6kCNSvu/tYuVN89YAFe2oSP0ANpUEXc6SMU1ZD1CgrjYZX
-         nkyqm/dAmXO7wCU9VxhBOW7tCubyAzfOamm9YUZF6H8EaHqTEbIqd8t8xR3KGnlvdxpD
-         7Pi6tiYje060vwrrdjyRcsgCiyqhcnymfzl45YtWdiaT8oerypQsrXwNKkSzsNzK5Iro
-         ze2SNbHfiHo9DezqaGKBOKR15s5yj/yMoFst+4o8La2PAF0JJIjAdV/4Qn98QSu6LZZj
-         O4pA==
-X-Forwarded-Encrypted: i=1; AL+hErHm8RXVzIUOhFaOHS9AotWli8g+04xUVgkYbvnAQSrtyGEDqar1P39F1pUi0TWdmatburX3dhuVPyXChHc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEhyK7nkScXWCYZ4e/dTTu7wbAAhHUWtfBiZ4VCJX/mq8TeEaKz
-	Yj+nDs/TcdC8a6NLNJxybMPDSDJLf2layixF+L/K6nCBQDfGNGVP2xYnCDy1rB1va9X/EiRyAYw
-	JXbzWs4qryRflg9OzCsN1BWZy9CniiAI=
-X-Gm-Gg: AZFdTZd9n7x5ARX/uny6EZICiOkECIbWLNEBY4O+Z4PGpzKgG/renBtIO7Gi7/wlFzM
-	32Gc8AKUQFTG38BYSW7TtS56vNcJfOX3tIEx8fBgqjtLfvZlbWXR2VlT5sF0eTJtHMum6T6G7ie
-	Xjz3I8tbmJV0F3aRVC685mvMWil3KPsgaBOnFwRlfQTnt4Mrd2wMSZX2UZraE70qDVXaGqPPe2L
-	wy69TiHBHO+EKOuElG7o45blvLnWm/px34rSU249VKGsQ0M48kOVem8UYpvdgoBS7MZAcspGqbU
-	HiL58cMk+M83aIy+dJrvTmKj0CQMqV1THAka3jTvrUKK8+KEmWKrq4nx+worE9XAKnwXT+qbWWa
-	fpTfhm7nEuYUb8P01jfofhfv/AhM2dQdsd1mcTJzEzflR7Rt5ah4QxFjJM+rziMCDeAGkE7rfh4
-	ZrAg+45u+uyaqgEl+EXIR9zLyyuVarUjN1m151r6SiYF3hM6I=
-X-Received: by 2002:a05:6512:3b8e:b0:5c5:d202:c2ec with SMTP id
- 2adb3069b0e04-5c5d202c54emr3507393e87.9.1798577109822; Tue, 29 Dec 2026
- 12:45:09 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798577124; x=1799181924;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=aboo+8249cN5p4vipFFBf8z9IDXlRRD49x6fYPE6TzA=;
+        b=yRUxiDhZ8HeVlnBqM9QbvrQL7lAevgQhAxwvfMv7gWlqBuzMIyQN9TJHRBtZmMNwg4
+         pyh8h9vUB7XwijWkanngJ0dJeArtCeesLA0xttkI6gyX8dFGVPJU48jripsj2YGpEOZm
+         PUf13VgrVSHMnCDQLKkpYNL6pzP8nZlKgifdg9H2QQiwftoEYT8sYjT2ZQ/z/yGi12JX
+         nsHbSNiZ9RgOjapD3YAGNX9lN0xvd6YvuwAdjUEsD0htHi5g4dv9cw+vYimWwefoIP2X
+         RzbCmhj8DsGVnEJ3EuNdtdmuEwsO6/i8+HLWurkF1PbBZfxDrKpry9aNud1V840cgVbl
+         eFgQ==
+X-Forwarded-Encrypted: i=1; AL+hErEcEVbxkdrABhgfZ4DnWFKQIgoUiA7fhn7ODRYI2buzu9Nx8b2OS7yNIm+ue7qqXKKv3uXHy7T1RALFZhs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEqyDsr6+E15XFxLfE1wdcM/GOlHnA/O+WAkGWKIeqXkRS1uus7
+	kR0gTGmtjUoTQ+UteyfOM2JzMJn8Z1BVziNSPX4EL3FKM851pftHyRd/FpsZ35qPGkU=
+X-Gm-Gg: AZFdTZdoiqscyPvAlnzi881CNiST3ENmSR40eAEuU93gTkAYwR9Wbr+BPZ4MG6L1dBT
+	tYdOi4OH4p9krym6SpVtUd5XBP7RO/r24XQ16VWz1dgujN9KebmqzP3GvSHUdx3jpMjMu9SATqV
+	55Gv61el3UAsTfRekvooGuaHCejAEVcXdPsyIfGWdpH8AGj9MLD9Qzg4w40ttQBVYCOA5HlG28M
+	Gv/0JZfmsvWPtjGPqL5G+4Yoe6t8dloGFpdy4Dxwd6tmdZJmdClt9JtvRjieqJRUMjWkwAcP/Yj
+	yXDbB/LhEsWe8xg0SlnF1OyLFYrI5Ty/RhfW27WeYemqmeuZ4O4xdKwd1IW9WCx+dLgQpRWKGiH
+	TwqDCUooTR/IVp0IGpdNtBnZe58AX146HTwNoAxeRwj/OjGGO4nNZYypzRAUYi+zHelUV8cGAW1
+	lMpHkBE8HMQZq8W3VXgXAnxrmhkAvkPtUU1KAtZO7cVGgPhP+R2Zwbv/hfIsTd7oG5UGOZ6GG7R
+	xkJULUDTprOlFwGOkb0H6/Enb7UKYLQ0+FnN0qD4CWuxiMyE4BnmA2uvAsIZT+b5Ir0P3ASa+Yo
+	1BljbnJk9MUk1mAbnoo2H6ZB9u/iLLqL1WaOV08AL8I3OtnjmctGzfozqWFunUuNo8eDf/6p1Wt
+	kyFn2T7aaujeEpc8qHHtO7pl4gL1PLGMn12zpciHHEuaIFrHcjLSynRKaHYclDTDFCRt5kHD1yZ
+	2q1LFv62sd0nz4RNO/cL2mxGqb9cXIx4b2FgkBjK9tuB/jXyG74Ns+UUqzvDowUg==
+X-Received: by 2002:a05:690c:91:b0:8b7:f3ab:8ad4 with SMTP id 00721157ae682-8b919369a57mr75017807b3.51.1798577123651;
+        Tue, 29 Dec 2026 12:45:23 -0800 (PST)
+Received: from ?IPv6:2600:1700:6476:1430:dd81:e679:235c:5c81? ([2600:1700:6476:1430:dd81:e679:235c:5c81])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e31fc2bdsm140934907b3.44.2026.12.29.12.45.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 12:45:22 -0800 (PST)
+Message-ID: <5d423c90b09fe03c8ef9804df507ac6770490a04.camel@dubeyko.com>
+Subject: Re: [PATCH v2] nilfs2: fix link count warning in nilfs_rename()
+From: Viacheslav Dubeyko <slava@dubeyko.com>
+To: Ryusuke Konishi <konishi.ryusuke@gmail.com>, Cole Zill
+ <coleazill@gmail.com>
+Cc: linux-nilfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	syzbot+dab3cb93879bd14d4b65@syzkaller.appspotmail.com
+Date: Tue, 29 Dec 2026 12:45:21 -0800
+In-Reply-To: <CAKFNMo=9s7OyYYDNgGcZCMnXBo7pzgmqzShdgLTz6mOyUoGg4w@mail.gmail.com>
+References: <20261228215846.69192-1-coleazill@gmail.com>
+	 <CAKFNMo=9s7OyYYDNgGcZCMnXBo7pzgmqzShdgLTz6mOyUoGg4w@mail.gmail.com>
+Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
+ keydata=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
+ NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,64 +137,193 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261120110213.68391-1-dennylin0707@gmail.com> <CAGEkeHc4+qMch8oRv1iQdXrOHPpr5OLtkUgXT4-2Sby7j7eRjA@mail.gmail.com>
-In-Reply-To: <CAGEkeHc4+qMch8oRv1iQdXrOHPpr5OLtkUgXT4-2Sby7j7eRjA@mail.gmail.com>
-From: Daeho Jeong <daeho43@gmail.com>
-Date: Tue, 29 Dec 2026 12:44:57 -0800
-X-Gm-Features: Aa3M54oeawJ4PRtEwnwiUz_ZewIlHTAk0YAizjrC1n2oSSL_oVR9kSLorGdp0t8
-Message-ID: <CACOAw_xFjVPztPFXfWRYBGujfNXG1KPE81eqxQN-g8qgNVr-cg@mail.gmail.com>
-Subject: Re: [f2fs-dev] [PATCH v2] f2fs: read atomic replacements through the
- COW inode
-To: Hungyu Lin <dennylin0707@gmail.com>
-Cc: jaegeuk@kernel.org, chao@kernel.org, linux-kernel@vger.kernel.org, 
-	daehojeong@google.com, linux-f2fs-devel@lists.sourceforge.net
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 4, 2026 at 3:03=E2=80=AFAM Hungyu Lin <dennylin0707@gmail.com> =
-wrote:
->
-> On Fri, Nov 20, 2026 at 3:02 AM Hungyu Lin <dennylin0707@gmail.com> wrote=
-:
-> > Starting an atomic replacement drops the page cache and resets i_size,
-> > but keeps the original block mappings so the operation can be aborted.
-> > After a sparse write extends the replacement, buffered reads still use
-> > those original mappings for the skipped range and cache the old data.
-> > Commit removes the old gap mappings, but the cached data remains visibl=
-e
-> > even after reopening the file. A subsequent partial write to the gap ca=
-n
-> > write those stale bytes back to disk.
->
-> Chao, gentle ping. This is in the same atomic replace area as the fixes
-> you posted on 12/01, and it still applies to dev-test. Could you take
-> a look?
->
-> Thanks,
-> Hungyu
->
+On Tue, 2026-12-29 at 10:04 +0900, Ryusuke Konishi wrote:
+> On Tue, Dec 29, 2026 at 6:58=E2=80=AFAM Cole Zill wrote:
+> >=20
+> > When nilfs_rename() overwrites an existing target inode, it calls
+> > drop_nlink(new_inode) without checking new_inode->i_nlink. On a
+> > volume
+> > mounted synchronously (MS_SYNCHRONOUS | MS_DIRSYNC), if an earlier
+> > nilfs_rename() fails in nilfs_transaction_commit() (for example
+> > when a
+> > fatal signal causes nilfs_segctor_sync() to return -EINTR),
+> > new_inode->i_nlink has already been dropped to 0 in memory while
+> > vfs_rename() skips d_move(), so the target dentry still points to
+> > the
+> > same inode. A subsequent rename over that target then enters
+> > nilfs_rename() with new_inode->i_nlink =3D=3D 0, triggering
+> > WARN_ON(inode->i_nlink =3D=3D 0) in drop_nlink() and underflowing
+> > i_nlink.
+> >=20
+> > A corrupted filesystem image where the target inode already has an
+> > inconsistent link count (0 for a non-directory, or less than 2 for
+> > an
+> > empty directory) can hit the same warning and underflow.
+> >=20
+> > Follow the same pattern as nilfs_rmdir() for directory targets by
+> > warning with nilfs_warn() when new_inode->i_nlink !=3D 2 and using
+> > clear_nlink(new_inode). For non-directory targets, warn with
+> > nilfs_warn() and skip drop_nlink() when new_inode->i_nlink is 0.
+> > Note that this is hardening to avoid the warning and link-count
+> > underflow; fully resolving the in-memory inode and dentry cache
+> > inconsistency after a failed synchronous rename is a larger change.
+> >=20
+> > Reported-by: syzbot+dab3cb93879bd14d4b65@syzkaller.appspotmail.com
+> > Closes:
+> > https://syzkaller.appspot.com/bug?extid=3Ddab3cb93879bd14d4b65
+> > Fixes: d25006523d0b ("nilfs2: pathname operations")
+> > Signed-off-by: Cole Zill <coleazill@gmail.com>
+> > ---
+> > Changes in v2:
+> > - Also check new_inode->i_nlink =3D=3D 0 for non-directory targets and
+> > warn
+> > =C2=A0 instead of calling drop_nlink(), as suggested by Viacheslav
+> > Dubeyko.
+> > - Rework the commit message to describe the failed synchronous
+> > rename
+> > =C2=A0 race as the primary trigger and note that this change is
+> > hardening.
+> >=20
+> > Link:
+> > https://lore.kernel.org/linux-nilfs/20261226210502.37797-1-coleazill@gm=
+ail.com/
+> > =C2=A0[v1]
+> > =C2=A0fs/nilfs2/namei.c | 15 +++++++++++++--
+> > =C2=A01 file changed, 13 insertions(+), 2 deletions(-)
+> >=20
+>=20
+> Hi Cole,
+>=20
+> Thank you for the detailed analysis and the v2 patch, and thanks to
+> Viacheslav for the review comments as well.
+>=20
+> I am already aware that a failed nilfs_transaction_commit() can leave
+> the in-memory inode state inconsistent with the dentry cache (this
+> has
+> remained an open issue since the previous mitigation patch), and in
+> this
+> case syzbot appears to have triggered it by hitting a SIGKILL during
+> a
+> synchronous rename.
+>=20
+> However, I would like to take some time to consider whether we should
+> just suppress the symptom with these extra checks or rather address
+> the underlying inconsistency when nilfs_transaction_commit() fails
+> (for
+> example, by rolling back the link count or improving transaction
+> rollback handling).
+>=20
+> For reference, Linus asked maintainers and developers in the Linux
+> 7.4-rc7 announcement to take it easy over the year-end holiday season
+> and not rush non-urgent work.=C2=A0 Since this issue is not urgent, I wil=
+l
+> defer the detailed review and decision until around when 7.5-rc1 is
+> released.
+>=20
+> Thanks again for your patience and contribution.
+>=20
+> Best regards,
+> Ryusuke Konishi
+>=20
+>=20
+> > diff --git a/fs/nilfs2/namei.c b/fs/nilfs2/namei.c
+> > index 4a65f37533..278e89235e 100644
+> > --- a/fs/nilfs2/namei.c
+> > +++ b/fs/nilfs2/namei.c
+> > @@ -419,9 +419,20 @@ static int nilfs_rename(const struct mnt_idmap
+> > *idmap,
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 goto =
+out_dir;
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 nilfs_mark_inode_dirty(new_dir);
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 inode_set_ctime_current(new_inode);
+> > -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0 if (old_is_dir)
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0 if (old_is_dir) {
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 if (unlikel=
+y(new_inode->i_nlink !=3D 2))
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 nilfs_warn(new_dir->i_sb,
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0 "inconsistent empty
+> > directory link count %u (ino=3D%llu)",
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0 new_inode->i_nlink,
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0 (unsigned long
+> > long)new_inode->i_ino);
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 clear_nlink=
+(new_inode);
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0 } else if (unlikely(!new_inode->i_nlink)) {
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 nilfs_warn(=
+new_dir->i_sb,
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 "renaming over nonex=
+istent file
+> > (ino=3D%llu)",
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 (unsigned long long)=
+new_inode-
+> > >i_ino);
 
-Hi Hungyu,
+A small nit: i_ino is u64 now, so the (unsigned long long) casts are
+not needed any more. But it is not a reason for a v3.
 
-The fix looks good to me on the dev tree.
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0 } else {
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 drop_=
+nlink(new_inode);
+> > -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0 drop_nlink(new_inode);
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0 }
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 nilfs_mark_inode_dirty(new_inode);
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 } else {
+> > =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 err =3D nilfs_add_link(new_dentry, old_inode);
+> > --
+> > 2.54.0 (Apple Git-157)
+> >=20
 
-One concern about stable. This relies on f2fs_abort_atomic_write() running
-under the invalidate lock, which only came with "f2fs: support subpage
-blocks in atomic writes". Without that lock:
+I tested the patch in a KASAN/lockdep VM on top of 204d9a62039b with
+the same test as for v1: a fresh nilfs2 volume mounted with -o sync,
+one thread renames a over b, the second thread renames c over b, and
+the process calls exit_group() after a delay:
 
-- A read racing with an abort can map the COW blocks and bring the aborted
-  data back into the page cache after truncate_inode_pages().
-- After a successful commit, f2fs_abort_atomic_write() clears
-  FI_ATOMIC_COMMITTED before FI_ATOMIC_REPLACE. A read in between maps the
-  emptied COW inode and caches zeroes for committed blocks.
+  regular files, 3 x 29 runs:  no warning, the race was hit 11 times
+                               ("renaming over nonexistent file")
+  directories, 31 runs:        no warning, the race was hit once
+                               ("inconsistent empty directory link
+                               count 0")
 
-Could you note in the changelog that a backport also needs the invalidate
-lock in the abort path, as in your v1?
+Without the patch, both cases trigger the warning in drop_nlink().
 
-Reviewed-by: Daeho Jeong <daehojeong@google.com>
+xfstests -g quick on nilfs2 fails 103 of 650 tests, and 102 without
+the patch. The only difference is generic/465, which is flaky on my
+setup and failed with other unrelated patches too. KASAN and lockdep
+reported nothing.
 
->
-> _______________________________________________
-> Linux-f2fs-devel mailing list
-> Linux-f2fs-devel@lists.sourceforge.net
-> https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel
+Reviewed-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Tested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+
+Thanks,
+Slava.
