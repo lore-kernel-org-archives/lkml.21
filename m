@@ -1,98 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.97
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798503998;
-	b=inDSQyZwAT/GiKZisPGyXobkjUZvwAwW5eficlZLgZPNcYIkPFyRB9QqbHqp96pMIzvB
-	 IbYoW5WOe6sCr1e3YHGHk7wc8tJuFWhzMdGq9Wa+DwZpWtUtgQ4T0N2G67+IAyd+5A6kf
-	 SkMzdnELiKdu+Lk9XzSc5Hq+ktLB4Np5Y3PYa34nP5HVtxSTlC6zFjTJXUvBAkAZQrwcL
-	 Ot3GURem7fuOwfLNLVNcjcj2B2QN+Y1SeggzCpxZnTubOyqrGFOi0IAzNTWkoW+N1p0yz
-	 Qw6JxSJXSd7+kbER/uhgQw9wRTp+fbWrNfR0j5GI/afq3VEBOl4m2VYb6AXWG1JZPDQ==
+	t=1798504295;
+	b=Q9OL3vSfWCXQs2fvDEmbm5aKsv5y8kRT458R8kWYfkuFhOzIzFOSUM9v2fz4H4KDyk1A
+	 5Hhm0UMnXJMpXcgVaOsfEB+6O6u9XF9pRAITUzGzwzMO8PI59bqfwNH3+P0HHeRTQBT5X
+	 zkyRKB1XawmpT8+UG/3xIH1WB26ZxBWCQGvO4I6sepSrW155xutfJU0TO1KhbyPjJ53GL
+	 mrBCjpsw8dG3GY4pN4UrBsv9pV+JS4H3b3hOBoYw/iO1WLJ6eCrg2CKeouRJWrpEJB96A
+	 lqj/ShZy4QvY14ycRzTuSaJnCZaQ7sWQxSVBX8nAhGRyDCX0ihgp5oxg0xSntky21xA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798503998;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
-	 In-Reply-To:X-DetectorID-Processed;
-	bh=Ui5r6nfbJDr8Vvbhak1aTeKnN0E6cY8o8i2CeTSwjrg=;
-	b=uRAd776IARAT6TyDa/MxUP+oOiZVgusFQVU+IM+b2BUJMWFWJO35tvbMaYph59+/nKse
-	 NW3+sEXhGP3JaQNiWMXq583i208fTjafghOEoxjEHRvznr++iNi0QxCirjCw6cYzRzG7C
-	 IulyEDIWirlN02UgwT9MLb0xpotLAQFGqphR/7YB167s5L+Z+EJW3AWl1ahez4ftQ+VON
-	 oRjqX3ZPO8PmE9yWPY9GNiMN1XwyDN5gdEpNzxhvcY5R66rmXv8tkhngMoUR3aYA9NCOn
-	 2o8nEP5we+0AjqJGs2yIjLc2OrkywqmKnhRWr6cjl76BivuV2dqcSgVRvFG6h3VhfdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798504295;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=OxR0GNVSlPGA54wBc8y3H2o+VUsAHjNaqkmFtPi3iX4=;
+	b=ao/pXHo8vGjUKnuZZmu1DJ9IYjZ6b4xmenH5Q7iq8odWRooFoPp2dy6JIvQ7pb62Xv+3
+	 7x6tDtq99LYUz8SNyrGpsOykfohl2Yf0SS854g9b2tjpGZ1U2jlhUx+Qt9zQp0yAnb+/I
+	 BWK9VLljfCqfwBOJBr2Vr45cDS1M46pOZdZjRPAk6AI8TRK5MKH/6K1h7M+nmNOmwkRjo
+	 /v2tbHMIGl0qb4Bc9bmzSjGBvqCcS3PaNa82CLYVM2W9GSeyB2TIcKm9nJV0SVTjRjFHp
+	 8MwxB19g2qVu6xOPDz7kRj4CgVjZj1RWTp/r8kb+GWd5OcO8+zgEH7t6ApRumTRYWmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b="Oa/sndsz";
-	arc=none smtp.remote-ip=209.85.216.97
-Received: from mail-pj1-f97.google.com (mail-pj1-f97.google.com [209.85.216.97])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKp+fmmJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE7DB606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 00:26:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE7DB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73B57606A685
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 00:31:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Oa/sndsz
-Received: by mail-pj1-f97.google.com with SMTP id 98e67ed59e1d1-3bbdb234b1fso2277052a91.3
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 16:26:37 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798503997; x=1799108797;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:dkim-signature
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Ui5r6nfbJDr8Vvbhak1aTeKnN0E6cY8o8i2CeTSwjrg=;
-        b=TwlLYZxW1DYxl7i5DCnRjhOq5vK9Zp2o1EQAmjLZ3WGGa/FyoMwQhZbR5Fud+nAKb4
-         z7wc6pZVjBPiCm09WJU1x/9gwoJPDQm1DM72YyNeocIacr0jpXM1Kf43XQ4AkDZ+Fm2d
-         poqYZ4XVpksGVyn4wlcXOGJNQ5h7hx2CiSOJh/HzODy69zLs3AfIUE79cPIWj1hISJwT
-         fcAuu6orgqTvEUxqNhRgP+Gt3Y9T3Kz+aaUh601IpDf1MCBMUSuRL8fFRXQZPq8Tn6Ku
-         G3lc56uYQgteSsS4UvvPxv+cl8ig3uOowfcsv2RVdtXsn4T5KihOUwEU5Ekk72QeXnTT
-         QyPA==
-X-Forwarded-Encrypted: i=1; AL+hErFOGFjbFikertOIc79K8RV1nLhIUo04cAwQs69dVwSZ/e9dBYWh+b9Kt9qdTw34XXx315Zl5lfUb+BOpZw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHRYd78Sztdf1nMQxNzjN2nHAGqZOCnEwXENL3C95Zpfo86J8W4
-	On3nWDZdbjXYEdrJnxQPv1ge0xrtxj86iK5s4NDq8VToi3eSo8Xs1re0e62GDw0AqdijR05erXc
-	a3+sfka0NUefV1Nuyp9Qu9zectry4S94GFcQi6XS6wV0iNrtOwTGRkpzfXSYog5/dDfTAVTXNBB
-	68M6qlB/zPss4bFJM4iG0gUh2+wrCOriy2087jNzL8tbDwDzg2jUBzY8+1uqQ91tEMlwirZ7oFi
-	oL4WomOoZahJ6T7pxHSc+E6
-X-Gm-Gg: AZFdTZczWtjXXKDTnawwQvjpAtxF8FqZOLmkHPgvVe1guX5JNvE00Pv+X6RdLpju8Rg
-	4AobGWX64LlZghMAK46CPTIK4ICY5XmXl5lW/y7/HbrokcsXRwx+/X4L0WNQX5uDX8kaimYjSUS
-	CYuyMxgnHqydQVqN+atbMIhX6adKIE/xXNy8N7bcM9/Hvgn9CZJ1DnlUiC3sAlXH9gdoA7wK0U5
-	NRcZ2EIop0bX4fd6AF12ELUDFvSHpxiISSaZUhl6HMNHf2ZE8J3jswmaWVk2OsAzUnyG4O7PDKL
-	P7Ahe735pnmWo2L30+ipjGfcTl0GJ3pRwBNGnkSqrkmpMRCt5wGDRXXYqc2IbR8vR1pPfqm/K2Q
-	9SR526ZUuq95MyrIZi5qYTOd7zZME0rjFTzzYWmmWwKTf2lzv/GUHc3nZpuY7XLt5veVEy2B5du
-	prDyQ0ROqysyfliRlYbJjc03yGrQIywo7kqrcMnc5vCoAOdTq0lvg=
-X-Received: by 2002:a17:90b:4a4e:b0:3bc:4920:aa9c with SMTP id 98e67ed59e1d1-3bc4920ac5fmr7463702a91.17.1798503996967;
-        Mon, 28 Dec 2026 16:26:36 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-94.dlp.protect.broadcom.com. [144.49.247.94])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3bc7a442e6asm1987274a91.4.2026.12.28.16.26.36
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 28 Dec 2026 16:26:36 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-56080ba06fbso43045091cf.3
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 16:26:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1798503996; x=1799108796; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Ui5r6nfbJDr8Vvbhak1aTeKnN0E6cY8o8i2CeTSwjrg=;
-        b=Oa/sndszNJCvfylOMs33zkG9qmRgZsN8MF/1/suztyOyMP9CzQmsssILsMzg2CUA+D
-         WDXScGsxTMnXwtl8Pe8oeQp3pFYKLLL4+4s+qPARnbSrxW0IdfhyWIcQ3Cf9ugooYINA
-         GK1pDF61bEVGRwbun3L7hyYyiniGHMrXP0atc=
-X-Forwarded-Encrypted: i=1; AL+hErFwP635VNLb1w2e3ps2HcujntsDdjP9xDumkqYwLOVnf+fkkDwrc/+y2iGenO+jyNRkNwIpcb/00q2Qko8=@vger.kernel.org
-X-Received: by 2002:a05:622a:1b87:b0:560:30d5:737f with SMTP id d75a77b69052e-5608f48bd8amr372896831cf.53.1798503995816;
-        Mon, 28 Dec 2026 16:26:35 -0800 (PST)
-X-Received: by 2002:a05:622a:1b87:b0:560:30d5:737f with SMTP id d75a77b69052e-5608f48bd8amr372896651cf.53.1798503995461;
-        Mon, 28 Dec 2026 16:26:35 -0800 (PST)
-Received: from localhost ([192.19.50.250])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-560971e9d30sm151229811cf.16.2026.12.28.16.26.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 28 Dec 2026 16:26:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKp+fmmJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BED991F000DB;
+	Tue, 29 Dec 2026 00:31:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798504295;
+	bh=OxR0GNVSlPGA54wBc8y3H2o+VUsAHjNaqkmFtPi3iX4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=iKp+fmmJ9HSUXxzv6tI8Gc6lJxZjGyGcuAk6PGGhjimJ6DuJ/9xtafk9Gpf1mXTgn
+	 DP3sxvl3Qvxrsuv0wku+t+bTYi+SfETr8X97IHreNIoFWeIOSJniMJDDG6PkgTI5il
+	 cOt9VPbLq6IyVEC6CQwZ95dApJhe1LN8PXZnfcS47SrAeMY7kWQGLhOtU1wipzSuDm
+	 fVDqs5BN2GQe7jVaP4qeBlqv3LJ1VOBUdqSRx2TBJkkQe1GyglV09Z0A7OoIV6Z2DY
+	 bN2Hk8au9zs4vr5+dMbcpN/LBGKUKh8jrfFnPBZEyQUuxjAxkgf8n9F9OBmS1Hqv+v
+	 5S0ttSHoo7spw==
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 8D904198003A;
+	Mon, 28 Dec 2026 19:31:29 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-01.internal (MEProxy); Mon, 28 Dec 2026 19:31:32 -0500
+X-ME-Sender: <xms:Yf8ya4OgXmV3-z0JBXHUhgarvtVn43JX1UGbAbkFRa0dnIgv-mIqWA>
+    <xme:Yf8ya-OqQB-RbhvFW-bl32ir7YsOEPilIHSehQO4KyEW7wBljzMDNRFYQRR0sOaSZ
+    5jsXVc2r5t2oOtpn0BORPAt-S6sEcLoPiyN-WS8813vKSBNb72W-Hc>
+X-ME-Received: <xmr:Yf8ya7dJtQl5V7SLzaj2cGRgcE8RUEmBTIkJ2TRIo853dE0SRWw_gKx1fw>
+X-ME-Proxy-Cause: dmFkZTETr+6IacOoff49lfWf50QhAOSBiBwD1rg1zTr/wBB/HzEof0hNjCxsRSoAmKJh8w
+    KUnmvI5fZugMSU3ll9nGnDkFB3IYS9qpG7JhNtsOozjxR+dVfwC0EgmVyIhGZPUWqx72Wa
+    2N+3SvuQ/wByigCdYVUjuI6naV5PTlHoS3TpKiWrmka2XC+QUI4ZLP/OaKdYZprXX9/qHJ
+    UyL0hg+G6yn4UhQ4txgOYgFulIOFxaO0K3YpJZ8yhQjCTzJC9wmgPHFO6GSbiIKvEzncfg
+    Orc5pmaccROu/VF4liE5ZKJMRdy9zt1laDaXMcCl5Er9Lmp2qtMRj8ePEVRQrpA9iCvusm
+    f092UxLKimVBWCearrHJy8c7+416w8HwMzN9PhhyqX0L18cVkHrQNecjYIVzbU2zZIrpMp
+    SzyZENKZ80ubO2T9/whGScW0p8oA+cdVqV8TkVTJXtOX0eNCsbZp+6Y7Hus5t1SW5p8Npv
+    lgH8EZ1P4MlAQKwHEsJ/aYTLyAd5ggFzfWmp0h095/HFOS5cE+gsM0WL2mElJ5S39IMlro
+    5dx5zkl/K/wuDcxkIFi3siMyOdovhxOAPQg9CF09vhVEsTRF2AtDQzKgFaJm4ht7NqiO1g
+    TusfqDMJnmOxG22wSpyzCelyVo7EuxbjmIE4THODSCUUFdI2SgIw6XG/2YgA
+X-ME-Proxy: <xmx:Yf8ya7cFEEVFDJ06usJT5zHMgKisIWyIoJF0pIY3jecfoR91mf-JXQ>
+    <xmx:Yf8yazeF7cC_vqfJbkJZbOeOvPD0DoSHL6JY0UMw8qcafVVrxRdXhw>
+    <xmx:Yf8ya0lBxCm-uvkU8isQsh6lygSgQxC1vEUOc9hATO-GCqwdDqUT7w>
+    <xmx:Yf8ya15oNMW2JVRAVZRfu2OyQorsOiDGyf_G838iKbXYpwo32SD2qg>
+    <xmx:Yf8ya8srKDvJQHtgKv93Jp78A9IJq3O1dM52Iqtp506IQHCWXjibGHT3>
+Feedback-ID: i10464835:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
+ 28 Dec 2026 19:31:28 -0500 (EST)
+Date: Mon, 28 Dec 2026 16:31:27 -0800
+From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
+To: Xiaoyao Li <xiaoyao.li@intel.com>
+Cc: Rick Edgecombe <rick.p.edgecombe@intel.com>, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, 
+	Binbin Wu <binbin.wu@linux.intel.com>, Xu Yilun <yilun.xu@linux.intel.com>, 
+	linux-kernel@vger.kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org, 
+	chao.gao@intel.com, baolu.lu@linux.intel.com, zhenzhong.duan@intel.com, 
+	kevin.tian@intel.com
+Subject: Re: [RFC PATCH 0/3] x86/tdx: Consolidate TDCALL wrappers into a
+ single __tdcall()
+Message-ID: <azL_E55EmiIR1gWv@shutemov.name>
+References: <20261216085857.342240-1-xiaoyao.li@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,31 +90,55 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Mon, 28 Dec 2026 16:29:02 -0800
-Message-Id: <DNWSID0MKFTO.3I2DDC58XVJ44@broadcom.com>
-Cc: <bcm-kernel-feedback-list@broadcom.com>, <linux-kernel@vger.kernel.org>,
- "Martin Minkus" <martin.minkus@gmail.com>
-Subject: Re: [PATCH 0/3] drm/vmwgfx: Don't let the device write into the
- next kernel after a kexec
-From: "Maaz Mombasawala <maaz.mombasawala@broadcom.com>"
- <maaz.mombasawala@broadcom.com>
-To: "Zack Rusin" <zack.rusin@broadcom.com>,
- <dri-devel@lists.freedesktop.org>
-X-Mailer: aerc 0.17.0
-References: <20261228224747.1196706-1-zack.rusin@broadcom.com>
-In-Reply-To: <20261228224747.1196706-1-zack.rusin@broadcom.com>
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216085857.342240-1-xiaoyao.li@intel.com>
 
-LGTM!
+On Wed, Dec 16, 2026 at 08:58:54AM +0000, Xiaoyao Li wrote:
+> Dave, this is not ready for you to look at. I posted it to collect
+> feedback on whether it is an acceptable direction for upstream.
+> 
+> This series is motivated by the discussion in [1], which found that the
+> TDX Connect guest support [2] needs yet another TDCALL wrapper,
+> __tdcall_saved(). Instead of adding another variant, this series
+> unifies the TDCALL wrappers into a single one that works for all TDCALL
+> leafs, so users no longer have to worry about which one to pick.
+> 
+> There are three TDCALL wrappers, __tdcall(), __tdcall_ret() and
+> __tdcall_saved_ret() in the kernel. They only differ in which registers
+> in 'struct tdx_module_args' they pass to and copy back from the TDX
+> module. This puts the burden on every caller to know exactly which
+> registers its TDCALL leaf uses for input and output, and to pick the
+> matching wrapper. Picking the wrong one isn't caught at build time, but
+> silently breaks at runtime: __tdcall() drops all output registers, and
+> neither __tdcall() nor __tdcall_ret() loads R12-R15, RBX, RDI or RSI
+> from 'struct tdx_module_args', so the TDX module sees whatever values
+> happen to be in those registers instead. Every new combination of input
+> and output registers, like the __tdcall_saved() that TDX Connect needs,
+> adds yet another assembly stub, declaration and comment, and reviewers
+> have to check each caller's choice of wrapper against the TDX module
+> spec.
+> 
+> All this complexity buys very little. Using a narrower wrapper only
+> saves a few dozen instructions, which is trivial compared to the cost
+> of the TDCALL instruction itself and the work the TDX module performs
+> for each TDCALL.
 
-Sashiko bot brings up some good points, but they can be addressed in follow=
- up patches.
+I am not sure about this.
 
-Reviewed-by: Maaz Mombasawala <maaz.mombasawala@broadcom.com>
+"Only saves a few dozen instructions" needs numbers. Could you measure a
+cheap leaf in a loop, like TDG.VP.INFO, before and after? And the paths
+where it can matter: TDG.VP.VEINFO.GET on #VE and 4K TDG.MEM.PAGE.ACCEPT.
 
---=20
-Maaz Mombasawala <maaz.mombasawala@broadcom.com>=20
+I also don't like that __tdcall() now overwrites @args. Today a caller can
+retry with the same args. It gets worse if the host side follows:
+sc_retry() reuses args on TDX_RND_NO_ENTROPY.
 
+Would two wrappers work? Both pass all input registers, __tdcall() leaves
+@args alone and __tdcall_ret() writes the output back. TDX Connect
+doesn't need __tdcall_saved() then, and the only choice left is whether
+the caller needs the output.
+
+-- 
+  Kiryl Shutsemau / Kirill A. Shutemov
