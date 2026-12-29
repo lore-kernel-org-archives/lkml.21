@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798544688;
-	b=tu47y0wjhSUCioCF2lhIWG3HA4hCbVyK20tqEoHMbR1FFBDWxMEWhHujEidJ7tvX/lr7
-	 EA8YhQvqdrzOqoTmMdn6bBOXOoQ2dFYLpMTKV3BbDUJOdSjWns5Yhots2ylPESNvzECoN
-	 p580QnL7svAL/0lWdD7rb4Ft/AXce8NIvpBgkb9/xcC6jzOxU3jhJyPQFjjbvOnPT6N3N
-	 ycHPCanVD1PPPWAEj19TZ4vThuJ4m95SnXiPmtn6dvpidVbf5Yo9uKdyPgLvp3f1M2H7b
-	 uVzkkISqJIrnot0sAYFa/f+v5C0rTtSD5Cib14HW0snO28GdTeBLjh24pncpEmatEsg==
+	t=1798544689;
+	b=ns8n52yafQTSac4UrdjxEmCExIkpJSiCjzM8ZmrkiZ9TRcSBYJabf3Pi7TQn0qa3rerD
+	 qlbbmfSO+no3upSQJ1JCg0oET+36eeTuZoRI7S1Pe2Zo8pxrYqJHxHO3BdowBc8tazqqV
+	 7d6lQ0EZzGKLkyTh/VP5CJKFG/HFXouzLwFUEkkKCi80EZmi3+U13qe8HlQYuz+VbDdzw
+	 uKUxxh8qT12SPAagniB0JXW37OCLHObhx0DydsIRahPoFcspYj1daMHiSvA4sM/UPsMDu
+	 Wa4J1LOT4YNKDFXAnZ4N9lCcuPmo6WIf14oj3mlcdDIpbJEVyTezzdu0S5ESxpWsm+A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798544688;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798544689;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qGSyihpoor77LWXeDvgE8Ac/8sx8lm//+QWwuF9tn40=;
-	b=40s3bRdoFpMgiCoTqfViXrdme8wV4oR6D6muxa7ys+eY2R5v7qnhb4aaLDv1r1nnAHzR
-	 aFvg2CMCD5mYmdsV0PPp5oEY0puc0IJm5EoTdq96DDt4upUijtMLMgg98Xd/ztyUYdj5i
-	 jQXmdfdUSg+GiKSFiSFRRqpK8ZV9TXBz0gG6PA4vwfnRzAAsIQvHIqVCOwuP56VcltAd3
-	 5btnvISfOWjhhuuJo99uNgWnmtoqMI/gjONhmM6mhmynNmc85ee4SXUUoj1lADG2nLH+D
-	 ccP3FBRYsCIciLNSlE47tGwSJjERkcodprpR1QibKJdpLtcbVBS//0Ah2CFPynHO0lQ==
+	bh=sM3AkATOocexNPr2ONfBjcQ/pekX4sSBbdIOuX32WL8=;
+	b=3ONpjpMVgscTYkZXBG119b0OhnDXCS5xL2Lp36IHSlA2vYLOZ0CoEEj9vkFclOFI2cr1
+	 seqyOg43z8MLFJqXEW90RfhTtrX06u0ssEl1URzghzezHXTS4Pa4kVO+PqxmMjNfHIu/9
+	 sBdG5gXpfF2V/KKvZ1jRSkH0AeN3WrdTmNi+VAgrJszs1i0TFWxg0NtLXzVTXEtHnNQJP
+	 z8WMpaw+gKXjFZgFnhunHuLhyuZSLUx1faG0CFKPhAFYxDxXNVNh4Mf8M59PhoBBA7U+j
+	 vEVnpOH/QDIbsmVbtcHwt9EORJw6TZrp0m6UucSlFqeS7CXwJjyJeX+reDm4n0F6pdA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="d/Jl1qWo";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXCY5Q3u;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78D4860A260E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFD6A606A6B5;
 	Tue, 29 Dec 2026 11:44:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d/Jl1qWo
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mXCY5Q3u
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798544688;
-	b=qDxUIYhD9ffkvYYWtJLgEFleDwUI6peG9mHOo+QXHejdc23g+zn7zco1loVcU7gAeuIK
-	 lDIvH4O++K/2LUwTT+i7NESrPCumr5j6SQQISwYHBIpXuy/KvlYLxMILvRJZypqX3AgXy
-	 a9kr7I3vJp+Lsdaa6jq9HGH9nAFSscf4Pe4wY1agitZzZzcv7v44hCWb8OmEvIqbyVpZV
-	 f68myAfjGzG6o4u1/WT59UcuC9aXS12ydRLfk/jz/EXDKftdrkUKcIx8Q1ozBtwE1Dc5X
-	 PXQPLiZk4vPfN0pek2jpcwSsMVFF48sPdILJPde32wDyf6Z9vioCH9bYqVJF0HHI/Gw==
+	b=oyCVp4OpUhkoVWix30gCHKmOlm1pR1pumKRFnLB6r2vFh0fozSnMbz7/zcdqW64dBZyA
+	 nR1ltYFGMgMNjHEpuZbwmG3YKLCWWuNg9386xhJ1v8UcLCyIDCyWxYwEevQVKFDszKtuV
+	 znW0G25g+zi7EBDcU6OfH+8SR/yz4uBGB6W7lQC8N3GtTtrAtvIJgglhPGP4zNiQdUb+m
+	 u8OpNizz9qIjlxIuU7zO5Twt83ssw3xcfnooH0P/8N/YhpKai39uXjMd2z4yeCfuLj5Wu
+	 9A6k6SIMjn90wJFpGIwqs85+bUjqlxgPwnzg6BmFmT9WUE+OYoDGK53ZN66hKyUYkLQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798544688;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qGSyihpoor77LWXeDvgE8Ac/8sx8lm//+QWwuF9tn40=;
-	b=Sv5P/OjLoTog59jP9fRZO6HmIHW8ItxTXC9fI8GX/97vplX+9Pil4UTqmNmM4l/TfFqn
-	 SCMqazwBVnh55K04ofsbtoLcdk+jIgQRheb2+A1ZRb1na/wtZxQNK2E8DXk+CsSSO1zS6
-	 9bYqSACvEivrXFSHXSngwu16ELmaWrHuAAx3fHNytj9ofUwZ0vL17pbsjVg9j0XAACXYs
-	 2sspams+8vd8Y7Y+FKDlsX1WfeZ4XxM+5+8NnXpZLkfSYTuCHqsGmOlj1FUjpP4HS4ow5
-	 SEbyjz5d7+gnlrCMEqkVHLZm1nRCw+7pO7612hpWQsV9+B2mmNz2AUzdAWCghG4+XlQ==
+	bh=sM3AkATOocexNPr2ONfBjcQ/pekX4sSBbdIOuX32WL8=;
+	b=DT+GJfbgk7/3HtA50/0F5CDIpFXHk1lRQLi5vhh3mt8oYgPczC4jGGdb7sDajISSDOj2
+	 u5rJrhH8tDEeqXtGG5r0Tf0rkHTS9U8xqEQdZoFclCBo59pDPj9jcmaO3RsbxFIFAa+O7
+	 pvjyHOQTSjlPfIiSrfw8y6T8ZH5UMrtbpyht/SS5Xx/UrWluKkroAd04XE/YSVIgreIpL
+	 j9Snllkd7SFtFsW7XlMZ8gDUmv7TgTJPEAbQhTa2Rhi47FqDLgoa8RHVGaT6o9g3djSUg
+	 NUPty1H3Mwcx+VBgqF7gaaF0ONzRAoS6l1iU8Ki9TGowylwtqhSW6tDakOMJzYMUjzg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 866FE1F008B0;
-	Tue, 29 Dec 2026 11:44:35 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8A7101F000E7;
+	Tue, 29 Dec 2026 11:44:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798544688;
-	bh=qGSyihpoor77LWXeDvgE8Ac/8sx8lm//+QWwuF9tn40=;
+	bh=sM3AkATOocexNPr2ONfBjcQ/pekX4sSBbdIOuX32WL8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=d/Jl1qWoDVEkKBs8WNlbj+b8ZjCV9E/YOZ7Fg/K5iaJ8KN1yR1tz2YPHhJY49ktEj
-	 3iBkdEmLt9lMbN9PNw/EpSoS/sGzEeM6+zr1PI2Bbk9VUU+31/Ib5DR3FyxSKsygvL
-	 TxdwBceTG5j+JsxYea4f+wps6VeEGAe6ZplaNaJX/mzxXGXe5oA8uxX3QEd5UALIrK
-	 roVXxq6ENwd0relTrRPtrzVsI5ZNnyiOYpoay5aMJzG2nQxifVcTw6RC1iQgB3nZJ8
-	 47woS2OW8+Giz9ES/IpEJKD4aACYu95hCzPM5H79fEe08nr22Sui6Y+msz/JUlZoSr
-	 xHWWCrA50OKyw==
+	b=mXCY5Q3uKmZh5XEUcxiLG8Afr8SDa6XJ4BY9xbNpJoihSsEW/3PFVLANtKoDGIBdG
+	 JaqyWsVJlMmv2JQoXsbsu44IaOf4puKnPKi5V1ePqyeAeVLntdV7qqjAIeszmnl/Cp
+	 q3aztzJOQ3edYhZnz+UWTLM9qhvlj3QoH9BQKg+5TQilFLP/eea/uOpzOENvJ5eayh
+	 AWPs40h2qC2Y5Ez+MKmcZJWQks5lvTyegYGfjKJD1u19+2XqltvX88SpKa/ziVTFPM
+	 kCJ45CKON6m5KFhKp2YN45QpawVyX4qT65c0qUY1WQtg1lRrrYUwr7K3biRBESCAew
+	 vbgHcQulLfLNA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2E29E58646;
-	Tue, 29 Dec 2026 11:44:33 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0265058650;
+	Tue, 29 Dec 2026 11:44:34 +0000 (UTC)
 From: Jian Hu via B4 Relay <devnull+jian.hu.amlogic.com@kernel.org>
-Date: Tue, 29 Dec 2026 19:44:33 +0800
-Subject: [PATCH 09/12] clk: sophgo: sg2044: Handle divider_get_val() errors
+Date: Tue, 29 Dec 2026 19:44:36 +0800
+Subject: [PATCH 12/12] drm/msm/dsi: Handle divider_get_val() errors
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-clk-divider-get-val-checks-v1-9-7a2384e5ab56@amlogic.com>
+Message-Id: <20261229-clk-divider-get-val-checks-v1-12-7a2384e5ab56@amlogic.com>
 References: <20261229-clk-divider-get-val-checks-v1-0-7a2384e5ab56@amlogic.com>
 In-Reply-To: <20261229-clk-divider-get-val-checks-v1-0-7a2384e5ab56@amlogic.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
@@ -124,11 +124,11 @@ Cc: linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  freedreno@lists.freedesktop.org, Jian Hu <jian.hu@amlogic.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798544668; l=1232;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798544668; l=1749;
  i=jian.hu@amlogic.com; s=20261225; h=from:subject:message-id;
- bh=X34YJiC5g7/hLXTk7puK+KVCmfpzugFAGSuOkUMdcF0=;
- b=u7LdjFGKIfycQ4pkdVPmHOxoI+3lUOoUxrlVRwWa35JrqgQ5Tw2SRWzwSCWgruErsiyXi9uXj
- B/Dl02SKac7CIy2+tKAtjdv4vFQujQsiGvSAICAGLxMOP1Og0DsEPHi
+ bh=8imvMQk9FwiYzwk7WXLLd29VKCFyJhhJPSw+MD9HA8s=;
+ b=j7iMZZLG2rg2D6kDjdU8Q9tRj9xkXwQuAKf+HTh2U35Us2/5Q4La5Bj9WGSEHMCVNMyFGGtYu
+ 9RjtLSudEscCuG93yIOFOjTbNe+/MZVGeVeXbJbWuUT8v8jnFLe5i/n
 X-Developer-Key: i=jian.hu@amlogic.com; a=ed25519;
  pk=s0vLpX6fGNATP1IjsnrN0QwjwQX4WKz+dLjyhwULRvU=
 X-Endpoint-Received: by B4 Relay for jian.hu@amlogic.com/20261225 with
@@ -140,38 +140,51 @@ Content-Transfer-Encoding: 7bit
 From: Jian Hu <jian.hu@amlogic.com>
 
 divider_get_val() returns -EINVAL when the requested rate cannot be
-represented by the divider table or flags. sg2044_div_set_rate() stores
-the result in a u32 and passes it to sg2044_div_set_reg_div() without
-checking for an error, so an invalid rate programs a corrupted divider
-value instead of failing.
+represented by the divider table or flags.
+dsi_pll_14nm_postdiv_set_rate() stores the result in an unsigned int and
+writes it shifted into REG_DSI_14nm_PHY_CMN_CLK_CFG0 without checking
+for an error, so an invalid rate corrupts the divider field instead of
+failing.
 
 Store the result in an int and return the error before updating the
-divider.
+register.
 
-Fixes: 41b08610dd26 ("clk: sophgo: Add clock controller support for SG2044 SoC")
+Fixes: f079f6d999cb ("drm/msm/dsi: Add PHY/PLL for 8x96")
 Signed-off-by: Jian Hu <jian.hu@amlogic.com>
 ---
- drivers/clk/sophgo/clk-sg2044.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/msm/dsi/phy/dsi_phy_14nm.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/clk/sophgo/clk-sg2044.c b/drivers/clk/sophgo/clk-sg2044.c
-index f67f99c926b6..f031e6e9cd57 100644
---- a/drivers/clk/sophgo/clk-sg2044.c
-+++ b/drivers/clk/sophgo/clk-sg2044.c
-@@ -178,10 +178,12 @@ static int sg2044_div_set_rate(struct clk_hw *hw,
- 			       unsigned long rate, unsigned long parent_rate)
- {
- 	struct sg2044_div *div = hw_to_sg2044_div(hw);
--	u32 value;
+diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_14nm.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_14nm.c
+index a156c7e7cea8..264efd80c1b1 100644
+--- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_14nm.c
++++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_14nm.c
+@@ -640,7 +640,7 @@ static int dsi_pll_14nm_postdiv_set_rate(struct clk_hw *hw, unsigned long rate,
+ 	spinlock_t *lock = &pll_14nm->postdiv_lock;
+ 	u8 shift = postdiv->shift;
+ 	u8 width = postdiv->width;
+-	unsigned int value;
 +	int value;
+ 	unsigned long flags = 0;
+ 	u32 val;
  
- 	value = divider_get_val(rate, parent_rate, NULL,
- 				div->div.width, div->div.flags);
+@@ -649,13 +649,15 @@ static int dsi_pll_14nm_postdiv_set_rate(struct clk_hw *hw, unsigned long rate,
+ 
+ 	value = divider_get_val(rate, parent_rate, NULL, postdiv->width,
+ 				postdiv->flags);
 +	if (value < 0)
 +		return value;
  
- 	guard(spinlock_irqsave)(div->common.lock);
+ 	spin_lock_irqsave(lock, flags);
  
+ 	val = readl(base + REG_DSI_14nm_PHY_CMN_CLK_CFG0);
+ 	val &= ~(div_mask(width) << shift);
+ 
+-	val |= value << shift;
++	val |= (u32)value << shift;
+ 	writel(val, base + REG_DSI_14nm_PHY_CMN_CLK_CFG0);
+ 
+ 	/* If we're master in bonded DSI mode, then the slave PLL's post-dividers
 
 -- 
 2.53.0
