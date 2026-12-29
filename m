@@ -1,159 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.87
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798549784;
-	b=FRNsYF4TL2xMLxztYprvCod1O4jY7DBdU3lF0u0Wvtia13imwAq4PTyJw2Da0TuWmEhX
-	 D9pmnm8bY51C3+Rvarjvt5ppY57Bx/4s8EjrObMDRtLGjQ81fXJc0pyzoQ8H2bN6tKiNc
-	 ZJjl1CPBb1hWuZkFOwWwKTc0S+WHm1JP215iGcqwn23ipEqBttCEzZX50PsjlFVTT2m/J
-	 /1pXntfny8PQZ3wr8Yu07InFJQHJlPSA/mkoUUXW060jeOz6Q+2sV8BLssGBuA9tjynlI
-	 6vUS3qcHVtJw9lV2D4z0p4JYukg98bPBAGYYGh2r87Hwk0NPGTlDqoS/Ra65vDCiWIw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798549784;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-slblob-mailprops:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Ah6SKnphpwlZrVXpUjbweq69WzyxxgqopTNtA2aR3BM=;
-	b=dejQCqPCmEkMXnoL/uPbqqVebJ7mdFLJIephrJ+/3YR8SSAiJtILgJaIafwn0+r7v7bo
-	 PuMrGse7YNeU1aTErR5o7qJo+gZukYg6+YGJqJ/OsPdOwi7P3VUlhbjq09Zgpg6jKvKvm
-	 aJFcSmuln5LfkVF3BivKiYidy5tfzM8gVDMeVXWVC2tzEFsN1j5g47zcXGAdizcZyrlh+
-	 4/ipqK33CKozJBsQ88R3n1hdTvtLcYECDbrMrpi05+Uuo+Uo6fSKV4hybY3DoL0z+9DSe
-	 UKqrCh96rw6dPHIUiK7RqY41xdavsSYCVDH06KNMhIRJEkdcBGWFikrQfYUA1Bwg5oQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=VbjLMBOU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.33.87
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazolkn19013087.outbound.protection.outlook.com [52.103.33.87])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798550047;
+	b=5Rhch+zq+ZJI4yI9Gb96tvStiVmuVB5UnKBNfUmMnRgdwl9zxYzwKyF0hxnZ+tYtRJvi
+	 eu4/d037h7OnBk9Q5i5tR+7W1VtU0/dy2EF3qhZpzVUtjQZyXAJGOiIN8YuJ7EaU1Nt87
+	 eoVplTSDWqjwAWBLjVm5pkJuqA/1pmBLAxaSOLT9NPKf7nU4AXP5ejvK8hbLStyNUH4tB
+	 uLQk2D289ofmJv0BDDBc8cv9YRtBVAEGR0rC84JsC2+5CdR6GR2qm9IOcrGTZXPkG/7eZ
+	 vhXLphvll8j8qDUwyYrMYQJNWyT3NeElnGa9IBrgvjTbWCM6s4PaauYuNjmdixQhNpg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798550047;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=vP1ti1PB6QcPn5izerSn8C7f68DG9yHp1CH6zqn28+c=;
+	b=e4ptdrrwznqADX2ravYwUA1DQkBPkNv6tdiGwd5n8FZYtTbFFaxbyAw8bLT4aAJEKsmC
+	 7OdKK6KGd7/eiV7K66S83AfnaV5wFhMKRtd1ZJzQIc6n0X8VxcXJUrG3xwGEpiESpIII8
+	 sOsmkqCa41R8ZjylsbuErEIef9GPDk+E20jhvmMY/I5nDct3XfBiUAYFJZjeheuTNknkL
+	 J8+FvC8KUYkCA0fi4S+Hibko0oMey3fZGJWwrmXNNhan8O8oxIeXhVStTHhw3Eh66sIhL
+	 Ix6bdPhKgKf8k2Vji9FUDl/1NpGwc63v9tYlMW1m3ajx7A6qCa1wbnnn1XiEitvqS2Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WTq1JYSc;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D877E606A31F;
-	Tue, 29 Dec 2026 13:09:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D877E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39A27606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 13:14:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39A27606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=VbjLMBOU
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LrSaLDhkAScwct45M+xorYygKSIuTRrEATDAZ0ACzLD6czm+fkQpX++U6rvIeNwLiZ4594ptxjT592kkz7p5zC6/NDuK65OnOQ79SPsmaK2b3Oy1GIuwDXlOZytDc6yJAumta7I7BH4apEFdDZv9jhqCIGEMMTORLLY3uYnf1CbCppq9XuyBCKS7xRV25j3AnALoHpgMMAykYn7ZTToMLW5rUzmqM5czmWovWQvUmQ2DIHiGf4TLt+gIqWbFMUcqLYuKqNde2VdNjSxPMfLaF4KaYvhOSWaYTlfdtWbZZPy86cjJpxerb9RGmir0Nz9CDISp8qGVhT8DIz1RCw9kDg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Ah6SKnphpwlZrVXpUjbweq69WzyxxgqopTNtA2aR3BM=;
- b=r53Ec1DCg+i90OcBcYemKcUu+ipq1erpJJttZIJuiQdSfpbRGXnp9e1aobcRf3LqaLrmmwoLCwR5FbitIfV6jCjeegqcmkETc36BxDai7CnMNrpKFsiQDvqYs4GOybFtuMwEbFbiTvGtKMC1MBtXijLAlGRrZIwnr6/E/pHXJii9ZCJaR1IM1/GTiD6yFe5pDd0Rg1svXcVbLG3fPu0ctFcJ83Rl6LtJXyw8aePKm+qXORdYl5dRLRDhtHI6ViQKhdFqt6QMcBe0AGE3OaXIYfwHJy8QBoKwLnli+Z0qmqyYxGJdgsi93nylRBDnC+UmPAx2CMjXm/fXzCJ3aD3iqA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Ah6SKnphpwlZrVXpUjbweq69WzyxxgqopTNtA2aR3BM=;
- b=VbjLMBOUetpq+I2ookH29T5V2qfm0LxNVfEJ7E+PltZRDhqOI8TVwltzuBdQHk1ZuB7VTKEKmdy3mr3fmYOzqsf99bK/EruENl6BkecEgsvmRnATZDeqoGSlRN/75oDcek+/RjCy71JV6jfzaF1nkVT0tfKi1HMVbDRQJCgUP1ja9g2qtcSTcb0UmxavDyNVrzTPNjkwfxWcbfUQL30wPSw6agyGVb32hyOWqoQIWHZ4Zwnf+qgRO7738MejAKE5/z1ZU0VOL9Va40pq4DFhlGCTJnrXkWQ3OeFluA8s1gqX7XInOpdnG4Iytelc8hSz5F0VuGjW/h+oEJN8kHjz7g==
-Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM (2603:10a6:10:641::19)
- by AM0P194MB2886.EURP194.PROD.OUTLOOK.COM with HTTP via P2P; Tue, 29 Dec 2026
- 13:09:40 +0000
-Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
- ([fe80::e38e:ed60:52c6:4554]) by DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
- ([fe80::e38e:ed60:52c6:4554%7]) with mapi id 15.21.0755.013; Tue, 29 Dec 2026
- 13:09:40 +0000
-From: James Sawyer <jamessawyer@outlook.com>
-To: Jiayuan Chen <jiayuan.chen@linux.dev>
-CC: Eric Dumazet <edumazet@kernel.org>, David Laight
-	<david.laight.linux@gmail.com>, Neal Cardwell <ncardwell@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>, "David S. Miller"
-	<davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [REGRESSION] tcp: loopback throughput down 38% with 4K reads
- since d59fc95be9d0
-Thread-Topic: [REGRESSION] tcp: loopback throughput down 38% with 4K reads
- since d59fc95be9d0
-Thread-Index: AQHdlSaSa3mOkk6MYE2c2/hiRZXqmLdyajoAgAGXMlI=
-Date: Tue, 29 Dec 2026 13:09:39 +0000
-Message-ID:
- <DU4P194MB297149FB0FE208B0C336FF15A721A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
-References:
- <DU4P194MB29717D76C0E77493B341D365A724A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
- <66eded1a-9192-43cb-aa04-5d1caba5cd4e@linux.dev>
-In-Reply-To: <66eded1a-9192-43cb-aa04-5d1caba5cd4e@linux.dev>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-traffictypediagnostic: DU4P194MB2971:EE_|AM0P194MB2886:EE_
-x-ms-publictraffictype: Email
-client-request-id: 7a25ccfa-5a70-452a-8365-c1df7c047ff5
-request-id: 996a4234-295e-4bed-87e6-08df65acff31
-x-ms-office365-filtering-correlation-id: 996a4234-295e-4bed-87e6-08df65acff31
-x-ms-exchange-slblob-mailprops:
- WaIXnCbdHrO+2YmbT5jW+WUSUt4IT5vRJatrt84kiLyqhabK2jjniC5AMxf+Qe3tyRNam/+W7IITqAtxBKuXNH5xzb7O7X81Tb+V/t7BZq0EuDhkvWD7/ErNAncSROUVyuE9ODsjz0pfQb1140MG9I3OZRVy1PkEDapKniIZVnu9OQ0jcndMkJm/bPl1JqE89oLdv76oMTeQpZ0nINJdWKh8wUVm7TZK1N2PMpujQKe4n0FuDV/L9JoFKc47XRYSjhTJhvKwa4OFcda20uGR/7qCpZsjb44J8FlYzFeTk1jdDwB/BzoQES53HRYUWA3WVdxCo7tfASSDU0v6EtMFuvaqvcG3MNWPReFNK6p3z21bcUkSkGHTczQOpwA+O2xpNeylav1XHGOaeIx+mjlkyxKCcOkT8GVhMO/v5+dzXnm7NWBhd51uTH9nU/HA9+DZJXPbzaLpC82HpvRuNmTE3K4fT+1hWHndZFNKrlOe7/GkQWbmV0cnBJZS7/QGSXbkNCubaGq+8oKJT0akhx2xLJzt/W09IyQ3liBCnvbb5Eah1Jwc11hrkY0sEcTMn5qKK6py1a8b43F16PIvOxlLacf+OhPyEX3tWl3G1KHE3/06fUr1/OQZfoeexg588XbZBNfNGtFz6xkDi0SWnEiuwnoiNQVfrYEl2IZO33paegx5B0zIHGABvxwyazyos1siq59rMIPaUqqipB5IrdVrhfc31R4ueozdhWqZCHRtyBBfaxLux3dhUeHqRr9Ahj1NRp9C5rKZpnQ=
-x-microsoft-antispam:
- BCL:0;ARA:14566002|25010399006|37011999003|12121999013|55001999006|261223233016899003|24021099003|22091999003|24121999003|25031999004|51005399006|38102599003|15080799012|19110799012|8060799015|31061999003|8062599012|440099028|3412199025|102099032|40105399003;
-x-microsoft-antispam-message-info:
- =?us-ascii?Q?Tb+jNsDNapotvAfnXxF6U+XjHwDeklEdLxAVg5q+Q/gk/e+AsH9vG2CIZp1e?=
- =?us-ascii?Q?+kAYWkZGi2LV1MlEM7pKYIl+Mo2ci4d0oZ+RCjOK3aed/ylwcg7MdpNMjLyj?=
- =?us-ascii?Q?UtuAKB4F7uBfBvzcGO3yzIysdkAHV0LLv8W0d/o6f2ui4FUS0BOeIds33qRV?=
- =?us-ascii?Q?XrfohQ6fkU2GbnTJIQwJThe5AHqivO7TtpJNK3bKiOH/VsswLLKUWEHSqBPz?=
- =?us-ascii?Q?6t9dhjtHRhq1EyZKW/WSUada3vAXbVyEIa87KRXZhXcKm1mtT5YoWHoNUI4/?=
- =?us-ascii?Q?ns95Gd4uIllvhZBSMZ4NOujd1OpyVR+hLxXPvrDfggHrokQwSgz/Ya9b8wlg?=
- =?us-ascii?Q?4Jgp4kdmWc46uq9xqMBNW0pklf3qnrgBYO/Ob+knoO0NXEQm9nvXsSVR4DP/?=
- =?us-ascii?Q?FWu6DYNHCv3QsqTe+cFtduczZogmOiMiRXenL0H8S0E+Faa7jVu37XtP0Tfz?=
- =?us-ascii?Q?MEHpgthk8Th8QzEyaOLFrvSilrj6FfiAsWtIBYxl25zJ2/umPDKHiCOL9z2Z?=
- =?us-ascii?Q?5/qOWfGShta2s8gpHXKyzd5dtnWkqKpUGEI//PUFGMEyg9eVpCOojnd2qj4x?=
- =?us-ascii?Q?x1nqZbv8PNdHWy/qwJZ++Z9Fqw82iiyC7Vn5os0eUdYdc07lqpZxOn+/xOU3?=
- =?us-ascii?Q?/mcYJaAZ3tXFUh2mKNmGlxqiHG1JVoNyV3JcSBwRtoXE0PJnLt+NXY8L8NSx?=
- =?us-ascii?Q?MfsXEqViWAWu9YrW+v39RNhVoLTOI4u1aaIo9V2TPYuzLm1lbkYd1PYU0Y8L?=
- =?us-ascii?Q?pWBq9UsggAGwvGU5SIcR1/PeqIv+onfao8xBXGliJZLxMXf8HKxyld+D5p24?=
- =?us-ascii?Q?ZWE/s1frvkX62TC2sfr+2Gf8VK/lTL8XVpG9nka2rPyL43KhJjvoh3pak4ff?=
- =?us-ascii?Q?mZ78+9l5xU2Y6tMoOsUxhwvpLbOXIUvwCN8wAf3+rJnV7ekIgVK0+hRNHXs4?=
- =?us-ascii?Q?m5tccGTh+RTMTLnch9sBovDuy787+5Yxh/TpJCmo6gZPZcH99QTyfR/MoCIr?=
- =?us-ascii?Q?Wds5VZvJVxlV1/DckZn7eO/L4mLEry0eZhCUbl/k1+x0hrLlRMym2hMOKYUd?=
- =?us-ascii?Q?IKUgr2me+jODWHyCdmSIVHmCrwslway1NpOECPTBuzAeMSI0BXIvYUt/0CKN?=
- =?us-ascii?Q?lpi53H9ZvQRXLlHEw0iLLoX4UT7cu3uLQw=3D=3D?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?mXIvCg2ov2wWA0OeBIFxB+0J3E+QN+pOogsBYjQTFnBFG5vFMpKZEMpg0ZlR?=
- =?us-ascii?Q?RzRaSv0k7H8bvKiIBvKe+p58XtqlUbFQdCNaPmn8BCH+574SHa7tnnH3GHgq?=
- =?us-ascii?Q?UZxKqKlWUxMnHwAJ20U3cdxtcc3uPrZucFFaSJRx9hVOTai9c+yleYnSXQaW?=
- =?us-ascii?Q?BpbVVcks+ifGiAeOuGujj7u+zSDzCxjZAhEE10BYtnVtJwDozb9fu/F14FO0?=
- =?us-ascii?Q?5IZRGreVVIY6rw6BymM8CDqTzfEm3OuCncS2pSde8bH68Gz+qSBPddOy4kiu?=
- =?us-ascii?Q?X8U3/bD2V8VlhEdguVbb8TMEjEfSqIV9FJzECFSnnyZC3ZLEc9wuyZGXP5MY?=
- =?us-ascii?Q?1EaRdxoKMaRru0f9OXSyrQsFfkeXjSnszKhIpoYPMEH9bjwsJ5H34y+vJc0M?=
- =?us-ascii?Q?jB1h5quduYNySPXUlDwHYjMcMSvBhgYy1wCQQlsz3dLVm8kM/sRXIiXAoaXH?=
- =?us-ascii?Q?0YuvrS5VujrHlQRnaD/gs0W2JUM3wdYk0lZIBAadnHxtlDT30LfeD5KD0XRS?=
- =?us-ascii?Q?L2DzP+wvKikev65CpVEsbh408Fdp8UDLiH6BT6u90WbZEwHhsQCnkeMo25Hs?=
- =?us-ascii?Q?2JfIbeFARvQr+7bieZJsc+0+tW3NHN0+K/OHLbDj2HfjxDt5MsbHT47VbwVd?=
- =?us-ascii?Q?097+jbt7pxhyk2yWw1MQLP+Eh8RlckCnXkbP9k2YG/pW35QrKUH30Qh8xIyN?=
- =?us-ascii?Q?lz9BCfKCiLx2xK+wOk/dgYR8cauK0KHhvM1JeyPlQBww7GfM9N7nWe/OMXde?=
- =?us-ascii?Q?m4IWi6y+vyUjU/9nuRXLlY0fwR/3y33+/J49rdl5mPHKqojZN6/HUgEunGnF?=
- =?us-ascii?Q?s/SlHqbF+ydbSo6hp9uBbHbmlMCdDAvMbs42piMp6v0f7NVDE7TyksnzwyNY?=
- =?us-ascii?Q?Xx62t6qZPGVgXMSTGD9XMh9oMxinCfDhdG4jGUsR/WdRwXS6tkp6TJKlWWg0?=
- =?us-ascii?Q?K4YvdzcH34qBFvzL2qqI26xXqukMj6vSLtioOCLGUOMRxcvw9n/9k6nEjvFQ?=
- =?us-ascii?Q?9/1RmIt99MFFVu+GB2ReVSa3DNwAVVHkAJaUEoHVxuCKJcSZlN1Wu1vOgiGD?=
- =?us-ascii?Q?FbAuhZqLEaJNFkJVSo0USTqmHgr2FQ5D2ou2o9zZj1sJiM4etkkmEL65LpXO?=
- =?us-ascii?Q?b5u/i1RnsENka5Kcg6pHn7z6G2hWK6EhaMqQbBhHVaQ8o0X+2hN4I4l5e5MZ?=
- =?us-ascii?Q?kWFs1bYlI/6QpY2Sxf9veODWOjfh478RDR9rBMFQy3XKjsQIA2GZVc/peZ2C?=
- =?us-ascii?Q?LZormBiSkJo1quhaojnSIf/xUTklwo/rCKcRDnH/rpa0nOhBBIYOVPlm89Yq?=
- =?us-ascii?Q?GljNGbwC/oFrd9h+R2qI4UX21FQY+neAzF6wi5R8fmGOo7w+vYJhtzgwO8ss?=
- =?us-ascii?Q?uPUfRwoaHFq2UYp9Vxtrii3Jpeyv?=
-Content-Type: text/plain; charset="us-ascii"
-Content-ID: <C8D4393D80CFAD4F82DCADA86E07CA6F@EURP194.PROD.OUTLOOK.COM>
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WTq1JYSc
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f72cbf9d45so42821735ad.0
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 05:14:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798550046; x=1799154846; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vP1ti1PB6QcPn5izerSn8C7f68DG9yHp1CH6zqn28+c=;
+        b=WTq1JYScIG4BajL5CHPZsuS1lYO4PTPM9i7FefS1/rJ/1KVl/mPBbOlsspSL7LCmIV
+         d/4seBlgvLj7P8psNDweoDiQ7tNsXUo4QMkTN06RfXsAKrK+b3WEyT1fSh6nfvF9HDAQ
+         SIIrcThcvivFCR/ohmUHwVV0LEXpIrToKTLyAxsb+i3Ht9IVZ1yzE3D4cDxZMwvEWZqP
+         ptohG54OxQNRH3i7gvBLyTcvnkx8aJqL9DVvx5zCPD6ZOyLXQOMYvWAEHQPArfYQwmBN
+         Dga7Ppe6VxsVi3KdEymitDhKlRfulJHpCmy/gvkfKbboT5byLyVoLHsVPWZr9mPyOIpb
+         EElg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798550046; x=1799154846;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vP1ti1PB6QcPn5izerSn8C7f68DG9yHp1CH6zqn28+c=;
+        b=MuLRRfbkwqGFeF1pIEgVsv9n3ZhqGF+lgiqoaT5zluoobtOxNsOs7LbPNghdx4AGmw
+         xWft8fm7uBsMVO4//c71d31/D3exzadzbGHn/g0Ti7adjoyHUn2yGyUZedbjmCFi0SGR
+         wjvgRG8KaO47YAcxHTYiK1Tw4sbvi+ZhOgZWfj+9CBsfhTMG3Zco8Tf5K4wbB+YmSp1G
+         yUt+A9wvvPMAsrm9wTJfSBPfP/7fuVPHeTdjQHtf2X19QzOovUsyFTO7qrkLru1SBU+v
+         jRPYXDtRWC11dZOagz4RvCLQ9nSWrc14EOR/WRLrfMMIxTEKC55W4IiW9s7K79Ojk62W
+         TdxQ==
+X-Forwarded-Encrypted: i=1; AL+hErGIUWppFVw4h/kvgwNDOtH1DeboGuGbyN0Ln4OQR8y7yow20Q9h4ZLcXZS6ocn6MqZXG8Mxt4uWxTgj48c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEdJudAjYLpQ6q+b0oQbq9ZjQ/wcm4Ml9dCDgLHIaSAejqLk2KK
+	EvIU8giObNFG1/7MjAtZFAiJBV0wPD9B+CdRpDrcdytePHlCxfCp+cfl
+X-Gm-Gg: AZFdTZeldbi/GxnU8EeaksH78McRlClZT719vOFBLgeMcikDqnUTImuU5QWB6DLlHcz
+	4+ty161xVGP7n8JorGNMtPuKDTo7ZIihs2/61kuXlgkg0l5zAazRgWW9yQ6IILMFYV2Ecg3mB2x
+	P4myGOxEahMURgtWNHe+fpLOrlcWN/Xj7IbHnkOF/k4WbSU5JxThaKMU8OrVTnOeAayDwEca6Bm
+	dyuxhMR9VDJz4+qL6pS/DM9JpHQc2kInlME8s+yA1bcMEOGYtRqiC5tTlb38FQCyt+LO4as/OY8
+	ISrumrW11mQFHyG1WlFJydlP3d0CcFigV773yoMPu/1p3gjKJxfcigVckTnYV3FtbbxOLrah/BD
+	lTs+91zmM+Bi15Mw6F88xDudc32w4ZzzYnMBKC9/Vuv1ckEV8O0ea5nv7khih8tlt+h7rkbazzT
+	13CV3vs4N59K3W2iCcQ/YOn2BYv7bTAIa9o36QlcWhmY35dzTkcpP1zittYi9saDc7P8uBA3fGR
+	W+WQEylestv1ZaHiZgkDMrUA85l6Iq2BckZCXjWG4wrD+lcC684y9SriPjlMsJcyKEduVrQvD3u
+	qfCITyh5r6QE/ZMtsqI2FzUpMPdZZZdu1SgRfxnz6pbxMkZXBnsKfvjl+s858b1sRmvu7cBydWm
+	CXPANUwNXFdZs5582UnUs0jp4m/Raobv9F5lwrhHNfVtjn1/+8xQPLAZ4d9+685BiQJWfMk0v1G
+	scaNIdRouh0EhSr+iM+edlM7jcNO7lReO8X6U=
+X-Received: by 2002:a17:902:ce8d:b0:2f7:31f2:4815 with SMTP id d9443c01a7336-2f772159a1dmr178338025ad.51.1798550046296;
+        Tue, 29 Dec 2026 05:14:06 -0800 (PST)
+Received: from spider.bream-herring.ts.net ([103.6.151.236])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212454sm209083585ad.19.2026.12.29.05.14.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 05:14:05 -0800 (PST)
+From: Matthias Goergens <matthias.goergens@gmail.com>
+To: baohua@kernel.org,
+	chris@chrisdown.name
+Cc: akpm@linux-foundation.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	david@kernel.org,
+	ljs@kernel.org,
+	riel@surriel.com,
+	liam@infradead.org,
+	vbabka@kernel.org,
+	harry@kernel.org,
+	lance.yang@linux.dev,
+	hannes@cmpxchg.org,
+	mhocko@kernel.org,
+	qi.zheng@linux.dev,
+	shakeel.butt@linux.dev,
+	kasong@tencent.com,
+	axelrasmussen@google.com,
+	baoquan.he@linux.dev,
+	baolin.wang@linux.alibaba.com,
+	minchan@kernel.org,
+	oleksandr@natalenko.name,
+	bgeffon@google.com,
+	steven@liquorix.net,
+	suleiman@google.com,
+	yuzhao@google.com
+Subject: Re: [PATCH 3/3] mm/mglru: wait for a memcg that is changing its generation
+Date: Tue, 29 Dec 2026 21:13:57 +0800
+Message-ID: <20261229131357.540658-1-matthias.goergens@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261229115703.295309-1-matthias.goergens@gmail.com>
+References: <20261227122107.169580-1-matthias.goergens@gmail.com> <20261227122107.169580-4-matthias.goergens@gmail.com> <CAGsJ_4wh-n6Yx=wYu5zHZWp3YwiYV1sQsSOoNpd64-fHOz0Mhw@mail.gmail.com> <20261229115703.295309-1-matthias.goergens@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -163,53 +122,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 996a4234-295e-4bed-87e6-08df65acff31
-X-MS-Exchange-CrossTenant-originalarrivaltime: 29 Dec 2026 13:09:39.9470
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0P194MB2886
+Content-Transfer-Encoding: 8bit
 
-Hi Jiayuan,
+Hi Barry, hi Chris,
 
-On Mon, 28 Dec 2026 20:52:16 +0800, Jiayuan Chen wrote:
-> possible solution is that we ignore one mss in inq.
-[...]
-> +       inq -=3D min_t(int, inq, inet_csk(sk)->icsk_ack.rcv_mss);
+On Tue, 29 Dec 2026, Matthias Goergens wrote:
+> I'd rather
+> change patch 3 to what Barry suggested than keep it as it is.
 
-Thanks, this fixes it in my test. Mainline a79543c10b20 with and
-without your change, arm64 guest, loopback, default tcp_rmem, 12 runs
-each over three boots. Median Gbit/s and median final sk_rcvbuf:
+I have to take that back. On its own, Barry's idea doesn't fix the problem
+that patch 3 is for. I'd like to do both.
 
-  read size                    mainline       patched
-  1K                           41.2   128K    49.6   846K
-  4K                           72.3   128K   112.6  1504K
-  16K                         183.3  1562K   179.8  2363K
-  64K                         192.3  2082K   210.9  2213K
-  4K, heavy work per read       9.4   128K     9.6   505K
+lru_gen_rotate_memcg() takes the memcg off one list before it adds it to the
+other. If the vCPU gets preempted in between, the memcg is in neither
+generation, so walking the young one doesn't find it either. My test of
+Chris's case didn't show that, because it had no delay there.
 
-With 4K reads the reader goes from 74% to 100% busy and almost stops
-sleeping. The result is close to what mainline gives with tcp_rmem[1] =3D
-1 MB (114.2). The runs were noisy, so I would not read anything into
-the 16K and 64K differences. There were no warnings.
+I now added a delay of 10 ms at that point, in every fourth move, in an
+emulated guest with 4 vCPUs and only the root memcg. Guests that panicked
+within a minute:
 
-The last row is the cost: when the application really is the
-bottleneck, sk_rcvbuf still grows to about four times the size, for no
-real gain. I can't say whether that matters.
+  without patch 3                  4 of 4
+  only walk the young generation   8 of 8
+  my patch 3                       0 of 4
+  my patch 3 and the young one     0 of 4
+  the version below                0 of 6
 
-It seems to need rcv_mss to be the full loopback MSS. I replayed the
-new check on 12500 decisions I had traced on unpatched mainline: with
-rcv_mss =3D 65483 it allows growth in 2887 of them, with 47488 in 3.
+This is what I have in mind for v2, at the end of shrink_many(), where seq
+and reclaimed are memcg_lru.seq and sc->nr_reclaimed from its start:
 
-I have not tested the change on x86, over veth or on a real NIC.
+	if (!retried && sc->nr_reclaimed == reclaimed) {
+		retried = true;
+		if (!found) {
+			spin_lock_irq(&pgdat->memcg_lru.lock);
+			spin_unlock_irq(&pgdat->memcg_lru.lock);
+		}
+		gen = get_memcg_gen(seq + 1);
+		goto restart;
+	}
 
-I used an AI assistant (Claude) for the testing, the analysis and this
-mail.
+If the first walk reclaimed nothing, it walks the young generation as well.
+It only waits for the lock if the first walk found no memcg at all.
 
-Thanks,
-James
+I haven't run this version under KVM yet, and I haven't measured what the
+second walk costs. Does it look OK to you?
+
+Matthias
