@@ -1,80 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798553163;
-	b=tPhpX5ZkMMKANCPridE+9C+gTROcuM57SwbmIR7RAxBe49gnGtN2eGZnu6mOCCWrtyEN
-	 SXQ3X3RTmIKx00gbBaa3piUqspfFtuyOWZ1LcologD584Zle/qySkZMuNGN5gHzrKt2xK
-	 0VMZ9DS9JyrBgT6gxYUX7wlq4ro5pZVRsLFQ78e/JW4QT9OZcPmSmrFDjF7XEWdPKewWo
-	 hYeFHP+4Kf7bck1tuBbbRGUzHM/axPMMNRdglvMLz9Wonwre6OHjQ4uPpSyIDxxpASz0U
-	 vpfVbrVtAMMMbFSaVFapmgVNdIdQ79mauYwYecb9QVT/+V1sTnyiDwEhHgjr13JzErA==
+	t=1798553214;
+	b=roE5P7j+x+4orYo8Jl0EZwN9g9sW5AftdoarvDaZ6AEUczeSJ7mHHEguWkU3jPB5Zy3q
+	 s4bNL2UM6H6hyS+yhd9GUC4IKW/n1zqpvhL23fnTMSifK7bxv6k37QI00tm5a907fDRQ8
+	 nkpmAWx4HOH7Tmv2jov0/QpGw5P7ZfQZNopnuT7zkY2VBBUCdo1EMSJWU1DjniFJEPoIX
+	 UOCkrZh/TQWDji93e2uzTe4VRSzYd8gwTgeduxXrjhFpadtwLPY9nQjfM8KP9JM4wbyOC
+	 N0N+fxgA+cHBTO3D2grJWIFWkj0QGQbXlsup296Ubcw9SBV3PkYUUMaQIfKc58ETaJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798553163;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Scanned-By;
-	bh=XobN7pf0caHQq6YqWgVsg1qBPz5EEANzRXDOfoLQ4EU=;
-	b=nQ2Waoe/QPg7/ZfMegDfUAj/1NnPA4CNcvQXdO3t2lVgy2hFx5zD4S5hy5skQKH0otON
-	 xy5XA9CXLu240M4wGoJAHlzOQl1fU7+IPmhQd1urFfE+ryxWzJs5et3bhQPhrESktsCTx
-	 fYDCkH6RQteZ6ptS6mjx+WIkOVjKzhf7mDgwyCYn2KncHHuJ3Px5y40CmYUBBqDl/Nq6s
-	 JMg54JSfHqEtWyTAIaBu4kkSXSCC1kx6j8wtGKy2xl6h7hhRJ6ba/mFJ47jJp8QiOX8QL
-	 307KA0NX7FjkQUOtSc2cZkhtqeO4n7r1oPdigaU6UMBmTNiJoTgIb9plUqFR7Yv7u0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798553214;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=b2I+H+EpNi6qIc9HxC2bUDTwda8dhKukWkXj9XVkbYc=;
+	b=bgVY89lyouk1MOb8CMuEPmvj8sxYDf7THpQI3VEn/KWj7tii8tCIDRTlVfABuQzWva58
+	 28ZzITTTGHRh3tMLzIbB+6/5Jd1fbTuFFTKu204reBGsrqob3C4pMhN+rW0kGafeJDy0e
+	 ne3poMJKXscAiNuNMunlOb2nPgSCtacKF0pRFB4Yk4p5utqhMIhCnzNijqjnKJU7ikX3y
+	 s2N0jTZBOiDPKpK2z41Cuf5jKJ2XjCO0ysjc71wt7N/TBp2WShvoFyrt9xmWCFLriu5ak
+	 pmq0eXTY1w4o5zOaLxbXoxuW4MMZucFRGiH4zwQ9Pl1mjkvWjZIVdlGRFaBDvX86PsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=A5IIXQgz;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.200
+Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B53F606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 14:06:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B53F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=A5IIXQgz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798553162;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=XobN7pf0caHQq6YqWgVsg1qBPz5EEANzRXDOfoLQ4EU=;
-	b=A5IIXQgz3yq24Mqd6Z+N88EDfAbPnckB0BOdUKIWzjmyzz4MTyEHhnn89QGWK0UpoL9Bg9
-	Okx1h7+LEs+cZlaeHHwQe8OBuweaurjdgfIapksqe/8HcZRi761P4hSGplHBUG6l2NqnEs
-	B2CHMsVW5CVRxNDjyUTgrhLylJYJAQU=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-651-X60VVgD_NNq36E1RN2xP1w-1; Tue,
- 29 Dec 2026 14:06:00 +0000
-X-MC-Unique: X60VVgD_NNq36E1RN2xP1w-1
-X-Mimecast-MFC-AGG-ID: X60VVgD_NNq36E1RN2xP1w_1798553158
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 99D481800473;
-	Tue, 29 Dec 2026 14:05:58 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 8E59F1956086;
-	Tue, 29 Dec 2026 14:05:56 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Tue, 29 Dec 2026 15:05:58 +0100 (CET)
-Date: Tue, 29 Dec 2026 15:05:55 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: =?iso-8859-1?Q?Ey=FCp?= Can Akman <eyupcanakman@gmail.com>
-Cc: Christian Brauner <brauner@kernel.org>,
-	"Eric W . Biederman" <ebiederm@xmission.com>,
-	Raphael Bauer <raphael.bauer@atsec.com>,
-	Alejandro Colomar <alx+linux-man@kernel.org>,
-	linux-kernel@vger.kernel.org, linux-man@vger.kernel.org
-Subject: Re: [PATCH] signal: make sigtimedwait() sleep again after a spurious
- wakeup
-Message-ID: <azO-Q4U-QYK2XtZa@redhat.com>
-References: <20261227100942.65860-1-eyupcanakman@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2A06606A335
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 14:06:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2A06606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-51cddc2451aso1789436b6e.0
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 06:06:53 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798553212; x=1799158012;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=b2I+H+EpNi6qIc9HxC2bUDTwda8dhKukWkXj9XVkbYc=;
+        b=edlEvExGqffgS72k4g783Vo2mpo/S8PgJEFJkEcG8AeU48SB/guGNLbrFUMi8TiG3W
+         8m3/EY/eObDNSqgroQhoThQjm0QUCAIcU4UyNdjgorENgMFjmrB+o6Y6o3BWFOHUHLLI
+         h7LB3NzqWyn/xGtMH98l7fTFpElLwSQtkKxUCSknPKWyuUVzDt2pybXS6Y5qMgszR3R5
+         wXL/33mI6jqPsmxpY0LZmk+A5wnX/hDeFs64qWNfkrzYUKQByKLRKqe3w7x7cjlBTXJD
+         FQeO+VrJSdYQpE3NhswQivvMMHCaLogMw1YYgL9Va0VTpkZkt4tm40lH/tYgD9bqKrtQ
+         kA4Q==
+X-Forwarded-Encrypted: i=1; AL+hErGtWD4RybSvXNP4LeSRuBLmUGpZRZqxcSR30TCFGqkWSI3dz7QxSnovIMGSzruF1Hsso1N2v6wYS3h6a0I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEwgkKQRlxOol48H/iN/KZJEgNU4gbDTFv3mmrGhgPa9pkE7ub0
+	vucrS5EusR2+86Ko7YxCdj/7mJMmQOCgQYw5Hnjs0os+IIIQPKolMxiydEdo+k+a9vcWsp6OPgZ
+	WKt+tvvAPo9ojeHIpn58Lj8oTO1O9gKxWn2TG1kqwhI8hkt29u4rEePZTBPo=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,68 +58,156 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261227100942.65860-1-eyupcanakman@gmail.com>
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+X-Received: by 2002:a05:6808:171a:b0:572:f1d1:d6c3 with SMTP id
+ 5614622812f47-589a376b781mr18186017b6e.41.1798553212494; Tue, 29 Dec 2026
+ 06:06:52 -0800 (PST)
+Date: Tue, 29 Dec 2026 06:06:52 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b33be7c.00b9346b.be1cf.0768.GAE@google.com>
+Subject: [syzbot] [ocfs2?] memory leak in o2nm_cluster_group_make_group
+From: syzbot <syzbot+f82ca7054cc97044011f@syzkaller.appspotmail.com>
+To: akpm@linux-foundation.org, ericterminal@gmail.com, heming.zhao@suse.com, 
+	jlbec@evilplan.org, joseph.qi@linux.alibaba.com, kurt.hackel@oracle.com, 
+	linux-kernel@vger.kernel.org, mark.fasheh@oracle.com, mark@fasheh.com, 
+	ocfs2-devel@lists.linux.dev, syzkaller-bugs@googlegroups.com, 
+	zzzccc427@gmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/27, Eyüp Can Akman wrote:
->
-> If two threads wait in sigtimedwait() for the same signal and it is sent
-> to the process, one of them gets it and the other fails with EINTR at
-> the same moment,
+Hello,
 
-Well, this is even simpler. A thread T sleeps in sigtimedwait(), a signal
-comes and wakes it up. Another thread calls get_signal() for any reason
-and dequeues that signal. T returns EINTR.
+syzbot found the following issue on:
 
-> It should keep waiting until
-> its timeout.
+HEAD commit:    19ccdec18fd3 Merge tag 'for-v7.5' of git://git.kernel.org/..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=14ccffbb580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=4f1796844377b032
+dashboard link: https://syzkaller.appspot.com/bug?extid=f82ca7054cc97044011f
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=11275723580000
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=15275723580000
 
-Please see below,
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/28846ea9807c/disk-19ccdec1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/d4237c335592/vmlinux-19ccdec1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/a5d96221a77c/bzImage-19ccdec1.xz
 
-> Fixes: b182801ab35f ("signal: do_sigtimedwait() needs retarget_shared_pending()")
+The issue was bisected by AI to:
 
-How come? That comment didn't change this behaviour.
+commit a7f6a5fb4bde142b622706e2006ba33f793e13ed
+Author: Mark Fasheh <mark.fasheh@oracle.com>
+Date:   Thu Dec 15 22:31:23 2005 +0000
 
-The current behaviour is very old and nobody complained, I think it predates the
-git history. I agree, it is strange that do_sigtimedwait() doesn't retry after
-the spurious wakeup. But I am not sure it makes sense to "fix" this now, this
-may break some application which relies on the current behaviour.
+    [PATCH] OCFS2: The Second Oracle Cluster Filesystem
 
-In any case, this patch doesn't look correct,
+reasoning:      https://syzkaller.appspot.com/ai_job?id=3933b40c-0fc3-49f7-ae10-d19324801403
 
-> @@ -3831,7 +3833,7 @@ static int do_sigtimedwait(const sigset_t *which, kernel_siginfo_t *info,
->
->  	spin_lock_irq(&tsk->sighand->siglock);
->  	sig = dequeue_signal(&mask, info, &type);
-> -	if (!sig && timeout) {
-> +	while (!sig && timeout) {
->  		/*
->  		 * None ready, temporarily unblock those we're interested
->  		 * while we are sleeping in so that we'll be awakened when
-> @@ -3845,11 +3847,17 @@ static int do_sigtimedwait(const sigset_t *which, kernel_siginfo_t *info,
->
->  		__set_current_state(TASK_INTERRUPTIBLE|TASK_FREEZABLE);
->  		ret = schedule_hrtimeout_range(to, tsk->timer_slack_ns,
-> -					       HRTIMER_MODE_REL);
-> +					       HRTIMER_MODE_ABS);
->  		spin_lock_irq(&tsk->sighand->siglock);
->  		__set_task_blocked(tsk, &tsk->real_blocked);
->  		sigemptyset(&tsk->real_blocked);
->  		sig = dequeue_signal(&mask, info, &type);
-> +		/*
-> +		 * Stop on timeout or a pending signal. Otherwise another
-> +		 * waiter took the signal, so sleep again.
-> +		 */
-> +		if (!ret || signal_pending(tsk))
+AI-generated root cause summary:
+When an OCFS2 cluster directory is created under configfs,
+`o2nm_cluster_group_make_group()` separately heap-allocates `struct
+o2nm_cluster`, `struct o2nm_node_group`, and (via `o2hb_alloc_hb_set()`) `struct
+o2hb_heartbeat_group`, adding the latter two as default groups on the cluster.
+When the cluster is removed via `rmdir`, `o2nm_cluster_group_drop_item()` calls
+`configfs_remove_default_groups()`, which drops the final config_item references
+and invokes `config_item_cleanup()`, clearing `ci_name` to NULL and calling
+`ct_item_ops->release()` if present. However, `o2hb_heartbeat_group_type`
+defines no `ct_item_ops` or `.release` callback, so `o2hb_free_hb_set()` is only
+ever called on the allocation error path and the `struct o2hb_heartbeat_group`
+object (192-byte slab) is permanently leaked. The sibling `struct
+o2nm_node_group` suffers from the exact same defect because
+`o2nm_node_group_type` also lacks a `.ct_item_ops->release` callback.
 
-signal_pending() can be true due to TIF_NOTIFY_SIGNAL. in this case
-do_sigtimedwait() will spin "forever" in a busy wait loop.
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=f82ca7054cc97044011f
 
-I think a proper fix should use ERESTART_RESTARTBLOCK, but again,
-IMO this isn't worth the trouble.
+AI patch candidate, your feedback is welcome:
+ocfs2/cluster: free default configfs groups on release
+https://lore.kernel.org/all/d76fc987-f751-46ef-93fb-3ee761b31f25@mail.kernel.org/T/
 
-Oleg.
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+f82ca7054cc97044011f@syzkaller.appspotmail.com
 
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: a7f6a5fb4bde ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
+
+2026/12/25 06:49:21 executed programs: 5
+BUG: memory leak
+unreferenced object 0xffff888127826540 (size 192):
+  comm "syz.0.19", pid 5990, jiffies 4294942323
+  hex dump (first 32 bytes):
+    00 00 00 00 00 00 00 00 68 65 61 72 74 62 65 61  ........heartbea
+    74 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  t...............
+  backtrace (crc aaf079a5):
+    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
+    slab_post_alloc_hook mm/slub.c:4783 [inline]
+    slab_alloc_node mm/slub.c:5093 [inline]
+    __kmalloc_cache_noprof+0x2e1/0x3f0 mm/slub.c:5746
+    _kmalloc_noprof include/linux/slab.h:984 [inline]
+    _kzalloc_noprof include/linux/slab.h:1305 [inline]
+    o2hb_alloc_hb_set+0x20/0x60 fs/ocfs2/cluster/heartbeat.c:2390
+    o2nm_cluster_group_make_group fs/ocfs2/cluster/nodemanager.c:709 [inline]
+    o2nm_cluster_group_make_group+0x82/0x1e0 fs/ocfs2/cluster/nodemanager.c:695
+    configfs_mkdir+0x2b4/0x6f0 fs/configfs/dir.c:1376
+    vfs_mkdir_no_perm fs/namei.c:4266 [inline]
+    vfs_mkdir_no_perm fs/namei.c:4248 [inline]
+    vfs_mkdir+0x186/0x400 fs/namei.c:5534
+    filename_mkdirat+0x298/0x330 fs/namei.c:5563
+    __do_sys_mkdir fs/namei.c:5590 [inline]
+    __se_sys_mkdir fs/namei.c:5587 [inline]
+    __x64_sys_mkdir+0x35/0x50 fs/namei.c:5587
+    do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+    do_syscall_64+0xe9/0x540 arch/x86/entry/syscall_64.c:89
+    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+BUG: memory leak
+unreferenced object 0xffff8881125e0b40 (size 192):
+  comm "syz.0.21", pid 6041, jiffies 4294942862
+  hex dump (first 32 bytes):
+    00 00 00 00 00 00 00 00 68 65 61 72 74 62 65 61  ........heartbea
+    74 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  t...............
+  backtrace (crc fb83d723):
+    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
+    slab_post_alloc_hook mm/slub.c:4783 [inline]
+    slab_alloc_node mm/slub.c:5093 [inline]
+    __kmalloc_cache_noprof+0x2e1/0x3f0 mm/slub.c:5746
+    _kmalloc_noprof include/linux/slab.h:984 [inline]
+    _kzalloc_noprof include/linux/slab.h:1305 [inline]
+    o2hb_alloc_hb_set+0x20/0x60 fs/ocfs2/cluster/heartbeat.c:2390
+    o2nm_cluster_group_make_group fs/ocfs2/cluster/nodemanager.c:709 [inline]
+    o2nm_cluster_group_make_group+0x82/0x1e0 fs/ocfs2/cluster/nodemanager.c:695
+    configfs_mkdir+0x2b4/0x6f0 fs/configfs/dir.c:1376
+    vfs_mkdir_no_perm fs/namei.c:4266 [inline]
+    vfs_mkdir_no_perm fs/namei.c:4248 [inline]
+    vfs_mkdir+0x186/0x400 fs/namei.c:5534
+    filename_mkdirat+0x298/0x330 fs/namei.c:5563
+    __do_sys_mkdir fs/namei.c:5590 [inline]
+    __se_sys_mkdir fs/namei.c:5587 [inline]
+    __x64_sys_mkdir+0x35/0x50 fs/namei.c:5587
+    do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+    do_syscall_64+0xe9/0x540 arch/x86/entry/syscall_64.c:89
+    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+connection error: failed to recv *flatrpc.ExecutorMessageRawT: EOF
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
