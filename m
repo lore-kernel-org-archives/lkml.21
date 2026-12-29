@@ -1,62 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798504562;
-	b=BeXFALUXi4X7rqMjfIfQtDMjAZ+ASiKBh+OwE9Y68MoofDZd1PlCtCmeMyuB0MKJLRI1
-	 rgVfCjkbMfeCtIaTcis/6zd93V/WtJm8o6Su88e4r2ocEEslnkQiSeZYnBPMGLxH9Eb3Y
-	 Pcno+4E/YPI/peIVvwAC/yaJrovaUZN42Z8P1ybVhFMdqUiTY8Ln8qikTvpOTDf99uXhH
-	 vX64n77CN7ZovsKt726vw4eW6Pa4ZAE9t4tM0eqPPmbG/NCXzOwUw03TjG4ds14m5ndGa
-	 B84iHsdtr5FNQiqOPIArzDFDJGlEn6/gHdoHfbOot5zL7202qeuBQ99ABKGhuV3Ya8Q==
+	t=1798504653;
+	b=c1aEtgbZTi6rgUldKDohsQCVrV4f36HDCT7/a8UUvZWgmnawDTgUfuHGw7cZO0izsNZS
+	 3/+Rj7MtRUwQMVyagoMrkxLFNdEqk7Yi7U6HKU20H1yYDGweEFFiDDEdVDNNu8g+8SGt9
+	 Nz0MEpqQA4hHaZu52kKYkD1VSZnRYlYYWrr7VN71M198N5QJVT/cNSnpJLP9vWYn7FZtl
+	 zJ7j8pK9CnRSumkkK2m/1EHqwfL/RjupVThzjA0CcluKZltZ9/iQkbKnjq5X82Au87APN
+	 Bf5tYYMVlxnhjD/svPVCkN4DKJ0VqaOra0P5940Q3xiHlU9Ei7x0wYoOce90PGSCOtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798504562;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=BkDy3OE7goIxtC8JivXtlyc2+4dftP+3TiIyBXOvy0s=;
-	b=kSNeCMRlwoKmkDlKHMPAulGzyaAcze8Ms9r2XnYL5mA3pK42ufZtUuqMYP0QaIK6tAD2
-	 /AQIc0/klVgnhuey7nHkRNMF/XZ70QsSQ7Qk/2aQWaYqqz7LdOo9XWDXX27mijBMkM5Gt
-	 rwMqVo2YcPsfHxRLgpWt5Wh3kXTqFMhHAQF6ve9asMfVur/ttUsoZZMSZbWWxjhs2jTuQ
-	 ZEsl+0cAk/r+JSalI5R42jW06yuxZqN05ewxHuYWLUpdW9Hf2bIGF+ZxcbOIzWrpe+CnB
-	 RQ+y0OE5Aw1mAh+jCE86TDme+w/ejOUpP8ANbE1AkedtAYjhvtRJN6IQ+YU//EmnSqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798504653;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=e9DlgmffPVeRfEW5HSVnE1sqrFPqs9Wg3lMtqlEIEGA=;
+	b=iVQMv0nlCfx5hqBeGxwtCF7rNCRAY3i8FaTx+Dx4ww/m3w6YAgnwoVShopnWdj+jEoFM
+	 y7aFQfZKBdbGaowLxHHiAtFR+3UuZNML7Ht6Qs7eSKtyrXkY2iyI3oGdOCbclvlFywo3I
+	 DEJ5m8tkHJwvNQisbmr8ARhkBm7pG/mHJYzpkepYIv6gsPS/q+wCGdJ3jw9FsyA2QWZmX
+	 BIp8NlxwbuwDCIndWoAUl+bTtYhoyRlHEpCRej4PkyNDekO0eGv2EJHFRjn57tYdu0IDo
+	 c+bKIGXcoYemOALe7KvooF7tq/iBdN/Ws24gNY2tjoYUbEJRxM8vZ2b4gFRt2/Gnj9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=cU9sowk2;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M9xuxKUV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5476D606A31F;
-	Tue, 29 Dec 2026 00:36:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5476D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B967606A31F;
+	Tue, 29 Dec 2026 00:37:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=cU9sowk2
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id E3E4F4E41B14;
-	Tue, 29 Dec 2026 00:36:00 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id B6488608A6;
-	Tue, 29 Dec 2026 00:36:00 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A92861155006D;
-	Tue, 29 Dec 2026 01:35:57 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798504560; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=BkDy3OE7goIxtC8JivXtlyc2+4dftP+3TiIyBXOvy0s=;
-	b=cU9sowk25/ycB7uofOCVez1ooaVAYol3BSFJVMvWYX+EIwzaTXqzqTOfeestNYY4A9vwUF
-	wl4sfqdCmW9BHeDpsOS1nV/0Mgrd/avnsNWGybThpKNL3nGb1kB9FkPjz/79koc/MC0vBq
-	3+HT7GU642lTxFHKWY2w0ExCR3xo9fE+e+cDDY5tv/QU0Nc5ibTU+sShixqXpL8wkEl0G8
-	kcc6ynt4UHPZb/u3DkpH/NM7jyeiIOsYombshFWb/8sl5pcvrlfAfSYv2yT04m5UoZ3cTe
-	zjrdXA6pMGkedfJ3ekNOlDyPSSj9z2OnkTnfeb5FPi9veOkwH5MQhKkuEV1DfQ==
-Date: Tue, 29 Dec 2026 01:35:57 +0100
-From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Nick Huang <sef1548@gmail.com>
-Cc: linux-rtc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	kusogame68@gmail.com, n1136402@ntub.edu.tw
-Subject: Re: [PATCH] rtc: fix spelling typos in comments
-Message-ID: <179850444181.2685085.9336623174929185586.b4-ty@b4>
-References: <20260121154215.2360-1-sef1548@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M9xuxKUV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85F211F000D9;
+	Tue, 29 Dec 2026 00:37:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798504653;
+	bh=e9DlgmffPVeRfEW5HSVnE1sqrFPqs9Wg3lMtqlEIEGA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=M9xuxKUVWbiMQcecKsWW/zJiI3d1I/I7tcKOuJx98FbYFyMxXHriiGJCTc7/7EPKZ
+	 vWWlhHXEERxnMrJFMPBP93V+ASlS9UxFJUzoGDGfsa2qPIiqttR7FWaCyx/e79Azde
+	 VBZQ4WLwWn9HZu+/Tapb9H2IwTOY1o4buSPNgFCxpCV7gJa7O3KcyweKurFpZ0hXin
+	 OVwIiQv0ApYd9h4XUkees/Br0whMWurW6kcHAoLQ3HTzPRcXVd53f16FToWvu3TYq1
+	 ObPKQOR22+TAcCZlzz6pAtLVhksus24LeuVfL9INaBQdQr4CVjK+uo4rTMglCyUo2w
+	 3lYEGR0I3gu2A==
+Date: Mon, 28 Dec 2026 16:37:31 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Shuo Qin <23159100078@stu.xidian.edu.cn>
+Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>, Sergey Ryazanov
+ <ryazanov.s.a@gmail.com>, Johannes Berg <johannes@sipsolutions.net>, Andrew
+ Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ netdev@vger.kernel.org, stable@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>, XinCheng Wang
+ <26031212453@stu.xidian.edu.cn>
+Subject: Re: [PATCH] net: wwan: iosm: Skip ASPM checks when there is no
+ upstream bridge
+Message-ID: <20261228163731.60c98699@kernel.org>
+In-Reply-To: <20261217052050.40021-1-23159100078@stu.xidian.edu.cn>
+References: <20261217052050.40021-1-23159100078@stu.xidian.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,24 +64,16 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20260121154215.2360-1-sef1548@gmail.com>
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Wed, 21 Jan 2026 15:42:15 +0000, Nick Huang wrote:
-> Fix spelling typos in rtc-fm3130.c and rtc-rs5c372.c.
-> - Change 'chek' to 'check' in rtc-fm3130.c.
-> - Change 'whic' to 'which' in rtc-rs5c372.c.
+On Thu, 17 Dec 2026 13:20:48 +0800 Shuo Qin wrote:
+> A QEMU Q35 fuzzing run hit a NULL pointer dereference during probe.
+> ipc_pcie_config_aspm() checks the upstream bridge before the endpoint.
+> On a root bus, bus->self is NULL, so the first PCIe capability read
+> dereferences a missing bridge.
 
-Applied, thanks!
-
-[1/1] rtc: fix spelling typos in comments
-      https://git.kernel.org/abelloni/c/b77e3bb1b25c
-
-Best regards,
-
+That's basically a malicious device. I don't think we're required
+to defend against malicious PCIe devices.
 -- 
-Alexandre Belloni, co-owner and COO, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+pw-bot: reject
