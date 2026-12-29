@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798528738;
-	b=n9ZlmFGknwN6AOjv/4UI2PN+Uo+6ynDMNG85HPSa/iBnHdCbViaQJ7VLWEe31wpNUfGN
-	 zbJDmv30s6Z4MYIeU6XLB3+cN6MZ34ONVnWEXtsNKZKdB5t7oMrA+f4O+nvfIKx9RsEzB
-	 qIwwvgMI2P9n2wEzIWidK1GmO6121Ki80zcH2m15aQsvXEkzSaiAyQNcKchAahT3te3RI
-	 8sQwx9aQztQaU8F/jOS89BVai/hvUifZb7hPgUtJdEdU7w1ULwavVNmfluDoNvNjOMMb4
-	 qHSEFyljgdi1gBIEj9EzTh56rB7UYtFFoeHiZtERXNF9dPtiNpaAYMyM1psVlJmDPpg==
+	t=1798528794;
+	b=wKyAvvdR7JmQaFp77whuGn6V/eZLYZ8fOvOclm8rlcMd/X/uZ4QkAJ20LbHEOo8/kW1y
+	 H8JFUEF0I6TosxQ62ddPUsOJQZfm0bf2pUIaiOlg+tiq2YbF+AmTWt7rOi0uFTxDlrexF
+	 kvLwL6F+JMsXoC3YqtaFom8Wqckc/iOzHB3lkHIk7JjGynsajat4gA/u/OHUpydmlSfbb
+	 Vud2QAVS4kpdUWMxiqhsG6RAjhSAY5JtxLspo7l00LJx0UzFKFHYt6RJe+QopBesYnQXP
+	 4vmoQKrgJiLGzZ1ipp77si+FR52C1AsJn0iE7netmClZO6SiR8FqQ5W5C+NyZPyRsHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798528738;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798528794;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=uWqio6STPMSlisho5T+rTLOaniH7xmX8F0OuALa3YQQ=;
-	b=clthj6osBjZNOpmOtIDHM4jnpSW8Qglp9s38rj4rvSdQXq9BbidkInYvGeA6NmtdCiK0
-	 r9Rrql9lFCwFi3ob4ijEIoeHyxuawAIc6x2AdJa7JnvWpqOYYQYpYuCjHRpHr+Vy9TGWa
-	 hwkh06+EsplMSDWVaaXtX/Jgg7dftjFwB84Jn62+Tu6QmQLp9IGWucsANdmBvXm+qINmC
-	 wwLrlMDrxDp/q1OhNGRQzXlQ2J+KWrg+R0nSTO/qAv2WogJRpTD+hOjtyUJpfXqumWdjq
-	 NWrjObIlxB6UeCVCcYk8joRw1hBz0BBk6lqz07n37NwdsguZUWHOTSpCrHWGKGGvYOQ==
+	bh=UlP8NCpK+hsIrijJoSYWwfLUaoQwb+kJlT3rWvIPYhI=;
+	b=POUFq7Zl2ATHcaqNedapPjrXvBr2iFylfoSkRwJz0Odv7p1fEugaxc2GHNRW6i0KjauR
+	 sdOg9eU6gK3WKheHIh+SStz131Z4PCmAuMq95DzHpx12JR+fJhn047QWaU2bgwS9VW187
+	 pFXYSGRJ8RAV08d6ZEHjCOkUZuUVptGK5xOiPiPE2i+GBNhsHPWYkGfRRl0sMLBBc8Faj
+	 nHmb1DvXzs7Da3x0Y6vcojJ1QxaJ5/1l/gLAVHAslI7R7DXchGCLN/5nLlpfHVhfa8sgT
+	 bEsC3A5xYc6w0WIOT4x+z10Vac3LptPFZ3z/FXIOJJRZy4s4mZL0DjdJ4OUjDyvI4ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZtclzsW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kfU+TL/K";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D150B606A31F;
-	Tue, 29 Dec 2026 07:18:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0843D606A31F;
+	Tue, 29 Dec 2026 07:19:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZtclzsW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99FC21F000DA;
-	Tue, 29 Dec 2026 07:18:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kfU+TL/K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11EA41F000D9;
+	Tue, 29 Dec 2026 07:19:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798528738;
-	bh=uWqio6STPMSlisho5T+rTLOaniH7xmX8F0OuALa3YQQ=;
+	s=k20260515; t=1798528793;
+	bh=UlP8NCpK+hsIrijJoSYWwfLUaoQwb+kJlT3rWvIPYhI=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=CZtclzsW8HoUXmAT8SpzAZLINynhe3hRf1wem4i/fbseMr8k2QJh+6dN/fAK/BdYO
-	 FGgao/9PPzwb3k67eYedklRomxSRS1zZl3B+ai4XAW18Hbgk4GOtU3xW6lNA3Pu8ok
-	 AnsXIKOx39XNAd4KfiGMNjlOXHhVAA6hwCwWeKRtnnvz1N3A0j6CaROpdYlCwxQJGo
-	 LIMrlec0uy7QVJJMzAYDH/xBi/hN6JHeh7HwDv6ewkluH3j+PExBbuLLzZayYWChQS
-	 8fnTxjRx5foxPb6yjK6On/Ib1u9o5Ut2PETIA4K2nVfBdmkCcMoho75ojAp4tuFgrz
-	 sM8yVY8GHRzhQ==
-Message-ID: <a3f94f07-63cb-44f7-a760-db73fe269282@kernel.org>
-Date: Tue, 29 Dec 2026 08:18:46 +0100
+	b=kfU+TL/KSUeyMEqnhEo/S8y3Osd02cDzVZDYCU93dPgZpXabQWConEelFcg4cWcDx
+	 IDyaWdUwnk5fx4szaMJNagxPY08ZIPUlblPURKmcj/FzYH1dSssE7gjFbVF8cxtSkN
+	 UM6MAJ3Q+FZjJEOW7bvyBNicXa/NAAKhhkEyEVt+zKgds4DzLT1ATeMCGdODZT2Sr1
+	 +Win9pz8qkc2T6U9t9uNTx7OeK0a98JkZIhOqXlQ8zk8CIpZ2fKB3dC5Y5r5nm7Dbe
+	 FyfN7PZHDZstbeK1zJXxrvePop9HFYpEI2GggiQQ3DbU+dI2VOdghhBNNwbYMkDVG5
+	 G+2D5hJpLnSpw==
+Message-ID: <db1215c4-88a1-424d-aef4-988236977503@kernel.org>
+Date: Tue, 29 Dec 2026 08:19:40 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,20 +52,21 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] dt-bindings: clock: ast2600: Fix PCIe reset definitions
-To: "William A. Kennington III" <william@wkennington.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>,
- Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
- Billy Tsai <billy_tsai@aspeedtech.com>,
- Jacky Chou <jacky_chou@aspeedtech.com>, linux-clk@vger.kernel.org,
- devicetree@vger.kernel.org, linux-aspeed@lists.ozlabs.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261222205600.1-1-william@wkennington.com>
- <20261224-memorable-numbat-of-drama-f90683@quoll>
- <20261229035521.2429642-1-william@wkennington.com>
+Subject: Re: [PATCH v2 1/6] dt-bindings: phy: Add bindings for the Amlogic
+ Meson CVBS DAC
+To: Cheng Li <cheng.li@amlogic.com>
+Cc: vkoul@kernel.org, neil.armstrong@linaro.org, mani@kernel.org,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ khilman@baylibre.com, jbrunet@baylibre.com,
+ martin.blumenstingl@googlemail.com, maarten.lankhorst@linux.intel.com,
+ mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch,
+ linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org
+References: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com>
+ <20261228-cvbs-community-v2-1-aae2a041b48b@amlogic.com>
+ <179846259035.103090.4654263661909754400.b4-reply@b4>
+ <20261229023921.3722146-1-cheng.li@amlogic.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -111,43 +112,28 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261229035521.2429642-1-william@wkennington.com>
+In-Reply-To: <20261229023921.3722146-1-cheng.li@amlogic.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 29/12/2026 04:55, William A. Kennington III wrote:
-> On Thu, Dec 24, 2026 at 10:42:36AM +0000, Krzysztof Kozlowski wrote:
->>> Fix the bit numbers for ASPEED_RESET_PCIE_DEV_O (20) and
->>
->> These are not bit numbers but ABI. You need to fix your drivers.
+On 29/12/2026 03:39, Cheng Li wrote:
+> Hello Krzysztof,
 > 
-> To be clear, because we used the same bits for the DT ABI as we did with
-> hardware, we now need to do the remapping in the driver because we got
-> them wrong initially?
+> Thanks for the review. I have addressed all of the comments in v3:
+> 
+> - dropped the $nodename property from the CVBS DAC binding
+> - removed the parent syscon compatible snippets from the description
+> - removed the generic fallback compatible; only SoC-specific compatibles
+>   are used now (DTS files updated accordingly)
+> - reduced the binding examples to one
+> - added the video-dac child node to the amlogic,meson-gx-hhi-sysctrl example
+> 
+> I also ran dt_binding_check and CHECK_DTBS=y on the affected DTBs this time;
+> sorry for not having done that before sending v2.
+> 
 
-If these are hardware values, just drop them, because these are not
-really bindings. No need for any remapping, just remove.
-
-> 
-> Sending this remapping in the clk driver in v2.
-> 
-> This will unfortunately be confusing as the Aspeed SDK kernel [1] uses
-> the remapped IDs already for these device tree bits.
-> 
-> [1] https://github.com/AspeedTech-BMC/linux/commit/77459a9770ffa45af9106b257bb1938700d6e7f4
-> 
->>> +#define ASPEED_RESET_PCIE_DEV_OE	21
->>
->> And where do you update any users of this? If there are no users, that's
->> not even a binding.
-> 
-> I believe all of the users are from non-upstreamed SDK code. I know we
-> use many of those drivers in our downstream tree which is why it's an
-> issue for me.
-
-I was speaking about this as a binding - if there are no users of it,
-then again proof this is not a binding.
-
+Heh? You cut entire context. What is this about? Also are you just
+confirming here with output of LLM? What's with such practice...
 
 Best regards,
 Krzysztof
