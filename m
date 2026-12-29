@@ -1,107 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798574170;
-	b=2KraW8ED/kKTMqamLrW9CJc1DxtN2ngS+bk4//d/+vskAReC3VjD0XCZQ+jxBZvhtLe6
-	 qxR2XooU2E5LTV/YuKW7UujP5SY1fRTApuQQzDiglglRRYYi2Ag9rMyVYRe8fPLN9Q4uU
-	 mPVgoMFVYEPCZhuN9KHCc24GAhc4BQ59wklub5+UwdT/+NN44SAfMtA99NVlYcuGKZ9n8
-	 4bYVkhu6Lu4Sh7dWyUZ9XcCuUCaWcOzF0LHhFnRipWtSTRd22PgY9g7PlTEb3hOU2nVK8
-	 wQCD574XnkaCluFISwBAKQKZFPDn8tZc1YE2wE9k/3NWL1B60tqHZQHo8wlKSmiHqbA==
+	t=1798574249;
+	b=GOZ+IXaY2Ia2/4j2h/pmVMbLhDGH1XjCn5CagKD9dCzLFK1ZYA3r8Kvp3u987QKYKYXA
+	 3Rk7zR0K3hN2gcuyLFiYmVg9aunYBKUnV56Z2LCPZRH0BpKkiFtXuwra8QRhzoDoaxU5H
+	 6omM/pDl9XqWObZi1EQp6phwtKuO8BkAY0MY6INaNaQIWeKRV+4l7sFttCNgnLPZthwxq
+	 qHcZMJkXUBAHL+RIeWWK9ZpX1HW34owfZZ1urKAAWH2VfYjjds4gcM7/KZph8igHffC9k
+	 xqnct7I3EKdPk4MGrGq242M9a+QR3wmP0X1alJNsIxLX2MC4j59y3fzvpKeYMvXsS/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798574170;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798574249;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=XU91vlhOr+Cf4arUNo0qodO4OWhRJ5geBwT+UB1MGcs=;
-	b=hK7XFxXlOEtUxTwwSrP6bfTY0TXzmRxbBHby/keTYOpbAIy50myqSbQnzTYT2XB6yXZU
-	 GYFTPSZvdzCTlnOSV1tVZBgstmaIcYvAjFXTgAERPjIH+++DsTOmCTvj2YZkscRSmeJTF
-	 3EWZ2isuEYcqF8uhsg1X6CqWS7ZawVHt+rWor+t7+YpRBnewI6TBZXyEZ4sT4WEp6T50f
-	 d1u/11Ay8OPRYY2phmifbhyv1ts2YV/x6sibG32hQUt4v2TiKJfQwNS7aloqcvkT8ojfX
-	 gOGUaPr2FyJ/cGtXctJrblDcpErNUTUwhoTEk0gFyxtovjT/RdeW2vhAZ5eQWLbqC8w==
+	bh=qcVnsDKD3KMPEfbVgqq1Wn2gx3ozpdKYWbUf7SckZLo=;
+	b=PCsmQrNspLI8qbgiN4EYC5CcQMGcHCJ7UBBi4LTTb/mAMy9GLTQplbZaWSq3kR3vJ0rY
+	 HUacq3agb/ON3GVaQOkeE/Rybe4EytxlL+WG/oYv1IkbteR+o3aEkJKwX2a55aty6yF0h
+	 tXZgvB9UXtXM/yVanTTn+i1EwWxPIFClvtZ8vYlIoDKZ5pb8liucM3k5wiyq+89t84wMJ
+	 peF68jcid7mKHcvlOvlftUVpAJ2okhsc+l1KbLyNxY9+luDF+ES+aqEVOjV1jWSTuGDi2
+	 IowVMHOOgc+mtGc/aaSgPg1h+9vQ2Du9P2FsZ+DpAGLCjDLmN73kLUs1d6z/KI/ZNew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bc6bzYLv;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eWTdzbCK;
+	arc=none smtp.remote-ip=74.125.229.133
+Received: from mail-dl2-f5.google.com (mail-dl2-f5.google.com [74.125.229.133])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1163C606A335
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 19:56:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1163C606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99371606A335
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 19:57:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99371606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bc6bzYLv
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd82ab7a80so318345e9.1
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:56:09 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eWTdzbCK
+Received: by mail-dl2-f5.google.com with SMTP id a92af1059eb24-1bd2ee5d04eso120578c88.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:57:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798574168; x=1799178968; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798574248; x=1799179048; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=XU91vlhOr+Cf4arUNo0qodO4OWhRJ5geBwT+UB1MGcs=;
-        b=bc6bzYLvfhG7ur2qci0YFEY6bsTdzyDun9gvzgn1ndWoBvbWLkzYh5bfOyXt7GHnzp
-         2OBLqNGmJVHmTBTCGNu3R+aWRZiGUmIyeSVhzcDdayZz5YJ25pGGmoC53oL6mTYSpqvT
-         uxK2z35s+pQKMXev7bslXs0L/TLjikPCwzscZBxv0t+bDSQREXfMrTQZvWSVhWAearfZ
-         NUdca/D6b+KrYl4GvuWAY3J1fyd2UqOmegCwLX8oEVwissThsrgSk8mOnEx+pszhObmr
-         hJ4MSvgdZ6m5aUfucU3WP6NMS7mwKzJS1l40Lx6IzQ6k7gP1upmlaohSjo+pwi+ktlHc
-         jQ6Q==
+        bh=qcVnsDKD3KMPEfbVgqq1Wn2gx3ozpdKYWbUf7SckZLo=;
+        b=eWTdzbCKv9Wdx0j8MVG8VWeZJovjNYaLcgEt/DryZJaLFCa36hgUAE6OaJ/hyqp93L
+         dz6zI6jrciBtPG8So8h/YWKN8eoS9J10BlDDoEtlB+uWvpNgRzO6m+nU72JIjknipeFl
+         n3FLMdIxvyH07n6fe1v7Ufk3clBW0ZIOsJM/AeXE9d8mPp+QGNjzo6oTAMNqhh52LJxY
+         Ddzd1/cLi/b6E3JufDkrW0fsfU30/ADNuYzJhP8g+JyVK3lPi+v5CzHuY0KSgQo5kGSq
+         GBvdTI8yL+n8UA+QSyHjRJiZNVoSC/WVLrhmbQEqlX+6r8fsjoR0lGxMXMKIvaeIO8Nl
+         jyHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798574168; x=1799178968;
+        d=1e100.net; s=20260707; t=1798574248; x=1799179048;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=XU91vlhOr+Cf4arUNo0qodO4OWhRJ5geBwT+UB1MGcs=;
-        b=A6ZVH99A1kR077nGPIxh82eG4tbqO7bKYWfD3ed0x3Ice9XBPFYZzwlw91Nn9Kmkzf
-         QrwYFfZMpcVhJ55h0ieSH7lIDEj3KRhFg3pWI0+W7IGv5TXaev1CyJzw2IeUmq6WkrOS
-         K2O/rioDh72RNYj0tYk1aSrhwr230fqtoGdH+reAyBbyyq0Uw8oh1qZ70nQStC0V68zf
-         ml3sZaoLWHRTLOWAMfzA32Fok6gur85JNudlZyylarZDdKiNDHFz3PpdI+59sNPAHAj8
-         1PD7ZgCFfoIHOZGSTMg41lkHD3yR28PXDYVWQo+3h6TEPLcWXn8XjoJptulba4S6XXB6
-         tQlQ==
-X-Forwarded-Encrypted: i=1; AL+hErH3KEWfAtmeLiW5/oe7ivIYVRjjJk8+3qWezyEblZZJ/LcuIeW5kVwHnaAFdYIrm+mDWMsu5z3d1YIsWig=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGFbNmKouItGpbeZXM4tbNBeYfa+WUnBpGoYk+DrdUZZf2ZeuuO
-	j4bI/h6ZbPusbkVAPnKi7fH83Ea1xtip9wxtqSojRe6jN7kZhnV3TtxzaP3X3UKZBw==
-X-Gm-Gg: AZFdTZe+pGFBQAU8LB1V8tZ+rDAcBbMeh4U5BlCydEZzInCzbDfQ6mW1NXO192+2VqK
-	LtJ08Uxve1Bg9HOdntwrjEKSkqVWZ00OjbjlV6f8JiL/RTSZyaIOHyK3KaocL3flVqFriAQz9k9
-	nrB50SNkB1uUHPgu/FKoeThRNQcjOZAHIvdOnGGIGI93g6IhcvnO9dqAbQL1u5hG07HK5tBvrTK
-	XBa/ujj1inkKCkzoD/wNoV4aHlPgYCXTRk3r5TlpXRQEZUTTYOqokWS1sQJMcBccOmYdDGjGGg8
-	dRQmHu9Iwy25FFYNpFKYjexhTQZSJYOD3kNC4F0+4L858sKm993RllUalX9mtMS0fU1W1xzF8bc
-	zEguD7MVbqYYYOpAzfR9G4qkoKiCU4J11edO5uzNHBm17YewZeIae/EY9WnyxKoRC+xG7TS/HdS
-	CsUgTwikyXCVli1BqopM8c84HFy8uW6SwjHL3MgEUWfm465lqFg+k0VHtWGSknZwqg9lLs04ipT
-	JAntPTcjYOC1yqwteS/C9/YFVz4ul/KpncjtPxfEBVcSksdSKjihZ/5TCMhl9KgOeEBKwK/cuDB
-	QvDmQ0Kt/7nJdIBpzfWMdwSSvXKmwXNRWx34Uag4N3DYefWEQdiPuFXFvExvipNr/H0OrDUp5VT
-	PYSh0R8zvn7pi1SYA
-X-Received: by 2002:a05:600c:34c1:b0:4bd:c797:a0bc with SMTP id 5b1f17b1804b1-4bdceae711fmr4572505e9.14.1798574167935;
-        Tue, 29 Dec 2026 11:56:07 -0800 (PST)
-Received: from google.com (160.193.189.35.bc.googleusercontent.com. [35.189.193.160])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13e2bfac3sm42385044f8f.39.2026.12.29.11.56.07
+        bh=qcVnsDKD3KMPEfbVgqq1Wn2gx3ozpdKYWbUf7SckZLo=;
+        b=aPMeabmrCCZUmYaFmStA3pOLgWDV+SHhYAA+JqEOwdKaZWAyiNonsSslBZXIc+MzGE
+         L4hzRctMl7rSeDc8ay0bAbxJmEPgsR/mwceIFBUlT5zMLVVMae8EXm+mDFW0Wmjamxlj
+         70fotJXWBdNlvyLHTvkzyRZuWISAba0gkqUySgmB5WEU5mYBpkTAN7xJtL9v3F+SkKEe
+         yAKgu6owTw8WlXDj+sVcChPLpXNCuEJNPAW2GkfILoS6CN8wlkIjYCy+z0TAK+Vi66CO
+         bLT62QPED/UfEE9Y5dwmEenPvU4ThUjklPhkQp4jl37g+3dCf3HmIumh4L6ek6R/F4VQ
+         rUwg==
+X-Forwarded-Encrypted: i=1; AL+hErEcDw+gGoTapmZ2Ngv6+OxTDLzI4nEvOEaDHRHPYQJsq+P8NT7rgjX3xB7/fJo9BUlPD1fEmnljBlwAaJg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGrXLqTY55k8OB6lP2Yi2jiTgeXr5iz1EVpO1Pl1gqVrnR9EqW6
+	r4pv9sqFUGbu2wx0qcCHFdnL6nOfsuOmxW6FDsZklxah6FUf2qR1Bo+X
+X-Gm-Gg: AZFdTZeIkcgxIJZTF8RkCYcxFjDKmbIRxJ7Kxf5Jl53FrWTCyyWLbQQCr5qwSXn3aUY
+	6Ung8e1AQnQMBUl4hVm8RaUUqcxgyvTRpNP+nMoBBDfAmwQ4UjxmEz82y5hiNehQ97L79ekyhSu
+	FG51vrB0IXEGNs9tSUlk82MOIQUb7/l9Xy5BhoEYQNwyaxMQqOcP7bAk2hjJ0HnsuczIsMdWNQT
+	3DJbPMQPWh0iSnEJcBsrlFJFVGyQ//HzNdEPD1K/o9YewlnG8dCDoa8SWeGlK5acDvM7Y2G9Zbp
+	7Y2CZrfN94V7+eciwH23zE0RCoTxyuW79Lxn2Nw2Z2Widna0ZX4VPYF8Wt3BdBSOFWOPHVP3Our
+	jsZtGPNhasStG6o+cQ3lOdI58AkfiBiEgauQ9nQ/U1Qvbibd7m/1EhEXamO2bbLXD299ke++mT1
+	+jtT/sYlz9N8kqmsUXUgYKJlq9+0rSVljseim9E1S/5XoTwTFWIe3gln91XchmY0qnQyREjQVdk
+	yg+y4M+LhrGjjarljVsH6xsphfq0AO1swOTE3MTHyb4A+65INNpL8RUfCxPjr4Z5qKsvQ6CPytF
+	5iLbTJAs0oRxjKXFh0hasS+eZEZndW8eVob06sWQYRWw
+X-Received: by 2002:a05:701b:4583:20b0:1b6:15cc:b7ef with SMTP id a92af1059eb24-1c9b8c2a1d4mr22703909c88.25.1798574247408;
+        Tue, 29 Dec 2026 11:57:27 -0800 (PST)
+Received: from localhost ([2a03:2880:9ff:45::])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm106470458c88.11.2026.12.29.11.57.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 11:56:07 -0800 (PST)
-Date: Tue, 29 Dec 2026 19:56:03 +0000
-From: Mostafa Saleh <smostafa@google.com>
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: Nicolin Chen <nicolinc@nvidia.com>, joro@8bytes.org,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, rafael@kernel.org,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	aneesh.kumar@kernel.org, Mark Rutland <mark.rutland@arm.com>,
-	Pranjal Shrivastava <praan@google.com>,
-	linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
-	driver-core@lists.linux.dev, Sonang Patel <sonangp@nvidia.com>,
-	Ankit Agrawal <ankita@nvidia.com>,
-	shameerali.kolothum.thodi@huawei.com
-Subject: Re: [PATCH v4 6/6] iommu/arm-smmu-v3: Probe a guest-level Realm
- VSMMU via RSI commands
-Message-ID: <azQQU-cTRQv_95Jn@google.com>
-References: <cover.1796069375.git.nicolinc@nvidia.com>
- <b918d8ba81427a49c83e7176fed99ff222f764da.1796069375.git.nicolinc@nvidia.com>
- <ayLIW_pfXCMyldTX@google.com>
- <20261221232204.GC357007@nvidia.com>
+        Tue, 29 Dec 2026 11:57:27 -0800 (PST)
+Date: Tue, 29 Dec 2026 11:57:21 -0800
+From: Stanislav Fomichev <sdf.kernel@gmail.com>
+To: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+Cc: "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+	Simon Horman <horms@kernel.org>, Sridhar Samudrala <sridhar.samudrala@intel.com>, 
+	Sabrina Dubroca <sd@queasysnail.net>, Cosmin Ratiu <cratiu@nvidia.com>, 
+	Stanislav Fomichev <sdf@fomichev.me>, Faicker Mo <faicker.mo@gmail.com>, linux-kernel@vger.kernel.org, 
+	netdev@vger.kernel.org
+Subject: Re: [PATCH net v3 0/2] net: fix self-deadlocks syncing features to a
+ locked lower device
+Message-ID: <azQPhj54yxrCfHyJ@devvm16445.scu0.facebook.com>
+References: <20261229011252.4163902-1-eva.kurchatova@virtuozzo.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,85 +102,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261221232204.GC357007@nvidia.com>
+In-Reply-To: <20261229011252.4163902-1-eva.kurchatova@virtuozzo.com>
 
-On Mon, Dec 21, 2026 at 07:22:04PM -0400, Jason Gunthorpe wrote:
-> On Wed, Dec 16, 2026 at 05:20:27PM +0000, Mostafa Saleh wrote:
-> > > @@ -5545,6 +5547,15 @@ static void tegra_cmdqv_dt_probe(struct device_node *smmu_node,
-> > >  	struct platform_device *pdev;
-> > >  	struct device_node *np;
-> > >  
-> > > +	/*
-> > > +	 * A realm can have a CMDQV. But neither the RMM spec nor the firmware
-> > > +	 * supports the CMDQV yet. So, a realm guest has no way to verify it via
-> > > +	 * the RMM yet. Thus, its MMIO space cannot be used. Realms only get the
-> > > +	 * standard SMMU for now.
-> > > +	 */
-> > > +	if (is_realm_world())
-> > > +		return;
-> > > +
-> > 
-> > This seems like the wrong place to have such checks. Shouldn't the RMM
-> > or the guest bootloader enforce that and not the driver code (i.e
-> > there is no handle for it and this function will return anyway in the
-> > next line?)
+On 12/29, Eva Kurchatova wrote:
+> An upper device that lacks LRO disables it on its lower device under
+> the lower's instance lock. Two notifications can get there from a task
+> that holds that lock already: NETDEV_FEAT_CHANGE of the lower, and then
+> NETDEV_REGISTER of a net_failover primary. Originally triggered by
+> enabling mlx5 LRO on a host with VM macvtaps on top of it, an identical
+> syzbot report was found. Does not reproduce with the series applied.
 > 
-> I think it was correct in the following thread: no, this specific
-> check is guarding the kernel for forward compatability to when the RMM
-> can support CMDQV and is booted on a VM that properly and rightly
-> describes CMDQV in FW tables. This kernel must ignore that instruction
-> because it doesn't know how to secure it.
+> Tested in QEMU with lockdep and KASAN, netdevsim as the lower device.
+> The net_failover runs had Runyu Xiao's net_failover fixes applied [1],
+> without which lockdep turns itself off as the failover device registers.
 > 
-> ACPI works weirdly in a CC VM.
+> [1] https://lore.kernel.org/netdev/20261220102809.4083760-1-runyu.xiao@seu.edu.cn/
 > 
-> The ACPI itself it not directly trustable, but we measure it and
-> report it to verification for inspection. This is a measure then use
-> model.
+> Changes in v3:
+> - Skip the lower's lock when the notifying context holds it, instead of
+>   a trylock with the job deferred to netdev_work, which runs without
+>   RTNL since commit 5a81c72ef9ad ("net: run netdev work under the
+>   ops-compat lock"). The feature is disabled synchronously again.
+> - New patch 2: the same deadlock from NETDEV_REGISTER of a net_failover
+>   primary, which v2's trylock also covered.
+> - Rebased on net.
 > 
-> However, it is unreasonable for the verification to check everything.
-> So there is this other process where the guest kernel reads something
-> from ACPI then it does a trusted call, eg to RMM, and gets back the
-> same information then compares the two are identical.
+> Link to v2: https://lore.kernel.org/netdev/20261027140121.1192299-1-eva.kurchatova@virtuozzo.com/
 > 
-> This reduces the amount of harmful stuff the verification has to worry
-> about.
+> Changes in v2:
+> - Send no NETDEV_FEAT_CHANGE when disabling the feature fails, the upper
+>   deferred the job again and the recursion overflowed the stack.
+> - Run the deferred job on a detached device too, instead of dropping it:
+>   before the patch the caller waited for the lock and then disabled the
+>   feature regardless of the presence.
+> - Correct the kernel-doc of netdev_features_change() that it may disable
+>   features, and explain its locking.
 > 
-> Checking the ACPI and then following it as normal is seen to be an
-> easier fit into the existing kernel. Some key points get hooked and
-> confirm the ACPI is good before we start using it, but we don't change
-> most of the usage really.
-> 
-> In this case to use CMDQV the kernel has to do a callback to RMM to
-> validate the CMDQV parameters from ACPI are legitimate. That callback
-> is missing in this kernel because it hasn't been defined in a spec
-> yet, hence the above.
-> 
-> This is the only place in the code we can put such checks. Nobody
-> wants the bootloader parsing and checking ACPI, that doesn't even
-> compose correctly with DRTM. RMM absolutely doesn't touch ACPI in any
-> way.
-> 
-> The only places are the measured trusted kernel code, or an external
-> verifier. Things that are easy to do in the kernel and can be done
-> automatically should be done there and not done in the verifier.
+> Link to v1: https://lore.kernel.org/netdev/20261023000951.237641-1-eva.kurchatova@virtuozzo.com/
 
-My point is to challenge such model, beyond the forward-compatibility:
+Sorry for coming late to the party, but have you considered a direction
+similar to commit cd1c188db109 ("vlan: defer real device state propagation
+to netdev_work"): make the upper's FEAT_CHANGE async.
+We'll have to fix each particular upper (including your example with
+macvlan), but at least it is gonna be consistent with the direction
+in cd1c188db109?
 
-1) If it is unreasonable for the verifier to check everything, how is it
-   considered safe? what about the other properties the VMM can inject?
-
-2) This patch adds is_realm_world() in driver code, who decides which
-   properties gets one? And would that leak to every possible driver that
-   can exist under CC?
-
-IMHO, the bootloader has to be involved, otherwise, the ACPI/DT santisation
-needs to be done early at boot from a separate linux component as a whole
-and not in drivers.
-
-Thanks,
-Mostafa
-
-> 
-> Jason
+Also, you mention the reproducer, would be nice to have it in the
+selftests tree.
