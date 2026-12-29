@@ -1,61 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798558147;
-	b=KbZW8qwWQynF2iy62Y781O6WZ4A6mfAZtPPkLYhjLipxp0cv+1o442az/HxoS0ZOaEGb
-	 GXq0/NmBSX4mvZFMPDyBnbk6MFEyILZa9aa3xkMHVX4aywry9AFZhjveGN3frfvaRfQ2D
-	 Rm2wf8TA7U+x6oYA/x6qGX6QTVdZGIZ0U05w7He2NA7VbwA9va+GbRFliQ0lGu3cCoRZD
-	 SemoybNpNVaJFVvLXf5mhiBIlo8THfcZMakRNWbJ7FAyKBx2MxmTLNMo735/xwsPOBlBF
-	 1mYnzFVbl6oVUpsuUalG2YFLLMPLYQjbAXwjV3EOVfxIVSDY+29i6gNHarWMn6iNXJw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798558147;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=YmroQ/TtKArBAICvBiXxnONJiRYTMqzq3T3Nj/yadWA=;
-	b=B8PI9Npzo1mAcmOLkZQTFK1HsZ6r3lLUOQYiUjzujzehUrsD56lPEumhPvb1qAbrGMf3
-	 Ip4anhOS1SwOn/e59M4mEI1WbJeNLed0W8CHjL24n6zuDtw97M09J9exYmG/VL/QaNL1o
-	 oQeJ+buSKmF3cIhUCxLKlobWlKOQObAWr1yycHl7VNuYI6VC6xrPJcwW3vMiboO2pM2Z/
-	 NK/wVT04ZNjt37BuFtLCHW7ca2F7YoppD4F/BUJk3wFuwYILtFqXTxcnnUI3p/8SuucQa
-	 Y1vxU2DWNPiugHcdJe//IqN6w+ijX6bNV7c/AEBmDlU/ZvRx/+FV80aPLayTipJm+iw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8Lplike;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798558177;
+	b=vMsuqxfG1HBKgk36E2tiRVClWvR6Nes9XqOa37GLvgJ+pQJraioiqWWTpU5M/V+qunBo
+	 S7EIGUVpAg4tf8z8mnNZ2z6+VvHu9qJcwOdO4odkHnBLutSSMOLB8JuuYLN5UTUfEdCr8
+	 /pQ8iGDr+ImbwAAQZpfzhEE5FI3nNtKkAcyp0Vo2vztrc3HokNC+zkYhKE2Ku4oa30tyj
+	 t09zHGPeT2qwCf48zAFLm24vP2pjfuDb/5jQ2yPjyYofZUHtcu21p84S8sChtww7dlF2s
+	 Ulzx8xTwHQoaWxHa8yNIMm4cxCCRkr7kaV4bIfZ4zxS+OB4oQQLDYNzGPOil56VlzCw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798558177;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=czliNS1uJ4Oi02vvbf1P7pmRa9M1Af07W1nPrwYoqMM=;
+	b=aEr6ouBhe8Pe2SyeevpflDE7JFAAGu/uN8N/7JqPu9fLR8+qSKPleM/JXuMLPbZnR09D
+	 ujh0MzWYlue4z+MS0Y0jUEMluvji6xVgcYYmPP72L0VvQs0N3Vp5lSMK62BOZi153I59D
+	 SGTEEisGMETk2NzjlvlCFJ66zNMNEWP3Uwm7EQljXBqD/nIVABAv32LiU3PYck1j9TC+s
+	 n9qiSrm5H5owv7M3ehj5AraAODyGSjKFTXW2nPKzWgQHUvZIls3mf4kP5cRCBoxvg8V4n
+	 8R0Hg/F5/1d2NP5L3lNVx3GOLQojIeM2OA7t4qgyQFklRPHSnF9EpD8jP9UErci5+ng==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i5kAFxWw;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Lym5beNV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56C11606A31F;
-	Tue, 29 Dec 2026 15:29:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1D09606A682
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 15:29:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1D09606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8Lplike
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 292D61F000DA;
-	Tue, 29 Dec 2026 15:29:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798558146;
-	bh=YmroQ/TtKArBAICvBiXxnONJiRYTMqzq3T3Nj/yadWA=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=d8Lplike7XARj/Vvf2eYVpKcUUutA8e6CGwkk7PufSQgsYJrje2cjrBQYP4NjK1uJ
-	 nYLUEMHnh2yx0JGWqckkjZ3FPNQFwIGc6QTYbhsXxrO8YWqupKmBTXyUZWNVo/KjQS
-	 72ZK9CFO/S6EnutXn/65kkxkjD1pjTh8nwedYIE6A6+gpWcUApO/JEJv80CxuZGhPN
-	 x4qE90jMNNLyFV2vAEASn8ZoGTdpiJtsJyor9qAP3BeUR+lSmEqjyp+vKbiARh/toi
-	 uYI9hVEIuRjK/F60ASYb8iuFf3Kx1WsajwA91F3T98Vf0Tku2u0xuyo+KgQVD7BUdt
-	 beVTabPMaURqg==
-Subject: Re: [PATCH net v2] netkit: limit IFLA_NETKIT_{HEAD,TAIL}ROOM in
- netlink policy
-From: netdev-bot+sashiko@kernel.org
-To: bestswngs@gmail.com
-Cc: daniel@iogearbox.net, razor@blackwall.org, idosch@nvidia.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, bpf@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, xmei5@asu.edu,
- stable@vger.kernel.org, co+388b6aaeaf83499b@bugs.sh
-Date: Tue, 29 Dec 2026 15:29:05 +0000
-Message-ID: <179855814569.2435140.6550107355122681933@kernel.org>
-In-Reply-To: <20261227092827.19088-2-bestswngs@gmail.com>
-References: <20261227092827.19088-2-bestswngs@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=i5kAFxWw;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Lym5beNV
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTBkeZW2066406
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 15:29:36 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	czliNS1uJ4Oi02vvbf1P7pmRa9M1Af07W1nPrwYoqMM=; b=i5kAFxWwWakL5r2T
+	FLRj92ggShA4YdvsFA+BhIjnTkDJTkmTMlv7EIGO5R0K0pMTj2ObDUg6horztBLM
+	1sDfVfavEQ3rvx+uLp1DQeJVtqSvdSc33hY3wV8Fr9oAWgglU679lcEDYRlsUI+i
+	PHPu8Kf9tVRVxbwb//dv/dY6Dx94pF+fiM/Ffa39LJF78A4QGVnHfjlrXYljZ1T/
+	CnJIHIQAc2UDk/KgXliuwZFET2fFVCPKye4+BEUS6GKYQGi10/xJn2jKWSm2x6zz
+	yhi5N+hmQ7nBZt1F4LppT6MU71Sk/gCG+/flMok8RU3x4KZWD1XlByLmID9+sJHn
+	fSzQnQ==
+Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4juuyd3hgf-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 15:29:36 +0000 (GMT)
+Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-ce1abe80f8bso5094896a12.3
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 07:29:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798558175; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jaiT+WU/kneFLMWYeimVobVRScmZ4pfzsrDxBWuwFIp8MsrjY56xU4IWD7brY7q+Kw
+         30KPE96uKQgITbm+hzICThhw6neEbzLhSYfGN47ZsDafhXOGM9SHtGfOiH9oy1ecIYiC
+         5sU4skSVbporT96LckSyh5u4fq9ntZovfRHpMoXJHetnWubit95zuRUTOj+P7zVcYyaF
+         gUTWVGqgyos6GwmI32k9nshj+83Cmx/ipf5cVFWbkUYRRbcoU2tMK9ICmU8UlI6TsLqX
+         oIlYsMTsQ/LT+RDSb7KHCThq75SlcYUG+ojlpKvdjOUO/8EqkoaNPY232YvQDV8IUKnA
+         ekzQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=czliNS1uJ4Oi02vvbf1P7pmRa9M1Af07W1nPrwYoqMM=;
+        fh=usmxQjVPMgAC1OqS+qsf03YojoNt9F/9Nyoy28sd688=;
+        b=WLNCvUckdGiM5+GQI/M2deZXLQc4JeZ5Ed8kLZPCQaOrmXQp2UNWtXmD5548NjvKQe
+         0XsXY2FTy14yTRpaq3Ml0EhaX3qcQoiqf0cohmtP64RWe1hn5wmEyaB2FsJKI/vuJPSg
+         7BzEI0rJDt4AJCl+UT/wTW8uHpABjLzBMsJtbW4LwMVBI+tPlSmFV6xzfhqqnIqYwmHm
+         F6GxghNKVYu89vC/z+CUUc9KWaMSFIm6GCCQYZlWDpQKa33TAGj37W83ikohmzY3kmJN
+         SnMxQ+If008iYnQcSzhMh6u86ScoHZqTn9WCcHQsigt4dIxm4OqH0qdMwjQsGZYcEagh
+         diVQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798558175; x=1799162975; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=czliNS1uJ4Oi02vvbf1P7pmRa9M1Af07W1nPrwYoqMM=;
+        b=Lym5beNVWcfxyoiILqfSvL48mF57VNmeytMXK4azqiosTd3QcR3niGX32t2XWNnxJD
+         KvrvHruDZTL9pjhevw9VBGUUbVHZH0HfZsxWk4GWoOpzwSq2QHmYfKaxNa0AW+doGc0h
+         y7C27XRlf1yjk6ioaDGkXnhkj6aruyHfAif+i4ScIwXvc1FnqVLvzfj/LXeyc9ZAqW14
+         KpcAFgzyFnGD2aKY9/zQ8RxuLg8XWr+ZpL1SrWmtePbkFv0zy+hNViz3eiVe+HhRPaG0
+         TFib9cmxc5lfAQ0kVFqczly0cmCbaF6ietWuBw/X8nV+0n5qpxSAayHKrGXW9C1m9BQY
+         3ung==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798558175; x=1799162975;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=czliNS1uJ4Oi02vvbf1P7pmRa9M1Af07W1nPrwYoqMM=;
+        b=gamrn7mm0thh8+Mg4mzUGlXP/Z/ynZJ7kO+VjBn143VvGssnHUrUU8R2zvW82S6c5G
+         427clSIlPE8Dy8qCY+CxvH6P7n6ypwsRi/HGYwAxTPXgQUITB03WdzMdRA0r8aBQfA+p
+         9AEMKFMITNfHRdwa0GIT1eELxXICm4QgJe14pUnJ2/xlPEUa5hwSEu19/q5SoeDD8Ccp
+         2Q/w5Z5b2aTR4k6qwErDTRhykShXdzPspGOVxlWH3ZrI4BQ9+WIiDfjG2CN1ofdwNSiV
+         htEauouUpyQJHjtvTNt+lv/Pn+3kRcbsCpUnqrXKeLM7AJPE0cw/x3pjotKZSHEKv6Mo
+         Xjmw==
+X-Forwarded-Encrypted: i=1; AL+hErGGEokaCUayAaHrNBDS2tMmiEs9F9YyOmrgvg6lVC5ZJXhF8Cn0ri5HcKAo04Zm/fGR0MUmsjgY+1Ci5co=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEcxEbIbkxhlclxophSUQ7cA6oq0gSOPjgezC2IwrZ2xDPdB1JX
+	FqH7f+C5Q4dw25a7w7IUpL4+vpU3qNIHVtxmXPmd8GjAnaDwpYXTFQqIgKpkwgcz7hG7hmYFCmq
+	PoyqVsA9lHHtr4xftqVT+6yjeW2nkrHsChxffXtfVMxmuThspG7nNoBzZZVPH4h2Xsr8GPTd+JL
+	mXYyVqMi/ESgPD45xfSgIqVuyk3oyzsVeflKq5+nMuXg==
+X-Gm-Gg: AZFdTZfdJzkxP+wHSmZqJEzqppye8SNaOAF20wHQjZ4wk3PAEZIbRPqi8xd29K+lhLs
+	YsI+YQTToqyv+JCq/atagJXN4WHr4AJx18cwnnwNBHmBec3pITfDkrujgIzv7yjV6kUNPu139Gu
+	xV0kMTaax4IlvuW49p4F7ikbO2pdYRuMLC8HSX1JCv7l47SltkzADZRKoa/DMeuJT0MJBo
+X-Received: by 2002:a05:6a21:328e:b0:424:f464:c4c3 with SMTP id adf61e73a8af0-430df6cf309mr19722724637.30.1798558175188;
+        Tue, 29 Dec 2026 07:29:35 -0800 (PST)
+X-Received: by 2002:a05:6a21:328e:b0:424:f464:c4c3 with SMTP id
+ adf61e73a8af0-430df6cf309mr19722670637.30.1798558174678; Tue, 29 Dec 2026
+ 07:29:34 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,180 +127,179 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <20261206-clk-sync-state-v4-0-5990a685ecc6@redhat.com> <20261206-clk-sync-state-v4-4-5990a685ecc6@redhat.com>
+In-Reply-To: <20261206-clk-sync-state-v4-4-5990a685ecc6@redhat.com>
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Date: Tue, 29 Dec 2026 16:29:23 +0100
+X-Gm-Features: Aa3M54rDe0m87dVc94wfgWbEWjC7qqonyp9euip9gXRghSXD63xzU3n-oC6AU7A
+Message-ID: <CAPx+jO_F2QmryCDdxO=yvgjgt8TdODFD+ABJBnmDT-57i0r=+Q@mail.gmail.com>
+Subject: Re: [PATCH v4 4/9] driver: core: add dev_shared_sync_state()
+To: Brian Masney <bmasney@redhat.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+        Georgi Djakov <djakov@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Russell King <linux@armlinux.org.uk>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+        Sascha Hauer <s.hauer@pengutronix.de>,
+        Pengutronix Kernel Team <kernel@pengutronix.de>,
+        Fabio Estevam <festevam@gmail.com>,
+        Matthias Brugger <matthias.bgg@gmail.com>,
+        AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+        Sylwester Nawrocki <s.nawrocki@samsung.com>,
+        =?UTF-8?B?QXJ0dXIgxZp3aWdvxYQ=?= <a.swigon@samsung.com>,
+        Krzysztof Kozlowski <krzk@kernel.org>,
+        Peter Griffin <peter.griffin@linaro.org>,
+        Alim Akhtar <alim.akhtar@samsung.com>,
+        Hans de Goede <johannes.goede@oss.qualcomm.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Saravana Kannan <saravanak@kernel.org>, linux-pm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
+        driver-core@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+        imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+        linux-mediatek@lists.infradead.org, linux-samsung-soc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-ORIG-GUID: cbPC_FWGrNSmxQp09DdDmP95nhwEusre
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA2MSBTYWx0ZWRfX9n3qdgN3PxvZ
+ d+BWgsJaOpQucnPfX0foVvmW0oMsK5MvVslE27W1N4BCyeRwOBT4kr7vT4pXsdmKieTu8As441D
+ mZFEYlEiNNAqRq+HWcsJpHb8EJL33bI=
+X-Proofpoint-GUID: cbPC_FWGrNSmxQp09DdDmP95nhwEusre
+X-Authority-Analysis: v=2.4 cv=Ue7E26SN c=1 sm=1 tr=0 ts=6b33d1e0 cx=c_pps
+ a=oF/VQ+ItUULfLr/lQ2/icg==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=yOCtJkima9RkubShWh1s:22 a=OGjWj8McAAAA:8 a=20KFwNOVAAAA:8
+ a=4TLvZH70k8p4G6NDsnAA:9 a=QEXdDO2ut3YA:10 a=3WC7DwWrALyhR5TkjVHa:22
+ a=UYjydHh6ynBBc6_pBLvz:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA2MSBTYWx0ZWRfX6O3EOuoegRKW
+ cTsvh7EULzJe/FDLoT9Eqi8P/YAR5A3ZEoinYrlEhnxgXl0ykGxqLLVienRYtdQBaY2V4FNhE5q
+ AsQNgUh9TI9FQqam2qLg7qfR/PM6Zbes7pVuyV27zL7cIG+qWUwAJFUGw3mHQ1qgtdmw3POxgCr
+ KmUdkO0BP2ZP02yhT2vMmT82siNgYHeWfFpNKNoOo7zWfsumDf1RW60BGsDDzTzOpZUw+yIdarL
+ /abXXSxsrtx0xE+mHRRlvt2WSjm2jR1NnDIkQFcTWEPC5GEIGDmjWmFAPybyGl4vaj9dR4OPSoc
+ XU5sdx/UAqeQBSBxuw8ge2HEA+OE5XHiT1SqzJnf12gnbH+sN1k8qIcwuWOffTiKIPL2LNngsJi
+ wYL11x83WNPq68SXqfyOmkcXwH7UBBITJ3qUIC3Fw875Fe8S1sdJDHkPcyAxqlUVU6WskVH5sNb
+ ev6AXxiZqXkKOcSdbbA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-29_03,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1015 phishscore=0 impostorscore=0 spamscore=0
+ lowpriorityscore=0 bulkscore=0 priorityscore=1501 malwarescore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290061
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+On Mon, Dec 7, 2026 at 2:50=E2=80=AFAM Brian Masney <bmasney@redhat.com> wr=
+ote:
+>
+> A single device node can be a provider for several kinds of resources at
+> once (clocks, interconnects, power domains, ...), but the driver core
+> only allows a single sync_state callback per device. At the 2026 Linux
+> Plumbers Conference in Prague, the discussion settled on rather than
+> having each framework install its own (mutually exclusive) callback,
+> the clk, icc and genpd subsystems all install this one shared callback.
+> Because they install the same function pointer, there is no collision,
+> and every relevant framework gets a chance to run its sync_state
+> handling once all consumers of dev have probed.
+>
+> Link: https://lpc.events/event/20/contributions/2504/
+> Signed-off-by: Brian Masney <bmasney@redhat.com>
+> ---
+>  drivers/base/core.c    | 30 ++++++++++++++++++++++++++++++
+>  include/linux/device.h |  2 ++
+>  2 files changed, 32 insertions(+)
+>
+> diff --git a/drivers/base/core.c b/drivers/base/core.c
+> index cbe05197d4a0..3d35becbc076 100644
+> --- a/drivers/base/core.c
+> +++ b/drivers/base/core.c
+> @@ -11,12 +11,14 @@
+>  #include <linux/acpi.h>
+>  #include <linux/blkdev.h>
+>  #include <linux/cleanup.h>
+> +#include <linux/clk.h>
+>  #include <linux/cpufreq.h>
+>  #include <linux/device.h>
+>  #include <linux/dma-map-ops.h> /* for dma_default_coherent */
+>  #include <linux/err.h>
+>  #include <linux/fwnode.h>
+>  #include <linux/init.h>
+> +#include <linux/interconnect-provider.h>
+>  #include <linux/kdev_t.h>
+>  #include <linux/kstrtox.h>
+>  #include <linux/module.h>
+> @@ -25,6 +27,7 @@
+>  #include <linux/notifier.h>
+>  #include <linux/of.h>
+>  #include <linux/of_device.h>
+> +#include <linux/pm_domain.h>
+>  #include <linux/pm_runtime.h>
+>  #include <linux/sched/mm.h>
+>  #include <linux/sched/signal.h>
+> @@ -3251,6 +3254,33 @@ void device_initialize(struct device *dev)
+>  }
+>  EXPORT_SYMBOL_GPL(device_initialize);
+>
+> +/**
+> + * dev_shared_sync_state - shared sync_state callback for multi-resource=
+ devices
+> + * @dev: device whose consumers have all probed
+> + *
+> + * A single device node can be a provider for several kinds of resources=
+ at
+> + * once (clocks, interconnects, power domains, ...), but the driver core=
+ only
+> + * allows a single sync_state callback per device.  Rather than have eac=
+h
+> + * framework install its own (mutually exclusive) callback, the clk, icc=
+ and
+> + * genpd subsystems all install this one shared callback via
+> + * dev_set_drv_sync_state().  Because they install the same function poi=
+nter,
+> + * there is no collision, and every relevant framework gets a chance to =
+run its
+> + * sync_state handling once all consumers of @dev have probed.
+> + */
+> +void dev_shared_sync_state(struct device *dev)
+> +{
+> +#if IS_ENABLED(CONFIG_COMMON_CLK)
+> +       clk_sync_state(dev);
+> +#endif
+> +#if IS_ENABLED(CONFIG_INTERCONNECT)
+> +       icc_sync_state(dev);
+> +#endif
+> +#if IS_ENABLED(CONFIG_PM_GENERIC_DOMAINS)
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 2
+This should not be needed. We have stubs and
+CONFIG_PM_GENERIC_DOMAINS* are not tristate.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> +       genpd_sync_state(dev);
+> +#endif
+> +}
+> +EXPORT_SYMBOL_GPL(dev_shared_sync_state);
+> +
+>  struct kobject *virtual_device_parent(void)
+>  {
+>         static struct kobject *virtual_dir =3D NULL;
+> diff --git a/include/linux/device.h b/include/linux/device.h
+> index 429e39f647cf..6303c99763ba 100644
+> --- a/include/linux/device.h
+> +++ b/include/linux/device.h
+> @@ -1145,6 +1145,8 @@ static inline int dev_set_drv_sync_state(struct dev=
+ice *dev,
+>         return 0;
+>  }
+>
+> +void dev_shared_sync_state(struct device *dev);
+> +
+>  static inline void dev_set_removable(struct device *dev,
+>                                      enum device_removable removable)
+>  {
+>
+> --
+> 2.56.1
+>
 
-New issues:
-- [High] The fix caps headroom only when it is supplied through
-  IFLA_NETKIT_HEADROOM at device creation.
-- [Low] The commit message says an unbounded tailroom "forces up to 64
-  KiB of tailroom reservation on every locally generated skb".
-- [Low] netkit_policy now rejects IFLA_NETKIT_HEADROOM and
-  IFLA_NETKIT_TAILROOM values above 1024, but the netlink spec was not…
-
---
-
-netkit: limit IFLA_NETKIT_{HEAD,TAIL}ROOM in netlink policy
-
-This commit caps IFLA_NETKIT_HEADROOM and IFLA_NETKIT_TAILROOM at 1024 bytes
-through NLA_POLICY_MAX() in netkit_policy. The goal is to stop an oversized
-needed_headroom from truncating skb->network_header, which leads to an out of
-bounds link-layer header write in neigh_resolve_output().
-
-> IFLA_NETKIT_HEADROOM and IFLA_NETKIT_TAILROOM accept any u16 value up to
-> U16_MAX and store it directly in dev->needed_headroom and
-> dev->needed_tailroom. An unbounded tailroom forces up to 64 KiB of
-> tailroom reservation on every locally generated skb, and when
-
-[Severity: Low]
-This isn't a bug in the code, but is "every locally generated skb" accurate
-here?
-
-The common IPv4 datagram path, __ip_append_data() in net/ipv4/ip_output.c,
-does not read dev->needed_tailroom. It sizes the allocation from
-LL_RESERVED_SPACE(), the extension header length and the dst trailer length:
-
-	alloc_extra = hh_len + 15;
-	alloc_extra += exthdrlen;
-	...
-		alloc_extra += rt->dst.trailer_len;
-
-dst_init() in net/core/dst.c sets trailer_len to 0, and only the xfrm bundle
-code later sets it to something else, based on the xfrm state.
-
-The cost applies to paths that do read dev->needed_tailroom, such as
-raw_send_hdrinc() in net/ipv4/raw.c, ARP, IGMP and AF_PACKET.
-
-Would "on locally generated skbs in paths that honor dev->needed_tailroom" be
-more precise?
-
-> LL_RESERVED_SPACE(dev) exceeds U16_MAX (for example with
-> IFLA_NETKIT_HEADROOM = 65535 under userns CAP_NET_ADMIN),
-> skb_reset_network_header() truncates the 16-bit skb->network_header
-> offset and leaves skb_network_offset(skb) negative (-65536).
-
-[ ... ]
-
-> diff --git a/drivers/net/netkit.c b/drivers/net/netkit.c
-> index 0753c0b531c61..edc07d646e1ed 100644
-> --- a/drivers/net/netkit.c
-> +++ b/drivers/net/netkit.c
-
-[ ... ]
-
-> @@ -1254,8 +1257,8 @@ static const struct nla_policy netkit_policy[IFLA_NETKIT_MAX + 1] = {
->  	[IFLA_NETKIT_MODE]		= NLA_POLICY_MAX(NLA_U32, NETKIT_L3),
->  	[IFLA_NETKIT_POLICY]		= { .type = NLA_U32 },
->  	[IFLA_NETKIT_PEER_POLICY]	= { .type = NLA_U32 },
-> -	[IFLA_NETKIT_HEADROOM]		= { .type = NLA_U16 },
-> -	[IFLA_NETKIT_TAILROOM]		= { .type = NLA_U16 },
-> +	[IFLA_NETKIT_HEADROOM]		= NLA_POLICY_MAX(NLA_U16, NETKIT_HEADROOM_MAX),
-
-[Severity: High]
-Can needed_headroom still grow past NETKIT_HEADROOM_MAX through
-netkit_set_headroom()? The policy only covers values supplied through the
-netlink attribute, while the ndo_set_rx_headroom callback has no upper bound:
-
-drivers/net/netkit.c:netkit_set_headroom() {
-	...
-	if (headroom < 0)
-		headroom = NET_SKB_PAD;
-	...
-		headroom = max(nk->headroom, nk2->headroom);
-
-		peer->needed_headroom = headroom;
-		dev->needed_headroom = headroom;
-	...
-}
-
-The bridge calls this through br_add_if()->update_headroom() with the largest
-headroom among its ports, and OVS does the same in ovs_update_headroom().
-
->From reading the code (this was not reproduced at runtime), one L2 netkit pair
-nk0a/nk0b looks sufficient to ratchet the value up:
-
-  1. enslave nk0a to br0
-  2. create a vxlan device on top of nk0b
-  3. enslave the vxlan device to br0
-  4. repeat steps 2 and 3 with a new vxlan device
-
-In step 2, vxlan_config_apply() in drivers/net/vxlan/vxlan_core.c adds to the
-lower device's value without a limit:
-
-	needed_headroom = lowerdev->hard_header_len;
-	needed_headroom += lowerdev->needed_headroom;
-	...
-	needed_headroom += vxlan_headroom(flags);
-
-For IPv4 that is 64 bytes more than nk0b. In step 3 the bridge pushes the
-result into nk0a, and netkit_set_headroom() copies it to the peer nk0b, so
-each round raises nk0b by 64. vlan_dev_init() allows steps of 4 in the same
-way, and macsec_set_head_tail_room() also adds to the lower device's headroom.
-
-Older vxlan devices can be deleted along the way. del_nbp() in
-net/bridge/br_if.c only recalculates the headroom when the removed port holds
-the current maximum:
-
-	if (netdev_get_fwd_headroom(dev) == br->dev->needed_headroom)
-		update_headroom(br, get_max_headroom(br));
-
-Once nk0b's needed_headroom reaches 65506 or more, LL_RESERVED_SPACE(nk0b) is
-at least 65536. For example, starting from an allowed value of 40, 1023 rounds
-give 65512.
-
-Isn't that the same condition the commit message describes, where
-skb->network_header is truncated, skb_network_offset() goes negative and
-neigh_resolve_output() moves skb->data out of bounds before
-dev_hard_header() writes the link-layer header?
-
-	__skb_pull(skb, skb_network_offset(skb));
-
-The steps are link creation and bridge enslavement, so they need the same
-userns CAP_NET_ADMIN as the original trigger.
-
-As a side effect, netkit_fill_info() reports dev->needed_headroom as
-IFLA_NETKIT_HEADROOM, so a dump can return a value that the new policy would
-reject as input.
-
-Should netkit_set_headroom() clamp the value as well, or should an over-large
-offset be rejected where it is consumed?
-
-> +	[IFLA_NETKIT_TAILROOM]		= NLA_POLICY_MAX(NLA_U16, NETKIT_TAILROOM_MAX),
-
-[Severity: Low]
-Should the netlink spec be updated along with these two policy entries?
-
-In Documentation/netlink/specs/rt-link.yaml, linkinfo-netkit-attrs still
-describes both attributes as plain u16 with no maximum:
-
-      -
-        name: headroom
-        type: u16
-      -
-        name: tailroom
-        type: u16
-
-A client that follows the spec and sends headroom=2048 in RTM_NEWLINK is now
-rejected, and the published description does not explain why.
-NETKIT_HEADROOM_MAX and NETKIT_TAILROOM_MAX are private to
-drivers/net/netkit.c, so the limit is not visible in
-include/uapi/linux/if_link.h either.
-
-Could a "checks: max: 1024" entry be added to both attributes, similar to what
-the same file already does for txqlen?
-
->  	[IFLA_NETKIT_SCRUB]		= NLA_POLICY_MAX(NLA_U32, NETKIT_SCRUB_DEFAULT),
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261227092827.19088-2-bestswngs%40gmail.com
+Kind regards
+Uffe
