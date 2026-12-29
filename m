@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798536784;
-	b=zIFs6ReWQhoPDVe8j5Ktp9Yp7DlQ956GS7VY77kEcD1/YY1WKQ2uRAPrKe6vtmRxi9Fq
-	 +OaGhv45LhBsngMGqKvbdd79jRAF2RTKYsDF+SI65f1rRs66hBS0zhxhCvjjim5/ii+JD
-	 BwhkmGgRBKIr+GFnuDuL6a/zcljIRxBWus00nWLlu0z45YcLjA79eLVYs3Z3gY/ehaBo4
-	 3svvb64e8tQqbEi2AFo6OPcBp6IVzwYOW1wBmlGEFCu9Ci5f78S4zCV80ZSDgNJCT3UjS
-	 xkL6WNPL5Q0J8LjfucJJ/F0xJPPVPdwxZZLqgsaR7PlPK/qjUUf1hugILkeaXBI19Zw==
+	t=1798536786;
+	b=bNRxyR+797XSfKgFs6IYd8vznS5mZVsrz6cMTb//UeprzQ3mWJR/PMK4A7jokVD2eU2l
+	 s0XSXQ4XhelfuZCsX4vZQIy9sy/RTOssry+/Ksg3SGlVlXkpVFS/tk033gp7rt5lAEgRe
+	 Mz6W2K/WClFjX5cM7Z9WInxF9kpcW6ijrBAXNsoDpNqvp9Wz3GxRGW6/xGfpbhDBYgmcH
+	 et8R4ucmVUK+8uREf+M8LddwDFHqaAYSCvMkFA8Q75C681piC+mThiq35pR0/WlJbushD
+	 cUgowEHROhqn5uixe4yAWZLAf1VoLctFUx4Me4S1QameKe1eO39MmLUk+fds/PA+NxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798536784;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798536786;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=VYa3SJuahDIniDTerSMxte9rbr52xmZY5G4iABZ3uTc=;
-	b=rJ8hRrYm22FVrw3BZ1C7hWUR4pctXKqd/7SMa4C2Wa2tYOBA0RZjviG2fWlkPIz0EXTX
-	 npuk6PTVu1TkI5Sn5z3nuNDSgNN3IwQrewwlAHPe57i5wSh9W99DnfSFlJmZMmcE0d+OP
-	 ugvto1KXs2sBCBDkm7+tT8Hpg7Ic9Q594yYYjMKtTSnUBhHZqMgrTTuWiSl2qIMaqPTh+
-	 /J3DkuxnjtvXn0hHD4tUOVuOkVeT5jc2fVPzSoG6ZcsSqsSiq/vZJ3HtuDc7qs8rjMqk2
-	 RSSFEDvtG3OZDwV/MCSXnnesjxdRL6+9LtOzCJuH1n6lYCLXKYM0OmKIm30WOfsZ5LQ==
+	bh=PKxqoeF4BKmWRsc84l2KPoDiiFcA/f9rV4yO/vne8ug=;
+	b=vVWHNoaXwZYmwd2l4jBNrKrXFqxW7m8YyVp+ZM+R1OfJWw+hZsa1frU5X49TC0wErirl
+	 tV3DHyjWpdybFUMwvYQ/k258aN62ZjXDY4a20eDCSCSPf1PjOMrgEtctmOTzSxAUKc3G9
+	 Ql8XuR2igGT6G+fWnY1drGhtf21UDGfnkhWZDZzA8q6TeRovpzw6399l6wff2R7g9+7Mu
+	 CFf96l3CS7UQXQD7KUvDVHoTjFwBLMWKdjbUedhtdh/VkC/TAvhnI2tjRlNyPUjr189gW
+	 kWJQs/vakupfGNu/d2Y5/w7ia5gd77OxYDRTL21RoyUszDDazw99vVTmahvrlfoiHPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=CC0j5MnO;
-	arc=none smtp.remote-ip=115.124.30.124
-Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=VfpAc4nn;
+	arc=none smtp.remote-ip=115.124.30.111
+Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E825E606A691
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:33:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E825E606A691
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA2F606A683
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:33:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDA2F606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=CC0j5MnO
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=VfpAc4nn
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1798536776; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=VYa3SJuahDIniDTerSMxte9rbr52xmZY5G4iABZ3uTc=;
-	b=CC0j5MnOohnWtCh/MMjfAhrW6UTTnq5GISGbQR3wn3N6g4J+Hec3vDcHv6XGYX7dtSzmOTGa+c5/Pph8CxTmoxEyg3lstGL1VDIJRqLvYfIhix91TofKoqFjXZjJR9SH9FWCzokh/yXV1KC80E8QsSV0QV5i5d2AQUbiCcgndvA=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R131e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038125;MF=fangyu.yu@linux.alibaba.com;NM=1;PH=DS;RN=16;SR=0;TI=SMTPD_---0XJ28Fio_1798536773;
-Received: from localhost.localdomain(mailfrom:fangyu.yu@linux.alibaba.com fp:SMTPD_---0XJ28Fio_1798536773 cluster:ay36)
+	t=1798536778; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=PKxqoeF4BKmWRsc84l2KPoDiiFcA/f9rV4yO/vne8ug=;
+	b=VfpAc4nndENr/UQ29z/dc6rW8cJGMT9GhFumU06RwpneQ2WMCWtML0Ayr3GzGUDcvXTvWuYz3yNz4o2vhiyke43mHv/dzdJtJLT3CcY411/EreJSuU/38jnOOwZRUvgKmGZLm7WLP/3T7zenmY9GeOyU5Uq93l9xWNy7T7mlj9I=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R511e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=fangyu.yu@linux.alibaba.com;NM=1;PH=DS;RN=16;SR=0;TI=SMTPD_---0XJ28Fjv_1798536776;
+Received: from localhost.localdomain(mailfrom:fangyu.yu@linux.alibaba.com fp:SMTPD_---0XJ28Fjv_1798536776 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Tue, 29 Dec 2026 17:32:54 +0800
+          Tue, 29 Dec 2026 17:32:57 +0800
 From: "Fangyu Yu (XuanTie)" <fangyu.yu@linux.alibaba.com>
 To: pjw@kernel.org,
 	palmer@dabbelt.com,
@@ -59,9 +59,9 @@ Cc: david@kernel.org,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	kvm-riscv@lists.infradead.org
-Subject: [RFC PATCH 1/3] riscv: mm: Add an option for global non-leaf kernel PTEs
-Date: Tue, 29 Dec 2026 17:32:47 +0800
-Message-Id: <20261229093249.78801-2-fangyu.yu@linux.alibaba.com>
+Subject: [RFC PATCH 3/3] riscv: mm: Mark the PMD table pointer for the kernel image global
+Date: Tue, 29 Dec 2026 17:32:49 +0800
+Message-Id: <20261229093249.78801-4-fangyu.yu@linux.alibaba.com>
 X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 In-Reply-To: <20261229093249.78801-1-fangyu.yu@linux.alibaba.com>
 References: <20261229093249.78801-1-fangyu.yu@linux.alibaba.com>
@@ -76,46 +76,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Setting the G bit in a non-leaf PTE makes all mappings below it
-global. A page table walker that caches intermediate entries can
-then reuse the pointer across address space identifiers (ASIDs)
-without first walking down to a global leaf.
+The final RV64 kernel image mapping uses global 2 MiB leaves.
+Allow a page walker to reuse the pointer to their PMD table across
+ASIDs. This can help a guest with 4 KiB G-stage mappings even when
+its VS-stage text mapping uses large pages.
 
-Add CONFIG_RISCV_NONLEAF_G for RV64 kernels with an MMU. Leave it
-disabled by default since the benefit depends on how the hardware
-caches intermediate entries.
-
-This patch only introduces the option. The following patches use it
-for the linear map and the kernel image, where the mappings below
-the selected pointers are shared by all address spaces.
+Limit G to the 1 GiB slot containing the image in the final page
+table. All address spaces share this slot, including any module or
+BPF JIT mappings that KASLR places there. Its pointer is a PGD on
+Sv39 and a PUD on Sv48 and Sv57. Larger ancestors can also cover
+the KASAN shadow. Leave them and the early page tables unchanged.
 
 Signed-off-by: Fangyu Yu (XuanTie) <fangyu.yu@linux.alibaba.com>
 ---
- arch/riscv/Kconfig | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ arch/riscv/mm/init.c             | 9 ++++-----
+ arch/riscv/mm/pgtable-internal.h | 9 +++++++++
+ 2 files changed, 13 insertions(+), 5 deletions(-)
 
-diff --git a/arch/riscv/Kconfig b/arch/riscv/Kconfig
-index 5d1bab5ff331..c5fad28076ae 100644
---- a/arch/riscv/Kconfig
-+++ b/arch/riscv/Kconfig
-@@ -1145,6 +1145,17 @@ config PARAVIRT_TIME_ACCOUNTING
+diff --git a/arch/riscv/mm/init.c b/arch/riscv/mm/init.c
+index 836c49d31252..cf449fa08cce 100644
+--- a/arch/riscv/mm/init.c
++++ b/arch/riscv/mm/init.c
+@@ -952,11 +952,10 @@ static void __init create_kernel_page_table(pgd_t *pgdir, bool early)
  
- 	  If in doubt, say N here.
+ 	end_va = kernel_map.virt_addr + kernel_map.size;
+ 	for (va = kernel_map.virt_addr; va < end_va; va += PMD_SIZE)
+-		create_pgd_mapping(pgdir, va,
+-				   kernel_map.phys_addr + (va - kernel_map.virt_addr),
+-				   PMD_SIZE,
+-				   early ?
+-					PAGE_KERNEL_EXEC : pgprot_from_va(va));
++		__create_pgd_mapping(pgdir, va,
++				     kernel_map.phys_addr + (va - kernel_map.virt_addr),
++				     PMD_SIZE, early ? PAGE_KERNEL_EXEC : pgprot_from_va(va),
++				     early ? KERNEL_MAP_DEFAULT : KERNEL_MAP_IMAGE);
+ }
  
-+config RISCV_NONLEAF_G
-+	bool "Set the global bit in shared kernel page table pointers"
-+	depends on 64BIT && MMU
-+	help
-+	  Set the G bit in selected non-leaf entries for the linear map
-+	  and the kernel image. This allows page table walkers to reuse
-+	  cached pointers across address space identifiers (ASIDs).
-+	  The benefit depends on the page table walker's implementation.
+ /*
+diff --git a/arch/riscv/mm/pgtable-internal.h b/arch/riscv/mm/pgtable-internal.h
+index 3742dc048ad5..a493c58fe94c 100644
+--- a/arch/riscv/mm/pgtable-internal.h
++++ b/arch/riscv/mm/pgtable-internal.h
+@@ -9,6 +9,7 @@
+ enum kernel_map_type {
+ 	KERNEL_MAP_DEFAULT,
+ 	KERNEL_MAP_LINEAR,
++	KERNEL_MAP_IMAGE,
+ };
+ 
+ static inline pgprot_t kernel_table_prot(enum kernel_map_type type,
+@@ -24,6 +25,14 @@ static inline pgprot_t kernel_table_prot(enum kernel_map_type type,
+ 	    !(flags & _PAGE_LEAF) || (flags & _PAGE_USER))
+ 		return PAGE_TABLE;
+ 
++	/*
++	 * Only the 1 GiB slot containing the final kernel image is
++	 * eligible. Larger entries can also cover the KASAN shadow.
++	 */
++	if (type == KERNEL_MAP_IMAGE && size == PUD_SIZE &&
++	    start == (kernel_map.virt_addr & PUD_MASK))
++		return __pgprot(_PAGE_TABLE | _PAGE_GLOBAL);
 +
-+	  If unsure, say N.
-+
- config RELOCATABLE
- 	bool "Build a relocatable kernel"
- 	select MODULE_SECTIONS if MODULES
+ 	/*
+ 	 * G applies to all descendants. Require the entire entry to lie
+ 	 * within the linear map and below the KASAN shadow, which can
 -- 
 2.50.1
 
