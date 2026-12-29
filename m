@@ -1,65 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798570051;
-	b=E/HVjn7Cvc5HPo4Rzgn3UNg4An1sCOo/8tcP4qxuXlg6n3aJK6jjSL/Ngwr+GkITXY85
-	 Dto3ks6Ho2rJn8gdkMtozpbVOG6Idr8MNv8aWcOPDczTz7UQXyBpywi0dk0/2DyooJ45H
-	 ns/y0inRA44IzELBGD1Gcuit7ZzBor9OzaeMHREOrBIZBZLyzmRhCdrbfK9FIJRc3KPhE
-	 39r9XXWFBXpQq+zILBY8ZVWYBWYGNUY4XXPn4+wYkMHInj0KETOkMU41OthTpZq6cES32
-	 r2pD5YCQYppG+Xy80jWN8bpHXNwRjl4TFWA9KA+NlLB92T11d3yZOo16e2qUC/c5UPQ==
+	t=1798570327;
+	b=Fqz8/K60MP/kA1sjKYFyu7N1vDmiE+nlehp1grijAdtifcef/UuUHfbGFlg1J6UO742g
+	 /nu/I0qRgVl4NKyaquX3/Ao2rNDYnHhdOzp6E0vnO/U5LkFLxoPIPvLYxk8ZEgSWhPDOV
+	 BRN4P+93dWLqvwHD/EH7Aq8jsQIv2w8nVBKAyggqxYf5dOAEQAzxPZvngTgrrgbs5Fnk3
+	 +WnpnGnOG0kg56lRgSWcM4gAPLymumMjJWo6UDUnEHdwGXStkGW+lKy2b/c0RpzKUudGZ
+	 qo/u3EIcIqWVKEpy34o9hywIYnTpp2GUgRD4UyJbk4qlI5A3CnbLn0hwKwtFW1O9IKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798570051;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=d951O/wkkRnmW5SGXLAIz/iSkhgyvb01dCQMU0WwjmM=;
-	b=XmVefL7kRfBFV2353yplwG2+NikxJhqsd9co5ZnBEGYHneHT/OQCjRkUrUSa7FfUowzs
-	 1SeenAS17Wtrx2XiBUKXqzACo9KelThA4vhDsWk7bMCqCV/9TC6ScsaHlD/UE+QNs9y0A
-	 yDBZBZLu48xDxdrdhD6/t8mf9zQgzKKflkcNUXJGpnCXzfUPkWtR95kkWExrgmf7MkGtI
-	 b1/BNMBGThfJ5l55kqG1GmlPfkhebsMNDm+rH8HiVSDgYw8pgdCeieQUa4tyBbAX2uZnT
-	 7geymDWzfEYncA7pPEXrDhoaazAoenzpURMVSylnRyIl7FJX4OLpoXyb7JSwKgj+Lzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798570327;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=3IuzAjin7A1Ik3eOIM6cTAS5sUNPN6eFVlSxNc0PY2o=;
+	b=06Y/wpjxO3YT+TikX9PZKoo2U0Djtqy2r0oIWWMZ750kTizkGNe5Ym8xIzXhoEVySWUV
+	 oWwgDKITIozYNr4ONHY6IwKZWn2Yzo59JuirlXnc2+YKw8iCi4kKR1eP5ILUXHp+EBr9J
+	 6hpFCpnldsIcjWFtoM99Z6XhDfmVyz/9Vo7Z+GaaRv8tSPDHw26zBsMVj4llK4dqlMJw0
+	 82o/7gqhUVCCfard4+nuoatmztKSQFXBycmJHmbXzPZUHOp77RqWd1kmU7xHtdnB1Gy4e
+	 p17XuHxwSJVJUAhwV3+8omUBzltpmPSX4JLzR+dYVHHOwhZuv7InTRNNj+X5RI85K5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MlSFTsRm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=dubeyko.com;
+	spf=pass smtp.mailfrom=dubeyko.com;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=e72RWkpB;
+	arc=none smtp.remote-ip=74.125.224.50
+Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C408606A31F;
-	Tue, 29 Dec 2026 18:47:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22783606A335
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 18:52:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22783606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MlSFTsRm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCC201F000DC;
-	Tue, 29 Dec 2026 18:47:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798570051;
-	bh=d951O/wkkRnmW5SGXLAIz/iSkhgyvb01dCQMU0WwjmM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=MlSFTsRmH5vJRT9YWc7WcXVNWptIpplm1BDhn21HPnN002YWobUsIx9/JQlwKvmZ5
-	 Jycc8gbOLnUfvO/xnf1cjvFNRNUSAov5abkM15VcxZbTRjZFUSlzSu/vCVIy/YZuln
-	 KDxRBhQcCz7sqdDeDaI6D5yPqis5eb3ZhIuIU5h64i6ZOQUSvBz6pqo2fPvpK6MpNw
-	 QXGwNN63EPAH3bNdyE6GxBmTwJWP6sRmoOgJ/B8OyqoaFvZ8m5n4U5w/Qw767D3Faf
-	 dHICma/9GX0jFto3/RszHQe4IYcRCk/f6R0492jdGm8zLJJJn1/ueGjWLKbhpSyDur
-	 1BRsWinAzGWOQ==
-Date: Tue, 29 Dec 2026 18:47:19 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Rodrigo Alencar via B4 Relay
- <devnull+rodrigo.alencar.analog.com@kernel.org>
-Cc: rodrigo.alencar@analog.com, George Mois <george.mois@analog.com>,
- linux-iio@vger.kernel.org, linux@analog.com, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Michael Hennerich
- <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
- Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH v2 11/11] docs: iio: add documentation for the admv1355
- driver
-Message-ID: <20261229184719.00a322da@jic23-hlaptop>
-In-Reply-To: <20261221-admv1355-driver-v2-11-c8e081967204@analog.com>
-References: <20261221-admv1355-driver-v2-0-c8e081967204@analog.com>
-	<20261221-admv1355-driver-v2-11-c8e081967204@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=e72RWkpB
+Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-681f81f3580so4692617d50.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 10:52:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1798570326; x=1799175126; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3IuzAjin7A1Ik3eOIM6cTAS5sUNPN6eFVlSxNc0PY2o=;
+        b=e72RWkpB/36ncYjdP41DNrg6fgbZ8x9B+YDNNOjiPI7oA5jXh99oU4BMkC0zqnARlO
+         wP5lYesTte7GZ0rOAO+BECCMjx8xbVzYvElraAuQm6+Z6V2S7cqvV53ACam1Fu4LUIuY
+         xvCkfjR3czn/XfTJoksUdyoeANreUAGvRwaLIkn9hsYfUNQmAV7i5XsEvA82Y7rcqxnS
+         Dk7vrgVCMNUJjz/kXDO5Gn6NwHS03v3p3NJWYWg3ha7rFje8Hte5vV4pGr36ygMeDfcS
+         zEpx8BAaN9nD3omjOUF+uDaz/Xljw62X5oaxcnPhrLlz7QwmO+zRDiBNVwYIajwTsb5/
+         sbQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798570326; x=1799175126;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=3IuzAjin7A1Ik3eOIM6cTAS5sUNPN6eFVlSxNc0PY2o=;
+        b=TonTgzL12U8Akm4X4+O5D3wD44ysBpiID4rji8yIr7MEeiYQU011KBF/C0qyJsQWCN
+         CgC/Lb2Jb4jmp7syaQ38raFVZ5UJ5mD/MUz9WP5ja1Yran4nNEvluDDQp1K8tOiUl+LH
+         nS/0Zm3NlsXzJat8HbCGkvbK7Yw4FdSRf0r/Q2YWsG1rB1IBgBhHab1tcYbtKBPtR9n/
+         y8WQhHygCrVes1F4mcerlQNqApLTrIjIHHB2S9jvJWytJFmg2YRqowZOakUfkogKSarG
+         S9jgTiDiBO+NdELrsRZWXY7Scl3mc3bMMj3lb3e8uoaiP2Vu6TZuQx8e0wBCX2oNu1Il
+         SU9A==
+X-Forwarded-Encrypted: i=1; AL+hErEARCf7UIc/oZDVe2kQienZQ5EOAY2d/fjOZ0NL0PltAmi7GwToZ3rYDZWEbhSWXuX+itMrCQldDutvxhQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG5d++jsYJa3187VmuUp9p3aoC9RdwNniKO1xH7gTuoAt4bYoQl
+	nT6DdB8dYZNMWzrmelF4evOOr1SJJI4JZePcN6RcWDy9LNYsqg7Rksu9k3xIZ8oFwus=
+X-Gm-Gg: AZFdTZfp/zx/y5Izx5gBxIOQ/vnhJjeRLZG5psXHSjtKVlffHStTLIJndBxbtaaJQ9I
+	DJYydyUNzP3ANTSl8nM1MMfLJA1pgsp98gOBjIBupqIFMS/p5ja+LGT90ffgwa83K6lAS5cTmRB
+	nk0PU3PeUu0MMHFCK2th9fQ1uLTx83PmCn1GsLFbtJcuCSivCQfoGxsyLzovfZTYVkGGgHvBWiY
+	eN/YzYk9umz2Ut0unZBgiDuaD/WdKuW2Pg25Qoibk1NmCZdsa2jD7OnPLWKbac35rAZsJ0FrToq
+	v9gBRna4NGuq276/TSFJhZwWVSeqSJgZ+uvdAg151Vpsewi/Ts9CC4qLMN/f8TWYdDscNObaErF
+	+M58x3TzbkzM/BEDxlJrdMiIZ9VZ3u9Fm+ugxdSxegOO9420/eW4Pej+8pdv439XwRRNA/RPJc9
+	pLrSKBt78PAz1H1r4BEca/Ir6RTzB8qD1wUTsYb81ZdGn2nSp5JQM9gz+xAS6RtgsS77bisd0qk
+	tklPdMrHLZbF3H4n0LEnDYiVhdwyz3z0/CyzwhSmYonLGhu4DgBqNxJ9BFqifPqqkIYtwA8byB7
+	zp4KilaI1qPlY2tI0tSzNtZso/1TX38T7LK6v10ZqQYPGVZsY9E9NUoVWO842hdtl/yQUHtXuln
+	UDwZIf65yv/OzP1S0RsiWrlMfx5nQ7D6iLL5dBdTNF+V7tBI59+nJv5d3TTEpk4HmryZtmvRBkR
+	SYZdIGFPNtRggn9rUdgxevl06+5lE2KhKhANhVZc32VcC+rg6h+BIhEnsg8XOI/pQ=
+X-Received: by 2002:a05:690e:1c1d:b0:680:b37f:e737 with SMTP id 956f58d0204a3-6820e9971eemr6847187d50.13.1798570326277;
+        Tue, 29 Dec 2026 10:52:06 -0800 (PST)
+Received: from ?IPv6:2600:1700:6476:1430:dd81:e679:235c:5c81? ([2600:1700:6476:1430:dd81:e679:235c:5c81])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681e8949b64sm12888216d50.19.2026.12.29.10.52.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 10:52:05 -0800 (PST)
+Message-ID: <7c2bf3d7b0eb34609847639691f66a43b84aa2b4.camel@dubeyko.com>
+Subject: Re: [PATCH] hfs: release allocated blocks when writing the cached
+ extent fails
+From: Viacheslav Dubeyko <slava@dubeyko.com>
+To: Davy Felipe <davyfelipe34@gmail.com>
+Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li
+	 <frank.li@vivo.com>, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Date: Tue, 29 Dec 2026 10:52:04 -0800
+In-Reply-To: <20261229141307.781-1-davyfelipe34@gmail.com>
+References: <20261229135901.763-1-davyfelipe34@gmail.com>
+	 <20261229141307.781-1-davyfelipe34@gmail.com>
+Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
+ keydata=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
+ NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,308 +138,18 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Mon, 21 Dec 2026 10:16:06 +0000
-Rodrigo Alencar via B4 Relay <devnull+rodrigo.alencar.analog.com@kernel.org> wrote:
+On Tue, 2026-12-29 at 11:12 -0300, Davy Felipe wrote:
+> Hi Slava,
+>=20
+> I did not add Cc: stable to this patch. Commit f278d04be3ac is being
+> considered for stable (AUTOSEL), so I think this fix should go there
+> too. Could you add the tag when applying it, or should I send a v2?
+>=20
+>=20
 
-> From: Rodrigo Alencar <rodrigo.alencar@analog.com>
-> 
-> Document the ADMV1355 driver: the channels and their attributes for the
-> inputs, the LO and mixer, and the RF output, and the lookup tables,
-> including the firmware formats used to load them and usage examples.
-> 
-> Signed-off-by: Rodrigo Alencar <rodrigo.alencar@analog.com>
-> ---
->  Documentation/iio/admv1355.rst | 556 +++++++++++++++++++++++++++++++++++++++++
->  Documentation/iio/index.rst    |   1 +
->  MAINTAINERS                    |   1 +
->  3 files changed, 558 insertions(+)
-> 
-> diff --git a/Documentation/iio/admv1355.rst b/Documentation/iio/admv1355.rst
-> new file mode 100644
-> index 000000000000..e5dc0cfd9572
-> --- /dev/null
-> +++ b/Documentation/iio/admv1355.rst
+I think you need to send v2 of the patch. So, you can add stable tag
+there.
 
-> +Inputs
-> +======
-> +
-> +Only one input feeds the mixer, selected by the ``adi,input-mode`` devicetree
-> +property, as it depends on how the board is wired:
-> +
-> +- ``baseband``: baseband I/Q inputs (BB_IP, BB_IN, BB_QP and BB_QN balls),
-> +  which bypass the IF signal chain, so the ``if_complex`` channel and its
-> +  children are not present.
-> +- ``if-complex``: complex IF I/Q inputs.
-> +- ``if-hybrid``: IF hybrid input (IF_HYB ball), whose 90 degree hybrid feeds
-> +  the I/Q paths of the IF signal chain.
-> +
-> +The complex IF input has a low path (1 GHz to 4 GHz) and a high path (3 GHz to
-> +12 GHz), selected by the ``band`` attribute of ``if_complex`` (``low`` or
-> +``high``). With the IF hybrid input, ``band`` returns ``-EOPNOTSUPP``.
-> +
-> +The ``hardwaregain`` of ``if_i`` and ``if_q`` sets the IF fine-adjust
-> +attenuators, from 0 dB to -1.5 dB in 0.1 dB steps, to correct the I/Q
-> +amplitude imbalance, with both the complex IF and the IF hybrid inputs.
-
-If it is an imbalance correction is calibscale more appropriate?
-Would line up with calibbias and calibscale below.
-
-> +
-> +When the baseband inputs are driven with a common-mode voltage of 0.5 V or
-> +less, the mixer gate bias must be set manually. The voltage is given by the
-> +``adi,baseband-vicm-microvolt`` devicetree property, only used with the
-> +baseband input.
-> +
-> +
-> +LO and mixer
-> +============
-> +
-> +The LO input frequency is given by the ``frequency`` attribute of the ``lo``
-> +channel, and the LO tunable filters are set from it:
-> +
-> +- with an LO input clock in the devicetree, the attribute reports the clock
-> +  rate, and the filters are updated on clock rate changes. Writing the
-> +  attribute returns ``-EBUSY``. The LO input clock is only supported on 64-bit
-> +  platforms, as the LO rates do not fit the 32-bit clock rates.
-> +- otherwise, the LO frequency is written to the attribute, from 8.85 GHz to
-> +  27.5 GHz, which also updates the filters. Until it is written, reading it
-> +  returns ``-ENODATA``, the filters keep their reset defaults, and the
-> +  automatic LO nulling is not available.
-
-Your dt docs imply there is a path by which an fpga can configure the filters
-directly via ADD_F inputs.  In that case is this writable?  I see some stuff
-on the lookup table selection below.  Perhaps refer forwards to that.
-
-> +
-> +.. flat-table::
-> +   :header-rows: 1
-> +
-> +   * - Attribute
-> +     - Description
-> +
-> +   * - ``in_altvoltage0_frequency``
-> +     - LO input frequency in Hz, only writable without an LO input clock.
-> +
-> +   * - ``in_altvoltage0_sideband``
-> +     - Mixer sideband: ``lower`` when the RF output is below twice the LO
-> +       frequency, ``upper`` when above.
-> +
-> +   * - ``in_altvoltage0_filter_type``
-> +     - LO tunable filter settings: ``narrowband`` (default), tuned for each LO
-> +       frequency range to minimize spurious mixer products, or ``wideband``,
-> +       for an LO frequency that changes continuously, at the expense of
-> +       spurious products.
-
-Can we do better than narrowband and wideband?  Normally this is about filter
-design not width.  That is via the 3db points.
-
-> +
-> +   * - ``in_altvoltage0_calibbias_calibration``
-> +     - Write 1 to run the automatic LO nulling, which minimizes the LO leakage
-> +       at the RF output. Only with the complex IF or IF hybrid input
-> +       (``-EOPNOTSUPP`` otherwise), and for an LO from 12.5 GHz (``-EINVAL``
-> +       otherwise). A temperature read also runs the LO nulling loop, which
-> +       loses the automatic offsets, so the driver runs the automatic LO
-> +       nulling again after it, unless the manual offsets or the filter LUT
-> +       are in use, or the automatic LO nulling is no longer supported.
-> +
-> +   * - ``in_altvoltage0_i_calibphase``, ``in_altvoltage0_q_calibphase``
-> +     - LO I/Q phase adjustment, from 0 to 31 with a typical step of 0.6
-> +       degrees, to correct the quadrature phase imbalance.
-> +
-> +   * - ``in_altvoltage0_i_calibbias``, ``in_altvoltage0_q_calibbias``
-> +     - Manual LO nulling offsets, from -128 to 127. Writing either offset
-> +       switches both paths from the automatic LO nulling to the manual offsets.
-> +
-> +The sideband rejection is optimized with the LO phase adjustments and the IF
-> +fine-adjust attenuators, while measuring the image at the RF output.
-> +
-> +
-> +RF output
-> +=========
-> +
-> +.. flat-table::
-> +   :header-rows: 1
-> +
-> +   * - Attribute
-> +     - Description
-> +
-> +   * - ``out_altvoltage0_band``
-> +     - RF output chain: ``low`` (17.7 GHz to 34 GHz) or ``high`` (30 GHz to
-> +       55 GHz). The mixer band follows the selection.
-
-Is this something we expect to change at runtime or a feature of the surrounding
-circuitry / application.
-
-> +
-> +   * - ``out_altvoltage0_hardwaregain``
-> +     - Gain of the RF attenuators DSA1 and DSA2 combined, from 0 dB to -30 dB
-> +       in 1 dB steps. Following the datasheet RF gain policy, the attenuation
-> +       is applied with DSA1 first, from 0 dB to 15 dB, then DSA2, to optimize
-> +       the output P1dB and IP3. For the best mixer performance, keep the gain
-> +       at 0 dB.
-> +
-> +   * - ``out_altvoltage0_filter_low_pass_raw``
-> +     - RF low-pass filter setting, from 0 to 15, in both RF bands. The higher
-> +       the setting, the lower the cutoff frequency. Defaults to 0, the
-> +       highest cutoff.
-> +
-> +   * - ``out_altvoltage0_filter_high_pass_raw``
-> +     - RF high-pass filter setting, from 0 to 63, in the high band only. The
-> +       higher the setting, the lower the cutoff frequency. Defaults to 63,
-> +       the lowest cutoff.
-> +
-> +The datasheet does not characterize the cutoff frequency of each filter
-> +setting, so the settings are unscaled.
-> +
-> +
-> +Lookup tables
-> +=============
-> +
-> +The device has two LUTs to switch its settings without SPI accesses:
-> +
-> +- the filter LUT, with two pages of 32 entries. Each entry sets the LO
-> +  filters, RF band, mixer band and sideband, LO phase and nulling offsets,
-> +  IF fine-adjust attenuators, RF filters and GPO_F0 to GPO_F5 outputs.
-> +- the gain LUT, with 67 entries, each setting the DSA1 and DSA2 states and the
-> +  GPO_G0 to GPO_G4 outputs.
-> +
-> +The LUT entry is selected by a pointer, from one of these sources, given by the
-> +LUT configuration, see `Loading the LUTs`_:
-> +
-> +- the ADD_F0 to ADD_F4 (filter) or ADD_G0 to ADD_G5 (gain) balls.
-> +- an SPI pointer, set through the preset attributes.
-> +- a state machine, stepped by the ADD_F4 (filter) or ADD_G5 (gain) ball rising
-> +  edges, and reset by the ADD_F3 (filter) or ADD_G4 (gain) ball.
-
-What controls which of these is in use?
-
-> +
-> +Optionally, the LUT outputs are applied on the LOAD ball rising edges only.
-> +
-> +Each LUT entry is a preset, applied through the preset attributes:
-> +
-> +.. flat-table::
-> +   :header-rows: 1
-> +
-> +   * - Attribute
-> +     - Description
-> +
-> +   * - ``filter_preset``
-> +     - Filter LUT entry, from 0 to 63, where the entries 32 to 63 are those of
-> +       page 1. It is a device attribute, as the filter LUT controls settings of
-> +       all the channels.
-
-Hmm. Alternative to this is a bunch of _en attributes and when any one is enabled
-they others are disabled. That does give a cleaner option for what you are covering
-with -1 here. I will think a bit more about this.
-
-This smells a bit like the _symbol stuff so maybe the single filter setting makes
-sense.  Mapping it to symbol feels like a stretch too far.
-
-> +
-> +   * - ``out_altvoltage0_hardwaregain_preset``
-> +     - Gain LUT entry, from 0 to 66.
-> +
-> +The ``_available`` attributes give the valid presets, ``[-1 1 63]`` and
-> +``[-1 1 66]``, and the presets work as follows:
-> +
-> +- writing an entry selects it through the SPI pointer, along with the page for
-> +  the filter LUT, then enables the LUT, which applies the LUT configuration and
-> +  restarts the state machine. With the balls or the state machine as pointer
-> +  source, the hardware selects the entry, within the written page for the
-> +  filter LUT.
-> +- while the LUT is enabled, writing an entry switches to it immediately, or on
-> +  the next LOAD rising edge, without restarting the state machine.
-
-How do we know if it is immediate or next load rising edge?
-
-> +- writing -1, or any negative value, disables the LUT.
-> +- reading returns the entry being applied, whatever the pointer source, or -1
-> +  while the LUT is disabled.
-> +- writing an entry before the LUT is loaded returns ``-ENODATA``.
-
-Using then magic -1 isn't a nice ABI. Have a separate _en attribute for whether
-it is in use or not.
-
-> +
-> +While a LUT is enabled, the settings it controls follow the applied entry:
-> +
-> +- the gain LUT controls the RF gain.
-> +- the filter LUT controls the RF band, RF filters, sideband, LO frequency and
-> +  filter type, LO phase and nulling offsets, and IF fine-adjust attenuators.
-> +
-> +Reading the attributes of those settings returns the values applied by the LUT,
-> +read back from the device, except for the LO frequency and filter type, which
-> +return ``-EBUSY``, as the LUT entries hold raw LO filter settings. Writing them
-> +returns ``-EBUSY``, as does running the automatic LO nulling while the filter
-> +LUT is enabled. Disabling the LUT takes the settings back to their last written
-> +values.
-> +
-> +The RF filters are the exception, as they have a bypass after the LUT: writing
-> +``out_altvoltage0_filter_low_pass_raw`` or
-> +``out_altvoltage0_filter_high_pass_raw`` while the filter LUT is enabled
-> +overrides the LUT setting of that filter, and reading it returns the written
-> +value. Writing ``filter_preset`` again takes both filters back to the LUT.
-
-So if we had an _en attribute for the LUT then it would disable if those were written
-and we'd have to to reenable it.  Feels like that is both a cleaner interface
-and more inline with existing ones.
-
-> +
-> +Loading the LUTs
-> +----------------
-> +
-> +The LUTs are loaded through the firmware upload framework, named
-> +``iio:deviceX:filter_lut`` and ``iio:deviceX:hardwaregain_lut``. Each blob has
-> +a 20-byte header, with the LUT configuration, followed by all the LUT entries,
-> +so the blobs have a fixed size: 852 bytes for the filter LUT, with the 32
-> +entries of page 0 followed by the 32 entries of page 1, and 154 bytes for the
-> +gain LUT. The multi-byte header fields are big-endian. Both filter LUT pages
-> +share the LUT configuration.
-> +
-> +An upload writes the LUT entries and stores the LUT configuration, applied when
-> +the LUT gets enabled through its preset. Uploading is rejected while the LUT is
-> +enabled, with the ``device-busy`` upload error. If writing the LUT entries
-> +fails, the LUT is left unloaded.
-> +
-> +The ``crc`` field is the CRC-32 (IEEE 802.3, bit-reflected) of the data
-> +following it, with a zero seed and no final inversion. In Python, it is
-> +``zlib.crc32(data, 0xffffffff) ^ 0xffffffff``.
-> +
-> +.. flat-table:: Filter LUT header (20 bytes)
-> +   :header-rows: 1
-> +
-> +   * - Offset
-> +     - Size
-> +     - Field
-> +     - Description
-> +
-> +   * - 0
-> +     - 4
-> +     - ``magic``
-> +     - ``0xAD1355F0``
-> +
-> +   * - 4
-> +     - 4
-> +     - ``crc``
-> +     - CRC-32 of the data from offset 8
-> +
-> +   * - 8
-> +     - 2
-> +     - ``version``
-> +     - ``0x0001``
-> +
-> +   * - 10
-> +     - 1
-> +     - ``mode``
-> +     - Pointer source: 0 for the balls, 1 for the SPI pointer, 2 for the
-> +       state machine
-
-Ah. Here is how we know which control method is in use.
-
-Jonathan
-
+Thanks,
+Slava.
