@@ -1,58 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798550243;
-	b=08L3nVja11zlkW+Dzen+XJGD4U3ZIFVZJjf3qkt+ZwtbnXPEYoGFlpGNbcf6XRCEAfOO
-	 PDrNr656Xn9zXgkiQvjCYk/F4oB6D/rasF0JPMLQKO4m04wdrxJBldVpNUuVHlaeLoC7f
-	 trhd26+F122pKhNByLngCafd1NB3+j0J6Zb11V6ZjAAaZ3GMFRqUSQWeZ+0LWeEDVAtVk
-	 6G2t6+38w9QQ7FCVjkxjfj8bU0qzDHs1mOezjCbPrdQx6w9LA8V3EP74sJXVqIVEk1LVX
-	 TAQhmeXEYlw/8pzub9rYTQmmF/6LTZL4Stw2tPZVuSYSGvGls6o4e+OI87wdgRnbu4A==
+	t=1798550383;
+	b=YzaUkuUdu5qRzljAolN6o08hAMoPdsXYAZu3M7eGZnjBN78rC+tV6lWj8A/E4llnSSfd
+	 4LiLUBiA8JxLs2y3R9anPjnC+2e858l9Ni5oWFeDq/wfoX8PB8zrBBKXwdsG+ZryJ5lq5
+	 3WlpVB/EDwVaJUNcWhyi9CUiBzMHPq5fbtIxWiGr71oumoGAK6zi2FeTC1WWMuuv3XMYT
+	 tLsOBjfmWUENQpHapWr5FSdTpUhYNWFy5/2892HkBTE1DBEO5r26++qAXdyZiwflsSsz5
+	 zQBifmQ/1eonLCDwDZGyLSPsCbzOcmci8Ap1eITa2xsVwZTVyK4w16BOCxqCjMdxq4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798550243;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=J5XLIBhekg8ETsZWr0HsU5HaIdcVH0x104RAc6V2K7c=;
-	b=XpL75JFfYjRVZDxO6JV08YT6eYOHY34fJIcScOihunp/VKWIaJog1vQrS3dPPL1i97pl
-	 K6BeRK9EDQfPv5EK9k9TjcZwTe39Q5D4v++kDgGgxhMi17OqEfLrdxp38jOaDosnyzdp/
-	 cDxG3NrHiBD6O0h+FQxktSlmOnyFeiJc7gaRmLrY2JJ1J5nmTCxeLWKrXunjYD8fnlWls
-	 sixk6AQjh05b7as0jcFmEY1C9YOLWen9WIMwGJ+hRqUAPR9wnhiBwlLtjnQj8pQUb6u98
-	 ZYfePzE9VdjK+6qyLSixmS5FIQ+njzy4mhwWynNJMZm3dOZO7XNWOF1ceJ02asq3+tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798550383;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=2+0BWOfqM6e8KIf8miJkK170UKHSrAvqAb+E3r7XUas=;
+	b=RNsX6sHHw4NccSk+ttaQ4CrOB3Wg46grT3nO9UMFZwCyhyxXUYbLC+PT7uoXnJl+dDNg
+	 dl5BDfO3CcMh/C4qAHefwS6qkTG3oPR3+Xhqo1yUYVHRDrxRer0i5LrP61IjtLwuo9umn
+	 YPL++wcHd8Dqq6cKO+gAQvjGnd1C/WdbO/+aJFisNcxszkWoTg6aunkZAi1IO6CPX2rHZ
+	 Hfc62YNRQhNe5XX5aduFg60oHZCsC+tk3cqqN/JoUCxzO0MLqxuRoJxF7H4sDdxTJB5Of
+	 d9ptfxOeBgVvPemP2u7/MOXlEuj2SHqecxWYrPWoBsdablcRjMcztv0rkAqbTUJfiUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Arcd8IvR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=PuJBz7O9;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE835606A31F;
-	Tue, 29 Dec 2026 13:17:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 082C1606A335
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 13:19:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 082C1606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Arcd8IvR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB0FE1F000D9;
-	Tue, 29 Dec 2026 13:17:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798550243;
-	bh=J5XLIBhekg8ETsZWr0HsU5HaIdcVH0x104RAc6V2K7c=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Arcd8IvREBU3vILBQlFwIN+AYLZE/FJzxQb3yWdKkhWUqm5CkFkD9Muvs6EZnhJGl
-	 6jyVCqi41m0pUu7ntnvQFJE6SGi7j3WuFPTz1PJhAXOLTROLACYGX/Fvu1xSbgSsPP
-	 bJzTuDOcOXkr5xX+6eyO+899lwyz2EgUDH7xASTngI0KmzNxneCSvkLRViUyyGpwB5
-	 WVWBBxtTJI3zUssaMWPEAxIkzfgCfZccI2CNTg2KMEAWNsvD2QMr1+FlDXUBgfKR1W
-	 ofdcxDc8SV3b+7X8bjtrhwF3CDTWbtlPpeIb8GzgIUHDeAb8N5qL4s7i8q/QlGhWxl
-	 vNkcdKIBXpVzw==
-Date: Tue, 29 Dec 2026 13:17:14 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Luciano Nery <luciano@lucianonery.dev>
-Cc: ariana.lazar@microchip.com, vidhu.linux@gmail.com,
- dlechner@baylibre.com, nuno.sa@analog.com, andy@kernel.org,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH v2] iio: dac: mcp47feb02: fix powerdown state read back
- at probe
-Message-ID: <20261229131714.5bf910e9@jic23-hlaptop>
-In-Reply-To: <20261228182640.2942317-1-luciano@lucianonery.dev>
-References: <20261228182640.2942317-1-luciano@lucianonery.dev>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=PuJBz7O9
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5a81651150so39456066b.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 05:19:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bairaktaris.de; s=google; t=1798550381; x=1799155181; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=2+0BWOfqM6e8KIf8miJkK170UKHSrAvqAb+E3r7XUas=;
+        b=PuJBz7O9xgCvru5WHdpo+hoJm0VlDFxdrYtem9tuspMBppZi43Ph3JerdWqqCuDIlD
+         Q9Ydv2SyR/4F5OVe5yB9dSot8UO/ENMo64WTRTeI19ldJq9Mno7Q9GLGZNPTvrAn98m7
+         P+Co50JZXyUXU6OLvLeAL/Esdun4kMVrWuDgbE2jIl+zmg+oN9dUguAd6GgrWPJRNykG
+         gZ4vXG1EqhNGbvHQAK5XTfc1dAe2LB8g05unXBfO/P9qgRF5ZMQPN/G4zzhUnooPU3x1
+         4A93tuPKb8rGYNnB7h1Y1Dq9237pP9uBuhCzSfuW3F9sHSrgunHqgy4XF65ypzU2iGbO
+         nVWw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798550381; x=1799155181;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2+0BWOfqM6e8KIf8miJkK170UKHSrAvqAb+E3r7XUas=;
+        b=a1niMibY0KWg7tLBZ2L16kPZRVnEnkwok414A65TPmT97tZpNZ4HTTENoBjQYcZDjp
+         omJ+XXHkKXyfa2Tu3rrpDkq3m742Sst7cvqoHarXGYDhG1UOJAnumWphAkZT9dS+tMLb
+         6aO6fG/fteydThRUk8r59ilpaR7FrpeK5nCvOClsYjXv3tsiiphlKKNhXk3eWvhPh5+e
+         ybw3zW4xiFNlgD1ELz9n/+Uy14BEtkEZ+NOkZEtvrc5Q/WG+Hd+HFUAPoIoUyDo1Y4xD
+         0lVg+J2l0lPkdapfbFozDLhtENNgv/UZ+gsiAP7doq+BoCsGDurghKXKLT19VepjAcFl
+         NJwQ==
+X-Forwarded-Encrypted: i=1; AL+hErECOYI5XZhr0CDO2203eaAXSWJqQBfZP3F/302NbbvY5Jqbd51xUxzpK0KFUJfpkcKkD5hvSUyLpUSQdoY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEM+6kP6JjiaujbeAIA0J/tDTQLK4n2qbgZBDFohRJs6PY8xBMH
+	d7O6BZRuqp6O/Pl9Cmxruq9FFYwJE/fzRnxXVAEOOS1xL8m3wWk+cb/afVP7NBC6wQ==
+X-Gm-Gg: AZFdTZctiJVeHhbERPPwn+9rK/FV8tLgHN63zGZ1iQG8x2fPk+DWhSljfOMHaekJMXp
+	bCodUoUzchrDrUGKMmBE+h5zXEGx0KJ3AZD3+Rjdpk0fiU0q/7TvTWpHYIVetvvpY5vyhJT13rV
+	TG1/YrKGnlFOUgSv9z5FKNuARS1bTZsJInSGhjzMuePk1Ccpjb0wj/QGKFF3yBOvmxLWEogzxhe
+	70Sp5pJ50w6H0xH9rG+vagKtZsq9r5nQlW0PeS7/pkIHd4BX+/tQe7mLbNEJ35cJJ1xa0mmulJt
+	zjYIgKUpYTLn7SK/QiS6eqo/jEeAMRp8h+e8B3/y9n8J/+HTDfidJYgz0PKwi8XIbxqHZlYqLUL
+	JgfGI5u8GqcN+CMPhdomVhxfN7UmNlb6ksMlXJf3lR/j97Ic4nZyNL0KbFgM4kg+LWHByZtC/X8
+	b4wGQoc3xHGA2j5Ynbiy6Gj0S0uRs6crnw1QsDn6mCF7lGFDFVlHBs/k/Zpfxl5KN4eUzyqHdSq
+	6NZD00UYd96iCAP3koF3lj0MA//VRk7X/D5J5UH1pF/VQn6CRZkFlh8pD44y/ipBF2aIZaqiPH5
+	piV7Up313LPBQNdOyB5U4fojqSrYpYXE3AFtM0U1XDvCtiFZdr70u6wtFSDioNVjuhUy3sqEsn3
+	GoTXI4Su7kWPBx74H/Vhw3y8bOxyz3Ng5HG4I3hkUwjEEKc0/uHEt2OUhi9y/Nhk8NUfWLxKc5k
+	R6jYHoMkhw8UqWwbG4XLjei9JCkSCEPFlM71EOJ5j3WAfaXlhnZXewI+46rpu0v9DrTXR133JEF
+	w6pKwoeRLN7faYM1TvD4w9CxBzGH5XNBIud9ibwjpvM6zPmmAeBx0EB1a3/hsmi8u9cN17fKun/
+	/U0rpYhr0EMcWyOuXS+TNUr+DAmI3ccRhEShynNSilXpFZaZT/7cNhPdv7FD1J33
+X-Received: by 2002:a17:907:1611:b0:c59:9a63:a192 with SMTP id a640c23a62f3a-c59ea5e34edmr1269576366b.4.1798550381132;
+        Tue, 29 Dec 2026 05:19:41 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (pd9513d76.dip0.t-ipconnect.de. [217.81.61.118])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a637508sm868157066b.57.2026.12.29.05.19.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 05:19:40 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: krzk@kernel.org
+Cc: lee@kernel.org,
+	pavel@kernel.org,
+	griffin@kroah.com,
+	robh@kernel.org,
+	conor+dt@kernel.org,
+	jacek.anaszewski@gmail.com,
+	linux-leds@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] dt-bindings: leds: lp55xx: allow chan-name in a multi-led
+Date: Tue, 29 Dec 2026 14:19:38 +0100
+Message-ID: <20261229131938.6731-1-julius@bairaktaris.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261229-cooperative-competent-ibis-f03c09@quoll>
+References: <183ee9a2e82c6dd35a7cab3fdfa045e6d636b143.1798035621.git.julius@bairaktaris.de> <20261229-accomplished-wine-clam-dc368c@quoll> <20261229-cooperative-competent-ibis-f03c09@quoll>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,71 +109,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Mon, 28 Dec 2026 18:26:40 +0000
-Luciano Nery <luciano@lucianonery.dev> wrote:
+On Tue, 29 Dec 2026 09:51:34 +0100, Krzysztof Kozlowski wrote:
+> That's a generic name, so where is it documented (in which common
+> schema)?
 
-> At probe the driver reads the power-down bits of each channel, but it
-> derives the powerdown flag from the mode index, which is the register
-> value minus one. For a channel that is powered down with 1 kOhm to
-> ground, the default mode, the index is 0, so out_voltageY_powerdown reads
-> 0 although the output is off. This happens when the driver is bound again
-> while the chip keeps its state.
-> 
-> It can also happen on the first probe after power-on. store_eeprom saves
-> the power-down register too, and the datasheet (DS20005375A, section
-> 4.1.1) says that the nonvolatile configuration bits are latched into the
-> volatile ones at power-on. Probe then reads 1 for a channel that was
-> stored while powered down with 1 kOhm to ground.
-> 
-> Use the register value instead.
-> 
-> The bug was found with the help of an AI coding assistant, which also
-> helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
-> Opus 5.6 subagents.
+In none, only in leds-lp55xx.yaml for the single LEDs.
 
-This stuff belongs below the ---  It isn't considered useful to have
-it in the git tree log.
+On Tue, 29 Dec 2026 09:52:58 +0100, Krzysztof Kozlowski wrote:
+> Where is any user of that? We do not add bindings where there are no
+> users.
 
-> 
-> Tested in QEMU with i2c-stub by powering the channel down in each mode
-> and binding the driver again, not on real hardware. The EEPROM case was
-> not tested, it comes from reading the code and the datasheet.
+There is none in mainline. I drop this patch, please ignore it.
 
-Probably also below the ---
-
-
-> 
-> Fixes: bf394cc80369 ("iio: dac: adding support for Microchip MCP47FEB02")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
-> ---
-> Changes in v2:
-> - Say in the commit message that this can also happen on the first probe,
->   when a power-down state was stored to the EEPROM (asked by Vidhu Sarwal
->   and Jonathan Cameron)
-> - No code changes
-> 
-> v1: https://lore.kernel.org/all/20261224102630.1988169-1-luciano@lucianonery.dev/
-> 
->  drivers/iio/dac/mcp47feb02-core.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/iio/dac/mcp47feb02-core.c b/drivers/iio/dac/mcp47feb02-core.c
-> index 30c23df6294e..a395e97a9cac 100644
-> --- a/drivers/iio/dac/mcp47feb02-core.c
-> +++ b/drivers/iio/dac/mcp47feb02-core.c
-> @@ -879,7 +879,7 @@ static int mcp47feb02_init_ctrl_regs(struct mcp47feb02_data *data)
->  
->  		pd_tmp = field_get(MCP47FEB02_VREF_PD_MASK(i), pd_ch);
->  		data->chdata[i].powerdown_mode = pd_tmp ? (pd_tmp - 1) : pd_tmp;
-> -		data->chdata[i].powerdown = !!(data->chdata[i].powerdown_mode);
-> +		data->chdata[i].powerdown = !!pd_tmp;
->  	}
->  
->  	return 0;
-> 
-> base-commit: 9a88e54b751d5e6e155aee61bcae29cef695724c
-
+Julius
