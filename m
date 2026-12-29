@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798561239;
-	b=EMaM43aDq1/mW5UTxL8YbDVCawyS8QearT9K9VCt5i/a0Dl89Ipkdv9hv1OzkbXWCldv
-	 DmCssybr2d5Azg42cZuILfGKsZopSPOmoyM2cFOyA4rfErohLgK7pUxM9zzAVsTgErcWu
-	 JRCvlyTwXsLD4d3LOScBnQ2WZRXCPz4D6q17DK7PbLvEQekvnHdCHKdNYyZY7lJa2J5yt
-	 eecr7a+yqx5DkKVbUzVfhrQ061gT0HZed40VPllzGamXlpOm3BvXM7tXOLCLouuU1ocJW
-	 zQcCNhWs36oYH70CQ13qVXapb6b0SlSWsyO/6MzaHbj4C34NmxKYUh2PcjGZVPfXQGw==
+	t=1798561244;
+	b=U5oHJ11dfxdxiEMuBod1Hiuc4KVnB435hRVOegiGHigtQfU4Psz6cvUbbQzVryAx5NNo
+	 OsSRcb+KBSCz6vwqohP6F63vrRVz2Lj4xrrY8mfPUMtQUnrxjsDGlSe4Au4EkuL4lIQUR
+	 9cUkRyrRPL5IJOLZbkF9x0ylgvwffa3kJCPT2BycA+OqVbXGtrPdBeu1kCrP9eBck/JI7
+	 fIuo4rxdEr0KsirUnSLdZXu9uiv2ErFcK8MXGV+mZvP/tm5dXsqG4YXFh+uzce2Dw8ewp
+	 tNLzQNeovUAh+sn5b0RZkKg/aF//+yqv1P9Js9ulHCKPAgNeguFgOTXISjtrYD56Hig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561239;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798561244;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=ynRjpJM/Zal9d0aQtHbMTqThF0qSBEEb5ZrS7jJBiFM=;
-	b=KcsrhOfh9w6qImzn1zln8i6enTCUjmtpLE5++SNxry98VkmK82yZi9oW+NOy2VXj9UQT
-	 qjrpTf23j1VdLtMUBWvyjOWep2t/HAKvxe8BTFMduN0aDBmPH/bFuRAzRpxW9u2k5baRf
-	 Je//YZ8HZZ6KejYFsttErXAypsEe1W0/F4L4dbm/halnJ/aap+WZPE1iuUQnPM3PSSvmQ
-	 F4e7Y7AMyufHkbW1bEwP9FcKiCL3EaBXzRhxggVlrqDueak58k8wACa/NPmgURsW/piQQ
-	 eTv0iGQqeSaqCBgA10H7DVwgBrd0PnP4k/YkTz5qSSaV5GkAW+H5+ZeewcrE5ltn/sA==
+	bh=4iuGaXj0FiTQ4meTxZVowSUYAiVFNaPcD+mPvG3wnEE=;
+	b=TPqrSYtmBLz4CObIQCtXvXEMF/+RT2GS4IqfT9qTwEg0K+5ahwwD2f2XsT5+ftLKj+LO
+	 WhJme0fACY5lJkvCUx4Ro2hAFqQe9rKPgP2AwW3hYeetEX3QNBbyXYHjFRY9uLQqhaRdX
+	 vrkHWsmqh/U8XANy05/gAkGfMpIYqaPQtzSB3o2oNMjx7Wgwj9Xq/hjhx1ytYzpXnK9dO
+	 Z/aguIc7IAAJKvlZ+e9yPNR4yKYnB+CBmn3Pp7bqa5/yecpEZdy0D7RhDx0dob2A8IlZh
+	 rT7bi4DcZuK8UyG5W65udX8nkuE/WoN+5ET4bUdrzYuR7+/BFjUZMnwXE9OYD/slVzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=r8mOOewP;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=WYZ0kjp+;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8295F606A69C
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 16:20:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8295F606A69C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FCC0606B023
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 16:20:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FCC0606B023
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=r8mOOewP
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4eff2ca98bdso3877842f8f.2
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 08:20:38 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=WYZ0kjp+
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bf34cbec06so14281145e9.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 08:20:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1798561237; x=1799166037; darn=vger.kernel.org;
+        d=chrisdown.name; s=google; t=1798561243; x=1799166043; darn=vger.kernel.org;
         h=user-agent:in-reply-to:content-disposition:content-type
          :mime-version:references:message-id:subject:cc:to:from:date:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=ynRjpJM/Zal9d0aQtHbMTqThF0qSBEEb5ZrS7jJBiFM=;
-        b=r8mOOewPyh0s+AFFvDpepjf/jjsDlyv9OGbNHcZq0BJ0NgNEk/NqwVZn5sufSYkqt6
-         mDt2BmaBvLAh9uTis0R1Z6FkSq+7V35c/EpmdNaylkylVw2pU8XU+HSu5f+tUT5qDSx8
-         dQqKGm2ZI4TTLkhnEbcjXqYkrTPVLZa+Evb+g=
+        bh=4iuGaXj0FiTQ4meTxZVowSUYAiVFNaPcD+mPvG3wnEE=;
+        b=WYZ0kjp+4Za/78bo6RrxTDltcWMTGPvilH7r856cO19TF64WAOkkYpJn+YKTlag7tz
+         BLwZVpmw/jL9jkmgxAz47h8U9KFVRdLgzMugxRTVz1C57+4O/DbA0HLe2BbYqNw5DLty
+         Y1R+gwBKvm8gl1bRjDVJuP5L1z8D/xSsaiUGY=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798561237; x=1799166037;
+        d=1e100.net; s=20260707; t=1798561243; x=1799166043;
         h=user-agent:in-reply-to:content-disposition:content-type
          :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ynRjpJM/Zal9d0aQtHbMTqThF0qSBEEb5ZrS7jJBiFM=;
-        b=snc7ShLfWq6pf3A4Jzg5jYW1y4YKGZPww45NtU3z2oP8mFJPgygnJeaRlZtgKx1Qup
-         IjEZcRNd2dK0pyCaYrl7CST8fvDVhn/vmlWGN4ejbHroNsYW7l9nRPXjOQEpaKcfkrS8
-         X8OGNasU+XT61rxJEoqnaJHyIFlMYwcr9nfLWBGaGyGuN+vJpR8QDj84PLz4P4i7ucP4
-         1fvpm4/m/3NewncL99SIMKOjBvxUAVq/2RpwPopCxfANp7iQxRXiXGYTTe7/d+PLuDJL
-         zgh+knqS2sMk5GjRWSp6jbg6Fz4oJX5x/tljoZP7ENSzfcl53LVP4CTWg+rxZyODWvfo
-         pEXA==
-X-Forwarded-Encrypted: i=1; AL+hErEzDPyykrcQDbKJOc8r9KFNPxa86keR0ijd2NQB4+bKCImtvA3mNZSPqI+kuQAa5WEAo7J19DuDWGJu+RE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFzaWzAmI7JNmbMNzNSjsQxu8UCFkpfC1BJuoIB6TfhZ/eGMh4D
-	ad0RgMQNByQJpwTI9sOGl76iQjJpA/fplLmJmjBxyfOdwaV4pbHAcaH8vAsZZCdwx/8=
-X-Gm-Gg: AZFdTZfwEnnuWvIfa96SmiqNR3KOuKRTSzERdGhQFKBIQW5g8p+mEkDXwBHpd8YYX/B
-	MoSSO/BUvYVn2uGjSGS10zFY0S3Cm4CrRqRTkXsYNMYvOnVjdNIQIelnsnTeDQENe7eJyO9X7gm
-	51u5xXW7aYsBmL2ArqYt0bm9qDqTWecFqLQKpzJ19x9Em9SjB7ZtzA1BUc0vTr/15FJgAgjAJ+o
-	UGs2IwW5MQqFC1rvFaEEwX3vlLWrDqQzVvW1sHT8ScvT4wVLUTx9sxOp4qz6m308q9kAucIbA6k
-	fFJIpst/wmA4fvsvR6PiXlms36Uz9M5OlF6tyEPVqM9dNdmiqnUjt8PX7iWXRTvNsJ+rwoy6IiZ
-	F+jNHLDYI/LJ1aF12NvuAjpBlApFz+ZRSZKJBGVht7YopZYyzNNeBLWiypAg9MjTsQr61/w412S
-	ByM3PUiAayNax1EMmj7pbOzfhuk1a0p91B0E3Sz1ZKnMbLiwBSNO0FccVKlQnLKUu1yQg5feivm
-	MBCWZim7DcKfySnM3KceGYxrzZZFp/WSAW2BrGMgzi2sZXaV32oCb5S+NgvKHY/B7pxGcOiL9ZM
-	Rdl6TPF6n4E5i2A0vkVqfyJZoHE/KQ+nPxVuGHQqTTo9GtGY/UoQlh/ps5iRl+IPtVj12RLeo/M
-	ZZsVfZQXNCbjGeg3GDae4jooJvAvap8DINjLzCsIdS5dSOu6C+wrnTZ9c65J8QyIRinayPGV7O+
-	rNOd53JybjGckjrLHPr3igIVYr8p44AHSi8toZz6vBTP/eyOJB3lvq5WEJ+okunJoxqc4TyX67E
-	puVeX0YXtd4
-X-Received: by 2002:a05:6000:25ca:b0:4f1:5493:5cdd with SMTP id ffacd0b85a97d-4f154936057mr22269994f8f.37.1798561236894;
-        Tue, 29 Dec 2026 08:20:36 -0800 (PST)
+        bh=4iuGaXj0FiTQ4meTxZVowSUYAiVFNaPcD+mPvG3wnEE=;
+        b=ypHvNtFK5QEnWoMNn3YUYsWX+8/SIXpBGIi9+lTtirdgbuqY2wWdjspNhOYvhxONhV
+         rHUYOZx3y69OpvNcfxfNsztYwTow5cyxhm2BVQUGRfO+9iQv+Kq6I53HuAtTWnqSrdye
+         iNgaM59quygw0jgL0J+pkaKS0T0I8zdVW7hz6iR+zbXzcuJkWxdHagtbPr++5D/0sfTe
+         KrVMoBHGZ55p8YTF/kJTE4aYoyR6wv2kXS+qP5A2BoxfVatbkMFc1l3LJPq2xJQ27Alv
+         JAM49BvNwKlAhZlk7QHVgOzQsXLyiIoG8qcZjfO+hWvZ5mc5H9Ecv+kd240ft6cqs3Zn
+         GNjw==
+X-Forwarded-Encrypted: i=1; AL+hErFm59KZMPEexkf2qQRk0EdTNWipiLbz6NPS0qi9/i0X/l5jSbtt6zNP9nMJ8iKVQj0c6TDD5PUBROIAc5Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE5O5niOcMiNsV79kvqDFtxwek0TA4PCYheR+64t0hJqM3sanCl
+	GM7XtrnwjyzyZPwOpvO39v8lTfLQu6hImBSKtEL0GvQfrzDV4C6x5E93bN9z9ojMhVk=
+X-Gm-Gg: AZFdTZdGGAu3z7Eucgs968A/CvpnQIXLYa/X/RjX7Ar15oGJYjw40BzOudSOKHgzmbx
+	EFAnjFdCwUadBBUWb+xiI/BpgDKUzFSFmsbXRmmMkNqbe5Vv1akm8159uzWp/7cqGxVtcLdYx7O
+	A8XT2EQuy1vH/HC2fs8VrmESu/9mJyTspJd06Szzu3vPE0o04NPo+eSs2ANmHUTj0k3uKoae3ER
+	wwTC5slX2mrK+FUUjkdr5aNthe+6A+08SL+f8rj0FEpUQMti+NWc4hOdzfTthIfpng6pKefNn8D
+	W7L+vuSd6rwArNuNdl/EgNjDYo5/XrqygurDOXvhM2yRQPzTDukkMpPrgxal6IysJj14cKHLg7y
+	y8Fk2lS/Py2TwG0vfahcYP7fMeaTzfLEuYCbbixmA/WBsa13Xs8RZ2YINx87XpiyO7W0Kb/vSni
+	UjfMr5oWJSo+T6LRZUrkPBAzW6AFFhqKwUH5P/hcOdSAsGn4DutWtuFnVAezlYE2IU98NY3zSnj
+	XeHkhGXc3az9qOTxkD3aVpyXskqXrQ7dm1tNyMCpwaL9BNIavPgCbdrYhirs+x0qQpZwO5a5WEg
+	Nke/XnT5uvqeRyhLMm7zv70Wh5ZT+XyP0eZGE2Mq7N2JENT0csR7q02M62s6feHyGrHTKvEX3jP
+	cYZULzpYLCpzhmcSDgCCKJWw7NJpaGRXPFZ7G+tJnwjVZP9qen5fSBOHFeptM+hV3i4yoSZWr1F
+	8MF/l+Zjx4CEz1EFDSDEJbz8tTE30n8bIrMeZRGrHGbQez1Nd4/KNC5BewLHZ+4jNqmZU+e8aXf
+	0QvnnVRPBqp
+X-Received: by 2002:a05:600c:1987:b0:4bd:ccad:aecb with SMTP id 5b1f17b1804b1-4bdcf8c7071mr398632295e9.12.1798561242584;
+        Tue, 29 Dec 2026 08:20:42 -0800 (PST)
 Received: from chrisdown.name ([2600:1900:0:4a05::c00])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effa7a9f11sm45703030f8f.15.2026.12.29.08.20.33
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc96c7b69sm257035445e9.3.2026.12.29.08.20.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 08:20:36 -0800 (PST)
-Date: Tue, 29 Dec 2026 16:20:26 +0000
+        Tue, 29 Dec 2026 08:20:42 -0800 (PST)
+Date: Tue, 29 Dec 2026 16:20:32 +0000
 From: Chris Down <chris@chrisdown.name>
 To: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>,
 	Pratyush Yadav <pratyush@kernel.org>
@@ -96,8 +96,9 @@ Cc: Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
 	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
 	kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
 	sashiko-bot@kernel.org
-Subject: [PATCH v4 2/8] liveupdate: expose incoming session state in sysfs
-Message-ID: <9f058b8bf37126f1a03153092c28f2e90364821a.1798561164.git.chris@chrisdown.name>
+Subject: [PATCH v4 3/8] liveupdate: add sysfs counters for incoming sessions
+ and files
+Message-ID: <e6eb27a522ac3f88be1fb7818be7051acd961cb8.1798561164.git.chris@chrisdown.name>
 References: <cover.1798561164.git.chris@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -113,268 +114,300 @@ Content-Disposition: inline
 In-Reply-To: <cover.1798561164.git.chris@chrisdown.name>
 User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
-At Meta, we want to use live update to upgrade hypervisors in place and
-preserve service fd stores across systemctl kexec. Our kernel rollout
-stops automatically when host health checks fail, and it needs to stop
-if the new kernel can't give back state that a VMM or service handed
-over.
+Our rollout also needs to stop if a file can't be retrieved, and we want
+to track files that userspace never asks for.
 
-Today only the process that opens /dev/liveupdate learns whether the
-incoming sessions could be deserialised. Opening /dev/liveupdate to
-check would itself trigger deserialisation on the first open and can get
-in the way of the real restorer because the device is exclusive-open.
-The collector polls procfs and sysfs, so it needs a result it can read
-after the event.
+Today the process that tries a retrieve sees its error, but a fleet
+collector can't see that error or tell whether a session went
+unclaimed.
 
-Expose the incoming deserialisation state as
-/sys/kernel/liveupdate/incoming/state, so a collector can stop the
-rollout on state=failed.
+Add counters for the incoming sessions and files to
+/sys/kernel/liveupdate/incoming/, with a directory each for sessions and
+files, so either can grow more attributes later:
 
-LUO has no sysfs directory yet, so this adds /sys/kernel/liveupdate in
-its own file, luo_sysfs.c. incoming/ is a kobject of its own rather than
-an attribute group, so that the next patch can add directories below it.
+    sessions/count
+    files/count
+    files/retrieved
+    files/failed
+    files/dropped
+
+A collector can stop the rollout on files/failed > 0, and track files
+that were dropped or are still held. The session owner already knows
+which VM or service it belongs to, so there is no need to expose session
+names.
+
+sessions/count and files/count come from the metadata the previous
+kernel handed over. They are counted once at boot, so a collector can
+see what was handed over even if nothing ever opens /dev/liveupdate.
 
 Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
- .../ABI/testing/sysfs-kernel-liveupdate       | 22 +++++++
- MAINTAINERS                                   |  1 +
- kernel/liveupdate/Makefile                    |  2 +
- kernel/liveupdate/luo_core.c                  | 11 +++-
- kernel/liveupdate/luo_internal.h              | 30 +++++++++
- kernel/liveupdate/luo_session.c               |  3 +
- kernel/liveupdate/luo_sysfs.c                 | 65 +++++++++++++++++++
- 7 files changed, 132 insertions(+), 2 deletions(-)
- create mode 100644 Documentation/ABI/testing/sysfs-kernel-liveupdate
- create mode 100644 kernel/liveupdate/luo_sysfs.c
+ .../ABI/testing/sysfs-kernel-liveupdate       | 25 +++++++-
+ Documentation/userspace-api/liveupdate.rst    |  7 +++
+ kernel/liveupdate/luo_file.c                  | 17 +++++-
+ kernel/liveupdate/luo_internal.h              | 19 +++++-
+ kernel/liveupdate/luo_session.c               |  8 +++
+ kernel/liveupdate/luo_sysfs.c                 | 58 +++++++++++++++++++
+ 6 files changed, 130 insertions(+), 4 deletions(-)
 
 diff --git a/Documentation/ABI/testing/sysfs-kernel-liveupdate b/Documentation/ABI/testing/sysfs-kernel-liveupdate
-new file mode 100644
-index 000000000000..1e01b9daebb0
---- /dev/null
+index 1e01b9daebb0..63ad884ab34f 100644
+--- a/Documentation/ABI/testing/sysfs-kernel-liveupdate
 +++ b/Documentation/ABI/testing/sysfs-kernel-liveupdate
-@@ -0,0 +1,22 @@
-+What:		/sys/kernel/liveupdate/incoming/
-+Date:		Dec 2026
-+Contact:	liveupdate@lists.linux.dev
-+Description:
-+		Incoming Live Update Orchestrator (LUO) state.
-+		Present when live update is enabled. Each attribute is read
-+		independently.
-+Users:		system monitoring
+@@ -2,7 +2,7 @@ What:		/sys/kernel/liveupdate/incoming/
+ Date:		Dec 2026
+ Contact:	liveupdate@lists.linux.dev
+ Description:
+-		Incoming Live Update Orchestrator (LUO) state.
++		Incoming Live Update Orchestrator (LUO) state and counters.
+ 		Present when live update is enabled. Each attribute is read
+ 		independently.
+ Users:		system monitoring
+@@ -20,3 +20,26 @@ Description:	read only
+ 		- "failed": Deserialization failed. Opening /dev/liveupdate
+ 		  returns -EIO.
+ Users:		system monitoring
 +
-+What:		/sys/kernel/liveupdate/incoming/state
++What:		/sys/kernel/liveupdate/incoming/sessions/count
++What:		/sys/kernel/liveupdate/incoming/files/count
 +Date:		Dec 2026
 +Contact:	liveupdate@lists.linux.dev
 +Description:	read only
-+		Status of incoming LUO sessions:
-+
-+		- "none": No sessions were handed over.
-+		- "pending": Deserialization has not finished. It starts on
-+		  the first open of /dev/liveupdate.
-+		- "deserialized": The sessions can be retrieved.
-+		- "failed": Deserialization failed. Opening /dev/liveupdate
-+		  returns -EIO.
++		Number of sessions and number of files handed over by the
++		previous kernel, respectively, as recorded in the incoming
++		session metadata.
 +Users:		system monitoring
-diff --git a/MAINTAINERS b/MAINTAINERS
-index bbd8d7748bd7..875e1f32d5e7 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -15546,6 +15546,7 @@ L:	linux-kernel@vger.kernel.org
- S:	Maintained
- C:	irc://irc.oftc.net/liveupdate
- T:	git git://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git
-+F:	Documentation/ABI/testing/sysfs-kernel-liveupdate
- F:	Documentation/core-api/liveupdate.rst
- F:	Documentation/mm/memfd_preservation.rst
- F:	Documentation/userspace-api/liveupdate.rst
-diff --git a/kernel/liveupdate/Makefile b/kernel/liveupdate/Makefile
-index b73e19587f7f..9e339f70cdcc 100644
---- a/kernel/liveupdate/Makefile
-+++ b/kernel/liveupdate/Makefile
-@@ -14,4 +14,6 @@ luo-y :=								\
- 		luo_flb.o						\
- 		luo_session.o
- 
-+luo-$(CONFIG_SYSFS)			+= luo_sysfs.o
 +
- obj-$(CONFIG_LIVEUPDATE)		+= luo.o
-diff --git a/kernel/liveupdate/luo_core.c b/kernel/liveupdate/luo_core.c
-index 34422b81beaf..27289ad969d2 100644
---- a/kernel/liveupdate/luo_core.c
-+++ b/kernel/liveupdate/luo_core.c
-@@ -75,6 +75,8 @@ static struct {
-  */
- DECLARE_RWSEM(luo_register_rwlock);
++What:		/sys/kernel/liveupdate/incoming/files/retrieved
++What:		/sys/kernel/liveupdate/incoming/files/failed
++What:		/sys/kernel/liveupdate/incoming/files/dropped
++Date:		Dec 2026
++Contact:	liveupdate@lists.linux.dev
++Description:	read only
++		Number of successful retrieves, permanent retrieve failures,
++		and files discarded at session finish without a recorded
++		retrieve outcome, respectively. Each file is counted at most
++		once, when its retrieve outcome is recorded or at session
++		finish. Lookups of unknown tokens are not counted.
++Users:		system monitoring
+diff --git a/Documentation/userspace-api/liveupdate.rst b/Documentation/userspace-api/liveupdate.rst
+index cdd74627ab75..d9d7b5f9a39b 100644
+--- a/Documentation/userspace-api/liveupdate.rst
++++ b/Documentation/userspace-api/liveupdate.rst
+@@ -45,6 +45,13 @@ For details, see:
+ - `sd_pid_notify_with_fds(3)
+   <https://www.freedesktop.org/software/systemd/man/latest/sd_pid_notify_with_fds.html>`_
  
-+struct luo_incoming luo_incoming;
++Monitoring
++==========
 +
- static int __init early_liveupdate_param(char *buf)
- {
- 	return kstrtobool(buf, &luo_global.enabled);
-@@ -198,10 +200,15 @@ static int __init luo_late_startup(void)
- 		return 0;
- 
- 	err = luo_state_setup();
--	if (err)
-+	if (err) {
- 		luo_global.enabled = false;
-+		return err;
-+	}
- 
--	return err;
-+	if (luo_sysfs_init())
-+		pr_warn("failed to create /sys/kernel/liveupdate\n");
++``/sys/kernel/liveupdate/incoming`` allows monitoring of incoming session
++and file retrievals without opening ``/dev/liveupdate``.
++See Documentation/ABI/testing/sysfs-kernel-liveupdate for the sysfs ABI.
 +
-+	return 0;
+ See Also
+ ========
+ 
+diff --git a/kernel/liveupdate/luo_file.c b/kernel/liveupdate/luo_file.c
+index 9bda37b0dc4f..5580b9295f88 100644
+--- a/kernel/liveupdate/luo_file.c
++++ b/kernel/liveupdate/luo_file.c
+@@ -110,6 +110,7 @@
+ 
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+ 
++#include <linux/atomic.h>
+ #include <linux/cleanup.h>
+ #include <linux/compiler.h>
+ #include <linux/err.h>
+@@ -545,6 +546,16 @@ void luo_file_unfreeze(struct luo_file_set *file_set,
+ 	memset(file_set_ser, 0, sizeof(*file_set_ser));
  }
- late_initcall(luo_late_startup);
  
-diff --git a/kernel/liveupdate/luo_internal.h b/kernel/liveupdate/luo_internal.h
-index 6c034be2d390..7022854febda 100644
---- a/kernel/liveupdate/luo_internal.h
-+++ b/kernel/liveupdate/luo_internal.h
-@@ -77,6 +77,30 @@ struct luo_session {
- 
- extern struct rw_semaphore luo_register_rwlock;
- 
-+/**
-+ * enum luo_incoming_state - Deserialization state of incoming sessions
-+ * @LUO_INCOMING_NONE: No incoming sessions.
-+ * @LUO_INCOMING_PENDING: Deserialization has not finished.
-+ * @LUO_INCOMING_DESERIALIZED: Sessions are ready to retrieve.
-+ * @LUO_INCOMING_FAILED: Deserialization failed.
-+ */
-+enum luo_incoming_state {
-+	LUO_INCOMING_NONE,
-+	LUO_INCOMING_PENDING,
-+	LUO_INCOMING_DESERIALIZED,
-+	LUO_INCOMING_FAILED,
-+};
++/* Record the first retrieve result. A negative status is permanent. */
++static void luo_file_set_retrieve_status(struct luo_file *luo_file, int status)
++{
++	luo_file->retrieve_status = status;
++	if (status > 0)
++		atomic_long_inc(&luo_incoming.files.retrieved);
++	else
++		atomic_long_inc(&luo_incoming.files.failed);
++}
 +
-+/**
-+ * struct luo_incoming - Incoming session state
-+ * @state: Deserialization state.
-+ */
-+struct luo_incoming {
-+	enum luo_incoming_state state;
-+};
-+
-+extern struct luo_incoming luo_incoming;
-+
- static inline struct liveupdate_session *luo_session_from_file_set(struct luo_file_set *file_set)
- {
- 	struct luo_session *session;
-@@ -123,6 +147,12 @@ int __init luo_flb_setup_outgoing(u64 *flbs_pa);
- void __init luo_flb_setup_incoming(u64 flbs_pa);
- void luo_flb_serialize(void);
- 
-+#ifdef CONFIG_SYSFS
-+int luo_sysfs_init(void);
-+#else
-+static inline int luo_sysfs_init(void) { return 0; }
-+#endif
-+
- #ifdef CONFIG_LIVEUPDATE_TEST
- void liveupdate_test_register(struct liveupdate_file_handler *fh);
- #else
-diff --git a/kernel/liveupdate/luo_session.c b/kernel/liveupdate/luo_session.c
-index 6ea2d3d36f70..d4e895cdbae9 100644
---- a/kernel/liveupdate/luo_session.c
-+++ b/kernel/liveupdate/luo_session.c
-@@ -547,6 +547,7 @@ int __init luo_session_setup_incoming(u64 sessions_pa)
+ /**
+  * luo_retrieve_file - Restores a preserved file from a file_set by its token.
+  * @file_set: The file_set from which to retrieve the file.
+@@ -613,7 +624,7 @@ int luo_retrieve_file(struct luo_file_set *file_set, u64 token,
+ 	err = luo_file->fh->ops->retrieve(&args);
+ 	if (err) {
+ 		/* Keep the error code for later use. */
+-		luo_file->retrieve_status = err;
++		luo_file_set_retrieve_status(luo_file, err);
  		return err;
- 
- 	sh->active = true;
-+	luo_incoming.state = LUO_INCOMING_PENDING;
- 	return 0;
- }
- 
-@@ -624,12 +625,14 @@ int luo_session_deserialize(void)
  	}
  
- 	kho_block_set_destroy(&sh->block_set);
-+	WRITE_ONCE(luo_incoming.state, LUO_INCOMING_DESERIALIZED);
+@@ -627,7 +638,7 @@ int luo_retrieve_file(struct luo_file_set *file_set, u64 token,
+ 			  luo_file->file, GFP_KERNEL));
+ 
+ 	*filep = luo_file->file;
+-	luo_file->retrieve_status = 1;
++	luo_file_set_retrieve_status(luo_file, 1);
  
  	return 0;
- 
- save_err:
- 	kho_block_set_destroy(&sh->block_set);
- 	saved_err = err;
-+	WRITE_ONCE(luo_incoming.state, LUO_INCOMING_FAILED);
- 	return err;
  }
+@@ -724,6 +735,8 @@ int luo_file_finish(struct luo_file_set *file_set)
+ 					   struct luo_file, list);
  
-diff --git a/kernel/liveupdate/luo_sysfs.c b/kernel/liveupdate/luo_sysfs.c
-new file mode 100644
-index 000000000000..87b423ac8c2b
---- /dev/null
-+++ b/kernel/liveupdate/luo_sysfs.c
-@@ -0,0 +1,65 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+
-+#include <linux/errno.h>
-+#include <linux/init.h>
-+#include <linux/kobject.h>
-+#include <linux/sysfs.h>
-+#include "luo_internal.h"
-+
-+static const char * const luo_incoming_state_names[] = {
-+	[LUO_INCOMING_NONE]		= "none",
-+	[LUO_INCOMING_PENDING]		= "pending",
-+	[LUO_INCOMING_DESERIALIZED]	= "deserialized",
-+	[LUO_INCOMING_FAILED]		= "failed",
-+};
-+
-+static ssize_t state_show(struct kobject *kobj, struct kobj_attribute *attr,
-+			  char *buf)
-+{
-+	enum luo_incoming_state state = READ_ONCE(luo_incoming.state);
-+
-+	return sysfs_emit(buf, "%s\n", luo_incoming_state_names[state]);
-+}
-+static struct kobj_attribute state_attr = __ATTR_RO(state);
-+
-+static struct attribute *incoming_attrs[] = {
-+	&state_attr.attr,
-+	NULL
-+};
-+
-+static const struct attribute_group incoming_group = {
-+	.attrs	= incoming_attrs,
-+};
-+
-+static const struct attribute_group *incoming_groups[] = {
-+	&incoming_group,
-+	NULL
-+};
-+
-+int __init luo_sysfs_init(void)
-+{
-+	struct kobject *luo_kobj, *incoming_kobj;
-+	int err;
-+
-+	luo_kobj = kobject_create_and_add("liveupdate", kernel_kobj);
-+	if (!luo_kobj)
-+		return -ENOMEM;
-+
-+	incoming_kobj = kobject_create_and_add("incoming", luo_kobj);
-+	if (!incoming_kobj) {
-+		err = -ENOMEM;
-+		goto err_put_luo;
+ 		luo_file_finish_one(file_set, luo_file);
++		if (!luo_file->retrieve_status)
++			atomic_long_inc(&luo_incoming.files.dropped);
+ 
+ 		if (luo_file->file) {
+ 			xa_erase(&luo_preserved_files,
+diff --git a/kernel/liveupdate/luo_internal.h b/kernel/liveupdate/luo_internal.h
+index 7022854febda..d25ea4be76b9 100644
+--- a/kernel/liveupdate/luo_internal.h
++++ b/kernel/liveupdate/luo_internal.h
+@@ -8,6 +8,7 @@
+ #ifndef _LINUX_LUO_INTERNAL_H
+ #define _LINUX_LUO_INTERNAL_H
+ 
++#include <linux/atomic.h>
+ #include <linux/liveupdate.h>
+ #include <linux/uaccess.h>
+ #include <linux/kho/block.h>
+@@ -92,11 +93,27 @@ enum luo_incoming_state {
+ };
+ 
+ /**
+- * struct luo_incoming - Incoming session state
++ * struct luo_incoming - Incoming session state and counters
+  * @state: Deserialization state.
++ * @sessions: Session counters.
++ * @sessions.count: Sessions handed over by the previous kernel.
++ * @files: File counters.
++ * @files.count: Files in those sessions.
++ * @files.retrieved: Files retrieved.
++ * @files.failed: Permanent retrieve failures.
++ * @files.dropped: Files discarded without a retrieve outcome.
+  */
+ struct luo_incoming {
+ 	enum luo_incoming_state state;
++	struct {
++		u64 count;
++	} sessions;
++	struct {
++		u64 count;
++		atomic_long_t retrieved;
++		atomic_long_t failed;
++		atomic_long_t dropped;
++	} files;
+ };
+ 
+ extern struct luo_incoming luo_incoming;
+diff --git a/kernel/liveupdate/luo_session.c b/kernel/liveupdate/luo_session.c
+index d4e895cdbae9..fb4fcde1d951 100644
+--- a/kernel/liveupdate/luo_session.c
++++ b/kernel/liveupdate/luo_session.c
+@@ -537,6 +537,8 @@ void __init luo_session_setup_outgoing(u64 *sessions_pa)
+ int __init luo_session_setup_incoming(u64 sessions_pa)
+ {
+ 	struct luo_session_header *sh = &luo_session_global.incoming;
++	struct luo_session_ser *ser;
++	struct kho_block_set_it it;
+ 	int err;
+ 
+ 	if (!sessions_pa)
+@@ -546,6 +548,12 @@ int __init luo_session_setup_incoming(u64 sessions_pa)
+ 	if (err)
+ 		return err;
+ 
++	kho_block_set_it_init(&it, &sh->block_set);
++	while ((ser = kho_block_set_it_read_entry(&it))) {
++		luo_incoming.sessions.count++;
++		luo_incoming.files.count += ser->file_set_ser.count;
 +	}
 +
-+	err = sysfs_create_groups(incoming_kobj, incoming_groups);
-+	if (err)
-+		goto err_put_incoming;
-+
-+	return 0;
-+
-+err_put_incoming:
-+	kobject_put(incoming_kobj);
-+err_put_luo:
-+	kobject_put(luo_kobj);
-+	return err;
+ 	sh->active = true;
+ 	luo_incoming.state = LUO_INCOMING_PENDING;
+ 	return 0;
+diff --git a/kernel/liveupdate/luo_sysfs.c b/kernel/liveupdate/luo_sysfs.c
+index 87b423ac8c2b..ab3f0f84b49a 100644
+--- a/kernel/liveupdate/luo_sysfs.c
++++ b/kernel/liveupdate/luo_sysfs.c
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0-only
+ 
++#include <linux/atomic.h>
+ #include <linux/errno.h>
+ #include <linux/init.h>
+ #include <linux/kobject.h>
+@@ -31,8 +32,65 @@ static const struct attribute_group incoming_group = {
+ 	.attrs	= incoming_attrs,
+ };
+ 
++static ssize_t sessions_count_show(struct kobject *kobj,
++				   struct kobj_attribute *attr, char *buf)
++{
++	return sysfs_emit(buf, "%llu\n", luo_incoming.sessions.count);
 +}
++static struct kobj_attribute sessions_count_attr =
++	__ATTR(count, 0444, sessions_count_show, NULL);
++
++static struct attribute *incoming_sessions_attrs[] = {
++	&sessions_count_attr.attr,
++	NULL
++};
++
++static const struct attribute_group incoming_sessions_group = {
++	.name	= "sessions",
++	.attrs	= incoming_sessions_attrs,
++};
++
++static ssize_t files_count_show(struct kobject *kobj,
++				struct kobj_attribute *attr, char *buf)
++{
++	return sysfs_emit(buf, "%llu\n", luo_incoming.files.count);
++}
++static struct kobj_attribute files_count_attr =
++	__ATTR(count, 0444, files_count_show, NULL);
++
++#define LUO_INCOMING_FILES_COUNTER(_name)				\
++static ssize_t files_##_name##_show(struct kobject *kobj,		\
++				    struct kobj_attribute *attr,	\
++				    char *buf)				\
++{									\
++	long val = atomic_long_read(&luo_incoming.files._name);		\
++									\
++	return sysfs_emit(buf, "%ld\n", val);				\
++}									\
++static struct kobj_attribute files_##_name##_attr =			\
++	__ATTR(_name, 0444, files_##_name##_show, NULL)
++
++LUO_INCOMING_FILES_COUNTER(retrieved);
++LUO_INCOMING_FILES_COUNTER(failed);
++LUO_INCOMING_FILES_COUNTER(dropped);
++
++static struct attribute *incoming_files_attrs[] = {
++	&files_count_attr.attr,
++	&files_retrieved_attr.attr,
++	&files_failed_attr.attr,
++	&files_dropped_attr.attr,
++	NULL
++};
++
++static const struct attribute_group incoming_files_group = {
++	.name	= "files",
++	.attrs	= incoming_files_attrs,
++};
++
+ static const struct attribute_group *incoming_groups[] = {
+ 	&incoming_group,
++	&incoming_sessions_group,
++	&incoming_files_group,
+ 	NULL
+ };
+ 
 -- 
 2.98.0
 
