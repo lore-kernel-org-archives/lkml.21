@@ -1,66 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798561765;
-	b=HTi1RozHM/c5qFMjI6ab4VM/aVIKeE6C3seBlDTTknRkdeU9GqVT8l5/+IxatAdITOUK
-	 XOrWpweXEklXQc8kOP2StZkXb50a9nUwpfrGyOaHN6BvTmdtxJQHizHdbohLE97uEoQ/W
-	 VtoRF32/2KRWfjLEL5+7vzhkoQcqkJI8rghuE+ZYXvdLobFkC48UOVbE7pAtPtW8qkrd/
-	 +DSAdW0uybIrSvFm8bzHTdCnq3gCLexrGMbS+KNHjKN61iUXyOflMn+0oCkTHLm6H8czT
-	 goINyk3Bi2ApVvaI9DCnzj4G3UULdFFesdEvANOMX5+Gu2wcPeis0F7lAwtOdhqGpJA==
+	t=1798562076;
+	b=kk9Te+/wzDWasioJ1hwsrWVv3+M2IEU57DYEgmpAESipV9apHQBdpoTQ66uwi/TN9Lti
+	 3ubuBGPJtcvH/PHxU1tz24XNpbDvynH3sG3SJ48T7Ro8ysZEYB+y3K0nFvgVFlcmUF45l
+	 NuAjHfWKxjno77kpg+xQcjjqWZ6fAGpCW4o4CIgwZ8Fn+YVCTYtEgM/u3x368yqtEOCpb
+	 3IpSZfpu3dF99ALQtCMgrFkCYgyCcIdVohy4GkXnpoJs1LLWBFdUoxpur6yIxq8kbwZsE
+	 ddzCif+0dVng7B8xk5mLgnKuETQymy2nz2n2aad6urfvqchbXLVFA4feIwqg0Zo7/fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798561765;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=Dzv38suha1ium9kZvWf6R0gQ7hkqjf6dCK8V8848wUQ=;
-	b=tXTiBrRPGz45b99FPevoEcbcTk4zs77palQmXbTljlHnuih/+aG8yhpr7Hriu9CyRO9+
-	 SrNS6Vw0pxlUHxtCm7RCkD9FHgtE31i953lrnfluf9PlPGtsFkceWumHxwt6CHSt0sDDl
-	 Om0h+zj5dubMxfWutZXx1Q1zwHl1ENYO1lJ7pi5NQG12KPGqO6vYmXQFMlwqK9rdA2u0r
-	 w+yVswdA9XosALVLR87EaXGI5Ri3ZfPuT1VixxJZecrfnFUksw/GCjnCYiHY1zNDaU/BJ
-	 weJeScV2ufwvrNHVkjqwRKCl+h3l2b/B/W+LBxzRARQyfUnfq5tx9fp2SKToxf8muCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798562076;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=HsCg2Zds7zKTHTH1b8AJGcdqTyFHTRCMDrsWi7zocTo=;
+	b=wVsXUO70+xb5eQk9I3Ok4iSb2KrIWfcZYLrCl/YYRkSmykIf8UX4hlg8Ct/Ko8b6rhpf
+	 mOk6w7gxqHKFUf70nQ+tHskzlXjhYx5/e8CUSxj7H6I+W8gVcjbglQM828gqgqU0WS6Zl
+	 zPx7e2kNMysp5rXjchXKRhnn8tnckM+fSaC82IDMC9aCQqwn2vsGUBopLgFenX0pOGuMN
+	 L5w7HrZjZVaje5V0D+i+MQH3ktFy6S8VWqMybuTq4EyQ9cuGrCjdSU7cDbJpzrL711Dil
+	 huRRgTc1uMJSZe3J0MceFsvZhGGlkKSAwTtTd2bcT8c2ooaWqRXvEf9OeU+n/wGRNJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=uWpWk6Sq;
-	arc=none smtp.remote-ip=192.134.164.83
-Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=amarulasolutions.com;
+	spf=pass smtp.mailfrom=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=ERRiTN8z;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B79F7606A335;
-	Tue, 29 Dec 2026 16:29:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B79F7606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E6E0606A335
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 16:34:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E6E0606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=amarulasolutions.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amarulasolutions.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=uWpWk6Sq
+	dkim=pass (1024-bit key, unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=ERRiTN8z
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bf34cbec06so14373765e9.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 08:34:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=Dzv38suha1ium9kZvWf6R0gQ7hkqjf6dCK8V8848wUQ=;
-  b=uWpWk6Sq7Oa4TRpFUnmJilRUDeWocswMQH0FCpta45ZgyKXYY3hdt8Ov
-   yC1vMXCYVR3WGLALrjbCTLySJkADOkU+D80zrzl4OZE0w8PAYP1giaRvB
-   /4RoKsBJee3WUCLE6hY2rIcRab/Mfzuh2E4nN3l1AdDz7U/26Di9i4mGx
-   s=;
-X-CSE-ConnectionGUID: jJjtTAuiQ4+O7dZcBz5wEQ==
-X-CSE-MsgGUID: gu0ILhJ2RsOYQWmQWdE0LQ==
-Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,134,1794870000"; 
-   d="scan'208";a="312194913"
-Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
-  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 17:29:23 +0100
-Date: Tue, 29 Dec 2026 17:29:22 +0100 (CET)
-From: Julia Lawall <julia.lawall@inria.fr>
-To: James Hilliard <james.hilliard1@gmail.com>, 
-    Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-    Jerome Brunet <jbrunet+clk@baylibre.com>
-cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
-    James Hilliard <james.hilliard1@gmail.com>, 
-    Thomas Gleixner <tglx@kernel.org>, Arnd Bergmann <arnd@arndb.de>, 
-    Russell King <linux@armlinux.org.uk>, 
-    Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
-    oe-kbuild-all@lists.linux.dev
-Subject: Re: [PATCH v6 19/25] clk: send abort notifications when a parent
- change is vetoed (fwd)
-Message-ID: <c554dc43-3d2c-d971-b03a-2790c09786cd@inria.fr>
+        d=amarulasolutions.com; s=google; t=1798562075; x=1799166875; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HsCg2Zds7zKTHTH1b8AJGcdqTyFHTRCMDrsWi7zocTo=;
+        b=ERRiTN8zx8jQFAlxaXoD1mTYJb87lSMkC5ya9FPtFkzoaV3MP0zV8sPxh0oAWc2IVP
+         vSAtQ87FQKTq9n7RG/Qq0lvQMPezp2towIvvYFHcEHWdJAsDcH4a1ccwgSpx7dMQ0X03
+         hW+q6hYbn6mq9OIpoe52av5XXuyw6F6Q16PNY=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798562075; x=1799166875;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HsCg2Zds7zKTHTH1b8AJGcdqTyFHTRCMDrsWi7zocTo=;
+        b=mZko80bGRGeb4M2L+uqOHEbxxrPHg9NnKogxhiL+lrjl7QrIUkQpx9nhC4nREGuEst
+         Z2ub3iS3C8kS1NP4dlnfkN+NARRWYCKsuhdPMktQj9XJN29LFc0sN7EARgv3Ldw1aT5e
+         QtNBRX0IYndBu+h7+l/d5PFCb0rlBUOk0vDl0ATBpBJ4c7HGsikC5eBjEbwQigPTrPxC
+         rMiGFWoqj2oEEdSnN3Np9WwLSYISVW/ysS7RFPzQ3VSOV/8MexGoPdeYk6oxDAt3y2u4
+         8uqIR0lQXnEcymT4Ja0n5Fdy7/+zkGdzzg8IWw08egw3fsELd1cac8wcBq5WSG8UJ3t9
+         drOg==
+X-Forwarded-Encrypted: i=1; AL+hErEwmEPPKewi99NxFyaoSBZKT7/v3VBSGRuo0xR+0hv/2S6RLzBe/R2m82jppRnZ9yFPnsNZU9ICKMwGID8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFtn3RMiYR41C70fd6xqUn0PJiQQWqhCg1+YefpLskQatJNdaP5
+	hqgCh9dDvSG3eXsKkqRwC+nge7dyadJLiXwGzTzm7AyOAg+dB6onpU+CbL6UNS6lwcY=
+X-Gm-Gg: AZFdTZdAWGjftuQigMnLJq0WBlYNR4/z1qXxT55FUB1i/aEWk7vRdwZ8K+5FK9O0W2a
+	2y6uxMfNQYt6CYoryH9wsDHLZij6NCcVmUgtVIf2IlAt5cF5WMeIP7Lu/9tre0YaoRAfYChtnVY
+	h31HUByZ4Vx/aigMsuS5yR6SC4yvWFj7MdWuf8xwlb134XIylBmasPmrTUyyiyl5kBkbRdWSBPj
+	6XmTORP0U+8A8eGLK3nYDBihia1h9P8nqd1vOz2cwUP+P+IaemB0jnN7lFXTuvXkIZ3A/BO/WPo
+	YIQrUj94m9h9wBnjHZ2NFzfR1O75Dj8+YUKJvnoIXGnjdWl8F+Ea/kS7/Ja5YpBuhkWfu71cBKm
+	nDgcjdUgMRtmdZ78sQs1uOuNmjXXEe7gY60jeFvKljxlarQYevGlKNwI3yrHPmjdaX/AYEV6aFp
+	tKekOIht+gPYe10xOBeaSJ3NdHd069GaWxvo2vhoiFnEOYGOnjnjMaC1wCoEMNgOYSyZ5MTsdI9
+	7NOdVZHv761Ua5SFLetBSbft7JlAT+DgP2ZwoN7wRn6LSiFVGz1G07qixxDncd2x6IH1V1d3nIm
+	uCCifOMKKCCP2j5BQX3mpPhrdjMsyXuwE4/l3sAurRvmjy4tflTLHcWTDRMzBlfGhETdTgiZCaB
+	vewvcjFY02eIaWtY2kwqA6r7UW6wBK0j7lM/ScS9Qap9AjCoBuAcHdsma8D8K8T1UwKOGVxjlZN
+	AE8dbUHgBt7Y1GsLoklbsCrtlzhf3hWnqzroFyx9tlwVgcVxb7P3nXOIFqp6C+Trk7oQ==
+X-Received: by 2002:a05:600c:3110:b0:4bd:c0fe:61e4 with SMTP id 5b1f17b1804b1-4bdcf8c940cmr414984835e9.17.1798562074706;
+        Tue, 29 Dec 2026 08:34:34 -0800 (PST)
+Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-79-20-99-72.retail.telecomitalia.it. [79.20.99.72])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm851597905e9.13.2026.12.29.08.34.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 08:34:34 -0800 (PST)
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+To: Maxime Ripard <mripard@kernel.org>
+Cc: linux-amarula@amarulasolutions.com,
+	michael@amarulasolutions.com,
+	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	David Airlie <airlied@gmail.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Marek Vasut <marex@denx.de>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Robert Foss <rfoss@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Simona Vetter <simona@ffwll.ch>,
+	Stefan Agner <stefan@agner.ch>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	dri-devel@lists.freedesktop.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH 0/6] drm: State readout for the i.MX8MP LVDS display pipeline
+Date: Tue, 29 Dec 2026 17:34:07 +0100
+Message-ID: <20261229163429.400131-1-dario.binacchi@amarulasolutions.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,116 +116,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
 
-Using __must_hold allows clang to check the callers.
+This series implements the hardware state readout [1] for the LVDS
+display pipeline of the i.MX8MP (LCDIF, LDB, simple panel), so that
+the splash screen shown by the bootloader stays on, without a modeset,
+until a client draws.
 
-julia
+It does for the i.MX8MP what [2] does for the i.MX8MN, and is based on
+it. The panel patch uses the atomic_sro_enable_resources hook added
+there.
 
----------- Forwarded message ----------
-Date: Tue, 29 Dec 2026 16:46:59 +0100
-From: kernel test robot <lkp@intel.com>
-To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: Re: [PATCH v6 19/25] clk: send abort notifications when a parent change
-     is vetoed
+The last patch is the open point. The clock of the mode read out is
+the one of the exact 60 Hz refresh rate (72403 kHz), the mode of the
+panel says 72400 kHz, and the video PLL cannot generate the exact
+LVDS clock, 7 times the pixel clock, for the former. Without the
+patch the first commit of a client is a full modeset.
 
-BCC: lkp@intel.com
-CC: oe-kbuild-all@lists.linux.dev
-In-Reply-To: <20261228-submit-clk-parent-abort-v1-v6-19-711ca1c55cfa@gmail.com>
-References: <20261228-submit-clk-parent-abort-v1-v6-19-711ca1c55cfa@gmail.com>
-TO: James Hilliard <james.hilliard1@gmail.com>
-TO: Stephen Boyd <sboyd@kernel.org>
-TO: Brian Masney <bmasney+clk@redhat.com>
-TO: Jerome Brunet <jbrunet+clk@baylibre.com>
-CC: linux-clk@vger.kernel.org
-CC: linux-kernel@vger.kernel.org
-CC: James Hilliard <james.hilliard1@gmail.com>
-CC: Thomas Gleixner <tglx@kernel.org>
-CC: Arnd Bergmann <arnd@arndb.de>
-CC: Russell King <linux@armlinux.org.uk>
-CC: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+The series needs [3] to keep the power domains of the display on.
 
-Hi James,
+Tested on i.MX8MP (Engicam i.Core MX8M Plus FE C.TOUCH 2.0).
 
-kernel test robot noticed the following build warnings:
+[1] https://lore.kernel.org/r/20261218-drm-state-readout-v12-0-fa96143f4e5b@kernel.org
+[2] https://lore.kernel.org/r/20261229161806.384921-1-dario.binacchi@amarulasolutions.com
+[3] https://lore.kernel.org/r/20261229161234.381463-1-dario.binacchi@amarulasolutions.com
 
-[auto build test WARNING on b8fd42bc9aa0277d658e13ec485df7eabf04772e]
 
-url:    https://github.com/intel-lab-lkp/linux/commits/James-Hilliard/clk-tegra-do-not-stop-clock-change-completion-notifications/20261228-180108
-base:   b8fd42bc9aa0277d658e13ec485df7eabf04772e
-patch link:    https://lore.kernel.org/r/20261228-submit-clk-parent-abort-v1-v6-19-711ca1c55cfa%40gmail.com
-patch subject: [PATCH v6 19/25] clk: send abort notifications when a parent change is vetoed
-:::::: branch date: 15 hours ago
-:::::: commit date: 15 hours ago
-config: m68k-randconfig-r2108-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229163828.Nkdw7Pxn-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 8.5.0
+Dario Binacchi (6):
+  drm/lcdif: Enable runtime PM before creating the initial state
+  drm/lcdif: Stop the controller in hw_reset
+  drm/lcdif: Implement hw state readout
+  drm/bridge: fsl-ldb: Implement hw state readout
+  drm/panel: simple: Support hw state readout
+  drm/lcdif: Skip the modeset for an equivalent mode
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261229163828.Nkdw7Pxn-lkp@intel.com/
+ drivers/gpu/drm/bridge/fsl-ldb.c     |  69 ++++++
+ drivers/gpu/drm/mxsfb/lcdif_drv.c    |  36 ++-
+ drivers/gpu/drm/mxsfb/lcdif_kms.c    | 347 +++++++++++++++++++++++++++
+ drivers/gpu/drm/panel/panel-simple.c |   6 +
+ 4 files changed, 452 insertions(+), 6 deletions(-)
 
-cocci warnings: (new ones prefixed by >>)
-   drivers/clk/clk.c:1264:1-20: clk_core_disable() asserts &enable_lock is held but lacks __must_hold(&enable_lock) or __must_hold_shared(&enable_lock)
-   drivers/clk/clk.c:1323:1-20: clk_core_enable() asserts &enable_lock is held but lacks __must_hold(&enable_lock) or __must_hold_shared(&enable_lock)
-   drivers/clk/clk.c:850:1-20: clk_core_get_boundaries() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:884:1-20: clk_core_check_boundaries() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:970:1-20: clk_core_rate_unprotect() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:989:1-20: clk_core_rate_nuke_protect() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1045:1-20: clk_core_rate_protect() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1058:1-20: clk_core_rate_restore_protect() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1123:1-20: clk_core_unprepare() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1185:1-20: clk_core_prepare() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1530:1-20: clk_unprepare_unused_subtree() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1556:1-20: clk_disable_unused_subtree() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1644:1-20: clk_core_determine_round_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1765:1-20: clk_core_round_rate_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1904:1-20: clk_notifier_begin_change() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:1918:1-20: clk_notifier_is_prepared() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock); check prototype
-   drivers/clk/clk.c:1943:1-20: clk_notifier_complete() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock); check prototype
-   drivers/clk/clk.c:2071:1-20: __clk_recalc_accuracies() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:2150:1-20: __clk_recalc_rates() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
->> drivers/clk/clk.c:2405:1-20: clk_notify_parent_change() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:2667:1-20: clk_core_req_round_rate_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:2843:1-20: clk_set_rate_range_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:3088:1-20: clk_core_set_parent_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:3202:1-20: clk_core_set_phase_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:3275:1-20: clk_core_get_phase() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:3366:1-20: clk_core_set_duty_cycle_nolock() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:4336:1-20: clk_core_unlink_consumer() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-   drivers/clk/clk.c:4768:1-20: clk_core_evict_parent_cache() asserts &prepare_lock is held but lacks __must_hold(&prepare_lock) or __must_hold_shared(&prepare_lock)
-
-vim +2405 drivers/clk/clk.c
-
-b2476490ef11134 Mike Turquette 2012-03-15  2398
-9113678c67916d2 James Hilliard 2026-12-28  2399  static int clk_notify_parent_change(struct clk_core *core, unsigned long parent_rate)
-b2476490ef11134 Mike Turquette 2012-03-15  2400  {
-4dff95dc9477a34 Stephen Boyd   2015-04-30  2401  	struct clk_core *child;
-4dff95dc9477a34 Stephen Boyd   2015-04-30  2402  	unsigned long new_rate;
-9113678c67916d2 James Hilliard 2026-12-28  2403  	int ret;
-b2476490ef11134 Mike Turquette 2012-03-15  2404
-4dff95dc9477a34 Stephen Boyd   2015-04-30 @2405  	lockdep_assert_held(&prepare_lock);
-864e160ae510f52 Dong Aisheng   2015-04-30  2406
-4dff95dc9477a34 Stephen Boyd   2015-04-30  2407  	new_rate = clk_recalc(core, parent_rate);
-4dff95dc9477a34 Stephen Boyd   2015-04-30  2408
-9113678c67916d2 James Hilliard 2026-12-28  2409  	if (core->notifier_count) {
-9113678c67916d2 James Hilliard 2026-12-28  2410  		ret = clk_notify_pre(core, new_rate);
-9113678c67916d2 James Hilliard 2026-12-28  2411  		if (ret)
-9113678c67916d2 James Hilliard 2026-12-28  2412  			return ret;
-4dff95dc9477a34 Stephen Boyd   2015-04-30  2413  	}
-4dff95dc9477a34 Stephen Boyd   2015-04-30  2414
-4dff95dc9477a34 Stephen Boyd   2015-04-30  2415  	hlist_for_each_entry(child, &core->children, child_node) {
-9113678c67916d2 James Hilliard 2026-12-28  2416  		ret = clk_notify_parent_change(child, new_rate);
-9113678c67916d2 James Hilliard 2026-12-28  2417  		if (ret)
-9113678c67916d2 James Hilliard 2026-12-28  2418  			return ret;
-4dff95dc9477a34 Stephen Boyd   2015-04-30  2419  	}
-b2476490ef11134 Mike Turquette 2012-03-15  2420
-9113678c67916d2 James Hilliard 2026-12-28  2421  	return 0;
-b2476490ef11134 Mike Turquette 2012-03-15  2422  }
-b2476490ef11134 Mike Turquette 2012-03-15  2423
+---
+base-commit: 77169582385d98c10c4504f725f3761242dbd202
+branch: ctouch2-sro-rfc
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.43.0
+
