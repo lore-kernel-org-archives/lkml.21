@@ -1,54 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798553214;
-	b=roE5P7j+x+4orYo8Jl0EZwN9g9sW5AftdoarvDaZ6AEUczeSJ7mHHEguWkU3jPB5Zy3q
-	 s4bNL2UM6H6hyS+yhd9GUC4IKW/n1zqpvhL23fnTMSifK7bxv6k37QI00tm5a907fDRQ8
-	 nkpmAWx4HOH7Tmv2jov0/QpGw5P7ZfQZNopnuT7zkY2VBBUCdo1EMSJWU1DjniFJEPoIX
-	 UOCkrZh/TQWDji93e2uzTe4VRSzYd8gwTgeduxXrjhFpadtwLPY9nQjfM8KP9JM4wbyOC
-	 N0N+fxgA+cHBTO3D2grJWIFWkj0QGQbXlsup296Ubcw9SBV3PkYUUMaQIfKc58ETaJw==
+	t=1798553227;
+	b=eTlzfGDaveBf2nYZkv/s8etV9mUAztDaqzUMF2NPMMnDhrtY9ILCqhBTWYYxF7LgG6MP
+	 d2rfetfSk03SqsKTdB7HsVgEpfY00lTSI0eeHe+AiamDZIti1EoPWusGjGlqsR4EWnBRi
+	 8S068XYcIQWnN5YHw+gyrjl47kNbbVU19WrhMjAOlcNBjGy9JwoR40A11mp7BVv/xsyFJ
+	 KRfGpOTvPgZwGZDRaAEalCi3eJiDse4rNAfA/nhhXhbtDtlU1ahg+/HGfF7uEjCWT6Qkm
+	 b21sPantiWnw4ochsbaFpnD4vpYw5Xy4WFgPdYVKe4zcog8yyvTSSEOsLqWs3NPizaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798553214;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=b2I+H+EpNi6qIc9HxC2bUDTwda8dhKukWkXj9XVkbYc=;
-	b=bgVY89lyouk1MOb8CMuEPmvj8sxYDf7THpQI3VEn/KWj7tii8tCIDRTlVfABuQzWva58
-	 28ZzITTTGHRh3tMLzIbB+6/5Jd1fbTuFFTKu204reBGsrqob3C4pMhN+rW0kGafeJDy0e
-	 ne3poMJKXscAiNuNMunlOb2nPgSCtacKF0pRFB4Yk4p5utqhMIhCnzNijqjnKJU7ikX3y
-	 s2N0jTZBOiDPKpK2z41Cuf5jKJ2XjCO0ysjc71wt7N/TBp2WShvoFyrt9xmWCFLriu5ak
-	 pmq0eXTY1w4o5zOaLxbXoxuW4MMZucFRGiH4zwQ9Pl1mjkvWjZIVdlGRFaBDvX86PsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798553227;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=rZhrMxrcMAw3FnfhMpgERUaKU6dKvhf2XiyJLtfloOk=;
+	b=xG6PvSFv5+5+SLfw3dxQe6sKTKrXC48k9w/cA3yDCk6dwLDbCpZfdGR2yKkmIMVvr/08
+	 NMvjVLbfAwOH4oJW5ioP6bCZKHzYEvqyN3Q6r2KZTV1istBFw18D/UOdCbPTfyYHJj32x
+	 9q9Zm8IeMunu0oy1SkMIdzhktNW42hG3oIR2f6Sq6MMp2FkKGJatc294javAUM0Js0/f7
+	 u2u6xW1eI3+C/zH0ZOJpuC0i6/wv/S16QXitGdsFdmAg90yjhI+DcX/xb9fs/k3tykmYz
+	 7UnSyFn7EBvRWxC/bWLNPIRRbPkIvuaCSgskGxvQZxsXXfN9hvSXMntZSaFDaHlqxvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.200
-Received: from mail-oi2-f8.google.com (mail-oi2-f8.google.com [74.125.231.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=bFIOi3yV;
+	arc=none smtp.remote-ip=192.134.164.83
+Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2A06606A335
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 14:06:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2A06606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f8.google.com with SMTP id 5614622812f47-51cddc2451aso1789436b6e.0
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 06:06:53 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798553212; x=1799158012;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=b2I+H+EpNi6qIc9HxC2bUDTwda8dhKukWkXj9XVkbYc=;
-        b=edlEvExGqffgS72k4g783Vo2mpo/S8PgJEFJkEcG8AeU48SB/guGNLbrFUMi8TiG3W
-         8m3/EY/eObDNSqgroQhoThQjm0QUCAIcU4UyNdjgorENgMFjmrB+o6Y6o3BWFOHUHLLI
-         h7LB3NzqWyn/xGtMH98l7fTFpElLwSQtkKxUCSknPKWyuUVzDt2pybXS6Y5qMgszR3R5
-         wXL/33mI6jqPsmxpY0LZmk+A5wnX/hDeFs64qWNfkrzYUKQByKLRKqe3w7x7cjlBTXJD
-         FQeO+VrJSdYQpE3NhswQivvMMHCaLogMw1YYgL9Va0VTpkZkt4tm40lH/tYgD9bqKrtQ
-         kA4Q==
-X-Forwarded-Encrypted: i=1; AL+hErGtWD4RybSvXNP4LeSRuBLmUGpZRZqxcSR30TCFGqkWSI3dz7QxSnovIMGSzruF1Hsso1N2v6wYS3h6a0I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEwgkKQRlxOol48H/iN/KZJEgNU4gbDTFv3mmrGhgPa9pkE7ub0
-	vucrS5EusR2+86Ko7YxCdj/7mJMmQOCgQYw5Hnjs0os+IIIQPKolMxiydEdo+k+a9vcWsp6OPgZ
-	WKt+tvvAPo9ojeHIpn58Lj8oTO1O9gKxWn2TG1kqwhI8hkt29u4rEePZTBPo=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AA3B606A69F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 14:07:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AA3B606A69F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=bFIOi3yV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=inria.fr; s=dc;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=rZhrMxrcMAw3FnfhMpgERUaKU6dKvhf2XiyJLtfloOk=;
+  b=bFIOi3yVsSB+zTrgBR7J/vZku84b8kG+97lHaY/2kDk75p2NHAGTCY0p
+   A18E5JS9FmNjAZuySMu8u77dptoD3FFz8SkC1n+VC7kakHUnMY/k9t51l
+   XfRJNRukOloTFbuyJBhiGJx0pIHaPTGyaFDuY4EXm9D99yRPi39XzbMps
+   Y=;
+X-CSE-ConnectionGUID: ODcPeN1lRsqUnx5gnL08AQ==
+X-CSE-MsgGUID: EmZOOUqiSsmJ4CHOrS1vRQ==
+Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,133,1794870000"; 
+   d="scan'208";a="312185339"
+Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 15:07:02 +0100
+Date: Tue, 29 Dec 2026 15:07:02 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: Karol Wachowski <karol.wachowski@linux.intel.com>
+cc: Andrzej Kacprowski <andrzej.kacprowski@linux.intel.com>, 
+    linux-kernel@vger.kernel.org, oe-kbuild-all@lists.linux.dev
+Subject: drivers/accel/ivpu/ivpu_job.c:640:1-20: ivpu_job_signal() asserts
+ &vdev->submitted_jobs_lock is held but lacks __must_hold(&vdev->submitted_jobs_lock)
+ or __must_hold_shared(&vdev->submitted_jobs_lock) (fwd)
+Message-ID: <174b33ca-815b-26bb-1786-453cea7f6f7@inria.fr>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,156 +65,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:171a:b0:572:f1d1:d6c3 with SMTP id
- 5614622812f47-589a376b781mr18186017b6e.41.1798553212494; Tue, 29 Dec 2026
- 06:06:52 -0800 (PST)
-Date: Tue, 29 Dec 2026 06:06:52 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b33be7c.00b9346b.be1cf.0768.GAE@google.com>
-Subject: [syzbot] [ocfs2?] memory leak in o2nm_cluster_group_make_group
-From: syzbot <syzbot+f82ca7054cc97044011f@syzkaller.appspotmail.com>
-To: akpm@linux-foundation.org, ericterminal@gmail.com, heming.zhao@suse.com, 
-	jlbec@evilplan.org, joseph.qi@linux.alibaba.com, kurt.hackel@oracle.com, 
-	linux-kernel@vger.kernel.org, mark.fasheh@oracle.com, mark@fasheh.com, 
-	ocfs2-devel@lists.linux.dev, syzkaller-bugs@googlegroups.com, 
-	zzzccc427@gmail.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=US-ASCII
 
-Hello,
+Using __must_hold allows clang to check the callers.
 
-syzbot found the following issue on:
+julia
 
-HEAD commit:    19ccdec18fd3 Merge tag 'for-v7.5' of git://git.kernel.org/..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=14ccffbb580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=4f1796844377b032
-dashboard link: https://syzkaller.appspot.com/bug?extid=f82ca7054cc97044011f
-compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=11275723580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=15275723580000
+---------- Forwarded message ----------
+Date: Tue, 29 Dec 2026 15:02:56 +0100
+From: kernel test robot <lkp@intel.com>
+To: oe-kbuild@lists.linux.dev
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: drivers/accel/ivpu/ivpu_job.c:640:1-20: ivpu_job_signal() asserts
+    &vdev->submitted_jobs_lock is held but lacks
+    __must_hold(&vdev->submitted_jobs_lock) or
+    __must_hold_shared(&vdev->submitted_jobs_lock)
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/28846ea9807c/disk-19ccdec1.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/d4237c335592/vmlinux-19ccdec1.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/a5d96221a77c/bzImage-19ccdec1.xz
+BCC: lkp@intel.com
+CC: oe-kbuild-all@lists.linux.dev
+CC: linux-kernel@vger.kernel.org
+TO: Karol Wachowski <karol.wachowski@linux.intel.com>
+CC: Andrzej Kacprowski <andrzej.kacprowski@linux.intel.com>
 
-The issue was bisected by AI to:
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+commit: 85c9cc2d25f80534c1623621264018a655869cb2 accel/ivpu: Use threaded IRQ for IPC callback processing
+date:   7 months ago
+:::::: branch date: 20 hours ago
+:::::: commit date: 7 months ago
+config: x86_64-randconfig-2102-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229145713.rtbDF34K-lkp@intel.com/config)
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+rustc: rustc 1.96.0 (ac68faa20 2026-05-25)
 
-commit a7f6a5fb4bde142b622706e2006ba33f793e13ed
-Author: Mark Fasheh <mark.fasheh@oracle.com>
-Date:   Thu Dec 15 22:31:23 2005 +0000
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 85c9cc2d25f8 ("accel/ivpu: Use threaded IRQ for IPC callback processing")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261229145713.rtbDF34K-lkp@intel.com/
 
-    [PATCH] OCFS2: The Second Oracle Cluster Filesystem
+cocci warnings: (new ones prefixed by >>)
+   drivers/accel/ivpu/ivpu_job.c:166:1-20: ivpu_cmdq_create() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock)
+   drivers/accel/ivpu/ivpu_job.c:270:1-20: ivpu_cmdq_register() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock)
+   drivers/accel/ivpu/ivpu_job.c:295:1-20: ivpu_cmdq_unregister() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock)
+   drivers/accel/ivpu/ivpu_job.c:328:1-20: ivpu_cmdq_destroy() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock)
+   drivers/accel/ivpu/ivpu_job.c:339:1-20: ivpu_cmdq_acquire_legacy() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock)
+   drivers/accel/ivpu/ivpu_job.c:360:1-20: ivpu_cmdq_acquire() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock)
+   drivers/accel/ivpu/ivpu_job.c:376:1-20: ivpu_cmdq_release_all_locked() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock); check prototype
+   drivers/accel/ivpu/ivpu_job.c:425:1-20: ivpu_context_abort_locked() asserts &file_priv->lock is held but lacks __must_hold(&file_priv->lock) or __must_hold_shared(&file_priv->lock); check prototype
+   drivers/accel/ivpu/ivpu_job.c:586:1-20: ivpu_job_remove_from_submitted_jobs() asserts &vdev->submitted_jobs_lock is held but lacks __must_hold(&vdev->submitted_jobs_lock) or __must_hold_shared(&vdev->submitted_jobs_lock)
+   drivers/accel/ivpu/ivpu_job.c:599:1-20: ivpu_job_handle_engine_error() asserts &vdev->submitted_jobs_lock is held but lacks __must_hold(&vdev->submitted_jobs_lock) or __must_hold_shared(&vdev->submitted_jobs_lock); check prototype
+>> drivers/accel/ivpu/ivpu_job.c:640:1-20: ivpu_job_signal() asserts &vdev->submitted_jobs_lock is held but lacks __must_hold(&vdev->submitted_jobs_lock) or __must_hold_shared(&vdev->submitted_jobs_lock)
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=3933b40c-0fc3-49f7-ae10-d19324801403
+vim +640 drivers/accel/ivpu/ivpu_job.c
 
-AI-generated root cause summary:
-When an OCFS2 cluster directory is created under configfs,
-`o2nm_cluster_group_make_group()` separately heap-allocates `struct
-o2nm_cluster`, `struct o2nm_node_group`, and (via `o2hb_alloc_hb_set()`) `struct
-o2hb_heartbeat_group`, adding the latter two as default groups on the cluster.
-When the cluster is removed via `rmdir`, `o2nm_cluster_group_drop_item()` calls
-`configfs_remove_default_groups()`, which drops the final config_item references
-and invokes `config_item_cleanup()`, clearing `ci_name` to NULL and calling
-`ct_item_ops->release()` if present. However, `o2hb_heartbeat_group_type`
-defines no `ct_item_ops` or `.release` callback, so `o2hb_free_hb_set()` is only
-ever called on the allocation error path and the `struct o2hb_heartbeat_group`
-object (192-byte slab) is permanently leaked. The sibling `struct
-o2nm_node_group` suffers from the exact same defect because
-`o2nm_node_group_type` also lacks a `.ct_item_ops->release` callback.
+40527034d1d571 Andrzej Kacprowski 2025-10-08  635
+85c9cc2d25f805 Karol Wachowski    2026-06-11  636  static struct ivpu_job *ivpu_job_signal(struct ivpu_device *vdev, u32 job_id, u32 job_status)
+40527034d1d571 Andrzej Kacprowski 2025-10-08  637  {
+40527034d1d571 Andrzej Kacprowski 2025-10-08  638  	struct ivpu_job *job;
+40527034d1d571 Andrzej Kacprowski 2025-10-08  639
+40527034d1d571 Andrzej Kacprowski 2025-10-08 @640  	lockdep_assert_held(&vdev->submitted_jobs_lock);
+40527034d1d571 Andrzej Kacprowski 2025-10-08  641
+40527034d1d571 Andrzej Kacprowski 2025-10-08  642  	job = xa_load(&vdev->submitted_jobs_xa, job_id);
+cd7272215c4467 Jacek Lawrynowicz  2023-01-17  643  	if (!job)
+85c9cc2d25f805 Karol Wachowski    2026-06-11  644  		return NULL;
+cd7272215c4467 Jacek Lawrynowicz  2023-01-17  645
+40527034d1d571 Andrzej Kacprowski 2025-10-08  646  	ivpu_job_remove_from_submitted_jobs(vdev, job_id);
+40527034d1d571 Andrzej Kacprowski 2025-10-08  647
+40527034d1d571 Andrzej Kacprowski 2025-10-08  648  	if (job->job_status == VPU_JSM_STATUS_SUCCESS) {
+cd7272215c4467 Jacek Lawrynowicz  2023-01-17  649  		if (job->file_priv->has_mmu_faults)
+40527034d1d571 Andrzej Kacprowski 2025-10-08  650  			job->job_status = DRM_IVPU_JOB_STATUS_ABORTED;
+40527034d1d571 Andrzej Kacprowski 2025-10-08  651  		else
+40527034d1d571 Andrzej Kacprowski 2025-10-08  652  			job->job_status = job_status;
+40527034d1d571 Andrzej Kacprowski 2025-10-08  653  	}
+cd7272215c4467 Jacek Lawrynowicz  2023-01-17  654
+40527034d1d571 Andrzej Kacprowski 2025-10-08  655  	job->bos[CMD_BUF_IDX]->job_status = job->job_status;
+cd7272215c4467 Jacek Lawrynowicz  2023-01-17  656  	dma_fence_signal(job->done_fence);
+cd7272215c4467 Jacek Lawrynowicz  2023-01-17  657
+7cb8d38a068291 Jakub Pawlak       2024-09-30  658  	trace_job("done", job);
+31660b406d872b Karol Wachowski    2025-04-01  659  	ivpu_dbg(vdev, JOB, "Job complete:  id %3u ctx %2d cmdq_id %u engine %d status 0x%x\n",
+40527034d1d571 Andrzej Kacprowski 2025-10-08  660  		 job->job_id, job->file_priv->ctx.id, job->cmdq_id, job->engine_idx,
+40527034d1d571 Andrzej Kacprowski 2025-10-08  661  		 job->job_status);
+cd7272215c4467 Jacek Lawrynowicz  2023-01-17  662
+58cde80f45a2b1 Stanislaw Gruszka  2023-11-13  663  	ivpu_stop_job_timeout_detection(vdev);
+58cde80f45a2b1 Stanislaw Gruszka  2023-11-13  664
+5bbccadaf33eea Karol Wachowski    2025-01-07  665  	if (!xa_empty(&vdev->submitted_jobs_xa))
+5bbccadaf33eea Karol Wachowski    2025-01-07  666  		ivpu_start_job_timeout_detection(vdev);
+5bbccadaf33eea Karol Wachowski    2025-01-07  667
+85c9cc2d25f805 Karol Wachowski    2026-06-11  668  	return job;
+85c9cc2d25f805 Karol Wachowski    2026-06-11  669  }
+85c9cc2d25f805 Karol Wachowski    2026-06-11  670
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=f82ca7054cc97044011f
+:::::: The code at line 640 was first introduced by commit
+:::::: 40527034d1d5719f9e87ccd4382a83c6865b3d8f accel/ivpu: Return correct job error status
 
-AI patch candidate, your feedback is welcome:
-ocfs2/cluster: free default configfs groups on release
-https://lore.kernel.org/all/d76fc987-f751-46ef-93fb-3ee761b31f25@mail.kernel.org/T/
+:::::: TO: Andrzej Kacprowski <andrzej.kacprowski@linux.intel.com>
+:::::: CC: Karol Wachowski <karol.wachowski@linux.intel.com>
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+f82ca7054cc97044011f@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: a7f6a5fb4bde ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
-
-2026/12/25 06:49:21 executed programs: 5
-BUG: memory leak
-unreferenced object 0xffff888127826540 (size 192):
-  comm "syz.0.19", pid 5990, jiffies 4294942323
-  hex dump (first 32 bytes):
-    00 00 00 00 00 00 00 00 68 65 61 72 74 62 65 61  ........heartbea
-    74 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  t...............
-  backtrace (crc aaf079a5):
-    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
-    slab_post_alloc_hook mm/slub.c:4783 [inline]
-    slab_alloc_node mm/slub.c:5093 [inline]
-    __kmalloc_cache_noprof+0x2e1/0x3f0 mm/slub.c:5746
-    _kmalloc_noprof include/linux/slab.h:984 [inline]
-    _kzalloc_noprof include/linux/slab.h:1305 [inline]
-    o2hb_alloc_hb_set+0x20/0x60 fs/ocfs2/cluster/heartbeat.c:2390
-    o2nm_cluster_group_make_group fs/ocfs2/cluster/nodemanager.c:709 [inline]
-    o2nm_cluster_group_make_group+0x82/0x1e0 fs/ocfs2/cluster/nodemanager.c:695
-    configfs_mkdir+0x2b4/0x6f0 fs/configfs/dir.c:1376
-    vfs_mkdir_no_perm fs/namei.c:4266 [inline]
-    vfs_mkdir_no_perm fs/namei.c:4248 [inline]
-    vfs_mkdir+0x186/0x400 fs/namei.c:5534
-    filename_mkdirat+0x298/0x330 fs/namei.c:5563
-    __do_sys_mkdir fs/namei.c:5590 [inline]
-    __se_sys_mkdir fs/namei.c:5587 [inline]
-    __x64_sys_mkdir+0x35/0x50 fs/namei.c:5587
-    do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-    do_syscall_64+0xe9/0x540 arch/x86/entry/syscall_64.c:89
-    entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-BUG: memory leak
-unreferenced object 0xffff8881125e0b40 (size 192):
-  comm "syz.0.21", pid 6041, jiffies 4294942862
-  hex dump (first 32 bytes):
-    00 00 00 00 00 00 00 00 68 65 61 72 74 62 65 61  ........heartbea
-    74 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  t...............
-  backtrace (crc fb83d723):
-    kmemleak_alloc_recursive include/linux/kmemleak.h:44 [inline]
-    slab_post_alloc_hook mm/slub.c:4783 [inline]
-    slab_alloc_node mm/slub.c:5093 [inline]
-    __kmalloc_cache_noprof+0x2e1/0x3f0 mm/slub.c:5746
-    _kmalloc_noprof include/linux/slab.h:984 [inline]
-    _kzalloc_noprof include/linux/slab.h:1305 [inline]
-    o2hb_alloc_hb_set+0x20/0x60 fs/ocfs2/cluster/heartbeat.c:2390
-    o2nm_cluster_group_make_group fs/ocfs2/cluster/nodemanager.c:709 [inline]
-    o2nm_cluster_group_make_group+0x82/0x1e0 fs/ocfs2/cluster/nodemanager.c:695
-    configfs_mkdir+0x2b4/0x6f0 fs/configfs/dir.c:1376
-    vfs_mkdir_no_perm fs/namei.c:4266 [inline]
-    vfs_mkdir_no_perm fs/namei.c:4248 [inline]
-    vfs_mkdir+0x186/0x400 fs/namei.c:5534
-    filename_mkdirat+0x298/0x330 fs/namei.c:5563
-    __do_sys_mkdir fs/namei.c:5590 [inline]
-    __se_sys_mkdir fs/namei.c:5587 [inline]
-    __x64_sys_mkdir+0x35/0x50 fs/namei.c:5587
-    do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-    do_syscall_64+0xe9/0x540 arch/x86/entry/syscall_64.c:89
-    entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-connection error: failed to recv *flatrpc.ExecutorMessageRawT: EOF
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
