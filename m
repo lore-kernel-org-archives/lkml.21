@@ -1,56 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798548433;
-	b=b0KXFhd/nKiWtVjzQNU5xCaWD86YAGpULsECGOB4DAVVAWZTAcbU4+0bO+SSCvjff2wn
-	 oVLA5gZ5zdHc9SrGyr0NvJsG+5B5E6NyWDGduzYkdKqY8/bjjwVFGH43Na93XyR/gmBUx
-	 c+MS/1WW61GuCNJNaKPGtVsfHuhOneNPzBA9RfHpUSI4bjsURCliXWGXVbKTRXjnBB7fP
-	 AdmcQppQb07vQLbE3iw41JIOeQHSITWzVVe43ADZ6hYQZjbvbao/aA3+/BLYhxKQ7t4tn
-	 XtMZHw83o4/gtUQEpI+rkpq0qy9+nrVgZ/U+SgbW0cIZENQGhuITJUziElG0zY+qsgQ==
+	t=1798548452;
+	b=YPSTH9854yaw4Ct8uwHFJvzfAjlfHc5aEMKzqnGzOdx6292h6+bmBisVCOGO0/mTaqjo
+	 OyWYMLlgqJeBDkomEhLXETGzlTVMUT8A5mnZMhcGOAwyDm/sOi6+clQRcdojFZqP/8UlU
+	 SGSCt+ZIeNLTI+VfYKhRoV9z7bf6DQ3nPDpT/I3GtlSZSHG3A83fnGe+rqvOWzlX+8WV9
+	 x3/Aml0lDEsNJQk2EMEPiLstT1WwADwqG269XvePA3yKxm5z2IcuALeZBKVoXzW1YPZN9
+	 LWSrndpf1DivdzJmNSF0YFlAzwlHFyEGrhQRInWPbZb8I/msjctsAEJWd9SU3P68iew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548433;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548452;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RixpE+Wlo37wsnMqGsXr304lQs9YSt0Lcv2NfYkFtvI=;
-	b=y8unz0IvBKXnAuJ7OR99rKzndcMrEy2pEMSEctPiRJ+hkwUC4WLsAE9JBWgt32HhmCNw
-	 bjbh8EbY85RJfaNkwPzVrN5Sb1eyFTZ8eSaGjH1YUuoE5Aq5EeG3GMlveYz4k9Ee42pmI
-	 hyzr6Cejd88b/6kaon+lMn5aYtPJzMj/WU2WSMAjAwXHUEAaE2Gb+owm4mFN1efgJK7Hr
-	 TV5Cz8ghTl1gIrknTdclsKkX9X+x1a29LcbiuV2J99bOBF2gum6bywma2VXwrZ/g2Y1PD
-	 0rmJPIofdTEAj6HE3haDS278KyoHkKMSS2s/JWnVd6gkaTtSyd5FB6Yc/PbyLLZDg5Q==
+	bh=OY8Eulpv6lbhzSR+BDqUHRNw4mve16AnuRKweUTWxzQ=;
+	b=4Qaifz0i6JJTYGGrbFUVbEUn1k6JJlSni75ttO1/MBqYvrvhnl5VTBiYDpoQWp98hX7q
+	 zjqT7suzHauICM5C4jRswOwoMy9Bf+EEYV+TIJ+7wefg0YW90tLgOm5lLNY0E+gk6uRpc
+	 8C0O87JLUruG78Zfrqszk+1rH0LYxiJZx6PUWvFmSG9Khnb4Kco9Q81OzPeTQ1zJQx0en
+	 07T8yDnq84LlOlzfPkrLO7HfIh9nFrIbYMDuMS3f61xstuwPeLdclJcUhngfYi/vY14Lr
+	 XYdRNxoOqFv5eoc7/5AtqN+csZY1SP5QsN0jTTCnML0rJafMJx3aayqZZZ/7sojf7OA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d6a8BXHn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mzjuSwy0;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB34606A31F;
-	Tue, 29 Dec 2026 12:47:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C2C4606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 12:47:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C2C4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d6a8BXHn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EC191F000D9;
-	Tue, 29 Dec 2026 12:47:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798548433;
-	bh=RixpE+Wlo37wsnMqGsXr304lQs9YSt0Lcv2NfYkFtvI=;
-	h=From:To:Cc:Subject:Date;
-	b=d6a8BXHnpyLmBnU56JssYvtAIesaGxcrsCJraSY1jsXr8AO1/EV5jZuRJG8D3RgOC
-	 zHKY4FMhD9hEw54e1dBm1tQVMYkYRXRuGovVoFfjuJaCHvR6Ms8iICeAxPDBwNjlE7
-	 dmJAq2+zWDfz7teUOgg4enHyhIfrQScaEpDJmyyq6GjWWDdQgUOamqNoBAe53buJyt
-	 JCnrqGc1MFCXMkp6r3p4PD1yTL2dRZIkwyOOHY75/zoAgjdQxO7x77h4S3+gt6gqVo
-	 qRASLOaTZZCJYI+t3o+AZ/LpsW+C2uMzBnhpkn2WSP1q/r4FQvUBvhBEggJkwqobif
-	 ooyTpFcMMu+qw==
-From: Imre Kaloz <kaloz@kernel.org>
-To: Petr Mladek <pmladek@suse.com>,
-	John Ogness <john.ogness@linutronix.de>
-Cc: Steven Rostedt <rostedt@goodmis.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	printk@lists.linux.dev,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mzjuSwy0
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f76f7542edso43915045ad.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 04:47:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798548452; x=1799153252; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OY8Eulpv6lbhzSR+BDqUHRNw4mve16AnuRKweUTWxzQ=;
+        b=mzjuSwy0tEyi8kKj18jYjXe9ka1jyl+sZ6ABX6FMz6sw7mZoBvLw4frDHGa/SEoOGo
+         dt1lmXI7w6ye15WBIhZF95MehkvDBfoKmUpuk6ht/YSIZtOn3MYhWqhr/9B9CulJWZPK
+         a7wqKtZGFDTImaRLW2H0C4U9Ok4ot5DsVL7z0m/e/gqL3Mqv0FQmpt79PHxuiNZNlmXT
+         IQ3+YHhI3KMTYgr13afNQhddq8Zbi9yddrMjbOf68Yu2HrE70KK/y1PcGVufEC4LtlEo
+         Uu2fs47QJOU6AELsom7qZHghA6DeuLHmZ/IitSLbB74ZF5U8sdO64yNs1RPDiedNPmGw
+         +atQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798548452; x=1799153252;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OY8Eulpv6lbhzSR+BDqUHRNw4mve16AnuRKweUTWxzQ=;
+        b=maWJpuhOpr4UgBr/4Vuqcvx4uFhPuzwAyWlnh1rJwh/4+H+NfIyo0852DSfXDaQZpq
+         pPgzmhaNw4dRNU0T5cyPRFgkHRdFbsyy995ggwDrOLTuMXZhTv6A5QXGuUJupsFQPDhe
+         k85unm9ga5i2T9sK0zkVeTPLr7q3yF77jNS9ETCpOuHUyRokX+lut8P39FcnYSkDekxb
+         7Hh7cqFRvq+UQML0ZurDFX6ELwtgcbeEGcDmSS9FQssmlqVAiiPLUImYD/Ezk647CF3H
+         VaW8wDXcOEiaZyCfYI1uYU+VhDu1Sk7gH/sTfx51T0sygJBdpza3eOez6rtEvit4vvlK
+         r4Ag==
+X-Forwarded-Encrypted: i=1; AL+hErEiPngrQLAQwx1WkSa2gVJErs5Enp3B5vA3Qm5Dl5jJUCibUWCGJYTMcPqb9O9JniaX7VclEao/sLVdTvE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG+H9lBR+QHgGl3wLmvmX4ExEbr441zmLF6nw5Qzv0icdtEAze/
+	D/5U4epdNpIAKMu5onWe/HOCXRgCZtxB5T2RvabSAaBnfZ18LIejLyZ+
+X-Gm-Gg: AZFdTZdfq268GoLlx5iKnBw6YN7VQFUjGyUKjhcec2GIJtWqYJAvUsHC2WH5XSJFyXu
+	82pghF/zbDXAN0N79uL6TVfNe87XWz4G+2f804YntKUfPS3U4bxEsBCBC5iz98zpqie5j3F2id5
+	thUKZHeWQ1AaVgEj7O1EBgSUzcXUU2kKmggD0jz4ZbLFnM2Hw4bMsKs7FebGCrGc0Sl/8aXISwm
+	BCUN8KDjcLVYSQ4clAcwH1L6kuJOd6lzoIBOBxLNz1ru8cBD1zxxz1lF99DfgPU0xKdAeLqvFJM
+	KbKcVLwCZ3Ir5FYigUleTtEkPYviwHRtf8b8yiQCDKVOnlk2oBQw6KBtCSe3zx4OjFDOSjMOdPI
+	KJiSwISYFkSztDtO835YJMIa707Qeihl+pNLNPgfnLrnpMll58OGcTzzGc/Bm4MWN6wS1X6sGsJ
+	duA1fSbbFIN5J6aDZ1kVB48wrYncmPppS+lK83r6WbGkq7EMwbAU0dml10bSec4R2KS9gi8xe3b
+	n5WYmqI7Axprwmng83CIpL4J5uzGKVm5QezZ4zTQwXvOXWCINUe8L7NIOeOX4UUw/q8Mi5L22uC
+	8XOCsB/HQH0ZUfLyp5tYgIgE1Jl7l0jfwREwvdaUMyORuZUcBfCDqE0LNnqCZZbqtSH6+kSmNPW
+	Zj1VDBMRin3iIGWj7++GKGGPXWP5XW0UZNX0r3MpqgK907D1ttfjw9uhpweYuVoL3ITw2mhgXBJ
+	0Ka/o5Dmujb3rEYcrIdf3B07f4iKPmd+cM5jM=
+X-Received: by 2002:a17:902:ea0e:b0:2f7:551c:349 with SMTP id d9443c01a7336-2f77210dab2mr186639965ad.5.1798548451362;
+        Tue, 29 Dec 2026 04:47:31 -0800 (PST)
+Received: from spider.bream-herring.ts.net ([103.6.151.236])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f69fa6a9f6sm193229115ad.39.2026.12.29.04.47.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 04:47:31 -0800 (PST)
+From: Matthias Goergens <matthias.goergens@gmail.com>
+To: riel@surriel.com
+Cc: akpm@linux-foundation.org,
+	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] printk: Don't warn about the flush type on !PRINTK
-Date: Tue, 29 Dec 2026 13:47:09 +0100
-Message-ID: <20261229124709.22503-1-kaloz@kernel.org>
-X-Mailer: git-send-email 2.47.3
+	david@kernel.org,
+	ljs@kernel.org,
+	liam@infradead.org,
+	vbabka@kernel.org,
+	harry@kernel.org,
+	lance.yang@linux.dev,
+	hannes@cmpxchg.org,
+	mhocko@kernel.org,
+	qi.zheng@linux.dev,
+	shakeel.butt@linux.dev,
+	kasong@tencent.com,
+	baohua@kernel.org,
+	axelrasmussen@google.com,
+	baoquan.he@linux.dev,
+	baolin.wang@linux.alibaba.com,
+	minchan@kernel.org,
+	oleksandr@natalenko.name,
+	bgeffon@google.com,
+	steven@liquorix.net,
+	suleiman@google.com,
+	yuzhao@google.com
+Subject: Re: [PATCH 2/3] mm/mglru: don't let a page held by another CPU pin its generation
+Date: Tue, 29 Dec 2026 20:47:22 +0800
+Message-ID: <20261229124722.387713-1-matthias.goergens@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <fd518f74155defa2723cb6f5e6d4ce4d9545353a.camel@surriel.com>
+References: <20261227122107.169580-1-matthias.goergens@gmail.com> <20261227122107.169580-3-matthias.goergens@gmail.com> <fd518f74155defa2723cb6f5e6d4ce4d9545353a.camel@surriel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,41 +123,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With CONFIG_PRINTK=n, nbcon_get_default_prio() always returns
-NBCON_PRIO_NONE, so every console_unlock() ends up in the WARN_ON_ONCE()
-of the default case in printk_get_console_flush_type(). With CONFIG_BUG=y
-the kernel is then tainted after boot, or panics with panic_on_warn=1,
-without any text in either case.
+Hi Rik,
 
-Return early from the helper and leave all flush methods unset, as the
-default case does. Returning NBCON_PRIO_NORMAL from the stub would
-silence the warning too, but would send console_unlock() through a flush
-loop which has nothing to print.
+On Sun, 27 Dec 2026, Rik van Riel wrote:
+> That comment could be more generic, maybe
+> something like this?
+>
+> /*
+>  * The found page is in the middle of being promoted.
+>  * Reclaim from the next higher generation.
+>  */
 
-Fixes: 6690d6b52726 ("printk: Add helper for flush type logic")
-Cc: stable@vger.kernel.org
-Signed-off-by: Imre Kaloz <kaloz@kernel.org>
----
- kernel/printk/internal.h | 4 ++++
- 1 file changed, 4 insertions(+)
+Agreed, mine was too specific. The page isn't always being promoted,
+though. isolate_folio() also fails if the page is being freed or if
+someone else is isolating it, and in my tests it was usually on its way
+to the tail, to be reclaimed (folio_rotate_reclaimable()).
 
-diff --git a/kernel/printk/internal.h b/kernel/printk/internal.h
-index 85fbf1801cbe..93790428e30c 100644
---- a/kernel/printk/internal.h
-+++ b/kernel/printk/internal.h
-@@ -195,6 +195,10 @@ static inline void printk_get_console_flush_type(struct console_flush_type *ft)
- {
- 	memset(ft, 0, sizeof(*ft));
- 
-+	/* Nothing to flush without printk. */
-+	if (!IS_ENABLED(CONFIG_PRINTK))
-+		return;
-+
- 	switch (nbcon_get_default_prio()) {
- 	case NBCON_PRIO_NORMAL:
- 		if (have_nbcon_console && !have_boot_console) {
+How about this for v2?
 
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
--- 
-2.47.3
+/*
+ * Another CPU is about to take this folio off the list. Until then,
+ * don't let it hide the younger generations from reclaim.
+ */
 
+Matthias
