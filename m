@@ -1,85 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798520059;
-	b=yimVXkqJW+Fxgle1puhTREPoB7osgktvlxvBuH2B8UijUUpcM2FDibgomtqiS5Nn5oBQ
-	 u0dCwnur9LvJzCAxoKW3zYURAL+rZm2wGMN+43kQExClLvmpZ8KFM0CbUY916EJ3MXXN9
-	 5mvlt7IEQ8Vs+WNS8FApxk6n0BKrYEC3nmGOlMkrnIZaEmJdxhEok6PwuVhkvOWcRFfpZ
-	 o3CYb0tCNOEWhhtBSoKO3wwbxOwgxumxD44YCmIBMp5eO+fNtCPRzwBOZzpZ4IwNVNHNZ
-	 7pVAVB04EO6uGjqVNRXiiPtOIad4hHMzRKzxpFEK9QLmyhCEvBt8x9YriA8WEK9pKQA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798520059;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-ID:
-	 X-Mailer:MIME-Version:Content-Type:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.178
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798520658;
+	b=T2ks1JTlxKpE9DpEuFYXG1mDeHw201EuvqGs8D1I3CF3uq19Vga+/8xWYpvf4ytRysQn
+	 GqIGuZnwND7prMXw4M8u9tnbG3mNWEG1+4EqDz9+1dn6wmU+CtO3fvmr4hP36YMpkkokw
+	 N+YQt0w6H2pyp7NeGqNF9Z9VRTQlbND0aqG5HxfIEN0DyMkoAsr+qhBubJtgo5Lzygl8E
+	 ykQ8il/05I3XIDvfunnmaa1Up95ueMOWDQEH4h2Z56B28O2cGIph3+0tVPPtE/5fnVh+/
+	 J41nLqEr3nIjgqDxblgr1jiJqlW2DD2/vqR4HNgZtTnfF2NlkajJ5/I4CvC9PgViukw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798520658;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=dyRrJxbw4b0C2wJy6/aOaRiA5qYLj2mg3YwKWmdYUvM=;
-	b=T32OkT82usXQUVTFY5laBIt14+rgcO3BXTYf8HWdPnQz03MZ3PURJyFQ3DF56nS0p6GS
-	 iSSPIbiXpFd7iFCaDmL9M/KICEir2Jv3ZeA076PfZMXO74VE4bobatFvwHgcRD2oDyv5z
-	 P+JKelUD7UlFgQWyOEQ3g17Rtf0fG9JICQX5FO/9206vetE8vj1MxhZFDsFvIZy9NSuKe
-	 yL+HSrIgtLVudkLV9+QIKb4kYa3qgrim9oldAzfPQuG2PEOr8ol5Y5DD0U3hkOd7wdy8+
-	 yV6/KNQU4pJz3MQTMZ0T20iDG2rp8poDRIaQ6bYbKa1bQ92yzX2AaIOpXFvGssAR/2A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ScTi8GUU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AED78606A31F;
-	Tue, 29 Dec 2026 04:54:19 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ScTi8GUU
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798520059;
-	b=hZEcipkkGXgiFly3AcOaeuITuy8ojr/oGylym/qNa7g9aoibLOVSSvV8V83fW60MLsts
-	 tCcuYVcchpNEpbRxT+wOWK61PiFJw5eh2S0R++UmeXvphtskRRS0tSZY1gxkSc1X3v9bB
-	 rEm0LxbTbE9wmGv3NAcAqyTyjEx4cJJVfVxzPmk56hydKMYH2ndESQOMKw2MW1YTUZiU3
-	 xeAbCA8AUz+KTNT8AsEAiMVKcneGcAqDSTQ4xDRt0lZhZBboymUU/uhFZyhoQ4swceN9u
-	 i/vc42+yTQ7MT0DnZ+Ok6v42oQOwnLdaUWt8Uon4hSlVTHufICgvy/CGW45e0jevFtg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798520059;
-	h=DKIM-Signature:Received:From:Date:Subject:To:Cc:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=dyRrJxbw4b0C2wJy6/aOaRiA5qYLj2mg3YwKWmdYUvM=;
-	b=FlX577F9e2KoiOhncXm1VNj4aPh+gRv7uI0TEuvCZnZVEgfTjGiAzq9eZI/GaW/GDYI9
-	 Knun4sEvKDJAyq7pSjgQIg3I/Gne8W/vDGKB1Wnh3/AIqsmIy4z0igqsElr2rr1snzPIV
-	 JOGZ5auYe1GKyuSyDlu8rpcACzfBeQV8dXB/ZsSaDlZuOWVecbM2GQ69ByCfajsX9YTjd
-	 RRW9hxDE62qMgqeKOJiP7dpnzyvDjptYJ9lG/ChG0o1eyb3kJ0hv9zJdFVXDgLgKC6xhs
-	 gQhSff0Ayryuxc2HWH4XXp/0gArNCPdTjSYKEYIFLVPA759C49feNdMbl9Len3eDwpw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	bh=nDgaZ1i2mDwtZtAQ9hbKeQc0uiL1cyw2r6VhyVoAs3g=;
+	b=hQjytzLnTwjJV+gGxIUkkh0ArOS6TwW6WXuQf71uYMSfnsV2Ih6kI5dd0nWKEkaQwI33
+	 rupW8VGpwapyOwpbgRmGjv7fUOnxpesjQK8K/b/eSHTGVcux+efz/r/kbMO0eFalkuiio
+	 UTrSPOKZx29K/PxbBcr7ozIVVpemTYlx/6jfsXx2/oK/nWHpmEnBKdepVdZRSQcLCUelo
+	 5TGtz0KC5oxEMCFzR9+g/zM75ue6VNFknbhWJ9K/o/0PRS/Ibmm+hxy2kJ+hd3+5ymmwh
+	 DyPfvebzwxGl6BX3v2IEVtoohxZBDjA5neLr0hwJlzG6Jjy+ChVY4QyYnJrIKZzujJw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vPsSQRww;
+	arc=none smtp.remote-ip=209.85.208.178
+Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9C8701F000DA;
-	Tue, 29 Dec 2026 04:54:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798520059;
-	bh=dyRrJxbw4b0C2wJy6/aOaRiA5qYLj2mg3YwKWmdYUvM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ScTi8GUUTbZQP2kS4AKT5AtRgRjhF58ZXNepuZ8aUeaxfV6ObD08cd3W+hmNxQjJ+
-	 2Rxd6ohPFX4HzmEdOJipvrVfG9eO6R7QT9gJjaVWIb+nWzCqHFS2FcCIP9a3pm7z9Y
-	 dX4znxk2Y1rmXD9JPSpnbOzNqnIJTwNBLFBnP4Vv/Y/Cy1TYYWN4a2pvrKVVXCrE4B
-	 VOL7QhT7ik6JQQv7stulZLLNIuJD9k3nBeKtHTrcRZoArAsJJr6nSKXRXDyw7aBnxn
-	 L0JkvJuXi8hQtXBCrTbP0BwIAe3fojERTA0LvGjdmPlU3Mu6g1gtgIhvnHZdpsZR8U
-	 yrjR51rU0j4CQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 02CE35854C;
-	Tue, 29 Dec 2026 04:54:18 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-Date: Tue, 29 Dec 2026 12:54:00 +0800
-Subject: [PATCH net] net: phonet: protect GPRS socket callbacks with RCU
-To: Remi Denis-Courmont <courmisch@gmail.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Simon Horman <horms@kernel.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Message-ID: <179852005539.515.13262833247922613396.phonet-gprs-rcu-v1@b4>
-X-Mailer: b4 0.16.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C05B606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 05:04:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C05B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vPsSQRww
+Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3c3d6b90f8eso28484221fa.2
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 21:04:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798520655; x=1799125455; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nDgaZ1i2mDwtZtAQ9hbKeQc0uiL1cyw2r6VhyVoAs3g=;
+        b=vPsSQRwwpqX6RwGqX+KBeBuLzBGA39PmHud82MICxERhoP7nXiA2GDvwriwdlmRkCQ
+         xVYBf3jx8mH+/CRKYbXcUkggCvUT1F3j9yi+fQgYsIKa8lBDMdm12s3GoYt/2D3am3lB
+         ZMFk+nH4J1b7rOIy6bSvs2FGxyikxE9tdWSLYwm4chriU3cb7UujSXSauyiDzvszXa54
+         YnLn9sPympE0Da1Dg792kybk/tSU7YOdTygmLMXAN36mrRonD22SsHMfJalN3eyBR6qG
+         ewMzuZmfNdbuSCFcpBAK2R94QXRHcD+q9HX9G+rV3pnnZigjsXqFC3pizVz/6u2HT6UH
+         GO8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798520655; x=1799125455;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nDgaZ1i2mDwtZtAQ9hbKeQc0uiL1cyw2r6VhyVoAs3g=;
+        b=gOxKejvlEaP4UeqkExCld52R3ZTS5XqpbA7SuvFWLHxnecGm0thZ3HKYfbXFO78jra
+         4/TuFkdRihBZ7EFw5XNC6mC5PKJqnxSLQ2QM7h6pO+i0Qj2aZr5ZkZiepDtCQAqq5Ru1
+         glgPv/HnOPw9PAWjBp+3PQ1ZduVv8rpJy9T3h+3G2riTwGAH5sA/XA4hj3EJjjZnBDn2
+         WW3Oovq1ky9pjBHtwqKGVlnv8V4A8N2V1R6FZB7cRXYCReoF/DVoZoYicxLe/SB8aHZn
+         /9AazVN8LZiOFKLGEN4PfY7RwVSZA1eY3ezf6YAeVffFPmcf7NlUqDHbUx8Igc/QN7g4
+         ffbw==
+X-Forwarded-Encrypted: i=1; AL+hErE2GmlNPCKy0CBbhi8o0xhtkOP02J/lqkSegBWCpEgd2ny/9HJog0ut7QpbEp3KrTYuBHU15fqV7eUVjt4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+NoHWmaIeNXGGE2l3+RL6u8vPRaAZz/wTs/ibd7zLVthUvp/c
+	WKS7Gq+ipGcrPxBtVjeEw8w+O//wnOhH2ZzD2Doko7Ho4vgJ1x/HKEwN0otK1Qt3
+X-Gm-Gg: AZFdTZfn7EzKh2J5DVoBXjlrZMi7NBj3wUqFfrwwslWEOdNdH4gX/jvaiEgWYwrZVzK
+	7PUic9Ohkr8P+h/iNLFst4iy2ujeNJaUTuDF4c4bn+YjK9uTqBjOvLGYnNqb4cmHzS96WcyfqlC
+	ob7BYviBKA5gfy/546iYdi9If8MZ+42gPOyLeKL4SLFgdXokAVEp3uVtNFdfN+zpfcn55edi95D
+	KW7/HFKCl4ss4eo+x1Z58YJYXZGQfVx/9t2D0N+XKYXf/FOJYez4Ca+vpusTm3jP71GXgF8K/mE
+	mY6wpUJEuDJHfNzq+IPktCDsh5ZIEKVN+wNDSe4V/gTnjR3EZFoGN5y6LLZHncs9QKndhe6qy71
+	AXhU1/SbkyBcihmgt/KzbV+IzLYIPnBwutmUDem5K+XzcJ8+xcxZHka/OmgpX61b6CRPYH5O+uN
+	pIvQMzQNOsIZvltGKcMcsAMuJCvPQU/jitTKZowCG5fyIeQWnogR6xPiRSnYZDvAOXvAhuxQzgP
+	E+xouz7v093lZCV2rQHSPiO4gdwa/p+B6+36miGPEX/jmbkZLoBCQ5YuLQ6RBHwvFJWlXVm+gJN
+	BFwKY2q0tnNVdj7MzymCClQwRX4XTfImP6g4zepSfuHCfQ3PM+CI7I2nqitCGJUlKrg=
+X-Received: by 2002:a05:6512:ad5:b0:5c5:dbc5:e89b with SMTP id 2adb3069b0e04-5c5dbc5ed85mr3897908e87.21.1798520655158;
+        Mon, 28 Dec 2026 21:04:15 -0800 (PST)
+Received: from localhost ([185.169.100.78])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5d8c376f4sm2743368e87.28.2026.12.28.21.04.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 21:04:14 -0800 (PST)
+From: Igor Akhmetshin <i.t.akhmetshin@gmail.com>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH rtw-next] wifi: rtlwifi: rtl8192ee: report the HT rate and bandwidth of received frames
+Date: Tue, 29 Dec 2026 08:04:12 +0300
+Message-ID: <20261229050412.3056-1-i.t.akhmetshin@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,248 +94,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798520055; l=6624;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=hNzH81WSBTSFHQEop7OUtFLv9A8uKPYdUq/4kQcfkEk=;
- b=jgj9h1f/peNzwNquhaHibsRMFWrEM+FDRKrwSJPcZTBV2rcbIbWSJJvSpQ0XzaxjJXnfrO5xz
- ijwpjCOU21BC3Yq7++e4JgzON8Ftv2rQDw9xqGyF1D5SKBR5p6rmSN9
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Bin Luo <luob87709@gmail.com>
+rtl92ee_rx_query_desc() uses status->is_ht and status->rx_is40mhzpacket,
+but nothing sets them for this chip. mac80211 gets every 802.11n frame as a
+legacy frame with rate index 0, so the reported RX bitrate is the lowest
+one, 1.0 MBit/s, whatever the real rate is.
 
-gprs_attach() and gprs_detach() update sk->sk_user_data and the socket
-callbacks under lock_sock(sk), while sock_wfree() invokes
-sk->sk_write_space() (gprs_write_space()) without holding the socket
-lock. When an outbound skb owned by the PEP socket is freed concurrently
-with gprs_detach(), gprs_write_space() can dereference a NULL or freed
-sk->sk_user_data pointer, causing a NULL pointer dereference or
-use-after-free.
+Derive HT from the rate and take the bandwidth from bits 4-5 of dword 4 of
+the RX descriptor. The drivers for RTL8821AE and RTL8723BE read it from the
+same place, and so does the descriptor layout in rtl8xxxu. The other
+rtlwifi drivers set both fields already.
 
-In addition, gprs_attach() took sock_hold(sk), logged dev->name, and
-read dev->ifindex after releasing lock_sock(sk), while gprs_detach()
-read sk->sk_user_data before taking lock_sock(sk) and pep_setsockopt()
-updated pn->ifindex outside the socket lock.
+Tested with an RTL8192EE as a station on a 20 MHz channel (big-endian MIPS,
+Linux 6.18 with backported wireless and other rtlwifi changes):
+"iw station dump" shows "rx bitrate: 117.0 MBit/s MCS 14". Reception with
+40 MHz was not tested. On Linux 7.4 this is compile tested only.
 
-Protect sk->sk_user_data with RCU in the GPRS socket callbacks (safe
-because unregister_netdev() waits for an RCU grace period via
-synchronize_net() before freeing the netdev private data), order
-callback updates with rcu_assign_sk_user_data() and WRITE_ONCE(), and
-keep pn->ifindex, sock_hold(), and the detach check under lock_sock(sk).
-
-Found by static analysis and verified with a concurrent AF_PHONET
-loopback reproducer under KASAN.
-
-Fixes: 02a47617cdce ("Phonet: implement GPRS virtual interface over PEP socket")
-Signed-off-by: Bin Luo <luob87709@gmail.com>
+Fixes: b1a3bfc97cd9 ("rtlwifi: rtl8192ee: Move driver from staging to the regular tree")
+Signed-off-by: Igor Akhmetshin <i.t.akhmetshin@gmail.com>
 ---
- net/phonet/pep-gprs.c | 82 ++++++++++++++++++++++++++++++-------------
- net/phonet/pep.c      | 13 +++----
- 2 files changed, 62 insertions(+), 33 deletions(-)
+ drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c | 3 +++
+ drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.h | 5 +++++
+ 2 files changed, 8 insertions(+)
 
-diff --git a/net/phonet/pep-gprs.c b/net/phonet/pep-gprs.c
-index 7f68d86..7680c52 100644
---- a/net/phonet/pep-gprs.c
-+++ b/net/phonet/pep-gprs.c
-@@ -18,6 +18,7 @@
- #include <linux/if_phonet.h>
- #include <net/tcp_states.h>
- #include <net/phonet/gprs.h>
-+#include <net/phonet/pep.h>
+diff --git a/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c b/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c
+index 658591b..5ea1024 100644
+--- a/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c
++++ b/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c
+@@ -352,6 +352,9 @@ bool rtl92ee_rx_query_desc(struct ieee80211_hw *hw,
+ 	status->isampdu = (bool)(get_rx_desc_paggr(pdesc) == 1);
+ 	status->timestamp_low = get_rx_desc_tsfl(pdesc);
+ 	status->is_cck = RTL92EE_RX_HAL_IS_CCK_RATE(status->rate);
++	status->is_ht = status->rate >= DESC_RATEMCS0 &&
++			status->rate <= DESC_RATEMCS15;
++	status->rx_is40mhzpacket = status->is_ht && get_rx_desc_bw(pdesc) == 1;
  
- #include <trace/events/sock.h>
- 
-@@ -64,14 +65,17 @@ static void gprs_writeable(struct gprs_dev *gp)
- 
- static void gprs_state_change(struct sock *sk)
- {
--	struct gprs_dev *gp = sk->sk_user_data;
-+	struct gprs_dev *gp;
- 
--	if (sk->sk_state == TCP_CLOSE_WAIT) {
-+	rcu_read_lock();
-+	gp = rcu_dereference_sk_user_data(sk);
-+	if (gp && sk->sk_state == TCP_CLOSE_WAIT) {
- 		struct net_device *dev = gp->dev;
- 
- 		netif_stop_queue(dev);
- 		netif_carrier_off(dev);
- 	}
-+	rcu_read_unlock();
+ 	status->macid = get_rx_desc_macid(pdesc);
+ 	if (get_rx_status_desc_pattern_match(pdesc))
+diff --git a/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.h b/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.h
+index 4c6cf4f..bd51dfe 100644
+--- a/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.h
++++ b/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.h
+@@ -435,6 +435,11 @@ static inline int get_rx_desc_rxmcs(__le32 *__pdesc)
+ 	return le32_get_bits(*(__pdesc + 3), GENMASK(6, 0));
  }
  
- static int gprs_recv(struct gprs_dev *gp, struct sk_buff *skb)
-@@ -137,23 +141,41 @@ drop:
- 
- static void gprs_data_ready(struct sock *sk)
- {
--	struct gprs_dev *gp = sk->sk_user_data;
-+	struct gprs_dev *gp;
- 	struct sk_buff *skb;
- 
- 	trace_sk_data_ready(sk);
- 
--	while ((skb = pep_read(sk)) != NULL) {
--		skb_orphan(skb);
--		gprs_recv(gp, skb);
-+	rcu_read_lock();
-+	gp = rcu_dereference_sk_user_data(sk);
-+	if (gp) {
-+		while ((skb = pep_read(sk)) != NULL) {
-+			skb_orphan(skb);
-+			gprs_recv(gp, skb);
-+		}
- 	}
-+	rcu_read_unlock();
- }
- 
- static void gprs_write_space(struct sock *sk)
- {
--	struct gprs_dev *gp = sk->sk_user_data;
-+	void (*write_space)(struct sock *sk) = NULL;
-+	struct gprs_dev *gp;
- 
--	if (netif_running(gp->dev))
--		gprs_writeable(gp);
-+	rcu_read_lock();
-+	gp = rcu_dereference_sk_user_data(sk);
-+	if (gp) {
-+		if (netif_running(gp->dev))
-+			gprs_writeable(gp);
-+	} else {
-+		/* Pairs with rcu_assign_sk_user_data() in gprs_detach(). */
-+		smp_rmb();
-+		write_space = READ_ONCE(sk->sk_write_space);
-+	}
-+	rcu_read_unlock();
++static inline int get_rx_desc_bw(__le32 *__pdesc)
++{
++	return le32_get_bits(*(__pdesc + 4), GENMASK(5, 4));
++}
 +
-+	if (write_space && write_space != gprs_write_space)
-+		write_space(sk);
- }
- 
- /*
-@@ -243,7 +265,7 @@ int gprs_attach(struct sock *sk)
- 	static const char ifname[] = "gprs%d";
- 	struct gprs_dev *gp;
- 	struct net_device *dev;
--	int err;
-+	int err, ifindex;
- 
- 	if (unlikely(sk->sk_type == SOCK_STREAM))
- 		return -EINVAL; /* need packet boundaries */
-@@ -273,18 +295,22 @@ int gprs_attach(struct sock *sk)
- 		err = -EINVAL;
- 		goto out_rel;
- 	}
--	sk->sk_user_data	= gp;
-+	sock_hold(sk);
- 	gp->old_state_change	= sk->sk_state_change;
- 	gp->old_data_ready	= sk->sk_data_ready;
- 	gp->old_write_space	= sk->sk_write_space;
--	sk->sk_state_change	= gprs_state_change;
--	sk->sk_data_ready	= gprs_data_ready;
--	sk->sk_write_space	= gprs_write_space;
-+	rcu_assign_sk_user_data(sk, gp);
-+	/* Ensure sk_user_data is published before installing callbacks. */
-+	smp_wmb();
-+	WRITE_ONCE(sk->sk_state_change, gprs_state_change);
-+	WRITE_ONCE(sk->sk_data_ready, gprs_data_ready);
-+	WRITE_ONCE(sk->sk_write_space, gprs_write_space);
-+
-+	ifindex = dev->ifindex;
-+	WRITE_ONCE(pep_sk(sk)->ifindex, ifindex);
-+	netdev_dbg(dev, "attached\n");
- 	release_sock(sk);
--	sock_hold(sk);
--
--	printk(KERN_DEBUG"%s: attached\n", dev->name);
--	return dev->ifindex;
-+	return ifindex;
- 
- out_rel:
- 	release_sock(sk);
-@@ -294,14 +320,22 @@ out_rel:
- 
- void gprs_detach(struct sock *sk)
+ static inline int get_rx_status_desc_pattern_match(__le32 *__pdesc)
  {
--	struct gprs_dev *gp = sk->sk_user_data;
--	struct net_device *dev = gp->dev;
-+	struct gprs_dev *gp;
-+	struct net_device *dev;
- 
- 	lock_sock(sk);
--	sk->sk_user_data	= NULL;
--	sk->sk_state_change	= gp->old_state_change;
--	sk->sk_data_ready	= gp->old_data_ready;
--	sk->sk_write_space	= gp->old_write_space;
-+	gp = sk->sk_user_data;
-+	if (!gp) {
-+		release_sock(sk);
-+		return;
-+	}
-+	dev = gp->dev;
-+
-+	WRITE_ONCE(sk->sk_state_change, gp->old_state_change);
-+	WRITE_ONCE(sk->sk_data_ready, gp->old_data_ready);
-+	WRITE_ONCE(sk->sk_write_space, gp->old_write_space);
-+	rcu_assign_sk_user_data(sk, NULL);
-+	WRITE_ONCE(pep_sk(sk)->ifindex, 0);
- 	release_sock(sk);
- 
- 	printk(KERN_DEBUG"%s: detached\n", dev->name);
-diff --git a/net/phonet/pep.c b/net/phonet/pep.c
-index bd1cdd0..b29ee9b 100644
---- a/net/phonet/pep.c
-+++ b/net/phonet/pep.c
-@@ -768,7 +768,6 @@ static void pep_sock_close(struct sock *sk, long timeout)
- 	sk->sk_state = TCP_CLOSE;
- 
- 	ifindex = pn->ifindex;
--	pn->ifindex = 0;
- 	release_sock(sk);
- 
- 	if (ifindex)
-@@ -1044,16 +1043,12 @@ static int pep_setsockopt(struct sock *sk, int level, int optname,
- 			err = -EPERM;
- 			break;
- 		}
-+		release_sock(sk);
- 		if (val) {
--			release_sock(sk);
- 			err = gprs_attach(sk);
--			if (err > 0) {
--				pn->ifindex = err;
-+			if (err > 0)
- 				err = 0;
--			}
- 		} else {
--			pn->ifindex = 0;
--			release_sock(sk);
- 			gprs_detach(sk);
- 			err = 0;
- 		}
-@@ -1087,11 +1082,11 @@ static int do_pep_getsockopt(struct sock *sk, int optname, sockopt_t *opt)
- 
- 	switch (optname) {
- 	case PNPIPE_ENCAP:
--		val = pn->ifindex ? PNPIPE_ENCAP_IP : PNPIPE_ENCAP_NONE;
-+		val = READ_ONCE(pn->ifindex) ? PNPIPE_ENCAP_IP : PNPIPE_ENCAP_NONE;
- 		break;
- 
- 	case PNPIPE_IFINDEX:
--		val = pn->ifindex;
-+		val = READ_ONCE(pn->ifindex);
- 		break;
- 
- 	case PNPIPE_HANDLE:
--- 
-2.43.0
-
-
-
+ 	return le32_get_bits(*(__pdesc + 3), BIT(29));
