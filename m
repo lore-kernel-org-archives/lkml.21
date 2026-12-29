@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798555480;
-	b=lPjzokI/Nd0Xxy22LJb/NgGfRtgAPGi9CkSDG3ehUZ+j4FUzGPkn2x677KzGAcxqNdQu
-	 r6DajmkBLs9MqIkRU6fkz8QbJcOgtcnOpKWdpI14OzQhoF+oKBG5awQ7r/fGmBJgbX68v
-	 3KMsv7pJU5RgH2YZ+FV6rTAw48BzoKOoxp8J1F+DjSx8ao4EocoG6HdOtRrRxTciQdhqe
-	 CzasMU7R+EsJkBYbthXkDHUNdfYDAShWBLontS1yJRfjl12GI2Ex3DI4rxr07g95p88k9
-	 Rrx7CgyOEV4SdewzcrlebUf5vAxT059CE6J8lPLYgFX+FwO0Ofa+UgkWoZMXA+Gne9Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798555480;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TZ+jStLgjKfi7cA0/rcwpu4QGerFEcH7bKcyZQBsEo4=;
-	b=gwrT2Def6jOmMtmBVIgrPcszfeBGdU04J5eKwmXN0ZNyQj/u1sKLPG74F0izTVQ8ILFS
-	 f+g0K7E/dAwLqjLC07JfzpONd1skBJ9ncoxNFiTMdgmFIbNp+vl231k74Hm1Kah3PpU/j
-	 9gGLgn2SS6m66+ZinOaJrpnB/EYrI6r8010QEOiT96nrVah//DwjDSad41qqTpHrdRogy
-	 J9bjUlsCeraXRJEcXWNmEWS2mbULTRxTSZORUAlqxERNlEPVoTFIaDnatGvhMPFAQak8D
-	 NW+mR+LgHfUJiX2kUVNW8vLWgSNcjf4mjdHNMbWQlGlHzgoqzjVLpxPJQDDtjaPvSew==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WgLrmhQJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798555599;
+	b=BJWj7k34tHm6VgNCK6DYi98WYMm7M2I4sKNK6GonbKzkZ+l8lcGLdx4zW/yhPqJLaBtT
+	 uiCvToKyA3Dv32FDpvOM5LaI9cQk8UJvsFxgmTfDU3aJg2Nwmpfs3EFhFeGMckGlQwW6w
+	 RYV0G3F7wwjjyzjEDwFkHIpEanJdiRXYgxJHnX9LO8NRQaLKrj8NOxaJe12+yukKCzqCb
+	 Q0z9xJBa434C/zplP1uKXDCf3m+pt8fPdm0zUcDqgTGRmuHZqxDHwNixnaGfuDOba5g4C
+	 rzNfYFChPjnfA3+xnWvqcYdTIFBmSGx+S8f8qwQ9GTjMZolWVCCY/lRBjnkgz0/zcIQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798555599;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=EQNGirgKwzUbsd4OOQA2xF2PaKmSkgfnH3uye1Kgn3s=;
+	b=ObWGWk1dFdztQj0uEIif9xC29gEIp1ZwEGd8R3yBVmSNWa8LiuYFXo4jwHcPveM71MWw
+	 aqojlK6pGUeDaM7iwb3T/wFpwV/gkhP4cOFQs7o8Ik5ENfGt3w7qHbIIFt21xTfB9A1iw
+	 HiHIlwYch+9Yo1Rc2gHAA/Ox/kPJ+3sAACBjvDemnLEbef5CAXOWnkNp0+okO0hW3vWY7
+	 eFz2Oja18WMaIavLi4EpkZiuQ4P8sQYHcrB8YMWbEFbfG9hZvkO/d1EU7/aw6RpGkC/08
+	 mO46FLHEGXX0HIRUTZOj2elgUu/7h5PPTi1fZT8PXlFTeYEOXEI9ZN6EZHScEd3eGZw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HuGlg5Ki;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EB89606A335;
-	Tue, 29 Dec 2026 14:44:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2EFD606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 14:46:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WgLrmhQJ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798555480;
-	b=f5/64mSrrPFIYR7KdG332sHCIeWezTHMpYOxrz3vWti0AwC1wNX9e+PmyRjRr/wyvjUZ
-	 wb2uvoWDpWCc+XJY6PtQe8dbNRBfkaccRd0ikFenwq2TCCaUydjEan+epCfi0F6CeYgdg
-	 W11+GfZC7AJYvldrgSJrq4ojxya/xvPygO8Z4tSkDYtLT4D/cQC0JKWrdR9RbcXM89yW2
-	 cg0uI1aBR8AC2i/Xyzrcwhtn1KJbH4TOMsZsSh/ScQs/FYdWD9DW0ZVZQypV1G49zKUSR
-	 0uiF1ucJOXYx0ga/c2wI4LKv1FWeRmbjR019aItQ2mQOGS+vPZmdElemX5qwdUP51uA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798555480;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TZ+jStLgjKfi7cA0/rcwpu4QGerFEcH7bKcyZQBsEo4=;
-	b=HOGoUjKSqd73zFeHlY4CKqO8w4eqqbRUUyQqyRuuv9K+j55LiQ2eOkYb/iJFQhWM4aN+
-	 Bl3QHFfyeM+doC7JmIID9JNg4eNZ8CQLLc66/2UMgW5Z9TCDk+clfvttiWfyGGa42r7G2
-	 pfvjqN6xWGeo1OUZSsQoekTbXqJHJ7+FojcSrD7qUy5uY+z95oqdWYx/qVwkmWqaUdTPe
-	 snFCUD9h9UrR5D6At+tI8aLmAMHIXcm/GuW/L0ZfrWbEbIyWkIlSzm0mGJSTRi90SWyxv
-	 N9AvVMwFR+AQZffcOp63bo+campD1Q3/KSnWKxaIOjdfLJWPAJai2e/MimTWkYJtR7A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 10A561F000D9;
-	Tue, 29 Dec 2026 14:44:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HuGlg5Ki
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FE1D1F000D9;
+	Tue, 29 Dec 2026 14:46:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798555480;
-	bh=TZ+jStLgjKfi7cA0/rcwpu4QGerFEcH7bKcyZQBsEo4=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=WgLrmhQJAaMyKtTQaLUkxol4kQ95bTHoO4/ag1QiA9LNAL/mXOgaVv681kW/ZkxH+
-	 hvqK4nKqCku32OP96JYpI2f/rrZjNPQElnY7fIbMfVNvbEPnSf1M3wuykV30camLLt
-	 qQpBLQAZKR+mKnM9ge4x1JTFpot40QKQ6tOVbK+3zFV2b2rkVeDvFSV1fVDBGLrKy2
-	 QTKxL/AimzpF4HQwybdoF+3V4BZnQeZYR+CbpxaWMZ2TjU9wgYch4TWAK+uNQfoZw2
-	 6XC6gkkpixXGjeTDRzo5OInwyBuBueyxKWuTqpZ2nRX2F3WI7FevXi80XR9QZYkOyN
-	 /SDF7vQtLRlsw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9511A586D9;
-	Tue, 29 Dec 2026 14:44:39 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Tue, 29 Dec 2026 14:44:37 +0000
-Subject: [PATCH v2] usb: gadget: uvc: do not make configfs attributes
- world-writable
+	s=k20260515; t=1798555598;
+	bh=EQNGirgKwzUbsd4OOQA2xF2PaKmSkgfnH3uye1Kgn3s=;
+	h=Date:From:To:Cc:Subject;
+	b=HuGlg5Ki3z9fgZzDO5NxURjRuE2KbHILbFwEVZFA+lvwxrSEdTtcLa7tNn86zFLTZ
+	 yIkVuI9sAqd8wCXwMfb4GYlKBlpN8fDkuWUxWDHI3JACX1GyyFgl240HTcnn6T4r4z
+	 qQhS53Kzlbgi5jofcpBxzrZ/J69FHI8c29SpFv6wyWXs/z2rIsPbFQbE8YWuQCyySR
+	 q1Zf+rJKPdlqMysKq8fCp54PzTFRlEV+DIP31PB+PnEqiEIzM2Y2TqDUht6rcwU6xB
+	 tJn2K+t5/A89d83/nsGjklyNIsh0K4n3wnDTO8mIUJf91kz4XIUYdXfARyIk9NFx9i
+	 rzUvvZV4wU75Q==
+Date: Tue, 29 Dec 2026 14:46:32 +0000
+From: Daniel Thompson <danielt@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Jason Wessel <jason.wessel@windriver.com>, linux-kernel@vger.kernel.org,
+	Douglas Anderson <dianders@chromium.org>,
+	Fang Xieyan <fangxy@xiaopeng.com>,
+	Xionggui Chen <chenxionggui@lanxincomputing.com>,
+	Chris Mason <mason@kernel.org>, Alex Kazinsky <a.kazinsky@ideco.ru>
+Subject: [GIT PULL] kgdb changes for v7.5
+Message-ID: <azPHyATwZZ0eSnvX@aspen.lan>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,93 +58,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-usb-uvc-configfs-perm-v2-1-c2dec0c803ae@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBREr0K6toQWRHHlPQyLUn/hY6Ckn1YJ4
- e4WPICZ1Utm5q2MwCEQuyUrcxCQ0I4R5ClhulNjCxyfkZnMZCmkzLmnhvugubajwdYQn8ANvMn
- BZJmpzFVeWNxODgx+jt9H/WPyTQ963s/2Roc0W7cc4iD23j9HEDymKotCq0Kdhbn3agAi9V7Ap
- dqm/sXqbdu+JQhf0dQAAAA=
-X-Change-ID: 20261223-usb-uvc-configfs-perm-b3ef00f9f827
-To: Neill Kapron <nkapron@google.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Keisuke Tsukuda <tkdkei@outlook.jp>, 
- James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798555479; l=2491;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=5jSrONUWnIac9gM3jTmUmXKohkukWuxXXzfaoVsHaYY=;
- b=RoF1in6AhV99nvCrCMmXnQqypjqLXRLSUaAso7hURjqjH8pvMhOtFD2ouFfn0HAiXubGUGCdc
- ZY1g1xnI9SWD7SPMkc+yG/tYxRfawZ4291jsRqyhCPBOtar1a2uKk7D
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-From: James Sawyer <james@jamessawyer.co.uk>
+The following changes since commit 87b69755cfd30f028f8f8822a7f1ea88036f7d88:
 
-Commit 27681abc4295 ("usb: gadget: uvc: fix permissions of configfs
-attributes") restored write access to the UVC_ATTR() attributes with
-S_IWUGO instead of S_IWUSR, so every one of them has been mode 0666
-since. configfs directories are 0755, so any local user can rewrite the
-descriptors of a UVC function that root has set up but not yet bound:
-the control header, the processing unit, camera and output terminal
-fields, and the format, frame and color matching attributes. The host
-sees the result the next time the gadget is bound.
+  Linux 7.4 (2026-12-20 12:38:16 -0800)
 
-For example, on a stock 7.0 kernel with a uvc.0 function created by
-root:
+are available in the Git repository at:
 
-  $ cd .../uvc.0/control/terminal/camera/default
-  $ sudo -u nobody sh -c 'echo 0 > bmControls'; cat bmControls
-  0 0 0
+  git://git.kernel.org/pub/scm/linux/kernel/git/danielt/linux.git/ tags/kgdb-7.5-rc1
 
-Use 0644, which matches CONFIGFS_ATTR() and every other configfs
-attribute in the tree. sysfs rejects other-writable attributes at
-build time with VERIFY_OCTAL_PERMISSIONS().
+for you to fetch changes up to 2a76ad66546fd370d22792de7958064bc92b5991:
 
-Fixes: 27681abc4295 ("usb: gadget: uvc: fix permissions of configfs attributes")
-Cc: stable@vger.kernel.org
-Tested-by: Keisuke Tsukuda <tkdkei@outlook.jp>
-Reviewed-by: Keisuke Tsukuda <tkdkei@outlook.jp>
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
----
-Found while auditing other-writable kernel interfaces with LLM
-assistance; reproduced as uid nobody on a stock 7.0 kernel.
----
-Changes in v2:
-- Changelog: the streaming header attributes are read-only and not
-  affected (Keisuke Tsukuda). No code change.
-- Add Tested-by and Reviewed-by from Keisuke Tsukuda.
-- Link to v1: https://patch.msgid.link/20261223-usb-uvc-configfs-perm-v1-1-19644ca4a51f@jamessawyer.co.uk
----
- drivers/usb/gadget/function/uvc_configfs.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+  kgdb: Warn against sharing the console UART with nokgdbroundup (2026-12-28 14:09:57 +0000)
 
-diff --git a/drivers/usb/gadget/function/uvc_configfs.c b/drivers/usb/gadget/function/uvc_configfs.c
-index 70a1415ea401..1f58291eb23d 100644
---- a/drivers/usb/gadget/function/uvc_configfs.c
-+++ b/drivers/usb/gadget/function/uvc_configfs.c
-@@ -24,7 +24,7 @@
- #define UVC_ATTR(prefix, cname, aname) \
- static struct configfs_attribute prefix##attr_##cname = { \
- 	.ca_name	= __stringify(aname),				\
--	.ca_mode	= S_IRUGO | S_IWUGO,				\
-+	.ca_mode	= 0644,					\
- 	.ca_owner	= THIS_MODULE,					\
- 	.show		= prefix##cname##_show,				\
- 	.store		= prefix##cname##_store,			\
+----------------------------------------------------------------
+kgdb patches for 7.5
 
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261223-usb-uvc-configfs-perm-b3ef00f9f827
+Another small but useful set of kgdb improvements this cycle.
 
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
+- Fix an overflow during CPU enumeration with high core counts
+  (109+) by introducing paged replies (Christian Aurich Zanettini
+  Martins)
+- Add sanity checks when choosing the number of BYTESPERWORD to be
+  included in memory dump (Alex Kazinsky)
+- Improve protocol conformance by permitting zero-length packets
+  which gdb uses to probe feature support. This work also includes
+  work to suppress calling of cache maintenance functions for
+  zero-length blocks of memory (Fang Xieyan)
+- Fix a use-after-free when a task is in the late stages of cleanup
+  and no longer has a parent (Chris Mason)
+- Improve the comments that better describe the known limitations
+  of a debug-the-debugger option called nokgdbroundup (Xionggui
+  Chen)
 
+Signed-off-by: Daniel Thompson (RISCstar) <danielt@kernel.org>
 
+----------------------------------------------------------------
+Alex Kazinsky (1):
+      kdb: Reject non-positive BYTESPERWORD before division
+
+Chris Mason (1):
+      kdb: don't read the parent of a reaped task
+
+Christian Aurich Zanettini Martins (1):
+      kgdb: Fix buffer overflow in the qfThreadInfo packet handler
+
+Fang Xieyan (2):
+      kgdb: Skip cache maintenance for a zero-length memory write
+      kgdb: Fix rejection of zero-length 'M' and 'X' packets
+
+Xionggui Chen (1):
+      kgdb: Warn against sharing the console UART with nokgdbroundup
+
+ kernel/debug/debug_core.c   |  6 ++++--
+ kernel/debug/gdbstub.c      | 49 ++++++++++++++++++++++++---------------------
+ kernel/debug/kdb/kdb_main.c |  6 +++++-
+ 3 files changed, 35 insertions(+), 26 deletions(-)
