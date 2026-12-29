@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798571829;
-	b=DkclPJT3j9maQNYCbM74cUpLR+KQ8+aZ1VGh8ROwkGvYoRRlVtx6lTUtPSq75lD36fKd
-	 AN/vV05MPH7V0zjNxy1z2TPWVtbKUTd80WSRN6+znb+7QAxqHSFTCrM4/SMQML/KvrqQE
-	 BqOl8xWO2+T/My/gtRIU3cldSxBiFlilxX77HZctG50hIR+B+mV7hqyV4gmVSJBDq3g3E
-	 dKyYAjvnlSA0R7SjiFuk8C4U46FIuz+Z5W3W14U3vfLrxYT+LwrVJLp5xJFsZ1ORNLkg9
-	 O4Xw+MW2g8K2kXTHfSpJuOwHR8XmXEppdVFYMWUlNrUhLpsFIFaHp3vVY8Sl1+t+mPw==
+	t=1798571833;
+	b=KrWfHU/Yc4vnMc4jjRam1bbu2BBQ+VO5TPyWaftGpxasGFQLvVp0pxUgXdYoEsecHrKe
+	 3bBBRhY7LTHDzPZsznLXBbggJ5vcNrhrcnkA3gK4W52kOkEZ+TT6y4elVfRbWmUF0vvpg
+	 EdRPs2cv3RbcVjb4Jd9kVuy0C0d93bTDhIcqVo1V4FmueECU/Fjw7+/m+OoX03KTeDUOM
+	 AcQsctRBqfZulerqXFLtEQAaDh2CC7hHFY+OkR+aA39Pu/Dy77s2BCUiv0iYLB/WUeMoo
+	 XIuue3F9hvGxrV9yVqqZkhnReRXXJVAG3M+ph2doNj9ONeS+X7INinTscQ2lZjkJY9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798571829;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798571833;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=O8HECNU/fVikyStn27lh7+mVK/uC0oRIKCA0UMeDfA0=;
-	b=yzg548VIUu88Evo4jHqkLJ2k57uktIv4qZ2Q0GwgQQsaX/7XbTMX/3JbGuCYdN9f3HAe
-	 MPVVT6aFSOYCUzOU6KLmUl7uRgdhj9fm4e982YvXLToeveunSkMn8q5FrowogsYZmBtUs
-	 8S8O00Y3pJMzn3cxdQ2EjdZ9t3yS/m+d6qT2/qXhRtdMjBT45844dExXMVu1pOdqZy9zD
-	 LWD7BEFlThTx+ObpfrqLmssQGLGqbxtpfkjzoaUm4BPJrfwLyYa2Jnf/Mcm6WMMBs1E8e
-	 g732M+6gDMn2Ncczu/0ZYfY9iRI+NDW/WffP2+8B3DpuPqQgy630yfBUhMojLnyjyVw==
+	bh=FJsr70EWMx6MlaGhV/3QaKAlAOTZk+5fu7EW+LM18M4=;
+	b=HRPAIfgz59GNSP/rYo2VOJjIr62xFazWd544gkoYyUzAuumgpvAIU9QYVeKajgqm3BOr
+	 y5bhVEj5cpRRH8tbdRWNGrLmZ/HZEjJHhS0K1iScymzjGWOo8uOzGY0ZQPtYTO1g15bfB
+	 GcQIW0kzA42yyP79DYWMNn0m7/fZow90lwNCa5Vjm6PfeGiNtc71ul3Rk9amwV3LgyELy
+	 JC4lLsa+KwyKROW3fm5EiYUlqBqja3K9FmJ9WsHyWTYoXcWH3Yf0IDV4WUZSjMQ/ong7d
+	 UNpfR/2SnWPAq0NwqoQMog3O3bKyEoS0oaLwjjVUriwS2JDLRT4OL7gq3GY1X79uMNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLfH4ECP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LLvJn0es;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3476160A3830;
-	Tue, 29 Dec 2026 19:17:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3496B607F6F4;
+	Tue, 29 Dec 2026 19:17:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLfH4ECP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B42AB1F00AF4;
-	Tue, 29 Dec 2026 19:17:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LLvJn0es
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A90F01F000D9;
+	Tue, 29 Dec 2026 19:17:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798571829;
-	bh=O8HECNU/fVikyStn27lh7+mVK/uC0oRIKCA0UMeDfA0=;
+	s=k20260515; t=1798571833;
+	bh=FJsr70EWMx6MlaGhV/3QaKAlAOTZk+5fu7EW+LM18M4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aLfH4ECPlwzyTurINwI7RhksKO/nTwgf9PJOZf+/DBdGGoDcok5G1PB2kETaVfwt2
-	 BFJSucbAgy/HuUdx4ZlX//nxLz8KGwiLROb/gqpAB0BbPiFdy6BJRrGFaP1mXQY8/x
-	 Kn3cNSDtZIsP5MqnyPHrSOKlre7QZI2BIrz7JaKmcGsZXmjgfdyiIpYSnqt//ni5Ze
-	 rO0Eq6vnY2/juB9M37d3ZAcsQHuOH8D+YqID/im5wI98HEhjE6lYYHl6ncIpZsndgx
-	 iwdTPvbW62vASCC+6WXKrTl3uX9QyHaGYjEIN8qFyrdgMxT2rrSRNuwxYprAFY2J7R
-	 jn6+9qdtXWxQQ==
+	b=LLvJn0esJMGtcReo+U6afd8EW6VRF8JTHLvb6o7kY43FqbWMEbsLFC94nBdLYUUhC
+	 oajrJFsSikcupejDvxCPe/Mg2Bo4k0C3Jqdb6Z46DzqsJtG0qwQuDH05DTqcYo9YlL
+	 eaQZJPJCGNUjToc5q2JTE8eSNK9fbsVEThZ7O9sghJS4xyX42Xn9/MB605/7cg3COA
+	 iiikkJyD7YWtC9uoYOF0YytnjkdLEQT1WIS/uC4BErwCwf2wAbH2KJKSTenrohpCrt
+	 0izgz4kmmIV1sBGNu3ZkSaw5NOF8j7R5J0PvjuHdbJ4so8KFW53Qz5+WMh6h+bRcDh
+	 mCcHtn+UcddzQ==
 From: Yosry Ahmed <yosry@kernel.org>
 To: Sean Christopherson <seanjc@google.com>
 Cc: Paolo Bonzini <pbonzini@redhat.com>,
@@ -48,9 +48,9 @@ Cc: Paolo Bonzini <pbonzini@redhat.com>,
 	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Yosry Ahmed <yosry@kernel.org>
-Subject: [PATCH 10/28] KVM: selftests: Tighten instruction count assertion in svm_pmu_host_guest_test
-Date: Tue, 29 Dec 2026 19:16:26 +0000
-Message-ID: <20261229191644.694646-11-yosry@kernel.org>
+Subject: [PATCH 18/28] KVM: selftests: Test vCPU migration across CPUs in pmu_exits_test
+Date: Tue, 29 Dec 2026 19:16:34 +0000
+Message-ID: <20261229191644.694646-19-yosry@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261229191644.694646-1-yosry@kernel.org>
 References: <20261229191644.694646-1-yosry@kernel.org>
@@ -65,38 +65,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Assert that counters which should be counting count at least the
-instructions in the measured loop, instead of only checking for a
-non-zero count.  The latter passes even if a counter misses the loop
-entirely, e.g. if it only counts the RDMSRs used to read the counters.
+Extend pmu_exits_test to verify that vCPU migration across physical CPUs
+preserves live guest PMU state across PIO exits, for both mediated and
+legacy vPMUs.
 
-Opportunistically print the index of the counter on failure.
+Pin the vCPU to alternating CPUs on every PIO exit while guest counters
+are actively counting instructions and branches retired, and verify that
+the guest's counts remain accurate across migrations.  Skip the migration
+subtest if fewer than two online CPUs are available.
 
 Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 ---
- tools/testing/selftests/kvm/x86/svm_pmu_host_guest_test.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../selftests/kvm/x86/pmu_exits_test.c        | 32 ++++++++++++++++++-
+ 1 file changed, 31 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/kvm/x86/svm_pmu_host_guest_test.c b/tools/testing/selftests/kvm/x86/svm_pmu_host_guest_test.c
-index 3f743dbaf851f..a5fba3a1dd124 100644
---- a/tools/testing/selftests/kvm/x86/svm_pmu_host_guest_test.c
-+++ b/tools/testing/selftests/kvm/x86/svm_pmu_host_guest_test.c
-@@ -77,9 +77,13 @@ static void assert_pmc_counts(uint64_t *deltas, unsigned int expected_counting)
- 
- 	for (i = 0; i < NR_PMCS; i++) {
- 		if (expected_counting & BIT(i))
--			GUEST_ASSERT_NE(deltas[i], 0);
-+			__GUEST_ASSERT(deltas[i] >= LOOP_INSNS,
-+				       "PMC %d: expected >= %u, got %lu",
-+				       i, LOOP_INSNS, deltas[i]);
- 		else
--			GUEST_ASSERT_EQ(deltas[i], 0);
-+			__GUEST_ASSERT(!deltas[i],
-+				       "PMC %d: expected 0, got %lu",
-+				       i, deltas[i]);
- 	}
+diff --git a/tools/testing/selftests/kvm/x86/pmu_exits_test.c b/tools/testing/selftests/kvm/x86/pmu_exits_test.c
+index fb3e52ce3a3fa..cdbd192534f75 100644
+--- a/tools/testing/selftests/kvm/x86/pmu_exits_test.c
++++ b/tools/testing/selftests/kvm/x86/pmu_exits_test.c
+@@ -2,6 +2,9 @@
+ /*
+  * Copyright (C) 2026, Google LLC.
+  */
++#include <sched.h>
++
++#include "kvm_syscalls.h"
+ #include "kvm_util.h"
+ #include "pmu.h"
+ #include "processor.h"
+@@ -203,7 +206,7 @@ static void guest_code(u8 nr_host_gp_counters)
+ 	GUEST_DONE();
  }
  
+-static void test_pmu_exits(u8 nr_guest_gp_counters)
++static void __test_pmu_exits(u8 nr_guest_gp_counters, const int *cpus)
+ {
+ 	u8 nr_host_gp_counters = kvm_pmu_nr_gp_counters();
+ 	unsigned int nr_pio_exits = 0;
+@@ -215,12 +218,17 @@ static void test_pmu_exits(u8 nr_guest_gp_counters)
+ 	vcpu_set_pmu_nr_gp_counters(vcpu, nr_guest_gp_counters);
+ 	vcpu_args_set(vcpu, 1, nr_host_gp_counters);
+ 
++	if (cpus)
++		pin_self_to_cpu(cpus[0]);
++
+ 	for (;;) {
+ 		vcpu_run(vcpu);
+ 		TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_IO);
+ 
+ 		if (vcpu->run->io.port == TEST_PIO_PORT) {
+ 			nr_pio_exits++;
++			if (cpus)
++				pin_self_to_cpu(cpus[nr_pio_exits & 1]);
+ 			continue;
+ 		}
+ 
+@@ -240,6 +248,26 @@ static void test_pmu_exits(u8 nr_guest_gp_counters)
+ 	kvm_vm_free(vm);
+ }
+ 
++static void test_pmu_exits(u8 nr_guest_gp_counters)
++{
++	__test_pmu_exits(nr_guest_gp_counters, NULL);
++}
++
++static void test_pmu_exits_migration(u8 nr_guest_gp_counters)
++{
++	cpu_set_t orig_mask;
++	int cpus[2];
++
++	if (kvm_pick_random_cpus(cpus, 2) < 2) {
++		pr_info("Skipping %s: < 2 online CPUs\n", __func__);
++		return;
++	}
++
++	kvm_sched_getaffinity(0, sizeof(orig_mask), &orig_mask);
++	__test_pmu_exits(nr_guest_gp_counters, cpus);
++	kvm_sched_setaffinity(0, sizeof(orig_mask), &orig_mask);
++}
++
+ int main(int argc, char *argv[])
+ {
+ 	u8 nr_host_gp_counters;
+@@ -260,5 +288,7 @@ int main(int argc, char *argv[])
+ 	if (nr_host_gp_counters > MIN_GP_COUNTERS)
+ 		test_pmu_exits(MIN_GP_COUNTERS);
+ 
++	test_pmu_exits_migration(nr_host_gp_counters);
++
+ 	return 0;
+ }
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
