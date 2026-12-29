@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798511498;
-	b=of38MPfs4RlrvODiMJo18Y6hLjYXebUV8exvrunBCvuO9ltA8FIELBKkQDVGvPzbXb80
-	 3eSlACXfj9iadMEoPEFJBN0H5wmDjAod5XbGIzqwyNu93g+LwtWtI1zn9tZCDE21fXTuN
-	 h9kEqfRBdd2+w3gHSAIYM8WqIGWRd/gEHne28GbQfse4/mQ2GP0UYxPjBN+z2OXmWrcSt
-	 +w0q1uY9qYz/rbq0KklngaT+lVG/Ex34Y8IXAboQsoTulYO4nlYd428HKGYRSqnJfTR4D
-	 rth0hK252/lJyjxBrhPX4qqwNPr55TWwOugvVydqbn/QoMdAHt//QvApDdb0C8KPHPg==
+	t=1798511501;
+	b=OZDHXpuN9K5DzFBifNzMSqPCfA5HYJo47shRFn2ldCRiyhjK9q37JIjq2dHPspYZa4B/
+	 fHQF5Nrzs1Ow7ZUT8ZkENAWZuSK8w+lB0oJcxrakjfYr91Lc6opDZO4eP3rG+3Y5Cvpa7
+	 ue/C6flTjvWH4fBz54absl4A1nPba7qeYVcg9J6KJLM4CbKHY8WmmA07FYhtM7/G6HpSz
+	 TTn9sTNi4mxUc476TNooiC7OCEHKFXXrY37euKh9ozNQ1auC188X0SzHCt6CIBwI1UimO
+	 F1EBmg3FESwXLZ9AzovYSP4qy+HxEKEVzlHF/vKxJpxTYIBvduqZGf49C1TR5Zk+isw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798511498;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798511501;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=At4/8RCxsMTZC60+m/fOKfmsNu5MNvWG9dkKqHBPR+I=;
-	b=PDpPlhVu278w5aHhuGxFTyYQ5zZ5iHBNP7GhVle5vvjPmxtFCoyvJycsTfsBYjkhKm3c
-	 fJtF1XKb+PiLIc1Pjcenb5QptNpzYCK6dtLyb+S/IL9UsAWzdr3UMWAU+BxfGyE1gBVpv
-	 /6t3AFW/gALiMLYQcUzgrZEkhMTKeroiWe7yXjzgyXZOqChoBH7lCx7v1wfTq+OcmsU1V
-	 OTOGXJ3Lk1Inq/2E1QZbfWcjly2TQhBBnGxoLLKnCXEHlcI1FBuP/dwCqleeCRwFz9/FL
-	 wB3gZsnuPWg6wSNs3ioHuH9S4JrX7rEzzl6VKI2gng5nI48ViWkguBjYGgeQdnRgQyg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=rQzSjvFSbQPYa+rLNjZTaIwNrvnSPzm1UMURJpNnpWM=;
+	b=n8ToUWFNbc/Sc2yredVqo2h6qJtv+Pt1TQ9ZV1fcSIUg6l3ByoCfwM3Og+rmu0EFPYZi
+	 6M3YZZNP7ByNovLR9zdVAuD9Dfj8kAthpWk34HgI1xeoRLAcJCNO65rwmChxwNRvFQPLc
+	 KXQ+WmKQAw2wHG3aWjibzTnLTN1YbK7gBbY52nDpOOkhj7Mw9x8EN8WcqRyD3aG71oVew
+	 cgFm0tbXsdMXbnkfeajR9xd0PQTR5npaUO9HOmsIat9l0AOhvq8qdW66EFfqF9JcVyDXo
+	 dqkemJ808JrZZo01L4enRH/+WNK2vmDnx2VpB7JhetReVt9us36lUe54CLLcp3FtfXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Bvb/zo1r";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EkVwr+dG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 932F0606A31F;
-	Tue, 29 Dec 2026 02:31:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AE3B606A691;
+	Tue, 29 Dec 2026 02:31:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bvb/zo1r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 081FD1F000DA;
-	Tue, 29 Dec 2026 02:31:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EkVwr+dG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB9941F000DC;
+	Tue, 29 Dec 2026 02:31:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798511498;
-	bh=At4/8RCxsMTZC60+m/fOKfmsNu5MNvWG9dkKqHBPR+I=;
-	h=From:To:Cc:Subject:Date;
-	b=Bvb/zo1rd4XFdtoe+f2EpU+5oSfJzuQN8y4z0plFe41nMvx6QwrVpkdAXW1F5rgPu
-	 GgMJ2sowu452/AGzNGMIaNeLrTaMPaHhC1RS6BaI72l9X8qPFJgaGgN6uJ8OONveuI
-	 6xXlwlhRr/JaRX02lve6nbnD7Li91oGzwm5+IB3mFwNHa4h3pM+ARjoFrCiR490p7z
-	 /geZ2AScn5jpz5lYoH8UeubBk3+r5KiDEonQ9P6N1mAQj5RStJo5+83Gw3IAMvpbix
-	 7/X3b8xqhx/XwECPk9dqWFZFCUN33ebM4kKCZOgVjWy71ILAvEqiaYV6BQoVEWynj5
-	 ufkXxTip1Xbsw==
+	s=k20260515; t=1798511500;
+	bh=rQzSjvFSbQPYa+rLNjZTaIwNrvnSPzm1UMURJpNnpWM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=EkVwr+dGVvg3obPVIVYFkQzcNFctYJtgwGPFvwVZWSLe3LC0hswLjfqvCIL54hVso
+	 xlhaeC29uCY0ub8tmsNRCI+iHZwqJCd1iDuP5LZW7/+/fKiFf/dVjHxoi9Ls5MqFSp
+	 mNL4ulXDZCJeyxT/oSyKOSTS3AESitFOxs3o7fso0PexOferwD+4jD2rpzzgTPn1Z6
+	 ipRk4kRkWEbyJO3F79dZdiB13i5Y7Gw+kPEVagKpGcEcDqigOmYCRWzK3mpCVHtiUB
+	 wJKFubKih2r81AaeKId8D1jbnmTNbs+yx9mTMwkil4Yde2RNT6EBeTFPQz4FnxEjA1
+	 7SM/tig+8zZaQ==
 From: Chao Yu <chao@kernel.org>
 To: jaegeuk@kernel.org
 Cc: linux-f2fs-devel@lists.sourceforge.net,
 	linux-kernel@vger.kernel.org,
 	Chao Yu <chao@kernel.org>,
-	syzbot+8b85865808c8908a0d8c@syzkaller.appspotmail.com,
-	syzbot+942fb6ce3ac2843a1420@syzkaller.appspotmail.com,
 	stable@vger.kernel.org
-Subject: [PATCH v2 1/6] f2fs: fix to do sanity check on block_count in sanity_check_raw_super()
-Date: Tue, 29 Dec 2026 02:31:32 +0000
-Message-ID: <20261229023131.2696015-7-chao@kernel.org>
+Subject: [PATCH v2 3/6] f2fs: fix to avoid dirtying inode when precaching read extents
+Date: Tue, 29 Dec 2026 02:31:34 +0000
+Message-ID: <20261229023131.2696015-9-chao@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+In-Reply-To: <20261229023131.2696015-7-chao@kernel.org>
+References: <20261229023131.2696015-7-chao@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,184 +64,232 @@ Content-Transfer-Encoding: 8bit
 
 From: Chao Yu <chao@kernel.org>
 
-syzbot reported hung tasks in f2fs_balance_fs() and f2fs_llseek() on
-crafted images whose superblock declares a block_count (e.g. 16384
-blocks) larger than the backing device (5053 blocks / 40427 sectors):
+f2fs_precache_extents() is called from non-write paths that do not hold
+mnt_want_write(): F2FS_IOC_PRECACHE_EXTENTS, f2fs_fiemap() with
+FIEMAP_FLAG_CACHE, and f2fs_file_fadvise() with POSIX_FADV_WILLNEED.
+Inside f2fs_map_blocks() under
+F2FS_GET_BLOCK_PRECACHE, f2fs_update_read_extent_cache_range() updates the
+read extent tree and calls f2fs_mark_inode_dirty_sync() whenever the
+largest extent changes.
 
-  attempt to access beyond end of device
-  loop0: rw=0, sector=88936, nr_sectors = 8 limit=40427
+Because these callers do not hold mnt_want_write(), they are not blocked by
+sb_prepare_remount_readonly() (s_readonly_remount) during RW -> RO remount:
 
-  INFO: task kworker/u8:12:3318 blocked for more than 143 seconds.
-        Not tainted syzkaller #0
-  Workqueue: writeback wb_workfn (flush-7:0)
+  Thread A (remount RO)            Thread B (precache on O_RDONLY fd)
+  ---------------------            ----------------------------------
+  reconfigure_super()
+   sb_prepare_remount_readonly()
+    // s_readonly_remount = 1
+    // SB_RDONLY is NOT set yet
+   __f2fs_remount()
+    sync_inodes_sb(sb)
+    f2fs_sync_fs(sb, 1)
+     // writes CP w/ CP_UMOUNT_FLAG
+                                   f2fs_ioc_precache_extents()
+                                    f2fs_precache_extents()
+                                     f2fs_map_blocks(PRECACHE)
+                                      f2fs_update_read_extent_cache_range()
+                                       __update_extent_tree_range()
+                                        // et->largest_updated == true
+                                        f2fs_mark_inode_dirty_sync()
+                                         // f2fs_readonly(sb) is false
+                                         f2fs_inode_dirtied()
+   __f2fs_remount() returns 0
+   WRITE_ONCE(sb->s_flags, ...|RO)
+
+Without this patch, FI_DIRTY_INODE is left set on a read-only superblock
+after remount completes. When the filesystem is later unmounted
+(sync_filesystem() is skipped because sb_rdonly(sb) is true) or the inode
+is evicted under memory pressure (kswapd / drop_caches),
+f2fs_post_evict_inode() hits f2fs_bug_on(sbi, FI_DIRTY_INODE):
+- with CONFIG_F2FS_CHECK_FS=y, this triggers a kernel BUG/panic:
+
+  ------------[ cut here ]------------
+  kernel BUG at fs/f2fs/inode.c:1010!
+  Oops: invalid opcode: 0000 [#1] SMP KASAN PTI
+  CPU: 1 UID: 0 PID: 335 Comm: precache_extent Not tainted 7.4.0-rc1+ #46
+  RIP: 0010:f2fs_evict_inode+0x14bf/0x1f20
   Call Trace:
    <TASK>
-   __schedule+0x1760/0x5ba0
-   rt_mutex_schedule+0x76/0xf0
-   __rt_mutex_slowlock_locked+0x1f86/0x25f0
-   rwbase_write_lock+0x14c/0x780
-   f2fs_down_write_trace+0x34/0x1f0
-   f2fs_balance_fs+0x5d1/0x810
-   f2fs_write_inode+0x369/0x510
-   __writeback_single_inode+0x6a0/0x1230
-   writeback_sb_inodes+0x9db/0x1aa0
-   __writeback_inodes_wb+0x114/0x250
-   wb_writeback+0x42f/0xad0
-   wb_workfn+0xc98/0x10f0
+   evict+0x354/0x900
+   dispose_list+0xeb/0x1d0
+   evict_inodes+0x397/0x600
+   generic_shutdown_super+0xc2/0x330
+   kill_block_super+0x43/0x130
+   kill_f2fs_super+0x2a4/0x450
    </TASK>
 
-  INFO: task syz.1.23:6086 blocked for more than 143 seconds.
-        Tainted: G        W           syzkaller #0
-  Call Trace:
-   <TASK>
-   __schedule+0x16f3/0x4c20
-   rt_mutex_schedule+0x77/0xf0
-   __rt_mutex_slowlock_locked+0x1e04/0x25e0
-   __rwbase_read_lock+0xbc/0x180
-   down_read+0x127/0x1f0
-   f2fs_llseek+0x1e5/0x1840
-   __x64_sys_lseek+0x155/0x1f0
-   </TASK>
+- with CONFIG_F2FS_CHECK_FS=n, this triggers WARN_ON(1) and falsely marks
+  a healthy filesystem with SBI_NEED_FSCK.
 
-In sanity_check_raw_super(), raw_super->block_count is validated only
-against segment_count and never against the backing block device size.
-On an oversized image, mount succeeds and the main area extends past
-the end of the device. When foreground GC (f2fs_balance_fs() ->
-f2fs_gc()) selects a victim segment beyond the device end, every read
-fails in bio_check_eod(). Because no blocks can be migrated
-(seg_freed == 0) and no write error triggers stop_checkpoint, f2fs_gc()
-loops indefinitely while holding gc_lock (and callers such as
-f2fs_fallocate() hold i_rwsem), hanging writeback, checkpoint, and
-concurrent lseek() threads.
+Precaching read extents is a pure in-memory optimization and should not
+dirty the inode. However, just skipping f2fs_mark_inode_dirty_sync() is not
+enough: once et->largest becomes different from i_ext on disk, GC can
+migrate blocks of i_ext w/o dirtying the inode, then, after the inode is
+reloaded, the stale i_ext makes the file inaccessible, or returns data of
+another file if the old blocks have been reused.
 
-Validate raw_super->block_count against the backing device capacity
-during mount:
-- For single-device mounts, check in sanity_check_raw_super() using
-  bdev_nr_bytes(sb->s_bdev) >> le32_to_cpu(raw_super->log_blocksize)
-  (since sb->s_blocksize_bits is not yet updated at that point).
-  Also check the end of main area in sanity_check_area_boundary(), as
-  segment0_blkaddr plus segment_count can still exceed the device when
-  block_count doesn't.
-- For multi-device mounts, check each device's expected block count
-  against its bdev size and verify raw_super->block_count against the
-  sum of all device capacities in f2fs_scan_devices().
+The same issue exists already if extents are precached on a read-only
+mount, as f2fs_mark_inode_dirty_sync() does nothing there, and then the
+filesystem is remounted as read-write.
 
-Reported-by: syzbot+8b85865808c8908a0d8c@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=8b85865808c8908a0d8c
-Reported-by: syzbot+942fb6ce3ac2843a1420@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=942fb6ce3ac2843a1420
-Fixes: aff063e266cb ("f2fs: add super block operations")
+So, for precache, don't clear et->largest_updated, then the next update of
+the extent tree, which happens before the old blocks can be reused, will
+dirty the inode. Also, don't give up extent cache during precache, since
+later updates will be skipped once FI_NO_EXTENT is set.
+
+Fixes: c4020b2da4c9 ("f2fs: support F2FS_IOC_PRECACHE_EXTENTS")
 Cc: stable@vger.kernel.org
 Signed-off-by: Chao Yu <chao@kernel.org>
 ---
 v2:
-- check the end of main area against device size as well.
+- fix data corruption caused by stale largest extent in v1: leave
+  largest_updated to the next update to dirty the inode.
 
- fs/f2fs/super.c | 57 ++++++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 56 insertions(+), 1 deletion(-)
+ fs/f2fs/data.c         |  4 ++--
+ fs/f2fs/extent_cache.c | 20 ++++++++++++--------
+ fs/f2fs/f2fs.h         |  3 ++-
+ fs/f2fs/file.c         |  4 ++--
+ 4 files changed, 18 insertions(+), 13 deletions(-)
 
-diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
-index d72369f45e61..30f5043ba741 100644
---- a/fs/f2fs/super.c
-+++ b/fs/f2fs/super.c
-@@ -4028,6 +4028,14 @@ static int __f2fs_commit_super(struct f2fs_sb_info *sbi, struct folio *folio,
- 	return ret;
+diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
+index c952c526aa04..97df86e78606 100644
+--- a/fs/f2fs/data.c
++++ b/fs/f2fs/data.c
+@@ -2364,7 +2364,7 @@ int f2fs_map_blocks(struct inode *inode, struct f2fs_map_blocks *map, int flag)
+ 
+ 			f2fs_update_read_extent_cache_range(&dn,
+ 				start_pgofs, map->m_pblk + ofs,
+-				map->m_len - ofs);
++				map->m_len - ofs, true);
+ 		}
+ 	}
+ 
+@@ -2410,7 +2410,7 @@ int f2fs_map_blocks(struct inode *inode, struct f2fs_map_blocks *map, int flag)
+ 			if (map->m_len > ofs)
+ 				f2fs_update_read_extent_cache_range(&dn,
+ 					start_pgofs, map->m_pblk + ofs,
+-					map->m_len - ofs);
++					map->m_len - ofs, true);
+ 		}
+ 		if (map->m_next_extent)
+ 			*map->m_next_extent = is_hole ? pgofs + 1 : pgofs;
+diff --git a/fs/f2fs/extent_cache.c b/fs/f2fs/extent_cache.c
+index 5a944428aca0..e021665ca4d1 100644
+--- a/fs/f2fs/extent_cache.c
++++ b/fs/f2fs/extent_cache.c
+@@ -661,7 +661,8 @@ static unsigned int __destroy_extent_node(struct inode *inode,
  }
  
-+/* sbi->log_blocksize and sb->s_blocksize_bits are not initialized yet */
-+static u64 raw_super_dev_blocks(struct f2fs_sb_info *sbi,
-+				struct f2fs_super_block *raw_super)
-+{
-+	return bdev_nr_bytes(sbi->sb->s_bdev) >>
-+				le32_to_cpu(raw_super->log_blocksize);
-+}
-+
- static inline bool sanity_check_area_boundary(struct f2fs_sb_info *sbi,
- 					struct folio *folio, pgoff_t index)
+ static void __update_extent_tree_range(struct inode *inode,
+-			struct extent_info *tei, enum extent_type type)
++			struct extent_info *tei, enum extent_type type,
++			bool precache)
  {
-@@ -4094,7 +4102,18 @@ static inline bool sanity_check_area_boundary(struct f2fs_sb_info *sbi,
- 			  main_blkaddr, seg_end_blkaddr,
- 			  segment_count_main << log_blocks_per_seg);
- 		return true;
--	} else if (main_end_blkaddr < seg_end_blkaddr) {
-+	}
-+
-+	/* multi-device image is checked in f2fs_scan_devices() */
-+	if (!RDEV(0).path[0] &&
-+	    main_end_blkaddr > raw_super_dev_blocks(sbi, raw_super)) {
-+		f2fs_info(sbi, "MAIN_AREA end (%llu) exceeds device size (%llu blocks)",
-+			  main_end_blkaddr,
-+			  raw_super_dev_blocks(sbi, raw_super));
-+		return true;
-+	}
-+
-+	if (main_end_blkaddr < seg_end_blkaddr) {
- 		int err = 0;
- 		char *res;
+ 	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
+ 	struct extent_tree *et = F2FS_I(inode)->extent_tree[type];
+@@ -800,7 +801,7 @@ static void __update_extent_tree_range(struct inode *inode,
+ 					insert_p, insert_parent, leftmost);
  
-@@ -4255,6 +4274,16 @@ static int sanity_check_raw_super(struct f2fs_sb_info *sbi,
- 		return -EFSCORRUPTED;
+ 		/* give up extent_cache, if split and small updates happen */
+-		if (dei.len >= 1 &&
++		if (!precache && dei.len >= 1 &&
+ 				prev.len < F2FS_MIN_EXTENT_LEN &&
+ 				et->largest.len < F2FS_MIN_EXTENT_LEN) {
+ 			et->largest.len = 0;
+@@ -809,7 +810,8 @@ static void __update_extent_tree_range(struct inode *inode,
+ 		}
  	}
  
-+	/* multi-device image is checked in f2fs_scan_devices() */
-+	if (!RDEV(0).path[0] &&
-+	    le64_to_cpu(raw_super->block_count) >
-+				raw_super_dev_blocks(sbi, raw_super)) {
-+		f2fs_info(sbi, "block_count (%llu) exceeds device size (%llu blocks)",
-+			  le64_to_cpu(raw_super->block_count),
-+			  raw_super_dev_blocks(sbi, raw_super));
-+		return -EFSCORRUPTED;
-+	}
-+
- 	if (__F2FS_HAS_FEATURE(raw_super, F2FS_FEATURE_DEVICE_ALIAS) &&
- 	    (!RDEV(0).path[0] || !RDEV(1).path[0])) {
- 		f2fs_info(sbi, "Device aliasing requires a multi-device configuration");
-@@ -5102,6 +5131,7 @@ static int f2fs_scan_devices(struct f2fs_sb_info *sbi)
- 	unsigned int max_devices = MAX_DEVICES;
- 	unsigned int logical_blksize;
- 	blk_mode_t mode = sb_open_mode(sbi->sb->s_flags);
-+	u64 total_dev_blocks = 0;
- 	int i;
- 
- 	/* Initialize single device information */
-@@ -5174,6 +5204,24 @@ static int f2fs_scan_devices(struct f2fs_sb_info *sbi)
- 		/* to release errored devices */
- 		sbi->s_ndevs = i + 1;
- 
-+		if (max_devices > 1) {
-+			u64 bdev_blocks = bdev_nr_bytes(FDEV(i).bdev) >>
-+					sbi->log_blocksize;
-+			u64 expected_blocks =
-+				((u64)FDEV(i).total_segments <<
-+					sbi->log_blocks_per_seg) +
-+				(i == 0 ?
-+				 le32_to_cpu(raw_super->segment0_blkaddr) : 0);
-+
-+			if (expected_blocks > bdev_blocks) {
-+				f2fs_info(sbi, "Device [%2d] (%s) expected blocks (%llu) exceeds device size (%llu blocks)",
-+					  i, FDEV(i).path, expected_blocks,
-+					  bdev_blocks);
-+				return -EFSCORRUPTED;
-+			}
-+			total_dev_blocks += bdev_blocks;
-+		}
-+
- 		if (logical_blksize != bdev_logical_block_size(FDEV(i).bdev))
- 			sbi->aligned_blksize = false;
- 
-@@ -5201,6 +5249,13 @@ static int f2fs_scan_devices(struct f2fs_sb_info *sbi)
- 			  FDEV(i).total_segments,
- 			  FDEV(i).start_blk, FDEV(i).end_blk);
+-	if (et->largest_updated) {
++	/* for precache, leave largest_updated to next update to dirty inode */
++	if (et->largest_updated && !precache) {
+ 		et->largest_updated = false;
+ 		updated = true;
  	}
-+	if (max_devices > 1 &&
-+	    le64_to_cpu(raw_super->block_count) > total_dev_blocks) {
-+		f2fs_info(sbi, "block_count (%llu) exceeds total device size (%llu blocks)",
-+			  le64_to_cpu(raw_super->block_count),
-+			  total_dev_blocks);
-+		return -EFSCORRUPTED;
-+	}
- 	return 0;
+@@ -970,7 +972,7 @@ static void __update_extent_cache(struct dnode_of_data *dn, enum extent_type typ
+ 		if (__get_new_block_age(dn->inode, &ei, dn->data_blkaddr))
+ 			return;
+ 	}
+-	__update_extent_tree_range(dn->inode, &ei, type);
++	__update_extent_tree_range(dn->inode, &ei, type, false);
  }
+ 
+ static unsigned int __shrink_extent_tree(struct f2fs_sb_info *sbi, int nr_shrink,
+@@ -1079,7 +1081,8 @@ void f2fs_update_read_extent_cache(struct dnode_of_data *dn)
+ }
+ 
+ void f2fs_update_read_extent_cache_range(struct dnode_of_data *dn,
+-				pgoff_t fofs, block_t blkaddr, unsigned int len)
++				pgoff_t fofs, block_t blkaddr, unsigned int len,
++				bool precache)
+ {
+ 	struct extent_info ei = {
+ 		.fofs = fofs,
+@@ -1090,7 +1093,7 @@ void f2fs_update_read_extent_cache_range(struct dnode_of_data *dn,
+ 	if (!__may_extent_tree(dn->inode, EX_READ))
+ 		return;
+ 
+-	__update_extent_tree_range(dn->inode, &ei, EX_READ);
++	__update_extent_tree_range(dn->inode, &ei, EX_READ, precache);
+ }
+ 
+ unsigned int f2fs_shrink_read_extent_tree(struct f2fs_sb_info *sbi, int nr_shrink)
+@@ -1128,7 +1131,7 @@ void f2fs_update_age_extent_cache_range(struct dnode_of_data *dn,
+ 	if (!__may_extent_tree(dn->inode, EX_BLOCK_AGE))
+ 		return;
+ 
+-	__update_extent_tree_range(dn->inode, &ei, EX_BLOCK_AGE);
++	__update_extent_tree_range(dn->inode, &ei, EX_BLOCK_AGE, false);
+ }
+ 
+ unsigned int f2fs_shrink_age_extent_tree(struct f2fs_sb_info *sbi, int nr_shrink)
+@@ -1156,8 +1159,9 @@ static void __drop_extent_tree(struct inode *inode, enum extent_type type)
+ 	write_lock(&et->lock);
+ 	if (type == EX_READ) {
+ 		set_inode_flag(inode, FI_NO_EXTENT);
+-		if (et->largest.len) {
++		if (et->largest.len || et->largest_updated) {
+ 			et->largest.len = 0;
++			et->largest_updated = false;
+ 			updated = true;
+ 		}
+ 	}
+diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
+index cdc603ff8c0a..b662144ed4fd 100644
+--- a/fs/f2fs/f2fs.h
++++ b/fs/f2fs/f2fs.h
+@@ -4921,7 +4921,8 @@ bool f2fs_lookup_read_extent_cache_block(struct inode *inode, pgoff_t index,
+ 			block_t *blkaddr);
+ void f2fs_update_read_extent_cache(struct dnode_of_data *dn);
+ void f2fs_update_read_extent_cache_range(struct dnode_of_data *dn,
+-			pgoff_t fofs, block_t blkaddr, unsigned int len);
++			pgoff_t fofs, block_t blkaddr, unsigned int len,
++				bool precache);
+ unsigned int f2fs_shrink_read_extent_tree(struct f2fs_sb_info *sbi,
+ 			int nr_shrink);
+ 
+diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
+index 6993c3016235..770ffceb532e 100644
+--- a/fs/f2fs/file.c
++++ b/fs/f2fs/file.c
+@@ -887,7 +887,7 @@ void f2fs_truncate_data_blocks_range(struct dnode_of_data *dn, int count)
+ 		 */
+ 		fofs = f2fs_start_bidx_of_node(ofs_of_node(sbi, dn->node_entry),
+ 							dn->inode) + ofs;
+-		f2fs_update_read_extent_cache_range(dn, fofs, 0, len);
++		f2fs_update_read_extent_cache_range(dn, fofs, 0, len, false);
+ 		f2fs_update_age_extent_cache_range(dn, fofs, len);
+ 		dec_valid_block_count(sbi, dn->inode, nr_free);
+ 	}
+@@ -1967,7 +1967,7 @@ static int f2fs_do_zero_range(struct dnode_of_data *dn, pgoff_t start,
+ 
+ 	if (index > start) {
+ 		f2fs_update_read_extent_cache_range(dn, start, 0,
+-							index - start);
++							index - start, false);
+ 		f2fs_update_age_extent_cache_range(dn, start, index - start);
+ 	}
  
 -- 
 2.49.0
