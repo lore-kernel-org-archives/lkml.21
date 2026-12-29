@@ -1,122 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.68
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798552925;
-	b=mMMkVGZKQ5aR1Z2MtItI9SlXh2tPGgqpyQpD8dip5VjrergIV2egKjZQsPvHxT/1KO9+
-	 5Ur7qFUkRABw7HbOeUQ+ik67wzGHJK5Xu5knpXDL6gaDfdhr5aMJfb9f4yeC3egzcwp02
-	 IMRs0WMlCaItpIZfAjzc0OR8KdERWelnxXcpPvV3Hk/8FdsfbnUlzszHiMLy1RLg1qJPn
-	 7iTtSqh/jHE7qYOP5wO2eHJzyXPZX08EOALmQmy67ylYtc+EE/UWbvBpOEkVI2qB9AvID
-	 HpbG6mzclbVf+JX2iunkEwaWM9TS+zaGzF2lLj/6rHjFeuY7F0IEc5cEibHpqBhgexA==
+	t=1798552945;
+	b=jpecDQrzZ5sTv0igJ2dqhfavbiVsyS1ih8SfOoTxmYEIWpHKdSlVjjVJc1k4dn8zOQPi
+	 H+FQP1RjQjBkyHej5A3WJW4i/5NJuA7ygjOa0QcvQ1bnS4CL2b04aQPKem+YeRf9KsZKG
+	 fLuYcFl7dNUa4nYMHk1G+SN530BGd2uxpQhVqx01uP9Iy+q39NMBipAMnMN/7xRk8CIEq
+	 k6AZ1LVccbQ7hHRz46Bef3S6XdKRVx0N2Wlj73fNEaWYOAiPnZBlZWU26Yn0/P+LzTBBh
+	 gXcxJ9LMUNQ1sSwCZvpgJjeIppVVc2mnQi8SASPUFY2OvqcqgBXJQq1M/Ixtopn9udw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798552925;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=G8jwNjskFcnoWnVVOKEJh7u9j9EYzLpwUwt0DGWmAfY=;
-	b=bkBhGuX32PLq7tVDUYdTvVJNZj9OOWY7YaoFCrDJHiyM+EhoZJ/NHRDiFNWiIO3j15G3
-	 s9XOW7W9NJy27FGPX52Pca2h+o+e3mb1FQPGveVErSgXUx9KdrsCiRpMcFFUb6jaI3zAN
-	 VzWWw0eMOni0H0fqugt57duiyxZJnILnX4XNVWPdPVwikU751tBX4NJAh+28FAZxVcOIG
-	 Msgy9Py1NCioyZiKwciuWyyvKu/EbFkC+I/qolakO9FPCCv5WnvIrnzvoaP1yVRt9MHMV
-	 m/i6lL1OtwzaYEB4E+An+ZdfrywBJxFRUdEeCwA74grGJNezTAb9hlvR1/NLuO4nHAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798552945;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=zdWS6DDXUL19V1HoGZHjYIjz5BmTcj11QahN7dOKZbc=;
+	b=qcLlY1ZKHWQdIX70xwyvV+LA56/YUQTCAF10pQJrcyOlpPYdmCvJJ71/mTDFaoO3W9KY
+	 jUuUyZONowlOr2jfzHhkEDTPQZEb0hgb8/2BFg2qFbkXH5e19guwJ4KCLJLcMsoIOt/h6
+	 nnniF6XgCggGAUTWYEZ7FubEcCtStnxGVUjB6iXRPpjqJUdmwaJJcU35h9IL9vbb2OxXT
+	 z92tnY7zLAC7xeweop42vrZCEpYwp8UAlk36/Enevna1fn1JyXxFnwqHBbtG3E14Un5VC
+	 uxZzgNlXt2Dg9nD+Fr8tX2v+fISdCcv8SyT7sAnHmohh3ifnxaFS/PQmRWpVKtkZFPw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="aZ/4V5rs";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.68
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012068.outbound.protection.outlook.com [52.101.43.68])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jr9L4u72;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.50
+Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EA11606A31F;
-	Tue, 29 Dec 2026 14:02:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EA11606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C99B606A686
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 14:02:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C99B606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=aZ/4V5rs
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=lDJ6j3UvjA833ntxqseslRkbENeZSCJ+mH/OtjdDvqC86mEjgT6y28USFxebosSs+xLV5a67DBtTFB2cdHo9lVqylD1JyqfbTl/JKNc4dr2J5Yvb7oIuPmxY1o5pG4KrqFswIL6U8Sr4o6401bWI4oNAd/ARLj1xJo2L3sfojLoJug2D2b6mBNEGV31uRbD2KzmBQAMvhSXHyX4ZK/kjKtKPZgWIAIZGgrwYMAkabIZABMZSxLS9JlTWHl3fGY1ViMxV9UZwIFZkFPGtI6WzkIjOWZl/R0o8Rp0Bi+JalerdePEdfquR1hBQjxhpvg3Strc2Qc2MPQkptVPPzhxuOQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=G8jwNjskFcnoWnVVOKEJh7u9j9EYzLpwUwt0DGWmAfY=;
- b=TpUC9xeAoxKlA0AXUpPFb63YwFkR3CJ10cwYXLveFxhede11HQL+6qdCkWHg2VA+5lkQ5ETPp83PYAhihbM1aWV0zlAAHo9g1joqXYaTOFyrl75x0oIyXo+tIJGlEZhBMcezYKBaMlbJ5fci2NVfF7HYd8Heu9aG4+ufYP1yXskbD3Gct99jp25E/GqsCqu2ADhwOm6adV/c89Qt/RapfL1pLY/H89rVvoAQ6yN2R3MGLZLwQFroVdtXiO36Pp2SPB29GxYXW/byPQqD7LdVhKnhZ33ySKnFo6fuGfoeQSEKMObIRsOy6bNvfCEdyaDr3YXLVfXTOts8SeZsDhOhiw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=G8jwNjskFcnoWnVVOKEJh7u9j9EYzLpwUwt0DGWmAfY=;
- b=aZ/4V5rshokzXHedBthN/46TZ/3Ja2TCncOwKTvJrvf0q/+VTpnlpSAhgOy7JxIS6LfQqJ6qahEtdUCm7CcAzQEZGnN/9HUnUvjoVxbgLV14jsKDr29HT5Z9m+lz6jdLPVa6aVI/mOerexywDGvwKLutfwBk+Vuul/5lwiF6me29cOld1enPjNzTGDwDVbEaCe9Sn0y+kSTWfdJo9N/qc6e7BLkKdSoU2pUtWjbK+W2fm7i1eEubjilMM8LhUKzmverfH/SrluNQj0QseMiRWtfv/8LUes6J7fjFyVEnMbuduF/fci+zNcFiB2FyqJ/VDSFrwN294a4B+wv49IaDKw==
-Received: from PH8PR02CA0005.namprd02.prod.outlook.com (2603:10b6:510:2d0::13)
- by SA3PR12MB078285.namprd12.prod.outlook.com (2603:10b6:806:58d::23) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Tue, 29 Dec
- 2026 14:01:59 +0000
-Received: from BY1PEPF0002696A.namprd05.prod.outlook.com
- (2603:10b6:510:2d0:cafe::62) by PH8PR02CA0005.outlook.office365.com
- (2603:10b6:510:2d0::13) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.8 via Frontend Transport; Tue, 29
- Dec 2026 14:01:59 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.160) by
- BY1PEPF0002696A.mail.protection.outlook.com (10.167.244.154) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.7 via Frontend Transport; Tue, 29 Dec 2026 14:01:59 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 29 Dec
- 2026 06:01:38 -0800
-Received: from kalok-SPC741D16QM3.nvidia.com (10.126.231.37) by
- rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 29 Dec 2026 06:01:22 -0800
-From: Alok Kumar <alkumar@nvidia.com>
-To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
-	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
-	<linux-pci@vger.kernel.org>
-CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
-	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
-	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
-	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
-	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
-	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
-	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
-	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
-	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
-	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
-	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
-	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
-	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
-	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
-	<peter@colberg.org>, <xinmengs@nvidia.com>
-Subject: [PATCH v9 26/29] gpu: nova-core: vgpu: add CeUtils commands
-Date: Tue, 29 Dec 2026 19:24:19 +0530
-Message-ID: <223cd892eb0301261cf23d08bf811ad8ed54d271.1798550026.git.alkumar@nvidia.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1798550026.git.alkumar@nvidia.com>
-References: <cover.1798550026.git.alkumar@nvidia.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jr9L4u72
+Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-681d866374cso5847946d50.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 06:02:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798552944; cv=none;
+        d=google.com; s=arc-20260327;
+        b=CnB7YfJ29/0qEEXKGr9AQiAdF6RHRKAhgHUexhVArmEKTtF9OrAdOF00axpnDFKMm3
+         QtiVW1ZmBLy1CbIkEYU186hSHJkgKLyY0F6xzPlYgsFor/rhH4UOtcuzO4F/dp4FKKSa
+         lRLX+lMT1n5ImR/yLVwJwZjBKrG75aFnF/+UtUav7tlTZeQ3gvPVTonggCrTxRzlOi2s
+         omgPGGmp2+2BeypcI/yOsMZ4j1/hcUyU7hbdLg6P9qyMsk6GCzhg+vMOkG5fHUIsUP5b
+         npiCCx0SFWaAA9Ne7yejU/liYsXKfqo+RCh1vpnWdLaQJmKesddHM0hXTKJkLump1tog
+         L+xw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=zdWS6DDXUL19V1HoGZHjYIjz5BmTcj11QahN7dOKZbc=;
+        fh=qE17gESR7bguym8GLFjx1zWzFetHf6myi0lS5n3SvZE=;
+        b=NKMWAxUWxp0dPp6Phi9DIR1MbUuk2GdSD/W3ZgkqAH1zWD9qTdMqhLmiP4HsCV3Psm
+         HZmC9t5VYobXUwsX5BsfvhHlRSiF/NsF6+kL1l5gRMFZwYTU4D1dhaVBdRjXq2oxztQ4
+         /mqMEER+lQUCovIxntUJ4krbGoLtSrPODNdVFeNF1vZin4T2DFNnMUrbEM+6A7/LVUhV
+         teU8nc/9hjBdR39wCyz950PkQrPzzhq6Mw5gE+sOH9en0DnCQddXnLqMWFycVBLnO/ef
+         rXkCPYciXHqsCalOrn4ZbSxV6dvVCZGVVxaaJFM7mDv4JrfGo+rjtB+L+JhZ9HkLPtuZ
+         jJGg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798552944; x=1799157744; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zdWS6DDXUL19V1HoGZHjYIjz5BmTcj11QahN7dOKZbc=;
+        b=jr9L4u72mGfwi8f4ZtsB8PZtfrBNlk3+Fz9xwTnJU1XUQBY+tJ3H40H0M93kPZsIYF
+         xG33gT25lRUuImy7JPsBMKSqMLyl/lpsyQ9oF9N5OcX9ZkWi37CF8XlTthSk2VlfRtHT
+         sowT8+MK67y0wR/kdMWQLTrX1QPAYU8qO/m+EeyjhnPq1NBUcVFk72mSm1bQw/bIcsws
+         k3//wdi2Kl1J4ptTjSMeuzbAewebBNuN1DQ7a+qoEKQW5ZFIm2bnVaCjIUVK2BMVlhbx
+         EJVD+zClCaQY0A3q4BOP3olySRuqxhNehXlujb7Zbkw7w4utbvLZeVKVqyPluNt3e1H9
+         v4AQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798552944; x=1799157744;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zdWS6DDXUL19V1HoGZHjYIjz5BmTcj11QahN7dOKZbc=;
+        b=VZH0pc5EMrYDECX2N6pzkIyhMZSQXQpaYe+FhZD/VQtvVzZh3yH+NsV6UOfqni+9Qj
+         Es3FNdzPkM/gAz/T9ZrMkOoVc7/npbfYyYydLEDVktOo3o/6TkV4UjeBngp/XAJ2sjFF
+         Sk7hdmNC4wdjOfXN7nRcK+xRZjMqUcW/V/1mgym4rJ5tqfIOM0Jb5+mxO8mNikQGZ0Ja
+         1328NbtCdD4Xgkl+wItqSm0pm6rWA0Evp7b7mcCs4l7oEdoct4lrn1vd4k5xuljdL4cs
+         Lofyh1ONdbITu7N6GQGOw+nooXQhKy2oh1njv8XsN6kxej+t+hDegXfmW4+6Gh5Xoas3
+         NRrQ==
+X-Forwarded-Encrypted: i=1; AL+hErGc7NaWSwNEOvpYXgLCXCmEVyZZj4Jb5CYVNoG6hgeYYTE4XoAJG43T8B/yn0+zHUESMR3nAEx/MRx8M1w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFbUKcxk7tr2/cJUn+A0FcY/QKCIIcbdNnvNmXkm20hfs9az8Mk
+	HeHFrf9caOguU2Gc0hhVo636LfKWtKxj00cV1wAadrZ4/vgPck56VdAEMEmMSkB3FPSWU+3NDny
+	UMukH89s2U+tYV+O1ej3g2hkvfYiPTfo=
+X-Gm-Gg: AZFdTZc3r/SlNEsf+hC3nFlN+fCyd+k6xrrBCWbPtpTJT0wrMu7rXWA6LY9v3nNFhO7
+	qhgwbjWSfChGFa1/1CrrD15koBiZrK/H85P4RUciScqbqIfgt2Ieu5aEz6W073tRT+I968fPoOm
+	wyGET+GtUOTnrmv8eCvlhL4y1gzCCvhwokhG9iMS9g2dl4hcSMRliybK4fcKwPJSxYZ6RoCvTIC
+	BzNk3+XXmWF/xAK3GqcDuALiz4ypqB+fN0N+uydx+kVrZxc3f0Tgj+bhpk/LbwCFGcjYFt4NuwY
+	/JfrFfbp4A/pqubW1Ixkqz1ciCXuatKgVI+/30LcCWd66qatFhCLwWXZo1hqCEu0gEGbDt3BSjg
+	zOh2WyLqAhPilz5G8vKBzEvIwclGPMmcYys2q6dlQD2fJkYMnkN9oGEQIPw7wlyouZJcnbDPwxr
+	mrDIY9Sa8ScQnbyfM=
+X-Received: by 2002:a05:690e:4802:b0:682:20ae:b9a0 with SMTP id
+ 956f58d0204a3-68220aebdb5mr3068263d50.16.1798552944059; Tue, 29 Dec 2026
+ 06:02:24 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -126,327 +105,151 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BY1PEPF0002696A:EE_|SA3PR12MB078285:EE_
-X-MS-Office365-Filtering-Correlation-Id: f60ece80-a103-471f-05ee-08df65b44e6f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|36860700016|7416014|82310400026|376014|261223233116899003|22082099003|18002099003|10067099003|261026121527099003|261026140227099003|261028144727099003|261021123027099003|261022075727099003|261022105027099003|261021121427099003|261102123227099003|261009223027099003|260925021911599003|6133799003|11063799006|260925021311599003|56012099006|260925022911599003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	6tVjFT/CFedBP/FIAKlHJXuHPpgonqyIEnwBwC+YwcNuFW9rZRr/hYAIApfDL2eNffJO0O8zF3pPoLk7lIKMPCtf3zyWqK1ceuaZDFyeN+nbxNaAGiQ653uu0szIjhwPf61Uhe1SMiLGykO6kaQ8QcUsF/h8L+9mH4lf2HlY5uQTl3p2amc85yLrCxj7/Mawb0/1joEvahk/JDgTPL75I8jAeSAPwu8YaVv3ZLeKcNLO0cjSrCJyj5EURwkcACNILsZWnUedGm2eYfb3EDN3G3MEucZs3EMmXmwqTxL8YlNHDD1m+/gy5LqE3WhMW9cMF+4THNXyLCCB0KAWXYx51cM8VwVtsEJw2lmCkhduf5InIl/jEVt8kMsLc5p32TQZACShFapGQyd0dWeZ1EQbhGucBAjooKwocRqq6rMWlC34HsIk7KiEoMpeNYxo7UriG/qiClJXFtjFSggUDRdpaLWLZVt+GAqcugQ9O6E6byceHjoo+MLFbzxYyqEtL+7OEWlbmynHnszDGsmt4LwDVRjy5mKVWclfe4rcaGHpfitDBzaevYxyyf1aKo23rI/QvRoQUp7pKKSeMCdCL7gcv+w3Z17Mt0fs98v30oh76cU0bz4SJgmJ+B4YCeoJamgAInTIAXi2FWZWFMDPlGFCzOSVl3Ylm7+EjLi7oGqu74S9gBv7PjuodPy+JksRHs5Ll1AhjmrGouJQ5GMlDaXsaQ==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(36860700016)(7416014)(82310400026)(376014)(261223233116899003)(22082099003)(18002099003)(10067099003)(261026121527099003)(261026140227099003)(261028144727099003)(261021123027099003)(261022075727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261009223027099003)(260925021911599003)(6133799003)(11063799006)(260925021311599003)(56012099006)(260925022911599003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	OgbDE9IUy7rMPFEYuNrS2JKYH3bPA4IMXgiwtnYGskNk1AXo+Rl8VQVKc44COQBwYrDdQImhS3RRNBxeQLZuMw7mq0O2Fp2TEMrhdGw3YysCKOOyRe3Hg7opa9cKnAifiz1N7nA0oTHdiZIcAKsAwVQEcsSnPvVNeAYpGln3wfkXSmjGsXHl4ybc5wGhPjvbjYKKtGiVv5u2LC93u2HWdOficxyOpTVoYxUz928jnfuUM+WLjgSaa8cfh8C4GNd86tkjluAkcS01Rfa637+vlixOkQrF30DM08VJpulFZtjjXp0XowSjzFpfsjx758+3SfAGCdE5oL+Lnpvbp1cEUFuNx+K8VcwpiYte1vF7FtZZE+S23iAaU9YHBBf+avghZxwjCojEZjfjFsTZCfxNQuCe0xVB4jcJC8EeUBlPhKwKPIV/OeZ5S+H9yeN87fn3
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 14:01:59.3793
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: f60ece80-a103-471f-05ee-08df65b44e6f
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BY1PEPF0002696A.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB078285
+References: <20261225075703.2659345-2-bestswngs@gmail.com> <179853157049.2435140.7373785155930851787@kernel.org>
+In-Reply-To: <179853157049.2435140.7373785155930851787@kernel.org>
+From: Weiming Shi <bestswngs@gmail.com>
+Date: Tue, 29 Dec 2026 22:01:48 +0800
+X-Gm-Features: Aa3M54rlYw9Gl2ht6ftAiYEGObz03MdmXRx-_dBOIK0obIBm0EMgILP3UR908rM
+Message-ID: <CANgPUi3YW-xQxRaBRmQs0HhoM1PLVbdxbwUY-=jgcyDFkPPLpQ@mail.gmail.com>
+Subject: Re: [PATCH net v3] net/smc: skip CDC receive action after connection teardown
+To: netdev-bot+sashiko@kernel.org
+Cc: alibuda@linux.alibaba.com, dust.li@linux.alibaba.com, 
+	sidraya@linux.ibm.com, mjambigi@linux.ibm.com, tonylu@linux.alibaba.com, 
+	guwen@linux.alibaba.com, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org, 
+	linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, xmei5@asu.edu, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Zhi Wang <zhiw@nvidia.com>
+On Tue, Dec 29, 2026 at 4:06=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wro=
+te:
+>
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+>
+> Critical: 0 (3) =C2=B7 High: 2 (2) =C2=B7 Medium: 0 =C2=B7 Low: 0 (1)
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> New issues:
+> - [High] The new `!smc->conn.freed` guard in smc_cdc_msg_recv()
+>   (net/smc/smc_cdc.c:431) does not close the stale conn->rmb_desc=E2=80=
+=A6
+> - [High] conn->freed is a reusable boolean, so smc_cdc_msg_recv()
+>   (net/smc/smc_cdc.c:431) cannot detect that the connection was freed=E2=
+=80=A6
+>
+> Pre-existing issues:
+> - [Critical] This problem wasn't introduced by this patch, but
+>   smc_conn_create() publishes a connection in lgr->conns_all through=E2=
+=80=A6
+> - [Critical] This problem wasn't introduced by this patch, but
+>   smc_cdc_msg_validate() assigns `conn->lnk =3D link`=E2=80=A6
+> - [Critical] This problem wasn't introduced by this patch, but the
+>   producer cursor count in a peer's CDC message is never checked against=
+=E2=80=A6
+> - [High] This problem wasn't introduced by this patch, but
+>   smc_buf_unuse() (net/smc/smc_core.c:1246) releases conn->sndbuf_desc=E2=
+=80=A6
+> - [High] This problem wasn't introduced by this patch, but the
+>   failover_validation path in smc_cdc_rx_handler() still runs without=E2=
+=80=A6
+> - [Low] This problem wasn't introduced by this patch, but the comment on
+>   `freed` in struct smc_connection (net/smc/smc.h:282) says "normal=E2=80=
+=A6
+>
+> --
+>
+> net/smc: skip CDC receive action after connection teardown
+>
+> This commit updates conn->freed under sk_lock.slock in smc_conn_free() an=
+d
+> smc_conn_create(), and makes smc_cdc_msg_recv() skip
+> smc_cdc_msg_recv_action() when conn->freed is set. The goal is to stop th=
+e
+> CDC receive path from dereferencing conn->rmb_desc after smc_buf_unuse() =
+has
+> returned or freed the buffer.
+>
+> > diff --git a/net/smc/smc_cdc.c b/net/smc/smc_cdc.c
+> > index 32d6d03df3214..499a2473b79b4 100644
+> > --- a/net/smc/smc_cdc.c
+> > +++ b/net/smc/smc_cdc.c
+> > @@ -428,7 +428,8 @@ static void smc_cdc_msg_recv(struct smc_sock *smc, =
+struct smc_cdc_msg *cdc)
+> >  {
+> >       sock_hold(&smc->sk);
+> >       bh_lock_sock(&smc->sk);
+> > -     smc_cdc_msg_recv_action(smc, cdc);
+> > +     if (!smc->conn.freed)
+>
+> [Severity: High]
+> Can smc_cdc_msg_recv() still reach a stale conn->rmb_desc when the handsh=
+ake
+> retries on the same smc_sock?
 
-Add Cmdq operations to allocate and free a CeUtils channel and submit
-guest VRAM scrub requests. Decode the allocation and scrub replies, and
-validate the returned semaphore address and aperture.
+This is a pre-existing handshake-retry issue (mainline already leaves
+conn->rmb_desc set before smc_buf_create()), and is covered by Bryam
+Vargas's series  ?  [1]
 
-Distinguish an explicit allocation rejection from failures that may leave
-firmware owning the channel, so callers can decide whether to retain its
-host resources.
 
-Signed-off-by: Zhi Wang <zhiw@nvidia.com>
-Co-developed-by: Alexandre Courbot <acourbot@nvidia.com>
-Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
-Signed-off-by: Alok Kumar <alkumar@nvidia.com>
----
- drivers/gpu/nova-core/vgpu/commands.rs        | 160 ++++++++++++++++++
- drivers/gpu/nova-core/vgpu/fw.rs              |   2 +
- drivers/gpu/nova-core/vgpu/fw/commands.rs     |  44 +++++
- .../gpu/nova-core/vgpu/fw/r000_00/bindings.rs |   1 +
- 4 files changed, 207 insertions(+)
+>
+> smc_buf_unuse() in net/smc/smc_core.c releases or frees the RMB descripto=
+r,
+> but conn->rmb_desc is not cleared. smc_conn_create() then sets conn->free=
+d
+> back to 0 before a new RMB exists.
+>
+> On the server, the sequence would be:
+>
+> smc_find_rdma_v2_device_serv()
+>   smc_listen_rdma_init()         /* conn->rmb_desc assigned */
+>   smc_listen_rdma_reg()          /* fails, is_reg_err may be set */
+>   smc_conn_abort()
+>     smc_conn_free()
+>       smc_buf_unuse()
+>         smcr_buf_unuse()
+>           smc_buf_free()         /* conn->rmb_desc now dangling */
+>
+> smc_find_rdma_v1_device_serv()
+>   smc_listen_rdma_init()
+>     smc_conn_create()            /* back in conns_all, freed =3D 0 */
+>     smc_buf_create()             /* can sleep before rmb_desc is replaced=
+ */
+>
+> If the retry reuses a link group with an active link, a CDC message that
+> resolves to this connection before __smc_buf_create() assigns the new
+> descriptor passes the freed check. smc_cdc_msg_recv_action() then does:
+>
+>         diff_prod =3D smc_curs_diff(conn->rmb_desc->len, &prod_old,
+>                                   &conn->local_rx_ctrl.prod);
+>
+> Is that a use-after-free read of the old descriptor?
+>
+> Would it work to clear the descriptor pointers under slock when they are
+> released and test conn->rmb_desc here, or to clear conn->freed only after=
+ the
+> new buffers are installed?
+>
+> [Severity: High]
+> Is a boolean enough to detect that the connection was freed and then
+> re-created after the lookup in smc_cdc_rx_handler()?
+>
 
-diff --git a/drivers/gpu/nova-core/vgpu/commands.rs b/drivers/gpu/nova-core/vgpu/commands.rs
-index 0b76416b58a5..08698b4581a7 100644
---- a/drivers/gpu/nova-core/vgpu/commands.rs
-+++ b/drivers/gpu/nova-core/vgpu/commands.rs
-@@ -11,6 +11,10 @@
- use kernel::{
-     device,
-     prelude::*,
-+    ptr::{
-+        Alignable,
-+        Alignment, //
-+    },
-     time::Delta,
-     transmute::AsBytes, //
- };
-@@ -37,16 +41,22 @@
-         GmcCommandId,
-         GSP_PAGE_SIZE, //
-     },
-+    mm::PAGE_SIZE,
-     sbuffer::SBufferIter,
-     vgpu::{
-         fw::{
-             commands::{
-                 encode_plugin_set_bme,
-+                AllocCeutilsRequest,
-+                AllocCeutilsResponse,
-                 AssignedVfVgpuType,
-+                ScrubGuestFbRequest,
-+                ScrubGuestFbResponse,
-                 VgpuProperties,
-                 VgpuPropertiesSchema, //
-             },
-             RpcMessage,
-+            NV_ADDR_FBMEM, //
-         },
-         gsp_plugin_rpc::PluginRpc,
-         instance::Gfid,
-@@ -303,3 +313,153 @@ pub(super) fn set_plugin_bme(
-     let bme = encode_plugin_set_bme(enable)?;
-     rpc.rpc_call_nvkv(dev, RpcMessage::UpdateBmeState, &bme)
- }
-+
-+impl CommandToGsp for AllocCeutilsRequest {
-+    const COMMAND: GmcCommandId = GmcCommandId::VgpuMgrAllocGspCeutils;
-+    type Command = Self;
-+    type Reply = AllocCeutilsResponse;
-+    const MAX_REPLY_SIZE: u32 = cv!(size_of::<AllocCeutilsResponse>());
-+    type InitError = Infallible;
-+
-+    fn init(&self) -> impl Init<Self::Command, Self::InitError> {
-+        *self
-+    }
-+}
-+
-+impl MessageFromGsp for AllocCeutilsResponse {
-+    type InitError = Error;
-+
-+    fn read(payload: &mut MessagePayload<'_>) -> Result<Self, Self::InitError> {
-+        payload.read()
-+    }
-+}
-+
-+/// The `VGPU_MGR_FREE_GSP_CEUTILS` command.
-+struct FreeCeutils(Gfid);
-+
-+impl CommandToGsp for FreeCeutils {
-+    const COMMAND: GmcCommandId = GmcCommandId::VgpuMgrFreeGspCeutils;
-+    type Command = u32;
-+    type Reply = ();
-+    const MAX_REPLY_SIZE: u32 = 0;
-+    type InitError = Infallible;
-+
-+    fn init(&self) -> impl Init<Self::Command, Self::InitError> {
-+        u32::from(self.0.get()).to_le()
-+    }
-+}
-+
-+impl CommandToGsp for ScrubGuestFbRequest {
-+    const COMMAND: GmcCommandId = GmcCommandId::VgpuMgrScrubGuestFb;
-+    type Command = Self;
-+    type Reply = ScrubGuestFbResponse;
-+    const MAX_REPLY_SIZE: u32 = cv!(size_of::<ScrubGuestFbResponse>());
-+    type InitError = Infallible;
-+
-+    fn init(&self) -> impl Init<Self::Command, Self::InitError> {
-+        *self
-+    }
-+}
-+
-+impl MessageFromGsp for ScrubGuestFbResponse {
-+    type InitError = Error;
-+
-+    fn read(payload: &mut MessagePayload<'_>) -> Result<Self, Self::InitError> {
-+        payload.read()
-+    }
-+}
-+
-+/// Whether a failed allocation may still have transferred CHID ownership to firmware.
-+#[expect(dead_code)]
-+pub(super) enum CeUtilsAllocError {
-+    /// The request failed before publication or firmware explicitly rejected it.
-+    NotOwned(Error),
-+    /// The request may have completed despite a transport or response-validation error.
-+    MayOwn(Error),
-+}
-+
-+/// Allocate a CeUtils channel and validate its semaphore description.
-+#[expect(dead_code)]
-+pub(super) fn alloc_ceutils(
-+    dev: &device::Device,
-+    cmdq: &Cmdq<'_>,
-+    gfid: Gfid,
-+    chid: u32,
-+) -> core::result::Result<u64, CeUtilsAllocError> {
-+    let request = AllocCeutilsRequest {
-+        gfid: u32::from(gfid.get()).to_le(),
-+        fixed_chid: chid.to_le(),
-+        force_ceid: u32::MAX.to_le(),
-+        // Firmware only uses swizz_id when MIG is active.
-+        swizz_id: 0,
-+    };
-+
-+    dev_dbg!(dev, "alloc CeUtils: gfid={} chid={}\n", gfid.get(), chid,);
-+
-+    let response = cmdq
-+        .send_gmc_command_with_error_stage(request, |_| Ok(()))
-+        .map_err(|error| match error {
-+            GmcSendError::NotSent(error) => CeUtilsAllocError::NotOwned(error),
-+            GmcSendError::ReplyFailed(error) => CeUtilsAllocError::MayOwn(error),
-+        })?
-+        .map_err(|_| CeUtilsAllocError::NotOwned(EIO))?;
-+
-+    const PAGE_SIZE_ALIGN: Alignment = Alignment::new::<PAGE_SIZE>();
-+    let semaphore_address = u64::from_le(response.semaphore_address);
-+    let semaphore_aperture = u32::from_le(response.semaphore_aperture);
-+
-+    if semaphore_address == 0
-+        || semaphore_address.align_down(PAGE_SIZE_ALIGN) != semaphore_address
-+        || semaphore_aperture != NV_ADDR_FBMEM
-+    {
-+        return Err(CeUtilsAllocError::MayOwn(EINVAL));
-+    }
-+
-+    dev_dbg!(
-+        dev,
-+        "alloc CeUtils: gfid={} semaphore={:#x}\n",
-+        gfid.get(),
-+        semaphore_address,
-+    );
-+    Ok(semaphore_address)
-+}
-+
-+/// Release a CeUtils allocation, including one whose allocation reply was lost.
-+#[expect(dead_code)]
-+pub(super) fn free_ceutils(dev: &device::Device, cmdq: &Cmdq<'_>, gfid: Gfid) -> Result {
-+    dev_dbg!(dev, "free CeUtils: gfid={}\n", gfid.get());
-+
-+    cmdq.send_gmc_command(FreeCeutils(gfid), |_| Ok(()))?
-+        .map_err(|_| EIO)
-+}
-+
-+/// Submit an asynchronous guest FB scrub and return its work identifier.
-+#[expect(dead_code)]
-+pub(super) fn submit_ceutils_scrub(
-+    dev: &device::Device,
-+    cmdq: &Cmdq<'_>,
-+    gfid: Gfid,
-+    fb_offset: u64,
-+    fb_size: u64,
-+) -> Result<u32> {
-+    let request = ScrubGuestFbRequest {
-+        gfid: u32::from(gfid.get()).to_le(),
-+        reserved: 0,
-+        fb_offset: fb_offset.to_le(),
-+        fb_size: fb_size.to_le(),
-+    };
-+
-+    dev_dbg!(
-+        dev,
-+        "submit scrub: gfid={} offset={:#x} size={:#x}\n",
-+        gfid.get(),
-+        fb_offset,
-+        fb_size,
-+    );
-+
-+    let response = cmdq
-+        .send_gmc_command(request, |_| Ok(()))?
-+        .map_err(|_| EIO)?;
-+
-+    u32::try_from(u64::from_le(response.work_id)).map_err(|_| EOVERFLOW)
-+}
-diff --git a/drivers/gpu/nova-core/vgpu/fw.rs b/drivers/gpu/nova-core/vgpu/fw.rs
-index 76bd2b7e4e52..02f51bb8cf7f 100644
---- a/drivers/gpu/nova-core/vgpu/fw.rs
-+++ b/drivers/gpu/nova-core/vgpu/fw.rs
-@@ -31,6 +31,8 @@
-     VGPU_CPU_GSP_VGPU_TASK_LOG_BUFF_REGION_SIZE, //
- };
- 
-+pub(super) use bindings::NV_ADDR_FBMEM;
-+
- /// State observed in the response buffer for an expected RPC sequence.
- pub(super) enum RpcResponse {
-     Pending {
-diff --git a/drivers/gpu/nova-core/vgpu/fw/commands.rs b/drivers/gpu/nova-core/vgpu/fw/commands.rs
-index 476b3c8b09df..8894b61d245d 100644
---- a/drivers/gpu/nova-core/vgpu/fw/commands.rs
-+++ b/drivers/gpu/nova-core/vgpu/fw/commands.rs
-@@ -323,6 +323,50 @@ pub(crate) fn encode_plugin_config_params(
-     Ok(encoder.finish())
- }
- 
-+#[repr(C)]
-+#[derive(Clone, Copy)]
-+pub(crate) struct AllocCeutilsRequest {
-+    pub(crate) gfid: u32,
-+    pub(crate) fixed_chid: u32,
-+    pub(crate) force_ceid: u32,
-+    pub(crate) swizz_id: u32,
-+}
-+
-+// SAFETY: All fields are integers, and the struct has no padding.
-+unsafe impl kernel::transmute::AsBytes for AllocCeutilsRequest {}
-+
-+// SAFETY: All fields are integers, for which all bit patterns are valid.
-+unsafe impl kernel::transmute::FromBytes for AllocCeutilsRequest {}
-+
-+#[repr(C)]
-+#[derive(FromBytes, IntoBytes)]
-+pub(crate) struct AllocCeutilsResponse {
-+    pub(crate) semaphore_address: u64,
-+    pub(crate) semaphore_aperture: u32,
-+    _reserved: u32,
-+}
-+
-+#[repr(C)]
-+#[derive(Clone, Copy)]
-+pub(crate) struct ScrubGuestFbRequest {
-+    pub(crate) gfid: u32,
-+    pub(crate) reserved: u32,
-+    pub(crate) fb_offset: u64,
-+    pub(crate) fb_size: u64,
-+}
-+
-+// SAFETY: All fields are integers, and the struct has no padding.
-+unsafe impl kernel::transmute::AsBytes for ScrubGuestFbRequest {}
-+
-+// SAFETY: All fields are integers, for which all bit patterns are valid.
-+unsafe impl kernel::transmute::FromBytes for ScrubGuestFbRequest {}
-+
-+#[repr(C)]
-+#[derive(FromBytes, IntoBytes)]
-+pub(crate) struct ScrubGuestFbResponse {
-+    pub(crate) work_id: u64,
-+}
-+
- nvkv_encode! {
-     struct PluginSetBmeRequest {
-         bme_enable: Key<bool, 0x0100, u32>,
-diff --git a/drivers/gpu/nova-core/vgpu/fw/r000_00/bindings.rs b/drivers/gpu/nova-core/vgpu/fw/r000_00/bindings.rs
-index 85f965335b64..e46f7339544a 100644
---- a/drivers/gpu/nova-core/vgpu/fw/r000_00/bindings.rs
-+++ b/drivers/gpu/nova-core/vgpu/fw/r000_00/bindings.rs
-@@ -8,6 +8,7 @@
- pub type u16_ = __u16;
- pub type u32_ = __u32;
- pub type u64_ = __u64;
-+pub const NV_ADDR_FBMEM: u32 = 2;
- pub const GSP_PLUGIN_BOOTLOADED: u32 = 1315261039;
- pub const VGPU_CPU_GSP_CTRL_BUFF_VERSION: u32 = 2;
- pub const VGPU_CPU_GSP_CTRL_BUFF_REGION_SIZE: u32 = 4096;
+This is also pre-existing: conn->freed only resets to 0 when a failed
+handshake retries smc_conn_create(). For established connections it
+transitions 0 -> 1 once, closing the teardown UAF targeted here.
+
+[1] https://lore.kernel.org/netdev/20261112-b4-disp-1c8d3a53-v6-0-36a38ae35=
+021@proton.me/
+
+Thanks,
+Weiming Shi
