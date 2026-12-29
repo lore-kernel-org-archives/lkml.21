@@ -1,91 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798547039;
-	b=nop+IqNjroe6kYFrOuS5tFPx2bc+ZuwEWMuofq97kuakp9/8mJz6pSogyO8AmVaremBV
-	 x6fxu35yXgs6srqqe/8x6ta9LYkoa6mZESEmV38BKgS3XEkoh3/JfGjaQQZz6GBFsDu5+
-	 6LMsY0xdnqgrmqALTE/VvUzt/xVHcxltscZzncOSHWsfW12aVZ1UvKJc5wGRih8eS6OyT
-	 tQ8B0KuH8rVtYvzM8njR3qLlUlQvanPaYUD0wwufAGrR6sKl7BV9cPVEjliUsGrpXbvEs
-	 1/wVWMqIHoqltHC/wWAEEvkU8tM5uROwzA5/qrw/nD2+MEk+RQwk4Qs2CriiKjg5paQ==
+	t=1798547183;
+	b=jO5NAIS+Of+7gSuR5IrmQ//xi93nttJUzAEe1W3taxCJ9P5vE9gP5UAD8e9QaKpiGoK/
+	 fNXCZ1fohEx0fJlzvhp7uhXuQQlGVOf3heLgTpLqze/PXI/BaB2iSodfmlDhjNe1jtM4p
+	 dULhG3KWg4Omf10SdPqoklY4zdPAwgBtmHaFBOF01uYkBUlHoK4QjZxXRFKJguuUW8p7P
+	 V3U0RawNc9Y3qMgjJTA5G1NXxrSyDMnIsrD2cpFAPWKdGtVkvwvcO7ceijZSxm8Y23Agk
+	 /vYi3Ews/JSOQbe49uI1XqL7NPAM5pKeM89LhiSce0btDCrr3IFGe1kc+l49HivjOUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798547039;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=iuWMRwbLUKPbXLz7Zn+4NmPNfBxGq2QIz0ODPThPPrw=;
-	b=CWXKtV1QuTOcNk6aP8mdaLfc9+nEG3w+K/R8djfBlBcpn6J9EVAtmUCsiiXJqa7uZ7Ws
-	 pnZKDPqbKv0KuWsUo+KDP3l9HyUHLA+1B2OPhJwR/TZ4rfTYa7f/w2wWJE3ukbazW9Xws
-	 WwTO5oAY75L2sS+6keahyD54jNlZIPPT/B6M5ZqjiHtqTnxUesiQ2a33RAGHD5V8neV/5
-	 sfZF3k+DvJ9aU4Yg2VWs9A2NWxnn0uiRkJAgJPcJi5RXhzKd641219yh/AYrnjfFWg9GH
-	 3Kj2odjjmicOgLekNBo9WD/dpu/aO5XHoCZUndLvQdhZYRtd2aFK+Dek6NGSDmaNayQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798547183;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=1oxBmPjR3x/qDOhOG/vOPIlVDHF6Y0PCayTkqw2txR8=;
+	b=bEJPZfl3aM89MpWhIIOR7UdaFtHaR6bhQdF64MZguPY8iQjL61Agw77NOYC3TEzBJgAY
+	 TKJ9L0mpTYkaFy2MAXyB8+UQ5CQJcKdVGqCnqQPfEx3f91r7/Q4qf0odbQ5kCQ6G419fD
+	 S9AR+T/laSINF5KGSLAvzRoLIXmvjZR2D1yyjgQ6J77Apn+dcHLokIjz6sJ/4NNANmiIK
+	 yzEJMtAChOqaDttuI2lSH4W2E6X0Js8V1GmaI0u7r0OSP+mOlBTuZGD9RMlIMQXEoFah0
+	 KAyKRG6jLrpjDuI2sXciYLei81+jiu7d8wAGR94WEVNWz4GPYJrSrcPpumXIwV3Qwng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=siBr98Pu;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LuvJSz4E;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 362A2606A682
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 12:23:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 362A2606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38E90606A699;
+	Tue, 29 Dec 2026 12:26:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=siBr98Pu
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f75588e101so5933425ad.2
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 04:23:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798547038; x=1799151838; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iuWMRwbLUKPbXLz7Zn+4NmPNfBxGq2QIz0ODPThPPrw=;
-        b=siBr98PuKkA+Urd1lRSPSItiw5TmbGUQGz096s1iCKHeFbz2VfrW7gT0TExMFgUG69
-         L58P+IOI1F+sV/TAVjKc5ABMQTiMfoWX5FGg9pbmxXOgQmlrY/ViGUi7B14rngchfDbS
-         r5+mYS0UaTOvx+6eTgYVDn5nmtODTCDXCrMEdZdorLQSgQ17miEovbzYllKX2km2rmeA
-         Xf8gmShKmFi1cxyZaS2+MYbKn/yjBrUfkF/GPMcDPGrOV4udD/YZaIfu6W7mbMKfFfkx
-         PA3BvwwzM9izkvyd+/5IX00KWQMtHN9hYZ1h2AiysNBm4Shb6tzY2O0vVZB7fe3L2X+j
-         M93A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798547038; x=1799151838;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iuWMRwbLUKPbXLz7Zn+4NmPNfBxGq2QIz0ODPThPPrw=;
-        b=M/3JNrdE+HUBNB0RBCAqzYiXuGFRnSPVCwY2E4boIQS7eCzkGp5u1DH6ANOgv0PEp0
-         Cebp2zqctdZ7f/uhoiJQryeLsaIu0XEg9pie7jw8VcYkWDXzejRUatv+VXsGGt8gsTUQ
-         503EQQ8J9FDKrwSgdYSq5t3mYnzozS0+XiHuZJA26+X7mT3DjabGD82yqKda4kuyPzWv
-         Zh6KfCPY+oMWeSK3bur68PPjer8gqxXocilbUn1+5leh8o6cR4cNQu1596XC0wJysf35
-         IvcN2+x36yO6c7t5nY/MWyWV+foqXQV3j0cVOXWcyssB3TjQB8YDBhlgOM7MBJzYVhdE
-         IDuA==
-X-Forwarded-Encrypted: i=1; AL+hErFgUntK1xy7ACOBjrzP2/hLK/yGqVikLVAxHsq3JlR90zLdYxuo1mRZoF7nCHmzavH1ABGHslzsb+H1HIA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH/v8ADjxl8kj74n6xGrCrZ7Gkdqbl4R5wZngV9+D14t6ys+Wqy
-	Zdf2S+JZh42wVwmSy661oDL9pEfroI91kkLEXgYesNkE6weM2pQGHvgd
-X-Gm-Gg: AZFdTZe8wuv1fFlu6nyJkBaxdCyvfIVWJy/lHnyhnpxLt+rebDWhgHx1FZLwOv+bNQX
-	kU8G0wvjDC3lRiuHFHM42LTTXV/JcTefyEzhjG0NDZE0nWzUCTgWIJK+XmZCY1xl2/M4GsSCfE2
-	HiPbDzPwfwkrMTSy5GMNiWGi+ByccyH85vkZ6nmy7bMPXL/+Of+vzSJJXP8zUdnskRiJjJyBg+v
-	RQWu9fa855dFiEs51hiE9GmMbVL8g4iBPqY86WcbVq1YzZNKnpzJIU/01TZwNmjn4sxAB1ov/RC
-	8Y/DQ6QBJuCEaD/v0ufCdNJrISJDdUllinAce4X0/QQ+73kzBsSOqfXh/7YOzOi+ZuS8khRiGRI
-	fdhFUtUa6UYZVhhrFL/0tu3MLM6Hup7Sq8Giptw2ODcODQMDgi0FL2QjKhcjzz2QRBwnPUVCWB8
-	20SzIxiot4XWOHHlrQo/OX4eovjoRAgrmqedU/Wz3S9zVrjvwlrj6LRTLeI6q5Xqt2A2Mv2Yc91
-	FhyJcbAsN+D2nmbVGMtyI01uwmX+iO9b62SAl/FMTzE63AdYN6uayJ5FF1qmqz06DoOLf3rsr8S
-	4uXmTBqSTBIQYoXXOoI4nPlm0d7KIBpWu8CaZK0eo+5A7xnkZ4SFyQO8ROV2nYkVkdqdzL0=
-X-Received: by 2002:a17:902:e5c4:b0:2f7:6c4b:e07e with SMTP id d9443c01a7336-2f771d4e23amr297645535ad.1.1798547038314;
-        Tue, 29 Dec 2026 04:23:58 -0800 (PST)
-Received: from security.datascience.hku.hk ([175.159.181.20])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a51c09dsm206009705ad.59.2026.12.29.04.23.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 04:23:57 -0800 (PST)
-From: Junzhe Yu <junzheyu1@gmail.com>
-To: Tyler Hicks <code@tyhicks.com>
-Cc: ecryptfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [BUG] ecryptfs: three truncate paths never notify the lower file, set-user-ID survives truncate(2)
-Date: Tue, 29 Dec 2026 12:23:54 +0000
-Message-ID: <20261229202353.1038675525-1-junzheyu1@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LuvJSz4E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E64E1F000DD;
+	Tue, 29 Dec 2026 12:26:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798547182;
+	bh=1oxBmPjR3x/qDOhOG/vOPIlVDHF6Y0PCayTkqw2txR8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=LuvJSz4ELp9Yq22kMbP+P+JknCnNGbYO9VvpWlyFoke2lKLeM3ytMRn+idC32l7tX
+	 E31OV/ukTfXOzNUoMdF5jReXC0KDnskigreL994kPMFXXZvx/X+3Byk5hR9HIybUPT
+	 3EFqgNR827rFKT3vnM1k5cWEDpvym5aaAe7eAfN3JNiO4WUOKp1SNOS06VwE2Smx/s
+	 +DzDjNgnkYq8zxqG2wLDNFARjgOBgoziIa7kNU39Yz3v4PEVI5ZryAbyflQ1GFBeNN
+	 d64QR4TNIF9UgjOBPnsC0v7Abl2vUmnozmLZffNOXmYjVaTk0JKcJRHKteO8c72NZC
+	 RJGQ/ulD4refQ==
+Subject: Re: [PATCH net v2 4/4] net: pse-pd: pd692x0: restore the firmware
+ state when prepare fails
+From: netdev-bot+sashiko@kernel.org
+To: github@szelinsky.de
+Cc: kory.maincent@bootlin.com, o.rempel@pengutronix.de, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Tue, 29 Dec 2026 12:26:22 +0000
+Message-ID: <179854718203.2435140.11725500711962630397@kernel.org>
+In-Reply-To: <20261226122442.3990221-5-github@szelinsky.de>
+References: <20261226122442.3990221-5-github@szelinsky.de>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,170 +63,327 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Hello,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-truncate(2) to the current size of an eCryptfs file leaves the
-set-user-ID bit set and mtime/ctime unchanged, on both the eCryptfs file
-and the underlying lower file. Growing truncates and shrinks that stay
-inside one lower extent are affected in the same way in the code, but
-for those two the internal ecryptfs_write() masks it (see below).
+Critical: 0 · High: 0 (1) · Medium: 2 (3) · Low: 1 (2)
 
-Commit e836ec1819b0 ("ecryptfs: keep the lower iattr contained in
-truncate_upper") split ecryptfs_setattr() into an ATTR_SIZE branch that
-delegates to __ecryptfs_truncate() and an else branch that notifies the
-lower file. __ecryptfs_truncate() only calls notify_change() under its
-set_size: label, but three paths return before it:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-  - size unchanged:  if (ia->ia_size == i_size) return 0;
-  - growing:         rc = ecryptfs_write(...); goto out;
-  - same-extent shrink: if (lower_size_after >= lower_size_before)
-                          goto out;
+New issues:
+- [Medium] The commit message justifies omitting the bootloader "RST" on
+  the download command error path by saying that, if the reply is lost,…
+- [Low] The new error paths in pd692x0_fw_prepare() restore
+  priv->fw_state at err_restore without holding priv->pcdev.lock.
 
-truncate(2) arrives via do_truncate() with ATTR_SIZE and -- for a caller
-that may not keep the bits -- ATTR_KILL_SUID/ATTR_KILL_SGID|ATTR_FORCE
-(setattr_should_drop_suidgid() returns nothing for CAP_FSETID, so a
-root truncate never clears the suid bit on any filesystem; the visible
-case is an unprivileged owner). On those three paths nothing of that
-reaches the lower inode, and the fsstack_copy_attr_all() at the end of
-ecryptfs_setattr() copies the untouched lower attributes back over the
-upper inode. stat() on a mode 04755 file owned by uid 1000 after
-truncate(path, st_size):
+Confirmed issues, not fixed yet:
+- [Medium] When the download command takes effect but its report is lost
+  or misread, the new `err_restore` path in pd692x0_fw_prepare() sets…
 
-  mode 04755 -> 04755, mtime/ctime bit-for-bit unchanged   (buggy)
-  mode 0755, mtime/ctime moved                             (expected)
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  pd692x0_fw_get_next_line() can fill all 255 bytes of the `line[]`…
+- [Medium] This problem wasn't introduced by this patch, but the err_out
+  path in pd692x0_fw_prepare() discards the result of pd692x0_fw_reset()…
+- [Medium] This problem wasn't introduced by this patch, but
+  pd692x0_sendrecv_msg() can report success for a command that never got…
+- [Medium] This problem wasn't introduced by this patch, but
+  pd692x0_fw_prepare() clears priv->cancel_request at the start of the…
+- [Low] This problem wasn't introduced by this patch, but the "ENTR"
+  error path in pd692x0_fw_prepare() returns FW_UPLOAD_ERR_RW_ERROR…
+- [Low] This problem wasn't introduced by this patch, but the "ENTR" loop
+  in pd692x0_fw_prepare() checks only for negative returns from…
 
-The lower file keeps the stale attributes too, since it is never
-notified. Note the timestamps: truncate(2) does not even put
-ATTR_MTIME|ATTR_CTIME in the iattr (vfs_truncate() passes time_attrs=0
-to do_truncate(), only ftruncate/O_TRUNC pass them); a plain filesystem
-moves the times in its own ATTR_SIZE handling, which eCryptfs emulates
-only by mirroring the lower inode.
+--
 
-Only the size-unchanged path is fully user-visible: the growing and
-same-extent-shrink paths also skip the notify, but the ecryptfs_write()
-calls they perform go through kernel_write() on the lower file, and the
-lower filesystem's write path (file_remove_privs() +
-file_update_time()) incidentally clears the bit and moves the
-timestamps there.
+net: pse-pd: pd692x0: restore the firmware state when prepare fails
 
-Reproducer
-==========
+This patch makes pd692x0_fw_prepare() restore the previous fw_state when
+sending "ENTR" or the download command fails. Before it, those paths returned
+with fw_state still set to PD692X0_FW_PREPARE, so ops kept returning -EBUSY.
+A new err_restore label does the restore without sending the bootloader "RST".
 
-Mount eCryptfs over an ext4 directory, create a set-user-ID file owned
-by an unprivileged user, truncate(2) it to its current size, then
-stat() it. My reproducer sets up the passphrase auth tok with
-add_key(2) (no ecryptfs-utils needed), runs the truncates as uid 1000
-and prints upper/lower stat() before and after each of the three
-operations plus plain-ext4 controls; happy to post it.
+> The download command error path does not send the bootloader "RST", as
+> the "TPE" timeout path does, because a controller still in normal mode
+> does not expect it. If the reply is lost, pd692x0_recv_msg() has already
+> resent the command twice and sent a normal-mode reset.
 
-Suggested fix
-=============
+[Severity: Medium]
+Is this description accurate for every failure that reaches the new
+goto err_restore after the download command in pd692x0_fw_prepare()?
 
-Make every exit of __ecryptfs_truncate() notify the lower file, and
-none of them with a size. lower_ia is prepared once, right after
-ecryptfs_iattr_to_lower(): ATTR_SIZE cleared, ATTR_MTIME|ATTR_CTIME
-added (truncate(2) does not carry the time bits, and a plain filesystem
-moves them in its own ATTR_SIZE handling, which eCryptfs emulates only
-by mirroring the lower inode). The three exits that change nothing on
-the lower file call notify_change() themselves -- the size-unchanged one
-returns before ecryptfs_get_lower_file() and so must not run the out:
-block's put -- and the path that really changes the lower size keeps
-setting ATTR_SIZE under set_size: as before.
+If either resend fails, pd692x0_recv_msg() returns before it gets to
+pd692x0_reset():
 
-With this applied, the same-size truncate produces the same mode bits
-and timestamps on the lower file as the plain-ext4 control, and the
-upper file follows through fsstack_copy_attr_all(); growing and
-same-extent truncates leave the data and the lower file's size intact
-(the reproducer checks both).
+drivers/net/pse-pd/pd692x0.c:pd692x0_recv_msg() {
+    ...
+	ret = pd692x0_send_msg(priv, msg);
+	if (ret)
+		return ret;
+    ...
+	return pd692x0_reset(priv);
+    ...
+}
 
-One pitfall for whoever writes the real patch: do not route the two
-other early exits through set_size:. With ATTR_SIZE cleared before, it
-is set again there, with the upper file's size, which truncates the
-lower file and cuts the eCryptfs header off. My first attempt did
-exactly that and looked right in stat(); only a data check caught it.
+If a reply arrives with the wrong echo, there is no resend and no reset:
 
-Tested on c44104f3642d (v7.4-rc3-803). The three early exits are the same
-on master ec4bfec84a86 (2026-12-29); the freeze-protection series merged
-as d3e6ab68a5c3 only wraps the existing notify calls in
-ecryptfs_notify_change() and does not touch them, so the diff below
-needs that call on master. It also overlaps with the growing and
-same-extent bodies that "ecryptfs: remove the remaining struct page
-usage" (v3, 2026-11-16) rewrites.
+drivers/net/pse-pd/pd692x0.c:pd692x0_sendrecv_msg() {
+    ...
+	if (msg->echo != buf->echo) {
+    ...
+		return -EIO;
+	}
+    ...
+}
 
-I can send the reproducer and the full log if you want them.
+The error report check just below that one also returns -EIO directly.
 
-Thanks,
-Junzhe Yu
-junzheyu1@gmail.com
+Could the commit message describe these paths, or could the code handle them?
 
-Fixes: e836ec1819b0 ("ecryptfs: keep the lower iattr contained in truncate_upper")
----
- fs/ecryptfs/inode.c | 26 +++++++++++++++++++++++---
- 1 file changed, 23 insertions(+), 3 deletions(-)
+> diff --git a/drivers/net/pse-pd/pd692x0.c b/drivers/net/pse-pd/pd692x0.c
+> index 962e0437bc727..a1848b8229fc1 100644
+> --- a/drivers/net/pse-pd/pd692x0.c
+> +++ b/drivers/net/pse-pd/pd692x0.c
+> @@ -1585,8 +1585,10 @@ static enum fw_upload_err pd692x0_fw_prepare(struct fw_upload *fwl,
 
+[Severity: Medium]
+This is a pre-existing issue, but can a cancel request be lost at the top of
+pd692x0_fw_prepare() in drivers/net/pse-pd/pd692x0.c? The worker clears the
+flag without a lock:
 
+	priv->cancel_request = false;
 
-diff --git a/fs/ecryptfs/inode.c b/fs/ecryptfs/inode.c
-index 48e5209..6a36019 100644
---- a/fs/ecryptfs/inode.c
-+++ b/fs/ecryptfs/inode.c
-@@ -744,8 +744,18 @@ static int __ecryptfs_truncate(struct dentry *dentry, const struct iattr *ia)
- 
- 	ecryptfs_iattr_to_lower(&lower_ia, ia);
- 
-+	/*
-+	 * truncate(2) comes down with ATTR_SIZE only, while a plain
-+	 * filesystem still drops set-user-ID and moves mtime/ctime for it.
-+	 * eCryptfs mirrors the lower inode, so the lower file has to be told
-+	 * about the times explicitly. The lower size is handled separately,
-+	 * on the paths that change it.
-+	 */
-+	lower_ia.ia_valid &= ~ATTR_SIZE;
-+	lower_ia.ia_valid |= ATTR_MTIME | ATTR_CTIME;
-+
- 	if (unlikely((ia->ia_size == i_size)))
--		return 0;
-+		goto notify_lower;
- 
- 	crypt_stat = &ecryptfs_inode_to_private(inode)->crypt_stat;
- 	lower_size_before_truncate =
-@@ -778,7 +788,9 @@ static int __ecryptfs_truncate(struct dentry *dentry, const struct iattr *ia)
- 		 * new end of the file.
- 		 */
- 		rc = ecryptfs_write(inode, zero, ia->ia_size - 1, 1);
--		goto out;
-+		if (rc)
-+			goto out;
-+		goto notify_lower_put;
- 	}
- 
- 	if (!(crypt_stat->flags & ECRYPTFS_ENCRYPTED)) {
-@@ -815,17 +827,25 @@ static int __ecryptfs_truncate(struct dentry *dentry, const struct iattr *ia)
- 	 * need to reduce the size of the lower file.
- 	 */
- 	if (lower_size_after_truncate >= lower_size_before_truncate)
--		goto out;
-+		goto notify_lower_put;
- 
- 	lower_ia.ia_size = lower_size_after_truncate;
- set_size:
- 	lower_ia.ia_valid |= ATTR_SIZE;
-+notify_lower_put:
- 	inode_lock(d_inode(lower_dentry));
- 	rc = notify_change(&nop_mnt_idmap, lower_dentry, &lower_ia, NULL);
- 	inode_unlock(d_inode(lower_dentry));
- out:
- 	ecryptfs_put_lower_file(inode);
- 	return rc;
-+
-+notify_lower:
-+	/* No lower file reference is held on this path. */
-+	inode_lock(d_inode(lower_dentry));
-+	rc = notify_change(&nop_mnt_idmap, lower_dentry, &lower_ia, NULL);
-+	inode_unlock(d_inode(lower_dentry));
-+	return rc;
- }
- 
- /**
+fw_upload_start() moves progress out of idle and queues the work. If
+cancel_store() or firmware_upload_unregister() calls pd692x0_fw_cancel()
+before the worker reaches this store, the sequence would be:
+
+fw_upload_start()
+    progress = FW_UPLOAD_PROG_RECEIVING, work queued
+
+pd692x0_fw_cancel()
+    priv->cancel_request = true;
+
+pd692x0_fw_prepare()
+    priv->cancel_request = false;
+
+The later cancel_request checks then see false. Would the flash still be
+erased and programmed, with firmware_upload_unregister() waiting in
+flush_work() for the whole update?
+
+>  		c = msg;
+>  		do {
+>  			ret = i2c_master_send(client, c, 1);
+> -			if (ret < 0)
+> -				return FW_UPLOAD_ERR_RW_ERROR;
+> +			if (ret < 0) {
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but should the "ENTR" loop in
+pd692x0_fw_prepare() (drivers/net/pse-pd/pd692x0.c) also treat a zero return
+from i2c_master_send() as a failure?
+
+i2c_transfer_buffer_flags() passes a zero from the adapter through unchanged:
+
+	return (ret == 1) ? count : ret;
+
+With i2c-virtio, virtio_i2c_xfer() returns the completed message count from
+virtio_i2c_complete_reqs(), which is zero when the only request fails.
+
+The loop would then go on to the next character, and the failure would only
+be noticed when the "TPE\r\n" response does not arrive.
+
+> +				ret = FW_UPLOAD_ERR_RW_ERROR;
+> +				goto err_restore;
+> +			}
+
+[Severity: Low]
+This is a pre-existing issue, but could this "ENTR" error path in
+pd692x0_fw_prepare() (drivers/net/pse-pd/pd692x0.c) log the failure?
+
+When i2c_master_send() returns a negative errno, the value is overwritten
+here and nothing is printed. The kernel-doc in include/linux/firmware.h points
+the reader to the log for this code:
+
+ * @FW_UPLOAD_ERR_RW_ERROR: read or write to HW failed, see kernel log
+
+The download command path in the same function returns the same code but does
+call dev_err().
+
+>  			if (*(c + 1))
+>  				usleep_range(10000, 20000);
+>  		} while (*(++c));
+> @@ -1599,7 +1601,8 @@ static enum fw_upload_err pd692x0_fw_prepare(struct fw_upload *fwl,
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but can pd692x0_sendrecv_msg() in
+drivers/net/pse-pd/pd692x0.c return success for a download command that never
+got a reply, and so skip this error branch in pd692x0_fw_prepare()?
+
+pd692x0_try_recv_msg() zeroes the reply buffer before each read. If all
+receive attempts come back empty, pd692x0_recv_msg() ends with:
+
+	return pd692x0_reset(priv);
+
+If that reset succeeds, it returns 0 with the reply buffer still zeroed.
+
+pd692x0_build_msg() wraps the echo counter to zero, so the last resend can
+carry echo 0. In that case this check passes:
+
+	if (msg->echo != buf->echo) {
+
+pd692x0_fw_prepare() would then wait for "TPE\r\n" and send the bootloader
+"RST" to a controller that was just reset into normal mode.
+
+Ordinary ops such as pd692x0_pi_enable() use the same helper. Could they also
+take a command as applied when it was not?
+
+>  			dev_err(&client->dev,
+>  				"Failed to enter programming mode (%pe)\n",
+>  				ERR_PTR(ret));
+> -			return FW_UPLOAD_ERR_RW_ERROR;
+> +			ret = FW_UPLOAD_ERR_RW_ERROR;
+> +			goto err_restore;
+
+[Severity: Medium]
+What happens in pd692x0_fw_prepare() (drivers/net/pse-pd/pd692x0.c) if the
+download command took effect but its report was lost or misread?
+
+The commit message says this case is not handled, but the effect on the ops
+may be larger than it suggests. This path restores the old state, typically
+PD692X0_FW_OK, without sending the bootloader "RST" and without checking which
+mode the controller is in.
+
+pd692x0_try_recv_msg() accepts any non-zero first byte as a reply:
+
+	i2c_master_recv(client, (u8 *)buf, sizeof(*buf));
+	if (buf->key)
+		return 0;
+
+Could the "TPE\r\n" banner itself be read as a reply here and then fail the
+echo check in pd692x0_sendrecv_msg()?
+
+Before this patch, pd692x0_fw_unavailable() returned -EBUSY in this situation
+and the ops stayed away from the controller. Now it returns 0, and each op
+sends normal-mode frames to the bootloader.
+
+If the bootloader accepts those writes but does not answer, each op reaches
+this in pd692x0_recv_msg():
+
+	msleep(10000);
+
+That sleep happens with pcdev->lock held, and with rtnl held for netdevs that
+are not ops-locked. ETHTOOL_MSG_PSE_GET does not set GENL_UNS_ADMIN_PERM, so
+can an unprivileged user trigger these stalls once the state is restored?
+
+A retried upload would also send the download command again instead of "ENTR".
+
+Would it be possible to confirm normal mode before restoring PD692X0_FW_OK, or
+to keep the ops blocked in a state that still allows recovery?
+
+>  		}
+>  	}
+>  
+> @@ -1616,6 +1619,8 @@ static enum fw_upload_err pd692x0_fw_prepare(struct fw_upload *fwl,
+>  
+>  err_out:
+>  	pd692x0_fw_reset(priv->client);
+
+[Severity: Medium]
+This is a pre-existing issue, but should the err_out path in
+pd692x0_fw_prepare() (drivers/net/pse-pd/pd692x0.c) look at the result of
+pd692x0_fw_reset() before restoring last_fw_state?
+
+After a failed "TPE\r\n" check or a cancel, pd692x0_fw_reset() can fail to
+send "RST", time out after 10 seconds, or find a controller error or
+non-operational firmware:
+
+drivers/net/pse-pd/pd692x0.c:pd692x0_fw_reset() {
+    ...
+	if (buf.sub[0] & 0x02) {
+		dev_err(&client->dev,
+			"PSE firmware error. Please update it.\n");
+		return FW_UPLOAD_ERR_HW_ERROR;
+	}
+    ...
+}
+
+In all of these cases the driver still goes back to PD692X0_FW_OK if that was
+the previous state. The next update would then send the download command
+instead of "ENTR".
+
+Probe and pd692x0_fw_cleanup() set PD692X0_FW_BROKEN in comparable
+situations. fw_upload_main() does not call cleanup after a failed prepare, so
+nothing corrects the state later.
+
+> +err_restore:
+> +	/* The core does not call cleanup after a failed prepare */
+>  	priv->fw_state = last_fw_state;
+
+[Severity: Low]
+Should this store in pd692x0_fw_prepare() (drivers/net/pse-pd/pd692x0.c) be
+done under priv->pcdev.lock?
+
+The same function takes that lock for the matching transition:
+
+	mutex_lock(&priv->pcdev.lock);
+	last_fw_state = priv->fw_state;
+	priv->fw_state = PD692X0_FW_PREPARE;
+	mutex_unlock(&priv->pcdev.lock);
+
+The PSE core also holds it when calling the ops, for example
+pse_pi_enable()->pd692x0_pi_enable()->pd692x0_fw_unavailable(), which reads
+fw_state.
+
+The unlocked store was already there for err_out, but the two new failure
+paths now go through it as well. If an op runs while the "ENTR" or download
+command failure is being handled, the store races with that read.
+
+On a weakly ordered CPU, could the op see PD692X0_FW_OK but still read an old
+priv->msg_id?
+
+Prepare has already dropped the lock at this point, so taking it again around
+the store would not self-deadlock.
+
+>  	return ret;
+>  }
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can pd692x0_fw_write_line() in
+drivers/net/pse-pd/pd692x0.c read past the end of line[], the stack buffer in
+pd692x0_fw_write() that is filled right after a successful prepare?
+
+line[] is PD692X0_FW_LINE_MAX_SZ (255) bytes, and pd692x0_fw_get_next_line()
+can fill all of it:
+
+drivers/net/pse-pd/pd692x0.c:pd692x0_fw_get_next_line() {
+    ...
+	for (i = 0; i < line_size - 1; i++) {
+		if (*data == '\r' && *(data + 1) == '\n') {
+			line[i] = '\r';
+			line[i + 1] = '\n';
+			return i + 2;
+		}
+    ...
+}
+
+With 253 non-zero characters followed by CRLF, the last two bytes of line[]
+hold the CRLF and there is no NUL terminator.
+
+pd692x0_fw_write_line() then has no length bound:
+
+	while (*line != 0) {
+		ret = i2c_master_send(client, line, 1);
+
+Would a malformed or crafted firmware image with such a line send adjacent
+kernel stack bytes over I2C, until a zero byte or an I2C error is hit?
+
+Reserving one byte for the terminator, or passing the returned length to
+pd692x0_fw_write_line(), would avoid this.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261226122442.3990221-1-github%40szelinsky.de
