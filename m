@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798560896;
-	b=JhXSUnXxZbsmSc62AJMgRQw5gyH+cCbo7Ff1dMH263gbz7/qnz5y4lD7KDbD9adoj5Jg
-	 pHfy2wv3F/QYsCk43MxXcqDMRfp7UNb0BylZPi6MjbiDiic3e0tpEh+kOn83PloSMJt9Y
-	 YvLZAzEIpgCKEyVTUvWd7450Hf4jUZ5OdMr4Y8uOaTSgQW3hMoqBPhdd1O2ia80IRRvv+
-	 2x4tK5LhbaIiQYqVUiWSuhiwQevVPlPqXdc4UbCIRLnYTWqXfhg7c65gPMWEfFBQBgJcc
-	 Mk9e1H/AJLP0tnSLkTNs8Zlu5KGeTvd+OeArA1cdqsLXVgBUuAmJGm2QTPdeGmpZPHg==
+	t=1798560897;
+	b=kgr3kAxTnk+1txc0VXjex6/tn/jn7zpKCBv1szamWI5kj/tKayTSUI/+qIi59osvFQpS
+	 plK1vgiUm4IcpEFhiu59sN7JWIoP4CsQZCRiXnm+CRVlfVbyZqUV7ySOp7sarpkWHp4Qz
+	 dS/THTFxAYxnGghu/NVJZOUObSruw9rlspmjMgTdGT8PgDfvYM57R7kx4BaBEVMFw1RvN
+	 0jIXpYDPX5tPVGb2DokURSSD9Dq++l+P6O3OEu3wUi51ZDEuRi06idt/p838ozQZs8o/+
+	 +Ry2NiTFNvjWz4pXCAMOOTe6mfopj8V39B4kB1Yp2VG8E3WvLVNM04QiHjRVeRhsyGQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798560896;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798560897;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eNmQvDq4vq89osDc9vCxXGdqzDiju+FhKedjaQyDL+U=;
-	b=CDwdrp6xAKWX++rMUWtWBlS7o2xXixfQ8XRdWRgiZ6mxkgfYDR5vHJv8XsZlBEgKFFUI
-	 ROM5R6ZtfaG/xf3m8jAMAOswGfy4D4IufiaghLV1w5G0NCGjiM75+x3QFkzoxo4NQk8a1
-	 Kf7RKQFtQ8HFaELbfqkHWQXG46N9078h7HlQsJ36Cya6C4+JPTRh+Uid5u1RIn3uQ9Wh/
-	 jyfn+Giq3AqvL4riIJJzhmeKBBhhCoRWc3i/ti3bgI2qo94792NdFuxk/ObFoX1KPOB8q
-	 SWLvBnC590KIGR/9zyL2HqijIYRNnAHnpabjpqexYYsiF0ZGtQorsoK/56OMum1Z5bg==
+	bh=eTljpR8y7ZUFutWiVE9L1IT8YOlDB+kOp+PLUP2Dodk=;
+	b=TgfDKTjR+9uaEtaJ/Cci2seGmvHj8BCigDAWxPhPa8o5qgeR+M8C1vcU91FfIU+76+a1
+	 Zsnm2DVcZ3d86oJW+2zf8p90IO9ZHuTvazezahlcDbz331Hi+9/xnWGmneBTH5skqMepi
+	 /X/gqQp9Y+UITdhDhWrqCQdbqxF9taaor5KNT4jueZUZMIrTFSLlujvV4hBgaWfR/fjGv
+	 Ktb7iCa9aDqFDfCsILiho1izGnACjuEQfWAL1BDWIxqUWWjyLLEbI+UmtWa/WzA4VJE8D
+	 rg5QFvXRf3RJzs2vpRWwHwvTiC5zPKNvEewbXG0NxhgQtIDcm959sQxkBwy5p2VCj5w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hAduT3e1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVkYydgC;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE97B606A6B0;
-	Tue, 29 Dec 2026 16:14:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ADCF606A6B9;
+	Tue, 29 Dec 2026 16:14:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hAduT3e1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kVkYydgC
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798560896;
-	b=TVpZjUWON/0tg+CvGrIG1WRk1KoJnFiosJmikPfb75cGUxNoqLm9w2LUaod6t5FE8Owm
-	 hDQlRaOfD/CA7OB2fehhCZx5DWWdnOou0qr5YtGb0XY0KxJCCG29RMswnVjQko/cUIF//
-	 jS3RNGHZQyswW3jwBAFUFOXmO5mg0W1KZ++gTmOGBVAziNjDp8yEX6lMY+VJSZc03RuR0
-	 dNlZjeqYFZ5aRsa0V+mbkVckcMJcJmbMH1187ZpxYcqOqaBFzZVwNHe2AenZCikCQz0R8
-	 2Yjq1Fgjb2fi0l2xBQp6fvUbya2HCFaKVbP+WztvEQMpAdRnd++T29LVLxDjnlUOplA==
+	t=1798560897;
+	b=za/F9UX97yt2LtdJarPT7Q1broPgDhHq/ZMQU5G52VSbfZqXShwi0BljCoSQg2coPErh
+	 dq6RCszMsheNlgpH/4LpxI47BwgnJj7vni6AMYlPya8Ypz9sFJz504RduiQ0p4/qbaDxh
+	 Oh/hRZzLcuk7ZB0+sh7KB+W2kycSW6eULaQhFQjjOa3IDoFmQ7XbK7idz7INr4NAb4uMI
+	 tdC9rvfiruRWNrSVgwPWaKnAjvQmRUrazrb41mDEMiIn+kzwdkMpsl/4WHjPmNg6OSt+M
+	 Kw5M9gGG0ydBnPxNf1bqd6O/kP4nArN//FbQnq9OlH6BJkM2OhxW1XEVMvOYnYTIV7A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798560896;
+	c=relaxed/relaxed; t=1798560897;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=eNmQvDq4vq89osDc9vCxXGdqzDiju+FhKedjaQyDL+U=;
-	b=Fp3VnJ7PHuE3eO32NlZdT/yGKEZL6EofvkswW6Emk2FAkZJ+OCAqiYpt3GGJ1eta+0U+
-	 r+iw9wRqdMCL7KZpLRNXYyLaemBkUHpdImFHap8bLItr0Bz8zL7wc8g50NJ97Ku4YhDGP
-	 /Tgy/WatHkeBUV2M6FPJPKq6gW8Tv/RyTg1s0KJnF+lqjtR5oP14akRjjDJ22ePCLgNX4
-	 CTQOtfokUortMv/ylV7DKVSH93Aw49nbrI3XyK3OWy//7sQqo/s3ObsNciNAGdAe+8kLU
-	 ueE1JPv+nz+K9hiOppM29XJGnlhL2xeODB+iwMxZc+5seD2q7afmvwioWXobZT5NPRw==
+	bh=eTljpR8y7ZUFutWiVE9L1IT8YOlDB+kOp+PLUP2Dodk=;
+	b=UiVdzukO7B4xzfu6CyKvAmFws/Q3QISLtgytK1/MlwdOitweuHFtgJWQ4AHLUXg4q4W3
+	 PAc+TY2YzmcROhlKLEUsNOAIl59RJpTsS+KprzGBx2U8UGWsagKkp6OTUPOCOLhEzxLrO
+	 GnjblyJCbeEbusBY95LAi3rePlSh7R58DHtEokFgWEWiaTy7kgIUzrDH6KYtNR2YWDfBa
+	 cbmk4lBpsLX5aLod5y25eFFTznTqvnz9MA8U0KWVJ64wle8XPdpOjlKId9boqeLs0shBP
+	 OK/6cSJwYh5Yjgigl5INsSPx4xzNEij0K8iwSCid2znJX+tlqXQbcZmR1ZZuTPKYdag==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D06901F000DD;
-	Tue, 29 Dec 2026 16:14:53 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7E2CE1F008B5;
+	Tue, 29 Dec 2026 16:14:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798560896;
-	bh=eNmQvDq4vq89osDc9vCxXGdqzDiju+FhKedjaQyDL+U=;
+	s=k20260515; t=1798560897;
+	bh=eTljpR8y7ZUFutWiVE9L1IT8YOlDB+kOp+PLUP2Dodk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hAduT3e1110Bg8RQOt6Ci68gr8SBmA4saO+q2Qs/fuVGeS3TkK4Cr8eMG36+TKFwm
-	 nsucQRyvQ4BYu/SSJe0T3DuRBZP6Q9agb3mO3tx+jR0QvHdzBauhvSyA7B1hYtehbu
-	 oTeEPj//WVkYpbuRhgXyO61wcoA4yeUWMXQk0CVO3ayjdBvisxPafh0JynKT6eBMxW
-	 wwwL51iKzRAKKiri3f94UEB/T56WVbGvGb0PV1aj9oZKyhIkl5uZLHTsYs/Zf4k+WS
-	 iakM9TP6oCAYQvOqqsi/UDmoDBM1KHa4HrCaqDYv+gnGCstSYie00+nw1PnHkBstc0
-	 W2fTq6HO2bIfw==
+	b=kVkYydgCCgNgcIgQQtupcP2VRUwh8fMT+/Vyznl+5xB3Z1Zypt2IwjC3ZgwR7stTU
+	 9kKCrbfB6uXtRAUMP9dFkWXJvGaqnrZYsMs5Azg9PcGiMebEy/i+oTawk+GqQOI3zJ
+	 r0aE8VOP+kvmxeG+gULRehpe7IlaHxE0PjsDJo/pDMl06kIGZe2q6ezYQOnZzKMWC6
+	 95En7i+TRhgYlGCoT1U3shXNRi4ywIEfrU89Cjdlxj3YtloBXmLZed/OHZHvJQolvq
+	 7TQuWGz+ZZSLcYv83ToBNl+VCdwgehN1+Xjha5R2GSHkM086Qn6NTd0swW3HANU3RB
+	 aGS0a4iYveWTA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 59FA55873D;
-	Tue, 29 Dec 2026 16:14:53 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 06F5858752;
+	Tue, 29 Dec 2026 16:14:55 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Tue, 29 Dec 2026 18:14:29 +0200
-Subject: [PATCH v2 04/10] drm/msm: create the display connectors from
- common code
+Date: Tue, 29 Dec 2026 18:14:35 +0200
+Subject: [PATCH v2 10/10] drm/msm: create the bridge connectors from common
+ code
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-drm-msm-bridge-connectors-v2-4-24c961ad07cc@oss.qualcomm.com>
+Message-Id: <20261229-drm-msm-bridge-connectors-v2-10-24c961ad07cc@oss.qualcomm.com>
 References: <20261229-drm-msm-bridge-connectors-v2-0-24c961ad07cc@oss.qualcomm.com>
 In-Reply-To: <20261229-drm-msm-bridge-connectors-v2-0-24c961ad07cc@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, 
@@ -118,16 +118,16 @@ Cc: Phong LE <ple@baylibre.com>, Francesco Dolcini <francesco@dolcini.it>,
  linux-arm-kernel@lists.infradead.org, platform-driver-x86@vger.kernel.org, 
  linux-rockchip@lists.infradead.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8705;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=11602;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=1BlMVBB4hv1cGcLhsmU4dYv91mufvMSKJJfkC0mf6Uo=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM9xxVhV5rb0ywEQ5WtpR30zWN2dIeGvUIEyc7
- se/LeCypWKJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPccQAKCRCLPIo+Aiko
- 1YysB/4r2OBU+6oVqab5y5fdqhbtM69N21aCq4drgJdKTouWUqO7atbkfnRQ6wGtBI8dKVRr1mo
- EI66yqfKzyqOqwR29dpr+p9Aev0YKnOaKBOEbN4uf3mB7+36DzZkaq6hajLQIkcBOxzCLxvJHQa
- Ok9CMRis4bXGreVBDlygoLe6Nf1UXsq0BX7RKDzF/qTuoN08H6od+UkexnqZW087YO8VsqJ+GXi
- Cyo90UJjPyz2t/eEynzhdTMQQZgSjRi54igVUnURyEFWtjIeELPlJZhyHdd6cOxRdC+Tj2apGUp
- M4SKaM+DjeK3OV98/CcCgeLksFu+eowBiobkCsSB1oeon6LY
+ bh=ypXOh2mc1YjQj3InVufJVuQxuTgK0vvxBlFetXMlUCM=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrM9x6FY/F2Hq6pxH+RQPx90h6cMFvdropUU+gS
+ O5xfHaOtuiJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCazPcegAKCRCLPIo+Aiko
+ 1eBfCACl8Y8CPIK3LhXcMALwQoNLI/5nLW5RYZ4R3BDSnnMjv+R3aNGI/GirktEWsNEGpIBo//f
+ 138IY7+MBuOo19dkbwOxFWHhdgTZ5uOCx2n5/JPH6PIy5ftNmo70lKa7h8p7keBvk7TC7lyw4x/
+ 5nFhLPmCkM0d0eIcjzo5nZI2j5CF27IlwEJCDqSbIxl+WpW3Hdc1WZFJBsM5hOnvx2VmFfnjGbQ
+ rsjXOnqSHUbe+C0ehDW8uJH3YLQ3mKCuaRFu9UTqnIMm21Zkd0ABsLYiq1qnG2pACtXSRIWQZvh
+ 2JuWv/wOG/nWL6/C/tHR5WKAvtUtNRv3ZF+WADRC85RMT65c
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -138,226 +138,327 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-Each KMS backend (mdp4, mdp5, dpu1) open-codes the loop over the DSI, DP
-and HDMI sub-blocks and the calls to msm_dsi_modeset_init(),
-msm_dp_modeset_init() and msm_hdmi_modeset_init() that build the bridges
-and connectors. The dispatch, including the bonded-DSI handling, is
-duplicated three times with subtle variations.
+Each display sub-block (DSI, DP, HDMI) and the MDP4 LVDS path open-coded
+the same drm_bridge_connector_init() call in its own modeset path,
+scattering connector creation across the backends and duplicating the
+boilerplate.
 
-The encoder each sub-block is attached to is genuinely backend-specific
-(the DPU builds a display-info descriptor, MDP5 requests a CTL, MDP4 uses
-fixed CRTC masks), but the connector setup that follows is not. Have each
-backend only create the encoder and record it in struct msm_kms, and move
-the msm_*_modeset_init() dispatch into a common msm_kms_init_connectors()
-called from msm_drm_kms_init() after the backend's ->hw_init(), where the
-encoders and, on DPU, the GEM address space (kms->vm) that
-msm_dsi_host_modeset_init() allocates the DSI TX buffer from are set up.
-
-The encoder passed to msm_*_modeset_init() is never NULL for a sub-block
-in use: every backend creates one for each sub-block it handles or fails,
-MDP5 has an HDMI interface on exactly the SoCs with an HDMI block, and a
-NULL encoder is only passed for the second link of a bonded DSI pair on
-DPU, for which msm_dsi_modeset_init() creates no bridge.
-
-No functional change intended.
+Now that every sub-block attaches its bridge chain to the encoder
+created by the backend, and no sub-block keeps its own reference to the
+resulting connector, the connectors can be built entirely from common
+code. Have the msm_*_modeset_init() functions only set up the bridge
+chain, and add a new msm_kms_init_connectors() that walks every encoder
+once the bridges are in place and creates a bridge connector for each.
+Encoders without a bridge chain - such as the virtual writeback encoder,
+which brings its own drm_writeback_connector - are skipped.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c  | 34 ++++----------------
- drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c | 17 ++--------
- drivers/gpu/drm/msm/disp/mdp5/mdp5_kms.c |  9 +++---
- drivers/gpu/drm/msm/msm_kms.c            | 55 ++++++++++++++++++++++++++++++++
- drivers/gpu/drm/msm/msm_kms.h            |  3 ++
- 5 files changed, 72 insertions(+), 46 deletions(-)
+ drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c |  8 -------
+ drivers/gpu/drm/msm/dp/dp_display.c      |  9 --------
+ drivers/gpu/drm/msm/dp/dp_drm.c          |  8 -------
+ drivers/gpu/drm/msm/dp/dp_drm.h          |  2 --
+ drivers/gpu/drm/msm/dsi/dsi.c            |  6 ++---
+ drivers/gpu/drm/msm/dsi/dsi.h            |  4 ++--
+ drivers/gpu/drm/msm/dsi/dsi_manager.c    | 13 ++---------
+ drivers/gpu/drm/msm/hdmi/hdmi.c          | 22 +++---------------
+ drivers/gpu/drm/msm/msm_kms.c            | 39 +++++++++++++++++++++++++++++---
+ 9 files changed, 46 insertions(+), 65 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
-index 20679c7fde97..99907d452384 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_kms.c
-@@ -628,21 +628,11 @@ static int _dpu_kms_initialize_dsi(struct drm_device *dev,
- 			return PTR_ERR(encoder);
- 		}
- 
--		rc = msm_dsi_modeset_init(priv->kms->dsi[i], dev, encoder);
--		if (rc) {
--			DPU_ERROR("modeset_init failed for dsi[%d], rc = %d\n",
--				i, rc);
--			break;
--		}
--
--		if (msm_dsi_is_bonded_dsi(priv->kms->dsi[i]) && priv->kms->dsi[other]) {
--			rc = msm_dsi_modeset_init(priv->kms->dsi[other], dev, encoder);
--			if (rc) {
--				DPU_ERROR("modeset_init failed for dsi[%d], rc = %d\n",
--					other, rc);
--				break;
--			}
--		}
-+		/*
-+		 * A bonded pair is driven by a single encoder; the connector
-+		 * setup for both hosts is handled from common code later.
-+		 */
-+		priv->kms->dsi_encoder[i] = encoder;
- 	}
- 
- 	return rc;
-@@ -654,7 +644,6 @@ static int _dpu_kms_initialize_displayport(struct drm_device *dev,
- {
- 	struct drm_encoder *encoder = NULL;
- 	struct msm_display_info info;
--	int rc;
- 	int i;
- 
- 	for (i = 0; i < ARRAY_SIZE(priv->kms->dp); i++) {
-@@ -672,11 +661,7 @@ static int _dpu_kms_initialize_displayport(struct drm_device *dev,
- 			return PTR_ERR(encoder);
- 		}
- 
--		rc = msm_dp_modeset_init(priv->kms->dp[i], dev, encoder);
--		if (rc) {
--			DPU_ERROR("modeset_init failed for DP, rc = %d\n", rc);
--			return rc;
--		}
-+		priv->kms->dp_encoder[i] = encoder;
- 	}
- 
- 	return 0;
-@@ -688,7 +673,6 @@ static int _dpu_kms_initialize_hdmi(struct drm_device *dev,
- {
- 	struct drm_encoder *encoder = NULL;
- 	struct msm_display_info info;
--	int rc;
- 
- 	if (!priv->kms->hdmi)
- 		return 0;
-@@ -704,11 +688,7 @@ static int _dpu_kms_initialize_hdmi(struct drm_device *dev,
- 		return PTR_ERR(encoder);
- 	}
- 
--	rc = msm_hdmi_modeset_init(priv->kms->hdmi, dev, encoder);
--	if (rc) {
--		DPU_ERROR("modeset_init failed for DP, rc = %d\n", rc);
--		return rc;
--	}
-+	priv->kms->hdmi_encoder = encoder;
- 
- 	return 0;
- }
 diff --git a/drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c b/drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c
-index 0df0ca6252b9..e0608cca3126 100644
+index e0608cca3126..04cce95a8575 100644
 --- a/drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c
 +++ b/drivers/gpu/drm/msm/disp/mdp4/mdp4_kms.c
-@@ -258,14 +258,8 @@ static int mdp4_modeset_init_intf(struct mdp4_kms *mdp4_kms,
- 		/* DTV can be hooked to DMA_E: */
- 		encoder->possible_crtcs = 1 << 1;
+@@ -7,7 +7,6 @@
+ #include <linux/delay.h>
  
--		if (priv->kms->hdmi) {
--			/* Construct bridge/connector for HDMI: */
--			ret = msm_hdmi_modeset_init(priv->kms->hdmi, dev, encoder);
--			if (ret) {
--				DRM_DEV_ERROR(dev->dev, "failed to initialize HDMI: %d\n", ret);
--				return ret;
--			}
--		}
-+		if (priv->kms->hdmi)
-+			priv->kms->hdmi_encoder = encoder;
+ #include <drm/drm_bridge.h>
+-#include <drm/drm_bridge_connector.h>
+ #include <drm/drm_vblank.h>
  
- 		break;
- 	case DRM_MODE_ENCODER_DSI:
-@@ -286,12 +280,7 @@ static int mdp4_modeset_init_intf(struct mdp4_kms *mdp4_kms,
- 		/* TODO: Add DMA_S later? */
- 		encoder->possible_crtcs = 1 << DMA_P;
- 
--		ret = msm_dsi_modeset_init(priv->kms->dsi[dsi_id], dev, encoder);
--		if (ret) {
--			DRM_DEV_ERROR(dev->dev, "failed to initialize DSI: %d\n",
--				ret);
--			return ret;
--		}
-+		priv->kms->dsi_encoder[dsi_id] = encoder;
- 
- 		break;
- 	default:
-diff --git a/drivers/gpu/drm/msm/disp/mdp5/mdp5_kms.c b/drivers/gpu/drm/msm/disp/mdp5/mdp5_kms.c
-index 0bd3b387959f..71412837d0d1 100644
---- a/drivers/gpu/drm/msm/disp/mdp5/mdp5_kms.c
-+++ b/drivers/gpu/drm/msm/disp/mdp5/mdp5_kms.c
-@@ -329,7 +329,7 @@ static int modeset_init_intf(struct mdp5_kms *mdp5_kms,
- 			break;
+ #include "msm_drv.h"
+@@ -206,7 +205,6 @@ static int mdp4_modeset_init_intf(struct mdp4_kms *mdp4_kms,
+ 	struct drm_device *dev = mdp4_kms->dev;
+ 	struct msm_drm_private *priv = dev->dev_private;
+ 	struct drm_encoder *encoder;
+-	struct drm_connector *connector;
+ 	struct drm_bridge *next_bridge;
+ 	int dsi_id;
+ 	int ret;
+@@ -241,12 +239,6 @@ static int mdp4_modeset_init_intf(struct mdp4_kms *mdp4_kms,
+ 			return ret;
  		}
  
--		ret = msm_hdmi_modeset_init(priv->kms->hdmi, dev, encoder);
-+		priv->kms->hdmi_encoder = encoder;
+-		connector = drm_bridge_connector_init(dev, encoder);
+-		if (IS_ERR(connector)) {
+-			DRM_DEV_ERROR(dev->dev, "failed to initialize LVDS connector\n");
+-			return PTR_ERR(connector);
+-		}
+-
  		break;
- 	case INTF_DSI:
- 	{
-@@ -359,10 +359,9 @@ static int modeset_init_intf(struct mdp5_kms *mdp5_kms,
- 			break;
- 		}
+ 	case DRM_MODE_ENCODER_TMDS:
+ 		encoder = mdp4_dtv_encoder_init(dev);
+diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
+index fd16356912dc..f4057e15a5bd 100644
+--- a/drivers/gpu/drm/msm/dp/dp_display.c
++++ b/drivers/gpu/drm/msm/dp/dp_display.c
+@@ -1508,7 +1508,6 @@ void msm_dp_display_debugfs_init(struct msm_dp *msm_dp_display, struct dentry *r
+ int msm_dp_modeset_init(struct msm_dp *msm_dp_display, struct drm_device *dev,
+ 			struct drm_encoder *encoder)
+ {
+-	struct drm_connector *connector;
+ 	int ret;
  
--		ret = msm_dsi_modeset_init(priv->kms->dsi[dsi_id], dev, encoder);
--		if (!ret)
--			mdp5_encoder_set_intf_mode(encoder,
--						   msm_dsi_is_cmd_mode(priv->kms->dsi[dsi_id]));
-+		priv->kms->dsi_encoder[dsi_id] = encoder;
-+		mdp5_encoder_set_intf_mode(encoder,
-+					   msm_dsi_is_cmd_mode(priv->kms->dsi[dsi_id]));
- 
- 		break;
+ 	msm_dp_display->drm_dev = dev;
+@@ -1520,14 +1519,6 @@ int msm_dp_modeset_init(struct msm_dp *msm_dp_display, struct drm_device *dev,
+ 		return ret;
  	}
-diff --git a/drivers/gpu/drm/msm/msm_kms.c b/drivers/gpu/drm/msm/msm_kms.c
-index d0e7e7f0b298..99d8eed4bd6e 100644
---- a/drivers/gpu/drm/msm/msm_kms.c
-+++ b/drivers/gpu/drm/msm/msm_kms.c
-@@ -262,6 +262,57 @@ void msm_drm_kms_uninit(struct device *dev)
- 		kms->funcs->destroy(kms);
+ 
+-	connector = msm_dp_drm_connector_init(msm_dp_display, encoder);
+-	if (IS_ERR(connector)) {
+-		ret = PTR_ERR(connector);
+-		DRM_DEV_ERROR(dev->dev,
+-			"failed to create dp connector: %d\n", ret);
+-		return ret;
+-	}
+-
+ 	return 0;
  }
  
-+/*
-+ * Set up the bridges and connectors for the display sub-blocks, using the
-+ * encoders the backend created in ->kms_init().
-+ */
+diff --git a/drivers/gpu/drm/msm/dp/dp_drm.c b/drivers/gpu/drm/msm/dp/dp_drm.c
+index 6b30af5c7450..21c54d29ac06 100644
+--- a/drivers/gpu/drm/msm/dp/dp_drm.c
++++ b/drivers/gpu/drm/msm/dp/dp_drm.c
+@@ -7,7 +7,6 @@
+ #include <drm/drm_atomic_helper.h>
+ #include <drm/drm_atomic.h>
+ #include <drm/drm_bridge.h>
+-#include <drm/drm_bridge_connector.h>
+ #include <drm/drm_crtc.h>
+ #include <drm/drm_edid.h>
+ 
+@@ -373,10 +372,3 @@ int msm_dp_bridge_init(struct msm_dp *msm_dp_display, struct drm_device *dev,
+ 
+ 	return 0;
+ }
+-
+-/* connector initialization */
+-struct drm_connector *msm_dp_drm_connector_init(struct msm_dp *msm_dp_display,
+-					    struct drm_encoder *encoder)
+-{
+-	return drm_bridge_connector_init(msm_dp_display->drm_dev, encoder);
+-}
+diff --git a/drivers/gpu/drm/msm/dp/dp_drm.h b/drivers/gpu/drm/msm/dp/dp_drm.h
+index e509f9006658..cd34bd77f434 100644
+--- a/drivers/gpu/drm/msm/dp/dp_drm.h
++++ b/drivers/gpu/drm/msm/dp/dp_drm.h
+@@ -19,8 +19,6 @@ struct msm_dp_bridge {
+ 
+ #define to_dp_bridge(x)     container_of((x), struct msm_dp_bridge, bridge)
+ 
+-struct drm_connector *msm_dp_drm_connector_init(struct msm_dp *msm_dp_display,
+-					    struct drm_encoder *encoder);
+ int msm_dp_bridge_init(struct msm_dp *msm_dp_display, struct drm_device *dev,
+ 		   struct drm_encoder *encoder);
+ 
+diff --git a/drivers/gpu/drm/msm/dsi/dsi.c b/drivers/gpu/drm/msm/dsi/dsi.c
+index f2b809289013..aa0ad9a2976f 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi.c
++++ b/drivers/gpu/drm/msm/dsi/dsi.c
+@@ -244,15 +244,15 @@ int msm_dsi_modeset_init(struct msm_dsi *msm_dsi, struct drm_device *dev,
+ 	    !msm_dsi_is_master_dsi(msm_dsi)) {
+ 		/*
+ 		 * Do not return an eror here,
+-		 * Just skip creating encoder/connector for the slave-DSI.
++		 * Just skip creating the bridge for the slave-DSI.
+ 		 */
+ 		return 0;
+ 	}
+ 
+-	ret = msm_dsi_manager_connector_init(msm_dsi, encoder);
++	ret = msm_dsi_manager_bridge_init(msm_dsi, encoder);
+ 	if (ret) {
+ 		DRM_DEV_ERROR(dev->dev,
+-			"failed to create dsi connector: %d\n", ret);
++			"failed to create dsi bridge: %d\n", ret);
+ 		return ret;
+ 	}
+ 
+diff --git a/drivers/gpu/drm/msm/dsi/dsi.h b/drivers/gpu/drm/msm/dsi/dsi.h
+index 93c028a122f3..4582523504a5 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi.h
++++ b/drivers/gpu/drm/msm/dsi/dsi.h
+@@ -48,8 +48,8 @@ struct msm_dsi {
+ };
+ 
+ /* dsi manager */
+-int msm_dsi_manager_connector_init(struct msm_dsi *msm_dsi,
+-				   struct drm_encoder *encoder);
++int msm_dsi_manager_bridge_init(struct msm_dsi *msm_dsi,
++				struct drm_encoder *encoder);
+ int msm_dsi_manager_cmd_xfer(int id, const struct mipi_dsi_msg *msg);
+ bool msm_dsi_manager_cmd_xfer_trigger(int id, u32 dma_base, u32 len);
+ int msm_dsi_manager_register(struct msm_dsi *msm_dsi);
+diff --git a/drivers/gpu/drm/msm/dsi/dsi_manager.c b/drivers/gpu/drm/msm/dsi/dsi_manager.c
+index 531d4ff78f56..6e8a94c2d974 100644
+--- a/drivers/gpu/drm/msm/dsi/dsi_manager.c
++++ b/drivers/gpu/drm/msm/dsi/dsi_manager.c
+@@ -3,7 +3,6 @@
+  * Copyright (c) 2015, The Linux Foundation. All rights reserved.
+  */
+ 
+-#include "drm/drm_bridge_connector.h"
+ 
+ #include "msm_kms.h"
+ #include "dsi.h"
+@@ -458,13 +457,11 @@ static const struct drm_bridge_funcs dsi_mgr_bridge_funcs = {
+ };
+ 
+ /* initialize bridge */
+-int msm_dsi_manager_connector_init(struct msm_dsi *msm_dsi,
+-				   struct drm_encoder *encoder)
++int msm_dsi_manager_bridge_init(struct msm_dsi *msm_dsi,
++				struct drm_encoder *encoder)
+ {
+-	struct drm_device *dev = msm_dsi->dev;
+ 	struct drm_bridge *bridge;
+ 	struct dsi_bridge *dsi_bridge;
+-	struct drm_connector *connector;
+ 	int ret;
+ 
+ 	dsi_bridge = devm_drm_bridge_alloc(msm_dsi->dev->dev, struct dsi_bridge, base,
+@@ -484,12 +481,6 @@ int msm_dsi_manager_connector_init(struct msm_dsi *msm_dsi,
+ 	if (ret)
+ 		return ret;
+ 
+-	connector = drm_bridge_connector_init(dev, encoder);
+-	if (IS_ERR(connector)) {
+-		DRM_ERROR("Unable to create bridge connector\n");
+-		return PTR_ERR(connector);
+-	}
+-
+ 	return 0;
+ }
+ 
+diff --git a/drivers/gpu/drm/msm/hdmi/hdmi.c b/drivers/gpu/drm/msm/hdmi/hdmi.c
+index 03cff57efe1c..5c56c64d4f72 100644
+--- a/drivers/gpu/drm/msm/hdmi/hdmi.c
++++ b/drivers/gpu/drm/msm/hdmi/hdmi.c
+@@ -11,7 +11,6 @@
+ #include <linux/pinctrl/consumer.h>
+ #include <linux/platform_device.h>
+ 
+-#include <drm/drm_bridge_connector.h>
+ #include <drm/drm_of.h>
+ #include <drm/display/drm_hdmi_state_helper.h>
+ 
+@@ -162,7 +161,6 @@ static int msm_hdmi_init(struct hdmi *hdmi)
+ int msm_hdmi_modeset_init(struct hdmi *hdmi,
+ 		struct drm_device *dev, struct drm_encoder *encoder)
+ {
+-	struct drm_connector *connector = NULL;
+ 	int ret;
+ 
+ 	hdmi->dev = dev;
+@@ -171,7 +169,7 @@ int msm_hdmi_modeset_init(struct hdmi *hdmi,
+ 	ret = msm_hdmi_bridge_init(hdmi);
+ 	if (ret) {
+ 		DRM_DEV_ERROR(dev->dev, "failed to create HDMI bridge: %d\n", ret);
+-		goto fail;
++		return ret;
+ 	}
+ 
+ 	if (hdmi->next_bridge) {
+@@ -179,34 +177,20 @@ int msm_hdmi_modeset_init(struct hdmi *hdmi,
+ 					DRM_BRIDGE_ATTACH_NO_CONNECTOR);
+ 		if (ret) {
+ 			DRM_DEV_ERROR(dev->dev, "failed to attach next HDMI bridge: %d\n", ret);
+-			goto fail;
++			return ret;
+ 		}
+ 	}
+ 
+-	connector = drm_bridge_connector_init(hdmi->dev, encoder);
+-	if (IS_ERR(connector)) {
+-		ret = PTR_ERR(connector);
+-		DRM_DEV_ERROR(dev->dev, "failed to create HDMI connector: %d\n", ret);
+-		connector = NULL;
+-		goto fail;
+-	}
+-
+ 	ret = devm_request_irq(dev->dev, hdmi->irq,
+ 			msm_hdmi_irq, IRQF_TRIGGER_HIGH,
+ 			"hdmi_isr", hdmi);
+ 	if (ret < 0) {
+ 		DRM_DEV_ERROR(dev->dev, "failed to request IRQ%u: %d\n",
+ 				hdmi->irq, ret);
+-		goto fail;
++		return ret;
+ 	}
+ 
+ 	return 0;
+-
+-fail:
+-	if (connector)
+-		connector->funcs->destroy(connector);
+-
+-	return ret;
+ }
+ 
+ /*
+diff --git a/drivers/gpu/drm/msm/msm_kms.c b/drivers/gpu/drm/msm/msm_kms.c
+index 99d8eed4bd6e..183ad7f50057 100644
+--- a/drivers/gpu/drm/msm/msm_kms.c
++++ b/drivers/gpu/drm/msm/msm_kms.c
+@@ -10,7 +10,11 @@
+ #include <linux/sched/mm.h>
+ #include <uapi/linux/sched/types.h>
+ 
++#include <drm/drm_bridge.h>
++#include <drm/drm_bridge_connector.h>
++#include <drm/drm_connector.h>
+ #include <drm/drm_drv.h>
++#include <drm/drm_encoder.h>
+ #include <drm/drm_mode_config.h>
+ #include <drm/drm_vblank.h>
+ #include <drm/clients/drm_client_setup.h>
+@@ -263,10 +267,10 @@ void msm_drm_kms_uninit(struct device *dev)
+ }
+ 
+ /*
+- * Set up the bridges and connectors for the display sub-blocks, using the
+- * encoders the backend created in ->kms_init().
++ * Set up the bridge chains for the display sub-blocks, using the encoders the
++ * backend created in ->kms_init().
+  */
+-static int msm_kms_init_connectors(struct drm_device *ddev)
++static int msm_kms_modeset_init(struct drm_device *ddev)
+ {
+ 	struct msm_drm_private *priv = ddev->dev_private;
+ 	struct msm_kms *kms = priv->kms;
+@@ -313,6 +317,31 @@ static int msm_kms_init_connectors(struct drm_device *ddev)
+ 	return 0;
+ }
+ 
++/* Build a bridge connector for each encoder. */
 +static int msm_kms_init_connectors(struct drm_device *ddev)
 +{
-+	struct msm_drm_private *priv = ddev->dev_private;
-+	struct msm_kms *kms = priv->kms;
-+	int i, ret;
++	struct drm_encoder *encoder;
 +
-+	/*
-+	 * The second link of a bonded DSI pair shares the first link's encoder
-+	 * and creates no connector of its own; msm_dsi_modeset_init() handles
-+	 * that internally, so it needs no special-casing here.
-+	 */
-+	for (i = 0; i < ARRAY_SIZE(kms->dsi); i++) {
-+		if (!kms->dsi[i])
++	drm_for_each_encoder(encoder, ddev) {
++		struct drm_bridge *bridge __free(drm_bridge_put) =
++			drm_bridge_chain_get_first_bridge(encoder);
++		struct drm_connector *connector;
++
++		if (!bridge)
 +			continue;
 +
-+		ret = msm_dsi_modeset_init(kms->dsi[i], ddev, kms->dsi_encoder[i]);
-+		if (ret) {
++		connector = drm_bridge_connector_init(ddev, encoder);
++		if (IS_ERR(connector)) {
 +			DRM_DEV_ERROR(ddev->dev,
-+				      "modeset_init failed for dsi[%d]: %d\n", i, ret);
-+			return ret;
-+		}
-+	}
-+
-+	for (i = 0; i < ARRAY_SIZE(kms->dp); i++) {
-+		if (!kms->dp[i])
-+			continue;
-+
-+		ret = msm_dp_modeset_init(kms->dp[i], ddev, kms->dp_encoder[i]);
-+		if (ret) {
-+			DRM_DEV_ERROR(ddev->dev,
-+				      "modeset_init failed for dp[%d]: %d\n", i, ret);
-+			return ret;
-+		}
-+	}
-+
-+	if (kms->hdmi) {
-+		ret = msm_hdmi_modeset_init(kms->hdmi, ddev, kms->hdmi_encoder);
-+		if (ret) {
-+			DRM_DEV_ERROR(ddev->dev,
-+				      "modeset_init failed for HDMI: %d\n", ret);
-+			return ret;
++				      "failed to init connector for %s: %ld\n",
++				      encoder->name, PTR_ERR(connector));
++			return PTR_ERR(connector);
 +		}
 +	}
 +
@@ -367,35 +468,17 @@ index d0e7e7f0b298..99d8eed4bd6e 100644
  int msm_drm_kms_init(struct device *dev, const struct drm_driver *drv)
  {
  	struct msm_drm_private *priv = msm_drm_get_priv(dev);
-@@ -294,6 +345,10 @@ int msm_drm_kms_init(struct device *dev, const struct drm_driver *drv)
+@@ -345,6 +374,10 @@ int msm_drm_kms_init(struct device *dev, const struct drm_driver *drv)
  		goto err_destroy_snapshot;
  	}
  
-+	ret = msm_kms_init_connectors(ddev);
++	ret = msm_kms_modeset_init(ddev);
 +	if (ret)
 +		goto err_destroy_event_threads;
 +
- 	drm_helper_move_panel_connectors_to_head(ddev);
- 
- 	drm_for_each_crtc(crtc, ddev) {
-diff --git a/drivers/gpu/drm/msm/msm_kms.h b/drivers/gpu/drm/msm/msm_kms.h
-index b5e1cd38cd8a..24a3333868f1 100644
---- a/drivers/gpu/drm/msm/msm_kms.h
-+++ b/drivers/gpu/drm/msm/msm_kms.h
-@@ -138,10 +138,13 @@ struct msm_kms {
- 	struct drm_device *dev;
- 
- 	struct hdmi *hdmi;
-+	struct drm_encoder *hdmi_encoder;
- 
- 	struct msm_dsi *dsi[MSM_DSI_CONTROLLER_COUNT];
-+	struct drm_encoder *dsi_encoder[MSM_DSI_CONTROLLER_COUNT];
- 
- 	struct msm_dp *dp[MSM_DP_CONTROLLER_COUNT];
-+	struct drm_encoder *dp_encoder[MSM_DP_CONTROLLER_COUNT];
- 
- 	/* irq number to be passed on to msm_irq_install */
- 	int irq;
+ 	ret = msm_kms_init_connectors(ddev);
+ 	if (ret)
+ 		goto err_destroy_event_threads;
 
 -- 
 2.47.3
