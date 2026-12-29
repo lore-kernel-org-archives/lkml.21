@@ -1,53 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798533949;
-	b=eX7x+ab39tGLRj3Y9n+8vo1PS/8YitEHiUQ4FzYkXXB1axhO9ECLzBTj1gLHC46qDQLK
-	 sMyRgpCcs7+gv0M0tM+re8IahcgZEdwZKBYroj+RZ6tDgkuM7vGdmZ6B6Evrko8QiHu3+
-	 x1B97Zd4QyRdDyzkRbnP9tNudHYnJTDHzs4XKIRf9iidvsh9vfbW5JVh1hHCl6tWpZ0La
-	 40qA09Ny2TYxu7+yChsps1yGymk+a/CEoBNVlZ8z7TmzbxErtNGyBX8h6uKuZ+WLT/T5g
-	 5k3PksNPD4XII+z2++p398ANMzjbpt1m+Q680MRI52LSVsez43IuryKOQdu3+WPHG8w==
+	t=1798534041;
+	b=goP9jyy5MYnpKFHUx5vpRH/RXKGqkwAQAyyGk7ovz562Vr6cIJyiSJmI/zStWofAsHde
+	 0Sjs07sb95VwioRR6edXo/1wn7iSahIf/OYeZCacpIjR1i7FfsdO1oiBLNzjewDW4cATi
+	 V7fahcvH8MAHW6nFTUB8/nvQ6bgi/eZAdv0l+65mgVQj/9jLCu0XbjbQSz8C3bPnsZD29
+	 4DUHWv9bihU77uBrkliZsEsB0pZCLIkjy0AuWOXfU6lbZYrx1uVxJNEN/TDyLvrmYH+ig
+	 yz9UgkR38ia53IGAd9eVWRXI0lwyKpsn7pX1cgO05/swL/t77rxj2OfPh+lbKIkqByA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798533949;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bOm8WL8vVfnHZPHgByxyWT7pgcEfEtzKpOtDe1zq9GI=;
-	b=VhkmQmQIuNMmDnRsDEc6MmCknafnmM/dzBc3jkp36N3y9zzbX/lkYHh7sW4nAGv4mGC/
-	 TEcSu+3CLXmlqSWnCOEdgXhaGbTOhgt4lkKEXSKqKbIKZyWUT7N/PhSJjZcjR9A1tfBw4
-	 k7SFNONaZdSI6zpDOlYPCUbbEVnLTFZhHvdHzk5q9GAaiDwXN046hzo8JyxopfoRgVDiX
-	 gpoUG4rnLpo7sBEeTl6aKG3SZPOnHaWL5l5HU0uuv0HYQbS7m5jk4kl9QbnypRG1Hb/ye
-	 QRVx4I7Qvp31F0LPHRyD1xrIRNaxAMrB6rsL2hs9MailJSc1DFQtKHpRGJKjS3uk7Ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798534041;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:To:From:
+	 Subject:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=jrU+0zxMwxdpIcru6SEFyl3/+bAe383QEn0THZzLLwg=;
+	b=jHep+MqSL77pOz8cUBX6UDOEQ4bmWvIw45dSf8Gyj62n1teI1nBasJK7H8dDrwxUj9Rm
+	 Ug6s161c2EOBF/5VbKHMoljWXUuGc0QyTBtp3VCTCIsblgUtfm9q45dR8i+ml8jOo+zxQ
+	 /AmlZqAuIJA8jg7PA/QSRgNoFC3jVfjqA26kYBYQ7OuunqAF01K1GeecTkaTJeLFbw6LP
+	 MP6sr17deJqHwVVt9pAdXEIBgN6al8giXUhXypkPGKeakIThwDhD/6LTB4+ALs0e8oh+y
+	 cyFQvJGbdARlsG9guMPc8WUExrrv9KGs2Cv8BPZYUq9h8X5ypldSViXqmC2ZddZ9U/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E4XeH0BU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=P86X3NZb;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2877606A31F;
-	Tue, 29 Dec 2026 08:45:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ECD9606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 08:47:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ECD9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E4XeH0BU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 842351F000D9;
-	Tue, 29 Dec 2026 08:45:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798533948;
-	bh=bOm8WL8vVfnHZPHgByxyWT7pgcEfEtzKpOtDe1zq9GI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=E4XeH0BUWp4d1h7CO1u2Ne5x7whBMOMxdIuLmSQn+LtExcCEMq/jkgUrlBFkAlGay
-	 3gIYfqW9Borobu8vDD8U7n6ej7fuYeFq5K7a57ZFxUfaK8phnd0D2Z/Y9ebIIZXTnL
-	 uzuB6qfZjXVQh8DY3l+3V0zQYC8KmGSlky+QLtnBd6fXjYEtAaL7L/ahg8fQZgHAmc
-	 UhIrARricUgHVVJZGE3XnsBpy72eeYutKcN0oRN/C8vEZ1YaAi8wK/DF70ESzoHnPi
-	 zKJ4lkrBWBGy3Ry3w15O8wsYiwpXALKVnbLHvzFaIXJnGACjsa0nr23oR924Qn09x/
-	 js6fE8Y3V3OTQ==
-Date: Tue, 29 Dec 2026 09:45:43 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Liu Yufei <lyf98405@gmail.com>
-Cc: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-i2c@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] i2c: Add HiSilicon Hi3516CV610 I2C controller support
-Message-ID: <20261229-glorious-groundhog-of-triumph-21a248@quoll>
-References: <20261228-b4-hi3516cv610-i2c-v1-0-73099003ab35@gmail.com>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=P86X3NZb
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 261394E41AFB;
+	Tue, 29 Dec 2026 08:47:17 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D583160772;
+	Tue, 29 Dec 2026 08:47:16 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 892D911550051;
+	Tue, 29 Dec 2026 09:47:08 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798534035; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=jrU+0zxMwxdpIcru6SEFyl3/+bAe383QEn0THZzLLwg=;
+	b=P86X3NZbttQx69IJwlgI3BBn/uUwRlRe8L8KFFa3RyIYXSqqoa7h3VowUTaA3r5Oco+O32
+	P7oTE2S9shD9gnX1tOHpt044ELF2h+jV0aP6fYC6VdVHZNnlzCLYFEB8rCoFbQsYU7a22H
+	hFHxnohboBU7RV6pmGG340aeGKH8izFzEadRWkyDC4f/tFnELIL7ly+/aDzBhxdmSkUJZr
+	RJ2OjDbjSgKQAGEmEeqkNeoo5R4ZMRRR/i4Qf7yOvMQFDLwDjQrOC/zN6laesqu8OlUKvv
+	I14ZSb6UZkLaenc8+3J4APv2oxZj4lYDCK0r5psKtcqkaE5Zze/E0gClWnzzaQ==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,29 +58,77 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261228-b4-hi3516cv610-i2c-v1-0-73099003ab35@gmail.com>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 29 Dec 2026 09:47:07 +0100
+Message-Id: <DNX33Q4096XE.1DZJFPGMEACH6@bootlin.com>
+Cc: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>,
+ <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>,
+ <linux-arm-msm@vger.kernel.org>, <ayushi.makhija@oss.qualcomm.com>,
+ <rajeevny@qti.qualcomm.com>, "Salendarsingh Gaud" <sgaud@qti.qualcomm.com>
+To: "Arpit Saini" <arpit.saini@oss.qualcomm.com>, "Neil Armstrong"
+ <neil.armstrong@linaro.org>, "Dmitry Baryshkov" <lumag@kernel.org>, "Luca
+ Ceresoli" <luca.ceresoli@bootlin.com>, "Robert Foss" <rfoss@kernel.org>,
+ "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Jernej Skrabec"
+ <jernej.skrabec@gmail.com>, "Maarten Lankhorst"
+ <maarten.lankhorst@linux.intel.com>, "Maxime Ripard" <mripard@kernel.org>,
+ "Thomas Zimmermann" <tzimmermann@suse.de>, "David Airlie"
+ <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>, "Xin Ji"
+ <xji@analogixsemi.com>, "Heikki Krogerus" <heikki.krogerus@linux.intel.com>
+From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+Subject: Re: [PATCH v2] drm/bridge: anx7625: Fix register access in
+ low-power mode
+X-Mailer: aerc 0.22.0
+References: <20261223-latest_tag-v2-1-e95c93d5c976@oss.qualcomm.com>
+In-Reply-To: <20261223-latest_tag-v2-1-e95c93d5c976@oss.qualcomm.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Mon, Dec 28, 2026 at 05:01:02PM +0800, Liu Yufei wrote:
-> This series adds Devicetree bindings and a driver for the HiSilicon
-> Hi3516CV610 I2C controller.
-> 
-> The controller implements a hardware timing command sequence engine with
-> 64-byte TX/RX FIFOs, supporting standard (100 kHz) and fast (400 kHz)
-> modes, single read/write transfers, and combined write-then-read transfers
-> via repeated START.
-> 
-> Tested on a HiSilicon Hi3516CV610 DEMB board against an on-panel Hynitron
-> CST3530 touch controller (address 0x58 on I2C1), covering single-byte
-> read/write, combined write-then-read (50 bytes and 72 bytes across FIFO
-> watermarks and full FIFO depth), and NACK/arbitration-lost error handling.
-> 
-> Public TRM: https://gitcode.com/HiSpark/Hi3516CV610
+Hello Arpit,
 
-Where exactly? I went to above URL but see no TRM.
+On Wed Dec 23, 2026 at 11:04 AM CET, Arpit Saini wrote:
+> The INTERFACE_CHANGE_INT_MASK register was accessed outside the
+> Type-C initialization path added for minimal Type-C support.
+>
+> On platforms without Type-C support, this causes the driver to access
+> the RX-P0 I2C client while the ANX7625 is in its low-power configuration.
+> The access fails during probe and results in errors such as:
+>
+> [drm:i2c_access_workaround.isra.0 [anx7625]] *ERROR* fail to access i2c i=
+d=3D3f :39
+> [drm:anx7625_i2c_probe [anx7625]] *ERROR* fail to write i2c id=3D3f :43
+>
+> Keep the interrupt-mask update within the low-power-mode check block.
+>
+> Fixes: f81455b2d332 ("drm: bridge: anx7625: implement minimal Type-C supp=
+ort")
+> Reported-by: Salendarsingh Gaud <sgaud@qti.qualcomm.com>
+> Acked-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+> Signed-off-by: Arpit Saini <arpit.saini@oss.qualcomm.com>
+> ---
+> This is a resend of v1 with no functional change.
+> ---
+> Changes in v2:
+> - No functional change; resend of v1.
 
-Best regards,
-Krzysztof
+"No functional change" usually means "there are changes to the code, but
+they have no functional effect", which is misleading here because the diff
+is exactly the same.
 
+> - Picked up Luca's Acked-by.
+
+So you v2 only differs in this. No need to send a new version just to pick
+the review trailers.
+
+However I realize there are 2 issues reported by Sashiko. Can you please
+fix them and send v3, or reply to themsaying why the patch does not need
+fixing?
+
+Thanks
+
+Luca
+
+--
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
