@@ -1,63 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=94.130.10.27
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798546722;
-	b=VwK+ST/VQoJCTeV5RSHKQNOoSsPtyfqI5WAmfgYUbo00bKIbzyuDEoJoqKcrd0tF8VO4
-	 5dndh44K/kYZ5sJF9LYJ4P+/0pk6L3yiz8v8T1EhRUKVXMRoVwPZvHrIh6TC6e4UhKggA
-	 ns7q7ts1V3w8/4tdamiBnbfloJ6A9ETyXTauNKHre/nBKzpwumrqf2QWen9MzZCFQOU3k
-	 fFisyiVM7I1MJMNUoZZ04py5ugmZ9zZko+YqZXjYWFc6uGoHRzfJORqc7ewWr1a5mM5gC
-	 2zGx0JfTmJTLqBnXkGw01iE774WGGyVTAuVEUorJbHS2Pb3uehUxzi20kBDkmflNX/Q==
+	t=1798546753;
+	b=e0vXJ4+bI22zisbRkoiOm/dLos5L0bJP9Pvi6THlwLOcSgWbpLHGMnnI0o3aYwozX52n
+	 Ovc2UVia+hYPfnxIAGTOtRqAxzYp037oxkEL8HlIamE8336PBl/rjmltdtR/vwj8qbhHd
+	 akCX+/8HW84UXM5ma5HtTBi958H+R0LL9CZGDsOcsieTEwu3cwQEm1/doRtJ0Eyhs1nth
+	 ToMpSDg1y/4Q0xeK6duG/qCWNSwoRsBwhMg+r4VjpTDrMN2Zpqt0Dx2lBXxMaNWe6Zdos
+	 Vdw8X5D9Sh6qNxTkpRLigosE177vNLNuX/8QVd5hmqnNMh9rF5kU0bVfeGooZQEXaeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798546722;
-	h=DMARC-Filter:DKIM-Signature:X-Virus-Scanned:Received:Received:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=yAh8idhch77Poh0nU48L6NVDsy3FzpQ0KSvRHcnHYLY=;
-	b=nM00dne4sFPhk2hArWou669vuVTqB83tbmfWpim9rRDBKdbtvTJr/c11hdBfcbZdKZ2h
-	 AEB54w0MvftuZodY8tlYg8HT3KzI4kJIt2bx+3vb5Owxh0tHR5Q8RhfFJIcT1Qnpg7Uxw
-	 j+9Myun/qAxH7cbJGqtUaTwmKK8Y9Uy+FtyqUM3JY0/+pG7VQSOEINh67CLbMF28/qT1/
-	 DeDHLmKx9uLrmluiOAg+Kb6uPSlFFWDEifiAHbprR8/YLcDUop5W0l7inXhZW4UvqOiMB
-	 wjxQ/EzZb1OaDM8uWWvgc+mcCE3cXaYv6rhcjIQVGcua4VKIAsWRfbqKVZxiTTfZy4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798546753;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=t41jpO1Vvcx6Z3zvn/wJ7RBe/q4UY8gTL5TNGbmzcxU=;
+	b=oKChwhJntMDmGPZ7FxHc1ZvMUnrnaW0zgshJwEKvHiNLj169FLF8Au0TOLodGfD4KsZm
+	 K9qFy95JO9/l0FOVK8y3jeZp8v6XhconHyb8qsyo9wLrSur5GgoPiZQVbWL/ahy0rp3T/
+	 U1jfZPEPCMqVVbhWTkMdP+uJCzSdUBbl8Vlfvb9Cwzyrt6CHDOwJ78YCq9WmTbQS3kBOG
+	 o5HA7yM9dMELI0QZDF/ud1GCNSh1VGehMBQG3s8fETavhC7Azi8M0020KxgKU5Vtz2DaE
+	 ye8c5KwQJ0puhYCdtbjWJdj0k7laVTGQKd40NPDxpQbK/8NJ3YgUdK7BzId6joLcACQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zz.de;
-	spf=pass smtp.mailfrom=p5.zz.de;
-	dkim=pass header.d=zz.de header.i=@zz.de header.a=rsa-sha256 header.s=mail header.b=xGqkqzso;
-	arc=none smtp.remote-ip=94.130.10.27
-Received: from pax.zz.de (pax.zz.de [94.130.10.27])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i4T9k3nF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF7E2606A335;
-	Tue, 29 Dec 2026 12:18:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF7E2606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=zz.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=p5.zz.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDB61606A31F;
+	Tue, 29 Dec 2026 12:19:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=zz.de header.i=@zz.de header.a=rsa-sha256 header.s=mail header.b=xGqkqzso
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zz.de; s=mail;
-	t=1798546713; bh=OYbtnqih4xl5kcVmKjrrFDy8tMU44Qy4pLKcQnoQiR4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=xGqkqzso7zQR0EDpA2mn1sq0U7UAxCKVAwNwNXAYuQyFihC2Pn5fZwtM0T8RlHeAf
-	 fWqUuNgV1pQOEZ6zR5zuR7gbf5hCzN4aB7e/upvGJmpWsFSC0OPV7jtPiDtJB0biW1
-	 dt79Ky3BuqUoT+rrTB7OoWBqOENpiTNHTRAJlqq2U9mvPpKpD7AW/kkbeJppruhw/A
-	 9N9q+astDXGTjrq72Yb55h6NoPtA6jz4iKpe62ZILPoucK7YEqnbBNFjzh5TLatpHj
-	 ys6/OuVFFRiy7piNWaCnKNIx/UhSeXSCshHuaTgc7xYTyZxQuNwunvn1fGRZbANHF/
-	 9DhTCc7fawL2w==
-X-Virus-Scanned: Debian amavis at pax.zz.de
-Received: by pax.zz.de (Postfix, from userid 10)
-	id 1A9EF1201A3; Tue, 29 Dec 2026 13:18:33 +0100 (CET)
-Received: by p5.zz.de (Postfix, from userid 1181)
-	id 2D349500089; Tue, 29 Dec 2026 13:18:30 +0100 (CET)
-From: Florian Lohoff <f@zz.de>
-To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: linux-mips@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Florian Lohoff <f@zz.de>
-Subject: [PATCH 2/3] MIPS: octeon: add IRQ work based on self-IPI
-Date: Tue, 29 Dec 2026 13:18:29 +0100
-Message-ID: <20261229121830.542208-3-f@zz.de>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261229121830.542208-1-f@zz.de>
-References: <20261229121830.542208-1-f@zz.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i4T9k3nF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D5021F000D9;
+	Tue, 29 Dec 2026 12:19:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798546753;
+	bh=t41jpO1Vvcx6Z3zvn/wJ7RBe/q4UY8gTL5TNGbmzcxU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=i4T9k3nFyn4UglhkebDYw3eKtoLa/BElpSnhu90PoDPGT45m4HhQZObI/KtkvG6qU
+	 pNW5A9QyH6UCARmwofOt5Ba0YwIEgbsQAJASd09bzjLlB8zOOpFMDJxarBH+9KUZKQ
+	 9UPcTb+KGCUXC5ZnBSNUI5Kj5ByEEOGCmt1y9TrmmWePS/dYzgBGznDmSaXvRURvHA
+	 HE/138ZWnTspXNW7sVfJ90i+yySEP2zjHzQDCSBXN1Gy0N3T6SvzCQDT47HmvcixJl
+	 AESpGxBb8hkKDHATJ3bjcDJH41Z1Ueg5yKHX+xCHrxp3HVF/817fm9fleJQN+UhxR2
+	 CNIjAL5fDnyow==
+Date: Tue, 29 Dec 2026 12:19:05 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Yuansheng Yang <0xbeac@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v3] iio: trigger: loop: fix use-after-free on configfs
+ removal
+Message-ID: <20261229121905.3f20492b@jic23-hlaptop>
+In-Reply-To: <20261229095310.2922822-1-0xbeac@gmail.com>
+References: <20261229095310.2922822-1-0xbeac@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,127 +62,180 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Without an IRQ work interrupt, irq_work_sync() waits for an RCU grace
-period. sched_mm_cid_exit() calls it whenever the last user of an mm
-goes away, so every process exit and execve() is stalled.
+On Tue, 29 Dec 2026 17:53:10 +0800
+Yuansheng Yang <0xbeac@gmail.com> wrote:
 
-Implement arch_irq_work_raise() with a mailbox IPI to the local CPU, as
-commit dceafc180309 ("MIPS: loongson64: add IRQ work based on self-IPI")
-did for Loongson64. CIU3 parts use mailbox 3.
+> Removing a loop trigger via configfs frees struct iio_loop_info in
+> iio_loop_release() while the trigger is still referenced by an IIO
+> device, and leaves any running loop kthread behind. Later disabling or
+> re-enabling the buffer calls iio_loop_trigger_set_state(), dereferencing
+> the freed iio_loop_info via iio_trigger_get_drvdata():
+> 
+>   BUG: KASAN: slab-use-after-free in iio_loop_trigger_set_state
+>   Call Trace:
+>    iio_loop_trigger_set_state
+>    iio_trigger_detach_poll_func
+>    iio_disable_buffers
+>    __iio_update_buffers
+>    enable_store
+> 
+> Serialize iio_loop_trigger_set_state() and iio_trig_loop_remove() with
+> a mutex. In iio_trig_loop_remove(), stop any running kthread and clear
+> the trigger's drvdata to NULL before calling iio_trigger_free(). In
+> iio_loop_trigger_set_state(), return 0 on disable or -ENODEV on enable
+> when drvdata is NULL, and avoid storing an ERR_PTR() in loop_trig->task
+> if kthread_run() fails.
+> 
+> Fixes: bc2e1126eccb ("iio:trigger: Experimental kthread tight loop trigger (thread only)")
+> Cc: stable@vger.kernel.org # prereq: 8fb20cdf9c86: iio: trigger: free hrtimer and loop triggers on configfs release
+> Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 
-On a CN7360 with HZ=100, 100 process exits drop from 5.9s to 0.11s and
-100 fork+exec+exit from 12.0s to 0.18s.
+A couple of comments inline and I'm fairly sure a higher level bug that
+should be fixed and will remove the need for one of the checks in here
 
-Tested on CN73xx only. The CIU mailbox path for older chips is compile
-tested only.
+thanks,
 
-Fixes: 653fda7ae73d ("sched/mmcid: Switch over to the new mechanism")
-Signed-off-by: Florian Lohoff <f@zz.de>
----
- arch/mips/cavium-octeon/smp.c    | 24 ++++++++++++++++++++++++
- arch/mips/include/asm/irq_work.h |  4 +++-
- arch/mips/include/asm/smp.h      |  2 +-
- 3 files changed, 28 insertions(+), 2 deletions(-)
+Jonathan
 
-diff --git a/arch/mips/cavium-octeon/smp.c b/arch/mips/cavium-octeon/smp.c
-index 0e557e76d616..19efd5e94886 100644
---- a/arch/mips/cavium-octeon/smp.c
-+++ b/arch/mips/cavium-octeon/smp.c
-@@ -9,6 +9,7 @@
- #include <linux/delay.h>
- #include <linux/smp.h>
- #include <linux/interrupt.h>
-+#include <linux/irq_work.h>
- #include <linux/kernel_stat.h>
- #include <linux/sched.h>
- #include <linux/sched/hotplug.h>
-@@ -49,6 +50,7 @@ static void (*octeon_message_functions[8])(void) = {
- 	scheduler_ipi,
- 	generic_smp_call_function_interrupt,
- 	octeon_icache_flush,
-+	irq_work_run,
- };
- 
- static irqreturn_t mailbox_interrupt(int irq, void *dev_id)
-@@ -64,6 +66,7 @@ static irqreturn_t mailbox_interrupt(int irq, void *dev_id)
- 	BUILD_BUG_ON(SMP_RESCHEDULE_YOURSELF != (1 << 0));
- 	BUILD_BUG_ON(SMP_CALL_FUNCTION       != (1 << 1));
- 	BUILD_BUG_ON(SMP_ICACHE_FLUSH        != (1 << 2));
-+	BUILD_BUG_ON(SMP_IRQ_WORK            != (1 << 3));
- 
- 	/*
- 	 * Load the mailbox register to figure out what we're supposed
-@@ -444,6 +447,12 @@ static irqreturn_t octeon_78xx_icache_flush_interrupt(int irq, void *dev_id)
- 	return IRQ_HANDLED;
- }
- 
-+static irqreturn_t octeon_78xx_irq_work_interrupt(int irq, void *dev_id)
-+{
-+	irq_work_run();
-+	return IRQ_HANDLED;
-+}
-+
- /*
-  * Callout to firmware before smp_init
-  */
-@@ -467,6 +476,12 @@ static void octeon_78xx_prepare_cpus(unsigned int max_cpus)
- 			octeon_78xx_icache_flush_interrupt)) {
- 		panic("Cannot request_irq for ICache-Flush");
- 	}
-+	if (request_irq(OCTEON_IRQ_MBOX0 + 3,
-+			octeon_78xx_irq_work_interrupt,
-+			IRQF_PERCPU | IRQF_NO_THREAD, "IRQ-Work",
-+			octeon_78xx_irq_work_interrupt)) {
-+		panic("Cannot request_irq for IRQ-Work");
-+	}
- }
- 
- static void octeon_78xx_send_ipi_single(int cpu, unsigned int action)
-@@ -506,6 +521,15 @@ static const struct plat_smp_ops octeon_78xx_smp_ops = {
- #endif
- };
- 
-+#ifdef CONFIG_IRQ_WORK
-+void arch_irq_work_raise(void)
-+{
-+	extern const struct plat_smp_ops *mp_ops;	/* private */
-+
-+	mp_ops->send_ipi_single(smp_processor_id(), SMP_IRQ_WORK);
-+}
-+#endif
-+
- void __init octeon_setup_smp(void)
- {
- 	const struct plat_smp_ops *ops;
-diff --git a/arch/mips/include/asm/irq_work.h b/arch/mips/include/asm/irq_work.h
-index d4fa2d80aabc..1b32351b13d8 100644
---- a/arch/mips/include/asm/irq_work.h
-+++ b/arch/mips/include/asm/irq_work.h
-@@ -4,6 +4,8 @@
- #define _ASM_MIPS_IRQ_WORK_H
- static inline bool arch_irq_work_has_interrupt(void)
- {
--	return IS_ENABLED(CONFIG_MACH_LOONGSON64) && IS_ENABLED(CONFIG_SMP);
-+	return IS_ENABLED(CONFIG_SMP) &&
-+	       (IS_ENABLED(CONFIG_MACH_LOONGSON64) ||
-+		IS_ENABLED(CONFIG_CAVIUM_OCTEON_SOC));
- }
- #endif /* _ASM_MIPS_IRQ_WORK_H */
-diff --git a/arch/mips/include/asm/smp.h b/arch/mips/include/asm/smp.h
-index a545568f1cac..53896980dc21 100644
---- a/arch/mips/include/asm/smp.h
-+++ b/arch/mips/include/asm/smp.h
-@@ -50,7 +50,7 @@ extern int __cpu_logical_map[NR_CPUS];
- #define SMP_CALL_FUNCTION	0x2
- /* Octeon - Tell another core to flush its icache */
- #define SMP_ICACHE_FLUSH	0x4
--/* Loongson64 - Self IPI for IRQ work */
-+/* Loongson64, Octeon - Self IPI for IRQ work */
- #define SMP_IRQ_WORK		0x8
- 
- /* Mask of CPUs which are currently definitely operating coherently */
--- 
-2.47.3
+> ---
+> Changes in v3:
+> - Fold the NULL checks on loop_trig into the existing if (state) / else
+>   branches while keeping iio_trigger_get_drvdata(trig) inside
+>   guard(mutex)(&iio_loop_lock) to avoid a TOCTOU UAF against concurrent
+>   iio_trig_loop_remove() and iio_loop_release().
+> - Move the AI-assistance note below the '---' line.
+> - Annotate Cc: stable with prerequisite commit 8fb20cdf9c86 and rebase
+>   onto mainline (which now includes 8fb20cdf9c86).
+> 
+> Changes in v2:
+> - Rewrite the commit message to be concise and document the ERR_PTR()
+>   handling in iio_loop_trigger_set_state().
+> - Trim the KASAN backtrace per Documentation/process/submitting-patches.rst.
+> 
+> v2: https://lore.kernel.org/r/20261203193202.550807-1-0xbeac@gmail.com
+> v1: https://lore.kernel.org/r/20261202034718.2917551-1-0xbeac@gmail.com
+> 
+> Related hrtimer trigger UAF report:
+>   https://lore.kernel.org/lkml/20261201154946.904264-1-rongh7426@gmail.com/
+> 
+> Gemini was used to assist with code path verification, QEMU KASAN
+> reproduction, and drafting the initial patch; the final code and this
+> changelog were reviewed and edited by me.
+> 
+> Notes:
+>   Compile-tested with `make W=1 drivers/iio/trigger/iio-trig-loop.o`
+>   (0 warnings). Verified 10/10 iterations of the configfs mkdir/bind/
+>   enable/rmdir/disable/re-enable sequence in an x86_64 KASAN QEMU guest
+>   with 0 KASAN/BUG/WARNING diagnostics.
+> 
+>  drivers/iio/trigger/iio-trig-loop.c | 42 ++++++++++++++++++++++++-----
+>  1 file changed, 36 insertions(+), 6 deletions(-)
+> 
+> diff --git a/drivers/iio/trigger/iio-trig-loop.c b/drivers/iio/trigger/iio-trig-loop.c
+> index e6bea96cc565..29f57da59e73 100644
+> --- a/drivers/iio/trigger/iio-trig-loop.c
+> +++ b/drivers/iio/trigger/iio-trig-loop.c
+> @@ -18,8 +18,10 @@
+>   * element kfifo buffer.
+>   */
+>  
+> +#include <linux/cleanup.h>
+>  #include <linux/kernel.h>
+>  #include <linux/module.h>
+> +#include <linux/mutex.h>
+>  #include <linux/platform_device.h>
+>  #include <linux/slab.h>
+>  #include <linux/irq_work.h>
+> @@ -35,6 +37,12 @@ struct iio_loop_info {
+>  	struct task_struct *task;
+>  };
+>  
+> +/*
+> + * Serializes set_trigger_state() and remove(): iio_loop_info may be freed on
+> + * configfs release while a consumer still holds a reference to iio_trigger.
+> + */
+> +static DEFINE_MUTEX(iio_loop_lock);
+> +
+>  static void iio_loop_release(struct config_item *item)
+>  {
+>  	struct iio_sw_trigger *swt = to_iio_sw_trigger(item);
+> @@ -66,18 +74,28 @@ static int iio_loop_thread(void *data)
+>  
+>  static int iio_loop_trigger_set_state(struct iio_trigger *trig, bool state)
+>  {
+> -	struct iio_loop_info *loop_trig = iio_trigger_get_drvdata(trig);
+> +	struct iio_loop_info *loop_trig;
+> +	struct task_struct *task;
+> +
+> +	guard(mutex)(&iio_loop_lock);
+>  
+> +	loop_trig = iio_trigger_get_drvdata(trig);
+>  	if (state) {
+> -		loop_trig->task = kthread_run(iio_loop_thread,
+> -					      trig, trig->name);
+> -		if (IS_ERR(loop_trig->task)) {
+> +		if (!loop_trig)
+> +			return -ENODEV;
+> +		if (loop_trig->task)
+> +			return -EBUSY;
+
+What is the path to this condition?  Is it papering over a race? If so
+add a comment on what that race is.  A bit of ai exploration suggests
+that taking the trig->pool_lock up at the level of iio_trigger_attach_pollfunc
+/ iio_trigger_detach_pollfunc is the best way to close that race.
+
+If you want to take on that fix go ahead, otherwise I'll get to it sometime
+soonish (361 emails to read in my iio folder first!)
+
+> +
+> +		task = kthread_run(iio_loop_thread, trig, trig->name);
+> +		if (IS_ERR(task)) {
+>  			dev_err(&trig->dev,
+>  				"failed to create trigger loop thread\n");
+> -			return PTR_ERR(loop_trig->task);
+> +			return PTR_ERR(task);
+>  		}
+> -	} else {
+> +		loop_trig->task = task;
+> +	} else if (loop_trig && loop_trig->task) {
+>  		kthread_stop(loop_trig->task);
+> +		loop_trig->task = NULL;
+>  	}
+>  
+>  	return 0;
+> @@ -123,7 +141,19 @@ err_free_trig_info:
+>  
+>  static int iio_trig_loop_remove(struct iio_sw_trigger *swt)
+>  {
+> +	struct iio_loop_info *trig_info;
+> +
+>  	iio_trigger_unregister(swt->trigger);
+> +
+> +	scoped_guard(mutex, &iio_loop_lock) {
+> +		trig_info = iio_trigger_get_drvdata(swt->trigger);
+
+Given scope of trig_info is in scoped_guard, move the declaration in here
+as well.
+
+> +		if (trig_info && trig_info->task) {
+
+How do we get here with trig_info == NULL?
+If there isn't a clear path to that I'd rather not imply one by adding
+the cehck.
+
+
+> +			kthread_stop(trig_info->task);
+> +			trig_info->task = NULL;
+> +		}
+> +		iio_trigger_set_drvdata(swt->trigger, NULL);
+> +	}
+> +
+>  	iio_trigger_free(swt->trigger);
+>  
+>  	return 0;
+> 
+> base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 
