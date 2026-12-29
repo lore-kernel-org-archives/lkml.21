@@ -1,77 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798547704;
-	b=Q/zXGkW51/iKv+hPAK9XOGISvR6iU1LXEtUyy7vDJvf79YHy8vWr0JbZThhhsoJg+2ny
-	 ZW7Z1tu+bBy38G0vhCGwtUQP1XGuNKXA9KwKZonIi/6L1ugn3JWrXsgA2hVBqSZjMJOO6
-	 L00vafO6T/y9PFsKeM4wBY3Gwb7rH86NnRPKBd7thwl22Qd7wyelSJBbjGPwnuUAYOnmg
-	 GHwpdca7dksaDn5Ha84PGE29rIwI0ejwzKgzQ20/LK0m+KT/wx8OqkgdShacevIFhV9Dz
-	 C92NgUSaEEiosROdmv7Adf9NZoIs31+PV4HzLEszgtD/vk+FQAPVSBsh25EGQyiYjsQ==
+	t=1798547736;
+	b=Y+opnXvod49Mq7HJnw30iX34bOe5UukAluix59MvN2mtDsWBcSugYYWUlDfPIXLsvB+a
+	 Y9k0i+bSM+PIYxIr+Y4cMU4dhvxOVnCQzA3Q3EF3QU7ZlldBqW+eL0JXH4CpL76b5LY+1
+	 xmV0p1yJRFsRp5taXFZKZT+WxqPiz9RfBsVZ3hbUq+OHlMdfdMEU5r/5GDsVCsj7cpuQX
+	 EkPnCQsABDlXSEcEdhhkrNF9Vy81K+kAdW0zKrVu1xGiuMAOsRJ9WNFlNc+dThYlgWo0c
+	 imno+O+chgSqYcRyEi17SWKlG4cDR6ZnSfNF8rBbS6T/eUehN2Hz+NlPOxFOnd21eIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798547704;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=hlIjuoz6HvIhMIxFyZcn6dXnqA3rQ7Gbl2udva4QUMo=;
-	b=f7CjJl/Dnu0NkGPNiUWnh3EpJ7BYdPwGcHHo7lj0RlIC+WPKq6umWEZ2Z43CRNgSBDh5
-	 Mmti34tTUEh+cchN38ZA15qWPhep6G00UEHRYTJpxQI1Jzo68EZDxlFJnQ7YKYxZJVNGT
-	 4Py1UYxoUIHw0pCsIbr4EElZIcUn/XtfKKlJWSacmpNtEDLFwUM0v5pdy3rCGRDZe42Fk
-	 KHqzhbRrIAFdskdmc/T7vt9J+F+XJSTL2Tnb9Q8tFNFpZ5LZ0nDHgvEjT15IgsA005wWM
-	 AkDfdv9ckcb8tPgbt7Rpimzi5r3OGOE7zPIPH0JT6t3ArkuNFs30KBFHwfseAwVrxVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798547736;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fgPkDrtvDuuTg4SGfp6Awveh8FpxanS6GEPriNDcDhI=;
+	b=N5VrBGm3vKZT4huwQUbXjTG0K7B9Jofi51lh+Mx8EE3n8FFGgD3Vy4CqXQavam+g/n6+
+	 z9OrqgssXQzAqZoXaWd4Pf7VRCGGu5exeFdMMhJLk/OfHPGnSKZ8L50niapdXbYtVqEKI
+	 wV/EMvZrBsH4ncoruv5VA1Emh9pjZTsAzKV1XaDh7N03v4AKWLe7bA3qGm7JFdZxVzT5a
+	 FfmhMPvbwZNhXKUy5/o4JuqEKhtFkCjgc+5RhGviTsReBME59Alo7jQXY6R9IXaHMeCnG
+	 W8orAZP7ZJdslPmEqU5dK6Pmy0bne3C3YBMgcAQW7ATXxNL+G7gJ0xcyMOluk+60wxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.net;
-	spf=pass smtp.mailfrom=gmx.net;
-	dkim=pass header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=Pjx23140;
-	arc=none smtp.remote-ip=212.227.15.15
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0xgw74SR;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B9E9606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 12:35:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B9E9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD964606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 12:35:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD964606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=Pjx23140
-DKIM2-Signature:  i=1; m=1; t=1798547701;
- mf=PHdhaHJlbnN0QGdteC5uZXQ+;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=gmx.net;
- s=s31663417:rsa-sha256:qlUpElFuG/c6L1b3liUXp2NDFD41
-   gisjkY4LDH9GFe76amJ0euDODOkU9GJigS3wTpAEI1LyoeOQ3whyz00hBpMbZr77KAnr+oDEVEM
-   R7M8yrrFj1OUbaCK0+/mKl0zfBQsBmvBGLAV7nNWUpnMLslCSoxU0wrNtu3uoHSN/eBNRo6Aqe1
-   mRmkxZcylc9GqjJlnUkl8wEyBrl+P2nHwYIWsaAOA45XuXlxNFS99RlL8McnzJMM5/JZq9skcnC
-   yb2rM7ZBTpiD++AE1AyE/KaYLMRpWuGaqoVe8RYktNbxZgnJDEaqLoJBGRx2IS8+s5+xKe7jJSq
-   jFQx3cNRq8poRQ==;
-Message-Instance:  m=1;
- h=sha256:
-   tNty71QRK8pLWTDl1hEl8ADpkOBTL+f81Tx+Bku3Njo=:
-   squ7azMA+GG6CtLvC4U5GgMncoD39b7179mupFkikOI=,
-  sha512:
-   txIsJyc7MmE5Bedk3C6bJcGcL8pC9cVhZYrLO/cztjPucBqzKNgKXI1W/KR5AD4ywHczrXrZJ7PKmFjj5MHJ1w==:
-   BxXF7SyxvxCzmpv5BmDQl6e/9t7XWIsM3z1rehOfpQRHHK6e5c85dIZ1Zl9sUPEGUFBxCpEBYzy0Fqe0LpTLjg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
-	s=s31663417; t=1798547694; x=1799152494; i=wahrenst@gmx.net;
-	bh=hlIjuoz6HvIhMIxFyZcn6dXnqA3rQ7Gbl2udva4QUMo=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=Pjx23140kBB/K+93pA45FisuB7ij6pwq1PtxGCwZV1pNS96il3tp8FkqOxW4wHu2
-	 S/12Qtnd1kCPYAvM7IfFUfn/O+C2Pgxb63h5mNLsEP2WCs13T7lqhfh01yT7fIZge
-	 CH9VEfqLiwm8WOnFFLy5M8/vDKDynI1K+ijRgtelDujXZ/1CtHUt2sHkfXUp4bc/i
-	 i0ETrujoa4SIuv9+QZLjS7ziGAKD13vRzIzg5ZGNm8Qh0nwYo2DxhZAV0PDaAy5GZ
-	 WJIsQ44jT6ANqX0WlMCUGR+zwrTs6QqVRrl/dmyyG9u8aY3sNvc4HJclvkR4u+JUf
-	 7Tt3byCaqEqDlhop9Q==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MWih0-1xpAEH395s-00VnKb; Tue, 29
- Dec 2026 13:34:54 +0100
-Message-ID: <bf2080f9-bfe1-4149-bb7a-80cece87556a@gmx.net>
-Date: Tue, 29 Dec 2026 13:34:50 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0xgw74SR
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8f22d28f1e2so611641b3a.3
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 04:35:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798547735; x=1799152535; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fgPkDrtvDuuTg4SGfp6Awveh8FpxanS6GEPriNDcDhI=;
+        b=0xgw74SRVD2Tq8ZibEqkKRtaXwaVYq3Acdt/brUcfxbrOFI16xyXTtYwBdbwuzjOkN
+         1SARgOWgUY6cPyelV3VeRksOvkwH8pANy0T0lGI+elfm0FFA50w+/6tFOD5zBr5ZwsKo
+         DpTcSyOzCU+SpjHMboF8eDiSKhwrSqA/mTNBetuxDm7onuwTlLP7vSsBR8HoRX4z/gu8
+         H8Hp//0mLGckPq062gzybQBY5u9aH5A7KdZzWuoyDgIrDCEBsEScWPLTKH0YXn3TTVH/
+         Xm6J96Tycg4NNLKoY8CgIx++JdUt/Z9oBKm7NRmgltmrma2ERn4XYUpLH3BdvFM5M3UR
+         wJWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798547735; x=1799152535;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fgPkDrtvDuuTg4SGfp6Awveh8FpxanS6GEPriNDcDhI=;
+        b=bbDibSMX/3p0l4fdlaPUXII+CKI5c5IE8Z1tmKiuiIdCFqvB7ajpQ7ymoFE2cwd9Nr
+         ibwmPVFM3Dyhyc8C69HPMofTkD+9gV3ETf41Dfv2g+MMfSMHjHh071t+oHr54XZnep3M
+         1tmwlZo91W+1TITTix2SO9G5GE6saqkAI8Fn3vQm+f2sSY+ht44OEGUEc272bDA2kcwx
+         855KUzpH0VGLajVw4sdEJnJVVgGC3JVe2nTtuZpYFreRhLMKos9v+DXP86Oi41iTb7cZ
+         T1BggKOAlpnnEUsJqOAm7IrMPhGxDLh+s6SCSAmw8ADPQyQWBqThNobfimFsN9uNmiUj
+         1q9A==
+X-Forwarded-Encrypted: i=1; AL+hErGAzv27Fc8YSYHm8SdYC8KKq72dFe3OHoPlImVESh9bkPp3RV9DxEiLS8gvRzWxyTrn5P4KcDtTh6HtiV4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHTMnbycw7wUV84/Ssedn4mByq97xcB2SKUssaloMdfHP8g6qLS
+	fFyfZxSP86nmadvE0cwSH3cYWWdBCN469xiGw9pyyhy/yK++FLKavgkV
+X-Gm-Gg: AZFdTZc2rO2xCcAPIfV62q/842YAKe2vy6aiqtxYb8Zn1xUjzeFW/po/KX3QVizwgkL
+	/UWbVShtjixL98klRsub3A+/xENzSU4sWZB0ZzTURZuA7Wpt55PF7YrtMZV7NfqxNAdo8SrEdoV
+	+6Xv0Grb4EugDGSXDtj+CaDhe3aSihk8Um7eUtLFxLq4p3N8OhtLBQMlTidHyYsy9B89uAUzPaY
+	5lVNOoXTApp4lGZScMA3Q/qLxbM6TzPybGpeeG5WFtZ1cb5cQ2GaUjBn9i4vMYB6VLxrlMoUnGg
+	Dd372FKAYqmXWouWdM/NbWmu6TiAQfTyS80iRqfiNto0T+KDQFl0fD4YBAATFJZV+Ou6VKE4/mX
+	bGridnUivgVbMK4tMrQiPLo2pK5QUROZyI+StaoNPccJhwJItgslBs9FLH6SHtNCSU5CfMShyiC
+	T7MQQAd1LOvei/9XJACEcdUT9nv+AweBNp+xLgW0sz6pOIVEzVMjDQEgEZYgZBHB8SnNtwk7783
+	K4j1dnx/FzjmYiOI1k/VRbPI+0etV7GkitvBRSDy7r5rdag+DPiUR60xScCYu7ShIE6lgqHhITy
+	o/wgXl4Wv1TfxpWk5lq2qHl2eMY+QFmultuNnGY6qCkYy3DbN4Su8DGw33j0TrPTjKYZXzs=
+X-Received: by 2002:a05:6300:2757:20b0:432:1542:b517 with SMTP id adf61e73a8af0-4321542be15mr18791871637.1.1798547735092;
+        Tue, 29 Dec 2026 04:35:35 -0800 (PST)
+Received: from security.datascience.hku.hk ([175.159.181.20])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d143adcsm21169002a12.14.2026.12.29.04.35.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 04:35:34 -0800 (PST)
+From: Junzhe Yu <junzheyu1@gmail.com>
+To: Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>,
+	Sagi Grimberg <sagi@grimberg.me>
+Cc: linux-nvme@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [BUG] nvme-loop: a discovery controller keeps a raw ctrl->port pointer past the port's removal (use-after-free)
+Date: Tue, 29 Dec 2026 12:35:31 +0000
+Message-ID: <20261229203530.88881734-1-junzheyu1@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,210 +96,141 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 00/28] dmaengine: bcm2835: add BCM2711 and BCM2712
- 40-bit DMA support
-To: Andrea della Porta <andrea.porta@suse.com>, Vinod Koul <vkoul@kernel.org>
-Cc: Frank Li <Frank.Li@kernel.org>, dmaengine@vger.kernel.org,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
- Florian Fainelli <florian.fainelli@broadcom.com>, Ray Jui
- <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, Saenz Julienne <nsaenz@kernel.org>,
- Dave Stevenson <dave.stevenson@raspberrypi.com>,
- Phil Elwell <phil@raspberrypi.com>, Dom Cobley <popcornmix@gmail.com>,
- Maxime Ripard <mripard@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, David Airlie <airlied@gmail.com>,
- dri-devel@lists.freedesktop.org, Jaroslav Kysela <perex@perex.cz>,
- Liam Girdwood <lgirdwood@gmail.com>, linux-mmc@vger.kernel.org,
- linux-sound@vger.kernel.org, linux-spi@vger.kernel.org,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- =?UTF-8?Q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>,
- Mark Brown <broonie@kernel.org>,
- Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
- Simona Vetter <simona@ffwll.ch>, Takashi Iwai <tiwai@suse.com>,
- Thomas Zimmermann <tzimmermann@suse.de>, Ulf Hansson <ulfh@kernel.org>
-References: <20261127122236.4976-1-andrea.porta@suse.com>
-Content-Language: en-US
-From: Stefan Wahren <wahrenst@gmx.net>
-Autocrypt: addr=wahrenst@gmx.net; keydata=
- xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
- IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
- NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
- JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
- TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
- f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
- V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
- aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
-In-Reply-To: <20261127122236.4976-1-andrea.porta@suse.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:z2a+pg0VbzK1fQp1X4qRRNKXqRnw1hdo5B1RU+DQne6P1fzcD5h
- HJVwCYoHaE9CA8YuEjMv4atiFRywHDmOwIErUhaHh+xVNd8bQEq3VCayveM9KEOdxNdPnMT
- uy2GrqjcR+JgIAjx+cgmPYqKbTOmsU/yYpZGgEksvsBcAwAfEo+gPySewIItksyw3BaGc2e
- RgxQzhHOEz8JUthtr8g8Q==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:xC9iyqGBbKo=;IrAMzPgFIQs+Y6s84iJeRVT98dY
- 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
+Content-Transfer-Encoding: 8bit
 
-Hi Andrea,
+Hello,
 
-Am 27.11.26 um 13:21 schrieb Andrea della Porta:
-> The BCM2711 has 4 DMA channels with a 40-bit address range, allowing the=
-m
-> to access the whole memory of a Pi 4, and the BCM2712 has 6 of them. Thi=
-s
-> series adds support for them to the bcm2835-dma driver, on top of the
-> platform abstraction from Stefan Wahren and some features from the
-> downstream Raspberry Pi kernel.
->
-> The main change since v2 is the handling of the slave (peripheral)
-> addresses, as requested in the v1/v2 discussions [1][2][3]: instead of
-> hardcoding the 0x4_0000_0000 offset of the 40-bit channels and relying o=
-n
-> clients passing pre-translated VideoCore bus addresses, the clients now
-> pass CPU physical addresses and the DMA driver translates them with
-> dma_map_resource(). Since the conversion of dma_map_resource() to
-> dma_map_phys() with DMA_ATTR_MMIO, the dma-direct implementation honours
-> the dma-ranges of the device, which was the open question raised by
-> Robin in [1].
->
-> To keep old device trees working (they only describe the RAM in
-> dma-ranges), the driver detects at probe time whether the peripheral
-> window is described in dma-ranges, by looking up its own registers, and
-> otherwise falls back to reverting the translation given by the ranges of
-> the parent bus, as suggested by Dave in [3]. Addresses outside of the
-> ranges are passed through, so that out of tree clients still providing
-> bus addresses keep working with old device trees. The same fallback
-> works for the BCM2712 40-bit channels, whose bus maps the peripherals
-> 1:1, while the BCM2711 40-bit channels see the peripherals 16 GiB above
-> their VideoCore bus address, which cannot be derived from the ranges:
-> they require dma-ranges, which all the device trees describing them
-> (the downstream ones and the one added here) provide.
->
-> Structure of the series:
->
->    1:     coding style
->    2-5:   flags of the DREQ cell (binding and header) and their support
->           from downstream (per-channel flags, wide accesses, bursts)
->    6-7:   generic dma-channel-mask property
->    8-13:  hardware abstraction (Stefan Wahren)
->    14-19: slave address translation with dma_map_resource(), conversion
->           of the clients (spi, mmc, ASoC, vc4 HDMI) and dma-ranges of
->           BCM283x
-Don't we need to adapt vc4_dsi [1] as well?
+removing an nvmet loop port from configfs while a loop discovery
+controller is connected leaves that controller with a dangling
+ctrl->port, and the next admin command on it reads freed memory.
 
-Since the series is very long and multiple subsystems involved, I think=20
-we should focus on the preparation part (patches 1 - 13) first and split=
-=20
-the series?
+Since fe4a97918de0 ("nvme-loop: add support for multiple ports") every
+loop host controller stores a raw pointer to the nvmet_port it
+connected through (nvme_loop_create_ctrl():
 
-Best regards
+	ctrl->port = nvme_loop_find_port(&ctrl->ctrl);
 
-[1] -=20
-https://elixir.bootlin.com/linux/v7.4/source/drivers/gpu/drm/vc4/vc4_dsi.c=
-#L1667=20
+). The pointer is never invalidated: nvme_loop_remove_port() only takes
+the port off the nvme_loop_ports list and flushes nvme_delete_wq, which
+only waits for controllers that are already queued for deletion.
 
+nvmet_port_subsys_drop_link() deletes only the controllers of the
+subsystem being unlinked (nvmet_port_del_ctrls(port, subsys)). A
+discovery controller created via the well-known discovery NQN lives on
+nvmet_disc_subsys instead, so it survives both the unlink and the
+subsequent rmdir of the port. nvmet_port_release() then kfree()s the
+struct nvmet_port while the discovery controller is still connected.
+
+The next admin command on that controller copies the stale pointer into
+iod->req.port (nvme_loop_queue_rq(): iod->req.port = queue->ctrl->port)
+and the discovery handlers dereference the freed object: the discovery
+log page walk reads req->port->subsystems in
+discovery_log_entries()/nvmet_execute_disc_get_log_page(), the
+identify-discovery reply reads req->port->inline_data_size, and a
+reconnect would touch ctrl->port->max_queue_size in nvmet_init_cap().
+
+Reproducer (root in a VM, CONFIG_NVME_TARGET_LOOP=y + CONFIG_KASAN=y):
+
+  mkdir /sys/kernel/config/nvmet/subsystems/kvt0090
+  mkdir /sys/kernel/config/nvmet/ports/1
+  echo loop > /sys/kernel/config/nvmet/ports/1/addr_trtype
+  echo loop0 > /sys/kernel/config/nvmet/ports/1/addr_traddr
+  ln -s /sys/kernel/config/nvmet/subsystems/kvt0090 \
+        /sys/kernel/config/nvmet/ports/1/subsystems/kvt0090
+  echo "transport=loop traddr=loop0 nqn=nqn.2014-08.org.nvmexpress.discovery" \
+      > /dev/nvme-fabrics
+  rm /sys/kernel/config/nvmet/ports/1/subsystems/kvt0090
+  rmdir /sys/kernel/config/nvmet/ports/1
+  # then issue a Get Log Page (LID 0x70) on the controller, e.g. via
+  # NVME_IOCTL_ADMIN_CMD on /dev/nvme0
+
+Result on c44104f3642d (v7.4-rc3-803), KASAN + lockdep: the report
+fires in the target's nvmet_wq worker while processing the discovery log
+page:
+
+  BUG: KASAN: slab-use-after-free in nvmet_execute_disc_get_log_page+0xb15/0xc10
+  Read of size 8 at addr ff110001052e2520 by task kworker/u8:0/13
+  CPU: 1 UID: 0 PID: 13 Comm: kworker/u8:0 Not tainted 7.4.0-rc3 #1 PREEMPT(lazy)
+  Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+  Workqueue: nvmet-wq nvme_loop_execute_work
+  Call Trace:
+   <TASK>
+   dump_stack_lvl+0x66/0xa0
+   print_report+0xd0/0x630
+   kasan_report+0xe4/0x120
+   nvmet_execute_disc_get_log_page+0xb15/0xc10
+   process_one_work+0x8ac/0x1940
+   worker_thread+0x4ee/0xe70
+   kthread+0x2ce/0x3b0
+   ret_from_fork+0x52e/0x780
+   ret_from_fork_asm+0x1a/0x30
+   </TASK>
+  Allocated by task 253:
+   __kmalloc_cache_noprof+0x21b/0x560
+   nvmet_ports_make+0xed/0x9d0
+   configfs_mkdir+0x485/0xf20
+   vfs_mkdir+0x2b2/0x710
+   filename_mkdirat+0x10d/0x460
+   __x64_sys_mkdir+0x66/0x90
+   do_syscall_64+0x10b/0x5f0
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+  Freed by task 253:
+   kfree+0x2e7/0x510
+   config_item_cleanup+0x115/0x190
+   configfs_rmdir+0x7e5/0xa10
+   vfs_rmdir+0x291/0x7b0
+   filename_rmdir+0x395/0x560
+   __x64_sys_rmdir+0x41/0x60
+   do_syscall_64+0x10b/0x5f0
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+The allocation and the free are the configfs mkdir and rmdir of the
+port. The read is the req->port->subsystems walk of the freed port.
+
+Fix: delete the port's discovery controllers in nvme_loop_remove_port(),
+before the flush of nvme_delete_wq (which then waits for those
+deletions to finish), so no controller outlives the port. The diff is
+below.
+
+With the patch, removing the port also removes the discovery
+controllers connected through it (the /dev/nvme node disappears) and
+the same sequence completes without a KASAN report. The deletion does
+not need nvmet_config_sem, so calling it while nvmet_disable_port()
+holds the semaphore for write is safe; the unlink path already runs
+nvmet_port_del_ctrls() under the same semaphore.
+
+nvme_loop_remove_port() is the same on master ec4bfec84a86 (2026-12-29);
+the only change to the file since the tested commit is in the queue
+teardown (7fbfa0feb7bf).
+
+I can send the reproducer and the full log if you want them.
+
+Thanks,
+Junzhe Yu
+junzheyu1@gmail.com
+
+Fixes: fe4a97918de0 ("nvme-loop: add support for multiple ports")
+---
+ drivers/nvme/target/loop.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/drivers/nvme/target/loop.c b/drivers/nvme/target/loop.c
+index d04be1f..76c5a18 100644
+--- a/drivers/nvme/target/loop.c
++++ b/drivers/nvme/target/loop.c
+@@ -656,6 +656,15 @@ static int nvme_loop_add_port(struct nvmet_port *port)
+ 
+ static void nvme_loop_remove_port(struct nvmet_port *port)
+ {
++	/*
++	 * Discovery controllers reached through this port live on
++	 * nvmet_disc_subsys, which nvmet_port_subsys_drop_link() never
++	 * deletes.  They keep a raw ctrl->port pointer, so they must be
++	 * gone before the configfs release frees the port.  The flush of
++	 * nvme_delete_wq below waits for the queued deletions to finish.
++	 */
++	nvmet_port_del_ctrls(port, nvmet_disc_subsys);
++
+ 	mutex_lock(&nvme_loop_ports_mutex);
+ 	list_del_init(&port->entry);
+ 	mutex_unlock(&nvme_loop_ports_mutex);
