@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.170
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798513278;
-	b=Rsipdt/wE1uGhnhjZoG4ZjFSVOnKCW4aBeF0vFyG35MotIFgR3HYxx/t/r3ySt7fmGur
-	 qZ0nL4D3kFrD1Vpn3UnQ5zAngoxgkU8CXjG0U2bljY/ZmUrSH3P7FtQUiA3H+e5DXbRdV
-	 zm7cHfHV26oG75SpFoNUuIfIenk/UC6vnSZ0fg4QNqODiV6OhsiORKeGpFJyOB/9GnnsI
-	 cvG0+6lomy/r+JzO8HCIGTUlaed5VdHRq/ZCr1m4ypA4QVw6HKsqLhA3dfdDCQf8oMd/s
-	 UTXZCkbTRock6ZxFe/2eV+jDKoXk020RbLMgqTPqsclY5B4TelsFiR4fQnlTyT6CXXw==
+	t=1798513408;
+	b=C+YO0/JMP14JwmBCOVxgEk9qr0Vz39vxEuV2KI2vok3iQsyn8m7hUSJFKdoTioQRg+3Y
+	 xaMhCJ0glJ9sXjrqyvYVItLSkT2YedoyXGnw4puaoZ4Ro/oX+565AETr7Fsf2X5ib5X7C
+	 USX+bx3Nx4UNAKtbZFffcrr1VuChfLcEn6z8RDKVuSgPXDo2QAuQfhaPDrFiAsQbyNaii
+	 V8aHtTbdqvGkiQJ/fRH0150AQrQxu6wCQsbcR/DsotOXKxX7jsAgGvSkUaM+XdK9CSMfU
+	 mAglS1paWrzAcWYE/PJpW3L44nsnt3aJqZRQkx170AYYpIdvGtJZnNNXANu9QHIdcAw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798513278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798513408;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=GPz0TnDLqyTEsf+6vOJdFx/ff7XWfDFzK2SZ8h2VXw8=;
-	b=BGhYyvUqcp1PqMSwXpu8kEjz30gSBqYWzbaiH4JtIBmNepXtR8DY6d7fwLMR79VPN9Di
-	 MLQe+bLPE5EBuhDYUxUvDjQtxJkQydY2a8LtOWBGG8WJbss3vAfqb5VB9Nyt+WF/bxb2r
-	 k4X+fkfZO6wEK8BSt4QEI6SL3xsA2y1SptCWruOH/YnvjA8vzkVmr6yhePTRt0J2Nmz/r
-	 u0ImRCcBdD6Gma4rfje4TdYE3VEYrvSKPPdiyVx7yc3XxMjR5Jwf2fOX5wDJKZUzCnsgM
-	 Q+DU8RxCdD5ohzj9mCuh8Iob8vS4buVtE5yKZI5sUXfVVH0POmkaObMUv8iAFiD3NJA==
+	bh=AWMqLR28udifaUy7YIK9qAUZMSZOoAyOggsUKpCWd6s=;
+	b=OTb+ypAxcrAJm+H9T69g/q3WuiRDH6fRpSi6u83yRGEDTmnfhwy6Zkrg7+awxJTTVw68
+	 jo2oP2p6txDKFV8K81RsJH2dtLbad1yR8y18O5RJ2p4MjntJxTpzJ0AIf7s3rLyhYvCQ6
+	 BENXW6aIuhTtX3/DzcR2qbWlwEoANS1HJyL8PV71k9yKdMGYn1vw5Zz9n3j72Ox6QTXxD
+	 5xmoWVPOKliUsiO6B/p/rY2NS14PMk6Vkj5lQGd22P7/xIF2yZwsapiodQP8fK64d6qon
+	 ktIBa2hiY8rvQ/j+5IcfW3YwnInD1GmBRho6aHu6GaxTXIV3vJBxBS2iiH3NNSlrbLw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wWVb65EA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.170
-Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NpCvrBU1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61882606A682
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 03:01:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61882606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43D96606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 03:03:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43D96606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wWVb65EA
-Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-5623b93f4bdso16239301cf.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 19:01:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798513277; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NpCvrBU1
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4efce28383aso3532347f8f.1
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 19:03:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798513407; cv=none;
         d=google.com; s=arc-20260327;
-        b=mus3K+54Jh1LSgQ1oLZF4cL/C+cBWwMPQCwLFbevTZu8svJS07wQGbUmWBiEmWJAbC
-         iOkqgG0kGIqevlYptCIBvML2jbWukwgsPBj/uIWw7BXDhzfkS9/2Ms9qjx0+hio7BSGW
-         WA2M0dU0prJq9F/EiDTWExIF7NEtoV0g77OC+gjjA186p+vHP9YOG83hq7Y8OFuMZyEK
-         43tJbtTO7oMA8WiIK2V9w2orwuqwddGjFhp0ew/ZJnFTN+N0JQ6+kgaSKIjZZO1/MB97
-         WeBFh2HViDL+MgvM95k2vRCj173DxlkSOKFPCDbcXVdBzTw83dTbRLAdA2Oxd6FXD+Tf
-         Wndw==
+        b=lbW8jS9mgi27xlnrXqK6zUE5s19ehB0fHaLinnl/Xqygf8nASmBsil3VTf0qmBT1cY
+         qV83iRt4k4eqDs/6C1gtLY08j+BfrDm4eYBeKawFeLkGlsuc3QzDIPwZS3gihlQI5g0n
+         ckcDzJa6z+3Go/gnIrutra0qTkVRMQmSqhyYRdLiqp1hffPe4aslHNjHCwr4uXwV0zAW
+         TYGSAzw4ozSvBVGeqttFPuLzDJu9hthjRJYJhTuC0yNorIVuDBgMkBSiegmvzMvN2YEx
+         pgueEQYl0hH311FIbutCCrsc7wjQLIwRVdETzgJDnD2TDdWE6KV7Ls7JOErcoWJtW0sQ
+         vuzQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=GPz0TnDLqyTEsf+6vOJdFx/ff7XWfDFzK2SZ8h2VXw8=;
-        fh=KHY6aJXR4X9XB5fezzhLwS/a/+5fYc2Nts4bXhONQJI=;
-        b=jmIqTeM/YU+XQREv5uPG9vWGJSshS+upowkLEU0F84wBfYKOAHIyGhEyaJllaSHnz0
-         P0YLbulEpDu+lNngJXw322TaIt8AbFbY++qNPvX37JI7YUKHx03DQmU9Jxfnuj53f28p
-         JhWB/4+aJYs5vNRfrurjKmdqgUGgIcC7DlawM0rWl9EIH+NyEtvSu6Lh0IAmVX1EZ4eW
-         B2Ozn++XKNWgyqoTU4weo0l04hsNy40j4lfPIlVajBPhTMpCiU1B3Lmbz+3qPx1cbcRO
-         Uv7uxABaH5/K+G+uMQTbfA5lpyJDqHeuM+aQpu3ACjpYLNzbBygCk5wuJPZXldPTOsGa
-         IpcA==;
+        bh=AWMqLR28udifaUy7YIK9qAUZMSZOoAyOggsUKpCWd6s=;
+        fh=3FNcQ0uWz2C0Zox3EHxza6lP0F69+DeEhjpYpAKnjhc=;
+        b=LOt3dBbXmM7tlyGJ+0OdZpirxYuTMbqFpzKo4mM1yNhD0HVL4q2Jo5UY7Y/Is0u5rs
+         /CttJhFfpVe3/oFEO8/yjmZb69/OxKcYUdqguBw8npcjE3jbCn72yAFwHmqBR9YQVDoY
+         pHQDjuBCHcgYXqQRPPa7X9nFyr0QUqz8oG0DS41/XYjN7ZdfQDKQsheZxJR5ih+pe5jn
+         vAkiy3BXM2qM8135X8ddZOrGPF8x3MfgpMn2JGZOJ6L2dY7wPNM2PSzuI1EEo5AOBlWR
+         DSexA6MlyFJAQQPpvf9mL4dDcBfbHAUYm/3WBjfYWmiyQtnsbF5wrGlP2yZ/RcYenrtX
+         4cIg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798513277; x=1799118077; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798513407; x=1799118207; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=GPz0TnDLqyTEsf+6vOJdFx/ff7XWfDFzK2SZ8h2VXw8=;
-        b=wWVb65EAHv9GA/YryJ3fDMnEi4MA3cHF7zHRQ8qWzt65TRg9T1I555iEsL+xJ9hu1b
-         Aw4Qj13Dt03FASL6f0DmAq1dNyE7KZvmSPaQDqIPzHBEVwhGuDmN3lBGYKQuyrqACbaS
-         5elRrEO0pSVhZryFrHPHY0j7VhTr7koo8+eZx6b/Z0MO0g3YtzQMCTHoqKDS15+CiBT4
-         YGksgBvvmIv4yQmGvRGUJaTRn+v6/JTg0AkpDRQ0MJGc4U+SaLWO7dvvk/dtceIFWWee
-         6JDmRP6cOuuV2SgxsdIuAloJpLE2lQp4sLE6dZBAfXvbhu7D8pzgx9nmdgWBcLP8mq5B
-         7gnw==
+        bh=AWMqLR28udifaUy7YIK9qAUZMSZOoAyOggsUKpCWd6s=;
+        b=NpCvrBU1Vhzr0ZuYppLLR2woA/vaDRjgzAAE0JNgzDgiFewDxrfDoNP2V7yJ73ma5w
+         e6GEYG+ldAPXgdiWh01xPge9hKr+NY5NMDGHM6zhizbyK+T+ZWvwJDs8WOdvHPss03fB
+         qrrIqbXMvjVtKpGJizaUSrtOL/cXVCf6P1jtLIZZiuvl5MNU/d4eq1F8ktHoU9c+lz9J
+         29ASltcOLcdw5PbOWdtuQnKhIm91S3QPBl09MvYDZ3t+61VO9TbI9WUyOyvI6B742X7u
+         cx39Sq/MB/g2DqUT8nzGpBi/5lreqpgDIabjP6SR4D6n1tK/DZgpYsiVbAgNEd74jtkS
+         Ko3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798513277; x=1799118077;
+        d=1e100.net; s=20260707; t=1798513407; x=1799118207;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=GPz0TnDLqyTEsf+6vOJdFx/ff7XWfDFzK2SZ8h2VXw8=;
-        b=i9ENZk5pZ8YXZNL3NmEejIiZuF3aEUGAnSUYxyQghsPBty3O6egidYab4RKQGL1Tyi
-         BvTGQEqWNT0NpyvqeOeivzDdlRrRlCROaRcWRHLsByCBu21wTXv2Eur9TJY2X6BD6vpI
-         gmc78il+gddHeuivz9xfhNPBC8vMlUJwUWBNwWevgQID49k6uOBjGZZHYT++TrfPCGN/
-         AOmILUHpcom7yVpkmepCK58ENkQcPizAGU91IecKxAuXAtPBBNluCtI1Yxk2CCMgt99P
-         9qEojevzR2QL924eB+Hjv/9CJd7XRE2LcvdbxN3wz0pV0rRunt//7SqQwinTi1D5tb1U
-         GA/Q==
-X-Forwarded-Encrypted: i=1; AL+hErFXgvPTB7fPZWCq7zJUzoCtY/2PbbaZU8JfatiYxpgBEf+wnCO0wl8/aHox3llrG8lkWE0dNtyP+msnMgo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGsaSqYwoDf0nzFmjNlgJNTPIHQaDCienAV1jFUZsW9k/n8m7rv
-	8wwhIvcUL+YmqGZ4GBEhBacby9vHQow8WwEyH/+TriK3X0A3ujwBPC9d6UyJoNTYsDLATC/00HV
-	gZftOaqeYRG/HgAruWS3FFCqq1o5iBgs=
-X-Gm-Gg: AZFdTZfjM3iM7G7tyMJqpLLq0hldlhaFHVA7cFT2g5wHApaKve0ezd0HvDixc0caBGK
-	XJ8+0Do1OHXrM/y2HqJr6vph2+PFmLfvFoPtAMLlaV1jQdMUcyyja5jd8X1LNsYcn6+YCKTWmcv
-	USHIAYuslgr9xByhWGgQotldgODMZLsR7YJUaCa2oXqn6jx8Bdm8rr0X0OirAQLcMEpGkEf0pFz
-	JMss5jSbQklizlsR0/eQr0/SBRMbqsMBorWvqvZUg7FsFubW5fqKnzgI6f9KEgTetNnEjfVdPel
-	RVt1ly9IdJGBqm0CsST11DPdsQRlfspESP+HSvgxZoW4Nz8GVHBZPTtaUrNJljT6thj0FK97e5p
-	k+cve84pDdS32MKBSNU3JCJO7Q887J4+0OJtsOWHV1tCuV8Jy2WML7MatW3R24LEwLooHft28W0
-	S2Slz29w==
-X-Received: by 2002:a05:622a:594:b0:549:bbb2:d050 with SMTP id
- d75a77b69052e-5608c97d7a8mr374937281cf.18.1798513277246; Mon, 28 Dec 2026
- 19:01:17 -0800 (PST)
+        bh=AWMqLR28udifaUy7YIK9qAUZMSZOoAyOggsUKpCWd6s=;
+        b=f7e9Zlk5EKm+0ujrUX1ogoWLBm8ekK4cVUf1z2TJStIlp8ymj5TOgrqAV8n/1HldVK
+         WXiEBlEyKqJ7JNxGJ9w5IapYeieZYDdDzmroInFa+5rFTpyX7zVNS6bq7KQRDMfVC5/F
+         IZrp3DX+NEIcmfAdWHbUafVJjXq2kpXg4fKa8V0QfuwDlaLKYBl8/UKhlwhiMbjqGkvX
+         LF1wP//Ckv5J7RFD959HE10Kc38M1sgFvgd/nYPwWhR9s54+yvNRAdefMY5+eXmzl//y
+         uBa9p5/OTJLYJ7AMK+fEd7OHhTEdhy8MrO706QYZCSRnxJ9yQ241qPr8ZdHGqk3sfEGo
+         TrJA==
+X-Forwarded-Encrypted: i=1; AL+hErHX76mDNOesY+QBzKw5GMCH6Dq1/IQ28lM2dKYlfnNz+92nW7FlFwnJp56I5/GHznlxR3K0fuaV+QfQrJ0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFrDdN0QHRAjtjTKZPFXtN3NJQSyMDhzAx6F+rC/KlwTVaaE/+Q
+	aEfYoFIPRaYp4S2jB5UgWKxx/xPmmjNtWqDNT/EIinkvfiIm5izVavrSw8FjP9qW9uaxJV4/+14
+	CI2YjsywcQLDu1vV5bA9Im1o4k/6jErs=
+X-Gm-Gg: AZFdTZeIFbvPp2a+bTc/vvhEnoahtWsE0bkJZYk3ASFZhS41R5ctw8wGcgrPu/1yXI/
+	VJqnX8qnnGotRANOiYbb7XJOwnUaf/wUcBRp08wXMchSK/bx0Lmm22NHS9y71k/u2IQhFSyJxEK
+	a+wAB7UYCGjkVngkV5HtB5B+z/OB/rMH02NC4tsI2sAypdKCEkPETCIrCwj/G8EzTmFhvWsnP4J
+	GAqypC37jQX5/+KnfA3ltOPg+rwIFVP3UuKt8PAm2rWe8eFgS2L+kA68nejwzZ+ThNdfaSoIugG
+	KRhOE1lC37+hDZ+uoP/nb/51PtIDmbcdQ/axYw0dIEV5N44jJgxbUUvM1l0tx8OcQSUGwcVmzZY
+	xHglbKjGhtuYTSlc+TilW0nn518xSSfCSHI4XPnGVuKp3XVDsQayIrWhKnd8=
+X-Received: by 2002:adf:e014:0:20b0:4f1:70a6:59d9 with SMTP id
+ ffacd0b85a97d-4f170a65b8cmr2472562f8f.16.1798513406369; Mon, 28 Dec 2026
+ 19:03:26 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,158 +104,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAN9h2y54SuvCw03U_TNb7CQOu2ThQ9hFGmOXnCGKhBX2Gj-8SA@mail.gmail.com>
- <CAB8ipk-VYx8QmiQiqn276TCrBz+9ywfdn11ek5_8E-ymGJ4SyA@mail.gmail.com>
-In-Reply-To: <CAB8ipk-VYx8QmiQiqn276TCrBz+9ywfdn11ek5_8E-ymGJ4SyA@mail.gmail.com>
-From: Xuewen Yan <xuewen.yan94@gmail.com>
-Date: Tue, 29 Dec 2026 11:01:06 +0800
-X-Gm-Features: Aa3M54qOrA5rP6euFKYVHHgZFTqFS2dgqHk4_Gd1Qw0PpoAfe3mBmf4W_vKMeBo
-Message-ID: <CAB8ipk9EkZuD_xQVyPwwHOqjNqKyjnjs805AnV20CuARfo=0ZA@mail.gmail.com>
-Subject: Re: [REGRESSION] epoll: WF_SYNC cuts AF_UNIX proxy throughput by 36%
- on v7.4
-To: =?UTF-8?B?6KKB5bSH5p2w?= <ychongjie@gmail.com>
-Cc: xuewen.yan@unisoc.com, brauner@kernel.org, vinicius.gomes@intel.com, 
-	krisman@kernel.org, peterz@infradead.org, vincent.guittot@linaro.org, 
-	regressions@lists.linux.dev, linux-fsdevel@vger.kernel.org, 
+References: <6b2d0354.814921c8.554b7.0003.GAE@google.com> <tencent_DB3E8B887C7B93356EB458CDC49AFB833406@qq.com>
+In-Reply-To: <tencent_DB3E8B887C7B93356EB458CDC49AFB833406@qq.com>
+From: Ryusuke Konishi <konishi.ryusuke@gmail.com>
+Date: Tue, 29 Dec 2026 12:03:08 +0900
+X-Gm-Features: Aa3M54oDr7yEg-pWkC44QdKi5uzCwQx96kdaui2hnwQYeCSnANZEN_WbL7PNHBI
+Message-ID: <CAKFNMo=XYphjKF1KFCJQ4W3vY8o-c4zYKkTyeJ5gdtO0y3vrzA@mail.gmail.com>
+Subject: Re: [PATCH] nilfs2: do not WARN when a block to be written is missing
+ in the b-tree
+To: Shuai Liu <847807867@qq.com>
+Cc: linux-nilfs@vger.kernel.org, slava@dubeyko.com, penberg@cs.helsinki.fi, 
+	akpm@linux-foundation.org, 
+	syzbot+fe82ed06173461b15f1f@syzkaller.appspotmail.com, 
 	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 29, 2026 at 10:08=E2=80=AFAM Xuewen Yan <xuewen.yan94@gmail.com=
-> wrote:
+On Tue, Dec 29, 2026 at 10:57=E2=80=AFAM Shuai Liu wrote:
 >
-> Hi chongjie,
+> nilfs_btree_assign() looks up the parent index entry for each dirty
+> buffer that the segment constructor is about to write, using the key
+> read from the buffer itself (key 0 of the node header, or the data
+> block key).  On a filesystem whose b-tree is inconsistent -- e.g. after
+> garbage collection was fed malformed virtual block descriptors through
+> the NILFS_IOCTL_CLEAN_SEGMENTS ioctl -- this lookup can fail with
+> -ENOENT because the block to be written is no longer referenced by any
+> parent index entry.
 >
-> Have you tried reverting preempt_sync to test it out? I suspect this
-> feature might be causing issues. Currently, it doesn't check whether
-> the WF_SYNC task actually gets scheduled on the current CPU. If a
-> wake-up has the sync flag but the task isn't placed on the current
-> CPU, it could trigger unnecessary preemptions.
+> In that case the code only raised WARN_ON(ret =3D=3D -ENOENT) and went on=
+,
+> returning the raw -ENOENT to the segment constructor.  This both
+> triggers a warning (and a panic under panic_on_warn) on recoverable
+> metadata corruption and skips the "broken bmap" error reporting that
+> other broken-bmap paths perform, so the filesystem is not switched to
+> read-only.
 >
-
-Or apply this patch:
-
---->
-diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 580df9545dec..ced40d2a865d 100644
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -10313,7 +10313,7 @@ static void wakeup_preempt_fair(struct rq *rq,
-struct task_struct *p, int wake_f
-                 * buddies are ignored as they may not be relevant to the
-                 * waker and less likely to be cache hot.
-                 */
--               if (wake_flags & WF_SYNC)
-+               if ((wake_flags & WF_SYNC) && cpu_of(rq) =3D=3D
-raw_smp_processor_id())
-                        preempt_action =3D preempt_sync(rq, wake_flags, pse=
-, se);
-        }
-
-
-
-> Thanks!
+> Handle the -ENOENT lookup miss the same way nilfs_btree_propagate()
+> already does: report the inconsistency with nilfs_crit() and return
+> -EINVAL, which nilfs_bmap_assign() converts into a "broken bmap" error
+> and -EIO, aborting the segment construction cleanly.
 >
-> On Mon, Dec 28, 2026 at 2:40=E2=80=AFPM =E8=A2=81=E5=B4=87=E6=9D=B0 <ycho=
-ngjie@gmail.com> wrote:
-> >
-> > Hi,
-> >
-> > Resending as plain text because the lists reject HTML mail. Sorry for t=
-he
-> > duplicate.
-> >
-> > Peak HTTP throughput on an nginx-based proxy is about 13% lower on a
-> > distro 6.8 kernel carrying a backport of 900bbaae67e9 ("epoll: Add
-> > synchronous wakeup support for ep_poll_callback") than on the same
-> > kernel with only that backport reverted.
-> >
-> > The attached AF_UNIX reproducer shows a 36% throughput loss on vanilla
-> > v7.4 (68.4k vs 106.4k req/s). For comparison, I built a second v7.4
-> > kernel with just one change in ep_poll_callback(). I replaced
-> > wake_up_sync(&ep->wq) with wake_up(&ep->wq). The commit first appeared
-> > in v6.13 and the code is unchanged in current mainline.
-> >
-> > This may be related to the OpenResty regression described in Vinicius
-> > Costa Gomes' RFC [1] and the localhost TCP database regression
-> > described by Gabriel Krisman Bertazi [2]. I also tested the scheduler
-> > change from [1] on v7.4. It recovers about half of the loss (87.6k
-> > req/s).
-> >
-> > The reproducer needs no NIC or external traffic.
-> >
-> >   gcc -O2 -pthread -o epoll-sync-repro epoll-sync-repro.c
-> >   ./epoll-sync-repro
-> >
-> > By default, 24 proxy threads use epoll_pwait2() and 24 backend threads
-> > use epoll_wait(). Each of 200 AF_UNIX stream connections carries one
-> > request at a time. A request takes three round trips. The next request
-> > on that connection is due 1.2 ms after the previous one completes.
-> >
-> > I alternated boots A-B-C-A-B-C on one dual-socket Xeon Silver 4214
-> > system (24 cores, 48 logical CPUs, 2 NUMA nodes). All builds used the
-> > same config and default boot options. Each layout ran three times per
-> > boot (six runs per kernel), with 1 s of warm-up and 5 s of measurement.
-> > Throughput is the mean. The other rows are ranges over all layouts.
-> >
-> >                               A: v7.4       B: wake_up()  C: v7.4 + [1]
-> >   req/s, one process (-p 0)   68.1k         106.5k        86.8k
-> >   req/s, two processes (-p 1) 68.5k         106.3k        88.4k
-> >   req/s, process/proxy (-p 2) 68.5k         106.5k        87.6k
-> >   p50 request latency (us)    1545-1695     660-670       865-960
-> >   p99 request latency (us)    3685-3780     1020-1250     2645-3150
-> >   Proxy runqueue delay
-> >     per switch-in (us)        129-148       0.6-2.0       41-59
-> >   Overall CPU utilization     49-51%        78-79%        61-65%
-> >
-> > Latency includes any delay between the scheduled start and the proxy
-> > actually starting the request. Runqueue delay is the sum of the proxy
-> > threads' run_delay deltas divided by the sum of their pcount deltas
-> > from /proc/<tid>/schedstat.
-> >
-> > With 150 connections (-c 150, one run per layout per boot), throughput
-> > was 61.9k, 85.0k and 73.4k req/s respectively.
-> >
-> > About half of the CPU time is idle on A, yet proxy threads wait more
-> > than 100 us per switch-in. The load was also uneven across the two
-> > nodes on A. One 2 s sample per boot showed 27%/71% and 40%/58% busy,
-> > compared with 78%/79% and 81%/76% on B.
-> >
-> > In separate -p 0 runs, I traced select_task_rq_fair() with kprobes for
-> > 0.4 s per boot. These figures are system-wide and include unrelated
-> > tasks.
-> >
-> >                               A: v7.4       B: wake_up()  C: v7.4 + [1]
-> >   Wakeups with WF_SYNC        85-89%        0%            87-88%
-> >   Waker's CPU selected        39%           11%           14-16%
-> >
-> > On C, sched_llc_over_commited() returned true in about 3% of its calls.
-> >
-> > On this path, sock_def_readable() uses a synchronous wakeup and
-> > ep_poll_callback() propagates the hint. A proxy can still have several
-> > other connections to service before it blocks. I suspect that placing
-> > the wakee on the waker's CPU contributes to the longer runqueue delays.
-> > I haven't isolated the effects of CPU selection and wakeup preemption.
-> >
-> > An earlier build of the reproducer lost only about 9% on Ubuntu
-> > 6.8.0-151, where I cleared the hint at runtime with a kprobe. I haven't
-> > looked into why v7.4 is affected more.
-> >
-> > I understand that the commit helps other workloads, so a plain revert
-> > may not be the right answer. Is [1] the preferred direction, or should
-> > the hint be dropped earlier for this kind of wakeup? I can test patches
-> > on this machine.
-> >
-> > I ran olddefconfig and localmodconfig starting from Ubuntu's 6.8
-> > config. All builds had CONFIG_HZ=3D1000, CONFIG_PREEMPT_LAZY=3Dy and
-> > CONFIG_SCHED_CACHE=3Dy. I can share the full config.
-> >
-> > [1] https://lore.kernel.org/all/20260804-epoll-wasync-fix-v1-v1-1-a83b4=
-c8e08ba@intel.com/
-> > [2] https://ratatoskr.run/linux-doc/2026/04/347598
-> >     ("[PATCH] eventpoll: Add sysctl quirk to avoid synchronous wakeup")
-> >
-> > #regzbot introduced: 900bbaae67e9
-> >
-> > Thanks,
-> > Chongjie Yuan
+>   WARNING: fs/nilfs2/btree.c:2362 at nilfs_btree_assign+0x2a5/0x370, CPU#=
+0: repro/9279
+>   ...
+>    nilfs_bmap_assign+0x3d/0x90
+>    nilfs_segctor_do_construct+0x8c1/0x2510
+>    nilfs_clean_segments+0x1fb/0x3f0
+>    nilfs_ioctl_clean_segments.constprop.0+0x53e/0x700
+>
+> Verified on QEMU/x86_64 with the syzbot reproducer: the warning no
+> longer fires and the construction fails with "NILFS error ... broken
+> bmap (inode number=3D15)" followed by a read-only remount, matching the
+> handling of the nilfs_direct_assign() path.
+>
+> Fixes: 1f5abe7e7dbc ("nilfs2: replace BUG_ON and BUG calls triggerable fr=
+om ioctl")
+> Reported-by: syzbot+fe82ed06173461b15f1f@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3Dfe82ed06173461b15f1f
+> Signed-off-by: Shuai Liu <847807867@qq.com>
+> ---
+
+Hi Shuai,
+
+Thank you for the report and the patch.
+
+At this point, I am not convinced that simply replacing WARN_ON() with
+nilfs_crit() and returning -EINVAL is the right fix.  Returning -EINVAL
+from nilfs_btree_assign() causes the bmap layer to treat the filesystem
+as corrupted, which not only switches it to read-only but can also set a
+persistent error flag in the superblock.  Therefore, we should only
+return -EINVAL to the bmap layer when the filesystem is genuinely
+corrupted, and we need to determine whether that is really the case here.
+
+Also, while the patch mentions matching nilfs_direct_assign(), the
+handling in nilfs_direct_assign() itself may not be right and might
+actually need to be fixed as well.
+
+We need to isolate the root cause first -- specifically, whether this is
+caused by invalid parameters passed through the ioctl, and why a lookup
+error that should have been caught during the propagate phase is instead
+happening later in nilfs_btree_assign().
+
+If you have time to dig deeper into this, that would be very helpful.
+On our side, we are going to defer the detailed review during the
+year-end merge window (echoing Linus's call in his 7.4-rc7 mail as
+well), and we will pick it back up after that.
+
+Thanks again for your contribution and patience.
+
+Best regards,
+Ryusuke Konishi
+
+
+>  fs/nilfs2/btree.c | 8 +++++++-
+>  1 file changed, 7 insertions(+), 1 deletion(-)
+>
+> diff --git a/fs/nilfs2/btree.c b/fs/nilfs2/btree.c
+> index 552ae7199592..1f0620ef4613 100644
+> --- a/fs/nilfs2/btree.c
+> +++ b/fs/nilfs2/btree.c
+> @@ -2359,7 +2359,13 @@ static int nilfs_btree_assign(struct nilfs_bmap *b=
+tree,
+>
+>         ret =3D nilfs_btree_do_lookup(btree, path, key, NULL, level + 1, =
+0);
+>         if (ret < 0) {
+> -               WARN_ON(ret =3D=3D -ENOENT);
+> +               if (unlikely(ret =3D=3D -ENOENT)) {
+> +                       nilfs_crit(btree->b_inode->i_sb,
+> +                                  "writing node/leaf block does not appe=
+ar in b-tree (ino=3D%llu) at key=3D%llu, level=3D%d",
+> +                                  btree->b_inode->i_ino,
+> +                                  (unsigned long long)key, level);
+> +                       ret =3D -EINVAL;
+> +               }
+>                 goto out;
+>         }
+>
+> --
+> 2.43.0
+>
