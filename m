@@ -1,65 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798519510;
-	b=f9syxXbqtDvxvmOd7Pio0YGYujtuaC7Jfux/4AHwjYmvSqJQCp6h6uwvBB5NMwz4IpZz
-	 LP65pyq9oQFcWfi2auNdu7tafrK5WPC+0n7Vp2q2PH7DEVa3wmHP81/XWWaPqYBUYw4Ak
-	 jb4YF3cNroOMe1CRfzUe6amakPcjkmKwuV33y2ICMiXOHiSrZIkupDrQZsxTnqdeuuxKZ
-	 KH1lGs7JWVfy3r1TP/JeQjCF6hRTTHs+uOTEBGFDN7HIksM0nsomM9h71fcmdK44eUr11
-	 F+p5sn79mXGzypijui1MWY7xFjVtR+fh2jQHjiF5HO5obRTc9x/X8OxjqTUJ/jnDIHA==
+	t=1798519566;
+	b=aFh01kE8N20G3FaWE5MluJDWP1CS4dKVSvtF0JLrnlc1QDIOhR6AsLcyzTtyUFlZC4V7
+	 aYGVLy7xxGAZYIz5yCH2BzgNuYGB/xpGrcpdpQdiHaNdr88XdSnTOVDjFAdfGJ/LIotVX
+	 UGMg81+kqR1kIKks90NDKdaqKF3BkVkDzkTokGAU2KJ6VrET1c9D30V/Q00FNmyqBeUTP
+	 gDtLKnaVh8fjXURwmZHNvIh4HFtGDF3FF2p4COy+1QvfKQ5kxiZgRBjLi2706l51tx69G
+	 DeGjOmn0HXqDvEq193N8Bi8b+2r0k4zj2HRUgUkHx5Hm6Gm8bu5xMMcJSUA3/Gkpc1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798519510;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=F0icaGTQ7TwQ3ssnJ0VpAxWwjZA3yuEltLnBTHJGwHo=;
-	b=mEfmO+wrBJwmhZ/gPf/eWlGU0c2UMjgysYB+YbWWRYTiNEILt/74cqdk0KPrr3h8WXCO
-	 EKLZgCC7FR0CNWfMc24X25hqqk+2kNcI6ZRKrCz//6YgGGRtcqdLFNaTsSQ14w+oP3ApU
-	 Pb8P2vzaywyrHorE1AoAgQWAzTqS8Zgw/LRxoLfY/jF+bhIGF4tRu2bqI9XrmnaQ7bpfx
-	 GsA725nSlsl4Lop1xAW+FazGMubr2HjE5o0gzuWWIQdzMQ5G+ncCwRhUJX8gU/KgXjpQz
-	 n3PNAN8OPXC1vKYv11rmIOCw1pPChs6PH2Pe/xV/byO2NfgD9lDxDoTGMfreoKLbdhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798519566;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=6BhNPkvlCnbcjoEQaWss1Gz7Fuh1ZNEk5fcMxH+OgkI=;
+	b=qe2HLNs1eYR7n7mwW5zx0cgXAOXUZStA5lWEolAHAiiPkGDpgUbp2bxfFqtTlBGBcEgs
+	 O8zL427pb+eYbiqqyuP+hiHDc4CnqYdYIdgH1ntSfFxCGFOPB3z2RcrcV7M1xUG7eCy7L
+	 3aNLY+T6CULR3vlOUCUtrzK6hLhInKtqLzWuOO8IIWdHj4yRw4ISXza0sqEs39y0FAJX3
+	 K6dyfEjhBARXNH+u2x77yhZNYt1PKZ9THylxC6NikWYTWA981WwWxKtJJKShFVnY/mV2f
+	 vkIzGHhr5EUiZiiG9FRsk73Iv+MU5aHdD+6A9HzWsQDWgqD+9xkVFa8o6oMNZnmKW2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="F/MDxcMz";
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=FQd+vTgK;
+	arc=none smtp.remote-ip=162.62.57.64
+Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 344B5606A31F;
-	Tue, 29 Dec 2026 04:45:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 344B5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BC2F606A330;
+	Tue, 29 Dec 2026 04:46:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BC2F606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=F/MDxcMz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=F0
-	icaGTQ7TwQ3ssnJ0VpAxWwjZA3yuEltLnBTHJGwHo=; b=F/MDxcMzxxVaSHm//O
-	8FPSE4Tesoo7ikNktVLgWG9tY4Vcr6Babce2dmGBLtuF15fRr3bGwr0hLT8hfiFl
-	Lzcoib2+NQNkhDY+Jl0eTtkUuAqHwzgD46cXG8kXFcK7nxKiLkxa96yuEdErq0RS
-	21FrsUFi37bs0J4MaPNPqz6fA=
-Received: from DESKTOP-8BCJEBG.localdomain (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgAX5jyYOjNrk6UAOw--.29506S2;
-	Tue, 29 Dec 2026 12:44:09 +0800 (CST)
-From: Yi Lu <cod2643377464@163.com>
-To: David Howells <dhowells@redhat.com>,
-	Marc Dionne <marc.dionne@auristor.com>
-Cc: Yi Lu <amatri@whu.edu.cn>,
-	Jing Chen <chenjing@whu.edu.cn>,
-	Cong Wu <cnacwu@whu.edu.cn>,
-	Ruichao Liang <ruichao.liang@ntu.edu.sg>,
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=FQd+vTgK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798519560; bh=6BhNPkvlCnbcjoEQaWss1Gz7Fuh1ZNEk5fcMxH+OgkI=;
+	h=From:To:Cc:Subject:Date;
+	b=FQd+vTgKJfO8SYOKOky7+A7wpGdgbm+VquXKayEdGbWs6E3zpAc21kfoQ5qxAKEre
+	 zmDY+zZ7IOPeJ6nOt5QSOec6QWw0Tp9codW09/dG4PgN1AwkLVibssml6kgw5ioMsD
+	 w3oAIr/V/bjshsvusUpR2xURDMQ1wcoGNcClUP5Y=
+Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id B772ECC8; Tue, 29 Dec 2026 12:45:55 +0800
+X-QQ-mid: xmsmtpt1798519555t95k12urm
+Message-ID: <tencent_DB4E17ABA2494814FE1B4DA565EDF4C5BD05@qq.com>
+X-QQ-XMAILINFO: Mpk1SqVBRfAQWKdqFF6yk/XEsJgoBQjsFGM+eHWgNxp5s1YGhms9mhBTj13xaF
+	 nqPmbiW1JohfJ5pJVazVZZWGiPEkELVKYa1Z/o92VLNsPEuTYvhGrA1LP9max5OW3MziJF5ydtiA
+	 f3C8vBbqW6nMuHjpjaZacJl0j4t9V+ZkuCMUZZtXOJRIHxVmVQ9dfW2Td1BNJfX/BXN8Z7eLfLce
+	 l+9TYxGdV+sde7RwQ7FwybmoForHinOeByNz7u827xoyTc03XO8dkSIkzquWLlAjThi0rIdVMymp
+	 AKWUiql2l3jadcCF334ACqgf6oFMZaWO8Gppj1wRuP9w6P9ZzPrB1hvO6SQiygZDxiSCJK0owilx
+	 C0HXDyZ5/Snvb4Znss/lTsH1vsk5Sdi+Ngbr/vQOH3XVlpX8NmLQeb1CuHTSVJlZflR0hC3mPtXb
+	 Z/bM9wzjkFAyGb1zwhpwaCXzA9MR0xFnipKx/fNuZppuqqbCT4KIHMj425YDHUC4OBWhKL1dprsn
+	 7QS4UHZEZd6ZDWMPlYgy1YvAH5d3RJTRTQRFwwU33jbCWXp2KSDhL1eSob5jdZ5ZI+yJxB2Tm5l1
+	 NuhtaKLfhh0qj6xLe0wH4EW4twUui01HgqQe/T08FdZ46jC1DOVjeQl0CR/DZFUkda1f0x6fyfud
+	 34S/4W0YVaCWPo0u/DeC7LS52mf9+mT/Jak3QOcCENDG7hSUQeUlrxw3Ae8zM9H1adEYhsNDYO1Z
+	 gxOGiD46ddbQBUrgmxbj6xwSKTw0n6wCeEmKRtWC3zDp/ugLvZ0CHFfB8BY+/EB/JEZgMUkaOfFl
+	 YOJTdsZ2S7ZDmaw6elix8d7KbjKv+NQxeGVh6b6wmN2v4zAxum0WVAs83zviF44JctvvG4VngQ1V
+	 PPC490UezRkNgSjqQT0UBUY9nUP/vuzRMbyFmYwPBmFEK3B4Rd0bV0+ThxdFcKYLZRsuofOLLTq5
+	 vstl3G2n3ISjPlmOH/ZNfxNrDHpNjWGZGRBNSBUpZtDbtSxik92OkeQCjZXLy7NFsdvCMEfnreHn
+	 GYp0BupEJVLJLsVukjPbMScjQSMZvAzYcySsbb3iC+sXh82/NskecwOKkdP/Vx8FTt27AdHw==
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+From: Jingyi Sun <1045704958@qq.com>
+To: Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>
+Cc: Richard Cochran <richardcochran@gmail.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	linux-afs@lists.infradead.org,
+	intel-wired-lan@lists.osuosl.org,
 	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4] rxrpc: Fix lost wakeups when recvmsg() contends on call->user_mutex
-Date: Tue, 29 Dec 2026 12:44:10 +0800
-Message-ID: <20261229044410.377-1-cod2643377464@163.com>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Jingyi Sun <1045704958@qq.com>
+Subject: [PATCH iwl-net] igb: use div64_u64_rem() in 82580/i350/i354 PEROUT handling
+Date: Tue, 29 Dec 2026 12:45:47 +0800
+X-OQ-MSGID: <20261229044547.23932-1-1045704958@qq.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -71,399 +87,122 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgAX5jyYOjNrk6UAOw--.29506S2
-X-Coremail-Antispam: 1Uf129KBjvAXoWfGw1DZF1UCw1DKFyDXF1DWrg_yoW8Xw18Co
-	WxXr4Fvr1DGryjka4I9w13Cry7GrW8Z393Ar4DWr9I9F4UCFWav3y7Gws3XFW7XF4vyr1r
-	A34UtFWkJ3W8Xrykn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxU43xhDUUUU
-X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC8xpcSmszOprocwAA3c
 
-From: Yi Lu <amatri@whu.edu.cn>
+In igb_ptp_feature_enable_82580() and igb_perout(), the periodic output
+half-period `ns` (s64) is derived from user-supplied rq->perout.period
+with only a lower-bound check (`ns < 8LL`). Both functions then pass `ns`
+and `ns << 1` as the 32-bit u32 divisor argument of div_u64_rem():
 
-In rxrpc_recvmsg(), a non-MSG_PEEK reader first unlinks the front call
-from rx->recvmsg_q under rx->recvmsg_lock and only afterwards attempts
-to acquire call->user_mutex. If call->user_mutex is contended (for
-instance by a concurrent sendmsg()) and MSG_DONTWAIT is set or
-mutex_lock_interruptible() is interrupted by a signal, execution jumps
-to error_requeue_call without notifying socket waiters.
+	div_u64_rem(now, ns, &rem);
+	...
+	div_u64_rem(now, ns << 1, &rem);
 
-This loses wakeups in three ways:
+Because div_u64_rem() truncates the divisor to u32, any period >= 2^32 ns
+(~4.295 s) silently truncates `ns << 1`, and any period >= 2^33 ns
+(~8.59 s) silently truncates `ns` as well. In particular:
+- A period of 2^32 ns (4 s + 294967296 ns) sets `ns = 2^31`, truncating
+  `ns << 1` to (u32)0 and triggering a divide-by-zero exception inside
+  spin_lock_irqsave(&igb->tmreg_lock, flags).
+- A period of 2^33 ns (8 s + 589934592 ns) sets `ns = 2^32`, truncating
+  `ns` to (u32)0 and triggering a divide-by-zero exception on the first
+  div_u64_rem() call.
+- Common multi-second periods (e.g. 5 s or 10 s, well within the 40-bit
+  ~18.3-minute SYSTIM range) compute incorrect remainders and break
+  rising/falling edge synchronization.
 
-1. While a non-MSG_PEEK reader has temporarily removed the call from
-   rx->recvmsg_q before error_requeue_call puts it back, a concurrent
-   rxrpc_poll() or another rxrpc_recvmsg() thread checking
-   list_empty(&rx->recvmsg_q) after prepare_to_wait_exclusive()
-   (neither of which holds lock_sock()) can observe an empty queue and
-   go to sleep.
-2. rxrpc_recvmsg() sleeps via prepare_to_wait_exclusive(), so
-   sk_data_ready() wakes only a single waiter. If that waiter (with or
-   without MSG_PEEK) blocks on mutex_lock_interruptible() for
-   call->user_mutex and is interrupted by a signal, any remaining
-   exclusive waiter stays asleep even though unread data remains queued
-   on rx->recvmsg_q.
-3. An EPOLLET or FASYNC reader using MSG_DONTWAIT consumes the edge
-   event produced by rxrpc_notify_socket(), hits mutex_trylock()
-   contention, and gets -EWOULDBLOCK; when the holder subsequently
-   unlocks call->user_mutex without calling sk_data_ready(), no new
-   readiness edge is generated even if all packets and completion of the
-   call have already arrived.
+Switch `rem` to u64 and use div64_u64_rem() with `(u64)ns << 1` in both
+functions, matching drivers/net/ethernet/intel/ice/ice_ptp.c.
 
-Fix these cases without introducing an EPOLLET busy-spin or slowing down
-the uncontended fast path:
+Discovered by a deterministic static analysis scan for 64-bit divisors
+passed to div_u64()/div_u64_rem(), validated by code inspection and
+compile-tested on x86_64, arm64, and 32-bit ARM. Not dynamically tested
+on live 82580/i350/i354 hardware.
 
-- Attempt the initial mutex_trylock(&call->user_mutex) before dropping
-  rx->recvmsg_lock so uncontended receives keep a single lock section
-  and adopt the queue reference directly. When contended, pin the call
-  on rx->recvmsg_q until call->user_mutex is acquired, then re-verify
-  under rx->recvmsg_lock that the call was not released or drained while
-  waiting before unlinking it for non-MSG_PEEK readers, removing
-  error_requeue_call and its unused requeue tracepoints.
-- On a failed MSG_DONTWAIT trylock, record contention in a dedicated
-  call->recvmsg_contended field (avoiding non-atomic call->flags RMWs)
-  and retry mutex_trylock() after smp_mb() without clearing the flag on
-  retry success so another reader's pending edge request is preserved.
-  Release userspace call->user_mutex holds via rxrpc_unlock_user_mutex(),
-  which skips kernel sockets and performs a read-only check after
-  smp_mb() before xchg()-clearing recvmsg_contended and waking socket
-  waiters if unread items remain queued on the socket.
-- When a blocking reader (including MSG_PEEK) is interrupted in
-  mutex_lock_interruptible(), return sock_intr_errno(timeo) and forward
-  the wakeup via rxrpc_notify_socket_if_pending() after releasing the
-  socket lock.
-
-Discovered by our static concurrency analysis tool and manual code
-inspection of rxrpc_recvmsg(), rxrpc_poll(), and rxrpc_notify_socket().
-Dynamically reproduced and verified in a QEMU/KVM VM (CONFIG_AF_RXRPC=y,
-CONFIG_USERFAULTFD=y) covering interrupted non-MSG_PEEK and MSG_PEEK
-exclusive waiters as well as EPOLLET + MSG_DONTWAIT no-spin and deferred
-wakeup upon call->user_mutex release.
-
-Fixes: 540b1c48c37a ("rxrpc: Fix deadlock between call creation and sendmsg/recvmsg")
+Fixes: 1819fc753aca ("igb: support PEROUT on 82580/i354/i350")
 Cc: stable@vger.kernel.org
-Reported-by: Jing Chen <chenjing@whu.edu.cn>
-Reported-by: Cong Wu <cnacwu@whu.edu.cn>
-Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
-Signed-off-by: Yi Lu <amatri@whu.edu.cn>
+Signed-off-by: Jingyi Sun <1045704958@qq.com>
 ---
-v3: https://lore.kernel.org/r/20261224061252.415-1-cod2643377464@163.com
-v2: https://lore.kernel.org/r/20261220052927.394-1-cod2643377464@163.com
-v1: https://lore.kernel.org/r/20261216043618.1511-1-cod2643377464@163.com
-Changes in v4:
-- Move the contention marker out of call->flags into a dedicated
-  call->recvmsg_contended field next to call->user_mutex, avoiding both
-  races with non-atomic __test_and_clear_bit() on call->flags in the I/O
-  thread and atomic RMW cacheline traffic on uncontended unlocks; skip
-  the post-unlock check on kernel sockets and only convert userspace
-  unlock paths.
-- Keep call->recvmsg_contended set when a MSG_DONTWAIT retry trylock
-  succeeds so a concurrent contended reader's deferred notification is
-  not erased, and perform the deferred check socket-wide via
-  rxrpc_notify_socket_if_pending(rx) regardless of RXRPC_CALL_RELEASED
-  or RXRPC_CLOSE.
-- Perform the first mutex_trylock(&call->user_mutex) under
-  rx->recvmsg_lock to preserve the single-lock/zero-refcount fast path,
-  move rxrpc_put_call() outside spin_unlock_irq() on the contended path,
-  re-check for drained/released calls after waiting on user_mutex, and
-  use sock_intr_errno(timeo) when mutex_lock_interruptible() is
-  interrupted.
-Changes in v3:
-- Defer re-notifying EPOLLET/FASYNC MSG_DONTWAIT readers until
-  call->user_mutex is released, closing the post-contention edge loss
-  without re-introducing a busy-spin while the mutex is held.
-- Rename rxrpc_call_put_recvmsg_peek_nowait to
-  rxrpc_call_put_recvmsg_nowait, remove the unused requeue trace enum
-  entries from include/trace/events/rxrpc.h, and emit
-  rxrpc_recvmsg_dequeue only when actually dequeuing (!MSG_PEEK).
-Changes in v2:
-- Defer unlinking the call from rx->recvmsg_q until after
-  call->user_mutex is acquired so MSG_DONTWAIT contention neither
-  creates a transient empty-queue window nor triggers an EPOLLET/FASYNC
-  spin via sk_data_ready().
-- Forward the exclusive wakeup when a blocking MSG_PEEK reader is
-  interrupted in mutex_lock_interruptible() as well.
-- Drop the extra Fixes: 2c28769a51de tag and include the discovery and
-  runtime QEMU reproduction details in the commit message.
- include/trace/events/rxrpc.h |   6 +-
- net/rxrpc/ar-internal.h      |  18 +++++
- net/rxrpc/recvmsg.c          | 140 ++++++++++++++++++++++++-----------
- net/rxrpc/sendmsg.c          |   6 +-
- 4 files changed, 120 insertions(+), 50 deletions(-)
+ drivers/net/ethernet/intel/igb/igb_main.c | 9 +++++----
+ drivers/net/ethernet/intel/igb/igb_ptp.c  | 9 +++++----
+ 2 files changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/include/trace/events/rxrpc.h b/include/trace/events/rxrpc.h
-index 56dc9b6..31db2f3 100644
---- a/include/trace/events/rxrpc.h
-+++ b/include/trace/events/rxrpc.h
-@@ -324,7 +324,7 @@
- 	EM(rxrpc_call_put_kernel,		"PUT kernel  ") \
- 	EM(rxrpc_call_put_poke,			"PUT poke    ") \
- 	EM(rxrpc_call_put_recvmsg,		"PUT recvmsg ") \
--	EM(rxrpc_call_put_recvmsg_peek_nowait,	"PUT peek-nwt") \
-+	EM(rxrpc_call_put_recvmsg_nowait,	"PUT recv-nwt") \
- 	EM(rxrpc_call_put_release_recvmsg_q,	"PUT rls-rcmq") \
- 	EM(rxrpc_call_put_release_sock,		"PUT rls-sock") \
- 	EM(rxrpc_call_put_release_sock_tba,	"PUT rls-sk-a") \
-@@ -343,9 +343,6 @@
- 	EM(rxrpc_call_see_input,		"SEE input   ") \
- 	EM(rxrpc_call_see_notify_released,	"SEE nfy-rlsd") \
- 	EM(rxrpc_call_see_recvmsg,		"SEE recvmsg ") \
--	EM(rxrpc_call_see_recvmsg_requeue,	"SEE recv-rqu") \
--	EM(rxrpc_call_see_recvmsg_requeue_first, "SEE recv-rqF") \
--	EM(rxrpc_call_see_recvmsg_requeue_move,	"SEE recv-rqM") \
- 	EM(rxrpc_call_see_release,		"SEE release ") \
- 	EM(rxrpc_call_see_userid_exists,	"SEE u-exists") \
- 	EM(rxrpc_call_see_waiting_call,		"SEE q-conn  ") \
-@@ -389,7 +386,6 @@
- 	EM(rxrpc_recvmsg_hole,			"HOLE") \
- 	EM(rxrpc_recvmsg_next,			"NEXT") \
- 	EM(rxrpc_recvmsg_oobq,			"OOBQ") \
--	EM(rxrpc_recvmsg_requeue,		"REQU") \
- 	EM(rxrpc_recvmsg_return,		"RETN") \
- 	EM(rxrpc_recvmsg_terminal,		"TERM") \
- 	EM(rxrpc_recvmsg_to_be_accepted,	"TBAC") \
-diff --git a/net/rxrpc/ar-internal.h b/net/rxrpc/ar-internal.h
-index f0c8cbc..f74c891 100644
---- a/net/rxrpc/ar-internal.h
-+++ b/net/rxrpc/ar-internal.h
-@@ -721,6 +721,7 @@ struct rxrpc_call {
- 	struct key		*key;		/* Security details */
- 	const struct rxrpc_security *security;	/* applied security module */
- 	struct mutex		user_mutex;	/* User access mutex */
-+	int			recvmsg_contended; /* MSG_DONTWAIT contended */
- 	struct sockaddr_rxrpc	dest_srx;	/* Destination address */
- 	ktime_t			delay_ack_at;	/* When DELAY ACK needs to happen */
- 	ktime_t			rack_timo_at;	/* When ACK is figured as lost */
-@@ -1442,6 +1443,23 @@ extern const struct seq_operations rxrpc_local_seq_ops;
-  * recvmsg.c
-  */
- void rxrpc_notify_socket(struct rxrpc_call *);
-+void rxrpc_notify_socket_if_pending(struct rxrpc_sock *rx);
-+
-+static inline void rxrpc_unlock_user_mutex(struct rxrpc_sock *rx,
-+					   struct rxrpc_call *call)
-+{
-+	mutex_unlock(&call->user_mutex);
-+	if (rx->sk.sk_kern_sock)
-+		return;
-+	/*
-+	 * Order mutex_unlock() before the recvmsg_contended load; pairs with
-+	 * WRITE_ONCE() + smp_mb() + mutex_trylock() in rxrpc_recvmsg().
-+	 */
-+	smp_mb();
-+	if (unlikely(READ_ONCE(call->recvmsg_contended)) &&
-+	    xchg(&call->recvmsg_contended, 0))
-+		rxrpc_notify_socket_if_pending(rx);
-+}
- int rxrpc_recvmsg(struct socket *, struct msghdr *, size_t, int);
+diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+index b2efa0a..667b8a6 100644
+--- a/drivers/net/ethernet/intel/igb/igb_main.c
++++ b/drivers/net/ethernet/intel/igb/igb_main.c
+@@ -37,6 +37,7 @@
+ #include <linux/dca.h>
+ #endif
+ #include <linux/i2c.h>
++#include <linux/math64.h>
+ #include "igb.h"
  
- /*
-diff --git a/net/rxrpc/recvmsg.c b/net/rxrpc/recvmsg.c
-index 0c960f1..3551ba5 100644
---- a/net/rxrpc/recvmsg.c
-+++ b/net/rxrpc/recvmsg.c
-@@ -61,6 +61,25 @@ void rxrpc_notify_socket(struct rxrpc_call *call)
- 	_leave("");
- }
+ enum queue_mode {
+@@ -6954,8 +6955,8 @@ static void igb_perout(struct igb_adapter *adapter, int tsintr_tt)
+ 	    hw->mac.type == e1000_i354 ||
+ 	    hw->mac.type == e1000_i350) {
+ 		s64 ns = timespec64_to_ns(&adapter->perout[tsintr_tt].period);
+-		u32 systiml, systimh, level_mask, level, rem;
+-		u64 systim, now;
++		u32 systiml, systimh, level_mask, level;
++		u64 systim, now, rem;
  
-+/*
-+ * Wake socket waiters if unread calls or out-of-band messages remain queued on
-+ * the socket.
-+ */
-+void rxrpc_notify_socket_if_pending(struct rxrpc_sock *rx)
-+{
-+	struct sock *sk = &rx->sk;
-+	unsigned long flags;
-+	bool notify;
-+
-+	spin_lock_irqsave(&rx->recvmsg_lock, flags);
-+	notify = !list_empty(&rx->recvmsg_q) ||
-+		 !skb_queue_empty_lockless(&rx->recvmsg_oobq);
-+	spin_unlock_irqrestore(&rx->recvmsg_lock, flags);
-+
-+	if (notify && !sock_flag(sk, SOCK_DEAD))
-+		sk->sk_data_ready(sk);
-+}
-+
- /*
-  * Pass a call terminating message to userspace.
-  */
-@@ -504,36 +523,87 @@ try_again:
- 		rxrpc_put_call(call, rxrpc_call_put_recvmsg);
- 		goto try_again;
- 	}
--	if (!(flags & MSG_PEEK))
--		list_del_init(&call->recvmsg_link);
--	else
--		rxrpc_get_call(call, rxrpc_call_get_recvmsg);
--	spin_unlock_irq(&rx->recvmsg_lock);
--
- 	call_debug_id = call->debug_id;
--	trace_rxrpc_recvmsg(call_debug_id, rxrpc_recvmsg_dequeue, 0);
+ 		/* read systim registers in sequence */
+ 		rd32(E1000_SYSTIMR);
+@@ -6972,11 +6973,11 @@ static void igb_perout(struct igb_adapter *adapter, int tsintr_tt)
+ 			level = (rd32(E1000_CTRL_EXT) & level_mask) ? 1 : 0;
+ 		}
  
- 	/* We're going to drop the socket lock, so we need to lock the call
--	 * against interference by sendmsg.
-+	 * against interference by sendmsg.  Try under recvmsg_lock first so
-+	 * the uncontended path avoids an extra lock/refcount round-trip, while
-+	 * contention leaves the call queued until user_mutex is held.
- 	 */
--	if (!mutex_trylock(&call->user_mutex)) {
--		ret = -EWOULDBLOCK;
--		if (flags & MSG_DONTWAIT)
--			goto error_requeue_call;
--		ret = -ERESTARTSYS;
--		if (mutex_lock_interruptible(&call->user_mutex) < 0)
--			goto error_requeue_call;
--	}
-+	if (mutex_trylock(&call->user_mutex)) {
-+		if (!(flags & MSG_PEEK))
-+			list_del_init(&call->recvmsg_link);
-+		else
-+			rxrpc_get_call(call, rxrpc_call_get_recvmsg);
-+		spin_unlock_irq(&rx->recvmsg_lock);
+-		div_u64_rem(now, ns, &rem);
++		div64_u64_rem(now, ns, &rem);
+ 		systim = systim + (ns - rem);
  
--	release_sock(&rx->sk);
-+		if (!(flags & MSG_PEEK))
-+			trace_rxrpc_recvmsg(call_debug_id,
-+					    rxrpc_recvmsg_dequeue, 0);
-+	} else {
-+		bool dequeued = false;
+ 		/* synchronize pin level with rising/falling edges */
+-		div_u64_rem(now, ns << 1, &rem);
++		div64_u64_rem(now, (u64)ns << 1, &rem);
+ 		if (rem < ns) {
+ 			/* first half of period */
+ 			if (level == 0) {
+diff --git a/drivers/net/ethernet/intel/igb/igb_ptp.c b/drivers/net/ethernet/intel/igb/igb_ptp.c
+index 638d824..ef499a3 100644
+--- a/drivers/net/ethernet/intel/igb/igb_ptp.c
++++ b/drivers/net/ethernet/intel/igb/igb_ptp.c
+@@ -3,6 +3,7 @@
  
--	if (test_bit(RXRPC_CALL_RELEASED, &call->flags)) {
--		rxrpc_see_call(call, rxrpc_call_see_already_released);
--		mutex_unlock(&call->user_mutex);
--		rxrpc_put_call(call, rxrpc_call_put_recvmsg);
--		goto try_again;
-+		rxrpc_get_call(call, rxrpc_call_get_recvmsg);
-+		spin_unlock_irq(&rx->recvmsg_lock);
-+
-+		if (flags & MSG_DONTWAIT) {
-+			WRITE_ONCE(call->recvmsg_contended, 1);
-+			/*
-+			 * Pairs with smp_mb() in rxrpc_unlock_user_mutex().
-+			 */
-+			smp_mb();
-+			if (!mutex_trylock(&call->user_mutex)) {
-+				ret = -EWOULDBLOCK;
-+				rxrpc_put_call(call,
-+					       rxrpc_call_put_recvmsg_nowait);
-+				goto error_no_call;
-+			}
-+		} else {
-+			ret = sock_intr_errno(timeo);
-+			if (mutex_lock_interruptible(&call->user_mutex) < 0) {
-+				rxrpc_put_call(call, rxrpc_call_put_recvmsg);
-+				goto error_wake_next;
-+			}
-+		}
-+
-+		spin_lock_irq(&rx->recvmsg_lock);
-+		if (test_bit(RXRPC_CALL_RELEASED, &call->flags) ||
-+		    (!rxrpc_call_is_complete(call) &&
-+		     skb_queue_empty(&call->recvmsg_queue))) {
-+			if (test_bit(RXRPC_CALL_RELEASED, &call->flags))
-+				rxrpc_see_call(call,
-+					       rxrpc_call_see_already_released);
-+			if (!list_empty(&call->recvmsg_link)) {
-+				list_del_init(&call->recvmsg_link);
-+				dequeued = true;
-+			}
-+			spin_unlock_irq(&rx->recvmsg_lock);
-+			release_sock(&rx->sk);
-+			if (dequeued) {
-+				trace_rxrpc_recvmsg(call_debug_id,
-+						    rxrpc_recvmsg_unqueue, 0);
-+				rxrpc_put_call(call, rxrpc_call_put_recvmsg);
-+			}
-+			rxrpc_unlock_user_mutex(rx, call);
-+			rxrpc_put_call(call, rxrpc_call_put_recvmsg);
-+			goto try_again;
-+		}
-+
-+		if (!(flags & MSG_PEEK) && !list_empty(&call->recvmsg_link)) {
-+			list_del_init(&call->recvmsg_link);
-+			dequeued = true;
-+		}
-+		spin_unlock_irq(&rx->recvmsg_lock);
-+
-+		if (dequeued)
-+			rxrpc_put_call(call, rxrpc_call_put_recvmsg);
-+		if (!(flags & MSG_PEEK))
-+			trace_rxrpc_recvmsg(call_debug_id,
-+					    rxrpc_recvmsg_dequeue, 0);
- 	}
+ #include <linux/module.h>
+ #include <linux/device.h>
++#include <linux/math64.h>
+ #include <linux/pci.h>
+ #include <linux/ptp_classify.h>
  
-+	release_sock(&rx->sk);
-+
- 	ret = rxrpc_recvmsg_user_id(call, msg, flags);
- 	if (ret < 0)
- 		goto error_unlock_call;
-@@ -584,30 +654,16 @@ not_yet_complete:
- 	ret = copied;
+@@ -492,11 +493,11 @@ static int igb_ptp_feature_enable_82580(struct ptp_clock_info *ptp,
+ 	struct igb_adapter *igb =
+ 		container_of(ptp, struct igb_adapter, ptp_caps);
+ 	u32 tsauxc, tsim, tsauxc_mask, tsim_mask, trgttiml, trgttimh, systiml,
+-		systimh, level_mask, level, rem;
++		systimh, level_mask, level;
+ 	struct e1000_hw *hw = &igb->hw;
+ 	struct timespec64 ts, start;
++	u64 systim, now, rem;
+ 	unsigned long flags;
+-	u64 systim, now;
+ 	int pin = -1;
+ 	s64 ns;
  
- error_unlock_call:
--	mutex_unlock(&call->user_mutex);
-+	rxrpc_unlock_user_mutex(rx, call);
- 	rxrpc_put_call(call, rxrpc_call_put_recvmsg);
- 	trace_rxrpc_recvmsg(call_debug_id, rxrpc_recvmsg_return, ret);
- 	return ret;
+@@ -594,11 +595,11 @@ static int igb_ptp_feature_enable_82580(struct ptp_clock_info *ptp,
+ 				level = (rd32(E1000_CTRL_EXT) & level_mask) ? 1 : 0;
+ 			}
  
--error_requeue_call:
--	if (!(flags & MSG_PEEK)) {
--		spin_lock_irq(&rx->recvmsg_lock);
--		if (list_empty(&call->recvmsg_link)) {
--			list_add(&call->recvmsg_link, &rx->recvmsg_q);
--			rxrpc_see_call(call, rxrpc_call_see_recvmsg_requeue);
--			spin_unlock_irq(&rx->recvmsg_lock);
--		} else if (list_is_first(&call->recvmsg_link, &rx->recvmsg_q)) {
--			spin_unlock_irq(&rx->recvmsg_lock);
--			rxrpc_put_call(call, rxrpc_call_see_recvmsg_requeue_first);
--		} else {
--			list_move(&call->recvmsg_link, &rx->recvmsg_q);
--			spin_unlock_irq(&rx->recvmsg_lock);
--			rxrpc_put_call(call, rxrpc_call_see_recvmsg_requeue_move);
--		}
--		trace_rxrpc_recvmsg(call_debug_id, rxrpc_recvmsg_requeue, 0);
--	} else {
--		rxrpc_put_call(call, rxrpc_call_put_recvmsg_peek_nowait);
--	}
-+error_wake_next:
-+	release_sock(&rx->sk);
-+	rxrpc_notify_socket_if_pending(rx);
-+	goto error_trace;
-+
- error_no_call:
- 	release_sock(&rx->sk);
- error_trace:
-diff --git a/net/rxrpc/sendmsg.c b/net/rxrpc/sendmsg.c
-index 312be27..cc76d66 100644
---- a/net/rxrpc/sendmsg.c
-+++ b/net/rxrpc/sendmsg.c
-@@ -458,7 +458,7 @@ success:
- 	    call->error < 0)
- 		ret = call->error;
- out_unlock:
--	mutex_unlock(&call->user_mutex);
-+	rxrpc_unlock_user_mutex(rx, call);
- 	_leave(" = %d", ret);
- 	return ret;
+-			div_u64_rem(now, ns, &rem);
++			div64_u64_rem(now, ns, &rem);
+ 			systim = systim + (ns - rem);
  
-@@ -479,7 +479,7 @@ wait_for_space:
- 	ret = -EAGAIN;
- 	if (msg->msg_flags & MSG_DONTWAIT)
- 		goto maybe_error;
--	mutex_unlock(&call->user_mutex);
-+	rxrpc_unlock_user_mutex(rx, call);
- 
- 	ret = rxrpc_wait_for_tx_window(rx, call, &timeo,
- 				       msg->msg_flags & MSG_WAITALL);
-@@ -778,7 +778,7 @@ int rxrpc_do_sendmsg(struct rxrpc_sock *rx, struct msghdr *msg, size_t len)
- 	}
- 
- out_put_unlock:
--	mutex_unlock(&call->user_mutex);
-+	rxrpc_unlock_user_mutex(rx, call);
- error_put:
- 	rxrpc_put_call(call, rxrpc_call_put_sendmsg);
- 	_leave(" = %d", ret);
+ 			/* synchronize pin level with rising/falling edges */
+-			div_u64_rem(now, ns << 1, &rem);
++			div64_u64_rem(now, (u64)ns << 1, &rem);
+ 			if (rem < ns) {
+ 				/* first half of period */
+ 				if (level == 0) {
 -- 
 2.43.0
 
