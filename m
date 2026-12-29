@@ -1,62 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798563262;
-	b=STWC+KnyPg3bFLjm8/BB6pQP7hMGv+SJnpQtNUKSxc1dK7KQF0cHT21CPIwg5gJAV4Sc
-	 LlwUjCW6KKuQQoE6xY6+ylyqhVeLHiuVCBKjK2W90/ZPfy8DU+mcG9nSLeGJjGkBy455z
-	 iQyeuXd/oYfBTpTJA42rz2sKfG9qrBrvG5LuFsTJEwRvgGppBZoGhjL8jL7KL1PyA/4Ve
-	 C7SdXUQqqmqV0es0rE+nDxAjnNxjwVIH57LqxiC4e2puqEabIlxzWhCdfyVbKVf60v53K
-	 6+S1hHEX9EwxfVcPisY0K7zCPKmPThCGJrdGhbWwwGHUoPKGBZVWsHw0Zk8b8AzMWgw==
+	t=1798563265;
+	b=jY+JNxM+VkoFiLMaNFIef+lt0Rs1R2+4E27IwgS3HEO5UcYWjOp7n09O8VIjSHehdgAs
+	 FF/qsAfoUq1bka/0HwaqXegJhlRA7L/7rLoY86Lf+GeNE/YlFJeiVkR2sdHqoVt/EZOug
+	 YQZGHWodiMRgQR7x05apS+1PyvV1WGmknWD6k8JLAfjNX7uDQBmveUuH8n2ezvm9ncE6p
+	 l5djZ0zJUedQEIoaDoCug4l8Gxf+oloOIEy4ZR7JOh4YT0X7COcARnL9zKFDmWKsH3cC+
+	 0gP/sYHwn6vtKYFacBToFHCQOwXhm0H9eAH/DQTwBRk+15/cml/r6QqjU6Up3U8fj4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798563262;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=QzIIHQSUwDAxK56vVCPRJaSmUl5ApAaw68r0zXxrO6c=;
-	b=n5CH1oTviQg3k/g9Gag4qno563IZEvA/wXvNGqDDbiMXMTAyc/wA9cQFV0knb2PsW+h9
-	 ub9JWGFEwpItC6ADQwDtqWSgWSwynqTcKBtV/TEKkcDiqTp2WhK0vHJAFr4NgEZO5v9AD
-	 uBXwI11FbzOOBlqwyKPCbICPr0IUKu2a4eFt79MAjdKFVWC2oQAGaZcbgT0JzY7hnkWHj
-	 1OI+VAqbYR57kKQSHFL5K69Lye83R7bgZVqNfNJsNjfl6p1bZxZ+i9V91HxNTEZoFWRX1
-	 VqXK/SkcHuE6yxB7MeV0D5vc6h3pYvgyrVKbpUe2B82tg51qnMPhu02DmUhSQZsYJog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798563265;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mfIFGnQchNkLqs+WZ/zbK1Kuixm9txRKTdRlCcXGjQw=;
+	b=MC0cSmYWrVNeo+z775fUSfWWVYY8/AFrdzjJ+MLHcG2Wizzi8UGODLcN1CQyBUpzNvtV
+	 /p34wnT/0CsTDE3084x8A6JYhdFVoU1p/8H0rqt0tZaKnVa9xRafrv8hk6UwnHsLnNbpO
+	 is23yQuh5cyZY/9dzYZBqHo3l3aY6/23SMzJIWhwcwMIp0xYfwPyZh2MNi9minTEikL+c
+	 MMYbZSqLI58n0MD57Aked+McF/X+oDhutdnockbu9HYh6SSAknZMAwEA4oLuXQHCx+WGF
+	 LaCWfIFOCLATxRPuBJ8cDa+wfPRTtEInuO75q/7Gj87csByeyQowPSkb1AT0mYu0UOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=YUYaSHve;
-	arc=none smtp.remote-ip=192.134.164.83
-Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VwAAWoPg;
+	arc=none smtp.remote-ip=91.218.175.108
+Received: from out-108.mta0.migadu.com (out-108.mta0.migadu.com [91.218.175.108])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D4A0606A335
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 16:54:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D4A0606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BE20606A691
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 16:54:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BE20606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=YUYaSHve
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=QzIIHQSUwDAxK56vVCPRJaSmUl5ApAaw68r0zXxrO6c=;
-  b=YUYaSHver3uGraAHeFN0a9mj2KbxBHPect9XBE/reIQ8cwdPJAsdG+Hl
-   vo9z7txDxhT8EefW1qyx09R1/BfVSNBBlKx82PoVxyqjsI7UB9JS3Eo9q
-   CbwsKSOORNDj04Eakdf60XshmBvGrZIfPz6bIiYLCjgT6mqc9c6ksh9OW
-   k=;
-X-CSE-ConnectionGUID: SMvss+4tQ4qqDXX6GvYf7w==
-X-CSE-MsgGUID: i2NBWTAeSB+txB2JrQC/1w==
-Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,134,1794870000"; 
-   d="scan'208";a="312197622"
-Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
-  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 17:54:13 +0100
-Date: Tue, 29 Dec 2026 17:54:13 +0100 (CET)
-From: Julia Lawall <julia.lawall@inria.fr>
-To: Tejas Upadhyay <tejas.upadhyay@intel.com>
-cc: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>, 
-    Matthew Brost <matthew.brost@intel.com>, linux-kernel@vger.kernel.org, 
-    oe-kbuild-all@lists.linux.dev
-Subject: drivers/gpu/drm/xe/xe_ttm_vram_mgr.c:232:1-20: xe_ttm_vram_retry_queued_pages()
- asserts &mgr->lock is held but lacks __must_hold(&mgr->lock) or
- __must_hold_shared(&mgr->lock) (fwd)
-Message-ID: <aeed19b4-cae0-8a6b-fc3c-50541af1ea9@inria.fr>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VwAAWoPg
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ChVdY24mukUbdPipcIjbyHMtKZ9Xxo9hkwxr5F1OY9w=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798563261; v=1; x=1799168061;
+ b=VwAAWoPgB0aYKVzUfdQB4AtAic/BnFlzFU1p+FSwAEHVGqUKIBCWiCeAYfcPtMHDIu5aLHv5
+ oMbbWAA985pPffguEIhNtqqdWCE7mRFl9KAAvm3eK2rfqnB25u0lFv5/5ho/xS/TQ8UiPyU2vGh
+ NhmQCpeT7RNs1wijQqsweOCM=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 9c27e0399e6e5029;
+	Tue, 29 Dec 2026 16:54:21 +0000
+X-Mizu-Trace-ID: 9c27e0399e6e5029
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <c31c9569-0d85-4715-a4e9-03be160f2ae7@linux.dev>
+Date: Wed, 30 Dec 2026 00:54:11 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,82 +58,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net RESEND] net: stmmac: fix TX ring use-after-free during
+ XDP reload
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Ong Boon Leong <boon.leong.ong@intel.com>,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Kurt Kanzenbach <kurt@linutronix.de>,
+ Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
+References: <20261222053801.145181-1-wen.yang@linux.dev>
+ <20261228153013.36f2f2ae@kernel.org>
+Content-Language: en-US
+From: Wen Yang <wen.yang@linux.dev>
+In-Reply-To: <20261228153013.36f2f2ae@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
 
 
----------- Forwarded message ----------
-Date: Tue, 29 Dec 2026 16:15:04 +0100
-From: kernel test robot <lkp@intel.com>
-To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: drivers/gpu/drm/xe/xe_ttm_vram_mgr.c:232:1-20:
-    xe_ttm_vram_retry_queued_pages() asserts &mgr->lock is held but lacks
-    __must_hold(&mgr->lock) or __must_hold_shared(&mgr->lock)
+On 12/29/26 07:30, Jakub Kicinski wrote:
+> On Tue, 22 Dec 2026 13:38:01 +0800 wen.yang@linux.dev wrote:
+>> stmmac_xdp_release() frees the descriptor rings  whiile the netdev is
+>> still up. It calls netif_tx_disable before stmmac_disable_all_queues,
+>> hrtimer_cancel, and stmmac_free_irq, so a concurrent stmmac_tx_clean
+>> or stmmac_tx_err can call netif_tx_wake_queue after the  queue was
+>> stopped. stmmac_xmit() then writes the freed tx_q->dma_tx in
+>> dwmac4_setr_addr()/dwxgmac2_set_addr().
+> 
+> Sashiko reports seems to warrant a v2 (or whatever version this is if
+> we count previous attempts).
 
-BCC: lkp@intel.com
-CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-TO: Tejas Upadhyay <tejas.upadhyay@intel.com>
-CC: Matthew Brost <matthew.brost@intel.com>
-CC: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
+Thanks.
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
-commit: 7737f819e9f1a0cbd653e1a58bda4be18e0306b8 drm/xe/vram: Add VRAM page offline fault handler
-date:   4 months ago
-:::::: branch date: 21 hours ago
-:::::: commit date: 4 months ago
-config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/archive/20261229/20261229160656.plK5xWXo-lkp@intel.com/config)
-compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
+I'll send v2 shortly, addressing the Sashiko findings: DMA IRQ masking
+before free_irq, TX quiesce before hrtimer_cancel, and the same ordering 
+in __stmmac_relsease().
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 7737f819e9f1 ("drm/xe/vram: Add VRAM page offline fault handler")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261229160656.plK5xWXo-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/gpu/drm/xe/xe_ttm_vram_mgr.c:232:1-20: xe_ttm_vram_retry_queued_pages() asserts &mgr->lock is held but lacks __must_hold(&mgr->lock) or __must_hold_shared(&mgr->lock)
->> drivers/gpu/drm/xe/xe_ttm_vram_mgr.c:682:1-20: xe_ttm_vram_page_already_processed() asserts &mgr->lock is held but lacks __must_hold(&mgr->lock) or __must_hold_shared(&mgr->lock)
-
-vim +232 drivers/gpu/drm/xe/xe_ttm_vram_mgr.c
-
-afc588a89015f55 Tejas Upadhyay 2026-09-03  216
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  217  /*
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  218   * Retry pending page-offline reservations.
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  219   *
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  220   * A reservation can fail because the blocks backing the bad page are still
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  221   * allocated: either the owning BO could not be purged, or the purge was
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  222   * pipelined and TTM handed the resource to a ghost object which frees it
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  223   * only once the move fences signal. Rather than giving up, entries stay on
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  224   * @queued_pages and are retried here every time VRAM blocks come back.
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  225   *
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  226   * Called with @mgr->lock held.
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  227   */
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  228  static void xe_ttm_vram_retry_queued_pages(struct xe_ttm_vram_mgr *mgr)
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  229  {
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  230  	struct xe_ttm_vram_offline_resource *pos, *n;
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  231
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03 @232  	lockdep_assert_held(&mgr->lock);
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  233
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  234  	list_for_each_entry_safe(pos, n, &mgr->queued_pages, queued_link) {
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  235  		if (xe_ttm_vram_buddy_alloc(mgr, pos->addr, pos->addr + PAGE_SIZE,
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  236  					    PAGE_SIZE, PAGE_SIZE, &pos->blocks,
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  237  					    GPU_BUDDY_RANGE_ALLOCATION, NULL,
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  238  					    &pos->used_visible_size)) {
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  239  			pos->status = XE_PAGE_RESERVE_FAIL;
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  240  			continue;
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  241  		}
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  242  		--mgr->n_queued_pages;
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  243  		list_del_rcu(&pos->queued_link);
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  244  		++mgr->n_offlined_pages;
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  245  		list_add_rcu(&pos->offlined_link, &mgr->offlined_pages);
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  246  	}
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  247  }
-7737f819e9f1a0c Tejas Upadhyay 2026-09-03  248
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+--
+Best wishes,
+Wen
