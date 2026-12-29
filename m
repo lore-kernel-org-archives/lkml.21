@@ -1,99 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.5
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798512707;
-	b=3XC5mHvBgo4mo79iFWUi2QBuHYS/LyYDB3SVfEKOSnxBgwXJIYxbX7tnj+4KQu0ZIW7H
-	 xNLS7Nfm5kjKGvlCfxojzMC4PDd+CyL9PLXg17sujrsO4O5oEns/r6fQcFsreIqmu5d8m
-	 /lVxFhrmn7YYtSiiKqGUhQam4RQQep8PCysKpTKOfIDcvUy4JWihkj1ypN0QzXlBSYEqP
-	 MRBEb2L57vMCYhhjmWiUSbRwV11mN7mqRNV9IaV6dujUhyKjoDeeTUGuCkeh4+jWX2Lne
-	 ADtbzmdC5epcqdg+XPSuuRyowzGDKFyhsXUWxprVDM5Y1ZsFQy7xMuvHmA8TRfkQgQA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798512707;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=hA140l8hs8cArV1VUzB52hkHI8ev0W++ILIsQRcszNc=;
-	b=P6trWsAiueSmkuAanfJd9r3abUhsduk7belpA4HA+lprhXUDSbln6oY5yTA9DOibJZg8
-	 nqBIelEm+ctJoxfpJrmbaYSWac9DNWtazvIPIKJBqLAiOT8eynVo9FtERGxynhAropuYk
-	 /KqL3f48ugKjVLgLRySdy787L38yci7KP0LNsLwvNLt1yRbRvkeQtYig5mjnb3SMEDskA
-	 395Kfr+lsM9QL5z+ITOFfSarO1WfQ+ZishLzBcEEYrO7svmGUW5jKYpPVr2uskbe457Hb
-	 TiwCAQ1mBJJeyrupHCkgoXb2DUlg+75FoSBZhUj366ox2XTKLghjI6W30tKkHUYnMpQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=L0ngSpYN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.5
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013005.outbound.protection.outlook.com [40.93.201.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.119
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798513001;
+	b=l0uQJO2BTyb8jEce+5IKKU7j00cqLNyPKgAu3x5Vg42osVSEyD9W9oNdgzFo8eu9PVMh
+	 tbBRRC3tJAcnAGPfRZ2RyrbsIgnKU4/o+wYEAWcdyYZz1LwyhSdpKquSNZ/VoaOJ14qz4
+	 zHgJ0y7ibvQ/BOqvoLtcYlnS1QQTuxxllzt6Z9OGp6Iz6mqcG57DeL9N7eSi2v4wCOsTJ
+	 Kz5n+DKA1WPgkNR00XkG5gnmBMFkqYcY5SIGY5okV1yxpr74eC05y/xOpQLmWBGEje5jh
+	 wPkHOVbpIaUC4WNIwgiMZ98EX+FZsZM/JQJzyJmTgELaYtkqpAWz/AtujvujfdGZpJA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798513001;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=c8RObt0IsMJ6kTxD6J+dx0KV35D7z7G1p6kX/CCG+XM=;
+	b=Vi1kL1gjWSJ5vs9xy1p+ROShSXSMLOdROdi1fX5c08JtSjWtnGVuJccUZkWuDowAvl0Q
+	 HyNDLXu+PuLvXKwpC2piPlEDLj2tpGhCwVwUcAUQczMaDTyIa9+pu4beDdMVD/UFXcxiQ
+	 Zmx8B2QM1YZJLS9X/PZ1cjWuBZaSjHNlZaWfIX3r1Gp03QuJ8+Yh/VnOLSZArNi5ffbB2
+	 d03jtuBRFxJ+Pcke+6afgaeEppco3z6kTehDoxKRERtcbOvFNgzKXWN1PcdVXaE6dObXZ
+	 g5T/g8kyD3wTnM6pMKQ38r6ckL8HQsOKDbUMO80wEDvuC0gqEh7JeAncbXjct2PY6Fw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=ETt9iWcT;
+	arc=none smtp.remote-ip=79.135.106.119
+Received: from mail-106119.protonmail.ch (mail-106119.protonmail.ch [79.135.106.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5581606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 02:51:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5581606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55BC9606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 02:56:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55BC9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=L0ngSpYN
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ASd6ehf+ZBUCSSN7VvfSptNrXq6iNXsCOEmluo4Bn5cfbwB/MB0T7sOzXV9W/J6kS8B0ERUdEh31wUL4j1zM91Cu4XITHuYG91n2kU0TnM1lAv6GQ+T1YBc6HXGjAzJHY/9GDAQidjnGSP2Tku5HpJ+xJUFSoGg7LGRcVqWe8AwU3UUnSIQ08zWZ8Xd8V/OKjAkrmGr08tjugQUUUOnOisL9YIywv1rWRR/1tT7++AR05FfSCDGggDNg6Qz4lVtuiJ1MiCnBsGY7aNLh3p+pA6nWmfI0+RDxOXAq2m5I03b4jvFbvEvkvlXI/NfSMggnTSPf4i5RYu3Rmc+Nokbtfg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=hA140l8hs8cArV1VUzB52hkHI8ev0W++ILIsQRcszNc=;
- b=P52ymp9N40m7Jn5jd8l7wMnSpCjbp9t+VpPPy64AdTwHzEfhLGLxMMVY0YTyABvmuBHB7KSTSVx6SGyPk8AbtPBzSe0LJHNIjQFGh/7zlKrNulbapTaqUEhTkQyT8pq6HDSyCmF73GD4kv3K8tUqGr1lfv1ApwhlQPJ8yVSYnYtvvNA+94sZJoepHLOB1bfgsvGVSdYOZUrxCX4Y/OdgIfGUrdfEarqB0eG/ejsfWBCTAuCnnbb2XcXkByOL0TKjgMKnEa+dc51cL0soRcd2rfsNkWLRajxN4dbeFbo5hLMfYqVB22Rfti4reMMGUdgoEMTce8eC8CD9wn07JHyE6w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=hA140l8hs8cArV1VUzB52hkHI8ev0W++ILIsQRcszNc=;
- b=L0ngSpYNYckWt6tU/KrQl/i6NrKejSaRz6wasvNVwiS9IPqJ1qbPXaqjHmmQiyKTSKXuzoEFCw3hEbX69rqeDsbt9RXdi18hyHkuMZcYhuScW58VbCtMs8YBFJ3KaTCiovEkpwK3PnoqiAxL37dHAg1xmGYBiYVEPHo0Wf9nXc7iApjCdXUIsv1X7+CCOK/vsTUpEWBN1UYRnxlQs4Fqe2cjKF4mkN1mRgm6B9zLYVCDrst56Wsa9j+cNitspbWXzUhOsW8ekXCR1X5ybi6GL3HkFlP/q/AOvhnxiKbIglfa5eGuxqlacI5SV4CaPnCjsUbEJa5S/bWUFdjoW08xbw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SA1PR12MB5614.namprd12.prod.outlook.com (2603:10b6:806:228::7)
- by IA1PR12MB6458.namprd12.prod.outlook.com (2603:10b6:208:3aa::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Tue, 29 Dec
- 2026 02:51:43 +0000
-Received: from SA1PR12MB5614.namprd12.prod.outlook.com
- ([fe80::1a0c:e9e8:f3a5:d9d6]) by SA1PR12MB5614.namprd12.prod.outlook.com
- ([fe80::1a0c:e9e8:f3a5:d9d6%6]) with mapi id 15.21.0731.011; Tue, 29 Dec 2026
- 02:51:43 +0000
-Message-ID: <133f5d61-91c6-44f9-9059-90bb12a334a0@nvidia.com>
-Date: Mon, 28 Dec 2026 18:51:42 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/5] gpu: nova-core: gsp: boost clocks when booting GSP-RM
- on pre-FSP architectures
-To: Alexandre Courbot <acourbot@nvidia.com>,
- Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: Alistair Popple <apopple@nvidia.com>, Timur Tabi <ttabi@nvidia.com>,
- Eliot Courtney <ecourtney@nvidia.com>, Zhi Wang <zhiw@nvidia.com>,
- nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org
-References: <20261228-gb-clk-boost-v1-0-d420211c3024@nvidia.com>
- <20261228-gb-clk-boost-v1-1-d420211c3024@nvidia.com>
-Content-Language: en-US
-From: John Hubbard <jhubbard@nvidia.com>
-In-Reply-To: <20261228-gb-clk-boost-v1-1-d420211c3024@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SJ0PR05CA0017.namprd05.prod.outlook.com
- (2603:10b6:a03:33b::22) To SA1PR12MB5614.namprd12.prod.outlook.com
- (2603:10b6:806:228::7)
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=ETt9iWcT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1798512997; x=1798772197;
+	bh=c8RObt0IsMJ6kTxD6J+dx0KV35D7z7G1p6kX/CCG+XM=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=ETt9iWcT0CSkRC702hnn1IpiqhMMd+RSfGf3ASuiQiuTEVunr8vmns4pnx6gujQKA
+	 M2WtVcc+lVkfr+J/Hj0oYJ2RPOqBmr1gnoWdX91Du81Dt5rA280yCIvfkEWVBV/qAC
+	 sWQvb5Lc3BS6QzPq+y6ewZnOqls8UeHeDhozN953GwFMPilIUlsva6WQ1Ta8vq6ZUt
+	 QQVAkY1FSBUt2w4eJE4Jq6shTs45aGjBLx/oirbWggPMjPeVHjdHTNGfkcQRBWB4K1
+	 ZEmPFlpMVArXr5sbMNuU6RXFNbpTMZpMX+FGQkqmj+bTIpqialioOv1PDN94rcSIEB
+	 g+AzkXZDFKR0g==
+Date: Tue, 29 Dec 2026 02:56:31 +0000
+To: Sandy Huang <hjc@rock-chips.com>, =?utf-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, Andy Yan <andyshrk@163.com>
+From: Cole Munz <Munzzyy1@proton.me>
+Cc: Chaoyi Chen <chaoyi.chen@rock-chips.com>, Damon Ding <damon.ding@rock-chips.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, alchark <alchark@flipper.net>, dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH] drm/rockchip: vop2: Clear stale sync polarity on RK3576
+Message-ID: <c76243af0047b8ae88158890309230145d0730e0.1798512978.git.Munzzyy1@proton.me>
+Feedback-ID: 209578162:user:proton
+X-Pm-Message-ID: bdcd5fe961d55ac52d32d37bea9686ae09746250
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,99 +61,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB5614:EE_|IA1PR12MB6458:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4decf876-70f2-4807-8f7f-08df6556abdc
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|376014|261223233116899003|1800799024|11063799006|56012099006|4143699003|261009223027099003|22082099003|18002099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	TlGbsL3W3JMIgX9bFHrDOa+NS37gy8DyQURvsO6RQxLfeOWKVbkzrXnAQ6eP3x1h5caOjKyeMnzDLOypL79l3aXz/iayA+dPKDndRD8Ghvy/C4EhgTLV4bH0hzJaU46dkSJG+ptQ99CDBScU/OWeezMxkds7G2tYwvTVy0OpYMSxCuVCzKZmncZVpeSz98sDMIt2bIBUJhNcSrVmSFG90W7co1kjTDNtQjCfxTM39P21lKgqIXb8Zwk/MHlsENY8IPZOoOcZDy0sdHAbOtXaUp8P0fD0qUMyuxkUTufYMovACAkvSw46Iw1BdTsUdu/N9ZnqcOnJoYuBkFWF33AJX3e505riaC2uDFJDw8EZGn9fOXcyGoI/W4TPjej0b2kBfRXCLEdbQz1m+vuhVrUFCPEf0r70bGek0qrFvmwo4v3COHJ2fcCnMR/jCT0ZKmvgNlT/Cbf1Pj/u4Yy7hpwd3ycnUqBTWkWO0VnPEwKzole+Nu1NyUgcopkgoysPNs27WACt0uIX5LLuccOz2AksxNoCGD3QzU40ndrb6ihvu1PXcbp18f88s2VKpJDPAELtH7YHBLrofAm/GQeNXVMRSKqDeegBYvbZYrEU0qeLDktGWuZU3SIuHrF5i3TfU9VmTiS4Wk63QZbnBmJF6gHUi2jdZaKaS92b5HBQRD1HGVk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB5614.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(261223233116899003)(1800799024)(11063799006)(56012099006)(4143699003)(261009223027099003)(22082099003)(18002099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?SU1rTlQvZ0o5czZ4TVljbldRNmh5ZTVXMEpDMDB2QXNHSjFRK1RKWFRLT21U?=
- =?utf-8?B?MmNsdHRGNC9yc3ZVMWFmSmxvUWNCVXpSZDNDMDFkb0plNXFCVUFETWZndDZP?=
- =?utf-8?B?MGZKSDNudXBaalhZSVBDakdmeG5ZUmVDdVRDcGpLdS9JWVYvT29Wckg3dGtm?=
- =?utf-8?B?aWp6NDFpTnVMekMzaHcxT0grNFJIbHE2ZkhtVlNLK0dvd01rczZkM0VTeSts?=
- =?utf-8?B?OXFFZjByd3V5M1JVTTdrSGxWT1g4Q1pYSEZibkIrK0ErY0d5VkpESnF5Z0M3?=
- =?utf-8?B?c3RKLy9SckFmREV1UFNpS0wzR2thYlB3c1c2OVUwL1NWVWpaRGZCdm0zMzlZ?=
- =?utf-8?B?SEplRFZLcVJueGVYQlpNRTlxbWVtWnpndk9QYnlxYVBBbHJGeVB0Q1BYeDVo?=
- =?utf-8?B?Ly9YV05GekRNNUMzT0duL1JXUE8zL1ZFbVN0Umt1S3k5ZVdpTFdqOVNNSnhZ?=
- =?utf-8?B?Ym52TEFkM0NsUldwRzZsZlJDd0RNNlBRZmNDOWh5T3dCMHB1U0JmQjZwYUZP?=
- =?utf-8?B?UFNEMGJFTHl0VjlSMmJaYkNESXNURlE0WDhJRzEvOFpnSkxzS0MrYnhkc2ZR?=
- =?utf-8?B?Wm10cHpWRzVqMHp1Sm5uamtsMXdsbjdTVU9pSTNXZkpVc09CMnhiQXJDRWIz?=
- =?utf-8?B?c0RQdDVhN21UbVFFRGw4c3J0SEI5K2E2OWcrWFFTWStyRFptSnNyRmVLdVIv?=
- =?utf-8?B?NW9qdk9LUGxleUNIMFFBTm1kMmNaajhGanZuUFJhWGlmM3Zsd2FDY2VLRlRh?=
- =?utf-8?B?TE1mRC9EaWpoSTJsSSs5RkYxaWYxdTRaUXJINzFMQ2haVm1Pclpoemo5RUJK?=
- =?utf-8?B?cCs4d2d1WnlMYzBUdFpOZkErZmU3RG9PZ2R1VU0vbEF1V016Ym1sMFEzS0Qw?=
- =?utf-8?B?d3Q1K01JODhNUkNab0NzbTd1eHczQXhTWUl0cmFaaFZ1UGJQWW1zS2FGMXdM?=
- =?utf-8?B?amZVODlSQzQySFo2bXY2bUdiTEhWVEw4VkRXbE1XOVp3dUZBWUNLSndDeUhL?=
- =?utf-8?B?QjhEQkhUTVIrZ1BKUU1JNVhPK3dtQXhYbzJ2VndhaU5BR2czeWJubzAzM0Fp?=
- =?utf-8?B?MWZpNGNwcnFlVFBjbEZIVzVGaU84emxmeEJsSDVheGdGN3ltc3p1R1NQSXdC?=
- =?utf-8?B?aEk4LzB6ODQyblZxQ1YwOGkwTVc5M2k5V3dDbUVGMjB4VGo0ZjdZdXNSTjds?=
- =?utf-8?B?MFQzbkowem9JQ3Avem5QbG9pdmg2akFMZVhRbjdvbEVjaGt2SEI4N2JXaGpK?=
- =?utf-8?B?L3Zpejl4cFRzbkV3bFpQTnFiQTNCWkFHMDg4NU5zR1pMN285WlR2S05UR2M1?=
- =?utf-8?B?RzdNNExKYkc3VStHbmJnNVg4WkJaRkJCWHRjWVdYczFsZWR1MFFqN2tCM3dx?=
- =?utf-8?B?bWs2SnFaTmFoZVI1NzZuR0lqNlA1QkJJOUdqaUdBSkpWR0pDSU9KM21ta2Ns?=
- =?utf-8?B?U1EyYThPQkQ2NTBEMWJvcjFZSmJkZzB5emhqYnVHbk12UjBPSVl6a3llazI0?=
- =?utf-8?B?MmZnaU92QWdZRW1Ydzc3VnZNQkIwb2Y0eVBFdFZuRzl6bGFkd0VpbUppbStt?=
- =?utf-8?B?SEV6ZE0xNG9IK1J6bFVNWVBBKzZGbkd0NEw1OU94dnUrajRhWHU0N0lPQ0RS?=
- =?utf-8?B?YlRjT2w4dXM5TzZVYTFXTkozVmQvVVdWNnhITmhOeTltSGtEUDJaRDlUYUdH?=
- =?utf-8?B?RWN3eXMwcWI4aXcwVzNUdUMzV2pVcHJWeU53Y1BHNWptS1VoOWFZQ2FvTmVK?=
- =?utf-8?B?aTA2V1UrZEdSTnRKME5XbTdPN0U0eEc4TUc2YUpET3pwZHpxaURMdEV3RW8w?=
- =?utf-8?B?SzZrV1YyaWRFL0NBZjZ4NS9oOXlSbFR3aHl1aFpFUm1GOWdHMUNDc21VZ3FH?=
- =?utf-8?B?OXlZVHdSRkZ6Z2ZUb21yWFByZGt5aGNUR0c2S2E2YkdpZ0daQXBiRGhJVWlY?=
- =?utf-8?B?clVnM2hadzl0Z2wyM205UGIxdVVqNXgwKzJNblhvTUVKeUQzelJRL2ZUUXBK?=
- =?utf-8?B?RllJb0RQdStHUGFvaEkzL2RmeWh0amozVUg3NFNZc1R4RFpBQjZrZExteUJJ?=
- =?utf-8?B?akJVSG8yOVF5Y0FjRHl3cUJqcFBHc01qZzlBVzE5OHY4azVhcW93UU0xeWxR?=
- =?utf-8?B?MFRkOUlLUWNQWHNZSThXZ01neDFVQUhTcmVORDRudDZ4L0tLS1RVVUxRUlZ3?=
- =?utf-8?B?NzRSNjVlTkJESGNiazVHUUorT3RmeXUvODRQZkx5ZEJyZkl4QlhXYThyWGdH?=
- =?utf-8?B?QnQwdURuMUQyYzEwQTRMa1JjZUdWRUxUdjlsaU5IcVl4cmJPMTVxWWt1M3E5?=
- =?utf-8?B?LzR5dXM5VG9NLzRXTWxVTHh6UW1uYXpiNjA1bkhKeEtyMzF6Mk4wQT09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4decf876-70f2-4807-8f7f-08df6556abdc
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB5614.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 02:51:43.6401
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: S+CPlLQJEh/RQep+GWBCzmXA4/xRgPj8LdpJsu0vSudCRaLunqDDEGpYaT9nPSgjSouiDzYx7adzZpb6c9YXgA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6458
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On 12/28/26 6:25 AM, Alexandre Courbot wrote:
-...
->  /// Structure passed to the GSP bootloader, containing the framebuffer layout as well as the DMA
->  /// addresses of the GSP bootloader and firmware.
->  #[repr(transparent)]
-> @@ -162,6 +172,9 @@ pub(crate) fn from_ranges<'a>(
->              frtsSize: ranges.frts.len(),
->              gspFwWprEnd: ranges.vga_workspace.start.align_down(Alignment::SZ_128K),
->              gspFwHeapVfPartitionCount: ranges.vf_partition_count,
-> +            flags: GspFwWprMetaFlags::zeroed()
-> +                .with_booter_clock_boost(true)
-> +                .into(),
+rk3576_set_intf_mux() reads the interface control register back, clears
+the fields it is about to program and ORs in the new values. It never
+clears RK3576_DSP_IF_PIN_POL, so the sync polarity bits can be set but
+not cleared again. After a mode with positive sync has run, a later mode
+with negative hsync or vsync keeps the old positive polarity.
 
+This matches a report on an RK3576 board where every switch from a +h+v
+mode to one with a negative sync sends the monitor to standby, while
+booting straight into the same mode works.
 
-This needs to *not* do the boost on a particular GA100 SKU that is known
-to not be able to handle the boost. Open RM shows which one it is, in
-kgspPopulateWprMeta_TU102() (kernel_gsp_tu102.c):
+Clear the field first, as rk3568_set_intf_mux() already does.
 
-    if ((pGpu->idInfo.PCIDeviceID == 0x20BB10DE) &&
-        (pGpu->idInfo.PCISubDeviceID == 0x14A110DE))
-    {
-        pKernelGsp->bBootGspRmWithBoostClocks = NV_FALSE;
-    }
+I don't have RK3576 hardware, so this is not tested on a board. It is
+build tested for arm64. I also ran the function in a userspace harness
+over six boot and mode switch sequences: two ended with the wrong
+polarity bits before the change, none after it.
 
-Decoding slightly for convenience, that's device 0x20bb,
-subsystem vendor 0x10de, subsystem device 0x14a1.
+An LLM coding assistant found the bug from the report and wrote the fix,
+the harness and this changelog.
 
+Link: https://github.com/flipperdevices/flipperone-linux-build-scripts/issu=
+es/198
+Fixes: 944757a4cba6 ("drm/rockchip: vop2: Add support for rk3576")
+Cc: stable@vger.kernel.org
+Signed-off-by: Cole Munz <Munzzyy1@proton.me>
+---
+ drivers/gpu/drm/rockchip/rockchip_vop2_reg.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-thanks,
--- 
-John Hubbard
+diff --git a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c b/drivers/gpu/drm=
+/rockchip/rockchip_vop2_reg.c
+index c44648e1bc0d..ecf1b36e9d13 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
++++ b/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
+@@ -1526,6 +1526,7 @@ static unsigned long rk3576_set_intf_mux(struct vop2_=
+video_port *vp, int id, u32
+ =09ctrl &=3D ~RK3576_DSP_IF_DCLK_SEL_OUT;
+ =09ctrl &=3D ~RK3576_DSP_IF_PCLK_DIV;
+ =09ctrl &=3D ~RK3576_DSP_IF_MUX;
++=09ctrl &=3D ~RK3576_DSP_IF_PIN_POL;
+ =09ctrl |=3D RK3576_DSP_IF_CFG_DONE_IMD;
+ =09ctrl |=3D if_dclk_sel | if_pixclk_div;
+ =09ctrl |=3D RK3576_DSP_IF_CLK_OUT_EN | RK3576_DSP_IF_EN;
+
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+--=20
+2.56.1
+
 
