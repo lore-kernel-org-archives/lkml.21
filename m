@@ -1,80 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798519580;
-	b=oBdPoXTowYgEfVSUti7lRBLM89IbmeIIz1Z6BY+BcVbrrRN3yNz4SWVu69DWsC/HJrpt
-	 vhD978VnKCFpDRfiVXj9MBq8I1dAhE8k3G1FplCCJtyBeOfV/7kYfk3goLi4uhD6BkqDx
-	 up+mt7cO19DDZxAKJQoTzK4KCjR/R4FAovf756hQdRZbTMqIheUJyMVl0df5sJActS35Z
-	 /ynKlcyItwTQvbsJF8zIqlG/p7StyhMSiX8+ThZuof4snrc2v/lJz9Tm++1QtHUcZXXQV
-	 9Y1ZrsY6QXsbOUqnnvN6l4WmJBGpKy5tTwSNMY4cRl4U4R68B+WKLeupWeDBtNr3DLw==
+	t=1798519594;
+	b=hO2s9ZUwPV8HClQTLexM7RT7Dl1wpWajihMvS7KOxb1Jty7Kr1BFrqqD3bLZerPt+25e
+	 LlglnRO/16HkBmbuBavo9DaZ+hZyl2kMonhXPKzSiai0xY4P/WPBGfbOv4lZeNKESeld4
+	 80sfetdKzHe9xvLxQljjY253xnoY+o3LMcPbxEDzfy0CVSPS2onnSZIWxO8UVfsoPAAH3
+	 Yo8pHo/8xjSnX1rSRT8BzXMG27W2jJYbBZObAaqFFVYLOzzb6BG16VLeTmwW+szTYQq5w
+	 YTd7/9q/QUrVQmItpjfXJGwPCosLSl+AlmTvkI4nTFw5ygqEZQTVX9WB3iIdcZYTpGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798519580;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798519594;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=mLAWLtJjr/bE9nlPvhnE4GXwPzCgPgXPbFY1GYv0z5k=;
-	b=5ijqVGTUK1NqvvWSKx5UjaRDLuFwujjuYYOnm7QmHDCHxaATibgdfvJhJhiCRfnIGZ37
-	 9wyY2uzkMnWsktDBFC93So86R3KhZUMPmmou4TXXAOVVmklRG+UrUd4k/gTQoTfXn7U01
-	 wjzo25+eKC3TOb6X7wYVaZoPpDT0bpm88MbJtUxAazbDGQahp7zhpVzufZx6zVUbGKFo8
-	 uDhSPD0qUQhZSdMiqe4XQ3ihKMjR0QfmmnaJMvhO+w9D9vN0mRiwh5HRx8sW0LsmRJy5x
-	 poKzyFlshTASnsFkSefo9UoYRZSgtefz0dapTAcolauSYejzxc2AGvjCd3xxffW4UWA==
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-USESPAMBG:From:To:Cc:Subject:Date:
+	 X-OQ-MSGID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=rheu3HsRELciHmGMhgOfkIbcstXK8T43HUWlpeMNoGA=;
+	b=YXjvDoAs025nvE4kt1MCp8SdzUzJnz4e/7FjCEqGIpNKJG+XdP2Gb4K3jfqQTuqEdx8h
+	 ygTLIHz2sMAH+l3wYtmSKwk75oYxACJcz3C5J1qJOfZ1JTjJm7d5xmcdRDjKahvyn+1YI
+	 voAp9ncqqCfu0Ds7OzAQ58EDTRiG3gOPn1gkrU2KM10b1A8TsXmsfzT8xinWPFWD/YRzp
+	 M3wRBxOASo4iG29TADZO5RSrecp24+aUmuraYyflDNQJhtA82+I6/XtAdg05lWb9a+Iw1
+	 S+qyKJ/eWaO7KK4xDXbUoF7y3BeRCi0MzZw9JXWNFutYr4jw9D7SyY3r0jKc+MTlxjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="B/PiJ2w+";
-	arc=none smtp.remote-ip=162.62.57.64
-Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=siXyvnSW;
+	arc=none smtp.remote-ip=162.62.58.69
+Received: from out162-62-58-69.mail.qq.com (out162-62-58-69.mail.qq.com [162.62.58.69])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D968606A330;
-	Tue, 29 Dec 2026 04:46:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D968606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3940606A330
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 04:46:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3940606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=B/PiJ2w+
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=siXyvnSW
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798519574; bh=mLAWLtJjr/bE9nlPvhnE4GXwPzCgPgXPbFY1GYv0z5k=;
+	t=1798519588; bh=rheu3HsRELciHmGMhgOfkIbcstXK8T43HUWlpeMNoGA=;
 	h=From:To:Cc:Subject:Date;
-	b=B/PiJ2w+ThfT9R+W23Rs977rraCpTPyi1lN3qJJJp3S2oIUuNuLTwePbRwBiUAxUH
-	 KwPUbR4CQLOA+LNaKkjXK0m6nFugOFRaTe7jOKEsdpWix/6nB/5Q4flWXP98eXwWL4
-	 ApTOw9TEgoeuA9CqTQbTsQeK6xHHQfQRr2J25hPw=
+	b=siXyvnSWuOvxB+do96Rpn2tmIPjZVdi0cBNMIQSNAadlof2Na5l5gotPMvanvfUY/
+	 BDOguL8CeJJc2V7hxoEYA5bAXDzTTkc5x1bwzfsX1AdTfZpXyrUvBzytt92CDB1oAX
+	 s8qhYN/jsTOb4Z22mvOVFHxC/7CMShkvv8fSgCmA=
 Received: from DESKTOP-6LNKCJL.localdomain ([111.199.66.152])
-	by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
-	id B8B316E9; Tue, 29 Dec 2026 12:46:11 +0800
-X-QQ-mid: xmsmtpt1798519571tu6u7s5li
-Message-ID: <tencent_8108C5C1DBA0CDB62C9D62B83BE83657DC0A@qq.com>
-X-QQ-XMAILINFO: MOnz+xTS1+9iesNRDlLT36zErnEZV3Ytk9255C4jeQ17VvJjAmxeJj0JqaybTE
-	 5g4vDHsbBfW4Pfi47k9O1Znxfn4vqTiuQZoIYXdY50XLPrdLMfVSyd/nofUWh2hjSMfRAk/gL62H
-	 j4A8TBswznCtiK+EgW5S+VA22nhDHun7gA0cH2OFT1YrA6vB1sybHXunK1lMROHxmhIpf+q9gWyP
-	 HbkcEdfRYjFs2wEu4LQoSR9FYzRcVAxD4vEt/j32oA4oM2PbkKwi5kbQ2eRzSY5BYrzcUFRG0J/S
-	 JMLmh29SvNKT4Nw9z1NqrVhCZzD57HwTKXod1+MTXC84F1e0rSG3+pzq+/8QWNRVd/aAGrcGK9KA
-	 KaF8gCXC9OEdeurgGpRVk5R0eC5rQO7ENarcYB4Hg3t/e9E0eRLSWC3KOW8KKYeBI1M/zboPuG9T
-	 n8eVrUR7XXVTwuNViv3yw5YuJEl5FG6DMfOv4rpkKRG4NqX0R4/tWQuklZwiDHPdjLQI7KfHnC9S
-	 E2+uMtQvG4RvDIiECmPPNz/q+iUIcOMq1nKvn4ljYkDdpy/yLJ//7XFWaUiX1kdnp7A08Bxmfxia
-	 4x6/mzNE5liRLDxwv+PIIDv2XSbhQPAVRfhqQwQM2GR149Btj0gQQxvEW8QgSJ6EY2Bux8Nf8tFI
-	 LNIaQP4RASVELQ+rI6oJPdNIasSuY/EyXZWY8wZK86Z/lPGnh1/y49FOeEZhwv9QbgdeMVvw2qyW
-	 72nfDiRDDBy3VE/goveqzUR/2DVz04lZtYiyAELAjri3lRW7968rBCoCa7BW2hAIY9/BSnwufrnn
-	 rOIKRff0CsGzgeTfe3pzb6xiTHQuHDFXzo0fO0blHnkF6f/h6LwGaS/mqh6dk20YT/LAQj7HLXgh
-	 kSbMyKE8UlDGeZ46hA41zOgLK+sWUX4ZY46anA/1vPIPGH1/vTCZDiQfGWcbRAK7SKDZ30+qLOL2
-	 N1BonRGgA7ZRA/Z9io2KiuwPFwx3bY6RaJpEv5qtxEwY+h2j9SN0WBXEdWteQDTF8gvQrZE4rlly
-	 nfDR2bobPdlhb+JRt6CkTDsBT3upCTJGoSI25say9T9qAqMok/ZCss5MPEPM3fD4R1Tkwga+DNM0
-	 l4Nwiv
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id B98BE00B; Tue, 29 Dec 2026 12:46:24 +0800
+X-QQ-mid: xmsmtpt1798519584tqmla0bqv
+Message-ID: <tencent_0DE92254B80801C307A0A1B7149CB6BAC70A@qq.com>
+X-QQ-XMAILINFO: N/WmRbclY25GayIsjfduyOoGwJX78C9pSP7p1OE+MvgqHtl8oMukqWhM43fNBr
+	 pZhl36XRBeAyq/F08nY/7j7R1L2YZN4CI6iqZGGX+PIA0KPvRKrgaQkdmw+W5E4vmvzsBcmHQ6Tm
+	 3j7qbBpSMjx+iF3urHWaIcr2ZljpbFyWbaqnHImvigVBgn17hGCnBTqoa+812df8PW9yuPhoRzhJ
+	 AzQEKrnJAO2UxtWHKwfqFxLui+wAzq9SKr5ITmEb4qENPLVkiYtRfdrQNcLNTFr07xYrrB4Vj5rJ
+	 LR0fj+a5EQzToHDXwAgjmOAulvMPbkJEb8hppYz5ishfXgr5Vb6GhmL9G/tA7/nRCREDJbmasYzq
+	 peSo/Nl5SRQ4cC4jYlGL9qG4M7gpnE0u0BjM8F6LRmvO1vLaDxlUrN48NOK+sOcP4DQwNbRQPSvr
+	 N5EeJ5Ak84/ChIwupnD7MKVDx95LNCl7WXhON292376i6tbDyq3iWAVt+f7kLaXX9rTq6pACbtVN
+	 LGTnN3vHpg1pt7fkRmnjm53DflafnBNFVWMoBSupLnj4xEyAVwu5iDRzXTEM+/YSTpH+J0UMbpJK
+	 RuonVvtShmI3vizs+CGQ1HN7RDiGny9vEZpn62uEtx1LRV2znxHb3pkoAObGCWSFfXEkwke5/xoO
+	 2e7RAyqUtaMPx/jfZ6ar8Y6YSGEb8Ai0XzSGqzygMfYcrfZoww6FmKapbCynSnyo3YJdEJyvJjMU
+	 32ZngO6pQvjROON9grxaxg+kh1B8zpo0LQm0qSYCGcs1VXOWOMURHQnbIkxm5SHabhewsJwvFY6p
+	 iz1ih82LlyrHh3hyDLKvbyFOCPpDTafLzmNRBlWtK67Lqr0zCF2wGr98lxlyBiYe3wFM/lMyjp/y
+	 b4VNx7XO9MhlV2tn0tbpqTsb0849hDqBPIsoB2i+bbhVZlKkem5IskV21uThdBvd1i6GBCihIj7T
+	 /LnGkrQwbRxj70+7YcXM6fmUm1oEprg2vWbLA0MXgCbEs44wYR11JrJSPHE52dBaOL2x95yKG2Py
+	 pn1GiOCM1rYUqlrVE/k9C+wkChHbG+nhbjcK/La8JYlzNwIPzozUnk7IAGocK3EO0/oQYuuiboYN
+	 l4X8m+0BYJigy/QOy+r0DuX+xcMsoJVTk7Nrx5n3rj4vuKjfQ=
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-QQ-USESPAMBG: true
 From: Jingyi Sun <1045704958@qq.com>
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>
-Cc: Baoquan He <bhe@redhat.com>,
-	"Eric W . Biederman" <ebiederm@xmission.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	kexec@lists.infradead.org,
-	linux-fsdevel@vger.kernel.org,
+To: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R . Howlett" <liam.howlett@oracle.com>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
 	Jingyi Sun <1045704958@qq.com>
-Subject: [PATCH] initramfs: use exclusive end address for crashk_res in kexec_free_initrd()
-Date: Tue, 29 Dec 2026 12:46:03 +0800
-X-OQ-MSGID: <20261229044603.23947-1-1045704958@qq.com>
+Subject: [PATCH] mm/vmstat: use div64_ul() for unsigned long divisors
+Date: Tue, 29 Dec 2026 12:46:16 +0800
+X-OQ-MSGID: <20261229044616.23963-1-1045704958@qq.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -87,65 +88,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-struct resource uses an inclusive end address (crashk_res.end =
-crash_base + crash_size - 1), whereas initrd_start/initrd_end and
-free_initrd_mem(start, end) use half-open [start, end) intervals.
+In struct contig_page_info, free_pages and free_blocks_total are
+unsigned long, yet __fragmentation_index(), extfrag_for_order(), and
+unusable_free_index() pass them as the 32-bit u32 divisor argument of
+div_u64().
 
-kexec_free_initrd() sets:
+On 64-bit systems with large memory zones (>= 2^32 pages, i.e. >= 16 TiB
+with 4 KiB pages), truncating free_pages or free_blocks_total to u32
+produces wrong fragmentation indices and can bypass the preceding
+non-zero guard when the count is a multiple of 2^32, triggering a
+divide-by-zero exception (including on the live compaction paths via
+fragmentation_index() and extfrag_for_order()).
 
-	unsigned long crashk_end = (unsigned long)__va(crashk_res.end);
+Use div64_ul() instead, which compiles to native 64-bit division on
+64-bit architectures and expands directly to div_u64() with zero extra
+overhead on 32-bit architectures. Also widen the multiplier in
+extfrag_for_order() to 100ULL to match unusable_free_index() and avoid
+potential 32-bit intermediate multiplication overflow before division.
 
-without adding 1, leaving crashk_end 1 byte inside the crashkernel
-reservation and unaligned (typically ending in 0xfff). When initrd
-overlaps crashk_res and initrd_end > crashk_end, calling
-free_initrd_mem(crashk_end, initrd_end) causes:
-- On x86, free_init_pages() hits WARN_ON(begin_aligned != begin ||
-  end_aligned != end) because free_initrd_mem() only page-aligns end.
-- On 32-bit ARM, free_initrd_mem() does not round start when
-  start != initrd_start and calls poison_init_mem() starting at
-  __va(crashk_res.end), poisoning the last byte of the crashkernel area.
-- When initrd is completely contained within crashk_res and ends at
-  crashk_res.end + 1, initrd_end > crashk_end spuriously evaluates true
-  and invokes free_initrd_mem() on a 1-byte unaligned range.
+Discovered by a deterministic static analysis scan for 64-bit divisors
+passed to div_u64(), validated by code inspection, and compile-tested on
+x86_64, arm64, and 32-bit ARM. Not dynamically triggered on a >= 16 TiB
+host.
 
-Return false early when !crashk_res.end (avoiding __va(0) when no
-crashkernel is reserved) and compute crashk_end as
-(unsigned long)__va(crashk_res.end) + 1 so the virtual address addition
-yields the page-aligned exclusive end without passing an out-of-range
-physical address to __va().
-
-Discovered by a cross-layer static precondition analysis of
-free_initrd_mem(), validated by code inspection across architectures,
-and compile-tested on x86_64, arm64, and 32-bit ARM. Not dynamically
-tested with an overlapping crashkernel/initrd boot layout.
-
-Fixes: 9c15e852a524 ("[PATCH] kexec: fix in free initrd when overlapped with crashkernel region")
-Cc: stable@vger.kernel.org
+Fixes: d7a5752c0c19 ("mm: export unusable free space index via debugfs")
+Fixes: f1a5ab121057 ("mm: export fragmentation index via debugfs")
+Fixes: facdaa917c4d ("mm: proactive compaction")
 Signed-off-by: Jingyi Sun <1045704958@qq.com>
 ---
- init/initramfs.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ mm/vmstat.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/init/initramfs.c b/init/initramfs.c
-index 11030cc..67aef92 100644
---- a/init/initramfs.c
-+++ b/init/initramfs.c
-@@ -670,8 +670,13 @@ void __weak __init free_initrd_mem(unsigned long start, unsigned long end)
- #ifdef CONFIG_CRASH_RESERVE
- static bool __init kexec_free_initrd(void)
- {
--	unsigned long crashk_start = (unsigned long)__va(crashk_res.start);
--	unsigned long crashk_end   = (unsigned long)__va(crashk_res.end);
-+	unsigned long crashk_start, crashk_end;
-+
-+	if (!crashk_res.end)
-+		return false;
-+
-+	crashk_start = (unsigned long)__va(crashk_res.start);
-+	crashk_end   = (unsigned long)__va(crashk_res.end) + 1;
+diff --git a/mm/vmstat.c b/mm/vmstat.c
+index c6beac6..532c189 100644
+--- a/mm/vmstat.c
++++ b/mm/vmstat.c
+@@ -1131,7 +1131,9 @@ static int __fragmentation_index(unsigned int order, struct contig_page_info *in
+ 	 * 0 => allocation would fail due to lack of memory
+ 	 * 1 => allocation would fail due to fragmentation
+ 	 */
+-	return 1000 - div_u64( (1000+(div_u64(info->free_pages * 1000ULL, requested))), info->free_blocks_total);
++	return 1000 - div64_ul(1000 + div_u64(info->free_pages * 1000ULL,
++					      requested),
++			       info->free_blocks_total);
+ }
  
- 	/*
- 	 * If the initrd region is overlapped with crashkernel reserved region,
+ /*
+@@ -1147,8 +1149,8 @@ unsigned int extfrag_for_order(struct zone *zone, unsigned int order)
+ 	if (info.free_pages == 0)
+ 		return 0;
+ 
+-	return div_u64((info.free_pages -
+-			(info.free_blocks_suitable << order)) * 100,
++	return div64_ul((info.free_pages -
++			 (info.free_blocks_suitable << order)) * 100ULL,
+ 			info.free_pages);
+ }
+ 
+@@ -2342,7 +2344,9 @@ static int unusable_free_index(unsigned int order,
+ 	 * 0 => no fragmentation
+ 	 * 1 => high fragmentation
+ 	 */
+-	return div_u64((info->free_pages - (info->free_blocks_suitable << order)) * 1000ULL, info->free_pages);
++	return div64_ul((info->free_pages -
++			 (info->free_blocks_suitable << order)) * 1000ULL,
++			info->free_pages);
+ 
+ }
+ 
 -- 
 2.43.0
 
