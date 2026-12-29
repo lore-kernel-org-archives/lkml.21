@@ -1,90 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798541974;
-	b=C6YjJd8pC3Ho05GKWzNPbbAZk+0nu7FYmIxdU+2AyZKIIoAuxHAkVMiVnLactybYBxDs
-	 XRZ5aydqqb4vVlOAjUo1ibsbcThSE7geWUxqm681BSgfaPvQt3eVti3Sw9Huo1c26gl98
-	 mP3vOUyalYWnBu97WI3eTu+Z9A4px3Xif2w3XgomBc/TeaMIBR4Z4Wb9fJCdN19UM7p3N
-	 zCyXr4viTMnc7iOY6GpxBflXqka/JC10rfiNhg07qbpkrjllpoTqzpumNb3kyJZ6cc1k9
-	 +qHEHrt97SAZEu+b+JW7CSqhrxqgxn39zGMSGlcTeVYirrpw6C09LxpBYF1GsXuh3ew==
+	t=1798542102;
+	b=QWAqTxfZ+hmCJbJRGSbHQi4dqrJAGFdRpgZsoCTib8Uu/1Gy2q3hjrcsgx6cPCem2BbC
+	 aOsZozA/SAEHJ0/tcsgZCpNv15K/omU1ZUJ1xPyeReOuqo92dFuPoxmm4jj+rOtPSqKHS
+	 /Hx3YNHphs7bg2Q6rv6i+Is3S02e8xnnl6HJJz2THYrf90C+BrNsJyxrBjQCz/H5PXWAQ
+	 w4yk/SJ8crdzvQU14dncUVfGSR1Ijf3OOAlgIGTlTv/XsaJDhv1on/kgeZgxp37PLvtKp
+	 A6qfVywTan3gIjAYXALAcol+vsWh7695OvQT2Tk0SkxqSjsokGJw39f71m4RWnRegDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798541974;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=iGtSU1+qKTZgk0vstDuHozIJxs+jnPUfldi5d8NWZnU=;
-	b=0P0xK4ELrzdVSem6tGSF294RyTarV1y11C76zUtMxOM9JASoSd9K2Zvpau+Mbr1M+F4M
-	 nwI13GA7HNHthc1vm6/FUTiOwu7gWaygtsKJBbnpLW+OXJIDnkM6ON9Rx+xuGksxAuI/k
-	 47KsEDNEl68mZYJkT0g8NKwu7Pp0SiztCd7Ov3l9LQFT3yghHS9y+MFluZ4ftc8qPc6Sa
-	 cdLdljmHAidlgg2MCNtwcNBcuFek+XNrO56em/iNXand/Z1qesJEKhifzg+V+cCUze6QR
-	 ncuzr16QZP31fq2uxC2Sy7thqufUp3V6OcbaUjEQOm/U4KDtZUtRZZOCozPF8M7YWKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798542102;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=j7OdYB9DxjzWFZ49PRM5eRiOkIilhSpvpWkxNKLkEjo=;
+	b=klntTWpRHdeHsdFYk+dfxzSZ9BsRJ1jReaRAgOBG1Am4SLo3oINUefLmsYkTTdOCuzcK
+	 EyGrDE9YIvsIeMdBhsHX8rBaQFom837yT2hfCqJvOO0KWyfEu7m6FxQNg9J6osL/HWMxy
+	 Loxvl3qGpfAjOpt235OP54PFgOfSOlVt8VAzvnyzY3aPW7Rxtmc1m6AwDp4wLKmAloRZ5
+	 a249QuqXJq1/o15psFr/Gs+hhqEay4xJe+T7Y6Gm4tob05frVuye409kn6mGjYe8/VOAH
+	 IN40Hk9TXRVVb3vhbL3YHu/YPoaFAUFsryDhKb8ht6lWxpvpTvr2d7aqeqXx63fFqGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Irl2E3oM;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=JwZvB+1Z;
+	arc=none smtp.remote-ip=162.62.57.64
+Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB289606A330
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 10:59:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB289606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02BC7606A31F;
+	Tue, 29 Dec 2026 11:01:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02BC7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=Irl2E3oM
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso59605085e9.1
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 02:59:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798541972; x=1799146772; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=iGtSU1+qKTZgk0vstDuHozIJxs+jnPUfldi5d8NWZnU=;
-        b=Irl2E3oMkIrwRT3U7Pk2ebCJxqHxmthu14b8sWgU1DDcjQg1hiebJA75XMJ71MYa20
-         p9vQKyl9nWTklCAjWV3wTmu8kOSfqCOkkv7QldogYIHiD2P4QfkLypSqT/ZMcNFs3jxQ
-         R77268LG28vYLG7v4rdGrVCSlcs5tF5BZEwtbyXQHtMnTBQGw7bYXzb8V2HiHj28dkxd
-         PWLqX1bErIzPduHY63cY20ZWyJBTnT/LpnN4tE+Bov5hAR53lUyAFKaHnjBPwYMNfvOC
-         X2quc5YXZhFN18Hf1mhA24Y+JRmMUYOpylNa376dWol2tNXBeivBwSJTOgaTqnW+pF3g
-         wUWw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798541972; x=1799146772;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iGtSU1+qKTZgk0vstDuHozIJxs+jnPUfldi5d8NWZnU=;
-        b=BFUh0394AyPwuMdIg5i0nryzajJSDK+e7YAIjxultBPzB5nFLQGRJ6yxQeyYJA1dYj
-         lAkUQ6Z0NHDNro6IzRKkkAxgO34/Nm+RL9BGTfPNDqqBQCtoxiq8vHchMjVDZU9ENKeB
-         2CmHd+imloTWBX9CeFf+H+bncuC0pQFDb9zJIHjsAhzHuSbu4C32mfTkt8M26+8cm+QF
-         useqv+TzD92Ha/M/6yQ+8xKeBRQeUtjrA0cKMAOoyJhD02OtIlk1ducpY9e6Y2UmeXpB
-         uYEyuNLCCIGnbEZB8uJN40Ck9JGmb2K/mnICj/c65cz4tgFeRkgKe+QMaVWyh/BhjYFl
-         HakA==
-X-Forwarded-Encrypted: i=1; AL+hErEYyh+s9ylz/Cd7QmHz2AiFsy6itIbb6uDRmraISaF4IE6hZBK9xXNtRCWOeurQuFo+AkILNmCRn2AHdW8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGCG8VQqB/jPOQuVHE4bbqv8SDSCp8SWDAIVOBUwXWQxTtUgl1M
-	UTvwE1Kk/KoslJZoGg2u2My6AE9fUZ51pU+qPcmT1vp8CAg23a4bHsWFBOfE7frKLNo=
-X-Gm-Gg: AZFdTZeBT9XeMufznyg/7mgvJtEiJ+MOIUxl24ipc9PQ61LVlc6nbkOdHifkirR9SPR
-	U5WPN/r1LLlKQAhGJTBFA6erdHk587C1hKixekeANE3GjHH/RugPBa9gTk/3WAA8fEk7Unskitu
-	ISSlYO7Aap2XVinG2h0xiWanXXXTrY0T8uUf4UQmqt/FDCKS2Z+eDgm4/RqRUHPGyOLBSzqeXsg
-	KryX8MdGciClW4g6kxHW/p/xv73AmOWDcpd3/TDTglH2BoR1PKbYQiJRDzW24IvdcPD6f5dH+9h
-	RxKsiQgGiGZsPDA/x1i7CAaosHUmfUyp9gyB1CTAWMnaPU1Bxl/Y58KxFLrukEqRPvXNVi1s95S
-	622g99XaTNxD0UBYvrH7Bv5sM8rjANnciStLAyvtxBXiQYxAmVmxnKkcTH8wwL5sgUbplB8lrEK
-	2sCgLo4REJFGwtonn2kietAhpT4PFhRoTV6sCuDRMRm+uUyOhQZdXo7+b+X2jn1pHlersojUegU
-	5RtxQww33ZTEWAAfPZ40+9gHxzLXsQuNG6zh1TRJiYXzKFBIv7dUCw0p3cEGEh2OVuL0WfT8W3H
-	f6K8p5yZj5pStYvOVWfYTO1xHwHitHcJgaB++1b/CSUyNXacZK4zscWTvzaUtoQN9/0Q5via2kk
-	IaLOg+0MSGFU4W+G29u6jm6gUHsjv7wuljMZp/+Oki3URdk05d+/vvwelzbbSFYTaxOe74gNEQY
-	G0Bh0m
-X-Received: by 2002:a05:600d:82c5:b0:4bd:d328:8371 with SMTP id 5b1f17b1804b1-4bdd328864fmr317343605e9.9.1798541972183;
-        Tue, 29 Dec 2026 02:59:32 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4ac5:d50:d72d:8be3:4778:2a6c? ([2409:8a20:4ac5:d50:d72d:8be3:4778:2a6c])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3ba0f1dd4a6sm53322705a91.10.2026.12.29.02.59.26
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 02:59:31 -0800 (PST)
-Message-ID: <43c55ec6-3773-4316-a4fd-3b3bf95ec4f1@clyso.com>
-Date: Tue, 29 Dec 2026 11:59:20 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=JwZvB+1Z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1798542095;
+	bh=j7OdYB9DxjzWFZ49PRM5eRiOkIilhSpvpWkxNKLkEjo=;
+	h=From:To:Cc:Subject:Date;
+	b=JwZvB+1ZNCYWbk+1XHipo6iQNKKZO8In7qMereQKP0kPa5Ap3Ux3Mirw2Jv30/NcT
+	 1iSsuvEl6Lj7r4cowzuLtNdrHjyAn8BK114R9AtbLReidtqBymtivivAqw39rK3V+Z
+	 DNCdialf3P1KhYDNg2L4MCFTcJqdioych5/H6b9A=
+Received: from [127.0.1.1] ([240e:604:761::646:697f])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id 61390F8; Tue, 29 Dec 2026 19:01:33 +0800
+X-QQ-mid: xmsmtpt1798542093tovjphs4c
+Message-ID: <tencent_6B529C115DF522AB259395701FB0DD9AAB06@qq.com>
+X-QQ-XMAILINFO: Mh8zSn5h7V45cqlpHqlyobADfc98UBaivv04ECNVJTdf9HmWre/D00f3yk9Cd0
+	 ugc6w5ii7yJwU96yPLMtyVIrV7r521xv2KoozKIBSSaiCSz4zZsk/EpbewE7x4ac4FdNDQg6Jybp
+	 TTgOoGq3EVh3+oA/FVuEdoY4Sc24/2Xj8dPVXnnRHkKpTRU8S+UYxiwIiF+G+ikA+aI+pW01dVXc
+	 YoQV/5TVTezwJn9EnR+h6BCsrK7OLc03VyoTLZfsckPX/j2FBGIMD5eERKgkJcAxpyJjHfBQjx0x
+	 ZU30iyP/EdXsBVoMN1q8He2iSSPPbMxDQgG5Nc/AJ+dXG8GQ73Fx4gwy//dPleQP/2Azs2syfgGu
+	 aJI80X3tFu4FIKWwJ5ozWM31h9G98KgQs7UTcu6Z5CKgnSMOnrsCB7y1sRvZxcbbax8jCJBVwklU
+	 Tu2VWJLObGCbvNecmBJy/w4EjfTKXhy6kVt/Jl79yvBPP22z78DUlpJbSnF1JTYGOGKrdhJmuq7J
+	 IXyMUJW6zsN23WvV/ZK/yNMvxSX7s7jpAwRtH2c2m8LZ1F/7BgW8WE4cCKmSOBP09O43lKdj9gQk
+	 ufcbF+/RpBZd0yqeUTxIedQdntnagm1Te/hqbwifpjZahheX1AKVZq/DLrM/05gEtupDcw/0J59p
+	 ddGKJUXKiUWZcb2/ckM0XK4lPOQkJlubQPdz/Y+BB/xT0a1pMycAY2PFjJyQcbXebdzk5oJgZcpM
+	 eNNP3V6eJUeaxwY8RV4CIkl5/ykSQANI9+64mJ61/wIGMlZmrNAv4kMXQRjarG3dRTDDNOX4pJTU
+	 z18rv5O8EHX4O7+IYJGJsvHKyVuE1UlLPuAe1uZqjVOKwGmbM+110Id3+XsBQa+xseSHCx9tRvnF
+	 DpB/XKPRsBf4kiT7lepabsOB/G/TElYpa+7z2ooH1u9EtPVxbIE0xo6qjHPKjIUrRSM1lDl9wVKG
+	 4/KZL9OdtRRi6KNDHpZ058kN1q6+jsVyg32CwnZhuNpLTXbcMF4ksWoySP+1JMQ7qYIKysp9F/fQ
+	 ZgAYnYaNFiKSNC6yaV0ySKJkvR/5cYdyAHLOixqwjKkoABrk6NjkS3G2iIHEgTEQ2RbW7P1A==
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+From: Wencong Xu <xuwencong2003@foxmail.com>
+To: Keisuke Tsukuda <tkdkei@outlook.jp>
+Cc: Haoli Zhang <26031212468@stu.xidian.edu.cn>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Neill Kapron <nkapron@google.com>, linux-usb@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] usb: gadget: configfs: protect cdev.configs with gi->lock
+Date: Tue, 29 Dec 2026 19:01:31 +0800
+X-OQ-MSGID: <179854209126.3396141.5659562537130905438@foxmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,36 +80,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 0/3] rbd: add "full-force" unmap option
-To: Daolong Zhang <dlzhangak@isoftstone.com>,
- Alex Markuze <amarkuze@redhat.com>, Ilya Dryomov <idryomov@gmail.com>,
- Jens Axboe <axboe@kernel.dk>
-Cc: Dongsheng Yang <dongsheng.yang@linux.dev>,
- Viacheslav Dubeyko <slava@dubeyko.com>, ceph-devel@vger.kernel.org,
- linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <1798419706.6B31B4FA.000.4jyJ2L1kvPzf7R@fangwg01>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <1798419706.6B31B4FA.000.4jyJ2L1kvPzf7R@fangwg01>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
-Hi Daolong,
+Hi Keisuke,
 
-Thanks for v5. I applied it to current testing (a4e6d643554f) and ran my v3
-and v4 tests again, plus a few new ones, on a KASAN + lockdep kernel. All the
-problems I reported for v4 are fixed, and I found no new ones.
+Thanks for pointing this out!
 
-Patch 2 has a small conflict with commit 75dbb685f4e8 ("libceph: fix
-potential use-after-free on linger ping and resends") in linger_ping_cb() and
-send_linger_ping(). I kept lreq->ping_sent from testing and put your abort_err
-check in send_linger_ping() before it is set.
+I checked Haoli's v4 1/2 [1] and confirmed it completely covers the
+config_desc_make() / config_desc_drop() / gadget_config_attr_release()
+race I hit in configfs_composite_bind(), and also handles dynamic UDC
+reprobe via bind_lock.
 
-For the series:
+I'll drop this standalone patch in favor of Haoli's series.
 
-Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
-Tested-by: Xiubo Li <xiubo.li@clyso.com>
+[1] https://lore.kernel.org/r/20261216135805.479819-2-26031212468@stu.xidian.=
+edu.cn
 
 Thanks,
-Xiubo
+Wencong Xu
+
