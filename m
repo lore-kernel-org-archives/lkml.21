@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798529428;
-	b=ZBa4+7rYq5ChDbAm0ouKatkBXcwDzkuiElHyyShF+s7nZNc/qgKdAYdvz916na/Aq2Qb
-	 ctBSHWfZLCnGeuo9zzhM5EQFTJQajFtqla1olpwNpFXFwt18ffff3/ZLP2XOVm/6hG9sr
-	 7exlY7Gpz4poYAp3YLh0q4tfcLqUWwRsps6IGaWf0+ck7QOpyTgqzycf9weA8xvOpH/Lf
-	 jVUTG5QH9KpvroT9nODMXL5RB+HKAdhdS5/rVpsXo3OmTHpIr0RXib/CePQ7/GmwofF31
-	 goXCmFaTys66eUx/bjB0FGf+oZHZz+Ye2vvYihUoZQ+86bS7yxy33EDNGGxfKFkRPcQ==
+	t=1798529512;
+	b=X/FjsUVnEYWGadd9R3rNdTRvCFSd1Jf9hYDeTLnvOqVS8I9WcZbGzpeqRGE+xPeN2zVX
+	 YB+rWlI7tg3gPnx5j2dykLdbogbonwbrwnhdH77lNTfdWXkj+Hasxy+90qjeC77hu+Q4W
+	 v/8XpCoTLxtSoLERYXxjLSBQQG8cUa52CsRQ0vFQrxzhhbbiC1ZToWC0Wb66dskdY3c3L
+	 77xG103DfKkiEpaMzMy+S717c6fOLa/D39Rg0QJlfUOrRrCYEEzDCjTUVRp+IBrR2LW6b
+	 qzSMTSVlwiRJ5Y77rZUAWve7Wf+elzdZFiWsr+VdVZqDaKVJrQpYnJHyz8xCH60C2ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798529428;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798529512;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=DlFyraZxgpiV9AxBOkr0g2EqivfEGj1vW4cHWk08rF4=;
-	b=kSg37XnhIzhYiwcst9GXvCY8GnjolP5d3Fy3XZhc3mccHxVEOSduICVzkDtrRzUWvJgI
-	 ktdz+vtJynbJjqhDYuB0Sm3CMMuU7KvtnIftzOXU3IECyTvW8oIcspl2+JSy+SCpBHq4M
-	 bwyGimI6ARtEWoddJ0YCsi78wraBJ6Zhd9L6gsERvEbTorbMFsOfwJdbjkXKRRZgrkw7y
-	 1KWFzLCa60cDAQl4YhfR7MJu4rnWDsvfkIqGx4bfEmOPObDRTJ9JLzVtHzc8xQOBPl7oc
-	 K4jHq2oePkKKD+/Cm+/xGmV95H5Ale/4CRwuME51aRp5NCOf4pgxWEcVsuVGRMuT58A==
+	bh=hiPYPZdngmyA9mp1KgnXT+nw02/TNzaeLKTEA92mycs=;
+	b=prlufNJ+syNGJlyO0pQFnnbdyaBtxm1DkdWe/5zwH5vKYlJ3bheS+/nf5JswgqajFPd8
+	 Pah/AjUKo3/h80h85NkVCDvIQslM/sw5BTJuI830SbXa7sxvyXyUNml1n2l/VUvUfpp5A
+	 Rkk18sncpCe7QLFhFiLe1RBgP+lTGJAdzDbQ4WPbVHNZp6W+TxkmOXovDRzj/+KYcH0tz
+	 WaPaC6P6jsHKq/n+VwwWJcmIc4Ir9E+ZdMZVfhjJbJ8lDcYimPeJd/37LKkaNm+9M6XHC
+	 R9PG5U9qe/2oFjW+5SnbuoLt0j3K6bvLdfLWc2toLlzmRAQ4S0Rrm3ZtJ2MbexWDmhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZLh9M4I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IhiKVY5F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17CFF606A31F;
-	Tue, 29 Dec 2026 07:30:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 849C0606A31F;
+	Tue, 29 Dec 2026 07:31:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZLh9M4I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 145651F000D9;
-	Tue, 29 Dec 2026 07:30:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IhiKVY5F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90FC71F000D9;
+	Tue, 29 Dec 2026 07:31:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798529427;
-	bh=DlFyraZxgpiV9AxBOkr0g2EqivfEGj1vW4cHWk08rF4=;
+	s=k20260515; t=1798529512;
+	bh=hiPYPZdngmyA9mp1KgnXT+nw02/TNzaeLKTEA92mycs=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=KZLh9M4IXb2LJp/u1MVbMgQHi7meXTftA68Hg7JWSYGTT2S76CdGit8YLV1hAq0uL
-	 8e5Rlp+ILZhQE8RdBIJ09P8fWJQClbwoCgNKXXjjp+GajKnGyBOzTgonlWfudFoOVn
-	 HaPbJLPenpXF0ws+iFf9tpBgglsX0SFD0GEXTCfws38djGmSJ0VMaMRaK/MrYh3N8H
-	 nJvky6O5Dci9/nzzJCon5KfLQUVaVjWaW5XKx7JdGxTLSPMA7EM4FHTFvGsrZ6meT+
-	 PkfyULMjYAB9h1KnQlZIaXMydfTQY/z/ZF9qDV2cPeLvH7jZGR/L71Vr57qCuZCsoe
-	 sV+tlgsmaqOIw==
-Message-ID: <37154950-fecf-49e4-b0cb-962e4cf8d468@kernel.org>
-Date: Tue, 29 Dec 2026 08:30:19 +0100
+	b=IhiKVY5FGUIHM/w7ROFf4DT5LTmW1y29R8SDEES+ilmVj5hSEtf1ErBzSEci6NsyL
+	 6VktLU5ZHA6lstry9/NQclZHbPLNdzrkEgpc0ZWKR02jadVdlhTF9obaZLcpJokCuP
+	 hKsbuERI3a8c0UuixDSs+YahyL7vStBjQoFyhJHs5jTLHsrSlgX7MC58g3r9fFUEly
+	 NBueJbYighfp8ZxAxrmivvyHwToTiIPdWlqgYxRuT2Wak3pFMQ3tdxfRMKQ/YboWnU
+	 mwQJghTLc/GOtFR+KvnwotxiUu+EviI/iUJC0G/C9/IPH0zJS9cpD1EAp07eC5ZYha
+	 9dhpvmth7bgAQ==
+Message-ID: <716fd741-4fc6-40ed-92fc-5476e230c5ae@kernel.org>
+Date: Tue, 29 Dec 2026 08:31:45 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,15 +52,14 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 1/3] dt-bindings: edac: Add Xilinx XilSEM
-To: Rama devi Veggalam <rama.devi.veggalam@amd.com>, bp@alien8.de,
- tony.luck@intel.com, michal.simek@amd.com, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org
-Cc: linux-kernel@vger.kernel.org, linux-edac@vger.kernel.org,
- devicetree@vger.kernel.org, james.morse@arm.com, mchehab@kernel.org,
- rric@kernel.org, git@amd.com
-References: <1798443135-2867654-1-git-send-email-rama.devi.veggalam@amd.com>
- <1798443135-2867654-2-git-send-email-rama.devi.veggalam@amd.com>
+Subject: Re: [PATCH v2 01/14] dt-bindings: media: microchip,xisc: add SAM9X7
+ compatible
+To: Balakrishnan Sambath <balakrishnan.s@microchip.com>, conor+dt@kernel.org,
+ krzk+dt@kernel.org, robh@kernel.org
+Cc: ehristev@kernel.org, linux-media@vger.kernel.org,
+ linux-kernel@vger.kernel.org, mchehab@kernel.org
+References: <20261223130545.696994-1-balakrishnan.s@microchip.com>
+ <20261223130639.697250-1-balakrishnan.s@microchip.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -106,57 +105,34 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <1798443135-2867654-2-git-send-email-rama.devi.veggalam@amd.com>
+In-Reply-To: <20261223130639.697250-1-balakrishnan.s@microchip.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 28/12/2026 08:32, Rama devi Veggalam wrote:
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - xlnx,versal-xilsem
-> +      - xlnx,versal-net-xilsem
-> +
-> +  reg:
-> +    items:
-> +      - description:
-> +          XilSEM region in the PLM Run-Time Configuration Area (RTCA), which
-> +          the PLM firmware updates and Linux only reads, used to read the CRAM
-> +          and NPI scan status
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    bus {
-> +        #address-cells = <2>;
-> +        #size-cells = <2>;
-> +
-> +        edac@f2014050 {
-> +            compatible = "xlnx,versal-xilsem";
-> +            reg = <0x0 0xf2014050 0x0 0xc4>;
-> +        };
-> +    };
+On 23/12/2026 14:06, Balakrishnan Sambath wrote:
+> Add the microchip,sam9x7-isc compatible, with microchip,sama7g5-isc as the
+> fallback. Existing SAMA7G5 device trees remain valid.
+> 
+> Signed-off-by: Balakrishnan Sambath <balakrishnan.s@microchip.com>
 
-One example is enough, they are the same. Drop the second.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Please use scripts/get_maintainers.pl to get a list of necessary people
+and lists to CC. It might happen, that command when run on an older
+kernel, gives you outdated entries. Therefore please be sure you base
+your patches on recent Linux kernel.
 
-> +  - |
-> +    bus {
-> +        #address-cells = <2>;
-> +        #size-cells = <2>;
-> +
-> +        edac@f2014050 {
-> +            compatible = "xlnx,versal-net-xilsem";
-> +            reg = <0x0 0xf2014050 0x0 0xc4>;
-> +        };
-> +    };
+Tools like b4 or scripts/get_maintainer.pl provide you proper list of
+people, so fix your workflow. Tools might also fail if you work on some
+ancient tree (don't, instead use mainline) or work on fork of kernel
+(don't, instead use mainline). Just use b4 and everything should be
+fine, although remember about `b4 prep --auto-to-cc` if you added new
+patches to the patchset.
 
+You missed at least devicetree list (maybe more), so this won't be
+tested by automated tooling. Performing review on untested code might be
+a waste of time.
+
+Please kindly resend and include all necessary To/Cc entries.
 
 Best regards,
 Krzysztof
