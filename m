@@ -1,57 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798549569;
-	b=2Wj8Fky4jsESlpp1YsxwYWtfKaN9OIAw2ND9W73AnufMJq2rK8N7/rSp5jw/aswwb5oZ
-	 HSWoY7QQcuT46g4e0teBSM891nRl5QKrE6r2Cycf1d+nqMssZ71ClwzjXq774RAAZR/2l
-	 BmfzgEDByQb+I7zOMdfI4GOc1+iDNucTPYlTp7ByQGuwx37+MNC2gYVbuB+YMqUxOpyAV
-	 vl7TZsA5xAvkXSRizjbAl1yKFxFzLuSquRDSJWxDe+TixkXXEl0wSsjiVxxMS7568EXLx
-	 /pgHtwyBFnLjhjnP+psGdr8AYWIBC/tarfQP9PdzpAapIXjDg3tPjokSmteSZnnW6pQ==
+	t=1798549687;
+	b=hVhDybNtHav/PVQn3+UH7At5V7nn0Sn8k5uwwcnYakcYX65ch6VSBgShwhFm15f50B76
+	 u/MJIz/SVmftxp/nGx6xcuLRjPjzdwG/pnCIREG3kCAg1TLBzjN046bUF37ZrMyR6yL/g
+	 Xf8Yl1inGWnA0LDZbtGf9YAFOtW2DNmTVQC4sn4Dn6mzSaRMlFqHDRvV8Lmc/A9+GNNu0
+	 2tRJV9j5VT0RFnuFcWAF7SrxI9taq3sROt0K49ID8MWqDxrZDETqJnqQqYjjlJhPBwCzv
+	 33jnRmdFfOLgDEx4bXmnPiT9mi6l3BhrzkriiGJgTAAvY0AiysXOJMe8GImxoowNPrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798549569;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=1saGcBr3A7hXYvZOD3/A/+Fj0HxSrDQla20MgVpTHUE=;
-	b=YhdNWF+d2rwVX0GkD9BrGA1NWC6m1dI86o3UvLMlONvtka3qGYL7gBW3L4AvclTKmt0F
-	 62bVJI6HCB8EjX1Nm7lExPXzSHygNEcxY8OVXiUugja9g58S9A7D1E64nOdoClKFRJzh6
-	 VkcPyXzFQ47hvul3afvcL4YTKdMFs369l89i6POmcurskmLKkuEKoWWu87BPOzxGXWK0x
-	 4mMukihMH/a4Ra2tacXLkgbwEFwXtMWO5WmVVnQlwgBOclpGv+D6bMwTm+zuGPdlKyUuh
-	 zusvTb6nAxZZpIhk4fBzs5ZIIzI7SxhuH2/7YNX7Hf/8BtTQtnTwOKQ6E877zhAJBfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798549687;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=CIT4TAAV0IzuKK5YmrBihzCPFKnAwixkaiUjD1GwFtU=;
+	b=r6naoXO5b9xpCFIm9OBtSD+MddnZOT+UI9MEiTNMWFK/G6/xDQmrp6VAOdp4WbgQ2lIE
+	 +vSZ5h9kMLunwDXSKYKs8CYI9MB2m0mkZpVwmz2Yd02jR3hDBhPWXoK9r8tkP/cmSHCZP
+	 dJoVg5AXO9k/tI4E6wYPcDNGqN9P7phdwuKzUZ8nTB1VzyB1CDN7aIqV9nuo0NSK6AERj
+	 mmy5L6y9qOC5fWRZ4QLUQRiV9Z10zOSYQ5CgdGgjIbgccwcI2jiABJlrk955KrS0yZ0NX
+	 Dqn310xh/9BL3gJEh/Eox6m7z3En5yBrMDXOJZ2THZt53FeCRnFCExUM5vfsF9wLbWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PuZVTF7C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h7u30zqe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D7D2606A31F;
-	Tue, 29 Dec 2026 13:06:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A8CA606A31F;
+	Tue, 29 Dec 2026 13:08:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PuZVTF7C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4FF71F000DA;
-	Tue, 29 Dec 2026 13:06:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h7u30zqe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EE671F000D9;
+	Tue, 29 Dec 2026 13:08:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798549568;
-	bh=1saGcBr3A7hXYvZOD3/A/+Fj0HxSrDQla20MgVpTHUE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PuZVTF7C9CZXb7BJM6DFjjGf5jUDpKpATuNaxEpFqRJr1PNshJ/vCQyrQoJTIWDij
-	 gCPzkZc+9C/9r/eIm9Vv6zlFsdUPQxEZh+wsoXq6Sfi2yKfZg644cZN3vaNRbQJ2o7
-	 Hh/fpC9WBdhiqWmoZyP0au/mekhq+mf13cegQHezxj3DJfwp76TFxpR1R6zLAE5C6b
-	 h9pf6L5XXIN/P68zC+5wh644LafPQuEVVjDT1UGNMWnWML9tQv6BxGTcodqP+iS2El
-	 UIY8vGCeo1vS0M6IqW+RSs8CT0faafhAau6vjF/StQDtpaVOF45jySlsfVdHBfJ9+b
-	 Uk0Ixr6LSy1pw==
-Message-ID: <sashiko-outbox-291561@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 1/2] genirq/spurious: Credit interrupts which arrive
- during a thread run
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Imre Kaloz" <kaloz@kernel.org>
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261229125328.27019-2-kaloz@kernel.org>
-References: <20261229125328.27019-1-kaloz@kernel.org>
- <20261229125328.27019-2-kaloz@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798549686;
+	bh=CIT4TAAV0IzuKK5YmrBihzCPFKnAwixkaiUjD1GwFtU=;
+	h=Date:From:To:Cc:Subject;
+	b=h7u30zqewBysiaROSUNDSLdp5LMkyEFmIVIhaKOhVaERx2N0shCF1+667JWszQaA9
+	 Po3DehquSTYwb5zDjrf9vpsp4AqFKpcA/Qoj7r+rJPzpdKVGQUOGweKfh+eoCny9Sb
+	 pzxRB8do2f5hiZN7jf1gmjksXeRrXb77vUs5VsWyA9wC9ds87LextkVMALBjGjskjW
+	 zaFgQBxfn8BsQr36z0dsBV47u/6mIHcPzPtLEB1Opjr8xD8z42bL7yJF7yuuBdLUFi
+	 OsO0dEd4hdY6BE+2pz5c3KMk3BUoLAM9HaGde3Ad3oh/jbN63NpEG+WRmwshdyVx5G
+	 eUyiP/SQ9kuvA==
+Date: Tue, 29 Dec 2026 13:08:02 +0000
+From: Mark Brown <broonie@kernel.org>
+To: David Sterba <dsterba@suse.cz>
+Cc: Christian Brauner <brauner@kernel.org>, David Sterba <dsterba@suse.com>,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	Linus Torvalds <torvalds@linux-foundation.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: linux-next: manual merge of the btrfs tree with the origin tree
+Message-ID: <azOwsrA5k75LMphn@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,120 +58,101 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 13:06:08 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="VD+v4ZSnIhisiL/0"
+Content-Disposition: inline
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] genirq: underflow on irqs_unhandled and irqs_unsettled in
-  note_interrupt()
-- [Medium] genirq: note_interrupt() misses action->secondary causing
-  thread race
---
 
-commit 7e0bbb18de5bcfdcad2e2a3420284b1ab09cfe34
-Author: Imre Kaloz <kaloz@kernel.org>
+--VD+v4ZSnIhisiL/0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-genirq/spurious: Credit interrupts which arrive during a thread run
+Hi all,
 
-This commit tracks edge interrupts that arrive while a single threaded
-handler is running in desc->irqs_unsettled so they can be credited back
-when the thread returns IRQ_HANDLED.
+Today's linux-next merge of the btrfs tree got a conflict in:
 
-> diff --git a/kernel/irq/spurious.c b/kernel/irq/spurious.c
-> index 48d3ef35e763f..6bf61681a6672 100644
-> --- a/kernel/irq/spurious.c
-> +++ b/kernel/irq/spurious.c
+  fs/btrfs/fs.h
 
-[ ... ]
+between commits:
 
-> @@ -272,6 +283,16 @@ void note_interrupt(struct irq_desc *desc, irqreturn=
-_t action_ret)
->  				desc->threads_handled_last |=3D SPURIOUS_DEFERRED;
->  				return;
->  			}
-> +			/* Pairs with smp_store_release() in irq_thread_fn() */
-> +			settled =3D smp_load_acquire(&desc->threads_unhandled);
-> +			if (settled)
-> +				WRITE_ONCE(desc->threads_unhandled, false);
-> +			/* Counted for good unless there is exactly one action */
-> +			action =3D READ_ONCE(desc->action);
-> +			if (!action || READ_ONCE(action->next)) {
-> +				desc->irqs_unsettled =3D 0;
-> +				settled =3D true;
-> +			}
+  66a86e9471ea8 ("Merge tag 'for-7.5-tag' of git://git.kernel.org/pub/scm/l=
+inux/kernel/git/kdave/linux")
+  45677fbe80a65 ("btrfs: zoned: don't wait for a zone finish after a filesy=
+stem error")
+  268b7090038e8 ("btrfs: don't set SB_RDONLY after filesystem errors")
 
-[Severity: Medium]
-Does this single-action check miss action->secondary under forced IRQ
-threading?
+=66rom the origin tree and commit:
 
-Under CONFIG_PREEMPT_RT or threadirqs, irq_setup_forced_threading()
-splits a handler with both a primary handler and thread_fn into
-action->thread and action->secondary->thread while leaving action->next
-NULL.  Both threads can run irq_thread_fn() concurrently on edge IRQs:
+  a1629a5ca594c ("btrfs: zoned: don't wait for a zone finish after a filesy=
+stem error")
 
-CPU0 (hardirq)          CPU1 (action->thread)     CPU2 (secondary)
-                        irq_thread_fn()
-                          ret =3D IRQ_WAKE_THREAD
-                          ... wakes secondary ...
-                                                  irq_thread_fn()
-note_interrupt()                                    (handling burst)
-  irqs_unsettled++
-                        irq_thread_fn()
-                          ret =3D IRQ_NONE
-                          threads_unhandled =3D true
-note_interrupt()
-  settled =3D true
-  irqs_unsettled =3D 0  <-- credit lost
+=66rom the btrfs tree.
 
-Clearing irqs_unsettled before the secondary thread returns IRQ_HANDLED
-leaves handled edge interrupts counted as unhandled, which can disable
-the line.  Running irq_thread_fn() concurrently also breaks the
-release-acquire ordering between threads_handled and threads_unhandled.
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
 
-Checking action->secondary alongside action->next would keep forced
-split-threaded handlers out of the single-thread accounting path.
+diff --combined fs/btrfs/fs.h
+index b2efa1f7a69f5,de6ddb4745846..0000000000000
+--- a/fs/btrfs/fs.h
++++ b/fs/btrfs/fs.h
+@@@ -1183,15 -1183,6 +1183,15 @@@ static inline int btrfs_need_cleaner_sl
+  		btrfs_fs_closing(fs_info);
+  }
+ =20
+ +/*
+ + * Set and cleared with SB_RDONLY on mount and remount but set alone afte=
+r an
+ + * error. Use this instead of sb_rdonly() at runtime.
+ + */
+ +static inline bool btrfs_fs_rdonly(const struct btrfs_fs_info *fs_info)
+ +{
+ +	return test_bit(BTRFS_FS_STATE_RO, &fs_info->fs_state);
+ +}
+ +
+  static inline void btrfs_wake_unfinished_drop(struct btrfs_fs_info *fs_in=
+fo)
+  {
+  	clear_and_wake_up_bit(BTRFS_FS_UNFINISHED_DROPS, &fs_info->flags);
+@@@ -1221,12 -1212,15 +1221,12 @@@ static inline bool btrfs_is_shutdown(co
+  static inline void btrfs_force_shutdown(struct btrfs_fs_info *fs_info)
+  {
+  	/*
+ -	 * Here we do not want to use handle_fs_error(), which will mark the fs
+ -	 * read-only.
+ -	 * Some call sites like shutdown ioctl will mark the fs shutdown when
+ -	 * the fs is frozen. But thaw path will handle RO and RW fs
+ -	 * differently.
+ -	 *
+ -	 * So here we only mark the fs error without flipping it RO.
+ +	 * A shutdown isn't an error, so don't use btrfs_handle_fs_error().
+ +	 * BTRFS_FS_STATE_RO doesn't touch SB_RDONLY, so it's fine while the
+ +	 * filesystem is frozen, e.g. for the shutdown ioctl.
+  	 */
+  	WRITE_ONCE(fs_info->fs_error, -EIO);
+ +	set_bit(BTRFS_FS_STATE_RO, &fs_info->fs_state);
+  	clear_and_wake_up_bit(BTRFS_FS_NEED_ZONE_FINISH, &fs_info->flags);
+  	if (!test_and_set_bit(BTRFS_FS_STATE_EMERGENCY_SHUTDOWN, &fs_info->fs_st=
+ate)) {
+  		btrfs_crit(fs_info, "emergency shutdown");
 
-[ ... ]
+--VD+v4ZSnIhisiL/0
+Content-Type: application/pgp-signature; name="signature.asc"
 
-> @@ -297,10 +318,15 @@ void note_interrupt(struct irq_desc *desc, irqretur=
-n_t action_ret)
->  				 * account for it.
->  				 */
->  				desc->threads_handled_last =3D handled;
-> +				/* Can race with the reset in __setup_irq() */
-> +				desc->irqs_unhandled -=3D min(desc->irqs_unhandled,
-> +							    desc->irqs_unsettled);
-> +				desc->irqs_unsettled =3D 0;
+-----BEGIN PGP SIGNATURE-----
 
-[Severity: Medium]
-Can this subtraction underflow desc->irqs_unhandled if __setup_irq()
-resets it concurrently?
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmszsLEACgkQJNaLcl1U
+h9C0ngf/TK6+76o2LRoStaFexnDZzlecfmNZbhSVWD/iXwm1NMyKyAL3aoFdDSPu
+DeJbyfpbxcIP2jgM7KnwHFer/Nu/G6p6JfEBF5Bx4K24o+mCIa+Bvpb3cHJGGdaF
+aY8csgtO4SZKvtKtRh1uxIYTdj2kiELPwABGIOULvRNnV0kYW4MaYLEJ8nWxxCxI
+zILaG+cu0ERks02D/h6BQaYCdUKwZ7hcE8KVFNWIlhi89nYa5MU1M3PuS8/rnPVi
+oUoegrOKrwR2hTd3dPl9IFfc2VTKJ+FI+Y7c5PpJe5iP399yaqUV9mnH2gmRh+U9
+6jKvy88HvWR7ttrPJpisPb3McUPJdA==
+=KE41
+-----END PGP SIGNATURE-----
 
-handle_irq_event() drops desc->lock before calling note_interrupt(),
-while __setup_irq() resets desc->irqs_unhandled and desc->irqs_unsettled
-under desc->lock.  Without a single READ_ONCE() snapshot, the min() read
-and the -=3D subtraction can interleave with that reset:
-
-CPU0 (note_interrupt)                 CPU1 (__setup_irq)
-tmp =3D min(desc->irqs_unhandled,
-          desc->irqs_unsettled);
-                                      desc->irqs_unhandled =3D 0;
-                                      desc->irqs_unsettled =3D 0;
-desc->irqs_unhandled -=3D tmp;  <-- wraps to near UINT_MAX
-
-Once desc->irqs_unhandled wraps above 99900, subsequent handled
-interrupts keep incrementing desc->irq_count until it reaches 100000
-and disables the working IRQ line.
-
-The same race exists in the try_misrouted_irq() path below, where
-desc->irqs_unsettled -=3D ok (and desc->irqs_unhandled -=3D ok) can wrap
-from 0 to UINT_MAX if __setup_irq() runs during misrouted_irq().  These
-plain accesses with __setup_irq() are also unmarked data races.
-
-Snapshotting desc->irqs_unhandled once with READ_ONCE() before writing
-the clamped difference and guarding the misrouted_irq() decrements
-against zero would prevent the underflow.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229125328.2701=
-9-1-kaloz@kernel.org?part=3D1
+--VD+v4ZSnIhisiL/0--
