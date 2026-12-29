@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798506102;
-	b=G38t2L1wmJ88D6cdJASpaW3DZZT9WQfFnXxO7l7dSNzV3JVdQ4HYBkUXKgyXqwewVPgm
-	 VqmW9g1aRV0TZ6rVEcbE0WTJws9PyQ8A1g1K9ZTgTbGR6Vcmb5daivt2D61OZdRryHziF
-	 NsVxM/NTbnljENxFv2Ra5E27zlKBTrln2wMDRu8iJXzPstnqHAYF9su5Ipu262azhyfia
-	 IkeqL2DdIgfukvw/R8vuXl2A/Y/mQpWVoET15qA915krvb57dfDqUPxhK+oJ+k8zuRJva
-	 t9Qkvf2qEODF88zOdjHrslmztMQOOTXAnA4X+hxPEZ52F1kcCfyFsndGH97yqsKOwBg==
+	t=1798506103;
+	b=Uf4L3cfEvRBDayuA6eEtprQoPoTKAzHZuAFf3vdy4ZbPOF9FC/soJb2WHyz4o81fNSBq
+	 KtWvg+Ic6PxV81hxEZ7L4UKaolR/TkXJ8BDlLHlQzj6KdKTPYWGhXrzxgNRlFUuw4HtyU
+	 ju2DzFjG0oa1R6sC1MUjR/HfHquun+RXRzAwtCTYSBXsd7jo9pIJTj+qxv2Smd2IJFUbU
+	 R0xTKyvVtKqLYovGS9cADkcz3CABeASrmKrOJHWg0bJswAB5WAOH4waoQ45TxT5hGRdaC
+	 gdH6TUUReJkN7V40k8WNMZzDerjgPjxBEebNAtpplP7v57fO8O9sC34kfEquyEUkO+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798506102;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798506103;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=JqJ9pvaWHxWoJndFCM5G7tKaylWDYIvXCTFYzdZl2as=;
-	b=lqmq5IZdPSRwZaCQjvD59WPHGC0g/tvQlSv9uZ8u6ne99KVlquuw0DVeoTLsjbbl4/oZ
-	 lR7I7ZFWm7OYX9RQhUWu8HzNAEf9MQ46CyDUpv7xDntGtmpViX3MCVgtPMLOBi5mXfeWG
-	 QtM1nb9QgE/NGYKvi/PkKxCN+DmOX0a0hjas+Txtvkb4VVsfLKxnM35rcz4u9MlYuLAOt
-	 0rfst+qK+uRthTBZcu8YPiuBv8sQUEB58WdywqKMoPKty/V/7gTv7DRMmyA1EQzEdpDy3
-	 yOj+P5K1atSks2kF274gxn5X4+WE6gayuod+vSnJnWC52IuDsOT7jMhSSpcMyWqqqYw==
+	bh=+YNilRa+FhA6u9f/vo6GZk5Y4vBCZ+BKcwGGHwoRcl4=;
+	b=O7Z7kWmFjV4uhbWhyFoHxKHSXFOUDhDK2jbAS25cEWOxeKRspNIbcmKlWqCXwvwWsYV7
+	 4wcU1GCZ6s4kLC8Qlg8btxM8lQxRcc11KfJqQb36tBhNMx9vU0jUWGO3SgKEoznQ2kPGb
+	 PFIX/Z8L9t1gYD5tz4+AmhbyF+a+nOxC3Qs/Ftm66hTMV1X5v1Xr96YktdWN/os/UM8vN
+	 Im5DxgTFfNhGLUZkxzk/6/WF6RRl23/k8+y2pADYtCMYpxjMoBNBDA2eS/M8DUTq85qNs
+	 bm9LTkCEo5gUmxky4rxdJkyAafqBCWdX9YRK4uEbTpEvbNb6VXDd9wdlsC8xdOdpIdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rDuZITKQ;
-	arc=none smtp.remote-ip=209.85.161.48
-Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b85685NP;
+	arc=none smtp.remote-ip=209.85.161.49
+Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B44A606A6B0
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 01:01:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B44A606A6B0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D64A606A691
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 01:01:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D64A606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rDuZITKQ
-Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-6e560e00a86so3391054eaf.1
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 17:01:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b85685NP
+Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-7309ee564feso4078367eaf.0
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 17:01:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798506101; x=1799110901; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798506102; x=1799110902; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JqJ9pvaWHxWoJndFCM5G7tKaylWDYIvXCTFYzdZl2as=;
-        b=rDuZITKQLy+MEAZLqbZGX4sA96emt/s/HQ9YtQYHNDBA1ieloEefyZ8QtSBOQQtlQ7
-         18lQL3ZFgcqItKoo5BNDuacEkYLctrlitO6+P1T6V94z5DJysZfkAA3B3LZj7FjX0AOX
-         LVSPcMeIKnwAo9SLQW9HnVWqIhz2kBQtoW0Oe3O+6H/w2q5cIQi1T9MfAHPQACoZVTju
-         62ixkwhC2E0UwjhWybdxuykTHoZAG/zhoizSRMCVF58MDxN/kCHkiVCgN3WURjYTeOG9
-         /F34hsAIHfbR3UHL/427aBum2V72g/t8QmcMNbsw2AW5cagWoSAPoquqieD5fq6W8HxM
-         nHnw==
+        bh=+YNilRa+FhA6u9f/vo6GZk5Y4vBCZ+BKcwGGHwoRcl4=;
+        b=b85685NPglORPoy5gPtsB/ekScJ+LgcUEPZMe+ysc5gYXnjdSw5I2HUguJbGjvfGF6
+         +1ruGjjF1fwHCGdeXNj3yRff9gkUmuChcrO2EjHKiFcCxTycMr3rksf8ayaazn8TzIF/
+         6NGjcNxqbyTzlGqGyr27zzpKeEn8grBOKcVHUarBssmPIPNrepeBbqUPLWl59MIOUvps
+         FBlvFqlu8eLBgBcSqHGbBVeFRmuolgI7QAY95GWXOhKv8OVYoEU+d+vWv54PJ3pRwuJz
+         xMhHCv16WXT/BhBWHmlPi7o3IJUznrqw77vfXRB0quj65187umxusaF+nJYN67v/AEIL
+         wqmw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798506101; x=1799110901;
+        d=1e100.net; s=20260707; t=1798506102; x=1799110902;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=JqJ9pvaWHxWoJndFCM5G7tKaylWDYIvXCTFYzdZl2as=;
-        b=II9m+w7n+WxB+nKi2+N1+yrWM2dVfzhegMmwZ/8XqRClluz6G5x62rqjH4onsQj8ze
-         Rgm62WCFBFgqcELgittZncjWOKdjplGW/CM0mcqPzZnfj3KjrZ/K4afTFanAUoSqD10M
-         lu+qiOC71lVie1UGioPXnglptdON03kSw6Ph1JhMGidXMBiFqsxD3bPX14yyunXp0UuP
-         awNVvMIvEbi/d0bLAt0fYDsQttZBIX+ddxLj0gTmdQK0mbi6OfYiv0SAZKAXnRf+2Mus
-         8elUPhLhMArgirY9+DJn3j+dDu+kMPgCAE1QOG5ssd7NLA3+VPJ3KPFJDXLSD/lVkTwO
-         L7+w==
-X-Forwarded-Encrypted: i=1; AL+hErEG05+snGIOweH2Z9lYF7W/Zvec9CAjCjcTrOufkVZMMBPvoC1HN9xM94wWQIHbrr8ZoPfSHf/85UZOr3I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEeuqg+On9jjU7ha3MMH7djkGQmogLVLes12e468ztoxCVEAtnm
-	5yDKXxUHCIHO8SsvMDu604dQB4nNOIXQeeajfjX6slG1jWUjIamryk+7
-X-Gm-Gg: AZFdTZeqlPU1OVaCT+WZDRWV4dEmS28AQUHZIHDHzNKAlUUxzB90UuEd4LieYdUoX4Y
-	XaI1DXuwByE8TjoTwag2EeSUN6kDsQTEixOOFK6qvSVqVVMntAJ59/nqBe4PQIOU4SHZ9WzGQfv
-	rqj++gncpF9DBrc32xb40I06xRYxY3BTzbFBzTI+Vs2gH7Vb4G+lTwsgCIJJDN+EOvHe80Uc+ci
-	zBTtNeUXo/LZ7l2W5RkbXJU4hltHRSf8dRFgiShmSAj8DsmXVqqHdwQZnK53Rf9bYtvZ0K4PabF
-	AQZctfnFu/uIhnH1Vp2xZ7JX03kXZ9Kcxp2gfvk1IRPS/HoCB73n+Fix7jEErjwTfCdtTVWDGG6
-	emMu8oDKgMNs5akm3tAm1BloXcrMhRAmqjZeH+PvDYowyQJS7RhYzuz6DCCgo/avvn1PJHpU6Ps
-	6Bpqnn3xQc/GQKAddIWlf0i5oWm7nEV6BqrcoNPP1g+B7ab2PjqtFYtgR1wcRy54OIRnQEaeflt
-	oVjs2HWkjjn6TA+go5rneHzO1Lr90cQwTkqQz61LgeCWSM3XtDC744MKt0AK5rsPl1DvTRSFWgJ
-	EmBR21RmnYqjoqQ6Im6kAUTXG1jrkKQ0dIXyemyyPjQRIOwTmG9+wav7hyH4V7QtFxZfjZG8/6g
-	cndh4SgS6DJ47IzE1/C+rEP349ku9oVVb/gHKk3GMuaZymU2TYaRGn/GaxyPLqOpkT4t5+KFmVl
-	iNiJl0Zj/5WiBqL47DV9L7DCmXsATEnJ+4k57IxZCRQxz0UOSBFcBCQkhrLjqrzlPTWuVzwDEzv
-	fLk
-X-Received: by 2002:a05:6820:55da:10b0:725:fffe:8cee with SMTP id 006d021491bc7-73ac863dc7dmr12543721eaf.76.1798506101117;
-        Mon, 28 Dec 2026 17:01:41 -0800 (PST)
+        bh=+YNilRa+FhA6u9f/vo6GZk5Y4vBCZ+BKcwGGHwoRcl4=;
+        b=O4agRbXFRwCgfgA6O4wdlfVXbVmzTn7JJPLKeMgD2dTtIDhbqYLN3PdlKMrhlQfOgo
+         SljcwWGKVM4/0ETauCkSqZgWwEFOOTyFUIVEeeYQ4PWI7vTFXRK/2kHPOhi8pRe1uW/H
+         XCjbhZD0pjYOqoXinPfLJN/M25eG1OBUCycBQw12Wcs+NeS4QXWPgPybayhetuc6A54K
+         USvTP9Z5EUWIjSHZDNICxVcWfcFpmUGSQeKyCkUVo0PAiH7k8LoVZB/pgolECSeHPpwD
+         WKHm+AInG5CpOFAucu4OmlB8DTkrzHQeXZuH+LKyfaZCqP95AvYNEMp6oqu9tzS/5Vrv
+         mrtg==
+X-Forwarded-Encrypted: i=1; AL+hErHsfQI3Q4vLcCDtAAmaPSwUrDiJcuJt+sAhtJpxmMUSGgvsIRIXZAEEm0ECFsDKwBLj0I05HLN24K1AlR8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFkiWYG6KvSiMl3lUbTb8cMVVZvA9bsxgRI7HvfyZ5HnrIGrgYf
+	oyNg7vSEOCYYYbaS96oeVRcatsCU40r9yVWoSFwNVMA0m8x7TSxHY67o
+X-Gm-Gg: AZFdTZd/GFkcgGaKWa1/kArTn4dqmmftMrqujVsxcfBviSEcQTKfBmUG17bw02LqtQ/
+	vdWJ90lNm/pONRNxy23bNDVlvVGxIthwV6bK4iu5cnBe7JNkYoYIXucPRNq5CM1W4zl996a11iQ
+	R/BkEfcc5DYUKtdazqw5ytIAN/26A5nAecEpomOkIzWS71WgBSPsr4FL30/gxoCbRZJm0pHkaHb
+	Z4zzTsa97o1VaKw8a0LPiKw69smyUfgVNehmE+3+fiyvuu1REfEEov3NgboRMUVa5HNKmLkVwEA
+	7RApMuHreXcbX73EM1DoLRiEdCZ4AHQPwH+1FlraL6vTGam3nEFhS4UzGdMG34xchHB65b9Qa5W
+	gN2CkaiyxyJVDfVgL9AS52zVe92ymw6+sbzhKYTs2P7rThIVCxOh+Fdxsq3ovVxnrbpfHStqb2O
+	i//fzBEarOeIiU7KrlSylLgBa5OZRzI6mX6sgEC/+4QBHfub/A+myiUFUQkR6jgmYF5ss9zSrhm
+	HKx31oHgtBUEA38vnp5tMRvRKLgDk6Sl3Jd4wuiROMPjrD0wZedG1wZbDFqVdQ2s+UG8mGXig+v
+	Zm0QwWNciIh2tUxAo0rdROqS0dqPtp6uKS2n35eVqTCvNJ+LtsYXEpEfdsLdcc2wFI0EEnfZZW5
+	BP+IHu65ehySzQA0VxCqrGShQJFykKROBAy8NTGA/7QlMVojCSQmRDKhT8Bp1OnjuKG1YOPj9MZ
+	WvRo4F5ecdB1yadK9OkI+fdomA91VqveA9lW44JuNiqTWAYzznmTpZ0Intkn+Me9pxyNTZL2GfX
+	Qg5
+X-Received: by 2002:a05:6820:2221:b0:71b:7deb:6545 with SMTP id 006d021491bc7-73ac319571amr12729701eaf.15.1798506102196;
+        Mon, 28 Dec 2026 17:01:42 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-730571f86bfsm22743691eaf.4.2026.12.28.17.01.40
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-730571f86bfsm22743691eaf.4.2026.12.28.17.01.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 17:01:40 -0800 (PST)
+        Mon, 28 Dec 2026 17:01:41 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Mon, 28 Dec 2026 18:01:12 -0700
-Subject: [PATCH v6 05/25] clocksource/drivers/arm_global_timer: Restore
- only a prepared prescaler
+Date: Mon, 28 Dec 2026 18:01:13 -0700
+Subject: [PATCH v6 06/25] clocksource/drivers/cadence-ttc: Pair prescaler
+ writes with their clock change
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,7 +97,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-submit-clk-parent-abort-v1-v6-5-711ca1c55cfa@gmail.com>
+Message-Id: <20261228-submit-clk-parent-abort-v1-v6-6-711ca1c55cfa@gmail.com>
 References: <20261228-submit-clk-parent-abort-v1-v6-0-711ca1c55cfa@gmail.com>
 In-Reply-To: <20261228-submit-clk-parent-abort-v1-v6-0-711ca1c55cfa@gmail.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
@@ -105,168 +105,233 @@ To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
 Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
  James Hilliard <james.hilliard1@gmail.com>, 
  Thomas Gleixner <tglx@kernel.org>, 
- Patrice Chotard <patrice.chotard@foss.st.com>, 
  Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Andrea Merello <andrea.merello@gmail.com>, 
- linux-arm-kernel@lists.infradead.org
+ Michal Simek <michal.simek@amd.com>, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.17-dev
 
-When a proposed rate is rejected before the timer saves its divider,
-ABORT can write a value left over from an earlier change. That changes
-the frequency of the running clocksource although the clock stayed at
-its old rate.
+A veto before the TTC has saved its prescaler can make ABORT overwrite
+the live control register with an earlier value. A rejected nested
+request can also overwrite the value needed by an outstanding change.
 
-Reserve the notifier state after validating the divider. Write it
-before a rate increase. On ABORT, undo the write only if this notifier
-made it for the same change.
+Validate the rate ratio and prescaler using local state. Reject zero
+rates before calculating the ratio. Save the original control register
+and input rate once this notifier has reserved the change. Restore the
+register on ABORT only if that PRE wrote the prescaler.
 
-Another notifier can adjust an upstream divider in PRE, leaving the
-timer input unchanged despite a faster parent. Remember the rate the
-prescaler covers. If POST reports a different rate, restore the saved
-prescaler for the original rate or calculate one for the actual rate.
+If another notifier compensates for a faster parent, the resulting
+input rate can differ from the proposal. On a matching POST, use the
+original rate and prescaler to scale to the actual input rate. Restore
+the saved register directly if the input stayed at its old rate.
 
-Hardware reparenting can send POST without PRE. Calculate its prescaler
-from the reported rate without using saved preparation state. Ignore
-a nested POST while an enclosing change still owns the preparation.
+For a standalone POST after hardware reparenting, scale the live
+prescaler using the old and new rates reported by that notification.
+Ignore a nested POST while an enclosing preparation is outstanding.
 
-Fixes: 171b45a4a70e ("clocksource/drivers/arm_global_timer: Implement rate compensation whenever source clock changes")
+Fixes: b3e90722f6f5 ("clocksource/cadence_ttc: Overhaul clocksource frequency adjustment")
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
 Cc: Thomas Gleixner <tglx@kernel.org>
-Cc: Patrice Chotard <patrice.chotard@foss.st.com>
 Cc: Daniel Lezcano <daniel.lezcano@kernel.org>
-Cc: Andrea Merello <andrea.merello@gmail.com>
+Cc: Michal Simek <michal.simek@amd.com>
 Cc: linux-arm-kernel@lists.infradead.org
 ---
- drivers/clocksource/arm_global_timer.c | 93 +++++++++++++++++++---------------
- 1 file changed, 53 insertions(+), 40 deletions(-)
+ drivers/clocksource/timer-cadence-ttc.c | 144 ++++++++++++++++----------------
+ 1 file changed, 70 insertions(+), 74 deletions(-)
 
-diff --git a/drivers/clocksource/arm_global_timer.c b/drivers/clocksource/arm_global_timer.c
-index 5e3d6bb7e437..237660661116 100644
---- a/drivers/clocksource/arm_global_timer.c
-+++ b/drivers/clocksource/arm_global_timer.c
-@@ -50,7 +50,9 @@
-  */
- static void __iomem *gt_base;
- static struct notifier_block gt_clk_rate_change_nb;
--static u32 gt_psv_new, gt_psv_bck;
-+static struct clk_notifier_guard gt_clk_guard;
-+static unsigned long gt_old_rate, gt_prescaler_rate;
-+static u32 gt_psv_bck;
- static unsigned long gt_target_rate;
- static int gt_ppi;
- static struct clock_event_device __percpu *gt_evt;
-@@ -278,60 +280,71 @@ static int __init gt_clocksource_init(unsigned int psv)
- 	return clocksource_register_hz(&gt_clocksource, gt_target_rate);
+diff --git a/drivers/clocksource/timer-cadence-ttc.c b/drivers/clocksource/timer-cadence-ttc.c
+index 3c50d6892849..d8873b598ac4 100644
+--- a/drivers/clocksource/timer-cadence-ttc.c
++++ b/drivers/clocksource/timer-cadence-ttc.c
+@@ -82,8 +82,10 @@ struct ttc_timer {
+ 		container_of(x, struct ttc_timer, clk_rate_change_nb)
+ 
+ struct ttc_timer_clocksource {
++	struct clk_notifier_guard clk_guard;
++	unsigned long		old_rate;
++	unsigned long		prescaler_rate;
+ 	u32			scale_clk_ctrl_reg_old;
+-	u32			scale_clk_ctrl_reg_new;
+ 	struct ttc_timer	ttc;
+ 	struct clocksource	cs;
+ };
+@@ -234,6 +236,34 @@ static int ttc_resume(struct clock_event_device *evt)
+ 	return 0;
  }
  
-+static int gt_calc_presc(unsigned long rate)
++static int ttc_calc_clk_ctrl(unsigned long old_rate, unsigned long new_rate,
++			     u32 ctrl, u32 *new_ctrl)
 +{
-+	unsigned long div;
++	unsigned long low = min(old_rate, new_rate);
++	unsigned long high = max(old_rate, new_rate);
++	unsigned long factor;
++	u32 psv;
 +
-+	if (!gt_target_rate)
++	if (!low)
 +		return -EINVAL;
 +
-+	div = DIV_ROUND_CLOSEST(rate, gt_target_rate);
-+	if (!div || div - 1 > FIELD_MAX(GT_CONTROL_PRESCALER_MASK) ||
-+	    abs_diff(gt_target_rate, rate / div) > MAX_F_ERR)
++	factor = DIV_ROUND_CLOSEST(high, low);
++	if (!is_power_of_2(factor) || abs_diff(high, factor * low) > MAX_F_ERR)
 +		return -EINVAL;
 +
-+	return div - 1;
++	psv = (ctrl & TTC_CLK_CNTRL_PSV_MASK) >> TTC_CLK_CNTRL_PSV_SHIFT;
++	if (new_rate < old_rate)
++		psv -= ilog2(factor);
++	else
++		psv += ilog2(factor);
++
++	if (psv & ~(TTC_CLK_CNTRL_PSV_MASK >> TTC_CLK_CNTRL_PSV_SHIFT))
++		return -EINVAL;
++
++	*new_ctrl = (ctrl & ~TTC_CLK_CNTRL_PSV_MASK) | (psv << TTC_CLK_CNTRL_PSV_SHIFT);
++	return 0;
 +}
 +
- static int gt_clk_rate_change_cb(struct notifier_block *nb,
- 				 unsigned long event, void *data)
+ static int ttc_rate_change_clocksource_cb(struct notifier_block *nb,
+ 		unsigned long event, void *data)
  {
- 	struct clk_notifier_data *ndata = data;
+@@ -241,88 +271,54 @@ static int ttc_rate_change_clocksource_cb(struct notifier_block *nb,
+ 	struct ttc_timer *ttc = to_ttc_timer(nb);
+ 	struct ttc_timer_clocksource *ttccs = container_of(ttc,
+ 			struct ttc_timer_clocksource, ttc);
 +	unsigned long rate;
-+	int psv;
++	u32 ctrl, new_ctrl;
  
  	switch (event) {
  	case PRE_RATE_CHANGE:
 -	{
--		unsigned long psv;
+-		u32 psv;
+-		unsigned long factor, rate_low, rate_high;
 -
--		psv = DIV_ROUND_CLOSEST(ndata->new_rate, gt_target_rate);
--		if (!psv ||
--		    abs(gt_target_rate - (ndata->new_rate / psv)) > MAX_F_ERR)
-+		psv = gt_calc_presc(ndata->new_rate);
-+		if (psv < 0 || !clk_notifier_prepare(&gt_clk_guard, ndata))
- 			return NOTIFY_BAD;
- 
--		psv--;
+-		if (ndata->new_rate > ndata->old_rate) {
+-			factor = DIV_ROUND_CLOSEST(ndata->new_rate,
+-					ndata->old_rate);
+-			rate_low = ndata->old_rate;
+-			rate_high = ndata->new_rate;
+-		} else {
+-			factor = DIV_ROUND_CLOSEST(ndata->old_rate,
+-					ndata->new_rate);
+-			rate_low = ndata->new_rate;
+-			rate_high = ndata->old_rate;
+-		}
 -
--		/* prescaler within legal range? */
--		if (!FIELD_FIT(GT_CONTROL_PRESCALER_MASK, psv))
+-		if (!is_power_of_2(factor))
+-				return NOTIFY_BAD;
+-
+-		if (abs(rate_high - (factor * rate_low)) > MAX_F_ERR)
 -			return NOTIFY_BAD;
-+		/* Increase the divisor before the clock speeds up. */
-+		gt_old_rate = ndata->old_rate;
-+		gt_prescaler_rate = max(gt_old_rate, ndata->new_rate);
-+		if (gt_prescaler_rate != gt_old_rate) {
-+			gt_psv_bck = gt_read_presc();
-+			gt_write_presc(psv);
-+		}
-+		break;
- 
+-
+-		factor = __ilog2_u32(factor);
+-
 -		/*
 -		 * store timer clock ctrl register so we can restore it in case
 -		 * of an abort.
 -		 */
--		gt_psv_bck = gt_read_presc();
--		gt_psv_new = psv;
+-		ttccs->scale_clk_ctrl_reg_old =
+-			readl_relaxed(ttccs->ttc.base_addr +
+-			TTC_CLK_CNTRL_OFFSET);
+-
+-		psv = (ttccs->scale_clk_ctrl_reg_old &
+-				TTC_CLK_CNTRL_PSV_MASK) >>
+-				TTC_CLK_CNTRL_PSV_SHIFT;
+-		if (ndata->new_rate < ndata->old_rate)
+-			psv -= factor;
+-		else
+-			psv += factor;
+-
+-		/* prescaler within legal range? */
+-		if (psv & ~(TTC_CLK_CNTRL_PSV_MASK >> TTC_CLK_CNTRL_PSV_SHIFT))
++		ctrl = readl_relaxed(ttc->base_addr + TTC_CLK_CNTRL_OFFSET);
++		if (ttc_calc_clk_ctrl(ndata->old_rate, ndata->new_rate, ctrl, &new_ctrl) ||
++		    !clk_notifier_prepare(&ttccs->clk_guard, ndata))
+ 			return NOTIFY_BAD;
+ 
+-		ttccs->scale_clk_ctrl_reg_new = ttccs->scale_clk_ctrl_reg_old &
+-			~TTC_CLK_CNTRL_PSV_MASK;
+-		ttccs->scale_clk_ctrl_reg_new |= psv << TTC_CLK_CNTRL_PSV_SHIFT;
+-
+-
 -		/* scale down: adjust divider in post-change notification */
 -		if (ndata->new_rate < ndata->old_rate)
-+	case POST_RATE_CHANGE:
-+		if (clk_notifier_complete(&gt_clk_guard, ndata)) {
-+			/* POST reports the actual rate, which can differ from PRE. */
-+			if (ndata->new_rate == gt_prescaler_rate)
-+				break;
-+			if (ndata->new_rate == gt_old_rate) {
-+				gt_write_presc(gt_psv_bck);
-+				break;
-+			}
-+		} else if (clk_notifier_is_prepared(&gt_clk_guard, ndata)) {
-+			/* A nested POST must not consume the enclosing preparation. */
- 			return NOTIFY_DONE;
+-			return NOTIFY_DONE;
 -
 -		/* scale up: adjust divider now - before frequency change */
-+		}
-+
-+		/* Hardware reparenting can also send POST without PRE. */
-+		rate = ndata->new_rate;
-+		psv = gt_calc_presc(rate);
-+		if (psv < 0) {
-+			pr_warn_ratelimited("global-timer: cannot compensate for %lu Hz\n", rate);
-+			break;
-+		}
- 		gt_write_presc(psv);
+-		writel_relaxed(ttccs->scale_clk_ctrl_reg_new,
+-			       ttccs->ttc.base_addr + TTC_CLK_CNTRL_OFFSET);
++		ttccs->old_rate = ndata->old_rate;
++		ttccs->scale_clk_ctrl_reg_old = ctrl;
++		ttccs->prescaler_rate = max(ndata->old_rate, ndata->new_rate);
++		/* Increase the divisor before the clock speeds up. */
++		if (ttccs->prescaler_rate != ttccs->old_rate)
++			writel_relaxed(new_ctrl, ttc->base_addr + TTC_CLK_CNTRL_OFFSET);
  		break;
 -	}
--	case POST_RATE_CHANGE:
++
+ 	case POST_RATE_CHANGE:
 -		/* scale up: pre-change notification did the adjustment */
 -		if (ndata->new_rate > ndata->old_rate)
 -			return NOTIFY_OK;
--
++		if (clk_notifier_complete(&ttccs->clk_guard, ndata)) {
++			if (ndata->new_rate == ttccs->prescaler_rate)
++				break;
+ 
 -		/* scale down: adjust divider now - after frequency change */
--		gt_write_presc(gt_psv_new);
+-		writel_relaxed(ttccs->scale_clk_ctrl_reg_new,
+-			       ttccs->ttc.base_addr + TTC_CLK_CNTRL_OFFSET);
 -		break;
--
++			/* Scale from the original prescaler, not PRE's temporary one. */
++			rate = ttccs->old_rate;
++			ctrl = ttccs->scale_clk_ctrl_reg_old;
++		} else {
++			if (clk_notifier_is_prepared(&ttccs->clk_guard, ndata))
++				return NOTIFY_DONE;
++			/* Hardware reparenting can also send POST without PRE. */
++			rate = ndata->old_rate;
++			ctrl = readl_relaxed(ttc->base_addr + TTC_CLK_CNTRL_OFFSET);
++		}
+ 
++		if (ndata->new_rate == rate) {
++			new_ctrl = ctrl;
++		} else if (ttc_calc_clk_ctrl(rate, ndata->new_rate, ctrl, &new_ctrl)) {
++			pr_warn_ratelimited("TTC: cannot compensate for %lu Hz\n", ndata->new_rate);
++			break;
++		}
++		writel_relaxed(new_ctrl, ttc->base_addr + TTC_CLK_CNTRL_OFFSET);
++		break;
  	case ABORT_RATE_CHANGE:
 -		/* we have to undo the adjustment in case we scale up */
 -		if (ndata->new_rate < ndata->old_rate)
 -			return NOTIFY_OK;
 -
 -		/* restore original register value */
--		gt_write_presc(gt_psv_bck);
-+		if (clk_notifier_complete(&gt_clk_guard, ndata) &&
-+		    gt_prescaler_rate != gt_old_rate)
-+			gt_write_presc(gt_psv_bck);
- 		break;
+-		writel_relaxed(ttccs->scale_clk_ctrl_reg_old,
+-			       ttccs->ttc.base_addr + TTC_CLK_CNTRL_OFFSET);
+-		fallthrough;
 -	default:
 -		return NOTIFY_DONE;
++		if (clk_notifier_complete(&ttccs->clk_guard, ndata) &&
++		    ttccs->prescaler_rate != ttccs->old_rate)
++			writel_relaxed(ttccs->scale_clk_ctrl_reg_old,
++				       ttc->base_addr + TTC_CLK_CNTRL_OFFSET);
++		break;
  	}
  
  	return NOTIFY_DONE;
+@@ -339,6 +335,7 @@ static int __init ttc_setup_clocksource(struct clk *clk, void __iomem *base,
+ 		return -ENOMEM;
+ 
+ 	ttccs->ttc.clk = clk;
++	ttccs->ttc.base_addr = base;
+ 
+ 	err = clk_prepare_enable(ttccs->ttc.clk);
+ 	if (err) {
+@@ -357,7 +354,6 @@ static int __init ttc_setup_clocksource(struct clk *clk, void __iomem *base,
+ 	if (err)
+ 		pr_warn("Unable to register clock notifier.\n");
+ 
+-	ttccs->ttc.base_addr = base;
+ 	ttccs->cs.name = "ttc_clocksource";
+ 	ttccs->cs.rating = 200;
+ 	ttccs->cs.read = __ttc_clocksource_read;
 
 -- 
 2.53.0
