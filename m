@@ -1,77 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798507597;
-	b=e6HEOjGfHd0OSB/87w98ho3VH183IPc4QOoUWl05qVncPMhAx/s2V56DMuvjAUqTKewX
-	 nYRlFafFE8pGCTxYmlrj7ufhHc5K6e3WY/3KUXdydInuyiciEZt2mZhegmJpeZ6r3Ixqf
-	 oY4wM8PW3rHTd6HQtIXqU1l5lcJBZLXiAa77WcTfg9hTmjf8UIx7LQ9fPPR7YEKeWhiKH
-	 Jqw0U+r7XHapiufEYk8gho/5cs7ZF7BnJ+JnkZ8f33j2EYkG5q6Eta2tETPEBkS/ypQIb
-	 ogVv+24vSOkPjfiYRm5WkL/HrcQ5yXvsseEBFaPKWGDIpFL3GaXRHVN9NlZpXEJ8tcg==
+	t=1798507811;
+	b=xWh99QngSeVnh9Rjq6f5MByxbtpZecwGp2b+XtcbUrpvClFac2aBRTMdi01Smhnr9oPr
+	 lw8kbd+m6wFOGLMspqB/pawNjyrAlMSTokbVR4D4C+LB3BdPpORh0SPVSKLiFNfkdkeAy
+	 BkKDOhXnX55NX/zq4pyY+0NQ0e//3Q9wyh3ZYEzZlhehZ34Yd/G/Y30mp5/8rs2Q4Xh6R
+	 QvoFWGmoi02w53iJvUwvwWJB3icfmAM5/IJUPVJR1xOu3bm9lalZlzWDV70bVE7bzOgOj
+	 4fhZjLtZ/WciW3KvGlAL0dRaOTJfKBfWeSKhfCdEuQI9obD80xb9kzOzHS3X2qixugA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798507597;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:Sender:
-	 X-CM-SenderInfo;
-	bh=FwQpf/wr3VgpJkglKWQ61EOrm4sIBJWlgHs4z4/VoWU=;
-	b=mbsJe8nFPE8XRJPWYSqHtAcdXEMSPywpnP9FCOxc7PTYN1n5BgksNUAJQ1YORmoy32iB
-	 gE158V3VxtWT8vJ+z1+NsIRvfmk0CUc6/MDbR5ONF7DiaYeVIQGnNK+XnMh/djWm7A33y
-	 hbwp33v2SzMmG77YOcDfYSy2tUmO8BrLWE39MUcheHktKBPfMvvqS9z6ltJQiGfNBmOwZ
-	 sMBkRDFMOhxaxiGDEKeHe2LT/LM+1j/AhvaRPzXvoSJ99N6Ps67aj2058e7egJ5jhZ6F2
-	 xuF13pkFzvJil9r81NGdrK0jccrfue4JSlpsfi8I0pi9AtNIQjN2w7zdqt4hOIAbw8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798507811;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=QgvGsvv7eRkXMToIY4N9ihTrFFV+ZkAZTWc72JMZut0=;
+	b=kEIfSxbzqy70BbhhNDtytV+CIbuq6aOUdVmsdq/ZSjsR9YyA6OlsllwBwzmxawElyD1P
+	 9AYtUtShoQ0iQYS/i1OsMasH0nhcjvE3SDwo8ftK62bpU8KnIPyciWF/2IfVtZRdrDf6w
+	 PNZJf2OcVP3q4xPPuhCp0jrIZFWvv5MVF/o1esDOBPxkH31It2/rH5Ls4nQWFrrtwTnqm
+	 wXzmkmUJAHlx3CEGmAozZ5WCXOjhVXerH71OKOiXjVDFBBEAVSxycHYlYZ39aLdlsZt4D
+	 1lGsRZS7PWQg5Y7okmJA8I3YlDrjLOGHcCh7PXWxPRgElQFcgsBpAI3OQ3uSftJaceA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GxytB8ZB;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3D4yRc8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB32606A31F;
-	Tue, 29 Dec 2026 01:26:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EB32606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C00A606A689;
+	Tue, 29 Dec 2026 01:30:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=GxytB8ZB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version:
-	Content-Type; bh=FwQpf/wr3VgpJkglKWQ61EOrm4sIBJWlgHs4z4/VoWU=;
-	b=GxytB8ZBzmzsUeJ2Kut6GC+1Lfkphw5+4TId1NLvY3A/HzmBoIeyJ/0PpQPFbD
-	lw9/Xgw9AjQKuKKI6weVqULokbikycgaRdLn0oFg16aO8nGe0M+KEdcHwpQFZ9UO
-	6i98DJGgNq6w+j/T8Jb/tZ8Z+PQ3tpmJeVdOouPZxFJB0=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wDHpiMPDDNrqdHqRw--.21950S2;
-	Tue, 29 Dec 2026 09:25:40 +0800 (CST)
-From: Yongxin Yang <yangyongxin@kylinos.cn>
-To: Dave Jiang <dave.jiang@intel.com>,
-	Davidlohr Bueso <dave@stgolabs.net>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	Alison Schofield <alison.schofield@intel.com>,
-	Vishal Verma <vishal.verma@intel.com>,
-	Ira Weiny <iweiny@kernel.org>,
-	Dan Williams <djbw@kernel.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Priyank Rathod <rathodpriyank@google.com>,
-	Richard Cheng <icheng@nvidia.com>,
-	Tony Luck <tony.luck@intel.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Hanjun Guo <guohanjun@huawei.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Shuai Xue <xueshuai@linux.alibaba.com>,
-	Len Brown <lenb@kernel.org>,
-	Li Ming <ming.li@zohomail.com>,
-	Robert Richter <rrichter@amd.com>,
-	Ben Cheatham <benjamin.cheatham@amd.com>,
-	linux-cxl@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v12] cxl/core: Create EINJ debugfs files when EINJ is initialized
-Date: Tue, 29 Dec 2026 09:25:35 +0800
-Message-Id: <20261229012535.596928-1-yangyongxin@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261215024813.710553-1-yangyongxin@kylinos.cn>
-References: <20261215024813.710553-1-yangyongxin@kylinos.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X3D4yRc8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 495D81F000D9;
+	Tue, 29 Dec 2026 01:30:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798507811;
+	bh=QgvGsvv7eRkXMToIY4N9ihTrFFV+ZkAZTWc72JMZut0=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=X3D4yRc8C6udsMdy3s2o7lkWYoKNn8v44eC4J0d9uGm+hzdwyMZdyVQXktDCQPzWo
+	 8onVl+zjZ7CTvbpgOqNFuqjeEZn3wylNnKA361Pt1/jD7lyrWu3Vdj1aiGCxgaD3bq
+	 XvozBN85Vimtt27Sdk/AodJaxGSuduJB3BoY9+iNx3BB1K9TQ8RQDZvfEjps1r9jPI
+	 2gNaHqfstkIcialQtlX8tn0eOhHl6A/2xc03fXyOnw+t8p2rVZ4fQC+QomkV2PYV+l
+	 DySH31oSivs3odAch5VNwWdyi/DGOCs8kNabyiS133i7t3IDTb7kYa+RzB8jTR2rz+
+	 SyC4+GWVdBT1w==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3E231393106A;
+	Tue, 29 Dec 2026 01:30:11 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,33 +53,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDHpiMPDDNrqdHqRw--.21950S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7Jw4UKrWfuFyxtryUJry7Wrg_yoW3GrXEv3
-	W0yrWDKw4I9FWxZayxWryDXrZYka10q34UWry5Ary3KFWfAa4xJwn7Zas7Ww18GrWq9r98
-	Jrs8tw47Ar1UujkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IUjyCJPUUUUU==
-Sender: yang_yongxin123@163.com
-X-CM-SenderInfo: 51dqwsp1rqw5tlqrjji6rwjhhfrp/xtbC5BSvTWszDBSXegAA3-
+Subject: Re: [PATCH v6 0/3] net: atlantic: AQC113: Fix regression on Apple
+ silicon systems
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179850781003.2102887.9203464171911293176.git-patchwork-notify@kernel.org>
+Date: Tue, 29 Dec 2026 01:30:10 +0000
+References: 
+ <20261217-net-atlantic-aq113-apple-l2-filter-slots-v6-0-5bbdd0c695f1@jannau.net>
+In-Reply-To: 
+ <20261217-net-atlantic-aq113-apple-l2-filter-slots-v6-0-5bbdd0c695f1@jannau.net>
+To: Janne Grunau <j@jannau.net>
+Cc: sukhdeeps@marvell.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
 
-Hi Dave, Davidlohr,
+Hello:
 
-A gentle ping on v12.  Priyank reviewed it on Dec 17 and gave his
-Reviewed-by; his only comment is a non-blocking nit about moving
-debugfs_lookup() below the RCH/root-port check in
-cxl_debugfs_create_dport_dir(), which I can fold into a v13 if you
-prefer.
+This series was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-I noticed the series wasn't in the cxl-for-7.5 pull.  Is it on your
-radar for 7.6, or could it still make a 7.5 follow-up?  It still applies
-cleanly to current linux-next (20261221).
+On Thu, 17 Dec 2026 12:22:21 +0100 you wrote:
+> Hej,
+> 
+> commit 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART, L2 filter
+> slot, MAC address") broke data transmission on Apple silicon systems
+> with integrated AQC113. The commit uses the queried filter caps from the
+> firmware which may result in using L2 filter slots starting from
+> `l2_filters_base_index`.
+> hw_atl_b0_hw_packet_filter_set() is not aware of this change and enables
+> /disables L2 filter slots starting from index 0. When the firmware
+> reported `l2_filters_base_index` is high enough (9 on Apple systems) it
+> will likely disable the L2 filter for the NIC's own MAC address
+> resulting in a complete loss of data transmission.
+> Another issue is that the number of available L2 filter slots might
+> smaller than AQ_HW_MULTICAST_ADDRESS_MAX (32). This is the case on Apple
+> systems with `l2_filter_count` == 29. To avoid -EBADRQC when L2 filters
+> run out use a field in struct aq_hw_s set in aq_hw_ops.hw_reset()
+> instead of AQ_HW_MULTICAST_ADDRESS_MAX.
+> 
+> [...]
 
-For context, the patch fixes the built-in case where cxl_core_init()
-runs at subsys_initcall and einj_init() at device_initcall, so the
-is_initialized() check in the debugfs setup always reads false and
-einj_types is never created (Fixes: 8039804cfa73).
+Here is the summary with links:
+  - [v6,1/3] net: atlantic: AQC113: Clamp L2 filter count to [1, 38]
+    https://git.kernel.org/netdev/net/c/0e6bcff38557
+  - [v6,2/3] net: atlantic: AQC113: Limit multicast filters to available slots
+    https://git.kernel.org/netdev/net/c/62474d2ef147
+  - [v6,3/3] net: atlantic: AQC113: Fix hw_atl2_hw_packet_filter_set for L2 filter base index > 0
+    https://git.kernel.org/netdev/net/c/0e511b1b7113
 
-Thanks,
-Yongxin
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
