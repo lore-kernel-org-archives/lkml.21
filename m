@@ -1,112 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798559414;
-	b=EF08UJpDX6H0oha84pOLv9guA1XNz3QWA9GNnnJt5ypt+lH7yBcIGdyLzG/QC2dm/9G8
-	 WpFhrnDz1LpWGFRs2VPJ+U7FQbxb/a1saJuvEGZ3LuTZ/L7BYsZOkUBpm49n+WDYU4Zq3
-	 QCrU/rYS0u4sfDD1osgob/yeWCZIUkwFzVQk+uroyWcPUhPGeGsspU7FM3AQD07+6OsMM
-	 7BRR91ne4pxuXFjJ/uTacsVW6CL+elg7ZG9XfKSjadd/o/1mAflYqY+PcT68mUzD3bq56
-	 5zCoo3xd934TREJzf5g5QnKA+cXz96BzjBICjMydpSokEhPBAmV+EpjquBeYL9iSJtw==
+	t=1798559415;
+	b=l7OmdtoqPJwDLqppdOqSurxhDMFxmwYmWKIqx56sKrLzPDL973IrYATp+YDU4QWa/a6b
+	 7sbUipCkowubxQiUodvOYQJy/iDp/+FuFTPx9vIoVsJp18P5EbENwz1RdNrkkFjZAEckO
+	 GmhGgDuI4V83e0t47LtQcmgE5juQm6s7IDqs1/7MC+nHWBO4U4XtfU9mEwIOsRvT/LqOi
+	 l4eDOG+Mt3Ckw4O4Mn3fc03QqOz9ajDLCvbFMhfHVCtdS4uDJ0DwAJTEhsPRHXq6rnYe/
+	 XHK6atP8nxxD0yOnjfeiO84FwpMu2LqrK4vo3HlHG+zQO3besBeH/hl7O4PLl9eZrVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798559414;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=CtcqpTyJby1HtZPK5yKzvjGVEfE7UNlL/LYuE/aPjIA=;
-	b=gX3itQUYtz31WJDaUWuzcYof7HsDvjeWewGSyO92mvDbGBJzqp8RwQ64LZxXtehV/y3O
-	 TjCa/1i45/x783zcwDimFv3CMJhoxpgEBok/EMT7V9JKG/LcqsgWR/bjPYMFtdDHRx1hB
-	 a7YQWYoSabUv5IQwh6W2xCvmUBNV6OHqGNJmrYen6HecPBOFbT+l/A4uE+d8rP4ZWQ2tt
-	 p9JI0R3XH63y8G0jR2N+m4XcFdVHIKlP9cvMAfdOY9R1UXbOMh/g8sdCmxbJGA6gazA5K
-	 H48wk8eGoVCjx8M/JqEwMKa08Z108kJ6PjhGR1xdjqmqnKr5j9E68pILfJUIewLuctA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798559415;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=P9JeUTq5dSoHOD5LLo9U2a22vCW++RDSuwVAzRwaTn8=;
+	b=cEp1QjyH/z5rtv8IuD64eSZFZIyoNDXBzvaNuoBH6FNUOHW9B6/zDb/NnCGoD+7PqQfP
+	 J48mrcWOSb7MB5uFVbx26l2vYUlLj7/GGc1PHNVKeQwxQ6KCnynS+SGThfIFNk5T4fEmz
+	 iG8Mf6SEl3oNk1ttcmeYReSL/VmTaB/hONYCLHKe38ErJWIXcXGw0J8BWOYPPQrwIKKDh
+	 Pppei/AitlGI+Kg/7yo+l+27l7hsDfrC1xwz3GTsKghWQV6Tovp9KSbcTZYZ5ZlgDMqog
+	 mmaXSpXCSGc17gTDtg/zEUdxCgfUXcuF66TnKjmAabKnPYvRkMh+9hfapVhdpX4g3Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SuaXKcod;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CH1ZT7t7;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q5iW+DgD;
+	arc=none smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 086DC606A682
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 15:50:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 086DC606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE31F606A68B
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 15:50:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE31F606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SuaXKcod;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CH1ZT7t7
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTFUtiS571156
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 15:50:11 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	CtcqpTyJby1HtZPK5yKzvjGVEfE7UNlL/LYuE/aPjIA=; b=SuaXKcod1Aye6i73
-	SQcIknWGZVU0gktPPqQxMaQTLlEzv5YxcLhj/Py6zrdSbZKMtt7ES96kapZrZHJY
-	L39ckVxcW5knx9tqDAQG3SoZHBGcFyM4Pl2yl7HyCtBbC7O7sLBXPGPbjITEr3W1
-	X69eykUzaJeAhmGtlwrhFtT39StSMgiSWUhBljll2NVwVKqQAHr/7LsRYeizRhsU
-	XMjm2baYGM3JOflp2uNB2HbCxP3Qe6nGwX5vy8A5ycbOQ744bRD8Ne77lHooHGxY
-	MPShEhgirsdro+JUxYK/EITWGuXXWjNutuAmxf4zMdE37vnt4z6ITXsTb1ejdzLy
-	aT6WlA==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jve9x89yb-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 15:50:11 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3bc73849f6fso2170620a91.3
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 07:50:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q5iW+DgD
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c56b64846dbso1153428466b.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 07:50:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798559410; x=1799164210; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CtcqpTyJby1HtZPK5yKzvjGVEfE7UNlL/LYuE/aPjIA=;
-        b=CH1ZT7t7P6i9HCWSfD3xFtovdu+Y9yC6VRIVAn/6/cxwP1FzJnGheLKs7nov+T7ue6
-         JxxaeQQFXPTriBiH7IiPl3VfGT/aF1ZAYmP18bJ+JiD3K3ac0YFaRCv/nkvQ63MJhSj4
-         byegUoRwkTg73Dv4nd3jxzIzWAjXw+ZvkTMMh3LlX7XEIFmDcFWuzWagIFvKLKjBfe7x
-         QbJquUeWp5qfJcXn3ob2jwpSjI8FwFz1cB8uukLsdMCKxBVmdbhwhNDYiXxpdTyoTy6o
-         3K+zuffIL1+JdTgC3DJQ+4ZSDQIN/rfV6WoHee3Qp1NAtPxXLoIl8RgHZRK1qtSXligH
-         5k6w==
+        d=gmail.com; s=20260707; t=1798559413; x=1799164213; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=P9JeUTq5dSoHOD5LLo9U2a22vCW++RDSuwVAzRwaTn8=;
+        b=Q5iW+DgD3vH+f+GkTiMSjE1VigJcno0pByjsmmvsVPrvz3b2yzJkh1En5a7hS58OwZ
+         AE8MJYgq/LxpfqTJChGCI0Xz5KMAQOgpl8h1/U65i4XC58dKTFTxOtUy4OnBTaJjkQ6X
+         pHabdUmWBketLS/yuwB+00UIvR86fKJV9XPRMjHlVWY4o/K3+oBfZI/As6sbfdCmHPeV
+         8xOv2Z4y91qR4v5apk4WBO4EB08+1dT0jidB1mHTAOECdhCaoyw8Sx4tuKSrob4fwVNF
+         XV6L/dcKpJqn1KAD4XrDQcxNfv1kEAebr99Sre19L55ubb5BGqXoK9klzWkOISwnRbbP
+         cokA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798559410; x=1799164210;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CtcqpTyJby1HtZPK5yKzvjGVEfE7UNlL/LYuE/aPjIA=;
-        b=q5IqluXCJyah7NiIfC3ZBlrFSP20mIASsQQnkfh0bRh+arYABM31qrsFtKWiRHZ6Yo
-         ndklZx3jrhZl2KKY14Akn+JiXT2aK9P0yRcJ4W4AXeiWCZ4JXvwnP840U+hyT6EPdGUd
-         iBE3LfCMuoCbh4n56wGlFQCjpRr56dfMuyW4kPgaZK+bh8xUGreHoE6C2lNtG8b+oTWT
-         VRPwR54nO3hV4I7BgMqJgs57r2AwFpQPPQpKe3BEfXVS/H1KdqZFSNC176FT65puYXI4
-         FncThKuJ2E6MCYFmxFuLBB8LL9xtIfx1Xl9odYpKUbDhRGVv+4971nuPJEgxGIhuReNK
-         Enlw==
-X-Forwarded-Encrypted: i=1; AL+hErG3se+2JkkLc/MqzCMr6OACwnw/bKrjZtWyCtUBy5r4AzgOez61S3HCteaa4ICUtBvjVbQYwqqKAJhAU7E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFRT7lyjUeqFXQ5sTbFp5J16L5ghBVlDtd1hQefqXut71cFINr7
-	qD7RGKSyVscBiOVoWjG0OZQjMQ1rkyuRd9S/C9fSy/TtAd+Am1MI8zk2NgBTn8NccnVEe9oHby/
-	v3PLeJ7TRNh04tTPETLpZnpxDHMKPHtonJpvajDE+MFjPFSVAPfwsyGue37fjjxS86ms=
-X-Gm-Gg: AZFdTZfI66OKcy0ORHpEprI1LnygJr2+hcfHCWPCPV5OzgQgN98smfsL5eXnIB5kekA
-	/l5rlkjMWQaFIgCp/1tS6E+o1Rs6ty3sJZCAZ5p3fNefcHW2ulxlAxouf5LVIgq0FQDjxRVPK9W
-	O4ziItOOZ/GpK+c3wzXwJuv7ka/CXEhDpTws/xUEaeR4cD7wjgwOZthfSEs9qvOE5nRz7TuJFxt
-	8G/1K/ZVE1SPikn+zctcfbQkAOGJvqYeoyVFaT9AqUO3UqMI2OCZLrtaiCZu9TUTX1557Z+nNvJ
-	2ToFB5Onr22x6hVZ23E2U+3Uv4QQATmRN9Le2XY9ugApevxT5cyGwPj9zaOnyLLKx5Pc9Yt6z98
-	8dObr48BVCf5RGfbTM8AE+mJH7lTcqt33VIIRG3djGCPixWflx8lAvj8tns4QCo1mygB725Bhj7
-	yRT5q0k4BqCQ==
-X-Received: by 2002:a17:90b:4ad0:b0:3bb:734d:912f with SMTP id 98e67ed59e1d1-3bbbb48b4b1mr18532721a91.15.1798559410201;
-        Tue, 29 Dec 2026 07:50:10 -0800 (PST)
-X-Received: by 2002:a17:90b:4ad0:b0:3bb:734d:912f with SMTP id 98e67ed59e1d1-3bbbb48b4b1mr18532682a91.15.1798559409580;
-        Tue, 29 Dec 2026 07:50:09 -0800 (PST)
-Received: from hu-mahap-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7a433861sm49368658a91.17.2026.12.29.07.50.04
+        d=1e100.net; s=20260707; t=1798559413; x=1799164213;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=P9JeUTq5dSoHOD5LLo9U2a22vCW++RDSuwVAzRwaTn8=;
+        b=tn2GMxlMjSZ4qD2TBTUFChuD4mm0PX+JpfpRn5Hl1+DnWkqHAGjU5j3Ju+tbIYukud
+         PPmPAtRnsnqlV0DyhkAbKOzIAOm0+QAetw7Xc64lS2k+GjekLxq2TCkNHzZlMvetGCV7
+         1ALsF9Wgf1554o8s2711FW9TN43OkAYk1HRFKHT9cRv4dUcPLFgLnJ8wwa158E4yGu2a
+         kRPwJx1N91lZ4WkWES1P4zFBGtvmqPerKhaEIyfsPWmEmux3f23vbn0PkWDLeaTSO1vc
+         l9ZwRazhAWYNoKwQX8Aa4MclCQgilGZBSmtvq4vWiGNAbSfvGOZ/Rn6qUMh/Cy71BpgN
+         Gphg==
+X-Forwarded-Encrypted: i=1; AL+hErHzt63eHtmorJFy76jvYCGGr0LirJ0fH5zvH3uZ2RZtX5abL3XYMj4bsysaYJYZvyGgapVgJ7vyX26eI/E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEUvwzKfC7I+DFjo6TwncK2F6T/vlRxR5KiXmURJNoppS9rlzFI
+	Wyjkr5xENgRYPWlIMcHilf27e/i7PvTm0jVfpx+DyvtEnV8QBttoQJFV
+X-Gm-Gg: AZFdTZf5lMDeg9HROAx54C9YWM9g4tvyfh5YSyso8PoD5kn7i5U3QmOUfcsL0bkzyrv
+	w8i4++r4Aw4BmhFcGYOV+wU2TlNvsC66AI8oG1R49WyB01H6cYv31ej9ku7Xijpwiz6yhWFd89r
+	N5OLI8ZGYdn+mj5tgC/TIW+1cFKg1omX4yUW7Ift7ug3lgYQVx+m7DOt5bkwbFpHAK6V26yiXYF
+	Qi4siO86UBbhULtsT1RFhSUbji1mIs5CxlKgIYCM8/jOaVpuTyxVGkfmJhMM5/O3kSeCfNiEsaC
+	4YQShuZ1KOu0WEcWcOxNPY82TNSCNmZ1EasbFEknN0x7T+GkNXnUpmDLgqjvroatSaW6shXzysu
+	ySwZQg9ns8gB5v+Glv/DLkGriuasKko8ksPzGIVxBrKrUs0bs9cEZyAz/uVao3aYXsbY4554DUJ
+	Kt8kIRPe+gXmCphbrunG51j0e7tL9+yKRPiVhsC4beIz/quWJpw8MgpxpPrGRCuh3sAdvuCeDPG
+	MV/gluoxt0RhBksFNJfiGKLfb8V6kZ9YiHTT7e8657DKBQQD4T0OWG+RVchg2TYNf19hELsnyaL
+	AwQCuGVolBZbxnIWoTj7DME/p30MWjQYnNJzOPK7G+9jj6b43cPFvOJ6x387tcp0zco8L2aKw/K
+	Lf5Zyqo8Katur2HEkfGb6CG8bpIDiNm3I0A==
+X-Received: by 2002:a17:907:ea6:b0:c59:b492:fe78 with SMTP id a640c23a62f3a-c59ea7f8778mr1420592366b.13.1798559412950;
+        Tue, 29 Dec 2026 07:50:12 -0800 (PST)
+Received: from arch-btw.tailf950c7.ts.net ([2001:861:6694:f720:d072:fc40:ecbf:7b2d])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a43eb7dsm889786766b.9.2026.12.29.07.50.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 07:50:09 -0800 (PST)
-From: Mahadevan P <mahadevan.p@oss.qualcomm.com>
-Date: Tue, 29 Dec 2026 21:19:25 +0530
-Subject: [PATCH v5 6/6] drm/msm/dpu: remove max_mixer_width from catalog
+        Tue, 29 Dec 2026 07:50:12 -0800 (PST)
+From: Mohamed Bekheira <moha.bekh.pro@gmail.com>
+To: Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Muchun Song <muchun.song@linux.dev>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Harry Yoo <harry@kernel.org>,
+	Hao Li <hao.li@linux.dev>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Tejun Heo <tj@kernel.org>,
+	cgroups@vger.kernel.org,
+	linux-mm@kvack.org,
+	bpf@vger.kernel.org,
+	sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/1] mm: memcg: kmalloc_nolock() can release a dying memcg under a runqueue lock
+Date: Tue, 29 Dec 2026 16:49:54 +0100
+Message-ID: <20261229154955.141199-1-moha.bekh.pro@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,538 +108,478 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-lm_fixes_final-v5-6-a8f2cdba78cd@oss.qualcomm.com>
-References: <20261229-lm_fixes_final-v5-0-a8f2cdba78cd@oss.qualcomm.com>
-In-Reply-To: <20261229-lm_fixes_final-v5-0-a8f2cdba78cd@oss.qualcomm.com>
-To: Rob Clark <robin.clark@oss.qualcomm.com>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Xilin Wu <sophon@radxa.com>,
-        Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-        Mahadevan P <mahadevan.p@oss.qualcomm.com>,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Jessica Zhang <jesszhan0024@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798559372; l=21845;
- i=mahadevan.p@oss.qualcomm.com; s=20250923; h=from:subject:message-id;
- bh=i3HeuoE8oW4gGVK5YQwe+kvSv/fO39iHmtC1glaZu14=;
- b=aiLyFLgPah+lwekEwrcgESLQvIbk/9XGeHC4j/cE0h69q4ibpYujoedMuc9fa7tqqaJvs5JKg
- bvzA/VLi3vYDu//OzgKhT5IiAPtYxe4eOB+w7axTVEF4+BRqu3wRJxH
-X-Developer-Key: i=mahadevan.p@oss.qualcomm.com; a=ed25519;
- pk=wed9wuAek0VbCYfkANx7ujIG4VY0XfCYrffFKPN2p0Y=
-X-Proofpoint-GUID: pzydpikCuLtXHy1IQiUEUC2nZLZVDVKw
-X-Proofpoint-ORIG-GUID: pzydpikCuLtXHy1IQiUEUC2nZLZVDVKw
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA2MiBTYWx0ZWRfX1e5/yheKSSYB
- IEXaWNS1G5tNlRXedJvEhHvWXEPptN5Fgvie11hHO0mRzjjr4dX8ptcoBY0miF36QI+F4RFf9hp
- /5NfRr90YBt8+Aujoe9Km11990692G/2+F5QzfQNNFb15SjJHmbTxdWa/RJTzsrEbVGmb9bJ6cg
- afGrvEjOEHT0xX78btDvqhPBWTkMemD+VVPk6ZfZRyimQMjAwGL12RyoDQ3pRmnE5dbasbdkN2Z
- lMOPKmCEFZfAla3SuThJoRIpHqzFnHqFR4FtVQAHnDTHSVp4oL32h57km9XvEnAvzpTGzUIAEhH
- 14MiLGSNpZXQIFNToBAr0Rt5rx8QVn10HIFsv2rK/4mBAFarj+0ZR0JDF5Df/UXPuqjy4xGO8Ij
- mKha4M2Zdfr/bJ5yren98YTHLo3amck3jmQY0Y4puNMYDjpXL3kbvqdIsiPgLBum7fiRC1nJUie
- 2OgduIVsV6KURB7THng==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA2MiBTYWx0ZWRfXwxIKI37pvb6E
- Azm9d6hKT38Lu4pppHxPDBcxGRtq7sB1f/IBQxK+saXzRhVECNL7hwNu8dsLiqfnikJ/TgbQ3oT
- z5fmDQsOy1EgWs+xIIxG6l+adUYdy8A=
-X-Authority-Analysis: v=2.4 cv=KYxHIgYD c=1 sm=1 tr=0 ts=6b33d6b3 cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=2ozZqoYnKbjh-iqN_wcA:9 a=QEXdDO2ut3YA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-29_03,2026-12-29_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 suspectscore=0 adultscore=0 malwarescore=0
- lowpriorityscore=0 clxscore=1015 impostorscore=0 bulkscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612290062
+Content-Transfer-Encoding: 8bit
 
-From: Jessica Zhang <jesszhan0024@gmail.com>
+Hi,
 
-Remove the now-unused max_mixer_width field from the HW catalog. It
-doesn't represent an actual hardware constraint.
+A sched_ext scheduler whose ops.running() creates BPF task local storage
+deadlocked a 24-CPU machine (v7.3.7) while Docker containers were being
+started and stopped. The BPF allocation goes through kmalloc_nolock()
+with the runqueue lock held and charges the map's memcg. The objcg stock
+refill then uncharges a page into the memcg stock. refill_stock() evicts
+another memcg there, and the css_put() of that slot is the last
+reference of an offline memcg (a container that exited with live
+sockets: its socket memory is charged and uncharged through the stock
+after rmdir). css_release() then queues a work item and try_to_wake_up()
+spins on another CPU's runqueue lock. Meanwhile that CPU waits for ours
+in sched_ext's switch_rq_lock():
 
-Signed-off-by: Jessica Zhang <jessica.zhang@oss.qualcomm.com>
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-[MP: rebased on msm-next; also drop the field from the milos,
- eliza and kaanapali catalogs added since v3]
-Signed-off-by: Mahadevan P <mahadevan.p@oss.qualcomm.com>
----
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_10_0_sm8650.h    | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_10_2_milos.h     | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_0_sm8750.h    | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_2_glymur.h    | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_4_eliza.h     | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_13_0_kaanapali.h | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_14_msm8937.h   | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_15_msm8917.h   | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_16_msm8953.h   | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_7_msm8996.h    | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_0_msm8998.h    | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_2_sdm660.h     | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_3_sdm630.h     | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_4_0_sdm845.h     | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_0_sm8150.h     | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_1_sc8180x.h    | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_2_sm7150.h     | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_3_sm6150.h     | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_4_sm6125.h     | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_0_sm8250.h     | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_1_sm7250.h     | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_2_sc7180.h     | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_3_sm6115.h     | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_4_sm6350.h     | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_5_qcm2290.h    | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_9_sm6375.h     | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_7_0_sm8350.h     | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_7_2_sc7280.h     | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_0_sc8280xp.h   | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_1_sm8450.h     | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_4_sa8775p.h    | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_0_sm8550.h     | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_1_sar2130p.h   | 1 -
- drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_2_x1e80100.h   | 1 -
- drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h             | 2 --
- 35 files changed, 36 deletions(-)
+  CPU 16 (rq lock held)                  CPU 15 (rq lock held)
+  __schedule                             __schedule
+   set_next_task_scx                      ops.dispatch
+    ops.running -> bpf_task_storage_get    scx_bpf_dsq_move_to_local
+     kmalloc_nolock                         switch_rq_lock
+      __memcg_slab_post_alloc_hook           raw_spin_rq_lock_nested (rq 16)
+       obj_cgroup_uncharge_pages
+        refill_stock -> drain_stock (v7.3.7)
+         css_put -> css_release -> queue_work
+          try_to_wake_up
+           raw_spin_rq_lock_nested (rq 15)
 
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_10_0_sm8650.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_10_0_sm8650.h
-index 2eef5f69832f..b7ec821c8f52 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_10_0_sm8650.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_10_0_sm8650.h
-@@ -8,7 +8,6 @@
- #define _DPU_10_0_SM8650_H
- 
- static const struct dpu_caps sm8650_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
- 	.max_mixer_blendstages = 0xb,
- 	.has_src_split = true,
- 	.has_dim_layer = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_10_2_milos.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_10_2_milos.h
-index 1aa8aea4e352..760936b71c71 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_10_2_milos.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_10_2_milos.h
-@@ -9,7 +9,6 @@
- #define _DPU_10_2_MILOS_H
- 
- static const struct dpu_caps milos_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
- 	.max_mixer_blendstages = 0x7,
- 	.has_src_split = true,
- 	.has_dim_layer = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_0_sm8750.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_0_sm8750.h
-index 3889eb8a5428..c01caa1e1889 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_0_sm8750.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_0_sm8750.h
-@@ -9,7 +9,6 @@
- #define _DPU_12_0_SM8750_H
- 
- static const struct dpu_caps sm8750_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
- 	.max_mixer_blendstages = 0xb,
- 	.has_src_split = true,
- 	.has_dim_layer = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_2_glymur.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_2_glymur.h
-index 280df25e0a40..5b00693ce7d8 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_2_glymur.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_2_glymur.h
-@@ -7,7 +7,6 @@
- #define _DPU_12_2_GLYMUR_H
- 
- static const struct dpu_caps glymur_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
- 	.max_mixer_blendstages = 0xb,
- 	.has_src_split = true,
- 	.has_dim_layer = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_4_eliza.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_4_eliza.h
-index b93d32888972..46f534ada638 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_4_eliza.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_12_4_eliza.h
-@@ -4,7 +4,6 @@
- #define _DPU_12_4_ELIZA_H
- 
- static const struct dpu_caps eliza_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
- 	.max_mixer_blendstages = 0xb,
- 	.has_src_split = true,
- 	.has_dim_layer = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_13_0_kaanapali.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_13_0_kaanapali.h
-index 85f455a9f29c..1fb53cd9ac15 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_13_0_kaanapali.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_13_0_kaanapali.h
-@@ -7,7 +7,6 @@
- #define _DPU_13_0_KAANAPALI_H
- 
- static const struct dpu_caps kaanapali_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
- 	.max_mixer_blendstages = 0xb,
- 	.has_src_split = true,
- 	.has_dim_layer = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_14_msm8937.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_14_msm8937.h
-index 4ff7b397f808..c9ec48b135c1 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_14_msm8937.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_14_msm8937.h
-@@ -7,7 +7,6 @@
- #define _DPU_1_14_MSM8937_H
- 
- static const struct dpu_caps msm8937_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_LINE_WIDTH,
- 	.max_mixer_blendstages = 0x4,
- 	.max_linewidth = DEFAULT_DPU_LINE_WIDTH,
- 	.pixel_ram_size = 40 * 1024,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_15_msm8917.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_15_msm8917.h
-index 1518c3d39ce8..af664c7accb5 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_15_msm8917.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_15_msm8917.h
-@@ -7,7 +7,6 @@
- #define _DPU_1_14_MSM8917_H
- 
- static const struct dpu_caps msm8917_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_LINE_WIDTH,
- 	.max_mixer_blendstages = 0x4,
- 	.max_linewidth = DEFAULT_DPU_LINE_WIDTH,
- 	.pixel_ram_size = 16 * 1024,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_16_msm8953.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_16_msm8953.h
-index 859a97e8c07e..bc8a108e5674 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_16_msm8953.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_16_msm8953.h
-@@ -7,7 +7,6 @@
- #define _DPU_1_16_MSM8953_H
- 
- static const struct dpu_caps msm8953_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_LINE_WIDTH,
- 	.max_mixer_blendstages = 0x4,
- 	.max_linewidth = DEFAULT_DPU_LINE_WIDTH,
- 	.pixel_ram_size = 40 * 1024,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_7_msm8996.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_7_msm8996.h
-index 67910a2f6880..e9770a3a453f 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_7_msm8996.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_1_7_msm8996.h
-@@ -9,7 +9,6 @@
- #define _DPU_1_7_MSM8996_H
- 
- static const struct dpu_caps msm8996_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
- 	.max_mixer_blendstages = 0x7,
- 	.has_src_split = true,
- 	.max_linewidth = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_0_msm8998.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_0_msm8998.h
-index 67c1463d3bd6..6fd2f202f7b3 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_0_msm8998.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_0_msm8998.h
-@@ -8,7 +8,6 @@
- #define _DPU_3_0_MSM8998_H
- 
- static const struct dpu_caps msm8998_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
- 	.max_mixer_blendstages = 0x7,
- 	.has_src_split = true,
- 	.has_dim_layer = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_2_sdm660.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_2_sdm660.h
-index 84344029819f..80de77b6cbc7 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_2_sdm660.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_2_sdm660.h
-@@ -7,7 +7,6 @@
- #define _DPU_3_2_SDM660_H
- 
- static const struct dpu_caps sdm660_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
- 	.max_mixer_blendstages = 0x7,
- 	.has_src_split = true,
- 	.has_dim_layer = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_3_sdm630.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_3_sdm630.h
-index ef5777aee587..bb889d56ea25 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_3_sdm630.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_3_3_sdm630.h
-@@ -7,7 +7,6 @@
- #define _DPU_3_3_SDM630_H
- 
- static const struct dpu_caps sdm630_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_LINE_WIDTH,
- 	.max_mixer_blendstages = 0x7,
- 	.has_src_split = true,
- 	.has_dim_layer = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_4_0_sdm845.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_4_0_sdm845.h
-index b608d2bb6d48..0e47fc3e9779 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_4_0_sdm845.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_4_0_sdm845.h
-@@ -8,7 +8,6 @@
- #define _DPU_4_0_SDM845_H
- 
- static const struct dpu_caps sdm845_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
- 	.max_mixer_blendstages = 0xb,
- 	.has_src_split = true,
- 	.has_dim_layer = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_0_sm8150.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_0_sm8150.h
-index 9729a65d3e3a..f0a7d6174002 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_0_sm8150.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_0_sm8150.h
-@@ -8,7 +8,6 @@
- #define _DPU_5_0_SM8150_H
- 
- static const struct dpu_caps sm8150_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
- 	.max_mixer_blendstages = 0xb,
- 	.has_src_split = true,
- 	.has_dim_layer = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_1_sc8180x.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_1_sc8180x.h
-index fb18de029e80..2d70802c7c3c 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_1_sc8180x.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_1_sc8180x.h
-@@ -8,7 +8,6 @@
- #define _DPU_5_1_SC8180X_H
- 
- static const struct dpu_caps sc8180x_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
- 	.max_mixer_blendstages = 0xb,
- 	.has_src_split = true,
- 	.has_dim_layer = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_2_sm7150.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_2_sm7150.h
-index 92a614686cb6..7d8a83282f80 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_2_sm7150.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_2_sm7150.h
-@@ -8,7 +8,6 @@
- #define _DPU_5_2_SM7150_H
- 
- static const struct dpu_caps sm7150_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
- 	.max_mixer_blendstages = 0xb,
- 	.has_src_split = true,
- 	.has_dim_layer = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_3_sm6150.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_3_sm6150.h
-index 87488d3ed95f..6dac4b8019b7 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_3_sm6150.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_3_sm6150.h
-@@ -7,7 +7,6 @@
- #define _DPU_5_3_SM6150_H
- 
- static const struct dpu_caps sm6150_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
- 	.max_mixer_blendstages = 0x9,
- 	.has_dim_layer = true,
- 	.has_idle_pc = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_4_sm6125.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_4_sm6125.h
-index 64be51e30159..5280a496277a 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_4_sm6125.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_5_4_sm6125.h
-@@ -9,7 +9,6 @@
- #define _DPU_5_4_SM6125_H
- 
- static const struct dpu_caps sm6125_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
- 	.max_mixer_blendstages = 0x6,
- 	.has_dim_layer = true,
- 	.has_idle_pc = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_0_sm8250.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_0_sm8250.h
-index 0e311d54ef18..87c88190e6d3 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_0_sm8250.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_0_sm8250.h
-@@ -8,7 +8,6 @@
- #define _DPU_6_0_SM8250_H
- 
- static const struct dpu_caps sm8250_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
- 	.max_mixer_blendstages = 0xb,
- 	.has_src_split = true,
- 	.has_dim_layer = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_1_sm7250.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_1_sm7250.h
-index dfa442c438b1..7179b69c006b 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_1_sm7250.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_1_sm7250.h
-@@ -11,7 +11,6 @@
- #define _DPU_6_1_SM7250_H
- 
- static const struct dpu_caps sm7250_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
- 	.max_mixer_blendstages = 0x9,
- 	.has_src_split = true,
- 	.has_dim_layer = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_2_sc7180.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_2_sc7180.h
-index d6f7ee24ca93..4109875e1cc2 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_2_sc7180.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_2_sc7180.h
-@@ -8,7 +8,6 @@
- #define _DPU_6_2_SC7180_H
- 
- static const struct dpu_caps sc7180_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
- 	.max_mixer_blendstages = 0x9,
- 	.has_dim_layer = true,
- 	.has_idle_pc = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_3_sm6115.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_3_sm6115.h
-index 20a2e9ff5cc9..7da39cb0866e 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_3_sm6115.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_3_sm6115.h
-@@ -8,7 +8,6 @@
- #define _DPU_6_3_SM6115_H
- 
- static const struct dpu_caps sm6115_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_LINE_WIDTH,
- 	.max_mixer_blendstages = 0x4,
- 	.has_dim_layer = true,
- 	.has_idle_pc = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_4_sm6350.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_4_sm6350.h
-index dd891703e35f..5bad15f4242b 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_4_sm6350.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_4_sm6350.h
-@@ -9,7 +9,6 @@
- #define _DPU_6_4_SM6350_H
- 
- static const struct dpu_caps sm6350_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
- 	.max_mixer_blendstages = 0x7,
- 	.has_src_split = true,
- 	.has_dim_layer = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_5_qcm2290.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_5_qcm2290.h
-index 7ae7530aa3b0..dae242521f99 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_5_qcm2290.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_5_qcm2290.h
-@@ -8,7 +8,6 @@
- #define _DPU_6_5_QCM2290_H
- 
- static const struct dpu_caps qcm2290_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_LINE_WIDTH,
- 	.max_mixer_blendstages = 0x4,
- 	.has_dim_layer = true,
- 	.has_idle_pc = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_9_sm6375.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_9_sm6375.h
-index fc7ceac859be..8a0315028f88 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_9_sm6375.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_6_9_sm6375.h
-@@ -9,7 +9,6 @@
- #define _DPU_6_9_SM6375_H
- 
- static const struct dpu_caps sm6375_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_LINE_WIDTH,
- 	.max_mixer_blendstages = 0x4,
- 	.has_dim_layer = true,
- 	.has_idle_pc = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_7_0_sm8350.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_7_0_sm8350.h
-index d06c14f05faf..1fd795b5dae4 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_7_0_sm8350.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_7_0_sm8350.h
-@@ -8,7 +8,6 @@
- #define _DPU_7_0_SM8350_H
- 
- static const struct dpu_caps sm8350_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
- 	.max_mixer_blendstages = 0xb,
- 	.has_src_split = true,
- 	.has_dim_layer = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_7_2_sc7280.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_7_2_sc7280.h
-index 99b8a890fddc..bdad3fea65e2 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_7_2_sc7280.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_7_2_sc7280.h
-@@ -8,7 +8,6 @@
- #define _DPU_7_2_SC7280_H
- 
- static const struct dpu_caps sc7280_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
- 	.max_mixer_blendstages = 0x7,
- 	.has_dim_layer = true,
- 	.has_idle_pc = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_0_sc8280xp.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_0_sc8280xp.h
-index 0ba907711d36..96f8f1763a17 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_0_sc8280xp.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_0_sc8280xp.h
-@@ -8,7 +8,6 @@
- #define _DPU_8_0_SC8280XP_H
- 
- static const struct dpu_caps sc8280xp_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
- 	.max_mixer_blendstages = 11,
- 	.has_src_split = true,
- 	.has_dim_layer = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_1_sm8450.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_1_sm8450.h
-index 170a709f987c..f62d5bb5be48 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_1_sm8450.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_1_sm8450.h
-@@ -8,7 +8,6 @@
- #define _DPU_8_1_SM8450_H
- 
- static const struct dpu_caps sm8450_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
- 	.max_mixer_blendstages = 0xb,
- 	.has_src_split = true,
- 	.has_dim_layer = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_4_sa8775p.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_4_sa8775p.h
-index 9cc5e22e1228..dcb27b6fe475 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_4_sa8775p.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_8_4_sa8775p.h
-@@ -7,7 +7,6 @@
- #define _DPU_8_4_SA8775P_H
- 
- static const struct dpu_caps sa8775p_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
- 	.max_mixer_blendstages = 0xb,
- 	.has_src_split = true,
- 	.has_dim_layer = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_0_sm8550.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_0_sm8550.h
-index b3d0f221807b..d37f64866d8e 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_0_sm8550.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_0_sm8550.h
-@@ -8,7 +8,6 @@
- #define _DPU_9_0_SM8550_H
- 
- static const struct dpu_caps sm8550_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
- 	.max_mixer_blendstages = 0xb,
- 	.has_src_split = true,
- 	.has_dim_layer = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_1_sar2130p.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_1_sar2130p.h
-index 7effe7120a56..e041cab8505c 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_1_sar2130p.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_1_sar2130p.h
-@@ -8,7 +8,6 @@
- #define _DPU_9_1_SAR2130P_H
- 
- static const struct dpu_caps sar2130p_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
- 	.max_mixer_blendstages = 0xb,
- 	.has_src_split = true,
- 	.has_dim_layer = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_2_x1e80100.h b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_2_x1e80100.h
-index 7b3febf8742d..a6eae4ebc55b 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_2_x1e80100.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/catalog/dpu_9_2_x1e80100.h
-@@ -7,7 +7,6 @@
- #define _DPU_9_2_X1E80100_H
- 
- static const struct dpu_caps x1e80100_dpu_caps = {
--	.max_mixer_width = DEFAULT_DPU_OUTPUT_LINE_WIDTH,
- 	.max_mixer_blendstages = 0xb,
- 	.has_src_split = true,
- 	.has_dim_layer = true,
-diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h
-index 7cd09f743861..1b9dc2f261d5 100644
---- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h
-+++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_catalog.h
-@@ -273,7 +273,6 @@ struct dpu_rotation_cfg {
- 
- /**
-  * struct dpu_caps - define DPU capabilities
-- * @max_mixer_width    max layer mixer line width support.
-  * @max_mixer_blendstages max layer mixer blend stages or
-  *                       supported z order
-  * @has_src_split      source split feature status
-@@ -286,7 +285,6 @@ struct dpu_rotation_cfg {
-  * @max_vdeci_exp      max vertical decimation supported (max is 2^value)
-  */
- struct dpu_caps {
--	u32 max_mixer_width;
- 	u32 max_mixer_blendstages;
- 	bool has_src_split;
- 	bool has_dim_layer;
+This does not need sched_ext. The reproducer below, a
+tp_btf/sched_switch program that creates task storage, hangs a 4-vCPU
+lockdep VM within the first few rounds (6/6 boots on v7.3.7, 3/3 on
+mainline) once offline memcgs pinned by sockets sit in the CPU's memcg
+stock. The first lockdep report is either the circular dependency
+rq->__lock -> pool->lock (refill_stock's css_put() -> queue_work) or
+"Invalid wait context" on objcg_lock (drain_obj_stock_slot ->
+obj_cgroup_release). The CPU then hangs in try_to_wake_up() under that
+css_put().
+
+The objcg part overlaps with bug 1 of Harry's RFC "[PATCH RFC 0/4]
+memcg,slab: kmalloc_nolock() fixes" (June 2026), and the
+__refill_obj_stock() hunk here follows the same idea as its patch 1/4.
+The memcg stock path (refill_stock() evicting a slot -> css_put() ->
+css_release() -> queue_work()) is not covered by the RFC, and it is the
+one that deadlocked the machine. This is also the realistic scenario
+asked for in that thread: an ordinary BPF user and an ordinary workload.
+
+The patch makes the nolock uncharge bypass the memcg stock: it uncharges
+the page counters directly, under RCU instead of a css reference, and it
+does not evict another objcg from the objcg stock. That mirrors
+try_charge_memcg(), which already skips the stock refill when spinning
+is not allowed.
+
+Testing (KVM guest, 4 vCPUs, x86_64_defconfig + kvm_guest.config +
+MEMCG + PROVE_LOCKING + DEBUG_SPINLOCK):
+- v7.3.7 without the patch: 6/6 boots hang (RCU stall, lockdep report
+  as above).
+- v7.3.7 with the patch: 0/15 boots report anything (2830 trigger
+  rounds, debug_locks still 1 at the end). After the map is destroyed
+  and memory.max is set to 0, memory.current matches
+  anon+file+kernel+sock exactly (0 pages off, 2/2 boots), so the direct
+  uncharge neither leaks nor over-uncharges.
+- cgroup selftests (test_memcontrol, test_kmem): the same results with
+  and without the patch. test_kmem_memcg_deletion is flaky on both
+  kernels in this guest (per-CPU precharge above its 256-page margin).
+- mainline a79543c10b20 (the base of this patch), same guest: without
+  the patch 3/3 boots hang (the same circular dependency, then RCU
+  stall in try_to_wake_up() under refill_stock()'s css_put()); with the
+  patch 0/5 boots report anything (1000 trigger rounds). Selftests:
+  test_memcontrol 13 ok / 6 not ok and test_kmem 5 or 6 of 6 on both
+  kernels (again only test_kmem_memcg_deletion fails, on both).
+
+Not covered by this patch: the obj_cgroup_put() at the end of
+__memcg_slab_free_hook() under kfree_nolock() (bug 1 of the RFC),
+free_pages_nolock() of an accounted page (the flag would have to cross
+the page allocator API), and the memory.high schedule_work() for
+!in_task() nolock charges. The kfree_nolock() path through
+__refill_obj_stock() is patched but my reproducer does not exercise it.
+
+About the Fixes: tag: af92793e52c3 is where kmalloc_nolock() started to
+charge memcg. Tell me if you prefer the commit that added the
+multi-memcg percpu charge cache, or the one that moved BPF local
+storage to kmalloc_nolock().
+
+This work was prepared with the help of Claude (Anthropic's AI coding
+assistant): the analysis of the host lockup, the reproducer, the patch and
+the test runs. I reviewed them and ran the tests described above.
+
+Reproducer (run as root on cgroup v2; build: bpftool btf dump file
+/sys/kernel/btf/vmlinux format c > vmlinux.h, clang -O2 -g -target bpf
+-c memcg_nolock.bpf.c, bpftool gen skeleton memcg_nolock.bpf.o name memcg_nolock_bpf >
+memcg_nolock.bpf.skel.h, cc memcg_nolock.c -lbpf;
+usage: ./memcg_nolock [rounds] [cpu]):
+
+---8<--- memcg_nolock.bpf.c
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * MEMCG-NOLOCK reproducer, BPF side.
+ *
+ * tp_btf/sched_switch runs inside __schedule() with the runqueue lock held
+ * and interrupts off. Creating a task local storage element there allocates
+ * with kmalloc_nolock() and charges the map's memory cgroup
+ * (bpf_map_kmalloc_nolock()), the same path as a sched_ext ops.running()
+ * callback calling bpf_task_storage_get(BPF_LOCAL_STORAGE_GET_F_CREATE).
+ *
+ * The value is sized so that the element lands in kmalloc-4k: every charge
+ * then needs two pages and leaves a remainder of almost a page in the per-CPU
+ * objcg stock, which makes the objcg stock refill uncharge a page (and hence
+ * refill the memcg stock) whenever the map's objcg is not cached on the CPU.
+ */
+#include "vmlinux.h"
+#include <bpf/bpf_helpers.h>
+#include <bpf/bpf_tracing.h>
+
+char _license[] SEC("license") = "GPL";
+
+#define VALUE_SIZE 3900
+
+struct value {
+	char data[VALUE_SIZE];
+};
+
+struct {
+	__uint(type, BPF_MAP_TYPE_TASK_STORAGE);
+	__uint(map_flags, BPF_F_NO_PREALLOC);
+	__type(key, int);
+	__type(value, struct value);
+} tstore SEC(".maps");
+
+/* set by user space before attach */
+const volatile int target_cpu = 1;
+const volatile int target_tgid = 0;	/* trigger children have this parent tgid */
+
+__u64 nr_created;
+__u64 nr_failed;
+
+SEC("tp_btf/sched_switch")
+int BPF_PROG(mnl_switch, bool preempt, struct task_struct *prev,
+	     struct task_struct *next, unsigned int prev_state)
+{
+	struct value *v;
+
+	if (bpf_get_smp_processor_id() != target_cpu)
+		return 0;
+	/* only the trigger tasks forked by the driver */
+	if (!next->real_parent || next->real_parent->tgid != target_tgid ||
+	    next->tgid == target_tgid)
+		return 0;
+
+	v = bpf_task_storage_get(&tstore, next, NULL,
+				 BPF_LOCAL_STORAGE_GET_F_CREATE);
+	if (v)
+		__sync_fetch_and_add(&nr_created, 1);
+	else
+		__sync_fetch_and_add(&nr_failed, 1);
+	return 0;
+}
+---8<--- memcg_nolock.c
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * MEMCG-NOLOCK reproducer, user space driver (run as root, cgroup v2 mounted
+ * at /sys/fs/cgroup, at least 2 CPUs).
+ *
+ * Goal: make a kmalloc_nolock() charge, issued with a runqueue lock held,
+ * evict a per-CPU memcg stock slot whose css reference is the last reference
+ * of an offline memcg. On an unpatched kernel css_release() then queues a
+ * work item from under the runqueue lock: lockdep reports the inversion
+ * (rq->__lock -> pool->lock -> p->pi_lock -> rq->__lock) on the first hit.
+ *
+ * Everything runs pinned to one CPU (TARGET_CPU):
+ *  1. The BPF map is created from a non-root cgroup "mnl/map", so the BPF
+ *     allocations charge that memcg (the map memcg, M).
+ *  2. Each round fills the CPU's memcg stock (NR_MEMCG_STOCK = 7 slots) with
+ *     offline memcgs: open a TCP socket from inside each of 7 fresh cgroups
+ *     (sk->sk_memcg pins it), leave and rmdir the cgroups, then send data
+ *     and abort the connections. The socket memory charges and
+ *     uncharges after rmdir go through the memcg stock of this CPU
+ *     (try_charge_memcg() refill, mem_cgroup_uncharge_skmem()), and closing
+ *     the socket drops its css reference: the stock slot then holds the last
+ *     reference of a dying memcg, exactly as when a container exits with
+ *     live sockets. The 7 socket allocations also cycle the objcg stock
+ *     (NR_OBJ_STOCK = 5), so M's objcg is evicted and leaves its sub-page
+ *     remainder in objcg->nr_charged_bytes.
+ *  3. A trigger child is forked on the CPU. When it is switched in, the BPF
+ *     program creates its task storage: kmalloc_nolock() charges M, the objcg
+ *     stock refill (new slot, nr_charged_bytes + remainder > PAGE_SIZE)
+ *     uncharges a page, obj_cgroup_uncharge_pages() -> refill_stock(M)
+ *     evicts a slot -> drain_stock() -> css_put() of a dying memcg.
+ *
+ * The driver prints, per round, the number of dying memory cgroups below
+ * mnl/ before and after the trigger: a drop after the trigger means a dying
+ * memcg was released from the BPF program's context.
+ */
+#define _GNU_SOURCE
+#include <arpa/inet.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <netinet/in.h>
+#include <sched.h>
+#include <signal.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mman.h>
+#include <sys/socket.h>
+#include <sys/stat.h>
+#include <sys/wait.h>
+#include <unistd.h>
+#include <bpf/libbpf.h>
+#include "memcg_nolock.bpf.skel.h"
+
+#define CG "/sys/fs/cgroup"
+#define NR_SLOTS 7	/* NR_MEMCG_STOCK in mm/memcontrol.c */
+
+static int target_cpu = 1;
+
+static void die(const char *what)
+{
+	fprintf(stderr, "memcg_nolock: %s: %s\n", what, strerror(errno));
+	exit(2);
+}
+
+static void write_file(const char *path, const char *val)
+{
+	int fd = open(path, O_WRONLY);
+
+	if (fd < 0 || write(fd, val, strlen(val)) < 0)
+		die(path);
+	close(fd);
+}
+
+static void enter_cgroup(const char *cg)
+{
+	char path[256], pid[32];
+
+	snprintf(path, sizeof(path), CG "/%s/cgroup.procs", cg);
+	snprintf(pid, sizeof(pid), "%d", getpid());
+	write_file(path, pid);
+}
+
+static long cg_stat(const char *cg, const char *key)
+{
+	char path[256], line[256];
+	long v = -1;
+	FILE *f;
+
+	snprintf(path, sizeof(path), CG "/%s/cgroup.stat", cg);
+	f = fopen(path, "r");
+	if (!f)
+		return -1;
+	while (fgets(line, sizeof(line), f)) {
+		size_t n = strlen(key);
+
+		if (!strncmp(line, key, n) && line[n] == ' ')
+			v = atol(line + n + 1);
+	}
+	fclose(f);
+	return v;
+}
+
+static long cg_long(const char *cg, const char *file)
+{
+	char path[256];
+	long v = -1;
+	FILE *f;
+
+	snprintf(path, sizeof(path), CG "/%s/%s", cg, file);
+	f = fopen(path, "r");
+	if (f) {
+		if (fscanf(f, "%ld", &v) != 1)
+			v = -1;
+		fclose(f);
+	}
+	return v;
+}
+
+static long cg_stat_file(const char *cg, const char *file, const char *key)
+{
+	char path[256], line[256];
+	size_t n = strlen(key);
+	long v = -1;
+	FILE *f;
+
+	snprintf(path, sizeof(path), CG "/%s/%s", cg, file);
+	f = fopen(path, "r");
+	if (!f)
+		return -1;
+	while (fgets(line, sizeof(line), f))
+		if (!strncmp(line, key, n) && line[n] == ' ')
+			v = atol(line + n + 1);
+	fclose(f);
+	return v;
+}
+
+/* memory.current against what memory.stat explains (as test_kmem does) */
+static void print_map_cgroup(const char *when)
+{
+	long cur = cg_long("mnl/map", "memory.current");
+	long anon = cg_stat_file("mnl/map", "memory.stat", "anon");
+	long file = cg_stat_file("mnl/map", "memory.stat", "file");
+	long kernel = cg_stat_file("mnl/map", "memory.stat", "kernel");
+	long sock = cg_stat_file("mnl/map", "memory.stat", "sock");
+
+	printf("map_cgroup %s: memory.current=%ld anon=%ld file=%ld kernel=%ld sock=%ld unexplained_pages=%ld nr_cpus=%ld\n",
+	       when, cur, anon, file, kernel, sock,
+	       (cur - anon - file - kernel - sock) / sysconf(_SC_PAGESIZE),
+	       sysconf(_SC_NPROCESSORS_ONLN));
+}
+
+static void pin(int cpu)
+{
+	cpu_set_t set;
+
+	CPU_ZERO(&set);
+	CPU_SET(cpu, &set);
+	if (sched_setaffinity(0, sizeof(set), &set))
+		die("sched_setaffinity");
+}
+
+static int listen_sock(int *port)
+{
+	struct sockaddr_in a = { .sin_family = AF_INET };
+	socklen_t len = sizeof(a);
+	int s = socket(AF_INET, SOCK_STREAM, 0);
+
+	a.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+	if (s < 0 || bind(s, (void *)&a, sizeof(a)) || listen(s, 64) ||
+	    getsockname(s, (void *)&a, &len))
+		die("listen");
+	*port = ntohs(a.sin_port);
+	return s;
+}
+
+/*
+ * Fill this CPU's memcg stock with NR_SLOTS offline memcgs whose last css
+ * reference is the stock's. All cgroups are removed before any of them is
+ * charged again, because the drain_all_stock() of each rmdir empties the
+ * whole local stock.
+ */
+static void make_dying_memcgs(int lsock, int port, int round)
+{
+	static char buf[64 * 1024];
+	struct sockaddr_in a = { .sin_family = AF_INET };
+	struct linger lg = { .l_onoff = 1, .l_linger = 0 };
+	int c[NR_SLOTS], srv[NR_SLOTS], k;
+	char name[64], path[128];
+
+	a.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+	a.sin_port = htons(port);
+	for (k = 0; k < NR_SLOTS; k++) {
+		snprintf(name, sizeof(name), "mnl/r%dc%d", round, k);
+		snprintf(path, sizeof(path), CG "/%s", name);
+		if (mkdir(path, 0755))
+			die("mkdir");
+		enter_cgroup(name);
+		c[k] = socket(AF_INET, SOCK_STREAM, 0); /* sk_memcg = this cgroup */
+		enter_cgroup("");
+		if (c[k] < 0)
+			die("socket");
+		if (connect(c[k], (void *)&a, sizeof(a)))
+			die("connect");
+		srv[k] = accept(lsock, NULL, NULL);
+		if (srv[k] < 0)
+			die("accept");
+	}
+	for (k = 0; k < NR_SLOTS; k++) {
+		snprintf(path, sizeof(path), CG "/mnl/r%dc%d", round, k);
+		if (rmdir(path))		/* offline, drain_all_stock() */
+			die("rmdir");
+	}
+	usleep(20000);
+	for (k = 0; k < NR_SLOTS; k++) {
+		/* charge after offline: the stock caches the dying memcg */
+		if (send(c[k], buf, sizeof(buf), MSG_DONTWAIT) < 0 &&
+		    errno != EAGAIN)
+			die("send");
+		setsockopt(c[k], SOL_SOCKET, SO_LINGER, &lg, sizeof(lg));
+		close(c[k]);			/* abort: uncharge, css_put */
+		close(srv[k]);
+	}
+}
+
+int main(int argc, char **argv)
+{
+	int rounds = argc > 1 ? atoi(argv[1]) : 200;
+	struct memcg_nolock_bpf *skel;
+	int lsock, port, r, hits = 0;
+
+	if (argc > 2)
+		target_cpu = atoi(argv[2]);
+	setvbuf(stdout, NULL, _IOLBF, 0);
+
+	write_file(CG "/cgroup.subtree_control", "+memory");
+	mkdir(CG "/mnl", 0755);
+	write_file(CG "/mnl/cgroup.subtree_control", "+memory");
+	mkdir(CG "/mnl/map", 0755);
+
+	/* the map (and every element) is charged to mnl/map */
+	enter_cgroup("mnl/map");
+	skel = memcg_nolock_bpf__open();
+	if (!skel)
+		die("open skeleton");
+	skel->rodata->target_cpu = target_cpu;
+	skel->rodata->target_tgid = getpid();
+	if (memcg_nolock_bpf__load(skel) || memcg_nolock_bpf__attach(skel))
+		die("load/attach BPF");
+	/*
+	 * The driver itself runs in the root cgroup (root charges bypass the
+	 * stocks) and never faults in new memory inside the dying cgroups.
+	 */
+	enter_cgroup("");
+	if (mlockall(MCL_CURRENT | MCL_FUTURE))
+		perror("mlockall");
+	pin(target_cpu);
+	lsock = listen_sock(&port);
+
+	printf("memcg_nolock: rounds=%d cpu=%d\n", rounds, target_cpu);
+	for (r = 0; r < rounds; r++) {
+		long before, after;
+		pid_t pid;
+
+		make_dying_memcgs(lsock, port, r);
+		usleep(20000);	/* percpu_ref kill confirmed after a grace period */
+		before = cg_stat("mnl", "nr_dying_descendants");
+
+		pid = fork();
+		if (pid < 0)
+			die("fork");
+		if (!pid)
+			_exit(0);	/* switched in on target_cpu: BPF creates storage */
+		waitpid(pid, NULL, 0);
+		usleep(20000);
+		after = cg_stat("mnl", "nr_dying_descendants");
+		if (after < before)
+			hits++;
+		printf("round %d dying_before=%ld dying_after=%ld created=%llu failed=%llu hits=%d\n",
+		       r, before, after,
+		       (unsigned long long)skel->bss->nr_created,
+		       (unsigned long long)skel->bss->nr_failed, hits);
+	}
+	printf("memcg_nolock: done rounds=%d hits=%d created=%llu\n", rounds, hits,
+	       (unsigned long long)skel->bss->nr_created);
+	memcg_nolock_bpf__destroy(skel);
+	/*
+	 * Accounting check of the nolock uncharge path: once the map and its
+	 * elements are gone, what mnl/map still has charged beyond what
+	 * memory.stat explains (anon/file pages faulted in by the loader, kernel
+	 * memory) is the per-CPU stock precharge, up to MEMCG_CHARGE_BATCH pages
+	 * per CPU.
+	 */
+	sleep(3);
+	print_map_cgroup("before drain");
+	/*
+	 * memory.max = 0 makes the kernel drain every CPU's stocks for this
+	 * memcg (drain_all_stock()) before it tries to reclaim. With no task
+	 * inside, the write then gives up. What is left charged is the real
+	 * residue: kernel memory still accounted, plus objcg->nr_charged_bytes
+	 * (less than a page). A page_counter underflow would WARN instead.
+	 */
+	write_file(CG "/mnl/map/memory.max", "0");
+	sleep(1);	/* remote stock drains run from a workqueue */
+	print_map_cgroup("after drain");
+	return 0;
+}
+---8<---
+
+Mohamed Bekheira (1):
+  mm: memcg: do not drop stock references from kmalloc_nolock()
+
+ mm/memcontrol.c | 67 +++++++++++++++++++++++++++++++++++++------------
+ mm/slab.h       |  3 ++-
+ mm/slub.c       | 16 ++++++------
+ 3 files changed, 61 insertions(+), 25 deletions(-)
 
 -- 
-2.34.1
-
+2.56.1
