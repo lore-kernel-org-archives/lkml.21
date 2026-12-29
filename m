@@ -1,100 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798542396;
-	b=QKmbem9kkHk0b5X3EDWQx7Gp4CpgjVmZovQgF5NMJf/jHa0fmYZkiCJkp+5xOHtt1qxm
-	 GAhaRIybiNf859St0obv5ssxCp8nB1bxl+k+BsypvciQKWKSgLkLFGkTHW2zISqVnETDL
-	 a3ByB3AMC9CZc41/F6xbNmc3JgUIMJWwgMR6M/mn2I25zmVBIh1D6AMkvI+Woz8H1JxqV
-	 kG5Qtw/brpk9dc/nJg6PZ/uuoGlVXh0DG/m5l3uz/uto73s8bb9FOBjxeKFdBxRhW66fy
-	 Y+qk53wp2+tEtvv3+QSmy/iJFnSJsKgBbwu7je2/3m6iF1xFU48NqrpLYoglVnfcsNA==
+	t=1798542827;
+	b=D3OIVr3HapNO43+3JQJ7I9DbPwDqF+cxT7dab15TBmVprVldJI+Tr1MNBKWDA9SzJtHX
+	 sXhL+1WLTjsXYX1Q9K86FjKX8nlHkxNu45A3L9VB0m/th69vRUWB2VoucAHC3JKWcC6WI
+	 QgRhc6oidXuQO9g159Puuoaf0vMUQrDUPqZd7F02iTZr6Z1D0nAWgoiZi/eCyQzdNxCeu
+	 3vOrds5Q6Nt4sU7AJHygZEcVZs32ZPWJuGrAULw09otDuCNOZP+bCd6kX/p2YRccNgtbp
+	 3JImYWh3gaS4rKUAvJLsjlKOBSJV//5nKXA5LfrN0KlQYt4Vs7pkF+PAsypMBOIiVhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798542396;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798542827;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=VgpwYXBsnqKzjzoE8uZJi0oRzm6pjyCxa7b+kHx26s8=;
-	b=Y+YE4zjPL2eyWFCHA/QV3w1NeNnYMBHVs6onmcnVYVspmGeGYB+NXD7Lg2nVTfh99KpV
-	 ehhHkZqsjYqK+J0wNDGN/Yo/LeixE8H9gy4BMfgGW2H7G1AZGkravnCmFRqmlL3Pvb8iI
-	 63UjaLk4jMNMuRPPW5DWtFZEjnwNm3oIRiBZED/DWSRzqkryzJczmV3dKj6sE75+K6kT3
-	 79NUPzosS8ebLU+5lSORyZuI9zJ4QZeKYgtpzXvontAjxzqJrZMBkMHtQ+HgUhVaksd6h
-	 NN+j7virHp2KNnBIGPle+W2texUnjT3UISdzVb/iu8vY60nuZDlZ0QTzzgP6pv2cqXg==
+	bh=nu/B49ECWGW4StpmczXKMajGebQXH22LrGrXyN15PgY=;
+	b=lxiG2P148SwgzBUjAALGdUXNt9BM0bAFmFVxw09S4HPrnNhb2PVlllftJ/yAIvDUzRuz
+	 1mqTHuCvxWsnz7HCtmpA6ba33L/D4GFWhkeP/YxJUGRWmZpfhNoaHExdUZO46mUNF2bdI
+	 Z5Ij/HmBRUM+am/0hbQMTvU8kxNi8pC6C90TLnQ2Vv5qkjF44UD8wcTN7E95bGnf2Bv9t
+	 0WrvQ4k5EUcuPfh4vnareB55BAFySu5cT7t8kpjUiRB7jenObdkNIPQxUd1GiqonuYNHv
+	 ZLJOT4D3784yp9Bxa/HpaC7/pumDfMfs9QaKODIfdFwJf4Fa0X2V0XaTLRj7NmUlAfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a11D65g8;
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qo0Lgz+w;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 474ED606A330
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:06:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 474ED606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82FCE606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:13:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82FCE606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a11D65g8
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c55e785b41fso953091066b.2
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 03:06:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qo0Lgz+w
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8f156ce1844so3501224b3a.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 03:13:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798542395; x=1799147195; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798542827; x=1799147627; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VgpwYXBsnqKzjzoE8uZJi0oRzm6pjyCxa7b+kHx26s8=;
-        b=a11D65g8HEgfwuASmPIx9huAvoNk9bU3IpKlChqvBxH7JbgF7WakAcJ5jZl0g43mAL
-         JPovlDzD+AJrPFCP6JX2eFEvIITBvoPoSyAyNaTXmDO9XqJRmgmXPzPTTrwaiITExe0u
-         1LPvlo3KpGbDLAXGlt/bhkgdoBXHZBPG/cHZNQXuXC/GsD1N++RQG2CK293YyXv/Urv7
-         YrfzgGEB9cepM6RBIEh5sqNZZUoRSAXPIrdofawrFUm0spUcmeIQa9+oCc/8srLiInFB
-         de54/UbHsSEu4+R1Uzw6GO8d5FEX5/LJjD8Fehs1dQqYQ/AWoTRI4mLGShW23Y6IKOxf
-         8vpA==
+        bh=nu/B49ECWGW4StpmczXKMajGebQXH22LrGrXyN15PgY=;
+        b=Qo0Lgz+wSEh5zYhNJKRt+U3TurXEwols50EEloHkaUKecJLW5pEfDrdhMfF1+YA1sQ
+         Ee+JloKu6k/4BfiAsC8tYgOJzN9549gNI8udgITV1DJPMI/V9OXnQqyGM7NTZ4aWFW1j
+         WxZOYRZMet+ja3/jPtCu11RmhCDCID2Fk7tsnRpB5d+fbbltSqqiDm2Yq315WTbXU8vI
+         urLj++ANVIO7+e5BCqir6g52PWmTJ17OztKDlCUanYzg2bNWav0CK1Uh5eUS6e7fHctf
+         JMEnA6EoEiah64P3N2IT9PIPdK1MeYSyRyMbPOMKXVngmonLbYxPqd5UXOZYMwNoi7vv
+         BNUA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798542395; x=1799147195;
+        d=1e100.net; s=20260707; t=1798542827; x=1799147627;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VgpwYXBsnqKzjzoE8uZJi0oRzm6pjyCxa7b+kHx26s8=;
-        b=r7n2pXu6GDjkA8WEUDk+hoZHmCT++2hZmmBQL3S6r0uBo0TZkWBqBnfcAZf33voFZf
-         yNukfpYniC3TVGWI6DyF0t7uRg9sn8Vd84W09l7mwq+CiphwAEC/tt1MFz5HrHej50ZK
-         ngdn/Hs+KfNFAeQdWD2+5o/suqeh89Y2au9AidzrcXTKpEg95LaytlVQORm/AUPYnjWb
-         j7MqvZ4/jT4yYqDqwHHFckmDZZ6NRrWedGiDjtNugF+xvr1v8rprA5MpDD1RUX5ttGgC
-         DMAkt+ztyVnih2KQBvAIly5t3VgYRVwZnLWmI906AY4IuMyp4jO/Hx7h23mr2LuBTN53
-         id/g==
-X-Forwarded-Encrypted: i=1; AL+hErG0xGmu/3iuJkrX6Wmspc1CJhRZlVFAw2Aya0DeFEkXnfbsuT2XHq0dLU8tMllsSrYeML18Cc6d0wt74EQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFuUE11vAOcX662d36Q/AxHWKmPMbmIsrLvtLM/ZftZRKnJ1iE3
-	ONzbwHQakX/MTeNM0oaREn5XT/EihD9gbjxhXO2rWHEBwK+fljM6rVZh
-X-Gm-Gg: AZFdTZeyT/5MoL7zRmVbJwTYtW7VOwW8Z2ltQPAK4kFcCDhi0hTSDTeylreQxSvBrs5
-	W4rMvlcTvT1xeTj9FgocXXHpgF2wTAJWvREZGSHZNlFPh6lyWnN/Te0fZtVPSYVY/G1ApHZ7/Gu
-	2vvOP4L/DORVTt8gIaYdUyC2ER1ubs+HoMINaZaHmmJcqLHif0QNQSk3GhSa8GY5hNjDo98ZQ6i
-	7tZb8kphKFck34syx7h8BcjuVnh5umITMGp/YzsJbdJ5UxGaUJgYDh7Mv1ueqG+HqDdnTWlpNMM
-	kMVEzJZfAxxZkOQR+kok2fZRMYt8mBRNd5zQ9U/ZOElHnXKitypFNmmRK8dDenDqxcKHTHWvnZW
-	cV53kpSlFhZsZ9y51CzIQDctmH8vjxtmOhNOAy6rXdjFJj7GxoTTQpYLS95QvwXDrWP7dD4b7DR
-	jtEwObg4vZqwDti7rGUbz8NIqZyqxwIgUiR9gx6MZQqK986DtIGGO1BmsoPrjFfBzA/93CDUtHi
-	q7LDJAWZROGYoWQI8pvOm7id/1IPsmDxXM9GJW10mgzN0R4AmAlj0HrlvIlq8qUlPKfF8+owvzl
-	shse8WBHlt051qWab127F68JrR2MqTnhAErzrQDV1rj5awKpXlzcDJ/bFe6+b5qdVa0Zn3ljOiD
-	k
-X-Received: by 2002:a17:907:2d1f:b0:c56:6eb3:e06b with SMTP id a640c23a62f3a-c59ea7be77amr1406701266b.13.1798542394235;
-        Tue, 29 Dec 2026 03:06:34 -0800 (PST)
-Received: from kordpc.lan ([80.248.138.39])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a632c41sm853359166b.52.2026.12.29.03.06.33
+        bh=nu/B49ECWGW4StpmczXKMajGebQXH22LrGrXyN15PgY=;
+        b=d0txG8zz6WB106CEqUdKc2ShnB0gOF4E7KcPZxEU+B9iAyvWndSjKaUK1qvASYosdw
+         3kjAa3pS7G5DnCdJgz49iGTOBdkNxoMbozqvCuARNzvYy8HLnUrwgu0yYI68ecVYsDFp
+         IuLnH+1IxnDkF07PfI916gpeGlhQzhpGdP1/Ar2Z8JznozrXUMTenkpM2cgkrnjyDDeq
+         xmtr4pXiUfmCz7luHGKF0cgycwg4WMrJjyg6WhasiDFIhA0krAq8++6XGnBgO7Lmafr6
+         VZ5yqj8wCAjVX+jf31xmFqLxiptIqDXQicALRPN0d5G9y0svK3Jv6Eu5jxOEdJ+6SC1v
+         zp6g==
+X-Forwarded-Encrypted: i=1; AL+hErGAsjSHvAkmc94GkfL5yWzjGrl5Caf97YVheMgvTOoXiXjTZU1rb1I/NSC9hnmJDvHUyCkvxxLA5kTNHEw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFFSdF77pAFZOCbg1eBOnccTey9Ba3QxiVNJnFFTJ3V6pKVJNNW
+	jA6d9bgM4dJwe5SN09U0AyUeoaMIexjC+tlwD48Q5EXsfkJxkUGAIGIG
+X-Gm-Gg: AZFdTZduzgLC9xiHwIdeIY2LyqVrXFPUG9PYGq4ERk7p28jxsT77kS5R1siCrde3P2A
+	fcaSy+ZAlYDFYJbvG2TvNjOIH/IXeWatuCBVXrmIwS3OYglczqUnAD0RsJThaOPEjA66JC2Br3+
+	KR4DkXOOTVFQjwtL0RGIvbQey4niMAxIeJg2sMYYLuSHfnHy0X4NHvyRpZPZGQWOT98HHOl+jEY
+	tgZQEZzbBFelo0Sovp4gROqF1FXbywCwz+c1Zd52GQyoie5T2utNP8kxE31uEo458HZwmwgvBlG
+	Qverx7GOF307fwON+kxWJ6DqmfCtyCMgmPqCTUisVWa0+yDKpf4fyHbxM4WIRSJO+m1wp57BUzC
+	qHHCRMVzjbPpvDMrxWLEBL4/A6aFsIuUOhGxgTIrsTE9mTpEwDsnH39LlV5iCsTXYeeeJRnbgbH
+	TmmKgQFiN+G+rOdKWvi+HcUsG9uWiW9yHJdGONBXickIzA9dVv9CaSIris2/Sp2UqjqjPPxE+7X
+	D8Oyf2jQiYPoIOAZ6iXrqHBrdw6p+WTtCRWNr/U9efNpi2xaLyZy670h9WPHJHKurs8rsTtmkgH
+	Y9ZNFrPfI+bl1wriukGfk+8nXOz4/6p/6LjbYZkcb2gjlEfAKWwwSo6zWYUUL3lX
+X-Received: by 2002:a05:6a00:234a:b0:8e1:899b:ebfb with SMTP id d2e1a72fcca58-8f274c07613mr16844465b3a.7.1798542826787;
+        Tue, 29 Dec 2026 03:13:46 -0800 (PST)
+Received: from Lty-Desktop.localdomain ([114.245.32.185])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246253116sm22580516b3a.25.2026.12.29.03.13.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 03:06:33 -0800 (PST)
-From: Kordian Chmielewski <kudzo51@gmail.com>
-To: netdev@vger.kernel.org
-Cc: Florian Fainelli <f.fainelli@gmail.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Jonas Gorski <jonas.gorski@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Russell King <linux@armlinux.org.uk>,
+        Tue, 29 Dec 2026 03:13:46 -0800 (PST)
+From: Tianyu Li <lty2wxm@gmail.com>
+To: Russell King <linux@armlinux.org.uk>
+Cc: linux-arm-kernel@lists.infradead.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Josh Poimboeuf <jpoimboe@kernel.org>,
+	Jason Baron <jbaron@akamai.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ard Biesheuvel <ardb@kernel.org>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net v3] net: dsa: b53: enable assisted learning on the CPU port
-Date: Tue, 29 Dec 2026 12:06:32 +0100
-Message-ID: <20261229110632.660606-1-kudzo51@gmail.com>
-X-Mailer: git-send-email 2.98.0
+Subject: [BUG] ARM: static key used before jump_label_init() during parse_early_param()
+Date: Tue, 29 Dec 2026 19:13:44 +0800
+Message-ID: <20261229111344.7434-1-lty2wxm@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,140 +101,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The switch does not learn addresses from the frames that the CPU sends.
-b53_setup_port() turns learning off on the CPU port, but turning it on
-is not enough: with the bit of the CPU port in the Disable Learning
-register cleared by hand, a BCM4908 still flooded the frames for a
-station behind the CPU port.
+Hi Russell and all,
 
-So when a station moves from a LAN port to an interface of the same
-bridge that is outside the switch, for the switch it stays behind that
-port, as long as the link of the port stays up. This is what happens to
-a client that roams from an access point behind a LAN port to the Wi-Fi
-of the router itself: the bridge knows where it is now, but frames from
-the LAN do not reach it until the old entry ages out, which takes five
-minutes by default. Commit d5f19486cee7 ("net: dsa: listen for
-SWITCHDEV_{FDB,DEL}_ADD_TO_DEVICE on foreign bridge neighbors")
-describes the same case.
+On Linux 7.4-rc6 (292ac9b693fa), booting an ARM32 kernel with
+CONFIG_JUMP_LABEL=y, CONFIG_MEM_ALLOC_PROFILING=y,
+CONFIG_MEM_ALLOC_PROFILING_ENABLED_BY_DEFAULT=y, and the kernel command
+line parameter "sysctl.vm.mem_profiling=0" triggers a warning during
+parse_early_param() (and panics immediately with panic_on_warn=1):
 
-Let DSA put the addresses that the bridge learns on such interfaces into
-the address table, as static entries towards the CPU port. DSA removes
-such an entry when the bridge sees the station on a LAN port again. This
-also stops the switch from flooding the frames for Wi-Fi clients to all
-LAN ports, which it did because it did not know their addresses.
+[    0.000000] WARNING: kernel/jump_label.c:230 at static_key_disable_cpuslocked+0xc0/0x100, CPU#0: swapper/0
+[    0.000000] static_key_disable_cpuslocked(): static key '0xc21b00dc' used before call to jump_label_init()
+[    0.000000] Modules linked in:
+[    0.000000] CPU: 0 UID: 0 PID: 0 Comm: swapper Not tainted 7.4.0-rc6-g292ac9b693fa #1 VOLUNTARY
+[    0.000000] Hardware name: Generic DT based system
+[    0.000000] Call trace:
+[    0.000000]  unwind_backtrace from show_stack+0x10/0x14
+[    0.000000]  show_stack from dump_stack_lvl+0x34/0x70
+[    0.000000]  dump_stack_lvl from __warn+0xf8/0x270
+[    0.000000]  __warn from warn_slowpath_fmt+0xb4/0x168
+[    0.000000]  warn_slowpath_fmt from static_key_disable_cpuslocked+0xc0/0x100
+[    0.000000]  static_key_disable_cpuslocked from static_key_disable+0x14/0x1c
+[    0.000000]  static_key_disable from setup_early_mem_profiling+0x160/0x1ac
+[    0.000000]  setup_early_mem_profiling from do_early_param+0x58/0x88
+[    0.000000]  do_early_param from parse_args+0x228/0x330
+[    0.000000]  parse_args from parse_early_param+0x6c/0x7c
+[    0.000000]  parse_early_param from setup_arch+0xf0/0x1e4
+[    0.000000]  setup_arch from start_kernel+0x60/0x350
+[    0.000000]  start_kernel from 0x0
+[    0.000000] ---[ end trace 0000000000000000 ]---
 
-Set assisted_learning_on_cpu_port in b53_switch_alloc(), which bcm_sf2
-uses as well, and clear it in b53_setup() for the BCM5325 and the
-BCM5365, and for a switch without Broadcom tags. According to Jonas
-Gorski, the first two cannot turn learning off, so their CPU port should
-learn by itself; I could not test that. In the bridge setup that
-Documentation/networking/dsa/b53.rst has for a switch without tags, a
-VLAN interface on the conduit is a port of the bridge, and the bridge
-learns the stations behind the LAN ports on it. DSA would add them all
-as entries towards the CPU port, and they would lose their connection. A
-switch without tags keeps the old behaviour, including the problem above.
+Reproducer (QEMU):
+  make ARCH=arm LLVM=-19 multi_v7_defconfig
+  scripts/config -e JUMP_LABEL -e MEM_ALLOC_PROFILING \
+                 -e MEM_ALLOC_PROFILING_ENABLED_BY_DEFAULT
+  make ARCH=arm LLVM=-19 olddefconfig zImage
+  qemu-system-arm -M virt -cpu cortex-a15 -m 1G -nographic \
+      -kernel arch/arm/boot/zImage \
+      -append "console=ttyAMA0 earlycon=pl011,0x09000000 sysctl.vm.mem_profiling=0"
 
-This was found by chance in the driver code, while working on OpenWrt
-support for the TP-Link Archer AX6000 v1 and analysing the feedback of a
-user on GitHub. It was then reproduced on that router, which has LAN
-ports on a BCM4908 (bcm_sf2) and on a BCM53134 (b53). A station moves
-from a LAN port to a TAP interface in the bridge, with the same MAC
-address, and is then pinged from the port it left. Without this patch,
-none of 15 pings was answered on the BCM53134, and on the BCM4908 the
-first answer came about five minutes after the move. With it, all 15
-were answered on both.
+Root cause & caveat with a naive fix:
+In arch/arm/kernel/setup.c, setup_arch() calls parse_early_param() at
+line 1138 without having called jump_label_init() first (unlike x86,
+arm64, riscv, s390, parisc, and loongarch after commit ea68d444a658
+("LoongArch: Move jump_label_init() before parse_early_param()")).
 
-The kernel was Linux 6.18 with out-of-tree patches. One of them lets b53
-use Broadcom tags on the BCM53134, which is behind a port of the
-BCM4908; mainline does not use them there. With the tags off and the
-bridge set up as in b53.rst, a station on the BCM53134 reached the
-router with this patch (15 of 15 pings), but not with the flag set for
-every switch (0 of 15). No selftests were run.
+However, simply adding jump_label_init() right before parse_early_param()
+is not sufficient on ARM32 when CONFIG_STRICT_KERNEL_RWX=y:
+parse_early_param() runs before early_mm_init(), so pgprot_kernel is
+still 0. When setup_early_mem_profiling() subsequently invokes
+patch_text() -> __patch_text_real() -> patch_map() -> set_fixmap(), it
+hits the guard in arch/arm/mm/mmu.c:__set_fixmap():
 
-Fixes: 12f460f23423 ("net: dsa: bcm_sf2: add HW bridging support")
-Fixes: 7edc58d614d4 ("net: dsa: b53: Turn on Broadcom tags")
-Suggested-by: Jonas Gorski <jonas.gorski@gmail.com>
-Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
----
+  [    0.000000] WARNING: arch/arm/mm/mmu.c:401 at __patch_text_real+0xa8/0x100, CPU#0: swapper/0
+  [    0.000000]  patch_text from __jump_label_update+0x60/0xe4
+  [    0.000000]  __jump_label_update from static_key_disable_cpuslocked+0x70/0x100
+  [    0.000000]  static_key_disable_cpuslocked from static_key_disable+0x14/0x1c
+  [    0.000000]  static_key_disable from setup_early_mem_profiling+0x160/0x1ac
 
-Notes:
-    v3, from Jonas Gorski's review:
-     - leave out the BCM5325 and the BCM5365, which cannot turn learning off
-     - the comment in b53_switch_alloc() says that the driver turns it off
-     - dropped the part about opcode 1 from the description. It says now
-       only what I measured: turning learning on for the CPU port of the
-       BCM4908 is not enough. So the Fixes tags still name the commits since
-       which the CPU sends tagged frames to a bridged switch, and not
-       f9b3827ee66c, which turned learning off on the CPU port of b53.
-     - tested again on both switches, with the same results
-    The BCM5365 part is only from the review. b53_port_set_learning() and
-    b53_br_flags_pre() skip just the BCM5325 today; that would be a separate
-    patch.
-    v2: https://lore.kernel.org/netdev/20261226201728.857489-1-kudzo51@gmail.com/
-     - set the flag in b53_switch_alloc(), which covers b53 and bcm_sf2,
-       instead of in bcm_sf2 only (Jonas Gorski)
-     - do not set it for a switch without Broadcom tags
-     - tested on a BCM53134, too
-     - dropped Florian's Reviewed-by, because this is a different patch
-    v1: https://lore.kernel.org/netdev/20261222124254.362678-1-kudzo51@gmail.com/
-    
-    I could test only these two switches. On net this is compile-tested only.
-    Jonas, if you have a BCM5325 or a BCM5365, could you test this there,
-    with a station that moves from a LAN port to a bridge port outside the
-    switch? I would like to wait for your Tested-by before this goes in.
-    
-    In the first test on the BCM53134, the kernel without this patch had v1,
-    so the flag was set for the BCM4908 only.
-    
-    When the conduit is a port of another DSA switch and is in the bridge
-    itself, without a VLAN interface, the flag did no harm in my test. It
-    even solved the problem there: after the move, 15 of 15 pings were
-    answered with the flag, and 0 of 15 with v2. v3 does not change that; I
-    did not run this setup again. b53 cannot tell these setups apart, so it
-    is off for all of them.
-    
-    bcm_sf2 does not use b53_setup(), so the flag stays set there. Its CPU
-    port gets Broadcom tags.
-    
-    On the BCM63xx each hash bucket holds one entry. If another station is
-    in it, b53_fdb_add() returns -ENOSPC, DSA prints an error and the switch
-    keeps flooding, as before.
+leaving FIX_TEXT_POKE0 unmapped and halting boot when __patch_text_real()
+writes through the returned fixmap address.
 
- drivers/net/dsa/b53/b53_common.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+Since kernel text is still directly writable before paging_init() and
+mark_rodata_ro(), patch_map() could potentially bypass fixmap when
+pgprot_val(pgprot_kernel) == 0, or early static key updates could use
+__patch_text_early(). I would appreciate your guidance on the preferred
+way to handle early static key patching on ARM32 so I can prepare and
+test a proper patch.
 
-diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-index 686d5eaf0bbe..3c01f271c649 100644
---- a/drivers/net/dsa/b53/b53_common.c
-+++ b/drivers/net/dsa/b53/b53_common.c
-@@ -1406,6 +1406,15 @@ static int b53_setup(struct dsa_switch *ds)
- 	 */
- 	ds->untag_bridge_pvid = dev->tag_protocol == DSA_TAG_PROTO_NONE;
- 
-+	/* Without tags, the conduit or a VLAN interface on it is a port of the
-+	 * bridge, which learns the stations behind the user ports there. Do
-+	 * not let DSA point them to the CPU port. The BCM5325 and the BCM5365
-+	 * cannot turn learning off, so their CPU port should not need this.
-+	 */
-+	if (dev->tag_protocol == DSA_TAG_PROTO_NONE || is5325(dev) ||
-+	    is5365(dev))
-+		ds->assisted_learning_on_cpu_port = false;
-+
- 	/* The switch does not tell us the original VLAN for untagged
- 	 * packets, so keep the CPU port always tagged.
- 	 */
-@@ -3479,6 +3488,9 @@ struct b53_device *b53_switch_alloc(struct device *base,
- 	 */
- 	ds->vlan_filtering_is_global = true;
- 
-+	/* b53_setup_port() turns learning off on the CPU port */
-+	ds->assisted_learning_on_cpu_port = true;
-+
- 	mutex_init(&dev->reg_mutex);
- 	mutex_init(&dev->stats_mutex);
- 	mutex_init(&dev->arl_mutex);
-
-base-commit: 38541e1876059ae879107224d2e9e86d11bb7504
--- 
-2.98.0
-
+Best regards,
+Tianyu Li
