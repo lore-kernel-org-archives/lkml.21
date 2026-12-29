@@ -1,56 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798507539;
-	b=UQwUYiTne8AXyP3HXXOSRD2JjmK//Fd9qjkeKLiPeOScy55eXPI7RDJn1GzFfdicPWfX
-	 bMGSPf99KCUUMAT0PYPYXraHvGkE5bwBZXfyLa/WRhA73m3UvR+EGJmQYToB8FhwpN/AD
-	 mIt5RQ1ffzj4UO1CoUXcre2JUCqfkzWTelDQx+zmNj8eyIf5XuXCEKVTAfJg7voFQbg2e
-	 Fd1HNKLoL89SL+RBPC7PZv/GQRlQo3+81FxLKVDXVcQDpRb7XigJyElxo96piObe/1vmB
-	 hgf7WZJQfw8zUYo6gLCnxVEZFb3ZsIe/F7op3YxMt+W+I6B2LKnzBokJh1Pz6KKB+9w==
+	t=1798507558;
+	b=O3htNpomHrvhPGZtaPA9NsKw60sVWA6aDvBe4MjlJtS+IKconnh2L3kYl1U2FBI5frj8
+	 N7oRfB/MXSg7bEyhOtO4mBhONiavNHTUTYr/WflBlIfPxaTlVBOkhYQz8JvcCINWWYZr9
+	 TxhWVYLbqCQuA5KMMi1K4Ns8lniKSP+F6yGPJ3Zf+iUWy3Jz9ZFd5NORqP+lq0K+J36GB
+	 3w+l9LlNQtp+clH23+a6p/8TYIzyUyPf7NjXM9Ebmlid5+GPxBzyipIidYH+YK7hK7bJy
+	 xyz7dMBz9O+ieVkVNkZtpXgeGLqrAivXAq7a7DmFvlV/+D4GWM+FbnPP7HWu7DtwwPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798507539;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=l0KplT93TF84XvUGudcPzwZv0P/OvueOIbj1Nn0UWpI=;
-	b=xyn0Yz/HsI7L4o8I/zzazuTADpew/tAWsPWu+mHCMFJ5QFujzsasNTJEjl1iNxqvxJSc
-	 4ob9k3AMOgje+Idf2IXw/Mv+2ICzbUkz2+craGyZ/FeIbQWWeWJ/uNlqw5parGvE0gVYc
-	 TJm71YsGFO3NfuhoZf5W/bD8c7k1gpTeg5Fnj1bRA5OhnjDz5P/pMLZuAAJUHbnpbR8OH
-	 aVW0Zp+X4bC10MMKOV6HPGxjpdplHrviginQvoTsqsc09RgrpfGsoK1k3om8hXQRoVJaZ
-	 SQE4l1G9ZfryyXDinRi24CP0NStTjDi9hyhNN5jDtIjt8IB8/WBFo0fNPMVnwOc56MA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798507558;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
+	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=2Lgv2fMV/+Lg1zkYJiVnatCyiwaKqX82XZVPHpuX5ys=;
+	b=au8LOlVvL/AhNzIb+spz4iR4OQe9W6fKykyMz+kwVvR8HpPBSQllxhLBEvSwH5ViEk41
+	 gt37dEQgGa9X7YapBcjXie6M4HSD2kxBdKjGOd16Ay30Ir2T646d+jLpMsPaJdCoaZrZF
+	 2IFMzmP5+2e2cALpVASYZlLlmPsPU9IBe7DaXRyDzmhed61Et5uKDH4kyyppbm3o7A6mY
+	 d6Cj4lcmnKPhEjNhhLfxEgjo8H4DFjK9RxPfCXgPfzGW81b2eIqkFjepewQwtjrny0Gws
+	 cKH9Pn2VkcLJe9Z0QFWEfT4mJagWeMyZnShUq4nuJm+ZG4XWDpdOOKUXbdSf/aKlHBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RGUXjkA4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=LLY7tmtH;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD63C606A31F;
-	Tue, 29 Dec 2026 01:25:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D379D606A330;
+	Tue, 29 Dec 2026 01:25:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D379D606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RGUXjkA4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46A171F000DA;
-	Tue, 29 Dec 2026 01:25:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798507539;
-	bh=l0KplT93TF84XvUGudcPzwZv0P/OvueOIbj1Nn0UWpI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RGUXjkA4QnAQAk884BX2AaQwlVAeEJpb4uTYpjBQ+j8LOApWMa3idJeNtN//CBZEq
-	 PwjIO+5+8VdU4N9KPxqOTwDS79LuXsl6i9k8h3mFGqRH5wQydykVhPzjmKNeICR6CU
-	 W4Ygz8BGYCxu9ih8fYiq7hd704f+vBHf53DuhXw3CGuDsmj299p0RKebrdfWPOB+7r
-	 5iHlsYG+BfFapzDV0gO7eCts+mecGjDvPKVEbKPj3rGPFtQcQo9xBbF6ywa7EPy/i4
-	 wCSeayj84eTBUdPUSUy2vsWpC6fK8SlRjTa8603ZIr3zKDuPmhXmHUiLKUFqPg5Bhd
-	 g9XEWZVET2bLQ==
-Message-ID: <sashiko-outbox-291034@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH bpf 2/2] selftests/bpf: Test RCU grace periods during
- BPF_PROG_TEST_RUN
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?SmlueXVhbiAoTHVrZSkgTHU=?= <t@luke.archi>, bpf@vger.kernel.org
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261229011511.24743-3-t@luke.archi>
-References: <20261229011511.24743-1-t@luke.archi>
- <20261229011511.24743-3-t@luke.archi>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=LLY7tmtH
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BT1PkJvA2867017, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1798507546; bh=2Lgv2fMV/+Lg1zkYJiVnatCyiwaKqX82XZVPHpuX5ys=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=LLY7tmtHckHpo4butB150+hjuDMKYVUscS6p3CfpOBxP88OEXWmu1WteIK6Jwme9b
+	 boEW/By4fud75iwx7vrPUDt3OzqtXXipYhtVuZK0A3w5jher7QYbWv10aVO1orGCub
+	 yB6wL6JTLPv5gn5ocsr26jCnoVApsMZ8MxZM8ZVqMrW3aFbxYHDRlM8RvJgQs+lOXB
+	 noKeeQc8TSJ9zd29S56xAOjldkQ6ZxTeyCiNJCurwF2pOWTG3sue0MsnpS+pkVjD76
+	 kqifaEy/IPFx4dhbdlp0zbhCvVJlzxhDraL+s5AnPPFLkJrh0U35FNAhnckavcJ0HU
+	 FxfhkQkqE/zrA==
+Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BT1PkJvA2867017
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Tue, 29 Dec 2026 09:25:46 +0800
+Received: from RTKEXHMBS05.realtek.com.tw (10.21.1.55) by
+ RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 29 Dec 2026 09:25:47 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS05.realtek.com.tw (10.21.1.55) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 29 Dec 2026 09:25:47 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
+ 15.02.2562.058; Tue, 29 Dec 2026 09:25:47 +0800
+From: Ping-Ke Shih <pkshih@realtek.com>
+To: Igor Akhmetshin <i.t.akhmetshin@gmail.com>
+CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH v2 rtw-next] wifi: rtlwifi: rtl8192ee: read the frequency
+ offset as a signed value
+Thread-Topic: [PATCH v2 rtw-next] wifi: rtlwifi: rtl8192ee: read the frequency
+ offset as a signed value
+Thread-Index: AQHdlsJTTnHvVOZtbk20DQTQi9QcLLdzOVkg
+Date: Tue, 29 Dec 2026 01:25:47 +0000
+Message-ID: <aaffe32031db4d22b2c32b4b4a27323d@realtek.com>
+References: <20261228115517.667-1-i.t.akhmetshin@gmail.com>
+In-Reply-To: <20261228115517.667-1-i.t.akhmetshin@gmail.com>
+Accept-Language: en-US, zh-TW
+Content-Language: zh-TW
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -61,95 +86,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 01:25:38 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Low] selftests/bpf: multi-line comments violate BPF style in
-  prog_run_rcu.c
-- [Low] selftests/bpf: silent test__skip() without reason in
-  test_prog_run_rcu()
-- [Low] selftests/bpf: fixed cpu_set_t fails sched_getaffinity() over
-  1024 CPUs
-- [Low] selftests/bpf: test_prog_run_rcu() should use serial_test_
-  prefix
---
+Igor Akhmetshin <i.t.akhmetshin@gmail.com> wrote:
+> The PHY status reports the carrier frequency offset of each path as a
+> signed byte, but path_cfotail[] is declared as u8. A small negative offse=
+t
+> therefore turns into a large positive one: -3 (about -7 kHz) is read as 2=
+53
+> (about +617 kHz).
+>=20
+> rtl92ee_dm_dynamic_atc_switch() trusts this value in station mode and mov=
+es
+> the crystal trim to its maximum, away from the frequency of the AP.
+>=20
+> Declare path_cfotail[] as s8, as rtl8723be does. Change rtl8188ee too to
+> keep the drivers consistent; it does not read the field.
+>=20
+> Found by reading the code.
+>=20
+> Fixes: b1a3bfc97cd9 ("rtlwifi: rtl8192ee: Move driver from staging to the=
+ regular tree")
+> Signed-off-by: Igor Akhmetshin <i.t.akhmetshin@gmail.com>
 
-commit a43644cb2b7ef39c6e6c522b27d082fa0631c6f5
-Author: Jinyuan (Luke) Lu <t@luke.archi>
+Acked-by: Ping-Ke Shih <pkshih@realtek.com>
 
-selftests/bpf: Test RCU grace periods during BPF_PROG_TEST_RUN
-
-This commit adds a BPF selftest that runs two BPF_PROG_TEST_RUN loops on
-the same CPU and checks that 20 RCU grace periods finish within 5 seconds.
-
-> diff --git a/tools/testing/selftests/bpf/prog_tests/prog_run_rcu.c b/tool=
-s/testing/selftests/bpf/prog_tests/prog_run_rcu.c
-> new file mode 100644
-> index 0000000000000..a444f90ed03ee
-> --- /dev/null
-> +++ b/tools/testing/selftests/bpf/prog_tests/prog_run_rcu.c
-> @@ -0,0 +1,125 @@
-
-[ ... ]
-
-> +/* Repeats until a signal arrives. The alarm is for the case that the pa=
-rent
-> + * is stuck waiting for RCU.
-> + */
-
-[Severity: Low]
-BPF code uses the modern multi-line comment style with the opening /* on
-its own line.  Both this comment and the one above test_prog_run_rcu()
-start text on the same line as /*.
-
-[ ... ]
-
-> +void test_prog_run_rcu(void)
-
-[Severity: Low]
-Should this be serial_test_prog_run_rcu() so test_progs -j runs it in the
-serial phase?
-
-This test pins two runners to one CPU in bpf_prog_test_run_opts() while
-enforcing a 5-second budget on 20 global kern_sync_rcu() grace periods.
-Under test_progs -j on a small VM, parallel workers can delay those waits
-past the budget or suffer from the saturated CPU.
-
-[ ... ]
-
-> +	cpu_set_t cpus;
-> +	__u64 start;
-> +
-> +	/* membarrier() does not wait for RCU on one CPU or with nohz_full. */
-> +	if (!ASSERT_OK(sched_getaffinity(0, sizeof(cpus), &cpus), "getaffinity"=
-))
-> +		return;
-
-[Severity: Low]
-Will sched_getaffinity() fail with EINVAL on systems with more than 1024
-possible CPUs?
-
-sys_sched_getaffinity() rejects masks smaller than nr_cpu_ids bits with
--EINVAL, and the loop below also assumes CPU_SETSIZE as the upper bound.
-Allocating the mask with CPU_ALLOC() and CPU_ALLOC_SIZE() using
-libbpf_num_possible_cpus() avoids failing the test on large systems.
-
-> +	err =3D kern_sync_rcu();
-> +	if (CPU_COUNT(&cpus) < 2 || (err && (errno =3D=3D EINVAL || errno =3D=
-=3D ENOSYS))) {
-> +		test__skip();
-> +		return;
-> +	}
-
-[Severity: Low]
-Should this log which prerequisite was missing before calling
-test__skip()?
-
-test__skip() does not print a message on its own, and this check collapses
-three different reasons (fewer than 2 CPUs, EINVAL under nohz_full, and
-ENOSYS without CONFIG_MEMBARRIER) into a silent skip.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229011511.2474=
-3-1-t@luke.archi?part=3D2
