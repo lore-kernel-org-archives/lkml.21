@@ -1,102 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798562528;
-	b=VwYyEiEIhfR1jMaMUxLV4xSOVcZsyMm0FZknPBMafg7s0AyTsGgG9zJK4OGwG1ghoU9X
-	 9vKCyxYmAPDvk+QrpIg+ZMIbALo2SLnuT+8ViVhVvTb+s9I9ZufdDJQqU710TUYpZ30/Z
-	 njglHZKf2nueQG35FYfUNf/5XObAC3bvbvbicc0a33UN7swDhpJ7PdjROV3/Nyr2mFRHG
-	 KZfTVuZLwva3ygLmtdaqUcMiG+euRv/pk/cjnyJ5FneaOY0EXXwfWaQ8EUZh1i2W6Hk5B
-	 98ICiwAQNToHU4aacbTRKMmUImu0fbSubyPj92Sh4dEW8/NlzBNzM2jYzpkFEKvI1ug==
+	t=1798562746;
+	b=seSaLncSnhcm8iQhAzK6FDTXI5GQqXZtEeeqOxhp6uxNWryC4mu5atjUj1ORMXxmmFlt
+	 yikECviKVfD374pRT01WcgqvoMLJiqo0/xq69Xjw6rlmRZFCFZztL9x8YQcHAhH8ZO6AU
+	 JprVpJkXr9xOdIwBdL2AbOfkf+UuMKIIhZUV6/9Kxnjwp6Jyv7jx5+p7d2lwTP4WQN85m
+	 xy/IbSp95f2Q0byfD2Iscgs2QUWy7i/E4bsawxuqPgh1Ia48FRPUut4Glsuc5FCpRDEd2
+	 KioolO2gPG9JVAVlNZcf3VrpydsNHc8KURV9OG8CuQfq6YjGiKQR6QtvHDIdl2XZwrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798562528;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=BxeffaiwwcFR7ZfK/6xPW4Q+3CvJ8NvBX2He5XsxDrY=;
-	b=SmhvvDruBEVBDqjw1SFUDNTh7zbt+VB0Sz6pdSt/gIv/46XVGUAywnR8YxasyquLMC7Y
-	 eun7xWsLOOogBIpzf9kFgprkKTZG3BwM/bXIf/FAHF8oA94nj/HWFTDfKJK/gLtjbJWht
-	 D8Zv+6Zo0hGHwiPyeKOdpklDg2bpnu6SzAvIFtIBLgJ4UHOATd8lQF/WTeIUDQhYAfihp
-	 dwVklnTsUPPpdGxDqDAE5PGjkCfkCgm3ty4NchQhWeJ9vAWaXYmeyFTv+eaApNl1tN13E
-	 Nte96a1RvgA5+Muy2sl7SjF15woFzt92Qrg5IJuukP1UMwCBjBED8ju8uxtbvr39cpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798562746;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=LVg4eJa8757YCCGcegCzHAge0LY2joPZZclzu3JBryo=;
+	b=BvCIEdx/0kJdwVj6Nxh54pzevxbffOWPn88TYZRjc/6V0FnDgEd/OnOU4Eb77z4ceXBW
+	 ygsO4EGliiKvqP6E0HlBeci2cxZWFBIEDjMAUWeMNmL0CA63qJqm5sJP2ci6ZFIToaokl
+	 m9YxTjuwTQoUSH1/qlvRpZvE0s9/ZbdiQ8mjdcRHTbBnWG2lgav1UHc8Iuzleds9yZHod
+	 bztIb4XhneMJTcchHMBxLhD9iKkXN+QKiASfy3Rb0GlRCF9sas7fUvsazMOLiuTvMFBcH
+	 CtARSWCT2/fK0dPfxPbWXImLMnF9osCuUvuF9lVNk7m4zv2jXO5q/Zl/OMjun6GAO/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X2WSc3aL;
-	arc=none smtp.remote-ip=209.85.161.52
-Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ini1vH0B;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0622606A335
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 16:42:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0622606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41B81606A685
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 16:45:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X2WSc3aL
-Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-71dfc4d5104so3669826eaf.1
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 08:42:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798562527; x=1799167327; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BxeffaiwwcFR7ZfK/6xPW4Q+3CvJ8NvBX2He5XsxDrY=;
-        b=X2WSc3aL/cKwPr7usw2TYikTjPYJXURloJ4sZST9mc0m5A4E1rtEybDUq7U5sxXivN
-         XKPcZGOB3HjevgevGI2UnagbJ8atwxvKQWef/fsmAkBto68gUQhM2yRQ5bMAuwzpJ/kh
-         lJuWTKaD//Sk4i40ncLidsMcMQMND70zC1vYMAcoaHQ9kPqQhHLmJVBf9hjIZwrhEVLC
-         cZHq4YInbpf5Tkxuv3FuxVifHfbB+5RRb7OIc2IBV8jgosSIr2T1Nx1/TG/4bWZs1ngy
-         ojM36C/kdECdfDAz+Go3D1LBBbPX+S0Bg2eLRRhvh3HOA0g+C/tJk39ZNPMsSFAjMPB3
-         3B+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798562527; x=1799167327;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BxeffaiwwcFR7ZfK/6xPW4Q+3CvJ8NvBX2He5XsxDrY=;
-        b=PKRR4Ecx0d4hv6OKODow1tmqSp4aoFkVrnT7mAkOVuTcTHQJ9n0mRlmGIHXKk0Ct1+
-         3fYY9HEiFlugKdYP6T/VAYYHFLrc6RrZFajhytrQyAw4NN1X5aOb5atgg9zC2z13BpRZ
-         Z0WhrNV77qWjvObK5xevdj8eLzMlJoPOjiaxLiMgXpkZCSyJbGUNeTxvU/w04oSEpuo0
-         uSu2F0vMCN/FGZPtZdT6YCLlYlAUIpl0Cxzzjz4BHTJyVomy5WjJJvcLcaADgMu6YADN
-         gL54YrwU0ivDkfbguO+1j+789HUk5k8V1zuTGhpqfeEDPWbOw291ZYi+ydwxwj0X3JBe
-         KkpA==
-X-Forwarded-Encrypted: i=1; AL+hErHNGjd5T1FCNRFUGaysrhE+dCQpz4OJ2qOkNzea04rO8Svw5GMMDfq1h4qDVbNEyu0t8vvsiEzPqjqky0U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH7BWAuFlzMaLoWDYYyKOFoG0HqJmLVnYSLNrq2zT16xeoQ7/Kh
-	bAWqlKujTTMoD0AgRNlP3W70Hp/zSk+v10ZSw8wVPAZ7Fx2iqQFSZmFc
-X-Gm-Gg: AZFdTZdUNeIRSdhZfCoDgi32JibQJcd8HC39vOTJV9qz0sk022oBkWg10HjGM/2SwK1
-	vQsv/7hW5Zi2uy9ZXBzVdWFEKmMwKFZU1L9s0nIBCHYwdlw30tCm11uptv0bII08AqarBvjQbN3
-	cst3LKSeIyJ96L3KBiUffiM2PjSMlgmri/H80XKIHo7gWdtY7NKJgTMnwr6KBKtMDGX5ToAqbT8
-	v08yF0GoL/4oq+o3FT6TIsTM6BCjd2EmbZ2mS/ycGenXyNh8PMtcdey20uMgLWAASuYPzPL15rJ
-	fGVTZVWq5RwkG1cTByNOaEVymDizbT+HZsx0BSXdo6X57xNn75uBBj5aJBxT36lZvCMrtqKEn6Y
-	2p5elnQWCWd8yeqWhbqMidtjrFatXNrnXGXsbLu0pFQYZD44x/jN4Y9afxY+1ePkIvUMYPXo9R9
-	c1/mW/fllNgSIwrf+AygEe4+rpFz8DW0CrDpoZ1+BbZBXqSM7tn1LyuyrpTk0NAUKgAfMFAr1jn
-	jZjkA2kPQlH2vJpZho/hKa8q3v8dHIFGv2ZyR/1RPhN/+ZeGKNJypZwR1qkGdVq4S8P0Z/uFxA8
-	CLi4+cPfAgOBeBZEJHGzOkVPc5X2D0F/qqwEg5Eh7nTLvZL83AnYeQBtDdXF6B30eTdM/APQd66
-	sEnGliAPbFo1/VGzvIMIAloFSLay5LdyUBZf8aSYOj85EM4/JhXhIcTuJyR+IkYycLZja
-X-Received: by 2002:a05:6820:1891:b0:72f:a9e0:bbd0 with SMTP id 006d021491bc7-73ac695fcc5mr19246027eaf.48.1798562526652;
-        Tue, 29 Dec 2026 08:42:06 -0800 (PST)
-Received: from localhost.localdomain (c-69-141-67-19.hsd1.nj.comcast.net. [69.141.67.19])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-528f7acbbb8sm9056835fac.1.2026.12.29.08.42.04
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 29 Dec 2026 08:42:06 -0800 (PST)
-From: Aditya Tipre <tipreaditya@gmail.com>
-To: ssaha2000@gmail.com
-Cc: louis.chauvet@bootlin.com,
-	dri-devel@lists.freedesktop.org,
-	oaroraetimis@gmail.com,
-	hamohammed.sa@gmail.com,
-	simona@ffwll.ch,
-	melissa.srw@gmail.com,
-	corbet@lwn.net,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	tipreaditya@gmail.com
-Subject: Re: [PATCH v3] drm/vkms: Keep composition enabled for concurrent users
-Date: Tue, 29 Dec 2026 11:42:02 -0500
-Message-ID: <20261229164202.56328-1-tipreaditya@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <cf707888-8379-4302-ad37-db8fcf4530ed@gmail.com>
-References: <cf707888-8379-4302-ad37-db8fcf4530ed@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ini1vH0B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EB8E1F000E7
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 16:45:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798562745;
+	bh=LVg4eJa8757YCCGcegCzHAge0LY2joPZZclzu3JBryo=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Ini1vH0B7ThZperK3rYWmM6QpxoSFLEMv3YImj6sU3ELi/Y9Jxfc28V+7LF/T6+VY
+	 S7IaFAhn8/zLjgksUYPHdNRd4B0iJ6devv4VHAoJe+vNmbfmrQ6swOwVnIcs6OKHGc
+	 wUK42yaxV/JK8SQSVL3nRdIVBaKHjc70OjSHNq0oHAqe3wHwgAz3pB9sTbgbQRtpJe
+	 /S6E6iFelbEe7vPSKW+TnOCMBHNUKM9eFKr1cxHYDrzc0ApkgHcA27Obp01u1yhAAA
+	 JMfNKBPEyTewjdPZVZDrBbcD+WkpphgZukwtJuiwcxIkRwoSdbtXG5F9YDXoG2/3qM
+	 qYSzY6IM3+gKg==
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c5235be7be9so738829466b.2
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 08:45:45 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEEpmj3AFsNHDoxVYV2JiVudoN16is5jq9ZzPke3aYEzTqLektNtr9EEWfn8jOu+A2KhV1+kamYNzmC/Nc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEsxVDvXyy3iJXIW+p1liH5yNwSNB7KdnqcLW1m4L1XkfwRpoEV
+	7z7VXQYotC96ezn+2mrBtk0st5zuzl6Uxh7fb4jflGRPsS/9an1dc3FltgOS2YWQhGnDTySYcUa
+	/3TblSuqslj50atSYrNnPV/h/6W7muss=
+X-Received: by 2002:a17:907:60ce:b0:c56:4e60:6165 with SMTP id
+ a640c23a62f3a-c59ea5fd53bmr1161534366b.1.1798562744351; Tue, 29 Dec 2026
+ 08:45:44 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,18 +59,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261223-zswap-max-recheck-v1-0-4303ee403756@samsung.com>
+ <20261223-zswap-max-recheck-v1-1-4303ee403756@samsung.com>
+ <CAO9r8zNX9XKBkMfLoL3o-wnCt_F1hdcEutauzyLXsNg88JV-kA@mail.gmail.com> <20261229033633.1515190-1-pdaejun@gmail.com>
+In-Reply-To: <20261229033633.1515190-1-pdaejun@gmail.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Tue, 29 Dec 2026 08:45:30 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zOu+uOfPXjuERjL-TAQ=LUUYHLwi9=Zhc0C065NpgpfwA@mail.gmail.com>
+X-Gm-Features: Aa3M54r788XhRIDcr88ZOXADmvwizIbcVmWQt6T0I-Gcy_zcf4lCSzjO4D0sU90
+Message-ID: <CAO9r8zOu+uOfPXjuERjL-TAQ=LUUYHLwi9=Zhc0C065NpgpfwA@mail.gmail.com>
+Subject: Re: [PATCH 1/2] mm: zswap: check memory.zswap.max again after writeback
+To: Daejun Park <pdaejun@gmail.com>
+Cc: daejun7.park@samsung.com, Johannes Weiner <hannes@cmpxchg.org>, 
+	Nhat Pham <nphamcs@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, Tejun Heo <tj@kernel.org>, 
+	=?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+	Shuah Khan <shuah@kernel.org>, linux-mm@kvack.org, cgroups@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Joanne Koong <joannelkoong@gmail.com>, 
+	=?UTF-8?Q?Tom=C3=A1s_Senart?= <ts@perfloop.ai>, 
+	Hao Jia <jiahao.kernel@gmail.com>, 
+	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Sidharth,
+On Mon, Dec 28, 2026 at 7:36=E2=80=AFPM Daejun Park <pdaejun@gmail.com> wro=
+te:
+>
+> On Wed, Dec 23, 2026 at 09:34:11AM -0800, Yosry Ahmed wrote:
+> > What if shrink_memcg() just returned the number of freed entries? We
+> > can compare that to the number of pages in the folio to that, and only
+> > proceed if shrink_memcg() >=3D nr_pages. This should be much cheaper
+> > than checking the limit again. WDYT?
+>
+> Thanks, that is simpler. v2 will do that. It avoids the second flush,
+> and single pages behave as they do today.
+>
+> I had measured the same rule on this base before v1. With a limit of 16M
+> and pages that all compress about the same, the peaks match v1: 17.1M
+> for 2M folios and 16.1M for 128K folios.
+>
+> > It is possible that the written back pages were more compressible than
+> > the incoming folio, but that was also the case with order-0 folios
+> > before. We can revisit if large folios exacerbate that problem. We can
+> > also try to shrink more than what shrink_memcg() does by default, but
+> > that would add synchronous work to this path which I am also skeptical
+> > about. So let's just do the simple thing for now.
+>
+> Large folios do make that worse, mainly at 128K. With one node, one call
+> writes back at most 32 entries, which is what a 128K folio adds. So
+> storing one never lowers the number of entries, and usage grows when the
+> new pages compress worse.
+>
+> I swapped out 2G with a limit of 16M. The first 1G has 128 random bytes
+> per page, the second 1G is all random. Peak usage, where "entry count"
+> is your suggestion:
+>
+>                  base   entry count      v1
+>   128K folios    379M          379M   16.1M
+>   64K folios     190M          189M   16.1M
+>   4K pages      16.0M         16.0M   16.0M
+>
+> The 64K case comes back to the limit. The 128K case is still at 379M at
+> the end. Usage also stays high after the limit is lowered from 256M to
+> 64M, even when all pages compress about the same. After another 1G of
+> reclaim with 128K folios it is still 256M, as on base, while v1 brings
+> it down to 64M.
+>
+> These are single runs of synthetic tests. I will do the simple thing in
+> v2 as you suggest and mention both cases there.
 
-Thanks again for retesting v3.
+Yeah I hope/assume we can get away with the simple thing because
+realistic workloads shouldn't run into these scenarios, at least not
+consistently.
 
-I've posted v4, which addresses the issue Sashiko reported
-with vblank acquisition when the CRTC is disabled.
+One thing we can do, that should still be simple(ish), is to have the
+synchronous shrinking reclaim the full uncompressed size, or until the
+memcg usage reaches the acceptance threshold (similar to the global
+limit handling). We'd need to keep track of the total compressed size
+of written back pages and keep it going until we reclaim enough. This
+will reclaim more than needed, but that's probably fine as we'll
+likely hit the limit again. I am hesitant to introduce the complexity
+and extra work though unless it's needed in practice.
 
-If you have time, I'd appreciate another round of testing.
+This still won't close the race completely. Even with reclaiming the
+full uncompressed size, it is possible for multiple threads to then
+concurrently observe obj_cgroup_may_zswap() =3D=3D true and store beyond
+the limit. The same race is possible with your flushing change. So we
+can tighten the race window/conditions, but we can't fully close it
+unless we introduce heavy locking/synchronization which will probably
+make things even worse.
 
-v4: https://lore.kernel.org/r/20261229163921.55589-1-tipreaditya@gmail.com/
-
-Thanks,
-Aditya
+So let's keep it simple (and hope for the best).
