@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798571828;
-	b=TvD/MQGoazqTmfVyOyzUzBpwX5G2pfuTIHcxjwT8xTDLZsndQ/mdr9Eey1NvTq089zG9
-	 n6KaIKZPe5Zu6aK8KAif22JAQTerb/fTiuMOqUq41C+pIAUlcSQJzi5lBl8RFUjl6RRqG
-	 5RlgrEc8FLuFF3bslnoAD2A0nEUtvPCjlY253Cu7Xtf/72nLbu8RuemR4kpoLleY9UmGi
-	 k2qLDolR6vmK9d6jscuFhQx3NSZQsshFxZ4NpK4Kr70elp6hPTEeANThxGqC8ETMRQSuL
-	 nCY/blsTMWC17JgHhKQahL+pAWlHyvrfiO3+Q1GTouq/rb2TliarKqeW3PVz/QtKDlw==
+	t=1798571838;
+	b=VXc92A/3H67neS1BOl8AVwB6BHXNmN4WqeL0Fai0mmB+gBGeqVLvQ9jBHd2v06Pe6jBl
+	 pKkjGahRlj0cq5YAUK38+5V7/UJ1Mr7vN27ffQjqpw+C42UYU06/8NdFcT7lZRn1wcGmQ
+	 zBP4S9LjLN/7dU3Rb/GXUF5mCeZ8YnjGyMK140ke08Z3LLUbw4WEhtC0Mzmh+1By9zxYA
+	 cAllkks+PgXGN1/nJ/NaAoY+oTBbZ2M+SFWfpZPvAdP3hVXMA/v8vGfSIBdr4v3xrijpT
+	 yB/8t6S+5221KOy1kSOCg5wa9HQog8xB3NweEjiqYSjFdwpi6pjy+MPi6Nt9DKv2dZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798571828;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798571838;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6ASjcXJ3X8EMFbF9H1icZcuKXX9Y7l/VVoVPRS3pAUw=;
-	b=1CPF3HCK6UnZYnGd2m2el7PXJdDoK25erdXoCo1W6OVR6DMbJ60dmbUsmSlus8RRkfMn
-	 0CbtPi+v5GBdWD70oefsD/ejlVl+UZ+xDstxaEqeU81cs4JOoPuaSMzRPMglEemXWMo3l
-	 wFNhmRAEylis5SCP7hUjxd8MZ0OIFH8ddXUQlwxLtaiJfmo5p1cMsS8C18ZjzxnLEZHES
-	 LRaHxJpPiNDmZvKE5K7xRVxyd8zIJCHxWgJgs/MyKLWdcxgpZdmOnSEeGtxRFafWqUhjS
-	 QjrXmKZulHLXh9uKtVwK9T+ZbYKq0BcmziPaGB3e/Qzq8rU9tCa7Le/QZQ7T17UWNPw==
+	bh=sGOerXn+cwn2OXppuCMjEzydthFpX8MQ7Cd+oXBKleM=;
+	b=Xfluqtt2DJNtyfEaSWmLalPJkPYSM+Apmm/Hby5Gbph9NF6wiJ1SXu9r+htKXFMxQ0X3
+	 o+EeuSs+PAwpLqv6vqVbjoRxQn14v0bMjY+i22xj2NUYcPZVXFSnNrikqRE8f+bjXrI/x
+	 rF3hGyRcA7se9BtJWJk174GY6TP8ut3uN2IZkpWo6jwe/Q0AaJwGV43SWvKsy7D3LgZsp
+	 YEcWmhaDbQ9KsR3tAkvn2uZa4977r2DXfPVeFRWL7tivvCc4Zs3kc1L8Dk7Ftssi9HHuA
+	 ydgZ4gw6SZH9YftEXVNfBF6HPh5r0TJzJyWBYieys3PBuQ8Rxhw+U/RY0VICfqpjQjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CkarICQZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gg40t4e4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60FB160A380C;
-	Tue, 29 Dec 2026 19:17:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43322606CE9C;
+	Tue, 29 Dec 2026 19:17:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CkarICQZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B57101F000E4;
-	Tue, 29 Dec 2026 19:17:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gg40t4e4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99AFA1F00AC4;
+	Tue, 29 Dec 2026 19:17:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798571828;
-	bh=6ASjcXJ3X8EMFbF9H1icZcuKXX9Y7l/VVoVPRS3pAUw=;
+	s=k20260515; t=1798571838;
+	bh=sGOerXn+cwn2OXppuCMjEzydthFpX8MQ7Cd+oXBKleM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CkarICQZqpSsV+bCRbnQ1gVKQhXHlo6rXHbdASqadtigrtZeK1lYWvQjqyKPKW9KR
-	 mTrANuwtm12bAw71Egh55o3WIxUvfFxHnIj688hKUgKDTfhnC8L97U9izw2Fcgq8vG
-	 p07C03wgLIn3XRoeP/4Z94LGYkHHc+F62yvfPdKEpjE3fG3FF8O2SGkXJvPs0LAKtX
-	 hWZFyXjoBKM9gZWtEX/dcg3QG8Xup++WlkzSKokbXaVv/Yu5Hkf7hvQx6FDapd3PKe
-	 XGsU6yY5ayxYUEisJ36V9pPDKLZynRvr+rrf5a9f91lBLVfmqRS9cn6x0sMxNcAJIf
-	 4+GSaWLtIDvbw==
+	b=gg40t4e4EY/Lesar5h3vk/hZgMRwUNdAGUGy+WQJQFqIHHYDUb8CTJf/wYg7Fsp0z
+	 tKXWOWWxSqHm/0qi6k3POH4yegDwCgdSuRjIucgdITbfnFzrm3J5X8iHKLrs6M4ZD0
+	 gL/ECPBU2naSZY/gr3aKWLZcditLynS//JcHv0VRsXxfM9jTrx7jhrRvpyloCgXZWn
+	 ZIOqEIpdHAxUjxIUFQlw6bNZlNM2mlOpAjGC21HthClKpgMQK6E4A2amC2DCH1T1dN
+	 AqIOOqtQ2tjf52hkYWxXVtcMyJ0j+t2hmt5g2nK9X4cBQ9w7uzkOEhppH62Lt5jwf+
+	 Umt+GTImqd0Bg==
 From: Yosry Ahmed <yosry@kernel.org>
 To: Sean Christopherson <seanjc@google.com>
 Cc: Paolo Bonzini <pbonzini@redhat.com>,
@@ -48,9 +48,9 @@ Cc: Paolo Bonzini <pbonzini@redhat.com>,
 	kvm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Yosry Ahmed <yosry@kernel.org>
-Subject: [PATCH 08/28] KVM: selftests: Unify Intel and AMD guest code in PMU event filter test
-Date: Tue, 29 Dec 2026 19:16:24 +0000
-Message-ID: <20261229191644.694646-9-yosry@kernel.org>
+Subject: [PATCH 28/28] KVM: selftests: Verify guest PMCs aren't leaked to userspace on VM-Exit
+Date: Tue, 29 Dec 2026 19:16:44 +0000
+Message-ID: <20261229191644.694646-29-yosry@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261229191644.694646-1-yosry@kernel.org>
 References: <20261229191644.694646-1-yosry@kernel.org>
@@ -65,227 +65,128 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Merge the Intel and AMD guest code of the PMU event filter test, as they
-do the same thing with different MSRs and event encodings.  Add those to
-the common PMU info, as they will also be used by other tests.
+Extend pmu_host_events_test to verify that guest counters aren't leaked
+to host userspace via RDPMC after VM-Exit.
 
-Also switch intel_masked_events_guest_code() to guest_pmc_msr(0) instead
-of hardcoding MSR_IA32_PMC0, so Intel CPUs without full-width writes do
-not #GP on the masked-events vCPU now that sanity_check_pmu() passes on
-them.
-
-Note, this changes what the test does on some CPUs:
-
- - On AMD CPUs with PerfCtrExtCore, use the extended counter MSRs, not
-   the legacy K7 MSRs.
-
- - On Intel CPUs without full-width writes, use the legacy counter MSRs.
-   Previously, the test was skipped, as accessing the full-width MSRs
-   caused a #GP.
+If perf allows a task to use RDPMC, the task can read all counters, not
+just the ones used by its events.  Perf clears stale counters to avoid
+leaking them, but it only knows about counters used by host events, so
+KVM has to clear the guest's counters.  Open a disabled perf event and
+mmap it to enable userspace RDPMC without scheduling a host counter,
+fill all of the guest's GP and fixed counters with a non-zero poison
+value, and verify that userspace reads zeros from every counter after
+VM-Exit.
 
 Signed-off-by: Yosry Ahmed <yosry@kernel.org>
 ---
- tools/testing/selftests/kvm/include/x86/pmu.h | 10 ++++
- tools/testing/selftests/kvm/lib/x86/pmu_amd.c | 12 ++++
- .../testing/selftests/kvm/lib/x86/pmu_intel.c |  9 +++
- .../selftests/kvm/x86/pmu_event_filter_test.c | 59 +++++++------------
- 4 files changed, 51 insertions(+), 39 deletions(-)
+ .../selftests/kvm/x86/pmu_host_events_test.c  | 80 +++++++++++++++++++
+ 1 file changed, 80 insertions(+)
 
-diff --git a/tools/testing/selftests/kvm/include/x86/pmu.h b/tools/testing/selftests/kvm/include/x86/pmu.h
-index c5daed656d4c5..c9da0702d7ca0 100644
---- a/tools/testing/selftests/kvm/include/x86/pmu.h
-+++ b/tools/testing/selftests/kvm/include/x86/pmu.h
-@@ -121,8 +121,12 @@ enum pmu_errata {
- };
+diff --git a/tools/testing/selftests/kvm/x86/pmu_host_events_test.c b/tools/testing/selftests/kvm/x86/pmu_host_events_test.c
+index 0aa1a02d7fc16..4bb24d51555b7 100644
+--- a/tools/testing/selftests/kvm/x86/pmu_host_events_test.c
++++ b/tools/testing/selftests/kvm/x86/pmu_host_events_test.c
+@@ -7,6 +7,7 @@
+ #include <sys/ioctl.h>
+ #include <sys/mman.h>
+ #include <unistd.h>
++#include <x86intrin.h>
  
- struct x86_pmu_info {
-+	u64 INSTRUCTIONS_RETIRED;
-+	u64 BRANCHES_RETIRED;
-+
- 	/* Guest-only callbacks querying the guest's CPUID and MSRs. */
- 	u32 (*guest_gp_pmc_msr)(u8 idx);
-+	u32 (*guest_eventsel_msr)(u8 idx);
- 
- 	/* Host-only callbacks; never call from guest. */
- 	void (*init)(void);
-@@ -159,4 +163,10 @@ static inline u32 guest_pmc_msr(u32 pmc)
- 	return pmu_info.guest_gp_pmc_msr(pmc);
+ #include "apic.h"
+ #include "kvm_syscalls.h"
+@@ -406,6 +407,84 @@ static void test_host_events_async(void)
+ 	__test_host_events(cpus[0], cpus[1]);
  }
  
-+static inline u32 guest_eventsel_msr(u32 pmc)
++/*
++ * Bit 31 is clear so legacy 32-bit PERFCTR writes do not sign-extend when
++ * poisoning guest counters.
++ */
++#define PMC_POISON_VAL		0x12345678ul
++
++static void guest_poison_pmcs_code(void)
 +{
-+	GUEST_ASSERT(!is_fixed_pmc(pmc));
-+	return pmu_info.guest_eventsel_msr(pmc);
++	u8 nr_fixed_counters = this_cpu_property(X86_PROPERTY_PMU_NR_FIXED_COUNTERS);
++	u8 nr_gp_counters = this_pmu_nr_gp_counters();
++	u8 i;
++
++	/*
++	 * KVM must zero non-zero guest counters when putting the guest PMU,
++	 * even if they're disabled.
++	 */
++	wrmsr(pmu_global_ctrl_msr(), 0);
++	for (i = 0; i < nr_gp_counters; i++)
++		wrmsr(guest_pmc_msr(i), PMC_POISON_VAL);
++	for (i = 0; i < nr_fixed_counters; i++)
++		wrmsr(guest_pmc_msr(PMU_FIXED_PMC(i)), PMC_POISON_VAL);
++
++	GUEST_DONE();
 +}
 +
- #endif /* SELFTEST_KVM_PMU_H */
-diff --git a/tools/testing/selftests/kvm/lib/x86/pmu_amd.c b/tools/testing/selftests/kvm/lib/x86/pmu_amd.c
-index c08d8a205788a..be05086f6c013 100644
---- a/tools/testing/selftests/kvm/lib/x86/pmu_amd.c
-+++ b/tools/testing/selftests/kvm/lib/x86/pmu_amd.c
-@@ -25,6 +25,18 @@ static u32 amd_guest_gp_pmc_msr(u8 idx)
- 		return MSR_K7_PERFCTR0 + idx;
- }
- 
-+static u32 amd_guest_eventsel_msr(u8 idx)
++/*
++ * Verify that guest PMC values are scrubbed after VM-Exit so host userspace
++ * cannot read them via RDPMC.  Assumes no other host-wide perf user is active
++ * on this CPU.
++ */
++static void test_guest_pmc_scrub_on_exit(void)
 +{
-+	if (this_cpu_has(X86_FEATURE_PERFCTR_CORE))
-+		return MSR_F15H_PERF_CTL0 + 2 * idx;
-+	else
-+		return MSR_K7_EVNTSEL0 + idx;
++	u8 nr_fixed_counters = kvm_cpu_property(X86_PROPERTY_PMU_NR_FIXED_COUNTERS);
++	u8 nr_gp_counters = kvm_pmu_nr_gp_counters();
++	struct perf_event_attr attr = {
++		.type = PERF_TYPE_HARDWARE,
++		.size = sizeof(attr),
++		.config = PERF_COUNT_HW_CPU_CYCLES,
++		.disabled = 1,
++		.exclude_guest = 1,
++		.exclude_kernel = 1,
++	};
++	struct perf_event_mmap_page *pc;
++	struct kvm_vcpu *vcpu;
++	struct kvm_vm *vm;
++	cpu_set_t orig_mask;
++	int task_fd;
++	u8 i;
++
++	kvm_sched_getaffinity(0, sizeof(orig_mask), &orig_mask);
++	pin_self_to_cpu(sched_getcpu());
++
++	/*
++	 * Open disabled so mmap() enables userspace RDPMC without scheduling a
++	 * host counter, leaving every hardware PMC expected to read back zero.
++	 */
++	task_fd = kvm_perf_event_open(&attr, 0, -1, -1, 0);
++	pc = kvm_mmap(PAGE_SIZE, PROT_READ, MAP_SHARED, task_fd);
++	if (!pc->cap_user_rdpmc) {
++		pr_info("Skipping %s: user RDPMC not supported\n", __func__);
++		goto out;
++	}
++
++	vm = vm_create_with_one_vcpu(&vcpu, guest_poison_pmcs_code);
++	TEST_ASSERT_EQ(run_vcpu(vcpu), UCALL_DONE);
++
++	for (i = 0; i < nr_gp_counters; i++)
++		TEST_ASSERT_EQ(_rdpmc(i), 0);
++	for (i = 0; i < nr_fixed_counters; i++)
++		TEST_ASSERT_EQ(_rdpmc(INTEL_RDPMC_FIXED | i), 0);
++
++	kvm_vm_free(vm);
++out:
++	kvm_munmap(pc, PAGE_SIZE);
++	kvm_close(task_fd);
++	kvm_sched_setaffinity(0, sizeof(orig_mask), &orig_mask);
 +}
 +
- const struct x86_pmu_info amd_pmu_info = {
-+	.INSTRUCTIONS_RETIRED = AMD_ZEN_INSTRUCTIONS_RETIRED,
-+	.BRANCHES_RETIRED = AMD_ZEN_BRANCHES_RETIRED,
-+
- 	.guest_gp_pmc_msr = amd_guest_gp_pmc_msr,
-+	.guest_eventsel_msr = amd_guest_eventsel_msr,
- };
-diff --git a/tools/testing/selftests/kvm/lib/x86/pmu_intel.c b/tools/testing/selftests/kvm/lib/x86/pmu_intel.c
-index 0d55e8c875ae0..4dc575cbbb271 100644
---- a/tools/testing/selftests/kvm/lib/x86/pmu_intel.c
-+++ b/tools/testing/selftests/kvm/lib/x86/pmu_intel.c
-@@ -71,13 +71,22 @@ static u32 intel_guest_gp_pmc_msr(u8 idx)
- 		return MSR_IA32_PERFCTR0 + idx;
- }
- 
-+static u32 intel_guest_eventsel_msr(u8 idx)
-+{
-+	return MSR_P6_EVNTSEL0 + idx;
-+}
-+
- static void intel_init_pmu(void)
- {
- 	pmu_errata_mask = intel_get_pmu_errata();
- }
- 
- const struct x86_pmu_info intel_pmu_info = {
-+	.INSTRUCTIONS_RETIRED = INTEL_ARCH_INSTRUCTIONS_RETIRED,
-+	.BRANCHES_RETIRED = INTEL_ARCH_BRANCHES_RETIRED,
-+
- 	.guest_gp_pmc_msr = intel_guest_gp_pmc_msr,
-+	.guest_eventsel_msr = intel_guest_eventsel_msr,
- 
- 	.init = intel_init_pmu,
- };
-diff --git a/tools/testing/selftests/kvm/x86/pmu_event_filter_test.c b/tools/testing/selftests/kvm/x86/pmu_event_filter_test.c
-index d04344145dcc7..b06a74b14767c 100644
---- a/tools/testing/selftests/kvm/x86/pmu_event_filter_test.c
-+++ b/tools/testing/selftests/kvm/x86/pmu_event_filter_test.c
-@@ -89,52 +89,35 @@ static void check_msr(u32 msr, u64 bits_to_flip)
- 		GUEST_SYNC(-EIO);
- }
- 
--static void run_and_measure_loop(u32 msr_base)
-+static void run_and_measure_loop(u32 branches_pmc_msr, u32 insns_pmc_msr)
- {
--	const u64 branches_retired = rdmsr(msr_base + 0);
--	const u64 insn_retired = rdmsr(msr_base + 1);
-+	const u64 branches_retired = rdmsr(branches_pmc_msr);
-+	const u64 insn_retired = rdmsr(insns_pmc_msr);
- 
- 	__asm__ __volatile__("loop ." : "+c"((int){NUM_BRANCHES}));
- 
--	pmc_results.branches_retired = rdmsr(msr_base + 0) - branches_retired;
--	pmc_results.instructions_retired = rdmsr(msr_base + 1) - insn_retired;
-+	pmc_results.branches_retired = rdmsr(branches_pmc_msr) - branches_retired;
-+	pmc_results.instructions_retired = rdmsr(insns_pmc_msr) - insn_retired;
- }
- 
--static void intel_guest_code(void)
-+static void guest_code(void)
- {
--	check_msr(MSR_P6_EVNTSEL0, 0xffff);
--	check_msr(MSR_IA32_PMC0, 0xffff);
--	GUEST_SYNC(0);
--
--	wrmsr(MSR_P6_EVNTSEL0, ARCH_PERFMON_EVENTSEL_ENABLE |
--	      ARCH_PERFMON_EVENTSEL_OS | INTEL_ARCH_BRANCHES_RETIRED);
--	wrmsr(MSR_P6_EVNTSEL1, ARCH_PERFMON_EVENTSEL_ENABLE |
--	      ARCH_PERFMON_EVENTSEL_OS | INTEL_ARCH_INSTRUCTIONS_RETIRED);
--
--	for (;;) {
--		run_and_measure_loop(MSR_IA32_PMC0);
--		GUEST_SYNC(0);
--	}
--}
-+	u32 branches_pmc_msr = guest_pmc_msr(0);
-+	u32 branches_eventsel_msr = guest_eventsel_msr(0);
-+	u32 insns_pmc_msr = guest_pmc_msr(1);
-+	u32 insns_eventsel_msr = guest_eventsel_msr(1);
- 
--/*
-- * To avoid needing a check for CPUID.80000001:ECX.PerfCtrExtCore[bit 23],
-- * this code uses the always-available, legacy K7 PMU MSRs, which alias to
-- * the first four of the six extended core PMU MSRs.
-- */
--static void amd_guest_code(void)
--{
--	check_msr(MSR_K7_EVNTSEL0, 0xffff);
--	check_msr(MSR_K7_PERFCTR0, 0xffff);
-+	check_msr(branches_eventsel_msr, 0xffff);
-+	check_msr(branches_pmc_msr, 0xffff);
- 	GUEST_SYNC(0);
- 
--	wrmsr(MSR_K7_EVNTSEL0, ARCH_PERFMON_EVENTSEL_ENABLE |
--	      ARCH_PERFMON_EVENTSEL_OS | AMD_ZEN_BRANCHES_RETIRED);
--	wrmsr(MSR_K7_EVNTSEL1, ARCH_PERFMON_EVENTSEL_ENABLE |
--	      ARCH_PERFMON_EVENTSEL_OS | AMD_ZEN_INSTRUCTIONS_RETIRED);
-+	wrmsr(branches_eventsel_msr, ARCH_PERFMON_EVENTSEL_ENABLE |
-+	      ARCH_PERFMON_EVENTSEL_OS | pmu_info.BRANCHES_RETIRED);
-+	wrmsr(insns_eventsel_msr, ARCH_PERFMON_EVENTSEL_ENABLE |
-+	      ARCH_PERFMON_EVENTSEL_OS | pmu_info.INSTRUCTIONS_RETIRED);
- 
- 	for (;;) {
--		run_and_measure_loop(MSR_K7_PERFCTR0);
-+		run_and_measure_loop(branches_pmc_msr, insns_pmc_msr);
- 		GUEST_SYNC(0);
- 	}
- }
-@@ -317,7 +300,7 @@ static void test_not_member_allow_list(struct kvm_vcpu *vcpu)
-  *
-  * Note that KVM_CAP_PMU_CAPABILITY must be invoked prior to creating VCPUs.
-  */
--static void test_pmu_config_disable(void (*guest_code)(void))
-+static void test_pmu_config_disable(void)
- {
- 	struct kvm_vcpu *vcpu;
- 	int r;
-@@ -447,7 +430,7 @@ static void intel_masked_events_guest_code(void)
- 
- 		wrmsr(MSR_CORE_PERF_GLOBAL_CTRL, 0x7);
- 
--		masked_events_guest_test(MSR_IA32_PMC0);
-+		masked_events_guest_test(guest_pmc_msr(0));
- 		GUEST_SYNC(0);
- 	}
- }
-@@ -837,7 +820,6 @@ static void test_fixed_counter_bitmap(void)
- 
  int main(int argc, char *argv[])
  {
--	void (*guest_code)(void);
- 	struct kvm_vcpu *vcpu, *vcpu2 = NULL;
- 	struct kvm_vm *vm;
+ 	TEST_REQUIRE(kvm_is_pmu_enabled());
+@@ -417,6 +496,7 @@ int main(int argc, char *argv[])
  
-@@ -846,7 +828,6 @@ int main(int argc, char *argv[])
- 	TEST_REQUIRE(kvm_has_cap(KVM_CAP_PMU_EVENT_MASKED_EVENTS));
- 
- 	TEST_REQUIRE(use_intel_pmu() || use_amd_pmu());
--	guest_code = use_intel_pmu() ? intel_guest_code : amd_guest_code;
- 
- 	vm = vm_create_with_one_vcpu(&vcpu, guest_code);
- 
-@@ -876,7 +857,7 @@ int main(int argc, char *argv[])
- 
- 	kvm_vm_free(vm);
- 
--	test_pmu_config_disable(guest_code);
-+	test_pmu_config_disable();
- 	test_fixed_counter_bitmap();
+ 	test_host_events();
+ 	test_host_events_async();
++	test_guest_pmc_scrub_on_exit();
  
  	return 0;
+ }
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
