@@ -1,72 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798574158;
-	b=ZYhxAHyaYYna9HjvE/kYm95uI+09MRF3afVJ/WdyicwgM3AVyohoMDLCBx2o+/nx+vDW
-	 smYUN8+4QnkpNGvDz76q75bYCEhLqyX4v6eDjgqQYjP1DMtuFey9pCdMdxqsuRJnwmslO
-	 Dc46BiFMXd1NasMeZiyxvMzFRbeSEaqwwd0l2c8I4mgM7n9jLK7uA7IQdlZ5gqUTP61FT
-	 gupV7jIMhW9wBdCiWQtzCIVW3GYEdN6sSZZv8w59UsBSQVO3RYj/R/6vOS2eJ4C1Iz+Mf
-	 TjC+EUJ9TQVwoM753kihyB1yKm0Jc3yauXwaZkn5ZjGrMx45wcy3h/vMZKLWAFnWqPg==
+	t=1798574170;
+	b=2KraW8ED/kKTMqamLrW9CJc1DxtN2ngS+bk4//d/+vskAReC3VjD0XCZQ+jxBZvhtLe6
+	 qxR2XooU2E5LTV/YuKW7UujP5SY1fRTApuQQzDiglglRRYYi2Ag9rMyVYRe8fPLN9Q4uU
+	 mPVgoMFVYEPCZhuN9KHCc24GAhc4BQ59wklub5+UwdT/+NN44SAfMtA99NVlYcuGKZ9n8
+	 4bYVkhu6Lu4Sh7dWyUZ9XcCuUCaWcOzF0LHhFnRipWtSTRd22PgY9g7PlTEb3hOU2nVK8
+	 wQCD574XnkaCluFISwBAKQKZFPDn8tZc1YE2wE9k/3NWL1B60tqHZQHo8wlKSmiHqbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798574158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798574170;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=H/J8TvctLYqx/XKBPyBbTa1XYw7SwLJOIgDOG7phiXY=;
-	b=VuoVthQrls2Onx4EwTcXKNEqyV/nXxvk9t48APzPkWSW4kjHZe3EOia1ZtkVjtYQcD0u
-	 Mh5AzzHC9AU1BW1ZlT7+9NOJWttQR+uEDAkJMKRUvCHRiv33ggePMMBOr7D+782nVQvFI
-	 Izlrv8M0GlIIdo8MazPTKbf1cMk5vGOwh+WwDPM84LjsyYaoTehT1/XZmek1kiM6Sb1rE
-	 HjQIoeTI5op9K8wgt77xqDEV7k6z+TcrWD+n0+gfZsY1M6PeOIe/+jsBYoxpIf26sm5oW
-	 nnvr6iNPW8SCcjv7r5CRhYWwFWdt+r8qXgWzZQSBTdbG6daQqrJiEiXMbLblf8HkhVg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=XU91vlhOr+Cf4arUNo0qodO4OWhRJ5geBwT+UB1MGcs=;
+	b=hK7XFxXlOEtUxTwwSrP6bfTY0TXzmRxbBHby/keTYOpbAIy50myqSbQnzTYT2XB6yXZU
+	 GYFTPSZvdzCTlnOSV1tVZBgstmaIcYvAjFXTgAERPjIH+++DsTOmCTvj2YZkscRSmeJTF
+	 3EWZ2isuEYcqF8uhsg1X6CqWS7ZawVHt+rWor+t7+YpRBnewI6TBZXyEZ4sT4WEp6T50f
+	 d1u/11Ay8OPRYY2phmifbhyv1ts2YV/x6sibG32hQUt4v2TiKJfQwNS7aloqcvkT8ojfX
+	 gOGUaPr2FyJ/cGtXctJrblDcpErNUTUwhoTEk0gFyxtovjT/RdeW2vhAZ5eQWLbqC8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jljqvzuZ;
-	arc=none smtp.remote-ip=209.85.216.72
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bc6bzYLv;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C19EA606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 19:55:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C19EA606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1163C606A335
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 19:56:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1163C606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jljqvzuZ
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3bba327a527so8969500a91.3
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:55:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bc6bzYLv
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd82ab7a80so318345e9.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:56:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798574157; x=1799178957; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H/J8TvctLYqx/XKBPyBbTa1XYw7SwLJOIgDOG7phiXY=;
-        b=jljqvzuZ5bSuIaQqelsD3zj7icrYynPQrz45fQlt9otmuoE5+SzlX5wNHmpTMfUsJ6
-         QJxGvrGdvPkbzhTWgy29B4+2yOUK7pe2GacQIUmSYvoGLvPtR+YQ4sNXxCEzTKn0akdM
-         JfeFIH0kpAL5uC0GHnTnAea/zDMFiqKfXRPmAJMHWQ++dEqFlN3doCdFjJ9TkpBDzwfQ
-         +Q0WIDaICjAv483VGYNPOkIhrLjbViEvXi0q8RZ9Z1gywJwnTsMdVg5lXhKN3uTUFsQ5
-         AuxSgoqbgC7B3ytF1p5Y0kdw864VAqRgkDvz46DVDwIPurMpJpzpmWYxZvCSDytaGaak
-         6TCg==
+        d=google.com; s=20260707; t=1798574168; x=1799178968; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=XU91vlhOr+Cf4arUNo0qodO4OWhRJ5geBwT+UB1MGcs=;
+        b=bc6bzYLvfhG7ur2qci0YFEY6bsTdzyDun9gvzgn1ndWoBvbWLkzYh5bfOyXt7GHnzp
+         2OBLqNGmJVHmTBTCGNu3R+aWRZiGUmIyeSVhzcDdayZz5YJ25pGGmoC53oL6mTYSpqvT
+         uxK2z35s+pQKMXev7bslXs0L/TLjikPCwzscZBxv0t+bDSQREXfMrTQZvWSVhWAearfZ
+         NUdca/D6b+KrYl4GvuWAY3J1fyd2UqOmegCwLX8oEVwissThsrgSk8mOnEx+pszhObmr
+         hJ4MSvgdZ6m5aUfucU3WP6NMS7mwKzJS1l40Lx6IzQ6k7gP1upmlaohSjo+pwi+ktlHc
+         jQ6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798574157; x=1799178957;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
+        d=1e100.net; s=20260707; t=1798574168; x=1799178968;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=H/J8TvctLYqx/XKBPyBbTa1XYw7SwLJOIgDOG7phiXY=;
-        b=aO0jD+hfPAwspxLWaiuWFez9owHleu6p9dKhKFzwvY8YjuiMHAcAj5D06wu1ulLff7
-         797is61kcQjEDHLHmYlvu3XUz8Ihc8U8foXM69bXJuEbz8rjnZPc3lnkuXb0sRq7fVD/
-         4slHRUqhpgCTP7GAt5EDAquoPUEjup08YCU4qT5vUYCpw3YJxIIRx8j7cdiZ58DUN4Fk
-         MCWCJ1tSd+u7eAOy7uChlfPzLJnfsVPPwNDo7A8z3UqpuBuvhsqRKvnvnbcpr3seEc6v
-         byzNUGPVTm3A4Bq2N3ovEWxIOpLvRoX3aqHmz98P0HhJWlj392+HwdspB1sOPdqUxevN
-         m9EQ==
-X-Forwarded-Encrypted: i=1; AL+hErGc7NV7/j0vQuiHWR3cTzp0F9e2wWNwNs0pyrME8Tu10Sj8fe/OeV0bqrdBSTJH8y1SCjQoHC3YQvkA54Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGELzXfjlfBqfunGOJubYQYAAlhmPlbXQDI0Ws/fvdRBj0BCtV+
-	sutxIXKhoGkg+UAeptqEYY8VNyFAweInjckodxCoevWAtarKTzMWHrTWNc6pxU1HAQfR+wn8dYT
-	6tCrYDHYQrf6EGYbXVtX3QKc7UpwPM41LHQ==
-X-Received: from pgclo12-n1.prod.google.com ([2002:a05:6a02:8e8c:10b0:ce4:29e7:577a])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:48:b0:3b4:f457:9e5d with SMTP id 98e67ed59e1d1-3bbbaf8e514mr18766066a91.9.1798574156918;
- Tue, 29 Dec 2026 11:55:56 -0800 (PST)
-Date: Tue, 29 Dec 2026 19:55:56 +0000
+        bh=XU91vlhOr+Cf4arUNo0qodO4OWhRJ5geBwT+UB1MGcs=;
+        b=A6ZVH99A1kR077nGPIxh82eG4tbqO7bKYWfD3ed0x3Ice9XBPFYZzwlw91Nn9Kmkzf
+         QrwYFfZMpcVhJ55h0ieSH7lIDEj3KRhFg3pWI0+W7IGv5TXaev1CyJzw2IeUmq6WkrOS
+         K2O/rioDh72RNYj0tYk1aSrhwr230fqtoGdH+reAyBbyyq0Uw8oh1qZ70nQStC0V68zf
+         ml3sZaoLWHRTLOWAMfzA32Fok6gur85JNudlZyylarZDdKiNDHFz3PpdI+59sNPAHAj8
+         1PD7ZgCFfoIHOZGSTMg41lkHD3yR28PXDYVWQo+3h6TEPLcWXn8XjoJptulba4S6XXB6
+         tQlQ==
+X-Forwarded-Encrypted: i=1; AL+hErH3KEWfAtmeLiW5/oe7ivIYVRjjJk8+3qWezyEblZZJ/LcuIeW5kVwHnaAFdYIrm+mDWMsu5z3d1YIsWig=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGFbNmKouItGpbeZXM4tbNBeYfa+WUnBpGoYk+DrdUZZf2ZeuuO
+	j4bI/h6ZbPusbkVAPnKi7fH83Ea1xtip9wxtqSojRe6jN7kZhnV3TtxzaP3X3UKZBw==
+X-Gm-Gg: AZFdTZe+pGFBQAU8LB1V8tZ+rDAcBbMeh4U5BlCydEZzInCzbDfQ6mW1NXO192+2VqK
+	LtJ08Uxve1Bg9HOdntwrjEKSkqVWZ00OjbjlV6f8JiL/RTSZyaIOHyK3KaocL3flVqFriAQz9k9
+	nrB50SNkB1uUHPgu/FKoeThRNQcjOZAHIvdOnGGIGI93g6IhcvnO9dqAbQL1u5hG07HK5tBvrTK
+	XBa/ujj1inkKCkzoD/wNoV4aHlPgYCXTRk3r5TlpXRQEZUTTYOqokWS1sQJMcBccOmYdDGjGGg8
+	dRQmHu9Iwy25FFYNpFKYjexhTQZSJYOD3kNC4F0+4L858sKm993RllUalX9mtMS0fU1W1xzF8bc
+	zEguD7MVbqYYYOpAzfR9G4qkoKiCU4J11edO5uzNHBm17YewZeIae/EY9WnyxKoRC+xG7TS/HdS
+	CsUgTwikyXCVli1BqopM8c84HFy8uW6SwjHL3MgEUWfm465lqFg+k0VHtWGSknZwqg9lLs04ipT
+	JAntPTcjYOC1yqwteS/C9/YFVz4ul/KpncjtPxfEBVcSksdSKjihZ/5TCMhl9KgOeEBKwK/cuDB
+	QvDmQ0Kt/7nJdIBpzfWMdwSSvXKmwXNRWx34Uag4N3DYefWEQdiPuFXFvExvipNr/H0OrDUp5VT
+	PYSh0R8zvn7pi1SYA
+X-Received: by 2002:a05:600c:34c1:b0:4bd:c797:a0bc with SMTP id 5b1f17b1804b1-4bdceae711fmr4572505e9.14.1798574167935;
+        Tue, 29 Dec 2026 11:56:07 -0800 (PST)
+Received: from google.com (160.193.189.35.bc.googleusercontent.com. [35.189.193.160])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13e2bfac3sm42385044f8f.39.2026.12.29.11.56.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 11:56:07 -0800 (PST)
+Date: Tue, 29 Dec 2026 19:56:03 +0000
+From: Mostafa Saleh <smostafa@google.com>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: Nicolin Chen <nicolinc@nvidia.com>, joro@8bytes.org,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, rafael@kernel.org,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	aneesh.kumar@kernel.org, Mark Rutland <mark.rutland@arm.com>,
+	Pranjal Shrivastava <praan@google.com>,
+	linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
+	driver-core@lists.linux.dev, Sonang Patel <sonangp@nvidia.com>,
+	Ankit Agrawal <ankita@nvidia.com>,
+	shameerali.kolothum.thodi@huawei.com
+Subject: Re: [PATCH v4 6/6] iommu/arm-smmu-v3: Probe a guest-level Realm
+ VSMMU via RSI commands
+Message-ID: <azQQU-cTRQv_95Jn@google.com>
+References: <cover.1796069375.git.nicolinc@nvidia.com>
+ <b918d8ba81427a49c83e7176fed99ff222f764da.1796069375.git.nicolinc@nvidia.com>
+ <ayLIW_pfXCMyldTX@google.com>
+ <20261221232204.GC357007@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,86 +110,86 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261229195555.248686-2-rathodpriyank@google.com>
-Subject: [PATCH rdma-next v2] RDMA/irdma: Make reset and vchnl_up flags plain bools
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Tatyana Nikolova <tatyana.e.nikolova@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
-	Leon Romanovsky <leon@kernel.org>
-Cc: Jacob Moroni <jmoroni@google.com>, Shiraz Saleem <shiraz.saleem@intel.com>, 
-	Mustafa Ismail <mustafa.ismail@intel.com>, linux-rdma@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221232204.GC357007@nvidia.com>
 
-rf->reset and sc_dev.vchnl_up are 1-bit bitfields written without a
-lock from several contexts: CQP timeout handling, the IIDC event
-handlers and the virtual channel timeout. A bitfield store is a
-read-modify-write of the whole storage unit, so it can race with stores
-to neighbouring flags:
+On Mon, Dec 21, 2026 at 07:22:04PM -0400, Jason Gunthorpe wrote:
+> On Wed, Dec 16, 2026 at 05:20:27PM +0000, Mostafa Saleh wrote:
+> > > @@ -5545,6 +5547,15 @@ static void tegra_cmdqv_dt_probe(struct device_node *smmu_node,
+> > >  	struct platform_device *pdev;
+> > >  	struct device_node *np;
+> > >  
+> > > +	/*
+> > > +	 * A realm can have a CMDQV. But neither the RMM spec nor the firmware
+> > > +	 * supports the CMDQV yet. So, a realm guest has no way to verify it via
+> > > +	 * the RMM yet. Thus, its MMIO space cannot be used. Realms only get the
+> > > +	 * standard SMMU for now.
+> > > +	 */
+> > > +	if (is_realm_world())
+> > > +		return;
+> > > +
+> > 
+> > This seems like the wrong place to have such checks. Shouldn't the RMM
+> > or the guest bootloader enforce that and not the driver code (i.e
+> > there is no handle for it and this function will return anyway in the
+> > next line?)
+> 
+> I think it was correct in the following thread: no, this specific
+> check is guarding the kernel for forward compatability to when the RMM
+> can support CMDQV and is booted on a VM that properly and rightly
+> describes CMDQV in FW tables. This kernel must ignore that instruction
+> because it doesn't know how to secure it.
+> 
+> ACPI works weirdly in a CC VM.
+> 
+> The ACPI itself it not directly trustable, but we measure it and
+> report it to verification for inspection. This is a measure then use
+> model.
+> 
+> However, it is unreasonable for the verification to check everything.
+> So there is this other process where the guest kernel reads something
+> from ACPI then it does a trusted call, eg to RMM, and gets back the
+> same information then compares the two are identical.
+> 
+> This reduces the amount of harmful stuff the verification has to worry
+> about.
+> 
+> Checking the ACPI and then following it as normal is seen to be an
+> easier fit into the existing kernel. Some key points get hooked and
+> confirm the ACPI is good before we start using it, but we don't change
+> most of the usage really.
+> 
+> In this case to use CMDQV the kernel has to do a callback to RMM to
+> validate the CMDQV parameters from ACPI are legitimate. That callback
+> is missing in this kernel because it hasn't been defined in a spec
+> yet, hence the above.
+> 
+> This is the only place in the code we can put such checks. Nobody
+> wants the bootloader parsing and checking ACPI, that doesn't even
+> compose correctly with DRTM. RMM absolutely doesn't touch ACPI in any
+> way.
+> 
+> The only places are the measured trusted kernel code, or an external
+> verifier. Things that are easy to do in the kernel and can be done
+> automatically should be done there and not done in the verifier.
 
-- rf->reset shares its byte with rf->hwqp1_rsvd, which QP create and
-  destroy update at runtime. A lost store can leave a reset unnoticed,
-  so CQP commands keep being posted, or corrupt the QP1 reservation.
-- sc_dev.vchnl_up shares its byte with sc_dev.ceq_valid, which CEQ 0
-  setup and teardown update.
+My point is to challenge such model, beyond the forward-compatibility:
 
-Make both flags standalone bools so their stores no longer touch other
-flags.
+1) If it is unreasonable for the verifier to check everything, how is it
+   considered safe? what about the other properties the VMM can inject?
 
-Fixes: d6ed4b69b8ea ("RDMA/irdma: Add GEN3 virtual QP1 support")
-Fixes: d5edd33364a5 ("RDMA/irdma: Add GEN3 core driver support")
-Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
----
-Changes in v2:
-- Resent standalone against rdma/for-next after holding patch 2/2 per
-  review feedback [1].
-- No code changes from v1 [2].
+2) This patch adds is_realm_world() in driver code, who decides which
+   properties gets one? And would that leak to every possible driver that
+   can exist under CC?
 
-Verified with an out-of-tree KUnit layout test in QEMU x86_64 (not
-tested on bare-metal hardware): before, rf->reset and rf->hwqp1_rsvd
-shared byte 0 and sc_dev.vchnl_up and sc_dev.ceq_valid shared byte
-12762; after, all four reside in distinct bytes (0/1 and 12763/12762).
-Build-tested with W=1 C=2 KCFLAGS="-Werror" across x86_64 (m/y) and
-i386.
+IMHO, the bootloader has to be involved, otherwise, the ACPI/DT santisation
+needs to be done early at boot from a separate linux component as a whole
+and not in drivers.
 
-[1] https://lore.kernel.org/linux-rdma/CAHYDg1SYQ6kcXEF7hsd3Av4H0hUhT1YZGe_=JTcZ3Kf9bKB+aw@mail.gmail.com/
-[2] https://lore.kernel.org/linux-rdma/20261217225428.2470806-2-rathodpriyank@google.com/
+Thanks,
+Mostafa
 
- drivers/infiniband/hw/irdma/main.h | 2 +-
- drivers/infiniband/hw/irdma/type.h | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/infiniband/hw/irdma/main.h b/drivers/infiniband/hw/irdma/main.h
-index 813d0eb33ec8..349ca03b9b02 100644
---- a/drivers/infiniband/hw/irdma/main.h
-+++ b/drivers/infiniband/hw/irdma/main.h
-@@ -258,7 +258,7 @@ struct irdma_gen_ops {
- };
- 
- struct irdma_pci_f {
--	bool reset:1;
-+	bool reset;
- 	bool rsrc_created:1;
- 	bool msix_shared:1;
- 	bool hwqp1_rsvd:1;
-diff --git a/drivers/infiniband/hw/irdma/type.h b/drivers/infiniband/hw/irdma/type.h
-index 8b4d2c0b283f..5342e3e446d2 100644
---- a/drivers/infiniband/hw/irdma/type.h
-+++ b/drivers/infiniband/hw/irdma/type.h
-@@ -722,9 +722,9 @@ struct irdma_sc_dev {
- 	u16 hmc_fn_id;
- 	u16 vf_id;
- 	bool privileged:1;
--	bool vchnl_up:1;
- 	bool ceq_valid:1;
- 	bool is_pf:1;
-+	bool vchnl_up;
- 	u8 protocol_used;
- 	struct mutex vchnl_mutex; /* mutex to synchronize RDMA virtual channel messages */
- 	u8 pci_rev;
-
-base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
--- 
-2.98.0.rc2.307.g244b56dba8-goog
-
+> 
+> Jason
