@@ -1,79 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798575666;
-	b=M7rUk7MTObaUADplcUXlT8yozLNmwXVPSK4IDZhViwH4fYDlXSizY6ClkOmh5ySbSaph
-	 Q+9yqBaw/utsE/kyvw0CezYeh/+gCDaZmjjxZ4qvLLsXoTvclJ+/RWH70hQ48Vxd6SRwq
-	 6D5JXUIRQd7SXX1r8nXmzMtx/1tNagPkRg27ORYgOXSuLDoAlvEKZGu9C1d9QGk8lPu2z
-	 qR487K1aibUQTs1r173ebpjZuq/GgJuFsZk9NAMwngRVyFrBS/vm0oBuATAYgmMoyVo/p
-	 PhJCdnNf7sKRU1EkWyKH7vvgRKmA5H7YFZ+64SoRqL9C+2hg+CXoqcFDd7iIixOlHTw==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1798575665;
+	b=twQh9rcc9YHleJeMqiCrn/6EjG3NW8LII0fSysIpQzb8SdF1NK+JTX4x5mgEBV8JBJK8
+	 BFrVraWWqmo3qxviB036UwrZPxvh5YZ24KR3pg7+f1qqUTwJKLHkAlev2bOqj6FJzAzCt
+	 rngFWnCBsM3wqKFKOPLY3ttKk8BjfJFsiAN6OhB+zycMNy2xg+KGtrcwAWkuS+y6biBwn
+	 Xb5qwEUDVAtyvfpG1A0faaGluU5jaXBeHAYCWKgzLsoMgqhXxKjodKRS+neCpDhHTwEq1
+	 hzDf/he3CSJs0NYP5TQH3G9XO1hyp2vA2u5LCWyT3TV9eY64gW59thsC7c0wy5fJVow==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798575666;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JG2JcoPEV3ea+PLKRAqn3MIJ++SGvU/vqK8RO0hB4E4=;
-	b=nNN16m7uHmqb3BNliI6vav2XX4x3Iw/M2aBzkFkdDUytsQ/NtYCJRbIgMmgFOAa2BwgA
-	 WHih6Kt91oQJM1xeCxrtRstMKAKwprVOjGO/cKR6sPzBMumAFbS7fvNNnkNzgBI5icAxZ
-	 DqTF8o5uelQz65pisTby3SWnMbOarC6VN8rakjm2mBUjoy9nOcPgR59+Hglv7q4Q9s8B/
-	 cE+dyN5R5Z7WNhOBjDWN6h5RMrCXqK61C4wpUtzqB+N+w4OzYrmD3XwDLdMXFuxBSqOoH
-	 FN2C6tGcS9Z7fO7ZUZvnqo0syl+yzjNWWZ9BAAqjHHJNCKSnDOHL4umEqPr+QyramBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798575665;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=PAJgkJfbOUmBmnHztVIhVW+19CpAM1O2/TPzy4s9GmQ=;
+	b=E4TM6Z49B/Uyy2fUjKw8GYYlRk217fqRS5BPC+EOgk1FwmUrNuEt0oZUffO6MT4Sz+Zv
+	 SQ/m7br8JsoRYPDONPLRRSVJofl4sJzXDblMHnKQLK0JFDz93llW2hda2VuOecrSTekdh
+	 3Snqxpq4D4/GVigd59FwG1hq9t36sNRWu5+ve043iHVDfyqOSlgMH8iRI4NQQkTKbAHo6
+	 wLc2llg9AmZZgb0tzVVbTLggnOQ3jbIs07qNmA4/e6fr0UktiUSUr3q/+OkrGQViTnhN6
+	 uT94dYHUzydeZlwFu8RVACHLhy6jB88FA8kBPGy/s5os4g2B+ENmba7GGcfyDkEFDVg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DIS7RVUY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h4joEylF;
+	arc=fail smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D019060A2607
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 20:21:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6EBC606A6A2;
+	Tue, 29 Dec 2026 20:21:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DIS7RVUY
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h4joEylF
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798575666;
-	b=cx6Dqfl1evn8cLAg4Tq/uciTLRktx2D3H/k40VYZEQrXR/oSohvzBSNSrvLiBXdxF5UK
-	 5ELyXyNC6ekz/e1HIp0GDOjH1JYlNGbXb5Fz7tKVYyMzHVCaymXZ9o8dCTM4f3uiHxuYC
-	 JsULrDOOy54awPD8WLwqmm3bXm4NpXhudEB/MBgT/+Cug8fC/NaHthFfwPLFvXx86+Fyp
-	 d+MW3ZOJ9gtBJmUuOf/CFeHN1R9hQfeeGan//p5pafXbhFwS/n1IJtvi8Soz11xCOtVi1
-	 s9O1RGPNbp7wcjpd//FxQ1V0g4QT4Tosn9xWBxXNJxmxL0L7n3qOq0dLDpfBMohCe1g==
+	t=1798575665;
+	b=QsisbiIejH+cEAiIdMMiasi7NkZ64NEngGWvHaF79nlLjL6ii90i9cfA5irOAOme2XUT
+	 VFtUx6VMPLjPkZ0D3X7Cpq+enSVqEUc/6gV61LSBxsgLRx3bMxBFzjQDKVga1bi0btS8h
+	 b6GKE3/pSraVpmPj9NBhQW5+asTIGJuZ+B74wLZmMzSvH6r9hntGbz9tvwy5QLjXAgiK+
+	 cG5hg2NxSgaQKjns5FdcTbBEM7r+bqHReXvPnuWN3nCWWeR0Bys0wQ/6qkm4F9EqNEZwi
+	 /gHsJpwl2n0tzYAFbz6Flcs4uyrzDs4e8BMueM+4OULB6FfwVV1JKFDIMYcUg0ZdIBQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798575666;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=JG2JcoPEV3ea+PLKRAqn3MIJ++SGvU/vqK8RO0hB4E4=;
-	b=vmeMiD6/RfS1fHaqBXIeB+ejE1/1tiPxJpGMWO5F/3Pe6RqfBrI0evYolq7VmDW6Xpjn
-	 S1hK65rUw/RdP6rH3iPNcQNB70hikwcnwfV+58aY6KZZtoqyuTiecQzPLQUUfymDGsfL0
-	 4IKV2kpe+Avenfq42U0HLAN98CnfMyTlMRabJK7BtQ5MQiomue4yXG0WaJS23Uk878iq4
-	 FLBQsX9MOFUpg7AfC7XS7Faj2lJZ4r+7yPvR49/e2SCDSg2gKtkkpoguTrHoJObir1DeR
-	 CuRbdX00IR6FfpqdDRN5YK+MBFtcSTNV7S0ocg5jrK+2TyKYAydpFNSgSWkBp41vKQQ==
+	c=relaxed/relaxed; t=1798575665;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=PAJgkJfbOUmBmnHztVIhVW+19CpAM1O2/TPzy4s9GmQ=;
+	b=dhX3i9wz/kYAhCZR56sNEpoDYTgCWjQG7xCdJ7IFtiqvEZDJzzzh8HSGO7noO0YGWjEi
+	 xkqVXOHg5y4StNiYOrUb6YVzQ6iJGSBVDRrOJlCtChsoIoeY9g0Q6HFT9qvn6qcy+OJsW
+	 EIJbSO41hIK/UgHxgfExRXuhxepcp8hgNtrIp8UiEcwJrK0NvK423QUgJTqHnQk2QwAWA
+	 PAd/Bfiq8TQ2sEj3kWkrCKmpwCx63Jr/L9SqhuEamI7O87i3+5WgnJ7gBSF3sTIKdGL35
+	 kT02AqJCHcSgUfJFc3MXN5uJm1/Xi0VC383VxuIkPFYVz1JA+T6EH/BTrA1otTcqQiw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F3D761F000DB;
-	Tue, 29 Dec 2026 20:21:05 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8C9AC1F000D9;
+	Tue, 29 Dec 2026 20:21:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798575666;
-	bh=JG2JcoPEV3ea+PLKRAqn3MIJ++SGvU/vqK8RO0hB4E4=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=DIS7RVUYxunBF1hsf45Kr3TG8n3DdKozo6bb0K4/H6fngBzgrXvSZJTN7SO2Vn1U/
-	 /esU5huRbeYmKXgtzt9UZ58r68OR9UDT7f8RD00rUXH88AlabQq0pn/r/sZGCT3T9c
-	 gq72aQZ0EhfqYZvTyO9vFOFqQGe0B57aw1kVGqr+2dJC6FcLGXRnm9JFv6RlqIP6uF
-	 ULWjFE0a6pmUY+6g4U4S25qg9+5wSscrEPpdUg0ED9r8lnqm4iETlh2itSXFPZhtFd
-	 KCIQr/5NByfzEBzJ/XZkE1Qlmx7bPUg6hHCm+8PJ5NSUqnfUC0zP4OJGBZL19ZWzlF
-	 bL3p/CLVR0juQ==
+	s=k20260515; t=1798575665;
+	bh=PAJgkJfbOUmBmnHztVIhVW+19CpAM1O2/TPzy4s9GmQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=h4joEylFBdiOVEaGoHjBa0lpGzfd2QceFGptWL3fjXj3gc8yTiK1oiC0bdcAWSk7B
+	 ntXrj815gQcja6XsHxlHnB6ZKUntsKLVpKrNvQf4zI1twmn7uRLcjwlsBxX1dXOzot
+	 gabOeijhYGvcuOX2cecvgui0Ii/sOJiWtK3KzDrukJrJFxuRqiZf2IGTYkbhWLWkGi
+	 ybWUJSkrMjBljVnv+T940az0DbP7810vOcAm1PXSgpY9FINYeehfiEv1s+oszEDbZD
+	 ZITw3IUj3bO72deEumc8s3MPDQo7XUESLWcA8BkE6d3t7c9sG6ALxD7wmV7Z+Qq93g
+	 L3coecznaQHhA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7EE7D588A4;
-	Tue, 29 Dec 2026 20:21:05 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id DDF1358894;
+	Tue, 29 Dec 2026 20:21:03 +0000 (UTC)
 From: "David R. Hedges via B4 Relay" <devnull+linuxdev844.thelittleman.net@kernel.org>
-Date: Tue, 29 Dec 2026 14:20:14 -0600
-Subject: [PATCH v2 5/6] drm/nouveau: don't drop HPD events while the HPD
- worker is pending
+Subject: [PATCH v2 0/6] drm/nouveau: GSP DP control call fixes and three
+ KMS fixes
+Date: Tue, 29 Dec 2026 14:20:09 -0600
+Message-Id: <20261229-nouveau-dp-fixes-v2-0-bd8c7074ad9e@thelittleman.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,9 +85,12 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-nouveau-dp-fixes-v2-5-bd8c7074ad9e@thelittleman.net>
-References: <20261229-nouveau-dp-fixes-v2-0-bd8c7074ad9e@thelittleman.net>
-In-Reply-To: <20261229-nouveau-dp-fixes-v2-0-bd8c7074ad9e@thelittleman.net>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NzQ6CMBCEX4Xs2TW0/Ikn38NwALrIGmxJWxoN4
+ d0tePf4ZeabWcGRZXJwTVawFNix0RHkKYF+bPWDkFVkkKkshUgz1GYJ1C6oZhz4TQ5zKvJKllU
+ 9iAyiNls6gmjdmx+7pXtS7/edvTGy88Z+js8g9t6f+SAwxUsth7xTWVH16uZHmtj7iV6tPmvy0
+ Gzb9gWKZI2ByQAAAA==
+X-Change-ID: 20261103-nouveau-dp-fixes-4e5472679f13
 To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
@@ -94,67 +98,132 @@ To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
  Dave Airlie <airlied@redhat.com>, Ben Skeggs <bskeggs@nvidia.com>, 
  Lyude Paul <lyude.paul@maintainer.cc>
 Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, sashiko-bot <sashiko-bot@kernel.org>, 
- "David R. Hedges" <linuxdev844@thelittleman.net>
+ linux-kernel@vger.kernel.org, 
+ "David R. Hedges" <linuxdev844@thelittleman.net>, stable@vger.kernel.org, 
+ sashiko-bot <sashiko-bot@kernel.org>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798575663; l=1692;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798575663; l=5488;
  i=linuxdev844@thelittleman.net; s=20261103; h=from:subject:message-id;
- bh=IbjwM1NEfaXr0l6ak5XMHy+GFWUsUZIpkLMHOILnvgw=;
- b=asV28tNAUHhOykqsjqaYjntyygg4zYI4EBLttnvu4PZoPTFYrXRDPc6F11Sb+4zBcItf87BHB
- 7SteQdQtHCeCDzx0SMG5VI6KjFDdBuLXzx769JUpw9m/GlrtPQ2Ch8A
+ bh=ETY3hDopAEqSQQCsTa9Pl1xeEcuYHN8mjOQDiVXzYnw=;
+ b=Sh8Y+q1FtXXSCubkyUrdcyvsJSSOR9+cl9YA2W6Se9IZS/8XK9gB5pDzPsVgy0S8m58M5nELe
+ QB8M/4aiZG2B8cOyaLAOCtemZQgxaMDsskNU+A2n+mdPh0dGMSoLyv+
 X-Developer-Key: i=linuxdev844@thelittleman.net; a=ed25519;
  pk=Cynzuei/w0GLdh3LuNJdvH7aaszLrHSxY5UyujS7l+g=
 X-Endpoint-Received: by B4 Relay for linuxdev844@thelittleman.net/20261103
  with auth_id=1397
 X-Original-From: "David R. Hedges" <linuxdev844@thelittleman.net>
 Reply-To: linuxdev844@thelittleman.net
-Content-Transfer-Encoding: 7bit
 
-From: "David R. Hedges" <linuxdev844@thelittleman.net>
+These turned up while debugging a DP monitor on a GA102 (GSP-RM
+570.144) that stays dark after DPMS off [1].  The fix for that is a
+separate series for drm-misc-next, based on this one.  These six
+don't depend on it, or on each other:
 
-nouveau_connector_hpd() only records an event in the connector's
-hpd_pending bits if the connector isn't already marked in
-drm->hpd_pending:
+ - 1: r535_gsp_rpc_rm_ctrl_push() reports success with a NULL reply
+   when the reply it was waiting for goes missing.  That only happens
+   after a WARN in r535_gsp_msgq_recv(); found by reading the code.
+ - 2: r535_dp_aux_xfer() has, since v6.12, passed RM's reply fields up
+   as a completed AUX transaction even when RM failed the call.  With
+   Ubuntu's 7.3 kernel this machine logs bursts of 40-50 such failures
+   each time the monitor fails to come back from DPMS off.
+ - 3: r535_dp_train_target() dereferences a NULL reply after a GSP RPC
+   timeout.  Seen once, turning a display engine hang into an oops.
+ - 4: a modeset after a probe that left display_info.bpc at 0 drives
+   the output at 0 bpc, which on DP trips the WARN in
+   nv50_sor_dp_watermark_sst().  Seen with Ubuntu's 7.3 kernel.
+ - 5: since v6.2, an HPD event that arrives while the HPD worker is
+   already pending for the connector is dropped, so an unplug that
+   follows an IRQ_HPD can go unnoticed.  Reported by Sashiko in its
+   review of v1.
+ - 6: since v6.2, a plug or unplug event pending together with an
+   IRQ_HPD, including the sink count changes nouveau_dp_irq() reports
+   that way, skips connector detection.  Found by reading the code; I
+   have nothing that changes its sink count to test it with.
 
-	if (!(drm->hpd_pending & mask)) {
-		nv_connector->hpd_pending |= bits;
-		drm->hpd_pending |= mask;
-		schedule_work(&drm->hpd_work);
-	}
+Testing, on the GA102 above with Ubuntu's 7.3.0-9-generic kernel and
+nouveau built from v7.3 plus v1 of this series and the drm-misc-next
+one:
 
-nouveau_display_hpd_work() clears drm->hpd_pending only once
-pm_runtime_get_sync() has returned, so every further event for the
-connector until then is dropped.  If an unplug follows an IRQ_HPD in
-that window, the worker sees the IRQ bit alone, takes the link check
-shortcut, and never detects the unplug.
+ - the DPMS, cable replug, S3 suspend/resume and power button tests
+   described in the other series, with drm.debug=0x106, and five days
+   of normal use: no WARNs, oopses or display engine hangs.  The only
+   GSP errors were AUXCH_CTRL failures (0x65) while the monitor was
+   switched off, and those now reach the DP helpers as errors ("Too
+   many retries, giving up. First error: -22") rather than as
+   completed transfers.
+ - 1, 3, 5 and 6 deal with conditions I can't reproduce on demand, and
+   the 0-bpc race 4 fixes didn't recur.  Nothing here has an eDP or
+   LVDS panel, so 4's 6 bpc fallback for those is untested.
 
-The mask only decides whether the worker still has to be scheduled.
-Record the event bits whatever its value.
+v2, built the same way on 7.3.0-11-generic with v2 of both series,
+ran for twelve days of normal use with drm.debug=0x106, through 22
+DPMS wakes and three S3 suspend/resume cycles, and then through the
+other series' power button, cable replug, S3 and mode change tests
+again: no WARNs, oopses or display engine hangs.  The only GSP errors
+were again AUXCH_CTRL failures while the monitor was switched off,
+and one failed DP_CTRL (0x25), training the link after a resume with
+the monitor still off.
 
-Fixes: 016dacb60e6d ("drm/nouveau/kms: pass event mask to hpd handler")
-Reported-by: sashiko-bot <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/r/sashiko-outbox-195933@kernel.org
-Signed-off-by: David R. Hedges <linuxdev844@thelittleman.net>
+Both series build with W=1 on drm-misc-fixes (this one) and on
+drm-misc-next (both), at every commit, with no new W=1 or sparse
+warnings.  checkpatch --strict only points out RM's camel-case
+replyType field.
+
+This series was developed with the help of Claude Code (Claude Opus
+5.5).  It analysed the kernel logs, read the nouveau, DRM and NVIDIA
+open-gpu-kernel-modules sources, drafted the patches and changelogs,
+and ran the build and checkpatch checks.  Sashiko reviewed v1.  I
+provided evidence and direction, reviewed changes, and ran the
+hardware tests.
+
+[1] https://gitlab.freedesktop.org/drm/nouveau/-/work_items/515
+
 ---
- drivers/gpu/drm/nouveau/nouveau_connector.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes in v2:
+- 4: fall back to 6 bpc on eDP and LVDS, as
+  nouveau_connector_detect_depth() would, instead of 8 bpc everywhere
+  (Sashiko).
+- New patch 5: don't drop HPD events while the HPD worker is pending
+  (reported by Sashiko).
+- Drop the Assisted-by: trailers, which kernel process no longer uses;
+  the tool use is described above.
+- Rebased onto drm-misc-fixes as of v7.4-rc1.
+- Link to v1: https://patch.msgid.link/20261103-nouveau-dp-fixes-v1-0-892f4bd357cd@thelittleman.net
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_connector.c b/drivers/gpu/drm/nouveau/nouveau_connector.c
-index cc3caf8de64b..78cbe7982bf9 100644
---- a/drivers/gpu/drm/nouveau/nouveau_connector.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_connector.c
-@@ -1269,8 +1269,8 @@ nouveau_connector_hpd(struct nouveau_connector *nv_connector, u64 bits)
- 	unsigned long flags;
- 
- 	spin_lock_irqsave(&drm->hpd_lock, flags);
-+	nv_connector->hpd_pending |= bits;
- 	if (!(drm->hpd_pending & mask)) {
--		nv_connector->hpd_pending |= bits;
- 		drm->hpd_pending |= mask;
- 		schedule_work(&drm->hpd_work);
- 	}
+To: Lyude Paul <lyude.paul@maintainer.cc>
+To: Danilo Krummrich <dakr@kernel.org>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Dave Airlie <airlied@redhat.com>
+Cc: dri-devel@lists.freedesktop.org
+Cc: nouveau@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Cc: Lyude Paul <lyude@redhat.com>
 
--- 
-2.55.0
+---
+David R. Hedges (6):
+      drm/nouveau/gsp: fail control calls whose reply went missing
+      drm/nouveau/gsp: don't report failed DP AUX transfers as completed
+      drm/nouveau/gsp: don't dereference a failed DP_CTRL reply
+      drm/nouveau/kms/nv50-: don't drive outputs at 0 bpc
+      drm/nouveau: don't drop HPD events while the HPD worker is pending
+      drm/nouveau: don't let an IRQ_HPD hide a plug or unplug event
+
+ drivers/gpu/drm/nouveau/dispnv50/disp.c            | 25 ++++++++++++++++++++--
+ drivers/gpu/drm/nouveau/nouveau_connector.c        |  2 +-
+ drivers/gpu/drm/nouveau/nouveau_display.c          |  7 +++++-
+ .../gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/ctrl.c |  3 +++
+ .../gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/disp.c | 11 ++++++----
+ 5 files changed, 40 insertions(+), 8 deletions(-)
+---
+base-commit: 02f79240cc07b436ce79e352ccbfdf80eb0396c3
+change-id: 20261103-nouveau-dp-fixes-4e5472679f13
+
+Best regards,
+--  
+David R. Hedges <linuxdev844@thelittleman.net>
 
 
