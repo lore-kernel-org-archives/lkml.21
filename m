@@ -1,105 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798529552;
-	b=xSXp/m/MG5XO/Y3E89V2nlGKA/cvNlyRw3m5eIHUewNXj3Tls3oxDkaLJWckfTZWrmO1
-	 e651YCJBSmm2Y/JZ2PgUAbtMzSRA+hVhRdxTGcTcfYBhH9LWPZnys8mUqaiVRaTOdPYm7
-	 bum3z/WY2JVARk2uBFo/jwl4S54PKyHYpv+wukoIdPv7nBTJa8bo56paQLVxhTV6KJ3Cs
-	 VwPbdq2oxL8A3js5Le9TRFdDSqXUUcdJ3/RwLm6AtXjWvfRXY4LACcfLUHqFazH9zohzZ
-	 7JHI3vZTL4PjQ7JC02D0lxz/F7xr8WyPIpipgH05aKqrCDewrWQ0UvzkuxnQcd0u5ug==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798529552;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=DN1TmDE+OpYnImNmlmO88Z/x7ZkzhnI1aFHlp25XpUI=;
-	b=p4KZpb2I/mtrZbBtJj38MViAy34FfJ9iLPMqTsgJSbNf5FhMEVoSbiFK+i72ZTdKf69b
-	 0WgO1BNXB40+xbSzZEIqlwwbUx4KXOCsL/LaSmKpU5zOU3Xr1mMMhNpxnVJySeXoQvNB9
-	 EZvurnctldXInQMxMxT1gn4aWihu6nVM+Mw7YwPzYtpepbiDshHk42/RvHrh2kYQMdcpC
-	 6QZvOrAeff+fQr0LGFwm5jHj6Kw+EUL/DNFpO9jjuOsNhD+Vzvo7SxV7IENMhwAATkOiB
-	 uQT0EB4Myb1Aqc+kSK+hXK1LSNbDGTDXaQK+iNuRSTp5J3LNMc3JROhMsGwa9HqTHYg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N4XLvpCB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.42
-Received: from mail-ua1-f42.google.com (mail-ua1-f42.google.com [209.85.222.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798529614;
+	b=USDkFOkMi2jpN/ojmS2bllN/GjZNME2lNw++Pf1D3kjzg+LuCiU7Lzcwb+Imxi9VT5/h
+	 GDM7rlZuEZRc5cMfuByRq/wwFB5E2yfjAfXlkNbXXjZNku0HhTmAZUEjqfj/uMW17Seb8
+	 tcRYmvN7iD9C7dkFDBhU1aBhJqkzrVAt9iyDEFAjP5KKcxGwk0vmBV9vMJosNItVIrqv9
+	 dkOiYjp1lzLXb3wtwVU9PoMHJX/zRGGSHEvncwOURTXk0DrXpOOpMw9Gh+YUS++seRWQJ
+	 MRGCY+zhjNfYfPHcMSP1tOIA0APHPvMmy9vLLUMmh+FrMVxE8BPQwhqpmCnlJh/2/IA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798529614;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Vm1Ml5sXHUQ7NV0Smctg+hyB/F9wfORyWCf/LfJonm0=;
+	b=tL3NzTtLoZDjDfB9ZCumwLe7ywlP82C+Z/le9ghnfDMx3dHfdP/7ne5IVMvjDUjtPxSR
+	 iwizfpzCTrYBXx/4hOr/P8gRA+/Ze3MRnCUyK87Kgx/flJXauhraT6/qvYKyGyEUMFAVi
+	 pLDceqGV4ntg76mtgBBtl97kS5CiRSue7J5zsVGYu3mLIwMo6SFNgTzpqomkqjHz4l6bN
+	 vWbxzF3hLxfoZdDAWZBIjhteQDbO63/qkFu9ZJ5j7tB6K4L42klKybK8bOH8ysCS1Duuw
+	 yz6oRsdgaLr5PAF+QmT6g8NxGOjPCrSlxPwnD1P7eU+34PK+wEZapzqHCMv0pWtlp0A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xubu4gxA;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84CFB606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 07:32:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84CFB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD1C606A31F;
+	Tue, 29 Dec 2026 07:33:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N4XLvpCB
-Received: by mail-ua1-f42.google.com with SMTP id a1e0cc1a2514c-9a37c38413fso3253466241.2
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 23:32:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798529551; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hq++7CQtdaRukwLl0Keh56grxRBw1FCOJFxC0zR5cKeOjqHNiOF0+DuyuBbmjKTvA2
-         iqeLViNp04SLTIpdqYMsBFZwu0WT1JzbwTaQd41kTPn1zabAzPIvOSLFrmpYnCW/OmOt
-         s3U+DqNVUkXq1o5X4IcKcGSFKlkgkUB44eI0h5IbYvuzGVMj++qZsjBjX7A3I9s04SVu
-         p7+ACvbxFzLmU36Jk1D0D/wmGWJADUXucKjEsMrv1mjTaV4IoT095D3SMQoOSI+Oiput
-         6GjU+sqiVUl3f9MCG4fppAOcKGRXfZ0A1xUqgF4YC1iRr280PldZ4z+C/PSVnHjURdZ0
-         6GsA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:references:in-reply-to
-         :mime-version:dkim-signature;
-        bh=DN1TmDE+OpYnImNmlmO88Z/x7ZkzhnI1aFHlp25XpUI=;
-        fh=dtnsHNTmeNq68WST6g0hNHCmTnYk9SDaIWkFRWV7tUY=;
-        b=gpO+cjLMeFaq5jVzeedb0WrDRLqFSMb1jy8urYx28lEDYankKDB1Nz/FMrwkLY9ZmP
-         6eSgV2B6V1wlQli0Q5oVtCPNkxEWHNePtkeLqGpQ+TTOauXr/SROUOZyqB3Cim8gjGkn
-         5lDEUy/0uJJUQ9SKB/AxClumoj4HbPmR+tJPlsEMeBtKcPMDW+If2dk+CZzjShqeNnu9
-         vIeR2FqGTuSU5u+4HlVRm0zgDWawFW++h5ByjzQeUW3GrnX1gwsme251eeroc6DjQngH
-         PNYCmbTEErmzzcac64vBxg/t3AvpoAMLlIgPw0axouMGN89bwqFKf6loueDzh7iHR/gt
-         IEeA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798529551; x=1799134351; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=DN1TmDE+OpYnImNmlmO88Z/x7ZkzhnI1aFHlp25XpUI=;
-        b=N4XLvpCBp0MdhvNjr/+nvlneHGUQr2MkA4ms4w6pdDL77MgHtyoNP6UdF13vIV/Kcr
-         XeTl+Coh3HcWCtuUlX8pAyUsK2ml7SbfciZDDBpQ2Kth2D952PcQMr0NQ6h3XZdapvar
-         P2X1snE+Q4MhjhZuvpsrcCT9T4b9EuhVsUuS8VpQQ9L+Ny8twGaRNRMHk8jJtaVbxMTt
-         bqFudaAd7fsRihwXDqyMQA5Q2AF0dymfPLsm4DrkUTHFnu+QZCu+WPRpJRLenBwM3bwg
-         r0byDSiVqN66xbnOHLK/AWmUA4DLmv5bEneQI7vi3Q9NVFV91FVssKfraNzFVVWTYwJP
-         etbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798529551; x=1799134351;
-        h=content-type:cc:to:subject:message-id:date:from:references
-         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=DN1TmDE+OpYnImNmlmO88Z/x7ZkzhnI1aFHlp25XpUI=;
-        b=S8coupejsQdACPn5NshpIhsdTgeK+qognjYdR3yN95xpnGEjQzOyvimtvBCnotZr1d
-         kHRRwoTC6Ez6eRsAre0voppS9TaBDhg6AeI6SPhtdIE9mwTUT8oA+WXBQmxxRxuxMKlP
-         F6+Dzh0JLDCekJUee8xyYOsLJRrjjk+B9oLvZi8O2FxWI6xRBejyp4mSNGHnoYGme3aa
-         GBfS0Zr7GEFO3uztOLVwAFCp3x/pMcDPc/wquvBqnbdLhbYlOKdgp9rW3ppazu8XSnAf
-         u/Tg2uAPPknBgkq5eUUqKSAiA5LflzwHmMt/FcEsSJo9i3TvmaLKzmXVk932HVizNTaW
-         X9IA==
-X-Forwarded-Encrypted: i=1; AL+hErE02hTPl+TT1qrFEh6FTqQZN8zniB8fCJwukcFG8Vmb5qHACRTd8eOi9qb7cCBJ+F9i5YrLkfboS0HNms4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGP27qlBBH34FPcFBV00Jg2fNtpxTsjYGjpvM/SWaONOjFsvp3Q
-	DlFH00mS5nNFOT6K3i8mW+4w8aIXqFGBa9/SaG1cLezF95IkBa9xx3+InjFsAsasTMNPhIUQwg9
-	adMw0lLqTmNjrM63LVYurhNgQ7UNTImg=
-X-Gm-Gg: AZFdTZeDqfQmjhEbljxkG4ehZMVEZesniorAfn6yAIOMnn40fWL2nZRTpUuboUTgUcW
-	ArNMXGNBDah51o0aTb0tCJmsWawejX48nKt9/iWFVU1taTiJV8DTzmKkukhGkT7vnKU6MrTYebE
-	sNLDq24F90RUwFvwwtpsJw2MYQaypquYCkGri4P+yJVB/i/N3YBSHH8xXP0NQIcbBBQHpJjyNda
-	2Wlhy1rb0ULgbQUvBo6vtuRbsAUtd3/t1byHFCupSbdjxQQm8UKv1QCnRV/WnQ6fyWbb8KpCJ9u
-	k8rLF/8pFwLcG5yk1NtlgJOQaiR172R7TjuNmF1EE3jjnhaP2ixJM9uZIdgwNooL8CR/7uKMitK
-	EtC4vRlv8gTeUHhzhJOSgTYJayYB1pK0G+mQhECf0GlC9Xv9kKDaz1TRwP3d4jSHUzWyHEXFFxP
-	0Jr1PWFDq98fZlEKUeVe1JiNRuXelJ3dWWupMh9Ev3ua4aBC1MpoqQrRFceVKMKEKeMtbz5CJLh
-	asR/z1f5XtE23WQcBlyHCiPDA==
-X-Received: by 2002:a05:6102:449b:b0:7db:867a:ef76 with SMTP id
- ada2fe7eead31-7ddc00a5dd0mr7414584137.24.1798529551389; Mon, 28 Dec 2026
- 23:32:31 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 29 Dec 2026 07:32:30 +0000
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Tue, 29 Dec 2026 02:32:21 -0500
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xubu4gxA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 957361F000D9;
+	Tue, 29 Dec 2026 07:33:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798529614;
+	bh=Vm1Ml5sXHUQ7NV0Smctg+hyB/F9wfORyWCf/LfJonm0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Xubu4gxAhb3Gxl5RWhltMgmEbdvnNGFRLbYrw7/tuLuSF7JTU5jmob7OUmNvTMB3G
+	 uNwa/q8ZvFPv0aeiE7dwz+/Jl0UyWFuLNh74z43A3xL1ZUt5auUAhQdi03p0ItuFzH
+	 463jqJOaBvLgR5tBdoEI2tV2eA/KxsoF/Qfh0SCyfguP95wg3L/2DJQvhj8BP1Gqey
+	 nSh4tUKQ25dpgUs6vwdklk73/9DwWmaTKsweJ6LfTqGm5qcX7ZQ/f1TtwCAICaK5no
+	 pFBUqlemH0DD2yrOYU1pyXyr80uIK89i6sHSE24ij9CHwbCMuVirFzDq/Rttm6hqOx
+	 obkBsvQNmzlBA==
+Message-ID: <c00d6d5d-4d9f-4a84-bfea-2d519d83863e@kernel.org>
+Date: Tue, 29 Dec 2026 08:33:25 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,37 +51,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
- Mon, 28 Dec 2026 23:32:13 -0800
-In-Reply-To: <DNRBZCQDDPDP.8TZW3D0LM7IP@nvidia.com>
-References: <20261218-perf-nova-pt-prepare-v1-1-9802a38b1cc1@gmail.com> <DNRBZCQDDPDP.8TZW3D0LM7IP@nvidia.com>
-From: Peder Bergan <peder.bergan@gmail.com>
-Date: Tue, 29 Dec 2026 07:32:30 +0000
-X-Gm-Features: Aa3M54pifI5FHLxsJR-faGIOsO7yzX6qalcg011_B3Zo-hYOD3NIR4NMOtVkuLU
-Message-ID: <CAKHwh-E4HXPhHY_DqcXOYgfNn4b06G1E6tTbDXyqHW6rAwm4tA@mail.gmail.com>
-Subject: Re: [PATCH] gpu: nova-core: mm: prepare one path per leaf page table
-To: Alexandre Courbot <acourbot@nvidia.com>, Eliot Courtney <ecourtney@nvidia.com>
-Cc: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Gary Guo <gary@garyguo.net>, 
-	nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org, 
-	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 4/4] arm64: defconfig: Enable Anapass ANA38407 panel
+ driver
+To: nacht@dxdmail.cc, Neil Armstrong <neil.armstrong@linaro.org>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261225-gts9wifi-enable-display-v2-0-9753842637b4@dxdmail.cc>
+ <20261225-gts9wifi-enable-display-v2-4-9753842637b4@dxdmail.cc>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261225-gts9wifi-enable-display-v2-4-9753842637b4@dxdmail.cc>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thanks, Alexandre. I tried your suggestion in a local v2.
+On 25/12/2026 13:26, Nizat Mikayilli via B4 Relay wrote:
+> From: Nizat Mikayilli <nacht@dxdmail.cc>
+> 
+> The SM8550-based Samsung Galaxy Tab S9 Wi-Fi uses a panel with the
 
-MmuConfig::leaf_tables() yields a LeafTable and the range of PTE
-indices covered in that table. The preparation helper takes a
-LeafTable, so passing a Vfn is now a type error.
+"Qualcomm SM8550-based..."
+You are changing defconfig for all platforms, not an only one
+vendor-specific.
 
-install_mappings() and invalidate_ptes() use the same iterator.
-They walk the directories once per leaf and write the covered PTEs
-without reading them first.
-
-I checked both MMU layouts with a mock walker, including ranges
-that cross a leaf boundary.
-
-Eliot, should I post v2 against drm-rust-next, or is there an MM
-branch or series I should rebase onto first?
-
-Thanks,
-Peder
+Best regards,
+Krzysztof
