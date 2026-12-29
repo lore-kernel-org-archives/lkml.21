@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798514409;
-	b=YTTpol0bT7hm+L+kNFjcV4z06qG+mfZmB35k9R+oPZC9hjoIjJJzH3zFolxEfDBAhzC9
-	 LbqCDkCPSpWRBtO1IoMHttcw4+d+oUqRvMIKZDEqFHTQqMiQ2NFDZcf+agp17Xb61S1MN
-	 arwwo/oEI/obBriZKjJME9SfxqNmMlwARU5beew7PT16mjuQ2d2urIDtWkNcA6xQL1mla
-	 MfJLzB0RR91fmZ0ovTkpI6WO3KcdL9qBFeb1Z5Wri1VwpqiAvvHOGCG/e0Sdy8cXRJLK0
-	 wz8ygVe6oO9JOrKchgZDjzwOoDTQ4xKRuzTDF2l5q794/frTq2Vuk0ZF5Z38ZpVBAQQ==
+	t=1798514414;
+	b=sPapkPQP+I87F5h+9Rs3ncHNXvTIC20z2aF35Z2i4qla7+qAkY3XCXNeU2T++xxdBeI1
+	 ksNbSy2n0RXi9qQ60XYJ+OYaXQ66FZSSWKDEXY+aCB0v37MvAVBYWiozMHBO1H6s+uj6h
+	 FXpshRO9h8zuIuZN/pes6oLRY2ideLI3DXe0KFl74UuGeuqg6pR8SSbz6fMirIjTildNj
+	 XbN7RVCzcG9lOKiL1PIcKPv3LlIhr8XxflMIzUtZ+ZjSkWTTmidKw7o0loWxc2mUGEDKB
+	 BhcKHWUdf7vf2jrc+9FMSOuhN9Q5QbJ/pB3mNBLIv3D05KlOKVPWNUNB2CrDu9CpkCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798514409;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798514414;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=8ZP88Q7lvSbEdeBZV/3jk6cxJ84+JGo+ffbCQR33aPE=;
-	b=HvfT/hCfdoJq0+fBZDvFTGb8PafUNwAXYHTluKwGAoX+ZcUWyc227zEZtzwRR5V2DzMA
-	 GTRojI3ez3WuYudSQBbl0el7pb/3JjwI9v6J7Ru7URi768Wl/T9g/hHpIF8B2FMRgxxkY
-	 DvRAgNA9QHiDMesDJQchYHol6HbRjAjz4ik0Ec5qqWR01/C+bMWkyE2i5fvpvShZSYL0S
-	 Axj4oTD8Qv5iXQcUNnoovRw6Qv4TAMrQN5Mzi+Kbwl8FT95EuCwm+DZUeezlWcj7j/5PG
-	 ohx+RSuwWitCY0TXJVtyNOI1Gi2BLuJIjHH5WKBI1OCg5lLp9fxmgO6v/EHfWid2xzw==
+	bh=1e/JQ86e+x7c4v2ACaeGK3oVjrPxu2bOqhKb8xOiYgY=;
+	b=iBhsEwmGceeKqzsvKMErFzdD86mCr0hktEm9TKrVhUZWQ6VQ+JEuLC+l7INuCBcCBFsI
+	 P3ceBj0EscYYr/eLwGKsOHSwAkYY5IEPuY9lx5n2xWO+uiMb7whVgQilWcLqBRqrJ3B8v
+	 Lvp2nbGfvlPmroPvO6FGUrRaTk7/8h6BsmIcLxqDgENAA1urZ8r5ZfBySHlzRob1XdDy5
+	 Obcm/GpGkYTLeuohVJYYlt6KsMowUN/DOaxmuTOQZyjgo+i3+u8nQBWf4nbpmF67DspUq
+	 nFWc3rRloNkeKVFViti2aqByxtmwJ/5oFLCoY9NAFtF0sEb4bwQAm2mEk3d9JtjPPqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgVHlmdm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jm1hD5YS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2549606A31F;
-	Tue, 29 Dec 2026 03:20:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1066606A6A9;
+	Tue, 29 Dec 2026 03:20:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgVHlmdm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8282F1F000D9;
-	Tue, 29 Dec 2026 03:20:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jm1hD5YS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E7161F000D9;
+	Tue, 29 Dec 2026 03:20:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798514408;
-	bh=8ZP88Q7lvSbEdeBZV/3jk6cxJ84+JGo+ffbCQR33aPE=;
+	s=k20260515; t=1798514414;
+	bh=1e/JQ86e+x7c4v2ACaeGK3oVjrPxu2bOqhKb8xOiYgY=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=lgVHlmdmV3xFQaxeJDZmKR9QGmS8BFphJnMmstreNviBjXKySchItMf5ZLDp6Djpc
-	 QMEnHcjlYhItd83Xb9GuisvKMSR7mkDLvfvj7zkJqcHWJZUf3mRVe38YHooUnnqq7q
-	 AJuTZb0JEexQGwDhQClxrrXcqvRoutC3FGyBt98APgje9eOUhIUFyRYjlSzB1RTv9d
-	 2Z5MRxTHTgFFrrHT7kQ1RrDdd6iHhW0xJqN7yURYRQM1tx2gwLSRdfKftmju64rTWI
-	 I30eDGLU9GCVqjWeBVaMnurpZDEvWrHg7y698dSEoeB5Cj1ZmxNEIpzLaG8Z/cGQ8J
-	 s4GfecnZtyjMw==
+	b=Jm1hD5YS3/VsSIJCSSCV5eO9csQacMgQOZt52WsYDiM76Bfl2aBZDqnN1kVxP+Tra
+	 5cF4wEjYjIIFoprmjyu/xyajGvuqvW2/2YAg6LS2H8ORMsZKjpA6uuE71NszwylM6q
+	 R5Z8PtE4F/3plZMQqEQORbzQ7DJHBpV88JhDBAO7wdd3ost0aiLheg+7QyFaTJC8gy
+	 QKkNeMnd/2DqSg45dMwC4FSRfnevCxnEUV4tfsMqNz8EHwD3dclI7a4id81DcJ61Do
+	 0fx30dIp774RG4FSAL1pe4qPr3g5VSrEJfL1lBO8+ExwLZYlxJo7txK4dXzvRzIlKP
+	 6a+tWU+X3eRyw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79C43393106A;
-	Tue, 29 Dec 2026 03:20:08 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 45F84393106A;
+	Tue, 29 Dec 2026 03:20:14 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,41 +54,44 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2] net: net_test: fix skb_shared_info alignment
- in
- gso_test_func()
+Subject: Re: [PATCH net v2] net: fix KASAN out-of-bounds read of
+ alloc_skb_for_msg() headers
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179851440704.2143782.7855754305415919195.git-patchwork-notify@kernel.org>
-Date: Tue, 29 Dec 2026 03:20:07 +0000
-References: <20261222030440.2331389-1-wangxiaolei01@kaihong.com>
-In-Reply-To: <20261222030440.2331389-1-wangxiaolei01@kaihong.com>
-To: Xiaolei Wang <wangxiaolei01@kaihong.com>
+ <179851441303.2143782.3473361760404488293.git-patchwork-notify@kernel.org>
+Date: Tue, 29 Dec 2026 03:20:13 +0000
+References: <20261222030252.588102-1-piyus@presceralabs.ai>
+In-Reply-To: <20261222030252.588102-1-piyus@presceralabs.ai>
+To: Piyus Kedia <piyus@presceralabs.ai>
 Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- almasrymina@google.com, josef@bacik.io, arnd@arndb.de, wang.zhan@smartx.com,
- nilayvaish@google.com, daniel@iogearbox.net, fw@strlen.de,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+ pabeni@redhat.com, willemb@google.com, netdev@vger.kernel.org,
+ horms@kernel.org, linux-kernel@vger.kernel.org, kapil@presceralabs.ai,
+ sd@queasysnail.net
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue, 22 Dec 2026 03:04:40 +0000 you wrote:
-> The gso_test_func() test builds skbs with build_skb() using sizes
-> derived from the logical data length.  For the frag_list members, the
-> non-uniform layout uses 1- and 2-byte members, so build_skb() ends up
-> with skb->end == 1 and skb_shinfo() pointing at page + 1, leaving
-> skb_shared_info unaligned.  The head skb has the same problem:
-> sizeof(hdr) is 9 (including the NUL), so sizeof(hdr) + linear_len is
-> 9, 17, 1009, 1509, 2009 or 2010, again misaligning skb_shinfo().
+On Tue, 22 Dec 2026 03:02:52 +0000 you wrote:
+> When a stream message starts in an skb that has a frag_list, such as a
+> TCP segment reassembled from IP fragments, strparser wraps that skb in
+> a new empty one from alloc_skb_for_msg().  __copy_skb_header() gives
+> the wrapper the header offsets of the first skb, but they are offsets
+> from skb->head, and the wrapper's head does not hold those headers.
+> 
+> espintcp then pulls the message into the wrapper and hands it to
+> xfrm4_rcv_encap(), so the "IPv4 header" that xfrm finds there is
+> stream data from the TCP peer.  It is used for the SA lookup, and when
+> its ihl is larger than the room before skb->data, esp_input_done2()
+> wraps the transport header and xfrm4_transport_input() calls memmove()
+> with a length of -65476:
 > 
 > [...]
 
 Here is the summary with links:
-  - [net-next,v2] net: net_test: fix skb_shared_info alignment in gso_test_func()
-    https://git.kernel.org/netdev/net/c/dcf01c1acc95
+  - [net,v2] net: fix KASAN out-of-bounds read of alloc_skb_for_msg() headers
+    https://git.kernel.org/netdev/net/c/be197119dba7
 
 You are awesome, thank you!
 -- 
