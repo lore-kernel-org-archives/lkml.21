@@ -1,50 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798560110;
-	b=tKtcC3qdE5zXWijIJNzhWhf0KsNym2XlXdkdNk8oMbaOtwQmjljhF/AsOW93vz2dywCi
-	 NYvWO8h59yhTdD0eUSsuxo/MKNzdGByt6lIWdlqZNyiwuVwhFxC1BaMxG76MZ8IAenUWm
-	 LvK99T9FI7AIjzAKlYftiPJ+yEy2Tleqb0jJTGi5pnykboBsImh0FyEkz89V7J5JnpE0t
-	 EQequPa+n/+jBjDdpjPXJfuuEMvwLzI5+fyUlW8bHMLaCzJDcjxu9EgIVyaQG5lMQpkPL
-	 L/09N2UaeSUZwLmiGeK+QitJ4tinycGMlBt8ZUKFx2zbvBQhFQZwOd9dfqWvyfVRh0g==
+	t=1798560423;
+	b=lSbDYtu8hetdXC8Xgt4XfPJ4tPUldTGFadvV93WRiQFw9mZ57GUqGgNnGx52vCdxpION
+	 NGHG/O4mEikg8S4AxBvw2zYr+A1duaYPJOS2iyZ7Pr1w61NJ86jQWshjp99Dn/YX0SpsC
+	 ZmhDiJDDPjxbo08UBVb262AIuu8p9a/mn0RNuzjpWaS3M9I5+CExZXzeDjGSNpNNyP5DT
+	 0SurdWAQ+Tmyq22kzOn4ziNcsPuYkfn4yjFP3fSenpbX0UTT5KtrpHlEL159pI0SJcfWg
+	 bOtyjEE+9aZsAzCa9iTvsuFj7QWKjCFaevY0+e7zn2DXiyj9baYUESnrFOOFw3l4FfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798560110;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:X-Cookie;
-	bh=YWJhi4pJ0EcJkCrOvbVJtGce8TX72DOHtjI7VOYpQfk=;
-	b=CpqdGa7ITDJknjfmwVQOQWreCvXpE8Kyq5tknfD45F9nhGCKUKZlNyj9YnP+qmWL4vL9
-	 koJ9/aFg86AdtgQEs0B0tbc3YjdCZYFwAHQg7gtPrC1ebNomqg0SCHE9XdOIecEwD2WJr
-	 voxLpZ0lSln3a+H6WkcjSlJoB+gQEmvvDmksq+Dj+l1lXMfCIkzdBKnyGuFAEwoubQlgs
-	 Wn9vd49PU1QzdHTC2MLwPGybRq6waxyqybpJbw/E3QloonAAgRMhjDS4hhPPLh0z9Qe6b
-	 EBEWiLSevPmRscSKfOy78jbCB1MN4hZbIoS8XSwPLko0vU+UjhmPKfZDWvhGs4Q1s5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798560423;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=vOZ8x4m0VRLUTn3M3BBi2W9sJvWGUVcH/JkLwHiD15o=;
+	b=ANNvRfcoaRByPk6ji92oC/En5CEtl06/QPhxp9aJjuk2A/+1gHYKZ3la1lU6LENe0LFb
+	 rZAr1UIOF2RL3qlgbExKuiPqj9fm3vi2rVhkz0UCqPVazZqbWXUe9+NiHNKHmmV6KMpmU
+	 Cz5D0Wze8tmT082M5Btl9B+O5oYxrpRQSNWtX23rXIJ6sGAlcZqnBZPfGEJatG8fLdx6c
+	 tJSHxAwjtuINYmtHwN3oOW8d6fT3+K7l217XTrbHh830PglqFgfHAF2mRjVA/BrKR3clI
+	 vCuFlLI5wp2Rt81vnMqjUNxFbaobJWdaHJEWKUV5L60oOm4ps96wrv4I9LE5BTzA/FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hs5Jm90W;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.134
+Received: from mail-oo2-f6.google.com (mail-oo2-f6.google.com [74.125.231.134])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EE6E606A31F;
-	Tue, 29 Dec 2026 16:01:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hs5Jm90W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60CC11F000DA;
-	Tue, 29 Dec 2026 16:01:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798560110;
-	bh=YWJhi4pJ0EcJkCrOvbVJtGce8TX72DOHtjI7VOYpQfk=;
-	h=Date:From:To:Cc:Subject;
-	b=hs5Jm90WZrotYlmwA25YEcGkZyhOZZ0qoAs+S49q6+ileh2tZu9Jp82Bi8CLV3vBb
-	 5UeaFpPPunRK3NYqwjvX1PzK5BYqdTuYaDj/TAzHpe0SsELv7V2ZV2PPnSoRb/e7vd
-	 KXsVJjvJ7fR2zTfDkhlGbHKIK0/uZgm31V8BHFYOgN04RDnOVjA4oLB1T2JnWm8FXv
-	 YGyAy2lMWd2nqg0XdOkKP6DPrr8zKkvA7TGA9Z3OxF31kziTtnnn/TB8RhgJjgZ7W/
-	 pReu4RtfLygEyRxOr7ElMJMlkoivStqP5zAY89UHq46k9gaKNFyICkQhAmMnDhN7Ct
-	 jyB3QDYm9M8vw==
-Date: Tue, 29 Dec 2026 16:01:46 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-next@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: -next status as at half way through the v7.5 merge window
-Message-ID: <19fb0bc8-166e-45d2-86c9-25356ab9ed23@sirena.org.uk>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4464E606A335
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 16:07:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4464E606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo2-f6.google.com with SMTP id 46e09a7af769-8651b609064so2464140a34.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 08:07:03 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798560422; x=1799165222;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vOZ8x4m0VRLUTn3M3BBi2W9sJvWGUVcH/JkLwHiD15o=;
+        b=rs3/Pi3xmT9F06EvHkuMCyf01Ah4eygu+xw7NB+EqNbwqnh96rn/N/df17WlWYMfiX
+         dPLoVo4a9SBD9D31TMHl5MF0tu0+z1cjoNN/j0p+4e3j17/tWsyNxENTHfmgjuqp8fSV
+         RjNR72nBb5iKEbhE//LrIBqoP66Uh5q3h0ag7ytOg2AHNkr1kwgFxBr7pqbVzbTjvXam
+         J/D1O8nzYpDW0WXdWwFr1hv+DyeQbt99hdfA97P1NAKNcRib2a4CPAZkpfBr8yZEolHd
+         z7JIAuM2j/u3GEycEuykbrN4oVSf4U+pp+CN+jDqVhFw6yhPnj91GSFfHenTk9Jk/PQ6
+         TeCA==
+X-Forwarded-Encrypted: i=1; AL+hErG414EJsWpEDSxGJMFF2j0lFLqoi9ThP7NfCbMq6rC1xPI1AxMMYKMULbX+34IM0yDiFBgS02kgCI1boFg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uER4e7uwIR6cMlL8luCdQf52JLsIpgv3qiATG59SIFFnAxQuBeG
+	LBECGY+kvZcK0laMDdF7bZcCWrz58kXtP7ARfsIef5Mohl5J2ewkmM6F3NhBSDyRWuAS4t+tYu3
+	yQ1ng65lv4/iMi8beWVZhPkGQYa8NYg/ZJy5Xi8kDONH/3dsIX0EaWfllsZo=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,88 +58,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="kuQAsA1ny0OU2kBK"
-Content-Disposition: inline
-X-Cookie: <wiggy> bwah, vodka in my mouse
+X-Received: by 2002:a05:6808:3c47:b0:568:1649:9c3a with SMTP id
+ 5614622812f47-589a376b31bmr19117220b6e.43.1798560422372; Tue, 29 Dec 2026
+ 08:07:02 -0800 (PST)
+Date: Tue, 29 Dec 2026 08:07:02 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b33daa6.4c78ddbf.218105.0021.GAE@google.com>
+Subject: [syzbot] [block?] KCSAN: data-race in set_task_ioprio / submit_bio
+From: syzbot <syzbot+f431ff03e9be2cc53f70@syzkaller.appspotmail.com>
+To: axboe@kernel.dk, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
+
+Hello,
+
+syzbot found the following issue on:
+
+HEAD commit:    19ccdec18fd3 Merge tag 'for-v7.5' of git://git.kernel.org/..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=113fb753580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=fdaa7c0cbfc9a101
+dashboard link: https://syzkaller.appspot.com/bug?extid=f431ff03e9be2cc53f70
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+
+Unfortunately, I don't have any reproducer for this issue yet.
+
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/265397cc7e40/disk-19ccdec1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/c11595f34ad0/vmlinux-19ccdec1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/7575bfd4d823/bzImage-19ccdec1.xz
+
+AI-generated root cause summary:
+KCSAN reports an 8-byte data race on task_struct->io_context between an unlocked
+plain read in __get_task_ioprio(current) (include/linux/ioprio.h:59, invoked via
+submit_bio -> bio_set_ioprio -> get_current_ioprio) and a plain write in
+set_task_ioprio() (block/blk-ioc.c:279, invoked via ioprio_set) under
+task_lock(task). Because __get_task_ioprio() does not take task_lock() for
+current and neither side uses READ_ONCE()/smp_store_release() (nor does
+task_lock() provide release semantics for alloc_io_context() initialization),
+the accesses race under the Linux Kernel Memory Model. A second plain-access
+race immediately follows on the 2-byte ioc->ioprio field between
+include/linux/ioprio.h:69 and block/blk-ioc.c:281.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=f431ff03e9be2cc53f70
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+f431ff03e9be2cc53f70@syzkaller.appspotmail.com
+
+==================================================================
+BUG: KCSAN: data-race in set_task_ioprio / submit_bio
+
+read to 0xffff8881028a60d0 of 8 bytes by task 3936 on cpu 1:
+ __get_task_ioprio include/linux/ioprio.h:59 [inline]
+ get_current_ioprio include/linux/ioprio.h:84 [inline]
+ bio_set_ioprio block/blk-core.c:942 [inline]
+ submit_bio+0xee/0x2c0 block/blk-core.c:968
+ bio_await block/bio.c:1560 [inline]
+ submit_bio_wait+0x90/0xd0 block/bio.c:1578
+ blkdev_issue_flush+0x52/0x80 block/blk-flush.c:481
+ fat_file_fsync+0xde/0x100 fs/fat/file.c:205
+ vfs_fsync_range+0x194/0x1c0 fs/sync.c:199
+ generic_write_sync include/linux/fs.h:2733 [inline]
+ generic_file_write_iter+0x1a3/0x1f0 mm/filemap.c:4573
+ iter_file_splice_write+0x6a6/0xa80 fs/splice.c:660
+ do_splice_from fs/splice.c:864 [inline]
+ direct_splice_actor+0x153/0x270 fs/splice.c:1115
+ splice_direct_to_actor+0x2f5/0x680 fs/splice.c:1024
+ do_splice_direct_actor fs/splice.c:1158 [inline]
+ do_splice_direct+0x119/0x1a0 fs/splice.c:1184
+ do_sendfile+0x3a3/0x6e0 fs/read_write.c:1409
+ __do_sys_sendfile64 fs/read_write.c:1472 [inline]
+ __se_sys_sendfile64 fs/read_write.c:1458 [inline]
+ __x64_sys_sendfile64+0x105/0x150 fs/read_write.c:1458
+ x64_sys_call+0x1015/0x2550 arch/x86/include/generated/asm/syscalls_64.h:41
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+write to 0xffff8881028a60d0 of 8 bytes by task 3953 on cpu 0:
+ set_task_ioprio+0x1c3/0x1d0 block/blk-ioc.c:279
+ __do_sys_ioprio_set block/ioprio.c:96 [inline]
+ __se_sys_ioprio_set+0x411/0x5c0 block/ioprio.c:65
+ __x64_sys_ioprio_set+0x43/0x50 block/ioprio.c:65
+ x64_sys_call+0x1d57/0x2550 arch/x86/include/generated/asm/syscalls_64.h:252
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x11e/0x3a0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Reported by Kernel Concurrency Sanitizer on:
+CPU: 0 UID: 0 PID: 3953 Comm: syz.0.76 Not tainted syzkaller #0 PREEMPT(lazy) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+==================================================================
 
 
---kuQAsA1ny0OU2kBK
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-Hi Linus,
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
 
-Everything is pretty quiet as one would expect for this being half way
-through the merge window during the holiday season.  The only thing I
-particularly noticed was the conflicting merge resolutions between you
-and Linus Walleij.
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
-There's a lot of non-fix commits showing, a good bit is from trees that
-don't put a separate fixes branch in -next though there's also trees
-that are just continually busy and probably catching up on backlogged
-fixes.  There's also trees that you just didn't pull yet of course.  The
-outlier is btrfs which appears to be doing some cherry pick/rebase thing
-so the commits it adds are almost all duplicates which should get
-dropped.
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
 
-No trees are held at old versions
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
 
-Trees with signoff problems:
-
-  block		(missing author)
-  mm-fixes	(missing committer)
-  mm		(missing committer)
-
-all of which are fixed already.
-
-Non-merge commits relative to Linus' tree: 1733
- 1606 files changed, 44542 insertions(+), 11723 deletions(-)
-
-Non-merge fix commits relative to Linus' tree: 398
- 387 files changed, 4821 insertions(+), 2452 deletions(-)
-
-Top trees adding commits to -next:
-
-  155	net
-  135	btrfs
-  127	mfd
-  104	drm-xe
-  95	leds-lj
-  74	ceph
-  71	sound-asoc-fixes
-  65	phy-next
-  57	dmaengine
-  45	thermal
-
-Trees adding duplicate commits to -next:
-
-  130 btrfs
-   45 thermal
-   20 drm-xe
-   14 drm-misc
-    9 drm-xe
-    3 dt-krzk
-    2 leds-lj
-    2 iwlwifi
-    2 ext4-fixes
-
-Thanks,
-Mark
-
---kuQAsA1ny0OU2kBK
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsz2WoACgkQJNaLcl1U
-h9AZ+gf9GkPmpqilPXP1V+xG9ZdZi5SHm/PLiBb+mM6KdNigqx6Cnqt8lJYpt8m4
-0/p4V3tKdXes/0hBxnybVocPkFDgLuD+5NDfDIlN9++1tj/9wm3JPodpfMtIyodW
-1egb5SPEgnUDPmPkBfaYaQ0CoqUxct98qnk5tefuic6BgG4owl+wj06ECiG3IBrN
-5YHZGNq3LrRyX+uD8dbiuRkG9HryCF3gCyw4ekUtx3iYw3KseN48RAUGpwupcQX7
-fp7nMvJ66EoxoJtE6UygiJJoMi2jx2kNFlNmGFHF7A71g4St53ybR0PVAt0C1AgX
-pbwTh0RbDs7DtphuWjTLJxAk2LqKew==
-=7jWY
------END PGP SIGNATURE-----
-
---kuQAsA1ny0OU2kBK--
+If you want to undo deduplication, reply with:
+#syz undup
