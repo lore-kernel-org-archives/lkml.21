@@ -1,111 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798576002;
-	b=SYglpNSEwe2kqBK7Riazh8jL0/y9Hq+NBo8Xs+p2WRHjsZHnyanJDqNJ784ZqFUU62XB
-	 85btw/q5vXZhIjWXrZEh1tHL+0oeu/PyDoWRnIifDmfHsjxaLFPrKR2FOm8FIiiUNvThv
-	 nKwSGDkt2p7DgOMouKo+M8+Bojg5zIidOycg5rbedvLPilGPHheaBuV2H8hq0Uq6ydY4W
-	 g5Mr0LjFgzmW/xV4xL5aQcZ045Or82HIkm/8QcloaOjUUvSxkQO2iBHkBMCAu1XUd7X7V
-	 jeG9+J8VCB2D0pyJlg1MPcM4abV8afmGWR17y7Caj00ILmYbcecYPCcovx3Md7IlCnA==
+	t=1798576057;
+	b=b7tuj/wKxVsEuvUDkWG0GoSw0bz1QVIV3TBc4lXLbqChHJA3e61hiZMMs95JX+ZErZjB
+	 W1pJpr6FVtbMJqtIrm1te9/W+sKaNC4qFUsTJalbWXGc/E7JKkXLIX1STVuqLukoqptNZ
+	 HX5rXt8mwffzJqfiHzVkJTskPeT1/nnfb0eKMCaWF+Nta9cFKhfoNmjyUmO8Y+L3pASRn
+	 Y/29C251NZYa4J2+lYniaj9kAN7Vw8jRpzi5E97YTmGk8aWgOUPKZ3qdR694HvV1WemJe
+	 N3XdPzQL872sA7t18OyiEneslsfIlPiyUd/AZHP12CgkWSMDrNHG0F8Q1m9+rjJnb5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798576002;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7plM3yM6j2D41wBhW+S7ORU+mwtcaj+GSdPi82sKpJc=;
-	b=ktAv7DX6ZXZX1NKv1YLs8YxifVHCOYfyftrHXpGkg50brtwLLDWJpTMzkzZc8Xn+pUdo
-	 6UK3q6/VD550TYiNW601BsfIiAKLW3OqlzhPF4nX8enlUfxQxF3n2xtSlxfGVYA4RAfyp
-	 rAZUr6FLVj8NoxCnxofB0h0qVtpA6WNSucqvTG4kPYRAYnZrcn0zFjxuHTqrVuTi9Lf2y
-	 Pn0pynFnftRQDqNeyILNdV/rxpsV/CAixzFGk8q/i6ELXHQkf9s+llz+LKtzrWQ31mkdW
-	 92aKpGC7MEgodn6fgsZ7j2Nl45jjbEJEw0sw+rJI9BGK0IEjEkclotKb3JB7wxuRUmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798576057;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=hz6w3ioIehVoczYykhGFLPSI5i7zshAo5N03oalwd0I=;
+	b=VFy6afqwd5fBFP+0SVcQDn9udCDkqGVC968tUS4iHN32wEDqtmpYB3vbwx6+/OASrHOv
+	 Rfvqv/T1MbjDGqLT7eOG2lWvOR9dBnw3eUcrJOw9EMotxrCG8/mpraL9WNNh/2bHfilmx
+	 4bIonY89EpxSOBBvSOFZjg2GBIhwOnyM6FwutduwxZKYmNeSfsNc+mVUq2eKTvWpl+4W1
+	 z2NV8nCMtT9wpU5pS1uhAq06Rn3MlNL2iyUCtEW+WBKRCfO5OMDrz/d5rP+0BKsVg5CHo
+	 sBjTSUav+cKPURiTiGb6o3kO5bXy91f+YcF3c2+ifLpt062/4zX9dMDUnJiY2LbvLKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dGJyxtm+;
-	arc=none smtp.remote-ip=209.85.219.48
-Received: from mail-qv1-f48.google.com (mail-qv1-f48.google.com [209.85.219.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCinoMsW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 703B160A262A
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 20:26:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 703B160A262A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE6F606A31F;
+	Tue, 29 Dec 2026 20:27:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dGJyxtm+
-Received: by mail-qv1-f48.google.com with SMTP id 6a1803df08f44-9248f394562so76828466d6.1
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 12:26:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798576000; x=1799180800; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7plM3yM6j2D41wBhW+S7ORU+mwtcaj+GSdPi82sKpJc=;
-        b=dGJyxtm+RmCT602M3Mgyw/SKL55WI9cg8agmAZuEJC3huNxhMNMlHHIquUWfeTpQaL
-         B6SEQeIBJQVDR40iRq/oD9M71tWAnbjKXN2e1RIifolUa9cw25nD0ryeUz21IJ4J1Zjg
-         cRkmnjhrRirnqVCCzlAm0SzT1+rxdf4L2hnnHjzongNDAh5UAp7R+OMlrL5ILg7WruiK
-         FcxS3qUEMp49xZ+t3n8NsNK3dnOaThnXmuhIzoQWDCGGEBYVgiS4ge2ECvM0vX3/Z9LU
-         8QagRAAQa0VQGRB5hbIwNwKcM/lmFVClSznq967awEJnlSu1yedyNcG1FsXPkczD/0B0
-         6mGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798576000; x=1799180800;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7plM3yM6j2D41wBhW+S7ORU+mwtcaj+GSdPi82sKpJc=;
-        b=zdgKqXXaAa+qoqpcDFH4NAFTGB4XD0bq3fVefvKZj8ixRjrHu5Fs3rynPsObZjWhnn
-         ueJ4lO6El6WSLjBYDz940P0XL2khgorrcEVVvPv8e8ClfkHNLJaAlhgCYkm/D2j3D8Gs
-         2ZbRm5kgzXFmRtYJBgrybHs0kWX/CPhqjWlPKsnCJ/8tlOQpQSyk1vais/u2//JOAERX
-         5iZwxFtp61h79TMufoC2AfaxDBaUmDNNQ4bOZUl+TOwrxBaiER0HELpTxDxiGiToS2Bv
-         BAyOuJtb6qmXj2s3Cjeg7YdbF/kX41nS4eA1fzNX0lufhNpEktO1obVBi5eS721BG0yI
-         ZiLg==
-X-Forwarded-Encrypted: i=1; AL+hErEIdi+IxTVscYYz3cfB/BAYFfdsMcK0P0pcEptI1ndovLLAr4kl2lE4pnUgUI+KP2UlSxddA6F+g62n7vA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHYKNZUNUh6HBu0Uhtk/4CRi/2ZDcUcewaKSuiK1AclBKCC+fVN
-	MahxxpiYQYQjAoaHLFHQAuprG2KdIkMU85KSsOeL80flHYxNyjUSv9sa
-X-Gm-Gg: AZFdTZe6VVV8MggymY9h8RIGRhHHNBQU5jIL9BzqnLE/CFpSMkGrpHucEPgm/swDWOX
-	jxe9MHjWyWvH7djcTYW/SyWh+xNoCoarzdyuTrR05SsUkh6TbGR/PwVWvUT68DpqEfC68u1HPYJ
-	yh68CHiAf8JE6Nbf0VUVo07jKEDvI10IYRZDBbRmp8kSohKHiZ3Mwdak2E59hS63Q/aTnjgch3B
-	BY6XKr8GWj19o9BwqCTIJaZMcsGnlZr5kc8Y0UEWj7eF05Zno1sXWbuRH/wunIDhbFCXLkKj7fN
-	0YW+YJ0h7u2LWREfcmyYqnsEXfz3pW+DGCkDIa1QbBAEnkSAYCWBaApc16Ol85Maoq6dXglhpPE
-	AL+w4jpD9BKuVYz35qpBKOH7ukC1aRLrcC/Ve2+kNf+Yf/MRGeI5s5fvy2zS3kd4SAetmSMeez3
-	8pt4lg1OECMoejqoR72CEoyG2V8SyT8jYh3ppYxJAa56Yx2GN2opqZl4YzOTPYPmRTWVlBdhGcC
-	2d/xsXoH+sZYWuzDLGYt4LzjAZN+18U2u/WPUYWWDkiHbLzDFLTiUK5aYs81lzFEHVN8gwc/w6O
-	qiG46Sj0p0ozs/m9OxFJe2P/R+z7QmXwyGwNqsLv57icA5DM6BTYzRXKAfT9tz0Q6zOQm0xhdyz
-	y29aN6Lsm4ytzVKp/nZ5M2857zXhh0u5ff3DnOFVMAN3xyCRYjzl/afrwBnk6
-X-Received: by 2002:a05:6214:4b09:b0:926:55a2:b9d2 with SMTP id 6a1803df08f44-92655a2bad6mr363169516d6.26.1798576000416;
-        Tue, 29 Dec 2026 12:26:40 -0800 (PST)
-Received: from cachyos-mpg-x870e ([142.188.21.115])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef15f87sm268036966d6.8.2026.12.29.12.26.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 12:26:39 -0800 (PST)
-From: Trijal Saha <trijalsaha2012@gmail.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Linus Walleij <linusw@kernel.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	=?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Trijal Saha <trijalsaha2012@gmail.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Tomasz Figa <tomasz.figa@gmail.com>,
-	Marcus Ramberg <marcus@means.no>,
-	Luka Gejak <luka.gejak@linux.dev>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Arjun Talekar <arjun22talekar@gmail.com>
-Subject: [PATCH v2 6/6] pinctrl: samsung: Add gs301 and gs401 SoC pinctrl configuration
-Date: Tue, 29 Dec 2026 15:26:27 -0500
-Message-ID: <20261229202627.735341-7-trijalsaha2012@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261229202627.735341-1-trijalsaha2012@gmail.com>
-References: <20261229202627.735341-1-trijalsaha2012@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCinoMsW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A15F1F000DA;
+	Tue, 29 Dec 2026 20:27:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798576056;
+	bh=hz6w3ioIehVoczYykhGFLPSI5i7zshAo5N03oalwd0I=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=MCinoMsW0DMY11QBqVYe6/wpdNtvSS6otwyIVtUk2LmNKFcdY0sRNFGwTX5ACd470
+	 2KwzlDithd5+gXGLtnxcLYb3ux46sMPW7NEFa6I5+rALUgq3v1qUbD4mClXzg2XO3g
+	 5CzMybhYsIafOz9vdvebxCl5awK4DBF+77gF41ftt1389IpipnHaBfYQtzz7qMZRKf
+	 5uo06ftE51D3aF7WuCN/OaT7KdZ7tNCl28A6vI3MjZvsfAZ81lT1qfRB0QZSA7VKks
+	 ahshlTu00xX7wetyEYN2F46+r9STfXV76LUb/SgLH9Io8HqqHyHNYMZ5+l1eFEmE48
+	 HFDPgLhGPu6Tw==
+From: Christian Brauner <brauner@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Christian Brauner <brauner@kernel.org>,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [GIT PULL 22/21 for v7.5] vfs dentry atomic refcount
+Date: Tue, 29 Dec 2026 21:18:41 +0100
+Message-ID: <20261229-vfs-7.5-rc1.dentry.atomic.refcount-8f42c28f9dba@brauner>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261218-vfs-v75-0b0253d279f9@brauner>
+References: <20261218-vfs-v75-0b0253d279f9@brauner>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,304 +60,180 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8007; i=brauner@kernel.org; h=from:subject:message-id; bh=LOvziDuHOfZ9jtPsy/GOFnz5qreS4Dll/IRMIHVLkD4=; b=owEBbQKS/ZANAwAKAY6wVtU+7LEtAcsmYgBrNBW3V1wL3qBRHLbWgnfgNF+DC2jwuI6OE/VFS +x96FwAEwiJAjMEAAEKAB0WIQTtu2ty45EtvVdSETCOsFbVPuyxLQUCazQVtwAKCRCOsFbVPuyx LRgJD/9ZMktsYpAdMoY8wpKMXNimIpetPDWS2mZZWAZmS2YTDai2Pr+r2G2SFHEOSit6VulI6i7 QMf71PYz3nlU8AZ93UEQN205Qcelf2BX12eUNhSlUcYYk+RjqJiB4HcaBgGaunjcP+lrps9wBoO 3Aei0AWNpf5XaTOSTp4FIa2LhXow9IWf/GuBK76SaePqM0mV6Q8Q3mQ5GetwwQlbx3WBEfTnO0r AkCRmsAiBVIk0wXZl8o2zNQ4qujKnP4Adi5dUsm8uJVoD6VIWw9lNdJI21D9XjWdT/I8ULsgHIC 5o7w2HSQJvk6S15j4M41PYUiBlx8rqJMdvsaIZcK5e2kaUjsOFc79ZVrVoXrgQFEyFy0Qymy20l JfQZ7tQUAXxEgFEYw99qKvMuA16b+XI7lHiDwOTfdCTZzsiydKhBh+Gl91KHXGgzeE4hOwK2/L7 agLBplIkCz+zB1Tfva4/1O/shsbD2Muk3pwnisj+vy4uZo4+t4nWIsFlT/Va2LFJZpsZGCXsaEd c7rkQiNSVFGEDcN1p/ntW6Qs2mdqZ5vrxWB3f9dKJBfaf3uwM8XBoBaSYDNOLLb5OMD0d2z2vGF 0gBsVa59QFI7Rd9dDXwIDJn1XA2EjTMpHULuedGxOK6uT3GimPrdyuRHgOoteFpz5OxpJMgC3SZ Jp/Q3uzjUi
+ hfliQ==
+X-Developer-Key: i=brauner@kernel.org; a=openpgp; fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 Content-Transfer-Encoding: 8bit
 
-Add support for the pin-controller found on Google Tensor G3 (GS301), used
-in Pixel 8 phones, and on Google Tensor G4 (GS401), used in Pixel 9 phones.
-Both have the same banks, with the same register layout as the ones of
-gs101.
+Hey Linus,
 
-The wakeup mask registers cover these wakeup interrupts:
+This work came late in the cycle but as discussed off-list we both would
+like this to go in for this cycle. So here it is.
 
-EINT_WAKEUP_MASK  0x3A80 EINT[31:0]
-EINT_WAKEUP_MASK2 0x3A84 EINT[57:32]
+/* Summary */
 
-The gpn banks are numbered from EINT 192 and have no mask bits. The third
-register of gs101 has no interrupts here and the firmware refuses writes to
-it, so use only two. Set syscore_pm, because the firmware resets the banks
-in suspend-to-RAM.
+This contains the work to scale the reference count of dentries.
 
-Tested-by: Arjun Talekar <arjun22talekar@gmail.com> # Google Pixel 8, Tensor G3 (gs301)
-Co-developed-by: Luka Gejak <luka.gejak@linux.dev>
-Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
-Signed-off-by: Trijal Saha <trijalsaha2012@gmail.com>
----
- .../pinctrl/samsung/pinctrl-exynos-arm64.c    | 197 ++++++++++++++++++
- drivers/pinctrl/samsung/pinctrl-exynos.c      |  22 ++
- drivers/pinctrl/samsung/pinctrl-samsung.c     |   2 +
- drivers/pinctrl/samsung/pinctrl-samsung.h     |   1 +
- 4 files changed, 222 insertions(+)
+This looks big, it isn't. The first part just removes the remaining
+users of d_time in struct dentry. Work that was started years ago but
+was never finished. kernfs, vboxsf and nfs use d_fsdata now.
 
-diff --git a/drivers/pinctrl/samsung/pinctrl-exynos-arm64.c b/drivers/pinctrl/samsung/pinctrl-exynos-arm64.c
-index 73d935bd900c..343e9ce7bc80 100644
---- a/drivers/pinctrl/samsung/pinctrl-exynos-arm64.c
-+++ b/drivers/pinctrl/samsung/pinctrl-exynos-arm64.c
-@@ -2351,6 +2351,203 @@ const struct samsung_pinctrl_of_match_data gs101_of_data __initconst = {
- 	.num_ctrl	= ARRAY_SIZE(gs101_pin_ctrl),
- };
- 
-+/* pin banks of gs301 pin-controller (ALIVE) */
-+static const struct samsung_pin_bank_data gs301_pin_alive[] = {
-+	GS101_PIN_BANK_EINTW_NUM(4, 0x0, "gpa0", 0x00, 0x00, 0),
-+	GS101_PIN_BANK_EINTW_NUM(6, 0x20, "gpa1", 0x04, 0x04, 4),
-+	GS101_PIN_BANK_EINTW_NUM(4, 0x40, "gpa2", 0x08, 0x0c, 10),
-+	GS101_PIN_BANK_EINTW_NUM(4, 0x60, "gpa3", 0x0c, 0x10, 14),
-+	GS101_PIN_BANK_EINTW_NUM(2, 0x80, "gpa4", 0x10, 0x14, 18),
-+	GS101_PIN_BANK_EINTW_NUM(6, 0xa0, "gpa6", 0x14, 0x18, 20),
-+	GS101_PIN_BANK_EINTW_NUM(8, 0xc0, "gpa7", 0x18, 0x20, 26),
-+	GS101_PIN_BANK_EINTW_NUM(4, 0xe0, "gpa8", 0x1c, 0x28, 34),
-+	GS101_PIN_BANK_EINTW_NUM(7, 0x100, "gpa9", 0x20, 0x2c, 38),
-+	GS101_PIN_BANK_EINTW_NUM(5, 0x120, "gpa10", 0x24, 0x34, 45),
-+};
-+
-+/* pin banks of gs301 pin-controller (CUSTOM_ALIVE) */
-+static const struct samsung_pin_bank_data gs301_pin_custom_alive[] = {
-+	GS101_PIN_BANK_EINTW_NUM(1, 0x0, "gpn0", 0x00, 0x00, 192),
-+	GS101_PIN_BANK_EINTW_NUM(1, 0x20, "gpn1", 0x04, 0x04, 193),
-+	GS101_PIN_BANK_EINTW_NUM(1, 0x40, "gpn2", 0x08, 0x08, 194),
-+	GS101_PIN_BANK_EINTW_NUM(1, 0x60, "gpn3", 0x0c, 0x0c, 195),
-+	GS101_PIN_BANK_EINTW_NUM(1, 0x80, "gpn4", 0x10, 0x10, 196),
-+	GS101_PIN_BANK_EINTW_NUM(1, 0xa0, "gpn5", 0x14, 0x14, 197),
-+	GS101_PIN_BANK_EINTW_NUM(1, 0xc0, "gpn6", 0x18, 0x18, 198),
-+	GS101_PIN_BANK_EINTW_NUM(1, 0xe0, "gpn7", 0x1c, 0x1c, 199),
-+	GS101_PIN_BANK_EINTW_NUM(1, 0x100, "gpn8", 0x20, 0x20, 200),
-+	GS101_PIN_BANK_EINTW_NUM(1, 0x120, "gpn9", 0x24, 0x24, 201),
-+};
-+
-+/* pin banks of gs301 pin-controller (FAR_ALIVE) */
-+static const struct samsung_pin_bank_data gs301_pin_far_alive[] = {
-+	GS101_PIN_BANK_EINTW_NUM(8, 0x0, "gpa5", 0x00, 0x00, 50),
-+};
-+
-+/* pin banks of gs301 pin-controller (GSACORE0) */
-+static const struct samsung_pin_bank_data gs301_pin_gsacore0[] = {
-+	GS101_PIN_BANK_EINTG(2, 0x0, "gps0", 0x00, 0x00),
-+};
-+
-+/* pin banks of gs301 pin-controller (GSACORE1) */
-+static const struct samsung_pin_bank_data gs301_pin_gsacore1[] = {
-+	GS101_PIN_BANK_EINTG(4, 0x0, "gps1", 0x00, 0x00),
-+};
-+
-+/* pin banks of gs301 pin-controller (GSACORE2) */
-+static const struct samsung_pin_bank_data gs301_pin_gsacore2[] = {
-+	GS101_PIN_BANK_EINTG(4, 0x0, "gps2", 0x00, 0x00),
-+};
-+
-+/* pin banks of gs301 pin-controller (GSACORE3) */
-+static const struct samsung_pin_bank_data gs301_pin_gsacore3[] = {
-+	GS101_PIN_BANK_EINTG(3, 0x0, "gps3", 0x00, 0x00),
-+};
-+
-+/* pin banks of gs301 pin-controller (GSACTRL) */
-+static const struct samsung_pin_bank_data gs301_pin_gsactrl[] = {
-+	GS101_PIN_BANK_EINTW(4, 0x0, "gps4", 0x00, 0x00),
-+};
-+
-+/* pin banks of gs301 pin-controller (PERIC0) */
-+static const struct samsung_pin_bank_data gs301_pin_peric0[] = {
-+	GS101_PIN_BANK_EINTG(5, 0x0, "gpp0", 0x00, 0x00),
-+	GS101_PIN_BANK_EINTG(4, 0x20, "gpp1", 0x04, 0x08),
-+	GS101_PIN_BANK_EINTG(4, 0x40, "gpp2", 0x08, 0x0c),
-+	GS101_PIN_BANK_EINTG(2, 0x60, "gpp3", 0x0c, 0x10),
-+	GS101_PIN_BANK_EINTG(4, 0x80, "gpp4", 0x10, 0x14),
-+	GS101_PIN_BANK_EINTG(2, 0xa0, "gpp5", 0x14, 0x18),
-+	GS101_PIN_BANK_EINTG(4, 0xc0, "gpp6", 0x18, 0x1c),
-+	GS101_PIN_BANK_EINTG(2, 0xe0, "gpp7", 0x1c, 0x20),
-+	GS101_PIN_BANK_EINTG(4, 0x100, "gpp8", 0x20, 0x24),
-+	GS101_PIN_BANK_EINTG(2, 0x120, "gpp9", 0x24, 0x28),
-+	GS101_PIN_BANK_EINTG(4, 0x140, "gpp10", 0x28, 0x2c),
-+	GS101_PIN_BANK_EINTG(2, 0x160, "gpp11", 0x2c, 0x30),
-+	GS101_PIN_BANK_EINTG(4, 0x180, "gpp12", 0x30, 0x34),
-+	GS101_PIN_BANK_EINTG(2, 0x1a0, "gpp13", 0x34, 0x38),
-+	GS101_PIN_BANK_EINTG(2, 0x1c0, "gpp14", 0x38, 0x3c),
-+	GS101_PIN_BANK_EINTG(2, 0x1e0, "gpp15", 0x3c, 0x40),
-+	GS101_PIN_BANK_EINTG(2, 0x200, "gpp17", 0x40, 0x44),
-+	GS101_PIN_BANK_EINTG(4, 0x220, "gpp16", 0x44, 0x48),
-+};
-+
-+/* pin banks of gs301 pin-controller (PERIC1) */
-+static const struct samsung_pin_bank_data gs301_pin_peric1[] = {
-+	GS101_PIN_BANK_EINTG(8, 0x0, "gpp19", 0x00, 0x00),
-+	GS101_PIN_BANK_EINTG(4, 0x20, "gpp20", 0x04, 0x08),
-+	GS101_PIN_BANK_EINTG(8, 0x40, "gpp21", 0x08, 0x0c),
-+	GS101_PIN_BANK_EINTG(4, 0x60, "gpp24", 0x0c, 0x14),
-+	GS101_PIN_BANK_EINTG(4, 0x80, "gpp22", 0x10, 0x18),
-+	GS101_PIN_BANK_EINTG(4, 0xa0, "gpp23", 0x14, 0x1c),
-+};
-+
-+/* pin banks of gs301 pin-controller (HSI1) */
-+static const struct samsung_pin_bank_data gs301_pin_hsi1[] = {
-+	GS101_PIN_BANK_EINTG(4, 0x0, "gph0", 0x00, 0x00),
-+	GS101_PIN_BANK_EINTG(8, 0x20, "gph1", 0x04, 0x04),
-+	GS101_PIN_BANK_EINTG(4, 0x40, "gph2", 0x08, 0x0c),
-+};
-+
-+/* pin banks of gs301 pin-controller (HSI2) */
-+static const struct samsung_pin_bank_data gs301_pin_hsi2[] = {
-+	GS101_PIN_BANK_EINTG(6, 0x0, "gph3", 0x00, 0x00),
-+	GS101_PIN_BANK_EINTG(7, 0x20, "gph4", 0x04, 0x08),
-+};
-+
-+/* pin banks of gs301 pin-controller (HSI2UFS) */
-+static const struct samsung_pin_bank_data gs301_pin_hsi2ufs[] = {
-+	GS101_PIN_BANK_EINTG(2, 0x0, "gph5", 0x00, 0x00),
-+};
-+
-+static const struct samsung_pin_ctrl gs301_pin_ctrl[] __initconst = {
-+	{
-+		/* pin banks of gs301 pin-controller (ALIVE) */
-+		.pin_banks	= gs301_pin_alive,
-+		.nr_banks	= ARRAY_SIZE(gs301_pin_alive),
-+		.eint_wkup_init = exynos_eint_wkup_init,
-+		.suspend	= gs101_pinctrl_suspend,
-+		.resume		= gs101_pinctrl_resume,
-+		.retention_data = &no_retention_data,
-+	}, {
-+		/* pin banks of gs301 pin-controller (CUSTOM_ALIVE) */
-+		.pin_banks	= gs301_pin_custom_alive,
-+		.nr_banks	= ARRAY_SIZE(gs301_pin_custom_alive),
-+		.eint_wkup_init = exynos_eint_wkup_init,
-+		.suspend	= gs101_pinctrl_suspend,
-+		.resume		= gs101_pinctrl_resume,
-+		.retention_data = &no_retention_data,
-+	}, {
-+		/* pin banks of gs301 pin-controller (FAR_ALIVE) */
-+		.pin_banks	= gs301_pin_far_alive,
-+		.nr_banks	= ARRAY_SIZE(gs301_pin_far_alive),
-+		.eint_wkup_init = exynos_eint_wkup_init,
-+		.suspend	= gs101_pinctrl_suspend,
-+		.resume		= gs101_pinctrl_resume,
-+		.retention_data = &no_retention_data,
-+	}, {
-+		/* pin banks of gs301 pin-controller (GSACORE0) */
-+		.pin_banks	= gs301_pin_gsacore0,
-+		.nr_banks	= ARRAY_SIZE(gs301_pin_gsacore0),
-+	}, {
-+		/* pin banks of gs301 pin-controller (GSACORE1) */
-+		.pin_banks	= gs301_pin_gsacore1,
-+		.nr_banks	= ARRAY_SIZE(gs301_pin_gsacore1),
-+	}, {
-+		/* pin banks of gs301 pin-controller (GSACORE2) */
-+		.pin_banks	= gs301_pin_gsacore2,
-+		.nr_banks	= ARRAY_SIZE(gs301_pin_gsacore2),
-+	}, {
-+		/* pin banks of gs301 pin-controller (GSACORE3) */
-+		.pin_banks	= gs301_pin_gsacore3,
-+		.nr_banks	= ARRAY_SIZE(gs301_pin_gsacore3),
-+	}, {
-+		/* pin banks of gs301 pin-controller (GSACTRL) */
-+		.pin_banks	= gs301_pin_gsactrl,
-+		.nr_banks	= ARRAY_SIZE(gs301_pin_gsactrl),
-+	}, {
-+		/* pin banks of gs301 pin-controller (PERIC0) */
-+		.pin_banks	= gs301_pin_peric0,
-+		.nr_banks	= ARRAY_SIZE(gs301_pin_peric0),
-+		.eint_gpio_init = exynos_eint_gpio_init,
-+		.suspend	= gs101_pinctrl_suspend,
-+		.resume		= gs101_pinctrl_resume,
-+	}, {
-+		/* pin banks of gs301 pin-controller (PERIC1) */
-+		.pin_banks	= gs301_pin_peric1,
-+		.nr_banks	= ARRAY_SIZE(gs301_pin_peric1),
-+		.eint_gpio_init = exynos_eint_gpio_init,
-+		.suspend	= gs101_pinctrl_suspend,
-+		.resume		= gs101_pinctrl_resume,
-+	}, {
-+		/* pin banks of gs301 pin-controller (HSI1) */
-+		.pin_banks	= gs301_pin_hsi1,
-+		.nr_banks	= ARRAY_SIZE(gs301_pin_hsi1),
-+		.eint_gpio_init = exynos_eint_gpio_init,
-+		.suspend	= gs101_pinctrl_suspend,
-+		.resume		= gs101_pinctrl_resume,
-+	}, {
-+		/* pin banks of gs301 pin-controller (HSI2) */
-+		.pin_banks	= gs301_pin_hsi2,
-+		.nr_banks	= ARRAY_SIZE(gs301_pin_hsi2),
-+		.eint_gpio_init = exynos_eint_gpio_init,
-+		.suspend	= gs101_pinctrl_suspend,
-+		.resume		= gs101_pinctrl_resume,
-+	}, {
-+		/* pin banks of gs301 pin-controller (HSI2UFS) */
-+		.pin_banks	= gs301_pin_hsi2ufs,
-+		.nr_banks	= ARRAY_SIZE(gs301_pin_hsi2ufs),
-+		.eint_gpio_init = exynos_eint_gpio_init,
-+		.suspend	= gs101_pinctrl_suspend,
-+		.resume		= gs101_pinctrl_resume,
-+	},
-+};
-+
-+const struct samsung_pinctrl_of_match_data gs301_of_data __initconst = {
-+	.ctrl		= gs301_pin_ctrl,
-+	.num_ctrl	= ARRAY_SIZE(gs301_pin_ctrl),
-+	.syscore_pm	= true,
-+};
-+
- /* pin banks of artpec8 pin-controller (FSYS0) */
- static const struct samsung_pin_bank_data artpec8_pin_banks0[] __initconst = {
- 	ARTPEC_PIN_BANK_EINTG(5, 0x000, "gpf0", 0x00),
-diff --git a/drivers/pinctrl/samsung/pinctrl-exynos.c b/drivers/pinctrl/samsung/pinctrl-exynos.c
-index 61ecd2aac25a..91a5b6a473d6 100644
---- a/drivers/pinctrl/samsung/pinctrl-exynos.c
-+++ b/drivers/pinctrl/samsung/pinctrl-exynos.c
-@@ -619,10 +619,32 @@ static const struct exynos_irq_chip gs101_wkup_irq_chip __initconst = {
- 	.set_eint_wakeup_mask = gs101_pinctrl_set_eint_wakeup_mask,
- };
- 
-+/* The firmware refuses writes to the third mask register, which has no pins */
-+static const struct exynos_irq_chip gs301_wkup_irq_chip __initconst = {
-+	.chip = {
-+		.name = "gs301_wkup_irq_chip",
-+		.irq_unmask = exynos_irq_unmask,
-+		.irq_mask = exynos_irq_mask,
-+		.irq_ack = exynos_irq_ack,
-+		.irq_set_type = exynos_irq_set_type,
-+		.irq_set_wake = gs101_wkup_irq_set_wake,
-+		.irq_request_resources = exynos_irq_request_resources,
-+		.irq_release_resources = exynos_irq_release_resources,
-+	},
-+	.eint_con = EXYNOS7_WKUP_ECON_OFFSET,
-+	.eint_mask = EXYNOS7_WKUP_EMASK_OFFSET,
-+	.eint_pend = EXYNOS7_WKUP_EPEND_OFFSET,
-+	.eint_num_wakeup_reg = 2,
-+	.eint_wake_mask_reg = GS101_EINT_WAKEUP_MASK,
-+	.set_eint_wakeup_mask = gs101_pinctrl_set_eint_wakeup_mask,
-+};
-+
- /* list of external wakeup controllers supported */
- static const struct of_device_id exynos_wkup_irq_ids[] = {
- 	{ .compatible = "google,gs101-wakeup-eint",
- 			.data = &gs101_wkup_irq_chip },
-+	{ .compatible = "google,gs301-wakeup-eint",
-+			.data = &gs301_wkup_irq_chip },
- 	{ .compatible = "samsung,s5pv210-wakeup-eint",
- 			.data = &s5pv210_wkup_irq_chip },
- 	{ .compatible = "samsung,exynos4210-wakeup-eint",
-diff --git a/drivers/pinctrl/samsung/pinctrl-samsung.c b/drivers/pinctrl/samsung/pinctrl-samsung.c
-index db90c17ffc02..7f81b875be11 100644
---- a/drivers/pinctrl/samsung/pinctrl-samsung.c
-+++ b/drivers/pinctrl/samsung/pinctrl-samsung.c
-@@ -1450,6 +1450,8 @@ static const struct of_device_id samsung_pinctrl_dt_match[] = {
- 		.data = &artpec9_of_data },
- 	{ .compatible = "google,gs101-pinctrl",
- 		.data = &gs101_of_data },
-+	{ .compatible = "google,gs301-pinctrl",
-+		.data = &gs301_of_data },
- 	{ .compatible = "samsung,exynos2200-pinctrl",
- 		.data = &exynos2200_of_data },
- 	{ .compatible = "samsung,exynos5433-pinctrl",
-diff --git a/drivers/pinctrl/samsung/pinctrl-samsung.h b/drivers/pinctrl/samsung/pinctrl-samsung.h
-index 58a546853c2c..f3eb710754c6 100644
---- a/drivers/pinctrl/samsung/pinctrl-samsung.h
-+++ b/drivers/pinctrl/samsung/pinctrl-samsung.h
-@@ -413,6 +413,7 @@ extern const struct samsung_pinctrl_of_match_data exynosautov9_of_data;
- extern const struct samsung_pinctrl_of_match_data exynosautov920_of_data;
- extern const struct samsung_pinctrl_of_match_data fsd_of_data;
- extern const struct samsung_pinctrl_of_match_data gs101_of_data;
-+extern const struct samsung_pinctrl_of_match_data gs301_of_data;
- extern const struct samsung_pinctrl_of_match_data s3c64xx_of_data;
- extern const struct samsung_pinctrl_of_match_data s5pv210_of_data;
- 
--- 
-2.98.0
+We've known for a long time that lockref isn't just a scaling bottleneck
+but also that it is easy to overflow. Both points recently came up
+again:
 
+- The reference count of a dentry is an int that shares a 64-bit word
+  with ->d_lock. On a machine with enough memory it is possible to take
+  2^32 references to the same dentry. At that point the count is back
+  where it started while all of the references are still held and the
+  dentry gets freed while it is still in use.
+
+- A reference is taken and dropped with a cmpxchg loop on the whole word
+  which only works as long as ->d_lock isn't held. As soon as someone
+  takes ->d_lock everyone who wants a reference or wants to drop one has
+  to take ->d_lock as well.
+
+So this switches dentries to a reference count based on what I did for
+file_ref. file_ref scales well and has held up well. It even has a
+formal model attached to it. Same as for this reference count here. The
+count is an atomic_long_t next to ->d_lock. A get is an unconditional
+increment and a put an unconditional decrement and both only look at the
+result afterwards. Neither of them looks at ->d_lock anymore. On 64-bit
+the count can't overflow anymore. struct dentry stays at 192 bytes
+because d_time is gone.
+
+It's file_ref for dentries with one addition. The dcache relied on
+->d_lock keeping the count stable and that's gone. What ->d_lock still
+guarantees is that a dentry can't die while you hold it. A caller that
+needs more than that sets D_COUNT_NEED_LOCK with ->d_lock held. While
+the bit is set a task that doesn't hold a reference yet has to take
+->d_lock to get one and a put that drops the last reference takes
+->d_lock as well. Other gets and puts don't care. Only a few places need
+that. Filesystems use d_lock_users() and d_unlock_users() for it.
+
+I've been testing this on AMD EPYC 9754 with 256 CPUs, Intel Xeon
+6975P-C with 192 CPUs and Graviton4 with 192 CPUs. Here is how many
+times faster than lockref this is with one process per CPU on the same
+file or directory:
+
+                                 EPYC 9754   Xeon 6975P-C   Graviton4
+  stat()                              2.0x           3.2x        1.7x
+  open(O_PATH), close()               2.1x           4.1x        1.5x
+  open(), close()                     1.3x           1.9x        1.1x
+  stat() next to create+unlink        2.2x           3.9x        1.7x
+  stress-ng chdir                     1.7x           4.2x        2.0x
+
+Processes that each call stat() on a file of their own and a single
+process don't change or get slightly faster. The merge message has all
+of the numbers.
+
+This also fixes a bug in nfs. d_time isn't initialized when a dentry is
+allocated so a name could keep pointing to the wrong inode until the
+directory changed again (cf. [1]).
+
+[1]: https://lore.kernel.org/r/20261213124433.1477416-1-dan.aloni@vastdata.com
+
+There should be a separate stable fix for that backported.
+
+/* Testing */
+
+No build failures or warnings were observed.
+
+/* Conflicts */
+
+Merge conflicts with mainline
+=============================
+
+No known conflicts.
+
+Merge conflicts with other trees
+================================
+
+No known conflicts.
+
+The following changes since commit 64d0b2eb8742862beb59c400a33fafcf924f1165:
+
+  Merge branch 'wait-tail-only' (2026-12-20 21:57:23 -0800)
+
+are available in the Git repository at:
+
+  git@gitolite.kernel.org:pub/scm/linux/kernel/git/vfs/vfs tags/vfs-7.5-rc1.dentry.atomic.refcount
+
+for you to fetch changes up to c4036a98a2f89219e8cdad627e5532ff7fd45fbd:
+
+  Merge patch series "dcache: scale the reference count" (2026-12-29 20:51:50 +0100)
+
+----------------------------------------------------------------
+vfs-7.5-rc1.dentry.atomic.refcount
+
+Please consider pulling these changes from the signed vfs-7.5-rc1.dentry.atomic.refcount tag.
+
+Thanks!
+Christian
+
+----------------------------------------------------------------
+Christian Brauner (30):
+      vboxsf: set the timestamp of the root dentry
+      kernfs: store the directory revision in d_fsdata
+      cgroup: update outdated comment about d_fsdata
+      vboxsf: store the dentry timestamp in d_fsdata
+      nfs: don't set a verifier on root dentries
+      nfs: block revalidation with DCACHE_PRIVATE
+      nfs: add helpers for the data in d_fsdata
+      nfs: bump the directory cookie in steps of four
+      nfs: store the directory verifier in d_fsdata
+      Documentation: filesystems: stop mentioning d_time
+      dcache: remove d_time
+      dcache: move the locked part of fast_dput() out of line
+      dcache: add dget_not_dead()
+      dcache: use dget_not_dead() in dget_alias_ilocked()
+      dcache: use dget_dlock() where references are taken by hand
+      dcache: let d_count() return the number of references
+      dcache: use d_count() to read the reference count
+      dcache: add d_dead() and d_idle()
+      dcache: use dget_not_dead() in dget_parent()
+      dcache: split dentry_unlink_inode()
+      dcache: add d_lock_users() and d_unlock_users()
+      afs: use d_lock_users() in afs_unlink() and afs_rename()
+      ovl: use d_lock_users() in ovl_lookup_positive_unlocked()
+      fuse: use d_lock_users() in fuse_dentry_tree_work()
+      smb: use d_lock_users() in __cifs_unlink()
+      nfs: use d_lock_users() in nfs_unlink() and nfs_rename()
+      erofs: add missing lockref include
+      dcache: switch to an atomic reference count
+      dcache: don't take rcu_read_lock() in fast_dput()
+      Merge patch series "dcache: scale the reference count"
+
+ Documentation/filesystems/fuse/fuse-caches.rst |   8 +-
+ Documentation/filesystems/orangefs.rst         |   4 +-
+ Documentation/filesystems/path-lookup.rst      |  21 +-
+ Documentation/filesystems/porting.rst          |  29 ++
+ fs/afs/dir.c                                   |  15 +-
+ fs/autofs/root.c                               |   2 +-
+ fs/ceph/dir.c                                  |   8 +-
+ fs/ceph/inode.c                                |   2 +-
+ fs/ceph/mds_client.c                           |   6 +-
+ fs/configfs/dir.c                              |   2 +-
+ fs/dcache.c                                    | 356 ++++++++++++++++++-------
+ fs/erofs/zdata.c                               |   1 +
+ fs/fuse/dir.c                                  |   4 +-
+ fs/kernfs/kernfs-internal.h                    |  10 +-
+ fs/libfs.c                                     |   4 +-
+ fs/namei.c                                     |   6 +-
+ fs/nfs/dir.c                                   | 209 ++++++++++-----
+ fs/nfs/getroot.c                               |   5 +-
+ fs/nfs/internal.h                              |  74 +++++
+ fs/nfs/namespace.c                             |   2 +-
+ fs/nfs/unlink.c                                |  54 +++-
+ fs/orangefs/namei.c                            |   2 +-
+ fs/overlayfs/namei.c                           |   7 +-
+ fs/smb/client/inode.c                          |   6 +-
+ fs/vboxsf/dir.c                                |   2 +-
+ fs/vboxsf/super.c                              |   1 +
+ fs/vboxsf/utils.c                              |   5 +-
+ fs/vboxsf/vfsmod.h                             |  16 ++
+ include/linux/cgroup-defs.h                    |   6 +-
+ include/linux/dcache.h                         | 298 ++++++++++++++++++---
+ include/linux/nfs_fs.h                         |   6 +-
+ include/linux/nfs_xdr.h                        |   2 +
+ 32 files changed, 900 insertions(+), 273 deletions(-)
