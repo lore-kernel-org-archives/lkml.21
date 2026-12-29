@@ -1,96 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798521460;
-	b=1q7+JmpEqWix8gUtq/ELmjLL9IMoGlDWVmKPiQIui907EF69S+FHBDZghxVlvq+rByl2
-	 XH62pRmSP0w+LixkJi4sQJlH90P1JPPvkFkejBpzV5t0ODdpZE5xgAgaJZMAn5Eo05f2w
-	 5lRy61dhDZcjpdlu07wlaGP7rI4zRgPuvZdQHj2EPsYt1RHBlZ2bSNAoD5Sx6ievciNRn
-	 tmwYUqr7C3q38/2C0xAx0XuL9TUf2f73jUZmBHujfin1NZf97xJyjQ1W9vJh0wU6c45RE
-	 6kN4urtbpOPNHX5R9GgZCscrMSb7jp4RFzcQ1PqM9FTABGNWIUaj7iSlMOumLvtrdKg==
+	t=1798521473;
+	b=mNUwHooi3A5UCQVqgowsy9gbeKUA1FjkTG+wGKBFMhAg0rI1DdsO4q+invDS9YbKYf2a
+	 z4suY2SyVjwaXQMU7TpL8MYpSg5PvaF7ofowM6G/3GlEjmnoXDM/8zRCxWinWb0FDsLjq
+	 8Rgycl/X+QeaEbswnnVBo2R+IblsZShCAmpoFBHOrUxkLM54y9Nz7lRW1Cqd757mJM43H
+	 i2fh2brUb2NEZMsfS6Foaokiwt6A0Vbr26u13yaVofQ9JozMSjULgYiwcqbs430261h8p
+	 N6Q12yCsb+DW98AVdXZ2xQC9FegmJK6xwk1c3XLcn1Wub2B0q8FfdrJYdTIixu3dp7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798521460;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798521473;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=lB9tvqG4YN+JD3LemvT292xXmk/Q4tpujc6B+rnao1k=;
-	b=XrGR9ejzaADYxoX5y5nm/40qzZmv7KzEQdabZp7sUmQkDbqBC2pz7t7swWZtOCYhwO/h
-	 nTrkP1BQFR0wUlhIe8LpAx9OF108wx4+T9ZfaTHaO9fODP9X/a23X3FSgUkt7DTSfM4LZ
-	 yNsDq8edq7wzhEI4IuCrTNR972dloDMniVF/byZdnrljCvy9G7AKoeFvURLBcBzjgUXLb
-	 2yVKR10gxeM+0dE2/dKPDliNUrD8CMjri4jMOaTmJBOWOLsuPix4eWAPEd7Hb6/FZlIxA
-	 uMwOhOsAgJFBpir1YtbV62tnnaRSHL6dE7xBMT1QB1vO1P72hyNpOk5qZqI2ED9RN5Q==
+	bh=j64oL2ZFNUXABTqQmCLrtge7vBQBUY4XqSoh+HxR5R4=;
+	b=gOtbmB1RuUoV8RIjdCU7ACzNO0fXr8vP20s/Jt1deMnaT0nsFAJyWa+kAE1Bd57GZAax
+	 LqtXbEfwyJfPDVzPZ1pAVmbybgd2LeLBgolchppcJ8Kf923UwLuLFvnPf1zseo6goCCtE
+	 sahbnYc1wSryHgk2YTxv1clhyTFDLv9DiFlXQx2N41KBZExc4/zfihzG70LEXifJJNHQi
+	 U45Fre2YdmceyM83nn838P/eaYL41CT8U8mM1hOU4suMlsCdp7mT5EEZjOjI7tpNFA2fU
+	 TrPxzvX5CIYrBHpy0o4er2GaSXEER4tirfHZnfRRLEaZsCgH9mlJChsDvct6qs2v1CQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Of7WPyIa;
-	arc=none smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wMNVB5cC;
+	arc=none smtp.remote-ip=209.85.167.54
+Received: from mail-lf1-f54.google.com (mail-lf1-f54.google.com [209.85.167.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8CA0606A330
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 05:17:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8CA0606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B2A4606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 05:17:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B2A4606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Of7WPyIa
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce47a0fa3b2so204937a12.3
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 21:17:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wMNVB5cC
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c5d07c20a7so2830052e87.1
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 21:17:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798521459; x=1799126259; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798521471; x=1799126271; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lB9tvqG4YN+JD3LemvT292xXmk/Q4tpujc6B+rnao1k=;
-        b=Of7WPyIa+tL2g/Htg++EJ+j7iWDBD1nNAsnF6wNmhCcBQTx66+3Z2EHLlkyX2M6ssB
-         bvRL8OhVGeBh6KS4FbmJvqcHX3D2FVoSZULwxjB0NTZedzbGQu1BlcY7xzUVwxBzqMLE
-         c8d08RxKmclftU1JlE7KK4iqgmttUPO/Pkat46zZEMW0vcZnhPDzUtOkULvBnMcI5VIB
-         JTrO+ooDN5sKeDr2aiFj6pJSBImFaDdE5jqgZHlWEalFodSV5i5lC/9Bygh0w02SZdND
-         HAdbBIUSJZTRus/++y8NJ5OV531VrQ7S2XWnyfdNt3T0hDh2nOUYO6zyGgWCXeEMEJyb
-         1dQA==
+        bh=j64oL2ZFNUXABTqQmCLrtge7vBQBUY4XqSoh+HxR5R4=;
+        b=wMNVB5cCL2DmaCzRnZu45lB9f7a3idN0YSQ347Uc5Hk/HXTWyWPyJncRPexsuWFBov
+         WMJDqvquNnzUvdeYsqFhqGq2HNd+Le4Fhd1OlhW5c01tDGX/YdnHorv6tKv4r+gaWOqQ
+         wKafQRS2h6aDMVlG9h0ncaLBTZSoCCJMiy1Tdh9JZpIvHFgHu2CtXvj/LH9I6MN6m9Zu
+         P1+cp4FX95NsMLaZ3y0cwFf4fphNuBoRDgiyDGZ0vnuYU9jnaas9uKECNOV4mzG9NbO1
+         CkbAIYgVX51tHpmq+qSS9pdQPpc1n8cwgEQ/ydRGMv3ui89Dl/Z5nfQCgobA9j7iwO2c
+         wyZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798521459; x=1799126259;
+        d=1e100.net; s=20260707; t=1798521471; x=1799126271;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lB9tvqG4YN+JD3LemvT292xXmk/Q4tpujc6B+rnao1k=;
-        b=cz/PNRqE4OtY2sP2kgO9gKLkJyM6Q17VUhkuQ2/xKg+nB4KiEYEil7wRjTXp0JgqDy
-         jcUbNwsICJvc6hhUBGfoAW5ZWLINn3SVT9BSlE6VJA02h21fp1di4jN98A7GUKtMdAbX
-         3ENu3gn1A17oOYadqp56mU+INvlXwRUEMebWdbGLF0vE9O37b2h1rOSIxH5Kt8EGRIvL
-         pRqHqyk4taMsEn/7q/FHAuCYM2yFGX5oRTXpUHPSqYlW23eam2uiT+buQi2ePveTCsY9
-         YtMeTqMqN3gKW8EMkuFaXiMzkHfx+fWjwxYx5evRt0VQHA9WgyKHZTPrQtMsQWzScx+J
-         IaRg==
-X-Forwarded-Encrypted: i=1; AL+hErGSCSlARLomFG++u3F9gZi6ZhyLC90+KUZKvFjixdYZcYN2c7X88mKtNnC8A4BAoVaJEYNxuFWqW7e/yPM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEwVnI74bIaGojAJ3MJzaVOOzpT7HlZWfo0xjkQI58CzZlZXd2d
-	JsKxWyGVZ2XcMREKbjB0jbuRoVcHSUuk8AmrTsWc90JVGjjcPuFbDKSP
-X-Gm-Gg: AZFdTZdHVzhzg9nAllB/SCCvNjhJMkitttazrE9/yCKD+0f1jvI3gWLGX+NJWji89Bi
-	yBD+i6woUSi/KGUa1dFsfrkuuObqMgHJQN7iqY/Qv2MnDg9PqszSIIHro2cyJvHmRBpgqtYUTfd
-	0CSN6KHe66ndcnvBGFCXVIW5LzuIU8uyIpJMGeSN2Z0kbDfeSBgzelVrWx+UGot90EyjWGGBM19
-	eGaCkLurjdiG2HbfXtSOTs9E+GIABl5mmehJZD+9t/3fCH5MWrc4OM05tL1glJYeuGs24D8Fmp9
-	Yg240M6ZFZsPnpF7+812k3UsnxevV/vJtNgdQkdTRnzu/g5KU4EaI2Kn8s+5b8LVFJLmjYO9VVq
-	hiFywYEK2d/ik80so/kahuuXw0EY0wzTcqgZGxdJjd+fXnGy+LxGe9x3R9At+Ivju02Fqk6A1xH
-	rWQR4xgwuQDllZx4QhhXlaLDKNfUXv64E/N5cNINuE7eNuTs17xWB6yQPyBZWS3Sec7xdkkM60c
-	/nAcPWbESkufD4TJbDx+Upq1WmtkAseEpykdsL06ma/CuBZ2FF0qlN6KauMsOTyF0KfWtFU8sbD
-	ghSnSwRn71Hq2BMy2vLO+7JYQLaZj2O0gkUzTnRMRKOXhFbNAoEDJ74CVC9Bww==
-X-Received: by 2002:a17:90b:1b0e:b0:3bb:c9da:5225 with SMTP id 98e67ed59e1d1-3bbc9da546cmr29042256a91.5.1798521459068;
-        Mon, 28 Dec 2026 21:17:39 -0800 (PST)
-Received: from gmail.com ([219.142.237.12])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bba0b0f367sm41223602a91.4.2026.12.28.21.17.31
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 28 Dec 2026 21:17:38 -0800 (PST)
-From: Ziyu Zhang <ziyuzhang201@gmail.com>
-To: Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"K . Y . Srinivasan" <kys@microsoft.com>,
-	linux-hyperv@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	baijiaju1990@gmail.com,
-	Ziyu Zhang <ziyuzhang201@gmail.com>
-Subject: [PATCH] Drivers: hv: vmbus: Avoid channel_mutex deadlock during GPADL teardown
-Date: Tue, 29 Dec 2026 13:17:22 +0800
-Message-Id: <20261229051722.47042-1-ziyuzhang201@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+        bh=j64oL2ZFNUXABTqQmCLrtge7vBQBUY4XqSoh+HxR5R4=;
+        b=lFcRiwYzOZZjwSLSpMewNEuBHB/n/JrE0B0zAnMtKZHsyyVk00JMIUbLXg1mpTexCZ
+         zyTiXd2qZ1KWmSvrpDM18y+d/xgb8EZijMWbFJAaixxf8Fg0Z5e+9TJC3PO1RhOI/WY9
+         H488oc5mW1cXucexGQJPL19JAwMk2SNaHBZPYpMkRsZ+0fyTn+ZUzWoyDebiOFKdnk0p
+         n4mV03E7uls+PhaXnavX8D0DFS+CGa1AD5os8ufMrXnQDLguW8WaQ1xEzeBTJLfwmnpS
+         bB2N0HcxVljcZeEqZQe3eiyRcnCNZVyzJ011CvbQEJT1DxSlz0hmdtpfSRsskzgCUY7j
+         fq7g==
+X-Forwarded-Encrypted: i=1; AL+hErEbRvA6ewLwR5FdPqmdE358UsjAoOE217FRpmZ4L4Q5wx/vc/kKNu4C6ouhWxBU1nvivyRvrl2H+TdNDjo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFFadlWdikCMseGqgW5t/Pg7eu0xpnE0tqZO7sMPfXpnQ3WodQ5
+	TiDAztj5mquSk79kkMn+9yDFq4unIiD21yqui1aet3HHMlfosCYB9+WGnl/JTUj7
+X-Gm-Gg: AZFdTZfVNqGrvQlcIdfbg/XjQ+auBqGtLrQRO2dtXkhD8fnOp09lTI/qrtOi+6h8uC3
+	WmGD0E/y2Z9CDiZ8XHdNHtmfZZ5KjLAJQRpX2N61WwRL5NdYC9SyYbjLYpVzo4d5RnPIk4aDnVn
+	GzvE3Ti5kQNy2yBtYjP1Q2e9BCZH5EQgA9XNcVQeiwXTUarP4aFU/9aMctWF1aH/G175UW5lTKj
+	TIx6iikSCG8FfbR57ANN39eJunUZLL+It/zdCqyDcbcYNTninApCaKvu+J3qr+JSSe/Gog6YwE0
+	fM/O8O1V2FIKjBK8oJ+uey5JMY8EGbb1q8LouApwHNA8IBGlMcpt/jFJVBmRfzmjDxDANqIxG63
+	4TqG1oFORrmalqsKo9JEOzVCQQmSGzJLrKKUASJFmEfvHQI8n+5K1H77JlhkuGfGN01FKsfzQow
+	3gR5mDrCV3HCV+AsWyuygZOo7TxcM19Il3LaryEUg+rmVsBqLj+y55beuNsEIzb9qcTsp9ThAWj
+	p5dHVRqCn5UUlj/f0vP+FehqRI5V0FBTMEw0/XlJo8kc9j8wqI+LnLkCH5tFbE7T2kJKlfu9Rha
+	g+kwAhgkLT7rG/JcGjIikGokISb1qhMFmklKAg9eoRJy6/v3Nys+5vrjTayRI9+5O2br
+X-Received: by 2002:a05:6512:2381:b0:5c5:cee9:34bf with SMTP id 2adb3069b0e04-5c5cee937a9mr3044543e87.44.1798521471159;
+        Mon, 28 Dec 2026 21:17:51 -0800 (PST)
+Received: from localhost ([185.169.100.78])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5bf512517sm3943563e87.80.2026.12.28.21.17.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 21:17:50 -0800 (PST)
+From: Igor Akhmetshin <i.t.akhmetshin@gmail.com>
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH rtw-next] wifi: rtlwifi: rtl8192ee: load the reserved page from its own buffer
+Date: Tue, 29 Dec 2026 08:17:47 +0300
+Message-ID: <20261229051747.3212-1-i.t.akhmetshin@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,116 +96,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-vmbus_disconnect_ring() holds channel_mutex while waiting for
-CHANNELMSG_GPADL_TORNDOWN. If the host rescinds the channel instead,
-vmbus_rescind_cleanup() must wake the waiter, but the rescind handler
-first needs channel_mutex, resulting in a deadlock:
+When a client connects, the driver loads a page with frames for the
+firmware through the beacon queue. It fills only the frame descriptor, but
+this chip finds a frame through a separate buffer descriptor, and that one
+is left as it was. The page is never loaded, all five attempts of the
+driver fail.
 
-  vmbus_disconnect_ring           vmbus_onoffer_rescind
-  ---------------------           ---------------------
-  mutex_lock(&channel_mutex)
-  vmbus_close_internal()
-    vmbus_teardown_gpadl()
-      wait_for_completion(
-          &info->waitevent)
-                                  mutex_lock(&channel_mutex) /* blocks */
-                                  ...
-                                  vmbus_rescind_cleanup()    /* never */
+After the radio has worked as an access point, the buffer descriptor still
+describes the last beacon. If that beacon was not sent yet, the chip takes
+it, with a length that does not fit and from memory that is already free.
+The transmit DMA then stops (register 0x210 reads 0x6020): the client
+associates, but the key exchange times out, and the queues stay stuck.
 
-send_modifychannel_with_ack() already drops channel_mutex across its
-wait on info->waitevent for the same reason.
+Fill the buffer descriptor too, as for every other frame. RTL8192EE is the
+only chip in rtlwifi with separate buffer descriptors.
 
-Add CHANNEL_CLOSING_STATE and set channel->state to it before sending
-Drop channel_mutex around vmbus_teardown_gpadl(). Introduce
-CHANNEL_CLOSING_STATE to prevent CPU reassignment and concurrent
-sub-channel removal while the mutex is dropped. Wait for any
-in-progress sub-channel rescind before finishing close, and use
-complete_all() to allow repeated waits on rescind_event.
+Tested on a router with an RTL8192EE (big-endian MIPS, Linux 6.18 with
+backported wireless and other rtlwifi changes). The hang comes at random,
+so the state was forced: the OWN bit of the old beacon was set by hand
+before the client connected.
 
-Fixes: 192b2d78722f ("Drivers: hv: vmbus: Fix bugs in rescind handling")
-Signed-off-by: Ziyu Zhang <ziyuzhang201@gmail.com>
+- without the fix the first connection hangs, 0x210 reads 0x6020
+- with the fix 3 of 3 connections work, 0x210 reads 0
+
+In a QEMU model of the chip the page is loaded in 3 of 3 connections with
+the fix and in 0 of 3 without it. On Linux 7.4 this is compile tested only.
+
+Fixes: b1a3bfc97cd9 ("rtlwifi: rtl8192ee: Move driver from staging to the regular tree")
+Signed-off-by: Igor Akhmetshin <i.t.akhmetshin@gmail.com>
 ---
- drivers/hv/channel.c      | 22 +++++++++++++++++++++-
- drivers/hv/channel_mgmt.c |  2 +-
- include/linux/hyperv.h    |  1 +
- 3 files changed, 23 insertions(+), 2 deletions(-)
+ .../net/wireless/realtek/rtlwifi/rtl8192ee/trx.c    | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/hv/channel.c b/drivers/hv/channel.c
-index 997e78182f8d..2abbddf7a1f9 100644
---- a/drivers/hv/channel.c
-+++ b/drivers/hv/channel.c
-@@ -1119,7 +1119,7 @@ static int vmbus_close_internal(struct vmbus_channel *channel)
- 	if (channel->state != CHANNEL_OPENED_STATE)
- 		return -EINVAL;
- 
--	channel->state = CHANNEL_OPEN_STATE;
-+	channel->state = CHANNEL_CLOSING_STATE;
- 
- 	/* Send a closing message */
- 
-@@ -1143,7 +1143,14 @@ static int vmbus_close_internal(struct vmbus_channel *channel)
- 
- 	/* Tear down the gpadl for the channel's ring buffer */
- 	else if (channel->ringbuffer_gpadlhandle.gpadl_handle) {
-+		/*
-+		 * Release channel_mutex while waiting for GPADL_TORNDOWN;
-+		 * otherwise vmbus_onoffer_rescind() could block on it and
-+		 * fail to signal the completion if the channel is rescinded.
-+		 */
-+		mutex_unlock(&vmbus_connection.channel_mutex);
- 		ret = vmbus_teardown_gpadl(channel, &channel->ringbuffer_gpadlhandle);
-+		mutex_lock(&vmbus_connection.channel_mutex);
- 		if (ret) {
- 			pr_err("Close failed: teardown gpadl return %d\n", ret);
- 			/*
-@@ -1153,9 +1160,22 @@ static int vmbus_close_internal(struct vmbus_channel *channel)
- 		}
+diff --git a/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c b/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c
+index 658591b..3f26aa1 100644
+--- a/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c
++++ b/drivers/net/wireless/realtek/rtlwifi/rtl8192ee/trx.c
+@@ -834,6 +834,9 @@ void rtl92ee_tx_fill_cmddesc(struct ieee80211_hw *hw, u8 *pdesc8,
+ {
+ 	struct rtl_priv *rtlpriv = rtl_priv(hw);
+ 	struct rtl_pci *rtlpci = rtl_pcidev(rtl_pcipriv(hw));
++	struct rtl8192_tx_ring *ring = &rtlpci->tx_ring[BEACON_QUEUE];
++	u8 *bd_desc = (u8 *)&ring->buffer_desc[0];
++	u8 temp_one = BEACON_QUEUE;
+ 	u8 fw_queue = QSLT_BEACON;
+ 	dma_addr_t mapping = dma_map_single(&rtlpci->pdev->dev, skb->data,
+ 					    skb->len, DMA_TO_DEVICE);
+@@ -845,7 +848,11 @@ void rtl92ee_tx_fill_cmddesc(struct ieee80211_hw *hw, u8 *pdesc8,
+ 			"DMA mapping error\n");
+ 		return;
  	}
- 
-+	/*
-+	 * If a rescind for a sub-channel is in progress, wait for
-+	 * vmbus_onoffer_rescind() to finish before transitioning to
-+	 * CHANNEL_OPEN_STATE and letting vmbus_disconnect_ring() free it.
+-	clear_pci_tx_desc_content(pdesc, txdesc_len);
++	/* The chip finds the frame through the buffer descriptor. Without this
++	 * it still points to the last beacon that was sent as an AP.
 +	 */
-+	if (channel->primary_channel && channel->rescind_ref) {
-+		mutex_unlock(&vmbus_connection.channel_mutex);
-+		wait_for_completion(&channel->rescind_event);
-+		mutex_lock(&vmbus_connection.channel_mutex);
-+	}
-+
- 	if (!ret)
- 		vmbus_free_requestor(&channel->requestor);
++	rtl92ee_pre_fill_tx_bd_desc(hw, bd_desc, pdesc8, BEACON_QUEUE, skb,
++				    mapping);
  
-+	channel->state = CHANNEL_OPEN_STATE;
+ 	set_tx_desc_offset(pdesc, txdesc_len);
+ 
+@@ -878,6 +885,10 @@ void rtl92ee_tx_fill_cmddesc(struct ieee80211_hw *hw, u8 *pdesc8,
+ 
+ 	set_tx_desc_use_rate(pdesc, 1);
+ 
++	/* flushes the descriptors before the queue is started */
++	dma_wmb();
++	rtl92ee_set_desc(hw, bd_desc, true, HW_DESC_OWN, &temp_one);
 +
- 	return ret;
+ 	RT_PRINT_DATA(rtlpriv, COMP_CMD, DBG_LOUD,
+ 		      "H2C Tx Cmd Content\n", pdesc, txdesc_len);
  }
- 
-diff --git a/drivers/hv/channel_mgmt.c b/drivers/hv/channel_mgmt.c
-index c42def04ac41..ab61a60352b1 100644
---- a/drivers/hv/channel_mgmt.c
-+++ b/drivers/hv/channel_mgmt.c
-@@ -1291,7 +1291,7 @@ static void vmbus_onoffer_rescind(struct vmbus_channel_message_header *hdr)
- 			 */
- 			hv_process_channel_removal(channel);
- 		} else {
--			complete(&channel->rescind_event);
-+			complete_all(&channel->rescind_event);
- 		}
- 		mutex_unlock(&vmbus_connection.channel_mutex);
- 	}
-diff --git a/include/linux/hyperv.h b/include/linux/hyperv.h
-index 2c1cbd56fbcb..29d262503246 100644
---- a/include/linux/hyperv.h
-+++ b/include/linux/hyperv.h
-@@ -723,6 +723,7 @@ enum vmbus_channel_state {
- 	CHANNEL_OPENING_STATE,
- 	CHANNEL_OPEN_STATE,
- 	CHANNEL_OPENED_STATE,
-+	CHANNEL_CLOSING_STATE,
- };
- 
- /*
--- 
-2.34.1
-
