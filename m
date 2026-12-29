@@ -1,102 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798554365;
-	b=usDPkom055ih4pq8M3MTOyqwdjnG1Xm+S/pmbKqiqSGQYydfgMparidOo3UeXX7KnCQq
-	 3ej7dgKvPU4MJCGnX5RT9g+VnPX9NAVPNolLCWThuBLEfrFX3yksRx24V5VCQirNTfm1U
-	 QchGsx8M9ZL+lZBgDeh+bi3An0pDCTjfhaF+VW0EZLf4nQc4vJYeV+eoi8M2X7YAcDd5v
-	 DbGHDSv6bDIBWMEcWUroKhVhYOqCjSIt6ZsT6bYBBrS2dAghrAg1AfoTnynwjWVar1a9+
-	 vmLkBdm4uhZPoopRIgjZ/pXttaRj/FX3AYFu0M1e5Y80csKY8Xb6/zmwDqXT6AX4+iQ==
+	t=1798554565;
+	b=i0EgtPHu8jrfDs5t9OHgnLAaUsuuAldXfISVswWpaIqjnlWpS8CiRud+/8+u6U1hHLZT
+	 xXHmvRgPIgN4iJCj0irAMNQasnpYfANLwvr4L0PC0SCQD/DT2wJ8UZIH0NVclLCQE+bnS
+	 utZEbu7+0CDH371Cvax66qj1aJ+i9tVkcogja2mkM0aYGMGKnESnpSmt2MPF3HHfvWmyH
+	 E68BSjKlquS3UlrB7xgx+tA3NyBjyMtud6Rto/heWMLob0j22Qd5tMVI2JrrV5OvttPLC
+	 xtuoPKud9IWbVjNnDXOtpsHQ+TjUZACkkQVK2JUYlFW5qJE9T4Ya/iXu6scnjPrckww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798554365;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=q2Y6u0BjyoGF5/Ap8YkuGWkgYHamLDB8zv6Rc1kVpzE=;
-	b=Ql+bjjCSn0iGCA5zhlPGQZdVXNBr4DVcKFdyDJHEns4NJNUaM4SqB3Ius5CR/6QzSEb0
-	 QtzewaqoouubTPk5m0aV3jf0d81FKVT9KLpheIbxWAGPnnY9kbb6dzhuvYe84FgmRxdYv
-	 ll5iyF2oopQQNALXReLv4ocET5yZgc4Pj9gwvg3wJ47nHZdlOU9iCbSP6BxSXD9IeUyyT
-	 xhFkJMAjoFneLyRFg3iro55V8nz04XFqnlpzEZS+P/1J++e6cX/C4ndDagTpWoDCR1g6Z
-	 5MzEn3RnmFlAVCHxdj1aZL1o9wgz2eIzOkgv6vlxxOxF+FmhJn9D/4nXwueWzTkknWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798554565;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=WGDjeoI8elgCyDkt1nCPhvy0FCwqIieoACKRtXuttkc=;
+	b=PU8DU4yC4VWylCPVnrC8AjCE4x5jOFJ2kJ8jMshemMAacujNEhtkc1eMNKNmNDw9871+
+	 YsmbKZ2rCTZ/nFTEZUP2NTIq01LVgMsNjtLqhD14juPXmX4CQO6u+aiRENWzCmwX24g9w
+	 wHVyC6rwmxNJKqY2LgYojq+omqf65qGZIgkQfdVbbiJzhf3SVEVFU1XR09D6seqkP9Qpl
+	 qb34sxO5rfLS7+Jt5O/+M4wh/qNvsXicqmmIYSK1WVN+CdH6dQNtdmlbz54/lpTHtebry
+	 YN782voYDxLd7Fft3xUlrGJgou0VriFAabrKHpbFwTh7uQZhz/oEwrJv42kDVNXAKAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WIaUexYQ;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Xu2fdVSp;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3692C606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 14:26:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3692C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36659606A31F;
+	Tue, 29 Dec 2026 14:29:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36659606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WIaUexYQ
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38d1f92f073so3255155eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 06:26:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Xu2fdVSp
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798554363; x=1799159163; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=q2Y6u0BjyoGF5/Ap8YkuGWkgYHamLDB8zv6Rc1kVpzE=;
-        b=WIaUexYQb8DCB/Mkuua7l5NKbo/RfZLeJzeDDBzAVoFLpdhAJKoHNMabhxzVxKgX3J
-         HS+JecjZKYH96Nq6VYl1cost8F21ojn82QzUMTaHDVRfLnmdRd5Blq+PgoKhxF8GKEmo
-         VZiJ/7W/x+JTpbQMgBQzNNd0Z66ftqwMbMRff9TRnrHQKlssTB+TGEc1ev8HQSiGgfQo
-         cXGX5s1Rgg274LmZOYQF0nt0QpfvkQ6wJTMt9wAoWD+5SxtkWeVeoLF2GGO0V4rJ/2BE
-         izg9kbztwd/kDjRq/SzCJh4TJwCm8HlKTVsRHjzktCTIzorLnM83DbrH835OwepANcgB
-         Y79Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798554363; x=1799159163;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=q2Y6u0BjyoGF5/Ap8YkuGWkgYHamLDB8zv6Rc1kVpzE=;
-        b=yZDnldQqeCySnHDV+0npT1IDHsMgBkPhYkKgFrUUAHDZMetxiRXwfdd+aUgDYN5dxe
-         TauP9U6ARBRFHp/a/ZDQ2hoI71EKwcUH8S5Ng0QwT/HrLvmwSNZ4r3FJFFsryUaAiPMf
-         WEl8cvMYJQELsQMD8TVyHQzMTatoGLvlbm/LeIx7FIOjcCopiBufyWaqk0jd1W2bexgQ
-         WhHfa0ieyaxR/VSwu/m5VwYn6lpGPHBr4KGOFu0ZvMK+T+/B0COx34ayo1CPCSXL3npm
-         0SHlME+8oSimWV1rQFhkNkJ/jJjMZ5PtCilqjhaixtRn/kcqaSIYQOYIZesmqmcSMSMp
-         vNTw==
-X-Forwarded-Encrypted: i=1; AL+hErGqyVSuGoAZf07pW7pZLvyWIJWNmKogPqdNsK1Qz263yvsdN45hsV7w2fjedQOsbFsBrsDg+yclmfCb4g0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEv379XHdx7Bl42n8MoIf1OfF9wSc3i+kSBacjQKzPDiTi69vMH
-	Hnx6ir07NtbbEz8z8UHpq8VmiCaRjIJ8gcq2lXwvtGZBCMuRJmjKsd5l
-X-Gm-Gg: AZFdTZfl9yymEi2BZE3R/5WTWS7/hr5EOQlyoI97eMaMDuLGJIT4GPaQR7mhcW80H9y
-	HqPdSZNZxIjSudi0HVHJh0ckr8Fa/b3qglVWTV7yJ5la+0f61KDreaASOOVL/fDIMctm9IH7gMv
-	5TBHtZtjG5uG8rPJahtGzK63z+KdbQlgpqo4bgCAUKWf5R6wf/NxEtn8sj55qbAcQhTL2/e3Z+L
-	r0jpTpw5y9UUO26z2jc6OKv6wAH3O0A/r0g6AdYd/hw35jF6jUPayMMIh+nE8hOPdUX9j+a2MiV
-	blR9nFOsnG0oUyZvE+FQ4Y7K7JQ5XgDjMRQYbh0zv93GhbDTLQl1Pyfy7M2JEPml1HMNlYA0z68
-	o3Hcb95BstDxFjlQwBDOWMVUXJZL/9jCt48bAgXmxjz2x+ICL/NPZ5q/GMFnEGyNngpYpC4WZk/
-	P+MgxvJ8mNpO03qX5wjqaunZZz4Uaq8GmSZfgevjBYBaPM13S9jf6Oy9wvyX4My5nXC4tsz5UgP
-	ZUmII0FT3fLyIAWpIKrx4w672hRTpcuh1FjwWFn5OnXjWjSPBJxefyH99QcugmichUS3I9sSGkb
-	Zl65FeySgj8hqSDQg1RuCmIaXsNqs3srYJQzm6IcL0RKwJX0bJY4MC++cBpR
-X-Received: by 2002:a05:7300:4305:b0:38a:a118:b2bb with SMTP id 5a478bee46e88-38b278ad987mr35936000eec.5.1798554362991;
-        Tue, 29 Dec 2026 06:26:02 -0800 (PST)
-Received: from predatorphn1671 ([124.123.83.182])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm74172698eec.0.2026.12.29.06.25.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 06:26:02 -0800 (PST)
-From: Mathesh Velayudan <123v.mathesh@gmail.com>
-To: mchehab@kernel.org,
-	sakari.ailus@linux.intel.com,
-	dan.scally@ideasonboard.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Cc: git@apitzsch.eu,
-	linux-media@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Mathesh Velayudan <123v.mathesh@gmail.com>
-Subject: [PATCH v2 4/4] media: i2c: ov13855: Add OmniVision OV13855 and OV13358 sensor driver
-Date: Tue, 29 Dec 2026 19:55:28 +0530
-Message-ID: <20261229142530.553993-4-123v.mathesh@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261229142530.553993-1-123v.mathesh@gmail.com>
-References: <20261229091725.345469-1-123v.mathesh@gmail.com>
- <20261229142530.553993-1-123v.mathesh@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798554565; x=1830090565;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=WGDjeoI8elgCyDkt1nCPhvy0FCwqIieoACKRtXuttkc=;
+  b=Xu2fdVSpbN2mBZ27W4sUb7FidsZkZ2xIMNmkB2g9g23HeP2pqKmW64Dw
+   KGtVjuhjvpavqWN23nrDUmrVgEZZQfBSxGO6I0WV9dEp1lmefdrkyJim+
+   VVJLFxm9vnYZ5mI+rLx/A2LapKp9gTIJLMKcJh6v+CinwXsub4qFKHLFV
+   QZdmUd+uzDnOi3pU05eKv0pCMHAYQvOlggJ4V5jGJqjZGFcHrwkz2Y4Ov
+   jy8z3OyedtnNY/uBF8XSuMA0nOj7/GMiivvEvde5FLwvCXf0pmOGuB7NF
+   Z/rzZk6v+B2v+xLxR6w5xm5EJpqD4PFtACB5fWJc8zOReBpLD7DISqONY
+   g==;
+X-CSE-ConnectionGUID: OTFtAPRzQ86wE7xLTZVxvA==
+X-CSE-MsgGUID: MqQOiDqQQjukgvbLr2xC7w==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7483646"
+X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
+   d="scan'208";a="7483646"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 05:56:29 -0800
+X-CSE-ConnectionGUID: IybTwsTUTl2vf+NIDnrknQ==
+X-CSE-MsgGUID: qNomOGspQ8KMZEBqlUQp0w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
+   d="scan'208";a="20799128"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.230])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 05:56:27 -0800
+Date: Tue, 29 Dec 2026 15:56:24 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Rodolfo Giometti <giometti@enneenne.com>
+Cc: KhaiWenTan <khai.wen.tan@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Thomas Gleixner <tglx@kernel.org>, david.zage@intel.com,
+	weifeng.voon@intel.com, hong.aun.looi@intel.com,
+	christopher.s.hall@intel.com, khai.wen.tan@intel.com,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 1/5] pps: generators: serialize sysfs callbacks with
+ ioctls
+Message-ID: <azO8CBiDVqaY47rP@ashevche-desk.local>
+References: <20261224170008.2261788-1-khai.wen.tan@linux.intel.com>
+ <20261224170008.2261788-2-khai.wen.tan@linux.intel.com>
+ <74a95ff6-5d89-4891-8f3c-2dfecc13c814@enneenne.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,1115 +85,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <74a95ff6-5d89-4891-8f3c-2dfecc13c814@enneenne.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Add a V4L2 subdevice driver supporting the OmniVision OV13855 (color
-Bayer, 4224x3136) and OV13358 (monochrome, 4160x3120) 13-megapixel CMOS
-image sensors via OF match data, using V4L2 CCI helpers, active subdev
-state, and the enable_streams/disable_streams API.
+On Tue, Dec 29, 2026 at 01:16:00PM +0100, Rodolfo Giometti wrote:
+> On 24/12/2026 17:59, KhaiWenTan wrote:
+> > 
+> > On a disabled TIO generator, writing 1 to the sysfs enable attribute
+> > while another thread issues PPS_GEN_SETENABLE with a value of 0 can
+> > leave the timer stopped even though pps_gen->enabled is true. A later
+> > enable request then succeeds without producing any pulses.
+> > 
+> > PPS_GEN_SETENABLE holds info_lock across the driver's enable callback
+> > and the update of pps_gen->enabled, but enable_store() does not. Once
+> > the sysfs callback starts the timer, the ioctl can cancel it and clear
+> > pps_gen->enabled before enable_store() writes true back to the flag.
+> > The TIO driver then skips restarting the timer on the next enable
+> > request because it sees the generator as already enabled.
+> > 
+> > Hold info_lock across the driver callback and the state update in
+> > enable_store() so that PPS_GEN_SETENABLE cannot run between them.
+> > Use the same lock in system_show() and time_show() to serialize their
+> > access to the source with enable and disable requests.
+> > 
+> > Unlike an open character device, a sysfs callback cannot outlive
+> > source removal. cdev_device_del() drains active sysfs callbacks before
+> > pps_gen_unregister_cdev() clears pps_gen->info, so the callbacks need
+> > no NULL check.
+> 
+> Then what does the lock protect in system_show() and time_show()? If it
+> protects nothing there, can you drop it and keep only the enable_store()
+> change? This patch goes to stable, so the smaller the better.
 
-Common register settings shared between both sensors are factored out
-with per-sensor full-resolution mode deltas.
+If you want even smaller, it should use guard()() from cleanup.h.
+With that being done, the rest can be still in the fix for the sake
+of consistency.
 
-Tested on the 10or G (Qualcomm MSM8953).
+...
 
-Signed-off-by: Mathesh Velayudan <123v.mathesh@gmail.com>
----
- drivers/media/i2c/Kconfig   |   11 +
- drivers/media/i2c/Makefile  |    1 +
- drivers/media/i2c/ov13855.c | 1049 +++++++++++++++++++++++++++++++++++
- 3 files changed, 1061 insertions(+)
- create mode 100644 drivers/media/i2c/ov13855.c
+> > +	mutex_lock(&pps_gen->info_lock);
+> >  	ret = pps_gen->info->enable(pps_gen, status);
+> > +	if (!ret)
+> > +		pps_gen->enabled = status;
+> > +	mutex_unlock(&pps_gen->info_lock);
+> >  	if (ret)
+> >  		return ret;
+> > -	pps_gen->enabled = status;
+> 
+> Can you use scoped_guard() here, as PPS_GEN_SETENABLE does?
 
-diff --git a/drivers/media/i2c/Kconfig b/drivers/media/i2c/Kconfig
-index 25fca08fcaab..b070967adffa 100644
---- a/drivers/media/i2c/Kconfig
-+++ b/drivers/media/i2c/Kconfig
-@@ -538,6 +538,17 @@ config VIDEO_OV08X40
- 	  To compile this driver as a module, choose M here: the
- 	  module will be called ov08x40.
- 
-+config VIDEO_OV13855
-+	tristate "OmniVision OV13855 and OV13358 sensor support"
-+	select V4L2_CCI_I2C
-+	help
-+	  This is a Video4Linux2 sensor driver for the OmniVision OV13855
-+	  color Bayer and OV13358 monochrome 13-megapixel CMOS image
-+	  sensors.
-+
-+	  To compile this driver as a module, choose M here: the module
-+	  will be called ov13855.
-+
- config VIDEO_OV13858
- 	tristate "OmniVision OV13858 sensor support"
- 	help
-diff --git a/drivers/media/i2c/Makefile b/drivers/media/i2c/Makefile
-index 338b67feb189..58d56deb2d11 100644
---- a/drivers/media/i2c/Makefile
-+++ b/drivers/media/i2c/Makefile
-@@ -100,6 +100,7 @@ obj-$(CONFIG_VIDEO_OV02E10) += ov02e10.o
- obj-$(CONFIG_VIDEO_OV05C10) += ov05c10.o
- obj-$(CONFIG_VIDEO_OV08D10) += ov08d10.o
- obj-$(CONFIG_VIDEO_OV08X40) += ov08x40.o
-+obj-$(CONFIG_VIDEO_OV13855) += ov13855.o
- obj-$(CONFIG_VIDEO_OV13858) += ov13858.o
- obj-$(CONFIG_VIDEO_OV13B10) += ov13b10.o
- obj-$(CONFIG_VIDEO_OV2640) += ov2640.o
-diff --git a/drivers/media/i2c/ov13855.c b/drivers/media/i2c/ov13855.c
-new file mode 100644
-index 000000000000..d1c9f79cd2e3
---- /dev/null
-+++ b/drivers/media/i2c/ov13855.c
-@@ -0,0 +1,1049 @@
-+// SPDX-License-Identifier: GPL-2.0
-+// Copyright (c) 2017 Intel Corporation.
-+// Copyright (c) 2026 Mathesh Velayudan <123v.mathesh@gmail.com>
-+//
-+// OmniVision OV13855 (color Bayer) and OV13358 (monochrome) sensor driver.
-+//
-+// Expects a 24 MHz MCLK input. For 4-lane MIPI CSI-2 at 10 bits per pixel:
-+// pixel rate = link frequency * 2 * 4 lanes / 10.
-+
-+#include <linux/clk.h>
-+#include <linux/delay.h>
-+#include <linux/gpio/consumer.h>
-+#include <linux/i2c.h>
-+#include <linux/module.h>
-+#include <linux/pm_runtime.h>
-+#include <linux/property.h>
-+#include <linux/regulator/consumer.h>
-+
-+#include <media/v4l2-cci.h>
-+#include <media/v4l2-common.h>
-+#include <media/v4l2-ctrls.h>
-+#include <media/v4l2-device.h>
-+#include <media/v4l2-fwnode.h>
-+#include <media/v4l2-subdev.h>
-+
-+#define OV13855_XVCLK_FREQ		24000000
-+#define OV13855_NUM_DATA_LANES		4
-+
-+#define OV13855_REG_MODE_SELECT		CCI_REG8(0x0100)
-+#define OV13855_MODE_STANDBY		0x00
-+#define OV13855_MODE_STREAMING		0x01
-+
-+#define OV13855_REG_CHIP_ID		CCI_REG16(0x300b)
-+#define OV13855_CHIP_ID			0xd855
-+
-+#define OV13855_REG_EXPOSURE		CCI_REG24(0x3500)
-+#define OV13855_EXPOSURE_MIN		4
-+#define OV13855_EXPOSURE_STEP		1
-+#define OV13855_EXPOSURE_DEFAULT	2048
-+
-+#define OV13855_REG_ANALOG_GAIN		CCI_REG16(0x3508)
-+#define OV13855_ANA_GAIN_MIN		0x80
-+#define OV13855_ANA_GAIN_MAX		0x7c0
-+#define OV13855_ANA_GAIN_STEP		1
-+#define OV13855_ANA_GAIN_DEFAULT	0x80
-+
-+#define OV13855_REG_VTS			CCI_REG16(0x380e)
-+#define OV13855_VTS_MAX			0x7fff
-+#define OV13855_VTS_30FPS		0x0c8e
-+
-+#define OV13855_REG_TEST_PATTERN	CCI_REG8(0x4503)
-+#define OV13855_TEST_PATTERN_ENABLE	BIT(7)
-+#define OV13855_TEST_PATTERN_MASK	0xfc
-+
-+#define OV13855_REG_B_MWB_GAIN		CCI_REG16(0x5100)
-+#define OV13855_REG_G_MWB_GAIN		CCI_REG16(0x5102)
-+#define OV13855_REG_R_MWB_GAIN		CCI_REG16(0x5104)
-+#define OV13855_DGTL_GAIN_MIN		0
-+#define OV13855_DGTL_GAIN_MAX		16384
-+#define OV13855_DGTL_GAIN_DEFAULT	1024
-+#define OV13855_DGTL_GAIN_STEP		1
-+
-+#define OV13855_LINK_FREQ_550MHZ	550000000ULL
-+#define OV13855_PIXELS_PER_LINE		4571
-+#define OV13855_NUM_OF_SKIP_FRAMES	2
-+
-+static const char * const ov13855_supply_names[] = {
-+	"avdd",
-+	"dvdd",
-+	"dovdd",
-+};
-+
-+#define OV13855_NUM_SUPPLIES		ARRAY_SIZE(ov13855_supply_names)
-+
-+static const char * const ov13855_test_pattern_menu[] = {
-+	"Disabled",
-+	"Vertical Color Bar Type 1",
-+	"Vertical Color Bar Type 2",
-+	"Vertical Color Bar Type 3",
-+	"Vertical Color Bar Type 4",
-+};
-+
-+static const s64 link_freq_menu_items[] = {
-+	OV13855_LINK_FREQ_550MHZ,
-+};
-+
-+struct ov13855_mode {
-+	u32 width;
-+	u32 height;
-+	u32 vts_def;
-+	u32 vts_min;
-+	const struct cci_reg_sequence *regs;
-+	unsigned int num_regs;
-+};
-+
-+struct ov13855_variant {
-+	u32 code;
-+	const struct ov13855_mode *modes;
-+	unsigned int num_modes;
-+};
-+
-+static const struct cci_reg_sequence ov13855_common_regs[] = {
-+	{ CCI_REG8(0x0103), 0x01 },
-+	{ CCI_REG8(0x0300), 0x06 },
-+	{ CCI_REG8(0x0301), 0x02 },
-+	{ CCI_REG8(0x0302), 0x26 },
-+	{ CCI_REG8(0x0303), 0x00 },
-+	{ CCI_REG8(0x0304), 0x00 },
-+	{ CCI_REG8(0x0305), 0x01 },
-+	{ CCI_REG8(0x0307), 0x01 },
-+	{ CCI_REG8(0x030b), 0x06 },
-+	{ CCI_REG8(0x030c), 0x02 },
-+	{ CCI_REG8(0x030d), 0x88 },
-+	{ CCI_REG8(0x0312), 0x11 },
-+	{ CCI_REG8(0x3508), 0x02 },
-+	{ CCI_REG8(0x3509), 0x00 },
-+	{ CCI_REG8(0x350a), 0x00 },
-+	{ CCI_REG8(0x350e), 0x00 },
-+	{ CCI_REG8(0x3510), 0x00 },
-+	{ CCI_REG8(0x3511), 0x02 },
-+	{ CCI_REG8(0x3512), 0x00 },
-+	{ CCI_REG8(0x3600), 0x2b },
-+	{ CCI_REG8(0x3601), 0x52 },
-+	{ CCI_REG8(0x3602), 0x60 },
-+	{ CCI_REG8(0x3612), 0x05 },
-+	{ CCI_REG8(0x3613), 0xa4 },
-+	{ CCI_REG8(0x3620), 0x80 },
-+	{ CCI_REG8(0x3621), 0x10 },
-+	{ CCI_REG8(0x3622), 0x30 },
-+	{ CCI_REG8(0x3624), 0x1c },
-+	{ CCI_REG8(0x3640), 0x10 },
-+	{ CCI_REG8(0x3641), 0x70 },
-+	{ CCI_REG8(0x3661), 0x80 },
-+	{ CCI_REG8(0x3664), 0x73 },
-+	{ CCI_REG8(0x3665), 0xa7 },
-+	{ CCI_REG8(0x366e), 0xff },
-+	{ CCI_REG8(0x366f), 0xf4 },
-+	{ CCI_REG8(0x3674), 0x00 },
-+	{ CCI_REG8(0x3679), 0x0c },
-+	{ CCI_REG8(0x367f), 0x01 },
-+	{ CCI_REG8(0x3680), 0x0c },
-+	{ CCI_REG8(0x3681), 0x50 },
-+	{ CCI_REG8(0x3682), 0x50 },
-+	{ CCI_REG8(0x3683), 0xa9 },
-+	{ CCI_REG8(0x3684), 0xa9 },
-+	{ CCI_REG8(0x3709), 0x5f },
-+	{ CCI_REG8(0x371a), 0x3e },
-+	{ CCI_REG8(0x3738), 0xcc },
-+	{ CCI_REG8(0x373d), 0x26 },
-+	{ CCI_REG8(0x3764), 0x20 },
-+	{ CCI_REG8(0x3765), 0x20 },
-+	{ CCI_REG8(0x37a1), 0x36 },
-+	{ CCI_REG8(0x37a8), 0x3b },
-+	{ CCI_REG8(0x37ab), 0x31 },
-+	{ CCI_REG8(0x37c3), 0xf1 },
-+	{ CCI_REG8(0x37c5), 0x00 },
-+	{ CCI_REG8(0x37d8), 0x03 },
-+	{ CCI_REG8(0x37da), 0xc2 },
-+	{ CCI_REG8(0x37dc), 0x02 },
-+	{ CCI_REG8(0x37e0), 0x00 },
-+	{ CCI_REG8(0x3822), 0xc2 },
-+	{ CCI_REG8(0x3823), 0x18 },
-+	{ CCI_REG8(0x3832), 0x00 },
-+	{ CCI_REG8(0x3c80), 0x00 },
-+	{ CCI_REG8(0x3c87), 0x01 },
-+	{ CCI_REG8(0x3c8c), 0x19 },
-+	{ CCI_REG8(0x3c8d), 0x1c },
-+	{ CCI_REG8(0x3c90), 0x00 },
-+	{ CCI_REG8(0x3c91), 0x00 },
-+	{ CCI_REG8(0x3c92), 0x00 },
-+	{ CCI_REG8(0x3c93), 0x00 },
-+	{ CCI_REG8(0x3c94), 0x40 },
-+	{ CCI_REG8(0x3c95), 0x54 },
-+	{ CCI_REG8(0x3c96), 0x34 },
-+	{ CCI_REG8(0x3c97), 0x04 },
-+	{ CCI_REG8(0x3c98), 0x00 },
-+	{ CCI_REG8(0x3d8c), 0x73 },
-+	{ CCI_REG8(0x3d8d), 0xc0 },
-+	{ CCI_REG8(0x3f00), 0x0b },
-+	{ CCI_REG8(0x3f03), 0x00 },
-+	{ CCI_REG8(0x4001), 0xe0 },
-+	{ CCI_REG8(0x4008), 0x00 },
-+	{ CCI_REG8(0x4017), 0x08 },
-+	{ CCI_REG8(0x4052), 0x00 },
-+	{ CCI_REG8(0x4053), 0x80 },
-+	{ CCI_REG8(0x4054), 0x00 },
-+	{ CCI_REG8(0x4055), 0x80 },
-+	{ CCI_REG8(0x4056), 0x00 },
-+	{ CCI_REG8(0x4057), 0x80 },
-+	{ CCI_REG8(0x4058), 0x00 },
-+	{ CCI_REG8(0x4059), 0x80 },
-+	{ CCI_REG8(0x405e), 0x20 },
-+	{ CCI_REG8(0x4500), 0x07 },
-+	{ CCI_REG8(0x4503), 0x00 },
-+	{ CCI_REG8(0x450a), 0x04 },
-+	{ CCI_REG8(0x4809), 0x04 },
-+	{ CCI_REG8(0x480c), 0x12 },
-+	{ CCI_REG8(0x481f), 0x30 },
-+	{ CCI_REG8(0x4833), 0x10 },
-+	{ CCI_REG8(0x4d01), 0xc9 },
-+	{ CCI_REG8(0x4d02), 0xbc },
-+	{ CCI_REG8(0x4d03), 0xd7 },
-+	{ CCI_REG8(0x4d04), 0xf0 },
-+	{ CCI_REG8(0x4d05), 0xa2 },
-+	{ CCI_REG8(0x5000), 0xff },
-+	{ CCI_REG8(0x5001), 0x07 },
-+	{ CCI_REG8(0x5040), 0x39 },
-+	{ CCI_REG8(0x5041), 0x60 },
-+	{ CCI_REG8(0x5180), 0x00 },
-+	{ CCI_REG8(0x5181), 0x10 },
-+	{ CCI_REG8(0x5182), 0x02 },
-+	{ CCI_REG8(0x5183), 0x0f },
-+	{ CCI_REG8(0x5200), 0x1b },
-+	{ CCI_REG8(0x520b), 0x07 },
-+	{ CCI_REG8(0x520c), 0x0f },
-+	{ CCI_REG8(0x5300), 0x70 },
-+	{ CCI_REG8(0x5301), 0x40 },
-+	{ CCI_REG8(0x5302), 0x40 },
-+	{ CCI_REG8(0x5303), 0x80 },
-+	{ CCI_REG8(0x5304), 0x00 },
-+	{ CCI_REG8(0x5305), 0x40 },
-+	{ CCI_REG8(0x5306), 0x00 },
-+	{ CCI_REG8(0x5307), 0x40 },
-+	{ CCI_REG8(0x5308), 0x00 },
-+	{ CCI_REG8(0x5309), 0x9d },
-+	{ CCI_REG8(0x530a), 0x00 },
-+	{ CCI_REG8(0x530b), 0xe0 },
-+	{ CCI_REG8(0x530c), 0x00 },
-+	{ CCI_REG8(0x530d), 0xf0 },
-+	{ CCI_REG8(0x530e), 0x01 },
-+	{ CCI_REG8(0x530f), 0x10 },
-+	{ CCI_REG8(0x5310), 0x01 },
-+	{ CCI_REG8(0x5311), 0x20 },
-+	{ CCI_REG8(0x5312), 0x01 },
-+	{ CCI_REG8(0x5313), 0x20 },
-+	{ CCI_REG8(0x5314), 0x01 },
-+	{ CCI_REG8(0x5315), 0x20 },
-+	{ CCI_REG8(0x5316), 0x08 },
-+	{ CCI_REG8(0x5317), 0x08 },
-+	{ CCI_REG8(0x5318), 0x10 },
-+	{ CCI_REG8(0x5319), 0xbb },
-+	{ CCI_REG8(0x531a), 0xaa },
-+	{ CCI_REG8(0x531b), 0xaa },
-+	{ CCI_REG8(0x531c), 0xaa },
-+	{ CCI_REG8(0x531d), 0x0a },
-+	{ CCI_REG8(0x5405), 0x02 },
-+	{ CCI_REG8(0x5406), 0x67 },
-+	{ CCI_REG8(0x5407), 0x01 },
-+	{ CCI_REG8(0x5408), 0x4a },
-+	{ CCI_REG8(0x3012), 0x40 },
-+	{ CCI_REG8(0x3021), 0x23 },
-+	{ CCI_REG8(0x484b), 0x07 },
-+	{ CCI_REG8(0x3022), 0x01 },
-+	{ CCI_REG8(0x3013), 0x32 },
-+	{ CCI_REG8(0x3016), 0x72 },
-+	{ CCI_REG8(0x301b), 0xf0 },
-+	{ CCI_REG8(0x301f), 0xd0 },
-+	{ CCI_REG8(0x3106), 0x15 },
-+	{ CCI_REG8(0x3107), 0x23 },
-+	{ CCI_REG8(0x3500), 0x00 },
-+	{ CCI_REG8(0x3501), 0x80 },
-+	{ CCI_REG8(0x3502), 0x00 },
-+	{ CCI_REG8(0x3662), 0x12 },
-+	{ CCI_REG8(0x3714), 0x24 },
-+	{ CCI_REG8(0x3737), 0x04 },
-+	{ CCI_REG8(0x3739), 0x12 },
-+	{ CCI_REG8(0x37c2), 0x04 },
-+	{ CCI_REG8(0x37d9), 0x0c },
-+	{ CCI_REG8(0x37e1), 0x0a },
-+	{ CCI_REG8(0x37e2), 0x14 },
-+	{ CCI_REG8(0x37e3), 0x04 },
-+	{ CCI_REG8(0x37e4), 0x2a },
-+	{ CCI_REG8(0x37e5), 0x03 },
-+	{ CCI_REG8(0x37e6), 0x04 },
-+	{ CCI_REG8(0x3800), 0x00 },
-+	{ CCI_REG8(0x3802), 0x00 },
-+	{ CCI_REG8(0x3804), 0x10 },
-+	{ CCI_REG8(0x3806), 0x0c },
-+	{ CCI_REG8(0x3808), 0x10 },
-+	{ CCI_REG8(0x380a), 0x0c },
-+	{ CCI_REG8(0x380c), 0x04 },
-+	{ CCI_REG8(0x380d), 0x62 },
-+	{ CCI_REG8(0x380e), 0x0c },
-+	{ CCI_REG8(0x380f), 0x8e },
-+	{ CCI_REG8(0x3812), 0x00 },
-+	{ CCI_REG8(0x3813), 0x08 },
-+	{ CCI_REG8(0x3814), 0x01 },
-+	{ CCI_REG8(0x3815), 0x01 },
-+	{ CCI_REG8(0x3816), 0x01 },
-+	{ CCI_REG8(0x3817), 0x01 },
-+	{ CCI_REG8(0x3820), 0xb0 },
-+	{ CCI_REG8(0x3821), 0x00 },
-+	{ CCI_REG8(0x3829), 0x03 },
-+	{ CCI_REG8(0x4009), 0x0f },
-+	{ CCI_REG8(0x4011), 0xf0 },
-+	{ CCI_REG8(0x4050), 0x04 },
-+	{ CCI_REG8(0x4051), 0x0b },
-+	{ CCI_REG8(0x4837), 0x0f },
-+	{ CCI_REG8(0x4902), 0x01 },
-+	{ CCI_REG8(0x4d00), 0x02 },
-+};
-+
-+static const struct cci_reg_sequence ov13855_4224x3136_regs[] = {
-+	{ CCI_REG8(0x3801), 0x00 },
-+	{ CCI_REG8(0x3803), 0x08 },
-+	{ CCI_REG8(0x3805), 0x9f },
-+	{ CCI_REG8(0x3807), 0x57 },
-+	{ CCI_REG8(0x3809), 0x80 },
-+	{ CCI_REG8(0x380b), 0x40 },
-+	{ CCI_REG8(0x3811), 0x18 },
-+	{ CCI_REG8(0x3826), 0x11 },
-+	{ CCI_REG8(0x3827), 0x1c },
-+};
-+
-+static const struct cci_reg_sequence ov13358_4160x3120_regs[] = {
-+	{ CCI_REG8(0x3002), 0x21 },
-+	{ CCI_REG8(0x3663), 0x26 },
-+	{ CCI_REG8(0x3801), 0x20 },
-+	{ CCI_REG8(0x3803), 0x10 },
-+	{ CCI_REG8(0x3805), 0x7f },
-+	{ CCI_REG8(0x3807), 0x4f },
-+	{ CCI_REG8(0x3809), 0x40 },
-+	{ CCI_REG8(0x380b), 0x30 },
-+	{ CCI_REG8(0x3810), 0x00 },
-+	{ CCI_REG8(0x3811), 0x10 },
-+	{ CCI_REG8(0x3824), 0x01 },
-+	{ CCI_REG8(0x3825), 0x18 },
-+	{ CCI_REG8(0x3826), 0x18 },
-+	{ CCI_REG8(0x3827), 0xfc },
-+};
-+
-+static const struct ov13855_mode ov13855_modes[] = {
-+	{
-+		.width = 4224,
-+		.height = 3136,
-+		.vts_def = OV13855_VTS_30FPS,
-+		.vts_min = OV13855_VTS_30FPS,
-+		.regs = ov13855_4224x3136_regs,
-+		.num_regs = ARRAY_SIZE(ov13855_4224x3136_regs),
-+	},
-+};
-+
-+static const struct ov13855_mode ov13358_modes[] = {
-+	{
-+		.width = 4160,
-+		.height = 3120,
-+		.vts_def = OV13855_VTS_30FPS,
-+		.vts_min = OV13855_VTS_30FPS,
-+		.regs = ov13358_4160x3120_regs,
-+		.num_regs = ARRAY_SIZE(ov13358_4160x3120_regs),
-+	},
-+};
-+
-+static const struct ov13855_variant ov13855_variant = {
-+	.code = MEDIA_BUS_FMT_SBGGR10_1X10,
-+	.modes = ov13855_modes,
-+	.num_modes = ARRAY_SIZE(ov13855_modes),
-+};
-+
-+static const struct ov13855_variant ov13358_variant = {
-+	.code = MEDIA_BUS_FMT_Y10_1X10,
-+	.modes = ov13358_modes,
-+	.num_modes = ARRAY_SIZE(ov13358_modes),
-+};
-+
-+struct ov13855 {
-+	struct device *dev;
-+	struct regmap *regmap;
-+	struct v4l2_subdev sd;
-+	struct media_pad pad;
-+
-+	struct v4l2_ctrl_handler ctrl_handler;
-+	struct v4l2_ctrl *link_freq;
-+	struct v4l2_ctrl *pixel_rate;
-+	struct v4l2_ctrl *vblank;
-+	struct v4l2_ctrl *hblank;
-+	struct v4l2_ctrl *exposure;
-+
-+	struct clk *clk;
-+	struct gpio_desc *reset_gpio;
-+	struct gpio_desc *pwdn_gpio;
-+	struct regulator_bulk_data supplies[OV13855_NUM_SUPPLIES];
-+
-+	const struct ov13855_variant *variant;
-+	const struct ov13855_mode *cur_mode;
-+};
-+
-+static inline struct ov13855 *to_ov13855(struct v4l2_subdev *sd)
-+{
-+	return container_of(sd, struct ov13855, sd);
-+}
-+
-+static u64 ov13855_link_freq_to_pixel_rate(s64 link_freq)
-+{
-+	return div_u64((u64)link_freq * 2 * OV13855_NUM_DATA_LANES, 10);
-+}
-+
-+static void ov13855_update_pad_format(const struct ov13855 *ov13855,
-+				      const struct ov13855_mode *mode,
-+				      struct v4l2_subdev_format *fmt)
-+{
-+	fmt->format.width = mode->width;
-+	fmt->format.height = mode->height;
-+	fmt->format.code = ov13855->variant->code;
-+	fmt->format.field = V4L2_FIELD_NONE;
-+	fmt->format.colorspace = V4L2_COLORSPACE_RAW;
-+	fmt->format.ycbcr_enc = V4L2_YCBCR_ENC_DEFAULT;
-+	fmt->format.quantization = V4L2_QUANTIZATION_FULL_RANGE;
-+	fmt->format.xfer_func = V4L2_XFER_FUNC_NONE;
-+}
-+
-+static int ov13855_init_state(struct v4l2_subdev *sd,
-+			      struct v4l2_subdev_state *state)
-+{
-+	struct ov13855 *ov13855 = to_ov13855(sd);
-+	struct v4l2_subdev_format fmt = {
-+		.pad = 0,
-+		.which = V4L2_SUBDEV_FORMAT_ACTIVE,
-+	};
-+
-+	ov13855_update_pad_format(ov13855, &ov13855->variant->modes[0], &fmt);
-+	*v4l2_subdev_state_get_format(state, 0) = fmt.format;
-+
-+	return 0;
-+}
-+
-+static int ov13855_update_digital_gain(struct ov13855 *ov13855, u32 d_gain)
-+{
-+	int ret = 0;
-+
-+	cci_write(ov13855->regmap, OV13855_REG_B_MWB_GAIN, d_gain, &ret);
-+	cci_write(ov13855->regmap, OV13855_REG_G_MWB_GAIN, d_gain, &ret);
-+	cci_write(ov13855->regmap, OV13855_REG_R_MWB_GAIN, d_gain, &ret);
-+
-+	return ret;
-+}
-+
-+static int ov13855_enable_test_pattern(struct ov13855 *ov13855, u32 pattern)
-+{
-+	u64 val;
-+	int ret;
-+
-+	ret = cci_read(ov13855->regmap, OV13855_REG_TEST_PATTERN, &val, NULL);
-+	if (ret)
-+		return ret;
-+
-+	if (pattern)
-+		val = ((pattern - 1) & ~OV13855_TEST_PATTERN_MASK) |
-+		      OV13855_TEST_PATTERN_ENABLE;
-+	else
-+		val &= ~OV13855_TEST_PATTERN_ENABLE;
-+
-+	return cci_write(ov13855->regmap, OV13855_REG_TEST_PATTERN, val, NULL);
-+}
-+
-+static int ov13855_set_ctrl(struct v4l2_ctrl *ctrl)
-+{
-+	struct ov13855 *ov13855 = container_of(ctrl->handler, struct ov13855,
-+					       ctrl_handler);
-+	s64 max;
-+	int ret = 0;
-+
-+	if (ctrl->id == V4L2_CID_VBLANK) {
-+		max = ov13855->cur_mode->height + ctrl->val - 8;
-+		ret = __v4l2_ctrl_modify_range(ov13855->exposure,
-+					       ov13855->exposure->minimum,
-+					       max, ov13855->exposure->step,
-+					       min_t(s64,
-+						     ov13855->exposure->val,
-+						     max));
-+		if (ret)
-+			return ret;
-+	}
-+
-+	if (pm_runtime_get_if_in_use(ov13855->dev) <= 0)
-+		return 0;
-+
-+	switch (ctrl->id) {
-+	case V4L2_CID_ANALOGUE_GAIN:
-+		ret = cci_write(ov13855->regmap, OV13855_REG_ANALOG_GAIN,
-+				ctrl->val, NULL);
-+		break;
-+	case V4L2_CID_DIGITAL_GAIN:
-+		ret = ov13855_update_digital_gain(ov13855, ctrl->val);
-+		break;
-+	case V4L2_CID_EXPOSURE:
-+		ret = cci_write(ov13855->regmap, OV13855_REG_EXPOSURE,
-+				(u32)ctrl->val << 4, NULL);
-+		break;
-+	case V4L2_CID_VBLANK:
-+		ret = cci_write(ov13855->regmap, OV13855_REG_VTS,
-+				ov13855->cur_mode->height + ctrl->val, NULL);
-+		break;
-+	case V4L2_CID_TEST_PATTERN:
-+		ret = ov13855_enable_test_pattern(ov13855, ctrl->val);
-+		break;
-+	default:
-+		ret = -EINVAL;
-+		break;
-+	}
-+
-+	pm_runtime_put(ov13855->dev);
-+
-+	return ret;
-+}
-+
-+static const struct v4l2_ctrl_ops ov13855_ctrl_ops = {
-+	.s_ctrl = ov13855_set_ctrl,
-+};
-+
-+static int ov13855_enum_mbus_code(struct v4l2_subdev *sd,
-+				  struct v4l2_subdev_state *state,
-+				  struct v4l2_subdev_mbus_code_enum *code)
-+{
-+	struct ov13855 *ov13855 = to_ov13855(sd);
-+
-+	if (code->index > 0)
-+		return -EINVAL;
-+
-+	code->code = ov13855->variant->code;
-+
-+	return 0;
-+}
-+
-+static int ov13855_enum_frame_size(struct v4l2_subdev *sd,
-+				   struct v4l2_subdev_state *state,
-+				   struct v4l2_subdev_frame_size_enum *fse)
-+{
-+	struct ov13855 *ov13855 = to_ov13855(sd);
-+
-+	if (fse->index >= ov13855->variant->num_modes)
-+		return -EINVAL;
-+
-+	if (fse->code != ov13855->variant->code)
-+		return -EINVAL;
-+
-+	fse->min_width = ov13855->variant->modes[fse->index].width;
-+	fse->max_width = fse->min_width;
-+	fse->min_height = ov13855->variant->modes[fse->index].height;
-+	fse->max_height = fse->min_height;
-+
-+	return 0;
-+}
-+
-+static int ov13855_set_pad_format(struct v4l2_subdev *sd,
-+				  const struct v4l2_subdev_client_info *ci,
-+				  struct v4l2_subdev_state *state,
-+				  struct v4l2_subdev_format *fmt)
-+{
-+	struct ov13855 *ov13855 = to_ov13855(sd);
-+	const struct ov13855_mode *mode;
-+	s64 vblank_def, vblank_min, exp_max;
-+	int ret;
-+
-+	if (fmt->which == V4L2_SUBDEV_FORMAT_ACTIVE &&
-+	    v4l2_subdev_is_streaming(sd))
-+		return -EBUSY;
-+
-+	mode = v4l2_find_nearest_size(ov13855->variant->modes,
-+				      ov13855->variant->num_modes,
-+				      width, height,
-+				      fmt->format.width, fmt->format.height);
-+
-+	ov13855_update_pad_format(ov13855, mode, fmt);
-+	*v4l2_subdev_state_get_format(state, fmt->pad) = fmt->format;
-+
-+	if (fmt->which == V4L2_SUBDEV_FORMAT_TRY)
-+		return 0;
-+
-+	ov13855->cur_mode = mode;
-+
-+	vblank_def = mode->vts_def - mode->height;
-+	vblank_min = mode->vts_min - mode->height;
-+	ret = __v4l2_ctrl_modify_range(ov13855->vblank, vblank_min,
-+				       OV13855_VTS_MAX - mode->height, 1,
-+				       vblank_def);
-+	if (ret)
-+		return ret;
-+
-+	ret = __v4l2_ctrl_s_ctrl(ov13855->vblank, vblank_def);
-+	if (ret)
-+		return ret;
-+
-+	exp_max = mode->vts_def - 8;
-+	ret = __v4l2_ctrl_modify_range(ov13855->exposure,
-+				       ov13855->exposure->minimum,
-+				       exp_max, ov13855->exposure->step,
-+				       min_t(s64, ov13855->exposure->val,
-+					     exp_max));
-+	if (ret)
-+		return ret;
-+
-+	return __v4l2_ctrl_modify_range(ov13855->hblank,
-+					OV13855_PIXELS_PER_LINE - mode->width,
-+					OV13855_PIXELS_PER_LINE - mode->width,
-+					1,
-+					OV13855_PIXELS_PER_LINE - mode->width);
-+}
-+
-+static int ov13855_get_skip_frames(struct v4l2_subdev *sd, u32 *frames)
-+{
-+	*frames = OV13855_NUM_OF_SKIP_FRAMES;
-+
-+	return 0;
-+}
-+
-+static int ov13855_enable_streams(struct v4l2_subdev *sd,
-+				  struct v4l2_subdev_state *state, u32 pad,
-+				  u64 streams_mask)
-+{
-+	struct ov13855 *ov13855 = to_ov13855(sd);
-+	int ret;
-+
-+	ret = pm_runtime_resume_and_get(ov13855->dev);
-+	if (ret < 0)
-+		return ret;
-+
-+	ret = cci_multi_reg_write(ov13855->regmap, ov13855_common_regs,
-+				  ARRAY_SIZE(ov13855_common_regs), NULL);
-+	if (ret) {
-+		dev_err(ov13855->dev, "failed to write common regs: %d\n", ret);
-+		goto err_rpm_put;
-+	}
-+
-+	ret = cci_multi_reg_write(ov13855->regmap, ov13855->cur_mode->regs,
-+				  ov13855->cur_mode->num_regs, NULL);
-+	if (ret) {
-+		dev_err(ov13855->dev, "failed to write mode regs: %d\n", ret);
-+		goto err_rpm_put;
-+	}
-+
-+	ret = __v4l2_ctrl_handler_setup(&ov13855->ctrl_handler);
-+	if (ret)
-+		goto err_rpm_put;
-+
-+	ret = cci_write(ov13855->regmap, OV13855_REG_MODE_SELECT,
-+			OV13855_MODE_STREAMING, NULL);
-+	if (ret)
-+		goto err_rpm_put;
-+
-+	return 0;
-+
-+err_rpm_put:
-+	pm_runtime_put(ov13855->dev);
-+
-+	return ret;
-+}
-+
-+static int ov13855_disable_streams(struct v4l2_subdev *sd,
-+				   struct v4l2_subdev_state *state, u32 pad,
-+				   u64 streams_mask)
-+{
-+	struct ov13855 *ov13855 = to_ov13855(sd);
-+	int ret;
-+
-+	ret = cci_write(ov13855->regmap, OV13855_REG_MODE_SELECT,
-+			OV13855_MODE_STANDBY, NULL);
-+	pm_runtime_put(ov13855->dev);
-+
-+	return ret;
-+}
-+
-+static int ov13855_identify_module(struct ov13855 *ov13855)
-+{
-+	u64 val;
-+	int ret;
-+
-+	ret = cci_read(ov13855->regmap, OV13855_REG_CHIP_ID, &val, NULL);
-+	if (ret)
-+		return ret;
-+
-+	if (val != OV13855_CHIP_ID)
-+		return dev_err_probe(ov13855->dev, -ENODEV,
-+				     "chip id mismatch: expected 0x%x, got 0x%llx\n",
-+				     OV13855_CHIP_ID, val);
-+
-+	return 0;
-+}
-+
-+static int ov13855_power_on(struct ov13855 *ov13855)
-+{
-+	unsigned long delay_us;
-+	int ret;
-+
-+	ret = clk_prepare_enable(ov13855->clk);
-+	if (ret) {
-+		dev_err(ov13855->dev, "failed to enable xvclk: %d\n", ret);
-+		return ret;
-+	}
-+
-+	ret = regulator_bulk_enable(OV13855_NUM_SUPPLIES, ov13855->supplies);
-+	if (ret) {
-+		dev_err(ov13855->dev, "failed to enable regulators: %d\n", ret);
-+		goto err_disable_clk;
-+	}
-+
-+	delay_us = DIV_ROUND_UP(8192, OV13855_XVCLK_FREQ / 1000 / 1000);
-+	gpiod_set_value_cansleep(ov13855->reset_gpio, 0);
-+	fsleep(delay_us);
-+	gpiod_set_value_cansleep(ov13855->pwdn_gpio, 0);
-+	fsleep(5000);
-+
-+	return 0;
-+
-+err_disable_clk:
-+	clk_disable_unprepare(ov13855->clk);
-+
-+	return ret;
-+}
-+
-+static void ov13855_power_off(struct ov13855 *ov13855)
-+{
-+	gpiod_set_value_cansleep(ov13855->pwdn_gpio, 1);
-+	clk_disable_unprepare(ov13855->clk);
-+	gpiod_set_value_cansleep(ov13855->reset_gpio, 1);
-+	regulator_bulk_disable(OV13855_NUM_SUPPLIES, ov13855->supplies);
-+}
-+
-+static int ov13855_runtime_resume(struct device *dev)
-+{
-+	struct v4l2_subdev *sd = dev_get_drvdata(dev);
-+	struct ov13855 *ov13855 = to_ov13855(sd);
-+
-+	return ov13855_power_on(ov13855);
-+}
-+
-+static int ov13855_runtime_suspend(struct device *dev)
-+{
-+	struct v4l2_subdev *sd = dev_get_drvdata(dev);
-+	struct ov13855 *ov13855 = to_ov13855(sd);
-+
-+	ov13855_power_off(ov13855);
-+
-+	return 0;
-+}
-+
-+static DEFINE_RUNTIME_DEV_PM_OPS(ov13855_pm_ops, ov13855_runtime_suspend,
-+				 ov13855_runtime_resume, NULL);
-+
-+static const struct v4l2_subdev_video_ops ov13855_video_ops = {
-+	.s_stream = v4l2_subdev_s_stream_helper,
-+};
-+
-+static const struct v4l2_subdev_pad_ops ov13855_pad_ops = {
-+	.enum_mbus_code = ov13855_enum_mbus_code,
-+	.enum_frame_size = ov13855_enum_frame_size,
-+	.get_fmt = v4l2_subdev_get_fmt,
-+	.set_fmt = ov13855_set_pad_format,
-+	.enable_streams = ov13855_enable_streams,
-+	.disable_streams = ov13855_disable_streams,
-+};
-+
-+static const struct v4l2_subdev_sensor_ops ov13855_sensor_ops = {
-+	.g_skip_frames = ov13855_get_skip_frames,
-+};
-+
-+static const struct v4l2_subdev_ops ov13855_subdev_ops = {
-+	.video = &ov13855_video_ops,
-+	.pad = &ov13855_pad_ops,
-+	.sensor = &ov13855_sensor_ops,
-+};
-+
-+static const struct v4l2_subdev_internal_ops ov13855_internal_ops = {
-+	.init_state = ov13855_init_state,
-+};
-+
-+static int ov13855_init_controls(struct ov13855 *ov13855)
-+{
-+	struct v4l2_fwnode_device_properties props;
-+	struct v4l2_ctrl_handler *hdl = &ov13855->ctrl_handler;
-+	const struct ov13855_mode *mode = ov13855->cur_mode;
-+	s64 vblank_def, vblank_min, hblank, exp_max;
-+	u64 pixel_rate;
-+	int ret;
-+
-+	ret = v4l2_ctrl_handler_init(hdl, 10);
-+	if (ret)
-+		return ret;
-+
-+	ov13855->link_freq =
-+		v4l2_ctrl_new_int_menu(hdl, NULL, V4L2_CID_LINK_FREQ,
-+				       ARRAY_SIZE(link_freq_menu_items) - 1, 0,
-+				       link_freq_menu_items);
-+	if (ov13855->link_freq)
-+		ov13855->link_freq->flags |= V4L2_CTRL_FLAG_READ_ONLY;
-+
-+	pixel_rate = ov13855_link_freq_to_pixel_rate(link_freq_menu_items[0]);
-+	ov13855->pixel_rate =
-+		v4l2_ctrl_new_std(hdl, NULL, V4L2_CID_PIXEL_RATE,
-+				  pixel_rate, pixel_rate, 1, pixel_rate);
-+
-+	vblank_def = mode->vts_def - mode->height;
-+	vblank_min = mode->vts_min - mode->height;
-+	ov13855->vblank =
-+		v4l2_ctrl_new_std(hdl, &ov13855_ctrl_ops, V4L2_CID_VBLANK,
-+				  vblank_min, OV13855_VTS_MAX - mode->height,
-+				  1, vblank_def);
-+
-+	hblank = OV13855_PIXELS_PER_LINE - mode->width;
-+	ov13855->hblank =
-+		v4l2_ctrl_new_std(hdl, NULL, V4L2_CID_HBLANK, hblank, hblank,
-+				  1, hblank);
-+	if (ov13855->hblank)
-+		ov13855->hblank->flags |= V4L2_CTRL_FLAG_READ_ONLY;
-+
-+	exp_max = mode->vts_def - 8;
-+	ov13855->exposure =
-+		v4l2_ctrl_new_std(hdl, &ov13855_ctrl_ops, V4L2_CID_EXPOSURE,
-+				  OV13855_EXPOSURE_MIN, exp_max,
-+				  OV13855_EXPOSURE_STEP,
-+				  min_t(s64, OV13855_EXPOSURE_DEFAULT, exp_max));
-+
-+	v4l2_ctrl_new_std(hdl, &ov13855_ctrl_ops, V4L2_CID_ANALOGUE_GAIN,
-+			  OV13855_ANA_GAIN_MIN, OV13855_ANA_GAIN_MAX,
-+			  OV13855_ANA_GAIN_STEP, OV13855_ANA_GAIN_DEFAULT);
-+
-+	v4l2_ctrl_new_std(hdl, &ov13855_ctrl_ops, V4L2_CID_DIGITAL_GAIN,
-+			  OV13855_DGTL_GAIN_MIN, OV13855_DGTL_GAIN_MAX,
-+			  OV13855_DGTL_GAIN_STEP, OV13855_DGTL_GAIN_DEFAULT);
-+
-+	v4l2_ctrl_new_std_menu_items(hdl, &ov13855_ctrl_ops,
-+				     V4L2_CID_TEST_PATTERN,
-+				     ARRAY_SIZE(ov13855_test_pattern_menu) - 1,
-+				     0, 0, ov13855_test_pattern_menu);
-+
-+	if (hdl->error) {
-+		ret = hdl->error;
-+		goto err_free;
-+	}
-+
-+	ret = v4l2_fwnode_device_parse(ov13855->dev, &props);
-+	if (ret)
-+		goto err_free;
-+
-+	ret = v4l2_ctrl_new_fwnode_properties(hdl, &ov13855_ctrl_ops, &props);
-+	if (ret)
-+		goto err_free;
-+
-+	ov13855->sd.ctrl_handler = hdl;
-+
-+	return 0;
-+
-+err_free:
-+	v4l2_ctrl_handler_free(hdl);
-+
-+	return ret;
-+}
-+
-+static int ov13855_check_hwcfg(struct device *dev)
-+{
-+	struct fwnode_handle *ep;
-+	struct v4l2_fwnode_endpoint bus_cfg = {
-+		.bus_type = V4L2_MBUS_CSI2_DPHY,
-+	};
-+	unsigned int i;
-+	int ret;
-+
-+	ep = fwnode_graph_get_next_endpoint(dev_fwnode(dev), NULL);
-+	if (!ep)
-+		return dev_err_probe(dev, -ENXIO, "endpoint node not found\n");
-+
-+	ret = v4l2_fwnode_endpoint_alloc_parse(ep, &bus_cfg);
-+	fwnode_handle_put(ep);
-+	if (ret)
-+		return ret;
-+
-+	if (bus_cfg.bus.mipi_csi2.num_data_lanes != OV13855_NUM_DATA_LANES) {
-+		dev_err(dev, "unsupported number of data lanes: %u\n",
-+			bus_cfg.bus.mipi_csi2.num_data_lanes);
-+		ret = -EINVAL;
-+		goto out_free;
-+	}
-+
-+	if (!bus_cfg.nr_of_link_frequencies) {
-+		dev_err(dev, "no link frequencies defined\n");
-+		ret = -EINVAL;
-+		goto out_free;
-+	}
-+
-+	for (i = 0; i < bus_cfg.nr_of_link_frequencies; i++) {
-+		if (bus_cfg.link_frequencies[i] == OV13855_LINK_FREQ_550MHZ)
-+			break;
-+	}
-+
-+	if (i == bus_cfg.nr_of_link_frequencies) {
-+		dev_err(dev, "supported link frequency 550 MHz not found\n");
-+		ret = -EINVAL;
-+	}
-+
-+out_free:
-+	v4l2_fwnode_endpoint_free(&bus_cfg);
-+
-+	return ret;
-+}
-+
-+static int ov13855_probe(struct i2c_client *client)
-+{
-+	struct device *dev = &client->dev;
-+	struct ov13855 *ov13855;
-+	unsigned long freq;
-+	unsigned int i;
-+	int ret;
-+
-+	ov13855 = devm_kzalloc(dev, sizeof(*ov13855), GFP_KERNEL);
-+	if (!ov13855)
-+		return -ENOMEM;
-+
-+	ov13855->dev = dev;
-+	ov13855->variant = device_get_match_data(dev);
-+	if (!ov13855->variant)
-+		return -ENODEV;
-+
-+	ret = ov13855_check_hwcfg(dev);
-+	if (ret)
-+		return ret;
-+
-+	ov13855->regmap = devm_cci_regmap_init_i2c(client, 16);
-+	if (IS_ERR(ov13855->regmap))
-+		return dev_err_probe(dev, PTR_ERR(ov13855->regmap),
-+				     "failed to initialize CCI regmap\n");
-+
-+	ov13855->clk = devm_v4l2_sensor_clk_get(dev, NULL);
-+	if (IS_ERR(ov13855->clk))
-+		return dev_err_probe(dev, PTR_ERR(ov13855->clk),
-+				     "failed to get clock\n");
-+
-+	freq = clk_get_rate(ov13855->clk);
-+	if (freq != OV13855_XVCLK_FREQ)
-+		return dev_err_probe(dev, -EINVAL,
-+				     "external clock %lu is not supported\n",
-+				     freq);
-+
-+	ov13855->reset_gpio = devm_gpiod_get_optional(dev, "reset",
-+						      GPIOD_OUT_HIGH);
-+	if (IS_ERR(ov13855->reset_gpio))
-+		return dev_err_probe(dev, PTR_ERR(ov13855->reset_gpio),
-+				     "failed to get reset gpio\n");
-+
-+	ov13855->pwdn_gpio = devm_gpiod_get_optional(dev, "powerdown",
-+						     GPIOD_OUT_HIGH);
-+	if (IS_ERR(ov13855->pwdn_gpio))
-+		return dev_err_probe(dev, PTR_ERR(ov13855->pwdn_gpio),
-+				     "failed to get powerdown gpio\n");
-+
-+	for (i = 0; i < OV13855_NUM_SUPPLIES; i++)
-+		ov13855->supplies[i].supply = ov13855_supply_names[i];
-+
-+	ret = devm_regulator_bulk_get(dev, OV13855_NUM_SUPPLIES,
-+				      ov13855->supplies);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to get regulators\n");
-+
-+	v4l2_i2c_subdev_init(&ov13855->sd, client, &ov13855_subdev_ops);
-+	ov13855->sd.internal_ops = &ov13855_internal_ops;
-+	ov13855->sd.flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
-+	ov13855->sd.entity.function = MEDIA_ENT_F_CAM_SENSOR;
-+
-+	ov13855->cur_mode = &ov13855->variant->modes[0];
-+
-+	ret = ov13855_power_on(ov13855);
-+	if (ret)
-+		return ret;
-+
-+	ret = ov13855_identify_module(ov13855);
-+	if (ret)
-+		goto err_power_off;
-+
-+	ret = ov13855_init_controls(ov13855);
-+	if (ret)
-+		goto err_power_off;
-+
-+	ov13855->pad.flags = MEDIA_PAD_FL_SOURCE;
-+	ret = media_entity_pads_init(&ov13855->sd.entity, 1, &ov13855->pad);
-+	if (ret)
-+		goto err_ctrl_free;
-+
-+	ov13855->sd.state_lock = ov13855->ctrl_handler.lock;
-+	ret = v4l2_subdev_init_finalize(&ov13855->sd);
-+	if (ret)
-+		goto err_media_cleanup;
-+
-+	pm_runtime_set_active(dev);
-+	pm_runtime_enable(dev);
-+	pm_runtime_idle(dev);
-+
-+	ret = v4l2_async_register_subdev_sensor(&ov13855->sd);
-+	if (ret)
-+		goto err_rpm_disable;
-+
-+	return 0;
-+
-+err_rpm_disable:
-+	pm_runtime_disable(dev);
-+	v4l2_subdev_cleanup(&ov13855->sd);
-+	media_entity_cleanup(&ov13855->sd.entity);
-+	v4l2_ctrl_handler_free(&ov13855->ctrl_handler);
-+	if (!pm_runtime_status_suspended(dev))
-+		ov13855_power_off(ov13855);
-+	pm_runtime_set_suspended(dev);
-+
-+	return ret;
-+
-+err_media_cleanup:
-+	media_entity_cleanup(&ov13855->sd.entity);
-+err_ctrl_free:
-+	v4l2_ctrl_handler_free(&ov13855->ctrl_handler);
-+err_power_off:
-+	ov13855_power_off(ov13855);
-+
-+	return ret;
-+}
-+
-+static void ov13855_remove(struct i2c_client *client)
-+{
-+	struct v4l2_subdev *sd = i2c_get_clientdata(client);
-+	struct ov13855 *ov13855 = to_ov13855(sd);
-+
-+	v4l2_async_unregister_subdev(sd);
-+	v4l2_subdev_cleanup(sd);
-+	media_entity_cleanup(&sd->entity);
-+	v4l2_ctrl_handler_free(&ov13855->ctrl_handler);
-+
-+	pm_runtime_disable(ov13855->dev);
-+	if (!pm_runtime_status_suspended(ov13855->dev))
-+		ov13855_power_off(ov13855);
-+	pm_runtime_set_suspended(ov13855->dev);
-+}
-+
-+static const struct of_device_id ov13855_of_match[] = {
-+	{ .compatible = "ovti,ov13855", .data = &ov13855_variant },
-+	{ .compatible = "ovti,ov13358", .data = &ov13358_variant },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, ov13855_of_match);
-+
-+static struct i2c_driver ov13855_i2c_driver = {
-+	.driver = {
-+		.name = "ov13855",
-+		.pm = pm_ptr(&ov13855_pm_ops),
-+		.of_match_table = ov13855_of_match,
-+	},
-+	.probe = ov13855_probe,
-+	.remove = ov13855_remove,
-+};
-+module_i2c_driver(ov13855_i2c_driver);
-+
-+MODULE_AUTHOR("Mathesh Velayudan <123v.mathesh@gmail.com>");
-+MODULE_DESCRIPTION("OmniVision OV13855 and OV13358 sensor driver");
-+MODULE_LICENSE("GPL");
+Why not guard()()?
+
 -- 
-2.56.1
+With Best Regards,
+Andy Shevchenko
+
 
