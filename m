@@ -1,69 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798525694;
-	b=PR2IVeb6GK86Dy50xH08RrhAgNa2sp0O2P+diO7UgDo7wzpLcfMBR+C/45MVfogZAbHr
-	 7OMSvu+TdiiDH5GwZRv5ZQsVBMcHSc+IiqyvSqOf3sB3mfCcqfz+GhrhfZhI2Gel56rCy
-	 St2F3peuPd8fMRPrannhvErh9vaFdoy63aeF8Ke7LZO6Z+MlW0q7vKteEvlrF1NdxBGj1
-	 /vBJDVZi0C8/cvI/Er2M0THyXt7tzRrlSTCKZ6MabvlzaH8YoFQC0edFAIK45RyyrBeSb
-	 A9n9MGlXa7NLKvvLKUMPXDJkKR4fQJRF4Bj7MDlqXU/dI0MzEVCdHn9tE0vGefLFlQQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798525694;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=fNzVhbccRCN1ap1Zwn9lu2Kz6wblgYm9s/LZ5IMcDnI=;
-	b=Zs6RYeHll3JtK4IwoZCihNT+jY2zcaRVUQ0UBjYsSX/SzhvOxTwHF3Ne2YPm7W52R8bl
-	 82GPJuzhcpCVZm6p2Tn8YmkDKnBcHcxLkd+zrIvTQwjsvDFDmKlrUOPBIKC+U9gKBj8IT
-	 5vEszuZX9RP2NIQPqw3zIXUWpLjJrXVMlSw9vHsBYuyOa4+rz3Wp2DZ5UYGujqo2m9/I+
-	 Guh8Jp1KV3Bp5LBco6tDED+bZ0o0hpetXNZfDmytRazJfHNyeF5w6iwYX9ztr2O969zfA
-	 2Y8GZOzDc3WoBuBCfXbhEtCmfG46SmgyPfI+6B3JbI3szLyn+tys9P3/1AZa5OjqCnA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=laveeshbansal.com;
-	spf=pass smtp.mailfrom=laveeshbansal.com;
-	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=F4OSFqNU;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F38CD606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 06:28:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F38CD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798525830;
+	b=Bo6oJiuLWRpNTGSGu0BGLEPVZ/fkYKkFQdJbnulp0xo2sctmS1INhccQJ/rB5WoAL+EX
+	 lsExzXyLxNa5gBT6qZ16Nm75keLMflidHk2ss7XM30H5V8UVosXYe24RAMMHaOPW2NMjm
+	 3eS/nTwGwK33xvxAh66yFmpfgGPhJqzAH+F0hrW05tHZq2iYR4VWLoLIzzXCSIThgknFW
+	 wEGUTFGCHatZ0n6s4BPShFEjI067ve59i3Tg8ncr+wBM3QUc5PbymayUuh6sfwGJxFPR1
+	 WIDt7YWb72ADbIKEIZ7KB22RBBqeQxlavsEiCquM+3Y2cw+dX0wdhcTHtmEcJi3Erzg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798525830;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=QOfCHQL7RLfZQ8rH4ygBMOTeJ/CZgxcKrX0aBj/Qx+k=;
+	b=SAsgj+Cw2Lei/6jcNdBDSSx2tUpN/OIqSvUTNBCCLAglQ7VPQUPX/Iw5g1v8Bm5LtgRc
+	 Di2vT007z1w/kEys5U1JOnpYw3n0uWkiMyJ4r3ii5R6xeyuQTkvWOHoJK7qxE409IfNc9
+	 G+5sVD2ZQulZvB2YIl1fe44psSWZejqhz4F3PPikivVubA+lNiFkC80sn7LYyX6j9VWIR
+	 S1qrVHq4bTLzL9yCClmjoOVxaUaNKFbonQtmH/MI+MmI6MHV2E9U5txo2T1CiiVlbVv3C
+	 gE73axHSHzLdqgqc3dO3ryx7CUSw8kN6huqtqN3oTz073Q6/CTHb8+biEykNT6Qn1yw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=b3fAD+XU;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 79978606A31F;
+	Tue, 29 Dec 2026 06:30:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79978606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=F4OSFqNU
-ARC-Seal: i=1; a=rsa-sha256; t=1798525685; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=HI3tBTwUyuddk95gmVwNJKIyrrT5Og3kL5qiTB6wFufdlmqBS1YwUVbKIFifPYmNUe1T9cqxuuLXfE6nOHdmTP5XRrLb8XnHUKw4MQpr+/QpJSpwuRph3+9vPd3biaiZ4zR9XuY+8oA3o3qKd1OzWd+vL7yYWDn0qhTvZ5G2fFY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798525685; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=fNzVhbccRCN1ap1Zwn9lu2Kz6wblgYm9s/LZ5IMcDnI=; 
-	b=divqNiTJ/XwVbrxSCxAKmwtjkOh3W5jHnoWanae350/NdRS/l85lmzd5zNLMFwhupYyiAdO1nvpmQ+9o3wQRUfFZe8p2kMPDn+Cfc4nBQ8scx9VWw71I2Iq4XESC3PK2mAVDn+fV4gb2TlmbsIIDomaJwrib2UuGkzCy1X/Lmas=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=laveeshbansal.com;
-	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
-	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
-DKIM-Signature: a=rsa-sha256; b=F4OSFqNUbmzSa9snq2aEVllrEWq5M2W9Cs/m7KaiWeeYt5Yk8EK+4IVoWJe5XRBhAoDkR/LR1Exz3Lb3v180WxKPPOFGBSUOQQYmMeEQ/PSz+YOAzyHDCLD5/FPz7RpKZa7Z9bXWjA3GYeEso30hR1GwZMu0ZeTMTJDQCOntPl8=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=fNzVhbccRCN1ap1Zwn9lu2Kz6wblgYm9s/LZ5IMcDnI=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798525679536216.69954501385882;
-	Mon, 28 Dec 2026 22:27:59 -0800 (PST)
-From: Laveesh Bansal <laveeshb@laveeshbansal.com>
-To: Milan Broz <gmazyland@gmail.com>,
-	Ignat Korchagin <ignat@linux.win>
-Cc: Alasdair Kergon <agk@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Yu Junzhe <junzheyu1@gmail.com>,
-	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] dm-crypt: fix sleep in atomic context with eboiv and elephant
-Date: Mon, 28 Dec 2026 22:27:57 -0800
-Message-ID: <20261229062757.86337-1-laveeshb@laveeshbansal.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <05af0ce5-395c-4b14-be3d-25ecab54400b@gmail.com>
-References: <20261227070123.46943-1-laveeshb@laveeshbansal.com> <05af0ce5-395c-4b14-be3d-25ecab54400b@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=b3fAD+XU
+Received: from [192.168.1.70] (unknown [52.172.102.219])
+	by linux.microsoft.com (Postfix) with ESMTPSA id E294320B7166;
+	Mon, 28 Dec 2026 22:30:21 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com E294320B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1798525824;
+	bh=QOfCHQL7RLfZQ8rH4ygBMOTeJ/CZgxcKrX0aBj/Qx+k=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=b3fAD+XU/ehLSk+9f0HmAMHHqxnCwUB5i0QNhsIlvy5NiRu1e1dAhpnBL2S6MpsNC
+	 ahPbPSVjEtTk1E9j7ymr4O0J0O8+Cb1QvWxM2IJx5O6WOZPUVLRNjkN1iGz8yoqHrv
+	 DXKRYIWIYXKNk6D1f6NzSZuBiiTZXLLQqPsXfp64=
+Message-ID: <edf0dff8-0f61-4109-9e3f-a30fc44a045c@linux.microsoft.com>
+Date: Tue, 29 Dec 2026 12:00:22 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,22 +53,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] scsi: storvsc: Destroy the error workqueue after closing
+ the channel
+To: Yuho Choi <oss.patchbox@gmail.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Michael Kelley <mhklinux@outlook.com>,
+ linux-scsi@vger.kernel.org, linux-hyperv@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261222040714.1229230-2-oss.patchbox@gmail.com>
+Content-Language: en-US
+From: Naman Jain <namjain@linux.microsoft.com>
+In-Reply-To: <20261222040714.1229230-2-oss.patchbox@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hey Milan, Ignat
 
-On Mon, 28 Dec 2026 19:42:44 +0100, Milan Broz wrote:
-> Elephant and eboiv were intended to provide compatibility with AES-CBC
-> BitLocker. No other mode than CBC (and perhaps even no other cipher
-> than AES) should be used with it.
->
-> I think we can limit it to this if needed.
 
-I looked into this. The limit would be a breaking change though. For
-example a plain dm-crypt volume using aes-xts-eboiv would no longer open
-even without no_read_workqueue. I want to double check if we are ok with
-it.
+On 12/22/2026 9:37 AM, Yuho Choi wrote:
+> storvsc_remove() destroys handle_error_wq before storvsc_dev_remove()
+> closes the VMBus channel, and the channel callback queues work on it
+> until then: a host ENUMERATE_BUS or REMOVE_DEVICE packet, or a failed
+> I/O completed during scsi_remove_host(), makes it call queue_work() on
+> the freed workqueue.
+> 
+> Destroy the workqueue after the channel is closed.
+> 
+> Fixes: 436ad9413353 ("scsi: storvsc: Allow only one remove lun work item to be issued per lun")
+> Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+> ---
+> There is no reproduction test. The race needs host packets during remove,
+> and QEMU has no VMBus storage device.
+> 
+> Late work cannot send I/O on the closing channel: scsi_remove_host()
+> has left the host in SHOST_DEL, so scans are refused, scsi_host_get()
+> fails and no devices are left to look up.
+> 
+> Compile-tested only: make W=1 drivers/scsi/storvsc_drv.o on mkp
+> 7.5/scsi-queue 60a37fefc2cf (x86_64), no new warnings.
+> 
+>   drivers/scsi/storvsc_drv.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/scsi/storvsc_drv.c b/drivers/scsi/storvsc_drv.c
+> index 625db97d1a03..52a10ff42ad0 100644
+> --- a/drivers/scsi/storvsc_drv.c
+> +++ b/drivers/scsi/storvsc_drv.c
+> @@ -2157,9 +2157,9 @@ static void storvsc_remove(struct hv_device *dev)
+>   		fc_remove_host(host);
+>   	}
+>   #endif
+> -	destroy_workqueue(host_dev->handle_error_wq);
+>   	scsi_remove_host(host);
+>   	storvsc_dev_remove(dev);
+> +	destroy_workqueue(host_dev->handle_error_wq);
+>   	scsi_host_put(host);
+>   }
+>   
+> 
+> base-commit: 60a37fefc2cf68f68b03a02f3e49d0b4a08e5e8e
 
-Thanks
-Laveesh
+Similar logic exists in probe as well, please check and extend support
+in this patch.
+
+Regards,
+Naman
+
