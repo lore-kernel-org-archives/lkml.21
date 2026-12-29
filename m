@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798569785;
-	b=nJ0M4DMRWe2NLozIHFP0Nkeupw9Posm0D07jKExvcgiCe3BQHOHs7DTxZk3urio1Ma7T
-	 FVPxDMrlyp72pWI8celFlKMKCzNijarpGYI47fvO0/Yh6L98ZcmPgjy7i3oipiYYmHyg4
-	 1D58XKmL2UQUMJSbIcj/PzxiyrcMVr/GbyaBRmIjzo9vtPdzZJ9gD9IV38x3/B17AFns4
-	 18NzFiKkv8pqQQjzuiiD7Zf008a4XoytcCzdL2GY84N3lMU5clE/Coy0EZq2Fst/6w70Z
-	 V06ZazLkj2rXa2kFdjrfcPUahpx6KBQRCi7PZdCMseVN7woWKst4+LT1nvHcHv6XkxA==
+	t=1798569791;
+	b=bPZpe3IudgaekaT6DP9C43cWm4J0r1vQQa12E8nuMMKxB8qrwNoFfKmdP3CmHfYJyMzN
+	 1HXVchi29iqdFd7UZdj2jR4ZtK5ksw3pk6uU/yOXmD+CqgE1Ml/uG6NSh59QGje9yN/M7
+	 S4mzzqIrQq5+dsl2dP6D90rDm3umFhPP+cg2CuCDGaEjTXeZ7yZgGohoEUDhRSZG0sjrw
+	 uIXCEYLAdbioF5j8Z6it+MMyOtRJg4f/l5eP0O+B2+dbG8wXMlHYWazxc1O42BKjFQGO3
+	 FgPu01b7x+9xCaVIVkPsZQxG7ST6mQTxVH83yRnWg9k/a+nghn9BKNCrdDpxHRTsxDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798569785;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798569791;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=v2A633SkHX3D+x9Mwx2b9jF5JFB8hHitNl8bhW4q050=;
-	b=00IynAh+SvidefnyLsZC7b4K3eoMX0RXNbOb+2ecga1SwmZuee8ucGoiq0iH5WbjRa2+
-	 QKSYfG3JXC9QCfNeAocslSjo1+DQhJe+yAW6VPg03D5lXiHBTSLFAS1mzVWvhBiRIlnQE
-	 40CcIA04bd+4cKRyNQ4T2wkoA5ZPgDKuoztkVOeCQuxesn0L3pFxjhDlsS/w+vjxdyBr9
-	 V7kRuZV+1roM5Hmz84TOYxuSoOjYH0gKySusiBABi1nbe1nYo2D1ww+om+jp0C+/VpeBb
-	 QNHWaKyjFPFtUYoBzF2bEXv7GzcWMarR7ejOZrsaMZ3TStO6Q/0IJVRn/Sggi6JctLQ==
+	bh=jcrUNLj2XLS6vfT/cRiNWOvEHgt0d3Bmo/K7d1NDzsU=;
+	b=YQJfk4g550d6/WLPHl1X/oEImam2E6Zc+jV3s7NnZRaltfIgMUYgFkOHuoV0IdmChwJh
+	 ycE98BMjywHG4clOUOx7NL3fvMfvPo93JNspht+o8dTJoogJQ+GVFdvoENJo670q8JMM2
+	 pP2QuM37HiFZP37LB6mQueWv582kyHFQVSNC0d3ai6b8YXjNgHqN8VnT9Aw/C1XDsRcJb
+	 O2cUyY58d/WVEVw6aeBtqY4Bp4UXTti/8RuVbrlBkRrb4drpmt0HN41u3zwgRJRsyzjf2
+	 I76JipVtIJKvRzYe3rKHTvtTMUV6GoWbOl2TZehuh50OsxzolKMEgWFI5ORGiuBXzNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Vso/CtVU";
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="OOmD5us/";
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4749A606A335
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 18:43:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4749A606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A07A606A335
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 18:43:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A07A606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vso/CtVU
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-386bd881d39so10440655eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 10:43:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OOmD5us/
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38431138772so7761563eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 10:43:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798569784; x=1799174584; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798569790; x=1799174590; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=v2A633SkHX3D+x9Mwx2b9jF5JFB8hHitNl8bhW4q050=;
-        b=Vso/CtVUK0N21ZrcQIzCw9gayTo7F1Lf4/NVkPpSxJzCwRShzH97eertFPrGCT18QB
-         4qxSOLh3qpyDQ/zeBSlulDFyoe8w02UjtiP1wQszAqr2jbzloR9zR70Z8aIwFsw2PdYe
-         YscK1jkYWOolls7j8p1Uyl2vRrO6Cug1FPx1538v0sYFKPCleX+BbgdKdw/N3h+tZkPy
-         ELmGEi1u0P7MDr30FDEAuYOxMXC7Gc5EPwGet1MPLR0A/CqfumF4mQdKaxNdC5XrWEFE
-         xAA4l1FB5f8czIGPjtsbmDZ8XYJVwAuOmdWcGkPY5wEopLT/DnibN4F9DpLVH/GgTZe+
-         Ea2Q==
+        bh=jcrUNLj2XLS6vfT/cRiNWOvEHgt0d3Bmo/K7d1NDzsU=;
+        b=OOmD5us/+Xlmx0SkFsUh2oMgN3oY6FsAslJbclwAQSaMZrZWhuy4J+jTKmEJUMxCP9
+         aQStHJxfjZBPLZZdrmnmaC9eBqa0ExRpXG19UmJHHG8+1lUb/z2xUeAPglPsuCQKwbCT
+         S2idXVt7vq2N0Oepay8GEld7FKG580sFMOKRibP5UXqVOapxZ9Fc28MGRhVn/K5FfEwO
+         Fz7z+GO9SqJ+LTngaAFaxtO81tKx1JjVssmi0mXzJUrwQZAAjjaBtJWKU7Y72iE3KWlX
+         ESjPv8irpMCYeVXS02CEWG4xeoYpZ7LCP9g0BAlW9lVQPUwzdH2od8822Vecfqdo7XYs
+         jKBg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798569784; x=1799174584;
+        d=1e100.net; s=20260707; t=1798569790; x=1799174590;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=v2A633SkHX3D+x9Mwx2b9jF5JFB8hHitNl8bhW4q050=;
-        b=ZpPDhR5hGwGKQcS3T+aU5ND73EwF2WDnSjop/30zbFJbfBnTXu1IOj61YgmqO6iuHL
-         mv4RYOS7XmD9GEPktFQqhWAQFIRjYM7j1nJWOgX3fMmiOlb878E45CwLpEr8g2jSkzI/
-         cB7602LmqmKXCwssHYNXwhC98V1YrpamYToa9eHIYMTOIH0Szus/HpX+D0Nserey4E62
-         9PMlzsOR/qbdFtTpOB0FoOy4IFAbUuXR4Zlt5ZJsMsQpd/pDftazxK1H3QrrizI1mjhs
-         ow0iDuA4FEY+8zjux9maBO51vTJiAYkc/JVEtLOwyGqWLmELZfEhA+dQzlNTWTWWdEXV
-         Ixeg==
-X-Forwarded-Encrypted: i=1; AL+hErH5Y80++b3sTKOYeVWu1DmfqsrvRXnwJruJKRA9QNY1vnot4hb+3aoVbf4h7SEiWTf2h0yXYmp0Aiitk4A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHelkr5hfxWnXqGZk0MaQIYsdUTHSHsg0jI8mqDZZoPyLtBsmKo
-	jc2hL/1oxxvqbFKforb0SK9BCtq81WFLsbEACyVE5lDnRCSg2lKPNrU7
-X-Gm-Gg: AZFdTZfN4/Os1Pu8ziN257f48u8SFF+laQxJzp4s9XV0MGhhy/K20+hdQx/8/dY7ilE
-	oH/m/jh0NEYeisMFagr6CdEkmqY1BmwWmTatSVaSTH6vjMBqnW4ilr34k9PnGF0Xiz9ZGI6BBUO
-	k30DMYNd2PFM68kGyNG1snL85vcMFDZWmBoCjeT4OcABYr/cU8n5G8SUFUQyFIwNvi/LbiKV6n4
-	FBk5quMYf7ehLRPDQJYmHMqeIh3SHzxTh2+fg9/GPxwrIbmL7nhIqPtpT0M4LdZ7vyfetY9HgRF
-	YgGsxWlqI+wgLqtf7dyP49jlf2pbPkE3JRuzfwNMJYQ6VlqXlHzr0wF1n9vbnBWLxYH9c6S3YnG
-	02SvQ4LCqdN5IQzQb30JFdbPjWsNqMY87Zk5EcwpAy0GGXUXYolHLM2DWmJ2lZ3A7bXSDpyD1Kr
-	AiWpe3hYxrXjMOwntgDU72zmSANlYQQD5Hi/Y0nGcaiQoib7jjUa87eOnUnFaM1JtbBxBXXZEuX
-	CezBzoAC0yLwZflm7SXtdIf+XZcz7ASC6dobdiA70/wHsMNsvUuk/iuUcA/7t7ITctNqimKLp0U
-	EAMeAHkjhQIfAI5gR64pwwTYWwKZGDRERW5pcs6x3uqNPLbTZkmOLtEiykTBXd16E6fqiymFlWa
-	JeM5q3KenI2CZ
-X-Received: by 2002:a05:7300:1913:b0:378:314:4042 with SMTP id 5a478bee46e88-38b27893b4fmr37570719eec.14.1798569784219;
-        Tue, 29 Dec 2026 10:43:04 -0800 (PST)
+        bh=jcrUNLj2XLS6vfT/cRiNWOvEHgt0d3Bmo/K7d1NDzsU=;
+        b=cLuwlGqjnMJ96WM12P5Z6MnZAEE5SHHtXKvnxPKYKubm5Eyk1FkheVR0BsyPFgvl1L
+         QlTskCfvrHIeag+M2zH4YvJXv/H1IA7vBjM6M9hufkW98ByEqDTpfrR29POfHvqhZn6J
+         ZZX/Dx4d5a/XH5EydrbOD+sqyGWuMvYosAGS33WitC/t/BkiB1XAizqFqKy6EEj7Kzta
+         S1GPCXOoDLKs5065XiUGRD6ly/0ye3tTEZssPTYDtBjl8LJqloTuFm8oJXUc7SCOwgiG
+         T+D+ygPtj4FdSIJ7Zf+wHwal8G85VbkhMlv+96M3b2Vps0XPvjhATHnNmQFPVOml4fip
+         sKNw==
+X-Forwarded-Encrypted: i=1; AL+hErHqnNkqG8eZ3k0sQzlYYOGBOfbR6kBKIPug9uTbSF50orcOX6AnmqNyL8rDn0j6KeS/eqSSXANv2rckP10=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG/dZSiI7Lx4hPQZ9uQ6f9byH7ouYn7/JlcXoN8Ezut8tpENZ0l
+	ijIQRWJ8cGePvNV1FX8V4d9vkGm1+ZuSooXvYh0WdBK7Q1DeVptcitiI
+X-Gm-Gg: AZFdTZcZI4lEyY2irWIqap1pn52EapFpwg5w8TpxZRsQrCBf75CoUgQSuWUGXlGbCtM
+	YpTzRgTr1S0rHmY1poL3hIK0mpaGrBW3NIJehVjPtV+4n7v9KQUYUkIyobL76VdQemjaZDW1X74
+	tZX9Ja6uBULAhVqOwmlasajIIRjnljOKOkJor71g/8+1n2ap7WNzPN8GTwhMk/bjQ2spCbXFsDU
+	bcuBp+wlX4DV4dcjjEdk/RYQmxwTrrSsqpXm3ZdVuHnIyR34W1CE6XHy5H0K//2mvXhX32nB7//
+	hijPirqUy6j9Y+ZZVsqwpv3zqauGResnpV2Syz21r7tZV1vaP/UtZxmhY7KYqWnBq0NJ2PWQvMg
+	Dh5BIFU7oWfaLFfzPuMc/VfkClRdpIqnmT+8JzOOjq4SyYVaz47tAmJ1sZumXnn2Ts/zYpPiKXK
+	J6rtiL9BDkawl3uyfw9g3fO0D1wuIMW/qagZxB7HahcDJTLbcruNawosgts9P7LwcV70q5V9U8W
+	hVr4YKbGEk0vRjKCwws9mO73fFGD8+rWnzAiwiI4dEQrAJEXjf7GtNe1O7T+acVvSa2NOl5XJJv
+	QXspaczKrrOh8wGNHpUq5lndF8pUASuRLDT0rmKt4VbPxoPWYYSwEToG/HE2M07x/n87cdHsihU
+	YSdTEMyoemIEOJQ==
+X-Received: by 2002:a05:7300:6401:b0:386:cffd:bda6 with SMTP id 5a478bee46e88-38b27896f98mr36230376eec.5.1798569789672;
+        Tue, 29 Dec 2026 10:43:09 -0800 (PST)
 Received: from anon-laptop ([2401:4900:8901:5abd:e8c9:f171:1951:c115])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d4f4535c9sm22381291eec.5.2026.12.29.10.42.59
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d4f4535c9sm22381291eec.5.2026.12.29.10.43.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 10:43:03 -0800 (PST)
+        Tue, 29 Dec 2026 10:43:09 -0800 (PST)
 From: Wahid Khan <wahidzk0091@gmail.com>
 To: airlied@redhat.com,
 	kraxel@redhat.com,
@@ -92,11 +92,10 @@ Cc: gurchetansingh@chromium.org,
 	dri-devel@lists.freedesktop.org,
 	virtualization@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Wahid Khan <wahidzk0091@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v5 3/4] drm/virtio: release the suspended state on unbind
-Date: Wed, 30 Dec 2026 00:12:36 +0530
-Message-ID: <20261229184237.3310076-4-wahidzk0091@gmail.com>
+	Wahid Khan <wahidzk0091@gmail.com>
+Subject: [PATCH v5 4/4] drm/virtio: fail ioctls with -ENODEV after a failed resume
+Date: Wed, 30 Dec 2026 00:12:37 +0530
+Message-ID: <20261229184237.3310076-5-wahidzk0091@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261229184237.3310076-1-wahidzk0091@gmail.com>
 References: <20261229184237.3310076-1-wahidzk0091@gmail.com>
@@ -111,41 +110,130 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-drm_mode_config_helper_suspend() keeps a duplicate of the modeset state in
-dev->mode_config.suspend_state until drm_mode_config_helper_resume() uses
-it. The state holds a reference on the drm_device. If the resume fails
-before that, unbinding the driver leaves the reference in place and the
-drm_device is never released.
+Commands are dropped once a failed resume has left no virtqueues, but the
+ioctls which queue them still report success. An execbuffer returns a fence
+which has already failed, and a new resource exists only in the guest.
 
-Drop the state in virtio_gpu_remove().
+Return -ENODEV from the ioctls which create resources, contexts or
+handles, submit commands or transfer data, so that userspace can tell
+that the device is gone. Userspace is frozen while suspend and resume
+replace the queues, so it only finds them missing after a failure.
 
 Fixes: cad6a879a7fb ("drm/virtio: Freeze and restore hooks to support suspend and resume")
-Cc: stable@vger.kernel.org
 Signed-off-by: Wahid Khan <wahidzk0091@gmail.com>
 ---
- drivers/gpu/drm/virtio/virtgpu_drv.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/gpu/drm/virtio/virtgpu_gem.c    |  6 ++++++
+ drivers/gpu/drm/virtio/virtgpu_ioctl.c  | 15 +++++++++++++++
+ drivers/gpu/drm/virtio/virtgpu_prime.c  |  3 +++
+ drivers/gpu/drm/virtio/virtgpu_submit.c |  3 +++
+ 4 files changed, 27 insertions(+)
 
-diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.c b/drivers/gpu/drm/virtio/virtgpu_drv.c
-index 09b0d1bf5ba..969cfb0a7e5 100644
---- a/drivers/gpu/drm/virtio/virtgpu_drv.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_drv.c
-@@ -142,6 +142,15 @@ static void virtio_gpu_remove(struct virtio_device *vdev)
- 	if (drm_core_check_feature(dev, DRIVER_ATOMIC))
- 		drm_atomic_helper_shutdown(dev);
+diff --git a/drivers/gpu/drm/virtio/virtgpu_gem.c b/drivers/gpu/drm/virtio/virtgpu_gem.c
+index d2f0b8a3f17..fd59389ae96 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_gem.c
++++ b/drivers/gpu/drm/virtio/virtgpu_gem.c
+@@ -68,6 +68,9 @@ int virtio_gpu_mode_dumb_create(struct drm_file *file_priv,
+ 	int ret;
+ 	uint32_t pitch;
  
-+	/*
-+	 * A failed resume leaves the state saved by suspend behind, which
-+	 * holds a reference on the device.
-+	 */
-+	if (dev->mode_config.suspend_state) {
-+		drm_atomic_commit_put(dev->mode_config.suspend_state);
-+		dev->mode_config.suspend_state = NULL;
-+	}
++	if (!vgdev->ctrlq.vq)
++		return -ENODEV;
 +
- 	virtio_gpu_deinit(dev);
- 	drm_dev_put(dev);
- }
+ 	if (args->bpp != 32)
+ 		return -EINVAL;
+ 
+@@ -106,6 +109,9 @@ int virtio_gpu_gem_object_open(struct drm_gem_object *obj,
+ 	struct virtio_gpu_fpriv *vfpriv = file->driver_priv;
+ 	struct virtio_gpu_object_array *objs;
+ 
++	if (!vgdev->ctrlq.vq)
++		return -ENODEV;
++
+ 	if (!vgdev->has_virgl_3d)
+ 		goto out_notify;
+ 
+diff --git a/drivers/gpu/drm/virtio/virtgpu_ioctl.c b/drivers/gpu/drm/virtio/virtgpu_ioctl.c
+index 81e70a12b35..11887c766b1 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_ioctl.c
++++ b/drivers/gpu/drm/virtio/virtgpu_ioctl.c
+@@ -143,6 +143,9 @@ static int virtio_gpu_resource_create_ioctl(struct drm_device *dev, void *data,
+ 	uint32_t handle = 0;
+ 	struct virtio_gpu_object_params params = { 0 };
+ 
++	if (!vgdev->ctrlq.vq)
++		return -ENODEV;
++
+ 	if (vgdev->has_virgl_3d) {
+ 		virtio_gpu_create_context(dev, file);
+ 		params.virgl = true;
+@@ -241,6 +244,9 @@ static int virtio_gpu_transfer_from_host_ioctl(struct drm_device *dev,
+ 	if (vgdev->has_virgl_3d == false)
+ 		return -ENOSYS;
+ 
++	if (!vgdev->ctrlq.vq)
++		return -ENODEV;
++
+ 	virtio_gpu_create_context(dev, file);
+ 	objs = virtio_gpu_array_from_handles(file, &args->bo_handle, 1);
+ 	if (objs == NULL)
+@@ -314,6 +320,9 @@ static int virtio_gpu_transfer_to_host_ioctl(struct drm_device *dev, void *data,
+ 	int ret;
+ 	u32 offset = args->offset;
+ 
++	if (!vgdev->ctrlq.vq)
++		return -ENODEV;
++
+ 	objs = virtio_gpu_array_from_handles(file, &args->bo_handle, 1);
+ 	if (objs == NULL)
+ 		return -ENOENT;
+@@ -561,6 +570,9 @@ static int virtio_gpu_resource_create_blob_ioctl(struct drm_device *dev,
+ 	struct virtio_gpu_fpriv *vfpriv = file->driver_priv;
+ 	struct drm_virtgpu_resource_create_blob *rc_blob = data;
+ 
++	if (!vgdev->ctrlq.vq)
++		return -ENODEV;
++
+ 	if (verify_blob(vgdev, vfpriv, &params, rc_blob,
+ 			&guest_blob, &host3d_blob))
+ 		return -EINVAL;
+@@ -643,6 +655,9 @@ static int virtio_gpu_context_init_ioctl(struct drm_device *dev,
+ 	if (!vgdev->has_context_init || !vgdev->has_virgl_3d)
+ 		return -EINVAL;
+ 
++	if (!vgdev->ctrlq.vq)
++		return -ENODEV;
++
+ 	/* Number of unique parameters supported at this time. */
+ 	if (num_params > 4)
+ 		return -EINVAL;
+diff --git a/drivers/gpu/drm/virtio/virtgpu_prime.c b/drivers/gpu/drm/virtio/virtgpu_prime.c
+index a47783b47dc..2ad06a0e95e 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_prime.c
++++ b/drivers/gpu/drm/virtio/virtgpu_prime.c
+@@ -349,6 +349,9 @@ struct drm_gem_object *virtgpu_gem_prime_import(struct drm_device *dev,
+ 		}
+ 	}
+ 
++	if (!vgdev->ctrlq.vq)
++		return ERR_PTR(-ENODEV);
++
+ 	if (!vgdev->has_resource_blob || vgdev->has_virgl_3d)
+ 		return drm_gem_prime_import(dev, buf);
+ 
+diff --git a/drivers/gpu/drm/virtio/virtgpu_submit.c b/drivers/gpu/drm/virtio/virtgpu_submit.c
+index 6580ece6587..65f2b3d87a4 100644
+--- a/drivers/gpu/drm/virtio/virtgpu_submit.c
++++ b/drivers/gpu/drm/virtio/virtgpu_submit.c
+@@ -488,6 +488,9 @@ int virtio_gpu_execbuffer_ioctl(struct drm_device *dev, void *data,
+ 	if (!vgdev->has_virgl_3d)
+ 		return -ENOSYS;
+ 
++	if (!vgdev->ctrlq.vq)
++		return -ENODEV;
++
+ 	if (exbuf->flags & ~VIRTGPU_EXECBUF_FLAGS)
+ 		return ret;
+ 
 -- 
 2.56.1
 
