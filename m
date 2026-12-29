@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798575812;
-	b=dM6eogO6OyiwVW0tkNNor4PIbLVlhVW8whvnP9cBt+MlaRoNUG6A6sggYIIAUe/wB/4K
-	 2eH/M54WzgUJ0Bab/bfuU9F5Oer+asqw1BYTjPVwMUkGk6J+juKkP8BUT6gbkSNczBj42
-	 GkRioBY10GZZDq79vDwr+jtnoMMiclMQTx1SdryCixbR7b8dfBZ7h8UXaRdzCPlcMCgob
-	 xWp0EMUhBdDJiYi1lqeVAolMurlXGqOtyzeBnAaEdcXKFsix0z0Cn+X+42ypPm7w+75H2
-	 Q0ZJ+/mkdfKuFmzdgVOfNV+gqlpmK+CYKxgnXmPK3b+bzIVd6uGdhZ1El6ytTpn3gyA==
+	t=1798575816;
+	b=pqz3YCLlZvW6eBvD5nj0WuacNMr60+vkPdRCJn78FfbjWABsFZC2ayI1Q5YfS0uyVTbU
+	 hj8fRldiAH98rx8rhEKzcQrKAPkURz1C0Z9F1UPMqupsWA8P2ilcUtzTmZiMMT1HJt+JI
+	 DaOUL55W7WtvbzzC1TEWjBuSxxk7kNHfV2uTvuXYC7OCXHX/cgpSvacqX2FR/yt8uqOdl
+	 KxOpq4ZZ6vvXUiOHv5DnRaadGPCeLTELygCccWJHaeO0C4TvrClia4ImGgnRT+YV1HGKq
+	 Bjpd00Bas6VKK6xt6eIHltFv4PNjdIr/YV6An7CZeGw6MQrtJrseUj+nIm4XwlH8vNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798575812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798575816;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ir5r2uSmJ7ZX3HzHdK51OyXjS+aVGRRTG6/PxwsylPM=;
-	b=VPzu6JtWg2LsR1ov74Tg/vHyGd/zCdcOo7EZ81tn6qitZL62/TwnP9ZHU7QnD9BZ4jyQ
-	 l4fbgAjGiJNpLiBT/GdJLiWnahmByj9Ys6bBVZlYDia20Muwhcr3nq7TCfedmFW1V2uzF
-	 r2JBkyfb/gJynzu0sE4Av2y+DYDF/DrD18ohxlHzPXHM3sJKkk9gY318mLPcYyibcRnjh
-	 iQnrcDYHBg/2qkj+No4XRLE571ga8XIlac5TkDI+GIgHGDBbOw6otMxYVxAkawIBYpvRT
-	 zHAhYEptJIumc5MCUd9DxafhF/AxFz96y3+qMxOUocP8O+0uBjsILQDzhksOKJ1JfGA==
+	bh=d3vU5QW5cfVw3aznU7ssoQqOMRRhZaQUAPQ2bOPYnUY=;
+	b=jPITi5pObRqkE8BolBMEvxRE3y+a9sDxQSLMuq3sl0H7DSevIC5+ZXzBfMfjYPyAgJH7
+	 kmGW2cb/w5e2HONaR+7OxdCHU/lmnsEfvrvZNhHVHuG4uYWgx0kNn3RuQdOSno6b3kAFD
+	 kpWIabCvORDA0r7DnPHsRfrttkvXmG7JbPkK+6QE7b0hx1acETn5Kir4x0RfDd0MGuhzI
+	 jOF9Fv6Pdrg09lcGb3Gcdo+7pgUehAqYPFBQsKnDqJx5J+osXeYppa2oouc6S8WKPRFR5
+	 N40pBT0sOjg7fFueb80xcnVRGXwKSQIXodqcrn+hf2MX69kj0EJi01csPL8B/b6LFNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m1iUlu74;
-	arc=none smtp.remote-ip=209.85.160.174
-Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VFYIEiHq;
+	arc=none smtp.remote-ip=209.85.160.182
+Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DECF7606A695
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 20:23:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DECF7606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1279B606A698
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 20:23:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1279B606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m1iUlu74
-Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-55eba406428so76061961cf.0
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 12:23:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VFYIEiHq
+Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-5624511ebc5so22124911cf.3
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 12:23:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798575811; x=1799180611; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798575815; x=1799180615; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ir5r2uSmJ7ZX3HzHdK51OyXjS+aVGRRTG6/PxwsylPM=;
-        b=m1iUlu74DqXY+ReA0cXYXqbh4urJUeIhdCA7rkiYjFvBKkQuS9oleXMcBFFl710wrS
-         yIEzHP9/Jqb4Up5MxObSX0Cxa1JosNgiSb9otTXDoxu4NtaiRzDh5FathLXCCsqv67B/
-         Th8PROhCLqRSasbcI0KVxJW37U1ctsg5+My/DZjfOU+YzO4CHu12xjGuc7v/1UMZm/zN
-         0hrAjdiutoxiBinzQo+Skkuhzl+jQ+w2Df6ffawQ3MOIHWmqbwQR/bLtsPb5Dx2aTHpD
-         SOLgkzLs8XAGVh5oiWSMLIZkvHw1Byqiaw+KWH/SaGN1qcQ91IHn349vJW0Cl7Ne8D3W
-         Stfw==
+        bh=d3vU5QW5cfVw3aznU7ssoQqOMRRhZaQUAPQ2bOPYnUY=;
+        b=VFYIEiHqtQq53znwgU3hL3EzUV5D5u/RnOOI2p7KEEWFJ2fMzbVXjDuvQ3qweBSPdw
+         8uUlUvvXWuJvTxag9AAWWAjBDQuf/EoRhMae0YxL6/fkRfzBZr0egLo1g8JCRW4w+RGk
+         s3Uo/byJX10IWRC4s+1if8960Mo6PYKl3YZPeNKjmUZm3Gij20PPQ8Z0aZsTEU/Ui7j8
+         uSGXaRwWzNRALMuULm55cX20gX6XZqTtpnKIE5/Pkd2XdyOJO/iBLW9/18P3rI7HdguD
+         WAPQdFKRZ/5DON00vOZcOz9wED1QjZKthNlw5rqFKB1XjBcj5VAzElqhxFL+ITXXtYPk
+         xPhQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798575811; x=1799180611;
+        d=1e100.net; s=20260707; t=1798575815; x=1799180615;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ir5r2uSmJ7ZX3HzHdK51OyXjS+aVGRRTG6/PxwsylPM=;
-        b=Z4xD3B+LBGIyjeB2i/oG9lPqmcdvgoZXtrgW2I+skxzkuUZDPIU8ZWxgSpIz33dDHc
-         s86/PH39tT7TBb9SJtMCRJISeL+JRueDFvzmeqp/WzfPMzkg4M/Lnfe+RkHc9hS6Xx1Z
-         t6VL40ZB8nj2/mLNH2EqD5ciJxXhgGgEi1uFFz6Pla+W7hDeT8bRmpeuXJLG2iotKJ4F
-         N90yFnuy85rlQyE4XmlThG+2ULbMb8euy1Oy8/ij5o61Qb4zDbza4/oLIK4Pnayp/zgX
-         R39QNOriVc/hlIUPClaEZBreHIoydn7UzPiVRZKJ3PVCeae4DLSdMeKVbBhSWRJZOCKA
-         j2Qw==
-X-Forwarded-Encrypted: i=1; AL+hErFjdLVmZeXJTE+4hLhKxFGhnTRIKAYy0lZrHmSSIKCd3OONXiOPnNvD5EPWeq1GX3aiAjucxj50LMJ/Jz0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHynMPfn1pi4nAo4k00TcnWaqE4LujWy1Ek8vdyz0hUZpplOFOe
-	62MJEaAiPvyt2Rm5H9xvizVc3cFkN/jrcpSNiiTEJiG+Ohum4LAqq8ha
-X-Gm-Gg: AZFdTZe+iJUg+PCiHFGtzno1s1psc4C2I+yPJWXqtKc5x680Aq45PSPvgjcRSAR6Aaq
-	h/QdlXkbADoJZ5UcodJN+vL5yp2EqQ2q4y6nPf5NDarRezKbUHzj9Ecz7xvjlsDYCEHaHB6zrZ8
-	PEPkKFxM0QxoPE/hONLz5ta6L2UWU5n4EhNbiTNVzATaN8n/JFAF2exqkmTrYJ9Xe8HKUcAf2dv
-	zQusz+WSF8O6yDmd2y9p4qHzL628vY86yz/MzGWADcwocYqANUtD6oAv47A+oO6BqKZP7TSH9y9
-	YVrc8HfA/T95dCzllbIyrA9+XS04vlrvBpH7uk+A4pIrmjsSccBZ/oIc2Au5dXKizLaz+kYaVF6
-	5TX2hbdeJrndmj8s9gjZmo5V7695koKIfflylaTTMj4BChH6/7TbNsgtLOvQ/+fYcgWzpRBgEaC
-	6Go9t+bNWzaxwj1ikyEjlCUXJvy2JJ3XSnGZLtVjCjB3sGSTdRgbtGcIUSvwkp3L4dA1UVy5XhP
-	Q5LZRWAaPzF3lXcQ3TmUusWXOA21qz8mdMHETX6N0BamASJ/nypODXMUE+WsOnjbaoknI/AZzGc
-	R9S+qpIV4kWyx+ONFPf3zD372hYumS+w1aseuZv2gNv4ViJvIYm5HVtWB+I5kFWFIE72sisEvP8
-	XqgUdV/EY0W8qjoK02Uqd4U+EVvWz972p9vVKBb8QuvqDrJjwo0b6DwnNsRRM
-X-Received: by 2002:a05:622a:1654:b0:55d:3721:872c with SMTP id d75a77b69052e-5608f50605fmr445885341cf.72.1798575810726;
-        Tue, 29 Dec 2026 12:23:30 -0800 (PST)
+        bh=d3vU5QW5cfVw3aznU7ssoQqOMRRhZaQUAPQ2bOPYnUY=;
+        b=fupz4wd4lZQ55epPX4S77OAcFbtnaFx5CP80hsmyfVrMzPVcubC2Waz5yXe74ZoVT2
+         jFqwUfUgoWPf7/HU1l3x5Oa5F25Pg7knx53JdNUFW/grcoVeJR8sebreKeWcFouNArZK
+         KbocJfTalDuy4+FssFzj/pmVPSh7EKBb5baNcnKIafCz1NzWBGL+ichei8J42Nekx4hX
+         dR7emhhj218TCC8CNeI1VffXsBSwj/7edT2RqSird9Pwvw6fEcSFsPAlJ0jmT5jK4Z0q
+         yFVLIpIa5ZWMbxKrZQFUOLVsvalMK7NqzQ8jzcMt+zq6LWNoox9Qcp3kJp+lzIgbAmud
+         hg3Q==
+X-Forwarded-Encrypted: i=1; AL+hErGgwRtBonJJzgcWgrCz8fjeM4q/2aLjq80nXf4ANNhep8itZulmf35TstLLczBLERUAl2hBQlGiUFNPbi0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGtQzkexdD/WNqyUFFcH351/D3WycSPeglxvHmiz4BrRz6k8cGQ
+	i4EZ/3cx9MyZqOBbliNRvdQZUrd229SmE90A0+BHQHFiByb3HXDvS1uV
+X-Gm-Gg: AZFdTZdVJo3LGznsBhKXpxEj4GjqGQzAqfo9Pn/O7d7f9UZB1YUDSZYvkwsfo8Z6YuY
+	+l/ywylbi9MUdCr7gmeSM7CH478+uKmnXQ8nkG+FXnPStlu79C3iR5dGIKRYfO6HwtmQm8vI/ko
+	To+pFzLpKebKa4TRcNFQ85KBlxFwj5obHnLMD2zTVsXU3zefMt+RFOiz/Nn2qqsHsl9GKIkFauP
+	Bq6QfMkR1KYLZxb2GFQ9qia7kpV81jF99YZF0vcHtIb0EQHJl/rb40hxXO/LQXx4rfBC6gH83pk
+	RGFfX4+2ySA7Ehukkdff54lRwgnVLWZFC4bJKnOttMAsAkcEJfLD99U555322uO2JcsT9LM+CPr
+	bvgTPBUfMKo9NvnRQK/jNrHp7mCAYLQucPWKnTO+97rKOzYFS0YFeZu8ezEVBrmSdIWVOJJub0H
+	i+9ehpBzpMN4bnsSGnvHZSmUjQuQTDS6s6gQVkeDq1ODnsqlw6zOWOb1TEAONMfRgf98vaTumKU
+	TqpM8tWRRAanN145/+SvyyY4ZvpgpJqfERQ50fFKUcYduhVPICK1coVg2GVUh/OwHEiGEUjBwbC
+	jsKKt55Wy97YOVo32/PRPEvJPezu5EftTY4GO9X0kAOrBsMCuyMuYqT+ay5axjaH43tdrSGQ4nT
+	Z23t3Yr/ROjP1+wu0WXyitdRoa90FEpXA8YtOVuuZF3Mx8sGLtYXhkp6qziD7
+X-Received: by 2002:a05:622b:289:10b0:560:7575:5385 with SMTP id d75a77b69052e-5608f504ae2mr321551941cf.71.1798575815120;
+        Tue, 29 Dec 2026 12:23:35 -0800 (PST)
 Received: from cachyos-mpg-x870e ([142.188.21.115])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5607c73cae7sm230888251cf.20.2026.12.29.12.23.28
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5607c73cae7sm230888251cf.20.2026.12.29.12.23.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 12:23:30 -0800 (PST)
+        Tue, 29 Dec 2026 12:23:34 -0800 (PST)
 From: Trijal Saha <trijalsaha2012@gmail.com>
 To: Krzysztof Kozlowski <krzk@kernel.org>,
 	Peter Griffin <peter.griffin@linaro.org>,
@@ -105,9 +105,9 @@ Cc: Rob Herring <robh@kernel.org>,
 	linux-clk@vger.kernel.org,
 	linux-watchdog@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 01/12] dt-bindings: soc: samsung: exynos-pmu: Add gs301 and gs401
-Date: Tue, 29 Dec 2026 15:19:44 -0500
-Message-ID: <20261229201955.731569-2-trijalsaha2012@gmail.com>
+Subject: [PATCH 03/12] dt-bindings: soc: samsung: exynos-sysreg: Add gs301 and gs401
+Date: Tue, 29 Dec 2026 15:19:46 -0500
+Message-ID: <20261229201955.731569-4-trijalsaha2012@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261229201955.731569-1-trijalsaha2012@gmail.com>
 References: <20261229201955.731569-1-trijalsaha2012@gmail.com>
@@ -122,57 +122,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Google Tensor G3 (GS301) and Google Tensor G4 (GS401) share the PMU
-interface and the register layout, so gs401 uses gs301 as the fallback.
-Firmware handles the writes, as on gs101, but some register offsets differ
-from gs101.
+Document the system registers of the APM and MISC blocks of Google Tensor
+G3 (GS301) and Google Tensor G4 (GS401). MISC needs a bus clock.
 
-Allow the same reboot modes as on gs101. The new PMUs do not have the
-google,pmu-intr-gen-syscon phandle, which is only required on gs101.
+The registers of these two blocks are the same on both SoCs, so gs401 uses
+gs301 as the fallback.
 
 Co-developed-by: Luka Gejak <luka.gejak@linux.dev>
 Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
 Signed-off-by: Trijal Saha <trijalsaha2012@gmail.com>
 ---
- .../devicetree/bindings/soc/samsung/exynos-pmu.yaml   | 11 +++++++++++
+ .../bindings/soc/samsung/samsung,exynos-sysreg.yaml   | 11 +++++++++++
  1 file changed, 11 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/soc/samsung/exynos-pmu.yaml b/Documentation/devicetree/bindings/soc/samsung/exynos-pmu.yaml
-index 5bd39876e3b3..3e51812d123a 100644
---- a/Documentation/devicetree/bindings/soc/samsung/exynos-pmu.yaml
-+++ b/Documentation/devicetree/bindings/soc/samsung/exynos-pmu.yaml
-@@ -14,6 +14,10 @@ properties:
-     oneOf:
-       - enum:
-           - google,gs101-pmu
-+          - google,gs301-pmu
+diff --git a/Documentation/devicetree/bindings/soc/samsung/samsung,exynos-sysreg.yaml b/Documentation/devicetree/bindings/soc/samsung/samsung,exynos-sysreg.yaml
+index 845e0caba15a..deddc38e719a 100644
+--- a/Documentation/devicetree/bindings/soc/samsung/samsung,exynos-sysreg.yaml
++++ b/Documentation/devicetree/bindings/soc/samsung/samsung,exynos-sysreg.yaml
+@@ -21,6 +21,8 @@ properties:
+               - google,gs101-misc-sysreg
+               - google,gs101-peric0-sysreg
+               - google,gs101-peric1-sysreg
++              - google,gs301-apm-sysreg
++              - google,gs301-misc-sysreg
+               - samsung,exynos2200-cmgp-sysreg
+               - samsung,exynos2200-peric0-sysreg
+               - samsung,exynos2200-peric1-sysreg
+@@ -50,6 +52,14 @@ properties:
+               - tesla,fsd-fsys1-sysreg
+               - tesla,fsd-peric-sysreg
+           - const: syscon
 +      - items:
-+          - const: google,gs401-pmu
-+          - const: google,gs301-pmu
++          - const: google,gs401-apm-sysreg
++          - const: google,gs301-apm-sysreg
++          - const: syscon
++      - items:
++          - const: google,gs401-misc-sysreg
++          - const: google,gs301-misc-sysreg
++          - const: syscon
        - items:
            - enum:
-               - samsung,exynos3250-pmu
-@@ -196,6 +200,7 @@ allOf:
-           contains:
-             enum:
-               - google,gs101-pmu
-+              - google,gs301-pmu
-     then:
-       properties:
-         reboot-mode:
-@@ -204,6 +209,12 @@ allOf:
-             # part of lookahead group to work, instead of trailing outside of ().
-             "^mode-(?!(bootloader$|charge$|dm-verity-device-corrupted$|fastboot$|reboot-ab-update$|recovery$)|rescue$|shutdown-thermal$|shutdown-thermal-battery$)": false
- 
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: google,gs101-pmu
-+    then:
-       required:
-         - google,pmu-intr-gen-syscon
-     else:
+               - samsung,exynos5433-cam0-sysreg
+@@ -104,6 +114,7 @@ allOf:
+               - google,gs101-misc-sysreg
+               - google,gs101-peric0-sysreg
+               - google,gs101-peric1-sysreg
++              - google,gs301-misc-sysreg
+               - samsung,exynos850-cmgp-sysreg
+               - samsung,exynos850-peri-sysreg
+               - samsung,exynos850-sysreg
 -- 
 2.98.0
 
