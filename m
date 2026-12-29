@@ -1,86 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798566973;
-	b=PRBlyqpQlF7viHtyWHJfYk20z2LZjj2JNJzOObRQDsOLBb2cW5RIAUfKwXesm4GzV/Zd
-	 PL/fnQamyqlSaddCn9vwTPm5/Pcqr9DdYWNL/G/MTlUSwmkMpXHhGVX8Lq+zLdNBlQ21p
-	 TIhH6/GeQ9a1uHwyuyVlKwEtyMrns4IwwdryTKovevsPsn91AvrMz7EJ4scFp0H02dEl3
-	 UA05lxeDDvrDtdLqIWUXHN2Zfoq9U8t66elkLz2SmxKJznSel6MAQCGPHBB+oaG1eOgTy
-	 lt165GIbu4JDHWY0MZ61Nh63AT/4gIBDioN0AGOMYDzmioyjZgg3TtCNvhzEwzdfMgQ==
+	t=1798567278;
+	b=rwQtwGG23baT4COe2lnoubEJqGZ7N318EKYycz+DnzUCtDELq7U1LiLueHz8TS3/I9w2
+	 qunGy2IkJCZ/KWq5amKMzqN72MQkWcRWQSsdfu/Yn4sC6JST1Y2BlhZi6DRsZcu8/VOF3
+	 PW7RsmxtPMWGHzUbtOZzSU7C4XYcU3Zf/XjrXHErh8+Hgc2Zd75xcg2MKQRadWSIXwv2y
+	 divOvxkQNeVERGB3XiVsA0eQzhXHpMlB2XdnOfTHBYpxWr6OTZvIkkXONCjgUqJTyL45J
+	 pUtPVI+DDfymJbDrvMFYOxjKCOScuH2ssoV4IvksVWAGe62J81+TIfiuD8t3cYhotpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798566973;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798567278;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=zDV1qNIBVW7iy1vTT8kuhTl5/QVIblBOgnrFntyclGI=;
-	b=x/Vc2WqbB4cJ77gj3Dka/vwC0IbTdIK8l4A+I4IkmHULFm/jRpkMFdfnwv/4LHpBysoh
-	 ssU329iSlSVyXPGZZfCci1EfzZg9/DC/dPWKYwRdcOlfozZB80IQ4uwdUd1Y0va3WB+NB
-	 565QkknBPff4RUMVrMLe2rHQ8UvMEe0g4RJwonyqGJWwAVQCkhcQFE/rFStPAQVF7/KFG
-	 1FVLYBOApkW4pn6GpnH3Anj0Um57DqndX0LNMnQzyko0f5eFJ/1gPdqLvdaC0RJ4Jm+Jo
-	 lnS3wK91hp3cLXM9uGHx0SB0dU3m/P2EpOf5c6nVBuM2om6sEnbQPH7XyKvZfKtcobQ==
+	bh=eIZFvLK458PpW+EWTQxQJhsrlGWnUJwe5rd+3H29ptg=;
+	b=SGDLOr2Bt/rpGi9dhVTA2jYY8lKeIQsPM/DUDySVA1LSmuFLNfXPTn8zM2eHZHwVQ6V2
+	 BGKPUopBc00fWTg1vc4NeD8+u0bHmNjvcMvxOZ7Vkubx0VxkqbAJHXEBiz2W6GBsO/vml
+	 MER6RJZaBwfNG/2IlxAyYKuZYw+RM3mPIPKYoFu0+GJrQaobrBZUTiiZ2AOJoyA3IT7qI
+	 kkZEyPez4awxGK2dEWLEXm7db/wB7VTZb3otqJyuqL3kVSpwC7DocoWPP1sbCz6xiuUwT
+	 77Zq3q43Xjv1rhbrThM61ZODYytCtt6afHHs7fkDNdDVam+vt14eTkHucwDDaF/HEeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KEDNfhP9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=w3Vr5Nq9;
+	arc=none smtp.remote-ip=91.218.175.36
+Received: from out-36.mta0.migadu.com (out-36.mta0.migadu.com [91.218.175.36])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C2F606A31F;
-	Tue, 29 Dec 2026 17:56:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E114606A686
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 18:01:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E114606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KEDNfhP9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5037B1F000D9;
-	Tue, 29 Dec 2026 17:55:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798566973;
-	bh=zDV1qNIBVW7iy1vTT8kuhTl5/QVIblBOgnrFntyclGI=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=KEDNfhP9D1cGQe+fqQyfp0SqiKu0QveIrYX7BIbtjW2eOhPGpQ9sbcVaZbVYxR75M
-	 numL4m5vcfdOvII9Q69+YqUEnIN2trHFrk6XKdBLft2iiXX5FNR+tsqXjzyF88qtLA
-	 KX8sHOQrmDyrdCY6dE2WH5l5dk53SVbIYermZmIqI2aMux2hXLxAJGYcf+zmcgDpMe
-	 S2A41teNB7HwjXEsMy3wjd4NVYwiePaHezlk3BbuIjVxk1NA8OYxYQeDu5iISM140S
-	 tVoe/o95Q5QfsMwyL6Pl0MkaVHJabKoyPHjBI9aGlGfTYYmiKX7RAVE2EntEyP7B9X
-	 OC7ReyOkKgkgw==
-Date: Tue, 29 Dec 2026 17:55:49 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Dmitry Baryshkov via B4 Relay
- <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Cc: dmitry.baryshkov@oss.qualcomm.com, Stephen Boyd <sboyd@kernel.org>, Abel
- Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Lee
- Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Bjorn Andersson <andersson@kernel.org>,
- Dmitry Baryshkov <lumag@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
- Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski
- <m.szyprowski@samsung.com>, Konrad Dybcio <konradybcio@kernel.org>,
- Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
- Thara Gopinath <thara.gopinath@gmail.com>, Daniel Lezcano
- <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
- <lukasz.luba@arm.com>, Bartosz Golaszewski <brgl@kernel.org>, Linus Walleij
- <linusw@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>, Sebastian Reichel
- <sre@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, Wim Van
- Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Nam
- Tran <trannamatk@gmail.com>, Liam Girdwood <lgirdwood@gmail.com>, Mark
- Brown <broonie@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, Jaroslav Kysela
- <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-leds@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- mfd@lists.linux.dev, driver-core@lists.linux.dev, linux-pm@vger.kernel.org,
- linux-gpio@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-input@vger.kernel.org,
- linux-watchdog@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-sound@vger.kernel.org
-Subject: Re: [PATCH RFC v2 25/55] iio: adc: qcom-spmi-adc5: Support devices
- created by the PMIC driver
-Message-ID: <20261229175549.13dcb8aa@jic23-hlaptop>
-In-Reply-To: <20261229-b4-spmi-pmic-flat-v2-25-93df25316059@oss.qualcomm.com>
-References: <20261229-b4-spmi-pmic-flat-v2-0-93df25316059@oss.qualcomm.com>
-	<20261229-b4-spmi-pmic-flat-v2-25-93df25316059@oss.qualcomm.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=w3Vr5Nq9
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=4E17x7O6XqKPZKGUcGI5fHOxncDlk5vrqsKTxVyjkLo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798567275; v=1; x=1799172075;
+ b=w3Vr5Nq9V5rvmeq0TSB0iGHG7eVE9r1TG4Zt2xVnFHGMhpbF+CtEFYJYW53NYidWar6QCgg1
+ HSqTN6xL3TTaEOVl0Bnw/coCP8IJgBkKLPAjoVZ3z31h0VsmQxkligRWkBBVY/0HaVfsDVUCkx4
+ iY9mPfJAOjN9mf9ss/xCdYrQ=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 7caa1a5e61bea27a;
+	Tue, 29 Dec 2026 18:01:14 +0000
+X-Mizu-Trace-ID: 7caa1a5e61bea27a
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Zi Yan <ziy@nvidia.com>
+Cc: Usama Arif <usama.arif@linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Hugh Dickins <hughd@google.com>,
+	Muchun Song <muchun.song@linux.dev>,
+	Oscar Salvador <osalvador@suse.de>,
+	Alistair Popple <apopple@nvidia.com>,
+	Balbir Singh <balbirs@nvidia.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Barry Song <baohua@kernel.org>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Byungchul Park <byungchul@sk.com>,
+	Dev Jain <dev.jain@arm.com>,
+	Gregory Price <gourry@gourry.net>,
+	Harry Yoo <harry@kernel.org>,
+	Jann Horn <jannh@google.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Lance Yang <lance.yang@linux.dev>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Nico Pache <nico.pache@linux.dev>,
+	Pedro Falcato <pfalcato@suse.de>,
+	Rakie Kim <rakie.kim@sk.com>,
+	Rik van Riel <riel@surriel.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	kexec@lists.infradead.org,
+	dri-devel@lists.freedesktop.org,
+	nouveau@lists.freedesktop.org,
+	linux-btrfs@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	kvm@vger.kernel.org,
+	amd-gfx@lists.freedesktop.org,
+	linux-cxl@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	nvdimm@lists.linux.dev,
+	linux-mips@vger.kernel.org,
+	linux-sh@vger.kernel.org,
+	linux-doc@vger.kernel.org
+Subject: Re: [PATCH for 7.6 13/26] mm: add PG_folio for rmappable folios except hugetlb
+Date: Tue, 29 Dec 2026 10:01:06 -0800
+Message-ID: <20261229180107.906818-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261216-add_pg_folio-v1-13-ee31b3b253a3@nvidia.com>
+References: 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,21 +112,136 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Tue, 29 Dec 2026 18:17:21 +0200
-Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org> wrote:
+On Wed, 16 Dec 2026 15:03:04 -0500 Zi Yan <ziy@nvidia.com> wrote:
 
-> From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> PG_folio is used to mark every page of a rmappable folio, except hugetlb
+> folios. hugetlb folios have their own rmap handling code, so PG_folio is
+> not set to keep the code separate from normal rmap code.
 > 
-> The driver depends on the device node of the function for the register
-> base and the match data. This prevents it from being used if the
-> function is instantiated by the PMIC driver, as such a function has no
-> reg or compatible properties.
+> For PG_folio accessors, only PageFolio() and __SetPageFolio() are added,
+> since PG_folio is only set at folio allocation/initialization time and
+> cleared via ->flags.f directly when the folio is freed to buddy. For folio,
+> folio_test_rmappable() is added instead of folio_test_folio() to avoid
+> confusion.
 > 
-> Use the helpers which support both cases and add a platform device ID
-> table, so that the driver can be matched and loaded for such devices.
+> Signed-off-by: Zi Yan <ziy@nvidia.com>
+> To: David Hildenbrand <david@kernel.org>
+> To: Zi Yan <ziy@nvidia.com>
+> To: Andrew Morton <akpm@linux-foundation.org>
+> Cc: "Liam R. Howlett" <liam@infradead.org>
+> Cc: Vlastimil Babka <vbabka@kernel.org>
+> Cc: Mike Rapoport <rppt@kernel.org>
+> Cc: Suren Baghdasaryan <surenb@google.com>
+> Cc: Michal Hocko <mhocko@suse.com>
+> Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+> Cc: Nico Pache <nico.pache@linux.dev>
+> Cc: Ryan Roberts <ryan.roberts@arm.com>
+> Cc: Dev Jain <dev.jain@arm.com>
+> Cc: Barry Song <baohua@kernel.org>
+> Cc: Lance Yang <lance.yang@linux.dev>
+> Cc: Usama Arif <usama.arif@linux.dev>
+> Cc: Kiryl Shutsemau <kas@kernel.org>
+> Cc: linux-mm@kvack.org
+> Cc: linux-kernel@vger.kernel.org
+> ---
+>  include/linux/page-flags.h | 22 +++++++++++++++++++++-
+>  mm/huge_memory.c           |  1 +
+>  mm/internal.h              | 11 +++++++++--
+>  3 files changed, 31 insertions(+), 3 deletions(-)
 > 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+> diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
+> index 0da1f1ec2e230..0abc933fdb45b 100644
+> --- a/include/linux/page-flags.h
+> +++ b/include/linux/page-flags.h
+> @@ -101,7 +101,7 @@ enum pageflags {
+>  	PG_owner_2,		/* Owner use. If pagecache, fs may use */
+>  	PG_arch_1,
+>  	PG_reserved,
+> -	PG_folio,		/* Do not use: reserved for folio identification */
+> +	PG_folio,		/* Page belongs to an rmappable folio */
+>  	PG_private_2,		/* If pagecache, has fs aux data */
+>  	PG_reclaim,		/* To be reclaimed asap */
+>  	PG_swapbacked,		/* Page is backed by RAM/swap */
+> @@ -571,6 +571,26 @@ FOLIO_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+>  	__FOLIO_CLEAR_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+>  	__FOLIO_SET_FLAG(swapbacked, FOLIO_HEAD_PAGE)
+>  
+> +/*
+> + * PG_folio is set on every page of a non-hugetlb rmappable folio at folio
+> + * allocation/initialization and cleared when freed to buddy allocator.
+> + * hugetlb folios and zero folios (order-0 or huge) do not have it.
+> + */
+> +static __always_inline bool PageFolio(const struct page *page)
+> +{
+> +	return test_bit(PG_folio, &PF_ANY(page, 0)->flags.f);
+> +}
+> +
+> +static __always_inline void __SetPageFolio(struct page *page)
+> +{
+> +	__set_bit(PG_folio, &PF_ANY(page, 1)->flags.f);
+> +}
+> +
+> +static __always_inline bool folio_test_rmappable(const struct folio *folio)
+> +{
+> +	return test_bit(PG_folio, const_folio_flags(folio, FOLIO_HEAD_PAGE));
+> +}
+> +
+>  /*
+>   * Private page markings that may be used by the filesystem that owns the page
+>   * for its own purposes.
+> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+> index 9bb4b7bb37ef8..dfa0ad8f524be 100644
+> --- a/mm/huge_memory.c
+> +++ b/mm/huge_memory.c
+> @@ -3861,6 +3861,7 @@ static void __split_folio_to_order(struct folio *folio, int old_order,
+>  		 */
+>  		new_flags.f |= data_race(folio->flags.f) &
+>  				((1L << PG_referenced) |
+> +				 (1L << PG_folio) |
+>  				 (1L << PG_swapbacked) |
+>  				 (1L << PG_swapcache) |
+>  				 (1L << PG_mlocked) |
+> diff --git a/mm/internal.h b/mm/internal.h
+> index 23c6b6d19b6af..eba5cff203763 100644
+> --- a/mm/internal.h
+> +++ b/mm/internal.h
+> @@ -822,8 +822,15 @@ static inline struct folio *page_rmappable_folio(struct page *page)
+>  {
+>  	struct folio *folio = (struct folio *)page;
+>  
+> -	if (folio && folio_test_large(folio))
+> -		folio_set_large_rmappable(folio);
+> +	if (folio) {
+> +		int i;
+> +
+> +		for (i = 0; i < folio_nr_pages(folio); i++)
+> +			__SetPageFolio(folio_page(folio, i));
+
+Hello Zi!
+
+Do we need this on tail pages already? As far as I can see, the functional
+checks all use folio_test_rmappable(), which only looks at the head page.
+Only the DEBUG_VM checks in patch 24 and dax_folio_init() itself test tail
+pages. Could marking just the head avoid the +47% on unzeroed order-9
+alloc+put, and the second set of vmemmap templates in patch 16?
+The DEBUG_VM checks would then have to test only the head instead of the
+first and last mapped page, and fsdax could mark all pages at memmap init,
+as you already plan.
+
+Thanks,
+Usama
+
+> +
+> +		if (folio_test_large(folio))
+> +			folio_set_large_rmappable(folio);
+> +	}
+>  	return folio;
+>  }
+>  
+> 
+> -- 
+> 2.53.0
+> 
+> 
