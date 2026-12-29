@@ -1,76 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798528735;
-	b=dOy4/f+O225R6LXcmxTQZUhdILgAKc0oSF5HDnNsY3Rzhz6BQ3BV4gm0qgFXgMDV+7/n
-	 6oJiglieBYZy52Ls5OnqYfuFMCyDewZ+DDl+Xi+4kVGlB4YdaVe3Qq/CQtYKatyXfxt0d
-	 EFPTfeuwaMv1v16sdPeUu0MzJHCsXeitF/MtewxxgSMO/5/92R2j1/RB+MvG3qsswVz4v
-	 LElrP8RAzcFx1YaOOOLxDYeHVsnXpkQu8iJrMIGee4hHDnoOPgj4AfIFDnVfKGZRYVBJI
-	 Mn8VNiAwHsNusUrycgZbiKjL/+T/YEeKtSA0Q1gxb6O990zDbG+F7UygSX/7GLmnFFg==
+	t=1798528738;
+	b=n9ZlmFGknwN6AOjv/4UI2PN+Uo+6ynDMNG85HPSa/iBnHdCbViaQJ7VLWEe31wpNUfGN
+	 zbJDmv30s6Z4MYIeU6XLB3+cN6MZ34ONVnWEXtsNKZKdB5t7oMrA+f4O+nvfIKx9RsEzB
+	 qIwwvgMI2P9n2wEzIWidK1GmO6121Ki80zcH2m15aQsvXEkzSaiAyQNcKchAahT3te3RI
+	 8sQwx9aQztQaU8F/jOS89BVai/hvUifZb7hPgUtJdEdU7w1ULwavVNmfluDoNvNjOMMb4
+	 qHSEFyljgdi1gBIEj9EzTh56rB7UYtFFoeHiZtERXNF9dPtiNpaAYMyM1psVlJmDPpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798528735;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=p3B7wJJxp+8xLq0F9dgXJAiz4GvJ3R/CVjVkuvPqM6o=;
-	b=FvCBZ/9C4S4S9sPCRYJ4BTYY8hF9m9CXKNMNxqQU4avWpLQ0QnP/KVMi1nnKBKhLA4pv
-	 l4mABzJB8NmREsOW1QDAQvZZ5dPmT/BJCEnObdAaP6RLMPCXLciEbMDv+8T2qXeAQfYvz
-	 vwqlsGqUa9Zt9MYXuziQRgMqa/U1mqfyAjhJKeBmsaaymAVZXr95DNz/XkrHmj1pWew7z
-	 YORDEWZh3iMYWhCe9meL+zXDnEArYCCuGbHDALuPicmjZ6GhcH+pM9wlW2dZv/b5u8zRY
-	 zLTaFhlleCq0tl9skOjHjOK6ipTMndcASanU1BypB5k/v5iDtLjrD1aP0F2BLIeAvTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798528738;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=uWqio6STPMSlisho5T+rTLOaniH7xmX8F0OuALa3YQQ=;
+	b=clthj6osBjZNOpmOtIDHM4jnpSW8Qglp9s38rj4rvSdQXq9BbidkInYvGeA6NmtdCiK0
+	 r9Rrql9lFCwFi3ob4ijEIoeHyxuawAIc6x2AdJa7JnvWpqOYYQYpYuCjHRpHr+Vy9TGWa
+	 hwkh06+EsplMSDWVaaXtX/Jgg7dftjFwB84Jn62+Tu6QmQLp9IGWucsANdmBvXm+qINmC
+	 wwLrlMDrxDp/q1OhNGRQzXlQ2J+KWrg+R0nSTO/qAv2WogJRpTD+hOjtyUJpfXqumWdjq
+	 NWrjObIlxB6UeCVCcYk8joRw1hBz0BBk6lqz07n37NwdsguZUWHOTSpCrHWGKGGvYOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BtcH1ZP7;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZtclzsW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC5F9606A31F;
-	Tue, 29 Dec 2026 07:18:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC5F9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D150B606A31F;
+	Tue, 29 Dec 2026 07:18:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BtcH1ZP7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798528734; x=1830064734;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=p3B7wJJxp+8xLq0F9dgXJAiz4GvJ3R/CVjVkuvPqM6o=;
-  b=BtcH1ZP7zHwkWWplvmVhZdQADDZ5dYk8Z4MqgYUco3Bf+KPyC4adG1Wj
-   7D/EJWKpDblIdwwFFPP9fNfl9hN27a84szEPwbgeD7549lS3CP22SWBqO
-   tOVMkLMzcpkYHhBYK8f8LKCLESVKWOzKhYkDl+rylaE8dUIGGVuoaC4px
-   0KplcOaYJGY2OoAmZo8tT+oo1LDC8BnTl0b1TbWass6x4d6+IidfJ16mD
-   UN3WdF6nJ6+XAi5XvhqAPsGHf9j/eaYnLdpRK6r+HnO+wdM71O/3qV8pP
-   WYPUMKn6LNq6Y/YrCOVSiebClzpjvVsYUsP/HXwBNhYsnVcs6Q0Dut5/g
-   Q==;
-X-CSE-ConnectionGUID: FkFDiRO5SZK4dn6N+03Lqw==
-X-CSE-MsgGUID: wIlc4ZWPReqUGFETvX+wcA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7058698"
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="7058698"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 23:18:53 -0800
-X-CSE-ConnectionGUID: OYTttznYSCCmjTUYsKYPsA==
-X-CSE-MsgGUID: UqfcDlXoSdCY7lZ3eVR6BA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,133,1794902400"; 
-   d="scan'208";a="20927196"
-Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 23:18:51 -0800
-Date: Tue, 29 Dec 2026 15:18:47 +0800
-From: kernel test robot <yi1.lai@intel.com>
-To: Daejun Park <daejun7.park@samsung.com>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
-	Theodore Ts'o <tytso@mit.edu>, linux-ext4@vger.kernel.org,
-	yi1.lai@intel.com
-Subject: [linus:master] [ext4]  06954d44c6:
- fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.works/sec 586.2%
- improvement
-Message-ID: <20261229081147.c4a29a9f-lkp@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZtclzsW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99FC21F000DA;
+	Tue, 29 Dec 2026 07:18:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798528738;
+	bh=uWqio6STPMSlisho5T+rTLOaniH7xmX8F0OuALa3YQQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=CZtclzsW8HoUXmAT8SpzAZLINynhe3hRf1wem4i/fbseMr8k2QJh+6dN/fAK/BdYO
+	 FGgao/9PPzwb3k67eYedklRomxSRS1zZl3B+ai4XAW18Hbgk4GOtU3xW6lNA3Pu8ok
+	 AnsXIKOx39XNAd4KfiGMNjlOXHhVAA6hwCwWeKRtnnvz1N3A0j6CaROpdYlCwxQJGo
+	 LIMrlec0uy7QVJJMzAYDH/xBi/hN6JHeh7HwDv6ewkluH3j+PExBbuLLzZayYWChQS
+	 8fnTxjRx5foxPb6yjK6On/Ib1u9o5Ut2PETIA4K2nVfBdmkCcMoho75ojAp4tuFgrz
+	 sM8yVY8GHRzhQ==
+Message-ID: <a3f94f07-63cb-44f7-a760-db73fe269282@kernel.org>
+Date: Tue, 29 Dec 2026 08:18:46 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,127 +51,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] dt-bindings: clock: ast2600: Fix PCIe reset definitions
+To: "William A. Kennington III" <william@wkennington.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Ryan Chen <ryan_chen@aspeedtech.com>,
+ Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
+ Billy Tsai <billy_tsai@aspeedtech.com>,
+ Jacky Chou <jacky_chou@aspeedtech.com>, linux-clk@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-aspeed@lists.ozlabs.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261222205600.1-1-william@wkennington.com>
+ <20261224-memorable-numbat-of-drama-f90683@quoll>
+ <20261229035521.2429642-1-william@wkennington.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261229035521.2429642-1-william@wkennington.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+On 29/12/2026 04:55, William A. Kennington III wrote:
+> On Thu, Dec 24, 2026 at 10:42:36AM +0000, Krzysztof Kozlowski wrote:
+>>> Fix the bit numbers for ASPEED_RESET_PCIE_DEV_O (20) and
+>>
+>> These are not bit numbers but ABI. You need to fix your drivers.
+> 
+> To be clear, because we used the same bits for the DT ABI as we did with
+> hardware, we now need to do the remapping in the driver because we got
+> them wrong initially?
+
+If these are hardware values, just drop them, because these are not
+really bindings. No need for any remapping, just remove.
+
+> 
+> Sending this remapping in the clk driver in v2.
+> 
+> This will unfortunately be confusing as the Aspeed SDK kernel [1] uses
+> the remapped IDs already for these device tree bits.
+> 
+> [1] https://github.com/AspeedTech-BMC/linux/commit/77459a9770ffa45af9106b257bb1938700d6e7f4
+> 
+>>> +#define ASPEED_RESET_PCIE_DEV_OE	21
+>>
+>> And where do you update any users of this? If there are no users, that's
+>> not even a binding.
+> 
+> I believe all of the users are from non-upstreamed SDK code. I know we
+> use many of those drivers in our downstream tree which is why it's an
+> issue for me.
+
+I was speaking about this as a binding - if there are no users of it,
+then again proof this is not a binding.
 
 
-Hello,
-
-kernel test robot noticed a 586.2% improvement of fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.works/sec on:
-
-
-commit: 06954d44c6d0e8f3c1b0d7961ae217795b734c37 ("ext4: spread files of sibling directories over a flex group") https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git master
-
-testcase: fxmark
-config: x86_64-rhel-9.4
-compiler: gcc-14
-test machine: 64 threads 2 sockets Intel(R) Xeon(R) Gold 6346 CPU @ 3.10GHz (Ice Lake) with 256G memory
-parameters:
-
-	nr_threads: 2c
-	disk: 1SSD
-	media: ssd
-	test: dbench_client
-	fstype: ext4_no_jnl
-	directio: directio
-	cpufreq_governor: performance
-
-
-In addition to that, the commit also has significant impact on the following tests:
-
-+------------------+-------------------------------------------------------------------------------------------+
-| testcase: change | fxmark: fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.works/sec 76.1% improvement     |
-| test machine     | 64 threads 2 sockets Intel(R) Xeon(R) Gold 6346 CPU @ 3.10GHz (Ice Lake) with 256G memory |
-| test parameters  | cpufreq_governor=performance                                                              |
-|                  | directio=bufferedio                                                                       |
-|                  | disk=1SSD                                                                                 |
-|                  | fstype=ext4_no_jnl                                                                        |
-|                  | media=ssd                                                                                 |
-|                  | nr_threads=4                                                                              |
-|                  | test=dbench_client                                                                        |
-+------------------+-------------------------------------------------------------------------------------------+
-
-
-Details are as below:
--------------------------------------------------------------------------------------------------->
-
-
-The kernel config and materials to reproduce are available at:
-https://download.01.org/0day-ci/archive/20261229/20261229081147.c4a29a9f-lkp@intel.com
-
-=========================================================================================
-compiler/cpufreq_governor/directio/disk/fstype/kconfig/media/nr_threads/rootfs/tbox_group/test/testcase:
-  gcc-14/performance/directio/1SSD/ext4_no_jnl/x86_64-rhel-9.4/ssd/2c/debian-13-x86_64-20250902.cgz/lkp-icl-2sp8/dbench_client/fxmark
-
-commit: 
-  6025f9d156 ("ext4: check return value of blkdev_issue_flush() when starting a fast commit")
-  06954d44c6 ("ext4: spread files of sibling directories over a flex group")
-
-6025f9d156cfb6cd 06954d44c6d0e8f3c1b0d7961ae
----------------- --------------------------- 
-         %stddev     %change         %stddev
-             \          |                \  
-     61.39 ± 16%    +223.9%     198.84 ± 11%  fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.iowait_sec
-      1.60 ± 16%    +224.4%       5.18 ± 11%  fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.iowait_util
-      9.18 ±  3%    +127.9%      20.92 ±  3%  fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.irq_sec
-      0.24 ±  3%    +128.2%       0.54 ±  3%  fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.irq_util
-      1.80 ±  6%    +178.4%       5.00 ±  2%  fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.softirq_sec
-      0.05 ±  6%    +178.8%       0.13 ±  2%  fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.softirq_util
-      1813           -15.8%       1526        fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.sys_sec
-     47.18           -15.7%      39.77        fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.sys_util
-     54.76 ±  6%    +238.8%     185.55 ±  4%  fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.user_sec
-      1.42 ±  6%    +239.3%       4.83 ±  4%  fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.user_util
-      2036 ± 13%    +586.2%      13975 ±  5%  fxmark.ssd_ext4_no_jnl_dbench_client_32_directio.works/sec
-  86054582 ±  9%    +371.3%  4.055e+08 ±  4%  fxmark.time.file_system_outputs
-     15066 ±  6%    +219.2%      48094 ±  4%  fxmark.time.involuntary_context_switches
-      2647            -8.9%       2410        fxmark.time.percent_of_cpu_this_job_got
-      1810           -15.9%       1522        fxmark.time.system_time
-     37.34 ±  9%    +334.2%     162.16 ±  4%  fxmark.time.user_time
-   1330164 ±  9%    +362.5%    6151456 ±  4%  fxmark.time.voluntary_context_switches
-
-
-***************************************************************************************************
-lkp-icl-2sp8: 64 threads 2 sockets Intel(R) Xeon(R) Gold 6346 CPU @ 3.10GHz (Ice Lake) with 256G memory
-=========================================================================================
-compiler/cpufreq_governor/directio/disk/fstype/kconfig/media/nr_threads/rootfs/tbox_group/test/testcase:
-  gcc-14/performance/bufferedio/1SSD/ext4_no_jnl/x86_64-rhel-9.4/ssd/4/debian-13-x86_64-20250902.cgz/lkp-icl-2sp8/dbench_client/fxmark
-
-commit: 
-  6025f9d156 ("ext4: check return value of blkdev_issue_flush() when starting a fast commit")
-  06954d44c6 ("ext4: spread files of sibling directories over a flex group")
-
-6025f9d156cfb6cd 06954d44c6d0e8f3c1b0d7961ae 
----------------- --------------------------- 
-         %stddev     %change         %stddev
-             \          |                \  
-     18.08 ±  5%     +44.1%      26.05        fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.iowait_sec
-      0.47 ±  5%     +44.1%       0.68        fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.iowait_util
-      3.50 ±  4%     +38.7%       4.86 ±  2%  fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.irq_sec
-      0.09 ±  4%     +38.7%       0.13 ±  2%  fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.irq_util
-      1.09 ±  4%     +12.5%       1.23 ±  4%  fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.softirq_sec
-      0.03 ±  4%     +12.5%       0.03 ±  4%  fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.softirq_util
-    190.52           -15.5%     160.96        fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.sys_sec
-      4.96           -15.5%       4.19        fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.sys_util
-     46.98 ±  2%     +39.1%      65.34        fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.user_sec
-      1.22 ±  2%     +39.1%       1.70        fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.user_util
-      3123 ±  5%     +76.1%       5499        fxmark.ssd_ext4_no_jnl_dbench_client_4_bufferedio.works/sec
-  87526074 ±  4%     +60.1%  1.402e+08        fxmark.time.file_system_outputs
-     12058 ±  5%     +67.6%      20214        fxmark.time.involuntary_context_switches
-    309.33            -4.8%     294.33        fxmark.time.percent_of_cpu_this_job_got
-    186.70           -15.5%     157.73        fxmark.time.system_time
-     29.93 ±  3%     +61.1%      48.22        fxmark.time.user_time
-   1285349 ±  4%     +60.2%    2058738        fxmark.time.voluntary_context_switches
-
-
-Disclaimer:
-Results have been estimated based on internal Intel analysis and are provided
-for informational purposes only. Any difference in system hardware or software
-design or configuration may affect actual performance.
-
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
-
-
+Best regards,
+Krzysztof
