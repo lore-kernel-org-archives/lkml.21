@@ -1,55 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798544396;
-	b=B3DwEXRW9o8y7LFMCm6/gStbw6eeZeG3EpOOVkiBiu1vN4KK2ph1tSUWixMeMLOWcwuG
-	 skDt0HOIEo6EVk9XlmGh84hYlhG2XGfWG5Vrt11uz34EZ0LmNvH/FbiLZz1ItMY3b7QIM
-	 y7YWUrUbHV7h/vtMbSbzWKstdXVd8+fpeX6L/Ez8jHVM5nNv2rH1GmPERM14kMNY5VcvD
-	 fnQahCo0W/La7MGX/vFp/axzpTwXz4AXklzj2fJhBk5xiy2gBJE5CjCdSeufql76dEGP/
-	 pVrrP44r0qiQvFYx06UsRGKBvRyRBfrM27pw/F69T9VQSyXpLb8sEC1wGNAZMgPhWUQ==
+	t=1798544627;
+	b=IdQbYZqSREaxmwSgvXc2sbmQwDfPd3BWF7pqf2LT8fw6d/tOhd41nxMvIO+EkDJkiGSO
+	 tN+X0naPuozDIXiFHLJWqW+MBo6o+FPwuIhJvCMhHfV92JgDWF4rUI8Y9hYgA0Wu65tPZ
+	 9wiMLh4dhGtxwQdVGS4DS/X91/cyVFLtby1kIAYAkoBFVizRY4p56ty8l/t43Nel0Gy8v
+	 ic17EaqcC+AQcO0+hTWpKcRBC+RVCf+zMq/Tb+c4pN6tCyn+SH0elanc7s//VJBlcaCqG
+	 AoA5eKYQEWmoH/QwfMfcrzVOWKcnibD7sz4UXY63eeR9GmSR0lpJe5ZEhJzST3LKaoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798544396;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=+GRpbpT+Lu9SgrclGD3cy++QT02iLOALOHddg4wcieQ=;
-	b=PYRKjiINf7HBF/vp8bXleXBx6hXG3eZ6yCvaIK1HwvT37QfrWL3AV8kgE702JW432BeV
-	 9SXhHJcI1cqq5UeeMkhHOYx7lvCq1cJuTy4rtir/nDbFzoQ1aJUb9b1rRQFudA7axwgXF
-	 VYVbQ0Y3oC+xlSIF7RLqc0RsqE1MZWVfTBVRsn5nuLrAo6EE9SJSOeSYgISoLVeGUp0dT
-	 iQAiXmuQrNPaL/Zo+yLEBBbUP9M0jEFoZSSGlR05D4qFvwu2Nl9HhTlngUqlgaFKZqkQv
-	 SWxTPqFQqWoNJj8DR6h4lpeFcddM9oea/7K+hUDE/zHYgTr5nTYV2U7eMZ8IN4lyvfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798544627;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=2x1tM3OGYn1hGIv9IMoGA7J1z6WW0KaFo1KeYUY9tkE=;
+	b=MdTZLeE/1QctINCW4cK5TSReHjj9QdDdIk402UH6dBFnlk1SPhsAloXP4qLU2bWfrEDn
+	 hx46+BhQFKELgoN+HMB0/V5fsu0O/y2M/Wvtf22f8WqFnl372X9/Ia3u1UXQUVIo+v9Kv
+	 XG5sxTC3LDsKcOqVEjHR8g6umeycN/kO8uGeBn1OnhAoZC4Gji2jhaIFz6ZMwT50laP9a
+	 kE1qm61tohrAgZk0gh5sJxSbb3HGAj6b0MJ65SvbkCFEuKEfPnhSEcsbk2Rt/bM6jdts5
+	 XITfWiVVGNSoBOLHzLne23ZdyQylczd5DYoeDoYO7kXy3sHRN4y25SfCK/vx5l8Lhcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nDvlFT7w;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=boRZjszW;
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BA63606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:39:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BA63606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5BC3606A687
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:43:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5BC3606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=nDvlFT7w
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=+G
-	RpbpT+Lu9SgrclGD3cy++QT02iLOALOHddg4wcieQ=; b=nDvlFT7w66yH11cVL0
-	wo6CMePq3+tovoDleWIdLPhcXYEMA600yOLQcQrOR9VIuA2rxhsKsL78skEZXOvM
-	wU0uU7SlT2O9Hf8M1IsudVEdl4N8lcwBqo2Q8LARlZd86SOZFgkHw97ybAi5+Onj
-	K2d/6/mA8rkdmBppYzosQY4Cc=
-Received: from shaos-yushu.wingtecher.com (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wDn_ywCnDNrvq9bTQ--.40454S2;
-	Tue, 29 Dec 2026 19:39:46 +0800 (CST)
-From: Shawn Shao <shawnq1@163.com>
-To: srini@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	Shawn Shao <shawnq1@163.com>
-Subject: [PATCH] nvmem: eeprom_93xx46: set drvdata before erase file
-Date: Tue, 29 Dec 2026 11:39:46 +0000
-Message-Id: <20261229113946.943632-1-shawnq1@163.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=boRZjszW
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8f2da990424so371159b3a.3
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 03:43:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798544626; x=1799149426; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2x1tM3OGYn1hGIv9IMoGA7J1z6WW0KaFo1KeYUY9tkE=;
+        b=boRZjszW6rOLqaUjbOCTt9atMyoXe7lpCnY/JSdhd1f768rlbzYflMILTu1AToIEu6
+         ynYNGpgDHCp3HLDmS1BfsBEDXqvMEiZmwDiYiqQ3LMZMS0md1XIXUolOQe9TjDt4fBFW
+         lmmvUEszpucCDa1cqixqzXP4GaykWh4181sUXgB47eDsqw1C5J/vWbS6iS/r+DP5h1fY
+         jdDOCiafADuNHEsGs6ojaipofQ+yHc8I9tNAAyeCXE9Y3VMvLlwAGWImwUP/QHsWxlz2
+         T19oQlWWRITmDox05JoRcLZQ6z9khzb2FA2t+kj5FUDmVWJhEPYATIeqMLoMg5y1P00g
+         1/tw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798544626; x=1799149426;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2x1tM3OGYn1hGIv9IMoGA7J1z6WW0KaFo1KeYUY9tkE=;
+        b=KKLcqvHz2esyZxuyM5EZU4Jvm+M3Blo1wB2/TZB75ssXO6mSA5tEnXKf5xXeHDc+iZ
+         KuWoWtEwQNZs1Bergs2rpb4MTjazG1TFNejQNaJxqQzZZUzuM75YAeuT53g8Bx85Bken
+         Ddv0QNXASxO6+oiZFGbQy8mhnLvMyalPtcWkNUSbrNuB2RCWTYw30Px/MkEbuymwgeYP
+         DMjFnVw2LdnRrsz1loSMoK2CsSxeqs0+9OQSsrGyCj1u8Svb5xTyvCsvDthNGMSLMvTX
+         z8/tmApDuV9TqHWP3oA6Hv2KkTyPokYeB7V19tDT9U4oH5FlB1P4ZUvwLBMM0WRLZ9y1
+         dy6A==
+X-Forwarded-Encrypted: i=1; AL+hErEYQTmhIOCCMTGddkyvJqHJlVozHBID1iMAseb/5lRnRoKoQicJCXsMejJQGtdT1TqsBgLC/LkrQKsTrGE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHOJp5j6F2YCmulvBUgObPtSmrw5nQSzTIIY7DZzAa13GjsnHjU
+	uDKKj64X4KnJ663EAl2yc43lwfab2XBhEzASWgrCeC0PxooqMT9QWV8f
+X-Gm-Gg: AZFdTZciyjdJUjJxyxJtgb9F9PMeT8sbbEYawuUr+vxwerN8RnHu4lB4dtm2KwynBxh
+	ZLbM4k2GZ31m6l2Xp8JQpSc4JAm4uKC1m0u5GeTrCrL6kKRt52quW9widyexiXQyTAA4fXqJkK5
+	dpTy9NAIQZPFEipOYaDMXKG9tHSDzj4PSzhJ+P1lKcpo9d2zC/9kUhQjGthuz31padnBVyzzbcL
+	i6Z1n6DlQZ8MNh0t8E7XJrGS5qR9UdkyAPintHH/hN7j4lrPbhwJuKOpRlcmKfhKYwQllqzYnng
+	8c8n+DdT8H42xT5m7sxsepPFb9FG+30S98D5j1DdOZ4XeMRkmCTXt/SppqBmLmgbqX3omvt0GLD
+	AKbComnIleDS3ZUbWhBYOppnyyhGq4GU3Rxh19o85gQf7PN3eX4wsku8YcoMGqvcyBL2cJrv49c
+	F5rtWZ6JW5TKGI2McEIfqmpJrQzxyQ8Twk+Dr1S1uEV9lCQR0DvQ652/JeqXhP4FxNlzKi0nt1K
+	ZTypJQPQn7GNTX5BpstTYbSF1lkrRBWxKA5u0/069A3uj1diZsMekqLQvO5c+WHpgTIKO892d02
+	35jjxifgXNQXPrsRFqW9MRuuf1iaOLH9p8ulmESzwJn/agAUeWrw5LToX+FHuvLTl4OVwRdoo6P
+	hxoYA
+X-Received: by 2002:a17:902:fc85:b0:2f5:59dc:2444 with SMTP id d9443c01a7336-2f7722fccfemr223585305ad.22.1798544625986;
+        Tue, 29 Dec 2026 03:43:45 -0800 (PST)
+Received: from LAPTOP-LJ15R92N.localdomain ([152.59.47.103])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212454sm207448185ad.19.2026.12.29.03.43.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 03:43:45 -0800 (PST)
+From: Akshat Rawat <akshatrawat095@gmail.com>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Cc: Hugo Villeneuve <hugo@hugovil.com>,
+	Hugo Villeneuve <hvilleneuve@dimonoff.com>,
+	Bruno Thomsen <bruno.thomsen@gmail.com>,
+	Elena Popa <elena.popa@nxp.com>,
+	linux-rtc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] rtc: pcf2127: fix regmap_config corruption across probes
+Date: Tue, 29 Dec 2026 11:43:47 +0000
+Message-ID: <20261229114348.435-1-akshatrawat095@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261125151108.423-1-akshatrawat095@gmail.com>
+References: <20261125151108.423-1-akshatrawat095@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,45 +103,11 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDn_ywCnDNrvq9bTQ--.40454S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Ar13CFW3ZFWUWF1fWr1fCrg_yoW8Gr1rpF
-	WDGryFyrsrtF4UtrZrWF4UZa43Ka1fWrWjk3ZrKa1kZw1UG3sYvFWSgFWYgF1FyFW8WryS
-	vF1UXw1kZFW8Jr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUbyCJUUUUU=
-X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8gPO3GsznAP6JAAA36
 
-The probe creates the writable erase attribute before setting SPI driver
-data. A write of `1` during that interval reaches erase_store() with a NULL
-EEPROM device and dereferences it in eeprom_93xx46_ew().
+Hi Alexandre,
 
-Set SPI driver data before creating the erase attribute.
+Gentle ping on this fix, which now has Reviewed-by tags from Hugo and
+Bruno. Please let me know if anything else is needed.
 
-Fixes: 06b4501e88ad ("misc/eeprom: add driver for microwire 93xx46 EEPROMs")
----
-
-Tested: KASAN x86_64 with a software SPI controller: the baseline erase write produced a null-pointer Oops in eeprom_93xx46_ew(). With the patched driver, the same write completed with return code 0.
-Reproduction: https://gist.github.com/shaos26/7e374090214cb929f38a363676cdeb52
-
- drivers/nvmem/eeprom_93xx46.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/nvmem/eeprom_93xx46.c b/drivers/nvmem/eeprom_93xx46.c
-index fe50956a3e67..465c93b0f63e 100644
---- a/drivers/nvmem/eeprom_93xx46.c
-+++ b/drivers/nvmem/eeprom_93xx46.c
-@@ -525,12 +525,13 @@ static int eeprom_93xx46_probe(struct spi_device *spi)
- 		edev->size,
- 		(pd->flags & EE_READONLY) ? "(readonly)" : "");
- 
-+	spi_set_drvdata(spi, edev);
-+
- 	if (!(pd->flags & EE_READONLY)) {
- 		if (device_create_file(&spi->dev, &dev_attr_erase))
- 			dev_err(&spi->dev, "can't create erase interface\n");
- 	}
- 
--	spi_set_drvdata(spi, edev);
- 	return 0;
- }
- 
-
+Thanks,
+Akshat
