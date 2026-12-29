@@ -1,89 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798559224;
-	b=xHREaZ2mKDgT5s2M8mjPShT3nnGR9W4hDU4Db5FouSNtdJ4/WLq+I2CDyQ8CxR/ocWQ2
-	 uJ4hzKtkOoAWyqWd4Hr/N2qthD/Qq/YNMlVKmFSKAw8H/aQQj3MhSG0EnELmV/oL4ZRg7
-	 pfRyzxCzA0vpg+hMKDUbklyXXcbcgdc0hCbDZLAgAGed8M8UtLIaTmeMCIVlUYNeE3gO7
-	 fheSF54uv5OScywibfCwqGh9pXnkA3etFHI/W55kpRmhfKzkAm0XW5iFmrI6z1V6pk6jQ
-	 i8H1o8K02BxohkVzLC3cXjRDWjjDZuZWXY/AaxLnZLeowZcSzAm4I4Bm0AuXVMElMZg==
+	t=1798559285;
+	b=3FmtTo/mmZIG5Lwgh5ZDABQMMDjI2lLk11/eC0ebK71Ra9eTsSQi+OX2bSc3WmdgYFYV
+	 d4/NA5KsCcEyURvKKghACQp0LnTfX3McxEKW4VGvnV5dkXolYKuDjV8X7UAdeW5W6iLnX
+	 a4Vc4j+P4S1OTtVAmJvsYjm22jtgL6CKUwLzcb4Y14isC7oYcx47oIaMLoUb5AJcqcx3Q
+	 tQMhR2MVV4G8+n7FrpPpZSaNpXKA1T0DpB99y0D/TKrgSBiE4TVziF4t2/2u6+hPJs8yj
+	 6LdN194FWHSMThfPwuWdEwrfWfuBb3mIdn+SskkM7HrGHdhcpwMenbQMP96tBOw0hwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798559224;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ObWXfexoJzrDb7u1lx+eR+PS7zzy2IQoWWerCS/CvuI=;
-	b=J+tkegSL8t8/DtINC67rFBgpEzSaVhINTZGu7EzD3lY3OQrWUhzcWoZwTlpdOpqo4GTd
-	 AwwWGeINcNRxhcKxekr+KjQ4N6uf6dF4JtTQMnsk76MiKf4XH+E3rvYfF+2BYssPUToGd
-	 lwbz62Gox/iXU3k2/r2gR37t3mK+99q2qX2gvFvCUPag9nLdrClc2Z1wljwgcLAwf8E/e
-	 8I8kN1pklS79Pun1gPlT9bT+uWXlsQNEuw4wdEwmSaxde3lTIIVuOnojIr5ddqBpQY1Q1
-	 d9K/iTBKwJUq0/0dam60Cqa2hLZIP+GEzkwkMpja3Aa8PYnTtfouLXFsVSyFVCqMLVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798559285;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=+/vPp5I45YpuNptegZystDYxiOysUPx5puIAYMpigAk=;
+	b=3aYygXEFF3xoLQiMYqWyJf0Ked4HARt19quqIrCYBqANmw2h6Swo80Sjh7IESVcKULBF
+	 IUqcojjSf/MevdiKYy7TwhnPCcvEzDT8wTuF6D0NNn+RPhhp1MsrEskHJSy2eIDWYuSbg
+	 i/WX5FUN8r/8RnsfN1eEWQnkZAR52NU9yGjdQE1WWzQKeQA2XkJy2Po3VPq4f8K1JR4bZ
+	 hRtYDgilk+B3Ih8Xj8uqKW6GxPC5ZhUMKYgDthQ3PsfM7xpm9AIovGMItI991mmlQKU+0
+	 6DtJYMTc2OswDsq6sm8fWfM9fysngGvqV8IeMhMkl+otfKArP3BtF8Ex3VFlws3joKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Z9b7uDh5;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EUzUe8Ad;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1917D606A335
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 15:47:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1917D606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9EA2606A31F;
+	Tue, 29 Dec 2026 15:48:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9EA2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Z9b7uDh5
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so51395005e9.3
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 07:47:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EUzUe8Ad
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798559222; x=1799164022; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ObWXfexoJzrDb7u1lx+eR+PS7zzy2IQoWWerCS/CvuI=;
-        b=Z9b7uDh5LqcgMkzdil12V1pA/e0KGtNadnNAVFDb2zJSICP7H+iUCS3w13HwRQjtlm
-         JHS9l8J/v/Dgz6wiQ/o9OkDUYYmKGj5yeVfxw0z8mNmu4Yi7olYM/RBILRr8uSuFwU8G
-         X28LV83ht/gmcDux9rYnnSnF491LMflpeFQgyWeNlvvpIRvggmgrKfWroolobJwkDL4D
-         r8zHBKThE95q1dCFTTeTuuxUITjPzcvKXBwnq096k2h0qasaSGJ4eOdk5zEXtSNr3Sht
-         9HVEF5hYeAlO9ywEfon+18F0yRi8P9Ik11nwLhDHAIf4r2Oo6sd48dg6nI8lkZo1YgUW
-         skug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798559222; x=1799164022;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ObWXfexoJzrDb7u1lx+eR+PS7zzy2IQoWWerCS/CvuI=;
-        b=xYpV7SqcJ4RpxZZg95YmPFLDL7Fkq683v2B0cxEpQHsGTJEbH/3Ox5xwxS1yczCQ0r
-         zOtpWn740TEY5cs5RQXsdQZfqFlVEenZLapE1qfWaj0k3lQxYbyOXtMnS9kzeaorb9ga
-         42G+XmYe03uuSPA7dIK4Hogs7oN1Tf0k/o8m+tUUmJBSoVQ/7WtxeVVn6e+YjJg/8HPG
-         8/G/Y3NTS2BFiO+NE1Pk8YdMSg4eYYk7h+xpqYjn3ERct/XpcLx/5SxX27ObbZAg+Ujq
-         fTnrqw1zMHb7cwTGJWkiQELzrg1L6ezoZlBUPg08WOFWIC8EuHUatze3X0Cj/9tzfhDo
-         ChSg==
-X-Forwarded-Encrypted: i=1; AL+hErHwjbiOcwQP8T/u1Wo9OPH86r0LXrFkTbfnZlrntRFoxzxpyu1BSa2mBh0IE8qrqoVBf/Cwe5iKUqjvyjk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFsKgT65lUFxiRMKy1xb0Ky3JE3TR9R2P3St9KyqUNTtfmGRH60
-	EI9Px10nSlima7YeqqbH48/6AtloRATQ8Vv7TWoz0enmyZgKE/3m6tNefaH1J4NfXkA=
-X-Gm-Gg: AZFdTZcx5grlI4uvBrJMzULaSF4XZvqnZX6brpSfcMSiEgudZF29Y7ADLYVax+5ZniI
-	YLCWe9GYFg0TS3Xq7C/Ubm5tu2iPiNX6QCYf1AiOAUqVGqmxrUbUIkKZtAa6AV6j1DzdOyRMkCu
-	PlQDLDLvk++5dv0UwRhD8h0t0GMVLDvfKMUJJt8u3Hu70vD0yicEq8AoX/netDhhy933fQ95fnc
-	rFkOGERMayFLVa6bYr7MeDUizWQBzv+tSnlRrpL31lKInfYyNF+3AtB0uL6zpGxcPXAlKwOqIv1
-	fidBcOMvE/SulX34FLq486xHSf5ao23NiWSulCBAdCFHV2m/bozkU+mG+qbyqyZsYvX3Jdxcp/1
-	NgskpW/kAIA4YAhJPeiAHzuz3xH4CZobaNq/eb1hLU/lWkJmDRftiKvvrOOV1lWk2zkGkNzIkki
-	73MmhIhkOhb1bRLLiLgFT0174lh38VfFOU6Lcs33ZJ1adM8pXAn1TJfFRW8zr2vosI9SO9Kid2L
-	7nRBgMlJ07BGJvTh02GaqJQyBlDFwFs5G/fSIL6Nn5iiPdXtODJfAVuyDCgsq0TJQgGkwSujYgC
-	7aVv7HFwaGP6IlGlhT3gemJb29SrCjdfmLIiCAu6XdYu3tqsY+oTmkaM8p8K02S7iXsBW0V304E
-	/4NFwB6UkP1g=
-X-Received: by 2002:a05:600c:a06:b0:4bc:8888:bf00 with SMTP id 5b1f17b1804b1-4bdcf8b5dc6mr351610685e9.24.1798559222489;
-        Tue, 29 Dec 2026 07:47:02 -0800 (PST)
-Received: from ?IPV6:2a07:de40:8100:0:89a9:fd0e:583d:4a53? ([2001:af0:8000:1409:193:86:92:181])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102b098sm648015295e9.7.2026.12.29.07.47.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 07:47:02 -0800 (PST)
-Message-ID: <0eaf9ad0-4add-4bd5-a652-acc454029f6a@suse.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798559285; x=1830095285;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=+/vPp5I45YpuNptegZystDYxiOysUPx5puIAYMpigAk=;
+  b=EUzUe8Ad1BVhBWXRkd89IykeS/TDpfdxmh5P12B9oDnkgtPff+nXzgB1
+   w25bjy8lirgBtG+ppqoY2IE4ekDhiOAvaCtjQFWXOzPfSqweUAGdRz8ra
+   eqIUmOdziFMPqenXnoN4ZodTLr0La94ZjymdTTPYT+9ywLrR0BiCxaXpU
+   N2BsxdoK03hz7EReQ+Oelq22/XCAC9BVGn/oPCtpY7ys14Vf/j+fpdHbf
+   FD/wWL+C4/FOyklcSH26DK2EUqkr4DiYNzVUPOdawcy1/FPrjjqMCDHmd
+   pG8K81b+IpS32phcq4clNkpw/MGFWPZ/NbvfDvyzXHnMLwHexdeBtr91X
+   A==;
+X-CSE-ConnectionGUID: SA6AOChbQGukuX89txBETA==
+X-CSE-MsgGUID: l0JbylufTe6ZYVv3EWPb1w==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7400531"
+X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
+   d="scan'208";a="7400531"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 07:48:05 -0800
+X-CSE-ConnectionGUID: zP52iopASPmH0nuk0/xT3A==
+X-CSE-MsgGUID: UBtpaoAKQYGejA7v0sa17w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,134,1794902400"; 
+   d="scan'208";a="20402013"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa008.fm.intel.com with ESMTP; 29 Dec 2026 07:48:02 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xiZQd-000000004GH-3RR6;
+	Tue, 29 Dec 2026 15:47:59 +0000
 Date: Tue, 29 Dec 2026 16:47:01 +0100
+From: kernel test robot <lkp@intel.com>
+To: James Hilliard <james.hilliard1@gmail.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
+	James Hilliard <james.hilliard1@gmail.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: [PATCH v6 25/25] clk: tests: Check rate change completion and
+ runtime PM errors
+Message-ID: <20261229164022.N3wR17TA-lkp@intel.com>
+References: <20261228-submit-clk-parent-abort-v1-v6-25-711ca1c55cfa@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,85 +88,157 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] kbuild: Regenerate module BTF when the link command
- changes
-To: Sasha Levin <sashal@kernel.org>
-Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
- Andrii Nakryiko <andrii@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
- Ihor Solodrai <ihor.solodrai@linux.dev>, Lorenzo Stoakes <ljs@kernel.org>,
- linux-kbuild@vger.kernel.org, bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261227010906.3143020-1-sashal@kernel.org>
-Content-Language: en-US
-From: Petr Pavlu <petr.pavlu@suse.com>
-In-Reply-To: <20261227010906.3143020-1-sashal@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261228-submit-clk-parent-abort-v1-v6-25-711ca1c55cfa@gmail.com>
 
-On 12/27/26 2:09 AM, Sasha Levin wrote:
-> A module is relinked when one of its prerequisites is newer or when the
-> link command has changed. BTF generation follows the link, but it only
-> looks for newer prerequisites. A relink that happens just because the
-> command changed leaves the module without its .BTF section:
-> 
->   $ make V=2 modules
->   $ make V=2 modules LDFLAGS_MODULE=--no-warn-rwx-segments
->     LD [M]  lib/tests/lineinfo_kunit_test.ko - due to command line change
-> 
-> An external module loses .BTF and .BTF.base in the same way, also when
-> a configuration option changes nothing but the link command. The build
-> does not report this, and the module then loads without its BTF.
-> 
-> Use the condition of if_changed for the BTF step as well. An unchanged
-> rebuild still runs neither step, and a newer vmlinux still regenerates
-> the BTF of in-tree modules.
-> 
-> Fixes: 5f9ae91f7c0d ("kbuild: Build kernel module BTFs if BTF is enabled and pahole supports it")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
-> ---
->  scripts/Makefile.modfinal | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/scripts/Makefile.modfinal b/scripts/Makefile.modfinal
-> index 458b56620ce70..e1692fe94c175 100644
-> --- a/scripts/Makefile.modfinal
-> +++ b/scripts/Makefile.modfinal
-> @@ -120,7 +120,7 @@ endif
->  %.ko: %.o %.mod.o .module-common.o $(objtree)/scripts/module.lds $(and $(CONFIG_DEBUG_INFO_BTF_MODULES),$(KBUILD_BUILTIN),$(objtree)/vmlinux) $(and $(CONFIG_KALLSYMS_LINEINFO_MODULES),$(objtree)/scripts/gen_lineinfo $(srctree)/scripts/gen-mod-lineinfo.sh) FORCE
->  	+$(call if_changed,ld_ko_o)
->  ifdef CONFIG_DEBUG_INFO_BTF_MODULES
-> -	+$(if $(newer-prereqs),$(call cmd,btf_ko))
-> +	+$(if $(call if-changed-cond,ld_ko_o),$(call cmd,btf_ko))
->  endif
->  	+$(call cmd,check_tracepoint)
->  
+Hi James,
 
-Two other issues are that the BTF step isn't rerun when btf_ko changes
-and that %.ko is missing a dependency on scripts/gen-btf.sh. The latter
-is trivial to fix but the former would require extending if_changed to
-handle multiple commands in some form, which I'm not sure is desirable.
+kernel test robot noticed the following build errors:
 
-With the addition of kallsyms-lineinfo support, which overrides
-cmd_ld_ko_o in a unusual way, it may be worth reworking this
-%.ko rule.
+[auto build test ERROR on b8fd42bc9aa0277d658e13ec485df7eabf04772e]
 
-One approach would be to also move the gen-btf.sh invocation into
-cmd_ld_ko_o. The disadvantage is that the build output would then show
-only a single "LD [M]" line, hiding all the steps needed to link and
-post-process a module. This might be acceptable, but it would be
-somewhat misleading and inconsistent with the output for linking
-vmlinux.
+url:    https://github.com/intel-lab-lkp/linux/commits/James-Hilliard/clk-tegra-do-not-stop-clock-change-completion-notifications/20261228-180108
+base:   b8fd42bc9aa0277d658e13ec485df7eabf04772e
+patch link:    https://lore.kernel.org/r/20261228-submit-clk-parent-abort-v1-v6-25-711ca1c55cfa%40gmail.com
+patch subject: [PATCH v6 25/25] clk: tests: Check rate change completion and runtime PM errors
+config: s390-randconfig-2007-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229164022.N3wR17TA-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261229/20261229164022.N3wR17TA-lkp@intel.com/reproduce)
 
-A better approach might be to introduce scripts/link-mod.sh to link
-modules, mirroring scripts/link-vmlinux.sh. A shell script offers more
-control over how modules are built than trying to express the same logic
-in makefiles. It also makes it possible to keep separate info lines for
-the different steps. At the makefile level, it would then be recorded
-that modules should be relinked if scripts/link-mod.sh or any of its
-dependencies (gen_lineinfo, gen-btf.sh) change.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261229164022.N3wR17TA-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+>> drivers/clk/clk_test.c:3061:55: error: no member named 'usage_count' in 'struct dev_pm_info'
+    3061 |         KUNIT_EXPECT_EQ(test, atomic_read(&parent_dev->power.usage_count), 0);
+         |                                            ~~~~~~~~~~~~~~~~~ ^
+   include/kunit/test.h:1034:28: note: expanded from macro 'KUNIT_EXPECT_EQ'
+    1034 |         KUNIT_EXPECT_EQ_MSG(test, left, right, NULL)
+         |                                   ^~~~
+   include/kunit/test.h:1039:8: note: expanded from macro 'KUNIT_EXPECT_EQ_MSG'
+    1039 |                                    left, ==, right,                            \
+         |                                    ^~~~
+   include/kunit/test.h:874:9: note: expanded from macro 'KUNIT_BINARY_INT_ASSERTION'
+     874 |                                     left, op, right,                           \
+         |                                     ^~~~
+   include/kunit/test.h:840:15: note: expanded from macro 'KUNIT_BASE_BINARY_ASSERTION'
+     840 |         const typeof(left) __left = (left);                                    \
+         |                      ^~~~
+>> drivers/clk/clk_test.c:3061:55: error: no member named 'usage_count' in 'struct dev_pm_info'
+    3061 |         KUNIT_EXPECT_EQ(test, atomic_read(&parent_dev->power.usage_count), 0);
+         |                                            ~~~~~~~~~~~~~~~~~ ^
+   include/kunit/test.h:1034:28: note: expanded from macro 'KUNIT_EXPECT_EQ'
+    1034 |         KUNIT_EXPECT_EQ_MSG(test, left, right, NULL)
+         |                                   ^~~~
+   include/kunit/test.h:1039:8: note: expanded from macro 'KUNIT_EXPECT_EQ_MSG'
+    1039 |                                    left, ==, right,                            \
+         |                                    ^~~~
+   include/kunit/test.h:874:9: note: expanded from macro 'KUNIT_BINARY_INT_ASSERTION'
+     874 |                                     left, op, right,                           \
+         |                                     ^~~~
+   include/kunit/test.h:840:31: note: expanded from macro 'KUNIT_BASE_BINARY_ASSERTION'
+     840 |         const typeof(left) __left = (left);                                    \
+         |                                      ^~~~
+   2 errors generated.
+
+
+vim +3061 drivers/clk/clk_test.c
+
+  2984	
+  2985	/* A failed detach must release the old parent's inherited references. */
+  2986	static void clk_mux_notifier_unregister_pm_test(struct kunit *test)
+  2987	{
+  2988		const struct clk_unregister_test_param *param = test->param_value;
+  2989		struct clk_unregister_parent *provider;
+  2990		struct clk_dummy_context *parent;
+  2991		struct clk_fixed_factor *div;
+  2992		struct clk_hw *gate;
+  2993		struct clk_mux_notifier n = {
+  2994			.nb.notifier_call = clk_mux_notifier_callback,
+  2995			.test = test,
+  2996		};
+  2997		struct device *dev, *parent_dev;
+  2998		struct clk *clk, *gate_clk, *parent_clk;
+  2999	
+  3000		if (!IS_ENABLED(CONFIG_PM)) {
+  3001			kunit_skip(test, "requires runtime PM");
+  3002			return;
+  3003		}
+  3004		provider = kunit_kzalloc(test, sizeof(*provider), GFP_KERNEL);
+  3005		KUNIT_ASSERT_NOT_NULL(test, provider);
+  3006		provider->test = test;
+  3007		parent = &provider->clock;
+  3008		parent_dev = kunit_device_register(test, "clk-removed-parent-pm");
+  3009		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, parent_dev);
+  3010		KUNIT_ASSERT_EQ(test, devm_pm_runtime_enable(parent_dev), 0);
+  3011		parent->rate = DUMMY_CLOCK_RATE_1;
+  3012		parent->hw.init = CLK_HW_INIT_NO_PARENT("test-removed-parent",
+  3013						    &clk_unregister_parent_ops, 0);
+  3014		KUNIT_ASSERT_EQ(test, clk_hw_register(parent_dev, &parent->hw), 0);
+  3015		KUNIT_ASSERT_EQ(test, kunit_add_action_or_reset(test, clk_test_unregister_hw,
+  3016							      &parent->hw), 0);
+  3017		parent_clk = clk_hw_get_clk_kunit(test, &parent->hw, NULL);
+  3018		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, parent_clk);
+  3019		gate = kunit_kzalloc(test, sizeof(*gate), GFP_KERNEL);
+  3020		KUNIT_ASSERT_NOT_NULL(test, gate);
+  3021		gate->init = CLK_HW_INIT_HW("test-removed-gate", &parent->hw, &empty_clk_ops, param->flags);
+  3022		KUNIT_ASSERT_EQ(test, clk_hw_register_kunit(test, NULL, gate), 0);
+  3023		gate_clk = clk_hw_get_clk_kunit(test, gate, NULL);
+  3024		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, gate_clk);
+  3025	
+  3026		dev = kunit_device_register(test, "clk-removed-divider-pm");
+  3027		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, dev);
+  3028		KUNIT_ASSERT_EQ(test, devm_pm_runtime_enable(dev), 0);
+  3029		div = kunit_kzalloc(test, sizeof(*div), GFP_KERNEL);
+  3030		KUNIT_ASSERT_NOT_NULL(test, div);
+  3031		div->mult = 1;
+  3032		div->div = 2;
+  3033		div->hw.init = CLK_HW_INIT_HW("test-removed-divider", gate,
+  3034					       &clk_fixed_factor_ops, 0);
+  3035		KUNIT_ASSERT_EQ(test, clk_hw_register_kunit(test, dev, &div->hw), 0);
+  3036		clk = clk_hw_get_clk_kunit(test, &div->hw, NULL);
+  3037		KUNIT_ASSERT_NOT_ERR_OR_NULL(test, clk);
+  3038		n.clk = clk;
+  3039		KUNIT_ASSERT_EQ(test, clk_notifier_register(clk, &n.nb), 0);
+  3040	
+  3041		if (param->prepared)
+  3042			KUNIT_EXPECT_EQ(test, clk_prepare(gate_clk), 0);
+  3043		if (param->enabled)
+  3044			KUNIT_EXPECT_EQ(test, clk_enable(gate_clk), 0);
+  3045		if (param->exclusive)
+  3046			KUNIT_EXPECT_EQ(test, clk_rate_exclusive_get(gate_clk), 0);
+  3047		KUNIT_EXPECT_EQ(test, clk_hw_is_prepared(&parent->hw), param->prepared);
+  3048		KUNIT_EXPECT_EQ(test, clk_hw_is_enabled(&parent->hw), param->enabled);
+  3049	
+  3050		pm_runtime_disable(dev);
+  3051		kunit_remove_action(test, clk_test_unregister_hw, &parent->hw);
+  3052		clk_hw_unregister(&parent->hw);
+  3053		pm_runtime_enable(dev);
+  3054		KUNIT_EXPECT_NULL(test, clk_hw_get_parent(gate));
+  3055		KUNIT_EXPECT_EQ(test, n.pre.count, 0);
+  3056		KUNIT_EXPECT_EQ(test, n.post.count, 1);
+  3057		KUNIT_EXPECT_EQ(test, n.guard.cookie, 0);
+  3058		KUNIT_EXPECT_FALSE(test, clk_hw_is_prepared(&parent->hw));
+  3059		KUNIT_EXPECT_FALSE(test, clk_hw_is_enabled(&parent->hw));
+  3060		KUNIT_EXPECT_TRUE(test, provider->terminated);
+> 3061		KUNIT_EXPECT_EQ(test, atomic_read(&parent_dev->power.usage_count), 0);
+  3062		KUNIT_EXPECT_TRUE(test, pm_runtime_suspended(parent_dev));
+  3063		KUNIT_EXPECT_EQ(test, clk_hw_is_prepared(gate), param->prepared);
+  3064		KUNIT_EXPECT_EQ(test, clk_hw_is_enabled(gate), param->enabled);
+  3065		if (param->exclusive)
+  3066			clk_rate_exclusive_put(gate_clk);
+  3067		if (param->enabled)
+  3068			clk_disable(gate_clk);
+  3069		if (param->prepared)
+  3070			clk_unprepare(gate_clk);
+  3071		clk_notifier_unregister(clk, &n.nb);
+  3072	}
+  3073	
 
 -- 
-Cheers,
-Petr
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
