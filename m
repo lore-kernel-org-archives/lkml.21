@@ -1,61 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798584367;
-	b=mtbx8QIieNSr/AW4z80LGWq35WIPAcf5ixLjpop0lLoWKLz5Q3ipLlFR9ILgfHToIjIQ
-	 hxYIQX4c17j8h7KXYdPPLF5ygB6j7pXbuh9pw7TIXzcsFHSjvakdg4lXPaeyN5VYQazR0
-	 pOwonT3wOqotTtAPM2VhLCjMxnNH/D016y7eGZnMPEZBEZ9RWCz0ZNcaprnhTX8yfFc6X
-	 g+V8lHqeqQfl0Jxou/9UN25QfNoqoXWq8Kh3tXAJhxIsuGXQxoDthKfYjof2HmKHAULUv
-	 dgTYMftMVGl3uAqhcnlP+kil0UsVH+QHFXl/NNO7SBe//wECk5gP6NxcIobMf8wGa+g==
+	t=1798584679;
+	b=G9gU+dGqOa0tXMJuLx1bR5xSU3I5nQ6jUDlPVXouozIYe8wsuRYffeHzsMjpf8D/QSlj
+	 FyuSHBm3rQRGH+iRlR/xilGIfCQKf3bej4W3byEKDWydFy2i/I7yVYqUSvFhEKjmZ4eKY
+	 wES6jH04NV1LU5UdR0xTYL0HYaLFQ4UrO47d+OyQ4YR7HYjmQKm1CssNBNzpURlbrutMy
+	 XeqJHk3EcK7cHjAjPnNqdtBjU9JzKSH53TlksA7KgmH+h3d1l59gBEw2WM3bOVHT1T3u/
+	 +WWU2iiyF624OpGQyM4omT1Ze3xMU2nmub2o0hKEv19WBuVDPKbp+A3XaQQLpBxRSUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798584367;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MUJ0BKvazquGJ0hNcyUDORwYm720h8emQCCZIb6P9gE=;
-	b=3qz9ZY01eleCvw/FuUP+ZYCMeJYCdlC1xpcGxcd5bq/KWb+c9I0E1QNlafMCZtGlZwAZ
-	 nambokD4ko7JCGEaJsnK4+4plWcXCD9PX4M1kig8+AoaT2/TnlGXTPlBCzwqfX9LXSv/J
-	 nJagAxRi9/BCc/7FLPxuIO0E/mDrSQn1Q3iXw6Hf9E/XsxtB/OJmElki7QLBcaHwRAyY7
-	 Sa2bVqIRA6KBJuXjKxVBPiX2IWwQzoC7MVe5iKWrJhXnSFetijdFGxVuhNZ+E3dRTuqfc
-	 cDbajO6JD7FZQfggsySDPGUYOkUfRpxrBNvLFWAP2BfG4M4/DvOipE1GXxVARMyD6oA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798584679;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=fHKEKHdPjoZhYVJRZoCAKKckDq3mCm+7VXF61UEPMbE=;
+	b=ESBvjR8HpUfiHKZFa9aG1YLS0QBFNAY8R8I+wKQH+o2LvfysVyXcvtNp+dMk1IY3AbNi
+	 Kgo4PivJYAJrp8R8LAnYXVLeyMfUpBJDotHMNUBIfmnkjk4Zo81Pd4vv/JQKeNH92QwEC
+	 hX1Q2LsUdLxKAMmsqLu9jBDgU6RP+JCEZ5DF07vEghWOgBvnRMvO6Yf1nIjIEfncumTNc
+	 ks/jzsdbrajTb36vcWQoabMWfa1zuhyH+mqMDwf+alOdH0oHzXV5Zhfg4F1MfLrDizhfP
+	 IZSZS+7UhKTPkG8Qtep5WOm34M0YSEsa+ShlSMD0+yKgB76dnyAgIcN+Qgu30HOTY0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQSKslip;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.70
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A50DC606A31F;
-	Tue, 29 Dec 2026 22:46:07 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QQSKslip
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1DCD1F000D9;
-	Tue, 29 Dec 2026 22:46:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798584367;
-	bh=MUJ0BKvazquGJ0hNcyUDORwYm720h8emQCCZIb6P9gE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=QQSKslipgXt85ebY1LitgGGiUtxHgB6qtBJA5drwddblIORvUXpNUudLr0l/DWy+k
-	 JlcasXL8KCqln65lHCNEQ9YLMSNFICI5XHseL1J6V3E38PG/1CijJ4orTwpqLjm1F/
-	 LeQhj7hpW5fhCdIKgfxOrxWJLZdDpnPRMBen3h2xo4i0zUCDg29uriMX3SZDqUHKts
-	 ZFruF3QT/T4jYhfO+ApiMcnmQVyAveVAbD4ndFSIISCGOkqfapmyBHy2KDpxixVL6x
-	 cmzHnqX2lgby2qmAmoKjogF2My4xHLeLSfy34rs2fzpDcHQv5kvlOb2AyHWPO9J2Ve
-	 4vfs/WXge0aFA==
-Date: Tue, 29 Dec 2026 14:46:06 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Jiayuan Chen <jiayuan.chen@linux.dev>
-Cc: James Sawyer <jamessawyer@outlook.com>, Eric Dumazet
- <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>, Kuniyuki
- Iwashima <kuniyu@google.com>, "David S. Miller" <davem@davemloft.net>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
- "regressions@lists.linux.dev" <regressions@lists.linux.dev>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [REGRESSION] tcp: loopback throughput down 38% with 4K reads
- since d59fc95be9d0
-Message-ID: <20261229144606.38012a6a@kernel.org>
-In-Reply-To: <66eded1a-9192-43cb-aa04-5d1caba5cd4e@linux.dev>
-References: <DU4P194MB29717D76C0E77493B341D365A724A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
-	<66eded1a-9192-43cb-aa04-5d1caba5cd4e@linux.dev>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC93F606A335
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 22:51:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC93F606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-866571134fdso7196038a34.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 14:51:18 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798584678; x=1799189478;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=fHKEKHdPjoZhYVJRZoCAKKckDq3mCm+7VXF61UEPMbE=;
+        b=CMsuKmwyi6EqzReGBnKdN33tUj/glDdOMpvnZ7JS0lxYTX/S7Eh4QOQTjTgwdqf+FQ
+         2nr1SDd99TjH5NLz2Lc97clL0kqGf+h5XwzJ7MV0sMZ1I+AKmphxS66GT6NIV17EHTSX
+         bSZ7S8U1mZedHu94+1rSDLf3JgrESjGDgMi/f8ZJ0MPzjXp+5PfWibUFbjbw7J5BrYSU
+         mHU1rKgKj5SQEHee0CRhN+3ifmbb/CivQMs5K7j19ktb1P44q2H5eylO8BgZD0bHWxae
+         6ZfPKyOQEcIaCczSuSsNiW59uJdRrUHtneZ/qUnMycY57uAidhJNdlm4tTIQiHzZxwcU
+         z5pQ==
+X-Forwarded-Encrypted: i=1; AL+hErGXO5qWNlm06MyhmpKnWzp8fSIXZq0Qae+DjVzrWwib6XEwh2LBSf5ZV56l2nJtdcflzGFpAu+bDUfEr28=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmaW4sTFNLo6Iva2ilxT+TWI+MygFwYSrcSXOVLWEpki1oJeEA
+	IcRXl0kG9LcAAI41k7XL3amQ96wkkWp1Piw32rWJ81Zew8pb2k6ze2PcqZlFUfd0JflXTBq8//H
+	PUdde8jb34Y43fMOCbDNMNwF15nqL9QROUbFHIYRaWFupHNDgbSqMnKB3NSQ=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,29 +58,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+X-Received: by 2002:a05:6808:4f24:b0:539:4d53:170e with SMTP id
+ 5614622812f47-589a4a68f04mr20864348b6e.43.1798584677840; Tue, 29 Dec 2026
+ 14:51:17 -0800 (PST)
+Date: Tue, 29 Dec 2026 14:51:17 -0800
+In-Reply-To: <6aea6d67.1a5b5d80.143fc4.0003.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b343965.be6d0952.1f44bd.0021.GAE@google.com>
+Subject: Re: [moderation] KCSAN: data-race in kcompactd / try_to_compact_pages
+From: syzbot <syzbot+212c2d1f47994035cf7f@syzkaller.appspotmail.com>
+To: akpm@linux-foundation.org, hannes@cmpxchg.org, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	linux-trace-kernel@vger.kernel.org, mhiramat@kernel.org, rostedt@goodmis.org, 
+	sashiko-bot@kernel.org, syzkaller-upstream-moderation@googlegroups.com, 
+	vbabka@kernel.org, zhujun2@cmss.chinamobile.com, ziy@nvidia.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, 28 Dec 2026 20:52:16 +0800 Jiayuan Chen wrote:
-> possible solution is that we ignore one mss in inq.
-> 
-> 
-> diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-> index ac236ec958a8..e21f5fc22f9e 100644
-> --- a/net/ipv4/tcp_input.c
-> +++ b/net/ipv4/tcp_input.c
-> @@ -1021,6 +1021,7 @@ void tcp_rcv_space_adjust(struct sock *sk)
->         copied = tp->copied_seq - tp->rcvq_space.seq;
->         /* Number of bytes in receive queue. */
->         inq = tp->rcv_nxt - tp->copied_seq;
-> +       inq -= min_t(int, inq, inet_csk(sk)->icsk_ack.rcv_mss);
->         copied -= inq;
->         if (copied <= tp->rcvq_space.space)
->                 goto new_measure;
-
-I was hoping to take a closer look but seems like that's not happening..
-
-Does this work for all local connections or mostly for loopback because
-loopback has 64k MTU / MSS?  Similar thing happens on veth which is much
-more likely to have a normal MTU and IDK if single MSS is going to work
-there?
+Auto-closing this bug as obsolete.
+Crashes did not happen for a while, no reproducer and no activity.
