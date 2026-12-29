@@ -1,57 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798545425;
-	b=AwlxNpCIoA4YtZMGL3iuZR5MdOFkCAqdZBvfCwSgkhYjgLHlq62qmlWk9jrVPqum07t1
-	 t52NiG69bHVWGIUZKQufkOCQlqjxglHlt+vQHeHQNnuNE5HIr1C8ZAv+E//yQ4F2JKGOv
-	 VpJsXTH+UsbuGMxtAbtFKFjioIS7OkHKH3ydSmmgENA7dy78djV66sJ/VLf7qpvcPSDMS
-	 EmHK5+17XCGseypHQuqYhia4vkdOMeEuvxQBhmdRsCfY+baew84Jf4vtZnRqO7kofh2wI
-	 YvFiNq8QfYAQkUxg7P//FwisdkbTECrvuwR7gDyhUvKYHBPgUNFlCtC3ygtxrQ+35Lg==
+	t=1798545432;
+	b=4/3Dr546Nkg7Avad8wCAc+v3vd3PlBZCzUmrVFw4dSGGOEkNBfueesGerjE0/a7AsQau
+	 LFwwRDgXij6F6Buthwlk2EzkP0mZEQEdb13Wi56Zl5hpmZRPl6EYnpjLGB9P3O47JDz2c
+	 2tkhVuAtx1L8qPAPTj63wGVLsrGyY2nz7RhdPUo/qHI6oaVj2hE2BdMn0KHmUuVVF+aJE
+	 +aBpKtftmVPW5fegJ7dRb3Uw5b4/j6dbCa5dRuw07Y40ec9NR9EiTjknKI4Tt7OxUZxEX
+	 NaRxhq3pOLw4Klxo/d1TF95KZYBej/uPFvhnnajjTu8NAblQWtQ7UvcJShuQuC9kPUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798545425;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=IOe/QyT80OKjU9mCoqIkqrfW85kxPpJmsZTxLPpjW/A=;
-	b=VIPs0Tud3yzP921NpaaR7cJESYNJ+DqbV9UgolaewUYGbXaMXRM3tT9fycq6PINrHIYM
-	 y0DRMm00sGISCcHKtQF+8/iWD0QRcMakr/s5c949jomqNdN6c5WZiAXYrIRsPpNIN5IfZ
-	 50Qudmqfn97YgbKMS54qnAnsAryH+M3qcZ1gXDQMs7KR9VHu5I7haEoQwcQD8+Mhdslig
-	 nWyfwNitKzyCeurZDxWUO9UW3cbGT2iILhjohXXxbjx/eUhM1UA3417MDkoAXqGKbPtyK
-	 +REVP4IwyxL1X3BpJoLYsdhHXB6cttZ0L+3pwPW3nsSqLTAs3b/Cau9ZNH+gUpPK57Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798545432;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=sam7d+k8rpJY2Qm1AhsXSj3kme/a4fRJzQG3GVuKeTs=;
+	b=aUkKdiPUdiyPJIjthxJp5kxHbJUbR1BBw/ODDxbD0IRygbFqMesssPxDeAxO77RKR7Zj
+	 zBqSQnIA8lLuxfL3C67Ax/HEl5JxzAxxlEE7QF/yq3RblVceOzo2MYBEcg3m/Qq4YNDiq
+	 lH+QguI7FiTwxv1a/I9GGVaRXRqVHfDxJZjrNmzn1aROs+PTmsYWk9/lqRns7ANFNGGj1
+	 AOeGXJfBv4TH/g+HLy+ZutAKohyvVFPvdSkCPUp61lQI1njaTdqx5Ri/5wbvI/jQGtGBo
+	 Ua1WYCyFCzh2rvxUaaDlSrfxgAga2TwozqAwZSVnIfeS3xiXwWDKTiuVarbwtVkZn5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0KPhhM4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zg+KvDV3;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 792D7606A31F;
-	Tue, 29 Dec 2026 11:57:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27C9D606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:57:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27C9D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o0KPhhM4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D001B1F000D9;
-	Tue, 29 Dec 2026 11:57:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798545425;
-	bh=IOe/QyT80OKjU9mCoqIkqrfW85kxPpJmsZTxLPpjW/A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=o0KPhhM43xucgFW/e7TaTDFRuyk7VIUDB33jFMWRdzaZUx2xdlwvxiC7eZWUnF0f6
-	 Sm4NM3kW3/H6bVOtO3og2UO6owpgEW9JZPSomFC7JpdWuCRaZAJrwB2CH3cOXTMCA8
-	 keXaepOaHH1xYxUn06tCXWD5eH2XuJWtcPyAhwT/RwU/V7C26U/VAylSyIF29OWIi6
-	 tRXmGQKjqld8XJTMSYyRwh3kNV20yuCXaROqngtytoxPgi62ifgA4h4XHwP/eqHbGu
-	 MCzaxHU7BDlNUKercsDkpp+x4xeB7YjvT76FIWsbG7YCyl26Ib7yfkRUHfBEu7rVIx
-	 Q2wdBZYUZmLBw==
-Date: Tue, 29 Dec 2026 17:26:57 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Aviv Bakal <avivb@amazon.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Lukas Wunner <lukas@wunner.de>, 
-	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>, Bjoern Doebel <doebel@amazon.de>, linux-pci@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Zeev Zilberman <zeev@amazon.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v4 1/2] PCI/PM: Keep hotplug ports out of D3 if they
- can't signal PME from D3hot
-Message-ID: <azOe74oxQKKE0D3X@debian>
-References: <20261216120436.3025160-1-avivb@amazon.com>
- <20261229072854.2096869-1-avivb@amazon.com>
- <20261229072854.2096869-2-avivb@amazon.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zg+KvDV3
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce3ef8368d2so3584194a12.0
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 03:57:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798545431; x=1799150231; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sam7d+k8rpJY2Qm1AhsXSj3kme/a4fRJzQG3GVuKeTs=;
+        b=Zg+KvDV31NhOIYy+ZRv3iGGDkvkcXY8AB6Tz+80uz53Q5foggUdQIheWalKASjduyJ
+         NJLe/bCmEwK9jPCpZJKG8cEOUB9I0c/VN0/nDtxrE/c2Yn3rKKMQxnniZjrBs34R4izO
+         2be5hm+1hOej046XnZQV/ko2c+HXAGdP5V+eCbsECFNXWS95ea7dpb4QMKIoS3SSd0O5
+         yupdHx47SG+KuxtJ+0ZWm8K7+J2oNG0DcKyBscDNcSF4Jt4rzZOT+A2kNqiI/tgvNeE8
+         E/u5lbGqE//Xeu+8xIg4ei+k4Js4IBQ9/AZQaDcV7JElTw2K5fu1qXw/S7Sp3b1xSAus
+         0ePw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798545431; x=1799150231;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sam7d+k8rpJY2Qm1AhsXSj3kme/a4fRJzQG3GVuKeTs=;
+        b=G0uJ/VH7gH7c9f/lYINzvmgk4mtgSfSWnBzzfgphgOVXMmmNfn3I/ufDDTA6VAPisD
+         LqAzrgK4Ud2FqcbcxCbWohuxw5o++g8YzV3XvYhtdzEVLmEie28pMjKV4P0KCXWpfZ59
+         qX2lQC17jlmIrFjrsU55vyy8Jyi72Yr/Zya5WUHr1OAEMK7LGEXsLAGb+J3+AgUGjGD2
+         sIFZyVOGHg3XbI/QTbwcTRNa5A3aEKVfVgojBpUCRIWE6rkoRcdhbnnpPsjLbkRyZxGW
+         iRMK4FcbztnsM/iJjD5ZwyM8bRK6L45DwQkGPQnS4sB07Js6OyIj2WlDwzoDCxW8V1v4
+         5STQ==
+X-Forwarded-Encrypted: i=1; AL+hErHMFgS+KWrUHffjD9t1fK4AfUKUCVf10YvKsTuV1m+eBDVLB37MaU7ADPMqaSdDl/dOHUJhrtkjjywQmoE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHw5NtJKf68oYMYvDRoM8O/17TN916S6j9wEtI9x2NJgGXMHCDx
+	e2zo5XvTTW7imiC1g/YfEm4KZGyHULMBI8R0ywNV8W3yvL8/x0py7OFo
+X-Gm-Gg: AZFdTZcgHyR+RDrlybFYxWcya5ecO9Yh1Fexzx2z2ZJYd4VTZl27GXshWo3KW1IqBHM
+	iuqMwKgoFC1gGL9DwrS6APyTAz0VaePSEga14wbG/rz61FGFzAxNj2EnnjJHfwxUI9QcLnIzbdD
+	4fZEggccM3F2Uxsl/M5n0T8B7eArqDOilGYtO4yS4xRvG79I5iGi7dIllIUJYlW0RtvyYiMw3gH
+	f2C3Ae825G3KmvOQa7+whEjcoAGbXgnbn1GyFjVFVC395x9KPvXB3xDw5j/QugOPGAuX0w/45Io
+	/s1NJME1eGFV88alUprhUNmy+6x1e8VmkWEgXrUldTMt+Smtn2R1+nspFlQDs8BcJQ53tm8CuEB
+	Eq4tJPVaZ1HZDt0WYZ++t3jdEo+qCGFSwjZlomErYmF5rJoZWM3nuTm2GdTvXO0YYZ5Eei0DCAU
+	w2FxlRbeSoBkVq3xMqIAL660euQW/w4M7qW9yqIAQ3/9Xre0oFafZlPSJB4xVAle4t35BGxCHdT
+	azilVgXblYCOG5+LnRBF5slc0d+4BsXQS9zDUbRwSZDSmh4hVYmI1Pm0oCT1h0tLmWndFfXppFY
+	mFwKG9CVjKyjJ8TPUx/oBeVos7rjBugprAtHef3c7YVa05XW8s11p3cCtin0vHeyfZM3Szkjgw5
+	AlnrA2rsmeUgJsuWldXX3QymHno5LY9E4A7LN1j86VJKW7grC0AdYmak60Kn53s2qsq73VNyAbp
+	a+hTd7ZdXaxx0Md4Gq42eKWhGpBT0JVf+AIP4=
+X-Received: by 2002:a17:90b:3b8f:b0:3bb:709e:dced with SMTP id 98e67ed59e1d1-3bbada48f52mr14044947a91.38.1798545430896;
+        Tue, 29 Dec 2026 03:57:10 -0800 (PST)
+Received: from spider.bream-herring.ts.net ([103.6.151.236])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d361551sm21887092a12.30.2026.12.29.03.57.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 03:57:10 -0800 (PST)
+From: Matthias Goergens <matthias.goergens@gmail.com>
+To: baohua@kernel.org,
+	chris@chrisdown.name
+Cc: akpm@linux-foundation.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	david@kernel.org,
+	ljs@kernel.org,
+	riel@surriel.com,
+	liam@infradead.org,
+	vbabka@kernel.org,
+	harry@kernel.org,
+	lance.yang@linux.dev,
+	hannes@cmpxchg.org,
+	mhocko@kernel.org,
+	qi.zheng@linux.dev,
+	shakeel.butt@linux.dev,
+	kasong@tencent.com,
+	axelrasmussen@google.com,
+	baoquan.he@linux.dev,
+	baolin.wang@linux.alibaba.com,
+	minchan@kernel.org,
+	oleksandr@natalenko.name,
+	bgeffon@google.com,
+	steven@liquorix.net,
+	suleiman@google.com,
+	yuzhao@google.com
+Subject: Re: [PATCH 3/3] mm/mglru: wait for a memcg that is changing its generation
+Date: Tue, 29 Dec 2026 19:57:02 +0800
+Message-ID: <20261229115703.295309-1-matthias.goergens@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <CAGsJ_4wh-n6Yx=wYu5zHZWp3YwiYV1sQsSOoNpd64-fHOz0Mhw@mail.gmail.com>
+References: <20261227122107.169580-1-matthias.goergens@gmail.com> <20261227122107.169580-4-matthias.goergens@gmail.com> <CAGsJ_4wh-n6Yx=wYu5zHZWp3YwiYV1sQsSOoNpd64-fHOz0Mhw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,28 +122,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261229072854.2096869-2-avivb@amazon.com>
 
-On Tue, Dec 29, 2026 at 09:28:53AM +0200, Aviv Bakal wrote:
-> On runtime suspend pciehp masks the hotplug interrupt and relies on
-> PME to resume the port on a slot event. pci_bridge_d3_possible() does
-> not check whether the port can signal PME from D3hot, so a port that
-> cannot is not resumed by slot events.
-> 
-> Return false from pci_bridge_d3_possible() for such native hotplug
-> ports. pci_pm_init() computes bridge_d3 before it reads PME_Support,
-> so move that assignment after dev->pme_support is set.
-> 
-> Fixes: d4c79b63d82d ("PCI: Allow D3 for native hotplug-capable Root Ports on non-x86 platforms")
+Hi Barry, hi Chris,
 
-I believe this tag is not accurate as this issue existed even before
-d4c79b63d82d. A recent x86 native hotplug port (post 2015) suffered from the
-same issue before d4c79b63d82d.
+On Mon, 28 Dec 2026, Barry Song wrote:
+> Chris also pointed out this race. I wonder if this addresses the
+> remaining issue he reported in [1]. Adding Chris to the discussion.
 
-- Mani
+It stops the OOM he saw, but it leaves a small gap, and Barry's idea from
+the other thread does better.
 
--- 
-மணிவண்ணன் சதாசிவம்
+I rebuilt Chris's test: a KVM guest with 8 GB and 4 vCPUs, one reader per
+vCPU in a cgroup with memory.low=max, and only his patch 2 applied. 21 boots
+of about a minute for each of these:
+
+                                  boots with OOM   reclaims with no progress
+  nothing else                      16 of 21       9001 of 5.2 million
+  my patch 3                         0 of 21        406 of 5.6 million
+  also walk the young generation     0 of 21          0 of 5.2 million
+  my patch 3 and the young one       0 of 21          1 of 5.2 million
+  Chris's patch 1 (shrink_all())     0 of 21          7 of 6.0 million
+
+"Also walk the young generation" is Barry's suggestion as I understood it:
+if walking the old memcg generation reclaims nothing, shrink_many() walks the
+young one as well, without taking memcg_lru.lock. Chris, you wrote that you
+still saw reclaims that returned 0 with that. I didn't here, so maybe I did
+it differently, or my test is too easy.
+
+My patch only waits if the walk found no memcg at all. If it finds some empty
+ones and misses the one that is being moved, it doesn't help. I'd rather
+change patch 3 to what Barry suggested than keep it as it is. Would that be
+OK with both of you? As far as I can tell, shrink_all() isn't needed for this
+failure then, but I only looked at the OOM and not at memory.low itself.
+
+Matthias
