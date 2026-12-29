@@ -1,70 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798536786;
-	b=bNRxyR+797XSfKgFs6IYd8vznS5mZVsrz6cMTb//UeprzQ3mWJR/PMK4A7jokVD2eU2l
-	 s0XSXQ4XhelfuZCsX4vZQIy9sy/RTOssry+/Ksg3SGlVlXkpVFS/tk033gp7rt5lAEgRe
-	 Mz6W2K/WClFjX5cM7Z9WInxF9kpcW6ijrBAXNsoDpNqvp9Wz3GxRGW6/xGfpbhDBYgmcH
-	 et8R4ucmVUK+8uREf+M8LddwDFHqaAYSCvMkFA8Q75C681piC+mThiq35pR0/WlJbushD
-	 cUgowEHROhqn5uixe4yAWZLAf1VoLctFUx4Me4S1QameKe1eO39MmLUk+fds/PA+NxA==
+	t=1798536916;
+	b=aqMS0JWhFMwI8F7zH9iur7vKzPM9ad84KzWFUIhcfsCwjeTjUq2V3+1PsdYWlHrIUtn1
+	 zNvULOuwz72yAZ5DH1zjO2E+SVjQ6xW8XcI2GDZW7UHoLUWQ0R6qWcjgUVcgk6S9Z6vcd
+	 seDq8cmxukaZwNuB/XLtEOVWDwR/Y5b36E6TyPebznHntGURYiWJsdyKmaNtlPjXeGhVQ
+	 CDPytgTJNgicOqyLvn4CBq9qUxihUDucP1Ctb1ix9YgDzPqJNZDvt6gs3n9qvTRB233gB
+	 EaWNJNu5FzjOxOZC//C9UiZIkBfoV/5Mx3JtXn1Ec+sPjYbdMcWE2z/3gF50L4w7vbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798536786;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PKxqoeF4BKmWRsc84l2KPoDiiFcA/f9rV4yO/vne8ug=;
-	b=vVWHNoaXwZYmwd2l4jBNrKrXFqxW7m8YyVp+ZM+R1OfJWw+hZsa1frU5X49TC0wErirl
-	 tV3DHyjWpdybFUMwvYQ/k258aN62ZjXDY4a20eDCSCSPf1PjOMrgEtctmOTzSxAUKc3G9
-	 Ql8XuR2igGT6G+fWnY1drGhtf21UDGfnkhWZDZzA8q6TeRovpzw6399l6wff2R7g9+7Mu
-	 CFf96l3CS7UQXQD7KUvDVHoTjFwBLMWKdjbUedhtdh/VkC/TAvhnI2tjRlNyPUjr189gW
-	 kWJQs/vakupfGNu/d2Y5/w7ia5gd77OxYDRTL21RoyUszDDazw99vVTmahvrlfoiHPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798536916;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
+	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
+	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=mjgU87bf5IfAIxsvfmIU3eBDMtJ833C65SG/xfsm7sM=;
+	b=Vjgz3AtMv5qQCR9AZW9bMsfFEogu+LDWWI+ccybbAXgz4HJleorxHCBv/SHgtW/f++MH
+	 ToOT7/mo3cZYgB9+D2jdxGRV3KnmfBUnD5nHqKUMzAuMu7oleO3qqC2BIY657deBDhP56
+	 eaqyLRQTrv+BvAEYPrlu3v5vJcooBwII/8bSb9fHTZ88/+pm9HOXI8g3oq7QuArh3l/+V
+	 I1OtxjQb/Y3Ir6V4dE+oqg2cMUCi/sKPGDBDzKkYwUft3KSrDYmcOF/hbn5+vo+D61JhL
+	 Lvkdnmn+R9ScaJpWVoLVo+dBaSUYxhNIShHq6RQA0bnTmF5Krzy8beMxoGPq3wkRcPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=VfpAc4nn;
-	arc=none smtp.remote-ip=115.124.30.111
-Received: from out30-111.freemail.mail.aliyun.com (out30-111.freemail.mail.aliyun.com [115.124.30.111])
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=tkgLWh9O;
+	arc=none smtp.remote-ip=160.30.148.34
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA2F606A683
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:33:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDA2F606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB8DA606A31F;
+	Tue, 29 Dec 2026 09:35:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB8DA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=VfpAc4nn
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798536778; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=PKxqoeF4BKmWRsc84l2KPoDiiFcA/f9rV4yO/vne8ug=;
-	b=VfpAc4nndENr/UQ29z/dc6rW8cJGMT9GhFumU06RwpneQ2WMCWtML0Ayr3GzGUDcvXTvWuYz3yNz4o2vhiyke43mHv/dzdJtJLT3CcY411/EreJSuU/38jnOOwZRUvgKmGZLm7WLP/3T7zenmY9GeOyU5Uq93l9xWNy7T7mlj9I=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R511e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=fangyu.yu@linux.alibaba.com;NM=1;PH=DS;RN=16;SR=0;TI=SMTPD_---0XJ28Fjv_1798536776;
-Received: from localhost.localdomain(mailfrom:fangyu.yu@linux.alibaba.com fp:SMTPD_---0XJ28Fjv_1798536776 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 29 Dec 2026 17:32:57 +0800
-From: "Fangyu Yu (XuanTie)" <fangyu.yu@linux.alibaba.com>
-To: pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
-	anup@brainfault.org
-Cc: david@kernel.org,
-	muchun.song@linux.dev,
-	jszhang@kernel.org,
-	akpm@linux-foundation.org,
-	rppt@kernel.org,
-	fangyu.yu@linux.alibaba.com,
-	guoren@kernel.org,
-	linux-riscv@lists.infradead.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	kvm-riscv@lists.infradead.org
-Subject: [RFC PATCH 3/3] riscv: mm: Mark the PMD table pointer for the kernel image global
-Date: Tue, 29 Dec 2026 17:32:49 +0800
-Message-Id: <20261229093249.78801-4-fangyu.yu@linux.alibaba.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
-In-Reply-To: <20261229093249.78801-1-fangyu.yu@linux.alibaba.com>
-References: <20261229093249.78801-1-fangyu.yu@linux.alibaba.com>
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=tkgLWh9O
+Received: from mxct.zte.com.cn (unknown [192.168.251.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jz7N95GZCz4yjjP;
+	Tue, 29 Dec 2026 17:35:05 +0800 (CST)
+Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxct.zte.com.cn (FangMail) with ESMTPS id 4jz7N046qXz5B7RY;
+	Tue, 29 Dec 2026 17:34:56 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1798536896;
+	bh=xRIMLMRY2U2WUEbKoLvN2h0DcD4Mn4mmnNfBWcGig/s=;
+	h=Date:From:To:Cc:Subject;
+	b=tkgLWh9OBDltwK/BNTQ0FYiHBJXIScNh2J3QJrnj1rOsshg/jRPn/E8/wiNKXg/n6
+	 Tqmp469bnu+MxxQ9WejY9zcaPPgMzZVDiFxnTnvTyIm3/iG39S4mrY11nqvTGKUfOf
+	 PHAWX5b0b49lTASkV/R/aMAyog2jUg69PEVtgxsCjJMThWnNQoz7OI3idb2VpvrAa4
+	 gqm1799xgTVPvTkkfQsl4DP2P3FG6AfoJwH3KWdc/1eDD4cDPuVJLeYRjSVrP0rELg
+	 yj6RUQOFmGl0DBnB5io1iVjp853bzXY2VETm2j3SBjCcP+y/SIQ49EVaEq6BSJJpKI
+	 PksaNaPNAZtCw==
+Received: from xaxapp04.zte.com.cn ([10.99.98.157])
+	by mse-fl1.zte.com.cn with SMTP id 6BT9YmWo057353;
+	Tue, 29 Dec 2026 17:34:48 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp02[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Tue, 29 Dec 2026 17:34:50 +0800 (CST)
+X-Zmail-TransId: 2afa6b337ebaa78-cfe4a
+X-Mailer: Zmail v1.0
+Message-ID: <20261229173450577WyKXVqkZ-Z34z0ozVqj6m@zte.com.cn>
+Date: Tue, 29 Dec 2026 17:34:50 +0800 (CST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,73 +75,101 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <viro@zeniv.linux.org.uk>, <brauner@kernel.org>,
+        <linux-fsdevel@vger.kernel.org>
+Cc: <jack@suse.cz>, <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+Subject: =?UTF-8?B?W1BBVENIXSBmczogYWNjZXB0IE9fUEFUSCBmZHMgaW4gZmlsZV9nZXRhdHRyKCkgYW5kIGZpbGVfc2V0YXR0cigp?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl1.zte.com.cn 6BT9YmWo057353
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 192.168.251.13 unknown Tue, 29 Dec 2026 17:35:05 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B337EC9.002/4jz7N95GZCz4yjjP
 
-The final RV64 kernel image mapping uses global 2 MiB leaves.
-Allow a page walker to reuse the pointer to their PMD table across
-ASIDs. This can help a guest with 4 KiB G-stage mappings even when
-its VS-stage text mapping uses large pages.
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-Limit G to the 1 GiB slot containing the image in the final page
-table. All address spaces share this slot, including any module or
-BPF JIT mappings that KASLR places there. Its pointer is a PGD on
-Sv39 and a PUD on Sv48 and Sv57. Larger ancestors can also cover
-the KASAN shadow. Leave them and the early page tables unchanged.
+fs: accept O_PATH fds in file_getattr() and file_setattr()
 
-Signed-off-by: Fangyu Yu (XuanTie) <fangyu.yu@linux.alibaba.com>
+file_getattr() and file_setattr() support AT_EMPTY_PATH with an empty or
+NULL pathname.  With AT_EMPTY_PATH and a non-negative dirfd, an empty or
+NULL pathname takes a fast path that fetches the file with fdget()
+through CLASS(fd), which returns an empty fd for O_PATH descriptors.
+They therefore fail with -EBADF even though dirfd refers to the target
+file.
+
+Other *at() system calls that accept AT_EMPTY_PATH, such as statx(),
+fchmodat2(), and utimensat(), accept O_PATH file descriptors when called
+with an empty pathname and AT_EMPTY_PATH.  The file_getattr(2) man page
+also documents that with AT_EMPTY_PATH dirfd can refer to any type of
+file, not just a directory.  O_PATH descriptors let callers refer to
+files by path without opening them for read or write, which is
+sufficient for the fileattr operations.
+
+Use fdget_raw() via CLASS(fd_raw) for the AT_EMPTY_PATH fast path in both
+syscalls, so an O_PATH descriptor reaches the existing fileattr
+operations.  The descriptor already carries a valid path reference, and
+file_setattr() still performs the usual mount write-access and inode
+permission checks.  Behavior for non-O_PATH descriptors and for pathname
+lookups is unchanged.
+
+Fixes: be7efb2d20d6 ("fs: introduce file_getattr and file_setattr syscalls")
+Cc: stable@vger.kernel.org # v6.17+
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 ---
- arch/riscv/mm/init.c             | 9 ++++-----
- arch/riscv/mm/pgtable-internal.h | 9 +++++++++
- 2 files changed, 13 insertions(+), 5 deletions(-)
+On ext4, the test clears NODUMP by pathname and opens the file with
+O_PATH.  It uses AT_EMPTY_PATH for both the empty string and NULL.
 
-diff --git a/arch/riscv/mm/init.c b/arch/riscv/mm/init.c
-index 836c49d31252..cf449fa08cce 100644
---- a/arch/riscv/mm/init.c
-+++ b/arch/riscv/mm/init.c
-@@ -952,11 +952,10 @@ static void __init create_kernel_page_table(pgd_t *pgdir, bool early)
+It first reads the flags with the O_PATH fd and a regular fd, then tries
+to set NODUMP with the O_PATH fd and an empty string.  It reads the
+flags back through the regular fd and then through the O_PATH fd with
+NULL.  It clears NODUMP by pathname again before trying to set it with
+NULL.  It then reads the flags using an O_PATH directory fd and a
+relative pathname.  An invalid fd 999 is checked for both get and set,
+and file_setattr() is repeated on a read-only remount.
+
+On the read-only remount, the unpatched kernel returns -EBADF before
+reaching the mount write check.  Neither run produced a warning or oops.
+
+                                 unpatched                    patched
+  getattr, O_PATH + ""           -1, errno 9                  0, xflags 0x0
+  getattr, regular fd            0, xflags 0x0                0, xflags 0x0
+  setattr, O_PATH + ""           -1, errno 9                  0
+  readback, regular fd           0x0                          0x80 (NODUMP)
+  getattr, O_PATH + NULL         -1, errno 9                  0, xflags 0x80
+  setattr, O_PATH + NULL         -1, errno 9                  0
+  getattr, O_PATH dirfd + path   0, xflags 0x0                0, xflags 0x80
+  invalid fd get / set           -1, errno 9 / -1, errno 9    -1, errno 9 / -1, errno 9
+  setattr on read-only mount     -1, errno 9                  -1, errno 30 (EROFS)
+
+ fs/file_attr.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/fs/file_attr.c b/fs/file_attr.c
+index 3b249a0a6b36..c1874dc15806 100644
+--- a/fs/file_attr.c
++++ b/fs/file_attr.c
+@@ -403,7 +403,7 @@ SYSCALL_DEFINE5(file_getattr, int, dfd, const char __user *, filename,
  
- 	end_va = kernel_map.virt_addr + kernel_map.size;
- 	for (va = kernel_map.virt_addr; va < end_va; va += PMD_SIZE)
--		create_pgd_mapping(pgdir, va,
--				   kernel_map.phys_addr + (va - kernel_map.virt_addr),
--				   PMD_SIZE,
--				   early ?
--					PAGE_KERNEL_EXEC : pgprot_from_va(va));
-+		__create_pgd_mapping(pgdir, va,
-+				     kernel_map.phys_addr + (va - kernel_map.virt_addr),
-+				     PMD_SIZE, early ? PAGE_KERNEL_EXEC : pgprot_from_va(va),
-+				     early ? KERNEL_MAP_DEFAULT : KERNEL_MAP_IMAGE);
- }
+ 	CLASS(filename_maybe_null, name)(filename, at_flags);
+ 	if (!name && dfd >= 0) {
+-		CLASS(fd, f)(dfd);
++		CLASS(fd_raw, f)(dfd);
+ 		if (fd_empty(f))
+ 			return -EBADF;
  
- /*
-diff --git a/arch/riscv/mm/pgtable-internal.h b/arch/riscv/mm/pgtable-internal.h
-index 3742dc048ad5..a493c58fe94c 100644
---- a/arch/riscv/mm/pgtable-internal.h
-+++ b/arch/riscv/mm/pgtable-internal.h
-@@ -9,6 +9,7 @@
- enum kernel_map_type {
- 	KERNEL_MAP_DEFAULT,
- 	KERNEL_MAP_LINEAR,
-+	KERNEL_MAP_IMAGE,
- };
+@@ -465,7 +465,7 @@ SYSCALL_DEFINE5(file_setattr, int, dfd, const char __user *, filename,
  
- static inline pgprot_t kernel_table_prot(enum kernel_map_type type,
-@@ -24,6 +25,14 @@ static inline pgprot_t kernel_table_prot(enum kernel_map_type type,
- 	    !(flags & _PAGE_LEAF) || (flags & _PAGE_USER))
- 		return PAGE_TABLE;
+ 	CLASS(filename_maybe_null, name)(filename, at_flags);
+ 	if (!name && dfd >= 0) {
+-		CLASS(fd, f)(dfd);
++		CLASS(fd_raw, f)(dfd);
+ 		if (fd_empty(f))
+ 			return -EBADF;
  
-+	/*
-+	 * Only the 1 GiB slot containing the final kernel image is
-+	 * eligible. Larger entries can also cover the KASAN shadow.
-+	 */
-+	if (type == KERNEL_MAP_IMAGE && size == PUD_SIZE &&
-+	    start == (kernel_map.virt_addr & PUD_MASK))
-+		return __pgprot(_PAGE_TABLE | _PAGE_GLOBAL);
-+
- 	/*
- 	 * G applies to all descendants. Require the entire entry to lie
- 	 * within the linear map and below the KASAN shadow, which can
 -- 
-2.50.1
-
+2.43.0
