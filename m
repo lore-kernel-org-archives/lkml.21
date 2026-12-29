@@ -1,75 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798506872;
-	b=5OjCdiZ2Na5zgyM1BcKB3E3Y6em5x0Yjg05s9nbPRCKCmDmJhorHMg56IjpQeLTIUufV
-	 HONyk6P07lmoa6az5JrM0J+0j38mKcGLF9kJjgWErbNwQmhDypeqF+erQVHuNf8rZxoAk
-	 ykZsHFw4J+zhZEzpKez7HNgL9OObQu20VOODnbWCOMuMOtXLqXFC9wcMVFgiczD3unFaI
-	 HQsSzmvZUocKhF76al4W2a63ooQGZvrROvq9cZbLRjJrQ4pFFFYEeT8BC5IDOCHtIOCsW
-	 2ZkfaeWyaxCWJD8Jbd3UKcRJQbQ9IHLl1iXr5jWkDxkJCAZi9hB16GuCpD3OC4PYEeQ==
+	t=1798506944;
+	b=qf4EyamKoFZsNnfbhCqID6kPrDQqP9sm0brF+1PogTx5HgjIQUFEsoE+FHKoz8ywCbv4
+	 nlxnAuWkkP3nBvnF4pwjH8BRKRwmqmk8/DKLkWsqQO5+dwN+XVQwCBUoQ1o4CXJdpJnLb
+	 yyR/HtZoFEyj0mpH2tRRahgDA6F/vkjW13rAnzEZ814cGhz+OB5ocFlAGH6nIX41vMk7O
+	 3O0mWO/FnYkcXDyGBsQsHzJzyxPaoSXNPcZ0od1ruVggbWxHmVpds0aWcQNWvfZ4w2bd+
+	 1MKTamzI3yzTcBp3P/8MU+ms9XXE6XDqN1FTox2sJ4mvLaq4j/shfGEMHZ9KAYbq0TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798506872;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=+Vgr4iJ+y/iDZ5tm7gfSeFpoqQW/hhbOxPeJGOtLzgk=;
-	b=wPvz3+nSlo1aeB6shOXB41+H1RgcJgFdTkGyBMHZywRhoc8aNNHgxbwb8k/0Owx4Ggg6
-	 WWUk3QjnQRKKHGmK6rOIUk+4laUgYb3hZIT+tqOtebyqxCLTZMK0C3XphRzbiWB6ykmgT
-	 XnBBKyBjsjsjAOoJ1P06ibfmirl51IjvI7MLxB9hlEiKxcpu96ciHrL/iGL9gMYLQGyt6
-	 1PSNYviXE3YzswxAy27vajDH2xy6/gQITeT1gctHuMqawV1AePKweeGcPG3x3Wy0HZXJn
-	 246DT2NjYMHkvu1QHZZcL0g3OVMXtF9Gaczj8eIxhQm16QlDMVtajyc3cd3qgKo0YxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798506944;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=WnTYDzxinunP7ZStVXHlAHVOe4wPVs5R5aoRW6dGZVQ=;
+	b=d0uy5t+fpvaf34gkZgwTj4SjlnuCVwzAZfrD+r02gConWfvxaYsRXTRhG9GNiGSuhWJU
+	 m5GfdgyLjyF2Mox2fR03OefvTsbwF8y5pXaito8cQ1UvAWOhw82m6XM9BISAQZ2ewfEKM
+	 mQfI+eoCUv53yGn6AQZ3AAeGOOWL1jp+30wCQAIc4gQ7O1jQKUusdxh7/ao6EseCUBiWd
+	 uSOC/vbgKMzfB5iFT+rcb8enGs8zFXYNDWCohxDUYZ8wtagMuDY0qfH/5ovVeQTResZMx
+	 gvSbY6SxZTvnsw4CszXZvtre9zhR5x4WrfMo5f29Dv4NHoebmZorux9UN5PbHuU674w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VFo1RAM1;
-	arc=none smtp.remote-ip=209.85.216.72
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=luke.archi;
+	spf=pass smtp.mailfrom=luke.archi;
+	dkim=pass header.d=luke.archi header.i=@luke.archi header.a=rsa-sha256 header.s=protonmail3 header.b="wYjtjPw/";
+	arc=none smtp.remote-ip=79.135.106.116
+Received: from mail-106116.protonmail.ch (mail-106116.protonmail.ch [79.135.106.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FEB7606A330
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 01:14:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FEB7606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBDF1606A685
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 01:15:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBDF1606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=luke.archi
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=luke.archi
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VFo1RAM1
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3bc1569e8fbso3326078a91.2
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 17:14:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798506872; x=1799111672; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+Vgr4iJ+y/iDZ5tm7gfSeFpoqQW/hhbOxPeJGOtLzgk=;
-        b=VFo1RAM19u1DzTsflHaQSfDo+PmOcCV0Sp2QxQtj1eBPNE2rmlbz/CvAoexQRGuwzo
-         2BxNWxpmbXxqvolIcmFFOzvuqjanJr5KpB1zTfT9HDi81F06pS+MH/Bel6bQI5rOgNsH
-         ipsU+J1tBt+Im9lcp3+iStzPQkHN4VFam4Y8kTcNE0Dv7UGXH2W30zaIeb48vcYnpUsv
-         KuuSSYYs1DQ/UNbN8x5zR9OXH269FvxbMwiJB9UpNlUMz9dIiDgwOwNF/gARrB3gJ1KX
-         ljJAaFcfjUePXyv10rZRATEst77xge9w08kr04YsVAYCqiXh6srXqRvPWfYEGO4uAwFV
-         St7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798506872; x=1799111672;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+Vgr4iJ+y/iDZ5tm7gfSeFpoqQW/hhbOxPeJGOtLzgk=;
-        b=rgJ+giQzrriBLUs5aGJmOnZR9mIB5VWVmhS2cPe87QGt36E1g7N7gpqa3gWmxmXsCN
-         fc8F2moQNzDkRYjOOdqklkFxtf0BWnkgida9Ndt4kgK7Ed+jsQLukxINW3dT61GC36tI
-         /jP7Ood7vhCdQa7jHybf9NoVANbg5zEm6wDaxLGWiFMv7epX6sUUJGKEATdd+scbruTu
-         dGyq7gdtSTl0IoCTDTWWLcK9a7GEmDKcrmk4VZcphKSwtDQYZVwJUKGEe4jNf9pq6GFf
-         D+hlRjui3Wsfafb1rZkYlhqJbqMn4TaZkSq8PL/BnzjW8XcCTN9qt0UZ8irn1Qu/VKp7
-         K0YQ==
-X-Forwarded-Encrypted: i=1; AL+hErHv8QvkWIriGWRBdDYkPA9QwGK4lhRulicaZGZwfn6bj6B00rYZOZWm8m1qHe2CoQ7H+WPppN4m5s1GHzA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEFYVLCxfXgGdHvcUFd0aP/if5FeMeGOQx02x9ll+kgEgNxJIRZ
-	nBzzF5Y694bGHrxysGHciV5NUnf+r+XnSoHjoKe6SJ2ul2LfLuCehACQHg8P5tvZ6wg4a43hEcb
-	hPuLIFptod/6VTeCV0uUS19iaAVyVIdYawQ==
-X-Received: from pjbch17.prod.google.com ([2002:a17:90a:f411:b0:3bb:74fc:5527])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:2ccd:b0:3bb:aacb:d5d0 with SMTP id 98e67ed59e1d1-3bbbb487c57mr14227671a91.17.1798506871639;
- Mon, 28 Dec 2026 17:14:31 -0800 (PST)
-Date: Tue, 29 Dec 2026 01:14:31 +0000
-In-Reply-To: <4ace4090-4cde-5651-d85e-98f374aaf93c@linux.intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=luke.archi header.i=@luke.archi header.a=rsa-sha256 header.s=protonmail3 header.b=wYjtjPw/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=luke.archi;
+	s=protonmail3; t=1798506938; x=1798766138;
+	bh=WnTYDzxinunP7ZStVXHlAHVOe4wPVs5R5aoRW6dGZVQ=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=wYjtjPw/a5LYnB6PRogFHfjfz/RNkasfLuMUE6Fdutl/e+FA5jGBQlgmHXuHAywA2
+	 9n5SLDwHJHdT7u9lUmqu3ZkEg8LJ8VvmwXBvmAMhZz7/2WPzxCTpv8omgIbeciW3SW
+	 8YNfaTWlI1AZywJcjg0ETMulYPO9Km12P9qh/noofykkuOzfNn9cjzE9eQSI43mhgL
+	 kuQXon5ViBCddOzJ9Kk9LxTMkZQ0Vo7oW/iUgP7RoU3KwnpbA5TXbOtw7eBI8vfMTK
+	 FBl36jCbbiHvzeD/rgUK/zvZSkgYEYmNOectOHQMsFyf0L/O79cJIDf2Nj7d1xwRuQ
+	 yoMUKNbmPaLLg==
+Date: Tue, 29 Dec 2026 01:15:29 +0000
+To: bpf@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>
+From: "Jinyuan (Luke) Lu" <t@luke.archi>
+Cc: Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, linux-kernel@vger.kernel.org, netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, James Sawyer <jamessawyer@outlook.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, linux-rt-devel@lists.linux.dev, Thomas Gleixner <tglx@kernel.org>, Sahil Chandna <chandna.sahil@gmail.com>
+Subject: [PATCH bpf 0/2] bpf: Do not hold up RCU during BPF_PROG_TEST_RUN
+Message-ID: <20261229011511.24743-1-t@luke.archi>
+Feedback-ID: 108370102:user:proton
+X-Pm-Message-ID: 828e76579c7008f97fb174daee8adb741ca76d69
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,49 +60,53 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261217221320.2220719-1-rathodpriyank@google.com>
- <b59395c4-855c-8527-91b1-547d1e790334@linux.intel.com> <20261223195744.2722427-1-rathodpriyank@google.com>
- <4ace4090-4cde-5651-d85e-98f374aaf93c@linux.intel.com>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261229011431.249330-1-rathodpriyank@google.com>
-Subject: Re: [PATCH] PCI: Keep first-pass assignments when only optional
- resources fail
-From: Priyank Rathod <rathodpriyank@google.com>
-To: "=?UTF-8?q?Ilpo=20J=C3=A4rvinen?=" <ilpo.jarvinen@linux.intel.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi Ilpo,
+BPF_PROG_TEST_RUN with a large repeat count can stay in one RCU read
+section for as long as it runs, because preemption can clear need_resched()
+before the loop checks it. Normal RCU grace periods that need this reader
+then wait for the test run.
 
-> But since it the first step already worked, all you need is sorting the
-> add_list/realloc_head by alignment while adding entries there should
-> help (with this series)? That might be enough to cover your case and
-> hopefully it won't trigger some regression (hard to predict if changing
-> order of allocations is enough to get some setup to break).
+Patch 1 also leaves the section when a jiffy has passed. Patch 2 adds a
+selftest for skb programs.
 
-Right -- on top of your Dec 9 series, alignment-sorting realloc_head
-would stop reassign_resources_sorted() from repacking the optional VF
-BARs in LIFO order.
+Tested on x86-64 in KVM guests with HZ=3D1000:
 
-That said, keeping the pass-1 assignments via the
-!pci_required_resource_failed() early-exit path (removing head's
-entries from realloc_head) should also cover it without changing
-allocation order when a real fallthrough happens -- though your Dec 9
-series and pending assign_resources_sorted() rework handle it much more
-cleanly overall.
+- New selftest with KASAN and lockdep, 2 CPUs, preempt=3Dfull and lazy: all
+  40 runs fail without patch 1, all 40 pass with it.
+- New selftest on PREEMPT_RT with lockdep: with 2 CPUs it passes with and
+  without patch 1. With 8 CPUs and without patch 1, the first run hung in
+  all 3 boots I tried. Each time, RCU reported a test runner blocking the
+  same grace period for more than 4 minutes. With patch 1, all 40 runs pass=
+.
+- test_progs with the BPF CI config, KASAN and 8 CPUs, without the tests on
+  the BPF CI denylist and res_spin_lock_stress: only
+  memcg_proactive_reclaim fails, before and after.
 
-> Definitely put them on top of my series because my approach has much
-> cleaner restore. I'm not entirely sure what remains because the patch was
-> a mixture of things so I had to trouble in distangling what belongs to
-> which part of the change so I cannot say for sure how the other changes
-> turn out.
+Not tested: other architectures, kernels without PREEMPT_RCU, nohz_full,
+and waiting for RCU during live XDP, flow dissector and sk_lookup test
+runs.
 
-Sounds good -- I'll rebase onto your Dec 9 series, drop the save_head
-restore part, and split out only the remaining minimal piece cleanly.
-Once you push your pending rework to git.kernel.org in January, I'll be
-happy to test my SR-IOV + Expansion ROM repro against it too.
+James Sawyer reported on 23 December that a single run of a program can
+last very long, as the verifier now accepts loops via scalar evolution [1].
+That is a separate problem. This series only helps between two runs.
 
-Thanks,
-Priyank
+[1] https://lore.kernel.org/bpf/DU4P194MB2971C07C8BC80D8936112D98A727A@DU4P=
+194MB2971.EURP194.PROD.OUTLOOK.COM/
+
+Jinyuan (Luke) Lu (2):
+  bpf: Leave the RCU section of a test run after a jiffy
+  selftests/bpf: Test RCU grace periods during BPF_PROG_TEST_RUN
+
+ net/bpf/test_run.c                            |   9 +-
+ .../selftests/bpf/prog_tests/prog_run_rcu.c   | 125 ++++++++++++++++++
+ .../selftests/bpf/progs/test_prog_run_rcu.c   |  19 +++
+ 3 files changed, 151 insertions(+), 2 deletions(-)
+ create mode 100644 tools/testing/selftests/bpf/prog_tests/prog_run_rcu.c
+ create mode 100644 tools/testing/selftests/bpf/progs/test_prog_run_rcu.c
+
+
+base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+
