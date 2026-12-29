@@ -1,97 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798582502;
-	b=WDb0/Bu8KlrPrvbF3DVrKtfcxu5dpWZ4PgWZXBg1uTZ7u3Bq5T3SysEg8vWmvv8Wj+tt
-	 NM9LWV6RE1IA6gCOD7xBqWrwgyx7BDg/bQWV27vN5/rZrD0Tsd/DP68d7XRuUU1el+rW/
-	 3ZMLOJivUXpEcU2XCnWDQQRK2S916kZ5uWc0uL+1piMq5njPvvamxcALTll/E64aLeds6
-	 bP0EqHGDkkFaB+cmlzD+o1m4quglesgLSRSO7EGU/9Q7eqkxifyze45Grrvz18iA4jokm
-	 4VUu8p3cQRNbLm4PESqCgN+T0bgOJqI4v+WDGyCsKEPI1sK2aVBc0Nuoav0eNoAwXlA==
+	t=1798582538;
+	b=2KY+Y3gTNwcXT6wLFXMoEu/r08fxQ+y786b+DvVYams5fihymk6EHeEks+tmfDNZtFbK
+	 cdx/gwVGC7QJIZWbbKsurkYoWkEMBOLf+Z3XlwVGUjVIWAO95lwRn4i3+V759Vs2SVU63
+	 MqGRSIbX5jAakITAJDQJ224e1KTSXiuYE+Z2g/T7kLaQ21hb8qoUbsaYUJkvk5Q+IdS1g
+	 R0/tn6syTshpHUJFXGaNfsyoJ94XndrstPzqCqH+o5Xfz73UEORYE/87rmfPi35q9oXJu
+	 SrfxAAC6ZS1LDT106NkSX1yxLULsgONsMEN/Nf/hBHJhF3xnBddR2qHca7Fj1U7rN8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798582502;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=9xdLe4H85dUa/u9y5+UWAOEFZwVfz1gGubiA0zPgM64=;
-	b=A6ikDRKkor4kahHSHOe9DdERA4wXXRyUlLzS784GAnIet1r3w+cKsuw0FdSvVI6jsCKC
-	 osm9Xm5BY8UUBnukLFB2rxclevl+huu/UEKvz0sxXt+ZTA099Id4OEb0V2Dm4+tZkowa3
-	 rlGk4Eb3O9ZaCnmK0i3YYPFTBgGm2gIcFw5/SziOPZyenpIsgDt5Rt/GHY4tRi/G+XsbS
-	 GXnHcGRppgUNVaroQLCIjriXlot2X+zNdTLqSoiQ2htTKA6KYQvjZvHoa6IOipD1IJoYZ
-	 /3ycmpar4jaqi0IGUdvrp2h57st9gR5yLeriP4CkcxgpOBZ7+vspzkFhkyM2P5gbmWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798582538;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=BrzZZkITI27NqvnpjjL5ORGuKOAM1Wu5b9Xv2s3WRfY=;
+	b=l3eRhbJ4S2Bguhcb+ezVdm86JjdD7B8F8bjweCfb3TDAbFllbKsgAk9u6dzUY5UshH+0
+	 BMtDpCUiu0zg8YytZICKa9mJe8IqyoCLyiT+388SC73nYRuFN7YKzHBzWWHpwRCyGWnlU
+	 ZPnbk2v0uUoCzPf0/BWULCfhBJF11rr15Aa9ANM1Hn0WQ6gspUNiiOrZoqI022aUBFOBM
+	 0CMsk3pZyW2vBuaG9XH5FTCyGy5HkhettWuwpUkm9jt5H/ZhRLg/+n8HXM2aa2wzdkN8s
+	 RgJkLZS1QxJMX/v1mzAWsVWPDoGqcfKxyPYYFrBiNjma/OpqGIBDscdyNzUjRwYG0kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=RfcVuMza;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZoLr5st;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EF7C606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 22:15:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EF7C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C723E606A31F;
+	Tue, 29 Dec 2026 22:15:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=RfcVuMza
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38a3a7cb097so12482476eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 14:15:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798582502; x=1799187302; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9xdLe4H85dUa/u9y5+UWAOEFZwVfz1gGubiA0zPgM64=;
-        b=RfcVuMza+B9/9AEa7owyC1suxDpaKd19YCpgf6NsPUvqmC9zS2Q6FyfM+GcFqxq0T1
-         vlOlukFsohyPkY1WtQjV2gXeGqAyc3il+lA6f098pCVO3ohIZZdIH/FmqwYFi0d/TBin
-         ZwmMbynhjG5ex/21VihM9HjMyATUHfLWCThffzcRJmQs5YSW+eel2HqCCNqfcmZDNIiv
-         olmGPCFIl/R6BcuXulifpzZOn5+0dw2wfyhALfz/Mvo5U/XNAK/hypY9Z2GZwARIFuI+
-         dm9x048HbKroypdYQP7+gw9SkWsEFQaiv6t7C9ZZ+cX+O2qPscBJSzxVu1DgJUUyeO4V
-         J0/w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798582502; x=1799187302;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9xdLe4H85dUa/u9y5+UWAOEFZwVfz1gGubiA0zPgM64=;
-        b=mkTcgIA2YRqIwn2wfjMc1zkv2SqynKXLLnyMebibY/DPEkd8/n77fYH53ysPn39F0T
-         3GPP+5AkOBByZJBSVvUGTaR3WllkhKvaT3v0KWBaNltwnFU3Z9GhyTzMeVub5q4i4/vu
-         hztMMuLXPo7uxw8xeBOtQZAEqrbKnSgofT2VrnmJDPCmAzLzpGe9/6faq+v+yg7sSOt2
-         tRO8RdpkKt+kfu2FYZ1Bv7WHd3JOkf45CwzW6gnnvHzfKLTHS9HI7E4M+vgCaqiGgR2r
-         3KafvFfow5n7mRvC96kHq4QQbB3iAfTjN+grBpDdPwNovVxUJRBQ9wUKqJZ6sqK32a0M
-         V0AA==
-X-Forwarded-Encrypted: i=1; AL+hErEP5x9G5fGec8G/DdY0P0tQvcOyIn++csyzGfefSPW5RKwFF1Oi55soHu+DvrvVTULjggXIbHgAZAnmaSw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGfIRlLqYyW8m7SRAHs5p4fl0poqE7oVT0BFOZpBUrbBE3wbH7n
-	gBqNnyu3S9/BHyO49x9IOcp0waHLsP3a9wbqnByA4sbXScdoO7EvUAzWxWyEtbonQoI=
-X-Gm-Gg: AZFdTZdNn93Zf2U7Jcwv2w2a2LYeWSo3pgS/PB5O20hEho4FG0GwUMFmxFZ/ns0e62+
-	dEfEoU5JG5hQgsucdW2UfjMDFIZkPw33NHf298vHh9K6srCbvN6hD3AKfFv3eUd8KDTYzdh/NJN
-	k5513hbnDbAMva8CS33fHjiNU47uJXUYHLCAfcspUEyuZTSV9Pi0i02ITeos4HOzUfAyfb+23xy
-	8G8G0WExOkS5FVH6Ibx+OKvgQt0ErkpNfgjdgSMb2zC8ZZvPW9d8xppKIPFbjsU03SHAXGLmAh+
-	lko5elTUJ/VOAmTKuAzyvmGDsPQU9hcp0H1FpyI0HZxJFd/ejWigrszQdGSY/ntOPJECU5sI0wF
-	PqrDktshMeNM3iD7f4TMtSZW2sqn/8bt10WTs68mrWYha527ndvvA2sjzfYqCKmBrC5+r1tkh8N
-	/zsssKOHE41xcKAP4CeF0xO6O9Cb4vs8K7mNmRRX6kNZ40viuQqMZZ7DPx+6+ckcnAhki0C6y/w
-	kyFLKSsDISOAK3N2SlayfTot9Ox5JAqCRGZmBDibwc2opLMOcQBX5ydsVqlV93EKSOrM33fiorU
-	/Y4XBlQJFrHk/eYeRWiHLfnTT6B7xuZlZVhvERxOtoxIumWjr+ms4LUGs5hu1Wuth3OSfRvVkur
-	psiUL2YV/tAwEc+PdLWYlL5CWUq1ohEzzPCdcWo/EllDfMvyZ+U8UfNU0LfZCrdt5m0o1+o73
-X-Received: by 2002:a05:7301:4195:b0:386:b894:f6dc with SMTP id 5a478bee46e88-38b181e771cmr39169592eec.2.1798582501674;
-        Tue, 29 Dec 2026 14:15:01 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3c078a3dsm45547849eec.26.2026.12.29.14.15.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 14:15:01 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Tejun Heo <tj@kernel.org>, Josef Bacik <josef@bacik.io>, 
- Yu Kuai <yukuai@fygo.io>, Weiming Shi <bestswngs@gmail.com>
-Cc: cgroups@vger.kernel.org, linux-block@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- co+810e8f3d667f9bed@bugs.sh
-In-Reply-To: <20261229173423.997527-2-bestswngs@gmail.com>
-References: <20261229173423.997527-2-bestswngs@gmail.com>
-Subject: Re: [PATCH] block, bfq: unlink bfqq from old group position tree
- on move
-Message-Id: <179858250051.86026.1446097035403929532.b4-ty@b4>
-Date: Tue, 29 Dec 2026 15:15:00 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZoLr5st
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73C311F000D9;
+	Tue, 29 Dec 2026 22:15:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798582538;
+	bh=BrzZZkITI27NqvnpjjL5ORGuKOAM1Wu5b9Xv2s3WRfY=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=dZoLr5stsOpT+1qq0HbsRIRpSU2EZ5DU+JVZg7uonRkJHsaECJU6HR3SXTf+SpBwl
+	 aU4Oih/LldlAaQGl+AS+pBYNjWvlgzN0pU+3vjcCx/cPe0710WWdjtgYbmw/68FMeH
+	 fGtwy0ykCFvcIkqAsmLmuKyaq+svA/MpYNh4HEztFyStKzIbfHLW4gn6HPYn1jjSYT
+	 yk1GkFXp6H6kUWXhnqZQbc4WmkhpFcVeoo8LGU1yA1DhS0y0nCLScxyYq80HbhEWOW
+	 UiYRkL45AAKaIKsROj0rVDtFJjOnPNpVcxoOMbgw9JzyS05ZjDlIKjxcb4++AVLxrf
+	 cveKV/bdJcZQw==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,26 +51,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Subject: Re: [PATCH v1 3/3] of: kexec: remove stale kho properties even
+ without kho support
+From: Pasha Tatashin <tatashin@kernel.org>
+To: Mike Rapoport <rppt@kernel.org>
+Cc: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org, 
+ baoquan.he@linux.dev, pratyush@kernel.org, robh@kernel.org, 
+ saravanak@kernel.org, devicetree@vger.kernel.org, graf@amazon.com, 
+ kexec@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ liveupdate@lists.linux.dev
+In-Reply-To: <azIoNZnFL0y9UY8b@kernel.org>
+References: <20261224222938.811248-1-tatashin@kernel.org>
+ <20261224222938.811248-4-tatashin@kernel.org>
+ <azIoNZnFL0y9UY8b@kernel.org>
+Date: Tue, 29 Dec 2026 17:15:36 -0500
+Message-Id: <179858253622.942462.8368755536360971250.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1747; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=22r9E19bApsh13VbtJUIYQ1qzWKvJKWlNPwojneAz/g=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrNDEIJ7wCRCuaAeHudzxUfiXut58WDdUu+FKlZ
+ 4JQAX+jbP2JAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCazQxCAAKCRC7dyhM23N6
+ 3l+DD/oDKzRf2JiH1iRQerzH2kxCN0zFKOQqt3L3fS6MJbrOtojx2PhdpWTcg9XmV2WAsLrmaLJ
+ 9iKir2U+HUE+IYfOSTRxOZQp6TGQKAaA7DkbN1wta2LKAxBP7cC5I3o/FtteX/x68k2QWHhEaC5
+ p456uG5IDMTE3DztqRFlYioV/f4LZw+SmesymvJ1t2WfHCAvcICcbS2790ZFh8ZqcXpqZSkch2k
+ dSUrx8WPIHAuqqca7AgPtmoLWGSDpU570NDr3vMNaTp8RyIYxtyttSyrJ8P8HLLmCxNJ2P7NbQr
+ 34Jf489CrlypiIkp/ZalqaXoMVc7xV7+0EBcZHh6tqiPViIz6o9FvrHKds/yDOQyLzLzOzD0hSk
+ zhWQSitlKhvy+Vh2OyWUiqGBIduL5lWqaOJe2AM8CVlvdXsYck0gXxx1kur3jrFEit/6A+e7kJT
+ SwK90IMwtKpu3xJy1vz+5/hibcpqyYI7zxjuX1Irl8/TdaDFkLIidYb10mQ1SFZskSXAMWpzmmt
+ eq7hOPP0DIpcP0o38u9ljIDGZijabLIeHBHuVB/OY/HH6kEV7j7QEIpTp+jE7dGSrsbehm7AJu4
+ 4fFrHtKOD5CSr+IOH4nRQjZXXxmCSEB/AdEIeVBcuqCDQI7PJbt3ETZ6V9kjZz/j1xrf5T5/cD1
+ R6iC9MMRLXBWSEA==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-On Tue, 29 Dec 2026 09:34:24 -0800, Weiming Shi wrote:
-> bfq_bfqq_move() only unlinks bfqq->pos_node via bfq_pos_tree_add_move(),
-> which is skipped when bfqd->nonrot_with_queueing is true. Because
-> bfq_update_hw_tag() can flip nonrot_with_queueing from false to true at
-> runtime, a queue inserted into old_parent->rq_pos_tree before the flip
-> keeps a dangling bfqq->pos_root after bfqg_and_blkg_put(old_parent)
-> frees old_parent, and bfq_remove_request() later calls rb_erase() on it:
+On 2026-12-28 11:13:25+02:00, Mike Rapoport wrote:
+> On Thu, Dec 24, 2026 at 05:29:38PM -0500, Pasha Tatashin wrote:
 > 
-> [...]
+> > A kernel built without CONFIG_KEXEC_HANDOVER ignores the kho
+> > properties in /chosen and can reuse the memory they describe. On the
+> > next kexec it copies its boot FDT, but the code that removes those
+> > properties is compiled out. A third kernel with kho enabled can then
+> > try to revive state at addresses that no longer belong to the handover.
+> > 
+> > Always remove linux,kho-fdt and linux,kho-bootmem from the copy. Add
+> > new properties only when the current kernel supplies a handover.
+> > 
+> > Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
+> > ---
+> >  drivers/of/kexec.c | 4 +---
+> >  1 file changed, 1 insertion(+), 3 deletions(-)
+> > 
+> > diff --git a/drivers/of/kexec.c b/drivers/of/kexec.c
+> > index bb4e0d9bfd38..2c5e1edc1ed1 100644
+> > --- a/drivers/of/kexec.c
+> > +++ b/drivers/of/kexec.c
+> > @@ -258,7 +258,6 @@ static inline int setup_ima_buffer(const struct kimage *image, void *fdt,
+> >  static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node)
+> >  {
+> >  	int ret = 0;
+> > -#ifdef CONFIG_KEXEC_HANDOVER
+> >  	phys_addr_t fdt_mem = 0;
+> >  	phys_addr_t fdt_len = 0;
+> >  	phys_addr_t bootmem_arr = 0;
+> > @@ -271,7 +270,7 @@ static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node
+> >  	if (ret && ret != -FDT_ERR_NOTFOUND)
+> >  		return ret;
+> >  
+> > -	if (!image->kho.fdt || !image->kho.bootmem)
+> > +	if (!IS_ENABLED(CONFIG_KEXEC_HANDOVER) || !image->kho.fdt || !image->kho.bootmem)
+> 
+> Can the new case go as a separate if? Would be a tad more readable.
 
-Applied to block-7.5, thanks!
+Sure, I will send a v2.
 
-[1/1] block, bfq: unlink bfqq from old group position tree on move
-      commit: fc44bb70e4e451383dff101a067f0f99eb10b4b5
-
-Best regards,
 -- 
-Jens Axboe
-
-
+Pasha
 
