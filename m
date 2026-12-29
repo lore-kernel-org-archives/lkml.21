@@ -1,47 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798529614;
-	b=USDkFOkMi2jpN/ojmS2bllN/GjZNME2lNw++Pf1D3kjzg+LuCiU7Lzcwb+Imxi9VT5/h
-	 GDM7rlZuEZRc5cMfuByRq/wwFB5E2yfjAfXlkNbXXjZNku0HhTmAZUEjqfj/uMW17Seb8
-	 tcRYmvN7iD9C7dkFDBhU1aBhJqkzrVAt9iyDEFAjP5KKcxGwk0vmBV9vMJosNItVIrqv9
-	 dkOiYjp1lzLXb3wtwVU9PoMHJX/zRGGSHEvncwOURTXk0DrXpOOpMw9Gh+YUS++seRWQJ
-	 MRGCY+zhjNfYfPHcMSP1tOIA0APHPvMmy9vLLUMmh+FrMVxE8BPQwhqpmCnlJh/2/IA==
+	t=1798529622;
+	b=ColbhqEIP3jW+kiWTc9VFyzskTwjttbp7w6vA1k3pLSAx9uCiDVuRTzjFlH/Re/gA/tN
+	 Zyw+3o14eDksAnBspHem2gfRGkjJ8FkQevsq04Qpiew/V6Gr9klSKnVhoKQmNcnq7LSqD
+	 AUua+RLuue9yzLtrms1+RuWogZ/SKCubGI2rMLe/ssZIc0Zl0FjoiLfueM1Wiga1EYDFr
+	 kcnizX2ic9B/eBJyfm7JzeoR5SwJn8SRaP5wVA7p8Idg8bGspmRWg40eyzMx1ANJkUNVW
+	 a4eSBtjMVmIKnjeRvOuzIiJtnZgYoiQKvItyirT5QiYu2WvFgjhmIw05tu2jkrwtBJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798529614;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Vm1Ml5sXHUQ7NV0Smctg+hyB/F9wfORyWCf/LfJonm0=;
-	b=tL3NzTtLoZDjDfB9ZCumwLe7ywlP82C+Z/le9ghnfDMx3dHfdP/7ne5IVMvjDUjtPxSR
-	 iwizfpzCTrYBXx/4hOr/P8gRA+/Ze3MRnCUyK87Kgx/flJXauhraT6/qvYKyGyEUMFAVi
-	 pLDceqGV4ntg76mtgBBtl97kS5CiRSue7J5zsVGYu3mLIwMo6SFNgTzpqomkqjHz4l6bN
-	 vWbxzF3hLxfoZdDAWZBIjhteQDbO63/qkFu9ZJ5j7tB6K4L42klKybK8bOH8ysCS1Duuw
-	 yz6oRsdgaLr5PAF+QmT6g8NxGOjPCrSlxPwnD1P7eU+34PK+wEZapzqHCMv0pWtlp0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798529622;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=2yDoU+RJbCNZLubO38Xwcwp3FaBVpMExFiZRGVNpybA=;
+	b=ydDiekWuyez14eOLQ9n8/SIPbqHeGh4TN6R9yhSwn1eoSzDZ3dwbbpc5Wej52/ZAfID6
+	 LoXIJrv9eRgpyRyfFEU4Vr3f66Aq0oN5loEJkkQ886zbjSk6lFNL/Uy+ajTQkhNkzXoML
+	 mPQLvd4LESBFnkdF5wnDaSm+L2l20D4pEUGbEhm3AMptezKoiO2UKF/Otf7VIbORtcEMO
+	 nJ08GGAgO8BG46IoC3QO0jHkEHhxTzgoOtKZXgpDcJmVp06zCwV9OCNrWpx9w8zT1CM8t
+	 gxIWRqpmIFiITbmcD4Syro+l1hPycKdnMBCfh0APhsYn6Bor6g8H3SOoTkDsJlMDk8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xubu4gxA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=mWp8yNMf;
+	arc=none smtp.remote-ip=192.134.164.83
+Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDD1C606A31F;
-	Tue, 29 Dec 2026 07:33:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCAB3606A68C
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 07:33:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCAB3606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xubu4gxA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 957361F000D9;
-	Tue, 29 Dec 2026 07:33:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798529614;
-	bh=Vm1Ml5sXHUQ7NV0Smctg+hyB/F9wfORyWCf/LfJonm0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Xubu4gxAhb3Gxl5RWhltMgmEbdvnNGFRLbYrw7/tuLuSF7JTU5jmob7OUmNvTMB3G
-	 uNwa/q8ZvFPv0aeiE7dwz+/Jl0UyWFuLNh74z43A3xL1ZUt5auUAhQdi03p0ItuFzH
-	 463jqJOaBvLgR5tBdoEI2tV2eA/KxsoF/Qfh0SCyfguP95wg3L/2DJQvhj8BP1Gqey
-	 nSh4tUKQ25dpgUs6vwdklk73/9DwWmaTKsweJ6LfTqGm5qcX7ZQ/f1TtwCAICaK5no
-	 pFBUqlemH0DD2yrOYU1pyXyr80uIK89i6sHSE24ij9CHwbCMuVirFzDq/Rttm6hqOx
-	 obkBsvQNmzlBA==
-Message-ID: <c00d6d5d-4d9f-4a84-bfea-2d519d83863e@kernel.org>
-Date: Tue, 29 Dec 2026 08:33:25 +0100
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=mWp8yNMf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=inria.fr; s=dc;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=2yDoU+RJbCNZLubO38Xwcwp3FaBVpMExFiZRGVNpybA=;
+  b=mWp8yNMfZUdj95chk0gTHqxFPmZToMZgBcHIvbRZHEhsjlU3R9dY6WtT
+   wJ1qVbufAnOvrn05ANZtoOFT+XZTU0tuyy6wt/FxqFf9/wIV2a8RGQeMv
+   uMZlCSY14mWrwmpy86SD2CcvDdPNZVCxdbvYsV70+gzSafJuAV79VL3dc
+   M=;
+X-CSE-ConnectionGUID: EqNdn9yOTGmH/aKqAsiHpA==
+X-CSE-MsgGUID: ftrfi5lpSo+BT3TZ00nQPA==
+Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,133,1794870000"; 
+   d="scan'208";a="312149144"
+Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 08:33:39 +0100
+Date: Tue, 29 Dec 2026 08:33:39 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: Jeff Layton <jlayton@kernel.org>
+cc: Chuck Lever <cel@kernel.org>, linux-kernel@vger.kernel.org, 
+    oe-kbuild-all@lists.linux.dev
+Subject: fs/nfsd/nfsctl.c:2106:1-20: nfsd_nl_listener_set_msgsize() asserts
+ &nn->nfsd_mutex is held but lacks __must_hold(&nn->nfsd_mutex) or
+ __must_hold_shared(&nn->nfsd_mutex) (fwd)
+Message-ID: <733ad6ba-73f0-c9a9-57b5-fe8ba6c3a8b6@inria.fr>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,78 +65,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 4/4] arm64: defconfig: Enable Anapass ANA38407 panel
- driver
-To: nacht@dxdmail.cc, Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261225-gts9wifi-enable-display-v2-0-9753842637b4@dxdmail.cc>
- <20261225-gts9wifi-enable-display-v2-4-9753842637b4@dxdmail.cc>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261225-gts9wifi-enable-display-v2-4-9753842637b4@dxdmail.cc>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=US-ASCII
 
-On 25/12/2026 13:26, Nizat Mikayilli via B4 Relay wrote:
-> From: Nizat Mikayilli <nacht@dxdmail.cc>
-> 
-> The SM8550-based Samsung Galaxy Tab S9 Wi-Fi uses a panel with the
+Using __must_hold allows clang to check the callsites.
 
-"Qualcomm SM8550-based..."
-You are changing defconfig for all platforms, not an only one
-vendor-specific.
+julia
 
-Best regards,
-Krzysztof
+---------- Forwarded message ----------
+Date: Tue, 29 Dec 2026 07:21:18 +0100
+From: kernel test robot <lkp@intel.com>
+To: oe-kbuild@lists.linux.dev
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: fs/nfsd/nfsctl.c:2106:1-20: nfsd_nl_listener_set_msgsize() asserts
+    &nn->nfsd_mutex is held but lacks __must_hold(&nn->nfsd_mutex) or
+    __must_hold_shared(&nn->nfsd_mutex)
+
+BCC: lkp@intel.com
+CC: oe-kbuild-all@lists.linux.dev
+CC: linux-kernel@vger.kernel.org
+TO: Jeff Layton <jlayton@kernel.org>
+CC: Chuck Lever <cel@kernel.org>
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+commit: 0ffc313d018bbd0b50ffa26ceae3ec04b104f201 nfsd: move the control plane to a per-namespace mutex
+date:   2 weeks ago
+:::::: branch date: 12 hours ago
+:::::: commit date: 2 weeks ago
+config: sh-randconfig-r2108-20261229 (https://download.01.org/0day-ci/archive/20261229/20261229071255.l0PMALfp-lkp@intel.com/config)
+compiler: sh4-linux-gcc (GCC) 16.2.0
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 0ffc313d018b ("nfsd: move the control plane to a per-namespace mutex")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261229071255.l0PMALfp-lkp@intel.com/
+
+cocci warnings: (new ones prefixed by >>)
+>> fs/nfsd/nfsctl.c:2106:1-20: nfsd_nl_listener_set_msgsize() asserts &nn->nfsd_mutex is held but lacks __must_hold(&nn->nfsd_mutex) or __must_hold_shared(&nn->nfsd_mutex)
+
+vim +2106 fs/nfsd/nfsctl.c
+
+bdcc85c2b05a937 Jeff Layton 2026-06-15  2097
+0ffc313d018bbd0 Jeff Layton 2026-09-22  2098  static size_t nfsd_nl_listener_set_msgsize(struct nfsd_net *nn,
+0ffc313d018bbd0 Jeff Layton 2026-09-22  2099  					   struct svc_serv *serv)
+95ac4b0c62f5374 Jeff Layton 2026-09-15  2100  {
+95ac4b0c62f5374 Jeff Layton 2026-09-15  2101  	size_t size = GENL_HDRLEN +		    /* genlmsg_iput() */
+95ac4b0c62f5374 Jeff Layton 2026-09-15  2102  		      nla_total_size(0);	    /* userspace-rpcbind */
+95ac4b0c62f5374 Jeff Layton 2026-09-15  2103  	struct svc_xprt *xprt;
+95ac4b0c62f5374 Jeff Layton 2026-09-15  2104  	unsigned int p;
+95ac4b0c62f5374 Jeff Layton 2026-09-15  2105
+0ffc313d018bbd0 Jeff Layton 2026-09-22 @2106  	lockdep_assert_held(&nn->nfsd_mutex);
+95ac4b0c62f5374 Jeff Layton 2026-09-15  2107
+95ac4b0c62f5374 Jeff Layton 2026-09-15  2108  	for (p = 0; p < serv->sv_nprogs; p++)
+95ac4b0c62f5374 Jeff Layton 2026-09-15  2109  		size += serv->sv_programs[p].pg_nvers *
+95ac4b0c62f5374 Jeff Layton 2026-09-15  2110  			(nla_total_size(0) +		    /* rpcbind nest */
+95ac4b0c62f5374 Jeff Layton 2026-09-15  2111  			 nla_total_size(sizeof(u32)) +	    /* program */
+95ac4b0c62f5374 Jeff Layton 2026-09-15  2112  			 nla_total_size(sizeof(u32)) +	    /* version */
+95ac4b0c62f5374 Jeff Layton 2026-09-15  2113  			 nla_total_size(sizeof(u32)));	    /* flags */
+95ac4b0c62f5374 Jeff Layton 2026-09-15  2114
+95ac4b0c62f5374 Jeff Layton 2026-09-15  2115  	spin_lock_bh(&serv->sv_lock);
+95ac4b0c62f5374 Jeff Layton 2026-09-15  2116  	list_for_each_entry(xprt, &serv->sv_permsocks, xpt_list) {
+95ac4b0c62f5374 Jeff Layton 2026-09-15  2117  		if (!test_bit(XPT_RPCB_UNREG, &xprt->xpt_flags))
+95ac4b0c62f5374 Jeff Layton 2026-09-15  2118  			continue;
+95ac4b0c62f5374 Jeff Layton 2026-09-15  2119  		size += nla_total_size(0) +		    /* addr nest */
+95ac4b0c62f5374 Jeff Layton 2026-09-15  2120  			nla_total_size(strlen(xprt->xpt_class->xcl_name) + 1) +
+95ac4b0c62f5374 Jeff Layton 2026-09-15  2121  			nla_total_size(sizeof(struct sockaddr_storage));
+95ac4b0c62f5374 Jeff Layton 2026-09-15  2122  	}
+95ac4b0c62f5374 Jeff Layton 2026-09-15  2123  	spin_unlock_bh(&serv->sv_lock);
+95ac4b0c62f5374 Jeff Layton 2026-09-15  2124
+95ac4b0c62f5374 Jeff Layton 2026-09-15  2125  	return size;
+95ac4b0c62f5374 Jeff Layton 2026-09-15  2126  }
+95ac4b0c62f5374 Jeff Layton 2026-09-15  2127
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
