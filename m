@@ -1,117 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798548452;
-	b=YPSTH9854yaw4Ct8uwHFJvzfAjlfHc5aEMKzqnGzOdx6292h6+bmBisVCOGO0/mTaqjo
-	 OyWYMLlgqJeBDkomEhLXETGzlTVMUT8A5mnZMhcGOAwyDm/sOi6+clQRcdojFZqP/8UlU
-	 SGSCt+ZIeNLTI+VfYKhRoV9z7bf6DQ3nPDpT/I3GtlSZSHG3A83fnGe+rqvOWzlX+8WV9
-	 x3/Aml0lDEsNJQk2EMEPiLstT1WwADwqG269XvePA3yKxm5z2IcuALeZBKVoXzW1YPZN9
-	 LWSrndpf1DivdzJmNSF0YFlAzwlHFyEGrhQRInWPbZb8I/msjctsAEJWd9SU3P68iew==
+	t=1798548531;
+	b=0SMY9aIwNZybSrdnA4iqyHPcInBKHjd5dyfysuaGU/a7Y4XjnQDmaTNyqYER0hYogy5e
+	 kW+08EAfsCWWz4g3pjh3v16/JVmLsl3KiACHyk6HtHXBeYyAsMCQvQF19TrYOJqDnVQiQ
+	 QC+InpxvQJNbYxVPAVQugK0cjcvTBEIyHMPQp7B0LQkIVTE5M+WdsTvbFsOGpJPCawATq
+	 4G+9sVRxMNRLp1akDScOlVFsELUgkXWMMa50Hau83LCAuwEOWDd3Bo6NcLy014/2PuvYt
+	 lagpuGlSI6TxPYJ3f6JvoAvz7yjiTOC6G4Nakk/ymet2PXLnlGTOIVd1UhmFZNPrn1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548452;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=OY8Eulpv6lbhzSR+BDqUHRNw4mve16AnuRKweUTWxzQ=;
-	b=4Qaifz0i6JJTYGGrbFUVbEUn1k6JJlSni75ttO1/MBqYvrvhnl5VTBiYDpoQWp98hX7q
-	 zjqT7suzHauICM5C4jRswOwoMy9Bf+EEYV+TIJ+7wefg0YW90tLgOm5lLNY0E+gk6uRpc
-	 8C0O87JLUruG78Zfrqszk+1rH0LYxiJZx6PUWvFmSG9Khnb4Kco9Q81OzPeTQ1zJQx0en
-	 07T8yDnq84LlOlzfPkrLO7HfIh9nFrIbYMDuMS3f61xstuwPeLdclJcUhngfYi/vY14Lr
-	 XYdRNxoOqFv5eoc7/5AtqN+csZY1SP5QsN0jTTCnML0rJafMJx3aayqZZZ/7sojf7OA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548531;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:Received:
+	 Received-SPF:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Queue-Id:
+	 X-Rspamd-Server:X-Rspamd-Action:X-NC-CID;
+	bh=qH71G9d8Jcnvv2TejFT4rWIHhWP6DlNiP6cHLjKF+ts=;
+	b=mJ3pOWUcfqGAIWUdhDZBZgxfd5/ebVQWPfcpZ5LWHgAIFzdKbHRg+sevF3avJMrhX/eB
+	 AwzyRRAA8jCoaQPH+q+9TEhkIAvgtVoVCD2ERrXV4dMrFjYloGOV6bahgRoLEcepKE7DQ
+	 cRdh+NB/dMeANzz0VDtErCg/8UKtuJ0qQ8oGqtdF7yyS32QQvnywQq8KZzPw5VEsFJHPG
+	 8Xf/PK/Wedy25Mtt8BjZ5yHVVQLPLSgyN1UOCbk3lsCD2xYBBw+jT4G8tlqkMKVlRogFU
+	 bmFVpO8BK13re7tFVcYM6ixGonVv2IQ3TdWcpmuf7LIHbRmvWIxdXY8gfpbPerqmJGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mzjuSwy0;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=phwe.de;
+	spf=pass smtp.mailfrom=phwe.de;
+	dkim=pass header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=TFUX79gi;
+	arc=none smtp.remote-ip=188.68.63.166
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.166])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C2C4606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 12:47:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C2C4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B609606A330;
+	Tue, 29 Dec 2026 12:48:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B609606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phwe.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phwe.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mzjuSwy0
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f76f7542edso43915045ad.1
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 04:47:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798548452; x=1799153252; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OY8Eulpv6lbhzSR+BDqUHRNw4mve16AnuRKweUTWxzQ=;
-        b=mzjuSwy0tEyi8kKj18jYjXe9ka1jyl+sZ6ABX6FMz6sw7mZoBvLw4frDHGa/SEoOGo
-         dt1lmXI7w6ye15WBIhZF95MehkvDBfoKmUpuk6ht/YSIZtOn3MYhWqhr/9B9CulJWZPK
-         a7wqKtZGFDTImaRLW2H0C4U9Ok4ot5DsVL7z0m/e/gqL3Mqv0FQmpt79PHxuiNZNlmXT
-         IQ3+YHhI3KMTYgr13afNQhddq8Zbi9yddrMjbOf68Yu2HrE70KK/y1PcGVufEC4LtlEo
-         Uu2fs47QJOU6AELsom7qZHghA6DeuLHmZ/IitSLbB74ZF5U8sdO64yNs1RPDiedNPmGw
-         +atQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798548452; x=1799153252;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OY8Eulpv6lbhzSR+BDqUHRNw4mve16AnuRKweUTWxzQ=;
-        b=maWJpuhOpr4UgBr/4Vuqcvx4uFhPuzwAyWlnh1rJwh/4+H+NfIyo0852DSfXDaQZpq
-         pPgzmhaNw4dRNU0T5cyPRFgkHRdFbsyy995ggwDrOLTuMXZhTv6A5QXGuUJupsFQPDhe
-         k85unm9ga5i2T9sK0zkVeTPLr7q3yF77jNS9ETCpOuHUyRokX+lut8P39FcnYSkDekxb
-         7Hh7cqFRvq+UQML0ZurDFX6ELwtgcbeEGcDmSS9FQssmlqVAiiPLUImYD/Ezk647CF3H
-         VaW8wDXcOEiaZyCfYI1uYU+VhDu1Sk7gH/sTfx51T0sygJBdpza3eOez6rtEvit4vvlK
-         r4Ag==
-X-Forwarded-Encrypted: i=1; AL+hErEiPngrQLAQwx1WkSa2gVJErs5Enp3B5vA3Qm5Dl5jJUCibUWCGJYTMcPqb9O9JniaX7VclEao/sLVdTvE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG+H9lBR+QHgGl3wLmvmX4ExEbr441zmLF6nw5Qzv0icdtEAze/
-	D/5U4epdNpIAKMu5onWe/HOCXRgCZtxB5T2RvabSAaBnfZ18LIejLyZ+
-X-Gm-Gg: AZFdTZdfq268GoLlx5iKnBw6YN7VQFUjGyUKjhcec2GIJtWqYJAvUsHC2WH5XSJFyXu
-	82pghF/zbDXAN0N79uL6TVfNe87XWz4G+2f804YntKUfPS3U4bxEsBCBC5iz98zpqie5j3F2id5
-	thUKZHeWQ1AaVgEj7O1EBgSUzcXUU2kKmggD0jz4ZbLFnM2Hw4bMsKs7FebGCrGc0Sl/8aXISwm
-	BCUN8KDjcLVYSQ4clAcwH1L6kuJOd6lzoIBOBxLNz1ru8cBD1zxxz1lF99DfgPU0xKdAeLqvFJM
-	KbKcVLwCZ3Ir5FYigUleTtEkPYviwHRtf8b8yiQCDKVOnlk2oBQw6KBtCSe3zx4OjFDOSjMOdPI
-	KJiSwISYFkSztDtO835YJMIa707Qeihl+pNLNPgfnLrnpMll58OGcTzzGc/Bm4MWN6wS1X6sGsJ
-	duA1fSbbFIN5J6aDZ1kVB48wrYncmPppS+lK83r6WbGkq7EMwbAU0dml10bSec4R2KS9gi8xe3b
-	n5WYmqI7Axprwmng83CIpL4J5uzGKVm5QezZ4zTQwXvOXWCINUe8L7NIOeOX4UUw/q8Mi5L22uC
-	8XOCsB/HQH0ZUfLyp5tYgIgE1Jl7l0jfwREwvdaUMyORuZUcBfCDqE0LNnqCZZbqtSH6+kSmNPW
-	Zj1VDBMRin3iIGWj7++GKGGPXWP5XW0UZNX0r3MpqgK907D1ttfjw9uhpweYuVoL3ITw2mhgXBJ
-	0Ka/o5Dmujb3rEYcrIdf3B07f4iKPmd+cM5jM=
-X-Received: by 2002:a17:902:ea0e:b0:2f7:551c:349 with SMTP id d9443c01a7336-2f77210dab2mr186639965ad.5.1798548451362;
-        Tue, 29 Dec 2026 04:47:31 -0800 (PST)
-Received: from spider.bream-herring.ts.net ([103.6.151.236])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f69fa6a9f6sm193229115ad.39.2026.12.29.04.47.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 04:47:31 -0800 (PST)
-From: Matthias Goergens <matthias.goergens@gmail.com>
-To: riel@surriel.com
-Cc: akpm@linux-foundation.org,
-	linux-mm@kvack.org,
+	dkim=pass (2048-bit key, unprotected) header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=TFUX79gi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=phwe.de; s=key2;
+	t=1798548528; bh=wQBM4R7t+KBbEmfqGThJgrYkuty2lxCst+CwuKxgOU0=;
+	h=From:To:Cc:Subject:Date:From;
+	b=TFUX79giJawLDgaV4xGnM0MtjsJSRPmppPl0nim+jBMY1k8rp86Bys7u/eQw2QQv/
+	 ZPSNe1UUmn28B7SxzpHjJLJB72kepta2x9q6QbL7admz9FhFxk2OKc48fdZfV0eWdk
+	 oDCubfp/QKPXKDhvrVJscl0UpE8YuCvMwsNJ6M8j6+YcidPCd86re6DODa6SFjsjHm
+	 fwkPXk0x4cxMzyMQ67N6EjzJFJZ6/9d1gb+qW2PmbyI5sLS9eJKQudfmdZOCXa5iqa
+	 Hhyj1bWGcgvRw5p3Zkp9kCBuFyWotCgdkUGja2Ep8sr64h22n1KIjPmmDOKgct4OfE
+	 2am5awBZJmpOg==
+Received: from mors-relay-8202.netcup.net (localhost [127.0.0.1])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jzCgh4znyz4PDm;
+	Tue, 29 Dec 2026 13:48:48 +0100 (CET)
+Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
+	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jzCgh4DJFz4P1l;
+	Tue, 29 Dec 2026 13:48:48 +0100 (CET)
+Received: from mxe95c.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jzCgg2ymDz8sc6;
+	Tue, 29 Dec 2026 13:48:47 +0100 (CET)
+Received: from mandalore (p5dd25616.dip0.t-ipconnect.de [93.210.86.22])
+	by mxe95c.netcup.net (Postfix) with ESMTPSA id 31D3280189;
+	Tue, 29 Dec 2026 13:48:42 +0100 (CET)
+Authentication-Results: mxe95c;
+        spf=pass (sender IP is 93.210.86.22) smtp.mailfrom=kernel@phwe.de smtp.helo=mandalore
+Received-SPF: pass (mxe95c: connection is authenticated)
+From: Philipp Weber <kernel@phwe.de>
+To: Subash Abhinov Kasiviswanathan
+ <subash.a.kasiviswanathan@oss.qualcomm.com>,
+	Sean Tranchetti <sean.tranchetti@oss.qualcomm.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	david@kernel.org,
-	ljs@kernel.org,
-	liam@infradead.org,
-	vbabka@kernel.org,
-	harry@kernel.org,
-	lance.yang@linux.dev,
-	hannes@cmpxchg.org,
-	mhocko@kernel.org,
-	qi.zheng@linux.dev,
-	shakeel.butt@linux.dev,
-	kasong@tencent.com,
-	baohua@kernel.org,
-	axelrasmussen@google.com,
-	baoquan.he@linux.dev,
-	baolin.wang@linux.alibaba.com,
-	minchan@kernel.org,
-	oleksandr@natalenko.name,
-	bgeffon@google.com,
-	steven@liquorix.net,
-	suleiman@google.com,
-	yuzhao@google.com
-Subject: Re: [PATCH 2/3] mm/mglru: don't let a page held by another CPU pin its generation
-Date: Tue, 29 Dec 2026 20:47:22 +0800
-Message-ID: <20261229124722.387713-1-matthias.goergens@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <fd518f74155defa2723cb6f5e6d4ce4d9545353a.camel@surriel.com>
-References: <20261227122107.169580-1-matthias.goergens@gmail.com> <20261227122107.169580-3-matthias.goergens@gmail.com> <fd518f74155defa2723cb6f5e6d4ce4d9545353a.camel@surriel.com>
+	stable@vger.kernel.org
+Subject: [PATCH net] net: qualcomm: rmnet: Queue the acknowledgment of a MAP
+ command
+Date: Tue, 29 Dec 2026 13:48:32 +0100
+Message-ID: <20261229124837.393465-1-kernel@phwe.de>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -122,28 +88,89 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-PPP-Message-ID: 
+ <179854852253.3232092.16083336056264551671@mxe95c.netcup.net>
+X-Rspamd-Queue-Id: 31D3280189
+X-Rspamd-Server: rspamd-worker-8401
+X-Rspamd-Action: no action
+X-NC-CID: 3VcJEt9KixYl2VrKhi9snE0ZtTZpruqNoS4hgrZpKQ==
 
-Hi Rik,
+rmnet_map_send_ack() passes the received skb to ndo_start_xmit() of the
+lower device. If the driver has recorded the receive queue, the queue
+mapping of the skb is still the number of this queue plus one. Drivers rely
+on the core to only pass queues that exist.
 
-On Sun, 27 Dec 2026, Rik van Riel wrote:
-> That comment could be more generic, maybe
-> something like this?
->
-> /*
->  * The found page is in the middle of being promoted.
->  * Reclaim from the next higher generation.
->  */
+If the command was received on the last of 256 queues of a tun device, this
+is beyond the array of queues, and tun_net_xmit() uses an invalid pointer:
 
-Agreed, mine was too specific. The page isn't always being promoted,
-though. isolate_folio() also fails if the page is being freed or if
-someone else is isolating it, and in my tests it was usually on its way
-to the tail, to be reclaimed (folio_rotate_reclaimable()).
+  BUG: KASAN: user-memory-access in do_raw_spin_lock+0x58/0xa0
+  Write of size 4 at addr 0000010100000704 by task rmn/45
+  Call Trace:
+   do_raw_spin_lock+0x58/0xa0
+   tun_net_xmit+0x9ef/0xd00
+   rmnet_map_command+0x1e3/0x200
+   rmnet_rx_handler+0x23f/0x330
+   __netif_receive_skb_core.constprop.0+0x96c/0xd60
 
-How about this for v2?
+An unprivileged user can trigger this from a user namespace. If the tun
+device has only one queue, the acknowledgment is sent to queue 1, which
+doesn't exist, and is lost.
 
-/*
- * Another CPU is about to take this folio off the list. Until then,
- * don't let it hide the younger generations from reclaim.
- */
+The modem drivers ipa, mhi_net and qmi_wwan don't record the receive queue.
+The queue mapping is 0 there, and the acknowledgment is sent.
 
-Matthias
+Use dev_queue_xmit(), which selects a valid queue. The acknowledgment now
+goes through the qdisc of the lower device. It waits there if the device is
+stopped or busy, and can be dropped if the queue is full. Clear the state
+from the receive path that has a different meaning for transmission. Set
+the network header, since packet sockets on the lower device expect it.
+
+This was discovered by manual code inspection. It was reproduced in QEMU on
+an unmodified x86-64 kernel with rmnet on top of a tun device. With the
+fix, commands from the last of 256 queues and from the only queue are
+acknowledged. Not tested with Qualcomm hardware. The kernel selftests don't
+cover rmnet.
+
+Fixes: ceed73a2cf4a ("drivers: net: ethernet: qualcomm: rmnet: Initial implementation")
+Cc: stable@vger.kernel.org
+Signed-off-by: Philipp Weber <kernel@phwe.de>
+---
+Tested with KASAN and lockdep, as an unprivileged user in a user namespace.
+
+A reproducer is available on request.
+
+ drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c
+index d334727e1f52..22f95807aa41 100644
+--- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c
++++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c
+@@ -52,7 +52,6 @@ static void rmnet_map_send_ack(struct sk_buff *skb,
+ {
+ 	struct rmnet_map_header *map_header = (void *)skb->data;
+ 	struct rmnet_map_control_command *cmd;
+-	struct net_device *dev = skb->dev;
+ 
+ 	if (data_format & RMNET_FLAGS_INGRESS_MAP_CKSUMV4)
+ 		skb_trim(skb,
+@@ -64,9 +63,11 @@ static void rmnet_map_send_ack(struct sk_buff *skb,
+ 	cmd = (struct rmnet_map_control_command *)(map_header + 1);
+ 	cmd->cmd_type = type & 0x03;
+ 
+-	netif_tx_lock(dev);
+-	dev->netdev_ops->ndo_start_xmit(skb, dev);
+-	netif_tx_unlock(dev);
++	/* The skb can still carry state from the receive path */
++	skb->ip_summed = CHECKSUM_NONE;
++	skb_clear_tstamp(skb);
++	skb_reset_network_header(skb);
++	dev_queue_xmit(skb);
+ }
+ 
+ /* Process MAP command frame and send N/ACK message as appropriate. Message cmd
+
+base-commit: a786e9f71866ac875e994e166e555e1da57042c4
+-- 
+2.53.0
+
