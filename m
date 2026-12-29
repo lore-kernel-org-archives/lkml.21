@@ -1,85 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.162
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798544333;
-	b=Ao8upeR731t1n9d7RXzNYfUwnsvf1tKImFCYHlWujngxoZjZJMXxRnh/9W03ktXR5Azm
-	 VnKL4p/sqzPIxypkZBk4VjMy42R/22i/CnsTTGlE2OZGnve/dfLy+QuW8g7fM7o08IDdv
-	 l6hGmF6VQNDZwPQY4NVnOBXW1nw3yiZ3pTL8WERza224QAZWASxDDM3EPwxZ5CWbMZLe5
-	 fuBaKbXkJocBMc/d5OybAfh9rMISiOkOu+SaPnwm55I9E22PUZlkPeTVzTb0irFB2G0Ay
-	 aXEaZlit9U5uhDo0+s9oNm3RZBZLh9o4BWrUZCnR7k2f0QPHqT0IaPSJyNHIr1ytKJA==
+	t=1798544370;
+	b=1HZU3iHZM5gzurIFdHX57oBy9XCcQ0v2AUDKMIhbEqKb5UaPLofgk4g3phDNkKZUFr6Z
+	 HHXtAJrhgPSTTutn01V310OMztrZ1EUb9EQBaYTYo7P3/oYrBTaJLhKEFc55EmIWvutYX
+	 5i5W1Supeg81GR6sIVD93qK0KmXsOnsT8zNsd0n8X/gMAgh6YLVj9fv99HcPAikJji1Gm
+	 ox01D4adHlU6zaCrx2BW40qQCzlUbHwFvg5VGcdcxf1K946KETDlkEhLdM9XOV8SeYf3g
+	 0inUjGAj9Rubs03bB0bvQwuNlKv1ZmJenlDRTUP7gxosZxT/VOdO8j0+1XyhIN+9eqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798544333;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:Received:
-	 Received-SPF:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-PPP-Message-ID:
-	 X-Rspamd-Queue-Id:X-Rspamd-Server:X-Rspamd-Action:X-NC-CID;
-	bh=nkKk3BL8m00d89t6w5NOEINUH2M6fmMfEH3+28wOd70=;
-	b=wlBSgiDDD9ikstTgXPKv0hu3mEsIec7bOXulbGgXVtHD4ElecnGyfAieJ6YnUa0ppiT5
-	 kf+0MLufZO68el0xy4kyt45C2vo+94PPKFdmUYB/3+7SzsU54A8oEPtMSKOJH2MC20qdC
-	 lH3PW2FDs6qYVG9IqvBKw6s2UZ1HpY0XZ8ba13CgI96jXQ+GhdC3Vx8Stxc4vMzjaKIfF
-	 AFlsAFh5r1P88grYrVjI8T80maZqMwMRFsTL8DwiE21FDUxlOOw3kDRNia3N85PkTGQIc
-	 xcgB/65OkFfylKSnMifjngnxqE0UofjeI17E8+AX4Wgj++SGmmm+juB4FJurt+lgPqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798544370;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=HTq0jLYKc5zZrbZsfKJoM2RygLxX+92FKcYjUAT19vc=;
+	b=5tpJFI7UjtJi4DNqb5M1jclcWDeWOnkVXGH/Ajav+uSsY/vBGi9RkruJgdJqLV/QWD4R
+	 8/UMF7N/6yqVhGGRBHjLPew+2DTyZ4yCqaygAhNEC/xIj5a2UJQWBbF+O+g1NcZkmassu
+	 ZSVxdG8l8KrATPFr1iAZiS8/WJxfqC8a3JO3NSeA++fZErNVu6dN8EWv7TpWAfZGHD0Ql
+	 E1dgF+Afj1fR5RW1uV96rJuZd9fnE2tLIvcfnxCFbqqBHH6WfY1eSQkCGGiOxbl+VWw4N
+	 knbc0E/XWL8ekDQkFjLqncEbb7hU5lhrG42eGBwQm/eO1wo9mUrwmVThuKRAS8sgJvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phwe.de;
-	spf=pass smtp.mailfrom=phwe.de;
-	dkim=pass header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=JVVmgopA;
-	arc=none smtp.remote-ip=188.68.63.162
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.162])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Qibojwrj;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2716E606A31F;
-	Tue, 29 Dec 2026 11:38:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2716E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phwe.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phwe.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62E4D606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 11:39:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62E4D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=JVVmgopA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=phwe.de; s=key2;
-	t=1798544321; bh=QxaMMrANP4gdDOuTzoluEjgbIX61NRCNnVsJ5DN0jsI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=JVVmgopAcUplB8AHNRECm3BBaXYWf4n1wEyFDL7YgwKo+p/lEJntORM1xQYUdotKH
-	 eQyfeSWAmknqEI2uPUdVePkEuUtWDG94CuP5xZ/HpUi+4T2L7Po8AeDC+PPY4rOTZt
-	 mN7+5moYUF3GNbqiPxDuPSB9cEs4XfqZwLM7VouDqZgMT0PxQR5ewWfxJQnQAMzvdC
-	 uOAkXcp+7ea0dOoCeKKtDKN5s1GtxaR1KDtT35KZ0YPMbO1gmiXtHalFTW0Sov4e/X
-	 oc2cmwZ+JfkP1aZm2kWDU5avBttNX3hlT1oWmgwOOPTN3YlJR/n22SquLsn+YNFRpY
-	 RoqvBL/rknCXw==
-Received: from mors-relay-8201.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jzB6n2lfpz49bJ;
-	Tue, 29 Dec 2026 12:38:41 +0100 (CET)
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jzB666nNFz4Bcj;
-	Tue, 29 Dec 2026 12:38:06 +0100 (CET)
-Received: from mxe95c.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jzB635xKbz8sdn;
-	Tue, 29 Dec 2026 12:38:03 +0100 (CET)
-Received: from mandalore (p5dd25616.dip0.t-ipconnect.de [93.210.86.22])
-	by mxe95c.netcup.net (Postfix) with ESMTPSA id 331B980168;
-	Tue, 29 Dec 2026 12:37:59 +0100 (CET)
-Authentication-Results: mxe95c;
-	spf=pass (sender IP is 93.210.86.22) smtp.mailfrom=kernel@phwe.de smtp.helo=mandalore
-Received-SPF: pass (mxe95c: connection is authenticated)
-From: Philipp Weber <kernel@phwe.de>
-To: Christopher Griffin <christophergriffin05@gmail.com>
-Cc: Alex Elder <elder@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net 3/4] net: ipa: Make room for a full
- INDICATION_REGISTER request
-Date: Tue, 29 Dec 2026 12:37:43 +0100
-Message-ID: <20261229113745.322359-1-kernel@phwe.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261228-ipa-four-fixes-v1-3-644f89377e7d@gmail.com>
-References: <20261228-ipa-four-fixes-v1-0-644f89377e7d@gmail.com>
- <20261228-ipa-four-fixes-v1-3-644f89377e7d@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Qibojwrj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=HT
+	q0jLYKc5zZrbZsfKJoM2RygLxX+92FKcYjUAT19vc=; b=Qibojwrjxt+aJ0zr8F
+	LloN8MHjvZh0vdITzLOKZXQlxZBjLnT2YS717wrtMqlyeMVKzusZtG3Rh+jDNX5i
+	C5QWaIVF67GP1dQN8rN/EJ0MgtsFSQmHg8PKOormOGPGhv9906bO9LDhbYvGBVcb
+	9/8CUve5T7uR0O3V6bjx6r1Bw=
+Received: from shaos-yushu.wingtecher.com (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3h2HZmzNrT4UzRg--.42046S2;
+	Tue, 29 Dec 2026 19:39:05 +0800 (CST)
+From: Shawn Shao <shawnq1@163.com>
+To: andy@kernel.org
+Cc: geert@linux-m68k.org,
+	lhfff@tju.edu.cn,
+	linux-kernel@vger.kernel.org,
+	Shawn Shao <shawnq1@163.com>
+Subject: [PATCH] auxdisplay: line-display: serialize concurrent message updates
+Date: Tue, 29 Dec 2026 11:39:05 +0000
+Message-Id: <20261229113905.943432-1-shawnq1@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,34 +62,162 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: <179854427948.2669795.9965938360091769410@mxe95c.netcup.net>
-X-Rspamd-Queue-Id: 331B980168
-X-Rspamd-Server: rspamd-worker-8401
-X-Rspamd-Action: no action
-X-NC-CID: EmMS8OlEq7R2WQzoS9yU0tjGOJqd7rxfa34URxO8vg==
+X-CM-TRANSID:_____wD3h2HZmzNrT4UzRg--.42046S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxuFWrWr48Gr43tryUWry3Arb_yoW7Gw43pF
+	4UtF98KrW8JFs7Zry5Cw1UWF1Ygw18KFyUAw4rKa4ay3W8JFW3tF12qa45Cr4rJFyUC34x
+	tF4jgr4DCF4rJr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piID7cUUUUU=
+X-CM-SenderInfo: pvkd40jtr6il2tof0z/xtbC8RrE0mszm9rukAAA3a
 
-Hi Christopher,
+Concurrent writes to the message attribute can race in
+linedisp_set_message(). Each call stops the scroll timer, but that does not
+serialize two writers; both can free the same message, and message_show()
+can read the string while another writer frees it.
 
-On Mon, 28 Dec 2026 09:46:58 -0600, Christopher Griffin wrote:
-> The impact is small: it takes a modem that sends more than three of the
-> fields, and none is known to do so.
+Serialize message updates and reads with a mutex. Use the same mutex when
+changing or reading the scroll rate so message and timer state stay
+consistent.
 
-I think the impact is a bit larger, because this also works without a modem.
-The QMI server in the driver doesn't check who sends a request, so any local
-process can send it through QRTR. When an unprivileged process sends a
-request with all five fields, I get
+Fixes: 7e76aece6f03 ("auxdisplay: Extract character line display core support")
+---
 
-  BUG: KASAN: slab-out-of-bounds in qmi_decode+0x166/0x7f0
-  Read of size 2 at addr ffff888003b10194 by task kworker/u8:0/12
+Tested: KASAN x86_64: the baseline reported a double-free in linedisp_set_message() during 30,000 concurrent message store/read iterations. The patched driver completed all iterations without a KASAN report.
+Reproduction: https://gist.github.com/shaos26/73ec247aae7586b92d0f4cad9346bf0a
 
-With your patch, the request is answered and there is no report. Maybe the
-changelog can mention this, and Cc: stable would make sense too.
+ drivers/auxdisplay/line-display.c | 32 +++++++++++++++++++++++++-------
+ drivers/auxdisplay/line-display.h |  3 +++
+ 2 files changed, 28 insertions(+), 7 deletions(-)
 
-I also have tests for the bugs in patches 1 and 2. Both bugs are gone with
-your patches. My tests don't cover patch 4.
+diff --git a/drivers/auxdisplay/line-display.c b/drivers/auxdisplay/line-display.c
+index 8bedf4214b6e..8c881507b19e 100644
+--- a/drivers/auxdisplay/line-display.c
++++ b/drivers/auxdisplay/line-display.c
+@@ -219,13 +219,13 @@ static int linedisp_display(struct linedisp *linedisp, const char *msg, ssize_t
+ {
+ 	int err;
+ 
++	mutex_lock(&linedisp->mutex);
+ 	err = linedisp_set_message(linedisp, msg, count);
+-	if (err)
+-		return err;
+-
+-	linedisp_update(linedisp);
++	if (!err)
++		linedisp_update(linedisp);
++	mutex_unlock(&linedisp->mutex);
+ 
+-	return 0;
++	return err;
+ }
+ 
+ /**
+@@ -243,8 +243,13 @@ static ssize_t message_show(struct device *dev, struct device_attribute *attr,
+ 			    char *buf)
+ {
+ 	struct linedisp *linedisp = to_linedisp(dev);
++	ssize_t ret;
+ 
+-	return sysfs_emit(buf, "%s\n", linedisp->message);
++	mutex_lock(&linedisp->mutex);
++	ret = sysfs_emit(buf, "%s\n", linedisp->message);
++	mutex_unlock(&linedisp->mutex);
++
++	return ret;
+ }
+ 
+ /**
+@@ -284,8 +289,13 @@ static ssize_t scroll_step_ms_show(struct device *dev,
+ 				   struct device_attribute *attr, char *buf)
+ {
+ 	struct linedisp *linedisp = to_linedisp(dev);
++	ssize_t ret;
++
++	mutex_lock(&linedisp->mutex);
++	ret = sysfs_emit(buf, "%u\n", jiffies_to_msecs(linedisp->scroll_rate));
++	mutex_unlock(&linedisp->mutex);
+ 
+-	return sysfs_emit(buf, "%u\n", jiffies_to_msecs(linedisp->scroll_rate));
++	return ret;
+ }
+ 
+ static ssize_t scroll_step_ms_store(struct device *dev,
+@@ -300,12 +310,14 @@ static ssize_t scroll_step_ms_store(struct device *dev,
+ 	if (err)
+ 		return err;
+ 
++	mutex_lock(&linedisp->mutex);
+ 	timer_delete_sync(&linedisp->timer);
+ 
+ 	linedisp->scroll_rate = msecs_to_jiffies(ms);
+ 
+ 	if (should_scroll(linedisp))
+ 		linedisp_scroll(&linedisp->timer);
++	mutex_unlock(&linedisp->mutex);
+ 
+ 	return count;
+ }
+@@ -459,6 +471,7 @@ int linedisp_attach(struct linedisp *linedisp, struct device *dev,
+ 	int err;
+ 
+ 	memset(linedisp, 0, sizeof(*linedisp));
++	mutex_init(&linedisp->mutex);
+ 	linedisp->ops = ops;
+ 	linedisp->num_chars = num_chars;
+ 	linedisp->scroll_rate = DEFAULT_SCROLL_RATE;
+@@ -489,7 +502,9 @@ int linedisp_attach(struct linedisp *linedisp, struct device *dev,
+ 		goto out_del_attach;
+ 
+ 	/* display the prepared default message */
++	mutex_lock(&linedisp->mutex);
+ 	linedisp_update(linedisp);
++	mutex_unlock(&linedisp->mutex);
+ 
+ 	return 0;
+ 
+@@ -546,6 +561,7 @@ int linedisp_register(struct linedisp *linedisp, struct device *parent,
+ 	int err;
+ 
+ 	memset(linedisp, 0, sizeof(*linedisp));
++	mutex_init(&linedisp->mutex);
+ 	linedisp->dev.parent = parent;
+ 	linedisp->dev.type = &linedisp_type;
+ 	linedisp->ops = ops;
+@@ -586,7 +602,9 @@ int linedisp_register(struct linedisp *linedisp, struct device *parent,
+ 		goto out_del_attach;
+ 
+ 	/* display the prepared default message */
++	mutex_lock(&linedisp->mutex);
+ 	linedisp_update(linedisp);
++	mutex_unlock(&linedisp->mutex);
+ 
+ 	return 0;
+ 
+diff --git a/drivers/auxdisplay/line-display.h b/drivers/auxdisplay/line-display.h
+index 36853b639711..18aa92172f8d 100644
+--- a/drivers/auxdisplay/line-display.h
++++ b/drivers/auxdisplay/line-display.h
+@@ -13,6 +13,7 @@
+ #define _LINEDISP_H
+ 
+ #include <linux/device.h>
++#include <linux/mutex.h>
+ #include <linux/timer_types.h>
+ 
+ #include <linux/map_to_7segment.h>
+@@ -59,6 +60,7 @@ struct linedisp_ops {
+  * struct linedisp - character line display private data structure
+  * @dev: the line display device
+  * @timer: timer used to implement scrolling
++ * @mutex: serializes sysfs access to the message and scroll settings
+  * @ops: character line display operations
+  * @buf: pointer to the buffer for the string currently displayed
+  * @message: the full message to display or scroll on the display
+@@ -71,6 +73,7 @@ struct linedisp_ops {
+ struct linedisp {
+ 	struct device dev;
+ 	struct timer_list timer;
++	struct mutex mutex; /* serializes message and scroll state */
+ 	const struct linedisp_ops *ops;
+ 	struct linedisp_map *map;
+ 	char *buf;
 
-All of this was tested in QEMU with a simulated GSI and test code in the
-driver, not on hardware.
-
-Thanks,
-Philipp
