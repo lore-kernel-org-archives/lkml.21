@@ -1,107 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.165.32
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798526216;
-	b=lvqrMn9y0dyY1Hi9RQUWdXTCWlKrulA4yq8lNl+2hjgSKA6RweQFjPrzmrdtDkJdSt0P
-	 2LHSngd22n6YDEyfCL0iGmylB+xX/miNELbD9/VjQAxiPEXszy6xUIoruDKl2MxkbVMVb
-	 +E4hOifcJGxJ+ECDYsJ4pxdUs8aOSyZJ5nG2H8lYq2C6Z8I8CCNxJsCY2qzpABAe37Ey7
-	 HTqEMDqtRvgg0hZTH9FniYWKXUCZuZsftq+1Q+GnAheFFqz722B/gODMr4+QR+PZj2gRD
-	 0Uj567vf5Lr6RIAGItYV5GpJ95uzozHerT+TOQPuskKbR/WXe6Q6fdb0RMVJ5atXs2g==
+	t=1798526213;
+	b=EGEJPw9HlQITUliTJXN48iPbmZAjNtPbt/shWKWpseEffAwLB03vNGnv0VvozbhBBW5+
+	 HJ4uyFwhqvgM+TR22oBqBW27MfsI1KldGr1YlcE6HrtT5Tmzo2lXLOBngYD4xmIkczBU9
+	 0nf7q72lLwWMCwiscJ7jxI8NxoYgoOhBqyh6WIYXHboGExkaLNyQMhsi03NgmKjsCCa+s
+	 pEBup4wgTLB2zywq7W9lttkCztlkCiHanyqLwLtJtIOq4BFyBgv1BXAovjAHPsek6ZvoV
+	 /mur1QFQ/WnUGVN8AF1J5Viw+zsC6sYbbA3mW8c25+CjlmGb3KsO+KQRgj+tPXYayKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798526216;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=X8oH/RcYAaM7lb4RjUR9ZiGOKJz8SM+Br1Ktb302qQQ=;
-	b=iWrZtkFGJtss5P4TBVM3gA81OGuIx694X1oCMuhxpx8Ult8WvY/sBg5bo4/LsjkUw061
-	 ++lLksCrKMlhuPfaHewBXOHQ+ADz9XOFliWAG0dZUE6ZU6qo2yFJS5bpyz13A/bQqjpM7
-	 kgVgPsdWQdd5nW3Nx4QZypmxMLh4WLRth5PPJx78NMFJsi+qFiiMpTiFd9MXV3VHW5N7f
-	 6azyVncxVMg0PeHimzTunzwrwfK4tAOBDN8j8OWBy8UtoVYGuuo8cCnGbz4w8MT+5BTNv
-	 JUUFcaZUSf8tV3Ck5nLyOAr9zHR8JlnKO43F3pXDSosU3jEk7o0vFMDOCSKnHtokH3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798526213;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:X-Proofpoint-Reinject:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info;
+	bh=ofazIyUI+h6YZNiY5aNTToXSa8FEcOkY8E/rn6YUb/E=;
+	b=c3mC4xfulkmYcedjcCHevVHZXGdhWb32Zrag/c/QuQtq2XcaBzC0YbGi6bCDJyOi26LF
+	 npfWaevj7pJaFGCJ40tQ4qtI9LL6IrHnA2iEsRdL4lrMvLi7aKOPMZC2jvjMXWtCwjtx4
+	 RNLDF9OrFGdwas6bSbIVZADdanX66pfV9E7vyI6wNtMuRsV/JnmZhYCdienmbyFlyOSYQ
+	 X17kjKhmoHAW1BJ7kyKiMX9vShjr6s8wGHsZ8prFTHzBNu9jQpPJe1b/eTTwToGxbVpaI
+	 +7Z6+GsAPnGpoDp15xQCpRKYYJeqVxZG9I4aTSxwwc1ExgoYuig5yQCkPd9UDU5f7Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oracle.com;
+	spf=pass smtp.mailfrom=oracle.com;
+	dkim=pass header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=nGHBV6Ug;
+	arc=none smtp.remote-ip=205.220.165.32
+Received: from mx0a-00069f02.pphosted.com (mx0a-00069f02.pphosted.com [205.220.165.32])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9077B606A686
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 06:36:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9077B606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso4046607b3a.0
-        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 22:36:56 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798526216; x=1799131016;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=X8oH/RcYAaM7lb4RjUR9ZiGOKJz8SM+Br1Ktb302qQQ=;
-        b=uVEOrCMhKRO/9BpOPAgrfsMqnN278/ThV1BuILdKbIAAuovAiXZmfU6MVKNVfvzPxk
-         HIqAxM8tD6dAINEKbu8A6lm20JT2yuh2zRWkBlOPqVsKt8vnsgMbFsW+UagPCAH2zMSV
-         s1PHA3qVG88r9n2CSe+ctF6nDzT0oI+G3Ewm/PJoJa5mgqoRkALlLFFZix2ahGa/TJTU
-         Z11psw0Qu1064dumuwMui2hzDXKxIcmYUP+Gv/OZ9IRP+YciPB8lnvldC+8RmEjpoRso
-         RzcIM2j7TQvzpXEXYuTr1bJsfv3yUcVFhg1pJyWdxc/4A8nJT5awtLjm+plurQIPiWOO
-         rF6w==
-X-Forwarded-Encrypted: i=1; AL+hErE0zJvT/vqfoJBx+eSjNC8EqD4ymFoZFQqfeheXcA/Yfvl5YPBMu0wwN61gOhtsw3TA9fAM5mPXBMNQGHw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG8NKI8doStcFJwsXAUw9E0I6sA+bQhckYPCdEp9U6mAW8uKx66
-	496ShbMSfhbD9+3Sgropp025OMOIFv/PDmqYGzQw3j+4F10+Cle2mv48
-X-Gm-Gg: AZFdTZerm9j77pMsncZG0QRMkg6sPaY2AN3LupmxVycY3E61FUqz+2H9x7F04y9BbDj
-	tFTACOvAG0buGNF3Mpa+HrBKr6OFCgM4rwRynImKD12Xw+WJiE7gWoeGQldmbaz53vaNrwdJ9IS
-	EVnWCa/L7wuJs6wEG5n/7VCU36SfZBAg3UgM11w/i/HZB8Cp58H+VJZyn+q8xGBAAjesUuVnHx9
-	RQqKykz7XhC2qA+ckBxp4C/huV2E4oAn3faLd8ozaOstdX7O/RxG6a0QeMauTb2XZHwo/hZOEZv
-	7/YrCgeWuUjsvEuA5bM4nKu2JoHsn9s/LYpsScvVKASKu+IzyeKEO6JcMOKAnpaU2vuHflsgll4
-	pj8/blk9oBmZgK7gbbrHLOpZ1b8Aj50rAj1247c61Su/5HtUxT3XviC4e4k1QeHJjmzY5DAUalp
-	cX4jHIUBRFnwlQmlnwPVgegYdAZkMYq+43UJipoUZwevj1T3okKk6urkY0VjD6khCPce5aS3AD0
-	xVpPS+NqgavC+2l4QVYNL7Yy0BC3qU/LZOxQ441C6FeLyXa5pvSLKJNfeG8GB7kb/cMAUPMmKnk
-	XgPKqJ32CdD++z2T6XYa3pKD/2lxbOY9OONdpwDPMcmxUxN3CuYOtgalzgiu45BtwRGuQgz8mcq
-	renApPwdkK0Wb8178KyK/VA==
-X-Received: by 2002:a05:6a00:896:b0:8f2:2768:25d5 with SMTP id d2e1a72fcca58-8f274c6d3ddmr19352523b3a.9.1798526215437;
-        Mon, 28 Dec 2026 22:36:55 -0800 (PST)
-Received: from localhost.localdomain ([134.195.101.30])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462525e9sm22178098b3a.21.2026.12.28.22.36.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 22:36:55 -0800 (PST)
-From: Hongyu Xie <xiehongyu1@kylinos.cn>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Kees Cook <kees@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Juergen Gross <jgross@suse.com>,
-	Tony Luck <tony.luck@intel.com>,
-	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-watchdog@vger.kernel.org,
-	kvmarm@lists.linux.dev,
-	virtualization@lists.linux.dev,
-	linux-perf-users@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Hongyu Xie <xiehongyu1@kylinos.cn>
-Subject: [PATCH v4 4/7] cpu/hotplug: add AP state transition stall timeout and backtrace diagnostics
-Date: Tue, 29 Dec 2026 14:36:04 +0800
-Message-Id: <20261229063607.31193-5-xiehongyu1@kylinos.cn>
-X-Mailer: git-send-email 2.32.0
-In-Reply-To: <20261229063607.31193-1-xiehongyu1@kylinos.cn>
-References: <20261229063607.31193-1-xiehongyu1@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91301606A330;
+	Tue, 29 Dec 2026 06:36:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91301606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=oracle.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oracle.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=oracle.com header.i=@oracle.com header.a=rsa-sha256 header.s=corp-2026-11-19 header.b=nGHBV6Ug
+Received: from pps.filterd (m0246627.ppops.net [127.0.0.1])
+	by mx0b-00069f02.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BT0xmDa3005458;
+	Tue, 29 Dec 2026 06:36:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=corp-2026-11-19; bh=ofazI
+	yUI+h6YZNiY5aNTToXSa8FEcOkY8E/rn6YUb/E=; b=nGHBV6UgmUB8iLYCUT42R
+	sNH+nN7/pnE07a+osI3O47xrq3Hfc25Ex+KjFvfeOyLziNTKNwfCAzdvlRup1aqx
+	xkPy1GetZTgUhggjjFce1oL9I488XbixnE8RUCJmOcn76A8ExaOkqqS5/pHl6UNk
+	o2yRDBsnBkVxYgQHyqs99TNAleZxdAUTEUUUPm0+P/ejAj0O1ldVMBdyz4i8cPRy
+	dAsyARZjUNiHpbPssPuMcIci2p2C8OhLtLkSTApzkmcXCqKdDIBPks0gy7fyLxAB
+	Kfufd+BoldUM9EaC7r2hMHYxs5uhgrVTxygMeUkyHHKxGHBktsIb+USmTPu+IFX5
+	g==
+Received: from iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (iadpaimrmta01.appoci.oracle.com [130.35.100.223])
+	by mx0b-00069f02.pphosted.com (PPS) with ESMTPS id 4jt45y2b6m-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
+	Tue, 29 Dec 2026 06:36:09 +0000 (GMT)
+Received: from pps.filterd (iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com [127.0.0.1])
+	by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (8.18.1.11/8.18.1.11) with ESMTP id 6BT3nJnR4114627;
+	Tue, 29 Dec 2026 06:36:08 GMT
+Received: from pssatapa-ol8-test.osdevelopmeniad.oraclevcn.com (pssatapa-ol8-test.allregionaliads.osdevelopmeniad.oraclevcn.com [100.100.253.175])
+	by iadpaimrmta01.imrmtpd1.prodappiadaev1.oraclevcn.com (PPS) with ESMTP id 4jv382csus-4;
+	Tue, 29 Dec 2026 06:36:07 +0000 (GMT)
+From: Partha Satapathy <partha.satapathy@oracle.com>
+To: Partha Sarathi Satapathy <partha.satapathy@oracle.com>,
+        "Rafael J . Wysocki" <rafael@kernel.org>,
+        David Hildenbrand <david@kernel.org>, Shuah Khan <shuah@kernel.org>
+Cc: Len Brown <lenb@kernel.org>, Oscar Salvador <osalvador@suse.de>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        Lorenzo Stoakes <ljs@kernel.org>,
+        "Liam R . Howlett" <liam@infradead.org>,
+        Vlastimil Babka <vbabka@suse.cz>, Mike Rapoport <rppt@kernel.org>,
+        Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+        linux-acpi@vger.kernel.org, linux-mm@kvack.org,
+        linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 3/4] ACPI: dock: Reserve memory before undocking
+Date: Tue, 29 Dec 2026 06:36:04 +0000
+Message-ID: <20261229063605.3697802-4-partha.satapathy@oracle.com>
+X-Mailer: git-send-email 2.43.7
+In-Reply-To: <20261229063605.3697802-1-partha.satapathy@oracle.com>
+References: <20261229063605.3697802-1-partha.satapathy@oracle.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,357 +89,140 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-29_01,2026-12-23_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxscore=0
+ bulkscore=0 phishscore=0 mlxlogscore=999 lowpriorityscore=0 suspectscore=0
+ malwarescore=0 adultscore=0 spamscore=0 classifier=spam adjust=0 reason=mlx
+ scancount=1 engine=8.22.0-2612040000 definitions=main-2612290025
+X-Authority-Analysis: v=2.4 cv=O7asLx9W c=1 sm=1 tr=0 ts=6b3354d9 b=1 cx=c_pps
+ a=zPCbziy225d3KhSqZt3L1A==:117 a=zPCbziy225d3KhSqZt3L1A==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=jiCTI4zE5U7BLdzWsZGv:22
+ a=RD47p0oAkeU5bO7t-o6f:22 a=yPCof4ZbAAAA:8 a=zAitfqRGh-EE0hsLOMMA:9
+ a=5yU3S35YU4bGjq-dph-N:22 a=Bho9c0fBagfJEIQBS7DQ:22 cc=ntf awl=host:12035
+X-Proofpoint-ORIG-GUID: ODJQL1stcmfGs3d6PsvcTw0NLFCBMBJ5
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDAyNiBTYWx0ZWRfX963U1dvue/cs
+ 6YbZjuaYIA1jHQxhL8EKr74TtD44sbh+TsStAs95Mg1vj+7UdtqWATwxG4jiXOnb1+Z8ZvFYfq8
+ 6hiTpuFjJr2C8CYGRC4vDK/urzhbcFsI5rtspfrrscogP82JiAw8fSYieDf6ucLUhYmxGQlvl3h
+ 7LRf9uaIK5yyF9LGIclNBBw4AXbuD9rDHSZTXpsDcM4MJcs3vwgSVNEy+mbi6uhTvNOaYGZajU9
+ kOlYXC6JCzkk/4vnKX0LNp8TXUthFRq/zCeqtWWndC9kCp5Qvwdx+Av014VV7OrlBRfbbd/iSkN
+ XuMOUs1c4MKmHycpi9ieR3Q9VhyAGwTmpiyGX2r1ndKPyMKGyG82+529/wUiCjKtS0k8SbwL21C
+ ngiE2Syq78p+RJahYrkVwx1U3wsjsEh8wWMYeEbeNabomF5OFePYd1tPgUgSXcx7ppy5IuV1c+f
+ qZQcxqrIwl13l0jMOhCeKktl9bFDmvEJ79tI7yA8=
+X-Proofpoint-GUID: ODJQL1stcmfGs3d6PsvcTw0NLFCBMBJ5
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDAyNiBTYWx0ZWRfX8og5A2023iL/
+ IWhiJyq6ifGeiHIlMihSq2OIs00pvakCI/eIoe0EcFRMGdxlmXP07QyGjEUusYr/N0oi20IUBsF
+ qu+BQvODMJm9VBnHC3RPmwFgALWy3QVMwURWslAf13urmAWeItbm
 
-During CPU hotplug bringup or teardown, the lockup detector on the
-target AP is offline or not yet active. Because wait_for_ap_thread()
-waits indefinitely with wait_for_completion(), an AP wedged in a
-CPUHP_AP_* callback causes a silent hang on the control CPU without
-identifying the stuck state or capturing the AP's stack.
+From: Partha Sarathi Satapathy <partha.satapathy@oracle.com>
 
-Add a configurable core parameter cpuhp_ap_timeout (default 15 seconds,
-0 disables) and poll completion in wait_for_ap_thread() using
-wait_for_completion_timeout() with overflow-safe clamping. Upon
-timeout, log the exact CPU number, state ID, step name, direction, and
-elapsed seconds. Select st->thread vs idle_thread_get(cpu) according to
-whether the caller is waiting on the per-CPU cpuhp thread or the AP
-idle task (independently of cpu_online(cpu)), while still invoking
-trigger_single_cpu_backtrace(cpu) when cpu_online(cpu) is true, capping
-each diagnostic path to 3 attempts while preserving state machine
-integrity until the AP completes.
+The dock undock sysfs path directly calls acpi_bus_trim().  A dependent
+ACPI memory device can consequently reach __remove_memory() without the
+device-hotplug serialization used by memory state changes.
 
-Signed-off-by: Hongyu Xie <xiehongyu1@kylinos.cn>
+Reserve all offline ACPI memory blocks in dock-dependent subtrees before
+issuing removal callbacks.  This prevents memory onlining from racing
+removal, while avoiding device_hotplug_lock across arbitrary driver
+teardown.  Keep acpi_scan_lock held throughout to prevent a dock lifecycle
+gap.  Clear the undocking state if eject processing fails.
+
+Signed-off-by: Partha Sarathi Satapathy <partha.satapathy@oracle.com>
 ---
- .../admin-guide/kernel-parameters.txt         |   8 ++
- include/linux/cpuhotplug.h                    |   7 +
- kernel/cpu.c                                  | 132 +++++++++++++++---
- 3 files changed, 131 insertions(+), 16 deletions(-)
+ drivers/acpi/dock.c | 49 +++++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 43 insertions(+), 6 deletions(-)
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index e2aa90614d71..a6869aca7697 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -1050,6 +1050,14 @@ Kernel parameters
- 				  keep the firmware configuration (default)
- 			An unrecognized value is ignored with a warning.
- 
-+	cpuhp_ap_timeout=
-+			[KNL,SMP]
-+			Format: <uint>
-+			Timeout interval in seconds for waiting on a target
-+			AP thread to complete a CPU hotplug state transition
-+			before logging the stuck cpuhp step and triggering a
-+			single-CPU backtrace (default: 15, 0 disables).
-+
- 	cpuidle.off=1	[CPU_IDLE]
- 			disable the cpuidle sub-system
- 
-diff --git a/include/linux/cpuhotplug.h b/include/linux/cpuhotplug.h
-index 1b6dba159bb2..3906a79ae967 100644
---- a/include/linux/cpuhotplug.h
-+++ b/include/linux/cpuhotplug.h
-@@ -496,6 +496,13 @@ static inline int cpuhp_state_remove_instance_nocalls(enum cpuhp_state state,
- 
- #ifdef CONFIG_SMP
- void cpuhp_online_idle(enum cpuhp_state state);
-+#if IS_ENABLED(CONFIG_KUNIT)
-+enum cpuhp_state cpuhp_ap_stall_state(bool single,
-+				      enum cpuhp_state active_state,
-+				      enum cpuhp_state cb_state,
-+				      enum cpuhp_state cur_state);
-+const char *cpuhp_ap_stall_step_name(enum cpuhp_state state);
-+#endif
- #else
- static inline void cpuhp_online_idle(enum cpuhp_state state) { }
- #endif
-diff --git a/kernel/cpu.c b/kernel/cpu.c
-index cb08b1784f54..0e0da5c4b41a 100644
---- a/kernel/cpu.c
-+++ b/kernel/cpu.c
-@@ -8,6 +8,7 @@
- #include <linux/init.h>
- #include <linux/notifier.h>
- #include <linux/sched/signal.h>
-+#include <linux/sched/debug.h>
- #include <linux/sched/hotplug.h>
- #include <linux/sched/isolation.h>
- #include <linux/sched/task.h>
-@@ -27,6 +28,8 @@
- #include <linux/lockdep.h>
- #include <linux/tick.h>
- #include <linux/irq.h>
-+#include <kunit/visibility.h>
-+#include <linux/moduleparam.h>
- #include <linux/nmi.h>
- #include <linux/smpboot.h>
- #include <linux/relay.h>
-@@ -58,6 +61,7 @@
-  *		single entry callback for install/remove
-  * @last:	For multi-instance rollback, remember how far we got
-  * @cb_state:	The state for a single callback (install/uninstall)
-+ * @active_state: Currently executing callback state, or CPUHP_INVALID
-  * @result:	Result of the operation
-  * @ap_sync_state:	State for AP synchronization
-  * @done_up:	Signal completion to the issuer of the task for cpu-up
-@@ -76,6 +80,7 @@ struct cpuhp_cpu_state {
- 	struct hlist_node	*node;
- 	struct hlist_node	*last;
- 	enum cpuhp_state	cb_state;
-+	enum cpuhp_state	active_state;
- 	int			result;
- 	atomic_t		ap_sync_state;
- 	struct completion	done_up;
-@@ -85,6 +90,9 @@ struct cpuhp_cpu_state {
- 
- static DEFINE_PER_CPU(struct cpuhp_cpu_state, cpuhp_state) = {
- 	.fail = CPUHP_INVALID,
-+#ifdef CONFIG_SMP
-+	.active_state = CPUHP_INVALID,
-+#endif
- };
- 
- #ifdef CONFIG_SMP
-@@ -154,6 +162,19 @@ static bool cpuhp_step_empty(bool bringup, struct cpuhp_step *step)
- 	return bringup ? !step->startup.single : !step->teardown.single;
- }
- 
-+#ifdef CONFIG_SMP
-+static inline void cpuhp_set_active_state(struct cpuhp_cpu_state *st,
-+					  enum cpuhp_state state)
-+{
-+	WRITE_ONCE(st->active_state, state);
-+}
-+#else
-+static inline void cpuhp_set_active_state(struct cpuhp_cpu_state *st,
-+					  enum cpuhp_state state)
-+{
-+}
-+#endif
-+
- /**
-  * cpuhp_invoke_callback - Invoke the callbacks for a given state
-  * @cpu:	The cpu for which the callback should be invoked
-@@ -186,6 +207,8 @@ static int cpuhp_invoke_callback(unsigned int cpu, enum cpuhp_state state,
- 		return 0;
- 	}
- 
-+	cpuhp_set_active_state(st, state);
-+
- 	if (!step->multi_instance) {
- 		WARN_ON_ONCE(lastp && *lastp);
- 		cb = bringup ? step->startup.single : step->teardown.single;
-@@ -193,7 +216,7 @@ static int cpuhp_invoke_callback(unsigned int cpu, enum cpuhp_state state,
- 		trace_cpuhp_enter(cpu, st->target, state, cb);
- 		ret = cb(cpu);
- 		trace_cpuhp_exit(cpu, st->state, state, ret);
--		return ret;
-+		goto out;
- 	}
- 	cbm = bringup ? step->startup.multi : step->teardown.multi;
- 
-@@ -203,7 +226,7 @@ static int cpuhp_invoke_callback(unsigned int cpu, enum cpuhp_state state,
- 		trace_cpuhp_multi_enter(cpu, st->target, state, cbm, node);
- 		ret = cbm(cpu, node);
- 		trace_cpuhp_exit(cpu, st->state, state, ret);
--		return ret;
-+		goto out;
- 	}
- 
- 	/* State transition. Invoke on all instances */
-@@ -220,18 +243,19 @@ static int cpuhp_invoke_callback(unsigned int cpu, enum cpuhp_state state,
- 				goto err;
- 
- 			*lastp = node;
--			return ret;
-+			goto out;
- 		}
- 		cnt++;
- 	}
- 	if (lastp)
- 		*lastp = NULL;
--	return 0;
-+	ret = 0;
-+	goto out;
- err:
- 	/* Rollback the instances if one failed */
- 	cbm = !bringup ? step->startup.multi : step->teardown.multi;
- 	if (!cbm)
--		return ret;
-+		goto out;
- 
- 	hlist_for_each(node, &step->list) {
- 		if (!cnt--)
-@@ -245,6 +269,8 @@ static int cpuhp_invoke_callback(unsigned int cpu, enum cpuhp_state state,
- 		 */
- 		WARN_ON_ONCE(rollback_ret);
- 	}
-+out:
-+	cpuhp_set_active_state(st, CPUHP_INVALID);
- 	return ret;
- }
- 
-@@ -266,10 +292,84 @@ static bool cpuhp_is_ap_state(enum cpuhp_state state)
- 	return state > CPUHP_BRINGUP_CPU && state != CPUHP_TEARDOWN_CPU;
- }
- 
--static inline void wait_for_ap_thread(struct cpuhp_cpu_state *st, bool bringup)
-+static unsigned int cpuhp_ap_timeout = 15;
-+core_param(cpuhp_ap_timeout, cpuhp_ap_timeout, uint, 0644);
-+
-+VISIBLE_IF_KUNIT enum cpuhp_state
-+cpuhp_ap_stall_state(bool single, enum cpuhp_state active_state,
-+		     enum cpuhp_state cb_state, enum cpuhp_state cur_state)
-+{
-+	if (active_state != CPUHP_INVALID)
-+		return active_state;
-+	return single ? cb_state : cur_state;
-+}
-+EXPORT_SYMBOL_IF_KUNIT(cpuhp_ap_stall_state);
-+
-+VISIBLE_IF_KUNIT const char *cpuhp_ap_stall_step_name(enum cpuhp_state state)
-+{
-+	struct cpuhp_step *step;
-+
-+	if (state < CPUHP_OFFLINE || state > CPUHP_ONLINE)
-+		return "unnamed";
-+	step = cpuhp_get_step(state);
-+	return (step && step->name) ? step->name : "unnamed";
-+}
-+EXPORT_SYMBOL_IF_KUNIT(cpuhp_ap_stall_step_name);
-+
-+static inline void wait_for_ap_thread(unsigned int cpu,
-+				      struct cpuhp_cpu_state *st, bool bringup,
-+				      bool ap_thread)
+diff --git a/drivers/acpi/dock.c b/drivers/acpi/dock.c
+index 34affbda295e..c257d04e5b55 100644
+--- a/drivers/acpi/dock.c
++++ b/drivers/acpi/dock.c
+@@ -207,9 +207,29 @@ static int dock_present(struct dock_station *ds)
+  * hot_remove_dock_devices - Remove dock station devices.
+  * @ds: Dock station.
+  */
+-static void hot_remove_dock_devices(struct dock_station *ds)
++static int hot_remove_dock_devices(struct dock_station *ds)
  {
- 	struct completion *done = bringup ? &st->done_up : &st->done_down;
--	wait_for_completion(done);
-+	unsigned int bt_count = 0, task_dump_count = 0;
-+	ktime_t start = ktime_get();
+ 	struct dock_dependent_device *dd;
++	int ret;
 +
-+	for (;;) {
-+		unsigned long timeout_sec = READ_ONCE(cpuhp_ap_timeout);
-+		enum cpuhp_state state;
-+		u64 elapsed;
-+
-+		if (!timeout_sec) {
-+			wait_for_completion(done);
-+			return;
-+		}
-+
-+		timeout_sec = min_t(unsigned long, timeout_sec,
-+				    MAX_JIFFY_OFFSET / HZ);
-+		if (wait_for_completion_timeout(done,
-+						secs_to_jiffies(timeout_sec)))
-+			return;
-+
-+		elapsed = ktime_divns(ktime_sub(ktime_get(), start),
-+				      NSEC_PER_SEC);
-+		state = cpuhp_ap_stall_state(READ_ONCE(st->single),
-+					     READ_ONCE(st->active_state),
-+					     READ_ONCE(st->cb_state),
-+					     /* AP updates st->state with plain writes */
-+					     data_race(READ_ONCE(st->state)));
-+
-+		pr_emerg("cpuhp: CPU%u stuck in state %d (%s) during %s for %llus\n",
-+			 cpu, state, cpuhp_ap_stall_step_name(state),
-+			 bringup ? "bringup" : "teardown", elapsed);
-+		if (task_dump_count < 3) {
-+			struct task_struct *task;
-+
-+			task_dump_count++;
-+			if (ap_thread) {
-+				task = st->thread;
-+			} else {
-+				task = idle_thread_get(cpu);
-+				if (IS_ERR_OR_NULL(task))
-+					task = st->thread;
-+			}
-+			if (task)
-+				sched_show_task(task);
-+		}
-+		if (cpu_online(cpu) && bt_count < 3) {
-+			bt_count++;
-+			trigger_single_cpu_backtrace(cpu);
++	list_for_each_entry_reverse(dd, &ds->dependent_devices, list) {
++		if (!acpi_scan_is_offline(dd->adev, true)) {
++			dev_warn(&ds->dock_device->dev,
++				 "Dependent device %s is still online\n",
++				 dev_name(&dd->adev->dev));
++			return -EBUSY;
 +		}
 +	}
++
++	/*
++	 * Prevent memory blocks belonging to this dock from being onlined
++	 * while the dependent drivers are notified and removed below.
++	 */
++	list_for_each_entry_reverse(dd, &ds->dependent_devices, list) {
++		ret = acpi_memory_prepare_remove(dd->adev);
++		if (ret)
++			goto err_cancel;
++	}
+ 
+ 	/*
+ 	 * Walk the list in reverse order so that devices that have been added
+@@ -222,6 +242,13 @@ static void hot_remove_dock_devices(struct dock_station *ds)
+ 
+ 	list_for_each_entry_reverse(dd, &ds->dependent_devices, list)
+ 		acpi_bus_trim(dd->adev);
++
++	return 0;
++
++err_cancel:
++	list_for_each_entry_reverse(dd, &ds->dependent_devices, list)
++		acpi_memory_cancel_remove(dd->adev);
++	return ret;
  }
  
- static inline void complete_ap_thread(struct cpuhp_cpu_state *st, bool bringup)
-@@ -763,7 +863,7 @@ cpuhp_reset_state(int cpu, struct cpuhp_cpu_state *st,
- }
- 
- /* Regular hotplug invocation of the AP hotplug thread */
--static void __cpuhp_kick_ap(struct cpuhp_cpu_state *st)
-+static void __cpuhp_kick_ap(unsigned int cpu, struct cpuhp_cpu_state *st)
+ /**
+@@ -374,8 +401,12 @@ static int dock_in_progress(struct dock_station *ds)
+  */
+ static int handle_eject_request(struct dock_station *ds, u32 event)
  {
- 	if (!st->single && st->state == st->target)
- 		return;
-@@ -776,7 +876,7 @@ static void __cpuhp_kick_ap(struct cpuhp_cpu_state *st)
- 	smp_mb();
- 	st->should_run = true;
- 	wake_up_process(st->thread);
--	wait_for_ap_thread(st, st->bringup);
-+	wait_for_ap_thread(cpu, st, st->bringup, true);
+-	if (dock_in_progress(ds))
+-		return -EBUSY;
++	int ret;
++
++	if (dock_in_progress(ds)) {
++		ret = -EBUSY;
++		goto out;
++	}
+ 
+ 	/*
+ 	 * here we need to generate the undock
+@@ -386,16 +417,22 @@ static int handle_eject_request(struct dock_station *ds, u32 event)
+ 	 */
+ 	dock_event(ds, event, UNDOCK_EVENT);
+ 
+-	hot_remove_dock_devices(ds);
++	ret = hot_remove_dock_devices(ds);
++	if (ret)
++		goto out;
+ 	undock(ds);
+ 	acpi_evaluate_lck(ds->handle, 0);
+ 	acpi_evaluate_ej0(ds->handle);
+ 	if (dock_present(ds)) {
+ 		acpi_handle_err(ds->handle, "Unable to undock!\n");
+-		return -EBUSY;
++		ret = -EBUSY;
++		goto out;
+ 	}
++	ret = 0;
++
++out:
+ 	complete_undock(ds);
+-	return 0;
++	return ret;
  }
  
- static int cpuhp_kick_ap(int cpu, struct cpuhp_cpu_state *st,
-@@ -786,10 +886,10 @@ static int cpuhp_kick_ap(int cpu, struct cpuhp_cpu_state *st,
- 	int ret;
- 
- 	prev_state = cpuhp_set_state(cpu, st, target);
--	__cpuhp_kick_ap(st);
-+	__cpuhp_kick_ap(cpu, st);
- 	if ((ret = st->result)) {
- 		cpuhp_reset_state(cpu, st, prev_state);
--		__cpuhp_kick_ap(st);
-+		__cpuhp_kick_ap(cpu, st);
- 	}
- 
- 	return ret;
-@@ -800,7 +900,7 @@ static int bringup_wait_for_ap_online(unsigned int cpu)
- 	struct cpuhp_cpu_state *st = per_cpu_ptr(&cpuhp_state, cpu);
- 
- 	/* Wait for the CPU to reach CPUHP_AP_ONLINE_IDLE */
--	wait_for_ap_thread(st, true);
-+	wait_for_ap_thread(cpu, st, true, false);
- 	if (WARN_ON_ONCE((!cpu_online(cpu))))
- 		return -ECANCELED;
- 
-@@ -1159,7 +1259,7 @@ cpuhp_invoke_ap_callback(int cpu, enum cpuhp_state state, bool bringup,
- 	st->cb_state = state;
- 	st->single = true;
- 
--	__cpuhp_kick_ap(st);
-+	__cpuhp_kick_ap(cpu, st);
- 
- 	/*
- 	 * If we failed and did a partial, do a rollback.
-@@ -1168,7 +1268,7 @@ cpuhp_invoke_ap_callback(int cpu, enum cpuhp_state state, bool bringup,
- 		st->rollback = true;
- 		st->bringup = !bringup;
- 
--		__cpuhp_kick_ap(st);
-+		__cpuhp_kick_ap(cpu, st);
- 	}
- 
- 	/*
-@@ -1330,7 +1430,7 @@ static int takedown_cpu(unsigned int cpu)
- 	 *
- 	 * Wait for the stop thread to go away.
- 	 */
--	wait_for_ap_thread(st, false);
-+	wait_for_ap_thread(cpu, st, false, false);
- 	BUG_ON(st->state != CPUHP_AP_IDLE_DEAD);
- 
- 	/* Interrupts are moved away from the dying cpu, reenable alloc/free */
-@@ -1457,7 +1557,7 @@ static int __ref _cpu_down(unsigned int cpu, int tasks_frozen,
- 	if (ret && st->state < prev_state) {
- 		if (st->state == CPUHP_TEARDOWN_CPU) {
- 			cpuhp_reset_state(cpu, st, prev_state);
--			__cpuhp_kick_ap(st);
-+			__cpuhp_kick_ap(cpu, st);
- 		} else {
- 			WARN(1, "DEAD callback error for CPU%d", cpu);
- 		}
+ /**
 -- 
-2.32.0
+2.43.7
 
