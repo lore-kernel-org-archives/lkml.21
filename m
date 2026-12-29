@@ -1,64 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.57
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798569533;
-	b=US2gmo84VR2FIjSWQMb5hopBuAMHR4DX45KBtZ9+7/af9jebgruLslHrWE4syRgii4ZB
-	 9ypMPKyGNP4WpPoMZha+/C6o3QlnLzfZ30MJHH1OBbFhoEHnWrbREFWuLdW4XvD5xL9h+
-	 ahNYAbYT3NhRo0mhhC5D6jy2Ss7I6Al8y+L0R9h0rZUJTpechVhYRs4eqmXQF/XThkqCZ
-	 vdzYw/ODN+32q78YU9lvhjs1aeQ1rhoHwHSDixUe66BM2vvAi0ncsQMMJx4pj63w/HQTE
-	 t4wat4Yx4c8X7iUe+ReGWCKKUu3zNVE48ucbMSKU6diV6vMtHxhOWviHOczEAD4kgKQ==
+	t=1798569662;
+	b=r4FOhq/BUuTibAimjeYeCTJAALEk/V7UMhp+X1opA3uwpAoqir+7gQhWrruuLB7mwVRO
+	 fhw8VVIKAB4PJhoa+nqt2gIjhdS4ZxiL1p7NGkii+vS8BU/upinTpbLsAYikLHq9vqJz7
+	 X+YYHWaXGDqXGTX8HRUCBxuBDb8SKKrrN5mdj5rQAqaEB9L/ui9QwmWc1dNXj1B2/do+f
+	 oozxc+hvyb73tpyH0y8ZB3od4sNvBkOrrdcljAFugyk1XIcPV+MHQWImUN10zN3zHuxdN
+	 nMFQv1d7qicHC3HXbs11KI83QNAl/Tc8jjpBERRSXbsPcPJ+VcCphgdw2GW5iavXQ0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798569533;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-Mailer:From:To:Cc:
-	 Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:
-	 Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=mvly5UeaEhSN5z1wFn7XrULEzCqhlUbs99VsMxaExm4=;
-	b=yOXAC32WIm8ETvoqMhWdXOASgB79mbTkwJGeozelOKDvW1c47EJYgKkdPOe5wxVfDOEZ
-	 qSDzbzZHfSbSt6sP7Ejr6jDG1W9o5k+vbK0DfC8LpR0m1e4Jnd6p6D7fmk+WHByhl6nou
-	 OxF5Pc2BLM5dEwItEZnlivA6TLlioMmR+SIb3E31oiUEORk3e7dVGKNR+5w0UWgc12WW7
-	 OCgjnQpMIt3Zv7DHTB3LqbvDQmFtMMyx/6B+PcmGdP0sL06iu9puQXxy9CTegkTrXvdoZ
-	 AKaHCoEehddSl8ATJRTelGQZqcRIV8YEeFHQZhP++Vu0Tkmbtz9XIKSz19H6xsFMdyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798569662;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=swoOo9p2+B/utzvvoLqaCJ8LNgsHBbz/yhYhOY6Xnfg=;
+	b=DlgQoUhGL1wXiz4v3HTpUwJCg/xzoMy7/jEpxBAF5BbtpBf7YuMkOuJAy9j+HOr9mxKQ
+	 3fW9APGqXY3c/xMCAwRwePvhaEVf3mXYzyCmeDn+Gr6MjKivfFlEq5bK3Vg00ztLe9HvU
+	 KbYRqSbjY8pX6wCCk8orDgHeLLhUEWKdDVoRSrjb6wdMA1EEG1VhB4wEPgfhap0HeoCkQ
+	 Z5xwT7sqtTVE3kUYdeZAjYoUGeqZkzjvKrA+vSARBsyEGdja/MRD/oDUGtm6LZ3evxMcI
+	 ej9QB2UQDN4WJDQgej3H1uQEvMsk+axbVYt2qatrIvReSLDoQj9qHpTa1mOdDTNQ6qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fqwqf.xyz;
-	spf=pass smtp.mailfrom=send.fqwqf.xyz;
-	dkim=pass header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=ncyyhsQe;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=rufPFrHo;
-	arc=none smtp.remote-ip=23.251.234.57
-Received: from e234-57.smtp-out.ap-northeast-1.amazonses.com (e234-57.smtp-out.ap-northeast-1.amazonses.com [23.251.234.57])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cynnlahb;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B306606A31F;
-	Tue, 29 Dec 2026 18:38:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B306606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fqwqf.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.fqwqf.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7B0F606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 18:41:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7B0F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=ncyyhsQe;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=rufPFrHo
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=fqwqf.xyz; t=1798569532;
-	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=0cK5OEX4A52mkA0J85B7+ceRH1DJ6DvgHJW3YUuykQ4=;
-	b=ncyyhsQeqYGFu9BBa8pz++IHwDa5euQKW5ArTuNWQ07P09LiVb7Q+SBPTRIy0aiN
-	6Z+dHQa8tQn+XktzYIIZYFjOmX31RhMlJhdn9jCsDDrBnsN4w4/w0sVNQzbTvFWlxYC
-	486ND1EJD5wo1osc4YQhThFvvs5qhQEsAdic34go=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1798569532;
-	h=From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=0cK5OEX4A52mkA0J85B7+ceRH1DJ6DvgHJW3YUuykQ4=;
-	b=rufPFrHoiYEy7qhuDgOiyBovQAN2IuQnCvjixmuRIYZH3LHB/87eVIAOorfaSNkE
-	XFqa70BybN6cy1PIhwicKzj/vKDCiZVoxlUlH+YxP45oo7Pkn0SLeTRBX5sZSLv5Zc/
-	6r/q4jbZ002Jap7b7l8LWZLK1Y2gUP9y1WRDfiyQ=
-X-Mailer: git-send-email 2.53.0
-From: Jizhou Tong <fqwqf@fqwqf.xyz>
-To: loic.poulain@oss.qualcomm.com, rfoss@kernel.org, andi.shyti@kernel.org
-Cc: linux-i2c@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	vladimir.zapolskiy@linaro.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] i2c: qcom-cci: Initialize completions before enumerating
- buses
-Message-ID: <010601a2c3191937-7a26cb00-1a3e-4b85-9515-110dc3653d24-000000@ap-northeast-1.amazonses.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 29 Dec 2026 18:38:51 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cynnlahb
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so45234915e9.2
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 10:41:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798569660; x=1799174460; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=swoOo9p2+B/utzvvoLqaCJ8LNgsHBbz/yhYhOY6Xnfg=;
+        b=cynnlahbVV770uAxxEsUcQREVQldNCl2L5qoa30t2N8/s9iacnxJRP1EGKLjdA5RDF
+         Pk+oRWvuGTJEjWxq0mZcd2ksjLCMgTtzWGzrbdjhjirKvKxgSKhKotAKycSr3JXm4TKZ
+         pZrgbMB1gD9ppl3P0odm3tBItwiZ4lL9X4mv8idlpqjrpdjh9pbVLKqjHJL14UpC2QM0
+         n8SP/LD1zbA0lh7MW+IHLs4gjHS2ASW9dGHr73WxM5h9GAqY7cS1WUEve83tj36dR3gM
+         3gb2sYvBl1TubU1/HAw0gtFgnmYbhB0UZSKxoFnl8A+LWIQJdZdeeAFkT42mOtoIH3wS
+         5eoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798569660; x=1799174460;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=swoOo9p2+B/utzvvoLqaCJ8LNgsHBbz/yhYhOY6Xnfg=;
+        b=www6g41XORDHU7vuJzX9amLTAcX7dM3wsB0p+RzFhPyU3lZ1z6ilrBEDiN2o4oPDhq
+         4Iho2J2XNqh/Z6P3kFkQDpKBtEs+eYQteSGJoY8LeMm6oeZBMP+CO2BTCjo1h7s9iMpm
+         kzdjftOSi2jO5Qeau7XzJbSY1wsgYKqC+/fsuzdBCegcPo64xJnNf0zXFeciRyTLoBPX
+         ssqm1WmVmDfjPPYKbqbzZHGKiBbZL618El06hNNVa5PcWD1wivn9hgsnkvejcJCsyLxM
+         t0q8RJXZFzYClvA2+UmUPCvQA+7EgMQzYJTfDGb+ZDDvuzdZPX7D31XA6teETrtTvPc9
+         Y/Dw==
+X-Forwarded-Encrypted: i=1; AL+hErHMHxh2gYiZSnx6pg1VMIzLJa6CbH5fwB73VtUXG+09apTNMzhGH4Orj/F8LA74gDr26BioghWSOI7IsEs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFqkTn09vq+vA4guKs7/8uaLAFBqDmTxM50vCedeJz2ZDaY4WnD
+	nmc/4lF53t82fyxGkNobEXgGVyafrYerVujaoiwrMXftVtGKFaBznaLk
+X-Gm-Gg: AZFdTZfqIjPPLOV/CzNg6ZzevDE4Roe1d+EOOYAeiyWoize1OdJiVLmwo4pIcB3HdpQ
+	hFpPoy7KEc5fgVSl2Qxzu9j7JtwmIjGK4cJU0PqIEM0VbpiKCoxufrMzw+jI3M+tGiCgAqVt6VX
+	fX2RaNaMw/Flz5NrkcFJ9P2tE5lBPqzcmLoyG9NGVqlbUXB4o+zdP7PNBdGrS4eoMz72ne4rhVX
+	olo6qnP9dU+PjkesqrzOdLvt+mPtdeWp2QpO+CAISjO7ue2q1nbc0Pvx9QMaByC3ECNFTzLZ6sH
+	8+YeNQBeK0EldTNsdYRcmYIgMVoI/kEjYLC4ro4szNNS+Zb1ZV3rmGWlf9ihK1aLYbQBxfFYUVW
+	1kitqJJPo0M6EqnlvUS6zqVbR+8XsuGaZzKmbIJdQ49bSbiMzC+4MvtnRflFD/maGydwo8EBvUh
+	Eypn9w3EohAsErMwgENoyMFUvB9mgaqpf6RFH5yaTivtr4AVUOTkdKQ9jasV/R+GG08G0+OdVN0
+	hzBirnZnPxx7n69Jv/wJ8VqMXXLAz30BI+LDeqO5tcd5Wg9npyhhjOfuMUZVfXppRGnAv2GPcWY
+	fI0kbGOndQRqpdMQwfNHteZByjodhaGEjziM3Cc1nvqSnqtCYHj1IkAnF1iCv22nGELpSvFyP5u
+	Grba+DlIfBPtqCzg3l/ceVk73r9srYKGbsVwJhx8cXn7sGKlaRkWzbw==
+X-Received: by 2002:a05:600c:620b:b0:4bd:828c:22f3 with SMTP id 5b1f17b1804b1-4bdcf8b0938mr383152425e9.22.1798569660258;
+        Tue, 29 Dec 2026 10:41:00 -0800 (PST)
+Received: from localhost.localdomain ([88.239.134.139])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda37132a1sm618307655e9.2.2026.12.29.10.40.59
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 29 Dec 2026 10:41:00 -0800 (PST)
+From: =?UTF-8?q?Ey=C3=BCp=20Can=20Akman?= <eyupcanakman@gmail.com>
+To: Oleg Nesterov <oleg@redhat.com>
+Cc: Christian Brauner <brauner@kernel.org>,
+	"Eric W . Biederman" <ebiederm@xmission.com>,
+	Raphael Bauer <raphael.bauer@atsec.com>,
+	Alejandro Colomar <alx+linux-man@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-man@vger.kernel.org
+Subject: Re: [PATCH] signal: make sigtimedwait() sleep again after a spurious wakeup
+Date: Tue, 29 Dec 2026 21:40:43 +0300
+Message-ID: <20261229184043.15571-1-eyupcanakman@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <azO-Q4U-QYK2XtZa@redhat.com>
+References: <azO-Q4U-QYK2XtZa@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,83 +103,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.ap-northeast-1.6BGMgStFQE7EJYq5syaCRzdneEHVt/+DAaGDrqUmDs9QLO4/SllUBZ3fHvnZ8rcAX/3IjUyTRgi5JFZsWrikFHwlPJqCkqEMlxDFM4JXh+ycxH/J5Tudg5bGdz6h4331g1L1EFsGR8kuYNfGLsrxz4Nym4YXoPcZxeVkrHry4Zx21n8vEVLEjc7s+OCM8PU9:1.ap-northeast-1.DTXDV/V9GPBWozcllKo8innbNB2qs2O/3F8XZSzd9ZM=:AmazonSES
-X-SES-Outgoing: 2026.12.29-23.251.234.57
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-cci_probe() initializes a completion only for each available I2C bus
-in the device tree. However, cci_reset() always waits on master 0's
-completion and cci_isr() signals it on a controller reset.
+On 12/29, Oleg Nesterov wrote:
+> Well, this is even simpler. A thread T sleeps in sigtimedwait(), a signal
+> comes and wakes it up. Another thread calls get_signal() for any reason
+> and dequeues that signal. T returns EINTR.
 
-If only i2c-bus@1 is enabled, master 0's completion has never been
-initialized when probe resets the controller. reinit_completion()
-only clears the done counter, leaving the wait queue uninitialized.
-Both the wait and the reset interrupt can then dereference a NULL
-list pointer.
+I can reproduce that one too. It gave about 12000 wrong EINTRs in 20
+seconds, and none with the patch.
 
-Initialize the completions for all master slots before =
-walking the
-child nodes. Keep adapter registration limited to the available=
- buses.
+> How come? That comment didn't change this behaviour.
 
-Fixes: e517526195de ("i2c: Add Qualcomm CCI I2C driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jizhou Tong <fqwqf@fqwqf.xyz>
----
-I tested the probe loop, cci_reset() and cci_isr() in an arm64 QEMU
-guest with lockdep enabled, using synthetic DT nodes, memory-backed
-registers and a timer to simulate the reset interrupt.
+The general behaviour is older, so the tag is wrong. The reporter's case,
+one signal and two waiters, does come from that commit.
+__set_task_blocked() now runs before the dequeue and wakes the second
+waiter for the same signal.
 
-Before the change, the test detected an uninitialized wait queue
-both when bus 0 was absent and when it was disabled. It stopped
-before the unsafe wait. After the change, all five configurations
-passed 32 resets and a timeout test each. The other cases were bus 0
-only, both buses and a single-master controller.
+> signal_pending() can be true due to TIF_NOTIFY_SIGNAL. in this case
+> do_sigtimedwait() will spin "forever" in a busy wait loop.
 
-Both buses are enabled on=
- my Surface Laptop 7, so I have no hardware
-reproduction of the bus 1 only =
-case.
+The loop ends when signal_pending() is true, so it doesn't spin. With an
+io_uring timeout during the wait, sigtimedwait() returns EINTR at once,
+with and without the patch. That case would need ERESTART_RESTARTBLOCK,
+as you say.
 
-I used OpenAI Codex to check the reset path, prepare the patch and
-commit message, and build and run the regression test.
+> IMO this isn't worth the trouble.
 
- drivers/i2c/busses/i2c-qcom-cci.c | 6 ++++--
- 1 file changed, 4 =
-insertions(+), 2 deletions(-)
+Then I'll drop the retry. Dequeueing before the mask is restored is
+enough for the reporter's case. It failed in 20 of 20 rounds before and
+in none after. With more signals pending, wrong EINTRs remain.
 
-diff --git a/drivers/i2c/busses/i2c-qcom-cci=
-.c b/drivers/i2c/busses/i2c-qcom-cci.c
-index 8e1b669cae..7ae1cdb78a 100644
---- a/drivers/i2c/busses/i2c-qcom-cci.c
-+++ b/drivers/i2c/busses/i2c-qcom-c=
-ci.c
-@@ -682,6 +682,10 @@ static int cci_probe(struct platform_device =
-*pdev)
- 	if (!cci->data)
- 		return -ENOENT;
-=20
-+	/* A controller reset =
-waits on master 0 even if its bus is disabled. */
-+	for (i =3D 0; i < =
-ARRAY_SIZE(cci->master); i++)
-+		init_completion(&cci->master[i].=
-irq_complete);
-+
- 	for_each_available_child_of_node_scoped(dev->of_node, =
-child) {
- 		struct cci_master *master;
- 		u32 idx;
-@@ -720,8 +724,6 @@ =
-static int cci_probe(struct platform_device *pdev)
- 			else if (val =3D=3D =
-I2C_MAX_FAST_MODE_PLUS_FREQ)
- 				master->mode =3D I2C_MODE_FAST_PLUS;
- 		}
--
--		init_completion(&master->irq_complete);
- 	}
-=20
- 	/* Memory */
-
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+Would you take that smaller change, or should I leave it?
