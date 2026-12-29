@@ -1,55 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798537983;
-	b=29+QUr6i7FzZXLRBmDHG1+R5kFSMUFbwUUl17/Bxhdy+m9pxPo3FquaRPRzIeYZ2Fzf8
-	 9lU9gsjysG+2fz6fV2Q4L7GAj/zZxWYl74a2O452MBNpQ+/7T6SCtf43T5VBXo9LvzsC7
-	 wPrlkLdUTA9duGkN0fDwydORUUrZktdYPzvPDhf8ooBTHvLRrObdnm0+/C7hTZ4HylBPN
-	 +yytprWmDazDQYVADJIX+tfUUu8dxpR3vojHxRaTlkbLViU90H8Shgyxk6bTVhfHLHiay
-	 a6ZrPHrcEGSzUij18wO9K41dryYjZ3778WPAJpFo6Zlw0cCFm94OHXT37TgTbKORopg==
+	t=1798537998;
+	b=jRaug39a9sGbxtYUGml74KP6K39omBjHW9WmfgXMoqkZXNi8fy4s+o1LrHaL26iPIokV
+	 1wKEc1H1LHVbF9fh6/BzqClmb6fIue5HGKv44GufCxhpmAZTXBn1kHjiphBlNoUzkud5S
+	 5+Qz7K9Mi/CORST4z2xr+HZVJD3Yr42e4lXeFeePNS9VoXx/K2pRRPd5/TmI14xqov4iy
+	 mmtpUlvhY+VahoPXHp3UMSsjPq+w4N3cWi2ibuAA5weILwp9lqOVZQxSuvLh0564DUjzb
+	 V+6RpvY0s5QOvxJJ/gACyUu6oIcEIDdP75XCTDfi0+wW0yfho6E8i3bRokUQKbU80GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798537983;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
-	 From:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=ctQ8wrBOqcpNw3S2u3DSFqKzJtPWYFGv3ZQT1rJ5tBo=;
-	b=DgTmTCz6+X55HCcVGtpdUAleBch0pOVzm9uZSn6QmWh1G+lVIUwidhRouxgrTYn5uHG+
-	 /yb0jQ+/L5gaq91J9Cb+WnPGBum8ks5tnylMtXHivEKo3IA4bs/wChph3uViXW+Cf4eBE
-	 2QR9McDWx5peNHipwFeMPlxulUr06njI25YNEGnAgBXBzEcl9Wrk1YoJv5tem6xPhi4NC
-	 cFmKeZgBlWjxKdcqg8vQ2OfF3M+iR+oepHoCQz9YdYBKwMy9pVtaKS5JyriaigGlbW0h/
-	 q3aPE0O0EGEJSQtRyFeX/lN6z++Mn6wTmxwGxMuG0KA1tMesPrk28RLYuHzOBuJQ7gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798537998;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=j+SlSPFFmDUngOB+cQeY4AUNUOXNrdu3MzTMXGlpaWo=;
+	b=JNeH6MG2HrwjIKCeijx2dtBNkVWH9mmzZoacltQ/TiqfB/1ddJKc7KmVkuCn3wlMtBWo
+	 kn5bKLX2qjPOrpDxRg8sHdEWk6b36hpJczLUO6Xc5Jvyij2TMkrtgoRuSh6DKaXRaSQvt
+	 mHhR+nDGsNArdZMiENjyRpz/8dn0JGFwtVXyIkKuiwnSS+nYiUPWHQXkFt8wIhh9bNFbf
+	 QMNlcklYIhy/bT1ktNV3hdX+aXJ4Dt2GgcToZ8BPGpaNuaTPrg/BQmrbqKTYjzWrUYVMw
+	 YDA5QkEiKgn7KGpTNuPHWV5gYWOUFeUMkyFISRiGMCvBqP6pH7woin55NzL7z0rCcLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=x3OUliMh;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="QE/coydH";
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79470606A330;
-	Tue, 29 Dec 2026 09:53:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79470606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D678606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:53:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D678606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=x3OUliMh
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 98CD9C17B7A;
-	Tue, 29 Dec 2026 09:52:59 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 1F23760772;
-	Tue, 29 Dec 2026 09:53:00 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1E39D11550051;
-	Tue, 29 Dec 2026 10:52:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798537978; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=ctQ8wrBOqcpNw3S2u3DSFqKzJtPWYFGv3ZQT1rJ5tBo=;
-	b=x3OUliMhtAz4Dy2LRynKOj45vX65j91/cNM+U2uQxWpifFKWpnZ8P2tZ5eDg33x2BDmJZM
-	IvJY8cgPQOAoHJeDYXwbg4mbyhCI+TpEve0NLz14MLokHzM3ejzWtmaqMdmNJD3VeADztP
-	Z/XJdep+ziPCV0zS2MyfY+GWZm4Urz6SdiAkni/fdHTWKgC+rbnBn9fXF1dT1BOWNvvNiE
-	sCjsG+2JMxHd0RNlcND5sbfcT2YAI05U3z6q1L5b4Teuss1RC7EW5hF/HoOBnncxwjF0Np
-	Zwm6Kcd/c8hmWMG4TKMY6xnk+rqXnxvWqAnszgJt5crVth/T7UTaTBYjGA3RiQ==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QE/coydH
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3bbb040e424so2968347a91.0
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 01:53:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798537997; x=1799142797; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=j+SlSPFFmDUngOB+cQeY4AUNUOXNrdu3MzTMXGlpaWo=;
+        b=QE/coydHA7szjrSfUMECufmG850tFV2FutK+9T8NZCm0BCv8XZcT/zqKOC4ya3P/RT
+         AYha6WvqkNOtOlyo8j3C996dtw+qQ5E88aYzfclezfDk9imOUjAKv7UW6fImMI2Xwc4e
+         Rko2ZXDoEar6mbYt3K0nTHL9c7xFywwxca+om/MmdVSRTHrrcIiZ81CnJzMN+BnAnKQq
+         N+4WjX69B5QN8YW1c2d0Km5C4jPlRlMQ7j0o7zlFYIbVh8vwll+0eDVphJel0E0HnUDQ
+         32B3PXP7G6Z7o8hikvgwWNgAWiMd0oFuKgPc6xQ6TvO4NoYBY1fNySz7IiCNZnzfbxQ4
+         IFlw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798537997; x=1799142797;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=j+SlSPFFmDUngOB+cQeY4AUNUOXNrdu3MzTMXGlpaWo=;
+        b=wqCf2u0yWD5QCH1vh/GdSlWWnxZAXGs4u+l6yJV++kSWNVILiKTJ6jbDoza5DSYtLg
+         gv3nTvMJX4vhgkSV0VCO0g3pB49neH64RDfskJMqdLqVwN2XjSi4l/CF1mDPZ4T/4m4J
+         ggscWXr8hKP3ipip0CHPVGe7m8vtjpZvYoCqTTz2O5eWnfN/Iej9wb1trL0/nLvwM8Et
+         LIfB5mcm9V0fPIS+e2QKxQX5UWTO8pSaNzY5va65OrNUkz7/JM2jQ2iMaCl6p0X7B4su
+         qHfhh8rLwfE3xW68L2UMS46kGrkCg0JmioCZqkToO25sZHxwv+Iq2ZtesL/XqoRgcmV3
+         VZ/A==
+X-Forwarded-Encrypted: i=1; AL+hErH8D+4QeIPVC5fhPAFpJ62zLf4Xe+OOPQU5n3AJqQcaz+QNXb16ephh8SexTS35g9iEUzJrkc37YyqgT+s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHBAjy7YYkQZLgjHpaNSk0DBtsD20iwJM86lb+ufpBWdGT8Mwqz
+	jV3oPa7dS3ZXNIhFlmTsv9wLlf/+WjQR7dain6vh+N+gTPMeHjXx8zZ/
+X-Gm-Gg: AZFdTZepIlGxEUF+8J+OSJ0OBWInBpjAbABccmerBuuCh1RgkQajZKulib3mWHTDJm5
+	9QX7707bhxdaRQzA3AaCmIvO37UmK05Z8eW8dzNWMCo4IEgGm/BlgfZW87RMPlBMl9bArKVpR3K
+	LT3Ncw0byhZaFQsS3LGHlZ7P3YV/dUWN0wyGkrlgi8SeB/4i6sXfYgAL9ob/mPRuS21sN6vh6LK
+	meucBcfMWz0jeHFLCm3gZdMnBdIZllnDHgbQDjuFCKKV92VM7eyF51knu5zklLGS/EmY9GLOegF
+	a7nH0A8Y6BW2Ygu2/ED91aZdptyN4awslezOMoBIeV8Pwfm4f7pSwrJD1Ru2kwdUExG0XrpVO+N
+	Mv6RJyVxwtdGWv0Nx7Wd9L0HvKBch2VEEnhsrnlTFs3ehbeBXPF6p9DNQEtpHVfozDcGwr9noYr
+	3rEFpEq7qQW+DgR7x8EE+jeeHv3rtNcmEXwqvNyQo7YVb/nRoZRUMVd5ZgKqavdXa6IvfS0g1Hf
+	9KkrHPrMO56P+a+fhTq4uGiJQRhm/XW9Q+TmAmO+M98SStAnfntE008Wijp5c+ArhGMb1KS9PAI
+	UBdeCLQKPUKdRSPrFN9daFWhCkgUmZeHWhL8ugNzgbuTZY+g8yQO73ArAJVB1aVw
+X-Received: by 2002:a17:90b:1847:b0:3bb:6693:8b6d with SMTP id 98e67ed59e1d1-3bbbbbca703mr17018697a91.61.1798537996682;
+        Tue, 29 Dec 2026 01:53:16 -0800 (PST)
+Received: from dell (n220246052102.netvigator.com. [220.246.52.102])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7c841951sm46581223a91.14.2026.12.29.01.53.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 01:53:16 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3] iio: trigger: loop: fix use-after-free on configfs removal
+Date: Tue, 29 Dec 2026 17:53:10 +0800
+Message-ID: <20261229095310.2922822-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,65 +97,151 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 29 Dec 2026 10:52:52 +0100
-Message-Id: <DNX4I2G0CH0S.306U92TPTH7CD@bootlin.com>
-Subject: Re: [PATCH] drm/bridge: tda998x: Fix CEC calibration with lazy IRQ
- disable
-Cc: "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Jonas Karlman"
- <jonas@kwiboo.se>, "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Luca
- Ceresoli" <luca.ceresoli@bootlin.com>, "Hans Verkuil"
- <hverkuil@kernel.org>, "Linus Walleij" <linusw@kernel.org>,
- <dri-devel@lists.freedesktop.org>, <linux-gpio@vger.kernel.org>,
- <linux-omap@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <stable@vger.kernel.org>
-To: "Nhat Tran" <nhat.tranminhk2@gmail.com>, "Russell King"
- <linux@armlinux.org.uk>, "Andrzej Hajda" <andrzej.hajda@intel.com>, "Neil
- Armstrong" <neil.armstrong@linaro.org>, "Robert Foss" <rfoss@kernel.org>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-X-Mailer: aerc 0.22.0
-References: <20261120150004.64033-1-nhat.tranminhk2@gmail.com>
-In-Reply-To: <20261120150004.64033-1-nhat.tranminhk2@gmail.com>
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Fri Nov 20, 2026 at 4:00 PM CET, Nhat Tran wrote:
-> The CEC oscillator calibration pulses the TDA998x interrupt line low for
-> 10ms through the "nxp,calib" GPIO. Before driving the line,
-> tda998x_cec_calibration() calls disable_irq() so that gpiolib allows the
-> GPIO, which is also used as an interrupt, to be switched to an output.
->
-> gpiolib only allows that once the interrupt is actually disabled at the
-> GPIO controller. Since commit a8173820f441 ("gpio: gpiolib: Allow GPIO
-> IRQs to lazy disable"), disable_irq() is lazy on GPIO controllers that
-> do not implement .irq_disable, such as gpio-omap: the line is not masked
-> and gpiolib still considers the interrupt enabled. The direction change
-> is refused and the calibration pulse is never generated. On a
-> BeagleBone Black this happens on every boot:
->
->   tda998x 0-0070: found TDA19988
->   gpio-537 (nxp,calib): gpiod_direction_output_nonotify: tried to set a G=
-PIO tied to an IRQ as output
->   tda9950 0-0034: TDA9950 CEC interface, hardware version 3.3
->
-> Set IRQ_DISABLE_UNLAZY for the duration of the calibration so that
-> disable_irq() masks the line immediately, and clear it again once the
-> interrupt has been re-enabled.
->
-> Tested on a BeagleBone Black without an HDMI sink connected: the error
-> is gone, the GPIO is back to an input used as an interrupt afterwards,
-> no spurious interrupts are raised, and rebinding tda9950 repeatedly
-> reruns the calibration cleanly. CEC communication with a sink was not
-> tested.
->
-> Fixes: a8173820f441 ("gpio: gpiolib: Allow GPIO IRQs to lazy disable")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Nhat Tran <nhat.tranminhk2@gmail.com>
+Removing a loop trigger via configfs frees struct iio_loop_info in
+iio_loop_release() while the trigger is still referenced by an IIO
+device, and leaves any running loop kthread behind. Later disabling or
+re-enabling the buffer calls iio_loop_trigger_set_state(), dereferencing
+the freed iio_loop_info via iio_trigger_get_drvdata():
 
-Acked-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+  BUG: KASAN: slab-use-after-free in iio_loop_trigger_set_state
+  Call Trace:
+   iio_loop_trigger_set_state
+   iio_trigger_detach_poll_func
+   iio_disable_buffers
+   __iio_update_buffers
+   enable_store
 
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Serialize iio_loop_trigger_set_state() and iio_trig_loop_remove() with
+a mutex. In iio_trig_loop_remove(), stop any running kthread and clear
+the trigger's drvdata to NULL before calling iio_trigger_free(). In
+iio_loop_trigger_set_state(), return 0 on disable or -ENODEV on enable
+when drvdata is NULL, and avoid storing an ERR_PTR() in loop_trig->task
+if kthread_run() fails.
+
+Fixes: bc2e1126eccb ("iio:trigger: Experimental kthread tight loop trigger (thread only)")
+Cc: stable@vger.kernel.org # prereq: 8fb20cdf9c86: iio: trigger: free hrtimer and loop triggers on configfs release
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+---
+Changes in v3:
+- Fold the NULL checks on loop_trig into the existing if (state) / else
+  branches while keeping iio_trigger_get_drvdata(trig) inside
+  guard(mutex)(&iio_loop_lock) to avoid a TOCTOU UAF against concurrent
+  iio_trig_loop_remove() and iio_loop_release().
+- Move the AI-assistance note below the '---' line.
+- Annotate Cc: stable with prerequisite commit 8fb20cdf9c86 and rebase
+  onto mainline (which now includes 8fb20cdf9c86).
+
+Changes in v2:
+- Rewrite the commit message to be concise and document the ERR_PTR()
+  handling in iio_loop_trigger_set_state().
+- Trim the KASAN backtrace per Documentation/process/submitting-patches.rst.
+
+v2: https://lore.kernel.org/r/20261203193202.550807-1-0xbeac@gmail.com
+v1: https://lore.kernel.org/r/20261202034718.2917551-1-0xbeac@gmail.com
+
+Related hrtimer trigger UAF report:
+  https://lore.kernel.org/lkml/20261201154946.904264-1-rongh7426@gmail.com/
+
+Gemini was used to assist with code path verification, QEMU KASAN
+reproduction, and drafting the initial patch; the final code and this
+changelog were reviewed and edited by me.
+
+Notes:
+  Compile-tested with `make W=1 drivers/iio/trigger/iio-trig-loop.o`
+  (0 warnings). Verified 10/10 iterations of the configfs mkdir/bind/
+  enable/rmdir/disable/re-enable sequence in an x86_64 KASAN QEMU guest
+  with 0 KASAN/BUG/WARNING diagnostics.
+
+ drivers/iio/trigger/iio-trig-loop.c | 42 ++++++++++++++++++++++++-----
+ 1 file changed, 36 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/iio/trigger/iio-trig-loop.c b/drivers/iio/trigger/iio-trig-loop.c
+index e6bea96cc565..29f57da59e73 100644
+--- a/drivers/iio/trigger/iio-trig-loop.c
++++ b/drivers/iio/trigger/iio-trig-loop.c
+@@ -18,8 +18,10 @@
+  * element kfifo buffer.
+  */
+ 
++#include <linux/cleanup.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/platform_device.h>
+ #include <linux/slab.h>
+ #include <linux/irq_work.h>
+@@ -35,6 +37,12 @@ struct iio_loop_info {
+ 	struct task_struct *task;
+ };
+ 
++/*
++ * Serializes set_trigger_state() and remove(): iio_loop_info may be freed on
++ * configfs release while a consumer still holds a reference to iio_trigger.
++ */
++static DEFINE_MUTEX(iio_loop_lock);
++
+ static void iio_loop_release(struct config_item *item)
+ {
+ 	struct iio_sw_trigger *swt = to_iio_sw_trigger(item);
+@@ -66,18 +74,28 @@ static int iio_loop_thread(void *data)
+ 
+ static int iio_loop_trigger_set_state(struct iio_trigger *trig, bool state)
+ {
+-	struct iio_loop_info *loop_trig = iio_trigger_get_drvdata(trig);
++	struct iio_loop_info *loop_trig;
++	struct task_struct *task;
++
++	guard(mutex)(&iio_loop_lock);
+ 
++	loop_trig = iio_trigger_get_drvdata(trig);
+ 	if (state) {
+-		loop_trig->task = kthread_run(iio_loop_thread,
+-					      trig, trig->name);
+-		if (IS_ERR(loop_trig->task)) {
++		if (!loop_trig)
++			return -ENODEV;
++		if (loop_trig->task)
++			return -EBUSY;
++
++		task = kthread_run(iio_loop_thread, trig, trig->name);
++		if (IS_ERR(task)) {
+ 			dev_err(&trig->dev,
+ 				"failed to create trigger loop thread\n");
+-			return PTR_ERR(loop_trig->task);
++			return PTR_ERR(task);
+ 		}
+-	} else {
++		loop_trig->task = task;
++	} else if (loop_trig && loop_trig->task) {
+ 		kthread_stop(loop_trig->task);
++		loop_trig->task = NULL;
+ 	}
+ 
+ 	return 0;
+@@ -123,7 +141,19 @@ err_free_trig_info:
+ 
+ static int iio_trig_loop_remove(struct iio_sw_trigger *swt)
+ {
++	struct iio_loop_info *trig_info;
++
+ 	iio_trigger_unregister(swt->trigger);
++
++	scoped_guard(mutex, &iio_loop_lock) {
++		trig_info = iio_trigger_get_drvdata(swt->trigger);
++		if (trig_info && trig_info->task) {
++			kthread_stop(trig_info->task);
++			trig_info->task = NULL;
++		}
++		iio_trigger_set_drvdata(swt->trigger, NULL);
++	}
++
+ 	iio_trigger_free(swt->trigger);
+ 
+ 	return 0;
+
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+-- 
+2.53.0
