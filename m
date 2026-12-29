@@ -1,64 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798518200;
-	b=SxESLENul5wcEMaoO0sZ01cENVu0R3xHa98xYtXbL6F/tqq8D0PKZszWu61OVueQLf1m
-	 7ErwVgbktJ9qV8qg4fUtZCmA7KPHzK10sEHwp5xKxc3CLUWaKBkd9Aa+MdT0JYyxdYTxw
-	 wIeqsK2UAXBI2hb5ejvVfIlPyKRL8u2/nvRdAC5Jm1EvmTcb9bxwIkkqrIa7bsFK4/2hl
-	 Xia9jeXH5v0Unf7V3fryyreei00MY0eULwYXh/hKj1DrqDKd5lUsruVohyLItqrs+wGye
-	 10dUNvynPufhZJDMM1BvE9mbFgQHxaWF8LMU0fczw3iZjhPkShkjqN6nwJIPcgs7j4g==
+	t=1798518235;
+	b=fy05dDDqQ9mDOH/LHWEU7erZvnXl8VsQRkXP+aDqIYa7W4uTgdLJ0OP9rT3Y4vYCmBF3
+	 NY2pJoTA519cP68E+Fef3fhIe216nlKK/1AzCcxmJpCdDxqM8Wx9Myz5gHfJv9TQZ9LCM
+	 PoPDyxf+UhZEfqi//70pu8obGKDH05ggE3ny6WPc4byPBUnJxIo1wYwYhVbmEQFK3i7R0
+	 iWFY3kTu2Q6h4xOta96+61C5Q+e5Ml1za1mBq+MDlCltRPCi1ZEwG8po+uMv8wb4OMwRx
+	 VXf2LXPacIhDQcRwDOnoZ1luVGegu4nhz/ncJPJRCBo0V1R1E4SJsAulGyZ7QusBvzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798518200;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=GXewkHFXOY4eREKquvaT3ZfmvF+WZuedA3ueuD8SZfo=;
-	b=konYpCmLxxRlPPqM5vguQMFfuTMK7KXa2zilLTrdlUkRMPKb2AlO3cGc2VRZW3BMhfD3
-	 BPGvKYhyzu7i6Z9pHAlDLHgRM1ipBjYtItcXZfPvaff8t/J20DBE/8soAMBjc4HJuNTAW
-	 lnWYnFVfYGj9tz2JHl/0kbNKfQTh2Z7wJEdCOUaaqLVZoG/nfojpu9JWNkbReMuaC1UcB
-	 JqI6i5s0Hptp91UJu3iXs/d43ee+L+90Dkuy7dnZvpjylZzdEGaUftCpwrtwqkK3ahCUN
-	 4uJ2qNPD0L3wCSYB2KPGKfK2tTJPq+Dr8FwGoOQfmtzAAaA4GrUyAdIjm04UnUmnutw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798518235;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Xrz8u5I1U9Onv658ZpFIpSMza4BEbiccboWFyScDlvA=;
+	b=sIrAok4sIvSxSd/k30+X/RwRKO10pHLFRHUhHL2CTUJfuQp6o6TueRQsFSA2H9C80XEs
+	 xiQC/gtdrTV+8Sh6rM6eO1jh3P3P/rUwJeX09dqrPtaUlU0Ns1cA2qQxs5Nmq5cXghNpG
+	 OnCTRiAD0bJ1rTTapFsGVAjFXZuxHkW6v7u4aWMkM2X3uhKZCI/ThSFPUFA5oC7/QcpsM
+	 ZCYAJz3EiYLDX+0Mae4pIipoAb1HV3C8R8XuBPEj7ZBYyNGt8eRY4PzlghKFR6Wwo0lxZ
+	 bI32sNqWghRgRjcjOjhxR817am6JTHXKTVDGzroVQg4gZ5Pn5NsDKHQ+vS4rqp3DYAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=virtuozzo.com;
-	spf=pass smtp.mailfrom=virtuozzo.com;
-	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=dY8YgATX;
-	arc=none smtp.remote-ip=130.117.225.111
-Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NKXcz11d;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CD11606A31F;
-	Tue, 29 Dec 2026 04:23:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CD11606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56882606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 04:23:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56882606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=dY8YgATX
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
-	Content-Type; bh=GXewkHFXOY4eREKquvaT3ZfmvF+WZuedA3ueuD8SZfo=; b=dY8YgATX03mr
-	tHeQubDYLM+/aoOMUH7MU7Z4wnMMrRXhMt8i16NsG7lc0c9hdNS9DS76mMM7Jz+H9Bpy+vNMy1HWL
-	0gFsnkWqCRUTOcAIlTEIrZ5gJrAp1KkAp7dBOCIUrCvmOdHESwhk7bMFIfgxFt3zjbEPb5CstMaar
-	KSjawpnBOKCiEyhn+/nGieWn+hKUtBy9odxhfgBTnks2VXFG6G1Fa70DJSXhoqKJd7iugSVYqvwxF
-	GUsM1dt9wXAH285su1thQSI3DGswtEleUDUBFMTuD0/IvEBErQw4sSU96IOYP7xktWFTIXeZOrFP0
-	7qx/Z02pSEojkNfCAnz0Ug==;
-Received: from ch-vpn.virtuozzo.com ([130.117.225.6] helo=LekKit-T14)
-	by relay.virtuozzo.com with esmtp (Exim 4.96)
-	(envelope-from <eva.kurchatova@virtuozzo.com>)
-	id 1xiOjc-00FNHm-0D;
-	Tue, 29 Dec 2026 05:23:02 +0100
-From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-To: Hugh Dickins <hughd@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Mike Kravetz <mike.kravetz@oracle.com>
-Cc: linux-kernel@vger.kernel.org,
-	Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH] selftests/memfd: fail run_hugetlbfs_test.sh when a test fails
-Date: Tue, 29 Dec 2026 06:22:27 +0200
-Message-ID: <20261229042234.4184020-2-eva.kurchatova@virtuozzo.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NKXcz11d
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38af265f23cso13029581eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 28 Dec 2026 20:23:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798518234; x=1799123034; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Xrz8u5I1U9Onv658ZpFIpSMza4BEbiccboWFyScDlvA=;
+        b=NKXcz11dd9OCW197peitMu+6FoWerKyQq/N73xV5/BAa0GCkL732oz5Q0KXgKY3nL0
+         w3jOn4dmXR45bVJ0Ma8vNL8nHqgk76Ws5eZWT441LUsXGr/xlNn9eOzxXwPAqPb0vgog
+         qbSeOdMjuFuE7WWEuYzeCNDcYEYihBOlgqoxMazmWmd/GOt6ewHMIHkqRXAO3pcTBai8
+         5PmDh3IDUMOCNJhAQLVrP5e7oTcffM9Zjq/jefcDR5OnIfASybeQ7V/OB+s7Iys0HVNO
+         YFjipBBwzQ/Scmvggc7LG8iGPW4ftrm5ktC1e+QYqgXdoPfLe6/gRnVhzJ+Ha+sV7nGC
+         8wvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798518234; x=1799123034;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Xrz8u5I1U9Onv658ZpFIpSMza4BEbiccboWFyScDlvA=;
+        b=Yh8UIxz1bWvem/NxOErrAtf90YPW/fT3ED9YmjWrd0IovY1X854XY6iiuN9RlmEa4c
+         s82kqgf8F9MTVTP1BB6sGHFKLb1nhBEcvOI4ybAzeLFuQShBAinfEdVag0aVHD3wO16W
+         BwAlNYL3WmhD3f5jYFKdEALLzuyOq3l5X6AH3rJpWpGyYyNLDbkqyO8eX+kepBHQGr3F
+         2+RXSrRrMKnT438IvkaolYeuvrAzE4YrUMKhxHeKP1DjmstNXrTyv/dnCyMaZm3Y90lt
+         5GssW3SKF+rhgcnWKtp6BJhAYzaNR2ccyR3iwh1tgwrtdsSbwVLd8mz5saO0djIchq45
+         q7ZA==
+X-Forwarded-Encrypted: i=1; AL+hErFRkMGDD8En64QXfdGKEWOW8IXKdaKJaEc59cdG+lZYhLY9PYzvsTqjKtAhDWi1k+T6lqEUtPHQYt4LLBw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHEWCg/KX27dDyEN6i07LIWyQECrLZHHxPaTSlYBJjKe7lMJYvB
+	GCC6FKAoTs5rUuv8MSocwyBzUViDIc3fEslvnGNAo3wnmHjiIt6Q1Hq5
+X-Gm-Gg: AZFdTZd1kyYxXbCGzT1q1kn+uHUEpDV7s3y/JIqYwn3BoD3jmldm/DHySavI8rh+T+V
+	6ZM/fsGfKAw8CjFkNCcFMFpDg8v88Ib424iD3Ao647lQHCZ9mWs7oAVySMxfeMLzQX1yg8dy/Vj
+	O9+rCPOiBE4mUbANcnkf0fwiLktHkAHb9onLgGQsxiWUij69c0XJbrVBtSXaVBdzmPh2e2Kn2rM
+	/Hdc5gLLqLOS16uqw212D0lwyzKSnpavPed9jg4pwxraD8DwMt4TAQjEQ5mgLP/FmEN7EqizodM
+	ISOhmIlEX7HGG3DeZGA8iNuFjG3lOpvtd+Th/MKrDHLhTrK63lJaElB7CSMlunvbvhaTAbQrPhw
+	7IYU8SzEeHz7lfV3lwcoxO7qULsWK5pxS65P+PNWhTYnFQFcT2T4yV0RWRvJGEPkUya4WF/g6hT
+	KGXSsjIDd2Ucanc9Xj2E2OlooBuq2zGLOrm7ntpECSMy1em/hIycA+Yrjdyq1uyHDVsbc27dX4O
+	uoV28tuO3yC3SUGsRNb5yuGnKor57UvgrtB6ZU9043z5DilHNdiTRKbFbEWZGT2pVNQCf5WKT9S
+	P/vBFZg66KU1KOHKcD2FrmzFD9Z78d6FT5DwVHKoBMWg7Mrwkcgy3yVzFrPKNjaqwyC84bw4bmm
+	IGrqP7w/HciuER+AUa8xsVlY4QP9z4rYCxAjAxPjCRdg90GdLHgSkKXjHXfjImZoq1yOVc4EjR6
+	4WVK1i6XUQwpvfyf5q/+ov8ZGTc83XR17b9vev6fQNhQ==
+X-Received: by 2002:a05:7300:a90c:b0:386:9f89:aa80 with SMTP id 5a478bee46e88-38b142e5dacmr33818965eec.0.1798518234404;
+        Mon, 28 Dec 2026 20:23:54 -0800 (PST)
+Received: from kdev.multipass (mx-ll-183.88.46-196.dynamic.3bb.co.th. [183.88.46.196])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm73197282eec.15.2026.12.28.20.23.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 20:23:53 -0800 (PST)
+From: Nichakul Cheevachukiat <nckcvckforwork@gmail.com>
+To: ammarnegm2023@gmail.com
+Cc: dmitry.torokhov@gmail.com,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	syzbot+1e2ef9bcb29af666b2e6@syzkaller.appspotmail.com,
+	syzbot+f8a0f50ead274d8516d3@syzkaller.appspotmail.com
+Subject: Re: [PATCH] Input: atkbd - disable event_work before unregistering input device
+Date: Tue, 29 Dec 2026 11:23:48 +0700
+Message-ID: <20261229042348.2413-1-nckcvckforwork@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261216143800.461-1-ammarnegm2023@gmail.com>
+References: <20261216143800.461-1-ammarnegm2023@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,39 +105,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The script runs memfd_test and the fuse test on hugetlbfs, puts the
-huge page count back and exits with the status of whatever ran last,
-so a test that failed or aborted was reported as passed. Exit with a
-failure when either test did.
+Hi,
 
-Fixes: 8eecdd4d0402 ("selftests: memfd: split regular and hugetlbfs tests")
-Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
----
- tools/testing/selftests/memfd/run_hugetlbfs_test.sh | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+I tested this patch on mainline 19ccdec18fd3
+(v7.4-20033-g19ccdec18fd3) in a QEMU VM with 8 vCPUs and 8 GB RAM,
+with KASAN (generic) and lockdep (CONFIG_PROVE_LOCKING) enabled,
+using the syzbot C reproducer for extid=1e2ef9bcb29af666b2e6.
 
-diff --git a/tools/testing/selftests/memfd/run_hugetlbfs_test.sh b/tools/testing/selftests/memfd/run_hugetlbfs_test.sh
-index fb633eeb0290..083bd72d9d41 100755
---- a/tools/testing/selftests/memfd/run_hugetlbfs_test.sh
-+++ b/tools/testing/selftests/memfd/run_hugetlbfs_test.sh
-@@ -57,8 +57,9 @@ fi
- #
- # Run the hugetlbfs test
- #
--./memfd_test hugetlbfs
--./run_fuse_test.sh hugetlbfs
-+ret=0
-+./memfd_test hugetlbfs || ret=1
-+./run_fuse_test.sh hugetlbfs || ret=1
- 
- #
- # Give back any huge pages allocated for the test
-@@ -66,3 +67,5 @@ fi
- if [ -n "$nr_hugepgs" ]; then
- 	echo $nr_hugepgs > /proc/sys/vm/nr_hugepages
- fi
-+
-+exit $ret
--- 
-2.56.1
+Without the patch, the reproducer triggered "KASAN:
+slab-use-after-free Read in atkbd_set_repeat_rate" on the first run
+(1 of 1).
 
+With the patch, I ran the reproducer 20 times: no KASAN report and
+no lockdep warning.
+
+Tested-by: Nichakul Cheevachukiat <nckcvckforwork@gmail.com>
