@@ -1,93 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.91.63
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798555694;
-	b=oJDucVppiL9mfkBiVr6NMgyi3trRFOxxV8+e/qt2ZQ8bnutoQjR4/9h8xs34puGOFvmz
-	 8MlBE5rNkm31tPQjD8WLcAn6t4a71aW5+l+KnVS9ljlU4Z4nGi1d4nsJQXOqikHUGN9yS
-	 Rd9oYOtJ4HuPLxiuKp6pWCbTStEDTZ6eQ+NZyssP6g/3gUpD3bXQrqQQi+Po7lZVbZCeI
-	 k3Blz4/wEwv7jv6MZumFitnicnW+W7c3bYj3GdYmNLkuurNmkEXRLcugw9ClnE4Cm2Ioq
-	 7DTnz9UnvgcxGxdrl4m1gWUnt0YNAYXSAgZRPFvTyiy1MxX/njMP0pb5r2wDoZ/F06A==
+	t=1798555718;
+	b=yg0/SrKm5LzZPt6SwENWiDOA96vElh2eCO0UygNz3SBZqdH/VbrcRvlh+Xyu//eqrLb3
+	 gyygQuX+tmDe13jSHNoTISAbPcpPommg3O0zMDVSqgktzR67AaTTj1rbO9QGjYTjtNaTa
+	 HezM15J1EOIY7/WXHnwFP0itqFc+VIuJhYNNUxMVYN0mqtkwl4cNQDWmt0Ssic0Zlausi
+	 8Eh9ov0tMMOHKzvwUbVYM5P2UMrN2uv0SSE5bi80mfmhm1ecpU+83X8qAbUhGSSqrOZUD
+	 85HVvJkDu97vaANEkDc6VoCrGLMi5YHZ6IqVANoUQkI5e3Goj0nVFtSn9e/kpNfPVPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798555694;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=LiI+P1dgS2ZGNFhiq7hkeQCkofleA6VhcGYpxn694HM=;
-	b=CRcYsmHF9r7v6ZqDVJA7u3pu7rwMfG4BAKILtM18TjASz6fu5etxKmR6mQgSs8Ev3QgB
-	 Nw5xsivaSxKXuxsspCeCkurqtpmpryzPWeDNSbCQGOr5T6/w4qCIXcfaQhvKrLuSq0e3Y
-	 sw94v7sZX9wZMJufaCEz4NmxPh6NGQUgHNJ17d9YAB3RJKflfytDcmmSHWWJbr+O5mhXK
-	 lH5DmrLn+x9o9WsQKZHHWCh70EWfCAmbCYvbs/M8ISCDJT8g17WtJCHy7grUpncaRHoOS
-	 9d2tFPRRR0qdftKAFwXduqIApeFVI6Ipa7FO67yNrZwZMO+PZTQHPYco25gkS2sg2yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798555718;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Info-Out:X-JNJ:X-Apple-Category-Label;
+	bh=i//lxo50hPS+TpaNBTR07mqNaWvN+h0TgJc5M7mkV8k=;
+	b=CW7B+6o6wsnL4QAlW8a7Vv8LbUGvnmItVXTNTs3aQ/l2KcxrydYXu/fEqQUOBotL1Lto
+	 QlOL/MT6yKA2oJprwE/uScH6mdFApn6P4X4DYj1nzqPawFpgBcSJtOL7cUInIyRFT4Z10
+	 zzMCFFg9W814Bor2i/q1KSHuI++X7wY6s3wBW2cBcswbPkE0xI0cbBZIR8eJQ4IY781VP
+	 E+MMmCCilkX19xWK+f/6173yLjCGREDquEZ+hieYxTYZSsoPSev1XawAQiKhV9eyO0Kkf
+	 Ya8UmKt91PE14WqkLod5TnZWenc+rcuuW9KImlTUZD6fK//phVlomET0c/685ZGbHrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=SWNxrm1A;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=J2vxRy4S;
+	arc=none smtp.remote-ip=57.103.91.63
+Received: from outbound.ci.icloud.com (ci-2001g-snip4-11.eps.apple.com [57.103.91.63])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 710F0606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 14:48:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 710F0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3235606A682
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 14:48:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3235606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=SWNxrm1A
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4eff4679153so5373348f8f.2
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 06:48:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798555693; x=1799160493; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LiI+P1dgS2ZGNFhiq7hkeQCkofleA6VhcGYpxn694HM=;
-        b=SWNxrm1ATJKmuJREvx/wl8PthuVxlyGjlLAbXKPd0LuK3SHBWjjRIf6VinLrGQVC5N
-         VlDWxxJHeiJLMsXn59FRLvD1Ccig5zlBkHvYB09hXPTQhPinMF5OC2cvZBv45jS1SwDL
-         Dpk3KVAb+fbIk7WWlgmc/0nCzYq/vYO9XYksaGmMFBAagwx2myYqQXeI0b3DsaCdGXCH
-         tIfdLfroUDWJK7bCUK64Ya6zx2I2MRFGZgyjy/c0g+wcu2vgzlUzLL+jg3QtFeUWYh8a
-         eU5LlTQV5CxjeNIe2e2vk3rKTDWgoL+rXbWp4GDQf/xqgLdgdXSXY1ukCY82kMQwFFic
-         JtkA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798555693; x=1799160493;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LiI+P1dgS2ZGNFhiq7hkeQCkofleA6VhcGYpxn694HM=;
-        b=QDLxRz+UYo/Azk3QCdWVbANM+URk3PTrq2vIh9OBzSHW0nYnEb3BpgI++Web+YJ800
-         YZPzavDzNXJx65puJa6/3hs+1Ao24KCPAEoEXXnMNbsyPTA7mNa9Br5EVFI62lhcbY76
-         G5XYaBxLKbgLw8jEvJrSUkTrXUVaed89PJjMxMOh3hrckx4O6K8ARjgWGnR8DrNPUFPD
-         tIkgCBGS72noQ1kdBUB13IbeCgIkE6XfDJ4jt9bGyaxgsm0Ez1p7aFE7eEXuHfPDUHaM
-         6zL3X62/C+yixRoj2VvvXDw6oH3wdIK4xDOv7ncbPn67G3cyEAbi/xInflEtGvqWs6Af
-         4rGg==
-X-Forwarded-Encrypted: i=1; AL+hErGlBAgvvqn6uYewf8Ire3o0fmnIcQoi2gGTHYRNl2qDSq6fWugrZPoIcddZ1QnjoolMAznH6Zr5GlZ85Zg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEunE8T0Z3q/UkX6k3P4tIhYKb1gUMCDhnnPIVWeuKsCygin3Rv
-	RVXkvKyWduWZle/tm6NwF54Wh+CesN3UrNj1F5pcsVzSVQKAIMPdbIFF+EThvbpR1dA=
-X-Gm-Gg: AZFdTZfR9ALa3Y1dA2psYo5gXpq8J4cFZidkDj/CDg1I0xhVZ265dG0tW0AmovUTLDk
-	lPe8OUB2h1EF/+CM6u24gRKJ1ydp0KrRy5gxXBnONZJp9knN0hdTWuT3lUlW+e0MZqE1SZ3zbRR
-	Mfi2E9ofyloNa/Tqv9MCzmvlkut86i2fH61lYlb2TXaNq08/n/06Qg1LGmFS/h97c0zz+u1m1ee
-	7fvnzDugsk5ndKn6n7qpL6wfkwLsCyAVkkN7FM/NY3vuoOYGEu2bdyoJoZnyvVcS0MwKJW970VN
-	F5lhMseJqlA0cUKigjFUTorP9+A+KvEXFVVglE8ngjZGJErtEopusK59hpcE9unJxY+FFSWn5QS
-	yOYs3xTsFqKiYV0RLvWO+EJWERMZ4G2s8T+CWPaJZccB+zsYhN1WPThHhJ2j8ZwZMnnfwFeLKk6
-	zml49ooTbTUb1x8xniXaT0RZcNIyIIRk+zpEvctajkTN7R69RAvvhqt3JC8at9Oz41kdvlZK5xC
-	VK1sJ3hj9nstZorJ1w5bm6cZiTYDkyPCUba232SIopboFpeTNHusdGc1N4+ffa5Gj7pl6Jqg2R0
-	UA8g1pB4tj77Cn2k9t2Q4tsH6DZqclZ8H8UzKjU/8G+1dqvvlTZHyWAWbnwqSw==
-X-Received: by 2002:a05:600d:82d1:b0:4bd:bcf1:8f7f with SMTP id 5b1f17b1804b1-4bdcf8d60cbmr383389925e9.19.1798555692952;
-        Tue, 29 Dec 2026 06:48:12 -0800 (PST)
-Received: from localhost (109-81-35-19.rct.o2.cz. [109.81.35.19])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcc57fe06sm645317745e9.1.2026.12.29.06.48.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 06:48:12 -0800 (PST)
-Date: Tue, 29 Dec 2026 15:48:11 +0100
-From: Michal Hocko <mhocko@suse.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>, Vlastimil Babka <vbabka@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
-Subject: Re: Missing signoff in the mm-fixes tree
-Message-ID: <azPIK_u29phQE9ZX@tiehlicka>
-References: <azOnkjoNIPv5XgCk@sirena.org.uk>
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=J2vxRy4S
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-central-1k-100-percent-5 (Postfix) with ESMTPS id 336081802038;
+	Tue, 29 Dec 2026 14:48:34 +0000 (UTC)
+X-ICL-RepId: 01a2c246-4263-7f40-9215-c9c7911f0adb
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798555716; x=1830091716; bh=i//lxo50hPS+TpaNBTR07mqNaWvN+h0TgJc5M7mkV8k=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=J2vxRy4SxIydJW6x5fPTiGjq5O9N29ea136UrgS6q0e0BZhDrvOdOAhSDW/g1HXExUCr8hA5p0HNaOvHGk1kkWx6CXH5+VIbSnQZtGRQT5rP63Yo8a43XmYMnqUVpCfmXMwt6u3cqg9m1zYRbgrVcjkk/oOmc5/l/eyPsGLmID88aIIeT1to3oSCUpi4G6JgVWyKUDod8IdyJtlSs67XKzNhn8e2MYvt/RdIhWbnTHv2HZ6FhTKnCfm3IpcAUAabUHINFKiuZE+2Z0icWGvQKtwmIgS3f/6UtkZASQnTMl4VTLaaoOn+23aVkOxExURq/swsCorxQdBVXpRFxQlzWQ==
+Received: from komputa (unknown [17.57.156.36])
+	by p00-icloudmta-asmtp-us-central-1k-100-percent-5 (Postfix) with ESMTPSA id D360E180202A;
+	Tue, 29 Dec 2026 14:48:32 +0000 (UTC)
+From: Cristian Mazzotta <cmmazzo@icloud.com>
+To: i@rong.moe
+Cc: aczubak@google.com,
+	aer@tuxedocomputers.com,
+	bentiss@kernel.org,
+	ciro.pedrini@gmail.com,
+	cmmazzo@icloud.com,
+	dmitry.torokhov@gmail.com,
+	jikos@kernel.org,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	rydberg@bitmath.org
+Subject: Re: On the hid-lamparray design
+Date: Tue, 29 Dec 2026 08:48:31 -0600
+Message-ID: <20261229144831.8322-1-cmmazzo@icloud.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <f07a69ff209b6e1142dc0afad9db73bae3a3660f.camel@rong.moe>
+References: <f07a69ff209b6e1142dc0afad9db73bae3a3660f.camel@rong.moe>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,21 +70,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <azOnkjoNIPv5XgCk@sirena.org.uk>
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI5MDA1OCBTYWx0ZWRfX1Etav+PeeDAe
+ N82RRbhaL7H5ESz7iJijBM43GtVEwLUnxrtn9dKcbDALvX9+fFqfKRSgkKc6925RUeU7LoPl9+G
+ OKXzTKDsogU72zglJpX7ANTwLvoBXWCzfxsDirM+/7Yn4MQPZeQCK1+ViKT6WsHjyhxrvm8Zerc
+ /xSAvTHzvkPhpNL7+hf62QaqK/ASp+SmmFrV8nbHaL5odd7cmluBh/G3g3RxKvPJmgwHcPUuXeP
+ jBMPDEhw9oqF1tKVM2UWoZNVbfVtnBFhugivUboNOshw1moecUYzkc1ySlAW2FSeA9cxeUSRjh8
+ 5Aw62o9VkZUfIjDhygX27HHdzU/FBf9tlpJSr974G52UkKArIGgU5+ydpqiByk=
+X-Proofpoint-ORIG-GUID: E_IAj964tU9y4XQJge-d3fwuJtCPwd8a
+X-Proofpoint-GUID: E_IAj964tU9y4XQJge-d3fwuJtCPwd8a
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI5MDA1OCBTYWx0ZWRfX884AmQKmQdBD
+ nYYKNpSJMm3AUaJDLGVVpiqjnJM0h1U9290+8Fz/QoGdJfpUPwbx+mljJVeeexnMpiWACh/cREk
+ S2T5Wip4bj49BpyYII7SZ2o+NaPB7KY=
+X-Authority-Info-Out: v=2.4 cv=Fa2iV5+6 c=1 sm=1 tr=0 ts=6b33c843
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
+ a=zMoZyIPnO1cA:10 a=VkNPw1HP01LnGYTKEx00:22 a=51JdnUhQRHFq8RItG6ly:22
+ a=H7SFQoNpLJNAuO5utOd4:22 a=NEAV23lmAAAA:8 a=8pPkeRSPHWNCbwSSGYIA:9
+X-JNJ: AAAAAAABbejDCqGmbRYzLYL70wWaeQLO36mvSMgOypUDZUVOWjTEdHrrqC9ngm3pUcN0Lx
+ Zzm2LwelXyPSe8zaxvhlrJdF3TNAqp7lWeRRSn2Vks+CYx2kbCDJonkU0Go52nf03QDimv
+ Y/bWADQH86yekf4p3sxbm2qpso65blIdYJ71QWwzwT+21bYiSfg2oVVJldB9NlwsLiAPe8
+ m/vUQ+ILd9HEA81gHCl2p6JLOJQ4SPGhYK8a+gVnfbJjAKdY2sClIkaVNQmqXAP2GDssLw
+ QJGUsCEcok68xoK5GXeyKQkv8L7PTaz7G1PHhjXUAFyOTRcK2WG8uTYzWOf4Azf8wvhuck
+ luRhFmhjg+zFu5B+d+sBeNNrN+5vHBjljnqy+uoieGJEjmV4WFGBf1DbhR4sHr+xwvR92+
+ FouGCv6iGaEIslolnVKDKnIiEkw1x0Ja497v+ziSk57zhwjQLcmtPOLaHw6ghET6kxdZOu
+ kU13Jj31E0gIw2FsQZHtBxa8wGsuTG8YMp6OoQALjZsTxKMz1Nd9QNFFN8f7zP3eysgWS2
+ TlGWodoILhJB6VjuzhSmgkkEMhg2yt79jYc2MK3nqMT2QHPUy+LZXuMsOgcjbYC45qhEjS
+ ON0gq6ad/H0fFZwo2/kcLlEnzvfze3HEnvoctyjBqsB5WpwPaumC8Z88lbTMC2SD8vN1YA
+ XG4ojpIVfLyy1vUEtwXtaIFIjiaqZwzRn7Pf8rM+3pC2cB2KogZBwHK1kPLJr34L1Uw901
+ TRgARl+VM1nt3e8GtZWe2Jv+QRjknJs7kz7k5iRo+T3BHaC0PQG/a25r+YT3Gst5WZFkDh
+ gr//QUdonCnt6Bjc3mzdgyoOWG5BIEitXIXO93o/vKsXSVX+OvsmgREEL2aHFJdOFUwp6/
+ 4kVosZ/7aNy5d7xgRYILro1x6bZ0A3hurMoozgW1gOGXGXMZ8eJG6KaQGiyRrhgVwy50k8
+ 43zNSifK9WroQXq8TNX69nKt32u9sVhOPixI/9TDJ930UlEuQ+O8TtfrgsACA6aah/OTD9
+ EX6yyZDQAidSJFOIshCGd04L3BgA1jxkke5rki6Xth0eCFbYvlcZU57t3YBzHhOYezFNcT
+ /tIn2ljtvOMGszolpm+gU6iCzpVn6FSxB+Gl+Zaz0PIqVKOLGh1Vr0nOF1V7fPaCMD1uI8
+ iZ4Zeng8bnpf931YJH2r6ocys1fDAgTquE8sCd4HGRKc5Jn1bXV4jVW4Eybep4ArRUDb5C
+ fbbHa+h7oZU1X4ApWZ9Sjk9c5u2tW9wOQoU/Au+4O8K2XsZLK3rvU9z/ctZSyiFh53WWdN
+ K6u531DpEba4di6NfhYA2bOQ==
+X-Apple-Category-Label: MTAwOTY2NDY3NDc6JGNhdGVnb3J5JF9QZXJzb25hbCw=
 
-On Tue 29-12-26 12:29:06, Mark Brown wrote:
-> Commit
-> 
->   cbb1e21336257 ("memcg: wake v1 OOM lock contenders on unlock")
-> 
-> is missing a Signed-off-by from its committer
+Hi Rong.
 
-Fixed:
- + cbb1e2133625...1e4f656529ea oom/for-next-fixes -> oom/for-next-fixes (forced update)
+I have pushed some new commits onto my GitHub
 
+Link here:
+https://github.com/BoiledEggs18/linux/commits/lamparray-review/
 
--- 
-Michal Hocko
-SUSE Labs
+It's 11 small commits, so you can squash them however. They cover your
+comments on the scan order, idx, the struct layout, and having one
+snoop per LampArray device, plus some of the smaller Sashiko findings
+in hid-lamparray.c. I left the hidraw and hid-plugin ones to you.
+
+On the ENE controller, holding each zone, unbinding with both held, and
+sending out-of-range reports all work with nothing from KASAN or
+lockdep. The bitmap, leak, and wrong lamp fixes are only from review
+since I was unable to trigger them on my device.
+
+I have two more questions yet again:
+ - Should I use your new hid_get_feature_report() instead of my own
+   read function? I think it would cover most of your comments on the
+   raw request commit.
+ - For per-lamparray quirks, how should a quirk say which lamparray
+   device it's for?
+
+After that, I'd like to fix the autonomous mode bug by bringing back
+led_sysfs_disable() with a workqueue, if that sounds good to you.
+
+Thanks,
+Cristian Mazzotta
