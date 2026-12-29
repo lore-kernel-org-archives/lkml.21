@@ -1,83 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798535905;
-	b=xUCoxwKAU+tqgrOxplpKpagsXehqvCQCmB4mDMKDWDcWw2uk3CGteqNmMu1Z+KgphkX8
-	 t6uDnn7coZSx9/bstq9sEpD7zcZVmlxWWolK/36PbyeA4FlcKTZ7gXTK0r8swY4c+pEgv
-	 eqrYm2j5dHXGO4T1e79W7nGVmL4Tl/Fn3+1Xr9tYU5hMnVjvFaSc60QUtRVScVaHvBARj
-	 jipT43N9TL3qW9sjPzpoRqrCRbIgelwfib+moJUuh63BiQdOxTkKcDZ39Lr1J3HJzK4Y0
-	 EHKH0VgOoJx++Bj+uT6BuYDHrhI/gyIaZKrfb5jZahsbvvKF8hHVGP7edGva9u2pxfA==
+	t=1798535901;
+	b=r4S4mZMZdzv1nhVcW8ml/XrmoxRu9yLxmI4wyat6bJGbqolQIkaP399FjOWoB6tySzcF
+	 /IzSoUEIOPCxh2xspa2hLMIrvaOg7bwGqMlm2/Xz4+xX6/MCMKY/Sb3BydDcKKJ22cfm8
+	 fXLVIPt2aMSOO+FQ2UfwYkC4tNpKNeVinlfSeOiD/2ALdpq6bddQHV9pQZP30+azTtuKt
+	 Ujy6nhcDtYN5NJgltE5T9meP+esM5+nvTV4HjaOorti8XDFwaLfCd2Snai9qHyah7/65/
+	 7byVbT54Mcr8JvLzMivUnr/6ERASKSCMZYXaNw5odV1GZUzv+W1nwATd6j8hdktHeNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798535905;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798535901;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sn8/oM+aIco7WMMLT9VEa59k4QDWuXX5boUXgn0/MnY=;
-	b=zQWNoyX66Tudk5uRMu1iLgohjcpum17O/GaaAfSum9FoC0aRwstlYf7C7XEb24IYLwWO
-	 Fy+mTWeXHPnjuTCOIdl49Q9Gm9jlVE+Bme3kMRXXUlVTJz95cRM+qez1lCAUEWOPcLFhc
-	 i/P33WtOfWa3wYt922+4+57SmmWuERj1CSuhHyhhtKSxvGt/uvkiDdPQv5S+5J5y6t5uz
-	 PWiLRCyzPGfcxlXivxuPG0Vs+SA7XNO7aBwzlh1AWL6pO8kbnPRCEvPdbFOfiTv736vrb
-	 smB1m6PTbiGjJaJa144qKgLcBjyWEB95S1RZl4ZCD9hhxebRVzD8gJLOUTPaWyWDdJw==
+	bh=PbCfKdh/pWDDAZ9cLWY+I3AQPblVOXW7O48ydg4kq9w=;
+	b=kVVyhIhHP5yQu5qI46ddmTbB2wPT1vJ9vSaGnqxrCO3S0I4MGclJ5KT1PuCq2jnbcJRe
+	 d20Hl0eDhLpp/pxPblk7MRsInz0LBCp81dAwOi40nZGjZ80MAlMc8IBbQVDdtzM/UI/G7
+	 zEAoUdYLCSeSlEDm83GDSRN9Mn61GUrCcGosaZHDrjlm+b+g5rWaL9c+KB+JU7zAeT3R6
+	 rBQtuPHrByQMNkdZw9/ooi5/k1WNm3NSbIoFZ5P2eK6yFN5k0FDjAj9bc8x85vcYHXmWX
+	 6UujnBQefiYit+KFf7AiEyAhkgPIQ5diIcOcjA2tHvHoPwaPGZjldTJ0+uN2FmkIeow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LznpwzIG;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E3baYX7Z;
 	arc=none smtp.remote-ip=74.125.82.48
 Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E28C7606A682
-	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:18:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E28C7606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5617606A330
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 09:18:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5617606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LznpwzIG
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b546061d58so7564028c88.1
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 01:18:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E3baYX7Z
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1d46385cc95so3233082c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 01:18:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798535904; x=1799140704; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798535900; x=1799140700; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sn8/oM+aIco7WMMLT9VEa59k4QDWuXX5boUXgn0/MnY=;
-        b=LznpwzIGFT0Vzu3JrzuiinaHpVqF61Ix7xAICAfwjjq3RLtO9PvFXTZitz4ZJ1KxFZ
-         uEYWM1HiBTPTuBiylEz0+4LalqGZrfxKivwFgBUVVfUNG6HUWuDXNr74YBbpl1ubctbC
-         0BJo5UkQszYq4Wr3P2/bqLwWNxMibPScMZlXjBxh9r3e0nI34upQm0660oNUAvWtwpTz
-         UgdLfN9b+RiJSOfsdz0kv7zlMKtPHHwFqjqZXVhqPY/P0a29w4zgbj52dpxksGbBA2hA
-         uvByknOQqI+YUWrGnkSpmg3mB78+5mi/UmugOYe5Gn69gJNnh5kP/je6MP98g79Wi2IU
-         6PjA==
+        bh=PbCfKdh/pWDDAZ9cLWY+I3AQPblVOXW7O48ydg4kq9w=;
+        b=E3baYX7ZmUdJt2tNpGmqA8XwHv/KWZCBSLGKrDKbIjy+cZ+p+S/DAVSr23jcqshIyO
+         I8V9KvdKspWN6tyaTP7S1cc5Bcq2OEeDF3bWKTdnKao4j1Y1HFD115HfMt7u7vR0pzPs
+         pAQ4mOCw9pEFMvTi10WwSto4RtOfATg9gi302Yx/Cf8FI1XPgJZXFRtzbqQRMDgiQ2Ke
+         N3qYp9YAot091QZXbBn+N1vg/EUDyK/d4mket6eISdoTjP9eZFWbiEakLhoxrY2qR1Ex
+         1ON1i4+Gj10VQnjhs6wQv1fg0zSwswKte1hO6mjQ4FP+YVoBRHRTUjB0HG99ipHOehD1
+         2/XQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798535904; x=1799140704;
+        d=1e100.net; s=20260707; t=1798535900; x=1799140700;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sn8/oM+aIco7WMMLT9VEa59k4QDWuXX5boUXgn0/MnY=;
-        b=U9moBplH6X/20/7h5Q/ECZYKHEgq7wNFmeOMrqCGdWMn6rRmUzBtKC0mfL2AIHgOBy
-         HLCqUJx+rVNTq7PdktnBVVlEFuKJWURFyALng3G1eT9nXQkimwi0aVx0piBbe4U3YtCo
-         n3KS6BWPDusKjsbc8x9lkrmiq1OiiTcGygiaYRlTTKTvlO8kZT3egVFmCgAcBVfmz8C3
-         Sl4L8w2tPITMO1atJ3qeO4v+2BXE5iF1UsyHyi36AcQaovEsOGU0wlY5h3v7mrtPzx4S
-         ebg5iD5wSH1kLO9/7Ifb4Si9cFo3nJjDAvxX9uXwiR7ONTHpMsRaf7MzIltSPEJ2JMzK
-         d7Sw==
-X-Forwarded-Encrypted: i=1; AL+hErEpkVLVoJQK5pSl3rg5j+TLrsHlVesDSMePa2SzHmqBDW9jte3plD5Oze9E62ZyYI65c0/smq9bUdxrdeA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGOWtEcNo8TtoIhEfCHM6ZRiYOppBwfLCgeZNf7ALXE34w7abw4
-	t0d2lXvVRfohql+VWBLfsiXthdfzsIaPYHfhe2d7y04ak2/HdmKKmvul
-X-Gm-Gg: AZFdTZcA95pit30qQeUKsf18R8foSncNbpK5P80Qz2PGND661HOzuaRs3ONb22RUIq2
-	Ew3zJL34tn1C15NPIA45LiFnF96I6oVn0y/THVVWr8Rk0NUNJhj5Cc0AyDcrwek/1gFD6y7IP62
-	9jKNaO1eSKCx4kATiaGW83/MhMh7TYuEtLUWPNB6dHC7BKbCl2Ofmktq95uRn+vv4LEeXwuBil/
-	capVy1JnHNkLa5FLWHIIHMXKsks8slvNKdYIa3QjXLrOJiykrFBNhWWIcLfROhRMVsCnVpKgrXK
-	MW1CObzKe0ZB/P0Zp9yuoFkFbu/v1Ijl8NqMzqCwgPuw52suE63Tvga4FBIE42TKz5rcT2o9sT5
-	5YSBm8SPfSC9Ngs4Sb0RxG76ldZOttXCJq58ooI/VWt55MPj+TwWF36seW67jHsNDDX/s1i2iAS
-	0jUxvsC59az1glhBJ5RBJgWml3yF2RoQmRKdTdbsl2nz/xMH4zb9obMb3TnLgIO0I0XJjbAUab4
-	65+HHCH+mA1MFM61r/KyCyHc5wPelS0CAaPjvaWYCeWbS0CyNZtkpQMsMmrdk0pFk1P2XF/4AgR
-	ayKKCxBKaQdKwatomDXb8eSUSL93ntAJBgWb0o6V/IFigRD51i8RB4/vf8E=
-X-Received: by 2002:a05:701a:cc22:20b0:1b5:e9d:c641 with SMTP id a92af1059eb24-1c9b7db27f7mr24751191c88.18.1798535903970;
-        Tue, 29 Dec 2026 01:18:23 -0800 (PST)
+        bh=PbCfKdh/pWDDAZ9cLWY+I3AQPblVOXW7O48ydg4kq9w=;
+        b=UATVe1NYdvn42x+nzKWuiIi5c97Jpy8Hnw9FUjCrPfUMlnav+y6QXZJ7K9KrdUZbnt
+         tkCSSTdTYX+sy5FA9YGMjZK2BHSCmspTYSp3qCNe/TqYtt8zjs/xoIunWwhL4Gg3xXMk
+         q+flxRnvfdczNMtAjVgrkYe7lCazoqygumrjYVV3ebp4ioOtzaObmXQsMKNk3LvLkUpW
+         cxtF9zQu835w0p2iC2EBDU3wRex8m0AYSF+1sm/dne/T6cA24CHSNt0e5JmAaAamRMSk
+         F02OSdhcxKe1b3zN9XadjniMy3tlfSpIYj9BCtv01YmYRamrZyd8ezOc695GBHMSXAmP
+         SPXQ==
+X-Forwarded-Encrypted: i=1; AL+hErGTGGp9L7TKqpuWLyh1w5N9F9snGcMkE5x//wFw5XH1Q4NPs1jOoqF7XZ6e+56YQhHchtEGcW9ve/L48CQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHqCmpq5QpLOLlGNSQZdRAUH5ZgqBKuO5nhWwIhx3/GaAuAVMug
+	tbfMeqdvJizoyapNuJ/PGFPV/LXn9RxUMzs0EfXNc2E0BAUPZvay8NdA
+X-Gm-Gg: AZFdTZeDqKC7xcxvpcVHtzhU6kKd62eevJaGi3dBOqN57vAunFi4oa6FGT8sSb74Lub
+	4UaXcImidAFd3xS97ME/+df3mFP0t/0aUfvs/FrxpgpdsmMQ36TyZ/9biBVH5vNwGwTQ+wE9zNJ
+	7k/MiE/4Y7T0uSNwM/uhDik7sI8LyVvMFWczcloMAsbEV54QA2yrfyG20VpwKnRKxbkBY9jtORM
+	/yuw38MOr7ljxOqR3n7yXD/KnRp952tXoAV6yKt0eBdnehFh6g/V8LwjWkd9eBlMAcI3oDvQpDa
+	uTpHTeU9czdzFSyyFpw1aMm99V2UDBPMU9nEd7lCSFrz8j/56LPxjh7W/VNgvoU0JgZRZYFpTXH
+	VYzQc0YanMsHRH3tb9pA8hGoJE2AR0c+/PPGIyhOHEF4HIee47J/ez19EZODGutAo3u3C/6VHKu
+	s7viO7zJ2NCQh0CJgwM8kGUgifs0DuDxG2BMqjLxCDJeEh5H2yBaBntIZ/n/uAUNEsU/xQz1oPE
+	kmkUFTMsSpJ49zsXunArD6D34akksHQqYnxI68LLpRk0+6qCrXgf2KhV7OVaDaVIHvSSq2bhVBN
+	uoF0lAPqmeQC7Gi0JGm+dJWMI8eEnJOp3+EsyecZkRUTSBNtUb4MGl9w1Z1G
+X-Received: by 2002:a05:701a:cbe2:20b0:168:3243:c937 with SMTP id a92af1059eb24-1c9b8186998mr20372718c88.16.1798535899744;
+        Tue, 29 Dec 2026 01:18:19 -0800 (PST)
 Received: from predatorphn1671 ([124.123.83.182])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm88894516c88.14.2026.12.29.01.18.20
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm88894516c88.14.2026.12.29.01.18.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 01:18:23 -0800 (PST)
+        Tue, 29 Dec 2026 01:18:19 -0800 (PST)
 From: Mathesh Velayudan <123v.mathesh@gmail.com>
 To: mchehab@kernel.org,
 	sakari.ailus@linux.intel.com,
@@ -90,9 +90,9 @@ Cc: git@apitzsch.eu,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Mathesh Velayudan <123v.mathesh@gmail.com>
-Subject: [PATCH 3/6] dt-bindings: media: Add OmniVision OV13855 sensor
-Date: Tue, 29 Dec 2026 14:47:20 +0530
-Message-ID: <20261229091725.345469-3-123v.mathesh@gmail.com>
+Subject: [PATCH 2/6] media: i2c: dw9719: Add support for DW9800W
+Date: Tue, 29 Dec 2026 14:47:19 +0530
+Message-ID: <20261229091725.345469-2-123v.mathesh@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261229091725.345469-1-123v.mathesh@gmail.com>
 References: <20261229091725.345469-1-123v.mathesh@gmail.com>
@@ -107,133 +107,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add devicetree bindings for the OmniVision OV13855 13MP CMOS image
-sensor.
+Add support for the Dongwoon DW9800W bi-directional VCM driver, which
+is register-compatible with DW9800K and uses a default VCM switching
+frequency of 0x60.
 
 Signed-off-by: Mathesh Velayudan <123v.mathesh@gmail.com>
 ---
-diff --git a/Documentation/devicetree/bindings/media/i2c/ovti,ov13855.yaml b/Documentation/devicetree/bindings/media/i2c/ovti,ov13855.yaml
-new file mode 100644
-index 000000000000..cefc3ecfbc24
---- /dev/null
-+++ b/Documentation/devicetree/bindings/media/i2c/ovti,ov13855.yaml
-@@ -0,0 +1,118 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+# Copyright (c) 2026, Mathesh Velayudan <123v.mathesh@gmail.com>
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/media/i2c/ovti,ov13855.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/media/i2c/dw9719.c b/drivers/media/i2c/dw9719.c
+index 3b7ba88fd67c..a2cb94d8d800 100644
+--- a/drivers/media/i2c/dw9719.c
++++ b/drivers/media/i2c/dw9719.c
+@@ -72,6 +72,13 @@
+ #define DW9800K_MODE_SAC_SHIFT		6
+ #define DW9800K_DEFAULT_VCM_FREQ		0x10
+ 
++/*
++ * The DW9800W is register-compatible with the DW9800K (same INFO/CONTROL/
++ * VCM_CURRENT/STATUS/MODE/VCM_FREQ layout and SAC handling) and differs in
++ * its default VCM switching frequency.
++ */
++#define DW9800W_DEFAULT_VCM_FREQ		0x60
 +
-+title: OmniVision OV13855 CMOS Sensor
-+
-+maintainers:
-+  - Mathesh Velayudan <123v.mathesh@gmail.com>
-+
-+allOf:
-+  - $ref: /schemas/media/video-interface-devices.yaml#
-+
-+description: |
-+  The OmniVision OV13855 is a 13-megapixel CMOS image sensor that delivers
-+  4224x3136 at reduced frame rates. It provides full-frame, sub-sampled and
-+  windowed 10-bit MIPI CSI-2 images (up to 4 data lanes) via the Serial
-+  Camera Control Bus (SCCB / I2C) interface.
-+
-+properties:
-+  compatible:
-+    const: ovti,ov13855
-+
-+  reg:
-+    maxItems: 1
-+
-+  clocks:
-+    description:
-+      System input clock (aka XVCLK / MCLK) provided by the SoC.
-+    maxItems: 1
-+
-+  clock-frequency:
-+    description:
-+      Frequency of the xvclk clock in Hertz.
-+
-+  avdd-supply:
-+    description:
-+      Analog voltage supply, 2.8 volts.
-+
-+  dvdd-supply:
-+    description:
-+      Digital core voltage supply, 1.2 volts.
-+
-+  dovdd-supply:
-+    description:
-+      Digital I/O voltage supply, 1.8 volts.
-+
-+  reset-gpios:
-+    description:
-+      Phandle and specifier for the GPIO controlling sensor reset (XSHUTDN,
-+      physically active low).
-+    maxItems: 1
-+
-+  pwdn-gpios:
-+    description:
-+      Phandle and specifier for the GPIO controlling sensor power-down /
-+      standby. Optional; when absent the sensor is taken out of standby via
-+      the mode_select register.
-+    maxItems: 1
-+
-+  port:
-+    $ref: /schemas/graph.yaml#/$defs/port-base
-+    additionalProperties: false
-+
-+    properties:
-+      endpoint:
-+        $ref: /schemas/media/video-interfaces.yaml#
-+        unevaluatedProperties: false
-+
-+        properties:
-+          data-lanes:
-+            minItems: 1
-+            maxItems: 4
-+
-+          link-frequencies: true
-+
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - avdd-supply
-+  - dvdd-supply
-+  - dovdd-supply
-+  - port
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/clock/qcom,gcc-msm8953.h>
-+    #include <dt-bindings/gpio/gpio.h>
-+
-+    &cci_i2c0 {
-+        camera-sensor@10 {
-+            compatible = "ovti,ov13855";
-+            reg = <0x10>;
-+
-+            clocks = <&gcc GCC_CAMSS_MCLK2_CLK>;
-+            clock-frequency = <24000000>;
-+
-+            reset-gpios = <&tlmm 129 GPIO_ACTIVE_LOW>;
-+
-+            avdd-supply = <&avdd_cam_rear>;
-+            dvdd-supply = <&pm8953_l2>;
-+            dovdd-supply = <&pm8953_l6>;
-+
-+            port {
-+                rear_cam_ep: endpoint {
-+                    data-lanes = <0 1 2 3>;
-+                    remote-endpoint = <&csiphy1_ep>;
-+                    link-frequencies = /bits/ 64 <550000000 275000000>;
-+                };
-+            };
-+        };
-+    };
-+...
-\ No newline at end of file
+ #define to_dw9719_device(x) container_of(x, struct dw9719_device, sd)
+ 
+ enum dw9719_model {
+@@ -79,6 +86,7 @@ enum dw9719_model {
+ 	DW9719,
+ 	DW9761,
+ 	DW9800K,
++	DW9800W,
+ };
+ 
+ struct dw9719_device {
+@@ -144,6 +152,10 @@ static int dw9719_power_up(struct dw9719_device *dw9719, bool detect)
+ 			dw9719->sac_mode = DW9800K_DEFAULT_SAC;
+ 			dw9719->vcm_freq = DW9800K_DEFAULT_VCM_FREQ;
+ 			goto props;
++		case DW9800W:
++			dw9719->sac_mode = DW9800K_DEFAULT_SAC;
++			dw9719->vcm_freq = DW9800W_DEFAULT_VCM_FREQ;
++			goto props;
+ 		default:
+ 			break;
+ 		}
+@@ -189,6 +201,7 @@ static int dw9719_power_up(struct dw9719_device *dw9719, bool detect)
+ 
+ 	switch (dw9719->model) {
+ 	case DW9800K:
++	case DW9800W:
+ 		cci_write(dw9719->regmap, DW9719_CONTROL, DW9719_ENABLE_RINGING, &ret);
+ 		cci_write(dw9719->regmap, DW9719_MODE,
+ 			  dw9719->sac_mode << DW9800K_MODE_SAC_SHIFT, &ret);
+@@ -444,6 +457,7 @@ static const struct i2c_device_id dw9719_id_table[] = {
+ 	{ .name = "dw9719", .driver_data = (kernel_ulong_t)DW9719 },
+ 	{ .name = "dw9761", .driver_data = (kernel_ulong_t)DW9761 },
+ 	{ .name = "dw9800k", .driver_data = (kernel_ulong_t)DW9800K },
++	{ .name = "dw9800w", .driver_data = (kernel_ulong_t)DW9800W },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(i2c, dw9719_id_table);
+@@ -453,6 +467,7 @@ static const struct of_device_id dw9719_of_table[] = {
+ 	{ .compatible = "dongwoon,dw9719", .data = (const void *)DW9719 },
+ 	{ .compatible = "dongwoon,dw9761", .data = (const void *)DW9761 },
+ 	{ .compatible = "dongwoon,dw9800k", .data = (const void *)DW9800K },
++	{ .compatible = "dongwoon,dw9800w", .data = (const void *)DW9800W },
+ 	{ }
+ };
+ MODULE_DEVICE_TABLE(of, dw9719_of_table);
