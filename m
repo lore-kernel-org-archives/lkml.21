@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=49.128.194.67
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798654611;
-	b=2p4aFKjsOjxPYcCT80CDhfdXwal+aXVrknwrP9tjSpS1HNqFTkHFgMSJCwWIVqPut5zW
-	 pbDpEOAosCaNYtXtgdqlGGvyn46ZEYOfYpxqUdLdVsRDX/V761qFfV6Fc9nytQiUZx3BW
-	 V55xR9rGaxROXvAEi60XyiGOuX68YfqVEnHMG/xv7c48b6JDojF+IN6Hc0wWszSAueO3P
-	 578hOVMcY8cU42qG5i9GBjFSkXAukV37zBkn5KtxyXKU+weHbGFunjHqN0N0Az4DHt14o
-	 fd98khiBR4JUaALjgBr8dmnTuO1v0aLuk1gljW/2rraCe4ToNofgezZ1aOMXSXe18QA==
+	t=1798654608;
+	b=rc8URBYKtZ0SFQ+BfDJW8e2NFKo0IT4C38R3zXyOA8ya0v+L7dqLMu85IpTSkZykxXlX
+	 rerLwhGvc9OSlAoSYoNyxAJ6rzfkzsaDfrIG6noY4XXKj8/0hkm/IY7N2EbWrB3FyBzPe
+	 7+av8xlfQws5wO/F7EYZ+EISiJ2ZQPGAeBGj4+Evvtn4YvJ5t/Fdl/2qmOLSimAT3Bk6B
+	 4rEo1rHIrzd4Mbcc5P7usl0Ni9o/JIV5dAY4EKcNxJcKSygAUGUvkvJa43GXaDmCHaIQU
+	 e5j+JyCRz13RmYwdWaDCkUNVDqD1f0KAn4PaKeh4+EwRxaAz7NqkqaXE4LFeMwN943A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798654611;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798654608;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=kptvX166f60F7XV5+ZYsA6805EWcwQArH6X1tCap7Sg=;
-	b=3A8a5sAJwMZhJrHMcBWGJDy6Jnd8By/Y39o8O3g5cjLz1dm2PgXLH9WbygswjU3HRpxh
-	 2TXESedkxXkRykW27cyj0EW6wzWCYArOA3k43hsN1MhpZi01xwCtnuWQpRlC+FzCg964Z
-	 8tTGByL89beWVJt4J+TjtvIK/hohPSwddTV7baeHtAPMqp8STpB5/Tltw7unxp45bBEAv
-	 Z2xXgiMmWukdvjU1sibKuXExZEBO7FyDJ/thyfpX2loJv4trJh4u6YqTb7bDeFt+zG6T4
-	 A6xW4pkpmF/9WHqq8x+pNiaBIHaHljWSPC7IV9t9Rx/IP9rc3Q+Z5+1ME5npVdLbI7g==
+	bh=HAXJKxs5j7xqHY3F4aFtPlOpHVvUTq/zDpqb3gIKzRA=;
+	b=uf/z2rDIrzVpxE9K8CMQKdhmacfRp3bgpUYo6acLQp1mUPSX/3xLzM3NSDEx0HGvhdTH
+	 FDCbmkT2J4hs8iSf3vBwZRGhAYjdIm2zJPFkXn3ZE5FFtnXh1gwJ61upH3nmOWwUK+rvI
+	 dTo7DDR7ydnOmRWXIeJrszCOXlkEminxgaNNLjtccfQMwvZwxF+VZsQDIB0mU++QDIimA
+	 rCDv6+3JNkfFg/DyGyqb0GYDNIc9lJC+hnVv+dDyae6iA6kUOmONCNolxnILg4jAWKPN7
+	 mvx3aTgatb745MEtEAMWuLXDzieLSJNzW+Zr49ZeuQNoRjs8cMADbnpE9j3pA5xzVxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ucgroup.io;
 	spf=pass smtp.mailfrom=ucgroup.io;
-	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=ed25519-sha256 header.s=v1-ed25519-20260727 header.b=04puoNsg;
-	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=rsa-sha256 header.s=v1-rsa-20260727 header.b=Y1ATLsMl;
+	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=ed25519-sha256 header.s=v1-ed25519-20260727 header.b=BVgnUH0V;
+	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=rsa-sha256 header.s=v1-rsa-20260727 header.b="BH/HPy74";
 	arc=none smtp.remote-ip=49.128.194.67
 Received: from starwalt.ucgroup.io (starwalt.ucgroup.io [49.128.194.67])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19D3C606A692;
-	Wed, 30 Dec 2026 18:16:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19D3C606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD778606A31F;
+	Wed, 30 Dec 2026 18:16:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD778606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ucgroup.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ucgroup.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=ed25519-sha256 header.s=v1-ed25519-20260727 header.b=04puoNsg;
-	dkim=pass (2048-bit key) header.d=ucgroup.io header.i=@ucgroup.io header.a=rsa-sha256 header.s=v1-rsa-20260727 header.b=Y1ATLsMl
+	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=ed25519-sha256 header.s=v1-ed25519-20260727 header.b=BVgnUH0V;
+	dkim=pass (2048-bit key) header.d=ucgroup.io header.i=@ucgroup.io header.a=rsa-sha256 header.s=v1-rsa-20260727 header.b=BH/HPy74
 DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20260727; d=ucgroup.io; c=relaxed/relaxed; r=y;
-	h=Message-ID:Date:Subject:To:From; t=1798654602; bh=kptvX166f60F7XV5+ZYsA68
-	05EWcwQArH6X1tCap7Sg=; b=04puoNsgHNWqcdHFqea/lIW7mAlYC4o97cz2SGkFK4DFu3z8RQ
-	x84occ5MPr50IQpsIddLIkAGGqCnRiEkysBQ==;
+	h=Message-ID:Date:Subject:To:From; t=1798654606; bh=HAXJKxs5j7xqHY3F4aFtPlO
+	pHVvUTq/zDpqb3gIKzRA=; b=BVgnUH0VkauBvl92B9PG/cCEQlEGg4Wgig9LOZzwIcgAU355rU
+	KCopXwGQfOkPu/NReL8a8pr5P+osbkPoN6DQ==;
 DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20260727; d=ucgroup.io; c=relaxed/relaxed; r=y;
-	h=Message-ID:Date:Subject:To:From; t=1798654602; bh=kptvX166f60F7XV5+ZYsA68
-	05EWcwQArH6X1tCap7Sg=; b=Y1ATLsMl+LIeK59jUtanijtNBZPEWk+0YVI57/OShWx/fC2Vmh
-	3GiUN3LD60dupEJJeQUu7qtlyyeu38o5MlL4LlovVksF3qoFA3UAVeMG+DWg6NPVoFx7gIuQdlu
-	mkq/c84sQ26NBop3yRWDQ7pqREq/MuOF/3jWI250ACgzWTizRSyTOxWjKD/EmMjBiHmX4AVdP6K
-	/Afbny7MFWJ6MosSV829HSrZ8XMvcofB23IVPJm6KMuec9MDQks0t0X9rlVA/y0TgH8TlxC5hWS
-	zSFXBEG7zxjuJ0vpOfinoqHnPMBanItKIILT2TjStry3Rqe5iXNFj2/Zj8QllqwbpPw==;
+	h=Message-ID:Date:Subject:To:From; t=1798654606; bh=HAXJKxs5j7xqHY3F4aFtPlO
+	pHVvUTq/zDpqb3gIKzRA=; b=BH/HPy74ILiYRNOgat7PYcfl7rZa4XOblAYWWI6Or6iSwXNMAx
+	YZ7yE+Wk0wzleyOwOF/srBCzmiCvfvWpGBgU1Tbvk9ZeEVo3wIF5Yg2zgaQi7o3cFwOAPDzGlwT
+	fq0TlVHVmxdlCQLFAqTNln6lamyqqmsnsHDvYraS/pvEIMJMzJMyVXUrI1ThEEJ8UFB4UHSEK4X
+	IYPdz9QcUHWDweKNmGlIHhvhxKz/0mBRGtzLmjc6tZx6YF7af3Bhx9k4NpWHqgp4sFHaHtOubE0
+	fiaTbYleGdkMn04k+DWdhsnNrbJ244FCumn4K81rGzEG8Db5iTSwG6T0o84ZIOXKjiA==;
 From: Bongjin Jeong <raum.jeong@ucgroup.io>
 To: Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
 	Liam Girdwood <lgirdwood@gmail.com>,
@@ -55,9 +55,9 @@ To: Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
 	Bartosz Golaszewski <brgl@kernel.org>
 Cc: linux-kernel@vger.kernel.org,
 	linux-gpio@vger.kernel.org
-Subject: [PATCH v2 4/7] regulator: adp5055: Return -EINVAL for a bad dvs-limit-lower value
-Date: Thu, 31 Dec 2026 03:16:08 +0900
-Message-ID: <20261230181612.669-5-raum.jeong@ucgroup.io>
+Subject: [PATCH v2 5/7] regulator: tps65185: Fix double put of the vcom-ctrl GPIO
+Date: Thu, 31 Dec 2026 03:16:09 +0900
+Message-ID: <20261230181612.669-6-raum.jeong@ucgroup.io>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261230181612.669-1-raum.jeong@ucgroup.io>
 References: <20261230181612.669-1-raum.jeong@ucgroup.io>
@@ -72,30 +72,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When adi,dvs-limit-lower-microvolt is out of range,
-adp5055_of_parse_cb() passes the value of the property to
-dev_err_probe() as the error code and returns it. Return -EINVAL, as
-the check of the upper limit does.
+The driver gets the vcom-ctrl GPIO with devm_gpiod_get_optional() and
+hands it to the regulator core in config.ena_gpiod. The core takes over
+the descriptor and puts it when the regulator is unregistered, and
+devres then puts it a second time. Each unbind drops one reference too
+many on the GPIO device.
 
-Fixes: 147b2a96f24e ("regulator: adp5055: Add driver for adp5055")
+With the GPIO on a gpio-sim chip, KASAN reports the freed device after
+a few unbind/bind cycles:
+
+  BUG: KASAN: slab-use-after-free in __device_links_no_driver+0x182/0x279
+
+Get the GPIO without devm instead. If probe fails before the VCOM
+regulator is registered, the descriptor is put when probe returns. From
+the call of devm_regulator_register() on, the regulator core puts it,
+also when the registration fails. The GPIO is requested at the same
+point of probe as before.
+
+Reproduced and tested on User Mode Linux with an emulated TPS65185, not
+on hardware.
+
+Fixes: b0fc1e770194 ("regulator: Add TPS65185 driver")
 Signed-off-by: Bongjin Jeong <raum.jeong@ucgroup.io>
 ---
- drivers/regulator/adp5055-regulator.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/regulator/adp5055-regulator.c b/drivers/regulator/adp5055-regulator.c
-index 9f4b359e1..f7426949c 100644
---- a/drivers/regulator/adp5055-regulator.c
-+++ b/drivers/regulator/adp5055-regulator.c
-@@ -229,7 +229,7 @@ static int adp5055_of_parse_cb(struct device_node *np,
- 		adp5055->dvs_limit_lower[id] = pval;
+Notes:
+    Changes in v2:
+    - Do not add a caller of devm_gpiod_unhinge(), which is deprecated. Get
+      the GPIO without devm and hold it with __free(gpiod_put) until it is
+      handed to the regulator core.
+    - Drop the vcom_ctrl_gpio member, it was only used in probe.
+    - Also tested: probe failing before VCOM is registered, registration of
+      VCOM failing, and no vcom-ctrl-gpios.
+
+ drivers/regulator/tps65185.c | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/regulator/tps65185.c b/drivers/regulator/tps65185.c
+index 33728e764..103d44736 100644
+--- a/drivers/regulator/tps65185.c
++++ b/drivers/regulator/tps65185.c
+@@ -45,7 +45,6 @@ struct tps65185_data {
+ 	struct regmap *regmap;
+ 	struct gpio_desc *pgood_gpio;
+ 	struct gpio_desc *pwrup_gpio;
+-	struct gpio_desc *vcom_ctrl_gpio;
+ 	struct gpio_desc *wakeup_gpio;
+ 	struct completion pgood_completion;
+ 	int pgood_irq;
+@@ -365,10 +364,15 @@ static int tps65185_probe(struct i2c_client *client)
+ 				     PTR_ERR(data->wakeup_gpio),
+ 				     "failed to get wakeup gpio\n");
  
- 	if (adp5055->dvs_limit_lower[id] > -10500 || adp5055->dvs_limit_lower[id] < -190500)
--		return dev_err_probe(config->dev, adp5055->dvs_limit_lower[id],
-+		return dev_err_probe(config->dev, -EINVAL,
- 			"Out of range - dvs-limit-lower-microvolt value.");
+-	data->vcom_ctrl_gpio = devm_gpiod_get_optional(&client->dev, "vcom-ctrl", GPIOD_OUT_LOW);
+-	if (IS_ERR(data->vcom_ctrl_gpio))
+-		return dev_err_probe(&client->dev,
+-				     PTR_ERR(data->vcom_ctrl_gpio),
++	/*
++	 * Not devm: the regulator core takes over the descriptor when the
++	 * VCOM regulator is registered. Until then it is put when probe
++	 * returns.
++	 */
++	struct gpio_desc *vcom_ctrl_gpio __free(gpiod_put) =
++		gpiod_get_optional(&client->dev, "vcom-ctrl", GPIOD_OUT_LOW);
++	if (IS_ERR(vcom_ctrl_gpio))
++		return dev_err_probe(&client->dev, PTR_ERR(vcom_ctrl_gpio),
+ 				     "failed to get vcm ctrl gpio\n");
  
- 	for (i = 0; i < 4; i++) {
+ 	ret = devm_regulator_get_enable(&client->dev, "vin");
+@@ -421,7 +425,8 @@ static int tps65185_probe(struct i2c_client *client)
+ 					     regulators[i].name);
+ 	}
+ 
+-	config.ena_gpiod = data->vcom_ctrl_gpio;
++	/* From here the regulator core puts the GPIO, also on failure. */
++	config.ena_gpiod = no_free_ptr(vcom_ctrl_gpio);
+ 	rdev = devm_regulator_register(&client->dev, &vcom_regulator_desc, &config);
+ 	if (IS_ERR(rdev))
+ 		return dev_err_probe(&client->dev, PTR_ERR(rdev),
 -- 
 2.43.0
 
