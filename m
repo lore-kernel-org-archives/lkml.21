@@ -1,91 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659154;
-	b=pHG3xrZ0qeqDX7qA/JBdnXZf2hCtZbEMlrT4jqRoo9YRkiautEGHI4ZEEI7M2A09Lacs
-	 m9gS+T9fElSrmZMsxG+Dsxal3t3KMedW5epoVMH7l3RDkIksoNxZSnQZaBg7txrDXVFDD
-	 zy4r/03uPnSD2Re2CGirYFm9rUtkveaMOw0SDeogMTroGVBR+6rhYPT7O0nXhqdMs7ZNX
-	 QJdgAWVLTfscHtNU9LqsFPfNlppA+EyhWJQaCcN6tMqvqh4lDMyDXipOhlrlSrvgWaWDI
-	 EczynKf/G2SfwV+5d0SFo4kCRXAtPAlzTcdykemG/u/FfE6CgWaQ0IJ13pdwq8XaajA==
+	t=1798659166;
+	b=EKvBDsMnPQenAPqTvpkQP6jPwdHl2UNF6DXBklm5Hw0FZgapRZcfSD0dNCNtZ5dKDzQK
+	 vYFsvl76tGaDalbWztayBKtesQSN1KWpge31KWPN3Ewqm9Es6rlowns/JeqUThnMDQ+Bs
+	 IbR1gKvEyS5cUzlR19alhZg+nEN3W3UVtJWeVNSyjGe2FfSxo7/wbY0XXeMDhjLCDjBV5
+	 7ITSaUiX3+Us1QqtKZAspqKliY3vBtRs4R/HEFGGbo6il+b5RBHN5HBwlBQkqmenJ5X6l
+	 AlO7TfEMqEyxkVgUNYOdz7UsyWkrlxBuHWW7YAM6++8RPmLc+tBDSAC6W06ZbmRPevA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659154;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659166;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zOuUR9SlKKCu001r3FHorZUWJisRBqMHbdFWjbd/QTU=;
-	b=Pq1WYdnurNRkrEZ7WrcBOzNbeMj+tJSpFYffFUonUHJ0pRdvLITFgPB0FjKFLtWafLjq
-	 u1rgwSS3gN7fo+4/OnnUG2N9u6UFQtXtNyHj95R5YcCN5rlNtjn9B8Ut7hiFramD7NHyH
-	 ARRDlotTCC8S+Ar2nE9V2+eFBc0OOaufFNjRADxrH8iRI2VlGXxHUlQB8aJASERlnGcPO
-	 dYImr5RS7KH58Rojj3Ii/lnGbMV3ubKQa4XIk5uSWD7zhzHmF0NE1IRat8l9sI8Ug2Zrz
-	 zvQbX3/6TFP5rjmTCUNUdMglG1pKQ1Mt2/zt13AZ3nW9hRcgMRkKL4pYvDcai1tgX3Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=FvSjVyPMU2WGBoMkDqt1nujiFlAk/cC6d7hwUQiKWHo=;
+	b=OfuAlVSNXG93RUOHCE8HqvUKwCQkvJOivhRqsmRCo+tN9ASJp0IMQHFcLeItdv1IrLYP
+	 JrtPZHjhOIkhGGLUYhFd9GMAvooZMiozpoc7+0wpqZq9SMsqLMz7rBWwPhDMh9xJKj/7e
+	 cYVbhu5NPBNKOGhEBNjsHrKS+tBAWUokdBJZ/tG4tLF7s2GkK4m2mBptBVk2rrRrIaJVq
+	 UQHgJYH0lvkvwUwZHL3pkHU3rDEPJBww4uR7+K7AKnBnF5f53iwqWQJhvnD9a78o8RsRO
+	 BJu+yuEd7Jf8CIToN4B+ZiCMHEtERJkZbeDvXVtzFm5cvgjFFWmthM4/DOQpNfPpT8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gfPpCOcW;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="tjbIh6l/";
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CED5D606A683
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 19:32:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CED5D606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 236B0606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 19:32:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 236B0606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gfPpCOcW
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f74b3a1c2bso51289475ad.1
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 11:32:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tjbIh6l/
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f5a03b2257so45486855ad.2
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 11:32:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798659153; x=1799263953; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zOuUR9SlKKCu001r3FHorZUWJisRBqMHbdFWjbd/QTU=;
-        b=gfPpCOcW4MONbrsFnXFFXHkXjKHLfb6n4cZylYWGN1EU5SaVkXQbBiEyNL1CAS/6Jk
-         GNrt7gP8kZnkmBkSAQkeb2WB2Q+johe8PTlORMbvgy5v4POMbkFXs6CHE4f90Qy/i+QO
-         +TGnMYaNQiLeeNegASHsjnknOlVodflZA8wr3jLARdEs45iZnpkppR9/d4FcpnEVHicu
-         2ZCLx1AGkVErBtxSsESqrlK2tbuTx7a5Gbas4j/EyVWso7t2kCK9mBPH4Ftx0Clpe9xH
-         IMx2HvuGXv0JPsCGsjxKw9P0gxuaZWeKoyfSv0ULkkNILeNWE1rYBrHJXqXO0XRnMiZ2
-         rHog==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798659153; x=1799263953;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798659165; x=1799263965; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zOuUR9SlKKCu001r3FHorZUWJisRBqMHbdFWjbd/QTU=;
-        b=T3RcWMz0bBjot52/QqUSALrJwMOPPQLsZd838jhya4QpHffBUBAYjAdSQyJQOodk9/
-         zOrNjby7yS5/2oYCoP+m9llROG6Y22XvlXL96T4x1yWORnKJB+q60VAwEmitbgr6eLY/
-         n0fgt8RCPqwLBdeAYJmZWcxEqhPlSLh/k+daOtxNycYT6kqKTT8nM/M3/YudF+BZAGiH
-         2srpBDgPWoDdcFDfAcQFdpqCAbkgcXfjMu4qOgTSwFFRqsf36cEJbMsym8v9dEOXWeRJ
-         8fLqPTbXpHqhYocMvzrzmVGBle0jDEHYgINofgd5rkjlaDLvj2om8RhvD61fwCWKPuYx
-         OKpA==
-X-Forwarded-Encrypted: i=1; AL+hErHFsqMOWpOONM6CPL23cLGYjWLyWzPM4T8beoHqJ1n1fJ237ir4QMl8D1JtIZKgronqP5LUC2BbJYqr+p4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGebhce4c6GBi8f63lZtfrZ0NrOo57JsVSaF0nUtTS3T7xsso/w
-	rYNRwZ2KCwsdDusIPPELWSuTCCgPdR8Mx0lwJOMPRG7oJIOKLIbgHbNH
-X-Gm-Gg: AZFdTZfQkUGI7AejFOmPsCQFKupo0DNjXntpomj7SG6l2o4w9hfaB+IbAQMix4mHBhh
-	10csBygptfuZOeimI7V0W1XuDdiGOIWjfBTRxoJvs3gccHcsflfHiFAqPJVUNLkhONmCf5kaeoq
-	x6U7uiU63P/3Wx2EjOjh5H5fZmIjT91UKfKzDuACo5KoFpWdpRjcny/9m9jRSfie+fJWXt1Yqn1
-	wgeCNmbVFXp/zyx8uYuGXQAKbX22JGvGEZABstAIZzNEACsxoQdfmDlkL0jJerWuoUjHA2lLz6s
-	AG23k3648B+yPU+DwewQOtgf4TpSn0++kA62uHeKQbrjNEoGwF9mK7AGRBX93YtCE7IWlf/jr56
-	nbzX76xDYaZnSxERj1+C8qKZQ/flnAUpNaDqXtWzfuuwH4rx/NI9HMlmJO86bl15rKQnrrkEEzO
-	TQnNw7tXVj0klzkpUpX8+V5P4H3P5un0B7O2vh8W4WGJEevNYl2Ru0rKF9ZB2PHryAbLcPy8NDY
-	NyCfa1bdleZUTX01ZC3pQ86J14bs8K7F4dP9OSKFTPAW8kFIpXGXMkIVkTtAU3EpyRXslMqzUPH
-	n6DcBITWh3neyDdqJjbCUVgZ9vatw+RdGG1QsgCYW4Qi0Nh2Z0T0zog7gHY=
-X-Received: by 2002:a17:903:4b24:b0:2f8:2a9f:c28a with SMTP id d9443c01a7336-2f82a9fd624mr70731055ad.43.1798659152880;
-        Wed, 30 Dec 2026 11:32:32 -0800 (PST)
+        bh=FvSjVyPMU2WGBoMkDqt1nujiFlAk/cC6d7hwUQiKWHo=;
+        b=tjbIh6l/iTKR9MNlPEELaaYj14tgkiMMUEU3KP62+My4nBVfmJh6gGa8HnnlI8B1y9
+         BWSdXPKR2U3CTLXTyRx/5IaIRZyfAq4l4MMrf3R7B3Vq11dDejPQtRyD1TKzHjwp4Ic2
+         0MJCQxPYiGrdMySY3knVY8Z2IRia6d5YYR8lT7yu2i+bugg583kzAhC+TfVj8V47dJzK
+         B6DFdPTHNMRb2m9pfRUEC+EGVejTAyZZLN/6NiN/YSLstbHBkpYJcMl3vWr8myS4xIsL
+         IBgSV9F+c6HNxcPmaiVNERMTJCK4CoziN8NN9OCbhj7JJJTmKCYjQAh+2P1fpAEC6mzA
+         8UsA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798659165; x=1799263965;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FvSjVyPMU2WGBoMkDqt1nujiFlAk/cC6d7hwUQiKWHo=;
+        b=VNvLDr/hsAGmC3LGFfvapwl+yB8q7PeAeoTko6f4GaI75R9TtH9EXaZy9Kn7yUy7Ev
+         5lO6N1eDHya9QKmJTLtdpTTPof2NcaayVf2eg96RRZwgMGMpQfhBd/zzf072JlIYSZZ8
+         v1Wx12kq9lOB4DKcmZBV+XcWFLQHJLjCWph5XoyF2+FjwvmtdUTIEhe/Tcm9cbPdLqPb
+         KWXyQHVpRpyvZTfnkhQ2CXHaJT4AvvTZ1VzCBO8dMWxF5A35MlgzCHngacbQ5TfnPzXU
+         a96SYa1kj3wwlNzL0Rx21M/Pzju28qkTTop/OaYn6C77Rh/iP6ltioLJ+bKNqO0N895H
+         L3nQ==
+X-Forwarded-Encrypted: i=1; AL+hErFQu9q9MyHd8ItouIFL9CKqGhWL91YspM2fX1863JK3iMW6YVHghTr6FUGPnETd207ASfTijFGwMOhWAK0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFXTdLH61BZ6tyuiB7nQgY131y5AsylsIhocwh/os3JOIILkLgr
+	XE40EtxrXBqBE13zdcOokIdBFVZF0UHSF3mtLNu+jk5p7Fl4t/OkbelF
+X-Gm-Gg: AZFdTZf4zC4L7svPQc5aH0d/zp1OvKqXzn0SvFUzlUj+9atMF4RYvXOUZ3EiWbFVvmM
+	hdBFDW/UxEn8gd8iESRzhlys8/gnbbV68IGcW3xhejc6PCdcRHNW4sLliRo2OSH9AGxjqHb4S60
+	qISS0Wd3zs4sXQI5mkP4ywM/8XAI4ccgeKH4xmSMfT4e25XWMrBODZJlc5Ur+Ylv8cSSxXzDE5E
+	fp40zoH0RbGE5//wNMtb+KRA8Y7m1qmRhFXwaMmHHMravKmH0fk1ka8DgT86kxP9LNV0K5k7G8n
+	YtBQSKouPtBMumAVdtTetHfuVov1QovcvWMunWM4dfkT7VuSCzdGn2xrFANlVs5GYmfOjwOIiXW
+	yXyGiUPpMX1rMCs/5c/2urBvtp4RQpJkfhmp6uRFTvDCw235cJqvDTrfAxfB3T0Mdg0gwXJNd8X
+	lk1VSYCA0Pedem9xKeuz3ibd5eHTnzOtHWVi1USdVvFZLOikWY2UVhUPc8hYNbxtwr/NsO3Hcu+
+	QFuY2keJN0HJ7/2vFVd/7zVC/BuRXIhPDi0+nDRjLHGfLgSGvq6ICih6VBNGlFseOKiyB6VL3IE
+	xVgsLoqYnw17wD/YhaZoRh0qsO+zaz9LuD1aerKlJ77TdIpAUaLHv0EK7/Y=
+X-Received: by 2002:a17:902:cf42:b0:2f7:2723:667d with SMTP id d9443c01a7336-2f77237525cmr205698495ad.38.1798659165458;
+        Wed, 30 Dec 2026 11:32:45 -0800 (PST)
 Received: from Arvin-PC.lan ([2001:56a:7f05:d500:970f:9522:a715:8755])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f69fa6a9f6sm221637325ad.39.2026.12.30.11.32.32
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f69fa6a9f6sm221637325ad.39.2026.12.30.11.32.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 11:32:32 -0800 (PST)
+        Wed, 30 Dec 2026 11:32:45 -0800 (PST)
 From: Arvin Sonuhi <arvin.sonuhi@gmail.com>
 To: linux-media@vger.kernel.org
 Cc: mchehab@kernel.org,
 	hverkuil@kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 0/4] media: cx25840: Improve CX23888 analog capture
-Date: Wed, 30 Dec 2026 13:32:17 -0600
-Message-ID: <20261230193221.23758-1-arvin.sonuhi@gmail.com>
+Subject: [RFC PATCH 1/4] media: cx25840: Preserve CX23888 saturation at initialization
+Date: Wed, 30 Dec 2026 13:32:18 -0600
+Message-ID: <20261230193221.23758-2-arvin.sonuhi@gmail.com>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261230193221.23758-1-arvin.sonuhi@gmail.com>
+References: <20261230193221.23758-1-arvin.sonuhi@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,52 +100,81 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Attempting to record old game consoles and digitize my old Video8 tapes
-with my Hauppauge WinTV-HVR-1255 (model 22111) got me digging into the
-driver after observing how much softer S-Video looked under Linux than
-under Windows.
+On the CX23888, changing saturation from 64 to 63 and back reduces
+color gain. Initialization overwrites both gain registers with 0x82,
+but the control writes 0x80 for the same setting of 64.
 
-Using a set of test patterns generated on a game console, I found four
-issues with the CX23888:
+Use the current control value during initialization so that
+non-default settings also survive a reset. Hold the control lock
+across the write to avoid racing a saturation change. A fixed
+0x80 would still overwrite a non-default value. Replaying the
+whole control handler would also program unrelated video and
+audio controls.
 
-  1. Changing saturation and returning it to its default value
-     reduces color gain.
-  2. Fine horizontal lines lose detail near the bottom of NTSC-M
-     frames.
-  3. Vertical edges appear soft even at the native capture width.
-  4. Color transitions appear about one sample ahead of brightness
-     transitions on both S-Video and composite.
+ChatGPT and Codex helped trace the gain writes and draft the code,
+tests and changelog.
 
-This series addresses each issue separately.
-
-I tested NTSC-M and PAL-B on both inputs, including reduced capture
-sizes and switching between standards. With the patches applied,
-all 448 individually numbered rows of the NTSC-M test pattern were
-captured in order at 720x480.
-
-I tested on Linux 7.3.11 using my separately submitted cx23885
-patch [1] to enable the composite input on model 22111.
-
-As noted in [1], v4l2-compliance stopped at the TV input before
-it could check S-Video or composite. The stock cx23885 driver
-lists a TV input but reports no tuner. My final test kernel
-included local cx23885 fixes for this issue, which I plan to
-submit separately.
-
-Neither change is required to apply this decoder series.
-
-I'd particularly welcome feedback on patch 4. It also affects boards
-that feed baseband TV to the decoder without using DIF. The HVR-1255
-uses DIF for its tuner, so I couldn't test that route.
-
-I ran the hardware tests. I used ChatGPT and Codex extensively, e.g.,
-to compare captures, Linux register dumps and Linux I2C write traces
-and to help write the patches, tests and messages.
-
-[1] https://lore.kernel.org/linux-media/20261227051630.8301-1-arvin.sonuhi@gmail.com/
-
- drivers/media/i2c/cx25840/cx25840-core.c | 44 ++++++++++++++++++++++++++------
+Fixes: ee61cd9f1238 ("[media] cx25840: more cx23888 register address changes")
+Signed-off-by: Arvin Sonuhi <arvin.sonuhi@gmail.com>
+---
+ drivers/media/i2c/cx25840/cx25840-core.c | 18 +++++++++++++-----
  drivers/media/i2c/cx25840/cx25840-core.h |  2 ++
- 2 files changed, 38 insertions(+), 8 deletions(-)
+ 2 files changed, 15 insertions(+), 5 deletions(-)
 
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+diff --git a/drivers/media/i2c/cx25840/cx25840-core.c b/drivers/media/i2c/cx25840/cx25840-core.c
+index ec942082b621..cd9245c2d2d8 100644
+--- a/drivers/media/i2c/cx25840/cx25840-core.c
++++ b/drivers/media/i2c/cx25840/cx25840-core.c
+@@ -881,10 +881,17 @@ static void cx23885_initialize(struct i2c_client *client)
+ 	cx25840_write4(client, 0x414, 0x00107d12);
+ 
+ 	/* Chroma */
+-	if (is_cx23888(state))
+-		cx25840_write4(client, 0x418, 0x1d008282);
+-	else
++	if (is_cx23888(state)) {
++		u32 sat;
++
++		/* Serialize the chroma write with saturation updates. */
++		v4l2_ctrl_lock(state->saturation);
++		sat = state->saturation->cur.val << 1;
++		cx25840_write4(client, 0x418, 0x1d000000 | (sat << 8) | sat);
++		v4l2_ctrl_unlock(state->saturation);
++	} else {
+ 		cx25840_write4(client, 0x420, 0x3d008282);
++	}
+ 
+ 	/*
+ 	 * Aux PLL
+@@ -3986,8 +3993,9 @@ static int cx25840_probe(struct i2c_client *client)
+ 			  V4L2_CID_BRIGHTNESS, 0, 255, 1, 128);
+ 	v4l2_ctrl_new_std(&state->hdl, &cx25840_ctrl_ops,
+ 			  V4L2_CID_CONTRAST, 0, 127, 1, 64);
+-	v4l2_ctrl_new_std(&state->hdl, &cx25840_ctrl_ops,
+-			  V4L2_CID_SATURATION, 0, 127, 1, 64);
++	state->saturation = v4l2_ctrl_new_std(&state->hdl, &cx25840_ctrl_ops,
++					      V4L2_CID_SATURATION,
++					      0, 127, 1, 64);
+ 	v4l2_ctrl_new_std(&state->hdl, &cx25840_ctrl_ops,
+ 			  V4L2_CID_HUE, -128, 127, 1, 0);
+ 	if (!is_cx2583x(state)) {
+diff --git a/drivers/media/i2c/cx25840/cx25840-core.h b/drivers/media/i2c/cx25840/cx25840-core.h
+index 92c2da5b32f7..a0c496ee3541 100644
+--- a/drivers/media/i2c/cx25840/cx25840-core.h
++++ b/drivers/media/i2c/cx25840/cx25840-core.h
+@@ -39,6 +39,7 @@ enum cx25840_media_pads {
+  * @c:			i2c_client struct representing this device
+  * @sd:		our V4L2 sub-device
+  * @hdl:		our V4L2 control handler
++ * @saturation:		video saturation control
+  * @volume:		audio volume V4L2 control (non-cx2583x devices only)
+  * @mute:		audio mute V4L2 control (non-cx2583x devices only)
+  * @pvr150_workaround:	whether we enable workaround for Hauppauge PVR150
+@@ -78,6 +79,7 @@ struct cx25840_state {
+ 	struct i2c_client *c;
+ 	struct v4l2_subdev sd;
+ 	struct v4l2_ctrl_handler hdl;
++	struct v4l2_ctrl *saturation;
+ 	struct {
+ 		/* volume cluster */
+ 		struct v4l2_ctrl *volume;
