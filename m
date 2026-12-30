@@ -1,99 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.143.121.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798609411;
-	b=aJohWWdoOJbKYZA98aFt1vh2NzSzpxf1tN4PiWm6QzhpYkUhXeEe5yAxAQwU8xBR0o/5
-	 3CmNIp9UHdQt7uYReRsu9EJlxVK35SPAkZ42mkOSOwV4LCqGN0zJpgTLTfzZvEqkTeC9+
-	 A/geu5uRdxWzajqrSZ85g9mChhF7FAPsEQilqfK7NCl3unsY+9NKQ7LpT3XQdKRxYR7aq
-	 4m12pH/zAskE6crV1Pje1ux+SSqP2lhgdo2SfqCdx15YGSinlUWPJJHOQbd5FZLqZnTRu
-	 6hUnj3/OdVIV6nqsKkwd2MI/E2aLc7eqApxPHMJbKALelY3fyTzv+hdeCITfsAA74rA==
+	t=1798609502;
+	b=pP5xtaVoAjAn0Eg+nJT/ECuYfLOFjqwY1cElReOjYkzbB1w+YhHYdb5wJbme9aeyyvQ1
+	 QzAi29twH9WN7s40cDN7AyIkv72ChoSU3OnLZXo+e0ybjZUaj4Xgzv1hH1qXSs2XOx84B
+	 PLBDfNs+ZbfZSDD2Hwm1zDXvf2NHCMimUSXrr4kFq2j9R5l8J5RvMrWefL3Cu0e1IIIZ0
+	 dsqwArT9Q47tkCwIBDW6rD3byPLInKxk8U0cs3PDk4sTEGXSXs+0IhzgUC8B/N4oNZlK/
+	 Cq7/TktyVQuRQwqmoi4eWorEzvjWE2d5BrnRZobucs+DrVgnldC9ybtzJyXjVnGNkPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798609411;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=gdXEXoXJd4+XwEGFYLx+9dgL+FFmDYukFIF0+qXfKaQ=;
-	b=DBD64r2xeCfUV8DG79dJFEEMwCGEVyowUQR/5tiDGDz+OwmyyoyQi7OvIvJd9fRz9cNM
-	 tpCs5BkvxqSuN897LZeEEgm35Y2qcrb1NIiry8N/ECdYDd+KDh6ugpdOZMu3nc1+mWy/h
-	 2/pdt+dPf5T4deeJQByF1Wk5W3RU4bwVmHURnQ52BVtdG+KjbyN9U9zvqJJDi3xTMzRjc
-	 GwuXa3TVaocaGMpIeL2VhHmZzXvqS3E1eO/R9s+M1hWQvqlXDDlPL/rxew2QH7k+wuhCl
-	 Jo7I3DClZt21h+W8yuQjDTQK2T/HR2ED+6yIpB0C4ngq0+tvZAfy0qX2K2NpR2DFDdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798609502;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-FangMail-Miltered:X-FangMail-Envelope:
+	 X-FangMail-Bounce-Flag:X-FangMail-Outinfo:X-CLEAN:Message-Id:
+	 X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=xmvnZsIbPlZ4wqGoAgUHic6OCu+yEPTxTEj/idT7H3w=;
+	b=Z0AR/IE7Bgxk8j15HWjidmcYzJiot7UoTG4wxhnOTAPsXBo2+GwjfBj6npI0oaU09TGr
+	 drLkiSRrYJdzqBRE6k0nFGoCwKgWwG+dG6OyoDZYC1TYkyXXDVAQ7CODq73aJSIs0EtUH
+	 bE4W9x63RFLYrxuo6H4vRx4HwPfmAEjyGlYC52RYGixKwmAEkgeP9IkNW2z/6siKjYng3
+	 UT//7YZHHZcRRJGDJfVUXNop6uXSqtrGAILLeJ6yDjOvE5ycF83csZofPdea3yKlLJnXc
+	 RqQT8lE/0mqNDWMcAMjf2bc+a+MGTMpb7f83byLETMoJi++Lt00kfrdFzx1xogcE+6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fpB11Gep;
-	arc=none smtp.remote-ip=74.125.227.137
-Received: from mail-pj2-f9.google.com (mail-pj2-f9.google.com [74.125.227.137])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=isoftstone.com;
+	spf=pass smtp.mailfrom=isoftstone.com;
+	arc=none smtp.remote-ip=219.143.121.9
+Received: from spam.isoftstone.com (smg.isoftstone.com [219.143.121.9])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 538FF606A687
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 05:43:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 538FF606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fpB11Gep
-Received: by mail-pj2-f9.google.com with SMTP id d9443c01a7336-2f72401e697so29169495ad.1
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 21:43:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798609410; x=1799214210; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gdXEXoXJd4+XwEGFYLx+9dgL+FFmDYukFIF0+qXfKaQ=;
-        b=fpB11GepIRciRgoa6kuyXiisIiuxCLZgg0jAqcFwfVkieVyfzohy89IW47ANbzfnjq
-         HZvEPONSksJGJfNH01eXXOJsYdAG7wjy+oin/Gb4EBY2Yf9M94CfG4OfFbYSicvOe0fH
-         R4TYAUxvPOrH/H9Rc0/SJk2J39QcTFRo7aN532MOFWqL3p/P9JEkVrQAW2Q2teWKlcEu
-         38NroUcQPM7AYUqBngo0OkLhmg+cTqJYtx82pdzG4wyeZABPkyDPoiELn746GnFFAHXP
-         efMIOATUu+XU3hPZTGWFFA3JCz/KtBjc2f1Oxca/jtKYowPo7y34NaKtSVW3V4OScRbh
-         2CyQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798609410; x=1799214210;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gdXEXoXJd4+XwEGFYLx+9dgL+FFmDYukFIF0+qXfKaQ=;
-        b=Me9Ns9tpL5hBNyFI0C6VElWlAUYJUz3jBVvZ36bm38PTcfxIHmEyzucw1y3dSgotZh
-         I5V9pa3b/9/978NbVzQ0ToyOczM6Ofja6uznPQLNlS8Spb+cPago7tY6HQ0TNhZ528Q1
-         Ln9688sMWOKH0udreHyH8rFBGm+2l5k+nuUPR5rfhA35OT+HUZWDXHYOJpzSYR1iKvMB
-         HqjscSzynkCdXR/KaTRI3u2vRxfMb35ABPuluLs0Q6M9TpgMkrtmu6vsQD/pb3H6dISX
-         KzROhI3nKBF7yARh/RDmnXRa1D82+/1IlZuqLRQRw0Wop8uzfGd/zHUYpayxn6uUV52i
-         GWTw==
-X-Forwarded-Encrypted: i=1; AL+hErExd9CHKIlFLuXZB9Nt3IrbfKfsGPGhW5SsMdnRQyZjKrUwqFNUSOHtaam1gSRABYAfPpTMKibp55kn1ng=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFGkt+7yWlQfaKN1wh6B7DhFsJO3/eOFjJTNPm0CeiTCqlQCeTF
-	IwfpAJbZluzJYKYymzvvTwI6ERnWW2uuZ5Xe0G7BhY557ZqqtRCncUysUbzgQZo0rWs2EDZ/
-X-Gm-Gg: AZFdTZeHqGaPnlKPRAfeCksIIR77u3io7P84ZHQR07G5BsbJsQyMLfJH/FEicYoEz6T
-	tJSUcWXAk+awUHmNusMZStNqFKrO2yyvfhotahXFw2aSaXo5dfXusJgOG5NGDXzkl82NrBNhTrP
-	vqBVVu8hvCXkpzOS9kX1TtS+OuNxD1QWiZZM80bz4Xt3orTlDRd7d7FrX98lTBxh+6D/FWZCcoM
-	ousp+x5W2pG5banFek1seN++WWU5ZphvI5yqUIVvK1k70Tw0UeCl6vUL41suUaVPfPXwxEW7B1c
-	yj79K2tUurUG6cM/1vt8tH9YNwOVKyxGrOa1fGRThgHOARWXUaXupAQCqMeLLt1kNArwCvt+hDi
-	9ZtwY5co9voXdq1K8d6Y50aGz9t2wcL4g1hc7Np/4TYV7c/nHeSJmyzciM3mKpVNpLV3LRvmGLz
-	G5NWYSWEgSaEn16XDGG1HBXUo0cR574SLhvUEa4k5eaJtvAg1lcZEILupRH/9d1r+OOFDCSLKL5
-	n7AcRcnT7TCKKv00kK3YW3pkEuPCI+aN2h/ZXfWdNyNmIPVAbETxJC5HQwaUR+4gneHIQeaSi2Y
-	6YGXpDv//1wKynCZeRpkRhvisS/2ymBy2r7noQ5xxJfCgNr82tuRwsT6c/S/hQ==
-X-Received: by 2002:a17:903:46c8:b0:2f5:3f6f:128 with SMTP id d9443c01a7336-2f7722fcdcfmr177357775ad.13.1798609410456;
-        Tue, 29 Dec 2026 21:43:30 -0800 (PST)
-Received: from localhost.localdomain ([111.55.9.132])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f59b4b341esm219151795ad.1.2026.12.29.21.43.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 21:43:30 -0800 (PST)
-From: Hang Nan <nanx95726@gmail.com>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Steve French <stfrench@microsoft.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Stefan Metzmacher <metze@samba.org>,
-	ChenXiaoSong <chenxiaosong@kylinos.cn>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	linux-cifs@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 4/4] ksmbd: use the full session key for AES-256 encryption keys
-Date: Wed, 30 Dec 2026 13:43:00 +0800
-Message-ID: <20261230054300.204891-5-nanx95726@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261230054300.204891-1-nanx95726@gmail.com>
-References: <20261230054300.204891-1-nanx95726@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65CCE606A68B;
+	Wed, 30 Dec 2026 05:45:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65CCE606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=isoftstone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=isoftstone.com
+Received: from ldzh.. (unknown [221.226.109.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: dlzhangak@isoftstone.com)
+	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jzfD66jLkz3Dtc0;
+	Wed, 30 Dec 2026 13:44:54 +0800 (CST)
+From: Daolong Zhang <dlzhangak@isoftstone.com>
+To: Ilya Dryomov <idryomov@gmail.com>,
+	Alex Markuze <amarkuze@redhat.com>,
+	Xiubo Li <xiubo.li@clyso.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Peng Yong <ppyy@pubyun.com>,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Daolong Zhang <dlzhangak@isoftstone.com>
+Subject: [PATCH v4] ceph: re-pick stale writeback context after concurrent truncate or snapshot
+Date: Wed, 30 Dec 2026 13:44:54 +0800
+X-Mailer: git-send-email 2.48.1
+In-Reply-To: <1798425651.6B31CC2F.011.4jyLDc0G3Bz22rr@fangwg01>
+References: <1798425651.6B31CC2F.011.4jyLDc0G3Bz22rr@fangwg01>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,299 +64,427 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-TLS: YES
+X-ENVELOPE-SENDER: dlzhangak@isoftstone.com
+X-SOURCE-IP: 221.226.109.28 unknown Wed, 30 Dec 2026 13:44:55 +0800
+X-FangMail-Miltered: at fangwg01 with ID 6B349A56.004 by FangMail milter!
+X-FangMail-Envelope: 1798609495/4jzfD66jLkz3Dtc0/6B349A56.004/221.226.109.28/[221.226.109.28]/ldzh../<dlzhangak@isoftstone.com>
+X-FangMail-Bounce-Flag: 1798609495.6B349A56.004
+X-FangMail-Outinfo: 1798609495/6B349A56.004/4jzfD66jLkz3Dtc0/dlzhangak@isoftstone.com/1
+X-CLEAN: YES
+Message-Id: <1798609497.6B349A56.004.4jzfD66jLkz3Dtc0@fangwg01>
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B349A56.004/4jzfD66jLkz3Dtc0
 
-MS-SMB2 3.3.5.5.3 derives the SMB 3.1.1 encryption and decryption keys
-from Session.FullSessionKey when an AES-256 cipher was negotiated; the
-signing key still uses Session.SessionKey, i.e. the first 16 bytes.
+ceph_writepages_start() snapshots the writeback context (snapc,
+truncate_seq, truncate_size, and i_size) once in get_oldest_context()
+before scanning folios, and reuses those cached values across the entire
+writeback pass.
 
-generate_key() always initialized HMAC-SHA256 with the first 16 bytes of
-sess->sess_key, even though it selected the 256-bit L field for AES-256.
-A Kerberos session whose GSS session key is 32 bytes (AES-256 enctypes)
-therefore produced a different encryption key than the client, which
-does use the full key (fs/smb/client/smb2transport.c).  Such sessions
-cannot decrypt each other's traffic.
+This causes silent data loss in two concurrent scenarios:
 
-Remember the length of the key returned by the authentication backend,
-pass it explicitly to generate_key(), and use it for the AES-256
-encryption KDF only.  NTLM keys stay at 16 bytes, as does the signing
-KDF for every dialect.  Compare conn->cipher_type directly with the
-SMB2_ENCRYPTION_* constants, which are already __le16.
+1. Concurrent shrinking ftruncate() followed by buffered append writes
+   (without an intervening fsync()): an active writeback pass started
+   before ftruncate() can scan newly dirtied post-truncate folios and
+   submit them to the OSD carrying the stale pre-truncate truncate_seq.
+   Depending on ordering against MDS TRIMTRUNC, PrimaryLogPG either
+   clamps the write to the truncated object size and returns 0, truncates
+   the newly appended bytes off the object, or leaves oi.truncate_seq
+   behind so subsequent writes physically truncate the appended range
+   into a permanent hole while the client marks those folios clean.
 
-Keep the authentication backends' key output in a local buffer.  The
-blocking Netlink/SPNEGO request must not run while sess->sess_key_lock
-is held, and a reauthentication of a still-valid session must not
-overwrite the key used by its active signing and encryption state.  Only
-after the IPC returns, install the new key and update sess_key_len under
-sess->sess_key_lock, then run the encryption and signing KDFs under the
-same lock.  A valid-session reauthentication and a channel binding use
-local buffers and return without installing a session key; an expired
-Kerberos reauthentication also uses a local buffer and does not run the
-KDF.
+2. Concurrent snapshot creation followed by a shrinking truncate during
+   an active head writeback pass: once cap_snap takes over the pass's
+   snapc, the pass still has head_snapc=true (size_stable=false), so the
+   EOF checks read the shrunk i_size and drop dirty folios belonging to
+   the snapshot beyond the new EOF, losing the tail of the snapshot.
 
-Fixes: 5a0ca7700591 ("cifsd: add support for AES256 encryption")
-Signed-off-by: Hang Nan <nanx95726@gmail.com>
+Simply refreshing truncate_seq in place from ci->i_truncate_seq is not
+safe either: if a snapshot took over i_head_snapc, applying a newer
+truncate_seq under the old snapc truncates the object on the OSD without
+cloning it first; and if another client shrank and re-extended the file
+while local vmtruncate is still pending (i_truncate_pending), pre-truncate
+dirty folios would be stamped with the new truncate_seq and resurrected.
+
+Fix this by tracking the last truncate epoch actually applied to the
+page cache and re-picking the writeback context via get_oldest_context()
+when the head context becomes stale:
+
+- Track i_truncate_done_seq and i_truncate_done_size in ceph_inode_info,
+  synced in ceph_fill_file_size() when !i_truncate_pending and advanced
+  in __ceph_do_pending_vmtruncate() once truncate_pagecache() completes
+  with the truncate seq and size unchanged. Have get_oldest_context()
+  use i_truncate_done_{seq,size} for head_snapc and for a cap_snap whose
+  writing flag is still set (before __ceph_finish_cap_snap() populates
+  its truncate fields), and have __ceph_finish_cap_snap() copy
+  i_truncate_done_{seq,size} as well so pending truncates (including
+  stacked truncates, writeback from ceph_inode_work(), and snapshots
+  created while vmtruncate is pending) keep using the last completed
+  truncate epoch.
+- In ceph_check_folio_before_write(), read i_size (paired with smp_rmb())
+  before checking locklessly whether i_truncate_done_seq or i_head_snapc
+  changed for a head_snapc pass, so a snapshot followed by a shrinking
+  truncate cannot race between the stale check and the EOF check.
+  Re-verify under ci->i_ceph_lock; when stale, return -EAGAIN so any
+  already-locked folios flush under the old context first, and when
+  locked_pages == 0 save folio->index, mark ceph_wbc->stale, and retry
+  from get_oldest_context() in ceph_writepages_start().
+- On a stale retry in ceph_define_writeback_range(), preserve
+  should_loop for cyclic writeback continuing on the same head_snapc
+  (avoiding redundant tag_pages_for_writeback() re-tagging), and reset
+  the range to cover the whole cap_snap when transitioning from
+  head_snapc to a cap_snap.
+
+Fixes: fc2744aa12da ("ceph: fix race between page writeback and truncate")
+Cc: stable@vger.kernel.org
+Link: https://tracker.ceph.com/issues/80704
+Suggested-by: Xiubo Li <xiubo.li@clyso.com>
+Suggested-by: Peng Yong <ppyy@pubyun.com>
+Signed-off-by: Daolong Zhang <dlzhangak@isoftstone.com>
 ---
- fs/smb/server/auth.c              | 36 ++++++++++++++++++-----
- fs/smb/server/auth.h              |  2 +-
- fs/smb/server/mgmt/user_session.c |  2 ++
- fs/smb/server/mgmt/user_session.h |  3 ++
- fs/smb/server/smb2pdu.c           | 49 +++++++++++++++++++++++++++++--
- 5 files changed, 80 insertions(+), 12 deletions(-)
+Changes in v4 (all found and verified by Xiubo Li):
+- In get_oldest_context(), use ci->i_truncate_done_{size,seq} when
+  capsnap->writing is true (before __ceph_finish_cap_snap() fills in
+  capsnap->truncate_{size,seq}), instead of returning 0.
+- In __ceph_finish_cap_snap(), copy ci->i_truncate_done_{size,seq}
+  instead of ci->i_truncate_{size,seq} so a snapshot taken while
+  vmtruncate is pending does not stamp pre-truncate dirty folios with
+  the pending truncate_seq.
+- In ceph_check_folio_before_write(), read i_size before the stale
+  check (with smp_rmb()) so a snapshot + shrinking truncate cannot
+  race between the stale check and the EOF checks and leave a 4K hole.
 
-diff --git a/fs/smb/server/auth.c b/fs/smb/server/auth.c
-index 4118af972..bde905008 100644
---- a/fs/smb/server/auth.c
-+++ b/fs/smb/server/auth.c
-@@ -420,7 +420,7 @@ ksmbd_build_ntlmssp_challenge_blob(struct challenge_message *chgblob,
- #ifdef CONFIG_SMB_SERVER_KERBEROS5
- int ksmbd_krb5_authenticate(struct ksmbd_session *sess, char *in_blob,
- 			    int in_len, char *out_blob, int *out_len,
--			    char *sess_key)
-+			    char *sess_key, unsigned int *sess_key_len)
+Changes in v3:
+- Replace in-place truncate_seq refresh with re-picking the writeback
+  context via get_oldest_context() on stale head_snapc or truncate
+  epoch, tracking i_truncate_done_{seq,size}, preserving cyclic
+  should_loop, skipping redundant WB_SYNC_ALL re-tagging, and resetting
+  range on head->capsnap transition.
+
+Changes in v2:
+- Check for stale truncate_seq before folio_clear_dirty_for_io() and
+  return -EAGAIN when locked_pages > 0 instead of taking i_ceph_lock on
+  every folio.
+
+ fs/ceph/addr.c  | 99 ++++++++++++++++++++++++++++++++++++++++++-------
+ fs/ceph/inode.c | 18 ++++++++-
+ fs/ceph/snap.c  |  8 +++-
+ fs/ceph/super.h |  2 +
+ 4 files changed, 110 insertions(+), 17 deletions(-)
+
+diff --git a/fs/ceph/addr.c b/fs/ceph/addr.c
+index 7ded6c7d5bc8..67aa97555d0f 100644
+--- a/fs/ceph/addr.c
++++ b/fs/ceph/addr.c
+@@ -951,6 +951,7 @@ struct ceph_writeback_ctl
+ 	bool size_stable;
+ 
+ 	bool head_snapc;
++	bool stale;
+ 	struct ceph_snap_context *snapc;
+ 	struct ceph_snap_context *last_snapc;
+ 
+@@ -1007,14 +1008,20 @@ get_oldest_context(struct inode *inode, struct ceph_writeback_ctl *ctl,
+ 
+ 		if (ctl) {
+ 			if (capsnap->writing) {
++				/*
++				 * __ceph_finish_cap_snap() did not fill in
++				 * the size and truncate fields yet.
++				 */
+ 				ctl->i_size = i_size_read(inode);
++				ctl->truncate_size = ci->i_truncate_done_size;
++				ctl->truncate_seq = ci->i_truncate_done_seq;
+ 				ctl->size_stable = false;
+ 			} else {
+ 				ctl->i_size = capsnap->size;
++				ctl->truncate_size = capsnap->truncate_size;
++				ctl->truncate_seq = capsnap->truncate_seq;
+ 				ctl->size_stable = true;
+ 			}
+-			ctl->truncate_size = capsnap->truncate_size;
+-			ctl->truncate_seq = capsnap->truncate_seq;
+ 			ctl->head_snapc = false;
+ 		}
+ 
+@@ -1033,8 +1040,8 @@ get_oldest_context(struct inode *inode, struct ceph_writeback_ctl *ctl,
+ 		      ci->i_wrbuffer_ref_head);
+ 		if (ctl) {
+ 			ctl->i_size = i_size_read(inode);
+-			ctl->truncate_size = ci->i_truncate_size;
+-			ctl->truncate_seq = ci->i_truncate_seq;
++			ctl->truncate_size = ci->i_truncate_done_size;
++			ctl->truncate_seq = ci->i_truncate_done_seq;
+ 			ctl->size_stable = false;
+ 			ctl->head_snapc = true;
+ 		}
+@@ -1455,6 +1462,7 @@ void ceph_init_writeback_ctl(struct address_space *mapping,
+ 	ceph_wbc->locked_pages = 0;
+ 
+ 	ceph_wbc->done = false;
++	ceph_wbc->stale = false;
+ 	ceph_wbc->should_loop = false;
+ 	ceph_wbc->range_whole = false;
+ 
+@@ -1479,11 +1487,16 @@ void ceph_init_writeback_ctl(struct address_space *mapping,
+ static inline
+ int ceph_define_writeback_range(struct address_space *mapping,
+ 				struct writeback_control *wbc,
+-				struct ceph_writeback_ctl *ceph_wbc)
++				struct ceph_writeback_ctl *ceph_wbc,
++				bool *retag)
  {
- 	struct ksmbd_spnego_authen_response *resp;
- 	struct ksmbd_login_response_ext *resp_ext = NULL;
-@@ -477,6 +477,7 @@ int ksmbd_krb5_authenticate(struct ksmbd_session *sess, char *in_blob,
+ 	struct inode *inode = mapping->host;
+ 	struct ceph_fs_client *fsc = ceph_inode_to_fs_client(inode);
+ 	struct ceph_client *cl = fsc->client;
++	bool was_stale = ceph_wbc->stale;
++
++	ceph_wbc->stale = false;
++	*retag = true;
+ 
+ 	/* find oldest snap context with dirty data */
+ 	ceph_wbc->snapc = get_oldest_context(inode, ceph_wbc, NULL);
+@@ -1516,13 +1529,32 @@ int ceph_define_writeback_range(struct address_space *mapping,
+ 			doutc(cl, " not cyclic, %lu to %lu\n",
+ 				ceph_wbc->index, ceph_wbc->end);
+ 		}
+-	} else if (!ceph_wbc->head_snapc) {
++	} else if (ceph_wbc->head_snapc) {
++		if (wbc->range_cyclic && ceph_wbc->start_index > 0)
++			ceph_wbc->should_loop = true;
++		if (was_stale)
++			*retag = false;
++	} else {
+ 		/* Do not respect wbc->range_{start,end}. Dirty pages
+ 		 * in that range can be associated with newer snapc.
+ 		 * They are not writeable until we write all dirty pages
+ 		 * associated with 'snapc' get written */
+-		if (ceph_wbc->index > 0)
++		if (was_stale) {
++			ceph_wbc->end = -1;
++			if (!wbc->range_cyclic) {
++				ceph_wbc->start_index = 0;
++				ceph_wbc->index = 0;
++			} else if (ceph_wbc->index > 0) {
++				ceph_wbc->start_index = ceph_wbc->index;
++				ceph_wbc->should_loop = true;
++			}
++		} else if (ceph_wbc->snapc != ceph_wbc->last_snapc) {
++			ceph_wbc->end = -1;
++			if (ceph_wbc->index > 0)
++				ceph_wbc->should_loop = true;
++		} else if (ceph_wbc->index > 0) {
+ 			ceph_wbc->should_loop = true;
++		}
+ 		doutc(cl, " non-head snapc, range whole\n");
  	}
  
- 	memcpy(sess_key, resp->payload, resp->session_key_len);
-+	*sess_key_len = resp->session_key_len;
- 	memcpy(out_blob, resp->payload + resp->session_key_len,
- 	       resp->spnego_blob_len);
- 	*out_len = resp->spnego_blob_len;
-@@ -491,7 +492,7 @@ int ksmbd_krb5_authenticate(struct ksmbd_session *sess, char *in_blob,
- #else
- int ksmbd_krb5_authenticate(struct ksmbd_session *sess, char *in_blob,
- 			    int in_len, char *out_blob, int *out_len,
--			    char *sess_key)
-+			    char *sess_key, unsigned int *sess_key_len)
+@@ -1553,9 +1585,11 @@ int ceph_check_folio_before_write(struct address_space *mapping,
+ 				  struct folio *folio)
  {
- 	return -EOPNOTSUPP;
+ 	struct inode *inode = mapping->host;
++	struct ceph_inode_info *ci = ceph_inode(inode);
+ 	struct ceph_fs_client *fsc = ceph_inode_to_fs_client(inode);
+ 	struct ceph_client *cl = fsc->client;
+ 	struct ceph_snap_context *pgsnapc;
++	loff_t isize;
+ 
+ 	/* only dirty folios, or our accounting breaks */
+ 	if (unlikely(!folio_test_dirty(folio) || folio->mapping != mapping)) {
+@@ -1577,12 +1611,46 @@ int ceph_check_folio_before_write(struct address_space *mapping,
+ 		return -ENODATA;
+ 	}
+ 
++	isize = ceph_wbc->size_stable ? ceph_wbc->i_size : i_size_read(inode);
++	/*
++	 * Read i_size before i_head_snapc: if a truncate that came after a
++	 * snapshot shrank it, the check below sees the snapshot (paired with
++	 * ci->i_ceph_lock unlock/lock between ceph_queue_cap_snap() and
++	 * ceph_fill_file_size()).
++	 */
++	smp_rmb();
++
++	/*
++	 * Re-pick the writeback context if a truncate completed or a snapshot
++	 * took over i_head_snapc since this pass started.  Pending truncates
++	 * keep i_truncate_done_seq at the prior epoch so pre-truncate dirty
++	 * folios are still written with the old truncate_seq.
++	 */
++	if (ceph_wbc->head_snapc &&
++	    unlikely(READ_ONCE(ci->i_truncate_done_seq) != ceph_wbc->truncate_seq ||
++		     /* Re-checked under i_ceph_lock below */
++		     data_race(READ_ONCE(ci->i_head_snapc)) != ceph_wbc->snapc)) {
++		bool stale;
++
++		spin_lock(&ci->i_ceph_lock);
++		stale = ceph_wbc->snapc != ci->i_head_snapc ||
++			ceph_wbc->truncate_seq != ci->i_truncate_done_seq;
++		spin_unlock(&ci->i_ceph_lock);
++		if (stale) {
++			if (!ceph_wbc->locked_pages) {
++				ceph_wbc->index = folio->index;
++				ceph_wbc->stale = true;
++			}
++			return -EAGAIN;
++		}
++	}
++
+ 	if (folio_pos(folio) >= ceph_wbc->i_size) {
+ 		doutc(cl, "folio at %lu beyond eof %llu\n",
+ 		      folio->index, ceph_wbc->i_size);
+ 
+ 		if ((ceph_wbc->size_stable ||
+-		    folio_pos(folio) >= i_size_read(inode)) &&
++		    folio_pos(folio) >= isize) &&
+ 		    folio_clear_dirty_for_io(folio))
+ 			folio_invalidate(folio, 0, folio_size(folio));
+ 
+@@ -1599,8 +1667,6 @@ int ceph_check_folio_before_write(struct address_space *mapping,
+ 	 * not look like a truncate.
+ 	 */
+ 	{
+-		loff_t isize = ceph_wbc->size_stable ? ceph_wbc->i_size :
+-						       i_size_read(inode);
+ 		size_t start, end;
+ 
+ 		ceph_folio_dirty_range(folio, &start, &end);
+@@ -1784,7 +1850,7 @@ void ceph_process_folio_batch(struct address_space *mapping,
+ 			folio_put(folio);
+ 			ceph_wbc->fbatch.folios[i] = NULL;
+ 			continue;
+-		} else if (rc == -E2BIG) {
++		} else if (rc == -E2BIG || rc == -EAGAIN) {
+ 			folio_unlock(folio);
+ 			break;
+ 		}
+@@ -2141,6 +2207,7 @@ static int ceph_writepages_start(struct address_space *mapping,
+ 	struct ceph_fs_client *fsc = ceph_inode_to_fs_client(inode);
+ 	struct ceph_client *cl = fsc->client;
+ 	struct ceph_writeback_ctl ceph_wbc;
++	bool retag;
+ 	int rc = 0;
+ 
+ 	if (wbc->sync_mode == WB_SYNC_NONE && fsc->write_congested)
+@@ -2176,7 +2243,7 @@ static int ceph_writepages_start(struct address_space *mapping,
+ 	}
+ 
+ retry:
+-	rc = ceph_define_writeback_range(mapping, wbc, &ceph_wbc);
++	rc = ceph_define_writeback_range(mapping, wbc, &ceph_wbc, &retag);
+ 	if (rc == -ENODATA) {
+ 		/* hmm, why does writepages get called when there
+ 		   is no dirty data? */
+@@ -2184,7 +2251,7 @@ static int ceph_writepages_start(struct address_space *mapping,
+ 		goto dec_osd_stopping_blocker;
+ 	}
+ 
+-	if (wbc->sync_mode == WB_SYNC_ALL || wbc->tagged_writepages)
++	if (retag && (wbc->sync_mode == WB_SYNC_ALL || wbc->tagged_writepages))
+ 		tag_pages_for_writeback(mapping, ceph_wbc.index, ceph_wbc.end);
+ 
+ 	while (!has_writeback_done(&ceph_wbc)) {
+@@ -2211,6 +2278,12 @@ static int ceph_writepages_start(struct address_space *mapping,
+ 		ceph_process_folio_batch(mapping, wbc, &ceph_wbc);
+ 		ceph_shift_unused_folios_left(&ceph_wbc.fbatch);
+ 
++		if (ceph_wbc.stale) {
++			/* pick the context again, as a new pass would */
++			folio_batch_release(&ceph_wbc.fbatch);
++			goto retry;
++		}
++
+ 		/* did we get anything? */
+ 		if (!ceph_wbc.locked_pages)
+ 			goto release_folios;
+diff --git a/fs/ceph/inode.c b/fs/ceph/inode.c
+index ab5d556dc3f8..db6a2b491e00 100644
+--- a/fs/ceph/inode.c
++++ b/fs/ceph/inode.c
+@@ -694,6 +694,8 @@ struct inode *ceph_alloc_inode(struct super_block *sb)
+ 
+ 	ci->i_truncate_seq = 0;
+ 	ci->i_truncate_size = 0;
++	ci->i_truncate_done_seq = 0;
++	ci->i_truncate_done_size = 0;
+ 	ci->i_truncate_pending = false;
+ 	ci->i_truncate_shrank = false;
+ #ifdef CONFIG_FS_ENCRYPTION
+@@ -954,6 +956,11 @@ int ceph_fill_file_size(struct inode *inode, int issued,
+ 		}
+ #endif
+ 	}
++
++	if (!ci->i_truncate_pending) {
++		WRITE_ONCE(ci->i_truncate_done_seq, ci->i_truncate_seq);
++		ci->i_truncate_done_size = ci->i_truncate_size;
++	}
+ 	return queue_trunc;
  }
-@@ -561,6 +562,7 @@ struct derivation {
- };
  
- static void generate_key(struct ksmbd_conn *conn, const char *sess_key,
-+			 unsigned int sess_key_len,
- 			 struct kvec label, struct kvec context, __u8 *key,
- 			 unsigned int key_size)
+@@ -2421,7 +2428,8 @@ void __ceph_do_pending_vmtruncate(struct inode *inode)
  {
-@@ -571,8 +573,7 @@ static void generate_key(struct ksmbd_conn *conn, const char *sess_key,
- 	unsigned char prfhash[SMB2_HMACSHA256_SIZE];
- 	struct hmac_sha256_ctx ctx;
+ 	struct ceph_client *cl = ceph_inode_to_client(inode);
+ 	struct ceph_inode_info *ci = ceph_inode(inode);
+-	u64 to;
++	u64 to, size;
++	u32 seq;
+ 	bool shrank;
+ 	int wrbuffer_refs, finish = 0;
  
--	hmac_sha256_init_usingrawkey(&ctx, sess_key,
--				     SMB2_NTLMV2_SESSKEY_SIZE);
-+	hmac_sha256_init_usingrawkey(&ctx, sess_key, sess_key_len);
- 	hmac_sha256_update(&ctx, i, 4);
- 	hmac_sha256_update(&ctx, label.iov_base, label.iov_len);
- 	hmac_sha256_update(&ctx, &zero, 1);
-@@ -609,8 +610,8 @@ static int generate_smb3signingkey(struct ksmbd_session *sess,
- 		sess_key = sess->sess_key;
- 	}
+@@ -2452,6 +2460,8 @@ void __ceph_do_pending_vmtruncate(struct inode *inode)
+ 	/* there should be no reader or writer */
+ 	WARN_ON_ONCE(ci->i_rd_ref || ci->i_wr_ref);
  
--	generate_key(conn, sess_key, signing->label, signing->context, key,
--		     SMB3_SIGN_KEY_SIZE);
-+	generate_key(conn, sess_key, SMB2_NTLMV2_SESSKEY_SIZE,
-+		     signing->label, signing->context, key, SMB3_SIGN_KEY_SIZE);
++	seq = ci->i_truncate_seq;
++	size = ci->i_truncate_size;
+ 	shrank = ci->i_truncate_shrank;
+ 	to = ceph_get_truncate_pagecache_size(ci);
+ 	wrbuffer_refs = ci->i_wrbuffer_ref;
+@@ -2463,7 +2473,11 @@ void __ceph_do_pending_vmtruncate(struct inode *inode)
+ 	truncate_pagecache(inode, to);
  
- 	if (!(conn->dialect >= SMB30_PROT_ID && signing->binding))
- 		memcpy(chann->smb3signingkey, key, SMB3_SIGN_KEY_SIZE);
-@@ -662,15 +663,34 @@ struct derivation_twin {
- 	struct derivation decryption;
- };
- 
-+/*
-+ * SMB 3.1.1 derives encryption/decryption keys from the full GSS session
-+ * key when an AES-256 cipher was negotiated (MS-SMB2 3.3.5.5.3).  The
-+ * signing key always uses the first 16 bytes.
-+ */
-+static unsigned int ksmbd_enc_key_len(struct ksmbd_conn *conn,
-+				      struct ksmbd_session *sess)
-+{
-+	if ((conn->cipher_type == SMB2_ENCRYPTION_AES256_CCM ||
-+	     conn->cipher_type == SMB2_ENCRYPTION_AES256_GCM) &&
-+	    sess->sess_key_len)
-+		return sess->sess_key_len;
-+	return SMB2_NTLMV2_SESSKEY_SIZE;
-+}
-+
- static void generate_smb3encryptionkey(struct ksmbd_conn *conn,
- 				       struct ksmbd_session *sess,
- 				       const struct derivation_twin *ptwin)
- {
--	generate_key(conn, sess->sess_key, ptwin->encryption.label,
-+	unsigned int sess_key_len = ksmbd_enc_key_len(conn, sess);
-+
-+	generate_key(conn, sess->sess_key, sess_key_len,
-+		     ptwin->encryption.label,
- 		     ptwin->encryption.context, sess->smb3encryptionkey,
- 		     SMB3_ENC_DEC_KEY_SIZE);
- 
--	generate_key(conn, sess->sess_key, ptwin->decryption.label,
-+	generate_key(conn, sess->sess_key, sess_key_len,
-+		     ptwin->decryption.label,
- 		     ptwin->decryption.context,
- 		     sess->smb3decryptionkey, SMB3_ENC_DEC_KEY_SIZE);
- 
-diff --git a/fs/smb/server/auth.h b/fs/smb/server/auth.h
-index 05011dbf5..0342495da 100644
---- a/fs/smb/server/auth.h
-+++ b/fs/smb/server/auth.h
-@@ -59,7 +59,7 @@ ksmbd_build_ntlmssp_challenge_blob(struct challenge_message *chgblob,
- 				   struct ksmbd_conn *conn, size_t buflen);
- int ksmbd_krb5_authenticate(struct ksmbd_session *sess, char *in_blob,
- 			    int in_len, char *out_blob, int *out_len,
--			    char *sess_key);
-+			    char *sess_key, unsigned int *sess_key_len);
- void ksmbd_sign_smb2_pdu(struct ksmbd_conn *conn, char *key, struct kvec *iov,
- 			 int n_vec, char *sig);
- void ksmbd_sign_smb3_pdu(struct ksmbd_conn *conn, __le16 signing_algorithm,
-diff --git a/fs/smb/server/mgmt/user_session.c b/fs/smb/server/mgmt/user_session.c
-index 4146d00e8..150c65d34 100644
---- a/fs/smb/server/mgmt/user_session.c
-+++ b/fs/smb/server/mgmt/user_session.c
-@@ -484,6 +484,7 @@ void ksmbd_session_destroy(struct ksmbd_session *sess)
- 	if (sess->id)
- 		ksmbd_release_id(&session_ida, sess->id);
- 	ida_destroy(&sess->tree_conn_ida);
-+	mutex_destroy(&sess->sess_key_lock);
- 	kfree_sensitive(sess);
- 	if (setup_conn) {
- 		ksmbd_session_release_slot(setup_conn);
-@@ -1057,6 +1058,7 @@ static struct ksmbd_session *__session_create(struct ksmbd_conn *conn, int proto
- 	init_rwsem(&sess->tree_conns_lock);
- 	init_rwsem(&sess->rpc_lock);
- 	init_rwsem(&sess->chann_lock);
-+	mutex_init(&sess->sess_key_lock);
- 
- 	if (ksmbd_init_file_table(&sess->file_table))
- 		goto error;
-diff --git a/fs/smb/server/mgmt/user_session.h b/fs/smb/server/mgmt/user_session.h
-index c32dbc60c..6e2679e4e 100644
---- a/fs/smb/server/mgmt/user_session.h
-+++ b/fs/smb/server/mgmt/user_session.h
-@@ -69,10 +69,13 @@ struct ksmbd_session {
- 	__u8				*Preauth_HashValue;
- 
- 	char				sess_key[CIFS_KEY_SIZE];
-+	unsigned int			sess_key_len;
- 	u64				kerberos_expiry;
- 
- 	struct hlist_node		hlist;
- 	struct list_head		dispose_entry;
-+	/* Serializes session key material and its KDF. */
-+	struct mutex			sess_key_lock;
- 	struct rw_semaphore		chann_lock;
- 	struct xarray			ksmbd_chann_list;
- 	struct xarray			tree_conns;
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 741cb3fd9..d9186e248 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -2378,8 +2378,13 @@ static int ntlm_authenticate(struct ksmbd_work *work,
- 	struct ksmbd_session *sess = work->sess;
- 	struct ksmbd_user *user;
- 	char channel_key[CIFS_KEY_SIZE] = {};
--	char *auth_key = conn->binding ? channel_key : sess->sess_key;
-+	char reauth_key[CIFS_KEY_SIZE] = {};
-+	char new_key[CIFS_KEY_SIZE] = {};
-+	char *auth_key = conn->binding ? channel_key :
-+		((sess->state == SMB2_SESSION_VALID ||
-+		  work->session_setup_reauth) ? reauth_key : new_key);
- 	bool binding = conn->binding;
-+	bool key_lock_held = false;
- 	bool guest;
- 	int sz, rc;
- 
-@@ -2498,6 +2503,19 @@ static int ntlm_authenticate(struct ksmbd_work *work,
- 		sess->sign_required = true;
- 	}
- 
+ 	spin_lock(&ci->i_ceph_lock);
+-	if (to == ceph_get_truncate_pagecache_size(ci)) {
++	if (to == ceph_get_truncate_pagecache_size(ci) &&
++	    seq == ci->i_truncate_seq &&
++	    size == ci->i_truncate_size) {
++		WRITE_ONCE(ci->i_truncate_done_seq, seq);
++		ci->i_truncate_done_size = size;
+ 		ci->i_truncate_shrank = false;
+ 		ci->i_truncate_pending = false;
+ 		finish = 1;
+diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
+index e42ae922f4c2..bca1b36ad138 100644
+--- a/fs/ceph/snap.c
++++ b/fs/ceph/snap.c
+@@ -674,8 +674,12 @@ int __ceph_finish_cap_snap(struct ceph_inode_info *ci,
+ 	capsnap->btime = ci->i_btime;
+ 	capsnap->change_attr = inode_peek_iversion_raw(inode);
+ 	capsnap->time_warp_seq = ci->i_time_warp_seq;
+-	capsnap->truncate_size = ci->i_truncate_size;
+-	capsnap->truncate_seq = ci->i_truncate_seq;
 +	/*
-+	 * Install the newly authenticated key only after the blocking
-+	 * authentication backend has returned.  A valid-session
-+	 * reauthentication used reauth_key and returned above, and a
-+	 * channel binding uses channel_key; neither touches sess->sess_key.
++	 * While a truncate is pending, the dirty folios this cap_snap takes
++	 * over are from before the truncate.
 +	 */
-+	if (!guest && !conn->binding && !work->session_setup_reauth) {
-+		mutex_lock(&sess->sess_key_lock);
-+		key_lock_held = true;
-+		memcpy(sess->sess_key, auth_key, SMB2_NTLMV2_SESSKEY_SIZE);
-+		sess->sess_key_len = SMB2_NTLMV2_SESSKEY_SIZE;
-+	}
-+
- 	if (!guest && smb3_encryption_negotiated(conn) &&
- 			!(req->Flags & SMB2_SESSION_REQ_FLAG_BINDING)) {
- 		conn->ops->generate_encryptionkey(conn, sess);
-@@ -2542,6 +2560,10 @@ static int ntlm_authenticate(struct ksmbd_work *work,
- 	}
- 	rc = 0;
- out:
-+	if (key_lock_held)
-+		mutex_unlock(&sess->sess_key_lock);
-+	memzero_explicit(reauth_key, sizeof(reauth_key));
-+	memzero_explicit(new_key, sizeof(new_key));
- 	if (binding)
- 		memzero_explicit(channel_key, sizeof(channel_key));
- 	return rc;
-@@ -2558,10 +2580,15 @@ static int krb5_authenticate(struct ksmbd_work *work,
- 	char *in_blob, *out_blob;
- 	char channel_key[CIFS_KEY_SIZE] = {};
- 	char reauth_key[CIFS_KEY_SIZE] = {};
-+	char new_key[CIFS_KEY_SIZE] = {};
- 	char *auth_key = conn->binding ? channel_key :
--		(work->session_setup_reauth ? reauth_key : sess->sess_key);
-+		((work->session_setup_reauth ||
-+		  sess->state == SMB2_SESSION_VALID) ?
-+		 reauth_key : new_key);
- 	bool binding = conn->binding;
-+	bool key_lock_held = false;
- 	bool guest;
-+	unsigned int key_len = 0;
- 	int in_len, out_len;
- 	int retval;
++	capsnap->truncate_size = ci->i_truncate_done_size;
++	capsnap->truncate_seq = ci->i_truncate_done_seq;
+ 	if (capsnap->dirty_pages) {
+ 		doutc(cl, "%p %llx.%llx cap_snap %p snapc %p %llu %s "
+ 		      "s=%llu still has %d dirty pages\n", inode,
+diff --git a/fs/ceph/super.h b/fs/ceph/super.h
+index 3eb052ac0423..30365643e517 100644
+--- a/fs/ceph/super.h
++++ b/fs/ceph/super.h
+@@ -500,6 +500,8 @@ struct ceph_inode_info {
  
-@@ -2574,7 +2601,8 @@ static int krb5_authenticate(struct ksmbd_work *work,
- 		(le16_to_cpu(rsp->SecurityBufferOffset) + 4);
+ 	u64 i_truncate_size;       /*  and the size we last truncated down to */
+ 	u32 i_truncate_seq;        /* last truncate to smaller size */
++	u64 i_truncate_done_size;  /* last truncate_size applied to pagecache */
++	u32 i_truncate_done_seq;   /* last truncate_seq applied to pagecache */
+ 	bool i_truncate_pending;   /*  still need to call vmtruncate */
+ 	bool i_truncate_shrank;		/* Truncate shrank the file */
  
- 	retval = ksmbd_krb5_authenticate(sess, in_blob, in_len,
--					 out_blob, &out_len, auth_key);
-+					 out_blob, &out_len, auth_key,
-+					 &key_len);
- 	if (retval) {
- 		ksmbd_debug(SMB, "krb5 authentication failed\n");
- 		if (retval != -EKEYREJECTED)
-@@ -2619,6 +2647,18 @@ static int krb5_authenticate(struct ksmbd_work *work,
- 		goto out;
- 	}
- 
-+	/*
-+	 * Install the GSS session key only after the blocking SPNEGO
-+	 * request has returned.  A valid-session reauthentication used
-+	 * reauth_key and returned above; a binding uses channel_key.
-+	 */
-+	if (!guest && !conn->binding) {
-+		mutex_lock(&sess->sess_key_lock);
-+		key_lock_held = true;
-+		memcpy(sess->sess_key, auth_key, key_len);
-+		sess->sess_key_len = key_len;
-+	}
-+
- 	if ((!guest &&
- 	     (conn->sign || server_conf.enforced_signing)) ||
- 	    (req->SecurityMode & SMB2_NEGOTIATE_SIGNING_REQUIRED)) {
-@@ -2666,7 +2706,10 @@ static int krb5_authenticate(struct ksmbd_work *work,
- 	}
- 	retval = 0;
- out:
-+	if (key_lock_held)
-+		mutex_unlock(&sess->sess_key_lock);
- 	memzero_explicit(reauth_key, sizeof(reauth_key));
-+	memzero_explicit(new_key, sizeof(new_key));
- 	if (binding)
- 		memzero_explicit(channel_key, sizeof(channel_key));
- 	return retval;
 -- 
-2.98.0
+2.48.1
 
