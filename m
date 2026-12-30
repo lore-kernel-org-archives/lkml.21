@@ -1,38 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.47.186.116
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798609827;
-	b=rHdefu0Vd/KXNZGfN68GDHYWTzAvVZ7muub3m9MDXs8T14rrPI2SkWkPMGzsAvcvDq18
-	 eDR7bLuFcMdS23aT1YAP3pyRtpu5C1IqvPxFU8qvQpf+A8lAUH8jkmH7UFjEZYze9EFut
-	 cd/h3w7q4tNwW9IpW3sYcrjxdvs/x9UdPK0gTyx0fTx6VxQG+TuiLl1Gi9/u0vTdPglHk
-	 lu5HeAkDonmgjEwwF7euhPLISaQInvk2uUyUZJhiATXU70XLFchHeQa358VdpVHivkwP/
-	 F1ESbpnEOv4xNLMsvZPWFWEkdejUjTtCl4VP6qvb6WUTH5kWf+QAuEVQjNBRIPEykbA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798609827;
-	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=iJagcfzb6jGSZpLaTFSExXaHjq4DPbwKuk6Q+W4RKq0=;
-	b=G1XXVsEag1B3ZX842hDWuhtaGi+wHPDufQT6mm80adOlzg4EllrPXxRv8aPbrKbUILeE
-	 gznno+1CY8h8nljEmhQzHLQTI4rOFMNQ1s66U8G9BW+h2+2Fdlx2ZKheG6lzp8h9GXNKS
-	 1xEiyBwxRC/sbPfHUs2rk2fezibsvVyDt6US2QaUzk2nOAT/uWlivdhrNkub6dF4NPhnj
-	 A+DIrArKFC9oP0v48UAMrsmQXdkq/Yf+XC8dVXugL/HH+u0xnPVA5igj/m+ujchFyu9Jx
-	 cswNvQbqeGKTS2aEl3vv45d8VsKlVNc9aI1ic1sXvdB0McfavFTM963DQgHc41Nt6kw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=krgm.moe;
-	spf=pass smtp.mailfrom=krgm.moe;
-	arc=none smtp.remote-ip=103.47.186.116
-Received: from krgm.moe (krgm.moe [103.47.186.116])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EE8E3606A697;
-	Wed, 30 Dec 2026 05:50:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE8E3606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=krgm.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=krgm.moe
-Received: from [10.42.0.96] (unknown [114.242.206.180])
-	by krgm.moe (Postfix) with ESMTPSA id 2A88C818;
-	Wed, 30 Dec 2026 11:20:22 +0530 (IST)
-From: SignKirigami <prcups@krgm.moe>
-Date: Wed, 30 Dec 2026 13:48:23 +0800
-Subject: [PATCH v4 3/4] dt-bindings: clock: Add Netrani RPMh clocks
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798609866;
+	b=3m75P1OMSvYAmwkkbgmSNDjlvxfRghk9I7Mjrhm2qLsFkPAxBUsQgCwsBCCbTpSxWvx2
+	 ZAg2wPzGLWo7W0j/0mH7BLHeqteGR/1lia/zaqZUVk5pfFzcMnuEp29InET7cpGO7/6Mr
+	 Tz5bqnU85tdCTg9j9GP/jBicqZEz1CJRCtqpx5ctyrS5wTiAs0IKOTBOPqN8b0ap67OtP
+	 lVv33sYVKRi+1dKGG7jhxIRRxX3E5YNu59aFGXeCUluLCvlVR1j/OQV7AL0amay0cE0SQ
+	 eu3DNrhQbRi3BDS0tadrkyx1Njg75KWfwN+PNk9sKz07TYidByElkxNPvXLmU9bL3JQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798609866;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=gS6DCK7xGgZTlkAT9MusMpBxFZJNfE6I/vCsYYnS3gA=;
+	b=oZKnt8pXdtkEezyJhyewBD9eoynkbEGocmn5X3DXQRVKwtp6bjAT/Iuo2wUqEAvJlUvB
+	 /EvuaCXwgUQfdEjJFJ5dw2D1yh9KASQYighIpNlkUo27oIcyyqKZeLwPENns97+tzy1E+
+	 FKPeeZ+hXa+G3r7NgceM0ePjd13kod47HsWt8Ezvb9MYfV0xrhJDYWPKkS62p3lk9TFMc
+	 p4msQkunpPP9RVRN5VKdlCk6OtVvVQN+bn6Vw07xK8nw5fQ+t37MZzpVU9YTH6J7xe8OL
+	 EQdeKU7bVvTHecZSkHZjAAYflcrLzunRvAGqbQwhChoSmu9NPG71mqNpy14YW+mtw9g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pStWK4zq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC02606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 05:51:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EC02606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pStWK4zq
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c59fa9b695aso968269766b.0
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 21:51:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798609865; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GcsIAjpzhtw9NmgZWYlDVv2f2TK8WnjanGEqHpkXi7JExzJrNJjtenZFnkmDNygV/J
+         848Sup1JD7Hq7Qyah1xuQTWskaVCq5bpxzHXeykIQNFCjs4GWhfo2qw0Ll69UqlA1Hh9
+         7WBWxFNVXveZilqyHbXpTmVpiJwLMxhcOcdMy5YoOTmJJQrSb8nh0sRfXAzqNdokzf5N
+         KJ5BHHshX5Rs1JhWu9Ms7Pbo6tf4zpiLzV1retAXY9cnK4mS+A/f6UmuTFBkSygx+Z8O
+         N6/CnGXXMviR+55jAGtbDgspuub5gICqIjHaoTCwhwmiOoJFvqo1TWGhx59ZDXGwlFvt
+         fbag==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:references
+         :in-reply-to:dkim-signature;
+        bh=gS6DCK7xGgZTlkAT9MusMpBxFZJNfE6I/vCsYYnS3gA=;
+        fh=huhbi26UIj72bm0uvbAydpMW/6suTDAFBLO3eUBsXxE=;
+        b=pioT6e+lwdv1Px3xJXR/FWvtYEihcXj/F6W8Z7KYWe3yR2zswGW9fg+uleFZbtkyij
+         j+FVTirTklG/xWgTTyIeumhX5uDfJUgV5ytHGio/3E8hbskJxq8p/p8KibMbW1WH48Fw
+         xG5pfNLdnbdBgmMdu8UUpcZZpa5qFfCeiBZ5KNBTEGQ8QgUsc8zW/KmjQ70YXFKOc23q
+         BcpyY1U26lwWjXa7/3ONi7cT8PHeNO+48KBlDketRqHevpNV95RqcH2zeTpgz9dtUrQD
+         dMf9+VjQvxp8dp8D4bBvJrRYJtC9Rl6QLNNmm6nPqTdBAcVgh17lvUn3PA4ywOWvjWXV
+         lfjw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798609865; x=1799214665; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gS6DCK7xGgZTlkAT9MusMpBxFZJNfE6I/vCsYYnS3gA=;
+        b=pStWK4zqbQo0B0OLAgaZ9eFWZZkiP3fXFKq2j03S2HUEdcI9Z9gDp6awrQO/VPLNxO
+         kLudJjlqxhJu7jpjdkuUYyTxM7ZYm/XxH4RyZb1zg9xgS59K7Tynrtk/QQApUIUG8yb3
+         qXyAC58vGElja3hWg18AyGz7i7fYvdP0tiWFdqJkkUBlY5H51VDsVXJhKlAtpTqezLZn
+         y4cvBS+vgb2mYHVV88LrVWaH1seHw4ktPwVEdxivPvbMzrgW/OMEOfivKnXg0prHR26l
+         xo/aTaBAuZ/2yeUEaCtDZNqoZ7YRbT/rc+I5NGrYGX6bige8hlkVkBKvk70eZikpe4au
+         904w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798609865; x=1799214665;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=gS6DCK7xGgZTlkAT9MusMpBxFZJNfE6I/vCsYYnS3gA=;
+        b=eVSvTI/+RJapeZprTSN9/KnRc4wkYvqanqwQ7wb1226THcJ2U1frweLgmexVnVvfHJ
+         BfcTFAZSUIJUbvSRDWoO9gqTw1X9G07qWBzLzm7zDxly1mXcyKcI6LNHxpirIH+pFxDA
+         JsKS17u7EsSeKoXLPlka6lD2NtTrgDsZY33MsyPRUvJRE0pKgI7CpeTEL5diIGT7WJvY
+         lmeZ9WvZskCt5mMKs1B43B8zDh7ci9GZo+ZGE0R1n1RtXgXIFhQtepTfdjNzomJpl5eq
+         DUvr5a3VxN4C5p7ByxWLamfKNfuE3Z1jk2ORFOngQyGBzwO4pjSRvJIcvLUghzJ4o8U3
+         egkA==
+X-Forwarded-Encrypted: i=1; AL+hErHJlqC4Q7w/Rt0bmrv4SXZirtvt56cWZ0DKTRGTOX+qEginMrYeTKGH6MEcxnth3m0Jz85z69WE96QS5Rs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEnbyDZCc3E0MEYEm+bE42W3sEXxOitptUksJmN0ziXEhj6P0iZ
+	p4t7lKAgdP3w4fQ4SqB38aSQLsJ65c3sRhNnGfQ21zpIL0LgBUsu7LSGJ7Ceizaohy92Z27/W1K
+	FibBzouDrOrmW9fL5xjMFBPXPEeTEcvA=
+X-Gm-Gg: AZFdTZdIDlSE8tFWrhHQTidPJG3m2Kd7OOpi76COIRIxhTYNmExx4MFeNff1RFPSEG8
+	GurRw7QY8jr+8tdYyPvr4ZqhZRC7oCz/hqjF19seltPidLy2nt9eCgjQYXLXIwYBH7EHmBlhKbM
+	NEVxwSTrLA8uOH+wbA9rIohPLVoO4O3mPLogBd1fo8xdXLyKdk4th/uCgiIG3LmD9pPoGor1LZk
+	X4wJVaaLQG+LcN50eCUtwr78qmNfJwszMBOJ7HoJUytgxuKx5DnI0tuH+/GDRJTzZGBYUvW//dE
+	c4hj7ssTbuwRtyuOFoXVTNirBNjiLqXqXoMLLpRdVlRlZ4ld5Ep8pDMUHVzHuAKGVUOZS94Q1Ex
+	nICaKpoVuA9cnmj7rgKR1wzOhTOZfxS0r23oH6onQUEZYD9CFANtHtsNwtFBvhNcabQhQy0/t8z
+	4Bk/ZbxseJ8BPLHHtA7QMb0beSyoAJCNcRipHJdeka4dfA7Gn/BPe0rosllmVnwUD89lsx+szeU
+	aLCXaQ7sZg8NpeIgfeegbwoSvSG7SBJR+9NTOkkoOXQqBQrT+ihfsRnzyPfkE7wWJFhJ+bnPgIE
+	ljzntjXHLORE4ZxyaO/J3AgjO4HIckgrDT3XkhbpdO0=
+X-Received: by 2002:a17:907:940f:b0:c56:a3dd:a412 with SMTP id
+ a640c23a62f3a-c59ea80ccd2mr1497249166b.29.1798609864556; Tue, 29 Dec 2026
+ 21:51:04 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Tue, 29 Dec 2026 23:51:03 -0600
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Wed, 30 Dec 2026 05:49:28 +0000
+In-Reply-To: <20261229042348.2413-1-nckcvckforwork@gmail.com>
+References: <20261216143800.461-1-ammarnegm2023@gmail.com> <20261229042348.2413-1-nckcvckforwork@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -42,56 +112,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-netrani-clock-v3-v4-3-d9c833c70099@krgm.moe>
-References: <20261230-netrani-clock-v3-v4-0-d9c833c70099@krgm.moe>
-In-Reply-To: <20261230-netrani-clock-v3-v4-0-d9c833c70099@krgm.moe>
-To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, SignKirigami <prcups@krgm.moe>, 
- Taniya Das <taniya.das@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Dra <oss@bydra.dev>
-X-Mailer: b4 0.15.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=787; i=prcups@krgm.moe;
- h=from:subject:message-id; bh=ERhLcZrPlRwKUEj4GbEjXsSPxN0kCZOoWA59qsl7SgE=;
- b=owEBCQL2/ZANAwAIAV0dOJt2umJjAcsmYgBrNJtC3wbHRj3GMfoVWf4Ctjreb2OYBE7bhiJel
- jIZqWiuqS6JAc8EAAEIADkWIQRSClJ2zjncUdNU0FFdHTibdrpiYwUCazSbQhsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwwLDIACgkQXR04m3a6YmNmAwwAsfinZlvW+Ou2Lp3iblT5DkZ95wFx4SX
- 5WqmZ1Hr8ALDxZBEsLX89DiJLvBwmJwMYWkb//H5bKn8njIgVram3yVhTHoGVmpP/EzztiflxsD
- fhAjUTejpmfEkLF7bpJCB8Po5Ed9n9eGwAvo1XlXDZetYmPYYO1reJWyR8uy5yXqfCecn2QTxWr
- bxefx7qUlp19LXiQwXGIwgiZjtZyUJnwIY7NYS2aDNQR7p2xA9dhXhhk5Am81hYz8DTRGPaNfLl
- w2Foo2nDJ4J4g5DuIxrMnisHRJlNKDAxHviX5WWuyWmgrEuhBQy8pm49r6tI12k5UJeQycOqJxm
- kMZR16xSsoG57H+QMDksz8Cqzj9QOw5mttMj2sdqlp8JkMXBk+5dfCSWe5D9KJasfeRXqgl4AUv
- JA/aFzUPV3pjmoFkD9bAn2VWBOkw1shNOy3kHdSCRJtOiHFdP7lmGNrTy3DxUD0QeKmS5l9o6zT
- k3bFbxHEhoeuBbzBTLGmC/xSyQ0JVYf
-X-Developer-Key: i=prcups@krgm.moe; a=openpgp;
- fpr=520A5276CE39DC51D354D0515D1D389B76BA6263
+From: Ammar Muhammed <ammarnegm2023@gmail.com>
+Date: Tue, 29 Dec 2026 23:51:03 -0600
+X-Gm-Features: Aa3M54oTGCaBnrt-g1Xv1tB29WpPnhVLuZjinovasBD6-_xyf3_bjtJTs5B5GiA
+Message-ID: <CAJR9_XS39F0S2oVXUU4bHk9E-GbE4T4hsiU=1oUYc0G1DZtnNQ@mail.gmail.com>
+Subject: Re: [PATCH] Input: atkbd - disable event_work before unregistering
+ input device
+To: Nichakul Cheevachukiat <nckcvckforwork@gmail.com>, ammarnegm2023@gmail.com
+Cc: dmitry.torokhov@gmail.com, linux-input@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	syzbot+1e2ef9bcb29af666b2e6@syzkaller.appspotmail.com, 
+	syzbot+f8a0f50ead274d8516d3@syzkaller.appspotmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-Document the Netrani RPMh clock controller.
-
-Signed-off-by: SignKirigami <prcups@krgm.moe>
----
- Documentation/devicetree/bindings/clock/qcom,rpmhcc.yaml | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/Documentation/devicetree/bindings/clock/qcom,rpmhcc.yaml b/Documentation/devicetree/bindings/clock/qcom,rpmhcc.yaml
-index 43e6aa56ca4..2536e4b2f8c 100644
---- a/Documentation/devicetree/bindings/clock/qcom,rpmhcc.yaml
-+++ b/Documentation/devicetree/bindings/clock/qcom,rpmhcc.yaml
-@@ -25,6 +25,7 @@ properties:
-           - qcom,kaanapali-rpmh-clk
-           - qcom,kuno-rpmh-clk
-           - qcom,milos-rpmh-clk
-+          - qcom,netrani-rpmh-clk
-           - qcom,nord-rpmh-clk
-           - qcom,qcs615-rpmh-clk
-           - qcom,qdu1000-rpmh-clk
-
--- 
-2.56.1
-
+Thanks for testing!
