@@ -1,109 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.244.194.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798627693;
-	b=1SyScOooW847xAqdTUepJGRLcqq4SzIJKRSGg8rlFyu+YIKo3I6habfX5Kh6NUmdE9YX
-	 KnSxdywEQDUkRcB93Er2/KPBCJyYP4Un5W+WcaLJtHH07vIZbn3xiOox32EaAqZPfj8zq
-	 SY0lL3D4nT1hDtFNfqZQ6MiEgW/wV85EdBf+ufasiWtzw6mCDaaP0ZfW6UOi9ET5cxP3M
-	 GVqQ+UjxhJFj7I/f/9T95Z0/7uNxSfpV6ZzrijucTHpPIsZZ+FlKEWDXhAlsh+BR8I7tZ
-	 UfR7FYKLRjGeeSvi7KMO4ZI2dXZZ4zcW6Tbvxae9RjPCyVi8syZIx5wYf/PMdSSoODQ==
+	t=1798627703;
+	b=t3R5EM5hEuBDQUIzXEliry7EAiyYRwe+3Y9WaSk73CrGXluWgbQwVjPQxsyPNwX33mBM
+	 0YoMVhCB/c7cGhbXY843+OoMq/pKBNixxwX+EknvotNX66LAFkif06tJj1xbFki9KiAOm
+	 U/eTCnVlYSaAc4VzjlkWBvnN58fB/tmMnp6lBYvt2HKh43dk2UKwXCUIFdlmr3MHPG1cM
+	 EyiZip9pmWMLpPw1ItEPmeMj1xS+qxFeJnAaXtgbHlW+I2rE/wv/wHp6npHFr0E2mHSyv
+	 5qbf238yiUSb/o9H6mTvJyrYUJ/mcUyOX+rZYgoCULp9Isuyk6MEZVBLoZq4Awj5YKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798627693;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=+05Xrm3CEx2qGjZLeEJdjoFgWRLL9GpKaAxu4hUDDv4=;
-	b=18ews1UWaM6pbk9GVcAbnDmAiGpu8RmlrOaa00TidSVabKJdwh5alB06cNZd23zWmhfj
-	 m73llgq9a1+OgI4aIal5vni0P0lkyf7m03Wv36Fk1B3nztHi63NkZwtKaUNGM5YMSICqN
-	 7XyDSowUHF/w3AQ2+YgV66K//ak9mMlgtykncA87K7wmavRIuOBIfpWwGlOTPKo3lbdJk
-	 ThE4DpjW1oQ+G7QCmtC/QzJHxDLepeZPRevKo5kA0oHy8ZTFEXLHynJdidlkYsTwMMv7a
-	 Zn1dIkrYuVz8CF/m+Oz/fJT84Ice/bQiJAmEVl9Nmes4EyQx69cf5QLxkUWhPaIyU/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798627703;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:X-Virus-Scanned:
+	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
+	 Received-SPF:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:X-PPP-Message-ID:
+	 X-Rspamd-Queue-Id:X-Rspamd-Server:X-Rspamd-Action:X-NC-CID;
+	bh=8P1J7AG90ZVsy032cHJSKFXCMjeJp2tkiKag1NKZW9Y=;
+	b=B89qhx6+WP0DATfuINAtDp9u4FDi+6et6Nt+sEmq6hRZENXXUgebFYRcRf3mbaoklBhQ
+	 toQxF3nQP6PejWykfrroqz1dm7hAcYdZnAHjWgJBSwBecYOc4drggcVcbbVw6L8RiuJw+
+	 sDaeSqKTsgyEHkfMfbjv3mJ5rAGvEhLqXOhS9SPHZojn0SU/lf/zyaBomO1lz1xKTMMct
+	 yF3UhkdIdXfmVhstJM4dMNardTyL3Uy+6CK0diLE1Cts+UWS80Vt2akyYECzB2eGI8Rcx
+	 JMiB58K9SvGHwjcT2BPzJbWTtLiHsWkzDsFSVWf3PI3A8H1eOy+PO+YhNSH4393VGxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OlMxkGuP;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=phwe.de;
+	spf=pass smtp.mailfrom=phwe.de;
+	dkim=pass header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=dlagIslQ;
+	arc=none smtp.remote-ip=185.244.194.184
+Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [185.244.194.184])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D398A606A335
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 10:48:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D398A606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12A8F606A335;
+	Wed, 30 Dec 2026 10:48:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12A8F606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phwe.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phwe.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OlMxkGuP
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1d46385cc5aso1825618c88.0
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 02:48:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798627692; x=1799232492; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+05Xrm3CEx2qGjZLeEJdjoFgWRLL9GpKaAxu4hUDDv4=;
-        b=OlMxkGuPbUnz9XzHvuG/xTztTSCx4Iq2WorUJ50n8StMkHs7NGxsci7KMrgz3R+z+7
-         Tqs7Thd26/QbYbD8YKLMIXQbfYQN6cLDi67foB913BbnXkVhXGONqBdfMhFS0vF84hiG
-         9QYIOQOkmQCS6MkXbf+D0IrOgTYPZYODwYB9TfruS43SIfL4Nq2y0Jk0Ac0veU6HtLiW
-         qjAteDqofIJa6pKDyMAvQcMY5CWSAuc75FARxglGDmSGte3RssQBpaOV4ohpqdYlcFF4
-         hpW/X3FRfBtgq5EslutyuPG3RwCSal+QMTGTfUrAykCPtVnljY5WVqMk+1uwmVFPftB1
-         uyWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798627692; x=1799232492;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+05Xrm3CEx2qGjZLeEJdjoFgWRLL9GpKaAxu4hUDDv4=;
-        b=Srb8V96R4GZfO7ij1qEPwZiUrCHYo3YmLy7mzd+AdPS963ydiK5iylDpQMx2NPCgVj
-         z6vev5nqY8X49SjH/9FADva+EgiglKk9bXlQEtYbe8qvZFLjuJlx71EqKnkg7zFB3+Wz
-         KLFmv4H5psSiaoD/MHjYKCmXj3K3OMITNjft+xugu2uJ/NVBnOlf6YmvDrrH9jv1WUm0
-         FoiPXHI88uCFWybWChNz0wiVFmkGbp75Y9n6A2POuVr48B8sD7OLSp1sDFAjo1P9tVpf
-         PPOCCHMTBzB4/efoDbD99Z4XGugOc0T5LSblYgMUJ1NVGApEGkbL3mT127zQy5hUIv2/
-         ehaA==
-X-Forwarded-Encrypted: i=1; AL+hErGzOU9/B19Jv/inOoKpn7Hm1hdBkqdusglV8BX1ezIA7H/N0wUK7/n6lcW3zRXsE1glaVv405bYKnjqURg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFCf6G287bM3+5AziO4ncvwUs8dtJALG0Xi7BLmHfSttweWmK9d
-	uXSVkz+5AfAJIFIIhJH71LKGqzecUlFcA9oB9TZ0DO0F0/uNR294kpPi
-X-Gm-Gg: AZFdTZcoHtfZQr3hiAMDZIKug1w6/uqmJh7AFPXuYH319BK3fRtUhke5+7TA1B7Uag4
-	FlC62Q0GV6DVZFr0y0P3Ksegl+SnAqGPplC9bZcZc2DXrzcgAQ1ignr8nsxR82mn912+hskBjMi
-	ji2dugASU7RcbtPX1t4xXo0aRBQ6xYVR2PfzNCq31efL6ujAoy2Gdo7DDj3Ztl4hVRayh7NDwLF
-	EIcQ3zo0UQOGecQIe1/5U03vtDB/soXBaoMDnj8OgoQzv3vTDAHapROZ8qL8ZLgK9W2cu2mbuLJ
-	fvajUIcTvCP/oQKuMO5I2bTw/HEJ/f1Nvd4E6QWO8bh6wq/ViqHrUJdkMR/5DHrf1l/hFJUDyyX
-	iq6Lvu8ryFbR7pJKfB5GOax/9I9A2FQ6AJjSQFyIMgfYk/03JBvUQtVpyLKmZuZycsoxM5xR+Hl
-	B5wMtJ8MIa7Yi/V7N2cSj4X9Usx23uFl2BzXdqgUOPd753fBeABVcg1kAjB9zvNAZ0VoT4zgaGU
-	ILnHZWsd55yt/Qx6kbVpIekqPOgcRDkZLvjpLpZ6k4v1lx9y83qPsw6CxVdRxb4uaHXvno1hdUd
-	bseMoUDZaDsPXvKsTKEJBdoIqalT1m5GMJbBKudD4QHTxumRKBdtj3xs6EcfYY9x3DDCuPzM3Gd
-	AzHuarKpQ/3h+FBNW
-X-Received: by 2002:a05:701b:4506:20b0:1b7:7c3d:5521 with SMTP id a92af1059eb24-1c9b7f9c489mr25453010c88.15.1798627691699;
-        Wed, 30 Dec 2026 02:48:11 -0800 (PST)
-Received: from distiller-vi0m.tail560161.ts.net ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm97859539c88.7.2026.12.30.02.48.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 02:48:11 -0800 (PST)
-From: Utsav Balar <utsavbalar1231@gmail.com>
-To: Jakob Unterwurzacher <jakob.unterwurzacher@cherry.de>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Jakob Unterwurzacher <jakobunt@gmail.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Tony Lindgren <tony@atomide.com>,
-	Joseph Chen <chenjh@rock-chips.com>,
-	Lee Jones <lee@kernel.org>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	mfd@lists.linux.dev,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH 1/4] Input: rk805-pwrkey - enable the wakeup interrupt during system suspend
-Date: Wed, 30 Dec 2026 16:18:03 +0530
-Message-ID: <20261230104757.11546e813e24-utsavbalar1231@gmail.com>
-In-Reply-To: <7bec766f-14b1-4eac-96c7-d7f1cf38021d@cherry.de>
-References: <20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-0-cb12621c1fb4@cherry.de> <20261029-dev-tiger-v7-4-pre-20261028-tiger-suspend-b4-v1-1-cb12621c1fb4@cherry.de> <avUGEQhSKlko0Fm9@google.com> <7bec766f-14b1-4eac-96c7-d7f1cf38021d@cherry.de>
+	dkim=pass (2048-bit key, unprotected) header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=dlagIslQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=phwe.de; s=key2;
+	t=1798627697; bh=8P1J7AG90ZVsy032cHJSKFXCMjeJp2tkiKag1NKZW9Y=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=dlagIslQlnMc8Jz6oasc/QG5MAKmgjVp38rZ2BcncaKkpmbWrX8oHSijXpHgbj0oG
+	 TEE0R4hsh3MhIqYPoYWJk0LIFfcViZ7NhoJy1fYChqM3imbRFbOHWbNFJTJ5lefjGz
+	 qnbNdMNSqREHosdvCC8zMSlbKgvynQli4duMLVMCFXHlmihUozNoBfrNIwPUTshFJ/
+	 lwMtu5MpuA6PtzCzElmDHLLdT/GxXy6t2Ds6/T0vGwwQVgvSY0WCeS34l2hOskLUDi
+	 k1KOQr2dqBiZDnyShmdaX1PbnxUuaMHv9xXGhQGmO0Mp2Z9AiDQkwrX9ynrVynG3C2
+	 PUXABD45wDCIQ==
+Received: from relay01-mors.netcup.net (localhost [127.0.0.1])
+	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jzmy93P6mz927v;
+	Wed, 30 Dec 2026 11:48:17 +0100 (CET)
+Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
+	by relay01-mors.netcup.net (Postfix) with ESMTPS id 4jzmy92fK8z7xjl;
+	Wed, 30 Dec 2026 11:48:17 +0100 (CET)
+X-Virus-Scanned: Debian amavis at policy01-mors.netcup.net
+X-Spam-Flag: NO
+X-Spam-Score: -2.901
+X-Spam-Level: 
+Received: from mxe95c.netcup.net (unknown [10.243.12.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jzmyB3TQVz8shG;
+	Wed, 30 Dec 2026 11:48:18 +0100 (CET)
+Received: from mandalore (p5dd25616.dip0.t-ipconnect.de [93.210.86.22])
+	by mxe95c.netcup.net (Postfix) with ESMTPSA id CE64A80165;
+	Wed, 30 Dec 2026 11:48:17 +0100 (CET)
+Authentication-Results: mxe95c;
+	spf=pass (sender IP is 93.210.86.22) smtp.mailfrom=kernel@phwe.de smtp.helo=mandalore
+Received-SPF: pass (mxe95c: connection is authenticated)
+From: Philipp Weber <kernel@phwe.de>
+To: Amit Bashan <bsnmyt594@gmail.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Christopher Griffin <christophergriffin05@gmail.com>,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] soc: qcom: qmi: Don't read beyond the end of a
+ message
+Date: Wed, 30 Dec 2026 11:48:09 +0100
+Message-ID: <20261230104810.549508-1-kernel@phwe.de>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261229230006.521523-1-bsnmyt594@gmail.com>
+References: <20261229114547.322819-1-kernel@phwe.de>
+ <20261229230006.521523-1-bsnmyt594@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,31 +92,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-PPP-Message-ID: <179862769813.2432886.2371908071477080405@mxe95c.netcup.net>
+X-Rspamd-Queue-Id: CE64A80165
+X-Rspamd-Server: rspamd-worker-8401
+X-Rspamd-Action: no action
+X-NC-CID: wd5WqTATwU2bEMG8SSaCyI5Ndxora1SAC+j5G3RQ6g==
 
-Hi Jakob,
+Hi Amit,
 
-On Fri, Nov 20, 2026 at 02:42:57PM +0100, Jakob Unterwurzacher wrote:
-> With this, rk805-pwrkey can use dev_pm_set_wake_irq with no issues
-> (tested on RK3588-Tiger).
+On Wed, 30 Dec 2026 01:00:06 +0200, Amit Bashan wrote:
+> If you agree that such cut messages should still be
+> decoded, I would send v2 and you could include it in place of patch 2.
 
-Same here with the RK806 on I2C (PamirAI Lapis One, RK3576, v7.4 plus
-board patches). I use what Dmitry suggested:
+I agree, your patch handles this better than my patch 2. As far as I can
+see, the downstream fix that you mention also skips an unknown optional TLV
+without checking its length against the message.
 
-	err = devm_pm_set_wake_irq(&pdev->dev, fall_irq);
+I tested your patch of 21 December in QEMU with KASAN, with the larger
+buffers for pd-mapper and IPA. If a message has an unknown optional TLV that
+doesn't fit into the receive buffer, both still answer. With my patch 2 they
+don't. If a known TLV is cut at the end of the buffer, KASAN reports an
+out-of-bounds read with the old decoder, and your patch rejects the message.
 
-Without it the power key does not wake the board from s2idle, with it
-two of two presses did. I have not tried deep sleep.
+I also compared your patch with the old decoder in userspace, with the
+message tables of pdr, ipa, ath10k and uaudio. Every test message that the
+old decoder accepts without reading behind the end gives the same result.
 
-My tree also has IRQF_NO_SUSPEND on the i2c-rk3x interrupt, and I did not
-test without that.
+> The only other buffer that is too
+> small is in samples/qmi, where the longest data response is 7 bytes longer
+> than the buffer.
 
-If v2 of the key patch still uses devm_pm_set_wake_irq(), feel free to add
+You are right, I missed this one. The old decoder reads past the buffer
+there. With the patch applied, the response is rejected.
 
-Tested-by: Utsav Balar <utsavbalar1231@gmail.com> # RK3576, RK806 on I2C
-
-Please keep me on Cc.
+Bjorn, Konrad, please ignore this version of the series. I will send a v2
+with patch 1 unchanged and Amit's patch in place of patch 2.
 
 Thanks,
-Utsav
+Philipp
