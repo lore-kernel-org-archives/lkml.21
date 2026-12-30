@@ -1,96 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798636742;
-	b=yiC0fCnRmX66fKJuO7xBCjvNvjb+Va1ZrphryJ1odd2OaOlJ92TEhzfgeiCc6NW4IRcH
-	 c9Usso2x/E9+O3WAXQNfH072poAUq2xQ/JxGI8SrM/RWavjZX2fqj/4uaHHfugGj1JxrZ
-	 TRTuJrECJcnT3dtNJ7rd1LG7/QRHNFyvjCdm08k4nGX9zF5d5YgAyCcoIZ9W9ox0htHGX
-	 GcDWkbBNQx5ZmsTCGWmK9E4io3KzI17WUZVeizcvg8yDas7c/tXtE+iyB1bJLdVBC72Ok
-	 O7ZW/jdaWqkXpYvGYmOZs/voEzsUjdtTFgqldyFUSek2f/Z/2c//kOF+pIGitm+WspQ==
+	t=1798636751;
+	b=EifPaf/1iAMrbMviruSoL5iwvHihr7VgzJsF4LXS8f5j3l7ORXpLG3OtfIKFGZqwNNnt
+	 P0g9+YZZLnIBh1ux93eOcEroK/otFg23jOq8nNRlm9H9phUkt3vdIMzG4jNekHgm5kMHw
+	 YBllEhWF8YyckcelPb8c6gha/K9ED9EGawwXyrfUX7jGHztS5VB+Tq/LdLXkCHAu88acZ
+	 3hZtXdjs4TvTMIInv7XjwhVgGbtLWlaf1Wp6dazX9ADAWMv0vytf7Kub6+3I89QvnAab7
+	 gFFF5g3JyvoHNbOqLQyDhkWCJ90DJFTe2oON4rHFo9Rx/VPFwKbvylCeUm7z/cZF9qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798636742;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798636751;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=+555gAHwE4ANPG4T7MjGkY+eH9yB1s+m7lIoM1NYRkE=;
-	b=3xgApMjgclMReG0y+xWAgDlXg5z7l1ia9IYK6AHahU302QXJSUFBTPotGeXi37AMZDQ3
-	 BHedtDZTmbzkdAvyCLK/YdMsfODuvt8VFEnzGE9hOQJaIg/4gY1LsGHAkILZUgJHeSF1i
-	 twpL6qNkh8YXe2opM9NbvnrdrrfiVVb9VxObsTvkgUXFG0HOb0VVwFGt6LMjQfdWF/9Vo
-	 6+xsY21Ckkz1ak/TfwxSU6uZt7l7ZDtGJb6EzdAC0xYVmCLNe7UOiEO3DfHNe1M2kF23L
-	 ebDZ53IcmLsj3xIPAUwHgSth9UMcct7dY7U+jwx1RX8h6U+SCWiTFn4Tj5Jk2drMvvg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=XqKzwAWTphmOiA+6xx0IR2qfHsMf1vzOPb/orGVhc1s=;
+	b=Cl+pBJct/b0BkCHmOn5DQd5mRQ3RMtLeEtqMoGVe7SSj6p4ExKKgj2Z62MhhbxtnnNQI
+	 S5fzim3credOfdJ2UcJoEMf9A3XdWcgIa+mHtzD61L60g2rbH7sHLK6Ijxm9KFyMqlCvT
+	 VPd+YEDMBP5JYNaVk4F2GPCUqMJJ1mzhy/3IS34DdQOOul4a7FawN2J8/RPZ44ELMv31b
+	 i+Aloc1tga8eng0dq/PPtrT+//toARFf9TOzmwi0edR1k/k84EVuJiYkyIlumHTHHr1hL
+	 dHSykuMJUtnIvz/JT7p9zvRTB5f4xgC8YDeZVOfgZlSnrGoig+q/ytmEFCBWmBNPP8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Iz07Z7IN;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qDOg+LBx;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C6CB606A682
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 13:19:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C6CB606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F12DD606A688
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 13:19:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F12DD606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Iz07Z7IN
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so48522095e9.3
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 05:19:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qDOg+LBx
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f7726a6457so33845165ad.2
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 05:19:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798636741; x=1799241541; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+555gAHwE4ANPG4T7MjGkY+eH9yB1s+m7lIoM1NYRkE=;
-        b=Iz07Z7INFmfyLSvC7WTnuwl2p7Sko0b+DqmNbYWRXJp1j7701EVjmh4/amanR3Rame
-         wLzbDsDb7EFdTzivqq3A6mB2VfrcoDb8hHxPKBRcCwiBar9sxZNhYkJQOC/ob/a2BTFq
-         0zkA/TFOuuhBkBeZ8PmoLIIwmIBKnPtgvM75emGDmvCYlojWHKa+rIghaCFLEHEL3FXY
-         UBYYwSTvig+gF6ueEgzTRLsWx7OrFpR9FXp3rqe8ZziqQm/KZtmWKow96aBCjRmzQPPd
-         0+hlHs8Nf5k+bdKOKC85U8n5AbtOvAonO7j7AmXnJzh6kYOKQJCw4oo/xqqkwbcCJ0w0
-         OJyg==
+        d=gmail.com; s=20260707; t=1798636750; x=1799241550; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XqKzwAWTphmOiA+6xx0IR2qfHsMf1vzOPb/orGVhc1s=;
+        b=qDOg+LBxL6y7jQ/9gyYvrcfFtNtagymit6LZYKu1Dd4lsjz8xSXolLxajGGUp/nE6q
+         uLm+GtdeHkJVWqHpSuUp/Qj0VrepUL2m9279Db+JVw2CtRTCSsx2vJ5xsLFMdOOhGUfU
+         X2GdzUDU8cY3S1T/VrimTGprBccZUHgKNDYjUz9DuiMl5IoMM/+ptzUnyhqqisHCuf6k
+         /pS7xFyHDZn1VGm0RV7PwP/SkyctBZjfnUiLS3llxKAQtjSUeSkO5g9o2fUsFL1BTLBI
+         DrR4g6ww1iSnR9fuQHoG7utmXdQ4lNKCEBXHppiAR+GbNkqC7R/H2Q8oSu4N3eFIKD8m
+         0Z8w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798636741; x=1799241541;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+555gAHwE4ANPG4T7MjGkY+eH9yB1s+m7lIoM1NYRkE=;
-        b=r463vhTBrbBap0seiBUU3poBWFzpRjSyjzftbJXBLXs1W+mxg6LdvwRQXvbgMYTNtg
-         t5uY46EgiDGTjhPqnOzRKF0DLwpPe2ydlQPR3MDZ7m6V6byG4cLCqpIElF7DxPe+6TUR
-         KGE11Mq6F18WeF61ZcbEHdxS6ESZplkyJa0lYm6iR4zyyoqiFIwsaE6LU49OaAJDabrv
-         veFxgu/xb7z6hwdOXwBgChuEhAugbFi/sp9Z1DZyHCmxv0eluKuhiXJgSJk0zktbEaJK
-         ZBkSv6lBl03KicTZfL29ED37NPL4UzvfD/0xerkz1vQHXsmpGKTwR4g6MQ2vgly4NTJT
-         5Zaw==
-X-Forwarded-Encrypted: i=1; AL+hErFy4EhZrJBHQCbh8APg5qh4sl4cdyTRrghyPZfD0oX1igIQhEKF14NxX6aa/iLr7vPnponjO3lEPam3ibk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFYEwYja2731liIb3wSwTyleFAGRwbZLBQXWntnfFj6EE93SyoO
-	bRDwamdIwELk6FtVtFQqE9ma3rOI/+qIoxeGJGKaGoQvwnIk6hdKyxb4po+nhckuDf4=
-X-Gm-Gg: AZFdTZcZ58RnaBgKJNiwTW5yJSmzsOCOxq0h88VKzClqAdxk96T0hBlwO0gmYH7nlBX
-	z5wiMMo8oelO1FAlGHfBuuPgUERBxnrR+FnjJ36wK93JMBF2ROykGSUjUPSfDHHhHEnkcxRRswR
-	InBkcdYAWb9WzAGwUWRs1qhCvjtG/cT4aiMEgWeZRLCfT7eUgyu3IEhsjUtZ8fxReQsNwpNZ1Zm
-	GZbGjd/59dFa6HJ6M3OOfaLWmHw58+2AlY6tOIH3X5rP+/YDgJBbeeVM25OAVbq1XvPnbZyaYs/
-	90OFfas+7ScNcwhemdOyi450Tk8Qsbp9SSsmRrDk0HhjS16F/D1le7ru9Hhcx4/dflMHuhw5Fti
-	bmnwnnOez7l+76eLLx4mrZ5/tKHsl/iG9EcZLTZZruSlL+yasOZo6a0xLjBnPhvE6Rj/YSoZ953
-	xQ5vD7NBTqWup1GOstIybQp2t0nykVvQEwJo+1T/6yBp5l9/toiBzaQPYFK9gPx5FAVbcVP31rC
-	eJawSiPXXRpEjGOm5bF7YVZsuZ9KxYfkoxIcj9ubPwfPAm0Tg5Ypt0YesfH5ebZ7ZSJ4zGldsFH
-	cAZ8bU0fqhGckWzIL5Sl7mdKxvxf/9blYfGubLBxBKpgBKK1RxSQloqCV9Qz5A==
-X-Received: by 2002:a05:600c:468f:b0:4bb:7987:fbc4 with SMTP id 5b1f17b1804b1-4bdcf8af11dmr432898125e9.19.1798636740858;
-        Wed, 30 Dec 2026 05:19:00 -0800 (PST)
-Received: from localhost (109-81-35-19.rct.o2.cz. [109.81.35.19])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm838260235e9.3.2026.12.30.05.19.00
+        d=1e100.net; s=20260707; t=1798636750; x=1799241550;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XqKzwAWTphmOiA+6xx0IR2qfHsMf1vzOPb/orGVhc1s=;
+        b=d4I1JSX4k7JIco4n0SSv7aNEWaFfBrREFWsHL1ojbYFFC3IZJRIVFzKV1OFowRHyrh
+         Grg7QK5S9xjLjSm93VKTvBFcdpgLJ1EouUT1eKiApTc99z38+if1Tw6OHQdplI9fxHVz
+         sr5QmoXZ0JItEy+pK5ZErZzG+7FN+ACrumHTEKbdPGUv0fgUs/fekHgITHNVsXoiJ5IS
+         HE7RM2+OfkPD4/FZ+09gGfAgmkVk53/VW98Ok+k6i+tD5vivtkfe0G97fawLYTtcKqr2
+         2joOqDvSEiaWhG4ngVPAnSXU4v5T5IObgWIFaJl+AkzMb6JRF9Q5wgqfjZCHLth+a8J1
+         4lwA==
+X-Forwarded-Encrypted: i=1; AL+hErFzSJYIO5EDai30wLbXqXWpsfgDidiOpmqpF5jptxcVMbRiYnoi+WNB4aWfgim53Uu8/EcB6typIZuq68c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2x/GMVuYueNoCDXUuF+SyQNDj8yYREigpCvQH4KxxYLPMw/FH
+	0jLQrfnki5iokJ9T2Y0mzTjhg0NjXHTk9WpTVUM80irZtAIph37vbR2i
+X-Gm-Gg: AZFdTZemfaGFxaFhDGAgCVzpkfmotdyUSSoOPc2bjl7QbQnAYE0X5hSGDKmiYA8vuCH
+	cvxfIsvq9F5Uf5kkXHkNH7pPli9IkU0pZdvJJ2lABp9KmDuXLO8vzQdsIMR6RdqGlTinH1Y7oC9
+	d5FPZLtFfLwn4tM4RsEHE7EdOpEXzTVrRfV7OaYE+0NSATkOrYnmAl6MEVNlxTLiagra9krO6N2
+	FnotQo9DBhqZAYvTnMazLp0QTqIV7lB6BkOmX+G51Eg18paCXhQmU8qGfM+ETX5LSX2EU3RTxhS
+	qo5fyxvs3yrhejIQoHbOctD1ndeGNq3vIKkpXnXRmrF7pZSQvP14HwFn92SCWUPM5pN3wrZJT6N
+	ucwXnsIMTZkJZJ7Oc0HzfoMz5NimLmT2nzpE+jcOYi9lrjdhrAWJeIvccjZTz2EkrGhLJfRGaMV
+	TsJ9+je3HKgD25vTZATa0OTyO1DLmL5okL8hnrYF/LqjwNoSOvZeffiUSrW9nxZgl/xfzj6so/b
+	SgUeKLDMUGBMrDuXVSjm/ey3IgpHdQz7drKbPr88bQczB+dQZ2pofqDPZ1Y2zm4aJnDl8tuhe7c
+	l1r4hig0oCQuDmE7YSqui/HdOq3L2bkwIHR64a4LDvasB5qqjJFBZCv3ZUvXe/HxkqrgAXSvSgV
+	DFwjnrW9HKRhce6rAU3IrsSCHtmbt0kt1TX4u2ICo4bkj7ZoMQ88EWDSw9kMbwGyFj9TJT25pxr
+	T7PisrcxYYSx6GCfB5aHupeL6M
+X-Received: by 2002:a17:902:fc85:b0:2f7:62fa:c4ac with SMTP id d9443c01a7336-2f7722eb4ddmr247131585ad.41.1798636750022;
+        Wed, 30 Dec 2026 05:19:10 -0800 (PST)
+Received: from localhost.itotolink.net ([42.117.110.163])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f598647f55sm221730825ad.72.2026.12.30.05.19.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 05:19:00 -0800 (PST)
-Date: Wed, 30 Dec 2026 14:18:59 +0100
-From: Michal Hocko <mhocko@suse.com>
-To: Alassane Ndoye <aloutndoye.an@gmail.com>
-Cc: akpm@linux-foundation.org, rientjes@google.com, shakeel.butt@linux.dev,
-	hannes@cmpxchg.org, roman.gushchin@linux.dev, muchun.song@linux.dev,
-	linux-mm@kvack.org, cgroups@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH] mm, oom: throttle page fault retries after a failed
- charge
-Message-ID: <azUEw5NZhLbVx9t8@tiehlicka>
-References: <azTn6LM9GN9YkXrs@tiehlicka>
- <20261230113115.90043-1-aloutndoye.an@gmail.com>
+        Wed, 30 Dec 2026 05:19:09 -0800 (PST)
+From: Lee Seong Hyeon <ihopenre@gmail.com>
+To: dhowells@redhat.com,
+	jarkko@kernel.org
+Cc: paul@paul-moore.com,
+	jmorris@namei.org,
+	serge@hallyn.com,
+	keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 0/2] KEYS: limit the work done by nested keyring searches
+Date: Wed, 30 Dec 2026 20:17:41 +0700
+Message-ID: <20261230131743.1916-1-ihopenre@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,77 +102,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261230113115.90043-1-aloutndoye.an@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed 30-12-26 11:31:15, Alassane Ndoye wrote:
-> On Wed 30-12-26 12:15:52, Michal Hocko wrote:
-> > There is https://lore.kernel.org/all/20261202095450.296675-5-mhocko@kernel.org/
-> > currently waiting to be merged later this release cycle.
-> 
-> Thanks, I missed that one.
-> 
-> > The real question is whether this represents any
-> > sensible workload and thus whether this is really worth fixing.
-> 
-> Not that I know of. The Launchpad report is a manual setup. The closest
-> I found is an old OpenShift bug [1], with conmon and runc both
-> unkillable in a tiny pod. It was closed as NOTABUG.
+A search through nested keyrings has no limit on the total work, so an
+unprivileged user can keep a CPU busy in the kernel for tens of seconds
+with a single system call. Patch 1 adds a limit to the search. Patch 2
+applies it to /proc/keys, which searches once per key with
+key_serial_lock held.
 
-OK, this is a useful information and leans towards wontfix here as well.
+Tested in a VM on top of ec4bfec84a86, also with PROVE_LOCKING and
+PROVE_RCU. Finding a key six keyrings deep and in the last of 150 sibling
+keyrings, searching for a missing key, refusing a cycle and listing nested
+keys in /proc/keys work as before.
 
-> The spinning does hurt other cgroups though. Time for a killable task in
-> a different memcg to hit its 10M limit and get killed (median of 25,
-> 2 CPU arm64 VM):
-> 
->   no stuck tasks             7.5 ms
->   8 stuck tasks             52.2 ms
->   8 stuck tasks, patched    10.4 ms
-> 
-> Probably oom_lock contention, I haven't profiled it.
-> 
-> > All that being said I would rather move the sleep to out_of_memory to
-> > catch all callers.
-> 
-> That would sleep under oom_lock. I gave it a try and the test above goes
-> to 1107 ms, because OOM handling in every other memcg waits behind the
-> sleeper. 9bfe5ded054b ("mm, oom: remove sleep from under oom_lock")
-> removed something similar.
-> 
-> Sleeping in mem_cgroup_out_of_memory() after the unlock avoids that
-> (8.3 ms), but the caller can still hold other locks, e.g. the inode lock
-> for a shmem write.
+An AI assistant was used to find the problem and to write the patches, the
+descriptions and the tests. A reproducer is available to the maintainers
+on request.
 
-You are right. That would have been a better option.
+v1 -> v2:
+ - Rewrote the commit message.
+ - Also count revoked keyrings, keyrings without search permission and
+   the keys checked by an iterative search.
+ - Share the limit between all keyrings searched by one call.
+ - Do not hide -ELOOP behind -EAGAIN from another keyring.
+ - New patch 2 for /proc/keys.
 
-> I am also not sure the other callers need it. A tmpfs write() gets
-> ENOMEM and a read() into an unpopulated buffer gets EFAULT, one oom event
-> each, and that's it. Only the user #PF keeps retrying. So I would keep
-> it in pagefault_out_of_memory(), unless I am missing a caller.
+v1: https://lore.kernel.org/20261229164916.46379-1-ihopenre@gmail.com
 
-Valid point.
+Lee Seong Hyeon (2):
+  KEYS: limit the number of links a nested keyring search looks at
+  KEYS: limit the total search work while listing /proc/keys
 
-> > The warning is not particularly useful here. I think we should drop it
-> 
-> I can send a patch for that. It probably makes sense with or without the
-> sleep?
+ security/keys/internal.h     |  2 ++
+ security/keys/keyring.c      | 15 +++++++++++++++
+ security/keys/proc.c         |  9 ++++++++-
+ security/keys/process_keys.c |  6 ++++++
+ 4 files changed, 31 insertions(+), 1 deletion(-)
 
-Yes it does. Let's go with removal.
 
-> > As already said I would leave this alone unless this is
-> > a practical problem to solve.
-> 
-> Fair enough. If the impact on other cgroups doesn't justify it, I'll drop
-> the throttling and only send the warning removal.
-> 
-> [1] https://bugzilla.redhat.com/show_bug.cgi?id=2002873
-> 
-> Thanks!
-> Alassane
-
-Thanks!
-
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 -- 
-Michal Hocko
-SUSE Labs
+2.53.0
+
