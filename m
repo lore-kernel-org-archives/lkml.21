@@ -1,59 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798641556;
-	b=xgWUZ1r77c/JCFzX3pJ3pBJ4mcFpXTr2EEfPfqLYtzfFQ8/9QINZT+hS6yiqHLl1m4XH
-	 na82c0/OK5LdT4pJyHvX1D1XFpbiIKvBuJDUXfNKl1DXxRMUFCY9P3Ry/bPMz7OZ/xfCF
-	 OHgV94J0tMtUUqGdSpLQlXc6v+7j6LiEyR3zgTFpnjLouRTq68L83FA+KhY+vj7ZhhDMt
-	 0O27YQrGs5g9UbrfO70R64fQCpwxqiug7h1ggj6BLx2G9+acPUmTqSTBoRSBIRl8y9snl
-	 xgGbkxgXDSSoQvi6fuLqtyCCnlEJGa5r+gOHC8ZxpWol/4SoFWhA811vUbB9Ecwp9Ow==
+	t=1798641594;
+	b=emtrbcrwv/miwBvMJJs7rKmYSYg9dp4TzulFXiE/C20hU/Z4sSuKACCc7JmnYWn7iIfI
+	 B1P7hsXjEu7hapg6Kwn62aWw6mrvmF0BZCN6XUSNWMPYsfIRg47M4BkEjizJAt5ldPSzF
+	 W4QU2pjcgOz7WV2kEoW1zZ+VHTb3wy0g9gRTREsV2zIXEYmyYMiNbg4RMP+14GSJkaMxw
+	 vngQjOD3MceAWTPoFU6g952o+WueMNxB/7ZMVo0/Ei1QE9RGXIbNg+A9xkxPoxYXSlEtB
+	 g4/k/yRofYtMG4LZ5fhAfy8ZIw7wvj/5Amajsm8naPwbozezJMvq845udRpgWTGqj6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798641556;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=JbKR9MArLQNTgCTUWW9SOSNxrJFSUGFdlecf7FusPWc=;
-	b=pdlfueht6z9boXAqYh3fO+vzgqtCR7sSjIhT/ybFbRfosmZiL0JqhsuvSq6zorop3M4u
-	 1y/ozleot1rgJ9KXhO1vGwNHRvt1dqQ7ubxUW0T/agSxF4YCAhPY92tF0V2blZFV41YkF
-	 TcYcazpXNB725Xeb3ETigVs7r2Yl4PQZnwm3Lz3AG/g1Lm95nGGEkCAiIbE6ZFJgLAi06
-	 pb8/AEURbwTEc4QVBlcuVZsiqNY8xdt/tVHdu5xPxGNxd8vgNyPzG5Chcx52+tABoIzuh
-	 GjEu1bFGigmzzwzvP+X+IoxYcSlYHeBygq5S7mnKqL6JYsNVHeCn2kDvB1U6TgkzRHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798641594;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=SAIfDpWZmBLJ1xrpzP0rURDn3wIMTUpPueVGMzXqOEo=;
+	b=LkAdBAuubnuEhC6Nm3z8L5gH47O/ewFf3/N6ycj9Bh5K3+DUxyHUxxmCQrxcsgJwkc4P
+	 YTJDlREAzMtRYniD4ni6YyljijY5uK0+5rfKYh/RQK7qTiwSTQaFONUkeG0VL09SZUOg/
+	 wesLr+4cuZdcCXlK3G49S7wAlXHDgs2DhX1Hv9NkOee0evz/rS8UW0QcCjHyeQi+L8ORb
+	 pqoOwQEQu40icEilEQHMKKXLxvgqbvwoavsydKkiM6ihNTShUlLE6/SyYCBKymmG5Ajgy
+	 jM3WB4nu3+kFENkZ8X4zyL+T73CXgSrKlEPAc9YkYxEhqVVw+K1okj9ZM+nT+NM9d8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ompq44GB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=szelinsky.de;
+	spf=pass smtp.mailfrom=szelinsky.de;
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=hMOaciDv;
+	arc=none smtp.remote-ip=85.214.127.56
+Received: from szelinsky.de (szelinsky.de [85.214.127.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8DBF606A31F;
-	Wed, 30 Dec 2026 14:39:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29CC6606A31F;
+	Wed, 30 Dec 2026 14:39:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29CC6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ompq44GB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E839A1F000D9;
-	Wed, 30 Dec 2026 14:39:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798641556;
-	bh=JbKR9MArLQNTgCTUWW9SOSNxrJFSUGFdlecf7FusPWc=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ompq44GBhpB7XhztZamC9BmqshYsqhf1nxHR3TvFleG5fd1MF9e/gzjcQIowsUlwt
-	 S7QQa64TM/QSnxddwHmQI5j7a55w81SCdb4Gk0d4nGhgJCBG5fo3KFGHMQBctMKDcr
-	 7+pCaO/BS4x0Nyj/+igOxh0EaAAR5ecMvGI7mK5Wrft3IV4Te2l9ewwsxM434tpXXL
-	 B043uB3QyXqeSU2NN/a/A/hbEYASiu/ZlKO0tMM9D5dhV2e65uiwyWUNHr16kRiD6C
-	 u6BXR1Gl6FgMvT4OlVhKBUneXmPYucaAu31Xa7VCAnaOv1N7/Lp9A/pKNEEHEVRyWr
-	 JkvcZVROps79w==
-Date: Wed, 30 Dec 2026 14:39:07 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Joshua Crofts <crofts@kernel.org>
-Cc: Matti Vaittinen <mazziesaccount@gmail.com>, Matti Vaittinen
- <matti.vaittinen@fi.rohmeurope.com>, Matti Vaittinen
- <matti.vaittinen@linux.dev>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] documentation: iio: Add temperature scale
-Message-ID: <20261230143907.19757f3f@jic23-hlaptop>
-In-Reply-To: <3ae6b477-44bd-48a2-a7e8-50351eed30dd@kernel.org>
-References: <ec8e39723be806468f66b0b9c5ce2adb97d90715.1797318584.git.mazziesaccount@gmail.com>
-	<3ae6b477-44bd-48a2-a7e8-50351eed30dd@kernel.org>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=hMOaciDv
+Received: from localhost (localhost [127.0.0.1])
+	by szelinsky.de (Postfix) with ESMTP id A6587E83129;
+	Wed, 30 Dec 2026 15:39:51 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
+	s=mail; t=1798641591;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=SAIfDpWZmBLJ1xrpzP0rURDn3wIMTUpPueVGMzXqOEo=;
+	b=hMOaciDv5/eqVILDh20v7ThUtkPj1s9TwvMlvl6J+PIu4ipHzFvaGwTSXBcpiQL+hH08zX
+	lkr59KQvPDRn8fqytUirT/g3fUll5JOnwy+Z/NRVHsZZZVWtsjhzLdgrJtKfzt9mY681kh
+	qZFHeX1HqnCdXcQIXkBVG8BNG6LfhatxK011JfwIEW0rESBsnmxIZYXIQy8qKs7JRkPPdk
+	EmY8qhReG2n+S41dd/3p6nT2u0ex33H1tGgdzSukQNOjQgNRcp4GjK7L6SmccKFvARorJ4
+	FpkjxzZlQyBG/gc1dIRXjx5rDx4/ICRfk1ZMrcppSB0DnOl9QGS+Fggpw4/5Zw==
+X-Virus-Scanned: Debian amavis at szelinsky.de
+Received: from szelinsky.de ([127.0.0.1])
+ by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
+ id 0B0XDct4FopJ; Wed, 30 Dec 2026 15:39:51 +0100 (CET)
+Received: from p14sgen5.netbird.selfhosted (dslb-088-070-183-026.088.070.pools.vodafone-ip.de [88.70.183.26])
+	by szelinsky.de (Postfix) with ESMTPSA;
+	Wed, 30 Dec 2026 15:39:51 +0100 (CET)
+From: Carlo Szelinsky <github@szelinsky.de>
+To: netdev-bot+sashiko@kernel.org
+Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
+	Kory Maincent <kory.maincent@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v2 1/4] net: pse-pd: pd692x0: check the firmware state in get_pw_limit
+Date: Wed, 30 Dec 2026 15:39:43 +0100
+Message-ID: <20261230143943.1091754-1-github@szelinsky.de>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <179854718083.2435140.7088393810085366674@kernel.org>
+References: <179854718083.2435140.7088393810085366674@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,38 +81,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Thu, 17 Dec 2026 12:35:26 +0100
-Joshua Crofts <crofts@kernel.org> wrote:
+On Tue, 29 Dec 2026 12:26:20 +0000, netdev-bot+sashiko@kernel.org wrote:
+> Can a firmware update still start right after this check in
+> pd692x0_pi_get_pw_limit() passes?
 
-> On 15-Dec-26 8:11, Matti Vaittinen wrote:
-> > From: Matti Vaittinen <mazziesaccount@gmail.com>
-> > 
-> > While drafting some IIO guide, I noticed the scaling file for raw
-> > temperature values is not listed. This was a bit confusing and for a
-> > second I was thinking that I may have misunderstood something. It is
-> > reasonable to assume, that while I am unique, there may be others who
-> > are somewhat similar, and can thus end up having that second of
-> > confusion as well.
-> > 
-> > Prevent accumulating more confusing seconds and add the missing
-> > temperature scale file to the list of documented files.
-> > 
-> > Ps.
-> > I still have a nagging feeling that maybe there is a reason for omitting
-> > this file, and maybe I missed something. So second of confusion has
-> > already become a good minute of feeling unsure!  
-> 
-> This should probably go under the ---.
-> 
-> Reviewed-by: Joshua Crofts <crofts@kernel.org>
-> 
+Yes. Patch 3 fixes it, as the commit message says.
 
-Applied with a rewritten commit message to just say it's used a lot
-and is missing.  There are probably quite a few of these :(
+> This is a pre-existing issue, but can fw_state get stuck at
+> PD692X0_FW_PREPARE when pd692x0_fw_prepare() in drivers/net/pse-pd/pd692x0.c
+> fails early?
 
-Thanks,
+Yes. Patch 4 fixes it.
 
-Jonathan
+> This isn't a bug introduced by this patch, but should the err_out path of
+> pd692x0_fw_prepare() in drivers/net/pse-pd/pd692x0.c look at the result of
+> pd692x0_fw_reset()?
+
+Yes. This was there before, but v3 uses the same rule as for the
+download command. If the reset fails, the ops stay blocked.
+
+> This is a pre-existing issue, but can pd692x0_fw_prepare() in
+> drivers/net/pse-pd/pd692x0.c discard a cancel request that userspace saw
+> succeed?
+[...]
+> This isn't a bug introduced by this patch, but what happens in
+> pd692x0_setup_pi_matrix() in drivers/net/pse-pd/pd692x0.c when the driver
+> probes with fw_state set to PD692X0_FW_BROKEN or PD692X0_FW_NEED_UPDATE and
+> cfg_saved is false?
+[...]
+> This isn't a bug introduced by this patch, but can pd692x0_sendrecv_msg() in
+> drivers/net/pse-pd/pd692x0.c return 0 here when the controller never answered
+> the request?
+
+These bugs were there before this series, and it does not change them.
+I will look at each one separately.
+
+Carlo
