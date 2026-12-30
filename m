@@ -1,58 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798646194;
-	b=bqAd4k2VFW413ulNyEp4JdCzvplyNaIsqbWJymezgaLuNGLw05MuQkA1q3NZo8t4sFGG
-	 yJJ/9wTu22kx1JjIa3v0whQXPkOXqrvJX9qEyE1G8UBKceCFK5/ovRlzfdHRIgdE8SKRd
-	 PbE3SVRN5i7/5Cfo5aF3NfnSKuw3Num+jzCfW1J1hu6KrcPqmfnVOMpOdMR9tJrxpT/dM
-	 xkuFVG16UBBGbbRqwAdqponaiwArw9m0DC0OEMIYZTCDWbQsV+EtZP6wmVLlGRAlnJo6u
-	 wXDBTvltFZqXdoQdI2cI5nabpYTo0jYBxZ6JChdJ1dx7yQIKu8ndDKulu/oEkCQuMVw==
+	t=1798646210;
+	b=mb9A5KA6Uyt8s7RSz1wQB/JOWb1wQdMGpNAa9uUopBQju9CjnK9oMluqhwk6R0yi2XQu
+	 zQQJXDIlklNtU8v9xQZzBZgcesoZlwVB8UROeoJ+We002+ZWIA3nfg+vgKnNZovAlNbnD
+	 smkR1akTOTpBbJwTOZrip522WE/olG3nOwwSQQEixRCyM5bBla62UWcoRPRW75JsGySfD
+	 /oEn3vEvoRkMRyd3We2S9mwaLrruEKZBPzyhEF/eD8eiq7N99ChhGAJjgVwHP1pooPTsl
+	 /RqMvKviNJShVDoHDLD3Qo2hSuj3R2ks9fDceiL/WoL8Ogi0sX7WiAKcQAhvlj2bHOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798646194;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=ueb1fqQWZeUVFOVVG5Ezty+gIdvOB59jn51CpqSh2Dw=;
-	b=uMgGI9hrIdklI8iwlD1QeGyVMX4en9j+vXjpsO2B3eF9X4wRg19etZIR6fb8bjtugt77
-	 1vL1+xGfIXmAfwrPlMjG0ZiQj1EliOHyVT3W/wwil61e/2Ca6alwm1yq++F/kQfoKOoR2
-	 xPqhDMLLwfW3Cxl+F0iHrjtyBpmwqrPt8r5lW77SGva3IxLA9+esPx1N9bkJ+nLKtinF9
-	 guJJlDnUieiQLjvYyTzeDKSDSi7amDHc/0cEJP7UxuBD4787YoGyA0iC3pEd307ftlwAu
-	 ta99ibPxvwB1+hJ+IMlA1E0dEXqtkyGmami9b43iLVZ0wDHc/ebf+u7f0sLsz7W+lSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798646210;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=G6KEr9CfV/4/2Ac4dpYurvQvre3L+TtUeuoqLayKg7k=;
+	b=QM2oDiKaDeTWCvowhoabw1WLkRUNd+GkvKUp9FkeSZEeTDlQWRF2JEKPZg/WGz3SGJUu
+	 DeBnHe7DOc35m5XnzqnzEtlbi5YmSlV1lLwW1j1hoI66HhcsM8144FiLOKzOqUjB/DysM
+	 E1/0dRP2W0Coxu+AtHt5z+nR77Bla3BzqhSa7lOCDusFjmn+SPf9rz/Trs4RkHC6kmC4j
+	 Srlb67d6r+5PSbsVUIq3FKf49T0I3C2BjmW6Q1nsPUYpHwIiMwZ+jyal5QDwJwjv3UIM1
+	 /3VkJG846CWLWPKzTdQCPGr+p4audtmK4M8IxQL3r+MgTcsIU5Ap+Rmul0RjhjeX+Jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SOWPlp35;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dmarc=pass header.from=weissschuh.net;
+	spf=pass smtp.mailfrom=weissschuh.net;
+	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=J7hQPGuC;
+	arc=none smtp.remote-ip=159.69.126.157
+Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFDAE606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 15:56:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFDAE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EE0D606A31F;
+	Wed, 30 Dec 2026 15:56:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EE0D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SOWPlp35
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id E273F4E400AD;
-	Wed, 30 Dec 2026 15:56:30 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 9877A604C9;
-	Wed, 30 Dec 2026 15:56:30 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 463F011550051;
-	Wed, 30 Dec 2026 16:56:21 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798646185; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=ueb1fqQWZeUVFOVVG5Ezty+gIdvOB59jn51CpqSh2Dw=;
-	b=SOWPlp35kFh1+i0LvYehC169uVkc9/KPTrCfgtJWC5LyR9qsmsJpWcElHU3ORMY1u1Atwn
-	ccHsK0q2bAQlNK/VZ4dSgzT4qq2Fr6ZLjZdaEtvUEnp7wCocZpjtoGf4VzGoYJJ6l/NYqY
-	40fNZ6x7cAtcjB8CTRkwG+zKME7TLVctCY98BELPQRlhHGeW0905Y/r0/HWLL1qrGN1773
-	DVq6pIhAvWda1yZxKhipCs5LiRMFpinskhU6fILMIgxkbfBu1RIbFvpfT/fBln5f881AiP
-	30b1JT89TDd3Z3i/6qEu49Yvx6Gnt80pLXdd2StCS9KmRF0xG2Nh/OoALbCjSw==
-Message-ID: <5936f141-20f4-4bd0-a667-31bb92bf73b6@bootlin.com>
-Date: Wed, 30 Dec 2026 16:56:20 +0100
+	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=J7hQPGuC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
+	s=mail; t=1798646208;
+	bh=+CkQB6atgqcUN4omEDA8JRuQoCL9gHgUjA0GhiFZ2DE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=J7hQPGuCk7wQbIhfWwatIgxTUBnpmnMF/PV6ssSiMeCn7Rp2mFk/CqKrSE/f2eTLU
+	 wHdwhWnTgxiQDP6Fn+hRTnibotmZQXMsWRL6ETSRQv+M6Tub3gpR5Y5l/izBkGywFP
+	 aCoSX6O6x2SR5wfElaV4JNRyETv9mM77Tt+Pb2uU=
+Date: Wed, 30 Dec 2026 16:56:47 +0100
+From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <linux@weissschuh.net>
+To: Danish Khateeb <danishkhateeb03@gmail.com>
+Cc: Willy Tarreau <w@1wt.eu>, Shuah Khan <shuah@kernel.org>, 
+	David Laight <david.laight.linux@gmail.com>, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/5] tools/nolibc: reject base 1 in strtol()
+Message-ID: <01c6f84d-4b3c-4822-ba27-86cabddf5482@message-id.t-8ch.de>
+References: <20261230135747.406694-1-danishkhateeb03@gmail.com>
+ <20261230135747.406694-3-danishkhateeb03@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,234 +58,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 1/3] drm/vkms: Add KUnit tests for packed RGB writeback
- conversions
-To: ssaha2000@gmail.com, Haneen Mohammed <hamohammed.sa@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Melissa Wen <melissa.srw@gmail.com>,
- Oarora Etimis <oaroraetimis@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <20261225-rgb565-test-v3-0-9415d61c3173@gmail.com>
- <20261225-rgb565-test-v3-1-9415d61c3173@gmail.com>
-From: Louis Chauvet <louis.chauvet@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261225-rgb565-test-v3-1-9415d61c3173@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+In-Reply-To: <20261230135747.406694-3-danishkhateeb03@gmail.com>
 
-
-
-Le 26/12/2026 à 00:16, Sidharth Saha via B4 Relay a écrit :
-> From: Sidharth Saha <ssaha2000@gmail.com>
+On 2026-12-30 07:57:44-0600, Danish Khateeb wrote:
+> Base 1 is invalid, but strtol() accepts it.
 > 
-> Add a table-driven test for the RGB565, BGR565, RGB332 and BGR233
-> writeback conversions. Each row names the converter, its input and the
-> expected packed value, so a new format only needs new rows.
+> Also return directly if the base is invalid. endptr is then no longer
+> set, which matches glibc and makes the next fix simpler.
 > 
-> The RGB565 rounding fixed in commit ab87f558dcfb ("drm/vkms: Fix RGB565
-> pixel conversion") was lost once in a refactor and restored by
-> commit 13d8b253a899 ("drm/vkms: make argb_u16_to_RGB565 round
-> resulting values"). The below-step and above-step rows guard it.
-> 
-> Make the four converters visible to KUnit.
-> 
-> Signed-off-by: Sidharth Saha <ssaha2000@gmail.com>
+> Suggested-by: Thomas Weißschuh <linux@weissschuh.net>
+> Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
 > ---
->   drivers/gpu/drm/vkms/tests/vkms_format_test.c | 89 +++++++++++++++++++++++++++
->   drivers/gpu/drm/vkms/vkms_formats.c           | 12 ++--
->   drivers/gpu/drm/vkms/vkms_formats.h           |  4 ++
->   3 files changed, 101 insertions(+), 4 deletions(-)
 > 
-> diff --git a/drivers/gpu/drm/vkms/tests/vkms_format_test.c b/drivers/gpu/drm/vkms/tests/vkms_format_test.c
-> index bbb1ad18c99f..0cbd524711c2 100644
-> --- a/drivers/gpu/drm/vkms/tests/vkms_format_test.c
-> +++ b/drivers/gpu/drm/vkms/tests/vkms_format_test.c
-> @@ -265,8 +265,97 @@ KUNIT_ARRAY_PARAM(yuv_u16_to_argb_u16, yuv_u16_to_argb_u16_cases,
->   		  vkms_format_test_yuv_u16_to_argb_u16_case_desc
->   );
->   
-> +struct packed_write_case {
-> +	const char *name;
-> +	void (*write)(u8 *out, const struct pixel_argb_u16 *in);
-
-Why not pixel_write_t type?
-
-> +	struct pixel_argb_u16 in;
-> +	u16 expected;
-> +	size_t width;
-> +};
-> +
-> +static const struct packed_write_case packed_write_cases[] = {
-> +	{ "RGB565/zero", argb_u16_to_RGB565,
-> +	  { .a = 0xffff, .r = 0, .g = 0, .b = 0 }, 0x0000, 2 },
-> +	{ "RGB565/max", argb_u16_to_RGB565,
-> +	  { .a = 0xffff, .r = 0xffff, .g = 0xffff, .b = 0xffff }, 0xffff, 2 },
-> +	{ "RGB565/midpoint", argb_u16_to_RGB565,	/* r=16, g=32, b=16 */
-> +	  { .a = 0xffff, .r = 0x8000, .g = 0x8000, .b = 0x8000 }, 0x8410, 2 },
-> +	{ "RGB565/below-step", argb_u16_to_RGB565,	/* r=0, g=0, b=0 */
-> +	  { .a = 0xffff, .r = 1057, .g = 0, .b = 0 }, 0x0000, 2 },
-> +	{ "RGB565/above-step", argb_u16_to_RGB565,	/* r=1, g=0, b=0 */
-> +	  { .a = 0xffff, .r = 1058, .g = 0, .b = 0 }, 0x0800, 2 },
-> +	{ "RGB565/distinct", argb_u16_to_RGB565,	/* r=31, g=32, b=0 */
-> +	  { .a = 0xffff, .r = 0xffff, .g = 0x8000, .b = 0 }, 0xfc00, 2 },
-> +	{ "BGR565/zero", argb_u16_to_BGR565,
-> +	  { .a = 0xffff, .r = 0, .g = 0, .b = 0 }, 0x0000, 2 },
-> +	{ "BGR565/max", argb_u16_to_BGR565,
-> +	  { .a = 0xffff, .r = 0xffff, .g = 0xffff, .b = 0xffff }, 0xffff, 2 },
-> +	{ "BGR565/midpoint", argb_u16_to_BGR565,	/* r=16, g=32, b=16 */
-> +	  { .a = 0xffff, .r = 0x8000, .g = 0x8000, .b = 0x8000 }, 0x8410, 2 },
-> +	{ "BGR565/below-step", argb_u16_to_BGR565,	/* r=0, g=0, b=0 */
-> +	  { .a = 0xffff, .r = 1057, .g = 0, .b = 0 }, 0x0000, 2 },
-> +	{ "BGR565/above-step", argb_u16_to_BGR565,	/* r=1, g=0, b=0 */
-> +	  { .a = 0xffff, .r = 1058, .g = 0, .b = 0 }, 0x0001, 2 },
-> +	{ "BGR565/distinct", argb_u16_to_BGR565,	/* r=31, g=32, b=0 */
-> +	  { .a = 0xffff, .r = 0xffff, .g = 0x8000, .b = 0 }, 0x041f, 2 },
-> +	{ "RGB332/zero", argb_u16_to_RGB332,
-> +	  { .a = 0xffff, .r = 0, .g = 0, .b = 0 }, 0x00, 1 },
-> +	{ "RGB332/max", argb_u16_to_RGB332,
-> +	  { .a = 0xffff, .r = 0xffff, .g = 0xffff, .b = 0xffff }, 0xff, 1 },
-> +	{ "RGB332/red-only", argb_u16_to_RGB332,
-> +	  { .a = 0xffff, .r = 0xffff, .g = 0, .b = 0 }, 0xe0, 1 },
-> +	{ "RGB332/green-only", argb_u16_to_RGB332,
-> +	  { .a = 0xffff, .r = 0, .g = 0xffff, .b = 0 }, 0x1c, 1 },
-> +	{ "RGB332/blue-only", argb_u16_to_RGB332,
-> +	  { .a = 0xffff, .r = 0, .g = 0, .b = 0xffff }, 0x03, 1 },
-> +	{ "RGB332/midpoint", argb_u16_to_RGB332,	/* r=4, g=4, b=2 */
-> +	  { .a = 0xffff, .r = 0x8000, .g = 0x8000, .b = 0x8000 }, 0x92, 1 },
-> +	{ "RGB332/steps-1", argb_u16_to_RGB332,	/* r=1, g=0, b=0 */
-> +	  { .a = 0xffff, .r = 4682, .g = 4681, .b = 10922 }, 0x20, 1 },
-> +	{ "RGB332/steps-2", argb_u16_to_RGB332,	/* r=0, g=1, b=1 */
-> +	  { .a = 0xffff, .r = 4681, .g = 4682, .b = 10923 }, 0x05, 1 },
-> +	{ "RGB332/round-trip", argb_u16_to_RGB332,	/* r=4, g=5, b=2 */
-> +	  { .a = 0xffff, .r = 37449, .g = 46811, .b = 43690 }, 0x96, 1 },
-> +	{ "RGB332/distinct", argb_u16_to_RGB332,	/* r=7, g=4, b=0 */
-> +	  { .a = 0xffff, .r = 0xffff, .g = 0x8000, .b = 0 }, 0xf0, 1 },
-> +	{ "BGR233/zero", argb_u16_to_BGR233,
-> +	  { .a = 0xffff, .r = 0, .g = 0, .b = 0 }, 0x00, 1 },
-> +	{ "BGR233/max", argb_u16_to_BGR233,
-> +	  { .a = 0xffff, .r = 0xffff, .g = 0xffff, .b = 0xffff }, 0xff, 1 },
-> +	{ "BGR233/red-only", argb_u16_to_BGR233,
-> +	  { .a = 0xffff, .r = 0xffff, .g = 0, .b = 0 }, 0x07, 1 },
-> +	{ "BGR233/green-only", argb_u16_to_BGR233,
-> +	  { .a = 0xffff, .r = 0, .g = 0xffff, .b = 0 }, 0x38, 1 },
-> +	{ "BGR233/blue-only", argb_u16_to_BGR233,
-> +	  { .a = 0xffff, .r = 0, .g = 0, .b = 0xffff }, 0xc0, 1 },
-> +	{ "BGR233/midpoint", argb_u16_to_BGR233,	/* r=4, g=4, b=2 */
-> +	  { .a = 0xffff, .r = 0x8000, .g = 0x8000, .b = 0x8000 }, 0xa4, 1 },
-> +	{ "BGR233/steps-1", argb_u16_to_BGR233,	/* r=1, g=0, b=0 */
-> +	  { .a = 0xffff, .r = 4682, .g = 4681, .b = 10922 }, 0x01, 1 },
-> +	{ "BGR233/steps-2", argb_u16_to_BGR233,	/* r=0, g=1, b=1 */
-> +	  { .a = 0xffff, .r = 4681, .g = 4682, .b = 10923 }, 0x48, 1 },
-> +	{ "BGR233/round-trip", argb_u16_to_BGR233,	/* r=4, g=5, b=2 */
-> +	  { .a = 0xffff, .r = 37449, .g = 46811, .b = 43690 }, 0xac, 1 },
-> +	{ "BGR233/distinct", argb_u16_to_BGR233,	/* r=7, g=4, b=0 */
-> +	  { .a = 0xffff, .r = 0xffff, .g = 0x8000, .b = 0 }, 0x27, 1 },
-> +};
-> +
-> +KUNIT_ARRAY_PARAM_DESC(packed_write, packed_write_cases, name);
-> +
-> +static void vkms_format_test_argb_u16_to_packed(struct kunit *test)
-> +{
-> +	const struct packed_write_case *c = test->param_value;
-> +	__le16 expected = cpu_to_le16(c->expected);
-> +	u8 out[2] = {};
-
-Sashiko is right here, can you cange it to u16 out[1] = {}?
-
-With this change:
-
-Reviewed-by: Louis Chauvet <louis.chauvet@bootlin.com>
-
-This also raise the question about alignment in other callers of the 
-argb_u16_to* functions, at first glance it seems that nothing grantee 
-any alignment for the output buffer.
-
-If you are looking for an other contribution, you can take a look at this :)
-
-> +
-> +	c->write(out, &c->in);
-> +
-> +	KUNIT_EXPECT_MEMEQ(test, out, &expected, c->width);
-> +}
-> +
->   static struct kunit_case vkms_format_test_cases[] = {
->   	KUNIT_CASE_PARAM(vkms_format_test_yuv_u16_to_argb_u16, yuv_u16_to_argb_u16_gen_params),
-> +	KUNIT_CASE_PARAM(vkms_format_test_argb_u16_to_packed, packed_write_gen_params),
->   	{}
->   };
->   
-> diff --git a/drivers/gpu/drm/vkms/vkms_formats.c b/drivers/gpu/drm/vkms/vkms_formats.c
-> index 9baf88d209b2..79e99c330533 100644
-> --- a/drivers/gpu/drm/vkms/vkms_formats.c
-> +++ b/drivers/gpu/drm/vkms/vkms_formats.c
-> @@ -693,7 +693,7 @@ static void argb_u16_to_channels(u16 *out_r, u16 *out_g, u16 *out_b, u16 *out_a,
->   		*out_a = u16_to_channel(a_size, in_pixel->a);
->   }
->   
-> -static void argb_u16_to_RGB565(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel)
-> +VISIBLE_IF_KUNIT void argb_u16_to_RGB565(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel)
->   {
->   	__le16 *pixel = (__le16 *)out_pixel;
->   	u16 r, g, b;
-> @@ -702,8 +702,9 @@ static void argb_u16_to_RGB565(u8 *out_pixel, const struct pixel_argb_u16 *in_pi
->   
->   	*pixel = cpu_to_le16(r << 11 | g << 5 | b);
->   }
-> +EXPORT_SYMBOL_IF_KUNIT(argb_u16_to_RGB565);
->   
-> -static void argb_u16_to_BGR565(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel)
-> +VISIBLE_IF_KUNIT void argb_u16_to_BGR565(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel)
->   {
->   	__le16 *pixel = (__le16 *)out_pixel;
->   	u16 r, g, b;
-> @@ -712,8 +713,9 @@ static void argb_u16_to_BGR565(u8 *out_pixel, const struct pixel_argb_u16 *in_pi
->   
->   	*pixel = cpu_to_le16(b << 11 | g << 5 | r);
->   }
-> +EXPORT_SYMBOL_IF_KUNIT(argb_u16_to_BGR565);
->   
-> -static void argb_u16_to_RGB332(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel)
-> +VISIBLE_IF_KUNIT void argb_u16_to_RGB332(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel)
->   {
->   	u16 r, g, b;
->   
-> @@ -721,8 +723,9 @@ static void argb_u16_to_RGB332(u8 *out_pixel, const struct pixel_argb_u16 *in_pi
->   
->   	*out_pixel = r << 5 | g << 2 | b;
->   }
-> +EXPORT_SYMBOL_IF_KUNIT(argb_u16_to_RGB332);
->   
-> -static void argb_u16_to_BGR233(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel)
-> +VISIBLE_IF_KUNIT void argb_u16_to_BGR233(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel)
->   {
->   	u16 r, g, b;
->   
-> @@ -730,6 +733,7 @@ static void argb_u16_to_BGR233(u8 *out_pixel, const struct pixel_argb_u16 *in_pi
->   
->   	*out_pixel = b << 6 | g << 3 | r;
->   }
-> +EXPORT_SYMBOL_IF_KUNIT(argb_u16_to_BGR233);
->   
->   /**
->    * vkms_writeback_row() - Generic loop for all supported writeback format. It is executed just
-> diff --git a/drivers/gpu/drm/vkms/vkms_formats.h b/drivers/gpu/drm/vkms/vkms_formats.h
-> index d969cc669a5e..dda4604c95b5 100644
-> --- a/drivers/gpu/drm/vkms/vkms_formats.h
-> +++ b/drivers/gpu/drm/vkms/vkms_formats.h
-> @@ -16,6 +16,10 @@ void get_conversion_matrix_to_argb_u16(u32 format, enum drm_color_encoding encod
->   #if IS_ENABLED(CONFIG_KUNIT)
->   struct pixel_argb_u16 argb_u16_from_yuv161616(const struct conversion_matrix *matrix,
->   					      u16 y, u16 channel_1, u16 channel_2);
-> +void argb_u16_to_RGB565(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel);
-> +void argb_u16_to_BGR565(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel);
-> +void argb_u16_to_RGB332(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel);
-> +void argb_u16_to_BGR233(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel);
->   #endif
->   
->   #endif /* _VKMS_FORMATS_H_ */
+> Notes:
+>     An LLM was used to help with this patch.
 > 
+>  tools/include/nolibc/stdlib.h                | 4 ++--
+>  tools/testing/selftests/nolibc/nolibc-test.c | 3 ++-
+>  2 files changed, 4 insertions(+), 3 deletions(-)
+> 
+> diff --git a/tools/include/nolibc/stdlib.h b/tools/include/nolibc/stdlib.h
+> index cccb8922bde7..1d5f2b000266 100644
+> --- a/tools/include/nolibc/stdlib.h
+> +++ b/tools/include/nolibc/stdlib.h
+> @@ -446,9 +446,9 @@ uintmax_t __strtox(const char *nptr, char **endptr, int base, intmax_t lower_lim
+>  	uintmax_t val = 0, limit, old_val;
+>  	char c;
+>  
+> -	if (base < 0 || base > 36) {
+> +	if (base < 0 || base == 1 || base > 36) {
+>  		SET_ERRNO(EINVAL);
+> -		goto out;
+> +		return 0;
+>  	}
+>  
+>  	while (isspace(*nptr))
+> diff --git a/tools/testing/selftests/nolibc/nolibc-test.c b/tools/testing/selftests/nolibc/nolibc-test.c
+> index f8f1c30bf5ff..fa605a84737c 100644
+> --- a/tools/testing/selftests/nolibc/nolibc-test.c
+> +++ b/tools/testing/selftests/nolibc/nolibc-test.c
+> @@ -658,7 +658,7 @@ enum strtox_func {
+>  static __attribute__((unused))
+>  int expect_strtox(int llen, enum strtox_func func, const char *input, int base, intmax_t expected, int expected_chars, int expected_errno)
+>  {
+> -	char *endptr;
+> +	char *endptr = (char *)input;
 
+This is not explained. I am also not a fan of setting this
+unconditionally for all tests. It is only necessary when the base is
+invalid.
+
+What about the following? In its own commit.
+
+diff --git a/tools/testing/selftests/nolibc/nolibc-test.c b/tools/testing/selftests/nolibc/nolibc-test.c
+index 1ddbe1dd0619..c5819107a055 100644
+--- a/tools/testing/selftests/nolibc/nolibc-test.c
++++ b/tools/testing/selftests/nolibc/nolibc-test.c
+@@ -673,7 +673,13 @@ int expect_strtox(int llen, enum strtox_func func, const char *input, int base,
+                return 1;
+        }
+        actual_errno = errno;
+-       actual_chars = endptr - input;
++
++       if (actual_errno == EINVAL) {
++               /* Unsupported base, endptr is not set. */
++               actual_chars = expected_chars;
++       } else {
++               actual_chars = endptr - input;
++       }
+
+
+>  	int actual_errno, actual_chars;
+>  	intmax_t r;
+
+(...)
