@@ -1,62 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798617877;
-	b=kp53O1biPosS/9e7IVx/odwBxpdeYr5eTVseeUgPxgDCJigxW1gH7MvRvL25nnq1JkB8
-	 CXcERkRMdtwi49oAnKo+1ld9ZwpQ29pJ4Oi5n3UeTSyUogQ0+KTEHarTc/xMjAqjadtCb
-	 aqZKvD4XGydWdsR0LDHMRrcNwQjJQk5QzXySKnJ8jYPIARA2IHKfmLqpku/GoMzPb3r4m
-	 Sp3PD0QlvhlWOAKE5mIWdJY49iny4Ob0kk5dRdPYRCFyt7wz5d8pe3GrKmHP9VqkI1LUq
-	 tr6YwPd0vZkYz8O6dBQenGpaIgDfrPZ0jCXs2MJFo6zpMhhxe8IuKbK9M+9/g3GH/gA==
+	t=1798617944;
+	b=VuBhAo3KhK22WNFqOOSVJeREdw7y7hjcSnbAWFvqJARvfG7q2F4Yl6XZ3j+w0QMDtJwX
+	 L58Q74c/W6ew4cjDQalJy9H1H/x5vJCKHpQCJqu8T0QAyZ+4OKgSk4iTdHB6bzzDXBwxb
+	 VYdHCaPrGhulc4qTcc6NNouOiATSim+vFdhMF0woFkqqQwfNdz7Nh9fnTPd9kdOZOvpmx
+	 EkR4e3P9LrJhqqQsRsJm4zIDt9asdXOVtkhVYtMrENAH0Ky2n3eqcfHXpz2paWs5bEXdB
+	 MJ3vkAA14wy2UmIhM6dH0Oq06y3g/nTjByrVxA41sEBGpkqMhL/CfBzEiV3omIueHGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798617877;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=qlsc0m6CLP9yC+epDUHHe/2Uivt47PZfxTpSdaRyXOk=;
-	b=Aw+sjOB9uPqrCUhPb7L0O+8I65MJd5gru5pbvovDw0JxvQShcVoG5RxHo5N/jjZuQVoR
-	 ATN7UX0CqWLkPE0omlCNLrJLwjRW4dQ2eHHlB+qoCIdY04iHM+x1r1xO0mxKZZhUdtUZV
-	 GXan+gh4GKOVKE2YC6f8J6wtTSsm51sATkdx11hj2rMUJQ8NdxT48tOpaemFGJLT47gsq
-	 fGOiNpQ9bQMU9af5YqSDU7oNHomq3YKdLLSgzcFktLGZtxgSZOsZZzrUs/AEty3VhDDEu
-	 vP7j156fdlA8A5ZGLwj3ei0wVR84OGTu/fIBqY2LQd1XYE5GGERjFNkmdnhTemM63LQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798617944;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:Message-ID:Date:MIME-Version:User-Agent:
+	 Reply-To:Subject:To:Cc:References:From:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=zNt8mp8Wnge4Fdg8ozuMG+8KG0PLsK3kRunqlKBY4ww=;
+	b=fkGc7Oeo3jKcp7ukHCyTZNcovNr8Tu1C3PDY4t8iBlq3/4k3N45LrqeShPRcT7fofD9b
+	 RgKAIlIw+ITzldHDJT5DSUpdu8ioMUr7+7G5B/0+f5Zh7iWv35LxC2o/mE8s7kQaHmSuE
+	 6c9es3sbY8Yaly6ZRkroz+FTuWrif1Yfnoa4qBESsotKVlitDK6fSAQY1F3yg0qb3X9ou
+	 Wv934qU7f3yYPFq8LO1uzNDzh9HGD5lkRkLEpcxou5nemSTjm6ke0wVtyYmY4sL55URPI
+	 LheMw097EwmAjN0ne1+76U4Kk1Vj+D2YkCscdfvjm47VAjq/3APueKjZf/bEY8P+gKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bMIA4wyQ;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=radxa.com;
+	spf=pass smtp.mailfrom=radxa.com;
+	arc=none smtp.remote-ip=54.92.39.34
+Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C699606A335;
-	Wed, 30 Dec 2026 08:04:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C699606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bMIA4wyQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=qlsc0m6CLP9yC+epDUHHe/2Uivt47PZfxTpSdaRyXOk=;
-	b=bMIA4wyQDSGks9dOmHreH6SRspxdqs9ABw+HwTccdvrfWtr+9bu0vzegcv4hys
-	U2JaQDLQSw3ulhE1IkP8Df4KK76Pe6wd+BDyatihqk7EQ+LAqLW0ObrSGN0ay8Dn
-	zOfg2D+WqsjStcNjASpY+Mi1z7Woeiqm3y3xQQOrcaeBA=
-Received: from NUCI9.lan (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3Nzz7ujRr4FhMSA--.18640S3;
-	Wed, 30 Dec 2026 16:04:12 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: vikash.garodia@oss.qualcomm.com
-Cc: dikshita.agarwal@oss.qualcomm.com, abhinav.kumar@linux.dev, bod@kernel.org,
- mchehab@kernel.org, linux-arm-msm@vger.kernel.org,
- linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject:
- [PATCH v3 1/2] media: iris: fix SM8250 HFI Gen1 decode EOS and drain handling
-Date: Wed, 30 Dec 2026 16:04:12 +0800
-Message-ID: <179861785237.15064.4299151677198156424@163.com>
-In-Reply-To: <179861785187.15064.8809868865937636997@163.com>
-References: <179861785187.15064.8809868865937636997@163.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B91C0606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:05:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B91C0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
+X-QQ-mid: esmtpsz16t1798617936t50a6e79b
+X-QQ-Originating-IP: kyPESMmtlJ6mh6X54I+vlmebewVveiJhs6GPUhCLu/o=
+Received: from [127.0.0.1] ( [180.159.160.209])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Wed, 30 Dec 2026 16:05:33 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 16618426309341093138
+Message-ID: <AD59514E4A24C994+09648fe1-862b-4ed3-8eed-db6464fbb1df@radxa.com>
+Date: Wed, 30 Dec 2026 16:05:33 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,98 +50,136 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wD3Nzz7ujRr4FhMSA--.18640S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxur4ktrW3Kr17Gr47tr4rAFb_yoW5uw17pF
-	90krZxCr4kGF109rn2v3WUXF90ywsY9FWUKF9rZ34ayr1rGw429rnYk3Wruw1xAFZFq3W3
-	Cr17Xwsxuw45Zw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jFuWdUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7BzV2Ws0uvyD+wAA3d
+User-Agent: Mozilla Thunderbird
+Reply-To: sophon@radxa.com
+Subject: Re: [PATCH] arm64: dts: qcom: sc8280xp: Flatten usb controller nodes
+To: Manivannan Sadhasivam <mani@kernel.org>,
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Qiang Yu <qiang.yu@oss.qualcomm.com>,
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20260507-sc8280xp-flatten-dwc3-v1-1-b18be56bebba@radxa.com>
+ <2cb32deb-4266-416a-8db7-1b3b46b52162@oss.qualcomm.com>
+ <843419F943CDE487+c183d00a-3967-4ba7-b6fe-fc50749701b9@radxa.com>
+ <b461c125-947b-4e06-b502-abb354e0cba6@oss.qualcomm.com>
+ <c1bf749c-46d7-446b-8a32-12da14d474eb@oss.qualcomm.com>
+ <ukhwwxnpukzhoo34z5cgb65a45qn4zed6missgyy5jr5dlwpi2@2wzmdk5ep7g4>
+From: Xilin Wu <sophon@radxa.com>
+Organization: Radxa Computer (Shenzhen) Co., Ltd
+In-Reply-To: <ukhwwxnpukzhoo34z5cgb65a45qn4zed6missgyy5jr5dlwpi2@2wzmdk5ep7g4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: NF1kaor9IQyEkOr9rrKTGypx5EqXqQI9cPkExt8T5KxxOnibRzXqOQXZ
+	3RwzWcnfiDwlnnBkF0buBnmUyPa9k3RXP6KZXKLj7QuDq6t+0sSZqhDwmwZLkANmDpz+QZS
+	RM2wpva7SkiXUd/VCZgTZMly04I/cviRNprdqyFxkjlT30FpiZgDXcD6CYxd5znsCtnXHX1
+	rUL/KzJzver0CV+NGh1og+XF468xCbYC0Gn25//a7A2igdGxOszld9NdyTPkxGaOeuNYYeG
+	iD5kf2OYJcEqrnkNMw9kMCknCha6A7RSYDAjCpsc5uj+ypjgGLN74QqDjhA1yLLx/Jb89KP
+	jo8nPen4Bd+gPTZa+w/ZPf+VReb5OoBazbtEEfJ+PEYJSM7DuOh9MYfnK3ty2WF2e1V0Vcv
+	XbtA4q0SGk7WIC1kqPbPku9b8tBPUjRkU9oPk2bo9VYP310bmE6eWJEBCaRlmw3UYbojus8
+	e6/agmU+J9kLnUImLyFcVA01ChEgujB4GQC3yWsKZyV5JDVHqsOkbC/Wl4abDXV9/hBcX7h
+	z1MpLO58qBM6W2A9wOp5YRlWLDrywKZjycpSEw9hozXQfKS23P+GvimY56URwR9yd48FnRn
+	w0DcuPSdGjKl4VdSi1u+bqsa8K+C+HgC40eYWRl0lINPmHR2ui7EladuXhUuZa5SY0SzskT
+	ahMYymPKY55YHYIeJvqlZHWFR1KNYVqwmldRuDpl3Z22iNDfd320K8DOxw7HcWGrsjKBG+v
+	7q5zWjxYwwHwtW1iLPQYMX8HYtHbcSsU4vUG2vecK1rOroxyh8RDXGydmGtkpIb8hNHyo16
+	8jjsyBHpyl1UQlkAIfawLrUH8F//JP0O6V/9FRSV90yM/bKPKrQXw91EJClzTm9Ak4OR1pc
+	7aa1D9jLt9FGkk7YywJ/KDtba5JLUXVYx+SkV3RZrm2XvK4EbB0reai/1GaH9rA7vwb7cyy
+	KB82ajdS4gX48r4S+uztCIs9bU97axIVb5bZ43aRFpK9sBmkdd/rECDAcsqxBUvGkrNHkOe
+	42dZ25Mk29mB+0JyxncZDl4SepWTecWQWfhfvlr3/gus1xSy8Kd4V3CjwdFxw=
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+X-QQ-RECHKSPAM: 0
 
-The SM8250 Venus firmware used by the Lenovo Legion Y700 needs a NULL EOS
-input address for H.264/HEVC decode. It can also report the drain EOS
-separately from an actual capture buffer, and emit a duplicate zero-length
-capture completion after the last buffer. Without these fixes the decoder
-moves the session to ERROR on the first drain or on the extra completion.
+On 9/1/2026 9:23 PM, Manivannan Sadhasivam wrote:
+> On Mon, Jul 20, 2026 at 12:07:06PM +0200, Konrad Dybcio wrote:
+>> On 7/1/26 6:12 PM, Konrad Dybcio wrote:
+>>> On 7/1/26 6:04 PM, Xilin Wu wrote:
+>>>> On 7/1/2026 11:10 PM, Konrad Dybcio wrote:
+>>>>> On 5/7/26 4:29 PM, Xilin Wu wrote:
+>>>>>> Flatten usb controller nodes and update to using latest bindings
+>>>>>> and flattened driver approach.
+>>>>>>
+>>>>>> Signed-off-by: Xilin Wu <sophon@radxa.com>
+>>>>>> ---
+>>>>>
+>>>>> I tested this on a CRD and an x13s, both work fine across suspend.
+>>>>>
+>>>>> Turned out in my local experiments I made a typo in the name of the
+>>>>> interrupt that was carried over to the big node..
+>>>>>
+>>>>> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+>>>>> Tested-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com> # X13s, CRD8280
+>>>>>
+>>>>> Konrad
+>>>>>
+>>>>
+>>>> Unfortunately as I mentioned on IRC [1], this actually causes random NoC timeout on reboot, which seems to be related to pcie.
+>>>>
+>>>> [1] https://oftc.catirclogs.org/linux-msm/2026-06-11#35405057;
+>>>
+>>> Ah, you mentioned this:
+>>>
+>>> https://gist.github.com/strongtz/50bbd71a9f41d0d1aa9849b8cf1dce21
+>>>
+>>> This is an attempt to read CONFIG_SPACE+0x0.. I don't really know..
+>>
+>> Could you try adding something like this
+>>
+>> diff --git a/drivers/pci/access.c b/drivers/pci/access.c
+>> index b123da16b63b..5e08cb239e78 100644
+>> --- a/drivers/pci/access.c
+>> +++ b/drivers/pci/access.c
+>> @@ -43,6 +43,7 @@ int noinline pci_bus_read_config_##size \
+>>          if (PCI_##size##_BAD)                                           \
+>>                  return PCIBIOS_BAD_REGISTER_NUMBER;                     \
+>>                                                                          \
+>> +       dev_err(&bus->dev, "Reading configspace+0x%x as %s\n", pos, #size); \
+>>          pci_lock_config(flags);                                         \
+>>          res = bus->ops->read(bus, devfn, pos, len, &data);              \
+>>          if (res)
+>>
+>> (perhaps with a WARN_ON(1) to get a stack trace and only print for the
+>> crashing reg)?
+>>
+> 
+> We've seen these kind of late access causing NoC crash on S2R enabled platforms
+> before, but only during system suspend, not reboot. Due to various reasons,
+> kernel tries to mask the PCIe device's MSIs very late during the suspend cycle.
+> If the PCIe bus resources like ICC is disabled at that point, the config access
+> will cause the NoC crash.
+> 
+> But here, the crash seems to be happening in the reboot (shutdown) path. We
+> don't have the shutdown handler in the pcie-qcom driver. So the PCIe controller
+> driver is not disabling any resources here. Since the crash is being caused due
+> to this USB patch, I would assume that the USB driver ends up disabling an
+> unvoted shared PCIe resource in the shutdown path, causing the crash.
+> 
+> We need to find out which resource is being left unvoted by the PCIe controller
+> here.
 
-Use a NULL packet_buffer for the SM8250 HFI Gen1 decoder EOS (except for
-VP9, which uses the normal address), and accept the separate drain EOS and
-the duplicate zero-length completion while the drain is pending. This keeps
-the session alive until the queued capture buffers are returned.
+Hi Mani,
 
-Tested on the Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC) with Linux
-7.3.11 and the corresponding board support.
+You were right about the missing vote for a shared resource. I finally 
+tracked this down to VREG_L9D, which powers the PCIe QREF blocks and is 
+shared with the USB0 PHYs.
 
-Signed-off-by: River Zhou <riverzhou2000@163.com>
----
- .../platform/qcom/iris/iris_hfi_gen1_command.c  |  6 ++++++
- .../platform/qcom/iris/iris_hfi_gen1_response.c | 17 ++++++++++++++++-
- 2 files changed, 22 insertions(+), 1 deletion(-)
+With the flattened USB controller nodes, the dwc3-qcom shutdown handler 
+can disable this regulator before PCIe is shut down. If a PCIe link is 
+in ASPM L1.2 at that point, it can no longer exit L1.2, resulting in a 
+completion timeout and a fatal SError.
 
-diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c b/drive=
-rs/media/platform/qcom/iris/iris_hfi_gen1_command.c
-index f6e9cbfccd09..c9f34d6ea60b 100644
---- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
-+++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
-@@ -3,6 +3,8 @@
-  * Copyright (c) 2022-2024 Qualcomm Innovation Center, Inc. All rights reser=
-ved.
-  */
-=20
-+#include <linux/of.h>
-+
- #include "iris_hfi_gen1.h"
- #include "iris_hfi_gen1_defines.h"
- #include "iris_instance.h"
-@@ -460,6 +462,10 @@ static int iris_hfi_gen1_session_drain(struct iris_inst =
-*inst, u32 plane)
- 		ip_pkt.shdr.session_id =3D inst->session_id;
- 		ip_pkt.flags =3D HFI_BUFFERFLAG_EOS;
- 		ip_pkt.packet_buffer =3D 0xdeadb000;
-+		if (inst->codec !=3D V4L2_PIX_FMT_VP9 &&
-+		    of_device_is_compatible(inst->core->dev->of_node,
-+					    "qcom,sm8250-venus"))
-+			ip_pkt.packet_buffer =3D 0;
-=20
- 		return iris_hfi_queue_cmd_write(inst->core, &ip_pkt, ip_pkt.shdr.hdr.size);
- 	}
-diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c b/driv=
-ers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-index e2b95c22f4d1..fe7dbb98133e 100644
---- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-+++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-@@ -6,6 +6,8 @@
- #include <linux/bitfield.h>
- #include <media/v4l2-mem2mem.h>
-=20
-+#include <linux/of.h>
-+
- #include "iris_hfi_gen1.h"
- #include "iris_hfi_gen1_defines.h"
- #include "iris_instance.h"
-@@ -469,8 +471,21 @@ static void iris_hfi_gen1_session_ftb_done(struct iris_i=
-nst *inst, void *packet)
- 				break;
- 		}
- 	}
--	if (!found)
-+	if (!found) {
-+		/*
-+		 * Some SM8250 firmware reports drain EOS separately from
-+		 * an actual capture buffer. Await the queued buffer returns
-+		 * from the output flush above instead of failing the session.
-+		 */
-+		if (inst->domain =3D=3D DECODER && uncom_pkt->stream_id =3D=3D 1 &&
-+		    !filled_len && !output_tag && !offset &&
-+		    ((hfi_flags & HFI_BUFFERFLAG_EOS) || inst->last_buffer_dequeued) &&
-+		    iris_drain_pending(inst) &&
-+		    of_device_is_compatible(core->dev->of_node, "qcom,sm8250-venus"))
-+			return;
-+
- 		goto error;
-+	}
-=20
- 	buf->data_offset =3D offset;
- 	buf->data_size =3D filled_len;
---=20
-2.43.0
+I've posted a fix for this [1] and will follow up with a v2 of the USB 
+flattening patch.
+
+Thanks for pointing me in the right direction!
+
+[1] 
+https://lore.kernel.org/all/20261230-sc8280xp-pcie-qref-v1-0-82fab6b9f286@radxa.com/
+
+-- 
+Best regards,
+Xilin Wu <sophon@radxa.com>
 
