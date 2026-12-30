@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798648386;
-	b=wwYV+1Jgmj3zNxEGEOVqBumSsjWRbhDJmRmBmYI8VtuBHNSDZC2yoYA6WJPHyr/dgkeo
-	 CatLsDohdobStXHkrVoL9+8MfMEdmDv6+plG4/tjDd8276QIuyHUJJjy0t8gKzTTp+3Xz
-	 1pkmSkRVQ93D+ToL1W3n86TiJPjmutVjsNrfOS/8O/f6czXvfbMYfCp8AbetWHTRLLwLp
-	 HxLH+MvSIlw3xqCjFklMPvpu15qUdspC1TIyqnMPOYChyaWP/i+NYmFL4LEK1W+Q9dzAs
-	 j0Z88BMaeH2Zd5Lra+uq9atI+/F27vQ9oKP2GdOvjjqCC2v3mI6OmfVuabK1m7G0+zQ==
+	t=1798648384;
+	b=SF1Wkn09ON/uv4wgEnMFbB4JLvWkekG+oTZAk9VwFpb2UEiB7g52rkBLpE8kbYxoOjMK
+	 L8RsFbffVdWD2yMpMUMGlR+5bePCQDlB8cF79jDdhkRKuf1Iqu88RihtrUOhRbhjdLbvf
+	 t7IWQ5icg45Im022RHqi6acuYTqni5/XY92oS0uXKVtKa+qXrJskR+oQ097zSr/hmq5Ia
+	 hvhAVokiFCMbdNg+WDvYheepITChyt+hpJY449HX2jiI6SDku3bSLvAQx3LBOlB+1+Gej
+	 pLUnBNyXkWRsZXDHx6S63vGqt+exC7SKxYS7ztOXRbyaw7pEsK3oTk9r9CGKXXjSI+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798648386;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798648384;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=S3wSWorisPmieqWwhgfzOCcGBB741eSlEHkusP5av8Y=;
-	b=o1i2eurHSzeVKrr2cZ9AjfcqoOh3buXhp6/xRdQnrhgIFb/BIfywVJa77NwqVqnwxjJu
-	 IFq36eqHmb3/O1WVSm4ULhAqzcmFo23CXqGAqBWRXsvjDINzStwX25b30PN0Dc4PD5eWP
-	 JJeImWjcmLOEKwAXJtUnYXsQE/nbIqudvN3ez9OmHE0Ihm5+Hh1id43P4OH8YX/9UK1SB
-	 sxh6hAsrofWPACgHcLNmcoZW2VC3KwJ+1ZhSrsByQqdV2X2vJVEA2e1zBIvNsHbaWkpCX
-	 hTc6k7AJurN6WqFtJ8YiT40hgWZpO15wbtRMTOnWOjcQc7ULRde4NT+IybY0VuobWKg==
+	bh=FLt6Z8PS8AQ8bBwGRww9g0iLH+k1GxzLQOo3CxLj3As=;
+	b=NYbyURVOlqdrCBAHNeXxhnSEqamEYrx+vEIx/dVPXB8cJJi7tDrVWMY5SKUK5nt9WUlc
+	 PGjhhzUZbu1lCl2/cOgifP4zfIE0G/6n6hNXuGQstwb6omogKXZ4EFM9dsHBgR5gNAAeA
+	 HnxfUKSldff97oq8Y0YEm5ZCadZ5Smau4ewZtgEJC20GPuLUl5KSl2M9vBYalSHPU7iuL
+	 6uL/l77ws6gKpecmI3hj2OKfQpFIVWThkQAwb5KSM07VrDOHeMS/s78gLFwk+6vtd8nHa
+	 rMENfGerlbEpN/sqkcA/CS+4fEBzGaIFgTGH//sNjwUZ9tYRAE3P9zYWk+Que84mHMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NQjgJnId;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ouitfs7+;
 	arc=none smtp.remote-ip=192.198.163.11
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1268560A261D;
-	Wed, 30 Dec 2026 16:33:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1268560A261D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9AE7606A693;
+	Wed, 30 Dec 2026 16:33:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9AE7606A693
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NQjgJnId
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Ouitfs7+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798648386; x=1830184386;
+  t=1798648384; x=1830184384;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=S3wSWorisPmieqWwhgfzOCcGBB741eSlEHkusP5av8Y=;
-  b=NQjgJnId8a2ZOcmbqBbCAJqnyQkad8aBlgrgITG5tEETWJUduJUuEaBG
-   O3SqK0Pg+jIYpbzH7YNIWFx4Aw/itO/MZB8Uv+TVg5HDyGNV565Okdk65
-   xBbzClClfvOxEKaK2OYAgvJRUD0blpvmMN2i3w7GNxcqhcd2cvnDSHlbn
-   6cnXyEyGNNvnONcBWYMM9yLapLwtwjtEK5HJSuMjBY28mDzrGi0W2vMQ4
-   mMp1WO2GQUir89jpV75e3huWCwP2YS4YKRgd1YQdBZ7bSeM5zq6sYCpQp
-   qog50xAjVxbtryRMrQhZZFyxikWbEGGVKCb4b1hQdy9V4QSD1z5DITE9S
-   Q==;
-X-CSE-ConnectionGUID: CGqULuGZR3+LHsXZ+rv5OQ==
-X-CSE-MsgGUID: efqczs/nT4KhYrHbyholag==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7492685"
+  bh=FLt6Z8PS8AQ8bBwGRww9g0iLH+k1GxzLQOo3CxLj3As=;
+  b=Ouitfs7+DfZL8N5WgflfbLtZ27GRSte/V+WVJGsujZus67Mvi0kQ1Ff+
+   oS2mVwnrm2mQpUNVkMEimrUl6XQNEMyl9fwCgBDq4eZWYprgci+jK9q+S
+   EABkYsiixS3PGIiSZ4UT+yOvLsAXTooKn8C3voobF97Cvl4+q2HmUCjFF
+   g0Os0zb0nnA2BnVKx+FLuHn722EGBbTwEFi60SxYwmrS1Osqs+wGqalWV
+   wqUIGxC+5GScWD2sOrjsJcbkWIddoWV6N253fmY1UxBmuDeC21NRZ7CGD
+   WpIPKnnAZUVayjxfRb6tr+2kVoKZyRmm8kySCPm7qYaHLerLycKWTjJ2U
+   A==;
+X-CSE-ConnectionGUID: h7pCr+f4SSWPJqep1jyXuQ==
+X-CSE-MsgGUID: X2pWmBICSmCvu2TW81+e6Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7492665"
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7492685"
+   d="scan'208";a="7492665"
 Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 08:32:06 -0800
-X-CSE-ConnectionGUID: vJaZwOUITLGkpAEBL0PMUQ==
-X-CSE-MsgGUID: Dk+trAG6TO+Vuaqjx+op+g==
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 08:32:03 -0800
+X-CSE-ConnectionGUID: OrHjFtXZSBCJEr1CHwivSg==
+X-CSE-MsgGUID: eendlA+qQhq5hd69h+J5oA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="20690430"
+   d="scan'208";a="20690401"
 Received: from 9cc2c43eec6b.jf.intel.com ([10.54.77.29])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 08:32:05 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 08:32:02 -0800
 From: Zide Chen <zide.chen@intel.com>
 To: Peter Zijlstra <peterz@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>,
@@ -76,9 +76,9 @@ Cc: Chun-Tse Shao <ctshao@google.com>,
 	linux-perf-users@vger.kernel.org,
 	Dapeng Mi <dapeng1.mi@linux.intel.com>,
 	Zide Chen <zide.chen@intel.com>
-Subject: [PATCH v2 13/23] perf/x86/intel/uncore: Fix pci2phy_map for offline dies
-Date: Wed, 30 Dec 2026 09:20:07 -0700
-Message-ID: <20261230162017.511945-14-zide.chen@intel.com>
+Subject: [PATCH v2 04/23] perf/x86/intel/uncore: Fix SKX CHA TID filter domain index
+Date: Wed, 30 Dec 2026 09:19:58 -0700
+Message-ID: <20261230162017.511945-5-zide.chen@intel.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230162017.511945-1-zide.chen@intel.com>
 References: <20261230162017.511945-1-zide.chen@intel.com>
@@ -93,102 +93,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In __find_pci2phy_map(), pbus_to_dieid[] initializes all buses to -1 as
-an unassigned sentinel.
+In skx_cha_hw_config(), the TID filter domain index was set to
+SKX_CHA_MSR_PMON_BOX_FILTER_TID (0x1ff). However, the constraint
+allocator __snbep_cbox_get_constraint() treats reg1->idx as a bitmask
+of logical filter domains (bit 0 for TID, bit 1 for LINK, bit 2 for
+STATE, etc.).
 
-On systems with offline dies, uncore_device_to_die() returns -1.
-Storing -1 for an offline die collides with the unassigned sentinel,
-causing the subsequent bus propagation loop to treat the offline bus as
-unvisited and overwrite it with a preceding online die ID.
+Setting 0x1ff claims ownership of all filter domains, preventing
+concurrent events on the same CHA box from using other filters and
+forcing unnecessary event multiplexing. For example:
 
-Use -ENODEV as the unassigned sentinel and update the propagation loop
-condition to check '!= -ENODEV'.
+  $ perf stat -a \
+    -e uncore_cha_0/event=0x35,umask=0x31,tid_en=1,filter_tid=0/ \
+    -e uncore_cha_0/event=0x34,umask=0x31,filter_state=1/ \
+    -- sleep 1
 
-In topology_gidnid_map(), negative die IDs were previously mapped to
--ENODEV to avoid colliding with the old -1 sentinel. Now that -ENODEV
-is the sentinel, change them to -1 so offline dies are consistently
-treated as visited anchors across both paths.
+Without this fix, the two events time-multiplex (~50% time each)
+instead of counting concurrently at 100% time.
 
-Fixes: ba9506be4e40 ("perf/x86/intel/uncore: Store the logical die id instead of the physical die id.")
-Fixes: a16d1ec4dd0c ("perf/x86/intel/uncore: Fix die ID init and look up bugs")
+Set bit 0 (idx = 0x1) for the TID filter domain so that a TID filter
+event on SKX claims only the TID filter domain instead of all of them.
+
+Fixes: e324234e0aa8 ("perf/x86/intel/uncore: Fix filter_tid mask for CHA events on Skylake Server")
 Signed-off-by: Zide Chen <zide.chen@intel.com>
 ---
-v2:
-- In topology_gidnid_map(), change negative die IDs from -ENODEV to -1
-  instead of dropping the check, preventing offline dies from colliding
-  with the new -ENODEV unassigned sentinel. (Sashiko)
-- Update second Fixes tag to cite a16d1ec4dd0c instead of 9a7832ce3d92.
-  (Sashiko)
-- Add comment explaining that -1 indicates an offline or invalid die.
----
- arch/x86/events/intel/uncore.c       |  7 ++++++-
- arch/x86/events/intel/uncore_snbep.c | 14 +++++++++++---
- 2 files changed, 17 insertions(+), 4 deletions(-)
+ arch/x86/events/intel/uncore_snbep.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/arch/x86/events/intel/uncore.c b/arch/x86/events/intel/uncore.c
-index b35a779e9b17..13e59695b7ab 100644
---- a/arch/x86/events/intel/uncore.c
-+++ b/arch/x86/events/intel/uncore.c
-@@ -140,8 +140,13 @@ struct pci2phy_map *__find_pci2phy_map(int segment)
- 	map = alloc;
- 	alloc = NULL;
- 	map->segment = segment;
-+
-+	/*
-+	 * -ENODEV is the unassigned sentinel; -1 indicates an offline or
-+	 * invalid die.
-+	 */
- 	for (i = 0; i < 256; i++)
--		map->pbus_to_dieid[i] = -1;
-+		map->pbus_to_dieid[i] = -ENODEV;
- 	list_add_tail(&map->list, &pci2phy_map_head);
- 
- end:
 diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
-index fa043b3a441d..11c9f58cd8da 100644
+index cd2676bb76ed..1c2ae3d58df0 100644
 --- a/arch/x86/events/intel/uncore_snbep.c
 +++ b/arch/x86/events/intel/uncore_snbep.c
-@@ -1403,8 +1403,13 @@ static int topology_gidnid_map(int nodeid, u32 gidnid)
- 				die_id = i;
- 			else
- 				die_id = topology_phys_to_logical_pkg(i);
+@@ -3573,9 +3573,13 @@ static int skx_cha_hw_config(struct intel_uncore_box *box, struct perf_event *ev
+ 	struct hw_perf_event_extra *reg1 = &event->hw.extra_reg;
+ 	struct extra_reg *er;
+ 	int idx = 0;
+-	/* Any of the CHA events may be filtered by Thread/Core-ID.*/
 +
-+			/*
-+			 * -1 represents an offline die, distinct from the
-+			 * unassigned sentinel -ENODEV.
-+			 */
- 			if (die_id < 0)
--				die_id = -ENODEV;
-+				die_id = -1;
- 			break;
- 		}
- 	}
-@@ -1472,20 +1477,23 @@ static int snbep_pci2phy_map_init(int devid, int nodeid_loc, int idmap_loc, bool
- 		/*
- 		 * For PCI bus with no UBOX device, find the next bus
- 		 * that has UBOX device and use its mapping.
-+		 *
-+		 * Note that -ENODEV is the unassigned sentinel and -1 refers
-+		 * to an offline die.
- 		 */
- 		raw_spin_lock(&pci2phy_map_lock);
- 		list_for_each_entry(map, &pci2phy_map_head, list) {
- 			i = -1;
- 			if (reverse) {
- 				for (bus = 255; bus >= 0; bus--) {
--					if (map->pbus_to_dieid[bus] != -1)
-+					if (map->pbus_to_dieid[bus] != -ENODEV)
- 						i = map->pbus_to_dieid[bus];
- 					else
- 						map->pbus_to_dieid[bus] = i;
- 				}
- 			} else {
- 				for (bus = 0; bus <= 255; bus++) {
--					if (map->pbus_to_dieid[bus] != -1)
-+					if (map->pbus_to_dieid[bus] != -ENODEV)
- 						i = map->pbus_to_dieid[bus];
- 					else
- 						map->pbus_to_dieid[bus] = i;
++	/*
++	 * Any of the CHA events may be filtered by Thread/Core-ID,
++	 * which corresponds to filter domain bit 0.
++	 */
+ 	if (event->hw.config & SNBEP_CBO_PMON_CTL_TID_EN)
+-		idx = SKX_CHA_MSR_PMON_BOX_FILTER_TID;
++		idx = 0x1;
+ 
+ 	for (er = skx_uncore_cha_extra_regs; er->msr; er++) {
+ 		if (er->event != (event->hw.config & er->config_mask))
 -- 
 2.56.1
 
