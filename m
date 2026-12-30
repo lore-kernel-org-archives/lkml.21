@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798669861;
-	b=Oz4kXJyF6GNvQoL1lhrHSl0bCGy8OOrU/EipKmViUsiRRkMHnbHBhGP2cV2osGAYKo6k
-	 0uZI31W/VN8aadANYa/2rEsFsdnvQCrlA4JlcTNam2LCbw+JQ8Wm/mAPOuAgqc/3mD9aq
-	 f4ku0GLrp7wvKVNSNEW0jycUx32nhG52snZDJHZlRRA8cvxJlAk6XOTL5WzmqJ9/4z3ZP
-	 vU/IK1sJYzm7KigumPuVyqW8QfDZe6hwapjUzBOMQoGtiJb/qaJRCACRDu+gsjTJUOEa8
-	 BiGXFz7VYnrZAAxZScqNDsN5TSCIsO1IqSb7QJkh7HZQ52ZgtI2XFGwGbqtTajNe4jw==
+	t=1798669863;
+	b=lqqnSjNEQk/IgUSalnqKmXlm5TGo9VJ/4X0BMv6IWdy/fIuX0F+Zc0WxQeRXErEGj821
+	 QVjHROAww4lmE9lSPHMDwwDcsVnLWirl1Mof9xiSFqrQRNIYEls37TiD1c4Pvl4x3Y/5O
+	 4IWD29ZlfepXuwIHkm76XomqxOCgNHi9aieaB5cBwkt4mUtfkB3AXt4UGj1ib818uhjOM
+	 yBakucybNACheQYV/XeBv/2PjLszPW0Fj1q2CzDID6p9GzH4zF4ic40shnIeIqdhyqAGS
+	 RZmuCOT2/IiCwrWhYR30rUT0hLiwpaDJde56Lq9rsO6Ij39KE8kKn42ivuC6snfyyAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798669861;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798669863;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=KJEu/OAv5xzbFu/f0auazL69MsXEUHZstVNSSQJrxNc=;
-	b=4C8iJvlIaLRQdOV0xoshz+u4vHbpveunMLRjzqHIYyVxnmWz2fjlRoS2KaIDZdeyMKnc
-	 Q4oijQOKOcIVoiSjO1UyKn7/ba9WdQuv/T9QkH1fyztn2wUn0BUxY6OFnEvWWUj1w8NBU
-	 wf9xj1p8k+rMzT7XO4yAKmVoC1KKa2G/Nh+GN0yUheBtGjjUqGpG7aMnLqY3EvBiXYv26
-	 zDaGbqUDioh6YiBBMaXK6lGsbqrpqr+PnLOGcUGXijjLIdC3JtLRYPi/cfutHR6gUMk+/
-	 U7iXE8DovPLrJA9cyDzaZLrkbY7y7TU+zNj7cfrImL1h17rhiZ/1z2+4AN9gQwkXKpw==
+	bh=t6zs+uGbCBtE0s9dt0Sy9anvJ8Ct9/4qwGAPXGd9QRA=;
+	b=d+1Z8YaLQfiJw1MCinNAjud1idx35cmxhzuIPGQIx/seHbcgmF1xxNt2DXpAFcIKnBKZ
+	 uEirwKTGi6i3uXG874SIcOXZEgojeKxVNRxFllEz0LtQ0B4ajAKR5ht6TX/ujH8Am54Vb
+	 Yxql0uiK0yQaCPFAEuX1dOxlpXsE0QIYl6eLf7tcYJ1K8xS+CAvJOuOtGFJvVDiyQtLSi
+	 VLcaMHCxAucMoYwb3C9DfTGpHQzITX8O+d2RO0n5235Z7yHn2lpgPvRlmOhlbkOpBd9oh
+	 BVnT0MtK1ku3wl7yxdDz1Wmg0ClP6cFde9kYJ3auwo4fWXD5R1gIvwQrHKwXJL9x+uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=T5Yh9Fm9;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=f6hsYY0T;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC35F606A6B4
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 22:31:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC35F606A6B4
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF7B6606A6BA
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 22:31:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF7B6606A6BA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=T5Yh9Fm9
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso65784765e9.3
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 14:31:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=f6hsYY0T
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4eff2ca98bdso4647496f8f.2
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 14:31:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1798669859; x=1799274659; darn=vger.kernel.org;
+        d=baylibre.com; s=google; t=1798669861; x=1799274661; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KJEu/OAv5xzbFu/f0auazL69MsXEUHZstVNSSQJrxNc=;
-        b=T5Yh9Fm9pyFta6oNSKBoYskW3LDc6Ut2mNs3MyIYg0fH+9Ul87/sThSUkvKCOiBTgo
-         sO0FS0Fmsy/sR/Y7YrzrcTCSSw/nTMnsscUAe/GO5O6VfLTNTkzekoF8yqA3VZBmB46g
-         Tub/J5xdQKLFJ2vt3r/p7bXF6A/3i6+P0jT/NXsEIv+t8J2g1C5m6XAJvfOKD9ey7Xm6
-         PbKQ+CwjF7zOlwOgilD5BqYgPFSh4fZIeo1PO9bjYSf4tVLn4poAykNqmNypYRJSlWjw
-         saEsmI9wmGZgpORCm66LEs/0meLdTLeII0yMGA19Vr8a9HKn0Sq72Qpe462/FcxXMK5J
-         cJSw==
+        bh=t6zs+uGbCBtE0s9dt0Sy9anvJ8Ct9/4qwGAPXGd9QRA=;
+        b=f6hsYY0TN74tMyrZfd9zkm3S0Yr3W2fBY3dHCgJDpicOIO/gjO2CpUttQ67FWcOHqy
+         zY2HwMRZ1WNESH6awOevih9EoJXF6T6x8C/i+xVoppPlPOMbFhaE/2wSLQkRWGkEp6tm
+         BUEAJaVSKU2Q2Smi8KyJZbBWUyOcVUqBWOambQ1N07Hnd0/p7R+xHaIDVqwqc66r+v3m
+         miX7eiRC6xK/xEq31v/5O9I08HcYdMWidUDTalQ19di/8j26ryTe1DKd2YZQmJUkNuCc
+         +qVrHv40QYlIAK1oJJoQ8tQxZpBcuKieCUYdj7D1FEb2Hu3LBj5/6MWv97dGq2mqtTxS
+         MByQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798669859; x=1799274659;
+        d=1e100.net; s=20260707; t=1798669861; x=1799274661;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=KJEu/OAv5xzbFu/f0auazL69MsXEUHZstVNSSQJrxNc=;
-        b=OtngTE3fxk6fKou46qn9Ypbg/HM0/JuunvHYD6JGhmQ/StvsTYVxTIxz5kOebAcz+N
-         PpaBXztxdFDdYigie9eowgtQw8DWDI19uZ7ke3aVKZzNNDoDzIbwVBsauLj2J8sPRG0k
-         k9H9Ld0znk0SImoz+e9FEvtZifhPjXqAwFSyDiidDi6LHWI4As25snPfg1JxNtfF6yci
-         vSe7G3kuws88y0eC0rX1bTbHofrN8gcbvUyj2odyG58BDRdCbuFKM5gqpvP4V2balZbr
-         VUUHgGVmgZyO/u7Z3dpF8jFfXtf25NQGKz0D6pgfXcmjnOAAq7m7fggL6cl7kxjVMNa5
-         D7uw==
-X-Forwarded-Encrypted: i=1; AL+hErGPD70bExYUoD6uly4+Em8d81HWxbTi2pXmDkR0ZVgKb+MGJtScEEAIFm+2sQSwBFRR5sbSZSTrsgmPKXw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHUu5j58Kus4n30iDFGTzzuNYVAzcS7wUzYcwqVYV5BtpdWxYCv
-	XYKi+iRi5pq8tSiQqcAfxn+B3qXxv3+/LprVXA5W55546968+NB5fprQyG+CoJsTgrg=
-X-Gm-Gg: AZFdTZem0EjD1UtDFrXjsK4fjc69cpYr8egf0UnmD2u5QOe5OpY8BQdaT90qKm/e8A3
-	XrrvMa6e/MNnjy2Pq3662iYJCF6QEsLIS/BC6AzT9T9WqT0dz//d3gJ+9m+hgUJWpGUNmZiWHkh
-	Dobo92lCs95itI1xLyzApWQdd8nH9oqy37axNPaVHE6OM+AsXApL23AOkZeh2clfkAIlEg3eKNg
-	limlqaj35mSDyktuYZIP7GbqP4FIXcYx55BvcWDegMwdMIOakNi8TcaDbG0CJ13aIdQJU3xtZxM
-	V6fjuUduBHzqj1xAfRR/Yvk5Mpv6PdOoPDg0KuYeq8/rb1f+qUdEXhW4TPM3iSgg6iIJjYFNDy8
-	UjHq2jJlB9v+AZpjQ97j3UczWvh3op+r3egRDGXAt4L1NF1QTWh1BYiL8JV2j2SD3gVI5O4BBvt
-	KN34uwfI8ezryWAg6Hqiq5v6zG9hUeu+Z+qLYCksu5KvylirTfRp77CST8/bxSkKSo3Vzuz4O0B
-	sK0FiNEV5j2PgEyjXLcN1LflFiZNmx3lM35jx3m3QEr2mpMt+tGdUXb6dAIHxMkToAdSo1SB0lZ
-	6o7z1PnYFeqdpN3d/b6sG/ED8asAQuVTWelZrPki6bZkPn2DPRUCa20UNvfvn6WJWJ2n2g==
-X-Received: by 2002:a05:600c:45d3:b0:4bf:47a0:a107 with SMTP id 5b1f17b1804b1-4bf47a0a21emr11580825e9.9.1798669859386;
-        Wed, 30 Dec 2026 14:30:59 -0800 (PST)
+        bh=t6zs+uGbCBtE0s9dt0Sy9anvJ8Ct9/4qwGAPXGd9QRA=;
+        b=1yOsl9f4acsDchBgefTJwLy4OnFNwMHrFSpDTFRDK19ja8KrPYoUgPOCfiD7GEpVVI
+         XlFAGcIt4jg15D5Va1qHh+15pd7wOdPMvBWzIPlwTGrWKfYcwBkFD1QG+hZVgktJJXo2
+         v1//Zf/Hbv0wZR1ZwN4YoJlEFM7mE3YiNuRgmfEjaz2h48sR2t13U+LO+P4jQFp9owMZ
+         C8mJYtbNoqP4EvGjECLEcQ0NbqDcFdy1W2i8Vhx4RNYkdHK0bAwaFivgoZNYPsFL3tah
+         UaEEdwy81Jj3rIR48AkosH70amHvTpHE5TrLuX38+xfs6HiFbgNyBp5ttW+9Za8EAyFJ
+         sCZA==
+X-Forwarded-Encrypted: i=1; AL+hErHzmile0vSFfv6vjmWFacD3VoC5B2ZH0jgqCQHnj8xADN836z17RzbzSMKPs8s0YdnGiACfmYPJjtT5yec=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGMXv/lwJiEDy5JYourXsrhQGn0jBR3SJqiq+HoInwrJOIp+1Ow
+	RSmx3n+d2pZENoHY8T9dimmS5aEeWzs1JuVJdvijKXUdWzulUxJjEeiAFWjM6cBOFNw=
+X-Gm-Gg: AZFdTZefLSbVjuB0HD0y64BW3wazmRUplfWWAHaF/BTgswkL45Vxcgyvvk/lGSHQCIS
+	8U86r5Sftqqh9oSNDkCuhah8UqwpiZpxSUzf2X2TFYeNRLmVLJDD+TTptHY02e/yi0VIDb7nZ0w
+	9adcweW7XKDPWDpAyW6t+NgPwDo0AmWkatEEuShR8Z/h5UHxPyt3+ehwGakfhRsKTnx/zX5tyBr
+	g/xZFVL4oOuEEJW9zAiTqgoCBKrHmbIfYbEVe+XC2z6OayclRo6QmO2vZ14bU7XaLfPc7OSlwzC
+	+tX77kyq6DAx7g1jIHTxVD8TLqQHBjodI5xOItL1Iz6ds8Jm+TIKGQ3T0wx4PsQ3aDqueqUDdhw
+	MibLGNDfv2PMh2PLoqnqtpfqpAzdautWHWCuCHF6+K8mM5L7nV/GresBPBapzoG0eLojLYalyC1
+	LspqWRkSDEMXpdIKin4HE0LsuQNI3xgrMOXv843xyzT+hMSIE3dZdpuItPEJ2f+OaayYaI3FFvI
+	sDGRP+VCNRsXYaLO92aOSJHu2vkzzcxtyk3i8RUG1Sy6v868F1saQijzkUOnuRX17i4XSPBQg94
+	fwIoRkxibzxdVDXaZ/tp+/WhL/v+pm8gi8F1bffNcHIeSWmT2D30RIfDlOrzn4TLOzTvCA==
+X-Received: by 2002:a05:6000:240b:b0:4ef:c756:a421 with SMTP id ffacd0b85a97d-4f005ffb974mr46412716f8f.18.1798669861306;
+        Wed, 30 Dec 2026 14:31:01 -0800 (PST)
 Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f96d9sm1137937615e9.8.2026.12.30.14.30.58
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0bcc1ee7bsm55998023f8f.8.2026.12.30.14.31.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 14:30:58 -0800 (PST)
+        Wed, 30 Dec 2026 14:31:00 -0800 (PST)
 From: Jerome Brunet <jbrunet@baylibre.com>
-Date: Wed, 30 Dec 2026 23:30:39 +0100
-Subject: [PATCH v2 04/15] clk: apply the range of pass-through clocks in
- clk_set_rate()
+Date: Wed, 30 Dec 2026 23:30:40 +0100
+Subject: [PATCH v2 05/15] clk: do not take the current rate as a request
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-clk-ccf-range-fixups-v2-4-bfa55375deb0@baylibre.com>
+Message-Id: <20261230-clk-ccf-range-fixups-v2-5-bfa55375deb0@baylibre.com>
 References: <20261230-clk-ccf-range-fixups-v2-0-bfa55375deb0@baylibre.com>
 In-Reply-To: <20261230-clk-ccf-range-fixups-v2-0-bfa55375deb0@baylibre.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
@@ -119,271 +118,188 @@ Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
  Miquel Raynal <miquel.raynal@bootlin.com>, linux-clk@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-rockchip@lists.infradead.org, linux-amlogic@lists.infradead.org, 
- linux-doc@vger.kernel.org, Jerome Brunet <jbrunet@baylibre.com>, 
- stable+noautosel@kernel.org
+ linux-doc@vger.kernel.org, Jerome Brunet <jbrunet@baylibre.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9247; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=60Si0EePwTesSUmAk3cFrgcny64/Xhx/eqOpuxm3UDQ=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmmbZLlk89ucgzrvbrg55u0w59fKe2K7515SGLr2b+Ma
- f/9f1Q97yhlYRDjYpAVU2Sp4a4Wfyep9WXWdJ3bMHNYmUCGMHBxCsBEhCUZ/hdMztvMa6x5c637
- hZ9nLva2mf7OWRr9RHFGBrvq4R0hO9sY/qedU7D6J77tsDOXpUBa8vWDy+vqO+oq32SXvKztFVS
- J4AAA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7325; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=dnUIAuk1oLJcjK7NHGTfGJ9hetfdNvm206DVeOIvWoo=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmmbZIHOmd1WOx84FOe933t1W1vZaYuDvrVtDrRdOLje
+ 48259td6ChlYRDjYpAVU2Sp4a4Wfyep9WXWdJ3bMHNYmUCGMHBxCsBELsUyMnyuNbv2MNhy9Zkf
+ C5UvmQapXF6z/lepl3zs7kNsRzPM9U8xMvzqP5BU0bn+9+sb14xltZ4KFmyrzA+Mmnr9n4HrSoW
+ mDEYA
 X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
  fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 
-A pass-through clock has no determine_rate() and propagates rate
-requests to its parent. The framework expects such a clock to run at the
-rate of its parent. Thus the rate range of the clock also applies to the
-parent. However, in clk_set_rate(), the range of the child is not passed
-to its parent.
+req_rate is the rate that a range change aims for. It must be the last
+rate that a consumer requested.
 
-Forward the rate request through pass-through clocks in clk_set_rate(),
-as clk_round_rate() does. The first clock that can round the rate then
-gets the accumulated range.
+At registration, req_rate gets the current rate of the clock. A topology
+change also writes the current rate to req_rate. Thus a range change can
+move a clock back to an old rate that no consumer requested.
 
-clk_set_rate() now returns -EINVAL if that clock cannot round to a rate
-in this range.
+Set req_rate to zero when there is no request. In this case, a range
+change aims for the current rate.
 
-Fixes: 1c8e600440c7 ("clk: Add rate constraints to clocks")
-Cc: <stable+noautosel@kernel.org> # clk_set_rate() behaviour change
+A topology change now drops the request of the clocks that it moves.
+This replaces the fix-up done at orphan adoption. A parent switch that is
+part of a rate change keeps the request.
+
 Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
 ---
- drivers/clk/clk.c      |  53 ++++++++++++++++--------
- drivers/clk/clk_test.c | 110 +++++++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 145 insertions(+), 18 deletions(-)
+ drivers/clk/clk.c      | 38 +++++++++++++-------------------------
+ drivers/clk/clk_test.c | 30 ++++++++++++++++++++++++++++++
+ 2 files changed, 43 insertions(+), 25 deletions(-)
 
 diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-index bb6b3aa6807b..ecadf4c55401 100644
+index ecadf4c55401..9438e22f9c70 100644
 --- a/drivers/clk/clk.c
 +++ b/drivers/clk/clk.c
-@@ -2331,14 +2331,18 @@ static void clk_calc_subtree(struct clk_core *core, unsigned long new_rate,
- }
- 
- /*
-- * calculate the new rates returning the topmost clock that has to be
-- * changed.
-+ * Calculate the new rates returning the topmost clock that has to be changed.
-+ *
-+ * The range of the request is the one of the clock, narrowed by the
-+ * pass-through clocks the request came up through: they run at the rate of
-+ * the clock, so their consumers constrain it as much as its own do.
+@@ -79,10 +79,11 @@ struct clk_parent_map {
+  * @num_parents:       Number of possible parents.
+  * @new_parent_index:  Index of the new parent during parent change operations.
+  * @rate:              Current cached clock rate (Hz).
+- * @req_rate:          The last rate requested by a call to clk_set_rate(). It's
+- *                     initialized to clk_core->rate. It's also updated to
+- *                     clk_core->rate every time the clock is reparented, and
+- *                     when we're doing the orphan -> !orphan transition.
++ * @req_rate:          The last rate requested by a call to clk_set_rate(), or
++ *                     zero when there is none. The request is dropped every
++ *                     time the clock or one of its parents is reparented,
++ *                     except when a rate change does it, and when an orphan
++ *                     is adopted.
+  * @new_rate:          New rate to be set during a rate change operation.
+  * @new_parent:        Pointer to new parent during parent change. This is also
+  *                     used when a clk's rate is changed.
+@@ -1997,7 +1998,7 @@ static unsigned long clk_recalc(struct clk_core *core,
+ /**
+  * __clk_recalc_rates - recalculate all rates in the clk subtree
+  * @core: first clk in the subtree
+- * @update_req: Whether req_rate should be updated with the new rate
++ * @drop_req: Whether the requested rate should be dropped
+  * @msg: notification type (see include/linux/clk.h)
+  *
+  * Walks the subtree of clks starting with @core and recalculates rates as it
+@@ -2007,7 +2008,7 @@ static unsigned long clk_recalc(struct clk_core *core,
+  * __clk_recalc_rates also propagates the POST_RATE_CHANGE notification,
+  * if necessary.
   */
--static struct clk_core *clk_calc_new_rates(struct clk_core *core,
--					   unsigned long rate)
-+static struct clk_core *clk_calc_new_rates_req(struct clk_core *core,
-+					       struct clk_rate_request *req)
+-static void __clk_recalc_rates(struct clk_core *core, bool update_req,
++static void __clk_recalc_rates(struct clk_core *core, bool drop_req,
+ 			       unsigned long msg)
  {
- 	struct clk_core *top = core;
- 	struct clk_core *old_parent, *parent;
-+	struct clk_rate_request parent_req;
- 	unsigned long best_parent_rate = 0;
- 	unsigned long new_rate;
- 	unsigned long min_rate;
-@@ -2355,25 +2359,23 @@ static struct clk_core *clk_calc_new_rates(struct clk_core *core,
- 	if (parent)
- 		best_parent_rate = parent->rate;
+ 	unsigned long old_rate;
+@@ -2022,8 +2023,8 @@ static void __clk_recalc_rates(struct clk_core *core, bool update_req,
+ 		parent_rate = core->parent->rate;
  
--	clk_core_get_boundaries(core, &min_rate, &max_rate);
-+	/* determine_rate() is free to modify the request */
-+	min_rate = req->min_rate;
-+	max_rate = req->max_rate;
+ 	core->rate = clk_recalc(core, parent_rate);
+-	if (update_req)
+-		core->req_rate = core->rate;
++	if (drop_req)
++		core->req_rate = 0;
  
- 	/* find the closest rate and parent clk/rate */
- 	if (clk_core_can_round(core)) {
--		struct clk_rate_request req;
--
--		clk_core_init_rate_req(core, &req, rate);
-+		trace_clk_rate_request_start(req);
+ 	/*
+ 	 * ignore NOTIFY_STOP and NOTIFY_BAD return values for POST_RATE_CHANGE
+@@ -2033,7 +2034,7 @@ static void __clk_recalc_rates(struct clk_core *core, bool update_req,
+ 		__clk_notify(core, msg, old_rate, core->rate);
  
--		trace_clk_rate_request_start(&req);
--
--		ret = clk_core_determine_round_nolock(core, &req);
-+		ret = clk_core_determine_round_nolock(core, req);
- 		if (ret < 0)
- 			return NULL;
- 
--		trace_clk_rate_request_done(&req);
-+		trace_clk_rate_request_done(req);
- 
--		best_parent_rate = req.best_parent_rate;
--		new_rate = req.rate;
--		parent = req.best_parent_hw ? req.best_parent_hw->core : NULL;
-+		best_parent_rate = req->best_parent_rate;
-+		new_rate = req->rate;
-+		parent = req->best_parent_hw ? req->best_parent_hw->core : NULL;
- 
- 		if (new_rate < min_rate || new_rate > max_rate)
- 			return NULL;
-@@ -2383,7 +2385,9 @@ static struct clk_core *clk_calc_new_rates(struct clk_core *core,
- 		return NULL;
- 	} else {
- 		/* pass-through clock with adjustable parent */
--		top = clk_calc_new_rates(parent, rate);
-+		clk_core_forward_rate_req(core, req, parent, &parent_req,
-+					  req->rate);
-+		top = clk_calc_new_rates_req(parent, &parent_req);
- 		new_rate = parent->new_rate;
- 		goto out;
- 	}
-@@ -2407,8 +2411,10 @@ static struct clk_core *clk_calc_new_rates(struct clk_core *core,
- 	}
- 
- 	if ((core->flags & CLK_SET_RATE_PARENT) && parent &&
--	    best_parent_rate != parent->rate)
--		top = clk_calc_new_rates(parent, best_parent_rate);
-+	    best_parent_rate != parent->rate) {
-+		clk_core_init_rate_req(parent, &parent_req, best_parent_rate);
-+		top = clk_calc_new_rates_req(parent, &parent_req);
-+	}
- 
- out:
- 	clk_calc_subtree(core, new_rate, parent, p_index);
-@@ -2416,6 +2422,17 @@ static struct clk_core *clk_calc_new_rates(struct clk_core *core,
- 	return top;
+ 	hlist_for_each_entry(child, &core->children, child_node)
+-		__clk_recalc_rates(child, update_req, msg);
++		__clk_recalc_rates(child, drop_req, msg);
  }
  
-+/* Calculate the new rates for a rate, within the range of the clock alone */
-+static struct clk_core *clk_calc_new_rates(struct clk_core *core,
-+					   unsigned long rate)
-+{
-+	struct clk_rate_request req;
-+
-+	clk_core_init_rate_req(core, &req, rate);
-+
-+	return clk_calc_new_rates_req(core, &req);
-+}
-+
- /*
-  * Notify about rate changes in a subtree. Always walk down the whole tree
-  * so that in case of an error we can walk down the whole tree again and
+ static unsigned long clk_core_get_rate_recalc(struct clk_core *core)
+@@ -2778,7 +2779,7 @@ static int clk_set_rate_range_nolock(struct clk *clk,
+ 	}
+ 
+ 	rate = clk->core->req_rate;
+-	if (clk->core->flags & CLK_GET_RATE_NOCACHE)
++	if (!rate || (clk->core->flags & CLK_GET_RATE_NOCACHE))
+ 		rate = clk_core_get_rate_recalc(clk->core);
+ 
+ 	/*
+@@ -3034,7 +3035,7 @@ static int clk_core_set_parent_nolock(struct clk_core *core,
+ 
+ 	/* propagate rate an accuracy recalculation accordingly */
+ 	if (ret) {
+-		__clk_recalc_rates(core, true, ABORT_RATE_CHANGE);
++		__clk_recalc_rates(core, false, ABORT_RATE_CHANGE);
+ 	} else {
+ 		__clk_recalc_rates(core, true, POST_RATE_CHANGE);
+ 		__clk_recalc_accuracies(core);
+@@ -3989,19 +3990,6 @@ static void clk_core_reparent_orphans_nolock(void)
+ 			__clk_set_parent_after(orphan, parent, NULL);
+ 			__clk_recalc_accuracies(orphan);
+ 			__clk_recalc_rates(orphan, true, 0);
+-
+-			/*
+-			 * __clk_init_parent() will set the initial req_rate to
+-			 * 0 if the clock doesn't have clk_ops::recalc_rate and
+-			 * is an orphan when it's registered.
+-			 *
+-			 * 'req_rate' is used by clk_set_rate_range() and
+-			 * clk_put() to trigger a clk_set_rate() call whenever
+-			 * the boundaries are modified. Let's make sure
+-			 * 'req_rate' is set to something non-zero so that
+-			 * clk_set_rate_range() doesn't drop the frequency.
+-			 */
+-			orphan->req_rate = orphan->rate;
+ 		}
+ 	}
+ }
+@@ -4171,7 +4159,7 @@ static int __clk_core_init(struct clk_core *core)
+ 		rate = parent->rate;
+ 	else
+ 		rate = 0;
+-	core->rate = core->req_rate = rate;
++	core->rate = rate;
+ 
+ 	/*
+ 	 * Enable CLK_IS_CRITICAL clocks so newly added critical clocks
 diff --git a/drivers/clk/clk_test.c b/drivers/clk/clk_test.c
-index 0505ed357b20..3159f171dc0c 100644
+index 3159f171dc0c..fb474142599b 100644
 --- a/drivers/clk/clk_test.c
 +++ b/drivers/clk/clk_test.c
-@@ -1443,6 +1443,115 @@ clk_orphan_two_level_root_last_test_suite = {
- 	.test_cases = clk_orphan_two_level_root_last_test_cases,
- };
+@@ -1202,11 +1202,41 @@ clk_test_single_parent_mux_set_range_round_rate_parent_smaller(struct kunit *tes
+ 	clk_put(clk);
+ }
  
-+static int clk_pass_through_test_init(struct kunit *test)
-+{
-+	struct clk_single_parent_two_lvl_ctx *ctx;
-+	int ret;
-+
-+	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
-+	if (!ctx)
-+		return -ENOMEM;
-+	test->priv = ctx;
-+
-+	/* The root rounds, and accepts any rate it is asked for */
-+	ctx->parent_parent_ctx.rate = DUMMY_CLOCK_INIT_RATE;
-+	ctx->parent_parent_ctx.hw.init =
-+		CLK_HW_INIT_NO_PARENT("root-parent", &clk_dummy_rate_ops, 0);
-+	ret = clk_hw_register_kunit(test, NULL, &ctx->parent_parent_ctx.hw);
-+	if (ret)
-+		return ret;
-+
-+	/* No ops and CLK_SET_RATE_PARENT: both clocks below are pass-through */
-+	ctx->parent_ctx.hw.init =
-+		CLK_HW_INIT_HW("intermediate-parent",
-+			       &ctx->parent_parent_ctx.hw,
-+			       &empty_clk_ops, CLK_SET_RATE_PARENT);
-+	ret = clk_hw_register_kunit(test, NULL, &ctx->parent_ctx.hw);
-+	if (ret)
-+		return ret;
-+
-+	ctx->hw.init = CLK_HW_INIT_HW("test-clk", &ctx->parent_ctx.hw,
-+				      &empty_clk_ops, CLK_SET_RATE_PARENT);
-+	return clk_hw_register_kunit(test, NULL, &ctx->hw);
-+}
-+
 +/*
-+ * Test that a rate asked of a pass-through clock beyond its range moves the
-+ * root only as far as the range allows, which is also what rounding says.
++ * Test that a range set on a clock no consumer asked a rate of keeps the
++ * clock at its current rate when that rate is within the range.
 + */
-+static void clk_pass_through_test_set_rate_range(struct kunit *test)
++static void
++clk_test_single_parent_mux_set_range_no_request(struct kunit *test)
 +{
-+	struct clk_single_parent_two_lvl_ctx *ctx = test->priv;
-+	struct clk *clk = clk_hw_get_clk_kunit(test, &ctx->parent_ctx.hw, NULL);
-+	long rounded;
-+	int ret;
-+
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, clk);
-+
-+	/* Only the pass-through clock has a range, the root has none */
-+	ret = clk_set_rate_range(clk, DUMMY_CLOCK_INIT_RATE, DUMMY_CLOCK_RATE_1);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	/* Rounding a rate above the range gives the top of the range */
-+	rounded = clk_round_rate(clk, DUMMY_CLOCK_RATE_2);
-+	KUNIT_ASSERT_EQ(test, rounded, DUMMY_CLOCK_RATE_1);
-+
-+	/* Setting that rate must give what rounding promised */
-+	ret = clk_set_rate(clk, DUMMY_CLOCK_RATE_2);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	KUNIT_EXPECT_EQ(test, clk_get_rate(clk), DUMMY_CLOCK_RATE_1);
-+}
-+
-+/*
-+ * Test that the range of a pass-through clock is honoured when the rate is
-+ * asked of another pass-through clock below it.
-+ */
-+static void clk_pass_through_test_set_rate_range_below(struct kunit *test)
-+{
-+	struct clk_single_parent_two_lvl_ctx *ctx = test->priv;
-+	struct clk *parent = clk_hw_get_clk_kunit(test, &ctx->parent_ctx.hw, NULL);
++	struct clk_single_parent_ctx *ctx = test->priv;
 +	struct clk *clk = clk_hw_get_clk_kunit(test, &ctx->hw, NULL);
++	struct clk *parent = clk_hw_get_clk_kunit(test, &ctx->parent_ctx.hw,
++						  NULL);
 +	int ret;
 +
-+	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, parent);
 +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, clk);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, parent);
 +
-+	/* The range is on the middle clock, between the leaf and the root */
-+	ret = clk_set_rate_range(parent, DUMMY_CLOCK_INIT_RATE,
-+				 DUMMY_CLOCK_RATE_1);
++	/* The parent changes the rate of the clock. No consumer requests it. */
++	ret = clk_set_rate(parent, DUMMY_CLOCK_RATE_2);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	KUNIT_ASSERT_EQ(test, clk_get_rate(clk), DUMMY_CLOCK_RATE_2);
++
++	/* The current rate is in the new range */
++	ret = clk_set_rate_range(clk, DUMMY_CLOCK_INIT_RATE, ULONG_MAX);
 +	KUNIT_ASSERT_EQ(test, ret, 0);
 +
-+	/*
-+	 * The leaf has no range of its own, and asks for a rate above the
-+	 * parent range
-+	 */
-+	ret = clk_set_rate(clk, DUMMY_CLOCK_RATE_2);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+
-+	/* The chain runs at the rate of the root, capped by the middle clock */
-+	KUNIT_EXPECT_EQ(test, clk_get_rate(parent), DUMMY_CLOCK_RATE_1);
-+	KUNIT_EXPECT_EQ(test, clk_get_rate(clk), DUMMY_CLOCK_RATE_1);
++	/* The clock must keep its rate */
++	KUNIT_EXPECT_EQ(test, clk_get_rate(clk), DUMMY_CLOCK_RATE_2);
 +}
 +
-+static struct kunit_case clk_pass_through_test_cases[] = {
-+	KUNIT_CASE(clk_pass_through_test_set_rate_range),
-+	KUNIT_CASE(clk_pass_through_test_set_rate_range_below),
-+	{}
-+};
-+
-+/*
-+ * Test suite for the rate range of pass-through clocks.
-+ *
-+ * A pass-through clock sends each rate request to its parent. The root clock
-+ * accepts all rates.
-+ */
-+static struct kunit_suite clk_pass_through_test_suite = {
-+	.name = "clk-pass-through-test",
-+	.init = clk_pass_through_test_init,
-+	.test_cases = clk_pass_through_test_cases,
-+};
-+
- /*
-  * Test that clk_set_rate_range won't return an error for a valid range
-  * and that it will make sure the rate of the clock is within the
-@@ -3889,6 +3998,7 @@ kunit_test_suites(
- 	&clk_orphan_transparent_multiple_parent_mux_test_suite,
- 	&clk_orphan_transparent_single_parent_test_suite,
- 	&clk_orphan_two_level_root_last_test_suite,
-+	&clk_pass_through_test_suite,
- 	&clk_range_test_suite,
- 	&clk_range_maximize_test_suite,
- 	&clk_range_minimize_test_suite,
+ static struct kunit_case clk_single_parent_mux_test_cases[] = {
+ 	KUNIT_CASE(clk_test_single_parent_mux_get_parent),
+ 	KUNIT_CASE(clk_test_single_parent_mux_has_parent),
+ 	KUNIT_CASE(clk_test_single_parent_mux_set_range_disjoint_child_last),
+ 	KUNIT_CASE(clk_test_single_parent_mux_set_range_disjoint_parent_last),
++	KUNIT_CASE(clk_test_single_parent_mux_set_range_no_request),
+ 	KUNIT_CASE(clk_test_single_parent_mux_set_range_round_rate_child_smaller),
+ 	KUNIT_CASE(clk_test_single_parent_mux_set_range_round_rate_parent_only),
+ 	KUNIT_CASE(clk_test_single_parent_mux_set_range_round_rate_parent_smaller),
 
 -- 
 2.53.0
