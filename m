@@ -1,80 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798613247;
-	b=4bcx0b2FrEKmo/oS2lkyE+6iXEFLBQOs5WWPdbM+nN1U0X8Ic2Yt9Sw1XLIuBEcVwZGh
-	 3/THX8rWpjAcIFU/XIiAmVMmAvLGmhqlew4Q8mYTY3Dggqew9cuH0yY+PjJ78NVCCRdQR
-	 uaTOUj3m2H6xJy6jysgp0s8fRAst3mTZjYBZ24yVu3PUCNjDpJ3B5NXelIi21TMMCe5gs
-	 xAKB5PSPKAaFS+0xciMa9HIn+8YlYL3mUYG0og4IB0KTXtx62r09vlWa4A6YNUD9gK8hw
-	 cw+/bEC9piRv1WHd1zLYJU12BVKmOc2BO6Hp5L5KfvZecc6PhYMcBR1KuwiukGBlSAg==
+	t=1798613280;
+	b=RbxLZABTfHZ2ZkZCXmCZccQuzwMpjlCr6NnIRPTeQieREzsBGkk0ytY+V2+7++6N0awO
+	 DPZRH/T8ZYmlNkw0NVKa39+BUVqlKOGj3xUzYIrp/vp0XlEORGAY8mYxs4+ssIhclvU36
+	 XcTRLr6f4fQAQ/d+az3+4qZNR/5fgytHGeYCwwbcAE8K0rm4CO63aXM6AgUFpALBmgvL2
+	 uOqScQuyDaxrc70ibU5M/3u9lOc5oD8LGDdVv/NuetIratNwebNotuCrYg0c1LVE0OVj6
+	 O7uS6MNHc0TWliwtX4vVuXwqtAXdpMluIShLoarPof8uQG+O8KKnnG88adpA5pYW9zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613247;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
-	 X-QCInternal:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=WOEWnhyosqy31XMJ7DHsHieTfu/aAy/5c+vWY//Q9fk=;
-	b=x4Xq87hUPSIUiHHGOFXWjSAgc1CBaPMPiNeImFZS7Wm5FjbR+8/KcWslNgA569GunkIr
-	 4zlLyVULVFCELSQ0KABOIIjhH9887gmHu3KGtoG+AYJ93daaP5uoM4TR7R058spYvpKoB
-	 p5DAYgUnnVSoA3lJFYXHVrB6IuzNjTOPXNTwih/wt16R+mW+e5Van3HuqafnSwXWrgB++
-	 Tjo9jgWf+1QMwYSkuuwddO/kG/RM6wazfeQx2RSjGCuHgd3hfSlFced60tPlSf11QtK1z
-	 UgpS3jL1Sy6I6JrxcgLrnYNIeoRyHX3xi+wzzRylObB1iGessIxlX+kWAgkgrkgo+OQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798613280;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=wdEpYxq3v6sNYBS5z5JEZTmagzSeTR4l7QKqRBUvSNY=;
+	b=mbl+nul224yEtKrQXjDrZ/p/h8GKn76/9QQ9iB4AcmRrf8vXwYzXpID64l6/HQCS4Df6
+	 IyQHESKs6MlAioDklhW9vUJ8CCpMYIDbZcUWop1d8EQzlZHrBsemIYtx8EBuw/8knG/jV
+	 byKZDdpYCJfp31/im0xfjg4pNqxeXxJGbDG2z3y1bB4cq2VfNfqjevM1CBdw3Yo96lANP
+	 ZZ9ETeK+TgDkBV1Yrnd7bWxqjnSBA2PqOl34gtRN9uxgsJJTAeaKG9ByE+wnMLvrzxn6K
+	 DIjFHl+OtxX/UKTH7MgXmfvwPNI6y3NCPbcQcaRPbZNEAHjdjnHYp4UcmfgsrVbPZAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=l9dVqDIe;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B78E1606A31F;
-	Wed, 30 Dec 2026 06:47:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B78E1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=QutXRQNo;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 904F2606A31F;
+	Wed, 30 Dec 2026 06:47:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 904F2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=l9dVqDIe
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU6aBOX2475485;
-	Wed, 30 Dec 2026 06:47:24 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=WOEWnhyosqy31XMJ7DHsHieTfu/aAy/5c+v
-	WY//Q9fk=; b=l9dVqDIeoX1U4icCkGlntVjQrtKoh2XD+5px5zFRQDSQ3Nxmmet
-	rQk9adfBgh0/Aqtgn1lOAu7dCWNmNEhFJjPvizORFmxFL0BYT/zRmmbywNm1Se1i
-	+8C1yVOgpa40TICJNxJxSDUWJpaCbiGO+DbUnEIBSFv0IEyIC2TRXHa5l5sTVb3p
-	QQ3WrEXHqCc1MzYe1+0HIXN6dHw6DKjiL2q/DtsPUVPxr0/BVp5VVl8Qjzai59P9
-	Sj6mGz2zl7TQLVyMnGY5ULDnrups4cfXfWqt57iiBQDhP0jI/myx+DZ93NE0lv0G
-	CN89l+xi1VmmVYyQZx/CxpP//wjvHjX0HHQ==
-Received: from apblrppmta01.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjne1r57-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 30 Dec 2026 06:47:24 +0000 (GMT)
-Received: from pps.filterd (apblrppmta01.qualcomm.com [127.0.0.1])
-	by APBLRPPMTA01.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU6lL6a1579521;
-	Wed, 30 Dec 2026 06:47:21 GMT
-Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-ks5-hyd.qualcomm.com [10.147.255.18])
-	by APBLRPPMTA01.qualcomm.com (PPS) with ESMTPS id 6BU6lLp51579513
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 30 Dec 2026 06:47:21 +0000 (GMT)
-Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 4763723)
-	id 5478B67E; Wed, 30 Dec 2026 12:17:21 +0530 (+0530)
-From: Karthik S <karthik.s@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Karthik S <karthik.s@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v3 0/2] pinctrl: qcom: Add QCS615 LPASS LPI pinctrl support
-Date: Wed, 30 Dec 2026 12:17:18 +0530
-Message-Id: <20261230064720.2583405-1-karthik.s@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=QutXRQNo
+Received: from [192.168.0.7] (unknown [52.172.102.187])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 8889120B7167;
+	Tue, 29 Dec 2026 22:47:51 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 8889120B7167
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1798613274;
+	bh=wdEpYxq3v6sNYBS5z5JEZTmagzSeTR4l7QKqRBUvSNY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=QutXRQNoYQDNxWL4tonERIQSbcz8n5MOk7HIOUZOkMPJOZ8zxbzxotfWNSJcXb4U1
+	 s9UCzuhIBUS0jHCWIawyzURFaWEPPt1fIdKoqZ3TI/O8S1HEicDxfdxvl+xoTm5Fgn
+	 9eefbPv31tT4z8KoQJROeTZJNdBjq5Ts/u6ypC04=
+Message-ID: <c03c5434-829c-43fa-aa0f-fe1be1f74d8e@linux.microsoft.com>
+Date: Wed, 30 Dec 2026 12:17:53 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,82 +53,194 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Proofpoint-GUID: U2V8Ey2qP_DbwRBDe3kCYfRFXyGm4c1Q
-X-Authority-Analysis: v=2.4 cv=Y/ZtIReN c=1 sm=1 tr=0 ts=6b34a8fc cx=c_pps
- a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=DJpcGTmdVt4CTyJn9g5Z:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
- a=Mw9ciAu2lmQUcE6dV2wA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyNiBTYWx0ZWRfX8wfbFD/TJKMu
- 7CRkvpknuvoVixlL1U2sU14dFxebB9VgY6YfooEzCQ9ii6Bn575/LhFZW4FQVVQJmhgVhqsmwbv
- Sp5g9Fbt0FD3zYUh5Xys++Rkd1zyEiY=
-X-Proofpoint-ORIG-GUID: U2V8Ey2qP_DbwRBDe3kCYfRFXyGm4c1Q
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyNiBTYWx0ZWRfX4W+UUgy9z94a
- UtKOEvgvpfDe7lCZwQEdhnAEkiK91S4vZVs5SEqjRrLb/Slxhuez62eaFJGPqXWLaj7LJztHVBS
- EBc/85aa24hOqsElhP5F06kUNBg/IsJk7MjNhBwfgXdRNUcS1dEPRrR3tiF6kh8fb5fNVU/Omlz
- zRKPUlSk69lA7rNWwoGkZgygJ8u8WV8TR3LhwLb/smWOf/V7N2NBxM9wGRnZeJ+znOFSRQGWdHm
- ruOIXpaHiNP3F3hrt54v4m6Y/meReWcNp7tbGZX3TjR+AECZkgsN/G60PuEqp8XPxhU9Hu7p1GL
- 1XhT+GFxENkOdj5QVBT1DDqGPn2DP4dULvpvekv857Rgw+v4TPfDJKKdRvaaGveVwcRxPx3iwNu
- TAwPNk85kJs4lziVsUTvPpb2OStYrDSLuV8bZhUalZ6K8KEFqWipxuN+tkCvRYpwogoB1RLMynG
- y9ap5qtvYC7Js8IRthQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-30_01,2026-12-29_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 lowpriorityscore=0 malwarescore=0 impostorscore=0 adultscore=0
- priorityscore=1501 bulkscore=0 clxscore=1015 phishscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300026
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 2/6] EDAC/versalnet: Add bounds validation in
+ rpmsg_cb()
+To: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
+ linux-edac@vger.kernel.org
+Cc: git@amd.com, haydenrinn@microsoft.com, shubhrajyoti.datta@gmail.com,
+ srivatsa@csail.mit.edu, michal.simek@amd.com,
+ Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
+ Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>,
+ linux-kernel@vger.kernel.org
+References: <20261229074327.1526185-1-shubhrajyoti.datta@amd.com>
+ <20261229074327.1526185-3-shubhrajyoti.datta@amd.com>
+Content-Language: en-US
+From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+In-Reply-To: <20261229074327.1526185-3-shubhrajyoti.datta@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-This series adds LPASS (Low Power Audio SubSystem) LPI (Low Power
-Island) pinctrl support for Qualcomm QCS615 SoC.
 
-The LPASS LPI TLMM is a dedicated pin controller for audio pins on
-QCS615 which supports 32 GPIOs (gpio0-gpio31) with mux functions for
-i2s1, i2s2, dmic1, dmic2 and spkr_i2s_mclk_a.
 
----
-Changes since v2:
-  - Dropped defconfig patch.
-  - Corrected sorting of PINCTRL_QCS615_LPASS_LPI entry in Kconfig
-    and Makefile.
-  - Added i2s2_clk, i2s2_ws and i2s2_data mux functions to support
-    audio playback over hdmi-bridge.
+On 29-12-2026 13:12, Shubhrajyoti Datta wrote:
+> Add bounds checks on the firmware-supplied offset, length and
+> total length before rpmsg_cb() uses them to index mc_priv->regs[]. It also
+> requires the offset to match the data accumulated so far in a split
+> message, and discards the whole message when validation fails.
+> 
+> Reject messages shorter than the fixed-size header fields
+> (ERROR_LEVEL, ERROR_ID, TOTAL_ERR_LENGTH, MSG_ERR_OFFSET,
+> MSG_ERR_LENGTH) before any of them are read.
+> 
+> Reject messages shorter than cdx_dword size and check for the
+> minimum size for DDR errors.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: d5fe2fec6c40 ("EDAC: Add a driver for the AMD Versal NET DDR controller")
+> Reviewed-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
+> Signed-off-by: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
+> ---
+> 
+> (no changes since v6)
+> 
+> Changes in v6:
+> Add reviewed by tag
+> reordered from 4/7
+> 
+> Changes in v5:
+> Adapt to the variable change to dtype from dt
+> update the return type
+> Add a typecast for the len check
+> 
+> Changes in v4:
+> Reorder to 4/7.
+> Check the received length against the RPMsg buffer (header and payload).
+> Check offset + length against total.
+> Treat offset 0 as the start of a new message and reset part_len, so
+> one lost fragment does not cause the next valid message to be dropped.
+> Check total for the CE/UE error IDs and add MC5_ERR_ID_CE/UE defines.
+> 
+> Changes in v3:
+> If it is a split message then discard both the messages
+> 
+> Changes in v2:
+> Sashiko comment
+> "This is a pre-existing issue, but are offset and length validated before
+> being used as indices?"
+> 
+>   drivers/edac/versalnet_edac.c | 60 +++++++++++++++++++++++++++++++++--
+>   1 file changed, 58 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/edac/versalnet_edac.c b/drivers/edac/versalnet_edac.c
+> index 9b1e1b38c032..a97ad789b1ef 100644
+> --- a/drivers/edac/versalnet_edac.c
+> +++ b/drivers/edac/versalnet_edac.c
+> @@ -64,6 +64,8 @@
+>   #define NUM_CONTROLLERS			8
+>   #define REGS_PER_CONTROLLER		19
+>   #define ADEC_NUM			19
+> +#define MC5_ERR_ID_CE			18
+> +#define MC5_ERR_ID_UE			19
+>   #define BUFFER_SZ			80
+>   
+>   #define XDDR5_BUS_WIDTH_64		0
+> @@ -587,6 +589,49 @@ static const guid_t amd_versalnet_guid = GUID_INIT(0x82678888, 0xa556, 0x44f2,
+>   						 0xb8, 0xb4, 0x45, 0x56, 0x2e,
+>   						 0x8c, 0x5b, 0xec);
+>   
+> +static bool msg_is_valid(struct rpmsg_device *rpdev, struct mc_priv *mc_priv,
+> +			 const u32 *result, int len)
+> +{
+> +	u32 total, length, offset, error_id, expected;
+> +
+> +	if (len < ERROR_DATA * sizeof(u32)) {
+> +		dev_warn_ratelimited(&rpdev->dev,
+> +				     "Rejecting message shorter than header: %d bytes\n",
+> +				     len);
+> +		return false;
+> +	}
+> +
+> +	total    = result[TOTAL_ERR_LENGTH];
+> +	length   = result[MSG_ERR_LENGTH];
+> +	offset   = result[MSG_ERR_OFFSET];
+> +	error_id = result[ERROR_ID];
+> +
+> +	if (!offset)
+> +		mc_priv->part_len = 0;
+> +
+> +	if (length > REG_MAX || offset > REG_MAX - length ||
+> +	    offset + length > total || total > REG_MAX ||
+> +	    offset != mc_priv->part_len ||
+> +	    len < (ERROR_DATA + length) * sizeof(u32)) {
 
-Link: https://lore.kernel.org/all/20261117075100.272535-1-karthik.s@oss.qualcomm.com/ [v2]
+1. The "length > REG_MAX" check is redundant since "length <= total - 
+offset", "total <= REG_MAX" and "offset >= 0".
 
-Changes since v1:
-  - Retained pinctrl-qcs615-lpass-lpi as a separate driver rather
-    than extending sdm670-lpass-lpi, due to register layout and
-    function mux deviations between the two SoCs.
-  - Added i2s2_clk, i2s2_ws and i2s2_data mux functions on
-    GPIO23-28 to support a 4-lane I2S bus.
-  - Removed unused gpio*_pins[] arrays that were mistakenly copied
-    from the top-level msm pinctrl driver.
-  - Split defconfig enablement into a separate patch per subsystem
-    convention.
+2. As "offset + length <= total", "total <= REG_MAX", offset + length 
+will be less than REG_MAX (equivalent to 'offset > REG_MAX - length').
 
-Link: https://lore.kernel.org/all/20260908075854.3015560-1-karthik.s@oss.qualcomm.com/ [v1]
+These 2 redundant checks can be removed.
 
-Signed-off-by: Karthik S <karthik.s@oss.qualcomm.com>
----
+> +		dev_warn_ratelimited(&rpdev->dev,
+> +				     "Rejecting message: offset %u length %u total %u len %d\n",
+> +				     offset, length, total, len);
+> +		return false;
+> +	}
+> +
+> +	if (error_id == MC5_ERR_ID_CE || error_id == MC5_ERR_ID_UE) {
+> +		expected = mc_priv->num_ctrl * REGS_PER_CONTROLLER;
+> +		if (total < expected) {
+> +			dev_warn_ratelimited(&rpdev->dev,
+> +					     "Rejecting short report for error ID %u: %u registers, expected %u\n",
+> +					     error_id, total, expected);
+> +			return false;
+> +		}
+> +	}
+> +
+> +	return true;
+> +}
+> +
+>   static int rpmsg_cb(struct rpmsg_device *rpdev, void *data,
+>   		    int len, void *priv, u32 src)
+>   {
+> @@ -599,11 +644,22 @@ static int rpmsg_cb(struct rpmsg_device *rpdev, void *data,
+>   	const char *err_str;
+>   	u32 *adec_data;
+>   
+> +	if (len < (int)sizeof(struct cdx_dword)) {
+> +		dev_warn_ratelimited(&rpdev->dev,
+> +				     "Message too short (%d bytes)\n", len);
+> +		return 0;
+> +	}
+> +
+>   	if (*(u8 *)data == MCDI_RESPONSE) {
+>   		cdx_mcdi_process_cmd(mc_priv->mcdi, (struct cdx_dword *)data, len);
+>   		return 0;
+>   	}
+>   
+> +	if (!msg_is_valid(rpdev, mc_priv, result, len)) {
+> +		mc_priv->part_len = 0;
+> +		return 0;
+> +	}
+> +
+>   	sec_sev = result[ERROR_LEVEL];
+>   	error_id = result[ERROR_ID];
+>   	length = result[MSG_ERR_LENGTH];
+> @@ -644,7 +700,7 @@ static int rpmsg_cb(struct rpmsg_device *rpdev, void *data,
+>   	case 16:	err_str = "HNICX Correctable error"; break;
+>   	case 17:	err_str = "HNICX Non-Correctable error"; break;
+>   
+> -	case 18:
+> +	case MC5_ERR_ID_CE:
+>   		p = &mc_priv->stat;
+>   		memset(p, 0, sizeof(struct ecc_status));
+>   		p->error_type = MC5_ERR_TYPE_CE;
+> @@ -655,7 +711,7 @@ static int rpmsg_cb(struct rpmsg_device *rpdev, void *data,
+>   			}
+>   		}
+>   		return 0;
+> -	case 19:
+> +	case MC5_ERR_ID_UE:
 
-Karthik S (2):
-  dt-bindings: pinctrl: qcom: add QCS615 LPASS LPI pin controller
-  pinctrl: qcom: add QCS615 LPASS LPI pin controller driver
+Using MC5_ERR_ID_UE and MC5_ERR_ID_CE instead of 19 and 18 is not 
+related to bounds validation. Is it required here?
 
- .../qcom,qcs615-lpass-lpi-pinctrl.yaml        | 114 ++++++++++
- drivers/pinctrl/qcom/Kconfig                  |  10 +
- drivers/pinctrl/qcom/Makefile                 |   1 +
- .../pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c   | 194 ++++++++++++++++++
- 4 files changed, 319 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/pinctrl/qcom,qcs615-lpass-lpi-pinctrl.yaml
- create mode 100644 drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c
+Is this required at all as there are 'case 16', 'case 17' etc? If 
+required, why not do it for all of them (like 'case <nm>' -> 'case 
+<ERR_SCENARIO_MACRO_XYZ>')?
 
--- 
-2.34.1
+>   		p = &mc_priv->stat;
+>   		memset(p, 0, sizeof(struct ecc_status));
+>   		p->error_type = MC5_ERR_TYPE_UE;
 
