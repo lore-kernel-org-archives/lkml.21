@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798666016;
-	b=l3N4QOEvnQthR2dy4SNW1QL3AkTomazeulfUfS8X7ishUkMdqv76umulDq/WMGZ/6B/c
-	 7nOvMc07CSznpqOQ16Z2bWS4e+0hTm4jBqffHbJfUcdjCtC9kqWaR9Cvvhhs0AzmdAG+C
-	 EiARQ6jpW7NZ6hp1OY20VFI3Fxvn3oUOFqmLg8IniVIiFYwThETqpP4EuTVt50BkiRN/Q
-	 FQ6Xe9g6NakNg/21cuHyp+GQc+JsuXH8a+/Nu6IknLKSAnzbHXCvLbjvg7iMygI5KpoDA
-	 hyT0OFDliNsFEXRzLvF7GmlUIJuJdrPmQWERw8EbZ1R2R71Hr/c5OApnJau728z2Utw==
+	t=1798666018;
+	b=cQ9Qjnc5lDHlc9DTQHPSSB1op2iOi2TdF7ZeHPSk/aV139Xh015xVz/GnLZSDvM+NbQE
+	 SksjWmelEuqrYD2wRG5aKnSc0b6LKSb059fvOBxhgdc1d5k/KlLuZV/USCIJrGIMR6Aav
+	 SvWWyuXW0UZVR2u04fskXbci28mo+Jhd1TQIjLU4yooWb1k9ElV90cIJpskfHsXvwTOdn
+	 UzWk/o4lLououkTkuy3zKPvmLrMQ84oFLJv6RFflPKU8kHf3KQCb03nyZvWtNqCm1u05N
+	 6XwO85ruwNr6bxlPgCcXgG9Gtr5qMJ0bQ4YFyiBhZOYwYpv3grTIsrLUQ0F3WiOQHQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798666016;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798666018;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=2JA1/f5QH9kDXBaa4rMtzeRPRzsFazXKcfKaB6eCKeA=;
-	b=EageIm7KRotHxI9CklpR4FKp8uIOWG9R1SYOmNBKBTyYQLM5Ra8AE1l5xvzs79mSIsUS
-	 2yI79EXqqdZSDlSplBh91RO/eMyB9L6r7GG1/KL3udfUe1xHZjLxrBFTIUl+xfgw3cVKP
-	 ccM61YMCoahTuQY1Ukz7fIKuGVfhNPm0P4l4AjiReKrqKM7540PUCHFbIQfO8XUbVOl+6
-	 tXA/te/aIY0vkbQvnMePhN56j45DgIqvQAhqllbAOpQYgD7mOof6xW4+0AJ5lL5Oid3uc
-	 wEWZC7rK78HvNjv1CAyj4lnUttTdqCFOMaj2aOVabjHvnapGeWqA1PSxFWpGQfCEUEA==
+	bh=MKgsc5azuZBZK8SmWS4X+R5IgVhiZ90YmCfgGlOaeSg=;
+	b=c86JwqSJmDfikRv3CY7rakQzJKLTV3pU7sNUtiMaOcF/W2v2be4VSJQVQjMQMTDWVUgr
+	 3wfXZJMDXkH3ZGJxB4xAQ13nz6CEKwCNHFzIQ7wo6KVLlPcJZ7hZKEMlHj8DmGvP/xU4+
+	 7lGoPj2Iui9bo7FIkr484rfJnmfHWla9nb+G4MXRg4mjDS2kGSVSlV4wY/3gHrUTGasRx
+	 cetTsiPWW4OvWR6kj0Emq7xIJ7n2XfnH4JkDZpHnT8AuPs6OEfSMo9Qv1iIPIC9pGudcf
+	 7yTVPGhKvPWekoOVAsCzGPZ8gISQoiQs+mBedbEnziFqbav9RGdX2i7TiufWoUb6pvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ayprUfkY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fOwO1iaX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 364C5606A6A4
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 21:26:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38DDB606A689
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 21:26:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ayprUfkY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1B071F000DD;
-	Wed, 30 Dec 2026 21:26:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fOwO1iaX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70E2A1F000E8;
+	Wed, 30 Dec 2026 21:26:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798666016;
-	bh=2JA1/f5QH9kDXBaa4rMtzeRPRzsFazXKcfKaB6eCKeA=;
+	s=k20260515; t=1798666017;
+	bh=MKgsc5azuZBZK8SmWS4X+R5IgVhiZ90YmCfgGlOaeSg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ayprUfkYIz5lMoCqbL/eIYMpHJPznX2mJvf+aYyFkcBLVqaVfOu/9NzVLr9hSqkl+
-	 yiCfTNj8kSFhFyeYwX17KKXmjJ8Zi4vMP5PiJeaT6XkYxcacGGFU25O8sTH9zHPKnr
-	 HQWnmyVX7ps2Qxlku7RROuXhgqVbvN9wYmHYv/dIEb32HcMd3ggrYejSxRJCDI3uvJ
-	 3hu85g59rnL+mUAUw0GHQ0v5hjv6WKSWEqTpad4Cmwk1jOJETMPhliFyhj8xBDmbDK
-	 SqLKbTT6/BDjYUX6zTJwYn3OUTQ0qWZ7RSmR/Y46bacHLMM0Hdbdp2e8XjiE7VonPd
-	 mKWVqvUvaib4g==
+	b=fOwO1iaXGZesTlcpj7gUyyEoHPYlQ0CUkKgleowHb733ryp3foN2vo6VzW0ZWnKN0
+	 lEAwNwQU3LxL6c5mjwOfXZdnkLDO+45HpskuBrS26CugiybvTP68Q2uY3qVJPc1pWj
+	 zi8qq1Fvw6lnKLG1ikRs+QtP3SWmJ6ieWMHqHS0reFu9BqajaJgdp5z96ugPYqz7kU
+	 VSqzbRtQWzFQy5cPszreJxZ8L88cV78nlsCGUewzYXNJGmKnFX2EfWI/v7Q4sgXy3a
+	 HmDdgNvnm++9e8szvRhH7SLGpVY7H2zI5iq6dBCKXCAloBWWJne7F96aW0wKm2Adug
+	 5m0sK/U124SRQ==
 From: "Rob Herring (Arm)" <robh@kernel.org>
-Date: Wed, 30 Dec 2026 15:26:17 -0600
-Subject: [PATCH v6 06/20] accel: ethosu: Validate secondary streams
+Date: Wed, 30 Dec 2026 15:26:18 -0600
+Subject: [PATCH v6 07/20] accel: ethosu: Reject unsupported commands and
+ params
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-ethosu-fixes-v6-6-3251e7b58fc2@kernel.org>
+Message-Id: <20261230-ethosu-fixes-v6-7-3251e7b58fc2@kernel.org>
 References: <20261230-ethosu-fixes-v6-0-3251e7b58fc2@kernel.org>
 In-Reply-To: <20261230-ethosu-fixes-v6-0-3251e7b58fc2@kernel.org>
 To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>, 
@@ -62,86 +63,183 @@ To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>,
 Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.17-dev
 
-The command-stream validator records the additional U65 scale and
-weight stream addresses and the U85 weight decoder addresses, but only
-checked stream 0 against its region buffer.
+The command-stream validator does not model U85 branches, indexed DMA,
+or OFM transposes. A branch can bypass the linear validation state,
+indexed DMA accesses an unchecked index buffer, and a transpose changes
+the feature-map address calculation.
 
-Check every configured secondary stream against the matching weight or
-scale region before accepting a kernel operation.
+Reject any unhandled operation commands or out of range registers, as
+well as the reserved DMA stride mode and feature-map formats. Reject
+command-stream IRQs because they can signal job completion before later
+commands finish.
 
 Fixes: 5a5e9c0228e6 ("accel: Add Arm Ethos-U NPU driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
 ---
 v5:
- - No changes.
+ - Handle undefined pooling and elementwise modes
+
+v4:
+ - Combine "accel: ethosu: Reject unsupported commands" and "accel:
+   ethosu: Reject reserved command encodings"
+ - Move NPU_CMD_CTRL_CMD1 to "accel: ethosu: Track command stream register setup"
+ - Rework checks for unknown op cmds and reserved bits
 
 v2:
- - Adjust for register state tracking
+ - no changes
 ---
- drivers/accel/ethosu/ethosu_gem.c | 33 ++++++++++++++++++++++++++++-----
- 1 file changed, 28 insertions(+), 5 deletions(-)
+ drivers/accel/ethosu/ethosu_device.h |  4 +++
+ drivers/accel/ethosu/ethosu_gem.c    | 48 +++++++++++++++++++++++++++++++++++-
+ 2 files changed, 51 insertions(+), 1 deletion(-)
 
+diff --git a/drivers/accel/ethosu/ethosu_device.h b/drivers/accel/ethosu/ethosu_device.h
+index 7fd9c7439691..1ea7638287f0 100644
+--- a/drivers/accel/ethosu/ethosu_device.h
++++ b/drivers/accel/ethosu/ethosu_device.h
+@@ -86,6 +86,8 @@ struct gen_pool;
+ #define PMU_EV_TYPE_CYCLES	0x11
+ #define PMU_EV_TYPE_IDLE	0x20
+ 
++#define NPU_DMA_REGION_INDEX_MODE	BIT(11)
++
+ #define NPU_CMD_CTRL_CMD1		BIT(14)
+ 
+ enum ethosu_cmds {
+@@ -96,6 +98,8 @@ enum ethosu_cmds {
+ 	NPU_OP_ELEMENTWISE = 0x6,
+ 	NPU_OP_RESIZE = 0x7,	// U85 only
+ 	NPU_OP_DMA_START = 0x10,
++	NPU_OP_DMA_WAIT = 0x11,
++	NPU_OP_KERNEL_WAIT = 0x12,
+ 	NPU_SET_IFM_PAD_TOP = 0x100,
+ 	NPU_SET_IFM_PAD_LEFT = 0x101,
+ 	NPU_SET_IFM_PAD_RIGHT = 0x102,
 diff --git a/drivers/accel/ethosu/ethosu_gem.c b/drivers/accel/ethosu/ethosu_gem.c
-index 9fd19138b3a6..04d73d6378c2 100644
+index 04d73d6378c2..75c7376c6c36 100644
 --- a/drivers/accel/ethosu/ethosu_gem.c
 +++ b/drivers/accel/ethosu/ethosu_gem.c
-@@ -435,13 +435,17 @@ static u64 feat_matrix_length(struct ethosu_device *edev,
+@@ -190,6 +190,16 @@ static bool cmd_state_reg_is_set(struct cmd_state *st, u16 cmd)
+ 	return reg < NPU_CMD0_REGS && test_bit(reg, st->cmd0);
+ }
  
- static int buffer_size(struct ethosu_validated_cmdstream_info *info,
- 		       struct cmd_state *st, struct buffer *buf, s8 region,
--		       u16 region_cmd, u16 base_cmd, u16 length_cmd)
-+		       u16 region_cmd, u16 base_cmd, u16 length_cmd, bool optional)
++static bool cmd_is_register(u16 cmd)
++{
++	u16 reg = cmd & ~NPU_CMD_CTRL_CMD1;
++
++	if (cmd & NPU_CMD_CTRL_CMD1)
++		return reg < NPU_CMD1_REGS;
++
++	return cmd >= 0x100 && cmd < NPU_CMD0_REGS;
++}
++
+ static u64 cmd_to_addr(u32 *cmd)
  {
- 	u64 end;
-+	bool base_set = cmd_state_reg_is_set(st, base_cmd);
-+	bool length_set = cmd_state_reg_is_set(st, length_cmd);
-+
-+	if (optional && !base_set && !length_set)
-+		return 0;
+ 	return (((u64)cmd[0] & 0xff0000) << 16) | cmd[1];
+@@ -658,6 +668,9 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
+ 		cmd_state_set_reg(&st, cmd);
  
- 	if (region < 0 || !cmd_state_reg_is_set(st, region_cmd) ||
--	    !cmd_state_reg_is_set(st, base_cmd) ||
--	    !cmd_state_reg_is_set(st, length_cmd))
-+	    !base_set || !length_set)
- 		return -EINVAL;
+ 		switch (cmd) {
++		case NPU_OP_DMA_WAIT:
++		case NPU_OP_KERNEL_WAIT:
++			break;
+ 		case NPU_OP_STOP:
+ 			if (i != size / 4 - 1)
+ 				return -EINVAL;
+@@ -697,6 +710,8 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
+ 				return ret;
+ 			break;
+ 		case NPU_OP_POOL:
++			if (param > (ethosu_is_u65(edev) ? 2 : 7))
++				return -EINVAL;
+ 			use_ifm = param != 0x4;  // pooling mode
+ 			if (!cmd_state_reg_is_set(&st, NPU_SET_OFM_PRECISION))
+ 				return -EINVAL;
+@@ -707,6 +722,19 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
+ 				return ret;
+ 			break;
+ 		case NPU_OP_ELEMENTWISE:
++			switch (param) {
++			case 0 ... 9:
++				break;
++			case 10 ... 11: /* lsr, div */
++			case 16 ... 19: /* comparisons */
++			case 33 ... 36: /* bitwise operations */
++			case 42: /* and_not */
++				if (ethosu_is_u65(edev))
++					return -EINVAL;
++				break;
++			default:
++				return -EINVAL;
++			}
+ 			if (!ethosu_is_u65(edev) &&
+ 			    !cmd_state_reg_is_set(&st, NPU_SET_IFM_BROADCAST))
+ 				return -EINVAL;
+@@ -751,6 +779,8 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
+ 			st.ifm.depth = param;
+ 			break;
+ 		case NPU_SET_IFM_PRECISION:
++			if (((param >> 6) & 0x3) > 1)
++				return -EINVAL;
+ 			st.ifm.precision = param;
+ 			break;
+ 		case NPU_SET_IFM_BROADCAST:
+@@ -794,6 +824,10 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
+ 			st.ofm.depth = param;
+ 			break;
+ 		case NPU_SET_OFM_PRECISION:
++			if (((param >> 6) & 0x3) > 1)
++				return -EINVAL;
++			if (!ethosu_is_u65(edev) && (param & GENMASK(13, 11)))
++				return -EINVAL;
+ 			st.ofm.precision = param;
+ 			break;
+ 		case NPU_SET_OFM_REGION:
+@@ -828,6 +862,8 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
+ 			st.ifm2.broadcast = param;
+ 			break;
+ 		case NPU_SET_IFM2_PRECISION:
++			if (((param >> 6) & 0x3) > 1)
++				return -EINVAL;
+ 			st.ifm2.precision = param;
+ 			break;
+ 		case NPU_SET_IFM2_REGION:
+@@ -902,18 +938,26 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
+ 			break;
  
- 	if (check_add_overflow(buf->base, (u64)buf->length, &end))
-@@ -513,7 +517,20 @@ static int calc_sizes(struct drm_device *ddev,
- 			st->weight[0].base + st->weight[0].length - 1);
- 		if (buffer_size(info, st, &st->weight[0], st->weight[0].region,
- 				NPU_SET_WEIGHT_REGION, NPU_SET_WEIGHT_BASE,
--				NPU_SET_WEIGHT_LENGTH))
-+				NPU_SET_WEIGHT_LENGTH, false))
+ 		case NPU_SET_DMA0_SRC_REGION:
++			if (param & NPU_DMA_REGION_INDEX_MODE)
++				return -EINVAL;
+ 			if (param & 0x100)
+ 				st.dma.src.region = -1;
+ 			else
+ 				st.dma.src.region = param & 0x7;
+ 			st.dma.src.mode = (param >> 9) & 0x3;
++			if (st.dma.src.mode == 3)
++				return -EINVAL;
+ 			break;
+ 		case NPU_SET_DMA0_DST_REGION:
++			if (param & NPU_DMA_REGION_INDEX_MODE)
++				return -EINVAL;
+ 			if (param & 0x100)
+ 				st.dma.dst.region = -1;
+ 			else
+ 				st.dma.dst.region = param & 0x7;
+ 			st.dma.dst.mode = (param >> 9) & 0x3;
++			if (st.dma.dst.mode == 3)
++				return -EINVAL;
+ 			break;
+ 		case NPU_SET_DMA0_SIZE0:
+ 			st.dma.size0 = param;
+@@ -943,7 +987,9 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
+ 			st.dma.src.len = st.dma.dst.len = addr;
+ 			break;
+ 		default:
+-			break;
++			if (cmd_is_register(cmd))
++				break;
 +			return -EINVAL;
-+
-+		if (buffer_size(info, st, &st->weight[1], st->weight[0].region,
-+				NPU_SET_WEIGHT_REGION, NPU_SET_WEIGHT1_BASE,
-+				NPU_SET_WEIGHT1_LENGTH, true) ||
-+		    buffer_size(info, st, &st->weight[3], st->weight[0].region,
-+				NPU_SET_WEIGHT_REGION, NPU_SET_WEIGHT3_BASE,
-+				NPU_SET_WEIGHT3_LENGTH, true))
-+			return -EINVAL;
-+		if (!ethosu_is_u65(edev) &&
-+		    buffer_size(info, st, &st->weight[2], st->weight[0].region,
-+				NPU_SET_WEIGHT_REGION, NPU_SET_WEIGHT2_BASE,
-+				NPU_SET_WEIGHT2_LENGTH, true))
- 			return -EINVAL;
- 	}
- 
-@@ -523,7 +540,13 @@ static int calc_sizes(struct drm_device *ddev,
- 			st->scale[0].base + st->scale[0].length - 1);
- 		if (buffer_size(info, st, &st->scale[0], st->scale[0].region,
- 				NPU_SET_SCALE_REGION, NPU_SET_SCALE_BASE,
--				NPU_SET_SCALE_LENGTH))
-+				NPU_SET_SCALE_LENGTH, false))
-+			return -EINVAL;
-+
-+		if (ethosu_is_u65(edev) &&
-+		    buffer_size(info, st, &st->scale[1], st->scale[0].region,
-+				NPU_SET_SCALE_REGION, NPU_SET_SCALE1_BASE,
-+				NPU_SET_SCALE1_LENGTH, true))
- 			return -EINVAL;
+ 		}
  	}
  
 
