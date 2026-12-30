@@ -1,111 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.167
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798600576;
-	b=CBfbmseom0sgpyXwzIRj2SqdXFzEb38uXh3pU9Pvh4aOjrdcPIjOcSp4a5obpOAgWbEK
-	 Xp5Z2DU0MauYXnwxWBGu/ThRAnPASSdxp5H2GeZosS2jnoYryqBYw+HewWGWv1cOoeJz1
-	 vhfA4azfOSyNerJN6/rOzqaoxxf/+TSsczP3k7K3nS4u9Hjh/D4uf8nWJuEsdWuIz4TeP
-	 eukEN+ucIlCEWKTp1lTzWMutPVPqDwc7rLsFQFCf9cbzS6rKy7Fqb763Qz1Hcc7zhctNB
-	 6bwRGPYvGaNGpLjDHucYTdIfT8SbSkI47bs6Aa5dHqeCvLbXywzdW3DgL5P/WIXjMPg==
+	t=1798600669;
+	b=xVdyex3Nh5PbKTPj17epkYuzUtLL5q03j4RV8NKwNReEVH0fQG5vxZzq6TM9c4JnqNpg
+	 rx4w2nHosJ+iHMhegNhhMpxuQUaYGDQC4OD0riqWCGFI5LJbViFFlAYGSuQB30sMa55na
+	 TlDYV2HLZ9j2Q6UwVc49wScmpxhLMpPIXBZV5m/FEVPLwJ4zqfp/ylaEL+1kSc7gzjIeG
+	 nAtVssF9JINF514kXS1BFfQ+j0P3C2nznmv3C8VIx0JeMSfbELnVu1Iti9imFpwjx+BF+
+	 SFvoN3qpvMxdPmrnmxSf5imwN+IecucsM9lKIKzHkdSo6Vgdi2dlXGvqTfET0RoLKpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798600576;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=WWopiw9d3TeVfzV7lg3g7iWlltDk4OtgArGl7m3b6q8=;
-	b=yENIQbCIKAJekk8FCVUvHG1KTuLZe84r6L5U890tljjSq68CXH8/g7YNkCuaRK2hfDE7
-	 ItxBUzOpk4YkzKn/CJzbpY77AG4fbmgiUAxRdshWt3xpdDhMmgmiexAsy1V02z8C5NNgM
-	 701P2wAKgs5rzgKsfnS74KLLsHn5xJ5YrbKxI16oVA3UE1qtxT4wYXVSNLy3dWmT3DW2T
-	 ShTT8EMNXz6jAMMUeuHHgk9zps7M6pePCWolcWfvAgZtRD43s4/l5NAT7NnLduh2W7OJI
-	 wScusiYv7Q2OejtEXnhLGckhRiwlJQnKldjRCjqENZkjEjxPlSPzFpxaLlmCA3wpl2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798600669;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Cc:Subject:To:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4FhWQ0slPBuHB4jOtkk8u5UTPyyeT6kyyzb3fgtMaVQ=;
+	b=k3QupkPsShHOlRPxpbh2+Ka5jwAkSLFMHqDL/Ne86QNyICG24PXL7omspmpvsozxt9G2
+	 DNa5j5Vdhl2NwdUF8BsFc/yj2h/R9kHzkwjPpnFo/dA5PEuIpt0uRJA/z+PS0XLsk7M5C
+	 ib5s7RnEYNFkLlbcED0eMUgbvlP8tKXptPSAls9TehukQM1jSIToZ4FwwPockT1FYIa06
+	 c1hRl/5DncG/fVP+/VkMZD8Ffw4shMkN1/G3wViYjMs/Vq6aYePEjWwh/pV5LAB8lncu1
+	 89Wdv9+rlPbECZnXzPe6kpeab18SJVFeSFNdUGd5hryZEFYjaGI0aWj8llX8g6qxTQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QnbRCMst;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YTJAsmac;
+	arc=none smtp.remote-ip=95.215.58.167
+Received: from out-167.mta1.migadu.com (out-167.mta1.migadu.com [95.215.58.167])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B646D606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 03:16:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B646D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2827606A682
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 03:17:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2827606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QnbRCMst
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8f156ce1844so3874579b3a.1
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 19:16:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798600575; x=1799205375; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WWopiw9d3TeVfzV7lg3g7iWlltDk4OtgArGl7m3b6q8=;
-        b=QnbRCMstgNIk8gq2dN+hwZ8zesNA1n4SADd4dWVPSeEUCn2LLyZBmcHGAG5KE1qjFw
-         vLHIwI6wxALArXIUaJOqvMo+/mgw4kqiRUt58z8SFiNSItt9nfDhXYONcOQdalDoqtZF
-         h3mlP+OV04Y+OmveBCworweM4yzmit36eNMlMx3wSwhmxOtJ/1JyyxhvI101yELYipkG
-         Uq8fwVrFzu6dkXSKLGkvA985WM2FhIjWEnwWtpMeOIrfFNEhEFZzf3aMXCJg4/2tLzCT
-         jE8B7IlrSTxj+Q6QU3ARlFa/6uDlf4ovRHDaiTT5CeElUp0aU0wFtFgkPx11JSKNgZZR
-         GJBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798600575; x=1799205375;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WWopiw9d3TeVfzV7lg3g7iWlltDk4OtgArGl7m3b6q8=;
-        b=A99z40bAaAy00Ix7ipf2cp5V88XkO7/fiWceNnEUrn7fWQ9nvcYPloKR7mvHUtIJTu
-         ZKUVLioPBP72vdnyxSSODB95LSHWKuw36AFtyXsNBPEyb2NJdPd+gAOBJOHsYBs4tnNf
-         FxWRNHN8wrfsDzWQ5MHu0bREqpaQAlrs9ElNAWqj3CJdPQDtiBEzrNJm+VJu4i6x1b2Z
-         q3u7jOlLNFSOTXQ5w+ROhjn5bXB5dKSw2xnl9IBJFD5RcbTwqpTfN61lz+e/DcYUBB0v
-         0cFi+7YuRWF11bTumui3sFXjgdpkRuT+cUVFRZmN2QsavLDlOsM9ONfZpDYywSTHsOtx
-         pq3g==
-X-Forwarded-Encrypted: i=1; AL+hErFAA/kUMZZNe1JSd4BsbrYR+dfXSe3mapMQNMu0gFJu66vBTG1t+l0saKBe7cW8wy+5kzAXel12qsvNNqQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFXjGl0LrZ9OwGd7p90cpZQEk7Cqbt6WgKedYi6aGk6AbvhLxq8
-	HdWmZOnRzMD9LXdgNbXtOTEVe5YzI+pBUc9ZxTqxQ1Q/SbWGo0lgINii
-X-Gm-Gg: AZFdTZfctWIYEeTRRW2PR214IvSEYMvu+9ZQ45dT01NA78gSw1jvtfz4dEoEK944WIY
-	W7fNaiVi1ilJThrU23a9uXkfVV6cD5H9z3GAU6gi9LSWkA/i88cdzMo39LeARQKXYxpiFEFpp9j
-	hIhyDWLcTq/6ELyIbwQmBwDT1+NJLrM1s/CEgpOjbQ64d9DHKKenRqOt+RunOO/L6/oiw0KedTR
-	d2rVKyp2JKxO9Wjcqw7eWKQ3bb03UNyIO96eSOzjJTlIUwRSughbLzGy1t4sUkDkZAjBP0pvSp7
-	3hmek4DhR5kaRtzkARDUV69fE30WWlEERsUGlagD+kSHLxWcRo9jbQhEfPh8lyWDmqMxiFK7TIt
-	JmDkCJBYYlmnFUa7Cjt/rMGMvPEIFKMgXjd6JijAI7tXoUNA7KDKWPxaLl59t3o0eDVsC/m6RNu
-	ddlv9g/R6ULAG5xkcSdT6DtBFWaBp95SBXnv8YwznUT/IOmJ9EZm8wVdHc+ROSByRkCvqCFfbPf
-	wH1tkX3H4kk+3Y4I/qX6CkU2KvEBNBCJj/aAJSmtvHTRfgS0DZhRgzy6Wn4Hn/ODx5lpGPX/J0t
-	R3fpLqIVnPH1ziyBJb9r9CnV4aWSi4DU/zmpHTAUI7wVc6eHZAHtciNzqHDqGge/asW7ddOgwEl
-	L5Z+uMF2vNYHpZVTL0nAnb9jZ+pldOnbOaGKiJuhuoUsXvjrSnFadYwO9Od3PHrXdxGcOIoDBZ2
-	gDUciRAG9fFpkjcZFb18suyD9cx8dhBkIMZNA=
-X-Received: by 2002:a17:90b:1dcd:b0:3b9:6a50:d4c9 with SMTP id 98e67ed59e1d1-3bbbb4c6d7amr18582146a91.47.1798600574638;
-        Tue, 29 Dec 2026 19:16:14 -0800 (PST)
-Received: from spider.bream-herring.ts.net ([103.6.151.236])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7a433861sm51430883a91.17.2026.12.29.19.16.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 19:16:14 -0800 (PST)
-From: Matthias Goergens <matthias.goergens@gmail.com>
-To: liuxiang.277@bytedance.com,
-	akpm@linux-foundation.org
-Cc: ridong.chen@linux.dev,
-	hannes@cmpxchg.org,
-	mhocko@kernel.org,
-	baohua@kernel.org,
-	baolin.wang@linux.alibaba.com,
-	qi.zheng@linux.dev,
-	shakeel.butt@linux.dev,
-	david@kernel.org,
-	ljs@kernel.org,
-	kasong@tencent.com,
-	axelrasmussen@google.com,
-	yuanchu@google.com,
-	weixugc@google.com,
-	baoquan.he@linux.dev,
-	lianux.mm@gmail.com,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm: vmscan: do not rotate locked folios to the LRU tail
-Date: Wed, 30 Dec 2026 11:16:07 +0800
-Message-ID: <20261230031607.3230862-1-matthias.goergens@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261229131615.559130-1-matthias.goergens@gmail.com>
-References: <20261227101357.990838-1-liuxiang.277@bytedance.com> <20261227192558.949354bdecb16afe88423eed@linux-foundation.org> <20261229070153.2580621-1-liuxiang.277@bytedance.com> <20261229131615.559130-1-matthias.goergens@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YTJAsmac
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=vjInshxrNN1ipjSbnUuKEWlpmIF2xOKv6PpmQGrJCpE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798600664; v=1; x=1799205464;
+ b=YTJAsmacbSi6NYOdVaGsSFbB+Bl/qZSELrzhBML3J2DoTspnuiCyDX0Z01n8LlnOLSaYfUWn
+ bPipptno6PUFPKqn0S0eXFu2mPJcucZHMEw794gib6+lx89OaanFWWbflE96TXnhrpuYbc1k3Fv
+ 83YRRVVQ2tnYR8gw82SvMdjw=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a367a6fd81d5f487;
+	Wed, 30 Dec 2026 03:17:44 +0000
+X-Mizu-Trace-ID: a367a6fd81d5f487
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <54cd01e3-cc02-488d-bdc5-4f153a13d752@linux.dev>
+Date: Wed, 30 Dec 2026 11:17:39 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,33 +58,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Cc: Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
+ libaokun@linux.alibaba.com, Jan Kara <jack@suse.cz>,
+ Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Zhang Yi <yi.zhang@huawei.com>, Wang Shilong <wangshilong1991@gmail.com>,
+ linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, pdaejun@gmail.com,
+ stable@vger.kernel.org
+Subject: Re: [PATCH] ext4: fix setting the corrupted flags of a block group
+To: daejun7.park@samsung.com
+References: <20261225-mb-corrupt-bit-v1-1-f725725e9fa1@samsung.com>
+Content-Language: en-US
+From: Baokun Li <baokun.li@linux.dev>
+In-Reply-To: <20261225-mb-corrupt-bit-v1-1-f725725e9fa1@samsung.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Xiang, hi Andrew,
+On 2026/12/25 07:30, Daejun Park via B4 Relay wrote:
+> From: Daejun Park <daejun7.park@samsung.com>
+> 
+> ext4_mark_group_bitmap_corrupted() sets its flags in bb_state with
+> ext4_test_and_set_bit(), which is meant for on-disk bitmaps. All other
+> users of bb_state use the native helpers, such as test_bit().
+> 
+> On big-endian it sets a bit that no check reads. For example, ext4 keeps
+> allocating from a group in which it has found a double free.
+> 
+> On most architectures ext4_test_and_set_bit() is not atomic either. Two
+> tasks can both subtract the free count of the same group. Commit
+> 9af0b3d12577 ("ext4: fix race when setting the bitmap corrupted flag")
+> was meant to prevent this. The helper can also undo a concurrent change
+> of another flag, such as EXT4_GROUP_INFO_NEED_INIT_BIT.
+> 
+> Use test_and_set_bit().
+> 
+> Fixes: 9af0b3d12577 ("ext4: fix race when setting the bitmap corrupted flag")
+> Cc: stable@vger.kernel.org
+> Suggested-by: Zhang Yi <yi.zhang@huawei.com>
+> Signed-off-by: Daejun Park <daejun7.park@samsung.com>
 
-On Tue, 29 Dec 2026, Matthias Goergens wrote:
-> With 4 vCPUs on one host CPU and 100 ms time slices, 26 of 400
-> KVM guests panicked, and 0 of 400 with the same check as in your patch.
+Looks good! Feel free to add:
 
-I've now run your patch itself under KVM, on mainline 19ccdec18fd3. Two
-variants of the slow disk reproducer, one for the whole VM and one in a cgroup,
-ran out of memory in 40 of 40 guests without your patch, and in 0 of 40 with
-it. I still think it's the right fix.
+Reviewed-by: Baokun Li <libaokun@linux.alibaba.com>
 
-It doesn't stop all panics with the mapped file, though. In newer, shorter runs
-of that load, 2 of 100 guests panicked with your patch, and 2 of 100 without.
-The two with it came later, after 8 and 12 s, and almost all file pages were
-still mapped. I think that's a different problem, the one that patch 1 of my
-series is for ("mm/vmscan: wait for a contended rmap lock before giving up on
-reclaim"): if the vCPU that holds the file's i_mmap_rwsem gets preempted,
-reclaim can't unmap any page of that file. I could reproduce that in emulated
-guests with your check, but only with a long artificial sleep under the lock.
-So I haven't shown that it's what happened in these two.
+> ---
+> On s390x under QEMU, 12 ext4 KUnit tests fail without this patch and all
+> pass with it. On x86_64 they pass either way. Stress tests on x86_64 with
+> 4 CPUs hit both races without the patch, and neither with it.
+> 
+> Zhang Yi sent the same fix for the free count race in 2018:
+> https://lore.kernel.org/1545297741-49408-1-git-send-email-yi.zhang@huawei.com
+> ---
+>  fs/ext4/super.c | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
+> 
+> diff --git a/fs/ext4/super.c b/fs/ext4/super.c
+> index 880f664d6c..434ed50d95 100644
+> --- a/fs/ext4/super.c
+> +++ b/fs/ext4/super.c
+> @@ -1167,16 +1167,16 @@ void ext4_mark_group_bitmap_corrupted(struct super_block *sb,
+>  	if (!grp || !gdp)
+>  		return;
+>  	if (flags & EXT4_GROUP_INFO_BBITMAP_CORRUPT) {
+> -		ret = ext4_test_and_set_bit(EXT4_GROUP_INFO_BBITMAP_CORRUPT_BIT,
+> -					    &grp->bb_state);
+> +		ret = test_and_set_bit(EXT4_GROUP_INFO_BBITMAP_CORRUPT_BIT,
+> +				       &grp->bb_state);
+>  		if (!ret)
+>  			percpu_counter_sub(&sbi->s_freeclusters_counter,
+>  					   grp->bb_free);
+>  	}
+>  
+>  	if (flags & EXT4_GROUP_INFO_IBITMAP_CORRUPT) {
+> -		ret = ext4_test_and_set_bit(EXT4_GROUP_INFO_IBITMAP_CORRUPT_BIT,
+> -					    &grp->bb_state);
+> +		ret = test_and_set_bit(EXT4_GROUP_INFO_IBITMAP_CORRUPT_BIT,
+> +				       &grp->bb_state);
+>  		if (!ret && gdp) {
+>  			int count;
+>  
+> 
+> ---
+> base-commit: aceadbccd428fb8e6593b27a3091d961f80225d1
+> change-id: 20261224-mb-corrupt-bit-36305d456178
+> 
+> Best regards,
 
-Reading a file larger than RAM wasn't measurably slower with your patch: 1.01
-times the CPU time (95% confidence interval 0.99-1.03) in 300 shuffled pairs.
-But that load hardly ever reaches the changed code. My swap-out test can't say
-anything about the cost, because even reverting 664208a30604 made no difference
-there.
-
-Matthias
