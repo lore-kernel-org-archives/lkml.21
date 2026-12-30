@@ -1,116 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798665963;
-	b=n1KziLu1bY4zZEbtbSk9YDjw3QJCXOU3y7NdIrPK/1dtYqfWKeO8WINd7wpLmdu52+o7
-	 3zwP6QbjEvjPF/VLX3GRaUUyzTLjPPb2rv/eFwPvXtWMgC+pPAM5gY/iXk5SOwXu1hjAF
-	 PKJ8mzSUpz9yT+A3eNfsll5ne+pKoA4ZvI1oiFjzDK1EAKucQ78UF77QMfl+G9ueAPmeq
-	 5U9SXAw7QtCYam0C+qxYVcyrx/qiQzxBFWb5NZQKCKTSvHU2mWlv6ztoPxfu6/yFNfYKL
-	 bzKU9dqLNwQ6c95uiomCp16uZGVjdnNgNSf7ufap6AFD8a3z/IyAbxmYLa/d+Zx5qKw==
+	t=1798666005;
+	b=aNL6cYa0L/8AFgq5iDAMwrAkRU+Pm4qyTqh9dPw7/Hu7FrvcxM52CioIWoFEFUS8Qdmx
+	 SLk6B/dNyXprENcRMo0zaivWGqQuTqTgLIMPkMBeP6rPkx4GliAqRZXCCeqIhravHrVUh
+	 zZTzLgAo3XeG14Qi4KH72yETp79kdJHNsBL4qsNuwc3mWpV7o2ihNZfwwjujui33Gzt95
+	 /BdT6JZMD5ARfpMPe5fEqFH+7+asIWG6gIsc9A3HukgxFdYr0e09AoQolhM+5WYSbQw+M
+	 Wgfgnqmk3Kf7fKD0yNoATV/89KfxZhnRT9NV2zCXsQ3xlY+32LRHwp/YCNtQbQuwy0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798665963;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=p2TkXMHxrmtOM8UUuUQEBz7C+3ftTZRewgI+O91UeWk=;
-	b=GkDtoEeU8bv7vuE7mVeCE3c3ojxLRU/DuAccybnZE0km+linA0Iu66MLSkfe2WJLZqi0
-	 DXUW2ymNOY2/88KRwUbqxGNiv39b93EEvBguA1txBcWOqCmKiAxMt6EgdBxKxE3UNYhFw
-	 fcEf/AfOm8flsmsR8N8+P89ZxCnvAWJL+wvHUSVCOfmnmTSbR0lnB+NSEI3Qfy+4wrgsW
-	 0g3magwYbdpmsbrxei4TuGQCDI4B5+WOW4gIzc44Q0L5sTMHtrzvZ4sSWPpkXufK8dqQM
-	 TcvwS4it8i9oi82fgFdWBWdkPqLqf+Xn/TO2GOKDSnBo+iV80hNtaXSmUL4dFiv0YaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798666005;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer;
+	bh=ZpOMEjMWHrU8m6+6IE3cK/Do7lJTW/ND9uJZXX+mcq0=;
+	b=Ilp2y0NF5nS96NuKCEO39UHdQNKtRZbRN2sy3rJUNnKoK4fUZKcKZ2wwdZyd7qtQOIWW
+	 8jTStrEu4skavWy5YYmNTFGSYZvoTuMSDxMp7/2LGqfAGjWVPXbglMMyXGfdMNZdSSlFJ
+	 X5TETiq7Q54jOh+NXxhrpGVI5rW7Q6xhbrNCZlvbGjyPAHS+mRhgHt5f+3UXKqvo99jYv
+	 3QPXb39PCFGVjlHHOAU0alJLV0YdMGuFV4CvWX2XLg8/LjNvhNzdpqqNYZACPF0tNVN5n
+	 Ajb5cmApMsI1DE+O/un7Mub4Q5cu0zZz0OEAd4MiPCHekDJNaPEjp3UrgT7ErlbEX0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MvFrTLPJ;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=dZ5QmMI0;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GfTs+U1S;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E836606A685
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 21:26:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E836606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 255DF606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 21:26:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MvFrTLPJ;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=dZ5QmMI0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798665962;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=p2TkXMHxrmtOM8UUuUQEBz7C+3ftTZRewgI+O91UeWk=;
-	b=MvFrTLPJtAu6JfMacDWM1DwALLbXYg+OyXG3yUHpesdHXHVS8vgD7DUgLsnV0ek6FzMOf5
-	WEtus4/GeYDvAs4TeMHMh6Na2A2ENQgZu6KROISwgOnSs/5cQXvNhOgvLxt1REttcx6kxy
-	RDyxevIo2cBTlc7jKJStwrdUeJQAczk=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-523-u81wEqYXNP-KQsSn48AfNg-1; Wed, 30 Dec 2026 21:25:59 +0000
-X-MC-Unique: u81wEqYXNP-KQsSn48AfNg-1
-X-Mimecast-MFC-AGG-ID: u81wEqYXNP-KQsSn48AfNg_1798665959
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4f151e224d4so3098801f8f.1
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 13:25:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798665959; x=1799270759; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=p2TkXMHxrmtOM8UUuUQEBz7C+3ftTZRewgI+O91UeWk=;
-        b=dZ5QmMI0B64BRLjwGXQHxExkpM/RXSaoVVketJ21OdKVcRRl+ifioeBlDqGj26NeMw
-         UGxsEWXUxj0VhnXWIM7MTSaFIQRBuzuTKGZLU4Zy4VvWzlHlkr+RmIKqBSZpAAIQfAD8
-         0VQwI1MEHYboB3TEpyyVd7ustooiio+L5QdhWfOc/UkLE7RGvxOwu6dNpLKq8eGvSUrr
-         fiCsqf9kIsCpfOSzmtKAJwDIrh5e5VHiEhsnZkJCor7rV1irb4XhYL5uyS9xwnEWRjlq
-         C34+Y2KVoGJPYn1wZp/e8G/NCHQADdHaShFAbql5y1TXK5P2YS7hTUyKw29pbnPHYDj9
-         SleA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798665959; x=1799270759;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=p2TkXMHxrmtOM8UUuUQEBz7C+3ftTZRewgI+O91UeWk=;
-        b=g8asdrEOUrHuyRQB/o2Tu7Xq3OA/S6cFTeojDsCP0t+lsqISBbgQOlrXZiLXmBrlIL
-         ek7C0Ph9O8ZWyB7ILFXbL+o1CwKUfEg8i2P32P/+/XZ4/eFQbNmQIYHLe80mla49klcb
-         FeWifebopmAPfN3+WXvLpdiN0mwRhiwIJmXaWi0kuwCNoxQzirpkVcniApr48F6/p/dc
-         qvhs2oCuKQUVisITo37npUhmX1b39MUBcj5KdF9ZNy5txLyizqKO4iBfcAoyD7oZfQWc
-         QJcbcj/LSR/01gN7cliPOwRmrd4wcgzZLxq3nKk7Q+xL81PKCpHvCAUymUpa3Ectvogc
-         GMGQ==
-X-Forwarded-Encrypted: i=1; AL+hErFRvQ+vG0wJlOH69GsovLyAYpaBh6UoAwceYU9jqYLjd6eTDvC3/npQQmMF9t8isfQq8oNzKr05xb+XlpI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHP6xJuT1rn3Ef63BPvMCL7VThvlFWFeaTCbLtQo/gOaa89QHnE
-	XhmEX9HpoBcMJ/Rw3FqSG8cmPoteuAN7lOR5NTCftZTvpgroVt1Gpou5Lcq/LXEE+GE4/JK9Swe
-	Ak1Nw19uRgwAUicM3SA73+CnwqK8S65n7bI75yheQqjgqrSaT6e2qi93BPaA+gUAXhg==
-X-Gm-Gg: AZFdTZejMqdhWeQ8jWpe2jvxVpRnWvoR5Zjih90RwvcatxDQNJt4UtegJKkxiWoP86F
-	cjBtsYh/Rp2i3+wxV1IQj9n1T6+v0D7S3hOjdng/FIvceDC4Zqm9AaQuq1I3gf5jDygfyUt2jkh
-	lfincn8WnOV7SB006QBfgA6YfKIKEIMDjUGMC/13ITUQSY8W3w+59M0kdjklUrRMKJhVwkMIL22
-	vxp2LP01XrAXLmANHcLJqht/dm1kGYEVX+ty7tquAiAf4uOq/ewFi2Xg+1lTDczhFovhccC/zCv
-	yxHRNqQuOOTUNS/ncjDLz2+j4lrI48A95847OPkCb1S7/P4ZczAysDQ84R+YM7+Eukh2RHmEuOn
-	sXMlV1Njtu6majpjpIgrq0iKj1XI1nknafCqWCoVD+l1Ijz0rpWqB
-X-Received: by 2002:a05:6000:2282:b0:4f1:4976:4373 with SMTP id ffacd0b85a97d-4f14976445amr32169874f8f.11.1798665958583;
-        Wed, 30 Dec 2026 13:25:58 -0800 (PST)
-X-Received: by 2002:a05:6000:2282:b0:4f1:4976:4373 with SMTP id ffacd0b85a97d-4f14976445amr32169863f8f.11.1798665958083;
-        Wed, 30 Dec 2026 13:25:58 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:1401:eb00:f6ac:f9d1:6f57:bfe])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f17bf8cbf0sm7425067f8f.57.2026.12.30.13.25.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 13:25:56 -0800 (PST)
-Date: Wed, 30 Dec 2026 16:25:52 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: kvm@vger.kernel.org, virtualization@lists.linux-foundation.org,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	bobbyeshleman@meta.com, cuitao@kylinos.cn, flyingpenghao@gmail.com,
-	flyingpeng@tencent.com, oss.patchbox@gmail.com,
-	physicalmtea@gmail.com, pulpannie@gmail.com, stable@vger.kernel.org,
-	stjepan.poljak@gmail.com, yangguikun19@qq.com,
-	yhlee@isslab.korea.ac.kr
-Subject: Re: [GIT PULL] vhost,virtio: fixes, memcg accounting
-Message-ID: <20261230162519-mutt-send-email-mst@kernel.org>
-References: <20261230094131-mutt-send-email-mst@kernel.org>
- <CAHk-=whqmn=Ogk5aX=SP=1j_OQS4Tgs91JYwksvPBwY71dwHqw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GfTs+U1S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D7791F000DB;
+	Wed, 30 Dec 2026 21:26:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798666004;
+	bh=ZpOMEjMWHrU8m6+6IE3cK/Do7lJTW/ND9uJZXX+mcq0=;
+	h=From:Subject:Date:To:Cc;
+	b=GfTs+U1SMDohnU6UruEddG2Bm6VcIKjP5RCa2db3WIK0xlve72Z0Nx7maELDI/qDc
+	 hb3T2f2rz6IgxKvBpqS1OVL+V7t+HI0ka+GdL+4iJmg6Kb23YoNV2Ajj7qd39eJfRr
+	 x/8NUZpGcU1Xrvj9GulVmqZPtyspMQ+RQRcjdZ+eDNLRcopMgrlOG/SI+rLY8hRl3M
+	 nkn0XJJ4M601EFjyI5XrJVQOG+3QJ1IjJ8DJ8o5hc6xRyjWKo/YAtm2jkkn6QGVP7j
+	 KNKouoz0m7bYGuZDgLv2jamhsBgf/THivJqTGb2Qc3c+B1lQ1tLMPcdtNsJ6vyqOtU
+	 EzHGWJYtsjbWw==
+From: "Rob Herring (Arm)" <robh@kernel.org>
+Subject: [PATCH v6 00/20] accel: ethosu: Cmd stream validation fixes
+Date: Wed, 30 Dec 2026 15:26:11 -0600
+Message-Id: <20261230-ethosu-fixes-v6-0-3251e7b58fc2@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,37 +53,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAHk-=whqmn=Ogk5aX=SP=1j_OQS4Tgs91JYwksvPBwY71dwHqw@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XOTU7DMBAF4KtUXmM0Hv+z4h6IhZtMGrcoQXYag
+ arcHbtIlCbq8mnmezMXlilFyuxld2GJ5pjjOJRgnnas6cNwIB7bkhkCGnBoOU39mM+8i1+UOZF
+ 20hnyAMAK+Ux0HRTx9v6b83l/pGaqHXWjj3ka0/f13izq3oPqWXDgUpnOU3DWi+b1RGmgj+cxH
+ VjtnvGmPaiVxqqtsVY6q01QGy3/a7fSsmjloSMUGp3pNlr9aQHoV1pVHQJqQtTW0UbrmxYIK62
+ L1tgq7UPT7t3958uy/ADJ65sLswEAAA==
+X-Change-ID: 20260827-ethosu-fixes-ee58386e9000
+To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>, 
+ Frank Li <Frank.Li@nxp.com>, Thomas Zimmermann <tzimmermann@suse.de>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ sashiko-bot@kernel.org
+X-Mailer: b4 0.17-dev
 
-On Wed, Dec 30, 2026 at 10:09:00AM -0800, Linus Torvalds wrote:
-> On Wed, 30 Dec 2026 at 06:41, Michael S. Tsirkin <mst@redhat.com> wrote:
-> >
-> > We now correctly account the vhost kernel memory allocations to memcg,
-> > which is the right thing to do, but of course there's always a
-> > small risk of some misconfigured userspace somewhere breaking.
-> 
-> So this merge window I've been doing LLM checks of all the pull
-> requests (ok, so some of them admittedly got more checking than
-> others, but they all got "some" checking).
-> 
-> And that check actually says that this
-> 
-> > Tao Cui (1):
-> >       vhost: account the per-device kernel allocations to memcg
-> 
-> is misleading or incorrect.
-> 
-> The commit changes drivers/vhost/{scsi,vdpa}.c but the message talks
-> about vhost-net and vhost-vsock too.
-> 
-> Following the message-id in that commit, the original patch actually
-> *did* change those other cases, but this commit only does scsi/vdpa.
-> 
-> I've merged this locally, but I'll hold off on pushing it out for a
-> while in case you have a quick fix if it was a mistake.
-> 
->                   Linus
+The series was getting a bit long, so I split out the cmd stream 
+validation fixes from the error path, close/unbind, lifetime, etc. 
+fixes. It's a mixture of AI reported issues, different solutions to 
+other posted issues and fixes[1] and my own fixes. It also adds U85 OFM 
+transpose, resize and IFM upscaling support.
 
-Thanks, let me check what happened here.
+The series adds rejecting OFM transpose in cmd stream, but then a later
+patch adds support for it. I did this so the rejection can be
+backported, but maybe supporting OFM transpose is small enough that it
+should just be backported too?
+
+Rob
+
+[1] https://lore.kernel.org/all/20260717061145.1478139-1-zhaoguohan@kylinos.cn
+
+Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
+---
+Changes in v6:
+- New patch for handling U85 OFM storage mode none
+- Require IFM upscaling mode to be none for elementwise operations on 
+  U65 and U85, including operations that skip the IFM read.
+- For resize, use OFM_DEPTH_M1 for input channel bounds and allow resize
+  commands to omit IFM_DEPTH_M1.
+- Require IFM_DEPTH_M1 only for regular convolution and REDUCE_SUM 
+  pooling. Use OFM_DEPTH_M1 for depthwise convolution and other
+  pooling modes that read IFM. Elementwise bounds already use the
+  output depth and broadcast flags.
+- Link to v5: https://patch.msgid.link/20261120-ethosu-fixes-v5-0-52d459acdb84@kernel.org
+
+Changes in v5:
+- Drop all but cmd stream validation patches
+- IFM upscaling also supported on U65
+- Fix U85 shared DMA stride mode and mixed contiguous/strided U65 DMA.
+  Ignore stale bounds for inactive weight and scale streams.
+- Correct resize bounds for signed offsets and programmed input sizes.
+- New patch to reject U85 IFM broadcasting on U65
+- Fixes for handling multiple weight streams and U85 fast weights mode
+- Handle accumulator size mismatch with IFM2 size and ensure ACC_FORMAT 
+  is set.
+- Drop "accel: ethosu: Account for kernel dilation in IFM size" which 
+  wasn't correct.
+- Link to v4: https://patch.msgid.link/20261029-ethosu-fixes-v4-0-4aa25e22578e@kernel.org
+
+Changes in v4:
+- More patches added for existing issues raised by Sashiko in v3 and
+  local runs
+- Combined the 2 patches for unknown cmds and unhandled parameters into
+  one patch
+- Link to v3: https://patch.msgid.link/20260908-ethosu-fixes-v3-0-490fe215286f@kernel.org
+
+Changes in v3:
+- Address Sashiko comments
+- Another runtime-PM fix for driver remove()
+- Add a fix for NHCWB16 bounds calculation
+- Link to v2: https://patch.msgid.link/20260904-ethosu-fixes-v2-0-3767738756a4@kernel.org
+
+Changes in v2:
+- Dropped first 5 patches which are already applied
+- Patches 11-17 and 19 are new patches with more cmd stream validation
+- Add fix to diable clocks on PM setup failure
+- Rework the runtime-PM to suspend after initialization and before
+  drm_dev_register(). This simplifies the error clean-up in probe.
+- Handle quiescing jobs before scheduler teardown
+- Rework the cmd stream register initialization tracking to use a bitmap
+  of registers instead of relying on initial state values.
+- Handle U85 DMA 2D/3D modes correctly
+- Link to v1: https://patch.msgid.link/20260827-ethosu-fixes-v1-0-346f9ea8791c@kernel.org
+
+---
+Rob Herring (Arm) (20):
+      accel: ethosu: Prevent command stream export
+      accel: ethosu: Move DMA mode to src/dst struct
+      accel: ethosu: Track command stream register setup
+      accel: ethosu: Factor buffer bounds checks
+      accel: ethosu: Fix NHCWB16 bounds calculation
+      accel: ethosu: Validate secondary streams
+      accel: ethosu: Reject unsupported commands and params
+      accel: ethosu: Validate all feature map tiles
+      accel: ethosu: Account for feature map element size
+      accel: ethosu: Validate convolution parameter
+      accel: ethosu: Validate accumulator input
+      accel: ethosu: Restrict dynamic IFM2 weights
+      accel: ethosu: Split U65 and U85 DMA length validation
+      accel: ethosu: Validate OFM transpose
+      accel: ethosu: Validate resize operations
+      accel: ethosu: Ensure cmd stream is multiple of 4 bytes
+      accel: ethosu: Require active weight streams setup
+      accel: ethosu: Support IFM upscaling
+      accel: ethosu: Reject IFM broadcast on U65
+      accel: ethosu: Support U85 OFM storage mode none
+
+ drivers/accel/ethosu/ethosu_device.h |   32 ++
+ drivers/accel/ethosu/ethosu_gem.c    | 1046 +++++++++++++++++++++++++++++++---
+ 2 files changed, 993 insertions(+), 85 deletions(-)
+---
+base-commit: 6e8dbddc4acb64890f71dc7db75e7c9dfa597b0b
+change-id: 20260827-ethosu-fixes-ee58386e9000
+
+Best regards,
+--  
+Rob Herring (Arm) <robh@kernel.org>
+
