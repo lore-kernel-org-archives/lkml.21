@@ -1,65 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798618806;
-	b=ltsDRYaRdX74H1FmUSqWIYnL+T+jJG3QWCAl/ts4E/K39GnZwgNQz23K9yqEBTyewKP6
-	 pztYQX5cA3KrkX1KZ7mVlZvX6YkgZj6kv3fkeDj6/WiVoIx/2TwQFlmF2lpkpAatN4BRz
-	 WYxDmZLkXJXqKZL/F9Sa1iXyGOfypWrGteto65q7BGZapl7/NlDW3MRdjEht4C5n39bNL
-	 a1t1dImmna1y4sZBIhY33nQiYt0gtPSDhLjUPlmcbbJ7rBM2MU11/foLEYKn8V5bujcn6
-	 vuucykImBAh69JYOwwvA1ICe2aqMO+ys3G7N4EUzktQyPLKbzyxMeF2HigG+GODva8Q==
+	t=1798618833;
+	b=kCggA9FSwdmx9gLTFiXZ8zuX/ikPRB1kDD0fQGB4VfGLmumg/CoodzCtj9cLKY4zQfyK
+	 TypvhGTrxJDLz8a8iGGX6ykl6mA7DtLQAnwPzjhZvDEmPkh2YMcN84iISpTDdZOIaG7cy
+	 t1cexH/plLXuQmW8G6eu8zJueL+TuXxVxm6C9QwQktcoaVBKEolvAp6IgNK+bM4+xnLp2
+	 E4UsKcMotdy4k0kH6jGYxv0TnPNdzEELugrXLo9LufKY7srb4bqFDCdJPriNGHqt3jCih
+	 yj8+oBkXqimtAgbYmnEQ2CQi6YYhIt1Prmnz7bu2t5psddAijEYcmwhRN3LWQXQcYLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798618806;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=qfN443L9p2dM/FytkaPpUfMbgW77y672c8x2h/yB/xo=;
-	b=0QD06C7by/d66YmSGL36E3sCl4QBWX83coZ3FIYXz3Hpo2+TsR4E4QSRNrkjUh2vIYEm
-	 hadrQgPx5c175ni+RCexTA5uRSVn2rypGTDquod3UBqFgdPO/mofgcTmqwrPyUXtNar53
-	 SA9v2fH7/MaEZAZF0rZkK0vE2GC998WZjIlVJBj+Et8c+eaKBApUNDNZkzs8xwusdUS5a
-	 rTV+jNKiEoNsclWQy9xKH1ggcRcnBDd/SxJZHQok7PJ5uj4QmL69CTLw3UrVFqKwIuLKF
-	 xxZqZjIk01uagfZsM2S10htWARr7K3hOP8XaSr+LUhDffMAeYfXmNA8M5ONGFgnM7rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798618833;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=kLL+0zFOwfVxQXuzRWHQzZESXv3VEhPBzPz7H2EQqxM=;
+	b=gFxfm1qkkevOf1NT11HU+OPk0ltJKq/NEH9EGMYqhRCmFU9kBwnFILyPmRi0VO6egyZs
+	 yWsu391xAtNZZuu7PFnzkMptKu/udC+OuVCgWnHnP9uqTZ7Xwof5CydZ08ZcnIxetUZKg
+	 nXQXzUHlvZgkH/ldyvroOnpTPDIqbPcIF3aPGJ9ccNi0vY4tndqpPk+zZR5ThktoU60UU
+	 wWVax2IaCEvTRsjvFus7SbcGtSwOOxN4d5VhqwUFC5kI065xD4RD27kPLg20azP++J+Uu
+	 OFYtoM690zCqez2CwUCeT2C1yqPm/ThXUNAS1az5tTggBpmUQNwrtdFZimF1h2GsOVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KbMqXwje;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jxRPkSWY;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D15A606A688;
-	Wed, 30 Dec 2026 08:20:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D15A606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BBFA606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:20:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BBFA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=KbMqXwje
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=qfN443L9p2dM/FytkaPpUfMbgW77y672c8x2h/yB/xo=;
-	b=KbMqXwje2vALFVDkktkFmbIxbpfjQsTxKWf+EUOzRPyKHCmFDbFShvfa084CAn
-	L4gZUXr8FM6+gQDJ9JFcj9xEjag8+VxJPjWPa8VAoSZ0rBimXbvPI5Z/BW2+Y7Y7
-	oyAuDDqbvdN5ABGQyjIT5dGRWKMXSjyNsiJhOYgULZ1so=
-Received: from NUCI9.lan (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgA3O3dmvjRrquIFNQ--.63169S3;
-	Wed, 30 Dec 2026 16:18:47 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: vkoul@kernel.org
-Cc: yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
- srini@kernel.org, david.rhodes@cirrus.com, rf@opensource.cirrus.com,
- lgirdwood@gmail.com, broonie@kernel.org, perex@perex.cz, tiwai@suse.com,
- i@seaslug.moe, j@metarealtyinc.ca, gregkh@linuxfoundation.org,
- arpith99@gmail.com, hverkuil+cisco@kernel.org, sakari.ailus@linux.intel.com,
- linux-arm-msm@vger.kernel.org, alsa-devel@alsa-project.org,
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: [PATCH v3 1/2] ASoC: qcom: q6asm: allow 96 kHz capture
-Date: Wed, 30 Dec 2026 16:18:47 +0800
-Message-ID: <179861872721.9388.5149747350842272482@163.com>
-In-Reply-To: <179861872626.9388.4041115127084787641@163.com>
-References: <179861872626.9388.4041115127084787641@163.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jxRPkSWY
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b9b6a8629eso1057066a91.2
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 00:20:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798618832; x=1799223632; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kLL+0zFOwfVxQXuzRWHQzZESXv3VEhPBzPz7H2EQqxM=;
+        b=jxRPkSWYrug1iDAvhuQ3c+mKaqU9VQtQp9mOuXRb2wapaayiihRcaoZ+LFI3bxpHb/
+         6rnkpAcQhchE2O+Y8p+OVyRBO+gXqu3j+wehoogqZzrTfjsxKngkjM2Sn9g8evhT/lMh
+         xkTcbXNO/fs6eyK0PM/ZXJZNFPpCoYqPEpx4DZH3BwU5zVFa5+mMI7tALbWxZSUpqCxL
+         5fKLNT/HTZu2/j+c5Vv3BUZs+UGhZ248I7Fc7b6rH+WreONHeGwOhKzQKzMXqOup2O0t
+         Gw6itMINkgsCr5y9SyGSugS8vU8yh6L0MrgUW5LgT+x9ak9vPJQNxjwW1AEp8XF6UDW9
+         y5tg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798618832; x=1799223632;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kLL+0zFOwfVxQXuzRWHQzZESXv3VEhPBzPz7H2EQqxM=;
+        b=KIsu7Feh9yUBlDQ6FPX55/4NLwe+4pZenBlZzlkYYXnGmr3fWaVLaye1hvH8tHM2Gp
+         F8AZ3xXoLoKTb3Gbi/sLW+4R2STm/krTkYLStr99szGSF3BwWv8IjL6WPi1HrJ/S2gDG
+         GegPv1touhfSi964iXxFiU65OwqLowjPXWCmhig93O8++FfVqdgG75/RHqBpsPGtHxP3
+         z2BPwZp1t0P3dRUlH6DwPnDJpo+1ZUJN7vKV71VGEJQu+cUiAbnFSyiYTLtXnZR2WmPR
+         7iVoxIAc6UyJ1yzRItKa4F+s4PkPnJHjFT/cgaKD9ITLXSiBPy4rXXfU4HHtrViv+sJ8
+         EMgA==
+X-Forwarded-Encrypted: i=1; AL+hErESW7V0ajzHnLnGCpWdb1NOeTaSUkQl/YHEerCcgz3KpSs2Fpzy6WYcWTo1GpCzXkst1cB4+Ehs61DFrdM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGIW3a5UtxllNlOIvtj5zw1P5dbgmf+beUa86joFaEJ0f9ORB/+
+	DldWtLHL8vZHMKqtnQELB7G/pPnNl0aEJ1BMaLh+SmJ2HOaaXT6KoJp+
+X-Gm-Gg: AZFdTZdkd+RWTPQuba+QV6nEB2HqafAYAzblI43QB/AFBFtAXyN6WuEC5Izu5Nf6IOt
+	v4UbvccInt7rxkTQ2yZ5SsKiyr9ABJNPp8JPQX+5iI46aaGCsFpyLfJL+7vJKlLqmr/JHQYTU2t
+	mXd/F7bWimQumJCnOPSapyEAcDCB1IUG6GP9ERrojVklsZlG0TUNk4XQZYpJkf9FDRdiVkA++1S
+	nf9puWPHdH//xuc2AxSv/4X6b+yaiyPM3/nD4r8UkhP4Th41vfGMqoqY7M4rXn3mN3z6ufFENmn
+	3P0T8H0dM3cu3efmm5zzawwrFKqWr8nr4OTp1qILrAIFD9fUKGeN2ZUb0sR5V+KYgpmkfrxUUDJ
+	vkOQ24qUGN/Hb8lgFTqeDraKvkfcvzbyn2vDcLFGnXpG8NDg3A736jkRw2Nj28fCS73ojFBwjJP
+	KiTSsdp45PYIsjMVnLMWz5hLIhnEYwS1xyNPfyTYxnL0gLPgY2ykjr8kEaYZoMZgeSgFm7Lo67+
+	hX4UbOSxbdL4Bo7r87l+FqO1zlUYjgZ14whFFX1EOJGquUkB3FAseLPjK2OQO96Yaw6pqMswVRz
+	m3iITwgQTSEgwBYKVEoJSnZ4Q30oz0Yrou8ke63KygkBuo1+pwZf90hFCjsnEQ==
+X-Received: by 2002:a17:90b:1b0e:b0:3bb:c9da:5225 with SMTP id 98e67ed59e1d1-3bbc9da546cmr33244933a91.5.1798618832239;
+        Wed, 30 Dec 2026 00:20:32 -0800 (PST)
+Received: from gmail.com ([36.112.189.216])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc95d30c93sm14948904a91.12.2026.12.30.00.20.28
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 30 Dec 2026 00:20:31 -0800 (PST)
+From: Ziyu Zhang <ziyuzhang201@gmail.com>
+To: Potnuri Bharat Teja <bharat@chelsio.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Divy Le Ray <divy@chelsio.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	baijiaju1990@gmail.com,
+	Ziyu Zhang <ziyuzhang201@gmail.com>
+Subject: [PATCH net] cxgb3: Avoid RTNL deadlock in cxgb_down()
+Date: Wed, 30 Dec 2026 16:19:47 +0800
+Message-Id: <20261230081947.83439-1-ziyuzhang201@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,60 +102,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:PCgvCgA3O3dmvjRrquIFNQ--.63169S3
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Cw13Gw4UCr18Jr4kGw17ZFb_yoW8Cr4fpa
-	y0kr47ur90qryfXr1Du3W8XF4fZayxJF9xKrZrZ3yIyrn8GFn5Xr17Cr1qgr45tFy7GFW8
-	Xw4qq34Y9FsxAw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jcWrAUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wixtWs0vmgwyQAA3X
+Content-Transfer-Encoding: 8bit
 
-The q6asm capture DAI and snd_pcm_hardware advertised rates up to 48 kHz
-while the lpass-tx-macro already supports 96/192 kHz and the WCD938X TX
-rate mask includes 96 kHz. Raise both the DAI capture rates and the
-snd_pcm_hardware rates/rate_max so PipeWire/WirePlumber can use the
-default 96 kHz/24-bit target for recording. The component hardware still
-caps capture at 96 kHz.
+cxgb_close() holds rtnl_lock() and calls cxgb_down(adapter, 0), which
+invokes flush_workqueue(cxgb3_wq) to wait for ext_intr_handler_task.
+However, fatal_error_handler_task runs on the same global single-thread
+workqueue cxgb3_wq and acquires rtnl_lock() in fatal_error_task(). If a
+fatal error is queued on cxgb3_wq while cxgb_close() holds rtnl_lock(),
+both deadlock:
 
-Tested on the Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC) with Linux
-7.3.11 and the corresponding board support.
+  cxgb_close()                       fatal_error_task() [on cxgb3_wq]
+  ------------                       --------------------------------
+  [holds rtnl_lock]
+  cxgb_down(adapter, 0)
+    flush_workqueue(cxgb3_wq)        rtnl_lock() <-- blocks
 
-Signed-off-by: River Zhou <riverzhou2000@163.com>
+Because t3_intr_disable() and free_irq_resources() have already stopped
+new interrupts before this point, replace flush_workqueue(cxgb3_wq) in
+cxgb_down() with cancel_work_sync() on ext_intr_handler_task and the
+doorbell tasks (db_full_task, db_empty_task, db_drop_task), none of
+which acquire rtnl_lock().
+
+To ensure fatal_error_handler_task cannot outlive the adapter during
+PCI removal, cancel it synchronously in remove_one() after
+unregister_netdev() drops rtnl_lock() and before freeing SGE resources
+and the adapter. The remaining cxgb3_wq items are already cancelled
+individually (qresume_task in t3_sge_stop() and adap_check_task in
+__cxgb_close()).
+
+Fixes: 20d3fc11505a ("cxgb3: reset the adapter on fatal error")
+Signed-off-by: Ziyu Zhang <ziyuzhang201@gmail.com>
 ---
- sound/soc/qcom/qdsp6/q6asm-dai.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ drivers/net/ethernet/chelsio/cxgb3/cxgb3_main.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/sound/soc/qcom/qdsp6/q6asm-dai.c b/sound/soc/qcom/qdsp6/q6asm-da=
-i.c
-index 57cbce2..fd87bf4 100644
---- a/sound/soc/qcom/qdsp6/q6asm-dai.c
-+++ b/sound/soc/qcom/qdsp6/q6asm-dai.c
-@@ -92,9 +92,9 @@ static const struct snd_pcm_hardware q6asm_dai_hardware_cap=
-ture =3D {
- 				SNDRV_PCM_INFO_PAUSE | SNDRV_PCM_INFO_RESUME),
- 	.formats =3D              (SNDRV_PCM_FMTBIT_S16_LE |
- 				SNDRV_PCM_FMTBIT_S24_3LE),
--	.rates =3D                SNDRV_PCM_RATE_8000_48000,
-+	.rates =3D                SNDRV_PCM_RATE_8000_192000,
- 	.rate_min =3D             8000,
--	.rate_max =3D             48000,
-+	.rate_max =3D             96000,
- 	.channels_min =3D         1,
- 	.channels_max =3D         4,
- 	.buffer_bytes_max =3D     CAPTURE_MAX_NUM_PERIODS *
-@@ -152,7 +152,11 @@ static const struct snd_pcm_hardware q6asm_dai_hardware_=
-playback =3D {
- 			.stream_name =3D "MultiMedia"#num" Capture",	\
- 			.rates =3D (SNDRV_PCM_RATE_8000_48000 |		\
- 				  SNDRV_PCM_RATE_12000 |		\
--				  SNDRV_PCM_RATE_24000),		\
-+				  SNDRV_PCM_RATE_24000 |		\
-+				  SNDRV_PCM_RATE_88200 |		\
-+				  SNDRV_PCM_RATE_96000 |		\
-+				  SNDRV_PCM_RATE_176400 |		\
-+				  SNDRV_PCM_RATE_192000),		\
- 			.formats =3D (SNDRV_PCM_FMTBIT_S16_LE |		\
- 				    SNDRV_PCM_FMTBIT_S24_3LE),		\
- 			.channels_min =3D 1,				\
---=20
-2.56.0.windows.1
+diff --git a/drivers/net/ethernet/chelsio/cxgb3/cxgb3_main.c b/drivers/net/ethernet/chelsio/cxgb3/cxgb3_main.c
+index 3bee82bc0680..e6774b6eb5ed 100644
+--- a/drivers/net/ethernet/chelsio/cxgb3/cxgb3_main.c
++++ b/drivers/net/ethernet/chelsio/cxgb3/cxgb3_main.c
+@@ -1328,8 +1328,12 @@ static void cxgb_down(struct adapter *adapter, int on_wq)
+ 	free_irq_resources(adapter);
+ 	quiesce_rx(adapter);
+ 	t3_sge_stop(adapter);
+-	if (!on_wq)
+-		flush_workqueue(cxgb3_wq);/* wait for external IRQ handler */
++	if (!on_wq) {
++		cancel_work_sync(&adapter->ext_intr_handler_task);
++		cancel_work_sync(&adapter->db_full_task);
++		cancel_work_sync(&adapter->db_empty_task);
++		cancel_work_sync(&adapter->db_drop_task);
++	}
+ }
+ 
+ static void schedule_chk_task(struct adapter *adap)
+@@ -3425,6 +3429,7 @@ static void remove_one(struct pci_dev *pdev)
+ 		    if (test_bit(i, &adapter->registered_device_map))
+ 			unregister_netdev(adapter->port[i]);
+ 
++		cancel_work_sync(&adapter->fatal_error_handler_task);
+ 		t3_stop_sge_timers(adapter);
+ 		t3_free_sge_resources(adapter);
+ 		cxgb_disable_msi(adapter);
+-- 
+2.34.1
 
