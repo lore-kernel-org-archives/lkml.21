@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798639079;
-	b=XDxegjpK3BC9ak3F6fjy1VXdXJ9ONfXn5wRrCaRHkqVERCBa/vKe3q/E17r3NwIVbZQT
-	 w3/NiRVn/Bgoy/6XYDccT/h29DNd35w+CU4XSk15mr6pjdY2bbg3a31Sw06TWdpcUfF4N
-	 nOcYTzkDSn77r998Z+bsTP4geh3uxAliBNJYHKmZPMM0SFdX6StKSVdkAZBMVkwysYtaO
-	 yVUL06r+istGQnsYb72yE383NQznjRTZuF2t4c6UPDpXZSlZIcp9+2mg5aPsE98eSOwXv
-	 1hV/FOIo4n/utEG2K4GDFzKq7l+6z1xj83OGeSvkRFwyuX9+AcF1F2EWd6MwXgzjYjw==
+	t=1798639082;
+	b=t+PYOQgRybHMYMqOLyQbAhcWW2MwPmALqltgnRWiNnRCsKsMTvgk1OcILTjh/flPzTfX
+	 MBUMhdoFHpmdkmXvzK1ld1cl1rYM5OeVQ29tCO5k8ijzL9FpYVa0OCf1MrVNmTyT9dOSU
+	 8LInV5Cdg0/rLwNmLkKtxnW1rTCe3ks3BEy0/s+PZvJOupaUKT7EKFEcuXhKL2OJI6R56
+	 OiToUbOgZvP5uOz2g9gZjJtz7GJXvzMh5RNzdTX0RdIX264UJVOg6Fkc1eRHOGQukB0x+
+	 c5LzYBIpbwZ8L1lZ/n+HHTVq5iqfJ+BFXOo9jIE62TJTCaQO71Bb3woUtanktV+rxpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798639079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798639082;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gtrkf7Rg2WfC53rDSBrl1gNdVOF5ryQPFz5XCkmW2ps=;
-	b=DeHGl4k9qTUmFF4F+8JKzkV1iRwaK64ovowfPP6faO0xgCYdcmBRPJSTQdmz7y67OOuJ
-	 fWdA3kFeTwzoRFAqaEO+PgcHg4CKEuH03pyhnv6ZZV2RSAhbdSYAP2qfuQEabcjKYnr3B
-	 4WNHCG1U5CFELZK3mqMtPFCpWU3uIFPiEKVETJuJyG04lnBTal//o7pyKD3XSEJaZM8mp
-	 IhuvuH9W8tFiEk/O5+FpipXZhy/TGQdvdLAnNE+pbfP1mVAjQOuB/rY0EXlxH7XtnjvnV
-	 LS9r3EdV1IrCTMt4HO3p9OwoVRLNmI1pX5/WnsvzVAXPcQG1f9g12EwWnHBgriFG26w==
+	bh=XWv2mDN/kw8UeMkpsUoQbT04CMRMjocOgLcyc1IDzyU=;
+	b=htyVGzsQ2LZg4nqn2la+KOO7IcIT14lzS4oX9Gy5nG7vo1NnXJzf2FPZk1Qq5bfDJ7hF
+	 809Eo9tJGVzk7aQllnUbkSJr9xgAqbmBNC3XqbQqH6o3jcn5zxs9P2s3KI6iLXxF+YZaa
+	 JhKzT2M4hG0XRrRNXdaTurWAEmgeT01AEVOpll8QjSZTdJcZCPI4AqzUNyDWIUvWiApbp
+	 aw12h8eOAHLX87nJZtuaJLS1wjBkLbeIUhtik5Bm7OmxK2+z1xAXyGqZ727CbUYtZ2js+
+	 f9Q/C9xfEnESLJrX2SsecreoE5UWMwgbbQimyKJt9l9En1k3b13one5VF2dCFYMTI6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J1dwuX9F;
-	arc=none smtp.remote-ip=209.85.161.52
-Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iZQHhaR8;
+	arc=none smtp.remote-ip=209.85.161.47
+Received: from mail-oo1-f47.google.com (mail-oo1-f47.google.com [209.85.161.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 408BA606A68E
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 13:57:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 408BA606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 445DC606A683
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 13:58:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 445DC606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J1dwuX9F
-Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-75badb9eb0fso627399eaf.2
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 05:57:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iZQHhaR8
+Received: by mail-oo1-f47.google.com with SMTP id 006d021491bc7-71dfc4d5104so4088527eaf.1
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 05:58:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798639078; x=1799243878; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798639081; x=1799243881; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gtrkf7Rg2WfC53rDSBrl1gNdVOF5ryQPFz5XCkmW2ps=;
-        b=J1dwuX9FdkGbOvlmCVz8jKpaY5Vv09RMthm3GYF9GiO8qN0sWkDmUYgUTTNYvFLp84
-         aVy2WUNF2YxXDO66/2C0Ur2UUZlTjtIjMCFo2sSY0a/j4rFndp0ebcizwGzAc8cwa+Hv
-         xlV00RlyZlQ4gobjd3enOSypYsSXLgWlrZIjWgSXjdnhcHvh8lRFKf4KqlYkkVjOacua
-         PDn+lQJcj9+RIKTuXxJPDttWJ5UhI6mEkrm+9MhgB/NB4H4EGoqU3sIj1kSp2sk0q0UB
-         lsmmLYwpPIJUQ5NK++UK72Ijcs5QAiHvJWSKkOvt8HnfkrUgj0RtDZYStKcw/vmA4Za8
-         gacw==
+        bh=XWv2mDN/kw8UeMkpsUoQbT04CMRMjocOgLcyc1IDzyU=;
+        b=iZQHhaR8Y02jkgKWhHe2mZ7cWI57N+1Wt/4mh1g4iGCCIr/UCIuwFqQblCBFp09+Zz
+         Z6a/kG5zNh2i9M6gor7972i9jF+v7OFbc8BSZkqQPDrQoHXMoDu7oCzGqm3arh3j2esD
+         2ZhFRQOilMJNhNGDKHvp/OVpBStIJdifuXTAOxjNJKOXw6OxSxkfnvIlksh/RQk08DTQ
+         QKQe6oFI1fJ0gprEISJP1qRWvmJPXDSoH694VD0LIqJ7xiqsjWGw1gjAXa7kUh25DHzl
+         i41vl6SCpMjA2Ij4JlbniV2eqKCF9gTYkqamkgMls9cFAVFHM3/kmMvexffbqDTn7nIC
+         LGAA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798639078; x=1799243878;
+        d=1e100.net; s=20260707; t=1798639081; x=1799243881;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gtrkf7Rg2WfC53rDSBrl1gNdVOF5ryQPFz5XCkmW2ps=;
-        b=hODjSxfOs3C74+fczS/luYjMGJYtcnzgjlWKcsJbTqszjKKwsG/hsYoWKgowRYY03J
-         UApMKJCQ5EuO60laXCGm9Mb5nqc1WaJWgdW2/bf4JQF44kOtXll9ULRNVwXLs0vb37fh
-         Dvdpjx6isl1DmynK9qUqPn2SzfiM/WdWA66p6m2Z+BobSyhGuY9SvNnQ/RcduPA90VjU
-         4Vpj8dABYVyH3QpijvAfrGSbBSkZx3tKFy4CiBKHQ/MrWe+aJuOCyS5NSa6Ki63gXY1D
-         kbY/xYUpuzWO1HMS/rSKlEMfrgDEHwclVG3NCrHGjbTfXKGQbJjsiH15GXhIJkGec9bS
-         /5VQ==
-X-Forwarded-Encrypted: i=1; AL+hErHFIJBrxf63lv7g0y1QZmvdgob+o4gSe+Oi+rCb3scEXlsGzO9omiOsipvG1b1A21N4qYFLw3hD4Zw6CvY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGP7Li7NX9rLyS82pPOtXhluL0+2D8GzFM2mfbvwUHbc/nUzt43
-	UsuG4p7Y22CR66GBK4fFm+m1cLAhrkeoVPysS1qPVRU+U5Cw1fm6zjeq
-X-Gm-Gg: AZFdTZeUV+NwWsUnsgRknzo0pWxXZBJo8awmDt2HttQKay45BxEUjQq59+Rk6We50P0
-	LJgKIK9jnXb9MkDPD+4IKTCX0FuxqOQtufZArSwY+urDFwXWRZ6TuPeyqBGCq4CxDyotB9BJWeN
-	lZQHuoDi68yuS9/SHI62VHwMAu7Hc6Dj0/qEvqqAQSNCw9VE847KOuRLuIDW18rrU3P2hVxyAPz
-	Muze6aNw7CF+2ppz+MqJGPMmtcbD04K5iFcRSHJaCxvdD+g1ETs8MHpSA/hM92lIaiG4kRXDRyW
-	vFeUnLaoVhLyA3mg2vFdrYQzcN/xER0yQqnwzJqil/CyI4nNf3Sjr3b+5MTtbwA7cFnloLQcCrf
-	9Hynz0Y4eB/oNwbA5YiEXz0iu8KFDLdGbqdN+qmZxiMseRg2OS9rEBqhuqiqR3kzBvBZVLi3C0Z
-	uoV8XNAWrCTlI7Fc+1WViM+jbuHTh62MZy/Gf28EfUQq0mAI8nbNZ+WjLpi3oJVZiKJuf1ISQtP
-	YnFIXJGBpvYnPaHJGlXzMCH6HNrfup+XqdoOL8EQ2smM1lgoOUgbX9jvbRq3aXUfDL7TxQMbym+
-	oMInJDgca9KVE0KB51l9pZjFo2xzC3ci2aKPbuDMeVBv3e6+iEZPDuxNZGvKLenzg30lbldqYYL
-	yP+AVG9RbgvM3Yu/7Cw==
-X-Received: by 2002:a05:6820:3382:20b0:71a:fce6:c045 with SMTP id 006d021491bc7-73ac79bf5ebmr14429498eaf.68.1798639078188;
-        Wed, 30 Dec 2026 05:57:58 -0800 (PST)
+        bh=XWv2mDN/kw8UeMkpsUoQbT04CMRMjocOgLcyc1IDzyU=;
+        b=c6/0fP4ufsa6Uaj8drVUmZwkybWV3EHrXtc8XbpvNX3SMe7fPv5x7c+VJgVnw4NxOL
+         k9k4+fYvFBY7/yrDz9o4Ivnp22LRekJ8UhL1a7tvXcUF6nTjpSijuRSQoacqLN3yeJOA
+         04NFTGg5Q9QbJbsN98Ohqj/DJq1s69MjUQLN4yqUE1MMaaZ5wft/USghXgRXhwNzkUw9
+         3iThsPy9j01JUhi+0qoJU3Y5R/C18NCnfntN187my2z58vt18pVbBCXKYiKFVFsu9nYc
+         DRF60DyTtfk9JKiY4IST7qDterlN4at5UZOVgaIi9cJq7BTyBa3GeSA3JcGl+uADkWme
+         E6mg==
+X-Forwarded-Encrypted: i=1; AL+hErHGxg676fGQmzJ0y3aAVhCme+wzYB5uTXeUO5QwgHu3izhT+KvGBJSLNYf1rx8WOBod2zh8BAhY6HpcF/8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHmEfBGUMbwHpUHEqLXRnMpbZs+gasA52S9KpjTHPJr9aNd347z
+	ahRhGKcSm1c3XUEMZ96y76ILhwguXNzElghxXdJ4tqmBYC+l8CsSsCwMfydKog==
+X-Gm-Gg: AZFdTZd7Zx4kUVGd6Qw4+4i6xhwNYpARTSISy71sfW12mud9vgxl3EIoj3qo5r4I2xc
+	SjF7qt24SV5Im1Eojm5/H3x2Bmmu0Iz2benz8yBEDUim/D5l9Qu9HeqCiMzMh5K9EdLmAkRG+VR
+	WBB22OdBcp+61VytNNHTZVjhJJDSwwHKqyVyxXlxGQqgbKYg7UBj2r4KTAXHSx9JxsPDDqdcUdK
+	RgZWcc5bL0ElMquTMuq7heesDftAAJe7jmKkVp/sEOyCd4/EcLIyTf/WdmMwGkf75/1n0ycsFwC
+	N2jJNCBkiMF2LaKBxg1w0OyP6bdHJ2bBp1ZIMn3/ZvTn8cKcyY5ImawthAQcbTVpRnY/bT2Hroo
+	qes9+i/0r4240cHACsaVunCxo5p9dWt3byXVFY327fzFNBr6gZcV87EQQcsGybKtp1BfwIad7jE
+	PF1r6nVeNgFf02D9akNlQTmhLZpYaATwqzJI+EFDxb89ApkCpSCQu7QLMNeM7euV8n8Rk36tccX
+	6p2Uqoc2e0C724zECGMuVyPjOGreiEYKNRfePV/GnqdzwyllrZ3xAg+xk1nezP8hXr+6xpWAKRU
+	mjmke/80TkoK6aHjyTE9WauLWCf5cekV1eMIgi3pJg6bbBwBJhKx06BDIzMGC6wJYmFgVZqVG1C
+	TBD2BIdIe5uwer3qhkQ==
+X-Received: by 2002:a05:6820:c84:b0:72a:b3da:58f0 with SMTP id 006d021491bc7-73ac59045b2mr18945841eaf.32.1798639081221;
+        Wed, 30 Dec 2026 05:58:01 -0800 (PST)
 Received: from archlinux.lan ([136.34.156.120])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6735cd73sm26660576eaf.5.2026.12.30.05.57.56
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6735cd73sm26660576eaf.5.2026.12.30.05.57.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 05:57:56 -0800 (PST)
+        Wed, 30 Dec 2026 05:57:59 -0800 (PST)
 From: Danish Khateeb <danishkhateeb03@gmail.com>
 To: Willy Tarreau <w@1wt.eu>,
 	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>
@@ -87,9 +87,9 @@ Cc: Shuah Khan <shuah@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Danish Khateeb <danishkhateeb03@gmail.com>
-Subject: [PATCH v2 3/5] tools/nolibc: fix strtol() endptr when there are no digits
-Date: Wed, 30 Dec 2026 07:57:45 -0600
-Message-ID: <20261230135747.406694-4-danishkhateeb03@gmail.com>
+Subject: [PATCH v2 4/5] tools/nolibc: skip whitespace before %% in sscanf()
+Date: Wed, 30 Dec 2026 07:57:46 -0600
+Message-ID: <20261230135747.406694-5-danishkhateeb03@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230135747.406694-1-danishkhateeb03@gmail.com>
 References: <20261230135747.406694-1-danishkhateeb03@gmail.com>
@@ -104,78 +104,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If there is nothing to convert, strtol() has to set endptr to the start
-of the string, but nolibc leaves it after any whitespace and sign. A
-caller that compares the two to detect this gets it wrong.
+sscanf() has to skip whitespace before %%, like before the other
+conversions that nolibc supports. For those, strtoll() and friends
+already do it.
 
-A "0x" without a hex digit after it is also skipped completely, although
-only the "0" is part of the number.
+Do it for all of them, so that sscanf() can also tell when only
+whitespace is left.
 
-Fixes: 0cf24d36bb27 ("tools/nolibc: implement strtol() and friends")
+Fixes: 22edf1f8d4dc ("tools/nolibc: add support for [v]sscanf()")
 Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
 ---
 
 Notes:
     An LLM was used to help with this patch.
 
- tools/include/nolibc/stdlib.h                | 8 ++++++--
- tools/testing/selftests/nolibc/nolibc-test.c | 2 ++
- 2 files changed, 8 insertions(+), 2 deletions(-)
+ tools/include/nolibc/stdio.h                 | 3 +++
+ tools/testing/selftests/nolibc/nolibc-test.c | 2 +-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/tools/include/nolibc/stdlib.h b/tools/include/nolibc/stdlib.h
-index 1d5f2b000266..fda908249c7a 100644
---- a/tools/include/nolibc/stdlib.h
-+++ b/tools/include/nolibc/stdlib.h
-@@ -441,6 +441,7 @@ char *u64toa(uint64_t in)
- static __attribute__((unused))
- uintmax_t __strtox(const char *nptr, char **endptr, int base, intmax_t lower_limit, uintmax_t upper_limit)
- {
-+	const char *start = nptr, *digits;
- 	const char signed_ = lower_limit != 0;
- 	unsigned char neg = 0, overflow = 0;
- 	uintmax_t val = 0, limit, old_val;
-@@ -467,16 +468,17 @@ uintmax_t __strtox(const char *nptr, char **endptr, int base, intmax_t lower_lim
- 		limit = upper_limit;
+diff --git a/tools/include/nolibc/stdio.h b/tools/include/nolibc/stdio.h
+index 00a95a267d90..2614f9cfc3df 100644
+--- a/tools/include/nolibc/stdio.h
++++ b/tools/include/nolibc/stdio.h
+@@ -866,6 +866,9 @@ int vsscanf(const char *str, const char *format, va_list args)
+ 			lpref = 0;
+ 			format++;
  
- 	if ((base == 0 || base == 16) &&
--	    (strncmp(nptr, "0x", 2) == 0 || strncmp(nptr, "0X", 2) == 0)) {
-+	    (strncmp(nptr, "0x", 2) == 0 || strncmp(nptr, "0X", 2) == 0) &&
-+	    isxdigit(nptr[2])) {
- 		base = 16;
- 		nptr += 2;
- 	} else if (base == 0 && strncmp(nptr, "0", 1) == 0) {
- 		base = 8;
--		nptr += 1;
- 	} else if (base == 0) {
- 		base = 10;
- 	}
- 
-+	digits = nptr;
- 	while (*nptr) {
- 		c = *nptr;
- 
-@@ -506,6 +508,8 @@ uintmax_t __strtox(const char *nptr, char **endptr, int base, intmax_t lower_lim
- 		SET_ERRNO(ERANGE);
- 		val = limit;
- 	}
-+	if (nptr == digits)
-+		nptr = start;
- 	if (endptr)
- 		*endptr = (char *)nptr;
- 	return neg ? -val : val;
++			while (isspace(*str))
++				str++;
++
+ 			if (*format == 'l') {
+ 				/* same as in printf() */
+ 				lpref = 1;
 diff --git a/tools/testing/selftests/nolibc/nolibc-test.c b/tools/testing/selftests/nolibc/nolibc-test.c
-index fa605a84737c..6bbd042df432 100644
+index 6bbd042df432..0a7a717f13b4 100644
 --- a/tools/testing/selftests/nolibc/nolibc-test.c
 +++ b/tools/testing/selftests/nolibc/nolibc-test.c
-@@ -2119,6 +2119,8 @@ int run_stdlib(int min, int max)
- 		CASE_TEST(strtol_hex_prefix);       EXPECT_STRTOX(1, strtol, "0xFF", 16, 255, -1, 0); break;
- 		CASE_TEST(strtol_trailer);          EXPECT_STRTOX(1, strtol, "35foo", 10, 35, 2, 0); break;
- 		CASE_TEST(strtol_base1);            EXPECT_STRTOX(1, strtol, "0", 1, 0, 0, EINVAL); break;
-+		CASE_TEST(strtol_no_digits);        EXPECT_STRTOX(is_nolibc || is_glibc, strtol, " -foo", 10, 0, 0, 0); break;
-+		CASE_TEST(strtol_hex_no_digits);    EXPECT_STRTOX(1, strtol, "0xg", 16, 0, 1, 0); break;
- 		CASE_TEST(strtol_overflow);         EXPECT_STRTOX(1, strtol, "0x8000000000000000", 16, LONG_MAX, -1, ERANGE); break;
- 		CASE_TEST(strtol_underflow);        EXPECT_STRTOX(1, strtol, "-0x8000000000000001", 16, LONG_MIN, -1, ERANGE); break;
- 		CASE_TEST(strtoul_negative);        EXPECT_STRTOX(1, strtoul, "-0x1", 16, ULONG_MAX, 4, 0); break;
+@@ -2278,7 +2278,7 @@ static int test_scanf(void)
+ 		return __LINE__;
+ 
+ 	/* test literal percent */
+-	if (sscanf("a%1", "a%%%d", &i) != 1)
++	if (sscanf("a %1", "a%%%d", &i) != 1)
+ 		return __LINE__;
+ 
+ 	if (i != 1)
 -- 
 2.56.1
 
