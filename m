@@ -1,54 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.167
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798600669;
-	b=xVdyex3Nh5PbKTPj17epkYuzUtLL5q03j4RV8NKwNReEVH0fQG5vxZzq6TM9c4JnqNpg
-	 rx4w2nHosJ+iHMhegNhhMpxuQUaYGDQC4OD0riqWCGFI5LJbViFFlAYGSuQB30sMa55na
-	 TlDYV2HLZ9j2Q6UwVc49wScmpxhLMpPIXBZV5m/FEVPLwJ4zqfp/ylaEL+1kSc7gzjIeG
-	 nAtVssF9JINF514kXS1BFfQ+j0P3C2nznmv3C8VIx0JeMSfbELnVu1Iti9imFpwjx+BF+
-	 SFvoN3qpvMxdPmrnmxSf5imwN+IecucsM9lKIKzHkdSo6Vgdi2dlXGvqTfET0RoLKpw==
+	t=1798600796;
+	b=pYkVBrt8AAVShjafGM/IJxpG+LAyurbmYs60q2gvU4afwq42cZFAXjRGPrDaoFquvb4C
+	 eBRYPZ5jtQhVzFKazqvFrhhqhtAB/Sq/lw0RttBMvf5QR4/d5L1dxnT3w0FTyXIoi/HQL
+	 3N7qB9d1NgX2EUv5bO/2DVXerHVmzFuJ2HF9BqqefId0ZqjOt2JTuQDcuFgqfkDv38N0w
+	 OBrruA9LQk0xZeo2p3BEx3khafOZibZCc0KpZ6tOyoF4SVNUdA1jdNB3ifQPDfKlGlgD9
+	 YUq5KGsLeBCWQt25AD7nqmnMIdRV/NhITl7ywMXI9PmfxrWjWmVbpFBI86/sbW0CUfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798600669;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Cc:Subject:To:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=4FhWQ0slPBuHB4jOtkk8u5UTPyyeT6kyyzb3fgtMaVQ=;
-	b=k3QupkPsShHOlRPxpbh2+Ka5jwAkSLFMHqDL/Ne86QNyICG24PXL7omspmpvsozxt9G2
-	 DNa5j5Vdhl2NwdUF8BsFc/yj2h/R9kHzkwjPpnFo/dA5PEuIpt0uRJA/z+PS0XLsk7M5C
-	 ib5s7RnEYNFkLlbcED0eMUgbvlP8tKXptPSAls9TehukQM1jSIToZ4FwwPockT1FYIa06
-	 c1hRl/5DncG/fVP+/VkMZD8Ffw4shMkN1/G3wViYjMs/Vq6aYePEjWwh/pV5LAB8lncu1
-	 89Wdv9+rlPbECZnXzPe6kpeab18SJVFeSFNdUGd5hryZEFYjaGI0aWj8llX8g6qxTQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798600796;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=NGDlW5dXf4DxMZq7FDjIOyxdNy8JqLWVON0MUjd5oTo=;
+	b=RRTd62hZTzR7DAwcAC7Otf34IyZRTFB/+8KCf4IRk1rArPMCUmTpO18d503+uYGrunP2
+	 Oas/o78sQLii5/odnF9+eoBhp8LV4e5Q7j3bcgjoPF3Sf33I7XRGL2NSDhBUxtHka9rKa
+	 8uytE8ojekVu3fds8zLtr7+ExaoCQTgvJ+9NEkriS6i1yDMQe9/Ra4E99ClDVOgjLeUgQ
+	 /0pR8QuajMz7ejyysfrsPzfc7kgI052+u7IHvYMsUgeAd5r921gR+w5AfHH6ML8uf7AsZ
+	 oh3+D9MDDVKNnDGIg92vS7UeA5/EfxndGeVd9jJlKvuH5IwQKVNlEy9Rh5P2TmjAi7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YTJAsmac;
-	arc=none smtp.remote-ip=95.215.58.167
-Received: from out-167.mta1.migadu.com (out-167.mta1.migadu.com [95.215.58.167])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q14jlZg9;
+	arc=none smtp.remote-ip=74.125.227.130
+Received: from mail-pj2-f2.google.com (mail-pj2-f2.google.com [74.125.227.130])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2827606A682
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 03:17:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2827606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48330606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 03:19:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48330606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=YTJAsmac
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=vjInshxrNN1ipjSbnUuKEWlpmIF2xOKv6PpmQGrJCpE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798600664; v=1; x=1799205464;
- b=YTJAsmacbSi6NYOdVaGsSFbB+Bl/qZSELrzhBML3J2DoTspnuiCyDX0Z01n8LlnOLSaYfUWn
- bPipptno6PUFPKqn0S0eXFu2mPJcucZHMEw794gib6+lx89OaanFWWbflE96TXnhrpuYbc1k3Fv
- 83YRRVVQ2tnYR8gw82SvMdjw=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a367a6fd81d5f487;
-	Wed, 30 Dec 2026 03:17:44 +0000
-X-Mizu-Trace-ID: a367a6fd81d5f487
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <54cd01e3-cc02-488d-bdc5-4f153a13d752@linux.dev>
-Date: Wed, 30 Dec 2026 11:17:39 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q14jlZg9
+Received: by mail-pj2-f2.google.com with SMTP id d9443c01a7336-2f547eb30e1so26392855ad.0
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 19:19:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798600796; x=1799205596; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NGDlW5dXf4DxMZq7FDjIOyxdNy8JqLWVON0MUjd5oTo=;
+        b=q14jlZg9YFz+huhRwfhACAPxhLTxEnoOGwvNORfeBAz3KZsnJKuC9KzrIw2AQgOZJA
+         TuewIjSBlvhxbIccGKXHjvbKEYslO+FgCVpL0nfKTfHqunvt6x2qFqaUUrXjHVKEz2c/
+         bsoqnAAPv3/44tRvxMdyt/Jre4uzS3oE2x4oQwB2vjfOSY4mSMVqjf2+sfRZXr21GHIa
+         VL5ve+E8D8TzL64EqIqKufK6zl0XklwtxPwadH81lMWkb92tmPvD6zkbYqTvyWxmHXm1
+         rwbN66qQg6jH42dS1yp3ebNGjZQkTdRp14/q2KQr9YGxit26wV8mXZAWFmf97191U8Uu
+         6Afg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798600796; x=1799205596;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NGDlW5dXf4DxMZq7FDjIOyxdNy8JqLWVON0MUjd5oTo=;
+        b=GTKzA0rxkXmgZzG1Zwjz4bwLkmPgrj01PRQz8wtyzPeX+KjfCE+QQZkZshnz4RKNFv
+         LRIh4IDZknzIZrQG5vadFHiPJ+fHU6uCS2G6unDjCuqvcb3of5PF262S0dpPMODPI4YI
+         qQeks1MMfzUbA9vO0PKqB6g7UW0+i4jHKJ2CvqtmVuiqYKSjkvJ2NZ+KBbhoXoNQ8HTu
+         dpNmg4myeRwCWMKHKWJeTNB3MFdVnJbAzNYqAw8u9vFa5/P/AlBsze93To5bOSDYJ894
+         m03aEHyVVorJsnhRDobb5K8hmwFw4D1j77HI5TTs7I43DI57KXk7u4cBxn8wkSGG/8mt
+         9lXg==
+X-Forwarded-Encrypted: i=1; AL+hErH+BSbt+rXCQ+CtoDiZiKgekUsku2BYvBlD1N3dA740gZYRuo3JLRqfR5plM6LRBGiCl2+0mTtUGtsmfhs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGvXEsmMfeuWk/5G6HtMYuRDtvMp5rbZw17319LGRiUN9+2xRay
+	k4WuqQdJj2+njaRgB2GyfsTRkoDwaUwY9r4WcpXh9m5Bt0zOQVXW7ohE
+X-Gm-Gg: AZFdTZeg6VhpLKax2iPIotoILEpSCjTvFqrnrJHH6+ih4Th2CNklcD51uUX9Z+eW9pB
+	v5v72HarBuuVT0SOiuKMXnX4vwSvjNhifE54g8OSATjf+kj9vEo15jZoH1rFV08Yt30kUxCTGlI
+	AyqyVmZJloehADOGATH1Rp2leBrZqp5g374zlV48qyLbS0aftyvYF1IisyhCiLawEmREg0GGJ/8
+	DPVzHA5g6qFyp8Qe+PtrgTPDFqA1tEFvn5ycympFn0PbZaWX9m7fMEcMGAdh0369Gz3OHgUQknW
+	XxisKEfV4oDIUAsFs7OFVil1YSabAltF9wIQ4MSDyoFuNmiyRGrE2J1zOIaSl6YITLCrNKeBPvf
+	JWr4sg1Zv3YCnHwWDxNYsuU+PnaVCDwTHHu/XXZCjTGhhu6Cosa0rhmc9+tWmWwd75Fj3MWmJ+4
+	gQ/wC/C+inLDtjlexwgTBaw6nKb+FX7JnwGPgsKO5RkekhrqOysYDvd3qOcmZTi9oIQTGUvzw3Q
+	99XAsizngs4/t8c1vdGEepvdPDqwvIB/0/ufqL7BmSfWeFfM1A5BEJh6O5HIHAkD+lIjPaZ2Hph
+	b4iQc3ICFAgydV8XyZutS40rbJQ8BirmSUEYFOBdJiyd0UQDqo/4Sw5zGVcq4NRbXXsAHV5NpGx
+	2hQ==
+X-Received: by 2002:a17:902:f684:b0:2f5:9ff9:5c57 with SMTP id d9443c01a7336-2f7722fd2d4mr203833435ad.27.1798600795464;
+        Tue, 29 Dec 2026 19:19:55 -0800 (PST)
+Received: from lima-ubuntu.hz.ali.com ([47.246.98.220])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a1a0120sm217984105ad.2.2026.12.29.19.19.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 19:19:54 -0800 (PST)
+From: Qing Wang <wangqing7171@gmail.com>
+To: luogengkun2@huawei.com,
+	peterz@infradead.org
+Cc: bsegall@google.com,
+	dietmar.eggemann@arm.com,
+	jamessawyer@outlook.com,
+	juri.lelli@redhat.com,
+	kprateek.nayak@amd.com,
+	linux-kernel@vger.kernel.org,
+	mgorman@suse.de,
+	mingo@redhat.com,
+	rostedt@goodmis.org,
+	tim.c.chen@linux.intel.com,
+	vincent.guittot@linaro.org,
+	vschneid@redhat.com,
+	wangqing7171@gmail.com,
+	yu.c.chen@intel.com
+Subject: Re: [PATCH] sched/cache: Avoid redundant per-CPU initialization in mm_init_sched()
+Date: Wed, 30 Dec 2026 11:19:44 +0800
+Message-Id: <20261230031944.360743-1-wangqing7171@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <73fa59e2-16b2-4273-acba-eafe90392805@huawei.com>
+References: <73fa59e2-16b2-4273-acba-eafe90392805@huawei.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,90 +111,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
- libaokun@linux.alibaba.com, Jan Kara <jack@suse.cz>,
- Ojaswin Mujoo <ojaswin@linux.ibm.com>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Zhang Yi <yi.zhang@huawei.com>, Wang Shilong <wangshilong1991@gmail.com>,
- linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, pdaejun@gmail.com,
- stable@vger.kernel.org
-Subject: Re: [PATCH] ext4: fix setting the corrupted flags of a block group
-To: daejun7.park@samsung.com
-References: <20261225-mb-corrupt-bit-v1-1-f725725e9fa1@samsung.com>
-Content-Language: en-US
-From: Baokun Li <baokun.li@linux.dev>
-In-Reply-To: <20261225-mb-corrupt-bit-v1-1-f725725e9fa1@samsung.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 2026/12/25 07:30, Daejun Park via B4 Relay wrote:
-> From: Daejun Park <daejun7.park@samsung.com>
+On Tue, 29 Dec 2026 at 10:24, Luo Gengkun <luogengkun2@huawei.com> wrote:
+> > +	cpu = cpumask_last(cpu_possible_mask);
+> >   	raw_spin_lock_init(&grp->lock);
+> > -	grp->epoch = epoch;
+> > +	grp->epoch = READ_ONCE(cpu_rq(cpu)->cpu_epoch);
 > 
-> ext4_mark_group_bitmap_corrupted() sets its flags in bb_state with
-> ext4_test_and_set_bit(), which is meant for on-disk bitmaps. All other
-> users of bb_state use the native helpers, such as test_bit().
+> Hi Qing,
 > 
-> On big-endian it sets a bit that no check reads. For example, ext4 keeps
-> allocating from a group in which it has found a double free.
+> Using the last possible CPU's epoch for grp->epoch doesn't seem very
+> meaningful here. Would it be better to just use raw_smp_processor_id()
+> instead?
 > 
-> On most architectures ext4_test_and_set_bit() is not atomic either. Two
-> tasks can both subtract the free count of the same group. Commit
-> 9af0b3d12577 ("ext4: fix race when setting the bitmap corrupted flag")
-> was meant to prevent this. The helper can also undo a concurrent change
-> of another flag, such as EXT4_GROUP_INFO_NEED_INIT_BIT.
+> grp->epoch = READ_ONCE(cpu_rq(raw_smp_processor_id())->cpu_epoch);
 > 
-> Use test_and_set_bit().
+> Thanks,
+> Gengkun
 > 
-> Fixes: 9af0b3d12577 ("ext4: fix race when setting the bitmap corrupted flag")
-> Cc: stable@vger.kernel.org
-> Suggested-by: Zhang Yi <yi.zhang@huawei.com>
-> Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+> >   	grp->cpu = -1;
+> >   	grp->next_scan = jiffies;
 
-Looks good! Feel free to add:
+Hi Gengkun,
 
-Reviewed-by: Baokun Li <libaokun@linux.alibaba.com>
+I used the last possible CPU to preserve the existing initialization
+logic. I don't know why it was done that way either. I think the epoch
+of any possible CPU would work here.
 
-> ---
-> On s390x under QEMU, 12 ext4 KUnit tests fail without this patch and all
-> pass with it. On x86_64 they pass either way. Stress tests on x86_64 with
-> 4 CPUs hit both races without the patch, and neither with it.
-> 
-> Zhang Yi sent the same fix for the free count race in 2018:
-> https://lore.kernel.org/1545297741-49408-1-git-send-email-yi.zhang@huawei.com
-> ---
->  fs/ext4/super.c | 8 ++++----
->  1 file changed, 4 insertions(+), 4 deletions(-)
-> 
-> diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-> index 880f664d6c..434ed50d95 100644
-> --- a/fs/ext4/super.c
-> +++ b/fs/ext4/super.c
-> @@ -1167,16 +1167,16 @@ void ext4_mark_group_bitmap_corrupted(struct super_block *sb,
->  	if (!grp || !gdp)
->  		return;
->  	if (flags & EXT4_GROUP_INFO_BBITMAP_CORRUPT) {
-> -		ret = ext4_test_and_set_bit(EXT4_GROUP_INFO_BBITMAP_CORRUPT_BIT,
-> -					    &grp->bb_state);
-> +		ret = test_and_set_bit(EXT4_GROUP_INFO_BBITMAP_CORRUPT_BIT,
-> +				       &grp->bb_state);
->  		if (!ret)
->  			percpu_counter_sub(&sbi->s_freeclusters_counter,
->  					   grp->bb_free);
->  	}
->  
->  	if (flags & EXT4_GROUP_INFO_IBITMAP_CORRUPT) {
-> -		ret = ext4_test_and_set_bit(EXT4_GROUP_INFO_IBITMAP_CORRUPT_BIT,
-> -					    &grp->bb_state);
-> +		ret = test_and_set_bit(EXT4_GROUP_INFO_IBITMAP_CORRUPT_BIT,
-> +				       &grp->bb_state);
->  		if (!ret && gdp) {
->  			int count;
->  
-> 
-> ---
-> base-commit: aceadbccd428fb8e6593b27a3091d961f80225d1
-> change-id: 20261224-mb-corrupt-bit-36305d456178
-> 
-> Best regards,
+Peter, could you clarify the original intent?
 
+Cc: Peter Zijlstra (Intel) <peterz@infradead.org>
+
+--
+Best regards,
+Qing
