@@ -1,113 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798591530;
-	b=C6eM6ZhCdaJ9zIASP6FVwuOPSQOGIZefkW4tpi949eMgFkXAWHAXCmE8cQJtLzFyV5vD
-	 ClTT2VUf76SlVVl2CC2W9q4YGTadRfb+nA4ecEuw/ZMgC7K998nKMJCz5VaehRUVKYI/U
-	 bMgEgL+s9LHBaZIj2c4hjaT8Tl1IEZjZqPqYGKjlPl9ppyUBZa7zsQ9uhDkMMLYpEHB40
-	 mhq7jTw6dELb9GGb435nxNymUSdx4VxHnGnYD12eom9qQt5JYgqKw65iI3U/Q0hi9nwcS
-	 Zgw2GEOCywY2zNCxfcBeIH/S/Pdbey3eEyXzsEl2/fBx2bMKZRDtcDZeX25pyuDVXxw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798591530;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=lQ8/KjVGDB46O8fEfIFe5ARUmF8zmBRptwqq4dM8ih4=;
-	b=TNle9RpvKp8BP8bes3D4F5Wfdld4kSjk/i9JI1yhrI6c23ZV53RGY8amIRgFUxFYPREF
-	 vY68vA0du3hYHTZ7gnb7sagKUdQMsueK9nTFqf9WvHv6mhPybEL+eker1htWd1/SzT+1B
-	 U4VH2yVp2aJL8hCm8wkfCg9vXwnGeZ2qDLpRGnrkcoQYuBtTeG9Cb6eb3v13zS/j+wCoZ
-	 si/y1rcMQobwLttZ+I+awEfO8EDBnnSJW1wBDSJ2BXeJ3JZPB5aeiRzDxFZK753jiaBuc
-	 aP1UQnPKpdwqRvf+dPayImLxqlKCeDbcjMtbPZ4LiUci/fdBXh12uAeRmDRfcUwNG4g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bdoATACR;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gYI7MIeP;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798591700;
+	b=Yx7ciOEVDZoS1TYDGYpqXE1KVquE84y0IeHiCExOmURZl+l+gk7jb3nBqLTDeVf6hW6n
+	 xZCh0/av3g8i04WRWfA5DNP7wL+4Zh7fq1sIevihheopqzymTrGIHXA9RrZ8PaRf0fB+M
+	 q/D3OcWBpWshcmSLHPXzg8Ef+5SD06T81r4Y9w9Z/H6aGbSJaNCkxzSTNqKC4xzNtGprM
+	 /KhQh1h92fyzVrglgwDwHixlwd/kYDSGkZkfzz9r6IGmK/Ih4kbzzEvm2c7oQ6hanmpII
+	 TMx6IWgiRoHLg/2CHKF8Sm4QslSVDrWbRuWVjUPu1+RhJwUmJe3+TUXOpF/DMbDjsvA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798591700;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=YDY995LFQrt8RoNP3gChbvN0NvH9ybJxBZ8hVzZ5WlI=;
+	b=NCBkRwED7GKbQAj+Osrzwmv4kPm9qWIbogggP9FU64MGRw35HX3diU2i36s78Bh73VhN
+	 SCdc87iL7UZsgfsE062QpvjOFEwJ+8eJUxpN4LfoV4TGqSmFWUGzR9XmUPS1RrT7bSflQ
+	 vL4qULPgdIxH+pgCnY0yWGA/iHmXNev23ul0Ek/GTc+qTkl65RxiXE/DfVuioW4BEF6b9
+	 yaCVcTsDcaCAmolf5Xp2VifheVqk9ePahgQ0oc2XX+nRaPL0UMsLblKasNa9FglYSS3zC
+	 +NXwX5+6Y3NHIGxxXEQ1evgW+QlRFA21ZAnMz3j0pTfRpabdulFpSj3+PVUldS1NuIQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=grO21PeS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1C82606A335;
+	Wed, 30 Dec 2026 00:48:20 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=grO21PeS
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798591700;
+	b=M+wTABsWpVe8bPBKUeBqV6vzsj6mioTPbL4PoXPB9s649qm8yYcqA6oXEU/2DsJAxcfE
+	 NrI47t7ArIoxeqQGhTEaUR0ANod085AIzsvp7xFP/Yky/Ak6fH0Iei4QHtz7kHhCQa3xz
+	 l5Oiub4O5A6hDN2W4qssB2KOURIBEwZ2uFH5zeyz2HrDCUIiwAc66irDLyFEEx/8ghz1z
+	 Gj9PmJL6pWowwDM3AwR+rJ+OykQzLJS0EWFPzsMldWsomyECD+NePJoeIIR5NTO8ErjZN
+	 FNo+yOmyh8qI62CxZCJ1qh3RwqZt8TRTRIf3dqNfYN+7x75ZiO1boKnkzHTw1YfkWwA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798591700;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=YDY995LFQrt8RoNP3gChbvN0NvH9ybJxBZ8hVzZ5WlI=;
+	b=Q/edAExPlX7WqbDrqOySqMTmdVeb2HVfXq7yOOas9BOxugzJCWnR8uYDiw8IKQz53bRs
+	 RWSunZsYd6fMBAQ9qSFVgiRu/kfqjh4AXmfjEk1iPRUTzE6U8+QlCK6D3jCPM9WJco4UC
+	 6ELkOr1eIEXlbHzfy1g4RWkYA0P1WFZCaCyLLM1lRL8a53jQ07eGYr5s2nvHuoOP7BNY0
+	 XiXVC5u3neKGvZc3dJ8oqfN8Hg7SwrzCY7exwoeuUnnW/c7QVb9b5Owae8WYuUp0LWXpB
+	 X4vh1uctCZBXFeqfQGO8uqY6J1xDk8Zx4aGYTysX6Ms91ggFqoPuLAq6hA8PAy7Gicw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF4D1606A687
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 00:45:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF4D1606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bdoATACR;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gYI7MIeP
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTNb2O92514769
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 00:45:29 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	lQ8/KjVGDB46O8fEfIFe5ARUmF8zmBRptwqq4dM8ih4=; b=bdoATACRStb8GMEg
-	hicuSRitUYGarahMzV7rx2OltGF2hBpZ/RASwiPHFNDdAztOTGwcK5x8YTDlzz9M
-	4nr0Vvy85KJ1vgFlGZusewHUDPkRDG4kQZaHYer+Azi/oRDnENOLX9HIHXbKbG0M
-	bA9MYWUWU/Z31hjc2pHrFdDVqs1YAcxxXTftxDsbqCNjGPfwv/c4W03dwTnnJuv9
-	de7i9nVcS4STk56s42JVo3IphDOAZPfwZTgTmQsJdeQ1zAnF3S73GGFi0cBIpoMA
-	iRgtPG+2A2d2SUnOa84zqfhaPXhccV9eyQm9e8Iv278ChXuxbrT8HlRE3zcx26PU
-	R79A7Q==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjp30qsr-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 00:45:28 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f78875d311so56936375ad.0
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 16:45:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798591528; x=1799196328; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lQ8/KjVGDB46O8fEfIFe5ARUmF8zmBRptwqq4dM8ih4=;
-        b=gYI7MIePtr/QiYDrTJ59RIP4zIf9lZGffmLxaRDAEpL59j5b3pQlLvV073e34ZY2+H
-         iw6LGjJQO7SEqm7h9E5G3H5DjOSFDOejLxyT3+uw00tkwnW/ckaJ8adMVQTkx1D6hmjs
-         Bs/vZyJ2apb+Pm5nKEhhtN+PHjEx0o/1RdaKejPRZfsEH+F2F2nlvoSFkgT87Ivz9ypt
-         tAI8ghnsOKChzFE9vCebBitwXPcJS1iQjoVZERi7GYIPdWEYBGXW9KAjlyPgR99ZOAim
-         K/489hHQhkOySUshaP50A1isgMPva1omviEFTWAUpEBZXlOw1qUEsGkybizThjGBocJA
-         PdOg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798591528; x=1799196328;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lQ8/KjVGDB46O8fEfIFe5ARUmF8zmBRptwqq4dM8ih4=;
-        b=mPpdL2r0sgaV7LHEUyudYgTtJ0WoB1tSMym4rL2IH1R0nmayPRxGOuVWvq18wQoJUc
-         3o4lQLq4w/lmq7Fg5eXDeU3Co7fT9E3oCi0VD46AqG3iokAAPCCu6e24GuBw3fScxpZi
-         EltNpndWVG5A8u/TlOKcGtuUC78WZSy/rgY69FsnVsaqNs2wU9/CSSyo6TSVpP1wd3Ao
-         Z7Y3i3NaSE7NjAS+0M07xbzTsk5TUg2zgFIHGUk4dGKP25ThzZh9o+q6VmI8BOSvOkkH
-         8rIUGUFkumSl0Hrnq6SrBr05yxIM9tp5us7mcjii2+RORG/oXmS+hriuxSLi3Loca8NM
-         6pHA==
-X-Forwarded-Encrypted: i=1; AL+hErEtzNgz1PfwV8/j1mCmZz2yy6mHXn/2SKa7uHBT6FYydlbTZP/yMmAzO/52QJSlaVIfsG2wabeWCkv99uY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE9WwUlklB3YOtBRcY0fnK8mZbq5d72ZMw8gMEono9vGmj5IRcP
-	rIN89Vg0uVwA6+NuQ3uV0hww5AwpnmPPV2E9FlUAEs5lOuNl4nNIMkF2gbh6qLmMt0oJ1EMz7wx
-	78DWxRU8oHmMbdcWqmDpY+O4hVMbpc8Vjs8iZBziUUytPsmDcmJmbBboysWXos0gvZnno074JAw
-	==
-X-Gm-Gg: AZFdTZftEDJLY/KwKv8NTm7U+2M5UihNXXgkuMsj4hYq0ChxGhsg2Ehcgbfz41sz0LS
-	28A2kXWb9tJdLoi8So5Kzlisa+6+GVTymVUjaG2VJ+txl2D1KTHJRtQMuu+AqA554Te6zYYIUJN
-	Xc0E+zRgJlS/csJWjUdpzyi/GpuIcIDW9SOv/NZojQ9HyA3llNYINYrjaLEsIIatamgS0zltx6K
-	f7qsM9sGBSHG+O5KSW5NWRUQvgXIjkD+HRTKTXLu6mZaHCT2m2een6LqZHtMjDhxhdFymQzDDpU
-	F1teVVC7QQwRkifA7mqZVdEfDPCFoIIpHXXyfj2q3LSdDMnE7bVRf3DVHGRl/F22nKFrKuwXK0D
-	61OqwzqtFFWLPzHOetYkUTMGVNZQ19ctUaNHxCIApdUZwVTs8B9EAuI77evxybbESpLNneZuuOg
-	QLHHpn8e1z7wO26dckGZRjv2VUEFnI0p35liZ8zj3oUIdAjEH+KTmrMZk=
-X-Received: by 2002:a17:90b:4d84:b0:3bb:c3bb:ce02 with SMTP id 98e67ed59e1d1-3bbc3bbd4famr19114530a91.8.1798591528089;
-        Tue, 29 Dec 2026 16:45:28 -0800 (PST)
-X-Received: by 2002:a17:90b:4d84:b0:3bb:c3bb:ce02 with SMTP id 98e67ed59e1d1-3bbc3bbd4famr19114506a91.8.1798591527435;
-        Tue, 29 Dec 2026 16:45:27 -0800 (PST)
-Received: from ?IPV6:2406:2d40:1b46:8208:1ee8:14fd:283e:2e64? ([2406:2d40:1b46:8208:1ee8:14fd:283e:2e64])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6fb3441asm50843561a91.5.2026.12.29.16.45.24
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 16:45:27 -0800 (PST)
-Message-ID: <47444205-b5e4-4843-a007-ff755c0ce134@oss.qualcomm.com>
-Date: Wed, 30 Dec 2026 11:45:21 +1100
+	by smtp.kernel.org (Postfix) with ESMTPS id 1BD5E1F000DA;
+	Wed, 30 Dec 2026 00:48:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798591700;
+	bh=YDY995LFQrt8RoNP3gChbvN0NvH9ybJxBZ8hVzZ5WlI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=grO21PeSJ6CHLNKoX2UYy2fBvoZjuPwQVFVDnnlbbvfbrt7m1qqVw69++1Y82nvLw
+	 YPehNgblA3EqSYrGTxjdz+1Az9ItfpDpeZjaqvC1UBVCHRHmlVYCjprqnQ0NQMcmLm
+	 4tWJgxirS9TMA5bSlZuVa0SNhx5UFSvv6Pb51oUWr7ABN0O/c2tuSCoCqGcxaQWKUI
+	 iyQeCL6wj+luA8oiaoiDvwyEe/Ar2XvInus33zMIfswR4hh2drCtdS6YiavJxZOeD6
+	 ZpuiyagypbBDWxj/lhjEiUo7GAQ5t93yHOtfwdVq08zr4VuvqfYODx8sjunlSKrWVk
+	 qPoxlzmV7+roQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9DEF358918;
+	Wed, 30 Dec 2026 00:48:19 +0000 (UTC)
+From: Vitaly Babiy via B4 Relay <devnull+vbabiy86.gmail.com@kernel.org>
+Date: Tue, 29 Dec 2026 19:48:20 -0500
+Subject: [PATCH 1/3] ALSA: usb-audio: snap implausible feedback to the last
+ accepted rate
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,119 +83,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] tee: qcomtee: user: reject a response to a release
- request
-To: Hungyu Lin <dennylin0707@gmail.com>, Jens Wiklander <jenswi@kernel.org>
-Cc: Sumit Garg <sumit.garg@kernel.org>, linux-arm-msm@vger.kernel.org,
-        op-tee@lists.trustedfirmware.org, linux-kernel@vger.kernel.org
-References: <20261226000750.58504-1-dennylin0707@gmail.com>
-Content-Language: en-US
-From: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>
-In-Reply-To: <20261226000750.58504-1-dennylin0707@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-d90-feedback-v1-1-5733c06a71b6@gmail.com>
+References: <20261229-d90-feedback-v1-0-5733c06a71b6@gmail.com>
+In-Reply-To: <20261229-d90-feedback-v1-0-5733c06a71b6@gmail.com>
+To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
+Cc: linux-sound@vger.kernel.org, Dimitri Wegner <d@zerovolt.org>, 
+ linux-kernel@vger.kernel.org, Vitaly Babiy <vbabiy86@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798591699; l=2280;
+ i=vbabiy86@gmail.com; s=d90; h=from:subject:message-id;
+ bh=9zrxSfVA0nvuj9aOIwwAMGSipjhH8wL06U0e0sVppc4=;
+ b=rl38SFA5gTUPkMiZl4apdtN2RZ8zsYrh+aVRT8yHgNo64pbOSUm7CNrzODA/2LNmXiuomzJ/8
+ 2P0sjk1WXwhCtG0BRj175mK95J0vHWk+gg9C38u4Uw/azbFyPvlMDA9
+X-Developer-Key: i=vbabiy86@gmail.com; a=ed25519;
+ pk=C5vwS2dqUOSYoYcu+sm5CIMKNJCGxzm+SJ9z8Y/Ecno=
+X-Endpoint-Received: by B4 Relay for vbabiy86@gmail.com/d90 with
+ auth_id=2050
+X-Original-From: Vitaly Babiy <vbabiy86@gmail.com>
+Reply-To: vbabiy86@gmail.com
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAwMSBTYWx0ZWRfXxEdEhyH6GnNd
- VfS59IoHePtmrtmfYJtM6EDB9+++WDM6MDw5u0tTZ76QJVHZna2JxL1LVIQZN15ORkaqcwv1o0F
- W+xDeCK4I9jZuCR8vAmW0iF54RTPoW5e7saYKsFyvj4gP39/ZzapJ579dM4vbalh5fto6PZu5Al
- QYq2yR7k1CkYUH20hmyNeo/RwgTNQK/v25fPrGfSgZkUdF1VulGOQ6s0tjCAuFZHBW4bbBXFkTE
- yRWjnyGwxWEP5fgijhW5LWhMrScyJF/SHqha4MhnwgQ8cWk2Bgxl2FShJz/lqJWbMOIuv2fMXOC
- SeQJ3jbBDyxDzB/+ohPpjCsHjph6PJ5BES5cCJ+HRu6g2EXpAtl6C7WuQWL81DAXiS0cXH1Abji
- FCdOhEjCUwvUiK6fEcL/upgv49AqQDxUyaHqaIVRpf/HjGYoJpk1W/9B5WhXvSVQ++74h3iul17
- y1nRla9nEm/4bJ2gQ5Q==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAwMSBTYWx0ZWRfX4tzpIRib/HeV
- 16TwugFWo4f/KVVswwlAtnwwIgh0ErAcu0PIQ1zEPgKrWClzUtTfvN0t+qCGMn6GX2QXR0SuyrU
- a72J4DqEBlhiIRhWYs6PaWQqgIF4Zy4=
-X-Proofpoint-ORIG-GUID: asxYcDReb7OA8zTI0xYduhgsSrSOenan
-X-Proofpoint-GUID: asxYcDReb7OA8zTI0xYduhgsSrSOenan
-X-Authority-Analysis: v=2.4 cv=PuQG/AM3 c=1 sm=1 tr=0 ts=6b345428 cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=VwQbUJbxAAAA:8
- a=pGLkceISAAAA:8 a=BjNYZ6Cqun6gM-RNZHgA:9 a=QEXdDO2ut3YA:10
- a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-29_06,2026-12-29_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 lowpriorityscore=0 impostorscore=0 adultscore=0
- priorityscore=1501 phishscore=0 bulkscore=0 clxscore=1015 suspectscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612300001
 
-Hi Hungyu,
+From: Vitaly Babiy <vbabiy86@gmail.com>
 
-On 12/26/2026 11:07 AM, Hungyu Lin wrote:
-> qcomtee_user_object_release() queues a request to tell the supplicant that
-> an object has been released. No one waits for the response, so the
-> completion in this request is never initialized. However,
-> qcomtee_user_object_submit() only looks up the request by its ID and then
-> calls complete() on it. A supplicant that answers a release request with
-> TEE_IOC_SUPPL_SEND while it is still queued makes complete() use the
-> uninitialized completion, which crashes the kernel.
-> 
-> To fix this, return -EINVAL for a release request and leave it in the
-> queue, so that the supplicant can still receive it.
-> 
-> Fixes: d6e290837e50 ("tee: add Qualcomm TEE driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
-> ---
->  drivers/tee/qcomtee/user_obj.c | 5 +++++
->  1 file changed, 5 insertions(+)
-> 
-> diff --git a/drivers/tee/qcomtee/user_obj.c b/drivers/tee/qcomtee/user_obj.c
-> index ff424fc364b5..e5efd8a6afb6 100644
-> --- a/drivers/tee/qcomtee/user_obj.c
-> +++ b/drivers/tee/qcomtee/user_obj.c
-> @@ -671,6 +671,11 @@ int qcomtee_user_object_submit(struct tee_context *ctx,
->  	/* See comments for reqs_lock in qcomtee_user_object_select(). */
->  	guard(mutex)(&ctxdata->reqs_lock);
->  
-> +	/* RELEASE does not require any response. */
-> +	ureq = idr_find(&ctxdata->reqs_idr, req_id);
-> +	if (ureq && ureq->op == QCOMTEE_MSG_OBJECT_OP_RELEASE)
-> +		return -EINVAL;
-> +
->  	ureq = ureq_dequeue(ctxdata, req_id);
->  	if (!ureq)
->  		return -EINVAL;
+snap_fb_quirk replaces implausible feedback with the nominal rate.  A
+device whose real clock differs slightly from nominal then plays at the
+wrong rate for as long as the bogus values last, and with frequent or
+long bursts of them the device's buffer drifts until it glitches.
 
-Thanks for the fix.
+Use ep->freqm instead: the last feedback value that was accepted.  It is
+initialised to the nominal rate when the endpoint is set up, so a device
+that sends bogus feedback before any valid value still gets nominal.
 
-I think it would be more consistent with the request state machine to
-check for `QCOMTEE_REQ_PROCESSING` in `qcomtee_user_object_submit()`:
+Fixes: 0572664718e2 ("ALSA: usb-audio: Add feedback snap quirk for Mayflower ARC AMP")
+Signed-off-by: Vitaly Babiy <vbabiy86@gmail.com>
+---
+ sound/usb/endpoint.c | 5 +++--
+ sound/usb/quirks.c   | 2 +-
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-	ureq = idr_find(&ctxdata->reqs_idr, req_id);
-	if (!ureq || ureq->state != QCOMTEE_REQ_PROCESSING)
-		return -EINVAL;
+diff --git a/sound/usb/endpoint.c b/sound/usb/endpoint.c
+index 02f0049ca..1f6b2cddd 100644
+--- a/sound/usb/endpoint.c
++++ b/sound/usb/endpoint.c
+@@ -1918,13 +1918,14 @@ static void snd_usb_handle_sync_urb(struct snd_usb_endpoint *ep,
+ 		 * Feedback deviates from nominal far beyond what real
+ 		 * clock differences can explain.  This firmware can get
+ 		 * stuck at nominal+1 sample per frame, causing audible
+-		 * pops.  Trust the nominal rate instead.
++		 * pops.  Keep the last accepted rate (nominal until one
++		 * is accepted) instead.
+ 		 */
+ 		dev_warn_ratelimited(&ep->chip->dev->dev,
+ 				     "EP 0x%x: ignoring implausible feedback 0x%x.%04x (nominal 0x%x.%04x)\n",
+ 				     ep->ep_num, f >> 16, f & 0xffff,
+ 				     ep->freqn >> 16, ep->freqn & 0xffff);
+-		f = ep->freqn;
++		f = ep->freqm;
+ 	}
+ 
+ 	if (likely(f >= ep->freqn - ep->freqn / 8 && f <= ep->freqmax)) {
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index 0b325ea56..23b79cbb9 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2210,7 +2210,7 @@ void snd_usb_endpoint_start_quirk(struct snd_usb_endpoint *ep)
+ 	 * Mayflower ARC AMP DAC (MAG Technology USB front-end): the
+ 	 * feedback can get stuck at nominal+1 sample per frame, causing
+ 	 * pops every 1-2 sec until stream restart.  Snap implausible
+-	 * feedback to nominal.
++	 * feedback to the last accepted rate.
+ 	 */
+ 	if (ep->chip->usb_id == USB_ID(0x0493, 0x4170) &&
+ 	    ep->type == SND_USB_ENDPOINT_TYPE_SYNC)
 
-This would also prevent the supplicant from submitting a response to a
-request it has not yet picked up.
+-- 
+2.98.0
 
-For this to work, we need to dequeue the RELEASE request before dropping
-`reqs_lock` in `qcomtee_user_object_select()`. How about moving the RELEASE
-handling into the successful path of `qcomtee_cb_params_from_args()`?
-
-	if (ret >= 0) {
-		/* No one is waiting for the response. */
-		if (data->op == QCOMTEE_MSG_OBJECT_OP_RELEASE) {
-			ureq_dequeue(ctxdata, data->id);
-			kfree(ureq);
-		}
-
-		data->np = ret;
-		return 0;
-	}
-
-This way, a RELEASE request in `QCOMTEE_REQ_PROCESSING` state is never
-visible to `qcomtee_user_object_submit()`. It also avoids reacquiring
-reqs_lock and gets rid of the goto done_request across the scoped_guard()
-boundary.
-
-What do you think?
-
-Thanks,
-Amir
 
