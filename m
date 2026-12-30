@@ -1,59 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798639464;
-	b=y0KxHjGzS+OS14omMZAGeXFB0DPPMZdhAXJrvs2DWaiVWl3Xxvo4XSKHydOIXFxV+La3
-	 9kHkp3LpImdJSl0fUqnlYg/h3LcZTfY3NmCaLAOukZiltuu5pd/s5YWnuD9TULdfZ7zPh
-	 pjIFE3wvTgOgffU0lvhbCEjMUoJJHJkRAVLi1jOBbWBFK4cU2I1YDv7oR+3Bo1xLdq7Yn
-	 nA1JHOZdMP6W3pzXsE+qXaiNDVFv22FWlubpZfrM52ud3FEOnWFFH2tMvBfEFDfZEJWlm
-	 YfGH6egMnhpPI+jP8bIqc4tuj4bezQ4sQIE2kp9yfvr15OtC/GbUkqOpcR3k3mc5rVA==
+	t=1798639470;
+	b=wOfxlbORW2Has7iKxKc9JgguitoWXQZkzIbIJracTMWCTi6v71fIxVfnbuPLCZNRaQXA
+	 kdN+F4HueVvkR+BYtmxhGlnJ4vAvuxivWasfjuB2U3WNO/D8Eal/v1zHqTA4bJBr3jFBW
+	 ULkG4D/vfCmpVj040DEfLktgOwOlNel4C/kk+DJUM8IQkUGdBKZMwypOS9La3sk+t6Xr1
+	 6gTJRtWixq5IZb42uBxMYammpCozvUuk7NlJAJ/qMojkVE4NRCN4CEcTZcsOdYhhLx9xR
+	 M3JDwOtbHIAZwDu3tf8JpA7ABElh8C38KkZJmGkTqnua4k1P7Ss1sB1Ab5qmE1dBytg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798639464;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=dvexH/7PMa3DA0ROrJJO4QlWx/PbXyYvV6wIgjhcLbI=;
-	b=YHznt/ewr6tRC3Gje3DG9DbS+F65OCcRMMeHjcYcYF0nyIlliALWoy+LJ847xYHECKeQ
-	 BCKyra42jdaRIQoIXWCVIUvDjG8MS/MDRJr3NocEuQ/TrrhQQc+NQ5UxczmU8Ddo3CZTv
-	 Bh7/pEWrkzkm8JA1qGblz7VL6BmUy9LnRir02y7vVSZcc3371DJXJ6IikoN98i/Xo/0zU
-	 gbngKk9zgiWBF8iXC78JfYRHdlU69V42YTq1eXLI6Z+qNHs0eDsOV4SPFAHAX7hWzp7Fu
-	 C7yoOyGEdUUxO6wE7++8mi8kuhKEgDbIOhshjKIhugChhlT899meq3vq1iyvvxt6s7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798639470;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vJJRBBtDoYz3TGtepudMyg2l9hMYEE0EAGZKt+w6Nko=;
+	b=CuHt0Qpsj588yKyLhhLaStCRoePZVe730kFq5RmHUSJpLHbQhRVHemM6ooymI194slYv
+	 X3cHQFbyI2Ufk8dUY/5xMkjl6pj55jcgjSTmn10Dw4O0tm9YzFRiPX4LQXthr4a6QFI83
+	 bsva97ufHB6caSjAQXD33quG3CgOSkM5MNx6wkDdIhw4N+PvTyMj/X8GhqWLz3AKNGZgG
+	 zMXXOlrkyOq48XjSjjb1VRQIme0FGkPK7kXW+kUfIx5Lm5O+sxT+LS52exSJ9a9M8Pkbx
+	 azozzt/agGSZlluKY8P6ZpTnDSX+c93WpAFeSf+UZQpvMsjgk4v61Jw9CBBfk3dFEDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NLtEqw4e;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zjvag8Ku;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FB90606A690;
-	Wed, 30 Dec 2026 14:04:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FB90606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEE0C606A685
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 14:04:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEE0C606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NLtEqw4e
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=dv
-	exH/7PMa3DA0ROrJJO4QlWx/PbXyYvV6wIgjhcLbI=; b=NLtEqw4eMQxdjr3K8p
-	pWIQcOo3G7YzpkSiaclahdPMSzdjfQQfes/tUBc9F0xLxhNgSON8EH/CX3Fd3+iU
-	iUtkL3wroBiq1yTtbTx7KGp8K9pUM/ix/lTwDk0JHyFthtGuZRAQRGNifJn8mlwv
-	HwWuHNCId31QZo+LEDmamKxJ8=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgBHSpREDzVrSf0yOw--.41417S2;
-	Wed, 30 Dec 2026 22:03:49 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: loberman@redhat.com,
-	jmeneghi@redhat.com,
-	James.Bottomley@HansenPartnership.com,
-	mkp@kernel.org
-Cc: linux-scsi@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zjvag8Ku
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so42702975e9.3
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:04:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798639468; x=1799244268; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vJJRBBtDoYz3TGtepudMyg2l9hMYEE0EAGZKt+w6Nko=;
+        b=Zjvag8KuczIo3NxdxpMlcNEFRsy/sFhPwT0bll8rLddTglpD1kSo452ZcKyjnAgZyt
+         00le/dCaTDBkMZQrnQOfmuIYZvBr4OtgM0oAssCrtRaEa01wzgmsldrOP31AvbcMm34s
+         O2GN0d7rfIXqj9AS9MmUYfGufvUzijjIh0m6tVVYVvieEyP2ZceHACYqq91fp9FZ0oAA
+         rV7EzOZsMRtHBzSEtPwgravkTPYt1Izcd3CpEJTAaVVZsagrDgtlE6EOZsB5IbeFpGVJ
+         CjPLu70Xp3SxRP6F4fUp3HPTcjY7PEJh0/oIsRZDl04kCWEf1gP2EYlWgQZExVpmwJTQ
+         FaKQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798639468; x=1799244268;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vJJRBBtDoYz3TGtepudMyg2l9hMYEE0EAGZKt+w6Nko=;
+        b=Z8UGVg4+XdjI6GL0oFLqSzzfE7Qo3fuP/YfnvXKlq+7Cb4XCuV99fipeSn9qDGWPkD
+         KIzkLVbpOIClDna5DRirR03WO0vhFvxbxFVoptXkjq1VRwufV0wRmrdQXBHWdoQKHp1n
+         YkFy0oYcjycZhKSsLyXrqwBLSiK5epdafHwM6wMj6s95ilHc5BMoQRdCTXLMlcjVKLWj
+         8qyHQeUzAGAnznjPlq/WJA1x3qdG6a4ekWNoFd9rPUpJ09d4PxBBB8eqxSm6+hr2GjAv
+         WUr3HY/xbMaDZGKL+ftARo8F2SDz7BLtdO1EpSDF/7tz9TWDnxdcCzBjmcip5tN2r35x
+         aLbw==
+X-Forwarded-Encrypted: i=1; AL+hErFt/D0g3HeO94uUkC8F8lLpBTr5VLv+szoSRRUhY/k8oqe16yvxkg/hQBtpT5SWDwehcCsghQ6dOkkjdmE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFc60PbFFrcm12rozaJuz9UQl1e6reJCo8ej4ZhcT99geUWfE4q
+	lkdPpDP6iT/s3sAHrHt3Vrw3GHSs9t6HBsVCGXU2Z1DInp4YdXlziIND
+X-Gm-Gg: AZFdTZeEFKJuyH8y+1RPkcHORA+WRdVoBh6+/oz9VTmRuwE0LU3aaOQFOQGn7yAIYQO
+	FuS+wM75gv2F7AlfKk7JlAkA65mhNuo5r8P3tINlBkewucdtZm8FyGiVN8sFJMDAOcvmWcugbcC
+	1OUQzcRyR6Zy4IQ8TBjS/ik47QVrRFh8Ld1+DgfVkSZajPLJ8Cr6cGNTDkoYkQ4+kguyWE7FDys
+	bIIzDOH8uQSBJrWXeQ01LkQGTRTDTR857eODz/UZBNHdcXrN4xiClUOetArpuVHjecXq7ejRKJq
+	Ho3C0QvLglKdBK5n6gkcfWkw6yWkJhDk9sj+8WMQxEVH6rO6eCITpizMIo4HJ5Oz8neRwdZ6IQT
+	YmoANT9GqBvXCmU+OMwuwDTT7f5A9njVv9UfiS4ChUdlFC5S+p/NxpE/hl+cBXslaf22Ymsjm9Y
+	2GVYLBder2UZ9XA863Z0vVCS0FA3qX+umwSm82D9Y5ARsVwgr4ZfLRSnRvwOkhRLQXd1VvVtoT4
+	FlJrxM68f5qEFLHWDz639ZoYuoPOVBIyvZ9FQAgxk+Z7gITETZi7xhLs/R2hKU2L2DxP7nQagX5
+	EvLR3uclh0LXlWFj/Scd+yLCRZ+UWg/Ukih3aeiSCw==
+X-Received: by 2002:a05:600c:1d97:b0:4bd:ae52:3308 with SMTP id 5b1f17b1804b1-4bdcf8d69edmr408194755e9.20.1798639468070;
+        Wed, 30 Dec 2026 06:04:28 -0800 (PST)
+Received: from pipa ([109.166.136.56])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4aee05fsm598063475e9.4.2026.12.30.06.04.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 06:04:27 -0800 (PST)
+From: Illia Novikov <illania22@gmail.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Arec Kao <arec.kao@intel.com>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] scsi: st: validate EOM sense residual against transfer blocks
-Date: Wed, 30 Dec 2026 22:03:48 +0800
-Message-ID: <20261230140348.2653192-1-junlin_0118@163.com>
-X-Mailer: git-send-email 2.43.0
+	Illia Novikov <illania22@gmail.com>
+Subject: [PATCH 0/3] media: ov13b10: Add DT support and enable on Xiaomi Pad 6
+Date: Wed, 30 Dec 2026 14:04:04 +0000
+Message-ID: <20261230140407.72041-1-illania22@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,58 +106,24 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgBHSpREDzVrSf0yOw--.41417S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Cw1UAw1fXw13Xr1fWw4Uurg_yoW8Zw1kp3
-	9xK3yYya98Ka4vyF17Ga13XFyay3s8tFy2gr15Wa45Za4DJry3uw1kKay2qa43GrZ7try2
-	gFsrWF9Y9F4qkaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jNUUbUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC9wX8kGs1D0UUsgAA3s
 
-In st_write(), when WRITE(6) returns SENSE_EOM with remainder_valid
-set, cmdstatp->uremainder64 is cast to int without checking it against
-blks.
+This series adds DT bindings and OF match support for the OmniVision
+OV13B10 sensor and enables it on the Xiaomi Pad 6 (sm8250-xiaomi-pipa).
 
-In variable-block mode (STp->block_size == 0), blks == transfer ==
-do_count. A buggy or malicious target returning uremainder64 > do_count
-makes undone exceed do_count and enter the fixed-block EOT retry branch.
-That branch passes negative (transfer - undone) to move_buffer_data()
-(out-of-bounds memmove()) and then divides by STp->block_size == 0
-(kernel panic). Narrowing uremainder64 to int or multiplying by
-STp->block_size without an upper bound can also overflow byte counts.
+Based on earlier downstream pipa DTS work by Armandas Kvietkus (rmux).
+Tested on Xiaomi Pad 6.
 
-Require cmdstatp->uremainder64 <= blks before entering SENSE_EOM
-residual handling. Fall back to -EIO on invalid residuals. Because blks
-equals do_count in variable-block mode and transfer / block_size in
-fixed-block mode, this blocks both the negative offset and division by
-zero.
+Illia Novikov (3):
+  media: dt-bindings: Add OmniVision OV13B10 sensor
+  media: i2c: ov13b10: add OF match support
+  arm64: dts: qcom: sm8250-xiaomi-pipa: add ov13b10 camera node
 
-Found by LLM-assisted static analysis.
-Compile-tested only on x86_64; not tested on real hardware.
+ .../bindings/media/i2c/ovti,ov13b10.yaml      | 125 ++++++++++++++++++
+ .../boot/dts/qcom/sm8250-xiaomi-pipa.dts      |  86 +++++++++++-
+ drivers/media/i2c/ov13b10.c                   |   9 ++
+ 3 files changed, 219 insertions(+), 1 deletion(-)
+ create mode 100644 Documentation/devicetree/bindings/media/i2c/ovti,ov13b10.yaml
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Junlin Li <junlin_0118@163.com>
----
- drivers/scsi/st.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/scsi/st.c b/drivers/scsi/st.c
-index e9d41e3cc2dd..018ef7b43e19 100644
---- a/drivers/scsi/st.c
-+++ b/drivers/scsi/st.c
-@@ -1825,7 +1825,10 @@ st_write(struct file *filp, const char __user *buf, size_t count, loff_t * ppos)
- 			struct st_cmdstatus *cmdstatp = &STp->buffer->cmdstat;
- 
- 			DEBC_printk(STp, "Error on write:\n");
--			if (cmdstatp->have_sense && (cmdstatp->flags & SENSE_EOM)) {
-+			if (cmdstatp->have_sense &&
-+			    (cmdstatp->flags & SENSE_EOM) &&
-+			    (!cmdstatp->remainder_valid ||
-+			     cmdstatp->uremainder64 <= blks)) {
- 				scode = cmdstatp->sense_hdr.sense_key;
- 				if (cmdstatp->remainder_valid)
- 					undone = (int)cmdstatp->uremainder64;
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
-2.54.0 (Apple Git-157)
+2.98.0
 
