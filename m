@@ -1,77 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.16.19.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798641594;
-	b=emtrbcrwv/miwBvMJJs7rKmYSYg9dp4TzulFXiE/C20hU/Z4sSuKACCc7JmnYWn7iIfI
-	 B1P7hsXjEu7hapg6Kwn62aWw6mrvmF0BZCN6XUSNWMPYsfIRg47M4BkEjizJAt5ldPSzF
-	 W4QU2pjcgOz7WV2kEoW1zZ+VHTb3wy0g9gRTREsV2zIXEYmyYMiNbg4RMP+14GSJkaMxw
-	 vngQjOD3MceAWTPoFU6g952o+WueMNxB/7ZMVo0/Ei1QE9RGXIbNg+A9xkxPoxYXSlEtB
-	 g4/k/yRofYtMG4LZ5fhAfy8ZIw7wvj/5Amajsm8naPwbozezJMvq845udRpgWTGqj6Q==
+	t=1798641595;
+	b=nA/G+dCPByQxzbj31HY1IWSXb9Y+kOT/fIVWJ1CMZxYPLGrF+hrIxZ9hMPFiitJOcpsO
+	 HwxuHWtllI6F5w7XYqEdpcQ3NwXTW/tBqIAgvMayRuI6/PV5JhXpssoFWKZwFB97GTK2V
+	 7nW9idNZfjJPU0PbuKjdF+TcJ3ryk6JFUlQDsAd8t31YoNBc4zMaRXvum5urxPZ1gth3i
+	 jqkHqsyAMWykUKDSF5mW4eQzU3D1Y+f2yfYsy7SnYO0Ncx7eilFChESRK6e+n/HU0s31B
+	 UOMPTsyA9FycDOrADUCVcR7nfa0aXjF5rekzx2PnuMy/aO5QaAv7mTYrJH79LnQ4AQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798641594;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=SAIfDpWZmBLJ1xrpzP0rURDn3wIMTUpPueVGMzXqOEo=;
-	b=LkAdBAuubnuEhC6Nm3z8L5gH47O/ewFf3/N6ycj9Bh5K3+DUxyHUxxmCQrxcsgJwkc4P
-	 YTJDlREAzMtRYniD4ni6YyljijY5uK0+5rfKYh/RQK7qTiwSTQaFONUkeG0VL09SZUOg/
-	 wesLr+4cuZdcCXlK3G49S7wAlXHDgs2DhX1Hv9NkOee0evz/rS8UW0QcCjHyeQi+L8ORb
-	 pqoOwQEQu40icEilEQHMKKXLxvgqbvwoavsydKkiM6ihNTShUlLE6/SyYCBKymmG5Ajgy
-	 jM3WB4nu3+kFENkZ8X4zyL+T73CXgSrKlEPAc9YkYxEhqVVw+K1okj9ZM+nT+NM9d8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798641595;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding:From:To:Cc:Subject:In-Reply-To:References:
+	 Content-Type:X-Last-TLS-Session-Version;
+	bh=8TfZWJFoVMJYpGEZ2X/kQ5UYYXXzW8iOT8WoxSkFbK0=;
+	b=p9yPkkTxChH9O58MzpO18ZR6wQAL1Xo5OryrV1TQxwYrB5GQHI+qOP94UqJwOwcpPcVT
+	 RsXUgg3O5BjjVwtBFpwj3EefLvQF7FLGTazJeZk1+SA8/WcmoCV3UynbS4C5WJw5znTvQ
+	 t0thMoWPOrHzZeZVR5U171jHI/ai1j9+o/Wh7Re9eylvcQhyzAs3SEoudm0ORoZeeUSyw
+	 2LSV/JgQZmzvroh6JmnpEsssw4RK+SWWGeW/9qkuBVcjFeSEORlAk0orUvehs8NrmbOgH
+	 GZSiBM1bvVO2TLkuIoBzYesUhdjBPzuie9CycOomY2QJSvHQpl10j32l87rjOZZB+Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=szelinsky.de;
-	spf=pass smtp.mailfrom=szelinsky.de;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=hMOaciDv;
-	arc=none smtp.remote-ip=85.214.127.56
-Received: from szelinsky.de (szelinsky.de [85.214.127.56])
+	dmarc=pass header.from=uray.io;
+	spf=pass smtp.mailfrom=uray.io;
+	dkim=pass header.d=uray.io header.i=@uray.io header.a=rsa-sha256 header.s=dkim header.b=PG25zaHt;
+	arc=none smtp.remote-ip=81.16.19.15
+Received: from mail.uray.io (mail.uray.io [81.16.19.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29CC6606A31F;
-	Wed, 30 Dec 2026 14:39:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29CC6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09D3D606A685;
+	Wed, 30 Dec 2026 14:39:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09D3D606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=uray.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uray.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=hMOaciDv
-Received: from localhost (localhost [127.0.0.1])
-	by szelinsky.de (Postfix) with ESMTP id A6587E83129;
+	dkim=pass (2048-bit key, unprotected) header.d=uray.io header.i=@uray.io header.a=rsa-sha256 header.s=dkim header.b=PG25zaHt
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1211EA1F66;
 	Wed, 30 Dec 2026 15:39:51 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
-	s=mail; t=1798641591;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SAIfDpWZmBLJ1xrpzP0rURDn3wIMTUpPueVGMzXqOEo=;
-	b=hMOaciDv5/eqVILDh20v7ThUtkPj1s9TwvMlvl6J+PIu4ipHzFvaGwTSXBcpiQL+hH08zX
-	lkr59KQvPDRn8fqytUirT/g3fUll5JOnwy+Z/NRVHsZZZVWtsjhzLdgrJtKfzt9mY681kh
-	qZFHeX1HqnCdXcQIXkBVG8BNG6LfhatxK011JfwIEW0rESBsnmxIZYXIQy8qKs7JRkPPdk
-	EmY8qhReG2n+S41dd/3p6nT2u0ex33H1tGgdzSukQNOjQgNRcp4GjK7L6SmccKFvARorJ4
-	FpkjxzZlQyBG/gc1dIRXjx5rDx4/ICRfk1ZMrcppSB0DnOl9QGS+Fggpw4/5Zw==
-X-Virus-Scanned: Debian amavis at szelinsky.de
-Received: from szelinsky.de ([127.0.0.1])
- by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
- id 0B0XDct4FopJ; Wed, 30 Dec 2026 15:39:51 +0100 (CET)
-Received: from p14sgen5.netbird.selfhosted (dslb-088-070-183-026.088.070.pools.vodafone-ip.de [88.70.183.26])
-	by szelinsky.de (Postfix) with ESMTPSA;
-	Wed, 30 Dec 2026 15:39:51 +0100 (CET)
-From: Carlo Szelinsky <github@szelinsky.de>
-To: netdev-bot+sashiko@kernel.org
-Cc: Oleksij Rempel <o.rempel@pengutronix.de>,
-	Kory Maincent <kory.maincent@bootlin.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v2 1/4] net: pse-pd: pd692x0: check the firmware state in get_pw_limit
-Date: Wed, 30 Dec 2026 15:39:43 +0100
-Message-ID: <20261230143943.1091754-1-github@szelinsky.de>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179854718083.2435140.7088393810085366674@kernel.org>
-References: <179854718083.2435140.7088393810085366674@kernel.org>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uray.io; s=dkim;
+	t=1798641592; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=8TfZWJFoVMJYpGEZ2X/kQ5UYYXXzW8iOT8WoxSkFbK0=;
+	b=PG25zaHtN4Yg/YyzCvmWn1tvpycyD5Ha7qWS9xxUyZDo1NrvSSdNEpq0WOnD0xbGxndQ6B
+	QpCN8nnf9RjTYL2UrSVVbUluILlEgiuMS4QqxYLuNDdcvjNTIWLVXcHPJbCypS8yFzcOZH
+	s2sSfNR51bvpSEM8KFSsPjmPjFBaRViZePEU1hUh/wpvvG6LSeoWIn7VMGqJ+wwY9NyhCp
+	aCXjIUqmyieRMsL3GziBIiazH15083AoLFpKx0MTSITY9Rsi1xEmDU5ixC2iuS0s0kptpk
+	/18Vqk3Hk8R4H87MHgLJC1MshmFfcFl6V55swAd5GT9awvTEypdgylKZSGQWvg==
+Date: Wed, 30 Dec 2026 14:39:51 +0000
+Message-ID: <179864159135.270552.9106120588161656140@uray.io>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,40 +56,58 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+From: Michael Uray <code@uray.io>
+To: Nicolas Thibert <nithibert@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Heiko Schocher <hs@denx.de>,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v5 0/2] serial: 8250_of: set UART_CAP_NOTEMT for the RS485 emulation
+In-Reply-To: <20261230083304.1393-1-nithibert@gmail.com>
+References: <20261229141946.941129-1-nithibert@gmail.com>
+ <179856777125.3973996.965430780445936474@uray.io>
+ <20261230083304.1393-1-nithibert@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Tue, 29 Dec 2026 12:26:20 +0000, netdev-bot+sashiko@kernel.org wrote:
-> Can a firmware update still start right after this check in
-> pd692x0_pi_get_pw_limit() passes?
+Hi Nicolas,
 
-Yes. Patch 3 fixes it, as the commit message says.
+Thanks, that helped. I was wrong to blame the board for most of the
+misses. All tests below ran on 6.12.112 with v5 at 57600 8N1, with a
+180 ms deadline.
 
-> This is a pre-existing issue, but can fw_state get stuck at
-> PD692X0_FW_PREPARE when pd692x0_fw_prepare() in drivers/net/pse-pd/pd692x0.c
-> fails early?
+Against the original controller, 21 of 12,000 requests missed the
+deadline: 12 of 6,000 with normal scheduling and 9 of 6,000 with
+chrt -f 50. 17 of them were timeouts or partial reads on a 28 s
+cycle, and for those a passive USB receiver also saw the reply late,
+after 176 to 208 ms. This points to slow controller replies.
 
-Yes. Patch 4 fixes it.
+I then replaced the controller with a USB RS485 adapter answering
+from another router. 4 of 12,000 requests failed, without the 28 s
+cycle:
+- two timeouts, with tcdrain() on the board taking 212 ms (normal)
+  and 269 ms (chrt -f 50)
+- one complete but late read after 272 ms (chrt -f 50)
+- one reply with a wrong length and CRC, cause unknown
 
-> This isn't a bug introduced by this patch, but should the err_out path of
-> pd692x0_fw_prepare() in drivers/net/pse-pd/pd692x0.c look at the result of
-> pd692x0_fw_reset()?
+So the board still has rare delays of its own, and chrt -f 50 did not
+remove them. On a tracing build, the kernel woke a FIFO 50 task but
+did not schedule it for 206 to 266 ms in six cases. Timer interrupts
+continued. I reproduced this by reading uncached SquashFS data.
+The stack showed XZ decompression. During one such read, I saw a
+276 ms gap between UART reads. No such gap occurred on a cache hit.
 
-Yes. This was there before, but v3 uses the same rule as for the
-download command. If the reset fails, the ops stay blocked.
+DE goes low, high, low when RS485 is disabled and enabled again. I
+could not verify how /RE is wired. The extra bytes are c0 00, with
+either peer. An immediate tcflush(TCIFLUSH) did not remove them
+(30 of 30). After waiting 5 ms and then flushing, only the 00 was
+left (30 of 30). As you wrote, this path does not depend on v5.
 
-> This is a pre-existing issue, but can pd692x0_fw_prepare() in
-> drivers/net/pse-pd/pd692x0.c discard a cancel request that userspace saw
-> succeed?
-[...]
-> This isn't a bug introduced by this patch, but what happens in
-> pd692x0_setup_pi_matrix() in drivers/net/pse-pd/pd692x0.c when the driver
-> probes with fw_state set to PD692X0_FW_BROKEN or PD692X0_FW_NEED_UPDATE and
-> cfg_saved is false?
-[...]
-> This isn't a bug introduced by this patch, but can pd692x0_sendrecv_msg() in
-> drivers/net/pse-pd/pd692x0.c return 0 here when the controller never answered
-> the request?
+I tested v5 on a GL-X300B with 6.12.112 and 6.18.68.
 
-These bugs were there before this series, and it does not change them.
-I will look at each one separately.
+Tested-by: Michael Uray <code@uray.io>
 
-Carlo
+An LLM assisted with the tests, the analysis and this reply.
+
+Thanks,
+Michael
