@@ -1,65 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798641229;
-	b=CXMZf8X1LC6ehMIQqyVYujKUu/P2OIv5x4hhzOlvS3rH1eqcV+u6GwnYpmPS/Izn6mtQ
-	 MjimLid1VcoIe3YlK45TTBypxpLxZ2xCroAKevIySwW0NIxsbjnsCPe9wMrcW/lBRiPVA
-	 6rUeQWNri6Ned5/yhZAbu6Rw+iH7zTuCIKimPWdODDY+rJE4onuuCqQ2BDPDXMz+W2TIr
-	 5hBxC9dmhE6UzbP0zvcIlhQ/48mLIPYdROK57FR/FgtG/U7Wu+RlJFX/ktU1cwpzLXhik
-	 rYMEiuMt8F181Rv8MHaz7Y12Cmm3IRL0Jx7Qb/vi2hbT7tEm7S02Dun+sV0iUEXtXYg==
+	t=1798641556;
+	b=xgWUZ1r77c/JCFzX3pJ3pBJ4mcFpXTr2EEfPfqLYtzfFQ8/9QINZT+hS6yiqHLl1m4XH
+	 na82c0/OK5LdT4pJyHvX1D1XFpbiIKvBuJDUXfNKl1DXxRMUFCY9P3Ry/bPMz7OZ/xfCF
+	 OHgV94J0tMtUUqGdSpLQlXc6v+7j6LiEyR3zgTFpnjLouRTq68L83FA+KhY+vj7ZhhDMt
+	 0O27YQrGs5g9UbrfO70R64fQCpwxqiug7h1ggj6BLx2G9+acPUmTqSTBoRSBIRl8y9snl
+	 xgGbkxgXDSSoQvi6fuLqtyCCnlEJGa5r+gOHC8ZxpWol/4SoFWhA811vUbB9Ecwp9Ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798641229;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798641556;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=/taE/wzq3I6DRjuyfzBE8IsWd3uMaPzm5yf56D122j0=;
-	b=2oW9vRAAQccaL5haTlWJMV+ZVRawwYpYLnQfMcFmTnj0FWGbTROgsu4xWkzzq9rkLZw1
-	 avwP7j3sS/uum8dXPZ467KpYTxLsKxgsSF/7H73zjIJ8STIYjh3LEPeP2PTznlCUVXw4V
-	 KQs3hwdSPuGE07LCqnzOhV/wNOrFO/sUqrfYhSB/A1BUy08cWBvcnB2r2r81QEiqAdYv/
-	 SIq+GVxNJWu56H3r8L7wO1K1rq5S8+82W4kaXco6FLMHCJY1UEhysHcGQPiTk1yOylF3w
-	 ndNUQCDhPxomCX2OnwvXebQ3i8EKC098f+R7AL9q+b1tlNquDhrifv6cHHV6ikF2fYw==
+	bh=JbKR9MArLQNTgCTUWW9SOSNxrJFSUGFdlecf7FusPWc=;
+	b=pdlfueht6z9boXAqYh3fO+vzgqtCR7sSjIhT/ybFbRfosmZiL0JqhsuvSq6zorop3M4u
+	 1y/ozleot1rgJ9KXhO1vGwNHRvt1dqQ7ubxUW0T/agSxF4YCAhPY92tF0V2blZFV41YkF
+	 TcYcazpXNB725Xeb3ETigVs7r2Yl4PQZnwm3Lz3AG/g1Lm95nGGEkCAiIbE6ZFJgLAi06
+	 pb8/AEURbwTEc4QVBlcuVZsiqNY8xdt/tVHdu5xPxGNxd8vgNyPzG5Chcx52+tABoIzuh
+	 GjEu1bFGigmzzwzvP+X+IoxYcSlYHeBygq5S7mnKqL6JYsNVHeCn2kDvB1U6TgkzRHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Dt4S06kF;
-	arc=none smtp.remote-ip=115.124.30.112
-Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ompq44GB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 668A8606A31F;
-	Wed, 30 Dec 2026 14:33:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 668A8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8DBF606A31F;
+	Wed, 30 Dec 2026 14:39:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Dt4S06kF
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798641225; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=/taE/wzq3I6DRjuyfzBE8IsWd3uMaPzm5yf56D122j0=;
-	b=Dt4S06kF/DO3AW0Cpu+JZW98ZLhe5uhjdsxulDuI5F685mgVWYsD0JEHI98RX84SzHiDg2k6ivdDLo3RU0AD6RQyR5t5acYjV95mAXkdQcXd/ulQX/jMkqpsedl7Fy/aJHs2S2BA9lcbSEEgRZg2X7LNB1CNggxX5HHEgPuQ0Iw=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R221e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065140142;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=11;SR=0;TI=SMTPD_---0XJ5ecBk_1798641186;
-Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XJ5ecBk_1798641186 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 30 Dec 2026 22:33:44 +0800
-From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-To: ankit.soni@amd.com
-Cc: guanghuifeng@linux.alibaba.com,
-	iommu@lists.linux.dev,
-	joro@8bytes.org,
-	linux-kernel@vger.kernel.org,
-	robin.murphy@arm.com,
-	stable@vger.kernel.org,
-	suravee.suthikulpanit@amd.com,
-	vasant.hegde@amd.com,
-	will@kernel.org,
-	Ankit Soni <Ankit.Soni@amd.com>
-Subject: [PATCH v2] iommu/amd: Flush the full domain ID space in amd_iommu_flush_tlb_all()
-Date: Wed, 30 Dec 2026 22:33:02 +0800
-Message-ID: <20261230143302.201532-1-guanghuifeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.43.7
-In-Reply-To: <7nijfsiogq5qgyodptea4mfkjfgemehk2l7qafies2t7o74i67@xeyxwnxcqost>
-References: <7nijfsiogq5qgyodptea4mfkjfgemehk2l7qafies2t7o74i67@xeyxwnxcqost>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ompq44GB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E839A1F000D9;
+	Wed, 30 Dec 2026 14:39:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798641556;
+	bh=JbKR9MArLQNTgCTUWW9SOSNxrJFSUGFdlecf7FusPWc=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ompq44GBhpB7XhztZamC9BmqshYsqhf1nxHR3TvFleG5fd1MF9e/gzjcQIowsUlwt
+	 S7QQa64TM/QSnxddwHmQI5j7a55w81SCdb4Gk0d4nGhgJCBG5fo3KFGHMQBctMKDcr
+	 7+pCaO/BS4x0Nyj/+igOxh0EaAAR5ecMvGI7mK5Wrft3IV4Te2l9ewwsxM434tpXXL
+	 B043uB3QyXqeSU2NN/a/A/hbEYASiu/ZlKO0tMM9D5dhV2e65uiwyWUNHr16kRiD6C
+	 u6BXR1Gl6FgMvT4OlVhKBUneXmPYucaAu31Xa7VCAnaOv1N7/Lp9A/pKNEEHEVRyWr
+	 JkvcZVROps79w==
+Date: Wed, 30 Dec 2026 14:39:07 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Joshua Crofts <crofts@kernel.org>
+Cc: Matti Vaittinen <mazziesaccount@gmail.com>, Matti Vaittinen
+ <matti.vaittinen@fi.rohmeurope.com>, Matti Vaittinen
+ <matti.vaittinen@linux.dev>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] documentation: iio: Add temperature scale
+Message-ID: <20261230143907.19757f3f@jic23-hlaptop>
+In-Reply-To: <3ae6b477-44bd-48a2-a7e8-50351eed30dd@kernel.org>
+References: <ec8e39723be806468f66b0b9c5ce2adb97d90715.1797318584.git.mazziesaccount@gmail.com>
+	<3ae6b477-44bd-48a2-a7e8-50351eed30dd@kernel.org>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,85 +63,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-last_bdf is the largest DeviceID (BDF) of a PCI segment, but DomainIDs
-are software-assigned 16-bit tags from a global IDA. Commit a3cf6ab35751
-("iommu/amd: Flush upto last_bdf only") applied this DeviceID bound to
-the DomainID loop in amd_iommu_flush_tlb_all(), and iommufd can allocate
-device-less paging domains whose DomainIDs exceed last_bdf.
+On Thu, 17 Dec 2026 12:35:26 +0100
+Joshua Crofts <crofts@kernel.org> wrote:
 
-On IOMMUs without IASup the flush falls back to per-DomainID
-invalidation. A kdump kernel reusing the old device table never
-disables the IOMMU, so its TLB may hold entries for DomainIDs above
-last_bdf that no DTE references (e.g. left by a crash in detach_device()
-between clearing the DTE and flushing the domain). Only those IDs are
-at risk: the loop still sweeps 0..last_bdf, and INVALIDATE_DEVTAB_ENTRY
-does not invalidate translation caches, so orphaned entries survive
-until their DomainID is flushed. If the new kernel reuses such an ID
-for another domain, device DMA could hit stale translations pointing
-to stale physical pages, risking memory corruption or cross-domain
-data leakage.
+> On 15-Dec-26 8:11, Matti Vaittinen wrote:
+> > From: Matti Vaittinen <mazziesaccount@gmail.com>
+> > 
+> > While drafting some IIO guide, I noticed the scaling file for raw
+> > temperature values is not listed. This was a bit confusing and for a
+> > second I was thinking that I may have misunderstood something. It is
+> > reasonable to assume, that while I am unique, there may be others who
+> > are somewhat similar, and can thus end up having that second of
+> > confusion as well.
+> > 
+> > Prevent accumulating more confusing seconds and add the missing
+> > temperature scale file to the list of documented files.
+> > 
+> > Ps.
+> > I still have a nagging feeling that maybe there is a reason for omitting
+> > this file, and maybe I missed something. So second of confusion has
+> > already become a good minute of feeling unsure!  
+> 
+> This should probably go under the ---.
+> 
+> Reviewed-by: Joshua Crofts <crofts@kernel.org>
+> 
 
-Restore the full ID space scan, as before the offending commit. The
-sweep runs only on hardware without IASup, during IOMMU init and
-resume; IASup-capable hardware uses a single INVALIDATE_IOMMU_ALL,
-and IVRS tables with DEV_ALL entries already set last_bdf to 0xffff.
-The DTE and IRT flushes keep the last_bdf bound as they are indexed by
-DeviceID. Also fix the stale comment: the function is called during
-IOMMU initialization and resume.
+Applied with a rewritten commit message to just say it's used a lot
+and is missing.  There are probably quite a few of these :(
 
-Fixes: a3cf6ab35751 ("iommu/amd: Flush upto last_bdf only")
-Cc: stable@vger.kernel.org
-Reviewed-by: Ankit Soni <Ankit.Soni@amd.com>
-Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
----
-v1 -> v2: commit message only, no functional/code changes.
-- Explain why only DomainIDs above last_bdf are at risk: the bounded
-  loop still sweeps 0..last_bdf and INVALIDATE_DEVTAB_ENTRY does not
-  invalidate translation caches; also describe the pre-fix risk of
-  stale translations on ID reuse (Ankit Soni)
-- Reword "once per IOMMU init or resume" to "during IOMMU init and
-  resume"; the sweep actually runs twice during init, from
-  early_enable_iommus() and amd_iommu_init_pci(), so "once" was
-  inaccurate (Ankit Soni)
-- Collect Reviewed-by from Ankit Soni
-- Tighten the message wording; git patch-id identical to v1
+Thanks,
 
-v1: https://lore.kernel.org/all/20261221113708.2727944-1-guanghuifeng@linux.alibaba.com/
-
- drivers/iommu/amd/iommu.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
-index 82217d28f12b..66d61e703007 100644
---- a/drivers/iommu/amd/iommu.c
-+++ b/drivers/iommu/amd/iommu.c
-@@ -1530,14 +1530,19 @@ static void amd_iommu_flush_dte_all(struct amd_iommu *iommu)
- 
- /*
-  * This function uses heavy locking and may disable irqs for some time. But
-- * this is no issue because it is only called during resume.
-+ * this is no issue because it is only called during IOMMU initialization and
-+ * resume.
-  */
- static void amd_iommu_flush_tlb_all(struct amd_iommu *iommu)
- {
- 	u32 dom_id;
--	u16 last_bdf = iommu->pci_seg->last_bdf;
- 
--	for (dom_id = 0; dom_id <= last_bdf; ++dom_id) {
-+	/*
-+	 * DomainIDs are allocated independently of DeviceIDs, and a kdump
-+	 * kernel may inherit stale TLB entries for any DomainID, so the
-+	 * entire ID space must be invalidated.
-+	 */
-+	for (dom_id = 0; dom_id < MAX_DOMAIN_ID; ++dom_id) {
- 		struct iommu_cmd cmd;
- 		build_inv_iommu_pages(&cmd, 0, U64_MAX,
- 				      dom_id, IOMMU_NO_PASID,
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
--- 
-2.43.7
-
+Jonathan
