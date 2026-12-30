@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798666018;
-	b=cQ9Qjnc5lDHlc9DTQHPSSB1op2iOi2TdF7ZeHPSk/aV139Xh015xVz/GnLZSDvM+NbQE
-	 SksjWmelEuqrYD2wRG5aKnSc0b6LKSb059fvOBxhgdc1d5k/KlLuZV/USCIJrGIMR6Aav
-	 SvWWyuXW0UZVR2u04fskXbci28mo+Jhd1TQIjLU4yooWb1k9ElV90cIJpskfHsXvwTOdn
-	 UzWk/o4lLououkTkuy3zKPvmLrMQ84oFLJv6RFflPKU8kHf3KQCb03nyZvWtNqCm1u05N
-	 6XwO85ruwNr6bxlPgCcXgG9Gtr5qMJ0bQ4YFyiBhZOYwYpv3grTIsrLUQ0F3WiOQHQQ==
+	t=1798666020;
+	b=b1Xg851LkCaPF8m8XDYqZsPgiyt2ZIRCwCV9z66Rz1lgHu6sd5Jupow3DfuiUo8FK63L
+	 xs1xanwK1MvdCYunLRvBbOaxFIKlTFL8YjbgqOwFQF4jL/40P1mNCcskHcSjih9zzvVCr
+	 IeRDmtRC3fru8S7v7J7YHq2KBFL4c8AwBIcpE+XoRuNRknSS33W0mq770NzWWmqKM5bA+
+	 7tWTJv9wKqbigpPYjRmDP0+yqS7I2aLNBvHnp5ZY5KdRsQzByGopHzki4nfxJyvC3BV5X
+	 /NDLyGAtbFLVJypZFzdBj5DaD4rffn0ybd3PpJCYsx5EIZCcb+uQGjwfty3E3B4gMDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798666018;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798666020;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=MKgsc5azuZBZK8SmWS4X+R5IgVhiZ90YmCfgGlOaeSg=;
-	b=c86JwqSJmDfikRv3CY7rakQzJKLTV3pU7sNUtiMaOcF/W2v2be4VSJQVQjMQMTDWVUgr
-	 3wfXZJMDXkH3ZGJxB4xAQ13nz6CEKwCNHFzIQ7wo6KVLlPcJZ7hZKEMlHj8DmGvP/xU4+
-	 7lGoPj2Iui9bo7FIkr484rfJnmfHWla9nb+G4MXRg4mjDS2kGSVSlV4wY/3gHrUTGasRx
-	 cetTsiPWW4OvWR6kj0Emq7xIJ7n2XfnH4JkDZpHnT8AuPs6OEfSMo9Qv1iIPIC9pGudcf
-	 7yTVPGhKvPWekoOVAsCzGPZ8gISQoiQs+mBedbEnziFqbav9RGdX2i7TiufWoUb6pvw==
+	bh=OdYUSgcWQKpS4ADRsapz/BKjYYVJ78Huz0M5mfJUx3w=;
+	b=r1fEUr4o++F1TUqL0Kko2WRjLMpufKg6emqZUWIn3eqs8B3pD3OBoZFN1axVeV13+K3V
+	 Z5eoqzehIQ1hhYEKV3J/QF0vxdtRMvmWbBWv0hWjLhuqjxfHo5rZAeHH7BwWzrpWxVb8f
+	 cbrPE+ABf4gMM+YFY+y84N9qmdKFddzizQnHW71xngzZ6rQVtZel2S5wypuXkYNRLVLZP
+	 pggOyosSJdzIxcAaNhtNjflrGnSm2K1qyN970yYGlhlR0G25snS1gBKlUkKTVib+gi7bi
+	 oBghJZmLRpIuADn0Ra1fVYTBuj/m40s7oXdwiWFA/J4lWyXlDr8mSfyKNcG4FbPjAqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fOwO1iaX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHoPRJbu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38DDB606A689
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 21:26:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0D2F606A6A0
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 21:26:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fOwO1iaX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70E2A1F000E8;
-	Wed, 30 Dec 2026 21:26:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHoPRJbu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31E3F1F000E4;
+	Wed, 30 Dec 2026 21:26:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798666017;
-	bh=MKgsc5azuZBZK8SmWS4X+R5IgVhiZ90YmCfgGlOaeSg=;
+	s=k20260515; t=1798666019;
+	bh=OdYUSgcWQKpS4ADRsapz/BKjYYVJ78Huz0M5mfJUx3w=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=fOwO1iaXGZesTlcpj7gUyyEoHPYlQ0CUkKgleowHb733ryp3foN2vo6VzW0ZWnKN0
-	 lEAwNwQU3LxL6c5mjwOfXZdnkLDO+45HpskuBrS26CugiybvTP68Q2uY3qVJPc1pWj
-	 zi8qq1Fvw6lnKLG1ikRs+QtP3SWmJ6ieWMHqHS0reFu9BqajaJgdp5z96ugPYqz7kU
-	 VSqzbRtQWzFQy5cPszreJxZ8L88cV78nlsCGUewzYXNJGmKnFX2EfWI/v7Q4sgXy3a
-	 HmDdgNvnm++9e8szvRhH7SLGpVY7H2zI5iq6dBCKXCAloBWWJne7F96aW0wKm2Adug
-	 5m0sK/U124SRQ==
+	b=XHoPRJbuvyH8AyTSRg4hTHIbW7/IPyw9kUqd/TCNhHP91a82acA5evCfVZjeoQSWe
+	 qvEUrBXVbHy+x2M1HMC8fdNnmNJnHukGBRCI9T4MULcHqNlnpaBcyVGZ8QqcGWW++e
+	 02a9qH/ZtV2Q+kw7VJDVGhuZttY8mDeszjoKA1k9HmMAPl811rIi+9ULl3TgHZL1Bt
+	 mVqW9UOT6lsEzSAuIyjKlV4spXgexdFbRxc4fX5tMfj1tq9h9/aJBVPPSg3ScYiFfd
+	 P/XfNke1wNN6CPmXpKFhmFgf7iF/v2ydwogEowW4uuRm7sglCgUuCb08aKw4ZVJDHm
+	 2xhT3fkmAzQhQ==
 From: "Rob Herring (Arm)" <robh@kernel.org>
-Date: Wed, 30 Dec 2026 15:26:18 -0600
-Subject: [PATCH v6 07/20] accel: ethosu: Reject unsupported commands and
- params
+Date: Wed, 30 Dec 2026 15:26:19 -0600
+Subject: [PATCH v6 08/20] accel: ethosu: Validate all feature map tiles
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-ethosu-fixes-v6-7-3251e7b58fc2@kernel.org>
+Message-Id: <20261230-ethosu-fixes-v6-8-3251e7b58fc2@kernel.org>
 References: <20261230-ethosu-fixes-v6-0-3251e7b58fc2@kernel.org>
 In-Reply-To: <20261230-ethosu-fixes-v6-0-3251e7b58fc2@kernel.org>
 To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>, 
@@ -63,184 +62,249 @@ To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>,
 Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.17-dev
 
-The command-stream validator does not model U85 branches, indexed DMA,
-or OFM transposes. A branch can bypass the linear validation state,
-indexed DMA accesses an unchecked index buffer, and a transpose changes
-the feature-map address calculation.
+The command-stream validator checked only the final feature-map
+coordinate. For tiled tensors, this can leave an earlier tile base
+address unchecked even though the operation accesses it.
 
-Reject any unhandled operation commands or out of range registers, as
-well as the reserved DMA stride mode and feature-map formats. Reject
-command-stream IRQs because they can signal job completion before later
-commands finish.
+Check the final coordinate of every tile touched by an operation. Also
+treat U65 feature maps as 2x2 tiled: its precision rounding bits are not
+the U85 storage encoding.
 
 Fixes: 5a5e9c0228e6 ("accel: Add Arm Ethos-U NPU driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
 ---
 v5:
- - Handle undefined pooling and elementwise modes
+ - No changes.
 
 v4:
- - Combine "accel: ethosu: Reject unsupported commands" and "accel:
-   ethosu: Reject reserved command encodings"
- - Move NPU_CMD_CTRL_CMD1 to "accel: ethosu: Track command stream register setup"
- - Rework checks for unknown op cmds and reserved bits
+ - NHCWB16 feature maps may be vertically tiled. Account for tile 0's
+   maximum Y coordinate when calculating the feature map bounds.
+
+v3:
+ - Fix for storage mode 0 intermediate tile calculations
 
 v2:
  - no changes
 ---
- drivers/accel/ethosu/ethosu_device.h |  4 +++
- drivers/accel/ethosu/ethosu_gem.c    | 48 +++++++++++++++++++++++++++++++++++-
- 2 files changed, 51 insertions(+), 1 deletion(-)
+ drivers/accel/ethosu/ethosu_gem.c | 147 ++++++++++++++++++++++++++++++--------
+ 1 file changed, 119 insertions(+), 28 deletions(-)
 
-diff --git a/drivers/accel/ethosu/ethosu_device.h b/drivers/accel/ethosu/ethosu_device.h
-index 7fd9c7439691..1ea7638287f0 100644
---- a/drivers/accel/ethosu/ethosu_device.h
-+++ b/drivers/accel/ethosu/ethosu_device.h
-@@ -86,6 +86,8 @@ struct gen_pool;
- #define PMU_EV_TYPE_CYCLES	0x11
- #define PMU_EV_TYPE_IDLE	0x20
- 
-+#define NPU_DMA_REGION_INDEX_MODE	BIT(11)
-+
- #define NPU_CMD_CTRL_CMD1		BIT(14)
- 
- enum ethosu_cmds {
-@@ -96,6 +98,8 @@ enum ethosu_cmds {
- 	NPU_OP_ELEMENTWISE = 0x6,
- 	NPU_OP_RESIZE = 0x7,	// U85 only
- 	NPU_OP_DMA_START = 0x10,
-+	NPU_OP_DMA_WAIT = 0x11,
-+	NPU_OP_KERNEL_WAIT = 0x12,
- 	NPU_SET_IFM_PAD_TOP = 0x100,
- 	NPU_SET_IFM_PAD_LEFT = 0x101,
- 	NPU_SET_IFM_PAD_RIGHT = 0x102,
 diff --git a/drivers/accel/ethosu/ethosu_gem.c b/drivers/accel/ethosu/ethosu_gem.c
-index 04d73d6378c2..75c7376c6c36 100644
+index 75c7376c6c36..ae2a0ccbdce3 100644
 --- a/drivers/accel/ethosu/ethosu_gem.c
 +++ b/drivers/accel/ethosu/ethosu_gem.c
-@@ -190,6 +190,16 @@ static bool cmd_state_reg_is_set(struct cmd_state *st, u16 cmd)
- 	return reg < NPU_CMD0_REGS && test_bit(reg, st->cmd0);
+@@ -443,6 +443,96 @@ static u64 feat_matrix_length(struct ethosu_device *edev,
+ 	return addr;
  }
  
-+static bool cmd_is_register(u16 cmd)
++static int feat_matrix_check_location(struct ethosu_device *edev,
++				      struct ethosu_validated_cmdstream_info *info,
++				      struct cmd_state *st, struct feat_matrix *fm,
++				      enum feat_matrix_type type, u32 x, u32 y,
++				      u32 c, bool ofm, u64 *max_len)
 +{
-+	u16 reg = cmd & ~NPU_CMD_CTRL_CMD1;
++	u64 len;
 +
-+	if (cmd & NPU_CMD_CTRL_CMD1)
-+		return reg < NPU_CMD1_REGS;
++	len = feat_matrix_length(edev, info, st, fm, type, x, y, c, ofm);
++	if (len == U64_MAX)
++		return -EINVAL;
 +
-+	return cmd >= 0x100 && cmd < NPU_CMD0_REGS;
++	*max_len = max(*max_len, len);
++	return 0;
 +}
 +
- static u64 cmd_to_addr(u32 *cmd)
++static int feat_matrix_size(struct ethosu_device *edev,
++			    struct ethosu_validated_cmdstream_info *info,
++			    struct cmd_state *st, struct feat_matrix *fm,
++			    enum feat_matrix_type type,
++			    u32 x, u32 y, u32 c, bool ofm, u64 *max_len)
++{
++	u32 storage = ethosu_is_u65(edev) ? 0 : fm->precision >> 14;
++	int ret;
++
++	*max_len = 0;
++
++	if (storage == 0) {
++		ret = feat_matrix_check_location(edev, info, st, fm, type, 0, 0,
++						 c, ofm, max_len);
++		if (ret)
++			return ret;
++
++		ret = feat_matrix_check_location(edev, info, st, fm, type,
++						 min(x, (u32)fm->width0),
++						 min(y, (u32)fm->height[0]), c, ofm,
++						 max_len);
++		if (ret)
++			return ret;
++
++		if (fm->width0 < x) {
++			ret = feat_matrix_check_location(edev, info, st, fm, type, x,
++							 min(y, (u32)fm->height[1]), c,
++							 ofm, max_len);
++			if (ret)
++				return ret;
++		}
++
++		if (fm->height[0] < y) {
++			ret = feat_matrix_check_location(edev, info, st, fm, type,
++							 min(x, (u32)fm->width0), y, c,
++							 ofm, max_len);
++			if (ret)
++				return ret;
++		}
++
++		if (fm->width0 < x && fm->height[1] < y)
++			return feat_matrix_check_location(edev, info, st, fm, type,
++							  x, y, c, ofm, max_len);
++
++		return 0;
++	}
++
++	if (storage == 1) {
++		ret = feat_matrix_check_location(edev, info, st, fm, type, x,
++						 min3(y, (u32)fm->height[0],
++						      (u32)fm->height[1]), c, ofm,
++						 max_len);
++		if (ret)
++			return ret;
++		if (fm->height[0] < fm->height[1] && fm->height[1] <= y) {
++			ret = feat_matrix_check_location(edev, info, st, fm, type, x,
++							 fm->height[1], c, ofm,
++							 max_len);
++			if (ret)
++				return ret;
++		}
++		if (fm->height[1] < y) {
++			ret = feat_matrix_check_location(edev, info, st, fm, type, x,
++							 fm->height[1] + 1, c, ofm,
++							 max_len);
++			if (ret)
++				return ret;
++		}
++	}
++
++	return feat_matrix_check_location(edev, info, st, fm, type, x, y, c, ofm,
++					  max_len);
++}
++
+ static int buffer_size(struct ethosu_validated_cmdstream_info *info,
+ 		       struct cmd_state *st, struct buffer *buf, s8 region,
+ 		       u16 region_cmd, u16 base_cmd, u16 length_cmd, bool optional)
+@@ -473,6 +563,7 @@ static int calc_sizes(struct drm_device *ddev,
  {
- 	return (((u64)cmd[0] & 0xff0000) << 16) | cmd[1];
-@@ -658,6 +668,9 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
- 		cmd_state_set_reg(&st, cmd);
+ 	struct ethosu_device *edev = to_ethosu_device(ddev);
+ 	u64 len;
++	int ret;
  
- 		switch (cmd) {
-+		case NPU_OP_DMA_WAIT:
-+		case NPU_OP_KERNEL_WAIT:
-+			break;
- 		case NPU_OP_STOP:
- 			if (i != size / 4 - 1)
- 				return -EINVAL;
-@@ -697,6 +710,8 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
- 				return ret;
- 			break;
- 		case NPU_OP_POOL:
-+			if (param > (ethosu_is_u65(edev) ? 2 : 7))
-+				return -EINVAL;
- 			use_ifm = param != 0x4;  // pooling mode
- 			if (!cmd_state_reg_is_set(&st, NPU_SET_OFM_PRECISION))
- 				return -EINVAL;
-@@ -707,6 +722,19 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
- 				return ret;
- 			break;
- 		case NPU_OP_ELEMENTWISE:
-+			switch (param) {
-+			case 0 ... 9:
-+				break;
-+			case 10 ... 11: /* lsr, div */
-+			case 16 ... 19: /* comparisons */
-+			case 33 ... 36: /* bitwise operations */
-+			case 42: /* and_not */
-+				if (ethosu_is_u65(edev))
-+					return -EINVAL;
-+				break;
-+			default:
-+				return -EINVAL;
-+			}
- 			if (!ethosu_is_u65(edev) &&
- 			    !cmd_state_reg_is_set(&st, NPU_SET_IFM_BROADCAST))
- 				return -EINVAL;
-@@ -751,6 +779,8 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
- 			st.ifm.depth = param;
- 			break;
- 		case NPU_SET_IFM_PRECISION:
-+			if (((param >> 6) & 0x3) > 1)
-+				return -EINVAL;
- 			st.ifm.precision = param;
- 			break;
- 		case NPU_SET_IFM_BROADCAST:
-@@ -794,6 +824,10 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
- 			st.ofm.depth = param;
- 			break;
- 		case NPU_SET_OFM_PRECISION:
-+			if (((param >> 6) & 0x3) > 1)
-+				return -EINVAL;
-+			if (!ethosu_is_u65(edev) && (param & GENMASK(13, 11)))
-+				return -EINVAL;
- 			st.ofm.precision = param;
- 			break;
- 		case NPU_SET_OFM_REGION:
-@@ -828,6 +862,8 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
- 			st.ifm2.broadcast = param;
- 			break;
- 		case NPU_SET_IFM2_PRECISION:
-+			if (((param >> 6) & 0x3) > 1)
-+				return -EINVAL;
- 			st.ifm2.precision = param;
- 			break;
- 		case NPU_SET_IFM2_REGION:
-@@ -902,18 +938,26 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
- 			break;
+ 	if (ifm) {
+ 		/* Only convolution and REDUCE_SUM reduce across input channels. */
+@@ -502,23 +593,22 @@ static int calc_sizes(struct drm_device *ddev,
+ 		if (ifm_height < 0 || ifm_width < 0)
+ 			return -EINVAL;
  
- 		case NPU_SET_DMA0_SRC_REGION:
-+			if (param & NPU_DMA_REGION_INDEX_MODE)
-+				return -EINVAL;
- 			if (param & 0x100)
- 				st.dma.src.region = -1;
- 			else
- 				st.dma.src.region = param & 0x7;
- 			st.dma.src.mode = (param >> 9) & 0x3;
-+			if (st.dma.src.mode == 3)
-+				return -EINVAL;
- 			break;
- 		case NPU_SET_DMA0_DST_REGION:
-+			if (param & NPU_DMA_REGION_INDEX_MODE)
-+				return -EINVAL;
- 			if (param & 0x100)
- 				st.dma.dst.region = -1;
- 			else
- 				st.dma.dst.region = param & 0x7;
- 			st.dma.dst.mode = (param >> 9) & 0x3;
-+			if (st.dma.dst.mode == 3)
-+				return -EINVAL;
- 			break;
- 		case NPU_SET_DMA0_SIZE0:
- 			st.dma.size0 = param;
-@@ -943,7 +987,9 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
- 			st.dma.src.len = st.dma.dst.len = addr;
- 			break;
- 		default:
--			break;
-+			if (cmd_is_register(cmd))
-+				break;
-+			return -EINVAL;
- 		}
+-		len = feat_matrix_length(edev, info, st, &st->ifm,
+-					 FEAT_MATRIX_IFM, ifm_width, ifm_height,
+-					 ifm_depth, false);
++		ret = feat_matrix_size(edev, info, st, &st->ifm, FEAT_MATRIX_IFM,
++			       ifm_width, ifm_height, ifm_depth, false,
++				       &len);
+ 		dev_dbg(ddev->dev, "op %d: IFM:%d:0x%llx-0x%llx\n",
+ 			op, st->ifm.region, st->ifm.base[0], len);
+-		if (len == U64_MAX)
+-			return -EINVAL;
++		if (ret)
++			return ret;
  	}
+ 
+ 	if (ifm2) {
+-		len = feat_matrix_length(edev, info, st, &st->ifm2,
+-					 FEAT_MATRIX_IFM2, st->ifm.depth, 0,
+-					 st->ofm.depth, false);
++		ret = feat_matrix_size(edev, info, st, &st->ifm2, FEAT_MATRIX_IFM2,
++				       st->ifm.depth, 0, st->ofm.depth, false, &len);
+ 		dev_dbg(ddev->dev, "op %d: IFM2:%d:0x%llx-0x%llx\n",
+ 			op, st->ifm2.region, st->ifm2.base[0], len);
+-		if (len == U64_MAX)
+-			return -EINVAL;
++		if (ret)
++			return ret;
+ 	}
+ 
+ 	if (weight) {
+@@ -560,13 +650,13 @@ static int calc_sizes(struct drm_device *ddev,
+ 			return -EINVAL;
+ 	}
+ 
+-	len = feat_matrix_length(edev, info, st, &st->ofm, FEAT_MATRIX_OFM,
+-				 st->ofm.width, st->ofm.height[2], st->ofm.depth,
+-				 true);
++	ret = feat_matrix_size(edev, info, st, &st->ofm, FEAT_MATRIX_OFM,
++			       st->ofm.width, st->ofm.height[2], st->ofm.depth,
++			       true, &len);
+ 	dev_dbg(ddev->dev, "op %d: OFM:%d:0x%llx-0x%llx\n",
+ 		op, st->ofm.region, st->ofm.base[0], len);
+-	if (len == U64_MAX)
+-		return -EINVAL;
++	if (ret)
++		return ret;
+ 	if (!feat_matrix_chained(edev, &st->ofm))
+ 		info->output_region[st->ofm.region] = true;
+ 
+@@ -581,18 +671,19 @@ static int calc_sizes_elemwise(struct drm_device *ddev,
+ 	struct ethosu_device *edev = to_ethosu_device(ddev);
+ 	u32 height, width, depth;
+ 	u64 len;
++	int ret;
+ 
+ 	if (ifm) {
+ 		height = st->ifm.broadcast & 0x1 ? 0 : st->ofm.height[2];
+ 		width = st->ifm.broadcast & 0x2 ? 0 : st->ofm.width;
+ 		depth = st->ifm.broadcast & 0x4 ? 0 : st->ofm.depth;
+ 
+-		len = feat_matrix_length(edev, info, st, &st->ifm,
+-					 FEAT_MATRIX_IFM, width, height, depth, false);
++		ret = feat_matrix_size(edev, info, st, &st->ifm, FEAT_MATRIX_IFM,
++				       width, height, depth, false, &len);
+ 		dev_dbg(ddev->dev, "op %d: IFM:%d:0x%llx-0x%llx\n",
+ 			op, st->ifm.region, st->ifm.base[0], len);
+-		if (len == U64_MAX)
+-			return -EINVAL;
++		if (ret)
++			return ret;
+ 	}
+ 
+ 	if (ifm2) {
+@@ -600,21 +691,21 @@ static int calc_sizes_elemwise(struct drm_device *ddev,
+ 		width = st->ifm2.broadcast & 0x2 ? 0 : st->ofm.width;
+ 		depth = st->ifm2.broadcast & 0x4 ? 0 : st->ofm.depth;
+ 
+-		len = feat_matrix_length(edev, info, st, &st->ifm2,
+-					 FEAT_MATRIX_IFM2, width, height, depth, false);
++		ret = feat_matrix_size(edev, info, st, &st->ifm2, FEAT_MATRIX_IFM2,
++				       width, height, depth, false, &len);
+ 		dev_dbg(ddev->dev, "op %d: IFM2:%d:0x%llx-0x%llx\n",
+ 			op, st->ifm2.region, st->ifm2.base[0], len);
+-		if (len == U64_MAX)
+-			return -EINVAL;
++		if (ret)
++			return ret;
+ 	}
+ 
+-	len = feat_matrix_length(edev, info, st, &st->ofm, FEAT_MATRIX_OFM,
+-				 st->ofm.width, st->ofm.height[2], st->ofm.depth,
+-				 true);
++	ret = feat_matrix_size(edev, info, st, &st->ofm, FEAT_MATRIX_OFM,
++			       st->ofm.width, st->ofm.height[2], st->ofm.depth,
++			       true, &len);
+ 	dev_dbg(ddev->dev, "op %d: OFM:%d:0x%llx-0x%llx\n",
+ 		op, st->ofm.region, st->ofm.base[0], len);
+-	if (len == U64_MAX)
+-		return -EINVAL;
++	if (ret)
++		return ret;
+ 	if (!feat_matrix_chained(edev, &st->ofm))
+ 		info->output_region[st->ofm.region] = true;
  
 
 -- 
