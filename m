@@ -1,97 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798646122;
-	b=naiA0rjdk1IzFbPlGxydf9nKlOSeMVUM9uAKhLcVe18rKtKyUXDwJDXUjP13wTXD9sb+
-	 6jL9hg72BToS7ZLS0NGvbhqyxSld7VpXBYk0s91MKcaTtKvCZz8gTcIFS+wsxRBtbJCXZ
-	 BB+uutyqY4tffCi/Yje3ze9I5ulp0fNA2vQUvAj4x/qRUWbNa2qntqjL7jT9e4dkWDkAx
-	 zag14j8cSb1wOKVwVjOslXYIW1xEjbg9EgT5r+teMBhFx06lnOGwqLFCv3yMBCujzaBHF
-	 n6pMc3zA1k4LTB9J5FXgRRpVSCCc3KEuYF/jHEmGON8nHLr4vrQguTQAo/bYIMI7+qQ==
+	t=1798646136;
+	b=G6sL5nr8xn89mpyqpVRRNKUiqyKzUhe2UXqVjVNtwrfpH0y293IqtRJiAqiwVFo4BDhC
+	 k+lciGieHh/AJyJhoir2LlhYe7agd99NaLF8CSpjNUZ6W8F1oft3WOgQ8mXDoHyievgU6
+	 07wmxiBtLX5ss814hl1X/SNzyPjZ+h4ucnCYOuYEJwuwFbwVOwGTgL1EIf6DMU7vLbK/9
+	 vw1DFgMSmNvGQeUhmy4SBifsULBsuBDbJ5VMpiynW6lVA5KUiuIWYbarAjcEAnGgJlhGL
+	 HCPlEudvWPDu2rx/Wf1KfYemBmt9VSqVPRV39JopZbiDNSs2VgpsFN3zZNrazT3yy1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798646122;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798646136;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=AIZzsHjXL1JE+Ukqli022WZWB9QmWSZkiComD9+cR/c=;
-	b=STuIcHYy1LrTj/YjiYaBy6jUn0E8MoF4BSfmiforPHFm2s8GIR+PKxS2rTsGLnyRGuq6
-	 JVX+vwvQAi8BfucZ0EWzKOlkYE03IV9NTX4tt+Pgl04gNn2ZKsZj0ttlxtnMWHwPvjHEu
-	 I1L4FAPoca03ccNZMIBrkKWsAFJXqooADpw7KlcuddWCW8uIl4PUIvTwdkVxCmoTGPHmD
-	 n5rFDfkMNn3w4fA33mFXytCezXy3ekfcFmJSWDBY1QJAYM1Pa8j8JStG0+TCT0lv/XoGM
-	 F/YsrWIBBxHPttV5YT7s4x8ku0U/iSs4R+kesgqxiki88U/fSAqL0+hAlcqQ35BY8ZA==
+	bh=jWvHMhQ6aaRPHgXyrXQj7GbGtWMu/TiCFK/53bkKSKk=;
+	b=BJlRn+Fr7yrLAUWvvOB26RHXq9rL4RoV6CB8NcqBYvnPG7kzcd05iRV7l1zjbU27q6z7
+	 igzNF/QoaI49L37ugF9FBJtzuJEY59mCc8HdGTbySwRq7DbdC7fyYcu0Opy6iih4EQsY0
+	 +mbymC53JkWmsK0W1hyTlEWQzM4IRbc6/J309z4kG95eV6kvkeyIqZcmEfG1RWZGfnBK0
+	 DJNEV8jR4sbPh0xQv4MT3FxywMn5NM4DT4iAV7DuZb8zXMNpqh2MtFSnj+ny0PZsoDinu
+	 S+vd08u8j5fRf804Y8DHPyKPlV4P8gTTOAU9zn13CyzllMwyxLIZ3AtSe/UnjX5D+qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CnWcgX1h;
-	arc=none smtp.remote-ip=74.125.227.133
-Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EcG1mglW;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65C54606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 15:55:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65C54606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE9B6606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 15:55:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE9B6606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CnWcgX1h
-Received: by mail-pj2-f5.google.com with SMTP id 98e67ed59e1d1-3bcb3fd35bcso1547862a91.0
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 07:55:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EcG1mglW
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f7325b734cso8197635ad.0
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 07:55:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798646122; x=1799250922; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798646135; x=1799250935; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AIZzsHjXL1JE+Ukqli022WZWB9QmWSZkiComD9+cR/c=;
-        b=CnWcgX1hA9MCW2tcxkixtVlVmwPFzN5+MSf8rfxrIvSLYJUZWUrvt9lg4ZLd9QgV8O
-         bRWojaJhlCE0xDf2Qdaz4V/6FCi6cVfhRAAznXFQltZjoc5z2Ly5IwWDDMVl5DU18ERK
-         Bhsq7SNufn1ZYXVY64u+Eb9p83HGzdEE7LtFsMQaVP710Es5P41HLXCU8YoOv7TYcFu7
-         osmP/4cAWn27JTsGIQ8iZPUm+bEwoihQXajFkEYjkklWZD6SCr5muipmOwKaWssNFzZ2
-         u/4cTAKjkeXxMAiylXnPoKs6FjUnhDRzYwQ942RsGHZ0Gkl89ixkD0Xgkcg/e0DilLSj
-         9D1g==
+        bh=jWvHMhQ6aaRPHgXyrXQj7GbGtWMu/TiCFK/53bkKSKk=;
+        b=EcG1mglW8bX3ZMYUf3LxhQlzctIt7Fyqz5naiFVsMkh9IWviBKJxXxqs6vt+KJRQk7
+         Ku0pxnLTeIdQQN8YwmeA8gJQer82uJHJGuJRz8aYaPybi4m1TLt0A5zjRLPHBRk4qRyr
+         TvKgsOtTXjT46iiIhEchhghB7mxWI3JkE8BvfyXaDMijlpkIlaPjea1jwAnNJC5TNLhl
+         GqbtWFkWbrPiudoJXXsqn5PoXrsUJnsmywIDYGeXBokdla39CpEVTMJYqZfcalsGjH78
+         Onu9bkPfFILXcYjXmRuMEDhNLiP+mycWUVm2Fdh8a1xiRq59iyu5E26S3p9o8y3/GfET
+         3nDg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798646122; x=1799250922;
+        d=1e100.net; s=20260707; t=1798646135; x=1799250935;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=AIZzsHjXL1JE+Ukqli022WZWB9QmWSZkiComD9+cR/c=;
-        b=z1clqLILlfLE3RokpUmzWwhkjPg0g0vgX8lYGC7hxcPOrUJcyNr2M/icQnR62b+5lF
-         n+/0EESyTxm86rSHttms+QkXUpIudPiHMQQgzuvoVww2yjR1wEPzWColtjoJLIdQI2hs
-         4cmkqiL9XW0MV6h9p1fa40zzn3IAzv03wbcqoukyOWSK9nQkAoO+b2G3f7pq57f7KJT2
-         gPCAY8/GGa3bxQzpomFBeZ6EiHONQVwQn6QLoTkNqkvG20Ml4C7CoNbolXBzAfxypT0x
-         N2x/jTKgCkN+Z9wUuBumdNW7PnqSCgDu4rG8FwH5ZCb8+7ZAvxof39/iNpqm6mu6gr8N
-         U2DQ==
-X-Forwarded-Encrypted: i=1; AL+hErEHK0F0OWw194o5evYigXMbMEuBFKbO3dCVPq1yDTGpdwaigrok4pUbMyXEZdJlkUOD/6x+TwCcawtf4UQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGT5m6QufzMBr+1pirbPNAPQcpNTy91TVjKuJRJhpmcUUU/Koj2
-	mim086/gLDldlL4YedxTmjCy+w+gLFrhYYxqGJanW0sQnVNuT4MJL8lE
-X-Gm-Gg: AZFdTZf/lcI+i3+UB66BPHuh17+HkzY3gZJ62iCZbF+eGl6KCrfH3uBo+bcDLWn0y0U
-	QtocvyX0+8QSpW5TIM3FgEfh2+RFR74W1L0SNeFezYm4G1I3HEjd678fltJq39/MUWkOgGCzeq0
-	ANsYaaqA881R9MzrKGj4G0VwZRzWbKNWbYBQBfEdFyd4PTvIVzXEJqsrU2206vMu6NskGufQLlM
-	MYCJPzC34SOfm7ejdiz47qXER1m1ABbkW3t2p9d+fKazmn8OQAI7euEj1ZzqYiO/XBoBl+ubsCi
-	bIQVPdF0KA6J4hMQcr3VFuO+HVgomhsO7UwjE/UzRwF1kgSlCNpg5/79oMtH2e9DpZs4a2+Q1uz
-	pQtNO+3+unpLLxWLDDkeoG3n8ChCi4azTALjV84wrN6Xh8t8KHmRr+m2y8QQNJUhbwM2BAkKig5
-	SCxiuGjowvKMLQJLksdoqsGjTFEDtpHmFrv/NO9jczno03rmeMs2qEWhS925gv5fkM9xKZGipYk
-	sSwFDqLpAzy6xkU+sUBYAHMfsZpl+ikRy8sHjTFBMkZDasOjBqHTiwqAyFVEI8wySLSjVZt8bRa
-	Tjum47HrcjyODgvVy3juQ6sK/eVpM8hDfyxnSBtrebNQQVwdl7Xl00og6knhZmx1sCdxI+Hf8IV
-	R9iHoCwJmVEg1BcqBN+/fuQ7bTKQBpbedPijKoqIYwwqifi+mqf1GZUdPi/qsY3/XX8fqM8lVHP
-	DYXPPfoNieNYKY3+XI3+IllHtkhzom
-X-Received: by 2002:a17:90b:578b:b0:3bc:2859:d807 with SMTP id 98e67ed59e1d1-3bc2859db53mr14524334a91.30.1798646121080;
-        Wed, 30 Dec 2026 07:55:21 -0800 (PST)
-Received: from r2fuzz.b903.lab (172-232-164-72.ip.linodeusercontent.com. [172.232.164.72])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6afbecfesm55615192a91.17.2026.12.30.07.55.16
+        bh=jWvHMhQ6aaRPHgXyrXQj7GbGtWMu/TiCFK/53bkKSKk=;
+        b=1ZAzYtIiC6/JbuMzowQlOTphJUU3YMAZG//JTiDYNuIGeuuT+lsqF29xmvSfGp5/CN
+         VjNvU+IK86JBfgSnsbx+Qhq941gNFESd8CuMjfGR3uxNkjTASjeE9tbBN60Cw06nZ8wd
+         DS/LSkLNgGcQLyv+NVBG2Uiu1OzMRR8SprV4QtjsJRRNRhRpXVBrdcM+ffnZgFhyq2y4
+         A4s6ZLfxmSc1U2RaQrheuHlrafEEGulJwE2FABy6bUPU4kYwI9IVONTvBTy8uQPU6QA5
+         wdKrGoVJVR8y4qG9wSLReLmL2/zgU7dchb+CJpQxvAATxZmMA306F2i0b0gDgM0LS3Y7
+         g8DQ==
+X-Forwarded-Encrypted: i=1; AL+hErGYO3Gu5VmWCfZhKlbbdH77KOPPw2TIXtuzRr5bxYTonBvrkLNHtbPcFYDNIxmjX4j33qz2j/l50sgjl3s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH97blRKepL4BeJ5RXOIl+28AVPSIpl8lB49NCCQ8JYLG2P64BS
+	pgSsKcX+IwSTR5zmkznvPMq94PQIMtGCoQsbIUoWHnKAed2hcJnbJw/c
+X-Gm-Gg: AZFdTZfF7giKGA3uBD3zvn/9ZbiTw19VItxePI9s7+JIEuoPq7AQUEcQvt/yypc8ShJ
+	Z19cE2/olnnRSVfOwBxhjyEO9Iyq2xHovk9dFUQvOjuxz6ZVdZqK2l2j8ipKD2yEBupLTV+oztC
+	4EGOE1RvDcyUZj29/Kl1iIIIVEVBjWe+3JtNdtyzSF4nPXtkjgecoYPYQ224tbtDw49bh1qvisL
+	JrgPLgh8HREDkFnwGnhu7nuM+tSLMnLOJXi8tBm/WqtB70de4sNKCbe44JzM7D+gX9exoVVuy0z
+	PstX6gjRaY+mU0Kte6bCIU15MuEN11NTP+dgYUKCRd6ZDLPilNCHZ1Ju9bb80G8i3Sb5hCyeGca
+	5rZUiS5gvEqbGyoLzL896z/rE5IIk3c8aMWjxc7DLJeXNH10TSQEOXNVt13vhpPnaioFsFr3nyZ
+	H9kHm+Rov/w5CauA4vvycsEIEOFUcbtN1kgNu0fPxn+zc+9/R8r7abCggVZK8G2hs7n4fi1vAIY
+	irNzCTRWxFmmDuTSn3RNK9ItmnZwZQ87A/T+0Owuoc3/ycVJX7494r2jjfBMrNRQ6ef1PmHywVl
+	BBxk5CAiKMjXj8f+tG0q5lDhxriXEHmdvZwEfyRw6ygySqo=
+X-Received: by 2002:a17:903:32cc:b0:2f7:2bb0:95e7 with SMTP id d9443c01a7336-2f771b01ebamr365133735ad.0.1798646134947;
+        Wed, 30 Dec 2026 07:55:34 -0800 (PST)
+Received: from WirsDesktop ([159.226.94.124])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f84fadcdeesm42862665ad.71.2026.12.30.07.55.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 07:55:20 -0800 (PST)
-From: Yifan Deng <cucdylandeng@gmail.com>
-To: Mark Fasheh <mark@fasheh.com>,
-	Joel Becker <jlbec@evilplan.org>,
-	Joseph Qi <joseph.qi@linux.alibaba.com>,
-	Heming Zhao <heming.zhao@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: ocfs2-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	aisec@cuc.edu.cn
-Subject: [BUG] ocfs2: BUG_ON in ocfs2_claim_suballoc_bits() due to missing ctxt->set_abort checks in indexed xattr paths
-Date: Wed, 30 Dec 2026 23:55:12 +0800
-Message-Id: <20261230155512.2852332-1-cucdylandeng@gmail.com>
-X-Mailer: git-send-email 2.34.1
+        Wed, 30 Dec 2026 07:55:34 -0800 (PST)
+From: Li Sheng <wirsbf@gmail.com>
+To: Konstantin Sinyuk <ksinyuk@kernel.org>,
+	Koby Elbaz <elbaz.koby@gmail.com>
+Cc: Oded Gabbay <ogabbay@kernel.org>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] accel/habanalabs: Fix pointer wraparound in CQ and TS offset validation
+Date: Wed, 30 Dec 2026 23:55:30 +0800
+Message-ID: <20261230155530.2082714-1-wirsbf@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,274 +98,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Mark, Joel, Joseph, Heming, Andrew, and ocfs2 developers,
+validate_and_get_ts_record(), _hl_interrupt_ts_reg_ioctl(), and
+_hl_interrupt_wait_ioctl() add user-supplied 64-bit offsets (ts_offset
+and cq_offset) directly to kernel pointers before comparing against the
+end of the buffer. A large u64 offset wraps around the 64-bit address
+space and bypasses the bounds check, allowing out-of-bounds kernel memory
+reads and writes via DRM_IOCTL_HL_WAIT_CS. In addition,
+set_record_cq_info() silently truncates the u64 cq_offset to u32.
 
-Using our customized syzkaller-based fuzzer, we found a reproducible
-kernel BUG in ocfs2_claim_suballoc_bits() (fs/ocfs2/suballoc.c:2084),
-and verified it on unmodified mainline Linux 7.4.0-gf69035c81d74
-(zero fault injection, clean mkfs.ocfs2 image, single-threaded, Not
-tainted; also observed on linux-next 7.4.0-rc6-next-20261211).
+Fix this by comparing the u64 offsets directly against the maximum
+element counts before any pointer arithmetic, widening
+set_record_cq_info() to take u64 cq_offset, and logging the record
+count instead of the raw kernel end pointer ts_cb_last.
 
-Root Cause
-----------
-In fs/ocfs2/xattr.c, when growing an external xattr value fails in
-ocfs2_xa_prepare_entry() (lines 2555-2561), it sets ctxt->set_abort = 1,
-calls ocfs2_xa_cleanup_value_truncate() to remove the incomplete entry,
-and propagates the error (such as -ENOSPC) back to its callers:
-
-  rc = ocfs2_xa_value_truncate(loc, xi->xi_value_len, ctxt);
-  if (rc < 0) {
-          ctxt->set_abort = 1;
-          ocfs2_xa_cleanup_value_truncate(loc, "growing",
-                                          orig_clusters);
-          ...
-  }
-
-Both ocfs2_xattr_block_set() (line 3376) and __ocfs2_xattr_set_handle()
-(line 3776) check ctxt->set_abort before treating -ENOSPC as a layout
-space shortage and retrying. However, the indexed xattr bucket helpers
-omit this check:
-
-1. ocfs2_xattr_set_entry_bucket() (fs/ocfs2/xattr.c:6134-6142) checks
-   only `if (ret != -ENOSPC)` after the first ocfs2_xa_set().
-2. ocfs2_xattr_set_entry_index_block() (fs/ocfs2/xattr.c:6214-6220)
-   likewise checks only `if (ret != -ENOSPC)` after
-   ocfs2_xattr_set_entry_bucket().
-
-When an external xattr value allocation partially consumes ctxt->data_ac
-and then hits -ENOSPC (for example, when ocfs2_reserve_clusters()
-triggers ocfs2_try_to_free_truncate_log(), leaving freshly freed
-clusters visible in global_bitmap but still busy in jbd2
-b_committed_data), the sequence is:
-
-1. ocfs2_xattr_set() reserves 6 clusters in ctxt->data_ac (4 for a
-   16 KiB user.big value with 4 KiB clusters, plus 2 for bucket
-   extension on an indexed xattr tree).
-2. The first ocfs2_xa_set() -> ocfs2_xattr_extend_allocation(4) claims
-   the 3 truly allocatable clusters (ac_bits_given becomes 3) and then
-   returns -ENOSPC because the remaining freed clusters are still busy
-   in b_committed_data.
-3. ocfs2_xa_prepare_entry() sets ctxt->set_abort = 1, logs
-   "Leaking 3 clusters and removing the entry", and returns -ENOSPC.
-4. ocfs2_xattr_set_entry_bucket() ignores ctxt->set_abort, runs
-   ocfs2_defrag_xattr_bucket(), and calls ocfs2_xa_set() a second time
-   at line 6175 with the same partially consumed ctxt->data_ac.
-5. The second allocation requests bits_wanted = 4 while only
-   (ac_bits_wanted - ac_bits_given) = 6 - 3 = 3 bits remain, triggering
-   BUG_ON(bits_wanted > (ac->ac_bits_wanted - ac->ac_bits_given)) at
-   fs/ocfs2/suballoc.c:2084.
-
-Note: even if defragmentation did not retry,
-ocfs2_xattr_set_entry_index_block() at line 6217 would also ignore
-ctxt->set_abort and attempt ocfs2_add_new_xattr_bucket() followed by a
-second ocfs2_xattr_set_entry_bucket() call. (Also, if the first
-ocfs2_xa_set() consumed all 6 bits or returned -ENOSPC with
-ac_bits_given >= ac_bits_wanted, line 2083 would hit similarly.)
-
-Suggested Fix Direction
------------------------
-Check ctxt->set_abort alongside -ENOSPC in both indexed xattr helpers,
-matching ocfs2_xattr_block_set() (line 3376) and
-__ocfs2_xattr_set_handle() (line 3776):
-
-- In ocfs2_xattr_set_entry_bucket() (fs/ocfs2/xattr.c:6139):
-    if (ret != -ENOSPC || ctxt->set_abort) {
-- In ocfs2_xattr_set_entry_index_block() (fs/ocfs2/xattr.c:6217):
-    if (ret != -ENOSPC || ctxt->set_abort) {
-
-Also check whether the post-retry path in ocfs2_xattr_set_entry_bucket()
-(lines 6175-6180) and ocfs2_xattr_set_entry_index_block() (line 6261)
-can propagate ctxt->set_abort safely (returning -ENOSPC directly once
-ctxt->set_abort is checked at lines 6139 and 6217 prevents entering the
-bucket-split retry).
-
-Reproducer (zero fault injection)
----------------------------------
-1. Create a clean 32 MiB OCFS2 image:
-   truncate -s 32M c57.img
-   mkfs.ocfs2 -F -b 4096 -C 4096 -N 1 -J size=4M -M local --fs-features=local,xattr c57.img
-
-2. Compile and run as root (inside a disposable VM):
-   gcc -O2 -Wall -o repro_c57 repro_ocfs2_xattr_set_abort_bug.c
-   DEV=$(losetup --find --show c57.img)
-   ./repro_c57 "$DEV" /mnt/ocfs2_c57
-
-repro_ocfs2_xattr_set_abort_bug.c:
+Fixes: 9158bf69e74f ("habanalabs: Timestamps buffers registration")
+Fixes: d64a29af120e ("habanalabs: add validity check for cq counter offset")
+Cc: stable@vger.kernel.org
+Signed-off-by: Li Sheng <wirsbf@gmail.com>
 ---
-#define _GNU_SOURCE
-#include <errno.h>
-#include <fcntl.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/mount.h>
-#include <sys/stat.h>
-#include <sys/xattr.h>
-#include <unistd.h>
+Changes in v2:
+- Rename max_ts_offset to num_ts_records (Konstantin Sinyuk).
+- Reword the dev_err() message to report the out-of-range TS index and
+  record count, and drop the redundant comment above the check
+  (Konstantin Sinyuk).
+- Link to v1: https://lore.kernel.org/dri-devel/20261211154449.3721432-1-wirsbf@gmail.com/
 
-static void die(const char *msg)
-{
-	perror(msg);
-	exit(1);
-}
+ .../habanalabs/common/command_submission.c    | 26 ++++++++-----------
+ 1 file changed, 11 insertions(+), 15 deletions(-)
 
-static void write_clusters(const char *path, int clusters, size_t csize)
-{
-	int fd = open(path, O_CREAT | O_TRUNC | O_WRONLY, 0644);
-	char *buf;
-	int i;
+diff --git a/drivers/accel/habanalabs/common/command_submission.c b/drivers/accel/habanalabs/common/command_submission.c
+index ba4257bda..bff4d728b 100644
+--- a/drivers/accel/habanalabs/common/command_submission.c
++++ b/drivers/accel/habanalabs/common/command_submission.c
+@@ -3212,7 +3212,7 @@ static int hl_cs_wait_ioctl(struct hl_fpriv *hpriv, void *data)
+ }
+ 
+ static inline void set_record_cq_info(struct hl_user_pending_interrupt *record,
+-					struct hl_cb *cq_cb, u32 cq_offset, u32 target_value)
++					struct hl_cb *cq_cb, u64 cq_offset, u32 target_value)
+ {
+ 	record->ts_reg_info.cq_cb = cq_cb;
+ 	record->cq_kernel_addr = (u64 *) cq_cb->kernel_address + cq_offset;
+@@ -3223,20 +3223,18 @@ static int validate_and_get_ts_record(struct device *dev,
+ 					struct hl_ts_buff *ts_buff, u64 ts_offset,
+ 					struct hl_user_pending_interrupt **req_event_record)
+ {
+-	struct hl_user_pending_interrupt *ts_cb_last;
++	u64 num_ts_records = ts_buff->kernel_buff_size /
++				sizeof(struct hl_user_pending_interrupt);
+ 
+-	*req_event_record = (struct hl_user_pending_interrupt *)ts_buff->kernel_buff_address +
+-						ts_offset;
+-	ts_cb_last = (struct hl_user_pending_interrupt *)ts_buff->kernel_buff_address +
+-			(ts_buff->kernel_buff_size / sizeof(struct hl_user_pending_interrupt));
+-
+-	/* Validate ts_offset not exceeding last max */
+-	if (*req_event_record >= ts_cb_last) {
+-		dev_err(dev, "Ts offset(%llu) exceeds max CB offset(0x%llx)\n",
+-				ts_offset, (u64)(uintptr_t)ts_cb_last);
++	if (ts_offset >= num_ts_records) {
++		dev_err(dev, "TS index %llu out of range for %llu records\n",
++			ts_offset, num_ts_records);
+ 		return -EINVAL;
+ 	}
+ 
++	*req_event_record = (struct hl_user_pending_interrupt *)ts_buff->kernel_buff_address +
++						ts_offset;
++
+ 	return 0;
+ }
+ 
+@@ -3331,8 +3329,7 @@ static int _hl_interrupt_ts_reg_ioctl(struct hl_device *hdev, struct hl_ctx *ctx
+ 	}
+ 
+ 	/* Validate the cq offset */
+-	if (((u64 *) data->cq_cb->kernel_address + data->cq_offset) >=
+-			((u64 *) data->cq_cb->kernel_address + (data->cq_cb->size / sizeof(u64)))) {
++	if (data->cq_offset >= data->cq_cb->size / sizeof(u64)) {
+ 		rc = -EINVAL;
+ 		goto put_cq_cb;
+ 	}
+@@ -3404,8 +3401,7 @@ static int _hl_interrupt_wait_ioctl(struct hl_device *hdev, struct hl_ctx *ctx,
+ 	}
+ 
+ 	/* Validate the cq offset */
+-	if (((u64 *) data->cq_cb->kernel_address + data->cq_offset) >=
+-			((u64 *) data->cq_cb->kernel_address + (data->cq_cb->size / sizeof(u64)))) {
++	if (data->cq_offset >= data->cq_cb->size / sizeof(u64)) {
+ 		rc = -EINVAL;
+ 		goto put_cq_cb;
+ 	}
+-- 
+2.98.0
 
-	if (fd < 0)
-		die(path);
-	buf = malloc(csize);
-	if (!buf)
-		die("malloc");
-	memset(buf, 0x41, csize);
-	for (i = 0; i < clusters; i++) {
-		ssize_t n = write(fd, buf, csize);
-		if (n != (ssize_t)csize) {
-			free(buf);
-			close(fd);
-			die("write_clusters");
-		}
-	}
-	free(buf);
-	if (fsync(fd) < 0)
-		die("fsync");
-	close(fd);
-}
-
-int main(int argc, char **argv)
-{
-	const char *dev = (argc > 1) ? argv[1] : "/dev/loop0";
-	const char *mnt = (argc > 2) ? argv[2] : "/mnt/ocfs2_c57";
-	const char *opts = "heartbeat=none,localalloc=0";
-	const size_t csize = 4096;
-	char target[256], freeme[256], fill[256];
-	char name[64], val[64], big[4 * 4096];
-	char *zbuf;
-	int fd, i, ret;
-	off_t fill_sz = 0;
-
-	if (mkdir(mnt, 0755) < 0 && errno != EEXIST)
-		die("mkdir mnt");
-	if (mount(dev, mnt, "ocfs2", 0, opts) < 0)
-		die("mount 1");
-
-	snprintf(target, sizeof(target), "%s/target", mnt);
-	snprintf(freeme, sizeof(freeme), "%s/freeme", mnt);
-	snprintf(fill, sizeof(fill), "%s/fill", mnt);
-
-	fd = open(target, O_CREAT | O_TRUNC | O_RDWR, 0644);
-	if (fd < 0)
-		die("open target");
-	close(fd);
-
-	memset(val, 'v', sizeof(val));
-	for (i = 0; i < 160; i++) {
-		snprintf(name, sizeof(name), "user.k%04d", i);
-		if (setxattr(target, name, val, 32, 0) < 0) {
-			fprintf(stderr, "setxattr %s failed: %s\n",
-				name, strerror(errno));
-			if (i < 40)
-				return 1;
-			break;
-		}
-	}
-	printf("Added %d small xattrs to %s\n", i, target);
-
-	write_clusters(freeme, 8, csize);
-
-	fd = open(fill, O_CREAT | O_TRUNC | O_WRONLY, 0644);
-	if (fd < 0)
-		die("open fill");
-	zbuf = malloc(csize);
-	if (!zbuf)
-		die("malloc");
-	memset(zbuf, 0x42, csize);
-	while (1) {
-		ssize_t n = write(fd, zbuf, csize);
-		if (n == (ssize_t)csize) {
-			fill_sz += csize;
-			continue;
-		}
-		if (n < 0 && errno == ENOSPC)
-			break;
-		if (n > 0) {
-			fill_sz += n;
-			break;
-		}
-		die("write fill");
-	}
-	free(zbuf);
-	printf("Filled %lld bytes (%lld clusters)\n",
-	       (long long)fill_sz, (long long)(fill_sz / (off_t)csize));
-
-	if (fill_sz < 4 * (off_t)csize) {
-		fprintf(stderr, "fill too small\n");
-		return 1;
-	}
-	if (ftruncate(fd, fill_sz - 3 * (off_t)csize) < 0)
-		die("ftruncate fill");
-	close(fd);
-
-	if (umount(mnt) < 0)
-		die("umount");
-	if (mount(dev, mnt, "ocfs2", 0, opts) < 0)
-		die("mount 2");
-
-	if (unlink(freeme) < 0)
-		die("unlink freeme");
-
-	memset(big, 'B', sizeof(big));
-	ret = setxattr(target, "user.big", big, sizeof(big), 0);
-	printf("setxattr user.big returned %d (errno=%d: %s)\n",
-	       ret, errno, strerror(errno));
-	return 0;
-}
----
-
-Decoded Dmesg (unmodified mainline 7.4.0-gf69035c81d74, Not tainted)
---------------------------------------------------------------------
-[   44.151348] ocfs2: Mounting device (7,0) on (node local, slot 0) with ordered data mode.
-[   44.154014] (repro_c57,393,2):ocfs2_xa_cleanup_value_truncate:2386 ERROR: Unable to allocate an external value for xattr big safely.  Leaking 3 clusters and removing the entry
-[   44.154376] ------------[ cut here ]------------
-[   44.154380] kernel BUG at fs/ocfs2/suballoc.c:2084!
-[   44.154460] Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
-[   44.155205] CPU: 2 UID: 0 PID: 393 Comm: repro_c57 Not tainted 7.4.0-gf69035c81d74 #2 PREEMPT(full)
-[   44.155205] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
-[   44.155205] RIP: 0010:ocfs2_claim_suballoc_bits (fs/ocfs2/suballoc.c:2084 (discriminator 1))
-[   44.155205] RSP: 0018:ff110001098ee900 EFLAGS: 00010297
-[   44.155205] RAX: 0000000000000003 RBX: 0000000000000003 RCX: 0000000000000001
-[   44.155205] RDX: 0000000000000000 RSI: ff11000107aecd10 RDI: ff1100010b8c9714
-[   44.155205] RBP: 1fe220002131dd50 R08: ff110001098eead0 R09: 0000000000000000
-[   44.155205] R10: ff1100010b8c9718 R11: ff11000107aecd10 R12: ff1100010b8c9700
-[   44.155205] R13: 0000000000000004 R14: ff110001098eebf0 R15: ff1100010c74c000
-[   44.155205] Call Trace:
-[   44.155205]  <TASK>
-[   44.155205]  __ocfs2_claim_clusters (fs/ocfs2/suballoc.c:2568)
-[   44.155205]  ocfs2_add_clusters_in_btree (fs/ocfs2/alloc.c:4873)
-[   44.155205]  ocfs2_xattr_value_truncate (fs/ocfs2/xattr.c:864 fs/ocfs2/xattr.c:1007)
-[   44.155205]  ocfs2_xa_value_truncate (fs/ocfs2/xattr.c:2298)
-[   44.155205]  ocfs2_xa_set (fs/ocfs2/xattr.c:2557 fs/ocfs2/xattr.c:2635)
-[   44.155205]  ocfs2_xattr_set_entry_bucket (fs/ocfs2/xattr.c:6175)
-[   44.155205]  ocfs2_xattr_set_entry_index_block (fs/ocfs2/xattr.c:6214)
-[   44.155205]  ocfs2_xattr_block_set (fs/ocfs2/xattr.c:3386)
-[   44.155205]  __ocfs2_xattr_set_handle (fs/ocfs2/xattr.c:3810)
-[   44.155205]  ocfs2_xattr_set (fs/ocfs2/xattr.c:4100)
-[   44.155205]  __vfs_setxattr (fs/xattr.c:245)
-[   44.155205]  __vfs_setxattr_noperm (fs/xattr.c:279)
-[   44.155205]  vfs_setxattr (fs/xattr.c:366)
-[   44.155205]  filename_setxattr (fs/xattr.c:726)
-[   44.155205]  path_setxattrat (fs/xattr.c:770)
-[   44.155205]  __x64_sys_setxattr (fs/xattr.c:804 fs/xattr.c:800 fs/xattr.c:800)
-[   44.155205]  do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
-[   44.155205]  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-[   44.155205]  </TASK>
-[   44.155205] ---[ end trace 0000000000000000 ]---
-[   44.355062] Kernel panic - not syncing: Fatal exception
-
-Best regards,
-Yifan Deng <cucdylandeng@gmail.com>
-Research Center for AISecurity, CUC (CyberUniCorn Team)
-School of Computer and Cyber Sciences, Communication University of China
