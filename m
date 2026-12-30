@@ -1,104 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798639472;
-	b=Iup0wP2yheLz4wv9MuQRvQY0A2qdDlS26mIzGIcdjIAqjYm2Phv+6saSIWYK89SVRSZX
-	 FQocLf+xNUXDtiPuykU/G+EYuNThJnfl9U65DCDC1O4OARwUlzTg/mX8JMvM3VRJ8AQXX
-	 77HP1Ybkn5dFi1H6vWhDpPWTBW7UuPWhesEv1uiwMyFLpmNpm43PDhxt+dHCwTqm2I26Q
-	 WGClEhVyBdy9wu8GFCntaPxge+QeZLb24d7Ojp2ic6rxr9OXccq2QLBSqttJfICsQ6y6c
-	 Hftruu0znOmTzg7w2EcU74yru5e2eWt9+5DIKvigndoYDxtq1TaiHKFAGunnsj4yw7A==
+	t=1798639730;
+	b=AO3/2OLPv/R5gXymiHfqEbjhGOGX6V8BBky6YqsGLtgFMlAVkNaTwVTDaB7ONinGh2bn
+	 YWjYRJ9DrEcbFK4rha7m+oId5Z1cIeKUoHzKWkyPI0c0ENcEyPuSUCzE6zDXFjmTO9p54
+	 lJw53U7vKAllxbFJwMihBew/qAb4zWCKMWjp22Ts4yH4R15z1tw/9eDOtvfVV5poMAKLU
+	 QuPPA0jbury5JOcDKdBFu97Vd00D47zn3HLNmDa8suFDFeq6DQvIbAmLhLwFjjeVnmZQ9
+	 h+/MKy54Qs8d4FmASvnd3LPVkwEjTTpMYkbciXdA86kCNCD3DDqnaRFftdXHfCbw/Fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798639472;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=CN9mbyjyE4+xYo8yMcTikWZoP4D97GTZgNtQSO7sZYM=;
-	b=yXLQaSLPAwOetmz3QcheNLr3zyOcGcvoBc2Cr/roG+gFU/BmrCcQj/A9XJ4ByYhTPo7V
-	 HiiLNyHGwMqB6/WUWOyo81uHl9shxcURLzbz6NEpCsrsKHv1GDSG9gokGKtFVWLUmwRnE
-	 0vDPfwDnGBd2fqS+K0GEGazGyFmkPlygatrYU7mjBkZcPY6Wo6GNO+so6uvYTo+91U3tI
-	 gb6nlIcHHYXh8mJtOV8NITW3Qq9uLh0prXtbJnR0swSMkFGHQlWp7wnefVlqJg6KfUIDw
-	 koFyHBDF0O2SFW9gyzANFBpb/JU1NLX2SAzTaMEkIuxHdpdkifk01oVkRTy5JAtjuug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798639730;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=mFBqZWhj/uXK4r4sSS5PBSRkP3fYuZBhPqr4e32GF9A=;
+	b=Jx8B4268FJBglOH22MKlVmZ87PCNZNdknu0oO4OdiedFVRlReQPkeQ9qpbSxh9lGMj/u
+	 0gHPzgMzoM2eVJYUPitFaC7zuM5C6OkYYmDEuLZ17+6E0orLH65cDvQRYTu6ARvWLWQK9
+	 XM/XlekSoybIquw7v2loOjxPDTJ/EK2Cyuk9N7PDUp3FU5cBIlT/aHZQXADuuHhp+7CDa
+	 UbwP03XKnvlUsmj8fgF8azZ50URZv77h2NzFO/r9dF2FYQxSv8lxLfTTI8EcEvpo8sOeR
+	 Xmo5UWOMPxCOv/pxeXQ+urlP58fRz6uuYK0NN5gWKLZihHUNYZFXwK2S+PKJX/sxLpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=00Ikxzl3;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=AN6vzqJd;
+	arc=none smtp.remote-ip=109.224.244.25
+Received: from mail-24425.protonmail.ch (mail-24425.protonmail.ch [109.224.244.25])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4EB9606A690
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 14:04:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4EB9606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B13B606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 14:08:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B13B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=00Ikxzl3
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso56144485e9.1
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:04:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798639470; x=1799244270; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CN9mbyjyE4+xYo8yMcTikWZoP4D97GTZgNtQSO7sZYM=;
-        b=00Ikxzl3LRa9lrZ36bpd6c3k8qTGLIOMSwR+/fHhdJfXkPALJKakQQu13RnvBqZwOn
-         cZdIqzM/kwvmx6zsSXAggzAElgBpQC1GzabQvWYG0M7T6LIfPV6fuCfcukzQVNfC70V7
-         W4KLv6j67XtXDuToEOUHt292bWaNsL7lV5xGmravavup5jgEaKsjz5khZwSAPXHz5nqR
-         qMvY9TtfQMxcAPcSzmZ426oH/penqTbS43A6sYd4r2r11NkrFkZ2KvTsJBEkDMzxJ5EM
-         Uq1fmq9KwGZcizzij1preU2Cv7sRWcCaNTqbfEWvSHaXAnuUh4GTeQk06hZyf0ugGGvh
-         Ff4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798639470; x=1799244270;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CN9mbyjyE4+xYo8yMcTikWZoP4D97GTZgNtQSO7sZYM=;
-        b=qLu2F/jc65y2KKX7r7s3TVSMp6XidMRknJi/2qWzgEgpjn2qlIBav/YbEUnYyAJF1h
-         XdlhrAWg4VjXNUnUb473uG6FdYYA350s6w1s5WCMuNHcjU9+cTD2/BZwQ3ELx1VbYA4i
-         X9HOQIoA66Fm7EhDJmpx3P4yfdwv7TLIMPEUREijBCfZ9keKO21GjC+q0K0Un+Uz3bvy
-         edNDQ2VgTmqCJqjDvpK8XZ9NXodQx0Sak05i8BSWXW2rTgkGnY/DJs4MIde938Gkqa9V
-         wpVTgEHyo2RrAudcUXB/mwCDgJnh/zJVC6y+cf+khloWKhSb6YBSlSh79Ygh01Y7ezCZ
-         ezlA==
-X-Forwarded-Encrypted: i=1; AL+hErG9Zl9pXvGZaK7mJG9MyKxjc5OPYpNBA9oZM5EmQTX/B5vmPHTntyRU9Kxnh5932SFixGZmRxH187idnt0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEMt4XEJPfqhzrBHAJCwh3263aIi0BG7iKLM9pzDLd8o85fY6KS
-	uVJEk8VIUD1RMLSYQVkvBrlXHortazonV7/oflrF0ZHHBBeV3WL4Zxkx
-X-Gm-Gg: AZFdTZf/3uebU/2SGut+nvyiw4mC6FYS61GZYIvZ9O9a6D6In4pFW3Du62Ol6C/FXCg
-	32fvVGKbKRNOy8PIQWN6zC+zAiaFxQL856TvxI6c/bVnLlmw8kFMgA/kvjHaHM8EFVPEID+fIGS
-	Aw0Hpw0/5TiFVHE3q8LfMAoy2blgzrppPBER/vzi6ibZQZcwob3tNmMvIPJXTvNyY3T5LX1C3Xr
-	rNUyToeV1bRmavLUbe00fcIczT0qRYNwMFp7qXAw7fikoTnRAl+JAPcWM2VEOOSPWcSDOIffPNH
-	9K3cWSYifHTxwPCJyaEUxK5pWOiGH5waVIu37+MfFPGJtxceg42fXsYkyPwxtK9Uej776Cz8kGb
-	49ZESlwWnXMYQ3gfsDrAanqcKUwYtbjo7NmeObsK978HHKId7esAz5yh4RzX/gMlFMKH1e1ak/o
-	2zUaRR/fbyaYNoY9XqKqPV0hhIWxDgllNv8E2r9rm8KuqgNJRP1TXbtI1wJ2X9XPN/2EJ4W17sP
-	cQjkrH8hK+7BX/kQucijJI0jdlF5A0qPy/Y/dONpukne6qERlgmco0mP7D7+oHQi1LXsn9AbMbl
-	A+fBox9sqC8niGMQE2unotSbQqQzkbJN30/TRRwiBw==
-X-Received: by 2002:a05:600c:e552:b0:4bd:d2be:c881 with SMTP id 5b1f17b1804b1-4bdd2becdc3mr332898945e9.0.1798639469871;
-        Wed, 30 Dec 2026 06:04:29 -0800 (PST)
-Received: from pipa ([109.166.136.56])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4aee05fsm598063475e9.4.2026.12.30.06.04.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 06:04:29 -0800 (PST)
-From: Illia Novikov <illania22@gmail.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Arec Kao <arec.kao@intel.com>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: Abel Vesa <abelvesa@kernel.org>,
-	linux-media@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Illia Novikov <illania22@gmail.com>
-Subject: [PATCH 1/3] media: dt-bindings: Add OmniVision OV13B10 sensor
-Date: Wed, 30 Dec 2026 14:04:05 +0000
-Message-ID: <20261230140407.72041-2-illania22@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261230140407.72041-1-illania22@gmail.com>
-References: <20261230140407.72041-1-illania22@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=AN6vzqJd
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1798639727; x=1798898927;
+	bh=mFBqZWhj/uXK4r4sSS5PBSRkP3fYuZBhPqr4e32GF9A=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=AN6vzqJd5gkI7yBCxfjrqaK57LfIHifsvtwdmcQWH+cLKlacJAXG4no2K0ICx2CnD
+	 r1cUD/91ZYhH7jjunhgNxdkVsSDY0krI+p9NooDsztarfVFGOoIs584FuPwBXXWOYm
+	 VmniIDCwJ4xP4p92JNrRdMkJVve5UWaY7mCYJ4JC7NCAVHkn1lt+3sOq0Lzt9qWOHk
+	 V4i7oKHvJfG2GE9gLE3KnhZs5WSePJKAsPfP9ksXorREXW4JDA6Vn+Rxc+A2s5Oxew
+	 +EK4w6skLu046+7G0y6D8XZqtM9pB37j4cCjiJMmVu09THswE55PiosEi2Kk8JqofU
+	 RJ9L1MEPE/FfA==
+Date: Wed, 30 Dec 2026 14:08:43 +0000
+To: Dailin Guo <dailin.guo.dev@gmail.com>
+From: Yuma Kurogome <yuma.kurogome@proton.me>
+Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] KVM: x86/mmu: Don't eagerly split huge pages that are being invalidated
+Message-ID: <Rm2EpzYGR37E9NoKxt-oCPCCpIPOdz_PwPwymFCvGN84UCqsOL5hsQvLPArZQEt5QvlJvq8oA_tl-QnLbXIjcJE_CElOTW2eeZq7UMrz5kE=@proton.me>
+In-Reply-To: <20261230131729.47297-1-dailin.guo.dev@gmail.com>
+References: <40x2LAZjIf4hFW2_cA5cB-ZzdnnT6a8Oy6ueB43WQCn97L0HiLdpE30IacCR2fS2W3aBmb0NNOkmBGA5kY-cZBfL4Odq-93-IEoutzZyyfw=@proton.me> <20261230131729.47297-1-dailin.guo.dev@gmail.com>
+Feedback-ID: 204489101:user:proton
+X-Pm-Message-ID: d3f4539fe4c64c85d840f02ae2bff03e0a7780f0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,147 +64,14 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Add Device Tree bindings for the OmniVision OV13B10 13MP CMOS image sensor.
+Hi Dailin,
 
-Signed-off-by: Illia Novikov <illania22@gmail.com>
----
- .../bindings/media/i2c/ovti,ov13b10.yaml      | 125 ++++++++++++++++++
- 1 file changed, 125 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/media/i2c/ovti,ov13b10.yaml
+Thank you for testing this on Intel hardware. My own testing was on AMD (ne=
+sted SVM) and Bochs VMX, so the independent reproduction on a real Intel CP=
+U, and the selftest results, are very helpful.
 
-diff --git a/Documentation/devicetree/bindings/media/i2c/ovti,ov13b10.yaml b/Documentation/devicetree/bindings/media/i2c/ovti,ov13b10.yaml
-new file mode 100644
-index 000000000..eb909f6af
---- /dev/null
-+++ b/Documentation/devicetree/bindings/media/i2c/ovti,ov13b10.yaml
-@@ -0,0 +1,125 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/media/i2c/ovti,ov13b10.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: OmniVision OV13B10 Image Sensor
-+
-+maintainers:
-+  - Arec Kao <arec.kao@intel.com>
-+
-+description: |
-+  The OmniVision OV13B10 is a 13 megapixel color CMOS image sensor controlled
-+  through an I2C-compatible SCCB bus. It outputs RAW10 Bayer data over a MIPI
-+  CSI-2 interface using either two or four data lanes.
-+
-+allOf:
-+  - $ref: /schemas/media/video-interface-devices.yaml#
-+
-+properties:
-+  compatible:
-+    const: ovti,ov13b10
-+
-+  reg:
-+    maxItems: 1
-+
-+  clocks:
-+    maxItems: 1
-+    description: External clock (XCLK/MCLK) input, 19.2 MHz.
-+
-+  clock-frequency:
-+    description: Frequency of the external clock in Hz.
-+
-+  reset-gpios:
-+    maxItems: 1
-+    description:
-+      Reference to the GPIO connected to the active-low XSHUTDOWN/reset pin,
-+      if any.
-+
-+  avdd-supply:
-+    description: Analog power supply (2.8 V).
-+
-+  dvdd-supply:
-+    description: Digital core power supply (1.2 V).
-+
-+  dovdd-supply:
-+    description: Digital I/O power supply (1.8 V).
-+
-+  port:
-+    description: MIPI CSI-2 output port.
-+    $ref: /schemas/graph.yaml#/$defs/port-base
-+    additionalProperties: false
-+
-+    properties:
-+      endpoint:
-+        $ref: /schemas/media/video-interfaces.yaml#
-+        unevaluatedProperties: false
-+
-+        properties:
-+          data-lanes:
-+            oneOf:
-+              - items:
-+                  - const: 1
-+                  - const: 2
-+              - items:
-+                  - const: 1
-+                  - const: 2
-+                  - const: 3
-+                  - const: 4
-+
-+          link-frequencies: true
-+
-+        required:
-+          - data-lanes
-+          - link-frequencies
-+
-+    required:
-+      - endpoint
-+
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - avdd-supply
-+  - dvdd-supply
-+  - dovdd-supply
-+  - port
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/gpio/gpio.h>
-+    #include <dt-bindings/media/video-interface-devices.h>
-+
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        camera@10 {
-+            compatible = "ovti,ov13b10";
-+            reg = <0x10>;
-+
-+            clocks = <&ov13b10_clk>;
-+            clock-frequency = <19200000>;
-+
-+            reset-gpios = <&gpio 93 GPIO_ACTIVE_LOW>;
-+
-+            avdd-supply = <&ov13b10_avdd_2v8>;
-+            dvdd-supply = <&ov13b10_dvdd_1v2>;
-+            dovdd-supply = <&ov13b10_dovdd_1v8>;
-+
-+            orientation = <MEDIA_ORIENTATION_BACK>;
-+            rotation = <270>;
-+
-+            port {
-+                ov13b10_ep: endpoint {
-+                    data-lanes = <1 2 3 4>;
-+                    link-frequencies = /bits/ 64 <560000000>;
-+                    remote-endpoint = <&csiphy1_ep>;
-+                };
-+            };
-+        };
-+    };
-+...
--- 
-2.98.0
-
+Thanks,
+Yuma
