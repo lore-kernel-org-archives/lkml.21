@@ -1,59 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798658870;
-	b=DstzUryP6oh63ZWarp4ejNifqTx2NZ0W0xlGJCqr75DmSeivWw2vpHzEnOt2pdHqJyLi
-	 vJqt9MLGiiEfRzfT7I2/thQKVhLcIi/3gxjfJpsLsuK8KsLwnG3ISCy3vWEbEIEmCuoXa
-	 exxfOOjrboJ1lNEK3OBDfT93Y3O2bU696/WNFCZBZrkhzteR3+92OOPgI7N9bXQn0L+hp
-	 47sEXHxKK/MgNiw1MlQzaj+OjPxD+adoFGn+x9SdLH9ReNgg6pT8Nw/ne9qR/h2+pUtsM
-	 ksCaIai59WygmEzvlM1ixYn383fPhCK+T9LFxBwfbP0fdl2Q6DeYnXzKiWfG737PaVg==
+	t=1798658880;
+	b=RFk6bjIqcDkekkNZW1x+zUtdJxgsBQsxr6Px4X1IpY91eNnBzLceOV57+KfygX1JAGfU
+	 wCfbczy6ElzNs/SD9Utd1R3nSfjyZ1ysME3fmfnO1lwi4ckRsAtb06ZYn/kd/QVN+tROY
+	 GSizoh90Qlf4HQyCUrh+VxvXwXl1ugvd91u1uH5oPM0Yu52Q+SSeqrUapwUQn0bPzfECv
+	 7UxC9YGYMxiphnRNKjFpEgUySWcu+NR2YwMqzjBYLmpcatviKDzVaXXYcHSyra385IHMc
+	 vvod7Am/ZuCVcQPjb8ccrK845F46RbWq9oY7f1sKXB9gKJa6xR49rgvmdPzeY93al0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798658870;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=SN0DDwA+fPIF7WIp0ktNUkN7FNOyU49ymx64Q8xp0CM=;
-	b=aSAl/4dyOqG7TrZZLDYjRdeDPsO1GxJ3NjUWp7ss43KJLjyak70Klz37FrCy1u/I+Qma
-	 F4bDtdgU+eqpLbnQMVsxDaA1rPwOKnSmiJI2B4A8AZsTzYjkSFWz9yZ7/wF3MlWhI/xmH
-	 wDwr4Mw8wadZcqabH5+dF0JyrhqBQRDM6PiD1c7Pl65SukRphHo8XYcBijLpiAumi28LO
-	 n2PVkkCO0N2dDnst2X5HcIVfxXTsTSZvlSaG76soZYeAbNbgqXoCafJB+xKXKjtQoaU0R
-	 9qucny8tjBXsb+87tKPasmFPM1KPmRoJ+Tl3HL6pMfdu8HyqhnenKCoddEMaIWduCEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798658880;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=FJsaVIJe9kpj5on3BC6yq9FAoMKVVzmdBZZt3w/wwdQ=;
+	b=cMMygE2V3ZXEfNm7zmmHsh2JKgAlAOxCDYKXEpD0txdolod/SX49ktskOuL0uhQf+txB
+	 n1lYQY3aYdlpwS1cc/QK26gwHJEdq+XKZI7qZyh5gXFgPD0BP5BYPwd/voAvc1xVk12PK
+	 x4O/3pZMsAz49QBIoXufRoIgfqR72s+HXiAX6d/f5e6IHGZqxnjxKaapCmgU8+fnrjPy1
+	 CjJRvia3GJUvKM/AoFkLMAWJFK8P3Y4aJukNIwPmdJkRWlOoB+e0ND6tadAriLLUMg1gH
+	 IioLKHo6Ksr3DlFkamdIdPi9e/65obRdeQe0Rmu7JpEMhdUeKRXOU4sAj5G1jQV3oPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1zE5kKq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=pWkxkCF3;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FE5E606A31F;
-	Wed, 30 Dec 2026 19:27:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E78D2606A684
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 19:27:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E78D2606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F1zE5kKq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 492001F000DA;
-	Wed, 30 Dec 2026 19:27:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798658869;
-	bh=SN0DDwA+fPIF7WIp0ktNUkN7FNOyU49ymx64Q8xp0CM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=F1zE5kKqHdpw7C0lYc3ekUVsNzsor1sleWCkmovU9twDYSXV9pDfMWkbTyTy+m9Ls
-	 AzkDRsp1AoWm4NeSUT+nOkV5nZrmFqq/lbVJdl2auP0hLI1c4kacFLE5eDRf9bakrT
-	 BvlWdoBArDEEYwo3U8tJ484ObEN5p2KOrB8e2WF2ThBavnN/vMQ3azEplAe/VbeNF2
-	 2L/CbnVWm4C9nJkMOfIa+4OiYjmpbAZYy7MePKKojJCc3h5RvhSXIS/Kjbrv5NHXEz
-	 WntdyV/+opipJ+Nihd52KaiaDIUv/TmP+Il0jkYEZPK9Zobdm1Whxey+T0i61Y0Uej
-	 IxPPr5fJ9VQgA==
-Date: Wed, 30 Dec 2026 13:27:48 -0600
-From: Rob Herring <robh@kernel.org>
-To: Pengfei Zhang <zhangfeionline@gmail.com>
-Cc: Saravana Kannan <saravanak@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	devicetree@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org, zhangpengfei16@xiaomi.com
-Subject: Re: [PATCH 2/2] of: Drop the bin_attribute from struct property
-Message-ID: <20261230192748.GD249558-robh@kernel.org>
-References: <20261227145312.71222-1-zhangfeionline@gmail.com>
- <20261227145312.71222-3-zhangfeionline@gmail.com>
- <20261229225313.GA3522784-robh@kernel.org>
- <20261230151201.75107-1-zhangfeionline@gmail.com>
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=pWkxkCF3
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4f10ba7c8e8so4854311f8f.0
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 11:27:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1798658878; x=1799263678; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FJsaVIJe9kpj5on3BC6yq9FAoMKVVzmdBZZt3w/wwdQ=;
+        b=pWkxkCF3iJOXXaOa7OwttdAsq2ycQKs7ErSUK2UhajpW2lJhBr4UpfxHmUxIkBXA0T
+         /XqiP34QNOD8pf2TyF3LGDkQtS4TqwFoaCRlEmsFL6NwsMtLETJjaVuw2+4obOHai2tF
+         RSkBzVr6QYoJ8n62+VXlKovNUKS689UFuV1VQXkyQZW23gakB0j02wZziSFl5gnRDQ71
+         aLSl+owME+BSvwURAC8YbTVN6kI09Li97d9va+EWmsn1A9cwxeySOGPXRWWYyMACVnYm
+         5m1Y0RWuQSHjTA0auq6edRFDv4Q6D2QTIGiP67oq3BH8dHrJRcZqQCEtXCC6IhBQ1ho2
+         rHYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798658878; x=1799263678;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FJsaVIJe9kpj5on3BC6yq9FAoMKVVzmdBZZt3w/wwdQ=;
+        b=aCy2KhaGq+h4of/aO/w6UKB4l0BgQxmBzH23RkYZM4SHgUWnytSElh55wT7JhXDGfZ
+         925MtskxiS9TmtyDF0C54Om+jbPBlnDXZkyeho2P6VaeCA0CJ8Z56eI33X0/Cavq3Kpj
+         mdJaiQV5rPcvAQfUcUIBzXRgHsPyWS/adr17gnLpSxSOYf7ipTx4XoJDvwKu4CARFo2T
+         2V7j12Xf2J7U+6chbM/OIJxa/YAU799ZCSCllPNKm7/dICOd7Mu5DaV1Z0wT3S4ya180
+         oeRV5Fx3vYEyJaudu0mqKEpqZjVpng5bk35jr5yRYi/pVJZ9gpQzWU0ABpCZkhiW+cfC
+         bQKg==
+X-Forwarded-Encrypted: i=1; AL+hErGR3WQBaLh6DBMykDSyow24vA1uQmRRx0HZ9l0EqP4lOkQtDeby53oWa4c3NCnq5qbmz3k7OTKmpNNJCKE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF1RMgBhDaCtOcjjLP3rCCXg7At9MFEpVk3cyjTYZ5QOFRga+NU
+	dONiIVI0WDgVjtl6AagA+mMmoq3u+0WVCl1ZUQKxIgxeuvYyTt6FdX77vLTuAkiwf7g=
+X-Gm-Gg: AZFdTZf72oFGByEZF2S3xXKf/e93Y9vGsc/BGQS3eqNeh4lZ6AGrQenOkO5ktasZP/8
+	AdvcUb4vExAqxbpGjARPjoOd11rUlJlZIirh7Edt5BY22NtcVYM57lz7YFrRdTIUrBzB0qJ5vA7
+	W74OnU33j/IgoumgFMHqa55/q2XjXxiR21K7q9KJES+YGSE0qdrMTRKsjm3v7itCM+Av+NtsqMr
+	Sg9NV1COu8sEa1Tz1Yi3C/engpvNbLTQu5fwPXunvhtH5z1xoDcz00S7AtP3cTLVPpy3qS3xXFx
+	M+tO+xxE6GndzHTbbZpkhgFO7EiXT/3Q61ajxPW8j/6kKiR4oE1mG532RKCElplsSuk0LuLQFt/
+	MA8mEZboppDZvflQrxk0KdRZMVVDkz/nhIVS52yBN3eEM0FfHyNtxre1/IsC514q0ltll1Xb2YF
+	jluxmyvUKeWS/1Ff3C9kDPUIicd9SrQcsj+/lZ6pmsTgCCxdw150ltTsixalndRarh5xybQuuv6
+	Vu/4jIcYMPbBAtkU2QtCOyPzZpQNzmx+5m5fOokdP66v+yyuWlWlA3uRJwb9rAfxOxN2oA+Qj4F
+	u90cFQ+NpgeSc0CXmYoSLAqs1kl2rb2JuhQTvlRqsHjdA0OossbOozgHwPQzvPmUAP/M57J4Mzg
+	l6WkbuJFQUCBO9STL
+X-Received: by 2002:a5d:5f51:0:b0:4b3:e5d7:215a with SMTP id ffacd0b85a97d-4f00dbfd874mr42982687f8f.24.1798658878276;
+        Wed, 30 Dec 2026 11:27:58 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f169a5492csm20912066f8f.0.2026.12.30.11.27.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 11:27:57 -0800 (PST)
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, James Hogan <jhogan@kernel.org>,
+ Mike Turquette <mturquette@linaro.org>, Michael
+ Turquette <mturquette@baylibre.com>, Krzysztof Kozlowski <krzk@kernel.org>,
+ Marek Szyprowski <m.szyprowski@samsung.com>, Ulf
+ Hansson <ulfh@kernel.org>, Sergio Paracuellos
+ <sergio.paracuellos@gmail.com>, Heiko Stuebner <heiko@sntech.de>, Neil
+ Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jonathan Corbet
+ <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, Stephen Boyd
+ <sboyd@codeaurora.org>, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, linux-amlogic@lists.infradead.org,
+ linux-doc@vger.kernel.org
+Subject: Re: [PATCH 3/9] clk: use __clk_set_parent() to switch parents in
+ clk_change_rate()
+In-Reply-To: <875wwi4v6t.fsf@bootlin.com>
+References: <20261218-clk-ccf-range-fixups-v1-0-3c515a04a7f4@baylibre.com>
+ <20261218-clk-ccf-range-fixups-v1-3-3c515a04a7f4@baylibre.com>
+ <875wwi4v6t.fsf@bootlin.com>
+Date: Wed, 30 Dec 2026 20:27:56 +0100
+Message-ID: <1ja4lmsh4z.fsf@starbuckisacylon.baylibre.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,42 +114,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261230151201.75107-1-zhangfeionline@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 30, 2026 at 10:12:01AM -0500, Pengfei Zhang wrote:
-> Thanks for the review. I am sending a v2 right after this mail.
-> 
-> On Tue, Dec 29, 2026 at 04:53:13PM -0600, Rob Herring wrote:
-> > I'd like to get rid of all users of 'name' and make them store it
-> > themselves if they need it [...]
-> > We also store 'name' as a property. We could probably just get rid
-> > of that
-> 
-> That would save a good deal more. It touches many users, so I would
-> keep it out of this series, but I can look at it afterwards.
-> 
-> > It has never been clear to me when we would ever need more than one
-> > try...
-> 
-> The loop over the names is gone in v2. I left safe_name() itself as it
-> is for the nodes.
-> 
-> > And we should probably modify the node names rather than modifying
-> > property names.
-> 
-> Agreed. v2 has a new first patch that creates the files with the names
-> of the properties, and only nodes are renamed.
-> 
-> One case is left: a property is added at run time to a node that
-> already has a child node of that name. Renaming the child then would
-> change a path that may be in use, so I print a warning and create no
-> file for the property. I compiled the 4369 devicetree sources in
-> mainline and found no property with the name of a child node, except
-> for the one that the unittest has on purpose. Is that fine with you?
+On Thu 24 Dec 2026 at 15:20, Miquel Raynal <miquel.raynal@bootlin.com> wrot=
+e:
 
-Yes, we've long discouraged having node and property names matching. The 
-schemas don't support it, so anything modern won't do that.
+> On 18/12/2026 at 20:05:09 +01, Jerome Brunet <jbrunet@baylibre.com> wrote:
+>
+>> clk_change_rate() has its own copy of the parent switch sequence of
+>> __clk_set_parent(). This copy has no error handling. If the hardware
+>> refuses the switch, the framework continues as if the clock has the new
+>> parent.
+>>
+>> Use __clk_set_parent() in clk_change_rate(). When the clock has
+>> set_rate_and_parent(), __clk_set_parent() can now program the rate
+>> together with the parent.
+>>
+>> If the hardware refuses the switch, the clock tree now keeps the old
+>> parent, as the hardware does. clk_change_rate() still does not report
+>> the error.
+>>
+>> Fixes: 3fa2252b7a78 ("clk: Add set_rate_and_parent() op")
+>> Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
+>
+> Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+>
+> I don't know if you intend to prevent these fixes to be backported or
+> not? If that's the case I would recommend to explicitly tell it with a
+>  Cc: stable-no-autosel tag (I don't remember the exact line for
+>  that). If you however do intend to see them backported, an explicit tag
+>  might be relevant.
 
-Rob
+Good point. I don't intend to have this one backported, nor most of the
+others. They are behavior changes for things that does not seem to have
+bothered too many people so far.=20
+
+>
+> Cheers,
+> Miqu=C3=A8l
+>
+> _______________________________________________
+> linux-amlogic mailing list
+> linux-amlogic@lists.infradead.org
+> http://lists.infradead.org/mailman/listinfo/linux-amlogic
+
+--=20
+Jerome
