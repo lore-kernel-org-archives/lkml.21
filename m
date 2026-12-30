@@ -1,88 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798602566;
-	b=hMAraLDRKZI/aqDPOrpM2ufG/5xeZmDxvniXSqQuMNrYAaeh0l8DLTL5EKIc2urvf9pX
-	 w1BkUhRl3+7MwDFluBwZKluTeBmyKuMtsE4/1LfXh8oqmN5mYYcVLA9R24JyE53k0GCwt
-	 /o4k7h9igC25MMTZU9J8qTYsUiLy0wUYRkO/GlzFgp5hW26eAdbY3Ej5ootzvFjsBBytO
-	 5Wc2sozDDMCL5aTxklzb5URkwWLKrTbIBwWRmkWiPIOphfx7NZN/MqOtkcQhqjsN83hL5
-	 a/cW5EbhxYaFvHrByVHlwnYgY+WyM9RqJH8bb9gCM+kNa2vRSZ7covXsHy5ISByM+tQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798602566;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=TYVXWOdp9ZN1mt9guHGsxkIIfJKR8TYdGoc2rNY2GV0=;
-	b=EtF895oXEUORdFMYZjWOVs5RGco+t4RBYljXKH+bh3IoPrRl+rfFQ9Vsqn2lb8SQTmqu
-	 z5jYQdsA4/iQOONpy/ZlFlEuptILgOjgMxtoGS1QDC40JLT3YhL5H1PhMbsOeCurSCWsy
-	 PE7d7lZp4vL6KTVCcb3fVms0pl2OPL2evd04dRxq9kwbjY184dQqEGHsvmC5JnPzybT0H
-	 oypTE2zA56BYtGWWfLsPLkuaOv68Gl8hm8zPTc+mCU2dNpbXRRCvbo1ooHycNDY2jLwtM
-	 4rqAmkd5FHflkHJPsbS64FSKXy7UwU8UyJ7Qf0TOLCZPxoilSlzxzF59pTEacDVClVQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=UN21trI1;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798602763;
+	b=KMJA0AwgyFt6817VdLl9gQgSZ5lCfqdySjpA7CUon3eUpv50fqmz4l1JZaBxFoO40ayF
+	 zLX02WIBZtVofu+8QuwsGAscq6VAKOj0PVAr3Je9J59xQelNs1eDrmVPNcvyd+dXE4mI5
+	 njWB1+YM1iNOIuPcWZe1+XkO6EK3tgeFl+mL0L/HmKAcVwhW2nSxYZBonmQ/5qemoT25h
+	 NVrX+fF7Xng/0qQdrksSHN/IaOQsn0KIWtW22TXzaRySQ8FMfXtjvfPA2KT9i/ZTBQgJd
+	 HVAKEp7nJyOBGiUoNeFHj/ke9PjBec3HlJ3g8XI040KtadmbmViOlyXDW0tdQE4/wlA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798602763;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ToifpDj3zhNKO8OjCfyH3ZJwIfjxXRj937ZQckEri8A=;
+	b=Z00MBM6LJ8CJVjpplfTEuToUkdVKa7jXTlQs1pYFKrjETHxtGjU0Fq87pQUok6YUCSVX
+	 kygg5uwdkwseeCmMMVrjNVgmxiP5mKG6nnrYjyPl1Wi4XBuVItO68p8i38ZCq4KTUixc3
+	 amnDdC16a9Ma10OY1gm8lw5jKnKHj/gnl00wiNsc5ad9qM8U4guafis/QpoSsLvHOMF2w
+	 BC1U0cXP3oyz4kwhpznLt2Ktsn0Ru94M0/c/qzZ12MQw9ZqrKUZ8gYWsClhfmEwKESm+6
+	 IkkFu5B6nk5nx1EVxrW7cuPfMMP3aqXxqOypb1Z2jXkhU7UhB5uyf7uSzemAJ978nfw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lZwqRHSv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16A65606A31F;
+	Wed, 30 Dec 2026 03:52:42 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lZwqRHSv
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798602762;
+	b=df9MGjkwlOb8+8pOt3L5AemLrUY9YmUUM7k9cFqk63SNObgxgY6mNxag7JDTP2M9wR4Y
+	 fJ69iNm8DqgdEd2rfA+KcEW/+pi7st2G9LSaKPRTE3TIT3AVLrUKtripT+JY4Ca4HqUEJ
+	 tDawIujl7/VEr46zkUqA01AiwrXavnJk0fWdgANatRPt4vbnb1wXtJpgO4meniWfKjC2j
+	 Imf5A2hNaqpD4mLqk7TbxHkI2FdZgFUjPSHcFLhKIMkgQSaD3GjptoJ2CqmXCyYzZg9JA
+	 okKC0auqwV1/l5+wcpxb4w+2USHnacHRTTUoiCjjgs79Irh3T0lOM1xXAlUUyTnJZwQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798602762;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ToifpDj3zhNKO8OjCfyH3ZJwIfjxXRj937ZQckEri8A=;
+	b=NkC2hGiQDKUS3QD/a/s9kUahDTrMLPsbHoCD/icJ/oaQO2f9qsV9krU9Z7o/BSw5+l8o
+	 93+O5lhxUXE7yLPlm6amzCqY9IIKei7H00qdR3kSvazyTA7VQsXJT9HHKdrs2GCbFYmAt
+	 ZL0+KkhvBl8x3C+Cvy1Uv656JxGmVlSiAZ9QiO1xugwTq1176KIpMb+ZznkYR1ENueAQt
+	 OX3NpZjRFNbV16dkipC9layQYHw/kADDcPrVR41q9nBFxrIXV5NPRz7oFyrkedLtw2+iQ
+	 xXccajCvvQQVFONy7rWOssJuXwHqqDy1r9FqhbV3+5jWOxQLecm+O3yIJFvJtEp8y+A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39ECC606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 03:49:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39ECC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=UN21trI1
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bf3a271d7aso18076925e9.3
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 19:49:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798602564; x=1799207364; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TYVXWOdp9ZN1mt9guHGsxkIIfJKR8TYdGoc2rNY2GV0=;
-        b=UN21trI1JK/6nYVCR4f2CWF4x7+zo11keq6SG3WXgOIyVpB2OoxIagaczlI/I1GXSm
-         7DqFpybUoJF89+hDPyspM0GcfyFc+zRFqS4gciFkdocWhXYQ692fongH8yaDmRsGPyn8
-         Gdjap6yVufubPy6cJR0fjma04Bn6AVy2muyrRHQTbQFRQTpAbek8gRGwVYfwUztDF+cS
-         NTkGsW1bUha6MKbOSa+9j7LkMSNzwj1gxyfve2L0MRmDIn2fLxAGtJLAj6QLDwBzOqRi
-         m7iC9ei+tjfuAkTyVK29p/9Si4XtStRKcptagz/Cuft0Z3/V/Oh3MhZnIvnKTHrdSx0o
-         nvRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798602564; x=1799207364;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TYVXWOdp9ZN1mt9guHGsxkIIfJKR8TYdGoc2rNY2GV0=;
-        b=YaK0B+jCxxgn42D4wePgdQO8oLJe/2o4/z8Px52hgA+QqDcNkO0FRFATxpyQOg9LxG
-         hgdloUtX3vVRioA4FfDzFhSPAck8U5K3iQHVynm6kZO/DEoygKP478UG09qeKsDFt89U
-         ZwMDmUzvbVxCsNPYswkTo2Vh2vRn0aYF41E9Lh8HieOAPlGYYYE79IinZlyBKY8NcXsG
-         S4c6x2ggEkR0h852Q0pbda8AekFakxqFhKkbsE/x1N8Xy3M5Enp2nVprn983CZPBb3Sc
-         LTq/H7SGrw4V05m1cGqfqUSBUiT8MhOQZKqvkqFegXyzKkMgnOjWMy8lMo8TqzoFyLFr
-         et8g==
-X-Forwarded-Encrypted: i=1; AL+hErEQ+Ll+UFnnHnaM0LDDnuEcCKNvMVvx/5t37hqn8qOaVHSoIF/vY+0uOdFrU5p/f66gWX3+DRHtLvySh08=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFAQsI0HnhjIuNgcYPmwVUvB9mUgb6BCR2eKENa8nHgC59BshxF
-	wRrtfQkA8/PBDIvE7JdwLFULWTz9Lg6bPIks0H/iNWaauNrRsTaZUW2Pwt+m41uzEQ4=
-X-Gm-Gg: AZFdTZd/iDpiPOeWlU3Kjuqc76y3OUR/IgwUq+YlWYknJq02bezPnFHAG6zXPA8J0uY
-	F3CL+95DJHwj+A0crjOoAIv+skMTNOy421cAyne2bqokMOmGAdNWCMhJFd0zLVxBxX1t7pZoXhl
-	VpvMzwj8H9geq92FBR6kBGrRiM9vcnzWYPdbvijcrarDvZc6Fb0G6z+fzfW/I9ySPUxKa3QexLW
-	+MzEfTeNXTJRmtHmWoSkj5Iml2O9z0vUO8CHnA71jqFS87IASM/oRnVL31Ovo7dP2ZOXx282icg
-	SkSaZiCD09jY0SKwv5ESiqYs+O6+BvRQdW5VXMX8aw/YfFMARgPInWPsJ0V4xPp+ENYuDYCKQaj
-	wXLmrh7twfq5RYXYzR/BHHe9wP2PiygFxm5DEaf7MhleuEs9Dx6l2UfVxDYyTUiEFsDLl9SuEYS
-	M/ehTHUlt4yJwqadVPFWWCMjPeGhtwt6+0pFXfoiAdiipqID7vsLXr1UZzHW/pJz2itrKbZHRlL
-	FpH1Hycit/RtpLwfniyw4OWJy2yCOUD0ewOJXl6RTFoFAEDAz3VP8vqTihVcZES0VwY8YOozH9s
-	23R/h5pCc3k0kHf27z8zW74H6alG05oDIb+eH7EFHdOb
-X-Received: by 2002:a05:600c:4fd6:b0:4bb:7581:2bb9 with SMTP id 5b1f17b1804b1-4bdcf8b1971mr386348225e9.22.1798602564519;
-        Tue, 29 Dec 2026 19:49:24 -0800 (PST)
-Received: from [172.16.0.229] ([159.196.52.54])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm106001585c88.8.2026.12.29.19.49.20
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 29 Dec 2026 19:49:23 -0800 (PST)
-Message-ID: <67fdc142-93c3-4199-9cb7-37cce8aa2199@suse.com>
-Date: Wed, 30 Dec 2026 14:19:14 +1030
+	by smtp.kernel.org (Postfix) with ESMTPS id 278C01F000D9;
+	Wed, 30 Dec 2026 03:52:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798602762;
+	bh=ToifpDj3zhNKO8OjCfyH3ZJwIfjxXRj937ZQckEri8A=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=lZwqRHSvBKAqyW/9+Zzcxbdbq2ujBrIxGjzwKJEbOnLF9GJwLswVra8ycyXuWIsuz
+	 zairieVA1Rd7CRqxIYBIVGEwYpYEMR4LxBYV+/I4uTH6+DRoxc/TDbmjH7DUWXTgpt
+	 pkPqu+Wo7pGap7841ZmHqILK3iP3uv7vw+OiajpCOP7oslY/VQdpR0UZLWasePgOyE
+	 wvLvsOAP9y5vGlsNncfloN9syTGxPp+gSw4H+VtbPWFcItJEfAQuXq+wAYIjcO0Yho
+	 hsBnSDOlsNlQXJBBWVC86g0dmD5cj/g8sUBDmwDXHml2wgRsV2wwj0OjGRHSfoCTck
+	 cPYqsx6sg+XVQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 80289589B0;
+	Wed, 30 Dec 2026 03:52:41 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Wed, 30 Dec 2026 04:52:30 +0100
+Subject: [PATCH] ceph: don't treat every LSM as one that uses security
+ xattrs
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,97 +83,137 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] btrfs: accept a list of rescue options again
-To: Yifan Feng <evanfengff@gmail.com>
-Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
- Josef Bacik <josef@toxicpanda.com>, Christian Brauner <brauner@kernel.org>,
- Johannes Thumshirn <johannes.thumshirn@wdc.com>,
- linux-btrfs@vger.kernel.org, linux-kernel@vger.kernel.org,
- Yifan Feng <yifan.feng@bytedance.com>
-References: <20261229215216.53298-1-evanfengff@gmail.com>
- <15dbb408-8304-4791-9a5c-5c323bc88b32@suse.com>
- <c3b64e5a-4c46-457d-8451-82ba220e6cc8@suse.com>
- <20261230033855.77291-1-evanfengff@gmail.com>
-Content-Language: en-US
-From: Qu Wenruo <wqu@suse.com>
-Autocrypt: addr=wqu@suse.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
- FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
- Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
- +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
- WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
- /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
- qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
- rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
- Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
- E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
- vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
- g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
- AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
- SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
- Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
- 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
- os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
- UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
-In-Reply-To: <20261230033855.77291-1-evanfengff@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261230-ceph-security-xattr-wanted-v1-1-f121a04a4e47@clyso.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMMQ7CMAwAwK9UnrGUBoEEX0EMxnGoGUIVu6Wo6
+ t8JMN5yK5hUFYNzt0KVWU2fpaHfdcADlbugpmaIIR77uA/IMg5owlNVf+NC7hVfVFwS0umQOAe
+ KOWRowVgl6/LLL9e/bbo9hP07wrZ9ADSY+s1+AAAA
+X-Change-ID: 20261230-ceph-security-xattr-wanted-a95dcf0a2f0f
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: =?utf-8?q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, 
+ =?utf-8?q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
+ ceph-devel@vger.kernel.org, linux-security-module@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Zhipeng Li <qiuxinyidian@gmail.com>, 
+ Xiubo Li <xiubo.li@clyso.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798602760; l=4316;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=hystDC7HVMJLBuBT5vk2q4w8Z7HySRolsMSn05WbRJI=;
+ b=/9sTIDg88YE2rlez0uG+9InOuTwIjQn7KgZUZ4FoaD92YRTR4LRtC0emBdmjihwIh8VXc4lQI
+ 6O95fFK7UzeD9/k57CcxE5Bo16gUMtdCiDQCP+PGsOw8tPVhNCXrQSw
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 7bit
 
+From: Xiubo Li <xiubo.li@clyso.com>
 
+ceph_security_xattr_wanted() and ceph_security_xattr_deadlock() take a
+set inode->i_security as "the LSM reads a security xattr of the inode in
+d_instantiate()". Only SELinux and Smack do that, but i_security is set
+as soon as any enabled LSM asks for an inode blob, and Landlock and the
+BPF LSM do so as well.
 
-在 2026/12/30 14:08, Yifan Feng 写道:
-> On Wed, Dec 30, 2026 at 10:21:15AM +1030, Qu Wenruo wrote:
->> That's unnecessary, as changes to ctx is not reflected immediately.
->> Only after a successful parse, btrfs_ctx_to_info() is going to reflect
->> the changes.
->>
->> So that's why we are always directly modifying the ctx members, and no
->> need to bother unknown options.
-> 
-> Thanks for the review.
-> 
-> For mount(8) you are right: it gives up at the first refused option
-> and the context is thrown away. The case I had in mind is a caller of
-> fsconfig() that goes on with the same context after an error:
-> 
->    fsconfig(fd, FSCONFIG_SET_STRING, "rescue",
->             "ignoredatacsums:nosuchthing", 0);    /* EINVAL */
->    fsconfig(fd, FSCONFIG_CMD_CREATE, NULL, NULL, 0);
->    fsmount(), move_mount()
+With Landlock enabled and SELinux and Smack off, readdir therefore does
+not link a new inode to its dentry ("security xattr deadlock"), and the
+inode and its caps are dropped again. "ls -l" then has to look up every
+file and get its attributes from the MDS in separate requests. If another
+client has just written the files, those requests can also wait for the
+MDS journal, up to 5 seconds each on an MDS that does not flush it for
+them.
 
-Yep, that's a case where stupid programs can still do stupid things.
+Ask the LSMs with security_ismaclabel() whether the SELinux or the Smack
+label is in use. Nothing changes when one of the two is enabled.
 
-But if they choose to ignore the bad options, I guess it's their choice.
+ls -lta (cold cache) of 1200 files of 4k, 3 seconds after another client
+created them. Ceph 18.2.8, SELinux and Smack off, 3 runs each, seconds:
 
-Completely ignore any valid resucue options but keeps all the other set 
-options, can also be very confusing.
+  MDS            LSMs                 without          with
+  18.2.8         landlock,apparmor    34.3 34.3 34.5   0.72 0.79 0.81
+  18.2.8 + fix   landlock,apparmor    4.2 4.5 8.4      0.62 1.45 1.53
+  18.2.8         apparmor (2 runs)    0.56 0.74        0.75 0.80
 
-> 
-> An earlier version of the patch set the names directly in ctx, and
-> there this mounts with rescue=ignoredatacsums, half of the refused
-> list. With the two variables it mounts without a rescue option.
-> 
-> That is a caller ignoring an error, so I do not feel strongly about
-> it. If you prefer the direct form, I will send a v2 without the two
-> variables.
+"fix" is the MDS change that flushes the journal for such requests (ceph
+commit 483c915d482). With it, the number of requests drops from about
+2530 to 1600.
 
-I'd prefer keeping the existing direct ctx modification, which can 
-reduce the size of change, as most of the btrfs_set_opt() lines can be 
-reused.
+Number of the 300 new dentries that readdir skips, by enabled LSM:
 
-I guess Sashiko may or may not complain, but considering we're already 
-doing the direct modification, it should mostly be fine.
+  LSMs                                without   with
+  SELinux (enforcing)                 300       300
+  Smack                               300       300
+  bpf,landlock,ipe (SELinux off)      300       0
+  bpf only                            300       0
+  landlock only                       300       0
 
-Thanks,
-Qu
+With SELinux in enforcing mode, a confined domain that may read only one
+of two file types got exactly the right 150 of 300 files, and EACCES for
+the others, with and without this patch. That was checked after readdir
+with a cold cache and after another client had changed the labels.
 
-> 
-> Thanks,
-> Yifan
+xfstests (652 ceph and generic tests, 480 of them not run, KASAN and
+lockdep kernel) gave the same results with and without this patch, both
+with SELinux enforcing and with SELinux off. ceph/006 fails in all four
+runs. generic/030 failed once with "umount: target is busy", which also
+happens without this patch when several tests run in parallel (31 of 238
+runs without, 28 of 247 with it).
+
+Fixes: 315f24088048 ("ceph: fix security xattr deadlock")
+Reported-by: Zhipeng Li <qiuxinyidian@gmail.com>
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+---
+This was found with "ls -lta" on a directory that another client had just
+filled: more than 30 seconds for 1200 files with Landlock enabled, less
+than a second with this patch.
+
+An LSM that isn't in the tree and reads its own security xattr in
+d_instantiate() is no longer covered by the workaround for the deadlock.
+In the tree only SELinux and Smack do that.
+---
+ fs/ceph/xattr.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/fs/ceph/xattr.c b/fs/ceph/xattr.c
+index 39634c777c4e..dc3a448eba7d 100644
+--- a/fs/ceph/xattr.c
++++ b/fs/ceph/xattr.c
+@@ -1381,16 +1381,23 @@ static const struct xattr_handler ceph_other_xattr_handler = {
+ };
+ 
+ #ifdef CONFIG_SECURITY
++/*
++ * SELinux and Smack read the label xattr of an inode in d_instantiate().
++ * A set i_security alone does not mean that: other LSMs, e.g. Landlock,
++ * attach a blob to every inode without using any security xattr.
++ */
+ bool ceph_security_xattr_wanted(struct inode *in)
+ {
+-	return in->i_security != NULL;
++	return in->i_security &&
++	       (security_ismaclabel(XATTR_SELINUX_SUFFIX) ||
++		security_ismaclabel(XATTR_SMACK_SUFFIX));
+ }
+ 
+ bool ceph_security_xattr_deadlock(struct inode *in)
+ {
+ 	struct ceph_inode_info *ci;
+ 	bool ret;
+-	if (!in->i_security)
++	if (!ceph_security_xattr_wanted(in))
+ 		return false;
+ 	ci = ceph_inode(in);
+ 	spin_lock(&ci->i_ceph_lock);
+
+---
+base-commit: f5661c82a09311edac82bf05f08d74b188e8fc2f
+change-id: 20261230-ceph-security-xattr-wanted-a95dcf0a2f0f
+
+Best regards,
+--  
+Xiubo Li <xiubo.li@clyso.com>
+
 
