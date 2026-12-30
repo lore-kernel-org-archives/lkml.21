@@ -1,56 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.27.115
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798590491;
-	b=1OqKy1ouVho1DfohZg4QmpQ+DUNFLMdgiLhrSNqtJXzI6EOsG7brwSSZwlse4bOVGweP
-	 rU8HP2ESgkqjTkZXySrRPBsgtlIkAirUbFjXr9oAjKvgrIIqkUtjUQ2zw+hnCVL8BzZfa
-	 6KisS+7R/UyQTfFp8czGZTQXANHAwk75VSd/YIzcJHw6MZEZnPRDh4MZ3hyNZE0rsUbQz
-	 yI7xfQi/JRFd9/27z96jI5+lziEAx2pdPbpCBOFEFlfYtvpBKIEo5DPa9/IkuUL0H2cwW
-	 c/vE4jKBbHvVAwmIu63M7A+/e/1sE7rjn++qhSPZPaB0gN78+bozb9JrTWXT5mGHUxQ==
+	t=1798590720;
+	b=dp2SH8wSF5CglCKgwnvUvO8cOV4zVhkgX+aEqkZi02JJriHjzgAdJnsIqD7F9mA/CPVM
+	 o3bfW/3Xn2YufFxVeKcsRIAYqXYaT5oEICGx3Jn/XgVM+3W+U8TX2KZkNPumX5K+ym7mO
+	 TX+bQHwMx7/yPoApO3KmQN13LsJ+G9CLwMparbe6AMkoQmJEnje8tQupXVAXMDPss6pc3
+	 PFuI0ud4PA2CiqGIjVaTYFk6lynve7PdF5YcOzQdyZLCia+c4EsX99IPMjxQaITcaji1V
+	 XE9OyJPhFMgVTVHoLf6Nk+W/28OiMvUMPwjSIMnNzY+oPPsYy+n0O4xUGSkOzUzx4gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798590491;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-Virus-Scanned:
-	 MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:
-	 User-Agent:Message-ID:X-Sender:Content-Type:Content-Transfer-Encoding:
-	 Feedback-ID:X-SES-Outgoing;
-	bh=aXf9Ol0fsmbojICg82UttdvD3WaPApb5qcvEOQQ9ueM=;
-	b=dPqbrc+mFwtlGJAEhFjPkVT64ZSwdHe7YnrILiqo4dQkzQkOj29uwywzkUgz3lQQiz7x
-	 rI8skdkETxoTrU1KYgdzWyyCXLV8MbLt2O5ftHv+LE+rKigTOqtye7N6Sc5ls12EjYoDa
-	 oCTqQz4t/a9k1GuQpT0gumpJaiKTwISfpTBIPPheZthn57gJKBhmdSV1wh1ZreIzcIWIG
-	 uzR6EwQ4lAKgvj7NlJfOaWRAZffC3jAfhsHSnh/bngHnuK+LZCR0ADBYoID+tsUOmUxqb
-	 Wj4D9IzKf8H/GvX7vfUwy+voJZ4sj8uK4SDZmdO2lsmPUQmrKDDV5+uqRIEf8IXdakg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798590720;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=kfzfYbQxlHoMPbvLrs32J6cL2mOjvEnEgfRa5Q69+Q8=;
+	b=KFUbcEh1ODbmQBjpfKLXa+OHSeuhdpA/Ot6zM8IJqpTg7mp2j9w31uq+QUF8gu9Bfq3P
+	 p1z8iTpiv41d9+DzJM2KzQ6mZxy/lGlA4Ojh+00DNZPyskQhKXqMGtIudpyK9hbodLbB3
+	 JVrd/Wo+25JXZJK1llASh0snHdsWFCDPyDmMq7rIX90DYAjLQktILgcn9ow/x1R6a2dA0
+	 xgiqfJrEdZi85aH5ge1GTvFFgvSkgnjqusY2/xamABcAUbG3mV/F3EdEPcyZnMVgD0d2m
+	 doGc7Wb+GWkn3ximf/R2drQH1GX48B0ym+bLcqEbzCgHUiLpPh0eJQFeVA7/20ujwbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=retsim.com;
-	spf=pass smtp.mailfrom=us-west-2.amazonses.com;
-	dkim=pass header.d=retsim.com header.i=@retsim.com header.a=rsa-sha256 header.s=abaygg6onarqet2uti4t4yyiczbpngnf header.b=bAzPeo1T;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=eBM9YyGr;
-	arc=none smtp.remote-ip=54.240.27.115
-Received: from a27-115.smtp-out.us-west-2.amazonses.com (a27-115.smtp-out.us-west-2.amazonses.com [54.240.27.115])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=PxH+veZM;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ACB5606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 00:28:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ACB5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=retsim.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=us-west-2.amazonses.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55276606A335
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 00:32:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55276606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=retsim.com header.i=@retsim.com header.a=rsa-sha256 header.s=abaygg6onarqet2uti4t4yyiczbpngnf header.b=bAzPeo1T;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=eBM9YyGr
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=abaygg6onarqet2uti4t4yyiczbpngnf; d=retsim.com; t=1798590490;
-	h=MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:Content-Type:Content-Transfer-Encoding;
-	bh=aXf9Ol0fsmbojICg82UttdvD3WaPApb5qcvEOQQ9ueM=;
-	b=bAzPeo1TGIw0vaU7cgcC7Oyevevgjw+pzB9wZEOUL2eSuRG1fd67TYIfqc2y3RiY
-	1YcaJ1PNPWgxQmMRd+F5RgYF+5kCcoyDcoeqWDrxoxgVXEMDlqE4FIRL0YalxlDbc0h
-	3FcJSFlVUwPok3m2TdhyggXiNzwRftnpcedGcJb8=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798590490;
-	h=MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:Content-Type:Content-Transfer-Encoding:Feedback-ID;
-	bh=aXf9Ol0fsmbojICg82UttdvD3WaPApb5qcvEOQQ9ueM=;
-	b=eBM9YyGrs25CyMGXUkbyw0+nExxLECbcTcMCiwYMHf70c/hB/SQCIwqobquk+KbC
-	IM4C6lnpu0hWWnCp7FhmSh3p62VfFz7ydzNiGUyRj9UaUjkT7fNo49Ut0hY+97W0yxR
-	Xb5NxgyclS8JoCKhXdmSVGnOfvrzDAuzgA06wxYc=
-X-Virus-Scanned: Debian amavis at 
+	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=PxH+veZM
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
+	Cc:To:From:From:Reply-To; bh=kfzfYbQxlHoMPbvLrs32J6cL2mOjvEnEgfRa5Q69+Q8=;
+	t=1798590720; x=2113950720; b=PxH+veZMWM7OMfX748C3cFrAMKDxced1tWIIY0+xmJ+RKyG
+	E8z3/UlhPz5nso4MALc66MV0F3dMd53lGb2ZRzAyOh6bq4Ot7uK8s+DOY91qNV89+iiofHANEnTod
+	hlHnWyG0SjqO4KoOUp0bFP4BwBE0R4vL4Lb8wvPcjyvE0Lve7Lc0T3waF6lbu+NjoyJvPJ/WlpOLc
+	aKxSMJ9eh6TN6fd+TWMsmFQNg7Q5zvnukrCXNPMYyak/u0Hp0rr8mVUOz5XLlBe0pTvoem+urwGn5
+	DnblCaxp92d1MoK3jNGMChaYZ4UhD4bwefR1jijsdlREurHZ0SqQy1iLacQ4iJEA==;
+Received: from [58.29.145.179] (helo=localhost)
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+	(envelope-from <changwoo@igalia.com>)
+	id 1xihbe-0000000BC8r-3inE;
+	Wed, 30 Dec 2026 01:31:55 +0100
+From: Changwoo Min <changwoo@igalia.com>
+To: tj@kernel.org,
+	void@manifault.com,
+	arighi@nvidia.com,
+	changwoo@igalia.com
+Cc: david.dai@linux.dev,
+	Gavin Guo <gavinguo@igalia.com>,
+	kernel-dev@igalia.com,
+	sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v9 0/2] sched_ext: Add p->scx.bpf_priv for O(1) task context lookup
+Date: Wed, 30 Dec 2026 09:31:47 +0900
+Message-ID: <20261230003149.1272512-1-changwoo@igalia.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,38 +69,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 00:28:10 +0000
-From: lewis@retsim.com
-To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>, 
-	Jassi Brar <jassisinghbrar@gmail.com>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
-	linux-mediatek@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] mailbox: mtk-gpueb: fix rx_status race and noirq
- suspend IRQ
-In-Reply-To: <20261230-upstream-mtk-gpueb-mbox-v1-0-e451d8ded5b2@retsim.com>
-References: <20261230-upstream-mtk-gpueb-mbox-v1-0-e451d8ded5b2@retsim.com>
-User-Agent: Roundcube Webmail
-Message-ID: <010101a2c458e737-bbd0c3d8-31bc-4b90-9880-a84e72c09c63-000000@us-west-2.amazonses.com>
-X-Sender: lewis@retsim.com
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Feedback-ID: ::1.us-west-2.jZ+gdeR9TqNTaB6Dq50UPG8S0IjuYZETsFsi7SlhF6Q=:AmazonSES
-X-SES-Outgoing: 2026.12.30-54.240.27.115
+Content-Transfer-Encoding: 8bit
 
-Hi all,
+Patches 1-4, 6 and 7 of v6 are in sched_ext/for-7.6. This resends the
+remaining scx_qmap patch on top of a kernel change that makes the lookup
+safe.
 
-Adding Venkat at the right address. I had the wrong one on Cc when I
-sent this, sorry about that.
+With sub-schedulers, a task can move to another scheduler whenever its rq
+lock isn't held. v7 left it to each scheduler to check that
+p->scx.bpf_priv is its own, and qmap_dispatch() missed a case. It could
+write through another scheduler's value for @prev, as the rq lock can be
+dropped before it gets there. Such a check is too easy to get wrong.
 
-Venkat, patch 2 overlaps with the irq_no_suspend flag in your MT6983
-mailbox patch. Mine passes IRQF_NO_SUSPEND unconditionally, since MT8196
-needs it too, so you could drop the flag if this goes in first. The full
-series is here:
+Patch 1 makes the kernel keep the owner's id and a sequence count next to
+the value, so that scx_bpf_task_priv() returns the value only to its
+owner, as Tejun suggested. Patch 2 is the qmap example on top of it, which
+no longer needs an owner check of its own.
 
-https://lore.kernel.org/all/20261230-upstream-mtk-gpueb-mbox-v1-0-e451d8ded5b2@retsim.com/
+Two details differ from the suggestion:
 
-Thanks,
-Lewis
+ - The id is the low 32 bits of the sched id, as with p->scx.slice_oob.
+   That squeezes the value, the id and the count into 16 bytes, so a
+   lookup can read all three from a single cacheline where the layout
+   allows.
+
+ - The reads use read barriers, not acquire loads. The verifier rejects
+   load_acquire on a task pointer that is trusted on one path and RCU on
+   another, as in qmap's lookup_task_ctx():
+
+     same insn cannot be used with different pointers
+
+The scx side, updated for v9, uses scx_bpf_task_priv() in its shared task
+data library and in scx_lavd:
+
+  https://github.com/multics69/scx/tree/changwoo/taskc-caching
+
+ChangeLog v8 -> v9:
+ - Mark scx_bpf_sched_id() KF_SPINLOCK_SAFE, so that scx_bpf_task_priv()
+   stays usable with a BPF spin lock held (Andrea).
+ - Add __scx_read_mostly and cache the caller's id in it, so that a write
+   to another global doesn't bounce its cacheline (Sashiko).
+
+ChangeLog v7 -> v8:
+ - New patch 1 (Tejun).
+ - scx_qmap: Take the value with scx_bpf_task_priv() and drop
+   lookup_own_task_ctx().
+
+v8: https://lore.kernel.org/r/20261228144751.613288-1-changwoo@igalia.com
+v7: https://lore.kernel.org/r/20261223130259.311038-1-changwoo@igalia.com
+
+Changwoo Min (2):
+  sched_ext: Check the owner of p->scx.bpf_priv in scx_bpf_task_priv()
+  sched_ext: scx_qmap: Cache task_ctx in p->scx.bpf_priv
+
+ include/linux/sched/ext.h                | 22 ++++---
+ kernel/sched/ext/ext.c                   |  4 +-
+ kernel/sched/ext/sub.h                   | 26 ++++++++-
+ tools/sched_ext/include/scx/common.bpf.h |  6 ++
+ tools/sched_ext/include/scx/compat.bpf.h | 73 ++++++++++++++++++++++--
+ tools/sched_ext/scx_qmap.bpf.c           | 27 ++++++---
+ 6 files changed, 130 insertions(+), 28 deletions(-)
+
+
+base-commit: 1c24a707f9f13aece0e282a38eeff82a5774d7e4
+-- 
+2.98.0
+
