@@ -1,45 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620159;
-	b=ZYWOY7zkvjwuYvLl8LLZPzVfpJKeaqj4VUpNbV037xkwk46YXpmd5u5V9M+f/iGHFYYm
-	 YK1jQqYLoAfgy6uGl74/cVz4Uc0zQ6adTJaKiac1HlvBZ8Mu1yXKMsR0yPvWmmVe5ZTBA
-	 rQr2rugUWO0l+E4fQLRuG4GJDxzawNMcst/tu7k2YCCx+AizxZxLZdA32LmEcaBTk8fFT
-	 GIpd+7XYwzK+c7PNVEqEvrV6+UoO2nQpnvyKXVvkaQEvK7NoRJF54+bQClyhbFtt9TWM/
-	 T5iDYNLvekOadYN99sSDJtSvkHbBrkZGNzQCiPOhhVt2KS0xAls+Au16hcAB0osVTdQ==
+	t=1798620252;
+	b=ZaBOR13R+Wub5mgPnRMUQWI/uBGDzS48itC1Hjyx6KzTSgMOA3XnYDqMKK9HzoLzWkLz
+	 SZRGD1/QBhtIE+3686ZVLV/jZTGWJthbvONPcshm+spZul9IBb78e3MC8l1X2etEzUj5k
+	 FpqUAtfG3NlJ31nCRIq26IhZ+FBDN+YJBBVtg3+jZ5jWd1MtI4KvjHbLIJS1bOzbINY15
+	 jgdFWqGDAD4V8UW8xWO+hOxYCmWNEaNkwgZmI/XVivc0RKpEzWAkTr3v0v95CtuBvaVLY
+	 N2pmL3vTEa4h9gL9oXuZaGX2YcITSMZNtSwNsPSVWeVadL9/Bo6dOoMb/XnyssFlhJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620159;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=tN1HM1KdASk4y8rwqHcT+yP1/StrGIk5ZlvxrZRdbBI=;
-	b=ZfRTWioWfcu0IOq4KY3ULYo2Pmy/7j+cHvhBhLyCV96rHh5uDMKdUykA/4FoHIiAhdBp
-	 Kr8QgVTX+C/oJsjk1xzI0O+HUMY16y7n6xWNoY3pjZjWLDagejVhLtTC5ATFklXXkpdFu
-	 tD6L8h8/BlxepW+b8cRxQ9yE9Z7+rDnlE0+/I6gK3/sMNlWyiHPLciIpHDC+m1GCncQbf
-	 qwVT6lWTITJ4gocrcf2GfNPokPywcTsh0n2HYjhlvQRzxh79o62U9iyuouW6N9xQ+6dRs
-	 p2SZ+zAS9bpPiredmEQ+Zzn7CPYTIPCCiYSc2e4LtyypaHVVk9GVSncdVRZfuYqJTjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798620252;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=BbsYpLn9grd+8dlomIMNcV2mam5r5BwlIeOb2eWOBQA=;
+	b=zab4167cSf5AkLCtaHmO0qgnL+zlP82ik7fLa6eMfseWWiWjfcVWEkQfLJ/sJb1Mc1i8
+	 VLrnybJcHQzZraAQRoGSHiE6KfKb/jtQddpfhRsrBEBxhx0sokkwfYNGssWk2dLqMwRWF
+	 08+bXglj9ugWuLZtagVZtXkzXi72lRv787XEPoP1TkTIV99ixu8q3y4UJo78Pr2KFunXH
+	 zOU+69LNo9o1ORkKZnlihp8t/0MVH2wXKGaa5iukT1BB7DuScE4zz+wsPko1ccpad+WcR
+	 mS31/xIDQvY7CIftqNHSjsn4baqj8W8n2X9Yn9vXThnlIX+XQfGN5QGOj/5FxJrdyZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SaVoJso3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cqm1QO7E;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85583606A335;
-	Wed, 30 Dec 2026 08:42:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C65E7606A335
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:44:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C65E7606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SaVoJso3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16DDB1F008B5;
-	Wed, 30 Dec 2026 08:42:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798620159;
-	bh=tN1HM1KdASk4y8rwqHcT+yP1/StrGIk5ZlvxrZRdbBI=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=SaVoJso3CEC0urFXNQ4zw++BhScl59qAP5prtglSr8rgSeSbo6ELiV2UdCrjrn7Rs
-	 WsuiHQLuPGcBVupXbAQ8TK68N1C87iuSmagq+BnWl4nP8jKdpYi8JIsVszqTvLBLFs
-	 sJOIk/IB0F4qZZDihDUa0lqsfw3S3mztdeJ7/B/It+jnIuhwh3bdp3X7ObE83CXACM
-	 2y+w4Z1C0rTTF/sWIM5EuzJjqMU18e1kOwQRN+FW4MKo/NV0Jc8xdduOm2ZnS2MKM0
-	 9WiJswgxfq7eBWskj2urq/9frQHK3EeEK4wWODnkf5zoH2tGuL5tyRmgB9nzxr0Ek3
-	 wtpYvPts1tIbA==
-Content-Type: multipart/mixed; boundary="===============5142811237390025954=="
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cqm1QO7E
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bf34cbec06so19124145e9.1
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 00:44:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798620250; x=1799225050; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=BbsYpLn9grd+8dlomIMNcV2mam5r5BwlIeOb2eWOBQA=;
+        b=Cqm1QO7EWzp6VROeF8SRyGE2T/TqY5lrlj9A+Q9RraxsOuA2ObNT/AcWprZ4lTI2UI
+         DCnKSBa4NjuVioy8ydutu8h5xLDG5Kbskoqv7Q8L8hCy1cgCwbm7BThFdRrucUto3yn8
+         vu4VvIAFdUZuxS4/mpkujXjF+djSBpEBu4m1ovZ9NBQ94yf8nAvAVwfF8w5uoMX7yczr
+         CCvuCAFXWgT6qRdlBKFmY4p1DclOx+GaW0zAGVB4CVU9lNkbEIG3BL1YVNSj7/yowyV8
+         H8dW95lIvpDelh6vz8MsFqaIMJOKqiX9izvVAUOHxypkuIffNrGUZQK/eCFyAZnc+mzZ
+         CwDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798620250; x=1799225050;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=BbsYpLn9grd+8dlomIMNcV2mam5r5BwlIeOb2eWOBQA=;
+        b=syewVL3KhuWxoW2um3/IqmyqSpl00ZJC7FyQNVCQchQpVLuugzPewnoOtLm3uvUrjI
+         HWdLo6OXdZQZDZMf0xZ5MvHdtWp4gj7suyCuyyLjp782k8Nz9wsTsffwpzvD6wGHyfpc
+         mctYgONfZ7VVKTfCRzrWht91HhTlUTcT4y/J5z0J97aLdS8AmL319F1ehUF1OqARkG9q
+         QkIKIWLDU2yyN8QUjyeVvySZxGzURGzIEqhQf2E6WJELZNefLx6Melwa2LSCeMkAwXJH
+         +j3C1QjfSnfOdDt0fSbINgBTI/aeapY8AaYICGL5k6kdFwYXgUuUviWq+0LY5SAIEDvz
+         gyBA==
+X-Forwarded-Encrypted: i=1; AL+hErHjn9E5iPJt+qxxbdLsALxj6+d/4WTHLuBGQo2C17dr0bDWSAdRTFZCTpUKjt3JaFiCyZSooUTgqtmJaX4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uErOm7IfOU7yneLdS+P2JjraqL7tceRYop1L6xcTbvVzlsD1yy8
+	kjGM4VbDDEuxZl3W93W/FhREqWMMF1zYd25v6sHD9EACxD0mYniJxU1o
+X-Gm-Gg: AZFdTZfVa7pVNYKBNvOfXkIJ1bzQ/2zTOF8oEvv4tXMGeiWi2e38roc47x00XK1HMSV
+	Vh7RKZiPxh+NkfwFZFJsaILcx/jVfV1S4aQVrmjCQB7ndaGCvaX0WUzJ7RLoyYr9CuG5Knm8aAr
+	bVNvgOVuZmANAWnd9afTtfLQ79ghy0XcJo56bz/sREVSZEZc+eEbShyutJLASfIPYKFvR1aniJl
+	a1czqFGDxHxCqXfQe85sFKRmnome1I7AZSG/iGxF9EQNzo6O293uUPmTU2G/wumYptT8KIDXbms
+	7XKEX4x9RRmyuj9BLe4nsQTISbh0Li3uwRIKyhdah7D6t/9Y97ki6SDo1ZKSS8+LGDtqWvXgRwz
+	76H6AiBPGgQn8JaWIUx6HsmL8lLXdPzVxEucP0GtGwtHIUZ27DoosO2tqhTc6lMCn0TGIhv0aHc
+	53gwxB69/eIWDZ2+FLRI41I6XrzxQEK5uubdop0kSVKbRo17Dz5OFZkhdHTZtnkBDpU3HZqkQik
+	EtNbnJnmxPpX8vtBDz9ckhwKy8dGAOJxc4sUw/2B0/PmKkOQpc6DbaXV7XBOpsK52dkE9SNlMXG
+	1ljHDTYHe/a749ptpJEyhoUvA+JLk3OTN7Rn2EQKH+SYKYrj5KNijTtCOYAIYTzYxfkIsyZiIUk
+	=
+X-Received: by 2002:a05:600c:3ba8:b0:4bd:d10f:ff01 with SMTP id 5b1f17b1804b1-4bdd110009emr417473735e9.31.1798620250125;
+        Wed, 30 Dec 2026 00:44:10 -0800 (PST)
+Received: from [127.0.1.1] ([2001:861:3201:3d10:5f3f:9d9e:f00:5c36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102b098sm693728185e9.7.2026.12.30.00.44.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 00:44:09 -0800 (PST)
+From: Gary Bisson <bisson.gary@gmail.com>
+Subject: [PATCH v2 0/3] ASoC: mediatek: Add MT8188+WM8962 support for
+ Tungsten devices
+Date: Wed, 30 Dec 2026 09:44:03 +0100
+Message-Id: <20261230-mtkaudio-v2-0-ebe7539ac293@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,68 +94,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <54bb453ff49f1f2531167aaf4bfdb42aecc2d715c375d720938d4f7107992f6d@mail.kernel.org>
-In-Reply-To: <20261230075058.e221eceb261d1f51.tcx@cmss.chinamobile.com>
-References: <20261230075058.e221eceb261d1f51.tcx@cmss.chinamobile.com>
-Subject: Re: [PATCH bpf-next 2/3] bpftool: Add 'before' and 'after' to TCX attach
-From: bot+bpf-ci@kernel.org
-To: yanxia@cmss.chinamobile.com,bpf@vger.kernel.org,qmo@kernel.org,daniel@iogearbox.net
-Cc: netdev@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-kernel@vger.kernel.org,ast@kernel.org,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,shuah@kernel.org,davem@davemloft.net,kuba@kernel.org,hawk@kernel.org,john.fastabend@gmail.com,sdf@fomichev.me,danieltimlee@gmail.com,gyutae.bae@navercorp.com,siwan.kim@navercorp.com,hi@tychen.cc,yana06070@163.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed, 30 Dec 2026 08:42:36 +0000 (UTC)
-
---===============5142811237390025954==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAFPENGsC/23MQQ7CIBCF4as0sxZDMdDWlfcwXSAM7UQpBirRN
+ Nxd7Nrl//LybZAwEiY4NxtEzJQoLDXEoQEz62VCRrY2CC5UK8TA/HrXL0uBmdOg+t6itE5CvT8
+ jOnrv1HWsPVNaQ/zscm5/6x8kt4wz3t04SqFU5/hl8poeRxM8jKWUL9IHoCWgAAAA
+X-Change-ID: 20261229-mtkaudio-c39688de5df5
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Alexandre Mergnat <amergnat@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Trevor Wu <trevor.wu@mediatek.com>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ devicetree@vger.kernel.org, Gary Bisson <bisson.gary@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798620249; l=1687;
+ i=bisson.gary@gmail.com; s=20251201; h=from:subject:message-id;
+ bh=uwcH6y+WQ2Z9igr29G0npveYChfSX0AjksiEa/ze5EI=;
+ b=V3x6AjtriD2WLLybVrR0HZqhyGB2jSHimDKmECbrUQpcrjKlmKB0Wmrvt+RZdGl95hiz/bi3W
+ uk0X761xX9aBQS8xSSj3miId3QsUVxbIqCFeZZkJOGaj181bAyLaq5Q
+X-Developer-Key: i=bisson.gary@gmail.com; a=ed25519;
+ pk=eaOrLwovHUZBMoLbrx+L1ppj+AH+TfgxkVhIEyrhkeE=
 
-> bpftool: Add 'before' and 'after' to TCX attach
+This series adds support for the WM8962 (I2S) codec with the mt8188
+soundcard so that it can be used on Tungsten510/700 devices that are
+already upstream.
 
-TL;DR: Nit only: the new bash-completion code for TCX before/after could use
-compgen -W like neighbouring cases. Not a bug.
+The series includes 3 patches:
+1. dt-bindings addition
+2. wm8962 support to the mt8188-mt6359 soundcard
+3. tungsten dts update to enable I2S and HDMI audio support
 
-> diff --git a/tools/bpf/bpftool/bash-completion/bpftool b/tools/bpf/bpftool/bash-completion/bpftool
-> --- a/tools/bpf/bpftool/bash-completion/bpftool
-> +++ b/tools/bpf/bpftool/bash-completion/bpftool
+With this series I was able to verify playback & capture over I2S as
+well as playback over HDMI.
 
-[ ... ]
-
-> @@ -1155,7 +1155,11 @@ _bpftool()
->                          8)
->                              case ${words[3]} in
->                                  tcx_ingress|tcx_egress)
-> -                                    _bpftool_once_attr 'prepend'
-> +                                    local opt
-> +                                    for opt in prepend before after; do
-> +                                        [[ $opt == "$cur"* ]] &&
-> +                                            COMPREPLY+=("$opt")
-> +                                    done
->                                      ;;
-
-[ ... ]
-
-> +                        9|10)
-> +                            [[ ${words[3]} == tcx_ingress ||
-> +                               ${words[3]} == tcx_egress ]] || return 0
-> +                            [[ ${words[8]} == before ||
-> +                               ${words[8]} == after ]] || return 0
-> +                            if [[ $cword -eq 9 ]]; then
-> +                                [[ id == "$cur"* ]] && COMPREPLY=(id)
-
-This isn't a bug, but could these two spots use compgen -W like the
-neighbouring cases in the same net attach block?  For example:
-
-    COMPREPLY+=( $( compgen -W 'prepend before after' -- "$cur" ) )
-
-and:
-
-    COMPREPLY=( $( compgen -W 'id' -- "$cur" ) )
-
-That would make this block read like the rest of the file.
-
+Signed-off-by: Gary Bisson <bisson.gary@gmail.com>
+---
+Changes in v2:
+- remove 1st patch to fix soundcard when adsp is disabled
+- add adsp support in the dts sound node
+- add fixup_controls in soundcard driver to avoid orphaned widgets
+- add ignore_pmdown_time to ensure mclk always gets updated
+- add check in mt8188_dumb_amp_init to avoid probing issues in case of
+  dual amp configuration
+- use imply instead of select to avoid the INPUT dependency
+- Link to v1: https://lore.kernel.org/r/20261229-mtkaudio-v1-0-07b0e52667f0@gmail.com
 
 ---
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+Gary Bisson (3):
+      ASoC: dt-bindings: mediatek,mt8188-mt6359: add WM8962 sound card
+      ASoC: mediatek: mt8188-mt6359: add WM8962 support
+      arm64: dts: mediatek: tungsten-smarc: add audio support
 
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52709233923
---===============5142811237390025954==--
+ .../bindings/sound/mediatek,mt8188-mt6359.yaml     |   1 +
+ .../boot/dts/mediatek/mt8390-tungsten-smarc.dtsi   |  51 +++++++++-
+ sound/soc/mediatek/Kconfig                         |   1 +
+ sound/soc/mediatek/mt8188/mt8188-mt6359.c          | 108 ++++++++++++++++++++-
+ 4 files changed, 159 insertions(+), 2 deletions(-)
+---
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+change-id: 20261229-mtkaudio-c39688de5df5
+
+Best regards,
+-- 
+Gary Bisson <bisson.gary@gmail.com>
+
