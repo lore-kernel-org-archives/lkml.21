@@ -1,66 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.91.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798650140;
-	b=H+YmOtH68pSP19z5z3kNDbO2FIag0dIoE5S2QhET1uI9A8PUKsbl3xURn/xLKDjxcMVK
-	 NYIRwgqwykFENOUXqg+fKO4rL0mryiCMG+NMK/FNi/6aYYTa2OF9jNo4WLr+dRPxliW+l
-	 ljXh1GCFpVkk9ISHEw8Cyv3UAYz5JPU6RIzEorJdVFqtmui+Qtc16k2F1D3SPweBv3/IS
-	 q+euxTKOooZVFw7WMwo+oXRNUrWojpYxEoK7tz9BoiSXZxsYCOZVx2cT1DwuyRfy+JSKO
-	 NBz1iOWljTpvzRRXYALOEDnJIU416TK3fgH3fdAhpVElGntVKAyuKJnP3j2gm5SP1wQ==
+	t=1798650169;
+	b=IjKZduIMCVlMXvSFvKqkGEZtF+6d5DPukrufJUzuHhXZSCnySnZqurXHz0kJx3/dXFcy
+	 WeUtaeRckgcUBa2DUyX6CqF8sbDkXRvZqrOZqSQmpya/XLTSNSbbSc2+xlUGLiTNf/CRv
+	 lte0alVQphRPSl1OSy+tpVjNmfLInmR0VSE4+NPOGcvFKKR4CYbhDl3VFrMuP1jPjrA2m
+	 VEGeAbbAuPzw//BSEG39A8kklGYlEEWU9FJ+EaUm+NvCbndU0eKRTci9pNKXUIatShFX8
+	 nd+9l4KEpqKwzWeWTWS61RUWVweEz5C9O6IcRmh5Dxfy7lgIQsq2hk7al+VyFNXQYIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798650140;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=+iKC+IHnMYnx7dfJUMYILrym2IVK2J2Rj2JXZAl05qw=;
-	b=L2Kq15vh611PRqtTQWI7AaFwAoJBXVrLNVskj6lfsl843FA5BxYTGxnJPaAP4RhSZidm
-	 qxTVDA0kdTFoDWN08OH5CiQoWhZXcZcy79Ooi/YkjOxY82dDKK64GKgenwxvleEhNhrL6
-	 Qp1TZmTXzlB2NQGoGLhnCuz8YMhoMCo8dGr3i9UfwOEP3w3dRlT0fPzKjXXYvwJakcYRX
-	 OsG5XRYEtBAKwpUldufBDx0bPUyx7ocfkLIjz5Vgq5qUmlAK+N93dk965VWOy8ic+apCi
-	 3yuinqf6w3U2HQtmuBTvmhJ8/JjszSafT1QpK8Ij0xxzQ7l/ZNPoktiQnVSRsuigW8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798650169;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Info-Out:X-JNJ;
+	bh=g/7qIobTFWCmQ0gonCLgDw+xT0B3UJjWhYjJW8lzk6c=;
+	b=hGghhqx0XLG9cuTDkwbH8+RyGxvQ5lt0DiUEHtTLxDVD8rXNHh5R0DbfSfYVsvrefcDh
+	 MDwO8jNBDqsv2dKYgf3i9CmXBI5m7RBdl4K/6tQUNIc+o8gbj/NBiBIOkA7BYaaaQaGZh
+	 WxZceRhK9bB1dAIvJInMD+Wp3TRwz9nhNtHD66j+piRzF2vfaXsG3Vm1Hg92PiqxBZ8D4
+	 D8d9zLUUp556emVocu2ydLSu+WiffZ6Y9sotCTW5kRxDn1DrOtMiGmAcucmJxycPfgXhz
+	 8vi0iO71/86vdZHziPwPgXbJagv97OwJf1r4n7SxHtMg4pUhXSoj3l8zlrlruS51uMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XLlXDmFQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ciderboi.xyz;
+	spf=pass smtp.mailfrom=ciderboi.xyz;
+	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=p+1reRaK;
+	arc=none smtp.remote-ip=57.103.91.4
+Received: from outbound.ci.icloud.com (ci-2001a-snip4-1.eps.apple.com [57.103.91.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2330606A31F;
-	Wed, 30 Dec 2026 17:02:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C7C7606A683
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 17:02:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C7C7606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ciderboi.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ciderboi.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XLlXDmFQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 570A51F000C2;
-	Wed, 30 Dec 2026 17:02:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798650139;
-	bh=+iKC+IHnMYnx7dfJUMYILrym2IVK2J2Rj2JXZAl05qw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XLlXDmFQYNNHWw13JqesIvHiDPcycjuRjR6vziikApf77myAtnZ4pMBgysWPyAOrr
-	 KtezZ6heYqYdvO1usdiC++G/tfcFJk2ILJ52d9sRxszJ+EKQc7ydo0MZAeHAQJIEcp
-	 qFu4t4m+mCedMxiZ1STKzOcLPSasiNs4lJx51TKvuAwlDn3L2IF5/PBMpNiT8Xrp4o
-	 7XL9BBXzAB7vUqWTxEyQt91LRDN+7L903g6pI35/NVnxLz/2+1tweE8Jm1q+S5S5vo
-	 hmWJEblG65OHKCc7Cltq8aH0YxIBlffix4TGrd+iUwdbcGBFX2FOZXDNalhHFy9Ap6
-	 iOTrfoG+nuIFw==
-Date: Wed, 30 Dec 2026 18:02:11 +0100
-From: Gao Xiang <xiang@kernel.org>
-To: Tao Cui <cui.tao@linux.dev>
-Cc: linux-erofs@lists.ozlabs.org, linux-kernel@vger.kernel.org,
-	Binglei Wang <l3b2w1@gmail.com>, Sheng Yong <shengyong1@xiaomi.com>,
-	Gao Xiang <xiang@kernel.org>, Chao Yu <chao@kernel.org>,
-	Chunhai Guo <guochunhai@vivo.com>,
-	Hongbo Li <hongbohbli@tencent.com>, Jingbo Xu <jefflexu@163.com>,
-	Sandeep Dhavale <dhavale@google.com>, Yue Hu <zbestahu@gmail.com>,
-	stable@vger.kernel.org, Tao Cui <cuitao@kylinos.cn>
-Subject: Re: [PATCH] erofs: account for fsoffset when decompressing
- tailpacked data
-Message-ID: <azU5E-kqnlTqsV9s@MacBookPro.fritz.box>
-Mail-Followup-To: Tao Cui <cui.tao@linux.dev>, linux-erofs@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org, Binglei Wang <l3b2w1@gmail.com>,
-	Sheng Yong <shengyong1@xiaomi.com>, Gao Xiang <xiang@kernel.org>,
-	Chao Yu <chao@kernel.org>, Chunhai Guo <guochunhai@vivo.com>,
-	Hongbo Li <hongbohbli@tencent.com>, Jingbo Xu <jefflexu@163.com>,
-	Sandeep Dhavale <dhavale@google.com>, Yue Hu <zbestahu@gmail.com>,
-	stable@vger.kernel.org, Tao Cui <cuitao@kylinos.cn>
-References: <20261229053924.674324-1-cui.tao@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=p+1reRaK
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-central-1k-60-percent-8 (Postfix) with ESMTPS id 2B9E9180010F;
+	Wed, 30 Dec 2026 17:02:47 +0000 (UTC)
+X-ICL-RepId: 01a2c7e7-7f80-751f-8e41-8eeb4a060be4
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798650167; x=1830186167; bh=g/7qIobTFWCmQ0gonCLgDw+xT0B3UJjWhYjJW8lzk6c=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=p+1reRaKAFaz5UroWvGW9C5ofuak8nHCFzMqwXTV40k8+N0X2K7w/HsECnjlLbUlMHHD8bI6qHWiGwt7XFCw7XYUrgdZ8ldVP8hJAy8Nm1+ugylWdboh4XfBp1kB9PcnW4e6qFlfOCdGbf5VtL1rf3CGnCBLpshw85x/e7gwT34Bgl1D9kiDvZVcspRQfFo56Gbhc6ZEoEoqku9HDYtaMEu7/PhYqK511fLYiwntkx0twTKmKYFVWmTkJtsOV5UvNe3MeEq5bEXgRlMogAXRSPOLq6RVw1Yu+JtFa1O6OhSxeqMFD0z5I7JLV13Vdp79PM72b6SMfZqJaDjhGt/8oQ==
+mail-alias-created-date: 1729973774170
+Received: from omnibook.tail82b8b.ts.net (unknown [17.57.156.36])
+	by p00-icloudmta-asmtp-us-central-1k-60-percent-8 (Postfix) with ESMTPSA id 7CE05180351F;
+	Wed, 30 Dec 2026 17:02:44 +0000 (UTC)
+From: Nitya Naman <me@ciderboi.xyz>
+To: Jorge Lopez <jorge.lopez2@hp.com>
+Cc: Muhammad Bilal <meatuni001@gmail.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v8 0/5] platform/x86: hp-bioscfg: Handle plain ACPI strings in BIOS packages
+Date: Wed, 30 Dec 2026 22:32:27 +0530
+Message-ID: <20261230170232.8405-1-me@ciderboi.xyz>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <d6a540a3-1b5b-9f93-d77c-592cf18d3033@linux.intel.com>
+References: <d6a540a3-1b5b-9f93-d77c-592cf18d3033@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,33 +67,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261229053924.674324-1-cui.tao@linux.dev>
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: WVivx-Vdtkqyg87pzh7CjGbhjXZaArx2
+X-Proofpoint-GUID: WVivx-Vdtkqyg87pzh7CjGbhjXZaArx2
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA2NSBTYWx0ZWRfX4TDDjKYa1PkS
+ 8GSzRlGgmI69nWIMBDYIcbYzyMYYuaKvNaQI09MEHCF2OulxvDfX5CwAJkPpocaScq+Zjd1KWoH
+ I3/AnQCm741Ot9o95+R2knWp0itOIsA=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA2NSBTYWx0ZWRfX+ejE/WUaqDeu
+ EPv1jjlbL5iYgBEoKY6xP2M4nwTzxR8jMRDnTdwZZ4YOg24pTc5igaXveDYF0MUuBjCe5HCJ0VJ
+ 8cIwB5FavZs9EKmD9ogGeXTsiAxwrW8XgkmM/gtjqIeaMqaZxGSlxm66N+HBA8kzyeze3pbgVS1
+ zFcaiDpezP4qDU2mEcwHSElY0yGG3pi9EkrZ8/DqqeD2OEcyq0KeQzaw3WN3h2aqbPQ0Qc+O6WR
+ 59vqWX90rTxZKxAIFU98z4hYsp/owadQ+A5r/vgzpND/rVXFeIfFNsna0SM6thvAd3X5OJzr20c
+ h4uMYxx4prnCJgYqg+BT795kyAsJvvjTwOIcW3qFGLykA6/vloVNIRSojtTt+0=
+X-Authority-Info-Out: v=2.4 cv=AOfP0WMl c=1 sm=1 tr=0 ts=6b353937
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=MKtGQD3n3ToA:10 a=1oJP67jkp3AA:10
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=HxOO8S7qDNDRVQTpMkN7:22
+ a=6uOZW5gG_GFTgJ11RZm6:22 a=Dic9aeqFGkbUvOKGieEA:9
+X-JNJ: AAAAAAABGB9zuIPaZSFU+MWzjCIuoiUuBE+QZ9racZ+P56TX7UBSUx++5oZwBizzidzdw1
+ 5C5rLPY7X+FMBrB83JXbxilILoePoQfrpBVC3x4M+I8R2MrefPqKv1cvg3Sq7V3gHWkKbA
+ GN2K4owt1OjdeCfFOSNDcsTbeJFeI4NDFBTlmk+x5PBIg3wBYf9Y4QbMubuowIo667ji5U
+ w7oKUf9huZhfBkzt4ZuRtMiWHAPiDEzRwf0fE3d+wM0KVW83DAvSMZ8ImvZjbi5LbIKu+p
+ c3T/4cht+6L1I35n2jQQQAhyr+qFRCn0jdQTOBmqAr9kpuGQT8M92+No06D2UZKvfp2Trj
+ emBOzSKN8m/mS/or91XMBbkNg62cn6UBnn0E5AOQ2vvwy+1VCiL23k13VsicZcgXOJaqU6
+ 8oqYngjCNbPDvCvMqOgUCLFztGgusOtAughVpsp/MHp9voz8j4kOLoV4I/18T5Qk90Wtik
+ TTb3f2TDMSSXPX6ZJ4MJ7ujpCDYxnpDJoXd7ks9kTeUaK8jDYP+5lIxyuBONcy7QoY7e2w
+ M35dlHB+BR8kKnojsrW0z0jKPDQMAuilud4YR83vk0UqPjuSI6WCziqTsw4CXZlPo0peHF
+ ZCWYsZlFf39znPkTsth9uLALAQHo2jt3E9jB78NKvYk6o/pRYcrt8CgfF8IdNfmUqYDE6s
+ rRkSteu5YEZaHn1V9sx0T765qXDHYEnONPFeXIh5c18gRoqxngWpIEdT7A6JS/Wa9dd3dS
+ MpsR1GMEijB/9BEhP1N1phBkgD968EHRHuHO9gktPSMNZFgvsIgzYt5jxuusmSRUHwReeE
+ DhUEwa7E8KC42Awz/wLeYvMRQfK8P+VWvfmizWvPNxZJfupWGtjD5fR6y6z0oaGT5sjK7u
+ daxOMxlW5W670ZEKMVGyEX1I0xf0FqswI/qhNMv9kNlztjKZp5N5JKBor7R1QEeZ0P6ZZp
+ 6rsqkXW7VCUm5L5gZWzTYKyU81qCy6YtUfnZ0FPwdIuBkUBrNSbGXfEGPTBPZoWoM7rBIb
+ 8Xkjo80WHxQKMZyWZ4TPRZVrjKrSZdAQak46fG0MGHVgwpx0xZo/zXgIrbuVKpp30y8T/9
+ aFC5+vleAZX8+NH4AYx6CzBbRnp5AcsdBG/LMHaQ/ASHIKXBWCWZ7957NBKdP7x4yM/yrO
+ Sjz7h68ave8gR3qYizorhVe3YtGZkQYTt+d+slKe149KZ0052QJnTql5hf8msupcHS8xiA
+ BV6Y7ARBtmwSVPMCWErWsVDiFG4F4LrA1hPmQXe2FmVtW1WzONpu
 
-On Tue, Dec 29, 2026 at 01:39:24PM +0800, Tao Cui wrote:
-> From: Tao Cui <cuitao@kylinos.cn>
-> 
-> For a tailpacked pcluster, z_erofs_pcluster_begin() calls
-> erofs_bread() to get the page containing the compressed data.
-> While erofs_bread() takes buf->off into account when looking
-> up the page, z_erofs_pcluster_begin() computes the in-page
-> input offset from map->m_pa alone.
-> 
-> On block device mounts with a filesystem block size smaller
-> than PAGE_SIZE and a non-page-aligned fsoffset, this causes
-> the decompressor to read from the wrong offset within the
-> page, which can lead to read failures or incorrect file
-> contents.
-> 
-> Include map->buf.off when computing pageofs_in, as erofs_bread()
-> already does for mapped metadata.
-> 
-> Fixes: c36ec00d7f67 ("erofs: add 'fsoffset' mount option to specify filesystem offset")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Tao Cui <cuitao@kylinos.cn>
+v8: Sashiko v7 findings fixed.
 
-Reviewed-by: Gao Xiang <xiang@kernel.org>
+- 1/5: propagate -ENOMEM from enumeration decoding instead of skipping.
+- 3/5: PSWD_ENCODINGS skips non-string elements without dropping later
+  entries, compacts valid encodings and stores the real count; fix the
+  bioscfg.c Fixes tag to 0e0619a13da7.
+- 5/5: clear ordered_list->elements_size before exit_list on error or
+  empty elements string, and propagate -ENOMEM from the wrapper in
+  enumeration/password parsing.
 
-Thanks,
-Gao Xiang
+Nitya Naman (5):
+  platform/x86: hp-bioscfg: Skip unparseable enumeration elements
+  platform/x86: hp-bioscfg: Compare eloc in package string guards
+  platform/x86: hp-bioscfg: Check element types in multi-element string
+    fields
+  platform/x86: hp-bioscfg: Fix integer VALUE string leak
+  platform/x86: hp-bioscfg: Handle plain ACPI strings in BIOS packages
+
+ drivers/platform/x86/hp/hp-bioscfg/bioscfg.c  | 125 +++++++++++++++---
+ drivers/platform/x86/hp/hp-bioscfg/bioscfg.h  |   4 +-
+ .../x86/hp/hp-bioscfg/enum-attributes.c       |  57 +++++---
+ .../x86/hp/hp-bioscfg/int-attributes.c        |  16 +--
+ .../x86/hp/hp-bioscfg/order-list-attributes.c |  29 ++--
+ .../x86/hp/hp-bioscfg/passwdobj-attributes.c  |  46 +++++--
+ .../x86/hp/hp-bioscfg/string-attributes.c     |  15 +--
+ 7 files changed, 208 insertions(+), 84 deletions(-)
+
+-- 
+2.56.1
+
