@@ -1,113 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798611392;
-	b=gkKQUUOmn4qi6q90j50lvRchMp5Z9ysNxbQYpdwzoedCQxElsF11Y/FesSTsavpWGIuH
-	 JBwXCjz3SdR/yrgOwXhYuQ1HcXE4OVkdniy0BCzD0YfWnB8zoEo7HX5FHCZXhDSomkH9z
-	 bf6mhGwj9uGPrMRHgq9OnE4MMGlja3zR1n43b7cMXC2l3cbhUysmLCWr+1GU9XCDgf4Cg
-	 Pprfd7m0xzQ9+7X953CuoH3L+0d7KbgSvNBwcLQhfOZoVCFV/zTUiboG3TogX7dcKBN+H
-	 O83/KOFnHSFQgsKwVuh0AF0D48BGVFVStXxkzuLCHwC2lb9Tj0NU2jP3a42Y0oC+c6g==
+	t=1798611403;
+	b=JnSOl/tDwvGDmNhJbEGzI+RLEDW8tURXNO5njP+7vN13vkNtjozyE3wdufivFKL5YTfJ
+	 //rvwvfBVhyfQXr0YT8Gk9ZcDfhtS5Vm5YyTrV6NwkXuCLVfLyp/9PbL8KApZLdRTmh70
+	 OH3ds0gEfBGwJcpreqhqWgXVoKZuNu5unNSpWJz/hkx9zm5r0YgKOD2pYaIPLHxkc8ITi
+	 7nSJVphJLi3elgSNCpeVrWx6SZA1Qr3YQZHg0rPdzaqqZY2d32Jcvo5VtzolP+NrDK5Y4
+	 vmsavyU/M9Ocra7UFPovEyiFP1S+m1tGzbMy5eCDuEw/bCcULh+CrGtrathwfr3s0Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798611392;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798611403;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=+3VsTizvW7s0IZrXkdGL9yMfYDCzhlOxqF6qim0vlEs=;
-	b=ZkVRLg2euyiPU2YQK+tTjvVoWTe8CXJDmOuJag6vF2gSZwLsdzDM/UlFWSBoeaPvKqZa
-	 GYG9uHPvJB95obTfuL7IAcSSVVkIvrMdMGrui1r46oje1uvTvhokcLtPfipR7leWwNMb7
-	 GQty+31fZiTsmPgYZnnbZOr8KB9zdoDE+y+3puZCFQ4CXx3v9IzMsp9MsbYPAMSaje/Ye
-	 JdAHy6UrUvVpjPjzGAA7uP2M4mvbAJh6z36inlX80YYdTguViiwuODOWRFFqiVkQDMdA8
-	 wFJ2/LdDh3H3FakPc9o7xxD3vjhcs8aNMsFSfmHeYzlCokwkdj1a7/H5HWSZu+1T77Q==
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=nTa7jBtKhDUVToVAoe3dQVq39GlDRABFvf/v46cLEPE=;
+	b=vs9LGrcv+oGGsBqvqYETjyoQ89McBQ7QHkCcsa/d8szJnV8IUQGE6+TwoAQKWsQs6T2t
+	 OUrm/1UtfJV6OAKCYYOjRTqo+dA3LyTnaHnqBeHmMex7+y+m9hCUo9SHsO9c74wyCWkyx
+	 GlPd/Y42Lz0AWFn+OO++FtLLU4chKiLNOe4suvr6T2wxtXrTIrlmVbtya+F9vy6iUaZ8F
+	 AzHOFLXNfgHs3Ouunu2BSelAuE05oS46A3r71XMjz9g58ykLJELNQ2kC6FrfU3LQooG3B
+	 +ru6Ac/UM17O01i3qxgr9qWauw3onR/F2JQQ+xkz9O8ubhSrlmQC7L7IodH+M5XtfBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MSzp5auQ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AgzHE+go;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="XHqtngD/";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UzfFmhv0;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4157606A682
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:16:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4157606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 761C8606A684
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:16:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 761C8606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MSzp5auQ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AgzHE+go
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTNbCvH275428
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:16:31 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XHqtngD/;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UzfFmhv0
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTNbOsP3608660
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:16:43 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	+3VsTizvW7s0IZrXkdGL9yMfYDCzhlOxqF6qim0vlEs=; b=MSzp5auQq/nSCDqC
-	VBxFZIpFbX5CZE6MieCkiqkTfTFAE6NZ4HLufUNix85aRRtTfTvXfHsd+J5q9FzJ
-	5zDvZtQ1t9UeSNZIEtv+vCd93tZS0YVh/axxAlHlzvWeROktAPfWwi+0/m3gAT2j
-	Bl9Tfa4c8lfKqYO/aqjShG3/SqQ/hCPH+Ec2k8dkNo56RbJouxFI08bpDEsveLiQ
-	lysSllcXcoYzYN2GZN8t5jur+vafAK5mbAIP9R3+3OLh1lfF4k11c0HdfBR38naz
-	09ykUJ8hUTj+HkTC2SuD+5Jy9F8sRzKLO4T3GqjSNotE9dQ9cZ+CEI1ebYjIasS4
-	mQJ/Ng==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjn89n0r-1
+	nTa7jBtKhDUVToVAoe3dQVq39GlDRABFvf/v46cLEPE=; b=XHqtngD/rmmbstSp
+	hJvWUg4XXs9ZFs7LbSiJ/TuWHDqKSHNm63Nn3fthRjagIfE+uWtjcuAEW8a1mM3S
+	ndvLSHHHv6zYLaSj4XiXHIXM0e+uX6jUNuKfksfZZUuAQtywIVQHYuZTlm265SI2
+	3asGhIcizJGW1SaBveUTRnK/yN42RDAJfyUUoi1SVXPRGHZlSefc6gYahWIYS8O5
+	GIXn513MnaZxM0MSG3PZyYixdfoefDe4Whb0SG47hb/CkfK4cw0GYZU5AVSgxjAs
+	NaBIU5dW9zgK4C5Eh1oWc3qERPmqEYwVuLhTjbchpfpAuz0/7Oa3ZPPwKGt4XaPj
+	wzE4OA==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjnp9n72-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:16:31 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b9b67a813aso7653879a91.0
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 22:16:31 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:16:42 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b9c4f48a79so7284952a91.2
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 22:16:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798611391; x=1799216191; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798611402; x=1799216202; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+3VsTizvW7s0IZrXkdGL9yMfYDCzhlOxqF6qim0vlEs=;
-        b=AgzHE+go9i31xnr0/+pE8/fuyAApgDylyO/RWBKJ9bmwPjkqC3ix6QoVrcx3fs9jlo
-         fAv4pD5uPD9x3S+t0uzgNIyvhJcIAN+WalH2PeRLmoyJyVHNBosWmm0ht19UhC9LBZyW
-         eqkoU8uXm+Cs50DYxbTEW7f2thnbTzE6UC6b8sNF2I5wMRZsSBr6Tce5GfiJ9x80Qqy5
-         y9OSHZmpZICaz1aQphERnJKp2rGKZj58aakCmU3fuWHHUZft44iBJpykuscV1lBGAYxz
-         Ft8e1pmEMDX/AP7S952y4hOGo85cYbQd5/gmPLUyDOhkt1qekCEWfp1PwBHuMNYfTrCh
-         H0Gw==
+        bh=nTa7jBtKhDUVToVAoe3dQVq39GlDRABFvf/v46cLEPE=;
+        b=UzfFmhv0j6oh4hXSMfAUlYLTV4iE0acH1eVu4x86e+2OqaB2++7B3G5VQrWTI2i2VI
+         PGds770YqSah1iabCTdWBYkcS40OMH5XI+bwz87SBulUUcW7zbfImisuKnA9AkHoScWv
+         1eV8KIy+dhp4CXZUanRcPfczCmGlvMtuUEN8rNCyu4kZZLLAjn+xDiUPuXBQ8MBjXnYg
+         gzTfdfHZ9N+MLM46MsqcnL+SfC72NjZbl2bV8DiYjFUI/DTwGnRpfPTPfCI3phdYSv11
+         bmGbeKTagpyMhCaFoMWtc81l/Mofj4kP7ZyN7DKXgCFi6GauRiW0xGulj5sOc8RmGT6l
+         8vTQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798611391; x=1799216191;
+        d=1e100.net; s=20260707; t=1798611402; x=1799216202;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+3VsTizvW7s0IZrXkdGL9yMfYDCzhlOxqF6qim0vlEs=;
-        b=qE2YPLQeBhZvV45EgHNaJny298e0BIA7myhcLumC+XDvpXQEvs6d1lDQ7eS8H0SBDg
-         1BVgeinz7gNGqaPjt7dDl/6mt2zPL4Yy1VeWtae9M2jDF4LQa/fZExlOI2o2JPNm1ba0
-         3U/OrnwlgHQfLBFm7jVtChclKvhasqxlECBNFSddf2HulbvnR9kofyiKGSgWvNDXFweO
-         De/y/aF9/bF4EWRjGAK8o79YNU73J0nv8SPfZv0MynhTLTNS0RwLsZNDdALjxs+z3mNG
-         BD8Z6H2s+A63PivKUQ+Uh0URIPuyuRxWuaYrK2vO4a0u3urBuIoHJhC8/PNP1eYZ1zGp
-         2ukQ==
-X-Forwarded-Encrypted: i=1; AL+hErGCyGoVa1MOthKk6lvWf9XPavBRNLmAHCs6Md4tVQPjK2WxPhVf4sNeB2Q0DBddUQaHbVcC7NXgHm8DLy4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGClU7CqR5sh8y9+mkdWBVkDmfMM2d8PW9H158PMAh8Tycjwz5W
-	0QfRE36idcwFQjEoW+bMovD1INkNuuConZ7Q5kQKcTYqtaGjbvfY39Ra2EAJGWKmmwhety0iqGM
-	ikjQ3G/zHhgYpIeJZDseSmpe/5K7bph/3D4wzrLPdnvcjJ8cVLJfiRE/ZwOqsFzWFbOE=
-X-Gm-Gg: AZFdTZeiGdWYAEglD3TXWmye1qk6J2YtGtA6dodjpVihg9ObSLEOXtNATukguq686UP
-	X1XHE+rYEnZ/mfUGri9ffAScc4K74Sxy/HLoOOeZ+ibP3vjuLWRz6FAJtMrKVkV5wtIAMinRwma
-	sCW10TcfhriB2nsYL01SJgmZS3Sqbvq5WWeH2WVU1AE4SSyDsMXgI+/DFwjB7vTuCzy7I0igAwo
-	JOeZwyFnzz+urgEAeny9dSImGoZ3GwSrR/Q/OfZ+HtjHgskNP3CKVwWgs3HbkS14n+ntLtuemDr
-	G5s3gAD8dkY/95qzqMT17SbWqBGYkAx9LrV2+z+vxz5z3NYqw0nLytu1YnT8olCY3bXTGjwXZYp
-	k+WYtxUfXWXVCUTFaBxZ/bTxlvfpSpwnjKUrHiLELJwqLAR2YGiGqwzgGz5L2p+lLt7n9esEs5W
-	x9Xr92MLVnwyeUiHlYN5M=
-X-Received: by 2002:a17:90b:2784:b0:3b3:cde6:d8c8 with SMTP id 98e67ed59e1d1-3bbbb7daaa1mr20319106a91.46.1798611390588;
-        Tue, 29 Dec 2026 22:16:30 -0800 (PST)
-X-Received: by 2002:a17:90b:2784:b0:3b3:cde6:d8c8 with SMTP id 98e67ed59e1d1-3bbbb7daaa1mr20319073a91.46.1798611390041;
-        Tue, 29 Dec 2026 22:16:30 -0800 (PST)
+        bh=nTa7jBtKhDUVToVAoe3dQVq39GlDRABFvf/v46cLEPE=;
+        b=G7pcSluVVbAYVq3D37YB+goXaLgWsgYajSCTL+d2/W7hoZJIh7soGwCV92qslfv4M+
+         gQYat+1mvDC/Yy0dEIPWQ2nUUzrJAN76gEWrppOj7B3BJs0tHifw3Pp8iWv1Mo/jIVvE
+         XYzwXc1d8Kzq+GVixAUhLSVTectLpOkHD2I8d41mby607Vz684pA2Sa9rpnRK0JAp/RP
+         /oaqf755thVgJili4Mn0AC2Ke/LQokplWi53wqJNho7RWhb2pcqKnkNuUrs5/lnhz1zN
+         gw/M2ZyI6YWIxq+uZ8L8RbPr9JR/ZNlzUO+EFYVkg3t4nsO2vk6+HjGtyMr7WeW9qPay
+         Dsrw==
+X-Forwarded-Encrypted: i=1; AL+hErF91AoKliv37OkothKv6VRywS5j8c6uFbk9cfX9Ri7zY8mo2mu3f9XaoEaC24VKelRSd4gJHQxYaHUkauI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEXvHD+pMyaBTLNmYC+uU96f8HRLUn1RJ35a6/7yFzyu6MOdwpx
+	28PJzf9N2CzBO9l2RLR9Vk4OAhXc3DKzyrwhAIO6bQxqRxcYXdScXsB7R84hvVPEgI182ScC0MQ
+	v58zlpyc9EueCAl+SfLjYOC2g3ukzWkam2aQhDr9pKxd7Ux85WwcrZ58a9BxO0/5uYEY=
+X-Gm-Gg: AZFdTZdt4MeTQFLUwQ6ajGnWG+LIC1D5+nFWGMblWmakjaxZ/R636aAa/g7YTn0xOlN
+	fUAgT5Qx6EVj2BUtjXk1tN2SknGIBtXOfEeui2tUjvG1AejgnkmkN2c0pructNBEaelB1QS/mb3
+	ESmMsv9ZF+BG8wNwyEYFgfXyhsPBKjJt0FWQEAN7pZYyGISqiTxDknGBsYuVGghXQRgZefUVhmt
+	C5ZtviRZHPdfUrl564VDVCMW3GPTVKh5GxHiGP0rw7a1GG/46VeR5GVgOT4k+XwutTSkmAHo4e3
+	a3yMhj51kQ+X9jkV++AlOk5RMGtmu6ncn+LuVNHi/knEDPFUsWfkE8uPH1loJEj3BBoRNOj547L
+	GTEfkyMdUXjBpha7i3EULQdVH1Wnwa7kK88gOL79NfXoi8T9oQhFzGvgmfPncaB4OcJsY2BNtnE
+	4XpEOp5fF22IDeGl692bU=
+X-Received: by 2002:a17:90a:d353:b0:3bb:e9f4:c9c3 with SMTP id 98e67ed59e1d1-3bbe9f4cbffmr13136049a91.54.1798611401672;
+        Tue, 29 Dec 2026 22:16:41 -0800 (PST)
+X-Received: by 2002:a17:90a:d353:b0:3bb:e9f4:c9c3 with SMTP id 98e67ed59e1d1-3bbe9f4cbffmr13136001a91.54.1798611401143;
+        Tue, 29 Dec 2026 22:16:41 -0800 (PST)
 Received: from hu-jshekhar-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7415ffd7sm53063060a91.8.2026.12.29.22.16.19
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7415ffd7sm53063060a91.8.2026.12.29.22.16.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 22:16:29 -0800 (PST)
+        Tue, 29 Dec 2026 22:16:40 -0800 (PST)
 From: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-Date: Wed, 30 Dec 2026 11:42:54 +0530
-Subject: [PATCH v5 20/25] drm/msm: Factor DRM private data devres
- registration
+Date: Wed, 30 Dec 2026 11:42:55 +0530
+Subject: [PATCH v5 21/25] drm/msm/dcp: Add DCP IPCC power notification
+ driver
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-jshekhar-dcp-v4-v5-20-a036104d5bbf@oss.qualcomm.com>
+Message-Id: <20261230-jshekhar-dcp-v4-v5-21-a036104d5bbf@oss.qualcomm.com>
 References: <20261230-jshekhar-dcp-v4-v5-0-a036104d5bbf@oss.qualcomm.com>
 In-Reply-To: <20261230-jshekhar-dcp-v4-v5-0-a036104d5bbf@oss.qualcomm.com>
 To: "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
@@ -155,107 +155,410 @@ Cc: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>,
         linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
         iommu@lists.linux.dev
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798611161; l=2370;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798611161; l=10283;
  i=jayant.shekhar@oss.qualcomm.com; s=20260925; h=from:subject:message-id;
- bh=0exBDwjkNFIXdd2pyxVHOxjjOsQ3T20EFLHnEwM9Rrg=;
- b=P0A6LKP6h1YKPmQ0vcLtZMqYAhHNSRyv/yWzHE8jV5YbDXo/l5G1gjy/rGkyee70Puim/WoyY
- E4P41TDqaCIDcBadUszv9VIxC9kRecRUCkPzLjFfzYwxjGM9Ie2scyH
+ bh=x3A9NN9s8xZdWFSmO8QOPwon0nBbi7HdZ6pGGRaUYaY=;
+ b=BemXDJtHaiznmvLVMk9/zwO6xSqjqVGxJL1xi4HEDOo8CY22PIP8UMtReh0sBuZ65yVnGwbnB
+ tI/IJb3DKvLAjjcj8TNKKApUIcsZrZttkglHnsT8Nz+ilnshQXFUUTT
 X-Developer-Key: i=jayant.shekhar@oss.qualcomm.com; a=ed25519;
  pk=saYTwtCCpug4b0Hz0jHFoATgDtdhFVicwMzDJo2z5ZE=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyNCBTYWx0ZWRfX0Bq2lVS9fRvA
- uL5V7aEsS6UdVj4Xt6aKgRh3h0G3HFC69P3OSguUgD1M4fK0oRInyBeAHgwMw+gA1gUZ7tLO64d
- x5s2VEq03Tu9/QzoCOvtNuWm4DcbbDcRPjbaLRdIbBsNkbtlqEMaFlpNeCn74uQuqAfirhITzKx
- tLafzr47cBmkMQ1XR+VunRp6dEwovB7LOOIu0TdRwE6vos7fa+WG/+zFvW0CfPPF/NvENjFh9M7
- tHdEoFxFs0ZEsorJUotAYq1zLUsgREbdajIQFEpVwdP9nm1gfKZE6uioDE4jMMBOMk96fuG8gbY
- bYijaXiTeD9t8N++CQPumxE9o9CMlpdWNZ63rcVE2InDWWdGmUr+YJczj4egwNTzNiaoicoPn7f
- isVRtxR+iX13V4PRzmOIk8jtc57UAfReqNESVb5BxCM0XJGOq9GEpZmdUFPoRAG42A8/lM+hzwp
- ilKp5ztfAt3MaU2BxbA==
-X-Proofpoint-ORIG-GUID: N1OaMMF-MyC_AUKjI3VLOzB-rjK6fncG
-X-Authority-Analysis: v=2.4 cv=Vru2kO2n c=1 sm=1 tr=0 ts=6b34a1bf cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyNCBTYWx0ZWRfX4DH6n2elJkFp
+ Tg8NPNHdl4XyoSTB89pJazub3KtP/9qmGwmSjp9SjTeYJvrbYY5ntCasC6rCAmxC+OH4jjWF4a1
+ J42oewAnmX5dNPZFiGu4qFbNwDRAqeM=
+X-Proofpoint-ORIG-GUID: eshHbUAp7xagSvMmK9rXlPOYPbpjI5WR
+X-Authority-Analysis: v=2.4 cv=a/SlZkSF c=1 sm=1 tr=0 ts=6b34a1ca cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=Btq-CrBZ4dOK8GCVLg4A:9 a=QEXdDO2ut3YA:10
- a=uKXjsCUrEbL0IQVhDsJ9:22
-X-Proofpoint-GUID: N1OaMMF-MyC_AUKjI3VLOzB-rjK6fncG
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyNCBTYWx0ZWRfX8EcXlwc/Cnh7
- TR+wEbC/J+d7q0gGrAvCaSW05gDxZSf/qQ7MThMFxfale1aQ3EuDGtZxduFcfoWCR5Zwn36FIxx
- pCrE/j5u4v6qX7bID3QOQd2SQLJw1IM=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=EUspDBNiAAAA:8 a=Y4mq0qd6agYeguAwTmwA:9 a=QEXdDO2ut3YA:10
+ a=rl5im9kqc5Lf4LNbBjHf:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyNCBTYWx0ZWRfX16kaI3lez7+z
+ uceCAHOrvk42G16ZhkFIiH2wRuq6pCj3COcxnDstCUSB8dlUtd4Olt7eTKvWoEDYorZ6MrGO2Jk
+ n4rrYgKJ3U7iktt7sjhuniVLbLd2tmYmj76VYE1QB1LMCxnkwXnRqRgi5PEVJXc2pxzZ0rlT0NG
+ IwAH7QMGF2gljkef426CKj19xf+Y+G6Q3xYxAAPPk1qpketEAtc5nPJNX+uOd29as9BR3ob3GKT
+ kxJCVNrcjd3S45x8obM5sgi6CMiNeO5TpgG/5qB8vH/SYyEoz4H6EKskCtvxxLMTHutPymiBdEg
+ ddf3nW+NjN7LMSbvh2U2AlHQbxTFaFWCeWlUh5/GXNZxSd1SBEfwQv7fi2bKX+SMW41IoEL+I61
+ fzZMaskOye5kKfQKEJrLZddTzhztjyU7p0VIh2G1xA/Bpw6inOUJsfeIgGENL+KYjyWNgNSMXPI
+ DC6h1/3CFSxRRsfoO7w==
+X-Proofpoint-GUID: eshHbUAp7xagSvMmK9rXlPOYPbpjI5WR
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-29_06,2026-12-29_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 priorityscore=1501 lowpriorityscore=0 phishscore=0 clxscore=1015
- impostorscore=0 suspectscore=0 malwarescore=0 adultscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300024
+ bulkscore=0 adultscore=0 impostorscore=0 phishscore=0 spamscore=0
+ priorityscore=1501 lowpriorityscore=0 malwarescore=0 clxscore=1015
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612300024
 
-Move allocation and devres registration of struct msm_drm_private from
-msm_drv_probe() into msm_drm_alloc_priv(). This keeps existing probe
-behavior unchanged and provides a helper for DCP to register DRM private
-data before component registration.
+Add a platform driver for sending DCP power notifications over IPCC.
+Wake DCP before registering the VirtIO-MMIO child and coordinate
+notifications across system suspend and resume.
 
-No functional change in this patch.
+Build the driver under DRM_MSM_DCP with mailbox support. The VirtIO
+function driver follows in a subsequent patch.
 
 Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 ---
- drivers/gpu/drm/msm/msm_drv.c | 18 +++++++++++++++---
- drivers/gpu/drm/msm/msm_drv.h |  1 +
- 2 files changed, 16 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/msm/Kconfig         |   2 +-
+ drivers/gpu/drm/msm/Makefile        |   1 +
+ drivers/gpu/drm/msm/dcp/dcp_power.c | 300 ++++++++++++++++++++++++++++++++++++
+ drivers/gpu/drm/msm/dcp/dcp_power.h |  16 ++
+ 4 files changed, 318 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/msm/msm_drv.c b/drivers/gpu/drm/msm/msm_drv.c
-index be00e72bc624..20bf751fb360 100644
---- a/drivers/gpu/drm/msm/msm_drv.c
-+++ b/drivers/gpu/drm/msm/msm_drv.c
-@@ -143,6 +143,20 @@ static void msm_drm_priv_release(struct device *dev, void *res)
- 	/* The devres core frees the allocation after this callback. */
- }
- 
-+struct msm_drm_private *msm_drm_alloc_priv(struct device *dev)
+diff --git a/drivers/gpu/drm/msm/Kconfig b/drivers/gpu/drm/msm/Kconfig
+index 4d678a8074fc..8a320d0a30e2 100644
+--- a/drivers/gpu/drm/msm/Kconfig
++++ b/drivers/gpu/drm/msm/Kconfig
+@@ -117,7 +117,7 @@ config DRM_MSM_DPU
+ config DRM_MSM_DCP
+ 	bool "Enable DCP firmware-delegated display support in MSM DRM driver"
+ 	depends on DRM_MSM
+-	depends on VIRTIO_MMIO=y && QCOM_IPCC=y
++	depends on VIRTIO_MMIO=y && QCOM_IPCC=y && MAILBOX
+ 	select DRM_MSM_KMS
+ 	select DRM_BRIDGE_CONNECTOR
+ 	select DRM_MIPI_DSI
+diff --git a/drivers/gpu/drm/msm/Makefile b/drivers/gpu/drm/msm/Makefile
+index ddda5f665462..b6b6368ea227 100644
+--- a/drivers/gpu/drm/msm/Makefile
++++ b/drivers/gpu/drm/msm/Makefile
+@@ -85,6 +85,7 @@ msm-display-$(CONFIG_DRM_MSM_DCP) += \
+ 	dcp/dcp_hfi_encoder.o \
+ 	dcp/dcp_hfi_kms.o \
+ 	dcp/dcp_hfi_plane.o \
++	dcp/dcp_power.o \
+ 	dcp/dcp_encoder.o \
+ 	dcp/hfi/hfi_packer.o \
+ 	dcp/hfi/hfi_unpacker.o \
+diff --git a/drivers/gpu/drm/msm/dcp/dcp_power.c b/drivers/gpu/drm/msm/dcp/dcp_power.c
+new file mode 100644
+index 000000000000..bd012b88c483
+--- /dev/null
++++ b/drivers/gpu/drm/msm/dcp/dcp_power.c
+@@ -0,0 +1,300 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ *
++ * Qualcomm DCP power and IPCC notification support.
++ */
++
++#include <linux/completion.h>
++#include <linux/device.h>
++#include <linux/err.h>
++#include <linux/interrupt.h>
++#include <linux/jiffies.h>
++#include <linux/mailbox_client.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/of.h>
++#include <linux/of_platform.h>
++#include <linux/platform_device.h>
++#include <linux/pm.h>
++#include <linux/slab.h>
++#include <linux/spinlock.h>
++#include <linux/virtio.h>
++#include <linux/virtio_ring.h>
++
++#include "dcp_power.h"
++
++#define DCP_POWER_NOTIFY_TIMEOUT_MS	10000
++
++struct dcp_power {
++	struct device *dev;
++	struct platform_device *virtio_pdev;
++	struct mbox_client client;
++	struct mbox_chan *power_chan;
++	struct completion power_notify_done;
++	/* Serializes power notifications and their completion waits. */
++	struct mutex power_notify_lock;
++	/* Protects shutdown and response-queue state shared with IRQ callbacks. */
++	spinlock_t irq_lock;
++	struct virtqueue *resp_vq;
++	int power_notify_irq;
++	bool irq_wake_enabled;
++	bool shutting_down;
++};
++
++static void dcp_power_mbox_release(void *data)
 +{
-+	struct msm_drm_private *priv;
-+
-+	priv = devres_alloc(msm_drm_priv_release, sizeof(*priv), GFP_KERNEL);
-+	if (!priv)
-+		return NULL;
-+
-+	/* Register before component binding so priv survives unbind/rebind. */
-+	devres_add(dev, priv);
-+
-+	return priv;
++	mbox_free_channel(data);
 +}
 +
- struct msm_drm_private *msm_drm_get_priv(struct device *dev)
- {
- 	return devres_find(dev, msm_drm_priv_release, NULL, NULL);
-@@ -1156,14 +1170,12 @@ int msm_drv_probe(struct device *master_dev,
- 	struct component_match *match = NULL;
- 	int ret;
- 
--	priv = devres_alloc(msm_drm_priv_release, sizeof(*priv), GFP_KERNEL);
-+	priv = msm_drm_alloc_priv(master_dev);
- 	if (!priv)
- 		return -ENOMEM;
- 
- 	priv->kms = kms;
- 	priv->kms_init = kms_init;
--	/* Register before component binding so priv survives unbind/rebind. */
--	devres_add(master_dev, priv);
- 
- 	/* Add mdp components if we have KMS. */
- 	if (kms_init) {
-diff --git a/drivers/gpu/drm/msm/msm_drv.h b/drivers/gpu/drm/msm/msm_drv.h
-index 102b855129cf..eb41b3d97bf2 100644
---- a/drivers/gpu/drm/msm/msm_drv.h
-+++ b/drivers/gpu/drm/msm/msm_drv.h
-@@ -530,6 +530,7 @@ int msm_add_gpu_components(struct device *dev,
- 			   struct device_node *gpu_np,
- 			   struct component_match **matchptr);
- 
-+struct msm_drm_private *msm_drm_alloc_priv(struct device *dev);
- struct msm_drm_private *msm_drm_get_priv(struct device *dev);
- 
- int msm_kms_pm_prepare(struct device *dev);
++static void dcp_power_handle_rx(struct dcp_power *power)
++{
++	unsigned long flags;
++
++	spin_lock_irqsave(&power->irq_lock, flags);
++	if (!power->shutting_down) {
++		complete(&power->power_notify_done);
++		if (power->resp_vq)
++			vring_interrupt(0, power->resp_vq);
++	}
++	spin_unlock_irqrestore(&power->irq_lock, flags);
++}
++
++static irqreturn_t dcp_power_irq(int irq, void *data)
++{
++	struct dcp_power *power = data;
++
++	dcp_power_handle_rx(power);
++
++	return IRQ_HANDLED;
++}
++
++static int dcp_power_send_notify(struct dcp_power *power)
++{
++	unsigned long timeout;
++	int ret;
++
++	mutex_lock(&power->power_notify_lock);
++	reinit_completion(&power->power_notify_done);
++
++	ret = mbox_send_message(power->power_chan, NULL);
++	if (ret < 0) {
++		dev_err(power->dev, "IPCC power notification failed: %d\n", ret);
++		goto out_unlock;
++	}
++
++	mbox_client_txdone(power->power_chan, ret);
++	timeout = wait_for_completion_timeout(&power->power_notify_done,
++					      msecs_to_jiffies(DCP_POWER_NOTIFY_TIMEOUT_MS));
++	if (!timeout) {
++		dev_err(power->dev, "IPCC power notification timed out\n");
++		ret = -ETIMEDOUT;
++	} else {
++		ret = 0;
++	}
++
++out_unlock:
++	mutex_unlock(&power->power_notify_lock);
++	return ret;
++}
++
++static struct dcp_power *dcp_power_get_from_vdev(struct device *dev)
++{
++	struct device *power_dev;
++	struct dcp_power *power;
++
++	if (!dev->parent || !dev->parent->parent)
++		return ERR_PTR(-ENODEV);
++
++	power_dev = dev->parent->parent;
++	power = dev_get_drvdata(power_dev);
++	if (!power)
++		return ERR_PTR(-EPROBE_DEFER);
++
++	return power;
++}
++
++int dcp_power_set_resp_vq(struct device *dev, struct virtqueue *vq)
++{
++	struct dcp_power *power = dcp_power_get_from_vdev(dev);
++	unsigned long flags;
++
++	if (IS_ERR(power))
++		return PTR_ERR(power);
++
++	spin_lock_irqsave(&power->irq_lock, flags);
++	if (power->shutting_down) {
++		spin_unlock_irqrestore(&power->irq_lock, flags);
++		return -ESHUTDOWN;
++	}
++	power->resp_vq = vq;
++	spin_unlock_irqrestore(&power->irq_lock, flags);
++
++	return 0;
++}
++
++#ifdef CONFIG_PM_SLEEP
++static int dcp_power_suspend(struct device *dev)
++{
++	struct dcp_power *power = dev_get_drvdata(dev);
++	int ret;
++
++	ret = enable_irq_wake(power->power_notify_irq);
++	if (ret)
++		return ret;
++	power->irq_wake_enabled = true;
++
++	ret = dcp_power_send_notify(power);
++	if (ret) {
++		disable_irq_wake(power->power_notify_irq);
++		power->irq_wake_enabled = false;
++	}
++
++	return ret;
++}
++
++static int dcp_power_resume(struct device *dev)
++{
++	struct dcp_power *power = dev_get_drvdata(dev);
++	int ret;
++
++	ret = dcp_power_send_notify(power);
++	if (power->irq_wake_enabled) {
++		disable_irq_wake(power->power_notify_irq);
++		power->irq_wake_enabled = false;
++	}
++
++	return ret;
++}
++#endif
++
++static const struct dev_pm_ops dcp_power_pm_ops = {
++	SET_SYSTEM_SLEEP_PM_OPS(dcp_power_suspend, dcp_power_resume)
++};
++
++static int dcp_power_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct device_node *virtio_np;
++	struct dcp_power *power;
++	int ret;
++
++	power = devm_kzalloc(dev, sizeof(*power), GFP_KERNEL);
++	if (!power)
++		return -ENOMEM;
++
++	power->dev = dev;
++	init_completion(&power->power_notify_done);
++	mutex_init(&power->power_notify_lock);
++	spin_lock_init(&power->irq_lock);
++
++	power->client.dev = dev;
++	power->client.tx_block = false;
++	power->client.tx_tout = 0;
++	power->client.knows_txdone = true;
++
++	power->power_chan = mbox_request_channel(&power->client, 0);
++	if (IS_ERR(power->power_chan))
++		return dev_err_probe(dev, PTR_ERR(power->power_chan),
++				     "failed to get DCP power mailbox\n");
++
++	ret = devm_add_action_or_reset(dev, dcp_power_mbox_release,
++				       power->power_chan);
++	if (ret)
++		return ret;
++
++	power->power_notify_irq = platform_get_irq(pdev, 0);
++	if (power->power_notify_irq < 0)
++		return dev_err_probe(dev, power->power_notify_irq,
++				     "failed to get DCP power notification IRQ\n");
++
++	ret = devm_request_irq(dev, power->power_notify_irq, dcp_power_irq, 0,
++			       dev_name(dev), power);
++	if (ret)
++		return dev_err_probe(dev, ret,
++				     "failed to request DCP power notification IRQ\n");
++
++	if (of_get_available_child_count(dev->of_node) != 1) {
++		dev_err(dev, "expected exactly one VirtIO-MMIO child\n");
++		return -EINVAL;
++	}
++
++	virtio_np = of_get_next_available_child(dev->of_node, NULL);
++	if (!virtio_np)
++		return -ENODEV;
++
++	if (!of_device_is_compatible(virtio_np, "virtio,mmio")) {
++		dev_err(dev, "DCP child must be compatible with virtio,mmio\n");
++		ret = -EINVAL;
++		goto err_put_node;
++	}
++
++	/*
++	 * Wake DCP before registering the VirtIO-MMIO child, whose probe reads
++	 * the device registers.
++	 */
++	ret = dcp_power_send_notify(power);
++	if (ret)
++		goto err_put_node;
++
++	platform_set_drvdata(pdev, power);
++	power->virtio_pdev = of_platform_device_create(virtio_np, NULL, dev);
++	of_node_put(virtio_np);
++	if (!power->virtio_pdev) {
++		dev_err(dev, "failed to create VirtIO-MMIO child device\n");
++		platform_set_drvdata(pdev, NULL);
++		return -ENODEV;
++	}
++
++	return 0;
++
++err_put_node:
++	of_node_put(virtio_np);
++	return ret;
++}
++
++static void dcp_power_remove(struct platform_device *pdev)
++{
++	struct dcp_power *power = platform_get_drvdata(pdev);
++	unsigned long flags;
++
++	/* Unbind VirtIO and its function driver while IPCC is still available. */
++	if (power->virtio_pdev)
++		of_platform_device_destroy(&power->virtio_pdev->dev, NULL);
++
++	spin_lock_irqsave(&power->irq_lock, flags);
++	power->shutting_down = true;
++	power->resp_vq = NULL;
++	spin_unlock_irqrestore(&power->irq_lock, flags);
++
++	if (power->irq_wake_enabled) {
++		disable_irq_wake(power->power_notify_irq);
++		power->irq_wake_enabled = false;
++	}
++}
++
++static const struct of_device_id dcp_power_of_match[] = {
++	{ .compatible = "qcom,dcp-power" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, dcp_power_of_match);
++
++static struct platform_driver dcp_power_driver = {
++	.probe = dcp_power_probe,
++	.remove = dcp_power_remove,
++	.driver = {
++		.name = "qcom-dcp-power",
++		.of_match_table = dcp_power_of_match,
++		.pm = pm_sleep_ptr(&dcp_power_pm_ops),
++	},
++};
++
++int dcp_power_register(void)
++{
++	return platform_driver_register(&dcp_power_driver);
++}
++
++void dcp_power_unregister(void)
++{
++	platform_driver_unregister(&dcp_power_driver);
++}
+diff --git a/drivers/gpu/drm/msm/dcp/dcp_power.h b/drivers/gpu/drm/msm/dcp/dcp_power.h
+new file mode 100644
+index 000000000000..791e401c3144
+--- /dev/null
++++ b/drivers/gpu/drm/msm/dcp/dcp_power.h
+@@ -0,0 +1,16 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#ifndef __DCP_POWER_H__
++#define __DCP_POWER_H__
++
++struct device;
++struct virtqueue;
++
++int dcp_power_register(void);
++void dcp_power_unregister(void);
++int dcp_power_set_resp_vq(struct device *dev, struct virtqueue *vq);
++
++#endif /* __DCP_POWER_H__ */
 
 -- 
 2.43.0
