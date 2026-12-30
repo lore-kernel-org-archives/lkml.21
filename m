@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798633867;
-	b=ftLXnhlhVC5V59Kp9PwuBcvnXUNvOisyg5PplFieh4vOYs1k6nwAmJIUOe7FnFwhzg+J
-	 ToCwFngkxr6c1NCvoBxcJIZgcRrKq1UQgCbrhBxv32FtNGPnPfubq56+7HNpAVpV+mOSY
-	 P3G8XYOB0ET4wsn7H2+0ysEIAM6oQq2NfxOA6oMJCDfIXv/WNQP9PNG5OdKCSJfwvoqvT
-	 iA6UJyRBaI3azndDOKivkmcWmHDTF45eWGmFQhZvSJ9lEdJyT+IT9/Q3BVn4Bwmcf6KP+
-	 6RCOYR67LB9Zw8/pWi44uWw3pMwm2GneVasDdSnjVppD2zX5XHsUpBYQAI3kt8tVnww==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798633867;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=i6qSslikwpYDQiJTomeqnZbVfPJ7yRxBuYG+L2/E58w=;
-	b=yX7CfiAKP7RVIdrKIlR2+B3hBhcO2eELr1avxCJfW8gQ8Dt+kULTwUUhtfOvDMpvwgpw
-	 gjMjaF5CwYXop3FDLRB9D3eW+zqBse/7MbK3af/TRAfL+djgq/F2FehRnfChCgOXZsLTm
-	 Z3b9oTTxrTZkJahxKj9pD3S52w6EGWT4jrsYtB6vrwZQ5B+Bn5apMD52q+08bbbZ9o0W1
-	 Xcf+A35uBj6d1f6zLuKxzitxzyykB3P2AiNXdIUNIYUsZhZmOQpFW6EcMQmjAPcW91i1N
-	 IAWloS6yR+CXjjEWV/TThuIUIcNtpNn8NHcBmdiGMNcog1Rj3ZP8E7MUXtW+7fpCwNA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h605CNPz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD813606A31F;
-	Wed, 30 Dec 2026 12:31:07 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h605CNPz
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798633867;
-	b=Su3lu+/FdsCwWtxmA0tdxZ0hAIiFfmeNr/0cAiZaf1AxANAOWTmw0s7qJWNb+yjqOdZF
-	 HmxsJoz0RTLvHsJlUKSTh4bNO7FMxIiGlv6EulYcnaEWkzBK3WMsSAAMM/J6nOFNuX+IF
-	 dRDQrCzGqKT8H+WZfsMYoaOUstJdtfklsz19Y52xI3ADpYGMscxeXU//YPtdUnmcqG4pf
-	 E1v0NFg7PPkk0LnFCdarGEtj53aeUaFIa8DMzAUPvk4xwwqBYzex+PLcg1t6Rga9yRxGs
-	 g0nTWW3jnsfKwazY1q0FXYQUKFohNPx3SE5XTeDzqP5gJZMwKA/CpuvQ7qu3fHPprpA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798633867;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=i6qSslikwpYDQiJTomeqnZbVfPJ7yRxBuYG+L2/E58w=;
-	b=EIzJZg2SWbePdD3VJiptADHSGajUjDDibIhVq96hY3wFlxAsrtp1Db55NG3Z3C/T2hvB
-	 RxyxRTi18PIWcLsybZkIF9WggI3254e/Q2wxhyElHMoABpj0370kKDPYfwxTwr+hf623k
-	 QXvD7WZxiW12rT1hNNjg/eRRNOJ7T4aHmi/u7DsLgRYHMOLkMT/BtcSuRDxT67RJDbwFu
-	 i3HPcWjuP7t8lyuZujQoiHbDqHP7JdJP3P9Mp/7766WdojL/RVaAjabMgvErEPyGda4iC
-	 iNu9z6XMmbyNZgWlBuf6whbcW8cDSY9lKReaR7/Mo+wRcMutBK5VcLUlIXfZukeXTQA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798634017;
+	b=4OPSc+Gz+i40/+6K0xvIpbe4sgYUSnvIdK8FDVsq//BMQLkVPxmvPBIyx3majJp/gbN6
+	 QOTHYDx7Cdjvxrtg7tnlf/51C6U8w4fSHZmKzJ5z1tB0PiBjbwY0VifenStdV6Wn/dfR6
+	 UjVPHkLGjTUGuh8njgSh9tczo3B8MxDpG/Z865Grs7KeS+Rc9HwL9xzex00smtRX/6Vw9
+	 kfB7V9HMeWUiILI0DL97pqyFviS6JGbf1eObSVivVmkQIe9QL41qipurt9ALdF/wMO9xa
+	 pc3oAy0pZF9akE0BkFOOFcGqGbbeyo1YN61h7G6a9BNq+N0vJFQOWWvg99pQztGD9Cw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798634017;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=7atWYEMqrqe9foP07S6UbPXrj9h0PajjrR0z34aDsNw=;
+	b=BCmWl8xXFlBpeKyQYR3GvJWFNeqBjCLXru+pUwIwQIMhOjajBp/sRTOTDL3xb7r/HQXR
+	 GQ6fbjoIAXju5v/ogb9aFNSgVo2xDihaGLTCYmsS268Z5uZwQS982kl+NNt31sA1hOiqy
+	 /Rit/rnE5ILVTc/q/qpnr+Ai59337wJHadaPHnuiiD4GPoLQTiBBhIUsU4+i5vg1Q2OhR
+	 sDhy0YjpZRpGVoXPDM8U+eKHgAgjnpXTtYRDkkh7hLZ7/6XxExgRIyfBUAQXOaORwt445
+	 zQdMpyDtC21y0M+WvmMyAVFUqy2M2Mz72V0A9IuFtk5v2egb2/6yFcHahMkKekeSrSw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1E1B51F000DA;
-	Wed, 30 Dec 2026 12:31:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798633867;
-	bh=i6qSslikwpYDQiJTomeqnZbVfPJ7yRxBuYG+L2/E58w=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=h605CNPziRDzEZyd2gw2DkozQLDnvCjUe6/Xl/HCy2pHSd/FLKaJEN6xM8vgawO0t
-	 UFDpBT9gz46fA8nfIJyi5Y2cBIiLYKw2aRrzUTrtAcGOyzI7+lmKBpGuMNl0QYf9Pq
-	 pI93dL5LZwHQ5D/lITEQvd8ykmuVeQAfybShCGGfEjZmYMRKDhvh2V421GXyU50ZIS
-	 yIJ5DBnF3qjqNlK7YRdegeCG+lYFHgJkwX95iqZFHULUDAgRa3MUPOa/h6blLiKSmA
-	 fAcM8GClDKlf1T7LnGOTR4Vow1p+FzJXtlwB/zHHkZaOqTe7jTv11Vce2iNEIWjMDJ
-	 dZP+81XEGFUxg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 868D458AE7;
-	Wed, 30 Dec 2026 12:31:06 +0000 (UTC)
-From: Sirius Crimson via B4 Relay <devnull+crimson1984.foxmail.com@kernel.org>
-Date: Wed, 30 Dec 2026 20:30:53 +0800
-Subject: [PATCH] soc: qcom: ice: unwind clocks and propagate self-test
- failures
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0D31606A68C
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 12:33:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0D31606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4db3db8687fso7653470b6e.0
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 04:33:36 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798634015; x=1799238815;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7atWYEMqrqe9foP07S6UbPXrj9h0PajjrR0z34aDsNw=;
+        b=XGPzDdMGU5eB0/sZOSVSyvFeiqlLk5jeT6zVihsHliQzsG2biULhJ0mNv//GUb44TV
+         rJOr46lU/t4knpIfWZR3w+tpcri8LrZ9g+rBBRIX78bz6J+npl5w5OjKAdM8H9qBrlwn
+         U62siIiCM9Zq5hXyyWWYh5eKzmGilVjRREmuX3jZZedlDO7c/fxBZIUUuLUA/Anw+8cf
+         /Ro/zHwH/tPHoijcZbyQv0NmTsfVnZTYA678x/DoZ5fe/1dQL9s8BPMuBK/n/iIsjHHc
+         8Wy7IyARwl2zEVMnHoSG9Ed1Xj+TdIvlfiHO9e0l+FbpTxL3kMZNRZ0vhdvXQ3BbHyy+
+         dMJg==
+X-Forwarded-Encrypted: i=1; AL+hErHR0j8C5UQWg5dNd8wfxlzPdndksuUcH4TZ3t+Aa1zTQozcM3QsTJTHFUVc00OUQocTp0Obe43U81P4PWU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFzK9VZd/rnsG/vZ9KZyCDZvMPoySoBb+pB2V1djkRh0jWU9VKx
+	XgR3Z/HReSRucNtdH0Eo4uwZmBlBWkr4R7WUKzHjN3ewQ47ZYBxVbgHnChdfX7cckWd5pss2+jf
+	TJIIHlzC9NGZwUYiyYVL/OwrnUC6Dotm+nnerq7AIH9yNjDgTLtFBE2mBIsc=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,146 +58,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-qcom-ice-resume-fixes-v1-1-b0fc39959c10@foxmail.com>
-X-B4-Tracking: v=1; b=H4sIAHz5NGsC/x3LSwqEMBBF0a1IjS3Q9E/cijgI5Ut3DeInhSIE9
- 97B4eFyMxmSwqivMiUcarrMBW1dkfz8/AXrVEyuce/WPRreZImsAk6wPYKDnjCGFwm+ez0/wVN
- 514Q7lHUYr+sPNsIV12cAAAA=
-X-Change-ID: 20261230-qcom-ice-resume-fixes-eaccfa8547fa
-To: Abel Vesa <abelvesa@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Sirius Crimson <crimson1984@foxmail.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798633863; l=4519;
- i=crimson1984@foxmail.com; s=20261230; h=from:subject:message-id;
- bh=+qwg/4CDufbx1U/gUmvJPc+DjKrYwbcy5kCS36iuNts=;
- b=wpOE/bufMnzxxcCOsIS2Mp0Yzjb/847k1eQ0GHrjucru0U15KWgtt5iIuFcb/JsjOFH+GPoLm
- C/e27cTmhhlAwjql11d/1xY8FY38Kj+otykVmdtiB5XOvHruurB9JvS
-X-Developer-Key: i=crimson1984@foxmail.com; a=ed25519;
- pk=Vh5nVWrfRy/LcI5rN1cHSVP6EOgYk0snlrCyp5JKRIo=
-X-Endpoint-Received: by B4 Relay for crimson1984@foxmail.com/20261230 with
- auth_id=2052
-X-Original-From: Sirius Crimson <crimson1984@foxmail.com>
-Reply-To: crimson1984@foxmail.com
-Content-Transfer-Encoding: 7bit
+X-Received: by 2002:a05:6808:5395:b0:53c:7298:3591 with SMTP id
+ 5614622812f47-589a04966fcmr22286600b6e.1.1798634015609; Wed, 30 Dec 2026
+ 04:33:35 -0800 (PST)
+Date: Wed, 30 Dec 2026 04:33:35 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b34fa1f.2bb10d91.2b21c9.0277.GAE@google.com>
+Subject: [syzbot] Monthly serial report (Dec 2026)
+From: syzbot <syzbot+listec893f07133178a1b3a9@syzkaller.appspotmail.com>
+To: gregkh@linuxfoundation.org, linux-kernel@vger.kernel.org, 
+	linux-serial@vger.kernel.org, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-From: Sirius Crimson <crimson1984@foxmail.com>
+Hello serial maintainers/developers,
 
-qcom_ice_wait_bist_status() and qcom_ice_resume() currently leave ICE
-clocks enabled, keep hwkm_init_complete set, and report success when
-clock enabling or HWKM built-in self-test (BIST) fails:
+This is a 31-day syzbot report for the serial subsystem.
+All related reports/information can be found at:
+https://syzkaller.appspot.com/upstream/s/serial
 
-- Clear ice->hwkm_init_complete at the start of qcom_ice_hwkm_init()
-  and on any error in qcom_ice_wait_bist_status(), setting it to true
-  only after BIST polling and HWKM status checks succeed. This avoids
-  leaving HWKM marked ready on a BIST timeout or status mismatch in
-  both qcom_ice_enable() and qcom_ice_resume().
-- Return -EIO from qcom_ice_wait_bist_status() when HWKM status bits
-  do not match instead of silently returning 0, so callers observe the
-  failure and cannot treat an uninitialized HWKM as ready. Update the
-  stale comments to match this behavior.
-- In qcom_ice_resume(), disable and unprepare ice->core_clk when
-  enabling ice->iface_clk fails instead of leaking the core clock.
-- In qcom_ice_resume(), call qcom_ice_suspend(ice) if
-  qcom_ice_wait_bist_status() fails so both clocks are unwound.
+During the period, 1 new issues were detected and 3 were fixed.
+In total, 5 issues are still open and 56 have already been fixed.
+There are also 2 low-priority issues.
 
-Codex was used to assist with drafting the patch and commit message;
-the changes were reviewed and verified by the author.
+Some of the still happening issues:
 
-Signed-off-by: Sirius Crimson <crimson1984@foxmail.com>
----
- drivers/soc/qcom/ice.c | 31 ++++++++++++++++++-------------
- 1 file changed, 18 insertions(+), 13 deletions(-)
-
-diff --git a/drivers/soc/qcom/ice.c b/drivers/soc/qcom/ice.c
-index e256595b9826f3effa0ec7e85980d01d10079a20..ca41e444885c241a5bbb0a28d74633865dcc7e70 100644
---- a/drivers/soc/qcom/ice.c
-+++ b/drivers/soc/qcom/ice.c
-@@ -219,13 +219,10 @@ static void qcom_ice_optimization_enable(struct qcom_ice *ice)
-  * Wait until the ICE BIST (built-in self-test) has completed.
-  *
-  * This may be necessary before ICE can be used.
-- * Note that we don't really care whether the BIST passed or failed;
-- * we really just want to make sure that it isn't still running. This is
-- * because (a) the BIST is a FIPS compliance thing that never fails in
-- * practice, (b) ICE is documented to reject crypto requests if the BIST
-- * fails, so we needn't do it in software too, and (c) properly testing
-- * storage encryption requires testing the full storage stack anyway,
-- * and not relying on hardware-level self-tests.
-+ * In legacy mode we only need to wait until the BIST is no longer running.
-+ * In HWKM mode, also verify the HWKM BIST and boot status bits and leave
-+ * hwkm_init_complete cleared on any timeout or status mismatch so wrapped
-+ * key programming cannot proceed on an uninitialized HWKM.
-  */
- static int qcom_ice_wait_bist_status(struct qcom_ice *ice)
- {
-@@ -237,6 +234,7 @@ static int qcom_ice_wait_bist_status(struct qcom_ice *ice)
- 				 50, 5000);
- 	if (err) {
- 		dev_err(ice->dev, "Timed out waiting for ICE self-test to complete\n");
-+		ice->hwkm_init_complete = false;
- 		return err;
- 	}
- 
-@@ -248,11 +246,13 @@ static int qcom_ice_wait_bist_status(struct qcom_ice *ice)
- 	     QCOM_ICE_HWKM_CRYPTO_BIST_DONE(ice->hwkm_version) |
- 	     QCOM_ICE_HWKM_BIST_DONE(ice->hwkm_version))) {
- 		dev_err(ice->dev, "HWKM self-test error!\n");
--		/*
--		 * Too late to revoke use_hwkm here, as it was already
--		 * propagated up the stack into the crypto capabilities.
--		 */
-+		ice->hwkm_init_complete = false;
-+		return -EIO;
- 	}
-+
-+	if (ice->use_hwkm)
-+		ice->hwkm_init_complete = true;
-+
- 	return 0;
- }
- 
-@@ -260,6 +260,7 @@ static void qcom_ice_hwkm_init(struct qcom_ice *ice)
- {
- 	u32 regval;
- 
-+	ice->hwkm_init_complete = false;
- 	if (!ice->use_hwkm)
- 		return;
- 
-@@ -298,7 +299,6 @@ static void qcom_ice_hwkm_init(struct qcom_ice *ice)
- 	/* Clear the HWKM response FIFO. */
- 	qcom_ice_writel(ice, QCOM_ICE_HWKM_RSP_FIFO_CLEAR_VAL,
- 			QCOM_ICE_REG_HWKM_BANK0_BANKN_IRQ_STATUS);
--	ice->hwkm_init_complete = true;
- }
- 
- int qcom_ice_enable(struct qcom_ice *ice)
-@@ -324,10 +324,15 @@ int qcom_ice_resume(struct qcom_ice *ice)
- 	err = clk_prepare_enable(ice->iface_clk);
- 	if (err) {
- 		dev_err(dev, "Failed to enable iface clock: %d\n", err);
-+		clk_disable_unprepare(ice->core_clk);
- 		return err;
- 	}
- 	qcom_ice_hwkm_init(ice);
--	return qcom_ice_wait_bist_status(ice);
-+	err = qcom_ice_wait_bist_status(ice);
-+	if (err)
-+		qcom_ice_suspend(ice);
-+
-+	return err;
- }
- EXPORT_SYMBOL_GPL(qcom_ice_resume);
- 
+Ref Crashes Repro Title
+<1> 3897    Yes   KMSAN: uninit-value in n_tty_receive_buf_standard
+                  https://syzkaller.appspot.com/bug?extid=559c7fe4b8bac56d38c2
+<2> 4       Yes   memory leak in gsm_activate_mux
+                  https://syzkaller.appspot.com/bug?extid=b5d1f455d385b2c7da3c
+<3> 3       No    KMSAN: uninit-value in n_tty_lookahead_flow_ctrl (3)
+                  https://syzkaller.appspot.com/bug?extid=a580c604e6bcb6ca4001
 
 ---
-base-commit: fe13a9e3e62e03e2d6daa2754c77a6377b1b12da
-change-id: 20261230-qcom-ice-resume-fixes-eaccfa8547fa
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-Best regards,
--- 
-Sirius Crimson <crimson1984@foxmail.com>
+To disable reminders for individual bugs, reply with the following command:
+#syz set <Ref> no-reminders
 
+To change bug's subsystems, reply with:
+#syz set <Ref> subsystems: new-subsystem
 
+You may send multiple commands in a single email message.
