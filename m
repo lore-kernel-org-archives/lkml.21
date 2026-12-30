@@ -1,53 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798655140;
-	b=gS3xGif9zhIlL8OZQ8vHkrzKETy1f3FoRX83cS5eJ7Rc0BoM3yIcbhxxs2DStdy4NEqT
-	 opYbHBHpCKhBGavNoSiAhTV4acTU5/L6WS670MPXQ+Y+8fgQr5ZbTu7Yl2/+7JdBQZLT0
-	 QsDe3bgbvlaS0QGiOJ1JzfyzSrn9K1przZKGtlnOSlKQNiRHDN6S6o/M2NhEUyv1E3tTU
-	 t5thhOa06ESeB4FUED7kJLd8vG1kO9YpgQnULmjgLCbRtT9uiIR3dziYcDDV6PvX5xPAI
-	 qGkspn2nGN2Ty5PCi7mSPgYZtvndELrTQnQV1Q9gPbGprB1YoE75ykOjROgg9yG3hww==
+	t=1798655361;
+	b=5I6DVrSTbTIjQ9gbqgx3Jp7YluMlAE853W1SlZgt2BEA1YwVY2g81P71u7TTX2CE+0ZG
+	 0P6XxaslJykiEH7EmK8ihmleNciBkNFZS2E8G5P1kRO2ayEnvXOfQUcgsSC4nyIwbdf8e
+	 Myi4olCdE11TGu1QxFP0cSCktz6jG6q21CPk6X4PIs0gKr025mOmjsAZkr0+zr3Gc3Uh7
+	 P+E9+8uA4IJl5xlFzhzJGQ4SxWrdcK+kmRHUhQ1ZvsyLZHn2KAdtRswmabgYJl2ZSGiGW
+	 GOWfTjjctj50z+wOoaz+YtYlfnWZkRaWlG5Aq3TvnEX19gN9cQfQzQhojcitJFHakjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798655140;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798655361;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4/vBsxkLzARu8n6M24zTcGIeDwtXrgPQvAjD0HJqBWo=;
-	b=fFsDdqOxH66G2sH8Nx4RcIQ5/qDhizKXBWEyCxTbOj84Qnj3oFTXVMkfsaRMas22NnL/
-	 thfXOq6z3HdqYA34OxWxtk5nTcfdW9vHe+IgUW7TDF5YVgPFk+2+9fAf+95noo0YPa3on
-	 wc9buSkC2eMxvlnttYsGXzUzoGWaZYlRKTSUgg/Sycy0pVrY7M4KHupRt+r+p7Nfohiol
-	 hqVxW2gKTdBc0YRvaZfpCpq1m2om49Fd2VzMICaF8MQ5ppJfBzsQ2OLhyk7PMdLdGcJjL
-	 Zp9JCAYmiUd6vsQ781CixEJz9t/2VrtgOclaZCzCvbEGlLIAsZnXKMT8jqo4Lk2S2Sg==
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=idjQ/+P+ouySpsdtYW9dFb0I06bufdmZrUTzI3S8A/M=;
+	b=YEthM5BVWSoxr3Fv1U8yL2mjuLKwFQvGjhiuyQNJ5aBzyBFUpLLmvssw0mLg+03QQ1ES
+	 sob7WerXPcdkI4iCGrEvPQhMsdCibRcI6blLv1K0XQk/isun+ZNBkNYffEWKf2xL4yEGr
+	 98RfGlQ/qmS7Kun1m/EuVl7sg38uAzdejVye/GcIeDGght9LJMrVjLayJDUMlZA2qPq9b
+	 JNtWpbcqE4ZgNyPkEb2yIIXB+V2U4cT3jsQS+apGf9ByzNogughr0PFoYZLllTPe6EsYD
+	 dJQjuD00bV55er5041Zl3ALgtzApT9xs+gKTYR1G84ZsE/mKAbefdiy3CoXdozy676g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VbNNsvsY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hyx8pX1P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32FD4606A31F;
-	Wed, 30 Dec 2026 18:25:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9E16606A31F;
+	Wed, 30 Dec 2026 18:29:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VbNNsvsY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 603501F00934;
-	Wed, 30 Dec 2026 18:25:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hyx8pX1P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A13A1F000C2;
+	Wed, 30 Dec 2026 18:29:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798655139;
-	bh=4/vBsxkLzARu8n6M24zTcGIeDwtXrgPQvAjD0HJqBWo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VbNNsvsYCxP5Cv9NYMCjoU9x+E7ZB6UJ8t91ZsSvzHrbWJDx7gu5gEZhkIShCkksy
-	 56xoZbWU9rp3z5egZZMFZFU3Zxjb6AniPlR4mrR8a852Y+t+9begwcRX72XyEznKiz
-	 MxjeSI9Rb8frYUHIHIxCpXBEvV5OUw0v5vo/n/WWfsmZrHsssVvJsf+j7qn2nS9K3J
-	 sVTwCwGryWjzHtzVqdShhn8CkGnQR+hj2vrgMpS+EwYf/EWD8vAUg9BJM6W6rXSABU
-	 MnBFLY84fwVZW9UGXv/ChXv6DhR7S91ZeiNQlWWGK+UnuZJ8uMr6ayt34JYLLlXiA3
-	 Qjnq2KbnSikTQ==
-Date: Wed, 30 Dec 2026 12:25:38 -0600
-From: Rob Herring <robh@kernel.org>
-To: Xiang Wang <2502644103@qq.com>
-Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>,
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] accel/ethosu: Hold a reference for the active perfmon
-Message-ID: <20261230182538.GA2378766-robh@kernel.org>
-References: <tencent_141A510BEACE81654A20ADC68D1E26DF9007@qq.com>
+	s=k20260515; t=1798655361;
+	bh=idjQ/+P+ouySpsdtYW9dFb0I06bufdmZrUTzI3S8A/M=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Hyx8pX1PdeT8a8fNbdAJcu2CLX/BP3FdbK6cTv+6KbsmqS3Orh4lTuSt9OcoKtuQj
+	 NsbeaQCoHyQZsme51mutnA9G9OnTRPzdUUu7YqubfpP+OP9D8b4lLJNyEBdmZ2Bwhr
+	 2rXVYjW1GAejcMy/8BSpNF0/O+pq3wQdP21PjvJXUPUuJq03KDLxrp0Nu12XGM4HSe
+	 0lH1wqT3K1lVY+VdldGxMZo+3x5PLyHfsvwqvNTs4KCXHQnxJDwuE3sO+L+nxzL8k8
+	 hxBg6WCiOMR/oB02UNNMfPrvbqY6tSfCyLiG79nO7eLiLQBqU3CJ2ASNoN7X+mlHG2
+	 TSVo2o6DXDWuQ==
+Date: Wed, 30 Dec 2026 18:29:11 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>
+Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux@analog.com, Michael Hennerich
+ <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
+ Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Arnd
+ Bergmann <arnd@arndb.de>, Andy Shevchenko <andriy.shevchenko@intel.com>
+Subject: Re: [PATCH v3 0/9] iio: adc: ad7793: drop platform data and add
+ firmware support
+Message-ID: <20261230182911.37644a0c@jic23-hlaptop>
+In-Reply-To: <20261216120408.7827f12b052ac435@analog.com>
+References: <20261216-iio-adi-legacy-platdata-v3-0-e1f7fe5e40b4@analog.com>
+	<20261216120408.7827f12b052ac435@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,113 +65,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <tencent_141A510BEACE81654A20ADC68D1E26DF9007@qq.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 28, 2026 at 03:02:56PM +0800, Xiang Wang wrote:
-> ethosu_perfmon_start() stores the perfmon pointer in
-> ethosu->perfmon_state.active without taking a reference, and jobs keep
-> the perfmon active until the next job switches it in
-> ethosu_switch_perfmon().
-> 
-> If userspace destroys a perfmon via DRM_IOCTL_ETHOSU_PERFMON_DESTROY
-> while a job referencing it is still queued (before ethosu_job_run()
-> activates it), ethosu_perfmon_delete() skips stopping it and drops the
-> xarray reference, leaving only job->perfmon holding the last reference.
-> When the job runs, ethosu_perfmon_start() sets perfmon_state.active
-> without incrementing refcnt; when the job subsequently finishes,
-> ethosu_job_err_cleanup() drops the final reference and frees the
-> perfmon while perfmon_state.active still points to it. The next
-> ethosu_switch_perfmon() call then reads and writes freed memory in
-> ethosu_perfmon_stop_locked().
-> 
-> Fix this by taking a reference in ethosu_perfmon_start() (under
-> perfmon_state.lock) and dropping it in ethosu_perfmon_stop_locked()
-> whenever perfmon_state.active is cleared. Also check
-> pm_runtime_get_if_active() <= 0 rather than !pm_runtime_get_if_active()
-> so that both suspended (0) and runtime-PM-disabled (-EINVAL) states drop
-> the active reference without touching PMU registers or calling an
-> unbalanced pm_runtime_put(). Finally, stop any remaining active perfmon
-> via ethosu_perfmon_fini() in ethosu_remove() after ethosu_job_fini() has
-> stopped the scheduler, so an orphaned active perfmon cannot leak on
-> device removal.
-> 
-> Fixes: 17cdb54644e7 ("accel: ethosu: Add performance counter support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Xiang Wang <2502644103@qq.com>
-> ---
-> Testing notes:
-> - Build-tested only on arm64 (W=1, zero warnings); no Ethos-U hardware
->   available locally.
-> - Verified the reference-counting lifecycle and concurrent destroy/switch/
->   remove paths with a host-side ASan/UBSan model reproducing the UAF on
->   the unpatched code and confirming zero UAF/leaks with this fix.
-> - Keeps the existing lazy-switch behavior intact and is scoped strictly
->   to active perfmon reference ownership (general DRM unplug hardening
->   and the separate get_values() copy_to_user locking race are left out
->   of this patch).
-> 
->  drivers/accel/ethosu/ethosu_drv.c     |  1 +
->  drivers/accel/ethosu/ethosu_drv.h     |  1 +
->  drivers/accel/ethosu/ethosu_perfmon.c | 16 +++++++++++++++-
->  3 files changed, 17 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/accel/ethosu/ethosu_drv.c b/drivers/accel/ethosu/ethosu_drv.c
-> index 4a24bbd..a156dfb 100644
-> --- a/drivers/accel/ethosu/ethosu_drv.c
-> +++ b/drivers/accel/ethosu/ethosu_drv.c
-> @@ -389,6 +389,7 @@ static void ethosu_remove(struct platform_device *pdev)
->  
->  	drm_dev_unregister(&ethosudev->base);
->  	ethosu_job_fini(ethosudev);
-> +	ethosu_perfmon_fini(ethosudev);
+On Wed, 16 Dec 2026 12:04:08 +0000
+Nuno S=C3=A1 <nuno.sa@analog.com> wrote:
 
-I think this has to be done after the FD is closed. See the prior patch 
-posted for this issue.
+> On Wed, 16 Dec 2026 11:12:30 +0000, Nuno S=C3=A1 wrote:
+> > The ad7793 driver can still only be configured through platform data,
+> > which nothing in tree provides anymore, and it refuses to probe without
+> > it. That leaves the driver unusable on any modern system. This series
+> > drops the platform data and adds a binding and firmware properties
+> > instead.
+> >
+> > The ad7266, ad7887 and ad7791 patches from previous revisions were
+> > already applied, so only the ad7793 ones are left.
+> >
+> > I want to keep the changes to a minimum and not end up with a big
+> > refactor.
+> >
+> > This series was also prepared with the help of AI tools.
+> >
+> > Changes in v3:
+> > - Drop the ad7887, ad7266 and ad7791 patches (applied).
+> > - Collect Reviewed-by tags from Rob and Andy.
+> > - Patches 2-3 (new):
+> >   - Sort the includes alphabetically and follow IWYU, as requested by
+> >     Andy, before the firmware support adds more of them.
+> > - Patch 4:
+> >   - Return -ENODATA instead of -ENODEV if there's no match data.
+> > - Patch 9:
+> >   - Check for adi,excitation-current-microamp presence first, so that
+> >     errors reading a present property are no longer ignored.
+> >   - Split the adi,excitation-pins error handling so that a read error
+> >     and a wrong number of entries are reported separately.
+> >   - Add a comment explaining why device_property_match_string() can
+> >     not be used for adi,excitation-pins.
+> >   - Use _mV for the new reference voltage variables.
+> >   - Put the ad7793_parse_excitation() prototype on a single line.
+> > - Link to v2: https://patch.msgid.link/20261202-iio-adi-legacy-platdata=
+-v2-0-0fd64abe73f4@analog.com
+> >
+> > --- =20
+>=20
+> Please disregard this! msmtp lost connection and failed to send the
+> complete series!
+If this happens again, there are easy ways to fix it up.
+Just send the remaining patches with git-send-mail with --reply-to
+set to the cover letter.  That should end up with the right threading.
 
->  	if (ethosudev->sram)
->  		gen_pool_free(ethosudev->srampool, (unsigned long)ethosudev->sram,
->  			      ethosudev->npu_info.sram_size);
-> diff --git a/drivers/accel/ethosu/ethosu_drv.h b/drivers/accel/ethosu/ethosu_drv.h
-> index 2193bc5..b5f8211 100644
-> --- a/drivers/accel/ethosu/ethosu_drv.h
-> +++ b/drivers/accel/ethosu/ethosu_drv.h
-> @@ -58,6 +58,7 @@ void ethosu_perfmon_stop(struct ethosu_device *ethosu,
->  			 struct ethosu_perfmon *perfmon, bool capture);
->  void ethosu_perfmon_stop_locked(struct ethosu_device *ethosu, struct ethosu_perfmon *perfmon,
->  				bool capture);
-> +void ethosu_perfmon_fini(struct ethosu_device *ethosu);
->  struct ethosu_perfmon *ethosu_perfmon_find(struct ethosu_file_priv *ethosu_priv,
->  					   int id);
->  void ethosu_perfmon_open_file(struct ethosu_file_priv *ethosu_priv);
-> diff --git a/drivers/accel/ethosu/ethosu_perfmon.c b/drivers/accel/ethosu/ethosu_perfmon.c
-> index 26f6253..e43709a 100644
-> --- a/drivers/accel/ethosu/ethosu_perfmon.c
-> +++ b/drivers/accel/ethosu/ethosu_perfmon.c
-> @@ -54,6 +54,7 @@ void ethosu_perfmon_start(struct ethosu_device *ethosu, struct ethosu_perfmon *p
->  	writel_relaxed(mask, ethosu->pmu_regs + NPU_REG_PMCNTENSET);
->  	writel_relaxed(PMCR_CNT_EN | PMCR_EVENT_CNT_RST | PMCR_CYCLE_CNT_RST,
->  		ethosu->pmu_regs + NPU_REG_PMCR);
-> +	ethosu_perfmon_get(perfmon);
->  	ethosu->perfmon_state.active = perfmon;
->  }
->  
-> @@ -71,8 +72,14 @@ void ethosu_perfmon_stop_locked(struct ethosu_device *ethosu, struct ethosu_perf
->  
->  	ncounters = perfmon->ncounters - 1;
->  
-> -	if (!pm_runtime_get_if_active(ethosu->base.dev)) {
-> +	/*
-> +	 * pm_runtime_get_if_active() returns 0 when suspended and -EINVAL
-> +	 * when runtime PM is disabled; no usage count is acquired in either
-> +	 * case.
-> +	 */
-> +	if (pm_runtime_get_if_active(ethosu->base.dev) <= 0) {
+If you have to resend for another reason stick RESEND before PATCH in the
+titles.  Can use --subject-prefix for that IIRC .
 
-This is  a separate issue for which a patch was already posted. Please 
-see:
+Jonathan
 
-https://lore.kernel.org/all/20261029-ethosu-fixes-v4-6-4aa25e22578e@kernel.org
+>=20
+> - Nuno S=C3=A1
+>=20
+> > Nuno S=C3=A1 (9):
+> >       dt-bindings: iio: adc: add AD7793 and similar ADCs
+> >       iio: adc: ad7793: sort includes alphabetically
+> >       iio: adc: ad7793: follow IWYU principle for includes
+> >       iio: adc: ad7793: use spi_get_device_match_data()
+> >       iio: adc: ad7793: enable the AVDD and DVDD supplies
+> >       iio: adc: ad7793: move platform data definitions into the driver
+> >       iio: adc: ad7793: rename platform data to config
+> >       iio: adc: ad7793: drop burnout current support
+> >       iio: adc: ad7793: add firmware support
+> >
+> >  .../devicetree/bindings/iio/adc/adi,ad7793.yaml    | 228 +++++++++++++
+> >  MAINTAINERS                                        |   9 +
+> >  drivers/iio/adc/ad7793.c                           | 378 +++++++++++++=
+++++----
+> >  include/linux/platform_data/ad7793.h               | 111 ------
+> >  4 files changed, 551 insertions(+), 175 deletions(-)
+> > ---
+> > base-commit: d0ac0ed03397698072d7b3b146b75cef734b70f9
+> > change-id: 20261111-iio-adi-legacy-platdata-63eaa0e33063
+> > --
+> >
+> > Thanks!
+> > - Nuno S=C3=A1 =20
+>=20
 
-Rob
