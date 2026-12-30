@@ -1,79 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798597304;
-	b=kWSELBc+8GeUzGMD5hlwSpTyt5AklfkmKNu0YhqyWgQHJo7t8oYBMRu+lm1htadUJ5tD
-	 dU5Ag133oYN356KfoCpQU6aT3cLyCy19VJ+1A8tqCCAR6bvtjC95ZRqZ3bddbW8tOXoiB
-	 sRKpW+/gAZ540IXYxQwyIgiKZkgnmEZ2yQ+RkocREKi9r6xIhBesYEfxS3VGzPnIzaz5X
-	 OV442g0+lgCVSiv3//wCpu6UruB7KKGuVQOeqq04DIWuM6Hti8rPfkAs/rLcvNVHd9PZv
-	 H+chw5q37MbohorLQwku+pilGhge2j24EseoWqpxnRavJNQFN4k1PzAo9dalkjAP5UA==
+	t=1798597313;
+	b=ppUJMs2GaqA743VK19TLgK8fB1pjJ+Hp8sx2iMqw35MSwdyolHecMdfNpTYCRrtPn0hL
+	 YqgMIBwNyM4oTF6cm1iD5U0QzPe4ZWyLoGolWl0mbrAMC7Ib8DKCIKlwQGhimYhN5IqPL
+	 J8oeVzbOW5kiltUkEQuzpYvTg2WO/DOdegveVzlgvYaprEwxn9DCc8OVh8nKHdBxCGgZ3
+	 16dJ6Gb5ocwJ1ZUjL2KSKjlwZxBLZycTVUwIoWe7tKFL/QpD+IOzzjMpSkQH8J92y4lXM
+	 2vD11gsRofrn2/vOH0HcLbMcHDUEuEL6WS7rShXExkUbdEulBI99rjadXkftMG1E2Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798597304;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=YjNP9tvXX5TG3/kw23I+LgNQGCBrterro3D1Q009+CQ=;
-	b=usAQG9wt0VBPRu0gG4QM0Zpw+5y+LgZT88SsTjT8YPzlZRSwdBewPcOxXRjkb/pl50BN
-	 AzMov0C2N/Fg5fanFmpd8VyXmgHlftigkdnfiMk5EpId34RXNHqsluWuGgSiCAH4cHQr9
-	 zIN+XJinfdWM5KDDjlf5+Bbal7uJiN+7drQtWgfejcu+b90GTAQuoDOPChytLH9/Fh2SM
-	 eBwhpUlQ/np59kUORhT3/MhHRcBf2mQRQFDMu6bCtAONUyoX7xQ/4B0AN1GZZ5Z4LKnKX
-	 xaOMW8PkboMRbu5l3zavFSGzE9HDjzU6eXSuK5ItAKNb/5tg/qWabRNLvzPpGsf7eVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798597313;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=iFAOxyDXgWkn9xSyRPrlThpBJoIlQOTQgIWZc6DAo1k=;
+	b=nAaM/C/X7uuwaEMr7b1lmcBRwlvM6aaw7wIF5AJw3LNp8+MZ9avUgxLiKQfKrOto71VR
+	 6oYkxr8vKHNz5xg1l7XF2hP4FJFsS/UvDgA8iYA24REIofl6oIa/cph6BTlo5xr1n18uN
+	 C6Fu4TD0KQmtia01nblD8hnC4COooNWUYI3iWtLJH58gBv8nA0AAx2Af+rQgQxkGWeyBq
+	 aLyqYqnIqyG4UVTeL4IvVtVCeP6eyKWfhwaFCYnMYLHpXFqTWJvUAcDfVBL92vWsE3cmM
+	 p/htV01CK6VrZ4ehndiODsYrZ7DKbExHT6nEgqBWa+E7L4jcTsR0NjdKsYycfuWe9lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="QXMJa/eS";
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EoQYFS6S;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A113E606A335
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 02:21:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A113E606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35193606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 02:21:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35193606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QXMJa/eS
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EoQYFS6S
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f71330bc20so58165755ad.0
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 18:21:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798597304; x=1830133304;
-  h=date:from:to:cc:subject:message-id;
-  bh=YjNP9tvXX5TG3/kw23I+LgNQGCBrterro3D1Q009+CQ=;
-  b=QXMJa/eSRHOrSsuDj2sF+oYRRB07U5OnvXYnq5Qjh+9Nv92LCw1i7TCO
-   TUf4kIMhiZ2P8AViTbIeIy6CBlnp03KmOKWpeZ76cTm0sOoAOvIQQlloy
-   MEDmli1aHE02ZxtjRWwlLZnG19vK3EMPLHIR7PagmdY9kgqWz6MgTtH6o
-   RqJ0LEuxnM+9Weg3Ymq3VI8ebI0tfkg2OfBIuCD9Z5jm69gUss3xXhAPn
-   X4sLfdSnEZ56zDcKW2p3XKUFEyC18WQ+PeMeLfGX7D1N9pO9G0h3bTff+
-   IEuYzOh+6qKOQ3QVhhTn3o2E+HNp4keQRJetnPXNKvG9r9a7WYQ7Cc1GY
-   w==;
-X-CSE-ConnectionGUID: wclozg4uT0Oe+8v6+TE3SQ==
-X-CSE-MsgGUID: Oc89C39kQL+YvEHCFE39jA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7590104"
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="7590104"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 18:21:44 -0800
-X-CSE-ConnectionGUID: pk9kWrc3TAWKJLYHWVy2OQ==
-X-CSE-MsgGUID: Dt2P1Z08QtSUuTBcVZxICA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="17238123"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa002.fm.intel.com with ESMTP; 29 Dec 2026 18:21:41 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xijJr-000000004Td-0EzD;
-	Wed, 30 Dec 2026 02:21:39 +0000
-Date: Wed, 30 Dec 2026 03:20:52 +0100
-From: kernel test robot <lkp@intel.com>
-To: Matthew Brost <matthew.brost@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Stuart Summers <stuart.summers@intel.com>
-Subject: drivers/gpu/drm/xe/xe_guc_tlb_inval.c:229:1-20:
- send_tlb_inval_ctx_ppgtt() asserts &tlb_inval->seqno_lock is held but lacks
- __must_hold(&tlb_inval->seqno_lock) or
- __must_hold_shared(&tlb_inval->seqno_lock)
-Message-ID: <20261230031447.7MOLVjEz-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=gmail.com; s=20260707; t=1798597312; x=1799202112; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iFAOxyDXgWkn9xSyRPrlThpBJoIlQOTQgIWZc6DAo1k=;
+        b=EoQYFS6SQrEpsU4ouna12KzD3nnT+zRX6zaHgQhfQgVo4QyRt65n4S1u9Q7h2/PFhf
+         tgoq5LoidNoWXUcfFRXwEQmHG+esHhZzHPVZ58zh20vZq+74wYTpN5ZJgKy9gQX+oL+k
+         n94q/YCuE5lFER1FWcgII2QIOISlCfza3Ka2tEqBWFp8Q4mB6O31OWFI65LLdN0llTzU
+         nr6ZmsBU63iZsC5tk+ZA6zTZESXy10dNycQRzNRsjLoKKQxLElfWzui2jXu7uKPtx5eL
+         vHYGsLcAcR7QX65qCpA+3MmalXN8oxZv6grcyabQfHJpsk1UBRCGn5KVv3X4e3ZJXv4A
+         uSog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798597312; x=1799202112;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=iFAOxyDXgWkn9xSyRPrlThpBJoIlQOTQgIWZc6DAo1k=;
+        b=erPE8zmwxwZDYFIksHWhf64nVmUcZ0L7s2kO8COOz7DmnOASkDt0N2BXcc9+WvUbfi
+         ePIJ2Z+lDH+PL1Q0H0FG1VIE4hFarS2Lm436kfYnVFpYyOo9I6me5D0Ks2hMFeYVBr3F
+         ygWFOWfZJqEZyX+VgjufWwxhotSTXpQAOsbMthP79q0siYsn8pBpUMyqj3SJ1muwG8R7
+         KFHPsLRgv9W7ieF9qHAlrJGgaYH50nIxFzgF1hnlraGHb0VEQflbuMe/zCfGauaudw2d
+         Ax3GkhqJ7klFKVKajgNShKYVjKWGjZsPU9kgSSKShCh8cIu6Ff6BLdkenSsLb8FGsstV
+         UbFg==
+X-Forwarded-Encrypted: i=1; AL+hErEBiV4AU3rK6UbP30Z0o2BrjddvbKcVHo55Uc5CemdzqYQfOIPO2dB/vEJD/KHI2+q9tJKCH9FyFoACr3Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFERPwqVOqF9Jd3ft0MTATdNhASko8Oj6otaq01oulw2NcpomeI
+	KxWsv4hopBxAyGpMBLIaHzoBY0xtadYFs8fzJ6rElnl51C5YoQu/Cm/h
+X-Gm-Gg: AZFdTZd6kV6GKnicyb77AILnQmcWnjr69a6Sx+lt1sj0AI1VUFwQG2Gzl1CExnRWbby
+	kC6DFOKrE7Qtoi84l+MEYxVY7Unsynh38ZGG3nMIFvIKhakKvA0VGOUh0juBOp7rxh0CHQcXC+X
+	zJy7IHUGIQ18ADXKbSI81BHAvK7PwhPvCIC/KJzw+aXyYplSbRrT/0wT3D1jgwgMnIbFZFNMd/O
+	JmWhqGvjGJ84p1bU0M2TsmKaQ042S3pL8um34++A4CZ0SR1YqfNLIe5pEO43SWfESS25NexD85e
+	lXCkF+8JeEwoaaD/TF7DnNEwJqmcwJHvMIz/mD6M16lVzlaUaISzERqdwR4CUD4sQjNelENHd4A
+	lCJi0G26eobggRfgYS1TcSAeswqfR3VCu2NluM1XXc7WpHdg/SWpPL3qgP5eUtQY58YYlz6u5Px
+	yJlo0Q24hXjp+Q4Ed5noTX9wh99QiAO8YdfcMP3hdjIaO5yrNQkuUzP3ueJn1mDu84n4rJ78/ru
+	VFa8O/gtX6LlrCbbLYpQ6CDym/wwjqgkWYxpyj9E82RJuhB5jHOf8I7XQBnXEDXFshkRoNg0C04
+	1WBENAvI76HMuYvXWeRCDM/GWq+Trfzo4agMxYgcEpisk8o7Lr8Bubt7
+X-Received: by 2002:a17:90b:4d0b:b0:3b8:adaf:db13 with SMTP id 98e67ed59e1d1-3bbbb6b5841mr19551555a91.30.1798597312513;
+        Tue, 29 Dec 2026 18:21:52 -0800 (PST)
+Received: from han ([114.202.204.10])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7415ffd7sm52145822a91.8.2026.12.29.18.21.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 18:21:52 -0800 (PST)
+From: Heesoo Han <crowndaisy76@gmail.com>
+To: Miklos Szeredi <miklos@szeredi.hu>
+Cc: Joanne Koong <joannelkoong@gmail.com>,
+	fuse-devel@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] fuse: split large folios into per-page pipe buffers in fuse_ref_folio()
+Date: Wed, 30 Dec 2026 11:21:47 +0900
+Message-ID: <20261230022147.1259-1-crowndaisy76@gmail.com>
+X-Mailer: git-send-email 2.55.0.windows.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,136 +95,140 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   f69035c81d74357401522b7e4275fa6d7f482a85
-commit: 6cdaa5346d6f3f6116e607e49c92c2401390c267 drm/xe: Add context-based invalidation to GuC TLB invalidation backend
-date:   12 months ago
-config: parisc-randconfig-r2108-20261229 (https://download.01.org/0day-ci/archive/20261230/20261230031447.7MOLVjEz-lkp@intel.com/config)
-compiler: hppa-linux-gcc (GCC) 8.5.0
+Commit 394244b24fdd ("fuse: support copying large folios") converted
+fuse_ref_page() into fuse_ref_folio() by placing &folio->page into a
+single struct pipe_buffer with folio-relative offset and count.  Since
+commit b46e09667411 ("fuse: enable large folios") enabled large folios
+for FUSE mappings (when CONFIG_TRANSPARENT_HUGEPAGE=y), offset can be
+>= PAGE_SIZE and count can exceed PAGE_SIZE when splicing FUSE_WRITE or
+FUSE_NOTIFY_REPLY requests from /dev/fuse.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 6cdaa5346d6f ("drm/xe: Add context-based invalidation to GuC TLB invalidation backend")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261230031447.7MOLVjEz-lkp@intel.com/
+This violates the struct pipe_buffer single-page invariant (compare
+splice_folio_into_pipe() in mm/filemap.c):
 
-cocci warnings: (new ones prefixed by >>)
-   drivers/gpu/drm/xe/xe_guc_tlb_inval.c:209:1-20: send_tlb_inval_asid_ppgtt() asserts &tlb_inval->seqno_lock is held but lacks __must_hold(&tlb_inval->seqno_lock) or __must_hold_shared(&tlb_inval->seqno_lock)
->> drivers/gpu/drm/xe/xe_guc_tlb_inval.c:229:1-20: send_tlb_inval_ctx_ppgtt() asserts &tlb_inval->seqno_lock is held but lacks __must_hold(&tlb_inval->seqno_lock) or __must_hold_shared(&tlb_inval->seqno_lock)
+1. On CONFIG_HIGHMEM or CONFIG_DEBUG_KMAP_LOCAL_FORCE_MAP kernels, pipe
+   buffer consumers that map buf->page with kmap_local_page() -
+   including FUSE's own fuse_copy_do() during fuse_dev_splice_write()
+   and drivers/char/virtio_console.c:pipe_to_sg() - map only a single
+   page and access out of bounds beyond the kmap mapping.
+2. On all architectures, referencing a multi-page folio in a single
+   pipe_buffer slot packs up to folio_size(folio) bytes per slot,
+   bypassing pipe->max_usage * PAGE_SIZE capacity limits and
+   pipe-user-pages accounting (for example, splicing four 128 KiB
+   FUSE_WRITE requests queues 524,608 bytes into a 256 KiB pipe).
 
-vim +229 drivers/gpu/drm/xe/xe_guc_tlb_inval.c
+Split [offset, offset + count) into per-page pipe_buffer entries using
+folio_page(folio, page_idx) with offset < PAGE_SIZE and
+offset + len <= PAGE_SIZE, checking pipe->max_usage against the total
+subpage count and acquiring one checked folio reference per pipe buffer.
 
-   217	
-   218	static int send_tlb_inval_ctx_ppgtt(struct xe_tlb_inval *tlb_inval, u32 seqno,
-   219					    u64 start, u64 end, u32 asid,
-   220					    struct drm_suballoc *prl_sa)
-   221	{
-   222		struct xe_guc *guc = tlb_inval->private;
-   223		struct xe_device *xe = guc_to_xe(guc);
-   224		struct xe_exec_queue *q, *next, *last_q = NULL;
-   225		struct xe_vm *vm;
-   226		LIST_HEAD(tlb_inval_list);
-   227		int err = 0, id = guc_to_gt(guc)->info.id;
-   228	
- > 229		lockdep_assert_held(&tlb_inval->seqno_lock);
-   230	
-   231		if (xe->info.force_execlist)
-   232			return -ECANCELED;
-   233	
-   234		vm = xe_device_asid_to_vm(xe, asid);
-   235		if (IS_ERR(vm))
-   236			return PTR_ERR(vm);
-   237	
-   238		down_read(&vm->exec_queues.lock);
-   239	
-   240		/*
-   241		 * XXX: Randomly picking a threshold for now. This will need to be
-   242		 * tuned based on expected UMD queue counts and performance profiling.
-   243		 */
-   244	#define EXEC_QUEUE_COUNT_FULL_THRESHOLD	8
-   245		if (vm->exec_queues.count[id] >= EXEC_QUEUE_COUNT_FULL_THRESHOLD) {
-   246			u32 action[] = {
-   247				XE_GUC_ACTION_TLB_INVALIDATION,
-   248				seqno,
-   249				MAKE_INVAL_OP(XE_GUC_TLB_INVAL_FULL),
-   250			};
-   251	
-   252			err = send_tlb_inval(guc, action, ARRAY_SIZE(action));
-   253			goto err_unlock;
-   254		}
-   255	#undef EXEC_QUEUE_COUNT_FULL_THRESHOLD
-   256	
-   257		/*
-   258		 * Move exec queues to a temporary list to issue invalidations. The exec
-   259		 * queue must active and a reference must be taken to prevent concurrent
-   260		 * deregistrations.
-   261		 *
-   262		 * List modification is safe because we hold 'vm->exec_queues.lock' for
-   263		 * reading, which prevents external modifications. Using a per-GT list
-   264		 * is also safe since 'tlb_inval->seqno_lock' ensures no other GT users
-   265		 * can enter this code path.
-   266		 */
-   267		list_for_each_entry_safe(q, next, &vm->exec_queues.list[id],
-   268					 vm_exec_queue_link) {
-   269			if (q->ops->active(q) && xe_exec_queue_get_unless_zero(q)) {
-   270				last_q = q;
-   271				list_move_tail(&q->vm_exec_queue_link, &tlb_inval_list);
-   272			}
-   273		}
-   274	
-   275		if (!last_q) {
-   276			/*
-   277			 * We can't break fence ordering for TLB invalidation jobs, if
-   278			 * TLB invalidations are inflight issue a dummy invalidation to
-   279			 * maintain ordering. Nor can we move safely the seqno_recv when
-   280			 * returning -ECANCELED if TLB invalidations are in flight. Use
-   281			 * GGTT invalidation as dummy invalidation given ASID
-   282			 * invalidations are unsupported here.
-   283			 */
-   284			if (xe_tlb_inval_idle(tlb_inval))
-   285				err = -ECANCELED;
-   286			else
-   287				err = send_tlb_inval_ggtt(tlb_inval, seqno);
-   288			goto err_unlock;
-   289		}
-   290	
-   291		list_for_each_entry_safe(q, next, &tlb_inval_list, vm_exec_queue_link) {
-   292			struct drm_suballoc *__prl_sa = NULL;
-   293			int __seqno = TLB_INVALIDATION_SEQNO_INVALID;
-   294			u32 type = XE_GUC_TLB_INVAL_PAGE_SELECTIVE_CTX;
-   295	
-   296			xe_assert(xe, q->vm == vm);
-   297	
-   298			if (err)
-   299				goto unref;
-   300	
-   301			if (last_q == q) {
-   302				__prl_sa = prl_sa;
-   303				__seqno = seqno;
-   304			}
-   305	
-   306			err = send_tlb_inval_ppgtt(guc, __seqno, start, end,
-   307						   q->guc->id, type, __prl_sa);
-   308	
-   309	unref:
-   310			/*
-   311			 * Must always return exec queue to original list / drop
-   312			 * reference
-   313			 */
-   314			list_move_tail(&q->vm_exec_queue_link,
-   315				       &vm->exec_queues.list[id]);
-   316			xe_exec_queue_put(q);
-   317		}
-   318	
-   319	err_unlock:
-   320		up_read(&vm->exec_queues.lock);
-   321		xe_vm_put(vm);
-   322	
-   323		return err;
-   324	}
-   325	
+Fixes: 394244b24fdd ("fuse: support copying large folios")
+Cc: stable@vger.kernel.org
+Signed-off-by: Heesoo Han <crowndaisy76@gmail.com>
+---
+Testing:
+- Base tree: torvalds/linux ec4bfec84a86.
+- Compiled cleanly with W=1 on x86_64 (CONFIG_FUSE_FS=y,
+  CONFIG_TRANSPARENT_HUGEPAGE=y, CONFIG_KASAN=y, CONFIG_UBSAN=y,
+  CONFIG_PROVE_LOCKING=y).
+- scripts/checkpatch.pl --strict: 0 errors, 0 warnings, 0 checks
+  (excluding UNKNOWN_COMMIT_ID on shallow clone).
+- A/B test with a 512 KiB buffered write (FUSE_WRITEBACK_CACHE,
+  max_write=128 KiB, CONFIG_TRANSPARENT_HUGEPAGE=y) spliced from
+  /dev/fuse into a 256 KiB (64-buffer) pipe without draining between
+  splices:
+  - Unpatched ec4bfec84a86: 4 writes queued, FIONREAD=524608 > pipe
+    capacity 262144 (each 128 KiB large folio occupied one pipe_buffer).
+  - With this patch: bounded at FIONREAD=131152 <= 262144, all 4 writes
+    (524,288 bytes) completed with 0 byte mismatches.
+  (Test program available privately to maintainers upon request.)
+- Ran tools/testing/selftests/filesystems/fuse/ raw /dev/fuse selftests
+  (atomic_open_test, invalidate_reval_test, unlink_reval_test,
+  revive_removed_dir_test, write_extend_eof_test,
+  writeback_short_write_test, test_syncfs: 83/83 subtests passed;
+  fusectl_test skipped due to absent libfuse3/fuse_mnt) in QEMU/KVM
+  with CONFIG_TRANSPARENT_HUGEPAGE=y and zero KASAN/UBSAN/lockdep
+  warnings.
+- Not tested: dynamic crash reproduction on 32-bit CONFIG_HIGHMEM or
+  CONFIG_DEBUG_KMAP_LOCAL_FORCE_MAP, and libfuse3-dependent selftests.
 
+Disclosure (Documentation/process/generated-content.rst):
+- Initial code audit of fs/fuse/, patch drafting, and test harness
+  drafting were assisted by an LLM coding assistant (Antigravity/Gemini);
+  all analysis, diffs, and test results were manually reviewed and
+  verified by the author.
+
+ fs/fuse/dev.c | 39 ++++++++++++++++++++++++++++-----------
+ 1 file changed, 28 insertions(+), 11 deletions(-)
+
+diff --git a/fs/fuse/dev.c b/fs/fuse/dev.c
+index e6a9aab17..5c8169bc1 100644
+--- a/fs/fuse/dev.c
++++ b/fs/fuse/dev.c
+@@ -1110,30 +1110,47 @@ static int fuse_copy_do(struct fuse_copy_state *cs, void **val, unsigned *size)
+ static int fuse_ref_folio(struct fuse_copy_state *cs, struct folio *folio,
+ 			  unsigned offset, unsigned count)
+ {
+-	struct pipe_buffer *buf;
++	unsigned int page_idx = offset / PAGE_SIZE;
++	unsigned int page_off = offset % PAGE_SIZE;
++	unsigned int nr_pages = DIV_ROUND_UP(page_off + count, PAGE_SIZE);
++	unsigned int i;
+ 	int err;
+ 
+-	if (cs->nr_segs >= cs->pipe->max_usage)
++	if (cs->nr_segs >= cs->pipe->max_usage ||
++	    nr_pages > cs->pipe->max_usage - cs->nr_segs)
+ 		return -EIO;
+ 
+-	if (!folio_get_checked(folio))
+-		return -EFAULT;
++	for (i = 0; i < nr_pages; i++) {
++		if (!folio_get_checked(folio)) {
++			while (i--)
++				folio_put(folio);
++			return -EFAULT;
++		}
++	}
+ 
+ 	err = unlock_request(cs->req);
+ 	if (err) {
+-		folio_put(folio);
++		while (nr_pages--)
++			folio_put(folio);
+ 		return err;
+ 	}
+ 
+ 	fuse_copy_finish(cs);
+ 
+-	buf = cs->pipebufs;
+-	buf->page = &folio->page;
+-	buf->offset = offset;
+-	buf->len = count;
++	while (count) {
++		struct pipe_buffer *buf = cs->pipebufs;
++		unsigned int part = min_t(unsigned int, PAGE_SIZE - page_off,
++					  count);
++
++		buf->page = folio_page(folio, page_idx++);
++		buf->offset = page_off;
++		buf->len = part;
+ 
+-	cs->pipebufs++;
+-	cs->nr_segs++;
++		cs->pipebufs++;
++		cs->nr_segs++;
++		page_off = 0;
++		count -= part;
++	}
+ 	cs->len = 0;
+ 
+ 	return lock_request(cs->req);
+
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.53.0
+
