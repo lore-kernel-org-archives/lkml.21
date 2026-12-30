@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.173
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798592157;
-	b=IcDOZH6GQHZHm6MxoMuqzScbGsMqCepllc+g4r0YrrONSid61goOMlDA/m4PyU5u5lq5
-	 vONG7dl1yyyzzW2TONxSwtx/MA8KKyNOyGAPOKKQPUf5AFFEgr1ysC4qU1oeinrlp33r3
-	 /cJC4IuhAx+kFYvy2XP9mJ8KJHEC/zMQIs+ranvTwVCiVOp6kgHgGbSitbhGtBrfJuvWY
-	 w8PP/VyD800JJ6+ZudXPFr1Cg8Vr62QEMD9eIf3/Fs9VTXB7u9WPOkX9H2Pv0nhNRNgI9
-	 rr6k4h2sEc51939Ee+a1/EClWxDPIELprf9zGld6+QJfHXe+fg0yPe5wFcgBrNE+vDw==
+	t=1798592261;
+	b=lh1kcjDTM/MSuM5eaUW+sw9mA/AClm7bd0ab0n3aFVPEPV5qheqrvNboHS4mi+r3hZKP
+	 xLZ45LhxEBuILuu3VLz/TqeLJJD2NccDxVRBw/4T+q7e5qqoKMEHowe6eOwknsHis+T0T
+	 iROgnAuVTGfNVT7jq3ceEjt+kmRVtspi4m+mFQjyq8p0eYdULUJpKJ6QkGeO7e4+D4FS8
+	 YaEO11oym+vcCV080tSBUL0cXHe2PTB6OyOf3YRp3PdC/UxoeWKDXwzByfagSKLTuy8MZ
+	 8iBLKMzgRtZNLL08oBysJYnOE401VswKFVYJMG4Ao4KjIVAlSGCaYkdpFzCB2Tq2FfQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798592157;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qqN/xO7zLCXOsKzC6j2nepR3+FsQAoRrW+DzYOXArno=;
-	b=MlKV8EJid6KCXuNDWWZPFyg11mW9GXKD99TNz29rA9LH6GCYe6apB458fEYXV7heq/ay
-	 uFjgFSpzV9O4PPvELsHTz9ZJT0j6xzOkyPcFHy5GrUdGrzmXogVDb6QMo4kKd5WY1aR4s
-	 cBq2sIS0Wtt61Qc6VVu4CDeElVM9FD/sKVzCTbYTlCzMVC9RS8Nt6gpNdJxSYDmjQoEYy
-	 B651peLZqegI88s6CBUseUPVsA0IYtWtuRB2Vm5eFAqLLJCEhIH/30si8KhR52r1y+Nek
-	 6jMjiG5gnRndCxNfKGDrp6iy1LHUm73NBzzoHFri4ayYnG/wfX0mrTgyW7C98TmDXFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798592261;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=T2rKhiKhBvu0B5CSAjY2+gk30vATqAgmKWCdAEylOF0=;
+	b=flwFpfarGWz/XgSa1xFF4+XVPUxwaCOsOl0CKUm8CB/dKOwu2iuwhYyOu8JQ2ZeXUjge
+	 YUXequ3+VIqjL3AqRtT86kgUUHFFvegisaJiTLcDMJzT4Bv9KanoNOUk3I+mdjonX7Xiw
+	 4EUK6Og8368DVPrPYUGKw9USUww4PnfEkNRa/cueaVWkHeCASMpXv8l+iXyvk7hKW58l2
+	 YWA7tUT27FdZsRCrLVdwkjbhv3MN71mdUtUi4moMjTILC8GSJW1txDs1inYU7MSA0NWF9
+	 3t6Ko58TTOHf+IrTP3zmOcoKXZSyiQuQetQE1YlC9ju77hRxuasu5X4azLMOTxs9qog==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WUd/oB8x";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FF10606A31F;
-	Wed, 30 Dec 2026 00:55:57 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUd/oB8x
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798592157;
-	b=EIC2MIB4MOnsVi8QUgraqWQC7qsVNaKGWHzdAgkFVrFUrJ7+v2/D+4sSdta+2nhrsQcS
-	 eX8BepgElcFstnmddCKIWSR2aqaez9J6EJJknGJuOnthvT80sA3COWf49JgNLK39aEzMk
-	 cjsBGxpDRpSAexEoWHOKlzNRSegHWW7jRiaTEU7i+g+xP60lY0noNqAHcSMNacKkPKguS
-	 IWCRDw+nmWJL6X9o7VGDooJ+y3s/J09znal3zqFm5zLBn21OR//6I3obUMH3IQ8NzBb/9
-	 DlYYHr2FFWa3w1w8LL3J/FWXHMHN6mbPI3hLyrGr+DcDb37AW/+KGe1G2X8KyaU5wjg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798592157;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qqN/xO7zLCXOsKzC6j2nepR3+FsQAoRrW+DzYOXArno=;
-	b=0kjbS3hGyZkZM0mZ2oivUX39yNhyOlBs7H33oVF1PF2TKUfBF7sCSBRfJRqDXBHHeXbJ
-	 0QLuYQojZA4N8qCgZE+MzzZGELvj/HyOjJFzcpF3XheuRL8eCx+OjG4c28Fa8Z+2kv3mb
-	 CxW2uJuIhbwmGNBLUqEqHSHQ1Skj1TNAGXChSHeD20GtynSdRXoAxeS2wlhMwkxJvl8nT
-	 jUgXIFazO0300f9z4acYbxcnPi/oWx0Oqdfq+QrihhopAkGOpCh6lmV0cwo73dgvV01FE
-	 n8o0EBck89rhivzUOCWUeR8jMNE9GLx1FW0ilZ3iW6Pd0OvvSYPWjGhuockYwG1mEvw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fUAxAQIr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.173
+Received: from mail-oi1-f173.google.com (mail-oi1-f173.google.com [209.85.167.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 54BF71F000DA;
-	Wed, 30 Dec 2026 00:55:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798592157;
-	bh=qqN/xO7zLCXOsKzC6j2nepR3+FsQAoRrW+DzYOXArno=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=WUd/oB8xCGERYpaouplGFHtQe9+qTgNdvchdjAesD3A8C2aYODBUCgECM4E4ARghg
-	 UOTgHz2vV6+5UtzWR00mvCkLJmY+riAostOcHFjk7zd3JVxszvd/c7XwQGTpDukWoM
-	 ZZfzZUhrCk5ABHzoEvtZunjHe1OIxA+3/j8U8S0d5mbAwethge8w2C36Ycw5VuWAuB
-	 ABcd/RjC5zUlc+vn8njh8JcrXl98KT5aGnpl1rKxkDWmJSgc5ssu/pSNCDpaH7CKNQ
-	 4PbkI6uHrKGUL0ANmZ8ceedYdrbIDnGt8SjHZelvZ27H6h5LK0Xjav3KkoCgyxTfcQ
-	 +juX68DjFE9TA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C5C4958948;
-	Wed, 30 Dec 2026 00:55:55 +0000 (UTC)
-From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
-Date: Tue, 29 Dec 2026 18:55:55 -0600
-Subject: [PATCH] media: go7007: only copy audio while the PCM stream is
- running
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D5DE606A688
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 00:57:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D5DE606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fUAxAQIr
+Received: by mail-oi1-f173.google.com with SMTP id 5614622812f47-588b90147f1so3656973b6e.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 16:57:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798592260; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JN6ploFqEqq0/Allf9jaFRVrnnN+LFYtBn8tfXL7sjTimuAYgoTeVaPOLWbeNox2ev
+         YEK9zUtE6tvvA33mAQFjD4QkLNdJDOd8JmdI51BvJaLU9ECOe3FV8HnrEVSGDOnRJ+uO
+         WpjOxPEd5hkhFuCkaqNWUro1XF5pdEeMSYp9mK51mif9npOLNLFahea6KboMcHh8yIqQ
+         MrDiKnf6ZTkE7UgN8uDHmiEWB7BPnrFeXStQBW209s57ohbjbLv2lyNc4+g8CYsVrEk8
+         VIJLGRLtqPbaqKd+zW7h4qXNtCjj+l9E87li9ohiD5XHlmGVVbSO238ZdMWFcvd0Fd5W
+         8z/g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=T2rKhiKhBvu0B5CSAjY2+gk30vATqAgmKWCdAEylOF0=;
+        fh=QdvXMBnW4KkyAShNWWDr9x2epkdVt2YMLTcB+gjgAqg=;
+        b=dAcGJ33BT2n8yC7RlmA35dTXjN3ss+RPorJq89ZiBgUehbeaJ861gJChKx9JUA2d40
+         2xsOO+XHaj20U3EvfDT4skTyigwDIRR0I0bwsvXkUi6ZQxiNc4Q31hhJRaXKmQXr+aON
+         aO5R8MEbE+RH1KTHoN0zRv9ADAEJJIQnEPK6OYaPbvTh4zbqMMl6AIOhu9uJyVJ3NN2O
+         dN2ag+HRYfOw8dbmSvjo9wINPGX4PVJVWqvKDbweEZ4b1foFRHs6zEZoLtGCy+C+UjHx
+         E5zpVbkWAB10oYvCOlVtmCHEShnoWz1V7eJ1ZbUG6MvSnFJ3IoNM8uOR6+rfPCn2hJSU
+         oHiw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798592260; x=1799197060; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=T2rKhiKhBvu0B5CSAjY2+gk30vATqAgmKWCdAEylOF0=;
+        b=fUAxAQIr5kSBHGUJgnUvsujoNXUfnzoh8yHkykhURY7w2cyTfuNiTrR6cW+lg5yv/7
+         Q2jGvAIGPiiXCPJVINocq7hW/o2Wzny+ENAHICmM47K93ypuaPGWlVF9klGC6ruYp3QF
+         /89XnH6zI7fqEIL60akPddj0oBLbpWv0YJPV3T5el+9dFH6ccIkCOea1xVbdIqAPaKtx
+         0bdcjTdVrF5p3snBsurlfYyqc7z80RiCBMXscKYtLAlc3GvmV+vRI0d90/yfHigYQZRb
+         8/JiOSKrquD4TRb4iwN1EBXzWl6CRpDkiFxbFWHc5ZEWZ5pYd24FAs6XIuGzEW4fdehd
+         xnHQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798592260; x=1799197060;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=T2rKhiKhBvu0B5CSAjY2+gk30vATqAgmKWCdAEylOF0=;
+        b=ZA4/FnHPM9IdjzS5Kd1yLn8XtpOUPcauiKojeiNWLjkOhYE01XOdSA1XyiPPlF+sG+
+         41bWK+vqSGxEPZr09BKxdDRzR1BgymdTeJz5vhc0UmlA8IeAcFjpprowzzckxaEyC8fp
+         5XYEq+23b2/sBOQ0XQxsTBJzC3F4TjbaqE1TlJzr0IcrgDRuGgeyqB7k/INhe6esrIHZ
+         GR1UbgOwzFvreI9jZLFJOemG4IiD9BsR9gAWNFVyQVuEHg+oGYmc/7B3RpP62EkyXEwP
+         lLub7N7jIwNfohLMnhW4jXgh4tvGD/SRS0bT+QCPtkF1vlQLiRhPH10V69O+/IJF+IUR
+         NK2w==
+X-Forwarded-Encrypted: i=1; AL+hErF7stZ53vaaFiONKvyO6xXy+NhG79sqquw4gNR20o6SyBbaJhOnm2BZl5r4UFg/9PCxhuEolx2ipoihywc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGH2BAONikb8SXqpBsHIci7Ufj/jhM1c+e2OIHSKCLc8/wPuUp4
+	ywOOaxxv6qz4RnzfE+NvWvyvQCakrF/62Xh+GYupbe4UjSKnG1HOc8Io2XSYhC8xiH6u88zU4tI
+	9XkG1gmHqA2tbc68StbXLYTEfNVj+qxk=
+X-Gm-Gg: AZFdTZcRXfZ1zx45StWL7iqlBVV2eGlZWHMZHSgRaUweHSAxtrDj5phlfdSHpddWwEH
+	JOl0hel/GEsCVIXBQCL563xNLTTnmwdMVXFlxY/DoykIVr1wqo/XYQy1zQ68f7hfMIUViurbGR9
+	IA2yDyzHEY+z4Y3Z7xCyh4tY8UK0i/vFEWX2Tos3CRzb7ZgbXJLAZxTgr7zy9zkyMvvus5GU5vK
+	u+9C7oatQDagxUDeZ2GxX2PAYdhms7ScjnEwnxAnxaC1NhSxmtao7idxlkGLAKnZfVwG7O61+Fu
+	xK9y+AslZ/uDmnUP+VAU1prK/DFZ7QA/4JTEJL5W0WeE1wXQXqno4n3rIbd79oHwxV9+Vu9K0yr
+	f/pIH6xACTDg9lVU4PuxMZFu58fFCvGtZXmuVdRj/DwAVGxL/0sQFkaEmG9Tf75kSW0/z572qsv
+	C9uNQrAdvJWxZnpEiwtmw6gVeaTIcqTY7ACdH1DpRroWqw
+X-Received: by 2002:a05:6808:2205:b0:587:8ac9:675e with SMTP id
+ 5614622812f47-589a3ea3300mr19093230b6e.23.1798592260131; Tue, 29 Dec 2026
+ 16:57:40 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,215 +104,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261229-kbug-v058-v1-1-4c3eceab6953@illinois.edu>
-X-B4-Tracking: v=1; b=H4sIAJpWNGsC/yXM0QpAMBSA4VfRubaaU4RXkQvbjjkU2kxqeXfD5
- Vd/fwRPjslDm0VwdLLnbU0o8gz0NKyWBJtkQIlVgdiIRQUrTlnWwihjJKLWo0RI/e5o5Ot7df1
- vH9RM+ngHcN8PG8Z0+G0AAAA=
-X-Change-ID: 20261229-kbug-v058-dbdd022ccf02
-To: Hans Verkuil <hverkuil@kernel.org>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Takashi Iwai <tiwai@suse.de>, linux-media@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Weidong Wang <weidongw@illinois.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798592154; l=6689;
- i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
- bh=oNhnqpXhNUYziaeL9sWgEPIyN88e7z8Mk/FfSO6Wbg0=;
- b=+1rLK4LgZJw7OvWuxru03VU8ghEi2e8eqUHrcIcjCdtwo8ZbZysXxJcrcSqwyZJZLjADhMstM
- aDPHom4N6l/CzHuuc6dY7pQu45To+KnXclh7KRO1HuEZ0b1/Ei4RZUK
-X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
- pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
-X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
- auth_id=1449
-X-Original-From: Weidong Wang <weidongw@illinois.edu>
-Reply-To: weidongw@illinois.edu
-Content-Transfer-Encoding: 7bit
+References: <20261229154955.141199-2-moha.bekh.pro@gmail.com> <5a1a937245dd036e9d9fc51242fef9349b2be1dd9c8602f36faa9593bb1c5d28@mail.kernel.org>
+In-Reply-To: <5a1a937245dd036e9d9fc51242fef9349b2be1dd9c8602f36faa9593bb1c5d28@mail.kernel.org>
+From: Mohamed Bekheira <moha.bekh.pro@gmail.com>
+Date: Wed, 30 Dec 2026 01:57:29 +0100
+X-Gm-Features: Aa3M54qU7ZCe6phZU1cG7Lcv8WpRCkMTo9lDJGVWvKwyED_vcQVOosHWJk9NFKM
+Message-ID: <CA+TGQ+p-9ZkCNgXCCCaf4+6_Q17KMtSTCfFGNJDSX_p4rU2o_Q@mail.gmail.com>
+Subject: Re: [PATCH 1/1] mm: memcg: do not drop stock references from kmalloc_nolock()
+To: bot+bpf-ci@kernel.org
+Cc: hannes@cmpxchg.org, mhocko@kernel.org, roman.gushchin@linux.dev, 
+	shakeel.butt@linux.dev, akpm@linux-foundation.org, muchun.song@linux.dev, 
+	vbabka@kernel.org, harry@kernel.org, hao.li@linux.dev, ast@kernel.org, 
+	tj@kernel.org, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	bpf@vger.kernel.org, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	andrii@kernel.org, daniel@iogearbox.net, martin.lau@kernel.org, 
+	eddyz87@gmail.com, yonghong.song@linux.dev, mason@kernel.org, 
+	ihor.solodrai@linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-From: Weidong Wang <weidongw@illinois.edu>
+On Wed, Dec 30, 2026, bot+bpf-ci@kernel.org wrote:
+> Possible remaining css_put()/wakeup under runqueue lock via
+> free_pages_nolock(), since page uncharge hardcodes true
 
-parse_audio_stream_data() is installed by hw_params and copies every
-audio URB into the PCM buffer, whether or not the stream is running.
-w_idx is only reset on STOP, so after hw_params with a smaller buffer
-the wrap path passes a negative length to memcpy(). The completion can
-also run while hw_params, hw_free or close reallocates or frees the
-buffer, and before frame_bits is set, causing a use-after-free write
-or a division by zero.
+Right, v1 did not cover that path. v2 takes the approach Roman
+suggested instead and defers the css_release() work to irq_work, so a
+last css_put() from free_pages_nolock() is covered as well:
 
-Copy only while the stream is running, checked under the PCM stream
-lock, as the PCM core does not change the buffer of a running stream.
-Make close wait for a completion in progress.
+https://lore.kernel.org/all/20261229214205.389094-1-moha.bekh.pro@gmail.com/
 
-Found by a formal verification tool (CN) and AI-assisted code review.
+> Would deferring the css_release() work to irq_work, as obj_cgroup_release()
+> does, be preferable to plumbing allow_spinning through the uncharge and
+> stock paths?
 
-Fixes: 866b8695d67e ("Staging: add the go7007 video driver")
-Cc: stable@vger.kernel.org
-Cc: Takashi Iwai <tiwai@suse.de>
-Signed-off-by: Weidong Wang <weidongw@illinois.edu>
----
-The fix and the changelog were drafted with AI assistance (Claude Code),
-then reviewed by the submitter.
+Yes, that is what v2 does; v1 is superseded.
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/media/usb/go7007/go7007-usb.o
-  drivers/media/usb/go7007/snd-go7007.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/media/usb/go7007/go7007-usb.c |  6 +++--
- drivers/media/usb/go7007/snd-go7007.c | 46 ++++++++++++++++++++---------------
- 2 files changed, 31 insertions(+), 21 deletions(-)
-
-diff --git a/drivers/media/usb/go7007/go7007-usb.c b/drivers/media/usb/go7007/go7007-usb.c
-index dc5b8750a110..f6548807e932 100644
---- a/drivers/media/usb/go7007/go7007-usb.c
-+++ b/drivers/media/usb/go7007/go7007-usb.c
-@@ -808,6 +808,7 @@ static void go7007_usb_read_video_pipe_complete(struct urb *urb)
- static void go7007_usb_read_audio_pipe_complete(struct urb *urb)
- {
- 	struct go7007 *go = (struct go7007 *)urb->context;
-+	void (*audio_deliver)(struct go7007 *go, u8 *buf, int length);
- 	int r, status = urb->status;
- 
- 	if (!vb2_is_streaming(&go->vidq))
-@@ -821,8 +822,9 @@ static void go7007_usb_read_audio_pipe_complete(struct urb *urb)
- 		dev_err(go->dev, "short read in audio pipe!\n");
- 		return;
- 	}
--	if (go->audio_deliver != NULL)
--		go->audio_deliver(go, urb->transfer_buffer, urb->actual_length);
-+	audio_deliver = READ_ONCE(go->audio_deliver);
-+	if (audio_deliver)
-+		audio_deliver(go, urb->transfer_buffer, urb->actual_length);
- 	r = usb_submit_urb(urb, GFP_ATOMIC);
- 	if (r < 0)
- 		dev_err(go->dev, "error in audio pipe: %d\n", r);
-diff --git a/drivers/media/usb/go7007/snd-go7007.c b/drivers/media/usb/go7007/snd-go7007.c
-index 01d547ad678d..5118c3886d60 100644
---- a/drivers/media/usb/go7007/snd-go7007.c
-+++ b/drivers/media/usb/go7007/snd-go7007.c
-@@ -40,7 +40,6 @@ struct go7007_snd {
- 	int w_idx;
- 	int hw_ptr;
- 	int avail;
--	int capturing;
- };
- 
- static const struct snd_pcm_hardware go7007_snd_capture_hw = {
-@@ -64,16 +63,25 @@ static const struct snd_pcm_hardware go7007_snd_capture_hw = {
- static void parse_audio_stream_data(struct go7007 *go, u8 *buf, int length)
- {
- 	struct go7007_snd *gosnd = go->snd_context;
--	struct snd_pcm_runtime *runtime = gosnd->substream->runtime;
--	int frames = bytes_to_frames(runtime, length);
-+	struct snd_pcm_substream *substream;
-+	struct snd_pcm_runtime *runtime;
- 	unsigned long flags;
-+	int frames;
- 
- 	spin_lock_irqsave(&gosnd->lock, flags);
-+	substream = gosnd->substream;
-+	if (!substream)
-+		goto unlock;
-+	snd_pcm_stream_lock(substream);
-+	spin_unlock(&gosnd->lock);
-+	if (!snd_pcm_running(substream))
-+		goto unlock_stream;
-+	runtime = substream->runtime;
-+	frames = bytes_to_frames(runtime, length);
- 	gosnd->hw_ptr += frames;
- 	if (gosnd->hw_ptr >= runtime->buffer_size)
- 		gosnd->hw_ptr -= runtime->buffer_size;
- 	gosnd->avail += frames;
--	spin_unlock_irqrestore(&gosnd->lock, flags);
- 	if (gosnd->w_idx + length > runtime->dma_bytes) {
- 		int cpy = runtime->dma_bytes - gosnd->w_idx;
- 
-@@ -84,15 +92,15 @@ static void parse_audio_stream_data(struct go7007 *go, u8 *buf, int length)
- 	}
- 	memcpy(runtime->dma_area + gosnd->w_idx, buf, length);
- 	gosnd->w_idx += length;
--	spin_lock_irqsave(&gosnd->lock, flags);
--	if (gosnd->avail < runtime->period_size) {
--		spin_unlock_irqrestore(&gosnd->lock, flags);
--		return;
-+	if (gosnd->avail >= runtime->period_size) {
-+		gosnd->avail -= runtime->period_size;
-+		snd_pcm_period_elapsed_under_stream_lock(substream);
- 	}
--	gosnd->avail -= runtime->period_size;
-+unlock_stream:
-+	snd_pcm_stream_unlock_irqrestore(substream, flags);
-+	return;
-+unlock:
- 	spin_unlock_irqrestore(&gosnd->lock, flags);
--	if (gosnd->capturing)
--		snd_pcm_period_elapsed(gosnd->substream);
- }
- 
- static int go7007_snd_hw_params(struct snd_pcm_substream *substream,
-@@ -100,7 +108,7 @@ static int go7007_snd_hw_params(struct snd_pcm_substream *substream,
- {
- 	struct go7007 *go = snd_pcm_substream_chip(substream);
- 
--	go->audio_deliver = parse_audio_stream_data;
-+	WRITE_ONCE(go->audio_deliver, parse_audio_stream_data);
- 	return 0;
- }
- 
-@@ -108,7 +116,7 @@ static int go7007_snd_hw_free(struct snd_pcm_substream *substream)
- {
- 	struct go7007 *go = snd_pcm_substream_chip(substream);
- 
--	go->audio_deliver = NULL;
-+	WRITE_ONCE(go->audio_deliver, NULL);
- 	return 0;
- }
- 
-@@ -134,8 +142,14 @@ static int go7007_snd_capture_close(struct snd_pcm_substream *substream)
- {
- 	struct go7007 *go = snd_pcm_substream_chip(substream);
- 	struct go7007_snd *gosnd = go->snd_context;
-+	unsigned long flags;
- 
-+	spin_lock_irqsave(&gosnd->lock, flags);
- 	gosnd->substream = NULL;
-+	spin_unlock_irqrestore(&gosnd->lock, flags);
-+	/* Wait for a completion that still uses the substream */
-+	snd_pcm_stream_lock_irq(substream);
-+	snd_pcm_stream_unlock_irq(substream);
- 	return 0;
- }
- 
-@@ -151,13 +165,8 @@ static int go7007_snd_pcm_trigger(struct snd_pcm_substream *substream, int cmd)
- 
- 	switch (cmd) {
- 	case SNDRV_PCM_TRIGGER_START:
--		/* Just set a flag to indicate we should signal ALSA when
--		 * sound comes in */
--		gosnd->capturing = 1;
--		return 0;
- 	case SNDRV_PCM_TRIGGER_STOP:
- 		gosnd->hw_ptr = gosnd->w_idx = gosnd->avail = 0;
--		gosnd->capturing = 0;
- 		return 0;
- 	default:
- 		return -EINVAL;
-@@ -219,7 +228,6 @@ int go7007_snd_init(struct go7007 *go)
- 		return -ENOMEM;
- 	spin_lock_init(&gosnd->lock);
- 	gosnd->hw_ptr = gosnd->w_idx = gosnd->avail = 0;
--	gosnd->capturing = 0;
- 	ret = snd_card_new(go->dev, index[dev], id[dev], THIS_MODULE, 0,
- 			   &gosnd->card);
- 	if (ret < 0)
-
----
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
-change-id: 20261229-kbug-v058-dbdd022ccf02
-
-Best regards,
---  
-Weidong Wang <weidongw@illinois.edu>
-
-
+Thanks,
+Mohamed
