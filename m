@@ -1,60 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.26
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.89.140
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798653217;
-	b=UdenPMDv3ODpSGuKHu4m3LK5M89VLXW5QF2+OSabiFSKWB/qo4VUBYc+VUO2V+uHL7JL
-	 vQ+J6Y7MhhZdh+WUv7xYew4ZGHDlaDg/KLBJTh3jbrlD00dGZrBqnQaqzlvPrg1Z+ekVF
-	 +X/JlEKk6o5VHfGQcJOMeyAy1qJT+l1Jdr9AjLgfQI1ZBDTr6O2TiQ0RFZy2msGmxrC2S
-	 6nvXvkU2XOKDNeBEWNyzCa/Rtef8FJrW2QqkA/SWAeD+fFE413+rafVCjGrzYLp2Qt8Mj
-	 8j3e9V1wd3DtjSQ931B1v1Y+rapUudeAum0+Ls6MjESylhDotDUbbkEH+WR+oxf3sUg==
+	t=1798653246;
+	b=T5m+mVhw7i06tWKBqIaYd0QFD1estgfOUv/Ed3I4sFYCZCvJUMkdV6I9j6Q5vNSaW94s
+	 ayATLekLir8MwWAthXglX82eE34sfmeuj40VZo4M72Qy2hkEokrW90C8znu+OsSKdNIGp
+	 0DiBoMiPPDAnhycqSOnW5Q6MXdNlx9l9hUUFs+4mB9MM7Y6vcgJ0tHaHpHySSKQkDvHYg
+	 PQtS09PP2D5MWykDilWXz9TYk9T7u154J2HZRlbXilZ/wIRLxNdVPjnSEtePM8/O97k6m
+	 r2wHxJrnZZ4FgJbJ0GyIbLG9wTXSwb7U3Y+jJY2LR8rw2uOz68UukEcGSAHytzfY92w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798653217;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=OUhlVEBLmYSaPIjqLrCRRUqdU/BPPzToXF/iWLXnz7k=;
-	b=tQGsLYTZlnB+1AVzZWwYFFpN/M2zmnsKA8yLVdetPcl1vG0XWbr6WDJIdfUIOco1NvaM
-	 4cWN3kXvGfJbuRcbHO4ViZ29Vd+mYwOY6s/0d8MST53pLfvYJ6PZUdl46ixzUKXPIRiVw
-	 mgdhSCkSGID31JdgHOQAgRlGaQehHgA10UeYHUJGvnLMq/WlYx9/4gRsdowNAhHzaaTGq
-	 ZOJgZW8WRlT3wZyYmptnG0fi3qB5oO1rOImAph/mRz//YRd6d8XxKe7zuG7rAwxkhGEAo
-	 14QAgzsErnc493ea6MpR0wc//5D8LzGjuJFGIiygIylFZe0e5VOV5HxOH30UqA8pmzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798653246;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Info-Out:X-JNJ;
+	bh=pMnuJRfI+if+CGRujyG9BGLsqUvyUxAIvhR39Y7YEcc=;
+	b=sjsHOwPtKFqq2v25JSaLwW4kbe5QnXtavc7bbfWyrHvlMak5iCzddyK0YSArjBDiVn4R
+	 73HneBbjae+m2JfMzFetwN2yOPnV8W2fYlXGbLuEvZQ3JQGhFskarwGJQ39SgO3kM8bax
+	 fN+8Z4zwHjid3JsHTPMyjtF46NeTm+GJeVK4WcBfzXLWfNqmlNqb5pMXqM2/gNgAk9JTf
+	 5REABFWm84uCIaQlfsLByGpYXk96vckXetRvPlLTEGGkSdsWaetI/CCx128ksfgprWSLu
+	 THHejs0eYx9p9JQIFa/QTdTQfU8YxIlBIUclZ1r7JXAuXuPZIdRL/FxjhTwSWKF14QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=000ty.net;
-	spf=pass smtp.mailfrom=000ty.net;
-	dkim=pass header.d=000ty.net header.i=@000ty.net header.a=rsa-sha256 header.s=protonmail3 header.b=f2HSLJdh;
-	arc=none smtp.remote-ip=79.135.106.26
-Received: from mail-10626.protonmail.ch (mail-10626.protonmail.ch [79.135.106.26])
+	dmarc=pass header.from=ciderboi.xyz;
+	spf=pass smtp.mailfrom=ciderboi.xyz;
+	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=ZrACh8WW;
+	arc=none smtp.remote-ip=57.103.89.140
+Received: from outbound.ci.icloud.com (ci-2005a-snip4-10.eps.apple.com [57.103.89.140])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7694606A688
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 17:53:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7694606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=000ty.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=000ty.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B42A606A683
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 17:54:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B42A606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ciderboi.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ciderboi.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=000ty.net header.i=@000ty.net header.a=rsa-sha256 header.s=protonmail3 header.b=f2HSLJdh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=000ty.net;
-	s=protonmail3; t=1798653214; x=1798912414;
-	bh=OUhlVEBLmYSaPIjqLrCRRUqdU/BPPzToXF/iWLXnz7k=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=f2HSLJdhzt33UMFXWuf01MV8jr1RlKAl+GEQyKh9MtBkIA384zxRRh8Lm9aJWeslS
-	 iH2/1eGZaE+hDYw+IVz6+e0+R1wikjmnjwUS8SfBYvsfYIual6GujHyhsfyJFxwZyf
-	 tYGAPC6QKC3JjMB4ZYQHOJbj/dj4lHhJ+iPJ2OWnZwIredd86aMv6HdS7xnfUca1wV
-	 i5lqUh0xPieJVUucN7U5Hs5szoOXOI7Y1RHDitEnN7xscbDp7sjRLGVi90B/9wD9sy
-	 aZ6TStxIi1O6yX7dQ0n6cH5S2Vp4OB669z1Y5aum/Ju+GsUd1LRAPwxN/zy218EJYS
-	 KeRluFRYtcYNQ==
-Date: Wed, 30 Dec 2026 17:53:29 +0000
-To: yigitturan29@gmail.com
-From: Tamaki Yanagawa <ty@000ty.net>
-Cc: netfilter-devel@vger.kernel.org, pablo@netfilter.org, fw@strlen.de, phil@nwl.cc, coreteam@netfilter.org, linux-kernel@vger.kernel.org, ty@000ty.net
-Subject: Re: [PATCH nf v2] netfilter: ipset: don't mask the element in place in mtype_test_cidrs()
-Message-ID: <20261230175322.329-1-ty@000ty.net>
-In-Reply-To: <20261230162257.494841-1-yigitturan29@gmail.com>
-References: <20261018052340.29588-1-ty@000ty.net> <20261230162257.494841-1-yigitturan29@gmail.com>
-Feedback-ID: 168296199:user:proton
-X-Pm-Message-ID: 630cd061e54e3dfa3281124f75ef4ac7d6cf491e
+	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=ZrACh8WW
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-central-1k-20-percent-2 (Postfix) with ESMTPS id E87511800764;
+	Wed, 30 Dec 2026 17:54:02 +0000 (UTC)
+X-ICL-RepId: 01a2c816-6dcd-7ae9-97e3-d3f40c1b5ada
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798653245; x=1830189245; bh=pMnuJRfI+if+CGRujyG9BGLsqUvyUxAIvhR39Y7YEcc=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=ZrACh8WWbLMFhUX4SMlhA6XqGMJvl9gsP1bdZjok3LOrjwJyU2KVj3lAQdQJSrmpXSfzL8rt9ZgvDOZe3yrlXJ4HV/SFXHMNcw/moHhJlUiabUIqX5H2KpbIZB08P6LvwZqeiKJXdaiT4ndyZVglbjuRqCIWvLENx9Qi6YI3oc34c1Hjhk4hwD1FFLHNeEVptupwqUvU14ghORQ09kvCyLX0dGXYNNKfdbzahMi6jCMjjFqYaNdCTKKO8jiuxlgVxHZInJckDevA3T/7zsxUAstRlnzBQOjDPs9/1s2cRQT40mFbxiRi4Ldrm3GL4AUJAYi8uNv/DPhG15onBJzwlg==
+mail-alias-created-date: 1729973774170
+Received: from omnibook.tail82b8b.ts.net (unknown [17.57.156.36])
+	by p00-icloudmta-asmtp-us-central-1k-20-percent-2 (Postfix) with ESMTPSA id CB707180076E;
+	Wed, 30 Dec 2026 17:53:59 +0000 (UTC)
+From: Nitya Naman <me@ciderboi.xyz>
+To: Jorge Lopez <jorge.lopez2@hp.com>
+Cc: Muhammad Bilal <meatuni001@gmail.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v10 0/7] platform/x86: hp-bioscfg: Handle plain ACPI strings in BIOS packages
+Date: Wed, 30 Dec 2026 23:23:40 +0530
+Message-ID: <20261230175347.19935-1-me@ciderboi.xyz>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <d6a540a3-1b5b-9f93-d77c-592cf18d3033@linux.intel.com>
+References: <d6a540a3-1b5b-9f93-d77c-592cf18d3033@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,23 +67,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: jN2fiZmoxzgw_n_2BoyWbZh9jviipp35
+X-Proofpoint-GUID: jN2fiZmoxzgw_n_2BoyWbZh9jviipp35
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA2OSBTYWx0ZWRfX/Kzu1mNtpW04
+ +lMRwXcmlTNzULr1PV6nFVm/0PdpLLIoYTMRO3gP/Eu0JAhTsB6QLEADaszlKGdzLj4GKIe515O
+ af3iDafQfjCklqarw2UE7nqxxYzbQWVKXEng/V5/y7jB1ceLGklopd9zIf/GMdW0Xmrho8UJtMw
+ SLZPyoq5OjQaHml/+LxADJdDyWJ1AYACjZlwAuEzlGCEJoBfscL6epVDs5CxMWQ+tT8G8eV5HlL
+ BFqsvEvUK/m4P7mGcrryI0K15yPZZtr7o3N4SeUGSKgJy71XFUOg04AVbm20AYdzEs0zAWcos2H
+ TlY07686SQeRylOdZs4VkE6Pzl/uQ4YWkIBXi0GJhtPpyoifYa13C8gut+49XA=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA2OSBTYWx0ZWRfXyHz6a0+J+pnW
+ gjkxI8thoN+gaaIgT6u/VCgsBcPf2Eh49kVVHUn2heU+iLEx/ox51AooVchvwsbVpKNm3N/jQ0+
+ iX9+PT0dEi7Ts0r17pk+iNFmhZqqZCI=
+X-Authority-Info-Out: v=2.4 cv=F8TC5ahN c=1 sm=1 tr=0 ts=6b35453b
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=MKtGQD3n3ToA:10 a=1oJP67jkp3AA:10
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=FseGFa0Ubrda8wqeEFuV:22
+ a=LsmjfFaKHZ60jPCTNvPr:22 a=wLjSDjfcUUSs_fZ_g2kA:9
+X-JNJ: AAAAAAABh+2V66P02+gOfd5WOXYXrCHwcQuA0EwvLg/uO1Gyodn15saXN6EaDCBaIE6Z0p
+ 9H3fKbuMmM4bE385z5nLUCRiQWJmSsMkLK6cp5ZVd4/onv5Q+VRcErF1+uRGwd5pwucM3x
+ RXRBhLEWmjODLr01cgBwvXrDvh85UcnZPOXCB0YOpXlPlBO0lN9XjLNVm0sD+uGT5uFnX6
+ 9gWDBozsbU9uFrWzmDt8eab7v5uvxm6k604f8L0bJir2xaPgL0Ph554+hjdeLTpMQjNmh6
+ RIMAjpwRo4GkCoq57NrBMz1ejt5EnEfu49TuaJ2/CuHS8YhmJqHpp9ePLdP7qqNao78fPO
+ I/PHpE+0u9omAf1eceGpNpzbUgaNDw2BcTfQ/f467g9o+aj0nHBYoDh9uOmByEwqtU8wuV
+ WQW42xBU9YRovsh5sKeA2G8uZ2xiYgJGqx4vLfGJ9C0uvtuJM6DJpPxrLf0SXe41fisrZw
+ tWi0z3P9JFVFz+TZdHDk6Dg9pFjcWujvC+sWYFk68ZNh3Lb0nfnBXpkxRPdSTJvFY6M9On
+ hFS3jvIJ8aqhwokASnhEAqdAojDegzAhwlgcTv4xoypGfvSw+jTrbAzoO3+XBkjgSmlDxo
+ i4xHqrTK08HoAVDT8eIHuMIor/ODdrmPiCT3Lohpt+nxSc9rdTXA2YteHeA/LSJVoRxYiq
+ VfuDi6RiZe1PH/o5ir3bVFUL0uzsciw83QVKBLxPqY5RpKsYLm+zW/fkTNjqMPOWW+LEcT
+ 0vIbNcLJyYc+4txyjCm1eMmgOkOUpZvLXRiOBulI31+m65b/tvEZnDdie0Fr8N36XnFBZ9
+ uv3Kn7ZRGChvx0yq7duHxDBZgonnwjW/u7rM0Vb19FQaE+BCM9vukzBYYD85BIbaMJFopA
+ cAKqaZDMtpOydgfl0dxI/BcJ0EG7sfDXf6QJoaZFuTlfyPDVe7PR4KyZKlhzn2RrubQ1gB
+ 2aa/A5Ldeu0WJV9IZFohpxM6u3yypjdyxWFSGI/IgiOD4FISGGgUMUZNX7HcT3GXvcuiZ4
+ iIp19kQrGVz1lsR4n+tajt+fMILh8p6wdXiLrJCZFJTX8WtVPYtvCsPtGPCJWiuwA509nj
+ MQn4UubWZ/NLxXfg1IyT2GykT9hm5M48UiB5ZYX8TutI7wXnCJi7+i8bvd3q2LETOuwGGd
+ l5+7yOYrC0b6f5IoYelsANfEODNo8wtXc7unN3nag0OiDYqAp/X6cni6bEv+OnIJKEw5LT
+ o1IXBO7cMAMqCOYfBCaMrsWa/ugAoA9hEn1LZaU65rDq00YjjUWfxEU=
 
-Yi=C4=9Fit Turan <yigitturan29@gmail.com> wrote:
-> The IPSET_NET_COUNT =3D=3D 2 types are affected as well.
-> mtype_data_reset_elem() only restores ip[1], so ip[0] stays masked
-> across a retry. Your fix covers that too, only the changelog doesn't
-> mention it.
+v10: Sashiko v9 Low findings fixed.
 
-You're right, I missed that. I'll mention it in the v3 changelog.
+- 6/7: skip string conversion for a string in the PSWD_SIZE slot so
+  -ENOMEM/-EINVAL cannot bypass the zero-encoding fallback and eloc
+  alignment.
+- 7/7: reset a stale non-ENOMEM ret before continuing ordered-list
+  parsing so exit_list cannot return an old error and drop the attribute.
 
-> Would you like to send a v3 yourself? If not, I can post the rebase with
-> your authorship and Signed-off-by kept, and the changelog updated for
-> the two-net types.
+Nitya Naman (7):
+  platform/x86: hp-bioscfg: Skip unparseable enumeration elements
+  platform/x86: hp-bioscfg: Compare eloc in package string guards
+  platform/x86: hp-bioscfg: Check element types in multi-element string
+    fields
+  platform/x86: hp-bioscfg: Fix integer VALUE string leak
+  platform/x86: hp-bioscfg: Handle plain ACPI strings in BIOS packages
+  platform/x86: hp-bioscfg: Tolerate string in password size element
+  platform/x86: hp-bioscfg: Propagate package attribute parsing errors
 
-Yes, I'll send v3 myself, rebased on nf main, and Cc you.
+ drivers/platform/x86/hp/hp-bioscfg/bioscfg.c  | 188 ++++++++++++++++--
+ drivers/platform/x86/hp/hp-bioscfg/bioscfg.h  |   4 +-
+ .../x86/hp/hp-bioscfg/enum-attributes.c       |  66 +++---
+ .../x86/hp/hp-bioscfg/int-attributes.c        |  29 ++-
+ .../x86/hp/hp-bioscfg/order-list-attributes.c |  49 +++--
+ .../x86/hp/hp-bioscfg/passwdobj-attributes.c  |  90 +++++++--
+ .../x86/hp/hp-bioscfg/string-attributes.c     |  28 +--
+ 7 files changed, 348 insertions(+), 106 deletions(-)
 
-Thanks for the rebase, the tests and the reminder,
-Tamaki
+-- 
+2.56.1
 
