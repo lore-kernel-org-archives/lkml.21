@@ -1,52 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.155.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798647309;
-	b=p5y8ASE+Zq5+CeK+3qCD5fBDcn4YmfX3VbMzkZXg9h/37G3TAVFQRT7wEQkyc/jcBSu8
-	 x5AAj2lNhKpxoahJJUiaJilOdocKFLfKGmhSOvYOCqdiseDtd0/dgp6Nhf2mly5gCYpqZ
-	 271CeyxEtUpYitID67HK2sKTHC4T/oeUEvR0WTbq8ylD7/BpSWmpVXMlP2N5+qi08eGYx
-	 6pospfQCDicYrfUdOLmIak9apI+Ki26mNLIWR9D8cX3Ie+cz8xdyfHnQ79tEXUc0wNgit
-	 mn7oOo3KESDcvXBd03BY8eqtKYfzMdgj+N3orPGqFw3J0+pPH4FiUAtSqTbkN3101Ew==
+	t=1798647431;
+	b=bz27VePfTfXE2KbSA1CgBocjotuT/wPh60XQz78LIT+TKUt1RSrXWTsQw0du9BtUSwKd
+	 dyxx4my7ZQisjmKQDr7znf88M73v7ShTqPlIhqbhnJp55THG2sDS0yFzR6Ceg9oxuqF21
+	 GKe4h4EJlfTBsDCZfwVWRwMjDbbLx3313iL4z52BEShYdCpgv1qTu0cYyQ3klF9yi0lxZ
+	 P0iiszbZAX+nAXGa8tB5k/5q/IX6hGPKVuwe4n4S/q7ts9l88pq1rStAqaSdqS5nEBGB1
+	 VSlRXSa74cJOlHaY/NxHsS6DJu4V4P1T2MEpvMNes1XMbcdGwmXNXyZn7lLV0iLDjUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798647309;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=bmEpzl51iHmUelnBnbr6cXne577d3eKp4WhsTvBYWe0=;
-	b=cZkBX0aTAN0ffNk/ad/Oa7/RssYsFylRrsB/3Gu2hujEahJT4C47dVqVhfWtSqmFiEQn
-	 dHIANmFL6xu70oNwfULNsSzhNpevBXIP6kXYYRdi1M6IHlSA9KImtZOcy5H9DDo+28CIV
-	 TQQELY/nSHZ9XOmOtTX856zKIi7ilQ5f0jXZiDjzHpP1M7nu11YMj3LmgIHZuvnAgSnyV
-	 7y6sgz/2oNcPAYv5L4rj2dT+2lL+cwmHq+yN1gG4D1DMT8tprsZy4RP1P5JupHaeJRm7g
-	 HDjWmH79N1w/dE6J52ynpt7SJ590jlBESVO8Vm2VDfF9cCPZFQqKtlTKYm+Tma5JlYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798647431;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=T+OLGWUon2iooSSsfOuoxImFO2EUyelG4mwLJ3wlTFk=;
+	b=UFK3NHBVMKWo5tWGO0lON/GdJjghQHvDp8ZQt/mQcayLvVJZNARPUWil56QeLZk2y+Ff
+	 D9VL8mCqrRTvJONzGLz2o2l0ofG1IbTuljHZjK/HAABTaFtF4t/DHCltJJ8SCnkoPTzTw
+	 0B8g0vUUV/gLcdACCAgMhi3q+WGMaIlmkfzCPhXNLwAeGd2QjUfa0kGm+00S80JW/VlG8
+	 ZQh2/VdIake7zXZHD4xVokRuur3B+8Ix9hpzXR95nGnRBofz2gpEdOyAH/zIyxySjl6TY
+	 aKXDmGauWSCob2rOr2Cj/UHbiE/3kOB51DdIDP/22CKbhcP36B3AG/BniFrxEO1AObQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=enneenne.com;
-	spf=pass smtp.mailfrom=enneenne.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=mMotz4Z9;
-	arc=none smtp.remote-ip=62.149.155.132
-Received: from smtpdh18-1.aruba.it (smtpdh18-1.aruba.it [62.149.155.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Db3wqijm;
+	arc=none smtp.remote-ip=209.85.219.46
+Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D42C7606A690
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:15:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D42C7606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=enneenne.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=enneenne.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7B37606A684
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:17:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7B37606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=mMotz4Z9
-Received: from [192.168.0.186] ([101.57.122.26])
-	by Aruba SMTP with ESMTPSA
-	id iwKExeYmvFYYXiwKExj2Tx; Wed, 30 Dec 2026 17:14:55 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1798647295; bh=K9g0UzYxk3QxqPBPDlwoTRtGdR+UdskruK2uy428xu0=;
-	h=Date:MIME-Version:Subject:To:From:Content-Type;
-	b=mMotz4Z9w67SziLxL3WcYQUu/ep0tyVOvrWH45HZCI9Itj9Tp2BHcEFkwnQXMoP12
-	 dJ8egn4LUEPh6XFd6UbLw78xNEzzjwEfGn/Iu5cxz7AdsAxo6w9aM2gqzx06V6qvTf
-	 rGakINPZaxYoh8W6jOCtkeIiv23Ub2NmN6tDN11F31ysGBT1QjWmKTkS2YSSi2j6cC
-	 GFGP/mqCr3Zc91CtVObi8wc1qyt3kpqgmaiA161fvvGIUs7at2o/bUWNN8kcyhm8FZ
-	 dmU20io/rHuSqhne+/EsRJ9R1FrmUsoI5Xs2R0zopwDqsmAP6Gm1Y2qgBrq1ANRZWY
-	 eh8UCdaDzS+HQ==
-Message-ID: <0ff02e3c-4356-44b6-9c32-73da8276bfbe@enneenne.com>
-Date: Wed, 30 Dec 2026 17:14:53 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Db3wqijm
+Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-924848d319bso67627116d6.3
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:17:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798647429; x=1799252229; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=T+OLGWUon2iooSSsfOuoxImFO2EUyelG4mwLJ3wlTFk=;
+        b=Db3wqijm+RS+LPuXRdGg0fS7Jm90p/mstrSJtkQIMon/qTcIWXhJWcwsfVNnF991xf
+         ZU8X4ZWqJfi1TIy4wMcZtShPeFrTMIWg/+/SzeTQsuygqfE9rnL/CEL9BUd0BcMojwLu
+         CKZ29/kVH+O3gwvdBP9KgtC6zWlpIAw7wJQMZSHU+DYwPyWWW2WV8X0nTm6SJfujRrzK
+         UY7iu8QEkfi88j+yV8NmXtI1Wm/3iqNrSkVSJQiBDc3Clqpiu+Bh0E5UCvVHFDkhU7RZ
+         4Hu//wYlvxcNaTrWVtQQAsJFZZVzg+YZShpslrTLVWPZPJ493uN/m5b50UYovoZcGhd2
+         ITwg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798647429; x=1799252229;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=T+OLGWUon2iooSSsfOuoxImFO2EUyelG4mwLJ3wlTFk=;
+        b=D+UBRYkdzWp1TVMHL+x3WKc/q2bNeiFePoPD5UYXylAxTKU2PP1nDGtI2JJn5Yn0oe
+         dAMTdKb0zfAQd/TVoOGe9UkjgjXF+9ZpW0NqQ4OGsWFnLW/bUiowi2MFlknxJ2/6aDtP
+         1NzaWz7sjYQVNiZTKm3X0Y7gCbW09oq8zK1Wi1+BGXC//hP5mtS6h5ijzxFJYEIVIHh6
+         K5cEDHNqtoARkYUnxFeqyPP4oryNnwBfUk+qapQGYyEzt/Lb0zybpJFdbIqUo+qYZRfQ
+         HqyRGkWZMdDdoVI0zRk5eL7MN4gIeVekNiBX7D65kiBHE4KHSyTgyeC6TXNr1QAaUhlF
+         2G/A==
+X-Forwarded-Encrypted: i=1; AL+hErEmB3bdDJixy8KQgGpuv45XmY7+dvqpNtnE0kMqdfOkUWy5wyQU6sp2Cfcu1jrG2am/lcIof2h8q0LkgLw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHDbQP5lmBCJK+kNjrakOQ0sA449qLgQCH8XHC++QY7qjxL+ZZh
+	XO3RCrvJR99krqWmC12Lb+LVTfptm+R+iILXynJdzfVOC4GTaH05b/Ki
+X-Gm-Gg: AZFdTZcGroMhD27KoI9UXZofvVAH3wdlubVoooXao94uuVuPeGzh4dM6YbOpZ6HNATc
+	Iu1S0BdI5fQEeuefR774mmx5PMBkjG9UOKrCBZzJETOZzbLMRlNPvDSKTX+fYwIcNRow9KLEssn
+	r/tFiNrO47Uhdo2OyS1Mu6U0ff94ZZInLca/9g8t/BOuInh4ibJQVwBSAb3eHVQb2SaFoh5HkYP
+	UazGD1BJozhj8/zRqmlzeDGABBosORY6lhPY6T5NJgwS6TPLZ80FslqUvH2jjs6dTuepexlIjVO
+	kbNRCOJFzKY6Oq4dEq1Y9rphIFQNFvRYVlz0om1HgIEM5n+t+oIDNpYyKh8xv1em0AFyHK4zWXW
+	/7IR+aG9pvIXnCmsEfs16O163RxLOc3wXpa2W89yLQkrzP16wShulbKSgHN1yI84+X9DnoN2DZF
+	XnKvEaws51UCtBeXl/h8VS75CBR7e6eu2tvuRtv/HwQ7YrxtJT9E1DI92HbLwbvur8f//SBDYFn
+	zadQuobizmPZGq6sskJ7Iei5MbYidB/xVHO1nKiDCeSJVFwGkS78vnciXOyK7rWf2gv4XtsajHI
+	Q3joS7GLxCNGU2zepk8mJ2XQozB4wHb3ZBsqHaHCAXnvbcFRY/CZHIwjQKwtXPbnQ5hkLWAo6ZN
+	7msOmQOSBykBn8hwBtSzv+hTuQj1AMhBKPMsiuq0UwgUPLsWvDoPN705jp0vi+s4aqRU=
+X-Received: by 2002:a05:6214:1312:b0:924:7d82:f195 with SMTP id 6a1803df08f44-9249fc86411mr499146596d6.25.1798647429461;
+        Wed, 30 Dec 2026 08:17:09 -0800 (PST)
+Received: from cachyos-mpg-x870e.home ([142.188.21.115])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246edc58a6sm283408026d6.5.2026.12.30.08.17.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 08:17:09 -0800 (PST)
+From: Trijal Saha <trijalsaha2012@gmail.com>
+To: larisa.grigore@oss.nxp.com
+Cc: linux-scsi@vger.kernel.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v14 12/15] ufs: pltfrm: Add a flag to manage fixed rate clocks
+Date: Wed, 30 Dec 2026 11:17:07 -0500
+Message-ID: <20261230161707.272735-1-trijalsaha2012@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261222-b4-ufs-s32n7-v14-12-3de35659645a@oss.nxp.com>
+References: <20261222-b4-ufs-s32n7-v14-12-3de35659645a@oss.nxp.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,55 +99,11 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/5] pps: generators: serialize sysfs callbacks with
- ioctls
-Content-Language: en-US
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: KhaiWenTan <khai.wen.tan@linux.intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Thomas Gleixner <tglx@kernel.org>, david.zage@intel.com,
- weifeng.voon@intel.com, hong.aun.looi@intel.com,
- christopher.s.hall@intel.com, khai.wen.tan@intel.com,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261224170008.2261788-1-khai.wen.tan@linux.intel.com>
- <20261224170008.2261788-2-khai.wen.tan@linux.intel.com>
- <74a95ff6-5d89-4891-8f3c-2dfecc13c814@enneenne.com>
- <azO8CBiDVqaY47rP@ashevche-desk.local>
-From: Rodolfo Giometti <giometti@enneenne.com>
-In-Reply-To: <azO8CBiDVqaY47rP@ashevche-desk.local>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-CMAE-Envelope: MS4xfKSxAE3wsY5ERuHW3rgV+mIiNfHqWZdRCGPZQPYyUKGbhiQCbN3naM3fw6prEAVxtbC9cL5D46cveKhiN9Kt3cOE5i5wm1fc3MYZipyucP61dNBkZJ2o
- uSaVvPW1KFXWQ2sFgK/+HECjAcAdMjilGpQoslaAMHf1cnOBWTrZLxiwQDPwIPW/9RvVPyaNUWDYwGu6L2whnXpCj2J36HQ6smxQJk8HdZKWlEvVA9vhgRde
- X4wCF5WZolTzYyzb44Ec8DbWWbr+5+qzOSidj9xEEI/1O4ETM4X5HTkxr8SnILO7rsHlLl3KejNcBu/k+ZKn2Hhb7mzmd1OFNIB9a9gm7GrsDo5U3R8BBCMz
- /i5IckWQuvXsV7R9J86/OkD1e93aN9yVmkQ2DgQ+G1/6JntbXniGgCeHzKAZdjJArFPBhs1izxI6+qO8n/S+e0Pz1+P+iCjRt3DzxTj3WtTMZezYRWuuV+W1
- zynUpiZsn01na07qznVAyuC2RnkLCa1E4SM8CeLcEt08beOQON5q3yPX3mdhrJVmtR/MlXcTaDNrDJxz5wkNe4mD5gI5EtMX9UzsBA==
+Content-Transfer-Encoding: 8bit
 
-On 29/12/2026 14:56, Andy Shevchenko wrote:
-> On Tue, Dec 29, 2026 at 01:16:00PM +0100, Rodolfo Giometti wrote:
->> On 24/12/2026 17:59, KhaiWenTan wrote:
->>> +	mutex_lock(&pps_gen->info_lock);
->>>  	ret = pps_gen->info->enable(pps_gen, status);
->>> +	if (!ret)
->>> +		pps_gen->enabled = status;
->>> +	mutex_unlock(&pps_gen->info_lock);
->>>  	if (ret)
->>>  		return ret;
->>> -	pps_gen->enabled = status;
->>
->> Can you use scoped_guard() here, as PPS_GEN_SETENABLE does?
-> 
-> Why not guard()()?
+> Add a flag to manage fixed rate clocks
 
-It's the same to me, guard() is fine too.
+Tested with ufs-exynos passing UFSHCD_PLTFRM_FIXED_RATE_CLKS and no
+freq-table-hz in the node: boot, storage and suspend/resume work.
 
-Ciao,
-
-Rodolfo
-
--- 
-GNU/Linux Solutions                  e-mail: giometti@enneenne.com
-Linux Device Driver                          giometti@linux.it
-Embedded Systems                     phone:  +39 349 2432127
-UNIX programming
+Tested-by: Trijal Saha <trijalsaha2012@gmail.com> # Google Pixel 9 Pro XL, Tensor G4 (gs401)
