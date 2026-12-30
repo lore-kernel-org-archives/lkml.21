@@ -1,58 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.195.24.126
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798619699;
-	b=FVY9ptIJ5642eDeA9E0i+3PvJd7WjsUUVz9tL4O0RI8n2/XlkJPfxsykfmYzQCE9Xf0V
-	 PdUqHuMqE/nWpBhLNdIjTbPwpNASTciwuPrRz0eBD7Xh5vmcRPrgkOXHUkbM+E40E3+bj
-	 n3MZPtyH91aWpRy3jzFvM+JZI//fL7KZh5cfK7fx2KIvqn9B5e6cPDacYVncKWXrX8Ruz
-	 BlJ2p9oVROKu3TuPIVg4GjXl+qyEAefrTo7loeE4G43bRZ7lyvY061zvnRkV4gckYt9uT
-	 H54mILF8ax02sVTMQih2BElT0Z3jZLS/6Etd25K+mnKJmjVYxjQZMEsLrcH1O7Jpjbg==
+	t=1798619690;
+	b=egZzm+5IFLhRBYtetM886faS/m4iWSd3TduCelD4nuZTT2o/tf1j0Tq2uxUb7HIW4HgB
+	 m/JAqWPXkbPrI+2XXbGqHsTSvY6kWNCSx3qWu/tD4kW06kL78btPuYE1cj9QWhCs7pAlS
+	 YHEjsX1+2LrfCEyIeFPqsnA5nhooOzM3xaB9KrsI2F9Pxb83+2MjXhQSgSUZF6CAg657W
+	 7uZa2cElLfBUx1X7eLnJ9/k6qMrRvQHQuzE/Nxy359stB1ODBHz9nrDgCYgEmlznr8XEO
+	 KAFF8htVyd1/u8zkmyloPfR+v+3B6egd9wBOFsQl3O4QQIIX5OM+04aNSiUMbHg/AEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619699;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=hHoftQr2EFp8BZBShTZSg9X0RJHEd8OmaAX7zMGJGeI=;
-	b=4RzzpYlcp2ajEwMj/DgwN+h6m35I4sr7Q783RbCMnEDhICcs+tgzKhmHrLmv5JEBWi5c
-	 LeZhkUyZEf8hP/TU2OOrRwklFR/n/4JIq1D+8TTUeRlS7lqGolICfJCbXRF70J/diUvY8
-	 L4Zq6sJcFjtPGu3F2FKQ6ux0bQtuIFdHrBkUKJkBOc+iqJ/B9gC++a4IVFloKcdYN+D+o
-	 y+Lk58/Hx3KLbeA1meyZOMwRJnrBSyX+kc0Sb88O25VIfXzHlM8p8zjXqCprRCSFDn52H
-	 tLxW4RBW+a9K5npXGkyMRF79m8Fbz26On2dCcYufBcZiH2fKo4D0ka7Cv/1/L8elDiA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619690;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=qfN443L9p2dM/FytkaPpUfMbgW77y672c8x2h/yB/xo=;
+	b=WZ1R1VGTBy4KhtjyJUWHmSuEXPkFYgMRf59484OCcGrBbG9XyXwD9tzVWEaA/Pw3o5f1
+	 Z0cDVfg9VNmulFF9XTrHNsuF9LeGFhAtdkh3YINUhC6U7RSmAhlo8ZVY++aVYb54LQ8vG
+	 q+0msbAdiTXVRCswEnmcUvU0subub6v52q8Ub3zvNvrbuucYqAW+cFmyzuaDD8XpKj1gw
+	 1+VjQ2PtQpkzsj479byHxG8wMpbIJLNttspmVmGh62Hm2lPiAe4akBvRoyUATIbLjXRa1
+	 0YoVGBqaOdLvwr7dlV2MklVmiUQWu068fDlvq9uE0UUz+yWdIlqS5epu6d08CThv19g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leap-io-kernel.com;
-	spf=pass smtp.mailfrom=leap-io-kernel.com;
-	dkim=pass header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=Mj6ENSi+;
-	arc=none smtp.remote-ip=45.195.24.126
-Received: from mail-m24126.xmail.ntesmail.com (mail-m24126.xmail.ntesmail.com [45.195.24.126])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pHUJdq5y;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EBF7606A68E;
-	Wed, 30 Dec 2026 08:34:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EBF7606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leap-io-kernel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leap-io-kernel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B6BF606A335;
+	Wed, 30 Dec 2026 08:34:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B6BF606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=Mj6ENSi+
-Received: from localhost.localdomain (unknown [222.130.22.242])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 72b8edd1f;
-	Wed, 30 Dec 2026 16:34:47 +0800 (GMT+08:00)
-From: Dongdong Hao <doubled@leap-io-kernel.com>
-To: James.Bottomley@HansenPartnership.com,
-	mkp@kernel.org
-Cc: dlemoal@kernel.org,
-	hare@kernel.org,
-	doubled@leap-io-kernel.com,
-	yjzhang@leap-io-kernel.com,
-	kezijie@leap-io-kernel.com,
-	baikefan@leap-io-kernel.com,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 5/5] scsi: leapraid: Reduce SCSI I/O log verbosity
-Date: Wed, 30 Dec 2026 16:34:43 +0800
-Message-Id: <20261230083443.464248-6-doubled@leap-io-kernel.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261230083443.464248-1-doubled@leap-io-kernel.com>
-References: <20261230083443.464248-1-doubled@leap-io-kernel.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pHUJdq5y
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=qfN443L9p2dM/FytkaPpUfMbgW77y672c8x2h/yB/xo=;
+	b=pHUJdq5yERTzALkgOQ0eBLlNmszNKdfytut+be3WbvsIXdeunKljckBzbh4Daw
+	FimD/WM+YjY2y+fFIl03QrtGRs24vHH64jaHPG6G6VI+YLzKY4sbv/aPpbwqjBhr
+	c5yrHpWTzMT9ke/XCVNXPRVag4MOoh03tRAebu+APgW8A=
+Received: from NUCI9.lan (unknown [])
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wAnL5jPwTRr1oiWRQ--.45088S3;
+	Wed, 30 Dec 2026 16:33:21 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: vkoul@kernel.org
+Cc: yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
+ srini@kernel.org, david.rhodes@cirrus.com, rf@opensource.cirrus.com,
+ lgirdwood@gmail.com, broonie@kernel.org, perex@perex.cz, tiwai@suse.com,
+ i@seaslug.moe, j@metarealtyinc.ca, gregkh@linuxfoundation.org,
+ arpith99@gmail.com, hverkuil+cisco@kernel.org, sakari.ailus@linux.intel.com,
+ linux-arm-msm@vger.kernel.org, alsa-devel@alsa-project.org,
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: [PATCH v4 1/1] ASoC: qcom: q6asm: allow 96 kHz capture
+Date: Wed, 30 Dec 2026 16:33:20 +0800
+Message-ID: <179861960049.8848.12380261147688923571@163.com>
+In-Reply-To: <179861959953.8848.1038507440272515679@163.com>
+References: <179861959953.8848.1038507440272515679@163.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,73 +69,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2c61669e003aekunm37e18f50a679c
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCSk9NVh5IHUpPQh0YSEkZQ1YVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkhLVUlJVUlPSVlXWRYaDxIVHRRZQVlPS0hVSk
-	tISkpCTVVKS0tVSkJZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=Mj6ENSi+n+q6quPo0t/FT2tT0I8w6Tc9wEr33bqqWVDdWQisXbVfLXirpsn/p33VT0lQRBO+LLXy1i7+JJ+FxX+3659Fjw7FOSCkEYKZmPsdyAkRXSeXR0NXl5XGAGdSDwGkEqpAc+AE2PJ0U9p2X2kkqozVX9WI64wiADJ3OZrnilnr/TD8U/pBS/IGWStWpW9DQ4y7jbp70z6rc6Vx/u+uzc+Byg/ghEOanrwOH8OwGqHs8xj6Lglx7uM5mgA05fGyrQDfRfbr2ZpZRiYn5Kl/dDmR5YGXsptbrpsmZivKMeE9wPHp88zTHKWfsYag8vOtCiqxNoZpANIX6gJlNQ==; c=relaxed/relaxed; s=default; d=leap-io-kernel.com; v=1;
-	bh=hHoftQr2EFp8BZBShTZSg9X0RJHEd8OmaAX7zMGJGeI=;
-	h=date:mime-version:subject:message-id:from;
+X-CM-TRANSID:_____wAnL5jPwTRr1oiWRQ--.45088S3
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Cw13Gw4UCr18Jr4kGw17ZFb_yoW8Cr4fpa
+	y0kr47ur90qryfXr1Du3W8XF4fZayxJF9xKrZrZ3yIyrn8GFn5Xr17Cr1qgr45tFy7GFW8
+	Xw4qq34Y9FsxAw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jcGYJUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xGMkGs0wdHKMQAA3S
 
-Logging unsuccessful SCSI I/O completions at warning level
-can flood the kernel log during error recovery.
+The q6asm capture DAI and snd_pcm_hardware advertised rates up to 48 kHz
+while the lpass-tx-macro already supports 96/192 kHz and the WCD938X TX
+rate mask includes 96 kHz. Raise both the DAI capture rates and the
+snd_pcm_hardware rates/rate_max so PipeWire/WirePlumber can use the
+default 96 kHz/24-bit target for recording. The component hardware still
+caps capture at 96 kHz.
 
-Use dev_dbg() for SCSI I/O completion details and sense data.
-Include the CDB in the debug message instead of printing it
-separately with scsi_print_command().
+Tested on the Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC) with Linux
+7.3.11 and the corresponding board support.
 
-Signed-off-by: Dongdong Hao <doubled@leap-io-kernel.com>
+Signed-off-by: River Zhou <riverzhou2000@163.com>
 ---
- drivers/scsi/leapraid/leapraid_os.c | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ sound/soc/qcom/qdsp6/q6asm-dai.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/scsi/leapraid/leapraid_os.c b/drivers/scsi/leapraid/leapraid_os.c
-index 749e50366dbc..c4e3de66aca7 100644
---- a/drivers/scsi/leapraid/leapraid_os.c
-+++ b/drivers/scsi/leapraid/leapraid_os.c
-@@ -499,11 +499,11 @@ static void leapraid_scsiio_done_dispatch(
- 	if (!scmd->result)
- 		return;
- 
--	scsi_print_command(scmd);
--	dev_warn(&adapter->pdev->dev,
--		 "SCSI I/O: hdl=0x%x, status: 0x%x, 0x%x, 0x%x\n",
--		 le16_to_cpu(scsiio_rep->dev_hdl), adapter_status,
--		 scsi_status, scsi_state);
-+	dev_dbg(&adapter->pdev->dev,
-+		"SCSI I/O: CDB=%*ph, hdl=0x%x, status: 0x%x, 0x%x, 0x%x\n",
-+		scmd->cmd_len, scmd->cmnd,
-+		le16_to_cpu(scsiio_rep->dev_hdl), adapter_status,
-+		scsi_status, scsi_state);
- 
- 	if (scsi_state & LEAPRAID_SCSI_STATE_AUTOSENSE_VALID) {
- 		struct scsi_sense_hdr sshdr;
-@@ -512,14 +512,14 @@ static void leapraid_scsiio_done_dispatch(
- 			   le32_to_cpu(scsiio_rep->sense_count));
- 		if (scsi_normalize_sense(scmd->sense_buffer, sz,
- 					 &sshdr))
--			dev_warn(&adapter->pdev->dev,
--				 "Sense: key=0x%x asc=0x%x ascq=0x%x\n",
--				 sshdr.sense_key,
--				 scsi_sense_asc(&sshdr),
--				 scsi_sense_ascq(&sshdr));
-+			dev_dbg(&adapter->pdev->dev,
-+				"Sense: key=0x%x asc=0x%x ascq=0x%x\n",
-+				sshdr.sense_key,
-+				scsi_sense_asc(&sshdr),
-+				scsi_sense_ascq(&sshdr));
- 		else
--			dev_warn(&adapter->pdev->dev,
--				 "Sense: Invalid sense data\n");
-+			dev_dbg(&adapter->pdev->dev,
-+				"Sense: Invalid sense data\n");
- 	}
- }
- 
--- 
-2.25.1
+diff --git a/sound/soc/qcom/qdsp6/q6asm-dai.c b/sound/soc/qcom/qdsp6/q6asm-da=
+i.c
+index 57cbce2..fd87bf4 100644
+--- a/sound/soc/qcom/qdsp6/q6asm-dai.c
++++ b/sound/soc/qcom/qdsp6/q6asm-dai.c
+@@ -92,9 +92,9 @@ static const struct snd_pcm_hardware q6asm_dai_hardware_cap=
+ture =3D {
+ 				SNDRV_PCM_INFO_PAUSE | SNDRV_PCM_INFO_RESUME),
+ 	.formats =3D              (SNDRV_PCM_FMTBIT_S16_LE |
+ 				SNDRV_PCM_FMTBIT_S24_3LE),
+-	.rates =3D                SNDRV_PCM_RATE_8000_48000,
++	.rates =3D                SNDRV_PCM_RATE_8000_192000,
+ 	.rate_min =3D             8000,
+-	.rate_max =3D             48000,
++	.rate_max =3D             96000,
+ 	.channels_min =3D         1,
+ 	.channels_max =3D         4,
+ 	.buffer_bytes_max =3D     CAPTURE_MAX_NUM_PERIODS *
+@@ -152,7 +152,11 @@ static const struct snd_pcm_hardware q6asm_dai_hardware_=
+playback =3D {
+ 			.stream_name =3D "MultiMedia"#num" Capture",	\
+ 			.rates =3D (SNDRV_PCM_RATE_8000_48000 |		\
+ 				  SNDRV_PCM_RATE_12000 |		\
+-				  SNDRV_PCM_RATE_24000),		\
++				  SNDRV_PCM_RATE_24000 |		\
++				  SNDRV_PCM_RATE_88200 |		\
++				  SNDRV_PCM_RATE_96000 |		\
++				  SNDRV_PCM_RATE_176400 |		\
++				  SNDRV_PCM_RATE_192000),		\
+ 			.formats =3D (SNDRV_PCM_FMTBIT_S16_LE |		\
+ 				    SNDRV_PCM_FMTBIT_S24_3LE),		\
+ 			.channels_min =3D 1,				\
+--=20
+2.56.0.windows.1
 
