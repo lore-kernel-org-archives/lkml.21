@@ -1,96 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798630637;
-	b=3Fq+KOinmXTN5JHczYnCImKOonEhEElgLAY1F2pKUMqRD7XACrPAe++Fo/7KuoAAdQFG
-	 bWrmEvJOI9nyKxCVCmhUogYX05A2y27M732DOJPV/m4qkUR6vI5FVjLpW2EqXdwRi1zel
-	 LQVeK6c4d7dgpQtdV5bQ8PDm6XmoE64Y47qU+6QpGxweQBJuhRsjbjjEmqwLB/HBhM5uC
-	 0NNjNfOKuSYGR0Tda2uiNRLX19nk7s0guM3kJXcP1VCp1cKMARwLhPbOqRmuG06DwOjcB
-	 4T0sL566vN3B5A/vnrWHyGHXFTvM8SKu3hNAOhWcC3RraCK8c9yFxeSdhFRlGAD+VEQ==
+	t=1798630662;
+	b=QEXnXLrlrILvKO1NCbQaNmG8NCtZ2anpc3Pgfgp4l0TRrVnl4PIEt25tdvCFkduWlwjb
+	 TqaeLL6V/sSKkSkF0lOhxdOTvIRZGYkd6ccMfSUw5olBMsEPMw7KqYa06qimHAlUpgeNj
+	 3er4LaK99+Zk5AQbw9y46qV6lwbpGF9pp4s1km2gLKPq69d+cQOa2L8dW0J6pbJcIm8Wb
+	 TogNZivsXAGFRA29D2Fk46YZozhMittB0YQILj0ycRfZWL6SphRuCIkwKZxKfL3h3uXC1
+	 jQfRzg+uWI2AStzDFYRYH1sZIIbd1iLr8qNXLXl9OtFW1R9qMRK6ltzKGFcnH1ZacaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798630637;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798630662;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=eXnwQvUt6gFBkPaMLIZTcmWg9Xfazv6hcXoZ8x9xtCw=;
-	b=hIr4pDSMVKNAvdUpaOujBrERmdqbfTYwPZ7z6Ohez5br7sOMLfj/SplnqSyBRlodRgUQ
-	 hUvc6kooExMrRn9ySIdvGLZQdeGRAQJjaIjJtUmlQaY8wdOA/2zpXaPbpR5jYOVXELJzH
-	 0ojzmTgPfaGe9oQ5tAhZOtqKlweB1hAgUjzfavMb/VH/f5kDOjDDUnH8iXvsYv1uv2Kfm
-	 gvqmuHWumS234tyCgQafNDZEYHSMLujOzNrC9jnysI1QkqrHmVndMvCuBoCFb/eO8sWpI
-	 vvCrJVJMql/sFrMJaU3c/qSjpspXA48zTD4G5HBLIPSjVjJgLVJCQolY/veiuJW7SCw==
+	bh=lLMKkFgzQoAR53GSnyHJZr60Z929bpQb04kfvxMhHCs=;
+	b=GFoQXg8yuAkrDp6iXo2BGO//KplR9WsWz8+5PSFQKpDZuw+Zm/mhz1gBATnxqZGNapO1
+	 ky1B5Wf4d84QiOG1b4ROBCU5iRePM1ngCLZwLPxrgX58hvLyCtI1RvWhsVIRRWOQNEw2Z
+	 4eSHq0reeBn5NhbpoEOots+JTvcY2/JmAHTqLPQu/PGMpvwuAn+QFPI0Fb2wxIl0ADrsD
+	 Y3QGFNciULQNa37dssof+kVZxOVn4aLFGi9OrPClDYem3wkff7XWj0LRBocgdFLmFq6Qf
+	 Ov61hYJ0dUkMlgy2qGBNXKCbMyIZUlmmTZZXZJQcEzbT156fbfefRhsLzC3jd7qCYdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U3MApojd;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SYlb9PBg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F34360A2630
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 11:37:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F34360A2630
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE4F6606A68C;
+	Wed, 30 Dec 2026 11:37:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U3MApojd
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bdbc3dd062so49354745e9.0
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 03:37:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798630636; x=1799235436; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eXnwQvUt6gFBkPaMLIZTcmWg9Xfazv6hcXoZ8x9xtCw=;
-        b=U3MApojdWVyiP7zgmAkDBgUemTrGhjRe54Z2uaQ5drLrKs2Eb//XN5hdVISrsq0YJu
-         2xPYdq8KQwzzaA1IGtk8QNmRmk8xxr98DLj3Ei5DP7iB2YoSLGbtEHJwwm6hlshVRFNy
-         W5QksN+ExE7KBd6JBOmzAJXyMlaJOWpgG5HAAjcxsLAu91R24qB/HOOgTUBK/RPifVJ8
-         c+FqaLv7VaPhIjk7BQx8vp1XafywjK27z4FXTBLKfg9PU/ItlQk9a0YfBcfJ5isweyHr
-         UtVqFGUxNijDnr8OruU32rzp7P5L6hfUgE/AqDgDYG1+VQRb5R74xkJ8kzJKj9Os+cmi
-         kTWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798630636; x=1799235436;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eXnwQvUt6gFBkPaMLIZTcmWg9Xfazv6hcXoZ8x9xtCw=;
-        b=Ma7k+ny2HDvZvHcIi2M4Bd48SLBBEanEkq4vzhvN4t2wHFGPcfvbQp2up9VmVt7Vo9
-         ua/45xo+IlQ77jn6xXEzlfvgPUEpzvBv5YDAlXKK6W3T34zefZaGEKTIjUYJTBrDxML6
-         FAE6cCj750+u7AM2NFU6D3jZ1QJODzroSm74gJ1vp/44L7k9XV3sswlJdcn6E+jGszmM
-         MU+gEPbGxXKq5D0kRLZSiGpYGyDB8JhDyMsX4SHa5LT+bisHoTR3skUAap1Eh8ELekwt
-         S9/gTm4TX3lt1KgtPGxLcqfzGDgY8c5DTLDhHGTxZDJBrhb0JRUkCgMDe9Yej4kEgHNQ
-         c3Hw==
-X-Forwarded-Encrypted: i=1; AL+hErFOo1eT/6fgvdLUBspclbYBo+f4sojPQteJIWeR1OkkvAQmqCkaVKUjAjMTDTIxYyeuvOxlqoVm2STnWzk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH25AujjKZuhTCPQZcYy+I9eD2pwjDq7LyFVv+Td3fffycMgbMA
-	gSa8htarfUGFONJep6YAwadym0XawcbaEsxFqTx/ouHkXeJf7lzViy1+
-X-Gm-Gg: AZFdTZduFk7qDN3KMrWbSAqyPLhzLUQF7bPFDFhJdIACBeOJMyxpdUDwMzQzELUbfF2
-	UEBhqucNrw5FvIkNIGoMlkg3/6wjYRZl4J9E39BYrGUCgQJObNEitK5IunbhIsfHEMeN4+NZJQq
-	+OtI2EGxOBDaUKJM3ki5oAEWyInxH2JEYQQxlPkRc/c86Cz5EyRYsj9R64pT/abdNSM0Bi2zXDg
-	4GgxH3TT27xl4LbitNEsXDeupKblQSrdPU1PzWmBAYd3yNHUWRtpDP0bdAkGeYEfalVWIfpk2p5
-	MebtndarmIY94p9lWafFTQON2S6QI9GUQfB6AjuzNfBKWxnuEg1Y2eEeH04oUbuTHFKGyYGT/On
-	UfpBgWIoqKVLf0fgZTwj51KTi9o63Dmy/QnJO7DSAFWdnqKXnmapKRpqk0VW1x0BcUkUNQA1QCm
-	fvetNEWwCgkNS2XkrzbsjkrHwk0Qbx/Vrpcd0w0TgsQMHsArXnX7W2+0h4DxZ5yHIeEeT8Afeit
-	3OIAxg1ocqN32OQ/+XPh5qVAa27DG7vFCJstol+gblt+qclomT9sn+k8QrYGc1NWaSfyq1QLHG6
-	LM3bluwxhxLVIhfOyIWaspJHWVhmuywKPWWO/vOP2C/EDgfsxvrgc9gG6q84Ssk8OZitRi3Ur8d
-	Wb3VPQzIcafV07U4D+mhCPQauzMxetnJvKZX9otFRiVbDMtK7eoMFq3/XiQmZWWnlLifmx1Yt
-X-Received: by 2002:a05:600c:a47:b0:4bd:c30a:8d4b with SMTP id 5b1f17b1804b1-4bdcf8e4c44mr424302575e9.33.1798630635485;
-        Wed, 30 Dec 2026 03:37:15 -0800 (PST)
-Received: from citron.bnl.ovh ([2001:861:44c1:870::1])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf4456d0c0sm36901675e9.13.2026.12.30.03.37.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 03:37:15 -0800 (PST)
-From: Benoit DE RANCOURT <b2rancourt@gmail.com>
-To: Michael Riesch <michael.riesch@collabora.com>,
-	Mehdi Djait <mehdi.djait@linux.intel.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>
-Cc: linux-media@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] media: rockchip: rkcif: Guard the shared IRQ handler with runtime PM
-Date: Wed, 30 Dec 2026 12:37:14 +0100
-Message-ID: <20261230113714.1817191-1-b2rancourt@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SYlb9PBg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6AD51F000D9;
+	Wed, 30 Dec 2026 11:37:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798630662;
+	bh=lLMKkFgzQoAR53GSnyHJZr60Z929bpQb04kfvxMhHCs=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=SYlb9PBg6KYdbmIAaB/SIKAMcoFsQmTCG6xf8cKpEpFDwJRwcuGhsM5HCk5TteEiC
+	 xaRSV92OP4zAvIEMTOu4VRszmHs0bFMH1bUu7bQ89b3NWygqQZUTZfP3OJn6R7SHs/
+	 lazv9E+2hJnFhOuhKWC0UIemK6KBn/RgxoE8Gr7/vtYqGtnMWHlNS6mUKPxMLTvCwy
+	 Wceek3ItapMdZi94bLSxS5seeWJIAH1qVSV8mJtEU0i8TvmIbILmGOhtxo66z14RV4
+	 v7b1gh7yb0hC3IYOy4xJobmQGAdlWUe0xRh7wjsIegGGLlP28gIF6tWyBgwQL1APWV
+	 dhX3T8RCu6aGA==
+Date: Wed, 30 Dec 2026 11:37:32 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Wenqiang Zhao <berringtoni36@gmail.com>
+Cc: Michael Hennerich <Michael.Hennerich@analog.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
+ Shevchenko <andy@kernel.org>, Lothar Rubusch <l.rubusch@gmail.com>,
+ linux@analog.com, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] iio: accel: adxl345: check ACT_INACT_CTRL for activity
+ axes in IRQ
+Message-ID: <20261230113732.19a784d8@jic23-hlaptop>
+In-Reply-To: <20261207003101.09afa35a@jic23-hlaptop>
+References: <20261206100513.89195-1-berringtoni36@gmail.com>
+	<20261207003101.09afa35a@jic23-hlaptop>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,67 +63,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On RK3566 the CIF shares its interrupt line with the VICAP IOMMU.
-The handler can race with runtime suspend and access the CIF registers
-without holding a runtime PM reference. Accessing an unclocked CIF
-can hang the bus.
+On Mon, 7 Dec 2026 00:31:01 +0000
+Jonathan Cameron <jic23@kernel.org> wrote:
 
-Take a runtime PM reference only if the device is already active.
-This keeps the clocks on across both the DVP and MIPI handlers without
-waking the CIF for another device's interrupt. Return IRQ_NONE if the
-reference cannot be acquired.
+> On Sun,  6 Dec 2026 18:05:13 +0800
+> Wenqiang Zhao <berringtoni36@gmail.com> wrote:
+> 
+> > In adxl345_irq_handler(), checking whether to read the volatile
+> > ADXL345_REG_ACT_TAP_STATUS (0x2B) register before ADXL345_REG_INT_SOURCE
+> > clears the interrupt mistakenly tests ADXL345_ACT_XYZ_EN against
+> > axis_ctrl, which was read from ADXL345_REG_TAP_AXIS (0x2A).
+> > 
+> > In the ADXL345 register map, ADXL345_REG_TAP_AXIS only contains tap axis
+> > enable bits in bits 2:0 and TAP_SUPPRESS in bit 3, while bits 7:4 are
+> > reserved and read as 0. The activity axis enable bits
+> > (ADXL345_ACT_XYZ_EN, bits 6:4) reside in ADXL345_REG_ACT_INACT_CTRL
+> > (0x27). As a result, FIELD_GET(ADXL345_ACT_XYZ_EN, axis_ctrl) always
+> > evaluates to 0, so whenever activity detection is enabled without tap
+> > detection, ADXL345_REG_ACT_TAP_STATUS is never read and pushed activity
+> > events always carry IIO_NO_MOD instead of the triggering X/Y/Z axis.
+> > 
+> > Read ADXL345_REG_ACT_INACT_CTRL into a separate variable and check
+> > ADXL345_ACT_XYZ_EN against it. ADXL345_REG_ACT_INACT_CTRL is non-volatile
+> > and initialized during adxl345_core_probe(), so reading it in the IRQ
+> > handler is served from regcache without extra bus transactions.
+> > 
+> > Fixes: 66a1af6d8a63 ("iio: accel: adxl345: add activity event feature")
+> > Signed-off-by: Wenqiang Zhao <berringtoni36@gmail.com>  
+> 
+> Excellent example of why in remotely modern drivers I tend to insist
+> that field names should always be named such that we can tell which
+> register they are in!  Avoid this sort of confusion.
+> 
+> Looks correct to me.  Lothar, can you take a look and confirm?
 
-Signed-off-by: Benoit DE RANCOURT <b2rancourt@gmail.com>
----
-Tested on a BigTreeTech CB2 (RK3566) with a TC358743 bridge at
-1280x720p60 using the media-next rkcif driver built against Linux 7.4
-with local HDMI receiver and RGB888 capture changes.
+I've applied this to the fixes-togreg branch of iio.git and marked it for stable.
+Note I'll be rebasing that on rc1 once available.  Feedback therefore still
+easy to incorporate if anyone has time to look.
 
-With temporary counters at IRQ entry, one of 3343 calls observed
-RPM_SUSPENDING and failed to acquire a reference. The other 3342
-acquired a reference. The run included 30 start/stop cycles of eight
-frames each. No call was observed in RPM_SUSPENDED.
+thanks
 
-I also repeated the test with the shared reset removed from runtime
-suspend as proposed in [1]. All 3341 calls acquired a reference in
-that run. Both runs completed. The counters establish an overlap with
-suspend, but do not identify the cause of the earlier system hang.
+Jonathan
 
-[1] https://lore.kernel.org/linux-media/20261112183208.2688580-1-mehdi.djait@linux.intel.com/
+> 
+> Thanks,
+> 
+> Jonathan
+> 
+> > ---
+> > Testing and limitations:
+> > - Linux kernel Kbuild compile-tested on x86_64 (Linux v7.4-rc5, GCC 11.4.0,
+> >   CONFIG_ADXL345=m, CONFIG_ADXL345_I2C=m, CONFIG_ADXL345_SPI=m) with
+> >   `make W=1` and objtool:
+> >   * drivers/iio/accel/adxl345_core.o, adxl345_i2c.o, adxl345_spi.o built
+> >     with 0 warnings and 0 errors.
+> > - Host reproducer extracting production adxl345_push_event() and
+> >   adxl345_irq_handler() compiled with clang -std=gnu11 -Wall -Wextra
+> >   -Wno-unused-parameter -Werror -fsanitize=undefined:
+> >   * Unpatched fixes-togreg (23c47e17ad8c): 6/14 passed, 8/14 failed (all
+> >     6 DC/AC activity-only X/Y/Z cases lost axis modifier, reserved
+> >     TAP_AXIS upper bits triggered spurious status read, and
+> >     ACT_INACT_CTRL read error was not checked).
+> >   * Patched: 14/14 passed with no UBSan diagnostics.
+> > - Verified clean apply on jic23/iio.git fixes-togreg (23c47e17ad8c),
+> >   testing (27bae9cc834c), and Linux v7.4-rc5 (fe6ff8d5d675); full-tree
+> >   checkpatch.pl --strict reported 0 errors, 0 warnings, 0 checks.
+> > - Not tested on physical ADXL345 hardware.
+> > 
+> >  drivers/iio/accel/adxl345_core.c | 7 ++++++-
+> >  1 file changed, 6 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/drivers/iio/accel/adxl345_core.c b/drivers/iio/accel/adxl345_core.c
+> > index 6c9080d88..66d96c230 100644
+> > --- a/drivers/iio/accel/adxl345_core.c
+> > +++ b/drivers/iio/accel/adxl345_core.c
+> > @@ -1789,6 +1789,7 @@ static irqreturn_t adxl345_irq_handler(int irq, void *p)
+> >  {
+> >  	struct iio_dev *indio_dev = p;
+> >  	struct adxl345_state *st = iio_priv(indio_dev);
+> > +	unsigned int act_ctrl;
+> >  	unsigned int regval;
+> >  	enum iio_modifier tap_dir = IIO_NO_MOD;
+> >  	enum iio_modifier act_dir = IIO_NO_MOD;
+> > @@ -1800,8 +1801,12 @@ static irqreturn_t adxl345_irq_handler(int irq, void *p)
+> >  	if (ret)
+> >  		return IRQ_NONE;
+> >  
+> > +	ret = regmap_read(st->regmap, ADXL345_REG_ACT_INACT_CTRL, &act_ctrl);
+> > +	if (ret)
+> > +		return IRQ_NONE;
+> > +
+> >  	if (FIELD_GET(ADXL345_REG_TAP_AXIS_MSK, axis_ctrl) ||
+> > -	    FIELD_GET(ADXL345_ACT_XYZ_EN, axis_ctrl)) {
+> > +	    FIELD_GET(ADXL345_ACT_XYZ_EN, act_ctrl)) {
+> >  		ret = regmap_read(st->regmap, ADXL345_REG_ACT_TAP_STATUS, &regval);
+> >  		if (ret)
+> >  			return IRQ_NONE;  
+> 
+> 
 
-This work was done with AI coding assistants: Claude Opus 5.6 and
-GPT-6.3-Astra.
-
- drivers/media/platform/rockchip/rkcif/rkcif-dev.c | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/drivers/media/platform/rockchip/rkcif/rkcif-dev.c b/drivers/media/platform/rockchip/rkcif/rkcif-dev.c
-index 2a57587..f98260c 100644
---- a/drivers/media/platform/rockchip/rkcif/rkcif-dev.c
-+++ b/drivers/media/platform/rockchip/rkcif/rkcif-dev.c
-@@ -171,14 +171,21 @@ static const struct v4l2_async_notifier_operations rkcif_notifier_ops = {
- 
- static irqreturn_t rkcif_isr(int irq, void *ctx)
- {
-+	struct device *dev = ctx;
- 	irqreturn_t ret = IRQ_NONE;
- 
-+	/* The VICAP IOMMU can raise the shared IRQ while CIF is off. */
-+	if (pm_runtime_get_if_active(dev) <= 0)
-+		return IRQ_NONE;
-+
- 	if (rkcif_dvp_isr(irq, ctx) == IRQ_HANDLED)
- 		ret = IRQ_HANDLED;
- 
- 	if (rkcif_mipi_isr(irq, ctx) == IRQ_HANDLED)
- 		ret = IRQ_HANDLED;
- 
-+	pm_runtime_put(dev);
-+
- 	return ret;
- }
- 
-
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
