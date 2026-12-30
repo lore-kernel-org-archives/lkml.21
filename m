@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.27.115
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798590395;
-	b=BVT79CDTc7sE732lHACJ15YTnLyCCJundQ/hd0DGm2pCePnH1kYZVtuXac9atRrnDVea
-	 CARoRa4yuKTE7LdBC5ihYYXuFiq6Jmi1esG1qs8cU+eKlN/K6u1fJDRHyPrXjLdIq2d8v
-	 Lt700+LEFdbCmLMlyqBRPfhmi4Ib+HmB0S9H9L17C5H3dWkjPwVQIX0GU7elipnla3RsM
-	 62zPwRcEkZDfcyh2BSg2Z3AzZKsjgf3WevyrGexwYiNda3hjZqBfsDON7ilShVMoQ0wRD
-	 7iS1/DEBATYKLpNchU++tDYhT2vzp16HEHyjpNqiNCxNAgV5vOMLfnUDk86h+bBYSYQ==
+	t=1798590491;
+	b=1OqKy1ouVho1DfohZg4QmpQ+DUNFLMdgiLhrSNqtJXzI6EOsG7brwSSZwlse4bOVGweP
+	 rU8HP2ESgkqjTkZXySrRPBsgtlIkAirUbFjXr9oAjKvgrIIqkUtjUQ2zw+hnCVL8BzZfa
+	 6KisS+7R/UyQTfFp8czGZTQXANHAwk75VSd/YIzcJHw6MZEZnPRDh4MZ3hyNZE0rsUbQz
+	 yI7xfQi/JRFd9/27z96jI5+lziEAx2pdPbpCBOFEFlfYtvpBKIEo5DPa9/IkuUL0H2cwW
+	 c/vE4jKBbHvVAwmIu63M7A+/e/1sE7rjn++qhSPZPaB0gN78+bozb9JrTWXT5mGHUxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798590395;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=FUapOyGDsOeeAAuUGYn09WyJHOK8di6RHZ6GOcHRNQ8=;
-	b=RK3YBL5rnaDUbglwSlGxvYOQuVnH18YQJf6iWdea9MsXSHFJ27xMaApBl7EMPXLRwbhq
-	 w7f62Lpw1lnT2Hlz0fC2cJVTak0q4tJDe3uV/6yu3d4FkWk13nbZWhlZ8ky/Yph9tQbTp
-	 ZfILpUi5WI0Hbso6FJwceheSmWJ2h97VRarryDhUXzRwr16ksmanbi2++WdQu7kNicf2b
-	 TG1/n1d5DCI9aDQYdK3ibyoZPB7mJeP9EBQgRF5+fq4jO4tiCY8qvxkHvEZYjRPL9Sv29
-	 LpBhu6tIiUNB5NJ17AC3+UYSmw9ObmAUHG2ht7y/UvkGEHRK8b1nPzogshu4t2JoqFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798590491;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-Virus-Scanned:
+	 MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:
+	 User-Agent:Message-ID:X-Sender:Content-Type:Content-Transfer-Encoding:
+	 Feedback-ID:X-SES-Outgoing;
+	bh=aXf9Ol0fsmbojICg82UttdvD3WaPApb5qcvEOQQ9ueM=;
+	b=dPqbrc+mFwtlGJAEhFjPkVT64ZSwdHe7YnrILiqo4dQkzQkOj29uwywzkUgz3lQQiz7x
+	 rI8skdkETxoTrU1KYgdzWyyCXLV8MbLt2O5ftHv+LE+rKigTOqtye7N6Sc5ls12EjYoDa
+	 oCTqQz4t/a9k1GuQpT0gumpJaiKTwISfpTBIPPheZthn57gJKBhmdSV1wh1ZreIzcIWIG
+	 uzR6EwQ4lAKgvj7NlJfOaWRAZffC3jAfhsHSnh/bngHnuK+LZCR0ADBYoID+tsUOmUxqb
+	 Wj4D9IzKf8H/GvX7vfUwy+voJZ4sj8uK4SDZmdO2lsmPUQmrKDDV5+uqRIEf8IXdakg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=ttPcSM0o;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=retsim.com;
+	spf=pass smtp.mailfrom=us-west-2.amazonses.com;
+	dkim=pass header.d=retsim.com header.i=@retsim.com header.a=rsa-sha256 header.s=abaygg6onarqet2uti4t4yyiczbpngnf header.b=bAzPeo1T;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=eBM9YyGr;
+	arc=none smtp.remote-ip=54.240.27.115
+Received: from a27-115.smtp-out.us-west-2.amazonses.com (a27-115.smtp-out.us-west-2.amazonses.com [54.240.27.115])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB3D6606A31F;
-	Wed, 30 Dec 2026 00:26:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB3D6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ACB5606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 00:28:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ACB5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=retsim.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=us-west-2.amazonses.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=ttPcSM0o
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BU0Q90R03717211, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1798590369; bh=FUapOyGDsOeeAAuUGYn09WyJHOK8di6RHZ6GOcHRNQ8=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=ttPcSM0oQLJbdAjOHpy9QoxY/6Q5aQUeUK1mQqs39TIfTANbAVbnudnEFDD/Z0vhd
-	 PTT29qrK0JknSbuxcXSDF5DcT3r4ezTbUR4fPotQU20CVx7DQj7xv1b8OxqFFBrTu5
-	 VNfLzgZQU2k+7PpzzQHucNzBwZtwqFQio83I7mfocDa+5LyCYIZic3ra4r/kPzDX7f
-	 neDo3w64tgN3AUnpJp5pW2Gq2/w9sjPDPfXf2QWYHwCd1vvkfcbyKR3PJp2NF5NSH+
-	 yzsTR7Wopyo8X7i9mJ1ssN3P8kUztiwIGGuNazUoe0qjJPuO0YnNLyJ+rOVyxj93t+
-	 irzXiR8SsMxqQ==
-Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BU0Q90R03717211
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Wed, 30 Dec 2026 08:26:09 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 30 Dec 2026 08:26:09 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Wed, 30 Dec 2026 08:26:09 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
-CC: Luka Gejak <luka.gejak@linux.dev>, Kalle Valo <kvalo@kernel.org>,
-	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH wireless v2] wifi: rtw88: drain rate control work outside
- mutex to avoid deadlock
-Thread-Topic: [PATCH wireless v2] wifi: rtw88: drain rate control work outside
- mutex to avoid deadlock
-Thread-Index: AQHdl+ZZUc0DDoEJskmzCq6U9iAuRLd0t9pw
-Date: Wed, 30 Dec 2026 00:26:09 +0000
-Message-ID: <cd00e6be73d442a7933bbca245f4ba45@realtek.com>
-References: <20261229224512.22019-1-wang-p23@mails.tsinghua.edu.cn>
-In-Reply-To: <20261229224512.22019-1-wang-p23@mails.tsinghua.edu.cn>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=retsim.com header.i=@retsim.com header.a=rsa-sha256 header.s=abaygg6onarqet2uti4t4yyiczbpngnf header.b=bAzPeo1T;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=eBM9YyGr
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=abaygg6onarqet2uti4t4yyiczbpngnf; d=retsim.com; t=1798590490;
+	h=MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:Content-Type:Content-Transfer-Encoding;
+	bh=aXf9Ol0fsmbojICg82UttdvD3WaPApb5qcvEOQQ9ueM=;
+	b=bAzPeo1TGIw0vaU7cgcC7Oyevevgjw+pzB9wZEOUL2eSuRG1fd67TYIfqc2y3RiY
+	1YcaJ1PNPWgxQmMRd+F5RgYF+5kCcoyDcoeqWDrxoxgVXEMDlqE4FIRL0YalxlDbc0h
+	3FcJSFlVUwPok3m2TdhyggXiNzwRftnpcedGcJb8=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798590490;
+	h=MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:Content-Type:Content-Transfer-Encoding:Feedback-ID;
+	bh=aXf9Ol0fsmbojICg82UttdvD3WaPApb5qcvEOQQ9ueM=;
+	b=eBM9YyGrs25CyMGXUkbyw0+nExxLECbcTcMCiwYMHf70c/hB/SQCIwqobquk+KbC
+	IM4C6lnpu0hWWnCp7FhmSh3p62VfFz7ydzNiGUyRj9UaUjkT7fNo49Ut0hY+97W0yxR
+	Xb5NxgyclS8JoCKhXdmSVGnOfvrzDAuzgA06wxYc=
+X-Virus-Scanned: Debian amavis at 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,52 +60,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Wed, 30 Dec 2026 00:28:10 +0000
+From: lewis@retsim.com
+To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>, 
+	Jassi Brar <jassisinghbrar@gmail.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
+	linux-mediatek@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] mailbox: mtk-gpueb: fix rx_status race and noirq
+ suspend IRQ
+In-Reply-To: <20261230-upstream-mtk-gpueb-mbox-v1-0-e451d8ded5b2@retsim.com>
+References: <20261230-upstream-mtk-gpueb-mbox-v1-0-e451d8ded5b2@retsim.com>
+User-Agent: Roundcube Webmail
+Message-ID: <010101a2c458e737-bbd0c3d8-31bc-4b90-9880-a84e72c09c63-000000@us-west-2.amazonses.com>
+X-Sender: lewis@retsim.com
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Feedback-ID: ::1.us-west-2.jZ+gdeR9TqNTaB6Dq50UPG8S0IjuYZETsFsi7SlhF6Q=:AmazonSES
+X-SES-Outgoing: 2026.12.30-54.240.27.115
 
-Pei Wang <wang-p23@mails.tsinghua.edu.cn> wrote:=20
-> rtw_ops_sta_remove() holds rtwdev->mutex while rtw_sta_remove()
-> waits for rc_work to finish. The rate control worker takes the same
-> mutex before updating the station, so neither can make progress if
-> the worker is already waiting for the mutex.
->=20
-> Cancel pending work without waiting in rtw_sta_remove(). Check
-> si->vif under the mutex in the worker so that a running instance
-> skips the update once removal has cleared the pointer. Drain the
-> work after unlocking, before returning the station to mac80211.
->=20
-> The other caller, rtw_reset_sta_iter(), runs during firmware
-> recovery on the same ordered mac80211 workqueue as rc_work. These
-> two workers cannot run concurrently, and mac80211 flushes the
-> workqueue before reconfiguring the hardware.
->=20
-> A static concurrency/deadlock analysis tool flagged this lock-order
-> inversion between rtw_ops_sta_remove() and rtw_sta_rc_work(), and we
-> manually reviewed drivers/net/wireless/realtek/rtw88/mac80211.c and
-> drivers/net/wireless/realtek/rtw88/main.c. The issue has not been
-> observed on physical rtw88 hardware in production; it was reproduced
-> in a 5-vCPU SMP QEMU VM (CONFIG_PROVE_LOCKING=3Dy) using an out-of-tree
-> kernel test module (with a kprobe delay to widen the race window) that
-> queues si->rc_work concurrently with rtw_ops_sta_remove(), triggering
-> a lockdep circular locking dependency report (&rtwdev->mutex <->
-> &si->rc_work) and blocking both tasks. Not tested on physical Realtek
-> rtw88 hardware; verified with W=3D1 builds, checkpatch.pl --strict, and
-> the same 5-vCPU SMP QEMU concurrent test completing without deadlock
-> or lockdep warnings.
+Hi all,
 
-To disclose the tool you are using, just mention the tool only in
-commit message. Put other part as footer along your changelog.=20
-However, you don't point out the exact tool name, I'd just only
-leave below during commiting:
+Adding Venkat at the right address. I had the wrong one on Cc when I
+sent this, sorry about that.
 
-Not tested on real hardware.
+Venkat, patch 2 overlaps with the irq_no_suspend flag in your MT6983
+mailbox patch. Mine passes IRQF_NO_SUSPEND unconditionally, since MT8196
+needs it too, so you could drop the flag if this goes in first. The full
+series is here:
 
-No need to resend because of this.
+https://lore.kernel.org/all/20261230-upstream-mtk-gpueb-mbox-v1-0-e451d8ded5b2@retsim.com/
 
->=20
-> Fixes: bcafcb959a57 ("wifi: rtw88: use work to update rate to avoid RCU w=
-arning")
-> Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
-> Signed-off-by: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
-
-Acked-by: Ping-Ke Shih <pkshih@realtek.com>
-
-
+Thanks,
+Lewis
