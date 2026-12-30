@@ -1,75 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659675;
-	b=UpQif/+5p3nE20DRCr8bVTHqOBgMQWItVIc4VvbaGzooplEb80aqhc+XAsoeuZlBZHij
-	 GO500tzlEGMttW6JlA/E+ka4+2nXbffUeTOvb3CDjmWedx7ZzBveYc43OMg2sq5kQvVJv
-	 l0Jho+hbSlrPfkD64fMaEAwgcPqn7clJILx+Qj8Ifxl0wTMYDnxq0T4dCOPGkilcInhF3
-	 9GHX5FlX2sDF8FJIo0JQ9Kf5fkbl+wXXk4NmzaZtlyqmtgjMqDSnl3B3sPDSVAcIH61td
-	 CDSU/W/zawakmmqDEdi5RmhtSWeShUgC1pQV7zK8pShztS7v8w7ZBD9wiHYquPTCzzg==
+	t=1798659687;
+	b=4EW1hz6OQ4SgrlIquoPUFy5yUBIk5znjeEdufOOHSUTC1E/IOEfjf1JdpgyypVP7z2/+
+	 00aQhklToA3zXf1AsOX2eDw/Eqfol0faKmEbMzwU9JLA9s3iEi0iGKeBfpmGezlMD1MDJ
+	 cjTo9YoqPk2+5et2LNEM+x4zD5ivdB90aQSsR9NtyrHRe1Ssx8+nDslsJLz0TrnoQeFFV
+	 3xMEr6sEIU3UXn2EEAUe4EsOdTn3xBC5OcKt81Z9hFkQoIXvV8igMhX4r2zuMzSzUT+UM
+	 u23RCruXdikEKLI+Li/pojlYJqGb3GjGAhOzQ2hZFydMwPAyOjpabGl3vYoQF/xI2YQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659675;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=rJr2YaztvUWnvMHTyl/mTx3035oOCWTz0NyqzLPwO6o=;
-	b=YqMK4H9GXhnGoDK9VgfUbKz1k80PeODo3J8Y7Y+r2SgYFMqEjP58IZv+9S8FPvhPXdkd
-	 f2j7ZFQJECoWazR8swSxLJwGwf8RQGZaXu3rWcg7diMcIXfSPrV2SGykZXw2e3uzbKJV9
-	 rvOWBln/8O9+e9/xebFKni0ca9pUfYgciCZ24Lyo97XPUoYWHVK5aUK9vcef1d5tLq5qf
-	 gnrxHST2F374/GfHuKA9GMZ1cGljy/5ovKahUAPH9IAhDhtLIAivfeJJP9tafU65BjT6Q
-	 gDaQDZ6CGzQvUP9vHwdZ0C1k557P7KJyQ8ihMhaAZzCjTK3fmXn8d3GwTJPhxqBIZVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659687;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=fuEq3FPSgoYTrf45/9sIjAK2ponL+OecGyaETGTb8u4=;
+	b=imHUfm3hC1ZS9u+mqD7T4EFRasM4QeeeiCkOtCtj5YN1K05S+Mw6gIuTBhSaL4hyFgSg
+	 HF54gZIH7wSqlEYR58/IQJtahVCnBCat6huGAK4vKa0rFSb2EaYxpLCIuguu6NwBZErLf
+	 ZWVN4K7kqlIy3msDC+zZ90WgYte4+6uDZ1Aoxa0VIvoVnjlty3H0nDmIzQLGK8Wh6PE9s
+	 zEkgfLRmA7MCGURu6hE+oOqJR6+74jyXiVzuqPZV0Q67M9ZGXx+GHJqSxafNsRElCKIVP
+	 rkM/Be/tH6oVOuMr5TNIMg9gMGV5tH+4J1fT8GF6YcWe57H7gY3YHxN6rR+JefEZtyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a3mdifAj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PyIuw3Vq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE727606A68A;
-	Wed, 30 Dec 2026 19:41:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B18C606A68D
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 19:41:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a3mdifAj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37A171F000DC;
-	Wed, 30 Dec 2026 19:41:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PyIuw3Vq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6C261F00934
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 19:41:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659674;
-	bh=rJr2YaztvUWnvMHTyl/mTx3035oOCWTz0NyqzLPwO6o=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=a3mdifAj9Q/EmJM03EEB6seEkIZzi/R8WcsKmiR1Kl0vdEQULQi13yOK7wLpweP3B
-	 iTKLk/j+eRkWezLsl8L9xf0DeVw4u95J/fW9NGDQhV3420eeMacSK5PyFsQR8dPaH6
-	 /AuAqBetXF6MwwYMDLUnxvNdr3dUD3Gzz5NJM63qZQSXoWoPizofVXT6p1evYFBpv/
-	 CzgjZDSi6Wyv0iOgLGqBMwfOe0FIKSRoSpPgpDMwoC/MImHY/3AsY/Hxr05u+I14j1
-	 +xCRn2jv+wbXSwJrqs48NRKIepf9bAk2MA0ZeCaHA+art/MJiynSqq88Yhg8QmyqBk
-	 586a/QZHpJ/RA==
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id BDCBC198003A;
-	Wed, 30 Dec 2026 14:41:10 -0500 (EST)
-Received: from ams-frontend-01 ([10.64.2.36])
-  by ams-compute-01.internal (MEProxy); Wed, 30 Dec 2026 14:41:10 -0500
-X-ME-Sender: <xms:Vl41axWFSdXLr8FQuW-HZM0LJS2W2PRG0KSJ0UO3qonTY8bPBCeqNg>
-    <xme:Vl41a9IxctEKNqzmkaWPU6ufH2yIHdfCIw7uKtKQP02BXt5xaAlLlZcl7p_hAeify
-    DztniNLUjnZJj_VoJUohr_8m-E-a_Bmlxxpql-V733q6EwVh_ucGfVp>
-X-ME-Received: <xmr:Vl41a0osyQQtHRFEfDpSuVFY78dgiGcqXcyWJBci2RuqEIDTanXcmk6dO4ICackG0uw>
-X-ME-Proxy-Cause: dmFkZTEo+FDubNu8a9+HvIERA1wLU0ZMqpO/pV4xpvcLqNAj7r4fHpRCuJmkIzrGKvIpMK
-    HEl9FicqrpgtT5bot8bQDslVxiy9bYiSnwf9fA+3G81ImT5sS0aZqcwCTrkguJ0Pjwyx+3
-    Kr2DqTmUkKVYlUmDaSqrrGi0T/q7bQ33GW5wNcBfb4s1wyd/Ww3vFTSVw8g5FHW/e6iUek
-    uLeiRWhpiUEquCJAMJJd/oWKPr9YhlF72MunLwNbTlEuc6TCPXVxOy5c7N+7scWlGORNzM
-    NF2HIpnzet4isQIy9MHfjyd54ScVryr6iVOOtZ97vlomuqEHPUf5RemPaQqqJAm7K4axRb
-    Zs9tD6sQ03sJPAZ967E8BgLyST0QNeNoiQo5OSfB6987/K9rthDn83qb8FlkYU7D5Z6PUU
-    U+01RVjfxn5vNvlXorxxWwdmy1vUx1QcCcFui3a+3yU7//DsRT0r8EDNqlWfLOSCQUxT+J
-    AyJS74MU06NLR8MuSOXjEd/mx9njyGfvDURt3R4Tma2zzfi3t5NJYUdJEq+bH9tq1sN8T0
-    ysKWm2rjVxUFF1RwDmSfGfeTx7GO5JFCj5gMuVHyhf60aT1MfsEtBbuE+hKb+6Rr8cCLsN
-    S4ynWwOcEZfW4j1y2nn0mV4Sumymbz6Vbxd6Y6pmgyHgmy+1BGzGfU1OSNoA
-X-ME-Proxy: <xmx:Vl41a8uafheKiZC8zS4YmUNvQOh92xzlifbPzoOIgsBw1lHkYVi3qA>
-    <xmx:Vl41a3VQ8_UtDN2FCbg5PuxfjziBA2gWFuk4-4aL3VTp9Mw3MLtqow>
-    <xmx:Vl41aw3Uk6AbR69X6YDohBJO9_DFzexjJ7SEPg2BRuFAJ-mgw_ZxgA>
-    <xmx:Vl41awdVg4zO8iZeecM1R-Qo2QECnx9sQvneE_IZVuHF9U3UHVQKvA>
-    <xmx:Vl41a1WA5xmbqVwyDtLhEto_LJ9ZYO71EPG22iMVcu7ZXGstx_Njr6dK>
-Feedback-ID: i78584a88:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 30 Dec 2026 14:41:04 -0500 (EST)
-Message-ID: <859eeef0-7818-4ff2-aa54-27940858897a@kernel.org>
-Date: Wed, 30 Dec 2026 20:41:03 +0100
+	s=k20260515; t=1798659686;
+	bh=fuEq3FPSgoYTrf45/9sIjAK2ponL+OecGyaETGTb8u4=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=PyIuw3VqpGN8T28E8t+HcHJfAu9PwlEx+KfLil61qKxa39/gPdh6la894zUGeXw04
+	 3pCoWdYIbPxkE80mSK+7MNLYuvMEDpI9wl6UdRfXn9QW9Dx6M/d9KqtgAt8uDvj61p
+	 dk1MnNzw3lCp0Fzr8/Hc+Y1E8exGevSbu2tg0+6xwtdwovlt1C3/PCcYSpXP/ruhL9
+	 fIIp9mqmsS3wcPA2kSjBwalAkYfMghSEXS0yViM0d2Ifw3q3jZO8xeLrkXGhhTWiKD
+	 iuGmbKD7ruROCJgcpV6RvMj6uN+tTKrqFm1hwvccT/Jvg/FVEcuQrnDBcLFlDvYMOY
+	 LDY0OYjD5b6QA==
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b8977f2785so9152536a12.3
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 11:41:26 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG6qgrI305pJkHA4CQQ+ObexHtTXpeyQDm5O38eiOd7GNIEWa5W0iXvbO25RgKcTq2saEUoAN+apYNZoxA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH22n2vi7z/2NY3IjMcdsxAmMG7FONboqh/clyRBpvAKmlPWlqQ
+	YE/y3l0va+QLUvorJkB6kib/PJAPoQiwhL6cv1zQKRu84eILXm3TLlzFk/7sT3XLAZnvJgdtjKR
+	97Bfiz7/tu+7unb4sSjhS4AuuGQXbgg==
+X-Received: by 2002:a05:6402:5106:b0:6b7:8ace:4be0 with SMTP id
+ 4fb4d7f45d1cf-6d2fed37720mr14120749a12.15.1798659685409; Wed, 30 Dec 2026
+ 11:41:25 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,43 +59,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/10] driver core: Follow-up fixes for driver_override
-To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: gregkh@linuxfoundation.org, rafael@kernel.org, johan@kernel.org,
- corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- broonie@kernel.org, geert+renesas@glider.be, linusw@kernel.org,
- brgl@kernel.org, vishal.l.verma@intel.com, dave.jiang@intel.com,
- alison.schofield@intel.com, iweiny@kernel.org, mst@redhat.com,
- jasowangio@gmail.com, eperezma@redhat.com, xuanzhuo@linux.alibaba.com,
- jgross@suse.com, sstabellini@kernel.org, oleksandr_tyshchenko@epam.com,
- baohua@kernel.org, xiaqinxin@huawei.com, m.szyprowski@samsung.com,
- robin.murphy@arm.com, driver-core@lists.linux.dev,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-spi@vger.kernel.org, linux-gpio@vger.kernel.org,
- nvdimm@lists.linux.dev, kvm@vger.kernel.org, virtualization@lists.linux.dev,
- netdev@vger.kernel.org, xen-devel@lists.xenproject.org, iommu@lists.linux.dev
-References: <20261220231616.2142382-1-dakr@kernel.org>
- <DNVV9X7WZIU1.4SYI66MRLLBG@kernel.org> <azGentFhSLAJfC2u@monoceros>
-From: Danilo Krummrich <dakr@kernel.org>
-Content-Language: en-US
-In-Reply-To: <azGentFhSLAJfC2u@monoceros>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261111-dtbs-hisi-v1-0-6c9f5f80716c@kernel.org> <6B0934D3.3020302@hisilicon.com>
+In-Reply-To: <6B0934D3.3020302@hisilicon.com>
+From: Rob Herring <robh@kernel.org>
+Date: Wed, 30 Dec 2026 13:41:12 -0600
+X-Gmail-Original-Message-ID: <CAL_JsqJ361PdokW76ZSACZKWYTYJ2_yLYTqu7Cx2iWDXAKyFUg@mail.gmail.com>
+X-Gm-Features: Aa3M54p902_7e0LTZmndDwxYEcGAKMHHbbgedjRA-lloEHDoXVMUTK7bKh5CGOU
+Message-ID: <CAL_JsqJ361PdokW76ZSACZKWYTYJ2_yLYTqu7Cx2iWDXAKyFUg@mail.gmail.com>
+Subject: Re: [PATCH 00/12] arm64: dts: hisilicon: DT warning fixes
+To: Wei Xu <xuwei5@hisilicon.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Arnd Bergmann <arnd@arndb.de>
+Cc: Lee Jones <lee@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Guodong Xu <guodong.xu@linux.dev>, mfd@lists.linux.dev, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/28/26 12:28 AM, Uwe Kleine-König wrote:
-> I didn't review the individual drivers in detail, but on a quick glance
-> they all seem reasonable. I wonder how you found those.
+On Fri, Nov 27, 2026 at 1:44=E2=80=AFAM Wei Xu <xuwei5@hisilicon.com> wrote=
+:
+>
+> Hi Rob,
+>
+> On 2026/11/12 3:40, Rob Herring (Arm) wrote:
+> > Another batch of DT schema warning fixes for HiSilicon platforms. This
+> > fixes most of the remaining warnings on HiSilicon platforms.
+> >
+> > It's best if the whole series is taken together.
+> >
+> > Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
+>
+> Thanks!
+> Series applied except the patch 02.
+> Maybe I will send the PR in the next cycle since the patch 03 depends on =
+patch 02.
 
-Thanks for taking a look!
+Sigh. This should have gone into 7.5. Without patch 2 it just causes
+some warnings, but it's still far fewer than without the series. And
+IIRC, Lee picked up #2, so when everything is merged there aren't new
+warnings.
 
-I found the SPI one while preparing the PR summary. When I wrote "preserve
-overrides for spidev", I remembered SPI's new_device() sysfs interface, got
-curious, looked it up and found the issue.
-
-For the others, I mostly dug through the git history and documentation (e.g.
-Documentation/ABI/testing/sysfs-bus-vdpa is very explicit about how
-driver_override is used for this bus) and then asked my clanker to look for
-similar cases.
-
-> Acked-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
+Rob
