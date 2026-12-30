@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798632968;
-	b=0k5jqirPXoALTRhFtcvbb4Npp/7AooYZot4UJhg/o5/ghbvqBV5RLNgd4x9bp3390t9D
-	 XxVALfBDemdWVSvOGdj+sR/587JohWb86OxI3KVLLO9oMntmkkfl36LRyPSI/5JxL0nc0
-	 8N9smOLkoGqpOW1xrqnCi8wDpW9TGXYNxGDbMWuQ6v0FjbxyohFw5cd+HDTCZzmffIXh1
-	 dny+amg9jfwc83jhgXrCYEkD/looU3j8CfcUhiEs37r4xxymo5TzLoATUrwZJMSLDkkuI
-	 jURyE8q/xeVy22UXW7bnRPfCK5eUhZOgHgeY5KEzb63RpmYKgFS90OTK4b9ezPAthfQ==
+	t=1798632970;
+	b=1UlDzCNid1uTpR10IkbON9w+6WOz+0v33reSJ6ytoIS2rradqr/JUV3auFhkGtWAvnPn
+	 WUTvkMNXwWj1wUTO70jaagO6jTsuj91B2M3vi4zAli3bjS6CDsDU2vrnfiNinots72Zxm
+	 1ekrhV3glS8w3qG8PWu8l0GU1xD5+6PIyDT8PvZGaksj38hGrDKujrIVagwf1Kn4taqnp
+	 s6MOmYV+FuOB7BmUTElw9ksI58uRnEJHXkuvjxErdkMRmCuSwb6L8bLlZQOevsnoqTXFG
+	 nBP/4TPvRng4zvfl5PSOtjWV8DczPEEY0Wry/cOXqyKK4y/EXYgIS1GGjtU3vOMGe3A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798632968;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798632970;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yW5cTzy7Bbf6KUQkzE/PZuA4Hy+gAOtCGBUBRCYUnAM=;
-	b=PO5peuy8HJPhGadtwdXehvkU+59g8wrwp2FGp4rAIr294H4LOugeoCIkNs3eBZ99G/ri
-	 jQbINTK34w82Tnim9Jwag5O6PMv5lQ6z30xM8AO929mXJo5/w4h3yokotEvQY3bK4JosO
-	 HReI4Lo0cxOUMkRrnWuxa9BlrU4VTFPDySO2PhazlvHsgJfUv6/BZbZT17XtD8SKXPVhz
-	 qmtrufyw8yQGAhv7HGxT6jXJYCn9cGlISDgEB0JHlLNRVxXceD+HGNrF0JvUogZCt+I0O
-	 eJbI6AJoZGUqHT4OcIFHUGHwYqpN6v8w0R9mscFNGGDyg7a+Ht9y2trbn8NS2VMQ3RA==
+	bh=jsKg9QKHeHozwdWEwCxfE0ifovTp4a2ufDZDNdxjpiU=;
+	b=N+87YArv6GLGrWXYlxcOA4dQ1lVNBqOm0P+D7u+8ZfiabCbsSqDRdFvCEjWszKCV30Bo
+	 a7fIGLz3Sj261bhi5dAdxk72CSDCAJA/nW4I81PFLd+2ictnesRFBGk/akqPWZtmyks4M
+	 wzN2s1eUYqImdpSeqR1vSIt3xKUOnmfxc0X4MGNWwKlGLsLPInOnq6vCkuCGwSvSkatXy
+	 fsMjtbFFl5jpTYwUi524ie6UXh+KJ1oOgGTx1C2nOzV1hBIuyMBi4Py3vir2Gu/P586cN
+	 8PrXVowosFl3tzhNkMaP0VaOjrRXpD75xXv0gsynCl2+WKMFMLhu4XyOMCumO0HInBg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hp6Tt64m;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jFMEWeo4;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ACB7606A688;
-	Wed, 30 Dec 2026 12:16:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 722DA60A2605;
+	Wed, 30 Dec 2026 12:16:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hp6Tt64m
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jFMEWeo4
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798632968;
-	b=TJKoGNjwpHbDryAVdECo9qOXWndgGnF5AATSUA2oiRhoQEKtzLkY11oYbW6kYGIytYcP
-	 LlCxeeHlAyZWOn/MAvR3lK2WmOT95gH/9M+LpzpRKLNZEdiFx3QIIeJd88VKewo804iIo
-	 WhP/5t280s3updFqinfW5mMt78P7tPubS1VHjqrhypVg/UrMwAl7ZECI3h42JeUgTynXD
-	 H+mBtpfjqjhAglJNC3P2kKYU1a1dpsVX6vkc9RGvpOqMuq/z9sB5L27UFJaw0APigX5j6
-	 dTCYgXCfwVWXLhJ5BzD1GB8J2oYRQWJP1KqmKafYqlxxq4QGqUEFyhvEy5owjsoz78A==
+	t=1798632970;
+	b=cTzJPbm2og5fWHq2EoRV/ns4iplwo6JYozNRgUX2gLy3ym0QCH2gY8QnW1TQLzYkMBDV
+	 vmCjT1kbARpWE4JfPiWQIog3fb0FUoj0Zb3utYI+7qI9HbHgb7MjZRWeXNbm23RVdzLh3
+	 Nxtut4zBLK1FFvcjtp89EcQtSNaBZGJJ7CxVYy31sMd9cWMmwfBlYZCr+ahl/UFwfDsql
+	 FLDkOsbYK4wz6Y5ql7o09qdw24hGDqt5If6IEZpmhWGY9MKDZWCa3aPe/qAnWZajTtebl
+	 kHTZ4v8TCSf5SoTBrJ9omq9D5tq8HTCIM5djwAnI8uaDwE8bM7oaR8bWpVPZ6tQA5GA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798632968;
+	c=relaxed/relaxed; t=1798632970;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yW5cTzy7Bbf6KUQkzE/PZuA4Hy+gAOtCGBUBRCYUnAM=;
-	b=hysBIa4eeZ813Vabp/1fLYlWXveCj+8umDxyR3WlZlMjkkTGaEN/8fJRhDoC82jKozUJ
-	 xCfmcJ2FvfODOTaUlnQtQ44j2pNEeFtxX0BExq6TJSqZwPagn4DGLjxz3nmsdk1SG/yDb
-	 yuJ1ryyUPbA4gStw9Ln5XOBhlvlusmC271HkLL/pSjNOHKl5PGqiAyfpgQ1k2ZxLLbK1G
-	 HSsTZPZ6d03QtOMnb8E/J3Z/V97ra+s96GVUoxTyra3THmvtPwOxKgsEKgHKl9mM38FKD
-	 XNK8D9GEI0TC3nmbWd3wUXEpjP/OSJiN1z9/4/O+XvHuj6i9Q9xL549zNwt+4wj/Xow==
+	bh=jsKg9QKHeHozwdWEwCxfE0ifovTp4a2ufDZDNdxjpiU=;
+	b=1u0xhxlhNZjYsMT1uBoKBn5ZXWSjng8Xy488tnHTKZ+SY2r4b7o1AwJmtojYDq8m6zj0
+	 K6Rmq7DlmRpO9n8KQip+PwKmjpR69r6KWn9YXhTBbqd6jM+aaZOB2jEkPc9hWlf+VkDdm
+	 SfELDEHfjx/8D6xeotH/sV/dXSTFcGDj8jGptq+mK7MT+wQ1adPln1Jf+wMfdzf+pM9ce
+	 7KRSbKOm4RKSWXibqxOcTJlTVm1uQT/Q7nXlJbyVkBhfJJLr0xUxiXd+ngOIxTmGyhEjX
+	 x3355+pRqo4T5TgwldA/N4zDjxuvmBfhIwCw2D2azfLzEqWRF+Hl1Oe6STE/AOELi/Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4B4541F000D9;
-	Wed, 30 Dec 2026 12:16:07 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 334091F000DA;
+	Wed, 30 Dec 2026 12:16:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798632967;
-	bh=yW5cTzy7Bbf6KUQkzE/PZuA4Hy+gAOtCGBUBRCYUnAM=;
+	s=k20260515; t=1798632969;
+	bh=jsKg9QKHeHozwdWEwCxfE0ifovTp4a2ufDZDNdxjpiU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hp6Tt64mt+g/4emZFGW1VAudoVTNZ5CK8RWHv8rUt6CwEhizGKQEathoFaQlFo0WP
-	 giqum/mH1kjf7P2hElOUUYU5+m+Z74spEiZ3SeM7fcDy+WoumsiggKF9juEUjNnm9K
-	 pjkEbsoVdg7WpiTnkJfQWZ9fWDARZLJ8i6vMBUYYoMxra4LbZMePxLcAXO90L/TiF9
-	 di57DRv+MHexiWhyj0BcMvSDhHzSsuRmFKYTl9xOYZwyABTU0rkPaecTPvauiWZqdZ
-	 AUNeUKwL8hjGNaHwmATNkjUkIe0sJxdl0uLYbG58GUAvqID6jAl8UgsLra31md6upH
-	 FLr3UK2pta/NQ==
+	b=jFMEWeo4goEqt3VrLpufCSocsgy6XQaPBHWVilck2IyX91iQzovoS6HUrg6a0YT4j
+	 +Uc2SpK4ZjUA4Y8JdrKLvaFqBoX6c/iW2rW7dERPMWMQeJ+94rDLR6jkyD0fwgk7fv
+	 CPqo9WIQMs5p+IszUWp2Gb+MfBeG0PPJrGyufgDN7VV+ToZxrm+QrxTf5XuULsK09L
+	 lATNsd1NGhdit/EX+uxIgtvBOiiK1sww87u3YQsuy61kipIkN7L37316eJdhlrN11m
+	 c2R3P/f2BrLgiDj48yXturwWu97Lh4xEqrSZp1FdZIbG3Phd6oNc6FAdlHKV6THn12
+	 dMVdLgxrBzHHA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C724958AF2;
-	Wed, 30 Dec 2026 12:16:06 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 98D4458AFE;
+	Wed, 30 Dec 2026 12:16:07 +0000 (UTC)
 From: Jian Hu via B4 Relay <devnull+jian.hu.amlogic.com@kernel.org>
-Date: Wed, 30 Dec 2026 20:15:42 +0800
-Subject: [PATCH RFT v5 03/16] clk: divider: Add CLK_DIVIDER_INVALID_ZERO
- flag
+Date: Wed, 30 Dec 2026 20:15:45 +0800
+Subject: [PATCH RFT v5 06/16] clk: meson: pll: Add parent rate negotiation
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-meson_refactor_n-v5-3-d2400c9284d9@amlogic.com>
+Message-Id: <20261230-meson_refactor_n-v5-6-d2400c9284d9@amlogic.com>
 References: <20261230-meson_refactor_n-v5-0-d2400c9284d9@amlogic.com>
 In-Reply-To: <20261230-meson_refactor_n-v5-0-d2400c9284d9@amlogic.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
@@ -103,11 +102,11 @@ Cc: Carlo Caione <ccaione@baylibre.com>, linux-clk@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
  Jian Hu <jian.hu@amlogic.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798632963; l=3014;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798632963; l=8198;
  i=jian.hu@amlogic.com; s=20260415; h=from:subject:message-id;
- bh=caIRjWlV9qT6pOCvjXcvVKK3Q8MRzKmAd4KU/vxCjJ4=;
- b=UC2bJEWviHugMaSr1iHAMMCHmVt2pabjik+GulluH1vhePAQXudC0MpEAHj1jndCd6yldRmVH
- R98EwqxA0TSAfvDt3A+lwX/qQUpwDBvUNcik56ksNRJn6Kox098LiR0
+ bh=S5PmEubzHnrwJDvohvy6m2E+7LXOdkAFG5NvtjdOoZk=;
+ b=EjfPBzbO3JEq5CKAKVnd1jdgmmVjTqWuJmj48dBi7fUNQqprLQ//ExKwsEDnuXiZPHkY/4alJ
+ LWBjkxb5LyeC0q2Wc4k2bcQPse1S5ubdGenKTiq2DDGZpL0z24d/lvR
 X-Developer-Key: i=jian.hu@amlogic.com; a=ed25519;
  pk=zHUE+rNtH9z+Sb8au1/elWknjFQmy5QDVkBoxleuOIA=
 X-Endpoint-Received: by B4 Relay for jian.hu@amlogic.com/20260415 with
@@ -118,82 +117,278 @@ Content-Transfer-Encoding: 7bit
 
 From: Jian Hu <jian.hu@amlogic.com>
 
-When a divider register reads zero, divider_recalc_rate() currently
-emits a warning (unless CLK_DIVIDER_ALLOW_ZERO is set) and returns
-the parent rate.
+The PLL pre-divider is about to become a regular divider clock and the
+parent of the PLL DCO. Unlike the input clock it used to be, this parent
+can change rate, so the parent rate must be negotiated on every rate
+request: the middle of the multiplier range is tried first, then the other
+end of the range when the computed multiplier does not fit.
 
-This behaviour assumes a zero divisor acts as a pass-through, which
-does not apply to all hardware. Some dividers, for example PLL
-pre-dividers on Amlogic SoCs, come out of reset with a zero value
-that does not produce a usable clock. Returning the parent rate
-hides this fault behind an incorrect, plausible value.
+A multiplier below the minimum is not rejected in the negotiation: rate
+negotiation is best effort, and the final rate is resolved through
+meson_clk_get_pll_range() and meson_clk_get_pll_table(). Range PLLs clamp
+a multiplier below the minimum to the lowest supported setting, as they
+already do above the maximum; table PLLs keep the existing lookup rules.
 
-CLK_DIVIDER_ALLOW_ZERO only suppresses the warning while still
-reporting the parent rate, so it cannot represent this hardware
-behaviour.
+Add the negotiation helpers and use them from determine_rate() for the PLLs
+which do not have an n parameter yet. PLLs which still carry n keep the
+existing path, so this change does not depend on the removal of the n
+parameter and the tree stays bisectable while the SoC drivers are converted
+one by one.
 
-Add CLK_DIVIDER_INVALID_ZERO for dividers where a zero divisor value
-is invalid. When this flag is set, recalc_rate() returns 0, making
-the faulty state visible to the clock framework rather than hiding it
-as a pass-through.
-
-Return -EINVAL when the decoded divisor is zero in
-divider_ro_determine_rate, rather than reporting a rate which
-does not exist.
-
-Suggested-by: Jerome Brunet <jbrunet@baylibre.com>
-Reviewed-by: Jerome Brunet <jbrunet@baylibre.com>
 Signed-off-by: Jian Hu <jian.hu@amlogic.com>
 ---
- drivers/clk/clk-divider.c    | 6 ++++++
- include/linux/clk-provider.h | 3 +++
- 2 files changed, 9 insertions(+)
+ drivers/clk/meson/clk-pll.c | 224 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 224 insertions(+)
 
-diff --git a/drivers/clk/clk-divider.c b/drivers/clk/clk-divider.c
-index a7b752934935..0cbcad5f5c6e 100644
---- a/drivers/clk/clk-divider.c
-+++ b/drivers/clk/clk-divider.c
-@@ -152,6 +152,9 @@ unsigned long divider_recalc_rate(struct clk_hw *hw, unsigned long parent_rate,
+diff --git a/drivers/clk/meson/clk-pll.c b/drivers/clk/meson/clk-pll.c
+index 29b5222983df..26dc7bb8c35c 100644
+--- a/drivers/clk/meson/clk-pll.c
++++ b/drivers/clk/meson/clk-pll.c
+@@ -31,6 +31,7 @@
+ #include <linux/err.h>
+ #include <linux/io.h>
+ #include <linux/math64.h>
++#include <linux/minmax.h>
+ #include <linux/module.h>
  
- 	div = _get_div(table, val, flags, width);
- 	if (!div) {
-+		if (flags & CLK_DIVIDER_INVALID_ZERO)
-+			return 0;
+ #include "clk-regmap.h"
+@@ -139,6 +140,226 @@ static bool meson_clk_pll_is_better(unsigned long rate,
+ 	return false;
+ }
+ 
++static unsigned int meson_clk_pll_min_mult(struct meson_clk_pll_data *pll)
++{
++	unsigned int i, min_mult = UINT_MAX;
 +
- 		WARN(1, "%s: Zero divisor and CLK_DIVIDER_ALLOW_ZERO not set\n",
- 		     clk_hw_get_name(hw));
- 		return parent_rate;
-@@ -389,6 +392,9 @@ int divider_ro_determine_rate(struct clk_hw *hw, struct clk_rate_request *req,
- 
- 	div = _get_div(table, val, flags, width);
- 	if (!div) {
-+		if (flags & CLK_DIVIDER_INVALID_ZERO)
++	if (pll->range)
++		return pll->range->min;
++
++	for (i = 0; pll->table && pll->table[i].m; i++)
++		min_mult = min(min_mult, pll->table[i].m);
++
++	return min_mult == UINT_MAX ? 0 : min_mult;
++}
++
++static unsigned int meson_clk_pll_max_mult(struct meson_clk_pll_data *pll)
++{
++	unsigned int i, max_mult = 0;
++
++	if (pll->range)
++		return pll->range->max;
++
++	for (i = 0; pll->table && pll->table[i].m; i++)
++		max_mult = max(max_mult, pll->table[i].m);
++
++	return max_mult;
++}
++
++static unsigned int meson_clk_pll_rate_to_mult(unsigned long rate,
++					       unsigned long parent_rate,
++					       struct meson_clk_pll_data *pll)
++{
++	unsigned long mult = rate / parent_rate;
++
++	/*
++	 * Compute the round-closest quotient by hand: DIV_ROUND_CLOSEST_ULL()
++	 * adds divisor / 2 to the dividend and wraps for rates close to
++	 * ULONG_MAX, which the CCF hands out when a divider parent clamps an
++	 * overflowing product.
++	 */
++	if (__pll_round_closest_mult(pll) &&
++	    rate % parent_rate >= parent_rate - parent_rate / 2)
++		mult++;
++
++	return min_t(unsigned long, mult, UINT_MAX);
++}
++
++/* m_hint must be non-zero */
++static int __meson_clk_get_pll_parent_rate(struct clk_rate_request *req,
++					   unsigned int m_hint,
++					   unsigned long *parent_rate,
++					   unsigned int *m,
++					   struct meson_clk_pll_data *pll)
++{
++	unsigned long pr;
++
++	/*
++	 * Compute ceil(rate / m_hint) by hand: DIV_ROUND_UP_ULL() adds
++	 * (m_hint - 1) to the dividend and wraps to 0 for rates close to
++	 * ULONG_MAX, which a divider parent clamps to when its own product
++	 * overflows.
++	 */
++	pr = clk_hw_round_rate(req->best_parent_hw,
++			       req->rate / m_hint + !!(req->rate % m_hint));
++	if (!pr)
++		return -EINVAL;
++
++	*parent_rate = pr;
++	*m = meson_clk_pll_rate_to_mult(req->rate, pr, pll);
++
++	return 0;
++}
++
++static int meson_clk_get_pll_range(unsigned long rate,
++				   unsigned long parent_rate,
++				   unsigned int *m,
++				   struct meson_clk_pll_data *pll)
++{
++	/* Get the boundaries out the way */
++	if (rate <= pll->range->min * parent_rate) {
++		*m = pll->range->min;
++		return 0;
++	} else if (rate >= pll->range->max * parent_rate) {
++		*m = pll->range->max;
++		return 0;
++	}
++
++	*m = meson_clk_pll_rate_to_mult(rate, parent_rate, pll);
++
++	/* the pre-divider gives a multiplier too big - stop */
++	if (*m >= (1 << pll->m.width))
++		return -EINVAL;
++
++	return 0;
++}
++
++static int meson_clk_get_pll_table(unsigned long rate,
++				   unsigned long parent_rate,
++				   unsigned int *m,
++				   struct meson_clk_pll_data *pll)
++{
++	unsigned long now, best = 0;
++	unsigned int i;
++
++	for (i = 0; pll->table[i].m; i++) {
++		now = __pll_params_to_rate(parent_rate, pll->table[i].m,
++					   1, 0, pll);
++		if (meson_clk_pll_is_better(rate, best, now, pll)) {
++			best = now;
++			*m = pll->table[i].m;
++		}
++
++		if (now == rate)
++			break;
++	}
++
++	return best ? 0 : -EINVAL;
++}
++
++static int meson_clk_get_pll_mult(unsigned long rate,
++				  unsigned long parent_rate,
++				  unsigned int *m,
++				  struct meson_clk_pll_data *pll)
++{
++	if (pll->range)
++		return meson_clk_get_pll_range(rate, parent_rate, m, pll);
++	else if (pll->table)
++		return meson_clk_get_pll_table(rate, parent_rate, m, pll);
++
++	return -EINVAL;
++}
++
++/*
++ * Negotiate the parent rate of the PLL.
++ *
++ * The pre-divider is a regular clock now, so the parent rate must be
++ * negotiated. Aim for the middle of the multiplier range first, so a
++ * divider parent, which can only round down, still leaves the multiplier
++ * within [m_min, m_max]. Retry from the other end of the range when the
++ * multiplier did not fit.
++ *
++ * CCF only propagates the chosen parent rate when CLK_SET_RATE_PARENT
++ * is set, so without the flag keep the current parent rate.
++ */
++static int meson_clk_get_pll_parent_rate(struct clk_hw *hw,
++					 struct clk_rate_request *req,
++					 unsigned long *parent_rate,
++					 struct meson_clk_pll_data *pll)
++{
++	unsigned int m, m_min, m_max, mid;
++	int ret;
++
++	if (!req->best_parent_hw)
++		return -EINVAL;
++
++	m_min = meson_clk_pll_min_mult(pll);
++	m_max = meson_clk_pll_max_mult(pll);
++	if (!m_min || !m_max)
++		return -EINVAL;
++
++	if (clk_hw_get_flags(hw) & CLK_SET_RATE_PARENT) {
++		mid = DIV_ROUND_UP(m_min + m_max, 2);
++		ret = __meson_clk_get_pll_parent_rate(req, mid, parent_rate,
++						      &m, pll);
++		if (ret)
++			return ret;
++
++		if (m > m_max)
++			ret = __meson_clk_get_pll_parent_rate(req, m_min,
++							      parent_rate,
++							      &m, pll);
++		else if (m < m_min)
++			ret = __meson_clk_get_pll_parent_rate(req, m_max,
++							      parent_rate,
++							      &m, pll);
++		if (ret)
++			return ret;
++	} else {
++		if (!req->best_parent_rate)
 +			return -EINVAL;
 +
- 		WARN(1, "%s: Zero divisor and CLK_DIVIDER_ALLOW_ZERO not set\n",
- 		     clk_hw_get_name(hw));
- 		div = 1;
-diff --git a/include/linux/clk-provider.h b/include/linux/clk-provider.h
-index a355d1ee5189..ee964f0c9b0d 100644
---- a/include/linux/clk-provider.h
-+++ b/include/linux/clk-provider.h
-@@ -747,6 +747,8 @@ struct clk_div_table {
-  *	big endian.
-  * CLK_DIVIDER_EVEN_INTEGERS - clock divisor is 2, 4, 6, 8, 10, etc.
-  *	Formula is 2 * (value read from hardware + 1).
-+ * CLK_DIVIDER_INVALID_ZERO - A decoded divisor of zero indicates no usable
-+ *	output. recalc_rate() returns 0 instead of the parent rate.
-  */
- struct clk_divider {
- 	struct clk_hw	hw;
-@@ -770,6 +772,7 @@ struct clk_divider {
- #define CLK_DIVIDER_MAX_AT_ZERO		BIT(6)
- #define CLK_DIVIDER_BIG_ENDIAN		BIT(7)
- #define CLK_DIVIDER_EVEN_INTEGERS	BIT(8)
-+#define CLK_DIVIDER_INVALID_ZERO	BIT(9)
++		*parent_rate = req->best_parent_rate;
++	}
++
++	return 0;
++}
++
++static int meson_clk_pll_determine_rate_no_n(struct clk_hw *hw,
++					     struct clk_rate_request *req)
++{
++	struct clk_regmap *clk = to_clk_regmap(hw);
++	struct meson_clk_pll_data *pll = meson_clk_pll_data(clk);
++	unsigned int m, frac;
++	unsigned long parent_rate, round;
++	int ret;
++
++	ret = meson_clk_get_pll_parent_rate(hw, req, &parent_rate, pll);
++	if (ret)
++		return ret;
++
++	ret = meson_clk_get_pll_mult(req->rate, parent_rate, &m, pll);
++	if (ret)
++		return ret;
++
++	req->best_parent_rate = parent_rate;
++	round = __pll_params_to_rate(parent_rate, m, 1, 0, pll);
++
++	if (!MESON_PARM_APPLICABLE(&pll->frac) || req->rate == round) {
++		req->rate = round;
++		return 0;
++	}
++
++	/*
++	 * The rate provided by the setting is not an exact match, let's
++	 * try to improve the result using the fractional parameter
++	 */
++	frac = __pll_params_with_frac(req->rate, parent_rate, m, 1, pll);
++	req->rate = __pll_params_to_rate(parent_rate, m, 1, frac, pll);
++
++	return 0;
++}
++
+ static int meson_clk_get_pll_table_index(unsigned int index,
+ 					 unsigned int *m,
+ 					 unsigned int *n,
+@@ -254,6 +475,9 @@ static int meson_clk_pll_determine_rate(struct clk_hw *hw,
+ 	unsigned long round;
+ 	int ret;
  
- extern const struct clk_ops clk_divider_ops;
- extern const struct clk_ops clk_divider_ro_ops;
++	if (!MESON_PARM_APPLICABLE(&pll->n))
++		return meson_clk_pll_determine_rate_no_n(hw, req);
++
+ 	ret = meson_clk_get_pll_settings(req->rate, req->best_parent_rate,
+ 					 &m, &n, pll);
+ 	if (ret)
 
 -- 
 2.47.1
