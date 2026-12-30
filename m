@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=49.128.194.67
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798645137;
-	b=T5OfV6qawY/YjwIMWsXWvPgVqU8VYDISud6wQWogT2o+OwNjEqkenQoaJ7d5h9gHo/N/
-	 ry8SDGKrOVyotOveGNASgfF96lsLj0JqMkmwcryICNthIQr9fgPir2Gr7AtGZWOsbVOiq
-	 +EOXyg+dDonyP7KTnJ9+9mcIEIsDATZel9zgpxA1gmHOPL2xI8xPPII6l1yBsHtYFwcmh
-	 JQeVxzlZTG6RL4hfpXFAMeChSA0NjqrFEkYwNTBnzHfj3WG2IyDvTd/RwZglHP//haGu1
-	 ZVLQYza5KcI/dDgJ1/sjYZOT9mBsGgPw0Fu92y42a05cGUNkTktZX2vLqupzfUbVB+A==
+	t=1798645138;
+	b=Z3XVdL8V/vLgOFOawQhX0GbJfgCt0Xg3XQFxnAO43Z0brxwIn/HfHMXE8yrzQDmk9xf8
+	 qrFxxWC8+R1sgnxHo0pWVIZnY7OrR414d9KGuJoe63DGtCqgsJ0/7EN4NUcSEpSbJt3Fv
+	 yFSdL+LwG3NHxB65sBn5HnPGQqeSuoz+EGob/PlDpm8WZwg0Issg2I15dXNJvWHHIqowW
+	 5qGxMQYAIEHGhzx2bTc9HDMgkouElkUCWcAIFmTC4GrTsemvLnMo+txu8bkWjLkz4XHah
+	 btxEnRK+cMHnPfI81+LW5LNV42K3DJeh1ocQ39M3ooYTAR8DdjxHBm98FT2AcfBvV2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798645137;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798645138;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=hrDMevwoBr/kV0nhPaa+4s3FB2DpPjyBNrzPuVjdMnE=;
-	b=hPXyJCvvegPklAT73ewCPWIn7SyIUCIgpBeA0TMlflQ2mbNDZvFfHYApJpI36gYC4+wN
-	 bc38p9GlYkuo3xbuX9A5vuCfmVyRUOKAhq4f8jagi13OaH6/RALbKQH9JgtFK7OF5nQ4X
-	 7e7506JAK65sZtSWtWHLzkG3qa/qzNeQ3E9tnQDw5TcYenlM/9i2kPDFA5ReVo6k5y1cR
-	 eyUB6Y3mnJTZDVCFIRCf2l1lRL6n/M1hZNoJLe5oxO/Dnib4lHz1xYCHVQw7J9DgUEbIR
-	 SydUwOU/XXWFDhx0aDOVM5socQF61EJmdpz2MnR+2550FJKRj2QptVuA4MfDA40NaEw==
+	bh=DS2eq8wOVjBzRv3OnkLBc12txsv/iVf14u8T9K9XDVU=;
+	b=ZDh0Jkihr8uIINeqpdpEmOkVL2x0eUE/0jF5YLMhQGmoFUws1F4h2ROPoiRrUyUM1G55
+	 tdgUpsugoIRyXbJ1vBZUooQ30mraQd511u5d9OkI5NukIa+/ZRUDg7cA9koLs6EdlHrgC
+	 LSfCit9x3QgTRGHxbtjo/+cdI2wHSsaq/8O885uOvsDRAMKduPdETDv0QraNrT0bc+nWV
+	 20kCamlR6e/ww4yTzxk7HNlApjlZuWRyAxC88TmGcZULERod7O9HfHY1sGmbbC8/6eb7X
+	 5Jha8+GqA/Y4jg2sL6Czfd8aSYM4ahYFUc61U3b39xppivFazeZxZiqcHwT9QXS+n1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ucgroup.io;
 	spf=pass smtp.mailfrom=ucgroup.io;
-	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=ed25519-sha256 header.s=v1-ed25519-20260727 header.b=dPxWXE0l;
-	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=rsa-sha256 header.s=v1-rsa-20260727 header.b=DzGf4LbG;
+	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=ed25519-sha256 header.s=v1-ed25519-20260727 header.b=G87EcHdq;
+	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=rsa-sha256 header.s=v1-rsa-20260727 header.b="sEYa/4F1";
 	arc=none smtp.remote-ip=49.128.194.67
 Received: from starwalt.ucgroup.io (starwalt.ucgroup.io [49.128.194.67])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B582606A698;
-	Wed, 30 Dec 2026 15:38:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B582606A698
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DF31606A6A2;
+	Wed, 30 Dec 2026 15:38:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DF31606A6A2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ucgroup.io
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ucgroup.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=ed25519-sha256 header.s=v1-ed25519-20260727 header.b=dPxWXE0l;
-	dkim=pass (2048-bit key) header.d=ucgroup.io header.i=@ucgroup.io header.a=rsa-sha256 header.s=v1-rsa-20260727 header.b=DzGf4LbG
+	dkim=pass header.d=ucgroup.io header.i=@ucgroup.io header.a=ed25519-sha256 header.s=v1-ed25519-20260727 header.b=G87EcHdq;
+	dkim=pass (2048-bit key) header.d=ucgroup.io header.i=@ucgroup.io header.a=rsa-sha256 header.s=v1-rsa-20260727 header.b=sEYa/4F1
 DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20260727; d=ucgroup.io; c=relaxed/relaxed; r=y;
-	h=Message-ID:Date:Subject:To:From; t=1798645129; bh=hrDMevwoBr/kV0nhPaa+4s3
-	FB2DpPjyBNrzPuVjdMnE=; b=dPxWXE0lyUekwQG57L1x0t3W8V/+y1/eP1yRAbDtcn1BmGiVfQ
-	v0PQKr3ATdabmiQNtMrCzpzUjkxp65u6JOAg==;
+	h=Message-ID:Date:Subject:To:From; t=1798645130; bh=DS2eq8wOVjBzRv3OnkLBc12
+	txsv/iVf14u8T9K9XDVU=; b=G87EcHdqW3DtlXq6id2lnIZjj7KzUSwxd9MXLcwr2Oo26r7xAV
+	KUy0uk8wr1ddYZ+Ndh0QaotEwv1S1UrQfvCw==;
 DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20260727; d=ucgroup.io; c=relaxed/relaxed; r=y;
-	h=Message-ID:Date:Subject:To:From; t=1798645129; bh=hrDMevwoBr/kV0nhPaa+4s3
-	FB2DpPjyBNrzPuVjdMnE=; b=DzGf4LbGj+pKfjFV1fte3V2CmDy73Sy9N8JL7z7Tq0O3LeEe2D
-	V374zRTOkXXnCI2QckFiwgHK9wtmTeX+EF8TzjHy1ZDgl0F2s2Y2JAE5HWGAnuduoWjtgp8AAFq
-	z0Ak6mhYRLXf6v/ceRQzHcsdB6z+cGWMQ/lSb4TdIoCQL+ZNQGstYKPPdNlzhX9ZU5rNbD5UxIc
-	hoJuye67ZIGNfHk54QGhx5eVzdM6aaKdmWw5S68sOrMAJR6y3fYlt5oAdjMzswQhxto+2BevCRa
-	I1D9pKBzxTk6nTojLQtlXAzYQdfp5y1ZWqfrxVDgsIwicwrY7fKdpF1WSzUxRKGzTOw==;
+	h=Message-ID:Date:Subject:To:From; t=1798645130; bh=DS2eq8wOVjBzRv3OnkLBc12
+	txsv/iVf14u8T9K9XDVU=; b=sEYa/4F1Eap97BZhYS2o/43ErEj6JhYjW8RjpgSO/GAaEvm/oJ
+	6u/5q3wZ4PAI/LJFv0LMd/VKpEk47IMFKfj7PjCrx1JBUbM1VfySxrJVW3iPxQ1V+FXnEDiFGoG
+	v6i5tMyT87JuVN6qsEVh1fCKs4EFoyEFKoymcGKLNMmRW38ZXoqyc5JOlEbB7WrtUpbLbxtALMd
+	Kk/878BKzQfqUNy8gWd7d8Rd9HCtyHcT1T8QN3qbPq7XKhpRJTcd0c0WfU1Ls5+BHgGsSuAGk55
+	MrJEqxcm3etILVAL+9EPlmn8YGnxCxbxOgGNiNdeJhMDNHc7GjQsqXqGQ8SFMrqP/1g==;
 From: Bongjin Jeong <raum.jeong@ucgroup.io>
 To: Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
 	Liam Girdwood <lgirdwood@gmail.com>,
@@ -55,9 +55,9 @@ To: Alexis Czezar Torreno <alexisczezar.torreno@analog.com>,
 	Bartosz Golaszewski <brgl@kernel.org>
 Cc: linux-kernel@vger.kernel.org,
 	linux-gpio@vger.kernel.org
-Subject: [PATCH 4/6] regulator: tps65185: Fix double put of the vcom-ctrl GPIO
-Date: Thu, 31 Dec 2026 00:38:16 +0900
-Message-ID: <20261230153818.1779-5-raum.jeong@ucgroup.io>
+Subject: [PATCH 5/6] regulator: bd9576: Fix double put of the VOUT1 enable GPIO
+Date: Thu, 31 Dec 2026 00:38:17 +0900
+Message-ID: <20261230153818.1779-6-raum.jeong@ucgroup.io>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261230153818.1779-1-raum.jeong@ucgroup.io>
 References: <20261230153818.1779-1-raum.jeong@ucgroup.io>
@@ -72,7 +72,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The driver gets the vcom-ctrl GPIO with devm_gpiod_get_optional() and
+The driver gets the VOUT1 enable GPIO with devm_fwnode_gpiod_get() and
 hands it to the regulator core in config.ena_gpiod. The core takes over
 the descriptor and puts it when the regulator is unregistered, and
 devres then puts it a second time. Each unbind drops one reference too
@@ -85,31 +85,32 @@ a few unbind/bind cycles:
 
 Take the descriptor out of devres before it is handed over.
 
-Reproduced and tested on User Mode Linux with an emulated TPS65185, not
-on hardware.
+Reproduced and tested on User Mode Linux with an emulated BD9576, not on
+hardware.
 
-Fixes: b0fc1e770194 ("regulator: Add TPS65185 driver")
+Fixes: b014e9fae7e7 ("regulator: Support ROHM BD9576MUF and BD9573MUF")
 Signed-off-by: Bongjin Jeong <raum.jeong@ucgroup.io>
 ---
- drivers/regulator/tps65185.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/regulator/bd9576-regulator.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/regulator/tps65185.c b/drivers/regulator/tps65185.c
-index 33728e764..af0bfe8a8 100644
---- a/drivers/regulator/tps65185.c
-+++ b/drivers/regulator/tps65185.c
-@@ -421,6 +421,11 @@ static int tps65185_probe(struct i2c_client *client)
- 					     regulators[i].name);
- 	}
+diff --git a/drivers/regulator/bd9576-regulator.c b/drivers/regulator/bd9576-regulator.c
+index fcdaaa56e..b92987d5a 100644
+--- a/drivers/regulator/bd9576-regulator.c
++++ b/drivers/regulator/bd9576-regulator.c
+@@ -1028,6 +1028,12 @@ static int bd957x_probe(struct platform_device *pdev)
+ 	config.regmap = regmap;
+ 	config.driver_data = ic_data;
  
 +	/*
 +	 * The regulator core takes over the lifecycle management of the
 +	 * GPIO descriptor, so take it out of devres.
 +	 */
-+	devm_gpiod_unhinge(&client->dev, data->vcom_ctrl_gpio);
- 	config.ena_gpiod = data->vcom_ctrl_gpio;
- 	rdev = devm_regulator_register(&client->dev, &vcom_regulator_desc, &config);
- 	if (IS_ERR(rdev))
++	devm_gpiod_unhinge(&pdev->dev, config.ena_gpiod);
++
+ 	for (i = 0; i < num_reg_data; i++) {
+ 
+ 		struct bd957x_regulator_data *r = &ic_data->regulator_data[i];
 -- 
 2.43.0
 
