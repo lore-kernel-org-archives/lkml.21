@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798648537;
-	b=SYMUXwEq8EBjJWbg6g7VnmQ4NG5BZnMv9lWXhxU6U3UDuw8Th6rmeg9y2wstq+ufC298
-	 XFwy+w8n1Isl4IyEHGXZwYtS5Q5geOEmNTYbzQMBbmA1wB5zblDRoCOZngudGB9dP5Ij5
-	 q860mDVgudQkj6Gz7762HFlN6AovfD4qHZwR0KnJxGNIL86mU0MiqA3oXKPL85FW//QBj
-	 hoUoHImEnPuflrllSuNHhGN2PZgwc2hVHj8KK3VQ0hN3b/aYexjgtheddqh9emlWwnSiP
-	 gl57bro71VnTtjVhEvfOlSEs/apZLnjB2cFCGDaIdYNBFgSpCzfM6HgZJ7k6QLkdL8A==
+	t=1798648535;
+	b=4zMkRWXejMW4KuZYynDBtlkWWeX0hF+CkItlbvOqA7AyqjLldxzc0/m1IpzPHgyHiqJF
+	 QxwZQTGTCZdWnQ5jeRo/9Iuyl1Y0VhjxZn0Xk1u0ifrjOE5amyXcx0XC1boy8LXnMcZRI
+	 6/M7Jel97VLrtlcuezz3NLd9yvK/taLBoq92dIa04k+qlEGXnRK111ba01/r+OPqgUDw5
+	 JpaagGHfS8jCkfrK00I3zePs9eAg2BSQx2vIb4lHynEI7oDG4whXFWYbQqLjzJ99Jhk01
+	 DJe8QDMrhmGQCzf10MKs0v5S+m3CwKT+zEv55gzMx5LKRXDUP6qVtMBi/n1JQ+T2vBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798648537;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798648535;
 	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Ue2FOuGReaEnxXpfL6DhBhBjwmQ2I2179gYei8tnOoo=;
-	b=pSBnfnFKhyfRj7ddzE5EWovEKp+XhKnlinFVMDQyau6Tx3OsVMffVRBA8Rl0yLrwsigH
-	 WqWN9c/Y+Uajfq02FI/edv3XydDTHWxp3G7lvv+161bdtgJc+zNWXilKL/zBM7u5VKf/8
-	 Ig1KJW954fbb3kp5xjPKYO4SrP+0NjQLST3Hta2jakGHQeBTeQh7n0wzWdaWgl4UDppdV
-	 d1RMYCGi/PZO0RwIJky9Gh4MOl1uAkRnaDm+t/NQqHpqrimuTh9uRH9vmHbao4WC6fo2F
-	 ofSwLh0+59AKj8obA4K3MEOabR32vCv+nrMmvOjfpyGBKgHVop7CusmBTM5VlWPolzQ==
+	bh=kTI6iVazgixUPPSonp6u4j0FF0UnI7F1LTSwUC+CDCY=;
+	b=o7JvYygYoWKztap9s6guFgqDOTglE9YHtsuVU6lq67nydB8umdHxX7T659MsKGW31WeO
+	 BqE/5BTNmfJaPAmSeaNfF7DeazWnnLudIjmN9yPhT2U084WBXMGHu4YIivv98IqJoaTvb
+	 6IT1JGXnlBdXjFHGxSbDdA9TR7r/VTn/S6f4N+3NakEsuWrCv0KCNAXiqry8dfQwmfuNL
+	 y48gOXG3P5Zeju75uLJlCVO+wVRFnMsva7ckwNgtc98BpsRmUcXX3ACxzfmS7ahIWYXnK
+	 8ZaN+qn13ePh2lsWOaEot+kWTGxU0s1xSoztWAWzZiNUzEAL5FM2QZID8EOPPNcUFKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=weissschuh.net;
 	spf=pass smtp.mailfrom=weissschuh.net;
-	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=cNtHVjYZ;
+	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=RTZopsYB;
 	arc=none smtp.remote-ip=159.69.126.157
 Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C44A3606A6B4
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:35:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C44A3606A6B4
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F576606A684
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:35:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F576606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=cNtHVjYZ
+	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=RTZopsYB
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
-	s=mail; t=1798648532;
-	bh=SGydpdri4qZiHLZ08w5wJLcB/px8SzUvPX//C6j/92o=;
+	s=mail; t=1798648531;
+	bh=tJd2xFxdSguxJGLS8Fea+rDlJw6IobfnGvxJMwL7TLU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=cNtHVjYZ094gYjMrHz/pZ2Bk1uHGvRbM6/xgNEXJhBFQ9GjX7LHk1PEGWyUnSlmgC
-	 AQHunjhWD37wymtxxNqucq9pknQbC0z3bbB5hirsXQZxKvoAc+5seHExbW2lay6M6h
-	 djxfJLlWmFc7V63F9lWY3whix9x9ye8eqV+k5RX0=
+	b=RTZopsYBEwu8fdos3t4WC/+XUQJz8QJDeEKOWOlOWqGVxwasVcZPSjexufUxJddZJ
+	 b7Glb+Nl3qnH4MNz/6jtFmXOFo/EwNJtwspl1eboQT4GvAKuWhnG4oDaNxpHmcjU+/
+	 4pVS0AGAxXjkF76Ze3cOyqUI14EoytL2gGw3YMjM=
 From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
-Date: Wed, 30 Dec 2026 17:35:30 +0100
-Subject: [PATCH v2 5/5] tools/nolibc/strtox: finish the loop faster after
- an overflow
+Date: Wed, 30 Dec 2026 17:35:29 +0100
+Subject: [PATCH v2 4/5] selftests/nolibc/strtox: test around the overflow
+ boundaries
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261230-nolibc-strtox-overflow-v2-5-5567bec69a72@weissschuh.net>
+Message-Id: <20261230-nolibc-strtox-overflow-v2-4-5567bec69a72@weissschuh.net>
 References: <20261230-nolibc-strtox-overflow-v2-0-5567bec69a72@weissschuh.net>
 In-Reply-To: <20261230-nolibc-strtox-overflow-v2-0-5567bec69a72@weissschuh.net>
 To: Willy Tarreau <w@1wt.eu>
@@ -63,59 +63,42 @@ Cc: linux-kernel@vger.kernel.org,
  David Laight <david.laight.linux@gmail.com>, 
  =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798648531; l=1148;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798648531; l=2230;
  i=linux@weissschuh.net; s=20221212; h=from:subject:message-id;
- bh=SGydpdri4qZiHLZ08w5wJLcB/px8SzUvPX//C6j/92o=;
- b=kN1jDa+QPS9ZLQy9wG5ncUt8kCUg9FNYdAkMujQ5INa4SrAb+YSP9ytoy/HHnG0pA1VS3SBIQ
- 7m/ayXE4RIwBicSSBzm3sIPDwooeI/gCHPgoZn5X78wb9satfwe3r7r
+ bh=tJd2xFxdSguxJGLS8Fea+rDlJw6IobfnGvxJMwL7TLU=;
+ b=REbZFdVGWcNbcP6G6I4C6kCMNksH0zcdjyShsKCN4Zsk+KWJxpcPOvTekJymY6fQuX1JHMQat
+ nBWu14csrn0CCRbPKy9wJoJgN46zVkNjXus9VIQCJVgbC9rF9U2De8m
 X-Developer-Key: i=linux@weissschuh.net; a=ed25519;
  pk=KcycQgFPX2wGR5azS7RhpBqedglOZVgRPfdFSPB1LNw=
 
-After an overflow there is no point in doing further calculations and
-overflow checks.
+Add some more testcases which make sure the handling around the 64-bit
+type limits is correct.
 
-Skip the expensive part of the loop after overflows.
-
+Suggested-by: David Laight <david.laight.linux@gmail.com>
+Link: https://lore.kernel.org/lkml/20261220075925.47b4482f@pumpkin/
 Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
 ---
- tools/include/nolibc/stdlib.h | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ tools/testing/selftests/nolibc/nolibc-test.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/tools/include/nolibc/stdlib.h b/tools/include/nolibc/stdlib.h
-index 2019093e38a3..6775d84dd962 100644
---- a/tools/include/nolibc/stdlib.h
-+++ b/tools/include/nolibc/stdlib.h
-@@ -493,20 +493,28 @@ uintmax_t __strtox(const char *nptr, char **endptr, int base, intmax_t lower_lim
- 			goto out;
- 
- 		nptr++;
-+
-+		if (overflow)
-+			continue;
-+
- 		old_val = val;
- 
- 		/*
- 		 * val * base >= 2^64 if the top 16 bits alone force it;
- 		 * the rest is caught by val < old_val
- 		 */
--		if ((uint32_t)(val >> 48) * base >= (1U << 16))
-+		if ((uint32_t)(val >> 48) * base >= (1U << 16)) {
- 			overflow = 1;
-+			continue;
-+		}
- 
- 		val *= base;
- 		val += c;
- 
--		if (val > limit || val < old_val)
-+		if (val > limit || val < old_val) {
- 			overflow = 1;
-+			continue;
-+		}
- 	}
- 
- out:
+diff --git a/tools/testing/selftests/nolibc/nolibc-test.c b/tools/testing/selftests/nolibc/nolibc-test.c
+index 642990a30178..158790e01130 100644
+--- a/tools/testing/selftests/nolibc/nolibc-test.c
++++ b/tools/testing/selftests/nolibc/nolibc-test.c
+@@ -2208,6 +2208,13 @@ int run_stdlib(int min, int max)
+ 		CASE_TEST(strtol_underflow);        EXPECT_STRTOX(1, strtol, "-0x8000000000000001", 16, LONG_MIN, -1, ERANGE); break;
+ 		CASE_TEST(strtoul_negative);        EXPECT_STRTOX(1, strtoul, "-0x1", 16, ULONG_MAX, 4, 0); break;
+ 		CASE_TEST(strtoul_overflow);        EXPECT_STRTOX(1, strtoul, "0x10000000000000000", 16, ULONG_MAX, -1, ERANGE); break;
++		CASE_TEST(strtoul_overflow_base16); EXPECT_STRTOX(1, strtoul, "0x33333333333333333", 16, ULONG_MAX, -1, ERANGE); break;
++		CASE_TEST(strtoll_ullong_max-1);    EXPECT_STRTOX(1, strtoull, "18446744073709551614", 10, ULLONG_MAX - 1, -1, 0); break;
++		CASE_TEST(strtoll_ullong_max);      EXPECT_STRTOX(1, strtoull, "18446744073709551615", 10, ULLONG_MAX, -1, 0); break;
++		CASE_TEST(strtoll_ullong_max+1);    EXPECT_STRTOX(1, strtoull, "18446744073709551616", 10, ULLONG_MAX, -1, ERANGE); break;
++		CASE_TEST(strtoull_llong_max-1);    EXPECT_STRTOX(1, strtoll, "9223372036854775806", 10, LLONG_MAX - 1, -1, 0); break;
++		CASE_TEST(strtoull_llong_max);      EXPECT_STRTOX(1, strtoll, "9223372036854775807", 10, LLONG_MAX, -1, 0); break;
++		CASE_TEST(strtoull_llong_max+1);    EXPECT_STRTOX(1, strtoll, "9223372036854775808", 10, LLONG_MAX, -1, ERANGE); break;
+ 		CASE_TEST(strerror_success);        EXPECT_STREQ(is_nolibc, strerror(0), "errno=0"); break;
+ 		CASE_TEST(strerror_EINVAL);         EXPECT_STREQ(is_nolibc, strerror(EINVAL), "errno=22"); break;
+ 		CASE_TEST(strerror_int_max);        EXPECT_STREQ(is_nolibc, strerror(INT_MAX), "errno=2147483647"); break;
 
 -- 
 2.98.0
