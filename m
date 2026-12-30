@@ -1,75 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798644381;
-	b=nAXY3J6PzFYyCAvp9Ubh8zE8idHGFfpKqCQkLp9rEeo0g6CFItpDVZnhtGhAoKnfqRlm
-	 ED62h7zV/cJNUUtDPhcmhQFWP86Cl3t66X+1U4DR2734uKOrgcAky1vIVnsE8ULc2e7wr
-	 P8B0ag787mqiWELu/q4Jy3n0r8+39lMwWNIw/pS4B5jaSgl0Awc9Q4s55vz3rh/aLl49H
-	 DN5uTnYM2sgAT96/8fsegYIjyodJLTBEa2e1oAXxcRJlIgMz7OYT5FQPpy7h3S+g5BrFP
-	 EE8F2utzHX3PdBMdvgD1qRIclezKVJmNAhf5mpIGfwfsQ6xuZmLdqF6QpmkVvoFG3nw==
+	t=1798644469;
+	b=u42dIUW5R7WOgpeUbqvLfBfqJ6Ij3UPU+eulRkpF7nYa1ii9IF8X/dzyt+jD0/B5sxwJ
+	 MUsCZNp3038GSCMv4OPN+bEqnqPadAJTVHUsbx4KNtYQ2T5Rfysfup5q4nbjjl0l6W/b2
+	 SsXbfuH1gWIwVr+XfG0ErW/FJjKE5/w0F4T26OxvPQz/xRHx08TVLX00+HzJGy2FitHvV
+	 qXSO5AfsyE4Ffqd97AQvmGDI1ua9oj9vl6OXKAy3eax7khoHlQRStJFYAiuBqgcmJlwb9
+	 5DnqP4A2tWbnKbh4Cre7DmTCrJUj0qDoFImI3/1QOPzOWaO7EezzYAK6AHzeDIrua2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798644381;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=sCK9a3+5fkEJqrAiINPQUuwvbIvUBk9o3sB5A8Wl1/Q=;
-	b=G68rDTNK+DQ7AOaaxI1kwu1UIalH4Rp8y7MqOFRvD0g5sfP+XEcRSsb4bBm/HIcyhdG7
-	 BCF0AaVxthOZrNZw0eVRCRGWpseg5i4Bk0cdT3jKmfxmkxqLaKT8dQvxTLT3lZXUwywPd
-	 B04wUWtB4gBQZ7mJDgrMepo2n/Hb03pVGBGF3PVdS0STEyM3FTfi/pPVngYPCmYGJUsvl
-	 NZamfGpYAGlrwwY8FldnXHHh9GKd0okUXgSVlAxwidj9T8OR5ki8kGcsazg6mvkOrIB2q
-	 u5DQTrbEvdlBNhpXCCMZrIhcxDEH1AzzgGC44Iew1e+2/E2eRJs5Xo+svQTPbfyfQEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798644469;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=H4tcE1YIBGPGyuQdrQi6q8ZiXr4pHXv/nkOVrDPoing=;
+	b=COSmPsYFcaKZUgMsbPT/oglPCJSXVehbLfAy4Qi0/n+pcMrwYx7CNVTrvePviRmFyk/Q
+	 D8HsjI5dS6bFaiTgFyVIIsq91jLXO/16RLAIkDu0kQ4pfjRcPElmiQuqRto2S9kbQSHSi
+	 J2p+DxfRD0pftaX3/w3hZKf+fiwLXd8/amW9CWuyQxewhO+4LWWtC9Wut9IKmgKKs3QjS
+	 f+xmfe43FSoRLRH0Yi9BbT1FfiWwYAa+lPBlupEMOfseK1mtGKwcaP2lDaSPEWf2YA4DP
+	 KL2HnQnzQ9oK4chd+2B1VHLKlhtRhgLL4O/YmN2tsduDAseTrdYZSzJu/DE0IBPO+EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="EEa95w/i";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=DV39KmF1;
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B24B606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 15:26:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D72606A31F;
+	Wed, 30 Dec 2026 15:27:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7D72606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EEa95w/i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8678E1F000D9;
-	Wed, 30 Dec 2026 15:26:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798644380;
-	bh=sCK9a3+5fkEJqrAiINPQUuwvbIvUBk9o3sB5A8Wl1/Q=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=EEa95w/iwK2QCAppvpM2aIhqDbe6AfgpklGH0/ScoOLwMJ/UT1laF7Wi1JHZAGXMo
-	 ih4xE2kv8QL+ZexjmTWBJdo6Zi82e+laFUqwgr0eKBWbaG/glU0zAMPbz90tdGlExH
-	 U4L21Wp0svm/WB2B1jlPHVR7w3VDPPcZ0BIMktYqdNyf35H91I1E4qogk86ZzS8l6R
-	 LK0MMxMVS6TejJDQW3UFRfOXrh71wnfrc4J9ogmwJ+QhI0Hhh1cbJtO3j+28X8UG6d
-	 s4a79RYy7VOuXbz87ZgPiv4A7E4EvmBOvo8KtRrBuEOmWqKxwmiKLStSCdI5dL+9R+
-	 RDAmv2boftLRg==
-Received: from ams-compute-01.internal (ams-compute-01.internal [10.64.2.61])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 0E865198003A;
-	Wed, 30 Dec 2026 10:26:18 -0500 (EST)
-Received: from ams-frontend-01 ([10.64.2.36])
-  by ams-compute-01.internal (MEProxy); Wed, 30 Dec 2026 10:26:18 -0500
-X-ME-Sender: <xms:mSI1az1AEtA43Yjwo-z6pEZQb0Sme9oPS-yYXadmMC8-C6j06TuOyg>
-    <xme:mSI1aze_0n3LioLWBiTe7KYCiWy6AFzZs5otFjNfGnaIjNi5o6Xkdr6XPrOHfwAzV
-    4dDLZfFWyX660U_MEdr2VG0rqzN6f2J4sYR-KhaOv7sesC9gdLCBSCg>
-X-ME-Received: <xmr:mSI1a9KT8X46VsKtI_yhcf0qpGUnv708BybYIGfCAUKbfdLTw00gxvVEWEe-H8U4Uug>
-X-ME-Proxy-Cause: dmFkZTFJ+0nQ3QARCqlPNq120sUuFR1vw79Jd5CX/8WTrdydvywG2kTNjuaUmZ/KYqHeVS
-    ATyzjgbblIyRJtP3cBRC+KHhxiW/zlXnzIMnIg0sg/kmGk4txGWEWh4K6GkolEPpucsgIi
-    L9lPvodm0hIiEaeRan9K+swqZLw9YCrbtwniIDKRI3jgGNXVFxaQ8iSiQPq+MDS2f0gxx7
-    WhrCkhoep8RmiNsyFY1IEvqEZ3UyZAX2hrRyEvVKlnfYz2mcl8JTi+AWvjYaBejQwkSosF
-    ugjpAPaWAAqzlhQhMBWpRVaI0TjpAIwUEu9uReiiGYefDO8G3yaaBtOFuKPHVCxO+d8kAn
-    aCJdMNAXf3uOFUGC8WE6QIV+BZFA/vpowJMUwqSBx4Ux5oLlSmWZjTgdrRV9aXz9QkUszc
-    n6joWiStu4aXZ2NhJVx25swFDDFzrVd4g5TzQbCfxg+F4cpw5Pkbf+eRdymPyZxk6G6R3p
-    H9nokPex5HhMCGzAwo2FhN2OxameOa9oc/K3nn3+rVWUaCgMOJQVX7HdeuwocnXtRbXZGS
-    DOeh/m0x4Bfw4PvFkh2E/OiuUVQzNm2y+0kGtc9w937GuKMZ16UJUroKk21+sJ6qUHVNpC
-    BE/nwmRtsKkQ2m+jXDSATLpbgdHu8DbibnG8MTKQ9pJMnF4B16fT7xjgrFHw
-X-ME-Proxy: <xmx:miI1axFTOX2WdOLBohNPEzo78bRfwg2s66sZJsr9lj02BfME5V4tRA>
-    <xmx:miI1a86tWznJO9cBpemmD619dAX1bVqQV6qLEB1V302eFw0cusAayQ>
-    <xmx:miI1a01y-7zOMZTkQ4PYVJwVohYAj5TF101AmsoAR906F8peNWH3Bg>
-    <xmx:miI1awgrrDZHxHcbchtkMXq57EsHWx8oRpMIcWva76A9kREgXPt6lQ>
-    <xmx:miI1a4S6DbaRm9H4JZA4f2etMzYPPb6-qTTtHSM2G2-gKO5zozRy_nQC>
-Feedback-ID: i78584a88:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 30 Dec 2026 10:26:14 -0500 (EST)
-Message-ID: <f1f120c7-263a-4c2a-badf-3237a5e33ffb@kernel.org>
-Date: Wed, 30 Dec 2026 16:26:13 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=DV39KmF1
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=H4tcE1YIBGPGyuQdrQi6q8ZiXr4pHXv/nkOVrDPoing=; t=1798644468; x=1799854068; 
+	b=DV39KmF1HeHOXzir6Tyqo0SsILpAJFXxtaLnx4JZVP1+iGxAqzyJCV5/L/nXRiasTaSgcIlO+Ys
+	UML92U4ulEsa8oN5+59DlHE45bipBdOddnhmZwmPAY+Src+5rHNgU+3oAWRMhisuW2zqQTxZi76XB
+	tnkoUByWT1oNz2zLNKxpEEqk8JTFzuwC7njnBDzyNEN5GOneOAMWBGix2BD1TnMTecp74TgP6UyUI
+	pbrgpjZ5+9tuBzAddKQaVRS3e/sBy0CSiVaoQhzN66txAwmNNor9zGu3AVgsIAsBk8TWg1TMGZCNq
+	2Um9vLjbutGIMf5bj8cUBaFSbsU1F8oRmC6w==;
+Date: Wed, 30 Dec 2026 16:27:35 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: Luka Panio <lukapanio@gmail.com>
+Cc: lee@kernel.org, danielt@kernel.org, jingoohan1@gmail.com,
+ pavel@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ deller@gmx.de, griffin@kroah.com, junjie.cao@linux.dev,
+ mitltlatltl@gmail.com, dri-devel@lists.freedesktop.org,
+ linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/6] dt-bindings: leds: backlight: Add Awinic AW99703
+ backlight
+Message-ID: <20261230162735.60e64877@kemnade.info>
+In-Reply-To: <20261228173021.55758-1-lukapanio@gmail.com>
+References: <20261205105528.33771db4@kemnade.info>
+	<20261228173021.55758-1-lukapanio@gmail.com>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,49 +67,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] gpu: nova-core: wait for FSP to become idle before
- sending a command
-To: Zhi Wang <zhiw@nvidia.com>
-Cc: acourbot@nvidia.com, airlied@gmail.com, simona@ffwll.ch,
- ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com,
- gary@garyguo.net, bjorn3_gh@protonmail.com, lossin@kernel.org,
- a.hindborg@kernel.org, aliceryhl@google.com, tmgross@umich.edu,
- jhubbard@nvidia.com, ecourtney@nvidia.com, apopple@nvidia.com,
- nova-gpu@lists.linux.dev, linux-kernel@vger.kernel.org, zhiwang@kernel.org
-References: <20261230093717.210513-1-zhiw@nvidia.com>
-From: Danilo Krummrich <dakr@kernel.org>
-Content-Language: en-US
-In-Reply-To: <20261230093717.210513-1-zhiw@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On 12/30/26 10:37 AM, Zhi Wang wrote:
->      /// Writes `packet` to FSP EMEM and updates the queue pointers to notify FSP.
-> +    /// Waits for both queues to become empty before writing `packet`. Returns `ETIMEDOUT` if
-> +    /// either queue remains busy.
->      ///
->      /// Returns `EINVAL` if `packet` is empty or its length is not 4-byte aligned.
->      pub(crate) fn send_msg(&mut self, packet: &[u8]) -> Result {
->          if packet.is_empty() {
->              return Err(EINVAL);
->          }
-> +        read_poll_timeout(
-> +            || Ok(self.is_idle()),
-> +            |&idle| idle,
-> +            Delta::from_micros(100),
+On Mon, 28 Dec 2026 18:30:21 +0100
+Luka Panio <lukapanio@gmail.com> wrote:
 
-In recv_msg() we use the same timeout, but a 10ms interval to recheck (which
-seems reasonable).
+> On Sat, 5 Dec 2026 10:55:28 +0100, Andreas Kemnade wrote:
+> >> +  awinic,pwm-input:
+> >> +    description:
+> >> +      The PWM input pin is connected and its duty cycle is combined with the
+> >> +      brightness set over I2C.
+> >> +    type: boolean
+> >> +  
+> > Hmm, shouln't this be a type object and a phandle for a pwm intput.
+> > But no idea what is a sane way to translate brightness input into pwm
+> > duty cycle and brightness register setting.
+> > The driver can just ignore that for now.  
+> 
+> Neither the Nexphone nor the Kobo uses the PWM input, so
+> for v3 I can drop the property and the driver will keep the PWM input
+> disabled, if you prefer that? If a board needs it later, it can be added as a proper
+> "pwms" phandle together with a way to split the brightness between the
+> two.
+> 
+Quoting writing-bindings.rst:
+- DO attempt to make bindings complete even if a driver doesn't support some
+  features. For example, if a device has an interrupt, then include the
+  'interrupts' property even if the driver is only polled mode.
 
-Given that we expect a much lower latency here, is the timeout still a good fit?
+so as long as we know how to describe it, then add it. So I would
+say a pwms phandle now in the bindings, but the code does not need to do
+anything now. We cannot test it now anyways.
 
-> +            Delta::from_millis(FSP_MSG_TIMEOUT_MS),
-
-The only other user of this is recv_msg() and it also calls Delta::from_millis()
-on it.
-
-Can we just remove FSP_MSG_TIMEOUT_MS and instead define FSP_MSG_TIMEOUT as
-Delta?
-
-> +        )?;
+Regards,
+Andreas
