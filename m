@@ -1,78 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.155.198.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.13.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798671368;
-	b=xa6/GB9kPHYsG+jZcBqfZtEkl/UN6zHQTseMoSFItnHQEDi6xCZjGU8wXvTn3pmtzsFl
-	 9bnufWrJ2CzmWVF1ygF2Fusztw2m8f/MVMZVHGkyTQK5GOPiJA9hzRgFFNWTpNIY3aYLX
-	 Yp9k6BYCuocBmAZoYZH98dxE8eOuKImoBNLEjXUiC144CqsdLs4pXGfnhIbERWSZU/1lb
-	 jbGdbKjJyvGmWWXnzKupXeqXJEIoRV3ZkU2yg3sth3Cneco/MJGF6GKL4ED8nGnMzvEk5
-	 nnfUVNvbUqEoBv/EieLOYEXpS7Yqp1LVfgjaAXyYViike2ZZh5gUS5WpQx/3cU7d0mA==
+	t=1798671570;
+	b=S0An/TSFhMwj1N1NKu3NcbBKSCzqaZIw1fqeO3BPq/VrOua3FvyuQfKy9QknjBUDR7y4
+	 rHO3IwHKRxy72jnFLgjb/HtL+WXAqShHgcOP5rETH7HbNakRj5aCclpok0ZwoVFN1kdnj
+	 McFTvvM9LUzh3SUGxJOKQDe/gQqdp++TSTXMT4o7edTLIvY+oCEbG3PVKtS5F8cbMNwjQ
+	 Jr0VVPlN+2Unsy9yQ/A3vZ76/uXhtJA/JVjBUEd9Z6D6iTzcZzRtBopPQ3yY7Xu8W8b9a
+	 TANlVmHaUod8IxmW+7FvwoI3UfD+V//YN7fridH/Pl79mmt0VzXFkh3cp/EDf9oaTjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798671368;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798671570;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=AunEnwIe/ltm+Eypqu2VCSfIImoVI+Yf3R0BqACEQSs=;
-	b=Pz5UG/3Y9FvChl2U4xzlGyL1UqEAjo5NNdz3Iu1NHFiepbu2B3an7sCTlzpdsNgoJRAF
-	 qKS+xGpdTxZHJ7RHN+Xiw3KldQddJcbAsqmrjz/nxaQ7RxfK47BmuxbLqzth5XTT0dIr/
-	 81cIA3FPRIzVYOddzkzgX/bDF8hTdzSbrBzWmgk7dLiJ8e8qPqHJAw8H0saXb3rxhRB+0
-	 5+RmwSCgb6etCU+rUialXHkB/zk1HY/loP/CQX2ltdArTdMImmjiCEqBzsV4IGycYCqk7
-	 I2fLNopOeKnCP2IKwlCNAnrI+lnuc5yCAF0DKL+7XI0Nf2Fc9uISifpUrbaVLvMFelw==
+	bh=CIUSOT/zdWqpbIlD3iE0I2k8PRaXLvOcb5thlpKspN4=;
+	b=TDSJVfNjjVZWGoKqQjs/7ZLvbfT4cjiL1sMBMcT0akgSZHc0CIOZVsOGiDofQHt39DgW
+	 ny/CRejYmgZ595gLTI0XWqz3ntLfedjHpdF0ChnFA9xvu6CjlHVuw9zTPkH/Ia/XyuzW9
+	 GyTn9CnJf5cy02ZKrGMRBazHMmuKr2+uxevWs4IByTAnA7uw5a1CflhGPxELjnv2e6ld6
+	 RyNfgDtgNGfrhG8pGLmC/BTmlun6+BYjvOh39ieOZLElTOzJJLR5tNOh7ICSRNgAQEsBy
+	 DsfsWtvbl1SRG7mnyls1y82U0x39Pix4uvyKam0TicK1yGyTSdX0p42GQD1k+8PxXlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.com;
 	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=tbnUASh1;
-	arc=none smtp.remote-ip=35.155.198.111
-Received: from pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.155.198.111])
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=p2SaCS6L;
+	arc=none smtp.remote-ip=52.13.214.179
+Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.13.214.179])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E5C2606A31F;
-	Wed, 30 Dec 2026 22:56:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E5C2606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D27EC606A31F;
+	Wed, 30 Dec 2026 22:59:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D27EC606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=tbnUASh1
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=p2SaCS6L
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1798671368; x=1830207368;
+  t=1798671569; x=1830207569;
   h=from:to:cc:subject:date:message-id:mime-version:
    content-transfer-encoding;
-  bh=AunEnwIe/ltm+Eypqu2VCSfIImoVI+Yf3R0BqACEQSs=;
-  b=tbnUASh1dDQrsPptjxpSCbZaEiL9QSVYREU3te8KCjAtjq5rdbAouV2S
-   lzy9syS5CKboLZufIpg/2fqahCpFOxYb+d93EU3dkiFU3C/MZDwO6d9ii
-   XO5sTA1gwUTFFjgqtFHTBiWTM+sBS7jX1oaF/Vj2eL96WHmaKFWOAqRsZ
-   4EP/B75e75m5H0T19NlvUcQzgr162uZQR2t9mmNj8FTy+FVqL+H58ZGus
-   oon1vvJjvsEr5uGaIZgZdJPEakQUuJBeMdM5iWaag+B2flkeZa3QQbWoB
-   gT+hfX0KHlQ21l6bh2tbHaO/d1l77qp47Pn8bUIxAkm12Op/vGcviDlin
-   Q==;
-X-CSE-ConnectionGUID: 1DFro74qQ0OWtl2fmy8feg==
-X-CSE-MsgGUID: 0e0uJDz3Ql+S+ebxhkdjCQ==
+  bh=CIUSOT/zdWqpbIlD3iE0I2k8PRaXLvOcb5thlpKspN4=;
+  b=p2SaCS6LyQBbapt3qcS5BOLY8ZP2bYJU4GfZyG6WT0Su8VXgkV6V9hRa
+   u7gi2OUWa0Ke4bli2HoF6boq32Pr+/RWntnGWr8/e5cL0a5VmzS48IJH5
+   8CFBq9LtiSY8DZ5XreqkOimMCQ92mmH8TiOMq1enoQ1p4BSjGbPa/mAY2
+   UDdyCpcDU9btYl+GNz6UA9mJq9oKyUywJWoSForCrHuBjcsFnPnLvKYVy
+   4pW0pEF/X3xyblgVtr40YzOPzXKXFyXR/Gpklxmr6TKSIpfapBmkwEnvf
+   yZ+fnduv2a9tFhWipGA+Os23X4HFhr2VBkBR7QB5V5p/rmbpqOhhl966f
+   w==;
+X-CSE-ConnectionGUID: 0lYaiGqzSoelan0k6GMY7w==
+X-CSE-MsgGUID: XD5tvc5RT+S80AXfuvb4SQ==
 X-IronPort-AV: E=Sophos;i="6.29,136,1794873600"; 
-   d="scan'208";a="38420208"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 22:56:07 +0000
-Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:15205]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.33.24:2525] with esmtp (Farcaster)
- id 0f541297-9b61-476b-adaa-44630433b4aa; Wed, 30 Dec 2026 22:56:07 +0000 (UTC)
-X-Farcaster-Flow-ID: 0f541297-9b61-476b-adaa-44630433b4aa
+   d="scan'208";a="38467031"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 22:59:29 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:26830]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.31.200:2525] with esmtp (Farcaster)
+ id 7791ca3c-d39c-4f52-9f45-af88cfdd53bc; Wed, 30 Dec 2026 22:59:29 +0000 (UTC)
+X-Farcaster-Flow-ID: 7791ca3c-d39c-4f52-9f45-af88cfdd53bc
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Wed, 30 Dec 2026 22:56:07 +0000
+ Wed, 30 Dec 2026 22:59:28 +0000
 Received: from dev-dsk-wanjay-2c-d25651b4.us-west-2.amazon.com (172.19.198.4)
  by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Wed, 30 Dec 2026 22:56:07 +0000
+ Wed, 30 Dec 2026 22:59:28 +0000
 From: Jay Wang <wanjay@amazon.com>
-To: Viacheslav Dubeyko <slava@dubeyko.com>, John Paul Adrian Glaubitz
-	<glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>,
-	<linux-fsdevel@vger.kernel.org>
-CC: <linux-kernel@vger.kernel.org>
-Subject: [PATCH] hfs: mount read-only when the next CNID is below the first user CNID
-Date: Wed, 30 Dec 2026 22:56:00 +0000
-Message-ID: <20261230225600.27990-1-wanjay@amazon.com>
+To: Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
+	<mhiramat@kernel.org>, <linux-trace-kernel@vger.kernel.org>
+CC: Mark Rutland <mark.rutland@arm.com>, Mathieu Desnoyers
+	<mathieu.desnoyers@efficios.com>, <linux-kernel@vger.kernel.org>
+Subject: [PATCH] ftrace: Show all saved module init functions in /proc/kallsyms
+Date: Wed, 30 Dec 2026 22:59:26 +0000
+Message-ID: <20261230225926.32422-1-wanjay@amazon.com>
 X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -85,63 +85,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
+X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-hfs_mdb_get() copies drNxtCNID from the MDB into sbi->next_id, and
-is_hfs_cnid_counts_valid() only checks it against the upper limit.
-A volume whose drNxtCNID is below HFS_FIRSTUSER_CNID (16) is therefore
-accepted read-write.
+When a module is loaded while function tracing is active, ftrace saves
+the names of the module's init functions so that /proc/kallsyms can
+still show them after the init memory is freed.
 
-hfs_new_inode() then gives the next created file or directory
-i_ino = next_id - 1, which is a CNID in the range reserved for the root
-directory, the extents and catalog B-trees and the other special
-files. When that inode is written back, hfs_write_inode() takes the
-reserved-CNID path and hits BUG() in the default case of its switch:
+ftrace_mod_get_kallsym() finds entry N of a module's list by skipping
+entries while "symnum > 1". Index 0 and index 1 both return the first
+entry, and every later index returns the entry before the one asked for.
+So /proc/kallsyms shows one init function twice and never shows the last
+one. With a test module that has four __init functions next to its
+module_init() function:
 
-  kernel BUG at fs/hfs/inode.c:638!
-  RIP: 0010:hfs_write_inode+0x92b/0x960
-  Call Trace:
-   __writeback_single_inode
-   writeback_sb_inodes
-   wb_writeback
-   wb_workfn
+  ffffffffc0803010 T initfns_four.isra.0	[initfns]
+  ffffffffc0803010 T initfns_four.isra.0	[initfns]
+  ffffffffc08030d0 T initfns_init	[initfns]
+  ffffffffc0803040 T initfns_three.isra.0	[initfns]
+  ffffffffc08030a0 T initfns_one.isra.0	[initfns]
 
-Mounting a volume with such an MDB needs privileges, but the result is
-a kernel crash that fsck.hfs would have flagged, not an error for the
-caller.
+initfns_two() is missing.
 
-The 16 is not a heuristic. Every CNID below it belongs to a special
-file, and a valid volume never has a next CNID that low. Reject the
-value the same way as the other out-of-range counters: warn, mount
-read-only and mark the volume corrupted. A read-only volume cannot
-create files, and hfs_remove() already refuses to remove files on a
-volume that fails this check.
+Skip entries while symnum is not zero.
 
-Reported-by: syzbot+f03f7fb4b26088ca7b7c@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=f03f7fb4b26088ca7b7c
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
+save_ftrace_mod_rec() also increments num_funcs before it adds the entry
+to the list, so a concurrent reader can ask for an entry that is counted
+but not there yet and hit the WARN_ON(). With the index fixed, that would
+apply to every new entry. Add the entry first and then update the count
+with smp_store_release().
+
+Fixes: 6171a0310a06 ("ftrace/kallsyms: Have /proc/kallsyms show saved mod init functions")
 Signed-off-by: Jay Wang <wanjay@amazon.com>
 ---
- fs/hfs/mdb.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ kernel/trace/ftrace.c | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/fs/hfs/mdb.c b/fs/hfs/mdb.c
-index d438b9db7eed..e4b24c28055f 100644
---- a/fs/hfs/mdb.c
-+++ b/fs/hfs/mdb.c
-@@ -73,6 +73,10 @@ bool is_hfs_cnid_counts_valid(struct super_block *sb)
- 		pr_warn("next CNID exceeds limit\n");
- 		corrupted = true;
- 	}
-+	if (unlikely(atomic64_read(&sbi->next_id) < HFS_FIRSTUSER_CNID)) {
-+		pr_warn("next CNID is below the first user CNID\n");
-+		corrupted = true;
-+	}
- 	if (unlikely(atomic64_read(&sbi->file_count) > U32_MAX)) {
- 		pr_warn("file count exceeds limit\n");
- 		corrupted = true;
+diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
+index f0682d21c81a..3ace06cd7629 100644
+--- a/kernel/trace/ftrace.c
++++ b/kernel/trace/ftrace.c
+@@ -8285,9 +8285,13 @@ static void save_ftrace_mod_rec(struct ftrace_mod_map *mod_map,
+ 	mod_func->ip = rec->ip - offset;
+ 	mod_func->size = symsize;
+ 
+-	mod_map->num_funcs++;
+-
+ 	list_add_rcu(&mod_func->list, &mod_map->funcs);
++
++	/*
++	 * Count the entry only after it is on the list. The acquire in
++	 * ftrace_mod_get_kallsym() pairs with this.
++	 */
++	smp_store_release(&mod_map->num_funcs, mod_map->num_funcs + 1);
+ }
+ 
+ static struct ftrace_mod_map *
+@@ -8373,18 +8377,21 @@ int ftrace_mod_get_kallsym(unsigned int symnum, unsigned long *value,
+ {
+ 	struct ftrace_mod_map *mod_map;
+ 	struct ftrace_mod_func *mod_func;
++	unsigned int num_funcs;
+ 	int ret;
+ 
+ 	preempt_disable();
+ 	list_for_each_entry_rcu(mod_map, &ftrace_mod_maps, list) {
+ 
+-		if (symnum >= mod_map->num_funcs) {
+-			symnum -= mod_map->num_funcs;
++		/* The list holds at least this many entries. */
++		num_funcs = smp_load_acquire(&mod_map->num_funcs);
++		if (symnum >= num_funcs) {
++			symnum -= num_funcs;
+ 			continue;
+ 		}
+ 
+ 		list_for_each_entry_rcu(mod_func, &mod_map->funcs, list) {
+-			if (symnum > 1) {
++			if (symnum) {
+ 				symnum--;
+ 				continue;
+ 			}
 
 base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
