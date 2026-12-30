@@ -1,90 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.9
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798673067;
-	b=xCNBDhxsxs3uOn1NszKtVMHF0zpo+Npy+vVnoDWuOTMrGdeWZ0esEstvcfVcZSIm2qcK
-	 yuGH4Le2lv58dB16RG4jqd3PgViaj6Zkl89AxGeSTOSUC5T1iy4gCPZ+04BExWDh7F1Lx
-	 zzC+WAemAfsVGrsnK/Br7eNWWvB9sHFBV9vbv2osmTUa37pOUkodJgzf9SV8yZZyPlI1k
-	 sRpb6QQgNZnNzMdVFCtVDNKlJEq6kpnznVb98zTzaDFw3UjFgSg17RKRwlPANlzv+NwHN
-	 a98ZZvx4Y2PRCdePEB6laQ4fVkbbebH7h/jr4lFJz+4vU5AcZbVJef+HzUvW9OY93Fg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798673067;
-	h=DMARC-Filter:DKIM-Signature:Received:DKIM-Signature:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-Source:X-Source-Args:
-	 X-Source-Dir:X-SGantispam-id:X-AntiAbuse:AntiSpam-DLS:AntiSpam-DLSP:
-	 AntiSpam-DLSRS:AntiSpam-TS:CFBL-Address:CFBL-Feedback-ID;
-	bh=wWW6+o3IBRTRj37jbu1RHGhJMicebkXDi0cBdoo4N2s=;
-	b=a9xIAN6dpCVrw9b4Ia0/sRM9IDdEWt8hSHCR2nblsoBTwHmbr5+bULYJF+0OvoSJXSln
-	 UoYIG38CX1E3BmcACTz4NNLQfM0jvig/apau3DELvuWCRR7zc5ph03VVm5u2sDdb4KpLQ
-	 qkPudJyKEH1c6v7GAgVpQup2h2BCG4J0pSSVkJKleuQpRvuNxqbhchBBsSYIxI0+3kIQG
-	 I7BLw1yUVqUTuS7C96yFsPx9z6gD7IrI3Dvv5980sXyTEawHuc3Syx0EjcZx5cPvlav6w
-	 x3HQgJzlfBmbA54mRF6YpJUxULeqV2e0ymW6yjgpAjYV0l63HuIyYsudTrZ1F4fuZPg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=valla.it;
-	spf=pass smtp.mailfrom=valla.it;
-	dkim=pass header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=S1tf5RCu;
-	dkim=pass header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=WImkBtk5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.9
-Received: from delivery.antispam.mailspamprotection.com (delivery.antispam.mailspamprotection.com [185.56.87.9])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.75
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798673203;
+	b=Nh/HyhH9e06FovJkDMDqeMerbraSCblJcSc29PBIFMdDlSDY30lmj3gYCQOck4sLOe+P
+	 CjI8KSecfLX3wH6LCNfWkpi4QSQMcCMbULfODyc6TGtKprNPPIY7Cg4Bkb9k7+gQScatq
+	 UrCE6Iw2AVSQIoeLs8aDo/4DNqUwKTf3EO7gVDC4yqz1D5EfZurspvoISYEvY6KpuRyXd
+	 E0T2rBZimmE2oyoAVC2wfrZsnxb6Uiv/x9p7D1Q5IA0IlWAl/jD0i76jDzYVgRps8am5/
+	 fFkknderGppY+bAHFVEKqInyaq+Ciu++BwnWb47mDDz5o7rBNcwVh5Q/pYzklIosI2g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798673203;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=RUSOscZ5wnyhEjdA9CCWVGq1KzHVyWbzANHG0b8MsLI=;
+	b=J7LcWPBHHl4cfCNCYp5he63IKp9t1ul70mkyFHvY3Z5NG/UjLdh3PdGhAtv5WFAfemlA
+	 E8QP8h78jL4xaQWrAWuYduQU5FXXMpQlX5llZWIA+0iqYb504rZdwUSpvQfxRrTSDc4CG
+	 j6xc36ianlGebAz5QYIU7H0CqNiAfFqhpBeqRzw4tXeTxv+AIoIj842vCjBZ89Aox7zce
+	 I/4Ehh6tSGqGSTSAUOxqruj6HpJNDHIQUD5QMpwDkrLHQ8scjJAzzPVKzMif3io7+WtRq
+	 zfRtFFQ6DE1wrcx/TnHbD0uKMuD2w519jON4vPmXxb61DKN5cDA7xkWHSxJS0uDECUQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.75
+Received: from mail-oa2-f11.google.com (mail-oa2-f11.google.com [74.125.231.75])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AAE3606A68F;
-	Wed, 30 Dec 2026 23:24:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AAE3606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valla.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valla.it
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=S1tf5RCu;
-	dkim=pass (1024-bit key, unprotected) header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=WImkBtk5
-ARC-Seal: i=1; cv=none; a=rsa-sha256; d=outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; s=arckey; t=1798673065;
-	 b=Euc+CZ+p2Pk46dEWwZ3zBY7n1gkzo5QAEtThQ4ANK4Oxx7VHyeotVxqwI3nx0VODX1pskb0fSY
-	  HpstJT9gFuyw5a476BgwlFbv33Jx2zGaUSM7ufvLbPyVxxmED0pOGaAcTTIim184zWwgTSg0qr
-	  xs1UO4SxTVc9qssDQ03i3gMoXRjvCB68EeQXdjJJMZom+LpQ9BdeiD5kfSovPIcI/8PEGReGSS
-	  os0NLmYlkReEtQjC2IAdrOwAIqwEw09eYnHRlnXx0cv+3xDXTx1wma503ykpmX/1KGKEU4MvYr
-	  TjRhlgkK5y4jjsfC5OyHx0+c8hs7Qe5mS5rIondi3orWgg==;
-ARC-Authentication-Results: i=1; outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; smtp.remote-ip=35.214.173.214;
-	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
-	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
-	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
-	arc=none
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed; d=outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; s=arckey; t=1798673065;
-	bh=inctTeJ3xN9hA0t5TBVecrGyCS85CvGDdvBDr8Wu2n4=;
-	h=Message-ID:Date:References:In-Reply-To:Cc:To:From:Subject:
-	  Content-Transfer-Encoding:Content-Type:MIME-Version:DKIM-Signature:
-	  DKIM-Signature;
-	b=nQLWV+MzEvExN/DdDTX0qDQ2SsERldSLRPK3UKcnn1zxa9kpnr2wTnjnqUgbSkqaPLPMggGHXZ
-	  WTkB1SbdPmtz2U8dGmWgEcQNYNmeseAvawdBBLwrhlBYyPIgWB964B2yoEmJzCNHq9kCN4MfQ4
-	  Hefs64YeFLZgHb+fMdY0DkZJ5BsLnRVUj4Z8tpop21O1OC57OmblfZiQ2ZOHmipU9pjBSkbMNS
-	  +g9I7CZ6+Fk7kUw/tB5JwqSzfyB+zrPsD8PVVX/WJPazBbOnRQdch3C++3ft8mRgrek2Ja35rw
-	  NYHGMaeTSMNrgwgAG6cgtPLtiH2nVC5t65tMf67D3dzBpA==;
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=antispam.mailspamprotection.com; s=default; h=CFBL-Feedback-ID:CFBL-Address
-	:Message-Id:Date:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Reply-To:List-Unsubscribe;
-	bh=wWW6+o3IBRTRj37jbu1RHGhJMicebkXDi0cBdoo4N2s=; b=S1tf5RCuJQ/EwIV1HuuHwg9Hki
-	Son37M28db1AYqUSh2Ca1/hKWNh1aNR/XNkxlOr/DUDQmLfyLYPw49Hadr2JfLmEmvNQzbCVaA7Ux
-	ZJ/xswjVfSQI3DTC10OqaFAhg3XmFS5J8KAjQQexj7azyBrKVq5yE1lNwej1lmcLYmhE=;
-Received: from 214.173.214.35.bc.googleusercontent.com ([35.214.173.214] helo=esm19.siteground.biz)
-	by instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <francesco@valla.it>)
-	id 1xj31m-00000009M9w-2QkC;
-	Wed, 30 Dec 2026 23:24:19 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=valla.it;
-	s=default; h=Date:Cc:To:From:Subject:list-help:list-unsubscribe:
-	list-subscribe:list-post:list-owner:list-archive;
-	bh=wWW6+o3IBRTRj37jbu1RHGhJMicebkXDi0cBdoo4N2s=; b=WImkBtk5yxSrWUj9BbNZXcswUx
-	0vip6y4+XmgI2Sm5yDvPJN20low2ONRHWX6DdjRYT5CMFbwlLLOueYR9oXOIsPkexpmm6fDN3h8HM
-	QSK1tY8dWcGnMjYgY4gS+WSq+xejbv5MeAHSKgYoRLsK4eDgfjSkVnZFQq35LXr/k/0Q=;
-Received: from [87.15.232.140] (port=60681 helo=[10.0.0.1])
-	by esm19.siteground.biz with essmtpa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <francesco@valla.it>)
-	id 1xj31d-00000000D5N-461k;
-	Wed, 30 Dec 2026 23:24:10 +0000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FA6D606A685
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 23:26:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FA6D606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oa2-f11.google.com with SMTP id 586e51a60fabf-4511f6a63edso1310624fac.1
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 15:26:43 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798673202; x=1799278002;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RUSOscZ5wnyhEjdA9CCWVGq1KzHVyWbzANHG0b8MsLI=;
+        b=1rPF8UUt7w2LLbLKIhCHDrVpazCjXk9MNWRUzUc/gqvruCz06MiF/bTcj2nyaIzAe4
+         jK0sg6owfrctk7wjyL78lIrFKR+UDAqvUdt3acmvrkRlu6tqJrC1ya0PpfWXqeOBRa9k
+         dc9P96dXKQRP7VGxJCG2xOUPhfPPCrYfibBFJMDHaG/CpArAatoVsPk1LnFa5QEiSPGt
+         fIkxViXo7ojWuxsy95wB+Rk6JZ25n5bDbek796eu1bhilZ1Z2cyKCnlDdLmoFCIxN8GJ
+         WIFjEBF4rUBW0oGYbgpOtbPp8XK1NM/8FIy/h4A0HUYTmEBjoEjZxvTWV4OpZl+5V4Ac
+         4aSQ==
+X-Forwarded-Encrypted: i=1; AL+hErFcFP6ufXcRvrgxpylQ5upI8qJ5mNf7rfoBvSGjNPyBr4AWmuhV1/7dw0qp+CY0Oq+K5yBq8czWgIOzTQE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHJpsXANRxuSjKHm7ExAfhaHgJW3goklBUxj1FilkodjfSJ/OTo
+	uO0DzKAkOSFQ61jRbL+QM0miviRHhDjiNnYfp+7XWrx774okXnxNBTI8/dfjZTr2MCJDJwGBD9h
+	frow8gAeSwltkES8jLLAcAU6iURz2CPB2Q//JIxJkq/A81cF5AfSMuOwn6Y4=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,67 +58,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [RFC PATCH 5/5] remoteproc: core: Allow pre-registered vring
- carveouts smaller than a page
-From: Francesco Valla <francesco@valla.it>
-To: Koichiro Den <den@valinux.co.jp>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
- Mathieu Poirier <mathieu.poirier@linaro.org>, 
- Francesco Valla <francesco@valla.it>, 
- Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>, 
- Ohad Ben-Cohen <ohad@wizery.com>, Loic Pallardy <loic.pallardy@st.com>, 
- linux-remoteproc@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261223044209.2741220-6-den@valinux.co.jp>
-References: <20261223044209.2741220-1-den@valinux.co.jp>
- <20261223044209.2741220-6-den@valinux.co.jp>
-Date: Thu, 31 Dec 2026 00:23:57 +0100
-Message-Id: <179867303783.415918.4243123798919455340.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=592; i=francesco@valla.it;
- h=from:subject:message-id; bh=inctTeJ3xN9hA0t5TBVecrGyCS85CvGDdvBDr8Wu2n4=;
- b=owGbwMvMwCX2aH1OUIzHTgbG02pJDNmmk6afa8ifNXeL/lyt3mOHQm8v64jUcwr/P9s/IOd89
- bpD4u9rOkpZGMS4GGTFFFlC1t24t2eu+be0DYyPYOawMoEMYeDiFICJHDRgZDgt6F8bbaUgY25w
- 8evu1Y8SUnau86i8IMA/w1rqhprFv1UM/8w2LH7IvvPVxlahQCmWObOtYydtZ93BbjO5ytfl7Ne
- vs3gB
-X-Developer-Key: i=francesco@valla.it; a=openpgp;
- fpr=CC70CBC9AA13257C6CCED8669601767CA07CA0EA
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - esm19.siteground.biz
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - valla.it
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-SGantispam-id: f1d60479b0848494624adda25bc5e328
-X-AntiAbuse: ID - f1d60479b0848494624adda25bc5e328
-AntiSpam-DLS: false
-AntiSpam-DLSP: 
-AntiSpam-DLSRS: 
-AntiSpam-TS: 1.0
-CFBL-Address: feedback@antispam.mailspamprotection.com; report=arf
-CFBL-Feedback-ID: 1xj31m-00000009M9w-2QkC-feedback@antispam.mailspamprotection.com
-Authentication-Results: outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com;
-	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
-	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
-	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
-	arc=none
+X-Received: by 2002:a05:6808:2386:b0:4f4:b5ba:a241 with SMTP id
+ 5614622812f47-5899e1b4003mr23113176b6e.39.1798673202282; Wed, 30 Dec 2026
+ 15:26:42 -0800 (PST)
+Date: Wed, 30 Dec 2026 15:26:42 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b359332.2d87765f.1a89df.001e.GAE@google.com>
+Subject: [syzbot] [hfs?] kernel BUG in hfs_write_inode (2)
+From: syzbot <syzbot+08d26ac9d116e65df0f8@syzkaller.appspotmail.com>
+To: frank.li@vivo.com, glaubitz@physik.fu-berlin.de, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	slava@dubeyko.com, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, 23 Dec 2026 13:42:09 +0900, Koichiro Den <den@valinux.co.jp> wrote:
-> rproc_alloc_vring() checks pre-registered carveouts against the
-> page-rounded vring size. This can cause it to reject a carveout even
-> when the vring fits.
-> 
-> Rounding up to a page can mask an underestimate by vring_size() when the
-> vring base is misaligned. Now that rp_find_vq() checks the base
-> alignment, we can rely on vring_size() to account for the padding before
-> the used ring.
-> 
-> [...]
+Hello,
 
-Reviewed-by: Francesco Valla <francesco@valla.it>
+syzbot found the following issue on:
 
--- 
-Francesco Valla <francesco@valla.it>
+HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
+git tree:       upstream
+console+strace: https://syzkaller.appspot.com/x/log.txt?x=16b5916b580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=b3f1e1c92b3ef8ea
+dashboard link: https://syzkaller.appspot.com/bug?extid=08d26ac9d116e65df0f8
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=11b5916b580000
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=143a9383580000
+
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/d69a14993349/disk-a79543c1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/1e5ad6b8b12d/vmlinux-a79543c1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/58bcbfa0dea3/bzImage-a79543c1.xz
+mounted in repro: https://storage.googleapis.com/syzbot-assets/f1ae0133fa60/mount_0.gz
+
+AI-generated root cause summary:
+`hfs_mdb_get()` / `is_hfs_cnid_counts_valid()` in `fs/hfs/mdb.c` fail to
+validate that `mdb->drNxtCNID` (loaded into `HFS_SB(sb)->next_id`) is at least
+`HFS_FIRSTUSER_CNID` (16), only checking `> U32_MAX` (which is always false for
+a `u32`). `hfs_new_inode()` in `fs/hfs/inode.c` likewise only checks the upper
+bound `next_id > U32_MAX` when allocating `inode->i_ino = (u32)next_id - 1`. On
+a crafted HFS image with `drNxtCNID < 16` (specifically 0, 1, or 5..15, or after
+incrementing past 2..4), newly created files or directories receive an
+invalid/reserved CNID, are marked dirty, and get inserted into the catalog. When
+the writeback worker later calls `hfs_write_inode()`, any `inode->i_ino <
+HFS_FIRSTUSER_CNID` other than `HFS_ROOT_CNID` (2), `HFS_EXT_CNID` (3), or
+`HFS_CAT_CNID` (4) hits `default: BUG()` at `fs/hfs/inode.c:638`.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=08d26ac9d116e65df0f8
+
+AI patch candidate, your feedback is welcome:
+hfs: validate next CNID bounds to avoid BUG() in hfs_write_inode()
+https://lore.kernel.org/all/c9ae0d07-363c-4be5-a5f1-e0b8a7a38504@mail.kernel.org/T/
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+08d26ac9d116e65df0f8@syzkaller.appspotmail.com
+
+------------[ cut here ]------------
+kernel BUG at fs/hfs/inode.c:638!
+Oops: invalid opcode: 0000 [#1] SMP KASAN PTI
+CPU: 1 UID: 0 PID: 1160 Comm: kworker/u8:7 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+Workqueue: writeback wb_workfn (flush-7:0)
+RIP: 0010:hfs_write_inode+0x92b/0x960 fs/hfs/inode.c:638
+Code: 31 ff e8 48 37 f6 fe 41 81 e7 00 00 00 40 75 1c e8 ca 31 f6 fe 49 bf f8 f8 f8 f8 f8 f8 f8 f8 e9 e4 f7 ff ff e8 b6 31 f6 fe 90 <0f> 0b e8 ae 31 f6 fe e8 e9 4c 5f fe eb dd 44 89 e1 80 e1 07 80 c1
+RSP: 0018:ffffc90004fff0e0 EFLAGS: 00010293
+RAX: ffff888025248000 RBX: 1ffff920009ffe20 RCX: 0000000000000000
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
+RBP: ffffc90004fff278 R08: ffff888025248000 R09: 0000000000000003
+R10: 0000000000000100 R11: 0000000000000004 R12: 0000000000000000
+R13: dffffc0000000000 R14: ffff8880217234f8 R15: ffff888021723538
+FS:  0000000000000000(0000) GS:ffff888124338000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 0000555591f0b340 CR3: 000000000f5b0000 CR4: 00000000003526f0
+Call Trace:
+ <TASK>
+ write_inode fs/fs-writeback.c:1715 [inline]
+ __writeback_single_inode+0x923/0x1460 fs/fs-writeback.c:1971
+ writeback_sb_inodes+0x9db/0x1aa0 fs/fs-writeback.c:2228
+ __writeback_inodes_wb+0x114/0x250 fs/fs-writeback.c:2304
+ wb_writeback+0x42f/0xad0 fs/fs-writeback.c:2415
+ wb_check_old_data_flush fs/fs-writeback.c:2519 [inline]
+ wb_do_writeback fs/fs-writeback.c:2598 [inline]
+ wb_workfn+0xc98/0x10f0 fs/fs-writeback.c:2626
+ process_one_work kernel/workqueue.c:3522 [inline]
+ process_scheduled_works+0xc54/0x16c0 kernel/workqueue.c:3606
+ worker_thread+0xa47/0xfb0 kernel/workqueue.c:3687
+ kthread+0x38b/0x480 kernel/kthread.c:436
+ ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+ </TASK>
+Modules linked in:
+---[ end trace 0000000000000000 ]---
+RIP: 0010:hfs_write_inode+0x92b/0x960 fs/hfs/inode.c:638
+Code: 31 ff e8 48 37 f6 fe 41 81 e7 00 00 00 40 75 1c e8 ca 31 f6 fe 49 bf f8 f8 f8 f8 f8 f8 f8 f8 e9 e4 f7 ff ff e8 b6 31 f6 fe 90 <0f> 0b e8 ae 31 f6 fe e8 e9 4c 5f fe eb dd 44 89 e1 80 e1 07 80 c1
+RSP: 0018:ffffc90004fff0e0 EFLAGS: 00010293
+RAX: ffff888025248000 RBX: 1ffff920009ffe20 RCX: 0000000000000000
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
+RBP: ffffc90004fff278 R08: ffff888025248000 R09: 0000000000000003
+R10: 0000000000000100 R11: 0000000000000004 R12: 0000000000000000
+R13: dffffc0000000000 R14: ffff8880217234f8 R15: ffff888021723538
+FS:  0000000000000000(0000) GS:ffff888124238000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f226979f6e0 CR3: 0000000020bbe000 CR4: 00000000003526f0
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
