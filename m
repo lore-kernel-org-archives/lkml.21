@@ -1,102 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798647041;
-	b=YxgNcd5izrDS5bExaMYjxoRzPJanEfI/GlLlO6DzRdr6XQRWmS81y8TNzNrdzUWt83Kh
-	 q7p4HlR8oVG8w5xVdJNsJwRDwmnfmfneMqdSVd8fba0q7nrPf1OhrzRsYLlXV/AQ5LYpG
-	 NTDby+CS4StEWMbdXaCrZrA90MsGPGotdKVeNdOXU+oBfYRU4s5LU5fvJpivg078qMO56
-	 DmAPlrQ/R01iNaTEDU7M2LbdJ0aF9hR435/lXOKoGF/8UYiVhYS9ghA0f/fZS4RkndUbQ
-	 TaGWxGhEu7EJgkHoLYBfkyTHUDEwb8CtEyRHz7lYE86XJxeDtb2FVo9LPlr8N9jokTQ==
+	t=1798647042;
+	b=lV15Pdg6JiNAtepvhJNkLhqa6utLn7uLY2LG/HaghLf2mo7Yr3RR3/rCtDr8VypGFo3l
+	 CCjcGaQiBy/0P0Vn8nsH2MF55HirQfEpPEQIW9cWQiXT+p2JATxRyEJRRvK5+/S5bLeJw
+	 WATU4oqpuQYDUXzZ4rBBNNeP12YrWzbK1pDuG1bBC2apfiHNRcU/bZ3xw4pRfrm8ksAnd
+	 Czd6Xz6ZeCgr9y+EXW/VnW36/1uI0wnATxf5AzqUZqFL3t7Xsa2W9iItPxxDyXcMf/XW3
+	 7X1WQQ2K/5gbAhFbRUySBfeqLjOtA4+ZAoXY1SntEaZWXzTuTh5cohwYUt9J8q39olQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798647041;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798647042;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=JHttCRRlE792D5BTMwS4oLJr/dGhjJePjiNi/WPjnis=;
-	b=l8A+a30g4U1b6zl2Fd7egY1WVH2eMKolTjvdmxRoIqHO8TF7MqEjA3qISPVF0TFqXBz1
-	 zkI0QVo72jshVejmGNlGjs594UHUBm4x/TRosLi2SoRZFZxzolHUhjQAOglJjxZNQMYM0
-	 lsc1acxxPYtL9xE7eeWuKOCBhT03wVuQYuvX+pj50BwVYrQ45Feaa9qqbNDw3xLp3S3lk
-	 J22nntsU8ryU49AaKLEgIh9+HKuLlZ9dBnNu9xmyBmY4h9tcUqIQFzUt3MSjkx67t86Ep
-	 QLC+FZfqkHbaqZmwSmXcuIGHx4OpRZEtnCImwcXnN8xCzaoDjPZfwRv2qhrKpsmWkRQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Y23/7JjnY7Drct0m+09XLrRPpH+nJprZI2w19sDZzzA=;
+	b=uSeyZoP1eTTYxqLe6N6mPG3Xp8vC7inVupZ9fyw0YNoL+cgvYv12LFpTt3fd0BRngEEu
+	 v4mXMopJSYvfRkshB4ae3j6q2yYFwzaRQ43VP4j7x2IElpBebDzPs0gdRm9A5lg/BZWsW
+	 ++YjmshE7Wf1P2n3UfBJu+WETP3pEzZ4sxYsaocX7B3oSBWUNdjDNEzTFKbSO2psWgpM8
+	 W+n51CDhy3Y3vjrjax7u8+OHvhv7hNPotL0+b39xAk14S5g/xkkXxIJl56BP94jgrfvCx
+	 bAb0FJroqfcTahzI929hvWsFzrB5kweTy8GzvEpnYyCtsD9h6fi219QYbFjGjBI0iYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XQizu8xB;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t9BUDl9n;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91D34606A684
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:10:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91D34606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 045C0606A685
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:10:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 045C0606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XQizu8xB
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b589050416so5536243c88.0
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:10:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t9BUDl9n
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd84544573so48874215e9.0
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:10:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1798647040; x=1799251840; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JHttCRRlE792D5BTMwS4oLJr/dGhjJePjiNi/WPjnis=;
-        b=XQizu8xBcl2gcnjpbzokzs6vTI/xHRBEOS83uiU1nhoBo3iQnf4TVFMeeeuQVhmRDN
-         2ZpU85LKW272wZ1Jm1h974gtBcQ5i2bTn+/0K8GqZNPl9exb33wYtB8AyzLjsgtTJpMr
-         AnPSfAtYOZ1pdzjnOL1qE0izV7Pqx2Dr4gBJoMI26JerBjE+pmo+jBOx69DG9Xct8zOF
-         vOZsRZ+S7F2RBCaFi6jE/J9GvT/VwweyBuOCXzectGjY+lydSavYrGIYhr297e0ugHVl
-         jNTq8o6prI9HvqAUPJ3zFN0eciUnwcnv+ZZtee8sAr/chVQAQTZAhq3N/Z73KyIzUn8f
-         ecuA==
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Y23/7JjnY7Drct0m+09XLrRPpH+nJprZI2w19sDZzzA=;
+        b=t9BUDl9ne6JhB5KfeYxzIb4r9O/TLyRNcG8VZRQWTE5VWWFtO5x5TdA7jiW9KhmHL2
+         G8Wkhz49OLv5vfPg86PII2c8xpb3z0e+8uVsvF1LYjoQafnYxFoqYvDGeLFUx0Tut897
+         FA8VQqVHIXvO77WxqgDAvesqnhNX4QSqyeRiEF9HYljJmULDvNVC04s2UEJYdPbAy4pT
+         4XgTRoz8fx+nE0ceUSb4Fd8TXnI23G1lhtx+QN7gvlQ68iy9KIlSGmoyicDRBIfLLRzR
+         TEqPKC9rSTnkkdCoa1wQO7UqYhasSQ8jm2b9i+yQFUKHd+FG+GFqBUphVexkggWzxols
+         kjEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1798647040; x=1799251840;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JHttCRRlE792D5BTMwS4oLJr/dGhjJePjiNi/WPjnis=;
-        b=xrMSJikMJWi+7lmNTiya3K18UyNnRTTDBPrBrvr8FqBRtzFb1gOWW/GMvrUMwj8fMn
-         RLR6+3ZuXkQmhf3DrI+UOfzCOZhpR6/Apl10voTawIiKcR/PqtO/JNRnn6K/VbuWhrpi
-         FdvdhwhMAs1F6E28K0MXK29rsbyVGLIgsv/AcOvDxKDu7eaMJKphLZzQfic+n+98/cuS
-         /vcGhqOjNozgOxYPgLU1+cgYbcI/ewzYsaF85dJyprMvP/dlk277qKm9vytz/Dce90zz
-         0MvhHtLpeCnGbRiPZXnkVT5G+Zps0U96SiS77svePASu5KeAteqlzRHnxNVUEZCTVRVG
-         I03A==
-X-Forwarded-Encrypted: i=1; AL+hErGcz8AR77Uq5KiKnRqtowZbt8TQRtstrxRKAYXoe38gmDPc1x7snDeeIA/3MSX7exJPb1MThihbYBNnXAU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGhMxyYDh2Ysa1eu2v7EgPeiVy9ix8r/m4xAdrSB7RIUc4P2rql
-	Utd18/bQZJBDQYNfiBqKhIv8KbdEzS4Y/SW7PdXlGrs/GD0adWRQHDE6
-X-Gm-Gg: AZFdTZdq6F1edHYFp3K0Mj5UrFDJK29h1WZ2p/Bhb1vwqUZy7PMVM4QcFlgwY391s0y
-	ZH3f+yk2p1jd4wQl6JYhffW01Woa9hKH8IonUxMq8rJ+woRnUDFHr1cDDElHp0iWfo8IH9SVY2m
-	n0u7TQ9oiI+hHKubPNHx8P3MOC8+MrcXjFmqBZtqC+XUMIoxF478VG2mXGXxQ5ch4G9LXlFyhg0
-	7ar407BAVtdy8hQWp1M9aIdv/9BH/M28e02hvP8X6PfxDSsDg4jgyrIMptmVrwYbMOhm1wlabYI
-	anspJhnrIfH0g75h1VOGiccTfhXWbNkil0Sx9H2T7QYnYf/IQ8QxBPUcW/fMc5HTYvdDXBVYZrH
-	XodL5bit0QUYT388VJ/PSbMF+TGcp2TEYB5Sp6+dlZdxuD6QA3ZWcGTFSJKrMHnOwZNwMeE6z9d
-	iQ+4/Pf0PQCXjdCGg8AwUGTAXYXftLx42m11b35ViaFDKHNoRjuKrmub6dJ6khfugjhIEk7tDGH
-	GzdMcFtk+IaduWyv/HiH8mTDhzTSRB/H0F+3d4+/EFMwUXCigqJpyYDTdSkl1XzMs/D1RmjdVU/
-	0mI7lqOjDNscQc2KYn5H2hQSnkpLEDVg42AECxCDQDev+UohXWo2jo8wW2NmUx/aqGF07WnOctN
-	xkySWnzeRHUlUS1LnweEnwZno6uCPdxBVvw==
-X-Received: by 2002:a05:7023:c9e2:10b0:189:d6bf:7eaa with SMTP id a92af1059eb24-1c9b6b6c44dmr22655578c88.16.1798647039583;
-        Wed, 30 Dec 2026 08:10:39 -0800 (PST)
-Received: from theseus.tailc17344.ts.net ([2803:9800:98cd:8e7c:2322:11a5:6153:a2f8])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c49572fea9sm90079854c88.4.2026.12.30.08.10.37
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Y23/7JjnY7Drct0m+09XLrRPpH+nJprZI2w19sDZzzA=;
+        b=VhwjVGKLP9qUqJyIn2PO+tQYKph2UC2PWUjJM4ouypS5FlDTnyaAve3NLtqPivOnbA
+         I92IkFlnoBIhahKi4oNNV85VGMgphdzfvka3zrCf2g4MA5vfp7niHSrdkEX7al92VWIz
+         nMXiTnZYQq/u88YoWGeXd1T6C8Qe5qa5eJh47FE8zryPheJgT23qDLOdPP2nhlSRNWL8
+         rkJsicyiHKBzwS0/gngD++K/cx1vf7cvyfw/4GcvhfRjSokJW0UB5Ydaspioy5DYfKU5
+         mcKUjrBjaXFaTuE38DxS2+8RTh56ej/L1ZX4WS4Xk3TW2v4Li/0lpKoF0XOcItGCm0o+
+         hUzQ==
+X-Forwarded-Encrypted: i=1; AL+hErFtKdo2SOr12UlOPqAmsUkQwziCjqeM9Hrfh6NgxVEARqAQ+n4VA5kdlG5GjCLlccdsBsEqEHUku6yVYDA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHbzJIPJT7JRN2h0D2eJJXBkkqcyn7QDTWBvMvJm/q1SxGFWl85
+	l3nNfuKfjpaxiiB4JfyBXYEwR8aX9le6OqtRHEF+eT8tXXDBHTwxKfgC
+X-Gm-Gg: AZFdTZd9mXPlQXUEcCE6tV4QuQM3m4IMmYHuJ6A6PtLFEEf4DK+CZQgfEPCg2/pH1og
+	Mv2fmqY+GhA5FoongDOpli3zyjATdRcR9sDzxyG7Q+OaOpV+fbW+7AgfvlBs8xos6XHNHL41+ms
+	goPngMYz3Q+37k57grK4WN37vJemVHDByC5QgQ7hcSE3ts9qdHCwSMn78q7c0k0p1OnNzdlQhQP
+	CO3tE9UtFRs8Vu9HtN5dTHVv9//NG/Xg050Xp2mMIOLrdeyvIT9H4jFEULELBTN1DHMF+j+NUVe
+	9FhJwpEBhbiqBN6/S6vsv2ra78FFEJeqzjLYN28TDH/hxTbyeWHe7stT+zyyMFY/ARcwCPBGkFB
+	Jz/WzXFX3aZ6mKynvGoCtegSM9zwWU4eAUdZuSaiU8nf++WQoXe+PPsCNavZJ8RviBNK2FIWtK8
+	uW9bVoa9orfxlbrpAnOysTCvEiSlRwN0FK7Hhfusi2Y9wUF7qKP6rwGgAqPP0ozBJS1WF2HPE0h
+	i7VRF71o157XEE8XM3mvQtiiecFwzrPoMsuwAxDe+2iwkMnukD9vR4jrSvXqDg5jqYHnmXtCj3r
+	KCFa3889uDM1KmJnB6bjWROpatbwyOGgiALwROzXrxeRjQ019LblcZYcZ9opO+VxnO1njokwo4j
+	Zm+fsfAh1W0s2w/mr5mw3S45Kt1k6z6PP5O1G5UP/mMvjXa7dZD4FbV75VXwbOKadeqf2ileEXK
+	+P
+X-Received: by 2002:a05:600c:a00c:b0:4bd:97e8:ff39 with SMTP id 5b1f17b1804b1-4bdcf8b88bfmr431489235e9.27.1798647040008;
+        Wed, 30 Dec 2026 08:10:40 -0800 (PST)
+Received: from kali ([95.86.72.2])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efc12e8f12sm65682924f8f.37.2026.12.30.08.10.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 30 Dec 2026 08:10:39 -0800 (PST)
-From: Franco Biasin <franconbiasin@gmail.com>
-To: Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Hikmah Gumelar <hikmahgumelar@gmail.com>,
-	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-	linux-media@vger.kernel.org,
-	devicetree@vger.kernel.org,
+From: Naveh Medalion <naveh.me123@gmail.com>
+To: krzk@kernel.org,
+	kuba@kernel.org,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	horms@kernel.org
+Cc: netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Franco Biasin <franconbiasin@gmail.com>
-Subject: [PATCH v2 1/2] dt-bindings: media: i2c: Add OmniVision OV12A10
-Date: Wed, 30 Dec 2026 13:09:58 -0300
-Message-ID: <20261230160959.4030891-2-franconbiasin@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261230160959.4030891-1-franconbiasin@gmail.com>
-References: <20261230160959.4030891-1-franconbiasin@gmail.com>
+	lkp@intel.com,
+	syzbot+c2d417f06523d8133c6a@syzkaller.appspotmail.com,
+	Naveh Medalion <naveh.me123@gmail.com>
+Subject: [PATCH net v8] nfc: nci: stop queuing work when unregistering device
+Date: Wed, 30 Dec 2026 18:10:02 +0200
+Message-ID: <20261230161002.46874-1-naveh.me123@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,163 +106,129 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a devicetree binding for the OmniVision OV12A10, a 12 megapixel
-1/2.8" colour CMOS image sensor with a 4096x3072 active array. It is
-controlled over SCCB and outputs 10-bit RAW Bayer data over a 4-lane
-MIPI CSI-2 D-PHY interface. It is used as the rear camera of the Xiaomi
-Mi A2 Lite (daisy).
+syzbot hit a "pwq busy" warning in destroy_workqueue() when removing an
+NCI device in nci_unregister_device().
 
-The sensor needs an external clock and three supplies: analogue (AVDD),
-digital I/O (DOVDD) and digital core (DVDD). It has two active low
-control pads, XSHUTDOWN and the PWDNB power-down input. Either can be
-driven by a GPIO or tied high by the board, so the reset and powerdown
-GPIOs are both optional. The Mi A2 Lite drives XSHUTDOWN from a GPIO and
-ties PWDNB high.
+After commit 4527025d440c ("nfc: nci: fix circular locking dependency in
+nci_close_device"), concurrent callers in nci_send_cmd(), nci_send_data(),
+nci_recv_frame(), nci_rsp_packet(), nci_core_conn_credits_ntf_packet(),
+nci_hci_data_received_cb(), or expiring cmd_timer/data_timer can race
+with destroy_workqueue() and insert new work after drain_workqueue()
+completes, triggering the pwq_busy() warning. In addition, nci_cmd_work()
+and nci_tx_work() running during teardown can re-arm cmd_timer and
+data_timer, leaving pending timers when nci_free_device() frees ndev.
 
-Signed-off-by: Franco Biasin <franconbiasin@gmail.com>
+Use timer_shutdown_sync() on cmd_timer and data_timer and
+disable_work_sync() on rx_work, hci_dev->msg_rx_work, cmd_work, and
+tx_work in nci_unregister_device() after nci_close_device() completes.
+This permanently prevents any further timer re-arming or work queuing
+without touching the workqueues. Purge any remaining skbs from the
+queues and wake up any late request waiter with nci_req_cancel() before
+destroying the workqueues, and purge the queues again in
+nci_hci_deallocate() and nci_free_device().
+
+Reported-by: syzbot+c2d417f06523d8133c6a@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=c2d417f06523d8133c6a
+Fixes: 4527025d440c ("nfc: nci: fix circular locking dependency in nci_close_device")
+Signed-off-by: Naveh Medalion <naveh.me123@gmail.com>
 ---
- .../bindings/media/i2c/ovti,ov12a10.yaml      | 114 ++++++++++++++++++
- MAINTAINERS                                   |   6 +
- 2 files changed, 120 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/media/i2c/ovti,ov12a10.yaml
+Changes in v8:
+- Replace the NCI_DESTROYING flag and per-callsite spinlock checks with
+  timer_shutdown_sync() and disable_work_sync() in nci_unregister_device(),
+  cancel any late request waiter via nci_req_cancel(), and purge any
+  late-queued skbs in nci_unregister_device(), nci_hci_deallocate(), and
+  nci_free_device().
 
-diff --git a/Documentation/devicetree/bindings/media/i2c/ovti,ov12a10.yaml b/Documentation/devicetree/bindings/media/i2c/ovti,ov12a10.yaml
-new file mode 100644
-index 000000000000..df9d229c73e5
---- /dev/null
-+++ b/Documentation/devicetree/bindings/media/i2c/ovti,ov12a10.yaml
-@@ -0,0 +1,114 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/media/i2c/ovti,ov12a10.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+Changes in v7:
+- Avoid nesting tx_q.lock inside cmd_q.lock in nci_unregister_device() to
+  prevent lockdep recursive locking warnings across sk_buff_head queues.
+- Guard queuing rx_work in nci_recv_frame() and nci_data_timer() under
+  ndev->rx_q.lock, and guard scheduling hci_dev->msg_rx_work under
+  ndev->hci_dev->msg_rx_queue.lock in nci_hci_data_received_cb().
+- Synchronously cancel rx_work and hci_dev->msg_rx_work and purge all
+  remaining skb queues in nci_unregister_device().
+
+Changes in v6:
+- Check NCI_DESTROYING under ndev->tx_q.lock before updating cur_conn_id
+  and enqueuing skbs in nci_send_data() and nci_queue_tx_data_frags(),
+  freeing the skb(s) and returning -ENODEV on teardown.
+
+Changes in v5:
+- Guard the data path (nci_send_data(), nci_core_conn_credits_ntf_packet(),
+  nci_data_timer(), and nci_tx_work()) with NCI_DESTROYING under
+  ndev->tx_q.lock, and cancel/purge data_timer, tx_work, and tx_q in
+  nci_unregister_device().
+- Fix whitespace and blank line formatting issues in core.c and rsp.c.
+- Fix Closes: URL and sender name consistency.
+
+Changes in v4:
+- Fix indentation of nci_send_frame() in nci_cmd_work().
+
+Changes in v3:
+- Replace early NCI_UNREG/NCI_UP checks with a dedicated NCI_DESTROYING
+  flag serialized under ndev->cmd_q.lock after nci_close_device(), so
+  nfcmrvl firmware downloads and device reset during close are not blocked.
+- Also guard queuing cmd_work in nci_rsp_packet() and re-arming cmd_timer
+  in nci_cmd_work() under ndev->cmd_q.lock.
+- Purge ndev->cmd_q after cancel_work_sync() in nci_unregister_device() to
+  avoid leaking queued command skbs.
+---
+ net/nfc/nci/core.c | 20 ++++++++++++++++++++
+ net/nfc/nci/hci.c  |  4 ++++
+ 2 files changed, 24 insertions(+)
+
+diff --git a/net/nfc/nci/core.c b/net/nfc/nci/core.c
+index 73e3a9647..f9dbfdbfb 100644
+--- a/net/nfc/nci/core.c
++++ b/net/nfc/nci/core.c
+@@ -1233,6 +1233,10 @@ EXPORT_SYMBOL(nci_allocate_device);
+  */
+ void nci_free_device(struct nci_dev *ndev)
+ {
++	skb_queue_purge(&ndev->cmd_q);
++	skb_queue_purge(&ndev->tx_q);
++	skb_queue_purge(&ndev->rx_q);
 +
-+title: OmniVision OV12A10 Image Sensor
-+
-+description:
-+  OmniVision OV12A10 is a 12 megapixel colour CMOS image sensor with a
-+  4096x3072 active array. It is controlled over the serial camera control
-+  bus (SCCB) and outputs 10-bit RAW Bayer data over a four-lane MIPI CSI-2
-+  D-PHY interface.
-+
-+maintainers:
-+  - Franco Biasin <franconbiasin@gmail.com>
-+
-+allOf:
-+  - $ref: /schemas/media/video-interface-devices.yaml#
-+
-+properties:
-+  compatible:
-+    const: ovti,ov12a10
-+
-+  reg:
-+    maxItems: 1
-+
-+  clocks:
-+    description: XVCLK input clock.
-+    maxItems: 1
-+
-+  reset-gpios:
-+    description: Active low GPIO connected to the XSHUTDOWN pad of the sensor.
-+    maxItems: 1
-+
-+  powerdown-gpios:
-+    description: Active low GPIO connected to the PWDNB pad of the sensor.
-+    maxItems: 1
-+
-+  avdd-supply:
-+    description: Analogue voltage supply, 2.8 volts.
-+
-+  dovdd-supply:
-+    description: Digital I/O voltage supply, 1.8 volts.
-+
-+  dvdd-supply:
-+    description: Digital core voltage supply, 1.2 volts.
-+
-+  port:
-+    $ref: /schemas/graph.yaml#/$defs/port-base
-+    additionalProperties: false
-+
-+    properties:
-+      endpoint:
-+        $ref: /schemas/media/video-interfaces.yaml#
-+        unevaluatedProperties: false
-+
-+        properties:
-+          data-lanes:
-+            items:
-+              - const: 1
-+              - const: 2
-+              - const: 3
-+              - const: 4
-+
-+        required:
-+          - data-lanes
-+          - link-frequencies
-+
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - avdd-supply
-+  - dovdd-supply
-+  - dvdd-supply
-+  - port
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/gpio/gpio.h>
-+    #include <dt-bindings/media/video-interface-devices.h>
-+
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        camera@10 {
-+            compatible = "ovti,ov12a10";
-+            reg = <0x10>;
-+            clocks = <&camera_clk 0>;
-+            assigned-clocks = <&camera_clk 0>;
-+            assigned-clock-rates = <24000000>;
-+            reset-gpios = <&gpio1 33 GPIO_ACTIVE_LOW>;
-+            powerdown-gpios = <&gpio1 39 GPIO_ACTIVE_LOW>;
-+            avdd-supply = <&vreg_2p8>;
-+            dovdd-supply = <&vreg_1p8>;
-+            dvdd-supply = <&vreg_1p2>;
-+            orientation = <MEDIA_ORIENTATION_BACK>;
-+            rotation = <270>;
-+            lens-focus = <&vcm>;
-+
-+            port {
-+                endpoint {
-+                    data-lanes = <1 2 3 4>;
-+                    link-frequencies = /bits/ 64 <560000000>;
-+                    remote-endpoint = <&csiphy0_ep>;
-+                };
-+            };
-+        };
-+    };
-+...
-diff --git a/MAINTAINERS b/MAINTAINERS
-index ba4249428e52..21cde5f4f49d 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -20689,6 +20689,12 @@ S:	Maintained
- F:	drivers/media/i2c/ov08x40.c
- F:	Documentation/devicetree/bindings/media/i2c/ovti,ov08x40.yaml
+ 	nfc_free_device(ndev->nfc_dev);
+ 	nci_hci_deallocate(ndev);
  
-+OMNIVISION OV12A10 SENSOR DRIVER
-+M:	Franco Biasin <franconbiasin@gmail.com>
-+L:	linux-media@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/media/i2c/ovti,ov12a10.yaml
+@@ -1329,6 +1333,22 @@ void nci_unregister_device(struct nci_dev *ndev)
+ 
+ 	nci_close_device(ndev);
+ 
++	timer_shutdown_sync(&ndev->cmd_timer);
++	timer_shutdown_sync(&ndev->data_timer);
++	disable_work_sync(&ndev->rx_work);
++	if (ndev->hci_dev) {
++		disable_work_sync(&ndev->hci_dev->msg_rx_work);
++		skb_queue_purge(&ndev->hci_dev->msg_rx_queue);
++		skb_queue_purge(&ndev->hci_dev->rx_hcp_frags);
++	}
++	disable_work_sync(&ndev->cmd_work);
++	disable_work_sync(&ndev->tx_work);
 +
- OMNIVISION OV13858 SENSOR DRIVER
- M:	Sakari Ailus <sakari.ailus@linux.intel.com>
- L:	linux-media@vger.kernel.org
++	skb_queue_purge(&ndev->cmd_q);
++	skb_queue_purge(&ndev->tx_q);
++	skb_queue_purge(&ndev->rx_q);
++	nci_req_cancel(ndev, -ENODEV);
++
+ 	destroy_workqueue(ndev->cmd_wq);
+ 	destroy_workqueue(ndev->rx_wq);
+ 	destroy_workqueue(ndev->tx_wq);
+diff --git a/net/nfc/nci/hci.c b/net/nfc/nci/hci.c
+index c03e8a0bd..bba546f31 100644
+--- a/net/nfc/nci/hci.c
++++ b/net/nfc/nci/hci.c
+@@ -801,5 +801,9 @@ struct nci_hci_dev *nci_hci_allocate(struct nci_dev *ndev)
+ 
+ void nci_hci_deallocate(struct nci_dev *ndev)
+ {
++	if (ndev->hci_dev) {
++		skb_queue_purge(&ndev->hci_dev->msg_rx_queue);
++		skb_queue_purge(&ndev->hci_dev->rx_hcp_frags);
++	}
+ 	kfree(ndev->hci_dev);
+ }
 -- 
-2.56.1
+2.53.0
 
