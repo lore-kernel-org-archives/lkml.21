@@ -1,79 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798604086;
-	b=nauR//h32w2FKpeDkLjSh1paT7ccBcEp4dPR/7mbYoyuZ6vv/ZLQOIyALD7i8iS3Q+3e
-	 zP7Klz51yvIBgtagKoaWMLYcWldMeB3k+7uzpLHTmrJl/n9AXIVLxzo5uJCVbUBha8qSS
-	 mL4zCemB2SY4hCDNcXRM0QjAU3u7QaH9S0fTsFUmGrM7yP5m0/blTQ4GBXflhUwWw5GKx
-	 qJnSG8xrEYQhsD68aZZrU+8WnZqQbC6oCQ0pfV6X08cph2I6DMfOVHK53rjFLZREjOdvp
-	 tL7c6n1YaeZvyhhppws+/SIbjkvIbR3/0fnnKH1mek6HKGwgGujIvagP5g7RXWa9b9A==
+	t=1798604190;
+	b=D20pg1klfzaBDbIWK4ANjSPtUjNuHsfdycE4W5DJ8Iwj7jgI5MNkMbHCpdCE8+2DFYEz
+	 Mq1zpc8trl12gsT06uBc0N+DD5MybYBK08Wiob4DCtJGFVsI65ExhUZ14oHKt8UbBdNAy
+	 RCNpDa2SsnmPm6UeZIE70EcVDPNWinyC18qOT8+NWchokkMa+EYjyIx6eekph26FHoqOs
+	 dgZSpFpg8cKfXUOO9YFpFAX1T1SCX3FCRNe8QHbCscI6sMARl8nNqD1WA+ejbBxjDvdve
+	 IifbqNBqTQQZqHrAQYGe2xuw00ee+MIq1F91/2RL1tiL+5SEtmLefkzK3JilrXUhr1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798604086;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=oFtFo8LDj2pz56BqNmlHItQflv5La6UPgnA02ZTJH9w=;
-	b=J5XfTGyCVWMf5E+hx+8wD9rfjHFsTWhp5Zrtvp0b8uzH46V7gZjP1pBp6eczr75n/Y77
-	 oyxnAcakMF8RPORVP7b95JcPWH+yh9htZh3UX6PALxSVcfM8G3jT7BTDKlbjLUuUIbXY8
-	 Y/czM/al2+XbCMnJtoSGpQ9IEZtTIwUR9q6ZR908/K5awXd2VnDKwYbMYyOkeIaQf0JyI
-	 k4/uKk6heSqvlbtdrppkNTQqYqd1Q5Ut292jUGbNuXNhnjkVZmv1SY909OoYtQ8FKhE4W
-	 ft8u5rGVqZorBXEx4J3Sn7svYYhKIyTkscgOWPac/yQpQ6T2avA/BnuyFKRhhkD0q1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798604190;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Pz7N9W6ykOE47vrR2KpWfFAmp1nTT60O9jJL+rL7zT0=;
+	b=dfd3Jr9CjVeCEib6uq0Ma8KnihEil7Sk8knLE6X8e1TXYidJxEpHepD6lY4sRv+z/FHm
+	 uPxSUfQ1Wk2fP4QtkAU5r8h9IWrjAjmpmda9ASZktp5hwvYQ2MoxOgniL81nZC4ZVuOAs
+	 jMssfvmcF1Dhf9rjTAGP6RfZmDGj2TnvYSwXRvA/w6IWxgHautVeUaZRFtjrokFMERT+G
+	 kgTiEAJ8l/cjihl8aafGAY9JjozJaXBO4W89gNP32l2hGz0YFqPtXWdLYYXgtl8kkAZx0
+	 sji6y1RcMBVuFq2MGVzimu33J9SO0EUfRazEhF9eP6Ok4E8VKamAvYagrbXsNRQf7xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PejF9VD+;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pQGZvWc3;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C10D606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 04:14:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C10D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB3CB606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 04:16:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB3CB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PejF9VD+
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pQGZvWc3
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3bb815fec7bso2921629a91.2
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 20:16:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798604086; x=1830140086;
-  h=date:from:to:cc:subject:message-id;
-  bh=oFtFo8LDj2pz56BqNmlHItQflv5La6UPgnA02ZTJH9w=;
-  b=PejF9VD+pgA+RuzXTNOoQemAglbNyoIRpb9qDV3/Gyyi5SNS1wt9qCDq
-   LE9HMsGgCPGTjaEGIbaschMDEVj4WJ8ydxM+t0pzFnV+PbK+PxHdJLhJi
-   f9aytyu1Yc1OD1dgEW2sgLPnoW+AR+bO2b8P6413YuysjeM6vTRjmGh/7
-   roX8aT90rXW39Pba77OPUKP/2GJRoHvyoe7LGsc7IbVA8ByLcp6MR+2MV
-   SFBLhElc2HgQA7sIWmsaEddRvBVfaKDjlCWVW5yqhql8eCXK22sB5TSxB
-   uc4tfjQUnwcxEAszXMJQRgqNZsfIE52TmIPsIF5mxfXkzhgsPZDN7Zvp9
-   Q==;
-X-CSE-ConnectionGUID: zozgaD2AQcmVKvP3uqHEaQ==
-X-CSE-MsgGUID: rreAVeS2TnyQGGtA4iA1gA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7594565"
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="7594565"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 20:14:45 -0800
-X-CSE-ConnectionGUID: BSRKWWI7RQ+NHna0wJSssw==
-X-CSE-MsgGUID: Pm67EeSKT6a/Y1u3/9Gnww==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="20906229"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa009.fm.intel.com with ESMTP; 29 Dec 2026 20:14:44 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xil5E-000000004V3-3QVK;
-	Wed, 30 Dec 2026 04:14:40 +0000
-Date: Wed, 30 Dec 2026 05:13:42 +0100
-From: kernel test robot <lkp@intel.com>
-To: Karthik Poosa <karthik.poosa@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Soham Purkait <soham.purkait@intel.com>
-Subject: drivers/gpu/drm/xe/xe_hwmon.c:2091:1-20:
- xe_hwmon_get_pwm_from_pmt() asserts &hwmon->hwmon_lock is held but lacks
- __must_hold(&hwmon->hwmon_lock) or __must_hold_shared(&hwmon->hwmon_lock)
-Message-ID: <20261230050917.Ec1uOUEQ-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=gmail.com; s=20260707; t=1798604189; x=1799208989; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Pz7N9W6ykOE47vrR2KpWfFAmp1nTT60O9jJL+rL7zT0=;
+        b=pQGZvWc3ZmUB4zAzP32llvwHfGQoP1Gi1bCF9mzpGzDKSITuhbuBo4R6dzvSvTUWiC
+         QjpUR2Oms2KhFlQLFrSfLRySWQ2l8M7Wft/pya+C6y/6+GfE4yTrPWHtssdk2c6p9b+z
+         eYNh/S474wEiUX7cwa9U3yEQnGTXqEYGAzEFasBSko5sgelneJ18UAeitKys49j3X5Oq
+         exvAtCvV4yUeQr2vlIr9tGAqUSM0y0H9fcH+GTgMhqwkmIJyoxyiiQzeQac/Qmg5yjgL
+         C/bP2jSjn0kKJ8kPJ0xxR3ScGxc+9LERCqLDB7mXNDeh7RPmsiLb7GL3RDqQMIb+/K16
+         gJSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798604189; x=1799208989;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Pz7N9W6ykOE47vrR2KpWfFAmp1nTT60O9jJL+rL7zT0=;
+        b=AWho//RxJ1ABWIg5MK134BbREjlZ9tFf8FS8WYC2Z3/kN7Vq9RQFUSBcX5iVkihSuq
+         ZjQiEzWEthuiknGJQzzrT27mK0JPhiyZrGJ78KTN+F6IK4BxByYvgZxt3YSRf+PwArzP
+         IwXAJQ3F70YNHFSgmuIPXoFws6fm/02lsLrAScBQpISaexa0GkJvLaBUQmVSKxLR5+7z
+         vYIb9x60wMRtqieeqZ2w02EWfMyDemY+8f7DfpezbPbwNw8LLi5qkagLwWboWhMKtb4r
+         zagxO91XZEIM26M/rt/WVNXeL5IlzVYiIuB+hUazfLzkB0+ci/RY4kH5W+0Pxv5cWSN8
+         tMww==
+X-Forwarded-Encrypted: i=1; AL+hErFiJGkv7ez2k3PI9/iaP50pwS2j5RpygvHUMvcZu3GJurjmhHPzi6kVuvsIeFcOw8KDfuJ34w96A0WF2mw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHe0l0p9R2hpSqmpf154jFBc45n7Rb+RXc+JN+3a9L8LlPSR9hs
+	JfpkOOEeXmhc6+I/YtvfBLY16RWzM6y2JqaTV6MvIH1Dl8kfc206q/5M
+X-Gm-Gg: AZFdTZebICquYETZVQAy30O1NQLOuwIxYoLlDRCwoBMUNYqYOTDrKd/Y4yfHKaYCtYB
+	Kumc6LKXI7bw5BYMV0LKTqH1cQ3OEgzMJWykiaXFnCODJ4gF7BL/ZiDP2tqK9Jl9BElPL+PmKkG
+	8f4sV83lpk4ByMS+m+8oo+rSbucHZL+90lZwxcyWdrUwFdFWEK1ePAfcLNVE4LlMZxxbnyJMmWt
+	980p+7Wvb/9+WObTt99nvBn5DdOuaJAAToXYvm6eTHnshE6E8Sai/20zM1SrvaaFxzzGiYWANNW
+	6pARREE6a4PdlC7QOf9h8khJWHJhMc28cI0/q3vkROXHqm/59CumnBYuZHA+2d8PQ04YlOVyJms
+	wh2L3HZq4BKhEdwl+5pEZxnv2JMDuNkqI3NDOvEKbSr5lYqKBoJh9kUEHVvjxlp9YYM63U+CZvs
+	2YFLLEsdAtrtXsgeN/zSiSkoN+eHC4TrT2raIdvdCKpbqUpaSHhJtyjvg9fVz09wQ2MWiRd3UI5
+	rX/PsLrLLV52pmJWsWfqcCPj+hoW1dD/MUi7aYIOubnAZMQ6aHwzJbIWt38gu1ycnBKnK5k50Pr
+	eEO67FlUF9DLSauTZCmwCMVJG/Bfmsd2dLQO+EvXIJszSEshgHhY1LtEp4h/4exVVs5Fyj4pcYr
+	Ihbj0oh9geykMVFDGb8K4XG8OIwm0ld/gHY1sdl07Njw3nwwn9eHp8o3Cjw==
+X-Received: by 2002:a17:90b:39a4:b0:3bc:8d0a:ff57 with SMTP id 98e67ed59e1d1-3bc8d0b020fmr6822205a91.50.1798604189001;
+        Tue, 29 Dec 2026 20:16:29 -0800 (PST)
+Received: from localhost.localdomain ([71.18.96.12])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc95d30c93sm13754675a91.12.2026.12.29.20.16.26
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 29 Dec 2026 20:16:27 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: David Sterba <dsterba@suse.com>,
+	Chris Mason <mason@kernel.org>
+Cc: Qu Wenruo <wqu@suse.com>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	linux-btrfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <yifan.feng@bytedance.com>
+Subject: [PATCH v2] btrfs: accept a list of rescue options again
+Date: Tue, 29 Dec 2026 20:16:23 -0800
+Message-Id: <20261230041623.8100-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,80 +100,172 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   f69035c81d74357401522b7e4275fa6d7f482a85
-commit: 2e62fd3fa53bc3e17faef3dae41eaf99a046226a drm/xe/hwmon: Expose pwm[1-3]
-date:   4 weeks ago
-config: parisc-randconfig-r2108-20261229 (https://download.01.org/0day-ci/archive/20261230/20261230050917.Ec1uOUEQ-lkp@intel.com/config)
-compiler: hppa-linux-gcc (GCC) 8.5.0
+From: Yifan Feng <yifan.feng@bytedance.com>
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 2e62fd3fa53b ("drm/xe/hwmon: Expose pwm[1-3]")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261230050917.Ec1uOUEQ-lkp@intel.com/
+The rescue options were added as a colon separated list, but a value
+with more than one name has been refused since the switch to the new
+mount API:
 
-cocci warnings: (new ones prefixed by >>)
-   drivers/gpu/drm/xe/xe_hwmon.c:2044:1-20: xe_hwmon_get_stock_table_pwm() asserts &hwmon->hwmon_lock is held but lacks __must_hold(&hwmon->hwmon_lock) or __must_hold_shared(&hwmon->hwmon_lock)
->> drivers/gpu/drm/xe/xe_hwmon.c:2091:1-20: xe_hwmon_get_pwm_from_pmt() asserts &hwmon->hwmon_lock is held but lacks __must_hold(&hwmon->hwmon_lock) or __must_hold_shared(&hwmon->hwmon_lock)
+  # mount -o ro,rescue=nologreplay:ignorebadroots /dev/vda /mnt
+  mount: /mnt: wrong fs type, bad option, bad superblock on /dev/vda, ...
+  # dmesg | tail -1
+  btrfs: Bad value for 'rescue'
 
-vim +2091 drivers/gpu/drm/xe/xe_hwmon.c
+fsparam_enum() matches the whole value against the table of single
+option names.
 
-  2076	
-  2077	/**
-  2078	 * xe_hwmon_get_pwm_from_pmt - Read active fan PWM from PMT telemetry
-  2079	 * @hwmon: hwmon instance, with hwmon_lock held and runtime PM active
-  2080	 * @channel: fan channel
-  2081	 * @val: raw PWM percentage returned by PMT
-  2082	 *
-  2083	 * Return: 0 on success, or a negative error code.
-  2084	 */
-  2085	static int xe_hwmon_get_pwm_from_pmt(struct xe_hwmon *hwmon, int channel, long *val)
-  2086	{
-  2087		u64 pmt_val;
-  2088		u32 guid, pwm;
-  2089		int ret;
-  2090	
-> 2091		lockdep_assert_held(&hwmon->hwmon_lock);
-  2092	
-  2093		if (hwmon->xe->info.platform != XE_BATTLEMAGE)
-  2094			return -EOPNOTSUPP;
-  2095	
-  2096		ret = xe_vsec_get_guid(hwmon->xe, &guid);
-  2097		if (ret) {
-  2098			xe_warn(hwmon->xe, "failed to read pwm, PMT unavailable: %d\n", ret);
-  2099			return ret;
-  2100		}
-  2101	
-  2102		ret = xe_pmt_telem_read(hwmon->xe->drm.dev, guid, &pmt_val,
-  2103					BMG_FAN_PWM_PMT_OFFSET, sizeof(pmt_val));
-  2104		if (ret != sizeof(pmt_val)) {
-  2105			xe_warn(hwmon->xe, "pwm read from PMT failed: %d\n", ret);
-  2106			return ret < 0 ? ret : -EIO;
-  2107		}
-  2108	
-  2109		switch (channel) {
-  2110		case FAN_1:
-  2111			pwm = REG_FIELD_GET64(BMG_FAN1_PWM, pmt_val);
-  2112			break;
-  2113		case FAN_2:
-  2114			pwm = REG_FIELD_GET64(BMG_FAN2_PWM, pmt_val);
-  2115			break;
-  2116		case FAN_3:
-  2117			pwm = REG_FIELD_GET64(BMG_FAN3_PWM, pmt_val);
-  2118			break;
-  2119		default:
-  2120			return -EOPNOTSUPP;
-  2121		}
-  2122	
-  2123		xe_dbg(hwmon->xe, "fan %d: active pwm from PMT: %u\n", channel, pwm);
-  2124	
-  2125		*val = pwm;
-  2126		return 0;
-  2127	}
-  2128	
+btrfs_show_options() still prints the list, so a mount with several
+rescue options cannot be remounted either, because mount(8) passes
+every printed option back:
 
+  # mount -o ro,rescue=nologreplay,rescue=ignorebadroots /dev/vda /mnt
+  # grep -o 'rescue=[^,]*' /proc/mounts
+  rescue=nologreplay:ignorebadroots
+  # mount -o remount,ro /mnt
+  mount: /mnt: mount point not mounted or bad option.
+
+rescue=all prints six names, so the same happens to every mount made
+with it.
+
+Take the value as a string and look up each name of the list, as the
+option did before the conversion.
+
+Fixes: ad21f15b0f79 ("btrfs: switch to the new mount API")
+Signed-off-by: Yifan Feng <yifan.feng@bytedance.com>
+---
+v2: set the options directly in ctx; the two local variables of v1 are
+    gone (Qu Wenruo). A caller of fsconfig() that ignores the error of a
+    refused list keeps the names in front of the unknown one, as
+    discussed under v1.
+v1: https://lore.kernel.org/r/20261229215216.53298-1-evanfengff@gmail.com
+
+Tested in QEMU on x86-64 and arm64 with util-linux mount(8): the lists
+mount and the remounts work. Found and written with the help of an AI
+coding assistant.
+
+ fs/btrfs/super.c | 95 +++++++++++++++++++++++++++---------------------
+ 1 file changed, 53 insertions(+), 42 deletions(-)
+
+diff --git a/fs/btrfs/super.c b/fs/btrfs/super.c
+index b424cc836bd4..3bbb42ee76b3 100644
+--- a/fs/btrfs/super.c
++++ b/fs/btrfs/super.c
+@@ -256,7 +256,7 @@ static const struct fs_parameter_spec btrfs_fs_parameters[] = {
+ 	fsparam_flag("user_subvol_rm_allowed", Opt_user_subvol_rm_allowed),
+ 
+ 	/* Rescue options. */
+-	fsparam_enum("rescue", Opt_rescue, btrfs_parameter_rescue),
++	fsparam_string("rescue", Opt_rescue),
+ 	/* For compatibility only, alias for "rescue=nologreplay". */
+ 	fsparam_flag("norecovery", Opt_norecovery),
+ 
+@@ -590,49 +590,60 @@ static int btrfs_parse_param(struct fs_context *fc, struct fs_parameter *param)
+ 		if (ctx->commit_interval == 0)
+ 			ctx->commit_interval = BTRFS_DEFAULT_COMMIT_INTERVAL;
+ 		break;
+-	case Opt_rescue:
+-		switch (result.uint_32) {
+-		case Opt_rescue_usebackuproot:
+-			btrfs_set_opt(ctx->mount_opt, USEBACKUPROOT);
+-			ctx->use_backup_slot = 1;
+-			break;
+-		case Opt_rescue_usebackup_slot_0:
+-		case Opt_rescue_usebackup_slot_1:
+-		case Opt_rescue_usebackup_slot_2:
+-		case Opt_rescue_usebackup_slot_3:
+-			btrfs_set_opt(ctx->mount_opt, USEBACKUPROOT);
+-			ctx->use_backup_slot = result.uint_32 - Opt_rescue_usebackup_slot_0;
+-			break;
+-		case Opt_rescue_nologreplay:
+-			btrfs_set_opt(ctx->mount_opt, NOLOGREPLAY);
+-			break;
+-		case Opt_rescue_ignorebadroots:
+-			btrfs_set_opt(ctx->mount_opt, IGNOREBADROOTS);
+-			break;
+-		case Opt_rescue_ignoredatacsums:
+-			btrfs_set_opt(ctx->mount_opt, IGNOREDATACSUMS);
+-			break;
+-		case Opt_rescue_ignoremetacsums:
+-			btrfs_set_opt(ctx->mount_opt, IGNOREMETACSUMS);
+-			break;
+-		case Opt_rescue_ignoresuperflags:
+-			btrfs_set_opt(ctx->mount_opt, IGNORESUPERFLAGS);
+-			break;
+-		case Opt_rescue_parameter_all:
+-			btrfs_set_opt(ctx->mount_opt, IGNOREDATACSUMS);
+-			btrfs_set_opt(ctx->mount_opt, IGNOREMETACSUMS);
+-			btrfs_set_opt(ctx->mount_opt, IGNORESUPERFLAGS);
+-			btrfs_set_opt(ctx->mount_opt, IGNOREBADROOTS);
+-			btrfs_set_opt(ctx->mount_opt, NOLOGREPLAY);
+-			btrfs_set_opt(ctx->mount_opt, USEBACKUPROOT);
+-			ctx->use_backup_slot = 1;
+-			break;
+-		default:
+-			btrfs_info(NULL, "unrecognized rescue option '%s'",
+-				   param->key);
+-			return -EINVAL;
++	case Opt_rescue: {
++		char *opts = param->string;
++		char *p;
++
++		while ((p = strsep(&opts, ":")) != NULL) {
++			int token;
++
++			if (!*p)
++				continue;
++			token = lookup_constant(btrfs_parameter_rescue, p, -1);
++			switch (token) {
++			case Opt_rescue_usebackuproot:
++				btrfs_set_opt(ctx->mount_opt, USEBACKUPROOT);
++				ctx->use_backup_slot = 1;
++				break;
++			case Opt_rescue_usebackup_slot_0:
++			case Opt_rescue_usebackup_slot_1:
++			case Opt_rescue_usebackup_slot_2:
++			case Opt_rescue_usebackup_slot_3:
++				btrfs_set_opt(ctx->mount_opt, USEBACKUPROOT);
++				ctx->use_backup_slot = token - Opt_rescue_usebackup_slot_0;
++				break;
++			case Opt_rescue_nologreplay:
++				btrfs_set_opt(ctx->mount_opt, NOLOGREPLAY);
++				break;
++			case Opt_rescue_ignorebadroots:
++				btrfs_set_opt(ctx->mount_opt, IGNOREBADROOTS);
++				break;
++			case Opt_rescue_ignoredatacsums:
++				btrfs_set_opt(ctx->mount_opt, IGNOREDATACSUMS);
++				break;
++			case Opt_rescue_ignoremetacsums:
++				btrfs_set_opt(ctx->mount_opt, IGNOREMETACSUMS);
++				break;
++			case Opt_rescue_ignoresuperflags:
++				btrfs_set_opt(ctx->mount_opt, IGNORESUPERFLAGS);
++				break;
++			case Opt_rescue_parameter_all:
++				btrfs_set_opt(ctx->mount_opt, IGNOREDATACSUMS);
++				btrfs_set_opt(ctx->mount_opt, IGNOREMETACSUMS);
++				btrfs_set_opt(ctx->mount_opt, IGNORESUPERFLAGS);
++				btrfs_set_opt(ctx->mount_opt, IGNOREBADROOTS);
++				btrfs_set_opt(ctx->mount_opt, NOLOGREPLAY);
++				btrfs_set_opt(ctx->mount_opt, USEBACKUPROOT);
++				ctx->use_backup_slot = 1;
++				break;
++			default:
++				btrfs_info(NULL, "unrecognized rescue option '%s'",
++					   p);
++				return -EINVAL;
++			}
+ 		}
+ 		break;
++	}
+ #ifdef CONFIG_BTRFS_DEBUG
+ 	case Opt_fragment:
+ 		switch (result.uint_32) {
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.39.3 (Apple Git-146)
+
