@@ -1,54 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.224.83.79
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798600902;
-	b=Ndx7z718DBx/7SvXUzizEYRxXbmbPCQId++hMBqIKK2Jkp1xgxW4eEa8y6OZUYbSgVSb
-	 xYUztfh51i6lFZyV3uD9JHajXuz24CGa5pPdFHC1IKmtYuEJ0yUlf99zt3KjLcY9Q+KEb
-	 DysyBF1yVxKrSXybu/AeXJlW2gIy6ErITPlxGfRlpON/berbpoITH98KAOw/098chn/WL
-	 qgm2IYx4XpSWkZG42MIyqhdXo4CBVV5OAWaCKgHeDUIIrQdC5loPLF2YpFIXbJJ98+FsR
-	 JhipNVQLaUdgUr30Iof6sEHcQezND6MY78gjwDOCmuZQbhE4hfpk0sWDhdVxvRegCaA==
+	t=1798600928;
+	b=FbuI6ZHujoeVvOaiWdTUHQUgtcuJSkIOKJWmewPJ6wfkCR4Iig01adbbUhPB+Tgihe3V
+	 6YW/XAkMvfi7gqiklAJYwY2zVARqbedKSj+2aF6gTFhACikrROnv1+9CQWojuH/+nw++H
+	 ib9BQOgEPLHS+5+VHS2fDhiInDbjkZjcnMb5cfD5uTx1svaBGw5UumO0chdbO5FgFcnCK
+	 TXIxK3U0e7Hipp0n5u8JGdllVTcilEXQ5UKwdLfe/R3kmP/gotEx+yUEBHtZuDyxDHYMJ
+	 9NTPipe6GTdWeEtwfCjdKa2zqIq5LzR3JlV1VtuwE06hiqbndOPN0mSiakhFYvnXCow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798600902;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=gtOIq1uoqggAB+oC4FQyoO9VDbKO3gq0xtv2zwg8ET8=;
-	b=lMEr2hA3lestz5lCOlBSYSLAua/X0l1Nq4JpszjIwlDGdO1bQN5hRj9avPsMVsRo+BSf
-	 V+WQ1QS5+ui116RIXel6XAN5OLjqraoQPMz7uvtC9XHn4FeH6Qg1xGsIOyDf4Cyvrjw8v
-	 U/NPBBRTZB13uWi7swRxs832cpFLpdaU0MFbBKH9ucXDTPbBQ5jrXS10ifBtgXm0F1kKz
-	 3jCgwZD4PalQKCbqdiRMw0WObPTI3QNVVrOfI7HpUUl424dleWStnngTx1E9ctJpaWkPa
-	 8PnX+SdC8zzhcoJo9Vb4OqxpHAztTIvAacUCF+byPyZyN/u4He5rxLX4akkZxGVvPRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798600928;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=wq866nTgCRh10/ESq+unN+O/BwJpv/DCX2uUmwjo+uM=;
+	b=HTdiKIex+V9u0oTdsUsfhZMqykxfeKnK6quBuQbM5NsLRq7wboAxJUFxQZM0PMUHG2QU
+	 yEDsUCyaZ+qpfEjttjDTtjenJcgT5b+ZsZF8PSy+pW94EpIhi/mPAPNEtWfu9mFhZi4Jw
+	 QRPGehIpybijTWHvYzc+hm1d5PrWEk+uflLqzSSWuGnAgxIb7K3s+P6YEJC7ZEO0TLbCA
+	 MUxp/uM/Ei9cOFW7fEWIZX/ywfdhe8OB+dI5+/P4MNvvh0bmevjEcFOUwul8EngqjLNkw
+	 55lvZvtxqSNFgWF9cMidYkRP3I1xDQ9HP7+bxxWjEHT1fZPi0mXOFJ5PLGKsarbCa9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.75
-Received: from mail-oa2-f11.google.com (mail-oa2-f11.google.com [74.125.231.75])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=fiO0th3l;
+	arc=none smtp.remote-ip=156.224.83.79
+Received: from mail-m8379.xmail.ntesmail.com (mail-m8379.xmail.ntesmail.com [156.224.83.79])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61E9F606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 03:21:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61E9F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oa2-f11.google.com with SMTP id 586e51a60fabf-462dec1c4c5so2980442fac.0
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 19:21:42 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798600901; x=1799205701;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gtOIq1uoqggAB+oC4FQyoO9VDbKO3gq0xtv2zwg8ET8=;
-        b=g7r004PEsMbMsiKEg5ejdizSALyNGL8HRMsbzIgVAgswx7HCzPk9m+1WNY4+NrYpis
-         uo6VxErQ0qd3l+2Q0uhN+G34PQqTzWjT4NzO6JMlqWfFUkA1QzFC50I3iCRxP2uvJCo9
-         W0F/WWr5IVddLnLjnDsghpi5vhJL8QBnE4UdeeetTZb9nz87V+Rnak8KTYMj03ZGDRVT
-         3n+/8L7TlzZ0wq0cLZ/Z8M6LXYp04y/akMN6ubp57Qd/xa5AHE1TRzqM1/+FO/OLl0T2
-         YviGsEH7lQULdJLOsjj3OvYUysFCTLaFACY00nqBoRFwe634lgee5PT0X7zbuD5BvGak
-         A7vg==
-X-Forwarded-Encrypted: i=1; AL+hErGDpGwmygjwDgbjdUEq78SJineKPgpU3oe+MSbf+W0+sUUUSh+zqEcMUtzE+67VYvmmS2KJ9SRWr4x5LHc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmA3LIECLd7WOiVQxn9cTETLiv7C665tQvJdHRDWuAtVEBhhc3
-	7oaKVbHJGWiJWcOCR2AhtIjJ63wleaUwYUS68UIDpGmHLfSbOMyF+pMz4BtLrX3RbTlSYLK7v1B
-	om8cEbOQtb+tBDz+yh5L8iXPqzfrbshNconvx2LBYvoEsGWh9nZ2d5i8aTXA=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88645606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 03:22:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88645606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=fiO0th3l
+Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 72ae41ffa;
+	Wed, 30 Dec 2026 11:21:54 +0800 (GMT+08:00)
+From: Damon Ding <damon.ding@rock-chips.com>
+To: Vinod Koul <vkoul@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Alexey Charkov <alchark@flipper.net>,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Sandy Huang <hjc@rock-chips.com>,
+	Algea Cao <algea.cao@rock-chips.com>,
+	linux-phy@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Damon Ding <damon.ding@rock-chips.com>
+Subject: [PATCH v1] phy: rockchip: samsung-hdptx: Support PLL as VOP clock source
+Date: Wed, 30 Dec 2026 11:21:50 +0800
+Message-Id: <20261230032150.316565-1-damon.ding@rock-chips.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,122 +64,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:c126:b0:583:79d7:838a with SMTP id
- 5614622812f47-5899a4979e8mr21904498b6e.9.1798600901460; Tue, 29 Dec 2026
- 19:21:41 -0800 (PST)
-Date: Tue, 29 Dec 2026 19:21:41 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b3478c5.00b9346b.be1cf.0770.GAE@google.com>
-Subject: [syzbot] [jfs?] KASAN: slab-use-after-free Read in diUpdatePMap
-From: syzbot <syzbot+e78517cafd28382f60f3@syzkaller.appspotmail.com>
-To: brauner@kernel.org, cel@kernel.org, dave.kleikamp@oracle.com, jack@suse.cz, 
-	jfs-discussion@lists.sourceforge.net, jlayton@kernel.org, 
-	linux-kernel@vger.kernel.org, shaggy@kernel.org, 
-	syzkaller-bugs@googlegroups.com, yun.zhou@windriver.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2c4f7f6ff03a8kunm02bef72d51b58
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTh4eVkkdThlNHUMaGRlPTVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=fiO0th3lbxVijToiJ+dtfQ5nAx7XA2IFxyINxq1A94PFs8/rJ4+omxY9rmwych35iQiraEIbL48BIM1sU+rbXUOxNTmVSIxV4nHvvMKeKA6bVtOj5BqVJ7xAlEHhKOrhZP6hrqHO0Qg1lUUnqgfU8/We7Z4vYKl3KXfrQfYdkc4=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=wq866nTgCRh10/ESq+unN+O/BwJpv/DCX2uUmwjo+uM=;
+	h=date:mime-version:subject:message-id:from;
 
-Hello,
+The HDPTX PHY PLL can be used as a clock source for RK3576/RK3588 VOP
+even when the HDMI/eDP controller is disabled and only the HDPTX PHY is
+enabled.
 
-syzbot found the following issue on:
+Extend the clock provider to accept the requested pixel clock in this
+case and ensure the PHY is runtime-resumed while its clock is prepared.
 
-HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=16c037bb580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=b3f1e1c92b3ef8ea
-dashboard link: https://syzkaller.appspot.com/bug?extid=e78517cafd28382f60f3
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=12eccfb5580000
-
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/d69a14993349/disk-a79543c1.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/1e5ad6b8b12d/vmlinux-a79543c1.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/58bcbfa0dea3/bzImage-a79543c1.xz
-mounted in repro: https://storage.googleapis.com/syzbot-assets/8b8a1746a0e9/mount_0.gz
-  fsck result: failed (log: https://syzkaller.appspot.com/x/fsck.log?x=15d9b66b580000)
-
-The issue was bisected by AI to:
-
-commit 3c778ec882084626ac915d6c6ec88aff87b82221
-Author: Yun Zhou <yun.zhou@windriver.com>
-Date:   Sun Nov 9 07:58:18 2025 +0000
-
-    jfs: fix corrupted list in dbUpdatePMap
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=86de4464-83a5-4c38-9a05-bc2fd83fddb8
-
-AI-generated root cause summary:
-JFS uses `mp->lsn != 0` and `tblk->lsn != 0` as the sentinel indicating that
-`mp->synclist` and `tblk->synclist` are linked on the log sync list, so all
-unlinking paths (`remove_from_logsync()`, `last_write_complete()`,
-`metapage_release_folio()`, `release_metapage()`, `__invalidate_metapages()`,
-and `txUnlock()`) skip list deletion when `lsn == 0`. However, `lmLogInit()`
-leaves `log->lsn == 0` when `log->no_integrity` is set (via the `nointegrity`
-mount option / `open_dummy_log()`), and `lmLog()` skips initializing `tblk->lsn`
-when `tlck` is NULL, `tlckBTROOT`, or has no `mp`, allowing transactions to
-reach `txUpdateMap()` with `tblk->lsn == 0`. `diUpdatePMap()` and
-`dbUpdatePMap()` (as well as `lmLog()` when `log->lsn == 0`) unconditionally
-link `&mp->synclist` onto `&tblk->synclist` (or `&log->synclist`) even when `lsn
-== 0`. As a result, the metapage is never unlinked before `free_metapage()`
-returns it to the `jfs_mp` slab cache, and `txUnlock()`/`txBegin()` leave
-`tblk->synclist.next` dangling at the freed metapage, causing a
-slab-use-after-free read of `next->prev` (offset `0x18`) in
-`__list_add_valid_or_report()` when `diUpdatePMap()` calls
-`list_add(&mp->synclist, &tblk->synclist)`.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=e78517cafd28382f60f3
-
-AI patch candidate, your feedback is welcome:
-jfs: fix lbmIODone UAF and prevent zero-LSN synclist links
-https://lore.kernel.org/all/8dc98254-c0db-4083-ae15-e3a8e24e2ee3@mail.kernel.org/T/
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+e78517cafd28382f60f3@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 3c778ec88208 ("jfs: fix corrupted list in dbUpdatePMap")
-
-==================================================================
-BUG: KASAN: slab-use-after-free in __list_add_valid_or_report+0x4e/0x130 lib/list_debug.c:29
-Read of size 8 at addr ffff88802eac3018 by task jfsCommit/138
-
-CPU: 1 UID: 0 PID: 138 Comm: jfsCommit Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_address_description+0x55/0x1e0 mm/kasan/report.c:378
- print_report+0x58/0x70 mm/kasan/report.c:482
- kasan_report+0x117/0x150 mm/kasan/report.c:595
- __list_add_valid_or_report+0x4e/0x130 lib/list_debug.c:29
- __list_add_valid include/linux/list.h:104 [inline]
- __list_add include/linux/list.h:169 [inline]
- list_add include/linux/list.h:192 [inline]
- diUpdatePMap+0x5c8/0xd70 fs/jfs/jfs_imap.c:2831
- txUpdateMap+0x808/0x9f0 fs/jfs/jfs_txnmgr.c:2358
- txLazyCommit fs/jfs/jfs_txnmgr.c:2734 [inline]
- jfs_lazycommit+0x3f3/0xa20 fs/jfs/jfs_txnmgr.c:2803
-
-
+Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+ .../phy/rockchip/phy-rockchip-samsung-hdptx.c | 29 ++++++++++++++++++-
+ 1 file changed, 28 insertions(+), 1 deletion(-)
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
+index 515646f9cb64..4fb4b5c34e72 100644
+--- a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
++++ b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
+@@ -422,6 +422,7 @@ struct rk_hdptx_phy {
+ 	/* clk provider */
+ 	struct clk_hw hw;
+ 	bool pll_config_dirty;
++	bool clk_only;
+ 
+ 	atomic_t usage_count;
+ 
+@@ -2138,6 +2139,8 @@ static int rk_hdptx_phy_configure(struct phy *phy, union phy_configure_opts *opt
+ 		if (ret) {
+ 			dev_err(hdptx->dev, "invalid hdmi params for phy configure\n");
+ 		} else {
++			hdptx->clk_only = false;
++
+ 			if (hdptx->hdmi_cfg.mode == PHY_HDMI_MODE_FRL &&
+ 			    opts->hdmi.frl.set_ffe_level) {
+ 				dev_dbg(hdptx->dev, "%s ffe_level=%u\n", __func__,
+@@ -2217,8 +2220,17 @@ static struct rk_hdptx_phy *to_rk_hdptx_phy(struct clk_hw *hw)
+ static int rk_hdptx_phy_clk_prepare(struct clk_hw *hw)
+ {
+ 	struct rk_hdptx_phy *hdptx = to_rk_hdptx_phy(hw);
++	int ret;
++
++	ret = pm_runtime_resume_and_get(hdptx->dev);
++	if (ret)
++		return ret;
++
++	ret = rk_hdptx_phy_consumer_get(hdptx);
++	if (ret)
++		pm_runtime_put_sync(hdptx->dev);
+ 
+-	return rk_hdptx_phy_consumer_get(hdptx);
++	return ret;
+ }
+ 
+ static void rk_hdptx_phy_clk_unprepare(struct clk_hw *hw)
+@@ -2226,6 +2238,7 @@ static void rk_hdptx_phy_clk_unprepare(struct clk_hw *hw)
+ 	struct rk_hdptx_phy *hdptx = to_rk_hdptx_phy(hw);
+ 
+ 	rk_hdptx_phy_consumer_put(hdptx, true);
++	pm_runtime_put_sync(hdptx->dev);
+ }
+ 
+ #define PLL_REF_CLK 24000000ULL
+@@ -2405,6 +2418,14 @@ static int rk_hdptx_phy_clk_determine_rate(struct clk_hw *hw,
+ {
+ 	struct rk_hdptx_phy *hdptx = to_rk_hdptx_phy(hw);
+ 
++	if (hdptx->clk_only || !hdptx->hdmi_cfg.rate) {
++		if (req->rate > HDMI20_MAX_RATE)
++			return -EINVAL;
++
++		hdptx->clk_only = true;
++		return 0;
++	}
++
+ 	/*
+ 	 * For uncommitted PLL configuration, invalidate the current clock rate
+ 	 * to ensure rk_hdptx_phy_clk_set_rate() will be always invoked.
+@@ -2428,6 +2449,12 @@ static int rk_hdptx_phy_clk_set_rate(struct clk_hw *hw, unsigned long rate,
+ {
+ 	struct rk_hdptx_phy *hdptx = to_rk_hdptx_phy(hw);
+ 
++	if (hdptx->clk_only) {
++		hdptx->hdmi_cfg.mode = PHY_HDMI_MODE_TMDS;
++		hdptx->hdmi_cfg.rate = rate;
++		hdptx->hdmi_cfg.bpc = 8;
++	}
++
+ 	/*
+ 	 * The link rate would be normally programmed in HW during
+ 	 * phy_ops.power_on() or clk_ops.prepare() callbacks, but it might
+-- 
+2.34.1
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
