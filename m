@@ -1,108 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798609866;
-	b=3m75P1OMSvYAmwkkbgmSNDjlvxfRghk9I7Mjrhm2qLsFkPAxBUsQgCwsBCCbTpSxWvx2
-	 ZAg2wPzGLWo7W0j/0mH7BLHeqteGR/1lia/zaqZUVk5pfFzcMnuEp29InET7cpGO7/6Mr
-	 Tz5bqnU85tdCTg9j9GP/jBicqZEz1CJRCtqpx5ctyrS5wTiAs0IKOTBOPqN8b0ap67OtP
-	 lVv33sYVKRi+1dKGG7jhxIRRxX3E5YNu59aFGXeCUluLCvlVR1j/OQV7AL0amay0cE0SQ
-	 eu3DNrhQbRi3BDS0tadrkyx1Njg75KWfwN+PNk9sKz07TYidByElkxNPvXLmU9bL3JQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798609866;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=gS6DCK7xGgZTlkAT9MusMpBxFZJNfE6I/vCsYYnS3gA=;
-	b=oZKnt8pXdtkEezyJhyewBD9eoynkbEGocmn5X3DXQRVKwtp6bjAT/Iuo2wUqEAvJlUvB
-	 /EvuaCXwgUQfdEjJFJ5dw2D1yh9KASQYighIpNlkUo27oIcyyqKZeLwPENns97+tzy1E+
-	 FKPeeZ+hXa+G3r7NgceM0ePjd13kod47HsWt8Ezvb9MYfV0xrhJDYWPKkS62p3lk9TFMc
-	 p4msQkunpPP9RVRN5VKdlCk6OtVvVQN+bn6Vw07xK8nw5fQ+t37MZzpVU9YTH6J7xe8OL
-	 EQdeKU7bVvTHecZSkHZjAAYflcrLzunRvAGqbQwhChoSmu9NPG71mqNpy14YW+mtw9g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pStWK4zq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798610020;
+	b=QupxdJKer65o7/6JRiQn1tVJ5Leg0zsSiQGssC6J1tOHVYHTR4qIk92h+wFArOsFaLyX
+	 N8D4d0GdpDhn5MsHQCab8qpQOtILyNZGba+mBclHQURn04kDAb9THpveHrztmEcC9S6Rm
+	 L3O9DqXP0PwwXeHjWnBg28aaYHCfAjs4z/WS8wseU62Y4ZVZqB/cqPwwr6kzFRtSCpQJ6
+	 6tVD2sZxKo2KzsknRkuaV67TVCJxidyaIEHYZf3CM/yAj3JMSCrg7LKRcz1eidIg09Ft3
+	 GvOFKFXLQYmlI8D6j+V42+wNcJMzoNrCIp/LUjDxjrXBoBT4dg0VCN7K7JWkb3/EQLA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798610020;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=rqpaZXVZwsOwwgBGP7FBqg4hM5ZIfcn3rdgz5UFNjSU=;
+	b=n9C1z3apJWSHVkdxmWCe7fG2AkDKOiaORmRvNAvzMilnyYtjLIRUUAEekab5MSrlDqDd
+	 mHw7HWkZgaAlLscGf537Tikz9B9xdferknr8ClvToZgZc+PaJjCBgBpWXZgFPcDGf7/ze
+	 JZ1bXw32e/Vb8NGaSIIyr4bWUYyQDJ+JpR6QXuaUmPxZu7x/lpXX2WkUmEyFIhptt5fCk
+	 K+xGIwdme+Akf2pJ8YVMSkgkQE0yyBliM97V2Bj2zXwLw6xtya/CtXL9kv1ikiPIXvrc/
+	 +vO7uMgDQmDIg3/PWHhuTr6tA2vw6hAV/GVIBhiqZBpD2bTZGj90daeqN+KKM8jStLQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=dbSiPv6W;
+	arc=none smtp.remote-ip=192.134.164.104
+Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC02606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 05:51:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EC02606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25E1D606A335
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 05:53:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25E1D606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pStWK4zq
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c59fa9b695aso968269766b.0
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 21:51:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798609865; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GcsIAjpzhtw9NmgZWYlDVv2f2TK8WnjanGEqHpkXi7JExzJrNJjtenZFnkmDNygV/J
-         848Sup1JD7Hq7Qyah1xuQTWskaVCq5bpxzHXeykIQNFCjs4GWhfo2qw0Ll69UqlA1Hh9
-         7WBWxFNVXveZilqyHbXpTmVpiJwLMxhcOcdMy5YoOTmJJQrSb8nh0sRfXAzqNdokzf5N
-         KJ5BHHshX5Rs1JhWu9Ms7Pbo6tf4zpiLzV1retAXY9cnK4mS+A/f6UmuTFBkSygx+Z8O
-         N6/CnGXXMviR+55jAGtbDgspuub5gICqIjHaoTCwhwmiOoJFvqo1TWGhx59ZDXGwlFvt
-         fbag==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:references
-         :in-reply-to:dkim-signature;
-        bh=gS6DCK7xGgZTlkAT9MusMpBxFZJNfE6I/vCsYYnS3gA=;
-        fh=huhbi26UIj72bm0uvbAydpMW/6suTDAFBLO3eUBsXxE=;
-        b=pioT6e+lwdv1Px3xJXR/FWvtYEihcXj/F6W8Z7KYWe3yR2zswGW9fg+uleFZbtkyij
-         j+FVTirTklG/xWgTTyIeumhX5uDfJUgV5ytHGio/3E8hbskJxq8p/p8KibMbW1WH48Fw
-         xG5pfNLdnbdBgmMdu8UUpcZZpa5qFfCeiBZ5KNBTEGQ8QgUsc8zW/KmjQ70YXFKOc23q
-         BcpyY1U26lwWjXa7/3ONi7cT8PHeNO+48KBlDketRqHevpNV95RqcH2zeTpgz9dtUrQD
-         dMf9+VjQvxp8dp8D4bBvJrRYJtC9Rl6QLNNmm6nPqTdBAcVgh17lvUn3PA4ywOWvjWXV
-         lfjw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=dbSiPv6W
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798609865; x=1799214665; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gS6DCK7xGgZTlkAT9MusMpBxFZJNfE6I/vCsYYnS3gA=;
-        b=pStWK4zqbQo0B0OLAgaZ9eFWZZkiP3fXFKq2j03S2HUEdcI9Z9gDp6awrQO/VPLNxO
-         kLudJjlqxhJu7jpjdkuUYyTxM7ZYm/XxH4RyZb1zg9xgS59K7Tynrtk/QQApUIUG8yb3
-         qXyAC58vGElja3hWg18AyGz7i7fYvdP0tiWFdqJkkUBlY5H51VDsVXJhKlAtpTqezLZn
-         y4cvBS+vgb2mYHVV88LrVWaH1seHw4ktPwVEdxivPvbMzrgW/OMEOfivKnXg0prHR26l
-         xo/aTaBAuZ/2yeUEaCtDZNqoZ7YRbT/rc+I5NGrYGX6bige8hlkVkBKvk70eZikpe4au
-         904w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798609865; x=1799214665;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=gS6DCK7xGgZTlkAT9MusMpBxFZJNfE6I/vCsYYnS3gA=;
-        b=eVSvTI/+RJapeZprTSN9/KnRc4wkYvqanqwQ7wb1226THcJ2U1frweLgmexVnVvfHJ
-         BfcTFAZSUIJUbvSRDWoO9gqTw1X9G07qWBzLzm7zDxly1mXcyKcI6LNHxpirIH+pFxDA
-         JsKS17u7EsSeKoXLPlka6lD2NtTrgDsZY33MsyPRUvJRE0pKgI7CpeTEL5diIGT7WJvY
-         lmeZ9WvZskCt5mMKs1B43B8zDh7ci9GZo+ZGE0R1n1RtXgXIFhQtepTfdjNzomJpl5eq
-         DUvr5a3VxN4C5p7ByxWLamfKNfuE3Z1jk2ORFOngQyGBzwO4pjSRvJIcvLUghzJ4o8U3
-         egkA==
-X-Forwarded-Encrypted: i=1; AL+hErHJlqC4Q7w/Rt0bmrv4SXZirtvt56cWZ0DKTRGTOX+qEginMrYeTKGH6MEcxnth3m0Jz85z69WE96QS5Rs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEnbyDZCc3E0MEYEm+bE42W3sEXxOitptUksJmN0ziXEhj6P0iZ
-	p4t7lKAgdP3w4fQ4SqB38aSQLsJ65c3sRhNnGfQ21zpIL0LgBUsu7LSGJ7Ceizaohy92Z27/W1K
-	FibBzouDrOrmW9fL5xjMFBPXPEeTEcvA=
-X-Gm-Gg: AZFdTZdIDlSE8tFWrhHQTidPJG3m2Kd7OOpi76COIRIxhTYNmExx4MFeNff1RFPSEG8
-	GurRw7QY8jr+8tdYyPvr4ZqhZRC7oCz/hqjF19seltPidLy2nt9eCgjQYXLXIwYBH7EHmBlhKbM
-	NEVxwSTrLA8uOH+wbA9rIohPLVoO4O3mPLogBd1fo8xdXLyKdk4th/uCgiIG3LmD9pPoGor1LZk
-	X4wJVaaLQG+LcN50eCUtwr78qmNfJwszMBOJ7HoJUytgxuKx5DnI0tuH+/GDRJTzZGBYUvW//dE
-	c4hj7ssTbuwRtyuOFoXVTNirBNjiLqXqXoMLLpRdVlRlZ4ld5Ep8pDMUHVzHuAKGVUOZS94Q1Ex
-	nICaKpoVuA9cnmj7rgKR1wzOhTOZfxS0r23oH6onQUEZYD9CFANtHtsNwtFBvhNcabQhQy0/t8z
-	4Bk/ZbxseJ8BPLHHtA7QMb0beSyoAJCNcRipHJdeka4dfA7Gn/BPe0rosllmVnwUD89lsx+szeU
-	aLCXaQ7sZg8NpeIgfeegbwoSvSG7SBJR+9NTOkkoOXQqBQrT+ihfsRnzyPfkE7wWJFhJ+bnPgIE
-	ljzntjXHLORE4ZxyaO/J3AgjO4HIckgrDT3XkhbpdO0=
-X-Received: by 2002:a17:907:940f:b0:c56:a3dd:a412 with SMTP id
- a640c23a62f3a-c59ea80ccd2mr1497249166b.29.1798609864556; Tue, 29 Dec 2026
- 21:51:04 -0800 (PST)
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Tue, 29 Dec 2026 23:51:03 -0600
-Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 30 Dec 2026 05:49:28 +0000
-In-Reply-To: <20261229042348.2413-1-nckcvckforwork@gmail.com>
-References: <20261216143800.461-1-ammarnegm2023@gmail.com> <20261229042348.2413-1-nckcvckforwork@gmail.com>
+  d=inria.fr; s=dc;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=rqpaZXVZwsOwwgBGP7FBqg4hM5ZIfcn3rdgz5UFNjSU=;
+  b=dbSiPv6WUxDXc4/pFaY2oNEvX6FdS21Itno8uRfr1wE3MyuG3fq0i/Mt
+   SN3rthn3xgz3b9YN2iQGawTj41nsqGZ8KWYZrEM2SaQ7u0w4/n0DUM9ku
+   a9penFVs/03OAQhvzE1TcANoTuK9O3TOGq3JzwabmColNKPXzGuLWJ0Le
+   k=;
+X-CSE-ConnectionGUID: 6DJh+VRZRcWkqof5I7jvyg==
+X-CSE-MsgGUID: 7mR2GZ72RNmfT5riOcEU6A==
+Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,135,1794870000"; 
+   d="scan'208";a="166713450"
+Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 06:53:37 +0100
+Date: Wed, 30 Dec 2026 06:53:36 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>, 
+    =?ISO-8859-15?Q?Piotr_Pi=F3rkowski?= <piotr.piorkowski@intel.com>
+cc: linux-kernel@vger.kernel.org, oe-kbuild-all@lists.linux.dev
+Subject: drivers/gpu/drm/xe/xe_sriov_pf_provision.c:59:1-20: pf_unprovision_vfs()
+ asserts xe_sriov_pf_master_mutex(xe) is held but lacks
+ __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
+ (fwd)
+Message-ID: <dcd24e73-3b99-348-efae-7255ac9637ab@inria.fr>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,17 +66,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Ammar Muhammed <ammarnegm2023@gmail.com>
-Date: Tue, 29 Dec 2026 23:51:03 -0600
-X-Gm-Features: Aa3M54oTGCaBnrt-g1Xv1tB29WpPnhVLuZjinovasBD6-_xyf3_bjtJTs5B5GiA
-Message-ID: <CAJR9_XS39F0S2oVXUU4bHk9E-GbE4T4hsiU=1oUYc0G1DZtnNQ@mail.gmail.com>
-Subject: Re: [PATCH] Input: atkbd - disable event_work before unregistering
- input device
-To: Nichakul Cheevachukiat <nckcvckforwork@gmail.com>, ammarnegm2023@gmail.com
-Cc: dmitry.torokhov@gmail.com, linux-input@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	syzbot+1e2ef9bcb29af666b2e6@syzkaller.appspotmail.com, 
-	syzbot+f8a0f50ead274d8516d3@syzkaller.appspotmail.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/mixed; boundary="8323329-859227795-1798610016=:4147"
 
-Thanks for testing!
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
+
+--8323329-859227795-1798610016=:4147
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8BIT
+
+Using __must_hold allows clang to check callers.
+
+julia
+
+---------- Forwarded message ----------
+Date: Wed, 30 Dec 2026 00:05:52 +0100
+From: kernel test robot <lkp@intel.com>
+To: oe-kbuild@lists.linux.dev
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: drivers/gpu/drm/xe/xe_sriov_pf_provision.c:59:1-20:
+    pf_unprovision_vfs() asserts xe_sriov_pf_master_mutex(xe) is held but lacks
+    __must_hold(xe_sriov_pf_master_mutex(xe)) or
+    __must_hold_shared(xe_sriov_pf_master_mutex(xe))
+
+BCC: lkp@intel.com
+CC: oe-kbuild-all@lists.linux.dev
+CC: linux-kernel@vger.kernel.org
+CC: "Piotr Piórkowski" <piotr.piorkowski@intel.com>
+CC: Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+commit: eb1980e4220b3a2c94d9bbf1ed5aefd4235cff72 drm/xe/pf: Change provisioning mode under mutex
+date:   7 weeks ago
+:::::: branch date: 29 hours ago
+:::::: commit date: 7 weeks ago
+config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/archive/20261230/20261230000445.3YrEkcZy-lkp@intel.com/config)
+compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: eb1980e4220b ("drm/xe/pf: Change provisioning mode under mutex")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261230000445.3YrEkcZy-lkp@intel.com/
+
+cocci warnings: (new ones prefixed by >>)
+>> drivers/gpu/drm/xe/xe_sriov_pf_provision.c:59:1-20: pf_unprovision_vfs() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
+   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:119:1-20: pf_reprovision_default() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
+   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:393:1-20: pf_bulk_apply_priority() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
+
+vim +59 drivers/gpu/drm/xe/xe_sriov_pf_provision.c
+
+a5efeaf8a1dbb00 Michal Wajdeczko 2025-10-15  52
+a5efeaf8a1dbb00 Michal Wajdeczko 2025-10-15  53  static void pf_unprovision_vfs(struct xe_device *xe, unsigned int num_vfs)
+a5efeaf8a1dbb00 Michal Wajdeczko 2025-10-15  54  {
+a5efeaf8a1dbb00 Michal Wajdeczko 2025-10-15  55  	struct xe_gt *gt;
+a5efeaf8a1dbb00 Michal Wajdeczko 2025-10-15  56  	unsigned int id;
+a5efeaf8a1dbb00 Michal Wajdeczko 2025-10-15  57  	unsigned int n;
+a5efeaf8a1dbb00 Michal Wajdeczko 2025-10-15  58
+eb1980e4220b3a2 Michal Wajdeczko 2026-10-27 @59  	lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
+eb1980e4220b3a2 Michal Wajdeczko 2026-10-27  60
+a5efeaf8a1dbb00 Michal Wajdeczko 2025-10-15  61  	for_each_gt(gt, xe, id)
+a5efeaf8a1dbb00 Michal Wajdeczko 2025-10-15  62  		for (n = 1; n <= num_vfs; n++)
+eb1980e4220b3a2 Michal Wajdeczko 2026-10-27  63  			xe_gt_sriov_pf_config_release_locked(gt, n, true);
+a5efeaf8a1dbb00 Michal Wajdeczko 2025-10-15  64  }
+a5efeaf8a1dbb00 Michal Wajdeczko 2025-10-15  65
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
+--8323329-859227795-1798610016=:4147--
