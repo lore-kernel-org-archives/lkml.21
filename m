@@ -1,48 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798618802;
-	b=teVQE5m8wLsp03d8RlZhHRNh1g76YVgbDTFc0/rb+VfwhViM0aIpHYZs4mb6tgwvG31G
-	 tE1JTIR/9rnxUinQYjmxghe+rKyQQOZ1a7zcglF9775IAkSYuGqYHkv+hOMRHvrup7D4Z
-	 ofO7/0lQs7Cno9zUGTNNQvX3/ro77qResLX+ocC07tAxURxiXn5X6sBQX+uZWzYrTImjK
-	 YjlVmNZS/CM8Dv449rAOngnyXrh9wdK2J62llMlpUKnxGxDmtIDRmnduLFso7fmI7lCiM
-	 JjGKcHtQikJmHtl8uVvRDdV7cqml5MmVDJOloCnEKLhwSYcrTSYJPmnfGgdbW/iQEKA==
+	t=1798618809;
+	b=KY+WwWdIsWy9B6Rv5oZmFio222f7KFT81c4Iuaot3YypmjwuLWJrWDAoi45oTZc62LCg
+	 baoQ6OyaTsWQUGZp25P0NybiMd6GNGcoqvERuKdm8XCNOkr2mxTTtLQVM2BDYwqeMshpz
+	 gzUmYXa6ovTxC2PQ0heob4Gc5s1lPysbOeHMPGbnO7G592uOqePnHZdvqhE4r79fuH9+d
+	 e/zAfZR2pR2yUf8DnJRyKh44AaRSk9VDXGgbx0KO5blQ2DU+xtocVEeyYqvZyDhukTIoF
+	 3bRjuGz9nf+ou9FXXQPxiUdGNkLQNuhs5NqH/GS/CQAEw3e23PQKA24PWA3kVu+seWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798618802;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798618809;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=I/UnXKgRAOw46iOZgxaf3/BoPpds+za38NvyYPVqJZ0=;
-	b=UC+Gld9NThE0j+I8wlx3J1kSwYJwwL4i89lLKtXgMhHRl6MSovRs7/JtnpbyksrhqrkK
-	 zt8flOy0lUtedpsnDhkGZOqcYGW5vZNJHbdOLlUzlrsGTDMwBWskA+EngSqXh70SLMH6y
-	 g3XYwauq9f1UJX4cE1JCFoxtzUZMoxFNdJEQcKr+V/Db8C4K7Ttdc8qlPCeRQ5KUWjRC+
-	 iOY1nLiMJlQU12D9yBiji9lceg7Z91zUM1E+03ZBc4O/8D8gc8wqhwBNePa6AhhTjGOxr
-	 kEVPWffOmwZN+/zsG1N5g5SRzXTbB9wBs9sAXv5mpMKjO1F660Vowo6G70CLHCnoz0g==
+	 Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=eJHkAD8Jv/maztAosIpWAezz2l9Ntsd30ImEeNeeigc=;
+	b=dGvJyM/p+fLAwddOU+9ZwHCnkNEskA083GskZWBjvrZTFdFtbLPQHq32gJqvtxtlcwvs
+	 o0r8kn13cqL8YSp4bY7ymGNODqNhKkBnT0IoLhvLB7DKDqMWlAE2g2fInKmyF3678j0Dq
+	 re4bnqwVVj5afDc2ILzLvq+5j/QpDf7jeFjbxUgmLtVLXvmEQeub4eg8GBKOAfkt8FWME
+	 wqzfMWT0R7mYBd6xwKJGSQs4vAPTgkgtUedyhsp9bWOYJoKk9+ntrkOzJTLrzmZD9kzEu
+	 M0DAxCLU6mPohUeixnHHR6TNXIIVHq9eluGCLrIq2vIvlkCRpTwLMJudxunma4p+7OQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=a3R4DkuH;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="inJv/xFN";
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB68606A31F;
-	Wed, 30 Dec 2026 08:19:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DB68606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12163606A682;
+	Wed, 30 Dec 2026 08:20:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12163606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=a3R4DkuH
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=inJv/xFN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
 	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=I/UnXKgRAOw46iOZgxaf3/BoPpds+za38NvyYPVqJZ0=;
-	b=a3R4DkuHMJFp8mjY3RqSQrnj2SAos9KtD9StdopJDsYlrQviEz4OjDl1NniXaj
-	PU8AREkNO26/ZDkGRyWKM/sXZFEFSZnTUfcENGZ7dIuFlnIK3TopLRkQBn+h/1Pq
-	LY70dnBiib34JWkJygzlqtaFfnpZjG/iFLGFEVRrE2YXI=
+	MIME-Version; bh=eJHkAD8Jv/maztAosIpWAezz2l9Ntsd30ImEeNeeigc=;
+	b=inJv/xFNXltTR+S5ulTT0NpjXu9+rD/wzbyw6baK4ncLer9zn+cEGpdO5sapT+
+	y64OJUlwgc/+UWxXdoT4TPWV0L+XzbxSf/7s5EuKw/82gjFTe85YPjdNNkRHXST5
+	FU6wj6Kq2rCyw6JI7lgBwLlZc4z4zEf8gwf221SwBRvrM=
 Received: from NUCI9.lan (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgA3O3dmvjRrquIFNQ--.63169S4;
-	Wed, 30 Dec 2026 16:18:50 +0800 (CST)
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgA3O3dmvjRrquIFNQ--.63169S2;
+	Wed, 30 Dec 2026 16:18:47 +0800 (CST)
 From: River Zhou <riverzhou2000@163.com>
 To: vkoul@kernel.org
 Cc: yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
@@ -53,14 +52,11 @@ Cc: yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
  linux-arm-msm@vger.kernel.org, alsa-devel@alsa-project.org,
  linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
  stable@vger.kernel.org
-Subject: [PATCH v3 2/2] ASoC: qcom: sm8250: cap Y700 playback to 48kHz for
- CS35L45 protection DSP
-Date: Wed, 30 Dec 2026 16:18:50 +0800
-Message-ID: <179861873018.9388.8861697667021939487@163.com>
-In-Reply-To: <179861872626.9388.4041115127084787641@163.com>
-References: <179861872626.9388.4041115127084787641@163.com>
+Subject: [PATCH v3 0/2] ASoC: qcom: SM8250/Y700 capture and playback fixes
+Date: Wed, 30 Dec 2026 16:18:46 +0800
+Message-ID: <179861872626.9388.4041115127084787641@163.com>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,38 +66,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:PCgvCgA3O3dmvjRrquIFNQ--.63169S4
-X-Coremail-Antispam: 1Uf129KBjvdXoWrZFW8Zr1DZw43KrW8Ar4fZrb_yoWDAwbEka
-	1Yga18uFWqvrZ8J3yDtFsIyrW5JrWIyw1qq3Z2gF47KryqyFZ5A348Xrs3urWfWrs3Zw15
-	C3WDWay8ta47tjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU0La93UUUUU==
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7AuxtWs0vmsw3gAA3H
+X-CM-TRANSID:PCgvCgA3O3dmvjRrquIFNQ--.63169S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7XrykWw18uw1xAFyfZry7KFg_yoWfCrgE9w
+	sFga4UK34xtrZxJw4UJr13XFya934UuFnFyrsIqr4xZF9xG3y5WasFyF1fGw48Xa92yFWS
+	qr95J3W2vwsIvjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IUnfhL5UUUUU==
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wewtGs0vmcwlgAA3I
 
-The CS35L45 protection DSP only supports sample rates up to 48 kHz on
-this board. Cap the SM8250 playback stream to 48 kHz so userspace cannot
-select 96 kHz and trip the protection path.
+This is v3 of the qcom-only part of the audio series. The cs35l45 codec
+change is being handled separately with David Rhodes and is not included
+here.
 
-Signed-off-by: River Zhou <riverzhou2000@163.com>
+Changes since v2:
+- Drop the q6asm S32_LE capture patch. Current linux-next already fixes
+  24-bit capture with S24_3LE and maps S32_LE to 32-bit samples.
+- Rebase the 96 kHz capture patch onto current linux-next and update both
+  the q6asm capture DAI rates and the snd_pcm_hardware rates/rate_max.
+- Keep the SM8250 playback 48 kHz cap; its complete commit message is now
+  included in the email body (the v2 email lost it).
+
+Both patches apply in order to current linux-next and pass checkpatch
+--strict. Tested on the Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC)
+with Linux 7.3.11 and the corresponding board support.
+
+River Zhou (2):
+  ASoC: qcom: q6asm: allow 96 kHz capture
+  ASoC: qcom: sm8250: cap Y700 playback to 48kHz for CS35L45 protection DSP
 ---
- sound/soc/qcom/sm8250.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/sound/soc/qcom/sm8250.c b/sound/soc/qcom/sm8250.c
-index 89e5259..9be9a5a 100644
---- a/sound/soc/qcom/sm8250.c
-+++ b/sound/soc/qcom/sm8250.c
-@@ -116,6 +116,10 @@ static int sm8250_be_hw_params_fixup(struct snd_soc_pcm_=
-runtime *rtd,
-=20
- static int sm8250_snd_startup(struct snd_pcm_substream *substream)
- {
-+	if (substream->stream =3D=3D SNDRV_PCM_STREAM_PLAYBACK)
-+		snd_pcm_hw_constraint_minmax(substream->runtime,
-+					     SNDRV_PCM_HW_PARAM_RATE, 44100, 48000);
-+
- 	unsigned int fmt =3D SND_SOC_DAIFMT_BP_FP;
- 	unsigned int codec_dai_fmt =3D SND_SOC_DAIFMT_BC_FC;
- 	struct snd_soc_pcm_runtime *rtd =3D snd_soc_substream_to_rtd(substream);
---=20
-2.56.0.windows.1
 
