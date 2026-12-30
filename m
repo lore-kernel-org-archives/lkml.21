@@ -1,100 +1,196 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798622123;
-	b=LSVgiJPeJnTkXhhsnvE0YcIiaJ3ifORr6PfvWu0yuPhH4C242sIcbPGCKzHCVZ8xVeAY
-	 eg5OIzs1J0JEb32F/hEk4O58ZDDdyxmOof4EcyBOVnvR3uT1HehhwsQf6gVbwC9oHnxk0
-	 g19gjlv12mEaqOmLZfd13qTTswCR6zgStOkjfMJ8NEwvV08+B9kkQIHcvp7SSqt5GuD8m
-	 WnRycF5V6tVVaR86qXC6yfYxYRgpJ+y2u68JFaJ5hMo/6gvtlrJg0KlZNvtc8mVa6610D
-	 2swW38kvgwdFwKACKMaM4/3TzeeGUEAGaYluGqFo9eTsr2bPTqRY+FCbWO2rLXvFsIA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798622123;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=V1xlJqZmzrjprJCCAjEDrj8gPSG6bc6vK2uCa/9O8jU=;
-	b=0RFkzso/CnjNbj9FLEfUt7fVSyY1lH5DsHI8zI7NEZq0B3UVdw5DJtzq253O8r+18p4Q
-	 tSaTkRJVhljgUabevz3b0vBvU2Xs5cswijfPsPIIqA/W2mZPWPoziCPcZGIllxFRLg+5r
-	 k0pR5RzTOe0tWnlpZSAt472DiTER1YNW7uMCa7AnxFAUVVhY0UjXaEeBnuYCQizGWFeyK
-	 Uxgo1Km+q3h48TQYz74uw+ArT8rLhN6H72ZhCMwQU9J8X9hNmXF7FFMhcEnye6XafO2gR
-	 oTt7qmzJVyqbepPNLD4Jf+TihVRwaITF3lidA50RJC+vNDN5uYzs96Bp4A8d0fvD6ZQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wan+CFLV;
-	arc=none smtp.remote-ip=74.125.229.8
-Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=60.244.123.138
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798622173;
+	b=TopwaggZhgx8bYNo84tnFLGFqn/9eOIJ9GuK3uSkzyy5mlWCe4urFN1B8pYM6beqo1oO
+	 xqiEGqAPdxGPfssp3gFdRCMP9M7ijfyazCPblTHu8xxaeGoq3BrPpzTAwtKCi6ZfVlVNz
+	 16s7fKkQme7t30Q31YLdgM4AyE0Q78g52cOU/XuSOSdYUituffVTZcMFGvRq+heHt/RCL
+	 41yRtwUzez44H0DQ70TVhrEiC+vYmSqG60ca6g7pW95g95oqmZrTv/8fFQesWZ+u5fgJP
+	 Dd684kT/hXj/6E77nOQaKNqNHzli/NLhO2cuz8F5NB0wlcAUE58UgOdbQLkxE9ibfHQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798622173;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 user-agent:x-ms-traffictypediagnostic:x-ms-publictraffictype:
+	 client-request-id:request-id:x-ld-processed:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-MTK;
+	bh=Ngi8ANw6iRZEPSJk6LlqlmJPN0r4kWuwmayMjvLoAx8=;
+	b=DolBAnc4QZU2K8aBxJ4Ql9UsvF7wcI2z0aGgOo5sYfbfDklzQsvVwe6S+soVhuMH7UkL
+	 E1hWM/lLTsuLEl4cM9IrdHSgJ4N7G+Ir1DJ8Did52K7BDB07Tg9g/OaToLySp5PeBm1DI
+	 YO/jboIkDWaqcGFncvqriLZ5TQ31NoqafWooV3v+FMqbeT3qwnak/v1R97F/lmCfDIp0U
+	 00wZFVw+O5DDgZ+S/r78Q27YTlhPlApRCYXCKMiRU+FJYt5KOyDmcrQ6kxamjLnMn4bmH
+	 4Jg6BDP+u3LnajDmI8vTcK6Y/wBKcr8zx//sAxEjpfHpQNanEuVgm1JLzJTOjFtEZFg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=Dc5CrgM0;
+	dkim=pass header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=TkJX5w46;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=60.244.123.138
+Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31762606A6B3
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 09:15:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31762606A6B3
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AA0B606A682;
+	Wed, 30 Dec 2026 09:16:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AA0B606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wan+CFLV
-Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-38b7ca71453so3221522eec.0
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 01:15:22 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=Dc5CrgM0;
+	dkim=pass (1024-bit key, unprotected) header.d=mediateko365.onmicrosoft.com header.i=@mediateko365.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mediateko365-onmicrosoft-com header.b=TkJX5w46
+X-UUID: a4e2b738043111f2b9cf3d4034dccee2-20261230
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=MIME-Version:Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:Message-ID:Date:Subject:CC:To:From; bh=Ngi8ANw6iRZEPSJk6LlqlmJPN0r4kWuwmayMjvLoAx8=;
+	b=Dc5CrgM0w0rNuWrvKPhFr8ROdh31SZ0KkF0VtuR4c1N0VQioOq1cP7pXvcG9zEoaAEvEfm6VRygRy/GTYHroNuMh4+laNIvYsW3d0JIVUSVYSbSXLb0wyeRGUeyq6UQ/9JNoxBMUnPzXXD6sS54K1IYfixmoqC6oW3Did+5CdKo=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:9c8046be-eda1-4e42-bdea-0add72dae819,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:3ee1fb00-939f-4514-b022-6f581702227d,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|160|836|865|888|898,TC
+	:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:99|1,File:130|132|133,RT:0,Bulk:n
+	il,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BR
+	E:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: a4e2b738043111f2b9cf3d4034dccee2-20261230
+Received: from mtkmbs09n2.mediatek.inc [(172.21.101.94)] by mailgw01.mediatek.com
+	(envelope-from <ck.hu@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 733829341; Wed, 30 Dec 2026 17:16:06 +0800
+Received: from mtkmbs10n2.mediatek.inc (172.21.101.183) by
+ mtkmbs10n1.mediatek.inc (172.21.101.34) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 30 Dec 2026 17:16:05 +0800
+Received: from SG2PR04CU009.outbound.protection.outlook.com (172.21.101.237)
+ by mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Wed, 30 Dec 2026 17:16:05 +0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=XIPJz65uZ2Gq5TABZ3XJzT8TUAefZIXCV/zUT59xdqBhO76KTPKv6qBRWnDi/Ldoh8AS7oyF7i+c34r5kSi6MlC+Yv+BOEcMAQPFAMl6RG2aWx7MrLw31k/GypI1fMK+zXklqCCl+t1NwwwK3wv7MepQUU7twDQ/FObVTLqqOQQWyEYiKmp7OhJqQo6NfXNNJi2F5J3rdw8LvDMX/wlju654d7Dfpnxl9Sz3ApLu1vHN9qZ9d/Ufar9XW09t7pgcczN+h5jS9Kthhd/e+dkj+EBC6K/5OZvrW+Ne1Z+L5NlMf36fS0Cwmq0+MMmLWzkQoE7jhVa42pQuRFhNmurOFQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Ngi8ANw6iRZEPSJk6LlqlmJPN0r4kWuwmayMjvLoAx8=;
+ b=BZvJS1Kf/M7L2K+oLLSkXFJfxJZa7zpIyHN/ykBmQuyi/589dTTWsQZgA8B04tm1KTGaENWpmVj1jACBVY4DR6Evyfoe8aBy6BTnHPpsJiauzYPHcac/FB5h+MJs0pkIWI1NakUhIYLs4ZQ3/H2ow/U1rSS6ywboBMjZr4Q71px8vSMe/jmPkDSDp6T+2ab0S01r10oQf1lxz8DJSra5i8sbvYSgSo2cGXluQMohdxRNRyh50bHm9E30+zKfMn3WA5F0MyTShYyEW9gc7HKuV0fLZw7jwqssFPVLIRgFyLGp74s4ym22Xw11wBe7+ehZsGzFy9dg6j3rpo53UUNXfg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=mediatek.com; dmarc=pass action=none header.from=mediatek.com;
+ dkim=pass header.d=mediatek.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798622122; x=1799226922; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=V1xlJqZmzrjprJCCAjEDrj8gPSG6bc6vK2uCa/9O8jU=;
-        b=Wan+CFLVFr2J4knHLrLQx2MeaEtS6sZMu4j6ybhGtSD9QPw79ntPYtJtBDqCbqUHkZ
-         +52KXH2on/pxhfgLxTa3RZfRkrs42YG1y7p5JMj4FboV/VWXLanTHAv/eQXmaHX3vYYb
-         2Qght4nd+RlxLaiP6kFAM0WU8SXLA2jH0GDSqVtTz57edWjl8Ldse9szN/Xhu650IlO/
-         5xPYET6aD6BjO0um2nMJ+wnfaGz2KAKflRbXH/aWhyytqiU+OSM8VDcKq98pTVtGXAFo
-         +FEQ6pdbBko5Ukg59mPSsVlB1Y2/FHhUawmlDtPJod0VWCH2rysYny2W1fyGU44kyesn
-         ZYUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798622122; x=1799226922;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=V1xlJqZmzrjprJCCAjEDrj8gPSG6bc6vK2uCa/9O8jU=;
-        b=N2H1ckRAq//PxFtW/6HqLDNXG+EoA8/HYULZwXaBTQJcSrzYU75ILKP/exV4w9KvzR
-         LVVVwjM+Do1ncDYQbYfEO1LKyp+wyXNIgGq5TAez2UBIf3PPJQ6T964sr05wJlwZmHO3
-         HJepXHgWus/wwcQ6qVTpauBnaf/LMQxsInM6dcI2LrPwK/A3WgCI6Cr4mrpAS39Qnbdx
-         3FpIUO/qh4TY0RndY1n0JZVDneIU9bkMVtMy45Bf+aa6ZOS7pzN6LoHN0ds/v/kcmqEX
-         K3Z+WFQw4GuBPxgTnjIIaRmgXJypY21n25S16tN1T2CA9vrJyCh2D7JLlRERemb8JE4K
-         x73Q==
-X-Forwarded-Encrypted: i=1; AL+hErEVCLPo6Q1UXSvQy2NFX2htIe0w7lOLz3vk1tnjfaTbl1W4mq0IcL9JpVumeQdmntK+HRCYJJT72M7yZM0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGSQPwkxDq/3TmC4bRBhDdhvXi2AjwGA3y/19pvDXSUkUvp5DhB
-	hVs0kK2S4dmTT6NUvTjTfzxzd1Zw5PcuxIDZaUwUZinL5b6z62aH3V5v
-X-Gm-Gg: AZFdTZfXHIRraU+1K2fKT/ofNIWCHkMpxSc57jpofCvpByGzz9mPG+IT1E9Jn+LRzH3
-	o5Ok+dq7RROIBdZstzzP2p6RROk8eNivHla5g1l/9py54nztLGPBUEm7fPOaRVEKYWsv/LF4Sxd
-	BflmP7xBpRcboVQzrnshQMchqsvQbioUOhSmZ4m1ab5z2JpQcBXBWVIFtCPZTuk6Jgqyxrvf9jR
-	a2sCI7KogzpD3Jy9NYXwL9WeN6vmkjw2SeoEuLfYcGBNOHWJ5cnebnCCKuWnq4cTw00ZLbFH5wj
-	0rGjSvzISgmUySuDjxyLsQdHVSSdHw1XTQ5EYMskdAeiXK5ttIeW5dcv+mFAOY7Vi4OkKv42Z+X
-	6vpq4PdHxMDmJauCl4tqIBSGvDrr9BeTwIDslgQWRwEGD1MFLE3iw1ZqhoKfFh8w4Fyd5JpC4yJ
-	pqImhzngdyKiKjH3ssrJH2aOu3E81oU9M7od+S0lA1yTt25ao6DecBFozfKT9/NxJYCpdvUKjyd
-	eO45kWVc+yK43CqQjKBq9XkZAQSiWD1xPBp3n+ztX3d6rSwg4DwS7YV5bV5SiL4Hwg7ac4ZCPHH
-	51rTi6+hS9Uql5nmEsRK0oFpSC5o4lML9dMc/+OaGuY95CljhMgg1ypB0nkQscN7x5i1GoQ3kgq
-	TezS5kfuLB67UiDf/CuWvTaERWOrFbY0k8FMyGKnTXY5CUds=
-X-Received: by 2002:a05:7300:1913:b0:378:314:4042 with SMTP id 5a478bee46e88-38b27893b4fmr40282139eec.14.1798622122070;
-        Wed, 30 Dec 2026 01:15:22 -0800 (PST)
-Received: from localhost.localdomain (ec2-13-214-34-247.ap-southeast-1.compute.amazonaws.com. [13.214.34.247])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2c04302asm51803170eec.13.2026.12.30.01.15.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 01:15:21 -0800 (PST)
-From: Hang Nan <nanx95726@gmail.com>
-To: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Steve French <stfrench@microsoft.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Stefan Metzmacher <metze@samba.org>,
-	ChenXiaoSong <chenxiaosong@kylinos.cn>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Tom Talpey <tom@talpey.com>,
-	linux-cifs@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v6 4/4] ksmbd: use the full session key for AES-256 encryption keys
-Date: Wed, 30 Dec 2026 17:14:38 +0800
-Message-ID: <20261230091438.302297-5-nanx95726@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261230091438.302297-1-nanx95726@gmail.com>
-References: <20261230091438.302297-1-nanx95726@gmail.com>
+ d=mediateko365.onmicrosoft.com; s=selector2-mediateko365-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Ngi8ANw6iRZEPSJk6LlqlmJPN0r4kWuwmayMjvLoAx8=;
+ b=TkJX5w46o4xCajO3VwRX0/YNDM03Ypw1MibH/N2UztfPHBvnQzm5AzylKJL9+KD/7liBo/e9vTcR/642rtE/yqL5wiHbHfS5RckS4G0rBnJIXIushlSofxHMYw3dY0Lmn7CnfCK16h8mKhg8xJmWO3++o8BsEJc8izwwGIhuu+s=
+Received: from KUYPR03MB9902.apcprd03.prod.outlook.com (2603:1096:d10:91::20)
+ by SI2PR03MB6759.apcprd03.prod.outlook.com with HTTP via P2P; Wed, 30 Dec
+ 2026 09:16:02 +0000
+Received: from KUYPR03MB9902.apcprd03.prod.outlook.com
+ ([fe80::9598:2e59:20dd:960b]) by KUYPR03MB9902.apcprd03.prod.outlook.com
+ ([fe80::9598:2e59:20dd:960b%3]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
+ 09:16:02 +0000
+From: =?utf-8?B?Q0sgSHUgKOiDoeS/iuWFiSk=?= <ck.hu@mediatek.com>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	"chunkuang.hu@kernel.org" <chunkuang.hu@kernel.org>
+CC: "robh@kernel.org" <robh@kernel.org>, "tzimmermann@suse.de"
+	<tzimmermann@suse.de>, "simona@ffwll.ch" <simona@ffwll.ch>,
+	"mripard@kernel.org" <mripard@kernel.org>, "kernel@collabora.com"
+	<kernel@collabora.com>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>, "maarten.lankhorst@linux.intel.com"
+	<maarten.lankhorst@linux.intel.com>, "dri-devel@lists.freedesktop.org"
+	<dri-devel@lists.freedesktop.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>, "conor+dt@kernel.org" <conor+dt@kernel.org>,
+	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
+	"krzk+dt@kernel.org" <krzk+dt@kernel.org>, "p.zabel@pengutronix.de"
+	<p.zabel@pengutronix.de>, "airlied@gmail.com" <airlied@gmail.com>,
+	=?utf-8?B?SnVzdGluIFllaCAo6JGJ6Iux6IyCKQ==?= <Justin.Yeh@mediatek.com>,
+	"matthias.bgg@gmail.com" <matthias.bgg@gmail.com>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>,
+	=?utf-8?B?SmFzb24tSkggTGluICjmnpfnnb/npaUp?= <Jason-JH.Lin@mediatek.com>
+Subject: Re: [PATCH v2 46/46] drm/mediatek: mtk_drm_drv: Fail init only if all
+ paths are invalid
+Thread-Topic: [PATCH v2 46/46] drm/mediatek: mtk_drm_drv: Fail init only if
+ all paths are invalid
+Thread-Index: AQHdE4ZoZyihhryG802GBxq/uHA50Ld2VbmA
+Date: Wed, 30 Dec 2026 09:16:01 +0000
+Message-ID: <77524bbff47f419bd958ccb6859d1b5e2779b8f5.camel@mediatek.com>
+References: <20260714114414.184512-1-angelogioacchino.delregno@collabora.com>
+	 <20260714114414.184512-47-angelogioacchino.delregno@collabora.com>
+In-Reply-To: <20260714114414.184512-47-angelogioacchino.delregno@collabora.com>
+Accept-Language: zh-TW, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+user-agent: Evolution 3.52.3-0ubuntu1.1 
+x-ms-traffictypediagnostic: KUYPR03MB9902:EE_|SI2PR03MB6759:EE_
+x-ms-publictraffictype: Email
+client-request-id: ee58e7a3-0808-4ebb-a4cb-428cafd9c76c
+request-id: 84d389ec-d923-4c99-7301-08df6655863b
+x-ld-processed: a7687ede-7a6b-4ef6-bace-642f677fbe31,ExtAddr
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|261223233116899003|42112799006|376014|7416014|366016|1800799024|5023799004|11063799006|56012099006|4143699003|261009223027099003|3023799007|22082099003|18002099003|261022105027099003|261102123227099003|261028144727099003|261021123027099003|261026140227099003|261021121427099003|10067099003;
+x-microsoft-antispam-message-info: 4wWDnESJfaadxmQwAMBd7CWjvYVHb8vGTtZJV2Y17ENB93lQe35XrSIVhMPubitsJmZpWWQqVmm2G9s+R5/MJqVfTfX8lQdrHsNAEhlqiNDDvpAPE/8dx8lKbM9DFWsfHADtPq65MI8bLGYYRzIEYWxIUDTdNObh8uMpGxvKf8TILSUlZ72SMREC9VAFIWITUq63Lv/65yhiMW9BQES4x/qnQJ/YqEXi4zW7fvGCGAGDw75iAKBz4lIRMqUfScr/sbxH0HjS7oaMrBsnOotUgBPG6y7OxIawJ9dn1DPzr77YdSO7IVNemAerJyQ+8YchLtVNH4IhgUaLqcF3zWkGmuItyY3WwCTJryBUUxMEk/gX5PGrc4Yfs3RQ6lZyrtatUNzGp0+7SjfAHPA0ZP5sR/9UbOKvVd+ZkIfNCuGmkJ9PnOaRSJEONcDqsJ15J0m8q8tLwgGkkW7ePTN9ZPLp05BndPR72MFSGPckGWbZEFY09KVyEpCdPgEltwAUS3gyaKf9Qz6OpDkZV1fLvvAMTpIcRfh40TthwhaA+0DbWGKgoiGNtT4AUM+RcSp3fiYpvmmtnQzambJ5nmrx1yoG4uIArb3CtHPgOgaB3LK+tx+pqf/78le7d64X0zVX1/Ib
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(42112799006)(376014)(7416014)(366016)(1800799024)(5023799004)(11063799006)(56012099006)(4143699003)(261009223027099003)(3023799007)(22082099003)(18002099003)(261022105027099003)(261102123227099003)(261028144727099003)(261021123027099003)(261026140227099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?MjNheUtqVi92YWdjM0ZWRkNwb05EejNaanRqMTNvK2Zzc2tvaWpRc08ydHAx?=
+ =?utf-8?B?RjVMS3BtNGM5WUwwa04ySTczUFliY2tZaFNranNSaHA3cmRoVGJDTUtiYURu?=
+ =?utf-8?B?QlNxVExvaVFFWTE1SG4wSURuRFRRdzVGZDJpNGpKa2VyK2JqZjZrVS9iemJ5?=
+ =?utf-8?B?ZjltOUZ5VGdGdUF6NWNac0RiSWVGSktKTTJtMTlhVmszc0pGVlNFaENyRmc2?=
+ =?utf-8?B?UC9UU0pLTGhGdDBBSXNWOTU1dGRxa3YwMzZPUUVKQzNETDA4QnlNQWlsQldh?=
+ =?utf-8?B?Z24zNFJlaUlqN0lsYm52cnFiT2JHVytRUWtJTjYzcE5TOVZERHBzU1gySHZW?=
+ =?utf-8?B?NVMxUnBpNUFKRVEwVmVYMkVQaC9jNmo2VEY3aTUvZXhTTldVdlFORk9nWEJP?=
+ =?utf-8?B?VERPeWp4QWdCdlMwc0N2di9Yek5EdU82VTZTZXZCcmt0eS9sY3MrbU9TN3Ux?=
+ =?utf-8?B?cjBqUHlETHZpL1hvTEE2TXVQZTg4RGRpbmRHc1lDbk84d01MUGRxSG9jbVpF?=
+ =?utf-8?B?OWo2V1p4NHlGaXl5TlZrcXFZUXFGQ0hBZm1hS0R6VW1DeGN1SzJtYmx2VGxV?=
+ =?utf-8?B?UzFUeS85NGQyY1N2bkhpZjdmUGFzb1Fxckc2VG42SDhJNXpJYktUL0g2VXg3?=
+ =?utf-8?B?bTZNSUxqcExsd0RNa1RST3dQdy9qQ3RVeHQxbjRRYkhrcTE4ZTMzaXdKTUwy?=
+ =?utf-8?B?M0ZCUC9YQnlYVTYxNEFFNjRKRm1LeFdWK3hxUnk3MkVxNmh6alVjU1N0TmRI?=
+ =?utf-8?B?bDhiQTJqd3pUR3BpZzJURHppMmUvZHNHQ3RMZWl3MlRQb29waHYvOTdFZUxR?=
+ =?utf-8?B?WGIyVGJKM0pCWkl0bXEvTlhVWTdtTnlaQ3AwNk4rb3dGcnNmcm5ncjE5UmhG?=
+ =?utf-8?B?cUJDbnhCb2hqZWtWKzQzOHlta1ErQ1dZR2hoaHluNmpEK0dPWDlkcHZKYi9m?=
+ =?utf-8?B?VzhPOGxyLzFXbGt0Uzl0N2NWanpLdHpSSk5vVml1dnFpL0xZSjFSREJOVjVQ?=
+ =?utf-8?B?L0JMTm5iNElLSkV3bVVhS3FTVmtVRWpXekZRRE5wL2lHNVZteU12dlFkRUJy?=
+ =?utf-8?B?d2sySi9kRHdFR01yQi9NM0srTTREL3ZmMGxWamx3R3ZYTCtjeWp1TGFFdmo4?=
+ =?utf-8?B?ZGxwU1VXcnNsNXI5bzQvTFFYV0xzdHRzUlNEbEFOZDBjcm85dncweUlrVkpJ?=
+ =?utf-8?B?Nmsvc2tiKzNMbzdaK3RzaEplbVVIUDNOWnJlUEc5TlVpcVNXNXYrNjR5QWdB?=
+ =?utf-8?B?TG9DQUQ4ZHo3QkpvZzcvaWRheDdPWTBzL0lhcE1XanRMRVo5bEJSa1E4SjRG?=
+ =?utf-8?B?SEp5SVVXTWxDZXM3aEpZQS80M1RPZm9hcEp0ekhxY3MzYXZOWUNDZjFCQ1dN?=
+ =?utf-8?B?NzhGd1prSHU5QmVVSGQvMG81djM5dmpQVXpYRjBTWUptUWNvaHovelJaaW9j?=
+ =?utf-8?B?VUdjVTlIaWV5R2MzVWxsZjIyUG8yZ3I0TWpjVmJjWVhvOGZEbnVHenpXWU5v?=
+ =?utf-8?B?bE5USWNMSnBmYjhONVJ2L3M4RUczcSsyR0dsV1g3R1doclkxcERpaWVkOHdp?=
+ =?utf-8?B?ZWh2REljM25oSHI2dEdFVmhhd2NsUFBFRTJHdTV2eDQwam55MXNzbXMxTzhx?=
+ =?utf-8?B?a1BtZDZEQUNRNUhIYmxjeVprbXo3Vm9qQ0h0TTdTMFRid0VoSWNxZndZRUxu?=
+ =?utf-8?B?UHpuUDJlWEJ3MURsY2tyNnh6cVJ0UDR0aEJoNGRTcU5Db3ZtZHl6TnhZaHdW?=
+ =?utf-8?B?Y3R1WWhlMjVvVVpkZVFjR09NaHc1RDNqS1RQY3NoSHdQdVhFd2o2enY3WHR1?=
+ =?utf-8?B?YTFFTHFNK2JCc3V4NUo0YmFQYW9CYzhza21rWHRvSEdtVndXZW9JbmlDUjVV?=
+ =?utf-8?B?QXpkdDFic1hKZHpyOVRCZk5HdG1QVkt3eVJIUmV6bVhLcmM5b0Nrdnh2MWhs?=
+ =?utf-8?B?RmpoZlBUdHNmWHJLMlpUdGVudjlKTS80aCthU1pWQUJ5cjZtL2ZZU2dWNHBU?=
+ =?utf-8?B?WFVQU3BXOURKOHJNeW81eVFVNGJ0UUZrRUl2QzNHeFYyZjI4ZEdlSDR2KzZw?=
+ =?utf-8?B?ZXFYN1B1ZGdpSzJxV1ZXV3E2YU1teVlDd21OT2tLM0JTSmE2S01xUXZaRzN3?=
+ =?utf-8?B?c3psQm5nRkVpNlVQdFFpbWJraGVrdW4wcVZ3MTNac3hwNVNxNWtZNmZoTTll?=
+ =?utf-8?B?eEZ1ZmY4QVBCM2VFemJQcFJZYk5YSjRWUjcrUTBBUytQdjdxZ1RPak45cWFO?=
+ =?utf-8?B?S3pBbVRuZzhteDZ5TVZmcUtjOHNtRW1DQnJ6QU0wMmswQmpWOUE4K1hURm8v?=
+ =?utf-8?B?U1hyQ3pPMk14T0lXMVpIZ0pNdlFZUmtNZGxveVJWZjNTTkludm1Kdz09?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <53BF1DC89D030E4EA438ECCF46CFDFA9@apcprd03.prod.outlook.com>
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,367 +200,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Exchange-RoutingPolicyChecked: FkR6Byk1OlNh/5V8QmDrWjUSfMe088Z2XvTuKS2WQq3KIuQETqdS6Mlau2fx0gbMwTW3pNKgNuFiaRYvQi0sTFQqEXsKpQpEMn4LPVksuIl0bYY5f5lYLAovuLvtWT5fvXlyNqPX8Le0TSBsBCt44bj+YU5LnTBhuHdijOspITgMy2N17SOChptEMcZolYx7Fv9L7n2x2XC0EasSfK1U7/aLKEQnUv/aYb4oi6AR5rCmEMPa5cfr6zFXGfSUhNZGm2FPtSKx5Trcfdk+MxgzL4qNJXIVBLde+aXSKrxRWGG/j11T+cYtVg3GAoWVDgVmEnEYL+B5zib97yyHMcYEPg==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: KUYPR03MB9902.apcprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 84d389ec-d923-4c99-7301-08df6655863b
+X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Dec 2026 09:16:01.9879
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: a7687ede-7a6b-4ef6-bace-642f677fbe31
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: O5tzmgQKSZ1Akd2LwfaKeld1/7j9haUQLykxmupNKShNKRqMmS4AkbnRq3qOBDjnq9ZH3WqNOH7DICmhH//YNA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SI2PR03MB6759
+X-MTK: N
 
-This patch records the session key length returned by the authentication
-backend and uses the full key in the SMB 3.1.1 AES-256 encryption KDF.
-It also stages authentication keys in local buffers and installs
-sess->sess_key under a new sess->sess_key_lock mutex after IPC returns.
-
-Install sess->sess_key before enabling signing; signing decision readers
-use smp_load_acquire() to pair with the release publication of
-sess->sign.  A pipelined SMB 2.0/2.1 request can otherwise observe
-signing enabled while sess->sess_key still contains the old or partially
-copied key.
-
-The NTLM and Kerberos success paths jump through the common cleanup path,
-so reauth_key/new_key are wiped on every success as well as every error.
-A failed or concurrent SESSION_SETUP cannot overwrite the keys while
-another authentication is in progress.
-
-Fixes: 5a0ca7700591 ("cifsd: add support for AES256 encryption")
-Signed-off-by: Hang Nan <nanx95726@gmail.com>
----
- fs/smb/server/auth.c              | 36 +++++++++++++++++-----
- fs/smb/server/auth.h              |  2 +-
- fs/smb/server/mgmt/user_session.c |  2 ++
- fs/smb/server/mgmt/user_session.h |  3 ++
- fs/smb/server/server.c            | 10 ++++--
- fs/smb/server/smb2pdu.c           | 51 ++++++++++++++++++++++++++++---
- 6 files changed, 87 insertions(+), 17 deletions(-)
-
-diff --git a/fs/smb/server/auth.c b/fs/smb/server/auth.c
-index eb152edcf..2c5b58154 100644
---- a/fs/smb/server/auth.c
-+++ b/fs/smb/server/auth.c
-@@ -420,7 +420,7 @@ ksmbd_build_ntlmssp_challenge_blob(struct challenge_message *chgblob,
- #ifdef CONFIG_SMB_SERVER_KERBEROS5
- int ksmbd_krb5_authenticate(struct ksmbd_session *sess, char *in_blob,
- 			    int in_len, char *out_blob, int *out_len,
--			    char *sess_key)
-+			    char *sess_key, unsigned int *sess_key_len)
- {
- 	struct ksmbd_spnego_authen_response *resp;
- 	struct ksmbd_login_response_ext *resp_ext = NULL;
-@@ -477,6 +477,7 @@ int ksmbd_krb5_authenticate(struct ksmbd_session *sess, char *in_blob,
- 	}
- 
- 	memcpy(sess_key, resp->payload, resp->session_key_len);
-+	*sess_key_len = resp->session_key_len;
- 	memcpy(out_blob, resp->payload + resp->session_key_len,
- 	       resp->spnego_blob_len);
- 	*out_len = resp->spnego_blob_len;
-@@ -492,7 +493,7 @@ int ksmbd_krb5_authenticate(struct ksmbd_session *sess, char *in_blob,
- #else
- int ksmbd_krb5_authenticate(struct ksmbd_session *sess, char *in_blob,
- 			    int in_len, char *out_blob, int *out_len,
--			    char *sess_key)
-+			    char *sess_key, unsigned int *sess_key_len)
- {
- 	return -EOPNOTSUPP;
- }
-@@ -562,6 +563,7 @@ struct derivation {
- };
- 
- static void generate_key(struct ksmbd_conn *conn, const char *sess_key,
-+			 unsigned int sess_key_len,
- 			 struct kvec label, struct kvec context, __u8 *key,
- 			 unsigned int key_size)
- {
-@@ -572,8 +574,7 @@ static void generate_key(struct ksmbd_conn *conn, const char *sess_key,
- 	unsigned char prfhash[SMB2_HMACSHA256_SIZE];
- 	struct hmac_sha256_ctx ctx;
- 
--	hmac_sha256_init_usingrawkey(&ctx, sess_key,
--				     SMB2_NTLMV2_SESSKEY_SIZE);
-+	hmac_sha256_init_usingrawkey(&ctx, sess_key, sess_key_len);
- 	hmac_sha256_update(&ctx, i, 4);
- 	hmac_sha256_update(&ctx, label.iov_base, label.iov_len);
- 	hmac_sha256_update(&ctx, &zero, 1);
-@@ -610,8 +611,8 @@ static int generate_smb3signingkey(struct ksmbd_session *sess,
- 		sess_key = sess->sess_key;
- 	}
- 
--	generate_key(conn, sess_key, signing->label, signing->context, key,
--		     SMB3_SIGN_KEY_SIZE);
-+	generate_key(conn, sess_key, SMB2_NTLMV2_SESSKEY_SIZE,
-+		     signing->label, signing->context, key, SMB3_SIGN_KEY_SIZE);
- 
- 	if (!(conn->dialect >= SMB30_PROT_ID && signing->binding))
- 		memcpy(chann->smb3signingkey, key, SMB3_SIGN_KEY_SIZE);
-@@ -663,15 +664,34 @@ struct derivation_twin {
- 	struct derivation decryption;
- };
- 
-+/*
-+ * SMB 3.1.1 derives encryption/decryption keys from the full GSS session
-+ * key when an AES-256 cipher was negotiated (MS-SMB2 3.3.5.5.3).  The
-+ * signing key always uses the first 16 bytes.
-+ */
-+static unsigned int ksmbd_enc_key_len(struct ksmbd_conn *conn,
-+				      struct ksmbd_session *sess)
-+{
-+	if ((conn->cipher_type == SMB2_ENCRYPTION_AES256_CCM ||
-+	     conn->cipher_type == SMB2_ENCRYPTION_AES256_GCM) &&
-+	    sess->sess_key_len)
-+		return sess->sess_key_len;
-+	return SMB2_NTLMV2_SESSKEY_SIZE;
-+}
-+
- static void generate_smb3encryptionkey(struct ksmbd_conn *conn,
- 				       struct ksmbd_session *sess,
- 				       const struct derivation_twin *ptwin)
- {
--	generate_key(conn, sess->sess_key, ptwin->encryption.label,
-+	unsigned int sess_key_len = ksmbd_enc_key_len(conn, sess);
-+
-+	generate_key(conn, sess->sess_key, sess_key_len,
-+		     ptwin->encryption.label,
- 		     ptwin->encryption.context, sess->smb3encryptionkey,
- 		     SMB3_ENC_DEC_KEY_SIZE);
- 
--	generate_key(conn, sess->sess_key, ptwin->decryption.label,
-+	generate_key(conn, sess->sess_key, sess_key_len,
-+		     ptwin->decryption.label,
- 		     ptwin->decryption.context,
- 		     sess->smb3decryptionkey, SMB3_ENC_DEC_KEY_SIZE);
- 
-diff --git a/fs/smb/server/auth.h b/fs/smb/server/auth.h
-index 05011dbf5..0342495da 100644
---- a/fs/smb/server/auth.h
-+++ b/fs/smb/server/auth.h
-@@ -59,7 +59,7 @@ ksmbd_build_ntlmssp_challenge_blob(struct challenge_message *chgblob,
- 				   struct ksmbd_conn *conn, size_t buflen);
- int ksmbd_krb5_authenticate(struct ksmbd_session *sess, char *in_blob,
- 			    int in_len, char *out_blob, int *out_len,
--			    char *sess_key);
-+			    char *sess_key, unsigned int *sess_key_len);
- void ksmbd_sign_smb2_pdu(struct ksmbd_conn *conn, char *key, struct kvec *iov,
- 			 int n_vec, char *sig);
- void ksmbd_sign_smb3_pdu(struct ksmbd_conn *conn, __le16 signing_algorithm,
-diff --git a/fs/smb/server/mgmt/user_session.c b/fs/smb/server/mgmt/user_session.c
-index 30d7d3f23..5f20f643b 100644
---- a/fs/smb/server/mgmt/user_session.c
-+++ b/fs/smb/server/mgmt/user_session.c
-@@ -485,6 +485,7 @@ void ksmbd_session_destroy(struct ksmbd_session *sess)
- 		ksmbd_release_id(&session_ida, sess->id);
- 	mutex_destroy(&sess->auth_lock);
- 	ida_destroy(&sess->tree_conn_ida);
-+	mutex_destroy(&sess->sess_key_lock);
- 	kfree_sensitive(sess);
- 	if (setup_conn) {
- 		ksmbd_session_release_slot(setup_conn);
-@@ -1072,6 +1073,7 @@ static struct ksmbd_session *__session_create(struct ksmbd_conn *conn, int proto
- 	init_rwsem(&sess->rpc_lock);
- 	init_rwsem(&sess->chann_lock);
- 	mutex_init(&sess->auth_lock);
-+	mutex_init(&sess->sess_key_lock);
- 
- 	if (ksmbd_init_file_table(&sess->file_table))
- 		goto error;
-diff --git a/fs/smb/server/mgmt/user_session.h b/fs/smb/server/mgmt/user_session.h
-index c098ca467..e9236827e 100644
---- a/fs/smb/server/mgmt/user_session.h
-+++ b/fs/smb/server/mgmt/user_session.h
-@@ -72,10 +72,13 @@ struct ksmbd_session {
- 	__u8				*Preauth_HashValue;
- 
- 	char				sess_key[CIFS_KEY_SIZE];
-+	unsigned int			sess_key_len;
- 	u64				kerberos_expiry;
- 
- 	struct hlist_node		hlist;
- 	struct list_head		dispose_entry;
-+	/* Serializes session key material and its KDF. */
-+	struct mutex			sess_key_lock;
- 	struct rw_semaphore		chann_lock;
- 	struct xarray			ksmbd_chann_list;
- 	struct xarray			tree_conns;
-diff --git a/fs/smb/server/server.c b/fs/smb/server/server.c
-index a90515fb2..93d551e1d 100644
---- a/fs/smb/server/server.c
-+++ b/fs/smb/server/server.c
-@@ -226,8 +226,9 @@ static int __process_request(struct ksmbd_work *work, struct ksmbd_conn *conn,
- 		 * control request with no payload, so it remains usable as a
- 		 * keepalive without a signature.
- 		 */
--		if (work->sess->sign && !signed_req &&
--		    command != SMB2_ECHO_HE) {
-+		/* Pairs with smp_store_release(&sess->sign, true). */
-+		if (smp_load_acquire(&work->sess->sign) &&
-+		    !signed_req && command != SMB2_ECHO_HE) {
- 			if (command == SMB2_CANCEL_HE)
- 				work->send_no_response = 1;
- 			conn->ops->set_rsp_status(work, STATUS_ACCESS_DENIED);
-@@ -274,6 +275,7 @@ static void __handle_ksmbd_work(struct ksmbd_work *work,
- 	int rc;
- 	bool is_chained = false;
- 	bool sign_rsp;
-+	bool signing;
- 
- 	if (conn->ops->is_transform_hdr &&
- 	    conn->ops->is_transform_hdr(work->request_buf)) {
-@@ -447,8 +449,10 @@ static void __handle_ksmbd_work(struct ksmbd_work *work,
- 		 * that command. The response is still signed afterwards, once
- 		 * its NextCommand and padding are final.
- 		 */
-+		/* Pairs with smp_store_release(&sess->sign, true). */
-+		signing = work->sess && smp_load_acquire(&work->sess->sign);
- 		sign_rsp = work->sess && !work->encrypted &&
--			   (work->sess->sign ||
-+			   (signing ||
- 			    smb3_11_final_sess_setup_resp(work) ||
- 			    conn->ops->is_sign_req(work, command));
- 
-diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 71750b70f..88a0f0a53 100644
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -1460,6 +1460,7 @@ void smb2_send_interim_resp(struct ksmbd_work *work, __le32 status)
- 	struct smb2_hdr *rsp_hdr;
- 	struct ksmbd_work *in_work = ksmbd_alloc_work_struct();
- 	u16 command;
-+	bool signing;
- 
- 	if (!in_work)
- 		return;
-@@ -1490,9 +1491,11 @@ void smb2_send_interim_resp(struct ksmbd_work *work, __le32 status)
- 	 * checks and the response header for SMB3 command selection.
- 	 */
- 	command = work->conn->ops->get_cmd_val(work);
-+	/* Pairs with smp_store_release(&sess->sign, true). */
-+	signing = work->sess && smp_load_acquire(&work->sess->sign);
- 	if (status != STATUS_PENDING && !work->encrypted && work->sess &&
- 	    work->conn->ops->set_sign_rsp &&
--	    (work->sess->sign ||
-+	    (signing ||
- 	     (work->conn->ops->is_sign_req &&
- 	      work->conn->ops->is_sign_req(work, command)))) {
- 		in_work->sess = work->sess;
-@@ -2433,8 +2436,10 @@ static int ntlm_authenticate(struct ksmbd_work *work,
- 	struct ksmbd_user *user;
- 	char channel_key[CIFS_KEY_SIZE] = {};
- 	char reauth_key[CIFS_KEY_SIZE] = {};
-+	char new_key[CIFS_KEY_SIZE] = {};
- 	char *auth_key;
- 	bool binding = conn->binding;
-+	bool key_lock_held = false;
- 	bool reauth;
- 	bool sign_session;
- 	bool guest;
-@@ -2443,7 +2448,7 @@ static int ntlm_authenticate(struct ksmbd_work *work,
- 	reauth = !binding &&
- 		(work->session_setup_reauth ||
- 		 sess->state == SMB2_SESSION_VALID);
--	auth_key = binding ? channel_key : (reauth ? reauth_key : sess->sess_key);
-+	auth_key = binding ? channel_key : (reauth ? reauth_key : new_key);
- 
- 	ksmbd_debug(SMB, "authenticate phase\n");
- 	if (conn->use_spnego) {
-@@ -2563,6 +2568,19 @@ static int ntlm_authenticate(struct ksmbd_work *work,
- 		goto out;
- 	}
- 
-+	/*
-+	 * Install the newly authenticated key only after the blocking
-+	 * authentication backend has returned.  A reauthentication used
-+	 * reauth_key and returned above, and a channel binding uses
-+	 * channel_key; neither touches sess->sess_key.
-+	 */
-+	if (!reauth && !guest && !binding) {
-+		mutex_lock(&sess->sess_key_lock);
-+		key_lock_held = true;
-+		memcpy(sess->sess_key, auth_key, SMB2_NTLMV2_SESSKEY_SIZE);
-+		sess->sess_key_len = SMB2_NTLMV2_SESSKEY_SIZE;
-+	}
-+
- 	sign_session = (!guest &&
- 			(conn->sign || server_conf.enforced_signing)) ||
- 		       (req->SecurityMode & SMB2_NEGOTIATE_SIGNING_REQUIRED);
-@@ -2625,7 +2643,10 @@ static int ntlm_authenticate(struct ksmbd_work *work,
- 	}
- 	rc = 0;
- out:
-+	if (key_lock_held)
-+		mutex_unlock(&sess->sess_key_lock);
- 	memzero_explicit(reauth_key, sizeof(reauth_key));
-+	memzero_explicit(new_key, sizeof(new_key));
- 	if (binding)
- 		memzero_explicit(channel_key, sizeof(channel_key));
- 	return rc;
-@@ -2642,18 +2663,21 @@ static int krb5_authenticate(struct ksmbd_work *work,
- 	char *in_blob, *out_blob;
- 	char channel_key[CIFS_KEY_SIZE] = {};
- 	char reauth_key[CIFS_KEY_SIZE] = {};
-+	char new_key[CIFS_KEY_SIZE] = {};
- 	char *auth_key;
- 	bool binding = conn->binding;
-+	bool key_lock_held = false;
- 	bool reauth;
- 	bool sign_session;
- 	bool guest;
-+	unsigned int key_len = 0;
- 	int in_len, out_len;
- 	int retval;
- 
- 	reauth = !binding &&
- 		(work->session_setup_reauth ||
- 		 sess->state == SMB2_SESSION_VALID);
--	auth_key = binding ? channel_key : (reauth ? reauth_key : sess->sess_key);
-+	auth_key = binding ? channel_key : (reauth ? reauth_key : new_key);
- 
- 	in_blob = (char *)&req->hdr.ProtocolId +
- 		le16_to_cpu(req->SecurityBufferOffset);
-@@ -2664,7 +2688,8 @@ static int krb5_authenticate(struct ksmbd_work *work,
- 		(le16_to_cpu(rsp->SecurityBufferOffset) + 4);
- 
- 	retval = ksmbd_krb5_authenticate(sess, in_blob, in_len,
--					 out_blob, &out_len, auth_key);
-+					 out_blob, &out_len, auth_key,
-+					 &key_len);
- 	if (retval) {
- 		ksmbd_debug(SMB, "krb5 authentication failed\n");
- 		if (retval != -EKEYREJECTED)
-@@ -2713,6 +2738,18 @@ static int krb5_authenticate(struct ksmbd_work *work,
- 		goto out;
- 	}
- 
-+	/*
-+	 * Install the GSS session key only after the blocking SPNEGO
-+	 * request has returned.  A valid-session reauthentication used
-+	 * reauth_key and returned above; a binding uses channel_key.
-+	 */
-+	if (!reauth && !guest && !binding) {
-+		mutex_lock(&sess->sess_key_lock);
-+		key_lock_held = true;
-+		memcpy(sess->sess_key, auth_key, key_len);
-+		sess->sess_key_len = key_len;
-+	}
-+
- 	sign_session = (!guest &&
- 			(conn->sign || server_conf.enforced_signing)) ||
- 		       (req->SecurityMode & SMB2_NEGOTIATE_SIGNING_REQUIRED);
-@@ -2769,7 +2806,10 @@ static int krb5_authenticate(struct ksmbd_work *work,
- 	}
- 	retval = 0;
- out:
-+	if (key_lock_held)
-+		mutex_unlock(&sess->sess_key_lock);
- 	memzero_explicit(reauth_key, sizeof(reauth_key));
-+	memzero_explicit(new_key, sizeof(new_key));
- 	if (binding)
- 		memzero_explicit(channel_key, sizeof(channel_key));
- 	return retval;
-@@ -2818,7 +2858,8 @@ static bool smb2_check_sess_setup_sign_req(struct ksmbd_work *work,
-  */
- static bool smb2_sess_needs_protection(struct ksmbd_session *sess)
- {
--	if (sess->sign)
-+	/* Pairs with smp_store_release(&sess->sign, true). */
-+	if (smp_load_acquire(&sess->sign))
- 		return true;
- 	if (!sess->enc)
- 		return false;
--- 
-2.98.0
-
+T24gVHVlLCAyMDI2LTA3LTE0IGF0IDEzOjQ0ICswMjAwLCBBbmdlbG9HaW9hY2NoaW5vIERlbCBS
+ZWdubyB3cm90ZToNCj4gVXAgdW50aWwgbm93LCBpZiBub3QgYWxsIGRpc3BsYXkgY29udHJvbGxl
+ciBwYXRocyB3ZXJlIHZhbGlkLCB0aGUNCj4gZHJpdmVyIHdvdWxkIGZhaWwgcHJvYmluZyBhbmQg
+cmVmdXNlIHRvIGJpbmQgY29tcG9uZW50czogd2hpbGUNCj4gdGhhdCB3YXMgYSBnb29kIGlkZWEg
+YmVmb3JlLCBub3cgdGhhdCBtZWRpYXRlay1kcm0gZ2FpbmVkIG11Y2gNCj4gbW9yZSBmbGV4aWJp
+bGl0eSwgaXQgaXMgZmluYWxseSBwb3NzaWJsZSB0byBncmFjZWZ1bGx5IGhhbmRsZQ0KPiB0aGlz
+IHNpdHVhdGlvbiBhbmQgcmVnaXN0ZXIgb25seSB0aGUgdmFsaWQgcGF0aHMgd2hpbGUgbGVhdmlu
+Zw0KPiB0aGUgaW52YWxpZCBvbmVzIHVucmVnaXN0ZXJlZCwgd2l0aG91dCBhbnkgY3Jhc2guDQo+
+IA0KPiBDb3VudCBob3cgbWFueSBvdXRwdXQgcGF0aHMgYXJlIGZvdW5kLCBhbmQgdGhlbiBjb3Vu
+dCBob3cgbWFueQ0KPiBoYXZlIGZhaWxlZCBwcm9iaW5nOiBpZiB0aGVyZSBpcyBhdCBsZWFzdCBv
+bmUgdmFsaWQgcGF0aCwgYXZvaWQNCj4gZXJyb3Jpbmcgb3V0LCBzbyB0aGF0IGF0IGxlYXN0IHNv
+bWUgb3V0cHV0cyB3aWxsIGp1c3Qgd29yay4NCj4gDQo+IE9mIGNvdXJzZSwgYW55IHBhdGggZmFp
+bGluZyBpcyBub3QgYSBjbGVhbiBzaXR1YXRpb24gYW5kIG11c3QgYmUNCj4gcmVzb2x2ZWQ6IGlu
+IHRoaXMgY2FzZSwgZnVuY3Rpb24gbXRrX2NydGNfY3JlYXRlKCkgc3RpbGwgcHJpbnRzDQo+IGVy
+cm9yIG1lc3NhZ2VzIHNvLCBldmVuIHRob3VnaCBzb21lIG91dHB1dCB3b3JrcywgdGhhdCB3aWxs
+IG5vdA0KPiBnbyB1bm5vdGljZWQsIGFzIGEgcXVpY2sgY2hlY2sgaW4ga21zZyB3aWxsIHNob3cg
+dGhlIGVycm9ycyB0aGF0DQo+IG1hZGUgYSBjZXJ0YWluIHBhdGggbm90IHRvIHJlZ2lzdGVyLg0K
+PiANCj4gU2lnbmVkLW9mZi1ieTogQW5nZWxvR2lvYWNjaGlubyBEZWwgUmVnbm8gPGFuZ2Vsb2dp
+b2FjY2hpbm8uZGVscmVnbm9AY29sbGFib3JhLmNvbT4NCj4gLS0tDQo+ICBkcml2ZXJzL2dwdS9k
+cm0vbWVkaWF0ZWsvbXRrX2RybV9kcnYuYyB8IDIwICsrKysrKysrKysrKysrKysrKy0tDQo+ICAx
+IGZpbGUgY2hhbmdlZCwgMTggaW5zZXJ0aW9ucygrKSwgMiBkZWxldGlvbnMoLSkNCj4gDQo+IGRp
+ZmYgLS1naXQgYS9kcml2ZXJzL2dwdS9kcm0vbWVkaWF0ZWsvbXRrX2RybV9kcnYuYyBiL2RyaXZl
+cnMvZ3B1L2RybS9tZWRpYXRlay9tdGtfZHJtX2Rydi5jDQo+IGluZGV4IDgyZDg0NGI2YWJmNy4u
+N2M5Y2I1MDkwOWM4IDEwMDY0NA0KPiAtLS0gYS9kcml2ZXJzL2dwdS9kcm0vbWVkaWF0ZWsvbXRr
+X2RybV9kcnYuYw0KPiArKysgYi9kcml2ZXJzL2dwdS9kcm0vbWVkaWF0ZWsvbXRrX2RybV9kcnYu
+Yw0KPiBAQCAtMzk0LDYgKzM5NCw4IEBAIHN0YXRpYyBpbnQgbXRrX2RybV9rbXNfaW5pdChzdHJ1
+Y3QgZHJtX2RldmljZSAqZHJtKQ0KPiAgCXN0cnVjdCBtdGtfZHJtX3ByaXZhdGUgKnByaXZfbjsN
+Cj4gIAlzdHJ1Y3QgZGV2aWNlICpkbWFfZGV2ID0gTlVMTDsNCj4gIAlzdHJ1Y3QgZHJtX2NydGMg
+KmNydGM7DQo+ICsJaW50IG51bV9mYWlsZWQgPSAwOw0KPiArCWludCBudW1fcGF0aHMgPSAwOw0K
+PiAgCWludCByZXQsIGksIGo7DQo+ICANCj4gIAlpZiAoZHJtX2Zpcm13YXJlX2RyaXZlcnNfb25s
+eSgpKQ0KPiBAQCAtNDYwLDE1ICs0NjIsMjkgQEAgc3RhdGljIGludCBtdGtfZHJtX2ttc19pbml0
+KHN0cnVjdCBkcm1fZGV2aWNlICpkcm0pDQo+ICAJCQlpZiAoIXByaXZfbi0+ZGF0YS0+b3V0cHV0
+X3BhdGhzW2ldLmxlbikNCj4gIAkJCQljb250aW51ZTsNCj4gIA0KPiArCQkJbnVtX3BhdGhzKys7
+DQo+ICsNCj4gKwkJCWRldl92ZGJnKGRybS0+ZGV2LA0KPiArCQkJCSAiW0NUUkwlZC1DUlRDJWRd
+IFBhdGggTGVuOiVkLCBDb250cm9sbGVyIE9yZGVyOiV1XG4iLA0KPiArCQkJCSBqLCBpLCBwcml2
+X24tPmRhdGEtPm91dHB1dF9wYXRoc1tpXS5sZW4sDQo+ICsJCQkJIHByaXZfbi0+ZGF0YS0+b3V0
+cHV0X3BhdGhzW2ldLm9yZGVyKTsNCj4gKw0KPiAgCQkJcmV0ID0gbXRrX2NydGNfY3JlYXRlKGRy
+bSwgaSwgaiwNCj4gIAkJCQkJICAgICAgcHJpdl9uLT5kYXRhLT5jb25uX3JvdXRlcywNCj4gIAkJ
+CQkJICAgICAgcHJpdl9uLT5kYXRhLT5udW1fY29ubl9yb3V0ZXMpOw0KPiArCQkJaWYgKHJldCA9
+PSAwKQ0KPiArCQkJCWJyZWFrOw0KPiAgDQo+IC0JCQlpZiAocmV0KQ0KPiAtCQkJCWdvdG8gZXJy
+X2NvbXBvbmVudF91bmJpbmQ7DQoNCkluIG10ODE3My1ldmIuZHRzIFsxXSwgdGhlIERTSSBpcyBk
+aXNhYmxlZC4gU28gd2hlbiBtdGtfY3J0Y19jcmVhdGUoKSB3b3VsZCBmYWlsIGZvciBmaXJzdCBw
+YXRoIChpID0gMCkuDQpJbiB0aGlzIHBhdGNoLCBoZXJlIGp1c3QgY29udGludWUgdG8gY3JlYXRl
+IGNydGMgZm9yIG5leHQgcGF0aCAoaSA9IDEpIGFuZCB0aGlzIHBhdGNoIHdvdWxkIGJlIGNydGMg
+MC4NCkJ1dCBpbiBtdGtfZmluZF9wb3NzaWJsZV9jcnRjcygpLCB0aGUgbmV4dCBwYXRoIChpID0g
+MSkgd291bGQgcmV0dXJuIEJJVCgxKSwNCnNvIHRoZXNlIHR3byBmdW5jdGlvbiB1c2UgYXN5bmNo
+cm9ub3VzIGluZGV4Lg0KUGxlYXNlIGZpeCB0aGlzLg0KDQpbMV0gaHR0cHM6Ly9naXQua2VybmVs
+Lm9yZy9wdWIvc2NtL2xpbnV4L2tlcm5lbC9naXQvdG9ydmFsZHMvbGludXguZ2l0L3RyZWUvYXJj
+aC9hcm02NC9ib290L2R0cy9tZWRpYXRlay9tdDgxNzMtZXZiLmR0cz9oPXY3LjQNCg0KUmVnYXJk
+cywNCkNLDQoNCj4gKwkJCW51bV9mYWlsZWQrKzsNCj4gIAkJfQ0KPiAgCX0NCj4gIA0KPiArCWlm
+IChudW1fZmFpbGVkID09IG51bV9wYXRocykgew0KPiArCQlkZXZfZXJyKGRybS0+ZGV2LCAiTm8g
+dmFsaWQgRGlzcGxheSBDb250cm9sbGVyIHBhdGghIEdvaW5nIG91dC5cbiIpOw0KPiArCQlyZXQg
+PSAtRU5PREVWOw0KPiArCQlnb3RvIGVycl9jb21wb25lbnRfdW5iaW5kOw0KPiArCX0NCj4gKw0K
+PiAgCS8qIElHVCB3aWxsIGNoZWNrIGlmIHRoZSBjdXJzb3Igc2l6ZSBpcyBjb25maWd1cmVkICov
+DQo+ICAJZHJtLT5tb2RlX2NvbmZpZy5jdXJzb3Jfd2lkdGggPSA1MTI7DQo+ICAJZHJtLT5tb2Rl
+X2NvbmZpZy5jdXJzb3JfaGVpZ2h0ID0gNTEyOw0KDQo=
