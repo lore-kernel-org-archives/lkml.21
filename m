@@ -1,59 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.120.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798643645;
-	b=mY1qyuBoroNtBcV7wDuwo3WoPAbIt29kwRqx5/RZqjN+XLXjVBHCz5t20f8qAyCLaxRG
-	 30JpRIYa0I6w578WNEYYSX6HMD/KW/aD7R/7+Osg4OfYGekmjZXAsecB1+pWlZ2uQ61pv
-	 v9jib2+sHd+SmYgkSqYHYzbnSQ4MC+EeYqHlBpbzi+J/oPqqmKc9kl5jZhiMXN85aEYSK
-	 T1y7D87Ts98Mg8gtyNFqAjmC/bvMoE1sZMrxdZSf82k4OpuJSOUPN6z2o1HN26taTgl1g
-	 gYRMrPKURe5JgIgXvwdWbaI39KhevHy6aVXoXflxbcet22o16WeIUCyvbWt+LNSKOyQ==
+	t=1798643766;
+	b=1SftkHP+NUAt5NI50Z+/xqdmnUnflXVWFJprtzDyxj9Si/Vv0AuIxq+oESPc3z/a/sVC
+	 B8OVwOtZgV1ompXhUznOZ5uTdy+uv2PPKRiWbIida36doTXZu4E971l5PdpebmpN4IucK
+	 /gLpXpxFRa2VhBqlRhwvkc3XeJI4E75LBr0SwmSGaT8ehwN/5+Q60OZsewzwkrszWMfYy
+	 RH/wlHwgStDJSWGTSDtlwpQdin6Z1FLIbsBqZlCC88VdQAwEMeMMorFx6yNkLI4/84uAs
+	 6SpChghvhEeMnBztwV3AuNNjmE1TojuuMI9YJNStWDjcg9+LThV8SwiN5Z7WpaYjshA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798643645;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=XKONiuwVnRRu+F9xtRzZhvIDqbgL4iDxfKozc89gOAE=;
-	b=KAEDft3F9TqyMhePhMNYYAap8b8SupAcCcPoPfhiDiKJuEGV2Y6Fo2raxmiWtrxlxxTE
-	 EWufMi8jZE+qYlBwZoduwXVydHSH2mFjzvg9xYXCw0KOzJzuTEH4uqykX4CrumwNWPudt
-	 w0FuenOwH8s/yGx1olOw+tk24EDB093qCM5aOcl760dcMs7M5kEFoYzKsS4FQF+WhKYr3
-	 toe7q6J6+BwU1Cef4BJDXsKQkAobgVi1wyMGC6OS1SPx/RAUaYCG1F7Fb9asg0BK36RM3
-	 7pw9bkyPfUSuj5li2gjfinfC3XCum3kCN8DL9MKoh9iBEQytJeV1bvQqaPlzqVhbgbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798643766;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=96mFRU1Yan6RauEOYctbGj1C56q291n+ZngGZsGnmEc=;
+	b=gX5tpQ1m3E8ldK3v9pEM+VCUl3HStlgaEzXOBIJaqh4RQilSn2Pa6mqpi9YVHIfXXoTq
+	 oOBRL5PUqc5WJ31RqtXJK0xGetXQ3wl9mWR5K/4PkDGEtTa+NQC6W2DuqyVowcKwr+CZg
+	 YfbypdSUnHTxffjmHpINMqgZLouHjwLdPPMkVTlEFjA7jyiauNwwXXl0AGQ5cfjcLqhVb
+	 aBDZdvNYaetjZTw1wyJ/dULkNCCmmjLaoJTv350Z/X/Q8YfVbGrZDGI2oUCEItu4/8BCk
+	 IblcMX7FObuMs43XzGKRSV0G4K5DcVCzEp+fmxdjKbXbUs1lICLdg2h59ZDuOpFP32A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=erikinkinen.fi;
-	spf=pass smtp.mailfrom=erikinkinen.fi;
-	arc=none smtp.remote-ip=172.234.120.78
-Received: from mail.erikinkinen.fi (mail.erikinkinen.fi [172.234.120.78])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lURnc+G7;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2200606A31F;
-	Wed, 30 Dec 2026 15:14:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2200606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=erikinkinen.fi
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=erikinkinen.fi
-Received: from toolbx (91-152-59-168.elisa-laajakaista.fi [91.152.59.168])
-	by mail.erikinkinen.fi (Postfix) with ESMTPSA id 8FC7B20076;
-	Wed, 30 Dec 2026 15:14:02 +0000 (UTC)
-From: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-To: Roman Vivchar <rva333@protonmail.com>
-Cc: Lee Jones <lee@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	ChiYuan Huang <cy_huang@richtek.com>,
-	Andy Shevchenko <andy.shevchenko@gmail.com>,
-	ChiaEn Wu <chiaen_wu@richtek.com>,
-	mfd@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH 0/2] mfd: mt6370: Allow boards without indicator LEDs
-Date: Wed, 30 Dec 2026 17:13:51 +0200
-Message-ID: <20261230151352.19935-1-erik.inkinen@erikinkinen.fi>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <l_QN1-_Peus6Q8ZQVCQeEjqrAfyrKgFEbjDtI29JMvL2OZYnybtf7Y2WX3nySqtw0LVFdCVtAULRI2Z0OCX4eYIthWQ444nz2CCsqzp305o=@protonmail.com>
-References: <cover.1798619643.git.erik.inkinen@erikinkinen.fi> <l_QN1-_Peus6Q8ZQVCQeEjqrAfyrKgFEbjDtI29JMvL2OZYnybtf7Y2WX3nySqtw0LVFdCVtAULRI2Z0OCX4eYIthWQ444nz2CCsqzp305o=@protonmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D37E606A685
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 15:16:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D37E606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lURnc+G7
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38ab8092b33so11091579eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 07:16:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798643764; x=1799248564; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=96mFRU1Yan6RauEOYctbGj1C56q291n+ZngGZsGnmEc=;
+        b=lURnc+G7TCIG6N0c10El25GjTM4bzWpbpg0CDeTl+zX/CKfd7WsRr7V4maKfpiNoiW
+         lQ98Z+2p/wae5Hd7c8gvz4aO7mS9KMYSbGjx/jaS4HEGf7o4m4cu0HT3NbnkemtkesN2
+         1KlXQefDJelVutrxC82qBrop2brZz2mYFZ8QAlrbH+dguzb5L73vG6vx+/H5W96L4eJ4
+         EsLtb4ND7K/sfZPxzFKkbbdAQteUq81EbtFHIgSB0Jah8gnOhOjZaeAsKgRh9hRcpK9+
+         zeGd39htd/o+UYPlgWbNdswRj9wNQLdLrBjfXDZ4ZGgkrHSJnKczlnndBOPR5CZfAKpG
+         aFQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798643764; x=1799248564;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=96mFRU1Yan6RauEOYctbGj1C56q291n+ZngGZsGnmEc=;
+        b=dSogbYiduBBYCW+gWIxzozOCTOZ5wyEZAv4AaDQ1wRcdBFnqUvA4ygHTkz7+cSF+Uh
+         EIIcBEunxbfuqkj6/sih8v21n1jX3wL0/at47o8C3oJQ8BF8dGVAHVmqaebZ4+3Qne9J
+         2nqDS5ZsgtQwKJr3YrW28/IzydPsGzKNkDR71NbfHH4yqjnllF2qBKjO2xBb3unGdc4F
+         8BC6jcpINLV9ABUx3env8JXBtQrhKWAFoAJpl/mNnuPsLawyq8pD1tZ45+2dLBNnKQNB
+         nbWrn3PyZO8aAeysh1yoHR3z2o6rSS3Rg/QELrkJ8lQKogo97sA+WQ9SHG+sKMujGzf2
+         HLTg==
+X-Forwarded-Encrypted: i=1; AL+hErFHYM8npWmWcNJ/89aokTwbRQCccxXP0DnmsufF+UFzauY80n3llQEEjSu1IewTmtRiCZzc1DhgHPZG7Oo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEKq76WwmL2EaMbDTW9qLwUIomCdKYJc2Xx02iSDIiYFgs8xjgw
+	kmt/rooe0d5oRjrGXYNpku4xfy76ZwRPGtCC5Q3+SiLQ38kMoJ5N6CXY
+X-Gm-Gg: AZFdTZdKClOxnlCVoTbamn2KsfSX/Ao2Fft6ReT1OQV2NWuFFP1BxQ0KQnlYcwGdhhz
+	DmfZYFslnYLdRc6EBR1ZX7Xk+HdUTiA4mSpeG+ILVOnggme+d7GkJsfQyMQpQ+fMkRJSDNQ60Xg
+	+f7Bj42eNKfYZeA5+CAEzTKEURnLr+f9FKg8znsyCrGN2EJVeQx20W/Z8F228lojlGHwzqHJs45
+	PJ1Fx9xoIRariQDE2krRgqCwjHGjWDyRN/OpT+jXgrE1CWW4oZNWJfMPQpJCbizh19yVW+cCzNO
+	Rbq2R2P4BQvEzlPvUb3f+3mlLQiGtKrnO1he6MBPiwe848LqAZcXZJVImOLZtYjW97avu2Hu2HE
+	1Zjdr5LsIG9v8WtS86uNxGhs2IA/9DxljJ6PBspUgee8Jd2bqmiVbEx17TWyEm3/RYaQh8AWP6n
+	akrx1vNXpyvcMNUEPCjic0pRRcHXL8FBY/lvELloN+7glv9JMybnrMC4fTqwoHnQsU/NFynbVDC
+	jBwdATCwzIiXu87LGKWVum8anmuaMcVGvlQZyrnM+UyzgZwjRSrY1v0sS19qx5mXbqX9odUDFkT
+	5kBwo36a112Z/0rgZMnUf/XTN9/I/geNwRp5WfW1VkzX0g==
+X-Received: by 2002:a05:7300:dc05:b0:38a:c38a:aa84 with SMTP id 5a478bee46e88-38b278e3df9mr32375359eec.24.1798643763953;
+        Wed, 30 Dec 2026 07:16:03 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38bfd67a38asm85490200eec.3.2026.12.30.07.16.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 07:16:03 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: David Heidelberg <david@ixit.cz>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	oe-linux-nfc@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net] nfc: st-nci: shut down SE timers on remove
+Date: Wed, 30 Dec 2026 22:15:56 +0700
+Message-Id: <20261230151556.827283-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,48 +101,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Dear Roman,
+st_nci_probe() initializes info->se_info.bwi_timer and
+info->se_info.se_active_timer via st_nci_se_init(), but st_nci_remove()
+never calls st_nci_se_deinit(). If either timer is still pending when
+the device is removed, its callback can fire after nci_free_device() and
+devm cleanup free ndev and info, causing a use-after-free.
 
-Thank you for reviewing the series. I included the Devicetree
-maintainers and mailing list in Cc. Could you please clarify which
-recipients you would expect in To for the binding patch?
+In addition, st_nci_se_deinit() only cancels the timers when bwi_active
+or se_active is true. That is insufficient because:
+- ST_NCI_EVT_WTX_REQUEST re-arms bwi_timer without setting bwi_active.
+- Both timer callbacks clear their active flag before finishing, so
+  st_nci_se_deinit() could skip waiting for an in-flight callback.
 
-> Are you sure the chip is physically present on the board?
+Call st_nci_se_deinit() in st_nci_remove() after nci_unregister_device()
+and before nci_free_device(), and unconditionally shut down both timers
+with timer_shutdown_sync() in st_nci_se_deinit().
 
-Yes. On the Volla Phone, register 0x00 at I2C address 0x34 returned
-0xe6 on five consecutive reads. The upper nibble identifies the MT6370.
-I verified that flash channel 1 drives the rear LED on both phones.
-On the Volla Phone X, I also tried all four indicator outputs. None
-produced any visible light.
+Found by code inspection; compile-tested with W=1
+(not triggered at runtime).
 
-I should have been clearer about "downstream". I reproduced the probe
-failure on both phones and tested the same driver change as patch 2/2
-on both. The kernels were based on v7.4-rc7 for the Volla Phone and
-next-20261218 for the Volla Phone X, with out-of-tree board support.
-I tested the standalone series in User-Mode Linux (UML) with a
-simulated I2C adapter. I had no board with indicator LEDs fitted.
+Fixes: 8ae01f796771 ("NFC: st21nfcb: Add support for secure element")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+---
+ drivers/nfc/st-nci/core.c | 1 +
+ drivers/nfc/st-nci/se.c   | 6 ++----
+ 2 files changed, 3 insertions(+), 4 deletions(-)
 
-> Perhaps, add mt6370.dtsi like most PMICs do, include it in your board,
-> [...]
+diff --git a/drivers/nfc/st-nci/core.c b/drivers/nfc/st-nci/core.c
+index 1ad3275e6c14..f535c8ecc3ff 100644
+--- a/drivers/nfc/st-nci/core.c
++++ b/drivers/nfc/st-nci/core.c
+@@ -166,6 +166,7 @@ void st_nci_remove(struct nci_dev *ndev)
+ 	ndlc_close(info->ndlc);
+ 
+ 	nci_unregister_device(ndev);
++	st_nci_se_deinit(ndev);
+ 	nci_free_device(ndev);
+ }
+ EXPORT_SYMBOL_GPL(st_nci_remove);
+diff --git a/drivers/nfc/st-nci/se.c b/drivers/nfc/st-nci/se.c
+index 607ec768eb7b..8ab18cb23386 100644
+--- a/drivers/nfc/st-nci/se.c
++++ b/drivers/nfc/st-nci/se.c
+@@ -751,10 +751,8 @@ void st_nci_se_deinit(struct nci_dev *ndev)
+ {
+ 	struct st_nci_info *info = nci_get_drvdata(ndev);
+ 
+-	if (info->se_info.bwi_active)
+-		timer_delete_sync(&info->se_info.bwi_timer);
+-	if (info->se_info.se_active)
+-		timer_delete_sync(&info->se_info.se_active_timer);
++	timer_shutdown_sync(&info->se_info.bwi_timer);
++	timer_shutdown_sync(&info->se_info.se_active_timer);
+ 
+ 	info->se_info.se_active = false;
+ 	info->se_info.bwi_active = false;
+-- 
+2.25.1
 
-I agree that a separate check for each unused function would not scale.
-I tried adding an indicator node with status = "disabled" and no LED
-children to both board DTBs. That cleared the missing-indicator error
-with the existing binding.
-
-In UML with CONFIG_SYSFS=y, the unmodified MFD core skipped the
-disabled indicator and the flash driver bound successfully.
-
-I did find one exception. With CONFIG_SYSFS=n, CONFIG_OF_KOBJ is also
-off, so the kernel drops disabled nodes when unflattening the tree.
-In that configuration the MFD core registered the indicator device
-and the RGB driver failed to probe, just as when the node was absent.
-
-Both phones use CONFIG_SYSFS=y, so a shared mt6370.dtsi with the
-indicator disabled by default looks sufficient for these boards.
-
-Would the MFD and Devicetree maintainers prefer the shared .dtsi
-approach, leaving the CONFIG_OF_KOBJ=n case to be addressed separately?
-
-Best regards,
-Erik Inkinen
