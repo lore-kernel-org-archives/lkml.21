@@ -1,97 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798627645;
-	b=zH5Vb8pk24SljAz1eRKCRKMXx6xh+h+UlXBcVTz7xMGTc2nVsMfLqQMXAu43GJxJ01qS
-	 yogoC8iexcdvVYOVQy+4l1UC3Xw+6FPCttwYiViY5tT0NU6+u193tcfQTYAQ8cEdDj0/u
-	 L5RlJoztJGPumKyZsvnGSYicqQrO3ZeKWiljvlc8TXhplX+oqjHW3bDiqicvGbx5FKej/
-	 mx8Gv1IlIqxaH8Sb6JnAaVSJovcr3Y576HpNspJUQiGUtcb0kL1Vp1IHErIiZLAlIArxy
-	 Ommnna0EByT4K0NmiXyX57OC0noi97fsB+0T4RwEPoyB3W4RuF7f+kYnULGLmEvR3Og==
+	t=1798627669;
+	b=VNI0nGgZLnW1E7Wjdk+v6H5jEm8uinIRSeQiAkZQ5x7ruBzZhPJluUehjJB3VTAX4zCP
+	 wlk0BqP47tEFVEbjz4iEflSqJqMkcifuSHMzo4Dp1H9Pegq/HHfp5l1z4TR/xbsL1JZs2
+	 6JrbAKWHr1CwfXPYBAqNqdWPAOL1q+rH9FISLjR2+rQ17MciF0sHni39px2fADinIxhVo
+	 tShrQf7mXlTOTQwT0pEnhrzRHajJsClUTMFs0z5w6nY72Tg2dhtuiHFHq4Nfo3g4BGBic
+	 0sJJjtCjj5Qh6yPv/uA+SAZNgimvOvZK+q0NHpf8OKfAKVeemda6eMUKn88JpyMyRag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798627645;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798627669;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=gVAKW0cR0GEupSySgZJakAA5RwLT/LbvbYhw/msMPPE=;
-	b=b9wsHwVGsufgyD0izZjwobhjiitAaYx6hO+r7NMj4n+FJvKH54JWZp+uro2H6nYgeDYn
-	 otsM+kHCMJpddvOsenz9/yMuEI8C5JdUEg33SB8bYJd6L0uiyRQrWAdnpRo2xBGsqtqWc
-	 7Y135C9kUcPakFnXWtJwzaYyQhNqoXxoEBmD9444re2pBR9qqluyUQRwoOaCcs/WFFLkd
-	 INYRaUCDwgRAOzLUHbVTfMd/O0A5S3VcXCMdhjuN3zlDdRKNpke6YqyBPrsa1O3fSnV3P
-	 qglljjDiJan6uGJak2O9y08bP7AzvGfVgjL/vVWwwqKq/EtIiaOwc6nBTtTnvFfjbTg==
+	bh=bs/yQbF6XP9x1S8kxNPTY7QEhsht7rxzPdnvQ2XivKY=;
+	b=h4ma++MFlmfNAV50xpXCnNWO/DIXo/NBnzOuXgNcf4HGU9E8LvqCCQYfircw73R6GeeI
+	 RlBcC/n0uUzwqdwM+UKA1ex9nz0wWIMrq6UdLtPv6qdAbbNw5rDTyUYBXBiiUWcqN5FVD
+	 qBolfAFT0vTcQBPC2UlCBWSYtFooUr5sfstZ/sS7th8qDF/M//13CGypJY3OKkSGajZp3
+	 3+Vfvym+YBlxM+W5XMi00dxFrOywlTkcmKaX49ZmXshOqPGySTdbGMQ52b1ELS27tubQI
+	 F3kWgOSEUwkuDdsnXr1DC7yUN58TWlvdfz6egtTu37nGjiIRMylyR1fxe90ygJT3WYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r3tauKQn;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TSpC5mHF;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19093606A688
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 10:47:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19093606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5AAC606A335
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 10:47:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5AAC606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r3tauKQn
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38acbc73b74so6837467eec.0
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 02:47:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TSpC5mHF
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-cd60c5da24cso4345145a12.0
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 02:47:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798627644; x=1799232444; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798627668; x=1799232468; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gVAKW0cR0GEupSySgZJakAA5RwLT/LbvbYhw/msMPPE=;
-        b=r3tauKQn7uYO+u+hwLNGh15TA1GKbirybzU9RCQnzDplnMGarbmetBxkNOFRdKev9O
-         cAdjV6RYdngO6xg5o7NNDC0neVtw1uVPOzhl4rgzjiQM66xxggqVAt6zVMsoUgGuqjnr
-         IH51w2//6bYDi91tGOFcsLclp1SBzVhMgApsEGQWdUh/3xEFGNYaxGaZwwEplJTesart
-         qLcC8kR6Xbrrfw0zpnCvrgT9Rvxo7FtHRzYPL8jdz0wdip/+Zc6jI6XkWpZv8Wx4FumD
-         svkDLunp7BeqTcLppsX4vRkC+sOC4XAhbvQsIzj4wn9D5qCnFNReyyH4S3hCwbWJI/Fl
-         T5RA==
+        bh=bs/yQbF6XP9x1S8kxNPTY7QEhsht7rxzPdnvQ2XivKY=;
+        b=TSpC5mHFSfIMFTrLER0hwGybMdhpTwUyt1C8fuoyxBMP1CZiDnT8caeHQ9bzqFxjiM
+         0vgnDN+2XBvnb3Ht4LEPWrw7RV1CRnk6872XKdDBMf9gYhekZk63w/a9U/E6CcpdAsjw
+         VgX6yYH1XL8yLb29Dw2dkji2ifQNI3L5AYz+BqR+YfkKH6aYIpX5X9LsfhKexLmyljjN
+         p9gO91JbnI2Ac/d4Fd/TiXqlxTeEQDan/7GI2yRyIAlQ+inUOtVoKeE0oLycq5rsemX3
+         BAECf1gcQ2m5qMTbwFerEDEdomJU0drdRFM5QCLcxeGerwhXjq30MOr98LTT1zX5MH3a
+         j1sQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798627644; x=1799232444;
+        d=1e100.net; s=20260707; t=1798627668; x=1799232468;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gVAKW0cR0GEupSySgZJakAA5RwLT/LbvbYhw/msMPPE=;
-        b=ex0C7mfMCaDRamIZwqSUt/PJLLkRbceYoT4rRN8dgANwuVfmSP94MD07UEXk2KkFs+
-         cMA/nVCeERIPEISQp+KyULMsuE8wSnwN+CQwnY9CXWj5mk6vyM71js+FoS9z5uGX776J
-         79pRU2dKdZKXK/+yeYqpeNEQU/LtBSFxBmdQ3TNrtRQa+p6M9DIspEab8e6ThioO4qhe
-         HyknFUqzF6UQnSeQo65nl/SuTxcMpnqqvGpxKBo++Rf0Mi4XChUrbGpLKlNjhGhIPAl1
-         jsMOy3YAg/AciSE9WMpxtUWnQaG7RaihFvw3pF92kGSWKBjFpVznw758mp8Zi74OI/uQ
-         gFyw==
-X-Forwarded-Encrypted: i=1; AL+hErGtSREttleO/XDuyPCaS0q6dkq11o6WeaCUiDXccPgx0syCgTsqTJ2OGGoFv0jJ/B3CE6bxWwV9PNcBXl8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMaRRmcPg+IYR/8dN+xYpJ00SZPZv8ewI3yIWKxE8Xb1YJTozU
-	ay/KlAOYjroUj/aCCcGtLnnX9FLbYEhcLkvYf9wkjSAp/Pq+eQfjO0Iq8/X8+1COrPE=
-X-Gm-Gg: AZFdTZeGGWPezrVHvlPxoNaqQvAyZREpb4NgEimSCu9vZ5HEvSzDGnCJ1crpVqyYxbP
-	8mOY6GO+PImteL8x2Eg2Knk5v6iZ4sZFvs5pfD6+HaHY4ygQlkuSM3BgVTtiU//tqFDMxxEY4U6
-	KK28wiEsLegpRG9ebgt7xQNJLj8R8MRKE33z4B+90ONvsQ8jfiz1ctv0lFoM7Cndp8ozvT42Tax
-	CJWGZ640JSIEWsbJuMAuLMJMYoWNysaCtUndLXoJkVJv1WDjpUHqYr+TzsQTA60FWZRVDgr8NUN
-	WX+2uoQK4auL9SdIX2QuIkwvj+gtbed0qL5ZC61vLrU7fOC/GykryonU84bZWRti2i1+vn0EMfm
-	OIlKWpZmRqgcKmDw8O3KVQt5Zld654C2ab5iW4JV+s8OYuctfmjBCQdmpOWXQgqHVYYM2cSNiKN
-	dRMM4ygEehNKjcQN2B3tiOTuC482q6AXNSS3fFI9LAYoZPPQqzIlcEgFhs6igmhe/iKeLEzGcPu
-	KVFS2H5Bt9xDAUR2QKxBCI4pBBsQHx6laWK4LVq3kEu8eKUsXSjzh4KOfey9QvyRpfGDQ6E4Sgj
-	0jMOsVKCcv70Wv9QFFHfLPH7CKwFiCmubYCLss9Q/FMEvo9pQW20LwiVjM/8I2jvb/rXY8o6Zy2
-	TLgZVubZis1b2wq0t
-X-Received: by 2002:a05:7300:4305:b0:38a:a118:b2bb with SMTP id 5a478bee46e88-38b278ad987mr39953984eec.5.1798627644042;
-        Wed, 30 Dec 2026 02:47:24 -0800 (PST)
-Received: from distiller-vi0m.tail560161.ts.net ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d20786ef2sm56353949eec.7.2026.12.30.02.47.20
+        bh=bs/yQbF6XP9x1S8kxNPTY7QEhsht7rxzPdnvQ2XivKY=;
+        b=AQJl7DaXEVpDwk/5GCtJgbbSQD5em4Po+EIN/t8v/v+TALWUB/7VJX7nG7skfJU+d0
+         SaCGly2jlCxanc0V0bZ99urgBrPAkZ2QKmltUSJGnstelSOMgYC5QcohISxFLVvOk7cQ
+         MSC86zx5UEJRnWCGPsEiT3TlmRApMS93WnXIvNIw2trl5G+T1FoQUgP94HqUQ3QP5E1B
+         /ctU0CAPt4fZfU6hkUZcxkdSP5NzhM1v3k04rJBZZp+6yGfS/bxaV2eTBYYCOMK/2zmL
+         tqjLQerJdrzyDwa3NVq8kZXNUpg+D1coE2N/IMlB+qtKsEv7t4YqolOAWGs6iNdJCo2G
+         iueg==
+X-Forwarded-Encrypted: i=1; AL+hErEnVCt0FsYUa67w4AHJr0IyMXaNLd0urH5qN1AoCt5D+eS4FyHmQFIGRgHmHbcN7wu45rTUX9znm4JloVg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEsJkMHs/ajfLrto8cwj3rVenb2OKoiYreKBQZ+ENfAlGuQhDuP
+	Q9ZC1OCE1l5G2mYcfWZZyRWOc9jmErI8xLsszrm9CCs25EbCBf+sS6mb
+X-Gm-Gg: AZFdTZecdgwPiBYT8Dyd9bWKXr4U3gGUMetV1BCYCn0dTHybIsYeOYkD4b4jPpDbbAd
+	UffjyoJwnXKg54MLjQVvka1AvT7BFprubpJlS6EmjzFrPBd36Ah4PoKZTgWc6CuFMk5GgL7JmUN
+	IJyh7HZGjFF2uZcmOyWIiOrTcN/dFFtu/9ImTYundHLt/6/FpwJnll7ARlswuiRmbW2o0dbNqLw
+	ckzg2nF3FYSrFgbEQfJ50SDifSJs8Rrvy3CZzwjOtb06Au1x4arTFBTEtPh7l/hxW4R7CzevihM
+	pSNnguxpt9xP33kEBLns0gvPMpj43cPEII9EJJu3sWbt4Mwehn4dHdbXtHtAxZ+YVwEr0NGb25O
+	CP1214ZQBytxa/GSXMIWXQSERGcHhEWVbuzIzBOYhwx7Ux3ypbtwqzkGuR1yGy+g+3y4ogh3PIl
+	XLDubS3kK0bJzIvUM/86C53YcXpyND0HIXJ3Vlohi/GVqxaFeW80VTC19DhX3VqxqRt52+1gUji
+	ewQcb5jwNNKkDPUSKtEchqom10ybaGpbuX8Sm8J3SPD95Aec4LkYcZlRC2yzeAx+4Db5kX5Qw+L
+	DkOzn0+qr13GbB5+7WvOkJkKgC8yTMSfSQ9ZOSoKqs8wRpcgOJCXZVEU/8SV
+X-Received: by 2002:a05:6a21:8281:b0:42a:558d:fe6d with SMTP id adf61e73a8af0-430ddb173demr23568633637.52.1798627667420;
+        Wed, 30 Dec 2026 02:47:47 -0800 (PST)
+Received: from [127.0.1.1] ([216.195.223.48])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4633e8666sm10630440a12.10.2026.12.30.02.47.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 02:47:23 -0800 (PST)
-From: Utsav Balar <utsavbalar1231@gmail.com>
-To: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
-	Oded Gabbay <ogabbay@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	Igor Paunovic <royalnet026@gmail.com>,
-	Arun Iyengar <aiyengar1990@gmail.com>,
-	Gyeyoung Baek <gye976@gmail.com>,
-	dri-devel@lists.freedesktop.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] accel/rocket: Tear the device down after the devres of the last core
-Date: Wed, 30 Dec 2026 16:17:17 +0530
-Message-ID: <20261230104711.12a127184be9-utsavbalar1231@gmail.com>
+        Wed, 30 Dec 2026 02:47:47 -0800 (PST)
+From: Yangxi Xiang <xyangxi5@gmail.com>
+To: Richard Weinberger <richard@nod.at>,
+	Zhihao Cheng <chengzhihao1@huawei.com>
+Cc: Miquel Raynal <miquel.raynal@bootlin.com>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	linux-mtd@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Yangxi Xiang <xyangxi5@gmail.com>
+Subject: [PATCH] ubi: Fix races in volume update and atomic LEB change
+Date: Wed, 30 Dec 2026 18:47:40 +0800
+Message-Id: <20261230104740.428001-1-xyangxi5@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,110 +101,352 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The resets, the clocks and the interrupt handler of a core are devres of
-the core's own device and point into rdev->cores. When the last core is
-removed, or the first one fails to probe, that array is freed before the
-driver core releases them:
+get_exclusive() prevents other users from opening a volume, but does
+not serialize operations on the same volume descriptor.
 
-  BUG: KASAN: slab-use-after-free in devm_reset_control_bulk_release+0xbc/0xf0
-   devm_reset_control_bulk_release
-   release_nodes
-   devres_release_all
-   device_unbind_cleanup
-   really_probe
+Starting a zero-length volume update during an atomic LEB change
+overwrites vol->upd_buf and frees the new buffer while leaving
+changing_leb set, so vol_cdev_release() frees vol->upd_buf a second
+time. Concurrent writes can also race on vol->upd_buf and
+vol->upd_received.
 
-Without KASAN a failed probe ended in a NULL pointer dereference below
-reset_control_put_internal().
+Serialize volume updates and atomic LEB changes with a per-volume
+mutex and reject new operations while either is in progress. Replace
+the updating, changing_leb, and direct_writes bitfields with booleans
+so flags updated under different locks cannot race.
 
-Move the teardown into a devres action of the core's device. It is added
-before everything rocket_core_init() asks for, so it runs last.
+Free vol->upd_buf and drop exclusive mode if starting an operation
+fails, and clear vol->upd_buf after freeing it. Only notify listeners
+of a zero-length update on success.
 
-On an RK3576 with KASAN, loading and unloading the module three times and
-unbinding its two cores by hand three times gave 14 of these reports. With
-this change there is none.
-
-Fixes: 349a91af66d6 ("accel/rocket: release the shared device's devres on teardown")
+Fixes: 801c135ce73d ("UBI: Unsorted Block Images")
+Fixes: e653879c2697 ("UBI: implement atomic LEB change ioctl")
 Cc: stable@vger.kernel.org
-Signed-off-by: Utsav Balar <utsavbalar1231@gmail.com>
+Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
 ---
-Tested on an RK3576, v7.4 plus Jiaxing Hu's RK3576 series. The bug
-does not depend on that series.
+ drivers/mtd/ubi/cdev.c | 56 +++++++++++++++++++++++++++++++++---------
+ drivers/mtd/ubi/ubi.h  |  9 ++++---
+ drivers/mtd/ubi/upd.c  | 37 ++++++++++++++++------------
+ drivers/mtd/ubi/vmt.c  |  1 +
+ drivers/mtd/ubi/vtbl.c |  2 ++
+ 5 files changed, 74 insertions(+), 31 deletions(-)
 
-Gyeyoung Baek's component RFC would also get rid of it. This is the small
-fix for v7.4.
-
- drivers/accel/rocket/rocket_drv.c | 35 ++++++++++++++++++-------------
- 1 file changed, 20 insertions(+), 15 deletions(-)
-
-diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/rocket_drv.c
-index e62a20edeca7..96c96912c977 100644
---- a/drivers/accel/rocket/rocket_drv.c
-+++ b/drivers/accel/rocket/rocket_drv.c
-@@ -172,6 +172,21 @@ static int rocket_core_hw_index(struct device *dev)
- 	return -ENODEV;
- }
+diff --git a/drivers/mtd/ubi/cdev.c b/drivers/mtd/ubi/cdev.c
+index 8dd005e..64ba4b5 100644
+--- a/drivers/mtd/ubi/cdev.c
++++ b/drivers/mtd/ubi/cdev.c
+@@ -122,19 +122,23 @@ static int vol_cdev_release(struct inode *inode, struct file *file)
+ 	dbg_gen("release device %d, volume %d, mode %d",
+ 		vol->ubi->ubi_num, vol->vol_id, desc->mode);
  
-+/*
-+ * Runs after the devres of a core is gone: its resets, clocks and interrupt
-+ * handler point to rdev->cores.
-+ */
-+static void rocket_release_device(void *data)
-+{
-+	if (rdev->num_cores > 0)
-+		return;
-+
-+	/* Last core removed, deinitialize DRM device. */
-+	rocket_device_fini(rdev);
-+	rdev = NULL;
-+	devres_release_group(&drm_dev->dev, rdev_group);
-+}
-+
- static int rocket_probe(struct platform_device *pdev)
++	mutex_lock(&vol->upd_mutex);
+ 	if (vol->updating) {
+ 		ubi_warn(vol->ubi, "update of volume %d not finished, volume is damaged",
+ 			 vol->vol_id);
+ 		ubi_assert(!vol->changing_leb);
+ 		vol->updating = 0;
+ 		vfree(vol->upd_buf);
++		vol->upd_buf = NULL;
+ 	} else if (vol->changing_leb) {
+ 		dbg_gen("only %lld of %lld bytes received for atomic LEB change for volume %d:%d, cancel",
+ 			vol->upd_received, vol->upd_bytes, vol->ubi->ubi_num,
+ 			vol->vol_id);
+ 		vol->changing_leb = 0;
+ 		vfree(vol->upd_buf);
++		vol->upd_buf = NULL;
+ 	}
++	mutex_unlock(&vol->upd_mutex);
+ 
+ 	ubi_close_volume(desc);
+ 	return 0;
+@@ -324,12 +328,16 @@ static ssize_t vol_cdev_write(struct file *file, const char __user *buf,
+ 			      size_t count, loff_t *offp)
  {
- 	int index = rocket_core_hw_index(&pdev->dev);
-@@ -197,6 +212,10 @@ static int rocket_probe(struct platform_device *pdev)
- 		devres_close_group(&drm_dev->dev, rdev_group);
+ 	int err = 0;
++	ssize_t ret;
+ 	struct ubi_volume_desc *desc = file->private_data;
+ 	struct ubi_volume *vol = desc->vol;
+ 	struct ubi_device *ubi = vol->ubi;
+ 
+-	if (!vol->updating && !vol->changing_leb)
++	mutex_lock(&vol->upd_mutex);
++	if (!vol->updating && !vol->changing_leb) {
++		mutex_unlock(&vol->upd_mutex);
+ 		return vol_cdev_direct_write(file, buf, count, offp);
++	}
+ 
+ 	if (vol->updating)
+ 		err = ubi_more_update_data(ubi, vol, buf, count);
+@@ -339,19 +347,21 @@ static ssize_t vol_cdev_write(struct file *file, const char __user *buf,
+ 	if (err < 0) {
+ 		ubi_err(ubi, "cannot accept more %zd bytes of data, error %d",
+ 			count, err);
+-		return err;
++		ret = err;
++		goto out_unlock;
  	}
  
-+	ret = devm_add_action_or_reset(&pdev->dev, rocket_release_device, NULL);
-+	if (ret)
-+		return ret;
++	ret = count;
+ 	if (err) {
+ 		/*
+ 		 * The operation is finished, @err contains number of actually
+ 		 * written bytes.
+ 		 */
+-		count = err;
++		ret = err;
+ 
+ 		if (vol->changing_leb) {
+ 			revoke_exclusive(desc, UBI_READWRITE);
+-			return count;
++			goto out_unlock;
+ 		}
+ 
+ 		/*
+@@ -359,8 +369,10 @@ static ssize_t vol_cdev_write(struct file *file, const char __user *buf,
+ 		 * as we want to make sure what we wrote was correctly written.
+ 		 */
+ 		err = ubi_check_volume(ubi, vol->vol_id);
+-		if (err < 0)
+-			return err;
++		if (err < 0) {
++			ret = err;
++			goto out_unlock;
++		}
+ 
+ 		if (err) {
+ 			ubi_warn(ubi, "volume %d on UBI device %d is corrupted",
+@@ -372,7 +384,9 @@ static ssize_t vol_cdev_write(struct file *file, const char __user *buf,
+ 		revoke_exclusive(desc, UBI_READWRITE);
+ 	}
+ 
+-	return count;
++out_unlock:
++	mutex_unlock(&vol->upd_mutex);
++	return ret;
+ }
+ 
+ static long vol_cdev_ioctl(struct file *file, unsigned int cmd,
+@@ -413,15 +427,22 @@ static long vol_cdev_ioctl(struct file *file, unsigned int cmd,
+ 			break;
+ 		}
+ 
++		mutex_lock(&vol->upd_mutex);
++		if (vol->updating || vol->changing_leb) {
++			err = -EBUSY;
++			goto out_unlock;
++		}
 +
- 	unsigned int core = rdev->num_cores;
+ 		err = get_exclusive(desc);
+ 		if (err < 0)
+-			break;
++			goto out_unlock;
  
- 	dev_set_drvdata(&pdev->dev, rdev);
-@@ -208,16 +227,9 @@ static int rocket_probe(struct platform_device *pdev)
- 	rdev->num_cores++;
- 
- 	ret = rocket_core_init(&rdev->cores[core]);
--	if (ret) {
-+	if (ret)
- 		rdev->num_cores--;
- 
--		if (rdev->num_cores == 0) {
--			rocket_device_fini(rdev);
--			rdev = NULL;
--			devres_release_group(&drm_dev->dev, rdev_group);
+ 		err = ubi_start_update(ubi, vol, bytes);
+-		if (bytes == 0) {
++		if (!err && bytes == 0)
+ 			ubi_volume_notify(ubi, vol, UBI_VOLUME_UPDATED);
++		if (err || bytes == 0)
+ 			revoke_exclusive(desc, UBI_READWRITE);
 -		}
--	}
--
- 	return ret;
++		mutex_unlock(&vol->upd_mutex);
+ 		break;
+ 	}
+ 
+@@ -449,13 +470,20 @@ static long vol_cdev_ioctl(struct file *file, unsigned int cmd,
+ 		    req.bytes < 0 || req.bytes > vol->usable_leb_size)
+ 			break;
+ 
++		mutex_lock(&vol->upd_mutex);
++		if (vol->updating || vol->changing_leb) {
++			err = -EBUSY;
++			goto out_unlock;
++		}
++
+ 		err = get_exclusive(desc);
+ 		if (err < 0)
+-			break;
++			goto out_unlock;
+ 
+ 		err = ubi_start_leb_change(ubi, vol, &req);
+-		if (req.bytes == 0)
++		if (err || req.bytes == 0)
+ 			revoke_exclusive(desc, UBI_READWRITE);
++		mutex_unlock(&vol->upd_mutex);
+ 		break;
+ 	}
+ 
+@@ -581,6 +609,10 @@ static long vol_cdev_ioctl(struct file *file, unsigned int cmd,
+ 		break;
+ 	}
+ 	return err;
++
++out_unlock:
++	mutex_unlock(&vol->upd_mutex);
++	return err;
  }
  
-@@ -233,13 +245,6 @@ static void rocket_remove(struct platform_device *pdev)
+ /**
+diff --git a/drivers/mtd/ubi/ubi.h b/drivers/mtd/ubi/ubi.h
+index 8a9ac60..cd76c9d 100644
+--- a/drivers/mtd/ubi/ubi.h
++++ b/drivers/mtd/ubi/ubi.h
+@@ -304,6 +304,7 @@ struct ubi_eba_leb_desc {
+  *                atomic LEB change
+  * @upd_buf: update buffer which is used to collect update data or data for
+  *           atomic LEB change
++ * @upd_mutex: serializes volume update and atomic LEB change operations
+  *
+  * @eba_tbl: EBA table of this volume (LEB->PEB mapping)
+  * @skip_check: %1 if CRC check of this static volume should be skipped.
+@@ -355,15 +356,17 @@ struct ubi_volume {
+ 	long long upd_bytes;
+ 	long long upd_received;
+ 	void *upd_buf;
++	/* Serializes volume update and atomic LEB change state */
++	struct mutex upd_mutex;
  
- 	rocket_core_fini(&rdev->cores[core]);
- 	rdev->num_cores--;
+ 	struct ubi_eba_table *eba_tbl;
+ 	unsigned int skip_check:1;
+ 	unsigned int checked:1;
+ 	unsigned int corrupted:1;
+ 	unsigned int upd_marker:1;
+-	unsigned int updating:1;
+-	unsigned int changing_leb:1;
+-	unsigned int direct_writes:1;
++	bool updating;
++	bool changing_leb;
++	bool direct_writes;
+ 
+ #ifdef CONFIG_MTD_UBI_FASTMAP
+ 	unsigned long *checkmap;
+diff --git a/drivers/mtd/ubi/upd.c b/drivers/mtd/ubi/upd.c
+index 962f693..8cc2ebd 100644
+--- a/drivers/mtd/ubi/upd.c
++++ b/drivers/mtd/ubi/upd.c
+@@ -121,32 +121,29 @@ int ubi_start_update(struct ubi_device *ubi, struct ubi_volume *vol,
+ 	vol->updating = 1;
+ 
+ 	vol->upd_buf = vmalloc(ubi->leb_size);
+-	if (!vol->upd_buf)
+-		return -ENOMEM;
++	if (!vol->upd_buf) {
++		err = -ENOMEM;
++		goto out_free;
++	}
+ 
+ 	err = set_update_marker(ubi, vol);
+ 	if (err)
+-		return err;
++		goto out_free;
+ 
+ 	/* Before updating - wipe out the volume */
+ 	for (i = 0; i < vol->reserved_pebs; i++) {
+ 		err = ubi_eba_unmap_leb(ubi, vol, i);
+ 		if (err)
+-			return err;
++			goto out_free;
+ 	}
+ 
+ 	err = ubi_wl_flush(ubi, UBI_ALL, UBI_ALL);
+ 	if (err)
+-		return err;
++		goto out_free;
+ 
+ 	if (bytes == 0) {
+ 		err = clear_update_marker(ubi, vol, 0);
+-		if (err)
+-			return err;
 -
--	if (rdev->num_cores == 0) {
--		/* Last core removed, deinitialize DRM device. */
--		rocket_device_fini(rdev);
--		rdev = NULL;
--		devres_release_group(&drm_dev->dev, rdev_group);
--	}
+-		vfree(vol->upd_buf);
+-		vol->updating = 0;
+-		return 0;
++		goto out_free;
+ 	}
+ 
+ 	vol->upd_ebs = div_u64(bytes + vol->usable_leb_size - 1,
+@@ -154,6 +151,12 @@ int ubi_start_update(struct ubi_device *ubi, struct ubi_volume *vol,
+ 	vol->upd_bytes = bytes;
+ 	vol->upd_received = 0;
+ 	return 0;
++
++out_free:
++	vfree(vol->upd_buf);
++	vol->upd_buf = NULL;
++	vol->updating = 0;
++	return err;
  }
  
- static const struct of_device_id dt_match[] = {
+ /**
+@@ -175,15 +178,15 @@ int ubi_start_leb_change(struct ubi_device *ubi, struct ubi_volume *vol,
+ 	if (req->bytes == 0)
+ 		return ubi_eba_atomic_leb_change(ubi, vol, req->lnum, NULL, 0);
+ 
+-	vol->upd_bytes = req->bytes;
+-	vol->upd_received = 0;
+-	vol->changing_leb = 1;
+-	vol->ch_lnum = req->lnum;
+-
+ 	vol->upd_buf = vmalloc(ALIGN((int)req->bytes, ubi->min_io_size));
+ 	if (!vol->upd_buf)
+ 		return -ENOMEM;
+ 
++	vol->upd_bytes = req->bytes;
++	vol->upd_received = 0;
++	vol->ch_lnum = req->lnum;
++	vol->changing_leb = 1;
++
+ 	return 0;
+ }
+ 
+@@ -358,6 +361,7 @@ int ubi_more_update_data(struct ubi_device *ubi, struct ubi_volume *vol,
+ 		vol->updating = 0;
+ 		err = to_write;
+ 		vfree(vol->upd_buf);
++		vol->upd_buf = NULL;
+ 	}
+ 
+ 	return err;
+@@ -414,6 +418,7 @@ int ubi_more_leb_change_data(struct ubi_device *ubi, struct ubi_volume *vol,
+ 		vol->changing_leb = 0;
+ 		err = count;
+ 		vfree(vol->upd_buf);
++		vol->upd_buf = NULL;
+ 	}
+ 
+ 	return err;
+diff --git a/drivers/mtd/ubi/vmt.c b/drivers/mtd/ubi/vmt.c
+index 50192b9..c3df210 100644
+--- a/drivers/mtd/ubi/vmt.c
++++ b/drivers/mtd/ubi/vmt.c
+@@ -175,6 +175,7 @@ int ubi_create_volume(struct ubi_device *ubi, struct ubi_mkvol_req *req)
+ 	vol = kzalloc_obj(struct ubi_volume);
+ 	if (!vol)
+ 		return -ENOMEM;
++	mutex_init(&vol->upd_mutex);
+ 
+ 	device_initialize(&vol->dev);
+ 	vol->dev.release = vol_release;
+diff --git a/drivers/mtd/ubi/vtbl.c b/drivers/mtd/ubi/vtbl.c
+index 06d87a3..15f44e3 100644
+--- a/drivers/mtd/ubi/vtbl.c
++++ b/drivers/mtd/ubi/vtbl.c
+@@ -534,6 +534,7 @@ static int init_volumes(struct ubi_device *ubi,
+ 		vol = kzalloc_obj(struct ubi_volume);
+ 		if (!vol)
+ 			return -ENOMEM;
++		mutex_init(&vol->upd_mutex);
+ 
+ 		vol->reserved_pebs = be32_to_cpu(vtbl[i].reserved_pebs);
+ 		vol->alignment = be32_to_cpu(vtbl[i].alignment);
+@@ -626,6 +627,7 @@ static int init_volumes(struct ubi_device *ubi,
+ 	vol = kzalloc_obj(struct ubi_volume);
+ 	if (!vol)
+ 		return -ENOMEM;
++	mutex_init(&vol->upd_mutex);
+ 
+ 	vol->reserved_pebs = UBI_LAYOUT_VOLUME_EBS;
+ 	vol->alignment = UBI_LAYOUT_VOLUME_ALIGN;
 -- 
-2.98.0
+2.34.1
+
 
