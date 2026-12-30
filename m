@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.120.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620374;
-	b=TpDV2XfEtd3g7jl4Ypo2rGrTiPdqc3vyebWkQon1PZsNIthebR5NHZDX14VTek6cPW8U
-	 vRue2KFv+hiaIspn9ioLpeRciVfk4A/V9v4vWJkmvIPE+xQh+J/DAuqO43ZGq/IgX6+eB
-	 rVMIJIEyoHCFyoLH6+0E8F2hK9GUDg/miF0KUKRHnoRn0VNTSEL090EHL5xDxzzwb/3bn
-	 IE+8LKebR27lC9ziEOmm2K5GFITSpPAxg+uLepMY9SxxF6jljE4nZCaN9BWPsQLAIGpOH
-	 J3WDZ/eRziQAKaeoi8Pg0dNtLHPUJ6LvX29UxfpTnsr3opxFvHUiR1E5ZtNm6UMNWtQ==
+	t=1798620376;
+	b=Qpoe61KJW7WoYJPwZPyqxDJKthPJGJUo8yPBYCrrSkEnREpy0ziZ6PHZJO+eCdVw3L29
+	 QZ6e1e+LNjLtttJ6vdRAEbojN73EOxeltCV22yx+mHoC0D8EktUzDO/1y22QVkTrupWIW
+	 rr8aNu8MiagheB4hR4Io3BfZQuK/rfLhgzJAZtTFhEJBh8r2rVgfFQ6GioU+z5URuX+dF
+	 sqwTg6tHlgDnmZweNboSE/RpohzBu/ed+qRq1c5LSRCWe/iRjPQXTCuq9cF33K6bTHKiC
+	 Lhf5d0U7V/Ag2q1ZfTyviAqnK3Mwc+pSZ4a3b3LX8brySAdvdgyvPbIBWQRzfA/WBMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620374;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798620376;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=zVdHDjJqQOw6Q469I5NX1aymaJQAUhDhfTUrW+A1cqo=;
-	b=QCHr/oTCmoqPzspzRvH18rUcEzYg+r8/oNt0ORdbIm0GW5PrLqw6X11M/gAShIMnxtWP
-	 0TCXYwwYrsfO0UxX9mJCj53xwTVe3Swc3dB2ix1yWR7BtLVCcSZvZUqMwQ9LFhNRlJN/h
-	 0uklGPb70S5AFKMGqXwTeLVFRh9J3VyvpQEbMLM2EDQwzekMrwgOjgZk4tvVdoTNYQy8G
-	 W3JTC0V+kVYIuNM7JVX3va8TuCPUcoZ8QMRacjv+VXMbvKPsjr4IFw3FA3fdrXmff31ZX
-	 3q8Xu/nPjn4NZNARRZvrp4O32SkGYWN4aTKLDJWPUlVr3PpOmyJaylDkq+//v+nVZKA==
+	bh=IN0XLpWz/d89dm5SZvVfbqenjzubuqnHcXDomuU2UNE=;
+	b=XRRLpD7+v0i9JCu0ezHcL52Kx9DYcHDzDvQmKxUxN6zciKofbYoSCS2jU9VeElQRVZRN
+	 +RMt0GAYdqhRbG/9QXj93CUWqQ3vPAYZ4FwTcBt+FA1kxR6HJPstPzt17nDvyixHbs7eQ
+	 Pu3I6eUpHc1p9lqzQs7zjMZ1pfHmTnaQ+w17aOfHAXXmZBe7UkWc5CCAxQiM5KUgxBZSq
+	 FJTFbvylrp+p8J8ZbAdfRMdPJzn/jNVicU+w/JVi+UV1hBssN6yMcgT8rHUPf7gyPI+xN
+	 YMv0tqCVAzrkZxQnYaH+J5ZTWya84MHGv6r4ep8BhP5l5Fr1UaVrP8q1tCC67vadqMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=erikinkinen.fi;
 	spf=pass smtp.mailfrom=erikinkinen.fi;
@@ -24,14 +24,14 @@ Received: from mail.erikinkinen.fi (mail.erikinkinen.fi [172.234.120.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B4D0606A699;
-	Wed, 30 Dec 2026 08:46:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B4D0606A699
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A48C606A69C;
+	Wed, 30 Dec 2026 08:46:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A48C606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=erikinkinen.fi
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=erikinkinen.fi
 Received: from toolbx (91-152-59-168.elisa-laajakaista.fi [91.152.59.168])
-	by mail.erikinkinen.fi (Postfix) with ESMTPSA id F3D8E20221;
-	Wed, 30 Dec 2026 08:46:09 +0000 (UTC)
+	by mail.erikinkinen.fi (Postfix) with ESMTPSA id 76AD2200C7;
+	Wed, 30 Dec 2026 08:46:06 +0000 (UTC)
 From: Erik Inkinen <erik.inkinen@erikinkinen.fi>
 To: Lee Jones <lee@kernel.org>
 Cc: Rob Herring <robh@kernel.org>,
@@ -47,9 +47,9 @@ Cc: Rob Herring <robh@kernel.org>,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org
-Subject: [PATCH 2/2] mfd: mt6370: Register the indicator only when described
-Date: Wed, 30 Dec 2026 10:44:39 +0200
-Message-ID: <ac4f5ac471bff33a6f91b9b4ac86dd1ff454a8a9.1798619643.git.erik.inkinen@erikinkinen.fi>
+Subject: [PATCH 1/2] dt-bindings: mfd: mediatek: Make the MT6370 indicator optional
+Date: Wed, 30 Dec 2026 10:44:38 +0200
+Message-ID: <393d7461b7cdc2d3d85d5c48e870bc937ab79643.1798619643.git.erik.inkinen@erikinkinen.fi>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <cover.1798619643.git.erik.inkinen@erikinkinen.fi>
 References: <cover.1798619643.git.erik.inkinen@erikinkinen.fi>
@@ -64,73 +64,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The MFD core still creates a platform device when it cannot find a
-matching child node. On the Volla Phone and Volla Phone X, which have
-no indicator LEDs, this causes the MT6370 RGB driver to probe with
-zero LED outputs and fail with -EINVAL at boot.
+The Volla Phone and Volla Phone X use the MT6370 flashlight outputs
+but have no LEDs connected to the indicator outputs. Requiring an
+indicator node makes both device trees fail validation.
 
-Register the indicator separately when an available child matches
-"mediatek,mt6370-indicator". Keep the independent flashlight in the
-common cell array so the camera flash remains available on both phones.
+Allow boards to omit the indicator node. Keep the existing constraints
+on the node when present and leave the flashlight requirement intact.
 
-Fixes: b2adf788e603 ("mfd: mt6370: Add MediaTek MT6370 support")
 Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
 ---
- drivers/mfd/mt6370.c | 25 +++++++++++++++++++------
- 1 file changed, 19 insertions(+), 6 deletions(-)
+ Documentation/devicetree/bindings/mfd/mediatek,mt6370.yaml | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/drivers/mfd/mt6370.c b/drivers/mfd/mt6370.c
-index a7e5808b98ab..1f14d29d6323 100644
---- a/drivers/mfd/mt6370.c
-+++ b/drivers/mfd/mt6370.c
-@@ -12,6 +12,7 @@
- #include <linux/kernel.h>
- #include <linux/mfd/core.h>
- #include <linux/module.h>
-+#include <linux/of.h>
- #include <linux/regmap.h>
- 
- #include "mt6370.h"
-@@ -137,13 +138,14 @@ static const struct mfd_cell mt6370_devices[] = {
- 		    NULL, NULL, 0, 0, "mediatek,mt6370-charger"),
- 	MFD_CELL_OF("mt6370-flashlight",
- 		    NULL, NULL, 0, 0, "mediatek,mt6370-flashlight"),
--	MFD_CELL_OF("mt6370-indicator",
--		    NULL, NULL, 0, 0, "mediatek,mt6370-indicator"),
- 	MFD_CELL_OF("mt6370-tcpc",
- 		    NULL, NULL, 0, 0, "mediatek,mt6370-tcpc"),
- 	MFD_CELL_RES("mt6370-regulator", mt6370_regulator_irqs),
- };
- 
-+static const struct mfd_cell mt6370_indicator =
-+	MFD_CELL_OF("mt6370-indicator", NULL, NULL, 0, 0, "mediatek,mt6370-indicator");
-+
- static const struct mfd_cell mt6370_exclusive_devices[] = {
- 	MFD_CELL_OF("mt6370-backlight",
- 		    NULL, NULL, 0, 0, "mediatek,mt6370-backlight"),
-@@ -286,10 +288,21 @@ static int mt6370_probe(struct i2c_client *i2c)
- 	if (ret)
- 		return dev_err_probe(dev, ret, "Failed to add the exclusive devices\n");
- 
--	return devm_mfd_add_devices(dev, PLATFORM_DEVID_AUTO,
--				    mt6370_devices, ARRAY_SIZE(mt6370_devices),
--				    NULL, 0,
--				    regmap_irq_get_domain(info->irq_data));
-+	ret = devm_mfd_add_devices(dev, PLATFORM_DEVID_AUTO,
-+				   mt6370_devices, ARRAY_SIZE(mt6370_devices),
-+				   NULL, 0, regmap_irq_get_domain(info->irq_data));
-+	if (ret)
-+		return ret;
-+
-+	/* Only boards with an indicator describe its LED outputs. */
-+	for_each_available_child_of_node_scoped(dev->of_node, child) {
-+		if (of_device_is_compatible(child, mt6370_indicator.of_compatible))
-+			return devm_mfd_add_devices(dev, PLATFORM_DEVID_AUTO,
-+						    &mt6370_indicator, 1, NULL, 0,
-+						    regmap_irq_get_domain(info->irq_data));
-+	}
-+
-+	return 0;
- }
- 
- static const struct of_device_id mt6370_match_table[] = {
+diff --git a/Documentation/devicetree/bindings/mfd/mediatek,mt6370.yaml b/Documentation/devicetree/bindings/mfd/mediatek,mt6370.yaml
+index c9574b243046..abd498876f14 100644
+--- a/Documentation/devicetree/bindings/mfd/mediatek,mt6370.yaml
++++ b/Documentation/devicetree/bindings/mfd/mediatek,mt6370.yaml
+@@ -104,7 +104,6 @@ required:
+   - regulators
+   - adc
+   - backlight
+-  - indicator
+   - tcpc
+   - charger
+   - flashlight
