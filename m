@@ -1,104 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798635182;
-	b=UL+PgAxTDhnn0c0IpKzv1R0fb8/tYbo2iO/xwmfNxg/9oUy1jiWRgZw4Iw9G2KRcpS00
-	 EfO7AwtMtoprPawFsQNtIUztieOEepTFvzCLMpocxciN3UQA2DxE9BqHsFlTxjrlF2ilE
-	 soUFLxLUFAokOvLMbes2cKiPTKt7NruWMlYo/WqI4G/O8kBDI7KO+cl6n9hMQcpa47DCo
-	 6KBPi06rnCp068hzpYgVwfY1z/n2j4G8T01/xkROmsxdFHHp5BlYHCGp07DM+6Vb3tgHe
-	 VvLg6jJgyxNK64BFAF3SYlgCAHeav2+u5JxvNkJJiFWiW4RPEJ/IHVNjK7IHIHjtwEg==
+	t=1798635274;
+	b=xYFpT59XVA9tv97e+u0OKcDoEv4T13cv7Gm195wHNfQkIKNgqO0+cm1pM17R73E71KJt
+	 72r8R94U79sRjz7qnMmrFjVwdsgJt26epAkv9iYfT2Y7tu+WenebUfMNp6GAAVy62+rSZ
+	 b/IXIjVVRecn75BRfuvsQLVJEzDaNlQC8DMueaj++oBSrS4Jkozcq/LeYO0sF7eu3Orem
+	 qcbJfLn3KLbduuxl+dFlDsGb4THyAT4wWpwr6C0rqgtEbNcriCzMnatqxX802jVqzw9fI
+	 FX1P6/o3MeqjiunWnY0aeYAKQNMYWbwaOw1JnWC3Tp9KXvxr6leoKkiqzieFV8+7RZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798635182;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ps9tr1YkSh0uum0Uu7hm1TRA3UbWhN6rIRCUWFa1yAE=;
-	b=XEvEi5BtKeFf4Mejf7oAgJKk+u7xNf25hMSl1SeJlXiXRlsWErF6mUmD0Ewm4LXk25D9
-	 EqCylPSwKbvHss0v7PTzpSZLEe41HBswrb8rVRAQjunqniDquIhMUzC1jr1t/xXovdI+w
-	 qrlE56pUl7nYtkXOSv1+VqwA3h0d8OdT0pMvvc590frIxdLLCeGoYhuuJKx/TwxW6HZDp
-	 GHGN5hH8bYTX/64K66bW5kEWnc+fuibowyuaN3jb2GGznJBYWv4EMruu3KA3F8M5kHzaq
-	 nSPS0Hrt74LASuhsyGxe5x2pIay39seqvHys1kyD8mSER4qJnt2o4RZvxtHFSC0QLog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635274;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=IR1vqDITIZv7GIK75eRr12QX+Xb7KPh1WgUgjsb0Jmk=;
+	b=McJ3XEd+sEYLie5q6rCF9p/9hgB0NH5Z93Vf+Y2bgQUxTmAjKfkV2y63vi32L/SvnkLO
+	 BAN++Qy0/qaCW0TI7AvlgYUvj1OcIm6i5oFEk//sJLjigLkTjkFln1NDAaNLqB3F9P2z9
+	 cDKkq4P/fpCibdGlB8B1K9E9M+3ZsDf+WEp+g8C5AymTvKmv4e1f6ibO/h1EEzaMKm2R4
+	 rFEHpVuQMVB3tYJaEwOIa8SZO4j1Sqah/Op+J25kdwfUN3XN6k017KBoaXaILrQdrwdN/
+	 fLdyc5GuVnIRLnT1lgZMd0mm6W6pTugomJ23/k8Rkjud0cgDwKCSmBLFmEP+tKkWqKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XHrHOTtI;
-	arc=none smtp.remote-ip=74.125.227.130
-Received: from mail-pj2-f2.google.com (mail-pj2-f2.google.com [74.125.227.130])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dJuxxUdu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A15A0606A335
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 12:53:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A15A0606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6078606A31F;
+	Wed, 30 Dec 2026 12:54:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XHrHOTtI
-Received: by mail-pj2-f2.google.com with SMTP id 98e67ed59e1d1-3bd05d202b8so3819a91.0
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 04:53:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798635181; x=1799239981; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ps9tr1YkSh0uum0Uu7hm1TRA3UbWhN6rIRCUWFa1yAE=;
-        b=XHrHOTtIfUxG9xIYcyOoHkgz96tCmY7P+oB9TM3JLQ8njBiwpRa2e5F5puWbSd0w5y
-         LiyGZyIkEwESd28YtkvRJOa5464mfRcELljzRFm5Vpz9Gf3yn/I86W8tiEZMuxJYGIzZ
-         mBgiXEznHByqdk1+DWsDxmkRgsYK3PiM2q5G0u/32yc8SIwbgO1CrJNFRK9TzhwKTyEP
-         VbfRDXKpX97KAt0LtxqtpCnlh/xi54MHZ+ojT06HN9H8w2c0DuFtn7G+xSG9/4OYUhdi
-         6HamBo0Wo9ao5SU2thyRukj6Uqs1RrIayz1FahgzVD8wFnfx5iCZifo9F9/u3Lnw5bMp
-         yy1Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798635181; x=1799239981;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ps9tr1YkSh0uum0Uu7hm1TRA3UbWhN6rIRCUWFa1yAE=;
-        b=1x4YdFAgxIXvCNBm5oqZ4h5qbbcedQ0UDIjTRSFRNEhav9B0kfKlXxQ4hxe4sz8vLf
-         Z9ghFMIpg3RNTEghpJe5R2cen9AGEfl2OX930n3MNQXZ/7kJYkBTEMLJOFFFJKMPRlvc
-         XkIcix/euUBGKriyRuSvh7kceKm902vVV4tF0XMLnjhMYdiKiWLwR8qtpu54o8B1hg5r
-         J8z1aK5jHZMLID09dVq+zxVZkQTNbCN/fFbe1omBqEUy/OoA1KyLU6wTALYvNw+jIv+a
-         XPW/suDNIIrIjaTdFJwjeie8NsuzQRbXt6hgw2djPUODKf45R8wfZ1sL7YWEw5jW38Gc
-         1YeQ==
-X-Forwarded-Encrypted: i=1; AL+hErHHASNUZpcnTlEwtVvPEyMK5Ob+7be7pDCGULOIeKteCEYFpuyGApBGEp6Z1vg6Rup47nBPBWF+SPbAwWQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFv28zhf+xQ5yMhSjyFA7xvXZ2jc1nhdAn2knmTkGCCZFL3qU0O
-	Ltka6V2nLAXhjRLLUJdQY0d5ZkIm6AAF26gcH3YbEB6CvxmH5cgFHDXq
-X-Gm-Gg: AZFdTZfFDRa4X+No5tMJ9LXWsS2u4312ypnf5Myl+hom7pN8RAct9h81Dgwdwkh0YeE
-	TtwOYdtZUOc1UvnSyf/QivAwCTaB1H2hs041lFhvARiVHIbEA82b9wlpI5dtDQaBuZP4jDhnlqT
-	yWFOiU5nJ915aoYm9Qsy4tVLoq2PHTt+7g8W4C9GgVzGfrdeEtyhtxti3MHycn1OvdrplJdNz5O
-	vX3NRzG5xY+JTuJvlPwbgd0raG7U9Ckfwricd2be+8dhZx48AHq+Zty25t/iKr/N5Fh2BWX8Go0
-	oFafHdyIm1Sq6jFyAsvUCk45xr/X1LrBgVNL/aYOeJJ6gLRUopw9NCCBCyEUahJmPEBATV4lEDd
-	sRM44uljdUFt1yxlKfjEocliLgaejYTPxADIl8UaQtHG0qGB63B9H4K3tJWnDtd5bZq/4p4vK78
-	QKEsbmD2M4R/IjUuHxYefg9WQztZIbPlv2LwbDGd2YXbYVIJCv1XcMlRzkbVB5xxGFwN7fMIu5O
-	cJgaqw723od5LZQYsx7mP6C6FXsTm0+4aOTSzz7TJRT1/O/KByUz+UmGBGr0IiEBTcaGzoC/Mt1
-	wfox97wtxHdXfksILAs/0y1AnsmiukX5/U+UJCMe+ZhmNexXLTmgH5mOVBw=
-X-Received: by 2002:a17:90b:3c83:b0:3b4:9d6:5be3 with SMTP id 98e67ed59e1d1-3bbbb48d68bmr21348560a91.11.1798635180983;
-        Wed, 30 Dec 2026 04:53:00 -0800 (PST)
-Received: from amax.cluster.local ([115.233.223.43])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb830e7970sm52510238a91.15.2026.12.30.04.52.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 04:53:00 -0800 (PST)
-From: Haocheng Yu <l1za0.sec@gmail.com>
-To: Jakub Kicinski <kuba@kernel.org>
-Cc: Aaron Conole <aconole@redhat.com>,
-	Eelco Chaudron <echaudro@redhat.com>,
-	Ilya Maximets <i.maximets@ovn.org>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	dev@openvswitch.org,
-	linux-kernel@vger.kernel.org,
-	Yihe Zhang <l1zao@zju.edu.cn>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] net: openvswitch: only export ND data for zero ICMPv6 code
-Date: Wed, 30 Dec 2026 20:52:49 +0800
-Message-Id: <20261230125249.4083194-1-l1za0.sec@gmail.com>
-X-Mailer: git-send-email 2.30.2
-In-Reply-To: <20261229173856.55fd25f2@kernel.org>
-References: <20261221112817.585657-1-l1za0.sec@gmail.com> <20261229173856.55fd25f2@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dJuxxUdu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08FCD1F000DB;
+	Wed, 30 Dec 2026 12:54:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798635274;
+	bh=IR1vqDITIZv7GIK75eRr12QX+Xb7KPh1WgUgjsb0Jmk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=dJuxxUduQuTqiBX45frCghYNi/TRnEhOsdsuJHVxmSx9dtPyYTAj727OUVzTqzyCU
+	 kWBEXcs2/34nMOAj+jJ4mqS5hhIIIxzD6z+8n/V+G7GD3nFxDr0+Po7n0IiTno07p/
+	 /7N4TOOks2TQ8+Wi2k3WgqyDKoNbbFk7/74ofs2EniqXb4ikcmwDzMCn1woIfHC6or
+	 P8d8W8PeO/H4sXnFchmoOxZvFXQ8v29NxWIr2C6ht/vaF156lswzln4+3LZS0gDnVo
+	 6K1nzoS3AQLge0dsuwinRyWUPuO9s0gaPS9DNZA60Jju4ymv1zgzCJeTLSzu3OvdpP
+	 AH+PXyL9yC7IQ==
+Date: Wed, 30 Dec 2026 12:54:27 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Adil =?UTF-8?B?SMO8c3Jldg==?= Tepe <tadilhusrev@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ phone-devel@vger.kernel.org, crofts@kernel.org, sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 2/2] iio: proximity: add Imagis ISG5320A SAR sensor
+ driver
+Message-ID: <20261230125427.7f1741cf@jic23-hlaptop>
+In-Reply-To: <20261214070108.1262207-1-tadilhusrev@gmail.com>
+References: <20261214-isg5320a-v5-2-de5c0b012d65@gmail.com>
+	<sashiko-outbox-267334@kernel.org>
+	<20261214070108.1262207-1-tadilhusrev@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,35 +67,43 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 29, 2026 at 05:38:56PM -0800, Jakub Kicinski wrote:
-> The issue Sashiko complains about looks real / unintentional.
-> Can you try to address it or at least explain it away in the commit msg?
+On Mon, 14 Dec 2026 10:01:08 +0300
+Adil H=C3=BCsrev Tepe <tadilhusrev@gmail.com> wrote:
 
-Yes, I agree that this is a real inconsistency rather than a false
-positive. The serializer change alone leaves match_validate() using the
-old type-only test, so a nonzero-code NS/NA key cannot be round-tripped
-and the ND/CT_ORIG_TUPLE_IPV6 mask rules disagree with key extraction.
+> Thanks. Going through the seven:
+>=20
+> 1) [Medium] pm_ops omits system sleep and IRQ suspend callbacks
+>=20
+> This one is deliberate. The driver is runtime-PM only on purpose: on
+> system sleep the chip is left in whatever runtime state it is in, which
+> matches the vendor driver (its suspend/resume only stop and restart its
+> work items; they don't sleep the chip).
+>=20
+> The concrete failure modes don't seem to apply here:
+>  - The IRQ is not a wakeup source, so suspend_device_irqs() masks it for
+>    the whole suspend. The threaded handler therefore cannot run while
+>    the parent I2C adapter is suspended, so the __i2c_check_suspended() /
+>    -ESHUTDOWN path isn't reachable.
+>  - A grip transition during suspend latches INT low; on resume
+>    resume_device_irqs() re-enables the line and genirq resends the
+>    pending edge (check_irq_resend()), so the handler runs, reads IRQSRC
+>    and resyncs data->close. It does not stay wedged.
+> I've verified an s2idle (freeze) suspend/resume cycle on the hardware; I
+> have not verified a full mem suspend.
+>=20
+> The one case I can't dismiss is hibernation with actual power loss,
+> where the setup table and IRQFUNC state would be lost. If the
+> belt-and-braces form is preferred I'm happy to go back to
+> DEFINE_RUNTIME_DEV_PM_OPS() so the chip is force-suspended/resumed
+> across system sleep (that was in an earlier revision). I'll defer to
+> Jonathan on which he'd rather see.
 
-I sent v3 which addresses this in three parts. The serializer and
-match_validate() now both use sw_flow_key_is_nd(), so ND is required,
-allowed in a mask, and treated as overlapping CT_ORIG_TUPLE_IPV6 only for
-code-zero ND keys. An ND mask is now accepted only when both the type and
-the code are matched exactly; otherwise a wildcarded code can still let
-the mask inspect the ND/ct_orig union for nonzero-code packets. I also
-zero-initialize the packet key in ovs_vport_receive() so stale union
-bytes cannot be consumed by masked lookup.
+I'm fine with not covering all power management types fully.
+It is common enough that they don't matter for a given usecase and
+they can add a lot of complexity + verification requirements.
+Those who need them can deal with that later.
 
-I extended the QEMU test to exercise OVS_FLOW_CMD_NEW, GET and DEL
-without a UFID. The v3 kernel passed all 12 checks in three fresh boots:
-a code-1 flow without ND installs, looks up and deletes; code-1 keys with
-ND and ND masks with wildcarded code are rejected; a code-0 NS with ND
-still works; and a code-1 key with a CT_ORIG_TUPLE_IPV6 mask is accepted.
-The same test against v2 fails the nonzero-code flow installation and CT
-original tuple cases, and still accepts the wildcard-code ND mask.
 
-Thanks,
-Haocheng, Yihe
 
-pw-bot: cr
