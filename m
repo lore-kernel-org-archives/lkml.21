@@ -1,49 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798607974;
-	b=ppA5d2Wmd30ElvdkAMbiN0v/5yya6roxTnAW0i3lH0CoeltJlUomxT4can7Oc/IIY4wL
-	 lBXsXqIAIdGYx1K1zh6nM27+4MRpluCD2BwH+BqvM+dom3r7/3eAjGbx+Wnc//yltOq0a
-	 yOSv3YwDE0SYopYWr9lfp3KILzvmUtw71IhVAqHOg22IEmTQqa/msRDEBlPpj4OlxLoE0
-	 wpAhP7nrHpusxO7rq3IhBgdEhr0pVy+oKLDkIuTiCFCBM1R7inaUNuyDPLE76WXQnh5L7
-	 iOgEqahuAdx7uwzjuJJxgmHOipTKzDst4qb4N0lqi74y6KoqUBWcQ1Y1F8n+wty7XQQ==
+	t=1798608101;
+	b=U6Tgxl71a06qUzyBszBf/Xc4naDk1CgTyTGMDtEa4NFvz5KzSkGqgA0d4jJOhQuPMTSc
+	 atkjlym9X0B06/3r5vvIjM5a0vhhcznj56F1BAk3hIh/4MM/cObzxkAtbvbH3XLQdttgc
+	 kVj59qzbGNizUglfLXB4grpFnFe/mIR3jtdBnrYbZusRilAQ4T5cHEWOsnOYtvukDqkm2
+	 8HCtend3LJRWgeLSFD/uYk7xXi8Jqj2vQs9bw3aAp2RPDXvFVQDjLj0cmPAeM+a6t5HAn
+	 aSdiuOX1azzTaNuFAmLjGmMrUpIOgQGPjJhAtkz6wua5MUCIgEXtAI1nCP5SVVNHrog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798607974;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=u646YxC55qlcvfsiiC+mzuL4XZmj1GnDtkRvaFXsT1U=;
-	b=Js5YOE223jA3Tv0pwAKM/68xLKE6uahvQ1tm8FKdjHkwh3LND0CcsSzutGQjDNwLpdR5
-	 YT++w/an6eA1ZidWdGLVvrBFfVlLfnGuvJCK39qd13Dlhh3WamnlpALLQI6IGaZo6qYvm
-	 3ZhOFk9PgVi0eotGgqJu54c5uCMOM/CZSGeZfOSHdgLueNqfhrCFNKpai+oVc3lHHxMd4
-	 M6W3yb6MwJQrlXp6aq5xY0oNXY6fS6hroJHZIDbP8BfM9MSWH44+3R5jTiiKX4Fuafg/Z
-	 g5aAX/JO3IoQzvbQDSPTHd5sgb3+XccHB5h+RlWVqZUFYMmrr1zx6W9HB41M6uTY95g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798608101;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Eaob/F/91E9mLcYbXoDDfCpLRP/MmrgtwYz530ryx1M=;
+	b=BCg0FmkJJ1loB0nEWss94NtydN+zwzZge738C3r4kO6a/XrNzX1BrA8vVLrbOGYcr+2f
+	 MXqkX7BD7Ygj2u/H1c1aub/wXImXLkACTBmGfB3kqXgScADtiQWwB/+vd2J69pes3lDGc
+	 fSQguAz5JYDzQZHW6vcbUwqYbjr+atE24dVppRCv0g9+8j67mLPwQ2jVYLRWSaTHG/uTv
+	 ZfuXEv6E9rzyY02DzqSthnz41/zM0HaN9602L4HA3gUmOZKMnyRgz4lv9M0a+eDNiBz3w
+	 0V1qidj3o5lax7VmWSsmHmr2NWacmahcanI1kfcBvJbuQRWvClQqd+jKdUrRKvB9T6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Qy1DXMHz;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 732A7606A31F;
-	Wed, 30 Dec 2026 05:19:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 732A7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UJ6736ak;
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FFFF606A335
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 05:21:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FFFF606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Qy1DXMHz
-Received: from [10.7.70.20] (unknown [52.172.102.253])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 8594E20B7167;
-	Tue, 29 Dec 2026 21:19:23 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 8594E20B7167
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1798607968;
-	bh=u646YxC55qlcvfsiiC+mzuL4XZmj1GnDtkRvaFXsT1U=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Qy1DXMHzrTsku6k84mcKImIA7u8zk4koL5rglideChEakIcsEIdwx2NhUAIJHGBil
-	 b89noofFy8e4R0J7TMUlWN96Nez1bo/H+bBekARSkSdGjAGHO2jItm48WPebG096kv
-	 gnIVD3jrL8O45In+IW0Xm9arvM7DL1fzZmPDNxBk=
-Message-ID: <0fd7ecf3-c8e9-4147-b9ff-7abd5d59bb56@linux.microsoft.com>
-Date: Wed, 30 Dec 2026 10:49:23 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UJ6736ak
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3bbaf7b53d5so928377a91.0
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 21:21:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798608100; x=1799212900; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Eaob/F/91E9mLcYbXoDDfCpLRP/MmrgtwYz530ryx1M=;
+        b=UJ6736ak4+lg8eY+D/c3zHLxPHD2DGYlN5VlKrSr0hMRjozlAYkQ5VBFca/m6Jq/mR
+         mhB0XhtTjce0tZQc6ocD6S/N0OyamPqRBFSCfzTV1BR4PD60PaQdXOt54h/p07y95qAC
+         ILsSDyammaCuEI061x/hMBmt58Lw9IvUHH+w+htpg9XQWddvxpQkStuLSh7iMthpK4x7
+         +dxMoocZUmfgSNfhGXBhE65EcHTE+P9RBMPSRJSqe6ppqtKUc2Eck6CHK6r/+vMnXiEn
+         dTX6nWMGc6yaDGbLUrax1JpesBPKhjRdgBsHTzkU2WGMfC4SSCSVb270snVAxJ/jqmIJ
+         paOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798608100; x=1799212900;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Eaob/F/91E9mLcYbXoDDfCpLRP/MmrgtwYz530ryx1M=;
+        b=WKUgZTKs0FLNQcefHx8A4qivqq+t5XoE2fWgbZOykJiScQq5j4xrfAktKb8Rin4YJr
+         OWVbSALvCuQf9CN5E70rDE13SKzTzi/3JlXuVnvJSGk9/T9Vn0otFAYuc20bLQJJz+af
+         MvBAhygUpq0nhWyfIyrkC7NRECpxmZAWbWGdWCr0YVMj8qOmcdsQfFjxEYQiqQCG30Gh
+         rb0TKH6eCiDQQkBnE191GQJmlqiybWqRlpzN+Cq6+jN954S/dD5gt/8rujC8+L7TcaM/
+         vw4uI/9Y3DUJjYbaUgm5Eyzm1psm3Y2WoxfwpllwjpOGnyTqXmGKcR7HA13zUBweyJvc
+         ZLHw==
+X-Forwarded-Encrypted: i=1; AL+hErFyh1aFi0mw02SK0N211TFP9hkneRQm9xbmVhTRzxer3hW+56sZyOFNKOUYLjVEfw54JKMzjnDJWrvNYJY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJ6uJufNClgc8lKwVGtSYbGUUTq3GKiISlBX9DmMwR76eCQXc/
+	pRPsLU4Hs7aHX2XldgNdKyO5FN0YrK8oQWug9JiXc8lv6oR9JKQGGOuS
+X-Gm-Gg: AZFdTZcDXz/rpamFvEJ9sjkncDV39Qs8xURK8AJTP3kX/NZnEB1wI7/fvzVf+C4dTnV
+	8Edzpk11xVQQ1nIYimqiIV8R4LayeUrzib/jJr+MnsCSdtaFQr8BB4KMFWDYL8p0pf9kX+cYxZl
+	+aXQY1xRwR4T5Fnqzr4Xykl9fkA+y/Suu5bwmypgRRORDryFzqoZ0MHnvOE2wxk7KVJBAcWpUeI
+	VSDtQHsEMz8kfiPRxW+1JPrqG9kn8oTIZCT3AWDRVkdRpUL+KeJvInwwpnm4IJn9hrgPPhtAjLS
+	lbbhVu6P6ni1bQpumyegJBT6Gsg+s9ow/SYPiiJcvOobjsw9INGIurbn/Tspjzrh7FB4bbekm9K
+	rD9qzyOMvbcE3dbWC8SLS6BaJHCwzoMoicwAhH3L1CaQObAJ108zZATP0PLlOzAMNB6wryYngoD
+	H3NL7DP9fDpUKmlALJ2cxtWSC6nIm3TIIqyZFC0xt8cjuLDnSE5BRM6f//En6UK7y7DFRkvyF64
+	oQNcKWV2jeUCBnaHEXBg3OuLchOT1y7XAheXKg0GQIF5HPFN0xWj2uIAPn5AZ2RkB0EiobtfdwW
+	qWsYTH4+/f9XAYDsAzw/2Ho3a0P513gQmozzdxsj74GCl+L+uXgOiiKidGtTQ2luR+GZx6Y=
+X-Received: by 2002:a17:90b:39cf:b0:3bb:9fce:68f6 with SMTP id 98e67ed59e1d1-3bbbafad727mr36655188a91.2.1798608100407;
+        Tue, 29 Dec 2026 21:21:40 -0800 (PST)
+Received: from security.datascience.hku.hk ([175.159.181.20])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb190f8c1sm8798608a91.1.2026.12.29.21.21.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 21:21:40 -0800 (PST)
+From: Junzhe Yu <junzheyu1@gmail.com>
+To: Arnaldo Carvalho de Melo <acme@kernel.org>
+Cc: linux-perf-users@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@arm.com>,
+	Leo Yan <leo.yan@linaro.org>,
+	linux-kernel@vger.kernel.org
+Subject: [BUG] perf arm-spe: out-of-bounds reads on unvalidated ARM SPE metadata in perf.data
+Date: Wed, 30 Dec 2026 05:21:32 +0000
+Message-ID: <20261230052132.1255-1-junzheyu1@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,181 +104,159 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/5] x86/hyperv: Account for lazy mm_cpumask
- maintenance
-To: Michael Kelley <mhklinux@outlook.com>,
- "haiyangz@microsoft.com" <haiyangz@microsoft.com>,
- "wei.liu@kernel.org" <wei.liu@kernel.org>,
- "decui@microsoft.com" <decui@microsoft.com>,
- "tglx@kernel.org" <tglx@kernel.org>, "mingo@redhat.com" <mingo@redhat.com>,
- "bp@alien8.de" <bp@alien8.de>,
- "dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
- "x86@kernel.org" <x86@kernel.org>, "luto@kernel.org" <luto@kernel.org>,
- "peterz@infradead.org" <peterz@infradead.org>
-Cc: "dave.hansen@intel.com" <dave.hansen@intel.com>,
- "hpa@zytor.com" <hpa@zytor.com>, "riel@surriel.com" <riel@surriel.com>,
- "schandna@linux.microsoft.com" <schandna@linux.microsoft.com>,
- "qq570070308@gmail.com" <qq570070308@gmail.com>,
- "houwenlong.hwl@antgroup.com" <houwenlong.hwl@antgroup.com>,
- "zhouchuyi@bytedance.com" <zhouchuyi@bytedance.com>,
- "jgross@suse.com" <jgross@suse.com>,
- "linux-hyperv@vger.kernel.org" <linux-hyperv@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- zheyushen@microsoft.com
-References: <20261201043642.1054258-1-namjain@linux.microsoft.com>
- <MN2PR02MB68635EF5967949A3D3F4D425D4482@MN2PR02MB6863.namprd02.prod.outlook.com>
- <b16092e9-126f-46cf-aa00-0fad988b3318@linux.microsoft.com>
- <MN2PR02MB6863DBF888E44A6BBD2638CCD4572@MN2PR02MB6863.namprd02.prod.outlook.com>
-Content-Language: en-US
-From: Naman Jain <namjain@linux.microsoft.com>
-In-Reply-To: <MN2PR02MB6863DBF888E44A6BBD2638CCD4572@MN2PR02MB6863.namprd02.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+
+Hello,
+
+perf report crashes on crafted perf.data files that carry an ARM SPE
+PERF_RECORD_AUXTRACE_INFO record with a malformed metadata blob. There
+are two distinct memory-safety issues in
+arm_spe__alloc_metadata() (tools/perf/util/arm-spe.c), and one more
+directly downstream of it; all need nothing but read access to the
+file.
+
+1. Short metadata blob. The caller only enforces
+
+     header.size >= sizeof(perf_record_auxtrace_info) +
+                    ARM_SPE_AUXTRACE_V1_PRIV_SIZE          /* 16 */
+
+   but the v2 parse path then unconditionally reads the four header
+   words ptr[0..3] (32 bytes). A metadata blob of 24 bytes (the only
+   size in 17..31 that survives the 8-byte event alignment check in
+   perf_session__process_event()) makes the read of
+   ptr[ARM_SPE_CPUS_NUM] land 8 bytes past the blob. Placing that
+   event at the very end of the data section puts the load beyond the
+   end of the data-section mapping: SIGBUS in arm_spe__alloc_metadata
+   (arm-spe.c:1607).
 
 
+  ERROR: AddressSanitizer: BUS on unknown address (pc 0x57e7a0474ae2 bp 0x7ffcd74fb060 sp 0x7ffcd74fae20 T0)
+  The signal is caused by a READ memory access.
+  Hint: this fault was caused by a dereference of a high value address (see register values below).  Disassemble the provided pc to learn which register was used.
+      #0 0x57e7a0474ae2 in arm_spe__alloc_metadata util/arm-spe.c:1607
+      #1 0x57e7a0474ae2 in arm_spe_process_auxtrace_info util/arm-spe.c:1965
+      #2 0x57e7a03aaa62 in perf_event__process_auxtrace_info util/auxtrace.c:1421
+      #3 0x57e7a016904a in perf_session__process_user_event util/session.c:2430
+      #4 0x57e7a0172618 in perf_session__process_event util/session.c:3063
 
-On 12/7/2026 8:31 PM, Michael Kelley wrote:
-> From: Naman Jain <namjain@linux.microsoft.com> Sent: Monday, December 7, 2026 2:23 AM
->>
->> On 12/7/2026 4:49 AM, Michael Kelley wrote:
->>>
->>> An alternate approach to solving the problem would be to go ahead
->>> and clear the CPU in mm_cpumask in switch_mm_irqs_off()
->>> when a PV flush_tlb_multi function is set. In other words, put
->>> the behavior back like it was before commit 209954cbc7d0 with
->>> the assumption that for the PV flush case, the contention on
->>> mm_cpumask is the lesser evil. Is it possible to get comparative
->>> results on the reporter's 96-vCPU VM for this case to see if what
->>> I'm suggesting is valid?
->>>
->>> Note that Xen also has a PV flush_tlb_multi function that calls
->>> the Xen hypervisor and doesn't do flush_tlb_func(). So Xen
->>> guests would presumably have the same perf issue. My
->>> suggestion would solve the problem for Xen as well.
->>>
->>
->> I tried this. Is the diff below what you had in mind?
->>
->> Hyper-V and Xen set a flag when they install their PV flush, and
->> switch_mm_irqs_off() then clears the CPU from the previous mm. KVM is
->> intentionally left out because this problem does not seem to be present
->> there. Bare metal also keeps the lazy behaviour.
-> 
-> Agreed. KVM's PV flush_tlb_multi eventually goes through
-> native_flush_tlb_multi() so it should be OK as is.
-> 
->>
->> My local Azure VM testing results looks good, but I'll try to get more
->> testing if this is what you are suggesting.
-> 
-> Yes, this is exactly what I am suggesting. What you've implemented
-> below looks correct to me, but I don't have expertise in this code,
-> so definitely need the mm people to weigh in on the idea and your
-> proposed implementation.
-> 
-> Michael
-> 
-
-Thanks, Michael. We now have results for the eager clearing approach.
-It fixes the TLB flush regression, but on a large VM it brings back the
-context switch cost that commit 209954cbc7d0 removed. Based on that, I
-plan to keep the approach from this series with a different patch 5.
-Details are below.
-
-Zheyu Shen (Cc'ed) ran the large VM tests. We compared three kernels:
-
-   base   - linux-next, no changes
-   eager  - the diff from my previous reply: clear the CPU from
-            mm_cpumask() of the previous mm in switch_mm_irqs_off()
-            when the PV flush does not run flush_tlb_func()
-   v4     - patches 1-4 of this series, plus a new patch 5 that
-            flushes only the local CPU when no remote CPU needs the
-            flush, instead of forcing a mask trim (described below)
-
-Tests used (**lower is better** unless noted):
-
-   reproducer  - a single-threaded process runs on every CPU, returns
-                 to one CPU and loops on mprotect(). Each iteration
-                 needs a TLB flush, so stale mm_cpumask() bits show up
-                 directly. Unit: us per iteration.
-   ctx switch  - two processes ping-pong while the mm is used across
-                 all CPUs. This measures the cost of updating
-                 mm_cpumask() in switch_mm_irqs_off(). Unit: million
-                 switches per second, higher is better.
-   hackbench   - the benchmark used in commit 209954cbc7d0. Unit:
-                 seconds.
-   fork        - a synthetic test that recreates worker processes,
-                 like PyTorch DataLoader workers in the original
-                 SuperBench case. Unit: ms.
-
-1) 32-vCPU VM (Standard_D32ds_v5)
-
-   Test                      base      v3   eager
-   ----------------------  ------  ------  -------
-   reproducer (us)           20.7     1.9  2.0-2.5
-
-hackbench with eager was within 1% of base. At this size, eager looked
-like a good option.
-
-2) 368-vCPU VM, 4 sockets (Standard_HB368rs_v5, next-20261207)
-
-Medians of 3 runs. Percentages are relative to base.
-
-   Test                      base          v4          eager
-   ----------------------  ------  ------------  ------------
-   reproducer (us)          322.6    13.7 (-96%)    2.2 (-99%)
-   reproducer, after
-     1 s trim (us)              -     3.7           4.3
-   ctx switch (M/s)         30.67   34.07 (+11%)  12.51 (-59%)
-   hackbench -P (s)         1.645   1.545  (-6%)  1.642  (0%)
-   hackbench -T (s)         2.223   1.672 (-25%)  2.246  (+1%)
-   fork (ms)               321.66    6.44 (-98%)   4.41 (-99%)
-
-The eager context switch loss grows with the number of CPUs used:
-
-   CPUs used                 23     92    184    368
-   ----------------------  ----  -----  -----  -----
-   eager vs. base           -9%   -33%   -55%   -59%
-
-p99 context switch latency with eager was up to 2.1x worse. A separate
-workload running at the same time on the same VM lost 57% of its
-throughput with eager. The small loss at low CPU counts explains why
-the 32-vCPU tests did not show any cost.
-
-In short, eager wins the tests that mostly measure TLB flush cost (the
-reproducer and fork). v4 wins the tests that include context switches,
-and by a large margin as the CPU count grows.
-
-So eager has the fastest TLB flushes, but it writes mm_cpumask() on
-every context switch. With hundreds of CPUs, they all write to the
-same cache line of the mask. This is the contention that commit
-209954cbc7d0 removed, and on this VM it costs much more than the stale
-bits do. Context switches are also far more frequent than TLB flushes,
-so most of those writes are undone by the next switch. I don't think
-it is the lesser evil for PV guests.
+2. Unvalidated hdr_sz. ptr[ARM_SPE_HEADER_SIZE] is used both as a
+   u64-word offset (ptr += hdr_sz) and in an unsigned subtraction
+   (metadata_size - hdr_sz * sizeof(u64)) whose result is truncated to
+   an int. With hdr_sz = 0x1fffffff and metadata_size = 48, the
+   subtraction underflows and truncates to +48 while the per-CPU
+   pointer sits about 4 GiB past the buffer; the following memcpy()
+   reads from a wild address: SIGSEGV in
+   arm_spe__alloc_per_cpu_metadata (arm-spe.c:1573). Negative
+   truncations fail cleanly in zalloc(), so only the wrap case
+   crashes, but neither case is checked against the real metadata
+   size.
 
 
-Proposal for v4:
+  ERROR: AddressSanitizer: SEGV on unknown address 0x72bfc1d06008 (pc 0x72bec2509395 bp 0x7ffcf4063770 sp 0x7ffcf4063528 T0)
+  The signal is caused by a READ memory access.
+      #0 0x72bec2509395  (/lib/x86_64-linux-gnu/libc.so.6+0x1a1395) (BuildId: f4b9688e06e5cbd9a4d6ce8cb3c53d639fc8db42)
+      #1 0x63754e09dc0b in memcpy /usr/include/x86_64-linux-gnu/bits/string_fortified.h:29
+      #2 0x63754e09dc0b in arm_spe__alloc_per_cpu_metadata util/arm-spe.c:1573
+      #3 0x63754e09dc0b in arm_spe__alloc_metadata util/arm-spe.c:1622
+      #4 0x63754e09dc0b in arm_spe_process_auxtrace_info util/arm-spe.c:1965
 
-Keep patches 1-4 as they are and change patch 5.
+3. Related, found during validation: per_cpu_sz is never checked
+   against the per-CPU entry size the format implies
+   (ARM_SPE_CPU_PRIV_MAX). With nr_cpu = 2 and 16-byte per-CPU
+   entries, allocation succeeds and arm_spe__is_homogeneous()
+   unconditionally reads the MIDR at word 3 of each entry -- an 8-byte
+   read past each 16-byte allocation (AddressSanitizer:
+   heap-buffer-overflow read in arm_spe__is_homogeneous,
+   arm-spe.c:1939).
 
-In v3, patch 5 forces a mask trim when no remote CPU needs the flush.
-As Sashiko pointed out, lazy CPUs keep their bits, so later flushes
-can hit the same case and send the trim IPIs again. On the 368-vCPU VM
-this caused a large number of extra IPIs in hackbench -P.
 
-The new patch 5, flushes only the local CPU in that case and leaves the 
-stale bits to the existing once-per-second trim, as on bare metal and
-KVM. It sends no extra IPIs. The cost is that, for up to a second after
-a process has run on many CPUs, each flush still checks every CPU in the
-stale mask. That is the 13.7 us above, still about 24x faster than base.
+  READ of size 8 at 0x502000000a28 thread T0
+      #0 0x57994bd27dc0 in arm_spe__is_homogeneous util/arm-spe.c:1939
+      #1 0x57994bd27dc0 in arm_spe_process_auxtrace_info util/arm-spe.c:1992
+      #2 0x57994bc59a62 in perf_event__process_auxtrace_info util/auxtrace.c:1421
+      #3 0x57994ba1804a in perf_session__process_user_event util/session.c:2430
+      #4 0x57994ba21618 in perf_session__process_event util/session.c:3063
 
-This leaves Xen unchanged. Eager clearing would have fixed Xen too, but
-I'd rather not take the context switch cost for that. If Xen needs a
-fix, it could probably use the same filtering in its PV flush.
+Reproducer (writes the files by hand, no SPE hardware involved; I can
+send the generator and the sanitizer logs): poc.c generates
+poc_short24.data, poc_hdrsz.data and poc_smallcpu.data; run
+`perf report --stdio -i poc_short24.data` etc. on an ASan build of
+tools/perf.
 
-Unless there are objections, I'll send v4 along these lines.
+The 2026-07 auxtrace hardening series
+(https://lore.kernel.org/all/20260727161705.64807-1-acme@kernel.org/)
+added the *nr_cpu <= 0 guard in this function but left these three paths as
+they were. On master ec4bfec84a86 (2026-12-29) tools/perf/util/arm-spe.c is
+identical to the tested commit, so all three still reproduce there.
+
+Patch below (against tools/perf, no kernel Fixes: tag applies): reject
+blobs shorter than the v2 header (metadata_size < ARM_SPE_AUXTRACE_PRIV_MAX
+* sizeof(u64)), require hdr_sz > 0 and hdr_sz * sizeof(u64) <=
+metadata_size, and require per_cpu_sz >= ARM_SPE_CPU_PRIV_MAX *
+sizeof(u64). With it, every crafted file is rejected with the usual
+"Failed to parse Arm SPE metadata." (the hdr_sz file, which used to
+take a wild pointer, is stopped by the hdr_sz check); a well-formed v2
+file still parses under perf report and perf script.
+
+
+I can send the generator for the perf.data files and the sanitizer logs
+if you want them.
 
 Thanks,
-Naman
+Junzhe Yu
+junzheyu1@gmail.com
+
+---
+ tools/perf/util/arm-spe.c | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+diff --git a/tools/perf/util/arm-spe.c b/tools/perf/util/arm-spe.c
+index 8d95df2..46c14b0 100644
+--- a/tools/perf/util/arm-spe.c
++++ b/tools/perf/util/arm-spe.c
+@@ -1602,6 +1602,15 @@ static u64 **arm_spe__alloc_metadata(struct perf_record_auxtrace_info *info,
+ 		return NULL;
+ 	}
+ 
++	/*
++	 * The v2 header is ARM_SPE_AUXTRACE_PRIV_MAX u64 words long;
++	 * refuse to read it out of a shorter blob.
++	 */
++	if (metadata_size < ARM_SPE_AUXTRACE_PRIV_MAX * sizeof(u64)) {
++		*ver = 0;
++		return NULL;
++	}
++
+ 	*ver = ptr[ARM_SPE_HEADER_VERSION];
+ 	hdr_sz = ptr[ARM_SPE_HEADER_SIZE];
+ 	*nr_cpu = ptr[ARM_SPE_CPUS_NUM];
+@@ -1610,6 +1619,14 @@ static u64 **arm_spe__alloc_metadata(struct perf_record_auxtrace_info *info,
+ 	if (*nr_cpu <= 0)
+ 		return NULL;
+ 
++	/*
++	 * hdr_sz is the v2 header size in u64 units.  It has to stay
++	 * inside the metadata blob, otherwise ptr lands outside of it
++	 * and the metadata_size subtraction below underflows.
++	 */
++	if (hdr_sz <= 0 || (u64)hdr_sz * sizeof(u64) > metadata_size)
++		return NULL;
++
+ 	metadata = calloc(*nr_cpu, sizeof(*metadata));
+ 	if (!metadata)
+ 		return NULL;
+@@ -1618,6 +1635,14 @@ static u64 **arm_spe__alloc_metadata(struct perf_record_auxtrace_info *info,
+ 	ptr += hdr_sz;
+ 	per_cpu_sz = (metadata_size - (hdr_sz * sizeof(u64))) / (*nr_cpu);
+ 
++	/*
++	 * Each per CPU entry has to at least hold the
++	 * ARM_SPE_CPU_PRIV_MAX parameters: consumers read the MIDR at
++	 * ARM_SPE_CPU_MIDR unconditionally (arm_spe__is_homogeneous()).
++	 */
++	if (per_cpu_sz < (int)(ARM_SPE_CPU_PRIV_MAX * sizeof(u64)))
++		goto err_per_cpu_metadata;
++
+ 	for (i = 0; i < *nr_cpu; i++) {
+ 		metadata[i] = arm_spe__alloc_per_cpu_metadata(ptr, per_cpu_sz);
+ 		if (!metadata[i])
+Message-ID: <20261230131557.594396400-1-junzheyu1@gmail.com>
