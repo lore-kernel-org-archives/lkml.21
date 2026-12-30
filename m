@@ -1,108 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798639198;
-	b=vZfF/Igl+cQAt4vPvGuuMCTGMos1gISEJen4J4Bt5jB8lRXKZ4N4YIup6xrPJhuFu1QV
-	 e590qOOv9TlsRrtKIs/6x9GoT7kkq9Xken8XKmL4VrsKn90nyWIzsOiqbGCGNz5miQnwG
-	 ncjXG/FthiE444K7JHClnHW/MNh9VQp0AfSSLQXXoUJ4Qz+N24+E3tcBPYKt7TgYoliYY
-	 TewcPX+sxR2AVrn5jUyBKB+Cp/Q6UHVFDeiIcriwP1UReVq8vUbnXiNTPX7yXTi31mmWh
-	 Oa/+AKWxqi7VZk96bzWX53Iw95utzmTjG7h7l6ALWa6OP3rFcD7XJPErLO+tMH3r2Pw==
+	t=1798639310;
+	b=4QZIHDyDnd3Cm2Lp17M3nahyVj8lSNi6ab3jNaUIoenJZxzQ0ZG1T0BQmwaHyU4dL2HS
+	 sMg7csiUVZyj9wMJWQ9fOHNntky07L7IutYlYoeoQIiMBBeyhHmMA2cC408KKGzh0e4e5
+	 McDnE8yyQIgRgKNY+UXDmp01hPnzx5NiS5Fo7QblxgmmE0p9HGBuaY7OsnZlycBT5vUsx
+	 j8O+kBxluMhWcloK4vxcKyuRxPmF1cgROb7MfMcRoT3MtpKOfIufo4v1Q41wIStsW94p0
+	 3giFvrL19SFXABkxQAEyCXfqEPhAImbRvxgmVO7dTnP5SDutK3VZkgGQ5zP2zSdrihQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798639198;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798639310;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=j67AI6ho00O7yGdyDcqRsKCh66zqb/HLheLU5/lYnJA=;
-	b=jiAw/szyNeaVZoMCYlnKAM8fqTY9S59VdjhfgSNGzkuy3fsuzHPrGL40utO1FdV023sx
-	 EblkwkVP3ecwlEGpxhpAQjWOPsmKOZmRsgvPOYadRK/X6jLOlsqLaOxDCNLXh+WIE9WMg
-	 mTJimXbhhhGvCz6j85CJJqktYVWOLEJWvM5cRIA9DgbKz4zCxibcZCAb8nLn0Lzd76rmD
-	 jYuc/jJeJutAKlCOpPkLJcAHjN8E6l8B8si/HIq9jGA46yOkR5qXeYCrdD0TYsCJl5NBk
-	 tDphP6I9/VhvWayM7SGHGPshOL4q6C1KzvmIE774c+5a1L1gJ5AQmq47mIG8is9oETA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=HfH9ek3gkM/6UAl4IgwXl8dwoIFd6ZBTlzZwtkuQweg=;
+	b=am1r0donIik8St3Lhd27jEcfYjWYmEqkzRfEomKPAcodf8QTgGNWkXfChaeXPLJBzci4
+	 +VxtyQqK9771/R9HQh4jTI1Z0b0S8ux0cxyw16mgHv8u+3ZXdD70c8Nnjuh1KEfaSESTx
+	 esc5TqZ7zbZRMQOcJ5J16yjRLavPja13OYJcYety0JxPY8oYTxKN9Td4vnREFgIwg0PIA
+	 2hBCJxuUSHRHx7NsdFfYO5izrR0eDc1tLfxGTfzfdyIBUzA9loe2Ce4XiGvyfVOxxvaij
+	 U+g7GCKj8roxrPBAu8WtkiD3JUcHF4etaz/FNyT2xd8mkfImzOiafQdpvPJOqwpbPzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hZSW9vIU;
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X9HCSX+W;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8427D606A683
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 13:59:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8427D606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0C98606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 14:01:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0C98606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hZSW9vIU
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c559930c761so920887966b.2
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 05:59:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X9HCSX+W
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4f15bc78ad7so2293831f8f.0
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:01:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798639197; x=1799243997; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=j67AI6ho00O7yGdyDcqRsKCh66zqb/HLheLU5/lYnJA=;
-        b=hZSW9vIUFkYcEsU7zcLNRwp+oqajk+T24f0zXw1CtRvjR7I5Ms/whgkEuPxcriY8FE
-         S7ixUpxlKRrfVz9HLUAgPkWrhudKgJ+QJTe9hMS+0yRjDufGCnry6VywWebvhwvaXqkP
-         vMb8PTNd+5D/cE6c5Z45/goGNzbzOIVNQZZcwtv/ejUmv+tHn2uuQNLdessjx8VbaiEJ
-         WOku7POkmw+5qycOtvG8in8DljwOcBUZy46qKgQmRkgOTXn3hwyTaIzqB+x6OB3vsDjS
-         XSCZ5ADaM6F02bWm4N5V4VTebqacpzIBv70q7MvKaM71aeFyAHCMSvcMqZEmGxOPUVoB
-         cEYA==
+        d=gmail.com; s=20260707; t=1798639308; x=1799244108; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HfH9ek3gkM/6UAl4IgwXl8dwoIFd6ZBTlzZwtkuQweg=;
+        b=X9HCSX+WOc7pXMhJf94eVahV8jARjpNho8zvxR8fjLdQOHPZ1xsQEFkFpmap2YzxDN
+         0UG7nO8equhMcpEO3JzHGIPfAp235UE8wPeTGfq62QdyJVUbE9uFChgN+xJPlFP8zXyx
+         4AEo1PqsdeXaEhqCLubAHjwITpHx6UGaUnoXlG6A2nIZYHBNPu2sad4FCTt1YTdK7AIx
+         Cj5vlrJ+U2sVdrVxm03I7gZWaR9WoMHSSSgVxZfPsWx768Ttb5PTMWirH3YAngn+dHlT
+         pifx/hLD9uYmJcOqgPgUXqdsX7iWAxlqOG32OV2QZhiYddXDYRcWEuSg9IelGQwQWCpn
+         jaAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798639197; x=1799243997;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j67AI6ho00O7yGdyDcqRsKCh66zqb/HLheLU5/lYnJA=;
-        b=Rxys3RohKjlnFt3rV/YpWUdxfSDhhob8EG8dcJSAoNu34alglQTR5xQrSqWPjWIidw
-         +al4uPiFuIJgn1O6xKxbtso/wmWhsg47WRoW5uyCH+WXJ3gRctIsK5pHnuHLeB04v/KK
-         /OY4onpJa4suQ1P5EmHtKk1Gk0OoUbSe7wCj7m5DmCOG7xyyiVcJUJNa2BdcyHYd+EK/
-         Glfn8VJvMChRhU5DkK+1BsMhaJTzRA04pbYJNBFSGsQRZdjcrJfKqJn0BjwOR+KTk7hW
-         Ilaq35ly4AgyanA4eoXPosuusIjr4cLXizN7CFvDwFSEizTRw6E3Zpmi4g+CnapJ/k8y
-         mekw==
-X-Forwarded-Encrypted: i=1; AL+hErH8XeKROVnVfpsLlrOcSVGANw6ZTRPlEkEpZWLLPtWuc1+iSEGKMOvtge2y1dN0gSm5Vg64zsT2NtjdlyA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJ4fqrBUW48ez7un6M5H2V5V8fESgcvyxjR2r4rPamxtRWZBce
-	ENyI2oJw/B/i4Q4uF5+Jku90iDa8xtZ2F0w1d2gi68896Vx5FFgvZOOb
-X-Gm-Gg: AZFdTZe/yffZ6CRpolLPlvTwTuh/svMsPH5NVz/FuHFAIZEq6W1BQDt5aeg1msDOLgH
-	ejG8+ugrTk7opJltRc52sAO4hbqS2hh0wLCvRu4MCajOabnezoOjodtKuvOZ6DOLCie3E9VadI+
-	vMCXKbbkzU6C/+ZmzIXeU3aCeidySmzpPvSxp0q+zOGCInzzYUGAJOVL6/RLf5VgwZ2f3E1jIJ5
-	ItVRHCj58SLfha1KBfxYtLY/l1T+nGP9Qapd9ttCt0UE26iAwlOpNTQ+yKJljlrv9AlmIDF2PzP
-	XrMrQwcpvFHxLSSX4/fWezKxyo7I2ulcVa2SrjpcU47INUbDEeYA4wqkaDaGGfhXuyNqJqFsBHm
-	vgGDYt7YxPnhtO/Kg63OBApUGrK1hwAjNqm+Gxv1R0/RiZpJpt5e0kTG/Z4x77aYkbQ8zVgLsDH
-	v7lq0b8J6ujoZtIPlhOpNWQNdNTTeP8DdsfSyT10mQfxPMHojEUt+gEVZRY5dGYjcl/a7EMs5J1
-	/uvh7FjSnIzOd5VS3jXR+yWFFb6SAJoFicioMIMZ5Llq1+TIrX++1Fo86jLxr/lM2IF4vL9M2oA
-	QJCm+/EqGg32cAGcB3RW+k0HRY3CotHboB81eYlV2LXQKlcW7exGh4H4V3ilnQ4lmx+1ULIwYie
-	Tzw2Fkq7rRVMASUCDioaXyP6wkQ5u9bnJBA==
-X-Received: by 2002:a17:906:7307:b0:c56:cc8e:ea5a with SMTP id a640c23a62f3a-c59ea5fc8c6mr1522113366b.3.1798639196457;
-        Wed, 30 Dec 2026 05:59:56 -0800 (PST)
-Received: from arch-btw.tailf950c7.ts.net ([2001:861:6694:f720:d072:fc40:ecbf:7b2d])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5c8eb6sm997701066b.22.2026.12.30.05.59.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 05:59:56 -0800 (PST)
-From: Mohamed Bekheira <moha.bekh.pro@gmail.com>
-To: Tejun Heo <tj@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Michal Hocko <mhocko@kernel.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Muchun Song <muchun.song@linux.dev>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Harry Yoo <harry@kernel.org>,
-	Hao Li <hao.li@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	cgroups@vger.kernel.org,
+        d=1e100.net; s=20260707; t=1798639308; x=1799244108;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HfH9ek3gkM/6UAl4IgwXl8dwoIFd6ZBTlzZwtkuQweg=;
+        b=F95TKsTkJxs+isfOo0bBfOKqsk6uhRIOQ3OG3zBaZOO8qoXJ/G7mzYpXK6Mqor42Bo
+         U03jsjOuvF0LKOAI/+sQiI9rPVVGguhXq+xZVYBSpQdkhlbTKOJL22jggzKGEcWNV9EM
+         34cowuw6spXp3wuU6Wmgf9ZRkqu6FKnxCY3iUUybH52B2Sj3mrZxwTgETfZ9bxzN3w6I
+         W+NqkNpHRczUe3K+NfEaAvoXkUXiCSLq6HbxPtlEezp3YxHwV1kMwk2SH9qZQbhZi8kV
+         Eu8QYdOyXdIlOqcaUprAJCDRBMcnIMGq4G3pE7ab2iBgPAjVeBL45LORRDiLQBSuQaum
+         04Gg==
+X-Forwarded-Encrypted: i=1; AL+hErFp3Mwd900FaLM1mfu6KHPZsPC1yVvrIViI6uon4uhAh2mrRkGgycQtTJii8SiZaku1xpeebyukephJFrE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG01w1RUYfhfMWQCI+DClEDmQpSFJDpHX+AmW5fGazlB9u81PqV
+	YmUCsPpC0Kxk0hKMKXBLXeB8oJj0o9GYqaAyCkc2VrOPSkPN2aO+BdbQ
+X-Gm-Gg: AZFdTZcwO8tC3KFwqq+7PNMq6WrhR6W6FbitVVDeeKBHgnLMqJZYFl7T2xfoQuSQ31c
+	b0Q/zgrlSV8lOK8ccCMrsaCcLU5MKnfQ4Y1bGbIYYw10qZZQeio9h/AcFOIhsTjTlkG6LD3d/Ji
+	UA0Uqe0UY4d8fD3x2N/kMIbwZvTtCBRScOOp+Q7gQWqTgfnaNGbDk68k3ytG1qe1/vls/SGE+3O
+	zLk+JdneDvbDOCPsfkF8HoNVBXg+N+gcrVDcJtj5J0PpWJiQca3hAVIOe5kcsYXzabXkcbE7k5G
+	64nl7vE37JWFfFpqXCHbs5AQ/8XnZvmjcgri/8vH2p8TWSjw1mT/7p583h1eCyc5pSxg+e8p7Nn
+	kFOVftfIRUfWqIMdAhw4QLLSZIJ+Ox5zIJkPVug/YSQQSjUOIaFXoTQAgGkNlfRcprEh2CyWANM
+	mI29xFgrcqrPR/hCJU0IfRcc8xiU5ZfBEGHurEVutznLiIIKL3zwOOgUAS4dhlHIJ0xxLL6nx84
+	OX6WBeBMxc71FNknj+l3s2ViIzZ6pBlzxfJIwWVw/SjeLVMnhyyDE2yFHUxlpg8i4Eh3bg7jfKb
+	NqPa9WH24G3vibuCsUW8QybiBsx4Hsly6qpylz7S2R565oKj94KfWUoujr55ZNRi3SAf3yg=
+X-Received: by 2002:a05:6000:2f86:b0:4eb:b9bb:6c48 with SMTP id ffacd0b85a97d-4effe8b8679mr40511603f8f.33.1798639307867;
+        Wed, 30 Dec 2026 06:01:47 -0800 (PST)
+Received: from 192.168.1.242 ([41.82.70.235])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13f133095sm36713940f8f.14.2026.12.30.06.01.46
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 30 Dec 2026 06:01:47 -0800 (PST)
+From: Alassane Ndoye <aloutndoye.an@gmail.com>
+To: mhocko@suse.com
+Cc: akpm@linux-foundation.org,
+	rientjes@google.com,
+	shakeel.butt@linux.dev,
 	linux-mm@kvack.org,
-	bpf@vger.kernel.org,
-	sched-ext@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3] cgroup: queue css release work from irq_work
-Date: Wed, 30 Dec 2026 14:59:34 +0100
-Message-ID: <20261230135934.77825-1-moha.bekh.pro@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261229214205.389094-1-moha.bekh.pro@gmail.com>
-References: <20261229214205.389094-1-moha.bekh.pro@gmail.com>
+	linux-kernel@vger.kernel.org,
+	Alassane Ndoye <aloutndoye.an@gmail.com>
+Subject: [PATCH] mm, oom: drop the VM_FAULT_OOM warning from pagefault_out_of_memory()
+Date: Wed, 30 Dec 2026 14:01:26 +0000
+Message-ID: <20261230140126.36833-1-aloutndoye.an@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,157 +100,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-kmalloc_nolock() can be called with a raw spinlock held. BPF local
-storage uses it, so it runs from sched_ext callbacks and tracepoints
-with a runqueue lock held, and charges the map's memcg there.
+pagefault_out_of_memory() prints
 
-That charge can drop the last reference of an offline memcg: when the
-per-CPU memcg stock is full, refill_stock() evicts another memcg with
-drain_stock(), which calls css_put(). An offline memcg can be pinned
-only by that stock, for example after a container exits with live
-sockets. css_release() then queues css->destroy_work, and waking the
-worker takes another CPU's runqueue lock while this CPU holds its own.
+  Huh VM_FAULT_OOM leaked out to the #PF handler. Retrying PF
 
-This deadlocked a 24-CPU host running a sched_ext scheduler that creates
-task local storage in ops.running(), while Docker containers were
-started and stopped. CPU 16 holds its rq lock:
+when a page fault failed with VM_FAULT_OOM and there is no cgroup v1 OOM
+to wait for. Commit 60e2793d440a ("mm, oom: do not trigger out_of_memory
+from the #PF") added it to notice faults that return VM_FAULT_OOM without
+a failed allocation.
 
-  raw_spin_rq_lock_nested+0x27/0xb0
-  try_to_wake_up+0x261/0x860
-  __queue_work+0x191/0x5c0
-  queue_work_on+0x91/0xb0
-  drain_stock+0xaa/0xb0
-  refill_stock+0xb3/0x1d0
-  obj_cgroup_uncharge_pages+0x47/0xe0
-  __memcg_slab_post_alloc_hook+0x405/0x540
-  __kmalloc_nolock_noprof+0x473/0x4c0
-  [...]
-  bpf_task_storage_get+0xb8/0xd0
-  bpf_prog_a8bff38abf6f14c2_aegis_running+0x1e9/0x13a8
-  [...]
-  __schedule+0x155/0x17c0
+It also fires when nothing is wrong with the fault path. If the only task
+in a memcg has oom_score_adj set to -1000 and the memcg is at its limit,
+the charge fails and each fault ends up here. The OOM killer has already
+reported that there is no killable process by then. The warning adds
+nothing to that. It names neither the task nor the fault handler, so it
+is not much help with a broken handler either.
 
-and CPU 15, holding its own rq lock, waits for CPU 16's in
-ops.dispatch().
+Drop it, along with the fatal signal check that only guarded it. The
+fault is retried as before.
 
-sched_ext is not needed: a tp_btf/sched_switch program that creates
-task storage gives, in a 4-CPU lockdep VM, on the first trigger:
-
-  WARNING: possible circular locking dependency detected
-  memcg_nolock/114 is trying to acquire lock:
-   (&pool->lock){-.-.}-{2:2}, at: __queue_work+0x110/0x780
-  but task is already holding lock:
-   (&rq->__lock){-.-.}-{2:2}, at: raw_spin_rq_lock_nested+0x28/0xc0
-
-followed by an RCU stall in try_to_wake_up().
-
-Any css_put() from such a context can hit this, not only the memcg
-stocks. Do what obj_cgroup_release() does: css_release() adds the css to
-a lockless list and queues an irq_work, which queues css->destroy_work
-on cgroup_release_wq as before. llist_add() and irq_work_queue() are
-safe in any context. release_node shares storage with destroy_work,
-which is only set up after the css has been taken off the list.
-
-Suggested-by: Roman Gushchin <roman.gushchin@linux.dev>
-Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
-Acked-by: Harry Yoo (Meta) <harry@kernel.org>
-Signed-off-by: Mohamed Bekheira <moha.bekh.pro@gmail.com>
+Suggested-by: Michal Hocko <mhocko@suse.com>
+Link: https://lore.kernel.org/all/azTn6LM9GN9YkXrs@tiehlicka/
+Signed-off-by: Alassane Ndoye <aloutndoye.an@gmail.com>
 ---
-The deadlock was found while developing a sched_ext scheduler. The
-analysis, the reproducer and this patch were prepared with the help of
-Claude (Anthropic's AI coding assistant); I reviewed the change and the
-test results myself.
 
-Sorry about the verbose changelog in v2. These are among my first kernel
-contributions and I am still learning the conventions; thanks for the
-patience and the reviews.
+Notes:
+    As discussed in the RFC thread linked above. I am dropping the
+    throttling part of that RFC.
+    
+    Tested in an arm64 VM with a small custom config: the warning is gone,
+    the OOM report is still there, and test_memcontrol passes 19/19.
+    
+    Also applies to linux-next. oom/for-next needs git am -3, because the
+    line after the function differs there.
 
-v3:
-- put release_node in a union with destroy_work, so struct
-  cgroup_subsys_state keeps its size and css->parent its cacheline
-  (Sashiko). destroy_work is only initialized and queued in
-  css_release_irq_workfn(), after llist_for_each_entry_safe() has read
-  release_node.next; css offlining uses destroy_rwork, not destroy_work.
-- shorter changelog, AI note moved below the --- line (Harry Yoo).
-- added Harry's Acked-by; the union is the only code change since v2.
-v2: https://lore.kernel.org/all/20261229214205.389094-1-moha.bekh.pro@gmail.com/
-- a different fix, as suggested by Roman Gushchin: make the last
-  css_put() safe from any context instead of changing the memcg stocks.
-  Nothing in mm/ changes.
-v1: https://lore.kernel.org/all/20261229154955.141199-1-moha.bekh.pro@gmail.com/
+ mm/oom_kill.c | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
 
-Tested on a79543c10b20 with lockdep (PROVE_LOCKING, 4-CPU QEMU guest)
-and the reproducer from v1:
-- unpatched: lockdep report on the first trigger, then an RCU stall,
-  3 of 3 boots;
-- patched: 5 boots x 200 rounds, 91-95 offline memcgs released per boot,
-  no lockdep report, no WARN, no hang, debug_locks=1;
-- tools/testing/selftests/cgroup, 6 boots each: test_memcontrol 13 ok /
-  6 not ok on both kernels; test_kmem 6/6 ok in 6 of 6 patched boots,
-  and in 5 of 6 unpatched (test_kmem_memcg_deletion is flaky there);
-- pahole: struct cgroup_subsys_state has the same size with and without
-  the patch.
-Not tested: PREEMPT_RT, the original sched_ext host workload on this
-kernel.
-
- include/linux/cgroup-defs.h |  5 ++++-
- kernel/cgroup/cgroup.c      | 20 ++++++++++++++++++--
- 2 files changed, 22 insertions(+), 3 deletions(-)
-
-diff --git a/include/linux/cgroup-defs.h b/include/linux/cgroup-defs.h
-index 01b7b6ae1a..1b4ecd41c1 100644
---- a/include/linux/cgroup-defs.h
-+++ b/include/linux/cgroup-defs.h
-@@ -237,7 +237,10 @@ struct cgroup_subsys_state {
- 	atomic_t online_cnt;
- 
- 	/* percpu_ref killing and RCU release */
--	struct work_struct destroy_work;
-+	union {
-+		struct work_struct destroy_work;
-+		struct llist_node release_node;
-+	};
- 	struct rcu_work destroy_rwork;
- 
- 	/*
-diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index d10e455d35..c448714d77 100644
---- a/kernel/cgroup/cgroup.c
-+++ b/kernel/cgroup/cgroup.c
-@@ -6052,13 +6052,29 @@ static void css_release_work_fn(struct work_struct *work)
- 	queue_rcu_work(cgroup_free_wq, &css->destroy_rwork);
- }
- 
-+static LLIST_HEAD(css_release_llist);
-+
-+static void css_release_irq_workfn(struct irq_work *work)
-+{
-+	struct llist_node *head = llist_del_all(&css_release_llist);
-+	struct cgroup_subsys_state *css, *tmp;
-+
-+	llist_for_each_entry_safe(css, tmp, head, release_node) {
-+		INIT_WORK(&css->destroy_work, css_release_work_fn);
-+		queue_work(cgroup_release_wq, &css->destroy_work);
-+	}
-+}
-+
-+static DEFINE_IRQ_WORK(css_release_irq_work, css_release_irq_workfn);
-+
- static void css_release(struct percpu_ref *ref)
+diff --git a/mm/oom_kill.c b/mm/oom_kill.c
+index e025efb35..29768246e 100644
+--- a/mm/oom_kill.c
++++ b/mm/oom_kill.c
+@@ -1216,17 +1216,7 @@ bool out_of_memory(struct oom_control *oc)
+  */
+ void pagefault_out_of_memory(void)
  {
- 	struct cgroup_subsys_state *css =
- 		container_of(ref, struct cgroup_subsys_state, refcnt);
- 
--	INIT_WORK(&css->destroy_work, css_release_work_fn);
--	queue_work(cgroup_release_wq, &css->destroy_work);
-+	/* The last put may come from a context that cannot wake up a worker */
-+	if (llist_add(&css->release_node, &css_release_llist))
-+		irq_work_queue(&css_release_irq_work);
+-	static DEFINE_RATELIMIT_STATE(pfoom_rs, DEFAULT_RATELIMIT_INTERVAL,
+-				      DEFAULT_RATELIMIT_BURST);
+-
+-	if (mem_cgroup_oom_synchronize(true))
+-		return;
+-
+-	if (fatal_signal_pending(current))
+-		return;
+-
+-	if (__ratelimit(&pfoom_rs))
+-		pr_warn("Huh VM_FAULT_OOM leaked out to the #PF handler. Retrying PF\n");
++	mem_cgroup_oom_synchronize(true);
  }
  
- /*
+ #ifdef CONFIG_MMU
 
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 -- 
-2.56.1
+2.54.0 (Apple Git-157)
 
