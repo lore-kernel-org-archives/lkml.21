@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659010;
-	b=3myYVs6CLU0KIMi9vhO/XQcRAAlhHnQvDSwTg5q/akAimZndRcj9CJPCxrx9PswUDwtt
-	 68c2HGE4pHGope8bm3E9iZxtF4oozzPA556RLK7NvzajznQQlQBRfYGXEIxsG5p6f2xCV
-	 IszbyY4r8MCjSt6LdclXTviFbwLWyxHR/QuBLrUcRlGHHi7KGqx72yGwARF8QMbfo9GM6
-	 ptyosmg7HYbbmIGUBdPNWa0wrD3pqtx+4JRwfyF26T/c1pI/sdfVpi/RrDrAN/l3IDZ1M
-	 40HSny+7Gf5LGXmEcq7x+0WhdgeiIMTWNOFunSpMWEBOu+7S7qg8lC9DtR0IcNZEykA==
+	t=1798659015;
+	b=vqAtsBKNpwRfToKniIClxJWxe9VNBku6W1cofo8YbBG0DywHTK9f3MEuPidLX9WBzqQD
+	 ti0HAK5GIT8L+v7/XNA/ySsMWzFRz8+OBLdRBPCvBR2MlNuGFdYO3+fbmFPEAxB96RlNY
+	 K9EHxLb+ekvmNgA8w8253OpOLssyKnIdp0kJz1jFDzgK0js5PNK2GTiajoiDWR5XtFmJ+
+	 lnxW75rheawVNl97HLiqi3lCc5nLI87zXfpNLNSvGswZ8/CaSeUnkBpG+bhXfe8K1xQYY
+	 rAlMpR+1mVuE42usjiopcPjPPObMjhNdsUv9BfYFQg+hDLyLcy+sfOqVNZcma5LDg3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659010;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659015;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=Cy40WwBHS+OiuX5qIDx7ZGbc45V02X26V5EVwGKML+8=;
-	b=q2twDfnzAzinMCa+AsNmqC1InIvOrIW7Si6il4i5+3IsGpJ8pmnrA0MhBDIRSH9rrDRy
-	 P57E1hQA3IIVvYn1Psgw1q8TA+4nTfbXKy9AJ7G1oL34X6oyBeID3uRtWCizx+TG2Y7k7
-	 ugOb0FoBZYkVQiw8R2d2CBMMySOjCXYa8riCPSQc9N+Y+estYS9SSuala5Tig+x5OQjWO
-	 5jHehwltym+XDMK3bsWrPBeo6rh7JOstoUajbR3Rn6cdP4kqh/PCmAuIf20UPCY2SjYgJ
-	 YVj5qyqtkEhM7L+pRqoYkVHfeqi1W5RAakU+c7sKD16oO6UgiTe6dGkzCcEacbpwBXw==
+	bh=AMvWEwGzZLhWab+8eW8WUSNHaA4m4xFM/aDtI6UU6bE=;
+	b=Aq9igXU3568R9NFBfzlCzARjN9V/dg6k05XgHd8M+4yRmP3XN1awf2FwLESWrcOKK9Zd
+	 KySxYZ9j9RM/5VSCRDU1lPXnjBRlkLiUipG3V3xMVGXoKqANBMjeZ3m07yauhTmu7Phz+
+	 jobUNbMMC7ReIMUhO/BhILWnKF8/yxSDACsdFAWYVvPzZydWR404vRe9zWWYEDToQGDHf
+	 +DUWcOcGCJigJ81QL5Wm7wrMvaxVbgqzUUrGy8qqBfnhORqfpSy18yvKXAz63XzNt8oDV
+	 8vpeJFKXci7G2gpZ/BuX5Ua5kCKNLkWNoLOpc71aiKiRLetJ3H4o+16ss58hQb1H5uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDETMMoz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="cLsALi/v";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B5D9606A686;
-	Wed, 30 Dec 2026 19:30:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3F21606A684;
+	Wed, 30 Dec 2026 19:30:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fDETMMoz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46EE71F000DB;
-	Wed, 30 Dec 2026 19:30:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cLsALi/v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD7771F000E7;
+	Wed, 30 Dec 2026 19:30:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659010;
-	bh=Cy40WwBHS+OiuX5qIDx7ZGbc45V02X26V5EVwGKML+8=;
+	s=k20260515; t=1798659014;
+	bh=AMvWEwGzZLhWab+8eW8WUSNHaA4m4xFM/aDtI6UU6bE=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=fDETMMozHOjo0ajuRKqPvew9yO5NV6GpxA26wxklCjbBWUX3mXtGd7aMtc9/T41Ub
-	 92ol94hoVA0HPmQOYONNXWygR27qflGfzqHVvCQAimDFnKGPtXiILOUQTzIRgtIdUC
-	 2E4WFcZ5UH2Pq33SW1556XhYGlljEY755gJMABy+vZgTS1ZPWMSB297G6i4U0Jyp39
-	 dYrGuFDY8oG65jpyoMpU2HNobpmwRgFRjb4DFaisrZlQSmu+YAorkTjBxSo3YV0eul
-	 AhTIoSHVYVtQdQ9fSXeR7aJ2QyWBm2G+qgEc8cg9D8gp09Gj0aJmhHnJ+Bux+oLlEW
-	 tp8VVAZn2N16g==
+	b=cLsALi/veDS7xDY09ARh2B7XzwTAShNjW/j3BC1cQVcpZSAK1LSZhLkLrOvKmyEAU
+	 vRTS0EP5k96kf1YPcjUD6h9UMGwD5OndLqcUSdby1upYNV4w8yQf+nX1g7aMzQgRCa
+	 RZIrqnDJR8heVMPPOrt6LsatPTosDCWskxmwyscGpu7zbQJQ5ydBmiRBxoKAkbWKFn
+	 wRXy3Ko+CVWHNrdRQuDA5+r/m/8ibbAG82nq0TaK3aSMRIM2pzwEnXO5xdbkNXVJz9
+	 hqmtIJCgunrYmCc5XhgGml6Wlf8U7z0/uUVDVmhuRgOlR2jBLcdfqO4aLjfq6DvGqI
+	 LjK7i9F7LydUA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3CFFA380820F;
-	Wed, 30 Dec 2026 19:30:10 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6C88380820F;
+	Wed, 30 Dec 2026 19:30:14 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,42 +54,45 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: dsa: mt7530: keep the filter ID when removing a
- VLAN member
+Subject: Re: [PATCH net] net: ethernet: mtk_eth_soc: look up offloaded flows
+ under RCU
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179865900878.3646847.9951925490425971023.git-patchwork-notify@kernel.org>
-Date: Wed, 30 Dec 2026 19:30:08 +0000
-References: <20261225-mt7620-fid-net-1225-v1-1-47799c0c0c3f@gmail.com>
-In-Reply-To: <20261225-mt7620-fid-net-1225-v1-1-47799c0c0c3f@gmail.com>
+ <179865901328.3646847.8454592563497058398.git-patchwork-notify@kernel.org>
+Date: Wed, 30 Dec 2026 19:30:13 +0000
+References: <20261225-mt7620-rcu-net-1225-v1-1-a97796ac6030@gmail.com>
+In-Reply-To: <20261225-mt7620-rcu-net-1225-v1-1-a97796ac6030@gmail.com>
 To: Gleb Pesin <dormancygrace@gmail.com>
-Cc: chester.a.unal@arinc9.com, daniel@makrotopia.org, andrew@lunn.ch,
- olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, matthias.bgg@gmail.com,
- angelogioacchino.delregno@collabora.com, dqfext@gmail.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+Cc: nbd@nbd.name, lorenzo@kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+ pablo@netfilter.org, ilya.lipnitskiy@gmail.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Fri, 25 Dec 2026 17:38:55 +0000 you wrote:
+On Fri, 25 Dec 2026 17:39:19 +0000 you wrote:
 > From: Gleb Pesin <dormancygrace@gmail.com>
 > 
-> All VLAN table entries use FID_BRIDGED, the filter ID for which
-> mt7530_stp_state_set() programs the port state. When a port is removed
-> from a VLAN that still has other members, mt7530_hw_vlan_del() rebuilds
-> the entry without the filter ID, so it falls back to FID_STANDALONE.
-> The STP state of the remaining ports no longer applies to that VLAN,
-> and a blocking port starts to forward its traffic.
+> mtk_flow_offload_replace(), mtk_flow_offload_destroy() and
+> mtk_flow_offload_stats() call rhashtable_lookup() without holding the
+> RCU read lock. With PROVE_RCU the first offloaded flow reports:
+> 
+>   WARNING: suspicious RCU usage
+>   include/linux/rhashtable.h:638 suspicious rcu_dereference_check() usage!
+>    lockdep_rcu_suspicious
+>    mtk_flow_offload_replace
+>    mtk_flow_offload_cmd
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net: dsa: mt7530: keep the filter ID when removing a VLAN member
-    https://git.kernel.org/netdev/net/c/891e3c66fca9
+  - [net] net: ethernet: mtk_eth_soc: look up offloaded flows under RCU
+    https://git.kernel.org/netdev/net/c/8d65f0e52a8f
 
 You are awesome, thank you!
 -- 
