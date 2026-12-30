@@ -1,54 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798613221;
-	b=412Hdwn4rpwp9QagWM+TFsCMD42l6qbsKjUw8kpKLH35vx6PK5BPADtHi4EEZBhCYeRw
-	 p9hnXHMau7uBOOVkN/x3MeFdFIexfM06hByJ8xndJhhAZE9CvYXJdbMUcBM655CYvHVoJ
-	 LMIdW0I/5B3IHOufcBeVLMBKwM31vK5tP06mw5i9DHSBDdUEYUL57wAz6BtKZ4uBsT8Ts
-	 MtInROftR2a4VHOvz29x8tsR5rHz6zRHDupdd+bp2a/KE+dBUCqtcE3H29x7lM+iyGsAf
-	 QzlGf9h/eioPMF34JylAeXbYrKGCUyk+gaNsygzkU16Won50HPaYgIwdIrbw2esFy4g==
+	t=1798613248;
+	b=Hwhw7JDPXelFXz0qOiq+c20+1INZTEXFp+zNVcrXxz3BhXB+pAwuOCGWHK0nZd2+lD/L
+	 fsr3DYC4TZnILnpbV//lcsNsZm7ILgsXP3GfooBTVylfSiaYlIUh7mOAcw6aM7UfUFknM
+	 80W94TzdNzNyeCbhty3OwdcOVKoO2kjtn4D+QGrSjmshaLt3eNKMT3MDsfpHeJl/qvcSn
+	 eYEQyjggCUUsuTxgYdRc2ExQF352oPrx2hxjrJr/ON/66n42vkQVkkQ4P5agNfixXUn8A
+	 A25VrBHGwLCn0PZV7ipfQpsH6gS2eYLizc3lRDP+FUgM03rx918h/MJK2L1amGsQb3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613221;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=I79Bfv/6o98SfZqljhjsybqiJIIqcjolpMoRsTY/ChQ=;
-	b=i4VAcq24bogilw/vXmRsmRuRPAwhjVqtRrfRM5HfEs0Xgeh6dnzVxXUzccV21yOYmo2M
-	 s6N/p0xAKeJGa13RVoBlTFgl1ubebY/5SxbPssB7TKIMbGHPHNarty9430pTp7DjcjyDN
-	 ENuD/kxH0loTA+p0vdugiWaLxm88UwVVwlNh2Su6ms57mWKKkQmRMF0Tc4GA25QUFCnpC
-	 KnoRSn1d2xSph44HlKMJ0StkYSrzLZgfSPxEJEI/ndFjAbLwmZgblEtyNvO7LscAhMdmA
-	 k2xi14xx5cgL040orp39uPZwM7Aug/ib81lFAMbhD1xbyUo2Kx1y4c9koMfKeMuOxYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798613248;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:
+	 X-Proofpoint-Reinject:X-QCInternal:X-QCInternal:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Cynb7RtEeBTe6jM2FCErUp5o+MMPgyg+VF7DmNRnK6k=;
+	b=xXaDhYmZBlOoyjH/nXlPd5Qe8iLwSLmYGBdTNWTNAgCOCPkeg6z/3nHQ2ubAj7TENB67
+	 rw43ekeTBH+U6NAQUcz9gVrkQKnzp1w0kJMSQYllwWUP7vkWw5PGVGufNsDUkvQuQaNqv
+	 I22T+T8fAG00IolcPGr7AOEeTIVo4mRyiWkeN4+729At2fvm6TcC9vWT7WPQWg4jHHv6Z
+	 B+eGcOJALYghWUR0TLYusTehUhUFnzvnNE6M+ZaW/3WHyAXfGw9H2ZUEHZflrGbJLZZNJ
+	 1Vhz+Kg3Str6RNIMRWRNN0ATI0A7F7olvHQWtVxuFkpOzo28q6PoBEiu/41n985TYmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WRGAXqHk;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 334A2606A335
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:47:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 334A2606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-59542d21b00so1684806b6e.3
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 22:47:00 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798613220; x=1799218020;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=I79Bfv/6o98SfZqljhjsybqiJIIqcjolpMoRsTY/ChQ=;
-        b=p11mB65cWmw0hfEoCyhDidsNUFiqJ40pqPzeOLFE1vkizwL3DeL6WoXqZOcZsBjXJU
-         uWlLkScta4VUEh7/HYXRHiCTAh/xRL8Db92SiAnXdAxNP/QGWHcQAh3S/dK4ViP7E/cW
-         ZdgffUjfADKq5YYn4UjpDawdg/5F8rylDH4FvkUQ1kDhFUut3HxwKMduAHyxMDuFIfFE
-         oi6bzRjushF7nQlycU+vDvjAKlywfH2qM/AQW6Fh609hwteXO1fxJdVMr+0qLxddIFJW
-         XYiCITHbmEhKLleqC4PJWXj60zC9WixF2fqapbbMot0zm5wwi50WYKAH2QPpRjH9Hdjp
-         u23w==
-X-Forwarded-Encrypted: i=1; AL+hErF38mWNGCg7NJd2ye+ujLhk3IWXdUxY7iS2s7/LGcXG4bknQJM+3/nm8OhNYqVTAzJDppIB9yVmRhYzqz0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGlPchpXSB1aDBwlczQgMOrA9s9wWi0SMOsjhiddsPSOOg8uhUY
-	bpCpu4A4p8CefOsPfcdPsftuikET1i0SlrpOVlvmT26Vwx7gVcRkrmJZJLNL1qSN/jyFbwe1J7O
-	Xf8hXc48UA9rNWyUsiW/2ZizOZzIGDtsnD4C9jQrKly0zQ6A50Td/pomRvjk=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D079606A68B;
+	Wed, 30 Dec 2026 06:47:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D079606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WRGAXqHk
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU6aB0h2475492;
+	Wed, 30 Dec 2026 06:47:26 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=Cynb7RtEeBT
+	e6jM2FCErUp5o+MMPgyg+VF7DmNRnK6k=; b=WRGAXqHksRSXW1bk3VCKGoadgWv
+	cFYqufA1vEXnud4XL2JP1lvuZqtxl1WtD9oj+xJEFdSHTldEOXczbXLqn6tDV0rF
+	eAhOFT4twVlZtTTvTLX6HAg+KHlxAeKvzYWtZczzCaB8RIou8iJzZrfT9ZiWN0ji
+	/vD3GDTdChSuIledwFgQxZgzQBqH+sSuU/2UqNtsHUy98xP5tutbdZl83gc1WLvZ
+	noSXfE143jSmLblR0ohnPnuJ3JRA5s5hs43mYmvNuz9pIj2zocxnzCTCQq2Bfg34
+	rfvJBkClcQBqYB6Fu1EcbnlYMyJ4Tf2/raUbrfr7KcCuZs7ACW5CC/edm+w==
+Received: from apblrppmta02.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjne1r5c-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 30 Dec 2026 06:47:26 +0000 (GMT)
+Received: from pps.filterd (apblrppmta02.qualcomm.com [127.0.0.1])
+	by APBLRPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU6lNZA4185061;
+	Wed, 30 Dec 2026 06:47:23 GMT
+Received: from hu-devc-hyd-u22-c.qualcomm.com (hu-ks5-hyd.qualcomm.com [10.147.255.18])
+	by APBLRPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BU6lN4v4185054
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 30 Dec 2026 06:47:23 +0000 (GMT)
+Received: by hu-devc-hyd-u22-c.qualcomm.com (Postfix, from userid 4763723)
+	id 1E84567E; Wed, 30 Dec 2026 12:17:23 +0530 (+0530)
+From: Karthik S <karthik.s@oss.qualcomm.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>,
+        Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Karthik S <karthik.s@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin controller driver
+Date: Wed, 30 Dec 2026 12:17:20 +0530
+Message-Id: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261230064720.2583405-1-karthik.s@oss.qualcomm.com>
+References: <20261230064720.2583405-1-karthik.s@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,325 +86,282 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:bce:b0:588:e381:548c with SMTP id
- 5614622812f47-5899d5b775cmr22091545b6e.61.1798613220159; Tue, 29 Dec 2026
- 22:47:00 -0800 (PST)
-Date: Tue, 29 Dec 2026 22:47:00 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b34a8e4.c414113d.21e78.1367.GAE@google.com>
-Subject: [syzbot] [ext4?] [block?] possible deadlock in mpol_rebind_mm
-From: syzbot <syzbot+c623550646f9be657bbb@syzkaller.appspotmail.com>
-To: cgroups@vger.kernel.org, hannes@cmpxchg.org, linux-block@vger.kernel.org, 
-	linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, longman@redhat.com, 
-	mkoutny@suse.com, ridong.chen@linux.dev, syzkaller-bugs@googlegroups.com, 
-	tj@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Proofpoint-GUID: FOkhLwweg_aOl2HnMJDbUdxSxQzPy-Ug
+X-Authority-Analysis: v=2.4 cv=Y/ZtIReN c=1 sm=1 tr=0 ts=6b34a8fe cx=c_pps
+ a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8 a=XwdlVZkeWknAlzbhndIA:9
+ a=O8hF6Hzn-FEA:10
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyNiBTYWx0ZWRfX3psZepa9Veg2
+ wL4RxKf0YWrw8seQW8YZ663ZH8DGlvuJGtioiBrIdrwQDcTJz3zKpNmnb6FQHvZDBOWOtvVpMc8
+ vW+malR+zoXvuUbSYoYua8pjPnywC+8=
+X-Proofpoint-ORIG-GUID: FOkhLwweg_aOl2HnMJDbUdxSxQzPy-Ug
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyNiBTYWx0ZWRfX+TeraJXKBcJR
+ tHhhvCnIYs+i/VxDit/wP7oXzN3M4nlWu9ZC0BzysYZsbzUHZvbt7pd2EXxJ3jkgswSRVYRgzv9
+ DHG8IWKzM1j1uueLmh6ckxNJZ2+gjoXun6z+gt72joJM9TpryTz12T1XZG7yF4t0KWFf5Qz10XQ
+ zJwHtUtjZ+zZApZHqeKs3mSO+MQT7Rx3PMRGqwmwrdjzoxcsRuP873lLq+uSd7U77Pz2PcNfrkq
+ BI5/lyUXU94Hw0Rsu25h4IIodCfdu20fAY5+O+8/Gpwe+furn00XF2Z4vbEyKBJ6UltP4xgJnSW
+ H9jdInwFhIBe7gZyyqJQvcdLUSzX1w8Sa+hr1sgAQ0Ig1ZgBWz25MK2yKEg2/vncy18lfNwDC9Y
+ B0aLxJNXlFUonjePi9QRSJ7V6AXqIVzcAUIPo4UwHOstMdM/P+LpP9vdxqKRxGF7MONEA43h44S
+ gWyx2jjecSZ30ubijbA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-30_01,2026-12-29_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 lowpriorityscore=0 malwarescore=0 impostorscore=0 adultscore=0
+ priorityscore=1501 bulkscore=0 clxscore=1015 phishscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300026
 
-Hello,
+Add pinctrl driver for the LPASS LPI TLMM on the QCS615 SoC, supporting
+32 GPIO pins with mux functions for I2S1, I2S2, speaker I2S MCLK, and
+DMIC interfaces.
 
-syzbot found the following issue on:
-
-HEAD commit:    f69035c81d74 Merge tag 'kgdb-7.5-rc1' of git://git.kernel...
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=146294ed580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=12af03aecade4f19
-dashboard link: https://syzkaller.appspot.com/bug?extid=c623550646f9be657bbb
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=137da4a7580000
-
-AI-generated root cause summary:
-Lockdep reports an 8-lock circular dependency linking cpuset_mutex ->
-&mm->mmap_lock -> mapping.invalidate_lock -> &sbi->s_writepages_rwsem ->
-&mk->mk_sem -> tfms_init_lock -> bio_slab_lock -> cpu_hotplug_lock ->
-cpuset_mutex. The cycle is formed because (1) ext4_ext_migrate() holds
-sbi->s_writepages_rwsem for write (and an active journal transaction with
-memalloc_nofs_save()) while calling ext4_new_inode(), which invokes
-fscrypt_prepare_new_inode() and acquires mk->mk_sem; (2)
-blk_crypto_fallback_start_using_mode() lazily calls blk_crypto_fallback_init()
--> bioset_init() -> bio_find_or_create_slab() (acquiring bio_slab_lock) under
-tfms_init_lock from filesystem/fscrypt contexts; and (3) bio_put_slab() calls
-kmem_cache_destroy() while holding bio_slab_lock, pulling cpu_hotplug_lock
-(cpus_read_lock()) underneath bio_slab_lock. On the cpuset side,
-cpu_hotplug_lock -> cpuset_mutex -> &mm->mmap_lock already exists in
-cpuset_attach() and cpuset_update_tasks_nodemask(), while cpuset_fork()
-(CLONE_INTO_CGROUP) additionally acquires cpuset_mutex -> &mm->mmap_lock without
-holding cpus_read_lock().
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=c623550646f9be657bbb
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+c623550646f9be657bbb@syzkaller.appspotmail.com
-
-fscrypt: AES-256-XTS using blk-crypto-fallback
-======================================================
-WARNING: possible circular locking dependency detected
-syzkaller #0 Not tainted
-------------------------------------------------------
-syz-executor178/6079 is trying to acquire lock:
-ffff8880795e1bc0 (&mm->mmap_lock){++++}-{4:4}, at: mmap_write_lock include/linux/mmap_lock.h:572 [inline]
-ffff8880795e1bc0 (&mm->mmap_lock){++++}-{4:4}, at: mpol_rebind_mm+0xe3/0x670 mm/mempolicy.c:627
-
-but task is already holding lock:
-ffffffff903aafa0 (cpuset_mutex){+.+.}-{4:4}, at: cpuset_fork+0x3ad/0x860 kernel/cgroup/cpuset.c:3856
-
-which lock already depends on the new lock.
-
-
-the existing dependency chain (in reverse order) is:
-
--> #8 (cpuset_mutex){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       cpuset_full_lock kernel/cgroup/cpuset.c:330 [inline]
-       cpuset_css_online+0x69/0x1c0 kernel/cgroup/cpuset.c:3694
-       online_css+0xbf/0x310 kernel/cgroup/cgroup.c:6130
-       css_create kernel/cgroup/cgroup.c:6210 [inline]
-       cgroup_apply_control_enable+0x9ed/0xda0 kernel/cgroup/cgroup.c:3686
-       cgroup_apply_control+0x9b/0x730 kernel/cgroup/cgroup.c:3770
-       cgroup_subtree_control_write+0xa65/0x1090 kernel/cgroup/cgroup.c:3924
-       cgroup_file_write+0x331/0x8f0 kernel/cgroup/cgroup.c:4638
-       kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:352
-       new_sync_write fs/read_write.c:580 [inline]
-       vfs_write+0x612/0xba0 fs/read_write.c:672
-       ksys_write+0x150/0x270 fs/read_write.c:724
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #7 (cpu_hotplug_lock){++++}-{0:0}:
-       percpu_down_read_internal include/linux/percpu-rwsem.h:53 [inline]
-       percpu_down_read include/linux/percpu-rwsem.h:77 [inline]
-       cpus_read_lock+0x3d/0x160 kernel/cpu.c:490
-       kvfree_rcu_barrier_on_cache mm/slab_common.c:2219 [inline]
-       kmem_cache_destroy+0x39/0x180 mm/slab_common.c:573
-       bio_put_slab block/bio.c:163 [inline]
-       bioset_exit+0x3c3/0x4d0 block/bio.c:2031
-       mddev_destroy+0x31/0x50 drivers/md/md.c:842
-       raid_set_free+0x49f/0x4e0 drivers/md/dm-raid.c:806
-       raid_ctr+0xdf0/0x2af0 drivers/md/dm-raid.c:3330
-       dm_table_add_target+0x58d/0xc70 drivers/md/dm-table.c:736
-       populate_table drivers/md/dm-ioctl.c:1602 [inline]
-       table_load+0x325/0x8a0 drivers/md/dm-ioctl.c:1645
-       ctl_ioctl drivers/md/dm-ioctl.c:2212 [inline]
-       dm_ctl_ioctl+0x9ec/0xe10 drivers/md/dm-ioctl.c:2234
-       vfs_ioctl fs/ioctl.c:52 [inline]
-       __do_sys_ioctl fs/ioctl.c:604 [inline]
-       __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #6 (bio_slab_lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       bio_find_or_create_slab block/bio.c:130 [inline]
-       bioset_init+0x244/0x7e0 block/bio.c:2072
-       blk_crypto_fallback_init+0xb7/0x440 block/blk-crypto-fallback.c:549
-       blk_crypto_fallback_start_using_mode+0xf8/0x5f0 block/blk-crypto-fallback.c:645
-       fscrypt_prepare_inline_crypt_key+0x51a/0x8f0 fs/crypto/block.c:123
-       setup_v1_file_key_derived fs/crypto/keysetup_v1.c:251 [inline]
-       fscrypt_setup_v1_file_key+0x1ed/0x5e0 fs/crypto/keysetup_v1.c:264
-       setup_file_encryption_key fs/crypto/keysetup.c:535 [inline]
-       fscrypt_setup_encryption_info+0x6e1/0x1460 fs/crypto/keysetup.c:621
-       fscrypt_prepare_new_inode+0x27a/0x3b0 fs/crypto/keysetup.c:796
-       __ext4_new_inode+0x80b/0x3e80 fs/ext4/ialloc.c:1069
-       ext4_ext_migrate+0x726/0x1170 fs/ext4/migrate.c:475
-       __ext4_ioctl fs/ext4/ioctl.c:1734 [inline]
-       ext4_ioctl+0x2311/0x4ba0 fs/ext4/ioctl.c:1963
-       vfs_ioctl fs/ioctl.c:52 [inline]
-       __do_sys_ioctl fs/ioctl.c:604 [inline]
-       __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #5 (tfms_init_lock){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
-       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
-       blk_crypto_fallback_start_using_mode+0xb3/0x5f0 block/blk-crypto-fallback.c:641
-       fscrypt_prepare_inline_crypt_key+0x51a/0x8f0 fs/crypto/block.c:123
-       setup_v1_file_key_derived fs/crypto/keysetup_v1.c:251 [inline]
-       fscrypt_setup_v1_file_key+0x1ed/0x5e0 fs/crypto/keysetup_v1.c:264
-       setup_file_encryption_key fs/crypto/keysetup.c:535 [inline]
-       fscrypt_setup_encryption_info+0x6e1/0x1460 fs/crypto/keysetup.c:621
-       fscrypt_prepare_new_inode+0x27a/0x3b0 fs/crypto/keysetup.c:796
-       __ext4_new_inode+0x80b/0x3e80 fs/ext4/ialloc.c:1069
-       ext4_ext_migrate+0x726/0x1170 fs/ext4/migrate.c:475
-       __ext4_ioctl fs/ext4/ioctl.c:1734 [inline]
-       ext4_ioctl+0x2311/0x4ba0 fs/ext4/ioctl.c:1963
-       vfs_ioctl fs/ioctl.c:52 [inline]
-       __do_sys_ioctl fs/ioctl.c:604 [inline]
-       __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #4 (&mk->mk_sem){.+.+}-{4:4}:
-       down_read+0x45/0x320 kernel/locking/rwsem.c:1584
-       setup_file_encryption_key fs/crypto/keysetup.c:512 [inline]
-       fscrypt_setup_encryption_info+0x5a4/0x1460 fs/crypto/keysetup.c:621
-       fscrypt_prepare_new_inode+0x27a/0x3b0 fs/crypto/keysetup.c:796
-       __ext4_new_inode+0x80b/0x3e80 fs/ext4/ialloc.c:1069
-       ext4_ext_migrate+0x726/0x1170 fs/ext4/migrate.c:475
-       __ext4_ioctl fs/ext4/ioctl.c:1734 [inline]
-       ext4_ioctl+0x2311/0x4ba0 fs/ext4/ioctl.c:1963
-       vfs_ioctl fs/ioctl.c:52 [inline]
-       __do_sys_ioctl fs/ioctl.c:604 [inline]
-       __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #3 (&sbi->s_writepages_rwsem){++++}-{0:0}:
-       percpu_down_read_internal include/linux/percpu-rwsem.h:53 [inline]
-       percpu_down_read include/linux/percpu-rwsem.h:77 [inline]
-       ext4_writepages_down_read+0x72/0x230 fs/ext4/ext4.h:1906
-       ext4_writepages+0x1f1/0x4e0 fs/ext4/inode.c:3246
-       do_writepages+0x39a/0x640 mm/page-writeback.c:2569
-       filemap_writeback mm/filemap.c:391 [inline]
-       filemap_fdatawrite_range mm/filemap.c:416 [inline]
-       filemap_write_and_wait_range+0x335/0x3f0 mm/filemap.c:688
-       ext4_zero_range+0x83a/0xf50 fs/ext4/extents.c:4946
-       ext4_fallocate+0x36b/0x400 fs/ext4/extents.c:5101
-       vfs_fallocate+0x714/0x890 fs/open.c:342
-       ksys_fallocate fs/open.c:366 [inline]
-       __do_sys_fallocate fs/open.c:371 [inline]
-       __se_sys_fallocate fs/open.c:369 [inline]
-       __x64_sys_fallocate+0xbf/0x110 fs/open.c:369
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #2 (mapping.invalidate_lock#2){++++}-{4:4}:
-       down_read+0x45/0x320 kernel/locking/rwsem.c:1584
-       filemap_invalidate_lock_shared include/linux/fs.h:1096 [inline]
-       filemap_fault+0x6ab/0x12f0 mm/filemap.c:3632
-       __do_fault+0x139/0x410 mm/memory.c:5733
-       do_shared_fault mm/memory.c:6283 [inline]
-       do_fault mm/memory.c:6357 [inline]
-       do_pte_missing+0x612/0x3540 mm/memory.c:4812
-       handle_pte_fault mm/memory.c:6772 [inline]
-       __handle_mm_fault mm/memory.c:6924 [inline]
-       handle_mm_fault+0x186e/0x3120 mm/memory.c:7091
-       do_user_addr_fault+0xb35/0x1480 arch/x86/mm/fault.c:1343
-       handle_page_fault arch/x86/mm/fault.c:1483 [inline]
-       exc_page_fault+0x6a/0xc0 arch/x86/mm/fault.c:1536
-       asm_exc_page_fault+0x26/0x30 arch/x86/include/asm/idtentry.h:595
-
--> #1 (vm_lock){++++}-{0:0}:
-       __vma_start_exclude_readers+0x283/0x9b0 mm/mmap_lock.c:124
-       __vma_start_write+0xdc/0x290 mm/mmap_lock.c:147
-       vma_start_write include/linux/mmap_lock.h:326 [inline]
-       mprotect_fixup+0x57e/0xe20 mm/mprotect.c:804
-       setup_arg_pages+0x5a3/0xb30 fs/exec.c:675
-       load_elf_binary+0xd2f/0x2980 fs/binfmt_elf.c:1041
-       search_binary_handler fs/exec.c:1792 [inline]
-       exec_binprm fs/exec.c:1824 [inline]
-       bprm_execve+0x8d2/0x1500 fs/exec.c:1879
-       kernel_execve+0x8af/0x9a0 fs/exec.c:2021
-       try_to_run_init_process+0x13/0x60 init/main.c:1551
-       kernel_init+0xb2/0x1d0 init/main.c:1684
-       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
-       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
--> #0 (&mm->mmap_lock){++++}-{4:4}:
-       check_prev_add kernel/locking/lockdep.c:3209 [inline]
-       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
-       validate_chain kernel/locking/lockdep.c:3952 [inline]
-       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5284
-       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
-       down_write+0x91/0x200 kernel/locking/rwsem.c:1641
-       mmap_write_lock include/linux/mmap_lock.h:572 [inline]
-       mpol_rebind_mm+0xe3/0x670 mm/mempolicy.c:627
-       cpuset_attach_task+0x18d/0x270 kernel/cgroup/cpuset.c:3347
-       cpuset_fork+0x5ac/0x860 kernel/cgroup/cpuset.c:3868
-       cgroup_post_fork+0x43c/0xaa0 kernel/cgroup/cgroup.c:7416
-       copy_process+0x3fc0/0x4380 kernel/fork.c:2620
-       kernel_clone+0x2d7/0x940 kernel/fork.c:2837
-       __do_sys_clone3 kernel/fork.c:3140 [inline]
-       __se_sys_clone3+0x33c/0x360 kernel/fork.c:3119
-       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
-       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-other info that might help us debug this:
-
-Chain exists of:
-  &mm->mmap_lock --> cpu_hotplug_lock --> cpuset_mutex
-
- Possible unsafe locking scenario:
-
-       CPU0                    CPU1
-       ----                    ----
-  lock(cpuset_mutex);
-                               lock(cpu_hotplug_lock);
-                               lock(cpuset_mutex);
-  lock(&mm->mmap_lock);
-
- *** DEADLOCK ***
-
-locks held by syz-executor178/6079: 3, on CPU#0:
- #0: ffffffff9039aa20 (cgroup_mutex){+.+.}-{4:4}, at: cgroup_lock include/linux/cgroup.h:490 [inline]
- #0: ffffffff9039aa20 (cgroup_mutex){+.+.}-{4:4}, at: cgroup_css_set_fork kernel/cgroup/cgroup.c:7159 [inline]
- #0: ffffffff9039aa20 (cgroup_mutex){+.+.}-{4:4}, at: cgroup_can_fork+0x7c/0xf90 kernel/cgroup/cgroup.c:7289
- #1: ffffffff9039ad90 (cgroup_threadgroup_rwsem){++++}-{0:0}, at: copy_process+0x27d5/0x4380 kernel/fork.c:2456
- #2: ffffffff903aafa0 (cpuset_mutex){+.+.}-{4:4}, at: cpuset_fork+0x3ad/0x860 kernel/cgroup/cpuset.c:3856
-
-stack backtrace:
-CPU: 0 UID: 0 PID: 6079 Comm: syz-executor178 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
- check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
- check_prev_add kernel/locking/lockdep.c:3209 [inline]
- check_prevs_add kernel/locking/lockdep.c:3328 [inline]
- validate_chain kernel/locking/lockdep.c:3952 [inline]
- __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5284
- lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
- down_write+0x91/0x200 kernel/locking/rwsem.c:1641
- mmap_write_lock include/linux/mmap_lock.h:572 [inline]
- mpol_rebind_mm+0xe3/0x670 mm/mempolicy.c:627
- cpuset_attach_task+0x18d/0x270 kernel/cgroup/cpuset.c:3347
- cpuset_fork+0x5ac/0x860 kernel/cgroup/cpuset.c:3868
- cgroup_post_fork+0x43c/0xaa0 kernel/cgroup/cgroup.c:7416
- copy_process+0x3fc0/0x4380 kernel/fork.c:2620
- kernel_clone+0x2d7/0x940 kernel/fork.c:2837
- __do_sys_clone3 kernel/fork.c:3140 [inline]
- __se_sys_clone3+0x33c/0x360 kernel/fork.c:3119
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f80a4d5fa29
-Code: c0 79 93 eb d5 48 8d 7c 1d 00 eb 99 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 d8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007ffd7a6acdc8 EFLAGS: 00000246 ORIG_RAX: 00000000000001b3
-RAX: ffffffffffffffda RBX: 00007ffd7a6ace38 RCX: 00007f80a4d5fa29
-RDX: 0000000000000000 RSI: 0000000000000058 RDI: 00007ffd7a6ace30
-RBP: 0000000000000000 R08: 0000000000000000 R09: 00007ffd7a6ace30
-R10: 0000000000000000 R11: 0000000000000246 R12: 00007f80a4db8173
-R13: 0000000200000100 R14: 00007f80a4de9ad0 R15: 0000000000000003
- </TASK>
-
-
+Signed-off-by: Karthik S <karthik.s@oss.qualcomm.com>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+ drivers/pinctrl/qcom/Kconfig                  |  10 +
+ drivers/pinctrl/qcom/Makefile                 |   1 +
+ .../pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c   | 194 ++++++++++++++++++
+ 3 files changed, 205 insertions(+)
+ create mode 100644 drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+diff --git a/drivers/pinctrl/qcom/Kconfig b/drivers/pinctrl/qcom/Kconfig
+index 707067b9251f..5bfc0f5672f8 100644
+--- a/drivers/pinctrl/qcom/Kconfig
++++ b/drivers/pinctrl/qcom/Kconfig
+@@ -82,6 +82,16 @@ config PINCTRL_MILOS_LPASS_LPI
+ 	  (Low Power Island) found on the Qualcomm Technologies Inc Milos
+ 	  platform.
+ 
++config PINCTRL_QCS615_LPASS_LPI
++	tristate "Qualcomm Technologies Inc QCS615 LPASS LPI pin controller driver"
++	depends on ARM64 || COMPILE_TEST
++	depends on PINCTRL_LPASS_LPI
++	help
++	  This is the pinctrl, pinmux, pinconf and gpiolib driver for the
++	  Qualcomm Technologies Inc LPASS (Low Power Audio SubSystem) LPI
++	  (Low Power Island) found on the Qualcomm Technologies Inc QCS615
++	  platform.
++
+ config PINCTRL_SC7280_LPASS_LPI
+ 	tristate "Qualcomm SC7280 and SM8350 LPASS LPI pin controller driver"
+ 	depends on ARM64 || COMPILE_TEST
+diff --git a/drivers/pinctrl/qcom/Makefile b/drivers/pinctrl/qcom/Makefile
+index 8ea242225d1f..571a09bf130e 100644
+--- a/drivers/pinctrl/qcom/Makefile
++++ b/drivers/pinctrl/qcom/Makefile
+@@ -43,6 +43,7 @@ obj-$(CONFIG_PINCTRL_MDM9607)	+= pinctrl-mdm9607.o
+ obj-$(CONFIG_PINCTRL_MDM9615)	+= pinctrl-mdm9615.o
+ obj-$(CONFIG_PINCTRL_MILOS) += pinctrl-milos.o
+ obj-$(CONFIG_PINCTRL_MILOS_LPASS_LPI) += pinctrl-milos-lpass-lpi.o
++obj-$(CONFIG_PINCTRL_QCS615_LPASS_LPI) += pinctrl-qcs615-lpass-lpi.o
+ obj-$(CONFIG_PINCTRL_MOLOKAI)	+= pinctrl-molokai.o
+ obj-$(CONFIG_PINCTRL_NORD)	+= pinctrl-nord.o
+ obj-$(CONFIG_PINCTRL_QCOM_SPMI_PMIC) += pinctrl-spmi-gpio.o
+diff --git a/drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c b/drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c
+new file mode 100644
+index 000000000000..47366507e317
+--- /dev/null
++++ b/drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c
+@@ -0,0 +1,194 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
++ * ALSA SoC platform-machine driver for QTi LPASS
++ */
++
++#include <linux/gpio/driver.h>
++#include <linux/module.h>
++#include <linux/platform_device.h>
++#include <linux/pm_clock.h>
++#include <linux/pm_runtime.h>
++
++#include "pinctrl-lpass-lpi.h"
++
++enum lpass_lpi_functions {
++	LPI_MUX_i2s1_clk,
++	LPI_MUX_i2s1_ws,
++	LPI_MUX_i2s1_data,
++	LPI_MUX_spkr_i2s_mclk_a,
++	LPI_MUX_i2s2_clk,
++	LPI_MUX_i2s2_ws,
++	LPI_MUX_i2s2_data,
++	LPI_MUX_dmic1_clk,
++	LPI_MUX_dmic1_data,
++	LPI_MUX_dmic2_clk,
++	LPI_MUX_dmic2_data,
++	LPI_MUX_gpio,
++	LPI_MUX__,
++};
++
++static int gpio8_pins[] = { 8 };
++static int gpio9_pins[] = { 9 };
++static int gpio10_pins[] = { 10 };
++static int gpio11_pins[] = { 11 };
++static int gpio19_pins[] = { 19 };
++static int gpio26_pins[] = { 26 };
++static int gpio27_pins[] = { 27 };
++static int gpio28_pins[] = { 28 };
++static int gpio29_pins[] = { 29 };
++static int gpio0_pins[] = { 0 };
++static int gpio1_pins[] = { 1 };
++static int gpio2_pins[] = { 2 };
++static int gpio3_pins[] = { 3 };
++static int gpio4_pins[] = { 4 };
++static int gpio5_pins[] = { 5 };
++static int gpio6_pins[] = { 6 };
++static int gpio7_pins[] = { 7 };
++static int gpio12_pins[] = { 12 };
++static int gpio13_pins[] = { 13 };
++static int gpio14_pins[] = { 14 };
++static int gpio15_pins[] = { 15 };
++static int gpio16_pins[] = { 16 };
++static int gpio17_pins[] = { 17 };
++static int gpio18_pins[] = { 18 };
++static int gpio20_pins[] = { 20 };
++static int gpio21_pins[] = { 21 };
++static int gpio22_pins[] = { 22 };
++static int gpio23_pins[] = { 23 };
++static int gpio24_pins[] = { 24 };
++static int gpio25_pins[] = { 25 };
++static int gpio30_pins[] = { 30 };
++static int gpio31_pins[] = { 31 };
++
++static const struct pinctrl_pin_desc qcs615_lpi_pins[] = {
++	PINCTRL_PIN(0,  "gpio0"),
++	PINCTRL_PIN(1,  "gpio1"),
++	PINCTRL_PIN(2,  "gpio2"),
++	PINCTRL_PIN(3,  "gpio3"),
++	PINCTRL_PIN(4,  "gpio4"),
++	PINCTRL_PIN(5,  "gpio5"),
++	PINCTRL_PIN(6,  "gpio6"),
++	PINCTRL_PIN(7,  "gpio7"),
++	PINCTRL_PIN(8,  "gpio8"),
++	PINCTRL_PIN(9,  "gpio9"),
++	PINCTRL_PIN(10, "gpio10"),
++	PINCTRL_PIN(11, "gpio11"),
++	PINCTRL_PIN(12, "gpio12"),
++	PINCTRL_PIN(13, "gpio13"),
++	PINCTRL_PIN(14, "gpio14"),
++	PINCTRL_PIN(15, "gpio15"),
++	PINCTRL_PIN(16, "gpio16"),
++	PINCTRL_PIN(17, "gpio17"),
++	PINCTRL_PIN(18, "gpio18"),
++	PINCTRL_PIN(19, "gpio19"),
++	PINCTRL_PIN(20, "gpio20"),
++	PINCTRL_PIN(21, "gpio21"),
++	PINCTRL_PIN(22, "gpio22"),
++	PINCTRL_PIN(23, "gpio23"),
++	PINCTRL_PIN(24, "gpio24"),
++	PINCTRL_PIN(25, "gpio25"),
++	PINCTRL_PIN(26, "gpio26"),
++	PINCTRL_PIN(27, "gpio27"),
++	PINCTRL_PIN(28, "gpio28"),
++	PINCTRL_PIN(29, "gpio29"),
++	PINCTRL_PIN(30, "gpio30"),
++	PINCTRL_PIN(31, "gpio31"),
++};
++
++static const char * const i2s1_clk_groups[] = { "gpio8" };
++static const char * const i2s1_ws_groups[] = { "gpio9" };
++static const char * const i2s1_data_groups[] = { "gpio10", "gpio11" };
++static const char * const spkr_i2s_mclk_a_groups[] = { "gpio19" };
++static const char * const i2s2_clk_groups[] = { "gpio23" };
++static const char * const i2s2_ws_groups[] = { "gpio24" };
++static const char * const i2s2_data_groups[] = { "gpio25", "gpio26", "gpio27", "gpio28" };
++static const char * const dmic1_clk_groups[] = { "gpio26" };
++static const char * const dmic1_data_groups[] = { "gpio27" };
++static const char * const dmic2_clk_groups[] = { "gpio28" };
++static const char * const dmic2_data_groups[] = { "gpio29" };
++
++static const struct lpi_pingroup qcs615_groups[] = {
++	LPI_PINGROUP(0,  LPI_NO_SLEW, _, _, _, _),
++	LPI_PINGROUP(1,  LPI_NO_SLEW, _, _, _, _),
++	LPI_PINGROUP(2,  LPI_NO_SLEW, _, _, _, _),
++	LPI_PINGROUP(3,  LPI_NO_SLEW, _, _, _, _),
++	LPI_PINGROUP(4,  LPI_NO_SLEW, _, _, _, _),
++	LPI_PINGROUP(5,  LPI_NO_SLEW, _, _, _, _),
++	LPI_PINGROUP(6,  LPI_NO_SLEW, _, _, _, _),
++	LPI_PINGROUP(7,  LPI_NO_SLEW, _, _, _, _),
++	LPI_PINGROUP(8,  LPI_NO_SLEW, _, _, i2s1_clk, _),
++	LPI_PINGROUP(9,  LPI_NO_SLEW, _, _, i2s1_ws, _),
++	LPI_PINGROUP(10, LPI_NO_SLEW, _, _, _, i2s1_data),
++	LPI_PINGROUP(11, LPI_NO_SLEW, _, i2s1_data, _, _),
++	LPI_PINGROUP(12, LPI_NO_SLEW, _, _, _, _),
++	LPI_PINGROUP(13, LPI_NO_SLEW, _, _, _, _),
++	LPI_PINGROUP(14, LPI_NO_SLEW, _, _, _, _),
++	LPI_PINGROUP(15, LPI_NO_SLEW, _, _, _, _),
++	LPI_PINGROUP(16, LPI_NO_SLEW, _, _, _, _),
++	LPI_PINGROUP(17, LPI_NO_SLEW, _, _, _, _),
++	LPI_PINGROUP(18, LPI_NO_SLEW, _, _, _, _),
++	LPI_PINGROUP(19, LPI_NO_SLEW, spkr_i2s_mclk_a, _, _, _),
++	LPI_PINGROUP(20, LPI_NO_SLEW, _, _, _, _),
++	LPI_PINGROUP(21, LPI_NO_SLEW, _, _, _, _),
++	LPI_PINGROUP(22, LPI_NO_SLEW, _, _, _, _),
++	LPI_PINGROUP(23, LPI_NO_SLEW, _, _, i2s2_clk, _),
++	LPI_PINGROUP(24, LPI_NO_SLEW, i2s2_ws, _, _, _),
++	LPI_PINGROUP(25, LPI_NO_SLEW, i2s2_data, _, _, _),
++	LPI_PINGROUP(26, LPI_NO_SLEW, dmic1_clk, i2s2_data, _, _),
++	LPI_PINGROUP(27, LPI_NO_SLEW, dmic1_data, i2s2_data, _, _),
++	LPI_PINGROUP(28, LPI_NO_SLEW, dmic2_clk, i2s2_data, _, _),
++	LPI_PINGROUP(29, LPI_NO_SLEW, dmic2_data, _, _, _),
++	LPI_PINGROUP(30, LPI_NO_SLEW, _, _, _, _),
++	LPI_PINGROUP(31, LPI_NO_SLEW, _, _, _, _),
++};
++
++static const struct lpi_function qcs615_functions[] = {
++	LPI_FUNCTION(i2s1_clk),
++	LPI_FUNCTION(i2s1_ws),
++	LPI_FUNCTION(i2s1_data),
++	LPI_FUNCTION(spkr_i2s_mclk_a),
++	LPI_FUNCTION(i2s2_clk),
++	LPI_FUNCTION(i2s2_ws),
++	LPI_FUNCTION(i2s2_data),
++	LPI_FUNCTION(dmic1_clk),
++	LPI_FUNCTION(dmic1_data),
++	LPI_FUNCTION(dmic2_clk),
++	LPI_FUNCTION(dmic2_data),
++};
++
++static const struct lpi_pinctrl_variant_data qcs615_lpi_data = {
++	.pins = qcs615_lpi_pins,
++	.npins = ARRAY_SIZE(qcs615_lpi_pins),
++	.groups = qcs615_groups,
++	.ngroups = ARRAY_SIZE(qcs615_groups),
++	.functions = qcs615_functions,
++	.nfunctions = ARRAY_SIZE(qcs615_functions),
++};
++
++static const struct of_device_id lpi_pinctrl_of_match[] = {
++	{
++		.compatible = "qcom,qcs615-lpass-lpi-pinctrl",
++		.data = &qcs615_lpi_data,
++	},
++	{ }
++};
++MODULE_DEVICE_TABLE(of, lpi_pinctrl_of_match);
++
++static const struct dev_pm_ops lpi_pinctrl_pm_ops = {
++	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
++};
++
++static struct platform_driver lpi_pinctrl_driver = {
++	.driver = {
++		.name = "qcom-qcs615-lpass-lpi-pinctrl",
++		.of_match_table = lpi_pinctrl_of_match,
++		.pm = pm_ptr(&lpi_pinctrl_pm_ops),
++	},
++	.probe = lpi_pinctrl_probe,
++	.remove = lpi_pinctrl_remove,
++};
++
++module_platform_driver(lpi_pinctrl_driver);
++MODULE_DESCRIPTION("QTI QCS615 LPI GPIO pin control driver");
++MODULE_LICENSE("GPL");
+-- 
+2.34.1
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
