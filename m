@@ -1,51 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798643572;
-	b=md/+ytl2DADxvMqGjbLaMrRZsUA59SRuzse6EogKmsKDKjwIU9DX7cRIsix9vCelcsTY
-	 TjbMP+0af2dSQRjmgwsa9n6cj47Y6bf9Z7PZ92l9kMUs1ZsiR/PFyXy//072MugKY7xHx
-	 tSVI0qs80IzamTiXPATXHHY9HFMZD/PC8ONrEhaunmQuk2MS9egglX236xXy8jPnEOmkV
-	 RIA6ktlymqW5RaggV3nGgznEwcyi3ouIaZJneV+DwXPLDB5pzO04rNBFBRffS3V57hOI2
-	 uXJgabmXqAPVOVEymMSULEG0oX5cuNfgyF2mMfbTEwQU4cVeXQvDs1hUFNKJ9Iw6z0Q==
+	t=1798643588;
+	b=2DfuDf+rPgrVP2zvDJcHTwT2liTIECN4td8c93apgvlVOdCfXjHcTsDUOEt9HYGclKYF
+	 56EfT0lA+4Z651LPf5u6R5sGckuS4cvu2JnsEW9t+J/frTNT9dKaIocggZyHbwkKzmQdr
+	 fM+5IdzabTqZKWlwzPJ5NyJTrcAvG0uVkHUreno5x4XPzzWrADGPcmpfy2Se66zpHYd9s
+	 tUsbEzBfblRO1rah4eZD3ridIDbKLOvn29oMIGWjSH2kbNLdn5LngjMV5UaA8CNW78D7l
+	 fWrZPVRtjfsq6tsIliWoWRjqSkMcOO8hqgPMvTWGVQ/CmlkUlCUktxB6+Ol0ouT686w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798643572;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=eMg2XzW29LuyQmn+ahkA1hBkv+dCxdKrX2PnZtxJx0g=;
-	b=BC1ARa/K+SwfFotl0Q/qdnNe8LlhxJr5RLikXvCfFl7Sn6ZXca3bbV4YPyH0q2NTiGZN
-	 3XcB0GARQbT4IbusdDqOLq/kUfUab9Km84f2kM44vVkQrl/QL/417HI92Ed5o2Lj6OFby
-	 l84QKayyLmLVEKOX5FL98y/A3ZLk+zkzp5jjEtUg7qY2PqZGFCDdZkIh5LCnB4grcWDdt
-	 WCRWRV4yweWlRGiEoT0yhWmkOld5f8l+neTZSx0r4vFldqvPPriiWlE+LuX3fJPYSUCQ6
-	 oRHwNYz4QqSay3wkirbHRt377OzqwyNpcoXoJGAr9qB9+HwpvEJPoCZ4RKhEbo0XFFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798643588;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=UkPxrRAWfHmS/drypIE19a1igjT0AdN6z/nFnimdXI0=;
+	b=cjMnSkCpDnfBkA2yuCzof1IKEJLOpm3W6NJM+UHWYMCCU1QUoKkd99l6TvmsnpW9E9hm
+	 +iMFbzRbfJKW+ZouLT6pfWXghYTD8tCzCd5DogwZnlCNbZXIsVdVXIIYnKFSYd4S9oOKN
+	 OpbgLtzzVh/5I4p69mWg3e3gmYkTpwt4ha/f38OxSZ3UGd/t/eLT3e/Q5DqCTptnHrzN7
+	 arjymNb+Ho8zUXPEF4L0I3l/94sOSx+P51l03RDW0EQCbWVa1EyGUtumvYCtyrN+ouMKU
+	 4P0he9mz00Xa4ae4w+llh87pwNKbQ5oA9tU12MeXt0gdntUOu9QcrBErmgsj1jWpe5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pwexnOzP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IUZTGTOd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B640606A31F;
-	Wed, 30 Dec 2026 15:12:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E18BA606A31F;
+	Wed, 30 Dec 2026 15:13:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pwexnOzP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 394B11F000D9;
-	Wed, 30 Dec 2026 15:12:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798643571;
-	bh=eMg2XzW29LuyQmn+ahkA1hBkv+dCxdKrX2PnZtxJx0g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=pwexnOzPbghmgBiCq4axjsF6ZQWlWOVKnOu4sXtgA1oY2dCW6Z/jrGrFI4qMqo60e
-	 ZE4zy2l6uzrv2Ttfv4NjZ2Sc1EbLryg0Fq3om6x6OOmzc0ANcQIWH6kGrzmd28MTkr
-	 pyn962k961+e4VtaHJSckDbm7uf+Cg5vaqt1u5KQ=
-Date: Wed, 30 Dec 2026 16:13:24 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Rahul Priolkar <rahul.priolkar@asu.edu>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev
-Subject: Re: [BUG] kobject: uevent helper can execute with a mixed pathname
-Message-ID: <2026123000-celtic-abrasion-6e54@gregkh>
-References: <6b351aaf.c1436019.35ea36.0e9e@mx.google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IUZTGTOd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DFD61F000DB;
+	Wed, 30 Dec 2026 15:13:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798643587;
+	bh=UkPxrRAWfHmS/drypIE19a1igjT0AdN6z/nFnimdXI0=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=IUZTGTOd8otNdXnM3svtIFm8+mulOy/DdEYCh1edwAQElxY7D34uB0lSJztTb+Tpj
+	 WQkTmZ+p6mRv4I+zNzwIOsHPGrvgEAtaOtQHav4A1DVgQuB7/iYNIHpiQv5deFBR/B
+	 FpwySlhtuEHLRnuJDQtzwLtW+rayXZjssfeM9dlZyr5KVf51zDn/o2ln4EHpZPQ59m
+	 0qDGC1zjbcce6ywC+ChZe9uEKCgBhFFhbEUX/6ZlPJhKe8UkbjygF/pg1Y/zGUTNEl
+	 bcycIxEfo5B3prKCpKW4hVT1yb+J478Cv9my2oWulzV1BBeiD1JX161a2451F5NSO3
+	 q6Wj0iVs4hWVA==
+Content-Type: multipart/mixed; boundary="===============0046631564760971675=="
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,15 +49,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <6b351aaf.c1436019.35ea36.0e9e@mx.google.com>
+Message-Id: <af008378fa066c7fa293a53695bb5740176d18d85c402a873c2836a202a0cb3a@mail.kernel.org>
+In-Reply-To: <20261230141802.549628-1-pmenzel@molgen.mpg.de>
+References: <20261230141802.549628-1-pmenzel@molgen.mpg.de>
+Subject: Re: [PATCH 4/4] perf: Build SIMD register output only if a PMU driver supports it
+From: bot+bpf-ci@kernel.org
+To: pmenzel@molgen.mpg.de,peterz@infradead.org,mingo@redhat.com,dapeng1.mi@linux.intel.com,tglx@kernel.org,bp@alien8.de,dave.hansen@linux.intel.com,x86@kernel.org,hpa@zytor.com,acme@kernel.org,namhyung@kernel.org,mark.rutland@arm.com,alexander.shishkin@linux.intel.com,jolsa@kernel.org,irogers@google.com,adrian.hunter@intel.com,james.clark@linaro.org
+Cc: pmenzel@molgen.mpg.de,linux-kernel@vger.kernel.org,linux-perf-users@vger.kernel.org,bpf@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Wed, 30 Dec 2026 15:13:05 +0000 (UTC)
 
-On Wed, Dec 30, 2026 at 06:52:31AM -0800, Rahul Priolkar wrote:
-> Could you please confirm this finding in the uevent helper?
+--===============0046631564760971675==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Why not write up a patch to fix it if you have a reproducer?
+> perf: Build SIMD register output only if a PMU driver supports it
 
-thanks,
+TL;DR: Not a bug, but the weak perf_simd_reg_value() default in
+kernel/events/core.c may now be unneeded; dropping it or guarding both
+definitions could turn a silent all-zero SIMD register output into a link
+error.
 
-greg k-h
+> diff --git a/kernel/events/core.c b/kernel/events/core.c
+> --- a/kernel/events/core.c
+> +++ b/kernel/events/core.c
+
+[ ... ]
+
+> @@ -8606,7 +8606,8 @@ void perf_output_sample(struct perf_output_handle *handle,
+>  			perf_output_sample_regs(handle,
+>  						data->regs_user.regs,
+>  						mask);
+> -			if (abi & PERF_SAMPLE_REGS_ABI_SIMD) {
+> +			if (IS_ENABLED(CONFIG_HAVE_PERF_SIMD_REGS) &&
+> +			    (abi & PERF_SAMPLE_REGS_ABI_SIMD)) {
+>  				perf_output_sample_simd_regs(handle, event,
+>  							     data->regs_user.regs,
+>  							     attr->sample_simd_vec_reg_user,
+
+This isn't a bug, but is the weak perf_simd_reg_value() default in
+kernel/events/core.c still needed after this change?
+
+Its only caller is perf_output_sample_simd_regs(), which is now reached
+only under IS_ENABLED(CONFIG_HAVE_PERF_SIMD_REGS).  Only x86 with
+CPU_SUP_INTEL selects that option, and there the strong definition in
+arch/x86/kernel/perf_regs.c always replaces the weak one:
+
+u64 __weak perf_simd_reg_value(struct pt_regs *regs, int idx,
+			       u16 qwords_idx, bool pred)
+{
+	return 0;
+}
+
+With HAVE_PERF_SIMD_REGS=n nothing references the symbol, yet the x86
+perf_simd_reg_value() is still built and linked for x86 kernels without
+CPU_SUP_INTEL, which is the i386 configuration the commit message measures.
+
+perf_simd_reg_validate() has to stay since perf_copy_attr() still calls it,
+but perf_simd_reg_value() has no such role.  Could both definitions be put
+under CONFIG_HAVE_PERF_SIMD_REGS, or the weak default dropped, so that an
+architecture selecting the option without providing the function fails at
+link time instead of silently emitting zeros for every SIMD register?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52775204389
+--===============0046631564760971675==--
