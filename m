@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798601565;
-	b=VjP44DFaPWLJq35uhAQU8FGCvGr4saKgUWYyyMaBsekFbMxcKg2/UCGyGVpjV4oTSsco
-	 Y/NNywOZxMQmis7Fayen8mPP7BgllGSdcY9H+YWF+919zwNB+jBLBV+jV2zYZBk6zlVQh
-	 rkcm4mbDzGSx5DNgkJVwg7xYh0WRkLa4pO/W6xKNl+9aDWQsrjMPswaCwAiN1q5IUKc0N
-	 mBqWhVFwVQTHSU/2y+Da7syrwDRgbPJdVmig+0hi5rDqTY5kD1Fr0GhGhRLrON+CSY96n
-	 9Qtl4lr859plk/PeGil65ZOPlXpADGa8E9JCrEadgmYJQzsi1sGL3/7qAFUtO/O7S9A==
+	t=1798601940;
+	b=j07JPJS/IBwR9ROqMW37eZmYrMNmHwq6xRbkreKfLIYgIIDGMzSXpHnPx3ASjpc0N57H
+	 SVhwahCmmYQVbP+NYEdUgFMCoQurH+nzkbydQsphYCmaeD8jMPveXRak/XglNun1K1BT2
+	 rvExp5dluhROAsJ8lQpk8Mch3Wbs6wF6wadjQZFzxO5U9/zFohWaYchkWe4zMibQNhFMp
+	 jY8kUxNsqRlcKjccsIzz8orKhweQ4Z4ZlXTIDuxyCtaaRZG4hua9W6wmomCzV4ONeTbBb
+	 F1BsWCWoKQzujLG64+iMqhNPjOim5bYvBdVbLayLPL42lsXyPIRVSA98xRuEg8tl+9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798601565;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:Cc:
-	 Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=On6vh/x0Btjpi+f8W5PUFduQQyTZDHHKdxhbPBwNeKs=;
-	b=aq9XuCjO73Y6qCqW3gYGhiXIHTZ5uKfV1E9RiwG5s6JbXaHdAAT480HvuJb1sR87UDY1
-	 Vz0q3rZC/XiBkFUE6pjJdG6LYRU3V61ot2/gJicawIsm5EWou3r6q4RAUmuZUNZGGf55+
-	 pqi5wInT5FW0JZuGSW799DBZdwucQbaLqiJl/eiRdLoDLL3Vzz9Iv01aV1lyl2HXlUZmV
-	 ZGliQ9KCz6TOIHqDoX8kpM7ahVYVy7dNBIq09u1WKYQ1VvtGxKDKCT0svIc+cfTrosG7b
-	 FW2nzgcMfS99Ej8XaoIHxC8WNwv/eFnjWWb7u/xGfm0uI54dYZt8c2e9SW9R/TsGOAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798601940;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=mdA9WQmQjgcxcaszCYoTRVguv8Fx5iRZwZEOwoFezCM=;
+	b=CTvltlBUiePC0UypvOtJ63WT37JJ/Jm5O7XhcN3mtipCvDcxOUk3dB6Orv++OF8FmWji
+	 8mmjMK+ZH569gRX26cUPf0LL65ge59AycX2rSaonAX3qoWhB5GcE+367dWHFRifDNDMjz
+	 WIl0iuTBXbAIf/67aeblQcpw4M4Xg1upO1Qw+a62+79s9G/ADBF5KtCQ2ssQRWZgfK+F3
+	 F44e8lPi35INLXA46jawl74JD8/aD3TpKjg3y0kzyYj4t5cduqpFwSp1yC/xh3a2dFIbt
+	 Yw1ILf1A0HBbu0HnTQ6ejIwN50cl/dXLQVp5ubjlkh0YJcu1rbbYJOrJs952tX4oO/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mEomPJGz;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VXzKjvZ9;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE8F2606A335
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 03:32:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE8F2606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9242E606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 03:38:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9242E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mEomPJGz
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VXzKjvZ9
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8f23e273f34so3050399b3a.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 19:38:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798601565; x=1830137565;
-  h=date:from:cc:subject:message-id:mime-version;
-  bh=On6vh/x0Btjpi+f8W5PUFduQQyTZDHHKdxhbPBwNeKs=;
-  b=mEomPJGz7MeFCDNbTZJkOXATLtGInMDqPanue+4hYexnaBD2WPCZYLlq
-   /0ZIJBmly/f2RxCzb1fsvsRV70P7fLqfnVmmTTHA8fnX7RFccm67MZp8I
-   z9Nm4KFGxGS2IknZ5Un0rifXjvu1w267zs6LzIDmvzcZuSRAHOl0eHgQA
-   1Et/mYKK1VbF0487R2SzfPuywhNuKyjogk2CARRHftT7hTqugvkOBYtFT
-   w8/DdsRYYNF/hyBqg9pgj5hngPihOnuU1/5L9fgq6g+5zWPD3YqSQJQ27
-   R5tPdE29fGBUMGUFtglnwNfCL9QyAKrE/QzbEj2nuv/cRk9AVjHGOE7DG
-   g==;
-X-CSE-ConnectionGUID: 1kncr4QwTauzFFlBA1WwiA==
-X-CSE-MsgGUID: JsrDITDpSVy0yOvcv+Mm8w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7444666"
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="7444666"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 19:32:44 -0800
-X-CSE-ConnectionGUID: B8Yg48TjTZyu4phuHMFcGQ==
-X-CSE-MsgGUID: 1DcgrEKKSbm4Jx90ju4C7Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="20263816"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa005.jf.intel.com with ESMTP; 29 Dec 2026 19:32:42 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xikQa-000000004UP-0K7V;
-	Wed, 30 Dec 2026 03:32:40 +0000
-Date: Wed, 30 Dec 2026 04:32:23 +0100
-From: kernel test robot <lkp@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- "Piotr =?utf-8?Q?Pi=C3=B3rkowski"?= <piotr.piorkowski@intel.com>,
- Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
-Subject: drivers/gpu/drm/xe/xe_sriov_pf_provision.c:159:1-20:
- pf_change_mode() asserts xe_sriov_pf_master_mutex(xe) is held but lacks
- __must_hold(xe_sriov_pf_master_mutex(xe)) or
- __must_hold_shared(xe_sriov_pf_master_mutex(xe))
-Message-ID: <20261230042451.Y9Rjik3W-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=gmail.com; s=20260707; t=1798601939; x=1799206739; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mdA9WQmQjgcxcaszCYoTRVguv8Fx5iRZwZEOwoFezCM=;
+        b=VXzKjvZ9HzB3FubPkttm4Gok2ET6Zzx8bUYXV2nhkkTDIX7WHeITg3DUEp7FRDJTix
+         QwZ95gbRlZp5FSob7L3g3pKeUI6puTxkIfhXO2IgHXbEQrgQcOSq/RHgFJcV4IhKKVdX
+         HRce85cM8vMM16oCOmMxieglFuBV7kHPICYZKGqFhbFQo17kcZVuVtTTE/y6W33vrRFx
+         zlDMzSE5cAYrWmW6sgJRDGnxBPWMSwxIUP5+ZOvVFJQZvY2zYdX2jmqmxUcvrmRswF6p
+         hLJ83rZZs8Wzmsahb75t1rE01ab+Y3b9PW+36cUattKJtTkHqyZspC4mXFO6ZNq8Tqrn
+         qOfw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798601939; x=1799206739;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mdA9WQmQjgcxcaszCYoTRVguv8Fx5iRZwZEOwoFezCM=;
+        b=jtiesz/EYAv/h1IUbmppYHfKVtqnQp+5RP3giL/5Cg+pV8VK9OHKk7zYgM9aGgMH7M
+         VgV4dinE+qfGLyybxybHNF8M0Dn9rHpke4BTurJvgOztPzTO8hCEdM6I1rSIGQAFwPJU
+         keJ9lNT7d6eZDAgPQH+/LjO/tpJOkmQnnvoSOy9nDwwEgOGpFyfac+kIEXn95vhyzluA
+         2GiFPLIRu+ld1HM+Kxxvz1d6NwZZhb7Rov4goiO2RVWeepUD/d2kGjjTEjjeoe1tKZEv
+         CyGiegwCGQz4+GQaIuO78pkc9aCLv5Q/PCBNBiWkDSa36YHkWEPMNwRTWvHfXMUn499Y
+         8aOg==
+X-Forwarded-Encrypted: i=1; AL+hErH3M0qdxv6Qn67qDBUJ+X4uOVCYW4TnwwYH4XLellpEqb480JHImoTkyUHqyXkns/C8WOc13GuKYzRs6R8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEJCjo3ZptgJgkSIaKxCIJUjKBpK0gsan31J36HaHC9PYebpccu
+	dPj+AJnhgwSsrN8Bt44sDMz6TRcS5IRY+VpiqIouf7kwi5UcqCmauh48
+X-Gm-Gg: AZFdTZdvNROKWljGTJrzbolUwPbR3uNLQDGqxsfN5W2YACon8cZjbAmMk39rkrHD/K8
+	pmHw+ib4MFZN9Enn1Ht5uc4WwdmMKIFG4lMZcu5QS8cfTjz6xREKON7xuVyGaEhK1IQo6yJRJgv
+	ViBKr0nBx9W6DBvrAISniN9Vt8smEHlRheBvvHEVWev1Jh9S+O9eoC/bKdu6J+RHhFiJhuvClHa
+	8gLtu8p2YaTObr7x3LXSy8Le+qsK2WvqPbG0xK/TkZLYuT4Yz2i+6Gq/fZoUJp8eiMm+uBffgts
+	+VKLUZMW1ic2jDxwCUcN6Ivn3GvZy5H4TXXTGY3mxGa2gS4234d9VmqC/QRPAzWwL66dPdZZcuE
+	640we8YWSEi4JOJlIkzROMgdijbL2y9UEm5KVRjd/iDsQJaWJASPQQMLuh1U/yi5ifUvVXhgtFX
+	e9PVKIczyhatlH+6HZcTYelZw8cQfnMc6zl0Wd3RFKty2/t6c9slO8AIFPreQr6P/6YvsvFUlln
+	riaeI9y3HJUNruc/jjZQgraJuXjvmNeh6BDHzOR4tdyfNd/IBaglMGZmgaTmMYKjOtXJzL/GqoS
+	vJyS2fX19suvk7Oe8is5rowkkHg7yHVlTFNjr5IQkfoXVLit/u9z+kNSMcAT6AW8yJtci8AMwf9
+	bA8yKPpQNkiOUFgq3Mhgh183hmLbfqkGGePYzNy7BasqCPQDmQk0=
+X-Received: by 2002:a17:90b:1fc8:b0:3b9:47e9:5b18 with SMTP id 98e67ed59e1d1-3bbbb7d8e28mr19370692a91.43.1798601938857;
+        Tue, 29 Dec 2026 19:38:58 -0800 (PST)
+Received: from localhost.localdomain ([71.18.96.12])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462529bbsm23443004b3a.23.2026.12.29.19.38.57
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 29 Dec 2026 19:38:58 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Qu Wenruo <wqu@suse.com>
+Cc: David Sterba <dsterba@suse.com>,
+	Chris Mason <mason@kernel.org>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	linux-btrfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <yifan.feng@bytedance.com>
+Subject: Re: [PATCH] btrfs: accept a list of rescue options again
+Date: Tue, 29 Dec 2026 19:38:55 -0800
+Message-Id: <20261230033855.77291-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+In-Reply-To: <c3b64e5a-4c46-457d-8451-82ba220e6cc8@suse.com>
+References: <20261229215216.53298-1-evanfengff@gmail.com> <15dbb408-8304-4791-9a5c-5c323bc88b32@suse.com> <c3b64e5a-4c46-457d-8451-82ba220e6cc8@suse.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,55 +104,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 8bit
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   f69035c81d74357401522b7e4275fa6d7f482a85
-commit: 4af7fae27dc66125d4623a5bc27a6e981afbf4fb drm/xe/pf: Split the provisioning mode change function
-date:   7 weeks ago
-config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/archive/20261230/20261230042451.Y9Rjik3W-lkp@intel.com/config)
-compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
+On Wed, Dec 30, 2026 at 10:21:15AM +1030, Qu Wenruo wrote:
+> That's unnecessary, as changes to ctx is not reflected immediately.
+> Only after a successful parse, btrfs_ctx_to_info() is going to reflect
+> the changes.
+>
+> So that's why we are always directly modifying the ctx members, and no
+> need to bother unknown options.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 4af7fae27dc6 ("drm/xe/pf: Split the provisioning mode change function")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261230042451.Y9Rjik3W-lkp@intel.com/
+Thanks for the review.
 
-cocci warnings: (new ones prefixed by >>)
-   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:43:1-20: pf_provision_vfs() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
-   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:61:1-20: pf_unprovision_vfs() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
-   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:123:1-20: pf_reprovision_default() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
->> drivers/gpu/drm/xe/xe_sriov_pf_provision.c:159:1-20: pf_change_mode() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
-   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:404:1-20: pf_bulk_apply_priority() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
+For mount(8) you are right: it gives up at the first refused option
+and the context is thrown away. The case I had in mind is a caller of
+fsconfig() that goes on with the same context after an error:
 
-vim +159 drivers/gpu/drm/xe/xe_sriov_pf_provision.c
+  fsconfig(fd, FSCONFIG_SET_STRING, "rescue",
+           "ignoredatacsums:nosuchthing", 0);    /* EINVAL */
+  fsconfig(fd, FSCONFIG_CMD_CREATE, NULL, NULL, 0);
+  fsmount(), move_mount()
 
-   156	
-   157	static int pf_change_mode(struct xe_device *xe, enum xe_sriov_provisioning_mode mode, void *who)
-   158	{
- > 159		lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
-   160	
-   161		if (mode == xe->sriov.pf.provision.mode)
-   162			return 0;
-   163	
-   164		if (mode == XE_SRIOV_PROVISIONING_MODE_AUTO) {
-   165			if (xe_sriov_pf_num_vfs(xe)) {
-   166				xe_sriov_dbg(xe, "can't restore %s: VFs must be disabled!\n",
-   167					     mode_to_string(mode));
-   168				return -EBUSY;
-   169			}
-   170			pf_unprovision_all_vfs(xe);
-   171		}
-   172	
-   173		xe_sriov_dbg(xe, "mode %s changed to %s by %ps\n",
-   174			     mode_to_string(xe->sriov.pf.provision.mode),
-   175			     mode_to_string(mode), who);
-   176		xe->sriov.pf.provision.mode = mode;
-   177		return 0;
-   178	}
-   179	
+An earlier version of the patch set the names directly in ctx, and
+there this mounts with rescue=ignoredatacsums, half of the refused
+list. With the two variables it mounts without a rescue option.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+That is a caller ignoring an error, so I do not feel strongly about
+it. If you prefer the direct form, I will send a v2 without the two
+variables.
+
+Thanks,
+Yifan
