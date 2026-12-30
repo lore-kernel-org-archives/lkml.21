@@ -1,62 +1,43 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.106.246.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798618316;
-	b=lYFjhnKdAQG5G4S3d21NHXDua8/NxsGK4Nc2Oo1TIw3IM4RNqspA970xNjH4kOwFiPuv
-	 Yzi7YgFx5FEYQwG2IfnXxtvU04KRE0Es4T3RAMfwjwphBZbY3+pbxmu/zV42qUH8eIGst
-	 7PdMFRnNwwgAHyr7AjIOBzSBJYl14umNWPm8yDwcZKtrzSZev69ZTFWMWbwiHrVJVAnd3
-	 wfACe2h7Uh6/mT9VUW/1O7fanmT9/XbkJRTx78mYpeoOfzI08eztSBjWscE/9K3fbnEhf
-	 H3y4aOK1Rq8DvEB2jSRC5CeVuMUGkTkaBowp8i7nFAtLhbt/BenRgnrqLH61j2t6E/Q==
+	t=1798618334;
+	b=Zl6iHMi/47yY/lcjgiRG2AaNag5qXtWL7JUModDbmt8cYZtpj8ugrkPigkcNS6+pZe7z
+	 i8dyRi1IQadaPZNL/ju6QACIagz/MwhHoh4uWtaQ0UKPu1laWVheFs/C4cZtSu1yh5Z7F
+	 LB2OC4+O8T5Ss8HWpVp1YISJGr07X3/HB3RsGZz8GLKsHEk23JPg9jMV4GMRP6eegO9l/
+	 rFb6DcerYByF8vABlPP6cTQTZV8Sv10f0Cs2n8vrWHhHbg/b9KVHikJtGSuH1lajsXrUF
+	 KhG+aTckC1y4Q/b/YXEs1gfbfJphEscses53A4q4a1gI8r0b/rnk3bbmelpffZG1IpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798618316;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=4YwmoxdVn4ki++BHbaTbQbHxafJe6GofTrAk6Twrksk=;
-	b=VzIjF9vS5AQV1P0JllB1MtpDXKVxCq6oNvjsDuBNQYK47X0t5wTAcGIFPH9VWvDK2VUe
-	 tdY6jHxLnE22okapEQk6I1Bgmbc0uxpSQIGu+VE93fKH+Ownes04UWE6oT9pwuWxt31XS
-	 R9l4tnIFuXqqxcYWjQc4Czhu0V2tCHDQOYAWyW2ao6o5DIB3oswV6bMQIuQ1dohwkLAK0
-	 eOWFYiJBubQEHEwI2s2oihAqtb+2Qu29zX3bMY3y3bAV2Ro6arbyMTsoq/ecwH3XAXKjZ
-	 WIrp6rK7ERLT0BJ7jMMG1hwNRdhAAzf5EZIj7PH2tR7uAW3WCgn5JufFnoT0COdxnqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798618334;
+	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=n3PwdivhUYHalvanbGD9MKGM1gEYGL/YGFQnjuMlU/4=;
+	b=tDkGpHCj8LpP7Isv7uWhczlUy2kvOpSvHVRZJ7C932zptwHYqjQe6AzzZhIu9/PzK/im
+	 mazbI9wvpDMdYhTOdAotOxFMDJGRvzorOiBFn3tzM/UOsusC7KpdEfO2e0OG4Y8o76qe8
+	 4LDQVKjaAFQ5qSzeib3FeI3up3Pu8Ni7GCvofvo7kSNJGzvS2WayuuKPtNTpwD6QYNt6/
+	 LC/nH1xPeKEc3esC4fAL0f0bZYHpOuRm96GkGTXOUS1wlzaIe5oYB0zNgZ6qymDq23xZ9
+	 +xELg0Brt3CE/uf8i9LNJ7ehZCbCrkdIYvaU961GqXU4ZMUDp796nVH0eiKaaj5GOhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AsCOwmig;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	arc=none smtp.remote-ip=64.106.246.77
+Received: from mailsc.amlogic.com (unknown [64.106.246.77])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B24FE606A682;
-	Wed, 30 Dec 2026 08:11:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B24FE606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AsCOwmig
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=4YwmoxdVn4ki++BHbaTbQbHxafJe6GofTrAk6Twrksk=;
-	b=AsCOwmigKGy9lK9E4WVTtI0q945ydKwV7GbWhA4eDGUU7r8sNx2XMAcbN7LUv6
-	hQFLqZzbGsbgCt7dJkdUKjPBBddZNhleJMhxlLqaAbxWVqMQLqqy0xS6+a4931YQ
-	adXOIJdjilF0I68o59DfYfDdEBmLsIsu2IOXG8M86aHeY=
-Received: from NUCI9.lan (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgD3P6OxvDRr7J5aOw--.47759S3;
-	Wed, 30 Dec 2026 16:11:30 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: vikash.garodia@oss.qualcomm.com
-Cc: dikshita.agarwal@oss.qualcomm.com, abhinav.kumar@linux.dev, bod@kernel.org,
- mchehab@kernel.org, linux-arm-msm@vger.kernel.org,
- linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject:
- [PATCH v4 1/2] media: iris: fix SM8250 HFI Gen1 decode EOS and drain handling
-Date: Wed, 30 Dec 2026 16:11:29 +0800
-Message-ID: <179861828972.16808.2520638837629133446@163.com>
-In-Reply-To: <179861828923.16808.2897437674128774030@163.com>
-References: <179861828923.16808.2897437674128774030@163.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33CE2606A689;
+	Wed, 30 Dec 2026 08:12:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33CE2606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+Received: from [127.0.1.1] (10.98.11.201) by mailsc.amlogic.com (10.8.11.35)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 30 Dec
+ 2026 00:12:12 -0800
+From: Ye He <ye.he@amlogic.com>
+Date: Wed, 30 Dec 2026 16:12:06 +0800
+Subject: [PATCH v2 2/2] Bluetooth: hci_aml: split firmware parsing into
+ legacy and extended helpers
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,98 +47,356 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:PygvCgD3P6OxvDRr7J5aOw--.47759S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxur4ktrW3Kr17Gr4xXryDGFg_yoW5uFW7pF
-	90krZxCr1kGF109rn2v3WUXF90ywsY9FWUKF9rZ34ayr18Gw429rnYk3WrZw1xAFZFq3W3
-	Cr1UXwsxur45Zw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jweOLUUUUU=
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xJDR2s0vLLeIwAA3R
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261230-bt-aml-hci-aml-refactor-v2-2-731f534b475e@amlogic.com>
+References: <20261230-bt-aml-hci-aml-refactor-v2-0-731f534b475e@amlogic.com>
+In-Reply-To: <20261230-bt-aml-hci-aml-refactor-v2-0-731f534b475e@amlogic.com>
+To: Marcel Holtmann <marcel@holtmann.org>, Luiz Augusto von Dentz
+	<luiz.dentz@gmail.com>
+CC: <linux-bluetooth@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Ye He
+	<ye.he@amlogic.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798618328; l=9524;
+ i=ye.he@amlogic.com; s=20250225; h=from:subject:message-id;
+ bh=vGujBudR2hJaxpz8LT00YAybOzz6QK37XDgy7wYVAYE=;
+ b=6KiPAA7wlwgYboy9v4g+h7cf+1HtkhrGgRo8uKWxdXeaZMhQ/89rCBTZvG2GDT/u7zScKISj5
+ gPf4kN3So1OArA/CLrLiJnEogWMs7KLgdE/Rcn7+QEmehzeCu3Quy1Y
+X-Developer-Key: i=ye.he@amlogic.com; a=ed25519;
+ pk=hiK/p0mkXYSkX8Ooa496DfgjnbtdcyXSPFwK2LN49CE=
+X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
+ (10.8.11.35)
 
-The SM8250 Venus firmware used by the Lenovo Legion Y700 needs a NULL EOS
-input address for H.264/HEVC decode. It can also report the drain EOS
-separately from an actual capture buffer, and emit a duplicate zero-length
-capture completion after the last buffer. Without these fixes the decoder
-moves the session to ERROR on the first drain or on the extra completion.
+Refactor the firmware download path: parse the firmware image into a
+struct aml_fw_image through format-specific helpers instead of doing
+inline pointer arithmetic.
 
-Use a NULL packet_buffer for the SM8250 HFI Gen1 decoder EOS (except for
-VP9, which uses the normal address), and accept the separate drain EOS and
-the duplicate zero-length completion while the drain is pending. This keeps
-the session alive until the queued capture buffers are returned.
+The legacy image has an 8-byte header (iccm_len, dccm_len) where
+iccm_len covers both the ROM and the ICCM payload. Prepare support for
+the extended image format, which uses a 16-byte header (rom_len,
+iccm_len, dccm_len, add_len) and carries an additional (ADD) segment
+downloaded after DCCM.
 
-Tested on the Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC) with Linux
-7.3.11 and the corresponding board support.
-
-Signed-off-by: River Zhou <riverzhou2000@163.com>
+Signed-off-by: Ye He <ye.he@amlogic.com>
 ---
- .../platform/qcom/iris/iris_hfi_gen1_command.c  |  6 ++++++
- .../platform/qcom/iris/iris_hfi_gen1_response.c | 17 ++++++++++++++++-
- 2 files changed, 22 insertions(+), 1 deletion(-)
+ drivers/bluetooth/hci_aml.c | 220 ++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 181 insertions(+), 39 deletions(-)
 
-diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c b/drive=
-rs/media/platform/qcom/iris/iris_hfi_gen1_command.c
-index 47e9147..06c8fea 100644
---- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
-+++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_command.c
-@@ -3,6 +3,8 @@
-  * Copyright (c) 2022-2024 Qualcomm Innovation Center, Inc. All rights reser=
-ved.
-  */
-=20
-+#include <linux/of.h>
+diff --git a/drivers/bluetooth/hci_aml.c b/drivers/bluetooth/hci_aml.c
+index 235913a14f643dcbcb5bb134e3e6c1057ba61558..f5b31cbd9c4db54b6cfb3544569b5cf75af982bd 100644
+--- a/drivers/bluetooth/hci_aml.c
++++ b/drivers/bluetooth/hci_aml.c
+@@ -51,16 +51,29 @@
+ /* Memory transaction */
+ #define AML_MM_CTR_HARD_TRAS_EN			BIT(27)
+ 
+-enum {
+-	FW_ICCM,
+-	FW_DCCM
++enum aml_fw_format {
++	FW_FORMAT_LEGACY,    /* 8-byte header: iccm + dccm, iccm contain both rom len & iccm len */
++	FW_FORMAT_EXTENDED,  /* 16-byte header: rom + iccm + dccm + additional */
+ };
+ 
+-struct aml_fw_len {
+-	u32 iccm_len;
+-	u32 dccm_len;
++enum aml_fw_type {
++	FW_ICCM,
++	FW_DCCM,
++	FW_ADD
+ };
+ 
++struct aml_fw_len_legacy {
++	__le32 iccm_len;
++	__le32 dccm_len;
++} __packed;
 +
- #include "iris_hfi_gen1.h"
- #include "iris_hfi_gen1_defines.h"
- #include "iris_instance.h"
-@@ -460,6 +462,10 @@ static int iris_hfi_gen1_session_drain(struct iris_inst =
-*inst, u32 plane)
- 		ip_pkt.shdr.session_id =3D inst->session_id;
- 		ip_pkt.flags =3D HFI_BUFFERFLAG_EOS;
- 		ip_pkt.packet_buffer =3D 0xdeadb000;
-+		if (inst->codec !=3D V4L2_PIX_FMT_VP9 &&
-+		    of_device_is_compatible(inst->core->dev->of_node,
-+					    "qcom,sm8250-venus"))
-+			ip_pkt.packet_buffer =3D 0;
-=20
- 		return iris_hfi_queue_cmd_write(inst->core, &ip_pkt, ip_pkt.shdr.hdr.size);
++struct aml_fw_len_extended {
++	__le32 rom_len;
++	__le32 iccm_len;
++	__le32 dccm_len;
++	__le32 add_len;
++} __packed;
++
+ struct aml_tci_rsp {
+ 	u8 num_cmd_packet;
+ 	u16 opcode;
+@@ -87,9 +100,9 @@ struct aml_tci_data {
+ };
+ 
+ struct aml_device_data {
+-	int iccm_offset;
+-	int dccm_offset;
+ 	bool is_coex;
++	enum aml_fw_format fw_format;
++	u32 rom_size;    /* Legacy firmware only */
+ 	const struct aml_tci_data *tci_data;
+ };
+ 
+@@ -103,6 +116,17 @@ struct aml_serdev {
+ 	const char *firmware_name;
+ };
+ 
++struct aml_fw_image {
++	const u8 *iccm;
++	u32 iccm_len;
++
++	const u8 *dccm;
++	u32 dccm_len;
++
++	const u8 *add;
++	u32 add_len;
++};
++
+ struct aml_data {
+ 	struct sk_buff *rx_skb;
+ 	struct sk_buff_head txq;
+@@ -206,6 +230,107 @@ static int aml_start_chip(struct hci_dev *hdev)
+ 	return ret;
+ }
+ 
++static int aml_parse_fw_legacy(const struct firmware *fw,
++			       const struct aml_device_data *data,
++			       struct aml_fw_image *image)
++{
++	const struct aml_fw_len_legacy *fw_len;
++	const u8 *fw_data;
++	u32 iccm_len;
++	u32 dccm_len;
++	size_t payload_len;
++
++	if (fw->size < sizeof(*fw_len))
++		return -EINVAL;
++
++	fw_len = (const struct aml_fw_len_legacy *)fw->data;
++	fw_data = fw->data + sizeof(*fw_len);
++	payload_len = fw->size - sizeof(*fw_len);
++
++	iccm_len = le32_to_cpu(fw_len->iccm_len);
++	dccm_len = le32_to_cpu(fw_len->dccm_len);
++
++	/*
++	 * Legacy firmware layout:
++	 *   |------------|------------|
++	 *   |     4B     |     4B     |
++	 *   |------------|------------|
++	 *   | ROM | ICCM |     DCCM   |
++	 *   |------------|------------|
++	 *
++	 * iccm_len contains both ROM and ICCM length.
++	 */
++	if (data->rom_size > iccm_len)
++		return -EINVAL;
++
++	/*
++	 * Make sure the complete firmware payload fits in the
++	 * firmware image.
++	 */
++	if ((u64)iccm_len + dccm_len > payload_len)
++		return -EINVAL;
++
++	image->iccm = fw_data + data->rom_size;
++	image->iccm_len = iccm_len - data->rom_size;
++
++	image->dccm = fw_data + iccm_len;
++	image->dccm_len = dccm_len;
++
++	image->add = NULL;
++	image->add_len = 0;
++
++	return 0;
++}
++
++static int aml_parse_fw_extended(const struct firmware *fw,
++				 struct aml_fw_image *image)
++{
++	const struct aml_fw_len_extended *fw_len;
++	const u8 *fw_data;
++	u32 rom_len;
++	u32 iccm_len;
++	u32 dccm_len;
++	u32 add_len;
++	size_t payload_len;
++	u64 image_len;
++
++	if (fw->size < sizeof(*fw_len))
++		return -EINVAL;
++
++	fw_len = (const struct aml_fw_len_extended *)fw->data;
++	fw_data = fw->data + sizeof(*fw_len);
++	payload_len = fw->size - sizeof(*fw_len);
++
++	rom_len = le32_to_cpu(fw_len->rom_len);
++	iccm_len = le32_to_cpu(fw_len->iccm_len);
++	dccm_len = le32_to_cpu(fw_len->dccm_len);
++	add_len = le32_to_cpu(fw_len->add_len);
++
++	/*
++	 * Extended firmware layout:
++	 *   |------|------|------|------|
++	 *   |  4B  |  4B  |  4B  |  4B  |
++	 *   |------|------|------|------|
++	 *   | ROM  | ICCM | DCCM | ADD  |
++	 *   |------|------|------|------|
++	 */
++	image_len = (u64)rom_len + iccm_len + dccm_len + add_len;
++
++	if (image_len > payload_len)
++		return -EINVAL;
++
++	image->iccm = fw_data + rom_len;
++	image->iccm_len = iccm_len;
++
++	image->dccm = image->iccm + iccm_len;
++	image->dccm_len = dccm_len;
++
++	image->add = image->dccm + dccm_len;
++	image->add_len = add_len;
++
++	return 0;
++}
++
+ static int aml_send_firmware_segment(struct hci_dev *hdev,
+ 				     u8 fw_type,
+ 				     u8 *seg,
+@@ -222,6 +347,8 @@ static int aml_send_firmware_segment(struct hci_dev *hdev,
+ 		op_addr = tci_data->addr_iccm_base  + offset;
+ 	else if (fw_type == FW_DCCM)
+ 		op_addr = tci_data->addr_dccm_base + offset;
++	else if (fw_type == FW_ADD)
++		op_addr = tci_data->addr_add_base + offset;
+ 
+ 	return aml_send_tci_cmd(hdev, AML_TCI_CMD_DOWNLOAD_BT_FW,
+ 			     op_addr, (u32 *)seg, seg_size);
+@@ -262,11 +389,9 @@ static int aml_download_firmware(struct hci_dev *hdev, const char *fw_name)
+ 	const struct aml_device_data *data = amldev->aml_dev_data;
+ 	const struct aml_tci_data *tci_data = data->tci_data;
+ 	const struct firmware *firmware = NULL;
+-	const struct aml_fw_len *fw_len = NULL;
+-	u8 *iccm_start = NULL, *dccm_start = NULL;
+-	u32 iccm_len, dccm_len;
++	struct aml_fw_image image = { 0 };
+ 	u32 value = 0;
+-	int ret = 0;
++	int ret;
+ 
+ 	/* Enable firmware download event */
+ 	value = tci_data->param_fw_dw_evt_en;
+@@ -292,54 +417,67 @@ static int aml_download_firmware(struct hci_dev *hdev, const char *fw_name)
+ 
+ 	ret = request_firmware(&firmware, fw_name, &hdev->dev);
+ 	if (ret < 0) {
+-		bt_dev_err(hdev, "Failed to load <%s>:(%d)", fw_name, ret);
++		bt_dev_err(hdev, "Failed to load <%s>: %d", fw_name, ret);
+ 		goto exit;
  	}
-diff --git a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c b/driv=
-ers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-index ffa9813..8026f9b 100644
---- a/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-+++ b/drivers/media/platform/qcom/iris/iris_hfi_gen1_response.c
-@@ -6,6 +6,8 @@
- #include <linux/bitfield.h>
- #include <media/v4l2-mem2mem.h>
-=20
-+#include <linux/of.h>
+ 
+-	if (firmware->size < sizeof(*fw_len)) {
+-		bt_dev_err(hdev, "Firmware is too small for its header");
++	switch (data->fw_format) {
++	case FW_FORMAT_LEGACY:
++		ret = aml_parse_fw_legacy(firmware, data, &image);
++		break;
 +
- #include "iris_hfi_gen1.h"
- #include "iris_hfi_gen1_defines.h"
- #include "iris_instance.h"
-@@ -469,8 +471,21 @@ static void iris_hfi_gen1_session_ftb_done(struct iris_i=
-nst *inst, void *packet)
- 				break;
- 		}
++	case FW_FORMAT_EXTENDED:
++		ret = aml_parse_fw_extended(firmware, &image);
++		break;
++
++	default:
++		bt_dev_err(hdev, "Unsupported firmware format: %d",
++			   data->fw_format);
+ 		ret = -EINVAL;
+-		goto exit;
++		break;
  	}
--	if (!found)
-+	if (!found) {
-+		/*
-+		 * Some SM8250 firmware reports drain EOS separately from
-+		 * an actual capture buffer. Await the queued buffer returns
-+		 * from the output flush above instead of failing the session.
-+		 */
-+		if (inst->domain =3D=3D DECODER && uncom_pkt->stream_id =3D=3D 1 &&
-+		    !filled_len && !output_tag && !offset &&
-+		    ((hfi_flags & HFI_BUFFERFLAG_EOS) || inst->last_buffer_dequeued) &&
-+		    iris_drain_pending(inst) &&
-+		    of_device_is_compatible(core->dev->of_node, "qcom,sm8250-venus"))
-+			return;
+ 
+-	fw_len = (const struct aml_fw_len *)firmware->data;
+-	if (fw_len->iccm_len < amldev->aml_dev_data->iccm_offset ||
+-	    fw_len->iccm_len > firmware->size - sizeof(*fw_len) ||
+-	    fw_len->dccm_len > firmware->size - sizeof(*fw_len) -
+-			fw_len->iccm_len) {
+-		bt_dev_err(hdev, "Invalid firmware segment lengths");
+-		ret = -EINVAL;
++	if (ret) {
++		bt_dev_err(hdev, "Failed to parse firmware <%s>: %d",
++			   fw_name, ret);
+ 		goto exit;
+ 	}
+ 
++	bt_dev_info(hdev,
++		    "Firmware: ICCM %u, DCCM %u, ADD %u bytes",
++		    image.iccm_len, image.dccm_len, image.add_len);
 +
- 		goto error;
+ 	/* Download ICCM */
+-	iccm_start = (u8 *)(firmware->data) + sizeof(struct aml_fw_len)
+-			+ amldev->aml_dev_data->iccm_offset;
+-	iccm_len = fw_len->iccm_len - amldev->aml_dev_data->iccm_offset;
+-	ret = aml_send_firmware(hdev, FW_ICCM, iccm_start, iccm_len,
+-				amldev->aml_dev_data->iccm_offset);
++	ret = aml_send_firmware(hdev, FW_ICCM,
++				(u8 *)image.iccm, image.iccm_len, data->rom_size);
+ 	if (ret) {
+-		bt_dev_err(hdev, "Failed to send FW_ICCM (%d)", ret);
++		bt_dev_err(hdev, "Failed to send FW_ICCM: %d", ret);
+ 		goto exit;
+ 	}
+ 
+ 	/* Download DCCM */
+-	dccm_start = (u8 *)(firmware->data) + sizeof(struct aml_fw_len) + fw_len->iccm_len;
+-	dccm_len = fw_len->dccm_len;
+-	ret = aml_send_firmware(hdev, FW_DCCM, dccm_start, dccm_len,
+-				amldev->aml_dev_data->dccm_offset);
++	ret = aml_send_firmware(hdev, FW_DCCM,
++				(u8 *)image.dccm, image.dccm_len, 0);
+ 	if (ret) {
+-		bt_dev_err(hdev, "Failed to send FW_DCCM (%d)", ret);
++		bt_dev_err(hdev, "Failed to send FW_DCCM: %d", ret);
+ 		goto exit;
+ 	}
+ 
++	/* Download additional area */
++	if (image.add_len) {
++		ret = aml_send_firmware(hdev, FW_ADD,
++					(u8 *)image.add, image.add_len, 0);
++		if (ret) {
++			bt_dev_err(hdev, "Failed to send FW_ADD: %d", ret);
++			goto exit;
++		}
 +	}
-=20
- 	buf->data_offset =3D offset;
- 	buf->data_size =3D filled_len;
---=20
-2.56.0.windows.1
++
+ 	/* Disable firmware download event */
+ 	value = tci_data->param_fw_dw_evt_dis;
+ 	ret = aml_send_tci_cmd(hdev, AML_TCI_CMD_WRITE,
+ 			       tci_data->addr_fw_dw_evt,
+ 			       &value, sizeof(value));
+-	if (ret)
+-		goto exit;
+ 
+ exit:
+ 	release_firmware(firmware);
+@@ -765,13 +903,17 @@ static const struct aml_tci_data tci_data_w155s2 = {
+ };
+ 
+ static const struct aml_device_data data_w155s2 = {
+-	.iccm_offset = 256 * 1024,
++	.is_coex = 0,
++	.fw_format = FW_FORMAT_LEGACY,
++	.rom_size = 256 * 1024,
+ 	.tci_data = &tci_data_w155s2
+ };
+ 
+ static const struct aml_device_data data_w265s2 = {
+-	.iccm_offset = 384 * 1024,
+-	.tci_data = &tci_data_w155s2 /* w265s2 share the same tci data with w155s2 */
++	.is_coex = 0,
++	.fw_format = FW_FORMAT_LEGACY,
++	.rom_size = 384 * 1024,
++	.tci_data = &tci_data_w155s2  /* w265s2 share the same tci data with w155s2 */
+ };
+ 
+ static const struct of_device_id aml_bluetooth_of_match[] = {
+
+-- 
+2.42.0
 
