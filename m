@@ -1,73 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.111.35.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798601026;
-	b=WFtcpKH07I3qHtkw65pPVe9dNtpb1q06F6Q3k9OAM8rxiI6VvVcIfvf9ANCrJYzOlJH1
-	 CfmgsaMOQ94M9dJOuNxfAd1Ex7fkWUXeSZjhfus8e2KA9tg5IDIUStH6B2S0ccZY23c1z
-	 Jo6dgPICNv5dJ0I4vUTRkdI4iCtNsCgqDTs3vNGfUIpAAFhfgunTKVAcsuTCDmCQjve/q
-	 /MGpBsR6T71pRr2mqPSBaZzITd8z2kn6wQN6OudogL3IDgQjcrwBy4f2UPiM1B75E3fuE
-	 Fjgu4I1hh5VcyRuxeDMmCI6N36pAdd37AuJ99YUJFlzpTSeFlLtesSmWEUp0zcrFAdQ==
+	t=1798601108;
+	b=qhcJjlnTWqEpxGPuctkBF6hwtEKWWyKl8mAAMjGNLFjRLth+I0CEHT73kB4+PyUr6nSS
+	 wovxZXoHGA5pnPXqz6/tV0bbRFyNYsPwEzYL4EsqYMtq+YWqOxx6g5jwJj2Wt5lqYoWU2
+	 Yq2iSuDuWdNZnsHlUa+H5YiAz23KUs2nXcml9y1jr0gpu9sLVKNDZvu5xW4+1CA6qofxg
+	 SE6cQjEb7CS/JKaF3ueg/dfX5w7R8ttrYZ5tFWF9Jp+ceWNtbwwPHw+dq6kGTkoXnV1L8
+	 ScDc5acbqtsuaAZaE1TzHASG+6GsmrKaP9zP/WUMf21XnxOpi3BCBH5zo3k13bSD5TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798601026;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=VflG9x5prHmqr5fCdnH6RxlDsmZViKCzheTKS3jKn8E=;
-	b=Ibd9dveVqkZPig4KCbWTKEPofI1VHQLtWiKNGoO21Kk4olLd1+eJe6Xt8Rrt3fIhy73Y
-	 hRxz6F6nqJCYQNrlNwENHHYApwLcPERpzDHeUZGbhjtvqUsz1RGKJEdoOQwr6q2nRS903
-	 yI7ukJPEiz3CNWTdTq2SCOKF9FpoBAi746rYecDMaKDAmpmEgQXuUsEDy5T47db8T2HEC
-	 2rA/G9apdalllO3wR9SqdKugqKuRhbWQSntjic4OXBG/p00ZLl1qaNgVst2ewtgDkm29+
-	 1do/n1gNt2WMzQ/cmR6pBUbMLdzyGL/FD7uLsvnSUAt1leIlEyFfet1iwatP7AiqSFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798601108;
+	h=DMARC-Filter:X-Originating-IP:X-Works-Smtp-Source:Received:
+	 DKIM-Signature:X-Session-ID:MIME-Version:Message-ID:Date:From:
+	 Importance:To:Cc:Subject:X-Originating-IP:X-Works-Send-Opt:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=OF1H1II2IdQYrotAaNCkklvsXsSvv5R6+fr83/6PiGk=;
+	b=PIgF7jbcIAFjc862JVPOH2Skl00L2KXtO72SjxEavM+C/2ly2/qXjZIvikgXFsPuuOSP
+	 P/a80g9x7tBXSKyoRhMGlbMSqOdBmIbv5KuHBrdMU3+UHH85q0/jngDJeaOYj2flQVacD
+	 8pXmN5gYafA7SG3pXgmGtEOXh8jJmpIxkgFYAUlV/2efgKveMsZPo7gFfhiLGZZuK+Fns
+	 5zWwe99NvbBY90qtbOEkV6MUOQLrqaoB9j16tD4pwz1Yx2ZlINVMS13cZInpB+CqZuVVF
+	 +u4azqrTiMcRit7CRy527meEnBPiIAUBbi4eflaBb6Z4OGTYHtWucoD4JQ1Lh4KswOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=74.125.229.9
-Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=naver.com;
+	spf=pass smtp.mailfrom=naver.com;
+	dkim=pass header.d=naver.com header.i=@naver.com header.a=rsa-sha256 header.s=s20171208 header.b=cqYrzfrE;
+	arc=none smtp.remote-ip=114.111.35.108
+Received: from cvsmtppost18.nm.naver.com (cvsmtppost18.nm.naver.com [114.111.35.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D8AB606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 03:23:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D8AB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-38abd15807eso1534305eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 19:23:45 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798601024; x=1799205824;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VflG9x5prHmqr5fCdnH6RxlDsmZViKCzheTKS3jKn8E=;
-        b=YbteLkquDR58Oji7VOojIoP52uAoi0JkFP33Mk09NIQMMx5NeF0AUfdEEIrdnkmFkw
-         p248Fi0p/1uhmM9eYOkoY/JE7vddUSD7HWaCyv8LY74+Uh/f2hs9eK50ZLVUuRamxLoI
-         K19VO84nIAukdEqNO1Y/7kC0YO+LJgFJeqEH2CNy/QbBfqQfxl+dnR7XxCpC6s3hfrbi
-         RV1Z++tKsLRwWGff88MOiMvOpXOI/iQfVfrgz3u2J2GlbTEENIexS7hnzGjogkRxKSDg
-         XPiXDBYgvK+y7GPwya2f5g0ycX6IfTfQl99nH79cHdsHcoEEH0DiOTmnmqWRotJ16h/1
-         3P4A==
-X-Forwarded-Encrypted: i=1; AL+hErEdFlrACYw7xELoRzDd++SBZME4S8VPNjjp8pFzs37g4UlG1nEGZJ3bKjpp5mCtzIaeqhSahX5gZKZohIQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEvFJ3tyBKR32AnM1I8A547DdfrmySyYQaix59TT34xBfB7pYDh
-	cBJ4OLLBx66wb3jtOwJ6wfzxqtDiUx+qGcrLZ7Fbxt+FSSv1dedyjXWj
-X-Gm-Gg: AZFdTZf6qBLEZ9tRe537SzoISKcDNopLbkzwKgTf9UpCfiWnYLyOUF0fsLKNXSvH7sC
-	9j3919VW+Rz+EEQ+J/Obqnhna4JVgjGoPwE3HwXs87175wdn+l47WYpE5gqqPHieyVUhaSHRwyq
-	KVMqlWpOvLPlQHngq4Z3r1Ok5sKUIN8/hJgTo52p+FHVnPzI8ctiN6d+kVeTDIaVSYwq6Rtr65U
-	zTAItXUKln76fA83R30GkuteoUyftdH786JlqC/IpGIRhAmG37h+t0JSmSncHvFBehwGt0flfuv
-	0A1dyX/vmkvaa9NeU8m1J3L3YF0pwl/jc3kNApzUFckVEPbp6YyNMLJiqHlb/2Zq+1pcUIqfaRL
-	MC8WAw6TtxPTC4c6GSNvcZ+1hVz0KMkMcHKIbSl7DJbyOEBYEBUoWPuEgm3WWwprSnkvqM3AAfq
-	mIKJ2z1+DFqzzKSow6WnuB3UIe96U9JGXXJ7mWCk+fIjGHWloMQHPnQz3OuBRurM5H4f9dUz8At
-	VfaN+jN2bqKcIGOdZ8R094AQerfcxKgE7YfILWmd32SFtxC+0en6FOjtvn0SDmfZaPSkccATerN
-	+rLQO4ctrNCT3aIT82cAplmFMqFd6qP3T/4UJmJ09atEBDUU/AA=
-X-Received: by 2002:a05:701a:6959:20b0:1b7:7637:2517 with SMTP id a92af1059eb24-1c9b75ff4ecmr24223642c88.8.1798601024132;
-        Tue, 29 Dec 2026 19:23:44 -0800 (PST)
-Received: from [127.0.1.1] ([103.142.140.133])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm109160176c88.11.2026.12.29.19.23.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 19:23:43 -0800 (PST)
-From: Y.f Chu <yifeichu24@gmail.com>
-To: brauner@kernel.org, ptikhomirov@virtuozzo.com, alexander@mihalicyn.com, viro@zeniv.linux.org.uk, jack@suse.cz
-Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] fs: check ownership of detached mounts in mount_setattr()
-Date: Wed, 30 Dec 2026 11:23:39 +0800
-Message-ID: <20261230032339.903640-1-yifeichu24@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29FAD606A31F;
+	Wed, 30 Dec 2026 03:25:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29FAD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=naver.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=naver.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=naver.com header.i=@naver.com header.a=rsa-sha256 header.s=s20171208 header.b=cqYrzfrE
+X-Works-Smtp-Source: frnmFo2lFqJCpNmlaxgwWHF0
+Received: from nv1m-hmac-real-8 ([10.174.201.121])
+  by cvsmtppost18.nm.naver.com with ESMTP id ce4qo2uwRGCcwBhNe-p2tQ
+  for <multiple recipients>;
+  Wed, 30 Dec 2026 03:24:59 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=naver.com; s=s20171208;
+	t=1798601099; bh=OF1H1II2IdQYrotAaNCkklvsXsSvv5R6+fr83/6PiGk=;
+	h=Message-ID:Date:From:To:Subject:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=cqYrzfrEGp1Yld29EituXvMeTDVBkREHbW3nH7SVGuWfB3CBaNh3U8JYrdiFN+ZBX
+	 5E4mufO4n1cXPjw3QB80wSqJVplEi7eME+nOM5WM5JdCZIljqNUfC3u6YLE0abNnsG
+	 cKJpcxYC6snNU9zcOso/CMIIk2qMLiw8pCDvImp8ZuIq7MHjGfM0iKM42CBaf5S0GZ
+	 XeKAdQmfp/dCTjcYWKmnEbfmRc8JcXPbQVGWAObNshlo/jbLPnMae+6mqK5MI1JJAg
+	 i+dxSJJ28VT/c/If8bKegSfoh7NiklyTQn4A26OPMgIwX1qjB0ZyOxJqCx4067y/lg
+	 ddDbEz6OoBcjA==
+X-Session-ID: 341d8be1b51486e727b04a2fb46520addc860510e169c9335a3cb19dea65ee3f
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,120 +59,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Message-ID: <7cb0a2261d52f01dde95178a117a274b@cweb013.nm>
+Date: Wed, 30 Dec 2026 12:24:58 +0900
+From: =?utf-8?B?7Jyk7J287Y+J?= <dlfvud777@naver.com>
+Importance: normal
+To: <sai.krishna.potthuri@amd.com>,
+	<dileepkumar.nagavarapu@amd.com>
+Cc: <linux-iio@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>,
+	<jic23@kernel.org>
+Subject: =?utf-8?B?W0JVRy9SRkNdIGlpbzogYWRjOiB4aWxpbngteGFkYzogZGl2aXNvciBtYXBwaW5nIGNhbg==?=
+	=?utf-8?B?IGV4Y2VlZCA1MCBNSHo=?=
+X-Works-Send-Opt: vwerp4wvjHmmjAbXFr39jAkYKxurFAgmFoglKXwtxBmwjAg=
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
 
-mount_setattr() authorizes the caller with may_mount(), which checks
-CAP_SYS_ADMIN in the user namespace owning the caller's mount namespace.
-However, do_mount_setattr() also accepts the root of an anonymous mount
-namespace without checking whether the caller has authority over that
-mount namespace.
-
-A process can pass a detached mount to a task in another user namespace.
-That task can then use mount_setattr() to clear security-relevant mount
-flags or change mount propagation, even though it lacks CAP_SYS_ADMIN in
-the user namespace owning the detached mount. open_tree_attr() is affected
-too, as it uses the same code to change mount attributes.
-
-Require CAP_SYS_ADMIN in the user namespace owning an anonymous mount
-namespace before changing its root mount. Do not apply the origin check in
-check_anonymous_mnt() here: its origin check is needed when copying mounts
-between mount namespaces; it would reject a detached clone after the caller
-unshares its mount namespace even when the caller retains authority in the
-mount's owning user namespace.
-
-Keep namespace_sem out of the fast path for attribute changes to mounts in
-the caller's mount namespace. Detached mounts and propagation changes still
-need namespace_sem while checking authorization and updating the mount. The
-capability check is therefore done outside mount_lock, and the mount's
-attachment is rechecked under mount_lock before applying any changes.
-
-Fixes: 2a1867219c7b ("fs: add mount_setattr()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Y.f Chu <yifeichu24@gmail.com>
----
- fs/namespace.c | 44 ++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 38 insertions(+), 6 deletions(-)
-
-diff --git a/fs/namespace.c b/fs/namespace.c
---- a/fs/namespace.c
-+++ b/fs/namespace.c
-@@ -5297,9 +5297,24 @@ static void mount_setattr_commit(struct mount_kattr *kattr, struct mount *mnt)
- 	touch_mnt_namespace(mnt->mnt_ns);
- }
- 
-+static int may_mount_setattr(struct mount *mnt)
-+{
-+	if (check_mnt(mnt))
-+		return 0;
-+
-+	if (!anon_ns_root(mnt))
-+		return -EINVAL;
-+
-+	if (!ns_capable(mnt->mnt_ns->user_ns, CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	return 0;
-+}
-+
- static int do_mount_setattr(const struct path *path, struct mount_kattr *kattr)
- {
- 	struct mount *mnt = real_mount(path->mnt);
-+	bool namespace_locked = false;
- 	int err = 0;
- 
- 	if (!path_mounted(path))
-@@ -5317,13 +5332,14 @@ static int do_mount_setattr(const struct path *path, struct mount_kattr *kattr)
- 	if (kattr->propagation) {
- 		/*
- 		 * Only take namespace_lock() if we're actually changing
- 		 * propagation.
- 		 */
- 		namespace_lock();
--		/* invent_group_ids() walks the tree, only walk a mounted one */
--		if (!anon_ns_root(mnt) && !check_mnt(mnt)) {
-+		namespace_locked = true;
-+		err = may_mount_setattr(mnt);
-+		if (err) {
- 			namespace_unlock();
--			return -EINVAL;
-+			return err;
- 		}
- 		if (kattr->propagation == MS_SHARED) {
- 			err = invent_group_ids(mnt, kattr->kflags & MOUNT_KATTR_RECURSE);
-@@ -5337,6 +5353,22 @@ static int do_mount_setattr(const struct path *path, struct mount_kattr *kattr)
- 	err = -EINVAL;
- 	lock_mount_hash();
- 
--	/* Checked under namespace_sem already if the propagation changes. */
-+	/*
-+	 * Detached mounts need namespace_sem for authorization and revalidation.
-+	 * Drop mount_lock before taking it, since the capability check may sleep.
-+	 */
-+	if (!namespace_locked && !check_mnt(mnt)) {
-+		unlock_mount_hash();
-+		namespace_lock();
-+		namespace_locked = true;
-+		err = may_mount_setattr(mnt);
-+		if (err) {
-+			namespace_unlock();
-+			return err;
-+		}
-+		lock_mount_hash();
-+	}
-+
-+	/* Recheck after taking mount_lock. */
- 	if (!anon_ns_root(mnt) && !check_mnt(mnt))
- 		goto out;
-@@ -5353,7 +5385,7 @@ out:
- 	unlock_mount_hash();
- 
--	if (kattr->propagation) {
--		if (err)
-+	if (namespace_locked) {
-+		if (kattr->propagation && err)
- 			cleanup_group_ids(mnt, NULL);
- 		namespace_unlock();
- 	}
--- 
-2.43.0
+SGVsbG8sCgpJIHdvdWxkIGxpa2UgdG8gcmVwb3J0IGEgc3VwcG9ydGVkLWRpdmlzb3Igc2VsZWN0
+aW9uIGlzc3VlIGluCnhhZGNfenlucV9zZXR1cCgpLiBUaGUgUFMtWEFEQyBzZXJpYWwgY2xvY2sg
+aXMgbGltaXRlZCB0byA1MCBNSHogYnkKVUc1ODUsIGJ1dCB0aGUgbWFwcGluZyBvZiB0aGUgaW50
+ZXJtZWRpYXRlIHF1b3RpZW50IGNhbiBzZWxlY3QgYQpoYXJkd2FyZSBkaXZpc29yIHRoYXQgaXMg
+dG9vIHNtYWxsLgoKQXQgYSBDQ0YgaW5wdXQgcmF0ZSBvZiAxMDgsMzMzLDMzMyBIejoKCiAgcXVv
+dGllbnQgPSAxMDgsMzMzLDMzMyAvIDUwLDAwMCwwMDAgPSAyCiAgdGhlIG92ZXItbGltaXQgY2hl
+Y2sgaW5jcmVtZW50cyBpdCB0byAzCiAgZGl2IDw9IDMgc2VsZWN0cyBESVYyCiAgc2VyaWFsIHJh
+dGUgPSA1NCwxNjYsNjY2LjUgSHosIGFib3ZlIDUwIE1IegoKRElWNCBpbnN0ZWFkIGdpdmVzIDI3
+LDA4MywzMzMuMjUgSHouIFRoZSA8PTcgYW5kIDw9MTUgbWFwcGluZ3MgaGF2ZQp0aGUgc2FtZSBk
+b3dud2FyZC1tYXBwaW5nIGlzc3VlLiBBIGZyYWN0aW9uYWwgYm91bmRhcnkgYWxzbyBtYXR0ZXJz
+OgoxMDAsMDAwLDAwMSBIeiAvIDIgZXhjZWVkcyB0aGUgbGltaXQgYWx0aG91Z2ggaW50ZWdlciBk
+aXZpc2lvbiBjYW4KaGlkZSB0aGUgZXhjZXNzLgoKVGhlIGlubGluZSBjYW5kaWRhdGUgY29tcGFy
+ZXMgdGhlIG9yaWdpbmFsIGlucHV0IHJhdGUgYWdhaW5zdCB0aGUKc3VwcG9ydGVkLWRpdmlzb3Ig
+bGltaXRzLiBJdCBzZWxlY3RzIHRoZSBzbWFsbGVzdCBzdXBwb3J0ZWQgZGl2aXNvcgp0aGF0IHNh
+dGlzZmllcyB0aGUgbGltaXQgYW5kIHJlamVjdHMgemVybyBvciBhbiBpbnB1dCBhYm92ZSA4MDAg
+TUh6LAp3aGVyZSBldmVuIERJVjE2IGNhbm5vdCBzYXRpc2Z5IGl0LiBUaGUgbGFyZ2VzdCBwcm9k
+dWN0IGlzIDgwMCwwMDAsMDAwLAp3aGljaCBmaXRzIGEgMzItYml0IHVuc2lnbmVkIGxvbmcuIFRo
+ZXNlIGhpZ2gtcmF0ZSBib3VuZGFyeSBjYXNlcyBhcmUKc291cmNlLW1vZGVsIGlucHV0cywgbm90
+IGNsYWltcyBvZiBzdXBwb3J0ZWQgcGh5c2ljYWwgUENBUCByYXRlcy4KClRoZSBvcmlnaW5hbCBQ
+Q0FQIGNhcC9yZXN0b3JlIHBhdGggcmVtYWlucyB1bmNoYW5nZWQuIEl0cyBjYWNoZWQgcmF0ZQpp
+cyB0aGUgb3JpZ2luYWwgaW5wdXQgcmVzdG9yZWQgYWZ0ZXIgQ0ZHIGlzIHdyaXR0ZW4sIHNvIHJl
+cGxhY2luZyB0aGF0CnZhbHVlIHdpdGggdGhlIHRlbXBvcmFyeSBjYXAgd291bGQgY2hvb3NlIGZv
+ciB0aGUgd3JvbmcgZmluYWwgcmF0ZS4KCkJhc2U6IGVjNGJmZWM4NGE4NmY3ZGMwNTZjM2Q0NGQ3
+YmYyN2UzOTRlMmMyZDcgKG1hc3RlciBjaGVja2VkIDIwMjYtMTItMjkpLgpUaGUgbWFwcGluZyBh
+bHNvIHJlbWFpbmVkIGluIHRoZSBmb3VyIGNoZWNrZWQgSUlPIHJlZnMuIFRoZSBwZW5kaW5nIHY3
+CmNvcmUvcGxhdGZvcm0gc3BsaXQgbW92ZXMgdGhpcyBjb2RlIHdpdGhvdXQgY29ycmVjdGluZyB0
+aGUgbWFwcGluZy4KTm8gZXhhY3QgZHVwbGljYXRlIHdhcyBpZGVudGlmaWVkIGluIHRoZSBib3Vu
+ZGVkIHB1YmxpYyByZXZpZXc7IHRoaXMKZG9lcyBub3QgZXhjbHVkZSBxdWV1ZWQsIHByaXZhdGUg
+b3IgdW5pbmRleGVkIHdvcmsuIFRoZSBvcmlnaW5hbCBkcml2ZXIKaW50cm9kdWN0aW9uIGJkYzhj
+ZGExZDAxMCBhbHNvIGNvbnRhaW5zIHRoZSBtYXBwaW5nLgoKVmFsaWRhdGlvbjoKCi0gVGhlIG1p
+bmltYWwgY2FuZGlkYXRlIGFuZCBhIHNlcGFyYXRlIG9ic2VydmVyIGltYWdlIGJ1aWx0IGZvciBB
+Uk0KICB3aXRoIEdDQyAxMy40LjAuIE5vIGNvbXBpbGVyIHdhcm5pbmcvZXJyb3Igd2FzIGZvdW5k
+IGluIHRoZSByZXRhaW5lZAogIG1pbmltYWwtY2FuZGlkYXRlIGJ1aWxkIGxvZy4KLSBUaGUgb2Jz
+ZXJ2ZXIgaW1hZ2UgcmFuIGFzIDcuNC4wLXhhZGM0MiBvbiBhbiBBWDcwMTVCL1p5bnEtNzAxNS4K
+ICBSZXF1ZXN0ZWQgaW5wdXQgMTA4LDMzMywzMzQgSHogcm91bmRlZCB0byBhIHJlcG9ydGVkIDEw
+OCwzMzMsMzMzIEh6LgogIFBhdGNoZWQgbmF0aXZlIHNldHVwIHNlbGVjdGVkIERJVjQsIENGRyAw
+eDgwMDAxMTE0LiBUaHJlZSBsYXRlciBBUDAKICByZWFkcyBnYXZlIDB4ODAwMTExMTQ6IERGSUZP
+VEggY2hhbmdlZCwgdGhlIGRpdmlzb3IgZGlkIG5vdC4KLSBUd2VsdmUgSUlPIHJhdyByZWFkcyBz
+dWNjZWVkZWQ6IHRlbXBlcmF0dXJlLCBWQ0NJTlQgYW5kIFZDQ0FVWCBmb3VyCiAgdGltZXMgZWFj
+aC4gWEFEQyBJUlEgY291bnQgaW5jcmVhc2VkIDMzIHRvIDQ1IChMaW51eCBJUlEgMjYsIEdJQyAz
+OSkuCi0gVGhlIDE5NyBhcml0aG1ldGljIGNhc2VzLCAxMCBwYXRoIG1vZGVscyBhbmQgOCBuZWdh
+dGl2ZSBjb250cm9scyBhcmUKICBQeXRob24gc291cmNlLWJvdW5kIGNoZWNrcyBhZ2FpbnN0IGFu
+IGV4YWN0LXJhdGlvbmFsIG9yYWNsZSwgbm90CiAgaGFyZHdhcmUgdHJpYWxzIG9yIGV4ZWN1dGlv
+biBvZiB0aGUgQyBkcml2ZXIuCi0gUGlubmVkIGNoZWNrcGF0Y2gucGwgcGFzc2VkIGJvdGggcmVj
+b3JkZWQgbW9kZXMgb24gdGhlIDM4LWxpbmUgcmF3CiAgZGlmZjogMCBlcnJvcnMsIDAgd2Fybmlu
+Z3MuIFRoaXMgaXMgbm90IERDTyBjZXJ0aWZpY2F0aW9uLgoKVGhlIG9ic2VydmF0aW9uIGhlbHBl
+ciBzZXQgdGhlIGlucHV0IHdpdGggdGhlIGludGVyZmFjZSBkaXNhYmxlZDsKcGF0Y2hlZCB4YWRj
+X3p5bnFfc2V0dXAoKSBzZWxlY3RlZCB0aGUgZGl2aXNvci4gVGhlIGNhbmRpZGF0ZSdzIHNldHVw
+LApJUlEgYW5kIEZJRk8tYWNjZXNzIGJvZGllcyB3ZXJlIHVuY2hhbmdlZCBieSBpbnN0cnVtZW50
+YXRpb24uIE9ubHkgdGhlCm9ic2VydmVyIGltYWdlIHdhcyBib290ZWQ7IHRoZSBtaW5pbWFsLWNh
+bmRpZGF0ZSBpbWFnZSBhbG9uZSB3YXMgbm90LgpUaGUgb2JzZXJ2ZXIgaGFkIG9uZSBzZXBhcmF0
+ZSBsb2dnaW5nLWZvcm1hdCB3YXJuaW5nOiBsaW1pdD0ldSByZWNlaXZlZAphbiB1bnNpZ25lZC1s
+b25nIGNvbnN0YW50LiBUaGUgdGVzdGVkIEFSTTMyIGxvZyByZWNvcmRlZCA1MDAwMDAwMCwgYW5k
+CkNGRy9JSU8vSVJRIGV2aWRlbmNlIHdhcyByZWNvcmRlZCBpbmRlcGVuZGVudGx5LiBUaGlzIGhl
+bHBlciBpcyBleGNsdWRlZApmcm9tIHRoZSBwcm9wb3NlZCBwYXRjaC4KClRoZSBzdG9jayBvdmVy
+LWxpbWl0IERJVjIgd2FzIG5vdCBwcm9ncmFtbWVkLiBSZXBvcnRlZCByYXRlcyBhbmQgQ0ZHCmFy
+aXRobWV0aWMgYXJlIG5vdCBvc2NpbGxvc2NvcGUgbWVhc3VyZW1lbnRzIG9yIGNhbGlicmF0ZWQg
+QURDIHJlc3VsdHMuCkdlbmVyYWwgY2xvY2stcHJvdmlkZXIgcm91bmRpbmcgYW5kIGxhdGVyIGNv
+bmN1cnJlbnQgcmF0ZSBjaGFuZ2VzIGFyZQpvdXRzaWRlIHRoaXMgbmFycm93IHNlbGVjdG9yIGNv
+cnJlY3Rpb24uCgpUaGUgaGVscGVyIHJlc3RvcmVkIHNldmVuIHNhdmVkIEFEQyByZWdpc3RlcnMg
+YW5kIGludGVyZmFjZS9yYXRlL21hc2sKb24gdW5iaW5kLiBBIHNlcGFyYXRlIGRlYnVnZ2VyIGV4
+aXQgZXJyb3Igd2FzIHByZXNlcnZlZDsgbGF0ZXIgbWVtb3J5CmFuZCBzcGVjaWZpZWQgc3RhdGlj
+IHNldHRpbmdzIHdlcmUgcmVjb3ZlcmVkIHdpdGggZXhwbGljaXQgZXhjbHVzaW9ucy4KQ1BVMSBz
+Y3JhdGNoLXJlZ2lzdGVyIHByZXNlcnZhdGlvbiBhbmQgdGhlIGNvbXBsZXRlIGR5bmFtaWMgc3Rh
+dGUgd2VyZQpub3QgcHJvdmVuOyBhIHRpbWVyIHBlbmRpbmcgYml0IHdhcyByZWNyZWF0ZWQgaW4g
+c29mdHdhcmUuIFRoaXMgaXMKcXVhbGlmaWVkIHJlY292ZXJ5LCBub3QgYW4gdXBzdHJlYW0gcmVz
+dG9yYXRpb24gZ3VhcmFudGVlIG9yIGEgZnVsbHkKcmVzdG9yZWQgZHluYW1pYy1zeXN0ZW0gY2xh
+aW0uIEl0IGlzIHNlcGFyYXRlIGZyb20gdGhlIGRyaXZlciByZXN1bHQuCgpDb2RleCBhc3Npc3Rl
+ZCB3aXRoIHNvdXJjZSBhbmFseXNpcywgdGhlIGNhbmRpZGF0ZSBjaGFuZ2UsIFB5dGhvbiBjaGVj
+a3MsCnRlc3QvYnVpbGQgYXV0b21hdGlvbiBhbmQgdGhpcyBkcmFmdC4KCkNvdWxkIHlvdSByZXZp
+ZXcgdGhlIGNvbXBhcmlzb25zIGFuZCB1cHBlci1ib3VuZCByZWplY3Rpb24sIGFuZCBhZHZpc2UK
+dGhlIGFwcHJvcHJpYXRlIGJhc2Ugd2hpbGUgdGhlIHBsYXRmb3JtIHNwbGl0IGlzIHVuZGVyIHJl
+dmlldz8KClJlZmVyZW5jZXM6Cmh0dHBzOi8vZG9jcy5hbWQuY29tL3IvZW4tVVMvdWc1ODUtenlu
+cS03MDAwLVNvQy1UUk0vU2VyaWFsLUNoYW5uZWwtQ2xvY2stRnJlcXVlbmN5Cmh0dHBzOi8vZ2l0
+aHViLmNvbS90b3J2YWxkcy9saW51eC9ibG9iL2VjNGJmZWM4NGE4NmY3ZGMwNTZjM2Q0NGQ3YmYy
+N2UzOTRlMmMyZDcvZHJpdmVycy9paW8vYWRjL3hpbGlueC14YWRjLWNvcmUuYwpodHRwczovL2xr
+bWwuaXUuZWR1LzI2MTIuMi8xNTg3NS5odG1sCgpSZWdhcmRzLApZb29uIElsIFB5dW5nCmRsZnZ1
+ZDc3N0BuYXZlci5jb20KaHR0cHM6Ly9naXRodWIuY29tL3lvb25pcAoKQ2FuZGlkYXRlIGRpZmYg
+Zm9yIGRpc2N1c3Npb24gZm9sbG93cy4gVGhpcyBpcyBhIEJVRy9SRkMsIG5vdCBhIHNpZ25lZC1v
+ZmYKcGF0Y2ggc3VibWlzc2lvbi4gTm8gRENPIGNlcnRpZmljYXRpb24gb3IgbWFpbnRhaW5lciBh
+Y2NlcHRhbmNlIGlzIGNsYWltZWQuCgpkaWZmIC0tZ2l0IGEvZHJpdmVycy9paW8vYWRjL3hpbGlu
+eC14YWRjLWNvcmUuYyBiL2RyaXZlcnMvaWlvL2FkYy94aWxpbngteGFkYy1jb3JlLmMKLS0tIGEv
+ZHJpdmVycy9paW8vYWRjL3hpbGlueC14YWRjLWNvcmUuYworKysgYi9kcml2ZXJzL2lpby9hZGMv
+eGlsaW54LXhhZGMtY29yZS5jCkBAIC0zMzksNyArMzM5LDYgQEAKIAlzdHJ1Y3QgeGFkYyAqeGFk
+YyA9IGlpb19wcml2KGluZGlvX2Rldik7CiAJdW5zaWduZWQgbG9uZyBwY2FwX3JhdGU7CiAJdW5z
+aWduZWQgaW50IHRja19kaXY7Ci0JdW5zaWduZWQgaW50IGRpdjsKIAl1bnNpZ25lZCBpbnQgaWdh
+cDsKIAl1bnNpZ25lZCBpbnQgdGNrX3JhdGU7CiAJaW50IHJldDsKQEAgLTM1MSw3ICszNTAsNyBA
+QAogCXhhZGMtPnp5bnFfaW50bWFzayA9IH4wOwogCiAJcGNhcF9yYXRlID0gY2xrX2dldF9yYXRl
+KHhhZGMtPmNsayk7Ci0JaWYgKCFwY2FwX3JhdGUpCisJaWYgKCFwY2FwX3JhdGUgfHwgcGNhcF9y
+YXRlID4gMTZVTCAqIHRja19yYXRlKQogCQlyZXR1cm4gLUVJTlZBTDsKIAogCWlmIChwY2FwX3Jh
+dGUgPiBYQURDX1pZTlFfUENBUF9SQVRFX01BWF9IeikgewpAQCAtMzYwLDE5ICszNTksMTIgQEAK
+IAkJCXJldHVybiByZXQ7CiAJfQogCi0JaWYgKHRja19yYXRlID4gcGNhcF9yYXRlIC8gMikgewot
+CQlkaXYgPSAyOwotCX0gZWxzZSB7Ci0JCWRpdiA9IHBjYXBfcmF0ZSAvIHRja19yYXRlOwotCQlp
+ZiAocGNhcF9yYXRlIC8gZGl2ID4gWEFEQ19aWU5RX1RDS19SQVRFX01BWF9IeikKLQkJCWRpdisr
+OwotCX0KLQotCWlmIChkaXYgPD0gMykKKwkvKiBSb3VuZCB1cCB0byBhIHN1cHBvcnRlZCBkaXZp
+ZGVyIHRvIGtlZXAgVENLIHdpdGhpbiBpdHMgbGltaXQuICovCisJaWYgKHBjYXBfcmF0ZSA8PSAy
+VUwgKiB0Y2tfcmF0ZSkKIAkJdGNrX2RpdiA9IFhBRENfWllOUV9DRkdfVENLUkFURV9ESVYyOwot
+CWVsc2UgaWYgKGRpdiA8PSA3KQorCWVsc2UgaWYgKHBjYXBfcmF0ZSA8PSA0VUwgKiB0Y2tfcmF0
+ZSkKIAkJdGNrX2RpdiA9IFhBRENfWllOUV9DRkdfVENLUkFURV9ESVY0OwotCWVsc2UgaWYgKGRp
+diA8PSAxNSkKKwllbHNlIGlmIChwY2FwX3JhdGUgPD0gOFVMICogdGNrX3JhdGUpCiAJCXRja19k
+aXYgPSBYQURDX1pZTlFfQ0ZHX1RDS1JBVEVfRElWODsKIAllbHNlCiAJCXRja19kaXYgPSBYQURD
+X1pZTlFfQ0ZHX1RDS1JBVEVfRElWMTY7Cg==
