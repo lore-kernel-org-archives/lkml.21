@@ -1,54 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.201
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798658449;
-	b=GdLgfMF1Uvuob8g7zAMi7/DFLYMrqekdYQ+sX37rBrhigpXzpB8B+mDKTLrSQ+e0sAzz
-	 2heBGkzG6FizjKaFClJ/DqbKkIFHWAagb2Nkix8pveBVox8m/mtU1uKDtYy0JfbtLGegP
-	 zyf4akwVBExGLsJBrQ5+4M0PmtO9bMaPRmU89wJ4Mj0mn9MgP/VZJ4IvA/dsRALaWRFdy
-	 7J5xBPuylEQSFGjXykBFToGSOC5NvHzdSan9vaOFTK9DeaEoEPgNyr6wA+iGQ8pgtyHcs
-	 l2AeeX0kFi4iJ43f9H8mHYZMFzh8duJ8fvviAmzHd3VByRLO+3M1cey1Ow1L3ndC30Q==
+	t=1798658783;
+	b=LXAB6wY9lHWTRSdsNtWsiGV7CQ063MkXBmpES7Sds5IgQ84US51imuwI7TlieynazIjv
+	 j8G3ljnY54qtQR5B0fAHxYu+UEEGsF70QRuUtP/FlxbzOMGQ3XXria3vpPWgR+wd2h76K
+	 g8lKzgfJcF7isctjf6Utlc+Jclf9KY2VSwyJ08u8vFTLwNAe5Kf4m2i8fs0e1EdIkQvEG
+	 3wASEjBtd9QVXK9HT6sn/Y1CXCMDE6RjjxaEBg1mdJBst6ehsO70Qm5upSjP5vZBqvs+M
+	 +6QGyvP6CSae7onGJzB4Thk2X8V7yAsF4znv3BsyRkp/xbGgx6X5YeZdQ6Tf1Igv6MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798658449;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=nUyZIB7yD9o5wacaogw5tDxss00MeIYybquoxEmdtVo=;
-	b=hJ2UIMwNmvURvDDaO7Xr9VSqbMFhECW/kTUVBw95xjZtO3ijwSUVXsmDS85o9SwG09Cf
-	 QuXe5PxRE17Zw+hfOBRm/rJo9eP+QnoPvA7wdjdIidZ3PE3uitUu6dsiMuOfVAw/0+2sF
-	 jaCee+pMxM3Jb18GC7d3Q1btYdyAoUJiZbpMe2Gy/vg6L8NCaCB5ktIRFVK4kbuwhXMAv
-	 P2uk9dVG31233UAq2MvEjP6ulWUOwQFFOmlDa2lK7Q2yieZImf7DLz3ghi4bFbRVaa9Jf
-	 PIjfmDySHsTdUVxpxKTIxDjVseHzBJNHqlXm6cGVEk5nR2wHe0ljT9tXlK4DhcSknwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798658783;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=a3RxBsPV5hfxUB8FCAJ0d8/EVolL6RzEULNzwbbDua8=;
+	b=qt5uWXDsKHAPrg/TCB7UZO3kbBvIUmAFKCGwEi7TdprQ68HK7bi4airwQfqVCnKyzk+V
+	 evFqCmr+UAFMu6bEqiphlu1bEw/erU5PIBPpMNLRLnBGJFON2/Q2BMq+Kw1s3HsP1C9uf
+	 9IE60S61i0l2NdU8UDUt5AQB+K3lajmmiPXKkrtxtZES8tW4euC780TTngBwreL8NXxz6
+	 K/YYIiyi46Dr8gp5syG2KJ0edNHtxQwNSlMYXjIsyw/k9afimeJhuToJ07qqEF0N6rWQa
+	 oPOVHiDVbMyEK56cD1w8CND+nYCN9CzKJ2/4gm0eQYcOClOQUUN3zwajiNcTl6+J2nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.201
-Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=IKIKkDD3;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3775E606A683
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 19:20:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3775E606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-58047a75c63so3215842b6e.0
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 11:20:49 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798658448; x=1799263248;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAD9E606A684
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 19:26:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAD9E606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=IKIKkDD3
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4efb90d8790so4805868f8f.0
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 11:26:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1798658781; x=1799263581; darn=vger.kernel.org;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nUyZIB7yD9o5wacaogw5tDxss00MeIYybquoxEmdtVo=;
-        b=hNm71RqgkN2NnEu2E0FPNdx1BdLt7npZFyL00CTiBDInarQ63hr3QwAU9rRPRodgcl
-         jKPtvSt3njK2MulY2tKVniYXgQBdPJQ37E4A9vJvlQw8bA7NX+gw5DPhnO0SBtB+atUE
-         2MnHDLzIk4CBWa4ovz/HRXCw1aHC5pKUBHajqoQHXl9B2nCnvoY52krJ+VD7TDHL3huJ
-         pVEVxYn/VbDskzKDka/0mBEau2Vr4CTwmZ9EOz9WNapIiyRchJ/0FZY6zABZSNPBehaD
-         cPz2AoL1T4/iKVm8OfVfJanw4uSbo3eJr3GInZH74WXtuSHe6H/No9KQVB8wAH9JF/N4
-         4qYg==
-X-Forwarded-Encrypted: i=1; AL+hErH96NZViikL765vukiw6xGiiOT5Qge0PIx2Xhvz/qg6qQFeYe34c1n+9Kx5jzEi00YtnqdIFtrtjUH9Qoo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjXaJ0hoAnQUKMllk7dL/Nju+MZMsLF0AHa751AVGINYiMCvh3
-	Gdy1h1iQG0Q3LuBd419X9YYuCRIaGh7Nn6hn1Gg/xvV1KuzgguGMDiZOAmx46qCzP22XzvEdzxt
-	t7+689prI3IbScMvrEdQgXhjQ28tAzQt2Af/ap0REtxSg8p1K/wiN8BisSRo=
+        bh=a3RxBsPV5hfxUB8FCAJ0d8/EVolL6RzEULNzwbbDua8=;
+        b=IKIKkDD31yoUB9IIDZ7sFcNY5v0GmQN7miRk5KLuY0w7yjL9wHMtKMrR2IX8S/6v8S
+         xf6qjGbgILPa7WUShtGu9zTmwXpjQucqP7e5eokaRzJKYEqQIZ+lY6r+Tvs6SRi/iIxp
+         uLcD9xlKUPVVb64MlF9/IsuihtOedvLbuTD2u9VcZHKEGbxRc6LeC0vOVC106jv0YXpd
+         OPRH8kqb2S87tD5YQ9rMtun0MAt2oXvCfvuyP1bZEXBT3u3niN+TwcsC/UpjY0ITeLJg
+         nDOa88Rez6vtgclilhwHPG7Y/PVeBCpIYcmiATJamhCpvL0aQL/2b+SiWnjPnHJWIL3v
+         y+Rg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798658781; x=1799263581;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=a3RxBsPV5hfxUB8FCAJ0d8/EVolL6RzEULNzwbbDua8=;
+        b=qOsd3Gj7fVuhufWqI6S1EqdG8hCi71zPvfyRaxwcJVuwlPtrSDZfT0JVIVVe81Ea2h
+         VGG2eUT3EnonA0jyiOwDlC4/T5ylNxiPNDOjGq9N+ioig1CKOVUuy9pGplMWPwjA8ZbK
+         27FwhrpjwwsNTLgtfyN42lKc9xeDoMcJabmEV6/EDk4KKgQJZ8nniOgO8Gz4YvlSXHxE
+         3qO8/kCdPkJ7Eb2FLd0hiHNe/ScpS7qxWTahZHve7SPB+IY5+4jLcwoFV3Vx+14pzX/Q
+         sY6XVseGo/61XcMAwphAkBrjGpHQTr8awrMw0wL3ND6+6onX80uai2NFaHtn0uYpTDps
+         uVkg==
+X-Forwarded-Encrypted: i=1; AL+hErF851a3y1Fo9cxMZpBPm1F+rT7/N3E3h5bXbpivo9aOTcNhPWQTdIOxhWhQlfnazYFngb2Fq1r6hn5YX5s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF1rCglJVWNHc7VyaknjO+oyKy0WbissrhfShkUMjtWWb7WH1Tf
+	9VMLDSC95pD1DHY0xgZ4IKmSM3qsQh7LYI3MtXL3mhI0yK6T6y4M534n9oDTNr5Hueo=
+X-Gm-Gg: AZFdTZciVF31voi6iX+F8Z7AYYO218b733sk2SYuUFs5hf04WZPY8NGe3Pq3bVrC8Eh
+	hwnmieCPa2b981rJMHiJr6qnBbrjNshuTNiZe8Oy6bXztUkdDhNxpihE/qa2v5yM1zzaAUxdJJN
+	EZQZdPUfYlD8STEGm3zSumFlfjM2fdeZjnVcg7giWkBNpUELojuw11trr0fmN9k9EfIwtk88Xhz
+	V36NJ5kYYuAQA03uTP8S+FO7yznO4yg2ewzSyAfa2u1xhVS+UZK+bAq6sqFXJtuu8Tpl47Wk+l8
+	Z8JmJNWL5ssQKPpKjJ47G5USDKcTUhsDGuyX6c8eH+nMBcNEEg9honW5hGhKZrkZC58wll2MMIl
+	7wFgvWgGDeU/e7zGqwf/UeObZpcUWyfumAXkgMtLqPp0Ps/6r5UyKv+nKDgDHigZSFmRO2lceo8
+	jMAY65uZQKDnhxuYTvXVu5QlriqaMF9MhUTLltQwn6AcW9WkuwuaTSDTedQm5CNk6u4DtML4BjK
+	RA63+4mhImzZX4R49l8V1M7dGDbCIHq6rDdo3OqVJtCTgWYNUMoeqzBRbOodtLbD3lJ9OmPGspl
+	f5t9LEEuYpyUXueJBBgKvv2s53UMJtRoKppgbX87awjN6aXXIpm92Ua5OInv4O3syjNX2g==
+X-Received: by 2002:a05:6000:288b:b0:4f1:6dcc:f24b with SMTP id ffacd0b85a97d-4f17151c44dmr10169602f8f.13.1798658781111;
+        Wed, 30 Dec 2026 11:26:21 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1379f6f89sm50089061f8f.52.2026.12.30.11.26.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 11:26:20 -0800 (PST)
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, James Hogan <jhogan@kernel.org>,
+ Mike Turquette <mturquette@linaro.org>, Michael
+ Turquette <mturquette@baylibre.com>, Krzysztof Kozlowski <krzk@kernel.org>,
+ Marek Szyprowski <m.szyprowski@samsung.com>, Ulf
+ Hansson <ulfh@kernel.org>, Sergio Paracuellos
+ <sergio.paracuellos@gmail.com>, Heiko Stuebner <heiko@sntech.de>, Neil
+ Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jonathan Corbet
+ <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+ linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, Stephen Boyd
+ <sboyd@codeaurora.org>, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, linux-amlogic@lists.infradead.org,
+ linux-doc@vger.kernel.org
+Subject: Re: [PATCH 2/9] clk: only set req_rate when a consumer asks for a rate
+In-Reply-To: <87sdzm4xag.fsf@bootlin.com>
+References: <20261218-clk-ccf-range-fixups-v1-0-3c515a04a7f4@baylibre.com>
+ <20261218-clk-ccf-range-fixups-v1-2-3c515a04a7f4@baylibre.com>
+ <87sdzm4xag.fsf@bootlin.com>
+Date: Wed, 30 Dec 2026 20:26:18 +0100
+Message-ID: <1jecaysh7p.fsf@starbuckisacylon.baylibre.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,122 +111,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:2e49:b0:594:d8c:9d09 with SMTP id
- 5614622812f47-5940d8ca180mr8808125b6e.61.1798658448196; Wed, 30 Dec 2026
- 11:20:48 -0800 (PST)
-Date: Wed, 30 Dec 2026 11:20:48 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b355990.c414113d.21e78.136c.GAE@google.com>
-Subject: [syzbot] [i2c?] KMSAN: kernel-infoleak in i2cdev_ioctl_smbus (2)
-From: syzbot <syzbot+182789e06938f059140a@syzkaller.appspotmail.com>
-To: andi.shyti@kernel.org, linux-i2c@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain
 
-Hello,
+On Thu 24 Dec 2026 at 14:34, Miquel Raynal <miquel.raynal@bootlin.com> wrote:
 
-syzbot found the following issue on:
+> Hello,
+>
+> On 18/12/2026 at 20:05:08 +01, Jerome Brunet <jbrunet@baylibre.com> wrote:
+>
+>> req_rate is the rate that a range change aims for. It must be the last
+>> rate that a consumer requested. Currently, this is not always true:
+>>
+>> - At registration, req_rate gets the current rate of the clock. A
+>>   topology change also writes the current rate to req_rate. Thus a
+>>   range change can move a clock back to an old rate that no consumer
+>>   requested.
+>> - clk_set_rate_range() records the clamped rate as a request. When the
+>>   range becomes wider again, the clock does not return to the rate that
+>>   the consumer requested.
+>> - clk_set_rate() returns early if the clock already runs at the
+>>   requested rate. It does not record the request, and an older request
+>>   stays in place.
+>>
+>> Record req_rate only when a consumer requests a rate: clk_set_rate(),
+>> clk_set_rate_exclusive() and debugfs. A value of zero means that there
+>> is no request. In this case, a range change aims for the current rate.
+>>
+>> A topology change now drops the request of the clocks that it moves.
+>> This replaces the fix-up done at orphan adoption.
+>
+>  Nice.
+>
+>> Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
+>> ---
+>>  drivers/clk/clk.c      | 55 +++++++++++++++---------------
+>>  drivers/clk/clk_test.c | 90 ++++++++++++++++++++++++++++++++++++++++++++++++++
+>>  2 files changed, 117 insertions(+), 28 deletions(-)
+>>
+>> diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+>> index 4feffd45244c..c8ab47762194 100644
+>> --- a/drivers/clk/clk.c
+>> +++ b/drivers/clk/clk.c
+>> @@ -79,9 +79,9 @@ struct clk_parent_map {
+>>   * @num_parents:       Number of possible parents.
+>>   * @new_parent_index:  Index of the new parent during parent change operations.
+>>   * @rate:              Current cached clock rate (Hz).
+>> - * @req_rate:          The last rate requested by a call to clk_set_rate(). It's
+>> - *                     initialized to clk_core->rate. It's also updated to
+>> - *                     clk_core->rate every time the clock is reparented, and
+>> + * @req_rate:          The last rate requested by a call to clk_set_rate(), or
+>> + *                     zero when there is none. The request is dropped every
+>> + *                     time the clock or one of its parents is reparented, and
+>
+> I don't know how precise we want to be here, but while I understand what
+> you mean, I believe we do not want to reset req_rate when reparenting is
+> taking place during a clk_set_rate(). Maybe we could add something like
+> "(except during clk_set_rate())".
+>
 
-HEAD commit:    c4a6ad67fcaf Merge tag 'perf-tools-for-v7.5-2026-12-21' of..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=145445e9580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=e827de4d0c646b4
-dashboard link: https://syzkaller.appspot.com/bug?extid=182789e06938f059140a
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-userspace arch: i386
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=16ec5f9b580000
+I have clarified the description in v2. Thanks.
 
-AI-generated root cause summary:
-In `i2c_smbus_xfer_emulated()` (`drivers/i2c/i2c-core-smbus.c`), the 34-byte
-stack receive buffer `msgbuf1` is left uninitialized except for `msgbuf1[0] =
-0`. For an emulated `I2C_SMBUS_WORD_DATA` read or `I2C_SMBUS_PROC_CALL`, the
-function requests a 2-byte read (3 bytes with PEC) via `__i2c_transfer()` and,
-upon receiving `status == nmsgs`, unconditionally composes `data->word =
-msgbuf1[0] | (msgbuf1[1] << 8)`. When an `i2c_adapter` driver violates the
-`struct i2c_algorithm.xfer` contract by returning `nmsgs` without writing
-`msgbuf1[1]` (e.g., a short read in a USB/HID/media I2C adapter such as
-`drivers/i2c/busses/i2c-cp2615.c`, though the report does not record which
-adapter was active), uninitialized stack byte `msgbuf1[1]` is stored into
-`temp.word` and copied to userspace by `i2cdev_ioctl_smbus()`.
+> Regardless of this, it's a good step forward.
+>
+> Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=182789e06938f059140a
+I have split this change and slightly tweaked consumer recording
+when the clock is protected. I did not keep your trailer, just
+in case I've made a mistake with those new changes.
 
-AI patch candidate, your feedback is welcome:
-i2c: cp2615: validate USB bulk IN response lengths
-https://lore.kernel.org/all/8636d404-becb-4064-802c-c2c8b2f43344@mail.kernel.org/T/
+>
+> _______________________________________________
+> Linux-rockchip mailing list
+> Linux-rockchip@lists.infradead.org
+> http://lists.infradead.org/mailman/listinfo/linux-rockchip
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+182789e06938f059140a@syzkaller.appspotmail.com
-
-=====================================================
-BUG: KMSAN: kernel-infoleak in instrument_copy_to_user include/linux/instrumented.h:131 [inline]
-BUG: KMSAN: kernel-infoleak in _inline_copy_to_user include/linux/uaccess.h:201 [inline]
-BUG: KMSAN: kernel-infoleak in _copy_to_user+0xcc/0x120 lib/usercopy.c:24
- instrument_copy_to_user include/linux/instrumented.h:131 [inline]
- _inline_copy_to_user include/linux/uaccess.h:201 [inline]
- _copy_to_user+0xcc/0x120 lib/usercopy.c:24
- copy_to_user include/linux/uaccess.h:230 [inline]
- i2cdev_ioctl_smbus+0x588/0x660 drivers/i2c/i2c-dev.c:383
- compat_i2cdev_ioctl+0x5ce/0xcb0 drivers/i2c/i2c-dev.c:602
- __do_compat_sys_ioctl fs/ioctl.c:702 [inline]
- __se_compat_sys_ioctl fs/ioctl.c:645 [inline]
- __ia32_compat_sys_ioctl+0x7f9/0x1250 fs/ioctl.c:645
- ia32_sys_call+0x2163/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:55
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- __do_fast_syscall_32+0x195/0x410 arch/x86/entry/syscall_32.c:286
- do_fast_syscall_32+0x37/0x80 arch/x86/entry/syscall_32.c:311
- do_SYSENTER_32+0x1f/0x30 arch/x86/entry/syscall_32.c:349
- entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
-Uninit was stored to memory at:
- __i2c_sm
- i2c_smbus_xfer_emulated drivers/i2c/i2c-core-smbus.c:505 [inline]
- __i2c_smbus_xfer+0x2690/0x3d20 drivers/i2c/i2c-core-smbus.c:629
- i2c_smbus_xfer+0x2d9/0x480 drivers/i2c/i2c-core-smbus.c:555
- i2cdev_ioctl_smbus+0x4a3/0x660 drivers/i2c/i2c-dev.c:378
- compat_i2cdev_ioctl+0x5ce/0xcb0 drivers/i2c/i2c-dev.c:602
- __do_compat_sys_ioctl fs/ioctl.c:702 [inline]
- __se_compat_sys_ioctl fs/ioctl.c:645 [inline]
- __ia32_compat_sys_ioctl+0x7f9/0x1250 fs/ioctl.c:645
- ia32_sys_call+0x2163/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:55
- do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
- __do_fast_syscall_32+0x195/0x410 arch/x86/entry/syscall_32.c:286
- do_fast_syscall_32+0x37/0x80 arch/x86/entry/syscall_32.c:311
- do_SYSENTER_32+0x1f/0x30 arch/x86/entry/syscall_32.c:349
- entry_SYSENTER_compat_after_hwframe+0x84/0x8e
-
-Local variable msgbuf1.i created at:
- i2c_smbus_xfer_emulated drivers/i2c/i2c-core-smbus.c:343 [inline]
- __i2c_smbus_xfer+0x993/0x3d20 drivers/i2c/i2c-core-smbus.c:629
- i2c_smbus_xfer+0x2d9/0x480 drivers/i2c/i2c-core-smbus.c:555
-
-Byte 1 of 2 is uninitialized
-Memory access of size 2 starts at ffff8881319f3c4e
-Data copied to user address 00000000ff8fadfe
-
-CPU: 1 UID: 0 PID: 6131 Comm: syz-executor308 Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-=====================================================
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+-- 
+Jerome
