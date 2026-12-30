@@ -1,60 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798638046;
-	b=CGm4dN6xtZHZwl0ChHgQvleWkMshmb+mwy+mAteC1pddINQFcke47uk/mLp/zgnkxeYD
-	 QHJl437+WicBbVyqZXFrOoZLAp09dd3Y9r+D3mJkcFf5nEpqNs4Z++MwpHYkaPxvvw2z6
-	 ykn7C243tyQrqIhOEXSlLg8qtGvV2908jFhTpcb+IVkO+habksFoiZOtHnl0duNW9BTdX
-	 eiJ5eZ6WhdgJWFHGBHtoCz2g/ethpg/Z2JMkTn2vA9rmvgCVHfcrR2JkYp7KbL9qsoQKk
-	 phW15geqGL58gEAj967Z1aAGE5vAQRY4OEVzlIvsygSzQNadtirdJMu6Gm4maNzO4jw==
+	t=1798638076;
+	b=p4u/+L8Y5Xnka0xZU4Tbbgj7dFX/Ro3orN6otrtkb3raLfaX82Nuao3+dCKE/RR0pJ3b
+	 TMTQIe3RldGgMUkM+69qjTcMWxC81XoRR7xnm+zpNKDHO9lATtFBZrTPunev1hU+H+FJv
+	 u8rECmNEYXgw2PU2WrPUTdchNt4Pq8rr9zdgALsSTYzmo5pjFOZAmkiOQ0I5aT9y419V6
+	 KEvYROcPsy2omUl94wYbp/Tx5xjwDuHf40Redy8q/OBdPLYxRuS5ya23YSrAzd1WTTr8g
+	 DvzRdGijTS3nYVfmocs8it3zSBCszOgU1JEnQarhNdVVkFRcidr+cXU4DTP6PhOzr4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798638046;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798638076;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=JVxYvc9bKyfUrxucFNwUIrTePw7562jqHE09bsutrO4=;
-	b=lsDzd7I5la0+xZMt7tchd8uT1oj/cr+Bm2ZACElWxB48tmbMygbsfBFBcxBdEPlNqB34
-	 vAzA8QO0I1sX4lIo1VLtYioPczWK3sqNKYTnv6aiHPbDRAp3C8s07dpoA9znrYjM8p9R7
-	 KTXhKwIS7y6P6NyGgmlDWUq96i/2lHObo9hSR0XZEzgFFtft8dSu8fbQ8a76UBQKaBbml
-	 MvF3L5V6hrHRY74VzVpCDnKvmKrzudmeKJ6zIu2eVjyMUH79oVyWKNOEQnuXpuxxMaSxe
-	 uWcxkyECyYRq0KF6X7FLy3S9PkL+ofy4xrbPv3uH7cTPK7xQAog38SBI6fxMk6FIqng==
+	bh=kufbXot+/hvp1CYWndwAJKAMWJUhZ9NjPtEFWyl9qFw=;
+	b=a7w/dWoszsPl0enpm0zJELB3Sbla1Jx40Kn4Pss1rDvXgMxdpf/XeGv9VBDxK6+ePOEU
+	 kQhlRLAr48TFm+LcdZjN+GrHS+wD9VxtyEc1EgUizWmoO2sZWyINWOjj0hN2ynswr1pQ9
+	 UjSAwzKIKVwC23gN2/vq68X7hYzP2cEZT0DXSIWSzI3ri7C8ZKd79ktBewudO7aVfEOZX
+	 Ibl+NkAqvt3wve2wc81OhI7FbqNTe6FEDclo/jkRu801KC2ZePq+/ZYkQsV8/e6yj6vdB
+	 yZcCKuJZR8GZPPHOtzQqseFJuaSEXdVo0ATL2FkrWtsCbxi54aAKUsgiY9z8rE5X9xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PaAKB22L;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mzwDOBK5;
+	arc=none smtp.remote-ip=74.125.227.131
+Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAA40606A31F;
-	Wed, 30 Dec 2026 13:40:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EA04606A335
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 13:41:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EA04606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PaAKB22L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E01F81F000D9;
-	Wed, 30 Dec 2026 13:40:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798638046;
-	bh=JVxYvc9bKyfUrxucFNwUIrTePw7562jqHE09bsutrO4=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=PaAKB22LVE1e66WZUDl525hOmk+G2EvdllEdVwTA0iyHmWFxY11d3ArmtpE7xqf01
-	 9eQmgdIou/J+XI9dJrVkS2P3PmStL3aZFP5cMsfjhrrf8MAW1uc81bzFCU9RWk3HYr
-	 clfeuHmdu5ybobN7cbyHr4pSASiWibKPrd6esJJ7zsX+CRd9MunAaCnNxZHpesAnJj
-	 QBs9DeeUi4Z/1yZKtYv573T3cKLcjntQM8t9Aa8rxtBqTB1moUpvd/U1j+cub2NLvW
-	 z1rfEbSA35lIujKkfA67xE5SJuEZplCKovZg31qlcMM2SikZ4Mj2+bMGiv0jkQzxUW
-	 P2hun24vOXEaQ==
-Date: Wed, 30 Dec 2026 13:40:36 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Haipeng Lin via B4 Relay <devnull+jimmie.lin.gmail.com@kernel.org>
-Cc: jimmie.lin@gmail.com, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] iio: accel: add a driver for the Bosch BMA530
- and BMA580
-Message-ID: <20261230134036.1d81e455@jic23-hlaptop>
-In-Reply-To: <20261214-b4-bma530-v2-2-b309a8948973@gmail.com>
-References: <20261214-b4-bma530-v2-0-b309a8948973@gmail.com>
-	<20261214-b4-bma530-v2-2-b309a8948973@gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mzwDOBK5
+Received: by mail-pj2-f3.google.com with SMTP id 98e67ed59e1d1-3b52896ae66so5110852a91.1
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 05:41:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798638075; x=1799242875; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=kufbXot+/hvp1CYWndwAJKAMWJUhZ9NjPtEFWyl9qFw=;
+        b=mzwDOBK5TO/cYBJmRaQUHxx0UwYMduLCgZgeh7yIYY4InEmiTolcQB/4tePvvoP1KP
+         LELrMqHGmq7JyL3PDE1x9NXyjW+DxLKiJl63gjjzwrzsL2OqO+omodhlszh5gI8y8xT0
+         KADk0haY9ZJu16SQGkCqd52ybRuHvTm0QKmgSHGw3U7fS4iSZ0N06GyzaTbTcACT2jWj
+         hIHOYvgAQ+xOpfJ1fWK5YkJFLFz3C5GPq4zIk2mq9RCtPCCK4+2yhF+JCYKJzXMh+hc7
+         Bi8OHlvsUdyRTxrTUQStugzEVbnxt2erOM14NhPsxdAm8RAzoiMyir46k0O1shDT+Lic
+         d+FA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798638075; x=1799242875;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kufbXot+/hvp1CYWndwAJKAMWJUhZ9NjPtEFWyl9qFw=;
+        b=vJLbq5/d5DbrsOQez9td/jgNpv8uRTTiB687xCwFbHG5TF7W2FSzy0GdScBQ0tz8Ai
+         1f614+hyvXCGHF1wR++WakqNrTfJ1fdI3DyQCrJ4xIwvMbUscyt2Wrzu9oTxIDUnIzZq
+         KWkXOeCt5Oh7/MvCqJhBHkYR2h7Nv1wBw03XDu01v3XSK42ZHvk7lTW6c/hLcJRyUKqD
+         bTg9Q7n5ZO1ZOjWG9f4oKZ/Oh973adVmjSBO4w1+QQrhcTWk9ueLv0T5zYNtkjvAXq5+
+         lEm8gFpFdYHvbBvqIjQmvbEnw+TMWSTeGJsTo0Eq72ixDtLf3/cEombbJfTTHjTzrvME
+         Imvw==
+X-Forwarded-Encrypted: i=1; AL+hErGzNkctqNQefZy/QVCdJqZo7uxMD47DAsydV2zSLicq+wApvhfgzAUmmSv4nbrr9Leutn6QyZ464DiNKo8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHZYv5Oj8Zp5ganeRhqJog3tzeOhM2vfcdBfe3x15h8cp1iV7kd
+	dlp9BCSJgPL3vL3m+hHXfJem9qMkX8MiV+mLa2VKDLNhQTkurPlXSGM33LtNvzOjACLcFEgBt3o
+	=
+X-Gm-Gg: AZFdTZe0W76H9z1Ap8vtMsQtGj0YPz4L/imaLepShQl/8pYhYtLM4jXrxmb974FOtxh
+	l/0cvSdN5tJj/29NJxRXbXycHnn4uZVa0Nb76LtmJ48oLeoLD0PY5izc9moVpKcO51Wmbp0LNgP
+	aelQQsGjaFdfhJxaR7jg2OptAV6ehI3ZrE6JeNR3iHKl15WaTxvcfdIZ6a+/tLNUSjl7PdaeSCI
+	brgLUoZ7sO0qdcWOeqDgofjiw8A6N3hY8HoXBkzlaYowL5KTHnwnK/KBKRs3RXxkS3wEoAvQoJl
+	QbUhIM28NdrpdhDO3Y6l36FPUoGvCyFl3Wm66m/FDfXFXnyA+zVFXBz4lNS9ugpqaamQMsRyDGK
+	4oBSxrPaYqBqAY3pf3LhGGhP3mIZ67qnUVWYzNEc0+YjiA7+hU9lkylTyoZSEH4g1O54brPXp9V
+	lMS1GUJCpj4AfBCheWL4LFzmoOWSrSskORii1GHph5tr0W322mAVIV0RVafVGphgOH7vkAuQ6wU
+	8RKm95F9/ptk2s9JDjfet/0V9m5x4XcPAqIVHGKpngL93/jcA81jY4YWrH8KJgGjvhzxWhkX8J1
+	zTdEn+am1YTzLuITwFmGLOoio32n42IbtQgXr3/3+Wb3s0t2/jaAkbfjXdk=
+X-Received: by 2002:a17:90b:4c10:b0:3b5:cef6:12b5 with SMTP id 98e67ed59e1d1-3bbbb8e2bf4mr20103662a91.66.1798638075218;
+        Wed, 30 Dec 2026 05:41:15 -0800 (PST)
+Received: from amax.cluster.local ([115.233.223.43])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc23208203sm31810642a91.15.2026.12.30.05.41.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 05:41:14 -0800 (PST)
+From: l1za0.sec@gmail.com
+To: john.johansen@canonical.com
+Cc: georgia.garcia@canonical.com,
+	paul@paul-moore.com,
+	jmorris@namei.org,
+	serge@hallyn.com,
+	apparmor@lists.ubuntu.com,
+	linux-security-module@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Haocheng Yu <l1za0.sec@gmail.com>,
+	Yihe Zhang <l1zao@zju.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH] apparmor: release replaced peer_lastupdate labels
+Date: Wed, 30 Dec 2026 21:41:02 +0800
+Message-Id: <20261230134102.113967-1-l1za0.sec@gmail.com>
+X-Mailer: git-send-email 2.30.2
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,374 +103,1083 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Mon, 14 Dec 2026 19:15:51 -0500
-Haipeng Lin via B4 Relay <devnull+jimmie.lin.gmail.com@kernel.org> wrote:
+From: Haocheng Yu <l1za0.sec@gmail.com>
 
-> From: Haipeng Lin <jimmie.lin@gmail.com>
-> 
-> Add a basic I2C driver for the BMA5 family of accelerometers with raw
-> acceleration and temperature read on demand with selectable range and
-> output data rate in continuous mode, and a mount matrix.
-> 
-> Feature engine and FIFO are not implemented and left unused.
-> 
-> Add the driver to the MAINTAINERS entry.
-> 
-> The datasheets specify BMA530 (0xc2) and BMA580 (0xc4) so these IDs are
-> recognized by the driver.
-> 
-> Feature tested on Motorola Moto Pad (2026) XT2575 with BMA530 (0xc0).
-> The feature-engine configuration registers of the chip on this device
-> accept the BMA530's documented reset values but has ID 0xc0 for an
+peer_lastupdate owns a label reference. Both replacement paths take
+a new reference but lose the old one. Save and release the previous
+label under the socket lock when publishing the replacement.
 
-Probably yet another variant that was never on general release.
+Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+Fixes: 6d25e7b47616 ("apparmor: fix refcount leak when updating the sk_ctx")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+---
+Testing:
+Validated on Linux 7.4.0-rc7 at commit
+9e74372f2d5d53703018ea93805f0f3315399193 in a QEMU TCG x86_64 guest
+(q35, 1 GiB, 2 vCPUs, no disk or network device). The kernel configuration
+enables AppArmor, SECURITYFS, KPROBES, KPROBE_EVENTS, KALLSYMS_ALL, DEBUG_FS,
+TRACING, FTRACE, FUNCTION_TRACER, DYNAMIC_FTRACE and DEVTMPFS. No KASAN,
+KCSAN, lockdep or panic_on_warn is enabled.
 
-> unknown reason.
-> 
-> Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
+The reproducer uses observational kprobes only. It stacks ap_p0 on ap_base,
+creates one AF_UNIX stream socketpair, and has a child switch to fresh
+ap_p1..ap_p6 profiles while the parent switches to fresh ap_p7..ap_p12
+profiles before each read. The changing reader label defeats the cached
+file and unix revalidation shortcuts, so update_sk_ctx() is reached on each
+round. After the confined worker exits and closes the socket, a second,
+changed revision of the same policy is loaded. This marks the old labels
+stale, removes them from the label set and redirects their proxies. The
+trace snapshots the aa_label_alloc() return addresses still allocated at
+that point, then matches kfree() arguments after the refresh and an RCU wait.
 
-https://sashiko.dev/#/patchset/20261214-b4-bma530-v2-0-b309a8948973%40gmail.com
-Has some useful feedback, particularly around locking.
+Five fresh baseline boots: each has 13 old labels active at the refresh
+snapshot, with 10 still allocated after the refresh. Ten fresh boots with
+this patch: each has the same 13 old labels at the snapshot and 0 remaining
+afterwards (all 13 are observed freed). Every run reaches aa_unix_file_perm()
+14 times; the six profile changes, six writes and six reads all succeed.
+All 15 runs exit QEMU with status 0 and contain no BUG, WARNING, Oops,
+panic or call trace. Summary: before, 5/5 runs leave 10 old labels
+unreclaimed; after, 0/10 runs leave any.
 
-Fairly clean for a new driver submission so only minor feedback inline.
+This is an instrumented-fault result based on label reclamation after all
+legitimate task, socket and file references are gone; it is not a native
+crash or a sanitizer report. The fixed sequence exercises the old == plabel
+replacement branch; the old-is-a-subset branch was not reached by this
+reproducer.
 
-Thanks,
+ security/apparmor/af_unix.c | 6 ++++--
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Jonathan
+diff --git a/security/apparmor/af_unix.c b/security/apparmor/af_unix.c
+--- a/security/apparmor/af_unix.c
++++ b/security/apparmor/af_unix.c
+@@ -652,7 +652,7 @@
+ static void update_sk_ctx(struct sock *sk, struct aa_label *label,
+ 			  struct aa_label *plabel)
+ {
+-	struct aa_label *l, *old;
++	struct aa_label *l, *old, *old_lu;
+ 	struct aa_sk_ctx *ctx = aa_sock(sk);
+ 	bool update_sk;
+ 
+@@ -679,12 +679,16 @@
+ 	if (plabel && rcu_access_pointer(ctx->peer_lastupdate) != plabel) {
+ 		old = rcu_dereference_protected(ctx->peer, lockdep_is_held(&unix_sk(sk)->lock));
+ 
++		old_lu = rcu_dereference_protected(ctx->peer_lastupdate,
++						   lockdep_is_held(&unix_sk(sk)->lock));
+ 		if (old == plabel) {
+ 			rcu_assign_pointer(ctx->peer_lastupdate,
+ 					   aa_get_label(plabel));
++			aa_put_label(old_lu);
+ 		} else if (!old || aa_label_is_subset(plabel, old)) {
+ 			rcu_assign_pointer(ctx->peer_lastupdate,
+ 					   aa_get_label(plabel));
++			aa_put_label(old_lu);
+ 			rcu_assign_pointer(ctx->peer, aa_get_label(plabel));
+ 			aa_put_label(old);
+ 		} /* else race or a subset - don't update */
 
-> diff --git a/drivers/iio/accel/bma530.c b/drivers/iio/accel/bma530.c
-> new file mode 100644
-> index 000000000000..83192ff5f2c8
-> --- /dev/null
-> +++ b/drivers/iio/accel/bma530.c
+base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+-- 
+2.43.0
 
-> +/*
-> + * Wait for a valid sample for up to two periods of the slowest output
-> + * data rate (12.5 Hz) after a configuration change.
-> + */
-> +#define BMA530_ACC_DATA_POLL_US		2000
-> +#define BMA530_ACC_DATA_TIMEOUT_US	160000
-> +
-> +#define BMA530_ODR_MIN			3	/* 12.5 Hz (0x3) */
+===== af_unix_ref_probe.c =====
 
-Not sure we need this when we can just use the define you'll be adding for 12_5
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <stdarg.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mount.h>
+#include <sys/mman.h>
+#include <sys/reboot.h>
+#include <sys/socket.h>
+#include <sys/stat.h>
+#ifdef DIAG_MODULE
+#include <sys/syscall.h>
+#endif
+#include <sys/types.h>
+#include <sys/utsname.h>
+#include <sys/wait.h>
+#include <time.h>
+#include <unistd.h>
 
-> +#define BMA530_ODR_DEFAULT		6	/* 100 Hz (0x6) */
+#ifndef N_PROFILES
+#define N_PROFILES 6
+#endif
+#ifndef CLEANUP_SECONDS
+#define CLEANUP_SECONDS 3
+#endif
+#define TRACE_ROOT "/sys/kernel/tracing"
+#define AA_ROOT "/sys/kernel/security/apparmor"
 
-Add defines for the various ODR values rather than having a _DEFAULT + comment.
-Then we can see at the call what you are setting it to by default.
+static int marker_fd = -1;
 
-> +#define BMA530_RANGE_DEFAULT		1	/* +-4 g (0x1) */
+static void say(const char *format, ...)
+{
+	char buffer[16384];
+	va_list args;
+	int length;
 
-Same for this.
+	va_start(args, format);
+	length = vsnprintf(buffer, sizeof(buffer), format, args);
+	va_end(args);
+	if (length > 0) {
+		if (length >= (int)sizeof(buffer))
+			length = sizeof(buffer) - 1;
+		(void)write(STDOUT_FILENO, buffer, (size_t)length);
+	}
+}
 
+static void marker(const char *format, ...)
+{
+	char buffer[512];
+	va_list args;
+	int length;
 
-> +static int bma530_set_config(struct bma530_data *data, u8 odr, u8 range)
-> +{
-> +	unsigned int status;
-> +	int ret;
-> +
-> +	/* The accelerometer must be disabled while it is being configured. */
-> +	ret = bma530_set_enabled(data, false);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_write(data->regmap, BMA530_REG_ACC_CONF_1,
-> +			   BMA530_POWER_MODE_HPM |
-> +			   FIELD_PREP(BMA530_ACC_BWP, BMA530_ACC_BWP_NORMAL) |
-> +			   FIELD_PREP(BMA530_ACC_ODR, odr));
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_update_bits(data->regmap, BMA530_REG_ACC_CONF_2,
-> +				 BMA530_ACC_RANGE,
-> +				 FIELD_PREP(BMA530_ACC_RANGE, range));
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_read(data->regmap, BMA530_REG_CONFIG_STATUS, &status);
-> +	if (ret)
-> +		return ret;
-> +	if (status & BMA530_ACC_CONF_ERR)
-> +		return -EINVAL;
-> +
-> +	ret = bma530_set_enabled(data, true);
+	va_start(args, format);
+	length = vsnprintf(buffer, sizeof(buffer), format, args);
+	va_end(args);
+	if (length > 0 && marker_fd >= 0)
+		(void)write(marker_fd, buffer, (size_t)length);
+}
 
-Sashiko calls this out.  Roll back is tricky on error and another attempt
-to set the config should clean things up. So probably leave it as it stands
-rather than attempting to get back to a valid state.
+static int write_all(int fd, const void *data, size_t size)
+{
+	const char *p = data;
 
-> +	if (ret)
-> +		return ret;
-> +
-> +	data->odr = odr;
-> +	data->range = range;
-> +
-> +	return 0;
-> +}
+	while (size) {
+		ssize_t n = write(fd, p, size);
 
-> +/*
-> + * The first transaction selects the I2C or SPI interface after power-on.
-> + * The result is invalid and is not acknowledged on I2C.
-> + * Discard it and read the chip ID again.
+		if (n < 0) {
+			if (errno == EINTR)
+				continue;
+			return -1;
+		}
+		p += n;
+		size -= (size_t)n;
+	}
+	return 0;
+}
 
-This is odd enough I'd not hide it in this helper which one day may get called
-in other locations than power up.  Just put this code inline in both places
-it is used with the comment on why the first read is there.
+static int write_file(const char *path, const void *data, size_t size,
+		      int truncate)
+{
+	int flags = O_WRONLY | O_CLOEXEC;
+	int fd;
+	int rc;
+	int saved;
 
-> + */
-> +static int bma530_read_chip_id(struct bma530_data *data, unsigned int *chip_id)
-> +{
-> +	regmap_read(data->regmap, BMA530_REG_CHIP_ID, chip_id);
-> +
-> +	return regmap_read(data->regmap, BMA530_REG_CHIP_ID, chip_id);
-> +}
-> +
-> +static int bma530_read_accel(struct bma530_data *data, unsigned int axis,
-> +			     int *val)
-> +{
-> +	__le16 sample[BMA530_NUM_AXES];
-> +	int ret, err;
-> +
-> +	/*
-> +	 * ACC_DATA_0 through ACC_DATA_5 must be read in a single burst.
-> +	 * Reads as 0x8000 (ACC_DATA_INVALID) until ready.
-The datasheet is a little unclear on whether this sequence is needed to prevent
-individual axis value tearing or whether it is just about consistent sets.
-Ah well, I guess doing it this way avoids any potential problems.
+	if (truncate)
+		flags |= O_TRUNC;
+	fd = open(path, flags);
+	if (fd < 0)
+		return -1;
+	rc = write_all(fd, data, size);
+	saved = errno;
+	close(fd);
+	errno = saved;
+	return rc;
+}
 
+static int write_text(const char *path, const char *text, int truncate)
+{
+	return write_file(path, text, strlen(text), truncate);
+}
 
-> +	 */
-> +	ret = read_poll_timeout(regmap_bulk_read, err,
-> +				err || sample[axis] != BMA530_ACC_DATA_INVALID,
-> +				BMA530_ACC_DATA_POLL_US,
-> +				BMA530_ACC_DATA_TIMEOUT_US, false,
-> +				data->regmap, BMA530_REG_ACC_DATA_X,
-> +				sample, sizeof(sample));
-> +	if (ret)
-> +		return ret;
-> +	if (err)
-> +		return err;
-> +
-> +	*val = sign_extend32(le16_to_cpu(sample[axis]), 15);
-> +	return IIO_VAL_INT;
-> +}
-> +
-> +static int bma530_read_temp(struct bma530_data *data, int *val)
-> +{
-> +	unsigned int regval;
-> +	int ret;
-> +
-> +	ret = regmap_read(data->regmap, BMA530_REG_TEMP_DATA, &regval);
-> +	if (ret)
-> +		return ret;
-> +	if (regval == BMA530_TEMP_DATA_INVALID)
-> +		return -EAGAIN;
+static int append_text(const char *path, const char *text)
+{
+	int fd = open(path, O_WRONLY | O_APPEND | O_CLOEXEC);
+	int rc;
 
-Add a comment on why we'd expect a future read to succeed.
+	if (fd < 0)
+		return -1;
+	rc = write_all(fd, text, strlen(text));
+	close(fd);
+	return rc;
+}
 
-> +
-> +	*val = sign_extend32(regval, 7);
-> +	return IIO_VAL_INT;
-> +}
-> +
-> +static int bma530_read_raw(struct iio_dev *indio_dev,
-> +			   struct iio_chan_spec const *chan,
-> +			   int *val, int *val2, long mask)
-> +{
-> +	struct bma530_data *data = iio_priv(indio_dev);
-> +	unsigned int regval;
-> +	int ret;
-> +
-> +	switch (mask) {
-> +	case IIO_CHAN_INFO_RAW: {
-> +		if (chan->type == IIO_TEMP)
-> +			return bma530_read_temp(data, val);
-> +
-> +		guard(mutex)(&data->lock);
-> +		return bma530_read_accel(data, chan->address, val);
-> +	}
-> +	case IIO_CHAN_INFO_OFFSET:
-> +		*val = BMA530_TEMP_OFFSET;
-> +		return IIO_VAL_INT;
-> +	case IIO_CHAN_INFO_SCALE:
-> +		if (chan->type == IIO_TEMP) {
-> +			*val = MILLIDEGREE_PER_DEGREE;
-> +			return IIO_VAL_INT;
-> +		}
-> +		ret = regmap_read(data->regmap, BMA530_REG_ACC_CONF_2, &regval);
-> +		if (ret)
-> +			return ret;
-> +		regval = FIELD_GET(BMA530_ACC_RANGE, regval);
-> +		*val = bma530_scale_table[regval][0];
-> +		*val2 = bma530_scale_table[regval][1];
-> +		return IIO_VAL_INT_PLUS_NANO;
-> +	case IIO_CHAN_INFO_SAMP_FREQ:
-> +		ret = regmap_read(data->regmap, BMA530_REG_ACC_CONF_1, &regval);
+static int read_label(char *out, size_t size)
+{
+	int fd = open("/proc/self/attr/current", O_RDONLY | O_CLOEXEC);
+	ssize_t n;
 
-It came up in v1 review. I'd enable the regmap cache from the start.
-Whilst doing so adds a fair line count, it is all easy to check stuff and
-then we don't need to think about whether it makes sense to cache data here etc.
+	if (fd < 0)
+		return -1;
+	n = read(fd, out, size - 1);
+	close(fd);
+	if (n < 0)
+		return -1;
+	out[n] = '\0';
+	while (n > 0 && (out[n - 1] == '\n' || out[n - 1] == '\0'))
+		out[--n] = '\0';
+	return 0;
+}
 
-> +		if (ret)
-> +			return ret;
-> +		regval = FIELD_GET(BMA530_ACC_ODR, regval);
-> +		if (regval < BMA530_ODR_MIN ||
-> +		    regval >= BMA530_ODR_MIN + ARRAY_SIZE(bma530_odr_table))
-> +			return -EINVAL;
-> +		regval -= BMA530_ODR_MIN;
-> +		*val = bma530_odr_table[regval][0];
-> +		*val2 = bma530_odr_table[regval][1];
-> +		return IIO_VAL_INT_PLUS_MICRO;
-> +	default:
-> +		return -EINVAL;
-> +	}
-> +}
+static int set_self_label(const char *command, const char *name)
+{
+	char buffer[256];
+	size_t length;
 
-> +
-> +static int bma530_probe(struct i2c_client *client)
-> +{
-> +	struct device *dev = &client->dev;
-> +	struct iio_dev *indio_dev;
-> +	struct bma530_data *data;
-> +	unsigned int val;
-> +	size_t max_read;
-> +	int ret;
-> +
-> +	/*
-> +	 * All three axes must be read in one burst so that they belong to
-> +	 * the same sample. Require I2C block reads.
+	length = (size_t)snprintf(buffer, sizeof(buffer), "%s %s", command, name);
+	if (length + 1 > sizeof(buffer))
+		return -1;
+	/* The procattr interface requires a terminating NUL. */
+	return write_file("/proc/self/attr/current", buffer, length + 1, 0);
+}
 
-Hmm. As above. The data sheet is vague on whether appropriate register pair reads
-are guaranteed not to tear or if that protection only works for the whole
-6 register set. 
+static int load_file(const char *path, unsigned char **out, size_t *out_size)
+{
+	struct stat st;
+	int fd = open(path, O_RDONLY | O_CLOEXEC);
+	unsigned char *data;
+	ssize_t got;
+	size_t offset = 0;
 
-> +	 */
-> +	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C) &&
-> +	    !i2c_check_functionality(client->adapter, I2C_FUNC_SMBUS_I2C_BLOCK))
-> +		return dev_err_probe(dev, -EOPNOTSUPP, "burst reads required\n");
-> +
-> +	indio_dev = devm_iio_device_alloc(dev, sizeof(*data));
-> +	if (!indio_dev)
-> +		return -ENOMEM;
-> +
-> +	data = iio_priv(indio_dev);
-> +	ret = devm_mutex_init(dev, &data->lock);
-> +	if (ret)
-> +		return ret;
-> +
-> +	data->regmap = devm_regmap_init_i2c(client, &bma530_regmap_config);
-> +	if (IS_ERR(data->regmap))
-> +		return dev_err_probe(dev, PTR_ERR(data->regmap),
-> +				     "failed to set up the register map\n");
-> +
-> +	max_read = regmap_get_raw_read_max(data->regmap);
-> +	if (max_read && max_read < BMA530_NUM_AXES * sizeof(__le16))
-> +		return dev_err_probe(dev, -EOPNOTSUPP, "short maximum read length\n");
-> +
-> +	ret = devm_regulator_get_enable(dev, "vdd");
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to enable VDD\n");
-> +
-> +	/*
-> +	 * Recommended waiting time before the first register access
-> +	 * (BMA530 Datasheet Figure 1)
-> +	 */
-> +	fsleep(3000);
-> +
-> +	ret = iio_read_mount_matrix(dev, &data->orientation);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = bma530_read_chip_id(data, &val);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to read the chip ID\n");
-> +
-> +	if (val != BMA530_CHIP_ID && val != BMA580_CHIP_ID)
-> +		dev_info(dev, "unknown chip ID 0x%02x\n", val);
-> +
-> +	ret = bma530_wake(data);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to wake sensor\n");
-> +
-> +	ret = devm_add_action_or_reset(dev, bma530_disable, data);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = regmap_read(data->regmap, BMA530_REG_HEALTH_STATUS, &val);
-> +	if (ret)
-> +		return ret;
-> +	if ((val & BMA530_HEALTH_OK) != BMA530_HEALTH_OK)
-> +		dev_warn(dev, "sensor health status 0x%02x\n", val);
-> +
-> +	ret = bma530_set_config(data, BMA530_ODR_DEFAULT, BMA530_RANGE_DEFAULT);
+	if (fd < 0)
+		return -1;
+	if (fstat(fd, &st) < 0 || st.st_size <= 0 || st.st_size > 4 * 1024 * 1024) {
+		close(fd);
+		errno = EFBIG;
+		return -1;
+	}
+	data = malloc((size_t)st.st_size);
+	if (!data) {
+		close(fd);
+		return -1;
+	}
+	while (offset < (size_t)st.st_size) {
+		got = read(fd, data + offset, (size_t)st.st_size - offset);
+		if (got <= 0) {
+			free(data);
+			close(fd);
+			return -1;
+		}
+		offset += (size_t)got;
+	}
+	close(fd);
+	*out = data;
+	*out_size = offset;
+	return 0;
+}
 
-See above. I'd rather see defines used here that tell me what those default values
-are than a magic _DEFAULT.
+static int enable_event(const char *name)
+{
+	char path[256];
 
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to configure\n");
-> +
-> +	indio_dev->name = client->name;
+	snprintf(path, sizeof(path), "%s/events/kprobes/%s/enable",
+		 TRACE_ROOT, name);
+	return write_text(path, "1", 0);
+}
 
-Hard code this, or get it from a chip specfic table via data in the tables.
-There are all sorts of fun corner cases that occur in getting names from other
-sources.  You might be fine here, but I'd rather not think about it!
+static int setup_trace(void)
+{
+	int failed = 0;
 
-> +	indio_dev->info = &bma530_info;
-> +	indio_dev->channels = bma530_channels;
-> +	indio_dev->num_channels = ARRAY_SIZE(bma530_channels);
-> +	indio_dev->modes = INDIO_DIRECT_MODE;
-> +
-> +	i2c_set_clientdata(client, indio_dev);
-> +
-> +	return devm_iio_device_register(dev, indio_dev);
-> +}
-> +
-> +static int bma530_suspend(struct device *dev)
-> +{
-> +	struct bma530_data *data = iio_priv(dev_get_drvdata(dev));
-> +
-> +	guard(mutex)(&data->lock);
-> +
-> +	return bma530_set_sleep_state(data, true);
-> +}
-> +
-> +static int bma530_resume(struct device *dev)
-> +{
-> +	struct bma530_data *data = iio_priv(dev_get_drvdata(dev));
-> +	unsigned int chip_id;
-> +	int ret;
-> +
-> +	guard(mutex)(&data->lock);
-> +
-> +	/*
-> +	 * VDD may have been cut while suspended, e.g. across hibernation,
-> +	 * which resets the interface selection and the configuration
-> +	 * registers.
+	if (write_text(TRACE_ROOT "/tracing_on", "0", 0) < 0) {
+		say("IP_KPROBE_STEP=tracing_off errno=%d\n", errno);
+		return -1;
+	}
+	if (write_text(TRACE_ROOT "/trace", "", 1) < 0) {
+		say("IP_KPROBE_STEP=trace_clear errno=%d\n", errno);
+		return -1;
+	}
+	if (write_text(TRACE_ROOT "/kprobe_events", "", 1) < 0) {
+		say("IP_KPROBE_STEP=kprobe_clear errno=%d\n", errno);
+		return -1;
+	}
+	if (write_text(TRACE_ROOT "/buffer_size_kb", "32768", 0) < 0) {
+		say("IP_KPROBE_STEP=buffer_size errno=%d\n", errno);
+		failed++;
+	}
 
-If we are supporting vdd getting cut, good to actually control it.
-So do a regulator disable in the suspend path and reenable it here.
-That may allow it to power down on devices where it isn't just cut
-during suspend.  That will mean you can't use devm_regulator_get_enabled() though
-and will have to register your own disable callback.
+	if (append_text(TRACE_ROOT "/kprobe_events",
+			"r:leak_label_alloc aa_label_alloc ret=$retval\n") < 0) {
+		say("IP_KPROBE_STEP=add_alloc errno=%d\n", errno);
+		failed++;
+	}
+	if (append_text(TRACE_ROOT "/kprobe_events",
+			"p:leak_label_free aa_label_free ptr=$arg1\n") < 0) {
+		say("IP_KPROBE_STEP=add_free errno=%d\n", errno);
+		failed++;
+	}
+	if (append_text(TRACE_ROOT "/kprobe_events",
+			"p:leak_label_kref aa_label_kref ref=$arg1\n") < 0) {
+		say("IP_KPROBE_STEP=add_kref errno=%d\n", errno);
+		failed++;
+	}
+	if (append_text(TRACE_ROOT "/kprobe_events",
+			"p:leak_unix_file_perm aa_unix_file_perm sk=$arg1 label=$arg2\n") < 0) {
+		say("IP_KPROBE_STEP=add_unix_file_perm errno=%d\n", errno);
+		failed++;
+	}
+	if (append_text(TRACE_ROOT "/kprobe_events",
+			"p:leak_kfree kfree ptr=$arg1\n") < 0) {
+		say("IP_KPROBE_STEP=add_kfree errno=%d\n", errno);
+		failed++;
+	}
+	if (failed)
+		return -1;
 
+	if (enable_event("leak_label_alloc") < 0 ||
+	    enable_event("leak_label_free") < 0 ||
+	    enable_event("leak_label_kref") < 0 ||
+	    enable_event("leak_unix_file_perm") < 0 ||
+	    enable_event("leak_kfree") < 0)
+		return -1;
+	if (write_text(TRACE_ROOT "/tracing_on", "1", 0) < 0)
+		return -1;
+	return 0;
+}
 
-> +	 */
-> +	ret = bma530_read_chip_id(data, &chip_id);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = bma530_wake(data);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return bma530_set_config(data, data->odr, data->range);
-> +}
-> +
-> +static DEFINE_SIMPLE_DEV_PM_OPS(bma530_pm_ops, bma530_suspend, bma530_resume);
+struct ptr_set {
+	uint64_t *items;
+	size_t count;
+	size_t capacity;
+};
 
+static int set_find(const struct ptr_set *set, uint64_t ptr)
+{
+	size_t i;
 
+	for (i = 0; i < set->count; i++) {
+		if (set->items[i] == ptr)
+			return (int)i;
+	}
+	return -1;
+}
+
+static int set_add(struct ptr_set *set, uint64_t ptr)
+{
+	if (set_find(set, ptr) >= 0)
+		return 0;
+	if (set->count == set->capacity) {
+		size_t capacity = set->capacity ? set->capacity * 2 : 64;
+		uint64_t *items = realloc(set->items, capacity * sizeof(*items));
+
+		if (!items)
+			return -1;
+		set->items = items;
+		set->capacity = capacity;
+	}
+	set->items[set->count++] = ptr;
+	return 0;
+}
+
+static int set_remove(struct ptr_set *set, uint64_t ptr)
+{
+	int index = set_find(set, ptr);
+
+	if (index < 0)
+		return 0;
+	set->items[index] = set->items[--set->count];
+	return 1;
+}
+
+static char *read_trace(size_t *out_size)
+{
+	int fd = open(TRACE_ROOT "/trace", O_RDONLY | O_CLOEXEC);
+	size_t capacity = 65536;
+	size_t used = 0;
+	char *buffer;
+
+	if (fd < 0)
+		return NULL;
+	buffer = malloc(capacity);
+	if (!buffer) {
+		close(fd);
+		return NULL;
+	}
+	for (;;) {
+		ssize_t n;
+
+		if (used + 4096 > capacity) {
+			char *grown;
+
+			capacity *= 2;
+			if (capacity > 64 * 1024 * 1024) {
+				free(buffer);
+				close(fd);
+				errno = EFBIG;
+				return NULL;
+			}
+			grown = realloc(buffer, capacity);
+			if (!grown) {
+				free(buffer);
+				close(fd);
+				return NULL;
+			}
+			buffer = grown;
+		}
+		n = read(fd, buffer + used, capacity - used - 1);
+		if (n < 0) {
+			if (errno == EINTR)
+				continue;
+			free(buffer);
+			close(fd);
+			return NULL;
+		}
+		if (n == 0)
+			break;
+		used += (size_t)n;
+	}
+	close(fd);
+	buffer[used] = '\0';
+	*out_size = used;
+	return buffer;
+}
+
+static void say_file(const char *path, const char *prefix)
+{
+	int fd = open(path, O_RDONLY | O_CLOEXEC);
+	char buffer[4096];
+	ssize_t n;
+
+	if (fd < 0) {
+		say("%sOPEN_ERRNO=%d\n", prefix, errno);
+		return;
+	}
+	while ((n = read(fd, buffer, sizeof(buffer) - 1)) > 0) {
+		buffer[n] = '\0';
+		say("%s%s", prefix, buffer);
+	}
+	close(fd);
+}
+
+static void analyze_trace(char *trace)
+{
+	struct ptr_set active = { 0 };
+	struct ptr_set before_refresh = { 0 };
+	unsigned long long kref_events = 0;
+	unsigned long long unix_file_perm_events = 0;
+	unsigned long long kfree_events = 0;
+	unsigned long long kfree_tracked = 0;
+	unsigned long long alloc_events = 0;
+	size_t pre_refresh_active = 0;
+	char *line;
+	char *save = NULL;
+	int refresh_seen = 0;
+
+	for (line = strtok_r(trace, "\n", &save); line;
+	     line = strtok_r(NULL, "\n", &save)) {
+		char *field;
+		uint64_t ptr;
+
+		if (strstr(line, "tracing_mark_write:")) {
+			say("IP_TRACE_LINE %s\n", line);
+			if (!refresh_seen &&
+			    strstr(line, "PHASE_POLICY_REFRESH_BEGIN")) {
+				pre_refresh_active = active.count;
+				for (size_t i = 0; i < active.count; i++) {
+					if (set_add(&before_refresh,
+						    active.items[i]) < 0) {
+						say("IP_ANALYSIS_ERROR=ENOMEM\n");
+						exit(1);
+					}
+				}
+				refresh_seen = 1;
+			}
+			continue;
+		}
+		if (strstr(line, "leak_label_alloc:")) {
+			field = strstr(line, "ret=");
+			if (!field)
+				continue;
+			ptr = strtoull(field + 4, NULL, 16);
+			if (!ptr)
+				continue;
+			say("IP_TRACE_LINE %s\n", line);
+			if (set_add(&active, ptr) < 0) {
+				say("IP_ANALYSIS_ERROR=ENOMEM\n");
+				exit(1);
+			}
+			alloc_events++;
+		} else if (strstr(line, "leak_kfree:")) {
+			int was_active;
+
+			field = strstr(line, "ptr=");
+			if (!field)
+				continue;
+			ptr = strtoull(field + 4, NULL, 16);
+			kfree_events++;
+			was_active = set_remove(&active, ptr);
+			if (refresh_seen)
+				set_remove(&before_refresh, ptr);
+			if (was_active) {
+				kfree_tracked++;
+				say("IP_TRACE_LINE %s\n", line);
+			}
+		} else if (strstr(line, "leak_label_free:")) {
+			say("IP_TRACE_LINE %s\n", line);
+		} else if (strstr(line, "leak_label_kref:")) {
+			say("IP_TRACE_LINE %s\n", line);
+			kref_events++;
+		} else if (strstr(line, "leak_unix_file_perm:")) {
+			say("IP_TRACE_LINE %s\n", line);
+			unix_file_perm_events++;
+		}
+	}
+	say("IP_TRACE_ALLOC_EVENTS=%llu\n", alloc_events);
+	say("IP_TRACE_PRE_REFRESH_ACTIVE=%zu\n", pre_refresh_active);
+	say("IP_TRACE_PRE_REFRESH_LEAKED=%zu\n", before_refresh.count);
+	say("IP_TRACE_LIVE_LABELS=%zu\n", active.count);
+	say("IP_TRACE_KFREE_EVENTS=%llu\n", kfree_events);
+	say("IP_TRACE_KFREE_TRACKED=%llu\n", kfree_tracked);
+	say("IP_TRACE_KREF_EVENTS=%llu\n", kref_events);
+	say("IP_TRACE_UNIX_FILE_PERM_EVENTS=%llu\n", unix_file_perm_events);
+	say("IP_TRACE_SNAPSHOT_SEEN=%d\n", refresh_seen);
+	for (size_t i = 0; i < before_refresh.count; i++)
+		say("IP_PRE_REFRESH_LEAKED_LABEL_%zu=0x%llx\n", i,
+		    (unsigned long long)before_refresh.items[i]);
+	free(active.items);
+	free(before_refresh.items);
+}
+
+static void power_off(void)
+{
+	fflush(NULL);
+	sync();
+	(void)reboot(RB_POWER_OFF);
+	for (;;)
+		pause();
+}
+
+struct worker_result {
+	int errors;
+	int changes_ok;
+	int writes_ok;
+	int reads_ok;
+	int child_status;
+};
+
+static void run_workload(struct worker_result *res)
+{
+	char label[512];
+	char cached_label[2 * N_PROFILES + 1][512];
+	char byte;
+	int sockpair[2];
+	int cmdpipe[2];
+	int ackpipe[2];
+	int status = 0;
+	int writes_ok = 0;
+	int reads_ok = 0;
+	pid_t child;
+
+	marker("PHASE_WORKER_BASE");
+	if (set_self_label("changeprofile", "ap_base") < 0) {
+		say("IP_CHANGE_BASE_ERRNO=%d\n", errno);
+		res->errors++;
+		return;
+	}
+	if (read_label(label, sizeof(label)) == 0)
+		say("IP_BASE_LABEL=%s\n", label);
+	if (set_self_label("stack", "ap_p0") < 0) {
+		say("IP_STACK_P0_ERRNO=%d\n", errno);
+		res->errors++;
+		return;
+	}
+	if (read_label(label, sizeof(label)) == 0)
+		say("IP_COMPOUND_LABEL=%s\n", label);
+	else
+		say("IP_COMPOUND_LABEL_ERRNO=%d\n", errno);
+
+	if (socketpair(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0, sockpair) < 0) {
+		say("IP_SOCKETPAIR_ERRNO=%d\n", errno);
+		res->errors++;
+		return;
+	}
+	if (pipe2(cmdpipe, O_CLOEXEC) < 0 || pipe2(ackpipe, O_CLOEXEC) < 0) {
+		say("IP_PIPE_ERRNO=%d\n", errno);
+		res->errors++;
+		return;
+	}
+	child = fork();
+	if (child < 0) {
+		say("IP_FORK_ERRNO=%d\n", errno);
+		res->errors++;
+		return;
+	}
+	if (child == 0) {
+		char command[32];
+
+		close(sockpair[0]);
+		close(cmdpipe[1]);
+		close(ackpipe[0]);
+		for (int i = 1; i <= N_PROFILES; i++) {
+			if (read(cmdpipe[0], &byte, 1) != 1)
+				_exit(20);
+			snprintf(command, sizeof(command), "ap_p%d", i);
+			marker("PHASE_CHILD_CHANGE_%d", i);
+			if (set_self_label("changeprofile", command) < 0)
+				_exit(30);
+			if (read_label(cached_label[i], sizeof(cached_label[i])) == 0)
+				say("IP_CHILD_LABEL_%d=%s\n", i, cached_label[i]);
+			marker("PHASE_CHILD_WRITE_%d", i);
+			if (write(sockpair[1], "x", 1) != 1)
+				_exit(40);
+			marker("PHASE_CHILD_WROTE_%d", i);
+			if (write(ackpipe[1], "y", 1) != 1)
+				_exit(50);
+		}
+		close(sockpair[1]);
+		_exit(0);
+	}
+	close(sockpair[1]);
+	close(cmdpipe[0]);
+	close(ackpipe[1]);
+
+	for (int i = 1; i <= N_PROFILES; i++) {
+		if (write(cmdpipe[1], "c", 1) != 1 ||
+		    read(ackpipe[0], &byte, 1) != 1) {
+			say("IP_PIPE_IO_ERRNO=%d\n", errno);
+			res->errors++;
+			break;
+		}
+		writes_ok++;
+		{
+			char parent_profile[32];
+
+			snprintf(parent_profile, sizeof(parent_profile), "ap_p%d",
+				 N_PROFILES + i);
+			marker("PHASE_PARENT_CHANGE_%d", i);
+			if (set_self_label("changeprofile", parent_profile) < 0) {
+				say("IP_PARENT_CHANGE_%d_ERRNO=%d\n", i, errno);
+				res->errors++;
+				break;
+			}
+			if (read_label(cached_label[N_PROFILES + i],
+				       sizeof(cached_label[N_PROFILES + i])) == 0)
+				say("IP_PARENT_LABEL_%d=%s\n", i,
+				    cached_label[N_PROFILES + i]);
+		}
+		marker("PHASE_PARENT_READ_%d_BEGIN", i);
+		if (read(sockpair[0], &byte, 1) != 1) {
+			say("IP_PARENT_READ_ERRNO=%d\n", errno);
+			res->errors++;
+			break;
+		}
+		reads_ok++;
+		marker("PHASE_PARENT_READ_%d_END", i);
+	}
+	close(cmdpipe[1]);
+	close(ackpipe[0]);
+	close(sockpair[0]);
+	if (waitpid(child, &status, 0) < 0) {
+		say("IP_WAIT_ERRNO=%d\n", errno);
+		res->errors++;
+	}
+	if (WIFEXITED(status) && WEXITSTATUS(status) != 0)
+		say("IP_CHILD_EXIT=%d\n", WEXITSTATUS(status));
+
+	res->writes_ok = writes_ok;
+	res->reads_ok = reads_ok;
+	res->child_status = status;
+	res->changes_ok = WIFEXITED(status) && WEXITSTATUS(status) == 0 ?
+			  writes_ok : 0;
+	marker("PHASE_WORKER_LEAVE_FINAL");
+	if (set_self_label("changeprofile", "ap_base") < 0) {
+		say("IP_LEAVE_FINAL_ERRNO=%d\n", errno);
+		res->errors++;
+	} else if (read_label(label, sizeof(label)) == 0) {
+		say("IP_FINAL_LABEL=%s\n", label);
+	}
+	marker("PHASE_WORKER_EXIT");
+}
+
+int main(void)
+{
+	struct utsname uts;
+	unsigned char *policy = NULL;
+	size_t policy_size = 0;
+	char label[512];
+	struct worker_result *res = NULL;
+	int errors = 0;
+	int wstatus = 0;
+	int worker_exit = -1;
+	pid_t worker;
+
+	setvbuf(stdout, NULL, _IONBF, 0);
+	say("IP_PROBE_BEGIN\n");
+	if (uname(&uts) == 0)
+		say("IP_KERNEL=%s %s %s %s\n", uts.sysname, uts.release,
+		    uts.version, uts.machine);
+
+	(void)mkdir("/proc", 0755);
+	(void)mkdir("/sys", 0755);
+	(void)mkdir("/dev", 0755);
+	(void)mkdir("/sys/kernel", 0755);
+	(void)mkdir("/sys/kernel/security", 0755);
+	(void)mkdir("/sys/kernel/tracing", 0755);
+	if (mount("proc", "/proc", "proc", 0, NULL) < 0 && errno != EBUSY)
+		say("IP_MOUNT_PROC_ERRNO=%d\n", errno);
+	if (mount("sysfs", "/sys", "sysfs", 0, NULL) < 0 && errno != EBUSY)
+		say("IP_MOUNT_SYSFS_ERRNO=%d\n", errno);
+	if (mount("devtmpfs", "/dev", "devtmpfs", 0, NULL) < 0 && errno != EBUSY)
+		say("IP_MOUNT_DEVTMPFS_ERRNO=%d\n", errno);
+	if (mount("securityfs", "/sys/kernel/security", "securityfs", 0, NULL) < 0 &&
+	    errno != EBUSY) {
+		say("IP_MOUNT_SECURITYFS_ERRNO=%d\n", errno);
+		errors++;
+	}
+	if (mount("tracefs", TRACE_ROOT, "tracefs", 0, NULL) < 0 && errno != EBUSY) {
+		say("IP_MOUNT_TRACEFS_ERRNO=%d\n", errno);
+		errors++;
+	}
+
+	if (read_label(label, sizeof(label)) == 0)
+		say("IP_INITIAL_LABEL=%s\n", label);
+	else
+		say("IP_INITIAL_LABEL_ERRNO=%d\n", errno);
+
+	if (load_file("/policy.bin", &policy, &policy_size) < 0) {
+		say("IP_POLICY_READ_ERRNO=%d\n", errno);
+		errors++;
+	} else if (write_file(AA_ROOT "/.load", policy, policy_size, 1) < 0) {
+		say("IP_POLICY_LOAD_ERRNO=%d\n", errno);
+		errors++;
+	} else {
+		say("IP_POLICY_LOADED_BYTES=%zu\n", policy_size);
+	}
+	free(policy);
+	if (errors)
+		goto out;
+
+#ifdef DIAG_MODULE
+	{
+		int mfd = open("/aa_ref_probe.ko", O_RDONLY | O_CLOEXEC);
+		long mrc;
+
+		if (mfd < 0) {
+			say("IP_DIAG_MODULE_OPEN_ERRNO=%d\n", errno);
+		} else {
+			mrc = syscall(SYS_finit_module, mfd, "", 0);
+			say("IP_DIAG_MODULE_RC=%ld\n", mrc);
+			if (mrc < 0)
+				say("IP_DIAG_MODULE_ERRNO=%d\n", errno);
+			close(mfd);
+		}
+	}
+#endif
+
+	marker_fd = open(TRACE_ROOT "/trace_marker", O_WRONLY | O_CLOEXEC);
+	if (marker_fd < 0) {
+		say("IP_TRACE_MARKER_ERRNO=%d\n", errno);
+		errors++;
+		goto out;
+	}
+	if (setup_trace() < 0) {
+		say("IP_KPROBE_SETUP_ERRNO=%d\n", errno);
+		errors++;
+		goto out;
+	}
+	say("IP_KPROBE_SETUP_RC=0\n");
+
+	res = mmap(NULL, sizeof(*res), PROT_READ | PROT_WRITE,
+		   MAP_SHARED | MAP_ANONYMOUS, -1, 0);
+	if (res == MAP_FAILED) {
+		say("IP_MMAP_ERRNO=%d\n", errno);
+		res = NULL;
+		errors++;
+		goto out;
+	}
+	memset(res, 0, sizeof(*res));
+	worker = fork();
+	if (worker < 0) {
+		say("IP_WORKER_FORK_ERRNO=%d\n", errno);
+		errors++;
+		goto out;
+	}
+	if (worker == 0) {
+		run_workload(res);
+		_exit(0);
+	}
+	if (waitpid(worker, &wstatus, 0) < 0) {
+		say("IP_WORKER_WAIT_ERRNO=%d\n", errno);
+		errors++;
+	}
+	if (WIFEXITED(wstatus))
+		worker_exit = WEXITSTATUS(wstatus);
+	if (worker_exit != 0) {
+		say("IP_WORKER_EXIT=%d\n", worker_exit);
+		errors++;
+	}
+	errors += res->errors;
+	marker("PHASE_WORKER_REAPED");
+	marker("PHASE_POLICY_REFRESH_BEGIN");
+	if (load_file("/policy-refresh.bin", &policy, &policy_size) < 0) {
+		say("IP_REFRESH_READ_ERRNO=%d\n", errno);
+		errors++;
+	} else if (write_file(AA_ROOT "/.replace", policy, policy_size, 0) < 0) {
+		say("IP_POLICY_REPLACE_ERRNO=%d\n", errno);
+		errors++;
+	} else {
+		say("IP_POLICY_REPLACED_BYTES=%zu\n", policy_size);
+	}
+	free(policy);
+	policy = NULL;
+	marker("PHASE_POLICY_REFRESH_END");
+	sleep(CLEANUP_SECONDS);
+	marker("PHASE_CLEANUP_SLEEP_END");
+
+	if (write_text(TRACE_ROOT "/tracing_on", "0", 0) < 0) {
+		say("IP_TRACE_STOP_ERRNO=%d\n", errno);
+		errors++;
+	}
+	say_file(TRACE_ROOT "/kprobe_profile", "IP_KPROBE_PROFILE ");
+#ifdef DIAG_MODULE
+	say_file("/proc/aa_ref_report", "IP_REF_REPORT ");
+#endif
+	{
+		size_t trace_size = 0;
+		char *trace = read_trace(&trace_size);
+
+		if (!trace) {
+			say("IP_TRACE_READ_ERRNO=%d\n", errno);
+			errors++;
+		} else {
+			say("IP_TRACE_BYTES=%zu\n", trace_size);
+			analyze_trace(trace);
+			free(trace);
+		}
+	}
+
+out:
+	say("IP_PROFILE_CHANGES_OK=%d\n", res ? res->changes_ok : 0);
+	say("IP_CHILD_WRITES_OK=%d\n", res ? res->writes_ok : 0);
+	say("IP_PARENT_READS_OK=%d\n", res ? res->reads_ok : 0);
+	say("IP_EXIT_STATUS=%d\n", res ? res->child_status : 0);
+	say("IP_ERRORS=%d\n", errors);
+	if (errors || !res || res->changes_ok != N_PROFILES ||
+	    res->writes_ok != N_PROFILES || res->reads_ok != N_PROFILES)
+		say("IP_RESULT=INCOMPLETE\n");
+	say("IP_PROBE_END\n");
+	if (marker_fd >= 0)
+		close(marker_fd);
+	power_off();
+	return 0;
+}
+
+===== policy.profile =====
+
+#include <tunables/global>
+
+profile ap_base flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p0 flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p1 flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p2 flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p3 flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p4 flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p5 flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p6 flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p7 flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p8 flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p9 flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p10 flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p11 flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p12 flags=(attach_disconnected) {
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+===== policy-refresh.profile =====
+
+#include <tunables/global>
+
+profile ap_base flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p0 flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p1 flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p2 flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p3 flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p4 flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p5 flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p6 flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p7 flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p8 flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p9 flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p10 flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p11 flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
+
+profile ap_p12 flags=(attach_disconnected) {
+  deny /__aa_refresh_marker__ rwklm,
+  capability,
+  file,
+  unix,
+  change_profile,
+}
