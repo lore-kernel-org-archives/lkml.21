@@ -1,64 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.89.23
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798648993;
-	b=Qh9w4nT80TdRhHCvz4VfXCPvZ/u5tH1Vm2CSg93NkygLeltZhzXmbIcZ5kGmBRUB1+Kj
-	 IZ/UEXeX/BJN1qiGE0v5o2bpQDvK1uZj0iIDBe10Ih1UystEjWrk56L1rqvWiYHkRQl5M
-	 MosWTlG2wJRaeXWOjAf99XLGOtGOY2YCKXUqZQxSAHgidpoTyHsPl/EdJt66HMbaV47Mp
-	 3FhaXJyazNTXQI4j22IQ1fbdOJVKh0xZmAAyPa+YdFRWSrSyzUgJ0kpgKXKvTFxlOKE1U
-	 QcQ+77B9YxNFxNn5dsMdALV34SrDwmMRtmMGcLwasPuHdpxXS033B3/n7Ljd7lEIYWg==
+	t=1798649244;
+	b=qfviMUrCFpfj8cR/7R+00eCny687eCQoJmoEo2q4NHojZQ4QQ0kvCGC7mCYTC+Ybi1fL
+	 vQy16B8t+cWDmpWgP/KrnMtJpFtLZRVP10Qxb57YF3ruUoSYi59sSNadZp7ZR4fgcUwbI
+	 38iH9iMIzDD/2yPx0rsumIE7DjQge+CZxc2SV7xiu8+vMTxXHK9kTPOvGY7l/q9j3gEbe
+	 fM278I0x/d116cpqHzU4/iVWq3PbWaJZwbPHkMZ3B3E9FJd0giAEWlN1cgFa2lIbingGL
+	 sOcDmrFw4GbEhPaSlBw0zQJ6ss4OQKI4AVBFiAFmkedhgMWbjfKqZCjhORPcTLpqQcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798648993;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Info-Out:X-JNJ;
-	bh=va67NAAey7nIskbcCCfOl74VIoXN50BS4hC11mrwQyE=;
-	b=ufbpoIL7XVYkPCEkBHK/gkY8OVHOQaFKCLGxr7H7GjxvIJzmYHxthtTkMyj1zcSOdeL4
-	 WW4UPCZw1b3tg/Y+32zJ9n6aYodQYei1RYG99bhBLoTS/52CL6BYHLQHxwNZ9ysYFAXrD
-	 ZSURIxlhk2h5a8AcTNS6L/s1Ysw/mLEBUmoXjqvhe0l3fZmyCl1fCqTI4pMX9KBXEZeaA
-	 5aisv5OxYsHhgHkmcrnIZ/NWzOO+T4IBbBWQfYAl8XWAGV+cYfEdh7bLSrDrrMXsOHys0
-	 Cyj4bEfbomDtJZprhcF9DMsRQ1HL3OMXlFvZ/eP3W08Igsd+USFbaym7aRYrnH3/uKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798649244;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=VruOI/ajVHHj9FYHzJvL8YDGj/cU5o6Qho2mjLNhKQc=;
+	b=yhJu+BbBJ5opawK0f+nyB9uS9mZluE9TRqr9pwuymATc7mlRIYvnZnuVTB+eq/MOSPPB
+	 TJQKYcF2TJHYUMyuDlxJhN0ODPw5y2tc7tdxPtVamk/pc34i78kKadfdoGnlLBtBT5H0a
+	 d5tT8Zri2ij4+jeOetcv0lZDLrMHP8gg4rdhlIoSSXhDPTQfz2j5XBPio25fDXonAZAm0
+	 N7fvirewQNwYNAXeR8RudIAGzbmGf56H3JKOm/QQ1ruQLJmDMgef9jrq3DGlPfetBhS2Z
+	 /EWi5Cddl5ONziCBXZHusu4Z63b0KDlSaTsfHvb+WcI4GX1XM7veCB/F8z/ATp8KQfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ciderboi.xyz;
-	spf=pass smtp.mailfrom=ciderboi.xyz;
-	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=ElaLnJ3b;
-	arc=none smtp.remote-ip=57.103.89.23
-Received: from outbound.ci.icloud.com (ci-2004b-snip4-11.eps.apple.com [57.103.89.23])
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Zw5Kw2IC;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (unknown [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67FB8606A685
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:43:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67FB8606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ciderboi.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ciderboi.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C29606A31F;
+	Wed, 30 Dec 2026 16:47:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72C29606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=ElaLnJ3b
-Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-central-1k-10-percent-2 (Postfix) with ESMTPS id 695E91800D60;
-	Wed, 30 Dec 2026 16:43:10 +0000 (UTC)
-X-ICL-RepId: 01a2c7d5-8aba-7acf-be40-c14a3048305e
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798648991; x=1830184991; bh=va67NAAey7nIskbcCCfOl74VIoXN50BS4hC11mrwQyE=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=ElaLnJ3b6TnO5BQL8q9C0pSfXg8Nb0367MfFMZ1BzdNFhaPeKH9aiNXDEOpGg+iw1qREwLNjDqGFPvKAGeUIGnIVsGwczFw6tdf8wrfzCYivjSuVkh4zfmVfBsqOQiP/AUSrCJNaAIeECiFWHDhvtoZZcE+rG7p+beFFfGE0HlcbPsPS+kal9hZqfvq/OokKeCoUzb1UJslI1N+eATkFDDKhAWkkQg4nb5jozyNLoNc7t6072q2GVL26eVeL92dXeEfg+X0CN8/pxgQpjxTFd+kYNmCXkrSFbgfK2JXzRQuxioX/rZz4w0eQ1igOJGQVo8ouQG0sEXXCxQjex1ZFjg==
-mail-alias-created-date: 1729973774170
-Received: from omnibook.tail82b8b.ts.net (unknown [17.57.156.36])
-	by p00-icloudmta-asmtp-us-central-1k-10-percent-2 (Postfix) with ESMTPSA id C342718001D1;
-	Wed, 30 Dec 2026 16:43:03 +0000 (UTC)
-From: Nitya Naman <me@ciderboi.xyz>
-To: Jorge Lopez <jorge.lopez2@hp.com>
-Cc: Muhammad Bilal <meatuni001@gmail.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 5/5] platform/x86: hp-bioscfg: Handle plain ACPI strings in BIOS packages
-Date: Wed, 30 Dec 2026 22:12:36 +0530
-Message-ID: <20261230164236.4832-6-me@ciderboi.xyz>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261230164236.4832-1-me@ciderboi.xyz>
-References: <d6a540a3-1b5b-9f93-d77c-592cf18d3033@linux.intel.com>
- <20261230164236.4832-1-me@ciderboi.xyz>
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Zw5Kw2IC
+Received: from killaraus.ideasonboard.com (81-175-209-152.bb.dnainternet.fi [81.175.209.152])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 0075FC25;
+	Wed, 30 Dec 2026 17:44:11 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1798649052;
+	bh=B3To83khTLUIE0foSAoATvVAWP49biYksEv6OsXuXJo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Zw5Kw2IC2F2m2Mf0yhlE8AvZ07F8gYamzxKCZkOkmbm9dbHEi/wmEfYhoxcgBJ2eQ
+	 bNRHTykriblhvwm7D7gQPVtHhwGewdd1nVnwfcQR54TDsDKTMiZ5aAklhKFXbgQCZl
+	 80UkVptO+wTHQZcF4LXUKwrDQ+gAk7GmoNtwHWT0=
+Date: Wed, 30 Dec 2026 18:47:10 +0200
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+Cc: Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Christian Hemp <c.hemp@phytec.de>,
+	Guoniu Zhou <guoniu.zhou@nxp.com>, Jacopo Mondi <jacopo@jmondi.org>,
+	Dong Aisheng <aisheng.dong@nxp.com>,
+	Stefan Riedmueller <s.riedmueller@phytec.de>,
+	linux-media@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] media: imx8-isi: Fix chroma DMA addresses for discard
+ buffers
+Message-ID: <20261230164710.GA274457@killaraus.ideasonboard.com>
+References: <20261215-isi_discard_buffer-v1-1-afb861e19c20@oss.nxp.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,540 +70,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: pTja2mPeBQMmN-LI04C8MImacpBX79Yn
-X-Proofpoint-ORIG-GUID: pTja2mPeBQMmN-LI04C8MImacpBX79Yn
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA2NCBTYWx0ZWRfXzf26ypyeEP7q
- 2d7cHu1jiuXFsaWUE1SZy5neYjVdAOR/2FTsdXzyYDTXwPtQUcVBtS9FmjY6PQ+b/Bl5OMfAS9D
- s4sVYb29NruFlL2U6nTgJcXdKqDa68k=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA2NCBTYWx0ZWRfX6Y0IKNreyZOg
- M8kNw4pWuyxLxRshDqbaoERuNysFFneqLsEXoW8O8pL26NvowJpJ7GdvLpKHETUve+w0AVJg64A
- ZLoU2qHR0mu14V++R1nLbdNWeq7qAvbXMLph9cmpVUnNeybIJesEURD9Tus80drG9ARdetSqAxy
- oXw63XJklt5g0yfWBAWLILHDl4VkwzWYS96e7kAb0w65WS9JOgr//WEbeY61wag+3Ayd9PN1+KX
- A5aTpYQmNu26wXhf2Sdv65fGH0EscbNOJnC9lOPabfSMVwiB9f6vG48xjkqqqv4lIojuGO5q8uX
- GhqJnaE5WUSb+rQXMytpMJeZfFSPaF3chDcBhjVkQrXfCLKGpqFBS9wDtRz1Mw=
-X-Authority-Info-Out: v=2.4 cv=KtjYSmWN c=1 sm=1 tr=0 ts=6b35349e
- cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
- a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=MKtGQD3n3ToA:10 a=1oJP67jkp3AA:10
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=c8vfPlyRl1mTKFn8zNL0:22
- a=swJqQDZ2nBgzo9bayqaB:22 a=SUtkaYZUAAAA:8 a=wa_G-IXeZyatpxPOgnsA:9
- a=h1_--Z1uHpqHRtDfDhuu:22
-X-JNJ: AAAAAAABbAEYtCmfJpryyRMUnAxUOSq5BJb0NUdktxMsGe7JkbF4zstz0S9z6iikKdZ4K7
- 4jjAaUkb4hLcuN6Ta6ByXUU9KshABYdpL1se9C7QWPoEPkgcetrzcMM4sIE3AUB9BSu0uK
- T7JL6CRNo/U3pQdvldQfIGxqwH171K2262QtHaM3ZEafoK2g1reLhkvMkmjWCo/UzJsT1B
- gw9nmbSlNZusyMKq6d0niNlRWGMloNlBma5m+A7BGos5ItCJzmuowkQlogR/fiE+hZ4E03
- M267rcpGWdwgTeIH/4WjVI9X9rtr56ZgwrmN+FulXR2VrlxrUI1z6NySkN7Lb8JomV1OZL
- b4DWyoKOrx+hUiGppqFVt7XeSiKOUAMOMiqLsM5HkCsuQ/JwBvCsEO5bAGSCHcqHvh7Spa
- nrGEdnhGN3CMAW1PIbyFF7h74lg3d8OfNAIyX17smbi4os5Q2oTizqhrcGvHkXiGV+wqQf
- 583Lut/ZGWwQYzVETXPRSAMbi+iVq9LHl2PYmrg2sECC6y8KX3HkJJFa+9csjvEF46Vmqr
- h8DBpKDFQ5+0JkTI9ba2eaSCCZfFoI9GAMfy50w41wXy0NTjZlzTMfRYfxYfINin2Fp6Zu
- HpPwOf4dNEDm2RUagThQxC4Q3WbfuL2nCyYHeoAsjsNY9MZDvyyDj6qdhctb9Q9yf/Y6i1
- 0sYpAN0HvYM002COpXP1gx6o4EFWnL2ylGZrnKJZtjFrfWK3HvtsLC2gMnjpUNqFj13Pu9
- ZdRYWSdzPquxgHLEtA+Wwh34/YMxTooyWAUP8epZBS7EXJ1px930NH3Ij0yt8Yr3nHlzjd
- EgZemNMeJFG914JSE9U=
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261215-isi_discard_buffer-v1-1-afb861e19c20@oss.nxp.com>
 
-HP firmware packages mix two ACPI string encodings. Values produced by
-ACPI buffer-to-string conversion are "0xNN" tokens, but package literals
-and values produced by ACPI ToString() are plain ACPI strings.
+Hello Zhou,
 
-The hex-token decoder skips chunks it cannot parse and succeeds if any
-5-byte chunk parses as hex, so a plain string like "Enabled" is
-partially decoded as garbage. Validate that the entire input consists
-of "0xNN" tokens separated by one consistent delimiter (spaces for
-implicit conversion, commas for ToHexString), with no trailing
-delimiter, before using the decoder. Add hp_convert_acpi_string()
-returning char * or ERR_PTR(); it calls hp_convert_hexstr_to_str() only
-for validated hex-token strings and otherwise copies the string with
-backslash and control characters escaped like the other decode paths.
-The decoder is now only called from the wrapper, so make it static.
+On Tue, Dec 15, 2026 at 03:42:12PM +0800, Guoniu Zhou wrote:
+> The driver allocates and initializes discard buffers at stream-on
+> for use when no vb2 buffer is available.
+> 
+> For formats such as NV12, where multiple color planes share a single
+> memory plane, the discard path initializes only the luma DMA address.
+> This leaves the chroma DMA address unset, potentially causing the ISI
+> to write chroma data outside the discard buffer and corrupt memory.
+> 
+> Reuse the existing chroma DMA address calculation for both vb2 and
+> discard buffers.
+> 
+> Fixes: cf21f328fcaf ("media: nxp: Add i.MX8 ISI driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+> ---
+>  .../media/platform/nxp/imx8-isi/imx8-isi-video.c   | 48 ++++++++++++++--------
+>  1 file changed, 30 insertions(+), 18 deletions(-)
+> 
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+> index af91bd65b2c1..439a16d9eaa7 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+> @@ -767,9 +767,30 @@ static void mxc_isi_video_free_discard_buffers(struct mxc_isi_video *video)
+>  	}
+>  }
+>  
+> +static void
+> +mxc_isi_video_fill_contiguous_chroma_dma_addrs(const struct mxc_isi_format_info *info,
 
-Use the wrapper for all package string fields: attribute names,
-enumeration strings and possible values, integer and string values,
-ordered-list values and elements, password encodings, and common
-prerequisites. Pass the common helper's str_value as const since it
-only reads it for PATH. Preserve the old behavior for an empty
-ordered-list elements string by going to exit_list instead of emitting
-an empty element.
+That's a very long function name.
 
-Tested on HP OmniBook X Flip 14-fm0 (8D9F, BIOS F.30): 32 enumeration
-attributes and 21 string attributes enumerate; Battery Health Manager
-reads and writes, and the Setup Password authentication object is
-created.
+> +					       const struct v4l2_pix_format_mplane *pix,
+> +					       dma_addr_t dma_addrs[3])
+> +{
+> +	unsigned int size;
+> +	unsigned int i;
+> +
+> +	if (info->color_planes == info->mem_planes)
+> +		return;
+> +
+> +	/* In a single memory plane, the chroma planes follow luma. */
+> +	size = pix->plane_fmt[0].bytesperline * pix->height;
+> +	for (i = 1; i < info->color_planes; ++i) {
+> +		unsigned int vsub = i > 1 ? info->vsub : 1;
+> +
+> +		dma_addrs[i] = dma_addrs[i - 1] + size / vsub;
+> +	}
+> +}
+> +
+>  static int mxc_isi_video_alloc_discard_buffers(struct mxc_isi_video *video)
+>  {
+> -	unsigned int i, j;
+> +	dma_addr_t dma_addrs[3] = { 0 };
+> +	unsigned int i;
+>  
+>  	/* Allocate memory for each plane. */
+>  	for (i = 0; i < video->pix.num_planes; i++) {
+> @@ -783,19 +804,22 @@ static int mxc_isi_video_alloc_discard_buffers(struct mxc_isi_video *video)
+>  			return -ENOMEM;
+>  		}
+>  
+> +		dma_addrs[i] = buf->dma;
+> +
+>  		dev_dbg(video->pipe->isi->dev,
+>  			"discard buffer plane %u: %zu bytes @%pad (CPU address %p)\n",
+>  			i, buf->size, &buf->dma, buf->addr);
+>  	}
+>  
+> -	/* Fill the DMA addresses in the discard buffers. */
+> +	mxc_isi_video_fill_contiguous_chroma_dma_addrs(video->fmtinfo,
+> +						       &video->pix, dma_addrs);
+> +
+> +	/* All discard buffers share the same memory. */
+>  	for (i = 0; i < ARRAY_SIZE(video->buf_discard); ++i) {
+>  		struct mxc_isi_buffer *buf = &video->buf_discard[i];
+>  
+>  		buf->discard = true;
+> -
+> -		for (j = 0; j < video->pix.num_planes; ++j)
+> -			buf->dma_addrs[j] = video->discard_buffer[j].dma;
+> +		memcpy(buf->dma_addrs, dma_addrs, sizeof(dma_addrs));
 
-Fixes: a34fc329b189 ("platform/x86: hp-bioscfg: bioscfg")
-Signed-off-by: Nitya Naman <me@ciderboi.xyz>
----
- drivers/platform/x86/hp/hp-bioscfg/bioscfg.c  | 122 +++++++++++++++---
- drivers/platform/x86/hp/hp-bioscfg/bioscfg.h  |   4 +-
- .../x86/hp/hp-bioscfg/enum-attributes.c       |  19 +--
- .../x86/hp/hp-bioscfg/int-attributes.c        |  12 +-
- .../x86/hp/hp-bioscfg/order-list-attributes.c |  24 ++--
- .../x86/hp/hp-bioscfg/passwdobj-attributes.c  |  23 ++--
- .../x86/hp/hp-bioscfg/string-attributes.c     |  13 +-
- 7 files changed, 149 insertions(+), 68 deletions(-)
+As the data will be discarded, we could set all dma_addrs to point to
+the beginning of the buffer. That would allow decreasing the amount of
+memory we allocate for discard buffers. The only thing I'm not sure
+about is how the hardware will deal with concurrent DMA transactions
+targetting the same addresses. Can that cause a significant slow down or
+any other bad side effects ?
 
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-index e71eb05..3497ce1 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-@@ -9,6 +9,7 @@
- 
- #include <linux/firmware_attributes.h>
- #include <linux/fs.h>
-+#include <linux/hex.h>
- #include <linux/module.h>
- #include <linux/kernel.h>
- #include <linux/printk.h>
-@@ -399,7 +400,7 @@ static int hp_alloc_attributes_data(int attr_type)
- 	}
- }
- 
--int hp_convert_hexstr_to_str(const char *input, u32 input_len, char **str, int *len)
-+static int hp_convert_hexstr_to_str(const char *input, u32 input_len, char **str, int *len)
- {
- 	int ret = 0;
- 	int new_len = 0;
-@@ -456,6 +457,91 @@ int hp_convert_hexstr_to_str(const char *input, u32 input_len, char **str, int *
- 	return ret;
- }
- 
-+/**
-+ * hp_is_hexstr() - Check if a string is a sequence of hex-byte tokens
-+ * @input: String to check
-+ * @input_len: Length of @input
-+ *
-+ * ACPI buffer-to-string conversion emits each buffer byte as a two-digit
-+ * hexadecimal number prefixed with "0x". Implicit conversion separates the
-+ * tokens with spaces, while ToHexString uses commas. The whole string must
-+ * use one consistent separator and must not end with a separator.
-+ *
-+ * Return: true if the whole string follows one of those formats.
-+ */
-+static bool hp_is_hexstr(const char *input, u32 input_len)
-+{
-+	char sep = 0;
-+	u32 i = 0;
-+
-+	while (true) {
-+		if (input_len - i < 4)
-+			return false;
-+
-+		if (input[i] != '0' ||
-+		    (input[i + 1] != 'x' && input[i + 1] != 'X') ||
-+		    hex_to_bin(input[i + 2]) < 0 ||
-+		    hex_to_bin(input[i + 3]) < 0)
-+			return false;
-+
-+		i += 4;
-+		if (i == input_len)
-+			return true;
-+
-+		if (sep && input[i] != sep)
-+			return false;
-+		sep = input[i];
-+		if (sep != ' ' && sep != ',')
-+			return false;
-+		i++;
-+	}
-+}
-+
-+/**
-+ * hp_convert_acpi_string() - Convert an ACPI package string to plain text
-+ * @input: ACPI string contents
-+ * @input_len: Length of @input
-+ *
-+ * HP BIOS packages encode strings either as "0xNN" tokens separated by
-+ * spaces or commas (ACPI buffer-to-string conversion and ToHexString) or
-+ * as plain ACPI strings (literals and ACPI ToString() results). A string
-+ * is only passed to the hex-token decoder when the entire input follows
-+ * the token format; plain strings are copied with backslash and control
-+ * characters escaped the same way as decoded hex tokens.
-+ *
-+ * Return: allocated string, or ERR_PTR() on failure.
-+ */
-+char *hp_convert_acpi_string(const char *input, u32 input_len)
-+{
-+	size_t size;
-+	char *str = NULL;
-+	int len = 0;
-+	int ret;
-+
-+	if (!input)
-+		return ERR_PTR(-EINVAL);
-+
-+	if (hp_is_hexstr(input, input_len)) {
-+		ret = hp_convert_hexstr_to_str(input, input_len, &str, &len);
-+		if (!ret)
-+			return str;
-+		if (ret != -EINVAL && ret != -EFAULT)
-+			return ERR_PTR(ret);
-+	}
-+
-+	size = (size_t)input_len * 2 + 1;
-+	str = kmalloc(size, GFP_KERNEL);
-+	if (!str)
-+		return ERR_PTR(-ENOMEM);
-+
-+	len = string_escape_mem(input, input_len, str, size - 1,
-+				ESCAPE_SPACE | ESCAPE_SPECIAL, "\\\r\n\t");
-+	if (len > size - 1)
-+		len = size - 1;
-+	str[len] = '\0';
-+	return str;
-+}
-+
- /**
-  * hp_get_common_data_from_package() - Parse the package elements shared
-  * by every attribute type (PATH..SECURITY_LEVEL)
-@@ -469,8 +555,7 @@ int hp_convert_hexstr_to_str(const char *input, u32 input_len, char **str, int *
-  * @int_value: Integer value already decoded by the caller for *@eloc,
-  *	       when applicable
-  * @str_value: String value already decoded by the caller for *@eloc, when
-- *	       applicable; reused and reset to NULL while walking
-- *	       PREREQUISITES, same as the caller does with its own copy
-+ *	       applicable; read only for PATH
-  * @common: Destination common_data struct for this attribute instance
-  *
-  * Called by each type's own hp_populate_*_elements_from_package()
-@@ -483,15 +568,15 @@ int hp_convert_hexstr_to_str(const char *input, u32 input_len, char **str, int *
-  */
- int hp_get_common_data_from_package(union acpi_object *obj, int obj_count,
- 				    int *elem, int *eloc, u32 int_value,
--				    char **str_value, struct common_data *common)
-+				    const char *str_value, struct common_data *common)
- {
--	int value_len;
-+	char *prereq;
- 	int reqs;
- 	int size;
- 
- 	switch (*eloc) {
- 	case PATH:
--		strscpy(common->path, *str_value);
-+		strscpy(common->path, str_value);
- 		break;
- 	case IS_READONLY:
- 		common->is_readonly = int_value;
-@@ -534,14 +619,13 @@ int hp_get_common_data_from_package(union acpi_object *obj, int obj_count,
- 			if (obj[*elem + reqs].type != ACPI_TYPE_STRING)
- 				continue;
- 
--			if (hp_convert_hexstr_to_str(obj[*elem + reqs].string.pointer,
--						     obj[*elem + reqs].string.length,
--						     str_value, &value_len))
-+			prereq = hp_convert_acpi_string(obj[*elem + reqs].string.pointer,
-+							obj[*elem + reqs].string.length);
-+			if (IS_ERR(prereq))
- 				continue;
- 
--			strscpy(common->prerequisites[reqs], *str_value);
--			kfree(*str_value);
--			*str_value = NULL;
-+			strscpy(common->prerequisites[reqs], prereq);
-+			kfree(prereq);
- 		}
- 		if (size)
- 			*elem += size - 1;
-@@ -729,7 +813,6 @@ static int hp_init_bios_package_attribute(enum hp_wmi_data_type attr_type,
- 	struct kset *temp_kset;
- 
- 	char *str_value = NULL;
--	int str_len;
- 	int ret = 0;
- 
- 	/* Take action appropriate to each ACPI TYPE */
-@@ -762,15 +845,14 @@ static int hp_init_bios_package_attribute(enum hp_wmi_data_type attr_type,
- 		temp_kset = bioscfg_drv.main_dir_kset;
- 
- 	/* convert attribute name to string */
--	ret = hp_convert_hexstr_to_str(elements[NAME].string.pointer,
--				       elements[NAME].string.length,
--				       &str_value, &str_len);
--
--	if (ret) {
-+	str_value = hp_convert_acpi_string(elements[NAME].string.pointer,
-+					   elements[NAME].string.length);
-+	if (IS_ERR(str_value)) {
-+		ret = PTR_ERR(str_value);
-+		str_value = NULL;
- 		pr_debug("Failed to populate integer package data. Error [0%0x]\n",
- 			 ret);
--		kfree(str_value);
--		return ret;
-+		goto pack_attr_exit;
- 	}
- 
- 	if (!str_value || !str_value[0]) {
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
-index 8a3e21c..3b05d94 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
-+++ b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
-@@ -486,7 +486,7 @@ size_t hp_calculate_security_buffer(const char *authentication);
- void *hp_ascii_to_utf16_unicode(u16 *p, const u8 *str);
- int hp_get_integer_from_buffer(u8 **buffer, u32 *buffer_size, u32 *integer);
- int hp_get_string_from_buffer(u8 **buffer, u32 *buffer_size, char *dst, u32 dst_size);
--int hp_convert_hexstr_to_str(const char *input, u32 input_len, char **str, int *len);
-+char *hp_convert_acpi_string(const char *input, u32 input_len);
- int hp_encode_outsize_for_pvsz(int outsize);
- int hp_enforce_single_line_input(char *buf, size_t count);
- void hp_set_reboot_and_signal_event(void);
-@@ -502,6 +502,6 @@ int hp_wmi_error_and_message(int error_code);
- int hp_get_common_data_from_buffer(u8 **buffer_ptr, u32 *buffer_size, struct common_data *common);
- int hp_get_common_data_from_package(union acpi_object *obj, int obj_count,
- 				    int *elem, int *eloc, u32 int_value,
--				    char **str_value, struct common_data *common);
-+				    const char *str_value, struct common_data *common);
- 
- #endif
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c
-index fb93bdc..6b23308 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c
-@@ -128,7 +128,6 @@ static int hp_populate_enumeration_elements_from_package(union acpi_object *enum
- 							 int instance_id)
- {
- 	char *str_value = NULL;
--	int value_len;
- 	u32 size = 0;
- 	u32 out_values = 0;
- 	u32 int_value = 0;
-@@ -146,11 +145,9 @@ static int hp_populate_enumeration_elements_from_package(union acpi_object *enum
- 		switch (enum_obj[elem].type) {
- 		case ACPI_TYPE_STRING:
- 			if (eloc != PREREQUISITES && eloc != ENUM_POSSIBLE_VALUES) {
--				ret = hp_convert_hexstr_to_str(enum_obj[elem].string.pointer,
--							       enum_obj[elem].string.length,
--							       &str_value, &value_len);
--				if (ret) {
--					kfree(str_value);
-+				str_value = hp_convert_acpi_string(enum_obj[elem].string.pointer,
-+								   enum_obj[elem].string.length);
-+				if (IS_ERR(str_value)) {
- 					str_value = NULL;
- 					continue;
- 				}
-@@ -187,7 +184,7 @@ static int hp_populate_enumeration_elements_from_package(union acpi_object *enum
- 		case PREREQUISITES:
- 		case SECURITY_LEVEL:
- 			ret = hp_get_common_data_from_package(enum_obj, enum_obj_count,
--							      &elem, &eloc, int_value, &str_value,
-+							      &elem, &eloc, int_value, str_value,
- 							      &enum_data->common);
- 			if (ret)
- 				return ret;
-@@ -231,11 +228,9 @@ static int hp_populate_enumeration_elements_from_package(union acpi_object *enum
- 				if (value_obj->type != ACPI_TYPE_STRING)
- 					continue;
- 
--				ret = hp_convert_hexstr_to_str(value_obj->string.pointer,
--							       value_obj->string.length,
--							       &str_value, &value_len);
--				if (ret) {
--					kfree(str_value);
-+				str_value = hp_convert_acpi_string(value_obj->string.pointer,
-+								   value_obj->string.length);
-+				if (IS_ERR(str_value)) {
- 					str_value = NULL;
- 					continue;
- 				}
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c
-index 15a940c..b95376a 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c
-@@ -141,7 +141,6 @@ static int hp_populate_integer_elements_from_package(union acpi_object *integer_
- 						     int instance_id)
- {
- 	char *str_value = NULL;
--	int value_len;
- 	int ret;
- 	u32 int_value = 0;
- 	int elem;
-@@ -159,11 +158,12 @@ static int hp_populate_integer_elements_from_package(union acpi_object *integer_
- 		switch (integer_obj[elem].type) {
- 		case ACPI_TYPE_STRING:
- 			if (eloc != PREREQUISITES) {
--				ret = hp_convert_hexstr_to_str(integer_obj[elem].string.pointer,
--							       integer_obj[elem].string.length,
--							       &str_value, &value_len);
--				if (ret)
-+				str_value = hp_convert_acpi_string(integer_obj[elem].string.pointer,
-+								   integer_obj[elem].string.length);
-+				if (IS_ERR(str_value)) {
-+					str_value = NULL;
- 					continue;
-+				}
- 			}
- 			break;
- 		case ACPI_TYPE_INTEGER:
-@@ -198,7 +198,7 @@ static int hp_populate_integer_elements_from_package(union acpi_object *integer_
- 		case PREREQUISITES:
- 		case SECURITY_LEVEL:
- 			ret = hp_get_common_data_from_package(integer_obj, integer_obj_count,
--							      &elem, &eloc, int_value, &str_value,
-+							      &elem, &eloc, int_value, str_value,
- 							      &integer_data->common);
- 			if (ret)
- 				return ret;
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c
-index be858de..afb98b4 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c
-@@ -133,7 +133,6 @@ static int hp_populate_ordered_list_elements_from_package(union acpi_object *ord
- 							  int instance_id)
- {
- 	char *str_value = NULL;
--	int value_len = 0;
- 	int ret;
- 	u32 int_value = 0;
- 	int elem;
-@@ -141,7 +140,6 @@ static int hp_populate_ordered_list_elements_from_package(union acpi_object *ord
- 	int eloc;
- 	char *tmpstr = NULL;
- 	char *part_tmp = NULL;
--	int tmp_len = 0;
- 	char *part = NULL;
- 	struct ordered_list_data *ordered_list_data = &bioscfg_drv.ordered_list_data[instance_id];
- 
-@@ -153,11 +151,12 @@ static int hp_populate_ordered_list_elements_from_package(union acpi_object *ord
- 		switch (order_obj[elem].type) {
- 		case ACPI_TYPE_STRING:
- 			if (eloc != PREREQUISITES && eloc != ORD_LIST_ELEMENTS) {
--				ret = hp_convert_hexstr_to_str(order_obj[elem].string.pointer,
--							       order_obj[elem].string.length,
--							       &str_value, &value_len);
--				if (ret)
-+				str_value = hp_convert_acpi_string(order_obj[elem].string.pointer,
-+								   order_obj[elem].string.length);
-+				if (IS_ERR(str_value)) {
-+					str_value = NULL;
- 					continue;
-+				}
- 			}
- 			break;
- 		case ACPI_TYPE_INTEGER:
-@@ -191,7 +190,7 @@ static int hp_populate_ordered_list_elements_from_package(union acpi_object *ord
- 		case PREREQUISITES:
- 		case SECURITY_LEVEL:
- 			ret = hp_get_common_data_from_package(order_obj, order_obj_count,
--							      &elem, &eloc, int_value, &str_value,
-+							      &elem, &eloc, int_value, str_value,
- 							      &ordered_list_data->common);
- 			if (ret)
- 				return ret;
-@@ -220,10 +219,13 @@ static int hp_populate_ordered_list_elements_from_package(union acpi_object *ord
- 			 * Ordered list data is stored in hex and comma separated format
- 			 * Convert the data and split it to show each element
- 			 */
--			ret = hp_convert_hexstr_to_str(order_obj[elem].string.pointer,
--						       order_obj[elem].string.length,
--						       &tmpstr, &tmp_len);
--			if (ret)
-+			tmpstr = hp_convert_acpi_string(order_obj[elem].string.pointer,
-+							order_obj[elem].string.length);
-+			if (IS_ERR(tmpstr)) {
-+				tmpstr = NULL;
-+				goto exit_list;
-+			}
-+			if (!tmpstr[0])
- 				goto exit_list;
- 
- 			part_tmp = tmpstr;
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
-index b6047f0..2dec408 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
-@@ -225,7 +225,6 @@ static int hp_populate_password_elements_from_package(union acpi_object *passwor
- 						      int instance_id)
- {
- 	char *str_value = NULL;
--	int value_len;
- 	int ret;
- 	u32 size;
- 	u32 int_value = 0;
-@@ -245,11 +244,14 @@ static int hp_populate_password_elements_from_package(union acpi_object *passwor
- 		switch (password_obj[elem].type) {
- 		case ACPI_TYPE_STRING:
- 			if (PREREQUISITES != eloc && PSWD_ENCODINGS != eloc) {
--				ret = hp_convert_hexstr_to_str(password_obj[elem].string.pointer,
--							       password_obj[elem].string.length,
--							       &str_value, &value_len);
--				if (ret)
-+				union acpi_object *str_obj = &password_obj[elem];
-+
-+				str_value = hp_convert_acpi_string(str_obj->string.pointer,
-+								   str_obj->string.length);
-+				if (IS_ERR(str_value)) {
-+					str_value = NULL;
- 					continue;
-+				}
- 			}
- 			break;
- 		case ACPI_TYPE_INTEGER:
-@@ -281,7 +283,7 @@ static int hp_populate_password_elements_from_package(union acpi_object *passwor
- 		case PREREQUISITES:
- 		case SECURITY_LEVEL:
- 			ret = hp_get_common_data_from_package(password_obj, password_obj_count,
--							      &elem, &eloc, int_value, &str_value,
-+							      &elem, &eloc, int_value, str_value,
- 							      &password_data->common);
- 			if (ret)
- 				return ret;
-@@ -323,11 +325,12 @@ static int hp_populate_password_elements_from_package(union acpi_object *passwor
- 				if (str_obj->type != ACPI_TYPE_STRING)
- 					break;
- 
--				ret = hp_convert_hexstr_to_str(str_obj->string.pointer,
--							       str_obj->string.length,
--							       &str_value, &value_len);
--				if (ret)
-+				str_value = hp_convert_acpi_string(str_obj->string.pointer,
-+								   str_obj->string.length);
-+				if (IS_ERR(str_value)) {
-+					str_value = NULL;
- 					break;
-+				}
- 
- 				strscpy(password_data->encodings[pos_values], str_value);
- 				kfree(str_value);
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
-index 63b4d62..346d711 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
-@@ -136,7 +136,6 @@ static int hp_populate_string_elements_from_package(union acpi_object *string_ob
- 						    int instance_id)
- {
- 	char *str_value = NULL;
--	int value_len;
- 	int ret = 0;
- 	u32 int_value = 0;
- 	int elem;
-@@ -154,12 +153,12 @@ static int hp_populate_string_elements_from_package(union acpi_object *string_ob
- 		switch (string_obj[elem].type) {
- 		case ACPI_TYPE_STRING:
- 			if (eloc != PREREQUISITES) {
--				ret = hp_convert_hexstr_to_str(string_obj[elem].string.pointer,
--							       string_obj[elem].string.length,
--							       &str_value, &value_len);
--
--				if (ret)
-+				str_value = hp_convert_acpi_string(string_obj[elem].string.pointer,
-+								   string_obj[elem].string.length);
-+				if (IS_ERR(str_value)) {
-+					str_value = NULL;
- 					continue;
-+				}
- 			}
- 			break;
- 		case ACPI_TYPE_INTEGER:
-@@ -192,7 +191,7 @@ static int hp_populate_string_elements_from_package(union acpi_object *string_ob
- 		case PREREQUISITES:
- 		case SECURITY_LEVEL:
- 			ret = hp_get_common_data_from_package(string_obj, string_obj_count,
--							      &elem, &eloc, int_value, &str_value,
-+							      &elem, &eloc, int_value, str_value,
- 							      &string_data->common);
- 			if (ret)
- 				return ret;
+>  	}
+>  
+>  	return 0;
+> @@ -946,19 +970,7 @@ void mxc_isi_video_buffer_init(struct vb2_buffer *vb2, dma_addr_t dma_addrs[3],
+>  	for (i = 0; i < info->mem_planes; ++i)
+>  		dma_addrs[i] = vb2_dma_contig_plane_dma_addr(vb2, i);
+>  
+> -	/*
+> -	 * For single-planar pixel formats with multiple color planes, split
+> -	 * the buffer into color planes.
+> -	 */
+> -	if (info->color_planes != info->mem_planes) {
+> -		unsigned int size = pix->plane_fmt[0].bytesperline * pix->height;
+> -
+> -		for (i = 1; i < info->color_planes; ++i) {
+> -			unsigned int vsub = i > 1 ? info->vsub : 1;
+> -
+> -			dma_addrs[i] = dma_addrs[i - 1] + size / vsub;
+> -		}
+> -	}
+> +	mxc_isi_video_fill_contiguous_chroma_dma_addrs(info, pix, dma_addrs);
+>  }
+>  
+>  int mxc_isi_video_buffer_prepare(struct mxc_isi_dev *isi, struct vb2_buffer *vb2,
+> 
+> ---
+> base-commit: fd568e1139cc43b39fad1108463d1f7681d82ce2
+> change-id: 20261215-isi_discard_buffer-61ba310a3766
+
 -- 
-2.56.1
+Regards,
 
+Laurent Pinchart
