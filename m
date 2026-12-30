@@ -1,45 +1,39 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.47.186.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798609822;
-	b=PRrUlbH4nSqqb3QVhQcSPFQyhPcEGgQrnzjzxfh5gUXzz9DhKKkA2hAaGZcE/SoaLTmb
-	 usum3LGpceW50oG+2/mQP4yql7c959TQedqIfURAzh1o4r+gNTtisAMC7l8sObbDV7zIv
-	 gRgyuBFI18rYlozbY1ssIKtIBWeOyHl8Rl0xqgy9CNdwBkyFxB1S83CBuMBhFCldM2QwC
-	 FkalaV2QcjVXw6OwALV2Q56YSyJauccHZYwaPriWFsTqQY5b8YAGi2VHXgdaS/BAzqubV
-	 ra5ussjgyPp3xj6oxZltSCRJ+i1K6+047l2E+35+nU42o8ZvtTMJiow94NWgFgZ8nPQ==
+	b=PamWYPhEaXo0UgWRK/rL5JgrdLQmDKz3/Y/mAzoyf/SmInIElv+BAunWpoJbpmxkaZTv
+	 lIfzCdWWFJ1DWfeB9EMTOcEwIFMK91ptw4MnqU+9uBfXmP0MwZuBpVw/NwMg662hCc2NX
+	 sM/TV04+qJ3cNEfgpfk9R65+1Vxzl/f4j/zcLEL1cSTZy4TYGl2EEOsxx8NaIfvz3kStD
+	 BvfOeaWYmRiYf/bMSQGMhmgv/+He6zG5dyr6s71zSuNOZ5kJ+47MvW1l0hh3wWC+EYREZ
+	 Pwa92tlFuKOU0K+dQC1YMh2hI2LK9wxYoZm93y8SVc14UHQ6hazKN2MgP22HxeB0sOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798609822;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-QQ-SENDSIZE:Feedback-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=DiXejJguswyfr+XEPPdlgflwZCb5jBqiofDZtPWj3ro=;
-	b=Tk1WtSZ8W30w/3uLcD1Wykhng6aKMk8aNgHUHRCmJzCoI20FYcOTu7rh1WQUN2ASbMb4
-	 YM0d7bmHlzveFee05GkkHzCoA85oaeQj6j6qAvif7Y+WI6cc0yYJ96/eUOPtmu1W5nFlV
-	 g9HhnS/JGmSR1Cp9EdTlowAN1jrdsC8dDm6j30pFoG4IuzjSXq2KN5V5SY3wrIQEet8F6
-	 hZKDbObEO3r9Y4VqoVv+mnO1PIMd6hxeluo1uKAWu5EwlQwc/wXb68Mm+MWyCG6eQ9FG0
-	 /bLWUZ7eG0J3WIPmaH2lIXoLGVlE1Fyr3ksVNlDbhpp45JXZTSLP6lLKJ30p2ZB+XUQ==
+	h=DMARC-Filter:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=PxZOA2HrdyjfkQuddZ3dtSiO4aDmbkg2gbPB7WGh1CU=;
+	b=Xms79J1ZvaqTHxoXLSyxXxqYm35Gyn365KK72jQaIOGhdTuBkrBweqdphH93dG6/HCXm
+	 U4K73TP90Kefy/7m1UxNarjbhGwVtkPfdtULjPyBbqpfUOWq7oAXybA8semRyd0xt0xN5
+	 QzC2FTFAshw6kLsCS9/4MdiJ0IjPyeFQ6c8BFolqcNPx+IzcQtGWeRKfwsOw9l55tpHW/
+	 JuaFsKab5BmzHteVhwxE90L8ePfnFDTSsgeahPF8WvMQHw/etfN7yz1gUwYNHKq11lkcN
+	 VGJeQZ8aEN2tAt66kodDwy+5zXObTVcpPJSFL9cRe24Kut+bkX7dAIHXk9YCw3+Y89A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinsec.com.cn;
-	spf=pass smtp.mailfrom=kylinsec.com.cn;
-	arc=none smtp.remote-ip=54.92.39.34
-Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CFA5606A31F;
-	Wed, 30 Dec 2026 05:50:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CFA5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinsec.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinsec.com.cn
-X-QQ-mid: esmtpsz18t1798609753tb8ba2fcc
-X-QQ-Originating-IP: QyBjtuMSqWE0QDh+eCpftdKyXDtmMm6AUEN/A58kdXc=
-Received: from localhost ( [175.0.188.152])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Wed, 30 Dec 2026 13:49:00 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 12272116414128444262
-EX-QQ-RecipientCnt: 10
+	dmarc=pass header.from=krgm.moe;
+	spf=pass smtp.mailfrom=krgm.moe;
+	arc=none smtp.remote-ip=103.47.186.116
+Received: from krgm.moe (krgm.moe [103.47.186.116])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E7CA8606A335;
+	Wed, 30 Dec 2026 05:50:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7CA8606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=krgm.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=krgm.moe
+Received: from [10.42.0.96] (unknown [114.242.206.180])
+	by krgm.moe (Postfix) with ESMTPSA id 41575818;
+	Wed, 30 Dec 2026 11:20:10 +0530 (IST)
+From: SignKirigami <prcups@krgm.moe>
+Subject: [PATCH v4 0/4] Add Qualcomm Netrani clock support
+Date: Wed, 30 Dec 2026 13:48:20 +0800
+Message-Id: <20261230-netrani-clock-v3-v4-0-d9c833c70099@krgm.moe>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,212 +42,112 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 30 Dec 2026 13:48:40 +0800
-Message-Id: <DNXTXMTEPTB2.2HYVEJLN8PW65@kylinsec.com.cn>
-Cc: "ilpo.jarvinen" <ilpo.jarvinen@linux.intel.com>, "ikepanhc"
- <ikepanhc@gmail.com>, "mpearson-lenovo" <mpearson-lenovo@squebb.ca>,
- "derekjohn.clark" <derekjohn.clark@gmail.com>, "hansg" <hansg@kernel.org>,
- "platform-driver-x86" <platform-driver-x86@vger.kernel.org>, "linux-kernel"
- <linux-kernel@vger.kernel.org>, "stable" <stable@vger.kernel.org>
-Subject: Re: [PATCH v3] platform/x86: ideapad-laptop: Fix DYTC profile
- use-after-free
-From: "Luo Qiu" <luoqiu@kylinsec.com.cn>
-To: "Rong Zhang" <i@rong.moe>, "luoqiu" <luoqiu@kylinsec.com.cn>
-X-Mailer: aerc 0.22.1-0-g43ddce806469
-References: <F06BA9926C942537+20261228023508.182979-1-luoqiu@kylinsec.com.cn> <179856897108.738135.6184790180406564112.b4-review@b4>
-In-Reply-To: <179856897108.738135.6184790180406564112.b4-review@b4>
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:kylinsec.com.cn:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: MmGQh6kTA06XbemSpLSA5Lf8+eCNlryvuRhkJjn8E2Y8IEU5r0fLaQnf
-	dRtmPil2edUx/mzb7KYl3ES1Sbea5vEYVFELn7/z81CYnmrO962KyyhooS5+aI8Q9bgrGs1
-	QgWlhQlkA+dZKCS68KINz7o3pVfq3l4L1GKXXFmccRndh5UPkj72BLndt3km3mFcMd5zrvH
-	sAR3Ul69DwuwRbGXabzv+wDZtuNtXam4iAm5tQHkKjgVKKIXMswAYMqXDyKiVpXGTrQT1Xy
-	PPI3LlIF+GmUwmmsgmr7/V1myTqFIQKxhftyRMD65WGYjKg+Ew4ZRQQjfcozTLLb383TdJ5
-	nTaoLsozO8z2jYneO3XBpZgknzEgVTugRN40fElO8ULG3+oomFPQcvgyub+mx/LrQcWuzOf
-	uKb06RqZeorDs9XszS+qGLyQs4jshkTOvQ54waikO2vDEOjoZb0aCUK+QSNGLumk67GDMQz
-	eBprb+hDp4rPuEdzn6I+HoKyDzRJlFe7Ig/9shBRfpiVvqCs+YOou3J43pm3hJ+0x3Zolr4
-	RKvU2zt1Hg4ryPFpbZDI9BxyJY7CWn+iFd/iN0tr6yLLKCuauk5rBSqJjZsLXHc9ZgE+3g0
-	2H2Truwsi67Jgv7hFcub9p0RXJnDShuSE73ta3mTRr25HwWZomactobjnx7D997srIhkJtn
-	Ju2gDa/afiK86zVVHgruqN76dclaElq9hkvpvbgjeYBFXloZm65MZGhp+zJyTOu8Y4ttdx5
-	jOp5xkYJjrMgES8wFqbH4BBTxRzV4GH8btWMttVDEdl1hOAqSgXgubp+sUg0DEwbmrLfRx8
-	L63ad/wlZDsttoH5/zxcSKjOkmnEdltmFSZrgjMWtDWRhhLImIK4aWvT3wyRKEqt02EfqBQ
-	w97o41URMEysQvFQAoxYKiT1UbKyarOPwsbaHW00qN7VTAd5vPl1Nh7wq1CCDcTv0RJHOuX
-	AdtQk9dgfkFAle/tlZVVLCC76uVxMB0gXFWg5ncZCZSBgiqERuYmgj+z7Ec2yIA5r6bGtCq
-	xdgDn6PNwUb1oPThWY6ZIGc7hSDjeSd7PjcdiYTwaKjBD0cqwFOd72TqlCuScFV1xddS7YQ
-	R8FQ/LhM8hFcxMSCK131DA=
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
-X-QQ-RECHKSPAM: 0
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQ5AMBBA4avIrE1C/buKWFQNBilpEYm4u2L5L
+ d67wJJhslB6Fxg62PKiHWLfAzVI3RNy6wwiEGkYigQ1bUZqRjUvasIjwkw0MkqLNss7Apethjo
+ +v2VV/7Z7M5La3g/c9wO9De/kdAAAAA==
+X-Change-ID: 20261125-netrani-clock-v3-72ba369d78fe
+To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, SignKirigami <prcups@krgm.moe>, 
+ Taniya Das <taniya.das@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Dra <oss@bydra.dev>
+X-Mailer: b4 0.15.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3711; i=prcups@krgm.moe;
+ h=from:subject:message-id; bh=gBrWS15XXVJZ0XMKs5vtX/zRN4/BSWqSPFPOSAtncKg=;
+ b=owEBCQL2/ZANAwAIAV0dOJt2umJjAcsmYgBrNJs9X4Gx5u09Ra49n0U4p64kSOoph6ai0dhG0
+ maUCvsKDzCJAc8EAAEIADkWIQRSClJ2zjncUdNU0FFdHTibdrpiYwUCazSbPRsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwwLDIACgkQXR04m3a6YmN6Wgv/YFsgJ/WDCiz2lhYO6VRaOOKZSslYRPE
+ DHwWBq7Yp5ZFx1SW/km73ysCM4aiu7gPEkj9j4q3V0xaf2HH/W2H97idAuz8BWzuSecha7uPYpe
+ gjuejinE8gWl5J73n8wmFbEBuhRxtZbwFHcqrFNRP++femt/3mYeeNpcStnzNI2rvZ/K/+RTUXk
+ koRWTtSWgqFiUeSwcReLLbEQRz3vp9YseX2hjJIn5wfdjkgNlcFerqmo3lAsW386Q49s3oAhj14
+ WL3MlEXThcu8TbHO7VA8J4eHQea+5qjby0rt8RE//6q7THtTb3onvd/QwGnl1VpOlvd5i/aWyeb
+ y/K2EZmhDcD+QhY/1xsQXslQ2agdha3xEQ8zRz+SMPQ1Zy5ao2nN+nJ/VdP5Wn5RHCEpcCvWtQ6
+ 5n7rukSL3zJGRZgEIgC6VbKsnHa5LUAjE5iEdgdrNsu0Z3GGUiFQoe/ufu4UFMSeRksk4QNGbCz
+ Gw97W7+FfHMKxBp8Lj77jjIg/eT1jrk
+X-Developer-Key: i=prcups@krgm.moe; a=openpgp;
+ fpr=520A5276CE39DC51D354D0515D1D389B76BA6263
 
-On Wed Dec 30, 2026 at 2:29 AM CST, Rong Zhang wrote:
-> Hi Luo,
->
-> Thanks for working on this.
->
-> On Mon, 28 Dec 2026 10:35:08 +0800, Luo Qiu wrote:
->> ideapad_dytc_profile_exit() is called from both
->> ideapad_acpi_remove() and the probe failure path. It destroys
->> priv->dytc->mutex and frees priv->dytc, but the platform profile
->> device is registered with devm_platform_profile_register().
->>=20
->> Devres cleanup runs after the driver remove callback, so the profile
->> device remains registered after its drvdata has been freed. A concurrent
->> read of its profile sysfs attribute then calls into the driver with the
->> stale pointer:
->>=20
->>   BUG: KASAN: slab-use-after-free in dytc_profile_get+0xb1/0xe0 [ideapad=
-_laptop]
->>=20
->>   Call Trace:
->>     dytc_profile_get+0xb1/0xe0 [ideapad_laptop]
->>     profile_show+0xe4/0x1d0
->>     dev_attr_show+0x4a/0x90
->>     sysfs_kf_seq_show+0x29e/0x4a0
->>=20
->>   Allocated by task 411:
->>     ideapad_acpi_add+0xd1f/0x2420 [ideapad_laptop]
->>=20
->>   Freed by task 7150:
->>     kfree+0x1c7/0x500
->>     ideapad_acpi_remove+0x148/0x3d0 [ideapad_laptop]
->>     device_release_driver_internal+0x35c/0x560
->>     unbind_store+0xde/0x100
->>=20
->> Subsequent reads through the stale drvdata also observe corrupted
->> values. They trigger WARN_ON(val >=3D PLATFORM_PROFILE_LAST) in
->> get_class_profile() and fail with -EINVAL.
->>=20
->> Keep the DYTC allocation and mutex lifetime under devres with
->> devm_kzalloc_obj() and devm_mutex_init(). Register the platform profile
->> last so reverse-order devres cleanup unregisters it before destroying th=
-e
->> mutex and freeing dytc.
->>=20
->> The caller continues probing when DYTC setup fails. Wrap the optional
->> setup in a devres group and release the group on error so partially
->> initialized resources are cleaned up without a custom devres callback.
->>=20
->> Fixes: 0d882fae334b ("platform/x86: ideapad-laptop: Use devm_platform_pr=
-ofile_register()")
->> Cc: stable@vger.kernel.org
->> Suggested-by: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
->> Link: https://lore.kernel.org/4130b5c2-34e8-8a3f-562a-a39f64a314b7@linux=
-.intel.com
->> Signed-off-by: Luo Qiu <luoqiu@kylinsec.com.cn>
->> ---
->> Changes in v3:
->> - Use devm_kzalloc_obj() and devm_mutex_init() and remove the custom
->>   devres release callback.
->> - Wrap the optional DYTC setup in a devres group, release the group on
->>   failure, and remove it on success because ideapad_acpi_add() logs the
->>   error and continues probing.
->
-> I am not in favor of the extra gotos.
->
-> Could you try (on top of your patch, untested, feel free to add my
-> Co-developed-by and Signed-off-by):
->
-> diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platf=
-orm/x86/lenovo/ideapad-laptop.c
-> index 9c1bcb1b4405..510bc1186619 100644
-> --- a/drivers/platform/x86/lenovo/ideapad-laptop.c
-> +++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
-> @@ -1203,11 +1203,13 @@ static const struct platform_profile_ops dytc_pro=
-file_ops =3D {
->  	.profile_set =3D dytc_profile_set,
->  };
-> =20
-> +DEFINE_FREE(ideapad_release_dr_group, struct ideapad_private *,
-> +	    if (_T) devres_release_group(&_T->platform_device->dev, _T));
-> +
-Hi Rong,
+Add the RPMh clock data, GCC binding, and GCC driver for Qualcomm
+Netrani (SM7435). The implementation follows the existing Qualcomm clock
+controller infrastructure.
 
-Thanks for the DEFINE_FREE()/__free() suggestion. I am preparing v4 and
-have a formatting question about the cleanup expression.
+---
+This revision is a resend of following patch series:
 
-The concise form is:
+https://lore.kernel.org/all/20261228-netrani-clock-v1-0-72194960bb04@krgm.moe/
 
-  DEFINE_FREE(ideapad_release_dr_group, struct ideapad_private *,
-              if (_T) devres_release_group(&_T->platform_device->dev, _T))
+It uses change-id of former netrani clock v3 series. The change-id of v3 series
+is wrongly modified by me, so it is different from v2/v1 series.
 
-This matches existing usage in files such as include/linux/tsm.h and
-include/linux/i3c/master.h, but checkpatch --strict reports:
+Changes in v4:
+- Drop the GPLL1 parent from the GCC parent tables and correct the UFS
+  PHY ICE core parent map and frequency table.
+- Use regular mux operations with BI_TCXO as an alternate parent for the
+  UFS RX/TX symbol and USB3 pipe clocks.
+- Use the QUPV3 SE0 frequency table for the SE1 clocks on both wrappers.
+- Correct the halt checks for the clkref branches.
+- Set bit 20 in the camera HF/SF AXI and video AXI0 branch registers
+  during GCC configuration.
+- Correct the GCC binding description of the PCIe 0 pipe clock input.
+- Drop the GPLL1 parent from the GCC parent tables, correct the UFS
+  PHY ICE core parent map and frequency table, and reuse the corrected
+  table for the UFS PHY UNIPRO core clock.
+- Link to v3: https://lore.kernel.org/all/20261125-netrani-clock-v3-v3-0-9b19d320f422@krgm.moe
 
-  WARNING: Statements should start on a tabstop
-  ERROR: trailing statements should be on next line
+Changes in v3:
+- Correct the GCC binding description of its differences from SM4450.
+- Use PHY mux operations for the PCIe, UFS symbol, and USB3 pipe clocks.
+- Use shared RCG operations for the USB master, mock UTMI, and PHY aux clocks.
+- Add the missing GPLL1 parent to the UFS PHY ICE core parent map.
+- Keep the camera sleep clock enabled through the critical CBCR list without
+  registering a duplicate critical CCF clock.
+- Enable runtime PM for the GCC controller.
+- Use DT input indices for external clock parents.
+- Require the XO input for all RPMh clock controllers.
+- Reuse the QUPV3 SE5 frequency table between both wrappers.
+- Drop the Reviewed-by tag from the GCC binding because its description
+  changed.
+- Link to v2: https://lore.kernel.org/all/20261125-netrani-clock-v1-v2-0-9ef014e71737@krgm.moe
 
-Splitting the if statement onto two lines reduces this to only:
+Changes in v2:
+- Define and require the GCC parent CX power domain.
+- Number all three GCC GDSCs from zero and add the PCIe GDSC.
+- Correct the six RCG parent maps, data tables, and parent counts.
+- Fill the previously sparse EMMC and video AXI reset entries.
+- Add both QUPV3 SE5 roots to the DFS clock list.
+- Keep the registered camera sleep clock enabled as critical.
+- Write the video AXI PMU-disable configuration to its actual register.
+- Use the common Qualcomm clock controller probe and configuration helpers.
+- Retain the Reviewed-by tag on the unchanged RPMh binding.
+- Link to v1: https://lore.kernel.org/all/20261124-netrani-clock-v1-v1-0-ce10cedbfa4b@krgm.moe
 
-  CHECK: Alignment should match open parenthesis
+---
+SignKirigami (4):
+      dt-bindings: clock: Add Qualcomm Netrani GCC
+      clk: qcom: Add the Netrani global clock controller
+      dt-bindings: clock: Add Netrani RPMh clocks
+      clk: qcom: rpmh: Add Netrani clock resources
 
-Using a small helper function makes checkpatch --strict completely clean,
-but adds a five-line helper for a single if statement.
+ .../bindings/clock/qcom,netrani-gcc.yaml           |   84 +
+ .../devicetree/bindings/clock/qcom,rpmhcc.yaml     |    1 +
+ drivers/clk/qcom/Kconfig                           |   11 +
+ drivers/clk/qcom/Makefile                          |    1 +
+ drivers/clk/qcom/clk-rpmh.c                        |   22 +
+ drivers/clk/qcom/gcc-netrani.c                     | 2764 ++++++++++++++++++++
+ include/dt-bindings/clock/qcom,netrani-gcc.h       |  185 ++
+ 7 files changed, 3068 insertions(+)
+---
+base-commit: fe13a9e3e62e03e2d6daa2754c77a6377b1b12da
+change-id: 20261125-netrani-clock-v3-72ba369d78fe
 
-Which form would you prefer for v4? I would prefer to keep the code concise
-unless checkpatch cleanliness is required.
-
-Thanks
->  static int ideapad_dytc_profile_init(struct ideapad_private *priv)
->  {
->  	struct device *dev =3D &priv->platform_device->dev;
->  	struct ideapad_dytc_priv *dytc;
-> -	void *devres_group;
->  	int err, dytc_version;
->  	unsigned long output;
-> =20
-> @@ -1239,41 +1241,35 @@ static int ideapad_dytc_profile_init(struct ideap=
-ad_private *priv)
->  		return -ENODEV;
->  	}
-> =20
-> -	devres_group =3D devres_open_group(dev, NULL, GFP_KERNEL);
-> +	void *devres_group __free(ideapad_release_dr_group) =3D
-> +		devres_open_group(dev, priv, GFP_KERNEL);
-> +
->  	if (!devres_group)
->  		return -ENOMEM;
-> =20
->  	dytc =3D devm_kzalloc_obj(dev, *dytc);
-> -	if (!dytc) {
-> -		err =3D -ENOMEM;
-> -		goto err_release;
-> -	}
-> +	if (!dytc)
-> +		return -ENOMEM;
-> =20
->  	err =3D devm_mutex_init(dev, &dytc->mutex);
->  	if (err)
-> -		goto err_release;
-> +		return err;
-> =20
->  	dytc->priv =3D priv;
-> =20
->  	/* Create platform_profile structure and register */
->  	dytc->ppdev =3D devm_platform_profile_register(dev, "ideapad-laptop",
->  						     dytc, &dytc_profile_ops);
-> -	if (IS_ERR(dytc->ppdev)) {
-> -		err =3D PTR_ERR(dytc->ppdev);
-> -		goto err_release;
-> -	}
-> +	if (IS_ERR(dytc->ppdev))
-> +		return PTR_ERR(dytc->ppdev);
-> =20
-> -	devres_remove_group(dev, devres_group);
-> +	devres_remove_group(dev, no_free_ptr(devres_group));
->  	priv->dytc =3D dytc;
-> =20
->  	/* Ensure initial values are correct */
->  	dytc_profile_refresh(priv);
-> =20
->  	return 0;
-> -
-> -err_release:
-> -	devres_release_group(dev, devres_group);
-> -	return err;
->  }
-> =20
->  /*
-
+Best regards,
+--  
+SignKirigami <prcups@krgm.moe>
 
