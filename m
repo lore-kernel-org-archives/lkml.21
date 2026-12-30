@@ -1,149 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.64
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798615169;
-	b=bmcngp1G4obB6Y2zoJygiqCygQhAt9MoAK2OMS7IrryIEL+7w1XnPeQFIBVK4cZPxYrP
-	 fDN5a6s+zN7MCo9bYLeKMAcYXVpY4MdPuX5jf/mC8M8yoWhocwmTxigzEkfQr35BVoX53
-	 ZAP2mW515ckrQVjyTfMBBKrJ8qFnhcF9V/xuhDdS6aOXrPoXw6hzsOS9xTUcSKyMUXsw+
-	 hSUcyg19wMWhhPzpkzAVouI9u/A7a/qqw2gu0gQGvkjAJxTg6gS/L+FDon2nSDetmGz/i
-	 HFH12XQt3LNA5Vdnd3DZVsjmc/aWp19zyiov/6Vw0e+rJTZRsk5aAiyTzqKlcriyBEw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	b=woLicgBYIFOJHDstyEeh+yAvHqRXuFNIG1z/OJC92pVFvSw29Dhwd9pHhnpLheRFLnSz
+	 ozeeX3Afh7bBfH+jcCpNTX31ro4JTOs57H3lN0YZcr36IdvbyopbXu4MT2rRAcSfvjD7l
+	 Q5/bj4wK02bnxQE6mYR5WV3+sK74sAOby0ImsG5DHSEXURYcFPpGf3VQqdhYqx+w4cVKc
+	 uoomBH6WZQUrhP6Ph2L1iEWO4/WefAcuR0UQGZ1VDYWiCRJ9nSfA33oo4mpGy6yVGS363
+	 W2Z9bPq+jmfoy8T059Kj0/ZYbl0jVHmVyUkjAmA21Z6G0cIhhuFej/gxrZ4+C2AigGA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798615169;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=3sTzrsXmJV+gJvYECOQDvGHGn9pnKOqf2R6O9vpbSyE=;
-	b=QvUIDede3ximjmmsWiYF10Amv8TSmYu3erHOs3wmkHViVpvB56MW1AcJWz66oxxzORHb
-	 b50Q0yWQWwegvhH1F9LyBJI85pni85/429+r2yyEbSSyAxaP8U0yFXo01L+pVJKzPRECl
-	 tygCEXmWFB8tKVaYKZwxJYyTOgS0SjTxfSAASSlZdfJqd4fbz/yxd+r1LhV1q7RCPVtVI
-	 Mx2WDYfvomhZpa2Vlyb7j+ln1byWSRNyMwydLDpzx0JJtMh0lNocvHz/hF6P/xarO5VVX
-	 Z590ztrKU0FA2l0keSU29z18aMumvC+KW6JY3hx9YA+L+yhEGzGrt38TkRs7BhH6Dkw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b="YZu/nbri";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.64
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013064.outbound.protection.outlook.com [40.107.162.64])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=YSd/dLjM1AamiVXdgFvq9DWzrmAnhmkTwJJgXpOhW/A=;
+	b=HfdVQA3K25YOgLkqVaKOU6XRf/u/Wj5ERXtyEJiYebQkiiPfSmog9wpRCB5LMTy9oFD4
+	 OFZur2Q8jsUWiw/p8gUtQ+mf0/Fn4WsKtj2DWfmHRcVMsGOodK3FRccXuSvbduMPMCrQa
+	 9b+XpIoDreSbNc/K06VcJJ4gEg1yPmGBO4V2fyFWDgTQyt+92TdcyDIlWCk3Lw42rJmyo
+	 Zu2PfHmTv23c1qKawAs8Rx2FeMnbxkcZGRsu8KrixDG6WA03GA8Jq1ajDIiXTm68HAgrL
+	 8KqaJXeupdxVPMYhH8TJPw5zXciUr9dsdiLFGicDC/RyIq+IE/Xvpx1FtK7NsHelNJQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=sifive.com;
+	spf=pass smtp.mailfrom=sifive.com;
+	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=amzLrndR;
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF710606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6557C606A31F
 	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 07:19:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF710606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6557C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sifive.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sifive.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=YZu/nbri
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=I6Gh9XgzqDcAnNXswBuFReTjUqzlonJEniaU4oSSoUTXbKmauxfYZm+DbM86B7c7M3cqZUx0J8NQ/Zg8KCkM8rhyQbPTHbejI8Nibk0TKMiTIU7luEVnFWSPoYOKEpO4gQ0qDafhNRD8vuWZa1i8KLenXZyuVLl2LjXCm1Zt7YoWyyg99fTIrTDV3+FX2Bn8FnvX6bk5OUR9pUrb9hImazRl7jeZM8e8mX4TzUiBiDy3irR6ucLRTCsVjWucMjcigdI756Yx3I0qtJ5NTJ+HAHi7CEMZJvuunNEXM9HI38It5flSTbaWb1KL071N9zPnt8oLhXd1fQowsI9SkSr6bg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=3sTzrsXmJV+gJvYECOQDvGHGn9pnKOqf2R6O9vpbSyE=;
- b=lpyouCNhoZnC7uuCseZ1gZGr8ArdAI0DdcMQ/VAKfmZWkejxdHaCfjp7VpwuLZWXW31SoGkJwU1PU90XTqZH0wimLi4K5pB432Lidl1mz6S45vcjqgFS5r85gnaphZRPfq1I2hWm/wuEAb/UM/wRlDSNYyF0kfQ3H9L1pwwec/LZkFAsH+o8/fbgipSTm0W63sgQp5eFJesAtMSfQf5X94T/Trhuiy+X9O0fFgJ8Qw8x7zOTAWAwutqdaM0AXLDfCRi8QM18zrqHRcf6CL5cG6ecgHyRpXHQ+BVQtF9pVFgDt3NkeTwHZG66G7ddEEOLV3AqNKfHoZhb8G50Edizsg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3sTzrsXmJV+gJvYECOQDvGHGn9pnKOqf2R6O9vpbSyE=;
- b=YZu/nbri8DuDyf65v9oe1POKDpUuWWLxx+T1SlhctXEXSQLeSbNdpc2qNg0l834+8egS0udJNfsmzlsFpjsNvZXh+M7qfct7aoO9KvKP7yUGbwjLDkGw/PWZz/FM0JKb+vC7VaHSUE9jXbMBQoC85JIqU2V1w8Zioxez9THysRuGGudoTAg+ogMRtY6cJK3wXvhwGz96N6yiUmZXKMKPK6i1/WFcE50FWWCMJNLnFEpeLrjhewz5OFmr8sXqRqkMWh+dbpZqjdvuvTlVyiM9q21eE5Dlz2jPhlr53aDLWq4OoL7oxgpO/w9fH77WFEn6WaCaawRzX/8fJIRFpjI6yA==
-Received: from PAXPR04MB9350.eurprd04.prod.outlook.com (2603:10a6:102:2b7::10)
- by PAXPR04MB9470.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 30 Dec
- 2026 07:19:23 +0000
-Received: from PAXPR04MB9350.eurprd04.prod.outlook.com
- ([fe80::32e5:5c18:c725:c52]) by PAXPR04MB9350.eurprd04.prod.outlook.com
- ([fe80::32e5:5c18:c725:c52%4]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
- 07:19:23 +0000
-From: Lakshay Piplani <lakshay.piplani@nxp.com>
-To: Sam Agazaryan <samagazaryan@google.com>
-CC: Alexandre Belloni <alexandre.belloni@bootlin.com>, Frank Li
-	<frank.li@nxp.com>, Bart Van Assche <bvanassche@acm.org>,
-	"linux-i3c@lists.infradead.org" <linux-i3c@lists.infradead.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: RE: [EXT] Re: [PATCH 2/2] i3c: master: Guard against NULL cur_master
- in sysfs
-Thread-Topic: [EXT] Re: [PATCH 2/2] i3c: master: Guard against NULL cur_master
- in sysfs
-Thread-Index: AQHdk2huUg/wOxpcFUWU9DchlIL6Ebd0kDqAgACkN5A=
-Date: Wed, 30 Dec 2026 07:19:23 +0000
-Message-ID:
- <PAXPR04MB9350427B1AE80273B1DC253CFB20A@PAXPR04MB9350.eurprd04.prod.outlook.com>
-References: <20261221204400.3701054-1-samagazaryan@google.com>
- <20261221204400.3701054-3-samagazaryan@google.com>
- <AS4PR04MB93628A4762726CC1C8E7E664FB26A@AS4PR04MB9362.eurprd04.prod.outlook.com>
- <20261229212819.1448882-1-samagazaryan@google.com>
-In-Reply-To: <20261229212819.1448882-1-samagazaryan@google.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
- MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_Enabled=True;MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_SiteId=686ea1d3-bc2b-4c6f-a92c-d99c5c301635;MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_SetDate=2026-12-30T07:18:04.0000000Z;MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_Name=NXP
- Public;MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_ContentBits=3;MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_Method=Privileged
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-traffictypediagnostic: PAXPR04MB9350:EE_|PAXPR04MB9470:EE_
-x-ms-publictraffictype: Email
-client-request-id: 28bc2187-92ee-4b08-9c37-746e2ddccdf3
-request-id: 9e2acf6c-5bb4-4e8b-bfb4-08df66453afc
-x-ms-office365-filtering-correlation-id: 9e2acf6c-5bb4-4e8b-bfb4-08df66453afc
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|19092799006|261223233116899003|22082099003|18002099003|38070700021|10067099003|261022105027099003|261028144727099003|261026140227099003|261021121427099003|261102123227099003|6133799003|11063799006|4143699003|56012099006;
-x-microsoft-antispam-message-info:
- dJe5nOXGTOgMqQbpjA4e8ayI5Og92Q3SBahkrKsl56ODW2YHFv52Q7JshjS/pFcUKtLQDkgO66O2Lr3is99w+PgefaAt9F4/0Z+Sg/JfSuw2qCF5GsP9K+LWhYqnFRUc9uXu5YAn0HitKvtb0gwFcNNAKV94QENvBzpkBvHF36iTlGhX2KRPsLRAX1sOcp6jUJRWs36vpUOvQO/r51WdcmUYuBxkDjrdxOb6+xqGCWmyUwPSZWVt/nc5vc6WmFfFPNXZg9uDPof/sxJZlCwlPNi8ZyGLMz7nNMK8UDxKDbI8ff0TX+Us8SmynyUcfNHy0HqCyumfAWOC7KBTCI3+cuxifnR6+GeT4jEe3rHgzLzVxDPLC74BSFPyc19EmJ+FQnAkDUgE+p84MLXSh6+vd8H93YzDsSnB7R0eRcG6/GsKeE/E59Q6V6AZ3xrUYigbHZBQFM+NVPe0xkOiZSH7yahawI93x3Ar+0xiXcYdK502RIByqQhy9O2HWKYJMH0v1a8YU/egijcxdPnWaR2WMrkgINHpFO4Se6J7PcvcuJg2cRJjxOXARFj4GYQDVeS6a7B8KjawsJNu3p0a/5DfqZt1bzUqBJN6uO4aplgDU5iDBPWb65SQ3WkMSUQK2bOHOBY/MNhguItSqH9q0pPwGoyuiq/d+zd9Et7UtxpNYF/2xUsNYo5SCM7pH9+8KLkTD/Vtkwg+apcHhdFSs/96SA==
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(19092799006)(261223233116899003)(22082099003)(18002099003)(38070700021)(10067099003)(261022105027099003)(261028144727099003)(261026140227099003)(261021121427099003)(261102123227099003)(6133799003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?WDW1J+/ork8WDu2LUmOKyl1hRB+g4kpsBSmQfu+vaEpRp71tmD5F0/zNI+aS?=
- =?us-ascii?Q?CQb+hPcEA/I4EC65AbZWevfs+d6DP/MXJ8dvh9GumtpdCHY7PmlzvPItKt2f?=
- =?us-ascii?Q?pSA2Wom4I/aCyK8oElvuRNGIx2MxHUFEjCItuRGC/WwjJGZcLJNwobhhq38s?=
- =?us-ascii?Q?qtWlw47QdA0RO49+FXExlBCqsR26k8HCRiEx4k2QwWmCHy8P1Lz+uAN/2wj6?=
- =?us-ascii?Q?pj88295cYeuLJD6A1TDSUtmvl3obkQql9KbI+hm1+GH6Lh8XbnGW1I2qDM+l?=
- =?us-ascii?Q?FUoNH63SDKI4o99gmgN3O8cvYnurmr2PpizfIMnynH63fZWa0ec4HGkJtP91?=
- =?us-ascii?Q?6ROL5isinP08m2axSAaFENNjA9L6BeqwEUFVrLBA5/SSxskmJMPTFuxAYxPG?=
- =?us-ascii?Q?3p25Yw4HJrfJlv2GZ18c9K/HDsOw41kOg7WFIrcgKQyxu7oPCHBA/3pvMKxN?=
- =?us-ascii?Q?P0NNPk6xLVALoZYqiBMGtDEGSKSmELHfDmEMJTdtYJsLPxc8td5rHFBRKYCg?=
- =?us-ascii?Q?aCI8Q2U9BHoiJsSSJQtADyzXqJEJiS/GS35l0NJzzPHuiGPPzuktBx9zmXA3?=
- =?us-ascii?Q?LUThYMIfW6FroGaIl01vipNnSEKONWsOR0AX4KK1Cz7ZEOACzsQkFOZkP8I6?=
- =?us-ascii?Q?JiXcSV+RMBWIOyPLSad4y13wj/vtY1oJSpTaOTC2Tn6Cf3y3Hvm5+RFXo0FQ?=
- =?us-ascii?Q?6/DpmItbTRhTVUaUMpQMI0SZjM69rFeHw9Rb8/zcr6cfZOrDcbz46vmdXuq0?=
- =?us-ascii?Q?9kvzZZILg85JMs9XgA0ZIB3C9Ao2ncxH6DaogGeu1FRjL3GQCqXaXJpp/KAT?=
- =?us-ascii?Q?cVre8bxvnF0BjEejw8rlhqP2A+/QJESx73ulImZQU2YDDRtxvZZZJg/JO9D0?=
- =?us-ascii?Q?4cWkSW9U1U+tPktlXYYBbKSZC8NMG1wdtDwkTgRWx3iH96VPkUI+CnwpLJkj?=
- =?us-ascii?Q?4eIAUb7g33WcskBDTCRRr17kIkWTWsk06CxmfrtQJXpoOQ6eeRuRcM+4ETh8?=
- =?us-ascii?Q?t6+7N8kaTTYz1z/ATKXLVcp/uFcmNf+DPELs6mBVGSoF8k7RPQ+4xtiHm5dw?=
- =?us-ascii?Q?RHHHHE5Z5Hxf+c3W2+tt2g9CUA9ca3Emk8UFwDgv3pr9IzfcBNBB6UnUFEDn?=
- =?us-ascii?Q?ZY4OqeYlsMjXffNaAiDsT6v9Pm8u5d4pxP9uNgsqtwzX62coyKH278qtCbMo?=
- =?us-ascii?Q?MnykG5HG2sAR6nmBul6sO7BN+y9QErVEwVt5cSytCQ8X58ygmsgmZYzZrn5B?=
- =?us-ascii?Q?vjpdVTGQaO6Gdvm4d/JEj0vRrTfb7+WDQhpSqcMXI+5uliiigJfxQIeqqEN9?=
- =?us-ascii?Q?sPBHw8Hn/ZWQj05Wob5gw9h8UNloUhSjGoMfSwmMDMXA2srnVuXZFmIjff3q?=
- =?us-ascii?Q?ImbvrO1eI3X4NBU94OQF3iL7jnEFgugWXj4JXcCSf+DqQezIsOFoNDemNV1g?=
- =?us-ascii?Q?luJWOYbwFd3IzitXj3IGCuGazZIwH11rQ8+q3ieFS1Z5YrZ3DoT7lsQkYuM8?=
- =?us-ascii?Q?Zb1KZwVkE6/O0FG7PlP8uY3FlVQ8kRg4BFhPO9mRmMFXJkA1lK0sc88aKlS7?=
- =?us-ascii?Q?8siGWQmdDNzpW7b17p6jXHXszedJgbj1j/3rylS/AWbRWGd77DTTMbSVCkgI?=
- =?us-ascii?Q?ATHVtYUhUecDMGo4PE88Zw5eK332zQJiwcj0UYR96ZLrWoFf+3bITqY3ZwoP?=
- =?us-ascii?Q?t02xg/LQHDwNolpmMTJTnvzQvw924xZ+/4u8mioZepXHxIQD288CqTj1Bfq1?=
- =?us-ascii?Q?/u6iNJjDQQ=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=amzLrndR
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce4b5e2cbadso343725a12.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 23:19:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=sifive.com; s=google; t=1798615168; x=1799219968; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YSd/dLjM1AamiVXdgFvq9DWzrmAnhmkTwJJgXpOhW/A=;
+        b=amzLrndRT8oFmykz/wrfGqgc/zKIFFNmSnM90C4lpcS/IM7mBqb1dCKIWoBAxIzOdV
+         6A9VjB6wCxyH3faPy/BC/3FJdYrTYfAzZGLLrC3LyaTx+g8bghJT+jCcbdqbCMwxaY01
+         4szxwR4NI1ROn5bZvEXTolyP+4I5uiZEwsSGDKSezxGjb/CJF7RkBvpxMWQfL3MmS9io
+         RXK5aKlccwWZ78lkRX6rtpayh8GwB4lkOdl3MctYoU20RthcIuA5grtoI7lR3XCveARK
+         jrmF111nxp81CrJ+Nm+9rXpYj6XoYTlUST1IeI5+olBwbB9hRIuY1/YBKdLFXXHVkx/H
+         6Aww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798615168; x=1799219968;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=YSd/dLjM1AamiVXdgFvq9DWzrmAnhmkTwJJgXpOhW/A=;
+        b=iWNI8uzFbSz7kLxzF/ypAzHF2Le2NiXeXAloyZ1W+vRp4MG1HDfx+DYGx/Blkyu8CG
+         dps+fKCHD+Q71Xdj7d1ILdgY2t+geUjgUr0lfchKOlyNlBLkQOG7SrSJgBcGkP3tbewD
+         k6m2K1Qt8ny2/rEkzfJx81JOwwhP6xYa3ZDBFPuN9aeS0v7l2907l5Ow/16iRyHENGPt
+         SVHUDzstCYdj5fp06FtJWQSDrG556RQ1qs9Bfku3R644ywcF/CVdargCnm1g+sGRBeg5
+         gyfyW2YkGIj0srLlSGfBc1lm7ttnV/3Jf9ezzKpOnCTNa6r6R48xDz+MQjtP55VvQpQR
+         VaUw==
+X-Forwarded-Encrypted: i=1; AL+hErGgIOGekm+x3cRBdnS5EhtHntN8kajKiWPgyISMT9OxI5ZJGbTVqOw0istYc8Lku61bvWfo8bqFoft7cSY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG/O0F9Bp3qcyhxpcGOzqyY0kdZvW/54DjqIKetfIREhqAiCm+X
+	7Ff9fQfdkUIesuLp2RtWo7E3jrPBsUB+OwRSUiBd8jn2SJ1KQ8ElaqPHKOrjBrrJVNE=
+X-Gm-Gg: AZFdTZewEbqotE1R8ujsFRSM/yO0etJ+VyJ/ZAUM9ZScru8SZ+L6QUpLzXfF7+eCiHm
+	ba/KOWffQkfs1ppNnpRuy2tCARAQmSa+plbtWq048IP1E2N9XeTSay4rMoR2qzzpHSv1S4Qcr6M
+	zybgMjsJzkzuHOjrXWUOB2I5tD8V135XnDkC01NrGS0TJIRHwVt1irQgGzVK4CZngM23+Y6MKos
+	4bPgsrcBpP+LYBzVsOqbT7WpYcubqHLyL1pfSild4DOWuAFMCu9/45MnXq/mesuO/+dOyqKrT96
+	fUP554stYl737HGnI0eUzJBhz8ngiNfZKehfhQezAvGkBmQypTSDdq1LVUrS3nHbvBsU1SK5t9d
+	FUTFdQo0R8Jj15Q+odW6WN1/4p+zr0AbrCk5NYxcpsgJn0Ml3FG9LWcfVWPZw1ZJ2spPfkThFSP
+	Z+8bMG2a7b0YLiVoxDap5Cy4zdHjmyX+0hwQgP3yL/G3X/E979E2grk4U6QlYyTmqdwY0OBeKly
+	/tR5Z60nc/vsfaQJchX0JYzROOFP1dScoOxqspRUUZEq0pxWB+XOOeRNLaTPrc2gnYBjMjrBnY3
+	cfuoO/0rRzG/+TwiDV4RGezYeWB0YqhnGwWuGFQpqx4RmNSc
+X-Received: by 2002:a17:90b:17c2:b0:3bb:818d:35e8 with SMTP id 98e67ed59e1d1-3bbbb7c763bmr19037969a91.35.1798615167442;
+        Tue, 29 Dec 2026 23:19:27 -0800 (PST)
+Received: from plin-1878 ([136.226.240.189])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6df083f4sm29031569a91.0.2026.12.29.23.19.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 23:19:27 -0800 (PST)
+Date: Wed, 30 Dec 2026 15:19:20 +0800
+From: Yu-Chien Peter Lin <peter.lin@sifive.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, pjw@kernel.org, samuel.holland@sifive.com,
+	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
+	jim.shu@sifive.com, zong.li@sifive.com, greentime.hu@sifive.com,
+	robin.randhawa@sifive.com, raymond.mao@riscstar.com,
+	anup@brainfault.org
+Subject: Re: [PATCH] dt-bindings: access-controllers: Add SiFive WorldGuard
+ Checker
+Message-ID: <azSweCrK4aRwHqi3@plin-1878>
+References: <20261209104031.190581-1-peter.lin@sifive.com>
+ <20261221-crazy-raven-of-gaiety-fabd6e@quoll>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -153,42 +104,219 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB9350.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9e2acf6c-5bb4-4e8b-bfb4-08df66453afc
-X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Dec 2026 07:19:23.7955
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: rSG1+ixosOF3QZDRBMuYGyEfoIDv1JTKst0akPRsGETIsKMhksXWU8DO6WKVCyF+8bZoZo2ebj2IBOYq1833dg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR04MB9470
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261221-crazy-raven-of-gaiety-fabd6e@quoll>
 
-> Sorry I missed patch 1 of your v24 series. Yes, happy to drop the
-> current_master_show() and hotjoin_show() hunks and build the
-> hotjoin_store() locking and i3c_master_bus_init() check on top of your pa=
-tch
-> once it lands, or keep patch 1 for drivers/i3c/hub.c independent and send=
- the
-> remaining master.c hardening as a follow-up.
+Hi Krzysztof,
 
-Hi Sam,
+On Mon, Dec 21, 2026 at 11:36:54AM +0100, Krzysztof Kozlowski wrote:
+> On Wed, Dec 09, 2026 at 06:40:31PM +0800, Yu-Chien Peter Lin wrote:
+> > Add binding for the SiFive wgChecker, a programmable access controller
+> > integrated in the interconnect fabric of RISC-V Worlds-capable SoCs.
+> > 
+> > At this initial stage, the binding is designed for M-mode firmware
+> > to configure wgChecker partitions during platform initialization.
+> > Linux typically runs as an untrusted World and does not require a
+> 
+> "world", or is it some proper noun?
 
-Keeping patch 1/2 independent and sending the remaining
-hotjoin_store() locking and i3c_master_bus_init() check as a
-follow-up on top of my patch sounds good to me.
+Yes, you're right. I'll reword it to “an untrusted world” and update
+the commit message.
 
-> Have you had a chance to look at or test patch 1 on your NXP hub hardware=
-?
-> That one fixes the underlying hub.c cur_master initialization and parent-=
-bus
-> DAA use-after-free on controller->this.
+> 
+> > wgChecker driver; instead, it operates within the constraints enforced
+> > by firmware-configured partitions.
+> > 
+> > wgChecker acts as an access-controllers provider, with consumers
+> > (protected devices) referencing it via the standard access-controllers
+> > phandle to declare their access requirements.
+> 
+> Yeah, but where is the user of this binding?
 
-Yes, I've tested it on the NXP hub hardware and shared
-the results in my reply to patch 1/2.
+The user of this binding is any trusted agent authorized to configure
+wgChecker (holding the trusted WID), such as OpenSBI or a trusted S-mode
+OS.
 
-Thanks,
-Lakshay
+> 
+> > 
+> > Link: https://github.com/riscvarchive/security/blob/main/papers/worldguard%20proposal.pdf
+> > Signed-off-by: Yu-Chien Peter Lin <peter.lin@sifive.com>
+> > ---
+> > Note: This patch is split from the RISC-V Worlds and SiFive WorldGuard DT
+> > bindings series v3 [1]. It is submitted separately so that the pending
+> > RV-Worlds ISA DT bindings do not block the review and integration of this
+> > SiFive wgChecker binding.
+> > 
+> > [1] https://lore.kernel.org/linux-devicetree/20260812122131.1534906-1-peter.lin@sifive.com/
+> > ---
+> >  .../access-controllers/sifive,wgchecker2.yaml | 178 ++++++++++++++++++
+> >  1 file changed, 178 insertions(+)
+> >  create mode 100644 Documentation/devicetree/bindings/access-controllers/sifive,wgchecker2.yaml
+> > 
+> > diff --git a/Documentation/devicetree/bindings/access-controllers/sifive,wgchecker2.yaml b/Documentation/devicetree/bindings/access-controllers/sifive,wgchecker2.yaml
+> > new file mode 100644
+> > index 000000000000..a43dc737bfeb
+> > --- /dev/null
+> > +++ b/Documentation/devicetree/bindings/access-controllers/sifive,wgchecker2.yaml
+> > @@ -0,0 +1,178 @@
+> > +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> > +# Copyright (C) 2026 SiFive, Inc.
+> > +%YAML 1.2
+> > +---
+> > +$id: http://devicetree.org/schemas/access-controllers/sifive,wgchecker2.yaml#
+> > +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> > +
+> > +title: SiFive WorldGuard Checker
+> > +
+> > +maintainers:
+> > +  - Yu-Chien Peter Lin <peter.lin@sifive.com>
+> > +
+> > +description: |
+> > +  The RISC-V Worlds ISA extension defines World IDs (WIDs) as architectural
+> > +  identifiers that tag each system transaction with its originating context.
+> > +  System integrators assign WIDs to execution contexts such as privilege
+> > +  modes, trusted execution environments, or other isolation boundaries.
+> > +
+> > +  The SiFive WorldGuard Checker is a hardware firewall positioned in the
+> > +  system interconnect fabric. It supports up to 32 WIDs and inspects every
+> > +  transaction, evaluating the WID against access control policies encoded
+> > +  in checker slots for each protected resource. Transactions from
+> > +  unauthorized WIDs are blocked and reported as bus errors, interrupts, or
+> > +  both.
+> > +
+> > +  This enables spatial partitioning of memory regions and memory-mapped
+> > +  devices across execution contexts. Different address ranges can enforce
+> > +  distinct policies, allowing isolated workloads to coexist with
+> > +  hardware-enforced protection.
+> > +
+> > +  The wgChecker acts as an access-controller provider as defined in the
+> > +  access-controllers framework. Protected devices are consumers that
+> > +  declare their access policy via the access-controllers property.
+> > +
+> > +allOf:
+> > +  - $ref: /schemas/access-controllers/access-controllers.yaml#
+> > +
+> > +properties:
+> > +  compatible:
+> > +    items:
+> > +      - enum:
+> > +          - qemu,wgchecker2
+> > +      - const: sifive,wgchecker2
+> 
+> Why isn't this SoC specific? And why QEMU implementation is compatible
+> with sifive, not generic riscv one?
 
-NXP Public
+There is no generic RISC-V wgChecker spec. wgChecker is a SiFive IP
+block, so the QEMU virt implementation ("qemu,wgchecker2") falls back
+to "sifive,wgchecker2" rather than a "riscv,*" compatible.
+
+No public SoC with this IP is upstream yet, so "qemu,wgchecker2" is the
+initial concrete target [1]. Future SoCs will add
+"<vendor>,<soc>-wgchecker" ahead of "sifive,wgchecker2".
+
+> 
+> > +
+> > +  reg:
+> > +    maxItems: 1
+> > +
+> > +  interrupts:
+> > +    maxItems: 1
+> > +    description:
+> > +      Interrupt line asserted when a WID access violation is detected and
+> > +      interrupt reporting is enabled in the slot configuration (IR or IW
+> > +      bits set).
+> > +
+> > +  "#access-controller-cells":
+> > +    const: 1
+> > +    description:
+> > +      Specifies the partition identifier to reference a partition child
+> > +      node that defines the access control region, WID permissions, and
+> > +      access failure configuration. The special ID 0xFFFFFFFF indicates
+> > +      that the consumer is not associated with any partition. No partition
+> > +      applies to it and no access is granted.
+> > +
+> > +  "#address-cells":
+> > +    const: 1
+> > +
+> > +  "#size-cells":
+> > +    const: 0
+> > +
+> > +patternProperties:
+> > +  "^partition@[0-9a-f]+$":
+> > +    type: object
+> > +    additionalProperties: false
+> > +
+> > +    properties:
+> > +      reg:
+> > +        maximum: 0xFFFFFFFE
+> > +        description:
+> > +          Partition identifier. Must be unique within the wgChecker node.
+> > +          The value 0xFFFFFFFF is reserved and must not be used.
+> > +
+> > +      sifive,wg-region:
+> > +        $ref: /schemas/types.yaml#/definitions/uint32-array
+> > +        description:
+> > +          Protected memory region encoded as a base address and size.
+> 
+> Memory region of what?
+
+Will refine wording:
+System physical address range [base, base + size) of downstream
+memory or MMIO covered by this partition. ...
+
+> 
+> > +        items:
+> > +          - description: Upper 32 bits of the base address
+> > +          - description: Lower 32 bits of the base address
+> > +          - description: Upper 32 bits of the region size
+> > +          - description: Lower 32 bits of the region size
+> > +
+> > +      sifive,slot-permissions:
+> > +        $ref: /schemas/types.yaml#/definitions/uint64
+> > +        description: |
+> > +          64-bit WID permission bitmap. Each WID N uses two consecutive bits:
+> > +            - bit[2*N]  : Read  permission for WID N
+> > +            - bit[2*N+1]: Write permission for WID N
+> > +          Set bits grant access.
+> > +
+> > +      sifive,slot-config:
+> > +        $ref: /schemas/types.yaml#/definitions/uint32
+> > +        maximum: 0x1F
+> 
+> All numbers are lowercase hex
+> 
+> > +        description: |
+> > +          Access failure configuration flags for this slot:
+> > +            bit[0] (ER): report read  violations as bus errors
+> > +            bit[1] (EW): report write violations as bus errors
+> > +            bit[2] (IR): report read  violations via interrupt
+> > +            bit[3] (IW): report write violations via interrupt
+> > +            bit[4] (L) : lock this slot against further modification
+> > +          Bits[5:31] are reserved and must be zero.
+> 
+> How binding can have reserved bits? For what and why would we even want
+> to reserve something? Looks like you just put here hardware register
+> stuff.
+
+Will fix, sifive,slot-config is going to be replaced with semantic
+properties sifive,bus-error-on, sifive,interrupt-on and sifive,lock 
+in v2, e.g.:
+
+  partition-dram-0 {
+      sifive,wg-region = <0x0 0x80000000 0x0 0x40000000>;
+      sifive,read-worlds = <0 1 3>;
+      sifive,write-worlds = <0 1 3>;
+      sifive,bus-error-on = "read", "write";
+      sifive,interrupt-on = "write";
+      sifive,lock;
+  };
+
+Thanks!
+Peter Lin
+
+> 
+> Best regards,
+> Krzysztof
+> 
