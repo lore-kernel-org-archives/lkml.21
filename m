@@ -1,89 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798621900;
-	b=2qCFhM5tWZYZ2Gc0VW6IldnqtZn6RlRGMLDZf3Ui8Vcp6MaZvSzUp3oy57EvIIobkt4R
-	 IGLoejptk3rBtMXy8AjIXXAIUfh0YColGKvEp7uYric62OW9QELrExbnHge+wRxl7MhJ3
-	 c2G5C0RNUYJyjzTJYlWVecHVYVgEprYrm5aLWXaYN3D5DFS8CFPWFF2gfZTFPN+cueENs
-	 tXHUxzlKM8i8ygrmvXNrWukh2T2dTJjXGRhz1kZsiX4sPWPT5CjNLNbW6dH1dwHl66tL+
-	 mZe2Dy5tDWrYUrF4X8WlI79kZrm5cf5c8BPAVrseuW9sbRcPRcsejTyWsMFoCp03CjA==
+	t=1798621964;
+	b=FEJsVVWq6zPvt4fCi2ebeA1rsTYZR+9ZWwAOkqseJaKVDPWPt2sZeynpah6nQ3Ay7a/y
+	 NLRntREBSQvzUX7zRw7EpfsyFqyqXUb5JSd4ejGgAYuOH+VrlxngOt75G1d10anpQOUU7
+	 kUjbwyQTDrqAuLtM/oqoHEnWT1RF1r5s+X640Sxjb+Mkkev5mF2T26FXy8DNVENixiGQR
+	 XnN8s04MEDFR7jZiA3+z8rkPztY/haRyZzkpbeuK+S64mooU/huVkxt67S5Qp8mDSrgPq
+	 WTlXQ0pIE6FvzcCJKwIgeO3fszabVIrdUj+KGhtCg/on1u1PnEk3Fcsyf1g4JNdY1UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798621900;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=RHvPkeNb33w9QC4tCuUsHyLVmmkkUCG7ESK2fwnpMmw=;
-	b=XXfeFn0/AS/KWEF+uGwaR53cPnOJ0GrDVAaK8zrJ/T59oRN2P07R8jpS8ZThvKBFCWQx
-	 c48hXE5v4lPINJPYX2WGondK5tfW9++MM6x95d5HboA9i+nEDhr3iQMlHYrFHakG9ohWs
-	 HR8vZgjHJlmFLQ9ou9ZMBwa1qak+zuXf/qBnRdqdRHAMe6idmIPKjE9VdyyeNFd2fNzlv
-	 PhKoZdrqkX9lBi4E2tH3h52pwRZE7l6lASsf/re5N6jqVF1WLRzolHe+E4IKeCwzNFHvB
-	 8N+VPqzmHOl/Zb2Eh17Iks/3KNrZA1hbPaszkukpytFUbQ73gVzyR5gy3FBZ7k6iBaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798621964;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=LebSF/MjJmm0KJilqvs8QsvFIJfPuLd6n7NmafdGtP8=;
+	b=kv6jextjlnBFC6aVOmW4OfoyLWfmwlWOrETnwviK384eyzHQdxrWk1CR0qTPSW4PsH1p
+	 GghwddV/hoC4XoQwqTvO3WXje/OsoDAQ9SbbETBPhqZkC2GVWR1CXu+lpQJpKrrEPXTCX
+	 xMRg+N0iBnW6tmpB/TrszsvOs6duEZ1zZ6fLlQnpqK+HjcWCRKcCdTTl/IXK4b/P0o/4H
+	 hPh9T8FJbme4ctyahjGdy5B9CP+kFgqn6aZuDQhnpku4B8ottTIheVExf8TPsonWJOvld
+	 fHErfHnvDZ7SBnZEO35dJYq3zG5u9xBtsslZe3L3VIU088ZY3Inzqa0350fXTAgWt5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=MNmzh1wC;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AeSzCaCc;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE4E1606A335
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 09:11:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE4E1606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C0F2606A686;
+	Wed, 30 Dec 2026 09:12:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C0F2606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=MNmzh1wC
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bdb24bdafbso49347575e9.0
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 01:11:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1798621898; x=1799226698; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RHvPkeNb33w9QC4tCuUsHyLVmmkkUCG7ESK2fwnpMmw=;
-        b=MNmzh1wCfOV2mXFUeyzPhCc9LEQqQLdYrdr4M1darhw8LPEHKvhtgbtQCrsbukWKQE
-         3MeKmOpikIVAGZItHU8y66DlHeTYuryhNemnKVAGlMOD4AS4v3Yg92aMeUP6KiJDh76o
-         135/a6IarF2T7BNHE0T5YM34qjM32suIx6GGis6mHBJX9/mUOF8U0cxXzY2xbOit4onu
-         4k7OFXMmtDRcxWxAQL3zg4b6VvrfyodlUZa9hwqestYrJjLzikzT70UeUU6Jhxban4U4
-         8VdbUqj/lU+bz+f0GLoeipHxcb01qEkIBbsYKAzg+f4iNj41ep+eYmgnNTkd6ScXtqw1
-         Owag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798621898; x=1799226698;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RHvPkeNb33w9QC4tCuUsHyLVmmkkUCG7ESK2fwnpMmw=;
-        b=SSXGpNO3VuFy55OgZzzENpXdPHTTjhad66oEyPN/5+ouR0VQGPGpGIJC7afteWVzjq
-         CfaS88CHelyw83Ec/2u+1mFikV8F2EkGIA9bbK4D0X5FePXJzJ4VST2mhhGR8tLDpMdc
-         6FVEEo+ulB2/+m294I76csiUX1iDHfQm7Amt+tcgkDmk7DPAh4FW/H7NbWxFjV9Rm0IA
-         Nnvs20ZWJ71TFiZp6BhGtP0qPRzdQnYKEw61P4letFvp2V5Tiu3rLQoTZXbXFzGwe7Nz
-         zClsLYFVzVGhe2CEvqAt+8L6tyqoNmySfv6vx++p/wv++MAZ2vRutHRKNutYnOxFCoE6
-         RYlA==
-X-Forwarded-Encrypted: i=1; AL+hErGw4dUC1s7BINFKw1IvE0tl9i61kxiFm7GlQcq0La8/8uNhnDEDbIhSym5WHZzgRiFPpBhbY8IdGf6vE5w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHEd74L9ituy9eHu67V8c0PVSJxiDsbSXceaaggT8w/TUte0Cmv
-	N3EWx7NIOrYlfcAPiYLl4lq4tFJgPGiL6LJjbd9a0dKwF/odMmQ6VXCy5cgsXf2zrSk=
-X-Gm-Gg: AZFdTZfC+hhjgS9/PUPIaGBT0VotYdZ4su+53yT/77qRYLKA+1TMnjWS2vIj+x2QjGp
-	SSsnEK7uZEShb0/0BfWp1eACmzg1/biz0Qe+Z7nOnVvG+pSaNJqytVZAXc+pwyEDPrN5EWKsEnQ
-	i6pyWku+9lduOFkFGVa6sG3vI4oC5irly6Mqlm97DvkoDaMcEHRbnwB9peSPNsxiulx4qttQ3ze
-	oLWvQ8XibBNqOcDaKazaf13hsxS3He/w1nQ4VlMuoxaNHDJXYlfeMRxi+oaMO3dQl1j+wdgATUn
-	q+TbbUqdyynLAhMO1DD2Z/t9GIqmIaNaFU1K0LPtHQPf7uW2uPGpoMuQ3tIRGThRmKc5UFEujpb
-	siTp8YiDNXQFsRE8Cp7K3UmenHCaU/V/xYwfU47mAB6hJFxy//jm5w072b/zBq8M3H5UWjcvXD3
-	ofztRv+ZpWgymfVDJl0H9xbKPOEHIUUmv8/C8HMZB32nDFuFylAPJZmM+xrvj3bUt3Dpu/kLd+/
-	nJMcmTN8Kd2wllHSR1t38wbp6UlF4oGlDk+mNCnzLMNIKnKq2CBFwJ2+y3DKAhQKZ3g6ZAvKLQ3
-	u5G4RSrIWEbj1mKjsmAFAk4nrjDzqb6TPvqRe8GQrBuHuwhzADDfeZjqaQsfZdxQGx8D6oIz5Na
-	ATZj4G5eNwcgukWY1Qwx47ukm7GzWPwFpFtXjsAdMDvaSsZdlVAqA
-X-Received: by 2002:a05:600c:3b83:b0:4bd:bae4:b9c5 with SMTP id 5b1f17b1804b1-4bdcf85bb9bmr350524315e9.4.1798621897882;
-        Wed, 30 Dec 2026 01:11:37 -0800 (PST)
-Received: from [192.168.1.5] ([223.64.40.14])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbf8da3b87sm36162127a91.6.2026.12.30.01.11.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 30 Dec 2026 01:11:36 -0800 (PST)
-Message-ID: <62f4ec6a-af36-4b75-9080-cdd102f97b65@clyso.com>
-Date: Wed, 30 Dec 2026 10:09:17 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=AeSzCaCc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=LebSF/MjJmm0KJilqvs8QsvFIJfPuLd6n7NmafdGtP8=;
+	b=AeSzCaCcZQHnz3KAOrbJwfkX1MsmzlpJHtP8FHxeR3haO/O9aaQF4CEFrVq/Vv
+	OWbJarnbTsd5X02Tp5oBkvdZQQ0D1gA7UulrIm5fOxfM/ZICYtf1Mvod/I8Zy3ym
+	A9Zb3xV6yXEdIFDhra/fEEqO87XcIY7j3CbX49BAfsXKs=
+Received: from NUCI9.lan (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3fx27yjRrNiuFSg--.50623S3;
+	Wed, 30 Dec 2026 17:11:25 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: broonie@kernel.org
+Cc: david.rhodes@cirrus.com, rf@opensource.cirrus.com, lgirdwood@gmail.com,
+ perex@perex.cz, tiwai@suse.com, patches@opensource.cirrus.com,
+ linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ alsa-devel@alsa-project.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, rriveram@opensource.cirrus.com,
+ yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
+ srini@kernel.org, i@seaslug.moe, j@metarealtyinc.ca,
+ gregkh@linuxfoundation.org, arpith99@gmail.com, hverkuil+cisco@kernel.org,
+ sakari.ailus@linux.intel.com
+Subject:
+ [PATCH v4 1/1] ASoC: cs35l45: fix DSP boot sequence after firmware download
+Date: Wed, 30 Dec 2026 17:11:24 +0800
+Message-ID: <179862188434.18100.6672584968352823226@163.com>
+In-Reply-To: <179862188331.18100.14129856246413087224@163.com>
+References: <179862188331.18100.14129856246413087224@163.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,78 +71,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ceph: don't treat every LSM as one that uses security
- xattrs
-To: Paul Moore <paul@paul-moore.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
- Viacheslav Dubeyko <slava@dubeyko.com>, =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?=
- <mic@digikod.net>, =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
- ceph-devel@vger.kernel.org, linux-security-module@vger.kernel.org,
- linux-kernel@vger.kernel.org, Zhipeng Li <qiuxinyidian@gmail.com>
-References: <20261230-ceph-security-xattr-wanted-v1-1-f121a04a4e47@clyso.com>
- <CAHC9VhRv5pAdNWCh2jk4jQozA8tWWyUW5K6ea_MEvKCRR8HMPQ@mail.gmail.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <CAHC9VhRv5pAdNWCh2jk4jQozA8tWWyUW5K6ea_MEvKCRR8HMPQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:_____wD3fx27yjRrNiuFSg--.50623S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGrykGr45GrWrZw13tF1UWrg_yoWrtFWfpF
+	sxZayDKrn3Xw13AF1rtr4kW3WSvryIvF4rGr12yw1kJrnrtr18JF10yF1UKFn7WrW0kFya
+	9F47W3yfGryYqrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jS6wZUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7B3JzWs0yr2ByQAA3V
 
-Hi Paul,
+The protection DSP firmware is downloaded asynchronously by wm_adsp.
+PRE_PMU only queues the download work, and POST_PMU can run before the
+download has completed. It also starts the core without resetting it and
+without setting PM_REMAP. On the Lenovo Legion Y700 (SM8250), with two
+CS35L45 amplifiers, this leaves the DSP running from ROM: the first
+playback after boot fails with "Failed to set mailbox cmd 2 (status 1)"
+and the POST_PMU event fails with -42 (both amplifiers).
 
- > Aside from the fact that there are other LSMs beyond SELinux and Smack
- > that rely on xattrs, we try very hard to abstract away individual LSM
- > details in the LSM framework, and I'm not sure this is a case where we
- > want to add an exception.  I'd much rather see us add a LSM API to ask
- > the framework if there are any LSMs that are enabled which use xattrs,
- > something like the following:
- >
- >  bool security_inode_xattrs_used(void)
- >  {
- >    return (blob_sizes.lbs_xattr_count > 0);
- >  }
+Move the boot sequence into a wm_adsp pre_run callback. wm_adsp_run()
+already flushes the download work, and cs_dsp_run() only calls pre_run
+when cs_dsp.booted is set, under pwr_lock. The callback sets MEM_RDY,
+asserts CORE_SOFT_RESET and sets PM_REMAP in CCM_CORE_CONTROL, returning
+any regmap error before cs_dsp starts the core. The vendor driver uses
+this sequence for the same firmware.
 
-Agreed, ceph should not know the names of LSMs. I'll move this into the
-LSM framework in v2.
+Tested on the Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC) with Linux
+7.3.11 and the corresponding board support: both CS35L45 amplifiers load
+their protection firmware and playback works. Only the Y700 was tested;
+other CS35L45 boards were not available for regression testing.
 
-I don't think lbs_xattr_count is the right thing to test, though. It
-counts the xattrs that LSMs may add when an inode is created, and EVM and
-the BPF LSM set it too. EVM is LSM_ORDER_LAST, so with CONFIG_EVM=y it is
-set whatever "lsm=" says. Booting a 7.4-rc2 based kernel that has
-CONFIG_EVM=y with lsm.debug gives:
+Fixes: 74b14e2850a3 ("ASoC: cs35l45: DSP Support")
+Signed-off-by: River Zhou <riverzhou2000@163.com>
+---
+ sound/soc/codecs/cs35l45-tables.c |  2 ++
+ sound/soc/codecs/cs35l45.c        | 23 ++++++++++++++++++++---
+ sound/soc/codecs/cs35l45.h        |  1 +
+ 3 files changed, 23 insertions(+), 3 deletions(-)
 
-   lsm=            blob(xattr) count
-   capability      1
-   landlock        1
-   bpf             9
-   selinux         9
+diff --git a/sound/soc/codecs/cs35l45-tables.c b/sound/soc/codecs/cs35l45-tab=
+les.c
+index 6a42b52..e8a2473 100644
+--- a/sound/soc/codecs/cs35l45-tables.c
++++ b/sound/soc/codecs/cs35l45-tables.c
+@@ -248,6 +248,7 @@ static bool cs35l45_readable_reg(struct device *dev, unsi=
+gned int reg)
+ 	case CS35L45_DSP1_SCRATCH2:
+ 	case CS35L45_DSP1_SCRATCH3:
+ 	case CS35L45_DSP1_SCRATCH4:
++	case CS35L45_DSP1_CORE_SOFT_RESET:
+ 	case CS35L45_DSP1_CCM_CORE_CONTROL:
+ 	case CS35L45_DSP1_XMEM_PACK_0 ... CS35L45_DSP1_XMEM_PACK_4607:
+ 	case CS35L45_DSP1_XMEM_UNPACK32_0 ... CS35L45_DSP1_XMEM_UNPACK32_3071:
+@@ -285,6 +286,7 @@ static bool cs35l45_volatile_reg(struct device *dev, unsi=
+gned int reg)
+ 	case CS35L45_DSP1_SCRATCH2:
+ 	case CS35L45_DSP1_SCRATCH3:
+ 	case CS35L45_DSP1_SCRATCH4:
++	case CS35L45_DSP1_CORE_SOFT_RESET:
+ 	case CS35L45_DSP1_CCM_CORE_CONTROL:
+ 	case CS35L45_DSP1_XMEM_PACK_0 ... CS35L45_DSP1_XMEM_PACK_4607:
+ 	case CS35L45_DSP1_XMEM_UNPACK32_0 ... CS35L45_DSP1_XMEM_UNPACK32_3071:
+diff --git a/sound/soc/codecs/cs35l45.c b/sound/soc/codecs/cs35l45.c
+index 95763e1..3bec69a 100644
+--- a/sound/soc/codecs/cs35l45.c
++++ b/sound/soc/codecs/cs35l45.c
+@@ -113,6 +113,25 @@ static int cs35l45_global_en_ev(struct snd_soc_dapm_widg=
+et *w,
+ 	return 0;
+ }
+=20
++static int cs35l45_dsp_pre_run(struct wm_adsp *dsp)
++{
++	struct cs35l45_private *cs35l45 =3D
++		container_of(dsp, struct cs35l45_private, dsp);
++	int ret;
++
++	ret =3D regmap_set_bits(cs35l45->regmap, CS35L45_PWRMGT_CTL,
++			      CS35L45_MEM_RDY_MASK);
++	if (ret)
++		return ret;
++
++	ret =3D regmap_write(cs35l45->regmap, CS35L45_DSP1_CORE_SOFT_RESET, 1);
++	if (ret)
++		return ret;
++
++	return regmap_write(cs35l45->regmap, CS35L45_DSP1_CCM_CORE_CONTROL,
++			    CS35L45_CCM_PM_REMAP_MASK);
++}
++
+ static int cs35l45_dsp_preload_ev(struct snd_soc_dapm_widget *w,
+ 				  struct snd_kcontrol *kcontrol, int event)
+ {
+@@ -130,9 +149,6 @@ static int cs35l45_dsp_preload_ev(struct snd_soc_dapm_wid=
+get *w,
+ 		if (cs35l45->dsp.cs_dsp.running)
+ 			return 0;
+=20
+-		regmap_set_bits(cs35l45->regmap, CS35L45_PWRMGT_CTL,
+-				   CS35L45_MEM_RDY_MASK);
+-
+ 		return wm_adsp_event(w, kcontrol, event);
+ 	case SND_SOC_DAPM_PRE_PMD:
+ 		if (cs35l45->dsp.preloaded)
+@@ -2237,6 +2253,7 @@ static int cs35l45_dsp_init(struct cs35l45_private *cs3=
+5l45)
+ 	dsp->cs_dsp.mem =3D cs35l45_dsp1_regions;
+ 	dsp->cs_dsp.num_mems =3D ARRAY_SIZE(cs35l45_dsp1_regions);
+ 	dsp->cs_dsp.lock_regions =3D 0xFFFFFFFF;
++	dsp->pre_run =3D cs35l45_dsp_pre_run;
+=20
+ 	ret =3D wm_halo_init(dsp);
+=20
+diff --git a/sound/soc/codecs/cs35l45.h b/sound/soc/codecs/cs35l45.h
+index 52e87ad..2d3c1b5 100644
+--- a/sound/soc/codecs/cs35l45.h
++++ b/sound/soc/codecs/cs35l45.h
+@@ -169,6 +169,7 @@
+ #define CS35L45_DSP1_SCRATCH2			0x02B805C8
+ #define CS35L45_DSP1_SCRATCH3			0x02B805D0
+ #define CS35L45_DSP1_SCRATCH4			0x02B805D8
++#define CS35L45_DSP1_CORE_SOFT_RESET		0x02B80010
+ #define CS35L45_DSP1_CCM_CORE_CONTROL		0x02BC1000
+ #define CS35L45_DSP1_YMEM_PACK_0		0x02C00000
+ #define CS35L45_DSP1_YMEM_PACK_1532		0x02C017F0
+--=20
+2.43.0
 
-So the helper would always return true on such a kernel, and "ls -l"
-would stay as slow as it is now.
-
-What ceph needs to know is narrower: does an enabled LSM read an xattr of
-the inode in d_instantiate()? Ceph calls d_splice_alias() while it handles
-an MDS reply, and a getxattr that has to ask the MDS from there deadlocks.
-LSMs that read xattrs at other times are not a problem.
-
-In the tree only SELinux and Smack do that. EVM has no d_instantiate hook.
-The BPF LSM registers every hook, so looking for a registered hook would
-not work either, but its d_instantiate hook is not sleepable and
-bpf_get_dentry_xattr() is KF_SLEEPABLE, so a BPF program can't read an
-xattr there.
-
-Would a flag that the LSM sets itself be OK for you? For example:
-
-   /* the LSM reads inode xattrs in its d_instantiate hook */
-   #define LSM_FLAG_INSTANTIATE_XATTR	BIT(2)
-
-set in DEFINE_LSM() of SELinux and Smack, collected from the enabled LSMs
-at boot, and
-
-   bool security_d_instantiate_xattr(void);
-
-for the filesystems. I'm open to other names, or to another place for the
-flag.
-
-Thanks,
-Xiubo
