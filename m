@@ -1,57 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798644956;
-	b=zaykvr/QjhoL1qEoLmSArqGqw/OLISYXXYXlM6PgnRrOrXyr0WEt1zNjaYphMRvC1dLs
-	 kV7I485/DLrclqsTgkerQq0Mcdld6+GuwGsP3ux/T00RPyM17ob6LdU1fGQhFDYN+SVYD
-	 rnFLyEock2EyldQjunpLFPxBURE8VPHv6MRFt0HkNIRpdD3HvAmGPfLgZlbolPykTlb2y
-	 BhLxztTgZRlnZ/0vYVNQL+hz67/Nqx+IIP7olmc7R9ZI+eCx0oRCWuE3dipgiuqNfz4Zb
-	 +xg+Tkx0S9aBVhKO9zL8rGbDYPKKYLrf+IUDp+69FWat8misSm+jyt8wS8ANsr/9y1g==
+	t=1798644957;
+	b=MqC4jJFAF1PsRkvEcWzTF0LpYU7QgQicIF4DfVAwvE4cp7IXwe8xnUFWM4wh7YZECzCc
+	 CXOe6oJ7ttkTaVLiZjZ/KDuzoqlWuV5fJeVQKx3vf7uhZBJKDfMkB2RYdQ9hOpaEHgAcW
+	 rjMUIzZXD5fFXKE8fiK6C7MH/H5xOgDJDl2bYoks1NCHQUbXWg94KbXkqMF+/xj1nX40D
+	 1QG1jqklrxtRvZ1CijJnMQP0fGYLx4Ctc8iYW0avq5JwGxQrTDCKsLFAqQlvD2bGUQzBn
+	 asFEA5bLB92AvLHWVGaOxrprVUhU/+xS9bbk33FNywaf7WqpKC010WREP8/Vo4mQoaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798644956;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798644957;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=OhFJnxoZ7dY704MjrCm4xPNHW5OWOIg7DBFu0zddgX8=;
-	b=pQTFQ9EHMEmfVxfnw9eMR9NAlqppauKqBwPLPSpNyl334yJ45P728iCUGy31VgeRBNRP
-	 0+hDzaJ+iDWA29MEc5e9aTyVHxFg+B0g4UuDIJR6eSe/R3QCJrNfRwYkgnj3t9LnDBU/V
-	 sG071q0Hec7UNcw7y4y1EbczHB9zZzkP48tDt9z4Ka4PagwcR46MFBbIEtXiIAhf0W2tb
-	 IdyDZ7DB8PuR+IR+bjHxNb9PEm3ABAyzVD1cBj8nJFmGqTfLwufmnGqfknRjAEzTY6XQp
-	 wjlhFwklqV98MI3H0RxR6R6BVqTb6usR1VQFhYb22a/UClWENOmPOYX/MwwiGLxTIsg==
+	bh=zg2vIBsBHGIlKd6ktXVFkpbNSfryvDJp3Ageetzsyek=;
+	b=RtHXUK35EFrQgQ/kNX5FXemo4uDL0KIX7qZcfcXEboQdb2uP7F6MDiq3VqovUlLZdjNE
+	 YUjoXxTK6sReWkzU6C6YSau2K5xA1dTuu8Bwc4h1xxXO5dCbPFCUMh9H0RpNZfZiKXPNc
+	 +JVg4SlUFKze2+e19pZ14k/mBUpjNhiYS3BOKElGhB8d3LddClkX0FgxBjoDwz2UpeO9w
+	 BV8zCPvZYQnSwHpJTwOdG2NNZjBO9hTh+jBmiUSGFZg4GFZ/7RCdMR1us3uH7a+7YRuEK
+	 ZA1qRHAQaMnCudOK7YeNjltmeKgUSzVMIZ4281vAZ98FfsTjRTsCpJtvQykIFa/fsKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W1fu0zwl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Yrb5p/Dv";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01D62606A687
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 15:35:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F40F9606A684;
+	Wed, 30 Dec 2026 15:35:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W1fu0zwl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36E641F000DB;
-	Wed, 30 Dec 2026 15:35:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yrb5p/Dv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1B291F000DA;
+	Wed, 30 Dec 2026 15:35:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798644955;
-	bh=OhFJnxoZ7dY704MjrCm4xPNHW5OWOIg7DBFu0zddgX8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=W1fu0zwlB72Ou3w45HDkcI7wzC7543MP7WLElkkb/p2dDU4OJRlKU0vAthf0LINIP
-	 Q/j0HTFrf5p8zxXDHZIr/Lr/h7/BxC97VA1IvtdR/LPAl5ckh2UtfASzBY93meNPEK
-	 nQ0/kpc48M+ADoRooYour5yrkccjP/4YjrbEosdnCLk9fcGR0FsDLdFA1jIuD/cUpA
-	 1VDBCtcLysbPgU2cOYJxPS+GYeLb+dNb1z9dkfoaOT4QXDyv7Te27srcHVQ9OBanmj
-	 teOwS0Q394NVDym6ZKAnSB/3479T2phMIn2dg9AQsW96AQwoLozTYiLCy8WpuSUBO8
-	 Hd6H60rJ9MCQQ==
-Date: Wed, 30 Dec 2026 17:35:52 +0200
-Message-ID: <179864495242.1742954.8193109975681154902@kernel.org>
-From: Konstantin Sinyuk <ksinyuk@kernel.org>
-To: Li Sheng <wirsbf@gmail.com>
-Cc: Koby Elbaz <elbaz.koby@gmail.com>,
-    Oded Gabbay <ogabbay@kernel.org>,
-    dri-devel@lists.freedesktop.org,
-    linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] accel/habanalabs: Fix pointer wraparound in CQ and TS offset validation
-In-Reply-To: <179790636982.778303.16046698881374453185@gmail.com>
-References: <20261211154449.3721432-1-wirsbf@gmail.com>
-    <179790636982.778303.16046698881374453185@gmail.com>
+	s=k20260515; t=1798644956;
+	bh=zg2vIBsBHGIlKd6ktXVFkpbNSfryvDJp3Ageetzsyek=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Yrb5p/DvX2gymUbzaRDdlV/NxrMKVBQHgKvhx0xdvsBgUDt/0QLKnoJbkeeuoYPuR
+	 UqseesqtXQqw+QfFk9/IH3ovY0PX9orTc8WDdpzKR70xJs5JZdudIgJZCdfwxf9k3y
+	 SYD6RppaFzPEP+XmD9FUcd+jCJNmifW7rrLKlYGpoi5qy2CUo2xfmOekqZ9A2BOODQ
+	 ij/FMdlckwA+orCEhF/nTo95vIXZ4laVN1og+VisFXOQOdX1BvRrcxLZNYUbY5NQOk
+	 0JMzRB/fKnVwi4LoGdJkBkmKW5UuTGpUfqVWz8ILGKi7+rZ1vP3Jm4Hm17fO+xjJgL
+	 5jCbRCmKvOV4g==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Jiri Olsa <jolsa@kernel.org>, Song Liu <song@kernel.org>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Yifan Zhang <yfzhang23@stu.pku.edu.cn>, Kees Cook <kees@kernel.org>, Menglong Dong <menglong8.dong@gmail.com>, linux-kernel@vger.kernel.org, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: [PATCH v2 10/26] fprobe: Fix 64-bit entry_data_size truncation in fprobe_init()
+Date: Thu, 31 Dec 2026 00:35:52 +0900
+Message-ID: <20261230150245.82233-11-mhiramat@kernel.org>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261230150245.82233-1-mhiramat@kernel.org>
+References: <20261230150245.82233-1-mhiramat@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,42 +58,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Hi Li,
+fprobe_init() stored ALIGN(fp->entry_data_size, sizeof(long)) in a
+signed int before comparing against MAX_FPROBE_DATA_SIZE. A large
+64-bit size_t value could truncate to a small or negative int and bypass
+the check. fprobe_fgraph_entry() similarly used int for data_size.
 
-Thanks for the ping.
+Use size_t for size and data_size, and reject
+fp->entry_data_size > MAX_FPROBE_DATA_SIZE before calling ALIGN().
 
-The changes look good to me overall.
+Fixes: 4346ba160409 ("fprobe: Rewrite fprobe on function-graph tracer")
+Cc: stable@vger.kernel.org
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+---
+ kernel/trace/fprobe.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-> -					struct hl_cb *cq_cb, u32 cq_offset, u32 target_value)
-> +					struct hl_cb *cq_cb, u64 cq_offset, u32 target_value)
+diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
+index d6bf0a78f415..c0d94d6efa5f 100644
+--- a/kernel/trace/fprobe.c
++++ b/kernel/trace/fprobe.c
+@@ -625,7 +625,7 @@ static int fprobe_fgraph_entry(struct ftrace_graph_ent *trace, struct fgraph_ops
+ 	ret_ip = ftrace_regs_get_return_address(fregs);
+ 	used = 0;
+ 	rhl_for_each_entry_rcu(node, pos, head, hlist) {
+-		int data_size;
++		size_t data_size;
+ 		void *data;
+ 
+ 		if (node->addr != func)
+@@ -946,11 +946,14 @@ static int fprobe_init(struct fprobe *fp, unsigned long *addrs, int num)
+ {
+ 	struct fprobe_hlist *hlist_array;
+ 	unsigned long addr;
+-	int size, i;
++	size_t size;
++	int i;
+ 
+ 	if (!fp || !addrs || num <= 0)
+ 		return -EINVAL;
+ 
++	if (fp->entry_data_size > MAX_FPROBE_DATA_SIZE)
++		return -E2BIG;
+ 	size = ALIGN(fp->entry_data_size, sizeof(long));
+ 	if (size > MAX_FPROBE_DATA_SIZE)
+ 		return -E2BIG;
+-- 
+2.53.0
 
-A valid cq_offset already fits in u32 after the new bounds
-check, but keeping it u64 throughout makes sense to me.
-
-> +	u64 max_ts_offset = ts_buff->kernel_buff_size /
-> +				sizeof(struct hl_user_pending_interrupt);
-
-Nit: How about num_ts_records? That's what we're actually
-calculating here.
-
-> +		dev_err(dev, "Ts offset(%llu) exceeds max CB offset(%llu)\n",
-> +			ts_offset, max_ts_offset);
-
-I tested this under QEMU/KASAN with mocked buffers and got:
-
-    Ts offset(4) exceeds max CB offset(4)
-
-I know this comes from the original code, but while you're
-at it, could you also fix the message? Something like:
-
-    TS index %llu out of range for %llu records
-
-The comment above the check can go as well.
-
-Could you send a v2 with these changes?
-
-Thanks,
-Konstantin
