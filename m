@@ -1,65 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798617071;
-	b=y1mHvJg3+U/jOEOYxvlNjTdci21/1UK6Qn1jKkVchHVxxiAGu1+AxYwcFF2SIGd0abX9
-	 gdqANQsgv5J29mEgmCPo2SJ40fLwx2weuR8HHBNOD929vWXgZfZ2GAXkj11d2/QEILNsS
-	 oshrx7z+MVzZBVo8Y0JHConmNgy4uaKX+yy9St3LNYgncvCIFGmt2ksKZfVv9oz/mkK4j
-	 BGnhCZJk9WYkdoFIjyuyPX/Y0RrNqOYFSHsWRMAaIFJvs108z0pz3BDiQvDJ76OsqTy1t
-	 4ppjEixIau1N/cotqxdqt1mkfjK8slf/BvrBqgxOhB7E1BzMFDvpk8izDY4EfBmziEw==
+	t=1798617217;
+	b=m5KOhoHv7OZWOF5emkUsm4bRppYIDAzuZTu48vp6oPb3y+tTdi6iowYx3EF51qPJvO7j
+	 MfIvJ9INRAq32yauY6ufCa5U5z8NFH1YSj1OCbu9nSx31/xd97/ocwr6HeBGdz6BOBTlx
+	 uOlA+Jkl96NFFt64451AbYD+IxxFSthfC69VvCB9at+GLabc8s4pkKqnA+S6IARwzIiZt
+	 GHaR3v92s1yGau2vP8+TqdxHuOTUtbAdjx2i4ex0e3ANsdX1IOwIyayai2KtR346dgVwW
+	 4paMAXDF4eMQKRJFc60i0cKP9p4cOiTNj4RFHCEbXA1qJZ2FNbp0Z2AvlYnfxtzWHGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798617071;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:In-Reply-To:References:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=JTltj1ij+QipBeuQS3S+ChiX96mfCQOW0yCMsQhwTlI=;
-	b=LGwFSusa6Z0dWZH90b7cuXGFgWl8cVBQkzn1DW/9Z8H1VeGljj6Zj1JCjAA1VXTiv/A7
-	 No28mgZYIQ4tLHrgehA2EsFM0DAYPMCYFcVXV9JIRfM6J0cd69609MJuN8GoTXDcIVREI
-	 GNZNemtcRoBmp2FwN/FST7Bz9jOWgjZwyXMKsU9ZJ8WjdYPUCKNkrFUvHVfhR1KteMbgH
-	 ZKP2Ig2D5mpc9pZW626QsG9QQ75g8ZgsuGNI53sxvsz3pUqeB4s4q3gAJbudtnzrrR6wJ
-	 UQHviDpgNxEAR38sFQo4EIWRM4oUoF6VyexPKXglfwmQrSdGMJulwV5YF56lNkc6Xiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798617217;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=j1aIazm993Z7qHfpOGD98quRbpVpNwsvPaJEaOr4E5U=;
+	b=SmP3O7iTU8xk7fvcjP2Gx2EAcJsA6xjRkayf365bnMWcRCrDrAj3OU8I00RqOOvTdCH4
+	 Na39lbMhPlQXuwICZya2hXQgDsik82++VtIOmQTSLyzw4EgkMyzu/3foiSoIYX4BZ4H86
+	 WO/ubOwEJnSlZbzkdqB1C7kSbXbtseHy8Knqzgcgn+5LA4JHS+ioitkqstI5m7G2WQYyE
+	 wAtnp4GcoWxMX2mIUvBIxxlYwOYOLiQmDoVhARBAFAgf81A/aivAiF1m7sNrqNbeasG/J
+	 mA0XhqyNdXUuJP2ouUgpqlSjYsl7R+DNPy3jIwuv1OoRI7DdgLOOZT6+WmJ5SABXkng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=QZm4y9Gn;
-	arc=none smtp.remote-ip=111.22.67.135
-Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2507960A260C;
-	Wed, 30 Dec 2026 07:51:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2507960A260C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xua6gqDC;
+	arc=none smtp.remote-ip=74.125.229.8
+Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77909606A335
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 07:53:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77909606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=QZm4y9Gn
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xua6gqDC
+Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-38741546de9so2803604eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 23:53:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=QZm4y9GnFKR6TX69kQ3ZQzXfIeNU+5lCNwHGwz5SLM7npwdURWsbODDSqjpOa0p2bWvN+UMtEqz/+
-	 /49I+Vycp/lPquqxWItSTc5edrSUB61Bo1AP/EdlX+CpHMwga4mwuZjI924euE37Y4AGYrDqBNGGpi
-	 SA4noSgqO967RjXE=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app07-12007 (RichMail) with SMTP id 2ee76b34b7e5a97-8b282;
-	Wed, 30 Dec 2026 15:51:01 +0800 (CST)
-X-RM-TRANSID:2ee76b34b7e5a97-8b282
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from [198.18.0.19] (unknown[223.108.79.102])
-	by rmsmtp-syy-appsvr03-12003 (RichMail) with SMTP id 2ee36b34b7e36f7-8aa48;
-	Wed, 30 Dec 2026 15:51:01 +0800 (CST)
-X-RM-TRANSID:2ee36b34b7e36f7-8aa48
-From: Xia Yan <yanxia@cmss.chinamobile.com>
-To: bpf@vger.kernel.org, Quentin Monnet <qmo@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>, "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, "Daniel T. Lee" <danieltimlee@gmail.com>, Gyutae Bae <gyutae.bae@navercorp.com>, Siwan Kim <siwan.kim@navercorp.com>, Tianyi Chen <hi@tychen.cc>, yana06070@163.com
-Subject: [PATCH bpf-next 3/3] selftests/bpf: Check TCX attach order with bpftool
-In-Reply-To: <20261230075055.e221eceb261d1f51.cover@cmss.chinamobile.com>
-References: <20261230075055.e221eceb261d1f51.cover@cmss.chinamobile.com>
-Date: Wed, 30 Dec 2026 15:51:00 +0800
-Message-ID: <20261230075100.e221eceb261d1f51.selftest@cmss.chinamobile.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+        d=gmail.com; s=20260707; t=1798617215; x=1799222015; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=j1aIazm993Z7qHfpOGD98quRbpVpNwsvPaJEaOr4E5U=;
+        b=xua6gqDC7ICztSL/Av00uUY3nr0xh8mPTsQcjd4xVLjKwi53Fle/irQtXZXYI3kJRE
+         C1IHjj6pjwTtStRQSTUjozexSYigMjZ5b+t75c04oJ1ReLm1NkEKlvrpY0t917CTcg0Z
+         sKRw2pGPJs/4gK/Pu57SD0yYFdDGa0tbmyCeNXX4fw737ew7NgE65VaYQj+rqp46OXEW
+         +xsijMsTnU9SxvpM0u82qsMOMBchmJi1PgRWwroOztr3XMDzsITp+h6+al63S3VOKkaZ
+         HDBD7ohV2XIHB0ATi9rgA5Lzh2jY67QzG7M/AAVho1DVV1qJtv036+OA4/zSPQu8eY/q
+         vv/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798617215; x=1799222015;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=j1aIazm993Z7qHfpOGD98quRbpVpNwsvPaJEaOr4E5U=;
+        b=s7KsBRwY8aLOoxw+kUg316ZK8oGDnR7emmM8yiaC40dY6cKG4901kxBcYor+Ac+dFX
+         B0fby+KIU2z5tYfENp2XjogCyIVnalLvAPbEzzFWX4ubOyMtJKRL/P7B175YTccw+1SH
+         0dZLbdyorDIjoSZDdJwKC5WhoMIxfaE+TKTsDOVIFQ5gbKiV8fVQGlAlEeJcSTQjzRoV
+         E6v6qskoQvHlQW/0JRmE4LgmbUZMu5davfOdy70GDx4BP0SeFxaGSHYWY9v1LEizN7Lq
+         /zzt7YOsGBCsTxrZ1E2hu0j834oKSwGnmFOuaBgK9kuI6IFxG9YxkscCbiNIuQTEuRr6
+         L9dQ==
+X-Forwarded-Encrypted: i=1; AL+hErHYU00BmMAIDf1fAHx99KrryapK6XHiD+feyE0TifAH101gsgy1eUr3rRtBsUiivgW9ax38svtgdW82NdM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFWP8HRYYo1IltRCIVJ+4LZwPAj8uGpfQCKXHQKOVlD6QKKpZLo
+	8CaXFZDwgvTDFMwsmy437H7am+RRxgblGXwW/2bXNPgxD/pY3LEispvC
+X-Gm-Gg: AZFdTZeqRH0W3fw4QZWC1GEmZeWvgLEepISUCu1TUpwIlvNgw6wwmfSolWzstfObU6u
+	w2c8ZkUMoyDL9cbhx+K1jqhX1aBDQkbJ7lyuxSCLmh/rlKVZeg4280+M6WGXQzyw7PEWqho3xaK
+	3Mirc8shD4GMZ0C8hTuPYNwUaHWH7IJiA1hhhIwFkxpsfvmpYOTPCy3mry16cRllKophnHOGXa2
+	0QYNQFiulj2Fgm25dHL9y0Glxgocuf+nDYOTQ0lApQ2FCE9AkLOwLnsj0zJ2dmJyoRVy9V0RRup
+	Dnp0um6NiaWiQjalCaxUdKjmSpyiqwT1n8yhaM/tXop2Kqz7/Ni+rXb7Af4Ux4WHEGanN96KQY4
+	kMGi792YaliLsQmstG5pRXO00f2AJyt7guVIiEv9nJdSegovRYrK4yEnUnVPgHDbTVwdwHKWub8
+	ocyouiSoSb0zkLgo4oH2B0Ck5RyKpEqwqzuzoQICn/SNr4PM818u8avAguevk3qnL7X0Rc0pkoL
+	N+jdbp63er/mFo4U9yrT4c72qF1mnr7HO7huIhkZluZvuH3/KV9EHGNh7454xdm/FmUENXpmm17
+	dN1Jvw8r1BD1ChTQi1EGF+FWQ1f97v3yNZQ8MzkL1iLzGNiVBnMG2t/RqIY3LAgRSvUlxElwxJ0
+	hUHG+if6HLCDscQu/IzOaartPKaP4XhHjXoEGsni7D5trZA==
+X-Received: by 2002:a05:7300:372c:b0:38d:1c2:d942 with SMTP id 5a478bee46e88-38d01c2db43mr36916426eec.22.1798617215281;
+        Tue, 29 Dec 2026 23:53:35 -0800 (PST)
+Received: from localhost.localdomain (ec2-3-36-107-157.ap-northeast-2.compute.amazonaws.com. [3.36.107.157])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d153e04ddsm76874269eec.1.2026.12.29.23.53.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 23:53:34 -0800 (PST)
+From: Hang Nan <nanx95726@gmail.com>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Steve French <stfrench@microsoft.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Stefan Metzmacher <metze@samba.org>,
+	ChenXiaoSong <chenxiaosong@kylinos.cn>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	linux-cifs@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v5 0/4] ksmbd: enforce SMB3 session protection policy
+Date: Wed, 30 Dec 2026 15:53:24 +0800
+Message-ID: <20261230075328.247600-1-nanx95726@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,153 +101,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Given a TCX chain A B C, inserting P before C should give A B P C.
-Inserting P after A should give A P B C. Use bpf_prog_query()
-to check both orders on ingress and egress.
+This series fixes how ksmbd decides whether an SMB3 session must be
+signed or encrypted.  Today the server treats "a cipher was negotiated"
+as "this session is encrypted": it clears sess->sign, never records a
+mandatory-encryption state, and never checks on receive that a request
+which should be encrypted actually is.  A client that asked for signing,
+or an administrator using "server signing = mandatory", can therefore
+end up on a session that accepts plaintext and unauthenticated requests.
 
-On ingress, first try to insert P before C while C is loaded but
-not yet attached. Verify that the command fails, then attach C
-through a BPF link and retry with the same program ID.
+Patch 1 records the mandatory state, keeps the negotiated signing
+requirement when encryption is not required, and rejects plaintext
+requests.  Reauthentication is tracked across the two NTLM rounds on the
+session, the per-request flag cannot leak between commands of a
+compound, and a concurrent setup cannot overwrite keys or unregister a
+session being authenticated.  Requests arriving while a session is
+IN_PROGRESS keep the session reference for encrypted or signed replies;
+a CANCEL that fails protection checks is rejected without reaching
+smb2_cancel() and without a response, and ECHO remains available without
+a signature.
 
-Also try zero, an ID that would truncate to A's ID, and conflicting
-options. Check the chain and the JSON error on failure so a missing
-bpftool binary can't make a negative test pass.
+Patch 2 denies sessions that did not negotiate a cipher when encryption
+is mandatory, covering SMB2.0/2.1, SMB 3.0/3.0.2 clients that did not
+advertise SMB2_GLOBAL_CAP_ENCRYPTION, and SMB 3.1.1 clients that omit the
+encryption capabilities context.  Patch 3 stops deriving encryption keys
+from the all-zero key of guest sessions and makes the RDMA transform paths
+require a session that actually has encryption keys.  Guest and anonymous
+session setup still succeeds under mandatory encryption using the GUEST
+or NULL session flags; mandatory encryption rejects plaintext traffic
+from a keyless guest session, and a TREE_CONNECT to a share that requires
+encryption is refused.  Patch 4 uses the full GSS session key for AES-256,
+matching what the client already does, compares conn->cipher_type without
+changing its endianness, and keeps authentication key output in local
+buffers installed under sess->sess_key_lock after IPC.  Reauthentication
+is preserved across the blocking IPC, so a session that expires during it
+cannot have its live keys overwritten.
 
-Signed-off-by: Xia Yan <yanxia@cmss.chinamobile.com>
----
- .../selftests/bpf/prog_tests/bpftool_tcx.c    | 124 ++++++++++++++++++
- 1 file changed, 124 insertions(+)
+Changes in v5:
+- Patch 1: track reauthentication on the session so NTLM round 2 is
+  recognized, reject concurrent setup of an in-progress new session, and
+  clear the work flag at the start of each SESSION_SETUP.
+- Patch 1: keep encrypted/signed requests on an IN_PROGRESS session
+  protected by returning an encrypted/signed error (or ECHO reply), and
+  simplify the key lookup now that all three states are accepted.
+- Patch 3: keep global mandatory encryption effective for guest/anonymous
+  sessions via enc_required even though they have no keys; move the
+  acquire/release comment and diff so the commit message matches the code.
+- Patch 4: capture the reauthentication decision before IPC, route all
+  success paths through the memzero cleanup, and prevent valid-session
+  reauthentication from overwriting active keys if the session expires
+  concurrently.
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/bpftool_tcx.c b/tools/testing/selftests/bpf/prog_tests/bpftool_tcx.c
-new file mode 100644
-index 000000000000..17f812330a35
---- /dev/null
-+++ b/tools/testing/selftests/bpf/prog_tests/bpftool_tcx.c
-@@ -0,0 +1,124 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+#include <test_progs.h>
-+#include "bpftool_helpers.h"
-+
-+#define LOOPBACK 1
-+
-+enum { A, B, C, P, NR_PROGS };
-+
-+static void check_attach(enum bpf_attach_type type, int prog_fd, char *cmd,
-+			 const char *error, const __u32 *expected, __u32 nr)
-+{
-+	__u32 ids[NR_PROGS], count = ARRAY_SIZE(ids);
-+	int err, ret, i;
-+
-+	if (error) {
-+		char output[256] = {};
-+
-+		ret = get_bpftool_command_output(cmd, output, sizeof(output));
-+		ASSERT_NEQ(ret, 0, cmd);
-+		ASSERT_HAS_SUBSTR(output, "\"error\"", cmd);
-+		ASSERT_HAS_SUBSTR(output, error, cmd);
-+	} else {
-+		ret = run_bpftool_command(cmd);
-+		ASSERT_OK(ret, cmd);
-+	}
-+
-+	err = bpf_prog_query(LOOPBACK, type, 0, NULL, ids, &count);
-+	if (ASSERT_OK(err, "prog_query") && ASSERT_EQ(count, nr, cmd)) {
-+		for (i = 0; i < count; i++)
-+			ASSERT_EQ(ids[i], expected[i], cmd);
-+	}
-+
-+	/* Also clean up if an invalid command unexpectedly succeeded. */
-+	if (!ret) {
-+		err = bpf_prog_detach2(prog_fd, LOOPBACK, type);
-+		ASSERT_OK(err, "detach_p");
-+	}
-+}
-+
-+static void test_tcx_attach(enum bpf_attach_type type, const char *name,
-+			    const int *fd, const __u32 *id)
-+{
-+	const __u32 before[] = { id[A], id[B], id[P], id[C] };
-+	const __u32 after[] = { id[A], id[P], id[B], id[C] };
-+	char attach[96], cmd[MAX_BPFTOOL_CMD_LEN];
-+	int link_fd, err;
-+
-+	err = bpf_prog_attach(fd[A], LOOPBACK, type, 0);
-+	if (!ASSERT_OK(err, "attach_a"))
-+		return;
-+	err = bpf_prog_attach(fd[B], LOOPBACK, type, 0);
-+	if (!ASSERT_OK(err, "attach_b"))
-+		goto detach_a;
-+
-+	snprintf(attach, sizeof(attach), "net attach %s id %u dev lo",
-+		 name, id[P]);
-+
-+	/* C is loaded but not yet on the chain. */
-+	if (type == BPF_TCX_INGRESS) {
-+		snprintf(cmd, sizeof(cmd), "-j %s before id %u", attach, id[C]);
-+		check_attach(type, fd[P], cmd, "attach failed", id, 2);
-+	}
-+
-+	/* Refer to C by program ID even though it is attached by link. */
-+	link_fd = bpf_link_create(fd[C], LOOPBACK, type, NULL);
-+	if (!ASSERT_OK_FD(link_fd, "link_c"))
-+		goto detach_b;
-+
-+	snprintf(cmd, sizeof(cmd), "%s before id %u", attach, id[C]);
-+	check_attach(type, fd[P], cmd, NULL, before, ARRAY_SIZE(before));
-+	snprintf(cmd, sizeof(cmd), "%s after id %u", attach, id[A]);
-+	check_attach(type, fd[P], cmd, NULL, after, ARRAY_SIZE(after));
-+
-+	/* Both directions use the same parser. */
-+	if (type == BPF_TCX_INGRESS) {
-+		snprintf(cmd, sizeof(cmd), "-j %s before id 0", attach);
-+		check_attach(type, fd[P], cmd, "invalid program ID", id, 3);
-+
-+		/* Truncating the ID to 32 bits would select A. */
-+		snprintf(cmd, sizeof(cmd), "-j %s after id %llu", attach,
-+			 (1ULL << 32) + id[A]);
-+		check_attach(type, fd[P], cmd, "invalid program ID", id, 3);
-+
-+		snprintf(cmd, sizeof(cmd), "-j %s prepend before id %u",
-+			 attach, id[C]);
-+		check_attach(type, fd[P], cmd, "unexpected argument", id, 3);
-+
-+		snprintf(cmd, sizeof(cmd), "-j %s before id %u prepend",
-+			 attach, id[C]);
-+		check_attach(type, fd[P], cmd, "unexpected argument", id, 3);
-+	}
-+
-+	close(link_fd);
-+detach_b:
-+	ASSERT_OK(bpf_prog_detach2(fd[B], LOOPBACK, type), "detach_b");
-+detach_a:
-+	ASSERT_OK(bpf_prog_detach2(fd[A], LOOPBACK, type), "detach_a");
-+}
-+
-+void test_ns_bpftool_tcx(void)
-+{
-+	const struct bpf_insn insns[] = {
-+		BPF_MOV64_IMM(BPF_REG_0, TCX_NEXT),
-+		BPF_EXIT_INSN(),
-+	};
-+	int fd[NR_PROGS], i;
-+	__u32 id[NR_PROGS];
-+
-+	for (i = 0; i < NR_PROGS; i++) {
-+		fd[i] = bpf_prog_load(BPF_PROG_TYPE_SCHED_CLS, NULL, "GPL",
-+				      insns, ARRAY_SIZE(insns), NULL);
-+		if (!ASSERT_OK_FD(fd[i], "prog_load"))
-+			goto out;
-+		id[i] = id_from_prog_fd(fd[i]);
-+	}
-+
-+	if (test__start_subtest("ingress"))
-+		test_tcx_attach(BPF_TCX_INGRESS, "tcx_ingress", fd, id);
-+	if (test__start_subtest("egress"))
-+		test_tcx_attach(BPF_TCX_EGRESS, "tcx_egress", fd, id);
-+out:
-+	while (i--)
-+		close(fd[i]);
-+}
+The relevant rules are in MS-SMB2 3.3.5.5.3 (session setup, steps 10 and
+11), 3.3.5.5 (mandatory encryption failure conditions) and 3.3.5.2.9
+(request admission).  The series applies to ksmbd-for-next tip
+1779a66b47d8 and was built with the patched tree's `bzImage`.
 
+Runtime tests used the earlier v7.4-rc4 pair and two
+ksmbd-for-next-1779a66 kernels (unpatched and tip + this series),
+ksmbd-tools 3.5.7 and an SMB 3.1.1 client:
+
+  - stripping SMB2_FLAGS_SIGNED from a WRITE and rewriting its data:
+    rejected with STATUS_ACCESS_DENIED, file unchanged;
+  - injecting a plaintext TREE_CONNECT/WRITE: rejected with
+    STATUS_ACCESS_DENIED, file unchanged;
+  - guest/anonymous session setup with "smb3 encryption = mandatory":
+    succeeds with no session key and no plaintext data access;
+  - Kerberos AES-256-GCM: write/read succeeds and returns the original
+    data;
+  - plaintext SESSION_SETUP after a mandatory-encryption session:
+    STATUS_ACCESS_DENIED, and the session remains usable for encrypted
+    reads.
+
+The cover letter is based on the same source tree used for the patches.
+
+
+Hang Nan (4):
+  ksmbd: enforce mandatory encryption and keep required signing
+  ksmbd: deny sessions without negotiated encryption when mandatory
+  ksmbd: do not derive encryption keys for guest sessions
+  ksmbd: use the full session key for AES-256 encryption keys
+
+ fs/smb/server/auth.c              |  57 ++++--
+ fs/smb/server/auth.h              |   2 +-
+ fs/smb/server/mgmt/user_session.c |   2 +
+ fs/smb/server/mgmt/user_session.h |   5 +
+ fs/smb/server/server.c            |  36 +++-
+ fs/smb/server/smb2pdu.c           | 310 +++++++++++++++++++++++++-----
+ 6 files changed, 349 insertions(+), 63 deletions(-)
+
+-- 
+2.98.0
 
