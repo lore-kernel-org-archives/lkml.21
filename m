@@ -1,49 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798611726;
-	b=D9Lg7c5IS3GNuU8e3bz/MAOGUm89+E+Ua0wZ3fgneB1Tvi/rLh7Uvt8AjPTchSZm3aKB
-	 KvByfSXSsRpcgHgPmLe82aaoxJ+GoxQA2r0a+b3pAn+eHDPNZ3eNCHI2w2358xV2p6up8
-	 6K1l/ZjNoiyQXMDDH+vy6PX0K/HQL1HWnqc8521oG5tIMHjytm+8eTyrHwb5RD02CglBg
-	 VMRJKFNjQotxNUsRqdx5qmzuG8+KQRkv6rZSSqqMgYiECJVlzpSi/0cet1S/LsgR2y6e8
-	 5znwEIwFLZlf6e2NrvfRksc22PnLKkus2kpLQ+ZHFD8o+pqE19lmish6++4BiIeGejw==
+	t=1798611781;
+	b=BTh0i3SdTQu4Kx6I+qV1ikI8sUapQlYm5FbNSbi58lK2EGPuejAPP3gRyILLvPguJURx
+	 y3fxCwbDY1aRruVT+YvUB0oOebniVy+/53eVgH5PsZobGxwGTfPHyVVKV0pehs2pTY1Ph
+	 5H3hut7UUaW0Ux5xXNuajHM4Xz6C/8Fa8Gn659cu0PVhBU0zuTvE/JZW/Cv+wYIK7OQ0p
+	 qe9PdxvC8FirCmtX0vwCuGP4nRhkvocjL8BdfBcV6WGmmIdBDMDEejJ6bnqaDBrOlZ6ah
+	 WS1+0wU9397NscXpercx+N1jf4lXdSQ7uIRV7fpo5+uSThdYsQ6iB2BMt2vGwbezEkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798611726;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=bc1KQLPYABYYBDicb4EHRQQI9fcFaLIvkIQjfNwqOyI=;
-	b=Sf5+csc99KoYDAyg86RtWQhc/aS/YZykeyI+XxERinrzf6Ibcd8jgEJkktBhk6mNJ5uN
-	 rD81xFr68J0pHjtZ6TvV//qRvkDj+UkYXXjkxXrR7hEmTUGZycnJfSbNVRSBSJmHIroUz
-	 /KibyKT2fC8fNyH3TnXj4pqMAX3mcDDcHTYPAF5drqmrkWFS5JwawhB+VNtXitfjMIHSm
-	 8ziUvseVrt30I8se4bgRiYW70N3XVvk04Vtb7nLFLvHNClcRMISjYHJyF8o+r/J18jIbg
-	 IX1+X7o5CYvWG3LLQeIlxCEPFDvdW8O32nFJ7VfBuEaNEGdJwF7RKMaQCbMBZ29hyPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798611781;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=toqxU4vAP8m5qt1MsND+YKD9elRiFli+KcnotiRi/5k=;
+	b=wB0tbDAHD2b0z2hihq5QwZ3WslgUNyi+/MZFZmcOF2brhPpKmv6FfiIa6eGdcSeaUoeq
+	 PkpeLCWf1RcuzmhlKHxTK12ZvSZXOtYS6IUNJ2UvjNDasvlcHRWywU9WLhd426UEf3aVg
+	 asHKSEwBxC/0rNzhuPMuaPUrKR5ohlCTgDHwwjR4cnl8RsG9aN+EYARuJZKbCB0TRMEgj
+	 k4Z6gJPMaM65Boa3XZUL3V1zlFTcLCRMIZNHyZ/9yHV0cuzo5QpnmUKOaO8vetwoNd3tM
+	 5RbyxF/tVPGucYVE/bQxmurXm2kkSo8W05w5byCBfz4dPST4ihsWV2Q0/9FrQPtbxrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=P6wfJt18;
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahCfc7fL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8019E606A335
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:22:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8019E606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 484E0606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:23:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=P6wfJt18
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798611715; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=bc1KQLPYABYYBDicb4EHRQQI9fcFaLIvkIQjfNwqOyI=;
-	b=P6wfJt18W94RB/MJ1sJ0r8tolvLNkwy92C1eegSehB6jhe8kKpd+jT65kSYZ3LohKB2O2EhQ6gLRSnPfuMqNRzkCHCy+A4bb6Toc7SGDYk6rV6r9F2b+Otw5sHdqCqY9fOZzPdYhKlbqU0CHzHdQdiUdf4GA7buAa6lkEP2pZQw=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068157011;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XJ4YJDn_1798611714;
-Received: from 30.246.104.171(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XJ4YJDn_1798611714 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 30 Dec 2026 14:21:55 +0800
-Message-ID: <b55aff47-e167-4ac8-9fe6-72a0380225c0@linux.alibaba.com>
-Date: Wed, 30 Dec 2026 14:21:51 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ahCfc7fL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 672E71F000D9;
+	Wed, 30 Dec 2026 06:23:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798611781;
+	bh=toqxU4vAP8m5qt1MsND+YKD9elRiFli+KcnotiRi/5k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ahCfc7fLqNjKe7foGYWD/jG8KU6B4kg9TCoq+xi4q2NsKpHfuKYKH7DvEuGCe2Ser
+	 nmYbicndBiKwdK9Ni41HzcgDDUboeFkJLpXEKc98oMrpsb/cxpYDdJPjo8npqArsMl
+	 vbUGnecbWJ1xxIFRCW36BG+9Xqq1FGUIOX0g5swx73xXpKkZUUvMQJIUKOozj3necO
+	 8UcrswdqMW6saUaSUCcolC98SrMqGqfRxGPjDYBN0bQ22U/DGX41PzlNRf/1aIUtzR
+	 pyjDwn2VXBJi1DRXE2GTW87+Iy9fKcNliz1ky4NW0bCo17ZGsygRuf57ShdWF7Hh3M
+	 DoJdE6oFs+v9g==
+Date: Wed, 30 Dec 2026 11:52:57 +0530
+From: Vinod Koul <vkoul@kernel.org>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Frank Li <Frank.Li@nxp.com>, LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [GIT PULL]: dmaengine subsystem updates for v7.5
+Message-ID: <azSjQe_Fy4tmAgST@parshuram>
+References: <azOCM0QFScSQPCC6@parshuram>
+ <CAHk-=wgiK05gPZBURxCoJ9caGETZHB7fb12Le35vSgN35vDz_A@mail.gmail.com>
+ <CAHk-=whGPVoGi94-iiGWDiv_YCUPgETRibuzxj1W4f8PWxv-tA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,155 +57,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ocfs2/cluster: free default configfs groups on release
-To: Heming Zhao <heming.zhao@suse.com>
-Cc: mark@fasheh.com, jlbec@evilplan.org, ocfs2-devel@lists.linux.dev,
- linux-kernel@vger.kernel.org,
- syzbot+9920ce8b8f9a33afffaa@syzkaller.appspotmail.com
-References: <20261230035246.8183-1-heming.zhao@suse.com>
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <20261230035246.8183-1-heming.zhao@suse.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAHk-=whGPVoGi94-iiGWDiv_YCUPgETRibuzxj1W4f8PWxv-tA@mail.gmail.com>
 
-
-
-On 12/30/26 11:52 AM, Heming Zhao wrote:
-> When a cluster directory is created in configfs,
-> o2nm_cluster_group_make_group() dynamically allocates both a struct
-> o2nm_node_group and a struct o2hb_heartbeat_group (via o2hb_alloc_hb_set())
-> and attaches them as default subgroups of cluster->cl_group. When the
-> cluster directory is removed, or when configfs_mkdir() unwinds after
-> link_group(), o2nm_cluster_group_drop_item() calls
-> configfs_remove_default_groups() to drop the default groups' references.
-> However, neither o2hb_heartbeat_group_type nor o2nm_node_group_type defines
-> ct_item_ops with a release callback, so config_item_cleanup() clears
-> ci_name and returns without freeing either object. As a result, both
-> allocations are leaked on cluster teardown, triggering kmemleak reports of
-> unreferenced objects allocated in o2hb_alloc_hb_set() via
-> o2nm_cluster_group_make_group().
+On 29-12-26, 17:25, Linus Torvalds wrote:
+> On Tue, 29 Dec 2026 at 17:12, Linus Torvalds
+> <torvalds@linux-foundation.org> wrote:
+> >
+> > Don't do things like this.
 > 
-> Add static const struct configfs_item_operations tables with release
-> callbacks to both default group types. In fs/ocfs2/cluster/heartbeat.c,
-> define o2hb_heartbeat_group_release() calling the existing
-> o2hb_free_hb_set() helper and assign it via
-> o2hb_heartbeat_group_type.ct_item_ops. In fs/ocfs2/cluster/nodemanager.c,
-> re-enable to_o2nm_node_group() by removing its #if 0 guard, define
-> o2nm_node_group_release() to kfree() the struct o2nm_node_group, and assign
-> it via o2nm_node_group_type.ct_item_ops. Also initialize ns->ns_group with
-> config_group_init_type_name() before calling configfs_add_default_group()
-> in o2nm_cluster_group_make_group().
+> Side note: since I noticed this after the merge, I ended up re-doing
+> the merge with that change dropped.
 > 
-
-This paragraph just describes the code changes and seems redundant.
-
-So better to drop the mechanical enumeration, keep one sentence saying the
-node group is now initialised before being linked, and why.
-
-e.g.
-Initialise the node group before linking it as a default group, so the item
-is fully set up before it becomes reachable.
-
-Thanks,
-Joseph
-
-> Freeing each default group from its own release callback rather than from
-> o2nm_cluster_release() ensures each allocation is freed only once its own
-> config_item reference count drops to zero, avoiding premature frees if
-> another reference outlives the parent cluster. o2hb_free_hb_set() remains
-> unchanged because o2nm_cluster_group_make_group() still calls it on its
-> pre-registration allocation failure path.
+> And then while I was doing that, I redid all the other merges I had in
+> my pipeline just to fix a couple of typos in an earlier one.
 > 
-> Fixes: a7f6a5fb4bde ("[PATCH] OCFS2: The Second Oracle Cluster Filesystem")
-> Assisted-by: Gemini
-> Reported-by: syzbot+9920ce8b8f9a33afffaa@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=9920ce8b8f9a33afffaa
-> Signed-off-by: Heming Zhao <heming.zhao@suse.com>
-> ---
-> This patch was generated by syzbot[1], I reviewed the code.
+> So now it looks like I did 7 merges in under ten seconds.
 > 
-> [1]:
-> - https://lore.kernel.org/syzbot/d76fc987-f751-46ef-93fb-3ee761b31f25@mail.kernel.org/T/#u
-> - https://lore.kernel.org/ocfs2-devel/6b33be7c.00b9346b.be1cf.0768.GAE@google.com/T/#u
-> 
-> ---
->  fs/ocfs2/cluster/heartbeat.c   | 10 ++++++++++
->  fs/ocfs2/cluster/nodemanager.c | 18 ++++++++++++++----
->  2 files changed, 24 insertions(+), 4 deletions(-)
-> 
-> diff --git a/fs/ocfs2/cluster/heartbeat.c b/fs/ocfs2/cluster/heartbeat.c
-> index 77e3dec0609b..0fbc2a17dbbc 100644
-> --- a/fs/ocfs2/cluster/heartbeat.c
-> +++ b/fs/ocfs2/cluster/heartbeat.c
-> @@ -2374,7 +2374,17 @@ static const struct configfs_group_operations o2hb_heartbeat_group_group_ops = {
->  	.drop_item	= o2hb_heartbeat_group_drop_item,
->  };
->  
-> +static void o2hb_heartbeat_group_release(struct config_item *item)
-> +{
-> +	o2hb_free_hb_set(to_config_group(item));
-> +}
-> +
-> +static const struct configfs_item_operations o2hb_heartbeat_group_item_ops = {
-> +	.release	= o2hb_heartbeat_group_release,
-> +};
-> +
->  static const struct config_item_type o2hb_heartbeat_group_type = {
-> +	.ct_item_ops	= &o2hb_heartbeat_group_item_ops,
->  	.ct_group_ops	= &o2hb_heartbeat_group_group_ops,
->  	.ct_attrs	= o2hb_heartbeat_group_attrs,
->  	.ct_owner	= THIS_MODULE,
-> diff --git a/fs/ocfs2/cluster/nodemanager.c b/fs/ocfs2/cluster/nodemanager.c
-> index 91f8fcc6193f..0389966a634e 100644
-> --- a/fs/ocfs2/cluster/nodemanager.c
-> +++ b/fs/ocfs2/cluster/nodemanager.c
-> @@ -419,14 +419,12 @@ struct o2nm_node_group {
->  	/* some stuff? */
->  };
->  
-> -#if 0
->  static struct o2nm_node_group *to_o2nm_node_group(struct config_group *group)
->  {
->  	return group ?
->  		container_of(group, struct o2nm_node_group, ns_group)
->  		: NULL;
->  }
-> -#endif
->  
->  static ssize_t o2nm_cluster_attr_write(const char *page, ssize_t count,
->                                         unsigned int *val)
-> @@ -652,7 +650,19 @@ static const struct configfs_group_operations o2nm_node_group_group_ops = {
->  	.drop_item	= o2nm_node_group_drop_item,
->  };
->  
-> +static void o2nm_node_group_release(struct config_item *item)
-> +{
-> +	struct o2nm_node_group *ns = to_o2nm_node_group(to_config_group(item));
-> +
-> +	kfree(ns);
-> +}
-> +
-> +static const struct configfs_item_operations o2nm_node_group_item_ops = {
-> +	.release	= o2nm_node_group_release,
-> +};
-> +
->  static const struct config_item_type o2nm_node_group_type = {
-> +	.ct_item_ops	= &o2nm_node_group_item_ops,
->  	.ct_group_ops	= &o2nm_node_group_group_ops,
->  	.ct_owner	= THIS_MODULE,
->  };
-> @@ -712,10 +722,10 @@ static struct config_group *o2nm_cluster_group_make_group(struct config_group *g
->  
->  	config_group_init_type_name(&cluster->cl_group, name,
->  				    &o2nm_cluster_type);
-> -	configfs_add_default_group(&ns->ns_group, &cluster->cl_group);
-> -
->  	config_group_init_type_name(&ns->ns_group, "node",
->  				    &o2nm_node_group_type);
-> +
-> +	configfs_add_default_group(&ns->ns_group, &cluster->cl_group);
->  	configfs_add_default_group(o2hb_group, &cluster->cl_group);
->  
->  	rwlock_init(&cluster->cl_nodes_lock);
+> I'm not really quite that fast in reality ;)
 
+And I thought you might have used AI to do it quickly for you :-)
+
+-- 
+~Vinod
