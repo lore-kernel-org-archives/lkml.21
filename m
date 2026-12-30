@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.111.35.108
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798601108;
-	b=qhcJjlnTWqEpxGPuctkBF6hwtEKWWyKl8mAAMjGNLFjRLth+I0CEHT73kB4+PyUr6nSS
-	 wovxZXoHGA5pnPXqz6/tV0bbRFyNYsPwEzYL4EsqYMtq+YWqOxx6g5jwJj2Wt5lqYoWU2
-	 Yq2iSuDuWdNZnsHlUa+H5YiAz23KUs2nXcml9y1jr0gpu9sLVKNDZvu5xW4+1CA6qofxg
-	 SE6cQjEb7CS/JKaF3ueg/dfX5w7R8ttrYZ5tFWF9Jp+ceWNtbwwPHw+dq6kGTkoXnV1L8
-	 ScDc5acbqtsuaAZaE1TzHASG+6GsmrKaP9zP/WUMf21XnxOpi3BCBH5zo3k13bSD5TA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798601108;
-	h=DMARC-Filter:X-Originating-IP:X-Works-Smtp-Source:Received:
-	 DKIM-Signature:X-Session-ID:MIME-Version:Message-ID:Date:From:
-	 Importance:To:Cc:Subject:X-Originating-IP:X-Works-Send-Opt:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=OF1H1II2IdQYrotAaNCkklvsXsSvv5R6+fr83/6PiGk=;
-	b=PIgF7jbcIAFjc862JVPOH2Skl00L2KXtO72SjxEavM+C/2ly2/qXjZIvikgXFsPuuOSP
-	 P/a80g9x7tBXSKyoRhMGlbMSqOdBmIbv5KuHBrdMU3+UHH85q0/jngDJeaOYj2flQVacD
-	 8pXmN5gYafA7SG3pXgmGtEOXh8jJmpIxkgFYAUlV/2efgKveMsZPo7gFfhiLGZZuK+Fns
-	 5zWwe99NvbBY90qtbOEkV6MUOQLrqaoB9j16tD4pwz1Yx2ZlINVMS13cZInpB+CqZuVVF
-	 +u4azqrTiMcRit7CRy527meEnBPiIAUBbi4eflaBb6Z4OGTYHtWucoD4JQ1Lh4KswOQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=naver.com;
-	spf=pass smtp.mailfrom=naver.com;
-	dkim=pass header.d=naver.com header.i=@naver.com header.a=rsa-sha256 header.s=s20171208 header.b=cqYrzfrE;
-	arc=none smtp.remote-ip=114.111.35.108
-Received: from cvsmtppost18.nm.naver.com (cvsmtppost18.nm.naver.com [114.111.35.108])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798601211;
+	b=G8oRmcXlOEcejuVoF8mq0Vx6xxw4Bahwml45b35WMWQxdNz38S1NZCeWk6yoI6+fDRn5
+	 N4sYhMEn1ZvtjEZDw3RyQZOaiiZ9yHDprujKlPKmq7gjIxae1M8wHREYzySnyTRbANvnV
+	 23YqWf/if5NTjHOCazXK7zv8/yDSOhPmhT9TYlIMb9B1blPClN1kpiiE9KCfL2XNMknor
+	 sLecWu4JGFD6Dv09RVmG+EQYzPTHQXjdWd4OhbEm2JITYAlloxoToj2X4m9Dt4a2oxov4
+	 hInasybNf3ukbc4+2BTvln/h0SO4PUFN0VMUUYbc7Nhe7+RPyIBg6tH3fo7f2j7Tpfg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798601211;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=MXx12Ca1Dqqr2zB3ZGhCYaZ62ZUrjso4UtIiqp+gEkk=;
+	b=D2Z4s9LP3c92/qFuTxGxNqZkP3DnNtRkNj3WiRZ1wrt0GCDOvqgMfK5RnRB8JpjH3fnF
+	 GM8cYTa8tXJuSIeE/xLCfs4CwpLmC0qvbr/q0vQxF8gX8m9PnnnnbyCwnwQ8tDDdouvK/
+	 wa9IPcGUMfNLh+JMyUl//3Ql+sQTxGADSQBolNeGiyqd7lKKOowoxOXPjeZbe+/ShTbSf
+	 qxJEOlEOMaGAtBgmJDws+p4TjkJqynDgJJVMwN3EN0p9Lp7TSvgbPkZSV3g9SvwADn/Cr
+	 uPVMHdPRzsI9PVVXyAq3xvg+BW+zObI/LZgyc2BERbZToj1SwlAsevbh8HiHOQwVSLg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cb3qXk3V;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75F82606A31F;
+	Wed, 30 Dec 2026 03:26:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cb3qXk3V
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798601210;
+	b=yMnJSdOy98YsaP/kRTQ1mtkv8lPF/J/xR89VBxLpuWgpYU2WbmnjLwPGzSAYKq4RfGZP
+	 XMzWNFY4kgRlVxH2gnYcqW2MKjis/rpap8H4jTkzIlLUzl30Fd/olfzR96myBUJKw+ZsB
+	 z+2BgVg7BxpFfC37MhdiO9Wnrf9whL6ZmQgwEyW57KjXPNnYzSFOCih+X/LloxEHTiQ2o
+	 foBTQoqoe+FKUkvvsLdhSbdJIFDTME0WDMi6cIpGsuXAeadg8bWUW3mB00PE5eXS04Hgg
+	 7DmeVMVnZiOSUwgdzTAoflD9P7EnzBA1XUzQAnC9EP7IFHBLDfXTd2AeXO8oaF1m4NQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798601210;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=MXx12Ca1Dqqr2zB3ZGhCYaZ62ZUrjso4UtIiqp+gEkk=;
+	b=etKvpLiNwJU5hpuyMM8MRSxf4FKlcLho15vaMgaD5rn9cetfB1J4fkfWFvc/ttSZOLgo
+	 jNiiJexIySeNT9hs2EWZedKAuughmxU06xRcy5SWYz2OoVyYgzt0TgZNu7oGAU86UaXh1
+	 JusH8j9LW7KZs9EnhjKsC9WQK/fIHVorqvaPvO3f5ZQ913YvJTSAZxHMvueNt44r1MqdW
+	 SeRobfHSSCE3AVi5rQFvLB5TaqwUh7X0UxO2p2h+hvK4bR1DcYILnKcsQg33GrSgOqGV+
+	 7EjLTVEx8/5aknHL87xCswUXrEJgLIqjOkP8e8ASvXKkr7StFNrXrjL2w2sSntdtW3A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29FAD606A31F;
-	Wed, 30 Dec 2026 03:25:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29FAD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=naver.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=naver.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=naver.com header.i=@naver.com header.a=rsa-sha256 header.s=s20171208 header.b=cqYrzfrE
-X-Works-Smtp-Source: frnmFo2lFqJCpNmlaxgwWHF0
-Received: from nv1m-hmac-real-8 ([10.174.201.121])
-  by cvsmtppost18.nm.naver.com with ESMTP id ce4qo2uwRGCcwBhNe-p2tQ
-  for <multiple recipients>;
-  Wed, 30 Dec 2026 03:24:59 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=naver.com; s=s20171208;
-	t=1798601099; bh=OF1H1II2IdQYrotAaNCkklvsXsSvv5R6+fr83/6PiGk=;
-	h=Message-ID:Date:From:To:Subject:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=cqYrzfrEGp1Yld29EituXvMeTDVBkREHbW3nH7SVGuWfB3CBaNh3U8JYrdiFN+ZBX
-	 5E4mufO4n1cXPjw3QB80wSqJVplEi7eME+nOM5WM5JdCZIljqNUfC3u6YLE0abNnsG
-	 cKJpcxYC6snNU9zcOso/CMIIk2qMLiw8pCDvImp8ZuIq7MHjGfM0iKM42CBaf5S0GZ
-	 XeKAdQmfp/dCTjcYWKmnEbfmRc8JcXPbQVGWAObNshlo/jbLPnMae+6mqK5MI1JJAg
-	 i+dxSJJ28VT/c/If8bKegSfoh7NiklyTQn4A26OPMgIwX1qjB0ZyOxJqCx4067y/lg
-	 ddDbEz6OoBcjA==
-X-Session-ID: 341d8be1b51486e727b04a2fb46520addc860510e169c9335a3cb19dea65ee3f
+	by smtp.kernel.org (Postfix) with ESMTPS id 330E91F000DA;
+	Wed, 30 Dec 2026 03:26:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798601210;
+	bh=MXx12Ca1Dqqr2zB3ZGhCYaZ62ZUrjso4UtIiqp+gEkk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Cb3qXk3VFP11A8oBY3x2h+VMhrdCzboCrkErUFggJ28j52clbTxxP5ZMX2VPnIooO
+	 lFAvGwZLq2rx6YMTJEhFtGFqyXYDjix7Xo3yigeLjI6gf3hmA07fJ+5oLrQSenu2oC
+	 8bECY7nWSwXt95GF/A1U5k/omhGLcEvva9gv2AVqy8GZi2/4cspQYSCmscHGQ2V5XP
+	 h2ZSp35U/+okFqWL9z3cfG/1QfSOzQBfCt6I5m8GZ2BriH+tIBCsgwLPw4cZWIw/zV
+	 FHAXOib6+T/xYxqclmSrqj8Mu1L3TxzBGDFNTSsku+/08C8q8yjIz+i3vaZRXa1e4w
+	 jwT4msQnIRtcw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B39BF5899D;
+	Wed, 30 Dec 2026 03:26:49 +0000 (UTC)
+From: Harpreet Saini via B4 Relay <devnull+sainiharpreet29.yahoo.com@kernel.org>
+Date: Tue, 29 Dec 2026 22:26:37 -0500
+Subject: [PATCH v7 1/2] dt-bindings: input: Add PixArt PAJ7620 gesture
+ sensor
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,121 +83,157 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <7cb0a2261d52f01dde95178a117a274b@cweb013.nm>
-Date: Wed, 30 Dec 2026 12:24:58 +0900
-From: =?utf-8?B?7Jyk7J287Y+J?= <dlfvud777@naver.com>
-Importance: normal
-To: <sai.krishna.potthuri@amd.com>,
-	<dileepkumar.nagavarapu@amd.com>
-Cc: <linux-iio@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>,
-	<jic23@kernel.org>
-Subject: =?utf-8?B?W0JVRy9SRkNdIGlpbzogYWRjOiB4aWxpbngteGFkYzogZGl2aXNvciBtYXBwaW5nIGNhbg==?=
-	=?utf-8?B?IGV4Y2VlZCA1MCBNSHo=?=
-X-Works-Send-Opt: vwerp4wvjHmmjAbXFr39jAkYKxurFAgmFoglKXwtxBmwjAg=
-Content-Type: text/plain;
-	charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261229-paj7620-v7-1-346b8d6e3b83@yahoo.com>
+References: <20261229-paj7620-v7-0-346b8d6e3b83@yahoo.com>
+In-Reply-To: <20261229-paj7620-v7-0-346b8d6e3b83@yahoo.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Harpreet Saini <sainiharpreet29@yahoo.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798601209; l=3992;
+ i=sainiharpreet29@yahoo.com; s=20260427; h=from:subject:message-id;
+ bh=pgRX/TD0ZVc0IYKkiqepasW6uO8/yCf5Gu+Q3Czhzqg=;
+ b=t8v5exZpMZhpu7XgkSEJ47py9fdzjkDziSFb6P35YxPhwRgymm3h1IhSNBVTvFqKeHunXPf+0
+ IgEyS8y7ctUAuxO+IQGGb66EwZGQNFkynBOzFBfzXn9zvEWvrDutIPO
+X-Developer-Key: i=sainiharpreet29@yahoo.com; a=ed25519;
+ pk=xht+vKyGRLShWSTBYoH2qBaDzKUL90zr77TVwj1ra9s=
+X-Endpoint-Received: by B4 Relay for sainiharpreet29@yahoo.com/20260427
+ with auth_id=754
+X-Original-From: Harpreet Saini <sainiharpreet29@yahoo.com>
+Reply-To: sainiharpreet29@yahoo.com
+Content-Transfer-Encoding: 7bit
 
-SGVsbG8sCgpJIHdvdWxkIGxpa2UgdG8gcmVwb3J0IGEgc3VwcG9ydGVkLWRpdmlzb3Igc2VsZWN0
-aW9uIGlzc3VlIGluCnhhZGNfenlucV9zZXR1cCgpLiBUaGUgUFMtWEFEQyBzZXJpYWwgY2xvY2sg
-aXMgbGltaXRlZCB0byA1MCBNSHogYnkKVUc1ODUsIGJ1dCB0aGUgbWFwcGluZyBvZiB0aGUgaW50
-ZXJtZWRpYXRlIHF1b3RpZW50IGNhbiBzZWxlY3QgYQpoYXJkd2FyZSBkaXZpc29yIHRoYXQgaXMg
-dG9vIHNtYWxsLgoKQXQgYSBDQ0YgaW5wdXQgcmF0ZSBvZiAxMDgsMzMzLDMzMyBIejoKCiAgcXVv
-dGllbnQgPSAxMDgsMzMzLDMzMyAvIDUwLDAwMCwwMDAgPSAyCiAgdGhlIG92ZXItbGltaXQgY2hl
-Y2sgaW5jcmVtZW50cyBpdCB0byAzCiAgZGl2IDw9IDMgc2VsZWN0cyBESVYyCiAgc2VyaWFsIHJh
-dGUgPSA1NCwxNjYsNjY2LjUgSHosIGFib3ZlIDUwIE1IegoKRElWNCBpbnN0ZWFkIGdpdmVzIDI3
-LDA4MywzMzMuMjUgSHouIFRoZSA8PTcgYW5kIDw9MTUgbWFwcGluZ3MgaGF2ZQp0aGUgc2FtZSBk
-b3dud2FyZC1tYXBwaW5nIGlzc3VlLiBBIGZyYWN0aW9uYWwgYm91bmRhcnkgYWxzbyBtYXR0ZXJz
-OgoxMDAsMDAwLDAwMSBIeiAvIDIgZXhjZWVkcyB0aGUgbGltaXQgYWx0aG91Z2ggaW50ZWdlciBk
-aXZpc2lvbiBjYW4KaGlkZSB0aGUgZXhjZXNzLgoKVGhlIGlubGluZSBjYW5kaWRhdGUgY29tcGFy
-ZXMgdGhlIG9yaWdpbmFsIGlucHV0IHJhdGUgYWdhaW5zdCB0aGUKc3VwcG9ydGVkLWRpdmlzb3Ig
-bGltaXRzLiBJdCBzZWxlY3RzIHRoZSBzbWFsbGVzdCBzdXBwb3J0ZWQgZGl2aXNvcgp0aGF0IHNh
-dGlzZmllcyB0aGUgbGltaXQgYW5kIHJlamVjdHMgemVybyBvciBhbiBpbnB1dCBhYm92ZSA4MDAg
-TUh6LAp3aGVyZSBldmVuIERJVjE2IGNhbm5vdCBzYXRpc2Z5IGl0LiBUaGUgbGFyZ2VzdCBwcm9k
-dWN0IGlzIDgwMCwwMDAsMDAwLAp3aGljaCBmaXRzIGEgMzItYml0IHVuc2lnbmVkIGxvbmcuIFRo
-ZXNlIGhpZ2gtcmF0ZSBib3VuZGFyeSBjYXNlcyBhcmUKc291cmNlLW1vZGVsIGlucHV0cywgbm90
-IGNsYWltcyBvZiBzdXBwb3J0ZWQgcGh5c2ljYWwgUENBUCByYXRlcy4KClRoZSBvcmlnaW5hbCBQ
-Q0FQIGNhcC9yZXN0b3JlIHBhdGggcmVtYWlucyB1bmNoYW5nZWQuIEl0cyBjYWNoZWQgcmF0ZQpp
-cyB0aGUgb3JpZ2luYWwgaW5wdXQgcmVzdG9yZWQgYWZ0ZXIgQ0ZHIGlzIHdyaXR0ZW4sIHNvIHJl
-cGxhY2luZyB0aGF0CnZhbHVlIHdpdGggdGhlIHRlbXBvcmFyeSBjYXAgd291bGQgY2hvb3NlIGZv
-ciB0aGUgd3JvbmcgZmluYWwgcmF0ZS4KCkJhc2U6IGVjNGJmZWM4NGE4NmY3ZGMwNTZjM2Q0NGQ3
-YmYyN2UzOTRlMmMyZDcgKG1hc3RlciBjaGVja2VkIDIwMjYtMTItMjkpLgpUaGUgbWFwcGluZyBh
-bHNvIHJlbWFpbmVkIGluIHRoZSBmb3VyIGNoZWNrZWQgSUlPIHJlZnMuIFRoZSBwZW5kaW5nIHY3
-CmNvcmUvcGxhdGZvcm0gc3BsaXQgbW92ZXMgdGhpcyBjb2RlIHdpdGhvdXQgY29ycmVjdGluZyB0
-aGUgbWFwcGluZy4KTm8gZXhhY3QgZHVwbGljYXRlIHdhcyBpZGVudGlmaWVkIGluIHRoZSBib3Vu
-ZGVkIHB1YmxpYyByZXZpZXc7IHRoaXMKZG9lcyBub3QgZXhjbHVkZSBxdWV1ZWQsIHByaXZhdGUg
-b3IgdW5pbmRleGVkIHdvcmsuIFRoZSBvcmlnaW5hbCBkcml2ZXIKaW50cm9kdWN0aW9uIGJkYzhj
-ZGExZDAxMCBhbHNvIGNvbnRhaW5zIHRoZSBtYXBwaW5nLgoKVmFsaWRhdGlvbjoKCi0gVGhlIG1p
-bmltYWwgY2FuZGlkYXRlIGFuZCBhIHNlcGFyYXRlIG9ic2VydmVyIGltYWdlIGJ1aWx0IGZvciBB
-Uk0KICB3aXRoIEdDQyAxMy40LjAuIE5vIGNvbXBpbGVyIHdhcm5pbmcvZXJyb3Igd2FzIGZvdW5k
-IGluIHRoZSByZXRhaW5lZAogIG1pbmltYWwtY2FuZGlkYXRlIGJ1aWxkIGxvZy4KLSBUaGUgb2Jz
-ZXJ2ZXIgaW1hZ2UgcmFuIGFzIDcuNC4wLXhhZGM0MiBvbiBhbiBBWDcwMTVCL1p5bnEtNzAxNS4K
-ICBSZXF1ZXN0ZWQgaW5wdXQgMTA4LDMzMywzMzQgSHogcm91bmRlZCB0byBhIHJlcG9ydGVkIDEw
-OCwzMzMsMzMzIEh6LgogIFBhdGNoZWQgbmF0aXZlIHNldHVwIHNlbGVjdGVkIERJVjQsIENGRyAw
-eDgwMDAxMTE0LiBUaHJlZSBsYXRlciBBUDAKICByZWFkcyBnYXZlIDB4ODAwMTExMTQ6IERGSUZP
-VEggY2hhbmdlZCwgdGhlIGRpdmlzb3IgZGlkIG5vdC4KLSBUd2VsdmUgSUlPIHJhdyByZWFkcyBz
-dWNjZWVkZWQ6IHRlbXBlcmF0dXJlLCBWQ0NJTlQgYW5kIFZDQ0FVWCBmb3VyCiAgdGltZXMgZWFj
-aC4gWEFEQyBJUlEgY291bnQgaW5jcmVhc2VkIDMzIHRvIDQ1IChMaW51eCBJUlEgMjYsIEdJQyAz
-OSkuCi0gVGhlIDE5NyBhcml0aG1ldGljIGNhc2VzLCAxMCBwYXRoIG1vZGVscyBhbmQgOCBuZWdh
-dGl2ZSBjb250cm9scyBhcmUKICBQeXRob24gc291cmNlLWJvdW5kIGNoZWNrcyBhZ2FpbnN0IGFu
-IGV4YWN0LXJhdGlvbmFsIG9yYWNsZSwgbm90CiAgaGFyZHdhcmUgdHJpYWxzIG9yIGV4ZWN1dGlv
-biBvZiB0aGUgQyBkcml2ZXIuCi0gUGlubmVkIGNoZWNrcGF0Y2gucGwgcGFzc2VkIGJvdGggcmVj
-b3JkZWQgbW9kZXMgb24gdGhlIDM4LWxpbmUgcmF3CiAgZGlmZjogMCBlcnJvcnMsIDAgd2Fybmlu
-Z3MuIFRoaXMgaXMgbm90IERDTyBjZXJ0aWZpY2F0aW9uLgoKVGhlIG9ic2VydmF0aW9uIGhlbHBl
-ciBzZXQgdGhlIGlucHV0IHdpdGggdGhlIGludGVyZmFjZSBkaXNhYmxlZDsKcGF0Y2hlZCB4YWRj
-X3p5bnFfc2V0dXAoKSBzZWxlY3RlZCB0aGUgZGl2aXNvci4gVGhlIGNhbmRpZGF0ZSdzIHNldHVw
-LApJUlEgYW5kIEZJRk8tYWNjZXNzIGJvZGllcyB3ZXJlIHVuY2hhbmdlZCBieSBpbnN0cnVtZW50
-YXRpb24uIE9ubHkgdGhlCm9ic2VydmVyIGltYWdlIHdhcyBib290ZWQ7IHRoZSBtaW5pbWFsLWNh
-bmRpZGF0ZSBpbWFnZSBhbG9uZSB3YXMgbm90LgpUaGUgb2JzZXJ2ZXIgaGFkIG9uZSBzZXBhcmF0
-ZSBsb2dnaW5nLWZvcm1hdCB3YXJuaW5nOiBsaW1pdD0ldSByZWNlaXZlZAphbiB1bnNpZ25lZC1s
-b25nIGNvbnN0YW50LiBUaGUgdGVzdGVkIEFSTTMyIGxvZyByZWNvcmRlZCA1MDAwMDAwMCwgYW5k
-CkNGRy9JSU8vSVJRIGV2aWRlbmNlIHdhcyByZWNvcmRlZCBpbmRlcGVuZGVudGx5LiBUaGlzIGhl
-bHBlciBpcyBleGNsdWRlZApmcm9tIHRoZSBwcm9wb3NlZCBwYXRjaC4KClRoZSBzdG9jayBvdmVy
-LWxpbWl0IERJVjIgd2FzIG5vdCBwcm9ncmFtbWVkLiBSZXBvcnRlZCByYXRlcyBhbmQgQ0ZHCmFy
-aXRobWV0aWMgYXJlIG5vdCBvc2NpbGxvc2NvcGUgbWVhc3VyZW1lbnRzIG9yIGNhbGlicmF0ZWQg
-QURDIHJlc3VsdHMuCkdlbmVyYWwgY2xvY2stcHJvdmlkZXIgcm91bmRpbmcgYW5kIGxhdGVyIGNv
-bmN1cnJlbnQgcmF0ZSBjaGFuZ2VzIGFyZQpvdXRzaWRlIHRoaXMgbmFycm93IHNlbGVjdG9yIGNv
-cnJlY3Rpb24uCgpUaGUgaGVscGVyIHJlc3RvcmVkIHNldmVuIHNhdmVkIEFEQyByZWdpc3RlcnMg
-YW5kIGludGVyZmFjZS9yYXRlL21hc2sKb24gdW5iaW5kLiBBIHNlcGFyYXRlIGRlYnVnZ2VyIGV4
-aXQgZXJyb3Igd2FzIHByZXNlcnZlZDsgbGF0ZXIgbWVtb3J5CmFuZCBzcGVjaWZpZWQgc3RhdGlj
-IHNldHRpbmdzIHdlcmUgcmVjb3ZlcmVkIHdpdGggZXhwbGljaXQgZXhjbHVzaW9ucy4KQ1BVMSBz
-Y3JhdGNoLXJlZ2lzdGVyIHByZXNlcnZhdGlvbiBhbmQgdGhlIGNvbXBsZXRlIGR5bmFtaWMgc3Rh
-dGUgd2VyZQpub3QgcHJvdmVuOyBhIHRpbWVyIHBlbmRpbmcgYml0IHdhcyByZWNyZWF0ZWQgaW4g
-c29mdHdhcmUuIFRoaXMgaXMKcXVhbGlmaWVkIHJlY292ZXJ5LCBub3QgYW4gdXBzdHJlYW0gcmVz
-dG9yYXRpb24gZ3VhcmFudGVlIG9yIGEgZnVsbHkKcmVzdG9yZWQgZHluYW1pYy1zeXN0ZW0gY2xh
-aW0uIEl0IGlzIHNlcGFyYXRlIGZyb20gdGhlIGRyaXZlciByZXN1bHQuCgpDb2RleCBhc3Npc3Rl
-ZCB3aXRoIHNvdXJjZSBhbmFseXNpcywgdGhlIGNhbmRpZGF0ZSBjaGFuZ2UsIFB5dGhvbiBjaGVj
-a3MsCnRlc3QvYnVpbGQgYXV0b21hdGlvbiBhbmQgdGhpcyBkcmFmdC4KCkNvdWxkIHlvdSByZXZp
-ZXcgdGhlIGNvbXBhcmlzb25zIGFuZCB1cHBlci1ib3VuZCByZWplY3Rpb24sIGFuZCBhZHZpc2UK
-dGhlIGFwcHJvcHJpYXRlIGJhc2Ugd2hpbGUgdGhlIHBsYXRmb3JtIHNwbGl0IGlzIHVuZGVyIHJl
-dmlldz8KClJlZmVyZW5jZXM6Cmh0dHBzOi8vZG9jcy5hbWQuY29tL3IvZW4tVVMvdWc1ODUtenlu
-cS03MDAwLVNvQy1UUk0vU2VyaWFsLUNoYW5uZWwtQ2xvY2stRnJlcXVlbmN5Cmh0dHBzOi8vZ2l0
-aHViLmNvbS90b3J2YWxkcy9saW51eC9ibG9iL2VjNGJmZWM4NGE4NmY3ZGMwNTZjM2Q0NGQ3YmYy
-N2UzOTRlMmMyZDcvZHJpdmVycy9paW8vYWRjL3hpbGlueC14YWRjLWNvcmUuYwpodHRwczovL2xr
-bWwuaXUuZWR1LzI2MTIuMi8xNTg3NS5odG1sCgpSZWdhcmRzLApZb29uIElsIFB5dW5nCmRsZnZ1
-ZDc3N0BuYXZlci5jb20KaHR0cHM6Ly9naXRodWIuY29tL3lvb25pcAoKQ2FuZGlkYXRlIGRpZmYg
-Zm9yIGRpc2N1c3Npb24gZm9sbG93cy4gVGhpcyBpcyBhIEJVRy9SRkMsIG5vdCBhIHNpZ25lZC1v
-ZmYKcGF0Y2ggc3VibWlzc2lvbi4gTm8gRENPIGNlcnRpZmljYXRpb24gb3IgbWFpbnRhaW5lciBh
-Y2NlcHRhbmNlIGlzIGNsYWltZWQuCgpkaWZmIC0tZ2l0IGEvZHJpdmVycy9paW8vYWRjL3hpbGlu
-eC14YWRjLWNvcmUuYyBiL2RyaXZlcnMvaWlvL2FkYy94aWxpbngteGFkYy1jb3JlLmMKLS0tIGEv
-ZHJpdmVycy9paW8vYWRjL3hpbGlueC14YWRjLWNvcmUuYworKysgYi9kcml2ZXJzL2lpby9hZGMv
-eGlsaW54LXhhZGMtY29yZS5jCkBAIC0zMzksNyArMzM5LDYgQEAKIAlzdHJ1Y3QgeGFkYyAqeGFk
-YyA9IGlpb19wcml2KGluZGlvX2Rldik7CiAJdW5zaWduZWQgbG9uZyBwY2FwX3JhdGU7CiAJdW5z
-aWduZWQgaW50IHRja19kaXY7Ci0JdW5zaWduZWQgaW50IGRpdjsKIAl1bnNpZ25lZCBpbnQgaWdh
-cDsKIAl1bnNpZ25lZCBpbnQgdGNrX3JhdGU7CiAJaW50IHJldDsKQEAgLTM1MSw3ICszNTAsNyBA
-QAogCXhhZGMtPnp5bnFfaW50bWFzayA9IH4wOwogCiAJcGNhcF9yYXRlID0gY2xrX2dldF9yYXRl
-KHhhZGMtPmNsayk7Ci0JaWYgKCFwY2FwX3JhdGUpCisJaWYgKCFwY2FwX3JhdGUgfHwgcGNhcF9y
-YXRlID4gMTZVTCAqIHRja19yYXRlKQogCQlyZXR1cm4gLUVJTlZBTDsKIAogCWlmIChwY2FwX3Jh
-dGUgPiBYQURDX1pZTlFfUENBUF9SQVRFX01BWF9IeikgewpAQCAtMzYwLDE5ICszNTksMTIgQEAK
-IAkJCXJldHVybiByZXQ7CiAJfQogCi0JaWYgKHRja19yYXRlID4gcGNhcF9yYXRlIC8gMikgewot
-CQlkaXYgPSAyOwotCX0gZWxzZSB7Ci0JCWRpdiA9IHBjYXBfcmF0ZSAvIHRja19yYXRlOwotCQlp
-ZiAocGNhcF9yYXRlIC8gZGl2ID4gWEFEQ19aWU5RX1RDS19SQVRFX01BWF9IeikKLQkJCWRpdisr
-OwotCX0KLQotCWlmIChkaXYgPD0gMykKKwkvKiBSb3VuZCB1cCB0byBhIHN1cHBvcnRlZCBkaXZp
-ZGVyIHRvIGtlZXAgVENLIHdpdGhpbiBpdHMgbGltaXQuICovCisJaWYgKHBjYXBfcmF0ZSA8PSAy
-VUwgKiB0Y2tfcmF0ZSkKIAkJdGNrX2RpdiA9IFhBRENfWllOUV9DRkdfVENLUkFURV9ESVYyOwot
-CWVsc2UgaWYgKGRpdiA8PSA3KQorCWVsc2UgaWYgKHBjYXBfcmF0ZSA8PSA0VUwgKiB0Y2tfcmF0
-ZSkKIAkJdGNrX2RpdiA9IFhBRENfWllOUV9DRkdfVENLUkFURV9ESVY0OwotCWVsc2UgaWYgKGRp
-diA8PSAxNSkKKwllbHNlIGlmIChwY2FwX3JhdGUgPD0gOFVMICogdGNrX3JhdGUpCiAJCXRja19k
-aXYgPSBYQURDX1pZTlFfQ0ZHX1RDS1JBVEVfRElWODsKIAllbHNlCiAJCXRja19kaXYgPSBYQURD
-X1pZTlFfQ0ZHX1RDS1JBVEVfRElWMTY7Cg==
+From: Harpreet Saini <sainiharpreet29@yahoo.com>
+
+Add Device Tree bindings for Pixart PAJ7620 gesture sensor.
+The sensor supports 9 hand gestures via I2C interface.
+
+The GPIO controller properties are included to describe the
+hardware's ability to repurpose SPI pins as GPIOs when the
+sensor is used in I2C mode.
+
+Signed-off-by: Harpreet Saini <sainiharpreet29@yahoo.com>
+---
+ .../devicetree/bindings/input/pixart,paj7620.yaml  | 92 ++++++++++++++++++++++
+ .../devicetree/bindings/vendor-prefixes.yaml       |  2 +
+ 2 files changed, 94 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/input/pixart,paj7620.yaml b/Documentation/devicetree/bindings/input/pixart,paj7620.yaml
+new file mode 100644
+index 000000000000..ef7e150f6688
+--- /dev/null
++++ b/Documentation/devicetree/bindings/input/pixart,paj7620.yaml
+@@ -0,0 +1,92 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/input/pixart,paj7620.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: PixArt PAJ7620 Gesture Sensor
++
++maintainers:
++  - Harpreet Saini <sainiharpreet29@yahoo.com>
++
++description:
++  The PixArt PAJ7620 is a gesture recognition sensor with an integrated
++  infrared LED and CMOS array. It communicates over an I2C interface and
++  provides gesture data via a dedicated interrupt pin. When operating in
++  I2C mode, the unused SPI pins can be repurposed as GPIOs.
++
++allOf:
++  - $ref: input.yaml#
++  - $ref: /schemas/spi/spi-peripheral-props.yaml#
++
++properties:
++  compatible:
++    const: pixart,paj7620
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  vdd-supply:
++    description: Main power supply.
++
++  vbus-supply:
++    description: I/O and I2C bus power supply.
++
++  vled-supply:
++    description: Power for the integrated IR LED.
++
++  linux,keycodes:
++    description:
++      List of keycodes mapping to the 9 supported gestures.
++    items:
++      - description: Keycode for up gesture
++      - description: Keycode for down gesture
++      - description: Keycode for left gesture
++      - description: Keycode for right gesture
++      - description: Keycode for forward gesture
++      - description: Keycode for backward gesture
++      - description: Keycode for clockwise gesture
++      - description: Keycode for counter-clockwise gesture
++      - description: Keycode for wave gesture
++
++  gpio-controller: true
++
++  "#gpio-cells":
++    const: 2
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - vdd-supply
++  - vbus-supply
++  - vled-supply
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/irq.h>
++    #include <dt-bindings/input/input.h>
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        gesture@73 {
++            compatible = "pixart,paj7620";
++            reg = <0x73>;
++            interrupt-parent = <&gpio>;
++            interrupts = <4 IRQ_TYPE_EDGE_FALLING>;
++            vdd-supply = <&reg_3v3>;
++            vbus-supply = <&reg_1v8>;
++            vled-supply = <&reg_3v3>;
++            linux,keycodes = <KEY_UP KEY_DOWN KEY_LEFT KEY_RIGHT
++                             KEY_ENTER KEY_BACK KEY_NEXT KEY_PREVIOUS
++                             KEY_MENU>;
++            gpio-controller;
++            #gpio-cells = <2>;
++        };
++    };
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index ee7fd3cfe203..d73a0bf62b62 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -1273,6 +1273,8 @@ patternProperties:
+     description: Pine64
+   "^pineriver,.*":
+     description: Shenzhen PineRiver Designs Co., Ltd.
++  "^pixart,.*":
++    description: PixArt Imaging Inc.
+   "^pixcir,.*":
+     description: PIXCIR MICROELECTRONICS Co., Ltd
+   "^plantower,.*":
+
+-- 
+2.43.0
+
+
