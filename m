@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798612653;
-	b=YT4xEEt7nZtVPpXSYz98nD2ZGfJcBHSqnNJF5nzOuh+tacrZsGO6cvnWy48cijhkWXaj
-	 eU1nxjrhxi/rsN5wvgEwj5m/i0YI1pq11ebrg12T14ifn2TNb5BQupmSSf6PlemdhPk0c
-	 2QEnzM6nsNRena8IDGY1xMixMadfwwxc+3Kr/ZP1DXgYD+Nlh41YZ1unGestYZ5w+jjDY
-	 rGcNsDMhyfHPUsoSTcAMuGJR0eiLypaIvzsb/ab96aAe6ahhTLYjqLc27Aq0tDzkAsuiP
-	 d1yRhSBRyOp6WCS/fGO2iYtdoDt6k0jTQ+3J0rX6nFmsjB0JUOlJI/EUKgPWLYwhc0A==
+	t=1798612655;
+	b=WPaK9vdmB7VPt+0klU1w8etkxu71Kt1RFwxYVIKkdusz96vA0/4OFlOKO6KhEd9zTU4f
+	 qQhOSNQf9IGQSo8snLMHeESwrOKTxnx93n6Wyj14gVuNKtI4kqKHyOIifFDxaUQyRB2x6
+	 OCZcpIUfEAPXcyUbA4Jk3wD9KNeU7ihPubE7g9rMRnEOdB0P4pXhLZNONGTjc0jLVEmyS
+	 c+bjThSE5H9xJJo2rCRM3x7AND16Gw2qDZTyvVBc4WdHIMvtfp9JSk5PKppC8XxJC34aw
+	 iAL53XCQ+wo938HJc/cA7kpgjexv8rKO82U0QpDynHV89cU3n8e5xP287M2o6IZ7iEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798612653;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798612655;
 	h=DMARC-Filter:Received:Received:From:To:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
 	 X-Coremail-Antispam;
-	bh=Mlw/P6n7sP3m9r8DREE5yK6pg7ZOkZI88ajisM8Xuhw=;
-	b=dMv7+j6+ZGz02PCuyL9oKqFi360gDS0L/FhcuOLSXZmG8YmxAu27iUoI6hgQbEOcTUI6
-	 yJLQ7w4OWU4decc80vSsTa9uxcdojTAmYBCX+raxCfIAY3OZsHypgCC/Y44BMRJMfQNKY
-	 5vmyCNxaS1kt8Wn3M7Sr7l1ahYyGaXplqu2j8NM9yQ6edawG/uf+3Lo0xonN7gXmYMN71
-	 ESu7/W1Hn9oU6tEKyxW20ezkbr3fZQooRulaUFg5aNJPFtlmXAD7JACcMuSOFxWrfnuBl
-	 Ml4dh5SmuYAFl2HB1dC0YGRBHn/xi1VfTlqkmC5twqNTfsT6NpTv0pSIqL8G7u8LuWw==
+	bh=hoGZvMPihxdd5G9WNC/tDAXRokB2rzfPOFvj1k7dXTc=;
+	b=HxmqBuoQSO02GbKucRzLBhDREj1eaGwnjCMYbKnouJMUUF+Xu7kGLQRM8DV4PnkAb4gx
+	 yE8ke001HehVt73X7TxbCNs1UlU5tSTkkaIQ3qhV9+P80b4v9dmOul0i2axJVNfuVIG2h
+	 9L7oMurBAHE683mFsZOrl2m6PMWzD4YT6I8HazEefMoHqHjZ4SghyFZFnGW9SgcCVtXAm
+	 wXn7N02atCMnDF0o+1JuYH8cQY4Ri5sviUCe51atMk987ntwwyDp1OKp9zm4oQwOTOdjs
+	 2iT/7JE1VbFn5z3TXttoMf5VtGf96sFLq8VXLeGLPc5311842KwhB8wQvipZ7b76Y6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=loongson.cn;
 	spf=pass smtp.mailfrom=loongson.cn;
 	arc=none smtp.remote-ip=114.242.206.163
 Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4042B606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:37:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4042B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7DBA760A2617
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:37:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DBA760A2617
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
 Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8AxHNKhpjRrInYtAA--.16441S3;
-	Wed, 30 Dec 2026 14:37:21 +0800 (CST)
+	by gateway (Coremail) with SMTP id _____8CxyLWipjRrJnYtAA--.15685S3;
+	Wed, 30 Dec 2026 14:37:22 +0800 (CST)
 Received: from linux.localdomain (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJAxILOdpjRrf6sAAA--.3778S7;
-	Wed, 30 Dec 2026 14:37:20 +0800 (CST)
+	by front1 (Coremail) with SMTP id qMiowJAxILOdpjRrf6sAAA--.3778S9;
+	Wed, 30 Dec 2026 14:37:22 +0800 (CST)
 From: Tiezhu Yang <yangtiezhu@loongson.cn>
 To: loongarch@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 5/7] LoongArch: BPF: Remap BPF_REG_0 and REG_TCC
-Date: Wed, 30 Dec 2026 14:37:13 +0800
-Message-ID: <20261230063715.13495-6-yangtiezhu@loongson.cn>
+Subject: [RFC PATCH 7/7] selftests/bpf: Enable stack argument tests for LoongArch
+Date: Wed, 30 Dec 2026 14:37:15 +0800
+Message-ID: <20261230063715.13495-8-yangtiezhu@loongson.cn>
 X-Mailer: git-send-email 2.42.0
 In-Reply-To: <20261230063715.13495-1-yangtiezhu@loongson.cn>
 References: <20261230063715.13495-1-yangtiezhu@loongson.cn>
@@ -53,145 +53,264 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJAxILOdpjRrf6sAAA--.3778S7
+X-CM-TRANSID:qMiowJAxILOdpjRrf6sAAA--.3778S9
 X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj93XoWxGry3Wr1fArW3Xr18Cr43CFX_yoWrtry7p3
-	4xZ3s7Kw18Gay7W3WUta1UuFyrXFs5XrW3ur1fGrWrZFnrXr97Xw48Kr13GFW5ta9YvwnY
-	vayIvwn09ay8X3gCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUkFb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
-	6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
-	Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jw0_WrylYx0Ex4A2jsIE
-	14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x
-	0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E
-	7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jrv_JF1lIxkGc2Ij64vIr41lIxAIcV
-	C0I7IYx2IY67AKxVW8JVW5JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF
-	04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4A2jsIEc7
-	CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07jOdb8UUUUU=
+X-Coremail-Antispam: 1Uk129KBj9fXoW3tr4UCw47ZFy3KF1kJF17XFc_yoW8JF4kJo
+	ZxKF9Ivw15Ca18Zr47CF1fJFyfWr48KFyfXa1xKFyFkFZrtr1rCryjkw4fZF1Fq395Wa9Y
+	gFyDC34qvFykGF1kl-sFpf9Il3svdjkaLaAFLSUrUUUUUb8apTn2vfkv8UJUUUU8wcxFpf
+	9Il3svdxBIdaVrn0xqx4xG64xvF2IEw4CE5I8CrVC2j2Jv73VFW2AGmfu7bjvjm3AaLaJ3
+	UjIYCTnIWjp_UUUY17kC6x804xWl14x267AKxVWUJVW8JwAFc2x0x2IEx4CE42xK8VAvwI
+	8IcIk0rVWrJVCq3wAFIxvE14AKwVWUXVWUAwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xG
+	Y2AK021l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14
+	v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVCY1x0267AK
+	xVW8Jr0_Cr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx
+	1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1q6rW5McIj6I8E87Iv
+	67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l42xK82IYc2
+	Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s02
+	6x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1Y6r17MIIYrxkI7VAKI48JMIIF0x
+	vE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE
+	42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6x
+	kF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUcCD7UUUUU
 
-To prepare for supporting BPF stack arguments and unifying the calling
-convention between bpf2bpf calls and kfunc calls, remap BPF_REG_0 from
-a5 to t6 and REG_TCC from a6 to t5.
-
-In the LoongArch ABI, the registers a0-a7 are designated for passing
-function arguments, so freeing a5 and a6 allows bpf2bpf calls to pass
-extra arguments (6th to 8th) via a5-a7 consistently with kfuncs.
-
-Update the registers in arch_bpf_timed_may_goto() and the relevant JIT
-selftest assertions accordingly.
-
-Tested with BPF selftests (no regressions):
-
-  $ sudo ./test_progs -t verifier_jit_inline
-  Summary: 1/2 PASSED, 0 SKIPPED, 0/0 FAILED
-  $ sudo ./test_progs -t verifier_ldsx
-  Summary: 1/24 PASSED, 0 SKIPPED, 0/0 FAILED
-  $ sudo ./test_progs -t verifier_tailcall
-  Summary: 2/8 PASSED, 3 SKIPPED, 0/0 FAILED
-  $ sudo ./test_progs -t verifier_may_goto
-  Summary: 2/8 PASSED, 1 SKIPPED, 0/0 FAILED
-
-This is similar to commit f80a09c486e7 ("riscv, bpf: Remap BPF_REG_0
-and RV_REG_TCC").
+Now that the LoongArch BPF JIT supports stack arguments
+via bpf_jit_supports_stack_args(), enable the relevant
+BPF selftests guarded by __BPF_FEATURE_STACK_ARGUMENT
+for LoongArch.
 
 Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
 ---
- arch/loongarch/net/bpf_jit.c                            | 4 ++--
- arch/loongarch/net/bpf_timed_may_goto.S                 | 6 +++---
- tools/testing/selftests/bpf/progs/verifier_jit_inline.c | 4 ++--
- tools/testing/selftests/bpf/progs/verifier_ldsx.c       | 6 +++---
- 4 files changed, 10 insertions(+), 10 deletions(-)
+ tools/testing/selftests/bpf/progs/aggregate_arg_kfunc.c     | 2 +-
+ .../testing/selftests/bpf/progs/btf__stack_arg_precision.c  | 3 ++-
+ .../selftests/bpf/progs/btf__verifier_stack_arg_order.c     | 3 ++-
+ .../bpf/progs/plain_c_tracing_stack_arg_tailcall_tgt.c      | 2 +-
+ tools/testing/selftests/bpf/progs/plain_c_xdp_lb_bench.c    | 3 ++-
+ tools/testing/selftests/bpf/progs/stack_arg.c               | 3 ++-
+ tools/testing/selftests/bpf/progs/stack_arg_kfunc.c         | 3 ++-
+ tools/testing/selftests/bpf/progs/stack_arg_precision.c     | 3 ++-
+ .../testing/selftests/bpf/progs/tracing_struct_int128_tgt.c | 6 ++++--
+ tools/testing/selftests/bpf/progs/verifier_aggregate_arg.c  | 2 +-
+ .../selftests/bpf/progs/verifier_kfunc_uninit_multi.c       | 2 +-
+ tools/testing/selftests/bpf/progs/verifier_passes.c         | 2 +-
+ tools/testing/selftests/bpf/progs/verifier_stack_arg.c      | 3 ++-
+ .../testing/selftests/bpf/progs/verifier_stack_arg_order.c  | 3 ++-
+ tools/testing/selftests/bpf/progs/verifier_tailcall.c       | 3 ++-
+ 15 files changed, 27 insertions(+), 16 deletions(-)
 
-diff --git a/arch/loongarch/net/bpf_jit.c b/arch/loongarch/net/bpf_jit.c
-index c482b3a7295b..429ea474557f 100644
---- a/arch/loongarch/net/bpf_jit.c
-+++ b/arch/loongarch/net/bpf_jit.c
-@@ -26,7 +26,7 @@
- #define LOONGARCH_FENTRY_NBYTES (LOONGARCH_FENTRY_NINSNS * 4)
- #define LOONGARCH_BPF_FENTRY_NBYTES (LOONGARCH_LONG_JUMP_NINSNS * 4)
+diff --git a/tools/testing/selftests/bpf/progs/aggregate_arg_kfunc.c b/tools/testing/selftests/bpf/progs/aggregate_arg_kfunc.c
+index c87e886423f4..15fd767b2589 100644
+--- a/tools/testing/selftests/bpf/progs/aggregate_arg_kfunc.c
++++ b/tools/testing/selftests/bpf/progs/aggregate_arg_kfunc.c
+@@ -76,7 +76,7 @@ int aggregate_arg_kfunc_int128_odd(struct __sk_buff *skb)
+ #if defined(__clang__) && defined(__BPF_FEATURE_STACK_ARGUMENT)
  
--#define REG_TCC		LOONGARCH_GPR_A6
-+#define REG_TCC		LOONGARCH_GPR_T5
- #define REG_ARENA	LOONGARCH_GPR_S6 /* For storing arena_vm_start */
- /* tcc_ptr sits below $ra, $fp, $s0-$s5 and tcc, see the stack layout below */
- #define BPF_TAIL_CALL_CNT_PTR_FP_OFF	(-80)
-@@ -37,7 +37,7 @@
+ SEC("tc")
+-__arch_x86_64 __arch_arm64
++__arch_x86_64 __arch_arm64 __arch_loongarch
+ __load_if_JITed()
+ __success __retval(0)
+ int aggregate_arg_kfunc_last_regs(struct __sk_buff *skb)
+diff --git a/tools/testing/selftests/bpf/progs/btf__stack_arg_precision.c b/tools/testing/selftests/bpf/progs/btf__stack_arg_precision.c
+index ab12397a9b52..42217c37019d 100644
+--- a/tools/testing/selftests/bpf/progs/btf__stack_arg_precision.c
++++ b/tools/testing/selftests/bpf/progs/btf__stack_arg_precision.c
+@@ -5,7 +5,8 @@
+ #include "../test_kmods/bpf_testmod_kfunc.h"
  
- static const int regmap[] = {
- 	/* return value from in-kernel function, and exit value for eBPF program */
--	[BPF_REG_0] = LOONGARCH_GPR_A5,
-+	[BPF_REG_0] = LOONGARCH_GPR_T6,
- 	/* arguments from eBPF program to in-kernel function */
- 	[BPF_REG_1] = LOONGARCH_GPR_A0,
- 	[BPF_REG_2] = LOONGARCH_GPR_A1,
-diff --git a/arch/loongarch/net/bpf_timed_may_goto.S b/arch/loongarch/net/bpf_timed_may_goto.S
-index 91bec021f141..9204b8916248 100644
---- a/arch/loongarch/net/bpf_timed_may_goto.S
-+++ b/arch/loongarch/net/bpf_timed_may_goto.S
-@@ -13,8 +13,8 @@ SYM_FUNC_START(arch_bpf_timed_may_goto)
- 	addi.d		sp, sp, -64
- 	st.d		ra, sp, 56
+ #if (defined(__TARGET_ARCH_x86) || defined(__TARGET_ARCH_arm64) || \
+-	(defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64)) && \
++	(defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64) || \
++	defined(__TARGET_ARCH_loongarch)) && \
+ 	defined(__BPF_FEATURE_STACK_ARGUMENT)
  
--	/* Save BPF registers R0 - R5 (a5, a0 - a4) */
--	st.d		a5, sp, 8
-+	/* Save BPF registers R0 - R5 (t6, a0 - a4) */
-+	st.d		t6, sp, 8
- 	st.d		a0, sp, 16
- 	st.d		a1, sp, 24
- 	st.d		a2, sp, 32
-@@ -28,7 +28,7 @@ SYM_FUNC_START(arch_bpf_timed_may_goto)
- 	move		t0, a0
+ long subprog_call_mem_kfunc(long a, long b, long c, long d, long e, long size)
+diff --git a/tools/testing/selftests/bpf/progs/btf__verifier_stack_arg_order.c b/tools/testing/selftests/bpf/progs/btf__verifier_stack_arg_order.c
+index f4fb8f81afa7..2948ecbe12ad 100644
+--- a/tools/testing/selftests/bpf/progs/btf__verifier_stack_arg_order.c
++++ b/tools/testing/selftests/bpf/progs/btf__verifier_stack_arg_order.c
+@@ -4,7 +4,8 @@
+ #include <bpf/bpf_helpers.h>
  
- 	ld.d		ra, sp, 56
--	ld.d		a5, sp, 8
-+	ld.d		t6, sp, 8
- 	ld.d		a0, sp, 16
- 	ld.d		a1, sp, 24
- 	ld.d		a2, sp, 32
-diff --git a/tools/testing/selftests/bpf/progs/verifier_jit_inline.c b/tools/testing/selftests/bpf/progs/verifier_jit_inline.c
-index eed58e34c255..3d08a11d75cb 100644
---- a/tools/testing/selftests/bpf/progs/verifier_jit_inline.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_jit_inline.c
-@@ -13,7 +13,7 @@ __jited("	mrs	x8, SP_EL0")
- __arch_riscv64
- __jited("	mv	t6, tp")
- __arch_loongarch
--__jited("	move	$a5, $tp")
-+__jited("	move	$t6, $tp")
- int inline_bpf_get_current_task(void)
+ #if (defined(__TARGET_ARCH_x86) || defined(__TARGET_ARCH_arm64) || \
+-	(defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64)) && \
++	(defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64) || \
++	defined(__TARGET_ARCH_loongarch)) && \
+ 	defined(__BPF_FEATURE_STACK_ARGUMENT)
+ 
+ int subprog_bad_order_6args(int a, int b, int c, int d, int e, int f)
+diff --git a/tools/testing/selftests/bpf/progs/plain_c_tracing_stack_arg_tailcall_tgt.c b/tools/testing/selftests/bpf/progs/plain_c_tracing_stack_arg_tailcall_tgt.c
+index eb521c8ec321..0f3f70a33c87 100644
+--- a/tools/testing/selftests/bpf/progs/plain_c_tracing_stack_arg_tailcall_tgt.c
++++ b/tools/testing/selftests/bpf/progs/plain_c_tracing_stack_arg_tailcall_tgt.c
+@@ -43,7 +43,7 @@ static __noinline int subprog_tail(void *ctx)
+ }
+ 
+ SEC("syscall")
+-__success __retval(0) __arch_x86_64 __arch_arm64
++__success __retval(0) __arch_x86_64 __arch_arm64 __arch_loongarch
+ int run(void *ctx)
  {
- 	bpf_get_current_task();
-@@ -26,7 +26,7 @@ __success __retval(0)
- __arch_x86_64
- __jited("	movl	%gs:{{.*}}, %eax")
- __arch_loongarch
--__jited("	ld.wu	$a5, $tp, 16")
-+__jited("	ld.wu	$t6, $tp, 16")
- int inline_bpf_get_smp_processor_id(void)
+ #if defined(__clang__) && defined(__BPF_FEATURE_STACK_ARGUMENT)
+diff --git a/tools/testing/selftests/bpf/progs/plain_c_xdp_lb_bench.c b/tools/testing/selftests/bpf/progs/plain_c_xdp_lb_bench.c
+index 1499e53f117f..b7b17f1bc8a2 100644
+--- a/tools/testing/selftests/bpf/progs/plain_c_xdp_lb_bench.c
++++ b/tools/testing/selftests/bpf/progs/plain_c_xdp_lb_bench.c
+@@ -18,7 +18,8 @@
+ #include "bpf_misc.h"
+ 
+ #if (defined(__TARGET_ARCH_x86) || defined(__TARGET_ARCH_arm64) || \
+-	(defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64)) && \
++	(defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64) || \
++	defined(__TARGET_ARCH_loongarch)) && \
+ 	defined(__BPF_FEATURE_STACK_ARGUMENT)
+ 
+ #ifndef BENCH_NR_SAMPLES
+diff --git a/tools/testing/selftests/bpf/progs/stack_arg.c b/tools/testing/selftests/bpf/progs/stack_arg.c
+index 3e9ed37c57bb..44a5003e2de7 100644
+--- a/tools/testing/selftests/bpf/progs/stack_arg.c
++++ b/tools/testing/selftests/bpf/progs/stack_arg.c
+@@ -22,7 +22,8 @@ struct {
+ int timer_result;
+ 
+ #if (defined(__TARGET_ARCH_x86) || defined(__TARGET_ARCH_arm64) || \
+-	(defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64)) && \
++	(defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64) || \
++	defined(__TARGET_ARCH_loongarch)) && \
+ 	defined(__BPF_FEATURE_STACK_ARGUMENT)
+ 
+ const volatile bool has_stack_arg = true;
+diff --git a/tools/testing/selftests/bpf/progs/stack_arg_kfunc.c b/tools/testing/selftests/bpf/progs/stack_arg_kfunc.c
+index b6b1a8aa7f44..d0f2b3dd11e6 100644
+--- a/tools/testing/selftests/bpf/progs/stack_arg_kfunc.c
++++ b/tools/testing/selftests/bpf/progs/stack_arg_kfunc.c
+@@ -7,7 +7,8 @@
+ #include "../test_kmods/bpf_testmod_kfunc.h"
+ 
+ #if (defined(__TARGET_ARCH_x86) || defined(__TARGET_ARCH_arm64) || \
+-	(defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64)) && \
++	(defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64) || \
++	defined(__TARGET_ARCH_loongarch)) && \
+ 	defined(__BPF_FEATURE_STACK_ARGUMENT)
+ 
+ const volatile bool has_stack_arg = true;
+diff --git a/tools/testing/selftests/bpf/progs/stack_arg_precision.c b/tools/testing/selftests/bpf/progs/stack_arg_precision.c
+index 6c6f58a67eff..fffdd60f9b33 100644
+--- a/tools/testing/selftests/bpf/progs/stack_arg_precision.c
++++ b/tools/testing/selftests/bpf/progs/stack_arg_precision.c
+@@ -7,7 +7,8 @@
+ #include "bpf_misc.h"
+ 
+ #if (defined(__TARGET_ARCH_x86) || defined(__TARGET_ARCH_arm64) || \
+-	(defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64)) && \
++	(defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64) || \
++	defined(__TARGET_ARCH_loongarch)) && \
+ 	defined(__BPF_FEATURE_STACK_ARGUMENT)
+ 
+ /* Force kfunc extern BTF generation for inline asm call below.
+diff --git a/tools/testing/selftests/bpf/progs/tracing_struct_int128_tgt.c b/tools/testing/selftests/bpf/progs/tracing_struct_int128_tgt.c
+index 6a8079fe809b..4c72db43494a 100644
+--- a/tools/testing/selftests/bpf/progs/tracing_struct_int128_tgt.c
++++ b/tools/testing/selftests/bpf/progs/tracing_struct_int128_tgt.c
+@@ -29,7 +29,8 @@ const volatile bool has_struct_arg = false;
+ #endif
+ 
+ #if defined(__clang__) && \
+-	(defined(__TARGET_ARCH_x86) || defined(__TARGET_ARCH_arm64)) && \
++	(defined(__TARGET_ARCH_x86) || defined(__TARGET_ARCH_arm64) || \
++	defined(__TARGET_ARCH_loongarch)) && \
+ 	defined(__BPF_FEATURE_STACK_ARGUMENT)
+ 
+ const volatile bool has_stack_arg = true;
+@@ -100,7 +101,8 @@ int run(void *ctx)
+ 	struct int128_arg v = { .v = ((__int128)(base + 9) << 64) | (base + 8) };
+ 
+ 	ret_odd = callee_odd(base + 1, v, base + 2);
+-#if (defined(__TARGET_ARCH_x86) || defined(__TARGET_ARCH_arm64)) && \
++#if (defined(__TARGET_ARCH_x86) || defined(__TARGET_ARCH_arm64) || \
++	defined(__TARGET_ARCH_loongarch)) && \
+ 	defined(__BPF_FEATURE_STACK_ARGUMENT)
+ 	ret_stack = callee_stack(base + 1, base + 2, base + 3, base + 4,
+ 				 base + 5, base + 6, base + 7, v, base + 10);
+diff --git a/tools/testing/selftests/bpf/progs/verifier_aggregate_arg.c b/tools/testing/selftests/bpf/progs/verifier_aggregate_arg.c
+index b0ecccede47e..60d3a527188f 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_aggregate_arg.c
++++ b/tools/testing/selftests/bpf/progs/verifier_aggregate_arg.c
+@@ -165,7 +165,7 @@ static __noinline __u64 take_spilled_pair(int a, int b, int c, int d, struct pai
+ }
+ 
+ SEC("tc")
+-__arch_x86_64 __arch_arm64
++__arch_x86_64 __arch_arm64 __arch_loongarch
+ __load_if_JITed()
+ __success __retval(0)
+ int aggregate_arg_spilled_struct_c_test(struct __sk_buff *skb)
+diff --git a/tools/testing/selftests/bpf/progs/verifier_kfunc_uninit_multi.c b/tools/testing/selftests/bpf/progs/verifier_kfunc_uninit_multi.c
+index ab3bb81a11fd..028b542f0d65 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_kfunc_uninit_multi.c
++++ b/tools/testing/selftests/bpf/progs/verifier_kfunc_uninit_multi.c
+@@ -87,7 +87,7 @@ __naked void output_after_by_value_argument(void)
+ 
+ #if defined(__BPF_FEATURE_STACK_ARGUMENT)
+ SEC("tc")
+-__arch_x86_64 __arch_arm64 __arch_riscv64
++__arch_x86_64 __arch_arm64 __arch_riscv64 __arch_loongarch
+ __success __retval(15)
+ __caps_unpriv(CAP_BPF | CAP_NET_ADMIN)
+ __prepare_priv
+diff --git a/tools/testing/selftests/bpf/progs/verifier_passes.c b/tools/testing/selftests/bpf/progs/verifier_passes.c
+index bd3c40e8657c..0607b1aa6689 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_passes.c
++++ b/tools/testing/selftests/bpf/progs/verifier_passes.c
+@@ -3699,7 +3699,7 @@ __description("log: one report for a stack argument that is not there")
+ __failure __msg("callee expects 6 args")
+ __msg("Verification failed") __not_msg("Verification failed")
+ __load_if_JITed()
+-__arch_x86_64 __arch_arm64
++__arch_x86_64 __arch_arm64 __arch_loongarch
+ __naked void log_of_missing_stack_arg(void)
  {
- 	bpf_get_smp_processor_id();
-diff --git a/tools/testing/selftests/bpf/progs/verifier_ldsx.c b/tools/testing/selftests/bpf/progs/verifier_ldsx.c
-index ca6f797051cd..14bda71fba91 100644
---- a/tools/testing/selftests/bpf/progs/verifier_ldsx.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_ldsx.c
-@@ -300,11 +300,11 @@ __jited("lh	s4, 0x18(t2)")
- __jited("add	t2, a0, s7")
- __jited("lb	s4, 0x20(t2)")
- __arch_loongarch
--__jited("add.d	$t2, $a5, $s6")
-+__jited("add.d	$t2, $t6, $s6")
- __jited("ld.w	$s2, $t2, 16")
--__jited("add.d	$t2, $a5, $s6")
-+__jited("add.d	$t2, $t6, $s6")
- __jited("ld.h	$s2, $t2, 24")
--__jited("add.d	$t2, $a5, $s6")
-+__jited("add.d	$t2, $t6, $s6")
- __jited("ld.b	$s2, $t2, 32")
- __jited("add.d	$t2, $a0, $s6")
- __jited("ld.w	$s3, $t2, 16")
+ 	asm volatile ("r1 = 1; r2 = 2; r3 = 3; r4 = 4; r5 = 5; call loads_6th; exit;"
+diff --git a/tools/testing/selftests/bpf/progs/verifier_stack_arg.c b/tools/testing/selftests/bpf/progs/verifier_stack_arg.c
+index 66b608da53b1..faa1c5e1b4ca 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_stack_arg.c
++++ b/tools/testing/selftests/bpf/progs/verifier_stack_arg.c
+@@ -53,7 +53,8 @@ __naked void less_than_prototype(void)
+ #endif
+ 
+ #if (defined(__TARGET_ARCH_x86) || defined(__TARGET_ARCH_arm64) || \
+-	(defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64)) && \
++	(defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64) || \
++	defined(__TARGET_ARCH_loongarch)) && \
+ 	defined(__BPF_FEATURE_STACK_ARGUMENT)
+ 
+ __noinline __used
+diff --git a/tools/testing/selftests/bpf/progs/verifier_stack_arg_order.c b/tools/testing/selftests/bpf/progs/verifier_stack_arg_order.c
+index cd5a77dd467b..b1ca17faa57d 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_stack_arg_order.c
++++ b/tools/testing/selftests/bpf/progs/verifier_stack_arg_order.c
+@@ -17,7 +17,8 @@ struct {
+ } timer_map SEC(".maps");
+ 
+ #if (defined(__TARGET_ARCH_x86) || defined(__TARGET_ARCH_arm64) || \
+-	(defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64)) && \
++	(defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64) || \
++	defined(__TARGET_ARCH_loongarch)) && \
+ 	defined(__BPF_FEATURE_STACK_ARGUMENT)
+ 
+ __noinline __used __naked
+diff --git a/tools/testing/selftests/bpf/progs/verifier_tailcall.c b/tools/testing/selftests/bpf/progs/verifier_tailcall.c
+index a272795781e4..456d9072b9ff 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_tailcall.c
++++ b/tools/testing/selftests/bpf/progs/verifier_tailcall.c
+@@ -149,7 +149,8 @@ __naked void tail_call_in_async_callback(void)
+ }
+ 
+ #if (defined(__TARGET_ARCH_x86) || defined(__TARGET_ARCH_arm64) || \
+-	(defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64)) && \
++	(defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64) || \
++	defined(__TARGET_ARCH_loongarch)) && \
+ 	defined(__BPF_FEATURE_STACK_ARGUMENT)
+ 
+ __used __noinline
 -- 
 2.42.0
 
