@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798598474;
-	b=U/uCXrgsuocyqW6McSZvkIRk+bOakoGsllGxsqmpisFpqoSciHc5eG++qo8NXbdrhgno
-	 iCV1vlQlG3+Ocyj2mWo5SYh34GXfsMeWchy2UqmP4hx7P69r4Ah9MuI+lL/fzgduUTKcw
-	 mJdf87C14BOgSJl94Nc9CpyfzzL+cTzoc/DI6wUfBFRqcUgjDGxaBEy/BNlv1ZtU92Go2
-	 ErI1d+hCu1wW5l++ly7M/W2tSVCKq3rzrP3fXB3TBZivqR3QdYqmzjJH1JkMqI0dsnB7E
-	 EakASvQUZxpm32eNxGxxR6+VGvDQuDPW69ktyjGjw608rg+nkkWkd6Ztp4eqMAfHSBg==
+	t=1798598481;
+	b=NMTPscm9euqCGTXFlWrA1GNdeDLWKp5xxUM9Ybs6u9nx/e7D6FNET5oURq2IWS9yH1Ej
+	 V0tNfdey2Ws4WALyNDbIJM7ZsD5mYnXXRfqphK6wpEKEnUL3/kuP9KonqonURd3Dn2pPN
+	 3uji2IyrzvZ1/TCVZbynCJqH9yJiMbVZwNoEBd1q2kLxW22pavG5tpIw8jdS4jN3q3iGo
+	 s7lCa2oYF8mACANEvQap55D22PhxTF/YjjK4QO97Tu1brbbkfsyptYAxZwpCEWcTQidhw
+	 Q16zztdKA98M9gfG0gnQLzEsCJQPzV0SKNE4MEbKkBVsJzvgNmxPHGG94J2/84Tx10g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798598474;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798598481;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=inbJbYV+9LPGz5NX8xiBSnN5AkoB6NN0M6I3i/5hFvA=;
-	b=eg/z0WCxMyA8OseYIz4qc9hcs5ZeSmt7QMQ2iqSUAm9GdOQU93P/MJl/LXOu0jfrcUls
-	 tvM9x5t+HGUxl2Q4wajxboTrTz5TZ+J+eKvyLPUDN9+UQzkUeEXbvRaGxeYleZIzeZQjk
-	 k6dtvaukQ/Bq93+IG36FFPoeB+DyYJsgDk/xTPv8kAXR4ZFfsiSv1Abyqw/v+HiQTGwMp
-	 z30I/GyeglgeK3/6el+FQ9KUNHAR1/dGsX9ZColITb5hgqGf80xXNTjVkMZKmHbucCukZ
-	 ceJL+aTkytsK6vYcAtd+x+0jVtLk4rPCc4IdHFKPijiFIWa4/oNig4yMt5TppYqFO+Q==
+	bh=VV5QyitIBXgiARnPQVuMwc5/BPDq1puQ4x4jVY4OFqE=;
+	b=w9uZUr1YGNM49NZg2k0teqTutFLch+9p7h6A92v9byPe09t/sX7Q0ITdWn5KTMY5+ivP
+	 sRn5C7f4g7zYEiruN3nFSyWK7m62JyVuaKZKv+iAOPQ84DWeH30VRAi7vhRzz8tvLdpx9
+	 mLb5Rijgs0Ir4CgPoKlYvfj2OydnqN1fkCNNmjyQFDJRcYpQdyppV0zMgIGnr50J3Jz4i
+	 ipB064ICx/NsJ+zK38ionRGODvY5dMYG7xEcqV2XeYEWweQJ0nvP1ZigJ+Rn/WpyOTvHi
+	 vgMY7CSM5fPl3PxpWBxsS0U8EPCaCwKdb/9tZGHUcsHrzY1xQYTR5Y9juxZ0R8TotzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iIywL3YW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WqOWr3YB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3B72606A685;
-	Wed, 30 Dec 2026 02:41:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A19606A699;
+	Wed, 30 Dec 2026 02:41:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iIywL3YW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C014C1F000DD;
-	Wed, 30 Dec 2026 02:41:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WqOWr3YB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45DE31F000DB;
+	Wed, 30 Dec 2026 02:41:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798598473;
-	bh=inbJbYV+9LPGz5NX8xiBSnN5AkoB6NN0M6I3i/5hFvA=;
+	s=k20260515; t=1798598481;
+	bh=VV5QyitIBXgiARnPQVuMwc5/BPDq1puQ4x4jVY4OFqE=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=iIywL3YWdO4LzXcNLOdvanst47fQHyk6jSDat3z5adlHezP5ZseQ3VRy/UbNQuV1d
-	 D4/JydR3RJuG2RFR2Eq/FsqmLZFNQ7CsgnsnSt5Lsb3D/4OoGnMdb7/PlG8P2SiqzJ
-	 crgbNxHsWeeF0514vdmTnjgs0bkfd8KWslXOPSKd84plmp6blpPlz0Xx/uDCxCaAXt
-	 0mLX8INWy6BrPofbdU1sE4mpKKcaH61PdbFtSTA28D/AR6CjHSR7gzip571npRr650
-	 C2C0Ueso30RdqugqFsPyLAU6RKR5bPK47Zh7uLcba9rRdBJms+DHREhMVNPKlOjZIu
-	 ATzrfKn1xX4AQ==
+	b=WqOWr3YBKTPICuIcdEbsbtb9RhLz7sY7XNZP3Rao1mY+R3mwr5wMGUocZxrUnIJsZ
+	 SMrxaIBWmPSoJfGZOuunIYpUrJ6mRew+gwDGOCuuwJ4p1f7sW/MPkIbz28cURazmqa
+	 b7nfqoQOyxnK7rplbWqpzwJzHoKrvWSbhxLvg6BX0P00Wssztsiv133QXr24Ia7aB0
+	 7UHJdRiuolEhahd+mNSCoC4b/jbvkqla7dbvNZwgfpBmjn2X4A/U4W+5EgoF0pSjhh
+	 6C0R4MKsk0CAQY8waqiNayHAo3ubN/MszOuZuNrLOy+h/PZRBjGwj421WTMHHzgWHL
+	 htYf8Z0TQSwTw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6D5F380820F;
-	Wed, 30 Dec 2026 02:41:13 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3CEDE380820F;
+	Wed, 30 Dec 2026 02:41:21 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,18 +54,17 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] ice: fix 200G ethtool speed to AQ link speed
- mapping
+Subject: Re: [PATCH] forcedeth: call nv_disable_irq() outside np->lock in
+ nv_set_loopback()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179859847229.3146947.9747849495052486216.git-patchwork-notify@kernel.org>
-Date: Wed, 30 Dec 2026 02:41:12 +0000
-References: <179800900787.3076131.17741693885420815262@gmail.com>
-In-Reply-To: <179800900787.3076131.17741693885420815262@gmail.com>
-To: Alex Guo <alexguo1023@gmail.com>
-Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, intel-wired-lan@lists.osuosl.org,
+ <179859847978.3146947.13135706969825069738.git-patchwork-notify@kernel.org>
+Date: Wed, 30 Dec 2026 02:41:19 +0000
+References: <179790171360.243262.2506138150114285040@whu.edu.cn>
+In-Reply-To: <179790171360.243262.2506138150114285040@whu.edu.cn>
+To: Keqin Zhang <2024302183046@whu.edu.cn>
+Cc: rain.1986.08.12@gmail.com, zyjzyj2000@gmail.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
 Hello:
@@ -73,23 +72,19 @@ Hello:
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Wed, 23 Dec 2026 06:56:47 +0000 you wrote:
-> ice_ksettings_find_adv_link_speed() walks ice_adv_lnk_speed_maps[],
-> which contains a 200000 entry since 200G support was added, and
-> translates each advertised speed with ice_speed_to_aq_link(). That
-> function has no case for SPEED_200000, so 200G is translated to
-> ICE_AQ_LINK_SPEED_UNKNOWN instead of ICE_AQ_LINK_SPEED_200GB.
-> 
-> When a user advertises a 200000base* link mode with "ethtool -s",
-> ice_set_link_ksettings() then finds no matching 200G PHY type and
-> fails with "The selected speed is not supported by the current media",
-> and the bogus UNKNOWN bit is stored in req_speeds.
+On Tue, 22 Dec 2026 09:08:33 +0800 you wrote:
+> nv_set_loopback() acquires np->lock with spin_lock_irqsave() and then
+> calls nv_disable_irq(), which calls disable_irq() -> synchronize_irq()
+> in atomic context with np->lock held. Meanwhile, the device interrupt
+> handlers (such as nv_nic_irq_rx()) acquire np->lock, causing a deadlock
+> if an interrupt is running concurrently on another CPU (as well as
+> sleeping in atomic context).
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] ice: fix 200G ethtool speed to AQ link speed mapping
-    https://git.kernel.org/netdev/net/c/ad9622ecbfbc
+  - forcedeth: call nv_disable_irq() outside np->lock in nv_set_loopback()
+    https://git.kernel.org/netdev/net/c/721db2d85572
 
 You are awesome, thank you!
 -- 
