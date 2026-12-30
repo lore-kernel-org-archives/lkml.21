@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798589901;
-	b=VF3kqD56hVex0h4J2XK6DNh8wf7HcAVXJJjIDMJL8c3noJIiYlSvsGGSPd+BvlNqsj1A
-	 hsCEa3Fa01Smc+QqLfghmt6I3C4MdqjXtg87gCWqLaU6dnD3lYz1g1ORAPLV5QzS59VY5
-	 pHyLLEA+MoWiIpTTc2whaoFql/VYBQd123XcBya2KqgYyr54OUBOlNcFU7dQsTDOB3jFU
-	 ynsYqXmtQfbB94DgNovq7ZwkwbmrfFtNBHBZ/WGKSwE9EyVEYuTQoShh/u87L2/nE0wBF
-	 y92SP21uqatsNv3sgyRjAvOzkIofpjDeTkNP4hG4SzKmcSA/3Sl3lw0NGuSYtkSPHNA==
+	t=1798590271;
+	b=xW/285rYPN9bcOIzsBltDqPm/TCoRpYhQqgCKlQrL6H9qZR7hv5T7Taz9o2BwLE+1Y/u
+	 iqEHdkAZoK+yXrokuAJrDMzlERqcJFni5mDGRX6mCOg6+MXLtsTKbsVRKTPG67MyeZ2Aj
+	 04DAhoG8CYl2BHC6rZEXL/bTy3XRY58b8uPSeaRl/8pZQE4iV2HUa1FvKipAaBLTmm4st
+	 k7QZ1xtt6Za+isJzx9Qb2QxfZiidnfWQTI1xrxTfgXN2TOUVpYTu+FjxX5zUuyWJyDw1I
+	 NlqgMGHflO+8QNH5wD/+Q+xgKS4792fPKskasRLHWUX56ZmpGVC6NR9CxE2aSyVtCWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798589901;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798590271;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=UYLdV3wnWfIy7Nov7f55RYoladyW7+2T9zd62wHoxIA=;
-	b=dWnM3hyLbVJwW2L7NzgEM+K4Lt2vy75/O94CRLoXXoAhvYutf+QjR3WnNOzuDwQa7tCG
-	 bltKZ8+ascqrEM9yiuajqYXcG5wNt3DM7dVnySqNWt/Os3PYBUFCJOgNwKNhDKQfyOCnT
-	 63iZDuVlFKtYIMI1K0Baom/MJ79F9J+SVIVGwt6nT28vQQfF/m7Gz8dJokev5Nm8mkHrG
-	 Ip9mc0RuT8awm2eUvSa7BBM74vof08SnATiP02uywRJJ2nDVRqte0K/cO3VXM6n4NY4rw
-	 dc1/yFMMPcmRUMn/5g5CaGEXUi9itNcA80E78oRzQJ30RDwQ3mfW/0Sjsmr6JgcntUA==
+	bh=qc3oY1cyKdyWXbFiuCZP17FoD4V7PEe2Mde/0gGfdIE=;
+	b=RhuhWot+ZQ2giPo0jG2OFo3Z9obJl4yBFT6ymMyb2x9hh/kRfk61dmSAsrEmQIVcGi1T
+	 xqEWh9euonhB9MIy0B1AxVCVCtov/bsIuBdGyN+3eNWNqry9e05ZtWuOfZyLFyHiLlF/2
+	 gZgVCZgB+/Kw1QMqYhkI+HlxU8v6VsCJfiyBjSzylzHYXgWaPBiFqErozSPsytFbwM1CK
+	 FTDtA2jnuZUPIBQ0jweGgyx1V10BoHwTs/3JtOrDDd3cS4WRutl91UoA3Ca9zarWoai4d
+	 HlpNZrnkbnvQ6hFzEpcB0rxBYJ4bQFIBHBdmZQ1KQHd7mjYzg72COeEy2Ky/NyCm51Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQx+4HDc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AFtfcCmN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10E54606A31F;
-	Wed, 30 Dec 2026 00:18:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B78A606A68F;
+	Wed, 30 Dec 2026 00:24:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQx+4HDc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E983B1F000D9;
-	Wed, 30 Dec 2026 00:18:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AFtfcCmN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D7931F000D9;
+	Wed, 30 Dec 2026 00:24:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798589900;
-	bh=UYLdV3wnWfIy7Nov7f55RYoladyW7+2T9zd62wHoxIA=;
+	s=k20260515; t=1798590271;
+	bh=qc3oY1cyKdyWXbFiuCZP17FoD4V7PEe2Mde/0gGfdIE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=fQx+4HDcz8/pqYsAfnu3uGnwg30bIGbyAxYz1ykGbdc7hALUPFHwqUXRVxASZQaZn
-	 0xfIgTn+tu6h9fC3pVLFTINMn40P4rO+kpTSarsrXkFMPfAcJjRJ+Y4fNeAONWZ9wr
-	 sTxRez+8tNKesHybfKtwKcFBj7DOM43+2chBqvlsrjjHt1chy0GgihNFLr+L9lZEf2
-	 nLXB3WIPmdz2uNR4ZEeDXTma5RPIuNWNus7mMOQ1g6vYVEeLvJE3pCXofgQj7lqcTu
-	 kr4ygbrWtqm7VyxAMWRfrkYfbN+s3584F7x447VGft55hYs2Qaa5TniRI6X73nIbWs
-	 XkpwnTs7FB0Jw==
+	b=AFtfcCmN1CSJGn9zfgDF7E4tanaRNPnZgb7DlA6kEi7VVhEReaJ3gcOlshc4un3DJ
+	 g1/UND0hQYpXdcjOrJJVcuNjf/PN3lAdDk9XA5qhUha/kZi9ZPcpFkrk0j7MqYpUr6
+	 DWn8GPfHCpOIKRcm0hg6yG5tkTs7s6QQUfcVClKXHQhKHV4rRLh644yyOrnp84lZkg
+	 xqS22UhWA/VxTIZM+/3Nb5+RiPyMtMSP3Syem2pLzRyWTdff1TlbyYH8TwYwPG/ZSs
+	 KOlclBHfihuTSf+YOcCnsAVSXfXWGOlekEOlMIiax7jYqlszPOQEjjpqj148ozlt0I
+	 mlqaDSPMi3+kQ==
 Subject:
- Re: [PATCH net v2] net: dsa: b53: enable assisted learning on the CPU port
+ Re: [PATCH net 2/2] nfc: nci: clear hci_dev->conn_info on connection close
 From: netdev-bot+sashiko@kernel.org
-To: kudzo51@gmail.com
-Cc: netdev@vger.kernel.org, f.fainelli@gmail.com,
- florian.fainelli@broadcom.com, jonas.gorski@gmail.com, andrew@lunn.ch,
- olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, linux@armlinux.org.uk, linux-kernel@vger.kernel.org
-Date: Wed, 30 Dec 2026 00:18:19 +0000
-Message-ID: <179858989949.2435140.17098505543219046605@kernel.org>
-In-Reply-To: <20261226201728.857489-1-kudzo51@gmail.com>
-References: <20261226201728.857489-1-kudzo51@gmail.com>
+To: congnt264@gmail.com
+Cc: david@ixit.cz, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Wed, 30 Dec 2026 00:24:29 +0000
+Message-ID: <179859026985.2435140.17022094945193130569@kernel.org>
+In-Reply-To: <20261227082229.4072512-2-congnt264@gmail.com>
+References: <20261227082229.4072512-2-congnt264@gmail.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -65,10 +65,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 11 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issue(s) to consider.
 
-Critical: 0 · High: 3 (2) · Medium: 7 (1) · Low: 1 (1)
+Critical: 0 · High: 3 (4) · Medium: 1 (4) · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -76,491 +76,436 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-New issues:
-- [High] b53 and bcm_sf2 enable assisted_learning_on_cpu_port without FDB
-  isolation between bridges: neither sets ds->fdb_isolation, and…
-- [High] The stale-entry problem this patch sets out to fix remains when
-  a station moves from a b53/bcm_sf2 LAN port to a user port of another…
-- [High] The lockless roaming path __fdb_update() can send
-  SWITCHDEV_FDB_ADD_TO_DEVICE twice for one move, followed by only one…
-- [Medium] Assisted learning installs a static ARL entry towards the CPU
-  port for every address learned on a foreign interface, and the switch…
-- [Medium] b53_switch_alloc() sets ds->assisted_learning_on_cpu_port =
-  true for both b53 and bcm_sf2, but the opt-out for DSA_TAG_PROTO_NONE…
-- [Medium] With assisted learning enabled, each dynamically learned
-  foreign address takes one reference per bridged user port on a CPU-…
-- [Medium] Setting assisted_learning_on_cpu_port lets an L2 peer on a
-  foreign bridge port write static entries into the switch ARL by…
-- [Medium] On the BCM5325, static ARL entries that this patch installs
-  for roaming stations can survive a warm reboot or kexec with no…
-- [Medium] After system suspend/resume, the static CPU-port entries this
-  patch relies on are lost on bcm_sf2 and not restored.
-- [Medium] The fix does not cover a station that sends 802.1Q-tagged
-  frames across a VLAN-unaware bridge.
-- [Low] The known limits of this change are described only below the
-  '---' line, so they are lost when the patch is applied.
+- [High] The fix is incomplete: the use-after-free on HCI operations
+  after a connection close is still reachable through cached pointers.
+- [High] The patch lets hci_dev->conn_info return to NULL at runtime, but
+  st_nci_hci_network_init() in drivers/nfc/st-nci/se.c is not updated…
+- [High] conn_info has no lock, RCU protection or reference count, so the
+  plain NULL store added by this patch narrows the use-after-free window…
+- [Medium] nfc: nci: skb leak and false OK status in
+  nci_hci_resp_received()
+- [Low] The commit message describes the use-after-free as a consequence
+  of closing a connection, but omits the condition needed to hit it in…
+- [Low] nfc: nci: Fixes trailer cites wrong introducing commit
 
 Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but a failed
-  bridge offload leaves queued FDB work behind while the port's bridge…
+- [High] This problem wasn't introduced by this patch, but HCI responses
+  received as NCI data packets are dropped before they reach…
 - [High] This problem wasn't introduced by this patch, but
-  dsa_user_fdb_event() stores a raw orig_dev pointer in deferred work…
+  nci_nfcc_loopback() in net/nfc/nci/core.c has the same lifetime bug on…
+- [High] This problem wasn't introduced by this patch, but
+  nci_hci_deallocate() in net/nfc/nci/hci.c frees hci_dev without…
+- [High] This problem wasn't introduced by this patch, but
+  nci_hci_send_cmd(), nci_hci_set_param() and nci_hci_get_param() assume…
 - [Medium] This problem wasn't introduced by this patch, but
-  b53_arl_rw_op() ignores the result of the register write that starts…
-- [Low] This problem wasn't introduced by this patch, but
-  Documentation/networking/dsa/b53.rst is out of date.
+  nci_core_conn_create_rsp_packet() records a new connection as the HCI…
+- [Medium] This problem wasn't introduced by this patch, but HCI response
+  skbs stored in conn_info->rx_skb are leaked on several paths in…
+- [Medium] This problem wasn't introduced by this patch, but the driver
+  keeps its logical connection records across an NFCC reset or power-…
+- [Medium] This problem wasn't introduced by this patch, but
+  nci_core_conn_create_rsp_packet() publishes conn_info before it is…
 
 --
 
-net: dsa: b53: enable assisted learning on the CPU port
+nfc: nci: clear hci_dev->conn_info on connection close
 
-This commit sets assisted_learning_on_cpu_port in b53_switch_alloc(), so that
-DSA installs addresses learned on foreign bridge ports as static ARL entries
-towards the CPU port on b53 and bcm_sf2. b53_setup() clears the flag again for
-switches running without Broadcom tags. The goal is to fix stale LAN port
-entries after a station roams to an interface outside the switch.
+This commit clears ndev->hci_dev->conn_info in
+nci_core_conn_close_rsp_packet() when the connection being closed is the HCI
+connection. Previously only ndev->rf_conn_info was cleared, leaving a
+dangling pointer for later HCI operations.
 
-> Let DSA put the addresses that the bridge learns on such interfaces into
-> the address table, as static entries towards the CPU port. DSA removes
-> such an entry when the bridge sees the station on a LAN port again. This
-> also stops the switch from flooding the frames for Wi-Fi clients to all
-> LAN ports, which it did because it did not know their addresses.
-
-[Severity: Low]
-This isn't a runtime bug, but could the known limits be moved from the notes
-below the --- line into the changelog, so they are kept when the patch is
-applied?
-
-The statement about flooding is unqualified, but on BCM63xx there is one ARL
-bin per bucket. For a colliding address, b53_fdb_add() in
-drivers/net/dsa/b53/b53_common.c returns -ENOSPC through b53_arl_op():
-
-	return is_valid ? ret : 0;
-
-DSA then logs an error and the switch keeps flooding.
-
-The notes also say that up to 6.12 b53_fdb_add() returns -EOPNOTSUPP on the
-BCM5325 and BCM5365, so DSA logs an error per bridged LAN port for each
-foreign address event. Someone doing a stable backport from the two Fixes:
-tags would not see that.
-
-There is also a second error that the notes do not mention. When the add
-failed, dsa_port_do_fdb_del() in net/dsa/switch.c finds no tracking entry and
-returns -ENOENT, so dsa_user_switchdev_event_work() in net/dsa/user.c prints
-"failed to delete ..." for each LAN port as well.
-
-[ ... ]
-
-> uses as well, and clear it in b53_setup() for a switch without Broadcom
-> tags. In the bridge setup that Documentation/networking/dsa/b53.rst has
-> for such a switch, a VLAN interface on the conduit is a port of the
-> bridge, and the bridge learns the stations behind the LAN ports on it.
+> nci_core_conn_create_rsp_packet() stores a pointer to conn_info in
+> ndev->hci_dev->conn_info when cur_params.id matches hci_dev->nfcee_id.
+> When nci_core_conn_close_rsp_packet() frees conn_info, it clears
+> ndev->rf_conn_info but leaves ndev->hci_dev->conn_info dangling,
+> causing a use-after-free on subsequent HCI operations.
 
 [Severity: Low]
-This is a pre-existing issue, not introduced by this patch, but should
-Documentation/networking/dsa/b53.rst be updated, now that assisted learning
-depends on tagged versus untagged operation?
+This isn't a code bug, but could the commit message state what is needed to
+trigger the use-after-free in the current tree?
 
-The section "Configuration without tagging support" says:
+nci_core_conn_close() is only called from drivers/nfc/fdp/fdp.c, which does
+not use the nci_hci_* helpers. Those helpers are only used by
+drivers/nfc/st-nci, which never calls nci_core_conn_close().
 
-    Older models (5325, 5365) support a different tag format that is not
-    supported yet. 539x and 531x5 require managed mode and some special
-    handling, which is also not yet supported.
+The described failure therefore seems to need an NFCC that sends a
+CORE_CONN_CLOSE_RSP the host never requested. nci_rsp_packet() accepts it
+because it dispatches on the opcode without matching an outstanding command.
 
-b53_get_tag_protocol() in drivers/net/dsa/b53/b53_common.c now selects
-DSA_TAG_PROTO_BRCM_LEGACY_FCS for the 5325 and 5365, and DSA_TAG_PROTO_BRCM
-for the 539x and 531x5 families. It returns DSA_TAG_PROTO_NONE only when
-b53_can_enable_brcm_tags() fails.
+> diff --git a/net/nfc/nci/rsp.c b/net/nfc/nci/rsp.c
+> index 845d00a3d402e..45cab70489bda 100644
+> --- a/net/nfc/nci/rsp.c
+> +++ b/net/nfc/nci/rsp.c
+> @@ -376,6 +376,8 @@ static void nci_core_conn_close_rsp_packet(struct nci_dev *ndev,
+>  			list_del(&conn_info->list);
+>  			if (conn_info == ndev->rf_conn_info)
+>  				ndev->rf_conn_info = NULL;
+> +			if (ndev->hci_dev && conn_info == ndev->hci_dev->conn_info)
 
-[ ... ]
+[Severity: Low]
+This isn't a code bug, but does this Fixes tag point to the right
+commit?
 
-> diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-> index 686d5eaf0bbee..6b87ed81fdefc 100644
-> --- a/drivers/net/dsa/b53/b53_common.c
-> +++ b/drivers/net/dsa/b53/b53_common.c
-> @@ -1406,6 +1406,13 @@ static int b53_setup(struct dsa_switch *ds)
->  	 */
->  	ds->untag_bridge_pvid = dev->tag_protocol == DSA_TAG_PROTO_NONE;
->  
-> +	/* Without tags, the conduit or a VLAN interface on it is a port of the
-> +	 * bridge, which learns the stations behind the user ports there. Do
-> +	 * not let DSA point them to the CPU port.
-> +	 */
-> +	if (dev->tag_protocol == DSA_TAG_PROTO_NONE)
-> +		ds->assisted_learning_on_cpu_port = false;
-> +
+Commit 4aeee6871e8c ("NFC: nci: Add dynamic logical connections
+support") only added struct nci_conn_info and ndev->conn_info_list for
+the static RF connection. Neither ndev->hci_dev, hci_dev->conn_info nor
+nci_core_conn_close_rsp_packet() existed at that point.
+
+The dangling pointer appears to come from commit 15d4a8da0e44 ("NFC:
+nci: Move logical connection structure allocation"). That commit added
+the hci_dev->conn_info assignment in nci_core_conn_create_rsp_packet().
+It also added the list_del() and devm_kfree() of conn_info in
+nci_core_conn_close_rsp_packet(), without clearing hci_dev->conn_info.
+
+The wrong tag has no runtime effect, but it can misdirect stable
+backports. Should it reference 15d4a8da0e44 instead?
 
 [Severity: Medium]
-Is this opt-out missing for bcm_sf2?
+This is a pre-existing issue, but can hci_dev->conn_info point to a
+connection that is not the HCI connection?
 
-b53_switch_alloc() sets the flag for both drivers, but only b53_setup() clears
-it. In drivers/net/dsa/bcm_sf2.c, bcm_sf2_ops pairs the shared tag selector
-with its own setup callback:
+nci_core_conn_create_rsp_packet() in net/nfc/nci/rsp.c binds it by ID alone,
+without checking cur_dest_type or the NFCEE protocol:
 
-	.setup			= bcm_sf2_sw_setup,
+		if (ndev->cur_params.id == ndev->hci_dev->nfcee_id)
+			ndev->hci_dev->conn_info = conn_info;
 
-bcm_sf2_sw_setup() neither calls b53_setup() nor checks dev->tag_protocol for
-this flag. b53_get_tag_protocol() can still choose no tags for bcm_sf2 when
-b53_can_enable_brcm_tags() fails, for example with a CPU port that is not tag
-capable or a conduit on a switch that uses Broadcom tags:
+nci_core_conn_create() sets cur_params.id to 0 when there are no parameters
+or when params->length is 0. nfcee_id is also 0 until an NFCEE_DISCOVER_NTF
+arrives.
 
-	dev->tag_protocol = DSA_TAG_PROTO_NONE;
+fdp_nci_create_conn() in drivers/nfc/fdp/fdp.c passes param.length = 0x00, so
+the firmware patch connection matches. A loopback connection created before
+NFCEE discovery would match as well.
 
-In that case, would DSA point the stations behind the LAN ports to the CPU
-port, which is what the comment above wants to avoid? The changelog says that
-a switch without tags keeps the old behaviour.
+The fdp driver issues no HCI commands, so the effect there is limited to
+incorrect state. Should the comparison also check the destination type and
+protocol?
 
-The only in-tree bcm_sf2 device tree found, bcm4908.dtsi, uses port 8 and is
-not affected, so no known board triggers this.
+[Severity: Medium]
+This is a pre-existing issue, but is conn_info published too early in
+nci_core_conn_create_rsp_packet() in net/nfc/nci/rsp.c?
 
-Would clearing the flag in b53_get_tag_protocol() cover both drivers?
+		list_add(&conn_info->list, &ndev->conn_info_list);
 
->  	/* The switch does not tell us the original VLAN for untagged
->  	 * packets, so keep the CPU port always tagged.
->  	 */
-> @@ -3479,6 +3486,9 @@ struct b53_device *b53_switch_alloc(struct device *base,
->  	 */
->  	ds->vlan_filtering_is_global = true;
->  
-> +	/* The switch does not learn addresses from the frames the CPU sends */
-> +	ds->assisted_learning_on_cpu_port = true;
-> +
+		if (ndev->cur_params.id == ndev->hci_dev->nfcee_id)
+			ndev->hci_dev->conn_info = conn_info;
+
+		conn_info->conn_id = rsp->conn_id;
+		conn_info->max_pkt_payload_len = rsp->max_ctrl_pkt_payload_len;
+		atomic_set(&conn_info->credits_cnt, rsp->credits_cnt);
+
+A lockless reader running between the list_add() and the last two assignments
+would see a zero payload limit and zero credits. With max_pkt_payload_len at
+0, nci_queue_tx_data_frags() computes frag_len as 0 and its loop makes no
+progress until the field is set.
+
+I have not confirmed that a reader can be active in this window. Possible
+candidates are the st_nci_se_wt_timeout() timer or nci_hci_msg_rx_work() left
+over from an earlier session. Normal users wait for nci_req_complete() at the
+end of the handler.
+
+Could the fields be filled in before the object is published?
+
+> +				ndev->hci_dev->conn_info = NULL;
+
+[Severity: Medium]
+Does clearing this pointer expose a broken error path in
+nci_hci_resp_received() in net/nfc/nci/hci.c?
+
+	conn_info = ndev->hci_dev->conn_info;
+	if (!conn_info)
+		goto exit;
+
+	conn_info->rx_skb = skb;
+
+exit:
+	nci_req_complete(ndev, NCI_STATUS_OK);
+
+When conn_info is NULL, the skb is neither stored nor freed, so every
+such response leaks it.
+
+The pending request is also completed with NCI_STATUS_OK although no
+response was saved. A caller such as nci_hci_send_cmd(),
+nci_hci_set_param() or nci_hci_get_param() that is still waiting with a
+cached conn_info would take that as success and dereference a NULL or
+stale conn_info->rx_skb.
+
+Before this patch, hci_dev->conn_info was never set back to NULL after
+nci_hci_dev_session_init() installed nci_hci_data_received_cb(), so this
+branch was not reachable in practice.
+
+Reaching it now takes an unusual sequence:
+
+- an older HCI connection stays on conn_info_list with the callback
+  installed,
+- a second connection overwrites hci_dev->conn_info and is then closed,
+- an HCP response arrives on the older connection while
+  NCI_DATA_EXCHANGE is set.
+
+That needs a privileged user or a misbehaving NFCC.
+
+nci_nfcc_loopback_cb() in net/nfc/nci/core.c completes the request with
+NCI_STATUS_REJECTED when it cannot find its connection. Should
+nci_hci_resp_received() do the same here, and also free the skb?
 
 [Severity: High]
-Can enabling this in b53_switch_alloc() let a station in one bridge affect
-forwarding in another bridge on the same switch?
+Can this assignment lead to a NULL pointer dereference in
+st_nci_hci_network_init() in drivers/nfc/st-nci/se.c?
 
-Neither b53 nor bcm_sf2 sets ds->fdb_isolation, so
-dsa_port_bridge_host_fdb_add() in net/dsa/port.c uses:
+That function checks hci_dev->conn_info once, runs the sleeping
+nci_hci_dev_session_init() exchange, and then reads the pointer again without
+a new check:
 
-	db.bridge.num = 0;
+	if (test_bit(ST_NCI_FACTORY_MODE, &info->flags))
+		r = nci_nfcee_mode_set(ndev,
+				       ndev->hci_dev->conn_info->dest_params->id,
+				       NCI_NFCEE_DISABLE);
+	else
+		r = nci_nfcee_mode_set(ndev,
+				       ndev->hci_dev->conn_info->dest_params->id,
+				       NCI_NFCEE_ENABLE);
 
-b53_fdb_add() ignores its db argument, and b53_arl_op() then writes a static
-{MAC, VID} entry towards the CPU port. That entry applies to every bridge
-using the same VID, and VLAN-unaware bridges all use VID 0.
+The session init exchanges leave cur_conn_id set to the HCI connection. If
+the NFCC queues a CORE_CONN_CLOSE_RSP with status OK right behind its final
+HCI response, nci_rx_work() can process both before the requester reads
+conn_info.
 
-Suppose a station was learned on a foreign interface of br1 and then moves to
-a LAN port of br0:
+Before this patch the same sequence read freed memory, and now it would oops.
 
-  frame from another br0 LAN port
-    -> hits the static entry, goes to the CPU
-    -> br0 picks the correct LAN port as egress
-    -> nbp_switchdev_allowed_egress() returns false, because
-       offload_fwd_mark is set and both ports share the hwdom
-    -> frame is dropped
+At this commit the path is masked by a separate problem, described further
+down, where nci_data_exchange_complete() drops HCI responses. It opens again
+once that is fixed, or on trees without commit 8265a626cc14 ("nfc: nci: fix
+double completion race in nci_data_exchange_complete").
 
-Would this last until the entry in br1 ages out, 300 seconds by default, even
-if br0 sees the station?
-
-Could a client on a foreign interface of br1, such as guest Wi-Fi, also cause
-this by using the MAC address of a host in br0, for as long as it keeps
-sending?
-
-This assumes that source learning does not replace a static ARL entry, which
-was derived from the code and not tested on hardware.
-
-[Severity: High]
-Does the stale entry remain when the station moves from a b53 or bcm_sf2 LAN
-port to a user port of another DSA switch tree in the same bridge? The
-changelog describes a move "to an interface of the same bridge that is outside
-the switch", and such a port is one.
-
-For any DSA user device, __switchdev_handle_fdb_event_to_device() in
-net/switchdev/switchdev.c returns right after calling the callback on that
-device:
-
-	if (check_cb(dev))
-		return mod_cb(dev, orig_dev, event, info->ctx, fdb_info);
-
-So the b53 tree is never told about the add on the other tree's port.
-
-dsa_user_fdb_event() in net/dsa/user.c then discards both the delete for the
-old port and the add for the new one, before it looks at
-assisted_learning_on_cpu_port:
-
-	if (dsa_port_offloads_bridge_port(dp, orig_dev))
-		return 0;
-
-Wouldn't the old dynamic ARL entry then keep sending traffic from the other
-b53 LAN ports to the port the station left, until it ages out?
-
-bcm47094-asus-rt-ac88u.dts describes such a system, with some LAN ports on an
-rtl8365mb in tree 1 and the others on the b53 switch in tree 0.
-
-Should this be handled in the switchdev/DSA event fan-out, or should the
-changelog exclude this case?
+Could this use the nfcee_id already saved in spec_params.id, or re-check
+conn_info?
 
 [Severity: High]
-Can a race in __fdb_update() in net/bridge/br_fdb.c leave the static entry
-behind permanently?
+Is a plain store enough here, given that readers on other contexts may
+already hold the old pointer?
 
-br_handle_frame_finish() reaches this function under RCU only. If two CPUs
-process frames from a station that just moved from lan1 to tap0:
+conn_info has no lock, RCU protection or reference count, and it is freed
+right after this store. The missing synchronization predates the patch, but
+it leaves the use-after-free on HCI operations reachable.
 
-  CPU0 __fdb_update()                 CPU1 __fdb_update()
-    old_dst is lan1                     old_dst is lan1
-    notify RTM_DELNEIGH                 notify RTM_DELNEIGH
-    br_fdb_dst_write(tap0)              br_fdb_dst_write(tap0)
-    notify RTM_NEWNEIGH                 notify RTM_NEWNEIGH
+One example is nci_hci_send_data() in net/nfc/nci/hci.c, which checks the
+pointer once and keeps using its local copy for every fragment:
 
-Both adds reach dsa_port_do_fdb_add() in net/dsa/switch.c, where the second
-one only does:
+process context                       rx_wq
+nci_hci_send_data()
+  conn_info = ndev->hci_dev->conn_info
+  nci_send_data()  [first fragment]
+                                      nci_core_conn_close_rsp_packet()
+                                        hci_dev->conn_info = NULL
+                                        devm_kfree(conn_info)
+  reads conn_info->max_pkt_payload_len
+  reads conn_info->conn_id
 
-	refcount_inc(&a->refcount);
+Another is nci_tx_work() in net/nfc/nci/core.c, which runs on tx_wq and holds
+conn_info across nci_send_frame():
 
-Each user port then holds two references instead of one. When the station
-returns to a LAN port or ages out, there is one delete per user port, so this
-check in dsa_port_do_fdb_del() never sees zero:
+	while (atomic_read(&conn_info->credits_cnt)) {
+		...
+		nci_send_frame(ndev, skb);
+		...
+	}
 
-	if (!refcount_dec_and_test(&a->refcount)) {
+nci_get_conn_info_by_conn_id() also walks conn_info_list without a lock, so
+it can race with the list_del() above. nci_hci_dev_session_init() checks the
+pointer and then writes data_exchange_cb through it.
 
-b53_fdb_del() is not called and the static entry does not age.
+Both examples need an NFCC that sends an unexpected close response.
 
-Would the other LAN ports then lose the station without a time limit, instead
-of for five minutes? The changelog says that "DSA removes such an entry when
-the bridge sees the station on a LAN port again".
+st_nci_se_wt_timeout() reaches nci_hci_send_data() from a timer callback, so
+a mutex would not cover every reader. Would a spinlock, or RCU or refcounting
+with a deferred free, work here?
 
-The race is in existing bridge code, but before this patch these drivers
-ignored dynamically learned foreign addresses. Do the notifications need to be
-serialized in the bridge, or the add made idempotent in DSA?
+[Severity: Medium]
+This is a pre-existing issue, but should hci_dev->conn_info and
+conn_info_list also be cleaned up when the NFCC is reset or powered down?
+
+nci_close_device() in net/nfc/nci/core.c and nci_core_reset_rsp_packet() in
+net/nfc/nci/rsp.c leave both untouched, so entries with old connection IDs
+and credit counts survive a device down/up cycle.
+
+On the next bring-up, st-nci reaches nci_core_conn_create() again through
+discover_se. nci_core_conn_create_rsp_packet() then allocates another
+conn_info and dest_params and overwrites hci_dev->conn_info. The old objects
+stay on the list and in devres until the nfc device is released.
+
+If that create fails, hci_dev->conn_info still points to the old connection.
+The NULL checks in net/nfc/nci/hci.c then pass, and data is sent on an ID the
+NFCC no longer has.
+
+nci_nfcc_loopback() can also find a stale loopback entry this way and skip
+creating a new connection.
+
+>  			devm_kfree(&ndev->nfc_dev->dev, conn_info->dest_params);
+>  			devm_kfree(&ndev->nfc_dev->dev, conn_info);
 
 [Severity: High]
-This is a pre-existing issue, not introduced by this patch, but can a failed
-bridge offload cause a NULL pointer dereference in dsa_port_bridge_host_fdb_add()
-in net/dsa/port.c?
+Can the use-after-free still be reached through pointers cached before this
+free?
 
-During FDB replay, dsa_user_fdb_event() may queue some work items and then
-fail this allocation:
+nci_hci_send_cmd(), nci_hci_set_param() and nci_hci_get_param() in
+net/nfc/nci/hci.c all copy hci_dev->conn_info into a local variable, sleep in
+nci_request(), and then dereference the local copy:
 
-	switchdev_work = kzalloc_obj(*switchdev_work, GFP_ATOMIC);
-	if (!switchdev_work)
-		return -ENOMEM;
+	r = nci_request(ndev, nci_hci_send_data_req, &data,
+			msecs_to_jiffies(NCI_DATA_TIMEOUT));
+	if (r == NCI_STATUS_OK) {
+		message = (struct nci_hcp_message *)conn_info->rx_skb->data;
 
-br_switchdev_port_offload() only calls nbp_switchdev_del() on the error, and
-dsa_port_bridge_join() continues with:
+Suppose the NFCC answers the in-flight HCI command with a CORE_CONN_CLOSE_RSP
+carrying status OK:
 
-	if (err)
-		goto out_rollback_unbridge;
+nci_hci_send_cmd()
+  conn_info = ndev->hci_dev->conn_info
+  nci_request()
+    nci_hci_send_data() -> nci_send_data()
+      ndev->cur_conn_id = conn_id
 
-That label is after both switchdev_bridge_port_unoffload() and
-dsa_flush_workqueue(), so the queued work is not flushed before
-dsa_port_bridge_destroy() does:
+nci_rx_work() -> nci_rsp_packet()
+  nci_core_conn_close_rsp_packet()
+    hci_dev->conn_info = NULL
+    devm_kfree(conn_info)
+    nci_req_complete(ndev, NCI_STATUS_OK)
 
-	dp->bridge = NULL;
+nci_hci_send_cmd()
+  reads conn_info->rx_skb from the freed object
 
-A work item that runs later evaluates this in dsa_port_bridge_host_fdb_add():
+Setting hci_dev->conn_info to NULL does not affect the local copy. The free
+always comes before the wakeup in the same handler, so this does not depend
+on a narrow race. It does need a malicious or malfunctioning NFCC.
 
-	.bridge = *dp->bridge,
+skb_pull() then writes through the resulting pointer, and nci_hci_send_cmd()
+and nci_hci_get_param() may hand it back to a caller that frees it.
 
-Items that already ran would also leave CPU port FDB references that are never
-dropped.
-
-With this patch, every dynamically learned foreign address queues work during
-replay on b53 and bcm_sf2, so the window is easier to reach.
+Would it work to track the pending close ID separately and ignore unmatched
+close responses, or to give conn_info proper lifetime protection?
 
 [Severity: High]
-This isn't a bug introduced by this patch, but can dsa_user_fdb_event() in
-net/dsa/user.c lead to a use-after-free of orig_dev?
+This is a pre-existing issue, but does nci_nfcc_loopback() in
+net/nfc/nci/core.c have the same lifetime problem without going through
+hci_dev->conn_info?
 
-The pointer is stored for deferred work without a device reference:
+	ndev->cur_conn_id = conn_id;
+	r = nci_request(ndev, nci_send_data_req, &loopback_data,
+			msecs_to_jiffies(NCI_DATA_TIMEOUT));
+	if (r == NCI_STATUS_OK && resp)
+		*resp = conn_info->rx_skb;
 
-	switchdev_work->orig_dev = orig_dev;
+If a CORE_CONN_CLOSE_RSP with status OK arrives during the wait, this handler
+frees the loopback conn_info and completes the request with success. *resp is
+then loaded from freed memory.
 
-When orig_dev is a foreign bridge port, such as a Wi-Fi or TAP interface,
-nothing flushes the DSA workqueue when it leaves the bridge and is
-unregistered. If the add work runs after the net_device was freed:
+st_nci_loopback() in drivers/nfc/st-nci/vendor_cmds.c goes on to read
+skb->len and skb->data through that pointer and calls kfree_skb() on it.
 
-  dsa_user_switchdev_event_work()
-    dsa_fdb_offload_notify()
-      call_switchdev_notifiers(SWITCHDEV_FDB_OFFLOADED, orig_dev, ...)
-        br_switchdev_event()
-          br_port_get_rtnl_rcu(dev)
+[Severity: High]
+This is a pre-existing issue, but is conn_info->rx_skb always valid when
+nci_request() returns success in the HCI helpers?
 
-the last step reads dev->priv_flags, and possibly dev->rx_handler_data, from
-freed memory.
+nci_hci_send_cmd(), nci_hci_set_param() and nci_hci_get_param() in
+net/nfc/nci/hci.c assume it holds a fresh response. However,
+nci_req_complete() only checks that a request is pending, so any NCI response
+with status OK, such as CORE_SET_CONFIG_RSP, completes the HCI request
+without updating rx_skb.
 
-Before this patch, only entries configured on foreign ports could get here on
-b53 and bcm_sf2. Now every dynamically learned foreign address can, for
-example clients that associate just before a Wi-Fi interface is torn down.
+If no HCP response has arrived on the connection yet, rx_skb is still NULL
+and this line in nci_hci_get_param() would oops:
 
-[Severity: Medium]
-What happens when a station moves back from Wi-Fi to a LAN port and sends only
-unicast to LAN hosts that the switch already knows?
+		message = (struct nci_hcp_message *)conn_info->rx_skb->data;
 
-b53_arl_op() in drivers/net/dsa/b53/b53_common.c marks the CPU port entry as
-static:
+This can happen during st-nci session init if the NFCC answers both the open
+pipe request and the following nci_hci_get_param() with unrelated OK
+responses.
 
-	ent.is_static = true;
+If an earlier response did arrive, rx_skb may be stale. nci_hci_create_pipe()
+frees the skb returned by nci_hci_send_cmd(), but conn_info->rx_skb is never
+reset. A later command completed by an unrelated response would then read and
+pull the freed skb, and may return it to be freed again.
 
-b53_br_join() enables direct forwarding between the LAN ports and uses
-EAP_MODE_BASIC, so these frames would be switched in hardware and not reach
-the bridge. __fdb_update() in net/bridge/br_fdb.c sends the delete only when
-the bridge receives a frame from the station on another port.
+The stale case is currently limited because nci_data_exchange_complete()
+drops most HCI responses.
 
-Would replies from other LAN ports then hit the static entry and be forwarded
-to the old Wi-Fi or TAP interface, until a broadcast, flooded or CPU-bound
-frame corrects it or the bridge entry ages out? Before this patch, the switch
-relearned the returning station from any frame.
+[Severity: High]
+This is a pre-existing issue, but can HCI responses reach
+nci_hci_data_received_cb() at all outside an RF data exchange?
 
-Similarly, can a client on a foreign interface that uses the MAC address of a
-LAN host now override the hardware entry of that host and divert its inbound
-LAN traffic?
+nci_data_exchange_complete() in net/nfc/nci/data.c drops the skb and skips
+the callback when NCI_DATA_EXCHANGE is clear:
 
-This assumes that hardware source learning does not overwrite a static entry,
-which was not verified on hardware. The changelog reports tests only for the
-move from LAN to the foreign interface. Could it describe this trade-off?
+	if (!test_and_clear_bit(NCI_DATA_EXCHANGE, &ndev->flags)) {
+		kfree_skb(skb);
+		return;
+	}
 
-[Severity: Medium]
-Can the static CPU port entry be leaked when userspace modifies the bridge FDB
-entry of a station that was already learned on a foreign port?
+Only nci_transceive() sets that bit. The HCI send path,
+nci_hci_send_data()->nci_send_data(), never does.
 
-Each such address takes one reference per bridged user port in dp->fdbs, and
-the bridge does not guarantee one delete per add:
+nci_hci_send_cmd(), nci_hci_set_param(), nci_hci_get_param() and
+nci_hci_open_pipe() would then time out instead of being completed by their
+real responses. On st-nci this makes session init and secure element
+discovery fail. nci_nfcc_loopback() looks affected in the same way.
 
-  a) bridge fdb replace S dev <foreign> master dynamic
-
-     This sets BR_FDB_ADDED_BY_USER without a switchdev notification.
-     br_switchdev_fdb_notify() in net/bridge/br_switchdev.c then suppresses
-     the later delete, because the entry is added by user, not static and not
-     externally learned.
-
-  b) bridge fdb replace S dev <foreign> master static
-
-     fdb_add_entry() in net/bridge/br_fdb.c sends a second add with no delete.
-     dsa_port_do_fdb_add() in net/dsa/switch.c doubles the references, and the
-     later delete drops only half of them.
-
-  c) replacing the destination with a LAN port
-
-     Only an add for that port is sent. The CPU port references remain
-     although the ARL entry was overwritten, so a later add for S on Wi-Fi
-     only raises the refcount and does not program the hardware.
-
-In a) and b), would S stay pinned to the CPU port after it returns to a LAN
-port? At runtime b53_flush_arl() clears only dynamic entries.
-
-This needs CAP_NET_ADMIN, and the imbalance is in existing core code, but the
-patch makes dynamically learned addresses depend on it for these drivers.
+The early return came from commit 8265a626cc14 ("nfc: nci: fix double
+completion race in nci_data_exchange_complete"). Before that commit the
+callback was invoked regardless of the bit.
 
 [Severity: Medium]
-Does this let an L2 peer on a foreign bridge port fill the switch ARL with
-static entries by sending frames with many source MAC addresses?
+This is a pre-existing issue, but does freeing conn_info here also leak the
+skb in conn_info->rx_skb?
 
-For each new address, dsa_user_fdb_event() in net/dsa/user.c now allocates and
-queues one work item per bridged user port, without a limit on the queue
-depth:
+nci_hci_resp_received() in net/nfc/nci/hci.c stores the response skb there,
+and several paths in that file never free it:
 
-	switchdev_work = kzalloc_obj(*switchdev_work, GFP_ATOMIC);
+- nci_hci_set_param() parses the response, calls skb_pull() and returns
+  without freeing it.
 
-The worker does several register accesses per address and can sleep in
-b53_arl_op_wait(). The static entries stay until the software bridge ages them
-out, so stations that hash to the same buckets cannot be learned and their
-traffic is flooded.
+- nci_hci_send_cmd() and nci_hci_get_param() only hand it over under this
+  condition, so it is dropped on an HCI error or a NULL skb argument:
 
-Once a bucket is full, b53_fdb_add() returns -ENOSPC, and
-dsa_user_switchdev_event_work() prints this for every user port without rate
-limiting, and a similar message for the later delete:
+		if (!r && skb)
+			*skb = conn_info->rx_skb;
 
-	dev_err(ds->dev,
-		"port %d failed to add %pM vid %d to fdb: %d\n",
-		dp->index, addr, vid, err);
+  nci_hci_clear_all_pipes() and nci_hci_delete_pipe() both pass NULL.
 
-Realistic sources would be wired foreign NICs, TAP or VM ports and 4-address
-Wi-Fi links. An ordinary Wi-Fi client gets about one address per association.
-fdb_max_learned limits this only if the administrator sets it.
+- nci_hci_resp_received() exits without freeing the skb it was given when
+  hci_dev->conn_info is NULL.
 
-[Severity: Medium]
-On the BCM5325, can these static entries survive a warm reboot or kexec?
+The next response overwrites rx_skb and the last reference is lost. At this
+commit the leak is limited further because nci_data_exchange_complete() drops
+most HCI responses.
 
-b53_switch_reset() in drivers/net/dsa/b53/b53_common.c ends with:
+[Severity: High]
+This is a pre-existing issue, but can nci_hci_msg_rx_work() run after hci_dev
+has been freed on device removal?
 
-	return b53_flush_arl(dev, FAST_AGE_STATIC);
+nci_hci_data_received_cb() in net/nfc/nci/hci.c queues the work on the system
+workqueue:
 
-but b53_flush_arl() does nothing on this chip:
+		skb_queue_tail(&ndev->hci_dev->msg_rx_queue, hcp_skb);
+		schedule_work(&ndev->hci_dev->msg_rx_work);
 
-	if (is5325(dev))
-		return 0;
+nci_unregister_device() only destroys cmd_wq, rx_wq and tx_wq. After that,
+nci_free_device() calls nci_hci_deallocate(), which is a bare kfree():
 
-The driver has no software reset for the BCM5325, and
-b53_switch_get_reset_gpio() returns ERR_PTR(-ENODEV) without CONFIG_BCM47XX.
-dsa_switch_shutdown() does not remove FDB entries either.
+void nci_hci_deallocate(struct nci_dev *ndev)
+{
+	kfree(ndev->hci_dev);
+}
 
-If neither the board nor the bootloader resets the switch, would a station
-that is on a LAN port after the reboot stay pinned to the CPU port? Static
-entries do not age, and dp->fdbs is empty in the new kernel, so nothing
-triggers a delete.
+If the work is still pending or running at that point, it dereferences freed
+hci_dev and ndev memory. Any skbs left on msg_rx_queue or rx_hcp_frags are
+leaked too.
 
-Whether a given board resets the switch on a warm restart was not verified.
+The HCI core in net/nfc/hci/core.c calls cancel_work_sync() on its own
+msg_rx_work and purges both queues. Should nci_hci_deallocate() do the same?
 
-[Severity: Medium]
-Are these entries restored on bcm_sf2 after system suspend and resume?
-
-bcm_sf2_sw_resume() in drivers/net/dsa/bcm_sf2.c resets the chip with
-bcm_sf2_sw_rst() and then calls:
-
-	ds->ops->setup(ds);
-
-This restores ports and VLANs but does not reprogram the ARL, and
-dsa_switch_resume() does not replay the FDB. DSA still has the addresses in
-dp->fdbs, so for a repeated add dsa_port_do_fdb_add() in net/dsa/switch.c only
-raises the refcount and skips the hardware write.
-
-For stations on foreign interfaces that keep their bridge FDB entries across
-suspend, would the switch flood their traffic to all LAN ports again, and
-would stale LAN entries stay uncorrected, until the bridge deletes and re-adds
-the address?
-
-This assumes that the chip reset clears the ARL, which was not tested. The
-missing replay is older than this patch, but the patch newly depends on these
-entries.
-
-[Severity: Medium]
-Does this cover a station that sends 802.1Q tagged frames across a bridge with
-vlan_filtering set to 0?
-
-b53_enable_vlan() in drivers/net/dsa/b53/b53_common.c keeps VID-based hashing
-and matching enabled in that mode:
-
-	vc0 |= VC0_VLAN_EN | VC0_VID_CHK_EN | VC0_VID_HASH_VID;
-
-So the switch would hold the old LAN entry as, for example, {MAC, 100}. The
-bridge has no VLAN context when filtering is off, because br_allowed_ingress()
-in net/bridge/br_vlan.c leaves *vlan as NULL, and it learns the moved station
-with VID 0. DSA then installs {MAC, 0} towards the CPU port.
-
-b53_arl_read() skips entries with a different VID:
-
-	if (dev->vlan_enabled && ent->vid != vid)
-		continue;
-
-Would the stale {MAC, 100} entry then remain, and tagged traffic from LAN
-ports keep going to the port the station left until that entry ages out? An
-example would be a VM moving from a LAN port to a TAP interface.
-
-The hardware behaviour with ingress VID checks disabled was not tested.
-
-[Severity: Medium]
-This is a pre-existing issue, not introduced by this patch, but should
-b53_arl_rw_op() in drivers/net/dsa/b53/b53_common.c check the result of the
-write that starts the ARL operation?
-
-	b53_write8(dev, B53_ARLIO_PAGE, B53_ARLTBL_RW_CTRL, reg);
-
-	return b53_arl_op_wait(dev);
-
-If the write fails on the bus, for example when b53_mdio_write8() in
-drivers/net/dsa/b53/b53_mdio.c returns an error before issuing the operation,
-and the next status read succeeds, ARLTBL_START_DONE is already clear.
-b53_arl_op_wait() then returns 0 for an operation that never ran.
-
-During a delete, dsa_port_do_fdb_del() in net/dsa/switch.c would then free its
-tracking entry while the static entry stays in hardware. With this patch, if
-that happens while a station moves back to a LAN port, would the station stay
-pinned to the CPU port with no software record?
-
->  	mutex_init(&dev->reg_mutex);
->  	mutex_init(&dev->stats_mutex);
->  	mutex_init(&dev->arl_mutex);
+>  		}
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261226201728.857489-1-kudzo51%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261227082229.4072512-1-congnt264%40gmail.com
