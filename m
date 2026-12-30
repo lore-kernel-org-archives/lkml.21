@@ -1,65 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.46.175.68
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798593052;
-	b=2PWZFXVlx6a6ODiKz/MwzcLK0MoOVEVeBLUIOnpqC7ruEde23dtx/e9rSjjT8i14ud89
-	 e/DtwgTCosmH/XXAjbsNb/a9aWPmcR4JcIdo/lAhzC9t4+zCiuc6jvTC6NO8ATLczLvtF
-	 /pPc+rsjVc5L2YTOE3IujP3HrUGWn8JJz2Sw+bShJjDG3u4DjtW9Ijg8KKWCREhxSgPTk
-	 cvTXNVyzcCmN76yQ1Dxn8px4JW2JJIsskTZGZ6yF2rJ6QhBzp0QnaoLlGdWJYa/+Hh62p
-	 vtW6uz5l2xE8ZRTvcP9YANz/Kp409MMECWYL6lopUxnm/psAu6wbVikvgnaMHiStrag==
+	t=1798593108;
+	b=A27SoJkzW4N0RhMP0KVF+xQqvsoskUyi24ezbvygFrzgxkrS11v8WBJMFx/tS/LEPqy3
+	 aUKO/A++5tlzUb89oirR3iSOhFRCfFRH03GKBiyM7BafaKFC0uyBZGMiJG/nX/CxYeatn
+	 hrxAoB57+4y6HCZFUtmdjXC1wEfdkJKpRuUWp1AnjD0+cD+4DlHMdhKlSE8PBgFFeh2L/
+	 qpcZ7SzS7dIyXHtGGrYBJHZbl7ju0ZEKh/c+IkgarECDyKU+kVO0K5/W5rIs51u1PfvuO
+	 q9bE6fnwq/01mgn1pq9M5iSOHQjqmQsKyLxP602ss/abiAsZFc26MZubGmGQkJ30yfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798593052;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=DDvSbnIyBSGI9NKe4+XJPjat/CB5xAtNoQCai8xeLpM=;
-	b=i/MGnOehX84mJR95o68q0q+sTOaogzYEvcGRztfBdoTl/j0PxHLQvqUXkjkZa3eJE35U
-	 oW4oLDmZjwdh4QLtTAzhhx8AfWyIhJGLGb7+RKK0TQ3h8QnmbxGGSXN/FCxcpNePcLiHi
-	 qub85xLGgYVsg77CPN+NAXsTRaIXyx+2SQRXXU0bQb8kY6hNyD25FjGm+1vW82hAfoiqt
-	 Io7xUidlmPYeOQJiTWK5PMEGfPM+N2J9xqd094Nq1jNwEY0VgvDotlnDgKjZthS+NnaoR
-	 RXSUcJK0+683W9P2RqF74VAemsQdYsz5wgmGfdEqpnluqqwjDJ3r3p30MpAYBANkU8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798593108;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=5U5g7qb2ZBCeTqMmSoMQSRLfqxGkhI5ZES/Gkrr8Xjc=;
+	b=Ugya4ZXw88YAZ0TfL8dEEFTBsIMw23Wa+sl7mOZJPuHmJu3Hjw9OlHGRktXWP3h0YG+M
+	 SIjgpJhsGogX3WYiRwJfJpwE6i/MwmSu6xmRhvaiW5MIlIrwsA0b97kaCuh7l5v0+yv/B
+	 WUA+CY4Qz7JvxoxXD28HlRpSm4MZrzdRBiAyTwmQ9CAPyPVr80/5XKNPuLgmoZZmHRIW6
+	 Lr1t6OrtOSqzpgqXHyOPIgDgtxcu/dH+3LlAnY9ntOewY1uXm64ywe/xwl+h3KrOHcP5v
+	 TYKyPneGQcbR5Jndz1457Ah/gwBT4htmA78MP/EYs7iZmwfc9SfzhWEx6qn3feSFyaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lucidmail.xyz;
-	spf=pass smtp.mailfrom=lucidmail.xyz;
-	dkim=pass header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=IQagTeiT;
-	arc=none smtp.remote-ip=78.46.175.68
-Received: from mail.lucidmail.xyz (mail.lucidmail.xyz [78.46.175.68])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="mya3/Por";
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC9C9606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 01:10:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC9C9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=lucidmail.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucidmail.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEEF9606A335
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 01:11:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEEF9606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=IQagTeiT
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 991C2179D4D;
-	Wed, 30 Dec 2026 02:10:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lucidmail.xyz;
-	s=dkim; t=1798593049; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=DDvSbnIyBSGI9NKe4+XJPjat/CB5xAtNoQCai8xeLpM=;
-	b=IQagTeiT5VSmWCH13M1EOYVnbLCKqDlZMpG6yz7czfaqru2rSPUl5X7/V3i7PB6FWh/hYd
-	cb+a/dvO75gjky5CkTSIzfpTE3UlzXV8p7TGVO5xc/vaohP+6VkDs92uhKV4aS6we+tugQ
-	Sc1sl9SKrZfzVD6txlWUKfeysVNFJPo+k5NrixO1oxyoNwiMcjLphljQo8N/t6/1cNfTMU
-	kUJkEurymudpk7DdUaD4x+O1w53yfqqmLLUbO/EG7n6IWxCRE3Z5CprXS2/NV9Ky8DwzKS
-	Ly6H3EbsqPZ5y9eqDQ3mccbRCdpwyWHSX+zeFMqXT4c8hS2LfpkrQxl1Bk68Cg==
-From: Leonard Widler <leow149@lucidmail.xyz>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>
-Cc: Samuel Holland <samuel@sholland.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/sun4i: dsi: Handle long responses to DCS reads
-Date: Wed, 30 Dec 2026 02:10:43 +0100
-Message-ID: <20261230011043.2073398-1-leow149@lucidmail.xyz>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=mya3/Por
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso62784455e9.0
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 17:11:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1798593105; x=1799197905; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5U5g7qb2ZBCeTqMmSoMQSRLfqxGkhI5ZES/Gkrr8Xjc=;
+        b=mya3/Porzk8w1JPjlvVXS2Bytqk/xTZu5arzCPBExMgcYpMy3dNUCkjZJFTJFX+FcX
+         Ji4K15PbfYaTEfITrf7hA2P1sZVzA+0QSOrYkPDmtaccZTfIYMN9imzI+R/fYCmx+Dsm
+         /w9Xp5jc7o83gBKlhv1NqNpu3WpWiFKpuyVlQaML6TwK0rF8q3ceGbxmfpf8/VQzRrFP
+         sb6k4OlN8RFY0hsoh3T6rvRTwkTDGgAvzHUsGdOe545CixU9QhT4I3YiUSmlv1w4EFrc
+         Gv7dafGoPXprAUwi3B7tTMOvcGI9XGX76ihmzcfnR/LqZa8u/U1GhmibvVQuvdeeAfA6
+         KAlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798593105; x=1799197905;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5U5g7qb2ZBCeTqMmSoMQSRLfqxGkhI5ZES/Gkrr8Xjc=;
+        b=l2AdOsOo0H24WOb6MtdNEzfC8r//6FGjmCAe9HXbujt4cTlhp+r5LHYdZoSCrPR4vg
+         HAsbu13wno1QPFHEVQPhgSKeyfJmXJYmQJ8WI1iXGyovP2gimUelmY6PyJMeUxEXgMe6
+         H5PJAD7o1uFB+JARgaPdhctITfzSMLK2AH5q2p14HhV9HEuHw0EnkM4eTmuXs3PK6hpl
+         yjGYkV2VQlNv/67gPsYxVHE04ec7WQMt4Dct5ZVuUFm7STCQdA2n/FTzSwIY6MOQggNL
+         QHTig1YifVIosWKkpq+1gLEF3afuQtstcEg6LptEaAQucdkxmp+gkov/92prH9jPc0iX
+         h8+w==
+X-Forwarded-Encrypted: i=1; AL+hErHP4q4HFWDKZzHsjAWlCYkihdXGLfiZKxu/csZXRDia6x91VfcJbm/wFnm47C34RqIU5qGH6JY7f9WONOY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uExGC6bP3q+rY6LiiGg31A0KaOFlf329pJGcPUjvBQT44Fre8Bt
+	ZlHXZMBYWa748pWyv+hDsgmVT1ngnHaXw+Kpn3E/cOnowgvBk5QlLb4C03lgJesFoP8=
+X-Gm-Gg: AZFdTZcuGr0dZ/IFru5JBUMN/nuqSeyVLk/kfLJEyXPLz77A+R1j9d5VLodnyFVvNxi
+	AiTF0RdKevd/P/xLQtZYCqGkGwOPAdyE/x5QAQV1DjqLbw/aZT4qTq/uNK4xvg8WUh49lbxDm9j
+	wYKI01dJ4/Aga54/zePNiwEM3J3zjbb3VDQw/hIJIUhSK634IoLM/DNjzZ3ZVYU9lp4cCOBekf4
+	ZOX5vki6EEvfDnJEAP7RAJJmt9Kf+yY/CCRpdMTPDZq0Bqk0KKE1MnqcpyZjR9dZU+IciyAfjIj
+	sBmm0JR4EwJpN/vvqf5ji4qn2XVs5loyAW3QwR13XEmB5/9KYofX1htgWrwNlJAtjU4TjDbJTT5
+	BiZZaoj63YiRREIVlif7BYPyeKUrytbw7Nd5y+KAZxwpnO+Ys8Ib+jhyxjN9VwJGTzidKKTXB8t
+	Fri4MHLf2augQEejy0zb7ivvPlYfDs9p8kdYYxeWaHxH2KpZen5kJLojVzBHKgyp/yEpKQl9UZq
+	vavVt8enkloULB72uuRK5Gia/3wiuTiEKBK4mLNRBq6zWpPjrUpge8aOXMN/GPgBgO+vGBGThfZ
+	EX3be5zp+4QmfzHnIEw+tovn1nwiYtvUhv9/DMbK0GxZ6aYu2xv80HOx
+X-Received: by 2002:a05:6000:2285:b0:4ef:debc:4031 with SMTP id ffacd0b85a97d-4f005f070c8mr38964165f8f.22.1798593105390;
+        Tue, 29 Dec 2026 17:11:45 -0800 (PST)
+Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d3asm71479013f8f.40.2026.12.29.17.11.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 17:11:44 -0800 (PST)
+Date: Wed, 30 Dec 2026 02:11:41 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: lyf98405@gmail.com
+Cc: Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-i2c@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] i2c: hi3516cv610: Add HiSilicon Hi3516CV610 I2C
+ controller driver
+Message-ID: <azRZTL52E8QFuq7y@monoceros>
+References: <20261228-b4-hi3516cv610-i2c-v1-0-73099003ab35@gmail.com>
+ <20261228-b4-hi3516cv610-i2c-v1-2-73099003ab35@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,120 +99,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="3yv47jgbezb6g65m"
+Content-Disposition: inline
+In-Reply-To: <20261228-b4-hi3516cv610-i2c-v1-2-73099003ab35@gmail.com>
 
-Some panels answer a one-byte DCS read with a long packet. The driver
-always takes the second byte it received as the data, which is the low
-byte of the word count in that case.
 
-Look at the packet type and copy the payload of short and long responses,
-up to the length the caller asked for. Also check the RX flag, so that a
-missing answer is not taken for data.
+--3yv47jgbezb6g65m
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH 2/2] i2c: hi3516cv610: Add HiSilicon Hi3516CV610 I2C
+ controller driver
+MIME-Version: 1.0
 
-Fixes: 133add5b5ad4 ("drm/sun4i: Add Allwinner A31 MIPI-DSI controller support")
-Signed-off-by: Leonard Widler <leow149@lucidmail.xyz>
----
-Tested on the TrimUI Smart Pro (A133) by reading the IDs of its OTM1289A
-and ER68576 panels.
+Hello
 
-There was a TODO saying that the RX flag did not work reliably. On the
-A133 it is set for every packet I received, but I can't test other SoCs.
-If someone has an A31 or A64 board with a panel that is read over DCS, a
-test would be very welcome.
+On Mon, Dec 28, 2026 at 05:01:04PM +0800, Liu Yufei via B4 Relay wrote:
+> +#include <linux/bitfield.h>
+> +#include <linux/bits.h>
+> +#include <linux/clk.h>
+> +#include <linux/completion.h>
+> +#include <linux/i2c.h>
+> +#include <linux/interrupt.h>
+> +#include <linux/io.h>
+> +#include <linux/math.h>
+> +#include <linux/mod_devicetable.h>
+> +#include <linux/module.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/property.h>
+> +#include <linux/reset.h>
 
-The patch and its description were written with Claude Opus 5.6, an AI
-coding assistant.
+<linux/platform_device.h> already provides of_device_id with less build
+dependencies added than <linux/mod_devicetable.h> does. So please drop
+the latter.
 
- drivers/gpu/drm/sun4i/sun6i_mipi_dsi.c | 53 ++++++++++++++++++++------
- 1 file changed, 41 insertions(+), 12 deletions(-)
+> [...]
+> +static const struct of_device_id hi3516cv610_i2c_id_table[] = {
+> +	{ .compatible = "hisilicon,hi3516cv610-i2c", },
 
-diff --git a/drivers/gpu/drm/sun4i/sun6i_mipi_dsi.c b/drivers/gpu/drm/sun4i/sun6i_mipi_dsi.c
-index 94c24fffd..77d1eb0cd 100644
---- a/drivers/gpu/drm/sun4i/sun6i_mipi_dsi.c
-+++ b/drivers/gpu/drm/sun4i/sun6i_mipi_dsi.c
-@@ -153,6 +153,8 @@
- #define SUN6I_DSI_CMD_CTL_TX_FLAG		BIT(9)
- 
- #define SUN6I_DSI_CMD_RX_REG(n)		(0x240 + (n) * 0x04)
-+/* Long read payload that fits in RX(1)..RX(7) */
-+#define SUN6I_DSI_RX_LONG_MAX		28
- 
- #define SUN6I_DSI_DEBUG_DATA_REG	0x2f8
- 
-@@ -927,7 +929,9 @@ static int sun6i_dsi_dcs_write_long(struct sun6i_dsi *dsi,
- static int sun6i_dsi_dcs_read(struct sun6i_dsi *dsi,
- 			      const struct mipi_dsi_msg *msg)
- {
--	u32 val;
-+	u8 *rx = msg->rx_buf;
-+	u32 val, ctl;
-+	size_t i, j, len;
- 	int ret;
- 	u8 byte0;
- 
-@@ -944,23 +948,48 @@ static int sun6i_dsi_dcs_read(struct sun6i_dsi *dsi,
- 		return ret;
- 	}
- 
--	/*
--	 * TODO: There's some bits (reg 0x200, bits 24/25) that
--	 * apparently can be used to check whether the data have been
--	 * received, but I couldn't get it to work reliably.
--	 */
--	regmap_read(dsi->regs, SUN6I_DSI_CMD_CTL_REG, &val);
--	if (val & SUN6I_DSI_CMD_CTL_RX_OVERFLOW)
-+	regmap_read(dsi->regs, SUN6I_DSI_CMD_CTL_REG, &ctl);
-+	if (!(ctl & SUN6I_DSI_CMD_CTL_RX_FLAG) ||
-+	    (ctl & SUN6I_DSI_CMD_CTL_RX_OVERFLOW))
- 		return -EIO;
- 
- 	regmap_read(dsi->regs, SUN6I_DSI_CMD_RX_REG(0), &val);
- 	byte0 = val & 0xff;
--	if (byte0 == MIPI_DSI_RX_ACKNOWLEDGE_AND_ERROR_REPORT)
-+	switch (byte0) {
-+	case MIPI_DSI_RX_DCS_SHORT_READ_RESPONSE_1BYTE:
-+	case MIPI_DSI_RX_GENERIC_SHORT_READ_RESPONSE_1BYTE:
-+		len = min_t(size_t, msg->rx_len, 1);
-+		break;
-+	case MIPI_DSI_RX_DCS_SHORT_READ_RESPONSE_2BYTE:
-+	case MIPI_DSI_RX_GENERIC_SHORT_READ_RESPONSE_2BYTE:
-+		len = min_t(size_t, msg->rx_len, 2);
-+		break;
-+	case MIPI_DSI_RX_DCS_LONG_READ_RESPONSE:
-+	case MIPI_DSI_RX_GENERIC_LONG_READ_RESPONSE:
-+		/*
-+		 * Some panels answer even a one-byte read with a long
-+		 * packet: word count in bytes 1-2, payload from RX(1) on.
-+		 */
-+		len = (val >> 8) & 0xffff;
-+		if (!len || len > SUN6I_DSI_RX_LONG_MAX)
-+			return -EIO;
-+		len = min_t(size_t, msg->rx_len, len);
-+		for (i = 0; i < len; i += 4) {
-+			regmap_read(dsi->regs, SUN6I_DSI_CMD_RX_REG(1 + i / 4),
-+				    &val);
-+			for (j = 0; j < 4 && i + j < len; j++)
-+				rx[i + j] = val >> (8 * j);
-+		}
-+		return len;
-+	default:
-+		/* includes MIPI_DSI_RX_ACKNOWLEDGE_AND_ERROR_REPORT */
- 		return -EIO;
-+	}
- 
--	((u8 *)msg->rx_buf)[0] = (val >> 8);
--
--	return 1;
-+	/* Short response: data in bytes 1-2 of the header. */
-+	for (j = 0; j < len; j++)
-+		rx[j] = val >> (8 * (j + 1));
-+	return len;
- }
- 
- static int sun6i_dsi_attach(struct mipi_dsi_host *host,
+Please drop the trailing , before }
 
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
--- 
-2.98.0
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(of, hi3516cv610_i2c_id_table);
+> +
+> +static struct platform_driver hi3516cv610_i2c_driver = {
+> +	.probe		= hi3516cv610_i2c_probe,
+> +	.driver		= {
+> +		.name	= "hi3516cv610-i2c",
+> +		.of_match_table = hi3516cv610_i2c_id_table,
+> +	},
+> +};
 
+aligning the indention in only 3 of four cases looks strange. IMHO the
+sanest option is to use a single space before each =.
+
+Best regards
+Uwe
+
+--3yv47jgbezb6g65m
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAms0WkQACgkQj4D7WH0S
+/k6FZgf/VZPi2/it+jhkh4x/s6oqjmtN+y0bpgkPW2WteF5FrH60U6gCzZt7+jJk
+xjuaDFMDR/kt5kBTcYEcU4KFJV4yP8dsg1WzJ9QKQNPi+x0sx7NoTJcN4CYjgUY3
+eTlCqXjXJaqqtn0wYvNAG7uHGQR8MtEVuSlOFNBjBeud2F16nbHamfCd+eMSKEYd
+LzJbZOizUk4cMuqnyhrh1RBZvUQB4j9Uv+abErdKfn0J+gqiDVRRd1N3VqdpDAa1
+oxiM7foLphN8Z9et993fvxBrcBA+DD6UJ6ozAzLXTSkyoq0TdBVExK06eqmibmdi
+SULpR21FXmpQgwcbpQr7zDZksJTjUg==
+=fw4t
+-----END PGP SIGNATURE-----
+
+--3yv47jgbezb6g65m--
