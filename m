@@ -1,49 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.26
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798653009;
-	b=3IfLcsaruicOM1Bm9lZNzSpomQSkKSVeXdjtJCKnpR1Bp/AzHrwEOf7nzvhXkINIbjnp
-	 DswyZn2mmsc8zaULRW6OrkMHOYv4fAtHtuf7S2H1FBFM6N9DvBQxMgi4fVtMqIb9pdjvH
-	 eqoLzkMX5fExLJc11kThJyuG4SOSxtREQlw/0NbWMuEofen+M+U2IVhy8FRPGj3cijFAS
-	 Nh06ZSZj/I8xbGt7cSENJj5MP0R/czgCFcv/6qVHfQCAm2Z8p6AmTysjlyR5G1HjqFOba
-	 cLp07t/TnTEEr7+jU3zrYwIK8mfYdXOIuXHs0xJX7L/xJgUyS2LfpZl9zzIiuHBT46Q==
+	t=1798653217;
+	b=UdenPMDv3ODpSGuKHu4m3LK5M89VLXW5QF2+OSabiFSKWB/qo4VUBYc+VUO2V+uHL7JL
+	 vQ+J6Y7MhhZdh+WUv7xYew4ZGHDlaDg/KLBJTh3jbrlD00dGZrBqnQaqzlvPrg1Z+ekVF
+	 +X/JlEKk6o5VHfGQcJOMeyAy1qJT+l1Jdr9AjLgfQI1ZBDTr6O2TiQ0RFZy2msGmxrC2S
+	 6nvXvkU2XOKDNeBEWNyzCa/Rtef8FJrW2QqkA/SWAeD+fFE413+rafVCjGrzYLp2Qt8Mj
+	 8j3e9V1wd3DtjSQ931B1v1Y+rapUudeAum0+Ls6MjESylhDotDUbbkEH+WR+oxf3sUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798653009;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=Opbxbb6nLQy6pKXhKSZHmHhWE/MI/UGnQJGuLMFaDqk=;
-	b=kTjb6RjVYGDv2T41hl9CIKqvQ9hP1RIqz8jmeh6/QekGUAc6/tXNFxEoFnhDVRU7f0ku
-	 DDS3BLjf3B8MYtjJwrMTG9KkNZT2gTiujBKV8plmurAWFnBovBP3vCAcIuD2q6ozJFqke
-	 43SlyZOjX/Nv3wGUXOTtbRvoZquAW6NE/9rSKVhfMPqUGPlPQBHs2hxVGS40Kekej7kqx
-	 KWq75v9B/NTDQhPanAXxx229XAEdfFcEQgZ/CSZb7tF6OsHk9tHMz1TLTPQ2G5WV+jB1k
-	 Vst7Tpy+loAs9B2DsfKZlf3uJiv3ZYUkv/Lh4Hq0eFI82tKq27NyC0xkX5A13cm5A4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798653217;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=OUhlVEBLmYSaPIjqLrCRRUqdU/BPPzToXF/iWLXnz7k=;
+	b=tQGsLYTZlnB+1AVzZWwYFFpN/M2zmnsKA8yLVdetPcl1vG0XWbr6WDJIdfUIOco1NvaM
+	 4cWN3kXvGfJbuRcbHO4ViZ29Vd+mYwOY6s/0d8MST53pLfvYJ6PZUdl46ixzUKXPIRiVw
+	 mgdhSCkSGID31JdgHOQAgRlGaQehHgA10UeYHUJGvnLMq/WlYx9/4gRsdowNAhHzaaTGq
+	 ZOJgZW8WRlT3wZyYmptnG0fi3qB5oO1rOImAph/mRz//YRd6d8XxKe7zuG7rAwxkhGEAo
+	 14QAgzsErnc493ea6MpR0wc//5D8LzGjuJFGIiygIylFZe0e5VOV5HxOH30UqA8pmzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NtQxOknf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=000ty.net;
+	spf=pass smtp.mailfrom=000ty.net;
+	dkim=pass header.d=000ty.net header.i=@000ty.net header.a=rsa-sha256 header.s=protonmail3 header.b=f2HSLJdh;
+	arc=none smtp.remote-ip=79.135.106.26
+Received: from mail-10626.protonmail.ch (mail-10626.protonmail.ch [79.135.106.26])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2B9B606A687;
-	Wed, 30 Dec 2026 17:50:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7694606A688
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 17:53:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7694606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=000ty.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=000ty.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NtQxOknf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE7221F000C2;
-	Wed, 30 Dec 2026 17:50:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798653008;
-	bh=Opbxbb6nLQy6pKXhKSZHmHhWE/MI/UGnQJGuLMFaDqk=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=NtQxOknfwh5PXrkTObm1j1IJsUwSxpTBtS5CLgolclmEEzqV0R3sE7xYFVsa/DPnY
-	 rFpo8nwrdtxym2cSFzWoJaB0D33oL3zOjUCq14smiOF79qqQ0PWR8vJ/zG5l1i6LyX
-	 a2m/B51l/cGcR30hNO2Hwk/HE/2yLm9jo+uxtE6AZph7qYZi4y3/aVoEv1JhrRJ2yC
-	 /h6KGXA5hy5kOZSmyDBumF7Tky0D6U6iB0aR02Xzaf7cJ7cn52gaCZVC80WekEaKVi
-	 NlV4xOXrN2Q1c/G61b8DceVLZ9KwRXUIK3AVVTWfE/tUiS8pQ1m94FYoaY6+HGAT7K
-	 qkSrGLqC+l+1w==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6C9B380820F;
-	Wed, 30 Dec 2026 17:50:08 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=000ty.net header.i=@000ty.net header.a=rsa-sha256 header.s=protonmail3 header.b=f2HSLJdh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=000ty.net;
+	s=protonmail3; t=1798653214; x=1798912414;
+	bh=OUhlVEBLmYSaPIjqLrCRRUqdU/BPPzToXF/iWLXnz7k=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=f2HSLJdhzt33UMFXWuf01MV8jr1RlKAl+GEQyKh9MtBkIA384zxRRh8Lm9aJWeslS
+	 iH2/1eGZaE+hDYw+IVz6+e0+R1wikjmnjwUS8SfBYvsfYIual6GujHyhsfyJFxwZyf
+	 tYGAPC6QKC3JjMB4ZYQHOJbj/dj4lHhJ+iPJ2OWnZwIredd86aMv6HdS7xnfUca1wV
+	 i5lqUh0xPieJVUucN7U5Hs5szoOXOI7Y1RHDitEnN7xscbDp7sjRLGVi90B/9wD9sy
+	 aZ6TStxIi1O6yX7dQ0n6cH5S2Vp4OB669z1Y5aum/Ju+GsUd1LRAPwxN/zy218EJYS
+	 KeRluFRYtcYNQ==
+Date: Wed, 30 Dec 2026 17:53:29 +0000
+To: yigitturan29@gmail.com
+From: Tamaki Yanagawa <ty@000ty.net>
+Cc: netfilter-devel@vger.kernel.org, pablo@netfilter.org, fw@strlen.de, phil@nwl.cc, coreteam@netfilter.org, linux-kernel@vger.kernel.org, ty@000ty.net
+Subject: Re: [PATCH nf v2] netfilter: ipset: don't mask the element in place in mtype_test_cidrs()
+Message-ID: <20261230175322.329-1-ty@000ty.net>
+In-Reply-To: <20261230162257.494841-1-yigitturan29@gmail.com>
+References: <20261018052340.29588-1-ty@000ty.net> <20261230162257.494841-1-yigitturan29@gmail.com>
+Feedback-ID: 168296199:user:proton
+X-Pm-Message-ID: 630cd061e54e3dfa3281124f75ef4ac7d6cf491e
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,44 +64,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net/tls: use test_bit_acquire() in
- tls_offload_tx_resync_pending()
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179865300729.3607860.6829556886819054892.git-patchwork-notify@kernel.org>
-Date: Wed, 30 Dec 2026 17:50:07 +0000
-References: <179810094456.2581819.3222112025408634918@otcaix.iscas.ac.cn>
-In-Reply-To: <179810094456.2581819.3222112025408634918@otcaix.iscas.ac.cn>
-To: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
-Cc: john.fastabend@gmail.com, kuba@kernel.org, sd@queasysnail.net,
- davem@davemloft.net, edumazet@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, jiayuan.chen@linux.dev,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hello:
+Yi=C4=9Fit Turan <yigitturan29@gmail.com> wrote:
+> The IPSET_NET_COUNT =3D=3D 2 types are affected as well.
+> mtype_data_reset_elem() only restores ip[1], so ip[0] stays masked
+> across a retry. Your fix covers that too, only the changelog doesn't
+> mention it.
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+You're right, I missed that. I'll mention it in the v3 changelog.
 
-On Thu, 24 Dec 2026 08:29:04 -0000 you wrote:
-> In tls_device_resync_tx(), after updating driver TX resync state
-> (such as next_seq via ->tls_dev_resync()), the core clears
-> TLS_TX_SYNC_SCHED with clear_bit_unlock(). On the transmit path,
-> drivers (nfp_net_tls_tx() and fun_tls_tx()) call
-> tls_offload_tx_resync_pending() before reading and updating next_seq.
-> 
-> tls_offload_tx_resync_pending() currently does:
-> 
-> [...]
+> Would you like to send a v3 yourself? If not, I can post the rebase with
+> your authorship and Signed-off-by kept, and the changelog updated for
+> the two-net types.
 
-Here is the summary with links:
-  - [net,v2] net/tls: use test_bit_acquire() in tls_offload_tx_resync_pending()
-    https://git.kernel.org/netdev/net/c/750d641b34bd
+Yes, I'll send v3 myself, rebased on nf main, and Cc you.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+Thanks for the rebase, the tests and the reminder,
+Tamaki
 
