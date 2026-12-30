@@ -1,64 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.68.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798612750;
-	b=i8J9oPS2sWBP1LFLNA+CXpQkwWtZzQtbWGn23tWjpDbX9OO15rPshhqlAtdecLzwXI8s
-	 +KcwIL3eeoCUvWNUxV0gZ2MpAc/Trgxk3CZ2htvm/ofLTNmB8hJiZt6wSffUdK78OdDX0
-	 /sYItwJb3M1eME++OI8nZoE/cr2Rjh86dTAp8Qx+/yWAkkJAUE2so2sKVZK4Mx6ZQfkz6
-	 q/ArNrnMaIeW3DTcnm81R/rfO/eMzAQFq3Up17CD6yZxP8InHffNzcBO7BgCwhXOai1wG
-	 7DJJtx1uTA4XXLmSLzh7KQbBLw1xoULpP1KhZpfhmZlazD3tFVLEbjE6HMmj7Rv93Aw==
+	t=1798612928;
+	b=OP0jcLEXP/UrDhOil0MugR3dGy1KDNDewO/LN2B4C95Bguey58Td48T7nQO5CPWCYJQP
+	 pc/wYL5+WMvN6HHMub0U2Ef2CN14gAbUILn/V7uichVMinoKQlhCgbwYiaM75UdjsfX5F
+	 bfYfu5LyJRoc4Ppg+Ju0iAyZthWswGx+gFy5qspPryGlap9SG0PeogXsmMQqmpgnkdnLg
+	 iGJze1eNqZoi3u9JG1Jp4g/wTyi9KbZk39su6D+0M8dT8gVdrl3JDJU2HDW3RdPUG9Gv2
+	 pCUVsESQ9j/Q+dr3XnLqqI20yIsbeYXI8cnhd4YhHcDGPWMBIswPhYICl0ib2cMj1bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798612750;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Info-Out:
-	 X-Proofpoint-GUID:X-JNJ;
-	bh=FT+awS5TWCNFCL1+JKVHjl4Bs43oPA7pdLwVaMVDXfs=;
-	b=fgfgYpzvAjYJ9XmoeN/Z3kxjZoBlWzacldIMsKewtpAwi4MDL9VtJHAAHjUQvNobPMUv
-	 lbp7xIrOWq7hPMBjvamVmLEm3GdkfHqsnEDOa0q1zIHb5KVr7L/PgqbNlce3szLN8LgIh
-	 VZGkZmkfMoW+tn2BIDl7i9SlKYC2j1+FR8yu2izVCyge3OBoRTdz11yTlYQ7pACoHjBMf
-	 OjSTQ2z6xUapv+GIcBCXH4rks+kkpOst/Q0Hyhu0zYFWE+hgO5T1Afd2ISZ7R18Ssahl7
-	 YnVmu1HYsIrvsYZ/f0DMvFYHXj3IJedycZ47EisdDIacEG4V4ZiQLKUhP1+vZi42DKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798612928;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=v0y4xz+Yj3q6+rr2IyHfP1DwrOGduOixNd2V3zruqVA=;
+	b=ApxWJnZCgdJutaq0fm6yUvrCfo3+mHnV0S8o29HOpdHTi4ds2eGsQnEpFQwV0NfRTs+7
+	 XbOsLKwYPpR351dkWPaTVWwDH8A54YUCYACOJ6FlZx1Y0q/MWtMafbnpQICiY/pLmjlJj
+	 8aJGN3ctTYEaOmbCVXOPG6hY69886pztGPUVwJa9RDkJFc0WOpq5q/xEk/rRbG/n2eXyN
+	 8exWZIs/5LJaJE8NhPH6vufphy4gZmQkqGfhYZ3CAnajx0TAMZf2Lo/IDKq+rWHAClVME
+	 bU+yGsQD4K02OaeeH5M/jLziTZ1qZ/hzbA5B8wS9IfYkkk5CbuytJtPSczgWHfF0VrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=UZef2FfS;
-	arc=none smtp.remote-ip=57.103.68.39
-Received: from outbound.mr.icloud.com (mr-2001l-snip4-6.eps.apple.com [57.103.68.39])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K/Quob6+";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ACF2606A682
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:39:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ACF2606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31B40606A684;
+	Wed, 30 Dec 2026 06:42:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=UZef2FfS
-Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-2a-100-percent-5 (Postfix) with ESMTPS id 4D5F318000BA;
-	Wed, 30 Dec 2026 06:39:09 +0000 (UTC)
-X-ICL-RepId: 01a2c5ac-8bf4-77ed-96aa-52fd528bd62a
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798612750; x=1830148750; bh=FT+awS5TWCNFCL1+JKVHjl4Bs43oPA7pdLwVaMVDXfs=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=UZef2FfSL6u9RkyuRVtCPNksqNuxanVN65WS7/2QGiW/r8qy8epTLZgtpcXcuO+BsPDgyVAqMZHWyIvCP/weVqpSGYFcZN+de4G0pEdmuKrwDfYPMKbEPXKq0eDcBo0sURlMxMe2j/v3gsLQmWhzWOX98hsQ8VS+M9W8jr99dyOcW/XQMubMxIEakYbv+jni/9QLTpwqy7EMgDge0zndAVu3ANlOdpX9eLLrDNpaH0Av0a48Ds/MB1wW17Om7sVeXZcpqwXhOCNs3vJCmQ1UsjywBqkl4yyrzOxs3Qkxr+wMoG8XoFKz9pCt/zKefprn85F48lJBVBUheWHy4/QFug==
-Received: from fedora (unknown [17.156.200.36])
-	by p00-icloudmta-asmtp-us-west-2a-100-percent-5 (Postfix) with ESMTPSA id 15DAE180062E;
-	Wed, 30 Dec 2026 06:39:05 +0000 (UTC)
-From: "Yuxiang (Kurath) Ji" <kurath0307@icloud.com>
-To: tytso@mit.edu
-Cc: adilger.kernel@dilger.ca,
-	baokun.li@linux.dev,
-	jack@suse.cz,
-	yi.zhang@huaweicloud.com,
-	ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com,
-	haru@ten.jp,
-	linux-ext4@vger.kernel.org,
-	regressions@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [REGRESSION] ext4: data written again after a failed fsync is lost, and fsync returns 0
-Date: Wed, 30 Dec 2026 14:38:57 +0800
-Message-ID: <20261230143000.417029-1-kurath0307@icloud.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K/Quob6+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7EB31F000D9;
+	Wed, 30 Dec 2026 06:42:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798612927;
+	bh=v0y4xz+Yj3q6+rr2IyHfP1DwrOGduOixNd2V3zruqVA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=K/Quob6+h3eRh2+j8gQBVOJzFIrcD2cntIklUHiWF7fujwnIZZA6xTAtAP/0zZVJb
+	 0zARiSkH/cEZ44wm5GtnMcPljCSbsf6ZMLnKpqLVbZK/otCQFDmqsU/Jzr9O9v4X3n
+	 veG2vgVJJ7qSaVzuJu5kV17j6dLBysDCZ4TpdAzK3gZWzlCioW3gdkW8y25g7LjVMU
+	 CWuc3ksccpa+vuMOnPFQp0bsSLkzvIyBqQpkuwu7CjLmQ0h3DiCy+TGjBuXQPNMZRV
+	 30303km8Q2GiSTE6R1/ISK6EAvCIEI/ZXBRMStrWhu4kOLHnfSIlVlH7mTOk2bc35R
+	 w01iPPtaltjfw==
+Subject:
+ Re: [PATCH v2 2/2] nvmet-tcp: cancel pending TLS handshakes on teardown
+From: netdev-bot+sashiko@kernel.org
+To: luob87709@gmail.com
+Cc: hch@lst.de, sagi@grimberg.me, kch@nvidia.com, cel@kernel.org,
+ kbusch@kernel.org, hare@suse.de, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ kernel-tls-handshake@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Wed, 30 Dec 2026 06:42:06 +0000
+Message-ID: <179861292649.2435140.8105510629116486077@kernel.org>
+In-Reply-To: <179828528298.375.3071958466544341285.nvmet-tcp-tls-teardown-v2-2@b4>
+References: <179828528298.375.3071958466544341285.nvmet-tcp-tls-teardown-v2-2@b4>
+X-sashiko-severity: Critical
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,129 +65,308 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyNSBTYWx0ZWRfX7tFn1ON1QW2r
- lWqmVBJYdzpDr+LVQvte4+5mGQbDxmiLENT1vyGTetDfAi82+YsFozuigEdsbjMfvkBTkcnhPTj
- QH0pLlQ+wtZ0t0dJ4HDZcse++jhLF3THgpfAZ4knl11wItBAQJ75/FxQ0jcUnK69vW8ziuWzR1O
- S02HCh8if2Bav3kiozuNbEpQZqgfDWVlaNJXGsgqUxRt2ekMaCmTgy3EaRoqOeWud9paDXVUQDi
- H7ln0sA6Er/fO2j79sloPeehcmn8ZzeqQ/tjhXxqRc6zsrGgMSJ3FVvjwxOXwM4gvq5C8F429ha
- ffaYJqAj0HRs+NvxYva7RlVH+C0SACsanSZNBF5fPgD7ggQ0M8Wl7WoNSuI6+Y=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyNSBTYWx0ZWRfX0fAmhf4Ze/A1
- 5upAf28GGD16sa5s0d+iloq3AAOn+lsejZfbq06HM5nw8zSFEDEg1Xc50AEY4qFkDOfGcPW9LX4
- HHww1STnJqJLGirDppgqBhaZ6/2R79c=
-X-Proofpoint-ORIG-GUID: BZcltS20lyKP4T9aZoA9ChKfb_kknr_h
-X-Authority-Info-Out: v=2.4 cv=Y+htIReN c=1 sm=1 tr=0 ts=6b34a70d
- cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
- a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=O1aR1u3RWL4A:10 a=VkNPw1HP01LnGYTKEx00:22 a=4Xuvw5ty44FKcjjuTMQI:22
- a=u51xplLbJFFac7_6oUtg:22 a=VwQbUJbxAAAA:8 a=AiHppB-aAAAA:8
- a=xFdGj9PaMJOhMWvSAcEA:9
-X-Proofpoint-GUID: BZcltS20lyKP4T9aZoA9ChKfb_kknr_h
-X-JNJ: AAAAAAAB+ekzeOLJCcH8FJY+AIjnkAYwWbNfbeW6WekfVLjAbVLttHu1ebD1VNF5dtdFNN
- bMaAIEOTge8gyNNClzgp5Npr6VtAgUaJxIt39MxHvzf3p2sjB9o9o/TYjrU5CVnUb0l2as
- VN6nfx08YONE3zGqUeM4C0nq92V9eT8dX2g4qcgnm11P7bxtoewL2Sv5tpjDfcVGlmGc0p
- 4oM7T8fsRxgQc73cTLjm4eGVzzn9vMgzEvg7xW9nHdZXlNLcfTw8bkY/HTDBrsu+L/FFDv
- 4HeDq85NKltbvZtTCo7dX6TA0KLhLFeuTCUbOwEJPseiJI8zVwOcndhKpvEcWSz1IISP7C
- 7W2WmVuSOZv4leUK4tr8m9+2TOYMVEef2F8yqccY/cyx9hOxMlWVYEzFUU4UcuXcC3IUYJ
- DNtqQAg0CfB4nbs1jgxKuIGwSV2iBApNppqH+2bqcoMXBvu9wfTIwqHc6BgBkUolvJ1RI1
- x5XPYQHqsOhEe2ESS9hU2pMFMwl8W5VVH8DyyDI+3BxDeJs8El3m5NN4j9bASJIVCaSFrw
- glQCZIFbHJvt4qF5COi9KPK0jPdLzkeEgoNrv0kdLuCpP4SKjHvKPB/vJ9XqMF8km2m+mV
- g91IIGal96t1uatjb3DMNWJ0rIiUpQAEd6nP/yMnH1YsN6488+XOrsAkvTtn4C4llkjFG0
- yU6FCIJoGZ5C8X0skxaBR+QeR8rTcI615HT7kTREd7vzCuoSVrEWaVIKC/50Kc3XKSI7lG
- hZraqEG7eMPS31uz3Mx4d1VhZlmZlPMvvL5fdVAX1AqUIN9tt24C0wZp0IK6qXkuk8EEXu
- JQmfSjMKuJDRsSHSz4duN6vtW63l5U6tOVyLCopZBxQ0oCdkNtugZJEcs3+cpxAHvv5Inm
- w4v4VItUNXZkh+0dF3vupYZoPcFO7CSjcR/oCJGAHO7DAZFv922PbB4fXrpkgfo2anTdq4
- cGbGwaOmlb5b2x21UDR5K4dcbEnOD/XkXlQwr7hQCV4DFmjOWYjgf721iyp4U1klRhg7/J
- LRurGSLfi4XyZt260EDBkguji4x2V6xz6Apb1jL2ZMvEqGR+oZ+Yn5LiDd+DbxlpLvDPmj
- mdEjqjCi7hNbgIvb8Kx5719m2ctH5aX8pB3IA5g7jQlcqulEmszveMyemuIPU+SGaZJp7+
- LaopoQVLnL6I3oQmgMaIXm5cwostGMrLHgNzFpI9FLua7My5nm2+qFu2frTzWHTAmAS6UC
- c6RxNEGaT6xyyYC7p+zZlNuDftdxscPKG+6F37qpZXPcwGdSWPb7RX7PjWs+QOdKwbeDC5
- QTQ/NNMSgS04yXsJgewuC76OzbpXUcyTtj6Yqw6d8w35jftTtL34ZLs0fEiFovatmYmuIt
- EK8Ph5wn0mSdZ+hcS9Sp8alqc0FZgrY5dzOE0IgzltW4IpU8vg58wXl+u00appr0/kN561
- mnm+UrJ1JvK6nk
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-since 6.15, ext4 loses data in this sequence: a program writes a new
-file, its fsync() fails because the device refuses the write, the
-device works again, the program writes the same data again, and its
-fsync() returns 0.  The blocks on the device hold the data, but their
-extents stay unwritten, so the file reads as zeros once it has left the
-page cache, and after a remount.
+Critical: 1 · High: 0 (1) · Medium: 0 (1) · Low: 3 (1)
 
-On 7.4.0 with a 1 MiB file (the script is below):
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-  write                        0
-  fsync                        ENOSPC, from the device
-  (the device works again)
-  write, the same data         0
-  fsync                        0
-  the file, from the cache     the data
-  filefrag -v                  256 blocks, all unwritten
-  the file, after a remount    zeros
+- [Critical] nvmet_tcp_tls_handshake() arms queue->tls_handshake_tmo_work
+  after tls_server_hello_psk() has already published the request, and…
+- [Low] The commit message describes the ignored tls_handshake_cancel()
+  return value in nvmet_tcp_schedule_release_queue() as an existing bug…
+- [Low] The new comment in nvmet_tcp_schedule_release_queue() says a
+  failed tls_handshake_cancel() means the race was lost to…
+- [Low] Documentation/networking/tls-handshake.rst reproduces struct
+  tls_handshake_args and explains how consumers fill it in, but it omits…
 
-Fedora's 6.15.10, 6.16.12 and 6.19.10 do the same, also with dm-flakey
-(error_writes, then switched back) and default mount options.  Ubuntu's
-5.15 and Debian's 6.1 store the data.  So does 7.4.0 when the test for
-EXT4_IO_END_FAILED in ext4_end_io_end() is disabled, which came with
-e856f93e0fb2 ("ext4: do not convert the unwritten extents if data
-writeback fails").  6.6.93 and 6.12.31 have that commit too; I have not
-run them.
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but on a TLS port
+  configured with treq 'not required', nvmet_tcp_try_peek_pdu() does a…
+- [Medium] This problem wasn't introduced by this patch, but
+  nvmet_tcp_alloc_queue() treats every non-zero result from…
+- [Low] This problem wasn't introduced by this patch, but
+  nvmet_tcp_alloc_queue() discards the return value of…
 
-From the source: mpage_process_folio() clears BH_Delay and BH_Unwritten
-before the I/O is submitted, and nothing sets BH_Unwritten again when
-ext4_end_io_end() skips the conversion.  The buffer stays mapped, so
-the second write does not look the block up, mpage_add_bh_to_extent()
-sees nothing to map, and the io_end of the second writeback has no
-range to convert.
+--
 
-Haru Yang described the same state after a failed extent split, and
-Zhang Yi answered that it can also occur with ordinary I/O writeback
-failures [1].  This is that case.  Before e856f93e0fb2 an I/O error did
-not lead there, because the extents were converted anyway.
+nvmet-tcp: cancel pending TLS handshakes on teardown
 
-I am not asking for a revert, which would expose stale data again.  A
-patch follows as a reply to this mail.  Where the conversion is skipped
-or fails, it sets BH_Unwritten again on the buffers in the io_end's
-ranges, while their folios are still under writeback, so that the next
-writeback maps and converts them.  With it 7.4.0 stores the data, and
-blocks that nobody writes again still read as zeros.  It also covers a
-conversion that fails with ENOSPC, for which I have a test as well.
+This commit makes nvmet-tcp port removal and module exit cancel queues that
+are still waiting for a TLS handshake, using a new nvmet_tcp_shutdown_queue()
+helper. It also checks the tls_handshake_cancel() result, pins the module
+through args.ta_owner, and holds lock_sock() while socket callbacks are
+installed. nvmet_tcp_exit() now waits for nvmet_tcp_queue_list to drain before
+flushing nvmet_wq.
 
-[1] https://lore.kernel.org/linux-ext4/b8138e92-fe58-49fa-9fd7-db671e56cadb@huaweicloud.com/
+> In addition,
+> nvmet_tcp_schedule_release_queue() ignores the return value of
+> tls_handshake_cancel(), leaking the handshake reference when
+> cancellation succeeds and tripping WARN_ON() when it loses the race
+> with nvmet_tcp_tls_handshake_done().
 
-Assisted by Claude Code.
+[Severity: Low]
+Could either of these symptoms occur before this patch? In the old
+drivers/nvme/target/tcp.c, no caller seems able to enter
+nvmet_tcp_schedule_release_queue() with the queue still in
+NVMET_TCP_Q_TLS_HANDSHAKE:
 
-#regzbot introduced: e856f93e0fb2
+  nvmet_tcp_tls_handshake_done()
+    sets NVMET_TCP_Q_CONNECTING or NVMET_TCP_Q_FAILED before the call
 
-The script:
+  nvmet_tcp_tls_handshake_timeout()
+    does its own cancel and sets NVMET_TCP_Q_FAILED before the call
 
-#!/bin/sh
-# As root.  A loop device over a file with holes on a small tmpfs:
-# while the tmpfs is full, writes to new blocks fail.
-set -e
-d=$(mktemp -d)
-mkdir $d/t $d/m
-yes data | head -c 1M >$d/data
-mount -t tmpfs -o size=96m tmpfs $d/t
-truncate -s 64M $d/t/img
-dev=$(losetup -f --show $d/t/img)
-mkfs.ext4 -q -b 4096 \
-  -E nodiscard,lazy_itable_init=0,lazy_journal_init=0 $dev
-mount -o commit=300 $dev $d/m
-sync -f $d/m
-save() {
-  dd if=$d/data of=$d/m/file bs=1M conv=notrunc,fsync status=none &&
-    echo "$1 write and fsync: ok" || echo "$1 write and fsync: failed"
-}
-cat /dev/zero >$d/t/fill 2>/dev/null || :
-save first
-rm $d/t/fill
-save second
-cmp $d/data $d/m/file && echo "cached: same"
-filefrag -v $d/m/file
-umount $d/m
-mount $dev $d/m
-cmp $d/data $d/m/file && echo "after a remount: same" ||
-  od -A d -t x1 $d/m/file
-umount $d/m; losetup -d $dev; umount $d/t; rm -r $d
+  nvmet_tcp_state_change()
+    is only installed by nvmet_tcp_set_queue_sock(), after the state has
+    become NVMET_TCP_Q_CONNECTING
+
+The first paragraph of the commit message also says that queues in this state
+do not have nvmet_tcp_state_change() installed.
+
+The branch appears to become reachable only through the
+nvmet_tcp_shutdown_queue() callers added here. Should the message describe
+this hunk as a prerequisite for those callers, rather than as a separate
+existing bug?
+
+> diff --git a/drivers/nvme/target/tcp.c b/drivers/nvme/target/tcp.c
+> index cfc0e462d81fa..c23c32b7b496e 100644
+> --- a/drivers/nvme/target/tcp.c
+> +++ b/drivers/nvme/target/tcp.c
+
+[ ... ]
+
+> @@ -1468,16 +1469,29 @@ static void nvmet_tcp_release_queue(struct kref *kref)
+>  
+>  static void nvmet_tcp_schedule_release_queue(struct nvmet_tcp_queue *queue)
+>  {
+> +	bool canceled = false;
+> +
+>  	spin_lock_bh(&queue->state_lock);
+>  	if (queue->state == NVMET_TCP_Q_TLS_HANDSHAKE) {
+> -		/* Socket closed during handshake */
+> -		tls_handshake_cancel(queue->sock->sk);
+> +		/*
+> +		 * If tls_handshake_cancel() fails we've lost the race with
+> +		 * nvmet_tcp_tls_handshake_done(), which will release the
+> +		 * queue once the handshake completes.
+> +		 */
+> +		if (!tls_handshake_cancel(queue->sock->sk)) {
+> +			spin_unlock_bh(&queue->state_lock);
+> +			return;
+> +		}
+
+[Severity: Low]
+This isn't a runtime bug with the current callers, but is the comment in
+nvmet_tcp_schedule_release_queue() (drivers/nvme/target/tcp.c) complete about
+who releases the queue after a failed cancel?
+
+nvmet_tcp_tls_handshake_timeout() can also win, because it cancels before it
+takes state_lock:
+
+	if (!tls_handshake_cancel(queue->sock->sk))
+		return;
+	spin_lock_bh(&queue->state_lock);
+
+In that case nvmet_tcp_tls_handshake_done() never runs, and the timeout
+handler releases the queue.
+
+handshake_req_cancel() also returns false when no request is found for the
+socket, where no completion callback is pending.
+
+And nvmet_tcp_tls_handshake_done() only schedules the release on error:
+
+	if (status)
+		nvmet_tcp_schedule_release_queue(queue);
+
+So the early return relies on the caller having already shut the socket down,
+which makes nvmet_tcp_set_queue_sock() return -ENOTCONN.
+
+Could the comment state these conditions?
+
+[ ... ]
+
+> @@ -1960,6 +1979,7 @@ static int nvmet_tcp_tls_handshake(struct nvmet_tcp_queue *queue)
+>  	pr_debug("queue %d: TLS ServerHello\n", queue->idx);
+>  	memset(&args, 0, sizeof(args));
+>  	args.ta_sock = queue->sock;
+> +	args.ta_owner = THIS_MODULE;
+
+[Severity: Low]
+This isn't a runtime bug, but should the ta_owner documentation be updated now
+that nvmet_tcp_tls_handshake() in drivers/nvme/target/tcp.c is its first user?
+
+Documentation/networking/tls-handshake.rst reproduces struct
+tls_handshake_args without the field:
+
+  struct tls_handshake_args {
+        struct socket   *ta_sock;
+        tls_done_func_t ta_done;
+
+The text there also doesn't mention that a modular consumer needs ta_owner to
+keep its ta_done callback mapped until it returns.
+
+In net/handshake/tlshd.c, tls_handshake_submit() can now return -ENODEV when
+try_module_get() fails. The kernel-doc for tls_server_hello_psk() and the
+other hello functions doesn't list that value.
+
+The field and the return value were added by "net/handshake: pin consumer
+module across TLS handshake callbacks".
+
+>  	args.ta_done = nvmet_tcp_tls_handshake_done;
+>  	args.ta_data = queue;
+>  	args.ta_keyring = key_serial(queue->port->nport->keyring);
+
+[Severity: Critical]
+Can queue->tls_handshake_tmo_work still be armed after the queue has been
+freed? Further down in nvmet_tcp_tls_handshake()
+(drivers/nvme/target/tcp.c), the timeout is queued only after the request has
+been published:
+
+	ret = tls_server_hello_psk(&args, GFP_KERNEL);
+	if (ret) {
+		...
+	} else {
+		queue_delayed_work(nvmet_wq, &queue->tls_handshake_tmo_work,
+				   (unsigned long)timeout * HZ);
+	}
+
+The accept worker holds no queue reference of its own at that point. If the
+handshake fails before queue_delayed_work() runs, this sequence looks
+possible:
+
+accept_work                      completion and release_work
+nvmet_tcp_tls_handshake()
+  kref_get()
+  tls_server_hello_psk()
+                                 nvmet_tcp_tls_handshake_done()
+                                   state = NVMET_TCP_Q_FAILED
+                                   cancel_delayed_work_sync() (not armed)
+                                   nvmet_tcp_schedule_release_queue()
+                                   kref_put() (last reference)
+                                 nvmet_tcp_release_queue_work()
+                                   cancel_delayed_work_sync() (not armed)
+                                   nvmet_sq_destroy()
+                                   kfree(queue)
+  queue_delayed_work()
+
+The arming can also land between the last cancel and kfree(queue), in which
+case kfree() frees a live timer. An unauthenticated peer can retry this by
+connecting to a TLS port and making handshakes fail.
+
+The kernel-doc for handshake_req_submit() in net/handshake/request.c warns
+that completion may happen before submission returns, and requires the caller
+to hold a reference on sock->file.
+
+The submission order is older than this patch, but the commit message
+describes closing this kind of failure:
+
+> allowing nvmet_tcp to unload while
+> the delayed work still points into unloaded module memory.
+
+In the sequence above the queue is already off nvmet_tcp_queue_list, so it
+doesn't hold up the new wait_event() in nvmet_tcp_exit(). The
+flush_workqueue(nvmet_wq) call doesn't wait for an unexpired delayed work
+timer either.
+
+Would it work to arm the timeout before submitting and cancel it if submission
+fails? Another option might be to hold an extra queue reference across
+submission and arming, while also preventing arming once the handshake has
+completed.
+
+> @@ -2067,6 +2087,8 @@ static void nvmet_tcp_alloc_queue(struct nvmet_tcp_port *port,
+>  out_destroy_sq:
+>  	mutex_lock(&nvmet_tcp_queue_mutex);
+>  	list_del_init(&queue->queue_list);
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but can a valid TLS client be
+treated as plaintext earlier in nvmet_tcp_alloc_queue()
+(drivers/nvme/target/tcp.c)?
+
+	if (!nvmet_tcp_try_peek_pdu(queue)) {
+		...
+	}
+	/* Not a TLS connection, continue with normal processing */
+	queue->state = NVMET_TCP_Q_CONNECTING;
+
+nvmet_tcp_try_peek_pdu() returns a positive length when it recognizes a
+plaintext icreq, but a negative errno on errors or a short read:
+
+	if (len < sizeof(struct nvme_tcp_hdr)) {
+		...
+		return -EAGAIN;
+	}
+
+On a TLS port with treq "not required", a TLS client whose first segment
+carries fewer than 8 bytes gets -EAGAIN and takes the plaintext path.
+nvmet_tcp_try_recv_pdu() then rejects the TLS record with "unexpected pdu
+type" and the connection is dropped.
+
+Should the caller handle negative results separately from positive plaintext
+detection?
+
+[Severity: Low]
+This is a pre-existing issue, but does nvmet_tcp_alloc_queue()
+(drivers/nvme/target/tcp.c) log the wrong error when handshake submission
+fails?
+
+	if (!nvmet_tcp_tls_handshake(queue))
+		return;
+	/* TLS handshake failed, terminate the connection */
+	goto out_destroy_sq;
+
+The return value isn't stored, so ret is still 0 from the earlier successful
+nvmet_sq_init(). If nvmet_tcp_tls_handshake() fails, for example with -ESRCH
+when no handshake agent is listening, the cleanup path prints "failed to
+allocate queue, error 0".
+
+Could the result be assigned to ret before branching?
+
+[ ... ]
+
+> @@ -2212,7 +2240,7 @@ static void nvmet_tcp_destroy_port_queues(struct nvmet_tcp_port *port)
+>  	mutex_lock(&nvmet_tcp_queue_mutex);
+>  	list_for_each_entry(queue, &nvmet_tcp_queue_list, queue_list)
+>  		if (queue->port == port)
+> -			kernel_sock_shutdown(queue->sock, SHUT_RDWR);
+> +			nvmet_tcp_shutdown_queue(queue);
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can one idle client keep
+nvmet_tcp_remove_port() (drivers/nvme/target/tcp.c) from ever reaching this
+shutdown?
+
+On a TLS port with treq "not required", nvmet_tcp_try_peek_pdu() does a
+blocking receive from accept_work. msg_flags is only MSG_PEEK, and nvmet-tcp
+never changes the default unlimited sk_rcvtimeo:
+
+	len = kernel_recvmsg(queue->sock, &msg, &iov, 1,
+			iov.iov_len, msg.msg_flags);
+
+If an unauthenticated client connects and sends nothing, accept_work sleeps
+here indefinitely and the port accepts no further connections.
+tls_handshake_tmo_work isn't armed yet at this stage.
+
+Port removal then waits for that worker before it shuts down the accepted
+socket:
+
+nvmet_tcp_remove_port()
+  kernel_sock_shutdown(port->sock)      listening socket only
+  cancel_work_sync(&port->accept_work)  waits for the blocked peek
+  nvmet_tcp_destroy_port_queues()       not reached
+
+The configfs unlink path holds nvmet_config_sem for write across
+nvmet_disable_port(), so other nvmet configuration writes would block too.
+
+Would a bounded sk_rcvtimeo for the peek, or a non-blocking peek driven by
+data_ready, address this?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179828528297.375.18240648583500908070.nvmet-tcp-tls-teardown-v2-0%40b4
