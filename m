@@ -1,68 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798618116;
-	b=JWwg4sfnta7Mkpap3KE1xNSnaGN26vbyD+U+LQtZE2WIqfcgZ006k6LzUIhbv5yAAoMn
-	 GBpzIIa3iKxL58/fvYM3zAHhfGI4ueAitt8rp4qq+XSwgK1+F6f9BrI58AtOYg12pHsQ/
-	 EkskfSwRHi5uQhKtjNUb8ul0Rov38Jqc37qXZLtcek3+nctX/s1ZEWzjp1HGXH3iCdLF5
-	 Z1bO+s0B6Z7oNfRQ1b4q9dTRxcxpeUTKLp+DcwkmZIBWrm7ZpOYx+aQzGCGNe8pk+7l/J
-	 jDvbMUdtV0ZEj+HF5nBGRTUAKWjx1AEF4EJ1XpeuNJHkWQpNdSzHrJprqXEGQMxqfSA==
+	t=1798618161;
+	b=0X0Wki+0I05lfHSqw/+GAJ0Xn4r87Qg1UUUCSI+D/agzBBHATi/4cuCDByBdb1DNV5ry
+	 AMjocrfF/GS3RjBjH9mgSyYmLTrm/D00efXvXRS5l8v04pfpk1e3lftXYiutf4vTSG70z
+	 /JTdVmdJcVElkZMZZ7pKehPKgwSXOKa8FBxtkHS9rJhbJxburFxSwyQWzFQcoFjhnztea
+	 a/W3jxpYDebTzUm3nv/AGtUsyDz5ybq6Vlm/Q+Eu6eZXZWYFyWSeXXkPNGa14JvlnazO8
+	 H+w+cImpaUXTV9x/a9qEX0PI7vYZ9ld5ma/Bfd2IXsCR9B/l6k4TSTMrEx6L6hO0WTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798618116;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:X-Envelope-From;
-	bh=9wEOGPG8QSqaWvgS3vXdKgh8SIO4kSVHwY+Dxx5qhvw=;
-	b=JGuhecE43cZ09nCj4fq4lFXez6a89TaSdjH2Q5up4awjVwdIisrcpApSq3CiWbqoG5kZ
-	 /4NYqXtB4BUs5TrHbDMioSXtQufZTGTpgCB71lom2b2rzyXps/wyrp+ZQH3wROnfmd5x4
-	 LC4eB7v5Bn2plmF5UfFoTjwKHgE92g/NWAqIJdKqNzr3+Vf7A241lCul0u+Sc7kUTTQow
-	 QUB1eguGz/w/j2Cn+NpfhcZjpTgdNhgA3wpLYBLyDwo4jwrkOuP8gCWvFVQgQPVA/Ecb6
-	 QqvfM9ukA4fougf0OZvPcqSyQTgeCwSJqVcmA9+HQIJjFi7OQpRMkQhhXyxqSfm6UeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798618161;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=MMgL3DFMIljAnfo2vghO9iBCzUF/U32w2EsP5pTgv3Y=;
+	b=Ef6IJ8PWPWQtFBgV0ATtYho47btpm54ZOhWX+pdmdRzIE8+C7PJiJ/EoVfcBJg3fSSD6
+	 2+tw4rVHoNAM4jWEZVHp/njSx+e6kCfVrAm/lSQrImWiJr4u0yAUdOoM3aeLEKv7Rdhdd
+	 /2Kly+Wl366AgeeDR8FkKDbJXqNgD1KO4JqEJLEOa4pSXGCgmbb96L0ivqNqeAhe8sJ8c
+	 PgXHy2t7OSVPqd3VweENgRXD3/lMtAUbt4pK8Gci/SdTBbOtTXhkkiagQ/xFJ1SeCt9wl
+	 xm9BJDNXGWx5DRKZkPs/Nqbea1naDX+A/sJMxLjyp+9m825W88x57udA0dpllb490pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=eltavine.com;
-	spf=pass smtp.mailfrom=eltavine.com;
-	arc=none smtp.remote-ip=198.54.127.149
-Received: from out-2z4y-a149.jellyfish.systems (out-2z4y-a149.jellyfish.systems [198.54.127.149])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CGo7hiIJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B968D606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:08:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B968D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eltavine.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eltavine.com
-Received: from localhost.localdomain (unknown [185.220.236.198])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA512)
-	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jzjPc5bznz2x99;
-	Wed, 30 Dec 2026 08:08:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eltavine.com;
-	s=spacemail; t=1798618106;
-	bh=9wEOGPG8QSqaWvgS3vXdKgh8SIO4kSVHwY+Dxx5qhvw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=HgYqJ4Ias1eKh5tJ4zQ0wXwjvZKCLw6tboUurXB0CUCwW2cvYQDts8lZOQwO93/5n
-	 5O2ocvB0yPZfuOH9uQ/YqVahZAw0NTjKEXJTEnEcP2lfQp9rVkCTCAq9UaZAgbm+oS
-	 2yQhedLYXEgxjJe6jhrXdtdhzhluBEZOUOKQyFUva2y/WwCmF5I1bQf5U3oUcLQSz3
-	 Yng1/8xXwVgu6qISAa40vmUrb6c6KPaekR0hrTKvAZ304dtJRW6ieIV6JuIxL8aGuB
-	 pRNHpbqUzc5ZR8vizcb2c/VXR0o78SyUam7UuFdFi3xZmcRsuFzJZzQqi+37S+LPAm
-	 mT3nI6jwd08BA==
-From: eltavine <me@eltavine.com>
-To: linux-mtd@lists.infradead.org,
-	Shuai Liu <847807867@qq.com>
-Cc: dwmw2@infradead.org,
-	richard@nod.at,
-	linux-kernel@vger.kernel.org,
-	syzbot+0727f46a0571de01bf93@syzkaller.appspotmail.com,
-	syzbot+48f2d47f83a4c223ad14@syzkaller.appspotmail.com,
-	syzbot+e4484dcf0982d86ca2e1@syzkaller.appspotmail.com,
-	sashiko-bot@kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] jffs2: fix kernel BUG in jffs2_sum_write_sumnode on empty summary
-Date: Wed, 30 Dec 2026 16:07:22 +0800
-Message-ID: <179861779121.49196.5061084126336969837@eltavine.com>
-In-Reply-To: <tencent_9EF27B4D21B82E623513AEEE6ED2F92C7D08@qq.com>
-References: <179393007518.5660.257036208046697688@eltavine.com> <tencent_9EF27B4D21B82E623513AEEE6ED2F92C7D08@qq.com>
-Content-Type: text/plain; charset="us-ascii"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6372B606A31F;
+	Wed, 30 Dec 2026 08:09:21 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CGo7hiIJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 292171F000D9;
+	Wed, 30 Dec 2026 08:09:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798618161;
+	bh=MMgL3DFMIljAnfo2vghO9iBCzUF/U32w2EsP5pTgv3Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CGo7hiIJr38rXxfkCf14a0BUGGaidxuzImfaAfNekfZd2Uzb80FR8+eW/5amZRiLs
+	 bFpJqwK6E/EhmyL/26Xr4PPKv2jA1GgK2ExYdIqHyccEMji92aqLrLjXxOcwJTsM2e
+	 TAh3t3dV7s3hv46Q2F7CNxBFhW3ahdczgYx3IeDlHibmmyUJrJQ5E9HC/B/LR4Qwil
+	 F0rpgm57u8PbomeGDXY4H8km3kSFoq9UdV1Dh+Ezunpg3LLuONqTgJqmbpjeoIwCcy
+	 nXLZF7dfi38MpRGd8U1PnuBb7X6pGyzslymzNQJgAiwjZCkCr0l6RU7YEs9iXdzYzL
+	 yq46/LNg37b2Q==
+Date: Wed, 30 Dec 2026 09:09:16 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
+	Jason Wang <jasowangio@gmail.com>, Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Rob Clark <robin.clark@oss.qualcomm.com>, 
+	Dmitry Baryshkov <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>, 
+	Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>, 
+	Marijn Suijten <marijn.suijten@somainline.org>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jean-Philippe Brucker <jpb@kernel.org>, Sumit Semwal <sumits@kernel.org>, 
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	virtualization@lists.linux.dev, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	freedreno@lists.freedesktop.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, iommu@lists.linux.dev
+Subject: Re: [PATCH v5 03/25] dt-bindings: display: msm: Add Qualcomm DCP
+Message-ID: <20261230-thick-aardwolf-of-attraction-fde4c3@quoll>
+References: <20261230-jshekhar-dcp-v4-v5-0-a036104d5bbf@oss.qualcomm.com>
+ <20261230-jshekhar-dcp-v4-v5-3-a036104d5bbf@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,14 +73,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-X-Envelope-From: me@eltavine.com
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261230-jshekhar-dcp-v4-v5-3-a036104d5bbf@oss.qualcomm.com>
 
-Hi David, Richard and Shuai,
+On Wed, Dec 30, 2026 at 11:42:37AM +0530, Jayant Shekhar wrote:
+> Add a binding for the Qualcomm DCP VirtIO display function.
+> Document the framebuffer IOMMU context, DCP INTF output graph, DSI host
+> indices, and connections to the external display chain. Firmware-owned
+> display resources and internal paths are discovered at runtime.
+> 
+> Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+> ---
+>  .../bindings/display/msm/qcom,dcp-power.yaml       |  96 +++++++++++
+>  .../devicetree/bindings/display/msm/qcom,dcp.yaml  | 177 +++++++++++++++++++++
+>  2 files changed, 273 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/display/msm/qcom,dcp-power.yaml b/Documentation/devicetree/bindings/display/msm/qcom,dcp-power.yaml
+> new file mode 100644
+> index 000000000000..4d827d39c711
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/display/msm/qcom,dcp-power.yaml
+> @@ -0,0 +1,96 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/display/msm/qcom,dcp-power.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Qualcomm Display Co-Processor (DCP) host interface
+> +
+> +maintainers:
+> +  - Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
+> +
+> +description: |
 
-Shuai, thanks for testing and posting v2. David and Richard, could you
-take a look when you have a chance? I'd be happy to help with any
-further testing of the empty summary case.
+Do not need '|' unless you need to preserve formatting.
 
-Thanks,
-eltavine
+> +  The Qualcomm Display Co-Processor (DCP) is a firmware-controlled display
+> +  subsystem. Its host interface comprises a VirtIO-MMIO register window and an
+> +  IPCC mailbox channel with an interrupt for notification signaling.
+> +
+> +properties:
+> +  compatible:
+> +    const: qcom,dcp-power
+
+As discussed some time ago, you need SoC specific compatibles. Only.
+
+Best regards,
+Krzysztof
+
