@@ -1,146 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.29
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798614909;
-	b=uJwapo0PzEDsoc8X5wbZQ4oLo/Jx9RTY6/pI3H716g4Qi5CjwfcYhbZt9od1/T9tPzfU
-	 unDqGfa3io8KJfpoSbLZ9K93uQtQz69YdVWXEgSW9Vg/v0ACSi9z6Xfi+tfuk1UcTL1Nr
-	 gk5ObSLPeCVXZz4NP4zvSQRObMtWS20oRfQF+ebn2ZVceFxYUhlwcwpbX0hv5vYIqGePG
-	 nvmfCE76Gf6ETVvJhmCDeXbR3pRaMQj3fGfH+Fd/oWHDcb1/l+I+xaslBQjJLSPycaiXu
-	 pypyQf0Y8VzrOlWmojJmionUuuV++efd7BCnwYrUyapO8WhAkAIhT3wrW8x3CrUSF0w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798614909;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-traffictypediagnostic:x-ms-publictraffictype:
-	 client-request-id:request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=9BfcaF8r2tuxg9Jwck9KZK9G7yZ+STTAbEmcKzPOR+o=;
-	b=MtrGrpymoNsMn24O/O4i9AJa4mjtG2VF/XJrCw64Id4a7Gtu8kaxuRfXirgi/2wcuPv/
-	 l6H655iJsTlvZ/Ucjd6+RD3+VC2ew8DylVu8XMQqgriY9wLKdRZoTt3IgFiJyRsyYbCyT
-	 C9YLbWEog/GRfhd4k9/WLQjFC50yK+Pi4G205ZpnF4f3loHiu3PZho46+Gyanr3Pqj4wN
-	 gCKWiphbdHrptz4W4S3V83AoLLdV59qafzeEx1fBR7xBskvCrEJLV20Mcqe4FHMhK0N2M
-	 C3oyTHjmItWgintoyi4Ku7lgEmDimXsVcxyvluNW4XIntASaZxi4MncXsSWNI59y9gA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=G5MotmRJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.29
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013029.outbound.protection.outlook.com [52.101.72.29])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.10.4.13
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798614962;
+	b=q/H6jVZrzQeHBJjsqpHo6KzHzdrmgWWH/JdErAnrkmxr4m+ghmchPLU3p/ED7fLaPTfJ
+	 oK4v1mdafU5LAI0IOnEaT51W84AOvxBaIM647jxoEgAU8kg5uny4W+ty0l9IozaSIF4Br
+	 nO/TGZXL4mq5NAKjTkPTQFlDn133E1QxNrLpWcRfmhOT4kEycmavruJmNjMORL7KSta2x
+	 wu50WLcfupDhZtB8uglKpcX8OTjlZi1SmTvIcuAs/UUYM2ZOjNMo4ff2X+eo/FteMsM6J
+	 a5WifnBwjs2V4NBXIqDXdX9eWHe2hEYDXrRdg7JQhNjka6nQVyNXdxjJKUN+KPN7OkA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798614962;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-TM-AS-Product-Ver:X-TM-AS-Result:
+	 X-TMASE-MatchedRID:X-TM-AS-User-Approved-Sender:
+	 X-TM-AS-User-Blocked-Sender:X-TMASE-Result:X-TMASE-Version:
+	 X-TM-SNTS-SMTP;
+	bh=bxGjOR0GaRvWXNY51bVNCs+WyGF+vUy5Sy87/5LnDW4=;
+	b=mNgQ60SzPiVymkd78UTa4sMZZ4BpEG71SK9G+3mtNuCla62zLnZOJJLCBMKTpylqoKTS
+	 F9uZanyEwQefPBSHu69OlR5qgq/Edhkhrd2tccK2IHUFICoIHs2J7H8TrLZE4I4wza5nm
+	 txUAld3edouabJ5P0PB1IqH1Pv0FTtMjanOtGzGitZ31gpRJQg2Eq3sfo2ieboV4eGd5a
+	 pyszgWnsVy/l5bak4QrFAg844oNKeuB4vV6U3n+wAzA/L8oJZ18HJgyk4B9HIv4lOvAWK
+	 jV6oru94Sqdt3igiJ4u+V79loqyqS5uIX3Gy/IeZs04w24J9aG5hMUE2P2Fe0pJpr9w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=asmedia.com.tw;
+	spf=pass smtp.mailfrom=asmedia.com.tw;
+	dkim=pass header.d=asmedia.com.tw header.i=@asmedia.com.tw header.a=rsa-sha256 header.s=asmediacomtw header.b=En+RdBNy;
+	arc=none smtp.remote-ip=103.10.4.13
+Received: from ms.asus.com (ms.asus.com [103.10.4.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AC37606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 07:15:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AC37606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30AAB606A31F;
+	Wed, 30 Dec 2026 07:15:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30AAB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=asmedia.com.tw
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asmedia.com.tw
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=G5MotmRJ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=gEzpYHj7WzikkCleZxgF9MNmRhDpIZ8minRgv+3bgWpIJ5ad0Mh4AHaho6u1dA1K+8sU1aIU76naQP2wD7MptqcSub8EFg+9q3s9L5kcqsgE2BmZq5S67PKqoK7M3tKnkUBti+KTtAxmilFYMqnrLVKul/Z1Um/oaOmLWA2N0sBxb/f22Lvu6bzIapMkpSxd0a56S/Oh8dRWi02T58hETVujlElTAubjkN4TJ8tmlHeAkZgOG1V5cNClrBfE2RovHEliNizzDlTYoqZE8RnDAcF09Jj6ONNyXbp7W7GYqt7lSB/OQcbgtZ2AKztwjEk+CKO4Jh4L5tJ8hpDwPlJJ3w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9BfcaF8r2tuxg9Jwck9KZK9G7yZ+STTAbEmcKzPOR+o=;
- b=wT14ZYBUVkg4DWAI4vnRJ2ycJH2SqyTaNRzrV5jftl686+wKjJI3Oj23W7kYu5DdKt4p/DnJN8WSRag0Qldgen0S3Mb9ZG131IH4sAX/LY2ztr0loMLqSg6HUWsrn01x3V+szWvpnNKbgqdl0vUtOFS8gWovTiCF6a87fxnnBHaZ/ianvObPZ1DdoacM5y01SOHyy6uxGNPfjUZTp2qMs2U9g3A/Vq3bNPzn1ODteB9RW2wEHcIFWAp+s4/xraUCv7d5p3yQU9hhEJ/rclpPapTW1w0lGNCvPpUx72lGmt3zjKfHCVIFTXYy7ZBd4IdjNzrOhGPMvhAUbct0/Yt7WA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9BfcaF8r2tuxg9Jwck9KZK9G7yZ+STTAbEmcKzPOR+o=;
- b=G5MotmRJF1aLz5VtCN+jyZ4oQTwVqCMjJk/VYmrEu37kMZa7DKwhpYjJ66HP3/L7/Cm6Jq62Of7F4tSGPWWOX9ptVMR9efPaCuEoEemypbVQGSQj1WkerXbuNrmYhtwd6mYgkRX/xfjHDX3vKYsxnIYsrUP+/CIZq/Nb7AFSlzZAqwGq8MvBD6dp6q1c+7/oJb+AtqqqN5R698ttYcJSBm1ZdhAdaDEzGJ+BKWZ8heZ+mJheqcm7WVKPKVJK2ZtJ1+rBHrbOhvHCmZ7WyTJJ1q4mIEaWyDU4Y9QSnx8sZWQ46sZy/pFrA+VO4tCyMzVCPKlqIHl9kVxs7CPgqdQ8Bg==
-Received: from PAXPR04MB9350.eurprd04.prod.outlook.com (2603:10a6:102:2b7::10)
- by GV4PR04MB069501.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 30 Dec
- 2026 07:15:04 +0000
-Received: from PAXPR04MB9350.eurprd04.prod.outlook.com
- ([fe80::32e5:5c18:c725:c52]) by PAXPR04MB9350.eurprd04.prod.outlook.com
- ([fe80::32e5:5c18:c725:c52%4]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
- 07:15:04 +0000
-From: Lakshay Piplani <lakshay.piplani@nxp.com>
-To: Sam Agazaryan <samagazaryan@google.com>, Alexandre Belloni
-	<alexandre.belloni@bootlin.com>, "linux-i3c@lists.infradead.org"
-	<linux-i3c@lists.infradead.org>
-CC: Frank Li <frank.li@nxp.com>, Bart Van Assche <bvanassche@acm.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: RE: [EXT] [PATCH 1/2] i3c: hub: Use i3c_master_set_info() in bus_init
-Thread-Topic: [EXT] [PATCH 1/2] i3c: hub: Use i3c_master_set_info() in
- bus_init
-Thread-Index: AQHdkYwHuq+EBzeMiEiRkHu8li7loLd1NzXQ
-Date: Wed, 30 Dec 2026 07:15:04 +0000
-Message-ID:
- <PAXPR04MB9350FB94A78DFCA4D5340105FB20A@PAXPR04MB9350.eurprd04.prod.outlook.com>
-References: <20261221204400.3701054-1-samagazaryan@google.com>
- <20261221204400.3701054-2-samagazaryan@google.com>
-In-Reply-To: <20261221204400.3701054-2-samagazaryan@google.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
- MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_Enabled=True;MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_SiteId=686ea1d3-bc2b-4c6f-a92c-d99c5c301635;MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_SetDate=2026-12-30T07:14:21.0000000Z;MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_Name=NXP
- Public;MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_ContentBits=3;MSIP_Label_f6375508-4f8d-4bf0-98ed-14865d40f2d8_Method=Privileged
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-x-ms-traffictypediagnostic: PAXPR04MB9350:EE_|GV4PR04MB069501:EE_
-x-ms-publictraffictype: Email
-client-request-id: eb7af7d8-ee76-4227-b430-c3b8575b8d90
-request-id: 35577b12-d03a-4837-194c-08df6644a04e
-x-ms-office365-filtering-correlation-id: 35577b12-d03a-4837-194c-08df6644a04e
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|23010399003|19092799006|366016|376014|261223233116899003|22082099003|18002099003|38070700021|10067099003|261009223027099003|261026121527099003|4143699003|11063799006|56012099006;
-x-microsoft-antispam-message-info:
- DR68Jb51lSKBaJeUYHeFfe6ckrZOW8qULThyRojKVFlveZyyH9VTAawryyVgkroMc/3g/DtNOhTbRB2HnbcOt4pwRmTurb9WAqGpt09K41fm2efaED0RTs1+DLCSSow+oh5NUOlgTfzgsbvzeZgFok7OigR0nL8y+GB1uvsqGxxXGUeDdQLgP8bn6e8DYo69aH2Gxj67oQXYnr1aqfGFfZ5gnjgcix6RdHAF8AqSOKg0VbIlN5485BDEPcrqy3r9jA5KAlb+3ydGRak7EhjKk8esUY0Jvn6acsoubjaCSjYpqta5jXQah9IIgCf1CKB3IVzKwc+JZnkkbnP1VB0UgPMrHzExyjRbBIKhH6ndTvbjuYZFow9J3Ze3hpXarP0/mQTzdO3xZrrctSe3XMh8bb1zQUjYC+ma9PPmz/yQ2GBSINTVB/x1hY506Ad4ES6jDt/OicmTNNcD65Th+Z3ZYA7d6CxLg3Hn19B8v5/bP91shhWGd79SPZkJH4D4bd8z7HUZXteAzobXddgl82psQ8t2HcqRCrLjn7eiSPb4wmF6UVKcvGMZ6CrEyG4xj260jH3eNdM0fq5WjS9DCdsFiqhhfOXUzsRgH256axS/XXRxJKkkV0DaFhcItv0CBm+mx+yIiz1m4UlUNcex6vFSRM2dTiXJokbZnY6uRWFIzlqGzULfJVWLB+kBnnkSYFx4lXIcZumFb8108M23O6Fmu4ZO0BXkf4Dt+jIMuoW63Kk=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(19092799006)(366016)(376014)(261223233116899003)(22082099003)(18002099003)(38070700021)(10067099003)(261009223027099003)(261026121527099003)(4143699003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?5r9ddfJRMRbvUFbGatLaJCvYS9sspA8QXFVp2xzN9QE7FgUDlFjBtltQZRWX?=
- =?us-ascii?Q?SX6L7xJOQwcAEVbS+InEX1lkjq4A+FaXeHZny3lnCwiuMDiMr9w7a4/uIe74?=
- =?us-ascii?Q?a6D0TVIpVFRQJ8huSnt9RRjx3Cm4b8H+lo3XLkjdx3bkolEox1OgnyyPljD5?=
- =?us-ascii?Q?iYWCEO2RQhsrA7MlVszl64POWpGSp0Fkb4T1GLAPGpZtIZUorZuNymgiE5gP?=
- =?us-ascii?Q?KvP8DgjB9fY+OnGGWFsBrhTbcHO61S/ck7WYO0zdOTZB8eTMzqWYG0R6OCCs?=
- =?us-ascii?Q?ksgF5rd+H0nNh8y5ViL0Zwv+cCPZcnUQGdx+jagIw24dzl15lZN5i+1bclx3?=
- =?us-ascii?Q?GBMGmBjMGeB7ml176W0pUwSoaCN1wHRnToPFjoZSucc1u5HQAOrM9B9XxKs3?=
- =?us-ascii?Q?kcZ9Qt7M50KQybfY9RQgXmqstPmJm9SFyCjhHsM2nW6ibR4XE7ItU9gXas5B?=
- =?us-ascii?Q?Qzt5mIXrLnIKeyhSU8h8IFGtKeJtpN3O7XB/iUnOyD6Nzx/PCpakU88gyc9X?=
- =?us-ascii?Q?lhWZAu/88tJh86hHzOuWh+u/NmEALv/XdSIruOOAwnPL34PueyLr0RqAIo7h?=
- =?us-ascii?Q?9vc2g8+sAKH2YhKvZEan4qqFzcpFXgZa1oeFRth02nmzTeHc7BCQULx68+v6?=
- =?us-ascii?Q?tApOFyHC969xT+HWHNiOJe+Ji3UHDD4bGEaoZKatavqXLZz+Ru+lSG7aJFn8?=
- =?us-ascii?Q?j8bcctseqz7nYjHWFSeHlo31A7sFUpPb192gEj3R2J2czjh+JTDRS8JBi6Fn?=
- =?us-ascii?Q?jVyyOUxgLboMqThHKwwydlkVrDbvey/bXwjQZnlIJxxSTas9M7ircrSboTTS?=
- =?us-ascii?Q?bmXitLJxkAg8IXi2wwedbXiuo697ye9bhWtxgUGuPHLfHl2OayoPz2Guebl1?=
- =?us-ascii?Q?LY2/3F8eFExbbS8norMzRa+JcJILfPA1EZ0blRkAremjEre/IB7VI6Oa3Kxk?=
- =?us-ascii?Q?egZmUVAerJdeM1fufZU+l8+3txVj4Fy8QlXha6u9xtkIiovG4yPzdXkMt1vl?=
- =?us-ascii?Q?pnPEet52o3Irlv6FqszxDTKng19buPYxrR7ZpxOnxLVyW096VK3caGmUAxGW?=
- =?us-ascii?Q?QBxpGft04AcO3YcE71G4zPYmkrVz+Q0yifCQxb/vaXMJlKtr3i5elYvjpCG+?=
- =?us-ascii?Q?hAsY6+YfpOZjFtZKaEWikkgsQm1RsV3d5O+dYcN9HAlw7JPFExTjoA20E8i9?=
- =?us-ascii?Q?m/pi8DLaFP2wZtyN59beyL6ZjRLdXfEpcqTX4HjP4Lwd0tIVT0eopdu2yNio?=
- =?us-ascii?Q?LrN4BTifUKErIUX7nu9H0di8TH+QzKjna/SDe8LDS79sh/LgkQcoRpM1Jksm?=
- =?us-ascii?Q?Ny2kzv0TuXebCgVbkdkAbeqXlIFkYs9fB14leP1Kr6xbohU+Z9L+izVrptdh?=
- =?us-ascii?Q?SeUuqex3v5Hh0jUT/pJ8lx5BvgFp8tZu+JpcF7N8UNPunzqY7leh8ddQezRC?=
- =?us-ascii?Q?6pWSl4LQKlOYZwdhxgw7/QGP7cbA+SO0uuFHvSoHDaUwGDt/SE8mWuZVd4GY?=
- =?us-ascii?Q?gdJVL3JCokSLwAxdaKNxt/3RbcAFAOaG5ejeOjDpsQe8QCx9vmRB1hWzQ5Wf?=
- =?us-ascii?Q?Dr3dvzOldT7nCO85e0ic7eoYwEAZmsU2fySV3Pu9zTMIfdObwot/4cgFAfbX?=
- =?us-ascii?Q?EgS5NmKDmp3oCCzJsyQy1OWOq+lBXbzR1f+34BSFRzHrK8pSARlk43FU20da?=
- =?us-ascii?Q?aVtqsyLCa+gKVH4U9rOqbFX6os3JIidCSNzCKaFdWhKVU293JLRxdYPLYh0K?=
- =?us-ascii?Q?fgfRmwQ0VA=3D=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=asmedia.com.tw header.i=@asmedia.com.tw header.a=rsa-sha256 header.s=asmediacomtw header.b=En+RdBNy
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=asmedia.com.tw; i=@asmedia.com.tw; q=dns/txt;
+  s=asmediacomtw; t=1798614960; x=1830150960;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=Wb9wBR1GTcqROz2q/bP/+9LpZepVE7dkU6Ht7ZouUPM=;
+  b=En+RdBNy6QnhCeG7sg7UlGE8fKdsYCGN0XjSs+MhzIJuMKZPZ0n+Nyy/
+   b/RggZuhQLO2Fzl/a9TBsnGwrVvlbsZdis0GHaLx09QFBGhXnB0bG2fTI
+   IsNtTCRIDTvlFiLqzXKaLxZsTnQiCQeWa9B64QzffLj52vm9fnk1edNYb
+   E=;
+X-CSE-ConnectionGUID: rc/9KQzTR7CArjGXjrABcA==
+X-CSE-MsgGUID: VQhN7FVXTjayVOONfhFnVA==
+Received: from unknown (HELO APZA006TMD.corpnet.asus) ([172.22.47.66])
+  by ms.asus.com with ESMTP; 30 Dec 2026 15:15:49 +0800
+Received: from mymail.asus.com (42.70.221.125) by APZA006TMD.corpnet.asus
+ (172.22.47.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Wed, 30 Dec
+ 2026 15:15:47 +0800
+From: Szuying Chen <Chloe_Chen@asmedia.com.tw>
+To: <brgl@kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-gpio@vger.kernel.org>
+CC: <Markus.Elfring@web.de>, <linusw@kernel.org>, <Yd_Tseng@asmedia.com.tw>,
+	<Jesse1_Chang@asmedia.com.tw>, <Richard_Hsu@asmedia.com.tw>,
+	<Chloe_Chen@asmedia.com.tw>
+Subject: [PATCH v6] gpio: amdptpci: add support for AMD PT PCI controller
+Date: Wed, 30 Dec 2026 15:15:28 +0800
+Message-ID: <20261230071528.6015-1-Chloe_Chen@asmedia.com.tw>
+X-Mailer: git-send-email 2.48.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -150,42 +73,895 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB9350.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 35577b12-d03a-4837-194c-08df6644a04e
-X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Dec 2026 07:15:04.3116
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: uxS+Pq0yp8wGY/ChZzraY0QHvhfDABrpjsyGtlpivH6CsjrmilnUSBQULcVayQ7iRp2H55gUx/OSaCwSw0nWVQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV4PR04MB069501
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: APZA003MDI.corpnet.asus (172.22.47.31) To
+ APZA006TMD.corpnet.asus (172.22.47.66)
+X-TM-AS-Product-Ver: SMEX-14.0.0.3239-9.1.2019-30412.004
+X-TM-AS-Result: No-10--20.915900-8.000000
+X-TMASE-MatchedRID: 2kGot8vQMiODE1gnwKWGushQ2ZMNvRp3yeAmy1uygLnlbwjdfEVENL+I
+	ScJnXnqYcuWpm6G6Xunma/wXZpfjXgUTW+/SpSPA8RcXD+rQ7sFSJdgFmaKbIySt1u56pOfAWiY
+	Jb0MO1BmV9hb259sFN+OTOe/sTQobXV7SCcp2kYvXIza/NEqjldDDQ0JNLQ+qVFodoZqZmkHDdN
+	cpgibzlIreEEt+3sOTbNAOzkVDVLUVwa9o24XPwfSTRsdvWn1oDIRn9iXTiYVzMwsmijNJxcgvw
+	b6+mssxwyG8J881CHX6xgdq/6M9yRW01c+t8bYgxxh6MdbXuKDvzXgPRwNu0PKRRDf7VCkpCBjo
+	dZULPVBXiBKAUwL46AXijwwvTVq2y1C2A7vhW+wZD7bjq+6lMGzY00haS8QoYcKx85MjSJVoVZg
+	alxlsbpMgmvUQU/w2ftTV5S2xLn0yxlgWcGNdNdKNestz3zsC2sWpv5CJQJEXuFtI8RQMebzV19
+	9+Ntv1X4NAPGTQZpMpVO7GWI4tVybVpOwR1zMFAbPIuj8krRDdXycy6rwHosfGmiPsaK3tizq/+
+	KnjF25SccXcez+Ql/7IiRGiDhsEl53V2UnR5nM7cxOrTsG6RE1PNCqyOwZW7RTT/1Z0YZwxph1v
+	VgKbMQObIzLs3GAWEgg3cwDHl/2jYFSFiWs3onGDuy8y1qkusB15x1ZALMXLih9+nHaiyAb9wcB
+	d7K6H
+X-TM-AS-User-Approved-Sender: No
+X-TM-AS-User-Blocked-Sender: No
+X-TMASE-Result: 10--20.915900-8.000000
+X-TMASE-Version: SMEX-14.0.0.3239-9.1.2019-30412.004
+X-TM-SNTS-SMTP:
+	42B7F8545A0EBBADD09849B673961AEC8CDEE2F73FB616AC6EF94CB3732CCBE52000:8
 
-> Drop i3c_hub_master_bus_cleanup() as well. Clearing controller->this befo=
-re
-> i3c_master_detach_free_devs() would make the master->this !=3D dev checks
-> succeed for the virtual controller's own descriptor, calling
-> i3c_hub_detach_i3c_dev() on an unattached descriptor and freeing
-> master->this before i3c_masterdev_release().
->
-> Fixes: b0cfe49a2e3b ("i3c: hub: Add support for the I3C interface in the =
-I3C
-> hub")
-> Signed-off-by: Sam Agazaryan <samagazaryan@google.com>
+The GPIO controller on AMD PT PCI platforms currently has no in-tree
+driver, so its pins cannot be used from Linux.
 
-Hi Sam,
+The existing gpio-amdpt driver cannot be reused. Setting aside ACPI
+vs. PCI probing, the hardware differs significantly:
 
-I tested this on an FRDM-i.MX93 with a P3H2x4x I3C hub and a
-downstream P3T1755 sensor, after adapting it to my v24 series.
+ - Register semantics conflict: offset 0x0C controls the clock rate
+   in gpio-amdpt but enables interrupts in this controller.
+ - Interrupt controller: gpio-amdpt has no interrupt support, while
+   this controller has its own INT_LVL, INT_STAT and INT_MASK
+   registers that require a full irq_chip implementation.
+ - Wakeup: this controller can wake the system from GPIO interrupts,
+   which gpio-amdpt does not support.
 
-The current_master and hotjoin sysfs attributes now work as expected.
-Normal parent-bus DAA and 20 consecutive hub unbind/rebind cycles
-also passed without kernel warnings.
+Only the basic data registers are common, and they are handled
+through gpio-generic, so little code is left to share.
 
-Tested-by: Lakshay Piplani <lakshay.piplani@nxp.com>
+Add the gpio-amdptpci driver to support the GPIO functionality on
+AMD PT PCI platforms.
 
-Thanks,
-Lakshay
+The controller has two independent interrupt paths: the GPIO interrupt
+registers (INT_*) and a separate wake block (WAKE_*) for GPIO0-11.
 
-NXP Public
+Co-developed-by: YD Tseng <Yd_Tseng@asmedia.com.tw>
+Signed-off-by: YD Tseng <Yd_Tseng@asmedia.com.tw>
+Signed-off-by: Szuying Chen <Chloe_Chen@asmedia.com.tw>
+---
+V5-> V6:
+	- Set gc->can_sleep to true.
+	- Check device_may_wakeup() for wake handling.
+	- Clear stale WAKE_STAT bits when enabling wake.
+	- Replay only enabled wake lines, after IRQs are re-enabled.
+	- Reject IRQ_TYPE_EDGE_BOTH for wake lines.
+	- Update the wake trigger in irq_set_type().
+	- Clear INT_STAT before unmasking on restore.
+	- Do not MMIO on irq_ack/mask/unmask while suspended.
+	- Release remaining runtime PM references on unbind.
+	- Re-read INT_STAT until nothing is pending.
+	- Flush posted writes before synchronize_irq().
+	- Remove unused wake_mask and use resume_wake_status.
+	- Use the gpio_generic_lock_irqsave guard.
+V4-> v5:
+	- Register hw_clear and the gpiochip before the IRQ handler,
+	and keep GPIO interrupts disabled until the handler is installed.
+	- Take a runtime PM reference in irq_bus_lock/unlock and in
+	direction_input/get_direction.
+	- Remove the runtime PM calls from the interrupt handler.
+	- Use NOIRQ_SYSTEM_SLEEP_PM_OPS() for the system sleep callbacks.
+	- Disable WAKE_EN at suspend if the device is not allowed to wake
+	the system.
+V3->V4:
+	- Kconfig: select GPIO_GENERIC & GPIO_GPIOLIB_IRQCHIP.
+	- Use Chip->gen.lock for all register accesses.
+	- Keep the controller in D0 while a GPIO IRQ is requested.
+	- prode: reorder devres for a safe unbind sequence.
+	- Fix build error.
+V2->V3:
+	- Rework the driver to use gpio-generic.
+	- Move runtime PM handling to gpio_chip request() and
+	free() callbacks.
+	- Simplify locking with guard() and scoped_guard().
+	- Use devm_add_action_or_reset() for resource cleanup.
+	- Add rationale for a separate driver to the commit message.
+	- Regmap was evaluated but not used: the registers are mix of
+	8/16/32 bit and it would need more callbacks to define, which
+	complicates the code.
+v1->v2:
+	- Add .irq_request/release_resources to set irq_pm_held flag.
+	- switch to devres in probe/remove.
+	- Add synchronize_irq().
+---
+ drivers/gpio/Kconfig         |   8 +
+ drivers/gpio/Makefile        |   1 +
+ drivers/gpio/gpio-amdptpci.c | 751 +++++++++++++++++++++++++++++++++++
+ 3 files changed, 760 insertions(+)
+ create mode 100644 drivers/gpio/gpio-amdptpci.c
+
+diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
+index a48586bb8edb..a10e96b5295f 100644
+--- a/drivers/gpio/Kconfig
++++ b/drivers/gpio/Kconfig
+@@ -1833,6 +1833,14 @@ endmenu
+ menu "PCI GPIO expanders"
+ 	depends on PCI
+
++config GPIO_AMDPTPCI
++	tristate "AMD Promontory PCI GPIO support"
++	depends on X86
++	select GPIO_GENERIC
++	select GPIOLIB_IRQCHIP
++	help
++	  Driver for Promontory IOHub PCI GPIO functionality.
++
+ config GPIO_AMD8111
+ 	tristate "AMD 8111 GPIO driver"
+ 	depends on X86 || COMPILE_TEST
+diff --git a/drivers/gpio/Makefile b/drivers/gpio/Makefile
+index dc9e6d643b5b..ca26e98fc8e8 100644
+--- a/drivers/gpio/Makefile
++++ b/drivers/gpio/Makefile
+@@ -36,6 +36,7 @@ obj-$(CONFIG_GPIO_ALTERA)  		+= gpio-altera.o
+ obj-$(CONFIG_GPIO_AMD8111)		+= gpio-amd8111.o
+ obj-$(CONFIG_GPIO_AMD_FCH)		+= gpio-amd-fch.o
+ obj-$(CONFIG_GPIO_AMDPT)		+= gpio-amdpt.o
++obj-$(CONFIG_GPIO_AMDPTPCI)		+= gpio-amdptpci.o
+ obj-$(CONFIG_GPIO_ARIZONA)		+= gpio-arizona.o
+ obj-$(CONFIG_GPIO_ASPEED)		+= gpio-aspeed.o
+ obj-$(CONFIG_GPIO_ASPEED_SGPIO)		+= gpio-aspeed-sgpio.o
+diff --git a/drivers/gpio/gpio-amdptpci.c b/drivers/gpio/gpio-amdptpci.c
+new file mode 100644
+index 000000000000..d79bd84f4154
+--- /dev/null
++++ b/drivers/gpio/gpio-amdptpci.c
+@@ -0,0 +1,751 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * gpio-amdptpci.c - AMD Promontory PCI GPIO Controller Driver
++ *
++ * INT_* and WAKE_* are independent paths. INT is configured by
++ * irq_set_type() and disabled across suspend; WAKE is configured only
++ * by irq_set_wake() and reports events in WAKE_STAT during sleep.
++ *
++ * Copyright (C) 2026 ASMedia Technology Inc.
++ * Author:	Chloe Chen <chloe_chen@asmedia.com.tw>
++ *		YD Tseng <yd_tseng@asmedia.com.tw>
++ */
++
++#include <linux/bits.h>
++#include <linux/gpio/driver.h>
++#include <linux/gpio/generic.h>
++#include <linux/interrupt.h>
++#include <linux/irq.h>
++#include <linux/module.h>
++#include <linux/pci.h>
++#include <linux/pm.h>
++#include <linux/pm_runtime.h>
++#include <linux/pm_wakeup.h>
++#include <linux/spinlock.h>
++#include <linux/types.h>
++#include <linux/bitops.h>
++#include <linux/atomic.h>
++
++#define PT27_NUM_GPIOS          24
++#define PT27_WAKE_GPIOS         12
++#define PT27_GPIO_MASK          GENMASK(PT27_NUM_GPIOS - 1, 0)
++#define PT27_WAKE_MASK          GENMASK(PT27_WAKE_GPIOS - 1, 0)
++
++#define PT27_REG_DIR            0x0000
++#define PT27_REG_IN             0x0004
++#define PT27_REG_OUT            0x0008
++#define PT27_REG_INT_EN         0x000C
++#define PT27_REG_INT_LVL        0x0010
++#define PT27_REG_INT_MODE0      0x0014
++#define PT27_REG_INT_MODE1      0x0018
++#define PT27_REG_INT_STAT       0x001C
++#define PT27_REG_INT_MASK       0x0020
++#define PT27_REG_INT_CTL        0x0024
++
++#define PT27_REG_WAKE_EN        0x0034
++#define PT27_REG_WAKE_LVL       0x0036
++#define PT27_REG_WAKE_MODE      0x0038
++#define PT27_REG_WAKE_STAT      0x003A
++
++#define PT27_INT_MODE_MASK      0x3U
++#define PT27_MODE_LEVEL         0x0U
++#define PT27_MODE_RISING        0x1U
++#define PT27_MODE_FALLING       0x2U
++#define PT27_MODE_BOTH          0x3U
++
++#define PT27_INT_CTL_MODE       BIT(0)
++#define PT27_INT_CTL_PAD_EN     BIT(2)
++
++#define PT27_AUTOSUSPEND_DELAY_MS   2000
++
++struct pt27_saved_regs {
++	u32 dir;
++	u32 out;
++	u32 int_en;
++	u32 int_lvl;
++	u32 int_mode0;
++	u16 int_mode1;
++	u32 int_mask;
++	u8  int_ctl;
++	u16 wake_en;
++	u16 wake_lvl;
++	u16 wake_mode;
++};
++
++struct pt27_gpio {
++	struct device			*dev;
++	struct gpio_generic_chip	gen;
++	void __iomem			*base;
++
++	int (*orig_dir_in)(struct gpio_chip *gc, unsigned int gpio);
++	int (*orig_get_dir)(struct gpio_chip *gc, unsigned int gpio);
++
++	struct pt27_saved_regs		saved;
++	atomic_t			pm_refs;
++	u16				resume_wake_status;
++	int				irq;
++};
++
++static void pt27_save_regs(struct pt27_gpio *chip)
++{
++	chip->saved.dir       = ioread32(chip->base + PT27_REG_DIR);
++	chip->saved.out       = ioread32(chip->base + PT27_REG_OUT);
++
++	chip->saved.int_en    = ioread32(chip->base + PT27_REG_INT_EN);
++	chip->saved.int_lvl   = ioread32(chip->base + PT27_REG_INT_LVL);
++	chip->saved.int_mode0 = ioread32(chip->base + PT27_REG_INT_MODE0);
++	chip->saved.int_mode1 = ioread16(chip->base + PT27_REG_INT_MODE1);
++	chip->saved.int_mask  = ioread32(chip->base + PT27_REG_INT_MASK);
++	chip->saved.int_ctl   = ioread8(chip->base + PT27_REG_INT_CTL);
++
++	chip->saved.wake_en   = ioread16(chip->base + PT27_REG_WAKE_EN);
++	chip->saved.wake_lvl  = ioread16(chip->base + PT27_REG_WAKE_LVL);
++	chip->saved.wake_mode = ioread16(chip->base + PT27_REG_WAKE_MODE);
++}
++
++static void pt27_restore_regs(struct pt27_gpio *chip)
++{
++
++	iowrite32(0,              chip->base + PT27_REG_INT_EN);
++	iowrite32(PT27_GPIO_MASK, chip->base + PT27_REG_INT_MASK);
++
++	iowrite32(chip->saved.out,       chip->base + PT27_REG_OUT);
++	iowrite32(chip->saved.dir,       chip->base + PT27_REG_DIR);
++
++	iowrite32(chip->saved.int_lvl,   chip->base + PT27_REG_INT_LVL);
++	iowrite32(chip->saved.int_mode0, chip->base + PT27_REG_INT_MODE0);
++	iowrite16(chip->saved.int_mode1, chip->base + PT27_REG_INT_MODE1);
++	iowrite8(chip->saved.int_ctl,    chip->base + PT27_REG_INT_CTL);
++
++	iowrite16(chip->saved.wake_lvl,  chip->base + PT27_REG_WAKE_LVL);
++	iowrite16(chip->saved.wake_mode, chip->base + PT27_REG_WAKE_MODE);
++	iowrite16(chip->saved.wake_en,   chip->base + PT27_REG_WAKE_EN);
++
++	iowrite32(PT27_GPIO_MASK,  chip->base + PT27_REG_INT_STAT);
++
++	iowrite32(chip->saved.int_mask, chip->base + PT27_REG_INT_MASK);
++	iowrite32(chip->saved.int_en,   chip->base + PT27_REG_INT_EN);
++	ioread32(chip->base + PT27_REG_INT_EN);
++}
++
++static int pt27_gpio_request(struct gpio_chip *gc, unsigned int offset)
++{
++	struct pt27_gpio *chip = gpiochip_get_data(gc);
++	int   ret;
++
++	ret = pm_runtime_resume_and_get(chip->dev);
++	if (ret < 0) {
++		dev_err(gc->parent, "%s: cannot resume for GPIO%u: %d\n",  __func__, offset, ret);
++		return ret;
++	}
++
++	atomic_inc(&chip->pm_refs);
++	return 0;
++}
++
++static void pt27_gpio_free(struct gpio_chip *gc, unsigned int offset)
++{
++	struct pt27_gpio *chip = gpiochip_get_data(gc);
++
++	atomic_dec(&chip->pm_refs);
++	pm_runtime_put_autosuspend(chip->dev);
++}
++
++static int pt27_irq_reqres(struct irq_data *d)
++{
++	struct gpio_chip *gc   = irq_data_get_irq_chip_data(d);
++	struct pt27_gpio *chip = gpiochip_get_data(gc);
++	int   ret;
++
++	ret = pm_runtime_resume_and_get(chip->dev);
++	if (ret < 0) {
++		dev_err(gc->parent, "%s: Fail to resume controller for IRQ: %d\n",  __func__, ret);
++		return ret;
++	}
++
++	ret = gpiochip_reqres_irq(gc, irqd_to_hwirq(d));
++	if (ret) {
++		pm_runtime_put_autosuspend(chip->dev);
++		return ret;
++	}
++
++	atomic_inc(&chip->pm_refs);
++	return 0;
++}
++
++static void pt27_irq_relres(struct irq_data *d)
++{
++	struct gpio_chip *gc   = irq_data_get_irq_chip_data(d);
++	struct pt27_gpio *chip = gpiochip_get_data(gc);
++
++	gpiochip_relres_irq(gc, irqd_to_hwirq(d));
++	atomic_dec(&chip->pm_refs);
++	pm_runtime_put_autosuspend(chip->dev);
++}
++
++static void pt27_irq_lock(struct irq_data *d)
++{
++	struct gpio_chip *gc   = irq_data_get_irq_chip_data(d);
++	struct pt27_gpio *chip = gpiochip_get_data(gc);
++	int   ret;
++
++	ret = pm_runtime_resume_and_get(chip->dev);
++	if (ret < 0) {
++		dev_err(gc->parent, "irq_bus_lock: resume failed: %d\n", ret);
++		pm_runtime_get_noresume(chip->dev);
++	}
++}
++
++static void pt27_irq_unlock(struct irq_data *d)
++{
++	struct gpio_chip *gc   = irq_data_get_irq_chip_data(d);
++	struct pt27_gpio *chip = gpiochip_get_data(gc);
++
++	pm_runtime_put_autosuspend(chip->dev);
++}
++
++static int pt27_dir_in(struct gpio_chip *gc, unsigned int gpio)
++{
++	struct pt27_gpio *chip = gpiochip_get_data(gc);
++	int ret;
++
++	ret = pm_runtime_resume_and_get(chip->dev);
++	if (ret)
++		return ret;
++
++	ret = chip->orig_dir_in(gc, gpio);
++
++	pm_runtime_put_autosuspend(chip->dev);
++	return ret;
++}
++
++static int pt27_get_dir(struct gpio_chip *gc, unsigned int gpio)
++{
++	struct pt27_gpio *chip = gpiochip_get_data(gc);
++	int ret;
++
++	ret = pm_runtime_resume_and_get(chip->dev);
++	if (ret)
++		return ret;
++
++	ret = chip->orig_get_dir(gc, gpio);
++
++	pm_runtime_put_autosuspend(chip->dev);
++	return ret;
++}
++
++static void pt27_irq_mask(struct irq_data *d)
++{
++	struct gpio_chip *gc   = irq_data_get_irq_chip_data(d);
++	struct pt27_gpio *chip = gpiochip_get_data(gc);
++	irq_hw_number_t   hwirq = irqd_to_hwirq(d);
++
++	guard(gpio_generic_lock_irqsave)(&chip->gen);
++
++	chip->saved.int_mask |= BIT(hwirq);
++	if (!pm_runtime_status_suspended(chip->dev))
++		iowrite32(chip->saved.int_mask, chip->base + PT27_REG_INT_MASK);
++
++	gpiochip_disable_irq(gc, hwirq);
++}
++
++static void pt27_irq_unmask(struct irq_data *d)
++{
++	struct gpio_chip *gc   = irq_data_get_irq_chip_data(d);
++	struct pt27_gpio *chip = gpiochip_get_data(gc);
++	irq_hw_number_t   hwirq = irqd_to_hwirq(d);
++
++	gpiochip_enable_irq(gc, hwirq);
++
++	guard(gpio_generic_lock_irqsave)(&chip->gen);
++	chip->saved.int_mask &= ~BIT(hwirq);
++
++	if (!pm_runtime_status_suspended(chip->dev))
++		iowrite32(chip->saved.int_mask, chip->base + PT27_REG_INT_MASK);
++}
++
++static void pt27_irq_ack(struct irq_data *d)
++{
++	struct gpio_chip *gc   = irq_data_get_irq_chip_data(d);
++	struct pt27_gpio *chip = gpiochip_get_data(gc);
++
++	guard(gpio_generic_lock_irqsave)(&chip->gen);
++
++	if (!pm_runtime_status_suspended(chip->dev))
++		iowrite32(BIT(irqd_to_hwirq(d)), chip->base + PT27_REG_INT_STAT);
++}
++
++static int pt27_irq_set_type(struct irq_data *d, unsigned int type)
++{
++	struct gpio_chip *gc   = irq_data_get_irq_chip_data(d);
++	struct pt27_gpio *chip = gpiochip_get_data(gc);
++	irq_hw_number_t   hwirq = irqd_to_hwirq(d);
++	bool wake_enabled = irqd_is_wakeup_set(d);
++	u16 wake_lvl, wake_mode;
++	u8  lvl_bit, mode_val;
++	unsigned int shift;
++
++	switch (type) {
++	case IRQ_TYPE_LEVEL_HIGH:
++		lvl_bit = 1;
++		mode_val = PT27_MODE_LEVEL;
++		break;
++
++	case IRQ_TYPE_LEVEL_LOW:
++		lvl_bit = 0;
++		mode_val = PT27_MODE_LEVEL;
++		break;
++
++	case IRQ_TYPE_EDGE_RISING:
++		lvl_bit = 1;
++		mode_val = PT27_MODE_RISING;
++		break;
++
++	case IRQ_TYPE_EDGE_FALLING:
++		lvl_bit = 0;
++		mode_val = PT27_MODE_FALLING;
++		break;
++
++	case IRQ_TYPE_EDGE_BOTH:
++		if (wake_enabled)
++			return -EOPNOTSUPP;
++		lvl_bit = 0;
++		mode_val = PT27_MODE_BOTH;
++		break;
++
++	default:
++		return -EINVAL;
++
++	}
++
++	scoped_guard(gpio_generic_lock_irqsave, &chip->gen) {
++		if (wake_enabled && pm_runtime_status_suspended(chip->dev))
++			return -EIO;
++
++		if (lvl_bit)
++			chip->saved.int_lvl |= BIT(hwirq);
++		else
++			chip->saved.int_lvl &= ~BIT(hwirq);
++
++		if (hwirq < 16) {
++			shift = hwirq * 2;
++			chip->saved.int_mode0 &= ~(PT27_INT_MODE_MASK << shift);
++			chip->saved.int_mode0 |= (u32)mode_val << shift;
++		} else {
++			shift = (hwirq - 16) * 2;
++			chip->saved.int_mode1 &= (u16)~(PT27_INT_MODE_MASK << shift);
++			chip->saved.int_mode1 |= (u16)((u16)mode_val << shift);
++		}
++
++		if (!pm_runtime_status_suspended(chip->dev)) {
++
++			iowrite32(chip->saved.int_lvl,   chip->base + PT27_REG_INT_LVL);
++			iowrite32(chip->saved.int_mode0, chip->base + PT27_REG_INT_MODE0);
++			iowrite16(chip->saved.int_mode1, chip->base + PT27_REG_INT_MODE1);
++			iowrite32(BIT(hwirq), chip->base + PT27_REG_INT_STAT);
++
++			if (wake_enabled) {
++				wake_lvl = ioread16(chip->base + PT27_REG_WAKE_LVL);
++				wake_mode = ioread16(chip->base + PT27_REG_WAKE_MODE);
++				if (type & IRQ_TYPE_LEVEL_MASK)
++					wake_mode |= BIT(hwirq);
++				else
++					wake_mode &= ~BIT(hwirq);
++				if (type == IRQ_TYPE_LEVEL_HIGH || type == IRQ_TYPE_EDGE_RISING)
++					wake_lvl |= BIT(hwirq);
++				else
++					wake_lvl &= ~BIT(hwirq);
++
++				iowrite16(wake_lvl, chip->base + PT27_REG_WAKE_LVL);
++				iowrite16(wake_mode, chip->base + PT27_REG_WAKE_MODE);
++			}
++		}
++	}
++
++	if (type & IRQ_TYPE_LEVEL_MASK)
++		irq_set_handler_locked(d, handle_level_irq);
++	else
++		irq_set_handler_locked(d, handle_edge_irq);
++
++	return 0;
++}
++
++static int pt27_irq_set_wake(struct irq_data *d, unsigned int on)
++{
++	struct gpio_chip *gc   = irq_data_get_irq_chip_data(d);
++	struct pt27_gpio *chip = gpiochip_get_data(gc);
++	irq_hw_number_t   hwirq = irqd_to_hwirq(d);
++	unsigned int trig = irqd_get_trigger_type(d);
++	u16     wake_en, wake_lvl, wake_mode;
++
++	if (hwirq >= PT27_WAKE_GPIOS) {
++		dev_dbg(chip->dev, "%s: GPIO%lu does not support wake (max GPIO%u)\n", __func__, hwirq, PT27_WAKE_GPIOS - 1);
++		return -EINVAL;
++	}
++
++	if (on && trig == IRQ_TYPE_NONE)
++		return -EINVAL;
++
++	if (on && trig == IRQ_TYPE_EDGE_BOTH)
++		return -EOPNOTSUPP;
++
++	if (pm_runtime_status_suspended(chip->dev))
++		return -EIO;
++
++	guard(gpio_generic_lock_irqsave)(&chip->gen);
++
++	wake_en   = ioread16(chip->base + PT27_REG_WAKE_EN);
++	wake_lvl  = ioread16(chip->base + PT27_REG_WAKE_LVL);
++	wake_mode = ioread16(chip->base + PT27_REG_WAKE_MODE);
++
++	if (on) {
++		wake_en |= BIT(hwirq);
++		if (trig & IRQ_TYPE_LEVEL_MASK) {
++			wake_mode |= BIT(hwirq);
++			if (trig == IRQ_TYPE_LEVEL_HIGH)
++				wake_lvl |= BIT(hwirq);
++			else
++				wake_lvl &= ~BIT(hwirq);
++		} else {
++			wake_mode &= ~BIT(hwirq);
++			if (trig == IRQ_TYPE_EDGE_RISING)
++				wake_lvl |= BIT(hwirq);
++			else
++				wake_lvl &= ~BIT(hwirq);
++		}
++	} else {
++		wake_en &= ~BIT(hwirq);
++	}
++
++	iowrite16(wake_lvl,  chip->base + PT27_REG_WAKE_LVL);
++	iowrite16(wake_mode, chip->base + PT27_REG_WAKE_MODE);
++	if (on)
++		iowrite16(BIT(hwirq), chip->base + PT27_REG_WAKE_STAT);
++	iowrite16(wake_en,   chip->base + PT27_REG_WAKE_EN);
++	return 0;
++}
++
++static const struct irq_chip pt27_gpio_irq_chip = {
++	.name				= "pt27_gpio",
++	.irq_ack				= pt27_irq_ack,
++	.irq_mask			= pt27_irq_mask,
++	.irq_unmask			= pt27_irq_unmask,
++	.irq_set_type			= pt27_irq_set_type,
++	.irq_set_wake			= pt27_irq_set_wake,
++	.irq_request_resources		= pt27_irq_reqres,
++	.irq_release_resources		= pt27_irq_relres,
++	.irq_bus_lock			= pt27_irq_lock,
++	.irq_bus_sync_unlock		= pt27_irq_unlock,
++	.flags				= IRQCHIP_IMMUTABLE,
++};
++
++static irqreturn_t pt27_gpio_isr(int irq, void *data)
++{
++	struct pt27_gpio *chip = data;
++	irqreturn_t ret = IRQ_NONE;
++	unsigned long pending;
++	unsigned int hwirq;
++
++	do {
++		scoped_guard(gpio_generic_lock_irqsave, &chip->gen) {
++			pending = ioread32(chip->base + PT27_REG_INT_STAT) &
++				  ~ioread32(chip->base + PT27_REG_INT_MASK) &
++				  ioread32(chip->base + PT27_REG_INT_EN) &
++				  PT27_GPIO_MASK;
++		}
++
++		for_each_set_bit(hwirq, &pending, PT27_NUM_GPIOS) {
++			ret = IRQ_HANDLED;
++
++			if (generic_handle_domain_irq(chip->gen.gc.irq.domain, hwirq)) {
++				dev_warn_ratelimited(chip->dev, "unhandled GPIO%u IRQ, masking\n", hwirq);
++
++				guard(gpio_generic_lock_irqsave)(&chip->gen);
++				chip->saved.int_mask |= BIT(hwirq);
++				iowrite32(chip->saved.int_mask, chip->base + PT27_REG_INT_MASK);
++				iowrite32(BIT(hwirq), chip->base + PT27_REG_INT_STAT);
++			}
++		}
++	} while (pending);
++
++	return ret;
++}
++
++static void pt27_hw_clear(void *data)
++{
++	struct pt27_gpio *chip = data;
++
++	iowrite32(0, chip->base + PT27_REG_INT_EN);
++	iowrite32(PT27_GPIO_MASK, chip->base + PT27_REG_INT_MASK);
++	iowrite32(PT27_GPIO_MASK, chip->base + PT27_REG_INT_STAT);
++	iowrite16(0, chip->base + PT27_REG_WAKE_EN);
++	iowrite16(PT27_WAKE_MASK, chip->base + PT27_REG_WAKE_STAT);
++
++	while (atomic_dec_if_positive(&chip->pm_refs) >= 0)
++		pm_runtime_put_autosuspend(chip->dev);
++}
++
++static void pt27_hw_init(struct pt27_gpio *chip)
++{
++	u8 int_ctl;
++
++	int_ctl  = ioread8(chip->base + PT27_REG_INT_CTL);
++	int_ctl |=  PT27_INT_CTL_MODE;
++	int_ctl &= ~PT27_INT_CTL_PAD_EN;
++	iowrite8(int_ctl, chip->base + PT27_REG_INT_CTL);
++
++	pt27_hw_clear(chip);
++}
++
++static int pt27_gpio_probe(struct pci_dev *pdev, const struct pci_device_id *id)
++{
++	struct device *dev = &pdev->dev;
++	struct gpio_generic_chip_config config = { };
++	struct pt27_gpio *chip;
++	struct gpio_chip *gc;
++	struct gpio_irq_chip *girq;
++	int ret;
++
++	chip = devm_kzalloc(dev, sizeof(*chip), GFP_KERNEL);
++	if (!chip)
++		return -ENOMEM;
++
++	chip->dev = dev;
++	pci_set_drvdata(pdev, chip);
++
++	ret = pcim_enable_device(pdev);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to enable PCI device\n");
++
++	chip->base = pcim_iomap_region(pdev, 0, "pt27_gpio");
++	if (IS_ERR(chip->base))
++		return dev_err_probe(dev, PTR_ERR(chip->base), "failed to claim and map BAR0\n");
++
++	pci_set_master(pdev);
++
++	ret = pci_alloc_irq_vectors(pdev, 1, 1, PCI_IRQ_MSI | PCI_IRQ_MSIX);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "failed to allocate MSI/MSI-X vector\n");
++
++	chip->irq = pci_irq_vector(pdev, 0);
++
++	pt27_hw_init(chip);
++	pt27_save_regs(chip);
++
++	ret = devm_add_action_or_reset(dev, pt27_hw_clear, chip);
++	if (ret)
++		return ret;
++
++	config.dev    = dev;
++	config.sz     = 4;
++	config.dat    = chip->base + PT27_REG_IN;
++	config.set    = chip->base + PT27_REG_OUT;
++	config.dirout = chip->base + PT27_REG_DIR;
++	config.flags  = GPIO_GENERIC_READ_OUTPUT_REG_SET;
++
++	ret = gpio_generic_chip_init(&chip->gen, &config);
++	if (ret)
++		return dev_err_probe(dev, ret, "generic chip init failed\n");
++
++	gc = &chip->gen.gc;
++	gc->label     = dev_name(dev);
++	gc->parent    = dev;
++	gc->owner     = THIS_MODULE;
++	gc->base      = -1;
++	gc->ngpio     = PT27_NUM_GPIOS;
++	gc->can_sleep = true;
++	gc->request   = pt27_gpio_request;
++	gc->free      = pt27_gpio_free;
++
++	chip->orig_dir_in  = chip->gen.gc.direction_input;
++	chip->orig_get_dir = chip->gen.gc.get_direction;
++	gc->direction_input  = pt27_dir_in;
++	gc->get_direction = pt27_get_dir;
++
++	girq = &gc->irq;
++	gpio_irq_chip_set_chip(girq, &pt27_gpio_irq_chip);
++	girq->parent_handler = NULL;
++	girq->num_parents    = 0;
++	girq->parents        = NULL;
++	girq->default_type   = IRQ_TYPE_NONE;
++	girq->handler        = handle_bad_irq;
++
++	ret = devm_device_init_wakeup(dev);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to enable wake capability\n");
++
++	dev_pm_set_driver_flags(dev, DPM_FLAG_SMART_SUSPEND);
++
++	pm_runtime_set_autosuspend_delay(dev, PT27_AUTOSUSPEND_DELAY_MS);
++	pm_runtime_use_autosuspend(dev);
++
++	/* Disable GPIO interrupts. */
++	iowrite32(0, chip->base + PT27_REG_INT_EN);
++
++	ret = devm_gpiochip_add_data(dev, gc, chip);
++	if (ret) {
++		dev_err_probe(dev, ret, "failed to register GPIO chip\n");
++		goto err_pm_disable;
++	}
++
++	ret = devm_request_irq(dev, chip->irq, pt27_gpio_isr, IRQF_NO_THREAD, dev_name(dev), chip);
++	if (ret) {
++		dev_err_probe(dev, ret, "failed to request IRQ %d\n", chip->irq);
++		goto err_pm_disable;
++	}
++
++	/* Enable GPIO interrupts. */
++	iowrite32(PT27_GPIO_MASK, chip->base + PT27_REG_INT_EN);
++
++	dev_info(dev,
++		"PT27 GPIO controller: %u GPIOs (%u wake-capable), IRQ=%d (%s)\n",
++		PT27_NUM_GPIOS, PT27_WAKE_GPIOS,
++		chip->irq,
++		pdev->msix_enabled ? "MSI-X" : "MSI");
++
++	pm_runtime_put_noidle(dev);
++	pm_runtime_allow(dev);
++	return 0;
++
++err_pm_disable:
++	pm_runtime_dont_use_autosuspend(dev);
++	return ret;
++}
++
++static void pt27_gpio_remove(struct pci_dev *pdev)
++{
++	struct device *dev = &pdev->dev;
++
++	pm_runtime_forbid(dev);
++	pm_runtime_get_noresume(dev);
++	pm_runtime_dont_use_autosuspend(dev);
++
++}
++
++static int __maybe_unused pt27_gpio_suspend__noirq(struct device *dev)
++{
++	struct pt27_gpio *chip = dev_get_drvdata(dev);
++
++	if (pm_runtime_status_suspended(dev))
++		return 0;
++
++	scoped_guard(gpio_generic_lock_irqsave, &chip->gen) {
++		pt27_save_regs(chip);
++
++		iowrite32(0, chip->base + PT27_REG_INT_EN);
++		iowrite16(0, chip->base + PT27_REG_WAKE_EN);
++		iowrite16(PT27_WAKE_MASK, chip->base + PT27_REG_WAKE_STAT);
++
++		if (device_may_wakeup(dev))
++			iowrite16(chip->saved.wake_en & PT27_WAKE_MASK, chip->base + PT27_REG_WAKE_EN);
++
++		/* Flush posted PCI writes. */
++		ioread16(chip->base + PT27_REG_WAKE_EN);
++	}
++
++	synchronize_irq(chip->irq);
++	return 0;
++}
++
++static int __maybe_unused pt27_gpio_resume__noirq(struct device *dev)
++{
++	struct pt27_gpio *chip = dev_get_drvdata(dev);
++	u16 wake_status;
++
++	if (pm_runtime_status_suspended(dev))
++		return 0;
++
++	scoped_guard(gpio_generic_lock_irqsave, &chip->gen) {
++		wake_status = ioread16(chip->base + PT27_REG_WAKE_STAT) & PT27_WAKE_MASK;
++		if (wake_status)
++			iowrite16(wake_status, chip->base + PT27_REG_WAKE_STAT);
++
++		if (device_may_wakeup(dev))
++			chip->resume_wake_status = wake_status & chip->saved.wake_en;
++
++		pt27_restore_regs(chip);
++	}
++	return 0;
++}
++
++static int __maybe_unused pt27_gpio_resume(struct device *dev)
++{
++	struct pt27_gpio *chip = dev_get_drvdata(dev);
++	unsigned long replay;
++	unsigned int hwirq;
++
++	scoped_guard(gpio_generic_lock_irqsave, &chip->gen) {
++		replay = chip->resume_wake_status;
++		chip->resume_wake_status = 0;
++	}
++
++	if (!replay)
++		return 0;
++
++	pm_wakeup_event(dev, 0);
++
++	for_each_set_bit(hwirq, &replay, PT27_WAKE_GPIOS)
++		generic_handle_domain_irq_safe(chip->gen.gc.irq.domain, hwirq);
++
++	return 0;
++}
++
++static int __maybe_unused pt27_gpio_runtime_suspend(struct device *dev)
++{
++	struct pt27_gpio *chip = dev_get_drvdata(dev);
++
++	scoped_guard(gpio_generic_lock_irqsave, &chip->gen) {
++		pt27_save_regs(chip);
++		iowrite32(0, chip->base + PT27_REG_INT_EN);
++		ioread32(chip->base + PT27_REG_INT_EN);
++	}
++
++	synchronize_irq(chip->irq);
++	return 0;
++}
++
++static int __maybe_unused pt27_gpio_runtime_resume(struct device *dev)
++{
++	struct pt27_gpio *chip = dev_get_drvdata(dev);
++	u16 wake_status;
++
++	wake_status = ioread16(chip->base + PT27_REG_WAKE_STAT) & PT27_WAKE_MASK;
++	if (wake_status)
++		iowrite16(wake_status, chip->base + PT27_REG_WAKE_STAT);
++
++	guard(gpio_generic_lock_irqsave)(&chip->gen);
++		pt27_restore_regs(chip);
++
++	return 0;
++}
++
++static const struct dev_pm_ops pt27_gpio_pm_ops __maybe_unused = {
++	NOIRQ_SYSTEM_SLEEP_PM_OPS(pt27_gpio_suspend__noirq, pt27_gpio_resume__noirq)
++	SYSTEM_SLEEP_PM_OPS(NULL, pt27_gpio_resume)
++	RUNTIME_PM_OPS(pt27_gpio_runtime_suspend, pt27_gpio_runtime_resume, NULL)
++};
++
++#define PCI_DEVICE_ID_PT27	0x444b
++
++static const struct pci_device_id pt27_gpio_pci_ids[] = {
++	{ PCI_DEVICE(PCI_VENDOR_ID_AMD, PCI_DEVICE_ID_PT27) },
++	{ }
++};
++MODULE_DEVICE_TABLE(pci, pt27_gpio_pci_ids);
++
++static struct pci_driver pt27_gpio_pci_driver = {
++	.name     = "ptpci-gpio",
++	.id_table = pt27_gpio_pci_ids,
++	.probe    = pt27_gpio_probe,
++	.remove   = pt27_gpio_remove,
++	.driver   = {
++		.pm = pm_ptr(&pt27_gpio_pm_ops),
++	},
++};
++
++module_pci_driver(pt27_gpio_pci_driver);
++
++MODULE_AUTHOR("Chloe Chen <chloe_chen@asmedia.com.tw>");
++MODULE_AUTHOR("YD Tseng <yd_tseng@asmedia.com.tw>");
++MODULE_DESCRIPTION("AMD Promontory PCI GPIO Driver");
++MODULE_LICENSE("GPL");
+--
+2.48.1
+
