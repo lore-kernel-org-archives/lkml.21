@@ -1,79 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.50
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798661798;
-	b=Jzv1olIrRHLBBt67JTdr3UfQQ0wqlVxDymqgfgYn2fdhotJuGCrPBCcFppKtkEJ28wQV
-	 XMnrpeZaRKNZvRa+7gLlGCyfdwhs3X3HaNIiNwpeo28gYdTeahHwpyTyF8tLRbvAHUvfA
-	 9ffA0weXyu8Z439ExXCkPHtTnh4RjhMSk6hZN5oPzG33tt24YHrsaVJcudD8mcUUkTqQl
-	 F7QNTkmNR2xXKa0FS2QG/SOXD5F4SjkTsnfVhz4Vqtit2Y+a441YPekQ3hPvVR7jcz5rj
-	 KcHRsIC7sC+qn/sdhMnBJSs98zTIc/N5lZUlY7CFb4cdPBMlaDp9ButXIjTquRc7Mrw==
+	t=1798661929;
+	b=Hw5/G0BXUynK1bJjwFOZS/fqrAteO0K2vBVyVuVFJMU9F8P4vKVobaQLZgDFk2kFQy+v
+	 +W1uO8pCuYdTnI1/XOJviGYjI2HQQqwst3lOn3ykFBPt360fZlfzn1kwEBNmSojiVFZ/0
+	 rKPATI9qCGjU8nx24ejJDkbVie9xk0JPIJnfMs11C1tmRlRosLlCe4y8KZQx/HlQkW3Fb
+	 N5hIlreuc5NNi02WwEeN+kEZUnrPJ9NWrpwkzayAZnAvtLuJJQHDqMODJ733OtAJnktVy
+	 aG/Bl5GJN7muB4S1NLUu5wAFe7aEKwnMNeLtSBTbOMJo1aAoAD+oVWSqKMXvId1V+vA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798661798;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5I4V09wVRu4qi0A3yN/JQ2sPUDNwXfwRbcf7t7zXiZA=;
-	b=V4OWKku2M1OQJI1hM9BaYb+6atAd7A3J/3BwspbM/gHE7l41DOoAOPi03o70S66REC3P
-	 WNmQuhx8gwStAXblyTRICBEFSIvv7EYGda8OChpScZAO4tYlF9ctxI1UBp8OB+9BEctuY
-	 99tbPFeJKKdtvGwsH55+rv52oY1oOCymMuYmZ1biYsRNSD9PGNKdH178LGS6aSaWjk+Ec
-	 KYMF1ZihWXwtUb9zMc/PQ+KWdqqcqCIoJm7OhmXsVwF0/vRE6zOdXsqxh7vvf66xe1W+l
-	 za0OkWhzpewKJ6uv2JFfn517irvwwMvBWczRdPD2Ww+6wPdkdOJHaueISoKQBcXz3tQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798661929;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=hGimBQC3szVCz1qWfdMrSbmELREjwWlvTvBy1HWTu1g=;
+	b=b0oZ5Fdcluns4WzYsiaQZaLHrciBrebjkQiADt+mxusvZ6zL0APJGM+BIuzRosaJXcv6
+	 e82gImxgzDQiXKFn2NlPC37lyOSeJEFaNMInpgxKhBURo8wqEILI4E2aB19hSekRTh74B
+	 CNi65EhM/CPSItVgA5Oqvy2nKIa+8gfvCJBbEzoarbNhxLaib+F6lVHxxEniA6ypKXm0o
+	 uDwmDd3aU+497Kk8bAq/VEOt+iU+L8w7KcA5UiLXkpOaVj0pVzY/5Qfa5YifnsgU291O/
+	 gKDpLHJaxY7t3yRp7tbLp1doURH3Y4xo1BbVcAYuUX7cumb5KxP/omazLBRyXsQWNBg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A4YG0vXT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61F03606A69B;
-	Wed, 30 Dec 2026 20:16:38 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A4YG0vXT
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798661797;
-	b=ZMGWJ9WKKtyGhrOFSlTbR7+R6BjThcL6js6CWBSkcXgSeqqXVdkriq+RVdq0ea+4oVIX
-	 tHEwNrp9zkT7kdUemw4TFQRCIZ1BlL0YRx27E29B3qDtpNIQMgHlHWKxndUw/VLv6+uyt
-	 7WyP4Juyq3AxGRhtm6LNjBR9+jkeqT689x+Ub6SifwpCVeJ/uNy+DjpKQ8VVN8Eu8CRcP
-	 84OjoYUrgTeFb+I5zaf2/ObVbUaPHPchhzmQykBvjm90bQQGL4UaVcBmuhNDxUB4K8eZR
-	 YI63GzVS+EHgLb4rt5bYHYEwojlztiuOeuIlqu3/jR35xQXHkq+nPSKc+3U6whAPBsQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798661797;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5I4V09wVRu4qi0A3yN/JQ2sPUDNwXfwRbcf7t7zXiZA=;
-	b=JvN0vTWbtqwb36QQxGnpI+DHtnJZtL8lHJeIOXyOU87OIfzJByavUdAHAcQV2JoimhYa
-	 WR52nUgGZQQOdqufM0k6+OcQs3t8gEbz+JUUJvWbhnpbxLBgujc4HXWYxIpN30wZ9G1Xn
-	 44QE1CHIM31EORQxuOWvVF4vPFbNOgnxhlkHNmVVs3dZrq5d0badmuYMRdGxdhIwMi4S8
-	 wVOwFQRUBe8pUxIhYUoo6cb7BTv5V0DoUjsz9mbPkXMl7ylLKF2gOpuEqfrgKq59w0gP3
-	 gZMChcyCQP+FdMH135iO+vvNAeQkxgJ5zd0cMTjAA8DQaXM9eryQg4uriDScJt2jX1A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bu9Aq+Wh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.50
+Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com [209.85.210.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EE3D51F000DE;
-	Wed, 30 Dec 2026 20:16:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798661797;
-	bh=5I4V09wVRu4qi0A3yN/JQ2sPUDNwXfwRbcf7t7zXiZA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=A4YG0vXTh/k1lljl+apILmn4ml9c7keodeyMukbHJjR5cUVJJ3DlygVRbKlc1SjQF
-	 /KPzr/a6oPItJECSrcipHWABgCPbHysMEc0H0Fazc6tR/IZzCAxomNeCFtFD8IVPv0
-	 m80uzPsd/aqmMMTVcBtbbcqc7gcO8TqzCxKgvwpUTu0Sl6mTYrC6G+xACYqbOGQEIC
-	 ZbAmjgiFC+xs/SfpvL6NMMmAzMv1+19NwLYobl7RtLaXPBfZPZ7z8y44EUKnaolAgO
-	 dyww4m3DSopfJcjM6da9BvBaFEaXn39Wfip49mGrCCDUJ2ZvZVCzN57FjiLQurQJ+Q
-	 2fScU2FmsNJpA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7891F58C60;
-	Wed, 30 Dec 2026 20:16:36 +0000 (UTC)
-From: Harpreet Saini via B4 Relay <devnull+sainiharpreet29.yahoo.com@kernel.org>
-Date: Wed, 30 Dec 2026 15:16:17 -0500
-Subject: [PATCH v8 2/2] input: misc: Add PixArt PAJ7620 gesture sensor
- driver
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A48606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 20:18:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78A48606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bu9Aq+Wh
+Received: by mail-ot1-f50.google.com with SMTP id 46e09a7af769-866530caba5so5217016a34.1
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 12:18:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798661928; cv=none;
+        d=google.com; s=arc-20260327;
+        b=dpEouuxqhZzWaDwlFbirgpIX9EqRinumJ8rEXhUem65REAGWzd977lPidZj++UPEXb
+         vdpMYBbUmdElp+gE2OmUqvZvuFx/noJ9x9fswim4PLEHouj+v5o0yGCWvYj6zM83htMu
+         kwnlKjtBMUbG638pZ3W3ULHVpkLP7LZOU2QyeRTSXnHM4rEyvLMcJFqs7n/ZfOFTzF05
+         sU9EpXhTlKfqKrZJbQlPG8Jac4zFBKl1ydQsLo3YNhRlI9NSjacSGEAi7RzN5GKzB37l
+         qaKS+eVKz2AuVu7Uq5R5q6JPv8Lwcwx7kQk/VoUY6Lf5W4zrq/zhhPeeEsWpfgmxFO39
+         62LQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=hGimBQC3szVCz1qWfdMrSbmELREjwWlvTvBy1HWTu1g=;
+        fh=GALLMrPjtDjmg6R1CCEeAi+g1Cx85+B9rF2Sp4qlhqM=;
+        b=GdPoX1GrGw+Q9kTsCldPw0PPlVXdqk2NyQ+0BBXhlT4pxeIyX1TlqTd8VJZMakX6jl
+         N5Vp3XzHGDlsJSh4llymsYlRtGMZsQ4di1NNC+utYa3MsI9Yyb8jopOiT4mYFxiSWCGr
+         tY6gwOj8cPn3uQ2t3YnIrrwV4XvCpNEV1HwQwIofgOGIHwUPX7jWKB5G3xaITBKI9f5z
+         unDa+vMQdr3b5GgxkC2d7FID21IQYY4EJhy9faEGJC5LaCKqBTXkyLAxipWbyB2PlyBJ
+         vLPaad0Xo1A/oOiEmB2T640ceLTmuqU/cFbTvl9KMUp3fN568FRmPcZ1In3JXmfTdCQY
+         Ya6w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798661928; x=1799266728; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hGimBQC3szVCz1qWfdMrSbmELREjwWlvTvBy1HWTu1g=;
+        b=bu9Aq+WhSxFXR4D04x/Lyermpdz5ArdLWSeV9jS5F7RgYnf0xRx6pEbQvU0rEKIil0
+         k6e4AtN++tL2htlThx4TTpCy6T9xN6hJp6PfaWfEaXNur70qH7X2T9z0MAahbFcE33mH
+         IGlp3Sc8SreOSImjnGbuCpq2kyo6tRefq7g/4JaYXliAw9MtZvRBvson9lqPwp6hOrk9
+         NwKdynkWF8m+YyBJJ6ehBtCDBpYi/XYtTWSNjDx+IqwbLRGBa9oa75htqad9DE1Eyi8I
+         8V2M59cdgqQZh2d4KCHPSVmPWoxl+Dew56AeaUKG3VdLwFZrsYi+669Bf6Q63HI5CbQs
+         oOJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798661928; x=1799266728;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=hGimBQC3szVCz1qWfdMrSbmELREjwWlvTvBy1HWTu1g=;
+        b=EdMo4zLsex7aTH8BkZIPb/JS7E3cfqjyKmJaRma9RgZTcwXHLqpg7mDCm+M5ysY2Sz
+         mL2gqGzI7IRKRFljHOYLsr+vaB1mwpejNpu3gqAbvZxMGHp3EclmqsdNlEAy+ALpR8IQ
+         KioksBpf9mSu3syqjqE+nYng5Xtdw0R1IeQHtusYsNratcAfIv1MUHlsFFxXhHax6t31
+         45cl1WTPMS+OpKuD2CIezdlOys1+yW0RynRfCKIsvcRQPMISuskWODAP2Von1UDDRHb6
+         SsKCg658bDctvgKbNmXH7A9EOcRjMVYcw/Tora3xwH137vOh6bV/oxu8f3eXGlIpOUKE
+         ssaQ==
+X-Gm-Message-State: AB4q+uGYLsKpnaQLiuQptH1ASO4o+UhS09eAHtusZHHBAdVnDRELXBfn
+	wnPmn1Tx88a3wTy1w9FYoar490zTXjfqqCxfhRnDVisCQ0G82yloiR4q4DyKBTJjmwgCFJ34J+i
+	/CYf/6rA2YtWJxUOl3SlhyalkytzydV8=
+X-Gm-Gg: AZFdTZdA0zOqZdVC2b9PUU5HH1QQNSfQtIgk9Kv7HPKIRntz1NznV0oQIpj/CxDbiS4
+	aPsurmlQQ6UKJNR/wIG91RvBGNWxxveSnf+hB6oNS5SRXnuKfJbQ2L5sJYs1/oNIWwWRXeKsWMS
+	E1HMRWpJA+bThVAkFsFJqJEEugy4KEdQNw58SXWMBfvdUQ7pGKDKvWE1UR8IfDVhdoHIXwf9uJ1
+	3i/ENO9mTajgEOHKpFGP3YgzBJpKjkSpzoxfLAvEr6LhPcnc5gBGlTbs3xiCYyDVJRW2WUz8meS
+	fe+pTeC6lpPqhNy3MnH/f5iWYRs6ZY3BEahqVQBRRB46k3Qj70M9fADy2kYBTmqoci4QlC77gfK
+	8lMS5NhF9wj2b2VU7q2ZdkiCv8jRNPYS3uhr3b20C5x4j2MzYHiH+2EjPAl++f/7mNPasPgOm4s
+	TIoGiYc+Qg3qyAeYlcIg==
+X-Received: by 2002:a05:6820:907:b0:740:3e63:3629 with SMTP id
+ 006d021491bc7-7403e633ce3mr18874013eaf.5.1798661928426; Wed, 30 Dec 2026
+ 12:18:48 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,466 +100,195 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-paj7620-v8-2-49d10781b37f@yahoo.com>
-References: <20261230-paj7620-v8-0-49d10781b37f@yahoo.com>
-In-Reply-To: <20261230-paj7620-v8-0-49d10781b37f@yahoo.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Harpreet Saini <sainiharpreet29@yahoo.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798661795; l=13206;
- i=sainiharpreet29@yahoo.com; s=20260427; h=from:subject:message-id;
- bh=a2atVrO2SLH8YaKpV6oFf4GkX/l4lNZs3eVKZpMMkzQ=;
- b=4jKyo7sa2ZR6grcns2Bebm+pRFX+XMHc1hVl5OoHVJOL916ZpQW2kcKeoMeRS/YiP1ZOFQiOK
- et6/tp6HQdXBAWfGzGW0qcO7zwWiEUIg6pbvdJdPww9fFz2xd7PZTgC
-X-Developer-Key: i=sainiharpreet29@yahoo.com; a=ed25519;
- pk=xht+vKyGRLShWSTBYoH2qBaDzKUL90zr77TVwj1ra9s=
-X-Endpoint-Received: by B4 Relay for sainiharpreet29@yahoo.com/20260427
- with auth_id=754
-X-Original-From: Harpreet Saini <sainiharpreet29@yahoo.com>
-Reply-To: sainiharpreet29@yahoo.com
-Content-Transfer-Encoding: 7bit
+From: Jassi Brar <jassisinghbrar@gmail.com>
+Date: Wed, 30 Dec 2026 15:18:37 -0500
+X-Gm-Features: Aa3M54r4cwMwpC8hf2IQDQPk4ylQLRFf_cmQjUJY6U42UM49ce3lygCTt4nPnh0
+Message-ID: <CABb+yY1t0BJa9OHo767XM3gegKfR9y6dj4jtcrZmHwt5_Lk64w@mail.gmail.com>
+Subject: [GIT PULL] Mailbox changes for v7.5
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
+	linux-arm-kernel <linux-arm-kernel@lists.infradead.org>
+Content-Type: text/plain; charset="UTF-8"
 
-From: Harpreet Saini <sainiharpreet29@yahoo.com>
+Hi Linus,
 
-This driver adds support for the PixArt PAJ7620 gesture sensor.
-It implements hand gesture recognition (up, down, left, right,
-etc.) and reports them as standard input key events. The driver
-powers down the sensor when closed and supports system sleep PM.
+The following changes since commit 0c2bc7e77f8a46125d6da37a048612fe7dd4be24:
 
-Signed-off-by: Harpreet Saini <sainiharpreet29@yahoo.com>
----
- drivers/input/misc/Kconfig   |  12 ++
- drivers/input/misc/Makefile  |   1 +
- drivers/input/misc/paj7620.c | 380 +++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 393 insertions(+)
+  Linux 7.4-rc7 (2026-12-13 14:02:06 -0800)
 
-diff --git a/drivers/input/misc/Kconfig b/drivers/input/misc/Kconfig
-index b108776ae09e..7f8cb96ad73c 100644
---- a/drivers/input/misc/Kconfig
-+++ b/drivers/input/misc/Kconfig
-@@ -453,6 +453,18 @@ config INPUT_KXTJ9
- 	  To compile this driver as a module, choose M here: the module will
- 	  be called kxtj9.
- 
-+config INPUT_PAJ7620
-+	tristate "PixArt PAJ7620 Gesture Sensor"
-+	depends on I2C
-+	select REGMAP_I2C
-+	help
-+	  Say Y here if you want to support the PixArt PAJ7620 gesture
-+	  sensor. This sensor supports 9 hand gestures and communicates
-+	  over the I2C bus.
-+
-+	  To compile this driver as a module, choose M here: the
-+	  module will be called paj7620.
-+
- config INPUT_POWERMATE
- 	tristate "Griffin PowerMate and Contour Jog support"
- 	depends on USB_ARCH_HAS_HCD
-diff --git a/drivers/input/misc/Makefile b/drivers/input/misc/Makefile
-index 46aadeaba67b..78f23c0efb14 100644
---- a/drivers/input/misc/Makefile
-+++ b/drivers/input/misc/Makefile
-@@ -60,6 +60,7 @@ obj-$(CONFIG_INPUT_MAX8925_ONKEY)	+= max8925_onkey.o
- obj-$(CONFIG_INPUT_MAX8997_HAPTIC)	+= max8997_haptic.o
- obj-$(CONFIG_INPUT_MC13783_PWRBUTTON)	+= mc13783-pwrbutton.o
- obj-$(CONFIG_INPUT_MMA8450)		+= mma8450.o
-+obj-$(CONFIG_INPUT_PAJ7620)		+= paj7620.o
- obj-$(CONFIG_INPUT_PALMAS_PWRBUTTON)	+= palmas-pwrbutton.o
- obj-$(CONFIG_INPUT_PCF8574)		+= pcf8574_keypad.o
- obj-$(CONFIG_INPUT_PCSPKR)		+= pcspkr.o
-diff --git a/drivers/input/misc/paj7620.c b/drivers/input/misc/paj7620.c
-new file mode 100644
-index 000000000000..d11e6c034b75
---- /dev/null
-+++ b/drivers/input/misc/paj7620.c
-@@ -0,0 +1,380 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * PixArt PAJ7620 Gesture Sensor - Input driver
-+ *
-+ * Copyright (C) 2026 Harpreet Saini <sainiharpreet29@yahoo.com>
-+ */
-+
-+#include <linux/delay.h>
-+#include <linux/i2c.h>
-+#include <linux/input.h>
-+#include <linux/interrupt.h>
-+#include <linux/module.h>
-+#include <linux/pm.h>
-+#include <linux/regmap.h>
-+#include <linux/regulator/consumer.h>
-+
-+/* Registers */
-+#define PAJ7620_REG_PART_ID_L		0x00
-+#define PAJ7620_REG_PART_ID_H		0x01
-+#define PAJ7620_PART_ID			0x7620
-+#define PAJ7620_REG_GES_RESULT1		0x43
-+#define PAJ7620_REG_GES_RESULT2		0x44
-+#define PAJ7620_REG_SLEEP_BANK0		0x65
-+#define PAJ7620_REG_SLEEP_BANK1		0x05
-+#define PAJ7620_REG_BANK_SEL		0xEF
-+
-+#define PAJ_MAX_GESTURES		9
-+
-+struct paj7620_data {
-+	struct i2c_client *client;
-+	struct regmap *regmap;
-+	struct input_dev *idev;
-+	struct regulator_bulk_data supplies[3];
-+	u32 keymap[PAJ_MAX_GESTURES];
-+};
-+
-+static const u32 paj7620_default_keymap[PAJ_MAX_GESTURES] = {
-+	KEY_UP,
-+	KEY_DOWN,
-+	KEY_LEFT,
-+	KEY_RIGHT,
-+	KEY_ENTER,
-+	KEY_BACK,
-+	KEY_NEXT,
-+	KEY_PREVIOUS,
-+	KEY_MENU,
-+};
-+
-+/*
-+ * Undocumented register sequences required to initialize the sensor's
-+ * internal DSP and gesture engine, derived from vendor reference code.
-+ */
-+static const struct reg_sequence init_register[] = {
-+	{ 0xEF, 0x00 }, { 0x37, 0x07 }, { 0x38, 0x17 }, { 0x39, 0x06 },
-+	{ 0x41, 0x00 }, { 0x42, 0x00 }, { 0x46, 0x2D }, { 0x47, 0x0F },
-+	{ 0x48, 0x3C }, { 0x49, 0x00 }, { 0x4A, 0x1E }, { 0x4C, 0x20 },
-+	{ 0x51, 0x10 }, { 0x5E, 0x10 }, { 0x60, 0x27 }, { 0x80, 0x42 },
-+	{ 0x81, 0x44 }, { 0x82, 0x04 }, { 0x8B, 0x01 }, { 0x90, 0x06 },
-+	{ 0x95, 0x0A }, { 0x96, 0x0C }, { 0x97, 0x05 }, { 0x9A, 0x14 },
-+	{ 0x9C, 0x3F }, { 0xA5, 0x19 }, { 0xCC, 0x19 }, { 0xCD, 0x0B },
-+	{ 0xCE, 0x13 }, { 0xCF, 0x64 }, { 0xD0, 0x21 }, { 0xEF, 0x01 },
-+	{ 0x02, 0x0F }, { 0x03, 0x10 }, { 0x04, 0x02 }, { 0x25, 0x01 },
-+	{ 0x27, 0x39 }, { 0x28, 0x7F }, { 0x29, 0x08 }, { 0x3E, 0xFF },
-+	{ 0x5E, 0x3D }, { 0x65, 0x96 }, { 0x67, 0x97 }, { 0x69, 0xCD },
-+	{ 0x6A, 0x01 }, { 0x6D, 0x2C }, { 0x6E, 0x01 }, { 0x72, 0x01 },
-+	{ 0x73, 0x35 }, { 0x74, 0x00 }, { 0x77, 0x01 },
-+};
-+
-+static const struct reg_sequence init_gesture_array[] = {
-+	{ 0xEF, 0x00 }, { 0x41, 0x00 }, { 0x42, 0x00 },
-+	{ 0x48, 0x3C }, { 0x49, 0x00 }, { 0x51, 0x10 }, { 0x83, 0x20 },
-+	{ 0x9F, 0xF9 }, { 0xEF, 0x01 }, { 0x01, 0x1E }, { 0x02, 0x0F },
-+	{ 0x03, 0x10 }, { 0x04, 0x02 }, { 0x41, 0x40 }, { 0x43, 0x30 },
-+	{ 0x65, 0x96 }, { 0x66, 0x00 }, { 0x67, 0x97 }, { 0x68, 0x01 },
-+	{ 0x69, 0xCD }, { 0x6A, 0x01 }, { 0x6B, 0xB0 }, { 0x6C, 0x04 },
-+	{ 0x6D, 0x2C }, { 0x6E, 0x01 }, { 0x74, 0x00 }, { 0xEF, 0x00 },
-+	{ 0x41, 0xFF }, { 0x42, 0x01 },
-+};
-+
-+static const struct reg_sequence paj7620_suspend_regs[] = {
-+	{ PAJ7620_REG_BANK_SEL, 0x00 },
-+	{ PAJ7620_REG_SLEEP_BANK0, 0x01 },
-+	{ PAJ7620_REG_BANK_SEL, 0x01 },
-+	{ PAJ7620_REG_SLEEP_BANK1, 0x01 },
-+};
-+
-+static void paj7620_report_keys(struct paj7620_data *data, unsigned int gesture)
-+{
-+	int i;
-+
-+	for (i = 0; i < PAJ_MAX_GESTURES; i++) {
-+		if (gesture & BIT(i)) {
-+			unsigned int key = data->keymap[i];
-+
-+			input_report_key(data->idev, key, 1);
-+			input_sync(data->idev);
-+			input_report_key(data->idev, key, 0);
-+			input_sync(data->idev);
-+		}
-+	}
-+}
-+
-+static irqreturn_t paj7620_irq_thread(int irq, void *ptr)
-+{
-+	struct paj7620_data *data = ptr;
-+	unsigned int g1, g2;
-+	int error;
-+
-+	error = regmap_write(data->regmap, PAJ7620_REG_BANK_SEL, 0x00);
-+	if (error)
-+		return IRQ_NONE;
-+
-+	error = regmap_read(data->regmap, PAJ7620_REG_GES_RESULT1, &g1);
-+	if (error)
-+		return IRQ_NONE;
-+
-+	error = regmap_read(data->regmap, PAJ7620_REG_GES_RESULT2, &g2);
-+	if (error)
-+		return IRQ_NONE;
-+
-+	if (g1 || g2)
-+		paj7620_report_keys(data, (g2 << 8) | g1);
-+
-+	return IRQ_HANDLED;
-+}
-+
-+static int paj7620_wake_and_check_id(struct paj7620_data *data)
-+{
-+	unsigned int id_l, id_h;
-+	u16 part_id;
-+	int error;
-+
-+	/* Stabilization delay after enabling regulators */
-+	usleep_range(1000, 2000);
-+
-+	/* Select Bank 0 and clear sleep registers in case supplies stayed on */
-+	error = regmap_write(data->regmap, PAJ7620_REG_BANK_SEL, 0x01);
-+	if (!error)
-+		regmap_write(data->regmap, PAJ7620_REG_SLEEP_BANK1, 0x00);
-+
-+	error = regmap_write(data->regmap, PAJ7620_REG_BANK_SEL, 0x00);
-+	if (error)
-+		return error;
-+
-+	regmap_write(data->regmap, PAJ7620_REG_SLEEP_BANK0, 0x00);
-+
-+	error = regmap_read_poll_timeout(data->regmap, PAJ7620_REG_PART_ID_L,
-+					 id_l, id_l == (PAJ7620_PART_ID & 0xff),
-+					 1000, 15000);
-+	if (error) {
-+		dev_err(&data->client->dev, "Sensor wake-up failed (%d)\n", error);
-+		return error;
-+	}
-+
-+	error = regmap_read(data->regmap, PAJ7620_REG_PART_ID_H, &id_h);
-+	if (error)
-+		return error;
-+
-+	part_id = (id_h << 8) | id_l;
-+	if (part_id != PAJ7620_PART_ID) {
-+		dev_err(&data->client->dev,
-+			"Unexpected part ID: 0x%04x\n", part_id);
-+		return -ENODEV;
-+	}
-+
-+	return 0;
-+}
-+
-+static int paj7620_power_on(struct paj7620_data *data)
-+{
-+	unsigned int dummy;
-+	int error;
-+
-+	error = regulator_bulk_enable(ARRAY_SIZE(data->supplies), data->supplies);
-+	if (error)
-+		return error;
-+
-+	error = paj7620_wake_and_check_id(data);
-+	if (error)
-+		goto err_disable_regulators;
-+
-+	error = regmap_multi_reg_write(data->regmap, init_register,
-+				       ARRAY_SIZE(init_register));
-+	if (error) {
-+		dev_err(&data->client->dev,
-+			"Init register write failed (%d)\n", error);
-+		goto err_disable_regulators;
-+	}
-+
-+	error = regmap_multi_reg_write(data->regmap, init_gesture_array,
-+				       ARRAY_SIZE(init_gesture_array));
-+	if (error) {
-+		dev_err(&data->client->dev,
-+			"Gesture register write failed (%d)\n", error);
-+		goto err_disable_regulators;
-+	}
-+
-+	/* Clear any stale latched gesture flags so edge-triggered IRQs fire */
-+	regmap_read(data->regmap, PAJ7620_REG_GES_RESULT1, &dummy);
-+	regmap_read(data->regmap, PAJ7620_REG_GES_RESULT2, &dummy);
-+
-+	return 0;
-+
-+err_disable_regulators:
-+	regulator_bulk_disable(ARRAY_SIZE(data->supplies), data->supplies);
-+	return error;
-+}
-+
-+static void paj7620_power_off(struct paj7620_data *data)
-+{
-+	int error;
-+
-+	error = regmap_multi_reg_write(data->regmap, paj7620_suspend_regs,
-+				       ARRAY_SIZE(paj7620_suspend_regs));
-+	if (error)
-+		dev_warn(&data->client->dev,
-+			 "Failed to write suspend registers (%d)\n", error);
-+
-+	regulator_bulk_disable(ARRAY_SIZE(data->supplies), data->supplies);
-+}
-+
-+static int paj7620_input_open(struct input_dev *idev)
-+{
-+	struct paj7620_data *data = input_get_drvdata(idev);
-+	int error;
-+
-+	error = paj7620_power_on(data);
-+	if (error)
-+		return error;
-+
-+	enable_irq(data->client->irq);
-+
-+	return 0;
-+}
-+
-+static void paj7620_input_close(struct input_dev *idev)
-+{
-+	struct paj7620_data *data = input_get_drvdata(idev);
-+
-+	disable_irq(data->client->irq);
-+	paj7620_power_off(data);
-+}
-+
-+static int paj7620_suspend(struct device *dev)
-+{
-+	struct paj7620_data *data = dev_get_drvdata(dev);
-+	struct input_dev *idev = data->idev;
-+
-+	guard(mutex)(&idev->mutex);
-+
-+	if (input_device_enabled(idev)) {
-+		disable_irq(data->client->irq);
-+		paj7620_power_off(data);
-+	}
-+
-+	return 0;
-+}
-+
-+static int paj7620_resume(struct device *dev)
-+{
-+	struct paj7620_data *data = dev_get_drvdata(dev);
-+	struct input_dev *idev = data->idev;
-+	int error;
-+
-+	guard(mutex)(&idev->mutex);
-+
-+	if (input_device_enabled(idev)) {
-+		error = paj7620_power_on(data);
-+		if (error)
-+			return error;
-+
-+		enable_irq(data->client->irq);
-+	}
-+
-+	return 0;
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(paj7620_pm_ops, paj7620_suspend, paj7620_resume);
-+
-+static const struct regmap_config paj7620_reg_config = {
-+	.reg_bits = 8,
-+	.val_bits = 8,
-+	.max_register = 0xEF,
-+};
-+
-+static int paj7620_probe(struct i2c_client *client)
-+{
-+	struct paj7620_data *data;
-+	int error, i;
-+
-+	if (client->irq <= 0)
-+		return dev_err_probe(&client->dev, -EINVAL, "Missing IRQ\n");
-+
-+	data = devm_kzalloc(&client->dev, sizeof(*data), GFP_KERNEL);
-+	if (!data)
-+		return -ENOMEM;
-+
-+	data->client = client;
-+	i2c_set_clientdata(client, data);
-+
-+	data->supplies[0].supply = "vdd";
-+	data->supplies[1].supply = "vbus";
-+	data->supplies[2].supply = "vled";
-+
-+	error = devm_regulator_bulk_get(&client->dev, ARRAY_SIZE(data->supplies),
-+					data->supplies);
-+	if (error)
-+		return dev_err_probe(&client->dev, error, "Failed to get regulators\n");
-+
-+	error = device_property_read_u32_array(&client->dev, "linux,keycodes",
-+					       data->keymap, ARRAY_SIZE(data->keymap));
-+	if (error == -EINVAL)
-+		memcpy(data->keymap, paj7620_default_keymap, sizeof(data->keymap));
-+	else if (error)
-+		return dev_err_probe(&client->dev, error, "Invalid linux,keycodes\n");
-+
-+	data->regmap = devm_regmap_init_i2c(client, &paj7620_reg_config);
-+	if (IS_ERR(data->regmap))
-+		return PTR_ERR(data->regmap);
-+
-+	/* Power on briefly to verify the 16-bit part ID, then power down */
-+	error = regulator_bulk_enable(ARRAY_SIZE(data->supplies), data->supplies);
-+	if (error)
-+		return dev_err_probe(&client->dev, error, "Failed to enable regulators\n");
-+
-+	error = paj7620_wake_and_check_id(data);
-+	regulator_bulk_disable(ARRAY_SIZE(data->supplies), data->supplies);
-+	if (error)
-+		return dev_err_probe(&client->dev, error, "Failed to detect sensor\n");
-+
-+	data->idev = devm_input_allocate_device(&client->dev);
-+	if (!data->idev)
-+		return -ENOMEM;
-+
-+	data->idev->name = "PAJ7620 Gesture Sensor";
-+	data->idev->id.bustype = BUS_I2C;
-+	data->idev->open = paj7620_input_open;
-+	data->idev->close = paj7620_input_close;
-+	data->idev->keycode = data->keymap;
-+	data->idev->keycodemax = ARRAY_SIZE(data->keymap);
-+	data->idev->keycodesize = sizeof(u32);
-+
-+	for (i = 0; i < ARRAY_SIZE(data->keymap); i++)
-+		input_set_capability(data->idev, EV_KEY, data->keymap[i]);
-+
-+	input_set_drvdata(data->idev, data);
-+
-+	error = devm_request_threaded_irq(&client->dev, client->irq,
-+					  NULL, paj7620_irq_thread,
-+					  IRQF_ONESHOT | IRQF_NO_AUTOEN,
-+					  "paj7620", data);
-+	if (error)
-+		return dev_err_probe(&client->dev, error, "Failed to request IRQ\n");
-+
-+	error = input_register_device(data->idev);
-+	if (error)
-+		return error;
-+
-+	return 0;
-+}
-+
-+static const struct of_device_id paj7620_of_match[] = {
-+	{ .compatible = "pixart,paj7620" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, paj7620_of_match);
-+
-+static struct i2c_driver paj7620_driver = {
-+	.driver = {
-+		.name = "paj7620",
-+		.of_match_table = paj7620_of_match,
-+		.pm = pm_sleep_ptr(&paj7620_pm_ops),
-+	},
-+	.probe = paj7620_probe,
-+};
-+module_i2c_driver(paj7620_driver);
-+
-+MODULE_LICENSE("GPL");
-+MODULE_AUTHOR("Harpreet Saini <sainiharpreet29@yahoo.com>");
-+MODULE_DESCRIPTION("PAJ7620 Gesture Input Driver");
+are available in the Git repository at:
 
--- 
-2.43.0
+  git://git.kernel.org/pub/scm/linux/kernel/git/jassibrar/mailbox.git
+tags/mailbox-v7.5
 
+for you to fetch changes up to 378d1cd62e071d086eec9aa9a0a480d432861fcd:
 
+  mailbox: marvell-mhu: add Marvell MHU driver (2026-12-20 13:02:54 -0500)
+
+----------------------------------------------------------------
+mailbox: updates for v7.5
+
+- core: add and document direct synchronous transmit API, allow
+   #mbox-cells = <0> without custom xlate, match mailboxes by fwnode,
+   serialize mbox_free_channel() against double shutdown, only reset
+   txdone_method to POLL when supported, and downgrade missing mboxes
+   property log to debug
+- amd: add PL Mailbox soft IP controller driver and DT bindings
+- apple: add DockChannel FIFO controller driver and DT bindings
+- arm-mhu: initialize channel registers before controller registration in
+   doorbell, and fail mhuv3 frame init if devres cleanup registration fails
+- bcm: fix potential use-after-free during removal in bcm-flexrm and bcm-pdc
+- google: add Laguna MailBox Array (goog-mba) driver and DT bindings
+- marvell: add MHU driver and DT bindings for OcteonTx/OcteonTx2
+- mtk-cmdq: wait for GCE to execute chained jump before completing tasks and
+   apply mminfra_offset to error resume address
+- pcc: complete transfer with -EIO on platform error and release probe
+   resources on failure
+- qcom: remove IPCC IRQ domain via devm to avoid ISR use-after-free, skip
+   of_node_put() on phandle parse failure in IPCC, select REGMAP_MMIO for
+   APCS IPC, and add MSM8952 APCS and Camano IPCC bindings
+- riscv: convert SBI MPXY to direct synchronous transmit and validate shmem
+   bounds in message send helpers
+- sun6i-msgbox: switch to devm for clock and controller registration and
+   synchronize IRQ during channel shutdown
+- ti-msgmgr: return -EIO on queue error in ti_msgmgr_send_data() and use
+   unsigned IDs in ti_msgmgr_of_xlate()
+- zynqmp-ipi: fix CPU hotplug state and SGI error-path cleanup, drop
+   redundant percpu IRQ disable, and put parent DT node after reading buffer
+   resources
+- misc: convert open-coded subsys_initcall()/module_exit() to
+   subsys_platform_driver() across drivers
+
+----------------------------------------------------------------
+Aditya Choudhury (1):
+      dt-bindings: mailbox: qcom-ipcc: document the Camano
+Inter-Processor Communication Controller
+
+Alexandre Rapaille (1):
+      mailbox: Don't log an error for a missing mboxes entry
+
+Anup Vishwakarma (1):
+      mailbox: Serialize mbox_free_channel() to prevent double shutdown
+
+Ben Levinsky (2):
+      dt-bindings: mailbox: Add AMD PL Mailbox IP
+      mailbox: Add AMD PL Mailbox soft IP controller
+
+Breno Leitao (1):
+      mailbox: pcc: Complete the transfer when the platform flags an error
+
+Douglas Anderson (5):
+      mailbox: Only reset txdone_method to POLL if controller supports polling
+      mailbox: Allow #mbox-cells = <0> without specifying a custom xlate
+      mailbox: Find a matching mailbox by fwnode rather than device
+      dt-bindings: mailbox: Add Google Laguna MailBox Array
+      mailbox: goog-mba: Introduce the goog-mba mailbox driver
+
+George Cherian (2):
+      dt-bindings: mailbox: add Marvell MHU
+      mailbox: marvell-mhu: add Marvell MHU driver
+
+Guangshuo Li (2):
+      mailbox: bcm-flexrm: Fix potential use-after-free during removal
+      mailbox: bcm-pdc: Fix potential use-after-free during removal
+
+Jason-jh Lin (1):
+      mailbox: mtk-cmdq: Add mminfra_offset to the error resume address
+
+Jassi Brar (3):
+      mailbox: add direct synchronous transmit API
+      mailbox: document direct synchronous transmit
+      mailbox: convert RISC-V SBI MPXY to direct transmit
+
+Jiawen Liu (1):
+      mailbox: arm_mhuv3: fail frame init if cleanup cannot be registered
+
+Lee Jones (8):
+      mailbox: qcom-ipcc: Skip of_node_put() on phandle parse failure
+      mailbox: ti-msgmgr: Use unsigned IDs in ti_msgmgr_of_xlate()
+      mailbox: riscv-sbi-mpxy: Validate shmem bounds in message send helpers
+      mailbox: qcom-ipcc: Remove IRQ domain via devm to avoid ISR use-after-free
+      mailbox: sun6i-msgbox: Use devm for clock and controller registration
+      mailbox: sun6i-msgbox: Synchronise IRQ during channel shutdown
+      mailbox: arm_mhu_db: Initialise channel registers before
+controller registration
+      mailbox: ti-msgmgr: Return -EIO on queue error in ti_msgmgr_send_data()
+
+Michael Reeves (2):
+      dt-bindings: mailbox: apple: Add DockChannel mailbox
+      mailbox: apple: Add DockChannel FIFO controller
+
+Muzaffer Kadir (1):
+      dt-bindings: mailbox: qcom: Add MSM8952 APCS compatible
+
+Olivia Wen (1):
+      mailbox: mtk-cmdq: Wait for GCE to take the chained jump
+
+Peng Fan (1):
+      mailbox: Convert to subsys_platform_driver()
+
+Pengpeng Hou (1):
+      mailbox: qcom-apcs-ipc: select REGMAP_MMIO
+
+Prasanna Kumar T S M (3):
+      mailbox: zynqmp-ipi: Fix CPU hotplug state cleanup
+      mailbox: zynqmp-ipi: Fix SGI cleanup on request_percpu_irq() failure
+      mailbox: zynqmp-ipi: Remove redundant percpu IRQ disable
+
+Sudeep Holla (1):
+      mailbox: pcc: Release probe resources on failure
+
+Zhu Jun (1):
+      mailbox: zynqmp: Put the parent node after reading buffer resources
+
+ .../bindings/mailbox/amd,pl-mailbox-2.1.yaml       |   71 ++
+ .../bindings/mailbox/apple,t8112-dockchannel.yaml  |   88 ++
+ .../bindings/mailbox/google,lga-mailbox-array.yaml |  271 +++++
+ .../devicetree/bindings/mailbox/marvell,mhu.yaml   |   61 +
+ .../bindings/mailbox/qcom,apcs-kpss-global.yaml    |    5 +
+ .../devicetree/bindings/mailbox/qcom-ipcc.yaml     |    1 +
+ Documentation/driver-api/mailbox.rst               |  346 +++++-
+ MAINTAINERS                                        |   19 +
+ drivers/clk/clk-rpmi.c                             |    3 -
+ drivers/irqchip/irq-riscv-rpmi-sysmsi.c            |    3 -
+ drivers/mailbox/Kconfig                            |   45 +
+ drivers/mailbox/Makefile                           |    8 +
+ drivers/mailbox/amd-pl-mailbox.c                   |  378 +++++++
+ drivers/mailbox/apple-dockchannel.c                |  367 ++++++
+ drivers/mailbox/arm_mhu_db.c                       |   19 +-
+ drivers/mailbox/arm_mhuv3.c                        |    7 +-
+ drivers/mailbox/bcm-flexrm-mailbox.c               |    4 +-
+ drivers/mailbox/bcm-pdc-mailbox.c                  |    3 +-
+ drivers/mailbox/goog-mba-trace.h                   |  115 ++
+ drivers/mailbox/goog-mba.c                         | 1193 ++++++++++++++++++++
+ drivers/mailbox/mailbox-xgene-slimpro.c            |   13 +-
+ drivers/mailbox/mailbox.c                          |  191 +++-
+ drivers/mailbox/marvell_mhu.c                      |  233 ++++
+ drivers/mailbox/mtk-cmdq-mailbox.c                 |   63 +-
+ drivers/mailbox/pcc.c                              |   45 +-
+ drivers/mailbox/qcom-ipcc.c                        |   33 +-
+ drivers/mailbox/riscv-sbi-mpxy-mbox.c              |   39 +-
+ drivers/mailbox/sun6i-msgbox.c                     |   73 +-
+ drivers/mailbox/ti-msgmgr.c                        |    8 +-
+ drivers/mailbox/zynqmp-ipi-mailbox.c               |   49 +-
+ drivers/pmdomain/riscv/riscv-rpmi-device-power.c   |    3 -
+ include/linux/mailbox/apple-dockchannel.h          |   31 +
+ include/linux/mailbox/goog-mba-message.h           |  104 ++
+ include/linux/mailbox/riscv-rpmi-message.h         |   17 +-
+ include/linux/mailbox_client.h                     |    9 +-
+ include/linux/mailbox_controller.h                 |   42 +
+ 36 files changed, 3759 insertions(+), 201 deletions(-)
+ create mode 100644
+Documentation/devicetree/bindings/mailbox/amd,pl-mailbox-2.1.yaml
+ create mode 100644
+Documentation/devicetree/bindings/mailbox/apple,t8112-dockchannel.yaml
+ create mode 100644
+Documentation/devicetree/bindings/mailbox/google,lga-mailbox-array.yaml
+ create mode 100644 Documentation/devicetree/bindings/mailbox/marvell,mhu.yaml
+ create mode 100644 drivers/mailbox/amd-pl-mailbox.c
+ create mode 100644 drivers/mailbox/apple-dockchannel.c
+ create mode 100644 drivers/mailbox/goog-mba-trace.h
+ create mode 100644 drivers/mailbox/goog-mba.c
+ create mode 100644 drivers/mailbox/marvell_mhu.c
+ create mode 100644 include/linux/mailbox/apple-dockchannel.h
+ create mode 100644 include/linux/mailbox/goog-mba-message.h
