@@ -1,71 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.23
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798593557;
-	b=wf+BwK7VkDEjlEGQUiOTH5fNHuyidUTxyulq20DweEC4mD5vgsML/F8FK+UKu5s5o/Vo
-	 7XY8E6WUGyZNLu+2hUO4rBuf91qoRA4f01qtrKH3sD22/t3Dnx7mBi6b3iGGabimjAIMV
-	 IDhqKrShJDIzdITh0c3BpdC1cXoZaB1TOqOO5st5jQtqSCLlntZeiBhlFH3018X8GxcWM
-	 TI3y62oKuCPrWlvhVA2Q1kEInTvhc7w63yfUuxmkxU8GT5FqEnAEIe2qi89XRYPFlVMFX
-	 xT8GGA9myUFJcTdG8oCzZqi3MII1oyxB4sP9IImegeZiYuvcgT5ADR5SgiodG80C+gA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798593557;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=smm1UqxCTUgzYGVXTh8giHIrA5NqyxY+WsTXPUZhgi0=;
-	b=aPyYUbEzwf9RXpSEmdtkC79nJuSG4URWtnO9ejrMH3K2IFb0ppEXY0Jjt3nONxsJzOtb
-	 AZQjv7IXRbVCmgna8yEaEYCdwns6QhVMGh6mFxGbtBFp5OVjpPP1rUJQ3qanfe6IiY3C7
-	 tt0SgddhyZSkpilD+Yh42B8qlp5uLT/JM5f+sNR8xHsZToMYkvsmlXy8LGUWyq9GOgc6J
-	 4xJmm7Vip+yWfZs1o+fpPQmH1rfydzqsRsAn0nYib0HLDZDQLi2WH6aa+Q9+W0UgCvRyB
-	 GlCZLSIF90YTdGGuUZ0y6IAcVBnIa6eaaWYzX0qRJS2zFM29d7cEf8549CUc+yOv7WA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Ti/HOC5U";
-	arc=none smtp.remote-ip=91.218.175.23
-Received: from out-23.mta0.migadu.com (out-23.mta0.migadu.com [91.218.175.23])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798593625;
+	b=jJo9oc8fmumA+Gp02RKZvEhotXgpLvte/wx6N/HTfiaZsKyi1J/uDTfM7QHeiOIJf7iV
+	 8bXOO+whLqZ4GP1fcffbSpKPeNGH3wAOHeQrnFVvsM4fhxym2T2XCrvk11F47KtR67MY+
+	 jCUyt32S3SNhCOiA/Twn6r3qx9uKYdJHchzeW5um97in7/yv181lkFAMwtb6Yqf7VubqY
+	 5BncqTOx5NGRKejardQRFsQq2aZTGWBTV2lZghz35+gXDa6g7/8kek6vBQAudd1Fg6CRH
+	 ZeZrOsEdTH6E+X+S2cS0xScR3CpmZiD/00T9ZxiQTJZI6m11DzpZMxY/1CL2iCkJ6ng==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798593625;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=7Gd3+lSkMO2um4Fpau8dbx6Zld4zTxa0amlaINa66Ps=;
+	b=netkZyhzeYfrPiUnRXKQHYeQz1iY8giDanW46l/8BPPrfE1EU7QQkzfHvVn1PCmGr/mF
+	 6TxUtbkH5ay79KIS5ONGQWakUoDVnpslWYcng9fWDPZKulZc0xmlXFmQusRj84dCJkuGW
+	 gJ/4ZMnNJqMwkpOnrNQ2YzFkBPlW4RmF1fCiPfJqTeC+w/cjbQgJ2JDdaurG7f86unJa1
+	 V7ds5uzhBmFCPDNxZ3kcipv+YCvKsDHzIP8ufczxXgxgOyi62ZLx6ZN9/pFg/DkeDEb7x
+	 +ygVblB64Ae3YB2oFIwp76/M+r0Qt1cHOyCAxuvKMghTjpuR2AV/VvOP0/lBq4fBbSQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OTz98Spd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.181
+Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC0C606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 01:19:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AC0C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A27CB606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 01:20:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A27CB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ti/HOC5U
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=VT6dgop8dG/xm/QEw9RJz9be+IYmvGoMqU/0+hdrfj0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798593554; v=1; x=1799198354;
- b=Ti/HOC5USUHpg+KD6XQohEp6QR0KlibSzBxQIbz2trksG8lEsXhFMS76DDX/TExB6IPsyVek
- kOGmtIxyUdBlR5T5HVW3GDWcNAYmKQh9OeXoJkRsd5XijHaubPk7CPUw6fAZNWIzrHZrxjXzbAm
- GGLXoGho6LJZiIeD3sorIvSM=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 57a05989dae9b3e6;
-	Wed, 30 Dec 2026 01:19:10 +0000
-X-Mizu-Trace-ID: 57a05989dae9b3e6
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Qiliang Yuan <qiliang.yuan@linux.dev>,
-	Matthew Wilcox <willy@infradead.org>,
-	Jan Kara <jack@suse.cz>,
-	Vishal Moola <vishal.moola@gmail.com>,
-	fujunjie <fujunjie1@qq.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Usama Arif <usama.arif@linux.dev>,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] mm/filemap: read ahead for mmap readers that move backwards
-Date: Wed, 30 Dec 2026 09:19:01 +0800
-Message-Id: <20261230011901.1318728-1-qiliang.yuan@linux.dev>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261229153410.abb34894482769f02d9bcef5@linux-foundation.org>
-References: <20261109-bug-mm-mmap-readahead-descending-v2-0-abac52890a9c@linux.dev> <20261227224653.0c5013ef4c3e02f3748ab255@linux-foundation.org> <20261229153410.abb34894482769f02d9bcef5@linux-foundation.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OTz98Spd
+Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b8f515db4bso58248417b3.3
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 17:20:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798593623; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BIIWndm3SIhD3q7mkNY9z01LPY5x1ONxhzuTlT3ZEMZ/sJUtLxzom8g/asecPnE9Ej
+         mGL1zktCWQHzDkCumwVF7Q2zIJV7g4pxJEYygLz77XLEjZ4iPCxmorMpIivdKXFT+Se1
+         +CpUMLplVappo+aK3RqDefclnHl9xk3J022DexcUOh2U12BsL/PfhMW+8betkjieakup
+         x7WCveo2CbLdpBkQAJDIftSxmckdA36d/3qKbaItGoxSelQ2EhTiI9Q7X+39ubhPFncy
+         UZ/Rv2RbVR2QKlzjY1mRz49nGsjIWV0rGfBQMNUVbxK7rzIIt8Y8gAkHPURjyeI0wmli
+         mUdw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=7Gd3+lSkMO2um4Fpau8dbx6Zld4zTxa0amlaINa66Ps=;
+        fh=4nhN4RcI/lQa0Vz7JUibM+bvrfkGTmUpvDSZ7A/vusY=;
+        b=n+lnjXUS/O00kUXCkcKXGpcTzmndG/mvD0eFU/l7SWQXMZ35EdUE2frKNt3EFSjs/M
+         LPLDvjn9mAclktkDYXmSfu7/xaxQ6X2MxqQaNAdRvn49Py7gJraukZh96IPEnCKwwM3Y
+         QsOtWQIrCu/iq2cNcGNIr5cmtJHHYov6c/n1SAs0VP+dL/IyoE4gE3KUAYsmX896XpGQ
+         adNVDJ/MrenYr7PG+UZYC53xVZuCOhOhgTgpSa/FbdZHqvq8+xT5YssRfONXItfXXJnc
+         ZXRKLvq06bF+Zvlut/+LjEUNkQAoZChj0mdBGiWdbox86JHDUtytjLrzlOBVcYQjfNmd
+         UZoA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798593623; x=1799198423; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7Gd3+lSkMO2um4Fpau8dbx6Zld4zTxa0amlaINa66Ps=;
+        b=OTz98SpdePmrpEhps3PfufSJqUALNJhkDQVCgBZQ9rDSv++2v7t1F5B1gx5RdS+1QF
+         4DtdeytzsKsRuqPegeOUPu7tKvEm2nkAcnTINmAE8VSKUF9EY+X3zd67sr3TJopIZSyV
+         q5TF/dZKVW8OjuZE+0etOgDKVN+Q6bg6x9OJ/lil7J8hu+ZGe4EvuKSP58M/kL8YMU0O
+         iqSV7leTxyD2OxbewI4mbdG7gH+vi+rjHAVGum2nOkGAEp9yrGYBi0F4Qp/TSVJzUYSt
+         qb1RcMQ1r747/QQLeF8ZU4rpUcb0oeMslVYAUCp/29VlLvmH93hxQgsm0p7bY9sY2cgr
+         rt8g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798593623; x=1799198423;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7Gd3+lSkMO2um4Fpau8dbx6Zld4zTxa0amlaINa66Ps=;
+        b=Imw4OqIAlelcECqwcWfygk3DO4M/c2xmlo65+HAOjeLNvI5jNwAzfIUv+hBCMF9xzk
+         E2E0NwUF+TcxIG7g9+hZC635rx/qoka/1VpR6kp5OWbrPc9UQ++vbOlS4GO4efToFMag
+         qQ6GoFWTASazY7zL4oRJJKgUR3x9/m4c+Kq6EOkDDyKLHE86QhAOs6cUttu0A5korZZ7
+         QwQIVRajLTxO7YE0bdFhXfyueAbpOFXITylr74yVhwY6Zqcnf4Iwy6cBpRcUmyE1s3ko
+         GTtTXls+oeEMnhuEZTfQ1v8sBMRGEB5ljkFQ19R3njMKpTbpU46XdCRN1oENzWwGcgoY
+         GIXQ==
+X-Forwarded-Encrypted: i=1; AL+hErEyPhlSnpNJh2I1QQBXw0gSpeXAosBHhZg4wR/5L83dygQBoRSLesp73K9QGVeDZiKbMe8AIEkvRrxZ+X0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHGESdKwIp2varqcNLi2tDqdqSIL8bM+uGZxFuWzo0NQ0Qb5rG7
+	IX4ETEWcRrT6ZxUCZEdadVUqjBhNj4swRVsU+tJi3cRjZWaU/8Q8FOZtq5Nn2fOu1gN/3JQ0V3C
+	mW6CV+zHMy0Iu+jgXePUtxY21sZIrpXddBSdzJsLICVSB
+X-Gm-Gg: AZFdTZe6yeW3XLbBQulhTXO/P9OrM6gKlhwvqGlblhSIEdGfNldpN3Feh7IFKZm2Ez8
+	PbUMY0YCy4IzbyHV4/Yf64v3POKJ0StYjus42wJl0XippkkXSnyoI3OZeRFXCTl4FafGFqHQ0KN
+	oTE/UqsAi73SRr7BDmyvtR3wHND+BSBZDfxAwO9W+JDMsA0pHhVf0XnVBGAkk9rsQmtD3mP9mTD
+	RvD+do0qluEwB/B6u7YI0B5UjnKI6zTSM2GODIZMqJb5K2xtEN+2afDVRWtPni/Y86CkQd0ijaX
+	5392/lSgwYe11j4QcJY040/gcILNTOCKr/DVggO21FqFP+spNOwf+/mO/qqrmjqQzohDAu8oCpC
+	bRDq7d0vgxsZnBVajVB196xAW6PX7fTH5cQlRh4u3owI3nv7k5er2OKhL7CnsEtrPp35bRonMTN
+	8mwJmy
+X-Received: by 2002:a05:690c:6e83:b0:8b9:4914:1bf0 with SMTP id
+ 00721157ae682-8b94914217fmr37913547b3.27.1798593623656; Tue, 29 Dec 2026
+ 17:20:23 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,75 +105,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <179836415049.27068.6011191152364476713@gmail.com> <79124a08-a94e-4c23-9b0d-ee88b9b867c3@lunn.ch>
+In-Reply-To: <79124a08-a94e-4c23-9b0d-ee88b9b867c3@lunn.ch>
+From: =?UTF-8?B?5LiB5rOw5qOL?= <yinshibai114@gmail.com>
+Date: Wed, 30 Dec 2026 09:20:09 +0800
+X-Gm-Features: Aa3M54pVqLLQ_tuQ4oO-FMxgvPF2uYoHZg_nDcvT03L7Z3QDkPBwprcrh3W63NI
+Message-ID: <CAOhL8pafcQtd1xEOyW_23v7aVP2PyrFWv100q0qGR7sEC=bg8Q@mail.gmail.com>
+Subject: Re: [PATCH net] atm: copy device type name in __alloc_atm_dev()
+To: Andrew Lunn <andrew@lunn.ch>
+Cc: Chas Williams <3chas3@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	linux-atm-general@lists.sourceforge.net, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, 
+	syzbot+3e1326ade397154a22f2@syzkaller.appspotmail.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, 29 Dec 2026 15:34:10 -0800 Andrew Morton <akpm@linux-foundation.org> wrote:
+On Tue, Dec 29, 2026 at 06:52:00PM +0100, Andrew Lunn wrote:
+> On Sun, Dec 27, 2026 at 05:35:50PM +0800, Taiqi Ding wrote:
+> > __alloc_atm_dev() stores the caller-provided type pointer directly into
+> > dev->type without copying it. However, usbatm_atm_init() passes
+> > instance->driver_name, which is embedded inside the heap-allocated
+> > struct usbatm_data.
+>
+> What is the life time of driver->driver_name?
 
-> And boy I agree with myself now!  I've done ~7 rounds on this and every
-> damn thing I tried ended up regressing some other case during testing.
+In the four usbatm mini-drivers (cxacru, speedtch, ueagle-atm, xusbatm),
+driver->driver_name points to a static string in the mini-driver module,
+so its lifetime is tied to that mini-driver module.
 
-Thanks for spending that much time on it. I ran into the same thing.
+However, nothing in net/atm or usbatm holds a module reference on the
+mini-driver while struct atm_dev is alive: usbatm_atm_devops.owner is
+THIS_MODULE (usbatm, not the mini-driver), and neither atm_dev_ioctl()
+nor sysfs (type_show() / atm_uevent()) takes a module reference when
+accessing dev->type.
 
-> Qiliang, am I correct in believing that we've never adequately handled
-> this access pattern?  That there's no known previous kernel which did
-> this well?
+Once usbatm_usb_probe() fails or usbatm_usb_disconnect() returns, the
+USB interface is unbound and the mini-driver module can be unloaded
+immediately while a concurrent atm_dev_ioctl() or sysfs reader still
+holds a reference on struct atm_dev / dev->class_dev. Passing
+driver->driver_name directly would then leave dev->type pointing into
+an unloaded module.
 
-For MADV_SEQUENTIAL, yes, as far as I have tested: it was already slow
-on 6.17.
-
-For MADV_HUGEPAGE, no, it worked until 7.2. The 2 GiB walk took 1.42 s
-on a 6.17 distro kernel and 0.53 s on the parent of 0b9c0aeba938, with
-read_ahead_kb 8192. That part is a regression.
-
-Without madvise(), current mainline does fine: 0.6 to 0.9 s and 514 major
-faults, because read-around also covers the pages below the fault.
-
-[...]
-
-> I'm presently trying to find an adequate solution which avoids adding a
-> field to the vma to track corner-case readahead mmap access patterns
-> and which avoids newly introducing page-table-peeking into readahead.
-
-I tried something after your first mail that needs neither. When the 2 MiB
-range above a MADV_HUGEPAGE miss is cached and the one below is not, read
-the faulting folio, then the one below it in a separate call, and set
-PG_readahead on the lower one. The fault that reaches the marker reads the
-next folio down. Misses still count in mmap_miss as they do today, but a
-backward walk hardly has any.
-
-The walk then takes 0.38 s with 4 major faults. A mainline run earlier on
-the same day and VM took 16.85 s.
-
-It is not free either. With 8 forked processes reading a cached 2 GiB
-file at random in a smaller memcg, it reads more than mainline (medians
-of 10 runs, 20000 reads per process, measured on an earlier prototype of
-the same idea):
-
-  memcg   mainline (MB)   marker (MB)   change
-  1536M             928           981    +5.7%
-  1792M             729           840   +15.2%
-  1920M             547           622   +13.6%
-
-This comes from random misses that happen to have a cached range above
-and an uncached one below, until mmap_miss stops them. I can send the
-code if it is useful to you.
-
-I have not run your patch yet.
-
-On your first mail: two of the problems on that list are real in v2, so
-please don't take it. In the forked random read case with a cold cache
-and a 1792M memcg, mainline read 1430 MB on average and 1492 MB at most
-over 100 runs, v2 2914 MB and 18604 MB. And with 8 threads walking
-backwards, only 211 to 323 of 400 ranges were mapped with a PMD, against
-361 to 400 on mainline.
-
-I also have to correct my cover letter. I said that loaders copying large
-files out of a mapping hit this. I have since tested memcpy() of a 2 GiB
-file in chunks of 1 to 32 MiB, with 1 and 8 threads: mainline takes 0.3 to
-0.4 s, because the copy only runs backwards within a chunk while the chunks
-themselves move forwards. So far I have seen the slowdown only when a
-whole file is walked backwards.
+That is also why usbatm_usb_probe() copies driver->driver_name into
+instance->driver_name, though instance itself can still be freed before
+atm_release() runs (both on the atm_start() failure path and even on
+normal teardown, where atm_dev_put() calls dev_close() before
+put_device(&dev->class_dev)). Copying type in __alloc_atm_dev() ties
+dev->type cleanly to the lifetime of struct atm_dev itself (and avoids
+the same module-unload issue for other callers like solos-pci as well).
 
 Thanks,
-Qiliang
+Taiqi
+
+On Wed, Dec 30, 2026 at 1:52=E2=80=AFAM Andrew Lunn <andrew@lunn.ch> wrote:
+>
+> On Sun, Dec 27, 2026 at 05:35:50PM +0800, Taiqi Ding wrote:
+> > __alloc_atm_dev() stores the caller-provided type pointer directly into
+> > dev->type without copying it. However, usbatm_atm_init() passes
+> > instance->driver_name, which is embedded inside the heap-allocated
+> > struct usbatm_data.
+>
+> What is the life time of driver->driver_name?
+>
+>      Andrew
