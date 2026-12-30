@@ -1,79 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.75.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798643400;
-	b=dGYxsrXIyeguwlGw2v+Tos/hI50Y8k2VBjVbL8MuBEVULYAV2J8F+TgW12gvJ8WNTivB
-	 HqQimUOrvKllmGjBUqtH6exr0iyRCqyqfesDsbB+tj2/366sJ0hbaMct0xw0hFXyUmB3K
-	 js3+0ZXCjGRAEvSTsAgzKnZFx6XcAXP8A+iG8Z0Cjuvo1OoSO0Jg7AbwXc3r0UIxlvmRS
-	 DWjH3FYoQ339LW8aVKnNg5Wc6PYnXtoE9OZ8CxnIHoAdymKODMUuqyOa6+dPxGsTBvWWg
-	 U+Jbk+6bFxoIA026lsOvq/EwMsOJNw5YCVLuuWNTLekWW8UoTdmUaIOftrUqH5cdxdA==
+	t=1798643484;
+	b=Ed3XTYnlQaPxwTYGeZUCgvg7Ryhx7nemOVp/5mGTueYEcEXBJfRfBRGShjdQBfl6T7I8
+	 h0K1hRFC20v2H7ZS837LcG3xea0Da6p2zz2SdVXxCvCLTrRyN4TY/erfOyX8XZWdp4MBc
+	 A3UkRgOmSiXyVhOosHw8g0CoJzU5nfPOldY0yM3OGP9a/4UL6STCL3mafSmu6ed+b+WN7
+	 qIBKtyh0fpf2gAANzQ0jJcUcUmZFJDc4YytYkAH4AIMBG4Ucx8zZagM1JXUbg5JDLhC7/
+	 5H4evDSC13fAuy96ErvAWIcjoZS+H3g7bOQUxX1SLjPZon6DskJIiY4Wl7/fp2GQQCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798643400;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=CgpaH/s35rWsgfTs+C6om8ptkhDEAwCB0yMNxTLfZlU=;
-	b=QT3fA56EHQ00Rn4xcU2pZqyL1aFpxlfk7DriAzqbaKVpwfSdmaFU4i93dvK2xYJJYLxz
-	 jrWM7s0eQ/a7Jj4EL0sxYiJn0E2qc/OTfMqX8C1+z/1gioaYiGo6b6xAv1fXHpuE1aLhX
-	 flovIP+EVTifY2RKT+iyetj3M7ea+6Xlbd7iW+5fIiWLyHjB5DiKBGE409p+6uescCx1I
-	 S5+hyasQjLq8NzDSJrznW9htnMGqfFsPOHnQbi0F3ie3RtyY6gHyyZ7BufFNocDoMfavr
-	 tV/f5pqqGAW9ju7Y3phPXSHhltFusTUbFr67F2ZYuHwHeXWAe95Py7yx3zh7tbyjwug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798643484;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Info-Out:
+	 X-Proofpoint-Spam-Info:X-JNJ;
+	bh=HYgoMdwfKXr2UXHbNcWsX5aH5t6PCGPC6fyrFMyYl4E=;
+	b=Van5IUu9hE36uiD0V2VgrUjdNoIW+kwhSGhA8RdwrABYh7Xn6MtAINZ/46Ofh5Flupw2
+	 oRACteZDoOEYnTq15kCgHHNfodTAlV8CrxgYeusYsUTik2TCvE4lh1zyjy7sNaFPBg6IP
+	 FiTmYyyK79/Dx+Q6HwG4MqYewpwFjmCOmHAJpbm9JlpKABpvx0j1EJxI0bCZhjA2IzLOt
+	 cVKcPdHXDpZaa2i4qNZwh22Hm/MVZd2eNY2RZs0INgQNQyreTZIsc0u6eVaRy0z2uLMFj
+	 AtCWRBPyOLLZt9g6TWoR7/kGdikPAUsjhyfJYafTdVJ7uyrQJjSuw02bGkykmgzM8JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XqdtzKvg;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=ciderboi.xyz;
+	spf=pass smtp.mailfrom=ciderboi.xyz;
+	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=jOl06ZtG;
+	arc=none smtp.remote-ip=57.103.75.13
+Received: from outbound.ms.icloud.com (ms-2006c-snip4-11.eps.apple.com [57.103.75.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62B49606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 15:09:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62B49606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B5A7606A683
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 15:11:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B5A7606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ciderboi.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ciderboi.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XqdtzKvg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798643400; x=1830179400;
-  h=date:from:to:cc:subject:message-id;
-  bh=CgpaH/s35rWsgfTs+C6om8ptkhDEAwCB0yMNxTLfZlU=;
-  b=XqdtzKvgGrolC1Jqifx9Q7WSpfGyy4Uq3Iwc4Rgyjw9EUEdwfNUTXTF2
-   rgSnXDNQ3WcwKf+rtWFu91ZNwKRxJRxt0Orda61Qzi51IJixjcrslpRIi
-   rQzcGoTmz4/z9XQ+kniXlsB4OLHgmVMzFViGLX3hbPwFMl1ALyCOK00uF
-   u3Y6tlJm0u0KW35c2GxUDEw92BAAz2oNWYjd4pcmfeYBDvhG1ly8+2AcV
-   k6hCfZ49N9PH97hMVfmwMjF0YpwO6CxPO5N1i2gvHVikO2QDHJ9Z4kJi1
-   S5IDGD8sfTiZCgLxdiCu6EwHUxquv2DuwXg5/p7sWi4/WL7g3AC6QXuju
-   A==;
-X-CSE-ConnectionGUID: +6q/L9gMQsSTEiYk9y4lGw==
-X-CSE-MsgGUID: DCDgwqXLTXCvjh3/x9JX4Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7571720"
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7571720"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 07:09:59 -0800
-X-CSE-ConnectionGUID: GfFa1sLYQcCxVZOuwP4AOA==
-X-CSE-MsgGUID: 53BtcsMJRDu663L1XMwjig==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="22665140"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 30 Dec 2026 07:09:57 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xivJL-000000004e1-0FlH;
-	Wed, 30 Dec 2026 15:09:55 +0000
-Date: Wed, 30 Dec 2026 16:09:02 +0100
-From: kernel test robot <lkp@intel.com>
-To: Karthik Poosa <karthik.poosa@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Rodrigo Vivi <rodrigo.vivi@intel.com>,
- Soham Purkait <soham.purkait@intel.com>
-Subject: drivers/gpu/drm/xe/xe_hwmon.c:2129:1-20:
- xe_hwmon_get_active_table_pwm() asserts &hwmon->hwmon_lock is held but lacks
- __must_hold(&hwmon->hwmon_lock) or __must_hold_shared(&hwmon->hwmon_lock)
-Message-ID: <20261230160815.hGhxcyce-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=jOl06ZtG
+Received: from outbound.ms.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-3a-60-percent-11 (Postfix) with ESMTPS id 670211800119;
+	Wed, 30 Dec 2026 15:11:21 +0000 (UTC)
+X-ICL-RepId: 01a2c781-7ad7-7598-851a-980f36d16a27
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798643482; x=1830179482; bh=HYgoMdwfKXr2UXHbNcWsX5aH5t6PCGPC6fyrFMyYl4E=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=jOl06ZtGjNRdPpXwwqrJI/5URoci/nQN4szzK1UOIYpuHC0L5nHhomCwG5HPT2BBey9GmSEEfduPy5+OR7nER2Ml/JE45oueWkSFKVlQ3fYWCh0mY50xW93eahNyNxr8ChFBUQOQ1+5aUP9haTmi39kWIuHPrppmzOAAx5sR+b2Jn/cER7U2Dofie5JL3R+6CCBdfJKA/CCJ744HV6h5NmvU+ErM9rss7pcCkBzDRfEtTOzAoapjOunblUM0yP+tnShREIBVAHjfZIFPdrHk3xVkRYpSkyByUL+ZCtthOJLfePsTUBpPIQXYTC9jnyQqcylY9GN6Wi9tbxKwdsJO9A==
+mail-alias-created-date: 1729973774170
+Received: from omnibook.tail82b8b.ts.net (unknown [17.156.208.39])
+	by p00-icloudmta-asmtp-us-west-3a-60-percent-11 (Postfix) with ESMTPSA id 7EA1B1800111;
+	Wed, 30 Dec 2026 15:11:18 +0000 (UTC)
+From: Nitya Naman <me@ciderboi.xyz>
+To: Jorge Lopez <jorge.lopez2@hp.com>
+Cc: Muhammad Bilal <meatuni001@gmail.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v6 0/2] platform/x86: hp-bioscfg: Handle plain ACPI strings in BIOS packages
+Date: Wed, 30 Dec 2026 20:41:04 +0530
+Message-ID: <20261230151106.6320-1-me@ciderboi.xyz>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <d6a540a3-1b5b-9f93-d77c-592cf18d3033@linux.intel.com>
+References: <d6a540a3-1b5b-9f93-d77c-592cf18d3033@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,96 +66,78 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: CP5QSfQoPAaXjz6y-KRea71vzVYnbQYn
+X-Proofpoint-ORIG-GUID: CP5QSfQoPAaXjz6y-KRea71vzVYnbQYn
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA1OCBTYWx0ZWRfXwxXXzx57kTyP
+ ZmMOVkI9pKUJ8YMJcYBOSnjHL/rTzO1NPYfWXGwN0gA7dawgUBK5Vz1byGsklpZWZtNkNUFSZTn
+ RoRtxDJMB3GxWlaH6HxuIH87gEa75Pm3VPPkn8f+XjCysI93YH0Q+PINl+4Er8Dq1U749ZP1LmB
+ GiUwQeVnfBkvxNs+m86/nh7yR4fJTZqIT41SwZqItnQ96IcsUaWZIghsKM56pyefLh8ZMUgGgE9
+ f+m7B04atIvRJX6ZLdEJ7gwXgn8ZOsLMTv9n4YGQ050qTXFz5MEIS7pp7xIiLvfelIOo0LMyWos
+ PDDm1n9IDMyek6leuK1g+/L8D9QcuwjxEfASP62oCyzeAQrtKm+gIs/h1quNjA=
+X-Authority-Info-Out: v=2.4 cv=Pb9qFShd c=1 sm=1 tr=0 ts=6b351f19
+ cx=c_apl:c_pps:t_out a=kRaGL2Q7qLiahLf3O6OaIA==:117
+ a=kRaGL2Q7qLiahLf3O6OaIA==:17 a=MKtGQD3n3ToA:10 a=1oJP67jkp3AA:10
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=EYaFdmsEC1CjpenOt5ir:22
+ a=6laR_-oMeDcjUe7MFTkt:22 a=evtCtq-qffWXvkCcWlMA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA1OCBTYWx0ZWRfX1Mxd+svTJ4J9
+ trWEDQLqcNM2Ja+mDTN29N+M2qn7vxH9FXvmeAKFbMhMd0JeQPLcutNMC0cxCx04eMkWhK1ZcKP
+ B0UKb/wdcXKGsr04EU+AZXmQNiZ3pY0=
+X-JNJ: AAAAAAAB00KlefKuP5P7VR/jD8XoYeG9xmIbjTQEogwCMkdZil2fKld8baAqa7RKHUySgX
+ pNXNRLKrF8H8rVJ7n6du0RzdJVC1lX4x0Xnp5/PvQ5IzAcjMMz2dD/PVCyp4nnRkXc39py
+ sDF/uozZ1doXoSHrZgjFyIl5liIwl1Six+ukrKu8K91dUjrwtqtFQtxjSQbf1NQPNTqtAp
+ 9eBSHUCRP0b9Wum8RWcR3FJNXq94/ZqwlVQodzrkGqnA52OPSYu7v4sP3qJUblPXBzKRX1
+ CIaaTy7pGL24BqN6GQzfJzW1k3j3L/9g0kmKNEkRksZBzkobQWmOTuN3r4/GKqMOapJ9JF
+ jhxU1bNaw9964xQeXNnRJgBe3b2Vi22+ECZhJa65qqrAI+Kj2dIBFRk4NRTc5c93e0X+s4
+ GTe6mQtOTsf5SgDbYGmvv+/Z3j6GH1vxua3bcd3cUQlC191LXQgXHkS67oV2/U5AMC/iKX
+ 5SoZ5/8DPUsgpwd2G6ueW928AF+5JXVL5D7ZqYdMl2hkQq+gJRVgPynQrFCa55MB1FCmLH
+ VxvghJMjUIlW6ErZuzIDzz5vOVy7G45wnG5pCY5KwBYqvcQ9n0/Sz6IpgTKBdzIks/C6SA
+ trTVFAVNtM1i41kZhs9yIMGAHhb96nmx9gIBgD4vEEzh0zU55iiK2A2h8ajHpovl4ZnrHe
+ bzQvN9CNksX/onkAXCdh0znixFuT5ifuC41lewZ+K0Fn19aVNFtcMg8hquseSpElYqbBrZ
+ pTSLbCP7BMbI0ywSMhFnzrOeqI25GgLqL0LS83TldPBefp5igjtsfBxcn34gWOLlfeSQjc
+ uP/eptHB73udUXMglGz3LSr5m39G3HJr3brUoiumbC45+Fwe9nW4I6gGFMP4443eC0Mjjo
+ iosHomPrDSRpyJ1yIB9Piwf5Dnp+/VMtO0pR9w56nB+uKRBrasORIpRtALWMGFtok03kaW
+ cVM3+sP5ExH7REpULJSyHYJbnM0eBrgWnFZ9o6WWVSrQkkCeP1uB/Yi8RKb1MLk8JlkFhM
+ X4lf3m2MvmQNIFCg8GFIYKL8Il6bn8Y9Yaw7QS2yAywKio5tiMD/aQVOGyTNZ1LpgKwk8H
+ p0+g2MtZf6hhLsKNcpSj7pebc+Bw9m3prf6DbLDwxxWA0vzPMFTWfsj2bADa6VONPywNNB
+ NXmeCtbsEjsfp4etkLIbOGv7mUwV0v7Kh/djL9ohNCACDeRJKUbaZ55AXU8u23hPmYsN+V
+ uwVa3qWrGkfaBtcosMRqQESVQozVw4cZ6RYPwcoeF3ybeQaKFfU=
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   f69035c81d74357401522b7e4275fa6d7f482a85
-commit: db385de15cebf8308467030f62689b6f63e769d3 drm/xe/hwmon: Expose pwm[1-3]_enable
-date:   4 weeks ago
-config: parisc-randconfig-r2108-20261229 (https://download.01.org/0day-ci/archive/20261230/20261230160815.hGhxcyce-lkp@intel.com/config)
-compiler: hppa-linux-gcc (GCC) 8.5.0
+v6: added the two remaining Fixes trailers (enum-attributes and
+string-attributes) reported by Sashiko; no code changes from v5.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: db385de15ceb ("drm/xe/hwmon: Expose pwm[1-3]_enable")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261230160815.hGhxcyce-lkp@intel.com/
+Password parser: dropped the mismatched-type skip because it could
+desync eloc; the original pr_err()-and-return -EIO behavior is restored
+and patch 1 is enumeration-only.
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/gpu/drm/xe/xe_hwmon.c:2129:1-20: xe_hwmon_get_active_table_pwm() asserts &hwmon->hwmon_lock is held but lacks __must_hold(&hwmon->hwmon_lock) or __must_hold_shared(&hwmon->hwmon_lock)
-   drivers/gpu/drm/xe/xe_hwmon.c:2188:1-20: xe_hwmon_get_pwm_from_pmt() asserts &hwmon->hwmon_lock is held but lacks __must_hold(&hwmon->hwmon_lock) or __must_hold_shared(&hwmon->hwmon_lock)
+hp_is_hexstr() now requires one consistent separator (spaces or commas)
+and no trailing separator. hp_convert_acpi_string() escapes plain
+strings for backslash/control characters with string_escape_mem(), same
+as the buffer and hex-token paths. The common parser's @str_value
+kernel-doc is fixed and the parameter is now const char *.
 
-vim +2129 drivers/gpu/drm/xe/xe_hwmon.c
+The multi-element string loops check ACPI_TYPE_STRING before reading
+string fields, and the int/string string guards compare eloc like the
+other three parsers. Patch 2 has the applicable Fixes trailers.
 
-db385de15cebf83 Karthik Poosa 2026-12-03  2111  
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2112  /**
-db385de15cebf83 Karthik Poosa 2026-12-03  2113   * xe_hwmon_get_active_table_pwm - Calculate PWM from the active fan curve
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2114   * @hwmon: hwmon instance, with hwmon_lock held and runtime PM active
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2115   * @channel: fan channel
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2116   * @val: calculated PWM percentage
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2117   *
-db385de15cebf83 Karthik Poosa 2026-12-03  2118   * Read package temperature and linearly interpolate the fan table selected by
-db385de15cebf83 Karthik Poosa 2026-12-03  2119   * pwm_enable. Temperatures outside the table range use the nearest endpoint.
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2120   *
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2121   * Return: 0 on success, or a negative error code.
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2122   */
-db385de15cebf83 Karthik Poosa 2026-12-03  2123  static int xe_hwmon_get_active_table_pwm(struct xe_hwmon *hwmon, int channel, long *val)
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2124  {
-db385de15cebf83 Karthik Poosa 2026-12-03  2125  	const struct fan_table *table;
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2126  	long temperature, pwm;
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2127  	int point, ret;
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2128  
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03 @2129  	lockdep_assert_held(&hwmon->hwmon_lock);
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2130  
-db385de15cebf83 Karthik Poosa 2026-12-03  2131  	switch (hwmon->fi[channel].pwm_enable_mode) {
-db385de15cebf83 Karthik Poosa 2026-12-03  2132  	case XE_FAN_PWM_UNINITIALIZED:
-db385de15cebf83 Karthik Poosa 2026-12-03  2133  		return -ENODATA;
-db385de15cebf83 Karthik Poosa 2026-12-03  2134  	case XE_FAN_PWM_FULL_SPEED:
-db385de15cebf83 Karthik Poosa 2026-12-03  2135  		*val = 100;
-db385de15cebf83 Karthik Poosa 2026-12-03  2136  		return 0;
-db385de15cebf83 Karthik Poosa 2026-12-03  2137  	default:
-db385de15cebf83 Karthik Poosa 2026-12-03  2138  		break;
-db385de15cebf83 Karthik Poosa 2026-12-03  2139  	}
-db385de15cebf83 Karthik Poosa 2026-12-03  2140  
-db385de15cebf83 Karthik Poosa 2026-12-03  2141  	table = &hwmon->fi[channel].fan_table[xe_hwmon_get_active_fan_table(hwmon, channel)];
-db385de15cebf83 Karthik Poosa 2026-12-03  2142  
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2143  	if (!table->point_count)
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2144  		return -ENODATA;
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2145  
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2146  	ret = xe_hwmon_temp_read(hwmon, hwmon_temp_input, CHANNEL_PKG, &temperature);
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2147  	if (ret)
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2148  		return ret;
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2149  
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2150  	pwm = table->fcp[0].speed;
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2151  	for (point = 1; point < table->point_count; point++) {
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2152  		const struct fan_control_point *lower = &table->fcp[point - 1];
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2153  		const struct fan_control_point *upper = &table->fcp[point];
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2154  		long lower_temp = lower->temp * MILLIDEGREE_PER_DEGREE;
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2155  		long upper_temp = upper->temp * MILLIDEGREE_PER_DEGREE;
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2156  		long pwm_delta = upper->speed - lower->speed;
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2157  
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2158  		/* Find the bracketing points; temperatures outside the curve use endpoints. */
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2159  		if (temperature <= lower_temp)
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2160  			break;
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2161  		if (temperature < upper_temp) {
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2162  			pwm += DIV_ROUND_CLOSEST(pwm_delta * (temperature - lower_temp),
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2163  						upper_temp - lower_temp);
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2164  			break;
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2165  		}
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2166  		pwm = upper->speed;
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2167  	}
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2168  
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2169  	*val = pwm;
-db385de15cebf83 Karthik Poosa 2026-12-03  2170  	xe_dbg(hwmon->xe, "fan %d: pwm value from active table cache: %ld\n", channel, pwm);
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2171  	return 0;
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2172  }
-2e62fd3fa53bc3e Karthik Poosa 2026-12-03  2173  
+Runtime tested on HP OmniBook X Flip 14-fm0 (8D9F, BIOS F.30): same 55
+attribute directories and values as before; enumeration possible_values
+no longer show trailing empty slots.
 
-:::::: The code at line 2129 was first introduced by commit
-:::::: 2e62fd3fa53bc3e17faef3dae41eaf99a046226a drm/xe/hwmon: Expose pwm[1-3]
+Nitya Naman (2):
+  platform/x86: hp-bioscfg: Skip unparseable enumeration elements
+  platform/x86: hp-bioscfg: Handle plain ACPI strings in BIOS packages
 
-:::::: TO: Karthik Poosa <karthik.poosa@intel.com>
-:::::: CC: Rodrigo Vivi <rodrigo.vivi@intel.com>
+ drivers/platform/x86/hp/hp-bioscfg/bioscfg.c  | 125 +++++++++++++++---
+ drivers/platform/x86/hp/hp-bioscfg/bioscfg.h  |   4 +-
+ .../x86/hp/hp-bioscfg/enum-attributes.c       |  47 ++++---
+ .../x86/hp/hp-bioscfg/int-attributes.c        |  16 +--
+ .../x86/hp/hp-bioscfg/order-list-attributes.c |  24 ++--
+ .../x86/hp/hp-bioscfg/passwdobj-attributes.c  |  31 +++--
+ .../x86/hp/hp-bioscfg/string-attributes.c     |  15 +--
+ 7 files changed, 182 insertions(+), 80 deletions(-)
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.56.1
+
