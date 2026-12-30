@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798598487;
-	b=ZTHKp/z991vjhxV/LzRZcXgDkogNcOQyDXJbZ5SyHF6+nSDoO9PHdxzic+9eKfQLsavN
-	 jEVQtMnRFTy67Pc0gdaJ6gn+80zK+uteEw7kYu39vt8hqJ5QsNBJdV3l75/aMpWAPpwO1
-	 yu43ltd4TFIrcFmFTBLLMaAMLyOKkmorRABzLk6HLe5dxIsiNFovELgZBWme9Z+WgCiSM
-	 M58kKWECDf/gvH2QMlC10Ya+7LmQ9ehQgdakeLjwLljlYq2zeeLsFWPrkK5SC7LysDQQw
-	 ba0cC+k+U/SkSNpW5FZsGHFfpX2qMqfkrwLy61iKZKIuqEj0lJStsuhd4/vHuCF38/w==
+	t=1798598484;
+	b=ZKlD3jPSPjneZsc52HqVPPLbxnKEjfPOlDY993U+2LR9RNIrmbD8Lr09gJym6OUS8WO1
+	 tPeYLclT0wMgm63aJW27tn8eHpw7Z9l5vqPUbjMjpSmc8NnAd6UXxm3NFHlcmdolOVJhO
+	 uXDTSWyLK5mkuhVVNelFoC4MTgYyjBO7iICCAxHL1oNamOSs0/y24nWkm0+gkRjBy8Tbz
+	 juB2IXBMGoJ8TiP8juhynOMZH93u6EY7mV2R4/xUCUEaXCuGg6Qb+/MaFeqDpjDHH5cr3
+	 IoPGtVQeEHSzbmo1rd1mZc7hAOzkUQ80NrtdKpN0EJTkiC6uwe/+7jf89g+X3NS3eQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798598487;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798598484;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=8Cw/wflKgPHwTdiFPEskQUZImPmswF536MUJHeKF0WA=;
-	b=caW+jv/kKUGI+ruEbA7WizA3StqueJSZlJ7vvA3wlcJGtFW+2NwQp7UsChOD4vLsRsNf
-	 UI4+JK/S9gCc6Fbok6FtOSfbhmTNHdkAOZjL4LgnCTX3rYh8BVgi9eldAbXU6D51M6tIk
-	 yAdy039FTPD4mBF7xdQdt3SyeAUaD0zzcz+ePR4zP1kZ/o36PU9peCxrsJ2yft3X70W9A
-	 aCQbiXIuyUEhy5W2+aq/Tb+YLRzEBWb9qqSY9hdDuUAJwijy+/d3JcoD8H1bvPTmErTrO
-	 1P8tkSHLUfGmJUl/fQZMCo59C7ix80DxnFCUWyGGRbT/m/7USYFBp5xZG59vhsfwNtQ==
+	bh=BoP1Hx82mdH3QhPOCYGMG8LecdLiS8M5T5glKEyNwME=;
+	b=UA81+pU9lzfopRugNyqkYJENhkM8TX9/SHV4137FHcr15sF/gUJRJAxSfPrOXk4ydf1R
+	 u7CX4nC4bW0Jbb2ANws8uU72ngpQntb5+1cZYzOHrdjW+93F58CKuLfzek7DgkJJ1Boac
+	 GIGCRtSNLygne4u1+6f8yYPzmtq4u1HLy56CbeQ/oQiKRlAg+p+/gaNLznLBNWmcpcrGk
+	 JERynYmpUm2Hmn5LF6kvqiKVj8wZiwa08neDfFe2Ez6YmyVcAmdIUUJ1DbFVxdgwD3ZA+
+	 8nuXtFb8szhIPdLT6PwHUCUTOx0/LPUE/tz388g99Y+HWrS8WFa/iwdVDo5SlNnR1Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ntI3Il7M;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IF9e8iae;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB893606A686;
-	Wed, 30 Dec 2026 02:41:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6968E606A6AD;
+	Wed, 30 Dec 2026 02:41:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ntI3Il7M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4585F1F000DD;
-	Wed, 30 Dec 2026 02:41:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IF9e8iae
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45C2B1F000DB;
+	Wed, 30 Dec 2026 02:41:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798598487;
-	bh=8Cw/wflKgPHwTdiFPEskQUZImPmswF536MUJHeKF0WA=;
+	s=k20260515; t=1798598484;
+	bh=BoP1Hx82mdH3QhPOCYGMG8LecdLiS8M5T5glKEyNwME=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=ntI3Il7MuVgsPVc90I6nQtEWQ2gFX4kT0nd/S8fcg5cdQucbAWvYl3ed9fGF15gLf
-	 azLv3cZ4qGSWHS8zI25oUUq6NEjOCsTzi56uwzrORrczqJGUxwD15bM7fyOVubCF1l
-	 bUzA4DIB+uqo6QJwaO1aClmWrQ3xTNsRgwHv19yVgMqtt3TpRkkE3J4maeIyQ9liO4
-	 TmQJkRDXAaVxa5ozkomxsTBzlII6EUFBPbOdlx6qpKtk66nYuBU1WNv3f4xh/of+KL
-	 BtIpT1RWhGrw+XXuDCIx860m5P/rTnriMum9uaAoZnYAUk12tgBh6aEtx0dP5AuBTp
-	 LSA2/L1G2speQ==
+	b=IF9e8iaeEAWwXNXnaAJbbjDzqWA2Ig+k1sApQNHzUfr3hNanRUonRONz1hPscrQhK
+	 I3rN/PE22utwn9o+vg69zmqlqOfuzDDkV2NwpmqibV8ELh/hheOeX+ERuwJCfrwpOc
+	 hrTBXtESXPPug1lVx9OiTQZZCOC7stz9vqhgwTRLpYqNcBoQFEUodpIVRbK0o80Gy6
+	 aM8BYIRxKgob8QOpyyFLmTNYpK7cjjKk8owFOSJXA4EQJ9icD1FMASwQq9YZLXwAec
+	 ax38VB6bRgSXsl/dinai1AdN5Fo4tQHn1f8fV4eEt9qe/q6xKF8K9p2InhKqrxZbLJ
+	 OqE+HEbjTiUcg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3D676380820F;
-	Wed, 30 Dec 2026 02:41:27 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3CD6B380820F;
+	Wed, 30 Dec 2026 02:41:24 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,19 +54,20 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] r8152: use 32 KiB rx buffers for RTL8156 below
- SuperSpeed
+Subject: Re: [PATCH net v3] ice: handle 200G PHY types in media type and PHY
+ type
+ dump
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179859848579.3146947.4402646715645169001.git-patchwork-notify@kernel.org>
-Date: Wed, 30 Dec 2026 02:41:25 +0000
-References: <20261221-main-v1-1-bf62a9f34be7@gmail.com>
-In-Reply-To: <20261221-main-v1-1-bf62a9f34be7@gmail.com>
-To: =?utf-8?q?Krzysztof_Soko=C5=82owski_=3Ckrzysiek=2Esokolowski=40gmail=2Ecom?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org,
-	=?utf-8?q?=3E?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, hayeswang@realtek.com,
- netdev@vger.kernel.org, linux-usb@vger.kernel.org,
+ <179859848279.3146947.13617102338373522189.git-patchwork-notify@kernel.org>
+Date: Wed, 30 Dec 2026 02:41:22 +0000
+References: <179800897210.3075337.13439309658448023989@gmail.com>
+In-Reply-To: <179800897210.3075337.13439309658448023989@gmail.com>
+To: Alex Guo <alexguo1023@gmail.com>
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, aleksandr.loktionov@intel.com,
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
  linux-kernel@vger.kernel.org
 
 Hello:
@@ -74,25 +75,24 @@ Hello:
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Mon, 21 Dec 2026 14:31:02 +0100 you wrote:
-> rtl8152_open() allocates RTL8152_MAX_RX receive aggregation buffers of
-> rx_buf_sz each. For the RTL8156 and RTL8156B that is 48 KiB, an order-4
-> allocation, above PAGE_ALLOC_COSTLY_ORDER. On a small system with
-> fragmented memory it fails quickly, open returns -ENOMEM and the link
-> never comes up.
+On Wed, 23 Dec 2026 06:56:12 +0000 you wrote:
+> ice_get_media_type() translates the PHY type reported by firmware into
+> pi->phy.media_type. Commit 24407a01e57c ("ice: Add 200G speed/phy type
+> use") added the 200G phy_type_high bits (ICE_PHY_TYPE_HIGH_200G_*), but
+> did not add them to the phy_type_high switch here, so every 200G PHY
+> type falls through to ICE_MEDIA_UNKNOWN.
 > 
-> Behind a USB 2.0 host the larger aggregation buffer brings nothing, and
-> commit f91a50d8b51b ("r8152: limit the RX buffer size of RTL8153A for
-> USB 2.0") already uses a smaller buffer there for the RTL8153A. Use
-> 32 KiB for the RTL8156 family below SuperSpeed. That is order 3, which
-> the page allocator does not treat as costly, and it still holds a
-> full-size jumbo frame (the RTL8156B accepts an MTU of up to 16362).
+> On an E830 port with a 200G link, phy_type_low is 0 and phy_type_high
+> holds one of the 200G bits, so the media type becomes unknown. As a
+> result ice_get_link_ksettings() reports PORT_OTHER without a media link
+> mode, and ice_set_link_ksettings() returns -EOPNOTSUPP while the link is
+> up, so the speed and advertised modes cannot be changed.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] r8152: use 32 KiB rx buffers for RTL8156 below SuperSpeed
-    https://git.kernel.org/netdev/net/c/3bf0525a8971
+  - [net,v3] ice: handle 200G PHY types in media type and PHY type dump
+    https://git.kernel.org/netdev/net/c/212a89a9c88a
 
 You are awesome, thank you!
 -- 
