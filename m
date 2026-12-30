@@ -1,62 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798610216;
-	b=JUR1cZFFfmBXnq8NcTO9XQjHH+lxRRvrpabisl/iQsd78MHDEmG9OH3nhbcoGiVfcfJW
-	 ONemsXV7Fq064pemIbrRFxRuOCOlSCihOJshJgPgCRQREXliolB14QulpYKRRR4koZ/Au
-	 jkzthb7NYWzApL5MPl1qRh1v52vDBBGu2rFnprEGoA4XqyU0vbs05uqz2g5r2VbjXjVKp
-	 FB1eZ1p65KnaE3b8B7IMdl/1Tcm8QAhmUPKJlbaKuS7+wF8+bOp8GCV9/Qhm4ib/NqIER
-	 AZoRFHZVPaZgo+rWMJyxiBdX9bfE7ultM6E2N3ovGti9Weu2PYdWZZN3tWmi5XWQIPQ==
+	t=1798610226;
+	b=cq6yocgDs22S2EjomQcM2nNQtf+OUhynhL7m4dVvceCI1c9a3QiagBYZna8KC5J2OzRC
+	 L7lI93gn7ExVcbXjhInSbm4X1/gztNCXKWa85IndT72Nwta5cpR4SqYgVD5rndPjEdpjn
+	 +F96Ws6PVyF8VCtz4mlmCs1BWOMZfk/kxFqt00/cePaBWZOzVO54a0EEksTKvVq+4Ax0X
+	 L+thxcT1UAd3qNbN9Ul/yjfmPs4GiKv1liW398u+EwGHAZRWvn12u3pA3M6XMG2VQAjEN
+	 MscW8IrMMyqiWqlTVIBwlDGORBFnWo8FNgX79nxX7DrTor5QFPBLG6zts1epiyh7EGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798610216;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version;
-	bh=mt0nPFV8yxZsC/Jr+i9o7gCknrry8mEzme6fp9SO5v4=;
-	b=jv5cDyWjyLltDzAPF8y4aeGZxMb5rkMhGrtaHBE2kblkHcpJ2SHOYUjDmvr3xidSAPnf
-	 I9j4WXtGfJm1xmUCTTZqSsh9TiZeibjui1/wkrsyKwjzqrZ9dnbfz0puZmW81NpLCAvfB
-	 K7KqYJZ3pUibXnRKDV6APapobSCXD/EJItZO7d6DjIDKmPyCNt8B0p29WRHczbJF0ZObB
-	 +h68llitUoo2gzJU1kbXog4illpIbCbEINGjhNcEBXS+IX/43mZCwy+uqn3DH22YpLiJe
-	 guTL6tQHDjg90NHjekP62Qer2+n8+9KkBZkiic27/Dv1w9z9sMWsa9ZHfRsGOlpt18A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798610226;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:From:To:Cc:Subject;
+	bh=1NLdABJCM26H3vFRWohAxmlXyLFLCV5XipojdlhUWNM=;
+	b=wcbgCXb7ar+p8j059nqVveLhjdqYWZOAwOAdeQ9VGgwp94ck+bGf6BHqruXKFhXydICl
+	 WQTFT7n7KUtYjRKUaKziNZXHJnoJje2K1VN+ZlOZx8xrlIuQDYtJGkhmAsS5JWNHeQsQO
+	 xbZh/yJ9w8ZEz+I967F/d2prMcl3TB1zkU6ZWrYxM2A5/L2q1X6qkNDbCveBxvR6tWVpg
+	 2bWfikGdB7nAInobAUdGXHsnL1ToB8sopJ3bScLGcetKgWFp0CbZRMWZDHtXa2aZfEXbG
+	 kWqnGzeZdjDRwv98hZXyXl7zoUKio3dFzMoFP8j5mk3ohwRes74OrBSjZ8WNdFD+uVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=sWXu9h8g;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C68BC606A31F;
-	Wed, 30 Dec 2026 05:56:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C68BC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=BGl1zUT3;
+	arc=none smtp.remote-ip=74.125.82.46
+Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D8CE606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 05:57:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D8CE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=sWXu9h8g
-Received: from UbuntuVM-22.efytirfs5hsengjwslc1ligxab.xx.internal.cloudapp.net (unknown [20.112.67.58])
-	by linux.microsoft.com (Postfix) with ESMTPSA id B3FF120B7167;
-	Tue, 29 Dec 2026 21:56:44 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com B3FF120B7167
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1798610204;
-	bh=mt0nPFV8yxZsC/Jr+i9o7gCknrry8mEzme6fp9SO5v4=;
-	h=From:To:Cc:Subject:Date:From;
-	b=sWXu9h8gQbzvIbYLSXGm4kYjJTnHcIF1JcsrxpVXLk5XJRGx1eDgdP+xbv1q8b7NA
-	 kHAHO4G5zjll+itP/t3vJMS5juPbHgtDFX6gmBGHPFeXF43XqfeIaGEkFv5OTSAd9o
-	 3JY6vg2+pO4AIP9NQ8xTliyNHbeQXlUPjd1hubi0=
-From: Hardik Garg <hargar@linux.microsoft.com>
-To: Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Hamza Mahfooz <hamza@kernel.org>,
-	Allen Pais <apais@linux.microsoft.com>,
-	Michael Kelley <mhklinux@outlook.com>
-Cc: Naman Jain <namjain@linux.microsoft.com>,
-	Saurabh Sengar <ssengar@linux.microsoft.com>,
-	Roman Kisel <vdso@mailbox.org>,
-	linux-hyperv@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] mshv_vtl: Set up the register page on all CPUs or none
-Date: Wed, 30 Dec 2026 05:56:39 +0000
-Message-Id: <20261230055639.757132-1-hargar@linux.microsoft.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=BGl1zUT3
+Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1ca3adc79c1so247389c88.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 21:57:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=asu.edu; s=google; t=1798610225; x=1799215025; darn=vger.kernel.org;
+        h=subject:cc:to:from:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1NLdABJCM26H3vFRWohAxmlXyLFLCV5XipojdlhUWNM=;
+        b=BGl1zUT36XCyeEXmVqTPL43k7VTsQGXwo5Sm1QyNNhzvN2Uo7WGknWJsNIXEFOUQlm
+         fcV63TK+xXW0KT/molujbVl1a4YOhAW8y4LJsS9FuOg7RLOcrujLtMBiw38J/xZ0GvJ/
+         B7d4BVrSQ3OzGm5fnyiN/1RooagzsU6mfCmDnQXNEXn5UR8sGNv0fp4CIG9DST6mgruJ
+         TrH8eM/zuopqKh6zbAM0HdjlJXG9qWrd/2caQTHLvCkr+6sdcp/kAqvD6cQlnnQoc9vA
+         04fo9DiwC9YGqfXPElvZp08JAWFmwrbOaJmWYhzaSt6wIxW2IHNGM8rTKW4KUEKnLLkZ
+         7eQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798610225; x=1799215025;
+        h=subject:cc:to:from:date:message-id:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1NLdABJCM26H3vFRWohAxmlXyLFLCV5XipojdlhUWNM=;
+        b=1KMRUQ1dy4XTC/TCO/I4dzTGJq27GlOCDehWsiAHsVqfaIjH7u7LR+l/rXujCNuv/E
+         uAV+6NjTEnI+aKeoFi9KCh38zkY3zH7MHmY8xOL49iV176NL9wpxIoEAKBXruJXcGwhp
+         X+YqPE1zPNfpqsow2a5r77WxtU9Z2oTWvDb40MFKzRQOQII9AUGM8R6oj6OSAhaxlgc4
+         4pYDi6iiPuLJPyA5SOeHYqTiwrM2fj6h7n92y/vcNi5KFlH801mJWSFanroCCVeVKWqj
+         tYzg2qWlFoprL71rfnNyqQlp5LF8L3EPJpfNS29eLp3TOGA9AtwKaS3ZRdxkR4q195jg
+         Tl9Q==
+X-Forwarded-Encrypted: i=1; AL+hErE0+k9BKtt3OLDrDNhkkatTYlci8j1KOakUbnKAV3pEocsGpfsG5EOZHLFLvJn89cPUn72oUKZCuhHPIqA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFtuYZi1bBll6pV1GVoGMWwJvJNf8TKGHit6AzfxOkkntK+xwTM
+	xtX73wr2D5H7A+1lowblDF6ei/PgTEx9zYbmbVBWADGbmHbYGOqMQ79s7gvRzUybLQ==
+X-Gm-Gg: AZFdTZeJ0+j0VXNQdoypFwoPJ+q8WdJkqRuE16693kF0azYLye8iWEtNp6cCBqWOvtL
+	lzarMUY2kKxp7bbjgraqsC7xwUR4Vh/xJnB5BFF/sC++H+2IvUzQnT3iUGpXt3J83l8xSOcR4cv
+	B0KqxFVZLKJMrDWFbM1qZ8PqF/BcdYvj9bNvmdQIhKPMa186fWQjq8ajm+zfJ20Y+tU788wPrWF
+	VkTZPxSvbTCmaFub1Rvt0HMRtPLFDuFPZR+nRH3Np9M9DIDP/ZaIA23BVduwafLFzgftGXxJQ3K
+	KChPEaIC9KVLetzo+RBVd9+XOUL/tzCkdzH/lVzKMI1Abw4e/YZQL9XjyyyN0GS988O2IAwHp3w
+	FdHbICrqlMYXz9JvY8oepEy8oph8p/20SqOXMiZsNo3DGK4m3rubk6aKNzO3D4fVYvJ+yjDAVwN
+	95MY8N4vI12fNh3S1uKsVYa4azhhRlcsTEbYjG4h6t0bvPK/ov6zGGzn5QMEM5vTwPFfiHD1QK+
+	m7Tw7WOFsK3uRGK/KFpTWFU2LTq7jVDUylGMwYAU4xHIvn2k422NK2K0i66q+obN3smu0r6hQ9v
+	yNTgSglmCPgq38UNFfzmsNmLL467xmQptCI=
+X-Received: by 2002:a05:701a:6991:10b0:1c3:86f5:e134 with SMTP id a92af1059eb24-1c9b8c2a000mr32759447c88.1.1798610224629;
+        Tue, 29 Dec 2026 21:57:04 -0800 (PST)
+Received: from 18-timerfd-clock-set-expiry.eml ([2607:fb91:4185:7cd1:bff7:70cf:507c:7bf6])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm85681337c88.2.2026.12.29.21.57.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 21:57:04 -0800 (PST)
+Message-ID: <6b349d30.7df6cd52.326fe4.e145@mx.google.com>
+Date: Tue, 29 Dec 2026 21:57:04 -0800 (PST)
+From: Rahul Priolkar <rahul.priolkar@asu.edu>
+To: "Alexander Viro" <viro@zeniv.linux.org.uk>,
+ "Christian Brauner" <brauner@kernel.org>, "Jan Kara" <jack@suse.cz>,
+ "Anna-Maria Behnsen" <anna-maria@linutronix.de>,
+ "Frederic Weisbecker" <frederic@kernel.org>,
+ "Thomas Gleixner" <tglx@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [BUG] timerfd: a clock change can expire a relative timer early
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,220 +93,74 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-When the hypervisor provides the intercept page, mshv_vtl_alloc_context()
-sets up a register page on each CPU as it comes online. If allocating or
-enabling the page fails, it only warns, and the CPU comes online without
-a register page. The global mshv_has_reg_page is set as soon as setup
-succeeds on any CPU, and MSHV_CAP_REGISTER_PAGE returns it to user
-space. User space checks the capability once and then maps the register
-page of every CPU, so it gets SIGBUS on a CPU without one. Commit
-874194a8de75 ("mshv_vtl: Check per-CPU register page before mmap")
-turned the NULL pointer dereference on that path into SIGBUS, but the
-capability still reports a register page that a CPU does not have.
+Hello,
 
-Decide once whether the register page is used, and then require it on
-every CPU:
+We observed that a relative timerfd, first set with
+TFD_TIMER_CANCEL_ON_SET and then rearmed without it, expires early
+when the system clock is set concurrently.
 
-- Allocate the register pages of all possible CPUs up front with
-  vzalloc(), so that a CPU coming online only has to enable its page.
-- Some hypervisors reject HV_X64_REGISTER_REG_PAGE even though they
-  provide the intercept page, and user space can do without it. Support
-  does not depend on the CPU, so try to enable the page on the CPU
-  running the driver init. If that fails, free the pages and run without
-  them.
-- Otherwise, fail the online of any CPU whose register page cannot be
-  enabled, which fails the driver init for the CPUs online at that time.
-  Log the error with pr_err() instead of WARN(), as it comes from the
-  hypervisor, not from a kernel bug.
+timerfd_clock_was_set() reads ctx->might_cancel before taking
+ctx->wqh.lock, but increments ctx->ticks only after taking it.
+Concurrently rearming the timer without TFD_TIMER_CANCEL_ON_SET clears
+might_cancel and resets ticks to zero under the lock. A handler
+that reads might_cancel before the rearm and locks after it
+therefore increments ticks on the new timer, which is relative and
+without the cancel flag, so it expires early even though it should
+not be cancelled.
 
-Replace mshv_has_reg_page with a check of the page allocation, which is
-made before the hotplug state is set up and does not change after that.
-As before, the register pages are not freed when the driver is removed,
-as nothing disables their overlays.
+Starting from a cancel-on-set timer (ctx->might_cancel = 1):
 
-Fixes: 7bfe3b8ea6e3 ("Drivers: hv: Introduce mshv_vtl driver")
-Reported-by: Michael Kelley <mhklinux@outlook.com>
-Closes: https://lore.kernel.org/all/SN6PR02MB4157E82658A24F00691EEC8BD4832@SN6PR02MB4157.namprd02.prod.outlook.com/
-Link: https://lore.kernel.org/linux-hyperv/SN6PR02MB4157CF364DA2C0CC657A6DCBD450A@SN6PR02MB4157.namprd02.prod.outlook.com/
-Suggested-by: Michael Kelley <mhklinux@outlook.com>
-Signed-off-by: Hardik Garg <hargar@linux.microsoft.com>
----
-Changes in v2:
-- Allocate the register pages of all possible CPUs up front with
-  vzalloc() and enable them from the existing hotplug state, instead of
-  allocating them per CPU from a separate hotplug state (Michael).
-- Probe the register page once during driver init and run without it
-  if the hypervisor rejects it. After that, fail the CPU online instead
-  of falling back. This removes the per-CPU state tracking, the teardown
-  callback and the RCU and acquire/release ordering (Michael).
-- Keep the comment that CPU hotplug is not supported in VTL2 (Michael).
-- Change the subject to match the new approach.
-- Drop Naman's Acked-by, as the patch was reworked.
-- Rebase on hyperv-next.
+  T1: clock_settime()              T2: timerfd_settime()
+    |                                |
+    |-- timerfd_clock_was_set()      |
+    |   seen_might_cancel = 1        |
+    |   (unlocked read)              |
+    |                                |
+    |                                |-- timerfd_settime():
+    |                                |   ctx->might_cancel = 0
+    |                                |   lock wqh; ctx->ticks = 0
+    |                                |   arm new timer (relative); unlock
+    |                                |
+    |-- lock wqh                     |
+    |   ctx->ticks = 1               |
+    |   (on the new timer)           |
 
-v1: https://lore.kernel.org/all/20261214213358.547122-1-hargar@linux.microsoft.com/
+The new timer therefore reports a spurious expiration.
 
- drivers/hv/mshv_vtl_main.c | 82 +++++++++++++++++++++++++++-----------
- 1 file changed, 59 insertions(+), 23 deletions(-)
+We reproduced the issue on v7.4 (87b69755cfd3) using x86_64 KVM guests.
+The test used a one-hour relative timer, with one thread setting
+the system clock concurrently with the timer-setting thread. That
+produced 308 spurious expirations in 30 seconds; with the clock
+left alone, there were none.
 
-diff --git a/drivers/hv/mshv_vtl_main.c b/drivers/hv/mshv_vtl_main.c
-index b71e441308f0..c4651d7cb235 100644
---- a/drivers/hv/mshv_vtl_main.c
-+++ b/drivers/hv/mshv_vtl_main.c
-@@ -55,7 +55,12 @@ static wait_queue_head_t fd_wait_queue;
- static bool has_message;
- static struct eventfd_ctx *flag_eventfds[HV_EVENT_FLAGS_COUNT];
- static DEFINE_MUTEX(flag_lock);
--static bool __read_mostly mshv_has_reg_page;
-+
-+/*
-+ * Register pages of all possible CPUs, or NULL if the register page is not
-+ * used. Never freed, as nothing disables the hypervisor overlays on them.
-+ */
-+static void *mshv_vtl_reg_pages __read_mostly;
- 
- /* hvcall code is of type u16, allocate a bitmap of size (1 << 16) to accommodate it */
- #define MAX_BITMAP_SIZE ((U16_MAX + 1) / 8)
-@@ -86,7 +91,6 @@ struct mshv_vtl {
- 
- struct mshv_vtl_per_cpu {
- 	struct mshv_vtl_run *run;
--	struct page *reg_page;
- };
- 
- /* SYNIC_OVERLAY_PAGE_MSR - internal, identical to hv_synic_simp */
-@@ -164,7 +168,7 @@ mshv_ioctl_check_extension(void __user *user_arg)
- 	case MSHV_CAP_CORE_API_STABLE:
- 		return 0;
- 	case MSHV_CAP_REGISTER_PAGE:
--		return mshv_has_reg_page;
-+		return !!mshv_vtl_reg_pages;
- 	case MSHV_CAP_VTL_RETURN_ACTION:
- 		return mshv_vsm_capabilities.return_action_available;
- 	case MSHV_CAP_DR6_SHARED:
-@@ -216,35 +220,53 @@ static struct mshv_vtl_run *mshv_vtl_cpu_run(int cpu)
- 
- static struct page *mshv_vtl_cpu_reg_page(int cpu)
- {
--	return *per_cpu_ptr(&mshv_vtl_per_cpu.reg_page, cpu);
-+	return vmalloc_to_page(mshv_vtl_reg_pages + cpu * PAGE_SIZE);
- }
- 
--static void mshv_vtl_configure_reg_page(struct mshv_vtl_per_cpu *per_cpu)
-+/* Enable @reg_page as the register page of the current CPU. */
-+static int mshv_vtl_configure_reg_page(struct page *reg_page)
- {
- 	struct hv_register_assoc reg_assoc = {};
- 	union hv_synic_overlay_page_msr overlay = {};
--	struct page *reg_page;
--
--	reg_page = alloc_page(GFP_KERNEL | __GFP_ZERO | __GFP_RETRY_MAYFAIL);
--	if (!reg_page) {
--		WARN(1, "failed to allocate register page\n");
--		return;
--	}
- 
- 	overlay.enabled = 1;
- 	overlay.pfn = page_to_hvpfn(reg_page);
- 	reg_assoc.name = HV_X64_REGISTER_REG_PAGE;
- 	reg_assoc.value.reg64 = overlay.as_uint64;
- 
--	if (hv_call_set_vp_registers(HV_VP_INDEX_SELF, HV_PARTITION_ID_SELF,
--				     1, input_vtl_zero, &reg_assoc)) {
--		WARN(1, "failed to setup register page\n");
--		__free_page(reg_page);
--		return;
-+	return hv_call_set_vp_registers(HV_VP_INDEX_SELF, HV_PARTITION_ID_SELF,
-+					1, input_vtl_zero, &reg_assoc);
-+}
-+
-+static int mshv_vtl_setup_reg_pages(void)
-+{
-+	void *reg_pages;
-+	int cpu, ret;
-+
-+	/* Each page is mapped to user space on its own, so use PAGE_SIZE. */
-+	reg_pages = vzalloc(array_size(nr_cpu_ids, PAGE_SIZE));
-+	if (!reg_pages)
-+		return -ENOMEM;
-+
-+	/*
-+	 * Some hypervisors reject the register page even though they provide
-+	 * the intercept page, and user space can do without it. Support does
-+	 * not depend on the CPU, so try it on this one and use the register
-+	 * page on all CPUs or none.
-+	 */
-+	cpu = get_cpu();
-+	ret = mshv_vtl_configure_reg_page(vmalloc_to_page(reg_pages +
-+							  cpu * PAGE_SIZE));
-+	put_cpu();
-+	if (ret) {
-+		pr_info("%s: register page not available: %d\n", __func__, ret);
-+		vfree(reg_pages);
-+		return 0;
- 	}
- 
--	per_cpu->reg_page = reg_page;
--	mshv_has_reg_page = true;
-+	mshv_vtl_reg_pages = reg_pages;
-+
-+	return 0;
- }
- 
- static void mshv_vtl_synic_enable_regs(unsigned int cpu)
-@@ -342,14 +364,22 @@ static void mshv_vtl_vmbus_isr(void)
- static int mshv_vtl_alloc_context(unsigned int cpu)
- {
- 	struct mshv_vtl_per_cpu *per_cpu = this_cpu_ptr(&mshv_vtl_per_cpu);
-+	int ret;
-+
-+	/* Once the register page is in use, no CPU may come online without it. */
-+	if (mshv_vtl_reg_pages) {
-+		ret = mshv_vtl_configure_reg_page(mshv_vtl_cpu_reg_page(cpu));
-+		if (ret) {
-+			pr_err("%s: CPU %u: failed to set up register page: %d\n",
-+			       __func__, cpu, ret);
-+			return ret;
-+		}
-+	}
- 
- 	per_cpu->run = (struct mshv_vtl_run *)__get_free_page(GFP_KERNEL | __GFP_ZERO);
- 	if (!per_cpu->run)
- 		return -ENOMEM;
- 
--	if (mshv_vsm_capabilities.intercept_page_available)
--		mshv_vtl_configure_reg_page(per_cpu);
--
- 	mshv_vtl_synic_enable_regs(cpu);
- 
- 	return 0;
-@@ -361,6 +391,12 @@ static int hv_vtl_setup_synic(void)
- {
- 	int ret;
- 
-+	if (mshv_vsm_capabilities.intercept_page_available) {
-+		ret = mshv_vtl_setup_reg_pages();
-+		if (ret)
-+			return ret;
-+	}
-+
- 	/* Use our isr to first filter out packets destined for userspace */
- 	hv_setup_vmbus_handler(mshv_vtl_vmbus_isr);
- 
-@@ -926,7 +962,7 @@ static vm_fault_t mshv_vtl_fault(struct vm_fault *vmf)
- 	if (real_off == MSHV_RUN_PAGE_OFFSET) {
- 		page = virt_to_page(mshv_vtl_cpu_run(cpu));
- 	} else if (real_off == MSHV_REG_PAGE_OFFSET) {
--		if (!mshv_has_reg_page)
-+		if (!mshv_vtl_reg_pages)
- 			return VM_FAULT_SIGBUS;
- 		page = mshv_vtl_cpu_reg_page(cpu);
- 	} else {
+[   16.088813][ T5044] BUG: KCSAN: data-race in do_timerfd_settime / timerfd_clock_was_set
+[   16.088822][ T5044] 
+[   16.088825][ T5044] read to 0xffff88801c147358 of 1 bytes by task 5047 on cpu 2:
+[   16.088831][ T5044]  timerfd_clock_was_set+0x115/0x290
+[   16.088838][ T5044]  clock_was_set+0x503/0x560
+[   16.088844][ T5044]  do_settimeofday64+0x2c3/0x520
+[   16.088872][ T5044]  do_sys_settimeofday64+0x18f/0x1c0
+[   16.088880][ T5044]  posix_clock_realtime_set+0x21/0x40
+[   16.088888][ T5044]  __x64_sys_clock_settime+0x179/0x1b0
+[   16.088894][ T5044]  x64_sys_call+0x1c5f/0x2660
+[   16.088902][ T5044]  do_syscall_64+0x171/0x590
+[   16.088912][ T5044]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   16.088918][ T5044] 
+[   16.088921][ T5044] write (reordered) to 0xffff88801c147358 of 1 bytes by task 5044 on cpu 3:
+[   16.088926][ T5044]  do_timerfd_settime+0x2cc/0xb00
+[   16.088933][ T5044]  __x64_sys_timerfd_settime+0xc3/0x160
+[   16.088939][ T5044]  x64_sys_call+0x160c/0x2660
+[   16.088946][ T5044]  do_syscall_64+0x171/0x590
+[   16.088952][ T5044]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+[   16.088958][ T5044]   |
+[   16.088958][ T5044]   +-> reordered to: do_timerfd_settime+0x2e0/0xb00
+[   16.088964][ T5044] 
+[   16.088965][ T5044] Reported by Kernel Concurrency Sanitizer on:
+[   16.088971][ T5044] CPU: 3 UID: 0 PID: 5044 Comm: timerfd-cancel- Not tainted 7.4.0 #1 PREEMPT(full) 
+[   16.088978][ T5044] Hardware name: QEMU Ubuntu 26.04 PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1ubuntu1 04/01/2014
 
-base-commit: 155cc39c019b5f0a2dbc85601064e09a920129c2
--- 
-2.34.1
+Could you please confirm this finding in timerfd?
 
+Thank you,
+Rahul Priolkar
