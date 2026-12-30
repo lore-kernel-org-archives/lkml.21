@@ -1,65 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798589442;
-	b=mAPyC1XDgL7tkQX+UH0a2bY5ja2BU8f69DyCDY+BXG7p4KsbQYlp8bP5zrZQXjjBo4sB
-	 DWIYvJci8GFu3hF+VuuuecFx71z0Rycv14V9VfC1Ro5Grtq31wWQvmO4QnUP+HaH+4lSb
-	 cXupsb4mF/phfOPysxZZYFGjzqYxJsI34cfAwxB4eTjPxn9qT+NChqWowI1875KdAW/5z
-	 EPk2tmNSspLdLth7ylmCJjx5N4Z5X3rBKNnLoGBswZUpnaZY4On3p9gar29BUfntgymaN
-	 p0V1N2pfPKm6vQQieSKgbu8uy128BUmlLGAc44qFXA5lsLGnKsIFPO7mDIY4wfGugUg==
+	t=1798589473;
+	b=ki9JqPfk/m6yYZ7AC1tHZFO+pvM9I1XdTPY2uUlmjnZsJNtZW7DtX9eZCMginu27p+zn
+	 w37lduy23RbGCNqJDT/9rEIq7XLMF4OdPmvv4CHI9pcn+6KpE2fDOtTfKrsftJZkmrVWq
+	 OwHAFLW8YXbTkbt8Dd74TEiCdl49WXpcEoGZusqjZTnMJ5fmKa0BOpxnNNMztzyTiDQ/N
+	 mnytAl9WFeXDkfqYjTLCKUeqSGqjKpmDGjl7IdzP7XDgUg+2rtudlLNNw2S/PxY7SLoqg
+	 jBOERtqSYdfTvMh3/zPuY8eaAXxb+feHWs1pm+31cpC42pbZchrffyFdjtRIM3KEp9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798589442;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798589473;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=fNt60D4ofhpZLEJuOLTOw/qpcxF+5QlwGMhjXIdNBYM=;
-	b=3SUxxc4YWkMlNS51gQCh3WN1X6oSgTC3NgaprxVqMZbwQMxGaZ2NQ0K3Wb6wZZZvZylc
-	 Zv3rWUJdRZsYenCbQDesLlTFCF06cChogFeqp2fyxYwzbNzNZjPTenzw6hQV8Z4hiC8C7
-	 f/JX+GzyyjIwLM4W4dVx/yMViP+BD/f9hNpsH0vHsCvO35RsBQ/BA76VEoS1q07t57lYv
-	 KE0wbLu8PqmufLbBetEeOZ7UnRyA+uPbrILYhXJXgadu6kGX6NZk669fZbebw7aZ4CoHX
-	 PG5MTFCCD/rj1hUDUSqjdb57GjjhiPVbbuGHFgkiMJdVseKs/tFp36K6vTt4ZU/sXFw==
+	bh=8J2QUeiD2pY9G9qA+ezw5bbOx3n35QkarBoSQoHUX1E=;
+	b=r8kHbPekrknjbN37kLMbc39GIidWZtIFg1GD8TiHqUz217a6HJ0sEm6/HH0kDe7ofqN/
+	 mJisc+/MIEYxVU5wzi/mq9gIXFlDOWDDZlcmRQVezR3vEfnt4FH4td690iR1BMOdvS0K2
+	 wJJmW4Fr/01nwOg9aOAXhBfnuyOs1MBtkmch6ij0KOoCnKMyeA2dN6A7wbncY9hpMmcaa
+	 zCmTs0V874EcV06J0trirSaFFxc3LpWc6h2QwjbyJklIpwWMXlZRDR948kMvmcwVzbT51
+	 KzBllRb8IBWlXfcOfTb/w88Gz0XG8LC8hqlFkXQb8unzGLhoNK1NFgvS8u96CVZtlDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1QqK1pH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=virtuozzo.com;
+	spf=pass smtp.mailfrom=virtuozzo.com;
+	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=aKts1jeX;
+	arc=none smtp.remote-ip=130.117.225.111
+Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F07D6606A31F;
-	Wed, 30 Dec 2026 00:10:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B385606A31F;
+	Wed, 30 Dec 2026 00:11:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B385606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1QqK1pH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 381431F000D9;
-	Wed, 30 Dec 2026 00:10:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798589441;
-	bh=fNt60D4ofhpZLEJuOLTOw/qpcxF+5QlwGMhjXIdNBYM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=d1QqK1pHCZMjv5JlzLjOAENFsuYDnvq9Q2kC7zshmqVgY5Cn/I5lQBSJLp0VUCKK2
-	 gcUb+oDR99buOO7uaAJXYoHGj2VST7YSnrhIhVNhOdL6OMfx8xvWfm2P9O6AGtX5fp
-	 GhCYR9Fy8X2cqL1tbCbqcF0GxtGe8UKwbgeuy3l+oAIRmGzsjc7Q48/c48ASh5XtMK
-	 6JnFeu68xxU9wUvaRnzILfa1dN/2EGHsQIEPyeA8A8FwZgYzKXX+Psy8SB9nYXxFe3
-	 vAu1OChCBKNG7NH4xm/Q4oDDpLlgzT7V8T/th/SMv1JN3MjLhy8QcR+mzkwdu5NkAv
-	 UhiWlSKYX/KGg==
-Date: Tue, 29 Dec 2026 16:10:40 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Kenny Hsieh <kenny_hsieh@jabil.com>
-Cc: "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
- "jk@codeconstruct.com.au" <jk@codeconstruct.com.au>,
- "matt@codeconstruct.com.au" <matt@codeconstruct.com.au>,
- "andi.shyti@kernel.org" <andi.shyti@kernel.org>, "peda@lysator.liu.se"
- <peda@lysator.liu.se>, "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
- "davem@davemloft.net" <davem@davemloft.net>, "edumazet@kernel.org"
- <edumazet@kernel.org>, "pabeni@redhat.com" <pabeni@redhat.com>,
- "willemb@google.com" <willemb@google.com>, "linux-i2c@vger.kernel.org"
- <linux-i2c@vger.kernel.org>, "linux-kernel@vger.kernel.org"
- <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH net-next v7] mctp i2c: add sysfs control for mux child
- netdevs
-Message-ID: <20261229161040.7fa4f922@kernel.org>
-In-Reply-To: <DM8PR02MB808785F9994004A682D1B74F8E22A@DM8PR02MB8087.namprd02.prod.outlook.com>
-References: <20261221083509.162474-1-kenny_hsieh@jabil.com>
-	<179810137864.179043.5098738201634974812@kernel.org>
-	<DM8PR02MB808785F9994004A682D1B74F8E22A@DM8PR02MB8087.namprd02.prod.outlook.com>
+	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=aKts1jeX
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
+	Content-Type; bh=8J2QUeiD2pY9G9qA+ezw5bbOx3n35QkarBoSQoHUX1E=; b=aKts1jeXbwP7
+	A18pRL1c6bWdtBK4dl42uRPGOEykZtsQqEoNcKU/ROkyy54AtbVztUGQrDCKCivLaXJjHps/MO5QZ
+	BJNpxvHFf7DVHy48Hah4BtlG+dQhHYtDd5xyED0dGS8vr9O4oxusPVJ13IPFMT7zebk8ak6ExWWw5
+	IuNpysvcDmu5rdsK3rahA+mCWpbkRO4v7TO5rxH/Wbm3WvpqcTRY5cZyDPAd/bycBuK6fFH0P8VmT
+	4T9SEX4aWsZQASong+FqIzjZonz1j0jaC2rvvUenLSaiqisVLZ/bgKMKt0JGLsHKclYDNm6AchsGS
+	2VBy72qM6c9aoT/lAhlt7g==;
+Received: from ch-vpn.virtuozzo.com ([130.117.225.6] helo=LekKit-T14)
+	by relay.virtuozzo.com with esmtp (Exim 4.96)
+	(envelope-from <eva.kurchatova@virtuozzo.com>)
+	id 1xihGw-003fCM-37;
+	Wed, 30 Dec 2026 01:10:41 +0100
+From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
+To: Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Makarand Sonare <makarandsonare@google.com>,
+	Jim Mattson <jmattson@google.com>
+Cc: linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] KVM: nVMX: Expire a VMX-preemption timer whose deadline has passed
+Date: Wed, 30 Dec 2026 02:10:29 +0200
+Message-ID: <20261230001043.484219-2-eva.kurchatova@virtuozzo.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261230001043.484219-1-eva.kurchatova@virtuozzo.com>
+References: <20261230001043.484219-1-eva.kurchatova@virtuozzo.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,22 +77,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Mon, 28 Dec 2026 02:40:56 +0000 Kenny Hsieh wrote:
-> > - [Medium] A sysfs write can create an MCTP netdev for an adapter whose
-> >   device_add() has not finished.  
-> 
-> Same as on v4 to v6. The probe walk has the same window, and the
-> proper fix belongs in the driver core.
+Return '0' from vmx_calc_preemption_timer_value() if L1's TSC is already
+past the deadline of the emulated VMX-preemption timer, so that the timer
+expires before L2 runs, instead of returning a wrapped timeout. Commit
+850448f35aaf ("KVM: nVMX: Fix VMX preemption timer migration") added the
+function with this check, and commit 8d7fbf01f9af ("KVM: selftests: VMX
+preemption timer migration test") dropped it.
 
-To be clear - it's on you to fix driver core if it's not able
-to safely support the feature you're about to add.
-And the whole dance you're doing seems odd so it'd be good
-to CC driver core maintainers on this patch, too.
+The deadline is kept across a nested VM-Enter that is not a VMLAUNCH or
+VMRESUME by L1: on RSM back to L2, and when KVM_SET_NESTED_STATE restores
+it. If L1's TSC has passed the deadline by then, e.g. because the timer
+ran out while the vCPU was in SMM, the subtraction wraps and
+vmx_start_preemption_timer() arms the hrtimer with a bogus timeout of up
+to an hour or more instead of forcing a VM-Exit to L1 at once.
 
-Also, net-next is closed now. Please don't repost before
-second week of Jan
+Fixes: 8d7fbf01f9af ("KVM: selftests: VMX preemption timer migration test")
+Cc: stable@vger.kernel.org
+---
+ arch/x86/kvm/vmx/nested.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/arch/x86/kvm/vmx/nested.c b/arch/x86/kvm/vmx/nested.c
+index d0e09d59c416..e22a992c8e25 100644
+--- a/arch/x86/kvm/vmx/nested.c
++++ b/arch/x86/kvm/vmx/nested.c
+@@ -2263,6 +2263,9 @@ static u64 vmx_calc_preemption_timer_value(struct kvm_vcpu *vcpu)
+ 			vmcs12->vmx_preemption_timer_value + l1_scaled_tsc;
+ 		vmx->nested.has_preemption_timer_deadline = true;
+ 	}
++	/* The deadline can pass while L2 isn't running, e.g. while in SMM. */
++	if (vmx->nested.preemption_timer_deadline <= l1_scaled_tsc)
++		return 0;
+ 	return vmx->nested.preemption_timer_deadline - l1_scaled_tsc;
+ }
+ 
 -- 
-pw-bot: defer
+2.98.0
+
