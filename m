@@ -1,71 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.220.129.60
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798624778;
-	b=viyuD6UItFmuapXkI8PrJIHtttprstmdqi+zMpI6A9p0cQmzsnocCuJFdkp5vUkEIm7/
-	 bxu+Fasb6R6mwMIy5zKTUCf+0+LD3fcm6+sqVnWKndHQPCQ6RqM6CN+GZh8pBgaVkR9M8
-	 7tRDOlinTcqhkw2FPoShCjlfm86V2ZcnMT04Vwz1A0MwGxeFf3kanCrNzOjHeU1CN/y7w
-	 6QpnfdNDefEl8F8Zz6zVi0sRdJS/l6Nh1UTFOOtHXF1nxc9Av7ziiPVClywP5m86EJyeh
-	 bF32iwGs6luzINIftcFQSR2G6JhoQ5FgyQ3QsJvefldS988AgXscT0+DXrqZ6t3OjNg==
+	t=1798624780;
+	b=Xo/DkWaWCwjNYQqIMZ8XiGqSfgzUs7Lod7R2b2od72PF7DLs8WgEovgh8xr08pMRy1an
+	 TUO0upHLBbF6IKQxphfzZX+GJVr7pBeXnHIbvIoQKOYJdhPpYtdSvhkqx5l0pTK8p/wcG
+	 G4+0AM3Lnef80rnO8WUMIoAfjO4quBbNokw5lXX81Pc+GkWWFrnN5Az8rNlPcay7n3IKF
+	 IdNK2WkmRVBLGWs9Epx46eqIaiBC5RZ+sW2GeERL1x8AV6pK9CqwvLD9Glvy3X7VMiwGv
+	 MXNR0kUysgnZE0ikMve6BEU4e+aooFgrZTBD6tYAiVu19YqKVrdQSed+9G72qeRS0Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624778;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:Content-Language:To:Cc:
-	 References:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-UID:X-Rspamd-UID;
-	bh=3vO/AOEub5+UcZ4ipSPRFWMNPMGw4WVon6SiD1Qxphk=;
-	b=iDZIl+/XFzqPysCGLaz4yYUCAu/WtZemnPody71pQsyQ1jObQPdeI7Gl0PMXg9Cw0wDI
-	 Yzqd01MT5AWbdLgqBHQjMWt3+N41u5a/P7XD3IDD98W4uk80+sg2J7X/zJ/E9Gk4dCRjj
-	 abxGw4CSiqoYQekHmIvpwM6Wj+k7ryE7flynivefWGtAGh9jV+agJ8Ov7b3PWSDngaIAg
-	 yNCoTV+wrVHVADn/KfSK4gsch7H5c0oUtNZ+hU6eU5DWEMGmpJoskP+xpsGF7JnGYbsbC
-	 j28qwkVfNNNl3CD9F8JB2OMIe5Ib9OSheJzGjPEhkTZC+l+GAqJ5df5K7k7wU1L67KQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798624780;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=SOjb5XVR+ZvdTZZ5ppTVF6UqPqMnA60NBkw35rPF+sw=;
+	b=3JhimDnliY9xmuyJm5eYtYEcUtotpr0/JDRSatpEOhmhp6FUiNTsNvHm6KXN4buh8zpA
+	 2Srd2MPs9HdmxX14J3yPlCl9R0KUSSLX3K90kkAmogBr4WrhVGcQTKDZuz38BQQJUrBTJ
+	 rc6IxZM9pGxaA7w7sXmRzjqwIQk+At1V1WFWR8bd8VwSrZ5Vxlqa3OChAftOKTOR3ltRz
+	 6HInVlh8HSYLl68vXRaNrst8i0SK5kyPbuI3y85m/Q6EUliFmwYjhib7bRevO512tahuD
+	 B7lSh53S16J2wxcCQuODkNMjdm6vy0m90zHKqXIyhuUT8fXsr3BVYTFEIw+v0VisnaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=f-seidel.de;
-	spf=pass smtp.mailfrom=f-seidel.de;
-	dkim=pass header.d=f-seidel.de header.i=@f-seidel.de header.a=rsa-sha256 header.s=DKIM001 header.b=KARDTTS5;
-	arc=none smtp.remote-ip=85.220.129.60
-Received: from smtp052.goneo.de (smtp052.goneo.de [85.220.129.60])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=kernel.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AC1D606A31F;
-	Wed, 30 Dec 2026 09:59:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AC1D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=f-seidel.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=f-seidel.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=f-seidel.de header.i=@f-seidel.de header.a=rsa-sha256 header.s=DKIM001 header.b=KARDTTS5
-Received: from hub1.goneo.de (hub1.goneo.de [85.220.129.52])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
-	(No client certificate requested)
-	by smtp5.goneo.de (Postfix) with ESMTPS id 35DF624097E;
-	Wed, 30 Dec 2026 10:59:28 +0100 (CET)
-Received: from hub1.goneo.de (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519)
-	(No client certificate requested)
-	by hub1.goneo.de (Postfix) with ESMTPS id 9AA0C240307;
-	Wed, 30 Dec 2026 10:59:26 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=f-seidel.de; s=DKIM001;
-	t=1798624766;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=3vO/AOEub5+UcZ4ipSPRFWMNPMGw4WVon6SiD1Qxphk=;
-	b=KARDTTS5JIm3wb5fV+Fjkeq9qXSOLC16ic3gY7qWp2C/idcUK83KPj6PJL7D2aeEcfS6nv
-	pezCmPStuyU0kU2uM/QzvLkNMhfaswNg2DgQwLCaLQRQ8rW+/c9KtZZoel/YLfmBn/4sc7
-	seru6Fmc3Lx4mJeH5bIqDbnpM+k8hfiK4Qjv/dUrKey6VMYd/MQ1ZBD1adV/lSccG4i8F0
-	p7Doq0crskJLUxoJWo7u64vEgoRcLGlFlRouEtWGVAYLYQn9/tN1g9tQE5kE8prttAU00q
-	E6pIQ3rDlSSoOKOVJfgBLUScvg+nIT5eThKh/IsYwMMk1SGEfPfZLr2kRN+xEg==
-Received: from [192.168.0.208] (business-090-187-000-221.90.187.pools.vodafone-ip.de [90.187.0.221])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519)
-	(No client certificate requested)
-	by hub1.goneo.de (Postfix) with ESMTPSA id 5A1D22401DE;
-	Wed, 30 Dec 2026 10:59:26 +0100 (CET)
-Message-ID: <39abcbde-789a-4f5f-8601-bb0b13b95e9f@f-seidel.de>
-Date: Wed, 30 Dec 2026 10:59:25 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 477C3606A69B
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 09:59:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 477C3606A69B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so64923625e9.1
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 01:59:40 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798624779; x=1799229579;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SOjb5XVR+ZvdTZZ5ppTVF6UqPqMnA60NBkw35rPF+sw=;
+        b=Zx78gYg+AqHW9cFkOwHqb3wEoXmjxKEDEb1PhFBfG4wwBSI+OF+EgitImdf1oYOijG
+         4n4IKrptP6U4QaInHvg89etRoebu/bCTBTGvBQP82Tum70O3ZUoTG7LU6MvxdyPMnX1r
+         K1no2ZzoHIE4xOsJ/smJFqgvCax0y7zarehGKYghLlbLv0bcDGwBW+x3kD5vE9mVbOhJ
+         bZ8fDOysrfTC4gXBTobsHB5zp7bTVMWrJJi0iVRWCjbVJGIpNBJvsjNLFkZmR+QoQrDx
+         75qGqIIaSzgcFQ/uxIjWaWKd3gNEzapRLDC1kMhzmhnIghXslaRD9g5Rd7WRooZ4aHaA
+         68tA==
+X-Forwarded-Encrypted: i=1; AL+hErE3sCOqCBPAMVBesW2rFDLZqwJMri3cFUejnBIlt2MIylzXqY8YxK9A+InOzdgNC8pbSN+upwExWbDt0vQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFkIijiVqvI1iMcaIqigquP4FRvefGTkprTUzFrQCfzf0wyZH2f
+	HxK8gHwnaud9Aw/x6/9xB2gRkmWXWmW/pTctMSadBiOxj/Hy1n7QilEh
+X-Gm-Gg: AZFdTZeFzRAxM4nyrt4cDZRJ9lmy011gnsKlVhWI2g7Lo8DoeE+a6LEVkJAUc3+KxAk
+	eb5Hcnxpo1KG95QpySk13iOdsINNECKsaZqNyQlz8GC7j5KW30/lREyH7SSggOCtDQUqi0b/jR/
+	DJ0Z0Ko1NkeYgvKNVAESlmwqgUqC0qa5mE0Bfj/GOKGHHx/9byQ4DA77dWFrDAY4ZR2dUS2zFko
+	xKzIFvXMmTuVgkX5atvPbnFv95an1IDgdU2lTYkrVgkZ5HjgMrON5ZPIJB0SdCDCzcUMC8Xw08X
+	/XYoZMcp/+/DaXxkryxXkyMlofq9x084aDiiCkT6eRcE0OZ0xdat/VMq3B/5aZn6BSYbeRP65nC
+	1KmZFfztjnk2+rwsvl1Xa3c3KCFbTkazs4g53/s2p75+wt6GN/HQ8MWbJbfq9KNdN6x8apsge2J
+	CHn4ZboTmACTLOkbxkTVqtiQLLRS5Z1C5v0Oy95y7Dn79mxC1fER1SE3mBLsl/vOFca79eMnSnX
+	DXujYGmd55LGnUAPzewjIeLrmBn4fxBVNlfaJXWvoQNDr1O9Ky6eLhMxyqTj2nszaUPFyTxZDrq
+	72LN4rLhgCzMI5wKIOd+lRcycTaz8epAniCl5FThURygnvPxlA7+cIJBGbTtmIbY
+X-Received: by 2002:a05:600c:4e08:b0:4bd:8168:edab with SMTP id 5b1f17b1804b1-4bdcf891506mr402291665e9.6.1798624778414;
+        Wed, 30 Dec 2026 01:59:38 -0800 (PST)
+Received: from tiehlicka (109-81-35-19.rct.o2.cz. [109.81.35.19])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdd83888d2sm502784865e9.4.2026.12.30.01.59.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 01:59:38 -0800 (PST)
+From: Michal Hocko <mhocko@kernel.org>
+To: <linux-mm@kvack.org>,
+	Robert Kolchmeyer <rkolchmeyer@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Roman Gushchin <guroan@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Muchun Song <muchun.song@linux.dev>,
+	regressions@lists.linux.dev,
+	LKML <linux-kernel@vger.kernel.org>,
+	Michal Hocko <mhocko@suse.com>
+Subject: [PATCH 2/3] memcg: make memcg_wq WQ_MEM_RECLAIM
+Date: Wed, 30 Dec 2026 10:59:26 +0100
+Message-ID: <20261230095927.237372-2-mhocko@kernel.org>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261230095927.237372-1-mhocko@kernel.org>
+References: <20261228175443.1531068-1-rkolchmeyer@google.com>
+ <20261230095927.237372-1-mhocko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,90 +90,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] platform/x86: hdaps: Hold hdaps_mtx when changing the
- axis inversion
-Content-Language: de-DE
-To: =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Praneeth Balasubramanian <praneethb2002@gmail.com>
-Cc: Hans de Goede <hansg@kernel.org>, platform-driver-x86@vger.kernel.org,
- LKML <linux-kernel@vger.kernel.org>, stable@vger.kernel.org
-References: <20261204184825.1686301-1-praneethb2002@gmail.com>
- <a4db767f-0df1-afaf-f63e-f5e831634fa6@linux.intel.com>
-From: Frank Seidel <frank@f-seidel.de>
-Autocrypt: addr=frank@f-seidel.de; keydata=
- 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
-In-Reply-To: <a4db767f-0df1-afaf-f63e-f5e831634fa6@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Rspamd-UID: da4a8a
-X-Rspamd-UID: d76f86
 
-On Fri, Dec 11, 2026 at 04:53:16PM +0200, Ilpo Järvinen wrote:
-> Hi,
-> 
-> Thanks for the patch. I've now applied this to the review-ilpo-next 
-> branch.
+From: Michal Hocko <mhocko@suse.com>
 
-Thanks Praneeth, and thanks Ilpo for picking it up.
+memcg_wq is used to drain pcp cache charges. This is called also from
+the charge path which is a deep callpath of memory allocation and we
+are going to wait that draining work so we shouldn't go through a system
+wide WQ but rather use WQ_MEM_RECLAIM to avoid any dependencies.
 
-I've reviewed the change: hdaps_invert_store() was the only caller of
-hdaps_calibrate() that did not hold hdaps_mtx, unlike
-hdaps_calibrate_store() and hdaps_mousedev_poll(). Taking the mutex
-around the update and the recalibration matches the documented locking
-rule and closes the race. No objections from my side; I did not
-runtime-test the patch, so no Tested-by.
+Reported-by: Andrew Morton <akpm@linux-foundation.org>
+Signed-off-by: Michal Hocko <mhocko@suse.com>
+---
+ mm/memcontrol.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> It would be also useful, in addition to this, add lockdep_assert() calls 
-> to functions that explain their context only in a comment, so any other 
-> violation can be caught by lockdep.
+diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+index 7e6406805f3b..9b568475fc9c 100644
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -6028,7 +6028,7 @@ int __init mem_cgroup_init(void)
+ 	cpuhp_setup_state_nocalls(CPUHP_MM_MEMCQ_DEAD, "mm/memctrl:dead", NULL,
+ 				  memcg_hotplug_cpu_dead);
+ 
+-	memcg_wq = alloc_workqueue("memcg", WQ_PERCPU, 0);
++	memcg_wq = alloc_workqueue("memcg", WQ_PERCPU|WQ_MEM_RECLAIM, 0);
+ 	WARN_ON(!memcg_wq);
+ 
+ 	for_each_possible_cpu(cpu) {
+-- 
+2.98.0
 
-Agreed. Making the locking rule enforceable as
-lockdep_assert_held(&hdaps_mtx) in hdaps_calibrate() and the internal __*
-helpers would let lockdep catch any other violation.
-
-Acked-by: Frank Seidel <frank@f-seidel.de>
-
---
-Frank
