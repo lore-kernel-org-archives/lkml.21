@@ -1,78 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798672740;
-	b=zIl4T9El2wOkezCI9xWD/86FOzwT/TRpZpk/L/gluXEVA2Iy1OFKO/DsuWs2JdSbzkwC
-	 Bla/xpiS8/o63TqQq5ivDQRTwzUzfOiVAUBoRf2qopFGhWzD3T7k/CuZBCfe8wC3gUfh2
-	 bDAf5bWHqq6VBZ/XgxyQJnkBl/o+zb3Txk2zaE+YuFu9egbg/GkDu+8QrSGMdO68m4hn5
-	 +1OWdxRAC3gGcOxErcXC8IdyWcMGsOhBRjXrRjrpPF9CuDpwF68xBGdqA5lZgn/6Mbx1h
-	 V5rO6vgKEK35ZjMHLdV3d/FfGV1zZuWSXPKVYChHWWC5COXbxX9kHqe+lc7DJos6B7Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798672740;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DYVFasXiqXZYyNI5ISu5qZ/HlQaECVMcDLw4utWoK1E=;
-	b=CkAI5ptnhQzMvsjWFHn007qWVvWlq0fGAfBwY7OtSqzvTv2Qk2KGhbyxR7z4UNMFILEK
-	 tLSCwB6J+QA6YvmjBmrS58mMPmdB2TzjZ9LZ5oiN9/oLdDGRVIuSr4eYPnlTS14NGEFXO
-	 ve2+2eZpdHG+DUxs4fZeQUQEpGEL5CeypF94vLl90Xx3r5xDlVjLbDxyrsy1K8zCws040
-	 SDDCrXDJ3gA9+5q14pl3wtIAJiOfMUzahhylCOiu8BlLDBS5oOU1QCW9q419DhgMjqONE
-	 4IOEu88A/ednnle0qYsHENytD2tZ2cwG6lfFdtKEIuccHjsJUedgMTA4bMRC0Py2Xgw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N6FjiHc+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA5C606A31F;
-	Wed, 30 Dec 2026 23:19:00 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N6FjiHc+
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798672740;
-	b=nnMJVBSo0Bkx5JEFahiXLw6eUivy8dRMl0w5XhshbaQtYkkoM8JI8tbXI5v9fB2OEP3/
-	 PG9wAmlWO2ATr7fZ0tEPXAGQdLLSvv9Dm6GOedovU+OpSH3dsMAjMaHzebhvEnSHAIlTB
-	 PNWUQsEzqD62A1o/ZO4xZiENx+K4swBa7meiTl2vs6Z2kfEm6sTdymryYZr6aBldwahNa
-	 COXxYpuaczAXopEGRbAdqOXFOtbJfrvndqDi5rTa4MgRTaKOVdK7Ybzxap0DV2f1jjhMl
-	 LiuDC5NWtSsY76uWQzR0xeC7aDhzAEIY2ScDpY0ZFNcPNzhhQXEeFSli4iTMf07XoVA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798672740;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DYVFasXiqXZYyNI5ISu5qZ/HlQaECVMcDLw4utWoK1E=;
-	b=YA40MCjbPBEtuzJBZ8CkNtOo3lwD1Q2PUIrw17WZVVSzGnXLL303xKYJ3ueB5KgEpGA9
-	 JzN6wJbTefna6LpAuAFfaiiQh8asP412MDPvTx9kFkrx7NhCf5ivRr46pclIDzbacoPfS
-	 CiJJdK2+CCyjv5jpvKKyzzb535ZvrMkmWowUMRx6OEOWSWjgCIzwnJe0dPY8zIPL7BfRG
-	 Vcqm9fjb/BVowmhyCxIKo3kd9XrJmtwI62/+jPTnaxxaJzQqrQRZasOfaW4CB8f/ULz5u
-	 PIkw8dXzRGP9vTl6UVmB7Mp/Mw2vseG/VNOpaXpWKxCUaLYfiuHbB2mSw/99B3iG2aw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798672796;
+	b=jejuMjuXWAxdEOKV1VYgBxwUR9sd9a5p3HJmZDPwuNTq37n/w4+HR5/AVM6mlRBUGeGC
+	 Nr6MdUPpLdeGHsm/lEsjeAGxKD2P0QWZMGphdudb5JinQAdM9Qkc+Ha4YeqMGL2pOya1P
+	 6Ud/Hb60SehUpxut1q5SGoFoZQPYyXtXGxMt5RGlGkJg42AdgFApXz/dUyzzzx9DKHJzg
+	 0l/Kxw/ykOqjCNi+v3s+Y2jLdrqJXoMJVgmN/+qD7ZBZehwTE/IppnHXt8AO5KRhjJvo6
+	 2SOJO52BbA7tiw2CbDa/LnZqaA7lzFepccKsEdk4cylOeLgP/foWwyKP2pNgHE4qySw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798672796;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:From:To:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:Cc;
+	bh=YUhI0bTYq9sr7XH/4VWNgOu+YZa3c5hF5b6vOILo1yM=;
+	b=tWo7oPIYnLZMv3dzDZFmzZ8BtVtvz5xeu+H1f0mTw/X7It490gjwwFKpwIITvj4PAtng
+	 YCQHiJTE8+r25/x4NlvK5f0dKeCv6BrsJQh+EdyJEychk08upURfHtJRtFCZxM1xTPCU+
+	 gl/yn/jwSTJNdacX4v8Xy4r3b5FBRMQlR3vRpnCef5aWgT3xu1DllfiU3FUw+8EIyflZZ
+	 eZDIkO3EC1UvFcxd2XSn2JZQw5FNFaQbg2G0Ms8b5aMCNtTb8ozs/7ywrOaAPUdJ9urDc
+	 Kqa0UJXNJ2ZgMCiBFApkluG0oMu5cwg7wLhBCBGmLhWHAPxIMocjfqE8WgWmZhl4CIg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FW7hCWkt;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C44521F000DA;
-	Wed, 30 Dec 2026 23:18:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798672740;
-	bh=DYVFasXiqXZYyNI5ISu5qZ/HlQaECVMcDLw4utWoK1E=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=N6FjiHc+UmCd+7cDkZu9Z4P3rUyewXXCQMQv660wZ42DWU0hx+2CVYfSG/gNNGJzi
-	 bfvesUttwRJ2IO6STy7yi+ZXRHJ86FB4uh8COMBnjOv+ebl2P1KOrreSN/SHlZqgDn
-	 XdlVIclnaLz4h3zgwxS+TnPaDuFmzJyy0xlINu20HxL/dA8oG2eht+NCvkGLqcjnsU
-	 sLGYKAregH3BgfM2NXkUcKlx8lgpGycw/S4OpwOGQ3A/jmCukrt/xSdWFKReHb4AIz
-	 14c5mfj2wM0MVh0vwKxXS+HtDOyT5t2QJY83QTmlWbFrfmNN51lkf+gWoJmlFTf7/p
-	 qCvMJKnmGOxHg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2468E58CBD;
-	Wed, 30 Dec 2026 23:18:59 +0000 (UTC)
-From: Philipp Stadler via B4 Relay <devnull+ansysic.gmail.com@kernel.org>
-Date: Thu, 31 Dec 2026 00:18:52 +0100
-Subject: [PATCH] ALSA: usb-audio: Fix transfer directions in Mbox 2 setup
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4762B606A683
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 23:19:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4762B606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FW7hCWkt
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdd1aca78bso49897845e9.3
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 15:19:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798672794; x=1799277594; darn=vger.kernel.org;
+        h=cc:subject:content-transfer-encoding:content-type:mime-version:date
+         :to:from:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YUhI0bTYq9sr7XH/4VWNgOu+YZa3c5hF5b6vOILo1yM=;
+        b=FW7hCWktyc/fLhQokcV/W79mPcyU6ChTbmj9Uj6PAlwq1q81Zrg3T9UCOYl0eJ14Yj
+         jW9Et/y3v7oIvr3qVmkO02uxVNvLaIumAAZXNxrWQUFvmikz0Po7LXWC+JVdZHEnk7Fx
+         I/0qxD33s+igtJsVuse+jBd5zuVQQX8wQ3F9W2vLI9TREcwyy5+8ExwZdth44WHwmDIk
+         ivquTZXdYTRcF/jz2Q0/eRuPp99vRgbTsWy9AzqClIWRCxYkpNlMo8+bZ0h2L1QkT3lk
+         CY7bZ1ulybbS1/L+G0WsOdII5HU8WcPXVwtMsuupbCN4sVfAn9fqAhjNpIfXkR3Iz312
+         9xsw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798672794; x=1799277594;
+        h=cc:subject:content-transfer-encoding:content-type:mime-version:date
+         :to:from:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YUhI0bTYq9sr7XH/4VWNgOu+YZa3c5hF5b6vOILo1yM=;
+        b=h72Uj1bsafpwdJgdr+h3AlhcCVbTgoztF+7O/VgAP/pSNgG6iC/kW7OE32b7j1BSp8
+         0sL6nKZ8n5I/3YJgbY/en9rOLa0MxPPLG/RAhPYC8153cw51klH2pSMtMK5k/W4CrfmK
+         79bGsNMmTJ3n7dAOxcOhN3tA6wKp5vVl20TAI7bU8Pw2VHcmJ8mu2mS1upHqy0I/z9ll
+         4XxrZSSLhnGryngYBcgen8sz9jBKJf0h86BRwEQ/ah1QYPqh79wtx2WOgCbrROBGPEPv
+         GSvEDBJj8STlzkWP8ga7HEdYEWcPuab7Yn0fMmdnhBBO83q4dkyskXJLu2oHU/kfSLLL
+         KPmQ==
+X-Forwarded-Encrypted: i=1; AL+hErEcRQqb9LVzFdLjBDfVyd0jlmR1zGLEH1ZfWTaJGbXSrFThqb8twqq1oZlfu4yhD4yr9/DMZyAQUT/Da9A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHgHYwr6GQK+eEy08xQcj9Zu++lo+4I6EJZgj1f1HktRxjgOdVi
+	V+TdVrZFgED47E5iy0O+diIICXTk1ObO3ci9B1C7cKaz8Z6Hzevg5IxQ
+X-Gm-Gg: AZFdTZdNnUgtL1dxdrLzklDQ0Lkkz1tMvFZKbPrW2u3BVQ1+dc4nLHIIbPjMDAmh91o
+	HOb9ZXoYNE2LZtEnksGPrwA8TcaJmM1qieHmQqIpL1urIH34jyVS8ckcl29Bb7RCV5WwbC+ZxaG
+	arRU1L1fHg5L3xQIDFj6hpPqOxvNAzIop9TWmdIg2YMzdPxIiD7eXQhvGMVDo0Bs2bJDeSQXFCA
+	9iriv+pzLQsSVu1mi7DpN64C/U3VE0P6mS/ACvvf8wSgLIiO44dQv0bHQNsE9MpA3F7U0NhHm5k
+	YDKhNhh2VQnei6/Uj9XhemJF2LBvCknfTI3UZpmmiYoeA2QgsPWfX0h26rk3+51g0Ig0a4xyxlD
+	ODMh+SvjvJD2LhRyEHkTb9WY6B7R/2RGj/evZoFbd6hgA3pjf0kcxLnQ6te8zlt1mY0o6guDQwa
+	+ynK3TeklfBLQOBTvwH6LQ+JFKg4UL8m0DvD9kM+67oIsFpapSLgxzelv3b9MEC1q2hvF55Park
+	eBe6V4eoZMHhbXS6aZFr/1Er8/h4MLPS27Jwfksg773gjbWFB1c9Obt8hNRM0aH/cxgWJbMR4aJ
+	YxpIpIw146vHDkPxbILLaCpJ2u7dI7Dm0xF2fJ8sWR+KADud
+X-Received: by 2002:a05:600c:4688:b0:4bd:b787:3d6c with SMTP id 5b1f17b1804b1-4bdcf8c0d86mr459690775e9.12.1798672793527;
+        Wed, 30 Dec 2026 15:19:53 -0800 (PST)
+Received: from letter ([2a02:2f09:3912:2d00:dec6:f0fc:757:72ea])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm879548985e9.14.2026.12.30.15.19.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 15:19:53 -0800 (PST)
+Message-ID: <6b359199.0aa58186.37a650.f65d@mx.google.com>
+From: Rio <caffeinelobby@gmail.com>
+To: linux-bluetooth@vger.kernel.org
+Date: Thu, 31 Dec 2026 01:19:52 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,115 +91,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-mbox2-setup-direction-v1-1-b5f47005a5bc@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAFuRNWsC/yWMQQqDQAwAvyI5G3CjVepXxIO7pjaFqmxUBPHvp
- vY4MDMHKEdhhTo5IPImKtNo4NIEwrsbB0bpjYEyKh3lDr9+2gmVl3XGXiKHxQp8ZIUjDlRV/gn
- WzpFfst/fpv2zrv5j9m8G53kB8zZ0fXkAAAA=
-X-Change-ID: 20261231-mbox2-setup-direction-50412ec277b9
-To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Philipp Stadler <ansysic@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798672738; l=3446;
- i=ansysic@gmail.com; s=mbox2; h=from:subject:message-id;
- bh=l6gq+HNY2SnwqWuP5BcZ2lkt1Rn1KOHIKL0NBhZi06Y=;
- b=V5UZsjy7cq3H7mLdnv4izWCbrmEaca1pEwoA0TgynahG/vPpG4CebLDHtXYdbDvs6plCWH8ly
- O6u8oPppobPCM/ngXPTd7mprxXWpo+XU4GRMBin+vBMa+sO1zs/Peln
-X-Developer-Key: i=ansysic@gmail.com; a=ed25519;
- pk=u3WJuolMbga/3MqoVb6vhOZKY9UzDtiPYsO5B4v5lyY=
-X-Endpoint-Received: by B4 Relay for ansysic@gmail.com/mbox2 with
- auth_id=2055
-X-Original-From: Philipp Stadler <ansysic@gmail.com>
-Reply-To: ansysic@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+Subject: [PATCH] Bluetooth: btusb: Don't ask an AR3012's second interface for its version
+Cc: Marcel Holtmann <marcel@holtmann.org>, Luiz Augusto von Dentz <luiz.dentz@gmail.com>, linux-kernel@vger.kernel.org
 
-From: Philipp Stadler <ansysic@gmail.com>
+If the firmware of an AR3012 isn't loaded yet, ath3k takes its first
+interface, loads the firmware and switches the device over. The device
+then answers nothing until it reconnects. The second interface is probed
+next, still with the old descriptor, and btusb_qca_need_patch() asks the
+device for its version. The request times out after 5 seconds:
 
-mbox2_setup_48_24_magic() mixes up the pipes and buffers of all four
-control messages it sends.
+	Bluetooth: hci0: Failed to access otp area (-110)
 
-The first one is a class request to set the sampling frequency of
-endpoint 0x85 (bRequestType 0x22, host to device), but it uses a receive
-pipe and the uninitialized temp[] buffer. The USB core follows
-bRequestType, so three bytes of kernel stack are sent to the device
-instead of the sample rate. The other three read the frequency back
-(bRequestType 0xa2, device to host), but use a send pipe and the buffer
-holding the rate to be set.
+With both drivers built in, the boot waits for this before it mounts the
+root.
 
-As the pipe doesn't match the request, this also triggers a warning when
-the device is plugged in:
+btusb claims the other interfaces together with the first one, so only
+the first one has to be asked.
 
-  usb 1-1: BOGUS control dir, pipe 80000280 doesn't match bRequestType 22
-  WARNING: drivers/usb/core/urb.c:419 at usb_submit_urb+0x5bd/0x670
+Tested on a Lenovo B50-70, whose AR3012 is 0cf3:3004: the timeout is
+gone, and Bluetooth works as before.
 
-The warning was also reported by an owner of the device, together with
-silent playback (see the link). Whether this patch restores playback
-is not known.
-
-Send the sample rate in the first message, read the current rates into
-temp[] in the others, and use the matching pipes. The requests seen by
-the device stay the same, except that the first one now carries 48000 Hz.
-
-Tested with an emulated device only, not with a real Mbox 2. On mainline
-(v7.4 plus merges, f69035c81d74) the device received ff ff ff with
-CONFIG_INIT_STACK_NONE=y and 00 00 00 with CONFIG_INIT_STACK_ALL_ZERO=y.
-With this patch it receives 80 bb 00 in both cases and the warning is
-gone.
-
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=222453
-Fixes: cb99864d40e4 ("ALSA: usb-audio: Support for Digidesign Mbox 2 USB sound card:")
-Signed-off-by: Philipp Stadler <ansysic@gmail.com>
+Fixes: 803cdb8ce584 ("Bluetooth: btusb: Apply QCA Rome patches for some ATH3012 models")
+Assisted-by: Claude:claude-opus-5-6
+Signed-off-by: Rio Abaco <caffeinelobby@gmail.com>
 ---
-The device used for testing is emulated, so a test on a real Mbox 2 would
-be welcome. The test script is available to the maintainers on request.
----
- sound/usb/quirks.c | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ drivers/bluetooth/btusb_main.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
-index c6dbe5457..5aed67950 100644
---- a/sound/usb/quirks.c
-+++ b/sound/usb/quirks.c
-@@ -947,7 +947,7 @@ static int snd_usb_nativeinstruments_boot_quirk(struct usb_device *dev)
- static void mbox2_setup_48_24_magic(struct usb_device *dev)
- {
- 	u8 srate[3];
--	u8 temp[12];
-+	u8 temp[3];
+diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
+index 95398e2ca..faa169178 100644
+--- a/drivers/bluetooth/btusb_main.c
++++ b/drivers/bluetooth/btusb_main.c
+@@ -4417,10 +4417,13 @@ static int btusb_probe(struct usb_interface *intf,
+ 		struct usb_device *udev = interface_to_usbdev(intf);
  
- 	/* Choose 48000Hz permanently */
- 	srate[0] = 0x80;
-@@ -955,14 +955,15 @@ static void mbox2_setup_48_24_magic(struct usb_device *dev)
- 	srate[2] = 0x00;
+ 		/* Old firmware would otherwise let ath3k driver load
+-		 * patch and sysconfig files
++		 * patch and sysconfig files. The other interfaces are
++		 * claimed with the first, and are not asked: ath3k may
++		 * have just loaded the firmware, and the device then
++		 * answers nothing until it reconnects.
+ 		 */
+ 		if (le16_to_cpu(udev->descriptor.bcdDevice) <= 0x0001 &&
+-		    !btusb_qca_need_patch(udev))
++		    (ifnum_base || !btusb_qca_need_patch(udev)))
+ 			return -ENODEV;
+ 	}
  
- 	/* Send the magic! */
-+	snd_usb_ctl_msg(dev, usb_sndctrlpipe(dev, 0),
-+			0x01, 0x22, 0x0100, 0x0085, &srate, 0x0003);
-+	/* Read back the rates, the values are not used */
- 	snd_usb_ctl_msg(dev, usb_rcvctrlpipe(dev, 0),
--		0x01, 0x22, 0x0100, 0x0085, &temp, 0x0003);
--	snd_usb_ctl_msg(dev, usb_sndctrlpipe(dev, 0),
--		0x81, 0xa2, 0x0100, 0x0085, &srate, 0x0003);
--	snd_usb_ctl_msg(dev, usb_sndctrlpipe(dev, 0),
--		0x81, 0xa2, 0x0100, 0x0086, &srate, 0x0003);
--	snd_usb_ctl_msg(dev, usb_sndctrlpipe(dev, 0),
--		0x81, 0xa2, 0x0100, 0x0003, &srate, 0x0003);
-+			0x81, 0xa2, 0x0100, 0x0085, &temp, 0x0003);
-+	snd_usb_ctl_msg(dev, usb_rcvctrlpipe(dev, 0),
-+			0x81, 0xa2, 0x0100, 0x0086, &temp, 0x0003);
-+	snd_usb_ctl_msg(dev, usb_rcvctrlpipe(dev, 0),
-+			0x81, 0xa2, 0x0100, 0x0003, &temp, 0x0003);
- 	return;
- }
- 
-
----
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
-change-id: 20261231-mbox2-setup-direction-50412ec277b9
-
-Best regards,
---  
-Philipp Stadler <ansysic@gmail.com>
-
-
