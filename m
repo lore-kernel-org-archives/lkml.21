@@ -1,99 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798647782;
-	b=h0Sg8XUds3AFqqRraM16msPGoCD6cFc9eLYJY6bTfX18fjOcijcaBXWEXP90uKj84wFQ
-	 AsQmQKyP8OJUnPCgCtPaTFBetwJNOy4Hk9SO5HQjUJ+T63eLGCnBvdwF/RthLayQoEM7l
-	 aTxeh099LTE0lpBby2t94LNpMB+AzLKBOgT3rv1ix4L733NeRKcjTmxB8KOL7n2XI8PsF
-	 Diqqq0IOO8mygmcVZRKjHQXQqKJ9Bru68EheVJCWwLO0XQJPsBRh6eLMVsQEK1kQaFlT0
-	 R0cy3arZDuXkBpUq5Dbq7f0RkGHQMHhfhjX0gzdSkU+Iv7z37u6VMe/tInAF18l6yRg==
+	t=1798647883;
+	b=yhDoOWMpuM08I2xFD5dXHeibmw8fFKZ2jwF2rJCho3hYZYkl3BfH44DbKA+h3rSKEkuH
+	 S9qQA8s6SpC3uIiBzHDtSAYDQLfQ3NXVDfND/ua0QbqY8TgFYk0JK8WjQkb7o4jF7RhfZ
+	 lD87th0NA+Ieeqg7Z5jOqLQo2bNvmR5i1u2QW38sWJoS+zzGJClnWTlbinRTRCwfRBibR
+	 TT8jHI4pXCHCjCK4m0MnLcxLrVaUBGyQoI6iKDFyJpKC7olAC3IGKa3VVjXVp/p95iFos
+	 pV0jfRgfm1egGLKyaVpBUTGAJTY4mfHwocJ5hFb4r0j7r6Jel8eeATpCNw7e1WJ1h9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798647782;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=sSwGul6/pHMs1cA2CM3OHPoQNnNgnrfgY/EwYng4MPM=;
-	b=sg0XMfX6iwZ1cb50CNw8Xn6JssdEUYng/vuQFRwSd345XdGRuGmj9y8Ozl9SqUUtH0NW
-	 i7OJD3tgEWjXfK1nz2JdHz0d+0XvLyoe6Ecd+eENuE4iGLYx4Ttz7O8SPC9cGf4OajQou
-	 dXI5PPPC+ZrR6t8wCv4TurDagj5q9p1Z+I0PWo3J4h23Gi8W8jt3pSC+09G0gykkdpE2X
-	 gDBaSEF3hjnBNGa6xIJ39lNU6XTW4bxJPMWOF3+42zk8eLVdoayo/onLQArkW7kkqNKaY
-	 oIEI1I+E2CGSwwzH2XYlbb5xVFkumXikhbMQAvFp6WHvfCSXHYTkOXNgeTm5Dm+3hzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798647883;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=0bwiNNm/7Gp0HYWwqwrYiAxkQmqiwcpeKOrv58F86ww=;
+	b=sssB/yX9t7yjfndi90O+EXYA8QiqY9S1yyNbeeEyydjnUP98k2mBJ2ol96NHx8Xz+sPU
+	 7PJTh753Z0mZ3APGj46S3stFGYEPk8Jfz6Or8pbJn7Qm/2iQJ/OfJU7fyosVHM/PCr+9A
+	 4gEaoZIerrwrPxVYUXWWQxl+SgFG51BAf5h+ez7gQeoQTcw8ZUd/1bSw50NjpC7xmtt3o
+	 nCQYtvU2sGuMU+EAMIjcWw0U8uWImaypLxXs44GEYNto9YBu8jvaHY0cXBlvQQhFCHa0K
+	 zCOCjSFTT4xfRuBVaKkd/8rMI2SFjACwWzl/X5F1skdbKRvimSmuyVyfXQ2uyRVZg9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nHohIqIv;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvvkUxFz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F3F606A683
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:23:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6F3F606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11C29606A31F;
+	Wed, 30 Dec 2026 16:24:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nHohIqIv
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bdd03bf9e9so5413875e9.0
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:23:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798647780; x=1799252580; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=sSwGul6/pHMs1cA2CM3OHPoQNnNgnrfgY/EwYng4MPM=;
-        b=nHohIqIv7/ljfEyW/wyUixOIabjMj6dZaO0zgRasHX0wVBUPnV9fAGPcJ9+CWLyclc
-         ipxyS5cldBptLnDNHVm/evw/07VVkOK/O79TLi9bIq2MBCdLkKhdt1kJ8ZXNg0RRc2sF
-         TCfm7oKyCj2H660Qqr6JYoJbwrDlmQSw8pQvO0VB6jSBUjo/nE9CKAUz1ohSx3ko6bKZ
-         tab4hYLe4ThD994tv12QnX4WeOphEszEV51TT2LKSIVWbHue9tZSd2qUzNFA23tBxpkw
-         50VxmKWcjt29XbTiKvqTtXowYR4dfXdQQjcIATwZywISm7A1bSqGWoassqAchJ30nOMg
-         78uw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798647780; x=1799252580;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sSwGul6/pHMs1cA2CM3OHPoQNnNgnrfgY/EwYng4MPM=;
-        b=nR1o3Riy7Li2rRGCOn1bEHMvsUvmKLvvCsC2BfKIOVBEavTQVQsQoJGkGMQGi/K7gN
-         WD3wsvZKbYSmgYzMKXPrcLUijXcvSVt4bsAE7qNZdUca+frrPd/BdxEhMoFZ1TP3NM0v
-         S8/XTEC0yt3EO2qe9Y5v8GJjrRTE8MDlkeSi+Cmc4fgPzWAoyVWxJ1/Ws3jVY5gwoqVO
-         /xcfDqsfr91LdIk8GFVNZS37KvLWGTf66501xTA3VR/5WFOb2ecnZH8JdDM1S8+eJD/T
-         ZTymzRs6cv5rrEuD9mj0hos1pl7irplNMxYYVQPz8NwofDMoSalT4QmyWdEeL8IUPO1X
-         iJoQ==
-X-Forwarded-Encrypted: i=1; AL+hErGKWpuGeQSW9IvHqkbukFNNfWg9omU5HzIFh/hpQiyXMAYyUSPxMIe5zc5wTWuqG7SGD6reAMX6yZ1/rAs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF+ZeTip1soV2wUpmpFWefVHhEAHNsQTjiCSNOpgC9lSU6K8oMM
-	EpnHL0XoZBmN6qmqemvGWcrA/480MymtVCgTvWflxGbWIe2nwMpE7Y9f
-X-Gm-Gg: AZFdTZeLNHZezude+VHtmN6ulKYA0MArtIdquvtBMKGlThSdDwxFaudkyM+CgfIubXG
-	0ptvvqa+lft3ryO0fkb52V7geOxD16mLP6n6OFSOle+DZmxIJxcf9lXWw9DYqstRZ9MtHaS65ov
-	TyMmsIHRuT0BUYGYO22QQJloOZhTzRegZmhMZoAIopsKdcLFbtTmBXAIr1gjNZhe5R4Tclej7y/
-	el7VQZuLTN+XnwMheeiiog0bVWbOVX+44mzCeL9JxRGDF2GCTkS/f+se5IkzTHKVHcvLvSdbZzm
-	5ov7/4YiAexepVOK64ZQNJwcieGAe53lkDUH8DK7VggzUthZ8IaKPRUNg/0imeGxR7QUsemU2XB
-	LJ4fr3NLB2ogVn922GrH+dv0COs0bk+VYCz9gXRxxAYFb9cqWbjF4D/uv2XHzEuW2cJZgxDaH1s
-	cOztkiLLZj1XBPO0Iu26rUuw74/3Bt2xJl3k3EIOsuE58d8tiqczdN5fcbwXCt825itHmBSITB7
-	UrhHuLUwHV5x+Oh/Shiamj7UxqLhlzYX9r9HrjRS9LLAxf3xx4iValrcfXaQcSJ4Se51KoErg+r
-	Nk2qGJJwh3bzmeIpUpzNTTYrpfFl98ux99Lf8utQko+hySbsFoNubBgA9X+aXRH/TLE5x55W70e
-	VlQYWVtlypW1w22om9/ABPVrDYiQf2V4H300tg+jzCByixAjCLfQ48rE=
-X-Received: by 2002:a05:600c:215a:b0:4bc:a43:762 with SMTP id 5b1f17b1804b1-4bdcf8934bfmr309229875e9.1.1798647780321;
-        Wed, 30 Dec 2026 08:23:00 -0800 (PST)
-Received: from aether.tail04ad90.ts.net ([151.135.219.163])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f71f3sm873809375e9.12.2026.12.30.08.22.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 08:23:00 -0800 (PST)
-From: =?UTF-8?q?Yi=C4=9Fit=20Turan?= <yigitturan29@gmail.com>
-To: Tamaki Yanagawa <ty@000ty.net>
-Cc: netfilter-devel@vger.kernel.org,
-	pablo@netfilter.org,
-	fw@strlen.de,
-	phil@nwl.cc,
-	coreteam@netfilter.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH nf v2] netfilter: ipset: don't mask the element in place in mtype_test_cidrs()
-Date: Wed, 30 Dec 2026 19:22:57 +0300
-Message-ID: <20261230162257.494841-1-yigitturan29@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261018052340.29588-1-ty@000ty.net>
-References: <20261018052340.29588-1-ty@000ty.net>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YvvkUxFz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E74D1F000D9;
+	Wed, 30 Dec 2026 16:24:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798647882;
+	bh=0bwiNNm/7Gp0HYWwqwrYiAxkQmqiwcpeKOrv58F86ww=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=YvvkUxFzgngucoasUu+K4ICtw3NjrYuxPW9IKxt7U8O5nwEVngsuaWnozmgVbAl+K
+	 e6b/kGwKi5+9WEl1ZPdhTpYB+9IEAkpMiZJU+YeYDewOvnkzrRcV3QgkmU01o7nIJ5
+	 YpM4nBfHe5d3l84iE/KQztAQYkUkmG9CwCHXBULsSKgsjuIasfvfy7vXz4SkuZn8IS
+	 3ulC1Bkg70629hXuzY9PD8JB7TMhyvxUTpXtxubFhR/iegIQeXbJmRseplwML4NEfA
+	 2Uo9TFyDfjXjC8LniwrfXlUiGjfhZVvuxb1oVlEPeCY1JIZT69FLUUx4knbAQJFRzw
+	 84ljuZDtViARg==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,49 +49,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v1 5/7] kho: validate the bootmem array address and
+ length
+From: Pasha Tatashin <tatashin@kernel.org>
+To: Mike Rapoport <rppt@kernel.org>
+Cc: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org, 
+ arnd@arndb.de, bp@alien8.de, dave.hansen@linux.intel.com, david@kernel.org, 
+ mingo@redhat.com, pratyush@kernel.org, tglx@kernel.org, x86@kernel.org, 
+ baoquan.he@linux.dev, catalin.marinas@arm.com, graf@amazon.com, 
+ hpa@zytor.com, liam@infradead.org, linux-arch@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ liveupdate@lists.linux.dev, mhocko@suse.com, msalter@redhat.com, 
+ nivedita@alum.mit.edu, vbabka@kernel.org
+In-Reply-To: <179861776034.2345675.12384196765224233417.b4-review@b4>
+References: <20261224202839.438231-1-tatashin@kernel.org>
+ <20261224202839.438231-6-tatashin@kernel.org>
+ <179861776034.2345675.12384196765224233417.b4-review@b4>
+Date: Wed, 30 Dec 2026 11:24:40 -0500
+Message-Id: <179864788013.942462.9275114343775295826.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1746; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=3A9ejwJLtY89NCN2qrYxHq9JnRJ6T2zzXkViNxdGDp8=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrNTBI/2BW1IdkhCwhqrB1Ds8+0kosuWBzNWWSy
+ IeBtY92F2aJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCazUwSAAKCRC7dyhM23N6
+ 3sEVEADH+yZPsEo/OO6KvUMepUIxbdCNHuSXH5ucUSHr+ic2RYmvO6u8WqHMwlttcnZDe2cjbTe
+ w9aZqnreStTtsz2dMaquXrGuZgte9u6M/WEgBMNWhm+YVXWLBtxNuw3f4oDS7/X+3meFWZKnq7P
+ Fooy13X4uRXLv0EgcJh9eY4wpsNtHl8t8csOsB95Zd5D2KR99beW6vondDab0C8iFsu78zGfEbR
+ XuJD7+zAgYVbGvAdIV46Bsi9WSlDAEieJPTYFQgx0xO6vo6a54c++dqGG71MYgUCvCVLTIBHCAS
+ xnF8GTz2JNnlwxbg1Rqgr8vN3sWlQPD/6YLlxb8LX3PpYNfY4Xx288g/impM1khxfQRnKMarYDt
+ mc7S5hVlVUOwWv+kLtJQdSrC1JNwNqnWp/vNA1OSSeZN1nLq7dTqOp6hKoaemE1J+s4TH+QL09M
+ YMNN9tHoKkqYPQcOreBJI0L2Yj/bfGOGDYm+oHv4X5976wsFy8fEWCNaIGvvhv1db6dSro/PrYO
+ SeaLtglJvRtPRieR97S1i2Rs0kDbRxny3EHQclQopyqcHl5uosJWYX6VFDeVVooSA5+wmXM1/8y
+ L2rxfmuUnJslV8ZoJxKDJsJ0ixQh+kWgWbC/5K4Y5rP/AIMe03jcaWR9fJFJYNp2Q8WSkWHlW+H
+ xtlFm5YrVivKJ/g==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-Tamaki Yanagawa <ty@000ty.net> wrote:
-> Work on a local copy of the element that is reinitialised on every scan
-> instead.
+On 2026-12-30 10:02:40+02:00, Mike Rapoport wrote:
+> Hi Pasha,
+> 
+> > early_memremap() checks whether a range fits in a mapping slot, but it
+> > cannot tell whether the address is aligned for struct kho_bootmem or
+> > whether the length describes a whole number of entries. A partial last
+> > entry would be silently ignored when computing the entry count.
+> 
+> What is a real world scenario when this can happen?
 
-This is still marked New in patchwork, and nf and nf-next still have the
-bug. v2 no longer applies there: the rhashtable conversion
-(d9e64be130e1) kept the in-place masking but changed the code around it,
-so all four hunks in ip_set_hash_gen.h fail. It still applies to v7.4.
+This is defensive hardening  (which is why I omitted Fixes:), and also
+emphasized about this in the cover letter.
 
-The IPSET_NET_COUNT == 2 types are affected as well.
-mtype_data_reset_elem() only restores ip[1], so ip[0] stays masked
-across a retry. Your fix covers that too, only the changelog doesn't
-mention it.
+> 
+> > Reject a zero or misaligned address, an empty or partial array, and a
+> > range that wraps or exceeds one early mapping slot. Account for the
+> > offset into the first page when applying the 256 KiB limit. This lets
+> > kho report invalid handover data and skip revival without triggering a
+> > WARN_ON() in __early_ioremap().
+> > 
+> > Put the checks in a shared helper so the x86 decompressor can use them
+> > before choosing a physical KASLR slot. It reads the array directly,
+> > before the receiving kernel calls early_memremap().
+> 
+> Do we really need to touch the decompressor? Isn't rejecting handover in
+> kho_populate() enough?
 
-I rebased v2 without changing the logic and tested it in QEMU with KASAN
-and lockdep, on top of ec4bfec84a86. The test sends packets from an
-address that is in no element while a prefix length is added and removed
-in a loop.
-The set has 22 (inet) or 30 (inet6) prefix lengths, to widen the window.
-Wrong matches:
+The decompressor runs before kho_populate(), and process_kho_entries()
+dereferences kho->bootmem_addr with no checks. So a bogus address/size
+can hang before kho_populate() is ever reached. Also, if bootmem_size
+is smaller than one entry, process_kho_entries() returns false and lets
+KASLR fall back to EFI/E820 instead of keeping the loaded address. Once
+kho-ro allows FDT-only records without bootmem, keeping the kernel at
+its loaded address is safer than randomizing into EFI/E820 if kho=ro is
+omitted or overridden.
 
-                         unpatched        patched
-  hash:net               3064 / 372352    0 / 355200
-  hash:net,port           495 / 419200    0 / 458240
-  hash:net,iface         5648 / 482432    0 / 616704
-  hash:ip,port,net        804 / 489088    0 / 418240
-  hash:net,net           2960 / 362304    0 / 354688
-  hash:net,port,net       642 / 456000    0 / 403072
-  hash:net (inet6)       8595 / 469696    0 / 507520
-  hash:net,net (inet6)   5672 / 407360    0 / 502272
+-- 
+Pasha
 
-The ipset.git testsuite passes on both kernels, with no KASAN or lockdep
-reports.
-
-Would you like to send a v3 yourself? If not, I can post the rebase with
-your authorship and Signed-off-by kept, and the changelog updated for
-the two-net types.
-
-I found this independently in an LLM-assisted review, before I saw your
-patch. The rebase and the tests were done with an LLM (Claude) as well.
-
-Thanks,
-Yiğit Turan
