@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660588;
-	b=qvwAHVkE84YAc4OVFD4uuRmLicLTiXgNRjd8w7U8V5ErvjjjsmWOLhqI3aH16KXamWBo
-	 822IESBdNwhiZFTuc6ShRKwa94T3/G3lo6JyUZ42WvYTfl++8gDO8uE42bWK9kyD/1p8d
-	 I9w6IascbBxLhx0W4aTWwZo0PBx9VJyv3tIOLQ1hlK7btg2M1dgNg7HKz+XQiNKdxN1O2
-	 J4VyH1vCpw0BdBB41tqLFkNcKme4oOXxjwO0GKE+OK6nXU5KW0f2hznkAqxRwdcNSQsis
-	 k0rjUtDt39eg0Jiqr8+UaktOHH9FxzJwgYtw34h6aN91Hs41tUpRsPjpfFslPaHeQEw==
+	t=1798660781;
+	b=YXAClrSD7G+gpptM3aiFDAzyDy+AjK4KJAZkTVY7K5uhfGQPjf/GofBu7ugdXyZ2d0CM
+	 7YAqBGhKlmKyVjpwcd+o5A6y9S9qB9j/J0SjeWXSfObnKP4ek64TzoCrKdD0njEqqKTSB
+	 gazoUBCzrqeDRTauHMdRQByso57zQpX94a8XannzTNGvE4qbn6uCWp527+po2tVdYc1Bd
+	 UD7H8EnsOAecTBqAcE7JUbJLmXFMLqvUEvE0ldxT0hDsFsnIFhV3P4kHgis7M1jfQipII
+	 EuOPfPDQJ6i59owucgyhrmKg49oMLLxPYnc3rIL1vDWLtU5mD0xbdsbyUmRB/8+YMbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660588;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660781;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=QyKgvf0iVMXGkO4PbbzzpF/E6j6JfXPG1cuDewr3niA=;
-	b=3WUKUgYNDdoGFl/nyr1EFvfT4QGugcJkPOTkOzkPGZH//GwEOW1owyvzkwRBJRaJbjIa
-	 j2TKvxZXvB76KbA0uVt5924mOkPEDz/sjJBZLjQCF0ifEmY5Lm7yKJ+DiQ2S+OC6SWLev
-	 Np5Xis3NJZfspdhBLAqCbusq/WgxBziBjoyhcq6k+lmyKKMaVLEFfenMbzNT4FV5+uT7P
-	 bxpBFmJlBxR51jRAxOPmBBYro+gFPtRHuJizDenO+r+tgnStNefw+kGEhPjRjvdos4n0M
-	 JT5cvdVVc74c22U2qagX44Ov2fiPM9JXMgYw2QtebzhNWpp2c/J4KrHBywFKxUzRhdQ==
+	bh=i4Gw8mY63dPNvcOm2z2ie2Ut4T1DRdpAoWqlRtkpyAQ=;
+	b=siKcbX/gG1hpHWDfAYhROqc3sUHNGz/kG/SUabF4aENxyh+c8j/SfrSOh2FA/RnWhCF0
+	 QDQKXhoWWwYeNMq9wufhZkKiit6dvdhyF0FgM3IuGI7BU8JkgZoLRs7xFhfR4Bg1spxdB
+	 ZtfVSWcHNfYp2bPgUz6QzCSlAEqD22H5xNONiqbCj722Gi9l4e2JGay9xuCIm1MRfIWVY
+	 NuUQmQ6Aon9rSAp6sXLTtAcv6h0rtioiZEjLh7DvbmmrCuUq+qP4U2oo36fVFZ709LqPm
+	 t4CewSLC6hGdhcKmA/qMXAx9Adho9yN1NUNjY4DGLEJ+HsI+O3zDzIzqRO2IGywi69w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVwYK3T+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A6yHo1db;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEEAF606A31F;
-	Wed, 30 Dec 2026 19:56:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A2D9606A686;
+	Wed, 30 Dec 2026 19:59:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVwYK3T+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0EBC1F000DC;
-	Wed, 30 Dec 2026 19:56:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A6yHo1db
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06B501F000DA;
+	Wed, 30 Dec 2026 19:59:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798660588;
-	bh=QyKgvf0iVMXGkO4PbbzzpF/E6j6JfXPG1cuDewr3niA=;
+	s=k20260515; t=1798660781;
+	bh=i4Gw8mY63dPNvcOm2z2ie2Ut4T1DRdpAoWqlRtkpyAQ=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=YVwYK3T+6J1ROLk22tS1BjpQNj0Or/n4YBGe7M6Gq/qjUSb/SK26vT8yACddjFqgg
-	 2zPjG97SheoDuFdKVjrZyn8qP8FSee8hwRG8ujk2fKFjx6gAEAEZyHQ9FKcckEkZDT
-	 q4jl2yOpwPCuG0hEroQwgm/C/t4ZKpvrAQk/RT8hXliNz+kdCngXU2entxewBsWpz8
-	 t5as5Na+mAlqPSt21TeavmwiN1WWFGxTKAi1m1F9cJzJ4xXs9j9iRhDex6PKP8PVFC
-	 jtlZQvdr7BHMK1YCOZr4enAtGoGsgZF/bRf+NF+sPMgPxlfuPdMDUhMSgRwwiDuYPu
-	 Esd7/zb3IioSA==
-Message-ID: <1778fd8f-cab7-4554-b15f-00a2f6b41daf@kernel.org>
-Date: Wed, 30 Dec 2026 20:56:21 +0100
+	b=A6yHo1dbPGNYqvn8q8kHZBC2/oKf9Sm1iIHJqkzw0SrntI5WRSjVWBr/2xi9AiW3g
+	 BLDT1g/eAVzbBSROBcGopy5eruHsIu9PQNm5hMQL99RueSPHhWCFSSCxIajjN7qYCe
+	 lXef7BAPwjRya8fBobkqmhp6VwpLIU6aAeTO0t9Lu4mUH1iXbFrXnuc2ZVvKXIE86V
+	 vkoVsDOxDrbXSncOWiuDHipWZ/YqMz1STuq+KLmxSkakBEMXz3F+lOLKrySn/5g+5p
+	 pgo03lvNvbmaYFpGNQJxd2vb1T9M1yW8Hbkj6M8SqB/D/GLW4yfrYdiEw+t1jBL9ff
+	 5P28z2A7e38qg==
+Message-ID: <e72d26ce-db55-42ba-876a-b69832661485@kernel.org>
+Date: Wed, 30 Dec 2026 20:59:33 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,18 +52,23 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/khugepaged: fix bufferless folio left behind on
- collapse rollback
-To: Jelasin <captainai@foxmail.com>, Zi Yan <ziy@nvidia.com>,
- linux-mm@kvack.org
-Cc: Andrew Morton <akpm@linux-foundation.org>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Nico Pache <nico.pache@linux.dev>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Jan Kara <jack@suse.cz>, linux-ext4@vger.kernel.org,
- linux-kernel@vger.kernel.org, Pedro Falcato <pfalcato@suse.de>
-References: <tencent_E69EE4DA422DCF54D489253ACCCEB3EE880A@qq.com>
+Subject: Re: [External] : Re: [PATCH 0/4] ACPI: prevent memory onlining during
+ dock undock
+To: Partha Satapathy <partha.satapathy@oracle.com>,
+ "Rafael J . Wysocki" <rafael@kernel.org>, Shuah Khan <shuah@kernel.org>
+Cc: Len Brown <lenb@kernel.org>, Oscar Salvador <osalvador@suse.de>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R . Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@suse.cz>,
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>,
+ "linux-acpi@vger.kernel.org" <linux-acpi@vger.kernel.org>,
+ "linux-mm@kvack.org" <linux-mm@kvack.org>,
+ "linux-kselftest@vger.kernel.org" <linux-kselftest@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <20261229063605.3697802-1-partha.satapathy@oracle.com>
+ <8efaa3e2-e73a-44a9-a27f-d08128aba088@kernel.org>
+ <DS7PR10MB49900CDE3540B09EF55FDE9BE020A@DS7PR10MB4990.namprd10.prod.outlook.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -110,35 +115,31 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <tencent_E69EE4DA422DCF54D489253ACCCEB3EE880A@qq.com>
+In-Reply-To: <DS7PR10MB49900CDE3540B09EF55FDE9BE020A@DS7PR10MB4990.namprd10.prod.outlook.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/30/26 11:53, Jelasin wrote:
-> collapse_file() calls filemap_release_folio() on each folio before
-> try_to_unmap() and before checking folio_ref_count().  For buffer-head
-> filesystems such as ext4, filemap_release_folio() detaches the
-> buffer_heads via try_to_free_buffers() and clears the folio dirty bit.
+On 12/30/26 12:38, Partha Satapathy wrote:
+> Oracle Confidential
 > 
-> If a folio has an unexpected reference, for example a GUP pin acquired
-> by process_vm_writev() racing with MADV_COLLAPSE, the refcount check
-> fails with SCAN_PAGE_COUNT and collapse_file() rolls back.  The folio
-> is put back into the page cache, but its buffer_heads are already gone.
-> When the GUP pin is released, unpin_user_pages_dirty_lock() calls
-> folio_mark_dirty(), which reaches ext4_dirty_folio() and triggers
-> WARN_ON_ONCE(!folio_buffers(folio)).  With panic_on_warn disabled,
-> ext4 writeback later drops the dirty folio with a "page ... does not
-> have buffers attached" warning, losing the data written through the
-> GUP pin.
 > 
-> Fix this by unmapping the folio and verifying that it has no unexpected
-> references while its private data is still attached, then releasing the
-> private data.  The expected reference count includes the private data
-> reference.
-> 
-> Fixes: 1b6444331beb ("mm/khugepaged: enable clean pagecache folio collapse for writable files")
+> Hi David,
 
-IIRC, Pedro is already looking into this and related issues.
+Hi,
+
+> 
+> Thanks for the question.
+> 
+> This was reproduced with a synthetic QEMU/ACPI test fixture. I do not
+> currently have evidence of shipping hardware that implements a notebook
+> dock containing a DIMM, or otherwise makes an ACPI memory-hotplug device
+> a dock-dependent device.
+
+Having a DIMM be part of a dock would be horribly broken hardware we wouldn't be
+willing to entertain.
+
+If there is no sane use case, not even real hardware, why should this deserve
+any reviewer+maintainer time?
 
 -- 
 Cheers,
