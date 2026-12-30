@@ -1,58 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.209.128.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798619699;
-	b=a3Hx1tGhTmnbY7Q0V0/6C5LYIGOXDB9GNo5uBOR10YGOgk857oKn4nTq08NDqGYuNcSw
-	 CabvD1EbOVNhPJnzg/M8kuuw/A/KfLrGOFweF3PddaKqlDuNHXUIb/lvpZgRJfpCGUc8m
-	 7waAKU4XcUOE0nPvyNnUFDgS1TA8DPqBNldOrAYAkCLmnDc0puqC9w12ptZjYwDnmE2JX
-	 dWt1FBbDZ3wLj1+umrzFWAS4PE9hH7939Ia79gEj6jTokb2HIkYs2GgGolrkPwHusy3y1
-	 XHH6LQ/clvjXWDjNeEOsU+aT3wNd2B9LDKIgrl9FR9ji/d6r3JnEZmmKFbDpChbQcEw==
+	t=1798619768;
+	b=D9cAiXtcJskiIcyYnk7bwpa35OS6wZrLgE4Y2a2kgMGXGPGfxn5KKff92sLdgpewcoSf
+	 yCFiWs85mTtOec6woewf+vnSYCS+t5vlKyKYBepADMAOQK+Bzn/UuZCglJMbsCDcTWc5g
+	 yLmbiHF5WqoIFa6DtskZyELWaut08ZfVbQM8Yvw+Gx8I6O+nbGhZIGl777zMqRizZjifR
+	 ghfBQil1Wuz5T9HFRXc608nrFGJXQea6Fitf1BpjF6Kb/eR1mDWekzzV0tU1YkFSjfRmv
+	 DmQbmTrAQovg6DL8v7VQfG24hR1HdT/TOTADyxhbIDLTpT+59qYmjqbg+BWl3vJvA4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619699;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=vNlbk/Y142h9CbC16PCbMWcB+cTla2Fk6jtc8UfK01w=;
-	b=xa8WT7nqkmwBIOrcznvWl9sSJZt31zBJw7Xp+NjZ3O8iIK/ENnz22XERtG9povfzSeAp
-	 kBqFLyetyPqdWfLRoSHmVDQwSr0W+uaRhVjf2gHArhMRpzcr7PD0zlIadWO9DRCB3LpOo
-	 50FVRIkDQIMdt7vxYW0H9kyKfJzlBggcXVSQ8QclqVMLfWNYb5PUU2ndw1V3xveHuv7R7
-	 qsWaEr3qw7tVG6avHXrrdvOBSZyskHj6FQbdLh/vxgCoT03InCzsSEjc/+5oH0g+8UZ2R
-	 nOsMLPu3SiYSuicsweisiRhMDyTWo24FAPeK86Y+ClTcWtd6Y5MLnMnvG5tBZ6jbD9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619768;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xsElifyCnXfARr3Q4LpXB4lfi0Vp6Z5tPImAY6t867M=;
+	b=BAljVhob+lhAR26TlNITqwcVHATYRReIERZKEACHzHTDnxVWFRDJTQBQeHpWvhtIru1W
+	 h1Il73I0D2+mvzT9Ydn7Vua+W7an3v+Sjj/9lljAlN5WgpeH8D/r/rcMP4Cr7laeALJLw
+	 1Ao2MBK+5m4SGfcsakJ5+pjATX2C3MzbD0IacQeGe12aHUpWx0qufwi/Sk7f0V+aUi0X+
+	 UN2CK1zELM1cXaHQlsIsLofZD5ojVHgQwt/tx4Vczf/9/e465YGSlae6y20++GO83UJKO
+	 N44q5achiI55Rt+a9eHvuIKTQlGakyzpuoCVSeV57MfmK67PXiNTnwn+Zoq34oRn46A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leap-io-kernel.com;
-	spf=pass smtp.mailfrom=leap-io-kernel.com;
-	dkim=pass header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=OwNxh2zS;
-	arc=none smtp.remote-ip=103.209.128.150
-Received: from mail-m128150.netease.com (mail-m128150.netease.com [103.209.128.150])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PC85Vu45;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 749B2606A692;
-	Wed, 30 Dec 2026 08:34:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 749B2606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leap-io-kernel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leap-io-kernel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05371606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:36:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05371606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=OwNxh2zS
-Received: from localhost.localdomain (unknown [222.130.22.242])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 72b8ebfdf;
-	Wed, 30 Dec 2026 16:34:46 +0800 (GMT+08:00)
-From: Dongdong Hao <doubled@leap-io-kernel.com>
-To: James.Bottomley@HansenPartnership.com,
-	mkp@kernel.org
-Cc: dlemoal@kernel.org,
-	hare@kernel.org,
-	doubled@leap-io-kernel.com,
-	yjzhang@leap-io-kernel.com,
-	kezijie@leap-io-kernel.com,
-	baikefan@leap-io-kernel.com,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 4/5] scsi: leapraid: Fix structure member comments
-Date: Wed, 30 Dec 2026 16:34:42 +0800
-Message-Id: <20261230083443.464248-5-doubled@leap-io-kernel.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261230083443.464248-1-doubled@leap-io-kernel.com>
-References: <20261230083443.464248-1-doubled@leap-io-kernel.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PC85Vu45
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f59b2ae0f8so8519655ad.2
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 00:36:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798619767; x=1799224567; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xsElifyCnXfARr3Q4LpXB4lfi0Vp6Z5tPImAY6t867M=;
+        b=PC85Vu45wTxR1fxvLtwP7jDsiQksfiXUcpH7sQJ/G0bX2hHCqevULRMGvxv9lFwHdY
+         Jh6ZxM4UkfdfGXSUOCkbQGbNIcPY/ssUurL910zGA3c/CaeeogYE7ZPFQ0RBEn0KmEzG
+         TsDgpv8P/ggGnC/Nv17jXiSWK3RpeqqkfxaJCqe2eYhgeUMZYSz4ZVQfkIkSpWFL21rY
+         gz1g1+THIBOdPZRSKtFujURhHZvV7s8VWYaQ5ayf+jzhFwW04pMy1dDkh2g9UgGX7XoN
+         C7NymdO58E5j2HqI7X+ztEbHMIZaEPuU1wGxqHv9O4+yZOHWbC3R5cbstgQvBE1FLApQ
+         p6Dg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798619767; x=1799224567;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xsElifyCnXfARr3Q4LpXB4lfi0Vp6Z5tPImAY6t867M=;
+        b=jSUE4qU/R+5lkUH9Nwg/MhuJ4ykiz3XGpffifM2YdoRIxZmW4Atj+jc7a66LM4fXYQ
+         0Z+YDLg7YXCss8pOEeR+ljoA2Hbcj1lhC/vHYFi/UNJ5uKE59nZ1B8ynwp7Zoik0yQNh
+         7ystSlSUPyxW1dxuhKn0mWsecMgKJ6n2Cv5dIcTi6g5b13XMdFSCtCTL28X3SZH+svYT
+         FnfqoVhS8I6FivBQCh7esc6V5qFMEdkPwPN69T0vxD+o+6CX1u5RxQd4sbQMzGMgVtZU
+         AUDTaoXjcfRWqbyThWxkTQ5wi8QjA1lLhC3e6ywOfoTuXBKI3BlGtgpatH4C7vNx3QSb
+         /xHg==
+X-Forwarded-Encrypted: i=1; AL+hErFQNi2p3k0jNhmn5b7sFo3DWNXxgTQ9WoN0Az/LWuTuR5KzO53UlUT505Tvwb0zAHU37ud90qzMVk71fJY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHLXzbCgNplwXosLOXIvGR5dhDW9FbKkCMo6z46jNS01QXvbB7U
+	9JVHl2Yr8/uDKTlNt2ECQqGXSfzNIGo8g0AczFDnhq7C4vvllSljf3EJ
+X-Gm-Gg: AZFdTZcOFM40bkaEzfgSTGWGw9RWJzi6ftMQuEHP4hKqYounYYUU4koW6K8oZLsau81
+	T80iuZzoA2KNj4/2EW+ARsQ7ve/r1rWTqU9gHyurOYdb6OKPhqBVuSCS7NxrcukIrmf6BLP7Eh6
+	IBf0u3r9tggSPZoaEfGTDi5fdMB1Ip2E/a0j5Oi7akzhVOlOXgoq4Pfu3556SE//PGXFAS1TQC3
+	mYlALjElBxg6wRM5UnpSto8zYPzsB5bUjcBV8FDwQfSqwKe5rvMrwPbwmaIpoYS31FCYzUbsYyd
+	tct/cL8ElaJLPXOVwNhDEit2NLuMEknQWj91ru/69kLJfcTC2vyWZhXw1QO2mXvgRqfe3JJIy9O
+	3C1jFJUZMtjB+oYhrHoWBGuBe+coqW0jSCzT6JHM18030ETu0apFb5gULV/uqQygrjRdEBFYwB6
+	NW4+aPhd0EE4CWQge03Q/Ix96oenTbMnncd/uGEgrNmT9zfa5Tg9BsUbasD7BUqIGehk+rCZHR9
+	3bj+Ebsd/zg90FFK84DZM8iuonJroLxBq2+Wdnr+ucuaO0KOfr6ds0lwq6dmT9yYOCeSQLKVlXu
+	Lbbv/yff91X8M6V9jOBtKdo6AzCVggIcdyMoLsdzrn73y7Wm09ielympj0tGog==
+X-Received: by 2002:a05:6a20:87a8:b0:42e:2f2c:554b with SMTP id adf61e73a8af0-430d7b60db4mr26126999637.0.1798619767213;
+        Wed, 30 Dec 2026 00:36:07 -0800 (PST)
+Received: from gmail.com ([36.112.189.216])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce457c28d7fsm13260917a12.7.2026.12.30.00.36.03
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 30 Dec 2026 00:36:06 -0800 (PST)
+From: Ziyu Zhang <ziyuzhang201@gmail.com>
+To: Juergen Stuber <starblue@users.sourceforge.net>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: legousb-devel@lists.sourceforge.net,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	baijiaju1990@gmail.com,
+	Ziyu Zhang <ziyuzhang201@gmail.com>
+Subject: [PATCH] USB: legousbtower: Fix disconnect deadlock with blocking reads
+Date: Wed, 30 Dec 2026 16:35:58 +0800
+Message-Id: <20261230083558.85512-1-ziyuzhang201@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,145 +99,158 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2c61666e403aekunm37e18f50a678c
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCShgYVkNKTE0dQkNLTxpPGFYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkhLVUlJVUlPSVlXWRYaDxIVHRRZQVlPS0hVSk
-	tISkpCTVVKS0tVSkJZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=OwNxh2zSXi2V4ogJ+y44/k6nivZNr5tPB5zuaUT2VxDaFeDuR1+UbDGUFGuE/qz9fQnPitENB1JX+uLOSr5zYienoWkaHEcUMkVMv+lnxe9rgZUIYNMuZIu6mYPj0fWzycj0jElssNbx5nTjcv/vMqPRKIIR/CAZ4bfJLzwHDJptgYhOufoeOIvS05mJbB/DpWNqLwVf9ZxFwWH7Og+f1TvOdEC9ObmNv5eKtVARkuYuxOZQahb7t3ORE0I4oFwEEqSdAf07amzjTtCq8nL0ZqP0v+IftHcQTaOOJfUsLOFYOhTKu8Befhbf70WHn2EDb8CQlMF0aTm14WzwEjkxsA==; c=relaxed/relaxed; s=default; d=leap-io-kernel.com; v=1;
-	bh=vNlbk/Y142h9CbC16PCbMWcB+cTla2Fk6jtc8UfK01w=;
-	h=date:mime-version:subject:message-id:from;
 
-Correct inaccurate structure member descriptions and document
-missing members. Align the order of the member descriptions with
-their corresponding structure definitions.
+tower_read() holds dev->lock while looping until read_packet_length > 0.
+On disconnect, poisoning the interrupt-in URB wakes the reader without
+producing data, tower_check_for_read_packet() clears interrupt_in_done,
+and tower_read() re-enters the wait while tower_disconnect() blocks on
+dev->lock before setting dev->disconnected:
 
-These changes were prepared with the assistance of an LLM and
-manually reviewed for accuracy.
+  tower_read()                     tower_disconnect()
+  ------------                     ------------------
+  mutex_lock(&dev->lock)
+  while (!read_packet_length)
+    wait_event_interruptible_timeout(
+      read_wait, interrupt_in_done)
+                                   usb_poison_urb(interrupt_in_urb)
+                                   mutex_lock(&dev->lock) /* blocks */
+  interrupt_in_done = 0
+  /* loops forever if read_timeout == 0 */
 
-Signed-off-by: Dongdong Hao <doubled@leap-io-kernel.com>
+Convert dev->disconnected to bool, set it with WRITE_ONCE() and wake
+read/write waiters before taking dev->lock in tower_disconnect(), and
+check READ_ONCE(dev->disconnected) across read, write, release, and
+poll. Register wait queues via poll_wait() before checking disconnected
+in tower_poll() to avoid missed wakeups, keeping the lock/unlock barrier
+in tower_disconnect() to wait for ongoing file operations.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Ziyu Zhang <ziyuzhang201@gmail.com>
 ---
- drivers/scsi/leapraid/leapraid.h      | 18 ++++++++++--------
- drivers/scsi/leapraid/leapraid_func.h |  9 ++++++++-
- 2 files changed, 18 insertions(+), 9 deletions(-)
+ drivers/usb/misc/legousbtower.c | 48 ++++++++++++++++++++-------------
+ 1 file changed, 30 insertions(+), 18 deletions(-)
 
-diff --git a/drivers/scsi/leapraid/leapraid.h b/drivers/scsi/leapraid/leapraid.h
-index c2d28359be5b..14b3fbab2083 100644
---- a/drivers/scsi/leapraid/leapraid.h
-+++ b/drivers/scsi/leapraid/leapraid.h
-@@ -418,7 +418,7 @@ struct leapraid_atomic_req_desc {
-  * @dflt_rep.rep_flg: Reply flag indicating reply type or status.
-  * @dflt_rep.msix_idx: MSI-X index for interrupt routing.
-  * @dflt_rep.taskid: Task identifier matching the submitted request.
-- * @r1: Reserved.
-+ * @dflt_rep.r1: Reserved.
-  *
-  * @addr_rep: Address reply descriptor used when firmware returns a
-  *            memory address associated with the reply.
-@@ -1432,12 +1432,13 @@ struct leapraid_sep_req {
-  * @func: Function code.
-  * @act: Action performed.
-  * @flg: Flags.
-- * @msg_flag: Message flags.
-  * @r1: Reserved.
-- * @adapter_status: Adapter status.
-+ * @msg_flag: Message flags.
-  * @r2: Reserved.
-- * @slot_status: Slot status.
-+ * @adapter_status: Adapter status.
-  * @r3: Reserved.
-+ * @slot_status: Slot status.
-+ * @r4: Reserved.
-  * @slot: Slot number.
-  * @enc_hdl: Enclosure handle.
-  */
-@@ -1467,7 +1468,7 @@ struct leapraid_sep_rep {
-  * @func: Function code.
-  * @r2: Reserved.
-  * @msg_flg: Message flags.
-- * @r3: Reserved.
-+ * @driver_ver: Driver version.
-  * @msg_ver: Message version.
-  * @header_ver: Header version.
-  * @host_buf_addr: Host buffer address (non adapter-ref).
-@@ -1554,9 +1555,9 @@ struct leapraid_adapter_init_rep {
-  * @type: Log type.
-  * @chain_offset: Offset for chained SGE.
-  * @func: Function code.
-- * r1: Reserved.
-+ * @r1: Reserved.
-  * @msg_flag: Message flags.
-- * r2: Reserved.
-+ * @r2: Reserved.
-  * @mbox: Mailbox for command-specific parameters.
-  * @sge: Scatter-gather entry for data buffer.
-  */
-@@ -1630,11 +1631,12 @@ struct leapraid_adapter_features_req {
-  * @r2: Reserved.
-  * @adapter_status: Adapter status.
-  * @r3: Reserved.
-+ * @sata_max_qdepth: Max SATA queue depth.
-  * @who_init: Who initialized the adapter.
-  * @r4: Reserved.
-  * @max_msix_vectors: Max MSI-X vectors supported.
-  * @req_slot: Number of request slots.
-- * @r5: Reserved.
-+ * @product_id: Adapter product ID.
-  * @adapter_caps: Adapter capabilities.
-  * @fw_version: Firmware version.
-  * @sas_wide_max_qdepth: Max wide SAS queue depth.
-diff --git a/drivers/scsi/leapraid/leapraid_func.h b/drivers/scsi/leapraid/leapraid_func.h
-index a16390a71662..4a89ca2b2280 100644
---- a/drivers/scsi/leapraid/leapraid_func.h
-+++ b/drivers/scsi/leapraid/leapraid_func.h
-@@ -66,7 +66,7 @@
+diff --git a/drivers/usb/misc/legousbtower.c b/drivers/usb/misc/legousbtower.c
+index b849bd0e9664..50d189e026b8 100644
+--- a/drivers/usb/misc/legousbtower.c
++++ b/drivers/usb/misc/legousbtower.c
+@@ -191,7 +191,7 @@ struct lego_usb_tower {
+ 	unsigned char		minor;		/* the starting minor number for this device */
  
- #define LEAPRAID_PCI_VENDOR_ID_MASK     0xFFFF
+ 	int			open_count;	/* number of times this port has been opened */
+-	unsigned long		disconnected:1;
++	bool			disconnected;
  
-- /* RAID virtual channel ID. */
-+/* RAID virtual channel ID. */
- #define RAID_CHANNEL    1
+ 	char			*read_buffer;
+ 	size_t			read_buffer_length; /* this much came in */
+@@ -408,7 +408,7 @@ static int tower_release(struct inode *inode, struct file *file)
  
- /* Scatter-gather (SG) segment limits. */
-@@ -242,8 +242,12 @@
-  * @hp_slot: Number of high-priority slots supported by the adapter.
-  * @adapter_caps: Adapter capabilities.
-  * @fw_version: Firmware version of the adapter.
-+ * @max_msix_vectors: Maximum number of MSI-X vectors.
-+ * @max_volumes: Maximum number of RAID volumes.
-  * @max_dev_handle: Maximum device handle supported by the adapter.
-  * @min_dev_handle: Minimum device handle supported by the adapter.
-+ * @msg_ver: Firmware message version.
-+ * @product_id: Adapter product ID.
-  */
- struct leapraid_adapter_features {
- 	u16 req_slot;
-@@ -684,6 +688,7 @@ struct leapraid_reset_desc {
-  *
-  * @wait_scan_dev_done: Flag indicating if scan device operation is done.
-  * @driver_loading: Flag indicating if driver is loading.
-+ * @wait_driver_loading: Wait queue for driver loading to complete.
-  * @first_scan_dev_fired: Flag indicating if first scan device operation fired.
-  * @scan_dev_failed: Flag indicating if scan device operation failed.
-  * @scan_start: Flag indicating if scan operation started.
-@@ -704,6 +709,7 @@ struct leapraid_scan_dev_desc {
-  *
-  * @pci_access_lock: Mutex for PCI access control.
-  * @shost_recovering: Flag indicating if host is recovering.
-+ * @recovery_waitq: Wait queue for host recovery to complete.
-  * @shost_recover_async: Flag indicating if host is recovering
-  *                       and the 0xFFFF event.
-  * @shost_recover_wq: Wait queue for threads waiting on shost_recover_async.
-@@ -844,6 +850,7 @@ struct leapraid_topo_node {
-  * @sas_dev_init_list: List of SAS devices being initialized.
-  * @raid_volume_list: List of RAID volumes.
-  * @card_port_list: List of card ports.
-+ * @pd_hdls_sz: Size of the physical disk handle bitmap in bytes.
-  * @pd_hdls: Array of physical disk handles.
-  * @blocking_hdls: Array of blocking handles.
-  */
+ 	mutex_lock(&dev->lock);
+ 
+-	if (dev->disconnected)
++	if (READ_ONCE(dev->disconnected))
+ 		goto out_unlock;
+ 
+ 	/* wait until write transfer is finished */
+@@ -461,12 +461,12 @@ static __poll_t tower_poll(struct file *file, poll_table *wait)
+ 
+ 	dev = file->private_data;
+ 
+-	if (dev->disconnected)
+-		return EPOLLERR | EPOLLHUP;
+-
+ 	poll_wait(file, &dev->read_wait, wait);
+ 	poll_wait(file, &dev->write_wait, wait);
+ 
++	if (READ_ONCE(dev->disconnected))
++		return EPOLLERR | EPOLLHUP;
++
+ 	tower_check_for_read_packet(dev);
+ 	if (dev->read_packet_length > 0)
+ 		mask |= EPOLLIN | EPOLLRDNORM;
+@@ -506,7 +506,7 @@ static ssize_t tower_read(struct file *file, char __user *buffer, size_t count,
+ 	}
+ 
+ 	/* verify that the device wasn't unplugged */
+-	if (dev->disconnected) {
++	if (READ_ONCE(dev->disconnected)) {
+ 		retval = -ENODEV;
+ 		goto unlock_exit;
+ 	}
+@@ -527,10 +527,18 @@ static ssize_t tower_read(struct file *file, char __user *buffer, size_t count,
+ 			retval = -EAGAIN;
+ 			goto unlock_exit;
+ 		}
+-		retval = wait_event_interruptible_timeout(dev->read_wait, dev->interrupt_in_done, dev->packet_timeout_jiffies);
++		retval = wait_event_interruptible_timeout(dev->read_wait,
++							  dev->interrupt_in_done ||
++							  READ_ONCE(dev->disconnected),
++							  dev->packet_timeout_jiffies);
+ 		if (retval < 0)
+ 			goto unlock_exit;
+ 
++		if (READ_ONCE(dev->disconnected)) {
++			retval = -ENODEV;
++			goto unlock_exit;
++		}
++
+ 		/* reset read timeout during read or write activity */
+ 		if (read_timeout
+ 		    && (dev->read_buffer_length || dev->interrupt_out_busy)) {
+@@ -588,7 +596,7 @@ static ssize_t tower_write(struct file *file, const char __user *buffer, size_t
+ 	}
+ 
+ 	/* verify that the device wasn't unplugged */
+-	if (dev->disconnected) {
++	if (READ_ONCE(dev->disconnected)) {
+ 		retval = -ENODEV;
+ 		goto unlock_exit;
+ 	}
+@@ -606,9 +614,15 @@ static ssize_t tower_write(struct file *file, const char __user *buffer, size_t
+ 			goto unlock_exit;
+ 		}
+ 		retval = wait_event_interruptible(dev->write_wait,
+-						  !dev->interrupt_out_busy);
++						  !dev->interrupt_out_busy ||
++						  READ_ONCE(dev->disconnected));
+ 		if (retval)
+ 			goto unlock_exit;
++
++		if (READ_ONCE(dev->disconnected)) {
++			retval = -ENODEV;
++			goto unlock_exit;
++		}
+ 	}
+ 
+ 	/* write the data into interrupt_out_buffer from userspace */
+@@ -851,20 +865,18 @@ static void tower_disconnect(struct usb_interface *interface)
+ 	/* give back our minor and prevent further open() */
+ 	usb_deregister_dev(interface, &tower_class);
+ 
++	WRITE_ONCE(dev->disconnected, true);
++
+ 	/* stop I/O */
+ 	usb_poison_urb(dev->interrupt_in_urb);
+ 	usb_poison_urb(dev->interrupt_out_urb);
+ 
+-	mutex_lock(&dev->lock);
+-
+-	dev->disconnected = 1;
+-
+-	if (dev->open_count) {
+-		/* wake up pollers */
+-		wake_up_interruptible_all(&dev->read_wait);
+-		wake_up_interruptible_all(&dev->write_wait);
+-	}
++	/* wake up waiters and pollers */
++	wake_up_interruptible_all(&dev->read_wait);
++	wake_up_interruptible_all(&dev->write_wait);
+ 
++	/* Wait for ongoing file operations to finish. */
++	mutex_lock(&dev->lock);
+ 	mutex_unlock(&dev->lock);
+ 
+ 	kref_put(&dev->kref, tower_delete);
 -- 
-2.25.1
+2.34.1
 
