@@ -1,97 +1,133 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798604190;
-	b=D20pg1klfzaBDbIWK4ANjSPtUjNuHsfdycE4W5DJ8Iwj7jgI5MNkMbHCpdCE8+2DFYEz
-	 Mq1zpc8trl12gsT06uBc0N+DD5MybYBK08Wiob4DCtJGFVsI65ExhUZ14oHKt8UbBdNAy
-	 RCNpDa2SsnmPm6UeZIE70EcVDPNWinyC18qOT8+NWchokkMa+EYjyIx6eekph26FHoqOs
-	 dgZSpFpg8cKfXUOO9YFpFAX1T1SCX3FCRNe8QHbCscI6sMARl8nNqD1WA+ejbBxjDvdve
-	 IifbqNBqTQQZqHrAQYGe2xuw00ee+MIq1F91/2RL1tiL+5SEtmLefkzK3JilrXUhr1g==
+	t=1798604275;
+	b=HYx3m6U7hyhTtsPDkMnizmXI78/ibZPUzib0ZFKY3aYxm8lYIpPxSlwSo2EG1FQsyKJ3
+	 cJVjr0hmletPlUkCMMtrEubOuXHNCk31ZZ37HzFTgq2OaY+shclVy00yDV5O+DB5tqyZ2
+	 l7BSgMpfnqA+0tos0JT3oy1btp6+B1Jy7xRt6OwD4EPTurG/6mG5A60cAtPS1w04tVB7M
+	 L3mjdhcjT5c7jgQRtQCac7hPEknuHWcBBjytyS81pDqDVa+BUrYCJV3mu+Sgsv+0UiKMG
+	 vZ5tPMSaO1tcGU78NjY2Bt9tKD99eWIcXAyd8Fept2v+Xg2EsVrS7ms17OjX9/Er7Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798604190;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Pz7N9W6ykOE47vrR2KpWfFAmp1nTT60O9jJL+rL7zT0=;
-	b=dfd3Jr9CjVeCEib6uq0Ma8KnihEil7Sk8knLE6X8e1TXYidJxEpHepD6lY4sRv+z/FHm
-	 uPxSUfQ1Wk2fP4QtkAU5r8h9IWrjAjmpmda9ASZktp5hwvYQ2MoxOgniL81nZC4ZVuOAs
-	 jMssfvmcF1Dhf9rjTAGP6RfZmDGj2TnvYSwXRvA/w6IWxgHautVeUaZRFtjrokFMERT+G
-	 kgTiEAJ8l/cjihl8aafGAY9JjozJaXBO4W89gNP32l2hGz0YFqPtXWdLYYXgtl8kkAZx0
-	 sji6y1RcMBVuFq2MGVzimu33J9SO0EUfRazEhF9eP6Ok4E8VKamAvYagrbXsNRQf7xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798604275;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding;
+	bh=6bw53xaUQUmxnRuK8MeCI3GipYkj4b2lzOfz2MJcXnY=;
+	b=XdAmY+AoCnN2qexube0aL0otCqLlO2Jw9wxpg2RzVLOwziAJEgC5P3zJNXXTEESglUX/
+	 YDSGqhTxgcul6SWMFqmVIvUX7JJ39ZVK2VmQHVgHWIDm00/7BHIZculnkE1109epRQ2sT
+	 S6aeo9vsFpD7mlGbdO0WeXpyiSK9P1nYt4+kJSAmuX1bqOYJL5e1fBCLZptvTK17oCfa/
+	 4gWadiBW5ezZ99s985PJYcYClRDs+WDIEqKYtWEZqcPgvPq5opNcOEenczLR0Bjxu4Iur
+	 Gg66qPOOpJSCg7I9vZr14849EOIXWA9H0g4sg5fzswlK/C/jZEh7s6xsB3taRWp74GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pQGZvWc3;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gahingwoo.com;
+	spf=pass smtp.mailfrom=gahingwoo.com;
+	dkim=pass header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=Kb03Mihf;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ufKB5ypg;
+	arc=none smtp.remote-ip=202.12.124.157
+Received: from fhigh-b6-smtp.messagingengine.com (fhigh-b6-smtp.messagingengine.com [202.12.124.157])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB3CB606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 04:16:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB3CB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F8F6606A683
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 04:17:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F8F6606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gahingwoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gahingwoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pQGZvWc3
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3bb815fec7bso2921629a91.2
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 20:16:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798604189; x=1799208989; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Pz7N9W6ykOE47vrR2KpWfFAmp1nTT60O9jJL+rL7zT0=;
-        b=pQGZvWc3ZmUB4zAzP32llvwHfGQoP1Gi1bCF9mzpGzDKSITuhbuBo4R6dzvSvTUWiC
-         QjpUR2Oms2KhFlQLFrSfLRySWQ2l8M7Wft/pya+C6y/6+GfE4yTrPWHtssdk2c6p9b+z
-         eYNh/S474wEiUX7cwa9U3yEQnGTXqEYGAzEFasBSko5sgelneJ18UAeitKys49j3X5Oq
-         exvAtCvV4yUeQr2vlIr9tGAqUSM0y0H9fcH+GTgMhqwkmIJyoxyiiQzeQac/Qmg5yjgL
-         C/bP2jSjn0kKJ8kPJ0xxR3ScGxc+9LERCqLDB7mXNDeh7RPmsiLb7GL3RDqQMIb+/K16
-         gJSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798604189; x=1799208989;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Pz7N9W6ykOE47vrR2KpWfFAmp1nTT60O9jJL+rL7zT0=;
-        b=AWho//RxJ1ABWIg5MK134BbREjlZ9tFf8FS8WYC2Z3/kN7Vq9RQFUSBcX5iVkihSuq
-         ZjQiEzWEthuiknGJQzzrT27mK0JPhiyZrGJ78KTN+F6IK4BxByYvgZxt3YSRf+PwArzP
-         IwXAJQ3F70YNHFSgmuIPXoFws6fm/02lsLrAScBQpISaexa0GkJvLaBUQmVSKxLR5+7z
-         vYIb9x60wMRtqieeqZ2w02EWfMyDemY+8f7DfpezbPbwNw8LLi5qkagLwWboWhMKtb4r
-         zagxO91XZEIM26M/rt/WVNXeL5IlzVYiIuB+hUazfLzkB0+ci/RY4kH5W+0Pxv5cWSN8
-         tMww==
-X-Forwarded-Encrypted: i=1; AL+hErFiJGkv7ez2k3PI9/iaP50pwS2j5RpygvHUMvcZu3GJurjmhHPzi6kVuvsIeFcOw8KDfuJ34w96A0WF2mw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHe0l0p9R2hpSqmpf154jFBc45n7Rb+RXc+JN+3a9L8LlPSR9hs
-	JfpkOOEeXmhc6+I/YtvfBLY16RWzM6y2JqaTV6MvIH1Dl8kfc206q/5M
-X-Gm-Gg: AZFdTZebICquYETZVQAy30O1NQLOuwIxYoLlDRCwoBMUNYqYOTDrKd/Y4yfHKaYCtYB
-	Kumc6LKXI7bw5BYMV0LKTqH1cQ3OEgzMJWykiaXFnCODJ4gF7BL/ZiDP2tqK9Jl9BElPL+PmKkG
-	8f4sV83lpk4ByMS+m+8oo+rSbucHZL+90lZwxcyWdrUwFdFWEK1ePAfcLNVE4LlMZxxbnyJMmWt
-	980p+7Wvb/9+WObTt99nvBn5DdOuaJAAToXYvm6eTHnshE6E8Sai/20zM1SrvaaFxzzGiYWANNW
-	6pARREE6a4PdlC7QOf9h8khJWHJhMc28cI0/q3vkROXHqm/59CumnBYuZHA+2d8PQ04YlOVyJms
-	wh2L3HZq4BKhEdwl+5pEZxnv2JMDuNkqI3NDOvEKbSr5lYqKBoJh9kUEHVvjxlp9YYM63U+CZvs
-	2YFLLEsdAtrtXsgeN/zSiSkoN+eHC4TrT2raIdvdCKpbqUpaSHhJtyjvg9fVz09wQ2MWiRd3UI5
-	rX/PsLrLLV52pmJWsWfqcCPj+hoW1dD/MUi7aYIOubnAZMQ6aHwzJbIWt38gu1ycnBKnK5k50Pr
-	eEO67FlUF9DLSauTZCmwCMVJG/Bfmsd2dLQO+EvXIJszSEshgHhY1LtEp4h/4exVVs5Fyj4pcYr
-	Ihbj0oh9geykMVFDGb8K4XG8OIwm0ld/gHY1sdl07Njw3nwwn9eHp8o3Cjw==
-X-Received: by 2002:a17:90b:39a4:b0:3bc:8d0a:ff57 with SMTP id 98e67ed59e1d1-3bc8d0b020fmr6822205a91.50.1798604189001;
-        Tue, 29 Dec 2026 20:16:29 -0800 (PST)
-Received: from localhost.localdomain ([71.18.96.12])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc95d30c93sm13754675a91.12.2026.12.29.20.16.26
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 29 Dec 2026 20:16:27 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: David Sterba <dsterba@suse.com>,
-	Chris Mason <mason@kernel.org>
-Cc: Qu Wenruo <wqu@suse.com>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
-	linux-btrfs@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=Kb03Mihf;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ufKB5ypg
+Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id A69087A014E
+	for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 23:17:54 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-11.internal (MEProxy); Tue, 29 Dec 2026 23:17:54 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
+	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
+	:from:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm3; t=1798604271; x=
+	1798690671; bh=6bw53xaUQUmxnRuK8MeCI3GipYkj4b2lzOfz2MJcXnY=; b=K
+	b03MihfawQLpRCEhvredBWShzpdlkWSwTkY7J9+eEKZ+IegcUusHFGGfTroqu/EJ
+	cBuaFxVnwuHZcmzvHUUji1aTIK3aD5hKtYWGnli3hFTR7pfYU0xvVUv0VgYRUy2x
+	ikqyE7zJw2IYmcohtdrnHK0MeRV6xCaz8gf/sCuXXuSW6Ig1V12vlBjzqd6vcgUU
+	Z1dVYDzlqKg6k8jMoZ1fTN0lSuB5PJdJ49fq2RPR09YZDywSh4V7bsrF8CvwmCQu
+	TDBANnHfoTbbRRUPDr4QNRd5LfCs/GBLdhDcI3JN0HnTnHNriMvb98kFShqDNTEk
+	ZZt9qr4dvNjVRJZOY3Kpw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
+	:x-me-sender:x-sasl-enc; s=fm1; t=1798604271; x=1798690671; bh=6
+	bw53xaUQUmxnRuK8MeCI3GipYkj4b2lzOfz2MJcXnY=; b=ufKB5ypgCIMth6ihQ
+	7W9dwUkd4V1rDnQKpxXL8DXmyIYUVIyJ1/F9jVw3pA0lZiPXt+hEtHWCuhW+qEs1
+	zVrK3giY3qTpuFtTGvHumh7CK9ZWoIMr9O3rEOnAwFZf5uBcPuD6yInJxjAJ+yLe
+	8EyEccCZJZn3fcm48gA3FRlKW1UYNBmXXGRzD20BtRMnDsFHYuTbGCbUanwTQxj9
+	7RBqPLJVL4tjfK2sKq3d/SmPTs2DHRMOYb/w8tBDhqb2fQYGzDbAe/nFW6BcNWrf
+	LOUHnEcY0V2LHcAox3845NxVTMUkHffBcQMAz5m8ZhAzoVtaSG71nA94QzSEiSA7
+	giQAQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=gahingwoo.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798604271; d=gahingwoo.com;
+	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:O5YIEKyDJQoDzoTR3QZSofQ1w/ZjEv/4Mg2xp+gGSJON2Cp
+	sx5GTK0x6Qyr9FEwWdABXnmQUaeWqOKH1Vd/1JLyCNQ7xXqT/IO6Fsa/p4+TX5y9
+	lNFkjN3VoN9lIYauKu0F0813KgV/4fjcgtLkkAxljQ95DeBHs4CW3sCJ2CqoE6eA
+	Zui0pjRraYYxaQnXjFbq7yLQu/6p39Zu3rT3Yxaghi7J/tQliNgMmI0Mc0RSFn39
+	FewF25/h/Ip1dj92Ycv0ZmegDp6xfZATz8JJU0PNpFrN6EwRqswzmrq5osBbfflw
+	hiMYUfUV8A+o/sHvGBFOBxQAh50mmrW3RG220LA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=11;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:H5onB2OtWYxxb7qiB6tYuOG4Qc9mVIc9cz4in8nkoCw=:5mdyO1th5PjKLPlpOUsa5U7eySZywABYdYurGDHw5I8=;
+X-ME-Sender: <xms:74U0a0rnGMbQT-bl8oxYG3fLsIo30C4zn_QClY0fT7ZNN6KXAbvtIg>
+    <xme:74U0a7l011i3891wAiE3jgJjWS05EQGpzPyYvlP1z9iVj8f25I15J0_h5UghTDJ_5
+    fHpw4mV5VPXHbhQPPaRAQsHc0py_-eu1KxfrjU5Td1ocT0L7Xyzqfij>
+X-ME-Received: <xmr:74U0a5ju000SxL_ea79nrfne0AJck9jrkEwUIPt3CKYMjt-4gP3wF2uBgYKiJiP9KGNpqgJAGYnYGzKtnSNn0x0jsdIvOvFxmHErmC7tEA>
+X-ME-Proxy-Cause: dmFkZTGfTDD04MZ65zszD44kUAsN+2CAWVNpKT5JeMn45SG4BfikLM87LubW4FghvDilQm
+    5/MUvAL9HXm6nbIh2IBiWg6TrF2NrZEmAeGo/+7FFIdnXhqZLHoQeaYM5jbUraLrPguXlU
+    RaiAC5PeeIZIY4tQOFLrcahTW8ts+7y344zxRe7OO5lEzJg4pRhDMI87VlkTLVeBIiht2r
+    3lzfMlrKH87ALXmvaI30NfRdsM6EjJvckejqjqeWuYEH9RwoKAwpB5VoR4Xef+PzpMYiUP
+    RgTpVJ7ukVYTtemeYZwwdk4I0U469t+/mTcHXxmxvYa929ykMC/q0NxBU5oEwnrojsldfO
+    mXrsz14/26ZsKkWirDgBpWV6E5nrepYyD769O3DGr3ohFoCy5AWVzq3qHfGcr+jPJOjuz1
+    blAzG40R7I8NKQtP77ofDQ9dIUyEjsqpJPtvCUXBAnxGMmX+T4tFt0I1V8f+AJliB0xGF6
+    d/TvdOToxBIoiigZ4tyBYNdmnaU88RF+iqM0auHNduxAfVpHxuDfXsd8utLl5eaEu5Jva9
+    k8x8ZjNO1sfeqenbQmaBBaMlTG7653xKwcS+qJ4cVi0HPg+CpZsT4EFb/UYop1MD0xhVo3
+    vXAnHSA99NbZJxLys3/r4hy9SQ1ftJ81ZrQ+JiGlGH+tL/ui4SDTEG2E7pvA
+X-ME-Proxy: <xmx:74U0a6XwOv2kRlvMClii9gIEkJpcUx_nrsZQ3k8WT9S7lDSiCvAOlg>
+    <xmx:74U0a6tWXm67qL6vTZhjGeZTPE400qbaqIBb8NiabOPwVvKfY7ykoA>
+    <xmx:74U0a7ZH8Til6lADuy9EwWXoZzBbTphePG1iqTjNRRPMIi4IJLtILw>
+    <xmx:74U0a76o0rezvBACmfEaviTIqP_QKwMvbyjwLglczRbnxsc9Gyta2A>
+    <xmx:74U0axX4DMVCoHXPj6tT9IIOafl0COhQ0OMtT7fjOsjqqf8mlt7CohA4>
+Feedback-ID: i7a5e4b5f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 29 Dec 2026 23:17:47 -0500 (EST)
+From: Jiaxing Hu <gahing@gahingwoo.com>
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Igor Velkov <iav@iav.lv>
+Cc: Detlev Casanova <detlev.casanova@collabora.com>,
+	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Diederik de Haas <diederik@cknow-tech.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Francesco Saverio Pavone <pavone.lawyer@gmail.com>,
+	linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Yifan Feng <yifan.feng@bytedance.com>
-Subject: [PATCH v2] btrfs: accept a list of rescue options again
-Date: Tue, 29 Dec 2026 20:16:23 -0800
-Message-Id: <20261230041623.8100-1-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] media: rkvdec: Do not keep the clocks enabled from probe
+Date: Wed, 30 Dec 2026 17:17:24 +1300
+Message-ID: <20261230041724.3140293-1-gahing@gahingwoo.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <179606297701.348956.13811482124364500509.b4-ty@collabora.com>
+References: <20261030-rkvdec-runtime-pm-clocks-v2-1-8ff510a231de@iav.lv> <179606297701.348956.13811482124364500509.b4-ty@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,169 +139,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Yifan Feng <yifan.feng@bytedance.com>
+On Mon, 30 Nov 2026 13:29:38 -0500, Nicolas Dufresne wrote:
+> Applied, thanks!
+>
+> [1/1] media: rkvdec: Do not keep the clocks enabled from probe
+>       commit: 3c51e909f29f03ef409e2a914f75da87938062ab
 
-The rescue options were added as a colon separated list, but a value
-with more than one name has been refused since the switch to the new
-mount API:
+Hi Nicolas, hi Igor,
 
-  # mount -o ro,rescue=nologreplay:ignorebadroots /dev/vda /mnt
-  mount: /mnt: wrong fs type, bad option, bad superblock on /dev/vda, ...
-  # dmesg | tail -1
-  btrfs: Bad value for 'rescue'
+this patch hangs RK3576 boards: the first decode works, then the board
+stops when the decoder is runtime suspended.
 
-fsparam_enum() matches the whole value against the table of single
-option names.
+The patch itself is fine, but it uncovers a missing clock: vdec_mmu in
+rk3576.dtsi also needs ACLK_RKVDEC_ROOT_BAK.
 
-btrfs_show_options() still prints the list, so a mount with several
-rescue options cannot be remounted either, because mount(8) passes
-every printed option back:
+Tested on a TaishanPi 3M with 7.3.11 and this patch, only the DTB changed:
 
-  # mount -o ro,rescue=nologreplay,rescue=ignorebadroots /dev/vda /mnt
-  # grep -o 'rescue=[^,]*' /proc/mounts
-  rescue=nologreplay:ignorebadroots
-  # mount -o remount,ro /mnt
-  mount: /mnt: mount point not mounted or bad option.
+- DTB as in mainline: hang after the first decode, 2 of 2 boots
+- with the clock added: 60 of 60 decode and idle rounds passed
 
-rescue=all prints six names, so the same happens to every mount made
-with it.
+I can send the DTS and binding change. Since this is marked for stable,
+could you hold it until that is in, or keep the clocks on from probe for
+the RK3576?
 
-Take the value as a string and look up each name of the list, as the
-option did before the conversion.
-
-Fixes: ad21f15b0f79 ("btrfs: switch to the new mount API")
-Signed-off-by: Yifan Feng <yifan.feng@bytedance.com>
----
-v2: set the options directly in ctx; the two local variables of v1 are
-    gone (Qu Wenruo). A caller of fsconfig() that ignores the error of a
-    refused list keeps the names in front of the unknown one, as
-    discussed under v1.
-v1: https://lore.kernel.org/r/20261229215216.53298-1-evanfengff@gmail.com
-
-Tested in QEMU on x86-64 and arm64 with util-linux mount(8): the lists
-mount and the remounts work. Found and written with the help of an AI
-coding assistant.
-
- fs/btrfs/super.c | 95 +++++++++++++++++++++++++++---------------------
- 1 file changed, 53 insertions(+), 42 deletions(-)
-
-diff --git a/fs/btrfs/super.c b/fs/btrfs/super.c
-index b424cc836bd4..3bbb42ee76b3 100644
---- a/fs/btrfs/super.c
-+++ b/fs/btrfs/super.c
-@@ -256,7 +256,7 @@ static const struct fs_parameter_spec btrfs_fs_parameters[] = {
- 	fsparam_flag("user_subvol_rm_allowed", Opt_user_subvol_rm_allowed),
- 
- 	/* Rescue options. */
--	fsparam_enum("rescue", Opt_rescue, btrfs_parameter_rescue),
-+	fsparam_string("rescue", Opt_rescue),
- 	/* For compatibility only, alias for "rescue=nologreplay". */
- 	fsparam_flag("norecovery", Opt_norecovery),
- 
-@@ -590,49 +590,60 @@ static int btrfs_parse_param(struct fs_context *fc, struct fs_parameter *param)
- 		if (ctx->commit_interval == 0)
- 			ctx->commit_interval = BTRFS_DEFAULT_COMMIT_INTERVAL;
- 		break;
--	case Opt_rescue:
--		switch (result.uint_32) {
--		case Opt_rescue_usebackuproot:
--			btrfs_set_opt(ctx->mount_opt, USEBACKUPROOT);
--			ctx->use_backup_slot = 1;
--			break;
--		case Opt_rescue_usebackup_slot_0:
--		case Opt_rescue_usebackup_slot_1:
--		case Opt_rescue_usebackup_slot_2:
--		case Opt_rescue_usebackup_slot_3:
--			btrfs_set_opt(ctx->mount_opt, USEBACKUPROOT);
--			ctx->use_backup_slot = result.uint_32 - Opt_rescue_usebackup_slot_0;
--			break;
--		case Opt_rescue_nologreplay:
--			btrfs_set_opt(ctx->mount_opt, NOLOGREPLAY);
--			break;
--		case Opt_rescue_ignorebadroots:
--			btrfs_set_opt(ctx->mount_opt, IGNOREBADROOTS);
--			break;
--		case Opt_rescue_ignoredatacsums:
--			btrfs_set_opt(ctx->mount_opt, IGNOREDATACSUMS);
--			break;
--		case Opt_rescue_ignoremetacsums:
--			btrfs_set_opt(ctx->mount_opt, IGNOREMETACSUMS);
--			break;
--		case Opt_rescue_ignoresuperflags:
--			btrfs_set_opt(ctx->mount_opt, IGNORESUPERFLAGS);
--			break;
--		case Opt_rescue_parameter_all:
--			btrfs_set_opt(ctx->mount_opt, IGNOREDATACSUMS);
--			btrfs_set_opt(ctx->mount_opt, IGNOREMETACSUMS);
--			btrfs_set_opt(ctx->mount_opt, IGNORESUPERFLAGS);
--			btrfs_set_opt(ctx->mount_opt, IGNOREBADROOTS);
--			btrfs_set_opt(ctx->mount_opt, NOLOGREPLAY);
--			btrfs_set_opt(ctx->mount_opt, USEBACKUPROOT);
--			ctx->use_backup_slot = 1;
--			break;
--		default:
--			btrfs_info(NULL, "unrecognized rescue option '%s'",
--				   param->key);
--			return -EINVAL;
-+	case Opt_rescue: {
-+		char *opts = param->string;
-+		char *p;
-+
-+		while ((p = strsep(&opts, ":")) != NULL) {
-+			int token;
-+
-+			if (!*p)
-+				continue;
-+			token = lookup_constant(btrfs_parameter_rescue, p, -1);
-+			switch (token) {
-+			case Opt_rescue_usebackuproot:
-+				btrfs_set_opt(ctx->mount_opt, USEBACKUPROOT);
-+				ctx->use_backup_slot = 1;
-+				break;
-+			case Opt_rescue_usebackup_slot_0:
-+			case Opt_rescue_usebackup_slot_1:
-+			case Opt_rescue_usebackup_slot_2:
-+			case Opt_rescue_usebackup_slot_3:
-+				btrfs_set_opt(ctx->mount_opt, USEBACKUPROOT);
-+				ctx->use_backup_slot = token - Opt_rescue_usebackup_slot_0;
-+				break;
-+			case Opt_rescue_nologreplay:
-+				btrfs_set_opt(ctx->mount_opt, NOLOGREPLAY);
-+				break;
-+			case Opt_rescue_ignorebadroots:
-+				btrfs_set_opt(ctx->mount_opt, IGNOREBADROOTS);
-+				break;
-+			case Opt_rescue_ignoredatacsums:
-+				btrfs_set_opt(ctx->mount_opt, IGNOREDATACSUMS);
-+				break;
-+			case Opt_rescue_ignoremetacsums:
-+				btrfs_set_opt(ctx->mount_opt, IGNOREMETACSUMS);
-+				break;
-+			case Opt_rescue_ignoresuperflags:
-+				btrfs_set_opt(ctx->mount_opt, IGNORESUPERFLAGS);
-+				break;
-+			case Opt_rescue_parameter_all:
-+				btrfs_set_opt(ctx->mount_opt, IGNOREDATACSUMS);
-+				btrfs_set_opt(ctx->mount_opt, IGNOREMETACSUMS);
-+				btrfs_set_opt(ctx->mount_opt, IGNORESUPERFLAGS);
-+				btrfs_set_opt(ctx->mount_opt, IGNOREBADROOTS);
-+				btrfs_set_opt(ctx->mount_opt, NOLOGREPLAY);
-+				btrfs_set_opt(ctx->mount_opt, USEBACKUPROOT);
-+				ctx->use_backup_slot = 1;
-+				break;
-+			default:
-+				btrfs_info(NULL, "unrecognized rescue option '%s'",
-+					   p);
-+				return -EINVAL;
-+			}
- 		}
- 		break;
-+	}
- #ifdef CONFIG_BTRFS_DEBUG
- 	case Opt_fragment:
- 		switch (result.uint_32) {
-
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
--- 
-2.39.3 (Apple Git-146)
-
+Thanks,
+Jiaxing
