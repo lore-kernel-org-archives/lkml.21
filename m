@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798605577;
-	b=04OsbDYIPZA5DjnMCIGtSEjeINv2fr4qgRO8ul59hWji41YbVsGvPsnCfONtRHka8t5R
-	 7b7Ar0QAxepYtQkhw+WUxUI+h6vqv0Xt8sV+4l2VqnNDHBQoqa48kLm9RWjP2UaW9yyep
-	 WQn0QYMg0FyMSp5Jb7LV0uRDyvipZ8gyDPE5dj0ebzY6JdD+amR6jqqCnzu+ue0419vSo
-	 LtI5DZ7XipavXy1zvU9xF1zSfzCN5a9hVU8GBnLERMYhX99yjn6QDNnCr7N6aG3LQlPjS
-	 Ja5+5EULcpD9Pq/yPrDihcjHMlAfKBuTLxLVDw/3SuDhZSA30OiXbISMlFqNdSaBaVQ==
+	t=1798605582;
+	b=MrmpNNReK5zNT3qmW49JKEj0qxDNRv9Rb+ZZ041AqFJdLUtMExN3BPeV5lSCRchLJWdZ
+	 AjAGASp4JNi80Rg/0Nwzb6W8WC1w4B1BMmIdthOdWGt1rgKBo2S+LbgfRmcVukMY2v7tr
+	 f6vLAODxlwG75+XHEo90IxBj0y/CGz7a8CiuQ30GF7AfTrxr8vgVK34V0Ns67HXOYUl7f
+	 8edFZIjTgWDpb9L5M2zrrNE7ZAzshr2Z718GFzwlSvBXbZ2HPwHnstBMSsXqFc/e+EuB8
+	 3p0k6lJ6auKtFSeXaGCXfLG+E/IY8VNM67WcUcdM4bVVHpciFs91uIW1RnWIWV+Cn1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798605577;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798605582;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pzqUAwoCvjvCW8wT2toVPdsrtgS5VDqGG/F0fboRK78=;
-	b=NhUjA9elU7VpUAoOH/orOb7j9F3G0by4hDPLEoI8LhXuJY13av8Oe//HmI84doT62GdN
-	 k/Tr5JQGrWvjO00UGX9RXjSQU6q+JlZa29Du5b0319GHCRPkZYV43pt499/IKOdmYqYkg
-	 6tlM7qklqPcapS1oGCnRL44XghzwOiGr0BmN/0MdIPRmZ0D9OLB9oAFPAT+Ec/x805jO/
-	 C5ZAFEjFMvpvU7g+0EJIHQi9E/8sGl+8xPckhXEIuPL+jRb1De5rFBt3kJ553m36cbFbq
-	 +5vpg/4V/3UyDCKczImRtbtWNWznjU5A/xiDP8TMN4YBITnCqTztdpTQvA8bfTrGI7g==
+	bh=dIyCZD95fP67Z/HT4S+wXUngXRBd/mcbRkzP+fw1bJM=;
+	b=QMAfz+onATmHz/t26TVDEIuZTj6/swQiwwTiDBI/+PcBZaoRlyVLNbNzOrJm2cvrUk5j
+	 RBBj5J4W/Wij0nqwFENZ9Rr3DKh8MlJ/zR1XVN/KsnrLKYBndwSVGEufIRCzAhpRVgDBE
+	 4NLIJlDwNZm6BxsozeO3a2junvMeYZbl0HQyfpVNvHYDpKFS1UpqeItuu6eaK4yjC3xCV
+	 aCHtsSMc5X/LFO4qrziJrdUagnDGmB/N8PKi5awbm8Qnl+wONdo/6aR+xNAr2nWmZDjov
+	 p39pLPW/30aJ5HU0m0fKwvZ1QL5dh0T4wt/lapVCcLS+R073MsIv3WPG7+CuRym17Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M6s5+kDa;
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X7dX0l45;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F1D4606A335
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 04:39:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F1D4606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 638D1606A683
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 04:39:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 638D1606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M6s5+kDa
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e1a4dbdabfso4494165b3a.2
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 20:39:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X7dX0l45
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8f242854902so4793082b3a.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 20:39:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798605576; x=1799210376; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798605582; x=1799210382; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pzqUAwoCvjvCW8wT2toVPdsrtgS5VDqGG/F0fboRK78=;
-        b=M6s5+kDaLh6zgfGiAQlm898ofwB8TCarcRGhVseeSpA8TA59JdKQ0R17OBsxSPxst9
-         cMT/+7dGgsCDczPScrneiSINPdrih2Jn04iFT0zBtWLlf/cxjkW7kuOoAnY15hplZR+Y
-         VsS8zsYXFEp4ObrihtRw7TIQ0vwiLa6UYJVHuL/LobcURESX4GYS7PENu7PKbhsVHsqW
-         Qw9LZZnEKhPJ1BFKbd/t40g+rr7hHN/1zNGJy6JuTFJXqkWITMuQe37GFW1B95EVgQRF
-         fhlhkPMLbnicxbRATM0bGGT5zO8nUuQPA73EZAgf9IzG7ByLznfqhT68dCyaPymSbZL0
-         JJhA==
+        bh=dIyCZD95fP67Z/HT4S+wXUngXRBd/mcbRkzP+fw1bJM=;
+        b=X7dX0l45q1BqPt4+U9trYH0aRtzQIjWA524BY7zey9vZAVZOi7liZXZPGyzbhshcav
+         jydjCsmZsoTP3w8AaW6rajZKF52iolKNS5Uvte00bdkVN8J+fRhGPYP8uk+ug1YFfgRM
+         CaAv/QmTd79IiR79l/Ao9sw++tW8efbD+XjFZXWL7v6rFawSgD26SHt5t0oFvyyq8Co8
+         gkJZoeZHj+g6Ojchtaljt6X54f3EZZ2i88GubPLLeAe3CtblWJtQ33IZTX89NQoxB6MO
+         oBi1abTeMCNixSrGg1jDBFgJMDoJYQAGjaF+R6xxEgtrJwn4sxrYuMINR9fIurIbRjuP
+         iGXg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798605576; x=1799210376;
+        d=1e100.net; s=20260707; t=1798605582; x=1799210382;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pzqUAwoCvjvCW8wT2toVPdsrtgS5VDqGG/F0fboRK78=;
-        b=WtI2C1UHg+b56rBUFtJXclQRKtDxvc4sGPnf1Tvi8t4/1Ys4S6729SakOqh7s8WkX4
-         NqsUISTRHhm8C9Sdb6v5dBz+PJVm9hIqaCodqmzRRAP07Laxc9iufPq3ag/vlGxjohTD
-         ksRi0rcbNakcgbuFpQqMgZGhq37VYLGy+b0vA9Q7ND36UUe0PIf8yEY50oi/p+KIlL33
-         N15XPEt1uUBn2Gf3iNAStzpk9QPlqWtrh+xk5PdqiVSvroY7rjspSQWOfGmLJ6Ojv21s
-         aER3ATh9BJ8Z81mBe+0jrx6gkbZ8JOA9ZTGhNg2glKrm5j9XsBx8EOXogQ+iP5zxJkqD
-         YlzQ==
-X-Forwarded-Encrypted: i=1; AL+hErGzx24Ii3nOVhKS+a3Pv0aOqVdReuuAUxR2qD9XGQWMiEbO0cEoZ8ENOmDzKtKX+FJ2+utxnLZwBIkLOaA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGSDjcdn8EXBZIDDuTMkCv6XhNbfLNZCLGuW5eoCozBVMLnKaRO
-	rc/IhxW/oK3VeFfiB71JsI/ryDIfxx0OxGTvBTpq4ANOcOh0MfaCKuy7
-X-Gm-Gg: AZFdTZdKDgn2CnvHFTs8HE18zMzo39DKstW5ecA+4lXMUXN+S44eR28BFWiXWUseP5z
-	ABuvMG35YgmL/Fn4MqkYqU1XIlqCRI0eFIZpVxMBLCyfOGUpB22d0Kw8wXcHP4+Lm2A0GUQD/AR
-	VMjBs/63b1EcLLc9tQJvFV7p3rvmR3cn1vQ1uevrwAoNRiTBXcqbnXiAuPIGOHG32AkBNVWkwlE
-	Tq4d/P6Vl1Sf5aIe1Q8ThPvS3dBEdgWBBx9xv2VudCgSHEx6yTvPd7FkuKfTVoen/qd7gLFFDPQ
-	IBool2HkyFzeaNZaD6ni72W8i84mKvk7q9kOGlEaptKdqJhUTipud0ipiGVldte9m3Is5LaPfEQ
-	Vq6Tcf/AaGHl5UHVt3W2fa/OIzLIP5b2EOf0/Opsy8zcuyoDnHTuBmQwZoy5ZVu8e2bPggy7x5p
-	i0PqyJD6o8vGLLedVVMUzjZdxokKcTwEzyrmnVyOPzy82ZH+8rXxvY1aS1dGMw/lO778sZjTFpP
-	skleG60VbC7M9JogJI/qrqCp6IlgIOjMnA+s3zKV+Lal5I0EqDMolbS8u3wh2bV+CwRAmwIoMNt
-	7YZyPpk4WRzznPeVVgkDJ5ecJ17ZyJSauLUfQYRNKARjob7p/v8Csbk2ftsJmwAskxRu5RiOgLE
-	BeeCHlkiAMfeqK43Dd1puXu+81dKT++iYpieXnkIQmVSgWki4yEeBcvVSZ2SkRKUtHU4hTkdE61
-	3FFo2ljiWQ8bJSjj8EKTPQl1EwaTULgEeJ65nS1jdcXIV+IWTrl9yFnVGMkKAdx+KED5jhcrz3g
-	VdIYxWFeez6si2UGpVk58BfwRCebD8=
-X-Received: by 2002:a05:6a00:4107:b0:8a0:3ed7:939f with SMTP id d2e1a72fcca58-8f274dd2edbmr19058798b3a.30.1798605575907;
-        Tue, 29 Dec 2026 20:39:35 -0800 (PST)
+        bh=dIyCZD95fP67Z/HT4S+wXUngXRBd/mcbRkzP+fw1bJM=;
+        b=CpCX1xEYNyD/36czHHer72dQwyk4c68Ey5Ddt1vJTaulAdHra/Q5BOzSHC1qn5XM0M
+         k340uSmP8QoVlu+lB4mxJ3Ke+MudzZP29rzS2SHvmNYWwGQNrgsbiKY6AlAuWj1kqR4P
+         4NCar41IWiBV4cB7aS+NOldM5Vwq50JeIq8+TMJT8/Jyrnc3qQAlf8Am4tUvgxPoAtNC
+         iPDZJ7sV9fqoGQkq3XmIrVt6woACqVcH/icR3Sb9luCbM8wW6mG1gPQ/lEd1dycfxube
+         n+ssPqIM7jyhiAdEoiwK3nQ+e0ftkqFgOpqO5sX5vtSM0bmin1H5RUU1jlK2I/j4+PQ5
+         lZ7A==
+X-Forwarded-Encrypted: i=1; AL+hErGvUTYPBYxDavdXaYzEr0eCAnPcngXTk8YIK/F8kTyVFtSyiHDxO42fxYHuvzvTiUJfYX3Jc3efGXN/jJM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFSI7+t0uyY6VfyyYLO58QOpFGcPTFrLnvttJ/T9PfyOjDXEV5D
+	vXx6H8qKI9PbvQorRuE6GsI2thud8nAXtpHNNCdMPaywPjK3kNQ33+c0
+X-Gm-Gg: AZFdTZf3KhLFKVEngBjCgj/RGVhQwqwFrSu9JhUXcc7A/x2nIaczCnUbyx3SNpF7jNg
+	7Qqsw+NOkDU8U+929GVIdt9MSyWvT3UG6Phx1zHg5XJVIuKAYpH8NdnNelDHQ3wtp9S7vlVshiL
+	2rNNXC9/JnkDbeuNXQxnLFj7HNK50UTXjJxyoqgeF4uBEVm1rhsb1PGenYJVEjsumMu5C4VrQjP
+	OTWwLdhwFjFz980Mnx1uz5Fbygq63hcIkOoqDxyTwVAO8dIjAoeAm3t8L8FS16BIZHPJ8z5ZMnj
+	f4zOScqcWDA/Q1mSi8uATlhPwAFiDhQ0eZibzGceuqq425rB/mXV+G04kNlqtw6q67kYNGV/9GJ
+	a0J3XOwc9E1eBPeP8Imqcuy3g1+Cn55dZHUBfzpqjwaDoxc0VDV4+lROmpVa8oUdDR6USUQWP9Z
+	3cmqUs+HjkQqleqxklsoIVN+RovYzZTSVJ81Chk0ce6FxV1dzaFN6gWTgtMV+7wiG2DC27+ZYey
+	TIlEn80CCqou3FlkcH15e9NSgRDf7C31p+bzFGTS8MpSlODT8M8yYx9XmiQ8JYJ0awDVWuidyXP
+	/Cl5wAPxaH18D9x9JIUq66J3cHrmoubrUBYVlUKHWx3DQzTWRmstjjzF0q6wwElQtoYw/iVtfDO
+	xyeelEF5cls8xFPgVoLiMs0Zh7u3bQU6lj7ezI9CRwdoYjhUeKeRhWK9kg0EGkktLSwT4sNjsyk
+	w8MHkH/To7ouNUQtnD2noOWPCb0jRkcJLuVA7YA4QWZG7AZlCNL7xBU/v4VhmBpiFeghnfWLRcY
+	ui6NWbhTh0277w8lI4GUM6dDQOaiFk=
+X-Received: by 2002:a17:90b:55c8:b0:3b4:a63:d57a with SMTP id 98e67ed59e1d1-3bbbaebaed5mr18649738a91.1.1798605581536;
+        Tue, 29 Dec 2026 20:39:41 -0800 (PST)
 Received: from desktop-ukjw9at.dns (ec2-52-220-177-19.ap-southeast-1.compute.amazonaws.com. [52.220.177.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b244sm23654944b3a.12.2026.12.29.20.39.30
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b244sm23654944b3a.12.2026.12.29.20.39.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 20:39:35 -0800 (PST)
+        Tue, 29 Dec 2026 20:39:41 -0800 (PST)
 From: Bin Luo <luob87709@gmail.com>
 To: Antonio Quartulli <antonio@openvpn.net>,
 	Ralf Lici <ralf@mandelbit.com>,
@@ -97,9 +97,9 @@ Cc: Neal Cardwell <ncardwell@google.com>,
 	Rishikesh Jethwani <rjethwani@purestorage.com>,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2 1/2] tcp: generalize kcm_attached flag to disallow TCP ULPs
-Date: Wed, 30 Dec 2026 12:39:20 +0800
-Message-ID: <20261230043921.479-2-luob87709@gmail.com>
+Subject: [PATCH net v2 2/2] ovpn: disallow TCP ULP stacking on ovpn sockets
+Date: Wed, 30 Dec 2026 12:39:21 +0800
+Message-ID: <20261230043921.479-3-luob87709@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261230043921.479-1-luob87709@gmail.com>
 References: <20261230043921.479-1-luob87709@gmail.com>
@@ -114,118 +114,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit 746dbdc5fa60 ("kcm: reject TLS on attached TCP sockets") added a
-KCM-specific kcm_attached boolean to struct tcp_sock and checked it in
-tls_init() so kTLS could not be stacked onto a TCP socket attached to KCM.
+ovpn replaces sk->sk_prot on attached TCP sockets and unconditionally
+restores the saved sk_prot on detach, which is incompatible with TCP
+ULPs such as kTLS or espintcp that also install their own sk_prot and
+cleanup callbacks.
 
-Other non-ULP TCP socket owners such as ovpn face the same mutual-exclusion
-problem with TCP ULPs.  In addition, checking the flag inside tls_init()
-runs after __tcp_set_ulp() clears SOCK_SUPPORT_ZC and after tls_init()
-calls tls_build_proto(sk) on the socket's current sk_prot.
+Currently ovpn_socket_new() and ovpn_tcp_socket_attach() only check
+sk->sk_user_data, which ULPs leave NULL, allowing a socket with a
+pre-existing ULP (such as kTLS or espintcp) to be attached to ovpn, and
+allowing kTLS to be installed on an already-attached ovpn TCP socket (so
+kTLS and ovpn can be stacked in either order).  Installing kTLS after
+ovpn not only clobbers sk->sk_prot back to tcp_prot on peer deletion
+(bypassing tls_sk_proto_close(), leaking the TLS context, and triggering
+WARN_ON_ONCE(sk->sk_forward_alloc) in inet_sock_destruct() when an open
+TX record is present), it also causes tls_build_proto() to rebuild the
+global tls_prots table from ovpn_tcp_prot/ovpn_tcp6_prot, exposing other
+kTLS sockets of the same address family to ovpn callbacks and dangling
+pointers if ovpn is unloaded.
 
-Generalize kcm_attached into an unconditional tcp_sk(sk)->no_ulp flag
-protected by the socket lock, drop the tcp_kcm_attached() helper and its
-tls_init() check, and enforce no_ulp directly in __tcp_set_ulp() with
--EBUSY before invoking ulp_ops->init().  Update KCM to set and clear
-no_ulp on attach and detach.  This also extends KCM's exclusion to all
-TCP ULPs, which are already mutually exclusive with KCM.
+Reject non-TCP/UDP sockets and TCP sockets that already have a ULP early
+in ovpn_socket_new() under lock_sock(), and set/clear tcp_sk(sk)->no_ulp
+in ovpn_tcp_socket_attach() and ovpn_tcp_socket_detach() so __tcp_set_ulp()
+rejects subsequent ULP installation with -EBUSY before reaching
+ulp_ops->init().
 
+Fixes: 11851cbd60ea ("ovpn: implement TCP transport")
 Suggested-by: Ralf Lici <ralf@mandelbit.com>
 Signed-off-by: Bin Luo <luob87709@gmail.com>
 ---
- include/linux/tcp.h | 4 +---
- include/net/tcp.h   | 9 ---------
- net/ipv4/tcp_ulp.c  | 4 ++++
- net/kcm/kcmsock.c   | 4 ++--
- net/tls/tls_main.c  | 3 ---
- 5 files changed, 7 insertions(+), 17 deletions(-)
+ drivers/net/ovpn/socket.c | 12 ++++++++----
+ drivers/net/ovpn/tcp.c    |  2 ++
+ 2 files changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/include/linux/tcp.h b/include/linux/tcp.h
-index 3d6eb6c..e7be3e4 100644
---- a/include/linux/tcp.h
-+++ b/include/linux/tcp.h
-@@ -517,9 +517,7 @@ struct tcp_sock {
- #if IS_ENABLED(CONFIG_MPTCP)
- 	bool	is_mptcp;
- #endif
--#if IS_ENABLED(CONFIG_AF_KCM)
--	bool	kcm_attached;
--#endif
-+	bool	no_ulp;		/* Disallow TCP ULPs on this socket */
- #if IS_ENABLED(CONFIG_SMC)
- 	bool	syn_smc;	/* SYN includes SMC */
- 	bool	(*smc_hs_congested)(const struct sock *sk);
-diff --git a/include/net/tcp.h b/include/net/tcp.h
-index fcaf800..515c06b 100644
---- a/include/net/tcp.h
-+++ b/include/net/tcp.h
-@@ -2913,15 +2913,6 @@ void tcp_cleanup_ulp(struct sock *sk);
- void tcp_update_ulp(struct sock *sk, struct proto *p,
- 		    void (*write_space)(struct sock *sk));
+diff --git a/drivers/net/ovpn/socket.c b/drivers/net/ovpn/socket.c
+index 4765f40..74c0c4c 100644
+--- a/drivers/net/ovpn/socket.c
++++ b/drivers/net/ovpn/socket.c
+@@ -10,6 +10,7 @@
+ #include <linux/net.h>
+ #include <linux/netdevice.h>
+ #include <linux/udp.h>
++#include <net/inet_connection_sock.h>
  
--static inline bool tcp_kcm_attached(const struct sock *sk)
--{
--#if IS_ENABLED(CONFIG_AF_KCM)
--	return tcp_sk(sk)->kcm_attached;
--#else
--	return false;
--#endif
--}
--
- #define MODULE_ALIAS_TCP_ULP(name)				\
- 	MODULE_INFO(alias, name);		\
- 	MODULE_INFO(alias, "tcp-ulp-" name)
-diff --git a/net/ipv4/tcp_ulp.c b/net/ipv4/tcp_ulp.c
-index b58045d..feaa5ca 100644
---- a/net/ipv4/tcp_ulp.c
-+++ b/net/ipv4/tcp_ulp.c
-@@ -136,6 +136,10 @@ static int __tcp_set_ulp(struct sock *sk, const struct tcp_ulp_ops *ulp_ops)
- 	if (icsk->icsk_ulp_ops)
- 		goto out_err;
+ #include "ovpnpriv.h"
+ #include "main.h"
+@@ -116,9 +117,9 @@ static int ovpn_socket_attach(struct ovpn_socket *ovpn_sock,
+ 			      struct socket *sock,
+ 			      struct ovpn_peer *peer)
+ {
+-	if (sock->sk->sk_protocol == IPPROTO_UDP)
++	if (sk_is_udp(sock->sk))
+ 		return ovpn_udp_socket_attach(ovpn_sock, sock, peer->ovpn);
+-	else if (sock->sk->sk_protocol == IPPROTO_TCP)
++	else if (sk_is_tcp(sock->sk))
+ 		return ovpn_tcp_socket_attach(ovpn_sock, peer);
  
-+	err = -EBUSY;
-+	if (tcp_sk(sk)->no_ulp)
-+		goto out_err;
+ 	return -EOPNOTSUPP;
+@@ -139,12 +140,15 @@ struct ovpn_socket *ovpn_socket_new(struct socket *sock, struct ovpn_peer *peer)
+ 	struct sock *sk = sock->sk;
+ 	int ret;
+ 
++	if (!tcp && !udp)
++		return ERR_PTR(-EOPNOTSUPP);
 +
- 	err = -EINVAL;
- 	if (sk_has_decrypt_user(sk))
- 		goto out_err;
-diff --git a/net/kcm/kcmsock.c b/net/kcm/kcmsock.c
-index ca78981..4f0fb79 100644
---- a/net/kcm/kcmsock.c
-+++ b/net/kcm/kcmsock.c
-@@ -1313,7 +1313,7 @@ static int kcm_attach(struct socket *sock, struct socket *csock,
- 	psock->save_write_space = csk->sk_write_space;
- 	psock->save_state_change = csk->sk_state_change;
- 	csk->sk_user_data = psock;
--	tcp_sk(csk)->kcm_attached = true;
-+	tcp_sk(csk)->no_ulp = true;
- 	WRITE_ONCE(csk->sk_data_ready, psock_data_ready);
- 	WRITE_ONCE(csk->sk_write_space, psock_write_space);
- 	csk->sk_state_change = psock_state_change;
-@@ -1395,7 +1395,7 @@ static void kcm_unattach(struct kcm_psock *psock)
- 	WRITE_ONCE(csk->sk_write_space, psock->save_write_space);
- 	csk->sk_state_change = psock->save_state_change;
- 	strp_stop(&psock->strp);
--	tcp_sk(csk)->kcm_attached = false;
-+	tcp_sk(csk)->no_ulp = false;
+ 	lock_sock(sk);
  
- 	if (WARN_ON(psock->rx_kcm)) {
- 		write_unlock_bh(&csk->sk_callback_lock);
-diff --git a/net/tls/tls_main.c b/net/tls/tls_main.c
-index 002cc56..f1aafa9 100644
---- a/net/tls/tls_main.c
-+++ b/net/tls/tls_main.c
-@@ -1060,9 +1060,6 @@ static int tls_init(struct sock *sk)
- 	if (sk->sk_state != TCP_ESTABLISHED)
- 		return -ENOTCONN;
+ 	/* a TCP socket can only be owned by a single peer, therefore there
+-	 * can't be any other user
++	 * can't be any other user or TCP ULP
+ 	 */
+-	if (tcp && sk->sk_user_data) {
++	if (tcp && (sk->sk_user_data || inet_csk_has_ulp(sk))) {
+ 		ovpn_sock = ERR_PTR(-EBUSY);
+ 		goto sock_release;
+ 	}
+diff --git a/drivers/net/ovpn/tcp.c b/drivers/net/ovpn/tcp.c
+index f6a64e0..8cfd72e 100644
+--- a/drivers/net/ovpn/tcp.c
++++ b/drivers/net/ovpn/tcp.c
+@@ -225,6 +225,7 @@ void ovpn_tcp_socket_detach(struct ovpn_socket *ovpn_sock)
+ 	write_unlock_bh(&sk->sk_callback_lock);
  
--	if (tcp_kcm_attached(sk))
--		return -EBUSY;
--
- 	/* allocate tls context */
- 	write_lock_bh(&sk->sk_callback_lock);
- 	ctx = tls_ctx_create(sk);
+ 	rcu_assign_sk_user_data(sk, NULL);
++	tcp_sk(sk)->no_ulp = false;
+ }
+ 
+ void ovpn_tcp_socket_wait_finish(struct ovpn_socket *sock)
+@@ -601,6 +602,7 @@ int ovpn_tcp_socket_attach(struct ovpn_socket *ovpn_sock,
+ 	/* avoid using task_frag */
+ 	ovpn_sock->sk->sk_allocation = GFP_ATOMIC;
+ 	ovpn_sock->sk->sk_use_task_frag = false;
++	tcp_sk(ovpn_sock->sk)->no_ulp = true;
+ 
+ 	/* enqueue the RX worker */
+ 	strp_check_rcv(&peer->tcp.strp);
 -- 
 2.43.0
 
