@@ -1,89 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798647571;
-	b=1G27Hd3mCE/AoosvO4fAhw8Nlr5IH3iUzBYIYt+wUhnLHkRJ+CdPt8HoQ/UdXwTAy9zM
-	 bdnGrMqBA9rWyHUzQKWIuC7XVUd1V6RHI7BnBuBw6zyiHMMMPy69j2Zn/MBHmo4uC7vT7
-	 vWDQJaxi84EjHrt8so5z5aUpoQgBuK7QAYMx0V4dRgR41FrqN+lPxrXU4z1ojRxakh13W
-	 11sSc3DZazgu663XTuy6fFrlk1OKrsy53YOMCjSAc4GjcPsjTrRCdRHFMpOL3Gr4I+LKT
-	 eNrhvravFNnItNn8YHez+mpGXRgZ39eq1af6WfYHihgw2GqCkrFTDDZe8oMIvwxj0EA==
+	t=1798647588;
+	b=Ms5L7Q2KYgU1zAg5s+fQ4nn68sEkrP608d0ACcqYB6ir0tJQCmHsFpEIcm958hFC1/Hv
+	 CzFNDfsT2gB8AlQDTerYbCXHy8cl11vgj8eNJyYm3EgQobnMN8cLRT5LwZbEtyvsmEuoz
+	 zlKcjkkboAIQOMqCLILaZIcvlHp87TCVtY1uKYSSvVNWpbZIqaze52MAe7SWguuAia8lc
+	 cCSZC2OSnSvH7LPvXlh3+9Sh7VbTLlbBJ6jtIr8rRb/5u9wvjfP/EV/4ECAMsK6agwasc
+	 s8eVVhdMJfx3kpQJz4Yjt7rec8OaQid7Y5qle3YfPPiBXgscAxuoZw69wbJxN7y7Qow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798647571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798647588;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ma+yviCnE7D1Cdz0tzstT2X/lr5wTEmobXx+ahDtrQk=;
-	b=vrh/Kn/AG8J2ZDK65uREV/eQJzIqsYewLwclqpseCRHXrjL/UBICo/KhP7rLA48SgjBH
-	 TX3vP7Y6b0EPZk2GZNUFFPP5j9wZpXgP0rS1hzP2YXyYAkvlO2Khc4Y2J1A3Ew1XOfRZI
-	 P0oYn114ntzscZfv+VplJuVaN3R534UhUCNvQ/lBQbsx7bvFz1n3Yuo2nO/isGnb/QfSA
-	 RJkN8kxQmxfghWRdWjzJf+8m9mX66uK7dDcR2ncfGtpzQYH8o2CXdwEOocaSRx1ztUDFE
-	 hQNurKPMnc6/DWqHSZfpmVYOxs9d5u+NtKRzTlfDqNBMjj0Nq5ScSTuDRb1pBsvcqGQ==
+	 Date:From:To:CC:Subject:User-Agent:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=qy4Etwzn/9OfciMCHlK8qnwehi1zajBBuAO9HQWQRxY=;
+	b=aowrejx9AYelYJRqS1S203f/FZqyLR63mxtYvI29zoDuKOaPHyqAKaIdAzh7CDusm/8z
+	 p0fqgbTWje4Ad7gEBcAiSuvTPgYIwU8RtvvGB1MuFan69T05blp+adr8P85CTiDYuEhck
+	 vyyDc+mmdnZfSHXNyzIdqoC1Ctib1/bVKim53CeIdK0FpvCvZngVe+tIbdgRSZlGMBLaZ
+	 koy8exFIdiBCeHYdR6rqhsNCeYdqwJt7lk5JHdZ7njeikiu0E20ev68SXbLmJZtChSIgo
+	 8Xp2isxTaZHJu+dE10rZUCdbjbJ05eeTFY8g4mEvZf7NA55l6hv90BATBfz4JYw/DkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=a95VmpGh;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rS8BGAzf;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80BD0606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:19:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80BD0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D97F606A683
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:19:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D97F606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=a95VmpGh
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4f16f23042fso1575885f8f.0
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:19:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rS8BGAzf
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38af265f23cso16160284eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:19:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798647569; x=1799252369; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ma+yviCnE7D1Cdz0tzstT2X/lr5wTEmobXx+ahDtrQk=;
-        b=a95VmpGhYTELBL4KKb/clSbu0YZ09p80DbUs9PBn596o1PHkAdx4RDJ/HGafaNW9D0
-         PP3dlXJIgkIy5My64EXqWytAJOGA+fsRXm0adLtEgV7HvXr4dCr877nquyEFM5FJCdch
-         bM85x972xYrxP8bWcKRCS0UEVTLFu2bFmnxUgh8TcgYLExCosDqkzNyvu61rhtjcqqDN
-         jQVxwx0IDhnp6FUpRFB7QvThtMK2vMOCfU7aUdUCT04IallABlMb7929rmRr65C0tdyS
-         ZHAHdDfOW3p2TFojtzgTwnbObwKZLj/9+qnTXk0X5U1xs9jjxUl/vQFUdmv2xIWWn6Vk
-         FgOw==
+        d=gmail.com; s=20260707; t=1798647587; x=1799252387; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id
+         :references:in-reply-to:user-agent:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=qy4Etwzn/9OfciMCHlK8qnwehi1zajBBuAO9HQWQRxY=;
+        b=rS8BGAzf88HPBzA9ypxNhZ/c1I4KwbrGcJ3V9cp80kIc8xXc+YC6O0D/vroXRgBKea
+         mr2MU0O8Psxyi1tRUwLp1EYJxw+BKjz8RPVbQs5MU5xAf9gdgGpMRFWiSe9CZGCQzGxu
+         1vI2mh09ibHnJ8aMoCbH2Sd8zbQBon4WCeIAsmoFKBbSULU4QzOdJrhG9j1F2XpSJcbP
+         S7JYk3m+EcLXZuY4u4g/CM2X31aBQQoHhi0lvcOSBSg36XHd2EJ8JypcI+VHv87+KAxq
+         f5zDWnah3vKY/9hnNS7dtDlx2XIBUjNCb5q0rfwr1i7TmP9uocZ4zvplOrg7AFL0jPGA
+         XyqQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798647569; x=1799252369;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ma+yviCnE7D1Cdz0tzstT2X/lr5wTEmobXx+ahDtrQk=;
-        b=yK5DLmP9HJTaAevy2gA6z/bv9iJTCLC0TWk4wuKX4gavF71xYBp/b6Gq6HqSvV4er7
-         AiPincvGXtJLPEiwGqKyrGO0T35oe+ndsiTHMQ4ga4B1PHCINbJZKdVbCDHmWkSzO/Ae
-         MXVJ7WsNI5SRv3HBJnd3gmERGUuO5lF1aZsXqE8ACxFNS/lPsAwXatyO3QuI8OnajUoV
-         IvIW3kiktXnsnh6oFUO1wberteqmPcAR/sY2tvEkho+4HppO7K1RWkE0K/wf/58zJWsz
-         Ha9dBUn2X/UAm5vmMlf971J1153F+B5RMNv523I0LVrDW3+S3gjlJHCpMN7piMciC8Je
-         xoSg==
-X-Forwarded-Encrypted: i=1; AL+hErE67Ivrjh2jKjTtE71sB6DtP2p7F+Yz2UDqzwBQb78xJYN3HhPMT4sABDoCOioJ+P4GmKGdVT73tQV2Rtc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG6Ocxd1SpPqmymLUSPWkWde32SCLVaY42d6R0A/mQuwsyofI0x
-	2n30ICFzN6egZvj8SgsNzZ3tF1HNm+aYCmFjiZlQG1Sz18LubGVNUFpeNt4P/o1sJ1Y=
-X-Gm-Gg: AZFdTZc3OO770hZbKZNBBbRUCeUc1Y5EJM1FxGsDUEfNKnozHTp4mwm1VYaxoHGT377
-	vGdUcJPuveB+ArP0+JRJF7eNzF7N3e+X05OnkOAF9ogR3K4H28FlfVZh2jUmHa33l7v94ZkUE62
-	Ir+OzggUlnEXsSl5LWb3S/CZsTkcsLyPlW1L+y7khVLESiLraR08SIn+9nDqcqqDOROhp1UmNWp
-	Rrgf3O48ZIGGIzMeh+jIxkK+1zrmXFjySlnUAqY/jXNJgr8xkSlXSi3iZQgg9HaxuvyG75iCLL5
-	gIam4jmLMx/ZBSHIwXV7GGoISzO/dzPtbsVZQHe2a9IUN8PpSJFoZGGUk+jYe1wQ6ppIOnJyuzH
-	JdYmH+HFLzQGkTcvjbqwzE76Ne631QEnpweAiISo2paBiJotzVQIVig68VL1JCST6p7hYfIKFF1
-	e39NTLGHsh9E8/l4SLBtClsDfkUtTYxSqUbRu9ywCMxA1kyQ8xLmt1SFd9rOp6nQTO/2yWgUTC6
-	rl0h+uDhFkU9B84R+bJOpRaxVKTaL4RSvlOPdGT4nEM0S9Z4kKPS4a8b+suq7aDdr4G7WGv3AIu
-	27Kc1AfNfxEr82invBcAwaBquoof19q93TvtVZM8ygZsJnltrcuV0c7x+frnIZRZuw8bCmiTO8F
-	UA0aTNTiq69slMWg8WFnwxZn70y+hDf3bNF49
-X-Received: by 2002:a05:6000:250e:b0:4dd:1803:25e7 with SMTP id ffacd0b85a97d-4f00dbfdb24mr43245118f8f.19.1798647568787;
-        Wed, 30 Dec 2026 08:19:28 -0800 (PST)
-Received: from ?IPV6:2001:a61:13d0:5801:c7a:d8f8:a0f5:f179? ([2001:a61:13d0:5801:c7a:d8f8:a0f5:f179])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f17c8b435asm4675702f8f.53.2026.12.30.08.19.28
+        d=1e100.net; s=20260707; t=1798647587; x=1799252387;
+        h=content-transfer-encoding:content-type:mime-version:message-id
+         :references:in-reply-to:user-agent:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qy4Etwzn/9OfciMCHlK8qnwehi1zajBBuAO9HQWQRxY=;
+        b=tal65hb2dxkH463dh7MhdjQHHuMMuLZqvosAyHy3n+rueSPcqZFAvZmlL+CBxVcGEo
+         i77gky1ajNxOYjxChhiQFnhl9NivaXrfycTuyQGa9GTgPoQJ9iw6kemp0/CoKssqIj5n
+         s67+u6GkMUO0JAX2Sqr/ahbKyVc5LNNoYArB2v5kc6omqmVn4cgek+zH8W8bGfXBGZ0K
+         YE44wBj86AHvVYK+jpbfUs2nHESl99eKDG6EZU15YmSFXJe6D7Q/ds1SLXbooV57NBU2
+         f2/X3tAvcflRP74wGQm5qmIU1+/OJdkfjg3MbfMWARGi2aGwv75mRhzRS6K0baMdy9dB
+         BTgQ==
+X-Forwarded-Encrypted: i=1; AL+hErFBR97IV6NAVfEIxEBzMmnSgP5zgNnOtWhQEo7vCZSIZMy4iELvNSJux4uh/CnvY0aK+jaooEfB/gECqWU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFlqgBLp9xvxaltm9w2+qUbM0yAknm6oKnBU9xLaZxO88ruce9K
+	jgAg0iDA7KT293zNPaRZjXtujQDOLMULoOx/pJMrQbD3vlnh5uNbbn5S
+X-Gm-Gg: AZFdTZeD6i2WsdAx2f1NRTErxAazIfRUE/AVVxhsglSpCsbav/TnP1Qrf4Ik0S1pfzq
+	Qcoc3/hk6Cc0xykxTt0kVSIBK5KpNsgacSHhodBf6OEvB9XHiqVwy9czAznHeHNNziOyzoxEm63
+	Kmy5Fc+NNrXhmY73MdlAD1NJ32v7ysdUVwaw6XW/XCZzaeOG/mV0bEhvWWYSH+g08GhR+/yoc0B
+	mBgxqcpJtr7EicaVq5um8+ap4HA14oJOxlcJNJ64CmFOgAydIloQnqAU1EgHwwBaT53qcMitycl
+	/6cwr33GgIrmq6CgZgiegL1JP9oGfDoaDfA6dCGa2yX4TZihXlvH/VA5qTV71zNBiRVCQPfHoOQ
+	1mil6K+bHMTI9i82s0wA4DrPbbphbFbm4CBJBEceZjEcNflD5h4u+GCFWDBsuu4kqz9P57jgKWL
+	t7IAuQRzYnIiwdf/BNa3rqqnUzEalsTzRNHGFq9scPOsndm3xtm4xQOPXTbZW9wSdJGzlTP13TH
+	nSJr4hrUT9YTggCPDBKJhXBAOlU7ASEOpTQOM6HjyrOrBwqBtinHkJ+YzOesLEOA8isggbN256W
+	CdXSuk1Thvh3A56+x6iQhevAbe9zhijmnrbJ+1zqMTisZgA9vJKBLvkcGEQ8cxOxJNXjQyIIgpL
+	vyKDogT3pbsN3MywAro7k3va/AsrSmSIsexycqwPcHpKs
+X-Received: by 2002:a05:7300:a90c:b0:386:9f89:aa80 with SMTP id 5a478bee46e88-38b142e5dacmr40498334eec.0.1798647587457;
+        Wed, 30 Dec 2026 08:19:47 -0800 (PST)
+Received: from ehlo.thunderbird.net (108-228-232-20.lightspeed.sndgca.sbcglobal.net. [108.228.232.20])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2b40ce42sm57175008eec.14.2026.12.30.08.19.46
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 30 Dec 2026 08:19:28 -0800 (PST)
-Message-ID: <4690023c-1909-4f54-88ff-4583b0f1d1ec@suse.com>
-Date: Wed, 30 Dec 2026 17:19:27 +0100
+        Wed, 30 Dec 2026 08:19:47 -0800 (PST)
+Date: Wed, 30 Dec 2026 08:19:45 -0800
+From: "Derek J. Clark" <derekjohn.clark@gmail.com>
+To: Punnay Sharma <punnaysharma805@gmail.com>, Hans de Goede <hansg@kernel.org>,
+ =?ISO-8859-1?Q?Ilpo_J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>
+CC: Mark Pearson <mpearson-lenovo@squebb.ca>, Rong Zhang <i@rong.moe>,
+ Armin Wolf <W_Armin@gmx.de>, platform-driver-x86@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_2/2=5D_platform/x86=3A_lenovo-wmi?=
+ =?US-ASCII?Q?-gamezone=3A_Serialize_thermal_mode_updates?=
+User-Agent: Thunderbird for Android
+In-Reply-To: <20261230-lwmi-gz-selected-mode-v1-2-e51df87e7bf9@gmail.com>
+References: <20261230-lwmi-gz-selected-mode-v1-0-e51df87e7bf9@gmail.com> <20261230-lwmi-gz-selected-mode-v1-2-e51df87e7bf9@gmail.com>
+Message-ID: <1546EE07-F1FA-4C52-968B-5C29DBE10618@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,58 +102,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] USB: cdc-acm: send ZLP to Uno R3 clones with a fake
- 16U2
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Alan Almeida <alan241093@gmail.com>, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261229170442.621087-1-alan241093@gmail.com>
- <5ff69386-78bc-4072-8ef4-abacf05d3735@suse.com>
- <2026123026-overstate-maximize-341c@gregkh>
-Content-Language: en-US
-From: Oliver Neukum <oneukum@suse.com>
-In-Reply-To: <2026123026-overstate-maximize-341c@gregkh>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
+On December 30, 2026 7:42:57 AM PST, Punnay Sharma <punnaysharma805@gmail=
+=2Ecom> wrote:
+>The driver first reads or sets the thermal mode in the firmware and then
+>saves it in current_mode=2E If an event comes in between, the old mode ca=
+n
+>overwrite the new one, and then a power limit write is refused or accepte=
+d
+>by mistake=2E
+>
+>Hold a mutex over both steps=2E Keep the spinlock for current_mode, so
+>lenovo-wmi-other doesn't have to wait for the firmware=2E
+>
+>Fixes: 22024ac5366f ("platform/x86: Add Lenovo Gamezone WMI Driver")
+>Signed-off-by: Punnay Sharma <punnaysharma805@gmail=2Ecom>
+>---
+>I only hit this in QEMU with an added 10 ms delay=2E My laptop runs these
+>WMI calls one at a time, so it's probably very hard to hit there=2E The
+>Legion Pro 5 16IRX9 [1] doesn't do that, so maybe it can happen there whe=
+n
+>Fn+Q comes within a few ms of a profile write=2E
+>
+>Fn+Q while the driver is still loading gets lost, same as before=2E
+>
+>[1] https://github=2Ecom/hhd-dev/hwinfo/tree/master/devices/Legion_Pro_5_=
+16IRX9
+>
+> drivers/platform/x86/lenovo/wmi-gamezone=2Ec | 13 ++++++++++++-
+> 1 file changed, 12 insertions(+), 1 deletion(-)
+>
+>diff --git a/drivers/platform/x86/lenovo/wmi-gamezone=2Ec b/drivers/platf=
+orm/x86/lenovo/wmi-gamezone=2Ec
+>index 644410ce279a=2E=2E843faf017090 100644
+>--- a/drivers/platform/x86/lenovo/wmi-gamezone=2Ec
+>+++ b/drivers/platform/x86/lenovo/wmi-gamezone=2Ec
+>@@ -13,6 +13,7 @@
+> #include <linux/export=2Eh>
+> #include <linux/list=2Eh>
+> #include <linux/module=2Eh>
+>+#include <linux/mutex=2Eh>
+> #include <linux/notifier=2Eh>
+> #include <linux/platform_profile=2Eh>
+> #include <linux/spinlock=2Eh>
+>@@ -34,6 +35,7 @@ struct lwmi_gz_priv {
+> 	struct notifier_block event_nb;
+> 	struct notifier_block mode_nb;
+> 	spinlock_t gz_mode_lock; /* current_mode lock */
+>+	struct mutex gz_wmi_lock; /* Keeps a mode call and its current_mode upd=
+ate together */
 
+This is a bit longer than the line above it, please preserve reverse Xmas =
+tree order=2E=20
 
-On 30.12.26 10:39, Greg Kroah-Hartman wrote:
-> On Wed, Dec 30, 2026 at 10:20:48AM +0100, Oliver Neukum wrote:
->>
->>
->> On 29.12.26 18:04, Alan Almeida wrote:
->>> Some Arduino Uno R3 clones have a USB chip that is marked ATmega16U2 but
->>> is a different part with its own firmware. It uses the VID and PID of the
->>> genuine board (2341:0043).
->>>
->>> Its firmware passes data from the host on only after a short packet or
->>> after 1024 bytes. A write whose length is a multiple of 64 bytes gets
->>> stuck until a shorter one follows.
->>>
->>> Set SEND_ZERO_PACKET for it, so that such writes end with a zero-length
->>> packet. Match on bcdDevice, which is 1.00 on the clone and 0.01 in the
->>> genuine firmware.
->>>
->>> This does not help with another bug of the chip: it stops accepting data
->>> when a single write is longer than 1024 bytes by a full packet or more.
->>>
->>> Tested with v7.0 on such a clone (marked MEGA16U2 2248 PH M3E28Q): 64 byte
->>> writes to the Uno bootloader get 32 of 32 replies in three runs, and none
->>> without this change until a shorter write follows.
->>>
->>> Link: https://github.com/iwtga/uno-r3-fake-16u2
->>> Assisted-by: Claude:claude-opus-5-6
->>> Signed-off-by: Alan Almeida <alan241093@gmail.com>Acked-by: Oliver Neukum <oneukum@suse.com>
->>
-> 
-> Something went wrong here again :(
+ - Derek
 
-Thank you.
-It seems like I have to make a bug report against Thunderbird.
-
-	Regards
-		Oliver
-
+> 	struct wmi_device *wdev;
+> 	int extreme_supported;
+> 	struct device *ppdev;
+>@@ -160,6 +162,8 @@ static int lwmi_gz_profile_get(struct device *dev,
+> 	enum thermal_mode mode;
+> 	int ret;
+>=20
+>+	guard(mutex)(&priv->gz_wmi_lock);
+>+
+> 	ret =3D lwmi_gz_thermal_mode_get(priv->wdev, &mode);
+> 	if (ret)
+> 		return ret;
+>@@ -230,6 +234,8 @@ static int lwmi_gz_profile_set(struct device *dev,
+>=20
+> 	args=2Earg0 =3D mode;
+>=20
+>+	guard(mutex)(&priv->gz_wmi_lock);
+>+
+> 	ret =3D lwmi_dev_evaluate_int(priv->wdev, 0x0,
+> 				    LWMI_GZ_METHOD_ID_SMARTFAN_SET,
+> 				    (u8 *)&args, sizeof(args), NULL);
+>@@ -370,12 +376,17 @@ static int lwmi_gz_probe(struct wmi_device *wdev, c=
+onst void *context)
+> 	dev_set_drvdata(&wdev->dev, priv);
+> 	spin_lock_init(&priv->gz_mode_lock);
+>=20
+>+	ret =3D devm_mutex_init(&wdev->dev, &priv->gz_wmi_lock);
+>+	if (ret)
+>+		return ret;
+>+
+> 	priv->ppdev =3D devm_platform_profile_register(&wdev->dev, "lenovo-wmi-=
+gamezone",
+> 						     priv, &lwmi_gz_platform_profile_ops);
+> 	if (IS_ERR(priv->ppdev))
+> 		return -ENODEV;
+>=20
+>-	ret =3D lwmi_gz_thermal_mode_get(wdev, &priv->current_mode);
+>+	scoped_guard(mutex, &priv->gz_wmi_lock)
+>+		ret =3D lwmi_gz_thermal_mode_get(wdev, &priv->current_mode);
+> 	if (ret)
+> 		return ret;
+>=20
+>
 
