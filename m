@@ -1,102 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798628317;
-	b=qBQhIfSsX7aupv8tZBHaJp8BKMsg24uCZne98aNh50Q54vDtidyXRN1Xi6/bIxE9HlrD
-	 9vJlIVNwb6lbhIXG8aQH660iz6HK76qkeD3JzZPSPSf5qqO9k+/hPQQy4LIv4no05qz07
-	 YN13JjxLmTUJUgwCFw+7nS8EZlT5PMQsUmHWR+G7HFmv5P/YXL9mZ9AQ2erwznyWfi2po
-	 oLKgKZqpfDp9rv0eLYGlJoGosnQLOb9wUEY2sU6yoRKMvEiGPAD2Ac/qOMrjzcGxZK3hG
-	 P7pdagYVMDEM3gVB/KPBzY7YAqLW698ucZbH4ze1g5VCOtKy31Zy9uzh3oP14u7tqwA==
+	t=1798628560;
+	b=wrHfMdkKa8b7r3nUu+jhrBomRHn3saszSQ4T3PDKwy5xCax+OqBuc8hOH1GUvfsYFtXI
+	 CFxr7cePcHoU/s4J+VC27nbEvXS7USU/YzUA0yjxDpOGrkL+Y9oDnAAgs2ga3FNN1qpbi
+	 S0u7NgpwQaPAUziQvtl0Rm76SMyLsGuW+yNjS3gHAf7lmqU4+fXTar3YQiYLuCp4XkLQH
+	 5Y/4F3hbZmxnTadKM8Rbyo3Fpjn+s7ciSlGDOxD4ANLS8xLG5GsWw47GEXukFy3Ti1RKs
+	 ncT3h8u9dxS5cQ8tkvXMm/yr1N/008hzTPWuAQqaMopSgwathhACH6LH+pNXJwlFa7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798628317;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=cqXS04K6MYZXvj1KMBzs7H4fAoHiAbrX6TBXFYknV0E=;
-	b=U6xbXZBz5AqMUJ8DR6nmmaogeAVZpZvrWp5DUczOPWzVJv0iaKoMHtTXa6c+ZD+TWI02
-	 tAIVH4wq0oLh/TYlgumjHCIvAjdScp9hudjevuTkVT5u5tWJjCxQ5z4AFSSv/UVHvtRdL
-	 sy3J1tVQc+6B+cZcr2T4aMMO1iwSFG8IOnJfg0YbzLAO3++SZJDRxlTszKus6B+bQtEOx
-	 eXWIymJbACZG+F0LBw999veyqxmBWsstNiTu+DFsYWoH7hJq8vz/1DmSexMQ5F7Zhad6E
-	 xh+pcsjrUX1x2FKJX0/FixqBgb6jDZwQbDXnE5WiQDx805ILE7QxXOxp3esMtreWOqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798628560;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TyMKUw9igENX4UV5DT/qU4veN0Ed+ADhFTkleHfC8xc=;
+	b=pB+UDE6SwIGhDEHaiX6PzCO2G7bt1CR9d20Vo+7i8XqvvYWR/Jp92I3FDVmmNdQKbe80
+	 Q2X9ms7hRShl4RXkYJaS1gHhjdJyng+D4c9hA0x163cWmTFQBdiN1LbOMVNdW+6ULOHAx
+	 3MXX7fxBFvKYXYoQ3FrJ1vD5hnbXUKWS7QTx41plFNXpgs0XmG3Gfp/+BIqH8M8bUxfwH
+	 1fS9v3KXaLk8j+3TgJYhUY6l6ZtFGxPGpwfxMLzcdRu0wSxftnwnF1wv832OQzDUgoYap
+	 fq9wMbRZD1jp29J17txgNlMOrI85MoE/TCYWR0WWqBXO6KArCfvXXMF+8tJpEwaQRww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="BEW9/yTu";
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AnOuKl6o;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C81B606A335
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 10:58:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C81B606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D370C606A31F;
+	Wed, 30 Dec 2026 11:02:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BEW9/yTu
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdb779be7fso46691855e9.1
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 02:58:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798628315; x=1799233115; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cqXS04K6MYZXvj1KMBzs7H4fAoHiAbrX6TBXFYknV0E=;
-        b=BEW9/yTu9944Hom/a8YyoRnme2yEOReIAGAGzTKzUYPps04xHRsUtgg/OyeMKBy/q8
-         7Ay/nU2B55872FACxK3EDJqi4J+yNPrckpqMWOUo7WF7TyxHDVya1n+J0TESGxXPV1vT
-         /E+7z2++WoANdkl1nZgb/RmJzs1Zq/7vU4uL0OMTYsnG/XE/9/PJlRkwPjlBrk0bPsGy
-         ngpxzGU+UGffs8g/I35yY58hci/6LuYtTCAn80HlGJ/cpdn63rlyMVlRgDUlRjkqfaSQ
-         s11vm7i/k9LS6OeGJCs1BvMdaYJb5m/IRRRt4XSTIlyT5wLGtPHD/MIuwYUWtW0o+dXM
-         5oGQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798628315; x=1799233115;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cqXS04K6MYZXvj1KMBzs7H4fAoHiAbrX6TBXFYknV0E=;
-        b=FDiBLaykyVktcIQXozTcpH3K8KLdtyYpJddf4HFgLwIxJYMjxsgnulDCueAyenK8R4
-         q6QDKiRf9Gc3p6ol524GxuyHtZGmpVStZdixX9DbsMCrGcxRypHz5m4ZZ04Epz1PYpRi
-         jEwQEeeHinRVC4a4f7pU591N0BA18YfQETQDVsR2ZzEWX81pIglLyWKhj25B9VrB9Ha3
-         f7Yt6s+XPHriCackHQrVNMQPtoGNsE3UdfQPN9/VElwQ/cT6vrjz7tclcWvxoTxW7TBA
-         JFzcJxUfyTFqevz9rW1v62/+79VsoMwmSoYy385TUmfNc6WiKKsKgr6xqLguH6pvp5rU
-         pZbg==
-X-Forwarded-Encrypted: i=1; AL+hErGdAWK5fThWxJYdBOXv4w1HagWY0qtpjMR+l2WCaAwzo/i+KU53D2gHg/+OnmamwPOFqrKvbJFTdYdGw+c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEgMWUnUa+uPKVXZdy/7QbRXQuEEPlPLTk9wyyjlA39okPLb5WF
-	xkvkhO+msPrJphPxYypoCInnWstVsqmpzWEXLGWKz1pVnptt1/uJeQ53
-X-Gm-Gg: AZFdTZfY9yl+n/z2/9rL1t6vz7wInv2GqIbiGExj7kJt5tRVJ0NzhITEDWPMmr9gHPn
-	cV9HofAhNb+gxelpsT2Ns1nrfC1ION7py0cdT3YKnxDmrVUF3AIU9Xkc7if52LJPH5EZDESmn8M
-	yX+Yqge6mCVke/aJ9y44IOrbCidolJ/KDUuzalJ7XPdTVOeeDkkY4hfk8ySYLPNU1NLgVX4lnGd
-	38LpJpFlUq9e1/nnwuD7mcj+9i9tY9ODeX4eyfUTgjlqxLsHzXtvPWnFq0i1PZu5lQBmF5lmu5S
-	3pNLwDg44M2iLUp+LzNQ7UzRS8ptLxJAmWdeyNK9DVVAE9jt2CdzTcWMT5P1YBg6SSRrSt9bSxD
-	u2FYzfgF+PssR3G9FxrhI5IrvLvYsHq7Tk0nvBU5Bkn9xS3PKXqlq7fsYOlj27u/0PCd7RL04b3
-	Vrv6Z+x/UcnasEwYr8aebYri+K6JDUGsrKljKGOI/f/AIAf3ihn3p/ue/y70dhs3kEaUE0UETNE
-	cFVOEa42ugGTAPKufDDeZDK0OdL2VkBusvpt8bkfFXY9Phv3/jGOOikd8QRBz8iRjrblRLX7OoN
-	1zZRfLjQQnQFRXRfFob2HgK+6gPgScqgYH6B2onWau+cqYdu0yKsz2y6VqjsJ0ItzYs=
-X-Received: by 2002:a05:600c:3e8c:b0:4bd:a0a3:4dac with SMTP id 5b1f17b1804b1-4bdcf8ccb48mr388917185e9.21.1798628314533;
-        Wed, 30 Dec 2026 02:58:34 -0800 (PST)
-Received: from localhost.localdomain ([79.117.198.103])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f71f3sm853258175e9.12.2026.12.30.02.58.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 02:58:33 -0800 (PST)
-From: Jose Nieto <jnieto.alaber@gmail.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	linux-amlogic@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jose Nieto <jnieto.alaber@gmail.com>
-Subject: [PATCH v2] arm64: dts: amlogic: khadas-vim3: mark the Ethernet PHY as a wakeup source
-Date: Wed, 30 Dec 2026 11:58:29 +0100
-Message-ID: <20261230105829.318644-1-jnieto.alaber@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261229194249.270488-1-jnieto.alaber@gmail.com>
-References: <20261229194249.270488-1-jnieto.alaber@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AnOuKl6o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A1491F000D9;
+	Wed, 30 Dec 2026 11:02:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798628560;
+	bh=TyMKUw9igENX4UV5DT/qU4veN0Ed+ADhFTkleHfC8xc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AnOuKl6oifN3MNV4OE4EKH1wVPXtBc2ZfX7QIrIWeFeMPQvz0SxFE4oRB/7etlDB2
+	 nGd1OXBCEbvLWXNaJ8Cq8o6h2Y2+HLIrrDn2atlL84tcpmrn+Y1cuakhtuXTsA4Bwo
+	 cnpKhuwH+YLODo5/Myx9eI8JYe7GVW+Af8RdiMZ5pUdaAbeWC2gJdjIqzrqJ0QZVaB
+	 f1/qp0AeW76QwNV6YOELaeLz4O95KAYSd8EnPSUUG12/RhZWz+93QUUnkjQoZNW6Uu
+	 62SyEX0srBy+Ok64fGuYCMtH4CxiuCTz6SfsOKXGfwFiWMln8qvqd6PtKBLINUq6xH
+	 g44v95KeuztjQ==
+Date: Wed, 30 Dec 2026 13:02:34 +0200
+From: Mika Westerberg <westeri@kernel.org>
+To: Marco Sousa <marcomsousa@gmail.com>
+Cc: superm1@kernel.org, lukas@wunner.de, bhelgaas@google.com,
+	jcurzone@gmail.com, linux-pci@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, tglx@kernel.org, mingo@redhat.com,
+	bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com,
+	x86@kernel.org, SHD-ISAC@outlook.com, igotmysoul@gmail.com
+Subject: Re: [PATCH v3 0/3] PCI: Disable PME IRQ in D3 on AMD USB4 tunneled
+ Root Ports
+Message-ID: <20261230110234.GA2914@qnap.lan>
+References: <20261228-amd-usb4-rp-no-msi-v3-0-d97ed5239f2a@kernel.org>
+ <CAHRsBfatWhVnznVyZAh3e9JkJ+P2d1R-TPUB3w9BCVd+5T_U0A@mail.gmail.com>
+ <CAHRsBfb6MPfK8kYPnf3f+m4HvHdir33W5TPHb_StxkdEF2sWZg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,43 +63,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <CAHRsBfb6MPfK8kYPnf3f+m4HvHdir33W5TPHb_StxkdEF2sWZg@mail.gmail.com>
 
-The Khadas VIM3 wires the Realtek RTL8211F Ethernet PHY interrupt to
-GPIOZ_14.  Mark the PHY as a wakeup source so the PHY driver registers
-that interrupt as a wake IRQ and the board can wake from suspend-to-idle
-on a Wake-on-LAN magic packet.
+Hi,
 
-Deep suspend (mem) still hangs on resume on this board.  That is a
-separate VIM3 issue, also present with the vendor 6.18.44 kernel, so WoL
-was validated with s2idle (freeze).
+On Wed, Dec 30, 2026 at 01:29:51AM -0600, Marco Sousa wrote:
+> Hi Mario, Mika, Lukas, Joe, all,
+> 
+> Following up on my [PATCH v3 0/3] test report, I prototyped and tested
+> two approaches on v7.3.6-arch1 (local usb4-dock-pre-enum workaround
+> disabled, gpe1A=0 throughout) on my ASUS Zenbook S 16 (UM5606WA, Strix
+> Point, BIOS UM5606WA.321, 0000:00:01.1/0000:00:01.2 [1022:150a], FADT
+> PCIEXP_WAK=0) with an HP Thunderbolt Dock G4 (8086:0b26 + igc
+> 8086:5502):
+> 
+>   - Option 1: drivers/thunderbolt -- asynchronously resume linked PCIe
+>     ports via pm_request_resume() on host PCIe tunnel changes.
+>   - Option 2: drivers/pci/pci-acpi.c -- return false from
+>     acpi_pci_bridge_d3() for AMD USB4 Root Ports when FADT
+>     PCIEXP_WAK=0.
+> 
+> Short result: Option 1 passed cold boot, awake hotplug, and real
+> s2idle with zero idle power regression and zero kernel warnings.
+> Option 2 worked on cold boot and awake hotplug, but kept both Root
+> Ports and both NHIs stuck in D0 during runtime and s2idle, and hit
+> three kernel WARNINGs on s2idle resume.
+> 
+> Side-by-side comparison
+> -----------------------
+> 
+> Option 1 (drivers/thunderbolt -- tb_acpi_resume_pcie_ports()):
+> - Cold boot (0000:00:01.1): PASS. 0000:00:01.1 resumed D3cold -> D0 in
+>   0.05 ms after PCIe tunnel activation (10.648 s); pciehp reported
+>   Link Up at 10.657 s (8.9 ms); 0000:01:00.0 + igc/enp96s0 came up at
+>   1000 Mbps. Unused 0000:00:01.2 and NHI1 (0000:c6:00.6) stayed in
+>   D3cold.
+> - Awake hotplug (after unplug -> full D3cold on 00:01.1, XHC3, NHI0):
+>   PASS. Replug resumed 00:01.1 and brought Link Up in 9.5 ms
+>   (enp96s0 UP), gpe1A=0.
+> - Real s2idle (rtcwake 15 s, no workaround): PASS.
+>   Last S0i3 Status: Success, Time in S0i3: 14274566 us,
+>   pm_wakeup_irq: 9. Both 00:01.1 and 00:01.2 entered D3cold cleanly,
+>   0 kernel warnings, enp96s0 stayed UP, and dock DP stayed on DP-9.
+> - Note on the inline diff below: the tested binary hooked
+>   tb_tunnel_pci() and tb_disconnect_pci(). For the RFC below I routed
+>   teardown through tb_deactivate_and_free_tunnel() (case
+>   TB_TUNNEL_PCI:) and called it from tb_disconnect_pci() so surprise
+>   unplug from D3cold is also covered. That revision is compile-tested
+>   (acpi.o, tb.o) and checkpatch-clean (0 errors, 0 warnings).
+> 
+> Option 2 (drivers/pci/pci-acpi.c -- acpi_pci_bridge_d3() = false):
+> - Cold boot (0000:00:01.1): PASS in 0.3 ms via native IRQ 33.
+> - Awake hotplug (replugged onto 0000:00:01.2 / NHI1): PASS in 0.26 ms
+>   via native IRQ 34.
+> - Regression 1 (runtime idle power): 0000:00:01.1, 0000:00:01.2,
+>   0000:c6:00.5 (NHI0), and 0000:c6:00.6 (NHI1) all stayed in D0
+>   (runtime_suspended_time = 0 ms) throughout awake uptime, even when
+>   undocked, because the consumer->supplier device_link from 00:01.x
+>   prevents NHI0/NHI1 runtime suspend.
+> - Regression 2 (s2idle): Because pci_bridge_d3_possible() also governs
+>   system suspend, neither 00:01.1 nor 00:01.2 entered D3cold in
+>   s2idle. S0i3 still completed (13526947 us), but on resume
+>   irq/34-pciehp fired "Slot(0-1): Card not present" mid
+>   pci_pm_resume_noirq and triggered three kernel WARNINGs:
+>     1) free_irq(): "Trying to free already-free IRQ 148" via igc_remove
+>     2) pci_disable_device() WARNING
+>     3) amdgpu link_set_dpms_on_post_enable_link() WARNING (the DP
+>        tunnel also shifted DP-9 -> DP-10 across resume)
+> 
+> Summary table
+> -------------
+> 
+>   Metric             Option 1 (thunderbolt)  Option 2 (pci-acpi)
+>   Cold boot          PASS (8.9 ms)           PASS (0.3 ms)
+>   Awake hotplug      PASS (9.5 ms)           PASS (0.26 ms)
+>   Idle D3cold        Yes (00:01.2/NHI1)      No (all 4 stuck in D0)
+>   s2idle / S0i3      PASS (14.27 s)          PASS (13.53 s)
+>   D3cold in s2idle   Yes (00:01.1 & 00:01.2) No (neither)
+>   dmesg WARNINGs     0                       3 on resume
+> 
+> Does the drivers/thunderbolt pm_request_resume() approach (Option 1)
+> look like the right direction upstream, complementary to Mario's
+> [PATCH v3 0/3] D3 PME IRQ cleanup?
 
-Tested on a Khadas VIM3 (G12B): with the PHY interrupt registered as a
-wakeup source the board resumes from s2idle on a magic packet (uptime
-continues and SSH comes back); without it the packet does not wake the
-board.
+I would like to keep USB4 not touching the native protocol stacks. It
+should only deal with the tunnels. There is nothing USB4 specific here
+- the same PCIe topology can run without it as well.
 
-Signed-off-by: Jose Nieto <jnieto.alaber@gmail.com>
----
-Changes in v2:
-- Drop the inaccurate comparison with other Amlogic boards: they set
-  wakeup-source on their RTC, not on the Ethernet PHY.
-
- arch/arm64/boot/dts/amlogic/meson-khadas-vim3.dtsi | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/arch/arm64/boot/dts/amlogic/meson-khadas-vim3.dtsi b/arch/arm64/boot/dts/amlogic/meson-khadas-vim3.dtsi
-index 73aa6b5a5de7..86c2a2e88ced 100644
---- a/arch/arm64/boot/dts/amlogic/meson-khadas-vim3.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/meson-khadas-vim3.dtsi
-@@ -298,6 +298,7 @@ external_phy: ethernet-phy@0 {
- 		interrupt-parent = <&gpio_intc>;
- 		/* MAC_INTR on GPIOZ_14 */
- 		interrupts = <26 IRQ_TYPE_LEVEL_LOW>;
-+		wakeup-source;
- 	};
- };
- 
--- 
-2.47.3
-
+If this works in Windows and they are using only ACPI GPE, not native
+PME then I think we should be doing the same because that's the only
+setup the OEMs tested. Anything outside of that is stepping on a likely
+untested paths.
