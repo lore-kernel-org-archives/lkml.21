@@ -1,79 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.13.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798671570;
-	b=S0An/TSFhMwj1N1NKu3NcbBKSCzqaZIw1fqeO3BPq/VrOua3FvyuQfKy9QknjBUDR7y4
-	 rHO3IwHKRxy72jnFLgjb/HtL+WXAqShHgcOP5rETH7HbNakRj5aCclpok0ZwoVFN1kdnj
-	 McFTvvM9LUzh3SUGxJOKQDe/gQqdp++TSTXMT4o7edTLIvY+oCEbG3PVKtS5F8cbMNwjQ
-	 Jr0VVPlN+2Unsy9yQ/A3vZ76/uXhtJA/JVjBUEd9Z6D6iTzcZzRtBopPQ3yY7Xu8W8b9a
-	 TANlVmHaUod8IxmW+7FvwoI3UfD+V//YN7fridH/Pl79mmt0VzXFkh3cp/EDf9oaTjA==
+	t=1798671605;
+	b=okb6Lb3mmYr2euQkXvxjb2JrB2fPzoaeo09gpmKIOCtKFpSN+5+xhmoCpWIpLAvzfRlw
+	 R3g2kB0vFqMAAP/fdb/wet4RUhoLOiPdZ7hPY1K1On0Xxr6crkhL2JNdJ1HlIdK5R5bk9
+	 yKtoJgiOnCICAc5dPwsE7s4rgYruwwfhpAUjv/csyhDp/CTpghrfLWgbHUOO1KFnXVuFT
+	 44Hl4GJdME6nfZwWKdFIxq7b2oJP1Qj29NIQqkCAwGRO2tnc+vlgEShXsG+MgSYXSbLlS
+	 7tmd4NkkuiG3iTAWpLSJcDgR2QZF43eL+k0n58QchoKOP7/KYoixWVW2+RQPZTXAvEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798671570;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=CIUSOT/zdWqpbIlD3iE0I2k8PRaXLvOcb5thlpKspN4=;
-	b=TDSJVfNjjVZWGoKqQjs/7ZLvbfT4cjiL1sMBMcT0akgSZHc0CIOZVsOGiDofQHt39DgW
-	 ny/CRejYmgZ595gLTI0XWqz3ntLfedjHpdF0ChnFA9xvu6CjlHVuw9zTPkH/Ia/XyuzW9
-	 GyTn9CnJf5cy02ZKrGMRBazHMmuKr2+uxevWs4IByTAnA7uw5a1CflhGPxELjnv2e6ld6
-	 RyNfgDtgNGfrhG8pGLmC/BTmlun6+BYjvOh39ieOZLElTOzJJLR5tNOh7ICSRNgAQEsBy
-	 DsfsWtvbl1SRG7mnyls1y82U0x39Pix4uvyKam0TicK1yGyTSdX0p42GQD1k+8PxXlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798671605;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=GEijxrl5MRLe2eMwcEQEzXcjSvuSRiifThLxwNwaHhI=;
+	b=U0qy823jOA3s8m1oudb/SE0j0GqgmIT0ZMkATtfVcEVxoy1mmoRSl754dg4Pw49DsjSk
+	 tN78F0XBWEraxzuKdp231+A1z94LXE9ho0Ln4GKNn3ash3sPJ9m2x2ufO5oA3rZlyKuVd
+	 4zye/peDVfwAOheP3u5Mdxms5CYh5spipMjHwTJ0bZOPkRHuQ0bXrogadjJz/wwPxdyLN
+	 6J8uOl/C6SgjcOtwqxfwcu59ish1G3D85QRiBfiLcoFckpQvkPHx7TcdLT1z6+xhmzsDc
+	 +b/3eHM3ext5u2qYaVfLcOdeUb1vrmaa1EsLxCYNv2uyermn7ouQy0vKnFw27lr1nZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=p2SaCS6L;
-	arc=none smtp.remote-ip=52.13.214.179
-Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.13.214.179])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EuibSIh4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D27EC606A31F;
-	Wed, 30 Dec 2026 22:59:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D27EC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3BAC606A684;
+	Wed, 30 Dec 2026 23:00:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=p2SaCS6L
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1798671569; x=1830207569;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=CIUSOT/zdWqpbIlD3iE0I2k8PRaXLvOcb5thlpKspN4=;
-  b=p2SaCS6LyQBbapt3qcS5BOLY8ZP2bYJU4GfZyG6WT0Su8VXgkV6V9hRa
-   u7gi2OUWa0Ke4bli2HoF6boq32Pr+/RWntnGWr8/e5cL0a5VmzS48IJH5
-   8CFBq9LtiSY8DZ5XreqkOimMCQ92mmH8TiOMq1enoQ1p4BSjGbPa/mAY2
-   UDdyCpcDU9btYl+GNz6UA9mJq9oKyUywJWoSForCrHuBjcsFnPnLvKYVy
-   4pW0pEF/X3xyblgVtr40YzOPzXKXFyXR/Gpklxmr6TKSIpfapBmkwEnvf
-   yZ+fnduv2a9tFhWipGA+Os23X4HFhr2VBkBR7QB5V5p/rmbpqOhhl966f
-   w==;
-X-CSE-ConnectionGUID: 0lYaiGqzSoelan0k6GMY7w==
-X-CSE-MsgGUID: XD5tvc5RT+S80AXfuvb4SQ==
-X-IronPort-AV: E=Sophos;i="6.29,136,1794873600"; 
-   d="scan'208";a="38467031"
-Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
-  by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 22:59:29 +0000
-Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:26830]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.31.200:2525] with esmtp (Farcaster)
- id 7791ca3c-d39c-4f52-9f45-af88cfdd53bc; Wed, 30 Dec 2026 22:59:29 +0000 (UTC)
-X-Farcaster-Flow-ID: 7791ca3c-d39c-4f52-9f45-af88cfdd53bc
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Wed, 30 Dec 2026 22:59:28 +0000
-Received: from dev-dsk-wanjay-2c-d25651b4.us-west-2.amazon.com (172.19.198.4)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Wed, 30 Dec 2026 22:59:28 +0000
-From: Jay Wang <wanjay@amazon.com>
-To: Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
-	<mhiramat@kernel.org>, <linux-trace-kernel@vger.kernel.org>
-CC: Mark Rutland <mark.rutland@arm.com>, Mathieu Desnoyers
-	<mathieu.desnoyers@efficios.com>, <linux-kernel@vger.kernel.org>
-Subject: [PATCH] ftrace: Show all saved module init functions in /proc/kallsyms
-Date: Wed, 30 Dec 2026 22:59:26 +0000
-Message-ID: <20261230225926.32422-1-wanjay@amazon.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EuibSIh4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80B501F000DB;
+	Wed, 30 Dec 2026 23:00:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798671605;
+	bh=GEijxrl5MRLe2eMwcEQEzXcjSvuSRiifThLxwNwaHhI=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=EuibSIh4Mrn8+c+i2k8zrRc+ISd1YDuC8x85P1Jkk9ZPixNsfth3Lnmy9mdS9163q
+	 RNG/hmZXdVVK+cNx274R4rrHTRBeLr4WHZPhpqQ5ss/lfUiYy8xthSNfljGJGcdJ37
+	 L6/vc/f6gotZ2GrcMtNMOTmEg3DJzZ5K/54QTxUZWkHTp9LVWSi27eKNwP2jwPnu06
+	 ds+bYkf4dm5knrThqxwF0k8cLqFVtc3Otqsz2YKBXouCUF42wRqIF0dmdLdTTq8qZP
+	 ygtvGjlrSPujSGZrBZg0pkkqEO4UUVxrbioJE7KI7+l/QdtV7SYZqm8Vb7thXYqmpD
+	 zjQP1Pj3MACZw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79BEB380820F;
+	Wed, 30 Dec 2026 23:00:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,90 +54,49 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Subject: Re: [PATCH net] atm: copy device type name in __alloc_atm_dev()
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179867160429.3726138.4312578306873235393.git-patchwork-notify@kernel.org>
+Date: Wed, 30 Dec 2026 23:00:04 +0000
+References: <179836415049.27068.6011191152364476713@gmail.com>
+In-Reply-To: <179836415049.27068.6011191152364476713@gmail.com>
+To: =?utf-8?b?5LiB5rOw5qOLIDx5aW5zaGliYWkxMTRAZ21haWwuY29tPg==?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
+Cc: 3chas3@gmail.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ linux-atm-general@lists.sourceforge.net, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org,
+ syzbot+3e1326ade397154a22f2@syzkaller.appspotmail.com
 
-When a module is loaded while function tracing is active, ftrace saves
-the names of the module's init functions so that /proc/kallsyms can
-still show them after the init memory is freed.
+Hello:
 
-ftrace_mod_get_kallsym() finds entry N of a module's list by skipping
-entries while "symnum > 1". Index 0 and index 1 both return the first
-entry, and every later index returns the entry before the one asked for.
-So /proc/kallsyms shows one init function twice and never shows the last
-one. With a test module that has four __init functions next to its
-module_init() function:
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-  ffffffffc0803010 T initfns_four.isra.0	[initfns]
-  ffffffffc0803010 T initfns_four.isra.0	[initfns]
-  ffffffffc08030d0 T initfns_init	[initfns]
-  ffffffffc0803040 T initfns_three.isra.0	[initfns]
-  ffffffffc08030a0 T initfns_one.isra.0	[initfns]
+On Sun, 27 Dec 2026 17:35:50 +0800 you wrote:
+> __alloc_atm_dev() stores the caller-provided type pointer directly into
+> dev->type without copying it. However, usbatm_atm_init() passes
+> instance->driver_name, which is embedded inside the heap-allocated
+> struct usbatm_data.
+> 
+> When instance->driver->atm_start() fails, usbatm_atm_init() calls
+> atm_dev_deregister() and returns an error. If a concurrent
+> atm_dev_ioctl() caller already obtained a reference via
+> atm_dev_lookup(), atm_dev_deregister() drops only the registration
+> reference and returns while struct atm_dev is still alive.
+> usbatm_usb_probe() then frees instance, leaving dev->type dangling.
+> A subsequent ATM_GETTYPE ioctl reads the freed buffer in strlen(),
+> triggering a KASAN slab-use-after-free.
+> 
+> [...]
 
-initfns_two() is missing.
+Here is the summary with links:
+  - [net] atm: copy device type name in __alloc_atm_dev()
+    https://git.kernel.org/netdev/net/c/73b746b4fce5
 
-Skip entries while symnum is not zero.
-
-save_ftrace_mod_rec() also increments num_funcs before it adds the entry
-to the list, so a concurrent reader can ask for an entry that is counted
-but not there yet and hit the WARN_ON(). With the index fixed, that would
-apply to every new entry. Add the entry first and then update the count
-with smp_store_release().
-
-Fixes: 6171a0310a06 ("ftrace/kallsyms: Have /proc/kallsyms show saved mod init functions")
-Signed-off-by: Jay Wang <wanjay@amazon.com>
----
- kernel/trace/ftrace.c | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
-
-diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
-index f0682d21c81a..3ace06cd7629 100644
---- a/kernel/trace/ftrace.c
-+++ b/kernel/trace/ftrace.c
-@@ -8285,9 +8285,13 @@ static void save_ftrace_mod_rec(struct ftrace_mod_map *mod_map,
- 	mod_func->ip = rec->ip - offset;
- 	mod_func->size = symsize;
- 
--	mod_map->num_funcs++;
--
- 	list_add_rcu(&mod_func->list, &mod_map->funcs);
-+
-+	/*
-+	 * Count the entry only after it is on the list. The acquire in
-+	 * ftrace_mod_get_kallsym() pairs with this.
-+	 */
-+	smp_store_release(&mod_map->num_funcs, mod_map->num_funcs + 1);
- }
- 
- static struct ftrace_mod_map *
-@@ -8373,18 +8377,21 @@ int ftrace_mod_get_kallsym(unsigned int symnum, unsigned long *value,
- {
- 	struct ftrace_mod_map *mod_map;
- 	struct ftrace_mod_func *mod_func;
-+	unsigned int num_funcs;
- 	int ret;
- 
- 	preempt_disable();
- 	list_for_each_entry_rcu(mod_map, &ftrace_mod_maps, list) {
- 
--		if (symnum >= mod_map->num_funcs) {
--			symnum -= mod_map->num_funcs;
-+		/* The list holds at least this many entries. */
-+		num_funcs = smp_load_acquire(&mod_map->num_funcs);
-+		if (symnum >= num_funcs) {
-+			symnum -= num_funcs;
- 			continue;
- 		}
- 
- 		list_for_each_entry_rcu(mod_func, &mod_map->funcs, list) {
--			if (symnum > 1) {
-+			if (symnum) {
- 				symnum--;
- 				continue;
- 			}
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+You are awesome, thank you!
 -- 
-2.47.3
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
