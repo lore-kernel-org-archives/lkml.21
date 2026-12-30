@@ -1,64 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.68.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798634852;
-	b=Iv5LeB6f8ATmiil/BLSAHbLaN3nDIHZsKJx4ubFh0GqsMpPB5ek3qK+Vp7EjsyhxtC4/
-	 /PJAeqmfLH5nkrVX6CHw8REnuo0CGWRCO6iheK3FfhPRxVAhqmzZFUj/ZBxkrgcN39/y1
-	 6oIh94lwXtSnMPjhyl/ie1nmJARnL8+sSDwSlCnCF7b/tabmG6YzzoQN+oDutXcM/CdPR
-	 R7qS2Hc75iYDx4a8OCEnRhvve2n2AofbfQdIJ5zaBm87PnENoT+CLZ0corVrA6q1GutD0
-	 RDvCZ3ZCXPMVfsDVzEqgONAl51hGXy/4K94BNoZrYyWb+6+ryrfGKJWcYnA+zixn82g==
+	t=1798634876;
+	b=k1OaLlA0RxDKlN9eiwp/mGK0MJ9harvR2w2V9xEYqxDt7ru7eOQgYbmAm2RHyyVAUkFm
+	 00N5d0w4i/cF09hdD22b28bAQwUqorQ48d++Bm3GpecNmfCtr3AkPjqFg18MgUZeGVDHw
+	 xqo+pY3JiH+Wbi4nH6SP2u/v7DE7Jnkv9AdCLA+No2uYCs6zkJFDV3pFfh8Ug2pLLoUb9
+	 tTCmKKOzmL3ZSHr8SGlEPoolYtovtm7lHhYjmivVUEx5W/5k7lm5dvdVFdq7/wM2N9T3f
+	 uw5A9I8xk7dVzxCkt9mwr1Chi8MrQVGI1LUQ6PUNzSr14HvR7EG16ho9FqnvwwjiKfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798634852;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Info-Out:X-JNJ;
-	bh=srCawVnXQuGgPKwAbbrMk7oYI/DQ9bg5DSLRQAwAkOA=;
-	b=BdYnsqF180tv6L/b+CbUNi9wAN8l5823FViBoQVUoja3CK1Qe+PYY2g0W+IxBFFldqNl
-	 ip8VqLBAZ446bTLvUEKIksMHbjiRLH70ObPtdt+UgCfmsLFjqJtUKNf6a5ojfOgU1vCT7
-	 oZItufzSn7DrYXAB9iUkzMKtGo5BxKes0anqDSEByT9WN0/WhMR050jGoprHBOt/TJN75
-	 O3GbFQ517NwWtABaoNYA9f1temse1NJMT4wkdA9tySaa+8egG139kOWnBKRJ/e7BaOsSr
-	 teHEdmG+MssnmxIACr9MGA9RXrrmuMLhcEoHVa/Rlc5mr2lxxcdhxUDX863JqyPuZBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798634876;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KxYk+hHtsCkmQkMyqvBRgDmNyWSYh4/VwGO58SjuY20=;
+	b=qyex9ipQ967padKNzYWO5GGlyq/rEplcuJH53QYekJq1LKJZqVOw5s5z2ngTiFLuai6+
+	 eKci5BzSe9E2Rra8eIVnm+JTc5gtvFvD6/GzNpEBzoHRg32i1PSbnxr/mcD3FuRk/cCOq
+	 /NmgTaLjjOnAgnhev20JFscBo+NuPhTGNQS6tybpybns7a7O5qnUWVnK5b+EeFKzhNjqi
+	 9XgbsM03OZqEeYdJgPP36bYEGIrsRvlluyFmDgKEuvi2kyShlbdf0nhPvagevKuqHizyH
+	 pZxnhPDflU0SU+0zpbt6Ydm7xsM8CwRW+5CXpkkguNN/OZBStIVXzdfX6AKBJUJbLMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ciderboi.xyz;
-	spf=pass smtp.mailfrom=ciderboi.xyz;
-	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=hGN7MAZ8;
-	arc=none smtp.remote-ip=57.103.68.83
-Received: from outbound.mr.icloud.com (mr-2001d-snip4-11.eps.apple.com [57.103.68.83])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BJJDZ5QK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC75E606A686
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 12:47:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC75E606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ciderboi.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ciderboi.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61B48606A31F;
+	Wed, 30 Dec 2026 12:47:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=hGN7MAZ8
-Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-2a-10-percent-1 (Postfix) with ESMTPS id 9CB2C18003C2;
-	Wed, 30 Dec 2026 12:47:29 +0000 (UTC)
-X-ICL-RepId: 01a2c6fd-c521-74bf-9cf5-296041e5e279
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798634851; x=1830170851; bh=srCawVnXQuGgPKwAbbrMk7oYI/DQ9bg5DSLRQAwAkOA=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=hGN7MAZ8QtdTMax2JR3xDQbqcrayDCQmE6iCbNKvlvGtV8p/hpZKNqC+HzgkskndV0HEU0s06Lf4nkCYx1oLKHQVe+IcHUwJhgVQF7iOnSqa6X0uz3I23AlXFrP1tEczYODN0oJQh4XCHuNnJ0WaZpTVUCp1q7/AMmdAuJ0qepU541RhlSHlmQuixqxPty21BBVIwzmzlwGr9Ufelquqd5tMK/m82Q+HPOHJ1FTfvP4hEOyU4wixOWHX+RZ8/UtnVVU1F1fW1V1F7PCfgf7DcxHkprjudJFNsJW5O1P5wMojRM4vr5IWVlTJvPEcqMuSFT24POArxl1VVxRNUlo4rg==
-mail-alias-created-date: 1729973774170
-Received: from omnibook.tail82b8b.ts.net (unknown [17.156.200.36])
-	by p00-icloudmta-asmtp-us-west-2a-10-percent-1 (Postfix) with ESMTPSA id F2DBD1800240;
-	Wed, 30 Dec 2026 12:47:26 +0000 (UTC)
-From: Nitya Naman <me@ciderboi.xyz>
-To: Jorge Lopez <jorge.lopez2@hp.com>
-Cc: Muhammad Bilal <meatuni001@gmail.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/2] platform/x86: hp-bioscfg: Handle plain ACPI strings in BIOS packages
-Date: Wed, 30 Dec 2026 18:17:09 +0530
-Message-ID: <20261230124709.4511-3-me@ciderboi.xyz>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261230124709.4511-1-me@ciderboi.xyz>
-References: <b32ccb65-28a4-d497-f07a-a8bbfc00cd75@linux.intel.com>
- <20261230124709.4511-1-me@ciderboi.xyz>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BJJDZ5QK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B94551F000D9;
+	Wed, 30 Dec 2026 12:47:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798634875;
+	bh=KxYk+hHtsCkmQkMyqvBRgDmNyWSYh4/VwGO58SjuY20=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=BJJDZ5QKiS3K6Qgn0g3i7q4PIw5NZlOhwAOq+0PMznhuvK3FgtrKLLEDNbw+By5Es
+	 bhCbGwsOen32BVD1agFgeScDVN85/ezaHXexPrqnPou2HYpYmiPcdbSz/xukMBceQT
+	 UEegx/CIt2U8kp+LPb5dm7CJ6mKUHmuayz2ig+I8vQS/H/OsNRmPsxz3Dlajg2ohe4
+	 PiFOFYZZkbA/ezqojBP+VM2wf2+kr8VFnbWVUbh/XurUNXJKpGq935avm7uYVrSbNb
+	 oPZQwaIxo7K6tjwJQhXGx5XK0r92F7qLBYHZBAivuMPbcCI2EtskCNVsCug6b6OPeS
+	 aTOffX7bWUQuA==
+Date: Wed, 30 Dec 2026 12:47:44 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Lee Jones <lee@kernel.org>
+Cc: linux-kernel@vger.kernel.org, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Adrian Fluturel <fluturel.adrian@gmail.com>, Andy
+ Shevchenko <andy@kernel.org>, Archana Patni <archana.patni@intel.com>,
+ Carlos Song <carlos.song@nxp.com>, David Lechner <dlechner@baylibre.com>,
+ Frank Li <Frank.Li@nxp.com>, Jiri Kosina <jikos@kernel.org>,
+ linux-iio@vger.kernel.org, linux-input@vger.kernel.org, Sanjay Chitroda
+ <sanjayembeddedse@gmail.com>, Srinivas Pandruvada
+ <srinivas.pandruvada@linux.intel.com>, Ye Xiang <xiang.ye@intel.com>
+Subject: Re: [PATCH v3 0/3] iio: Fix I3C DMA buffer alignment and HID sensor
+ sample length checks
+Message-ID: <20261230124744.05c47e36@jic23-hlaptop>
+In-Reply-To: <20261216170556.2647145-1-lee@kernel.org>
+References: <20261216170556.2647145-1-lee@kernel.org>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,197 +66,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA0OCBTYWx0ZWRfX/+CARaSOSXO2
- s8Zizmhlaxi/ODaUw+v32r5DlK70+YAJah9XWF1KZLfkS+TaDU+kUO4RukL6UhRQqYMTDBfAvzJ
- rHLkdnLmveS9sEUkhcymUhMw1lCnGQA=
-X-Proofpoint-GUID: N-Itpo3I5Goi56fUrXdyYTS4tKcxbZeL
-X-Proofpoint-ORIG-GUID: N-Itpo3I5Goi56fUrXdyYTS4tKcxbZeL
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA0OCBTYWx0ZWRfX8YDrlKo5Nn/z
- jwk2L7xJvpMTvn1eFfTpAy6Zn5/szjlPmRwIAkc1GpyYnhtuYwuq8R9zJyW6QegPunBQ7ZynSSC
- hAgJDvftAqyMpOk9nutDbw9qNohAjcprrJB8He2KIucgDgYAkjBlrcNAn94QFrIkPyjjYNwOOau
- yw0C5oVOm9mp3jvlnF9Y5Q8zaoNFZNHdHnbOKvjJgVWziXgbItBvxH6GT+1VlvTFPYm8kFw09Cj
- vAjmLa/Z5XqOQ0n/XxpBYeduX7QTwYtzRD2AxcDIZaby/OgGgPr4p+lhd0rR/FtQUv1Llw+n8RD
- Aj1f+02WnGxAIoz1ObBC9/aTpQAC09gEY9OjLEhOniQX032E3/1oq/eg16Ym0s=
-X-Authority-Info-Out: v=2.4 cv=Q4hHcI2a c=1 sm=1 tr=0 ts=6b34fd62
- cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
- a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=MKtGQD3n3ToA:10 a=1oJP67jkp3AA:10
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=kibvr5HLtuNvmma_iept:22
- a=umCF9qffkTw3Y9rqVfUS:22 a=SUtkaYZUAAAA:8 a=hSEXtImnzZY_KXT9Bq4A:9
- a=h1_--Z1uHpqHRtDfDhuu:22
-X-JNJ: AAAAAAABwGi140vnGYjLWuLIr+UJSsJg9aIZdgqQsBiJNRGGnsHOyDrQ+4ygux9k8ssGGE
- bhIvmKP6Y6q7w9Xg2Gheagi/bgXKflz8rcsd9mNXDDGIfbfr1cJLjsSlnHfagJH6fljSD3
- JfhZBfvukUdLua5c7XDiTqakDE76qtiS2qBRVowdxyuUUl9GFGnfCvkZvyhgxu5dXaHqgD
- TKtvfrbhaUPA+tOxCSPI0TuEI1eOGxfArwjVLtyEe0X5Tl7gRa4/V+Fl+HIR8+NwWRvLqk
- VHHranKlv3vCo8PBcdj0oAQB4ZN6A28t5dhAceaUwhHCd1TBF5JNWz7SMmfZS34WiRowB0
- Bf3RuU+S/bW0F555jRNQglquotzV+JoAbOkVgqHP0yMMdK3KcdUgwKvmA6oJVQLAwKm0g2
- nNdJPHcwXsgd2e5UHddumyLTwTLj+QcrrW2y2WGZ7Fa+oyv+dypYwpeC3g6AZqeeRnQzk4
- KTuweI/4oppOz6lKDbuDEXu0Aoyhb83pckM7KPtRNV0hs44cnWkfYJxrzmPSphbmpZhSS8
- V2cxqBtG1iGykr9h2DSOcgKD/+wIPXiBpvZ4K8AOL1vHt+Hm4yoKpN8nXwgbNft+nK2I45
- FATHC4NIG5QrRs52nPrCvnMvKOID01OJtwlGnHCDm/5zX4hesZ3MHZmPgdn2ZR/oclXhW5
- O5ydKu6MmhrMGslk1u354XQvQO4oNLj+2lgok1mPQC1Q5luhfTvFAsw70LdqgO5OpLpeDz
- qFnl9s16nRfv8kG+4+tvGzUznawNZ71vtaAx7pNh9hCOckWesnKIR2X6VBRxw+7MFSKWNa
- qr3xJ47VWDVDNgjaKQ==
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-HP firmware packages mix two ACPI string encodings. Values produced by
-ACPI buffer-to-string conversion are space-separated "0xNN" tokens, but
-package literals and values produced by ACPI ToString() are plain ACPI
-strings:
+On Wed, 16 Dec 2026 17:05:33 +0000
+Lee Jones <lee@kernel.org> wrote:
 
-  - enumeration paths and common prerequisites are plain strings;
-  - string attributes use ToString() for names and values;
-  - password attribute names are plain strings.
+> These issues were reported by Sashiko.
+>=20
+> This v3 updates the three remaining patches from IIO batch 2 following
+> review feedback from Andy Shevchenko and Acked-by tags from Srinivas
+> Pandruvada.
+Ah I missed this.  Dropped v2 and applied this.
 
-The driver unconditionally passes package strings through
-hp_convert_hexstr_to_str(), so plain strings fail to decode. For
-enumeration packages this aborts before current_value and possible_values
-are populated; for string and password packages the attribute itself is
-skipped.
+Thanks,
 
-Keep hp_convert_hexstr_to_str() strict for hex-token fields and add
-hp_copy_acpi_string() for plain fields. Select the parser by package
-element context instead of guessing the format from the string contents:
-string/password attribute names, string package strings, enumeration
-paths and common prerequisites use the plain-string helper; the other
-fields retain hex-token decoding.
+Jonathan
 
-Tested on HP OmniBook X Flip 14-fm0 (8D9F, BIOS F.30): 32 enumeration
-attributes and 21 string attributes enumerate; Battery Health Manager
-reads and writes, and the Setup Password authentication object is
-created.
-
-Signed-off-by: Nitya Naman <me@ciderboi.xyz>
----
- drivers/platform/x86/hp/hp-bioscfg/bioscfg.c  | 48 ++++++++++++++++---
- drivers/platform/x86/hp/hp-bioscfg/bioscfg.h  |  1 +
- .../x86/hp/hp-bioscfg/enum-attributes.c       | 11 ++++-
- .../x86/hp/hp-bioscfg/string-attributes.c     |  6 +--
- 4 files changed, 56 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-index b945e14..d53ef83 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-@@ -399,6 +399,37 @@ static int hp_alloc_attributes_data(int attr_type)
- 	}
- }
- 
-+/**
-+ * hp_copy_acpi_string() - Copy a plain ACPI string
-+ *
-+ * @input: ACPI string contents
-+ * @input_len: Length of @input
-+ * @str: Allocated copy of @input
-+ * @len: Length of @str
-+ *
-+ * Some HP BIOS packages contain plain ACPI strings where other fields use
-+ * space-separated "0xNN" tokens produced by ACPI buffer-to-string
-+ * conversion. Copy such strings without interpreting their contents.
-+ */
-+int hp_copy_acpi_string(const char *input, u32 input_len, char **str, int *len)
-+{
-+	char *new_str;
-+
-+	if (!input || !str || !len)
-+		return -EINVAL;
-+
-+	*str = NULL;
-+	*len = 0;
-+
-+	new_str = kmemdup_nul(input, input_len, GFP_KERNEL);
-+	if (!new_str)
-+		return -ENOMEM;
-+
-+	*str = new_str;
-+	*len = input_len;
-+	return 0;
-+}
-+
- int hp_convert_hexstr_to_str(const char *input, u32 input_len, char **str, int *len)
- {
- 	int ret = 0;
-@@ -531,9 +562,9 @@ int hp_get_common_data_from_package(union acpi_object *obj, int obj_count,
- 				return -EINVAL;
- 			}
- 
--			if (hp_convert_hexstr_to_str(obj[*elem + reqs].string.pointer,
--						     obj[*elem + reqs].string.length,
--						     str_value, &value_len))
-+			if (hp_copy_acpi_string(obj[*elem + reqs].string.pointer,
-+						obj[*elem + reqs].string.length,
-+						str_value, &value_len))
- 				continue;
- 
- 			strscpy(common->prerequisites[reqs], *str_value);
-@@ -759,9 +790,14 @@ static int hp_init_bios_package_attribute(enum hp_wmi_data_type attr_type,
- 		temp_kset = bioscfg_drv.main_dir_kset;
- 
- 	/* convert attribute name to string */
--	ret = hp_convert_hexstr_to_str(elements[NAME].string.pointer,
--				       elements[NAME].string.length,
--				       &str_value, &str_len);
-+	if (attr_type == HPWMI_STRING_TYPE || attr_type == HPWMI_PASSWORD_TYPE)
-+		ret = hp_copy_acpi_string(elements[NAME].string.pointer,
-+					  elements[NAME].string.length,
-+					  &str_value, &str_len);
-+	else
-+		ret = hp_convert_hexstr_to_str(elements[NAME].string.pointer,
-+					       elements[NAME].string.length,
-+					       &str_value, &str_len);
- 
- 	if (ret) {
- 		pr_debug("Failed to populate integer package data. Error [0%0x]\n",
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
-index 8a3e21c..a8ba4ff 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
-+++ b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
-@@ -486,6 +486,7 @@ size_t hp_calculate_security_buffer(const char *authentication);
- void *hp_ascii_to_utf16_unicode(u16 *p, const u8 *str);
- int hp_get_integer_from_buffer(u8 **buffer, u32 *buffer_size, u32 *integer);
- int hp_get_string_from_buffer(u8 **buffer, u32 *buffer_size, char *dst, u32 dst_size);
-+int hp_copy_acpi_string(const char *input, u32 input_len, char **str, int *len);
- int hp_convert_hexstr_to_str(const char *input, u32 input_len, char **str, int *len);
- int hp_encode_outsize_for_pvsz(int outsize);
- int hp_enforce_single_line_input(char *buf, size_t count);
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c
-index ac944c1..e78fc74 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c
-@@ -144,7 +144,16 @@ static int hp_populate_enumeration_elements_from_package(union acpi_object *enum
- 
- 		switch (enum_obj[elem].type) {
- 		case ACPI_TYPE_STRING:
--			if (PREREQUISITES != elem && ENUM_POSSIBLE_VALUES != elem) {
-+			if (elem == PATH) {
-+				ret = hp_copy_acpi_string(enum_obj[elem].string.pointer,
-+							  enum_obj[elem].string.length,
-+							  &str_value, &value_len);
-+				if (ret) {
-+					kfree(str_value);
-+					str_value = NULL;
-+					continue;
-+				}
-+			} else if (PREREQUISITES != elem && ENUM_POSSIBLE_VALUES != elem) {
- 				ret = hp_convert_hexstr_to_str(enum_obj[elem].string.pointer,
- 							       enum_obj[elem].string.length,
- 							       &str_value, &value_len);
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
-index c433b67..053ce9f 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
-@@ -154,9 +154,9 @@ static int hp_populate_string_elements_from_package(union acpi_object *string_ob
- 		switch (string_obj[elem].type) {
- 		case ACPI_TYPE_STRING:
- 			if (elem != PREREQUISITES) {
--				ret = hp_convert_hexstr_to_str(string_obj[elem].string.pointer,
--							       string_obj[elem].string.length,
--							       &str_value, &value_len);
-+				ret = hp_copy_acpi_string(string_obj[elem].string.pointer,
-+							  string_obj[elem].string.length,
-+							  &str_value, &value_len);
- 
- 				if (ret)
- 					continue;
--- 
-2.56.1
+>=20
+> v2 =3D> v3:
+>  - Rebase onto latest linux-next
+>  - mmc5633 (patch 1): use guard(mutex) scoped to case IIO_CHAN_INFO_RAW
+>    per Andy Shevchenko
+>  - hid-sensor-gyro-3d (patch 2): fold Acked-by from Srinivas Pandruvada
+>  - hid-sensor-press (patch 3): add missing Fixes tag for the timestamp
+>    channel commit and fold Acked-by from Srinivas Pandruvada
+>=20
+> v1 =3D> v2:
+>  - Rebase onto latest linux-next
+>  - Drop already-applied patches (hx9023s, ad74413r, mcp4821, mcp3911),
+>    confirmed false positive (kxcjk-1013), and patches awaiting driver
+>    owners (scmi, hid-sensor-rotation, hid-sensor-accel-3d)
+>  - mmc5633: place __aligned(IIO_DMA_MINALIGN) only on the first DMA
+>    buffer at the end of struct mmc5633_data per Nuno Sa
+>  - hid-sensor-gyro-3d, hid-sensor-press: handle 4-byte samples via an
+>    explicit case 4: with default: return -EINVAL, and require
+>    raw_len =3D=3D sizeof(s64) for timestamps per Jonathan Cameron
+>  - hid-sensor-gyro-3d: add Fixes tag for the timestamp channel commit
+>=20
+> Cc: "Nuno S=C3=A1" <nuno.sa@analog.com>
+> Cc: Adrian Fluturel <fluturel.adrian@gmail.com>
+> Cc: Andy Shevchenko <andy@kernel.org>
+> Cc: Archana Patni <archana.patni@intel.com>
+> Cc: Carlos Song <carlos.song@nxp.com>
+> Cc: David Lechner <dlechner@baylibre.com>
+> Cc: Frank Li <Frank.Li@nxp.com>
+> Cc: Jiri Kosina <jikos@kernel.org>
+> Cc: Jonathan Cameron <jic23@kernel.org>
+> Cc: linux-iio@vger.kernel.org
+> Cc: linux-input@vger.kernel.org
+> Cc: Sanjay Chitroda <sanjayembeddedse@gmail.com>
+> Cc: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+> Cc: Ye Xiang <xiang.ye@intel.com>
+>=20
+> Lee Jones (3):
+>   iio: magnetometer: mmc5633: Use DMA-safe buffers for I3C transfers
+>   iio: gyro: hid-sensor-gyro-3d: Validate raw_len before reading samples
+>   iio: pressure: hid-sensor-press: Validate raw_len before reading
+>     samples
+>=20
+>  drivers/iio/gyro/hid-sensor-gyro-3d.c   | 29 ++++++++++++++---
+>  drivers/iio/magnetometer/mmc5633.c      | 42 ++++++++++++++-----------
+>  drivers/iio/pressure/hid-sensor-press.c | 20 ++++++++++--
+>  3 files changed, 66 insertions(+), 25 deletions(-)
+>=20
 
