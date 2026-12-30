@@ -1,61 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798635630;
-	b=hMxsYIfpb/2LkRpiHtW5+EkrYACj/dBcWJsJg+LJ+byTJCuP3VgnV7YbvV337HLAuRgy
-	 T0VFi5rXH6c6WjUaYtDynctp2triVfSFZZdcgo3i9fGBf0barPOg4zlBeAoOX3tk3w44Y
-	 6YgvLeptRb4DKK/VVu0WyUg/ge2IGJH+gIsofyawu0BtyBOivh0NVr08eOdAohLdpGXE5
-	 5CmqBqmEtwboYed5Jp3BxB0s3WvJhFyhmbUt2s7bDg7I4wxwNUsI8iiBK0zS3ix7hng8Y
-	 Z/GN8spWOGpDu2amLh0MB6FBXzCJnS+fIIsvhUu+BDqUDv59dT17ytwVFNcRS+fVJug==
+	t=1798635632;
+	b=kkHTI3qDZAf0eYva7ydUwxtwgekW8QP94v626s92klYCJpfhCEhDBg25U2dL8lcJQDi+
+	 RSfaFfqlftpWFsZBFN/cLjYMY4YPdVdDJQmu/53QxIvf5wgLvoFT5l83XdjusWEtjLEUb
+	 1lmMox4JbtVEsvmenHRm3Z+x+Pnx9+qVKeVThdm1+aZpgTpjB4ILS0w1joQWNM6/CI4pr
+	 tlr2NLZ38hbwvd3BSLyvER+ajz73/Vo1t08YVI1hkxqRJbNmdQqsYleny2HVUwTqodafv
+	 8nXMsGL+P4ygZ9VelRGilX2+rR+GRiGXs4Brxm0G11UbdDq7RMAlJ8w/Qw7e4YxPUmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798635630;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=Y3qmguBbPRoonbUct+F8NoacDmsrdFlzl5CILxd30uo=;
-	b=nY+pu4fPoCFhowfR9Kn29ff58OxFfLP2GfARO7b2zo5/5/26R5dA55FsTrAe/vR1tOuv
-	 f7PHAk0VEb+TgLXz5XVfXFlAs9KQs8mODG5ChNHt992isp9VhGPJ3CTnLI415k/8Gvyyz
-	 BO8nU99RBYVCJxjV9JKdPSmPXNPWV4bY7nU5cPcCeKC8WHA09I+wXJCSwM0guRWESCUfh
-	 fw6JC23JpjAuDkD5LpBhd6++RCoUTJ994XJfF1f1wS6HcP6Vos1c09vHDQeypg4/1v08c
-	 fkMVkh34mUSh5mjwmIhzE+De7aGefSnMNhDFrX8SJHjhXC3KUy1BzJ+VxvZNGypU0mA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635632;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JOiXGqPdgn3zZBPVCiKTcGlPCIxdNAoc+01utchcLYY=;
+	b=cHmRaYG8Cg6PJWU6+QP/hf4Mrf/pETP2YXRQ3ogUKqN01z8aSZGq+403eq56lFXdGq7D
+	 DN+OFmVVP3lJapLPwiEoi4n8CZ0ZxCOzCykYVp59QpQm+dibe/XAWjr1gvligfNiI0Xww
+	 itHsvRZWGwSo3xMVnMAAfOMFmDEITlDrO4jT8DF86w/14tDI3Ov4MS36Nvhh/AQwZjw+9
+	 Hx7hkbAJM2wI5Xf5wZiCEmtEfRAn1svuQBcj915gHV+O+mLMhg//lkkogiOTwAIo/tgGZ
+	 AeYCFaX6cfj+LMaZRL9OdgcS3aWwMfGYCRahRvsAnlHiLlKra1Cb4vgdIxwetgWBbsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=TM2kFrsY;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=baKoNllX;
+	arc=none smtp.remote-ip=209.85.167.173
+Received: from mail-oi1-f173.google.com (mail-oi1-f173.google.com [209.85.167.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 658B1606A686;
-	Wed, 30 Dec 2026 13:00:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 658B1606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2C35606A685
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 13:00:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2C35606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=TM2kFrsY
-Received: from lgs.. (unknown [101.76.242.43])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 72c05cc08;
-	Wed, 30 Dec 2026 21:00:20 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: andersson@kernel.org,
-	sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	ansuelsmth@gmail.com,
-	quic_srichara@quicinc.com
-Cc: abel.vesa@oss.qualcomm.com,
-	konrad.dybcio@oss.qualcomm.com,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=baKoNllX
+Received: by mail-oi1-f173.google.com with SMTP id 5614622812f47-59866350c72so173486b6e.0
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 05:00:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798635631; x=1799240431; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JOiXGqPdgn3zZBPVCiKTcGlPCIxdNAoc+01utchcLYY=;
+        b=baKoNllX99ZqBBNevTVC3e+PwdXtTlx9xhAicWyXZd48tlCTLPD02bvye5LrrwIMMY
+         RnGsS6H6jLzlQtzjjWtUF1JjIFH1MongmdSF/+ayN9y/HwOTEJA67nj45OAM2URoJoKE
+         W+UTa8OhKzHzdqFYjrZO/7BjAarMIZIiZRh/ssGjjGuOOsF62Q7wqzMyUMx9EljnQYCm
+         Ht4fQHZ4uf9pv3WLzrgzAWb5GLJolkvhcQ8TNcXvSmhnR2mq4wF0wQ7ihmkt/oBWofp+
+         yGO4mxtRvIuuU4XZeNvY1vdZyNY0hOxJTeqrcwKZZ/jR8/0pkDjnG0EKm1vUbHTT2prD
+         I9hw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798635631; x=1799240431;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JOiXGqPdgn3zZBPVCiKTcGlPCIxdNAoc+01utchcLYY=;
+        b=DCFNe87r5YXqSIpRgQyxjpS2m8xD8nk/KFOp6u1AOdatb2a0PfWUxzrRVZZigCD9vs
+         otMgdoRmsNIUJCtY/Bjnk6M5YrbdimFpvuanNo1OOlkHcdmCgiIy1MigcN8UYyQLAN0e
+         k0jxeep2+EjkjqAnZIcBZBGZ+9QXWxcqU6SXQ54Z99MGLS4QH8Ca40rHCURLru7rgp4F
+         EM0uqOHX4pX8DCKfDoFYWCfxuBHHdk/pIdcLUtCBsv2d8nmdYmLXXWYz+mlYoMXZzwHK
+         U3KvvKZP+TlBJEr5NKWwaF/1MRRmj3b3cqcQI0JPlaf9FPCFz/hcdIKjVFeUmOp1SR9a
+         Saxg==
+X-Forwarded-Encrypted: i=1; AL+hErHbqO6ol6AymBhxg9LH64OMNRsI47zuF61iuN5QrPhVRH9ziaT0xtDWyeZR13mZ5ms06kx9zgXIz3GsZME=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEpywPgeSVP3eFjvgNSopLBhv4ibZq25rbDNhfQZ56tSkaPG2y3
+	GqFQj2d0hlFyB+5FCO8Wi7+TW4zsLKdhJwnOUYPCLdNc/XtCnqtqZ0qR
+X-Gm-Gg: AZFdTZdIHzyTLs9TnrwD59/R75niOv4GLwzcpUx9D481eSOnm7FbI2hVH4pNVIiNlir
+	B5FZPDzXaiNbUjqRwjRZ7/SJN9iuwFhBzsTi2MqdrABUL25KU5uy/tOYBLZr8RlcYfom9v/f0PD
+	olVWXdCOkIwVAT6S/9QY6/2W+/jaEYNHDuIZ+lPclp23wEQq+12K2n9LBDhdLJlUFSh8Fb37Mzr
+	NLYThzLJi5L9T1WWEGISIwCKuANxXrLVG/+1jcKdIyHb6Ba7OKEShKhLGljX6AT+YAQ64HQgNOq
+	73eTp94sLggUar+leouvC0fFwtv4vWjZMsXImsObhRanLnd8T53n2R/y4IUMpbXKQBrhL/MDmcw
+	66PPOXBHbZPR4yN1awnNsnbzH9DLUfgucHwUQO0Ulocoqeo4ei7+HuglR6aAF5TL9jkDL58Qc1u
+	CpDiDjNF+x8qfV2oDZcpI9/5/mDJdcvhwuPxFTdh0EyvPMgrR5ldUZR9QWhjt20RbAJ2VQjp2bd
+	6bM9zscna5dmixpGgsYIeN7zdTGSRha4kR+pYnjfhA28fTeRo96OU+gPFAfOui93XrjJVjNmzxf
+	lm+3V9Rg98qt3NU4aGjU4BgY0nglyqaz6m5r3nuMT+oLSE/dZ4fqE5yOKxr2RijFv7UPV57ReHe
+	Yssbr64gHgaqCbGipQfspstJl6p1U+kKgd1DI4lo=
+X-Received: by 2002:a05:6808:14c5:b0:4f4:e6eb:1283 with SMTP id 5614622812f47-589a396c8demr16026685b6e.28.1798635630375;
+        Wed, 30 Dec 2026 05:00:30 -0800 (PST)
+Received: from archlinux.lan ([136.34.156.120])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-587ffecfdc8sm20389228b6e.16.2026.12.30.05.00.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 05:00:28 -0800 (PST)
+From: Danish Khateeb <danishkhateeb03@gmail.com>
+To: Paul Moore <paul@paul-moore.com>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	John Johansen <john.johansen@canonical.com>,
+	Georgia Garcia <georgia.garcia@canonical.com>
+Cc: =?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Christian Brauner <brauner@kernel.org>,
+	Serge Hallyn <serge@hallyn.com>,
+	Bradley Morgan <bradley.morgan@linux.dev>,
+	"Dr. David Alan Gilbert" <linux@treblig.org>,
+	Adam Williamson <adamwill@fedoraproject.org>,
+	selinux@vger.kernel.org,
+	apparmor@lists.ubuntu.com,
+	linux-security-module@vger.kernel.org,
+	regressions@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	dinghao.liu@sdu.edu.cn,
-	guoshanqing@sdu.edu.cn
-Subject: [PATCH v3 2/2] clk: qcom: krait-cc: Remove the OF clock provider on unbind
-Date: Wed, 30 Dec 2026 21:00:07 +0800
-Message-ID: <20261230130007.1743351-3-liguangshuo@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261230130007.1743351-1-liguangshuo@mail.sdu.edu.cn>
-References: <20261230130007.1743351-1-liguangshuo@mail.sdu.edu.cn>
+	Danish Khateeb <danishkhateeb03@gmail.com>
+Subject: [PATCH v2 1/2] selinux: don't check setfcap when creating a nested user namespace
+Date: Wed, 30 Dec 2026 07:00:24 -0600
+Message-ID: <20261230130025.11225-1-danishkhateeb03@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,132 +110,88 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2c7098a0a03a1kunme1c32dc99e82f
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHUhPVkMeQ0lOSE9NHUxIGVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9JVU9IWVdZFhoPEhUdFFlBWU9LSFVKS0hKTE
-	xJVUpLS1VKQktLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=TM2kFrsY70zf+xvfUZxS21SWa8dhygr+fWlpUCWtiIglwkuHdc5e1UtqIhKZ7vTd3SvJ+tpP0IaHNg9YNyPMisxLOf2BvgVdyAh2zurufrZGIv1eUN6KtuVQDvNPk/rHNO5CIWU3+R/wuoUzWkPyxBzp+Fsiu+GMJv3NKxSP7o4=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=Y3qmguBbPRoonbUct+F8NoacDmsrdFlzl5CILxd30uo=;
-	h=date:mime-version:subject:message-id:from;
 
-krait_cc_probe() allocates its lookup array with devm_kzalloc_objs(),
-but registers the OF clock provider via of_clk_add_provider() without
-removing it on unbind. Unbinding the driver frees the lookup array while
-leaving the OF clock provider registered with a dangling data pointer.
+Since commit 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP
+snapshot for mapping uid 0"), creating a user namespace asks the LSMs for
+CAP_SETFCAP, and if they deny it, the namespace can't map uid 0.
 
-Store the struct clk_hw pointers returned by krait_add_clks() directly
-in the lookup array, use their struct clk handles locally for initial
-enable and rate setup during probe, and register the provider with
-devm_of_clk_add_hw_provider() so it is removed before devres frees the
-array.
+Existing policies never had to allow that.  In Fedora, xdm_t can create
+user namespaces and has cap_userns { sys_admin }, but not setfcap, so
+bubblewrap fails there:
 
-Fixes: bb5c4a85051e ("clk: qcom: Add Krait clock controller driver")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+  bwrap: setting up uid map: Operation not permitted
+
+"bwrap --dev" maps the user to uid 0 in one namespace, and then maps that
+uid 0 back to the user in a second one.  It has all capabilities in the
+first one, so this used to work.  GTK loads images in such a sandbox, so
+lightdm-gtk-greeter aborts and there is no login screen.  The check isn't
+audited, so nothing is logged either.
+
+Only skip it if the parent isn't the initial user namespace, so that root
+without setfcap still can't map uid 0.
+
+Fixes: 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP snapshot for mapping uid 0")
+Reported-by: "Dr. David Alan Gilbert" <linux@treblig.org>
+Closes: https://lore.kernel.org/all/ayr3aPtaYJyujvp4@gallifrey/
+Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
 ---
-Changes in v3:
-  - Store struct clk_hw * directly in the lookup array and dereference
-    ->clk locally in krait_cc_probe() instead of calling __clk_get_hw()
-    in krait_of_get() (Christian Marangi).
 
- drivers/clk/qcom/krait-cc.c | 33 ++++++++++++++++-----------------
- 1 file changed, 16 insertions(+), 17 deletions(-)
+Notes:
+    v2:
+    - Only skip the check if the parent isn't init_user_ns. With v1, root in a
+      domain without setfcap could map uid 0 again, like before 2397c70f7645.
+      Found by Sashiko.
+    - I didn't add the Reviewed-by tags for v1, because the check has changed.
+    
+    v1: https://lore.kernel.org/all/20261225024254.88465-1-danishkhateeb03@gmail.com/
+    
+    Serge: I kept CAP_OPT_USERNS_CREATE, because SELinux needs it to tell this
+    check from a normal CAP_SETFCAP one. If you'd rather do it another way, I
+    can change it.
+    
+    Reverting 2397c70f7645 would fix this too, but then a task that Landlock
+    denies CAP_SETFCAP (new in 7.5) could still map uid 0. With this series
+    that is still refused.
+    
+    2397c70f7645 is marked for stable. If it gets backported, it needs this
+    series and 8db7265b44a2, which adds CAP_OPT_USERNS_CREATE.
+    
+    Tested in a VM with Fedora 45 (selinux-policy 45.23-1, enforcing) and
+    a79543c10b20, with KASAN and lockdep:
+    
+                                      before    v1      v2
+      lightdm login screen            missing   shown   shown
+      in xdm_t, as user lightdm:
+        bwrap --unshare-all --dev     EPERM     ok      ok
+        unshare -r unshare -r         EPERM     ok      ok
+      in xdm_t, as root:
+        unshare -r                    EPERM     ok      EPERM
+    
+    The namespaces setfcap_test selftest passes, and the results of Landlock's
+    cap_test are the same before and after.
+    
+    An LLM was used to help with this patch.
 
-diff --git a/drivers/clk/qcom/krait-cc.c b/drivers/clk/qcom/krait-cc.c
-index 37fe990ef6b8..1302534c67c8 100644
---- a/drivers/clk/qcom/krait-cc.c
-+++ b/drivers/clk/qcom/krait-cc.c
-@@ -323,10 +323,10 @@ static struct clk_hw *krait_add_clks(struct device *dev, int id, bool unique_aux
- 	return pri_mux;
- }
- 
--static struct clk *krait_of_get(struct of_phandle_args *clkspec, void *data)
-+static struct clk_hw *krait_of_get(struct of_phandle_args *clkspec, void *data)
+ security/selinux/hooks.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+index 54bec0ff7680..1b105d705fbc 100644
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -2261,6 +2261,10 @@ static int selinux_capset(struct cred *new, const struct cred *old,
+ static int selinux_capable(const struct cred *cred, struct user_namespace *ns,
+ 			   int cap, unsigned int opts)
  {
- 	unsigned int idx = clkspec->args[0];
--	struct clk **clks = data;
-+	struct clk_hw **clks = data;
- 
- 	if (idx >= clks_max) {
- 		pr_err("%s: invalid clock index %d\n", __func__, idx);
-@@ -348,8 +348,8 @@ static int krait_cc_probe(struct platform_device *pdev)
- 	struct device *dev = &pdev->dev;
- 	unsigned long cur_rate, aux_rate;
- 	int cpu;
--	struct clk_hw *mux, *l2_pri_mux;
--	struct clk *clk, **clks;
-+	struct clk_hw *mux, *l2_pri_mux, **clks;
-+	struct clk *clk;
- 	bool unique_aux = !!device_get_match_data(dev);
- 
- 	/* Rate is 1 because 0 causes problems for __clk_mux_determine_rate */
-@@ -373,13 +373,13 @@ static int krait_cc_probe(struct platform_device *pdev)
- 		mux = krait_add_clks(dev, cpu, unique_aux);
- 		if (IS_ERR(mux))
- 			return PTR_ERR(mux);
--		clks[cpu] = mux->clk;
-+		clks[cpu] = mux;
- 	}
- 
- 	l2_pri_mux = krait_add_clks(dev, -1, unique_aux);
- 	if (IS_ERR(l2_pri_mux))
- 		return PTR_ERR(l2_pri_mux);
--	clks[l2_mux] = l2_pri_mux->clk;
-+	clks[l2_mux] = l2_pri_mux;
- 
- 	/*
- 	 * We don't want the CPU or L2 clocks to be turned off at late init
-@@ -388,9 +388,10 @@ static int krait_cc_probe(struct platform_device *pdev)
- 	 * that the clocks have already been prepared and enabled by the time
- 	 * they take over.
- 	 */
-+	clk = l2_pri_mux->clk;
- 	for_each_online_cpu(cpu) {
--		clk_prepare_enable(clks[l2_mux]);
--		WARN(clk_prepare_enable(clks[cpu]),
-+		clk_prepare_enable(clk);
-+		WARN(clk_prepare_enable(clks[cpu]->clk),
- 		     "Unable to turn on CPU%d clock", cpu);
- 	}
- 
-@@ -405,18 +406,18 @@ static int krait_cc_probe(struct platform_device *pdev)
- 	 * two different rates to force a HFPLL reinit under all
- 	 * circumstances.
- 	 */
--	cur_rate = clk_get_rate(clks[l2_mux]);
-+	cur_rate = clk_get_rate(clk);
- 	aux_rate = 384000000;
- 	if (cur_rate < aux_rate) {
- 		pr_info("L2 @ Undefined rate. Forcing new rate.\n");
- 		cur_rate = aux_rate;
- 	}
--	clk_set_rate(clks[l2_mux], aux_rate);
--	clk_set_rate(clks[l2_mux], 2);
--	clk_set_rate(clks[l2_mux], cur_rate);
--	pr_info("L2 @ %lu KHz\n", clk_get_rate(clks[l2_mux]) / 1000);
-+	clk_set_rate(clk, aux_rate);
-+	clk_set_rate(clk, 2);
-+	clk_set_rate(clk, cur_rate);
-+	pr_info("L2 @ %lu KHz\n", clk_get_rate(clk) / 1000);
- 	for_each_possible_cpu(cpu) {
--		clk = clks[cpu];
-+		clk = clks[cpu]->clk;
- 		cur_rate = clk_get_rate(clk);
- 		if (cur_rate < aux_rate) {
- 			pr_info("CPU%d @ Undefined rate. Forcing new rate.\n", cpu);
-@@ -429,9 +430,7 @@ static int krait_cc_probe(struct platform_device *pdev)
- 		pr_info("CPU%d @ %lu KHz\n", cpu, clk_get_rate(clk) / 1000);
- 	}
- 
--	of_clk_add_provider(dev->of_node, krait_of_get, clks);
--
--	return 0;
-+	return devm_of_clk_add_hw_provider(dev, krait_of_get, clks);
++	/* Policies that allow creating user namespaces may lack setfcap. */
++	if ((opts & CAP_OPT_USERNS_CREATE) && ns != &init_user_ns)
++		return 0;
++
+ 	return cred_has_capability(cred, cap, opts, ns == &init_user_ns);
  }
  
- static struct platform_driver krait_cc_driver = {
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
-2.43.0
+2.56.1
 
