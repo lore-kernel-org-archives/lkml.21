@@ -1,89 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798622087;
-	b=3lViaFp90x+Jck9Ba3r3vF2pUt3dVnSre276I3i5NrA3P77oeVVlAR6DZCvp/4nMwHKl
-	 IWz819VHwo5tBEnRKphjEGf6DCXWKO0RKGRVnjyW2+xHBtHQPkhb/XLTXw+560PiDX730
-	 XZTa2XnJ035oiZ78Edu4LfcfsaMEmavymGRQ1LVepHPOgMDueVtdV3Ntxq+3i9FWZMdsN
-	 v+1J5UTmV5XzERDhBbou0X6KSn126+HViTqcR+trds49nrJsUmJaZFpx1x7zr3xc9Y3L8
-	 G+bPQVI3pEhgSe1lrO1G7BasH+eK1aMmwzAboTaAJmdafkWerUt9sSrlr9gkmWxy/rA==
+	t=1798622097;
+	b=cPKcC1iL16VSye1YkARxKC+9qYa6sn2sUjK1xOWXH+3EpJArR7iNfDApMNVCSOa+PyUo
+	 tXD7j2BlOdqOJXk+HnWlYr63oxv1xNGRVeh2kpmVmxupE5RI+eCVluCqORLx6woyRpo7p
+	 aA0keJsaIZs0frS+SGytoxeFwt5A7cxLc6vqZ4c94B3OZmyGl7s0UHU3ahpYavg9Dg/Bf
+	 jpxHdt6oXkpwpQScyeq74Uc01zGHeu9NbIeY7aNjcX2URgfSKdDueC0c8asMUnVDZWHZj
+	 QX1TequzAdMf0z3lyDdeNxw4Byo1RMPOY9Aq+cqKSOdaNRDH4JJf/1imPc/lCODOboA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798622087;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=xGI25kqfFFPO+mqfsuh8UP8VAtp8IxTM6YZlXKZCLYc=;
-	b=cQbI20g3AlYRvpBzjXU+Q6gv5i38sGVKYJkoxdMOJFwNVN2GL1HgPKNwPQmmohUcWb1l
-	 KunM4xDxISXmlQVFEzulfh7r/KiiU4BftO6vwBPQLR/ia4T99x9kGJ595Pkb8wCRXFW3T
-	 TVeUKoOCqZ55nveMRk9q3+893RSPwXWYZRqiAmuBA7kGdh0KoXV9WkCfKic+ypMsAzvPM
-	 g9kuesiw2ngJxTjo1BKPd+kiMgnJICdaX/AuN1CUdKQnzjSkLUxa1LVf3/RPRxhbsvWnb
-	 sOMlza85LktLpXErie1XptnIPehVeQfBPb4yU2wkGvuFAXlDllXlSI7wEMO2N6dcqwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798622097;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=R/1/WPxVDpBtCJ/YrebmwBsQVN7qJfyVqy2QSj/vPc0=;
+	b=X1bnWb6xT/kM4pprY7le/lZZj40WXbx0ClZzTehoGjmfHmu898G5N8q4BZPH/6iLMirP
+	 ar4lxMpZeY84B5RBXaqBO4RHsHq4o/zI3uxJdV0kiG28oTzOp0Hsvt9dsVRfB90T04g8a
+	 CJERUEO+CrXS/G0OpUTj5U0+RbkK89eFi7g8jKhM8q2Rqu106Z9XDvBXXPkEJWhmRW1fO
+	 ywRNjoRSvVsBRYaq5fy9lTmq5CoOiGLWIP7FxQBvpi1DA/lUodQvQZd2VDqPgn/OT6unN
+	 niOj7xQO5F67AQwS8LOCbXl++xwNCmPIzm2QIVUAm/5TZ9+IPv3z15EIvagVoij4+Tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qWu+vW7l;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YblsuTyS;
+	arc=none smtp.remote-ip=74.125.229.8
+Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B7C5606A31F;
-	Wed, 30 Dec 2026 09:14:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B7C5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51ACE606A682
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 09:14:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51ACE606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=qWu+vW7l
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU712XI1792610;
-	Wed, 30 Dec 2026 09:14:25 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=pp1; bh=xGI25kqfFFPO+mqfsuh8UP8VAtp8IxTM6YZlXKZCL
-	Yc=; b=qWu+vW7liK87Cl1xEE6IGzzWHWTFQWXQIqCxlltiuVlwzMWx2h/wi/MYa
-	PpPR7AZOSb2fUf98xCtYnxqZQhbPLu+yFwWUiLE/NzVJEJr42HzcC34I4WoPQ6I1
-	JQC6mbeiXq23rmzouOtRmwWa3Ay38mm5DmMA1iFiiozWRRbOAnRmNoXDbVUFunT/
-	Ztem8TS7fpG6/hTDM4P3IqFmUcHAmr9XTV91oJIOlOEVkZHNjpj5sQL4xCXBGwqC
-	9flZuVjCxJciYp05GFymftfMByjDFzBIZPrHacX4qotuGQgObMhOCNt1BVVhl6es
-	txqw2CqbONmXdUBj9lJ2dym3WsqIQ==
-Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jt30hwd19-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 30 Dec 2026 09:14:24 +0000 (GMT)
-Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU6YRfc1414441;
-	Wed, 30 Dec 2026 09:14:24 GMT
-Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
-	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jvg5cjf3b-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 30 Dec 2026 09:14:24 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (smtpav01.wdc07v.mail.ibm.com [10.39.53.228])
-	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BU9EMRx28639792
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 30 Dec 2026 09:14:23 GMT
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A60E558067;
-	Wed, 30 Dec 2026 09:14:22 +0000 (GMT)
-Received: from smtpav01.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 0A9525804B;
-	Wed, 30 Dec 2026 09:14:17 +0000 (GMT)
-Received: from li-1f41034c-3387-11b2-a85c-e9b9dc24f310.ibm.com.com (unknown [9.124.216.230])
-	by smtpav01.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 30 Dec 2026 09:14:16 +0000 (GMT)
-From: Shivani Nittor <shivani@linux.ibm.com>
-To: linuxppc-dev@lists.ozlabs.org
-Cc: devicetree@vger.kernel.org, mpe@ellerman.id.au, npiggin@gmail.com,
-        maddy@linux.ibm.com, chleroy@kernel.org, ritesh.list@gmail.com,
-        sshegde@linux.ibm.com, robh@kernel.org, krzk+dt@kernel.org,
-        conor+dt@kernel.org, linux-kernel@vger.kernel.org,
-        atrajeev@linux.ibm.com
-Subject: [RFC PATCH v2 0/5] powerpc/perf: Add DTS-based PMU infrastructure
-Date: Wed, 30 Dec 2026 14:44:08 +0530
-Message-ID: <20261230091413.516195-1-shivani@linux.ibm.com>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YblsuTyS
+Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-38ada2def17so6830683eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 01:14:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798622096; x=1799226896; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=R/1/WPxVDpBtCJ/YrebmwBsQVN7qJfyVqy2QSj/vPc0=;
+        b=YblsuTySId205lrvUSJ0iCDiEMNBQCoKroJ3dbovsc6K9d6O+oc2XNzJI8T329PUFt
+         PBVglUkkKXwfLBgsKLssJdQCdsGrVUlGrgonBBOFMakszkVe1P9q+2HmKrYWkcfGbxb4
+         oIcF6vFAgL9klW4mnpChDXoeQkuezAATuQ5PaAj+CvlDbXlSoOwyNjO8Qsu+Axq6xS/U
+         XMy/zccldYGBWg/hM5egklPWBwOIMV5dj1hOi9QGneAR0D+g4AojzcMtawCyJmC7WEc3
+         lgUZkozOOj7st9AbMLkdleQvqt3LuwjXIm0vBKDJwBqMQQWXhFC99EwahH+eZrzU7ctf
+         vBQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798622096; x=1799226896;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=R/1/WPxVDpBtCJ/YrebmwBsQVN7qJfyVqy2QSj/vPc0=;
+        b=Ayu3YLpN/5LSpz0+rgeYpM1++NoW9IvBNJ63wQZx6oKQu/LIBYtT3b76eBqJ5RLGmg
+         YPxy6rjit/sIgKXxCgrlyvAGYb72gcfYRAngvDFh3DL7NtghL9W66U7vLvqAKXIFKE84
+         w6Jjmo0Y6wpy6Fll/7zorU/r4JwdbiXGUUip7/nBRYZ+6KXiOTW3ZdHiGzdvxA+0HZCG
+         3DqlB1jQwlETQRDoluANd11E8o2mDyQz0ACHA7KzCHq5Z6tsQHAj+aYXZw81YELWbDNY
+         17IYVGlYntwZSpcACkwX/BNoxXTNbcoOleCf7p8q5kLL0xW4xb3TT4NAuZwp3l7tFj+y
+         5h6Q==
+X-Forwarded-Encrypted: i=1; AL+hErHMtJZKPXWn8GHX+LTGuA9Q0LyFDcCaRsG+5cACEq1ZVYg40w7JU/4pMXFHlmYkldRndPkDLpLszZ8nd8s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFCTGimxH3l+xW4Ylzk/Lvhy3dYTzL2AIXYh74yl58hnL8RQ6pz
+	T9R6ho8zdJvIcqqWDL2ruwNHIlGUkGCXVkOQ1QBujd7iiXgCxN+dEH9o
+X-Gm-Gg: AZFdTZe5Cr9StWFNRAPMIlsJbHBra4m1wWZGhxbAwQdxIHfR1dSWHFDXYM88MSJg5Qs
+	D02yBhPSPfsDSRHp+anrOwmahmgwOJ9bg9lg3hUBsImsvuSYWm2+He7A5UyJ0c914SpGgo2xsZF
+	ksZUocwSmYYSjwqG9UGskPJPevp5KS+BOYlVFNTunBNCN9/3IpiSROO3rXDisKgYE2a0t4KuW85
+	QCRwP07NDDfQV7qw7UYvUiP+JHvuEhUjdmcWZbbdWGQAd5J5+95xtQVgk6bHNOYF5s/rqUArdhb
+	aJUYgDMtK0vD0ZBc0M7dicSs91qD599hYd+UEf8cQo/QM8rxbyeRXPHcNjGbCP0VuJXwI35pjIC
+	RhqT2dp9iaJYjU/v+/orvqepc+YlzTDXOZUM0xTRFxYNKzhTTJ82QBmc/nacKa0NPlGjVuwmgr0
+	AjqPiDSnkcOCNtMTW/51ZjoENGmYGnQsgT4G6XMr+mZ0/w0LmKx5pUQ2Q7Ra6MHAzrLRpt0k2aT
+	H2yo4FxwivaIrWZQ59QCrOo7GunABlFMdqH15oB99ILl/89TMwVaclyoV+RLORWtByE7LCcA0Wr
+	LgKigITHrDFpMGefqYLlIuamx2NawG1JjAtLjsavHfZn1lyEI4O+X+KW2zk2Kgc0kDqDMVKUQwu
+	5dXbRV563XffO2ELJrn8nXZrt77GjMhivJxfLa8CLoS3bGscxfy9vqUpOOEJ/UdvI+d3d
+X-Received: by 2002:a05:7300:80c2:b0:38d:1580:d24c with SMTP id 5a478bee46e88-38d15813734mr33196652eec.21.1798622096293;
+        Wed, 30 Dec 2026 01:14:56 -0800 (PST)
+Received: from localhost.localdomain (ec2-13-214-34-247.ap-southeast-1.compute.amazonaws.com. [13.214.34.247])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2c04302asm51803170eec.13.2026.12.30.01.14.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 01:14:55 -0800 (PST)
+From: Hang Nan <nanx95726@gmail.com>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Steve French <stfrench@microsoft.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Stefan Metzmacher <metze@samba.org>,
+	ChenXiaoSong <chenxiaosong@kylinos.cn>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	linux-cifs@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v6 0/4] ksmbd: enforce SMB3 session protection policy
+Date: Wed, 30 Dec 2026 17:14:34 +0800
+Message-ID: <20261230091438.302297-1-nanx95726@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,167 +102,68 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAzMyBTYWx0ZWRfX4iYy9hYXBt/M
- Wkd/qu6jE+37IDSFqQC9dE/2uuiQpDGtJv1g2NSY1+VPDRuKJsXenaWUboWoDhVO5wmrO0rpSY5
- m9qrCOHFuoviHdz5RavdnmRe63Z7zYQ=
-X-Proofpoint-GUID: FonOhZKIr6MMhCNY7vbrnryRCKczz7-r
-X-Proofpoint-ORIG-GUID: fOESOka_0DKbyCGOn-UaGj5OgUmYsF9B
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAzMyBTYWx0ZWRfX0+Cmr7ucBuuZ
- +FKNkfLI1rLUehyNNRKBHaH1dZJHt/gkrk3z0NXYuVC2dfKT2woeqeVGprg0DTmTdJcmvMyv8TN
- 9mH84j1JTvvj0iQdsB63e0+zN6Ylt6HO5zJWC6CdbR+RQA1GnMblHdoKn9tmGpSmXa+QmBuHHE9
- 71/ZtJ93R7s8R9VfVPBdIdBaNDHvuHdfiHjeqCxRVGMqqSc3Tcn1YD5sml0Eww72i+P9Wso5QCL
- 9I+IjKnZ/jb4uS5WSA5ujf3cvFDqzTch/PEHBhxdzvoEBzHwgWTw5Ipl6tM/xVk+Cj/iyRbRtQN
- qtIWwbF7gBRU89ouePPJntYpzUXl4bo9m/+71WxdR8qubveIzxzyyhCFCbUA7p1AvUGdoOYoBV9
- fEgNOrgcChzKT0NBlV8XMTVEQYncX8a0N3Rja2er7t8upLtnhFsxTCTs6eUoIFpcHyVqyEU9yUe
- X/7lyc4mJC8Kunv94sw==
-X-Authority-Analysis: v=2.4 cv=ScFi5fRu c=1 sm=1 tr=0 ts=6b34cb71 cx=c_pps
- a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=Y2IxJ9c9Rs8Kov3niI8_:22 a=NEAV23lmAAAA:8 a=zdwraMBJb8hbjSDUOdkA:9
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-30_01,2026-12-29_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 suspectscore=0 malwarescore=0 priorityscore=1501 bulkscore=0
- lowpriorityscore=0 adultscore=0 impostorscore=0 spamscore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300033
 
-PowerPC provides a Performance Monitoring Unit (PMU) infrastructure
-for processor-level performance monitoring and profiling. The PMU
-consists of Performance Monitor Counters (PMCs) and Monitor Mode
-Control Registers (MMCRs), which control event selection, sampling,
-thresholds and other monitoring parameters.
+This series fixes how ksmbd decides whether an SMB3 session must be
+signed or encrypted.  Today the server treats "a cipher was negotiated"
+as "this session is encrypted": it clears sess->sign, never records a
+mandatory-encryption state, and never checks on receive that a request
+which should be encrypted actually is.  A client that asked for signing,
+or an administrator using "server signing = mandatory", can therefore
+end up on a session that accepts plaintext and unauthenticated requests.
 
-Currently, PMU hardware descriptions, event encodings, register
-mappings and scheduling constraints are largely maintained through
-architecture-specific kernel code. This makes it difficult to
-accommodate differences between Power processor generations and
-introduce support for new PMU configurations without modifying
-the kernel.
+Patch 1 records the mandatory state, keeps the negotiated signing
+requirement when encryption is not required, and rejects plaintext
+requests.  Reauthentication is serialized on the session, tracked across
+the two NTLM rounds, and reported through the same SessionFlags as the
+initial setup.  Concurrent requests while a session is IN_PROGRESS keep
+the reference only for commands the old or newly published keys can
+protect; a CANCEL that fails protection checks is rejected without
+reaching smb2_cancel() and without a response, and ECHO remains
+available without a signature.
 
-This patch series introduces a Device Tree-based PMU infrastructure
-for PowerPC. It moves PMU hardware descriptions, event encoding
-formats, register mappings and scheduling constraints into the
-device tree, allowing the kernel to discover and configure the PMU
-dynamically.
+Patch 2 denies sessions that did not negotiate a cipher when encryption
+is mandatory, covering SMB2.0/2.1, SMB 3.0/3.0.2 clients that did not
+advertise SMB2_GLOBAL_CAP_ENCRYPTION, and SMB 3.1.1 clients that omit the
+encryption capabilities context.  Patch 3 stops deriving encryption keys
+from the all-zero key of guest sessions, preserves guest SessionFlags and
+signing, rejects related SESSION_SETUP in encrypted compounds, and makes
+the RDMA transform paths require a session that actually has encryption
+keys.  Patch 4 records the authentication key length and uses the full
+key for AES-256 derivation, stages and wipes key material, and installs
+sess->sess_key before signing is enabled.
 
-The device tree describes PMU hardware capabilities, including
-programmable counters, control registers, event encoding fields
-and scheduling constraints. Firmware such as OPAL/skiboot can
-provide this information to the kernel, allowing PMU descriptions
-to evolve independently of the kernel implementation.
+Changes in v6:
+- 0001: serialize session setup/reauthentication with a per-session
+  mutex and revalidate the setup mode under the lock; mark a failed
+  initial setup EXPIRED before unregistering it; reject concurrent
+  reauthentication start with cmpxchg; do not clear sess->reauth on
+  binding failures; handle reconnect during destroy_previous_session;
+  set SMB2_SESSION_FLAG_ENCRYPT_DATA_LE on reauthentication; protect the
+  Kerberos expiry transition with auth_lock trylock (request path and
+  expiry worker) so it cannot race with a ticket refresh or resurrect an
+  expired/logged-off session; keep expired reauthentication command
+  handling; publish sess->enc and sess->sign only after signing-key
+  derivation; use release/acquire ordering.
+- 0003: preserve guest/anonymous SessionFlags and signing under global
+  mandatory encryption; reject related SESSION_SETUP in encrypted
+  compounds; zero-initialize struct channel.
+- 0004: order sess->sess_key installation before signing; add acquire
+  readers; trim duplicated commit-message text; add the Fixes tag for
+  AES-256 key truncation.
 
-The Power10 PMU configuration used in the example provides the 
-following hardware components:
+Hang Nan (4):
+  ksmbd: enforce mandatory encryption and keep required signing
+  ksmbd: deny sessions without negotiated encryption when mandatory
+  ksmbd: do not derive encryption keys for guest sessions
+  ksmbd: use the full session key for AES-256 encryption keys
 
-- 6 Performance Monitor Counters (PMC1-PMC6).
-  - PMC1-PMC4 are programmable counters.
-  - PMC5 and PMC6 are restricted to specific events, such as
-    instructions and cycles.
-- 5 Monitor Mode Control Registers:
-  - MMCR0: Primary PMU control.
-  - MMCR1: Event selection and configuration.
-  - MMCR2: Extended event configuration.
-  - MMCR3: Additional event source selection.
-  - MMCRA: Sampling and marking control.
-
-The device tree describes how event codes are divided into fields
-and mapped to specific MMCR registers. It also provides the
-information required to calculate destination bit positions for
-per-counter fields.
-
-The DTS-based infrastructure supports the following functionality:
-
-Device Tree Binding and Description:
-- Introduces a binding for the IBM Power PMU.
-- Defines PMU properties, programmable counter configuration
-  and control register mappings.
-- Describes event encoding fields and their corresponding
-  MMCR register mappings.
-- Defines event descriptions and PMU scheduling constraints.
-- Includes a Power10 example demonstrating the PMU description.
-
-PMU Registration and Event Discovery:
-- Introduces a DTS-based PMU driver.
-- Discovers PMU information from the device tree.
-- Parses programmable counter configuration and control
-  register definitions.
-- Extracts event definitions, supporting both 32-bit and
-  64-bit event codes.
-- Dynamically creates sysfs event attributes and exposes
-  the discovered events through the perf subsystem.
-
-MMCR Computation:
-- Implements DTS-based MMCR computation using event encoding
-  information obtained from the device tree.
-- Extracts event fields and maps them to the appropriate
-  control register positions.
-- Handles programmable counter assignment and MMCR0
-  configuration.
-- Supports per-counter field placement based on the
-  device tree description.
-- Enables BHRB when requested.
-
-Event Constraints:
-- Parses PMU scheduling constraints from the device tree.
-- Handles counter restrictions, including events restricted
-  to specific PMCs.
-- Supports sampling and threshold-related constraints.
-- Handles cache, EBB, BHRB, L1 qualifier and radix scope
-  constraints.
-- Computes event scheduling constraints using the
-  device tree-provided configuration.
-
-After parsing the PMU description, the driver registers the
-DTS-based PMU with the PowerPC perf subsystem and exposes its
-events through sysfs, making them available for performance
-monitoring and profiling.
-
-This series provides the foundation for describing PowerPC PMU
-configurations through the device tree, reducing dependence on
-hardcoded PMU descriptions and making support easier to extend
-for future Power processor generations.
-
-Comments, feedback and suggestions are welcome.
-
-The corresponding skiboot patch is available at:
-https://github.com/snittor/skiboot/commit/2461f9c451a282b220e491e96c29903db0322129
-
-Shivani Nittor (5):
-  dt-bindings: perf: Describe IBM Power PMU
-  dt-bindings: perf: Add Power10 PMU example
-  powerpc/perf: Register a DTS-based PMU with the perf subsystem and
-    expose events
-  powerpc/perf: Add DTS-based MMCR computation
-  powerpc/perf: Add DTS-based event constraints
----
-Changes in v2:
-- Split the original three-patch series into five patches,
-  separating the DT binding and Power10 example.
-- Added DT binding schema documentation for the IBM Power PMU.
-- Extended DTS-based MMCR computation to support dynamic
-  event-code field mappings and register programming.
-- Added DTS-based event constraint parsing and validation.
-- Extended support for PMC restrictions, sampling, threshold,
-  cache, EBB, BHRB, L1 qualifier and radix scope constraints.
-- Improved event validation and PMU configuration handling.
----
- .../bindings/perf/ibm,power-pmu.yaml          | 852 +++++++++++++++
- arch/powerpc/perf/Makefile                    |   3 +-
- arch/powerpc/perf/core-book3s.c               |   4 +
- arch/powerpc/perf/dts_pmu.c                   | 998 ++++++++++++++++++
- arch/powerpc/perf/dts_pmu.h                   | 109 ++
- arch/powerpc/perf/internal.h                  |   1 +
- arch/powerpc/perf/isa207-common.c             | 323 ++++++
- arch/powerpc/perf/isa207-common.h             |   4 +
- 8 files changed, 2293 insertions(+), 1 deletion(-)
- create mode 100644 Documentation/devicetree/bindings/perf/ibm,power-pmu.yaml
- create mode 100644 arch/powerpc/perf/dts_pmu.c
- create mode 100644 arch/powerpc/perf/dts_pmu.h
+ fs/smb/server/auth.c              |  62 +++-
+ fs/smb/server/auth.h              |   2 +-
+ fs/smb/server/mgmt/user_session.c |  23 +-
+ fs/smb/server/mgmt/user_session.h |   7 +
+ fs/smb/server/server.c            |  42 ++-
+ fs/smb/server/smb2pdu.c           | 496 +++++++++++++++++++++++++-----
+ 6 files changed, 537 insertions(+), 95 deletions(-)
 
 -- 
-2.47.3
-
+2.98.0
