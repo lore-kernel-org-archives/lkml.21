@@ -1,71 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798637665;
-	b=qH9Qa6KiEkmZ3CbC9YsDMWDLW0LZ8qqGbQXIZF9Xr8a+WSABCViDLMMKJuO9M6tQyUHm
-	 K1KZq8u5hl/A4KIP96x56aqWiFKl4OOOf8E9indi9LhaSeSFakCrhuRF204hwRGUoE9ir
-	 J7civJ0qKPnW9VU7HKEQ+96tD2lTYXfajJvyEN6AeMpIrxh71sfXEHIRZoPdFfSQQNQI3
-	 Mz+83RkJZ7d7T7L62dKeQS/vKg19ieYmJXYKSpgN/oRxqLGJCedJBApqHLLpd5/yiG3mP
-	 qU7enjyWTCF+T/JvjuUPECQhOnoCKR1cNxx6J8WuSU/b7gC6XpupE16x5gtWGJkMzgw==
+	t=1798637683;
+	b=ymclpuLmTy8dRVglwZ7Bp6WbJbsF1Sh8B0brTVuXR04cYcsOJzVl8c3GqV88hYF1YvIe
+	 eDUwfRvFC/B6k+MigaNX+ngUIbWuMEh3AAnKHI/uyzAkqpSaT2csiGVWNHrfLCon5YsaD
+	 B4NfYE8DseZiijUAjAW6VxrSm5PFOd4fBvmkdkV+IPd7T/6mlaLCorF9vfRXIQ8LRYdKE
+	 +MomlntZh2W49mAIhYZTZBEfs0KhElORH5emk6tFLkHLcrcD0nLxjHQmeTyrq3qGzCrYm
+	 79p+Bevoc8udbnr9ST5uLpj/M+kl7x5WIPDhfGKFEUyTx9BIbRY8DediRGDVSVr4KjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798637665;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=rT28FjIoLMRZV+vwIBemI+Yo7dLKWMrUcDU8OLzfBsI=;
-	b=kQvtSjErxoxEcSl3SIkYhl8Xq1b0A6JT0oRr/s3Auq6h/Nzk5/3YZUBWqq84jkaSILF6
-	 wD08U5WfbutZI668wgKl3e1wb6r9TIZWsdg1FongXyz1JzLTEBldAe21ovskk0EIU6a5w
-	 rlcfxWV8mXALxXwLsjmqwUP8yzX0uygimwg6T72wqcXCglijBfWoAXVw00aKppAhRWson
-	 x9XP3ymvc3gOBZ921rEv1jfoWfmeiTndNdu9bS26pfe9QELe5KhO2jwHvgy7imC+RSToS
-	 d1ZbIhdsjHjoIdnlZvTbDENdKepeXuvMGSeMG7JfngnOGp6plmoM2bAdJa2PMBkDjOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798637683;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=Bv4KNRwbBLgoJOKmwCSXMBdAOZtD76jJF3+NfzbxHwA=;
+	b=WKnYdZOqKvJsBG+5RVEIEqRyoyq4W+c7fiK5xuJ9txYV/ApxLDnBbc+cbSqvfFV6S/mK
+	 QQfoPNJeLaSaJRuCKLirM8tIUYcaERNaizyPM01B+IA2tex5lgNAF6R8MhECEYE+KNMsm
+	 3H+WNV+ZcNIfYjLXfCWiFvaHLJUMeknyeneAjqi2D+wrynPPY3dqkAHKq3GJETNorPuRa
+	 Y6mrpkVci2xoJRtyM0bRrq8fy12XeANUGyLij5wx0L3BDGAi2iebcKBQrq1TrVlvb/vGS
+	 duMaMoGAKYsoBMmBQKWY1qA/eQVwBBMhKYMza3JtyJtfcBeu7lX33wT6IoqCna7+8/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="f6d/05bB";
-	arc=none smtp.remote-ip=115.124.30.110
-Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=shVjNRpr;
+	arc=none smtp.remote-ip=192.134.164.83
+Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E1C2606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 13:34:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E1C2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AF84606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 13:34:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AF84606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=f6d/05bB
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798637662; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=rT28FjIoLMRZV+vwIBemI+Yo7dLKWMrUcDU8OLzfBsI=;
-	b=f6d/05bBLsCxaXjpquZAX/uF3V+dvIpQLgLbvwwEv6EFOoLN3BPGRRZuIHSNIvrzJAsef9HALaQ6CPmVbyCiX05wwYlxSjxnAlc4cySSeURRZfX5vQyUVa7ZRgqh9ZN+A53ohIJQ7QUdy4x/GXWvo1ah0k3fixnByfIhoAu/vWg=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R391e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068157011;MF=fangyu.yu@linux.alibaba.com;NM=1;PH=DS;RN=17;SR=0;TI=SMTPD_---0XJ5e.zR_1798637659;
-Received: from localhost.localdomain(mailfrom:fangyu.yu@linux.alibaba.com fp:SMTPD_---0XJ5e.zR_1798637659 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 30 Dec 2026 21:34:21 +0800
-From: "Fangyu Yu (XuanTie)" <fangyu.yu@linux.alibaba.com>
-To: muchun.song@linux.dev
-Cc: akpm@linux-foundation.org,
-	alex@ghiti.fr,
-	anup@brainfault.org,
-	aou@eecs.berkeley.edu,
-	cuiyunhui@bytedance.com,
-	david@kernel.org,
-	fangyu.yu@linux.alibaba.com,
-	guoren@kernel.org,
-	jszhang@kernel.org,
-	kvm-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-riscv@lists.infradead.org,
-	palmer@dabbelt.com,
-	pjw@kernel.org,
-	rppt@kernel.org
-Subject: Re: [RFC PATCH 1/3] riscv: mm: Add an option for global non-leaf kernel PTEs
-Date: Wed, 30 Dec 2026 21:34:16 +0800
-Message-Id: <20261230133416.75923-1-fangyu.yu@linux.alibaba.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
-In-Reply-To: <01765099-C8BB-4191-BA1B-4616D2A95410@linux.dev>
-References: <01765099-C8BB-4191-BA1B-4616D2A95410@linux.dev>
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=shVjNRpr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=inria.fr; s=dc;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=Bv4KNRwbBLgoJOKmwCSXMBdAOZtD76jJF3+NfzbxHwA=;
+  b=shVjNRprLEmjFWH/6AZmcsCKOrSeQEsymrA0uqUIkBVAwfNgert826JV
+   rzhSr0iIX7d1zNa3S+RwW5eI33qLKB2MkrHFP+yQEZPdxNZd/w9mk8wKV
+   VouyKEWSs3qUbxPSMJtS8H1l3tkVYNFVpxIz6HneMWHMFiytzHL/NkbEg
+   0=;
+X-CSE-ConnectionGUID: 0xyiPRx6QECVcnxpRLcxqg==
+X-CSE-MsgGUID: WofUp6/IQQaazV6/ELlwbA==
+Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,136,1794870000"; 
+   d="scan'208";a="312270688"
+Received: from dt-lawall.paris.inria.fr ([128.93.67.65])
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 14:34:39 +0100
+Date: Wed, 30 Dec 2026 14:34:38 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: Ashutosh Dixit <ashutosh.dixit@intel.com>
+cc: =?ISO-8859-15?Q?Thomas_Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>, 
+    Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>, 
+    linux-kernel@vger.kernel.org, oe-kbuild-all@lists.linux.dev
+Subject: drivers/gpu/drm/xe/xe_reg_whitelist.c:258:1-20: xe_reg_whitelist_oa_regs()
+ asserts &gt->oa.gt_lock is held but lacks __must_hold(&gt->oa.gt_lock) or
+ __must_hold_shared(&gt->oa.gt_lock); check prototype (fwd)
+Message-ID: <8c9d8f8e-f1a5-7291-b55f-257b72c6f448@inria.fr>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,52 +66,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/mixed; boundary="8323329-1452460911-1798637679=:5684"
 
-Thanks for your feedback.
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
->Do you have any performance data to support this? As a distribution
->vendor, it's hard to decide whether to enable a build-time config
->tied to specific hardware behavior, since it breaks the generic nature
->of a distro kernel.
->
+--8323329-1452460911-1798637679=:5684
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8BIT
 
-I don't have performance data from real hardware yet. I hope to get
-access to suitable hardware in the future to evaluate the potential
-performance gains from this optimization.
+Using __must_hold allows clang to check the callers.
 
->If the worst case on unsupported hardware is simply no benefit (no
->regression or functional issues), why not just enable it by default?
->Otherwise, if it can hurt certain implementations, handling it dynamically
->at runtime (e.g., via an extension or errata) would be much better
->than adding a default-off Kconfig.
->
+julia
 
-Regarding the Kconfig option, the RISC-V Privileged Architecture,
-Section 11.1.3.1, Addressing and Memory Protection [1], states that:
+---------- Forwarded message ----------
+Date: Wed, 30 Dec 2026 13:45:59 +0100
+From: kernel test robot <lkp@intel.com>
+To: oe-kbuild@lists.linux.dev
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: drivers/gpu/drm/xe/xe_reg_whitelist.c:258:1-20:
+    xe_reg_whitelist_oa_regs() asserts &gt->oa.gt_lock is held but lacks
+    __must_hold(&gt->oa.gt_lock) or __must_hold_shared(&gt->oa.gt_lock); check
+    prototype
 
-  "For non-leaf PTEs, the global setting implies that all mappings
-  in the subsequent levels of the page table are global. Note that
-  failing to mark a global mapping as global merely reduces performance"
+BCC: lkp@intel.com
+CC: oe-kbuild-all@lists.linux.dev
+CC: linux-kernel@vger.kernel.org
+TO: Ashutosh Dixit <ashutosh.dixit@intel.com>
+CC: "Thomas Hellström" <thomas.hellstrom@linux.intel.com>
+CC: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
 
-Setting the G bit in a non-leaf PTE is already defined by the
-architecture and does not require an additional ISA extension.
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   f69035c81d74357401522b7e4275fa6d7f482a85
+commit: ef78e2a22f72c892fd6663f0760abd208d49a3e2 drm/xe/rtp: Ensure locking/ref counting for OA whitelists
+date:   6 months ago
+:::::: branch date: 11 hours ago
+:::::: commit date: 6 months ago
+config: parisc-randconfig-r2108-20261229 (https://download.01.org/0day-ci/archive/20261230/20261230133832.yOEzMqMC-lkp@intel.com/config)
+compiler: hppa-linux-gcc (GCC) 8.5.0
 
-For implementations that do not take advantage of the G bit in
-non-leaf PTEs to reuse cached page table entries across ASIDs, I
-would expect this change to have no functional impact or performance
-penalty.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: ef78e2a22f72 ("drm/xe/rtp: Ensure locking/ref counting for OA whitelists")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261230133832.yOEzMqMC-lkp@intel.com/
 
-Given that, I'm inclined to drop CONFIG_RISCV_NONLEAF_G and enable
-this optimization unconditionally for the selected shared kernel
-mappings on RV64 with an MMU.
+cocci warnings: (new ones prefixed by >>)
+>> drivers/gpu/drm/xe/xe_reg_whitelist.c:258:1-20: xe_reg_whitelist_oa_regs() asserts &gt->oa.gt_lock is held but lacks __must_hold(&gt->oa.gt_lock) or __must_hold_shared(&gt->oa.gt_lock); check prototype
+>> drivers/gpu/drm/xe/xe_reg_whitelist.c:277:1-20: xe_reg_dewhitelist_oa_regs() asserts &gt->oa.gt_lock is held but lacks __must_hold(&gt->oa.gt_lock) or __must_hold_shared(&gt->oa.gt_lock); check prototype
 
-I'd also like to hear what others think about this approach.
+vim +258 drivers/gpu/drm/xe/xe_reg_whitelist.c
 
-[1] https://docs.riscv.org/reference/isa/v20260120/priv/supervisor.html#translation
+b422babd77fac2c Ashutosh Dixit 2026-06-15  246
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  247  /**
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  248   * xe_reg_whitelist_oa_regs - whitelist oa registers for gt
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  249   * @gt: gt to whitelist oa registers for
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  250   *
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  251   * Whitelist OA registers by resetting RING_FORCE_TO_NONPRIV_DENY
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  252   */
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  253  void xe_reg_whitelist_oa_regs(struct xe_gt *gt)
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  254  {
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  255  	struct xe_hw_engine *hwe;
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  256  	enum xe_hw_engine_id id;
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  257
+ef78e2a22f72c89 Ashutosh Dixit 2026-06-15 @258  	lockdep_assert_held(&gt->oa.gt_lock);
+ef78e2a22f72c89 Ashutosh Dixit 2026-06-15  259  	if (gt->oa.whitelist_count++)
+ef78e2a22f72c89 Ashutosh Dixit 2026-06-15  260  		return;
+ef78e2a22f72c89 Ashutosh Dixit 2026-06-15  261
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  262  	for_each_hw_engine(hwe, gt, id)
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  263  		__whitelist_oa_regs(hwe, true);
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  264  }
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  265
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  266  /**
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  267   * xe_reg_dewhitelist_oa_regs - dewhitelist oa registers for gt
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  268   * @gt: gt to dewhitelist oa registers for
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  269   *
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  270   * Dewhitelist OA registers by setting RING_FORCE_TO_NONPRIV_DENY
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  271   */
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  272  void xe_reg_dewhitelist_oa_regs(struct xe_gt *gt)
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  273  {
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  274  	struct xe_hw_engine *hwe;
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  275  	enum xe_hw_engine_id id;
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  276
+ef78e2a22f72c89 Ashutosh Dixit 2026-06-15 @277  	lockdep_assert_held(&gt->oa.gt_lock);
+ef78e2a22f72c89 Ashutosh Dixit 2026-06-15  278  	xe_assert(gt_to_xe(gt), gt->oa.whitelist_count);
+ef78e2a22f72c89 Ashutosh Dixit 2026-06-15  279  	if (--gt->oa.whitelist_count)
+ef78e2a22f72c89 Ashutosh Dixit 2026-06-15  280  		return;
+ef78e2a22f72c89 Ashutosh Dixit 2026-06-15  281
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  282  	for_each_hw_engine(hwe, gt, id)
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  283  		__whitelist_oa_regs(hwe, false);
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  284  }
+ebba7ce65252a4a Ashutosh Dixit 2026-06-15  285
 
-Thanks,
-Fangyu
-
->Thanks,
->Muchun
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
+--8323329-1452460911-1798637679=:5684--
