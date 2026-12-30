@@ -1,88 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798634453;
-	b=fMvG2gUMxeKocYWysrAZXabevK5Ffrsqy/Ou1DTwcDIzJeKcrNMNPi7er2lfUrzuCUZ+
-	 z2DFs6H9C518DcIFX/LBSWPE76+qBJ6DnGrsg4+n0/WhO4V8ztPbe3t5+oP7xsn7oOhar
-	 1Sp2kWms143hY3MQRPIHDGN6GWZSgpavf4dXek8QiVszM4tnb01neMZZWIVFW2qxl2+S3
-	 dvMnNvN17RlO7TIku6t0VmX8FySCe+KTWa+0pH/i38M9dXjdzN6h/SMSLJYSTTDi6FqFb
-	 Y8R7JcVENfV9kor9VndhLeXaSvqxm7BOE+be0qZPzZ8hjBNNw+Q04Y/kkq5sJWS3n1Q==
+	t=1798634472;
+	b=0Cirod5JRWBWiZZ5GqAcjys5zYg/AZhk4+w0j6s6jpBf5+Du/qP67tcZCjsC6U0LatQL
+	 42ndTwYIsojqRAAoCjO6WZWCMwt9RznwmVciUcqKDkIvD0ACQBnuaEUPMyr2Df+ylN08B
+	 tJCQ4mmj3hukVq1/mjteK9J7k+NSlOFSnoD8xdkCvMgs/YMaQritCJVujiEuy7/XiGPrJ
+	 l0p6bq10PFjzYf33Kwu0FNiP8LyjViBZ0dUY+moisXFDwbiTkdWyyOAZvZYn8QTWV8Vrs
+	 kOqjDgpgNhERQ8PFaxrS7zOzO7XRm9G+F/oER35dNguH3qgSTox3r0S/GHnN0MLxbiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798634453;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=MDUKq3FcjzbWhBRAsdL4QnVNUdm+RSZSfXx4jtAOUYk=;
-	b=WeHUBpLR6AKBOFQKkHydimoLVqnHd9wR69n6ScrvOxdxZMpTHk4WShagEWPfCPn3u8Rn
-	 AMjuMbfKTnYV/1wWSeaV12viZlo9CwmInJMjc6xJSZR7/V587G+KuwA9RGub17lPeGjoG
-	 4fck4YQ+hZ8tdbpzRr3/SBBXzvz5Zt3/c3R4UcLJUG6yaz5HluU8OL0CsT0ryhrQeHzRk
-	 vbTjBLWXhabmcwBhO6dw1d/Lj6xe0wdK8ITiEhUeITy0mQCbfzokd1Mpg6ZUcB1eQ32z+
-	 bGTSFPjYI/OcFZAenVPaerQ42M+a47LttIXm5PPRIC5xzvY0HdI0DivkUs9ZVyNFdVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798634472;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=fv/3IEAWvR6CbGnfGI+eNzOSyf49+NKGVI6yv5G96gw=;
+	b=MVhaRT2ZTMlTR3TsNLtp8ly2krBdFyAmMICfo1KMox8TooSASx1qqIe7+JwNAfOnCq7Q
+	 MhNrl5mZNUTLnwAZK1oNdZkrgNsni6I/dJUwR2Y4YslC8rnVi/ai9CGDe2OY3VYDBFKRW
+	 /hcXFY/f+oCqj6jSfjdE7h+JBz72iSsIC1fcpMRmZ4445zgOjPkrKkY2st5EzhWpZiEU1
+	 +irYVAJY6Od7Gj88vMOJQyo+QjxyhvlzzoZ/Nej46cpLRcX1lvURp0lIvV62bvOP7Cozi
+	 KBSUDpNoscRTQYgBBqty7LwBZftkWS0hTJucrBkPu09dieyq6pWq+Azo5IYFtclpzVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="p/X2LlaD";
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=JybGuFrU;
+	arc=none smtp.remote-ip=109.224.244.17
+Received: from mail-24417.protonmail.ch (mail-24417.protonmail.ch [109.224.244.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D43CA606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 12:40:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D43CA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F8C0606A682
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 12:41:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F8C0606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p/X2LlaD
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce48a9322f6so1692615a12.1
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 04:40:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798634452; x=1799239252; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MDUKq3FcjzbWhBRAsdL4QnVNUdm+RSZSfXx4jtAOUYk=;
-        b=p/X2LlaDEISTWhziCFxrCOMBPs7rQ5qc05pUYGXvEITJHTgcOt4+Khwgf3JhKIbgZK
-         FEqbrDF7FT4WwSjlLb6cCDFRgacUZ6ny0Z28Uw32fpxEKkYa5ynGUFono7ZYcMz6R4IW
-         7DgFmjxquTploulF14B+jHH9TALbIgYurDMmRbKvHKdjA5T3/Wem8zjY/v9NFUYbpFF0
-         Wm8QreLQN4eUgEYYKdTaWgNAd3ZBoxXMuz2hmwE9wXZeDpAPtaHHG4oWBsQJ+htREhn0
-         3yd0qXXRFfHy4rMRlgO8nZJX5XOjZSjG+7n2UJl1N/wI0cisv7v+esnPGqZLEMz/zTJO
-         AJFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798634452; x=1799239252;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MDUKq3FcjzbWhBRAsdL4QnVNUdm+RSZSfXx4jtAOUYk=;
-        b=FNadJGkui2/3z+MCSPbs9zaXifvGt+43XQgUkeHK7tGAtZBPeOP4wrIF4UijiALXQc
-         URM48ENPLS67a1n/A9vkAkSqleis6jZS4y/R4wqQMzRg1SmsNG+pHZliryh4qgQOrYkI
-         ZlyfWqTBgXVLpPsfb9M7i20aLqyrGDN65idN0KZ/WZlzp1nPatAX5rW3ABRVzikYB2lE
-         c/a3O+ruZm5aQtmRJ76lxZ0PLm62lB9ZqHlv23j4MoI/E0atA7hsmPqV1QXOVEKQlvMx
-         z5FwY3W6kx37yUWiPFhDPsQaDprAbaGFIZo4mcum6DvWyvtccnDGQWMNW8iMf1rAek4P
-         oTfA==
-X-Gm-Message-State: AB4q+uEbf7LB50tQbHYhd62IwFHEjMwKQ1wtEwUW5JJ3h5Vu8HkgLHZ1
-	lv0kXVHzCKWCI330gX85zYtGFcX43IPjqnP2wH4UbGloSAiBQYoCtCUjEirwRHvr
-X-Gm-Gg: AZFdTZdI01VG0yLXPFjVk4vqy5UjTFs0qLIAqbzFSrFNYppKAhW8ymb5ZVP7J2zRFvP
-	pxN+7tus6fD6gGgnl8AbrBtr/BC1ZudalXef9ItLU7T2KlaHhOqku6nbngnOxgxhwni7mDpAc2H
-	5tRum5ALWEL0UwV3SJCZ5+zH+ElFfngZtjo74Af9Axx9/IyqJogTUFrsKxiMPKCtp7AVyg9Hz5D
-	3xUT0Rp22B8OZPqnM3OKjI/JDOW9Y2x8YpBneSPpqfHBfDsEhpQ6vKb0AkASfttLjGgB0F0/hki
-	aQQqiHko7vMD7tUIh2wsWKTPDpJjNG8jB8WOwLy5YWInpgb/KAwN5dBZDx1mDQqQziN7s0HZfQo
-	JrYJisgs+KzXudh+A6QroFQg5v1WeW3+wD21CZY89EKUZC6HfnA6WTLQdPtB9pgS3XErO9UCEHH
-	Mlb2ww1BVzqi53mebtmxaiRBkvrgqcp5r03oYjZ3is9WaGYGGJKy6xN/AiNjCsX+D9NLc72ZZD5
-	37hILhXJ74izdxYvpUEJdHMYekwjKTKwzPgc+f3b6UCkSDtwhaLrFqnZzLjYLFz+R5foqSMrlH3
-	G/K7Fni2fpToOdPcxUqjVCz1MGo8UrLsbBtIM5tiMnXJ89Al0Q4OZbq+0sIvpw==
-X-Received: by 2002:a05:6a20:734d:b0:41b:17ac:bdf3 with SMTP id adf61e73a8af0-430dd12c4c9mr21712198637.30.1798634452073;
-        Wed, 30 Dec 2026 04:40:52 -0800 (PST)
-Received: from oshada-laptop ([124.43.23.194])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce46f97995csm8957519a12.20.2026.12.30.04.40.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 04:40:51 -0800 (PST)
-From: oshada imalka <developerimalka@gmail.com>
-To: Nick Terrell <terrelln@fb.com>,
-	David Sterba <dsterba@suse.com>
-Cc: linux-kernel@vger.kernel.org
-Subject: [PATCH] zstd: use NULL instead of 0 for matchEnd
-Date: Wed, 30 Dec 2026 18:10:44 +0530
-Message-ID: <20261230124044.97384-1-developerimalka@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=JybGuFrU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798634469; x=1798893669;
+	bh=fv/3IEAWvR6CbGnfGI+eNzOSyf49+NKGVI6yv5G96gw=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=JybGuFrUkm6sk2Mer1y7YASczyAxjryWP0ZNaA/bHzxW33OzeaTXoUk5XTsGc8toN
+	 +sthtad7wtmM+N1YRs6gQwyxhtOKJLgDoxfEctudthGZdC94BjSKsUTENSzpu19OTX
+	 o1oUKFxdZNuECAXONog4l2WDJ6bpEiK4kt1vZcge5vVj2v0PbGDLDBBTWU9Dtb2pCn
+	 3OaD47F5j9RNVcx7/r/YNkoyiRhTm8kDUfwJU7mswyp5ey/rccu2g6yE+V7hdMEqjf
+	 PAZCj0ecTO1uELCjaemF5/TuvQq9K74yURVjstjQEUTGW4SRLfub45iBXU3GAI4kpS
+	 mBme2EIhXCXHQ==
+Date: Wed, 30 Dec 2026 12:41:05 +0000
+To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, ChiYuan Huang <cy_huang@richtek.com>, Andy Shevchenko <andy.shevchenko@gmail.com>, ChiaEn Wu <chiaen_wu@richtek.com>, mfd@lists.linux.dev, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH 0/2] mfd: mt6370: Allow boards without indicator LEDs
+Message-ID: <l_QN1-_Peus6Q8ZQVCQeEjqrAfyrKgFEbjDtI29JMvL2OZYnybtf7Y2WX3nySqtw0LVFdCVtAULRI2Z0OCX4eYIthWQ444nz2CCsqzp305o=@protonmail.com>
+In-Reply-To: <cover.1798619643.git.erik.inkinen@erikinkinen.fi>
+References: <cover.1798619643.git.erik.inkinen@erikinkinen.fi>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: 0002f3b093bbc1893c08c455608b39f08bc26d8d
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,29 +64,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-sparse warns "Using plain integer as NULL pointer" in zstd_fast.c
-initialized matchEnd with NULL instead
+Hi,
 
-Signed-off-by: oshada imalka <developerimalka@gmail.com>
----
- lib/zstd/compress/zstd_fast.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+On Wednesday, December 30th, 2026 at 10:46 AM, Erik Inkinen <erik.inkinen@e=
+rikinkinen.fi> wrote:
 
-diff --git a/lib/zstd/compress/zstd_fast.c b/lib/zstd/compress/zstd_fast.c
-index 60e07e839e5f..b7c4710555d2 100644
---- a/lib/zstd/compress/zstd_fast.c
-+++ b/lib/zstd/compress/zstd_fast.c
-@@ -746,7 +746,7 @@ size_t ZSTD_compressBlock_fast_extDict_generic(
-     U32 offcode;
-     const BYTE* match0;
-     size_t mLength;
--    const BYTE* matchEnd = 0; /* initialize to avoid warning, assert != 0 later */
-+    const BYTE* matchEnd = NULL;
- 
-     size_t step;
-     const BYTE* nextStep;
--- 
-2.53.0
+> Dear Maintainers,
+>=20
+> Please consider this two-patch series for inclusion in the MFD tree
+> following Devicetree review.
 
+FWIW the dt-bindings patch doesn't have proper To: recipients.
+
+> The Volla Phone and Volla Phone X use the MT6370 to drive the rear
+> camera flash.
+
+Are you sure the chip is physically present on the board? Some devices
+from this era have mt6370 in the downstream DT, but it's a leftover or
+some kind of reference design.
+
+> Neither board has LEDs connected to the separate
+> indicator outputs. Omitting the indicator node causes both device
+> trees to fail validation. At boot, the MFD core also registers an
+> indicator device without any LED outputs, causing the RGB driver to
+> fail with -EINVAL.
+>=20
+> The first patch makes the indicator node optional. The second limits
+> registration to boards with an available, compatible child node.
+> Neither patch changes how the camera flash is registered.
+
+What happens when board A has the charger unwired, board B has the
+flashlight disconnected, and so on? I don't think it's a good idea to
+create separate array for each device.
+
+Perhaps, add mt6370.dtsi like most PMICs do, include it in your board,
+but use status =3D "disabled" for indicator? MFD core should skip these
+properly and not fail probing the driver.
+
+> The MT6370 binding passed dt_binding_check. The missing-indicator
+> diagnostic was resolved on both boards. Three unrelated charger
+> diagnostics on the Volla Phone remained unchanged. The MFD, RGB and
+> flash driver objects built without warnings with W=3D1 in both built-in
+> and modular configurations using Clang on arm64 and GCC on x86-64.
+>=20
+> Testing under User-Mode Linux with a simulated I2C adapter reproduced
+> the probe failure before the fix. With the patches applied, the RGB
+> driver bound successfully when the indicator was present. No indicator
+> device was created when the node was absent or disabled. The flash
+> driver bound in all three cases.
+>
+> Earlier testing on the Volla Phone confirmed that the rear flash
+> remained available with the same driver change in a downstream kernel.
+> Testing with indicator LEDs was limited to simulation.
+
+So this wasn't tested on a real device with mainline kernel?
+
+Best regards,
+Roman
