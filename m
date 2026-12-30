@@ -1,97 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798609106;
-	b=CBL6VhWPHzrmOG0xq1OM9ykLlvO62fy6QtkmLDBqj2pVP7ot61S23G1Qw8cn1bCNVg3J
-	 zXeEKTBZxXTsV3CtTlXgxoCox2C4mfzfkoFrbouJcjR3BTq/jYd9i5kloVU4EjVykBMrX
-	 SrZS2uI6D4PgcVRXbvMPrQtujrYj2P2ClaX/0HIDwh8dnBP+18DT1+PuOXW5unxDRNTDe
-	 /FNwjgT8rEmpM9pPQkvGup9JyDXDxWyiZ34DGg3F4DS/3b3BuGeHYIFgDqD1081RWlE1f
-	 gFvICCQe2EJbpR8diQuELRS3V7ZyRc0vxKb6HK85irzCCQHXNW4clGTOImib6DMKBaA==
+	t=1798609293;
+	b=V5uQ74duAlOuWZs3b7oswWoVHX61v/GmogUWNejNRsiFqsx964KqW+um10t1sUMFQfUM
+	 V3wHhGc2wUKyEHSncOwyadOTTByG29kZDPbEe78J2w8JiQvmKsjc0umEkmWHCjOGLQ+/Q
+	 j/tyLdG5is107nt2W78g7yExLWol6aYosObMX8goc7unO+DuYcXqRc4UdkQiNCBox4X5Y
+	 kFn7/A0n945eR6cGOkT34PaiuN/drIN47ENMDO1qAW6Fa25rM2+5SyKZfZuJDMRkI+FRR
+	 50y1b5Q9zyzgiMHT23K2YZHl00kHF0WU4UNd9Q0yBkCI5f88cUArYEplHM5+gnPdxmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798609106;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798609293;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=fFMb8f1M/+dOrhjgITVZqWi0JRrx5kRG9llRsN5RoE8=;
-	b=wRnNe93MfBDsQ96KeEpgd+3Yy3AqE8bL9reTdLD2lQwdiVZBwFv7eiHjjbpTVIYO0XkB
-	 vR0XlMMFidl7xitGC078Y8dkhDTu0OsFttAysH2GWyw2GEoqtspiQ4UlB9FVwtj+WVttY
-	 hJAQLM63q2Xilnf96xr0VZmAzj17e7DWcGhrXigvcCtgj+pfO7MPEcgduQMlD6z0+39SP
-	 z8EF/Zp5Vm0D2IXrh2UiBwSj+bjVMQ5UA9H1ZDuIfmFrH44Nfx/twi3uOpxu1+OhBsGS8
-	 EKk/+BPxxyeIMLcMwrFPTqE5l99LxfyBXSv0g7iGNQJD/u2Gq2dnxWyKvjJBec1tamg==
+	bh=w/WpkpQt6wilIMC/PKtVtWTA2ufYBLIvXD/8jrmBu5k=;
+	b=aAu2YeXBq8YBODVUxtrYGORjAgewMedWloHqwO7PCSPNQRQvDNzApGhIJcHQLPFj2q/f
+	 Tf7nN7BWFamRg/9x0+n5BPMxR8tQpQZgLGG1rz0Q/0YE1X5vtIYN0FzYvWzeRX+iBeI5h
+	 kqt+syBKF0wNwc6XNV2l09u73wiata7u4e97wNLsjeFzU+wufVbSFTgXxPPkMjYNIYhiT
+	 3T2vk7afdVPyeQUpYU+H8uG4JKT+RLQ+Tdj1Zy8UOSwEskwh3HxEJx4eaL8dYwTfi5WXK
+	 eizjYXfun3Pw2esW2DtdMe8S2bHIV6BuB/8OS+nX5d5yNAgBvQYhq4+ti1tqoV4JQdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hbkxtLtV;
-	arc=none smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ee8v2tGs;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5378606A682
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 05:38:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5378606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE182606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 05:41:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE182606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hbkxtLtV
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce447b0e92dso229622a12.2
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 21:38:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ee8v2tGs
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso10274352c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 21:41:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798609105; x=1799213905; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798609292; x=1799214092; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fFMb8f1M/+dOrhjgITVZqWi0JRrx5kRG9llRsN5RoE8=;
-        b=hbkxtLtVRdrTaL7O2AFVT7vPBD6xIlkh3pCRebSa+QXIYlmRGqSPXuRbeCvGIlKRB/
-         he5N5N9F33/KirbWQGhNJsUzQbxgsMLIxIEAVyjTTYfSf0MMDeWrMgJMjYEYhI5FIZPj
-         ykDc+Z8QXmXSWhZJFryTNV745adCPiCG39vo3QJdBgYuOTxxeoBQFpkG7ffQv3skO2Y8
-         oGQu+vhjdRNcoBOWnZTo4BMwrGY3qV08TCe9Zt7TF/CLuAdoE9pq8NJJynw8zJmx/ZFL
-         Dd2ydALWC6PA4yM9aF0qvps/po4CpIeJiwcpxBfAU5P1z+PdeYNdZnWmgBc8oykCw4Ed
-         mxZw==
+        bh=w/WpkpQt6wilIMC/PKtVtWTA2ufYBLIvXD/8jrmBu5k=;
+        b=Ee8v2tGsfG3R6PpIFG8KHe7O+LqazFuOaSPa/wYD7wK/JA5a9oGQ4LmfOLMRByIv20
+         IQe/bgzGxazTgO7ztoSeitjUM36Q+anfAw8MUTKGfscIp7v2OCAQtSSzr9lKVf99R6LU
+         /UIAye8GuNRFl9JCgm1j1I4tfx/cX2E/UI1RpRjp33maBkL3j13BGQMWi1hksePmZcwz
+         dSH9il+rYfR6bMh05LDP+0XiQGOw7m5csk7N7ZVW6EkReV8ni1+Vupv/LMSj1VPIEzPh
+         oJHDI/ZksPIiuTKCyJHHeZtyGU2c+DHWoInpw3q/PGqesqz6fhk6jamygGcb+vn2EfQV
+         X68w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798609105; x=1799213905;
+        d=1e100.net; s=20260707; t=1798609292; x=1799214092;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fFMb8f1M/+dOrhjgITVZqWi0JRrx5kRG9llRsN5RoE8=;
-        b=e2BRE8un8q3Vt/4R0Tv7WkwFkRw3uEWO4ABe+BjAo98zciNzqpAcCalbvWPabm/Mz8
-         zkw5MjWTVyIakUByXNwXctiQEQzFsQco4tcafb8Ffi+x2y3M/wfkGq5T+0dFsjz4oUVR
-         Te/JA8lYT4eHcRueJ2h9lLiE0b1vcBD4aNM1K6oPRQCrIlLHOWwAwGPDEYHb197LIu8x
-         eIfgdGK5duF9+iFV0LT4vwxH///M/R+KBbaHRKjQybu255XqG1XPTuG/X1VBCezQ3mBl
-         1+wf26NHcdl96Aj8J6tT/ZsVVZ+D+Lm1brey/p4rUGoS5qd5cnjDby9YbHDM634fRRnM
-         rFBg==
-X-Forwarded-Encrypted: i=1; AL+hErE1poN0mI4grvsE6M/b2bWmgmLi9lop/3mCdCPAARD0AFTAtdnCQ4XBxu2rJRiQ1rU7Adl+VX1JgVqpnMI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHmYPUC14xV7Ow534IwdxcoGHA0wA8xzzCE4hcJV6eLNSyI3Ice
-	rSUthHovJnZWBV3tWEgBWxj6D6f9cxXOMyTnSLK8oiRpSdup4s4DMkCO
-X-Gm-Gg: AZFdTZc92xyr4VP5prLbRlM/ZH9n2QClNl7ZOlfUrChUVO1fzUOFmpGhaZRFRyiUtf6
-	5RKlp17ht4uT9B+fd7OVfp4eqjCZIMDxtTilGk7RRxaR1i0ihngOnOWiVNSFJs17GBhbgRi501M
-	oWSKk8dMGiL/pd4NvQuSiSJuSekgXm1XVCB0/HGoSHjhuMuO6Rgl6blNbT5Df9JoplfbElRIfUj
-	EecjwCsB5/aF9aWIwKBI1G+fj8WxiVxJzFWk96PZ2Xi23w19uYwFgY23Q2jOOcqxdIycGD2ahDo
-	16l9JmcZopQwteVvAcl8wKcKe2E9EfUvVB7cSC9Gi9VBlbsmMe3F/psQskoMY+uolG06ze6a3YH
-	q3cXdF6fWuTMqkGus9sYsd1tHRtdutEDiQ34WvAyyEfPfkGYPVXZX9jMcOnQI0HVGM/KB6xljAx
-	OSA96G2gRrFxfqWadhiMDgS4zWokdo3yEq8mQWeMtYZlEJgKyUtH5jlaBfWcQLHCY1yKbdAJ6o5
-	D0yPLfbGGyO2dncPt0CqGOv/Hvqc6U7brK+IDzHGNg/gT6y+nUNV9xGdF6V2GUhINx6wg8HVEiq
-	j3JOdqtNhlTOZuRnDWDZEYd9r6yZR/tXMGzRkp/+fzuCCbLPyfPCz9co7xgD9WAyACqg9gE=
-X-Received: by 2002:a05:6a00:f09:b0:8f2:23ec:3cc9 with SMTP id d2e1a72fcca58-8f274c0746cmr33914198b3a.1.1798609104939;
-        Tue, 29 Dec 2026 21:38:24 -0800 (PST)
-Received: from security.datascience.hku.hk ([175.159.181.20])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246264551sm23692561b3a.30.2026.12.29.21.38.22
+        bh=w/WpkpQt6wilIMC/PKtVtWTA2ufYBLIvXD/8jrmBu5k=;
+        b=VyDtfskwhl8BNHKyvZJb62hZm7PkgBbR3s0L/LRJBB3CNr5ILCnDNA5IqpcSz0wHEy
+         4JZEq1bQ8VLQqo2gj7rutE9FnZoUqfYSun/2x39DzaE3AsqI475vDSx61O6lu5Kyzarg
+         C6ZSqpFnFcTu0MKnZT6jQRMqhYo5atc8pqff9XygOp+0KVQftpyRxKxSbfys2rg1AWiv
+         nOEf4vjv0fHnBThYgpDK3gh+xX2jn5AbXd8m4R68lyM/nKg9a8raY+UCfX/lAlD/iFtx
+         kBR4dLPYyqNc+TQuUTP/gT44xljO557kXhDURN4er9WTSpNnghdt9fB40iUGd9jYv3M7
+         Zrig==
+X-Forwarded-Encrypted: i=1; AL+hErEhr3N4F2zha7Swxj3dhRvsoIZaYOmhmMD1yC++AtjmrTvSOgXjOcNoYKlLuTK2f1GhoGzqTNSf+2scyQs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmsP+lf5tMytV96AAk2Ol2vsdy0SL+Z87kLMKHbfzCAyFku0VQ
+	oAt0BbfiTxhpC1OxITvhAyFZtpmakHtOU7wukTTNxd5qwc5leZ3m1o8W
+X-Gm-Gg: AZFdTZf7O4a2qsUZsRvfNopCxEb9Awpi0Ly0Lv2dKQcjGllg2NjurPZIKTDe2JDQt/O
+	JKZmRYTLao3I/c17SaZmOFakxX+xu66AlXsZN0+c+vkb17k7aSBfOTWgdgsFwC4m3m4gUiY7ntJ
+	mS4yy4wKc6eYM1gu56k1Eesdrr9gITKS//eZRHILY763eXS72DlOSoIF8InOxRkTZ+jZ1CfxzOu
+	9CqXSoNSDZyvk14gM427LKdyrUaMom6GiCIEl0/Kq8lN9bLexwxVGaG+9zJ9bLCcbjzCPKKuin5
+	SOaok6GEd9wpBHZ3svHQkb40FeCjsKGNIZM5kDLbGIApCRDey74OILhaK/OrlNqnFbeFfA6DozG
+	xLZ2mVi7QZZRk3pYc5j2QH2oqwUwU4ZwulfFtk3w49hDnBUdE8VnC9fJZgHdZtgFxasky+Srtt8
+	D8qG3mdNCcloYdDeOr9B3p+VA0NSKWPKX8+5PDCpfTMNZfrx72UNDv/wr8oTHgXphczSYSsucj8
+	4KxJI3rVEWJZqOHCUjVmh9hV/ldX3ongB7+lOWBSpfOU3QFJYSEXpis9fRgHyFRcu2oz+9Dq/3A
+	rQIJMBVeoI7/hUKYkvpEMMqa4I2P4uu0+TMZtle5qLKKyOGfsDDQbxFSdDN9
+X-Received: by 2002:a05:7301:6181:20b0:38d:5dd4:c83f with SMTP id 5a478bee46e88-38d5dd4c882mr6568333eec.6.1798609291795;
+        Tue, 29 Dec 2026 21:41:31 -0800 (PST)
+Received: from amd.ban-spse ([165.204.217.251])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d047cd103sm79656863eec.0.2026.12.29.21.41.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 21:38:24 -0800 (PST)
-From: Junzhe Yu <junzheyu1@gmail.com>
-To: Arnaldo Carvalho de Melo <acme@kernel.org>
-Cc: linux-perf-users@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org
-Subject: [BUG] perf probe: heap overflow in the "$vars"/"$params" expansion when a scope holds more than MAX_PROBE_ARGS (128) variables
-Date: Wed, 30 Dec 2026 05:38:11 +0000
-Message-ID: <20261230053811.1289-1-junzheyu1@gmail.com>
+        Tue, 29 Dec 2026 21:41:31 -0800 (PST)
+From: Priyanka Mani <priyankamani2100@gmail.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	linux-mtd@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] mtd: rawnand: nandsim: fix leak on malformed module parameters
+Date: Wed, 30 Dec 2026 05:41:16 +0000
+Message-ID: <d9337fb70a03913dff4b994857dfb6fdbd963b3f.1798608661.git.priyankamani2100@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -104,105 +98,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hello,
+ns_parse_weakblocks(), ns_parse_weakpages() and ns_parse_gravepages()
+add entries to their list while parsing, and leave them there when a
+later entry turns out to be invalid or an allocation fails.
 
-perf probe overflows a heap buffer while expanding the "$vars" and
-"$params" meta arguments: copy_variables_cb() appends one perf_probe_arg
-per locatable variable of the probed DWARF scope into the fixed array
-that add_probe_trace_event() allocated with
-calloc(MAX_PROBE_ARGS /* 128 */, sizeof(struct perf_probe_arg)),
-without ever comparing vf->nargs against vf->max_args
-(struct local_vars_finder carries max_args = MAX_PROBE_ARGS since
-7969ec7728ba, but nothing reads it). expand_probe_args() likewise
-copies normal arguments into args[n++] without a bound check, while n
-accumulates across all earlier $vars/$params expansions. Any probed
-scope with more than 128 locatable variables -- or a definition with
-enough repeated $params arguments, each re-expanding the same formal
-parameters -- writes past the end of the 5120-byte allocation. The
-command-line arity check in parse_perf_probe_command()
-(probe-event.c, "argc - 1 > MAX_PROBE_ARGS") does not bound the
-expansion.
+When one of them fails, ns_init_module() jumps past the label which
+frees that parser's list, so the entries added before the error are
+leaked. For example, loading the module with weakblocks=1,2,x fails with
+-EINVAL as expected, but kmemleak then reports the entries for blocks 1
+and 2 as unreferenced. weakpages and gravepages behave the same way.
 
-With a perf built with libdw (the analysis path is stubbed out
-otherwise), target any binary with debuginfo:
+Before the commit below, every error path freed all three lists. Jump to
+the label which also frees the list of the parser that failed. The lists
+are statically initialized, so this is fine even if nothing was added.
 
-  # target: bigfunc() declares 300 locals at -O0 -g
-  gcc -O0 -g -o poc poc.c
-  perf probe -x ./poc -D 'bigfunc $vars'
-
-On an ASan build of tools/perf from c44104f3642d (v7.4-rc3-803) this
-reports:
-
-  WRITE of size 8 at 0x522000002d08 thread T0
-      #0 0x630e62179fad in copy_variables_cb util/probe-finder.c:1215
-      #1 0x630e62192a25 in die_find_child util/dwarf-aux.c:596
-      #2 0x630e6217abe4 in expand_probe_args util/probe-finder.c:1266
-      #3 0x630e6217abe4 in add_probe_trace_event util/probe-finder.c:1340
-  
-    allocated by thread T0 here
-      #0 0x7b7231ba6340 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
-      #1 0x630e6217a914 in add_probe_trace_event util/probe-finder.c:1334
-  
-    0x522000002d08 is located 8 bytes after 5120-byte region [0x522000001900,0x522000002d00)
-
-
-"-D" only analyses the definition and prints it, so no probe is ever
-registered and no tracing filesystem is involved. Repeated "$params"
-trip the same write (same first frame,
-`perf probe -x ./poc -D "pfunc $params $params ..."`, 128 times, on a
-three-parameter function: 384 entries for the 128-entry array).
-
-
-
-Patch below (against tools/perf); it bounds both write sites:
-
-The second check is not redundant: a scope with exactly 128 locatable
-variables fills the array without tripping the callback check, and a
-normal argument after "$vars" would still write args[128].
-
-With the patch, the same commands fail cleanly with
-"Too many variables (> 128) in this scope." and
-"Error: Failed to add events." (-E2BIG) instead of corrupting the heap.
-
-
-Tested on c44104f3642d; master ec4bfec84a86 (checked 2026-12-30) has the
-identical probe-finder.c. I can send the target generator and the ASan
-log if you want them.
-
-Thanks,
-Junzhe Yu
-junzheyu1@gmail.com
-
-Fixes: 7969ec7728ba ("perf probe: Support "$vars" meta argument syntax for local variables")
+Fixes: 73f2b68c51f4 ("mtd: rawnand: nandsim: Manage lists on error in ns_init_module()")
+Signed-off-by: Priyanka Mani <priyankamani2100@gmail.com>
 ---
- tools/perf/util/probe-finder.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-diff --git a/tools/perf/util/probe-finder.c b/tools/perf/util/probe-finder.c
-index f3f9a15..dbd26e6 100644
---- a/tools/perf/util/probe-finder.c
-+++ b/tools/perf/util/probe-finder.c
-@@ -1209,6 +1209,12 @@ static int copy_variables_cb(Dwarf_Die *die_mem, void *data)
- 	tag = dwarf_tag(die_mem);
- 	if (tag == DW_TAG_formal_parameter ||
- 	    (tag == DW_TAG_variable && vf->vars)) {
-+		if (vf->nargs >= vf->max_args) {
-+			pr_warning("Too many variables (> %d) in this scope."
-+				   "\n", vf->max_args);
-+			vf->ret = -E2BIG;
-+			return DIE_FIND_CB_END;
-+		}
- 		if (convert_variable_location(die_mem, vf->pf->addr,
- 					      vf->pf->fb_ops, &pf->sp_die,
- 					      pf, /*tvar=*/NULL) == 0) {
-@@ -1256,6 +1262,11 @@ static int expand_probe_args(Dwarf_Die *sc_die, struct probe_finder *pf,
- 			vf.vars = true;
- 		else if (strcmp(pf->pev->args[i].var, PROBE_ARG_PARAMS) != 0) {
- 			/* Copy normal argument */
-+			if (n >= MAX_PROBE_ARGS) {
-+				pr_warning("Too many probe arguments"
-+					   " (> %d).\n", MAX_PROBE_ARGS);
-+				return -E2BIG;
-+			}
- 			args[n] = pf->pev->args[i];
- 			n++;
- 			continue;
+ drivers/mtd/nand/raw/nandsim.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/mtd/nand/raw/nandsim.c b/drivers/mtd/nand/raw/nandsim.c
+index e673fcef08d2..f85d8ce9bdf1 100644
+--- a/drivers/mtd/nand/raw/nandsim.c
++++ b/drivers/mtd/nand/raw/nandsim.c
+@@ -2265,15 +2265,15 @@ static int __init ns_init_module(void)
+ 
+ 	ret = ns_parse_weakblocks();
+ 	if (ret)
+-		goto free_ns_struct;
++		goto free_wb_list;
+ 
+ 	ret = ns_parse_weakpages();
+ 	if (ret)
+-		goto free_wb_list;
++		goto free_wp_list;
+ 
+ 	ret = ns_parse_gravepages();
+ 	if (ret)
+-		goto free_wp_list;
++		goto free_gp_list;
+ 
+ 	nand_controller_init(&ns->base);
+ 	ns->base.ops = &ns_controller_ops;
+
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
