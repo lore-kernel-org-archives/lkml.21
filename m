@@ -1,123 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798624008;
-	b=vJxZ1qHllByfmxyd2CfieMDv3sIcEduqd0EuTiCrRxJAdYTKbAlQwegdmS4T93mPgbhS
-	 9BOCTWf2LVUVxDU+b4NW3ibKZbqMABP14ta36+HXsX7g0AQPBug052/NxdKjcmhj2OUNK
-	 3m4zBT6v1wZ+MTiWMoxp9q+YFBh0SmknAMONSb+xDytHst27Ug9j60yOYZmmnLfVZQp0m
-	 UzqdDQbZD/OqpI1rMpt09r9F82k9fteM1UvmEgsZfj04T+Uqw338vW1UbT3dsfhYJZGsO
-	 EbxFI/FBzau6Uwd6kRZpIT3+sV17RTWDrbirPGMPdoeOGrJnCvj6h56KXHWsI4JO3jw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798624008;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=kmaPvtm7YJ7twi37dQJCTyXU5UA3S2kXsWffcr6EHCQ=;
-	b=n/TGl4Jebhh5wxU5XwWwm5Nt7xUYxCebBLB+acdCr6nTEe407LzvsWsmooLd0U/RSCq8
-	 lMJyNH7sdtwzQ6gOW/T2XDbxq+CmaIsYob39ocpW64MMV+EcIdKJTqmmmDmIYL5qhZi9d
-	 0E+da8/W3+e/01aUV0FysL63PMf3mF9QV52q7/tIgRHImglfYBEsOopgnr94julZD+Src
-	 0/ys7OF1k6rUjsugu3W6rsJinAuTk4sJf7fPjieYxwFFhRIT8oZcLj/fczzpW9vmDY7wT
-	 aWi2AQaNQO+lk91c/QMoniGsXUrpTYsYIrzIASO7vcy4xLgAjSXVAUJ/CzUlGFnoaIg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LdTaEqVy;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MSpcsLAv;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798624057;
+	b=4J66Twrvy8ZbffCMxc2rDW0r+L0hAC+ZTmjbeTVGIYi2ajjsfnzAGg//Oo9id7j3CLav
+	 mWFIfOQYUk+27E++W/ZYbQdu7C0BuEDi3z114fPPYDbCXRMZd7HYTJjepP3xNa/QLp6C2
+	 /8YSsHewIY7cdei2Rw1kmpzQnGH0bHdSFmPkXhzp4R4Jl398boGuUGeA77MbZgopLN2yI
+	 ch2DZO/Ld2cOk92j2lIvrcm9s74PSCPA/4gEdl4HIjMLrEcBFiadSgSe/1BkpdBpknG5P
+	 c5XZetEJyReYQm6ax+0uKsJdb+VzqA7SSPqe8bEUf0wzMYXKv1Oj04xcpPdFz27w7sg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798624057;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=p+N6DAuw7wGt5HBqM1EmP7Wj0XeFusybbVzXMBik1Uo=;
+	b=Q0sklWM0fE6tpPyxZtU+jpoecmhDEN4H0lnwqNAGbsYufoMBZs8tCP1W6XFE8olhTx9B
+	 SiulGM5mVp8FQjESR2ye8l8wRDM3GCA7lIwNzX/Vepvi0AdJoEBMbTg+bpW3KNBLG0+Oz
+	 k0BY/1hTuEShz6DtxWZgGX+v/VH4kUwF7Tt2AIKCQqc/gEYRZUgjauCYviOMyCP18OENw
+	 o9qHQ3INHUbBq7BqZuhA5cX3DN1Chk9z0UIU7CB4/1RlT3ZgcKULNwcP6ezSaSSozM/SI
+	 w6bDpIhJihTL51r0UFw3GpX2DupnoZO3iL3AvSXfH+opAyi2Lk5AoIay03jdNmi9/8Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mwYyU7tP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 712D4606A6A6;
+	Wed, 30 Dec 2026 09:47:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mwYyU7tP
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798624057;
+	b=MJt1ZfP6clbJ1Gcwns6pt57sSc/0b/vy/tOVA8K6+5/G8QMx8GqRlswi4JQ9DA86ubbP
+	 d0Ri1LCMGAOK9WAhPbB+QCLkfHxbNjPm3+fKToAa6kL4wzZZgou6fenzVQ6vdEcSTYE6R
+	 L44U/7BvYpXgPXcCxNblP+ZP5kB5h4dmsPtyW+1qOASvs3/tfQE2ol8GrmdbMojECr2ct
+	 n5X9DyqPxwUW81dcK6CYM359pw4HWMJII7PXrQMiWWoFxg9ytxU18F5A4b9lQ7Om1jBMT
+	 ptASew4qMKncuWOHjj9xM7SBIQimcuVxW0znZnYSsoLXbaB6Qp1DRxFF+K2gv6S0kxA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798624057;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=p+N6DAuw7wGt5HBqM1EmP7Wj0XeFusybbVzXMBik1Uo=;
+	b=MeGeeUWsomxsel+L1Qled3w6JmNAyIt6MXfPhun/YiTJeszW8I/r0/bI5/6jaDmiAa+B
+	 mkcx27+GKNM766nkdHYK722CzDZD45Kc4cgXHUOTbqpcLIVOBdKbY2AaRGjKpDEZz/WxD
+	 RwVsQYts4oGyYrFN0XiJcB0UujJShtrJeZsY2ibE+ggMMfMT8zUDkngRM4RASYoTyTErl
+	 50aJazlAvoopgyWBE134vzYqmZeHgq72a6pWOWJEV7idOVptBpHzyWCnJWKD77dL5CMxe
+	 OJtGNC1SJAGWRRw5Lcxofb60zQkCQtVpqymTBx7qPLx+gElfaulCw6Le8mP7GbpzyZA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1BED606A6A6
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 09:46:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1BED606A6A6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LdTaEqVy;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MSpcsLAv
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU6Zq32973855
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 09:46:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=kmaPvtm7YJ7twi37dQJCTyXU
-	5UA3S2kXsWffcr6EHCQ=; b=LdTaEqVy7QKcY79uKIDtQxBMyXgpGX0rP/UwFGz9
-	cKAZF+2U4WVlmurX+x+haQOaPlCEjleFYKjnnNDU07xpZH52LrwwuEQLgp1DCykM
-	/22Kv7vMT83cfhrPLLgsjAgo0uwzZio1ph3LFAv1MMUbL4QNdRGA51jMUPBqktXZ
-	lWTBPQmsHhVdTah7RyWuwyaF6GjdkarpBKLSWY47MuPw2UgZjomLwDpJRuFUG6A9
-	F4bYsIElfrI4JMx3gZjDkrgDXWOn/PnlNAbodp+bqREDAJLCeNK8MM/YyDtCUWGS
-	KLOFL2AfuiMBYRH6nFK5y6UvPcOQ1cyeHHA68sWWyOD87A==
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvuayrv61-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 09:46:46 +0000 (GMT)
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e410e4b8adso5608189b3a.3
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 01:46:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798624006; x=1799228806; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kmaPvtm7YJ7twi37dQJCTyXU5UA3S2kXsWffcr6EHCQ=;
-        b=MSpcsLAvJ/SX0x1eYbEhvCLXAksB5/o0gLjfdNnk2gKRm7DCSs6phguu5lkiOz1Fyn
-         EOnbohPqCp+al6w7CXzUqBfGYg+QyfZMYEPVMztFugj+a4FtbyAhptgR+j8NsHHds35r
-         GG5q4cFvL8Uf994g3kW8bAFX4YeRphjaG/qCxkJMghJDovJB9mHno15c0APP2LwhWZzn
-         ILgYdHxJ/bRm1aIXaPtFrDQDSS25RXfNZ670sVahYjYWVWkGTONprQwNWinkczJQB6j8
-         3uo/Tpsf6PZYHmHLiVKnj+O2NkOiSEFDtlSfHPY5bc20Z3xG5WLDfqPUfy/qXyjWfI/1
-         kgiA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798624006; x=1799228806;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kmaPvtm7YJ7twi37dQJCTyXU5UA3S2kXsWffcr6EHCQ=;
-        b=fX4XTHMxetva0v3guJmKjg96EJtiIzx64jlZheW7w0X1z7sVzd5uWUm5ZjtEu2rqHz
-         Bt45ezi+/Sqka1a9/MsGNr7bjNQpoTDO8ROZo8KUUoEYqmfkTls3/zx8qOBISigncnoy
-         MfsIQpU8/BO6Cjpc2YlJ5MNSNDfA5gUNBVrgM7jlHfXrI1+LbWXC4lt/p7W/DJRr4pZ7
-         co4RwyFzZMyuKIvBC1o9+ku14rpUEZLpz3llrRrA+nv/FvfN8ie5sBkjDAgulk+1HeTM
-         WlGtbqHVA32hngspWAYwPtK+I+Z+NqqXK/4ClxPysWHIG0xaNTyuzGb5JzjrSYXv5vtB
-         k4pg==
-X-Forwarded-Encrypted: i=1; AL+hErHfmd4EcoyBg6jIg3aY+oMiNLkkNyMJpXmVtCw5cgePzgJhE7B2DlOVCDWfL6dBbh3PE0DW+A2et/HCU78=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFWkLifyv4C9FbzsRQZ4HgcLK+m1V6wtBDV1vNOL/931cMDN4I4
-	ZGciaxqSnsZRgVxXkOrwI8j/GVkFbmPcSfiGI2BuPMwU3o88t08ggk250YPcQNVOZTA0oBRU13I
-	7tIOYc0tvKlEwt2idUt909hMyVfGEflLBB93fcSKDGruKIJGxQAnSbsRrJVffI1xXzrw=
-X-Gm-Gg: AZFdTZddU6icQzuESyFz2RoQdLEDuVbtg9BdDJRvplLRWYdXiM43ofPChC4FTOS9/py
-	BSGgLZyEeC0wIQZoOCym4Ax5hIFi94OrqOohKTwp++PRx/95Wlp01V/qIa4m/cWRaygNTb4Lh4+
-	xQKLikoUA6lJJV7FaSp4QjQoLulMoktiSnJW9gZgV8UXASptcsw4xm/Rgh7fdClon2x84FOTDpu
-	j0Q1qjsTQgaYCkU4u8i9nnYiokeYUkL4AQnTS3jBAbTISdKOqS3IorWgSoEyHdm3k7170Z2lD1d
-	Tv+U4XXLEuX4AeGDFjV1qxim/06Q5kYeWu29pNY2FAXlXOhZMS4D+tGs+dJ8fY6dQG1PdhhTTPI
-	krMMSAWAk0a1oju+gRLnDq9r/KdSped0P2c1cbEcXj4GX2ekXgevlV0DBxQboSBVtopWdIdkpOa
-	NSsWsxpZi6
-X-Received: by 2002:a05:6a00:428d:b0:8e2:c9c5:32ab with SMTP id d2e1a72fcca58-8f274e06628mr20725202b3a.34.1798624006260;
-        Wed, 30 Dec 2026 01:46:46 -0800 (PST)
-X-Received: by 2002:a05:6a00:428d:b0:8e2:c9c5:32ab with SMTP id d2e1a72fcca58-8f274e06628mr20725184b3a.34.1798624005776;
-        Wed, 30 Dec 2026 01:46:45 -0800 (PST)
-Received: from hu-raryan-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246264551sm24209834b3a.30.2026.12.30.01.46.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 01:46:45 -0800 (PST)
-Date: Wed, 30 Dec 2026 15:16:39 +0530
-From: Raj Aryan <raj.aryan@oss.qualcomm.com>
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, Raj Aryan <raj.aryan@oss.qualcomm.com>
-Subject: Re: [PATCH v2] arm64: dts: qcom: Add PMIC thermal support for Agatti
- QRB2210-RB1 platform
-Message-ID: <azTS//a9THjFBUEO@hu-raryan-hyd.qualcomm.com>
-References: <20261029-pm4125-adc-thermal-v2-1-8f405d9dac96@oss.qualcomm.com>
- <8ddb1fcb-5d16-4a58-8279-a8f574021626@oss.qualcomm.com>
- <au2aS7m7DrpA6B9R@hu-raryan-hyd.qualcomm.com>
- <f1d45e77-cdd0-4136-b77c-b7e7e8fc31a6@oss.qualcomm.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id B7C1D1F000D9;
+	Wed, 30 Dec 2026 09:47:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798624057;
+	bh=p+N6DAuw7wGt5HBqM1EmP7Wj0XeFusybbVzXMBik1Uo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=mwYyU7tP7i41KHfLzjMJO2nqc7jCqyI3JnYGxd5j0qOzuYPOHEMViCGT/VzHn3RZg
+	 wSrNZ93da3f/t8V5lVOsMnPfLr0pDUGnpkJDQlk/a6Q3T3wmrG0o0Y/WfDgf6MmiFI
+	 e5HutXe3oakhVovGQCDd1dgwUP58TkFgvdLhTH0z3FH/2DK5wXqrJFuisMrUrA/ICV
+	 79mBKVqYBZrTXktGvVw7wQ5Ks2ro9mAF0clWuq2bdwwe6LNGxdwDd/pv+pxpp7i8vU
+	 vZiu1f5V+ysm/EvhJh2Dxl/oxVAo6aAlEpHzV5myEEY0Uh9VWEXAlOwC5TQqNGkbD+
+	 4xTVJ8sVSkXmA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4256558A8C;
+	Wed, 30 Dec 2026 09:47:36 +0000 (UTC)
+From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
+Date: Wed, 30 Dec 2026 18:47:35 +0900
+Subject: [PATCH v3 1/4] xfs: wait for direct I/O in the pNFS layout
+ operations
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,68 +83,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <f1d45e77-cdd0-4136-b77c-b7e7e8fc31a6@oss.qualcomm.com>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAzNiBTYWx0ZWRfX1lXBL18bNz2z
- jTkmhr6wfblZRJS+P+ywjkKh0LtXryU8CZtzs8uEWVx9EyQGC9cmLrBQLsh52ThMmBPr+vz3q6y
- pjVfhzGqK6xlAaf1hEOWx8TupXEwe9A=
-X-Authority-Analysis: v=2.4 cv=cMx1IVeN c=1 sm=1 tr=0 ts=6b34d306 cx=c_pps
- a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=EUspDBNiAAAA:8 a=8xc0dK1XP5pXNCGLba4A:9 a=CjuIK1q_8ugA:10
- a=IoOABgeZipijB_acs4fv:22
-X-Proofpoint-GUID: sFL6nf9lsIFqM1MaWiBgWSer2lqvqTR_
-X-Proofpoint-ORIG-GUID: sFL6nf9lsIFqM1MaWiBgWSer2lqvqTR_
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAzNiBTYWx0ZWRfXwXD6vuSGUse1
- S127erDtB3Rns5Yg3Xni73U2352hhcvZuvd92+py8H4wP4Vjd1Q5kxWsm1par+8eIpkYBzuB7VH
- kHnPJ4zpPtfaJYUZiisT/W0MY2VQmKcI7/00cD1tRjMo9ELs5OvjmMsLAk8BV8SlNqKcJMPrXD8
- KCNaJRK8+SL4jWUhTyP+NilLwmwqMlmMQFvEZ9wFCIxdVJxQ4Q7zF7sHuZTK3IpX+7tm+hNoZSR
- 8DBUy5ODvERHbKPv9XEYoUvCvDpAuR6MNuZpHZhn/Y44ZYlJ3VPs6ZUSgV9ccm6xJzcFs7xaycM
- 9JqHVfK6uvInE4kczzPafUbdRhQzzBYR+iRJHrpvNyv+FdrRLMwRipp4n8jWz5i16Cqh1U04N6e
- U26ehSg568zRyHGQ9VAHEHlpDPa2AGxyd+9EqyxGRhYCyLSIZZKkINAf3a+VdlxnHhXENcNOu3J
- OR0AMPDKCfmXArGipcQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-30_01,2026-12-29_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 priorityscore=1501 clxscore=1015 adultscore=0
- malwarescore=0 phishscore=0 lowpriorityscore=0 suspectscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300036
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261230-xfs-pnfs-delalloc-eof-v3-1-c04e646b0abe@samsung.com>
+References: <20261230-xfs-pnfs-delalloc-eof-v3-0-c04e646b0abe@samsung.com>
+In-Reply-To: <20261230-xfs-pnfs-delalloc-eof-v3-0-c04e646b0abe@samsung.com>
+To: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org
+Cc: "Darrick J. Wong" <djwong@kernel.org>, Dave Chinner <dgc@kernel.org>, 
+ Christoph Hellwig <hch@lst.de>, Chuck Lever <cel@kernel.org>, 
+ Jeff Layton <jlayton@kernel.org>, linux-nfs@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, pdaejun@gmail.com, stable@vger.kernel.org, 
+ Daejun Park <daejun7.park@samsung.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798624054; l=2207;
+ i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
+ bh=US+wmYFvvqjP5/v9yNBEPlyzH7deEdbD9EYMTey4MG4=;
+ b=b3GPMg9xREj3qVt/Qw7r/k9fnVJ1XTHWrhzZUI82YIDPu3zfZw4qNj7iuVYNi7h7CqDAZlvnp
+ U5l2inmXIxZCfBJ2Iw5Xg+FH5daNC4nNsfdpdmKGzCj/Q1ZQSmmiu9e
+X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
+ pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
+X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
+ auth_id=1122
+X-Original-From: Daejun Park <daejun7.park@samsung.com>
+Reply-To: daejun7.park@samsung.com
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 18, 2026 at 02:11:10PM +0100, Konrad Dybcio wrote:
-> On 11/6/26 10:13 AM, Raj Aryan wrote:
-> > On Mon, Nov 02, 2026 at 02:06:27PM +0100, Konrad Dybcio wrote:
-> >> On 10/29/26 2:47 PM, Raj Aryan wrote:
-> >>> Add ADC channels for msm, quiet and xo thermistors along with
-> >>> their ADC thermal bridge nodes and thermal zones for PMIC
-> >>> thermal mitigation.
-> >>>
-> >>> Signed-off-by: Raj Aryan <raj.aryan@oss.qualcomm.com>
-> >>> ---
-> >>> Changes in v2:
-> >>> - Moved XO channel into pmic DTSI file. 
-> >>
-> >> You only moved the channel, not the associated nodes, please
-> >> complete that.
-> >>
-> >> Konrad
-> > 
-> > This change is specific to agatti QRB2210-RBI board, if we move the
-> > associated nodes in pmic DTSI file, then it might get included by 
-> > other board files which might not be exposing them.
-> 
-> But that's the point, the XO channel will always be there, no?
-> 
-> Konrad
+From: Daejun Park <daejun7.park@samsung.com>
 
-You're right that the XO_THERM channel is always present on PM4125
-hardware. However, on other targets using PM4125, the XO thermal zone
-may be served through adc_tm directly , in that case, the
-generic-adc-thermal bridge would not be needed, so we should not add
-this in DT unconditionally I think.
+Async direct I/O completion converts unwritten extents and moves i_size
+without the iolock. A READ layout can then describe finished data as a
+hole, and a LAYOUTCOMMIT can move i_size back over a finished append.
 
-Thanks & Regards
-Raj Aryan
+Wait for direct I/O after taking the iolock, as fallocate does.
+
+Suggested-by: Christoph Hellwig <hch@lst.de>
+Fixes: 527851124d10 ("xfs: implement pNFS export operations")
+Cc: <stable@vger.kernel.org> # 23ba20ef280c: xfs: take the invalidate lock while mapping a pNFS layout
+Cc: <stable@vger.kernel.org> # 855abf2cf8cd: xfs: test for realtime and reflink under the pNFS locks
+Cc: <stable@vger.kernel.org> # e735d7fcc69b: xfs: take the MMAPLOCK in xfs_fs_commit_blocks()
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+---
+Tested with pynfs and delayed I/O. A READ LAYOUTGET during an async
+direct write returned NONE_DATA. It now waits and returns READ_DATA.
+
+A client that had not answered the recall committed blocks outside its
+layout, and a readahead in flight made the LAYOUTCOMMIT wait after it
+had read i_size. Without the wait in xfs_fs_commit_blocks(), 423 of 888
+finished writes lost data past the new size. With it, none of 704 did.
+
+nfsd samples i_size before it calls ->commit_blocks, so the LAYOUTCOMMIT
+reply can still name the smaller size. I will send an nfsd patch for
+that separately.
+---
+ fs/xfs/xfs_pnfs.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/fs/xfs/xfs_pnfs.c b/fs/xfs/xfs_pnfs.c
+index de7b8ac884..06b5a49997 100644
+--- a/fs/xfs/xfs_pnfs.c
++++ b/fs/xfs/xfs_pnfs.c
+@@ -159,6 +159,9 @@ xfs_fs_map_blocks(
+ 	 */
+ 	xfs_ilock(ip, XFS_IOLOCK_EXCL | XFS_MMAPLOCK_EXCL);
+ 
++	/* Wait on dio to ensure i_size and the extent states have settled. */
++	inode_dio_wait(inode);
++
+ 	/*
+ 	 * We can't export inodes residing on the realtime device.  The realtime
+ 	 * device doesn't have a UUID to identify it, so the client has no way
+@@ -327,6 +330,9 @@ xfs_fs_commit_blocks(
+ 	 */
+ 	xfs_ilock(ip, XFS_IOLOCK_EXCL | XFS_MMAPLOCK_EXCL);
+ 
++	/* Wait on dio to ensure i_size has settled. */
++	inode_dio_wait(inode);
++
+ 	size = i_size_read(inode);
+ 	if (new_size > size) {
+ 		update_isize = true;
+
+-- 
+2.43.0
+
+
