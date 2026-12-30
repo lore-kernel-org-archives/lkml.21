@@ -1,79 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798659405;
-	b=HtpZoYl7RxEPMdGTY0CufLX34008BTL87+jd7RzIrgjcIa+tyala473YGHjmnCAAWCTJ
-	 aETHp3NOeoKFPQB7k6ePWguudPRdo/zZxmxDRY8CCmHAyaidr4fhmougitrtvaLpoqnY4
-	 TFHMriyofaqo45c8nTi8dZKiPPQUpAeBwUEBxc5OOjeclbo5mdvKCXsrC4HplUeTb/Y0Y
-	 /WtEwAiHdWjz/W/AF9xApNlDUCS1o/IG3kbGA85w1j6w1MMBAzdPCWG+Kn18HnvfttFmR
-	 w4Tx8FGdpt+9XBGLqlfticxHPfzSXmrbxnkm0O7ZlfGN0XI7++PeK0VZiY+3Aq7iZng==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659405;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=c3QOhjXksJucZlBVvKksTK/to+ZNXxX0W/bgtGMmOik=;
-	b=pzd7E8uPrXK6TV8v5ZGz30tDND/HW7uZaCl6luTNwQEdfB/1xKX/6vO7XunxgeJJxiJD
-	 cIuZRdhvzMcNI7thiLhUyAH494EW784MNWFQ2Rqv42RV5xIac5Y6sXwVAaMZWld3Tis66
-	 jFSeolYJxoveILyC5AAZRGX8NERhJXeEMWz2TIQhnYJ5Rl8mkL0JyFkAoPd8Ur+OR4jBJ
-	 tPs+OWjIzwuLZ6azYqLGVLS4E7H9vEg05u7nGaQLgFv3JvaylXYMJ++vkXz/erZtShw4E
-	 a7RjuFa5xPSE2lXpRyowO/a4SVMRn21r7Wt4MT+xGOICQD0uoN7QD3nh8VOMZWTX0OQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FaGVJK5j;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798659484;
+	b=yN/iocOeFtbpBw1E8GIgn5C1Jk8O5rFVrkFp54W/D/2XKjKqTp1cuiY7tbPnf6Epw3B7
+	 6zb+4WKATfFq0ZvgoV37G7WKy5UJ3BTKsdkbjhMnhQugPRwhKZ2JSuD8uPvhKtXAm+SFI
+	 39gHMLNKxBBz1sWr6NgtaFBL+GCnDdk/aDvuVazWTeMqNP6jUFww7tP5YMordAA+gz2uc
+	 PbgP2DI5/Nwm0Z9XkfNnA+dTBbUfEl88QASKC5SOO3zPKgy+ljyYzkLbOfDzDgh5yrzzx
+	 MiGTNXgNCD74039xUw86KEKcK6e2l5u/J2fQHwnyg9NWGDWJElbeCMX4cgn8pPA3UXQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659484;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=A1DvePFXsjl2WcI52a4twTIW3amnSVnxXPs7ptZsxtc=;
+	b=Eaj9eFCIkWUx/3m5JlNG7sZTqKBKMmtQF8EzPocb/xgd0OxXOU0IlP8ZZ4v5i2jVfrpB
+	 xpIfsTJCygeJ9KOmbndh4nCpfpD/SI7Er97O2WP5Tg8zTTGt2o2jEmPplcZOXRNekTWTn
+	 dEfNlYZpJqDsftpFeIELxrzqn3IL2m8vrXUGc9gxG5UQd2cC1v3kPk0A919Fm4rF3G9AD
+	 +1C9n0rV38rXPq4GyQ5bOGYH6HeIQVudtyuX183+4V9H4G3Ps88fHFhUWj5/wgpQOHBrM
+	 d+gdd9TBCpOExO+dB+M8aCgUwwXYCW4Dn3wRv0BFKNizIRITm2NOUP3Lt7qGgNhOxyQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=foO5+j+I;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DAA5606A31F;
-	Wed, 30 Dec 2026 19:36:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7A98606A31F;
+	Wed, 30 Dec 2026 19:38:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FaGVJK5j
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798659405;
-	b=RC9U428fBerA7Fykl5m5e2YvYrFl6FqOh2EM/0O+J3JcZQ+Is3us+yh0+O+YAokYmuSE
-	 XgKzTZrINwRUuWJBhdc3Rm9+tYDlsBdWixA+GFQHVlGkiVd1q4ar6U4eQSAD7bgtt5A7G
-	 YniPBSbF3nrxPMtKl9/kzRNZT5BRxwaWLakA2+Miz53S6NBerrB9Z3e9/6TS2Bq9ik/T1
-	 z3urXYBG5ouaETSoi1NmWme4ahTBukcrUm0SEIHedJRkNW/fb8AapFA82P5cc6eVZh1Ra
-	 /dbKKgETqQrz/xLdFvmWt1Mn9PrBD2yAiptOQkTbqyFFrMZq8DmV0A1ogTCypEP6Rrg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798659405;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=c3QOhjXksJucZlBVvKksTK/to+ZNXxX0W/bgtGMmOik=;
-	b=QiVOOw7KhwUeWgUuBeJrYn95TSZ/HnPhZO3BrgH7k4h0sbxicxuVrQ0YJxa2kpt1nWN0
-	 RsTl/jEbVa//fyrvW4gyXT+SXlh5j/+zFqkcOMCJH9Ok7vIChax9jPQ2riD/w03YXh8KO
-	 vXu61U94lZJExaKn2CKE9lRbNuDFiOL9y3lhrVLu+Pd3GINu+iYOCWPIljEc9z6IsGWiv
-	 FGZf7iONG9BuiVLT/sWjbmtWeZJPf4pqskymAz1CFTUOfMtTQUAs3T3Ne+rjD+09kZM+x
-	 pgoO+cUglWqz3MBvIMWtka75up5KIwlNu/GjHCx5zmhKFsXcMkzcrrchaQzB2NjPcog==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 740591F000DA;
-	Wed, 30 Dec 2026 19:36:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=foO5+j+I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93DE31F000DA;
+	Wed, 30 Dec 2026 19:37:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798659405;
-	bh=c3QOhjXksJucZlBVvKksTK/to+ZNXxX0W/bgtGMmOik=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=FaGVJK5jvTKjpJrzkXDVaBRj4HRSUAKQxnNJLxH3LkY3rb69Hefe4muswlVVvAHnP
-	 gIBq4ZWIOClWwmEu3ZKDNQVIbENxe4+/8pLXE6vqYFzlyGrbNRfo3zLpcmj0rPI4T3
-	 2ESgvcS89T+7V+IGh0+lZv453EpEyOZJzRZbTquDLrVDJTVHjfQqeIbdKYk2lBnOAb
-	 rFBQ1czYohkfcEHhLnWOr1QyNt3SBTDpAQnk6n3gX5ckSp35U30r4btSeO7w+CLBb4
-	 zpMyAZZ1hrV/hnJCvOZyLQ1mNPx3DGq0ym4thx7KFdbddreiqBgoR+qd4h3T7V2neW
-	 HVeK1Tl3A9bew==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EF65A58C38;
-	Wed, 30 Dec 2026 19:36:43 +0000 (UTC)
-From: John Vrachnis via B4 Relay <devnull+john.al.vra.gmail.com@kernel.org>
-Date: Wed, 30 Dec 2026 21:36:43 +0200
-Subject: [PATCH RFC v2 1/2] crypto: asymmetric_keys/x509 - Use the obsolete
- authorityKeyIdentifier
+	s=k20260515; t=1798659484;
+	bh=A1DvePFXsjl2WcI52a4twTIW3amnSVnxXPs7ptZsxtc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=foO5+j+IqGFbbVgp90PyHAStijWNg1aoGYXQ8NyNG1AYDw+4WrlqB7NPQfDOSc/PE
+	 0nP2QgOiD0AwU2VX7tvvn20pyzCDzufVAG+pmW7ENlsKEDM+w+HzIw3mY9NHpMcx2N
+	 DHj5s9rUPQqDxlL9oN2qPXgEpKsRYweSoWNaXD2OAmS1OGK+TQCEetfb5qi7LYxtkj
+	 7bV+T26j+7eZrqCHdIIxVTOI1L/sZeyg0noBW7Th/DNoR3eZfrTO18t2HX8xtLLxje
+	 xSPzNvX1UbNbvDb8C5T9aiWtS9HpPBdykzGw6thO8KjBG/vKfB94ArP75BRkhQ65ha
+	 z64qA6AcgIW2g==
+Date: Wed, 30 Dec 2026 21:37:56 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Paul Menzel <pmenzel@molgen.mpg.de>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Anastasios Papagiannis <tasos.papagiannnis@gmail.com>,
+	David Hildenbrand <david@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Alexei Starovoitov <ast@kernel.org>, linux-mm@kvack.org,
+	bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+	llvm@lists.linux.dev
+Subject: Re: [PATCH] mm: Build remote string copy only with BPF_SYSCALL
+Message-ID: <azVdlLsVccLE-bxc@kernel.org>
+References: <20261230113900.536865-1-pmenzel@molgen.mpg.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,295 +70,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-x509-obsolete-akid-v2-1-1e260b99a89f@gmail.com>
-References: <20261230-x509-obsolete-akid-v2-0-1e260b99a89f@gmail.com>
-In-Reply-To: <20261230-x509-obsolete-akid-v2-0-1e260b99a89f@gmail.com>
-To: David Howells <dhowells@redhat.com>, Lukas Wunner <lukas@wunner.de>, 
- Ignat Korchagin <ignat@linux.win>, Herbert Xu <herbert@gondor.apana.org.au>, 
- "David S. Miller" <davem@davemloft.net>
-Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org, 
- linux-kernel@vger.kernel.org, John Vrachnis <john.al.vra@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798659402; l=9589;
- i=john.al.vra@gmail.com; s=20261124; h=from:subject:message-id;
- bh=OJETmu+n8XSe6poFnLO/7FpLP43OkIpJkn23E/t3HF4=;
- b=4hQVfo1Y7UDMxtRYbyEos/C6XICA0/7aRuJmP75BRuJUUeehKDQJinnMPKxCiMOgXLbkStQ9x
- ySZNy49Cl/fBOC4Q8xS8/26eU7lZm3s+6YSYRqITCir42LLd17WSo97
-X-Developer-Key: i=john.al.vra@gmail.com; a=ed25519;
- pk=dsOoK9BfFDyY0QBd5ot7lbyvsclTm7pCUIO6KCzcalc=
-X-Endpoint-Received: by B4 Relay for john.al.vra@gmail.com/20261124 with
- auth_id=1629
-X-Original-From: John Vrachnis <john.al.vra@gmail.com>
-Reply-To: john.al.vra@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261230113900.536865-1-pmenzel@molgen.mpg.de>
 
-From: John Vrachnis <john.al.vra@gmail.com>
+On Wed, Dec 30, 2026 at 12:38:57PM +0100, Paul Menzel wrote:
+> copy_remote_mm_str() and copy_remote_vm_str() are only used by BPF
+> helpers, and copy_remote_vm_str() used to be built only with
+> CONFIG_BPF_SYSCALL. The commit adding copy_remote_mm_str() moved the
+> code and dropped the guard, so kernels without BPF got unused code.
+> There is no other effect.
+> 
+> Restore the guard, and cover the new function and the declarations with
+> it.
+> 
+> With GCC 12.5.0, this shrinks the text of tinyconfig by 400 bytes on
+> i386 and by 512 bytes on x86_64. For use cases like putting Linux in the
+> flash ROM chip, that is a win.
+> 
+> Fixes: 69d38c792c53 ("mm: Add copy_remote_mm_str()")
+> Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
 
-Some firmware ships certificates in the UEFI db that name their signer
-only in the obsolete authorityKeyIdentifier extension, OID 2.5.29.1,
-from the X.509 v2 drafts, rather than in the RFC 5280 one (2.5.29.35).
-Two such certificates on a Gigabyte X670 AORUS ELITE AX (BIOS F42f)
-make every boot log:
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-  integrity: Loading X.509 certificate: UEFI:db
-  integrity: Problem loading X.509 certificate -22
-  integrity: Error adding keys to platform keyring UEFI:db
-
-Both certificates have Subject == Issuer == "CN=GIGABYTE", no
-subjectKeyIdentifier and no 2.5.29.35 extension, and are signed by a
-different GIGABYTE key, which the 2.5.29.1 extension identifies:
-
-  2.5.29.1: SEQUENCE {
-    [0] keyIdentifier  (16 bytes)
-    [1] certIssuer     Name: CN=GIGABYTE
-    [2] serialNumber
-  }
-
-The parser doesn't know 2.5.29.1, so x509_check_for_self_signed() sees
-a self-issued certificate with no AKID, takes it to be self-signed and
-verifies its signature against its own key.  That fails with -EINVAL,
-and the certificate is rejected.  The same certificate with a 2.5.29.35
-AKID naming the same key loads.
-
-Recognise 2.5.29.1.  When there is no 2.5.29.35 extension, the
-self-signature is bad and 2.5.29.1 names another key, treat the
-certificate as not self-signed and use the keyIdentifier as auth_ids[1],
-as if it had come from 2.5.29.35.  certIssuer in the old form is a Name
-rather than GeneralNames, so x509_akid_decoder can't parse the
-extension; parse it by hand, and ignore it if it is malformed or has no
-keyIdentifier, as before.
-
-An extension that names the certificate itself, by its
-subjectKeyIdentifier or by its issuer and serial number, is ignored too,
-so a damaged self-signed certificate is still rejected.  If a
-certificate with a bad self-signature has no subjectKeyIdentifier and
-its 2.5.29.1 has only a keyIdentifier, there is nothing to compare it
-with, and the certificate is taken to be signed by another key.  The
-same already happens with 2.5.29.35.
-
-Looking at 2.5.29.1 only after the self-signature check has failed means
-that no certificate that is accepted today is treated differently.
-Using it for every certificate that has one would stop some from being
-linked to a restricted keyring, because find_asymmetric_key() doesn't
-fall back to the Issuer name (auth_ids[2]) once auth_ids[1] is set, and
-a signer that has no subjectKeyIdentifier can't be found by key ID.
-That includes genuinely self-signed roots with 2.5.29.1 and no
-subjectKeyIdentifier.
-
-A certificate accepted this way has not had its signature checked, as
-with 2.5.29.35 or when Issuer != Subject.  Keyrings restricted by
-signature only accept it if they find the key it names and
-verify_signature() succeeds.  restrict_link_by_ca(), used for .machine,
-doesn't check signatures, so a CA certificate of this kind that the user
-enrolled as a MOK can now be added there, as it can with 2.5.29.35.
-
-This patch was written with the help of an AI coding assistant (Claude
-Code), which wrote the code and this description from the root-cause
-analysis and test plan I gave it, built and tested it under virtme-ng,
-and ran checkpatch and sparse.
-
-Signed-off-by: John Vrachnis <john.al.vra@gmail.com>
----
- crypto/asymmetric_keys/x509_cert_parser.c | 142 +++++++++++++++++++++++++++++-
- include/linux/oid_registry.h              |   1 +
- 2 files changed, 140 insertions(+), 3 deletions(-)
-
-diff --git a/crypto/asymmetric_keys/x509_cert_parser.c b/crypto/asymmetric_keys/x509_cert_parser.c
-index bfd10f019..b2518a72b 100644
---- a/crypto/asymmetric_keys/x509_cert_parser.c
-+++ b/crypto/asymmetric_keys/x509_cert_parser.c
-@@ -36,6 +36,8 @@ struct x509_parse_context {
- 	const void	*raw_akid;		/* Raw authorityKeyId in ASN.1 */
- 	const void	*akid_raw_issuer;	/* Raw directoryName in authorityKeyId */
- 	unsigned	akid_raw_issuer_size;
-+	const u8	*raw_old_akid;		/* Raw obsolete authorityKeyId */
-+	size_t		raw_old_akid_size;
- };
- 
- /*
-@@ -55,6 +57,126 @@ void x509_free_certificate(struct x509_certificate *cert)
- }
- EXPORT_SYMBOL_GPL(x509_free_certificate);
- 
-+/* The keyIdentifier in AuthorityKeyIdentifier SEQUENCE is tag(CONT,PRIM,0) */
-+#define SEQ_TAG_KEYID (ASN1_CONT << 6)
-+
-+/*
-+ * Read the tag and length of a DER element at @v.  Only the length forms that
-+ * fit in a certificate extension are accepted.  Return the header size, or 0
-+ * if the element is malformed or runs past @vlen.
-+ */
-+static size_t x509_old_akid_tl(const u8 *v, size_t vlen, size_t *len)
-+{
-+	size_t hdr;
-+
-+	if (vlen < 2)
-+		return 0;
-+	if (v[1] < 0x80) {
-+		hdr = 2;
-+		*len = v[1];
-+	} else if (v[1] == 0x81 && vlen >= 3 && v[2] >= 0x80) {
-+		hdr = 3;
-+		*len = v[2];
-+	} else if (v[1] == 0x82 && vlen >= 4 && v[2] != 0) {
-+		hdr = 4;
-+		*len = (v[2] << 8) | v[3];
-+	} else {
-+		return 0;
-+	}
-+	if (*len > vlen - hdr)
-+		return 0;
-+	return hdr;
-+}
-+
-+/*
-+ * Take the keyIdentifier from the obsolete authorityKeyIdentifier extension
-+ * (OID 2.5.29.1) of the X.509 v2 drafts, which some firmware vendors still
-+ * use instead of the RFC 5280 one:
-+ *
-+ *	SEQUENCE {
-+ *		keyIdentifier		[0] IMPLICIT OCTET STRING OPTIONAL,
-+ *		certIssuer		[1] Name OPTIONAL,
-+ *		certSerialNumber	[2] IMPLICIT INTEGER OPTIONAL
-+ *	}
-+ *
-+ * certIssuer is a Name, not GeneralNames, so x509_akid_decoder can't parse
-+ * it.
-+ *
-+ * Return 1 and set auth_ids[1] to the keyIdentifier if the extension names a
-+ * key other than the certificate's own.  Return 0 if it names the certificate
-+ * itself, by keyIdentifier or by certIssuer and certSerialNumber, if it is
-+ * malformed or if it has no keyIdentifier.
-+ */
-+static int x509_note_old_akid(struct x509_parse_context *ctx)
-+{
-+	const struct x509_certificate *cert = ctx->cert;
-+	const u8 *v = ctx->raw_old_akid, *kid_data;
-+	size_t vlen = ctx->raw_old_akid_size;
-+	struct asymmetric_key_id *kid;
-+	size_t hdr, len, kid_len, name_len;
-+	bool own_issuer = false;
-+	int seen;
-+
-+	if (vlen < 1 || v[0] != (ASN1_CONS_BIT | ASN1_SEQ))
-+		return 0;
-+	hdr = x509_old_akid_tl(v, vlen, &len);
-+	if (!hdr || len != vlen - hdr)
-+		return 0;
-+	v += hdr;
-+	vlen -= hdr;
-+
-+	/* [0] IMPLICIT OCTET STRING keyIdentifier */
-+	if (vlen < 1 || v[0] != SEQ_TAG_KEYID)
-+		return 0;
-+	hdr = x509_old_akid_tl(v, vlen, &len);
-+	if (!hdr || len == 0)
-+		return 0;
-+	kid_data = v + hdr;
-+	kid_len = len;
-+	if (kid_len == cert->raw_skid_size &&
-+	    !memcmp(kid_data, cert->raw_skid, kid_len))
-+		return 0;
-+	v += hdr + len;
-+	vlen -= hdr + len;
-+
-+	/* Then optionally [1] certIssuer and [2] certSerialNumber, in order */
-+	seen = 0;
-+	while (vlen) {
-+		if (seen == 0 && v[0] == (ASN1_CONT << 6 | ASN1_CONS_BIT | 1))
-+			seen = 1;
-+		else if (seen < 2 && v[0] == (ASN1_CONT << 6 | 2))
-+			seen = 2;
-+		else
-+			return 0;
-+		hdr = x509_old_akid_tl(v, vlen, &len);
-+		if (!hdr)
-+			return 0;
-+		v += hdr;
-+		vlen -= hdr;
-+		if (seen == 1) {
-+			/* A Name, with nothing after it */
-+			hdr = x509_old_akid_tl(v, len, &name_len);
-+			if (!hdr || v[0] != (ASN1_CONS_BIT | ASN1_SEQ) ||
-+			    name_len != len - hdr)
-+				return 0;
-+			own_issuer = name_len == cert->raw_issuer_size &&
-+				!memcmp(v + hdr, cert->raw_issuer, name_len);
-+		} else if (own_issuer && len == cert->raw_serial_size &&
-+			   !memcmp(v, cert->raw_serial, len)) {
-+			return 0;
-+		}
-+		v += len;
-+		vlen -= len;
-+	}
-+
-+	kid = asymmetric_key_generate_id(kid_data, kid_len, "", 0);
-+	if (IS_ERR(kid))
-+		return PTR_ERR(kid);
-+	pr_debug("obsolete authkeyid %*phN\n", kid->len, kid->data);
-+	ctx->cert->sig->auth_ids[1] = kid;
-+	return 1;
-+}
-+
- /*
-  * Parse an X.509 certificate
-  */
-@@ -127,6 +249,16 @@ struct x509_certificate *x509_cert_parse(const void *data, size_t datalen)
- 
- 	/* Detect self-signed certificates */
- 	ret = x509_check_for_self_signed(cert);
-+	if ((ret == -EINVAL || ret == -EBADMSG || ret == -EKEYREJECTED) &&
-+	    !ctx->raw_akid && ctx->raw_old_akid) {
-+		/*
-+		 * Self-issued, but not signed by its own key.  If the obsolete
-+		 * AKID names another one, the certificate isn't self-signed.
-+		 * It is only consulted here, so that it can't change how a
-+		 * certificate that is accepted without it finds its signer.
-+		 */
-+		ret = x509_note_old_akid(ctx) ?: ret;
-+	}
- 	if (ret < 0)
- 		return ERR_PTR(ret);
- 
-@@ -561,9 +693,6 @@ int x509_extract_key_data(void *context, size_t hdrlen,
- 	return 0;
- }
- 
--/* The keyIdentifier in AuthorityKeyIdentifier SEQUENCE is tag(CONT,PRIM,0) */
--#define SEQ_TAG_KEYID (ASN1_CONT << 6)
--
- /*
-  * Process certificate extensions that are used to qualify the certificate.
-  */
-@@ -631,6 +760,13 @@ int x509_process_extension(void *context, size_t hdrlen,
- 		return 0;
- 	}
- 
-+	if (ctx->last_oid == OID_authorityKeyIdentifierObsolete) {
-+		/* Only used if the self-signature check fails */
-+		ctx->raw_old_akid = v;
-+		ctx->raw_old_akid_size = vlen;
-+		return 0;
-+	}
-+
- 	if (ctx->last_oid == OID_basicConstraints) {
- 		/*
- 		 * Get hold of the basicConstraints
-diff --git a/include/linux/oid_registry.h b/include/linux/oid_registry.h
-index ebce40285..83b03e51d 100644
---- a/include/linux/oid_registry.h
-+++ b/include/linux/oid_registry.h
-@@ -91,6 +91,7 @@ enum OID {
- 	OID_generationalQualifier,	/* 2.5.4.44 */
- 
- 	/* Certificate extension IDs */
-+	OID_authorityKeyIdentifierObsolete,	/* 2.5.29.1 */
- 	OID_subjectKeyIdentifier,	/* 2.5.29.14 */
- 	OID_keyUsage,			/* 2.5.29.15 */
- 	OID_subjectAltName,		/* 2.5.29.17 */
+> ---
 
 -- 
-2.98.0
-
-
+Sincerely yours,
+Mike.
