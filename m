@@ -1,95 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798641104;
-	b=GB2bsjxvYhW0aQA9sqp0xnHezkeqdxuQcqDCO88BiHwrK7Nz70AI4t1HFXILR/q1Ofs9
-	 bba47WSwak6ZR6y8rtFS6Ws3ATJRM0B/32+pGjtEkCvG6OSHePpURBX6vXOL/qZweINVW
-	 MjiIbZmvMybrnFdIEfGvzjXSy3iQoO4pu0qOOgiJEmhij0P2OaZzTQ4YLYd4pgR3kOLIW
-	 J9E3KgsKii0K5q9w7XfSH/Zp+KzYm0KScLTcngLcX+Krd1xF0yXRJhIxXUmemcqFLvuMg
-	 TeDBZz+wcilBQR7BH3cp/O+ETkVq8QwWFQkgYDNocNwNOW253LdRhqUev04hxomNkhw==
+	t=1798641229;
+	b=CXMZf8X1LC6ehMIQqyVYujKUu/P2OIv5x4hhzOlvS3rH1eqcV+u6GwnYpmPS/Izn6mtQ
+	 MjimLid1VcoIe3YlK45TTBypxpLxZ2xCroAKevIySwW0NIxsbjnsCPe9wMrcW/lBRiPVA
+	 6rUeQWNri6Ned5/yhZAbu6Rw+iH7zTuCIKimPWdODDY+rJE4onuuCqQ2BDPDXMz+W2TIr
+	 5hBxC9dmhE6UzbP0zvcIlhQ/48mLIPYdROK57FR/FgtG/U7Wu+RlJFX/ktU1cwpzLXhik
+	 rYMEiuMt8F181Rv8MHaz7Y12Cmm3IRL0Jx7Qb/vi2hbT7tEm7S02Dun+sV0iUEXtXYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798641104;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=WoyNRJoFFiUxprzEjDbhq7MYF8FzRHPaZeAwi4wg5AI=;
-	b=OMc63trUgqrlWgXKOvYV8PN2aCk/Cu0Yu3qizFABENgVijBAS40Uzl7ic44tzpO+cCFL
-	 wBcDnKHIvU8L28YAlg1oFy5/U1UVsNM9sKeRQZ/RM3vTCSGvN61m4zQefiBokvURyLTKG
-	 ZznHhKrAZ+GAwr1RC6s0wpDYIjFdx+rUMM3XG4HGrMSJyLOyeNCdpcZDfP3Ws+sC1hEZt
-	 fE5VU/MG5jpfXkriup3x8jDs2SPCd4/Xz74HIcGhFl79ySYyw85czsBp11CG38JpHJhgV
-	 ehuSXXCYJlrxNqMnqxzymai9VKzxWGevpOI9ZQcBYLFq7VELDzL/Z0Gbb8TjiFd9HzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798641229;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/taE/wzq3I6DRjuyfzBE8IsWd3uMaPzm5yf56D122j0=;
+	b=2oW9vRAAQccaL5haTlWJMV+ZVRawwYpYLnQfMcFmTnj0FWGbTROgsu4xWkzzq9rkLZw1
+	 avwP7j3sS/uum8dXPZ467KpYTxLsKxgsSF/7H73zjIJ8STIYjh3LEPeP2PTznlCUVXw4V
+	 KQs3hwdSPuGE07LCqnzOhV/wNOrFO/sUqrfYhSB/A1BUy08cWBvcnB2r2r81QEiqAdYv/
+	 SIq+GVxNJWu56H3r8L7wO1K1rq5S8+82W4kaXco6FLMHCJY1UEhysHcGQPiTk1yOylF3w
+	 ndNUQCDhPxomCX2OnwvXebQ3i8EKC098f+R7AL9q+b1tlNquDhrifv6cHHV6ikF2fYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WTd2x43O;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Dt4S06kF;
+	arc=none smtp.remote-ip=115.124.30.112
+Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD32E606A335
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 14:31:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD32E606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 668A8606A31F;
+	Wed, 30 Dec 2026 14:33:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 668A8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WTd2x43O
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so67101685e9.1
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:31:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798641102; x=1799245902; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=WoyNRJoFFiUxprzEjDbhq7MYF8FzRHPaZeAwi4wg5AI=;
-        b=WTd2x43OiWXk4+e9DpsbawGDeXnG3oqBGdg8a4pNZKd+5RuCrTW4N53huNs0dC2+vi
-         gqx/0fSrF7zG3d2TKqdIVgwk9XS2nlKjPUEho5DuWB/YgEzfdtc5hOI4Lj1DO/OsMvrN
-         2lXltlgP2Y3toKu4xmOOlOCJ1y0R5QLxkFt1t5iAIq8WaTx3DZSs9gSHbA8QlH8dTM9R
-         ZtThcx7ONd/WVZpickT2RCVWi3WIN28GZsQzfjMDrj9DnNERFjfGqICZXXXCcIsERTSK
-         YGcj4Y7C2Qyes3lsdc4jJismGXvafmV4ZlVLdOpzerxJcFOcGm0/OI1+c8fsJ750FhUD
-         9L1Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798641102; x=1799245902;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WoyNRJoFFiUxprzEjDbhq7MYF8FzRHPaZeAwi4wg5AI=;
-        b=M5zMj5smXlLzpzQfBGnfWirhNJjOcM7+XrX4j3kNgHBjmNmDlOYtwrJ1FjcdxUYJvk
-         EOuXOzaaEsOcICkthlLufxZ1G136COJ0jGPPYj3LTzNJt7T/Ulcc3kbsToXyT42M/xgk
-         aQR297rmxaMjAXBZCOa6sY3Xds8E+k+hc9TpdmRtduAr1sR6cXvbt24+rF/DAmx8VFPL
-         4bLLTmOFObejodZTk/fwwlxByTHhkcl9KOYJy4xBrxyOrDqB8r5WtLpyABCRhciqe75M
-         cPqUpEQzxqWewEROAQFu/C0YC04NPVirz7JI8Z8nIzy4NO+JQgpnm4OuQZhCbpye7vBn
-         ay7Q==
-X-Forwarded-Encrypted: i=1; AL+hErHI1+8S1j/OtWrlX3ak1rXIPvaWoprKdiWB6IOsDUg3znDrw6BmY7AmsMXYNVy3t++4HGa5i9AoxCTUNdE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEc0wXPIApVjath3np0Kqr8Hlf2XmuipHva6orYwetpm/SXZCyg
-	hjsEsZ/nbZ9bo+axxYYWOGZ267DeVVWqMgtj+S+axucPlskozL1OWCDm
-X-Gm-Gg: AZFdTZdAmLz1spfuDBWuhGuytMdPKt0sCfwzI9CVLUHQJzZ94YFVyf29NlIxhe/fMno
-	lCCuz+9/rlotF5UdUMjK7yqHQweg9/kRGYMPCszCCsSFh+vzvBDZ/UGeUKON5GR625W0EW0/uDa
-	+CRgbQU/LK33E1l1GjdbYEcwUFw4fJdVa6cfBNd7d8X7N6Nr7+1RkEV3PrrjrVXlmQqcgO0hLyt
-	bYX9/D0/S1cWvLSZKkjHDpOSOc64qGVz0n0jnqr6fXik8wzH/8kgJ1ftypKl3nTzMrR+LmH4FO0
-	Hk14jrxkwZ8QzmYSbcWwkpo+OkS2kMYxNB96t5isajK9AtCs+ruXuuI9w92nYx9ro5Kw3TNpl/m
-	vc2jMZ3w527jKzzBJqMPy8FA40zvTknOjJ8zdZ8uOKgOfbGRq++pugN0ryrEx+C8AfmJerzjfuD
-	GSgJmfrqmB21cC4YHYfAeTzBsv9jjG8wOiCQLAkDaNXpz3d030O48yhh0hrRwYvpG91Siyizs6o
-	jDQt44luI2ZmB3fDoBysxwlN3aUyToAcpfItwCj02ftikWr7RPmpMEPgmH01nHvAwFrpnDP5DaG
-	DNdPpuaMxfaEEP6OGQW4Vjj6z6iO0zeWzXx1qX73EdGJ5/dP26gwVUX9
-X-Received: by 2002:a05:600c:8b74:b0:4bc:2d6b:66d2 with SMTP id 5b1f17b1804b1-4bdcf8914demr393162745e9.11.1798641101964;
-        Wed, 30 Dec 2026 06:31:41 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm930927365e9.13.2026.12.30.06.31.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 06:31:40 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: Luka Gejak <luka.gejak@linux.dev>
-Cc: Ping-Ke Shih <pkshih@realtek.com>,
-	linux-wireless@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Dt4S06kF
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1798641225; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=/taE/wzq3I6DRjuyfzBE8IsWd3uMaPzm5yf56D122j0=;
+	b=Dt4S06kF/DO3AW0Cpu+JZW98ZLhe5uhjdsxulDuI5F685mgVWYsD0JEHI98RX84SzHiDg2k6ivdDLo3RU0AD6RQyR5t5acYjV95mAXkdQcXd/ulQX/jMkqpsedl7Fy/aJHs2S2BA9lcbSEEgRZg2X7LNB1CNggxX5HHEgPuQ0Iw=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R221e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065140142;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=11;SR=0;TI=SMTPD_---0XJ5ecBk_1798641186;
+Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XJ5ecBk_1798641186 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 30 Dec 2026 22:33:44 +0800
+From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+To: ankit.soni@amd.com
+Cc: guanghuifeng@linux.alibaba.com,
+	iommu@lists.linux.dev,
+	joro@8bytes.org,
 	linux-kernel@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: Re: [PATCH rtw-next v2] wifi: rtw88: raise the TBTT hold time while beaconing
-Date: Wed, 30 Dec 2026 15:31:39 +0100
-Message-ID: <20261230143139.3744447-1-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <179691495059.971568.5205298597462487538.rtw-tbtt-review@linux.dev>
-References: <20261207090431.3520796-1-mehmet.fide@gmail.com> <179691495059.971568.5205298597462487538.rtw-tbtt-review@linux.dev>
+	robin.murphy@arm.com,
+	stable@vger.kernel.org,
+	suravee.suthikulpanit@amd.com,
+	vasant.hegde@amd.com,
+	will@kernel.org,
+	Ankit Soni <Ankit.Soni@amd.com>
+Subject: [PATCH v2] iommu/amd: Flush the full domain ID space in amd_iommu_flush_tlb_all()
+Date: Wed, 30 Dec 2026 22:33:02 +0800
+Message-ID: <20261230143302.201532-1-guanghuifeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.43.7
+In-Reply-To: <7nijfsiogq5qgyodptea4mfkjfgemehk2l7qafies2t7o74i67@xeyxwnxcqost>
+References: <7nijfsiogq5qgyodptea4mfkjfgemehk2l7qafies2t7o74i67@xeyxwnxcqost>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,18 +71,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Luka,
+last_bdf is the largest DeviceID (BDF) of a PCI segment, but DomainIDs
+are software-assigned 16-bit tags from a global IDA. Commit a3cf6ab35751
+("iommu/amd: Flush upto last_bdf only") applied this DeviceID bound to
+the DomainID loop in amd_iommu_flush_tlb_all(), and iommufd can allocate
+device-less paging domains whose DomainIDs exceed last_bdf.
 
-> Could we account for the actual beacon airtime here?
+On IOMMUs without IASup the flush falls back to per-DomainID
+invalidation. A kdump kernel reusing the old device table never
+disables the IOMMU, so its TLB may hold entries for DomainIDs above
+last_bdf that no DTE references (e.g. left by a crash in detach_device()
+between clearing the DTE and flushing the domain). Only those IDs are
+at risk: the loop still sweeps 0..last_bdf, and INVALIDATE_DEVTAB_ENTRY
+does not invalidate translation caches, so orphaned entries survive
+until their DomainID is flushed. If the new kernel reuses such an ID
+for another domain, device DMA could hit stale translations pointing
+to stale physical pages, risking memory corruption or cross-domain
+data leakage.
 
-Yes, v3 takes it from the length of the downloaded beacon at the
-reserved page rate.
+Restore the full ID space scan, as before the offending commit. The
+sweep runs only on hardware without IASup, during IOMMU init and
+resume; IASup-capable hardware uses a single INVALIDATE_IOMMU_ALL,
+and IVRS tables with DEV_ALL entries already set last_bdf to 0xffff.
+The DTE and IRT flushes keep the last_bdf bound as they are indexed by
+DeviceID. Also fix the stale comment: the function is called during
+IOMMU initialization and resume.
 
-> Could the TIM worker defer its download past the hold too?
+Fixes: a3cf6ab35751 ("iommu/amd: Flush upto last_bdf only")
+Cc: stable@vger.kernel.org
+Reviewed-by: Ankit Soni <Ankit.Soni@amd.com>
+Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+---
+v1 -> v2: commit message only, no functional/code changes.
+- Explain why only DomainIDs above last_bdf are at risk: the bounded
+  loop still sweeps 0..last_bdf and INVALIDATE_DEVTAB_ENTRY does not
+  invalidate translation caches; also describe the pre-fix risk of
+  stale translations on ID reuse (Ankit Soni)
+- Reword "once per IOMMU init or resume" to "during IOMMU init and
+  resume"; the sweep actually runs twice during init, from
+  early_enable_iommus() and amd_iommu_init_pci(), so "once" was
+  inaccurate (Ankit Soni)
+- Collect Reviewed-by from Ankit Soni
+- Tighten the message wording; git patch-id identical to v1
 
-Yes, v3 has a second patch for that. The loss is there on rtw-next
-too: an RTL8822BU lost 53 of the 280 beacons whose TBTT a TIM download
-covered.
+v1: https://lore.kernel.org/all/20261221113708.2727944-1-guanghuifeng@linux.alibaba.com/
 
-Thanks,
-Mehmet
+ drivers/iommu/amd/iommu.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/iommu/amd/iommu.c b/drivers/iommu/amd/iommu.c
+index 82217d28f12b..66d61e703007 100644
+--- a/drivers/iommu/amd/iommu.c
++++ b/drivers/iommu/amd/iommu.c
+@@ -1530,14 +1530,19 @@ static void amd_iommu_flush_dte_all(struct amd_iommu *iommu)
+ 
+ /*
+  * This function uses heavy locking and may disable irqs for some time. But
+- * this is no issue because it is only called during resume.
++ * this is no issue because it is only called during IOMMU initialization and
++ * resume.
+  */
+ static void amd_iommu_flush_tlb_all(struct amd_iommu *iommu)
+ {
+ 	u32 dom_id;
+-	u16 last_bdf = iommu->pci_seg->last_bdf;
+ 
+-	for (dom_id = 0; dom_id <= last_bdf; ++dom_id) {
++	/*
++	 * DomainIDs are allocated independently of DeviceIDs, and a kdump
++	 * kernel may inherit stale TLB entries for any DomainID, so the
++	 * entire ID space must be invalidated.
++	 */
++	for (dom_id = 0; dom_id < MAX_DOMAIN_ID; ++dom_id) {
+ 		struct iommu_cmd cmd;
+ 		build_inv_iommu_pages(&cmd, 0, U64_MAX,
+ 				      dom_id, IOMMU_NO_PASID,
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.43.7
+
