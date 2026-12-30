@@ -1,88 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.166
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798632880;
-	b=YS7N4gse3+F+3zmfM38LaMuvoPYeSs82QecQBw76+JTm8pc29exL5cV2M1IVolEMKyAv
-	 EEGS0uEjCqKTuQUlk6DjsLt4OuWiksSR1rtPx+4AmECBZEmeZ02WQJ1h4mRp2zF4fTetu
-	 W0PsZo7MGMnJ324WhCeelHbTuz5AYEaoU2obQ+HFONPWG4nYzDAmUgRwyNR6wwH84sTVr
-	 nKh2eK2Qk7xJNBCpXIojTpdB9tvxlhkxCbn0qQkOWVMLRmc6DxKIwhyDBX+6xCwfqb3HF
-	 Zn0pPzpTlAA0H2cTibhAw/g6Mk709kimfdnfTehmBuycY+yf4gaw48wgfgNm9YZSkFA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798632880;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Received:Received:
-	 Received-SPF:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-PPP-Message-ID:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Rspamd-Action:X-NC-CID;
-	bh=OzQfSHWOPbmUUTlEhlXexnL/+R8/2IxBC0wWTqzHLkc=;
-	b=hrw8c+rZJPxgkw+uagxviqvCIi/JBNTmUog1NzmS/ZI9STQV0aPcN5yuBXQvdhZViZ7a
-	 kg0wviIscwV1OC789H2/IgaJ7Ck/0IG+QvltcmEeSNG50h50zqK9CDNJyBHi7RfvzZjaF
-	 TIiMFf+K4SvUJYgYjZWLziT676MT0LirDMWid+wnYTDBhXAr/G4NLdaRsQ/ACDDT3Vf7p
-	 bB1q107ey7IhAnS/RdVRqvKXd1wi8EMlEU9wuTpa1XJY9aRZxD9dVxRj3HSfC+pqYsqW4
-	 NvUyd71o8a/lNt7MEftEQqIwS6HUyHHtuGDkaGhsghj5Vr62zHiSV3xU2abt0ew1JUg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phwe.de;
-	spf=pass smtp.mailfrom=phwe.de;
-	dkim=pass header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=jGSevcC2;
-	arc=none smtp.remote-ip=188.68.63.166
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.166])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.96.78
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798632891;
+	b=FUecoWi7JC/WiPuY450G1pquzJZcShbQsk3BlpighvOecBAqNnxTg7k0g5eclJEKFuo/
+	 SY1B52GL5h5u139Df0/ovPT3+ZCxw3IbzI1EdjR3vB5YkF2KZyX+yiY+q5XgZQyYP6IaS
+	 BtqzGXcGTBJttz60KMFr5/ql7U71uMwG9v02AfTVAvp3cP/PiTI0ImoxSsLN8E3IRDriY
+	 r01j3yBAoGN93atKul5ENXW5Criy8oQjERf3oXiop8fhH0TKogHAR7poboQnAmxCfXBNk
+	 oIJmTaTyby8B7j4z+wjEz/8v4H3wjS4aIkxNZTtxumwMbuGXyr8thQYYnnUioOK0Ahg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798632891;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
+	 Subject:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=uW9RfKYY9Uh90FCuum6Y6qCQPaZFvhH9hEmYHZPplOo=;
+	b=yJf3V+VJzf3fElJaMC9ndiwyMZB81A58tdhmsks6wq6+sbYzBxhwXMWtxNS/XabzEcK+
+	 FwdxxtDZ/bokRs38FkMWiixTJQfQq+DUeV65ffdVNNP3x9eX/vjRLSuffP0qpQmd9zd+N
+	 oJTyeeO8o1Hq0aHF2nDrGkwP0UTbIaA+9VReIkBr7BAXDF1VNgyxX80r1W7jkQ9f4UXc1
+	 WFvA6F4UAzGfdb2Yc5SRIis5cBplkhs5YmNt0co4VTQHb2ZzG36z+x8XfWNZb9p478qgz
+	 NXxiZgLC+v1cy/Tt68iBDWnwnlBHpHbRDRg80N4nQhaSYokxhEdwb+K7WDk39k10Mmw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=BwqKK4Ab;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.96.78
+Received: from LO0P265CU003.outbound.protection.outlook.com (mail-uksouthazon11022078.outbound.protection.outlook.com [52.101.96.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D069606A682;
-	Wed, 30 Dec 2026 12:14:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D069606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phwe.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phwe.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBAAE606A31F;
+	Wed, 30 Dec 2026 12:14:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBAAE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=phwe.de header.i=@phwe.de header.a=rsa-sha256 header.s=key2 header.b=jGSevcC2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=phwe.de; s=key2;
-	t=1798632872; bh=PBAgJB/wzY46hEBdhWlVlSsZNhdI+Dh6CburXorPb/E=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=jGSevcC2WhlmZShhKBLA/3vEyTxweNkldFLAKXpF9rU2AeDb0QNlNQCy1xul0V9c8
-	 kH3QWWQWuOw7QgedBHfXz0ltKy+B+Iulk+2UisF7tTbe69rBJbgyAsMxxQ6w+3NMLu
-	 x9EPg72TU4yIZYrc9W8+u25z6b8F8wg3d5+bMuxb9IoEDSpKprmona4CwpMSGlAO5F
-	 P4Og/7W3KCZHWcQyvn5vdwReGVbDDOcSowERYrLhp2d0igjqruzE6Mebi9cBBr+fVj
-	 brV0KGJZDBlTZwQkmyVjq6DpyouJjdDrBihH5497wURP9dbWNx0CbolDVi2TYti+2r
-	 6DjBgQbhB0bRg==
-Received: from mors-relay-8202.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jzpsh2PX2z4NbC;
-	Wed, 30 Dec 2026 13:14:32 +0100 (CET)
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8202.netcup.net (Postfix) with ESMTPS id 4jzpsh1cRFz4NVH;
-	Wed, 30 Dec 2026 13:14:32 +0100 (CET)
-Received: from mxe95c.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jzpsg6zs5z8sYN;
-	Wed, 30 Dec 2026 13:14:31 +0100 (CET)
-Received: from mandalore (p5dd25616.dip0.t-ipconnect.de [93.210.86.22])
-	by mxe95c.netcup.net (Postfix) with ESMTPSA id 2DEBD8019D;
-	Wed, 30 Dec 2026 13:14:27 +0100 (CET)
-Authentication-Results: mxe95c;
-	spf=pass (sender IP is 93.210.86.22) smtp.mailfrom=kernel@phwe.de smtp.helo=mandalore
-Received-SPF: pass (mxe95c: connection is authenticated)
-From: Philipp Weber <kernel@phwe.de>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Sergey Ryazanov <ryazanov.s.a@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Johannes Berg <johannes@sipsolutions.net>,
-	HW He <hw.he@mediatek.com>,
-	Zhaoping Shu <zhaoping.shu@mediatek.com>,
-	Daniele Palmas <dnlplm@gmail.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net 2/2] net: wwan: mhi_wwan_mbim: Fix use-after-free in
- mhi_mbim_ul_callback()
-Date: Wed, 30 Dec 2026 13:14:11 +0100
-Message-ID: <20261230121416.623279-3-kernel@phwe.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261230121416.623279-1-kernel@phwe.de>
-References: <20261230121416.623279-1-kernel@phwe.de>
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=BwqKK4Ab
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=y711KqQRYyUgKbdMdp7okDxN9sL2P6WBmZ7brFML8kwYJag1AIbNmO+eBXjpuMKWSDGmSNP2QF5iS3ARS1cN3VqLIAZPjBMXpkXRAUeFxQHz2U7f+Zq0dl0tDFMl8QgJtOsOf//TVUADUZUR8ZJwKUv0CRTBpQmyDZ0OyjS3diOhj1XnGcKd3aFLvz7Nn5RvN6xsO4jx2qSOchBofRMcqyj2gTkxhOHS58ETz9E/l0j2j9MgrERPdsUUlM79U7gm4kCqjU8zLhIJCljQvk4xqANN8JXtz+dgiznnvtsqJVlTu9Qk54PxKrrnPDVahln6KuxiCyHOE4cVU5JxPh5oLQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=uW9RfKYY9Uh90FCuum6Y6qCQPaZFvhH9hEmYHZPplOo=;
+ b=fsHhZVTrvi0fclZu30gYm6qaA1f6boZiZ00mVKShJx7ONhJ1tMFB1Hy+ZZkLfurymCwi0cgRrxAATSYsVALlX55ntPRTFchooXC8FEoWU1oU77ssKG3sBa2Z/yq6lrAMBtfL/NtJX900QS1L+4uI4P2BFol963sZI14IbDHzA8s4GvbD6NJE8aHOq+8U7nuCQqIAguERcfrpO1+IPYOPuPFow+JRqUK2VyqlTFEewf13B7iYj9l72T/1qxaNyfze94b6H43qAat7dqY0ZvLQN9Vf9MkEMtyosisjW+nn1d+IYLJdP6ZhMDJQK/LnOrwTUaKMu+A2tH6EBLcpbkzlyQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=uW9RfKYY9Uh90FCuum6Y6qCQPaZFvhH9hEmYHZPplOo=;
+ b=BwqKK4AbaWZ/khsIPHElvoVIdFNJWzHF0DxHlQeamE4tRjhiqzsaEN6Rl+aHSLq1A+hklJQKLG717iyEMnN7eu49S8xOremKiWXFRDTSmsWEsn6HLAp32EJQn7V8kx8LZfbSlm3R2PeymYfo2FJrV31K/LOjySsh7SVJh2PxQU4=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:1dd::12)
+ by LO7P265MB7885.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:40f::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.804.1; Wed, 30 Dec
+ 2026 12:14:47 +0000
+Received: from LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::2c75:3e95:64e4:65fa]) by LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::2c75:3e95:64e4:65fa%4]) with mapi id 15.21.0779.004; Wed, 30 Dec 2026
+ 12:14:47 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 30 Dec 2026 12:14:46 +0000
+Message-Id: <DNY258XX1QW3.1V2MKECUTXSHK@garyguo.net>
+From: "Gary Guo" <gary@garyguo.net>
+To: "Faris Alfarhan" <alfarhan@faris0x.dev>, <apw@canonical.com>,
+ <joe@perches.com>, <dwaipayanray1@gmail.com>, <lukas.bulwahn@gmail.com>
+Cc: <ojeda@kernel.org>, <rust-for-linux@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v3] checkpatch: add warning for panicking Rust methods
+X-Mailer: aerc 0.22.0
+References: <010201a2bec774cc-c9ae3fea-56f4-4319-9c76-6e7bcbda1295-000000@eu-west-1.amazonses.com>
+In-Reply-To: <010201a2bec774cc-c9ae3fea-56f4-4319-9c76-6e7bcbda1295-000000@eu-west-1.amazonses.com>
+X-ClientProxiedBy: LO6P265CA0003.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:339::10) To LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:1dd::12)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,127 +97,161 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: <179863286756.3060438.103591679698024939@mxe95c.netcup.net>
-X-Rspamd-Server: rspamd-worker-8402
-X-Rspamd-Queue-Id: 2DEBD8019D
-X-Rspamd-Action: no action
-X-NC-CID: IDKm6aRwDL5S02ZA0HqKLWpT1HQq0neNcOj56pmo9Q==
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LO0P265MB4041:EE_|LO7P265MB7885:EE_
+X-MS-Office365-Filtering-Correlation-Id: 56d67a6d-f938-4c76-3ea4-08df666e7eea
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|261223233116899003|18002099003|22082099003|10067099003|261021121427099003|261022075727099003|261022105027099003|261022113327099003|261021123027099003|261009223027099003|261021130227099003|261022115727099003|261021135927099003|261102123227099003|261026121527099003|261026140227099003|261028144727099003|6133799003|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	ufB5wqt6VgdcbOskqMl4AAs45T5Qb9IQF617V3U2sETr5nMyfsOKHcI8ZKeWkgL6YeKG4lIym2y0Pbc+8b/jWWy2rCxNsUrDSrTF3Qa3SOZ8xcYjMPXFebSelabim7w7nwwmedsy4+Le0Hyler40CYt00piXW5Vb2TlBknOyafnxxQ2biJBADUEM8uauWbrIahU4Smx27i5HYNhpJjfGrwaYI+qmE/dhhcSXkpxjgRiBYTzCWbDHGR79LXub1b4rHEMfGJdUu9UpBuXF4KNV2QGxh8kkWrhB4XqcITJSQOjAn6hS4rYhDLvU0NXnBfeePE4XKA1HS5Vs7slEbxiIZAeoEjXhExOQtSKM4EE3uaesQ9+93wdyGovn4mCrzNTPCBOoZRcRrVoqVo+D9MnxfJJl4ZVfiBQ1yHu/qH5gPeZrnZ8q8UzejE5yg5h52XAzl+8uDLnQyj762up/vOi3GWyVBg9G7vBtCYG3ey/adH8FsX/3pZjD3DBhiXe+GZj7zlx/yxH4wPg8Sulthqo8uJtMaRFLiBNBTO/sztrqCj4KnieisQAF+QbbTSMZaN+XcpE2QN/312aWeG6XwnXUf2tvV5uAD9OmmMOB5fPLtnU=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(261223233116899003)(18002099003)(22082099003)(10067099003)(261021121427099003)(261022075727099003)(261022105027099003)(261022113327099003)(261021123027099003)(261009223027099003)(261021130227099003)(261022115727099003)(261021135927099003)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(6133799003)(56012099006);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?cWdMNjN3citOVHJuRXc4RjFGSFMzdnV0ekpMMzMrT1JVVXJLQ0dNN1FlbERY?=
+ =?utf-8?B?ZXRvaXBqZ25vVUNhRUhjZmZJQmhMd01IYTlSNFZXamxtRk5hUFM1WFJuaURs?=
+ =?utf-8?B?YVZ6ZUYrWFd4SGxCeU9waEtSV3RWT0lSNXZPWXRtZEkxWkFSWUVjL0VGa01v?=
+ =?utf-8?B?b2t0ZWE2S05YSDNnckxONWlHVFA5L3M5WmxnWVBWVFFRZjMzUkZyVThueTg0?=
+ =?utf-8?B?NUtLYTNiTytiR3RwOXVWQnc2bEZKRUJ6ck1TR05JbXp3amVXeXorUjI3OUpz?=
+ =?utf-8?B?blpRWkVTT0dGbUoyZTVUS3p1YjlkZzU1NTNUUTJQaHZ6RCs4VWs1Q0Z4Y2o2?=
+ =?utf-8?B?UllhNkt2TTB3VXorWmdBMVZqZXVjV09IZmJLelA3VnJMdzVsNHhxY250SDdj?=
+ =?utf-8?B?alhYQVZDd0pzODNaOXY1VDRvRGJsSnBaaVNPeE93dXQ4TTB2cVd1K242b0hB?=
+ =?utf-8?B?eFUrZE5md1VrUml3YXpsc3l6MTVoeDFlSllXKzF3UzJsWXE3TWxiWThXSy9n?=
+ =?utf-8?B?aTVoWEt2RjlQWHBnVFNQdkNIS2wwL0ZNUjIrbEpNRkZ2aHJFOFZHc1lyUDRZ?=
+ =?utf-8?B?WEFOTnJtZTNqVVMvTHFTOUk0RzBBUGI4UE8xSDJKMENOcGZNQ3dSVVYwcHFk?=
+ =?utf-8?B?dCs0WTRNalRWS25SR1p5Vjg3ZzMzNUI0dG9xRnd2TXJmdDNQcVFZeVlhVlpQ?=
+ =?utf-8?B?ZU9nd1R3MzRBWlhtNmpaUlh5S1d4RW44RWlEV2tjcXZadFJQMEwvczlwdnpS?=
+ =?utf-8?B?K0FnbUUwc3BsaWpZb0xxTmt0bHVIZXA1ekJ5R0Npc0ZoQlV2clBjTm4xUUIy?=
+ =?utf-8?B?VXkxT1FUN1dEcnBnTitvQTE3RHlibTJ4bEdLY0J1YzllblJMQmNibnNoTEpL?=
+ =?utf-8?B?UCtiSitlTEVMU05ZQndlSXl5M1ArR21PdW1kUS83bE42MW5JdUpLeHpBQnJW?=
+ =?utf-8?B?TktFM2psYjdZcjRJMmF2UmZyOG1XZTJEZnREMzF1MkVRNkxEdVEveXFtZ1Vw?=
+ =?utf-8?B?Y1FvWXhhYThsTElOc3NRMndZelRXRVhGUENLa3Z2YlViNVVFV0svamFvU1M0?=
+ =?utf-8?B?dHZva1dIY3VURng5bkpqQ0UvcVluYlBvRFNCSm5DcXpleEJCSnFtWHNBV3ll?=
+ =?utf-8?B?ZWZIWTRDdWtBRy9uZWFvMlRFOExsMTNMSXV6aG9wTGNzSm1QbnhCcGxranhn?=
+ =?utf-8?B?cUg1UGpSWFpWWTVXdERZakNHSG5mcEpvb1M1YWNYek9Iam5yenRxUms0eUdq?=
+ =?utf-8?B?b3pkbEhtNjRQN3VBVnFZcVNuTWhaY2pVeXl6T3ZPQXZia3F3WTJTRDFIM3cy?=
+ =?utf-8?B?eUtjOWZza2U1MWVsTmFnNlZDbnRMZVY5M012UXpLZHZ1MVBLdkNIbDdLNXNs?=
+ =?utf-8?B?Nk9wcVZvN3dEYWpnbjhJMmozanhNVHZsNHlpQ0YzR3VPYkd2L2xlakdzbS9J?=
+ =?utf-8?B?K2dSd1Q2UXdTRnZIcEc5QS9vYUxhSHV0L2gwUitmNmR5VjN2bCt4ck9KTk1j?=
+ =?utf-8?B?WWxYZVlnQ3JleUN0Z2FrSHRrK2svWSt5eDVuSzJCaVEwaXYrWm8zaklXZzBi?=
+ =?utf-8?B?SnBRQ051dlhNajFVdHUwMGE4QkIwcXhqc3NHbS80QUhXc3E1Mng2bFZXbFZO?=
+ =?utf-8?B?MTV3WmtuOWhNSXVnRUplZTZMbFE0NHhDbWg0VkR6b2l6UzhoL3gyYURWQnFY?=
+ =?utf-8?B?NG5Ic05MckI2QiszajVLTEQ4bzByTTUxUVJBd3VkNkR1RzVqSTh5VTJQRTIy?=
+ =?utf-8?B?eUZPZ0hBV2tBK3RoSkdTZWRoQVEvcUlRZXB4VUlRSlUrUjdkUkRKQ01wY2p2?=
+ =?utf-8?B?VTVYT0I5QXZKTE40Nm5yTUZYWFBVSHFXeGdEZEtwbzYxaHRCS1d6ZFczQ1J1?=
+ =?utf-8?B?Y2NYcHgveFFKbVlwcVlqRDM5SEdmbit0THdEdEZERnFGRExpTGVudW0wdVJS?=
+ =?utf-8?B?SzZOM1daTEQxOEdIYUlzRllHUHViZm1HNVloa3pxMUxVUm5PdHVJRXRKT1ZR?=
+ =?utf-8?B?MHhtWWFENENMWXBaM0dQWkRLZnlmUUQra0Z1YlFWOWROOFk2N1o3V0c4UmNW?=
+ =?utf-8?B?c3IzMElBQ2NNQnBvbHdZdUY5bEIvQ3ZLRm9zdGg2TTlqNWVYN0JCZ1k4bHFs?=
+ =?utf-8?B?TTArblRGdXhuT0FKMGhaTEIxV09sYk1TdHFiQWQrZXRSMko2d3JpZ2FYMFQ3?=
+ =?utf-8?B?WVgvRzRiZ2hvbWYvMmpZS0wxdGhudVpNRHJHdzBRTGNkQklDV0tjMm9qWVVK?=
+ =?utf-8?B?NFpqRG0xaHBaZEhMMytCNUJPdWhscHRYTGh0aFAyaHdSSnBNZGYxb1FIcnFU?=
+ =?utf-8?Q?Ya9V0x9LU3NN9kgNa1?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: 56d67a6d-f938-4c76-3ea4-08df666e7eea
+X-MS-Exchange-CrossTenant-AuthSource: LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 12:14:47.3246
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: SBkNgF4sS6Po31ffRX0UqRmXOgJo1wm53BJZhgMqR76jlZcls19ZRbeUsYDkOX5SLn7qWo0y7QjKhKZ11tqH2g==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO7P265MB7885
 
-mhi_mbim_ul_callback() gets the link from skb->dev, but the netdev may
-already be freed. Deleting a link doesn't wait for queued transfers, and
-mhi_mbim_dellink() can't cancel them, because all links share the channel:
+On Mon Dec 28, 2026 at 10:31 PM GMT, Faris Alfarhan wrote:
+> Rust panics currently crash the kernel, so warn about common panicking
+> methods such as unwrap() and expect() in patches touching Rust files.
+>
+> Also teach sanitise_line() about Rust raw strings, including multiline
+> ones, so calls inside string literals are not reported.
+>
+> Suggested-by: Miguel Ojeda <ojeda@kernel.org>
+> Link: https://github.com/Rust-for-Linux/linux/issues/1191
+> Signed-off-by: Faris Alfarhan <alfarhan@faris0x.dev>
+> ---
+> Changes in v3:
+> - Fix Rust raw-string sanitising across multiple lines and hunks: mask th=
+e
+>   whole raw body in one pass and keep raw-string state until a real file
+>   header rather than resetting it at each hunk.
+> - Stop hunk lines from being mistaken for ---/+++ file headers during
+>   preprocessing, which could reset Rust mode and raw-string state.
+> - Use sanitise_line() for Rust comment-edge lookahead and restore the sav=
+ed
+>   parser state afterwards, so comment delimiters inside raw strings or
+>   comments do not affect hunk state.
+> - Only treat Option:: and Result:: calls as qualified unwrap()/expect()
+>   calls, allowing whitespace around :: and ignoring other types' methods.
+> - Exclude rust/zerocopy/benches from the check.
+> - Accept UTF-8 characters and underscore-separated Unicode escapes when
+>   distinguishing Rust character literals from lifetimes.
+>
+> Changes in v2:
+> - Rework Rust raw-string handling to cover multiline strings, multiple #
+>   delimiters, and b/c/r prefixes.
+> - Track nested Rust block comments and distinguish lifetimes from charact=
+er
+>   literals, so tokens inside comments or strings do not trigger warnings.
+> - Ignore userspace Rust and host-side crates under rust/ (macros, pin-ini=
+t,
+>   proc-macro2, quote, syn, zerocopy-derive), matching the updated
+>   documentation.
+> - Match qualified ::unwrap(), ::expect(), ::unwrap_err(), and
+>   ::expect_err() paths in addition to dot method calls.
+> - Clarify the warning wording and AVOID_UNWRAP documentation.
+>
+>  Documentation/dev-tools/checkpatch.rst |   7 +
+>  scripts/checkpatch.pl                  | 202 +++++++++++++++++++++++--
+>  2 files changed, 193 insertions(+), 16 deletions(-)
+>
+> diff --git a/Documentation/dev-tools/checkpatch.rst b/Documentation/dev-t=
+ools/checkpatch.rst
+> index 6139a08..270e1c6 100644
+> --- a/Documentation/dev-tools/checkpatch.rst
+> +++ b/Documentation/dev-tools/checkpatch.rst
+> @@ -303,6 +303,13 @@ API usage
+> =20
+>      See: https://www.kernel.org/doc/html/latest/process/deprecated.html#=
+bug-and-bug-on
+> =20
+> +  **AVOID_UNWRAP**
+> +    unwrap(), expect(), unwrap_err(), and expect_err() should be avoided=
+ in
+> +    kernel Rust code unless absolutely unavoidable.  A Rust panic crashe=
+s the
+> +    kernel, so prefer proper error handling.  Calls inside comments or s=
+tring
+> +    literals, including raw strings, and in userspace or host-side Rust =
+code
+> +    are ignored.
 
-  BUG: KASAN: slab-use-after-free in mhi_mbim_ul_callback+0xfa/0x190
-  Read of size 8 at addr ffff8880066d0018 by task init/1
-  [...]
-  Oops: general protection fault [...]
-  RIP: 0010:__netif_schedule+0x35/0x160
+"unless absolutely unavoidable" is too strong. The actual case is way more
+subtle than this.
 
-Store the session ID in the skb and look up the link in the callback, as is
-done for received packets. mhi_mbim_dellink() removes the link from the
-hash and waits for a grace period before it unregisters the netdev, so the
-link can be used under rcu_read_lock().
+I am aware that the BUG message is also very strong. But we have more cases
+where `unwrap` is needed to please the type system (e.g. turning `Option<T>=
+` to
+`T`), where on C side the equivalent is just to neglect a null check and th=
+us
+don't require any _explicit_ BUG_ON, although having the same
+crashing-the-kernel effect.
 
-If a session ID is reused while transfers are still pending, their
-completions are counted on the new link. This matches the receive path,
-which also looks up the link by its session ID.
+90% of such cases you can avoid panic by making your otherwise infallible
+function return a `Result` and push the issue to your user, and that can be
+worse than doing a single `unwrap()` while your invariant is still
+self-contained. We had a full discussion about this during Kangrejos:
+https://lwn.net/Articles/1100873/.=20
 
-A reference to the netdev would also work, but deleting a link would then
-have to wait for all pending transfers to complete.
+So please reword the message to make it less absolute.
 
-This was discovered by manual code inspection. It was reproduced in QEMU
-with KASAN and a simulated modem that still has three packets of a link
-when the link is deleted. With the fix, KASAN reports nothing, even if
-links are created, used and deleted in a loop. Transfers that complete
-before the link is deleted are still counted. Not tested with a real modem.
-The kernel selftests don't cover this driver.
+Best,
+Gary
 
-Fixes: 668205b9c9f9 ("net: wwan: mhi: fix memory leak in mhi_mbim_dellink")
-Cc: stable@vger.kernel.org
-Signed-off-by: Philipp Weber <kernel@phwe.de>
----
- drivers/net/wwan/mhi_wwan_mbim.c | 35 +++++++++++++++++++++++++++-----
- 1 file changed, 30 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/net/wwan/mhi_wwan_mbim.c b/drivers/net/wwan/mhi_wwan_mbim.c
-index 030428912746..60b89c751fed 100644
---- a/drivers/net/wwan/mhi_wwan_mbim.c
-+++ b/drivers/net/wwan/mhi_wwan_mbim.c
-@@ -81,6 +81,18 @@ struct mbim_tx_hdr {
- 	struct usb_cdc_ncm_dpe16 dpe16[2];
- } __packed;
- 
-+/* The link may be gone when the transfer completes, so don't use skb->dev */
-+struct mhi_mbim_skb_cb {
-+	unsigned int session;
-+};
-+
-+static struct mhi_mbim_skb_cb *mhi_mbim_skb_cb(struct sk_buff *skb)
-+{
-+	BUILD_BUG_ON(sizeof(struct mhi_mbim_skb_cb) > sizeof(skb->cb));
-+
-+	return (struct mhi_mbim_skb_cb *)skb->cb;
-+}
-+
- static struct mhi_mbim_link *mhi_mbim_get_link_rcu(struct mhi_mbim_context *mbim,
- 						   unsigned int session)
- {
-@@ -162,6 +174,8 @@ static netdev_tx_t mhi_mbim_ndo_xmit(struct sk_buff *skb, struct net_device *nde
- 	if (unlikely(!skb))
- 		goto exit_unlock;
- 
-+	mhi_mbim_skb_cb(skb)->session = link->session;
-+
- 	err = mhi_queue_skb(mbim->mdev, DMA_TO_DEVICE, skb, skb->len, MHI_EOT);
- 
- 	if (mhi_queue_is_full(mbim->mdev, DMA_TO_DEVICE))
-@@ -499,20 +513,27 @@ static void mhi_mbim_ul_callback(struct mhi_device *mhi_dev,
- {
- 	struct mhi_mbim_context *mbim = dev_get_drvdata(&mhi_dev->dev);
- 	struct sk_buff *skb = mhi_res->buf_addr;
--	struct net_device *ndev = skb->dev;
--	struct mhi_mbim_link *link = wwan_netdev_drvpriv(ndev);
-+	unsigned int session = mhi_mbim_skb_cb(skb)->session;
-+	struct mhi_mbim_link *link;
- 
- 	/* Hardware has consumed the buffer, so free the skb (which is not
- 	 * freed by the MHI stack) and perform accounting.
- 	 */
- 	dev_consume_skb_any(skb);
- 
-+	rcu_read_lock();
-+
-+	/* The link may have been deleted while this transfer was queued. */
-+	link = mhi_mbim_get_link_rcu(mbim, session);
-+	if (!link)
-+		goto unlock;
-+
- 	u64_stats_update_begin(&link->tx_syncp);
- 	if (unlikely(mhi_res->transaction_status)) {
- 		/* MHI layer stopping/resetting the UL channel */
- 		if (mhi_res->transaction_status == -ENOTCONN) {
- 			u64_stats_update_end(&link->tx_syncp);
--			return;
-+			goto unlock;
- 		}
- 
- 		u64_stats_inc(&link->tx_errors);
-@@ -522,8 +543,12 @@ static void mhi_mbim_ul_callback(struct mhi_device *mhi_dev,
- 	}
- 	u64_stats_update_end(&link->tx_syncp);
- 
--	if (netif_queue_stopped(ndev) && !mhi_queue_is_full(mbim->mdev, DMA_TO_DEVICE))
--		netif_wake_queue(ndev);
-+	if (netif_queue_stopped(link->ndev) &&
-+	    !mhi_queue_is_full(mbim->mdev, DMA_TO_DEVICE))
-+		netif_wake_queue(link->ndev);
-+
-+unlock:
-+	rcu_read_unlock();
- }
- 
- static int mhi_mbim_ndo_open(struct net_device *ndev)
--- 
-2.53.0
+> +
+>    **CONSIDER_KSTRTO**
+>      The simple_strtol(), simple_strtoll(), simple_strtoul(), and
+>      simple_strtoull() functions explicitly ignore overflows, which
 
