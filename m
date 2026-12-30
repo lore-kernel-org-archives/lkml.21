@@ -1,45 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798656476;
-	b=vuJ8IsldK6h4+YNgE1ln/v0RhxmL8TjJfp4JZMZt8Rg7YqMIEc1yoh8Vfm3i2H7NOKA7
-	 q4bxD5brkYMSffqUrqvMRrtxc0yK5ZnVaVvejCyzzA8FyRqE6yQz8xPZeZZz0Xg97U4Or
-	 lD286IG2OpmaL0pWDxxOe1PUAY2tpgI5eO/TMr+3CKluH2lWYro+nJtVDN4w6C1xNbNvg
-	 FnkChLS9T5/6kSXkg6uBaf+06NnQGtEO7WktJh84rzCYRN0yYbupiVJ2XDqT/JkCL8ZOc
-	 KpEt7kcQ3LMT++LpuXzRbcJgC9JXDyskbSvPZHW5QZpD+whSGNDZz9EzXbJNhizk0kg==
+	t=1798656506;
+	b=w0/Hq5+BfSjFbo+pjhBZw9BOsN6Lt3dfb/CbYT9sCts1n3PbodzfQjBTYdZxKSEo1znJ
+	 FDkNPzeNRPGrGd8GWxvXFM863c55qK8AZ/5Akfgq+B0O1vKiP3iXhfAeFtxYQ3JvKV6U0
+	 IZq4hfylcj6S51ricUOldT0Oq7S35Tiho0sY8GF4jeIRSvQp5y8qCtyXEh5oJGFNEt74G
+	 G0fW7veUqD6z3WYLFSgcQ8COWmk/7f/m9rEHuFvy6URifk8jZncKISMVwr97LVKd4gl6I
+	 dI4U5yfkVjQa+rRP6pWffGu2gWjxEVn1cANWF0bzluETMwg5f8ADya3/JTFFud8YXSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798656476;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=/qIDDvqQBVMORF5ApocTDqXhePDDNxxuHg99msFYmEY=;
-	b=f67CCT4w1c83M9iJgpbVdsu+oP7JDof4zi5YLOuHZjU2fTCnFF9ch+5j9xh4I0kmhnev
-	 XQrDXVBH2GAIDxvUPUrR92/5EW4B6z/4KNObDJ3JzyPY0drneuHik/Zvl2bj/WfbCdIku
-	 CFUY8PM6jLnS2mEeH7v7tCze2qoXVod/rPfXP+0hyV62rQkQmPDfsNmIBN749VqiUySLm
-	 9qxX6wbXl6ohdkaPd2EtxXp9dgLgds57OwuvC/i3Fz+oOEB5a86or2vML5v3UR3xxO/4l
-	 YmydRKYDDVWFCNw+23UPn+codlkzVMimpn+PP8hoXdid2asb59N0w2P10Fmv5ia44Tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798656506;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/hg52OwByj5V+h9tnJrZHtazBOCoHxRTSYYOn24di74=;
+	b=if3gOC5GU8M0+FLIAHaZLdVgVRdyosbKckOm1ZwlISfNlFxe5kG/OnAxUbfcI35ziVn/
+	 sdt9n+g5Y+Mi3Pzm7u/67bKHLKTl4qWYbGSGx19OTjwD4oAq6FBFIt/L/iJ4uIH9NmbER
+	 hmPyAUxY2uu5ZUR2eMko6j8tm0SADMQTphTLGA0VcAKpMJxjmLHY4AQRAk8rfzgimifE/
+	 YT7y/uXsntxYs5vkgSRbL655FI1fV3uQGN4P5nU1KsYzqqg/oIKqQ0reitBqTfCNCrqIA
+	 jecSFPk9gh83fFEXnzbYiapZUxxRsvM7zNhcAoZnSfkA68FlKrlFqZDqxRlnqjZyJ7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHFAt9yY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXaCeKlZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A281606A31F;
-	Wed, 30 Dec 2026 18:47:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA2FC606A31F;
+	Wed, 30 Dec 2026 18:48:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHFAt9yY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5B9D1F000DA;
-	Wed, 30 Dec 2026 18:47:54 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SXaCeKlZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7ECF1F000DB;
+	Wed, 30 Dec 2026 18:48:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798656475;
-	bh=/qIDDvqQBVMORF5ApocTDqXhePDDNxxuHg99msFYmEY=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=kHFAt9yYwqcWYGu8fYlt4HT+y02EHDSgxVma+1qqFI032ztdPA+4zGVLG7j/pIHsx
-	 8vc3lb5YrjUGaI7Ezx74Q50GdEdZWa8Fqqm0qk/X9u4c8XyVZMZyBG+qJ23xj5Nw81
-	 OOpXC3SSMDpJqnsXk0T58ZvvEC33U2TbZr2B1hpkGIwB3dpsxA54TuOCj54/Ufb7AI
-	 d5dRCAsdc5eFHwzV+Z8zFZ5z4X3Ho3NLD9PQpNvAw5mltGQIiMTS7OZq5Ehul8WN/o
-	 1dDEyOMjRme8ZhGNrUXCEP1wOiwso7wgZTHWP32rD6IiVNcS2v9JLOqkvvyZwC/tvK
-	 MEnlcqSp8ij/Q==
+	s=k20260515; t=1798656505;
+	bh=/hg52OwByj5V+h9tnJrZHtazBOCoHxRTSYYOn24di74=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=SXaCeKlZXye4EYS78Jh/ilS+t4ZJIIc/ctiENPOSrqPw9BTeoBiOtr3+4dfaVjy0P
+	 Ziu8MVE208Ke+D58OImAQsF/0Qp6Mfm2t9VksoCnChIDw6s8/C2vJALPl2epAHfcp0
+	 DkAHOmfAU9mfmzLXye3tt9eVPYZEmOQnhu+4E/+3CMUva3yStUPJ9aZQA4bSyO+ny5
+	 /qyQ+KahPWIkiBWXbqX9ZlJZ2xjf87iUfsc5cgdGFKW8Ye7dQRMATXY9JcgmOCqHrh
+	 TaXyw5PddcbLDP3OueLzHeL3u+gHhuaHy9fRvYuvM+vPLOxoQHxHvdZDMuZ7BvF3J1
+	 f/7Qozz7nsf6w==
+Date: Wed, 30 Dec 2026 18:48:16 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>
+Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux@analog.com, Michael Hennerich
+ <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
+ Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Arnd
+ Bergmann <arnd@arndb.de>
+Subject: Re: [PATCH v3 9/9] iio: adc: ad7793: add firmware support
+Message-ID: <20261230184816.09802916@jic23-hlaptop>
+In-Reply-To: <20261216-iio-adi-legacy-platdata-v3-9-4c998810324f@analog.com>
+References: <20261216-iio-adi-legacy-platdata-v3-0-4c998810324f@analog.com>
+	<20261216-iio-adi-legacy-platdata-v3-9-4c998810324f@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,64 +64,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v1 0/3] kho: fix FDT property access and stale handover
- data
-From: Pasha Tatashin <tatashin@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org, 
- baoquan.he@linux.dev, pratyush@kernel.org, robh@kernel.org, rppt@kernel.org, 
- saravanak@kernel.org, devicetree@vger.kernel.org, graf@amazon.com, 
- kexec@lists.infradead.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- liveupdate@lists.linux.dev
-In-Reply-To: <ay699qEcHm2aYxlm@chrisdown.name>
-References: <20261224222938.811248-1-tatashin@kernel.org>
- <ay699qEcHm2aYxlm@chrisdown.name>
-Date: Wed, 30 Dec 2026 13:47:53 -0500
-Message-Id: <179865647351.942462.16040865126715343593.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=883; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=WKdFtllIhRICU4VYKVuxxV8p16c/xqcTNScjB5nETbM=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrNVHZVTEYZ+RAd1yK0aujLBuMBk12nUQ64A4WU
- Kxgf3Bv/siJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCazVR2QAKCRC7dyhM23N6
- 3o5LD/42rOsVV01r0qTOxF/jhvDe+M8GhbAIDp/0D14TtNeG8R7KLQ/J5LeYzHPgOlRA18cuR6/
- DY4HZstExwJyzF6ik/DSG2N/cwUWpMCUfPeDIJUgNSBjwNs1V0/jeFOKASFvskp4YGvRYWdhtTP
- wML8ItgugWAcY00fDyRPDJ+HsWImrn8iYBT64tvT1X5dKydq1ph8vaVAaIOejkUn/FyYYN/122o
- 5neygVQdtMZapemTIbqauV+cEnEKabkdoJmvYLjpMdkdAd1GY3GLPkoIy5e+1y8httxvVl1JQmt
- +MVw2xd0sNBXun3Tr3OGm3OvoAFVSGo12ccAtOdqWN18zPkek6r0FM6f9ZkFy6R/vfvRSI51WP2
- M/wB7OhhUcpgi/ABayBCGYnBfrriq4Galu2lOCd9Gn4IOGfrosZ6unWh1ddt4OkTQZ/qKQVPZaV
- 5Bq8lnsGMnFZq9GjX3mWF1vXwSpvwrt3Ao4pvs3/v5Lzlt6Lwf+6dov9DRoEuJmnGAhYya3bRPA
- wgz8ZO9kZXK0Af07BhF0utlBy+jELIS69Ql6frqMgeHkMgLTPVEdvQ4UVoLqmPbl8DuMENQeRkY
- Ho7i3e7X2zMfZIs3mvdMXZ48hxG4Em9WuNVxm+pPB0nyDJXgD7qPwKMRuGnGKQ8eAws5yqGDyhs
- D81+VkVAXviyWcg==
-X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
- fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On 2026-12-25 19:03:18+00:00, Chris Down wrote:
-> Hi Pasha,
-> 
-> Thanks, these look good. I reproduced each of these and have verified that
-> this series fixes them.
-> 
-> As an aside, this isn't necessarily something for this series to fix, but
-> stale properties can also get in through kexec_load() as far as I can tell
-> since userspace supplies the device tree there.
-> 
-> On arm after kexec -s in my tests doing kexec -c from the second kernel
-> ends up passing both properties on, and the third kernel then oopses in
-> __kho_radix_walk_tree() during early boot.
-> 
-> By comparison it booted fine when I removed the two properties from the DTB
-> first, so maybe that's something to think about as a followup.
-> 
-> For the series:
-> 
-> Reviewed-by: Chris Down <chris@chrisdown.name>
-> Tested-by: Chris Down <chris@chrisdown.name>
+On Wed, 16 Dec 2026 12:01:52 +0000
+Nuno S=C3=A1 <nuno.sa@analog.com> wrote:
 
-Thank you!
+> The driver refuses to probe without platform data, which no one can
+> provide anymore. That means the driver can not be used at all on a
+> modern system.
+>=20
+> Get the configuration from firmware properties instead, following the
+> binding:
+>=20
+> - The reference is REFIN (REFIN1) if refin-supply is present, REFIN2 if
+>   refin2-supply is present, and the internal 1.17 V reference otherwise.
+>   Parts without an internal reference need refin-supply.
+> - An external clock on the CLK pin is used if given. A 128 kHz clock
+>   is divided by 2 internally.
+> - The input buffer stays enabled (as it is at power-up) unless
+>   adi,low-source-impedance is set, and unipolar coding is used unless
+>   bipolar is set.
+> - The bias voltage generator and the excitation current sources get
+>   their own properties.
+>=20
+> Also add an OF match table.
+>=20
+> Acked-by: Arnd Bergmann <arnd@arndb.de>
+> Signed-off-by: Nuno S=C3=A1 <nuno.sa@analog.com>
+Looks good to me, so just that spi question on the binding to resolve.
 
--- 
-Pasha
+Thanks,
 
+Jonathan
