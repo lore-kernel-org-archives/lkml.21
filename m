@@ -1,54 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798644950;
-	b=WtI2WGXi6NIk6GkcRLEEGKow3UISbJzpX6kHOuLa+HStXnDaWK/+43dhIaaD6byYbNRw
-	 pKSF1AsTgxfq9vfn4ZidqHjo9jVYmEF1ZvKKIKL2wBPqh6FXLf7xYUWWVMr60AWhHeVMD
-	 J6Naa/mJeOuG7dChV4wOXL3M+nn5qnF0zkePOsjHT6Eo0EN61+hsM23+69SdnF3N+pslX
-	 H8oSYAaCHr8C1fAG3jCyLKkTHedSX6/XCVKQw1OjwxgyXMQ0ugpOd7d+yl5l1s8uMv+bk
-	 RgPOmVeiogBOSas2/bBzFtKSVK52aKgP103zwhfuyq13QiWz1WcQdYa9GpKFg0tdjow==
+	t=1798644956;
+	b=zaykvr/QjhoL1qEoLmSArqGqw/OLISYXXYXlM6PgnRrOrXyr0WEt1zNjaYphMRvC1dLs
+	 kV7I485/DLrclqsTgkerQq0Mcdld6+GuwGsP3ux/T00RPyM17ob6LdU1fGQhFDYN+SVYD
+	 rnFLyEock2EyldQjunpLFPxBURE8VPHv6MRFt0HkNIRpdD3HvAmGPfLgZlbolPykTlb2y
+	 BhLxztTgZRlnZ/0vYVNQL+hz67/Nqx+IIP7olmc7R9ZI+eCx0oRCWuE3dipgiuqNfz4Zb
+	 +xg+Tkx0S9aBVhKO9zL8rGbDYPKKYLrf+IUDp+69FWat8misSm+jyt8wS8ANsr/9y1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798644950;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798644956;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=fU3XKZob6vdxMaNxoE7zTUWC20CjlKbJatHqcG/TGkU=;
-	b=wbutC/OD4rrDN9DBKF8s0W+97p1XBwBrgd9WhQyMJv2QqRi8TeGUlFmjWQ7HoknhD8ns
-	 +eRjGqGgd0EjcfPjqgbpy8LsR9GBeSUb8jAspC2pubd5uLF4yXiY7Mbs7WStoiXPOrOE1
-	 2uDuEp4XmQdawCvxgbnU7ufK+Ouj+u6kzPCguIS0UzNwpvKk8L3C6z6GXGpu8BSqqjDoM
-	 oGy0C7kSEWTp8RHI3Vb6zIs7cURSLt+liLzL2nZmLLZDLApAmv/gcmQcv5gWvJhj9jqQs
-	 OKwc1xhG0VN/XLDzJhemxn6ZQ58A7zE8Ipu47DNAAVy+J/zBP/pJHMKkCl6aIdq2gog==
+	bh=OhFJnxoZ7dY704MjrCm4xPNHW5OWOIg7DBFu0zddgX8=;
+	b=pQTFQ9EHMEmfVxfnw9eMR9NAlqppauKqBwPLPSpNyl334yJ45P728iCUGy31VgeRBNRP
+	 0+hDzaJ+iDWA29MEc5e9aTyVHxFg+B0g4UuDIJR6eSe/R3QCJrNfRwYkgnj3t9LnDBU/V
+	 sG071q0Hec7UNcw7y4y1EbczHB9zZzkP48tDt9z4Ka4PagwcR46MFBbIEtXiIAhf0W2tb
+	 IdyDZ7DB8PuR+IR+bjHxNb9PEm3ABAyzVD1cBj8nJFmGqTfLwufmnGqfknRjAEzTY6XQp
+	 wjlhFwklqV98MI3H0RxR6R6BVqTb6usR1VQFhYb22a/UClWENOmPOYX/MwwiGLxTIsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+puYlj6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W1fu0zwl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31D72606A31F;
-	Wed, 30 Dec 2026 15:35:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01D62606A687
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 15:35:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+puYlj6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABF621F000DB;
-	Wed, 30 Dec 2026 15:35:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W1fu0zwl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36E641F000DB;
+	Wed, 30 Dec 2026 15:35:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798644949;
-	bh=fU3XKZob6vdxMaNxoE7zTUWC20CjlKbJatHqcG/TGkU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B+puYlj6loBy77ue+YV9JDWfyQLkYBSzv29RDsQjzUs+2ZAkw1ZdeDLLCo6yEsG9z
-	 c0lOPQqemilJY9wiNwSAnAvTYoupdHoSsfREMKtYFLXGN0sr5DjH7Mi70MSXVdcuJD
-	 6ycPaaykFSD33iXMxCCPT8pZCkjTR00THPS+BgNJPJEvMztoUIJKKbc1ZU55M4jNsK
-	 U9zV2kRqrwuU7aVtd4XD/AWupfCKo+Xw4FTrsKDDg7UV50lC8Px4yiFiqrwF3r9trf
-	 3C6dCvvUa8yGHHk9rUuN2fpJvpSepIexOQK9T9/ovErWgG3pmncRiZEsgl3eu4nAuu
-	 /XSYAAi5VfweA==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Jiri Olsa <jolsa@kernel.org>, Song Liu <song@kernel.org>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Yifan Zhang <yfzhang23@stu.pku.edu.cn>, Kees Cook <kees@kernel.org>, Menglong Dong <menglong8.dong@gmail.com>, linux-kernel@vger.kernel.org, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: [PATCH v2 09/26] fprobe: Initialize fprobe_ip_table in early_initcall
-Date: Thu, 31 Dec 2026 00:35:45 +0900
-Message-ID: <20261230150245.82233-10-mhiramat@kernel.org>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261230150245.82233-1-mhiramat@kernel.org>
-References: <20261230150245.82233-1-mhiramat@kernel.org>
+	s=k20260515; t=1798644955;
+	bh=OhFJnxoZ7dY704MjrCm4xPNHW5OWOIg7DBFu0zddgX8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=W1fu0zwlB72Ou3w45HDkcI7wzC7543MP7WLElkkb/p2dDU4OJRlKU0vAthf0LINIP
+	 Q/j0HTFrf5p8zxXDHZIr/Lr/h7/BxC97VA1IvtdR/LPAl5ckh2UtfASzBY93meNPEK
+	 nQ0/kpc48M+ADoRooYour5yrkccjP/4YjrbEosdnCLk9fcGR0FsDLdFA1jIuD/cUpA
+	 1VDBCtcLysbPgU2cOYJxPS+GYeLb+dNb1z9dkfoaOT4QXDyv7Te27srcHVQ9OBanmj
+	 teOwS0Q394NVDym6ZKAnSB/3479T2phMIn2dg9AQsW96AQwoLozTYiLCy8WpuSUBO8
+	 Hd6H60rJ9MCQQ==
+Date: Wed, 30 Dec 2026 17:35:52 +0200
+Message-ID: <179864495242.1742954.8193109975681154902@kernel.org>
+From: Konstantin Sinyuk <ksinyuk@kernel.org>
+To: Li Sheng <wirsbf@gmail.com>
+Cc: Koby Elbaz <elbaz.koby@gmail.com>,
+    Oded Gabbay <ogabbay@kernel.org>,
+    dri-devel@lists.freedesktop.org,
+    linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] accel/habanalabs: Fix pointer wraparound in CQ and TS offset validation
+In-Reply-To: <179790636982.778303.16046698881374453185@gmail.com>
+References: <20261211154449.3721432-1-wirsbf@gmail.com>
+    <179790636982.778303.16046698881374453185@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,85 +61,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-fprobe_module_nb was registered in early_initcall() while
-fprobe_ip_table was initialized later in core_initcall() without
-checking the return value of rhltable_init(). Any registration running
-earlier in core_initcall (or if rhltable_init() fails) would dereference
-an uninitialized rhltable.
+Hi Li,
 
-Combine table initialization and module notifier registration into a
-single early_initcall(), check rhltable_init() errors, and guard
-register_fprobe_ips() with an initialized flag.
+Thanks for the ping.
 
-Fixes: 0de4c70d04a4 ("tracing: fprobe: use rhltable for fprobe_ip_table")
-Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
----
- kernel/trace/fprobe.c | 28 ++++++++++++++++++++--------
- 1 file changed, 20 insertions(+), 8 deletions(-)
+The changes look good to me overall.
 
-diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
-index f050dbd60557..d6bf0a78f415 100644
---- a/kernel/trace/fprobe.c
-+++ b/kernel/trace/fprobe.c
-@@ -44,6 +44,7 @@
-  */
- static struct hlist_head fprobe_table[FPROBE_TABLE_SIZE];
- static struct rhltable fprobe_ip_table;
-+static bool fprobe_initialized;
- static DEFINE_MUTEX(fprobe_mutex);
- static struct fgraph_ops fprobe_graph_ops;
- 
-@@ -831,12 +832,6 @@ static struct notifier_block fprobe_module_nb = {
- 	.notifier_call = fprobe_module_callback,
- 	.priority = 0,
- };
--
--static int __init init_fprobe_module(void)
--{
--	return register_module_notifier(&fprobe_module_nb);
--}
--early_initcall(init_fprobe_module);
- #endif
- 
- static int symbols_cmp(const void *a, const void *b)
-@@ -1065,6 +1060,9 @@ int register_fprobe_ips(struct fprobe *fp, unsigned long *addrs, int num)
- 	struct fprobe_hlist *hlist_array;
- 	int ret, i;
- 
-+	if (!fprobe_initialized)
-+		return -ENODEV;
-+
- 	guard(mutex)(&fprobe_mutex);
- 
- 	/* fprobe_graph_wait_cleanup() may release fprobe_mutex. */
-@@ -1223,7 +1221,21 @@ EXPORT_SYMBOL_GPL(unregister_fprobe);
- 
- static int __init fprobe_initcall(void)
- {
--	rhltable_init(&fprobe_ip_table, &fprobe_rht_params);
-+	int ret;
-+
-+	ret = rhltable_init(&fprobe_ip_table, &fprobe_rht_params);
-+	if (ret)
-+		return ret;
-+
-+#ifdef CONFIG_MODULES
-+	ret = register_module_notifier(&fprobe_module_nb);
-+	if (ret) {
-+		rhltable_destroy(&fprobe_ip_table);
-+		return ret;
-+	}
-+#endif
-+
-+	fprobe_initialized = true;
- 	return 0;
- }
--core_initcall(fprobe_initcall);
-+early_initcall(fprobe_initcall);
--- 
-2.53.0
+> -					struct hl_cb *cq_cb, u32 cq_offset, u32 target_value)
+> +					struct hl_cb *cq_cb, u64 cq_offset, u32 target_value)
 
+A valid cq_offset already fits in u32 after the new bounds
+check, but keeping it u64 throughout makes sense to me.
+
+> +	u64 max_ts_offset = ts_buff->kernel_buff_size /
+> +				sizeof(struct hl_user_pending_interrupt);
+
+Nit: How about num_ts_records? That's what we're actually
+calculating here.
+
+> +		dev_err(dev, "Ts offset(%llu) exceeds max CB offset(%llu)\n",
+> +			ts_offset, max_ts_offset);
+
+I tested this under QEMU/KASAN with mocked buffers and got:
+
+    Ts offset(4) exceeds max CB offset(4)
+
+I know this comes from the original code, but while you're
+at it, could you also fix the message? Something like:
+
+    TS index %llu out of range for %llu records
+
+The comment above the check can go as well.
+
+Could you send a v2 with these changes?
+
+Thanks,
+Konstantin
