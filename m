@@ -1,79 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.100.131
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798634206;
-	b=t/mu8Mv+g77PTPvIlrd+l1DeyIsPTf+9HNx5Hk1zfc+2dXNk15Tjbj8XuQwHJvVUOfFz
-	 Lv6PpcxinaR6gVnOdOJyi12wRCRoEI50kbgB8Grmo8cebutkEXOh87sFj6zCtpAXIFVjx
-	 Ro/IhSj6NbGmVS7O5qoepaW0kP3Ro0q3TsnmDRxpurtM58gUW2cSpdy28v52Q2kOJf/X5
-	 FiTTG0HX0rt8zxH9z0cylsjgn/BmGNxsBzykXRjKPkkvH7NNLTBUgsXGg6lXO8cTv4kf0
-	 rjpT0KRbWuMjTdILIBFc6F6a0Pq1nhKpEl+cSr6DYJ51NPVzts6/8+CZw7ykUsFkipg==
+	t=1798634227;
+	b=pq3gzoLsDzAOXbPJZf5m7iDsVymceOiF+9u9Xw+J0fr3/ozW+xNQ9Mdp9RC7WU5f7DYK
+	 Nt99x2q2D9OQn3UAMq1d8uVtEjprFcUgWlDv1LPfO45Pc+1mYcsu5pL/x4fB3IWmRQHa7
+	 wqCRs528JeoeSHN4ermQHLV+V5aw3WIU9cYb/te+gxiXyoxhxg28bfMLq1EiN3e2HPrrQ
+	 +PKQG1eVyRivY1jz3NguS0kmXhf4hr+y2FnQkCwx4tHGMNwtV1INq0Rz9cSxzlpagYoRB
+	 pVSkpAlkb8pPxURveuS/BE3wqjsdOqfeqTNb6Bte5oWmy2+fRDVrEfdMZ+qrFlpXniQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798634206;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ALxaa0uywEg4p/AM5T4RCWWFpVH8kZxcJE0Z0ai0hPo=;
-	b=jngacRANqRxY6y4LUz5b0rMliAzwXdBAqnRStdLJFDId1Ge0LK1X1PbMYAFUXjQ7WHYl
-	 DKwWLkUIEoBbdkcHw/yaDHajN1M1QXEv6qVcu+ohQo6hWf7viAdVGguvr64xxJZgaUDrk
-	 2mjT896EM6GUALKAzNPUIC/79KYGTzXf1TwuABG2MChtIdeyhLPoprIdhZQBi6lu+/85m
-	 01aV1TqQoxpS+KP3MR5lFtKXABmAnBVm95hAH+WTtOu6lPh66l2vOQULw02bDAkHRCSwi
-	 RQM1dGb/Dye2/bjbqCjrdq/Y2J7yx/r31LIGguIfLLGZkGDVXfZRq6uFshD3g+i8h+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798634227;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
+	 Subject:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=MdkdDjjkAyqrwkL4ueDA3YTPQRoB6xLnjWdeyBx8qWs=;
+	b=H1XnZ7sbYnhmYtxV205y6nGpFP3eMEaBbHIuXGbLteLHV/uoWoxhN2btnaHTvIQxri7h
+	 lREf2ZVbBYvVt2Gl+6PTdyXb0OZFJBkIHvBN6jC+YZVOEL0bEP3LqbfkupfxT/j6qFMbm
+	 fUSVb5RRftiekPhGLq961oJRX6lhxnxeNDorvRP+XIbKzYd3f1bfZfLrqBtGqhi0S7pM6
+	 S8qYirm3NJVEXVBF/Pw6aTif+FWYJiSZ9Y2DLDFVfhRXR6Jfib3NSJrbxGjDB4C+nxGjj
+	 GhtMqG/tIZojeqMtNF2/ietNaN8uKOEecingfVLGRAi+NKjqykw5xwPY2l77yro5kbw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SI7baBnT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=E+cmAYjv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.100.131
+Received: from CWXP265CU009.outbound.protection.outlook.com (mail-ukwestazon11021131.outbound.protection.outlook.com [52.101.100.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4B3B606A682;
-	Wed, 30 Dec 2026 12:36:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F95B606A31F;
+	Wed, 30 Dec 2026 12:37:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F95B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SI7baBnT
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798634206;
-	b=Nc+PpsMbp8tGwBbDcbvUcK4mTHuBhIcpYtAXlzqkFEpfNBlRkXCmWWXBUXY+vgBIEhJ1
-	 6xyF7jYvkCwfsAIkb6UthYyUM1txbOslxWIAYvHxYr0/oW3WrBqM0wJdUGirdxwKCA0/1
-	 hzNJapIVFW6kSrUSIRv0Eq9CAPdSTVTOoefS3s55Q7S7ZMKsixIy3zk4xCjx9fD4WI+dq
-	 s47DnIS88PWOBgJUpqTw4x01qGdsSv/WOfRCIp+QVkUgUeynRvg06cwCxLXKMWVDfOKel
-	 oCEmzkRJFEPoVarwpwwcjqIRX8tfI1+xpPL8SpkHPj/roVE4QPRHX3Bnj4uzoypbn4Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798634206;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ALxaa0uywEg4p/AM5T4RCWWFpVH8kZxcJE0Z0ai0hPo=;
-	b=CU1kNGWUff4rWcoOp+8xG+qlp7hIFS4w8D8yj+sgN6zk8bTAHYhmy+uw53DLZQMIXEMb
-	 C//NDW6lQXYHOnceWQX8salZwnsBVzeMduAhhsZYtlNq6kkx3Edb6Ta4HLYU4Pmpmk6Kk
-	 qMvnIXzf20Hgxy/fedTvylyV7Y2DMSiL0fUA33mtW566m6AEpGjDYQk+OB1W5hlBkTGDJ
-	 5JTDaNV5vHc9zqOmEthSDUrq8V9JRd9cwR7S8Ublzzn8Bwpr0Aufs8O0RdkEryWV+nGkL
-	 PeqjVrl6pX1R+HzcuD+QgJZSTIsRH0TLak5FBlYfDYRevgQaFprRM+p3LEHNZHAxiPw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8E27A1F000DC;
-	Wed, 30 Dec 2026 12:36:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798634206;
-	bh=ALxaa0uywEg4p/AM5T4RCWWFpVH8kZxcJE0Z0ai0hPo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SI7baBnTb2qVf3Ltbi6FQh9q02hqzz3GH0TOGSZX/QZ7m44xhM8Ok9wn4gVX7k5Aw
-	 r9HHnB07nERyAnqLb1vkty1AiN3Ay+1NIW++VJ6qd1O1ExQnzDkmBRWy9lFBT52x2q
-	 /ZlRpDm526SDmHlmw9uwy/DDE0A48dYws5/HfS2aOQMpXzBFfw5UYcfnQV7Vo5oJCv
-	 sJnl7xeaXf2oTRqPSaLwKIuZP0Uym7g8PYeKFcD88od20BxmnHKTXK2fP3r3K+c5WB
-	 4nuiJ2Hz6Xf3jkVbW0fyBMJDgC2Lu26ky4q1mTq55Z6oZPGkzxODkrLcMvGikqj45B
-	 GHroOoBS7a77g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1A8F158B33;
-	Wed, 30 Dec 2026 12:36:45 +0000 (UTC)
-From: Sirius Crimson via B4 Relay <devnull+crimson1984.foxmail.com@kernel.org>
-Date: Wed, 30 Dec 2026 20:36:38 +0800
-Subject: [PATCH 2/3] scsi: ufs: propagate HCE, ICE, and Hibern8 enable
- errors
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=E+cmAYjv
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=RIe04VGdSq3cg3EgZKtYWcHmSF3IuK6XnxF7MdxhLcydt5n5Ipv6dkyIP5wHLTSdRw9Il0RDD6iZv93pqcrXggB2XFQB3SncpVAe059zUWBmlMxdbSb9qlfnCrF9PNEvBI9cQhnwW7ugFIMRG1aP2iJZFaFpbr8aJ7Ip2ATr44fjYIxFuvLhAitJMb3Fk+OMq87ULzHEJtU7ArzU39hdJUkMvJVYKivHtV9rKFpOWTZNcfC8bT9+YEp0sYlccuFUhTnWd7qz7P+Nz2i4frPmdqb+rxdIOoo3QwgduZ6QZpLjnKFZdFDMldlz8fUJ5262IeaYjV72JtqSYeahNaKI6A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=MdkdDjjkAyqrwkL4ueDA3YTPQRoB6xLnjWdeyBx8qWs=;
+ b=XkfXAOy4/tgKTtglBCzG21OaqzgfIOm8ucbriHhuzpJtYTokxKlSEofxwDSuDtMme2c0G9yYleudCAR2XTuKntpCSpfiO2DgGMmFZIKNDC94AsXfLQDY93ZnoBXlYHWr1Jue7cisI8SZkzqsFghh0M8ImXnvXcvhZ8vr9QyEauoG9iaFp21oLg2tO+UNDGEfg42Pw3MinSvNcHA+DcHfAzfKkVkWQBZjIpXPbim8BE/YYWNSyq4ttR06l5Nog0kt+uvSJOhPDD5or9XuPkOC1sYjewLHztQqUnhqs2iJR17Ou0BhRYZFxxEQFLXHqwZ2Y1sFRAwtEeHeVD4R7aGXig==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=MdkdDjjkAyqrwkL4ueDA3YTPQRoB6xLnjWdeyBx8qWs=;
+ b=E+cmAYjv12eklQvrer6nAbuF1kQh0UJDbNwo1wD4q5rp0sS8LLj5/GjZOwCghXCyzWdBebpPMdw1TLIofaacMTUYZqC7s2fnbVQEt3vddlIDtD46c9aSUFbcoLFx9pFRq+M0iCJWciiQJSbQNm8UhEIaYuc8R0b6JyWWeBgygCs=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:1dd::12)
+ by LO8P265MB7719.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:3aa::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.804.1; Wed, 30 Dec
+ 2026 12:37:03 +0000
+Received: from LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::2c75:3e95:64e4:65fa]) by LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::2c75:3e95:64e4:65fa%4]) with mapi id 15.21.0779.004; Wed, 30 Dec 2026
+ 12:37:03 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 30 Dec 2026 12:37:02 +0000
+Message-Id: <DNY2MAZE8CTQ.39LI6YIBJ98NZ@garyguo.net>
+From: "Gary Guo" <gary@garyguo.net>
+To: "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>, "Gary Guo"
+ <gary@garyguo.net>, "Paul E. McKenney" <paulmck@kernel.org>
+Cc: <rcu@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Alan Stern"
+ <stern@rowland.harvard.edu>, "Andrea Parri" <parri.andrea@gmail.com>, "Will
+ Deacon" <will@kernel.org>, "Peter Zijlstra" <peterz@infradead.org>, "Boqun
+ Feng" <boqun@kernel.org>, "Nicholas Piggin" <npiggin@gmail.com>, "David
+ Howells" <dhowells@redhat.com>, "Jade Alglave" <j.alglave@ucl.ac.uk>, "Luc
+ Maranget" <luc.maranget@inria.fr>, <lkmm@lists.linux.dev>, "Catalin
+ Marinas" <catalin.marinas@arm.com>, "Mark Rutland" <mark.rutland@arm.com>,
+ <linux-arm-kernel@lists.infradead.org>, "James E.J. Bottomley"
+ <James.Bottomley@HansenPartnership.com>, "Helge Deller" <deller@gmx.de>,
+ <linux-parisc@vger.kernel.org>, "Arnd Bergmann" <arnd@arndb.de>,
+ <linux-arch@vger.kernel.org>, <linux-doc@vger.kernel.org>, "Akira Yokosawa"
+ <akiyks@gmail.com>, "Daniel Lustig" <dlustig@nvidia.com>, "Joel Fernandes"
+ <joelagnelf@nvidia.com>
+Subject: Re: [RFC PATCH 1/4] locking/barriers: Introduce
+ smp_wmb__before_release()
+X-Mailer: aerc 0.22.0
+References: <cover.1798403086.git.mathieu.desnoyers@efficios.com>
+ <09e0c91e1698a864e9bd9dea5aef5439d0677077.1798403086.git.mathieu.desnoyers@efficios.com> <DNX8HZY2K4LA.1ZJXEISAFX92Y@garyguo.net> <4eb0c07c-2c1b-4ee6-b91f-5c34940469c6@efficios.com>
+In-Reply-To: <4eb0c07c-2c1b-4ee6-b91f-5c34940469c6@efficios.com>
+X-ClientProxiedBy: LN2PEPF00020278.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:608:1::54b) To LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:1dd::12)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,184 +110,143 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-ufs-mcq-qcom-fixes-v1-2-dd133bd72a8e@foxmail.com>
-References: <20261230-ufs-mcq-qcom-fixes-v1-0-dd133bd72a8e@foxmail.com>
-In-Reply-To: <20261230-ufs-mcq-qcom-fixes-v1-0-dd133bd72a8e@foxmail.com>
-To: Alim Akhtar <alim.akhtar@samsung.com>, 
- Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, 
- Stanley Jhu <stanleyjhu@google.com>, 
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- "Martin K. Petersen" <mkp@kernel.org>, 
- Manivannan Sadhasivam <mani@kernel.org>
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, Sirius Crimson <crimson1984@foxmail.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798634198; l=5296;
- i=crimson1984@foxmail.com; s=20261230; h=from:subject:message-id;
- bh=UxXXWNJ0ok7fKl99zZo0KMz1ZuXC3QZqFggiVdB3qGU=;
- b=4krJWoJsCNcpteU4WQJBqWLmgtbUsWigLJOEbsZI62gOZzp+QQVJtdAK6Rd96r8luLPWfK3fV
- 0F7VcN23lwXCHFCX2UNEd1/4UWxaJ44wjHspgJskLRujkyEfmu7L+Fl
-X-Developer-Key: i=crimson1984@foxmail.com; a=ed25519;
- pk=Vh5nVWrfRy/LcI5rN1cHSVP6EOgYk0snlrCyp5JKRIo=
-X-Endpoint-Received: by B4 Relay for crimson1984@foxmail.com/20261230 with
- auth_id=2052
-X-Original-From: Sirius Crimson <crimson1984@foxmail.com>
-Reply-To: crimson1984@foxmail.com
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LO0P265MB4041:EE_|LO8P265MB7719:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0652443e-3be4-4206-0f84-08df66719b75
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|23010399003|366016|7416014|376014|261223233116899003|18002099003|22082099003|10067099003|261021123027099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003|56012099006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	8O/xFZt2tR8w5nsZRIElZxpSA1BuSBf2sWT7rLpIhEh14vKPuN7qs+HppABAq/XoFVn3vMOTuKZwsQZ54j4E3quzFj4xFBKAjQUhC1WyPXhtQwWq2uIvDQXynllB60outsN8rn9CodfDN8hjOHjvwRIJavTJrSDUWwx2lFbceSN9B41eCNdZJJi9CESGkke+YC05TeWiHdkBRxeWVqVKosHw8D6lUEiNhxt4GJLF/Ql8PFiCXnCy/Gv61V47EMrv9h9dZWyRTEJtotQwjpMu8fDmNrNOS/udhgA1MZqTpDxXwJNm5xOnWqrjz5FuL+9Bp2tOiIDWbW6w1d+LfmKqaz9+AuaEN5yVIA2jNQxrBjaGuqAhZJlrD9efMu3C4LCMVfEl9MNxBp6lOf+XOwG1OaCAJh16gJXfMr3P61bAk9INBD5CuEp84qwGgCRzdICmDPowMB0OyZf2s0Wkluj0nDzcg6iWj7+9iczDMPcrRj86RwdnET4O3yDHFy2l1kqVLBQY45mJ3sKB/7Z17R2l0fClTHLxk2mGOjxCfiAFa8G87A3orglGRc1jQU2qCKBhnYtnQ9Ppkk/c20Uxq/EcgWI3ysBok0UI0SvL58s1bArkQMKSCm5fhJzG81xUt7BwZ1D05jN53depgCUZ6TfO9fTpbzXYgLgDaH3QkewaHk0=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(7416014)(376014)(261223233116899003)(18002099003)(22082099003)(10067099003)(261021123027099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(56012099006)(4143699003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?TFZBSGU3Z0ZMQ0l0di9EQjRlUDEydm1LWHJrYXloMlpsTGJuQndJNHRnZDZj?=
+ =?utf-8?B?R3JJd0taWXp2bWZvV1BaV1puYlRqU1JlYXFGVFhya0hvTTNKNkhEMjMxQ2pH?=
+ =?utf-8?B?eWFSdDdvZWNscHdiNllJdzJhUGpIL1U0ZEp0SVVObmo3RmlGRnljUjZDZ1Ix?=
+ =?utf-8?B?VTVoY0JuTmJSNDFITW83K3czcVlvRS8rWURLWGdMSDh4aWZZTHJ1N2d6Yk1H?=
+ =?utf-8?B?SWhzSjUxNld6ejIyWmM5Tm5YVkVtaEZtSk5vc1pRMnhnZkpZaWxOaEx5bXRK?=
+ =?utf-8?B?OUZ5TnF3bUduSXY3QzFSMzZsVWVMcW1sbmUxNU03SjBjVmxjYk9QaVQ1QjZJ?=
+ =?utf-8?B?a2dmWENteTBWZlZhVHhVLzhINnIrWEJqWGtaN0lSd3pja24vRXdjRVhKMkZq?=
+ =?utf-8?B?b1lmWVZBWUtSNFJoRDhSQ1pMMGpEQk5aem5Xb2tudjZ3U3RDWWp3Y05mdlJC?=
+ =?utf-8?B?STNCMnMvRkxYQUhyYUFFbUU2Y0lFTTNnVmxNVmF0bjR2bGJzSzZUNTdsazUw?=
+ =?utf-8?B?eTJlRTZ2MmhLTEl1UVZYa2pMandCMzRyWWxMd3lGejhzaHVWUS82MEdjVFI0?=
+ =?utf-8?B?ZmlTZG5iZ1ljUUlvL3ZjbjBvUS8yUUJCbHAvN1ZwUStNS0laVE5QWWFMYXpx?=
+ =?utf-8?B?eVk4dmY1RHI2bE5XanM3bk55L0o0aHQyWlNtUkxLSkpydmUrSVFLZXNGTC9i?=
+ =?utf-8?B?cFJMMjhnUi9SMTdLVVhWMVQ3dWhkbzFjTS9GYmowSWhjd1NWSTFZUXZaVXY1?=
+ =?utf-8?B?Z1cwQU5nczk4VkhOQzlzUTMyTkY0OGxuYkY2RXBpYmRNQ2ZBTTBONlNZZnor?=
+ =?utf-8?B?dW5NTnl4S3RBNFREWXpTckZkcytsWnU4VUJIamZwa2FXenh5cnhFeDlOc25U?=
+ =?utf-8?B?SmlsdmNzakFqNDZFZlpxNDFoRFNNajJ4SldRSXYyY2Exb0VSd0c3Sml1S0xU?=
+ =?utf-8?B?bEZBS0pEaWxOYTQyeGg3aDhLY3RHR1pqRlpJZGMzb2I0WHVVOFNyTVFFbjJ1?=
+ =?utf-8?B?d3pkb2ZnUnNpY0U1ejRPYXhLbG5CTjJhMFBnaEIvN3QxQ0hDUVRRb0c0aDI1?=
+ =?utf-8?B?Q2p5aWRqVHhUR2l3WHpMSXhRbkNGUEl2dGNmVE00QUhReGl4KzR1M0JxTlhM?=
+ =?utf-8?B?RXVmcHN2VitCd0NSUnVQUW5KMVlnRnk2MlRmNkdNZG9EQ2FYMk9BN3J0RUlw?=
+ =?utf-8?B?djRSYVJ0T08vekhjZklLaXphdytaY2xTVlg4SmROeG1sZ09mTndKS0xaTWJ5?=
+ =?utf-8?B?WHBWbkx5eXRHVWlJZDdSMVdqQXo0MDlGVURqdks5L0FlcEJGeG9MRmd3ZzRv?=
+ =?utf-8?B?cE81RTEvRng0dkgzK1lXYVJOTzVhTXFNblJFem04QTlpQWVmMmdRK0VXdldr?=
+ =?utf-8?B?V0g0LzFHeGxjVmgyeWlYMlJ4UFVYZGNuc05qZ21IRmhqU1BabHZJbTZUb0Fv?=
+ =?utf-8?B?OElHZVo3V2M4aWNPbzA3S1NvUnZ3TmEySWhRTGpBZkgweUpFR2ZBTkZjcU9x?=
+ =?utf-8?B?aTVZM2lrS1NVZVJwdVlHcWlsNHU5VEZTVTFEMlEybUUrR2F5V1FyaHI5bWJ2?=
+ =?utf-8?B?NUVNeXVuYUU4WUdwWTI4V2xhV0NSTUw5aURJNGJvUE9DSlhJdE1uUk9nZ0FC?=
+ =?utf-8?B?WlhKOTdkY3MrSkZQWkVTdzk1WFMwYVBqTzh5OWh0WVNWaTRJdXowQUhyaFM1?=
+ =?utf-8?B?bXluTldmTnprZXZCWnVDUjVpVkMrS1M0a0Y3cnBJUDVCNmlza1puN1ArWTFs?=
+ =?utf-8?B?aXowQjRUTnFQZFhIb2RNQXhQOFNGS1VtN1hFbUhLK2w3WWVhL1NsbEhOZWFp?=
+ =?utf-8?B?VjNPaXN6NDZxb2VkdFJKcmtaWTlQYVhSc1kyL3JUQ0phbFRuOUhWRUwzRG9n?=
+ =?utf-8?B?UUxaRGtiV20zNVlQbXNtL0lZRUJRRVZyazVJeW9ySkFCQm1GVWpKRXVRaVAz?=
+ =?utf-8?B?bGlLLzczVWV1UFAzU1VROXB1NUdJRVdqdU9INUtiQmQ1SGtKUTRwRE15MGU0?=
+ =?utf-8?B?WlR2WDAxbWdkMXprV0dINm45Y0FhUWhqQXk1N2EyUXdsa0c1ZnhYS1pkeUpL?=
+ =?utf-8?B?WnhLZSsxZW43WDJaTHlCRTRBY0dPMTk3M2lubHFoR1hBUjJKdGtIbytNeE1O?=
+ =?utf-8?B?SE5ETmRkSWZUdTNQckRVY2tmbnZmZUlhaHI0QlVyL25UUVJPL2t1YU82cWl5?=
+ =?utf-8?B?eEd6bHEvYXhEVFdMcFRlVnlmdk80WVBqZUJ0ZnJrRVJadmduaS9VZ0ZzZ01y?=
+ =?utf-8?B?MVk2TXZCallIU3FEdUVnTEpWczBmaHNDMjA2TWpIK0NibXFwWU80c25GY0hv?=
+ =?utf-8?Q?LDsF7doRMRPf8vciDm?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0652443e-3be4-4206-0f84-08df66719b75
+X-MS-Exchange-CrossTenant-AuthSource: LO0P265MB4041.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 12:37:03.6657
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: mEvi5El/tOKeeStpJ/sPuwBm5HrxAXJToVPFyy+2VnvL6TN8PTX51svZuMkYVnlh12SZPyIBkgQMMtPSsiJJsA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO8P265MB7719
 
-From: Sirius Crimson <crimson1984@foxmail.com>
+On Tue Dec 29, 2026 at 3:38 PM GMT, Mathieu Desnoyers wrote:
+> On 2026-12-29, Gary Guo wrote:
+>> It looks like what you're trying to achieve here is to actually want the=
+ release
+>> barrier + WRITE_ONCE semantics?
+> [...]
+>>     obj->value =3D 42;
+>>     smp_release_mb();
+>>     WRITE_ONCE(a->next, obj);
+>>     WRITE_ONCE(b->next, obj);
+>
+> That would fix it, and your example is easier to read than mine. But it
+> also orders the earlier loads, which this series does not need. So I see
+> two separate problems.
+>
+> 1. This series: earlier stores -> later stores
+>
+> A write barrier before the store-release is enough. On arm64, this is
+> "dmb ishst" before the STLR. The next version uses a plain smp_wmb() in
+> rcu_assign_pointer() for this, and drops smp_wmb__before_release(). This
+> adds a second barrier on architectures such as arm, powerpc and riscv. My
+> follow-up to Alan [1] has the reasons.
 
-Host-controller enable and inline crypto engine (ICE) setup paths drop
-failures and leave the controller or ICE in an inconsistent state:
+Why is the smp_wmb() added to rcu_assign_pointer? I think not all users of
+rcu_assign_pointer needs the extra ordering guarantee, and you should just =
+add
+barrier to code that need this guarantee?
 
-- ufshcd_hba_execute_hce() and ufshcd_hba_enable() discard errors from
-  ufshcd_vops_hce_enable_notify() on both PRE_CHANGE and POST_CHANGE.
-- ufs_qcom_ice_enable() drops qcom_ice_enable() return values, and
-  ufs_qcom_hce_enable_notify() and
-  ufs_qcom_fw_managed_hce_enable_notify() ignore the ICE enable and
-  Hibern8 check results.
-- ufs_qcom_check_hibern8() returns the raw positive TX_FSM_STATE value
-  instead of a negative errno when the link fails to reach Hibern8.
+>
+> 2. Your release barrier: earlier loads and stores -> later stores
+>
+> I would tie this order to a store, with something like
+> smp_store_release_mb(). It would replace the barrier and the first store
+> of your example:
+>
+>     obj->value =3D 42;
+>     smp_store_release_mb(&a->next, obj);
+>     WRITE_ONCE(b->next, obj);
+>
+> The reason is arm64. A barrier alone needs "dmb ish", which is a full
+> barrier, or both "dmb ishld" and "dmb ishst". With the store, one
+> "dmb ishst" after the STLR is enough. I checked this with the arm64 model
+> of herd7. I did not measure the cost.
 
-Propagate these errors end to end and return -ETIMEDOUT from
-ufs_qcom_check_hibern8() when TX_FSM_STATE is not TX_FSM_HIBERN8.
+I think in general if the ordering effect is all previous op of a category =
+and
+all subsequent op after a category, then it is a barrier so should look lik=
+e a
+barrier. But yeah I haven't measured the cost, so if the perf difference is
+significant then I have to take this into consideration.=20
 
-Tested on Xiaomi MIX Flip (SM8650, UFS 4.0 with ICE enabled).
+>
+> On parisc, it would be the ordered store followed by "sync". On the other
+> architectures, smp_store_release() already gives this order, as you noted=
+.
+>
+> It would not promise an order between its own store and the later stores.
+> On powerpc and riscv, the barrier is before that store. The name is open:
+> smp_store_mb() has a full barrier after its store, and this one does not.
+>
+> Would this work for your users, or do some of them need a barrier without=
+ a
+> store, for example for DMA?
 
-Codex was used to assist with drafting the patch and commit message;
-the changes were reviewed and verified by the author.
+In hardware messaging passing scenario we actually to have DMA barriers, wh=
+ere
+currently there's no marked access, which I don't think should be added (gi=
+ven
+most archs work well with barriers, and I think ARM STLR doesn't allow you =
+to
+specify OSH, and also they're not very composable as you'd have to add all
+combinations).
 
-Signed-off-by: Sirius Crimson <crimson1984@foxmail.com>
----
- drivers/ufs/core/ufshcd.c   | 16 +++++++++-------
- drivers/ufs/host/ufs-qcom.c | 24 +++++++++++++++---------
- 2 files changed, 24 insertions(+), 16 deletions(-)
-
-diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-index 08cbba9aac97a223b6e378de23994f689979be82..105a8bddbb3de56be38335f1e5f51a9df4659b15 100644
---- a/drivers/ufs/core/ufshcd.c
-+++ b/drivers/ufs/core/ufshcd.c
-@@ -5218,7 +5218,7 @@ EXPORT_SYMBOL_GPL(ufshcd_hba_stop);
-  */
- static int ufshcd_hba_execute_hce(struct ufs_hba *hba)
- {
--	int retry;
-+	int retry, ret;
- 
- 	for (retry = 3; retry > 0; retry--) {
- 		if (ufshcd_is_hba_active(hba))
-@@ -5228,7 +5228,9 @@ static int ufshcd_hba_execute_hce(struct ufs_hba *hba)
- 		/* UniPro link is disabled at this point */
- 		ufshcd_set_link_off(hba);
- 
--		ufshcd_vops_hce_enable_notify(hba, PRE_CHANGE);
-+		ret = ufshcd_vops_hce_enable_notify(hba, PRE_CHANGE);
-+		if (ret)
-+			return ret;
- 
- 		/* start controller initialization sequence */
- 		ufshcd_hba_start(hba);
-@@ -5259,9 +5261,7 @@ static int ufshcd_hba_execute_hce(struct ufs_hba *hba)
- 	/* enable UIC related interrupts */
- 	ufshcd_enable_intr(hba, UFSHCD_UIC_MASK);
- 
--	ufshcd_vops_hce_enable_notify(hba, POST_CHANGE);
--
--	return 0;
-+	return ufshcd_vops_hce_enable_notify(hba, POST_CHANGE);
- }
- 
- int ufshcd_hba_enable(struct ufs_hba *hba)
-@@ -5270,7 +5270,9 @@ int ufshcd_hba_enable(struct ufs_hba *hba)
- 
- 	if (hba->quirks & UFSHCI_QUIRK_BROKEN_HCE) {
- 		ufshcd_set_link_off(hba);
--		ufshcd_vops_hce_enable_notify(hba, PRE_CHANGE);
-+		ret = ufshcd_vops_hce_enable_notify(hba, PRE_CHANGE);
-+		if (ret)
-+			return ret;
- 
- 		/* enable UIC related interrupts */
- 		ufshcd_enable_intr(hba, UFSHCD_UIC_MASK);
-@@ -5286,7 +5288,7 @@ int ufshcd_hba_enable(struct ufs_hba *hba)
- 			return ret;
- 		}
- 
--		ufshcd_vops_hce_enable_notify(hba, POST_CHANGE);
-+		ret = ufshcd_vops_hce_enable_notify(hba, POST_CHANGE);
- 	} else {
- 		ret = ufshcd_hba_execute_hce(hba);
- 	}
-diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
-index 47fc785612adac7dfa72678654deb4e7dff0f2bd..82db9cc4f35b29f049607dbe7cdeb5a7c9f16e6b 100644
---- a/drivers/ufs/host/ufs-qcom.c
-+++ b/drivers/ufs/host/ufs-qcom.c
-@@ -157,10 +157,12 @@ static void ufs_qcom_config_ice_allocator(struct ufs_qcom_host *host)
- 	ufshcd_writel(hba, config, REG_UFS_MEM_ICE_NUM_CORE);
- }
- 
--static inline void ufs_qcom_ice_enable(struct ufs_qcom_host *host)
-+static inline int ufs_qcom_ice_enable(struct ufs_qcom_host *host)
- {
- 	if (host->hba->caps & UFSHCD_CAP_CRYPTO)
--		qcom_ice_enable(host->ice);
-+		return qcom_ice_enable(host->ice);
-+
-+	return 0;
- }
- 
- static const struct blk_crypto_ll_ops ufs_qcom_crypto_ops; /* forward decl */
-@@ -317,8 +319,9 @@ static const struct blk_crypto_ll_ops ufs_qcom_crypto_ops = {
- 
- #else
- 
--static inline void ufs_qcom_ice_enable(struct ufs_qcom_host *host)
-+static inline int ufs_qcom_ice_enable(struct ufs_qcom_host *host)
- {
-+	return 0;
- }
- 
- static int ufs_qcom_ice_init(struct ufs_qcom_host *host)
-@@ -445,9 +448,9 @@ static int ufs_qcom_check_hibern8(struct ufs_hba *hba)
- 		dev_err(hba->dev, "%s: unable to get TX_FSM_STATE, err %d\n",
- 				__func__, err);
- 	} else if (tx_fsm_val != TX_FSM_HIBERN8) {
--		err = tx_fsm_val;
--		dev_err(hba->dev, "%s: invalid TX_FSM_STATE = %d\n",
--				__func__, err);
-+		err = -ETIMEDOUT;
-+		dev_err(hba->dev, "%s: invalid TX_FSM_STATE = %u\n",
-+			__func__, tx_fsm_val);
- 	}
- 
- 	return err;
-@@ -639,8 +642,12 @@ static int ufs_qcom_hce_enable_notify(struct ufs_hba *hba,
- 	case POST_CHANGE:
- 		/* check if UFS PHY moved from DISABLED to HIBERN8 */
- 		err = ufs_qcom_check_hibern8(hba);
-+		if (err)
-+			return err;
- 		ufs_qcom_enable_hw_clk_gating(hba);
--		ufs_qcom_ice_enable(host);
-+		err = ufs_qcom_ice_enable(host);
-+		if (err)
-+			return err;
- 		ufs_qcom_config_ice_allocator(host);
- 		break;
- 	default:
-@@ -662,8 +669,7 @@ static int ufs_qcom_fw_managed_hce_enable_notify(struct ufs_hba *hba,
- 		break;
- 	case POST_CHANGE:
- 		ufs_qcom_enable_hw_clk_gating(hba);
--		ufs_qcom_ice_enable(host);
--		break;
-+		return ufs_qcom_ice_enable(host);
- 	default:
- 		dev_err(hba->dev, "Invalid status %d\n", status);
- 		return -EINVAL;
-
--- 
-2.47.3
-
+Best,
+Gary
 
