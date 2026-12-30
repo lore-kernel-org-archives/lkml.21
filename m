@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798666039;
-	b=GnanGLjwCQnJGoygNiFMAr6+pR3didEKsRM/PQulG6v35RnY5fQhSYPoDz61oMLXcWoE
-	 vC2ZvtyWM1lP/2UtkK/PcwUlu5S5foZEqeV7eJQR5RuoBjWogeZmlsREwvrqa3VPBVCa0
-	 WRdpALpgpAOw22b1wSL44SiiWSb5dM1xZC4wgQe3x5TI8is+OL8IgZSuEzhFpqsuDwgNn
-	 rxFWPh5LQtwbl9/3AFd0/Y1iL1+KgPq2q2Eq41UKVKoQSRFr5fE1loLat93XL8d5w1jyx
-	 hY98vJoN2UPLEWj+24s+d6GRwlJn5H/iP2ydzHj/NxHW83lVXmz9nDJCDl4nyqzY9og==
+	t=1798666042;
+	b=S8Q4A5/Exez1tGO3vrNlxyqBsy8m03Zmmb3dprig1Ud5wRk9r8yX0ZXaJXQDFRoV7gca
+	 le5uno33PFHg8pzZrrGejGwBAok7o+WircK0xu1WjeQYQnCIE++QjPypGEXAfOfjH2KtC
+	 RPMSif4Z2x8xm8ulo+Xo52GbsRKQswEAeDJo9uqQ2d6vi4FaFbiTePwzW3MHC0uBnXa5q
+	 2IvvmqzHBHBhD2FYJSFaccdC9xYVS1BkMrEyXoMlwWIlzufjEhG+VKl+Zsjk1Dxq0wZdZ
+	 0KZVqZp202+Rm7yNhQoSff+iJRRHCzSv7SukMovCQfVDwpeMP6hUCWYLn/XpwaiKU8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798666039;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798666042;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=8qvHyddqO/YoQxfdL9bwLVhLKxK7LFdvyZosT+77f1E=;
-	b=cl6rZ5zzmYfvofc0VmEi5jQVHQEQWoUDV+FJoNZ4iUZkQ6btOkHDT7BXm2FTnf35Gq2e
-	 ozgAHibmlPIbnRklVaHJ5awwe/NWJJ3d4+H+aBBmmgyHOEG150izN3CqVP4BGaoglU6sH
-	 uBGpS+dP0rcDkNvFofmHXJ/4LhyhqilaHqPomM9PdMzeTruS0FSkyZDxGrBdAUjubwTlc
-	 3BouVrFWWyi0C8dFv4+qPsD4SnYULL9xx9Q9donJQlPPsJgwU9Rdiq2h3VBx1m2TBrtSe
-	 geiADktNOaU2KgHk+3eXQkvGOOfZQQ6Aa6Bv1FVTafjaV3MaODMG26TFb4Jf3RIuuXw==
+	bh=mdLcybusxzmdS8yDS4oCckWCwArY5Npxj8DPFDlXtCM=;
+	b=KowtWgAKZyKz6kIcisrHB+gz/b4cOQ+tpT2K7vvD7EUVzaWZuWzseRCwsThW4AZfsotM
+	 v3KgY4YYq5+tV1PnjAeghYdXhKGnsNRfG8UNOBObii2GYOBavNXkffFDTjBUesMaYTphi
+	 6qWQ6F5JCRB7wn73H5UdGGzqbuekShsfU60vvbgRUXlxhi0H05b7bfXRX7xkGpFgvUNqN
+	 YtymgVdxvfpmdvmd2SgGTCCgDzWO53IlOTfJRGAf5Ii4K0as6D9HPGkVubF5puQIFa3s5
+	 Kx5VszfGAixwpaLh0F0lZdfIbWCRkbvXITq3Ts10cd5wjFGbaL/lEltOzphgET9RlkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aSX1LtZJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZGW5KYl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD2A9606A6BF
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 21:27:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2967F606A69D
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 21:27:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aSX1LtZJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA2981F000DA;
-	Wed, 30 Dec 2026 21:27:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZGW5KYl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D1141F000DA;
+	Wed, 30 Dec 2026 21:27:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798666039;
-	bh=8qvHyddqO/YoQxfdL9bwLVhLKxK7LFdvyZosT+77f1E=;
+	s=k20260515; t=1798666042;
+	bh=mdLcybusxzmdS8yDS4oCckWCwArY5Npxj8DPFDlXtCM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=aSX1LtZJKzCRRQVXYZfQaXJTNoTh6m41zhj6D9mNtih7KL1STfo2fVX74dvWV4Ps9
-	 oRbr2R4rZV+YpeQ6Hkz8aHdi5KQtYXRKrC/haamNRDNs1euR9qn3+cRSlxvIU7y/4M
-	 Xq2vcjqjILEhODdwIr1QYy/Kf9wvCzse9N6lz9ic7tWJgyamajQ/ARnn9s0wsOPO9G
-	 w+00wmHJfAEvKl/AyWijfaJOAcYIFEKynj2leSiAAV95FOVrSnHbKDLJ/sUpn0S4PT
-	 rk49Ki9gTsT3xCLbPdPfs3JGqrmLPLbYgLCl3nSAY7lDm/lwPVw0xC3QJt+FSKpGHj
-	 UK059iMHMjw2g==
+	b=JZGW5KYlfpwRFwnNcLGKbXItfPQdAxGmD5939BgqRo3F6/+vS5sEKp2r293Tz4J7B
+	 U5Yzx2Z+1+IZjB4RpJi3dkX3oJf9PIdufkOwIz1grsV2+twQHlVYvGqeNwcEx2Urdv
+	 HJ0h3nHcdga2ytz6acZU1WtR2Eoni2ygonV5BKCxPWT7TOIi1JC6SxxxIThHATKpQt
+	 ABoW3Do4UZygGvduHZsrmDH1exGfC94byiLb6OEhbcesxN1LbLy6ygxriq3zqAkdzx
+	 FXPsPrl2Iov/VPJOnfZuc2Qwb/DdnhQiigKu2riPWpE1nH+g/sMS/nXGNgRhTPfBAN
+	 /yk43XUuV3nww==
 From: "Rob Herring (Arm)" <robh@kernel.org>
-Date: Wed, 30 Dec 2026 15:26:30 -0600
-Subject: [PATCH v6 19/20] accel: ethosu: Reject IFM broadcast on U65
+Date: Wed, 30 Dec 2026 15:26:31 -0600
+Subject: [PATCH v6 20/20] accel: ethosu: Support U85 OFM storage mode none
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-ethosu-fixes-v6-19-3251e7b58fc2@kernel.org>
+Message-Id: <20261230-ethosu-fixes-v6-20-3251e7b58fc2@kernel.org>
 References: <20261230-ethosu-fixes-v6-0-3251e7b58fc2@kernel.org>
 In-Reply-To: <20261230-ethosu-fixes-v6-0-3251e7b58fc2@kernel.org>
 To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>, 
@@ -62,37 +62,100 @@ To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>,
 Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.17-dev
 
-IFM broadcasting is only supported by U85. Recording IFM_BROADCAST on
-U65 lets a command stream reduce the dimensions used for IFM bounds
-validation, or skip IFM validation entirely with scalar broadcasting.
-The hardware does not implement that broadcast configuration.
+Ethos-U85 can suppress OFM writeback with activation storage mode
+none. Vela uses this mode for intermediate operations that leave
+results in the accumulator.
 
-Reject NPU_SET_IFM_BROADCAST on U65 rather than using an unsupported
-register command to determine the memory accessed by an operation.
+Validate the OFM precision and dimensions, but skip memory layout and
+bounds checks and do not mark an output region. Keep the mode distinct
+from chained storage, which uses the region to select a FIFO.
 
-Fixes: 5a5e9c0228e6 ("accel: Add Arm Ethos-U NPU driver")
-Closes: https://sashiko.dev/#/bug/linux-c74c700c-c823-4b8d-8c90-14842935cdf0
+Reported-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Link: https://lore.kernel.org/all/CAPsqS2RB-Dejz+L6joynr6DmbXE9nyADOAutwWCsT2hiKedWkg@mail.gmail.com/
 Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
 ---
-v5:
- - New patch.
+v6:
+ - New patch
 ---
- drivers/accel/ethosu/ethosu_gem.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/accel/ethosu/ethosu_gem.c | 26 +++++++++++++++++++++-----
+ 1 file changed, 21 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/accel/ethosu/ethosu_gem.c b/drivers/accel/ethosu/ethosu_gem.c
-index a09480214b7b..955299d27270 100644
+index 955299d27270..128557f5b747 100644
 --- a/drivers/accel/ethosu/ethosu_gem.c
 +++ b/drivers/accel/ethosu/ethosu_gem.c
-@@ -1266,6 +1266,8 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
- 			st.ifm_upscale = param;
- 			break;
- 		case NPU_SET_IFM_BROADCAST:
-+			if (ethosu_is_u65(edev))
-+				return -EINVAL;
- 			st.ifm.broadcast = param;
- 			break;
- 		case NPU_SET_IFM_REGION:
+@@ -370,6 +370,16 @@ static bool feat_matrix_chained(struct ethosu_device *edev, struct feat_matrix *
+ 	return !ethosu_is_u65(edev) && storage == 2;
+ }
+ 
++static bool ofm_storage_none(struct ethosu_device *edev, struct feat_matrix *fm)
++{
++	return !ethosu_is_u65(edev) && (fm->precision >> 14) == 3;
++}
++
++static bool ofm_writes_memory(struct ethosu_device *edev, struct feat_matrix *fm)
++{
++	return !feat_matrix_chained(edev, fm) && !ofm_storage_none(edev, fm);
++}
++
+ enum feat_matrix_type {
+ 	FEAT_MATRIX_IFM,
+ 	FEAT_MATRIX_OFM,
+@@ -416,12 +426,15 @@ static int feat_matrix_validate(struct ethosu_device *edev,
+ 			return -EINVAL;
+ 		break;
+ 	case FEAT_MATRIX_OFM:
+-		if (!cmd_state_reg_is_set(st, NPU_SET_OFM_REGION) ||
+-		    !cmd_state_reg_is_set(st, NPU_SET_OFM_PRECISION) ||
++		if (!cmd_state_reg_is_set(st, NPU_SET_OFM_PRECISION) ||
+ 		    !cmd_state_reg_is_set(st, NPU_SET_OFM_DEPTH_M1) ||
+ 		    !cmd_state_reg_is_set(st, NPU_SET_OFM_WIDTH_M1) ||
+ 		    !cmd_state_reg_is_set(st, NPU_SET_OFM_HEIGHT_M1))
+ 			return -EINVAL;
++		if (ofm_storage_none(edev, fm))
++			return 0;
++		if (!cmd_state_reg_is_set(st, NPU_SET_OFM_REGION))
++			return -EINVAL;
+ 		if (feat_matrix_chained(edev, fm))
+ 			return 0;
+ 		if (!cmd_state_reg_is_set(st, NPU_SET_OFM_WIDTH0_M1) ||
+@@ -603,6 +616,9 @@ static int feat_matrix_size(struct ethosu_device *edev,
+ 	int ret;
+ 
+ 	*max_len = 0;
++	if (type == FEAT_MATRIX_OFM && ofm_storage_none(edev, fm))
++		return feat_matrix_validate(edev, st, fm, type);
++
+ 	ret = feat_matrix_permute(edev, fm, &x, &y, &c, ofm);
+ 	if (ret)
+ 		return ret;
+@@ -793,7 +809,7 @@ static int calc_sizes_resize(struct drm_device *ddev,
+ 	if (ret)
+ 		return ret;
+ 
+-	if (!feat_matrix_chained(edev, &st->ofm))
++	if (ofm_writes_memory(edev, &st->ofm))
+ 		info->output_region[st->ofm.region] = true;
+ 
+ 	return 0;
+@@ -986,7 +1002,7 @@ static int calc_sizes(struct drm_device *ddev,
+ 	ret = calc_acc_input_size(ddev, info, st);
+ 	if (ret)
+ 		return ret;
+-	if (!feat_matrix_chained(edev, &st->ofm))
++	if (ofm_writes_memory(edev, &st->ofm))
+ 		info->output_region[st->ofm.region] = true;
+ 
+ 	return 0;
+@@ -1037,7 +1053,7 @@ static int calc_sizes_elemwise(struct drm_device *ddev,
+ 		op, st->ofm.region, st->ofm.base[0], len);
+ 	if (ret)
+ 		return ret;
+-	if (!feat_matrix_chained(edev, &st->ofm))
++	if (ofm_writes_memory(edev, &st->ofm))
+ 		info->output_region[st->ofm.region] = true;
+ 
+ 	return 0;
 
 -- 
 2.53.0
