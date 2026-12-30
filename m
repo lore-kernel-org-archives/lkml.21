@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798653452;
-	b=Z7Wk5jhGHjQyfZ0qoFgLWK5SqqzHqqkzx5IZaM8+IHEksgHTmBfYiGJqgTCzuuzPd6y5
-	 UPBvW/8UdmUMabLh3XzDQ40jGAmGHYjDJnCeu0HyzdPg8jiub0IGFvB/x2dJ5rV0twMjo
-	 PLe5bkgcHMkpL557cR1nybBE5cIwH9LIFO8KzW7lmHTb8TPhID537AC09I8ZpVlzr4yIN
-	 ABfJgY4C46X85VYG22Jy/i0XO822W798tGDVcrgx/ABOzMgKQKIDPyWdgRDMepoy50u7M
-	 Jp4GnI9zJF/Efnr67ufVPN0eME2vWfcZMCnrh4VVIxzW30l3yrRf0KBpwbfhjVvq2Uw==
+	t=1798653739;
+	b=mqkO2Z5SBxDkjxlT8xOfmubiWcPMp//bFuK4A+5Mu+OgwJiYz0icesHiCWlBNYYPh+DW
+	 G/IZCJ8IbdiKJJTD5jQdYEU/tvYvbu+Uhwvd1z8Lf4/tLwa3dXJkUCFlfZwwWMgNvCb90
+	 iTqsSyuYX1eosKD6q+lKuABH38UsgMTAfoPLDvlWLaY4NuXiOKlHIpuVcBvL/MCVQAKFi
+	 Yr2VrLi4vm8VIE/eBOURr1jlRA0n8GnTYIoWu0zdYfNhSTcTUCUsvyad0EP06MiPpqyCw
+	 D12AAR5SNBFAX+Z/ESEAWu+xy1ZxBjue6VgbZRSTyRv3pYg2AOWcIig4mhGcMOigPsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798653452;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=tYwidot9oj0nwHwpVsF8jtd5U1tM9DF7lc2H8sWMoso=;
-	b=J2W8atD68mdvSENcgutykusOtAcwfW+v40QKp6Fl3mjFjUIoKT3DtQ4xsMGtj1t4JNOq
-	 sdQnjRDfrEwzZ3eDmKe3oOCu6676GHrNaIFW+OCI8XY2xQ87ofSEFuYSCJ1rDC53847uj
-	 9gBjxzXsALlQFDL8N95k0uK9OoCaX3LEVFVg1ML5ZgERMJ3w7cZvK7xqz5QCThOoUmiFB
-	 0tR8fQHSZwxn3kOiHJ/AhCUIjTQOt/cuUbTwzzh7DFGhQs6e+nZUhvh4PvSVq91Rm+w97
-	 kb9Xu6vOOwQTwPqEraIDwbvgO/+hZmSHkSLOIjaDUJ58pstYyFNzjbWzX9bZmlNZMWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798653739;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Date:Message-ID;
+	bh=1Bs3P4NSsQeJuM6FeqgYDT2pqCHtVTGcew4CSEbBtHY=;
+	b=Ief85WOwXakLTeG54IeIKfobg0lXzCTa95l2/6bCywuzPOy4DZ9K4DSD30Cbs3tLOfcf
+	 Jp6aiC3vEmDV6fW9A4KJ1ptQ2zhbFDQeKvhk/4Ag4y+/IU/72K9Gke5XnEdzOubjfTIDE
+	 CTOJJxEMmn1iz7htzcod2D+0/65PbNlyz1II5qq+7U+HiV33lr4cY7/Akxtft7bM06hLR
+	 nUpIxgQm9zczxoo+eHWvqGsFroIZkugNCsZ2F91P0G1WGlNrIAnGCxqhvHm0pmhbnzA+8
+	 A9p0rKC/KsLAlA15G2XB6oQ+hn+Em5V/pCuv4KTx7s4E+GhScm6uIZrnmnYAnrBV+mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K31UMFnS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jEHD4jr+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF0BB606A683
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 17:57:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0D60606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 18:02:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K31UMFnS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E6AB1F000C2;
-	Wed, 30 Dec 2026 17:57:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jEHD4jr+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 431CD1F000C2;
+	Wed, 30 Dec 2026 18:02:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798653452;
-	bh=tYwidot9oj0nwHwpVsF8jtd5U1tM9DF7lc2H8sWMoso=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=K31UMFnS5R/EsR9yqd292dKOmlG10AMJL+g2n+aq4ovHma6cJ6S9R7GaYM3lsCAz5
-	 IhST6ZIMk2ItAVvJ/DLUdQBqeaPiGAyayCN/51jr+kHSODY29V3Zx+bj+x8wWyCTnz
-	 Ep6mKW0BdBlqaTFbpRHI11QuUo36h/Tf3lUZbF+epIXGKwqfI6YWbXhYobU8JOVCTr
-	 Vlr3ljJeguldtuvJkHhau0VBoxjuU3feUXvSFGWT80zlxBGDRyTTmIls3yKEVA+DhX
-	 widR3CTB2Uok7sR68M/Ku1qC0QuI2nFORW9Yc53ay6s+LnugxGFsbVEGLjbj1gEH0b
-	 5yu1r8mK1VuKA==
-Date: Wed, 30 Dec 2026 19:57:28 +0200
-Message-ID: <d6083d3a1ba4f812f846f66af296224a@kernel.org>
+	s=k20260515; t=1798653739;
+	bh=1Bs3P4NSsQeJuM6FeqgYDT2pqCHtVTGcew4CSEbBtHY=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=jEHD4jr+Kh3v6Z5DvDALoW79OUOaj11pQTP60uPCOH267LRpu8kmuV4Y0Bv0xye5y
+	 Xq8BAv4wU6XiA+Tp0KtoJyFHkV1IcxVhJxSZ6Mpuzse05SwVCOhYsOi8YRe7OTE+5X
+	 w+X8AmHPTY855Fpk+bwMp7PSEZkvNN/rZkt1uWArVHsX0XBMxuZW0DnsvyCMJko/5j
+	 mPqdF4bGZavvOd1jU0/uenk6eyvEZRof8D6XM3/BO3b1c0y7yOg7ceBfIm1CFevWk3
+	 KaizoRji6XI6JpNbftocJDXaIvAyc+mDEYbe8FjDYqbZo8uiQcEqOlVLD8K0LTqluw
+	 UHsi2xWAopJpQ==
 From: Konstantin Sinyuk <ksinyuk@kernel.org>
-To: Haoxiang Li <haoxiang_li2024@163.com>
-Cc: elbaz.koby@gmail.com, ogabbay@kernel.org,
-    kees+treewide@kernel.org, oshpigelman@habana.ai,
-    dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] accel/habanalabs: add missing unmap in map_device_va()
-In-Reply-To: <20261117092320.1267136-1-haoxiang_li2024@163.com>
-References: <20261117092320.1267136-1-haoxiang_li2024@163.com>
+To: Zijie Zhao <zzjas98@gmail.com>
+Cc: Koby Elbaz <elbaz.koby@gmail.com>,
+    Oded Gabbay <ogabbay@kernel.org>,
+    Ofir Bitton <obitton@habana.ai>,
+    Dan Carpenter <error27@gmail.com>,
+    dri-devel@lists.freedesktop.org,
+    linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] accel/habanalabs/gaudi: fix ECC indication register
+ offsets
+In-Reply-To: <20261216-kbug-l3165-v1-1-dc6d3506ed93@gmail.com>
+References: <20261216-kbug-l3165-v1-1-dc6d3506ed93@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,23 +62,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
+Date: Wed, 30 Dec 2026 20:02:16 +0200
+Message-ID: <179865373684.73936.3358905406540650750@kernel.org>
 
-Hi Haoxiang,
+Hi Zijie,
 
-> Unmap the page pack and invalidate the MMU cache under mmu_lock
-> before continuing with the existing cleanup.
+Thanks for the fix.
 
-This looks good to me. In both error paths the entire page pack
-is already mapped, so we need to unmap it before returning the
-VA range to the free list.
+> +		err_word = RREG32(err_addr + i * 4);
 
-I also checked the rollback paths under QEMU/KASAN with a mock
-MMU. The tests passed for both cache invalidation and prefetch
-setup failures, including a case where invalidation failed
-during cleanup.
+This matches the offsets used by gaudi_print_ecc_info_generic()
+before fcc6a4e60678.
 
-I haven't tested this on physical hardware, but given
-the scope of the change, I don't see that as a blocker.
+I checked both SERR and DERR in QEMU with mocked MMIO. The driver
+now selects the right memory wrapper when the error bit is in
+the third or fourth register.
+
+I haven't tested this on Gaudi hardware, but given the scope of
+the change, I don't see that as a blocker.
 
 Reviewed-by: Konstantin Sinyuk <ksinyuk@kernel.org>
 
