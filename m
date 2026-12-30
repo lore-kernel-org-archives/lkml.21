@@ -1,101 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798636763;
-	b=F1wZtjtNoYxoWiKzPrcSiU5VC8do8FYdvUkOM9ut8w5ImoLGl9/BrQrBe9MS+KX1CFk2
-	 lrHeNzeFZLCbEtkh2fusPCFwgP/ocb2XBFt5b+Df0u/GDpERNNziiWIFQJfDq4oP4byL4
-	 ZSv+Op0r4L4Vy6LPP8RoJ5BT93yhkPPb49DEAdIzsUeK/kSuB97WC0u9/cUN7NXiSDprA
-	 Tm9qWC1WvsaVaY6m/HKE4uhHQrwIU2wiHVOsx5Wb4v4uCC+W9Z0X9r1gs+XURqMKu3wcX
-	 W5+x2o+tX0fmAOIEO+3DsZLA5FtFhIgxAPWkG1kB8cU6Ta0A6O++uhiVZL47bLc5bYQ==
+	t=1798636777;
+	b=TOBUQo2oDK38u2SsHHQdHG8iCH6x0PPUI+iReHrvp0QE5XRXYTko4vRSRipEKhlUYIwb
+	 D6NHL3WjW8YYRlSptiBrkurwzFobTarx4n0H6kFtCNrvZQzwtpZWFkFbEZG/G5k+9BoFN
+	 HUvAp4AdCdiuJtL7aU5cJspM6CvuKS9O14wqJzw5mVg54PWFyYECooHdN0qUsKawA87CN
+	 Ltkx5I9MExzjq8v89vyegBqCeO+ar0VkjTA/Pvgyr1l1xUi4Kh3heq2s9zzNUIRILaQML
+	 /pP+4CextB2DwU6a1zLgvnMouDGPQ9ylJCuGURvcLES9lZ1VhJ0gO/7rrGylRr0xUgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798636763;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798636777;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gVmokEY5b2gVM+EOifDajE+Kp9Rc8Vv8LHzAzPPXUdc=;
-	b=wqd54jit+ZnCtYBkr8PFZeAk7odeQjS0D1A2E+qFGpkitMPRb150jBH2sCoOW+t5mYdO
-	 mCgKdV1+Ul2CwDIc7hocov9bmMfKLGa51Ipjlq00VIRgGi8ODI0oI68kPaGIh6bWAkY+k
-	 1exRBTd9rxRxPwAGabgrO7m/csEbr4tmQJjwIX1WY5A9xHQq2TWP9Nk4W7UjzZEpxeDKb
-	 S0n+NOvpDmD2ugEeYbedHuEJJaR92BycuMyPcjxJlWfLF5COfw8sSAgLHgjfK/Vlc++Gp
-	 243RkTI/zis8yCZ2u6rKP+PL2Jqt/srjalsX/VnVuudUDjWTyh87LewI7SrrLkcj6Fg==
+	bh=hchyGhMf3Moje023MUg53+5jJaQgdi9trj/BBzzuG/w=;
+	b=Wg83/RoJM1+JDLFizb9qykZsApkwPUW9HA5mQhtfMt86nGEzoaRZQrcBD73vBuSx+k78
+	 rz2zJmRDiBRj3pCixSmPfdgzfGqF0VZOWMIDlxeheflVNHZN/IsUWMbZqZ/JrrFuVRaa1
+	 1dsbsVaFmdimuxqiB7/vPgqPaikVDTRykskgfYbvoKD/RM2JRFZKJ69tiOh+bA8MP5DAb
+	 KLGDtXVqjPBbc8SLIW3MSVayZ/EdWm19TETFiZFAGw/4NSC1EKkJFE4fYUjFQHedEoRJR
+	 y/nNUYZEt+LESXz6KlO4Ipd8BF0/P2qmTeL2HsxjxAKcUYQdA9b56v7ZZBU9lVXufjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hyd6i+9W;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QNi1dfeF;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 063F3606A684
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 13:19:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 063F3606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 472B8606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 13:19:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 472B8606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hyd6i+9W
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f738ca2b60so38259475ad.2
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 05:19:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QNi1dfeF
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4eff2ca98bdso4385687f8f.2
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 05:19:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798636762; x=1799241562; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798636776; x=1799241576; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gVmokEY5b2gVM+EOifDajE+Kp9Rc8Vv8LHzAzPPXUdc=;
-        b=Hyd6i+9WP3eE2aLnvproP/NHR1S3cV2YAGAE2veNckfChnjoc+cEnyh5c5naA34Gtp
-         jSuKh821F/pu+BdCvC3Bb0htiTJEBwFasJki/DfDNvQz+8j1GAcO9jtvhwZFhDTxQfjT
-         VNSdSUlVnVcj0Xd89l2b4DpO6VmGBq49egeDInKq6n909SR34r3Y6pe7wYC821nIHrdK
-         MEATS9Ihs8sjtx0/ogHNVXpQZRcwgs7bpd64724EhV5XKJYURk+81J1g18NwGgpL0HkD
-         CokYcZgQ1HVqkZjAhoFfoo6r76VP9tkc0tkNNYCD0b5HXKoIAoqGU3X1aP9FslT7Pt5Q
-         C5Sg==
+        bh=hchyGhMf3Moje023MUg53+5jJaQgdi9trj/BBzzuG/w=;
+        b=QNi1dfeFWkajr78rIXnTenphV7dIJ5nxTb/hCGF5cjVoPVZNyDeY/cIfW+7MSctZ01
+         jvMepoGa2Hej6VzCVk31mlBtAZmQbVuYeKvEDGHhOWyTT+Y9ySIAEPMazKgrlcvEko0m
+         /nmBVQ+Xs45LOO5ix+nQJ41zPe133D+igSeEeUKQU0vHs9HGH4wJVugpMWQP4a5pZf7g
+         sTVskpFb1QnAO+UQH24qQw4f0vcZuL9bcHuAAgpknukl0P7kmVS3QHlKL6UNMt2H8MrI
+         Rd+rMwPd9wqg5DDH/Zh2icWFP8lhiHCx4fyfBbCLAVI5w8yH1wIN2yyIwR2YnSmzHrCG
+         DCjQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798636762; x=1799241562;
+        d=1e100.net; s=20260707; t=1798636776; x=1799241576;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gVmokEY5b2gVM+EOifDajE+Kp9Rc8Vv8LHzAzPPXUdc=;
-        b=2zVqFOyDfhb14FWFNLZ6Jhc+ANa4kYWqz9a+7yG4xUG4YwCk/d1jECqfwEsoR/bM9C
-         /vtBmVBT7PsYOFy8WUxpQvByaENBo23rqH5s0HbjQkeZ+hg1GNMnuSlq5RWU+CxTaNHc
-         RMtQibQX3+rCcSXC1hxvu5l2O5wxHY7NXkwSv4gBmftfNrcFWU+VxtalUCIOuVKNxNkR
-         jzhGZsXt2Oek5mS1SMDmVpeP+UbFNYhpg3c281kerSpv3IVvkd0sIGBzGhkouIKjBlpO
-         zmLgmmBTxE9FkSOeMom79FUQDa4EciewKFuQgnelP7aM63IhejxRoIvxTfnBfm8g9Lbu
-         yMAw==
-X-Forwarded-Encrypted: i=1; AL+hErGTcxWMQlUHoDctal3aJLTdIKAqkDr6DaU3DGby+2zYWKgeea4TeIR1KJxVvMxUAtg4yqP6OzLm7kR2NHA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHCfm2oejUEmNO5XPllGrOUBDhHaJUzHLauZ8Y08t35v2LJwZnf
-	G6s0UIVdrEL6YLHfRlewdt8utAushwXIFtgT/GIVoc/LDo+CSNNwBgIc
-X-Gm-Gg: AZFdTZclJZQ9Zqte+EVktF2Yv52BbN1Lt8Y6fs1a6GZP81WUuHADNYaMPauFni3kbVz
-	VZVikz8CZJlqGvxoygKLjHh2BT5kYE3/mfpNEYU7oYMqN3DjjH3zch+OURAaPZP5pL1nN2DiD+b
-	srcrokKNgHgZz3b4++7w1Oh0tIWmYy1xx0YIObZw9EApJn147Gk5SqrMHMz0ievKjYrRqeSR/J4
-	tDSsGv87YyGfV2OmFDir7715ZeirgLgt9hxJHt9dMFHfNpM0NLt7VSCoKh1d9t9mfLqLFUG/TRu
-	xbmXJCgr83MjRmU8PzMGnJQXEHr9wxfRNBQARcLxzHiDcyG70n8ealEpD6XOqePIHwvrV+Og6ow
-	LPwiGKuEb/yLcsqwN/vrVz6AddNHow9N/6UIDo42nbxv79bd3+r3q8cIqbTrQAVwtoTfHGl9AFn
-	uPbRDSM/w/UdhdZphocaICVvQaXYT04/9XTK4NvGeJqtiX5co9ukSao7eIK8335DlSS8AUL4Jy2
-	FvC2iIAcfH5HB21sQ0NfTYfLFERi2lFt3nvaEawJpxeX6Xd+xQ4XujHTXaVWtRORMNyqWVbDTWS
-	byB1lwTVswLwRn0c4IMn0nPvJo+I8KaNOQUI1UaJDlMIyvR6EzvpwngOqU9JryG3hiOqczJoXFI
-	rLgCgpE1q9ZkyAvQ1LKeUxsaWcPDK7rsYjsojYmbyeYu5Z5+8jv/fkDDpTXWLwbvGSUyXcXveIh
-	Xjg/s=
-X-Received: by 2002:a17:902:f651:b0:2f7:1d68:7995 with SMTP id d9443c01a7336-2f772110aa4mr206317255ad.10.1798636762257;
-        Wed, 30 Dec 2026 05:19:22 -0800 (PST)
-Received: from localhost.itotolink.net ([42.117.110.163])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f598647f55sm221730825ad.72.2026.12.30.05.19.17
+        bh=hchyGhMf3Moje023MUg53+5jJaQgdi9trj/BBzzuG/w=;
+        b=wiOyq4CfEaLSAbaEOI8OoJzrOr832ypPqgvcxPSzHV0G3ADwGjCAgZQkr+4UOo+vWn
+         rhXFVvsv8O3QGvG8P+SBvgOmPSVtr73VpzfWIrQmlN28IygJXR2vPo7JNtFntqG4Esik
+         6pabO99wXQwM3vbAAKfItHrrITXyXjuqJg0RZoUtTpoiTxZic82nPB5/hdsFiuS//GxS
+         jc7RjTKQ7GZ8RAFi27qhBa4dQnuvBq0tYvA9Kvor5MyATQihjvuQAwnpLQlCLScvKDjP
+         OfZFTl48/DLXFvNci3IrgOK+SdovPXiYalcQMXaneQN9fUI6NQibua4MD5PXigCgj54Q
+         WAXg==
+X-Forwarded-Encrypted: i=1; AL+hErGM9B7QhWvAAlmKw1GHTzcGstqcncTV2SQvtImh2N/tcTAZRLGz/kmuaIHUcgebTD1E+3AA4Up+S/7zke4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH2BZ2ACU0iOpSwsd3IISdBUXJmLt0vwHfSKpTRCfLqp22/nBqX
+	5+KZFlfc98xy3L/A97YijGk4eGurYMx+AZLN89vFl3SX2lhQ4xAYOOYi
+X-Gm-Gg: AZFdTZdAZBtG68dHi6m30mfx3cZaYGzCFiHREnTgVwVp5H3qTNLTlDISxx6hXbPE54n
+	q3wo4OtLlucRnxr2pOHu0QV2mtbP1nFjQ1lqXD4rNu7f5qQCVOie/NZAy0k+OMkDk+rUVQE4Po6
+	l2+FIloiFuBi5TnXaRHvBDSUlVUmBbFBCEb6RKdbx3bnAVNHKcPL7D4mSGJKnvYuYN9F2ZvBFle
+	G0hXdXpteJZVD3mRw1mI7m0VCH7AFDDEO1w2Sxr3uC4/aRZ5fC9vT8ZlLLw7k8+n+6OaKX/1L/C
+	8qMDja4+CfVu4CcLcrZ+8jDjirW5gOKaKvDG7vxCC9ItigriFQU1Y/j0+V2U7yrBpfCkTYOReFB
+	O7n3ngrOs5TYtDKu3IhVjE6go5S9NW8D+Ua5yw1tDm2af9fV4bT5vdw4L4LajTgroSH7fZoj+jn
+	/ZWeudStzah6gFMPe5Unu+WJgYthhKM7bUDmCpubqE0e4b6kg+eIHXKzML+T0Hh9BvTKGZLSJ8o
+	stcPwgWnQYdSUOhShvDJP9lUWYyJQWsYz6DPxiBp9ENlLzQmUWxqBmKm+NHGLJKBn6c+YYQdDBw
+	LXLdRWlzhWKHLs0VjGE5PWJ0z5V2mZ55QL1d/aJoCTo0SjEc9XVXQUtAqaYP7vza3Z55AL210g6
+	57kLlieVCejC6
+X-Received: by 2002:a5d:5f92:0:b0:4f1:6d66:1e53 with SMTP id ffacd0b85a97d-4f16d661f83mr13647968f8f.42.1798636775467;
+        Wed, 30 Dec 2026 05:19:35 -0800 (PST)
+Received: from localhost.localdomain ([79.117.198.103])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1426d1134sm46532709f8f.35.2026.12.30.05.19.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 05:19:21 -0800 (PST)
-From: Lee Seong Hyeon <ihopenre@gmail.com>
-To: dhowells@redhat.com,
-	jarkko@kernel.org
-Cc: paul@paul-moore.com,
-	jmorris@namei.org,
-	serge@hallyn.com,
-	keyrings@vger.kernel.org,
-	linux-security-module@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 2/2] KEYS: limit the total search work while listing /proc/keys
-Date: Wed, 30 Dec 2026 20:17:43 +0700
-Message-ID: <20261230131743.1916-3-ihopenre@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261230131743.1916-1-ihopenre@gmail.com>
-References: <20261230131743.1916-1-ihopenre@gmail.com>
+        Wed, 30 Dec 2026 05:19:34 -0800 (PST)
+From: Jose Nieto <jnieto.alaber@gmail.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org
+Cc: Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] arm64: dts: amlogic: khadas-vim3: add SPI NOR flash overlay
+Date: Wed, 30 Dec 2026 14:19:30 +0100
+Message-ID: <20261230131930.430874-1-jnieto.alaber@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261124111333.33734-1-jnieto.alaber@gmail.com>
+References: <20261103164730.160593-1-jnieto.alaber@gmail.com> <20261124111333.33734-1-jnieto.alaber@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,78 +108,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-For each key that its possessor may view, proc_keys_show() searches the
-keyrings of the reader to find out whether the reader possesses the key.
-This happens with key_serial_lock held. Keys that the reader may not view
-produce no output, so the lock can be held over any number of them.
+Hi Neil, Kevin,
 
-The limit on a single search does not help much here, because it applies
-to each key separately. With 130 such keys and a large tree of nested
-keyrings, reading /proc/keys still took more than a second in a VM with
-2 vCPUs, and nobody else can allocate or look up a key during that time.
+This v2 has Neil's Reviewed-by from Nov 24, but I don't see it in
+amlogic-arm64-dt-for-v7.5 (up to 49db8ad2807a) nor in linux-next.
+Did it miss the queue? Is there still a chance to include it for v7.5,
+or should it be queued for v7.6?
 
-Share one limit between all searches done under the same key_serial_lock
-section. Once it is used up, only keys linked directly to the thread,
-process or session keyring are still recognised as possessed. The others
-are listed only if the reader may view them without possession.
-
-With this change the same read takes less than 10 ms.
-
-Fixes: 06ec7be557a1 ("[PATCH] keys: restrict contents of /proc/keys to Viewable keys")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
----
- security/keys/proc.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/security/keys/proc.c b/security/keys/proc.c
-index aea06a74d..91e793f4c 100644
---- a/security/keys/proc.c
-+++ b/security/keys/proc.c
-@@ -44,7 +44,8 @@ static int __init key_proc_init(void)
- {
- 	struct proc_dir_entry *p;
- 
--	p = proc_create_seq("keys", 0, NULL, &proc_keys_ops);
-+	p = proc_create_seq_private("keys", 0, NULL, &proc_keys_ops,
-+				    sizeof(unsigned int), NULL);
- 	if (!p)
- 		panic("Cannot create /proc/keys\n");
- 
-@@ -113,8 +114,10 @@ static void *proc_keys_start(struct seq_file *p, loff_t *_pos)
- 	__acquires(key_serial_lock)
- {
- 	key_serial_t pos = *_pos;
-+	unsigned int *nr_visited = p->private;
- 	struct key *key;
- 
-+	*nr_visited = 0;
- 	spin_lock(&key_serial_lock);
- 
- 	if (*_pos > INT_MAX)
-@@ -154,6 +157,7 @@ static int proc_keys_show(struct seq_file *m, void *v)
- {
- 	struct rb_node *_p = v;
- 	struct key *key = rb_entry(_p, struct key, serial_node);
-+	unsigned int *nr_visited = m->private;
- 	unsigned long flags;
- 	key_ref_t key_ref, skey_ref;
- 	time64_t now, expiry;
-@@ -176,11 +180,14 @@ static int proc_keys_show(struct seq_file *m, void *v)
- 
- 	/* determine if the key is possessed by this process (a test we can
- 	 * skip if the key does not indicate the possessor can view it
-+	 * - key_serial_lock is held over many keys, so they share one limit
- 	 */
- 	if (key->perm & KEY_POS_VIEW) {
-+		ctx.nr_visited = *nr_visited;
- 		rcu_read_lock();
- 		skey_ref = search_cred_keyrings_rcu(&ctx);
- 		rcu_read_unlock();
-+		*nr_visited = ctx.nr_visited;
- 		if (!IS_ERR(skey_ref)) {
- 			key_ref_put(skey_ref);
- 			key_ref = make_key_ref(key, 1);
--- 
-2.53.0
-
+Thanks,
+Jose
