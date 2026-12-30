@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.222
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.208
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798634378;
-	b=cfwR2xUv6fwsPodqiIFOpi0HT4dsJGVYiCOyEO4PKCe3sjA/pCmr1YAB5Bl5Q4El8Mbg
-	 iHAomyS6UVQnPB3BxW0I4eZPEtY4MEA4hW+T6mdH0KUcRA/h3r3FeQjAt+ktn/nIT1nb3
-	 OgB1Te6aP19F4ecRld5KLyLCRlBvoJsOmIUqVIuubCBUosepUYJ52S5PAk6xViUd1AEev
-	 qgyl2CGk3uj7sO8wQYn7tELtVwiTXnHzjpOWvjAUXsQmIYd28dOS3d07NntVpNps57eRp
-	 3EVkc7AocddfaiNG6xY3i0y0Ppuvtfs3C/kdZ0jXW4wGUWaejBcZ/1TUyB7ACM7PHjg==
+	t=1798634380;
+	b=NK9+iM8q6G75Cx9bY580ai33CpBGUn8ou5060ojY2hCYECzFbncjEajoEixKtGBe5ihe
+	 UHMPlDevGh5shUKuIPchekLT9rBScOkavMvElMBBNThgvH8X0t5hRsbuB6R2xh71lU/2m
+	 ftDeakhePi2sZ/R30w3rwavCagFE1Bz4B5QGy/IKxOLnGhb21D26mYrVds/9+azN1X76o
+	 AfF5zDq+YDc5K5cXxfNB4AFSdel8S2caXAGhi65TUJ/guhahu4IIP4ozlhJOEY14Ovdew
+	 HLr9reAyeXUHYujojZ075VSRbxFTCndHXoq184I4wNXSD8Wf+4JPtZTkCxirWOog8Dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798634378;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798634380;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=PFbttPbrLeg2VMLbJmfmuqL3HkidwMJ9T5SiydKCC0A=;
-	b=2V61Jw+YtmZ0V9JRY47sOdg7HGgcz3+hiYjypW04Ni1cJaRGTreisyDx9BGbzJXVt/AJ
-	 r3owPM22iCQ0Ei+PQMTeYAjQ2Ds9QiHux/ooovVAkvx3gTaWQOxILch0aYdkCfRQGoWVJ
-	 tBw/sEgik3rMP+n81uOKTnK+1kl3hJJuGpgaQAeYskgYlakHrnZY0gSNffvrF106MEqlN
-	 FAyAwpdej4TIWgz3xUkZDzL1YyZ0eaEo1eFAqG+ijSaSCcUVV98m2C0MGV/jhMQ9a9pWD
-	 nS5MJa4hP7HvQmK25D1wlaPPF0GQmrx/5lAMgLwQ2y6ApwMclTXEDcNMJerbAq0hE1Q==
+	bh=0dOcIwOaNzL5miSEP7WHDBJI6H3UoXpeNZyGLH8sSg8=;
+	b=2hJbmhAQQqc8KqCOZztOPQu81jDaB+B3v3RL1DVCfbnH3NCEr3Naolvw31GROtj3yA6G
+	 AS5OKt9qwd8v1oMl4H4CII41R44ia7uMFeW5GkdaOuTKCWZqFOIuY067zmAUyvWRqufMV
+	 NHer588hpoikA2WfxgNthe0qu74oKOOXNsAxe8sdqlwIngnTDmUNZFQLENIl/v3BfWmYz
+	 GCKwknYfp4xIe90vwOgStNCg4y3Y5lTiRAb83DXFrIxlkkLTAfFgiyY5ihwqytryfr+Cr
+	 Pw+pfeCyMWNS8mXd7f73deNYMKsxpGto/8d8JcagXlmI/np0l/8J6KlvIBGz9wUU8Jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=hitmux.com;
 	spf=pass smtp.mailfrom=hitmux.com;
-	dkim=pass header.d=hitmux.com header.i=@hitmux.com header.a=rsa-sha256 header.s=default header.b=PgLldffJ;
-	arc=none smtp.remote-ip=115.124.28.222
-Received: from out28-222.mail.aliyun.com (out28-222.mail.aliyun.com [115.124.28.222])
+	dkim=pass header.d=hitmux.com header.i=@hitmux.com header.a=rsa-sha256 header.s=default header.b=VVCywvXT;
+	arc=none smtp.remote-ip=115.124.28.208
+Received: from out28-208.mail.aliyun.com (out28-208.mail.aliyun.com [115.124.28.208])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8FBD606A335
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 12:39:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8FBD606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00029606A68F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 12:39:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00029606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hitmux.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hitmux.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hitmux.com header.i=@hitmux.com header.a=rsa-sha256 header.s=default header.b=PgLldffJ
+	dkim=pass (2048-bit key) header.d=hitmux.com header.i=@hitmux.com header.a=rsa-sha256 header.s=default header.b=VVCywvXT
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=hitmux.com; s=default;
-	t=1798634368; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=PFbttPbrLeg2VMLbJmfmuqL3HkidwMJ9T5SiydKCC0A=;
-	b=PgLldffJoxmhbuy4BxfMQIoKWPvMDnDIC9Bguto7HpHz56HaEAy+oTk3XQhTuRilwvK61we3IwrvLpzeHebk6HVmlJnANO8VXK1UeTByEIOTfUP5J6fhnTOng6IGJ2YtxCcj1a1+EpHbpBk+tibgOdlSAN345KLztXHhvKD13DXbj2k4jPYr3RZ+q7NMH0iwiGYP83tGq3mpDSWeNRgGz/xEL2N2kIojhVIFDVEEbp2PLh6iBi63NjkvHvUM3rKrjPPSyHS5ympX2r8dNdSOWpEzQkpkQpaZxnX9bLjZolGsQ9zHwAfsjBOwcWQFCodWPI9t/VZHcK1OGrfKjMkOBg==
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1626525|-1;BR=01201311R101S46rulernew998_84748_2000303;CH=blue;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.207247-0.0683171-0.724436;FP=13680763783316834531|2|1|1|0|-1|-1|-1;HT=maildocker-contentspam033045139068;MF=ck@hitmux.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kZgDoqt_1798634363;
-Received: from hitmux.org(mailfrom:ck@hitmux.com fp:SMTPD_---.kZgDoqt_1798634363 cluster:ay29)
+	t=1798634372; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=0dOcIwOaNzL5miSEP7WHDBJI6H3UoXpeNZyGLH8sSg8=;
+	b=VVCywvXTG99M2rWuIJv/qX6hJM0/CjgauyZeni25QNaSYdUGInk8RvPNpE6RumHg0A1u60Mq2WxbbGByOc9kKeJ2TfTJe2kooKLbWND6UDu91czxPhsdR0vlGpBVK4p4JWU55xsuSv8B5bZ4SzVpdnqh/nsOCU6EwKyrtC2XD4XNnvKr7hu5eZbseLVsDf3oIZYErcHf0vqngO0SRU3lcAPC5RJDPS+CpF5C+ctAQCYem1Wt0IYsV+QQYu/WYwgML7N1VTj5UlEYUw3AxbChY9NxLAX9wph3b4LCcewVlOai5BXLe9nZsG2WvT+RO9tCSU/lG1dH3ZT3cESEBvCAfQ==
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07441936|-1;BR=01201311R761S27rulernew998_84748_2000303;CH=blue;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.510381-0.00773459-0.481885;FP=11383371620207036899|2|1|1|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=ck@hitmux.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kZgDou1_1798634367;
+Received: from hitmux.org(mailfrom:ck@hitmux.com fp:SMTPD_---.kZgDou1_1798634367 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Wed, 30 Dec 2026 20:39:26 +0800
+          Wed, 30 Dec 2026 20:39:30 +0800
 From: Cao Kai <ck@hitmux.com>
 To: Vlastimil Babka <vbabka@kernel.org>,
 	Johannes Weiner <hannes@cmpxchg.org>,
@@ -55,9 +55,9 @@ Cc: Suren Baghdasaryan <surenb@google.com>,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	Cao Kai <ck@hitmux.com>
-Subject: [PATCH 1/2] mm/compaction: skip no-op move_freelist_head() in fast_isolate_freepages()
-Date: Wed, 30 Dec 2026 20:38:24 +0800
-Message-ID: <20261230123826.288731-2-ck@hitmux.com>
+Subject: [PATCH 2/2] mm/compaction: check MIGRATE_MOVABLE freelist before taking zone->lock
+Date: Wed, 30 Dec 2026 20:38:25 +0800
+Message-ID: <20261230123826.288731-3-ck@hitmux.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261230123826.288731-1-ck@hitmux.com>
 References: <20261230123826.288731-1-ck@hitmux.com>
@@ -72,52 +72,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In fast_isolate_freepages(), when the reverse scan over the
-MIGRATE_MOVABLE freelist exhausts the list without breaking and no
-fallback high_pfn candidate was found, freepage points to the list head
-sentinel. Passing that sentinel to move_freelist_head() on a non-empty
-freelist fails the list_is_first() check, so list_cut_before() cuts the
-entire freelist into a local sublist (transiently leaving
-freelist->next == freelist) and list_splice_tail() immediately restores
-the exact same order.
+fast_isolate_freepages() and fast_find_migrateblock() currently check
+!data_race(area->nr_free) before acquiring zone->lock, even though both
+functions only scan area->free_list[MIGRATE_MOVABLE]. When free pages at
+a given order exist only in other migrate types (such as
+MIGRATE_UNMOVABLE or MIGRATE_RECLAIMABLE), area->nr_free is non-zero and
+compaction repeatedly acquires and releases zone->lock only to find the
+MIGRATE_MOVABLE freelist empty.
 
-Guard move_freelist_head() with !list_entry_is_head(freepage, freelist,
-buddy_list) to avoid these redundant pointer writes under zone->lock
-and to prevent the transient false-empty window on the freelist head
-visible to lockless free_area_empty() readers such as
-__compact_finished() and __zone_watermark_ok_mt().
+Pre-check data_race(free_area_empty(area, MIGRATE_MOVABLE)) instead so
+empty MIGRATE_MOVABLE freelists are skipped without taking zone->lock
+and without touching area->nr_free, which is updated for all
+migratetypes and typically sits in a separate cacheline on 64-bit
+systems (verified with pahole on x86_64 with MIGRATE_TYPES == 5:
+free_list[MIGRATE_MOVABLE] sits at offset 16 within struct free_area,
+while nr_free sits at offset 80, 64 bytes apart and thus in separate
+64-byte cachelines).
 
-Under fragmented order-9 THP direct compaction in a 1 GB 4-vCPU KVM VM
-on linux-next (next-20261221), instrumentation confirmed this non-empty
-head-sentinel path triggers across all tested workloads (hits / locked
-order scans, with total fast_isolate_freepages() calls):
+Keep the data_race() annotation added by commit da6d4940b75e
+("mm/compaction: annotate data race for zone->free_area[order].nr_free"):
+although free_area_empty() uses READ_ONCE(head->next) via list_empty(),
+locked freelist reorderers (list_cut_before(), __list_cut_position(),
+and list_rotate_to_front()) update freelist->next with plain stores, so
+data_race() remains necessary for KCSAN. Any transient false-empty or
+false-non-empty reading remains benign: both helpers are opportunistic
+fast paths where skipping an order simply tries other orders or falls
+back to linear scanning, while a false non-empty read merely acquires
+zone->lock and observes an empty list.
+
+Instrumenting both helpers under fragmented order-9 THP direct
+compaction with unmovable/reclaimable slab pressure (1 GB 4-vCPU KVM VM,
+linux-next next-20261221) shows substantial lock avoidance where
+area->nr_free != 0 while MIGRATE_MOVABLE is empty (skipped / checks):
 
   Deterministic direct compaction (720 MB frag, 5x 1T + 5x 4T):
-    176 /  9,993 locked scans (1.8%, across  9,778 calls)
+    fast_find_migrateblock():   586 /  1,033 (56.7%; 1T 62.3%, 4T 43.9%)
+    fast_isolate_freepages():   471 / 10,464 ( 4.5%; 1T  2.4%, 4T 12.7%)
   Deterministic direct compaction (760 MB frag, 5x 1T + 5x 4T):
-    1,883 / 45,347 locked scans (4.2%, across 43,199 calls)
+    fast_find_migrateblock():   965 /  2,504 (38.5%; 1T 31.1%, 4T 47.5%)
+    fast_isolate_freepages(): 1,252 / 46,599 ( 2.7%; 1T  1.4%, 4T  4.8%)
   Concurrent THP + slab churn (5 runs):
-    614 /  8,084 locked scans (7.6%, across  7,408 calls)
+    fast_find_migrateblock():   227 /    812 (28.0%)
+    fast_isolate_freepages():   153 /  8,237 ( 1.9%)
 
 Signed-off-by: Cao Kai <ck@hitmux.com>
 ---
- mm/compaction.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ mm/compaction.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/mm/compaction.c b/mm/compaction.c
-index b4031348a..42e490d36 100644
+index 42e490d36..2a1bffcfd 100644
 --- a/mm/compaction.c
 +++ b/mm/compaction.c
-@@ -1651,7 +1651,8 @@ static void fast_isolate_freepages(struct compact_control *cc)
- 		}
+@@ -1604,11 +1604,11 @@ static void fast_isolate_freepages(struct compact_control *cc)
+ 		unsigned long high_pfn = 0;
  
- 		/* Reorder to so a future search skips recent pages */
--		move_freelist_head(freelist, freepage);
-+		if (!list_entry_is_head(freepage, freelist, buddy_list))
-+			move_freelist_head(freelist, freepage);
+ 		/*
+-		 * Opportunistic lockless check.  A false non-zero is fine, we
+-		 * inspect the freelist under the lock.  A false zero is fine,
++		 * Opportunistic lockless check.  A false non-empty is fine, we
++		 * inspect the freelist under the lock.  A false empty is fine,
+ 		 * we just miss this order.
+ 		 */
+-		if (!data_race(area->nr_free))
++		if (data_race(free_area_empty(area, MIGRATE_MOVABLE)))
+ 			continue;
  
- 		/* Isolate the page if available */
- 		if (page) {
+ 		spin_lock_irqsave(&cc->zone->lock, flags);
+@@ -2040,11 +2040,11 @@ static unsigned long fast_find_migrateblock(struct compact_control *cc)
+ 		struct page *freepage;
+ 
+ 		/*
+-		 * Opportunistic lockless check.  A false non-zero is fine, we
+-		 * inspect the freelist under the lock.  A false zero is fine,
++		 * Opportunistic lockless check.  A false non-empty is fine, we
++		 * inspect the freelist under the lock.  A false empty is fine,
+ 		 * we just miss this order.
+ 		 */
+-		if (!data_race(area->nr_free))
++		if (data_race(free_area_empty(area, MIGRATE_MOVABLE)))
+ 			continue;
+ 
+ 		spin_lock_irqsave(&cc->zone->lock, flags);
 -- 
 2.47.3
 
