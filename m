@@ -1,53 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798646075;
-	b=t+3h4UlJH0Iqe+x9Z1S0EHNzMF5W8ljTDQNqyMAgFSkpR8fp2hm/mkDldwbfo4JacVVf
-	 5Ut8huWTrHESntZgSqZWTm7cRF2/uOnfBpZwsiLAWImeGeDbSdu3FXwttBGQVUkGKUe9V
-	 QS+pWBOG6BydhHSwgJyujSKzmzOUSQy0nMRmH9BKFvM4/3UjzjCbErfSE+cvP80E61Rb7
-	 iW1WiiAwQ4SeUYJix4C1Cbj90eotLvXBTcjEdVlrIUqjzN1N0E8YRXhZuq7Lu2DFW5SQb
-	 1n2z1nrFB5qL+zeDvzJto2PdDCeBQjtw8ACJedPPMKFXC2e5ZfIw5QQf7oRdOArSEgA==
+	t=1798646122;
+	b=naiA0rjdk1IzFbPlGxydf9nKlOSeMVUM9uAKhLcVe18rKtKyUXDwJDXUjP13wTXD9sb+
+	 6jL9hg72BToS7ZLS0NGvbhqyxSld7VpXBYk0s91MKcaTtKvCZz8gTcIFS+wsxRBtbJCXZ
+	 BB+uutyqY4tffCi/Yje3ze9I5ulp0fNA2vQUvAj4x/qRUWbNa2qntqjL7jT9e4dkWDkAx
+	 zag14j8cSb1wOKVwVjOslXYIW1xEjbg9EgT5r+teMBhFx06lnOGwqLFCv3yMBCujzaBHF
+	 n6pMc3zA1k4LTB9J5FXgRRpVSCCc3KEuYF/jHEmGON8nHLr4vrQguTQAo/bYIMI7+qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798646075;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ky2RcX3lBNH+Bbkb4F2/bBWaFiI1EA8wgeTnGvElH/4=;
-	b=YaXQEqsFXiYXjpEutxujs2mXAmhtE8GqagmGL3ghGC9Y/PvPtTQ+m+YrSG1euHVZLTOT
-	 lt+BBUGEqKRRwM+rZZGSNVfpvMz0RefzHLGhrcVKYPybgG+90WJ0c3dLXTnSijonSGenD
-	 ds/C03P4ieGjRzuBxcuQ1G63Djczy2ieKZXqmmj5stnUMi41bHCp1IMppNluhx75cOol+
-	 gGGMcC4ez4Zcvf3KeMKRLy67566bIk+4iCpOYAev85m/EOSVB9UNlA8wY/fgCU0EEtxHZ
-	 c7pjUZumwr92KRE8EDjCYYhpiOq6FCwQshixBI5tztITBEv/xZD2wT2Z89UNeyhrg+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798646122;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=AIZzsHjXL1JE+Ukqli022WZWB9QmWSZkiComD9+cR/c=;
+	b=STuIcHYy1LrTj/YjiYaBy6jUn0E8MoF4BSfmiforPHFm2s8GIR+PKxS2rTsGLnyRGuq6
+	 JVX+vwvQAi8BfucZ0EWzKOlkYE03IV9NTX4tt+Pgl04gNn2ZKsZj0ttlxtnMWHwPvjHEu
+	 I1L4FAPoca03ccNZMIBrkKWsAFJXqooADpw7KlcuddWCW8uIl4PUIvTwdkVxCmoTGPHmD
+	 n5rFDfkMNn3w4fA33mFXytCezXy3ekfcFmJSWDBY1QJAYM1Pa8j8JStG0+TCT0lv/XoGM
+	 F/YsrWIBBxHPttV5YT7s4x8ku0U/iSs4R+kesgqxiki88U/fSAqL0+hAlcqQ35BY8ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=weissschuh.net;
-	spf=pass smtp.mailfrom=weissschuh.net;
-	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=giDCgMS2;
-	arc=none smtp.remote-ip=159.69.126.157
-Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CnWcgX1h;
+	arc=none smtp.remote-ip=74.125.227.133
+Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B52D7606A31F;
-	Wed, 30 Dec 2026 15:54:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B52D7606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65C54606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 15:55:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65C54606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=giDCgMS2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
-	s=mail; t=1798646066;
-	bh=uTeqNchqXCi7nUxdCq5IekMmfYjIlCCGimVTe9TuWyg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=giDCgMS28nHem+lJgRFwHvZj6op2hfAAEMQ6/45uJ2hqUhfM68xhOvpCUQF3fiYRM
-	 Ioe1T6inL89Wntg5ZSp9lWHuIisu3fu+ocUmXpmTPLr2+PG1p1fusox4mutzw5dKpU
-	 0pFQc8CWRzxwiscywfM+LPYU/3ku+SuKrptx5lzc=
-Date: Wed, 30 Dec 2026 16:54:26 +0100
-From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <linux@weissschuh.net>
-To: Danish Khateeb <danishkhateeb03@gmail.com>
-Cc: Willy Tarreau <w@1wt.eu>, Shuah Khan <shuah@kernel.org>, 
-	David Laight <david.laight.linux@gmail.com>, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/5] tools/nolibc: fix strtol() and sscanf() when
- there is no number
-Message-ID: <e3b81398-9775-4014-8803-1a2461ed0f0e@message-id.t-8ch.de>
-References: <20261230135747.406694-1-danishkhateeb03@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CnWcgX1h
+Received: by mail-pj2-f5.google.com with SMTP id 98e67ed59e1d1-3bcb3fd35bcso1547862a91.0
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 07:55:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798646122; x=1799250922; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AIZzsHjXL1JE+Ukqli022WZWB9QmWSZkiComD9+cR/c=;
+        b=CnWcgX1hA9MCW2tcxkixtVlVmwPFzN5+MSf8rfxrIvSLYJUZWUrvt9lg4ZLd9QgV8O
+         bRWojaJhlCE0xDf2Qdaz4V/6FCi6cVfhRAAznXFQltZjoc5z2Ly5IwWDDMVl5DU18ERK
+         Bhsq7SNufn1ZYXVY64u+Eb9p83HGzdEE7LtFsMQaVP710Es5P41HLXCU8YoOv7TYcFu7
+         osmP/4cAWn27JTsGIQ8iZPUm+bEwoihQXajFkEYjkklWZD6SCr5muipmOwKaWssNFzZ2
+         u/4cTAKjkeXxMAiylXnPoKs6FjUnhDRzYwQ942RsGHZ0Gkl89ixkD0Xgkcg/e0DilLSj
+         9D1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798646122; x=1799250922;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AIZzsHjXL1JE+Ukqli022WZWB9QmWSZkiComD9+cR/c=;
+        b=z1clqLILlfLE3RokpUmzWwhkjPg0g0vgX8lYGC7hxcPOrUJcyNr2M/icQnR62b+5lF
+         n+/0EESyTxm86rSHttms+QkXUpIudPiHMQQgzuvoVww2yjR1wEPzWColtjoJLIdQI2hs
+         4cmkqiL9XW0MV6h9p1fa40zzn3IAzv03wbcqoukyOWSK9nQkAoO+b2G3f7pq57f7KJT2
+         gPCAY8/GGa3bxQzpomFBeZ6EiHONQVwQn6QLoTkNqkvG20Ml4C7CoNbolXBzAfxypT0x
+         N2x/jTKgCkN+Z9wUuBumdNW7PnqSCgDu4rG8FwH5ZCb8+7ZAvxof39/iNpqm6mu6gr8N
+         U2DQ==
+X-Forwarded-Encrypted: i=1; AL+hErEHK0F0OWw194o5evYigXMbMEuBFKbO3dCVPq1yDTGpdwaigrok4pUbMyXEZdJlkUOD/6x+TwCcawtf4UQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGT5m6QufzMBr+1pirbPNAPQcpNTy91TVjKuJRJhpmcUUU/Koj2
+	mim086/gLDldlL4YedxTmjCy+w+gLFrhYYxqGJanW0sQnVNuT4MJL8lE
+X-Gm-Gg: AZFdTZf/lcI+i3+UB66BPHuh17+HkzY3gZJ62iCZbF+eGl6KCrfH3uBo+bcDLWn0y0U
+	QtocvyX0+8QSpW5TIM3FgEfh2+RFR74W1L0SNeFezYm4G1I3HEjd678fltJq39/MUWkOgGCzeq0
+	ANsYaaqA881R9MzrKGj4G0VwZRzWbKNWbYBQBfEdFyd4PTvIVzXEJqsrU2206vMu6NskGufQLlM
+	MYCJPzC34SOfm7ejdiz47qXER1m1ABbkW3t2p9d+fKazmn8OQAI7euEj1ZzqYiO/XBoBl+ubsCi
+	bIQVPdF0KA6J4hMQcr3VFuO+HVgomhsO7UwjE/UzRwF1kgSlCNpg5/79oMtH2e9DpZs4a2+Q1uz
+	pQtNO+3+unpLLxWLDDkeoG3n8ChCi4azTALjV84wrN6Xh8t8KHmRr+m2y8QQNJUhbwM2BAkKig5
+	SCxiuGjowvKMLQJLksdoqsGjTFEDtpHmFrv/NO9jczno03rmeMs2qEWhS925gv5fkM9xKZGipYk
+	sSwFDqLpAzy6xkU+sUBYAHMfsZpl+ikRy8sHjTFBMkZDasOjBqHTiwqAyFVEI8wySLSjVZt8bRa
+	Tjum47HrcjyODgvVy3juQ6sK/eVpM8hDfyxnSBtrebNQQVwdl7Xl00og6knhZmx1sCdxI+Hf8IV
+	R9iHoCwJmVEg1BcqBN+/fuQ7bTKQBpbedPijKoqIYwwqifi+mqf1GZUdPi/qsY3/XX8fqM8lVHP
+	DYXPPfoNieNYKY3+XI3+IllHtkhzom
+X-Received: by 2002:a17:90b:578b:b0:3bc:2859:d807 with SMTP id 98e67ed59e1d1-3bc2859db53mr14524334a91.30.1798646121080;
+        Wed, 30 Dec 2026 07:55:21 -0800 (PST)
+Received: from r2fuzz.b903.lab (172-232-164-72.ip.linodeusercontent.com. [172.232.164.72])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6afbecfesm55615192a91.17.2026.12.30.07.55.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 07:55:20 -0800 (PST)
+From: Yifan Deng <cucdylandeng@gmail.com>
+To: Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	Joseph Qi <joseph.qi@linux.alibaba.com>,
+	Heming Zhao <heming.zhao@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: ocfs2-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	aisec@cuc.edu.cn
+Subject: [BUG] ocfs2: BUG_ON in ocfs2_claim_suballoc_bits() due to missing ctxt->set_abort checks in indexed xattr paths
+Date: Wed, 30 Dec 2026 23:55:12 +0800
+Message-Id: <20261230155512.2852332-1-cucdylandeng@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,36 +101,276 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261230135747.406694-1-danishkhateeb03@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Danish,
+Hi Mark, Joel, Joseph, Heming, Andrew, and ocfs2 developers,
 
-On 2026-12-30 07:57:42-0600, Danish Khateeb wrote:
-> If there is no number to convert, strtol() sets endptr wrong, and sscanf()
-> still counts the conversion and stores a 0.
+Using our customized syzkaller-based fuzzer, we found a reproducible
+kernel BUG in ocfs2_claim_suballoc_bits() (fs/ocfs2/suballoc.c:2084),
+and verified it on unmodified mainline Linux 7.4.0-gf69035c81d74
+(zero fault injection, clean mkfs.ocfs2 image, single-threaded, Not
+tainted; also observed on linux-next 7.4.0-rc6-next-20261211).
 
-(...)
+Root Cause
+----------
+In fs/ocfs2/xattr.c, when growing an external xattr value fails in
+ocfs2_xa_prepare_entry() (lines 2555-2561), it sets ctxt->set_abort = 1,
+calls ocfs2_xa_cleanup_value_truncate() to remove the incomplete entry,
+and propagates the error (such as -ENOSPC) back to its callers:
 
-> Danish Khateeb (5):
->   selftests/nolibc: add more tests for octal numbers in strtol()
->   tools/nolibc: reject base 1 in strtol()
->   tools/nolibc: fix strtol() endptr when there are no digits
->   tools/nolibc: skip whitespace before %% in sscanf()
->   tools/nolibc: fix sscanf() when the input doesn't match
+  rc = ocfs2_xa_value_truncate(loc, xi->xi_value_len, ctxt);
+  if (rc < 0) {
+          ctxt->set_abort = 1;
+          ocfs2_xa_cleanup_value_truncate(loc, "growing",
+                                          orig_clusters);
+          ...
+  }
 
-I applied patches 1 and 4 and pushed to the nolibc/for-next-next branch.
-(During the merge window I can not add new changes to the -next tree).
+Both ocfs2_xattr_block_set() (line 3376) and __ocfs2_xattr_set_handle()
+(line 3776) check ctxt->set_abort before treating -ENOSPC as a layout
+space shortage and retrying. However, the indexed xattr bucket helpers
+omit this check:
 
-Please rebase on that for the next version. I have some more nitpicks.
+1. ocfs2_xattr_set_entry_bucket() (fs/ocfs2/xattr.c:6134-6142) checks
+   only `if (ret != -ENOSPC)` after the first ocfs2_xa_set().
+2. ocfs2_xattr_set_entry_index_block() (fs/ocfs2/xattr.c:6214-6220)
+   likewise checks only `if (ret != -ENOSPC)` after
+   ocfs2_xattr_set_entry_bucket().
 
->  tools/include/nolibc/stdio.h                 | 21 +++++++++++++----
->  tools/include/nolibc/stdlib.h                | 12 ++++++----
->  tools/testing/selftests/nolibc/nolibc-test.c | 24 ++++++++++++++++++--
->  3 files changed, 46 insertions(+), 11 deletions(-)
-> 
-> 
-> base-commit: 7f77437e795bbaed6de60fa8b8bf1290eefaa5c9
-> -- 
-> 2.56.1
+When an external xattr value allocation partially consumes ctxt->data_ac
+and then hits -ENOSPC (for example, when ocfs2_reserve_clusters()
+triggers ocfs2_try_to_free_truncate_log(), leaving freshly freed
+clusters visible in global_bitmap but still busy in jbd2
+b_committed_data), the sequence is:
+
+1. ocfs2_xattr_set() reserves 6 clusters in ctxt->data_ac (4 for a
+   16 KiB user.big value with 4 KiB clusters, plus 2 for bucket
+   extension on an indexed xattr tree).
+2. The first ocfs2_xa_set() -> ocfs2_xattr_extend_allocation(4) claims
+   the 3 truly allocatable clusters (ac_bits_given becomes 3) and then
+   returns -ENOSPC because the remaining freed clusters are still busy
+   in b_committed_data.
+3. ocfs2_xa_prepare_entry() sets ctxt->set_abort = 1, logs
+   "Leaking 3 clusters and removing the entry", and returns -ENOSPC.
+4. ocfs2_xattr_set_entry_bucket() ignores ctxt->set_abort, runs
+   ocfs2_defrag_xattr_bucket(), and calls ocfs2_xa_set() a second time
+   at line 6175 with the same partially consumed ctxt->data_ac.
+5. The second allocation requests bits_wanted = 4 while only
+   (ac_bits_wanted - ac_bits_given) = 6 - 3 = 3 bits remain, triggering
+   BUG_ON(bits_wanted > (ac->ac_bits_wanted - ac->ac_bits_given)) at
+   fs/ocfs2/suballoc.c:2084.
+
+Note: even if defragmentation did not retry,
+ocfs2_xattr_set_entry_index_block() at line 6217 would also ignore
+ctxt->set_abort and attempt ocfs2_add_new_xattr_bucket() followed by a
+second ocfs2_xattr_set_entry_bucket() call. (Also, if the first
+ocfs2_xa_set() consumed all 6 bits or returned -ENOSPC with
+ac_bits_given >= ac_bits_wanted, line 2083 would hit similarly.)
+
+Suggested Fix Direction
+-----------------------
+Check ctxt->set_abort alongside -ENOSPC in both indexed xattr helpers,
+matching ocfs2_xattr_block_set() (line 3376) and
+__ocfs2_xattr_set_handle() (line 3776):
+
+- In ocfs2_xattr_set_entry_bucket() (fs/ocfs2/xattr.c:6139):
+    if (ret != -ENOSPC || ctxt->set_abort) {
+- In ocfs2_xattr_set_entry_index_block() (fs/ocfs2/xattr.c:6217):
+    if (ret != -ENOSPC || ctxt->set_abort) {
+
+Also check whether the post-retry path in ocfs2_xattr_set_entry_bucket()
+(lines 6175-6180) and ocfs2_xattr_set_entry_index_block() (line 6261)
+can propagate ctxt->set_abort safely (returning -ENOSPC directly once
+ctxt->set_abort is checked at lines 6139 and 6217 prevents entering the
+bucket-split retry).
+
+Reproducer (zero fault injection)
+---------------------------------
+1. Create a clean 32 MiB OCFS2 image:
+   truncate -s 32M c57.img
+   mkfs.ocfs2 -F -b 4096 -C 4096 -N 1 -J size=4M -M local --fs-features=local,xattr c57.img
+
+2. Compile and run as root (inside a disposable VM):
+   gcc -O2 -Wall -o repro_c57 repro_ocfs2_xattr_set_abort_bug.c
+   DEV=$(losetup --find --show c57.img)
+   ./repro_c57 "$DEV" /mnt/ocfs2_c57
+
+repro_ocfs2_xattr_set_abort_bug.c:
+---
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mount.h>
+#include <sys/stat.h>
+#include <sys/xattr.h>
+#include <unistd.h>
+
+static void die(const char *msg)
+{
+	perror(msg);
+	exit(1);
+}
+
+static void write_clusters(const char *path, int clusters, size_t csize)
+{
+	int fd = open(path, O_CREAT | O_TRUNC | O_WRONLY, 0644);
+	char *buf;
+	int i;
+
+	if (fd < 0)
+		die(path);
+	buf = malloc(csize);
+	if (!buf)
+		die("malloc");
+	memset(buf, 0x41, csize);
+	for (i = 0; i < clusters; i++) {
+		ssize_t n = write(fd, buf, csize);
+		if (n != (ssize_t)csize) {
+			free(buf);
+			close(fd);
+			die("write_clusters");
+		}
+	}
+	free(buf);
+	if (fsync(fd) < 0)
+		die("fsync");
+	close(fd);
+}
+
+int main(int argc, char **argv)
+{
+	const char *dev = (argc > 1) ? argv[1] : "/dev/loop0";
+	const char *mnt = (argc > 2) ? argv[2] : "/mnt/ocfs2_c57";
+	const char *opts = "heartbeat=none,localalloc=0";
+	const size_t csize = 4096;
+	char target[256], freeme[256], fill[256];
+	char name[64], val[64], big[4 * 4096];
+	char *zbuf;
+	int fd, i, ret;
+	off_t fill_sz = 0;
+
+	if (mkdir(mnt, 0755) < 0 && errno != EEXIST)
+		die("mkdir mnt");
+	if (mount(dev, mnt, "ocfs2", 0, opts) < 0)
+		die("mount 1");
+
+	snprintf(target, sizeof(target), "%s/target", mnt);
+	snprintf(freeme, sizeof(freeme), "%s/freeme", mnt);
+	snprintf(fill, sizeof(fill), "%s/fill", mnt);
+
+	fd = open(target, O_CREAT | O_TRUNC | O_RDWR, 0644);
+	if (fd < 0)
+		die("open target");
+	close(fd);
+
+	memset(val, 'v', sizeof(val));
+	for (i = 0; i < 160; i++) {
+		snprintf(name, sizeof(name), "user.k%04d", i);
+		if (setxattr(target, name, val, 32, 0) < 0) {
+			fprintf(stderr, "setxattr %s failed: %s\n",
+				name, strerror(errno));
+			if (i < 40)
+				return 1;
+			break;
+		}
+	}
+	printf("Added %d small xattrs to %s\n", i, target);
+
+	write_clusters(freeme, 8, csize);
+
+	fd = open(fill, O_CREAT | O_TRUNC | O_WRONLY, 0644);
+	if (fd < 0)
+		die("open fill");
+	zbuf = malloc(csize);
+	if (!zbuf)
+		die("malloc");
+	memset(zbuf, 0x42, csize);
+	while (1) {
+		ssize_t n = write(fd, zbuf, csize);
+		if (n == (ssize_t)csize) {
+			fill_sz += csize;
+			continue;
+		}
+		if (n < 0 && errno == ENOSPC)
+			break;
+		if (n > 0) {
+			fill_sz += n;
+			break;
+		}
+		die("write fill");
+	}
+	free(zbuf);
+	printf("Filled %lld bytes (%lld clusters)\n",
+	       (long long)fill_sz, (long long)(fill_sz / (off_t)csize));
+
+	if (fill_sz < 4 * (off_t)csize) {
+		fprintf(stderr, "fill too small\n");
+		return 1;
+	}
+	if (ftruncate(fd, fill_sz - 3 * (off_t)csize) < 0)
+		die("ftruncate fill");
+	close(fd);
+
+	if (umount(mnt) < 0)
+		die("umount");
+	if (mount(dev, mnt, "ocfs2", 0, opts) < 0)
+		die("mount 2");
+
+	if (unlink(freeme) < 0)
+		die("unlink freeme");
+
+	memset(big, 'B', sizeof(big));
+	ret = setxattr(target, "user.big", big, sizeof(big), 0);
+	printf("setxattr user.big returned %d (errno=%d: %s)\n",
+	       ret, errno, strerror(errno));
+	return 0;
+}
+---
+
+Decoded Dmesg (unmodified mainline 7.4.0-gf69035c81d74, Not tainted)
+--------------------------------------------------------------------
+[   44.151348] ocfs2: Mounting device (7,0) on (node local, slot 0) with ordered data mode.
+[   44.154014] (repro_c57,393,2):ocfs2_xa_cleanup_value_truncate:2386 ERROR: Unable to allocate an external value for xattr big safely.  Leaking 3 clusters and removing the entry
+[   44.154376] ------------[ cut here ]------------
+[   44.154380] kernel BUG at fs/ocfs2/suballoc.c:2084!
+[   44.154460] Oops: invalid opcode: 0000 [#1] SMP KASAN NOPTI
+[   44.155205] CPU: 2 UID: 0 PID: 393 Comm: repro_c57 Not tainted 7.4.0-gf69035c81d74 #2 PREEMPT(full)
+[   44.155205] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.15.0-1 04/01/2014
+[   44.155205] RIP: 0010:ocfs2_claim_suballoc_bits (fs/ocfs2/suballoc.c:2084 (discriminator 1))
+[   44.155205] RSP: 0018:ff110001098ee900 EFLAGS: 00010297
+[   44.155205] RAX: 0000000000000003 RBX: 0000000000000003 RCX: 0000000000000001
+[   44.155205] RDX: 0000000000000000 RSI: ff11000107aecd10 RDI: ff1100010b8c9714
+[   44.155205] RBP: 1fe220002131dd50 R08: ff110001098eead0 R09: 0000000000000000
+[   44.155205] R10: ff1100010b8c9718 R11: ff11000107aecd10 R12: ff1100010b8c9700
+[   44.155205] R13: 0000000000000004 R14: ff110001098eebf0 R15: ff1100010c74c000
+[   44.155205] Call Trace:
+[   44.155205]  <TASK>
+[   44.155205]  __ocfs2_claim_clusters (fs/ocfs2/suballoc.c:2568)
+[   44.155205]  ocfs2_add_clusters_in_btree (fs/ocfs2/alloc.c:4873)
+[   44.155205]  ocfs2_xattr_value_truncate (fs/ocfs2/xattr.c:864 fs/ocfs2/xattr.c:1007)
+[   44.155205]  ocfs2_xa_value_truncate (fs/ocfs2/xattr.c:2298)
+[   44.155205]  ocfs2_xa_set (fs/ocfs2/xattr.c:2557 fs/ocfs2/xattr.c:2635)
+[   44.155205]  ocfs2_xattr_set_entry_bucket (fs/ocfs2/xattr.c:6175)
+[   44.155205]  ocfs2_xattr_set_entry_index_block (fs/ocfs2/xattr.c:6214)
+[   44.155205]  ocfs2_xattr_block_set (fs/ocfs2/xattr.c:3386)
+[   44.155205]  __ocfs2_xattr_set_handle (fs/ocfs2/xattr.c:3810)
+[   44.155205]  ocfs2_xattr_set (fs/ocfs2/xattr.c:4100)
+[   44.155205]  __vfs_setxattr (fs/xattr.c:245)
+[   44.155205]  __vfs_setxattr_noperm (fs/xattr.c:279)
+[   44.155205]  vfs_setxattr (fs/xattr.c:366)
+[   44.155205]  filename_setxattr (fs/xattr.c:726)
+[   44.155205]  path_setxattrat (fs/xattr.c:770)
+[   44.155205]  __x64_sys_setxattr (fs/xattr.c:804 fs/xattr.c:800 fs/xattr.c:800)
+[   44.155205]  do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
+[   44.155205]  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+[   44.155205]  </TASK>
+[   44.155205] ---[ end trace 0000000000000000 ]---
+[   44.355062] Kernel panic - not syncing: Fatal exception
+
+Best regards,
+Yifan Deng <cucdylandeng@gmail.com>
+Research Center for AISecurity, CUC (CyberUniCorn Team)
+School of Computer and Cyber Sciences, Communication University of China
