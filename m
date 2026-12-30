@@ -1,56 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798616900;
-	b=cZtHLaEmNPet1uxwLbM7h9VEpNFX6g9GnpBE8W3UmPRzaZk7txagD0gaG0jCl24Hqd80
-	 ydpOahMNtfhlr0ThV/QDy558y9IUYN7+Q1FuxDD6utin4fB7K8S41kLVRwEnpjtP/F0o/
-	 bK2ZTvRxlBCKivQjHhXdm62OiwdD2pnmVqNcUsNuQukslw6CEjncGOqHx+/zqobvYguHW
-	 5C306r/xm+kYIQ/LNaaX5KXDToJ6mcZPkrgHEcRu3sp+E/mTJuSlUz9l5g2Lyxi6aEwow
-	 JedEZrCYc+iDNuxVYdxID1Uia/SlX6ygFjztp2hUpTC3qVzX18lyrrjIprnjibmyuEw==
+	t=1798617067;
+	b=xEAVjrcUQAEoOPnNGnOQIwcFuGQaNa2iC4qeYbp5TF893EfHmB9Vt49T0R/F8ypZRENb
+	 rnJpzJaeOpnbiTUx4yL45vJpE/gw2f6C7mAeCthOHrX5x/JxqpnYHIKj4Vtw4MUS/dIxX
+	 3V/8+5s9Yeh3CA0ydsUFZcsFO39KV2zOxpRA6zcJB5435zep5AWSaQUwoqsQ37UC6Aobb
+	 wDNE8ydnD00SfWDjtH6rE+V50SJ4pO5BBjEHdJh/ar/EyS1wVrAju0uKnBpnef6HzFnp4
+	 IFMmphBYbKJlssykSGgPmbBXRWMSrFY38RdgRzyS2+Fcwz58052xX3M7updFAfxkmbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798616900;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=W5vSQ3JyiMtF+Z+s/BnYdMp6zIHlmUVQizfsEn7v7Ek=;
-	b=ibd2+OTzNG4cEjK1OIxytW7DtdnfHhrq49Dxw4soyUPhHQRTe46qt/VdaL9NrAU29Kg1
-	 YmQq+lTRYZ3sdizRL14I1aquN1tWZjBW2KCDBqUoEqZqdciNg3WbyGxOOnRb62NwmDxU7
-	 IX2u7oe5KHDVKRnAmQPrTYdh2ZOBG8MZWuW6RyrPzNP+8EZd2LgLvQv2Rh+Whnh2f2RBD
-	 fJOKaPL384JQlZFO4gtWhcTIurUa5/rMhmbcu7fVglYe7/cdrRNWaTI9bOdaRfdoWX4UU
-	 1o3SO2C7Jv+71mQmz0MANexB+uB+HOiaHXxEa6Fx5Pqe2FFKPfg8qseFVrzvIrDUnow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798617067;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:In-Reply-To:References:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=rlYAcwhRchxymUwh2A8pEBsUjWd3spWSZXX4/vLOcDk=;
+	b=ZgqoeLwLSPnamriwAjmmxSdSQZtXMVr1D0PJd5Bkm5vSeicpeOtFOHKVwEaGrB0Job/b
+	 8ApYp9emDAQcKxpj0cFlM7B66oFIJGmZ4wdhL+AqU9iaLDs4rs4gvHm6Xheq5jH24DEFU
+	 A+AwbLCUiu7TnxLLtLUyK9GpQpK47Mm3EI/YNVqdjG7CE4On9MXMXcAtOzMoBWD869EGm
+	 dA6jiNoyIYQzOQEqViFSmFTzgOKZCenjl9ON1HTgwvW1MiK1WF0aOgcX6VWs33c2R/2Ic
+	 4PzmP7fLh7A/1trdgnzv6DTyAVzbR3TLNgLxrJ2MB/nXShqD6jz+GSpnrZV1z7ZkZKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 74D42606A689
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 07:48:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74D42606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=rB+hSpcQ;
+	arc=none smtp.remote-ip=111.22.67.139
+Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B7B22606A697;
+	Wed, 30 Dec 2026 07:51:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7B22606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=rB+hSpcQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=W5vSQ3JyiMtF+Z+s/BnYdMp6zIHlmUVQiz
-	fsEn7v7Ek=; b=5lHMY1Dre48GjGtkb6GpPdYR2T+RAm5eGv26MV5lcPEu8sCULl
-	6PKOu6yRnBqPCeJZJL7+ddpVIJOE1ikXShgnl/Jw87SFmBSmSYFDX+bxIdqNoLf6
-	gTHGIgLre4SxhQMWXkiUsFNEX0aNpUSj9GuSfxs8+Ne07nr+1yHz5BvHI=
-Received: from LAPTOP-FRMFRHCN.localdomain (unknown [240e:454:4510:6a3f:2081:501a:dbd6:fe59])
-	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkBW1_kttzRrWn9hAA--.18042S2;
-	Wed, 30 Dec 2026 15:48:02 +0800 (CST)
-From: Haoli Zhang <26031212468@stu.xidian.edu.cn>
-To: shaggy@kernel.org
-Cc: jfs-discussion@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	syzbot+e78517cafd28382f60f3@syzkaller.appspotmail.com,
-	25031212117@stu.xidian.edu.cn,
-	byu@xidian.edu.cn
-Subject: [PATCH] jfs: prevent zero-LSN entries from being linked onto synclist
-Date: Wed, 30 Dec 2026 15:47:46 +0800
-Message-Id: <20261230074746.548022-1-26031212468@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <6b3478c5.00b9346b.be1cf.0770.GAE@google.com>
-References: <6b3478c5.00b9346b.be1cf.0770.GAE@google.com>
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=rB+hSpcQk/jvySOA8UUr+cRwixc2O/Ct1h/Zvo07GK6k8yyL75R5wsQGjEpyXHMeKBCpGJGbhpNKH
+	 HT/EmIOALmwqnPvARcV0VAFlnHR5nnspaSgrZzmgQr/rloWTTImQ2i0XpqCfS3G2oERiurTuXWKYDI
+	 18Q28MFUoa7Yb7Ng=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app05-12005 (RichMail) with SMTP id 2ee56b34b7e261c-8683e;
+	Wed, 30 Dec 2026 15:50:58 +0800 (CST)
+X-RM-TRANSID:2ee56b34b7e261c-8683e
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from [198.18.0.19] (unknown[223.108.79.102])
+	by rmsmtp-syy-appsvr05-12005 (RichMail) with SMTP id 2ee56b34b7dfa9d-8d476;
+	Wed, 30 Dec 2026 15:50:58 +0800 (CST)
+X-RM-TRANSID:2ee56b34b7dfa9d-8d476
+From: Xia Yan <yanxia@cmss.chinamobile.com>
+To: bpf@vger.kernel.org, Quentin Monnet <qmo@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>, "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, "Daniel T. Lee" <danieltimlee@gmail.com>, Gyutae Bae <gyutae.bae@navercorp.com>, Siwan Kim <siwan.kim@navercorp.com>, Tianyi Chen <hi@tychen.cc>, yana06070@163.com
+Subject: [PATCH bpf-next 1/3] bpftool: Reject empty options and extra arguments to net attach
+In-Reply-To: <20261230075055.e221eceb261d1f51.cover@cmss.chinamobile.com>
+References: <20261230075055.e221eceb261d1f51.cover@cmss.chinamobile.com>
+Date: Wed, 30 Dec 2026 15:50:56 +0800
+Message-ID: <20261230075056.e221eceb261d1f51.fix@cmss.chinamobile.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,120 +69,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BrQMCkBW1_kttzRrWn9hAA--.18042S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxZFy3XrWkZw4xKF1xGr4rZrb_yoW5ur45pa
-	nakFnrWayqqr18Xr1DJFy8Xw4rt34rGrW2yw18Gwnagwsrtw1xur4xtF1xu3W5Jr4F9Fy0
-	qF15KrW5ur15X3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9C14x267AKxVWUJVW8JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
-	1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
-	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr
-	0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8v
-	x2IErcIFxwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vEOx0_GF4l42xK82IYc2Ij64vIr4
-	1l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK
-	67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI
-	8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAv
-	wI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14
-	v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x0JU3l1PUUUUU=
-X-CM-SenderInfo: yswqjiasrskluy6v33wo0lvxldqovvfxof0/1tbiAgUDEWszyeR4pQAAs9
 
-JFS uses a zero LSN (mp->lsn == 0 or tblk->lsn == 0) as the sentinel
-indicating that a metapage or tblock is not linked on the log sync list.
-Cleanup paths such as remove_from_logsync() and txUnlock() rely on this
-invariant and skip unlinking when the LSN is zero.
+Extending do_attach() for TCX exposed two cases where bpftool
+accepts an invalid command and changes the attachment anyway.
 
-When log->lsn is 0, as it is during the first transaction with
--o nointegrity, lmLog(), diUpdatePMap(), and dbUpdatePMap() can still link
-entries with lsn == 0 onto synclist. Teardown then skips unlinking those
-entries before freeing the metapage. A later transaction can reuse the
-tblock and list_add() can dereference the stale metapage link in
-diUpdatePMap().
+With a generic XDP program attached to lo, either command below
+replaces it. In each case, $xdp is the ID of a different XDP program.
 
-Skip logsync list insertion in diUpdatePMap(), dbUpdatePMap(), and lmLog()
-when the LSN is zero. Preserve the previous log LSN when lmWriteRecord()
-returns zero, and reinitialize tblk->synclist when a tblock is reused.
+  bpftool net attach xdpgeneric id "$xdp" dev lo ""
+  bpftool net attach xdpgeneric id "$xdp" dev lo overwrite junk
 
-Fixes: 3c778ec88208 ("jfs: fix corrupted list in dbUpdatePMap")
-Reported-by: syzbot+e78517cafd28382f60f3@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=e78517cafd28382f60f3
-Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+is_prefix() matches the empty string against "overwrite", and
+do_attach() ignores any arguments after the first option.
+
+The same trailing argument bug affects TCX. With a program already
+on the ingress chain, this command prepends a second program ($tc)
+despite the extra argument.
+
+  bpftool net attach tcx_ingress id "$tc" dev lo prepend junk
+
+Reject empty options and trailing arguments before attaching.
+
+Reproduced in a fresh network namespace without kernel changes or
+fault injection. With this fix alone, a standalone test confirmed
+that all three commands failed without changing the XDP program ID,
+TCX program order or chain revision. Valid uses of "overwrite" and
+"prepend" still worked, including the "over" and "pre" abbreviations.
+The new TCX selftest passed with the full series applied.
+
+Fixes: 04949ccc273e ("tools: bpftool: add net attach command to attach XDP on interface")
+Fixes: 999b2395e3c3 ("bpftool: Add 'prepend' option for tcx attach to insert at chain start")
+Signed-off-by: Xia Yan <yanxia@cmss.chinamobile.com>
 ---
- fs/jfs/jfs_dmap.c   | 2 ++
- fs/jfs/jfs_imap.c   | 4 ++++
- fs/jfs/jfs_logmgr.c | 5 ++++-
- fs/jfs/jfs_txnmgr.c | 1 +
- 4 files changed, 11 insertions(+), 1 deletion(-)
+ tools/bpf/bpftool/net.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/fs/jfs/jfs_dmap.c b/fs/jfs/jfs_dmap.c
-index a841cf21da7d..8c68011dc6f4 100644
---- a/fs/jfs/jfs_dmap.c
-+++ b/fs/jfs/jfs_dmap.c
-@@ -638,6 +638,8 @@ dbUpdatePMap(struct inode *ipbmap,
- 			continue;
+diff --git a/tools/bpf/bpftool/net.c b/tools/bpf/bpftool/net.c
+index dba28755d284..24cdf3bb5b92 100644
+--- a/tools/bpf/bpftool/net.c
++++ b/tools/bpf/bpftool/net.c
+@@ -717,6 +717,11 @@ static int do_attach(int argc, char **argv)
+ 		goto cleanup;
+ 	}
  
- 		lastlblkno = lblkno;
-+		if (!lsn)
-+			continue;
- 
- 		LOGSYNC_LOCK(log, flags);
- 		if (mp->lsn != 0) {
-diff --git a/fs/jfs/jfs_imap.c b/fs/jfs/jfs_imap.c
-index b84ba4d7dfb4..b510e07cff3b 100644
---- a/fs/jfs/jfs_imap.c
-+++ b/fs/jfs/jfs_imap.c
-@@ -2806,6 +2806,10 @@ diUpdatePMap(struct inode *ipimap,
- 	 * update iag lsn
- 	 */
- 	lsn = tblk->lsn;
-+	if (!lsn) {
-+		write_metapage(mp);
-+		return 0;
++	if (argc && !**argv) {
++		p_err("empty attach option");
++		err = -EINVAL;
++		goto cleanup;
 +	}
- 	log = JFS_SBI(tblk->sb)->log;
- 	LOGSYNC_LOCK(log, flags);
- 	if (mp->lsn != 0) {
-diff --git a/fs/jfs/jfs_logmgr.c b/fs/jfs/jfs_logmgr.c
-index 306165e61438..6f32485fcd49 100644
---- a/fs/jfs/jfs_logmgr.c
-+++ b/fs/jfs/jfs_logmgr.c
-@@ -246,6 +246,8 @@ int lmLog(struct jfs_log * log, struct tblock * tblk, struct lrd * lrd,
- 	 *	initialize/update page/transaction recovery lsn
- 	 */
- 	lsn = log->lsn;
-+	if (!lsn)
-+		goto writeRecord;
+ 	if (argc) {
+ 		if (is_prefix(*argv, "overwrite")) {
+ 			if (attach_type != NET_ATTACH_TYPE_XDP &&
+@@ -741,6 +746,11 @@ static int do_attach(int argc, char **argv)
+ 			err = -EINVAL;
+ 			goto cleanup;
+ 		}
++		if (argc > 1) {
++			p_err("unexpected argument: '%s'", argv[1]);
++			err = -EINVAL;
++			goto cleanup;
++		}
+ 	}
  
- 	LOGSYNC_LOCK(log, flags);
- 
-@@ -319,7 +321,8 @@ int lmLog(struct jfs_log * log, struct tblock * tblk, struct lrd * lrd,
- 		lsn = lmLogSync(log, 0);
- 
- 	/* update end-of-log lsn */
--	log->lsn = lsn;
-+	if (lsn)
-+		log->lsn = lsn;
- 
- 	LOG_UNLOCK(log);
- 
-diff --git a/fs/jfs/jfs_txnmgr.c b/fs/jfs/jfs_txnmgr.c
-index 083dbbb0c326..7702ed1c0e32 100644
---- a/fs/jfs/jfs_txnmgr.c
-+++ b/fs/jfs/jfs_txnmgr.c
-@@ -423,6 +423,7 @@ tid_t txBegin(struct super_block *sb, int flag)
- 	 * memset(tblk, 0, sizeof(struct tblock));
- 	 */
- 	tblk->next = tblk->last = tblk->xflag = tblk->flag = tblk->lsn = 0;
-+	INIT_LIST_HEAD(&tblk->synclist);
- 
- 	tblk->sb = sb;
- 	++log->logtid;
--- 
-2.34.1
+ 	switch (attach_type) {
+
 
