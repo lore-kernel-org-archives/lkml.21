@@ -1,49 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798613668;
-	b=itVxH9jUyOd3hb6Mg6HWyOx6Uvh63d1OAlobv4jWI1oXeJ1o3Pj2IF2w84ILW2yHZn9U
-	 jMvREAodMKng3pk8NCF8fBZjWsj+zDPdByiIBu1D1idAiFDKEo6O/sAghSFcgEdva6aNB
-	 IXPCpCDQdVIRUcJyqR5r13+zmJZNhgpaZEAkEiDup2q3EGWVTq+ykOVk3ofMDb2myzpRu
-	 fjosQe0FZt7zDNaRncov/OUPvHVNgFOXTW0yPiWTRmQliU5TkaslT4A4cvbYp3fUjzR5L
-	 r5H/JZBolaCS0X4NNk7ioap9aspsCgIS6hexvgsI5rSTvwO4DE1UqmxAKmLojlZlJOA==
+	t=1798613808;
+	b=HsPVRNTtcQuSL6fSw+cvJgHufsFgceLMKQpONMgGkSHKIZUV8LrdHOU1q0yc6Q0bTJIs
+	 FT/JpTMW7X7QWhIYOMZ/IhDsn98BXCGANy/Be73iOAX1zqgjAgG5LkkSdFO9DC40c4hqF
+	 DcJ94o0KdYpjGAyfXg126VN2NChK8YF/onAF/7xL2eCJ3V8oR+BRgM5+yQJCPNIB1rL0c
+	 Z190VfjYiEKOOc9rF7lIxvmIgAQ33YmCdcxFQ1iDBWuKAXoK1sYY9PBIx8N3BtCQuFA+x
+	 tkd4pnfPjvQePNU3MqNWCu+koSg1wY7eVzeK/wPUcoTr6FFvIK+MPX0zPbVqvXp2ulA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613668;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=H7wtpby3HDG5vE/dHb85HhEPNTjIt6Dq2khBWlkD16o=;
-	b=BWFPWJj1S0I7W+LJyLy/DH7I/YFqUjMG94L6GnJpMNglWj7gOx1PHpVLjR3GOExP5cVY
-	 H4pL+Hq+QQfgXipXGo/Z1P7EB4FnxDAztEvj5w0ChHooJVlRwwDacmxU3lK8tNTFqHhvr
-	 1917JW26UTX8wMd6WbAvjo5zOAWZO34alfHlLwNm0TO1N9KMYl5ajDoD8HO7Mo6Qnm1jP
-	 mNLb5yLOpmqC9PkTEZOZfJMnfk0RhUNPxay+RVwwqWqlXtLLpSL26wjq35diVDTAQtGef
-	 4ze9gj7uX6x7EQDHYW4XjN6WNJmAaYMDKVXwyrs7FflyCvDDGJXAJpGNIVZ+SAo7/3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798613808;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	b=QEGfHbHrtW/zkbwfXEPOv8XD8wQIDWJko+YLJ2Z9jTaQ5hSjtNzOB0kAkDAL9zAZIMMc
+	 eUDOCd83XXv00IMROzQOzRA5W3j8tIAV9pLifAs99UBtWyeQdxacEG0PkfMx4vKTuR8xd
+	 kYf5VJAxfOl2OfkpsyP+IGEc+nuD1PraXNMUTIqNi4cqnDW+HQaDfv41evvVvmeEAkR7z
+	 9cXDJO8cwSrPHXhNFtwiZqrE841FWOTCIo4g90LZx4Hsee+ScTwHlhqohWk527dqwFxtu
+	 C28DeUg2mFpq6iRM5Xg6NqWmVRui8uAiQGjxerZMk/seIW01HqU46APbwbwM5q9070A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Bwm3qyxG;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7E023606A31F;
-	Wed, 30 Dec 2026 06:54:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E023606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VNME2BlZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAE61606A31F;
+	Wed, 30 Dec 2026 06:56:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Bwm3qyxG
-Received: from [192.168.0.7] (unknown [52.172.102.253])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 9585020B7167;
-	Tue, 29 Dec 2026 22:54:20 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 9585020B7167
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1798613663;
-	bh=H7wtpby3HDG5vE/dHb85HhEPNTjIt6Dq2khBWlkD16o=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Bwm3qyxGliRs7X2urgtD85KOe7uAqvzU4JTVN+n78IsC9n369rtXcC3rxDbk+J7Ry
-	 tri7gEoO68Ias0pYAjGWWJ3PoJvR0WwEj9/vzh9sj52jPqOFXQ9NwiwfK76O57JO68
-	 RaBUkV6yxFQb3DGzoL3HPA4bOTGy6Vgv2WggDa8A=
-Message-ID: <acefd132-30cb-4790-91fa-958a237dce66@linux.microsoft.com>
-Date: Wed, 30 Dec 2026 12:24:22 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VNME2BlZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A75D11F000D9;
+	Wed, 30 Dec 2026 06:56:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798613808;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=VNME2BlZ3ImMNaEaMpBZsO2RhgBEBlKh+gsLTzRvGSOKdcVVbyn4hNbaJjb9Oq2WQ
+	 zl7p3TttkrZQdJcqGPvZZs8Elpe+Ej1d159rftmqfn8fyCBS/MkrXr8ib7rjM84HpK
+	 6X2RtBhgRVg/qlqnR3zHkz1XP1y3CkNspqroMc7V1QNGmIZpA8NPe/vSAqHD8YYRMF
+	 6ElBgcEmPJq99wHJz1ri9XtlVS3RLP2io7NSeTuin4qnCmOUYZE2qNN165FwLDYSTK
+	 1bJIqCmLwwkIT2Xf2TnNmUDhWov68nkv2yfv43fodpuonyLsMP6B+L4iAGPp/a+vpY
+	 8c7KnCNvtkn9A==
+From: netdev-bot+sinfo@kernel.org
+To: Ziheng Wei <zihengw03@163.com>
+Cc: Tal Gilboa <talgi@nvidia.com>, "Michael S. Tsirkin" <mst@redhat.com>,
+ Jason Wang <jasowangio@gmail.com>,
+ Eugenio =?utf-8?q?P=C3=A9rez?= <eperezma@redhat.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ virtualization@lists.linux.dev
+Subject: Re: [PATCH net] net: dim: clear dev->irq_moder and free after
+ unregister_netdev
+Date: Wed, 30 Dec 2026 06:56:47 +0000
+Message-ID: <179861380716.3287.1704634883027934169@kernel.org>
+In-Reply-To: <20261230064942.2565771-1-zihengw03@163.com>
+References: <20261230064942.2565771-1-zihengw03@163.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,104 +68,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 6/6] EDAC/versalnet: Move platform_set_drvdata() to
- mc_probe()
-To: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
- linux-edac@vger.kernel.org
-Cc: git@amd.com, haydenrinn@microsoft.com, shubhrajyoti.datta@gmail.com,
- srivatsa@csail.mit.edu, michal.simek@amd.com,
- Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
- Borislav Petkov <bp@alien8.de>, Tony Luck <tony.luck@intel.com>,
- linux-kernel@vger.kernel.org
-References: <20261229074327.1526185-1-shubhrajyoti.datta@amd.com>
- <20261229074327.1526185-7-shubhrajyoti.datta@amd.com>
-Content-Language: en-US
-From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-In-Reply-To: <20261229074327.1526185-7-shubhrajyoti.datta@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
 
+Hi!
 
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-On 29-12-2026 13:12, Shubhrajyoti Datta wrote:
-> Move platform_set_drvdata() out of init_one_mc() and into mc_probe()
-> so that the driver data is set once during probe rather than being
-> redundantly set on each memory controller initialization.
-> 
-> The pdev parameter in init_one_mc() and init_versalnet() is no longer
-> referenced. Remove it from both function signatures.
-> 
-> Reviewed-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
-> Signed-off-by: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
-> ---
-> 
-> Changes in v7:
-> Squashed one patch into another and
-> renumbered the remaining patches accordingly.
-> 
-> Changes in v2:
-> Add reviewed-by tag
-> 
->   drivers/edac/versalnet_edac.c | 11 +++++------
->   1 file changed, 5 insertions(+), 6 deletions(-)
-> 
-> diff --git a/drivers/edac/versalnet_edac.c b/drivers/edac/versalnet_edac.c
-> index d9d04c522256..929cbccd9c54 100644
-> --- a/drivers/edac/versalnet_edac.c
-> +++ b/drivers/edac/versalnet_edac.c
-> @@ -890,7 +890,7 @@ static enum dev_type get_dtype(struct mc_priv *priv, int i)
->   	return dtype;
->   }
->   
-> -static int init_one_mc(struct mc_priv *priv, struct platform_device *pdev, int i)
-> +static int init_one_mc(struct mc_priv *priv, int i)
->   {
->   	struct edac_mc_layer layers[2];
->   	u32 num_chans, rank, config;
-> @@ -947,8 +947,6 @@ static int init_one_mc(struct mc_priv *priv, struct platform_device *pdev, int i
->   	priv->mci[i] = mci;
->   	priv->dwidth[i] = dtype;
->   
-> -	platform_set_drvdata(pdev, priv);
-> -
->   	return 0;
->   
->   err_mc_free:
-> @@ -961,12 +959,12 @@ static int init_one_mc(struct mc_priv *priv, struct platform_device *pdev, int i
->   	return rc;
->   }
->   
-> -static int init_versalnet(struct mc_priv *priv, struct platform_device *pdev)
-> +static int init_versalnet(struct mc_priv *priv)
->   {
->   	int rc, i;
->   
->   	for (i = 0; i < priv->num_ctrl; i++) {
-> -		rc = init_one_mc(priv, pdev, i);
-> +		rc = init_one_mc(priv, i);
->   		if (rc) {
->   			while (i--)
->   				remove_one_mc(priv, i);
-> @@ -1014,6 +1012,7 @@ static int mc_probe(struct platform_device *pdev)
->   	}
->   
->   	priv->dev = &pdev->dev;
-> +	platform_set_drvdata(pdev, priv);
->   	mutex_init(&priv->ept_lock);
->   	init_completion(&priv->rpmsg_ready);
->   	amd_rpmsg_id_table[0].driver_data = (kernel_ulong_t)priv;
-> @@ -1054,7 +1053,7 @@ static int mc_probe(struct platform_device *pdev)
->   		goto err_init;
->   	}
->   
-> -	rc = init_versalnet(priv, pdev);
-> +	rc = init_versalnet(priv);
->   	if (rc)
->   		goto err_init;
->   
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-Change looks good.
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
