@@ -1,125 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798606669;
-	b=r5Z2MTjJSv7H68CiT7Q/bWbCjZxPQYtkblxYMjefLnRhRnOqVEazv4nO7u6tSvFtyZkZ
-	 YpMGfjl58U94NzooR9v/XTZmwW56zqnW06Xvxg3LzRUTDVxTsKL2JQjdLeIk9KwqCIU86
-	 7fOAsqcD1+v4kkCVrWBVpnGpXgqUnj40VYKR9T8jquYoAHPmfvRLP2XbXkFiIM9KbMSb3
-	 w0+xUOrxFRXQchGQiBA2yKGQdjuB8Wbpg5wrJP8koyEI5ZdRLiybmv7UmG75MgLVBTAbZ
-	 xuVy/8BVHHB1VgNRDPtqnr6G0DWX+J8VwsNDdajO6Q0xc4osQUKy1pMr9mOSFM/Y6Tg==
+	t=1798607159;
+	b=NZGDBUDCSOCvHwkMAy8jxQopaaouOLrQROq022XFF6HUZI/eA9xgWjHvps6uM1eEbX2o
+	 EeA6+K1sUHk6hfCP9XpuLdo2DOdnJRCeVW9NleE/vMmVwcQNlc1CsyH/56EBrco0DqUOf
+	 6078kzMHNvlLwtqCIcFcS3KEqv9UF6RdGaOW3YOsCbFmPT2RmUVQc7t4kR7dTeaDxyobU
+	 H75qCqoKGWScIxd2mF8RwK0VQJhTZBx+CTwzt8uid11QoeNt3CNw/kBhsw1pMlwKLYzQB
+	 MzzQtoLI+GILqMKsdaa/Wmi2FIlvRPbXpXPkJgpSCMuNVTeZhj1lgrQv4/go63we0qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798606669;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=LInYKQHsRwry4lu6YlZfFbK66VzafyEEFuXxxi0EgN4=;
-	b=0fteAoEvi2G/G5IfqbeuVxcxeunWAsiR14vhYSjXkSxSnmbdTzfv2veRZhF/KG+G+uVd
-	 /mOv6eSvmA9aS4BfRgeIsLxyki+QN4gwQxt7x4Sjd/m2/OpwD5hAzeSuOqs8V3W6+MaYC
-	 ni1ecpMhFOBrusIAi20XVpl93Zi7nZbZ/3NCm+ulBfarCyBxZL3h3qzVOfAdDdLQg9x8E
-	 Rz6Xg6I85dlwnLuJ3ZJ8ewuA/BEp6ajPSiUnN3BGiqQnY2koI+JEr5gzb0IDq/C+rieKB
-	 yrw2t4INvowDpAGUIZxTf6TVWp/CBU4XflJxBCXE7VbGilHbMayUVPS+hGfJiUPjpmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798607159;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=uciU3dnqWmASmhxEILJDXCOY52hv2yqD9/1rbOIDSWY=;
+	b=rgzjJHkIFmi1fB5b312jvq5dQhv3HBywSe/um/CsCgRvpSHp2qMnnJIShiedauXFmKiW
+	 c+27iPqPWlDQ7W1qsN7D5orGkg1KzwDgfXZzOU9mD/7ZuydQ9SVboCIiiA/yglzcK5IjO
+	 YiAAn06znodk8itTFLeP6DtqhJSDzt0+C7jFHcwR6V4QP45usewtSM6xKBLZzouB7JIgK
+	 wiBksKHc9tNCYQJLJKrGOUwX2w1Sl3++/R1zWphbsMKh7JeB+/iJpkTcqCY0qqthpb8AE
+	 j29R9c6UvlOaFDCrun+QIDLcxguJiGgj04ftj48gtgdkJ0oWH/ixIIRUFXsGiz9r+Kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=b2GnUXfX;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LeGoyBK+;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nLpp+V3C;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BABB606A684
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 04:57:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BABB606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 207B5606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 05:05:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 207B5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=b2GnUXfX;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LeGoyBK+
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTNbWiD1139186
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 04:57:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=LInYKQHsRwry4lu6YlZfFbK6
-	6VzafyEEFuXxxi0EgN4=; b=b2GnUXfXeecu5QId8Es6MILMgjvF1HMQ+JZQ1Ll9
-	Fdf7uOkRN1KuTPoSues4YoybqeRsPHLbIJVv4Ou6GSOBA/7rQlUaTokkRDnsVLmt
-	bb4CrZO4AhruZg7dDsFJUOMBqRxNO+meWa8p1frf/OapT9O+6RWg8Xi/44DM1Mjk
-	jyruxjoCPOUr5TUN1ckhnjhviPFWbMbCih5vQyBexDDwb54kqEbqVA2gJBQ6Xf8p
-	0es3N1jYXRqyg2xYVra7AuQEfdU0VNlPuep5B++qsLz3IArn22twZS7mTLcdgMLA
-	vPHM4as25+0KXoeL9WF32nLnhlDHCFEroKW1unuB8iBX7w==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jv8kpbb87-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 04:57:47 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3bc4d101c94so2739823a91.1
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 20:57:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nLpp+V3C
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3bbaf7b53d5so926640a91.0
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 21:05:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798606666; x=1799211466; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LInYKQHsRwry4lu6YlZfFbK66VzafyEEFuXxxi0EgN4=;
-        b=LeGoyBK+wwiROX+gVj7IK92PSPB1GuUoe6m+rrTEaBPwvSWHdY8HVzAV8/So+aePws
-         aHscKm2rDFR2ZEssQH6WfzrXGl1iA69+1FFJoZeOleZms2k7bIdZB2Zwr5jMnt0wTSR6
-         jm91xCpcq/sIEG3zenKdO1jnfeIok3OIVMcGMzYJoQntg5DiyHiSU/ZlATltWhKR6vj0
-         fiNtoXnCFehFAD/M8Jq/WsH7mlm/b4eVCHzi5OxZzsCsdZX1WiocTeq6VAjokFms1dlm
-         XofNwl0HgetV/1O2NbOIpBlspQL/3Bv/+lzURrhaJ7LetrrkOJGgEDukMbWjP7QDB3yJ
-         RsTA==
+        d=gmail.com; s=20260707; t=1798607158; x=1799211958; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uciU3dnqWmASmhxEILJDXCOY52hv2yqD9/1rbOIDSWY=;
+        b=nLpp+V3CVTSgU/lC73/5qDwzA/UvXpdmQwg5tRXMdr29EPdpp2eM0nUIYGAycrsj+w
+         T3Unrc9gqrr2dr/4j36VWV3hA1Ut6+spjz/BJdPe2mthWQK14s+ihroDFk2kSzMTANof
+         vID/5s4pcwo8OS7kVbfZogp3kwhZ2Pr1y3TVm9BnhCVGbCNGJiy0tXpMCCztrqoHR+nc
+         WTrpR9bXFT/C/ccBW852xc4IOcRbxbE6adFMJAKV8qnX6Bd76xpd7bWX007jVCss5J09
+         4oTmSTfs3seNE38xgdLDG+jFgC6HiilzZ/IKKT4uYnV9xdhydLZ+Xv3oEATdV0aMBDhP
+         waXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798606666; x=1799211466;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LInYKQHsRwry4lu6YlZfFbK66VzafyEEFuXxxi0EgN4=;
-        b=XSJSVqrJCXOA7NEM/SLl/g33Lf5Hj61J2pH6uJoM7hfTVE3J7L0bXTugQluv5Gcc2L
-         K2FKJ6hllrgE99PfI9PLNOVKcB0hwcP97my5Nmjiv//g6AvIInNVzdzFiQhbNoomAQKR
-         3geK6BNvOuf+5qkH4hv21E/JLgpGwFL5y2ZTsCu4a+W32MwbT5e+TtMTGqgh18UUbHKy
-         Uy5/+A9DZUWzvHf+uZM208193HeCYPvz2RVCObPSINGPigKIvVMx96vtbuf4ZCLF9UrS
-         oVGFv1JpmnWffzyGhpMOMZo/hI8bVVREz59HT7tUYD9cyTDZRgqJn4gZMfeEtB1vhvNO
-         WbDw==
-X-Forwarded-Encrypted: i=1; AL+hErG20dEKjqgqziznXvx1GZMz31Al6jCN6RMgvbJT1lPwSHxwBV47IrjcBTQVuPa54j3nv1eTtb+C2teBNmA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNk9LyI0TUjQfnbqvHe7I2KtDtH4sHb9lw+bUljtj79AZiV7n/
-	6JXX3GV3QpelfNgexI8crlnFMNIAVlLgvlExflCwdytwqcP/fztAlPNbWuhAnppLzcHWOB3gW8k
-	YGY1Gy0u0Ybi3k9W21+JWqULs90slNzD+rwA3mPLsWInxSHeSjy9hRsCE1j8tMXs3pNI=
-X-Gm-Gg: AZFdTZdYpSIlwimv3XICRSo4cUGXy6kU6shodL6rRnwt9qEXDc6v+VZNbTN8GoQrSDB
-	Emt6Q3I1J/QAg3FO1g0REsgDRLWb5TNGNJ6l6kV65jgo7rDhWsdR4D56vBv3akm3obuwdPz6IpP
-	WVqkHd11+/xZIeS5Ydzc7G1CXNTXxK1R6ZrTHj3Z5sWdbDRYaNe4rgmgnoFSuN2dIcFP1jnGuwc
-	zTmi2DjHEnUY/s3wOarcuPb2DGEeEOGlBIZsLQv2ilOfvQnizzL4h9J11SYjFHsZ4hJllr5gTMd
-	ypHAu3vXmqQwjDOmiuKcYx3YQg73gj6w8y+cRrgQL2EWYyr9bQOFH7VkMMPemwIgtruTs7Oc5QR
-	zkqqJoRjLfyDZ0TEMRT+67vRfacd73vFbYbotOjAM3cVmDrh8eHlQQpzvko9eq1dUJ1F/QfbJRw
-	oHtESu6FYysg==
-X-Received: by 2002:a17:90b:2ecd:b0:3bc:6eb0:b97d with SMTP id 98e67ed59e1d1-3bc6eb0ba7emr8069638a91.59.1798606666230;
-        Tue, 29 Dec 2026 20:57:46 -0800 (PST)
-X-Received: by 2002:a17:90b:2ecd:b0:3bc:6eb0:b97d with SMTP id 98e67ed59e1d1-3bc6eb0ba7emr8069615a91.59.1798606665726;
-        Tue, 29 Dec 2026 20:57:45 -0800 (PST)
-Received: from hu-raryan-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcdd41d7d7sm3543032a91.16.2026.12.29.20.57.40
+        d=1e100.net; s=20260707; t=1798607158; x=1799211958;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uciU3dnqWmASmhxEILJDXCOY52hv2yqD9/1rbOIDSWY=;
+        b=egyvFnUz0FxQ5UQSQnX4h5s9xgHtTkKWsiyZlJqOABuSPi9qZtfjCu/5rIN1KJCWEL
+         uoy0QsUvqA7abxZGMsH50HDP+QS7q/HlWEgTFxrzDSfKWOIbuljGOE8WuDQUIQURuleZ
+         FA6C9mWhEQTbf7TA5kmHebO5owaHPPDpmuA2d1yXTW4ujhmxOjIGatRhu/V0DHUJk7wG
+         DMJ1VwlS7cpEnMhui6cF1MalAzXIuIjKu4vqTqI5pllFm8nAR83BYn0fC1+Id2YBQkRc
+         5VO7rtUtOHvLUK2bBziipJYpHTtyZS/nuuu7JqJ7KRAWwp+H1wcNFf3zgIj6JHiZEkWu
+         9yPg==
+X-Forwarded-Encrypted: i=1; AL+hErHaWVmj04Viia3lKRbz2M3NeGnVgbJ3NWvz6H6KA9fegfAmWoSJNsdiGZ8Vx4Iv57mS64aX0/H3rhwDKyw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGMOv3TcOVo1WbY004AFrzZBMMSwBMfYZw7xArEPcPrTjNrTy03
+	F3VW/AFrmrYlMsh2Wz42TQS+GhkFY9iwwz9/4gMwXFU7GJVsAfh9hDiS
+X-Gm-Gg: AZFdTZchlt0Z0ZxLlYxuRKuApknv/g7ph8PcaPWEGaXO59pCTsioQuQd3FW8dSjNwqf
+	UezhbJp2UqAsXqwa8v03KAKRtlg7+FxKy8cF8iKtp3RIXZyxFiFOEV+t4gIqUVeXNYHYD4qMfXo
+	mauSjvXGJIR1t/29019J++8W63jbVkeHLbubYV2DLt5b1ULBHTAX+2mUwDCcIAYIc5EnEtHAOta
+	48ZJ0AYM7qH80gW7MoD2jl0adn57PTCeCryypJ9Dg5+fC1Zpbq0ZurDaS/s7cc+sn2MpkeLi1rN
+	b58horY1Jam2Kj/CLbi0WT/HK7kMkkEXINeuIfy130+mjO7lV8R3BE0nSWcm7vO6dIFTaSvbJQK
+	4h/JVBgiF0BzxT9UvsgXBdur7fJ6d8mdPHapeupys2iJf17jOIvJsjbPAolzzAkntdHrh66/NsE
+	Z0I2K07w/0qK3mMOFWfX1TATodUsPIbYuRpuzCzzJx3IYxFQtTPMgfnSD3yt3hWUdz/+rBrGrN/
+	5Wr66JTS7N+VVVK9l5eOQPpICmSUsdnkfQKN8pseEfxiaslr3QMieamPmZ0jOzkBeupbEGyRYey
+	9jJtx4t9alwm8R7TC348REl7xrgIbteLDE3kF/lCSBPx7b+4QER7oq6UnjUNMHoVQG9ULV0=
+X-Received: by 2002:a17:90b:3c0c:b0:3bb:97b9:981f with SMTP id 98e67ed59e1d1-3bbbbbd6535mr33968506a91.6.1798607158370;
+        Tue, 29 Dec 2026 21:05:58 -0800 (PST)
+Received: from security.datascience.hku.hk ([175.159.181.20])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4a09a5358sm2979925a12.6.2026.12.29.21.05.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 20:57:45 -0800 (PST)
-Date: Wed, 30 Dec 2026 10:27:38 +0530
-From: Raj Aryan <raj.aryan@oss.qualcomm.com>
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Casey Connolly <casey.connolly@linaro.org>,
-        Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
-        Lee Jones <lee@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        mfd@lists.linux.dev, Rakesh Kota <rakesh.kota@oss.qualcomm.com>
-Subject: Re: [PATCH v2 1/2] dt-bindings: power: supply: Add
- qcom,pm4125-charger
-Message-ID: <azSPQhl1lX2tBQSo@hu-raryan-hyd.qualcomm.com>
-References: <20261126-smblite-charger-for-pm4125-v2-0-20656509518b@oss.qualcomm.com>
- <20261126-smblite-charger-for-pm4125-v2-1-20656509518b@oss.qualcomm.com>
- <82fd01b4-af5f-4ef4-9448-ece058522bf4@oss.qualcomm.com>
+        Tue, 29 Dec 2026 21:05:58 -0800 (PST)
+From: Junzhe Yu <junzheyu1@gmail.com>
+To: Arnaldo Carvalho de Melo <acme@kernel.org>
+Cc: linux-perf-users@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-kernel@vger.kernel.org
+Subject: [BUG] perf trace-event: use-after-free on cached evsel->tp_format when trace_report() runs twice on one perf.data
+Date: Wed, 30 Dec 2026 05:05:53 +0000
+Message-ID: <20261230130553.215110049-1-junzheyu1@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -129,77 +103,110 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <82fd01b4-af5f-4ef4-9448-ece058522bf4@oss.qualcomm.com>
-X-Proofpoint-GUID: fkALaCPchoAK8wYSonAUAdOXIzIuNUSx
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAxOSBTYWx0ZWRfX8ESEG6D+qKci
- 0rm0nBZXVKTUsMXWgVRmKVqrKgJ4ew1ZH9C3QjGL8zQOwSfqa8lBBxlrMSCCaT0AookiRLLjPN4
- pHYhE2CiYOnoXE4qLPyqiJ2OqClF+Sk=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAxOSBTYWx0ZWRfX7YLdVQrIknCr
- mRXyKbdwYPC/UBA/VyCUa057K5pi2NkQ32oERtiSvkKcxyiyk+TwlZx54vTByeFemk4dehc3bEw
- NkJ1bloEPe9TcMaRLS1KoxRxNyCCie9KP0maIWIEYwvP81l0C/DBAAQQV4qeN0KnoTsNj/7p9gv
- TNi8QESyO4gvuupPv7B2Vvi8Wgrtx2Re8+fT5Wpfgo20MNl2ilx+FmRYumXt88zyCSBHnmu6VCR
- RuiiHadgJJBl+EDUu53R89KArhvwEqtfRegXHbfdsWGF+gKfCqBUwkSRV7+7ScR5jpXwdLgbHYx
- g6Kw5MAbyU1ptlDRx/iHVG9Dcm1OzkS9BEPOnC6CR3y4Q8ofqcsxwMhJ8vf0EsYokWDsjLjNYgD
- 0lgaUncwEJTFOCauVEtn5ioGgB4758y5oXRmH0n7iChCTTk3OGRteq/qRPfqjjxfQZKijZzHMWy
- gQ7+rpBUcKlJ3Kcreog==
-X-Authority-Analysis: v=2.4 cv=bZr+w+PB c=1 sm=1 tr=0 ts=6b348f4b cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=EUspDBNiAAAA:8 a=9oSqxT1CEJnnbRxnmFsA:9 a=CjuIK1q_8ugA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-ORIG-GUID: fkALaCPchoAK8wYSonAUAdOXIzIuNUSx
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-29_06,2026-12-29_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 adultscore=0 bulkscore=0 lowpriorityscore=0 malwarescore=0
- impostorscore=0 phishscore=0 clxscore=1015 priorityscore=1501 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300019
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 05:23:33PM +0100, Konrad Dybcio wrote:
-> On 11/26/26 12:00 PM, Raj Aryan wrote:
-> > PM4125 integrates the SMBLite switch-mode battery charger IP, which
-> > differs enough from the SMB2 IP already supported on PMI8998/PM660
-> > (separate SPMI peripheral bases per block, a different interrupt
-> > set, raw ADC-based JEITA thresholds) that it has no existing binding
-> > to reuse. Add one to describe it.
-> > 
-> > Signed-off-by: Raj Aryan <raj.aryan@oss.qualcomm.com>
-> > Signed-off-by: Rakesh Kota <rakesh.kota@oss.qualcomm.com>
-> > ---
-> 
-> [...]
-> 
-> > +  interrupt-names:
-> > +    items:
-> > +      - const: usb-plugin
-> > +      - const: bat-ov
-> > +      - const: wdog-bark
-> > +      - const: usbin-icl-change
-> 
-> Downstream lists a whole bunch more interrupts, plus the USB ones
-> belong to a subdevice @1300, please describe the hardware
-> completely
->
+Hello,
 
-ACK. I will correct this in v3.
+perf script can hit a heap use-after-free while decoding samples of a
+perf.data file that carries its tracing data twice: once as the
+HEADER_TRACING_DATA feature section and once as an inline
+PERF_RECORD_HEADER_TRACING_DATA record (the file reader dispatches type
+66 in file mode too).
 
-> [...]
-> 
-> > +            interrupts = <0x0 0x13 0x0 IRQ_TYPE_EDGE_BOTH>,
-> > +                         <0x0 0x12 0x3 IRQ_TYPE_EDGE_BOTH>,
-> > +                         <0x0 0x16 0x1 IRQ_TYPE_EDGE_RISING>,
-> > +                         <0x0 0x13 0x6 IRQ_TYPE_EDGE_RISING>;
-> 
-> The second cell spanning multiple IDs is a red flag
-> 
-> Konrad
+Since 6c07d49ef3be ("perf trace-event: Avoid double free and leak in
+trace_event__cleanup()/trace_event__init()"), trace_event__init()
+unconditionally calls trace_event__cleanup() first, which tep_free()s a
+handle that may still be referenced: after the feature section is
+parsed, perf_session__read_header() caches each tracepoint evsel's
+tp_format as a struct tep_event * owned by that handle
+(evlist__prepare_tracepoint_events). The inline record re-enters
+trace_report(), trace_event__init() frees the old handle, and the
+second evlist__prepare_tracepoint_events() call returns early per evsel
+("already prepared"), so the dangling pointers survive. Decoding the
+next sample then reads the freed tep_event in
+event_format__fprintf() -> tep_print_event(event->tep, ...).
 
-ACK. I will correct this in v3.
+Reproducer
+==========
 
-Thanks & Regards
-Raj Aryan
+A small program writes a 4200-byte perf.data: one
+PERF_TYPE_TRACEPOINT evsel (config 49), a HEADER_TRACING_DATA feature
+section with a hand-written ftrace blob declaring sched:sched_switch
+with ID 49, a PERF_RECORD_HEADER_TRACING_DATA record carrying the same
+blob, and one PERF_RECORD_SAMPLE with raw data. perf script -i on an
+ASan build of tools/perf from c44104f3642d (v7.4-rc3-803) reports:
+
+  ERROR: AddressSanitizer: heap-use-after-free ... READ of size 8
+    #0 event_format__fprintf util/trace-event-parse.c:49
+    #1 process_event builtin-script.c:2695
+    #2 process_sample_event builtin-script.c:2912
+  freed by:
+    tep_free <- trace_event__cleanup util/trace-event.c:71
+            <- trace_event__init util/trace-event.c:28
+            <- trace_report util/trace-event-read.c:441
+            <- perf_event__process_tracing_data util/header.c:5999
+  previously allocated by:
+    tep_parse_event <- read_event_file <- trace_report
+                    <- process_tracing_data util/header.c:3049
+                    <- perf_session__read_header util/header.c:5499
+
+Two related details that shaped the reproducer, in case they deserve
+attention on their own: trace_data_size (trace-event-read.c) is a
+static accumulator that trace_report() never resets, so a second call
+in the same process reports double the bytes and fails the size check
+in perf_event__process_tracing_data(); and the file-mode reader adds
+the handler's return value to header.size when advancing, which
+double-counts a tracing-data record's payload in a file.
+
+
+trace_event__init() can simply reuse a live handle instead of tearing
+it down; the pre-6c07d49ef3be code did that implicitly (and leaked).
+
+With this guard the same file parses cleanly and the sample prints
+normally; the handle is still released exactly once by
+trace_event__exit() at the end of the command (that function comes from
+"perf trace-event: Free the global trace_event when a command ends",
+5a3d7afdfb6c, which does not guard trace_event__init() against a live
+handle and so does not cover this case). On master ec4bfec84a86
+(2026-12-29) tools/perf/util/trace-event.c is identical to the tested
+commit; perf script there reads the cached format through the
+evsel__tp_format() accessor instead of the evsel->tp_format field, with
+the same lifetime.
+
+I can send the reproducer (a generator for the perf.data and the ASan
+log) if you want it.
+
+Thanks,
+Junzhe Yu
+junzheyu1@gmail.com
+
+Fixes: 6c07d49ef3be ("perf trace-event: Avoid double free and leak in
+ trace_event__cleanup()/trace_event__init()")
+---
+ tools/perf/util/trace-event.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/tools/perf/util/trace-event.c b/tools/perf/util/trace-event.c
+index 819542a..44779c0 100644
+--- a/tools/perf/util/trace-event.c
++++ b/tools/perf/util/trace-event.c
+@@ -25,6 +25,19 @@ int trace_event__init(struct trace_event *t)
+ {
+ 	struct tep_handle *pevent;
+ 
++	/*
++	 * A handle may already be live here: a perf.data file can carry a
++	 * HEADER_TRACING_DATA feature section and an inline
++	 * PERF_RECORD_HEADER_TRACING_DATA record (or two such records), so
++	 * trace_report() can be entered more than once in a single run.
++	 * tep_event pointers from the existing handle are cached in
++	 * evsel->tp_format; tearing the handle down would turn them into
++	 * dangling pointers used later during sample decoding.  Reuse the
++	 * handle instead of freeing it and allocating a new one.
++	 */
++	if (t->pevent)
++		return 0;
++
+ 	trace_event__cleanup(t);
+ 
+ 	pevent = tep_alloc();
