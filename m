@@ -1,65 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.89.242
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798648854;
-	b=dXS/22704BYBauOPKvc6yElId9by3SriYg15uhgJ/oy1Pj9jqf3Ip8RKia1afTaHfBFc
-	 wWikECcoSONU+kVvVf3PtmWOkjJ0KIhuXYC1Vy0X9vg9xGXxu2sWcZAY9WE6VYeW6Uj9v
-	 Tb17RrGcf3LVcBuSThqwwrreUlfCvcwpN2i6Zb+x+zXUxd/mGdGffBCuoxCShav1FT+gK
-	 YWERPK8wnI7BjX4sm96wcGMAXSWF+7nfZn84kVRE8Qa25WWUufpin4O/uX02/9whxpVeM
-	 zoDEVAZocB8tzMrd2qyx+BcnqflX91ZKNu+vRE4FUpqRd6kXEcfwFHNcN5NfgFsErbg==
+	t=1798648973;
+	b=yV7nQ9OcECbFxLkXpn1cw3usgjoIhMv4JHVMoZbuDJeO61raP21Bf3fssm+E1VRcy4qC
+	 0aVDDXE7FFp0Bb7VGlUBNQ2vh4rvUwhFAzZUtrcBPyUTnqk6cwR5Leym8MDmCl62Bhy0O
+	 77nNCkCqjQPcw/EHIAPQDFrNT0hE1zjrwaCtAAD8oV4HsjWKsN8+biTeXX58GSGHzG7Mw
+	 EoWys3dCofHx9Bn/UEQKzc76ADV3YS4yUGL9If+RtlP8J+GIXh4rctpj63mZ3GfE6Itqj
+	 6IFNmJ3W4oZP4MybNSsv3VJNHZIINksHhsTiKqjU9WzEB+PzH370Bbb8q6oyyrNpdEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798648854;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=tNtt+jQOqqjCwbF+xrH/89ZbTNy0dfOnT2qCKBxnAWo=;
-	b=dnlTZVwnAWq8Tst0L/kDxVPX6JC9KEuCiz/qgEhe5KxMCJo5JhfV8H1G8AGZeUgpI0ix
-	 OhDCcVgXAI3PQSj4caPl+J9iGcvoHNEhGs+/blTsYQoXDXRTlRC2hAvRwX4nq6Rnq5pzq
-	 INb/VoYW5lJE/fKF8HWTIlMX4IdC4rhYuxVy7Fvo0lB4TFBtE75lLKPzpVhkIAoZok6xN
-	 5jfsW+ITLBFxErlz4TFpgvxLhBZH+/VuNzUTHUpVwh0z1/7rh3ayrHrQoMzFZf2FsEiYL
-	 w4x5LdsLkVwuSCenTahGcZDy9iORIpuzM5SEOpp94FU4CaLJZC6TZAPpVMCiN4D/Qug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798648973;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Info-Out:X-JNJ;
+	bh=GHpCY5XpkxO8bpfzjscK5I1Tud8RVX3SwpFetTs0IG4=;
+	b=GjB0Pai4ZX20YUcpo2iIb92svuuz8r8leEXglA2fPwCwKIV9ZaK6IFUN0BgwDQo3a28B
+	 55O7KhSue/dAE8/CZnwotxH6myNHpfn/NgL81e8lfNWRt/66uw9Yzz2QSL+Zwl1odiLIw
+	 aWLjli1TKT6GhrOY3SDJf5lXmLSKcqpIjlfSjrSOE7kYyQZ51pzboKwJK6O+AkcSvRMKP
+	 lea48Ga5Hd7m/Z7zvMF5ftqDDoOyuz0uIf7Xg3yg2/5g+hrxwzBDOS712IroYUDqBduut
+	 X9eZUQuW29b80C7MCl/KHknV881V+zSVfmlMvyZnZQordDmECE2IP+PvEzqPM0gVGhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HTG/apJa";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ciderboi.xyz;
+	spf=pass smtp.mailfrom=ciderboi.xyz;
+	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=gsm8Z75a;
+	arc=none smtp.remote-ip=57.103.89.242
+Received: from outbound.ci.icloud.com (ci-2005l-snip4-1.eps.apple.com [57.103.89.242])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91BAC606A31F;
-	Wed, 30 Dec 2026 16:40:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3356606A683
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:42:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3356606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ciderboi.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ciderboi.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HTG/apJa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 996F71F000D9;
-	Wed, 30 Dec 2026 16:40:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798648854;
-	bh=tNtt+jQOqqjCwbF+xrH/89ZbTNy0dfOnT2qCKBxnAWo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HTG/apJaWyVP0r2p37dGtZkpGbe5vj4KgfbA/VOH+uRt2+eeXnCXDDTPkVNhJ473q
-	 32MFj5wOJSQ6sowphwGtqT2qx8fKvCFzHQxdhAEltJ3zJUnePGFwHjOoXM7U4fw2E6
-	 DzYcGiorOQM62YamobU+TvN+YQ1idJ8cHK5kmQqN7X8dMCia/AG3AZfnPH8o/Sar3Q
-	 iK8rRUzAMw2uhe1rMnJhdlo2EBMjGklTlD/10hKewoy+p98FThfAUj8p/Xu3Wj08BS
-	 dtX1ypwvg/Hi5/GSSLzt8jGnkhvv9o+2sNqOZ8ieTeg+2UzuGW42EN2vYfKfqmG+1U
-	 gFLTIrSZAnUWA==
-Date: Wed, 30 Dec 2026 17:40:48 +0100
-From: Gao Xiang <xiang@kernel.org>
-To: Tao Cui <cui.tao@linux.dev>
-Cc: linux-erofs@lists.ozlabs.org, linux-kernel@vger.kernel.org,
-	Gao Xiang <xiang@kernel.org>, Chao Yu <chao@kernel.org>,
-	Chunhai Guo <guochunhai@vivo.com>,
-	Hongbo Li <hongbohbli@tencent.com>, Jingbo Xu <jefflexu@163.com>,
-	Sandeep Dhavale <dhavale@google.com>, Yue Hu <zbestahu@gmail.com>,
-	stable@vger.kernel.org, Tao Cui <cuitao@kylinos.cn>
-Subject: Re: [PATCH 1/2] erofs: reject invalid physical addresses in 4-byte
- extent records
-Message-ID: <azU0ELLC4_uG_r2s@MacBookPro.fritz.box>
-Mail-Followup-To: Tao Cui <cui.tao@linux.dev>, linux-erofs@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org, Gao Xiang <xiang@kernel.org>,
-	Chao Yu <chao@kernel.org>, Chunhai Guo <guochunhai@vivo.com>,
-	Hongbo Li <hongbohbli@tencent.com>, Jingbo Xu <jefflexu@163.com>,
-	Sandeep Dhavale <dhavale@google.com>, Yue Hu <zbestahu@gmail.com>,
-	stable@vger.kernel.org, Tao Cui <cuitao@kylinos.cn>
-References: <20261229055945.677287-1-cui.tao@linux.dev>
- <20261229055945.677287-2-cui.tao@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=gsm8Z75a
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-central-1k-10-percent-2 (Postfix) with ESMTPS id 5AB511800443;
+	Wed, 30 Dec 2026 16:42:51 +0000 (UTC)
+X-ICL-RepId: 01a2c7d5-4024-7327-95b4-187ebd3a6887
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798648972; x=1830184972; bh=GHpCY5XpkxO8bpfzjscK5I1Tud8RVX3SwpFetTs0IG4=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=gsm8Z75adkLnodAX0G9t8XBWq48iS+LAm/A69i7F4c5mEEcy/p8mOI5A7MQ5SXc6lzyPC+fS+jjydIEXxma9d5rzUdWkrpiOSiUCnVNl2Vt7Bz6L8OU+NvIea68+WOzJlYXVUEzlNykuQRKYsUbCJhJRXZFAYeOyxDl/pRoryyl/ps9MqJ8TXFGAjNDgRzYXUq7eDo47AI/+cqkADUEi/fPIp97FhZnA44PrycjRec1nHKVg6WH64sP+gmB2solflwhNEBjsUUJaV2+ekA4K1oEZDJMpNZINjPdwqjPBEhdQ5Ga+HUzdKJt2GWmlcEhhRL6gxsioyKEvC7AM8ZWqRQ==
+mail-alias-created-date: 1729973774170
+Received: from omnibook.tail82b8b.ts.net (unknown [17.57.156.36])
+	by p00-icloudmta-asmtp-us-central-1k-10-percent-2 (Postfix) with ESMTPSA id 8FC07180015E;
+	Wed, 30 Dec 2026 16:42:48 +0000 (UTC)
+From: Nitya Naman <me@ciderboi.xyz>
+To: Jorge Lopez <jorge.lopez2@hp.com>
+Cc: Muhammad Bilal <meatuni001@gmail.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v7 0/5] platform/x86: hp-bioscfg: Handle plain ACPI strings in BIOS packages
+Date: Wed, 30 Dec 2026 22:12:31 +0530
+Message-ID: <20261230164236.4832-1-me@ciderboi.xyz>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <d6a540a3-1b5b-9f93-d77c-592cf18d3033@linux.intel.com>
+References: <d6a540a3-1b5b-9f93-d77c-592cf18d3033@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,55 +67,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261229055945.677287-2-cui.tao@linux.dev>
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: ZcG_hpRl6buG9cae70DlCVfM62UQJ6Lw
+X-Proofpoint-ORIG-GUID: ZcG_hpRl6buG9cae70DlCVfM62UQJ6Lw
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA2NCBTYWx0ZWRfX3M7wbg5560cn
+ cljRhyWGfg5yz6mC2ohsdKQ9VGcqx20S/a8QRJcwDih1ZQRGM51fnZyQJqv/psXKl7CzCPOd6fV
+ IbStW8jrkTN7OurstzTH5vZAqDcoVzU=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA2NCBTYWx0ZWRfX2abLvIs1Tfj3
+ XOzK7DFk76R8DWKSUMN2i/xTHJFM920ZeI2XBftMxSCXjoh+gfIrAm48PamCkoYREzfdfeKbCyQ
+ y4xN1GrdvolXA5lZm1Pkike99kSgCOKHSU8z2L4EgLy6nRd+kLLl+F/5d89m+TOYzBJP6GAfSKB
+ hoEzDa0uOqZUL1Y4g2ddamB0UWUonaJHruuLv3UDcxc3q8OFbhEfA2aF7+f7LKZZXDO+c5Y5dTF
+ OgmwGgypJ3gdwTDf2pRdEw4wnKEotoMOoBoBcU85gY2/qxcoFW7M15l/pitkElh8S9mNo3UlXxp
+ UGd7yFJj/ZXECMdHeqh4bAA0HzFQRbuTOBlr0NkpXD28Xvms3BJ6rmHceVBeQ0=
+X-Authority-Info-Out: v=2.4 cv=U4UHnuru c=1 sm=1 tr=0 ts=6b35348b
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=MKtGQD3n3ToA:10 a=1oJP67jkp3AA:10
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=4Xuvw5ty44FKcjjuTMQI:22
+ a=oWYcVIGqaGDoh1jIfkx-:22 a=8N_obB7BCdlyIKhzMTsA:9
+X-JNJ: AAAAAAABydcM9gaRpH30SmGPzyFw5dIlU5jmrXl0TgzQoGDw7/NOS4IA0NAdHCP/QfGRJN
+ PedUbGpn4IxJeX0Hv+7w8dhZm4CjRl+PVWneqpMOaMR3cvL1w9bZSDY1Pw+He0kAaat1uP
+ hDpbwVLuCp+rW4/AKLMYE3NyidWA9UzwKADJxnjp/sHEYJyVw+m4WBaz75T51pOSwbRD4k
+ NCpB9pH3dwv1RKJdhCkbH8Rena6cQDs4D2mpvWq707D2byvXGA3y4EKqu4jNoSTbgYhlXt
+ jR878WDUF31sWpttdaj0KzIe9hV4Ms5bJ1uj729/UTycPJUwShyhn2HAeHMamO9KshgWQG
+ YPtWyJFSEwY/INRWmLfyW8RjDPcfraXRuRfQCyOdLja0yP4TckqAUWojKrJIDrwKvHek2E
+ FMhcIYJw4r9izk4U3IbOtw9o/+r2qF5KKNLoXxNXsGWpbwQ3fa9Bktg+CZC4HFI/LDk9Mu
+ b4pjdvBk7qmEdjabrBUoHcDoWdcgNEbnxqdHiHHzUqHDBNsZN2Cf7JqdSLbOpOVhbMJkuG
+ Q6g6Z6FKs55iQTgaBW3ZsIk37AgzVP3sfVG0atBIMd5jbO0Ol0adUE3TwHCTJccuxokhoN
+ eCW7CxEtTmcYSyKCoX8HJdQkcQu9nIqqDkuHzRWxx7JCWD2XjtfmZtAfzzUTKuK8O5HJKl
+ 2OzHHEKdhR/B9s0Rn2l9VYnwmZSCNcMvURnIxFW8xuOxqbFhSNgYOA2brUPfGIYKM1gPY8
+ vlGyydUj+25jVy5j+mpy2Xm99M/buUs+CaJsD2B453muk9Smqu9auAUAlzKwr/hIb+BWu/
+ ClXjBwMB2z+XA4y16pny9qiJknCKJ5Ctf+BfqxSmuCK4+tI0UZPVxiNCxHFEOQA7xB0VdU
+ cpYINpRCfRpUKZdBGZ8l4zctSXr93HPtDsOuz/LRmzaDrsHH4nUis5ednbcGQotYSq1t7/
+ uck/wm9hzs8Cy9kqn4gLyIe2EZgGXh6BkD61wy4jcVDMiAyHL8ei6ud601C5WPZ1s9US7i
+ qcp0PXoe9nCGnmivNvwDTSl25hfsgJ2Jxp3XHSarmC7ABkKIlieI/xoNZ2z3MgJDZv4UBz
+ E1YK6qWKHUnDfjvCuYViA3x23imCnQ5rZSyvN25RSdeBUIkTPABOFzWtgEKAeYYXb0pZFg
+ HgFXv0dcTmjrgd1Sl3a1M+oSigu7YqUMlqbrUsBn5jbHdR7hBIszZh14Q1wNXQz7GpD9Jm
+ kH7BZUP2d61DeDjZU/N8kxtMWaDhZIH5JBg=
 
-Hi Tao,
+v7: split patch 2 as requested by Muhammad Bilal; patch 1 is unchanged
+from v6 with the Reviewed-by kept.
 
-On Tue, Dec 29, 2026 at 01:59:43PM +0800, Tao Cui wrote:
-> From: Tao Cui <cuitao@kylinos.cn>
-> 
-> For 4-byte extent records, the physical address is derived from
-> a shared 8-byte base address and the physical lengths of preceding
-> extents.  Only the encoded length is stored in each record.
-> 
-> However, z_erofs_map_blocks_ext() uses EROFS_NULL_ADDR to distinguish
-> these records from 8-byte records that store a physical address in
-> pstart_lo.
-> 
-> If a corrupted image supplies a base address of EROFS_NULL_ADDR,
-> z_erofs_map_blocks_ext() reads pstart_lo past the end of the
-> 4-byte record.  When the record ends at a page boundary, this
-> results in a four-byte out-of-bounds read.  The resulting physical
-> address can be reported to userspace through FIEMAP.
-> 
-> Reject EROFS_NULL_ADDR when reading the shared base address.
-> Also check that the record contains pstart_lo before accessing it,
-> since accumulating physical lengths can also cause the running
-> physical address to reach EROFS_NULL_ADDR.
-> 
-> Fixes: 1d191b4ca51d ("erofs: implement encoded extent metadata")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Tao Cui <cuitao@kylinos.cn>
-> ---
-> Tested on x86_64 QEMU with next-20261221.
-> 
-> Before this patch, FIEMAP reports fe_physical=1 for a malformed
-> image with 4-byte extent records and a shared base physical address
-> of EROFS_NULL_ADDR.  Reading the file also returns data from an
-> incorrect physical offset.
-> 
-> With this patch, z_erofs_map_blocks_ext() rejects the invalid
-> base address with -EFSCORRUPTED and FIEMAP fails as expected.
+- 2/5 compares eloc in the integer/string/ordered-list/password string
+  guards.
+- 3/5 checks ACPI_TYPE_STRING in the multi-element string loops.
+- 4/5 fixes the integer VALUE string leak on kstrtoint() failure.
+- 5/5 adds the validated plain-ACPI-string wrapper and converts all
+  package string fields; an empty ordered-list elements string goes to
+  exit_list as it did before.
 
-It seems
-https://lore.kernel.org/linux-erofs/20261230083850.696126-1-noiroao@gmail.com/
+Nitya Naman (5):
+  platform/x86: hp-bioscfg: Skip unparseable enumeration elements
+  platform/x86: hp-bioscfg: Compare eloc in package string guards
+  platform/x86: hp-bioscfg: Check element types in multi-element string
+    fields
+  platform/x86: hp-bioscfg: Fix integer VALUE string leak
+  platform/x86: hp-bioscfg: Handle plain ACPI strings in BIOS packages
 
-describes the same issue, and I think that fix looks better.
+ drivers/platform/x86/hp/hp-bioscfg/bioscfg.c  | 125 +++++++++++++++---
+ drivers/platform/x86/hp/hp-bioscfg/bioscfg.h  |   4 +-
+ .../x86/hp/hp-bioscfg/enum-attributes.c       |  47 ++++---
+ .../x86/hp/hp-bioscfg/int-attributes.c        |  16 +--
+ .../x86/hp/hp-bioscfg/order-list-attributes.c |  26 ++--
+ .../x86/hp/hp-bioscfg/passwdobj-attributes.c  |  31 +++--
+ .../x86/hp/hp-bioscfg/string-attributes.c     |  15 +--
+ 7 files changed, 184 insertions(+), 80 deletions(-)
 
-I will add you as Reported-by: instead, thank you for your report.
-
-Thanks,
-Gao Xiang
+-- 
+2.56.1
 
