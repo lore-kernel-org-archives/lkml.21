@@ -1,70 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798622532;
-	b=nD7t9Ccqqs2BFgILqLlGX8TZr3zD11Ufs04X5Jxh6HUcGFoaAIlPzaXtZk2iYCpIwFOS
-	 CYNKwC0FJa5uk7AX9L/hj6MA2mnn1BZHh1up7sFH3ch/ja3x8BsIw3mB3srMbWYglk7NM
-	 zA8u2comg8VjrNzHuPsJW8SFa1eXzcgrBhlRfhvEFQGFooir1BPm6l3PRk3aZjO0cXBjw
-	 JsSWKR2TKufDyyv1lVkotZBkZaZt81jB/nG2SlID0S+k5tDWaKDjeL50AtfqrrT4RzSPd
-	 YmWm1OeQRc8p3SAuFQxhA3Xt0uq84uSbwUNGJLwiZq6dS2NobPQT65C8azJHpV9eK2g==
+	t=1798622598;
+	b=Z/eVLTSIpH8gPDwDChd56HqXEg/rQv/DDvhfBB0AgDdOzRSwtitgo9J1w3a1e7W2EH1Z
+	 rmfK9Z/1mDP7sNVbHpcAzBzeb2lquD8rIgVW7HnqIDRnmG6Y2g6xMGx9QfGsqZE/GrZ/Q
+	 sCqHqtCeyZDhZNmjSTqJ2A0izKklEmEW1iY2uoXgkcFMmBdMLgzb9vEwjq5w9/KbZ7ecZ
+	 vnG6MvlYpq2lYNN0tdnBlU3+bNtqqPaxS9XOkXus1v0Mre8qPAVYMaXYQ8HNYl8Xg/DcH
+	 wcc3DO/d5qrQ8IE+uzbce7Wn++Sqx/7iiYkZ73fBJoqiuTmOEENR/JnT14wlHBIHl/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798622532;
-	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=BLJIi1nm7G4nWMxT4ujo7hJDc883apNrT/hxQrnOxr4=;
-	b=jS4WWaIOOLvPeFVmt9098dUg+KO6N/PgySiSg9sCCHtPGsbqnD6wyxXZL8mKjQkvpQ2A
-	 mpjkYy//jTm+Z2xhQDNap78Ry17EqEPVRdVQ/tbyFUF/rpAIA3LTofSmLHu65OSK9RceM
-	 sSBtcHoRVhv/Q2vEdIZE9T/ACyiRwGYQ6vMqVadODCfJkdWqg9JPSt/G5upVAEx64OnsK
-	 M5x3odoEvRBhBcF4L9WE+uW6mDR53t9f2b+6nsxsuuuEESM6vq2KGwYD7Kd4YvGqLVBvp
-	 7lZ94qJ8o6jQTBmywfVAXbUcpcVVbE3bx4IuuDjr9YSArj2I+GbVvSgkbC4ytXBfS+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798622598;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=LTPlEN16b2dJbqpp9w/JJUeR5X3uWYVON0cBxpKcA3A=;
+	b=mGFv0v54K6oegQ98myR7V7IvFFpaIfSdKa++bPHio6WNTuMT5IHP9oLRZJ7yG54XfX+i
+	 cM6j9LKFm7/IHjRapGqwCQ1I12WzhATzaAMDmM8/j91A94j6ZCZ/Oc1fvwvQKPzztRAzd
+	 onAbdIFcZKChX6aY1p5znkRC9xrNHPWWlkozgA87ytJ3VUYjj0dFwSu1lSYWhZYDovPBr
+	 dXEoWfIOzEdvQvMjiErLLbRIVJvJQaGMQMhX/Mad5gbAMcLBXSTKr7dX5HfOtinhCkKvz
+	 dIhEbF3nRat+oKiJMR+ne1T0Gi26BpdpLL3EkZYYLFFXF1H96eXKb1hVrYwsU4GyYEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.94.104
-Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57050606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 09:22:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57050606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.177])
-	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jzl2W5j47z1rrjL
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 17:21:55 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id 5371C4083D
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 17:22:01 +0800 (CST)
-Received: from huawei.com (unknown [10.67.174.193])
-	by APP1 (Coremail) with UTF8SMTPA id cCh0CgDHsJclzTRr05JkDA--.33838S2;
-	Wed, 30 Dec 2026 17:22:01 +0800 (CST)
-From: Luo Gengkun <luogengkun@huaweicloud.com>
-To: yu.c.chen@intel.com,
-	jhladky@redhat.com
-Cc: bsegall@google.com,
-	dietmar.eggemann@arm.com,
-	hang.zhengyang1010@gmail.com,
-	jemmywong512@gmail.com,
-	juri.lelli@redhat.com,
-	kprateek.nayak@amd.com,
-	linux-kernel@vger.kernel.org,
-	luogengkun@huaweicloud.com,
-	mgorman@suse.de,
-	mingo@redhat.com,
-	pauld@redhat.com,
-	peterz@infradead.org,
-	rostedt@goodmis.org,
-	tim.c.chen@linux.intel.com,
-	vincent.guittot@linaro.org,
-	vschneid@redhat.com
-Subject: [PATCH v2] sched/cache: Fix nr_running_avg getting stuck on small changes
-Date: Wed, 30 Dec 2026 09:52:51 +0000
-Message-Id: <20261230095251.3770870-1-luogengkun@huaweicloud.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <ay5Sfn2TSwKYm5dB@chenyu-dev>
-References: <ay5Sfn2TSwKYm5dB@chenyu-dev>
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="t6/KQquJ";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A962D606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 09:23:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A962D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t6/KQquJ
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1B44E143D;
+	Wed, 30 Dec 2026 01:23:14 -0800 (PST)
+Received: from [10.164.19.63] (unknown [10.164.19.63])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 1A6C53F673;
+	Wed, 30 Dec 2026 01:23:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798622596; bh=BE+rFXY7g8iGsGiNsOnBrG8KbKqG7BzoWOen8Zmoo3w=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=t6/KQquJQApdGDUR2+2MfEOI3Kkrk8mHHzOZqXiBEncprF3ul4a/uYvn/Br1bEVOq
+	 63Na3++hzp8Nztlibl4PP3jdpFniLxD0gs/XrhpzWUhTHSWgrDJa3JUN810nzy0eEP
+	 MI+9mSC09mgS8CT/gZV+QLYq+M2jcfV1clfPR0Ng=
+Message-ID: <28e97554-e0d3-4603-be79-9dffbddf1426@arm.com>
+Date: Wed, 30 Dec 2026 14:53:10 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,205 +53,168 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:cCh0CgDHsJclzTRr05JkDA--.33838S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxKw1kuF43ZrWxWF1fXr1UJrb_yoWxZry8pr
-	WagF13tF4vvrn2ga4qyw1UXr15G3W3GryUtw17KF4F93s09w1Yyry8Kr4FvFWUA398Aaya
-	yFZ8Kr17CryUKF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9014x267AKxVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4U
-	JVW0owA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oV
-	Cq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0
-	I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r
-	4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIFxwACI402YVCY1x02628v
-	n2kIc2xKxwCY1x0262kKe7AKxVW8ZVWrXwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7x
-	kEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E
-	67AF67kF1VAFwI0_GFv_WrylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCw
-	CI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1x
-	MIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIda
-	VFxhVjvjDU0xZFpf9x0pRHUDLUUUUU=
-X-CM-SenderInfo: 5oxrwvpqjn3046kxt4xhlfz01xgou0bp/
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] mm/page_alloc: do not accept memory proactively
+ before watermarks are set
+To: Pankaj Gupta <pankaj.gupta@amd.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>
+Cc: Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Tom Lendacky <thomas.lendacky@amd.com>,
+ Farrah Chen <farrah.chen@intel.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, pankaj.gupta.linux@gmail.com
+References: <20261211131648.280549-1-pankaj.gupta@amd.com>
+ <20261211131648.280549-3-pankaj.gupta@amd.com>
+Content-Language: en-US
+From: Dev Jain <dev.jain@arm.com>
+In-Reply-To: <20261211131648.280549-3-pankaj.gupta@amd.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-When updating nr_running_avg, the current code truncates
-(sample - avg) / divisor toward zero.
-If the magnitude of the difference is less than the divisor, the
-update is zero. As a result, nr_running_avg may never converge to
-a steady sample and can stay above the LLC limit after a load drop.
 
-Rounding the integer update away from zero would restore convergence.
-However, even small deltas could then make nr_running_avg oscillate
-across the LLC limit and incorrectly allow cache-aware scheduling.
 
-To fix both problems, keep nr_running_avg in fixed point using
-SCHED_FIXEDPOINT_SHIFT. Initialize the average with the first
-nonzero sample. Round the update away from zero and round the
-average to the nearest integer only when checking the LLC limit.
+On 11/12/26 6:46 pm, Pankaj Gupta wrote:
+> Zone watermarks are set in init_per_zone_wmark_min(), a postcore
+> initcall. Until then accept_memory_to_wmark() accepts one
+> MAX_PAGE_ORDER page (4 MiB) on every call, and it is called before
+> every page allocation. So early page allocations accept memory that is
+> not needed, which defeats lazy acceptance.
+> 
+> Make accept_memory_to_wmark() do nothing while the watermarks are 0.
+> Add accept_memory_for_alloc(), which accepts one MAX_PAGE_ORDER page in
+> that case, and call it only where an allocation cannot be satisfied.
+> 
+> alloc_pages_bulk() no longer accepts memory and retries after a failed
+> watermark check while the watermarks are 0. Accepting memory does not
+> change NR_FREE_PAGES, so the retry could not succeed.
+> 
+> Memory accepted before the watermarks are set, SEV-SNP guest with
+> 19 GiB of memory, before and after this change:
+> 
+>                                       4 possible CPUs    255 possible CPUs
+>                                       before   after     before    after
+>   CONFIG_DEFERRED_STRUCT_PAGE_INIT=n  3.0 GiB  20 MiB    13.6 GiB  48 MiB
+>   CONFIG_DEFERRED_STRUCT_PAGE_INIT=y  1.0 GiB  16 MiB    2.3 GiB   44 MiB
+> 
+> Fixes: 800f1059c99e ("mm/page_alloc: fix memory accept before watermarks gets initialized")
+> Signed-off-by: Pankaj Gupta <pankaj.gupta@amd.com>
+> ---
+>  mm/page_alloc.c | 48 ++++++++++++++++++++++++++++++++++++++++--------
+>  1 file changed, 40 insertions(+), 8 deletions(-)
+> 
+> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> index adba323ba894..524c5c27bc22 100644
+> --- a/mm/page_alloc.c
+> +++ b/mm/page_alloc.c
+> @@ -301,6 +301,8 @@ static unsigned long alloc_stall_warn_jiffies = INITIAL_JIFFIES;
+>  static bool page_contains_unaccepted(struct page *page, unsigned int order);
+>  static bool accept_memory_to_wmark(struct zone *zone, unsigned int order,
+>  				   int alloc_flags);
+> +static bool accept_memory_for_alloc(struct zone *zone, unsigned int order,
+> +				    int alloc_flags);
+>  static bool __free_unaccepted(struct page *page);
+>  
+>  int page_group_by_mobility_disabled __read_mostly;
+> @@ -3927,7 +3929,7 @@ check_alloc_wmark:
+>  		if (!zone_watermark_fast(zone, order, mark,
+>  				       ac->highest_zoneidx, alloc_flags,
+>  				       gfp_mask)) {
+> -			if (accept_memory_to_wmark(zone, order, alloc_flags))
+> +			if (accept_memory_for_alloc(zone, order, alloc_flags))
+>  				goto try_this_zone;
+>  
+>  			/*
+> @@ -3964,7 +3966,7 @@ try_this_zone:
+>  
+>  			return page;
+>  		} else {
+> -			if (accept_memory_to_wmark(zone, order, alloc_flags))
+> +			if (accept_memory_for_alloc(zone, order, alloc_flags))
+>  				goto try_this_zone;
+>  
+>  			/* Try again if zone has deferred pages */
+> @@ -5316,6 +5318,7 @@ retry_this_zone:
+>  	if (unlikely(check_retry_zonelist(zonelist_iter_cookie)))
+>  		goto failed;
+>  
+> +retry_pcp:
+>  	/* spin_trylock may fail due to a parallel drain or IRQ reentrancy. */
+>  	pcp = pcp_spin_trylock(zone->per_cpu_pageset);
+>  	if (!pcp)
+> @@ -5337,6 +5340,12 @@ retry_this_zone:
+>  			/* Try and allocate at least one page */
+>  			if (!nr_account) {
+>  				pcp_spin_unlock(pcp);
+> +				/*
+> +				 * Unaccepted memory counts as free in the
+> +				 * watermark check, but cannot be allocated.
+> +				 */
+> +				if (accept_memory_for_alloc(zone, 0, alloc_flags))
+> +					goto retry_pcp;
 
-In addition, LLCs on asymmetric systems can have different numbers
-of CPUs. Fix the divisor at 4, the value used for a 16-CPU LLC(SMT2), so
-the sample weight does not depend on which CPU scans the group.
+Do we really need this? In case of !nr_account, we call the single
+page zone allocator, and that accepts memory for us.
 
-Both examples start with nr_running_avg = 0 and use the default
-llc_aggr_tolerance of 1.
 
-"before" shows nr_running_avg with the original integer update.
-"after (Q10)" shows nr_running_avg in fixed point (scaled by 1024).
-"after (count)" shows the rounded thread count used in the LLC check.
-
-1. Two busy sem workers (8 CPUs per LLC, SMT4)
-
-For comparison, "round-away" uses the original divisor of 2 and
-rounds the integer update away from zero.
-
-epoch            1     2     3     4     5     6     7     8     9    10
-sample           2     1     2     1     2     2     1     2     1     2
-before           1     1     1     1     1     1     1     1     1     1
-round-away       1     1     2     1     2     2     1     2     1     2
-after (Q10)   2048  1792  1856  1648  1748  1823  1623  1730  1553  1677
-after (count)    2     2     2     2     2     2     2     2     2     2
-
-At epochs 4, 7 and 9, missing one worker lets the group pass the
-LLC check with integer round-away. With fixed point, the rounded
-count stays at 2.
-
-10,000-epoch simulation on a 2-thread workload (sample=1 on miss, 2 otherwise):
-
-  miss rate   integer round-away   fixed-point (count == 1)
-  ---------   ------------------   ------------------------
-      4%              4.00%              1 / 10000 (0.01%)
-      8%              8.00%             18 / 10000 (0.18%)
-     13%             13.00%             85 / 10000 (0.85%)
-
-2. Load drops from 10 to 4 at epoch 11 (16 CPUs per LLC, SMT2)
-
-epoch            1     2     3     4     5     6     7     8     9    10
-sample          10    10    10    10    10    10    10    10    10    10
-before           2     4     5     6     7     7     7     7     7     7
-after (Q10)  10240 10240 10240 10240 10240 10240 10240 10240 10240 10240
-after (count)   10    10    10    10    10    10    10    10    10    10
-
-epoch           11    12    13    14    15    16    17    18    19    20
-sample           4     4     4     4     4     4     4     4     4     4
-before           7     7     7     7     7     7     7     7     7     7
-after (Q10)   8704  7552  6688  6040  5554  5189  4915  4710  4556  4441
-after (count)    9     7     7     6     5     5     5     5     4     4
-
-Fixes: deee5e27d5b6 ("sched/cache: Disable cache aware scheduling for processes with high thread counts")
-Signed-off-by: Luo Gengkun <luogengkun@huaweicloud.com>
----
-Changes in v2:
-- Store nr_running_avg in fixed point (SCHED_FIXEDPOINT_SHIFT) and round
-  to the nearest integer only in exceed_llc_nr(), avoiding integer
-  round-away oscillations on transient sample dips (such as a sibling
-  thread briefly blocked on sem_wait) as pointed out by Chen Yu.
-- Initialize nr_running_avg directly with the first nonzero sample
-  instead of ramping up from 0.
-- Rename update_avg_scale() to update_nr_running_avg() and fix the
-  divisor at 4 so the EWMA weight does not vary across asymmetric LLCs.
-- Use READ_ONCE()/WRITE_ONCE() when updating nr_running_avg to pair with
-  lockless readers in exceed_llc_nr().
-
-10,000-epoch simulation on a 2-thread workload (sample=1 on miss, 2 otherwise):
-
-  miss rate   integer round-away   fixed-point (count == 1)
-  ---------   ------------------   ------------------------
-      5%              5.00%                2 / 10000 ( 0.02%)
-     10%             10.00%               43 / 10000 ( 0.43%)
-     20%             20.00%              380 / 10000 ( 3.80%)
-     30%             30.00%             1273 / 10000 (12.73%)
-     40%             40.00%             2842 / 10000 (28.42%)
-     50%             50.00%             5026 / 10000 (50.26%)
-
-Fixed point suppresses false drops at low miss rates (e.g., 4-13% in the
-sem workload), while higher miss rates still degrade toward the sample
-rate. I am exploring follow-up improvements to better handle high-miss
-workloads.
-
-Link to v1: https://lore.kernel.org/all/20261225093928.3548663-1-luogengkun@huaweicloud.com/
----
- include/linux/sched.h |  2 +-
- kernel/sched/fair.c   | 37 ++++++++++++++++++++++---------------
- 2 files changed, 23 insertions(+), 16 deletions(-)
-
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index 1c31e31ec8c3..6ad93ad1e64f 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -2398,7 +2398,7 @@ struct sched_cache_group {
- 	struct sched_cache_time __percpu *pcpu_sched;
- 	raw_spinlock_t lock;
- 	unsigned long epoch;
--	u64 nr_running_avg;
-+	u64 nr_running_avg;	/* Scaled by SCHED_FIXEDPOINT_SCALE */
- 	unsigned long next_scan;
- 	unsigned long footprint;
- 	int cpu;
-diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index 44dbc3a02668..4271ee4d143c 100644
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -1504,7 +1504,9 @@ static bool exceed_llc_nr(struct sched_cache_group *grp, int cpu)
- 	if (scale == INT_MAX)
- 		return false;
- 
--	return !fits_llc_nr(READ_ONCE(grp->nr_running_avg) * cpu_smt_num_threads,
-+	return !fits_llc_nr(cpu_smt_num_threads *
-+			    DIV_ROUND_CLOSEST_ULL(READ_ONCE(grp->nr_running_avg),
-+						  SCHED_FIXEDPOINT_SCALE),
- 			    scale * per_cpu(sd_llc_size, cpu));
- }
- 
-@@ -1969,22 +1971,27 @@ static void task_tick_cache(struct rq *rq, struct task_struct *p)
- 	}
- }
- 
--static inline void update_avg_scale(u64 *avg, u64 sample)
-+static inline void update_nr_running_avg(u64 *avg, u64 sample)
- {
--	int factor = per_cpu(sd_llc_size, raw_smp_processor_id());
--	s64 diff = sample - *avg;
--	u32 divisor;
--
- 	/*
--	 * Scale the divisor based on the number of CPUs contained
--	 * in the LLC. This scaling ensures smaller LLC domains use
--	 * a smaller divisor to achieve more precise sensitivity to
--	 * changes in nr_running, while larger LLC domains are capped
--	 * at a maximum divisor of 8 which is the default smoothing
--	 * factor of EWMA in update_avg().
-+	 * On asymmetric systems, LLCs may have different numbers of CPUs.
-+	 * Use a base weight of 1/4 regardless of which CPU scans the group.
- 	 */
--	divisor = clamp_t(u32, (factor >> 2), 2, 8);
--	*avg += div64_s64(diff, divisor);
-+	u32 divisor = 4;
-+	u64 val = READ_ONCE(*avg);
-+
-+	sample <<= SCHED_FIXEDPOINT_SHIFT;
-+	if (sample == val)
-+		return;
-+
-+	if (!val)
-+		val = sample;
-+	else if (sample > val)
-+		val += DIV_ROUND_UP_ULL(sample - val, divisor);
-+	else
-+		val -= DIV_ROUND_UP_ULL(val - sample, divisor);
-+
-+	WRITE_ONCE(*avg, val);
- }
- 
- static void task_cache_work(struct callback_head *work)
-@@ -2105,7 +2112,7 @@ static void task_cache_work(struct callback_head *work)
- 	}
- 
- 	/* Update nr_running_avg before exceed_llc_nr() uses it */
--	update_avg_scale(&grp->nr_running_avg, nr_running);
-+	update_nr_running_avg(&grp->nr_running_avg, nr_running);
- 	if (exceed_llc_nr(grp, curr_cpu)) {
- 		if (READ_ONCE(grp->cpu) != -1)
- 			WRITE_ONCE(grp->cpu, -1);
--- 
-2.34.1
+>  				goto failed;
+>  			}
+>  			break;
+> @@ -8052,13 +8061,8 @@ static bool accept_memory_to_wmark(struct zone *zone, unsigned int order,
+>  
+>  	wmark = promo_wmark_pages(zone);
+>  
+> -	/*
+> -	 * Watermarks have not been initialized yet.
+> -	 *
+> -	 * Accepting one MAX_PAGE_ORDER page to ensure progress.
+> -	 */
+>  	if (!wmark)
+> -		return try_to_accept_memory_one(zone);
+> +		return false;
+>  
+>  	/* How much to accept to get to promo watermark? */
+>  	to_accept = wmark -
+> @@ -8076,6 +8080,28 @@ static bool accept_memory_to_wmark(struct zone *zone, unsigned int order,
+>  	return ret;
+>  }
+>  
+> +/*
+> + * Accept memory after the watermark check or the allocation itself has failed
+> + * for @zone.
+> + *
+> + * Returns true if memory was accepted and the allocation should be retried.
+> + */
+> +static bool accept_memory_for_alloc(struct zone *zone, unsigned int order,
+> +				    int alloc_flags)
+> +{
+> +	if (list_empty(&zone->unaccepted_pages))
+> +		return false;
+> +
+> +	/* Bailout, since try_to_accept_memory_one() needs to take a lock */
+> +	if (alloc_flags & ALLOC_NOLOCK)
+> +		return false;
+> +
+> +	if (!promo_wmark_pages(zone))
+> +		return try_to_accept_memory_one(zone);
+> +
+> +	return accept_memory_to_wmark(zone, order, alloc_flags);
+> +}
+> +
+>  static bool __free_unaccepted(struct page *page)
+>  {
+>  	struct zone *zone = page_zone(page);
+> @@ -8107,6 +8133,12 @@ static bool accept_memory_to_wmark(struct zone *zone, unsigned int order,
+>  	return false;
+>  }
+>  
+> +static bool accept_memory_for_alloc(struct zone *zone, unsigned int order,
+> +				    int alloc_flags)
+> +{
+> +	return false;
+> +}
+> +
+>  static bool __free_unaccepted(struct page *page)
+>  {
+>  	BUILD_BUG();
 
