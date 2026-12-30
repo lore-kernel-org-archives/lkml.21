@@ -1,58 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798613896;
-	b=ntDmWMx61/I95+JhsYrEZfmAhF1xyvQArvrCfE7KHAEoh6sDGfOQvrPBZB1OLpm+ilpU
-	 Qhqdrx5kuArR6KMP03Fe72QPwrsx79iqic8pzot1qSktFzoeUV5e6rWbmWtmn+Eaw4GCf
-	 NuhWBwAEPkgGVIpz1J2Z7GFTV3bIfuvnTtyr1dnnDRiThxqINLJpxKTJuIjq3HT29paXt
-	 5zbwj2OuwS/rw+EtteKrnHla1OG4Zym0sHLHq19GbkF9EJPkpGxbsPUW0ImafpEuFAjPY
-	 Snm2mvx51NE7q+M9X3pjxqKD309aeztvsT0fr/6xHFNyFXi3rrS4iQDbFYhTX0pyi4Q==
+	t=1798614077;
+	b=pt+Z9LUh4AinpBPdSdmeT8jFNqIpfWjZlpjKg0qGax7LaeWziXc4xGOjkxUkDBKawU5N
+	 AZ4ziIZqgVqchIxTuPlyVbNsht/ppEdwTae26Hhmvv9FK/tOc6LxR16dluYE5+Scqe65h
+	 i3wkEjF2JCnKUwOGC7mwzN9CAgpD79h/hmUYNxr1AEwqE59BzE7D96qtHBHIR44o5Lu/h
+	 Z2ks20p2rc2CEli7wvBBmo2F62AnD0XHqZSesTGF08agnCASR8q3QKPJJBzVF17avk9KN
+	 UyN4Ge/m1PAI2BH5zWAOiNg19yvl2Q+shDm3FnLN4VfDng9jPh1JUcLoVPrfHvSBmMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613896;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=a2sndE1gJc0czW44GvJpGpGFaLpvRU+v3kAAlurHVfs=;
-	b=UDvWOLtApAvecZJ/BwVfwpylnYlV5hfcc033yCYW17elyIXkMxjs/mrmKdp/4hNsftd4
-	 /z/2tQsIqTEI1Y4pGSN2KB5oNwEjfHRCX7rKdDErhge3LZucOf9u56tapTsmQY4DBLGMU
-	 wz1RDcPqZzX206/Q76ZavaV3ZP7V7uKOV9D1IViHoXX0lgQU6MKUY4xAs0X0DA37IQy+V
-	 fTh3OrMqqP0N2vYMgmMI2ca+vSDJqxg+GHQus0joJbNg/hdvoMUvi/McTzLBR06F/vDni
-	 QM+1PsEW7m6KWfM+n42ayIjAjVolhfW9y4R3N0AXfLGrz5IZLsiFq9Kq5+4ypH8t/0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798614077;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=zPPSq6TztMTzmxCxn4eKTxy9Xs4t7QfMtbTWWTMOG5Y=;
+	b=J9KMiLN9icFO5cyIrAWHRKKHm6c9BwQFeHDaAPnIX3CEOwVUjOsmz7JgS8C2zuPEPb+D
+	 cDi1+U3zyAsg9vBfrADcaqW/n7WT2EIdv6y9uvQLkP5n7UnVjvuZ+shtDFR8BvtbFLhQj
+	 e6ZfF7tPWuZsa3uwGkCNiJiQKc76LBmsgd+nKJpPXVqYe57bljQdGQruvwwVyEmSQaLmB
+	 SaY0/eF1J6r5SFxKMOB38IhjAhf3VYZv0wvqYTVuJrdBFlG7OCuU3CiJ7e/BxKICBHrFG
+	 e0TT8Ct/Y2YD1OsS8Yd38+O42txUSTj8ZnxUBUw/W47yikT5pKGyTNsnrlsPB/RD5eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=V6OsYWs2;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=sifive.com;
+	spf=pass smtp.mailfrom=sifive.com;
+	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=N509XDbG;
+	arc=none smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA8FD606A31F;
-	Wed, 30 Dec 2026 06:58:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA8FD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E412606A335
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 07:01:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E412606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sifive.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sifive.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=V6OsYWs2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=a2
-	sndE1gJc0czW44GvJpGpGFaLpvRU+v3kAAlurHVfs=; b=V6OsYWs2CsPbW1/jA7
-	a+OLxX5XFWqRlVNCC/pelk3jlSTN9R3sqDWG+Kr7Ux1RXOmu8l8z/B8hYq6uX5lA
-	mdKPi+QPrZUXyRM29fPJPaipPCURObpQxpLtPlQc72XPECSDcyJGuyCwXlTYFYrg
-	vbukG0w7FRmlFf2MeS1fy2pPk=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3XyN7qzRrwZA_SA--.4578S2;
-	Wed, 30 Dec 2026 14:58:04 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Hans Verkuil <hverkuil@kernel.org>,
-	Zhipeng Lu <alexious@zju.edu.cn>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: cx231xx: Clear stale pointers and num_bufs on init OOM
-Date: Wed, 30 Dec 2026 14:58:03 +0800
-Message-ID: <20261230065803.2569726-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=N509XDbG
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ce146f2b8f9so2974910a12.2
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 23:01:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=sifive.com; s=google; t=1798614076; x=1799218876; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zPPSq6TztMTzmxCxn4eKTxy9Xs4t7QfMtbTWWTMOG5Y=;
+        b=N509XDbGPlBR7cZ1nM8o9eSfsuW9ylkJXO68Z1FO+jQFExJqIojs6vpXyNZMTo7y32
+         J8Ja5p6umm54lQWWScMFfXjlTVZYxOtSc5kbRhrKjB6ncta8ycNnygzz7nUm7Ia1LZ7A
+         aM4uS/0PHwfHRjGc84se2idrsT6Z0yWHo3xyG1xSzEb2Wl1FUZr8J3y8Lk5lNHdt/X30
+         FiP+31SVNbu0NPE5JW+8JhoMJUNBz4sOoasKczOvgigYbY2965ADtLI8xjZIrJQIOJ9G
+         14o1j5x2f1IwSaHT4dKfAq/zc4hgYO0UPsHqpy/XQQBf6srZl753/a4c8D6NElUnmJEv
+         nlHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798614076; x=1799218876;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zPPSq6TztMTzmxCxn4eKTxy9Xs4t7QfMtbTWWTMOG5Y=;
+        b=bpOlu02REDOwS8bV8eUfVtcDW2lIB53ALzqUeUJ1VERxTmvNdP+Ax6G62Mpa9qeexc
+         A53ADHmLIaOOpBA26U70Gr+E06aRllPE6yxu1GFKyt2hDx4rhYXT7vuaOyrgl93dyEV2
+         KGPhxXjUsUlZcy1FoCeCyyCneSbaJxspGNLNAt6i26TWwuoo0r8Ia+GyginaXcUjFOx5
+         W66YFtz2MR4v/NAo5lc51AJmblOJNHX20GubnWd32MOVGkesuD7Wt8q7WFzztdBGDmQm
+         r6J5xyK5ohGhqNajF4wSYuRJbZiFYpTFnk0tmRDD/Jpsgq9s9UZNlE8DeouTI1GO/pkl
+         s2QA==
+X-Forwarded-Encrypted: i=1; AL+hErHk+FRW0wCfN3pwlCTgtKotk59jlEi5mPdcoqr2m9Mg3I8E/JjdJvHlv4JoOUBw4sc3G42KHdumK+30wTA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH+Q2iyW93NknVm5QpBfX9qkt+SbY/E70XFOGfie4un4RqKdMnL
+	KCwNTEe8Xb6wecaxgk6bRijdF+k1+P8pE1g/VgiTWlfBg5jGUuc0+uMwpypUvmn5uYc=
+X-Gm-Gg: AZFdTZe9ObQTPvdH8r/brJFTinZwCd6i5ymW0r3MAQH91eMaBBbQNGQ+1oa2PUMhK48
+	4y2uwrHq4pTi+59aPLqswnW1w1MmlSQztkp/C8uYqunrOSF8QARYB+mfQF1hJkDoQtlJ9EFHgQV
+	EsU/t+oMQ1+bKuJ5xc3Uadx8CgT9JBM279+Tqca5ZYbIdk69WfwSx9AlcpfrIttRnieJ0Hnjal5
+	JvpztDhFVfnN6tChNy4EIa9K66BNdmds2fTAnjeBIv4kUT0hDu8EldxqKYnEtHd4oNciMGWqaCx
+	GAvii3y8HwyQcrUOcyEUZD3oE15J6r/Z0tgYatJZXDBWw16uRRr91r6UsPm4AK5Cgy14QoZFxrf
+	i/9DyNetzX4mrAtfBrT/+7rNmYOU0k2ecL3mHV3c1sO3OK+lUcksmucuLnAcw7q4zQwb5QTm3b/
+	CCx9aB/4mOj5bE90LjxD8uIjay990zU4CXGf0+wV571uC7MpPxF/11UsbpfMo5qdfvJnoYKlCxq
+	oD2iVJK7xNjm+jg56RU02fPtT2sBewzJh+QtRb155Utl4RDv9BwSiNLhInVyFb438ol127MLjQ1
+	OatsDq1jK45yr7ymV8PKjozKf9pUNHjmzUdXNovGIV5W0+84hjO/Vyo23D3ZBxjm5qr0EQ==
+X-Received: by 2002:a17:90b:1b02:b0:3ac:a521:95e with SMTP id 98e67ed59e1d1-3bbbb7c3b32mr20871525a91.47.1798614076327;
+        Tue, 29 Dec 2026 23:01:16 -0800 (PST)
+Received: from plin-1878 ([136.226.240.189])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc453f585dsm25843384a91.7.2026.12.29.23.01.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 23:01:15 -0800 (PST)
+Date: Wed, 30 Dec 2026 15:01:09 +0800
+From: Yu-Chien Peter Lin <peter.lin@sifive.com>
+To: Conor Dooley <conor@kernel.org>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, devicetree@vger.kernel.org,
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+	pjw@kernel.org, samuel.holland@sifive.com, palmer@dabbelt.com,
+	aou@eecs.berkeley.edu, alex@ghiti.fr, jim.shu@sifive.com,
+	zong.li@sifive.com, greentime.hu@sifive.com,
+	robin.randhawa@sifive.com, raymond.mao@riscstar.com,
+	anup@brainfault.org
+Subject: Re: [PATCH] dt-bindings: access-controllers: Add SiFive WorldGuard
+ Checker
+Message-ID: <azSsNbJNmT/1pWiF@plin-1878>
+References: <20261209104031.190581-1-peter.lin@sifive.com>
+ <20261221-inescapable-bipedal-boar-af7c92@quoll>
+ <20261221-surreal-rewash-154b2d5272ba@spud>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,124 +105,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3XyN7qzRrwZA_SA--.4578S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZr4kCF15JFyrGF4rAF47Jwb_yoWruF4kpa
-	yUXFyUJayUJryDurnrG343WF1jy3WDWFZ5GFy7J3WDWr1UGrn5Ja1Fvw129Fy5uan2vasY
-	vw18XrWUta1vya7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jn-B_UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hzxQms0q3ymeAAA3X
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221-surreal-rewash-154b2d5272ba@spud>
 
-cx231xx_init_isoc(), cx231xx_init_bulk(), and cx231xx_init_vbi_isoc()
-set num_bufs before allocating the urb and transfer_buffer arrays. On
-early OOM, cx231xx_init_isoc() frees dma_q->p_left_data or urb without
-clearing them. cx231xx_init_bulk() and cx231xx_init_vbi_isoc() free
-urb without clearing it either.
+Hi Conor,
 
-cx231xx_close() and cx231xx_usb_disconnect() call the matching uninit
-helpers unconditionally. Non-zero num_bufs sends teardown into loops
-over NULL or freed arrays. That causes a NULL dereference or
-use-after-free, followed by double-freeing urb (and p_left_data on the
-isoc path).
+On Mon, Dec 21, 2026 at 07:12:43PM +0000, Conor Dooley wrote:
+> On Mon, Dec 21, 2026 at 11:37:23AM +0100, Krzysztof Kozlowski wrote:
+> > On Wed, Dec 09, 2026 at 06:40:31PM +0800, Yu-Chien Peter Lin wrote:
+> > > Add binding for the SiFive wgChecker, a programmable access controller
+> > > integrated in the interconnect fabric of RISC-V Worlds-capable SoCs.
+> > > 
+> > > At this initial stage, the binding is designed for M-mode firmware
+> > > to configure wgChecker partitions during platform initialization.
+> > > Linux typically runs as an untrusted World and does not require a
+> > > wgChecker driver; instead, it operates within the constraints enforced
+> > > by firmware-configured partitions.
+> > > 
+> > > wgChecker acts as an access-controllers provider, with consumers
+> > > (protected devices) referencing it via the standard access-controllers
+> > > phandle to declare their access requirements.
+> > > 
+> > > Link: https://github.com/riscvarchive/security/blob/main/papers/worldguard%20proposal.pdf
+> > > Signed-off-by: Yu-Chien Peter Lin <peter.lin@sifive.com>
+> > > ---
+> > > Note: This patch is split from the RISC-V Worlds and SiFive WorldGuard DT
+> > > bindings series v3 [1]. It is submitted separately so that the pending
+> > > RV-Worlds ISA DT bindings do not block the review and integration of this
+> > > SiFive wgChecker binding.
+> > 
+> > Also, you did not respond to existing feedback, so anyway dropping from
+> > DT patchwork.
+> 
+> Some of my feedback from the original iteration about duplication of the
+> reg property has not been implemented. Dunno if that's specifically what
+> you're talking about, but figured it was worth calling out.
 
-Set num_bufs only after both urb and transfer_buffer allocations
-succeed. Clear freed dma_q->p_left_data and urb pointers on error.
+Thanks for calling that out. To your earlier feedback [1]:
 
-Found by LLM-assisted static analysis. Tested in x86_64 QEMU (KASAN and
-lockdep) with a synthetic direct-call harness invoking
-cx231xx_init_isoc()/uninit_isoc() under failslab fault injection. Not
-tested on real USB cx231xx hardware.
+1. sifive,wg-region is not a 1:1 copy of a consumer's reg. It covers
+   sub-ranges (e.g., DRAM splits for static TEEs or APLIC root/child
+   domains) as well as multiple adjacent MMIO peripherals. Following [1],
+   it stays in 4-cell sifive,wg-region instead of partition reg.
 
-Fixes: e0d3bafd0258 ("V4L/DVB (10954): Add cx231xx USB driver")
-Fixes: 64fbf4445526 ("[media] cx231xx: Added support for Carraera, Shelby, RDx_253S and VIDEO_GRABBER")
-Fixes: 5d3c8990e2bb ("media: cx231xx: fix a memleak in cx231xx_init_isoc")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- drivers/media/usb/cx231xx/cx231xx-core.c | 8 ++++++--
- drivers/media/usb/cx231xx/cx231xx-vbi.c  | 3 ++-
- 2 files changed, 8 insertions(+), 3 deletions(-)
+2. Updating my earlier reply to [1]: wgChecker is meant to be programmed
+   once at boot-time and locked until reset, so runtime reconfiguration
+   via S-mode ecalls is not a goal. In v2, #access-controller-cells
+   becomes 0 (consumers just reference <&wgc>), and #address-cells,
+   #size-cells, and partition reg are replaced with named child nodes
+   (^partition-[a-z0-9-]+$).
 
-diff --git a/drivers/media/usb/cx231xx/cx231xx-core.c b/drivers/media/usb/cx231xx/cx231xx-core.c
-index d8312201694f..2703ea8162f6 100644
---- a/drivers/media/usb/cx231xx/cx231xx-core.c
-+++ b/drivers/media/usb/cx231xx/cx231xx-core.c
-@@ -998,7 +998,6 @@ int cx231xx_init_isoc(struct cx231xx *dev, int max_packets,
- 		return -ENOMEM;
- 
- 	dev->video_mode.isoc_ctl.isoc_copy = isoc_copy;
--	dev->video_mode.isoc_ctl.num_bufs = num_bufs;
- 	dma_q->pos = 0;
- 	dma_q->is_partial_line = 0;
- 	dma_q->last_sav = 0;
-@@ -1024,6 +1023,7 @@ int cx231xx_init_isoc(struct cx231xx *dev, int max_packets,
- 		dev_err(dev->dev,
- 			"cannot alloc memory for usb buffers\n");
- 		kfree(dma_q->p_left_data);
-+		dma_q->p_left_data = NULL;
- 		return -ENOMEM;
- 	}
- 
-@@ -1033,10 +1033,13 @@ int cx231xx_init_isoc(struct cx231xx *dev, int max_packets,
- 		dev_err(dev->dev,
- 			"cannot allocate memory for usbtransfer\n");
- 		kfree(dev->video_mode.isoc_ctl.urb);
-+		dev->video_mode.isoc_ctl.urb = NULL;
- 		kfree(dma_q->p_left_data);
-+		dma_q->p_left_data = NULL;
- 		return -ENOMEM;
- 	}
- 
-+	dev->video_mode.isoc_ctl.num_bufs = num_bufs;
- 	dev->video_mode.isoc_ctl.max_pkt_size = max_pkt_size;
- 	dev->video_mode.isoc_ctl.buf = NULL;
- 
-@@ -1135,7 +1138,6 @@ int cx231xx_init_bulk(struct cx231xx *dev, int max_packets,
- 	cx231xx_uninit_bulk(dev);
- 
- 	dev->video_mode.bulk_ctl.bulk_copy = bulk_copy;
--	dev->video_mode.bulk_ctl.num_bufs = num_bufs;
- 	dma_q->pos = 0;
- 	dma_q->is_partial_line = 0;
- 	dma_q->last_sav = 0;
-@@ -1168,9 +1170,11 @@ int cx231xx_init_bulk(struct cx231xx *dev, int max_packets,
- 		dev_err(dev->dev,
- 			"cannot allocate memory for usbtransfer\n");
- 		kfree(dev->video_mode.bulk_ctl.urb);
-+		dev->video_mode.bulk_ctl.urb = NULL;
- 		return -ENOMEM;
- 	}
- 
-+	dev->video_mode.bulk_ctl.num_bufs = num_bufs;
- 	dev->video_mode.bulk_ctl.max_pkt_size = max_pkt_size;
- 	dev->video_mode.bulk_ctl.buf = NULL;
- 
-diff --git a/drivers/media/usb/cx231xx/cx231xx-vbi.c b/drivers/media/usb/cx231xx/cx231xx-vbi.c
-index 338e10148465..ca3dd5134f6e 100644
---- a/drivers/media/usb/cx231xx/cx231xx-vbi.c
-+++ b/drivers/media/usb/cx231xx/cx231xx-vbi.c
-@@ -357,7 +357,6 @@ int cx231xx_init_vbi_isoc(struct cx231xx *dev, int max_packets,
- 				       dev->vbi_mode.end_point_addr));
- 
- 	dev->vbi_mode.bulk_ctl.bulk_copy = bulk_copy;
--	dev->vbi_mode.bulk_ctl.num_bufs = num_bufs;
- 	dma_q->pos = 0;
- 	dma_q->is_partial_line = 0;
- 	dma_q->last_sav = 0;
-@@ -383,9 +382,11 @@ int cx231xx_init_vbi_isoc(struct cx231xx *dev, int max_packets,
- 		dev_err(dev->dev,
- 			"cannot allocate memory for usbtransfer\n");
- 		kfree(dev->vbi_mode.bulk_ctl.urb);
-+		dev->vbi_mode.bulk_ctl.urb = NULL;
- 		return -ENOMEM;
- 	}
- 
-+	dev->vbi_mode.bulk_ctl.num_bufs = num_bufs;
- 	dev->vbi_mode.bulk_ctl.max_pkt_size = max_pkt_size;
- 	dev->vbi_mode.bulk_ctl.buf = NULL;
- 
--- 
-2.54.0 (Apple Git-157)
+[1] https://lore.kernel.org/all/20260728-sash-reenter-a46eb414288d@spud/
 
-base-commit: 870d766e75582759e2cb3d214a4c39aad4b031ea
+Regards,
+Peter Lin
+
+> 
+> Cheers,
+> COnor.
+
 
