@@ -1,79 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798629897;
-	b=OFV8L0UX/tZFt7QNkOLpQRWS5YKBv5kf0aqztQ+KNFBsJp0oYTXIU0mONg9WnYR6Mm/x
-	 iH+52LUU6enM4LK7ZK3c7D1YaShstu36EGkdRPSheM8XRg9X/31yxrQejT6c7ROB3oxKN
-	 w4X2ln99/x4IU6PPkPv4uDj/NrvtbPEUNUp/bVmXuUeKFUqWTy5fbAsL+uqY8r4jTZ0Lo
-	 Bg0Dm/HE7daaC8W2PNTF8ue/nx6Ni4HxpJ6Xail8K6flLRs3rnXsIKfzzixxnJNlw96dF
-	 k6V6DRKbufq9YgzFR2fvHiLDNmgyZ56aZXK6TUZd/y5P4uxLxvhaq5cmimdhSpPo/Ig==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798629897;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=mL2RutEa6knMQmP4G2Nl5zZTDZ378w7ljRdUOOMmrlM=;
-	b=j1BVkV3xTzQgcoub9mtbgE+Ry8lJYygDDSJlsxK2RYJrhZUk6bPzPD5eoDgt8ubXlb2D
-	 lyU6h7+mrpDoWYHs9R8543modT2gxrdogkUSN1AeB/MA8mBUBGHOYbTsaevKDMSL4hGQo
-	 M0JEAD/wlrcUhDi4FeSqYCxqicQTI3OZFpuz1MD99Xxaa6hEvTqQyWS+1ZM/Vq8AR5q7o
-	 Yd3W1QswUaSG8Ic1Mml5rPTNHc510Q5Gmts/TACbpr5Eok2P752uMHI8jj6Z2zorhYZZn
-	 mQ5nO8TefGXXPkHMshr3p6E50qROLT52/rMZMNP3LpQreiZ0dVpoaXuwXKNLxgN9ZIw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nW6LeieN;
-	arc=none smtp.remote-ip=192.198.163.9
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798630060;
+	b=yE7DKioTB7R+psOoHPgWR4E+Vke1KQrYMxyFeFvCCCRjcAksDzJSdix8vPxeGU2tf0/g
+	 aQcBSYgpWk+xy4HXfrbKgvtllDHlNOcbUFTvhM4UcXm/D9YdLO0JdOYs7ICzSDRuf+jJj
+	 pzmd6kYcbMF3WTm8T+7kPqgXnE5/uREhifWXjUUu1RCXHeSy7WVVNnXoa3erp0lD5jhSY
+	 yuqPUWUEe7VvXTHQkA4Oq5rxpIZRHGXa9Uy0Tc0i59vw44PY8IcpWmUDcqcVVP0+1ToSt
+	 ysXYxeyS+wxh0OtOoTXrynuudy9lBS9+4QiyES9LJvCdwlPt1G9Drgu5AHGupyV9P+Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798630060;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=rJFFlj43g+xMnVmL5huZshj7s+nSoIZYYFEgd5Zt+Xw=;
+	b=Y6OeWc1dPVoCRVpjb4QtPEGBjxI0oYRoc/A2mnXj2RwpHVOci28knarq53xzBu9TA9Sg
+	 2BrNn3uA/G8T9dM6JDXnF+wJ7NdusDwOQpObwL1dv5ar2cdkBzTuyadKJtItKFm7Wa/nt
+	 XH1dHRXx2hscBcgkY56zcWexRyMNA0DOzaXtDl+hdnAcIFKvSCUghab8DczYPmtkTKLny
+	 olwlOrDiua7vgCG1oC/DJqCd5mSqsjUOqHaIebzkQqXXNoTlgWsW7Hyz1IwILiIP4JWDG
+	 XuC9So4Gi900+TtKfI10p4zSHxV26UkYWNZQ9TCJ+nb9+KnvOgcmYT72oe7fVjsbXMg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=jppnbZX3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
+Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79ACB606A335
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 11:24:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79ACB606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A6A2606A335
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 11:27:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A6A2606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nW6LeieN
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=jppnbZX3
+Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-6820c83584cso5998460d50.1
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 03:27:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798630058; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bJT6Ai5oPluAb906VHkPk8V97GfAQagXMjuLRSCM3lYspZ7bOiBdqFyGRQ3SdcDWUs
+         TIoWv23BqLvBwlLs3QKxxhHtzOmmZeonyUSzn2TbSXIow646S4hZMht4BsAQBaIF13Ot
+         DKVl39N2YknBRe/UUjVRUQeqFudRYaLSAMO/6K8BFefvjcS//kLPi/zikXFjbWKGRxZ0
+         Bj/BO/eYFeWZ0mZmb/0oIbHGCQKrZHH2dDVjXMa4zorHT/ZuapDP0bOnK8AXHmb2bJLM
+         QHENr1k5NfcFicCCD2Zf8smZPQDjMic7tuaYiO/pvU9cnaw02cA3viB4wtR5sHzBsTyE
+         EI0w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=rJFFlj43g+xMnVmL5huZshj7s+nSoIZYYFEgd5Zt+Xw=;
+        fh=As5z1rSO1apEFNs+sPfjrLv0w6F0ZzgLm3Zw0Nu81a0=;
+        b=A/r4tV30qfXQSlUHmtLESLV4mxTaszKTrK2Y34FQdZJ0xORAGl1M4HY0J00/fDZrqm
+         4J2C6G6NKpwgiSAkyLfVveAyPV0L/Jd8quGfU4XXdW7PLm0ex9w5MEmpoNTw39iKHCVL
+         kKWZvyCqxevipnxcyYMSUjOJIMMj2j61zcUW/dBdQhmEbR8zEde0u2SGJf7HZMNj+OBE
+         sQ96ZBgJ4eP5eKu0jWeWKbWAfQcxZclFZT3XsVsxKFyxWckqDfbDGs+NUY9i61uXWC4h
+         0mFIDlzYxgiC5l/MMG2bixdb86fv+kdS2WkuvRPt0/sYHw4ZRLI+SV16HkZi+fk7Eu8p
+         ry6Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798629897; x=1830165897;
-  h=date:from:to:cc:subject:message-id;
-  bh=mL2RutEa6knMQmP4G2Nl5zZTDZ378w7ljRdUOOMmrlM=;
-  b=nW6LeieNbr6deZbM78kjptBd0vY1eyWBPqOw/K3lAgJi9dT3At6QjNwO
-   4/BRfGUSZjxkaC8m+uwozVKg2c+2hAw5ckJNc3m740bFNDaK9fMMyjMzp
-   8YKvKZ458JPYZilqzQZqQHMyQ0dMox2b1aafTIXKAPHervpKRiIkOQSFw
-   /n5i5Ssol+s0Sw6jQWG9oX3N/4OQOmo3qtvbFhLBN4ZDw8cJTZN4s407g
-   Ze8au/XsZboD492wYvAhkYnX/lTBf0lcmCshoWxbJ833zbJK3ZY0ZFtIu
-   o77P3FwO0RnzztdQp2O0JHkXbLMKWM8/BWO8C4R/hr1z1+Kr0ZZmb8p42
-   Q==;
-X-CSE-ConnectionGUID: HwEcB9k5RAufXWerQReIJA==
-X-CSE-MsgGUID: MKxNPFAbS7KB9jl54rPidw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7430015"
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7430015"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 03:24:56 -0800
-X-CSE-ConnectionGUID: yvv5FQtwTUmPTfXZ3Z2Sgw==
-X-CSE-MsgGUID: 1y0W3rcYRj6L+8MTuR8P7g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="17331424"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa002.fm.intel.com with ESMTP; 30 Dec 2026 03:24:54 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xirnY-000000004b7-0B2M;
-	Wed, 30 Dec 2026 11:24:52 +0000
-Date: Wed, 30 Dec 2026 12:23:55 +0100
-From: kernel test robot <lkp@intel.com>
-To: Matthew Brost <matthew.brost@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Stuart Summers <stuart.summers@intel.com>
-Subject: drivers/gpu/drm/xe/xe_guc_tlb_inval.c:229:1-20:
- send_tlb_inval_ctx_ppgtt() asserts &tlb_inval->seqno_lock is held but lacks
- __must_hold(&tlb_inval->seqno_lock) or
- __must_hold_shared(&tlb_inval->seqno_lock)
-Message-ID: <20261230121657.vYLYSyTK-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=mojatatu.com; s=google; t=1798630058; x=1799234858; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rJFFlj43g+xMnVmL5huZshj7s+nSoIZYYFEgd5Zt+Xw=;
+        b=jppnbZX3uCXzgJ/ujHErCEHnl70jr9IptpxL4heoY/ae9P3Hx+6OmT+S1QOrlgU2h0
+         Pnsjs3ROl+47uvBlAIXyu7fsLzRFHJSTx0UxEqpnEixLzmh0AcBQIJP9JFMiYuqbKWtw
+         qAk4me7s3o1gK6EMNGJOQLquEs/9PdyzoWkV8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798630058; x=1799234858;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rJFFlj43g+xMnVmL5huZshj7s+nSoIZYYFEgd5Zt+Xw=;
+        b=nM7+B0g97Uyvowt03uVuM2P1Nsn3iDenZ+kz94ghVB2T6n+csfB1kvDqTDrfPL5toU
+         e3vQMRpcaav8ALtXeZnw8zWeS+OLA7zDedTpwY//gPQ4C0mE6R7Xf9ep1PAnGWPillVl
+         yE7ezQRW+YMA4BeB82OUP9KqfEXUUAboPPCyBZRZ3ycPZhW4OwFiTnKCIGg79CSSs8MY
+         Cg/TaHTSgneQIqUSzcx/Tf3WnRpSe6ic1MVsBPIKCpaG7Wo+ql90Tu2YG2nIkTGIDEFY
+         kiNVwW2SFvMdcQuJig3gmU46fZ1wgb4lhEGhMf0kfvEAq99kSNEifsY3el7engb9dFQf
+         n0CA==
+X-Forwarded-Encrypted: i=1; AL+hErHfX9v85Dl9CqUOyVBprBUY2TsKzSIzXTt2AbnrOhFpoaraMyc2tkUbpnCkIgiq+jHWqwYaSC/9hJahnWs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEqVVshLQ4mogGCDVdP7n/jDFzRnI2Rz7CsGwRIkYz/XwsnURZt
+	yczrHyBAgPjeuVnNEkCWAvMY2bcc8FnjqyuT/A7+J4+SIRj53mT6SVHo0TcBS7kydxcuGU0dJWQ
+	1uZmJvNbMlZDBNjbJwGTSE6EjzPkFso5EXEShZOvr
+X-Gm-Gg: AZFdTZdkT5ncoKu0r8FPlsk9D/Ez66iJy5c4kKjcDvfFmrBQzsoWLKgrHOc7OZDO9su
+	fHHQZ8PCWt2KzxQd8FgdP/1ytB8Qmai+VKeow9P7VbWkMO5/OBnYBZJ2psmGkzx2SPOyVoYukl/
+	o+Zx9KaYz/Yj1Df2wo0XtuzFqnRCPUmUAe3h+o8jM+fTza0PFfGJTno4bAq3pNNhOYG4vO2EDQ2
+	8CT61NgqE/z93nN2j/z62a1KkeOmHgsmg7GbB5hf/EMbp0172uXxhLj3Zzpl2BoAJiBu6nEOlaX
+	VLhdA/bVSHXc/cYr1b2HAQ5VvLpxyswQHDlvDbO1D//XV4l/fKo3laIt61Lax7h7kJXE4gWhcQr
+	7BqOU7DP2lUeHnXog62Hwq3D5KMhZ+tl2ePVU433QfCkHxkPfqWGK9ODxqj0SyVLdQYive3kvVn
+	aTrrj5AfScquZIMZI=
+X-Received: by 2002:a05:690e:169b:b0:67b:f57b:e85e with SMTP id
+ 956f58d0204a3-6820eba402dmr5905672d50.144.1798630058003; Wed, 30 Dec 2026
+ 03:27:38 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,136 +101,78 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+References: <tencent_C04E4758648883DD6AED07A946AC726B350A@qq.com> <tencent_E25F16C4E231B7D2FBB7AAC6AB3B5A0ED308@qq.com>
+In-Reply-To: <tencent_E25F16C4E231B7D2FBB7AAC6AB3B5A0ED308@qq.com>
+From: Victor Nogueira <victor@mojatatu.com>
+Date: Wed, 30 Dec 2026 08:27:27 -0300
+X-Gm-Features: Aa3M54qJxCzJ9fyBOdanseoG6tc7KbU9pKlw-PVR9TY2465Yx_iLW77KKC4LyJM
+Message-ID: <CA+NMeC_19jtfTfnFfQus-yjcxj8wFAqx=NV1VHrMcLyT520rCA@mail.gmail.com>
+Subject: Re: [PATCH net v4 1/2] net/sched: sch_qfq: handle reentrant
+ qlen_notify in qfq_dequeue()
+To: Hao Chen <pikaball@foxmail.com>
+Cc: Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Jeremy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   f69035c81d74357401522b7e4275fa6d7f482a85
-commit: 6cdaa5346d6f3f6116e607e49c92c2401390c267 drm/xe: Add context-based invalidation to GuC TLB invalidation backend
-date:   12 months ago
-config: parisc-randconfig-r2108-20261229 (https://download.01.org/0day-ci/archive/20261230/20261230121657.vYLYSyTK-lkp@intel.com/config)
-compiler: hppa-linux-gcc (GCC) 8.5.0
+On Tue, Dec 29, 2026 at 11:45=E2=80=AFAM Hao Chen <pikaball@foxmail.com> wr=
+ote:
+>
+> qfq_dequeue() caches q->in_serv_agg before calling qfq_peek_skb(). If
+> the active child qdisc drops its last packet during ->peek() (e.g.
+> sch_netem feeding a zero-limit child) and calls
+> qdisc_tree_reduce_backlog(), qfq_qlen_notify() synchronously deactivates
+> the class and aggregate and already selects a new q->in_serv_agg via
+> qfq_choose_next_agg().
+>
+> When qfq_peek_skb() returns NULL, qfq_dequeue() continues with its stale
+> in_serv_agg pointer and calls qfq_choose_next_agg() a second time:
+>
+> 1. If another aggregate is eligible, it overwrites q->in_serv_agg and
+>    strands the previously chosen aggregate (already unlinked with
+>    LIST_POISON2). Later class or qdisc deletion enters qfq_slot_remove()
+>    and faults in hlist_del():
+>
+>   [    5.827915] Oops: general protection fault, probably for non-canonic=
+al address 0xfbd59c0000000024: 0000 [#1] PREEMPT SMP KASAN NOPTI
+>   [    5.830230] KASAN: maybe wild-memory-access in range [0xdead00000000=
+0120-0xdead000000000127]
+>   [    5.832782] RIP: 0010:qfq_deactivate_agg+0x1a3/0xc40
+>   [    5.842289]  <TASK>
+>   [    5.842538]  qfq_qlen_notify+0x1b8/0x260
+>   [    5.843489]  qdisc_tree_reduce_backlog+0x13f/0x440
+>   [    5.844013]  qfq_delete_class+0x24a/0x530
+>   [    5.845912]  tc_ctl_tclass+0xf5e/0x1230
+>   [    5.851647]  rtnetlink_rcv_msg+0x37a/0xab0
+>
+> 2. If no aggregate is left, qfq_choose_next_agg() returns NULL and
+>    qfq_peek_skb(NULL, ...) dereferences NULL.
+>
+> A similar issue exists for nested qfq because qdisc_qlen_dec() runs
+> before agg_dequeue(): if inner agg_dequeue()'s qdisc_peek_len() drops
+> the last remaining packet, inner q.qlen transiently hits 0 before the
+> dequeued packet is placed in gso_skb. That prematurely deactivates the
+> outer class and aggregate before outer agg_dequeue() moves the class
+> back onto agg->active, causing the same LIST_POISON2 fault on teardown.
+>
+> Retry from the top of qfq_dequeue() if q->in_serv_agg changes or the
+> peeked class becomes inactive across qfq_peek_skb(), warn with
+> DEBUG_NET_WARN_ON_ONCE(sch->q.qlen) if qfq_choose_next_agg() returns
+> NULL, and defer qdisc_qlen_dec() until after agg_dequeue() succeeds.
+>
+> Discovered by an AI code review agent. Reproduced and tested in QEMU
+> (KASAN, CONFIG_DEBUG_NET) on an unmodified kernel without error
+> injection using the tdc tests in the next patch (all qfq.json non-scapy
+> cases pass).
+>
+> Fixes: 462dbc9101ac ("pkt_sched: QFQ Plus: fair-queueing service at DRR c=
+ost")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Hao Chen <pikaball@foxmail.com>
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 6cdaa5346d6f ("drm/xe: Add context-based invalidation to GuC TLB invalidation backend")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261230121657.vYLYSyTK-lkp@intel.com/
-
-cocci warnings: (new ones prefixed by >>)
-   drivers/gpu/drm/xe/xe_guc_tlb_inval.c:209:1-20: send_tlb_inval_asid_ppgtt() asserts &tlb_inval->seqno_lock is held but lacks __must_hold(&tlb_inval->seqno_lock) or __must_hold_shared(&tlb_inval->seqno_lock)
->> drivers/gpu/drm/xe/xe_guc_tlb_inval.c:229:1-20: send_tlb_inval_ctx_ppgtt() asserts &tlb_inval->seqno_lock is held but lacks __must_hold(&tlb_inval->seqno_lock) or __must_hold_shared(&tlb_inval->seqno_lock)
-
-vim +229 drivers/gpu/drm/xe/xe_guc_tlb_inval.c
-
-   217	
-   218	static int send_tlb_inval_ctx_ppgtt(struct xe_tlb_inval *tlb_inval, u32 seqno,
-   219					    u64 start, u64 end, u32 asid,
-   220					    struct drm_suballoc *prl_sa)
-   221	{
-   222		struct xe_guc *guc = tlb_inval->private;
-   223		struct xe_device *xe = guc_to_xe(guc);
-   224		struct xe_exec_queue *q, *next, *last_q = NULL;
-   225		struct xe_vm *vm;
-   226		LIST_HEAD(tlb_inval_list);
-   227		int err = 0, id = guc_to_gt(guc)->info.id;
-   228	
- > 229		lockdep_assert_held(&tlb_inval->seqno_lock);
-   230	
-   231		if (xe->info.force_execlist)
-   232			return -ECANCELED;
-   233	
-   234		vm = xe_device_asid_to_vm(xe, asid);
-   235		if (IS_ERR(vm))
-   236			return PTR_ERR(vm);
-   237	
-   238		down_read(&vm->exec_queues.lock);
-   239	
-   240		/*
-   241		 * XXX: Randomly picking a threshold for now. This will need to be
-   242		 * tuned based on expected UMD queue counts and performance profiling.
-   243		 */
-   244	#define EXEC_QUEUE_COUNT_FULL_THRESHOLD	8
-   245		if (vm->exec_queues.count[id] >= EXEC_QUEUE_COUNT_FULL_THRESHOLD) {
-   246			u32 action[] = {
-   247				XE_GUC_ACTION_TLB_INVALIDATION,
-   248				seqno,
-   249				MAKE_INVAL_OP(XE_GUC_TLB_INVAL_FULL),
-   250			};
-   251	
-   252			err = send_tlb_inval(guc, action, ARRAY_SIZE(action));
-   253			goto err_unlock;
-   254		}
-   255	#undef EXEC_QUEUE_COUNT_FULL_THRESHOLD
-   256	
-   257		/*
-   258		 * Move exec queues to a temporary list to issue invalidations. The exec
-   259		 * queue must active and a reference must be taken to prevent concurrent
-   260		 * deregistrations.
-   261		 *
-   262		 * List modification is safe because we hold 'vm->exec_queues.lock' for
-   263		 * reading, which prevents external modifications. Using a per-GT list
-   264		 * is also safe since 'tlb_inval->seqno_lock' ensures no other GT users
-   265		 * can enter this code path.
-   266		 */
-   267		list_for_each_entry_safe(q, next, &vm->exec_queues.list[id],
-   268					 vm_exec_queue_link) {
-   269			if (q->ops->active(q) && xe_exec_queue_get_unless_zero(q)) {
-   270				last_q = q;
-   271				list_move_tail(&q->vm_exec_queue_link, &tlb_inval_list);
-   272			}
-   273		}
-   274	
-   275		if (!last_q) {
-   276			/*
-   277			 * We can't break fence ordering for TLB invalidation jobs, if
-   278			 * TLB invalidations are inflight issue a dummy invalidation to
-   279			 * maintain ordering. Nor can we move safely the seqno_recv when
-   280			 * returning -ECANCELED if TLB invalidations are in flight. Use
-   281			 * GGTT invalidation as dummy invalidation given ASID
-   282			 * invalidations are unsupported here.
-   283			 */
-   284			if (xe_tlb_inval_idle(tlb_inval))
-   285				err = -ECANCELED;
-   286			else
-   287				err = send_tlb_inval_ggtt(tlb_inval, seqno);
-   288			goto err_unlock;
-   289		}
-   290	
-   291		list_for_each_entry_safe(q, next, &tlb_inval_list, vm_exec_queue_link) {
-   292			struct drm_suballoc *__prl_sa = NULL;
-   293			int __seqno = TLB_INVALIDATION_SEQNO_INVALID;
-   294			u32 type = XE_GUC_TLB_INVAL_PAGE_SELECTIVE_CTX;
-   295	
-   296			xe_assert(xe, q->vm == vm);
-   297	
-   298			if (err)
-   299				goto unref;
-   300	
-   301			if (last_q == q) {
-   302				__prl_sa = prl_sa;
-   303				__seqno = seqno;
-   304			}
-   305	
-   306			err = send_tlb_inval_ppgtt(guc, __seqno, start, end,
-   307						   q->guc->id, type, __prl_sa);
-   308	
-   309	unref:
-   310			/*
-   311			 * Must always return exec queue to original list / drop
-   312			 * reference
-   313			 */
-   314			list_move_tail(&q->vm_exec_queue_link,
-   315				       &vm->exec_queues.list[id]);
-   316			xe_exec_queue_put(q);
-   317		}
-   318	
-   319	err_unlock:
-   320		up_read(&vm->exec_queues.lock);
-   321		xe_vm_put(vm);
-   322	
-   323		return err;
-   324	}
-   325	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+ Reviewed-by: Victor Nogueira <victor@mojatatu.com>
