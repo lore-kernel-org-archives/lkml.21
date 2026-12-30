@@ -1,61 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.64.191
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798645663;
-	b=wMzy8UpcDfDRqEDxB71WXhwCF75/0J++n4c7Ea4RD1bS1ziYTr++qayYvVAxGdqYilpm
-	 62UTZrmjwLiidCnNn35vpxyc9QKBHKbWwqJJTOKWohCfsd/s7QQ+OGBVlbi0ToeN1kU2s
-	 fkPis6BPdKFaTjKr6csz6ad8gc71njQEYypx+GtMU1TYG4YU1WklUtMpsocn1cLwTZqqA
-	 EMc13BnzDRRlCHlrY3P4DQo7Cs4ZaDHn9H9k7wRFfvPtgSLVgrCAKv0XQg8Z72VfwTa5L
-	 hENnh2IbJUd/zcHltBxXWO59hQ7/YBbaiOSPM1l1d7bWCahsBgr7oBEsS10qPV+jU2g==
+	t=1798645686;
+	b=Tw+8pAQ01BbczffCRVjAexj+E4VNG3gh08pVgzccUdP/AJtwrhxD2HvTVx52JfRwidxP
+	 5sQigwpv54JKWw2ibvey5OqBvIdpmBUfdzHIilbFa/nUYjEZLDJWcTIIV+iu28XSw17cF
+	 OHU3fUKiXy97a7JlB2HNMfuMasJ9FJjD4PLo0FDrY/EqJGFt4wuUfexAomuXLhB/GSdhZ
+	 8mD2dCpmAMwZ8xkjDcdVenn9aamMLI15LstaMtzCHP6xD8QKOJB4i8MMrHuDbOF+QjUDR
+	 Vrr/rVorQrZxRaaDcHmWc9L4kkwoZefkVsTQaVpvJS5jG83ra6hbFdTsTtTzTqyx48A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798645663;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Info-Out:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
-	bh=Y+tkY1hQarcVqBim4yizCCH1ezceuePfVh7G7uC6J6Q=;
-	b=Du22YXZCaezSkG7w1uqt3dffbe6N3mrqiFmMD1QF9OUfe1bcOIlvhgAnjrBsjPCrvYo/
-	 OUWjW3I1N4tpWaYC7wrdn4SeSlWwAQMDR463GjC35190CZtPStRe3EmCojQQ6OoDtRFUu
-	 7iCLk/gCF4329GKRaCtOwBE0OgTtH9T+Q2rp/X9xJED6l5enQhsrC1myMPmPE7iNibpMk
-	 xlUOpIFczZdSzElWFuSETCy3HFeWwWOVFuHRezsQQxVNffD/F1OyZ+4HDPwWrSgTAD1wR
-	 HEAAQqZOAMxhUOvNMk0axBk5NA8zimSzk750xKOkn4h21PdqaHk9BqcuUauhaRFAyOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798645686;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=LXKDxs7zLNQd3pFClp3kCEXPgcJ0eY6i52qVvS4CGQM=;
+	b=FJhdRJxmycYc40hU3PqLQDe/w+d1OrUhlnlXgRB0kXuDKvcktTalLacJLbZGtq5QtvNj
+	 GeljBd00l765Ouldz4wFa5EHv6rbhiM3EEpgm1Mnq4/uS1j83S0AH77PHAubDzzvHuJyA
+	 bnwEn93wGt4js4xCTOWUhrhbfwHH+htPDGZ/bdnZqxl8Uprt/FvjQGgsdp/HIUdIIvIui
+	 qB3DvUdZGjt2mo1BpnQSxeS5e36YAH6V5KLT5CGiGUlxG/OnpDnp+brLyfL39pecJeZ4G
+	 WdaXYx6AJayk3HchziiPkh7XXnWuyMGa+lHHHPeVO1PsGhMNBOWctrzuc8OgTa+7VTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ciderboi.xyz;
-	spf=pass smtp.mailfrom=ciderboi.xyz;
-	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b="SdfSF/V7";
-	arc=none smtp.remote-ip=57.103.64.191
-Received: from outbound.pv.icloud.com (pv-2002b-snip4-11.eps.apple.com [57.103.64.191])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=gmg4XClZ;
+	arc=none smtp.remote-ip=79.135.106.119
+Received: from mail-106119.protonmail.ch (mail-106119.protonmail.ch [79.135.106.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B585606A683
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 15:47:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B585606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ciderboi.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ciderboi.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FA0D606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 15:48:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FA0D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=SdfSF/V7
-Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-1a-20-percent-2 (Postfix) with ESMTPS id D57841800176;
-	Wed, 30 Dec 2026 15:47:40 +0000 (UTC)
-X-ICL-RepId: 01a2c7a2-bc4f-7cbd-a3d7-caa8ffab065a
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798645662; x=1830181662; bh=Y+tkY1hQarcVqBim4yizCCH1ezceuePfVh7G7uC6J6Q=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=SdfSF/V7YE0uYRr+lbgjWBiCQyyJcNqgvP5TogH4SEmb1KwQg7o27s0PXKka0Wp66gI8NrhSe8yhrMlhRcDipsoPhaRF7esEwQti8r1oPoNBu0aiYY5Iajyu8fMmKRqOOK4kCAwruWaDCzR6/8K+y4BPpAPoSuWcAeICbU2Y2LyqbpAUuYmh0WfhqdPrIOrOQzYtFeIY+XuzXNu+p9zlLd58UjOV92zp1F2Tavmc4zJ+JW3vlttjQNn6l/+Urb9wcOa3xYTjgVdKkzePMZ1aLcNavuya9ak1MqrS9KRvEoQ0d8zD7EfYGCPBEjSrlyZD8AzsmD0d8PGsus0Ow+/XrQ==
-mail-alias-created-date: 1729973774170
-Received: from omnibook.tail82b8b.ts.net (unknown [17.156.192.29])
-	by p00-icloudmta-asmtp-us-west-1a-20-percent-2 (Postfix) with ESMTPSA id 48979180010A;
-	Wed, 30 Dec 2026 15:47:38 +0000 (UTC)
-From: Nitya Naman <me@ciderboi.xyz>
-To: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] HID: i2c-hid: add ELAN2514 quirk and salvage misaligned input reports
-Date: Wed, 30 Dec 2026 21:17:26 +0530
-Message-ID: <20261230154726.15998-1-me@ciderboi.xyz>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261228113017.14200-1-me@ciderboi.xyz>
-References: <20261228113017.14200-1-me@ciderboi.xyz>
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=gmg4XClZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798645683; x=1798904883;
+	bh=LXKDxs7zLNQd3pFClp3kCEXPgcJ0eY6i52qVvS4CGQM=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=gmg4XClZfMfSlwjBJHDYUcmi91gvLBIZpMvmqT7lmj1EKIygIYDUpGuUeVM9+d4qz
+	 bhSGN+qwIMv61zOqrcsgFZQkdBZN1owYkqhfUCf3eZzXHIK/LlsA5905QIVbpdBG4L
+	 eUpveFxvCpBVf9bKiXozsW+KStC1skjusk7+o+/5u3WN+f/zyhyX1jpXUwUjypcIs5
+	 FhyIdnHjnEtDuHhhaxCYDpWq5STEPCMxzOXrm5keAaMQgWQ/67vbvdijpAD4YdYe82
+	 oI4nYKyil1si4vx8YnBNixWOIBme1Yerz5/x8Tdozy/aZNPqEld5qeJkbxSfSoyv1F
+	 /ygkT6GrbcgDQ==
+Date: Wed, 30 Dec 2026 15:47:55 +0000
+To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, ChiYuan Huang <cy_huang@richtek.com>, Andy Shevchenko <andy.shevchenko@gmail.com>, ChiaEn Wu <chiaen_wu@richtek.com>, mfd@lists.linux.dev, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH 0/2] mfd: mt6370: Allow boards without indicator LEDs
+Message-ID: <4EQNE6RgNIP748DOVLnCMX2k67ws6Ce52yqOsUV2hz3gNpehttSaKCz3seEdfN1HflKJWZj8ekbTvdrewZrbQ5arWOcufSM7DCOcaNfZr4E=@protonmail.com>
+In-Reply-To: <20261230151352.19935-1-erik.inkinen@erikinkinen.fi>
+References: <cover.1798619643.git.erik.inkinen@erikinkinen.fi> <l_QN1-_Peus6Q8ZQVCQeEjqrAfyrKgFEbjDtI29JMvL2OZYnybtf7Y2WX3nySqtw0LVFdCVtAULRI2Z0OCX4eYIthWQ444nz2CCsqzp305o=@protonmail.com> <20261230151352.19935-1-erik.inkinen@erikinkinen.fi>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: f605aa5cd6b9edbe2b3320a84b02e08dfe71960a
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,185 +64,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA2MCBTYWx0ZWRfX8UtfNPY2Zynw
- HNS4Eag7RlullFu4C64ognCVv69ys80kVUn87iDBZiEP+MwJouayckOS2kOnyhGOOdrkbguDMP0
- 1Dm7PXLtX7N0iYAj4qfmIxVY4Xmotyk=
-X-Authority-Info-Out: v=2.4 cv=UazE26SN c=1 sm=1 tr=0 ts=6b35279d
- cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
- a=aW9mcIavGNWWFvFFKOxBSA==:17 a=MKtGQD3n3ToA:10 a=1oJP67jkp3AA:10
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=c8vfPlyRl1mTKFn8zNL0:22
- a=yT6sIdzOf0r-iBnXWO0s:22 a=SUtkaYZUAAAA:8 a=QQ34bhxabdRqwzuWEm0A:9
- a=h1_--Z1uHpqHRtDfDhuu:22
-X-Proofpoint-GUID: L2kamN0MZBwqpoilUajajcsR7w8RAGfc
-X-Proofpoint-ORIG-GUID: L2kamN0MZBwqpoilUajajcsR7w8RAGfc
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA2MCBTYWx0ZWRfX689007AVJgQQ
- /2eT96DibGLCcA+F5wCbI/bCmjHKUkM53djIJILgtn3YfmgxXIaLmaWZxbqD1nhzsTcJVBAP6nt
- IsrInda+Ttd0w0q5GFq74SZIkPYwDznl0AQFeYaUmMFGTlCK2MeP4uuGibZxELSv3P7Z3QShpPi
- T2WvHsO4gTQynM9Fq3dk0uhwYODb5IAojU9JacyT4grvGaJIRH6LUNhaaF/dWNCO8zxMfEwl1ZN
- lJB5Bgy63B7KGwXpndFe2BLF0bYd7sgdL3YjurZk5uRjCYuNIGMCwSTArnzFcEmf+MYAdl8Lc4e
- eGactd+/CjWmCgiDNmJJ+5beF9qxQtrdWLZqoUsdnoVYESNXAgPbi3o2fZUEw0=
-X-JNJ: AAAAAAABqMr5tPg0iUCP4gCf8vddbMS4AXGsaEzpFqSljatZtbU1UPWL5vTYkPwZ9eG61D
- dkJvJuBCgLKUb/6OYz132LTdrXaCfTCgLGjkrPxeLSn3hDCdMyKeT5QkD6wlYt6j3bLSn6
- qXfXNSXzTWmPBM9WL1OZEWY2Bg3+H2PJXRzN2CXAaT9mCwhkmTWg3B7I5HX9DpNsg14DYL
- IJxeI1Dl/aVy0Gx8Od5rdjJzH2soACAIiJPYwaquYfDpyXEjt2Z3/RL6hFKaLtsvCE8Q5O
- 8xgN5iW1qJifdA8n/Dw0HDYWnSUPbSC/tII3FlkV2HneuAfQz1r5zud3Sr5RA0kEwmNFx1
- JEGjgvE2mjU9DhD1xMmiUF5121rrF+2wfqRQg8lokKsDpBPLn5d83If6ozvDIBF4Le5Vfx
- HzkFg+ufh+J3rVp528xYe5sus3J7DQvOc16xy3fKK7aEqIxzTUbRy+ZweSRFcj0BKU4HWi
- gltJspzkq3ojBImweslig7HTPI+Unxsi3cWz4U405kQWaXGRYS8HGyf2ozPC5B/f8V3aHQ
- noUUKYDpVopgTJpo3YLIbo2FvRjYcpmBHty0DZzJSfH1xcRd6oqbfqIkkB4cleNSO2hfqL
- Rxe+hQXCKknDJnSMAj7PcW9s0dzzgEOFlyuZZIKczM9jSVGM2qCnsO7p/foGiDixMFOVsg
- 8TxSVu1JcGiJh8TTXdX/PV2aqykjUtAj8rRy6cbfVEjFcWlewvwnYNEL+3IrFKknKmf+WX
- 7sIiBYYlxKrIf742eDm1GYvoTaEsBLVqeD79tRFbjKrID4SigY5a0S664yIjeJoc+gyLSb
- krl3YwJ2Vfzkr1KXx3jesHmmg3IlSYDPi4ymehQRIj1uMDAAdm+Yr+6shMeycaSFo7vneW
- RNCG2chopmCO3OTcnBOlDZ8bCjH/25q0YndXXHcSQxy8y3GL78oD+WIW8cIJg/LTxBEr3z
- ysAjm9jlozVVkrAUrXeeIitCLcYdINpNuvEzW0l3SorzLQD/iq1xmwELPRR2UpIxwFd6HK
- tUT+i2wr3QPqaw+tPC9AdhjEDjMrxoWwwhYRuPftzkUsua7hJ9V0PfD8rRjePnfp/35cf5
- W92RS6BNS/qP0iG0VYfeuiTuUwvGxlvm06VrRQDFZegss8nv3gDMBt0f2KueEJG2pkBgAU
- lDnangbCfCvLlc0IKzmIfCtB2FUOPanz774EZalzD6zRa1gm6VWIiQ1bgfL86+8A==
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Some ELAN touchscreens (ELAN2514 on HP OmniBook X Flip 14, 04F3:4428,
-and the sibling 04F3:442A) raise their level IRQ before report data
-is ready. The subsequent I2C read clocks out 0xff filler bytes and
-the actual report starts at a non-zero offset. The first length word
-can read as 0xffff with multiple filler bytes or as a shifted value
-such as 0x1bff with a single 0xff byte, so the whole transfer is
-dropped. The generic ELAN BOGUS_IRQ handling then treats it as an
-empty IRQ, which leaves pen/touch reports severely throttled.
+On Wednesday, December 30th, 2026 at 5:14 PM, Erik Inkinen <erik.inkinen@er=
+ikinkinen.fi> wrote:
 
-Add I2C_HID_QUIRK_SALVAGE_MISALIGNED: when the initial length is
-invalid and starts with 0xff, scan offsets inside the leading 0xff run
-for a report whose ID exists and whose length matches the input report
-descriptor (i2c_hid_get_report_length()), then move it down so the
-normal handling can proceed. Accept a zero-length length field as a
-misaligned reset completion sentinel. Leave the original length intact
-when no valid report is found so the BOGUS_IRQ warning and incomplete
-report error paths still run. Candidates whose length does not fit in
-the remaining transfer are ignored. Add quirk entries for 04F3:4428 and
-04F3:442A combining NO_WAKEUP_AFTER_RESET and BOGUS_IRQ with the new
-flag, placed after the generic ELAN entry so the product-specific
-entries take precedence.
+> Dear Roman,
+>=20
+> Thank you for reviewing the series. I included the Devicetree
+> maintainers and mailing list in Cc. Could you please clarify which
+> recipients you would expect in To for the binding patch?
 
-Tested on an HP OmniBook X Flip 14-fm0 (board 8D9F) with ELAN2514
-touchscreen/pen.
+The binding patch has only Lee in the To list, but there are also YAML
+schema maintainer and general devicetree maintainers. Please consider
+using scripts/get_maintainer.pl or b4.
 
-Signed-off-by: Nitya Naman <me@ciderboi.xyz>
----
- drivers/hid/i2c-hid/i2c-hid-core.c | 80 ++++++++++++++++++++++++++++++
- 1 file changed, 80 insertions(+)
+> > Are you sure the chip is physically present on the board?
+>=20
+> Yes. On the Volla Phone, register 0x00 at I2C address 0x34 returned
+> 0xe6 on five consecutive reads. The upper nibble identifies the MT6370.
+> I verified that flash channel 1 drives the rear LED on both phones.
+> On the Volla Phone X, I also tried all four indicator outputs. None
+> produced any visible light.
+>=20
+> I should have been clearer about "downstream". I reproduced the probe
+> failure on both phones and tested the same driver change as patch 2/2
+> on both. The kernels were based on v7.4-rc7 for the Volla Phone and
+> next-20261218 for the Volla Phone X, with out-of-tree board support.
 
-diff --git a/drivers/hid/i2c-hid/i2c-hid-core.c b/drivers/hid/i2c-hid/i2c-hid-core.c
-index bf54c61..2242166 100644
---- a/drivers/hid/i2c-hid/i2c-hid-core.c
-+++ b/drivers/hid/i2c-hid/i2c-hid-core.c
-@@ -52,6 +52,7 @@
- #define I2C_HID_QUIRK_NO_SLEEP_ON_SUSPEND	BIT(5)
- #define I2C_HID_QUIRK_DELAY_WAKEUP_AFTER_RESUME BIT(6)
- #define I2C_HID_QUIRK_RE_POWER_ON		BIT(7)
-+#define I2C_HID_QUIRK_SALVAGE_MISALIGNED	BIT(8)
- 
- /* Command opcodes */
- #define I2C_HID_OPCODE_RESET			0x01
-@@ -153,6 +154,22 @@ static const struct i2c_hid_quirks {
- 	{ USB_VENDOR_ID_ELAN, HID_ANY_ID,
- 		 I2C_HID_QUIRK_NO_WAKEUP_AFTER_RESET |
- 		 I2C_HID_QUIRK_BOGUS_IRQ },
-+	/*
-+	 * ELAN2514 touchscreen / MPP pen digitizer on HP OmniBook X Flip 14
-+	 * (04F3:4428) and sibling 04F3:442A: the device raises its level IRQ
-+	 * before report data is ready, so the read clocks out 0xff filler
-+	 * with the real report starting at a non-zero offset. Salvage those
-+	 * reports instead of dropping them. These must follow the generic
-+	 * ELAN entry above so the more specific entries take precedence.
-+	 */
-+	{ USB_VENDOR_ID_ELAN, 0x4428,
-+		 I2C_HID_QUIRK_NO_WAKEUP_AFTER_RESET |
-+		 I2C_HID_QUIRK_BOGUS_IRQ |
-+		 I2C_HID_QUIRK_SALVAGE_MISALIGNED },
-+	{ USB_VENDOR_ID_ELAN, 0x442A,
-+		 I2C_HID_QUIRK_NO_WAKEUP_AFTER_RESET |
-+		 I2C_HID_QUIRK_BOGUS_IRQ |
-+		 I2C_HID_QUIRK_SALVAGE_MISALIGNED },
- 	{ I2C_VENDOR_ID_GOODIX, I2C_DEVICE_ID_GOODIX_0D42,
- 		 I2C_HID_QUIRK_DELAY_WAKEUP_AFTER_RESUME },
- 	{ I2C_VENDOR_ID_BLTP, I2C_PRODUCT_ID_BLTP7853,
-@@ -529,6 +546,28 @@ static int i2c_hid_finish_hwreset(struct i2c_hid *ihid)
- 	return ret;
- }
- 
-+static int i2c_hid_get_report_length(struct hid_report *report);
-+
-+static bool i2c_hid_input_report_valid(struct i2c_hid *ihid, const u8 *buf,
-+				       u16 len)
-+{
-+	struct hid_report_enum *renum = &ihid->hid->report_enum[HID_INPUT_REPORT];
-+	struct hid_report *report;
-+	u8 report_id = 0;
-+
-+	if (len < sizeof(__le16) + renum->numbered)
-+		return false;
-+
-+	if (renum->numbered)
-+		report_id = buf[sizeof(__le16)];
-+
-+	report = renum->report_id_hash[report_id];
-+	if (!report)
-+		return false;
-+
-+	return len == i2c_hid_get_report_length(report);
-+}
-+
- static void i2c_hid_get_input(struct i2c_hid *ihid)
- {
- 	u16 size = le16_to_cpu(ihid->hdesc.wMaxInputLength);
-@@ -550,6 +589,47 @@ static void i2c_hid_get_input(struct i2c_hid *ihid)
- 
- 	/* Receiving buffer is properly aligned */
- 	ret_size = le16_to_cpup((__le16 *)ihid->inbuf);
-+
-+	/*
-+	 * Some devices raise the interrupt before report data is ready.
-+	 * The bus read then clocks out 0xff filler bytes (possibly just one)
-+	 * and the actual report can start at a non-zero offset within the
-+	 * same transfer. Find a valid input report after a run of leading
-+	 * 0xff bytes and move it to the start of the buffer. Keep the
-+	 * original length on failure so the BOGUS_IRQ and incomplete-report
-+	 * handling below still runs.
-+	 */
-+	if ((ihid->quirks & I2C_HID_QUIRK_SALVAGE_MISALIGNED) &&
-+	    ihid->inbuf[0] == 0xff &&
-+	    !(ret_size <= size &&
-+	      i2c_hid_input_report_valid(ihid, ihid->inbuf, ret_size))) {
-+		u16 off;
-+
-+		for (off = 1; off + sizeof(__le16) <= size; off++) {
-+			u16 len;
-+
-+			/* Filler bytes must all be 0xff */
-+			if (ihid->inbuf[off - 1] != 0xff)
-+				break;
-+
-+			len = get_unaligned_le16(ihid->inbuf + off);
-+			if (!len) {
-+				/* Misaligned reset completion sentinel */
-+				ret_size = 0;
-+				break;
-+			}
-+			if (len > size - off)
-+				continue;
-+			if (!i2c_hid_input_report_valid(ihid,
-+							ihid->inbuf + off, len))
-+				continue;
-+
-+			memmove(ihid->inbuf, ihid->inbuf + off, len);
-+			ret_size = len;
-+			break;
-+		}
-+	}
-+
- 	if (!ret_size) {
- 		/* host or device initiated RESET completed */
- 		if (test_and_clear_bit(I2C_HID_RESET_PENDING, &ihid->flags))
--- 
-2.56.1
+Makes sense. That's usually called 'staging tree', while 'downstream'
+in the phone context is vendor kernel.
 
+> I tested the standalone series in User-Mode Linux (UML) with a
+> simulated I2C adapter. I had no board with indicator LEDs fitted.
+>=20
+> > Perhaps, add mt6370.dtsi like most PMICs do, include it in your board,
+> > [...]
+>=20
+> I agree that a separate check for each unused function would not scale.
+> I tried adding an indicator node with status =3D "disabled" and no LED
+> children to both board DTBs. That cleared the missing-indicator error
+> with the existing binding.
+>=20
+> In UML with CONFIG_SYSFS=3Dy, the unmodified MFD core skipped the
+> disabled indicator and the flash driver bound successfully.
+>=20
+> I did find one exception. With CONFIG_SYSFS=3Dn, CONFIG_OF_KOBJ is also
+> off, so the kernel drops disabled nodes when unflattening the tree.
+> In that configuration the MFD core registered the indicator device
+> and the RGB driver failed to probe, just as when the node was absent.
+>
+> Both phones use CONFIG_SYSFS=3Dy, so a shared mt6370.dtsi with the
+> indicator disabled by default looks sufficient for these boards.
+>=20
+> Would the MFD and Devicetree maintainers prefer the shared .dtsi
+> approach, leaving the CONFIG_OF_KOBJ=3Dn case to be addressed separately?
+
+I belive this affects every MFD_CELL_OF then. If I understand correctly,
+the indicator driver failure shouldn't prevent other parts of PMIC
+working? In any case, hiding the issue in mt6370 doesn't look correct.
+
+I'll leave the final call to the MFD and DT maintainers though.
+
+Best regards,
+Roman
