@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798639470;
-	b=wOfxlbORW2Has7iKxKc9JgguitoWXQZkzIbIJracTMWCTi6v71fIxVfnbuPLCZNRaQXA
-	 kdN+F4HueVvkR+BYtmxhGlnJ4vAvuxivWasfjuB2U3WNO/D8Eal/v1zHqTA4bJBr3jFBW
-	 ULkG4D/vfCmpVj040DEfLktgOwOlNel4C/kk+DJUM8IQkUGdBKZMwypOS9La3sk+t6Xr1
-	 6gTJRtWixq5IZb42uBxMYammpCozvUuk7NlJAJ/qMojkVE4NRCN4CEcTZcsOdYhhLx9xR
-	 M3JDwOtbHIAZwDu3tf8JpA7ABElh8C38KkZJmGkTqnua4k1P7Ss1sB1Ab5qmE1dBytg==
+	t=1798639474;
+	b=Cvi5mhgoYxQvUkj6rgR7+f60EiMuQujKuXqWuc8EODQDprmKWH9taFr1DyyqS0/pIU74
+	 gGKRWl+IhODIi1mrcOXoWhVEZZ8j9OeIz59ik3MlgJW7v8TGzUzHFqxJvbeEf61mAg+9n
+	 1L7YTz2fvJYE8jyWVglmLNw7/XMoh7UJvEOtH4VpSnK9UdIw9hCq7oHTciEsOC6Ythyz6
+	 26SrM+i7jREVNVdc0Sa/J6PmEtQLc3wVPazfqcE9WPiU77YwUy86vo8K6e9AE/KzXpNkz
+	 2DV5q90GMtgd3JGthKAJvJf5a5EYp30Rthw8bBQILL/jYCCDQXrqoOgDPxcykEfg0OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798639470;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798639474;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=vJJRBBtDoYz3TGtepudMyg2l9hMYEE0EAGZKt+w6Nko=;
-	b=CuHt0Qpsj588yKyLhhLaStCRoePZVe730kFq5RmHUSJpLHbQhRVHemM6ooymI194slYv
-	 X3cHQFbyI2Ufk8dUY/5xMkjl6pj55jcgjSTmn10Dw4O0tm9YzFRiPX4LQXthr4a6QFI83
-	 bsva97ufHB6caSjAQXD33quG3CgOSkM5MNx6wkDdIhw4N+PvTyMj/X8GhqWLz3AKNGZgG
-	 zMXXOlrkyOq48XjSjjb1VRQIme0FGkPK7kXW+kUfIx5Lm5O+sxT+LS52exSJ9a9M8Pkbx
-	 azozzt/agGSZlluKY8P6ZpTnDSX+c93WpAFeSf+UZQpvMsjgk4v61Jw9CBBfk3dFEDA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=d9W2pHwcaIWXp3Pc2Ab55z5x5ePPR+B6WNcwThOdYFA=;
+	b=OgJTF/C3ZfZmWvrRP7mxHt1Kvdat4UXNsL2Qb1T1A/uNpQGSwnG4HDcsw9whhQ3wbB6v
+	 CIKL/2R5F7wMvPrdgpE6j0KjTB4hdkleCBlNAuqR2e6UhbwbDMobc4sFRgIjhzS5njTGN
+	 JUViy2bhg5l4tImHP+J/FhUa2ykiLU2M0vt7D4D77s/OqffrE5FMN0Ai0TCFwBYQdh4SN
+	 C5I2RhoIkVnWNfkVx0HXdZCvw893b7qykX5ckkiqPQu6lyho9/8Ny1TmGlfh+sFkQVNa1
+	 tbkrk4hB4IN8vPz1MBtswwm9X95eQkQzR03b8AZuP2ntn9Tun/L1Kdx5yq02/Nv8DTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zjvag8Ku;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GJUAD6d5;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEE0C606A685
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 14:04:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEE0C606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA1C2606A696
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 14:04:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA1C2606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zjvag8Ku
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so42702975e9.3
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:04:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GJUAD6d5
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ef5f92842eso5227206f8f.3
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:04:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798639468; x=1799244268; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vJJRBBtDoYz3TGtepudMyg2l9hMYEE0EAGZKt+w6Nko=;
-        b=Zjvag8KuczIo3NxdxpMlcNEFRsy/sFhPwT0bll8rLddTglpD1kSo452ZcKyjnAgZyt
-         00le/dCaTDBkMZQrnQOfmuIYZvBr4OtgM0oAssCrtRaEa01wzgmsldrOP31AvbcMm34s
-         O2GN0d7rfIXqj9AS9MmUYfGufvUzijjIh0m6tVVYVvieEyP2ZceHACYqq91fp9FZ0oAA
-         rV7EzOZsMRtHBzSEtPwgravkTPYt1Izcd3CpEJTAaVVZsagrDgtlE6EOZsB5IbeFpGVJ
-         CjPLu70Xp3SxRP6F4fUp3HPTcjY7PEJh0/oIsRZDl04kCWEf1gP2EYlWgQZExVpmwJTQ
-         FaKQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798639468; x=1799244268;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798639472; x=1799244272; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vJJRBBtDoYz3TGtepudMyg2l9hMYEE0EAGZKt+w6Nko=;
-        b=Z8UGVg4+XdjI6GL0oFLqSzzfE7Qo3fuP/YfnvXKlq+7Cb4XCuV99fipeSn9qDGWPkD
-         KIzkLVbpOIClDna5DRirR03WO0vhFvxbxFVoptXkjq1VRwufV0wRmrdQXBHWdoQKHp1n
-         YkFy0oYcjycZhKSsLyXrqwBLSiK5epdafHwM6wMj6s95ilHc5BMoQRdCTXLMlcjVKLWj
-         8qyHQeUzAGAnznjPlq/WJA1x3qdG6a4ekWNoFd9rPUpJ09d4PxBBB8eqxSm6+hr2GjAv
-         WUr3HY/xbMaDZGKL+ftARo8F2SDz7BLtdO1EpSDF/7tz9TWDnxdcCzBjmcip5tN2r35x
-         aLbw==
-X-Forwarded-Encrypted: i=1; AL+hErFt/D0g3HeO94uUkC8F8lLpBTr5VLv+szoSRRUhY/k8oqe16yvxkg/hQBtpT5SWDwehcCsghQ6dOkkjdmE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFc60PbFFrcm12rozaJuz9UQl1e6reJCo8ej4ZhcT99geUWfE4q
-	lkdPpDP6iT/s3sAHrHt3Vrw3GHSs9t6HBsVCGXU2Z1DInp4YdXlziIND
-X-Gm-Gg: AZFdTZeEFKJuyH8y+1RPkcHORA+WRdVoBh6+/oz9VTmRuwE0LU3aaOQFOQGn7yAIYQO
-	FuS+wM75gv2F7AlfKk7JlAkA65mhNuo5r8P3tINlBkewucdtZm8FyGiVN8sFJMDAOcvmWcugbcC
-	1OUQzcRyR6Zy4IQ8TBjS/ik47QVrRFh8Ld1+DgfVkSZajPLJ8Cr6cGNTDkoYkQ4+kguyWE7FDys
-	bIIzDOH8uQSBJrWXeQ01LkQGTRTDTR857eODz/UZBNHdcXrN4xiClUOetArpuVHjecXq7ejRKJq
-	Ho3C0QvLglKdBK5n6gkcfWkw6yWkJhDk9sj+8WMQxEVH6rO6eCITpizMIo4HJ5Oz8neRwdZ6IQT
-	YmoANT9GqBvXCmU+OMwuwDTT7f5A9njVv9UfiS4ChUdlFC5S+p/NxpE/hl+cBXslaf22Ymsjm9Y
-	2GVYLBder2UZ9XA863Z0vVCS0FA3qX+umwSm82D9Y5ARsVwgr4ZfLRSnRvwOkhRLQXd1VvVtoT4
-	FlJrxM68f5qEFLHWDz639ZoYuoPOVBIyvZ9FQAgxk+Z7gITETZi7xhLs/R2hKU2L2DxP7nQagX5
-	EvLR3uclh0LXlWFj/Scd+yLCRZ+UWg/Ukih3aeiSCw==
-X-Received: by 2002:a05:600c:1d97:b0:4bd:ae52:3308 with SMTP id 5b1f17b1804b1-4bdcf8d69edmr408194755e9.20.1798639468070;
-        Wed, 30 Dec 2026 06:04:28 -0800 (PST)
+        bh=d9W2pHwcaIWXp3Pc2Ab55z5x5ePPR+B6WNcwThOdYFA=;
+        b=GJUAD6d5d4hJJhg+LCugEjCRHLV6eJnb/8FympYGifSFrk0o4hDF7ZJa7kPNzkK/me
+         DRC4rI5Dc0IOQhoGhbAgC2AF43p/9WlLwjzvFbfF+ynZwtldpTRZYSK9Sqj2mu/oAdIi
+         45f74oP5H7p+L4j2GrZa2LYuamlAjXLcZhGrH7YfNuZGtxK02RSsmnPEkzh/SmCblGbV
+         iOgo7JeseIZdJDn2QhWm85PM+nmz7evit/47t/8Ds4Hwvb2svdI3TY0qA7m7B0cMRYZV
+         ZHTnFga6yAsLNYvg+5IujYnnhBFahp5/Q2MRT6DldUUXg0gRsrybzyPUkro3GNyqG0TQ
+         fgvA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798639472; x=1799244272;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=d9W2pHwcaIWXp3Pc2Ab55z5x5ePPR+B6WNcwThOdYFA=;
+        b=w5eg0l0MTtre8wwPbFHFl6OOvJ2zUEVDUl5wZnt/IfNyoluYNPnpMIYBwyHfZUPzcr
+         3hx+TADB+guPjzVm7XqdbYadmktjePNauXw01s9J3FPpNttFdVyju1oE7aHp3uKW9eyu
+         w6IOCdWHtOIr7IvvDyQq/SFDa59UEaCDi/DjvBiF9Khgu9aiepwgFklWJ0cIR+KDvXbs
+         jDXqw6iOOx78Er7i4XRIxt9GIdQcOGmkkmfl9+tUGlG03bQDT8gmE6HVhjv+uam05M6z
+         eaQFuNVc9rzNhz+qvbbU9VmtgqzjEqHWLwa4eoEt47Uy/T/EfVXZVhgGW4JdJ52O+lV8
+         7LKA==
+X-Forwarded-Encrypted: i=1; AL+hErFoeSnJAJM+hvXvm5qL41rVkWnulLExAU9HMJypdxiv5TcYW5tRE5PgynFspliZdCNkcK4+/hGI4jpHkVw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHKSzUb+oc+3iXfL05PEMsbuRqKk/SaOb+noplRMHTnfiNs2TQr
+	S2fdlpxlzALg/M6ZYrNu1Y4w/SiFvOWEySw0VxOymoHxcYPwqNrqggdv
+X-Gm-Gg: AZFdTZfhgkYUE7lxBCs4PvRK7w0KCaOonE6nGf9DZVWGK8r3UWcka7TzjvzvM9ty+Yz
+	q5FTYjBnB/A8eKwJ5iJrUNmNBVK8IrxsoI1X9UJ2Egq1lpJ6SyoU4byKXiKJLRC+nlIdb/IjEOZ
+	G5WULomtPcmoc9QGrw6WSrpjQ9EjFQ4SilQXhzd6ZPxdRLDJSb692+sUjP59vvTTYl1eoGnFBZu
+	5aNMjyhmbnW4+P7XyI2ZxIFDDyMJbewyykYWXUyYexY3aSGKF5CjfusNhYq4XlGPKsAFRL838nb
+	y45H0aBWsW+mJPf+r8ZVX0Dvg14VgwYcUqPar2Qm8vdRJo4L4Q1/NLghwVavsTjy26V4MMJs740
+	X2zNE5GRJWLQ5AFHaXKGHnvkBwiw21JVsXlKWdSm+6/b8GccE7G/xJVPB4XBcb9Wuq2WQZVU/7V
+	kjVHAnDTTGeUWDDZp7IU1FMK72nLDE+f00+why13z7eb9nszI79lvWqOfHOekS1FArb7TVVil/x
+	VFkQO+qoHwY/Mdbcd3Gtlia1BEATOEee9pvLgt3NQwYj/i08moRv3XoSio7qKT53XsHl9K0cpGG
+	VP2zZXOmxzrFL/TcM6lAkaMmJHCunDq/jpgU10OcRA==
+X-Received: by 2002:a05:600c:a47:b0:4bc:3a74:5ccf with SMTP id 5b1f17b1804b1-4bdcf8a1f4cmr428461395e9.17.1798639471971;
+        Wed, 30 Dec 2026 06:04:31 -0800 (PST)
 Received: from pipa ([109.166.136.56])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4aee05fsm598063475e9.4.2026.12.30.06.04.26
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4aee05fsm598063475e9.4.2026.12.30.06.04.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 06:04:27 -0800 (PST)
+        Wed, 30 Dec 2026 06:04:31 -0800 (PST)
 From: Illia Novikov <illania22@gmail.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Rob Herring <robh@kernel.org>,
@@ -92,10 +93,12 @@ Cc: Abel Vesa <abelvesa@kernel.org>,
 	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Illia Novikov <illania22@gmail.com>
-Subject: [PATCH 0/3] media: ov13b10: Add DT support and enable on Xiaomi Pad 6
-Date: Wed, 30 Dec 2026 14:04:04 +0000
-Message-ID: <20261230140407.72041-1-illania22@gmail.com>
+Subject: [PATCH 2/3] media: i2c: ov13b10: add OF match support
+Date: Wed, 30 Dec 2026 14:04:06 +0000
+Message-ID: <20261230140407.72041-3-illania22@gmail.com>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261230140407.72041-1-illania22@gmail.com>
+References: <20261230140407.72041-1-illania22@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,23 +110,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series adds DT bindings and OF match support for the OmniVision
-OV13B10 sensor and enables it on the Xiaomi Pad 6 (sm8250-xiaomi-pipa).
+Add an OF match table to allow probing the OV13B10 sensor driver
 
-Based on earlier downstream pipa DTS work by Armandas Kvietkus (rmux).
-Tested on Xiaomi Pad 6.
+Signed-off-by: Illia Novikov <illania22@gmail.com>
+---
+ drivers/media/i2c/ov13b10.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Illia Novikov (3):
-  media: dt-bindings: Add OmniVision OV13B10 sensor
-  media: i2c: ov13b10: add OF match support
-  arm64: dts: qcom: sm8250-xiaomi-pipa: add ov13b10 camera node
-
- .../bindings/media/i2c/ovti,ov13b10.yaml      | 125 ++++++++++++++++++
- .../boot/dts/qcom/sm8250-xiaomi-pipa.dts      |  86 +++++++++++-
- drivers/media/i2c/ov13b10.c                   |   9 ++
- 3 files changed, 219 insertions(+), 1 deletion(-)
- create mode 100644 Documentation/devicetree/bindings/media/i2c/ovti,ov13b10.yaml
-
+diff --git a/drivers/media/i2c/ov13b10.c b/drivers/media/i2c/ov13b10.c
+index 4910f0f77..d80dc965d 100644
+--- a/drivers/media/i2c/ov13b10.c
++++ b/drivers/media/i2c/ov13b10.c
+@@ -1706,11 +1706,20 @@ static const struct acpi_device_id ov13b10_acpi_ids[] = {
+ MODULE_DEVICE_TABLE(acpi, ov13b10_acpi_ids);
+ #endif
+ 
++#ifdef CONFIG_OF
++static const struct of_device_id ov13b10_of_match[] = {
++	{ .compatible  = "ovti,ov13b10" },
++	{ /* sentinel */}
++};
++MODULE_DEVICE_TABLE(of, ov13b10_of_match);
++#endif
++
+ static struct i2c_driver ov13b10_i2c_driver = {
+ 	.driver = {
+ 		.name = "ov13b10",
+ 		.pm = pm_ptr(&ov13b10_pm_ops),
+ 		.acpi_match_table = ACPI_PTR(ov13b10_acpi_ids),
++		.of_match_table = of_match_ptr(ov13b10_of_match),
+ 	},
+ 	.probe = ov13b10_probe,
+ 	.remove = ov13b10_remove,
 -- 
 2.98.0
 
