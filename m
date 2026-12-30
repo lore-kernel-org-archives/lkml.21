@@ -1,97 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798612121;
-	b=ZB7JQqs/8H8sUsaHjirfPQ2iW5lXyRrrR6qVarOixJgtC9+RkQaDNk2leu/V39kPGgUi
-	 /KmFOXxV+OdZb1eQQf50A935UnySKVy58GaRlSXw7naQSfoeXetmi4Yxm67ZGvDHjo1dw
-	 SAhHvtlVD/Mvw0QUfjOC+jhjaCtKXdtsq7HOT+iH/MPhl3sbxzvi5OrG1X07rDcGPj5EY
-	 UglMPYPr9hvrHAoSB3N+1tlOo7kLKSubSqKcb712Hm1NbCB3ZPWFh1zATOXRRZklQ/J8Z
-	 PgyxDrXNhtbkOJASZ2sJEtY0tiP87aB2sdH1kznaN9b2t6mCldalDrP4VwC+cGUL+5Q==
+	t=1798612332;
+	b=3+g9l7XaLsXgQ7tEMloyRSnUAyMb+eSpUNa3n4S+ha27u1avMdJqHIMGmdIJ+Ogss+S4
+	 KwmijspDMasU8M5vaQkZ9t3bfJfCqOayqnS8xjOqTtxWltC6+MmpPs8O+lXFCv7ZC6gXH
+	 r8+p3lqlp3JQTVHKdirKK9jWR4IqFT9NUceFQO+BfWx1jmm0xOI2VJa2ugs1HMtTZXUhP
+	 A1urT4JLUxtHSrIhyPZZdayKAXJJc+oyoEsOnlimL/nXGGXfDxVsDnSMjGN0DU1G356bm
+	 R3A8Zt0cShWfRgbsLsojipdTfUV38rDo9LDlKNBxOydZJfov7WPgnc0wlzSCwVZtB7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798612121;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=g3coiQqBFYIrOMw1AasdT3MiJ8nWiKgh4uuUdeDh1HM=;
-	b=pS1/JQ6YQ1CT8d10X279XTTrayTBz+AGlk4Yhyn2zw0Q8k2iD+8giu87bNab0LqppVvo
-	 r/odQW2XNVihMrRqjeAcKkEKhzbGXnWGiemkI3XLA7rkryEs6QiAPE6UA5Y0JAZQFbIVR
-	 GrSWh2YgD4P0TDvwICwn8Z5Pv8ENqhixBSv1WE1Vop7dx6KWyETCUNzyu61Hk0oe4aYZK
-	 GMsru25Z+uZ2gc+w2zYtUXldv4nzip3LpR3USJQFjSlV30JPDP2cEuRifGd45qT9HYzvZ
-	 HTNsIqvwfhKby7GZtQ/F0PzcW10Vit3lyTPSziUvS9yV9Uwvbluo8yOo5GHyV1j5qAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798612332;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:References:From:Content-Language:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=FSbSB4sFfcHqT/r8qHBLzVztUcTtcvwhqAJZwMHJo+o=;
+	b=Fp+MXrVokFSwldL0vZhunDc9e7lmWLpGl64AXqPG/fGAGgWXKGQYq0N+6od68vSqr4Lo
+	 RgaPKut74Bi65p5YXeKK4K7QOpePurnjR3wNSOs6gdU6dV8qtCfFqYvIcY2c2vO547NmL
+	 ZI/2O+BaVzUDNffWk0p1ZXsnAEigHuK2XXBK+mVnWnCFW9vpnEwIoFAdJgyabvlbH0+iR
+	 J563ODrqqSGnxNvvFNkZjwZex0DOMOf6TDkObJ95UTMvCuiIs67/8mNF4c6GU6/C7Sy1O
+	 aA42WDDCKylI/heTUn2OTkQcXUtETmCJRXqEB+gmFGdKPdgo1/Bi2KHJDW3+bIqiEsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oUr+6m6t;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A25D1606A682
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:28:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A25D1606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=OpJtlqjt;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CD9A2606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:32:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD9A2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oUr+6m6t
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so56339105e9.2
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 22:28:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798612119; x=1799216919; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=g3coiQqBFYIrOMw1AasdT3MiJ8nWiKgh4uuUdeDh1HM=;
-        b=oUr+6m6tjlsEb5Nw6WT3n1U9wvyLoN//oek9QZ8MhvT0xipXx9AYC05Qcd7JTCSR3Y
-         /4eFUACW2uyDB8cxhcE8fJCJyP1O9aHdqFmHUxdSQNQgE2KsbbII5LH4+FTmf+c3IV2y
-         BW9FJOAEW17w64g410AReyDBn4hfps9wQMgeLd8IKSGNo1pQi3Y9oD7lqYvph6QvxNYY
-         w0hEswAWHC6yTXj5Pmir1CSPHM6Y6F+qcy6xiv4ex6uOr/f36oqiEY6aZfzFTq05kpNv
-         +Xv9f3zK8t+1oK3zrjUhuRxyG4KoeR+7rnVTp8iOq/8vaOj3T0/FXgA0iW3as8DTfO51
-         QhvA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798612119; x=1799216919;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=g3coiQqBFYIrOMw1AasdT3MiJ8nWiKgh4uuUdeDh1HM=;
-        b=xXnswmoXsJ4CMeOgDMTBnu/JvU96/ZFlp+uBHXwdPedcw8DzfwHckpExVzgBFuXYDS
-         hlQf5G+6hjsS+Atv5vTjabE/fKCtk2r0Xzl+T3vS4EwJAvWPTG7jx2TUYfwD0eD4xQZq
-         5ri3cPXTlRGLeknhqh7leL77t2OWmxBmeVi04awJHjWzHWp09cXz1bZoDMIneCxCVost
-         pHiU0PF0HPdLuZL0YO33oYVHHeohJuVBz7l8EyAXrMf+gYVI2G3/DG13Y3PYYHUwOLvi
-         gLsvVgjNHZFE/hZ3wY1s/82Ovj3znhYApmyF6GN0Sx0nVx0M+RLVpoX9oizZ5uOR8NWA
-         7Afw==
-X-Forwarded-Encrypted: i=1; AL+hErHTkYS+9tUiuYyHciY1RLgv2jUnpl4Du7kxN8Vl71TUON23W3sMG4CloTPC0zCOp3ProTdjsam8wgSPOaQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFfDubWgKdQ7rfyTENbn+NF3frYhl5dom48cukPMlwvArS6OoI9
-	LW6TRLtzH0AtG45BsA04XXsZSJnv0DpcWv/PCWaoMoexa4ZROxpaOJZx
-X-Gm-Gg: AZFdTZdSIwZH0w3wpibdome3uM3NyVP7vD+ukan9pKf6MjFG9C8EJNIcDiH7AO5gsRS
-	8xchxnBAI2eFERhCPwDORDzs8eT8mN0KXLw6vl8d3+He3UFdpI7QD0iUAzj9mhaubagdoPEl1IO
-	LlGNAhH23Z5loXszPNAO6e/zIV3Yb5pFCaPolg2lMoSVIC4htd2AqzgamQjtcR9I4h2RZMMKG1G
-	gHFbXL8T0q2WVNugqBd4YT7+r+MkWItd7zQoDAr63QO3auL82sYuI8lJevz5IgGQ8zyxuCYj+k6
-	dA41XtJfmaY+9Hs51OQDGhCkzk4t6/9ssVYccZoNebQEOVdTbunPx+MFtFh4ejrP1qIWJKo/lgQ
-	OUHBFqFr45ufSmIKbeMr+Bims8HX64xlEFvKMFjJ1qXxSssiBgUJJdhzfLfBnKVLppinvPX3wyC
-	4N8lJWCxzbddYWjA16q901P0+1HU/OU7i2bkglnst9qYdu8KSYqVHvqE7ItzspV6Z22IA4z9f2n
-	H/1u6aDaWP4RKgcrMR4JzBnHHm1+cGYdZxUemOZki0IYv9XsriG2ORPm6by3v09lHN3PlzIbWCG
-	rgzzD+zssu0HqubmdxKfiE2ZpI8M8iibDbtxpDdMSxC4YZSFZjSHcQcQS2uFLQAXYdWdqZtQf8O
-	XeVRx5HsQXbJiVLis0MvDsl4y
-X-Received: by 2002:a05:600c:4e0b:b0:4bd:9a29:3cee with SMTP id 5b1f17b1804b1-4bdcf8f1f22mr387494255e9.34.1798612118845;
-        Tue, 29 Dec 2026 22:28:38 -0800 (PST)
-Received: from raspberrypi.tail8df3e9.ts.net ([5.195.128.145])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f134463fdesm46299367f8f.18.2026.12.29.22.28.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 22:28:38 -0800 (PST)
-From: Jizon S Arakka <asjizon@gmail.com>
-To: Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jizon S Arakka <asjizon@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] usb: gadget: f_midi: build the interface string table on the stack
-Date: Wed, 30 Dec 2026 10:28:29 +0400
-Message-Id: <20261230062829.46062-1-asjizon@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261222074619.175142-1-asjizon@gmail.com>
-References: <20261222074619.175142-1-asjizon@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=OpJtlqjt
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C7727143D;
+	Tue, 29 Dec 2026 22:32:06 -0800 (PST)
+Received: from [10.164.19.63] (unknown [10.164.19.63])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C27453F632;
+	Tue, 29 Dec 2026 22:32:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798612329; bh=mJp08mtYnc0T97yo1lE564brAC9ZfbAy2ICPz4aZjKs=;
+	h=Date:Subject:To:References:From:In-Reply-To:From;
+	b=OpJtlqjtuzUV/hk2aFNhL5RKx4k1I44iE5otA7F+zSZnENn0tNXoT3qGo7Ns0X2Sv
+	 uT2nX2yQhsoCd/0MjR2VMtisgSV8YwaJ+j5PS4+8MOxNWzeiIu3aO35teknm6nl7qK
+	 2HCmQ7JLgT5oG3KjW+GPR8mfRJuMkd0x7wv8Ddyo=
+Message-ID: <1ad40d99-e616-4a7c-bfa7-7ba9d91092b7@arm.com>
+Date: Wed, 30 Dec 2026 12:02:04 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,130 +53,206 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/page_alloc: inline free_tail_page_prepare()
+To: zzallirog@gmail.com, Vlastimil Babka <vbabka@kernel.org>,
+ Johannes Weiner <hannes@cmpxchg.org>, Suren Baghdasaryan
+ <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
+ Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org
+References: <20261229-tail-page-v1-1-bf2edd86f0dc@gmail.com>
+From: Dev Jain <dev.jain@arm.com>
+Content-Language: en-US
+In-Reply-To: <20261229-tail-page-v1-1-bf2edd86f0dc@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-f_midi_bind() stores the per-instance configfs interface_string into the
-file-global midi_string_defs[] table and passes that table to
-usb_gstrings_attach(), which copies the string pointer into the gadget's
-cdev->gstrings. The pointer is left in the global table after the instance
-is gone, and the global table is shared by every f_midi function.
 
-Two problems follow.
 
-1. Stale pointer. When a MIDI function with an interface_string is removed
-   (or the string is changed) and another MIDI function without one binds
-   later, the second function gets the stale pointer to the freed string.
-   The host reads it with the interface string descriptor:
+On 29/12/26 8:42 pm, Ivan Bush via B4 Relay wrote:
+> From: Ivan Bush <zzallirog@gmail.com>
+> 
+> Freeing a compound page calls free_tail_page_prepare() for every tail
+> page, which is 511 times for a 2 MB folio. The function has one call
+> site, in __free_pages_prepare(), but that one is inlined into four
+> callers, and gcc 16.2 keeps free_tail_page_prepare() out of line. For
+> all tail pages but the first three it only runs a few instructions,
+> with page checks enabled (init_on_alloc=1 does that) and without them.
+> 
+> With Safe RET, the SRSO mitigation of AMD Zen 1 to Zen 4, every return
+> is mispredicted by design, so the loop spends most of its time on
+> these returns.
+> 
+> Mark the function __always_inline, like __free_pages_prepare() which
+> contains the loop.
+> 
+> MADV_DONTNEED on faulted anonymous memory in a guest on Zen 4 with Safe
+> RET, CPU cycles per folio, median of 12 boots per kernel. The change is
+> the median over pairs of boots, with its 95% confidence interval:
+> 
+>                            before    after    change
+>   2 MB,  init_on_alloc=1    21440    11654    -45%  [-48, -44]
+>   2 MB,  init_on_alloc=0    15968    10441    -36%  [-44, -34]
+>   64 KB, init_on_alloc=1     1804     1492    -18%  [-19, -16]
+>   64 KB, init_on_alloc=0     1607     1433    -11%  [-17,  -7]
+> 
+> There are 511 fewer branch misses per 2 MB folio. A whole cycle of
+> fault, clear and free gets about 4% cheaper with init_on_alloc=1 and
+> stays within the noise without it. With spec_rstack_overflow=off the
+> difference between the builds is within the noise.
+> 
+> The kernel text grows by 1.6 KB.
+> 
+> Signed-off-by: Ivan Bush <zzallirog@gmail.com>
+> ---
 
-     BUG: KASAN: slab-use-after-free in strlen+0xa0/0xa4
-     Read of size 1 at addr ffff000001921e80 by task swapper/1/0
-     Call trace:
-      strlen+0xa0/0xa4
-      usb_gadget_get_string+0xb4/0x2c4
-      composite_setup+0x46c/0x6b60
-      configfs_composite_setup+0xd0/0x11c
-      dummy_timer+0x13d0/0x2b68
+I could get approx 16% improvement on an arm64 machine with this patch,
+with init_on_alloc on. I did not see a regression with 4K folios. The
+kernel text increased approx by same amount you mention. So:
 
-2. Shared-table race. gadget_bind_driver() drops udc_lock before calling
-   the gadget driver's bind(), so two gadgets binding on separate UDCs run
-   f_midi_bind() concurrently. Both write the one global table before
-   usb_gstrings_attach() copies it, so a function can advertise the other
-   one's string: a function with no interface_string shows a custom string,
-   or a configured function shows the default.
+Tested-by: Dev Jain <dev.jain@arm.com>
 
-f_midi2 already avoids this by building the string table on the stack in
-its bind function. Do the same here: drop the file-global midi_string_defs,
-midi_stringtab and midi_strings, and build equivalent tables as automatic
-variables in f_midi_bind() from this instance's interface_string (or the
-"MIDI function" default). usb_gstrings_attach() copies them, so they do not
-need to outlive the call. No shared state is mutated, which closes both the
-stale pointer and the race.
 
-This supersedes the previous fix that set the global pointer on every bind;
-that closed the stale-pointer case but still mutated the shared table.
+Interestingly, with init_on_alloc on, I also get approx 6% improvement with
+the following change, without increasing kernel text (there is obvious
+improvement with !init_on_alloc, which I didn't check):
 
-This was found by code review with an AI assistant (Claude). Both symptoms
-were reproduced in a QEMU arm64 guest with dummy_hcd (CONFIG_KASAN,
-dummy_hcd.num=2): the KASAN splat above from the stale pointer, and the
-cross-function string mix-up from two gadgets binding at once. With this
-patch each function always shows its own string and KASAN stays quiet.
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index 2fef4092c913..8c8095807e9e 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -1096,10 +1096,6 @@ static int free_tail_page_prepare(struct page *head_page, struct page *page)
+ 	 */
+ 	BUILD_BUG_ON((unsigned long)LIST_POISON1 & 1);
 
-Fixes: 1c93738177d3 ("usb: gadget: f_midi: allow customizing the USB MIDI interface string through configfs")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jizon S Arakka <asjizon@gmail.com>
----
-v2:
- - Rebuild the string table on the stack instead of writing the global
-   midi_string_defs pointer, so concurrent binds on separate UDCs no longer
-   share a table (raised by an automated review of v1).
- - v1: https://lore.kernel.org/all/20261222074619.175142-1-asjizon@gmail.com/
- drivers/usb/gadget/function/f_midi.c | 37 +++++++++++-----------------
- 1 file changed, 15 insertions(+), 22 deletions(-)
+-	if (!is_check_pages_enabled()) {
+-		ret = 0;
+-		goto out;
+-	}
+ 	switch (page - head_page) {
+ 	case 1:
+ 		/* the first tail page: these may be in place of ->mapping */
+@@ -1377,8 +1373,15 @@ static __always_inline bool __free_pages_prepare(struct page *page,
+ 		for (i = 1; i < (1 << order); i++) {
+ 			struct page *tail_page = page + i;
 
-diff --git a/drivers/usb/gadget/function/f_midi.c b/drivers/usb/gadget/function/f_midi.c
-index 48cda3439..4dbb6f9c6 100644
---- a/drivers/usb/gadget/function/f_midi.c
-+++ b/drivers/usb/gadget/function/f_midi.c
-@@ -210,21 +210,6 @@ static struct usb_ms_endpoint_descriptor_16 ms_in_desc = {
- 
- #define STRING_FUNC_IDX			0
- 
--static struct usb_string midi_string_defs[] = {
--	[STRING_FUNC_IDX].s = "MIDI function",
--	{  } /* end of list */
--};
--
--static struct usb_gadget_strings midi_stringtab = {
--	.language	= 0x0409,	/* en-us */
--	.strings	= midi_string_defs,
--};
--
--static struct usb_gadget_strings *midi_strings[] = {
--	&midi_stringtab,
--	NULL,
--};
--
- static inline struct usb_request *midi_alloc_ep_req(struct usb_ep *ep,
- 						    unsigned length)
- {
-@@ -878,8 +863,21 @@ static int f_midi_bind(struct usb_configuration *c, struct usb_function *f)
- 	struct usb_midi_out_jack_descriptor_1 jack_out_emb_desc[MAX_PORTS];
- 	struct usb_composite_dev *cdev = c->cdev;
- 	struct f_midi *midi = func_to_midi(f);
-+	struct f_midi_opts *opts = container_of(f->fi, struct f_midi_opts,
-+						func_inst);
-+	struct usb_string string_defs[] = {
-+		[STRING_FUNC_IDX].s = opts->interface_string ?: "MIDI function",
-+		{  } /* end of list */
-+	};
-+	struct usb_gadget_strings stringtab = {
-+		.language	= 0x0409,	/* en-us */
-+		.strings	= string_defs,
-+	};
-+	struct usb_gadget_strings *strings[] = {
-+		&stringtab,
-+		NULL,
-+	};
- 	struct usb_string *us;
--	struct f_midi_opts *opts;
- 	int status, n, jack = 1, i = 0, endpoint_descriptor_index = 0;
- 
- 	midi->gadget = cdev->gadget;
-@@ -887,13 +885,8 @@ static int f_midi_bind(struct usb_configuration *c, struct usb_function *f)
- 	if (status < 0)
- 		goto fail_register;
- 
--	opts = container_of(f->fi, struct f_midi_opts, func_inst);
--	if (opts->interface_string)
--		midi_string_defs[STRING_FUNC_IDX].s = opts->interface_string;
--
- 	/* maybe allocate device-global string ID */
--	us = usb_gstrings_attach(c->cdev, midi_strings,
--				 ARRAY_SIZE(midi_string_defs));
-+	us = usb_gstrings_attach(c->cdev, strings, ARRAY_SIZE(string_defs));
- 	if (IS_ERR(us)) {
- 		status = PTR_ERR(us);
- 		goto fail;
--- 
-2.39.5
+-			if (compound)
+-				bad += free_tail_page_prepare(page, tail_page);
++			if (compound) {
++				if (!is_check_pages_enabled()) {
++					tail_page->mapping = NULL;
++					clear_compound_head(tail_page);
++				}
++				else {
++					bad += free_tail_page_prepare(page, tail_page);
++				}
++			}
+ 			if (is_check_pages_enabled()) {
+ 				if (free_page_is_bad(tail_page)) {
+ 					bad++;
+
+
+
+
+> Found, written and measured with the help of an AI coding assistant
+> (Claude).
+> 
+> The cost of a return from a small function under Safe RET was shown by
+> Kiryl Shutsemau in "x86/mm: Remove the zapped-entry checks"
+> (https://github.com/linux-mm/linux-mm/pull/6030).
+> 
+> Moving only the is_check_pages_enabled() test into the loop gains nothing
+> with init_on_alloc=1, because the checks are enabled then and the call
+> stays.
+> 
+> The gain for 2 MB folios repeats in two more builds: -49% with all
+> functions aligned to 64 bytes, and -43% with a config based on
+> x86_64_defconfig. The 4 KB fault and zap paths, fork and exit, pipe and
+> loopback TCP show no slowdown. Filling new slabs with small objects is
+> 1.4% slower [0.7, 2.2] in one code layout and unchanged in the other;
+> aligning the functions of the unpatched kernel moves it by 1.3% as well.
+> 
+> As a cross-check, a test kernel can bring the out-of-line call back at
+> run time, so both forms run in the same boot and the same code layout.
+> There the calls cost 10850 cycles per 2 MB folio with Safe RET, and 1690
+> cycles (16% of the free, 0.4% and within the noise for the whole cycle)
+> with spec_rstack_overflow=off.
+> 
+> Setup: Ryzen 9 7940HS, QEMU/KVM guest with 2 pinned vCPUs, "Mitigation:
+> Safe RET", gcc 16.2.1, the config of a distribution kernel without
+> modules. Boots of the kernels were interleaved in random order.
+> 
+> Built without new warnings: x86 allmodconfig (objects under test),
+> allnoconfig, tinyconfig, i386, W=1; arm64 and riscv defconfig with clang
+> (mm/page_alloc.o). With DEBUG_VM, DEBUG_PAGEALLOC and PROVE_LOCKING a
+> tail page with a corrupted ->mapping is still reported. The mm selftests
+> split_huge_page_test, khugepaged, madv_populate and transhuge-stress
+> give the same results before and after.
+> 
+> This small program goes from 4277 to 2134 ns per folio here (median of
+> 10 boots):
+> 
+>   /* gcc -O2 repro.c; prints ns per 2 MB folio freed, needs THP enabled=always or madvise */
+>   #include <stdint.h>
+>   #include <stdio.h>
+>   #include <sys/mman.h>
+>   #include <time.h>
+> 
+>   #define SZ (2UL << 20)
+>   #define N 128
+> 
+>   static double now(void)
+>   {
+>         struct timespec t;
+> 
+>         clock_gettime(CLOCK_MONOTONIC, &t);
+>         return t.tv_sec * 1e9 + t.tv_nsec;
+>   }
+> 
+>   int main(void)
+>   {
+>         char *p = mmap(NULL, (N + 1) * SZ, PROT_READ | PROT_WRITE,
+>                        MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+>         double t, best = 1e18;
+> 
+>         p = (char *)(((uintptr_t)p + SZ - 1) & ~(SZ - 1));
+>         madvise(p, N * SZ, MADV_HUGEPAGE);
+>         for (int r = 0; r < 50; r++) {
+>                 for (int i = 0; i < N; i++)
+>                         p[i * SZ] = 1;
+>                 t = now();
+>                 madvise(p, N * SZ, MADV_DONTNEED);
+>                 t = now() - t;
+>                 if (t < best)
+>                         best = t;
+>         }
+>         printf("%.0f ns\n", best / N);
+>   }
+> ---
+>  mm/page_alloc.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> index eb64be8f8..dfea6aabb 100644
+> --- a/mm/page_alloc.c
+> +++ b/mm/page_alloc.c
+> @@ -1106,7 +1106,8 @@ static inline bool is_check_pages_enabled(void)
+>  	return static_branch_unlikely(&check_pages_enabled);
+>  }
+>  
+> -static int free_tail_page_prepare(struct page *head_page, struct page *page)
+> +static __always_inline int free_tail_page_prepare(struct page *head_page,
+> +						  struct page *page)
+>  {
+>  	struct folio *folio = (struct folio *)head_page;
+>  	int ret = 1;
+> 
+> ---
+> base-commit: 1d13ac1521613f14596217d28de93389b3cd2924
+> change-id: 20261229-tail-page-7d33338649fc
+> 
+> Best regards,
+> --  
+> Ivan Bush <zzallirog@gmail.com>
 
