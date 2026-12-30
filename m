@@ -1,62 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798627517;
-	b=FSydKa9dP7Q0v3PMvin4GbeU1a9z6KRIwrZiUU+Glm0qMVj6D6IqWuJmpBVm5zRxHGiD
-	 q11OeQ5jfKVD6hiG5+FxVW8AzeB2WaigiEXYUO59hw3Ho7wWtATB8FaAMEuDwDRe9uY2e
-	 VZPdDUWsDHWCTE01q+WuKxyfrq1KctU/9xzvMdW6Jr04m0hd2HJ2g1i+itNjmrnnSikU7
-	 KQIPH4bwfG+Vb/llEekate4HdwxRX6yO9s3wnUB2kYIezjIJaMLVpZWguovLH7VJSc/hq
-	 bXibVT3fQZgkIdlHfmflEgFVaUHdAre9QZo8HackbDHZQ39PGgMTOuwe03Lrt8mkryw==
+	t=1798627554;
+	b=V8MIcqZ3j1pTLuUmVgoB+RYA92TrnsCHXr5e2LC+N13aRwmiMewOZiLJWK8+Hzslom+e
+	 i2njMyG3mh0XO+YzW+iru04kTh6S4KPQq75PfMTFxEGga9TOslQKlxFHKK0vqnwsJRog2
+	 yotWYqd0wMTovwx/Xw4/LFxwMazpSbPiO0f5FAUW5jwnottlW8vwGLUNwZA94gnLqnr52
+	 6nnWtvzmpO1atk589WAAYsmbNYtxDtVufBt2uCu+rmeTZA/JHTMEUYuO2tHLObef03bDX
+	 +/szvoEctnv46BLvUUkMwPA9bXKPg0vBeG7hBu92cRYdYvFx5ft32/T9DkghdUb5+IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798627517;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=YtgbsKpqVuQYPMvHEoG1bU9KuuNSPeVXwcygGBHGXI8=;
-	b=nlwEzlyH/Jsn4g/jxOXgCesghDQ8tw9FOIfKS5Oc6Lldn5dM2DewuxVt/xW3xAClpt2r
-	 fZBjSWHjjiFwdmGWoUN6TLHYxRGxqN+5ylnf37OsLBGRb7bP3QHJbP/DJfrsz5tG0cpzm
-	 uVcPLvsESigae6oqvtr4L5AWadX3Vd2O/ol3mtRzWCRKwA9U8SjQ0D6fhXK4t1IeV66ZA
-	 tZV//KZ7M8ZB8F0iWaKGkzxbPr4pqT6/RNNsHTHS4+etm37Lo11xRJhyy8l4kBoMK4drM
-	 NvbVBTnfVQ7QTin81cGWp8akz839UGlODrIADmCwUINFfCG1VpMH4sZE++lGEdUmUMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798627554;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=opnA31L4ZjYYnNfUrvnYPxksnCTiTkGbT88t8DnBiaU=;
+	b=JGl7F0Rb5capUToLT7jRbsXtpVfDY9nWL2KE2RSO43izjiFPFzDcZ8dZW0qUVr2UBrIi
+	 aj0pwKIWmjzL62SVxm1hFhzn/pIDZejwnaaeOlLMG04M5nENUj8HjpVNsFMj9fDbtNST3
+	 f2Q128sJoa1dMb6t5U5uHjRTMvKr5KhxMpEl9yzIJ4hMmUPffFovTmqPYIYBKfY5o3ozj
+	 agVEzLLuPW3a7aNYhn1PSo76FoZNq4EW2ljx5wN6m4JiEVlVXDU5+VRCHeSSMeY1gbeCV
+	 lDMgx1Agl9/YsJDPul7I9vya5DTfjzIblLCHkBuSMEveZ7xpTnSo08fyfFCyOYBqmWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUDrl9rU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FIW4GkLg;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFAA3606A31F;
-	Wed, 30 Dec 2026 10:45:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DF02606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 10:45:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DF02606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUDrl9rU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 776921F000D9;
-	Wed, 30 Dec 2026 10:45:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798627517;
-	bh=YtgbsKpqVuQYPMvHEoG1bU9KuuNSPeVXwcygGBHGXI8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=eUDrl9rUtaO2ce/gnFD4xnD803y+S/sCxArCLYuCFj3l8ljVI04eOlcjVxaKHIuSp
-	 puTBLPJsIFWNZW7XrttmxZYyYBN/JAyL9jacxcC2mcpgv4CBHme+GZ5w1Z4vOqcwCz
-	 gJEEYsV70UGWbNphrqPq23J+wExCTbEJJWXuti6bYZoUzfM7h8DXXsSyCW2QaPeuUb
-	 sE138z8BZMidamvCPZKJHuQzi1hcFfKhXsRObOLx7yoDLN1uBNGkuXhbJ06Ar2KgAM
-	 69pGWxeEomwpt5suL81Krth9qUpPukB6NHDHcvjYytX47LuqqsirznYW4YuYroBKA2
-	 mAvvP4mdbDz0g==
-Subject: Re: [PATCH net v8] net/rds: fix FRMR use-after-free of the QP and
- cm_id at shutdown
-From: netdev-bot+sashiko@kernel.org
-To: piyus@presceralabs.ai
-Cc: achender@kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- netdev@vger.kernel.org, linux-rdma@vger.kernel.org, horms@kernel.org,
- rds-devel@oss.oracle.com, ssantosh@kernel.org, avinash.repaka@oracle.com,
- linux-kernel@vger.kernel.org, kapil@presceralabs.ai, jgg@ziepe.ca,
- leon@kernel.org
-Date: Wed, 30 Dec 2026 10:45:16 +0000
-Message-ID: <179862751600.2435140.8330464954045577703@kernel.org>
-In-Reply-To: <20261228074504.3189928-1-piyus@presceralabs.ai>
-References: <20261228074504.3189928-1-piyus@presceralabs.ai>
-X-sashiko-severity: Critical
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FIW4GkLg
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1aefd1bf74aso6831652c88.1
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 02:45:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798627553; x=1799232353; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=opnA31L4ZjYYnNfUrvnYPxksnCTiTkGbT88t8DnBiaU=;
+        b=FIW4GkLgjpn6AdIQ6eb3j8QPq8r5BcfkMNTsD60aJJONewWHpoE6BQ4rwaHCXm/715
+         Av+NMT+FMDLaQn9WTIazRNlaahpDsyMioM9pdOmo0qwD37wuRZkeO6uKfHSimmjkBBSz
+         e0Xq+xBX5OzfGVOzUyqxSpcPhw7QY75qUpPLPM1z69/l8dYvgMwh2JkYp8fRWqQSfxsY
+         oiju/eAeKpXprpijSHqOm15osK3ZDkHTo/e59t2G/8iVZ7/wwpRTyhCBU3e7TfdaRq1j
+         ey0IHwtcWQtYJOHnaQwIN6CGIfXV6rPEAtXIyl9VNvmUj+hNNG8jRzPUcbx1jmB0MgdR
+         pkzQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798627553; x=1799232353;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=opnA31L4ZjYYnNfUrvnYPxksnCTiTkGbT88t8DnBiaU=;
+        b=0xAZfhaqRkBhkYLqmBoQQ3E5Ul/3FOake9JYynuvX8yqWcOXqCG0gvtyFov3lE0B9h
+         HevMTWmX4Nu8sQyabu9kRdO/SMxsTnBTJrc/e2q4kc07YHeLVNuutfYYIQUNw4hicPoB
+         hnyzla8gix60YkOGgHNLDtcLnmv+1Auez3ZgCFArJY61frZfJKD/Z9tPOksy72kyzWG/
+         GfxazMFKxtWzCTz4b106fUBhnVmFiV9yizY3AEXwTiFHFm1LNa2RtRllU9gt2ZeYv8v3
+         qvzk53Q0sNHWGhclvRt5spQz1wsIl3ZvT8DbpgIIJUP3MPoah474Zgx63KkCv5zmKjTM
+         bdPA==
+X-Forwarded-Encrypted: i=1; AL+hErEfC721S2a0FKEKEWH2Q2+26y0g3VeILfvNRU7X2ymtD9J5vi2qXaVwtjfnMLXhjmQpaBg/5Ckku+LAmO8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEENGy06izK3XBOzLK/XzDHcgrP0DwZjpojazJOjeufpmqqiuge
+	eO2azB3rkD8nJsTJka7VhQlz0q4nfFI5YsYW/EE9e1OyhmlcGtC1rztC
+X-Gm-Gg: AZFdTZdE0E3mYmLupxO/jZOUxT+ra2va3vaMpE5X2ITHyr4DWCcDg1TJ8xJsxyEsodF
+	TIjT/AYxqA09754EyboquJjYnK6Jbo7nWQAWmNFcTawuV1vzBdftb+d6XAB37Gv77FoK6r68hDu
+	X2xU8xnvxnzg5R4oIRJIIe9jddqkVlDIwNebB7rRgGDoCciJJ7X35HBDOkEud5hMvWrGTI5oAGk
+	KvKdAI373j1BkRhZpLoPvnKNPtCK7o6pexCOD3NaL299QesnC/JFLA+zwoS1UpUZAjAQmNJPdD7
+	s8zS63IKN51wL+K1xYK4ja+rUbHswvPJrWE3iW4W6fHKVRo3sMfTpT6GVpqFEWTFPQ0HQGOVd7G
+	Tvrymqwc48zE/sovjnSkhHS7bR/75AotQnktmBKCCnoGLGQn0TIOa08QjooEqamLD7/b3/kUClX
+	O7PvQ5C3xJzkZdlU0MEAk3EfWctQPLLnM0o+rfAHQjSjqSHQXvwlchWr/u68qY+idY0h2v7Ig/7
+	nTYrK40eXZVl3dy2vI29UCEdQ6IsuGJjLJqfCh09s6wcZQSiqleaTGN3ZHg/kcF1XVIWkK7Qhbl
+	d1IxzQv1SK+iQWClAqCxhp8HA3xrLTS8Bt4uyDy/ZN6ffARTMrA3C5C2DcUORgsNmS07iX/a8yK
+	P7JAEsbZpNsqT88WQ
+X-Received: by 2002:a05:701a:cc85:20b0:1be:6443:787c with SMTP id a92af1059eb24-1c9b581540fmr20368936c88.2.1798627553174;
+        Wed, 30 Dec 2026 02:45:53 -0800 (PST)
+Received: from distiller-vi0m.tail560161.ts.net ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb45204sm98868292c88.6.2026.12.30.02.45.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 02:45:52 -0800 (PST)
+From: Utsav Balar <utsavbalar1231@gmail.com>
+To: Daniel Golle <daniel@makrotopia.org>
+Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Detlev Casanova <detlev.casanova@collabora.com>,
+	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Weihong Guan <weihong.guan@gmail.com>,
+	Alex Bee <knaerzche@gmail.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Sebastian Fricke <sebastian.fricke@collabora.com>,
+	linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/7] media: rkvdec: Fix the HEVC reference picture set handling
+Date: Wed, 30 Dec 2026 16:15:45 +0530
+Message-ID: <20261230104539.7ba549ebbc8e-utsavbalar1231@gmail.com>
+In-Reply-To: <cover.1795217229.git.daniel@makrotopia.org>
+References: <cover.1795217229.git.daniel@makrotopia.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,463 +110,251 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
-
-Critical: 1 · High: 3 (3) · Medium: 1 (1) · Low: 0
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-New issues:
-- [High] The new wait for cp_rdma_map_pending in
-  rds_ib_conn_path_shutdown() (net/rds/ib_cm.c:1145-1150) runs before…
-
-Unanswered issues:
-- [Critical] rds_ib_mr_cqe_handler() (net/rds/ib_frmr.c:353-386) keeps
-  reading and writing the MR after rds_transition_frwr_state() has moved…
-- [High] A fast-registration work request that is flushed because the QP
-  is in the error state is reported to the caller as a successful…
-- [High] rds_ib_conn_path_shutdown() (net/rds/ib_cm.c:1155-1171) flushes
-  the MR pools once and then loops without limit until…
-- [Medium] The new unbounded wait for cp_rdma_map_pending in
-  rds_ib_conn_path_shutdown() (net/rds/ib_cm.c:1145-1150), and the…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  rds_ib_conn_info_visitor() and rds6_ib_conn_info_visitor()…
-- [High] This problem wasn't introduced by this patch, but
-  rds_ib_free_mr() (net/rds/ib_rdma.c:548-550) and rds_ib_free_frmr()…
-- [High] This problem wasn't introduced by this patch, but if
-  IB_WR_LOCAL_INV is flushed or fails to post, the MR is marked…
-- [Medium] This problem wasn't introduced by this patch, but every
-  successful ODP mapping leaks a reference on struct rds_ib_device.
-
---
-
-net/rds: fix FRMR use-after-free of the QP and cm_id at shutdown
-
-This commit makes rds_ib_conn_path_shutdown() wait for in-flight RDMA map
-requests, counted in cp_rdma_map_pending, before it frees the QP and cm_id.
-It also makes rds_ib_post_inv() check that the MR is in use before it reads
-the cm_id, and holds an extra i_fastreg_inuse_count across ib_post_send().
-rds_transition_frwr_state() now reads the MR's connection before the state
-change.
-
-Link: https://github.com/oracle/linux-uek/commit/81b038b57dee
-
-> diff --git a/net/rds/ib_cm.c b/net/rds/ib_cm.c
-> index a580a8c667ca8..b1fe463c5f760 100644
-> --- a/net/rds/ib_cm.c
-> +++ b/net/rds/ib_cm.c
-> @@ -1132,6 +1132,23 @@ void rds_ib_conn_path_shutdown(struct rds_conn_path *cp)
->  				ic->i_cm_id, err);
->  		}
->  
-> +		/* The path is not up now, so no new RDMA map request will
-> +		 * use the QP.  Wait for the ones still using it; see
-> +		 * __rds_rdma_map().  Wait only after rdma_disconnect(): it
-> +		 * moves the QP to the error state, so their work requests
-> +		 * complete even if the send queue was stuck.  They complete
-
-[Severity: Medium]
-Is it safe to assume here that rdma_disconnect() always moves the QP to the
-error state?
-
-In drivers/infiniband/core/cma.c, rdma_disconnect() returns early if that
-transition fails:
-
-	ret = cma_modify_qp_err(id_priv);
-	if (ret)
-		goto out;
-
-rds_ib_conn_path_shutdown() in net/rds/ib_cm.c only logs the error with
-rdsdebug() and carries on. One way to get there is __mlx5_ib_modify_qp(),
-which returns -ENOMEM if its kzalloc() of qpc fails, before the state change
-is issued to the hardware.
-
-If an IB_WR_REG_MR is queued behind a stalled send at that point, nothing
-guarantees that it completes. rds_ib_cm_fill_conn_param() sets
-rnr_retry_count to 7, so RNR retries are unlimited.
-
-rds_ib_post_reg_frmr() then stays in:
-
-	wait_event(frmr->fr_reg_done, !frmr->fr_reg);
-
-while it is counted in cp_rdma_map_pending. Can the shutdown worker and the
-sendmsg() caller both wait forever in this case?
-
-The older rds_ib_ring_empty_wait loop has the same dependency, but the new
-wait adds a second one. Should the error return be handled before relying on
-the send CQ draining?
-
-> +		 * on the send CQ; kick its handler as the wait below does,
-> +		 * in case an event was missed.  There is no send CQ if the
-> +		 * connection attempt failed before creating it.  Acquire:
-> +		 * read i_fastreg_inuse_count below only after this count.
-> +		 */
-> +		while (!wait_event_timeout(cp->cp_waitq,
-> +					   !atomic_read_acquire(&cp->cp_rdma_map_pending),
-> +					   msecs_to_jiffies(1000))) {
-> +			if (ic->i_send_cq)
-> +				queue_work(system_bh_wq, &ic->i_send_work);
-> +		}
-
-[Severity: High]
-Can this new loop in rds_ib_conn_path_shutdown() (net/rds/ib_cm.c) wait on a
-mapper that only the rds_ib_flush_mrs() call after it would wake?
-
-A mapper counted in cp_rdma_map_pending can sleep without a timeout in
-rds_ib_flush_mr_pool() (net/rds/ib_rdma.c) when the pool is at max_items:
-
-	while (!mutex_trylock(&pool->flush_lock)) {
-		ibmr = rds_ib_reuse_mr(pool);
-		...
-		prepare_to_wait(&pool->flush_wait, &wait,
-				TASK_UNINTERRUPTIBLE);
-		if (llist_empty(&pool->clean_list))
-			schedule();
-
-A wakeup can be lost there:
-
-mapper                              flusher
-mutex_trylock() fails
-rds_ib_reuse_mr() returns NULL
-                                    unmap_list is empty, goto out
-                                    mutex_unlock(&pool->flush_lock)
-                                    waitqueue_active() is false, no wakeup
-prepare_to_wait()
-clean_list is empty
-schedule()
-
-The lost wakeup itself predates this patch. Previously, though, the
-shutdown went straight to rds_ib_flush_mrs(), which would wake such a
-sleeper.
-
-Now the shutdown waits for the mapper first, and the loop body only queues
-i_send_work. That has no effect on a mapper with no work request posted.
-
-Do both then hang until some unrelated flush of the same pool happens? Would
-it help to retry the trylock after prepare_to_wait(), or to flush the pools
-from this loop?
-
-> +
->  		/* kick off "flush_worker" for all pools in order to reap
->  		 * all FRMR registrations that are still marked "FRMR_IS_INUSE"
->  		 */
-
-[Severity: High]
-Can rds_ib_conn_path_shutdown() (net/rds/ib_cm.c) loop without limit after
-this single flush? The changelog relies on the wait that follows it:
-
-    Invalidation: the teardown already waits for every MR in use
-
-That wait needs i_fastreg_inuse_count to reach zero, but its body only
-requeues the CQ work:
-
-	while (!wait_event_timeout(rds_ib_ring_empty_wait,
-				   rds_ib_conn_path_shutdown_check_wait(cp) == 0,
-				   msecs_to_jiffies(1000))) {
-		queue_work(system_bh_wq, &ic->i_send_work);
-		queue_work(system_bh_wq, &ic->i_recv_work);
-	}
-
-rds_ib_flush_mr_pool() here collects only drop_list and free_list. Two kinds
-of in-use MR seem to be missed:
-
-- An MR mapped with RDS_CMSG_RDMA_MAP and without RDS_RDMA_USE_ONCE that a
-  socket still holds in rs_rdma_keys. Its registration has already
-  completed, so the QP error state produces no further completion for it.
-
-- An MR freed after the flush without RDS_RDMA_INVALIDATE. Below the
-  free_pinned and dirty_count thresholds, rds_ib_free_mr() only parks it on
-  free_list, still FRMR_IS_INUSE and with no flush scheduled.
-
-Can an unprivileged user who keeps one mapped MR stall teardown and reconnect
-of a connection shared by other sockets with the same address pair and TOS?
-
-Calling rds_ib_flush_mrs() on each timeout would cover the second case. The
-first seems to need the shutdown to invalidate or retire MRs still held by
-sockets, since simply bounding the wait would reopen the cm_id and QP
-use-after-free.
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but can
-this flush free an MR that another thread is still putting on the pool list?
-
-rds_ib_free_mr() in net/rds/ib_rdma.c publishes the ibmr and then reads it:
-
-	rds_ib_free_frmr_list(ibmr);
-
-	atomic_add(ibmr->sg_len, &pool->free_pinned);
-
-rds_ib_free_frmr() in net/rds/ib_frmr.c has the same order, with llist_add()
-followed by the read of ibmr->sg_len.
-
-If the MR is FRMR_IS_STALE, a concurrent rds_ib_flush_mr_pool() can take it
-off drop_list between those two steps. rds_ib_unreg_frmr() then calls
-kfree(ibmr), and the freeing thread does not hold flush_lock.
-
-Is the read of ibmr->sg_len then a use-after-free, with the stale value added
-to pool->free_pinned? Reading sg_len and updating the counters before the
-llist_add() would close the window.
-
-> diff --git a/net/rds/ib_frmr.c b/net/rds/ib_frmr.c
-> index b6172d8ca43da..4559ca260e57d 100644
-> --- a/net/rds/ib_frmr.c
-> +++ b/net/rds/ib_frmr.c
-> @@ -37,6 +37,11 @@ rds_transition_frwr_state(struct rds_ib_mr *ibmr,
->  			  enum rds_ib_fr_state old_state,
->  			  enum rds_ib_fr_state new_state)
->  {
-> +	/* Once the state has changed, the MR can be reused on another
-> +	 * connection.  So read the connection to uncount it from first.
-> +	 */
-> +	struct rds_ib_connection *ic = ibmr->ic;
-> +
-
-[Severity: Critical]
-Does the same window also affect the caller, rds_ib_mr_cqe_handler() in
-net/rds/ib_frmr.c? It keeps using the MR after the state change:
-
-	if (wc->status != IB_WC_SUCCESS) {
-		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
-		...
-	}
-
-	if (frmr->fr_inv) {
-		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_FREE);
-		frmr->fr_inv = false;
-		wake_up(&frmr->fr_inv_done);
-	}
-
-	if (frmr->fr_reg) {
-		frmr->fr_reg = false;
-		wake_up(&frmr->fr_reg_done);
-	}
-
-The waiter in rds_ib_post_inv() depends only on fr_state:
-
-	wait_event(frmr->fr_inv_done, frmr->fr_state != FRMR_IS_INUSE);
-
-If a flushed IB_WR_LOCAL_INV completes before the flusher goes to sleep, can
-this happen?
-
-CPU1 rds_ib_mr_cqe_handler()        CPU2 rds_ib_unreg_frmr()
-fr_state = FRMR_IS_STALE
-                                    wait_event() returns at once
-                                    ib_dereg_mr(frmr->mr)
-                                    kfree(ibmr)
-reads frmr->fr_inv
-cmpxchg on fr_state
-frmr->fr_inv = false
-wake_up(&frmr->fr_inv_done)
-
-In that order the handler reads and writes freed memory, and the ibmr->ic
-read added here is itself on a freed MR in the second transition. The extra
-i_fastreg_inuse_count protects the QP and the connection, but not the ibmr.
-
-There is also a reuse variant after a successful invalidation. Once the MR is
-FRMR_IS_FREE, another connection can take it and set fr_reg = true in
-rds_ib_post_reg_frmr(). Can the old handler then clear that fr_reg and report
-the new registration as complete while its work request is still outstanding?
-
-The handler code predates this patch, but the new comment describes this
-window and closes it only for the ic pointer. Could the handler sample the
-flags and finish all its MR accesses before the releasing state change, or do
-the release and the wakeup under the waitqueue lock?
-
->  	if (cmpxchg(&ibmr->u.frmr.fr_state,
->  		    old_state, new_state) == old_state &&
->  	    old_state == FRMR_IS_INUSE) {
-
-[ ... ]
-
-> @@ -278,13 +283,19 @@ static int rds_ib_post_inv(struct rds_ib_mr *ibmr)
->  {
->  	struct ib_send_wr *s_wr;
->  	struct rds_ib_frmr *frmr = &ibmr->u.frmr;
-> -	struct rdma_cm_id *i_cm_id = ibmr->ic->i_cm_id;
-> +	struct rdma_cm_id *i_cm_id;
->  	int ret = -EINVAL;
->  
-> -	if (!i_cm_id || !i_cm_id->qp || !frmr->mr)
-> +	/* rds_ib_conn_path_shutdown() frees the cm_id and its QP only
-> +	 * after every MR in use has been released.  So read them only if
-> +	 * this MR is in use (an MR not in use has nothing to invalidate).
-> +	 * Acquire: read them only after this check.
-> +	 */
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but is the
-cm_id exposed to the same shutdown race through the RDS info getsockopt()?
-
-rds_ib_conn_info_visitor() in net/rds/ib.c does:
-
-	if (rds_conn_state(conn) == RDS_CONN_UP) {
-		...
-		rdma_read_gids(ic->i_cm_id, (union ib_gid *)&iinfo->src_gid,
-			       (union ib_gid *)&iinfo->dst_gid);
-
-		rds_ibdev = ic->rds_ibdev;
-		...
-		iinfo->max_send_sge = rds_ibdev->max_sge;
-
-rds6_ib_conn_info_visitor() follows the same pattern. The visitors run under
-rcu_read_lock(), which keeps the rds_connection alive but not the rdma_cm_id.
-
-rds_ib_conn_path_shutdown() does not wait for RCU readers around:
-
-	rdma_destroy_id(ic->i_cm_id);
-	...
-	if (ic->rds_ibdev)
-		rds_ib_remove_conn(ic->rds_ibdev, conn);
-
-	ic->i_cm_id = NULL;
-
-If the connection drops right after the RDS_CONN_UP check, can the visitors
-dereference a freed or NULL cm_id, or a NULL rds_ibdev?
-
-> +	if (smp_load_acquire(&frmr->fr_state) != FRMR_IS_INUSE)
->  		goto out;
-
-[ ... ]
-
-> @@ -301,7 +312,16 @@ static int rds_ib_post_inv(struct rds_ib_mr *ibmr)
->  	s_wr->ex.invalidate_rkey = frmr->mr->rkey;
->  	s_wr->send_flags = IB_SEND_SIGNALED;
->  
-
-[ ... ]
-
-> +	atomic_inc(&ibmr->ic->i_fastreg_inuse_count);
->  	ret = ib_post_send(i_cm_id->qp, s_wr, NULL);
-> +	if (atomic_dec_and_test(&ibmr->ic->i_fastreg_inuse_count) &&
-> +	    wq_has_sleeper(&rds_ib_ring_empty_wait))
-> +		wake_up(&rds_ib_ring_empty_wait);
->  	if (unlikely(ret)) {
->  		rds_transition_frwr_state(ibmr, FRMR_IS_INUSE, FRMR_IS_STALE);
->  		frmr->fr_inv = false;
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but can
-the rkey still be valid when the pages behind a FRMR_IS_STALE MR are
-released?
-
-If the IB_WR_LOCAL_INV fails to post here, or is flushed on the error-state
-QP and marked stale in rds_ib_mr_cqe_handler(), the HCA never invalidated the
-key.
-
-rds_ib_unreg_frmr() in net/rds/ib_frmr.c then releases the memory first and
-revokes the key afterwards:
-
-	__rds_ib_teardown_mr(ibmr);
-	if (freed < goal || frmr->fr_state == FRMR_IS_STALE) {
-		...
-		if (frmr->mr)
-			ib_dereg_mr(frmr->mr);
-		kfree(ibmr);
-
-__rds_ib_teardown_mr() calls ib_dma_unmap_sg() and
-unpin_user_pages_dirty_lock().
-
-The MR is registered with IB_ACCESS_REMOTE_READ and IB_ACCESS_REMOTE_WRITE.
-rds_ib_setup_qp() uses the device-wide rds_ibdev->pd for every connection, so
-the key is not tied to the dead QP.
-
-Can a peer that knows the rkey and has another live RDS QP on this device
-read or write those pages before ib_dereg_mr() runs? Should ib_dereg_mr()
-come before the unmap and unpin when the invalidation did not succeed?
-
-> diff --git a/net/rds/rdma.c b/net/rds/rdma.c
-> index 71b57abb96c42..b4bab00f6ae27 100644
-> --- a/net/rds/rdma.c
-> +++ b/net/rds/rdma.c
-
-[ ... ]
-
-> @@ -296,7 +325,13 @@ static int __rds_rdma_map(struct rds_sock *rs, struct rds_get_mr_args *args,
->  		sg, nents, rs, &mr->r_key, cp ? cp->cp_conn : NULL,
->  		args->vec.addr, args->vec.bytes,
->  		need_odp ? ODP_ZEROBASED : ODP_NOT_NEEDED);
-
-[Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch, but does
-every successful ODP mapping leak a reference on struct rds_ib_device?
-
-rds_ib_get_mr() in net/rds/ib_rdma.c takes the reference with
-rds_ib_get_device(). Its ODP branch then returns without dropping it or
-storing the device in the MR:
-
-	ibmr->u.mr = ib_mr;
-	ibmr->odp = 1;
-	...
-	return ibmr;
-
-On the free side, rds_ib_free_mr() returns before its rds_ib_dev_put():
-
-	if (ibmr->odp) {
-		...
-		queue_delayed_work(rds_ib_mr_wq, &ibmr->work, 0);
-		return;
-	}
-
-rds_ib_odp_mr_worker() only calls ib_dereg_mr() and kfree(). After one ODP
-mapping, does this mean the rds_ib_device, its PD and its MR pools are never
-freed when the RDMA device is removed?
-
-> +get_mr_done:
-> +	if (cp && !need_odp &&
-> +	    atomic_dec_and_test(&cp->cp_rdma_map_pending) &&
-> +	    wq_has_sleeper(&cp->cp_waitq))
-> +		wake_up_all(&cp->cp_waitq);
->  
-> +get_mr_failed:
->  	if (IS_ERR(trans_private)) {
-
-[Severity: High]
-Can a registration that was flushed during the shutdown reach this check in
-__rds_rdma_map() (net/rds/rdma.c) as a success?
-
-The changelog describes the flush as the way out for in-flight registrations:
-
-    for the count to reach zero after rdma_disconnect() has put the QP in
-    the error state, so that a registration stuck behind other work requests
-    is flushed.
-
-For a flushed IB_WR_REG_MR, rds_ib_mr_cqe_handler() marks the MR
-FRMR_IS_STALE, then clears fr_reg and wakes fr_reg_done exactly as it does on
-success.
-
-rds_ib_post_reg_frmr() in net/rds/ib_frmr.c does not look at the outcome:
-
-	wait_event(frmr->fr_reg_done, !frmr->fr_reg);
-
-	return ret;
-
-Here ret is still 0 from ib_post_send(). rds_ib_reg_frmr() then publishes the
-key:
-
-	if (ret == 0) {
-		*key = frmr->mr->rkey;
-
-Does __rds_rdma_map() then build a cookie from an rkey that the HCA never
-activated, instead of failing with -ENODEV like callers that see the path
-down? A peer using that key would get a remote access error, which can also
-take down the re-established connection.
-
-The missing check predates this patch, but the new wait depends on this path.
-Could rds_ib_post_reg_frmr() check fr_state, or a saved completion status,
-after the wait and return an error such as -ENODEV?
-
->  		/* In ODP case, we don't GUP pages, so don't need
->  		 * to release anything.
-
-[ ... ]
-
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Hi Daniel,
+
+I use this series on an RK3576 board (v7.4). It fixes what it says, but
+there is one more way past the array.
+
+rkvdec_hevc_prepare_hw_st_rps() reads num_short_term_ref_pic_sets twice,
+once for the allocation and once for the loop, without the control lock.
+If another thread sets a bigger SPS with VIDIOC_S_EXT_CTRLS in between,
+the loop writes past the end. Growing the RPS array at the wrong moment
+is a use after free for the same reason.
+
+With v7.4, your v2 and KASAN I get this on the board:
+
+  BUG: KASAN: slab-out-of-bounds in rkvdec_hevc_assemble_hw_rps
+  Write of size 1 by task replay
+   rkvdec_hevc_run
+   rkvdec_device_run
+   v4l2_m2m_try_run
+
+The patch below holds the lock while the job is prepared. With the same
+change for H.264 and VP9 in my tree, 43606 jobs ran clean. I could not
+try RK3588 or RK3399.
+
+It applies on top of v2. Feel free to fold it into v3, or I can send it
+separately. I can share the reproducer in private.
+
+Thanks,
+Utsav
+
+---8<---
+Subject: [PATCH] media: rkvdec: hevc: Hold the control lock while the controls
+ are in use
+
+The HEVC backends prepare a job from the current values of the controls.
+Another thread can change these at any time with VIDIOC_S_EXT_CTRLS:
+
+- rkvdec_hevc_prepare_hw_st_rps() allocates an array for as many
+  short-term reference picture sets as the SPS has, and then reads that
+  number again to fill the array. If it grew in between, the driver writes
+  past the end of the array.
+
+- The reference picture sets and the slice parameters are dynamic arrays.
+  When userspace sets more elements than before, the control framework
+  moves the array and frees the old one, which the driver may still read.
+
+Take the lock of the control handler before the first value is read, and
+release it when the job is prepared. The control framework checks and
+stores all values under this lock.
+
+Reproduced on a PC with the code of the driver, a second thread and the
+address sanitizer: a write past the array and a use after free. Both are
+gone with this patch.
+
+Fixes: 3595375c2301 ("media: rkvdec: Add HEVC backend")
+Fixes: c9a59dc2acc7 ("media: rkvdec: Add HEVC support for the VDPU381 variant")
+Cc: stable@vger.kernel.org
+Signed-off-by: Utsav Balar <utsavbalar1231@gmail.com>
+---
+ .../rockchip/rkvdec/rkvdec-hevc-common.c      | 68 +++++++++++--------
+ .../rockchip/rkvdec/rkvdec-hevc-common.h      |  1 +
+ .../platform/rockchip/rkvdec/rkvdec-hevc.c    |  6 +-
+ .../rockchip/rkvdec/rkvdec-vdpu381-hevc.c     |  6 +-
+ .../rockchip/rkvdec/rkvdec-vdpu383-hevc.c     |  6 +-
+ 5 files changed, 49 insertions(+), 38 deletions(-)
+
+diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec-hevc-common.c b/drivers/media/platform/rockchip/rkvdec/rkvdec-hevc-common.c
+index 80df05bacaeb..8026d1ac2444 100644
+--- a/drivers/media/platform/rockchip/rkvdec/rkvdec-hevc-common.c
++++ b/drivers/media/platform/rockchip/rkvdec/rkvdec-hevc-common.c
+@@ -442,42 +442,52 @@ enum rkvdec_image_fmt rkvdec_hevc_get_image_fmt(struct rkvdec_ctx *ctx,
+ 	return RKVDEC_IMG_FMT_ANY;
+ }
+ 
++/*
++ * Returns with the lock of the control handler held. Without it, userspace can
++ * change a control or have the array of a dynamic one freed while the job is
++ * prepared. Ends with rkvdec_hevc_run_postamble().
++ */
+ void rkvdec_hevc_run_preamble(struct rkvdec_ctx *ctx,
+ 			      struct rkvdec_hevc_run *run)
+ {
+-	struct v4l2_ctrl *ctrl;
++	struct v4l2_ctrl *decode_params, *slice_params, *sps, *pps, *scaling_matrix;
++	struct v4l2_ctrl_handler *hdl = &ctx->ctrl_hdl;
++	struct v4l2_ctrl *st_rps, *lt_rps;
+ 
+ 	rkvdec_run_preamble(ctx, &run->base);
+ 
+-	ctrl = v4l2_ctrl_find(&ctx->ctrl_hdl,
+-			      V4L2_CID_STATELESS_HEVC_DECODE_PARAMS);
+-	run->decode_params = ctrl ? ctrl->p_cur.p : NULL;
+-	ctrl = v4l2_ctrl_find(&ctx->ctrl_hdl,
+-			      V4L2_CID_STATELESS_HEVC_SLICE_PARAMS);
+-	run->slices_params = ctrl ? ctrl->p_cur.p : NULL;
+-	run->num_slices = ctrl ? ctrl->new_elems : 0;
+-	ctrl = v4l2_ctrl_find(&ctx->ctrl_hdl,
+-			      V4L2_CID_STATELESS_HEVC_SPS);
+-	run->sps = ctrl ? ctrl->p_cur.p : NULL;
+-	ctrl = v4l2_ctrl_find(&ctx->ctrl_hdl,
+-			      V4L2_CID_STATELESS_HEVC_PPS);
+-	run->pps = ctrl ? ctrl->p_cur.p : NULL;
+-	ctrl = v4l2_ctrl_find(&ctx->ctrl_hdl,
+-			      V4L2_CID_STATELESS_HEVC_SCALING_MATRIX);
+-	run->scaling_matrix = ctrl ? ctrl->p_cur.p : NULL;
++	/* v4l2_ctrl_find() takes the lock, too. */
++	decode_params = v4l2_ctrl_find(hdl, V4L2_CID_STATELESS_HEVC_DECODE_PARAMS);
++	slice_params = v4l2_ctrl_find(hdl, V4L2_CID_STATELESS_HEVC_SLICE_PARAMS);
++	sps = v4l2_ctrl_find(hdl, V4L2_CID_STATELESS_HEVC_SPS);
++	pps = v4l2_ctrl_find(hdl, V4L2_CID_STATELESS_HEVC_PPS);
++	scaling_matrix = v4l2_ctrl_find(hdl, V4L2_CID_STATELESS_HEVC_SCALING_MATRIX);
++	st_rps = v4l2_ctrl_find(hdl, V4L2_CID_STATELESS_HEVC_EXT_SPS_ST_RPS);
++	lt_rps = v4l2_ctrl_find(hdl, V4L2_CID_STATELESS_HEVC_EXT_SPS_LT_RPS);
++
++	mutex_lock(hdl->lock);
++
++	run->decode_params = decode_params ? decode_params->p_cur.p : NULL;
++	run->slices_params = slice_params ? slice_params->p_cur.p : NULL;
++	run->num_slices = slice_params ? slice_params->new_elems : 0;
++	run->sps = sps ? sps->p_cur.p : NULL;
++	run->pps = pps ? pps->p_cur.p : NULL;
++	run->scaling_matrix = scaling_matrix ? scaling_matrix->p_cur.p : NULL;
+ 
+ 	run->ext_sps_st_rps = NULL;
+-	if (ctx->has_sps_st_rps) {
+-		ctrl = v4l2_ctrl_find(&ctx->ctrl_hdl,
+-				      V4L2_CID_STATELESS_HEVC_EXT_SPS_ST_RPS);
+-		if (ctrl && ctrl->elems >= run->sps->num_short_term_ref_pic_sets)
+-			run->ext_sps_st_rps = ctrl->p_cur.p;
+-	}
++	if (ctx->has_sps_st_rps && st_rps &&
++	    st_rps->elems >= run->sps->num_short_term_ref_pic_sets)
++		run->ext_sps_st_rps = st_rps->p_cur.p;
+ 	run->ext_sps_lt_rps = NULL;
+-	if (ctx->has_sps_lt_rps) {
+-		ctrl = v4l2_ctrl_find(&ctx->ctrl_hdl,
+-				      V4L2_CID_STATELESS_HEVC_EXT_SPS_LT_RPS);
+-		if (ctrl && ctrl->elems >= run->sps->num_long_term_ref_pics_sps)
+-			run->ext_sps_lt_rps = ctrl->p_cur.p;
+-	}
++	if (ctx->has_sps_lt_rps && lt_rps &&
++	    lt_rps->elems >= run->sps->num_long_term_ref_pics_sps)
++		run->ext_sps_lt_rps = lt_rps->p_cur.p;
++}
++
++void rkvdec_hevc_run_postamble(struct rkvdec_ctx *ctx,
++			       struct rkvdec_hevc_run *run)
++{
++	mutex_unlock(ctx->ctrl_hdl.lock);
++
++	rkvdec_run_postamble(ctx, &run->base);
+ }
+diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec-hevc-common.h b/drivers/media/platform/rockchip/rkvdec/rkvdec-hevc-common.h
+index 32f192743c8c..1c0627e7dcb3 100644
+--- a/drivers/media/platform/rockchip/rkvdec/rkvdec-hevc-common.h
++++ b/drivers/media/platform/rockchip/rkvdec/rkvdec-hevc-common.h
+@@ -83,3 +83,4 @@ struct vb2_buffer *get_ref_buf(struct rkvdec_ctx *ctx,
+ int rkvdec_hevc_adjust_fmt(struct rkvdec_ctx *ctx, struct v4l2_format *f);
+ enum rkvdec_image_fmt rkvdec_hevc_get_image_fmt(struct rkvdec_ctx *ctx, struct v4l2_ctrl *ctrl);
+ void rkvdec_hevc_run_preamble(struct rkvdec_ctx *ctx, struct rkvdec_hevc_run *run);
++void rkvdec_hevc_run_postamble(struct rkvdec_ctx *ctx, struct rkvdec_hevc_run *run);
+diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec-hevc.c b/drivers/media/platform/rockchip/rkvdec/rkvdec-hevc.c
+index 88e90c438eb9..e11c7b1b7e1c 100644
+--- a/drivers/media/platform/rockchip/rkvdec/rkvdec-hevc.c
++++ b/drivers/media/platform/rockchip/rkvdec/rkvdec-hevc.c
+@@ -555,8 +555,10 @@ static int rkvdec_hevc_run(struct rkvdec_ctx *ctx)
+ 	assemble_hw_pps(ctx, &run);
+ 	assemble_sw_rps(ctx, &run);
+ 	config_registers(ctx, &run);
++	reg = (run.pps->flags & V4L2_HEVC_PPS_FLAG_TILES_ENABLED) ?
++		0 : RKVDEC_WR_DDR_ALIGN_EN;
+ 
+-	rkvdec_run_postamble(ctx, &run.base);
++	rkvdec_hevc_run_postamble(ctx, &run);
+ 
+ 	schedule_delayed_work(&rkvdec->watchdog_work, msecs_to_jiffies(2000));
+ 
+@@ -567,8 +569,6 @@ static int rkvdec_hevc_run(struct rkvdec_ctx *ctx)
+ 		rkvdec_quirks_disable_qos(ctx);
+ 
+ 	/* Start decoding! */
+-	reg = (run.pps->flags & V4L2_HEVC_PPS_FLAG_TILES_ENABLED) ?
+-		0 : RKVDEC_WR_DDR_ALIGN_EN;
+ 	writel(RKVDEC_INTERRUPT_DEC_E | RKVDEC_CONFIG_DEC_CLK_GATE_E |
+ 	       RKVDEC_TIMEOUT_E | RKVDEC_BUF_EMPTY_E | reg,
+ 	       rkvdec->regs + RKVDEC_REG_INTERRUPT);
+diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu381-hevc.c b/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu381-hevc.c
+index 2a239114759a..8327a70e248c 100644
+--- a/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu381-hevc.c
++++ b/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu381-hevc.c
+@@ -600,7 +600,7 @@ static int rkvdec_hevc_run(struct rkvdec_ctx *ctx)
+ 	if ((!run.ext_sps_lt_rps && run.sps->num_long_term_ref_pics_sps) ||
+ 	    (!run.ext_sps_st_rps && run.sps->num_short_term_ref_pic_sets)) {
+ 		dev_err_ratelimited(rkvdec->dev, "Long and short term RPS not set\n");
+-		rkvdec_run_postamble(ctx, &run.base);
++		rkvdec_hevc_run_postamble(ctx, &run);
+ 		return -EINVAL;
+ 	}
+ 
+@@ -609,13 +609,13 @@ static int rkvdec_hevc_run(struct rkvdec_ctx *ctx)
+ 	assemble_hw_pps(ctx, &run);
+ 	ret = rkvdec_hevc_assemble_hw_rps(&run, &tbl->rps, &hevc_ctx->st_cache);
+ 	if (ret) {
+-		rkvdec_run_postamble(ctx, &run.base);
++		rkvdec_hevc_run_postamble(ctx, &run);
+ 		return ret;
+ 	}
+ 
+ 	config_registers(ctx, &run);
+ 
+-	rkvdec_run_postamble(ctx, &run.base);
++	rkvdec_hevc_run_postamble(ctx, &run);
+ 
+ 	rkvdec_schedule_watchdog(rkvdec, hevc_ctx->regs.common.reg032_timeout_threshold);
+ 
+diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-hevc.c b/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-hevc.c
+index e7ce73f94b48..d597bf61bec8 100644
+--- a/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-hevc.c
++++ b/drivers/media/platform/rockchip/rkvdec/rkvdec-vdpu383-hevc.c
+@@ -557,7 +557,7 @@ static int rkvdec_hevc_run(struct rkvdec_ctx *ctx)
+ 	if ((!run.ext_sps_lt_rps && run.sps->num_long_term_ref_pics_sps) ||
+ 	    (!run.ext_sps_st_rps && run.sps->num_short_term_ref_pic_sets)) {
+ 		dev_err_ratelimited(rkvdec->dev, "Long and short term RPS not set\n");
+-		rkvdec_run_postamble(ctx, &run.base);
++		rkvdec_hevc_run_postamble(ctx, &run);
+ 		return -EINVAL;
+ 	}
+ 
+@@ -566,13 +566,13 @@ static int rkvdec_hevc_run(struct rkvdec_ctx *ctx)
+ 	assemble_hw_pps(ctx, &run);
+ 	ret = rkvdec_hevc_assemble_hw_rps(&run, &tbl->rps, &hevc_ctx->st_cache);
+ 	if (ret) {
+-		rkvdec_run_postamble(ctx, &run.base);
++		rkvdec_hevc_run_postamble(ctx, &run);
+ 		return ret;
+ 	}
+ 
+ 	config_registers(ctx, &run);
+ 
+-	rkvdec_run_postamble(ctx, &run.base);
++	rkvdec_hevc_run_postamble(ctx, &run);
+ 
+ 	timeout_threshold = hevc_ctx->regs.common.reg013_core_timeout_threshold;
+ 	rkvdec_schedule_watchdog(rkvdec, timeout_threshold);
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228074504.3189928-1-piyus%40presceralabs.ai
+2.98.0
