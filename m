@@ -1,92 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798659990;
-	b=G79QCIhqtiianIThO0WKDhAEI+EtcxQGhbrOgYOIdSOHjLa0PHoQiQ8Tc96Jt8bqGbVr
-	 aLNXYixGWaYm7BEgQHDqmbcElNniFeTJfZaos+OH3tnvcna+UnGiOFX1OtRqivTJSt3Y2
-	 dQrKJFIh+kt6IGrErNLOF/DERpONs3cef41UCkRIci1tJvxSzNIokhS+cfLTqpHWhbb93
-	 QJKJ8pwKkU/koBKvXmLs8BHWCoYdaNIZtrPv7TxkU4DWMZwLg23Dv0NwrAcN5QGgK9tDU
-	 W85ecJJ65QdcQt5PRwLfqgZEHF9Ze43gT0ncPx+4s6JscPCZrjxNYPAD0r2Zla321eQ==
+	t=1798660077;
+	b=exwtDK1oQs61HSs1daUWDC1isn6nT6QqoxXO3OmtxbaSXNHwIktJnv/p7fje9QB2k8m+
+	 vvJYigaZ3vKQai/5+CTN4fzld0hLNMQY4zyCI3x8eJoR7d7dEvncN1NX7432j1M+1UwBV
+	 Guy0+qpAenAbWFULYySAqK66PDMd4nkfEWxPI14WPSvX1k1kizTSPieEf7/Qad5xVs+3I
+	 DJatPjw2kXzfD/+MatKWvlnOrWeJHuMNxf+ESb52l9mNCmm+V4vZsZ/BCzGJar69xheup
+	 twfA98+2P3N5H0csJNd3wBJYIPhCiuVvtKAgWrXZ0AiYS2n2FLln1xKs1ai1iLeQFrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798659990;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660077;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=dCjGC6T/O4+fNsPuwCIU6S6bAScbJ+5n3P3buVLbn6I=;
-	b=zQU5WnoB5QM3WkimwPCt42xB2ZpJWdXanvt/5PXyKjUHRALWsUUohPGhbf+Jv4/WwqBf
-	 apvIbcNL3GBRvZ80kG/ECvmD1Q5ayTjLnl7a26MRXnxn4yglc5uiByFn9si3U2GVeo6Fd
-	 XwcWTee6+n2jtNfbf+4U+HJdzGMVabBDbZNZskI0u4LLVlrj9CyMtjBU6tmEJpkt37bpN
-	 106dF10gC1lfVXYuR1gLLVt8xX9X+1hyXB4WaYsg4mV/Nbj9AQmpXQNwfLuycSfQfjt0d
-	 ngkQJTEcKK/ElXuSR5BIuCXpXzDJKpH05Hxmk9/KLM0e0DnTqCx9h55e/ssY9WZJb2Q==
+	bh=bSkzA6j9TW3+o/XBeHfg2Z7ohPoQAvkYlyFd5G7j8nQ=;
+	b=ShtWuQNonoy/A1FhHllp9+MhvlGUA13g7jjqHnoOSNKnTzUgRUMZ7Orzkt0rnxJaYt9x
+	 ENH0xgYkvzrWSOMzlL1ouAB5Da8P5mBZug+BFA4UlmAaC47vPQMA1+oJQybBXLnHZF1dI
+	 3oVu6HU7XMdY2FrXOwwnofhS8zpuQf+DvqqUIB5IGprSI8dDqn06AsinobkiDUcUMTm5F
+	 EL1GRcP+ABLXgFx61zcGJO9CvqU2QxB7/YM9fWpEMQe8JMEPrDz5AnTVZKKdWIwQfwUlv
+	 px1payG/xscivn2p7dZdfjTDGfQ/9LQCf8esR9a3A0QLfLVCHWmoDcXtdT2XEEVVfbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fFfTfvm4;
-	arc=none smtp.remote-ip=209.85.219.44
-Received: from mail-qv1-f44.google.com (mail-qv1-f44.google.com [209.85.219.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xd0p1ILz;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AEFF606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 19:46:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AEFF606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF16C606A685
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 19:47:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF16C606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fFfTfvm4
-Received: by mail-qv1-f44.google.com with SMTP id 6a1803df08f44-9266fa1334fso40729196d6.1
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 11:46:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xd0p1ILz
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4f1416dd8a2so3469353f8f.3
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 11:47:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798659988; x=1799264788; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dCjGC6T/O4+fNsPuwCIU6S6bAScbJ+5n3P3buVLbn6I=;
-        b=fFfTfvm4XPBNgHuokM8W1xstwUr+DXhn9fvqiY6nexlGfFn5m+VpwndrCx0MYDVQNe
-         zJKjITZxSWJNyCT4m/+9OSh7iVW9BB6jaocr9L3hCjCN2adKJoCwkS57QabqzXm90eN0
-         z3p5Dsk10EeVjL0ACEQGnZi5ZagwI4beSDxH3pRDA73TRnU30vZEE8fXBrNskvDgKfc/
-         guVBLsAvDGyh+GUfzUQtK0TkYwFjMH95VMtnwped9PJolXEEpcCBQ7JY+c273sMvcZ26
-         aB2Nk7z1yyATnIJ8PWaITjsBswSZ7eflSyWmGn1HHOqZM0CI2dNsetXqIEL1MgGm+K+o
-         6XPA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798659988; x=1799264788;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798660075; x=1799264875; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=dCjGC6T/O4+fNsPuwCIU6S6bAScbJ+5n3P3buVLbn6I=;
-        b=b4pJfYjlN0VApdeL8bg0sqf1hhQ2GojnINf/ZSr9XPhSoFm1DSGN7uFhf8ImozQFAD
-         dU9ZP3FFXOW0nLQ9W5DvP66nelFwKkM5UyxJhjWBw3sSraz7sPbppJID08hvTyeJon7b
-         l0Y+UIE4ElZekoAjH+oAsu9OPhzr8v3+16hqz7XFpwVAfvKqxPYIlIQXZDvYseA9YE5f
-         o+ee8e+0u9VW4vXGMUI9rEZ8/XWtjmtzo0Vrtbmn2WWm//2oP8aWkPWhtTX5MPFLxA6f
-         DvTxkQ6TAfx0joXfmJAiQN/zG9XEWCbEI51eBKnd31LlF6pNgzQVP8z6Nx9qyTxP91V1
-         PpIQ==
-X-Forwarded-Encrypted: i=1; AL+hErHxgr9rJ3IVqkYxnPeHEzwT71E4BqAEXnGO2FxBzSYI9VEmZ397tW8RybVj1WwwocStitlWUNjShZagkdE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG5IeavT3+UtM+E8D66ZxBOy7Gf6TLcwfoDbLwRThcROrOg50pV
-	KBrm3U3arl9Vlq1M+IiJcA42fu6ieZ6PriG2DIzbYH7vOpnfU3xBenog1flS
-X-Gm-Gg: AZFdTZd87mRDiYwrzGPGEMWheJo8u7mMn3g2Nn/dk3FGKsdJM/jUTq0Ur+mrUOKhCOY
-	RTZsitolJdQD71wunnfwRH+88ABVHMzMWLI39gMfHIPE2Co9c60wAEZzkrfoJQdDBS0jyw0k0of
-	7oy2kiY0WsR3eVqnayQhCoAaTL8df1+aUE0S+em0XpQin871DRDIj4/Un9JMSNWFMuVBpgdPcsu
-	o1OdVc9gNJMvo0uKh7Hbj1GP3dFfUTBK+mubc0MzteIvxRR9wumeP1w+NGUbe8xlnZHjUN7E1Rh
-	ZpB8CbPqtrfZZhaWoeh1Xka9WRPrpfb2uglhA2zaGxG+7FGSixqIWsGRkJj+t5J5ghsM7L9yDIi
-	k+8mfnVWdFP3ahiQYXDgruv1jBQDGCDl6d/QNv4Va2ATfJ6vdNGGytgsupwTuXf37PCPs67NfY2
-	YTnDtEQJfQ2lEAkVHy3fZE1rKfLNe0BHJfGFZnAvHYWB8cHR+Pwxvr4zBKkUXjqQIlR0Zz3zzLx
-	XjK2fI30LHijXG0l+2LVDkUQKMvFXDTuh9/+JycewUKFE3uDX5PlQRZVPTTrPoQYWaX1MyUE0Qv
-	zQu5LqJz97+0AHYCW5ccPPmOJw6BkUStqx9JtpXJjUXzRpa1PWIaKZ0gnLdWDDtnQ+Grf+ex9NJ
-	d+SrYf+PB52juaImVKuRujqn3qnYTYWc2kYL8KdD49XHHmS/caVZphh0wGwSf2QQ5/tXOAUifrQ
-	xnPZYVW79RSs32mxqncwhDnUFDtBDCHvxj
-X-Received: by 2002:ad4:5c63:0:b0:924:8af3:52d9 with SMTP id 6a1803df08f44-9249fd0587fmr518195936d6.54.1798659988448;
-        Wed, 30 Dec 2026 11:46:28 -0800 (PST)
-Received: from localhost.localdomain ([104.39.216.13])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247eb077bdsm282343856d6.18.2026.12.30.11.46.27
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 30 Dec 2026 11:46:28 -0800 (PST)
-From: Myeonghun Pak <mhun512@gmail.com>
-To: johannes@sipsolutions.net
-Cc: linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH wireless] wifi: cfg80211: update RCU pointers before freeing in reg.c
-Date: Wed, 30 Dec 2026 14:46:24 -0500
-Message-ID: <20261230194624.30475-1-mhun512@gmail.com>
-X-Mailer: git-send-email 2.47.1
+        bh=bSkzA6j9TW3+o/XBeHfg2Z7ohPoQAvkYlyFd5G7j8nQ=;
+        b=xd0p1ILzQniqsfmjJmQI2Wb2SRzayIXedzrUkPajsUHjqIdZDpqoM/vfYOM9As8zcW
+         r8qcQvSB1I7NjBF1wM9Hr9z00scLF7hFgAaLJsJqOe/c+8JgonuGtIUK+Buxr4aYqaY8
+         UMrk4OCQus9x6pRuFCRx0HgAuAOtngKmXTMua4YSU5plns2Ei1r6dkcWBCH/om+DhhiJ
+         cjYKzUWR9rCsXYGUay2wonEEkQlW2eXVhhLb8gEyO4GSAR4ssPEnputx+wA277SBIWvc
+         WCwVV9/DOi+GrwsH28pYdZz++7dQS50wzzuOeHfmUoKOQl5XhnPEsIlUlKMBtC+CG1gV
+         xFBw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798660075; x=1799264875;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bSkzA6j9TW3+o/XBeHfg2Z7ohPoQAvkYlyFd5G7j8nQ=;
+        b=a9NKhicoWp8DiKVHfK+DDk51igQ1kkcquZY8Ccvfph76taI3ugkU+KTNS8hMlfoDwy
+         lwsK1Q8Bh6+yFBZ1cFayRXi++Lum5qK5omb1KwBCH8XmBK2PHkIDI49VHzYM4ZmyQMt4
+         4gOop7f/iSuMWoOra5aykF4jSAzK4RLp/sk1ikuAHlnCva7/phRIMYmB6Y83nVOjtWiF
+         R+PdDtXRIHtlAzacp0svV8QIHQGxV8BeyVo+wNiMKGeX7sVzJ4fifmmzpL5EhOEqODrg
+         Z4m6t8+yJQ2lvJYIAXUFbRnFyoY1eILg6x5CulZ7laPTLGQe+vbaLV+oK29+XVN+d2If
+         98Ag==
+X-Gm-Message-State: AB4q+uGGs3ujPxFpOk0tWh5qhStJ2Obd+NScBVB1epdVvgdRy2qgz3B1
+	GMoantZlJ8bF8ijXZ1MV8YDEiOghzb4GyEAV/FBOztzPQopiCiPPp2P9
+X-Gm-Gg: AZFdTZd0c/CEU4IahxIs39hXVtzuJzb67KTCE3XIPSz5FzDG9rVLMWFcaDvb1Gg+odF
+	vOPGTcKd3JubOP3pIp5uyh8p0So1doPsMggH4IbhHSF0QE7XYiT1iUgWoCEFSlq/npNDFcdyQKB
+	aRodFH1czegRCm4PCpJiZbaD5ihEBbRF8Iv03RMoRQtpAdBSMU3vs7cbp7lFy63QK45aVVX+law
+	yWjFUVgamjd77UxQzMoAXrtD16RydO9jXvWFmjTjLRzXGwQ2InQrLm2GUEeEe1dIKNkPjCsZtTI
+	B7mUbsb++a9yZCGgxuCo3SrKUjS+CMYkpllxDh2635buQUaVIjWdf9qKjgSnl9ZXiYS/nVLhoRR
+	J9wlMifulum8sMwUmPx4EWO6yl8iMYY3rFqzwbdewLgGEDDoRQ7OsO6hYSn+Rkx3nS3p32n6Glr
+	BkGt9uTIs31abkWSVCpoe2dcSG4eXzelReA3nPzqkXVQ7s5rPNcT8ISVzMXRhGlt+tNVMHvnLRs
+	EdOmgzHWxodQDutXnilucKbkLXGYpUszfkVobpuUaQkGjkAoTDSk3XXjFrWhm08w1y8VxdC9wm7
+	/TlzZmwGN11PZ33FBBSgaPKdkeLTZqWQzyEQ42La/9yJRwNFwhBQvLt9B/UNSSb7kX2Cqulue0B
+	sxnEAddC7qAmsEHDsJivtCm8/gA9IpwuKR19gsRQAe07Q//wn+a7/5cj+pkro6QV54w==
+X-Received: by 2002:a5d:5345:0:b0:4ef:8e1d:4cda with SMTP id ffacd0b85a97d-4f00e1e65efmr29643139f8f.51.1798660075027;
+        Wed, 30 Dec 2026 11:47:55 -0800 (PST)
+Received: from nixos ([2a0d:e487:6ef:7157:76c6:b8a2:cffe:8619])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8a077ccsm59248468f8f.26.2026.12.30.11.47.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 11:47:54 -0800 (PST)
+From: Titouan Ameline de Cadeville <titouan.ameline@gmail.com>
+To: netdev@vger.kernel.org,
+	linux-nfs@vger.kernel.org,
+	keyrings@vger.kernel.org,
+	David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: linux-kernel@vger.kernel.org,
+	Wang Lei <wang840925@gmail.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>,
+	Benjamin Coddington <bcodding@hammerspace.com>,
+	Steve French <stfrench@microsoft.com>,
+	Thorsten Blum <blum@kernel.org>,
+	BINAND Nicolas <nibi8z@proton.me>,
+	Titouan Ameline de Cadeville <titouan.ameline@gmail.com>
+Subject: [PATCH v3 0/2] keys: reject userspace-created dns_resolver and id_resolver keys
+Date: Wed, 30 Dec 2026 20:47:41 +0100
+Message-ID: <20261230194743.427843-1-titouan.ameline@gmail.com>
+X-Mailer: git-send-email 2.51.2
+In-Reply-To: <20261229001646.338502-1-titouan.ameline@gmail.com>
+References: <20261229001646.338502-1-titouan.ameline@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,148 +117,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-reg_update_last_request() and reset_regdomains() pass the old object to
-kfree_rcu() before they replace the RCU pointer to it. If the updater is
-preempted in between, a reader that starts after the grace period has
-begun still finds the old object, and can use it after it is freed. Any
-user can be that reader with NL80211_CMD_GET_REG:
+These two key types run /sbin/request-key for a description chosen by the caller that have no ->vet_description() to restrict who may create the key.
 
-  CPU 0                             CPU 1
-  -----                             -----
-  reg_update_last_request()
-    kfree_rcu(lr)
-    // preempted, grace period
-    // starts
-                                    nl80211_get_reg_do()
-                                      rcu_read_lock()
-                                      lr = rcu_dereference(last_request)
-    // grace period ends, lr is freed
-                                      lr->user_reg_hint_type // UAF
-    rcu_assign_pointer(last_request)
+For dns_resolver this lets an unprivileged task in an empty network namespace have a name resolved in init_net and read it back with keyctl().
+There was the same fix pattern in 3da1fdf4efbc.
 
-Replace the pointers first. wiphy_regulatory_deregister() has the same
-order, but wiphy_unregister() has already unlinked the rdev and waited
-for readers that find it through the list, so that change is mainly for
-consistency.
+changes in v3:
+- shortened commit messages
+- publish cache credentials before registering the key type so the new vet_description cant observe a NULL cache during module load
 
-The case of last_request was found by fuzzing, the others by code
-inspection. The first two were reproduced with a test module that holds
-the updater between the two statements, and not without it. With the
-patch, the same test is clean. The KASAN report for last_request:
+Titouan Ameline de Cadeville (2):
+  keys, dns: reject dns_resolver keys not requested by the kernel
+  NFSv4: reject id_resolver keys not requested by the idmapper
 
-  BUG: KASAN: slab-use-after-free in reg_last_request_cell_base+0x76/0x80
-  Read of size 4 at addr ffff88800bf5f814 by task python3/194
-  Call Trace:
-   reg_last_request_cell_base+0x76/0x80
-   nl80211_get_reg_do+0x393/0x560
-   genl_family_rcv_msg_doit+0x1e5/0x2c0
-   genl_rcv_msg+0x41e/0x6d0
-   netlink_rcv_skb+0x124/0x350
-  Allocated by task 178:
-   regulatory_hint_user+0x185/0x3b0
-  Freed by task 0:
-   rcu_free_sheaf_nobarn+0x1d/0x50
-   rcu_core+0x55f/0x1830
+ fs/nfs/nfs4idmap.c         | 18 ++++++++++++++----
+ net/dns_resolver/dns_key.c | 18 ++++++++++++++----
+ 2 files changed, 28 insertions(+), 8 deletions(-)
 
-Loading and unloading mac80211_hwsim 44 times under concurrent regdomain
-updates and NL80211_CMD_GET_REG reads gives no report with or without
-the patch.
-
-The analysis, the fix, the reproducer and this changelog were made with
-AI assistance.
-
-Fixes: 458f4f9e960b ("regulatory: use RCU to protect global and wiphy regdomains")
-Fixes: c492db370c17 ("regulatory: use RCU to protect last_request")
-Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
----
- net/wireless/reg.c | 33 +++++++++++++++------------------
- 1 file changed, 15 insertions(+), 18 deletions(-)
-
-diff --git a/net/wireless/reg.c b/net/wireless/reg.c
-index 62c1a90dc80d..29505987bc74 100644
---- a/net/wireless/reg.c
-+++ b/net/wireless/reg.c
-@@ -283,14 +283,6 @@ static void reg_free_request(struct regulatory_request *request)
- 		kfree(request);
- }
- 
--static void reg_free_last_request(void)
--{
--	struct regulatory_request *lr = get_last_request();
--
--	if (lr != &core_request_world && lr)
--		kfree_rcu(lr, rcu_head);
--}
--
- static void reg_update_last_request(struct regulatory_request *request)
- {
- 	struct regulatory_request *lr;
-@@ -299,32 +291,35 @@ static void reg_update_last_request(struct regulatory_request *request)
- 	if (lr == request)
- 		return;
- 
--	reg_free_last_request();
- 	rcu_assign_pointer(last_request, request);
-+
-+	if (lr != &core_request_world && lr)
-+		kfree_rcu(lr, rcu_head);
- }
- 
- static void reset_regdomains(bool full_reset,
- 			     const struct ieee80211_regdomain *new_regdom)
- {
--	const struct ieee80211_regdomain *r;
-+	const struct ieee80211_regdomain *r, *old_world;
- 
- 	lockdep_assert_held(&cfg80211_mutex);
- 
- 	r = get_cfg80211_regdom();
-+	old_world = cfg80211_world_regdom;
-+
-+	cfg80211_world_regdom = &world_regdom;
-+	rcu_assign_pointer(cfg80211_regdomain, new_regdom);
- 
- 	/* avoid freeing static information or freeing something twice */
--	if (r == cfg80211_world_regdom)
-+	if (r == old_world)
- 		r = NULL;
--	if (cfg80211_world_regdom == &world_regdom)
--		cfg80211_world_regdom = NULL;
-+	if (old_world == &world_regdom)
-+		old_world = NULL;
- 	if (r == &world_regdom)
- 		r = NULL;
- 
- 	rcu_free_regdom(r);
--	rcu_free_regdom(cfg80211_world_regdom);
--
--	cfg80211_world_regdom = &world_regdom;
--	rcu_assign_pointer(cfg80211_regdomain, new_regdom);
-+	rcu_free_regdom(old_world);
- 
- 	if (!full_reset)
- 		return;
-@@ -4212,6 +4207,7 @@ void wiphy_regulatory_register(struct wiphy *wiphy)
- 
- void wiphy_regulatory_deregister(struct wiphy *wiphy)
- {
-+	const struct ieee80211_regdomain *regd;
- 	struct wiphy *request_wiphy = NULL;
- 	struct regulatory_request *lr;
- 
-@@ -4221,8 +4217,9 @@ void wiphy_regulatory_deregister(struct wiphy *wiphy)
- 
- 	reg_update_cell_hint_num(wiphy, -1);
- 
--	rcu_free_regdom(get_wiphy_regdom(wiphy));
-+	regd = get_wiphy_regdom(wiphy);
- 	RCU_INIT_POINTER(wiphy->regd, NULL);
-+	rcu_free_regdom(regd);
- 
- 	if (lr)
- 		request_wiphy = wiphy_idx_to_wiphy(lr->wiphy_idx);
-
-base-commit: 8a4df7805a923c5064cfbd342a3a37816f262368
 -- 
-2.47.1
+2.51.2
 
