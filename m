@@ -1,75 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798667674;
-	b=2QIhMCv3x6y0AeM30EZ0Ev42fw4LS4eatZl9LJT9Q8hpYMpFDj3ZQXywcW8pbZPCUUnJ
-	 n3FkZNmWMzox/mIjrV7V2mTW8QzmlBoYLFy9QCySNZkhS9K020M2As5+G1Mql8/CCEAyw
-	 CJPjxMxdV9Z6jiEpBf1tjlQ3CVINjVyPpnsgnUZPQVg2iDIXa+gSjmXKTv4tezf6iupfh
-	 rvIDkeXMK3NKbx8SxkLIKUZf2AQGlvMk79UTNtyO40/hraRt9Fg2fXtrb1NR7ws8Askiv
-	 rCYT043vcHxSqAizTrgw5CqPLSYDZTEEYCb1o3xyOtGSssdkeCSJA2CHvD1CLvX1J/Q==
+	t=1798667944;
+	b=jeH9OrMsN4Eo85OK5UWqZJCNQT0vnfjVpf4zHDp8xHo+M3PxGQKQBqk13kcmvGK8n5H0
+	 K8YtT5nLsdlxYpJRL/k2/zBLIude5Tm/p9mSlSnsKlROlBo8eaxKffycdPO5M8frZ2R37
+	 kxyFtPBXeqX9UjzqzQkKVw3KncCXWP7grlAJgrvdrU+sNwfWprrm+/dHw98YrmTnR73ti
+	 lOhWUKLgURtDbXwM/BK2h0A8cpnsiggFF31AtFV2jVVHyEycIm9PM8R39btV4TUCZQA2t
+	 ORcMEqiONb5h0ljNIRzi1RYKV7c/7DLtl/lkyE8Ra9OVHRp1wksnguWT6pmmvouzRAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798667674;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798667944;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=0HSQAWQmg++b6WErT3K6MTg1qWMhrmYTSEw633/uIng=;
-	b=l2QhYU7tri0MvVirgxYGu050/kRoao9RtNkRkjUnlEMjY3Wz8gGH5CEd5G7VnmsOwVV/
-	 Be1Cl4WgWpVSVixMbwE/w9KpRRd0aUYcoARXBO3mEIMpgKL6sFZ5RNleTXSNLp0Uw+G2c
-	 KllJHCkCYGSiODAVzv45780kEl475JZhiaw4G362LaRLvbpNogmyOpUMOOmuiID2UhWNc
-	 W52qPZhzQk0tDQ0HOuuICUPJLUax6TGRcjTcCMB6yIC/DuqICSKyCyeiLXt7mZ8FptkbW
-	 VVI+4nfsFbyZuaOaFT3T2r8q3W8rcF51YcRKEJdeEvO4VmlmUj8O56gUVzl841niPYA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=KPgvuY4O2I/YFuS1yn4GtAM3WUO9DSOlpa4YCbc+KNI=;
+	b=1D1a0OkrieRAQIuf1qABaQ/eSPABbPMOIlXuRV0cYE+BC0+ou5Olm+RERH3ANtomGvd+
+	 OULwlmugeXyyxHKiLMJTUcS+ulSgz78LnvcX5sTE37HH1pyjc221ZQyfT/OhNzCeDhhog
+	 LGsKKTH7yI8aXv2qhCIYPa99RcB8y3Ya4wq88uHfjBv2epYDsftnDBcispc0xCFyZOE7E
+	 O/tCzxxeXZ8Ki1SLsa5vv2wY2QwV0+e8eRgJ3Q+NodcCYCtoGWiYw4EyeJjyYM7r8DVw3
+	 NqpmwmIf0y/p3oE/fht7el0G5dpuTzpLXW1pVElS+Hi3M4g/CwwZ5IN7ZDiliyWVwDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--wfelipe.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gK9l+fuO;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AqjpFyzg;
+	arc=none smtp.remote-ip=209.85.219.43
+Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2663B606A684
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 21:54:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2663B606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--wfelipe.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DE61606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 21:59:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DE61606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gK9l+fuO
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4b597558c4cso7600509b6e.1
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 13:54:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AqjpFyzg
+Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-9248f394562so88586506d6.1
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 13:59:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798667673; x=1799272473; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0HSQAWQmg++b6WErT3K6MTg1qWMhrmYTSEw633/uIng=;
-        b=gK9l+fuO1JfeJK6cbFvSUxyMc89ZWil08XcsCvVKrxDoqXL5oGlvORT6q5vS+osgBF
-         8DfTDoRAKhiCxricConAYorunb2pYjC2n866ijQtk/yxG1a1pN4eptwt+kkgigO/W+Xq
-         Wub4Ox9JELiz9CTEU5vCwIHs+2XM2J06gEBKyJaQlnhgKjWXAE5OVMOiZxrHJJuKWf0j
-         GjES3sGjeLUsF0rC+KOkJZNmpzVp0aP91m+bAuqWMS2wSNMaeBkA9V1BpPyOOyy9iS9Y
-         EvNFsj+zkae5WZPwjKUWCiwcwK/nvGiyjY0a/rVPfnKfPaGjwZEFXpCAl81r9ZBfjQzd
-         O+Gg==
+        d=gmail.com; s=20260707; t=1798667943; x=1799272743; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KPgvuY4O2I/YFuS1yn4GtAM3WUO9DSOlpa4YCbc+KNI=;
+        b=AqjpFyzg2I9tQw+rj7VehBO2vei75EFA2mu1Yztqqm0eGtzpZXJVyqpdObT1B94N8X
+         2JTy2qyknAyEYBXhBJno4NOYLEAXMQ2q+hTPdAqOBSIu0gM5augZOHlnN+42+/k1LPDd
+         p4gpHIHStC3Czt33QoGTOiffN4+mKHZjxEUWrHl5gvUY6u++6C25BDkkYtF9Ba9d2AdQ
+         oBSYf0bRgeH/pVE9uvBp1PXCUT6jgdKNtuLxnI4f+UzXPhkQ8zo3yhUXLHuucaRAXPMc
+         0cIPLWncQ4tZenDk2vlmOQ4vQsC9Lnw8nybsdc7jDWhJW7g4rU/XfKoNi/kjs4RuxpLi
+         NqYQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798667673; x=1799272473;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798667943; x=1799272743;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0HSQAWQmg++b6WErT3K6MTg1qWMhrmYTSEw633/uIng=;
-        b=spC0M2S9IHWC0rJu1HIj4lTKWDDSg7BRAqhecec+V1ViuMxZVv6kQvKpofLHnXRDNG
-         pqM/YABccstyIrAXmD0xFrTavdURkr+WGuIi/octI7rxGp0WupDCyUBDAjqpDdYrsQcB
-         eTsUkdMXZy3Ic6baIU3EVoJFIdNK7q/IDcsC7jpKhchJnPlvsEVSo1AMR8WbRIimZlQ8
-         2wadywmgX/XT4vR7Ts2HJP3nTvF2RtOTAKRvZnYXn18d2epv0x7faZVO6C/aw37xyJSd
-         gcGOByOEHOtn0bbtxY470f4daHIRRiDCPNPSDGwOwv1EgFfetyg7cAkdKKc8UIi705r2
-         ZxjA==
-X-Forwarded-Encrypted: i=1; AL+hErFDeKe1zrVG3ZuVj3CjTl0/Dc+d1TVBRQwNSN5405N6I1g/Uta9vnjBhvHojhz2FsklHhCzUEj0EkKa3xQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHI1xQqncvSXvbtBbmdQ+U2wITwDC5sH1aal0rh5m5tdzkcPo1Y
-	r/C/EVb0vYlKNhI0/oawNRk//B7/dXPmMynqyMM1VmBTfjGb99OEkDCy4ok20EzqTZeluOE/5lk
-	ce6DxMQ7HRg==
-X-Received: from jabay1.prod.google.com ([2002:a05:6638:4101:b0:624:d051:f90c])
- (user=wfelipe job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:c233:b0:582:4a0d:8cd3
- with SMTP id 5614622812f47-589a4a6914cmr22052505b6e.44.1798667672809; Wed, 30
- Dec 2026 13:54:32 -0800 (PST)
-Date: Wed, 30 Dec 2026 21:53:58 +0000
-In-Reply-To: <20250610045321.4030262-2-senozhatsky@chromium.org>
+        bh=KPgvuY4O2I/YFuS1yn4GtAM3WUO9DSOlpa4YCbc+KNI=;
+        b=fSJvtJOa14DRhfs6g5few5xsAppPyjfSEN/szaEJl/fOe0CDIVYGL7hVQAJ7NfYtEY
+         iaheRs/xd57ipJm1WydG3K14OUFhdb4zRQa+YoxIFlDWRMps3IppZqZCgowCF8+7z0Sh
+         BlL+hvO0ujtivCGw00ZKdZOHBMu0WdUhTratVMEH0zipN1lJr/Plv+7NsL9NGBhBQ5Pw
+         ZdvzTViRL/q0pOV05q9CQKXfmNLqI4d3shAAH3c+pwxYalkstBzYyM6etooToalUDNM4
+         T0sd1Xc60e2ntT4578J2jLr6OSUYp7tMQDHT1xtkTMY/b9hGJRCNUAEzXiNagY5N0EL/
+         9Skg==
+X-Forwarded-Encrypted: i=1; AL+hErGK7DTU5sSFzGP2jgIpPkMOilacL//rlBPq8NvHt+d/zSHKlgLWIpuBkuy2SoNnq2B4nCXe3fHSqDiEjJ0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0vx9gC6wlQriEqsB0tVm1Pr8q7zQtd5dCsKy8dX0b5YzJgtJa
+	qecVIcySZazsLnrIvlmU2V20f776FIlJTPP7UhfL0R3DPnu/givANeY=
+X-Gm-Gg: AZFdTZeExEOKEIhZYStT+BAYe7eOV3pypJt6gdNSk/f6h0VFSNkLN5guRfVdrYj6Qsd
+	BVOouF3gxjozpL7ihPlYtbW0i8ZBRb5x10nGTwUkKleCNVm4JLQFiXYRO221vxdsM/7Z8ig0qDi
+	KJOQbvadnbKL5fmH3Wr/MNyvUVXHhalh9FL1cv7DwGuixjXT6I25lo51YxAqa9gZTXgrv0IIFzN
+	1z7lBWye24ilQndprerNrR9xTAGSrR2RcHhmOlwbBpoHGwg15NkmQjQPRnmdXz0Lo07IYAAy1WV
+	8lkZnAddAprzZpgT4K2nsmw77troSeu8jer2Z9CQMbyiWmj9iwuLiC5XieCWn/KvRjYeaf74I5v
+	K5tzC750VgSmTE97hrk8r9BjYggOa1xB1oD/a2QkgPQNPaoC3emUphLeBoSw1SMewlatdKYvl1K
+	k2i/tZcgqPZvGjIif6RAFBk4pa9+YgMvQuoAllEAbCfkxhizNOZSST9RkbQjmgaOSEnL14uURTg
+	yQl+Dlz/J5TQuI9Mi0mhsktQQly8yrU1SA41Dn9hcAcimEjVqPGSIBMo4GLtnciPEbL1OlCz7h/
+	Ze/fNjUTFpW5lTBWLjNehpSZ0TeB6Z7+8kD5iu3dhham3FELJVsMR9BloBrzxadfc/iDKR8mA6v
+	auSE4D5L9+DzBSP0Sl+xs3zZ19jh3g+mnueCOe8jmVkncaHX/KZB5iD+hzhwqYSSqxUytuTyhvr
+	+HUbHV7EyiS9k=
+X-Received: by 2002:a05:6214:4599:b0:924:8922:77a5 with SMTP id 6a1803df08f44-9249fcfdcc7mr437417726d6.22.1798667942992;
+        Wed, 30 Dec 2026 13:59:02 -0800 (PST)
+Received: from localhost.localdomain ([104.39.216.13])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9265863599fsm177914486d6.38.2026.12.30.13.59.02
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 30 Dec 2026 13:59:02 -0800 (PST)
+From: Myeonghun Pak <mhun512@gmail.com>
+To: netdev@vger.kernel.org
+Cc: Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	Myeonghun Pak <mhun512@gmail.com>
+Subject: [PATCH net] net/packet: order fanout num_members accesses against array updates
+Date: Wed, 30 Dec 2026 16:58:54 -0500
+Message-ID: <20261230215854.80288-1-mhun512@gmail.com>
+X-Mailer: git-send-email 2.47.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,169 +101,125 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20250610045321.4030262-1-senozhatsky@chromium.org> <20250610045321.4030262-2-senozhatsky@chromium.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261230215400.1072169-1-wfelipe@google.com>
-Subject: Re: [PATCHv2 2/2] fuse: use freezable wait in fuse_get_req()
-From: Wilson Felipe Pereira <wfelipe@google.com>
-To: Sergey Senozhatsky <senozhatsky@chromium.org>, Miklos Szeredi <miklos@szeredi.hu>
-Cc: Wilson Felipe Pereira <wfelipe@google.com>, Peter Zijlstra <peterz@infradead.org>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, fuse-devel@lists.linux.dev, 
-	linux-fsdevel@vger.kernel.org, linux-pm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Sergey, Miklos,
+__fanout_link() stores the new socket in f->arr[] before it increments
+f->num_members, with an smp_wmb() in between. packet_rcv_fanout() reads
+f->num_members with READ_ONCE(), and nothing orders this read against
+the later load from f->arr[].
 
-While investigating syzbot warnings, I found one linked to this patch.
+Most fanout modes compute the array index from num, so the load from
+f->arr[] depends on it. In PACKET_FANOUT_ROLLOVER mode (or with
+PACKET_FANOUT_FLAG_ROLLOVER), fanout_demux_rollover() only compares the
+index with num. This is a control dependency, which does not order two
+loads. A weakly ordered CPU may see the new f->num_members, but the old
+f->arr[1]:
 
-Commit 14cbb72d7595 ("fuse: use freezable wait in fuse_get_req()")
-switched fuse_get_req() to wait with TASK_KILLABLE | TASK_FREEZABLE.
-With CONFIG_LOCKDEP=y, freezing a task blocked in fuse_get_req() while
-it holds VFS or FUSE locks (such as sb_writers, directory/inode i_rwsem,
-fuse_inode->mutex, or folio locks) triggers the locks-held warning in
-__set_task_frozen() at kernel/freezer.c:139:
+  CPU 0 (__fanout_link)              CPU 1 (packet_rcv_fanout)
+  ---------------------              -------------------------
+  // num_members == 1
+  f->arr[1] = sk
+  smp_wmb()
+  f->num_members++  // 1 -> 2
+                                     num = READ_ONCE(f->num_members) // 2
+                                     fanout_demux_rollover()
+                                       // no room in f->arr[0]
+                                       if (++i == num)  // 1 != 2
+                                       po_next = f->arr[1]  // old value
 
-  WARNING: kernel/freezer.c:139 at __set_task_frozen+0x75/0xb0, CPU#1: repro_fuse_free/80
-  CPU: 1 UID: 0 PID: 80 Comm: repro_fuse_free Not tainted 7.4.0-22496-gf69035c81d74 #47 PREEMPT(lazy)
-  RIP: 0010:__set_task_frozen+0x75/0xb0
-  Call Trace:
-   <TASK>
-   task_call_func+0x7d/0x100
-   freeze_task+0x8c/0xf0
-   try_to_freeze_tasks+0xe6/0x2c0
-   freeze_processes+0x4a/0xc0
-   pm_suspend.cold+0x1e1/0x356
-   state_store+0x6c/0xd0
-   kernfs_fop_write_iter+0x160/0x230
-   vfs_write+0x25a/0x590
-   ksys_write+0x79/0xf0
-   do_syscall_64+0x108/0x600
-   </TASK>
+The old value can be a socket that has left the group. __fanout_unlink()
+does not clear the last entry, and packet_release() frees the socket
+after synchronize_net(), so this is a use-after-free.
 
-This happens both before FUSE_INIT completes and after initialization
-when fuse_block_alloc() returns true (for_background && fch->blocked, or
-while io_uring queues are not yet ready).
+Use smp_store_release() in __fanout_link() and smp_load_acquire() in
+packet_rcv_fanout(). Also use WRITE_ONCE() for the decrement in
+__fanout_unlink(), which races with the same lockless read. It needs no
+ordering, because a socket that a reader may still find in the array is
+freed only after synchronize_net().
 
-Syzbot has already been hitting this upstream, though the reports were
-routed to linux-serial rather than FUSE because on kernels without nbcon
-8250 (commit d3539347022a), printing the WARN_ON_ONCE from inside
-task_call_func() while holding &p->pi_lock triggers a secondary serial
-console lockdep cycle:
+Found by code inspection. x86 does not reorder the two loads. On arm64
+the problem did not show up in normal builds either: both compilers
+tested turn the two comparisons in fanout_demux_rollover() into
+conditional selects, so that the array index depends on num after all.
+Nothing requires a compiler to do this.
 
-- https://syzkaller.appspot.com/bug?extid=622acb507894a48b2ce9
-  Syzbot bisected this report directly to commit 14cbb72d7595 and
-  generated a moderation-only RFC proposing TASK_FREEZABLE_UNSAFE in
-  fuse_get_req() that was never sent to fuse-devel:
-  https://lore.kernel.org/r/53fcf56a-db74-43f3-81be-bd5bac1c0d4f@mail.kernel.org
-- [syzbot] [serial?] possible deadlock in task_call_func
-  https://lore.kernel.org/r/6a77c53d.01d0871a.3a0d52.0079.GAE@google.com
-  (Later auto-obsoleted once nbcon 8250 stopped the secondary serial
-  lockdep splat.)
+Reproduced in an arm64 VM on an Apple M4 Pro, with a test build that
+keeps both comparisons as branches. A user-space program adds sockets to
+rollover groups and closes them again while packets arrive on lo, with
+rcu_expedited set to make the closes faster:
 
-I was able to create a small reproducer using AI that works reliably.
+  BUG: KASAN: slab-use-after-free in fanout_demux_rollover+0x454/0x904 [af_packet]
+  Read of size 8 at addr ffff0000052c64d8 by task init/76
+  Call trace:
+   fanout_demux_rollover+0x454/0x904 [af_packet]
+   packet_rcv_fanout+0xf8/0x3ec [af_packet]
+   deliver_skb+0x100/0x198
+   __netif_receive_skb_core+0xbb8/0x1490
+   process_backlog+0x1d8/0x48c
+   net_rx_action+0x33c/0x6f8
+  Freed by task 89:
+   kfree+0xd0/0x2d4
+   __sk_destruct+0x2f4/0x3d0
+   sk_free+0x40/0x88
+   packet_release+0x880/0x908 [af_packet]
+   sock_close+0x14/0x20
 
-Would you prefer reverting 14cbb72d7595 or switching to
-TASK_FREEZABLE_UNSAFE? Happy to send a patch.
+In 1.4 million joins, 32 sockets were read after they had been freed.
+With this patch there was no report in 1.1 million joins.
 
-Thanks,
-wfelipe
+Also tested on x86-64 with psock_fanout from the selftests, and with
+sockets that join and leave rollover groups under traffic.
 
+The patch, the tests and this changelog were written with AI assistance.
+
+Fixes: 77f65ebdca50 ("packet: packet fanout rollover during socket overload")
+Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
 ---
-Minimal reproducer (reproduces reliably on mainline with CONFIG_LOCKDEP=y,
-CONFIG_FUSE_FS=y, and CONFIG_PM_DEBUG=y for pm_test):
+ net/packet/af_packet.c | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-#define _GNU_SOURCE
-#include <fcntl.h>
-#include <signal.h>
-#include <stdio.h>
-#include <string.h>
-#include <sys/mount.h>
-#include <sys/stat.h>
-#include <sys/wait.h>
-#include <unistd.h>
+diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
+index 5aa539d04..6632f0ab7 100644
+--- a/net/packet/af_packet.c
++++ b/net/packet/af_packet.c
+@@ -1500,10 +1500,12 @@ static int packet_rcv_fanout(struct sk_buff *skb, struct net_device *dev,
+ 			     struct packet_type *pt, struct net_device *orig_dev)
+ {
+ 	struct packet_fanout *f = pt->af_packet_priv;
+-	unsigned int num = READ_ONCE(f->num_members);
+ 	struct net *net = read_pnet(&f->net);
+ 	struct packet_sock *po;
+-	unsigned int idx;
++	unsigned int num, idx;
++
++	/* Pairs with smp_store_release() in __fanout_link() */
++	num = smp_load_acquire(&f->num_members);
+ 
+ 	if (!net_eq(dev_net(dev), net) || !num) {
+ 		kfree_skb(skb);
+@@ -1559,8 +1561,8 @@ static void __fanout_link(struct sock *sk, struct packet_sock *po)
+ 
+ 	spin_lock(&f->lock);
+ 	rcu_assign_pointer(f->arr[f->num_members], sk);
+-	smp_wmb();
+-	f->num_members++;
++	/* Pairs with smp_load_acquire() in packet_rcv_fanout() */
++	smp_store_release(&f->num_members, f->num_members + 1);
+ 	if (f->num_members == 1)
+ 		dev_add_pack(&f->prot_hook);
+ 	spin_unlock(&f->lock);
+@@ -1581,7 +1583,7 @@ static void __fanout_unlink(struct sock *sk, struct packet_sock *po)
+ 	rcu_assign_pointer(f->arr[i],
+ 			   rcu_dereference_protected(f->arr[f->num_members - 1],
+ 						     lockdep_is_held(&f->lock)));
+-	f->num_members--;
++	WRITE_ONCE(f->num_members, f->num_members - 1);
+ 	if (f->num_members == 0)
+ 		__dev_remove_pack(&f->prot_hook);
+ 	spin_unlock(&f->lock);
 
-static void write_file(const char *path, const char *val)
-{
-	int fd = open(path, O_WRONLY);
+base-commit: 750d641b34bd02d1cf4d6c57919585f72db142d2
+-- 
+2.47.1
 
-	if (fd >= 0) {
-		if (write(fd, val, strlen(val)) < 0)
-			perror(path);
-		close(fd);
-	}
-}
-
-static void wait_for_wchan(pid_t pid, const char *want)
-{
-	char path[64], buf[128];
-
-	snprintf(path, sizeof(path), "/proc/%d/wchan", pid);
-	for (int i = 0; i < 100; i++) {
-		int fd = open(path, O_RDONLY);
-
-		if (fd >= 0) {
-			ssize_t n = read(fd, buf, sizeof(buf) - 1);
-
-			close(fd);
-			if (n > 0) {
-				buf[n] = '\0';
-				if (strstr(buf, want))
-					return;
-			}
-		}
-		usleep(50000);
-	}
-}
-
-int main(void)
-{
-	const char *mnt = "/tmp/fuse_mnt";
-	char opts[128];
-	int fuse_fd;
-	pid_t pid;
-
-	mkdir("/tmp", 0755);
-	mkdir(mnt, 0755);
-	fuse_fd = open("/dev/fuse", O_RDWR);
-	if (fuse_fd < 0) {
-		perror("open /dev/fuse");
-		return 1;
-	}
-
-	snprintf(opts, sizeof(opts),
-		 "fd=%d,rootmode=040000,user_id=0,group_id=0", fuse_fd);
-	if (mount("fuse", mnt, "fuse", 0, opts) < 0) {
-		perror("mount fuse");
-		close(fuse_fd);
-		return 1;
-	}
-
-	pid = fork();
-	if (pid < 0) {
-		perror("fork");
-		close(fuse_fd);
-		umount2(mnt, MNT_DETACH);
-		return 1;
-	}
-	if (pid == 0) {
-		/* Blocks in fuse_get_req() holding sb_writers and i_rwsem */
-		int fd = open("/tmp/fuse_mnt/file0", O_RDWR | O_CREAT, 0600);
-
-		if (fd >= 0)
-			close(fd);
-		_exit(0);
-	}
-
-	wait_for_wchan(pid, "fuse_get_req");
-	write_file("/sys/power/pm_freeze_timeout", "2000\n");
-	write_file("/sys/power/pm_test", "freezer\n");
-	write_file("/sys/power/state", "freeze\n");
-
-	kill(pid, SIGKILL);
-	waitpid(pid, NULL, 0);
-	close(fuse_fd);
-	umount2(mnt, MNT_DETACH);
-	return 0;
-}
