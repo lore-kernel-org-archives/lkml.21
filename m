@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798634686;
-	b=tZ4j0jnvWcELnbn8uChG6lObNzKme68bYsl2kAlqSW9Q2svbUlzYLu1JHku5V8ojOyBV
-	 X3mzLP8t9agvuFVfi9fFa3Kmwkuf96a71OwJourLm2Sg/CMqP2UOXbSIK5M3Bzj2SvuyN
-	 WJPpb2BINm2ya+AkixPJJjD9jiG5nRz4gzxD3GrFcokw8UzxgV2NhlmOpimdOGrSBAaOQ
-	 DpCRw2tqnhf2XGDBOqzCjflVd5SH9sMI8Kn+28Z9T2nFxrPVtyE4aD+EDejAO/D7xN3d1
-	 5H3sOXnLMooLoiiTusnVINtcVccNC/5/SAxbLGMNp5QtDVBnPtW9/YZLzkBpk9e4FAw==
+	t=1798634688;
+	b=KWSvTCki4Mnj8+bO0iLCODQ/Vo+SMBGkqbjRsqfFTXeg5iUpgvIQ1fE+E2WUFnCazdTt
+	 sDQC8lcXA3U4PRpiddphwiYH6gpqW5Mn0jP2xidfiMCGeuBSaVceK9bSA70u/8kweVTvl
+	 2iRxT0ElB5ifcrLO4pmfm5juHIqa6lVXusCrHcgOjLhbs4HlrCLc4VL6mfuqhKYZ8gW86
+	 xm/4Y8UVmRPaohhPK0WZoUiFBS82t936nX9/GwIgbyPiAV4OMIbA3AxQpv2DkXeaeF6ja
+	 i87aHyU0qDttv/ADRs22igXKnnu9p53rtqTfYqIHk+6mAtg3Uj8l41ecGJb2jJiaypA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798634686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798634688;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=QzKUFpJyvp6XvObojNjb9YNgeOYm9QIfI9G1HZezGa4=;
-	b=KNPjn5nKQuPemn59Yt4c83GiR2LKioUCgkKmfcMEXm0hFbJwYb+sngdzXrZen5nrK5qL
-	 iXeT/3QeMTaaA2gAv7xGcmP6eLGsB+w/S9FgbDTFpZS3l5Ea12x6Rw0+Vt9IkT3l/h/eo
-	 RV+rEWm88AVx1shQ64zzbjT+ELQnuOtZQPxesc5sLzjyt15bYPp1gYD6mkyd+n2nR7rQ/
-	 uRTb61FMgTjftFqto4EVVSrevkGls4fsaS6+Ocxux21jFtVU9REHxoCvs8ERcg6NwAhkW
-	 gSCMy/a5oZIoS84QG1UPqnX9Qvbt0j8VwirIT9vPhGgRYOPoBZWteFmcBmYUuueIw7w==
+	bh=Pt6lYB5QRfDuKelOiBpJyx/7pl+YLVYXDGzLxcn1KKU=;
+	b=yp6DhtZezifuDqhqQTnjmNftdoDTaCj67krjAw5ftmpyoeVmH1xEO0VgcB4AN9o4c4Kk
+	 dY3kAp9w+dwe9CiDVFC1tdC31y/LGdVGmmjj4WZxkXgvwc0OumFiO7i9UCHCxhu0TUl2h
+	 yjfXtsaVLOakgHNtH9iJPulKQTNwDL7WT1ezSurh1ZwM8T/lk/MfwAijmgK0VTgirwBY2
+	 n4OlMrRE3wGMVL0uk5gj80gdbtpsN9f6UIKqzgjxnB8lerdgycm0Ud1h2rzSb49CWHoM5
+	 cGOrUBLH14FwBos8kzpFOn8RFFgH6YPJhB5Qu/2rxW8NT2zLCYhRSpfvvIg92+OgBnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--miguelquintero.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OMyuqZth;
-	arc=none smtp.remote-ip=209.85.216.70
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mBuYvNOX;
+	arc=none smtp.remote-ip=209.85.216.71
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7155A606A335
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 12:44:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7155A606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFE05606A684
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 12:44:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFE05606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--miguelquintero.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OMyuqZth
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b933ce3f96so6061626a91.0
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 04:44:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mBuYvNOX
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3bba327a527so9777533a91.3
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 04:44:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798634685; x=1799239485; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1798634687; x=1799239487; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=QzKUFpJyvp6XvObojNjb9YNgeOYm9QIfI9G1HZezGa4=;
-        b=OMyuqZthCnvQjDWm4kBLJKE2LxdbMTaNuYGX73evRv3mbJB0PkvJB9/wc+DY1vdIAM
-         afbxVQDhWrJbhkCW+lYtvU1xYNcIZMnt+ZVvoiANIpJJ2ya2G7yMtvlttcd2NVahe/yj
-         UN6vtyoH44HL/LtIlQeBHgX4D81GGTMzIhuwcH+BYubaHegZsvebcqG7rf1YXk16Akwl
-         IIGyH5H6kX+gjXsPqyv7XS6Di2tXF4ZnFYY4LOZcLoORC8T9/kQA68gvgnjipyo9CjsP
-         2AsR7oscobT5qVVKy5K6/Qa8DvQOM4jJCBehbqhBKaQARlZux64VB5Vvt1wc5Y+otSuL
-         xIBw==
+        bh=Pt6lYB5QRfDuKelOiBpJyx/7pl+YLVYXDGzLxcn1KKU=;
+        b=mBuYvNOXGCXnCH9Sr/l5HhRyW2C1nSTiVEAeOkTPW1vm+19X45U5wloVoU+91j7YYV
+         7RRDYzfsB3yBccf0BNnZbIorBdKPgWQeYUzw5nwxA1cAilcAMs22k/UrjcmeNKkCkkNk
+         qTeTuYceq+Eh89u2FMpK0tU6w/eKrHqd/z5yGoFiT82n21CrPR4KzFanB9wLxKzkE4zi
+         ZJZ/+U4QouiIemzl7/S8Vr59ksAuEg1xj11U78xYYiRFK7T9QVc+mdndItF52fQDniwj
+         3EiI4fodSPlt+ADLA6Qx9TeC4h8NJIXXf74GE49juIB5y+qV3ulo7wsOwAsn1bI6XF4B
+         DMFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798634685; x=1799239485;
+        d=1e100.net; s=20260707; t=1798634687; x=1799239487;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QzKUFpJyvp6XvObojNjb9YNgeOYm9QIfI9G1HZezGa4=;
-        b=PfGCuhgsevqKCNyuQUpgRpKJrUXEB8mtxUjrdcz9oWmlU5vJPnIgEFags8IAB/qL91
-         nxxzeIqhIC42PIA5ESFs/4CxuMdZ0Ph3ta3zzMST4ZbGL0I1osM0hK7ktJQzlZAzLlJj
-         NEmkzfY1uKa4c+bxA2l2S+2Gmst4cUKcQ3FV2NwsqNhkNjAN//ncj+5dqikJvGDnaOu2
-         rrEDBJp8Gbsh2XCvDLGSvCBkU+KO9uuPbQh/Jol5//nPiFiAnTD8NuScBSDnLSZyj4GM
-         tF8CpbH3k28lDP6bwVz+BfOINOV6EQ1Wklcp/fLzAkHEfKKMKxOH57xAKTkspk9wEzPJ
-         sYhg==
-X-Forwarded-Encrypted: i=1; AL+hErHav1I7nyYpDmDmou7hNq3ucbEQbxiJlWhuAZSZu5PzykPzApMQYQm84TpWdUiMzrKrZZVvKM6f8yXhIuI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHdYOR5ptOpITDHmvieaaPE2l58u1LURyE/lk795qCrCwvRbZ/e
-	/EeD6BAdzwSXL2FZs3kfpFzDhb9G8J6NGwSOpt2RpjsY0lOVGogvdTeYmpaeRdrpFDAi1kN0qeb
-	CGJD2KBD1+sQkbSzzDqrmbb52LserZY+IeRnrwg==
-X-Received: from pfld19.prod.google.com ([2002:a05:6a00:1993:b0:8e3:bdf1:2d91])
+        bh=Pt6lYB5QRfDuKelOiBpJyx/7pl+YLVYXDGzLxcn1KKU=;
+        b=Ewlmsg4mi4Tb4yibpeSiwHQKispyv7Yn+HTJmi1R0+13SrRCt9+RI0u+gVqy5F/SvF
+         gqv52HAtB4ElUAfMidxD1jddZtpv56Eo53s9c3+UFJfCOta2FXzZdvz9RHTFAuqKcB4r
+         JCnG3hycsUcQJDOcF9fR7Lkt0kbFQXV/Tja5Y2q8n9XWe2/eQntsMHurRq1TYMPqyN0B
+         7shY+g80rJlpW+6I/f4fXjl6XgiDkc0AWUfQlrw1mTYmsJj57xoXo7WuUUhtxsJeBKSu
+         4vTL2vKXTY2S8KkA25JSB5Xg8EwwnyW+xWaAMBiIrVcEb42fN9qX0vw3mpEBxC5dHWmu
+         5Enw==
+X-Forwarded-Encrypted: i=1; AL+hErGPJ4Ng78PSca6CNoj48t4cAg/0QGdrYbCFrzo8YMJB/QymLQoM36MyIDroeNwf8qvbihLliEMNIvNfg7w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFnsSp74GgszXvRa0lUrNXfEjU7ajhKudThryZfj1E7NwKtJRia
+	bLlFnH5CEqPuINMyVzVS5zO6pm4FwM0TYJB11ASMdZiDjwWlHMfuCeBSfkRa6oRRuGVRXafETyV
+	I/roWOp3ccu6gS1MNQmU6aHdf7VFuNvxBiCEIAQ==
+X-Received: from pjbin24.prod.google.com ([2002:a17:90b:4398:b0:3b9:7c00:915e])
  (user=miguelquintero job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:2807:b0:3b9:ba79:fcd0 with SMTP id 98e67ed59e1d1-3bbbb0e7eb1mr17766488a91.15.1798634684680;
- Wed, 30 Dec 2026 04:44:44 -0800 (PST)
-Date: Wed, 30 Dec 2026 12:44:30 +0000
+ 2002:a17:90b:268a:b0:3b4:bef:9bc7 with SMTP id 98e67ed59e1d1-3bbbaf8e1c3mr20773576a91.7.1798634686713;
+ Wed, 30 Dec 2026 04:44:46 -0800 (PST)
+Date: Wed, 30 Dec 2026 12:44:31 +0000
 In-Reply-To: <20261230124433.755319-1-miguelquintero@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261230124433.755319-1-miguelquintero@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261230124433.755319-2-miguelquintero@google.com>
-Subject: [PATCH v1 1/4] platform/chrome: cros_ec: Lock ec_dev during init
+Message-ID: <20261230124433.755319-3-miguelquintero@google.com>
+Subject: [PATCH v1 2/4] platform/chrome: cros_ec_lpc: Init ec_dev before drvdata
 From: Miguel Quintero <miguelquintero@google.com>
 To: Benson Leung <bleung@chromium.org>, Tzung-Bi Shih <tzungbi@kernel.org>, 
 	chrome-platform@lists.linux.dev
@@ -95,57 +95,51 @@ Content-Type: text/plain; charset="UTF-8"
 
 From: Ivan Chen <yulunchen@google.com>
 
-cros_ec_register() invokes cros_ec_rwsig_continue() and
-cros_ec_query_all() without holding ec_dev->lock, unlike every other
-caller of cros_ec_query_all() (cros_ec_ready_event() and
-cros_ec_cmd_xfer()). Both helpers call cros_ec_send_command() directly,
-bypassing ec_dev->lock, and cros_ec_query_all() reallocates ec_dev->din
-and ec_dev->dout.
+cros_ec_lpc_probe() currently calls platform_set_drvdata(pdev, ec_dev)
+immediately after cros_ec_device_alloc(), before populating phys_name,
+cmd_xfer, pkt_xfer, cmd_readmem, priv, and irq. When parallel module
+loading is enabled, ACPI child drivers of GOOG0004 (such as
+cros_usbpd_notify) can read dev_get_drvdata(dev->parent) concurrently
+and observe a partially initialized struct cros_ec_device (or a stale
+pointer if IRQ lookup or cros_ec_register() subsequently fails).
 
-When parallel module loading is enabled, a child driver or ACPI notify
-handler can concurrently submit a host command via cros_ec_cmd_xfer()
-while cros_ec_register() is still probing the EC. The unlocked
-initialization commands collide on the shared transport and buffers with
-the concurrent command, corrupting the EC_CMD_GET_PROTOCOL_INFO response
-and leaving the EC communication state broken.
+Move platform_set_drvdata(pdev, ec_dev) to right before
+cros_ec_register(ec_dev) (which still needs drvdata set for its
+cros-ec-dev MFD child), and clear drvdata before returning on
+cros_ec_register() failure so it is never left pointing at freed devm
+memory.
 
-Hold ec_dev->lock across cros_ec_rwsig_continue() and
-cros_ec_query_all() in cros_ec_register() using scoped_guard(),
-releasing it before requesting IRQs, registering child devices, or
-sending cros_ec_sleep_event().
-
-Fixes: 0dbbf25561b2 ("mfd: cros_ec: Fail early if we cannot identify the EC")
-Fixes: 5ffa0dbfdc9f ("platform/chrome: cros_ec: jump to RW before probing")
+Fixes: ec2f33ab582b ("platform/chrome: Add cros_ec_lpc driver for x86 devices")
 Signed-off-by: Ivan Chen <yulunchen@google.com>
 Signed-off-by: Miguel Quintero <miguelquintero@google.com>
 ---
- drivers/platform/chrome/cros_ec.c | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ drivers/platform/chrome/cros_ec_lpc.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/platform/chrome/cros_ec.c b/drivers/platform/chrome/cros_ec.c
-index 5d0f5a9187b1..0540ad72d778 100644
---- a/drivers/platform/chrome/cros_ec.c
-+++ b/drivers/platform/chrome/cros_ec.c
-@@ -232,12 +232,14 @@ int cros_ec_register(struct cros_ec_device *ec_dev)
- 	struct device *dev = ec_dev->dev;
- 	int err;
+diff --git a/drivers/platform/chrome/cros_ec_lpc.c b/drivers/platform/chrome/cros_ec_lpc.c
+index aef287199fa7..6b22be13169e 100644
+--- a/drivers/platform/chrome/cros_ec_lpc.c
++++ b/drivers/platform/chrome/cros_ec_lpc.c
+@@ -641,7 +641,6 @@ static int cros_ec_lpc_probe(struct platform_device *pdev)
+ 	if (!ec_dev)
+ 		return -ENOMEM;
  
--	/* Send RWSIG continue to jump to RW for devices using RWSIG. */
--	err = cros_ec_rwsig_continue(ec_dev);
--	if (err)
--		dev_info(dev, "Failed to continue RWSIG: %d\n", err);
-+	scoped_guard(mutex, &ec_dev->lock) {
-+		/* Send RWSIG continue to jump to RW for devices using RWSIG. */
-+		err = cros_ec_rwsig_continue(ec_dev);
-+		if (err)
-+			dev_info(dev, "Failed to continue RWSIG: %d\n", err);
+-	platform_set_drvdata(pdev, ec_dev);
+ 	ec_dev->phys_name = dev_name(dev);
+ 	ec_dev->cmd_xfer = cros_ec_cmd_xfer_lpc;
+ 	ec_dev->pkt_xfer = cros_ec_pkt_xfer_lpc;
+@@ -660,8 +659,11 @@ static int cros_ec_lpc_probe(struct platform_device *pdev)
+ 		return irq;
+ 	}
  
--	err = cros_ec_query_all(ec_dev);
-+		err = cros_ec_query_all(ec_dev);
-+	}
- 	if (err) {
- 		dev_err(dev, "Cannot identify the EC: error %d\n", err);
- 		goto exit;
++	platform_set_drvdata(pdev, ec_dev);
++
+ 	ret = cros_ec_register(ec_dev);
+ 	if (ret) {
++		platform_set_drvdata(pdev, NULL);
+ 		dev_err(dev, "couldn't register ec_dev (%d)\n", ret);
+ 		return ret;
+ 	}
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
