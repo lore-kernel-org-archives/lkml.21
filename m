@@ -1,64 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.89.251
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798653268;
-	b=XnQUxZSOo1st5wKqv+x9+Hw98fGjdav4WnxnU+w5GXFhv2tF/Ho/oTYoyIP2dF6RvIxg
-	 4frpdeBX34UUerDjXYLmzxCMEcY0QQnG+V8Jy5RjP94udEKRVpq2JvIjEsDisLnIa4fBN
-	 Dto+3Ex3hd8suQceLKVDF8vld7nNHgRTNhNAjG7Nl4QqZ9FSQsQbnrkHRhEFeNlKybOYx
-	 yjeq0pEPgT6g5/28nZdMpSmrI6fzW0y/j22lc0UXIjak5GeRFBAYJpFVXkPq2172zqgqG
-	 cttpi8Dz11wShJ53OcwTg1GnDtyXKkva4yhCm8GT3HUWXhdGTs4tNfwz8f+yKzO3hZQ==
+	t=1798653279;
+	b=a7WFOXD5+vkXE+UP48YLshudORInQzkvxwCsggT9ETcV/+HVTe7EaoZydqHNoClSemVK
+	 ksO2TqIvWlnWRZ+n+UJ2n/kdMwOk3XE8UZFgPeY1cVdHQtJqmDb6EoIiXwfFMHagrILE3
+	 P5iXt9I6UOlBkWBurRryPsHYWwq4ezdScDY6lbVrIJbHrkb1u4Eg2nQ4vAR8w00v1o21l
+	 bV1jb2sbb/pvk6OK0kgmJAU9TCLG9c8RGvzHjjCx9OQJlSqC1+aW+uSK103tMlDVhHSpx
+	 HAEZMfoCsXbZcdPAk5wOGkldRnuSrtVIO0JnCO6zoK1nliuQF87WAKE4o0+G3yZ0dbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798653268;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Authority-Info-Out:X-JNJ;
-	bh=R7fbFVPfNUoG4NYYfXWZFrMpUt4K+ZEHBEc6rE3sAPg=;
-	b=h93qwoH8xBlXiBK+xwVL8zMP8VH4+w8ix16tpA926mV6jeqWRaRLwkQsyDng/ZSeyMFJ
-	 UL8qru5HWeFlzwo6uV0P8mRcKfxxRl1vu+UvD/i7SxSM/1Wf203WsPCLWlIxKnWEfb4h5
-	 1S6vvjm4HPwZY57gTQvdwxc6yfHkm0/07kul4IqTYUvLbDATcSyxH6UpO5JpP5OrIthEA
-	 qGRSls/lT6aucv4yZwEmwCwufmZFt5ber/VRs6JDam1XI8KWiQqBC2m7WFh6HhJ9StaA6
-	 cL+USJ/WXfjQgEifVVX5eEPXHKWQfAO6GqbIPWpRkYC1BxsYP17/wLHupCXkk6IhoTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798653279;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=J0VqQfBdK5HaZBu818WovG9zdBFV3D0DWldZSTwSUcM=;
+	b=y0mvqGhABBQvRH4mqLY+GpYvPBQudW5pKuBxWkit5ovqpNI3uyuMFLBwSBsacto4t1WS
+	 MZCvWDRSWs6PdAO9Q+xrBgrGjb1aEsZmqWlqSvl9iceUbZskGOQjk6iogrY8vPtZzxYPg
+	 u3Y5bySbGUi8vxxZOCexebxOhjIIz1JnRSL37lTzQSqSpatl4wMzeq6KZ0M+54NAdnMQd
+	 Q0swzXuzJas3avGJo8gaTEe4AbK+hgwVAHp8A1TFpxEt+ghoVaXpQRbcrEHEngrXlpLbV
+	 MY9znBwKkXCvhq8stx1VtMZTvs5YKRMXup4hVeAYtKkvQ7yNSXn4UNF/8Dd9nkGIo3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ciderboi.xyz;
-	spf=pass smtp.mailfrom=ciderboi.xyz;
-	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=Wzngxaim;
-	arc=none smtp.remote-ip=57.103.89.251
-Received: from outbound.ci.icloud.com (ci-2005l-snip4-11.eps.apple.com [57.103.89.251])
+	dmarc=pass header.from=000ty.net;
+	spf=pass smtp.mailfrom=000ty.net;
+	dkim=pass header.d=000ty.net header.i=@000ty.net header.a=rsa-sha256 header.s=protonmail3 header.b=P4rhI05j;
+	arc=none smtp.remote-ip=109.224.244.21
+Received: from mail-24421.protonmail.ch (mail-24421.protonmail.ch [109.224.244.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 449EE606A695
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 17:54:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 449EE606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ciderboi.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ciderboi.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 861A2606A683
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 17:54:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 861A2606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=000ty.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=000ty.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=Wzngxaim
-Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-central-1k-20-percent-2 (Postfix) with ESMTPS id 44897180074D;
-	Wed, 30 Dec 2026 17:54:24 +0000 (UTC)
-X-ICL-RepId: 01a2c816-c148-7561-b430-60758a799692
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798653266; x=1830189266; bh=R7fbFVPfNUoG4NYYfXWZFrMpUt4K+ZEHBEc6rE3sAPg=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=Wzngxaim+s+ccSpACX7vIy8irOlB6J/LAx/5BgDZEEGSAUTCWsOYFtrr8qLeCgxXcX85GfR4hf4DfWj1rHFAjFGUub0uar/7HxJ9QzEXYZmnwwu/bKQoStXoRQcQ3TR3QRLZPU3wONhnSqRpXd8o/hBTdA0SvXSmXYv/blFOSj7X3DepWSwJz0VLxNRmVdNQkozdoPQbJZU77pGzGCDBzurpuRLAf5YVzopVOIkNRaJ+dLsgj1KcDKzHjaG7HMFNS21S4u9pb8T86sGaKM0yJHTVLdgaecFGvX3rw6j8+oVHxswSjT4IlRoNBR0Zyk0DavLg3eC3/WQSb8osSlFEXA==
-mail-alias-created-date: 1729973774170
-Received: from omnibook.tail82b8b.ts.net (unknown [17.57.156.36])
-	by p00-icloudmta-asmtp-us-central-1k-20-percent-2 (Postfix) with ESMTPSA id 3971F1800773;
-	Wed, 30 Dec 2026 17:54:20 +0000 (UTC)
-From: Nitya Naman <me@ciderboi.xyz>
-To: Jorge Lopez <jorge.lopez2@hp.com>
-Cc: Muhammad Bilal <meatuni001@gmail.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v10 7/7] platform/x86: hp-bioscfg: Propagate package attribute parsing errors
-Date: Wed, 30 Dec 2026 23:23:47 +0530
-Message-ID: <20261230175347.19935-8-me@ciderboi.xyz>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261230175347.19935-1-me@ciderboi.xyz>
-References: <d6a540a3-1b5b-9f93-d77c-592cf18d3033@linux.intel.com>
- <20261230175347.19935-1-me@ciderboi.xyz>
+	dkim=pass (2048-bit key, unprotected) header.d=000ty.net header.i=@000ty.net header.a=rsa-sha256 header.s=protonmail3 header.b=P4rhI05j
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=000ty.net;
+	s=protonmail3; t=1798653276; x=1798912476;
+	bh=J0VqQfBdK5HaZBu818WovG9zdBFV3D0DWldZSTwSUcM=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=P4rhI05jG8t0kHzTIaMb8Mymrf/993agKaGfb9hJE+HrjuoJbJCHLjfVeGeSsuw3K
+	 nzLrxqO9LNhEMBB0rHTSRv3sPIc8mLlw5FycIUhMfvVwfnZxTuW14mA1skgB77LnYV
+	 Sum+qmO5L4fyx/uZzbHsyWIQUkr36k3vbQ6XBlAbYROgbTseKMR7vEX2ccTC2FNibE
+	 DUWiBFBGicjhxxbD4IqDGpD5pkBPY9uAg/1Kd2LbSEH+ArhAEUyAt6c48d5O1c3k51
+	 0nZvmQOGMgqZs7xXlNSPPz3XsHAUiqBkYyPmY6NbUvEjHRIVZPfQ4r6TZJthSOsCSY
+	 YYblroa1qZglA==
+Date: Wed, 30 Dec 2026 17:54:32 +0000
+To: netfilter-devel@vger.kernel.org
+From: Tamaki Yanagawa <ty@000ty.net>
+Cc: pablo@netfilter.org, fw@strlen.de, phil@nwl.cc, coreteam@netfilter.org, linux-kernel@vger.kernel.org, yigitturan29@gmail.com, ty@000ty.net
+Subject: [PATCH nf v3] netfilter: ipset: don't mask the element in place in mtype_test_cidrs()
+Message-ID: <20261230175424.626-1-ty@000ty.net>
+Feedback-ID: 168296199:user:proton
+X-Pm-Message-ID: 3a79fed3678bd40d51a601b331b7b43db792bce5
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,366 +61,158 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA2OSBTYWx0ZWRfX6BgTPKfxMli7
- RgRvpCP3d7mdbBIAHDU56WVv0v5StALqnZ5MnyqWtdQjnmuZmYkJHltPDDYpCw1+xZPPfHe3cU2
- PfftLEjwskrd2SJuVYLXzabDOmgDqhWE7h/dL9g7CvdPI8TzwehGXhV+TVV4Y3uOOFXDthBK/7w
- PxeWXbJPP6iQ0c5fgRAxkvGO+PBTjuFVh9t0ISYTkLe+V7kmgKH+r4T9Jv9lxEXnqKkz00OWpSo
- qBQhHGkUzGCXTpTaUJaX8BOijoCLaV/0pWH+khhSlgUpbkOtzLPHDQK2Yz0QtGUsPBENOichsGP
- TB9lYaY4dYfBca9hSiBooC0KuubJoyTHebnrudcLq08vvO7aYwI+fHuTX6opWw=
-X-Proofpoint-ORIG-GUID: 9KhpTBGE7ctGcjo6iV3uikMagnMQVg-2
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA2OSBTYWx0ZWRfX0gUDR2NdfEev
- fOsA71ZRSmLLoMhn2XZDhr+CLHpWKZMNUAeY1Pt46QtVt6HztXejIIYsY4oG8y/OTVM7VaGVJNu
- fszx4mI2K6uavUnlftcNNHBReBbpae0=
-X-Proofpoint-GUID: 9KhpTBGE7ctGcjo6iV3uikMagnMQVg-2
-X-Authority-Info-Out: v=2.4 cv=Nu9E4MdJ c=1 sm=1 tr=0 ts=6b354550
- cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
- a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=MKtGQD3n3ToA:10 a=1oJP67jkp3AA:10
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=FseGFa0Ubrda8wqeEFuV:22
- a=LARLWQ_3gZdgqLtsqUzo:22 a=SUtkaYZUAAAA:8 a=DUPfwwQL60fT5dTBnLEA:9
- a=h1_--Z1uHpqHRtDfDhuu:22
-X-JNJ: AAAAAAABUyyqOc6jgAhGDSzm0OVYzmHvggRdgfcx4bLVLTyMnlE9pkkjvw5zyfscNT76jy
- xTWyIGO+Iq53Iuq2LIcy9zrssuenAC4tD4AA3GewiGBoZufXK4mq9ye+ckhnDPYSQojaUX
- XF4Jela9lwRabcpINrWvyB1hks8hg5/0H2jU4ZDIhAc45M3zzDTaheBKTbwSMnBrIGmn8y
- Z0AY03x85fQn4DTiZbkU9HUafdUbcpFXviZWqyQNBif2OydiK+NZoOUnWloHGXiWjxUoB4
- iCDqdo79DCy/RCQdJ8+ymk/H7oK0YAeY5Dn+hsp5k5yj1db5NlLMyxP78Rhbp44n/mBKT5
- 0XIdrprlaIKGr/R3EKcOobeyD7CoR3rR5Bpon68end1ita7u4NkFVRdHELU7vv/zhV5zxI
- ZKbwcq8cXlQOFuXSCQ9gJSODyLAU5fjtBS6kC8qEFPY2Nw0T9nbqycngfl31CL360GDgNI
- Xox1fkN6/yeO8uxe0C0HOntz9MFR6NzU3JSZJRCTEfdqIvxW4I44r1YpzaBnotrNwAvfGZ
- TYEVUdvoUkcEf+Ft5d/MLONiUVf4zwFhGZ5lloyrprCQiZFD62O9CsES6zsMUdP1moeWS4
- nu4tgZ6SF/FsOM4Vsm3zEH/rhnvmy/svzso2re+0BBWTaL1Z4gra/OmRoOtV0cavDM//TT
- M2pnipp96SvdublVM5bwRR4YhPpq2KmE0Z0xx/ZmCf2KUYQ7LZrkHxTspeYSxsggtMZirQ
- aDXphUEgKMXvq0i2dSCbNOEpGw7deJ12VTwwFHdzahKhrPH6cmdrs7rAq17JABqasGjuQa
- x3MhU5jSQw==
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-All five package data helpers discard the return value of their element
-parsers. Parser failures (-EINVAL on truncated packages, -EIO on
-unexpected element types, and the -ENOMEM returns added for string
-conversion in enumeration and password parsing) were dropped and
-partially parsed attributes were still registered in sysfs.
+mtype_test_cidrs() masks the element under test in place with
+mtype_data_netmask() while walking the cidr array from the most to the
+least specific prefix. Since the walk is restarted on concurrent cidr
+array updates, it rescans with an element already masked to the widest
+prefix tried, so a lookup can wrongly match a more specific entry at the
+network base address (e.g. 10.200.3.4 matching 10.0.0.0/29). The
+IPSET_NET_COUNT =3D=3D 2 types are affected too, as mtype_data_reset_elem()
+only restores ip[1] and leaves ip[0] masked. Work on a local copy of the
+element that is reinitialised on every scan instead.
 
-Check the parser return values in every package data helper. When
-attribute population fails after kobject_init_and_add(), remove the
-attribute kobject and clear its instance data so no partially populated
-attribute stays in sysfs and the next attribute can reuse the instance
-slot. Apply the same cleanup to the buffer attribute path, which already
-propagated parser errors but left the kobject behind.
-
-Propagate -ENOMEM from the remaining hp_convert_acpi_string() callers
-in integer, string, ordered-list, password and prerequisite parsing
-instead of treating allocation failures as malformed strings.
-
-Fixes: 6b2770bfd6f9 ("platform/x86: hp-bioscfg: enum-attributes")
-Fixes: 6f2c06d5a467 ("platform/x86: hp-bioscfg: int-attributes")
-Fixes: e6c7b3e15559 ("platform/x86: hp-bioscfg: string-attributes")
-Fixes: 4b2672ec71a3 ("platform/x86: hp-bioscfg: order-list-attributes")
-Fixes: 8646a3b5ee3a ("platform/x86: hp-bioscfg: passwdobj-attributes")
-Fixes: a34fc329b189 ("platform/x86: hp-bioscfg: bioscfg")
-Signed-off-by: Nitya Naman <me@ciderboi.xyz>
+Fixes: e80456d79ec8 ("netfilter: ipset: remove need to allocate memory on d=
+elete operations")
+Suggested-by: Florian Westphal <fw@strlen.de>
+Signed-off-by: Tamaki Yanagawa <ty@000ty.net>
+Assisted-by: Claude:claude-opus-5-6
 ---
- drivers/platform/x86/hp/hp-bioscfg/bioscfg.c  | 65 ++++++++++++++++++-
- .../x86/hp/hp-bioscfg/enum-attributes.c       |  9 ++-
- .../x86/hp/hp-bioscfg/int-attributes.c        | 13 +++-
- .../x86/hp/hp-bioscfg/order-list-attributes.c | 20 ++++--
- .../x86/hp/hp-bioscfg/passwdobj-attributes.c  | 13 ++--
- .../x86/hp/hp-bioscfg/string-attributes.c     | 13 ++--
- 6 files changed, 111 insertions(+), 22 deletions(-)
+v3: rebase on top of the rhashtable conversion, no change in logic;
+    mention the IPSET_NET_COUNT =3D=3D 2 types in the changelog (Yi=C4=
+=9Fit Turan)
+v2: https://lore.kernel.org/netfilter-devel/20261018052340.29588-1-ty@000ty=
+.net/
+v1: https://lore.kernel.org/netfilter-devel/20261018035205.1008-1-ty@000ty.=
+net/
 
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-index 3497ce1..a7dec46 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-@@ -563,8 +563,8 @@ char *hp_convert_acpi_string(const char *input, u32 input_len)
-  * attribute package uses the same layout for these elements (see
-  * struct common_data).
-  *
-- * Return: 0 on success, or -EINVAL if @obj is too small for the
-- * declared PREREQUISITES_SIZE.
-+ * Return: 0 on success, -EINVAL if @obj is too small for the declared
-+ * PREREQUISITES_SIZE, or -ENOMEM if prerequisite conversion fails.
+ net/netfilter/ipset/ip_set_hash_gen.h        | 17 +++++++++--------
+ net/netfilter/ipset/ip_set_hash_netnet.c     |  4 ++--
+ net/netfilter/ipset/ip_set_hash_netportnet.c |  4 ++--
+ 3 files changed, 13 insertions(+), 12 deletions(-)
+
+diff --git a/net/netfilter/ipset/ip_set_hash_gen.h b/net/netfilter/ipset/ip=
+_set_hash_gen.h
+index 9fd689085a..5095d59f31 100644
+--- a/net/netfilter/ipset/ip_set_hash_gen.h
++++ b/net/netfilter/ipset/ip_set_hash_gen.h
+@@ -1492,18 +1492,18 @@ mtype_group_test(struct htype *h, const struct mtyp=
+e_elem *d,
+  * sizes added to the set
   */
- int hp_get_common_data_from_package(union acpi_object *obj, int obj_count,
- 				    int *elem, int *eloc, u32 int_value,
-@@ -621,8 +621,11 @@ int hp_get_common_data_from_package(union acpi_object *obj, int obj_count,
- 
- 			prereq = hp_convert_acpi_string(obj[*elem + reqs].string.pointer,
- 							obj[*elem + reqs].string.length);
--			if (IS_ERR(prereq))
-+			if (IS_ERR(prereq)) {
-+				if (PTR_ERR(prereq) == -ENOMEM)
-+					return -ENOMEM;
- 				continue;
-+			}
- 
- 			strscpy(common->prerequisites[reqs], prereq);
- 			kfree(prereq);
-@@ -803,6 +806,54 @@ unlock_drv_mutex:
- 	return ret;
+ static int
+-mtype_test_cidrs(struct ip_set *set, struct mtype_elem *d,
++mtype_test_cidrs(struct ip_set *set, const struct mtype_elem *orig,
+ =09=09 const struct ip_set_ext *ext,
+ =09=09 struct ip_set_ext *mext, u32 flags)
+ {
+ =09struct htype *h =3D set->data;
+ =09struct net_prefixes *nets0;
++=09struct mtype_elem d;
+ #ifndef IP_SET_HASH_WITH_MULTI
+ =09struct mtype_rht_elem *e;
+ #endif
+ #if IPSET_NET_COUNT =3D=3D 2
+ =09struct net_prefixes *nets1;
+-=09struct mtype_elem orig =3D *d;
+ =09unsigned int seq1;
+ =09int ret, j, k;
+ #else
+@@ -1514,6 +1514,7 @@ mtype_test_cidrs(struct ip_set *set, struct mtype_ele=
+m *d,
+=20
+ =09pr_debug("test by nets\n");
+ retry:
++=09d =3D *orig;
+ =09stop =3D false;
+ =09nets0 =3D ipset_dereference_bh_nfnl(h->rnets[0]);
+ =09seq0 =3D read_seqcount_begin(&nets0->seq);
+@@ -1527,23 +1528,23 @@ mtype_test_cidrs(struct ip_set *set, struct mtype_e=
+lem *d,
+ =09=09if (!p0.count)
+ =09=09=09continue;
+ #if IPSET_NET_COUNT =3D=3D 2
+-=09=09mtype_data_reset_elem(d, &orig);
+-=09=09mtype_data_netmask(d, p0.cidr, false);
++=09=09mtype_data_reset_elem(&d, orig);
++=09=09mtype_data_netmask(&d, p0.cidr, false);
+ =09=09for (k =3D 0; k < nets1->len && !stop; k++) {
+ =09=09=09struct net_prefix p1 =3D READ_ONCE(nets1->nets[k]);
+=20
+ =09=09=09if (!p1.count)
+ =09=09=09=09continue;
+-=09=09=09mtype_data_netmask(d, p1.cidr, true);
++=09=09=09mtype_data_netmask(&d, p1.cidr, true);
+ #else
+-=09=09mtype_data_netmask(d, p0.cidr);
++=09=09mtype_data_netmask(&d, p0.cidr);
+ #endif
+ #ifdef IP_SET_HASH_WITH_MULTI
+-=09=09ret =3D mtype_group_test(h, d, &stop, ext, mext, set, flags);
++=09=09ret =3D mtype_group_test(h, &d, &stop, ext, mext, set, flags);
+ =09=09if (ret)
+ =09=09=09goto check_retry;
+ #else
+-=09=09e =3D rhashtable_lookup(&h->ht, d, mtype_rht_params);
++=09=09e =3D rhashtable_lookup(&h->ht, &d, mtype_rht_params);
+ =09=09if (e) {
+ =09=09=09ret =3D mtype_data_match(&e->elem, ext, mext, set, flags);
+ =09=09=09if (ret !=3D 0)
+diff --git a/net/netfilter/ipset/ip_set_hash_netnet.c b/net/netfilter/ipset=
+/ip_set_hash_netnet.c
+index a6bd24e3b1..9431b92374 100644
+--- a/net/netfilter/ipset/ip_set_hash_netnet.c
++++ b/net/netfilter/ipset/ip_set_hash_netnet.c
+@@ -84,7 +84,7 @@ hash_netnet4_data_reset_flags(struct hash_netnet4_elem *e=
+lem, u8 *flags)
+=20
+ static void
+ hash_netnet4_data_reset_elem(struct hash_netnet4_elem *elem,
+-=09=09=09     struct hash_netnet4_elem *orig)
++=09=09=09     const struct hash_netnet4_elem *orig)
+ {
+ =09elem->ip[1] =3D orig->ip[1];
  }
- 
-+static void hp_cleanup_attribute_kobj(enum hp_wmi_data_type attr_type,
-+				      int instance_id,
-+				      struct kobject *attr_name_kobj)
-+{
-+	switch (attr_type) {
-+	case HPWMI_STRING_TYPE:
-+		if (bioscfg_drv.string_data[instance_id].attr_name_kobj !=
-+		    attr_name_kobj)
-+			break;
-+		memset(&bioscfg_drv.string_data[instance_id], 0,
-+		       sizeof(bioscfg_drv.string_data[instance_id]));
-+		break;
-+	case HPWMI_INTEGER_TYPE:
-+		if (bioscfg_drv.integer_data[instance_id].attr_name_kobj !=
-+		    attr_name_kobj)
-+			break;
-+		memset(&bioscfg_drv.integer_data[instance_id], 0,
-+		       sizeof(bioscfg_drv.integer_data[instance_id]));
-+		break;
-+	case HPWMI_ENUMERATION_TYPE:
-+		if (bioscfg_drv.enumeration_data[instance_id].attr_name_kobj !=
-+		    attr_name_kobj)
-+			break;
-+		memset(&bioscfg_drv.enumeration_data[instance_id], 0,
-+		       sizeof(bioscfg_drv.enumeration_data[instance_id]));
-+		break;
-+	case HPWMI_ORDERED_LIST_TYPE:
-+		if (bioscfg_drv.ordered_list_data[instance_id].attr_name_kobj !=
-+		    attr_name_kobj)
-+			break;
-+		memset(&bioscfg_drv.ordered_list_data[instance_id], 0,
-+		       sizeof(bioscfg_drv.ordered_list_data[instance_id]));
-+		break;
-+	case HPWMI_PASSWORD_TYPE:
-+		if (bioscfg_drv.password_data[instance_id].attr_name_kobj !=
-+		    attr_name_kobj)
-+			break;
-+		memset(&bioscfg_drv.password_data[instance_id], 0,
-+		       sizeof(bioscfg_drv.password_data[instance_id]));
-+		break;
-+	default:
-+		break;
-+	}
-+
-+	kobject_del(attr_name_kobj);
-+	kobject_put(attr_name_kobj);
-+}
-+
- static int hp_init_bios_package_attribute(enum hp_wmi_data_type attr_type,
- 					  union acpi_object *obj,
- 					  const char *guid, int min_elements,
-@@ -923,6 +974,10 @@ static int hp_init_bios_package_attribute(enum hp_wmi_data_type attr_type,
- 		break;
- 	}
- 
-+	if (ret)
-+		hp_cleanup_attribute_kobj(attr_type, instance_id,
-+					  attr_name_kobj);
-+
- pack_attr_exit:
- 	kfree(str_value);
- 	return ret;
-@@ -1030,6 +1085,10 @@ static int hp_init_bios_buffer_attribute(enum hp_wmi_data_type attr_type,
- 		break;
- 	}
- 
-+	if (ret)
-+		hp_cleanup_attribute_kobj(attr_type, instance_id,
-+					  attr_name_kobj);
-+
- buff_attr_exit:
- 	kfree(str_value);
- 	return ret;
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c
-index 5020af3..720a68d 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c
-@@ -285,12 +285,15 @@ int hp_populate_enumeration_package_data(union acpi_object *enum_obj,
- 					 struct kobject *attr_name_kobj)
+@@ -321,7 +321,7 @@ hash_netnet6_data_reset_flags(struct hash_netnet6_elem =
+*elem, u8 *flags)
+=20
+ static void
+ hash_netnet6_data_reset_elem(struct hash_netnet6_elem *elem,
+-=09=09=09     struct hash_netnet6_elem *orig)
++=09=09=09     const struct hash_netnet6_elem *orig)
  {
- 	struct enumeration_data *enum_data = &bioscfg_drv.enumeration_data[instance_id];
-+	int ret;
- 
- 	enum_data->attr_name_kobj = attr_name_kobj;
-+	ret = hp_populate_enumeration_elements_from_package(enum_obj,
-+							    enum_obj_count,
-+							    instance_id);
-+	if (ret)
-+		return ret;
- 
--	hp_populate_enumeration_elements_from_package(enum_obj,
--						      enum_obj_count,
--						      instance_id);
- 	hp_update_attribute_permissions(enum_data->common.is_readonly,
- 					&enumeration_current_val);
- 	/*
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c
-index b95376a..a96cffb 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c
-@@ -161,7 +161,10 @@ static int hp_populate_integer_elements_from_package(union acpi_object *integer_
- 				str_value = hp_convert_acpi_string(integer_obj[elem].string.pointer,
- 								   integer_obj[elem].string.length);
- 				if (IS_ERR(str_value)) {
-+					ret = PTR_ERR(str_value);
- 					str_value = NULL;
-+					if (ret == -ENOMEM)
-+						return ret;
- 					continue;
- 				}
- 			}
-@@ -240,11 +243,15 @@ int hp_populate_integer_package_data(union acpi_object *integer_obj,
- 				     struct kobject *attr_name_kobj)
- {
- 	struct integer_data *integer_data = &bioscfg_drv.integer_data[instance_id];
-+	int ret;
- 
- 	integer_data->attr_name_kobj = attr_name_kobj;
--	hp_populate_integer_elements_from_package(integer_obj,
--						  integer_obj_count,
--						  instance_id);
-+	ret = hp_populate_integer_elements_from_package(integer_obj,
-+							integer_obj_count,
-+							instance_id);
-+	if (ret)
-+		return ret;
-+
- 	hp_update_attribute_permissions(integer_data->common.is_readonly,
- 					&integer_current_val);
- 	hp_friendly_user_name_update(integer_data->common.path,
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c
-index f855f2f..2038ef4 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c
-@@ -133,7 +133,7 @@ static int hp_populate_ordered_list_elements_from_package(union acpi_object *ord
- 							  int instance_id)
- {
- 	char *str_value = NULL;
--	int ret;
-+	int ret = 0;
- 	u32 int_value = 0;
- 	int elem;
- 	int olist_elem;
-@@ -154,7 +154,11 @@ static int hp_populate_ordered_list_elements_from_package(union acpi_object *ord
- 				str_value = hp_convert_acpi_string(order_obj[elem].string.pointer,
- 								   order_obj[elem].string.length);
- 				if (IS_ERR(str_value)) {
-+					ret = PTR_ERR(str_value);
- 					str_value = NULL;
-+					if (ret == -ENOMEM)
-+						return ret;
-+					ret = 0;
- 					continue;
- 				}
- 			}
-@@ -222,8 +226,11 @@ static int hp_populate_ordered_list_elements_from_package(union acpi_object *ord
- 			tmpstr = hp_convert_acpi_string(order_obj[elem].string.pointer,
- 							order_obj[elem].string.length);
- 			if (IS_ERR(tmpstr)) {
-+				ret = PTR_ERR(tmpstr);
- 				tmpstr = NULL;
- 				ordered_list_data->elements_size = 0;
-+				if (ret != -ENOMEM)
-+					ret = 0;
- 				goto exit_list;
- 			}
- 			if (!tmpstr[0]) {
-@@ -256,7 +263,7 @@ static int hp_populate_ordered_list_elements_from_package(union acpi_object *ord
- exit_list:
- 	kfree(tmpstr);
- 	kfree(str_value);
--	return 0;
-+	return ret;
+ =09elem->ip[1] =3D orig->ip[1];
  }
- 
- /**
-@@ -273,12 +280,15 @@ int hp_populate_ordered_list_package_data(union acpi_object *order_obj, int orde
- 					  struct kobject *attr_name_kobj)
+diff --git a/net/netfilter/ipset/ip_set_hash_netportnet.c b/net/netfilter/i=
+pset/ip_set_hash_netportnet.c
+index 8575a2c5e2..a4da39151a 100644
+--- a/net/netfilter/ipset/ip_set_hash_netportnet.c
++++ b/net/netfilter/ipset/ip_set_hash_netportnet.c
+@@ -87,7 +87,7 @@ hash_netportnet4_data_reset_flags(struct hash_netportnet4=
+_elem *elem, u8 *flags)
+=20
+ static void
+ hash_netportnet4_data_reset_elem(struct hash_netportnet4_elem *elem,
+-=09=09=09=09 struct hash_netportnet4_elem *orig)
++=09=09=09=09 const struct hash_netportnet4_elem *orig)
  {
- 	struct ordered_list_data *ordered_list_data = &bioscfg_drv.ordered_list_data[instance_id];
-+	int ret;
- 
- 	ordered_list_data->attr_name_kobj = attr_name_kobj;
-+	ret = hp_populate_ordered_list_elements_from_package(order_obj,
-+							     order_obj_count,
-+							     instance_id);
-+	if (ret)
-+		return ret;
- 
--	hp_populate_ordered_list_elements_from_package(order_obj,
--						       order_obj_count,
--						       instance_id);
- 	hp_update_attribute_permissions(ordered_list_data->common.is_readonly,
- 					&ordered_list_current_val);
- 	hp_friendly_user_name_update(ordered_list_data->common.path,
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
-index 167f16a..5b5ebfd 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
-@@ -256,7 +256,10 @@ static int hp_populate_password_elements_from_package(union acpi_object *passwor
- 				str_value = hp_convert_acpi_string(str_obj->string.pointer,
- 								   str_obj->string.length);
- 				if (IS_ERR(str_value)) {
-+					ret = PTR_ERR(str_value);
- 					str_value = NULL;
-+					if (ret == -ENOMEM)
-+						return ret;
- 					continue;
- 				}
- 			}
-@@ -409,12 +412,14 @@ int hp_populate_password_package_data(union acpi_object *password_obj, int passw
- 				      struct kobject *attr_name_kobj)
+ =09elem->ip[1] =3D orig->ip[1];
+ }
+@@ -380,7 +380,7 @@ hash_netportnet6_data_reset_flags(struct hash_netportne=
+t6_elem *elem, u8 *flags)
+=20
+ static void
+ hash_netportnet6_data_reset_elem(struct hash_netportnet6_elem *elem,
+-=09=09=09=09 struct hash_netportnet6_elem *orig)
++=09=09=09=09 const struct hash_netportnet6_elem *orig)
  {
- 	struct password_data *password_data = &bioscfg_drv.password_data[instance_id];
-+	int ret;
- 
- 	password_data->attr_name_kobj = attr_name_kobj;
--
--	hp_populate_password_elements_from_package(password_obj,
--						   password_obj_count,
--						   instance_id);
-+	ret = hp_populate_password_elements_from_package(password_obj,
-+							 password_obj_count,
-+							 instance_id);
-+	if (ret)
-+		return ret;
- 
- 	hp_friendly_user_name_update(password_data->common.path,
- 				     attr_name_kobj->name,
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
-index 346d711..5e3dbcc 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
-@@ -156,7 +156,10 @@ static int hp_populate_string_elements_from_package(union acpi_object *string_ob
- 				str_value = hp_convert_acpi_string(string_obj[elem].string.pointer,
- 								   string_obj[elem].string.length);
- 				if (IS_ERR(str_value)) {
-+					ret = PTR_ERR(str_value);
- 					str_value = NULL;
-+					if (ret == -ENOMEM)
-+						return ret;
- 					continue;
- 				}
- 			}
-@@ -231,12 +234,14 @@ int hp_populate_string_package_data(union acpi_object *string_obj,
- 				    struct kobject *attr_name_kobj)
- {
- 	struct string_data *string_data = &bioscfg_drv.string_data[instance_id];
-+	int ret;
- 
- 	string_data->attr_name_kobj = attr_name_kobj;
--
--	hp_populate_string_elements_from_package(string_obj,
--						 string_obj_count,
--						 instance_id);
-+	ret = hp_populate_string_elements_from_package(string_obj,
-+						       string_obj_count,
-+						       instance_id);
-+	if (ret)
-+		return ret;
- 
- 	hp_update_attribute_permissions(string_data->common.is_readonly,
- 					&string_current_val);
--- 
+ =09elem->ip[1] =3D orig->ip[1];
+ }
+
+base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
+--=20
 2.56.1
+
 
