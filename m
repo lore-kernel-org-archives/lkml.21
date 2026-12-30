@@ -1,51 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798621451;
-	b=cSaFcFbM6zrKLAZ7ZP5HzFyB7D9A4lu/dTW6vkJqpi3WXYIIRclgFqqM2+/9cCEdOavJ
-	 PA5F6c7DAmLJwgjPViP+X4F9Ets+BWM3i5vVyTj03pL9swOlQQ3EfbEB0yvkwG8zsicMD
-	 QhFT0x+Lg5hYwfejAlpl14FforUyK4MQB7sxYOdAMKE2qOdOd4VzKnXIE2w8VNPE9uJxB
-	 VvSPJK8c4SM+3hOCjI+5YhrnIxvw2d9Z4XicC55my5TMmiasZGC5Kc0NZFQ2uTFPvYCY0
-	 tlvnns0iBvfApizablIcks/FidXKf1hBrfrxko/bDG0SLIktlZ26zo53pSe+XPGHuUA==
+	t=1798621539;
+	b=0T12qFuX0I+xOPFHIjOoXV5LbOK0J42wezVs44orEei8TIlJiP215mmxajuCioMtgRRs
+	 ojwlTaYzznODsZgNYKsdHOVZeKDekKDy3HSQDzp1R3gAlfsM0D77RDQrWpcg9IPKyyXnr
+	 6OXBTWgBk0R1bI7MMqhmCA+B4/FEz3xt7FKVYsYs8rgDG4Tt8k0hkBfjCwKqiTSZ6GJRY
+	 eD8tNJRsz5iElJWIw4n1XI33kRQ32uzvNBqrLV+IwJuXAhr7cCvoC5Rf5d2QAWbe3Ou/S
+	 qmmBVPdOZjE+tBlkFQ/h0Ts3kRm8tOx5uzmuSedlQjhNuyrHpQzc/iFu/Q3ikEU7MQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798621451;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cM/YAVMzu2fgJSU53q527+8dk++GsY5GaIUZJ+/NvDM=;
-	b=wdoCz/Nomokh6G/TUR2xMdYeoJYl8UZGhDAitEhsY/1DXUeEzTAMa52zBxxJ8irxTKgd
-	 /KXdqM+6gI3bL6hv+ZxQrv1WC2Kff+lqQMM49yOjEQ1XuYy7RjYdx8gk4y9VHQm21xcq/
-	 9uKamZ9ANbci1a98NPd/+faaVqnsueoLONK3Ng8LEKdM9WRkQPX9/6E2b9uQxFfdoBPrn
-	 HS5S2jUd0dDz2oclVXEHJkzcfa6l//jMti7A+fSMgAZIwUXwCRvNOM4KjY/myv0Z6XarR
-	 W0DIeRaLnc5fzTROrKfAqFwF1DvleXbVwwhQUPiByt+A5Q+t4OlmUJQyHISZ0mRVfEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798621539;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=CvVdIKuy5QsAJWnDmg+cktU//69XPk/oxOnShnZUfVM=;
+	b=e/ATWIRBYz/BJPzGqWilyPcja4lu3Q0dY53D4mjtS1LPjN2K2RqJk2gN8WwK3mVVZoMw
+	 lf1sX6ubTaiS+mvc1CsnbIi/lSGanaJ5zyMju3WY3MLkIUSR47NNKjU1neRIAp3gRHvr9
+	 nT/sozQWFFQsfJdiFaI5gpNfKd/uKUwB/AYIShz9Gfi/Lr/APpZcRdtP6eaiWCtS8e4Mi
+	 WwWCH7RMqLFbNxRRvT+Cmnu60F+kF69enVV+jUWH7Z3/iXH7RsFFpzDW1fCcOde07kQLr
+	 5rHwXaIb/Z2oINMkJ8QP5+m422/eZz9NoaeV3N6cnMh+aqSAqowma9tGnaU59bDAo6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H9evRWbZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59976606A31F;
-	Wed, 30 Dec 2026 09:04:11 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=nJdKdr1f;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 579E1606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 09:05:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 579E1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H9evRWbZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74C1B1F000DA;
-	Wed, 30 Dec 2026 09:04:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798621450;
-	bh=cM/YAVMzu2fgJSU53q527+8dk++GsY5GaIUZJ+/NvDM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=H9evRWbZYlK6w826nTb5UcKvN3NMziMcERj3UsDr8C88jumGg6T+ljBphR2zq6jkK
-	 PHLgZUnWSYnDltwoUZ5s8Qs7W01eexlGXKavUoWAlU2ISs4UahdbAEEkFjl7BYt1Yv
-	 0c/DVcTEvIUyzew7NbqNs6JiJJyJr+9u+Ucov+fg=
-Date: Wed, 30 Dec 2026 09:49:39 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Ziyu Zhang <ziyuzhang201@gmail.com>
-Cc: Juergen Stuber <starblue@users.sourceforge.net>,
-	legousb-devel@lists.sourceforge.net, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org, baijiaju1990@gmail.com
-Subject: Re: [PATCH] USB: legousbtower: Fix disconnect deadlock with blocking
- reads
-Message-ID: <2026123044-nag-tactics-7240@gregkh>
-References: <20261230083558.85512-1-ziyuzhang201@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=nJdKdr1f
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id AEFA1143D;
+	Wed, 30 Dec 2026 01:05:34 -0800 (PST)
+Received: from [10.164.19.63] (unknown [10.164.19.63])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id AB0B13F673;
+	Wed, 30 Dec 2026 01:05:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798621537; bh=rIdetX+RO1BreyoNqDVl6yyoSepp5sYNmKuCo2e21Ok=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=nJdKdr1ffQ4tLMTC0TVdYAglYwjhs/gcJcELIpraAS9Iu9ddGlyDYi8cNYAqTp6Wb
+	 9IgYcRhpD2aHkxH10l3vLll0+GrpQC6HiewQfjzTxVhc3brkIejxksc9URW/9JErRX
+	 4i0hNQR89YxHBLuCSbbdvJ3DUdgQKX6S7PqLrdzE=
+Message-ID: <d4bded4e-75ee-4a15-8714-9e6f382ad3c6@arm.com>
+Date: Wed, 30 Dec 2026 14:35:30 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,40 +53,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261230083558.85512-1-ziyuzhang201@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] mm/page_alloc: rename cond_accept_memory() to
+ accept_memory_to_wmark()
+To: Pankaj Gupta <pankaj.gupta@amd.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>
+Cc: Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Tom Lendacky <thomas.lendacky@amd.com>,
+ Farrah Chen <farrah.chen@intel.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, pankaj.gupta.linux@gmail.com
+References: <20261211131648.280549-1-pankaj.gupta@amd.com>
+ <20261211131648.280549-2-pankaj.gupta@amd.com>
+Content-Language: en-US
+From: Dev Jain <dev.jain@arm.com>
+In-Reply-To: <20261211131648.280549-2-pankaj.gupta@amd.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 30, 2026 at 04:35:58PM +0800, Ziyu Zhang wrote:
-> tower_read() holds dev->lock while looping until read_packet_length > 0.
-> On disconnect, poisoning the interrupt-in URB wakes the reader without
-> producing data, tower_check_for_read_packet() clears interrupt_in_done,
-> and tower_read() re-enters the wait while tower_disconnect() blocks on
-> dev->lock before setting dev->disconnected:
+
+
+On 11/12/26 6:46 pm, Pankaj Gupta wrote:
+> cond_accept_memory() accepts memory until the zone is back at its promo
+> watermark. Rename it to accept_memory_to_wmark() to say what it does.
 > 
->   tower_read()                     tower_disconnect()
->   ------------                     ------------------
->   mutex_lock(&dev->lock)
->   while (!read_packet_length)
->     wait_event_interruptible_timeout(
->       read_wait, interrupt_in_done)
->                                    usb_poison_urb(interrupt_in_urb)
->                                    mutex_lock(&dev->lock) /* blocks */
->   interrupt_in_done = 0
->   /* loops forever if read_timeout == 0 */
+
+You could rename this to accept_memory_to_promo_wmark() to say
+*exactly* what it does :)
+
+
+
+> No functional change.
 > 
-> Convert dev->disconnected to bool, set it with WRITE_ONCE() and wake
-> read/write waiters before taking dev->lock in tower_disconnect(), and
-> check READ_ONCE(dev->disconnected) across read, write, release, and
-> poll. Register wait queues via poll_wait() before checking disconnected
-> in tower_poll() to avoid missed wakeups, keeping the lock/unlock barrier
-> in tower_disconnect() to wait for ongoing file operations.
+> Signed-off-by: Pankaj Gupta <pankaj.gupta@amd.com>
+> ---
+>  mm/page_alloc.c | 22 +++++++++++-----------
+>  1 file changed, 11 insertions(+), 11 deletions(-)
+> 
+> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> index 2fef4092c913..adba323ba894 100644
+> --- a/mm/page_alloc.c
+> +++ b/mm/page_alloc.c
+> @@ -299,8 +299,8 @@ EXPORT_SYMBOL(nr_online_nodes);
+>  static unsigned long alloc_stall_warn_jiffies = INITIAL_JIFFIES;
+>  
+>  static bool page_contains_unaccepted(struct page *page, unsigned int order);
+> -static bool cond_accept_memory(struct zone *zone, unsigned int order,
+> -			       int alloc_flags);
+> +static bool accept_memory_to_wmark(struct zone *zone, unsigned int order,
+> +				   int alloc_flags);
+>  static bool __free_unaccepted(struct page *page);
+>  
+>  int page_group_by_mobility_disabled __read_mostly;
+> @@ -3902,7 +3902,7 @@ retry:
+>  			continue;
+>  		}
+>  
+> -		cond_accept_memory(zone, order, alloc_flags);
+> +		accept_memory_to_wmark(zone, order, alloc_flags);
+>  
+>  		/*
+>  		 * Detect whether the number of free pages is below high
+> @@ -3927,7 +3927,7 @@ check_alloc_wmark:
+>  		if (!zone_watermark_fast(zone, order, mark,
+>  				       ac->highest_zoneidx, alloc_flags,
+>  				       gfp_mask)) {
+> -			if (cond_accept_memory(zone, order, alloc_flags))
+> +			if (accept_memory_to_wmark(zone, order, alloc_flags))
+>  				goto try_this_zone;
+>  
+>  			/*
+> @@ -3964,7 +3964,7 @@ try_this_zone:
+>  
+>  			return page;
+>  		} else {
+> -			if (cond_accept_memory(zone, order, alloc_flags))
+> +			if (accept_memory_to_wmark(zone, order, alloc_flags))
+>  				goto try_this_zone;
+>  
+>  			/* Try again if zone has deferred pages */
+> @@ -5286,7 +5286,7 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
+>  			goto failed;
+>  		}
+>  
+> -		cond_accept_memory(zone, 0, alloc_flags);
+> +		accept_memory_to_wmark(zone, 0, alloc_flags);
+>  retry_this_zone:
+>  		mark = wmark_pages(zone, alloc_flags & ALLOC_WMARK_MASK) + nr_pages - nr_populated;
+>  		if (zone_watermark_fast(zone, 0,  mark,
+> @@ -5295,7 +5295,7 @@ retry_this_zone:
+>  			break;
+>  		}
+>  
+> -		if (cond_accept_memory(zone, 0, alloc_flags))
+> +		if (accept_memory_to_wmark(zone, 0, alloc_flags))
+>  			goto retry_this_zone;
+>  
+>  		/* Try again if zone has deferred pages */
+> @@ -8037,8 +8037,8 @@ static bool try_to_accept_memory_one(struct zone *zone)
+>  	return true;
+>  }
+>  
+> -static bool cond_accept_memory(struct zone *zone, unsigned int order,
+> -			       int alloc_flags)
+> +static bool accept_memory_to_wmark(struct zone *zone, unsigned int order,
+> +				   int alloc_flags)
+>  {
+>  	long to_accept, wmark;
+>  	bool ret = false;
+> @@ -8101,8 +8101,8 @@ static bool page_contains_unaccepted(struct page *page, unsigned int order)
+>  	return false;
+>  }
+>  
+> -static bool cond_accept_memory(struct zone *zone, unsigned int order,
+> -			       int alloc_flags)
+> +static bool accept_memory_to_wmark(struct zone *zone, unsigned int order,
+> +				   int alloc_flags)
+>  {
+>  	return false;
+>  }
 
-Are you sure you need to change the type to bool?  And why not just use
-a real lock and not the WRITE/READ_ONCE stuff?
-
-And how was this found and tested?
-
-thanks,
-
-greg k-h
