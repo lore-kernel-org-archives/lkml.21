@@ -1,76 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798588742;
-	b=awtQmjksm+1jH2x+4nsp2o7LdAlLMB3udMPVbn13RtRLLrLYwoMkGohFO15Q47ARQ4xI
-	 8ox3aHFzREAY0AV4P8q0YJRxMOvk0uqKgfJYYqKC2qItjmAgN5ihGngsWDRGyNpx9xplm
-	 nt0kbaGFMBZQZsa9pEvGtc2j0xEweHlN0Bj/ZGm22sW99ZdQN805IzNGVlDQOAv/NRImC
-	 NFYsh2g/S02ddpfhD31MRL6hMGhBoDtWDDn7t7BbtpNHhncmVyXz9g276U0HdU8bbegcf
-	 fuAwz4YZVFHN5eUEnMy+VoaDfQ/bwdnT2ZHH5bsukc3OBvsPxd1OjS0QQZIUerzul5g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798588742;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-Zoho-Virus-Status:
-	 X-Zoho-AV-Stamp;
-	bh=n3DuWFBT/b09Z2R2ExKpF4LF+lH3668zQRzt1wG9DtA=;
-	b=xHrD/SDzG8QbhfT2CfrIdS3haCy5nq9L5KRsyqFOAUW36i4cHOqWurMR99dtA867nQes
-	 zpZ2CZqQ2N21soe2J9eF3woHrZHRZvlLAY+gLkfjnZCMCrzjekSo6Qwf9cPVSdAP/0rgQ
-	 Ntd6vB5ZItgRzIC1FWYK6kzBDvXy0yiQ1irR1TLpF7vmUf1jnq8pS/fZNvvlGgOOGuDHB
-	 +4ILI8v/ph1bbNCgFltIbTwj3Dr6LTQIb9plH4KPyC64sddE4XA8ZX8wZx1YnqtwNJyfk
-	 92zv5p12xs/7HjyAWZx63CRMxN14oWLtSWZEn3HWyTTRvh28JOAS2zWIFrkf9plb2tA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Y+1VabfY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
-Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798588806;
+	b=5OLDjE8nhSiBMdP0AvXtNlY7tJb1tUcEfuFfcSIC1KCyamwZsqy0TNwj3rmrFgNxjqUO
+	 wXupaZesIJCTtakGoGfYcZQ+RajX0iZ9RfbJXYMxdRcoi7RNSXPrM+mK2AkEbcO7plJ4M
+	 035d0FmwIQbuZQCFF1QoeBb5mGbAr/SwoDCegCo5q60zBFj+AJlzaMH+kK9hnh+LkhjEx
+	 RjJE8mUwxtYU4FuULCkNa+eoN/sCTuYTh39EX4c51WalhS03JaV3NGj/Fgr+YdffkRgfS
+	 YFJWVV/zpltRR9FfKY/D4NGoPktTCxJGggjLxb5DwvPARkkeCXGoAEv3qO2z45XqzmQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798588806;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=jbpmzgo3rB3704qDOSKtVG/Qyy1bYDKWzbvC9dl7/PY=;
+	b=U67Ehld6UK5l2aBYPzMgdnlsxJMtndHPtnvZ43ErBpZm5uv88+Bua2P8xKAo8oEJ2492
+	 6iDlLVmwWjO5JIstQoLNB6UjO7SNsYXlF40mcGHVL2ysZcNyrtrbjjEH7eV49uYdUwfGV
+	 TLpmrdIPO0oMXTyTTICLWBS9By7f5Ie89qxfp3MGjH3/iKvx9EpO7nNDe5+LW9pKCor4B
+	 hjFsPkcjFGJK7uqAT9eLICbQIAUk7Jjj4B7lH/tTs8pJbFV4rRkfAfWQc5q23wbQUyhqq
+	 7ZbE/bG4W9DjqagNO1nRjDlMlkTfVbQ1Smc9zMNLChvQ1yhVIpuUZi9aMh26RXLkYbQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Puf+4+IE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3743F606A31F;
-	Tue, 29 Dec 2026 23:59:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3743F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D04CF606A31F;
+	Wed, 30 Dec 2026 00:00:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Y+1VabfY
-ARC-Seal: i=1; a=rsa-sha256; t=1798588705; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=Yt09HZj/McCgsc4irL/aHOGBtO4tCSFmYz6/jYyWKCkQMT4Zaj/VTxULm/OpcwgQFf4bMk4Cd6k6NMt1vWPFKFrO2YsReSWyW/cUyPjf1zA16EGhsiLe/aZmp7CzE0/9WMwgwnum1KY+OLuQT3gW2MotzXeu2GPg3fkJIZWph3s=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798588705; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=n3DuWFBT/b09Z2R2ExKpF4LF+lH3668zQRzt1wG9DtA=; 
-	b=fYoBOr0XGnDGylSe63AhKsPhEgDOHQ6PYwpaxIXyToCNACehPKAx4Q4Cr2zBWxH8MF5qQRagqODJxIkhSxVuXNiTkaInZegRoHSO9I89PJhl+aiNxG7auk7WsR88CdzlQ24e91shR3QFpHfQUkzMIPKutDd+ymMGfel2RIqTNT4=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=deborah.brouwer@collabora.com;
-	dmarc=pass header.from=<deborah.brouwer@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=Y+1VabfYPA/+tMgc/eywpGHpIyWer5rz7LLU0BkhjjRr36682019LzcV2Z3oWtAPDGeUpYNfGVQYXCiAft6/VvGtxq8oRKpkMVY5ThvUrCw6wtKf1TmY5qlXD7hgFVv+RvR2cCrp3CRGM4MW0fgxxQq6eR7MU2855fVkDj4N1Kk=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=n3DuWFBT/b09Z2R2ExKpF4LF+lH3668zQRzt1wG9DtA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798588703342182.3978803125999;
-	Tue, 29 Dec 2026 15:58:23 -0800 (PST)
-Date: Tue, 29 Dec 2026 16:58:22 -0700
-From: Deborah Brouwer <deborah.brouwer@collabora.com>
-To: Danilo Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>
-Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Ke Sun <sunke@kylinos.cn>,
-	Alvin Sun <alvin.sun@linux.dev>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Daniel Almeida <daniel.almeida@kernel.org>
-Subject: Re: [PATCH v2 1/3] rust: drm: gem: add mmap() to DriverObject
-Message-ID: <azRJHo9dTfQKCBdb@um790>
-References: <20261229-b4-mmap_callback-v2-0-cd95df2112e7@collabora.com>
- <20261229-b4-mmap_callback-v2-1-cd95df2112e7@collabora.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Puf+4+IE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52EB81F000DA;
+	Wed, 30 Dec 2026 00:00:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798588806;
+	bh=jbpmzgo3rB3704qDOSKtVG/Qyy1bYDKWzbvC9dl7/PY=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=Puf+4+IEaUYqaYELJA/LaqC1LfyBJekhZ8WtK0TiTzIWfQqNV9o0sLX6JukneL4q9
+	 t0PK7LOWs0rZjoDDwdZ1kYC23q93Qj7PIlyCPrsmbXP7k3vOwukk0qvVxureT97lv+
+	 XQ2PYsSNLGa6NSuq9+SXJ83kXwxOv2tgUwWqhyzvpGJtnCqtwBX/jzZacnZUSvqGic
+	 8EDZCvxCRlZIXMpPVqauQGjCeBba7Idn/sKRlO6H9+71S1CzYoL7u/Nb07Q25c+WUQ
+	 BfDFsipdCMCYLzlZNicMnGK8gwcZd6FGvFYBPGPrs0pKXGWY7WCZe64EQ8m9bpEzMN
+	 y+2B3f1eXpIKQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3E5ED380820F;
+	Wed, 30 Dec 2026 00:00:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,54 +53,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261229-b4-mmap_callback-v2-1-cd95df2112e7@collabora.com>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/298.585.1
+Subject: Re: [PATCH net] net: ftgmac100: Use phy_get_pause() to resolve
+ negotiated
+ pause
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179858880479.3119586.18398048236598304679.git-patchwork-notify@kernel.org>
+Date: Wed, 30 Dec 2026 00:00:04 +0000
+References: <20261220104733.891104-1-william@wkennington.com>
+In-Reply-To: <20261220104733.891104-1-william@wkennington.com>
+To: William A. Kennington III <william@wkennington.com>
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
+ joel@jms.id.au, andrew@codeconstruct.com.au, ryan_chen@aspeedtech.com,
+ billy_tsai@aspeedtech.com, jacky_chou@aspeedtech.com,
+ benh@kernel.crashing.org, linux-aspeed@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org
 
-On Tue, Dec 29, 2026 at 02:39:27PM -0700, Deborah Brouwer wrote:
-> Currently Rust DRM drivers have no GEM object mmap() hook.
-> 
-> Provide an associated function mmap() with a default implementation in the
-> DriverObject trait to allow drivers to create an mmap() hook.
-> 
-> Reviewed-by: Daniel Almeida <daniel.almeida@kernel.org>
-> Signed-off-by: Deborah Brouwer <deborah.brouwer@collabora.com>
-> ---
->  rust/kernel/drm/gem/mod.rs | 7 +++++++
->  1 file changed, 7 insertions(+)
-> 
-> diff --git a/rust/kernel/drm/gem/mod.rs b/rust/kernel/drm/gem/mod.rs
-> index 00e38e10e58d..9c799482c4bf 100644
-> --- a/rust/kernel/drm/gem/mod.rs
-> +++ b/rust/kernel/drm/gem/mod.rs
-> @@ -114,6 +114,13 @@ fn open(_obj: &DriverAllocImpl<Self>, _file: &DriverFile<Self>) -> Result {
->  
->      /// Close a handle to an existing object, associated with a File.
->      fn close(_obj: &DriverAllocImpl<Self>, _file: &DriverFile<Self>) {}
-> +
-> +    /// Called before a GEM object is mapped into userspace.
-> +    ///
-> +    /// If this returns an error, the `mmap` system call fails with that error.
+Hello:
 
-By the way, I don’t think sashiko is correct that we should add the inline attribute here. 
-Since the default implementation is generic over the Self that implements DriverObject,
-there is already an opportunity to optimize the code without the #[inline] hint.
-I checked the assembly for KunitObject’s mmap_callback and the default mmap() was totally
-optimized away. I also checked the assembly to see how Tyr’s mmap_callback would look if
-Tyr didn’t implement its own mmap() and I found the same result even though Tyr is not
-inside the kernel crate. The compiler is already optimizing this default mmap() even across
-crate boundaries, so the inline attribute would be redundant.
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-> +    fn mmap(_obj: &DriverAllocImpl<Self>) -> Result {
-> +        Ok(())
-> +    }
->  }
->  
->  /// Trait that represents a GEM object subtype
+On Sun, 20 Dec 2026 10:47:33 +0000 you wrote:
+> ftgmac100_adjust_link() derives rx_pause and tx_pause solely from
+> phydev->pause and phydev->asym_pause, ignoring the local pause
+> advertisement. That violates IEEE 802.3 Table 28B-3 in 10 of the 16
+> local/partner combinations (for example, when both ends advertise
+> Pause + Asym_Pause, tx_pause is cleared instead of enabling symmetric
+> TX+RX pause; when local advertises neither and partner advertises
+> Pause, both TX and RX pause are enabled).
 > 
-> -- 
-> 2.98.0
-> 
+> [...]
+
+Here is the summary with links:
+  - [net] net: ftgmac100: Use phy_get_pause() to resolve negotiated pause
+    https://git.kernel.org/netdev/net/c/9ccf17aca1b3
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
