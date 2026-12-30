@@ -1,80 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798591529;
-	b=5MZBp/IedAxmRyX9oEKql6NoHkXHFgA9TRj/A2UNAghjwKykvME86SxiNbKH9+v131Jw
-	 pKwidlo+W6gWH8kBZ/E2LG+fASNXxJVeMRl3V96tMELy9G+mjNveKJ0e45GjRj3ZCgd3W
-	 rI6MzjY8NWg1+Ki4AcBjO0nwe5m9tLevSu37kKJ7s3uDPhNMz+uJO4xQ7qFFBC10HwXr0
-	 7BWESXKOQP8KFPGOInM4EvEwhZIa26zx7SaQ5iHpYWhHaGO1oynGbq71T6ZTmdcMSTGyE
-	 eAD5XCom5ss9jY1mYigvanPAhTIsRP4Njlie0q84pyuHWwNhOKrTvF3VhIpY2oTGclw==
+	t=1798591530;
+	b=C6eM6ZhCdaJ9zIASP6FVwuOPSQOGIZefkW4tpi949eMgFkXAWHAXCmE8cQJtLzFyV5vD
+	 ClTT2VUf76SlVVl2CC2W9q4YGTadRfb+nA4ecEuw/ZMgC7K998nKMJCz5VaehRUVKYI/U
+	 bMgEgL+s9LHBaZIj2c4hjaT8Tl1IEZjZqPqYGKjlPl9ppyUBZa7zsQ9uhDkMMLYpEHB40
+	 mhq7jTw6dELb9GGb435nxNymUSdx4VxHnGnYD12eom9qQt5JYgqKw65iI3U/Q0hi9nwcS
+	 Zgw2GEOCywY2zNCxfcBeIH/S/Pdbey3eEyXzsEl2/fBx2bMKZRDtcDZeX25pyuDVXxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798591529;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=f4wL8UqlON0o3hMfUc+nadZcLvvCLUmnjcFSsY2l85E=;
-	b=yxj2HbQ6DdlGPg0y6vmszRH1m6NR/Gra5tweUACUhOFJhWRObyw0htHYiguiRe5X2vIW
-	 VuN/XXJpT6igoREp2uC3AqQKB6+wP0XOk5gMg50rer4Gpapka4rvM1gvmrH5L/mrJgHtw
-	 do2HdyfOUW4knqq0mVKTktjNDRw2YYhjpevc+QjPJMKzLshZrNDkT+jTE10ODKLQ0rMqI
-	 K5S2kN/Qhq1ORXrX0jZKbBd0ubwE+LL6jZF8cEQyOFxWn2pjdFmTMJ3kTF8hjtyx9xggC
-	 C5ON+Ot63AVms4UmhaQODSL1xu3uZ7ivQs2g1Mmj57MoB/ONPxlPZEuHI3LE3unR77g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798591530;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=lQ8/KjVGDB46O8fEfIFe5ARUmF8zmBRptwqq4dM8ih4=;
+	b=TNle9RpvKp8BP8bes3D4F5Wfdld4kSjk/i9JI1yhrI6c23ZV53RGY8amIRgFUxFYPREF
+	 vY68vA0du3hYHTZ7gnb7sagKUdQMsueK9nTFqf9WvHv6mhPybEL+eker1htWd1/SzT+1B
+	 U4VH2yVp2aJL8hCm8wkfCg9vXwnGeZ2qDLpRGnrkcoQYuBtTeG9Cb6eb3v13zS/j+wCoZ
+	 si/y1rcMQobwLttZ+I+awEfO8EDBnnSJW1wBDSJ2BXeJ3JZPB5aeiRzDxFZK753jiaBuc
+	 aP1UQnPKpdwqRvf+dPayImLxqlKCeDbcjMtbPZ4LiUci/fdBXh12uAeRmDRfcUwNG4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=PMdKXquf;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bdoATACR;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gYI7MIeP;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B861606A31F;
-	Wed, 30 Dec 2026 00:45:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B861606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF4D1606A687
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 00:45:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF4D1606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=PMdKXquf
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 5D74440E04AA;
-	Wed, 30 Dec 2026 00:45:26 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id 0F6uZ5FncnWM; Wed, 30 Dec 2026 00:45:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1798591522; bh=f4wL8UqlON0o3hMfUc+nadZcLvvCLUmnjcFSsY2l85E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=PMdKXquf13nxh59d/SyJPHJu+RwyUQvjjWbJz+QxvZ0iQizJTPRUJK+AYqGPwBzTU
-	 09gELocn9rGh/hudLyCORcEIBansJnlU1EVKFHAkXNrGXuvbzGMSgBMm04CFPCQORM
-	 qtLP4Q0lCQKdRLBm1kEsVfD/QncDzZSq9uiGFIwM2kHOc3CtBm+SBk0tBaA6gzWpxW
-	 6ocHIR2F0KmwqC71CYT+8Bwp/wfai2tma5LQex6k3lQRzZ3b7Q1exwmCEWoTQUQh/K
-	 bBqPxjn1EuMMfHxYhQoNkV+dstJgB+47b7CkdeVPhnG9KqQDLNEhen1G3P9cdwK7kS
-	 WMT9jtxQ3UyHY5d++StOn8x+Qlvug/wZPLWpQnRbT107nLhf/CKT9Co7EoGOxL5Y0b
-	 rs4SPQh7PDnPIP0liSd3j3g/mNfMTasfGeiIED9RBEEB9k1WYElevk2OTAwPaDjBKV
-	 DO6nlvFmHtTm9VgmQl1IWUiY8GXqU7Jy9Xk1n+pyvQqf96861dhtwNe0xXvImECCWs
-	 TqoXQ+DCo62KVpJkAo4BJguoP15LN44mEOxYZ5nhbo478O95bDMOH1yCj/Ez+Fy+nB
-	 Kg6l1xEdisMChsyfwkyp+j40hknxxCdS6yXizPfKjUUALt7gO06kc6RgXcNV1n16YN
-	 c1meFzxyMzuLVgm2Q+2IQDGg=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id C793040E01CD;
-	Wed, 30 Dec 2026 00:45:10 +0000 (UTC)
-Date: Tue, 29 Dec 2026 16:45:07 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
-Cc: linux-edac@vger.kernel.org, git@amd.com, haydenrinn@microsoft.com,
-	shubhrajyoti.datta@gmail.com, ptsm@linux.microsoft.com,
-	srivatsa@csail.mit.edu, michal.simek@amd.com,
-	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
-	Tony Luck <tony.luck@intel.com>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v7 1/6] EDAC/versalnet: Fix NULL pointer dereference in
- mc_remove()
-Message-ID: <20261230004507.GCazRUE8lrsYnTXgcN@fat_crate.local>
-References: <20261229074327.1526185-1-shubhrajyoti.datta@amd.com>
- <20261229074327.1526185-2-shubhrajyoti.datta@amd.com>
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bdoATACR;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gYI7MIeP
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTNb2O92514769
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 00:45:29 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	lQ8/KjVGDB46O8fEfIFe5ARUmF8zmBRptwqq4dM8ih4=; b=bdoATACRStb8GMEg
+	hicuSRitUYGarahMzV7rx2OltGF2hBpZ/RASwiPHFNDdAztOTGwcK5x8YTDlzz9M
+	4nr0Vvy85KJ1vgFlGZusewHUDPkRDG4kQZaHYer+Azi/oRDnENOLX9HIHXbKbG0M
+	bA9MYWUWU/Z31hjc2pHrFdDVqs1YAcxxXTftxDsbqCNjGPfwv/c4W03dwTnnJuv9
+	de7i9nVcS4STk56s42JVo3IphDOAZPfwZTgTmQsJdeQ1zAnF3S73GGFi0cBIpoMA
+	iRgtPG+2A2d2SUnOa84zqfhaPXhccV9eyQm9e8Iv278ChXuxbrT8HlRE3zcx26PU
+	R79A7Q==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjp30qsr-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 00:45:28 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f78875d311so56936375ad.0
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 16:45:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798591528; x=1799196328; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lQ8/KjVGDB46O8fEfIFe5ARUmF8zmBRptwqq4dM8ih4=;
+        b=gYI7MIePtr/QiYDrTJ59RIP4zIf9lZGffmLxaRDAEpL59j5b3pQlLvV073e34ZY2+H
+         iw6LGjJQO7SEqm7h9E5G3H5DjOSFDOejLxyT3+uw00tkwnW/ckaJ8adMVQTkx1D6hmjs
+         Bs/vZyJ2apb+Pm5nKEhhtN+PHjEx0o/1RdaKejPRZfsEH+F2F2nlvoSFkgT87Ivz9ypt
+         tAI8ghnsOKChzFE9vCebBitwXPcJS1iQjoVZERi7GYIPdWEYBGXW9KAjlyPgR99ZOAim
+         K/489hHQhkOySUshaP50A1isgMPva1omviEFTWAUpEBZXlOw1qUEsGkybizThjGBocJA
+         PdOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798591528; x=1799196328;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lQ8/KjVGDB46O8fEfIFe5ARUmF8zmBRptwqq4dM8ih4=;
+        b=mPpdL2r0sgaV7LHEUyudYgTtJ0WoB1tSMym4rL2IH1R0nmayPRxGOuVWvq18wQoJUc
+         3o4lQLq4w/lmq7Fg5eXDeU3Co7fT9E3oCi0VD46AqG3iokAAPCCu6e24GuBw3fScxpZi
+         EltNpndWVG5A8u/TlOKcGtuUC78WZSy/rgY69FsnVsaqNs2wU9/CSSyo6TSVpP1wd3Ao
+         Z7Y3i3NaSE7NjAS+0M07xbzTsk5TUg2zgFIHGUk4dGKP25ThzZh9o+q6VmI8BOSvOkkH
+         8rIUGUFkumSl0Hrnq6SrBr05yxIM9tp5us7mcjii2+RORG/oXmS+hriuxSLi3Loca8NM
+         6pHA==
+X-Forwarded-Encrypted: i=1; AL+hErEtzNgz1PfwV8/j1mCmZz2yy6mHXn/2SKa7uHBT6FYydlbTZP/yMmAzO/52QJSlaVIfsG2wabeWCkv99uY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE9WwUlklB3YOtBRcY0fnK8mZbq5d72ZMw8gMEono9vGmj5IRcP
+	rIN89Vg0uVwA6+NuQ3uV0hww5AwpnmPPV2E9FlUAEs5lOuNl4nNIMkF2gbh6qLmMt0oJ1EMz7wx
+	78DWxRU8oHmMbdcWqmDpY+O4hVMbpc8Vjs8iZBziUUytPsmDcmJmbBboysWXos0gvZnno074JAw
+	==
+X-Gm-Gg: AZFdTZftEDJLY/KwKv8NTm7U+2M5UihNXXgkuMsj4hYq0ChxGhsg2Ehcgbfz41sz0LS
+	28A2kXWb9tJdLoi8So5Kzlisa+6+GVTymVUjaG2VJ+txl2D1KTHJRtQMuu+AqA554Te6zYYIUJN
+	Xc0E+zRgJlS/csJWjUdpzyi/GpuIcIDW9SOv/NZojQ9HyA3llNYINYrjaLEsIIatamgS0zltx6K
+	f7qsM9sGBSHG+O5KSW5NWRUQvgXIjkD+HRTKTXLu6mZaHCT2m2een6LqZHtMjDhxhdFymQzDDpU
+	F1teVVC7QQwRkifA7mqZVdEfDPCFoIIpHXXyfj2q3LSdDMnE7bVRf3DVHGRl/F22nKFrKuwXK0D
+	61OqwzqtFFWLPzHOetYkUTMGVNZQ19ctUaNHxCIApdUZwVTs8B9EAuI77evxybbESpLNneZuuOg
+	QLHHpn8e1z7wO26dckGZRjv2VUEFnI0p35liZ8zj3oUIdAjEH+KTmrMZk=
+X-Received: by 2002:a17:90b:4d84:b0:3bb:c3bb:ce02 with SMTP id 98e67ed59e1d1-3bbc3bbd4famr19114530a91.8.1798591528089;
+        Tue, 29 Dec 2026 16:45:28 -0800 (PST)
+X-Received: by 2002:a17:90b:4d84:b0:3bb:c3bb:ce02 with SMTP id 98e67ed59e1d1-3bbc3bbd4famr19114506a91.8.1798591527435;
+        Tue, 29 Dec 2026 16:45:27 -0800 (PST)
+Received: from ?IPV6:2406:2d40:1b46:8208:1ee8:14fd:283e:2e64? ([2406:2d40:1b46:8208:1ee8:14fd:283e:2e64])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6fb3441asm50843561a91.5.2026.12.29.16.45.24
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 29 Dec 2026 16:45:27 -0800 (PST)
+Message-ID: <47444205-b5e4-4843-a007-ff755c0ce134@oss.qualcomm.com>
+Date: Wed, 30 Dec 2026 11:45:21 +1100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,196 +117,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261229074327.1526185-2-shubhrajyoti.datta@amd.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] tee: qcomtee: user: reject a response to a release
+ request
+To: Hungyu Lin <dennylin0707@gmail.com>, Jens Wiklander <jenswi@kernel.org>
+Cc: Sumit Garg <sumit.garg@kernel.org>, linux-arm-msm@vger.kernel.org,
+        op-tee@lists.trustedfirmware.org, linux-kernel@vger.kernel.org
+References: <20261226000750.58504-1-dennylin0707@gmail.com>
+Content-Language: en-US
+From: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>
+In-Reply-To: <20261226000750.58504-1-dennylin0707@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAwMSBTYWx0ZWRfXxEdEhyH6GnNd
+ VfS59IoHePtmrtmfYJtM6EDB9+++WDM6MDw5u0tTZ76QJVHZna2JxL1LVIQZN15ORkaqcwv1o0F
+ W+xDeCK4I9jZuCR8vAmW0iF54RTPoW5e7saYKsFyvj4gP39/ZzapJ579dM4vbalh5fto6PZu5Al
+ QYq2yR7k1CkYUH20hmyNeo/RwgTNQK/v25fPrGfSgZkUdF1VulGOQ6s0tjCAuFZHBW4bbBXFkTE
+ yRWjnyGwxWEP5fgijhW5LWhMrScyJF/SHqha4MhnwgQ8cWk2Bgxl2FShJz/lqJWbMOIuv2fMXOC
+ SeQJ3jbBDyxDzB/+ohPpjCsHjph6PJ5BES5cCJ+HRu6g2EXpAtl6C7WuQWL81DAXiS0cXH1Abji
+ FCdOhEjCUwvUiK6fEcL/upgv49AqQDxUyaHqaIVRpf/HjGYoJpk1W/9B5WhXvSVQ++74h3iul17
+ y1nRla9nEm/4bJ2gQ5Q==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAwMSBTYWx0ZWRfX4tzpIRib/HeV
+ 16TwugFWo4f/KVVswwlAtnwwIgh0ErAcu0PIQ1zEPgKrWClzUtTfvN0t+qCGMn6GX2QXR0SuyrU
+ a72J4DqEBlhiIRhWYs6PaWQqgIF4Zy4=
+X-Proofpoint-ORIG-GUID: asxYcDReb7OA8zTI0xYduhgsSrSOenan
+X-Proofpoint-GUID: asxYcDReb7OA8zTI0xYduhgsSrSOenan
+X-Authority-Analysis: v=2.4 cv=PuQG/AM3 c=1 sm=1 tr=0 ts=6b345428 cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=VwQbUJbxAAAA:8
+ a=pGLkceISAAAA:8 a=BjNYZ6Cqun6gM-RNZHgA:9 a=QEXdDO2ut3YA:10
+ a=GvdueXVYPmCkWapjIL-Q:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-29_06,2026-12-29_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 lowpriorityscore=0 impostorscore=0 adultscore=0
+ priorityscore=1501 phishscore=0 bulkscore=0 clxscore=1015 suspectscore=0
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612300001
 
-On Tue, Dec 29, 2026 at 01:12:42PM +0530, Shubhrajyoti Datta wrote:
-> The number of enabled DDR controllers varies per platform, and the driver
-> registers EDAC instances only for those that are present. Teardown assumes
-> all of them were registered, so unbinding the driver on a platform with
-> fewer controllers dereferences a NULL pointer.
-> Detect the number of enabled controllers during probe and use that count
-> consistently for registration, teardown and error reporting.
-> Enabled controllers are contiguous, and probe fails with -ENODEV when the
-> platform reports none.
-> Also remove a comment about finding and registering the first enabled
-> device as it does not describe the current code.
+Hi Hungyu,
+
+On 12/26/2026 11:07 AM, Hungyu Lin wrote:
+> qcomtee_user_object_release() queues a request to tell the supplicant that
+> an object has been released. No one waits for the response, so the
+> completion in this request is never initialized. However,
+> qcomtee_user_object_submit() only looks up the request by its ID and then
+> calls complete() on it. A supplicant that answers a release request with
+> TEE_IOC_SUPPL_SEND while it is still queued makes complete() use the
+> uninitialized completion, which crashes the kernel.
 > 
-> Fixes the below crash
+> To fix this, return -EINVAL for a release request and leave it in the
+> queue, so that the supplicant can still receive it.
 > 
-> Call trace:
->   mc_remove+0x34/0xa0
->   platform_remove+0x28/0x68
->   device_remove+0x48/0x7c
->   device_release_driver_internal+0x1c8/0x220
->   device_driver_detach+0x18/0x3c
->   unbind_store+0xb0/0xbc
->   drv_attr_store+0x24/0x38
->   sysfs_kf_write+0x44/0x54
->   kernfs_fop_write_iter+0x11c/0x1e4
->   vfs_write+0x188/0x2c4
->   ksys_write+0x68/0x104
->   __arm64_sys_write+0x18/0x24
->   invoke_syscall.constprop.0+0x4c/0x114
->   el0_svc_common.constprop.0+0x38/0xd8
->   do_el0_svc+0x1c/0x28
->   el0_svc+0x24/0x60
->   el0t_64_sync_handler+0x120/0x12c
->   el0t_64_sync+0x174/0x178
-
-No need for that splat - it is clear what happens.
-
+> Fixes: d6e290837e50 ("tee: add Qualcomm TEE driver")
 > Cc: stable@vger.kernel.org
-> Fixes: d5fe2fec6c40 ("EDAC: Add a driver for the AMD Versal NET DDR controller")
-> Reviewed-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
-> Signed-off-by: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
+> Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
 > ---
+>  drivers/tee/qcomtee/user_obj.c | 5 +++++
+>  1 file changed, 5 insertions(+)
 > 
-> (no changes since v6)
-> 
-> Changes in v6:
-> Add reviewed by tag
-> Reordered from 3/7
-> 
-> Changes in v5:
-> Exit the loop at the first occurrence of the disabled controller
-> Rename the variable dt to dtype
-> 
-> Changes in v4:
-> Remove a comment as we are not registering only one controller
-> Update the commit message
-> Reorder to 2/7 from 6/7 as it is a standalone fix.
-> 
-> Changes in v3:
-> Update the commit message
-> update the numctrl check
-> implement get_dtype
-> 
-> Changes in v2:
-> Adding the device tree parameter was suggested in the review in v1
-> https://lore.kernel.org/all/34ffba5a-8e9a-49b9-9e36-c31d0e4369f8@amd.com/
-> 
->  drivers/edac/versalnet_edac.c | 70 +++++++++++++++++++++++------------
->  1 file changed, 47 insertions(+), 23 deletions(-)
-> 
-> diff --git a/drivers/edac/versalnet_edac.c b/drivers/edac/versalnet_edac.c
-> index f9bcb3f978ec..9b1e1b38c032 100644
-> --- a/drivers/edac/versalnet_edac.c
-> +++ b/drivers/edac/versalnet_edac.c
-> @@ -138,6 +138,7 @@ struct ecc_status {
->   * struct mc_priv - DDR memory controller private instance data.
->   * @message:		Buffer for framing the event specific info.
->   * @stat:		ECC status information.
-> + * @num_ctrl:		Number of DDR memory controllers.
->   * @error_id:		The error id.
->   * @error_level:	The error level.
->   * @dwidth:		Width of data bus excluding ECC bits.
-> @@ -151,6 +152,7 @@ struct ecc_status {
->  struct mc_priv {
->  	char message[256];
->  	struct ecc_status stat;
-> +	u32 num_ctrl;
-
-You're adding that here but...
-
->  	u32 error_id;
->  	u32 error_level;
->  	u32 dwidth;
-
-... there's:
-
-	struct mem_ctl_info *mci[NUM_CONTROLLERS];
-
-NUM_CONTROLLERS needs to go. You can't just iterate up to priv->num_ctrl
-sometimes and sometimes up to NUM_CONTROLLERS.
-
-Especially the loop in setup_mcdi() which looks forgotten and probably is
-another bug.
-
-If anything, this macro should be called MAX_NUM_MCS and should be used
-exactly once in the probe function.
-
-> @@ -435,7 +437,7 @@ static void handle_error(struct mc_priv  *priv, struct ecc_status *stat,
->  	phys_addr_t pfn;
->  	int err;
+> diff --git a/drivers/tee/qcomtee/user_obj.c b/drivers/tee/qcomtee/user_obj.c
+> index ff424fc364b5..e5efd8a6afb6 100644
+> --- a/drivers/tee/qcomtee/user_obj.c
+> +++ b/drivers/tee/qcomtee/user_obj.c
+> @@ -671,6 +671,11 @@ int qcomtee_user_object_submit(struct tee_context *ctx,
+>  	/* See comments for reqs_lock in qcomtee_user_object_select(). */
+>  	guard(mutex)(&ctxdata->reqs_lock);
 >  
-> -	if (WARN_ON_ONCE(ctl_num >= NUM_CONTROLLERS))
-> +	if (WARN_ON_ONCE(ctl_num >= priv->num_ctrl))
->  		return;
->  
->  	mci = priv->mci[ctl_num];
-> @@ -646,7 +648,7 @@ static int rpmsg_cb(struct rpmsg_device *rpdev, void *data,
->  		p = &mc_priv->stat;
->  		memset(p, 0, sizeof(struct ecc_status));
->  		p->error_type = MC5_ERR_TYPE_CE;
-> -		for (i = 0 ; i < NUM_CONTROLLERS; i++) {
-> +		for (i = 0 ; i < mc_priv->num_ctrl; i++) {
->  			if (get_ddr_info(&mc_priv->regs[i * REGS_PER_CONTROLLER], mc_priv)) {
->  				adec_data = mc_priv->adec + ADEC_NUM * i;
->  				handle_error(mc_priv, &mc_priv->stat, i, adec_data);
-> @@ -657,7 +659,7 @@ static int rpmsg_cb(struct rpmsg_device *rpdev, void *data,
->  		p = &mc_priv->stat;
->  		memset(p, 0, sizeof(struct ecc_status));
->  		p->error_type = MC5_ERR_TYPE_UE;
-> -		for (i = 0 ; i < NUM_CONTROLLERS; i++) {
-> +		for (i = 0 ; i < mc_priv->num_ctrl; i++) {
->  			if (get_ddr_info(&mc_priv->regs[i * REGS_PER_CONTROLLER], mc_priv)) {
->  				adec_data = mc_priv->adec + ADEC_NUM * i;
->  				handle_error(mc_priv, &mc_priv->stat, i, adec_data);
-> @@ -775,38 +777,46 @@ static void remove_one_mc(struct mc_priv *priv, int i)
->  	device_unregister(dev);
->  }
->  
-> -static int init_one_mc(struct mc_priv *priv, struct platform_device *pdev, int i)
-> +static enum dev_type get_dtype(struct mc_priv *priv, int i)
->  {
-> -	u32 num_chans, rank, dwidth, config;
-> -	struct edac_mc_layer layers[2];
-> -	struct mem_ctl_info *mci;
-> -	struct device *dev;
-> -	enum dev_type dt;
-> -	int rc;
-> +	enum dev_type dtype;
-> +	u32 dwidth, config;
->  
->  	config = priv->adec[CONF + i * ADEC_NUM];
-> -	num_chans = FIELD_GET(MC5_NUM_CHANS_MASK, config);
-> -	rank = 1 << FIELD_GET(MC5_RANK_MASK, config);
->  	dwidth = FIELD_GET(MC5_BUS_WIDTH_MASK, config);
->  
->  	switch (dwidth) {
->  	case XDDR5_BUS_WIDTH_16:
-> -		dt = DEV_X16;
-> +		dtype = DEV_X16;
->  		break;
->  	case XDDR5_BUS_WIDTH_32:
-> -		dt = DEV_X32;
-> +		dtype = DEV_X32;
->  		break;
->  	case XDDR5_BUS_WIDTH_64:
-> -		dt = DEV_X64;
-> +		dtype = DEV_X64;
->  		break;
->  	default:
-> -		dt = DEV_UNKNOWN;
-> +		dtype = DEV_UNKNOWN;
->  	}
->  
-> -	if (dt == DEV_UNKNOWN)
-> -		return 0;
-> +	return dtype;
-> +}
+> +	/* RELEASE does not require any response. */
+> +	ureq = idr_find(&ctxdata->reqs_idr, req_id);
+> +	if (ureq && ureq->op == QCOMTEE_MSG_OBJECT_OP_RELEASE)
+> +		return -EINVAL;
+> +
+>  	ureq = ureq_dequeue(ctxdata, req_id);
+>  	if (!ureq)
+>  		return -EINVAL;
 
-The changes to get_dtype() need to be in a separate, pre-patch.
+Thanks for the fix.
 
-Also, you can save the dtype into mc_priv so that you don't have to call that
-function every time but call it only once, on probe.
+I think it would be more consistent with the request state machine to
+check for `QCOMTEE_REQ_PROCESSING` in `qcomtee_user_object_submit()`:
 
-Thx.
+	ureq = idr_find(&ctxdata->reqs_idr, req_id);
+	if (!ureq || ureq->state != QCOMTEE_REQ_PROCESSING)
+		return -EINVAL;
 
--- 
-Regards/Gruss,
-    Boris.
+This would also prevent the supplicant from submitting a response to a
+request it has not yet picked up.
 
-https://people.kernel.org/tglx/notes-about-netiquette
+For this to work, we need to dequeue the RELEASE request before dropping
+`reqs_lock` in `qcomtee_user_object_select()`. How about moving the RELEASE
+handling into the successful path of `qcomtee_cb_params_from_args()`?
+
+	if (ret >= 0) {
+		/* No one is waiting for the response. */
+		if (data->op == QCOMTEE_MSG_OBJECT_OP_RELEASE) {
+			ureq_dequeue(ctxdata, data->id);
+			kfree(ureq);
+		}
+
+		data->np = ret;
+		return 0;
+	}
+
+This way, a RELEASE request in `QCOMTEE_REQ_PROCESSING` state is never
+visible to `qcomtee_user_object_submit()`. It also avoids reacquiring
+reqs_lock and gets rid of the goto done_request across the scoped_guard()
+boundary.
+
+What do you think?
+
+Thanks,
+Amir
+
