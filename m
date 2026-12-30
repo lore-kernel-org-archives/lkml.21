@@ -1,65 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798635591;
-	b=5qXUA3VfupUDeYa19igMkyysH80DBghChBdt/ycJHqQPKf+9InsPDebhI2WUh/VcRwcn
-	 h6vhCr04UouYp+oTKy5VYeiRsPf5in6+JAqUPchGnk3q08/TMmUFnMSK3m0BO1vA0JfzA
-	 18Y3ocPSA0qyKMPJ9PNAYAKKDwtxGIgIQd8H2QOoKA8YsiRfTcZgC00qv8IkHH/i+m8xQ
-	 17kWS5w9Vg7oyLHaKFVMSmf3u22Oi1q0KioYXHfNbtPGNIXXht/2oytQKd9+svnwxeQeX
-	 3F7yCYj5tjzrJjZ8SbYkqc5Uyz+ioCs0PfqsIRG8JMexUwX81MUYEetAzRLiYdAV0ow==
+	t=1798635602;
+	b=Mk+EL0ZeLAtbNzf7VoNIuBgUBDTXLeYcs4k3VxzAutILT/2RExE3nBGX6KCuzv5SIZsf
+	 pQCV31MCbO4+UsrOOi/SWdFAkBM8nVMsAgbtM801FFEPkFIcZLD9JoX8EBNNhn1asGiB0
+	 gFAVyoMFtcmlnRo+cvkGdt9Y5n3FWXTZHZoQDnsitSJSBM8qIU5tCqwUT7eGLk58H3NIH
+	 WuY1RAvF6EWvMAXE2aGduMhjMMaPweSDbVzXn+YF5AsuPOSv896pHxCrf5kKYz2aaLJ1k
+	 qfjMRUJ6/qxPvY3/dVAx1NGxU5CtORsf+JCHCODeOvvRejfmjtuwO1B1SfytcLWIlvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798635591;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635602;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=fvPhYD3teNH4hpc83WkSbE4CtyVpk16Wxz8B//JE2eU=;
-	b=t9/yRr32qRnZBns3FPFpU9RXrV+APghplxCCkEqEG9RDPIi+GxHOTswUP1w6MyPrxK2u
-	 41ajNgYxv5380acOHOTCDAhc7PwnTcKxkijgTXO7PkNGDhBxHnqAnzZBftUyuKAIg71kV
-	 FFE1jsmQOLy6EBPQMel5zALv+dL3Roa2k9lcnZJOTbcfpd/Fl0wjlQmjEzdNTCppPY+ym
-	 EaYGJ31AaWk0vXk6bCRECXG4G2XLBc29Np632FXYH6mqv96MSAxJPqsWZYGE9PnyP82XV
-	 KCBoPcf4Vvn2kjnSK25KERxRz/0c5/AhkzvD7HyQLvA9BpbbJ4DdhxPyRWbywS78j3A==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
+	 DKIM-Signature;
+	bh=ewrRSW1FIvCIr6nFCyKoJceGKca4fhijlVsaa/kyxtE=;
+	b=fiuGs5S6GWRhbtONDDZOgH1l06gzI9zM3Z3aYWNk9AfYUdgA+Xp8uVpHn0b8KU0IXi//
+	 YcI4G5Lc5WqcSK9lNfLDhUO+8bPO5HhA1A8YXhf9HBR8mIyPFDGB6lnbyRdHK2FgPcljJ
+	 PRu/MpUnAPHEpnkApTDMHb2KJsmGHZbfQUK7GwQwhgw//qSlqnc+mNslj8VR07sXTaE63
+	 6C9tHrLcQYGKE0e//7GSIHM83IeBXRuhR96qDD9EYgGxfxKJ4UWEkyBXVUGtVj/i3cbPs
+	 412q5NfO93FjEjUGCtFsl02XMO4L4YqswNQXecGUoDgTm/k+XpM+2jsIUuo1S18zSWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.sdu.edu.cn;
 	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=X6tRM+wI;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=Cu+CFhMc;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FE1F606A682;
-	Wed, 30 Dec 2026 12:59:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FE1F606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1721E606A687
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 13:00:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1721E606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=X6tRM+wI
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=Cu+CFhMc
 Received: from lgs.. (unknown [101.76.242.43])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 72c0594ac;
-	Wed, 30 Dec 2026 20:59:37 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 72c05c6ea;
+	Wed, 30 Dec 2026 20:59:54 +0800 (GMT+08:00)
 From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: james.morse@arm.com,
-	ben.horgan@arm.com,
+To: ben.horgan@arm.com
+Cc: james.morse@arm.com,
 	reinette.chatre@intel.com,
 	fenghuay@nvidia.com,
-	gregkh@linuxfoundation.org,
-	rafael@kernel.org,
-	dakr@kernel.org,
-	andriy.shevchenko@linux.intel.com
-Cc: johan@kernel.org,
-	corbet@lwn.net,
-	ruanjinjie@huawei.com,
-	driver-core@lists.linux.dev,
-	linux-doc@vger.kernel.org,
+	andriy.shevchenko@linux.intel.com,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	dinghao.liu@sdu.edu.cn,
 	guoshanqing@sdu.edu.cn
-Subject: [PATCH v3 2/2] arm_mpam: Fix per-CPU memory leak on probe failure and disable
-Date: Wed, 30 Dec 2026 20:59:19 +0800
-Message-ID: <20261230125919.1743252-3-liguangshuo@mail.sdu.edu.cn>
+Subject: Re: [PATCH v2] arm_mpam: Fix potential per-CPU memory leak on probe failure
+Date: Wed, 30 Dec 2026 20:59:50 +0800
+Message-ID: <20261230125950.1743306-1-liguangshuo@mail.sdu.edu.cn>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261230125919.1743252-1-liguangshuo@mail.sdu.edu.cn>
-References: <20261230125919.1743252-1-liguangshuo@mail.sdu.edu.cn>
+In-Reply-To: <ff25b6b2-f11b-42ee-9ab9-ee997a8682ad@arm.com>
+References: <20261124135843.2276437-1-liguangshuo@mail.sdu.edu.cn> <fb3fb17f-efc5-40db-8b03-99f57f2dcd16@arm.com> <135c870a-813e-4d61-98b0-388988a6fa4c@arm.com> <20261210124927.180571-1-liguangshuo@mail.sdu.edu.cn> <ff25b6b2-f11b-42ee-9ab9-ee997a8682ad@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,68 +62,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2c708dee903a1kunm76f7e5ec9e7af
+X-HM-Tid: 0aa2c7091f4803a1kunme2847f039e7e2
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGEwaVh8eGUJDGUlLThpIHVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9JVU9IWVdZFhoPEhUdFFlBWU9LSFVKS0hKTk
-	xOVUpLS1VKQktLWQY+
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSE9NVk1NSE8fShkdGhodQlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9JVU9IWVdZFhoPEhUdFFlBWU9LSFVCQklOS1
+	VKS0tVSkJLQlkG
 DKIM-Signature: a=rsa-sha256;
-	b=X6tRM+wIOdkAi/HWdqDd9fkJZJ0N80De5g8IEK+UBDIDK+M9ZDQgSzfpJTNArh32q1gbbbn3iYPte9H5NnP1TxAad9uDMraASdHhfhYHgpq4qhheiAqiUTMOqvwsOv6Tst/nLCdJR4ZNXiDUQQ8zNpphYYTiCcdFjLS04nxCygA=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=fvPhYD3teNH4hpc83WkSbE4CtyVpk16Wxz8B//JE2eU=;
+	b=Cu+CFhMcdnlUR3AAT+H0aUGGQLC25U5gV8k///fbwtlPsd+AS8MlkFq0UFU9AWkiFu3RO5Lw7nRZ3ZV4Io+QbGrHQGgjQys+c/eFSGtPJ3P146dEzgZt63/FP+htDK1jM1ihMrE5vT9qW0HJ6s2YoO2mcclKiTYnHgf6HU5QiHA=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=ewrRSW1FIvCIr6nFCyKoJceGKca4fhijlVsaa/kyxtE=;
 	h=date:mime-version:subject:message-id:from;
 
-__setup_ppi() allocates msc->error_dev_id with alloc_percpu(), but
-neither probe failure nor mpam_msc_destroy() frees it. If probe fails
-after mpam_msc_setup_error_irq(), or if MPAM hits a runtime error and
-mpam_disable() tears down all MSCs while keeping the platform driver
-bound, the per-CPU allocation is leaked.
+Hi Ben,
 
-Allocate msc->error_dev_id with devm_alloc_percpu() so early probe
-failures release it automatically, and call devm_free_percpu() in
-mpam_msc_destroy() after mpam_unregister_irqs() has released any
-per-CPU error interrupt so runtime disable frees the memory immediately
-as well.
+On Mon, Dec 14, 2026 at 02:02:17PM +0000, Ben Horgan wrote:
+> I think you could see if we can get [1] reverted and so can use devm_free_percpu() in the mpam_disable() case. This
+> could be a two patch series, the revert and then the MPAM patch.
+>
+> [1] https://lore.kernel.org/all/20251111144104.910241-2-andriy.shevchenko@linux.intel.com/
 
-Fixes: 49aa621c4dca ("arm_mpam: Register and enable IRQs")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
-Changes in v3:
-  - Call devm_free_percpu() in mpam_msc_destroy() to cover
-    mpam_disable() as well (Ben Horgan).
-  - Drop Cc: stable and move tool note out of the commit description
-    (Ben Horgan).
-  - Drop v1/v2 Reviewed-by tags due to the added mpam_msc_destroy()
-    cleanup.
+Thanks for the suggestion.
 
- drivers/resctrl/mpam_devices.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+I have sent v3 as a two-patch series (CC'ing Andy and the driver-core
+maintainers): patch 1/2 reverts commit 4d24145a7833 to restore
+devm_free_percpu(), and patch 2/2 switches __setup_ppi() to
+devm_alloc_percpu() and calls devm_free_percpu() in mpam_msc_destroy()
+(after mpam_unregister_irqs() frees any requested per-CPU IRQ in
+mpam_disable()), while dropping Cc: stable.
 
-diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
-index 02ae535be692..75b14fa8a866 100644
---- a/drivers/resctrl/mpam_devices.c
-+++ b/drivers/resctrl/mpam_devices.c
-@@ -2356,7 +2356,7 @@ static int __setup_ppi(struct mpam_msc *msc)
- {
- 	int cpu;
- 
--	msc->error_dev_id = alloc_percpu(struct mpam_msc *);
-+	msc->error_dev_id = devm_alloc_percpu(&msc->pdev->dev, struct mpam_msc *);
- 	if (!msc->error_dev_id)
- 		return -ENOMEM;
- 
-@@ -2426,6 +2426,10 @@ static void mpam_msc_destroy(struct mpam_msc *msc)
- 	list_del_rcu(&msc->all_msc_list);
- 	synchronize_srcu(&mpam_srcu);
- 	mpam_pcc_chan_put(msc->pcc_chan);
-+	if (msc->error_dev_id) {
-+		devm_free_percpu(&pdev->dev, msc->error_dev_id);
-+		msc->error_dev_id = NULL;
-+	}
- 	platform_set_drvdata(pdev, NULL);
- 
- 	add_to_garbage(msc);
--- 
-2.43.0
-
+Thanks,
+Guangshuo
