@@ -1,95 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798665503;
-	b=Dwgv8IY6NoJLjmM5yRCuJg/ftmDEy5QRwJih/Ai+9NyC6NmdlQ66QrfhrKe+hdxvrVEs
-	 oflrY7OtFQNRFX1KcAMbjn0K9SCf/D+rQBKzbuDXN97hJSpQLO99e8X1e+D1J/qQqkXpM
-	 2zMWxgJQ66r7OjPjQhLg144875sE5W28fWUStAiZjKQGwfiTUhLseAJab83wiORG3KI5r
-	 o7g1W8MnXXCiiTIJeS2gxpP6fVxq9ji5p59KyT5afjf+s1qoJ5l+zSjYUMwCkjDjAfcPr
-	 KYNQ62Mmgpn5UmNDcxf+w25jFTfixU4OleXRFPjtFdJOrFvYyTLZisXjTq0MIYJxpPg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798665503;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=vGP5wCKwTW29QS/UZX8XKCc08eJNzSgXnujnQn8MnDo=;
-	b=ghmJP1RmY5Tlz9uXTEHxG+puKYunW5Y+fRGBCAajmKSO6KdA5lK5Ky2UFqMt2bl38V8L
-	 EC9tgI9CGt3oqAgChSn6aS+qbfbdJzqWWA0kSed3L/rHIMcWSWIP711iiXCA6+j6Vv68X
-	 VIa9HgWOOUnOWISiaKC2VOGfDZmhFx5dnq3MnE3GzO9+wtJ6FkSNQ0LUNQx32y7HQpgYk
-	 ZimIMmtnkmxt+unJ7NeWXpwsych10kyBUgQXZrY78g0bKvCEZ+MXewMtToxi53PDRyqKy
-	 O3xp4X7qFJm7n4CzeyBAAo2LlckKGGmvBL79Fd8Dz3x/DeYTUBzNtoYeP/9utu0IonA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=edera.dev;
-	spf=pass smtp.mailfrom=edera.dev;
-	dkim=pass header.d=edera.dev header.i=@edera.dev header.a=rsa-sha256 header.s=google header.b=as84WS7A;
-	arc=none smtp.remote-ip=209.85.222.176
-Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.14.59
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798665642;
+	b=r1tpQPu7UiCzuYN89lN2dN+tIxZuKwpz/hQVAVKPndBKo6vDgJWvTY09vxLpGOiU7ONB
+	 zgLVwC8Ba63UBMiXvSbcgOZRhi15DKHqJd+jRNLE+UH4+a2n1ac5oJu1nJY/VdRsMuEMa
+	 xN01FcBr11+KVHo32NiXJ5KkyvR3D1UoS6E27Epp4lPFV3YjU4tYDaqbF5cGg3yT+p0lx
+	 Hdly3p3z60+OaB8+oyfYXNkRHI/dwdZjJSu5gd72OthRn2FgOjOFh5nbcSYnmTN/mi1WJ
+	 +SdzZcy4LF7pqMH1el9QvnyBMpWjRQhdG8G5Dg71MrXp8eokjrgZFVWLhaybOjtWA0A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798665642;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=SnkdjMu9GNyZ5PHjmlGh6sXQ92p7ZC9laIiU7/IFBKA=;
+	b=1Eljzhehc+n/Dltqo8G51YE9/xvEnH0EFGf8bdRekmBdnKB0RexGS6+xbrDC16t6F2if
+	 YjdTaEyAxvUD4IA+slFBz1E8ruK0LNTRJ2FGVG6wTEICTQ6U3Oc97x4VBChK80kooXUnS
+	 sNWgBbVNMpjJeSGOKscw1mYRV3AsRMX1zQmenuK9QfTJbwy/28e5gK1htqJ4V8Wc84G1B
+	 lIU6aMHM3PqIa3qdvUSp/eO8rxzPhWsZhaFNVFRoU1PPV075ACUdBunEhWwEW+/HvuGw7
+	 TEArtn4BaGLCL/7Ed9RxtoYnWCG0h3azx4raHlq20Jniw8YN6zGg/HI5Ii2LF1ue0Bw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=MWt5X13O;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.14.59
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazolkn19011059.outbound.protection.outlook.com [52.103.14.59])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50560606A683
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 21:18:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50560606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=edera.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=edera.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 774F7606A31F;
+	Wed, 30 Dec 2026 21:20:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 774F7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=edera.dev header.i=@edera.dev header.a=rsa-sha256 header.s=google header.b=as84WS7A
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-952a565e2b2so508067985a.1
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 13:18:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=edera.dev; s=google; t=1798665502; x=1799270302; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vGP5wCKwTW29QS/UZX8XKCc08eJNzSgXnujnQn8MnDo=;
-        b=as84WS7Aap30QC/c94AGGAUONLHUv2ZKEmhMjn5WPebYPUVBOoVD6DYjROGYiBhvZR
-         f6CnBSIIU3G6/Rb/e2CU4O1RIZ+737lYFQPcMylITpk70gK9epHhJZWsHczSy2+OzoJX
-         4275wHFlxzZ0irrh6D8nc23qQEQPplYpypJ1ISy6Azq/QGWkg60+z+p4xW2psY6bIxG5
-         W6qOxBu0hV/O1r9bhlMolIj0yCjT1d38TMyAuyGYCYjIPXo5pBIXbjJXoXDyAbqEF+bq
-         y2LWqMVgEVdajDAuv9/DhtxNk9gza2Gx0s0dA5cEuqF+byHXyncYBQyF3QzQEVbtD7Y6
-         0rpA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798665502; x=1799270302;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vGP5wCKwTW29QS/UZX8XKCc08eJNzSgXnujnQn8MnDo=;
-        b=P0RkvBPCs0CPU7Gx4/W4HervokFxqohOpWeH0OKaaQz1egaWzSn1wD1vGlu300OBus
-         yobHHsoQwOdL0ewdSuy23IqGxK9bGGge5Xr7MLCJb9/M51Yvxi0wUnDAZMDHz1rdYcpQ
-         liW4y5sw1oGXyuiGchToMklpWMASUCRvjhWoU22CcEO4wRRp9FD08cwPVA38rjW/mN/y
-         QOkLfsu3sXlJC0Y3cOKT3eCbWsuuYMCDHaDeQNCaB3LxmjzNcJVl7h4LpVLtf+yDRNoC
-         2MDYEpmY7jzO3+N6AwdMTK7WS7Ato/jRWViv4g++XYKZBzp9TcuA0h54X1y+hVv03NFO
-         Tb3Q==
-X-Forwarded-Encrypted: i=1; AL+hErHSysPjfS48HGB3vQj/TL8SrNls0sOeEG4uDIhYV5FvmaEh54QMJoYdkOGHPFKNH8567mz0uUs06Y7cGy4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGjZH9GvJQbklHOv9hpYGfwD+6YEBysdnP0H4VLERMw3WkHsk+r
-	vgQw6+23LvC33bhePvUWRy3kE4Wxj36J9NNIQ8a9ha+YMA4pImbx0xFnUx3AqCHQIhA=
-X-Gm-Gg: AZFdTZfFWndl3+S1JBaWqZrinu5Kp069GVDTjAxSHe//+cxg8wR3E+jE72n6bSWE8+Q
-	jx2Wic8TZXMVMv3xnlihRXemJ+mDTSXJZmZ55O1H61WROM4KFliuqwscKX0Gp+YN20j4A3/LInk
-	sQQWdzER/daC1ZUYNNH6Twd4g/T8sNn3dAah60X91CXkU9vJ8+CfsigqSOTxpac9toyDXfRSFN5
-	gu77xDDqPyzTrfBNvOR9hvZMGzUS2xeQvFq5MZ35thv/2lSI1PuJ9+ATn9FTG5el8v/sHUGUu4r
-	jWngBKqML6lyXgL+VE8eq0Dqt7OmABxDfJX63G7DULP347W/vOOeSgu+6CgP3C8I/GSyqcKRsn+
-	fU+EHdqG6mjaH/nVfNPGrkb6bMtRLZmZXW43TCs7UEOlOBQmOW6zWdkI7SOeegvRiIWkufTcF+Q
-	j5UgmBYCxTTg4t8w6spCJGxIeIj5FeWXt+RnWyW6OE5pja6KwzSZ5uwF/mdr+ccMn/dkKfcrSUS
-	NEC31xM3kimfkEuAr1pmpQ5xCAz89KITzWVk4sHp0lUG2WGNBnNYSirns2QlVwLYeA5L/jd1IBr
-	M2m3b3fDZKi6s1KCfwND7VD3d1snsLm+P91Ikg9XimAb4IYeb8R4kequpAOrZyKkfvUNem/zYwn
-	e3xu2djQiU5lIjlvkb/4L+NBfSDzZFqGVJA==
-X-Received: by 2002:a05:620a:171f:b0:96d:d01b:9b8c with SMTP id af79cd13be357-96dd03ab39fmr19170685a.72.1798665501977;
-        Wed, 30 Dec 2026 13:18:21 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4040:2e8e:1200:1186:5e5a:69b5:2d93])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-9529c19192dsm2576379685a.33.2026.12.30.13.18.21
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 30 Dec 2026 13:18:21 -0800 (PST)
-From: Kavitha Daula <kavi@edera.dev>
-To: Juergen Gross <jgross@suse.com>,
-	Stefano Stabellini <sstabellini@kernel.org>
-Cc: Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
-	xen-devel@lists.xenproject.org,
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=MWt5X13O
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=CM8/CDf+Tp3V+UtKjiaVNszr0bBWuk7zRzt/8dmIel49dbkCb78vkLHai+DCvXp0sgbv6JvEWI/NiZjVam7bWto7+wBb238N9FEyMzKDiYfGmNDsAciWn7j68nWOg2lES2pCuTabSa0QQ5xr8WN/M5qIld+pWLRWGT4sds2wivpBMadwcKgpuRX6yrOatgwx7ACAmzzrJkB1hIekKN1l8OEd5eaopmHSgjBa+lALpHN1P3CtGZYVlH+Jg/kWBc2lE2KIFz2SJ3PHz6sn2aC6RpWlEnErRRgDVmAgOkdu196zGRBBOZOzhQOEnThHj1/DmQ4aIQrO1nM8/9M+RZKqXg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=SnkdjMu9GNyZ5PHjmlGh6sXQ92p7ZC9laIiU7/IFBKA=;
+ b=vm2CeZtcFv6amewLFN+3vifMxVC8G8w/l+6BF9nklD6xnMzjYjxyWn+SpywNBMtZOsyTODE9LLohhRpTg+7wadkQcVnJdu63+ubttWlvEne8ApgSEvGokTgnn+x2oIgEIcQRgY1Yh0tf7s91FTjwVOx8UKHlVcof6o4zgjtdiWsDZtQYE8wJSiUHaDeQyz6ennBOfUsJ0D2S0M+vznCdk88r7eFGMJZlyVOrk9g1S6jytLATdrsTOp+DHnPiN502SeETw7xfy+M5cwXjlEJy3GpoVdVwypL2zogeYm52xfHGKUnYdeB4jFPEJyK/u0y1VisxSiQgLLe2zkAJeS2SQA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=SnkdjMu9GNyZ5PHjmlGh6sXQ92p7ZC9laIiU7/IFBKA=;
+ b=MWt5X13OsXSEpTyfsG9b5Neo0Ir/moSAQ7xuy97iA7XYbh2RRwLt1Fe/wb8uhRehltWTuVtoyD6jpTeOP0HgYzob0vOsUfog1hh31hBV9vsvWmAG5dzt8qQxqYf22j+DOB0xJPP8BtMvdIH1TSqgxhpLz0r81C7WuD/S7oBbkxG9BATIrio7CJ8Eh6goaJ9IX4wwqK8zcGdoMSCs9FUg4KgZbrO8cuwzEQYyTZoDN41SUJDBoGvpPKGjx9JFWFHGL3f4d4T2QwJLGC0uzrAt8b5oDKZBCdh6hU/H/yAXRbNw+8vf6uAH+meTkgmjFQ3zJN5jZnibOTI0VpCaE60ZvQ==
+Received: from LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM (2603:10b6:408:2fb::15)
+ by PH7PR84MB3808.NAMPRD84.PROD.OUTLOOK.COM (2603:10b6:510:322::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Wed, 30 Dec
+ 2026 21:20:38 +0000
+Received: from LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM
+ ([fe80::9151:9e8:f98a:99e5]) by LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM
+ ([fe80::9151:9e8:f98a:99e5%4]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
+ 21:20:38 +0000
+From: Perry Dale <techluddite@outlook.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Kavitha Daula <kavi@edera.dev>,
-	stable@vger.kernel.org
-Subject: [PATCH] xen/gntdev: track which pages of a copy batch are written
-Date: Wed, 30 Dec 2026 16:18:17 -0500
-Message-ID: <20261230211817.52087-1-kavi@edera.dev>
-X-Mailer: git-send-email 2.50.1
+	Perry Dale <techluddite@outlook.com>
+Subject: [PATCH 0/4] Input: avoid blocking synchronize_rcu() on char device close
+Date: Wed, 30 Dec 2026 13:20:27 -0800
+Message-ID:
+ <LV5PR84MB402680EE58CB563C05E19A6EA720A@LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM>
+X-Mailer: git-send-email 2.56.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: BYAPR05CA0034.namprd05.prod.outlook.com
+ (2603:10b6:a03:74::28) To LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM
+ (2603:10b6:408:2fb::15)
+X-Microsoft-Original-Message-ID:
+ <20261230212031.3932439-1-techluddite@outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,115 +94,145 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV5PR84MB4026:EE_|PH7PR84MB3808:EE_
+X-MS-Office365-Filtering-Correlation-Id: 82e99740-dca9-4144-a7cb-08df66bac040
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|5072599009|19110799012|8060799015|261223233016899003|15080799012|23021999003|24021099003|4140399003|260925184616899003|25010399006|440099028|3412199025|12091999003|40105399003|52005399003|1710799026;
+X-Microsoft-Antispam-Message-Info:
+	=?us-ascii?Q?G7UhZNg3WRWAC3wvchuOeA1T1ZsQbUt6XtPt1lxkezpdRrc72GgA+/4q0fzI?=
+ =?us-ascii?Q?yEETnIUVbiZ96EBDyX4dm4AffqnU3027dV34eT47HJ+FCdWk1brcT0K9ZS1h?=
+ =?us-ascii?Q?6srKt1NMt0kggiMvluxnrFc+S/RnCNNDU1VTrJmnQ3cxOr7C0VzLyY3d2bwr?=
+ =?us-ascii?Q?WzLViQzjqq7IhyH9aTVa9aQUycWWzdUyq0yYZNytU+4c/JyEPLx2XJCNLkL2?=
+ =?us-ascii?Q?rEZp1KO7TbEsz46tn+pacJCJllAb52bYiPkr1IW00fChsUbDnuzkQ/lfvtXT?=
+ =?us-ascii?Q?WNqoJI8CEjOSawgw4yD2GMRZ4hctJpQ97ViRHsp+quR7Pm0BGFOfVZIQmamY?=
+ =?us-ascii?Q?SCClJ44WhOAQL40jFNv9Yc7+LPXDUuMy+N15cgcLtNnNqKUyEL0WhX5ftjtg?=
+ =?us-ascii?Q?GdXypHnRMnq14gTLDJ7AUMuJBG5VcWs0FboaduC7uD04wkARcv0J24dh4WqX?=
+ =?us-ascii?Q?1sWdG6Dx9mNAsjy1RzH3b0kvsX+Ez2rdbF7X7yzAg2a6q7cza5iZlNkUwTlM?=
+ =?us-ascii?Q?rwrYpuswooAhaXA2h2TAfssbtMXN0Q008WzACZOw3QES2ew1hZ055njpHqPz?=
+ =?us-ascii?Q?dzNuoWnKgDUXl3P6HNVBZ1ptwB5UBGaxhVubZ6jTVBzPGyaOZB38rySO5JAL?=
+ =?us-ascii?Q?z2Q/DdSuAPNFWaMw+AHDV1PIbDQHyR4ywzUXC9KDP2Awgd5MygbvSN0LtyoQ?=
+ =?us-ascii?Q?gGpTXuc70DFIFV2CDdY23TtFcAc12LT+Yabph8ISjlOAMFgr0AMwq3T1IoYf?=
+ =?us-ascii?Q?31dWoz2mHBNd56OZASoKkLDFTzNHOreMUz+P1cQjq+BI+Hby5tubuTAJi4KA?=
+ =?us-ascii?Q?LkH+wwN+5gViy4hj37aYTI14MkpZuR++WtaUhfCHGK4R1K8maK3JL9sYpY4O?=
+ =?us-ascii?Q?MFP+VmO+W2Ic/mGu+QK4O6bHePDl8SWmsR/2d+elRw3bejSIIhhPwWEWd1pX?=
+ =?us-ascii?Q?UfwVV3VQtmpB/4hjvQdmVSP/EZvGp2oDHw805bH43Wy69JArWIQybMpKZW7w?=
+ =?us-ascii?Q?JZRZ?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?x4nwlwzFq6HEDUjE75x0f3Tv9qe74x9qXsjAxePF5jIVTNu+ngxQqzHW+8HY?=
+ =?us-ascii?Q?xQZ37nuuX5SflGpSHge7xkJ/vyOGJfB1witGlkpr9gGEc+Qm8hKtGFWOVfdu?=
+ =?us-ascii?Q?0BYPRFUFQkHMY5MoSDq4U7NY2+VPBvxxQUfF/wThaxg32qhjusuEzhTojg3T?=
+ =?us-ascii?Q?Nzt7mZO4KzPkO1h5kJB7kvkyaXGFqMvNVBi7V3d+cOVdJjT/PNuroGdefNFZ?=
+ =?us-ascii?Q?uuU8RdiORPw4Q9ZztMw5iksCbhRLCe1BStcN7ewSLxrc2xwpy/QzBaE8RBNd?=
+ =?us-ascii?Q?qaOlyWQ4ehdZ9Hx3spNSEN24W0DwkXD3ea10RTkzn/xoa6vyrKdHP9IeRg4M?=
+ =?us-ascii?Q?YR0SOobmVGWskN1n+U1dvC3K+BCF0SBl+DoyPM06ELiyCGMMHS+iOC4AB9Gt?=
+ =?us-ascii?Q?LVZOFoYPJVhgqrwn0nFgwlp8SapK4FmyJDsmfN3j7ZQcab/WWf3AMQTvW9m7?=
+ =?us-ascii?Q?ab24vv9K9fqFGNSuPx2xZ0QNJu/QbDGlYrcZ/IkcRJzhuY5wJSieg3W9J3TY?=
+ =?us-ascii?Q?N06Jk0P4+jqRIcBa1XzQiLWPll3kmGqAZEQ/WErCwSLENBiPRhuR4cliLkui?=
+ =?us-ascii?Q?7eMBRZllvKSOfBNUZpmkNM1h59lshR4jNmkHY2RmrahU80rJHE8CV2uDxmYx?=
+ =?us-ascii?Q?wpHJe1xApVIkdbpEvDe0EuxHGXkFKaQvyM+7nN5UfzOZwSXXK5M1mbID2vZR?=
+ =?us-ascii?Q?TirrcgnKAE2sqLr56kWPuUlJped2W/4cZ0QEwu2TiUalAtzOKwwfxNBLYWU2?=
+ =?us-ascii?Q?RVc1KUfEzbqVIlmq2cW3ehepN0qs6C5VfYJNzMn9NPmDuWFqGFk+fARg0dLU?=
+ =?us-ascii?Q?FuoyqxRvjasl0tSAzMMivOqAIMBx1YD6AYWosM7ZX0QjYnVbGY+LsYQ1uHWg?=
+ =?us-ascii?Q?yDA4VMmpZACKTuIWhrA7auPi8dhtAjBb4FxxlxcpMj8pdLGUTj1l4dz3hSNS?=
+ =?us-ascii?Q?+hnLFnlxt/TXN6R+NQ6RUkXA+HoPl/0mijbg+nA1vjXL6rK9nEUINkTVaoSl?=
+ =?us-ascii?Q?3GufjnjjzNWKEiCSHFdonoHZgBTL2x23Q7Svj1HtM925Iq8JEI0pMXwjXNKQ?=
+ =?us-ascii?Q?ZxHHKwTEh4oefKGrnyJjYVot/llnf6edWx+wT7JeC4YdZa/1dg7BG4keQYzN?=
+ =?us-ascii?Q?bvEHj/dkfZi4UdGr7AnwNmXCMkyon1fe23Kuf4qAGUbEFk9O5HrrbVzx1elK?=
+ =?us-ascii?Q?tLVbecUvCpvaaPz/gUiXkOKGaeVkDgHF67RG/ig94lFNFc7qoxQIDyhthF3a?=
+ =?us-ascii?Q?Ep5HeMgU2L6+1AexD8KmAW1w+vLeCM+GQb4alnsxq+M72WlnXqu9IvWpotba?=
+ =?us-ascii?Q?rz5VRq59CcbmvZdNpJNv8jwbJcZWgTw748Hkg8jO8NsadiWlGMFv6+PhmNVI?=
+ =?us-ascii?Q?VN+6tOvcLgJboedPhf+l2KBwch9W?=
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 82e99740-dca9-4144-a7cb-08df66bac040
+X-MS-Exchange-CrossTenant-AuthSource: LV5PR84MB4026.NAMPRD84.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 21:20:38.7359
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR84MB3808
 
-A batch of grant copies has a single writeable flag, which is set for each
-page that gets pinned. When the pages are unpinned, the value for the last
-page is applied to all of them.
+When userspace opens and closes /dev/input/* nodes (for example during
+SDL2/SDL3 joystick/haptic enumeration, Wine/Proton winebus.sys startup,
+or compositor VT switches), every close() currently stalls for one or
+two full RCU grace periods:
 
-If a segment that copies to local memory is followed by one that copies
-from local memory, the page that was written isn't marked dirty. Reclaim
-can then drop it, and the copied data is lost without any error. This can
-be seen with a clean page of a shared tmpfs mapping, or with MADV_FREE. In
-the opposite order, a page that was only read is marked dirty.
+1. evdev_detach_client(), joydev_detach_client(), and
+   mousedev_detach_client() call synchronize_rcu() before freeing the
+   client struct.
+2. When the last reader closes an idle node, input_close_device() calls
+   a second synchronize_rcu() after decrementing handle->open.
 
-Store the flag per page instead. It is then only read for pages that have
-been pinned. The single flag was read even if there were none, and was
-uninitialized if the first segment of a new batch was rejected.
+On CONFIG_HZ=250 PREEMPT_RCU kernels (such as arm64 Linux handhelds and
+many distro defaults), each synchronize_rcu() blocks ~10-35 ms. Across
+15 input nodes probed sequentially by SDL_Init(GAMECONTROLLER | HAPTIC)
+and Wine's winebus.sys, these blocking closes add ~1.0-1.3 seconds to
+every cold application launch.
 
-Fixes: 779055842da5 ("xen/gntdev.c: Mark pages as dirty")
-Cc: stable@vger.kernel.org
-Signed-off-by: Kavitha Daula <kavi@edera.dev>
----
+This series removes both blocking synchronize_rcu() calls without
+changing external behavior or weakening lifetime guarantees:
 
-Notes:
-    This replaces "xen/gntdev: initialize the writeable flag of a copy batch"
-    (20261230210101.51389-1-kavi@edera.dev), please ignore that one.
-    
-    Tested on f69035c81d74 as a PV dom0 under Edera's Xen 4.22 tree (in QEMU).
-    Each IOCTL_GNTDEV_GRANT_COPY call copied from a grant to a local page and
-    then from another local page to a grant. After MADV_PAGEOUT, the copied
-    data was lost in 64 of 64 pages without this patch, and in none with it.
-    This was the same for MADV_FREE and tmpfs pages. Pages that were only read
-    are no longer marked dirty. UBSAN no longer reports an invalid load if the
-    first segment is rejected.
+- Patch 1 updates handle->open under dev->event_lock in
+  input_open_device() and input_close_device(). Because
+  input_pass_values() always runs under dev->event_lock, this provides
+  the same synchronous exclusion without an RCU grace period and
+  eliminates KCSAN data races on handle->open.
+- Patch 2 detaches client->evmasks[] under client->buffer_lock in
+  evdev_release(), frees them synchronously, and reclaims evdev_client
+  asynchronously via kvfree_rcu().
+- Patches 3 and 4 reclaim joydev_client and mousedev_client
+  asynchronously via kfree_rcu().
 
- drivers/xen/gntdev.c | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+Testing
+-------
+1. QEMU x86_64 on v7.5-rc1 (f69035c81d74), CONFIG_HZ=250, PREEMPT_RCU,
+   PROVE_LOCKING, PROVE_RCU, DEBUG_ATOMIC_SLEEP, 15 virtual uinput
+   devices (evdev, joydev, mousedev built as modules):
+   - 30x close(/dev/input/event*) + 15x js* + 15x mouse*:
+     989.89 ms -> 7.44 ms (133x faster)
+   - 20x close(/dev/input/event0) while another reader holds it open:
+     163.24 ms -> 1.44 ms (114x faster)
+   - Stress: 6,000 concurrent open/close cycles across event0/js0/mouse0
+     with 500 EVIOCSMASK ioctls, a concurrent event-injector thread,
+     uinput hotplug destroy, and immediate rmmod of all three modules:
+     432.52 ms, rc=0,0,0, zero lockdep/RCU/atomic-sleep warnings.
 
-diff --git a/drivers/xen/gntdev.c b/drivers/xen/gntdev.c
-index 385ba47d0..e141ab846 100644
---- a/drivers/xen/gntdev.c
-+++ b/drivers/xen/gntdev.c
-@@ -64,7 +64,7 @@ struct gntdev_copy_batch {
- 	s16 __user *status[GNTDEV_COPY_BATCH];
- 	unsigned int nr_ops;
- 	unsigned int nr_pages;
--	bool writeable;
-+	bool writeable[GNTDEV_COPY_BATCH];
- 	struct gntdev_copy_batch *next;
- };
- 
-@@ -809,17 +809,18 @@ static long gntdev_ioctl_notify(struct gntdev_priv *priv, void __user *u)
- }
- 
- static int gntdev_get_page(struct gntdev_copy_batch *batch, void __user *virt,
--				unsigned long *gfn)
-+			   bool writeable, unsigned long *gfn)
- {
- 	unsigned long addr = (unsigned long)virt;
- 	struct page *page;
- 	unsigned long xen_pfn;
- 	int ret;
- 
--	ret = pin_user_pages_fast(addr, 1, batch->writeable ? FOLL_WRITE : 0, &page);
-+	ret = pin_user_pages_fast(addr, 1, writeable ? FOLL_WRITE : 0, &page);
- 	if (ret < 0)
- 		return ret;
- 
-+	batch->writeable[batch->nr_pages] = writeable;
- 	batch->pages[batch->nr_pages++] = page;
- 
- 	xen_pfn = page_to_xen_pfn(page) + XEN_PFN_DOWN(addr & ~PAGE_MASK);
-@@ -830,9 +831,12 @@ static int gntdev_get_page(struct gntdev_copy_batch *batch, void __user *virt,
- 
- static void gntdev_put_pages(struct gntdev_copy_batch *batch)
- {
--	unpin_user_pages_dirty_lock(batch->pages, batch->nr_pages, batch->writeable);
-+	unsigned int i;
-+
-+	for (i = 0; i < batch->nr_pages; i++)
-+		unpin_user_pages_dirty_lock(&batch->pages[i], 1,
-+					    batch->writeable[i]);
- 	batch->nr_pages = 0;
--	batch->writeable = false;
- }
- 
- static int gntdev_copy(struct gntdev_copy_batch *batch)
-@@ -921,9 +925,8 @@ static int gntdev_grant_copy_seg(struct gntdev_copy_batch *batch,
- 			virt = seg->source.virt + copied;
- 			off = (unsigned long)virt & ~XEN_PAGE_MASK;
- 			len = min(len, (size_t)XEN_PAGE_SIZE - off);
--			batch->writeable = false;
- 
--			ret = gntdev_get_page(batch, virt, &gfn);
-+			ret = gntdev_get_page(batch, virt, false, &gfn);
- 			if (ret < 0)
- 				return ret;
- 
-@@ -941,9 +944,8 @@ static int gntdev_grant_copy_seg(struct gntdev_copy_batch *batch,
- 			virt = seg->dest.virt + copied;
- 			off = (unsigned long)virt & ~XEN_PAGE_MASK;
- 			len = min(len, (size_t)XEN_PAGE_SIZE - off);
--			batch->writeable = true;
- 
--			ret = gntdev_get_page(batch, virt, &gfn);
-+			ret = gntdev_get_page(batch, virt, true, &gfn);
- 			if (ret < 0)
- 				return ret;
- 
+2. Real arm64 hardware (Qualcomm SM8550 / AYN Odin 2 Portal,
+   CONFIG_HZ=250, PREEMPT_RCU, 15 input nodes; this exact 4-patch
+   series backported cleanly to v7.4-rc4):
+   - strace 36x close(/dev/input/*) in SDL_Init(GAMECONTROLLER|HAPTIC):
+     874.73 ms (max 67.77 ms) -> 0.57 ms (max 0.03 ms)
+   - SDL_Init(GAMECONTROLLER | HAPTIC) wall time (median of 3):
+     973.72 ms -> 62.39 ms
+   - Cold Proton Experimental (ARM64) launch time: -1.0 to -1.1 s;
+     cold bare ARM64 Wine launch time: -0.9 to -1.36 s.
+   - Zero kernel warnings/errors across normal boot and benchmark runs.
 
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+Note on tooling (Documentation/process/generated-content.rst):
+An AI coding assistant (Antigravity) was used to profile the close()
+latency, draft the patches and cover letter, perform a concurrency
+audit, and run the QEMU verification harness. All four patches were
+verified clean with checkpatch.pl --strict and W=1 builds, and apply
+cleanly to both Linus's master (f69035c81d74) and dtor/input next
+(295899b6fd1b).
+
+Perry Dale (4):
+  Input: synchronize handle->open with dev->event_lock
+  Input: evdev - free detached clients asynchronously via kvfree_rcu()
+  Input: joydev - free detached clients asynchronously via kfree_rcu()
+  Input: mousedev - free detached clients asynchronously via kfree_rcu()
+
+ drivers/input/evdev.c    | 17 ++++++++++++-----
+ drivers/input/input.c    | 27 ++++++++++++++-------------
+ drivers/input/joydev.c   |  7 ++++---
+ drivers/input/mousedev.c |  7 ++++---
+ 4 files changed, 34 insertions(+), 24 deletions(-)
+
 -- 
-2.50.1 (Apple Git-155)
+2.56.1
 
