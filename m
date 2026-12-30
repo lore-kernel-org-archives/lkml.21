@@ -1,79 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798600516;
-	b=mpEA91Btg/vz01ErcAUt0CNJ9tA9vs0a6ukmXFflA/OioUdluT6KIcuecOwIOydgEFQT
-	 fZKJ16AFWO8/4xkRoFLnTEdawO5mgK2oTl1eVZNkLsOm/KwHSKFRwBJ6yawaLeWrSyJp1
-	 Nb0EMUFchPp/d5HWrx7Up8C53WOvPHFjuq1Cooa4qZzgHapQM6md1Qbgg7TGycA+2fVmJ
-	 lZScx4kjloBkZix8asmpTixjRXJKCAgIKFdj1xUAHLG9YFB9QI5TGZGsomi6eKZ7pmaIU
-	 s5h3iMRmL39qWk9HORmpkxQTB3dNOGkytn02OGa0e/uDVVkD/sQxD1AbhqXPsxPqsRQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798600516;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zxt0X2FusEaianUustVqkz4R5MCoJpDqGcdgYdgFJus=;
-	b=GXePy1nNhJYMbhdNV7mATfd9Z9SJ7b6Bt6BH31euyyZPWFmXdnRhJZq09kDPA8Fl9AHV
-	 bd9y/tCE/Jk4wsQFdOKEwyRFcfUiTYaa4P2lzmmuKeFJjR4FyedyfVw9b9QfxqmcUirHi
-	 H5X5MJW06r/SlWMuRvYkG2e80YnNLK9C93dd+TsjEj/QBbBlWmszp4yKJ8b+LIGa0ByDx
-	 GoTA6VZvQEkZEZTFjEDvjd3vscDHs0oQX+W6CkHils+fzuehVJTrk/t3t1kxPbEwHg/e+
-	 1N4pNNq+wAUDwyBrbXkVJen9ZNgnA3QJkGvO9tzxfBuKCqGiVZuStS9Ge1xqIMNvKEw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUaBV6aA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E4F9606A31F;
-	Wed, 30 Dec 2026 03:15:16 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUaBV6aA
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798600516;
-	b=vzmhxfIePGpORVo5lIwrnOd41spHuPAXKUqWW4X6DNKOfMLfSM31lDcWmpiFQD47WGbD
-	 B+/N/YSACIkc8UnE3Q2zTziisV6UfijsYV4LFw79YL0z6nc2UlQBkbFJOagsx+j9cSDRl
-	 /9uPYJoRbT7NhyW1DKWXWDxvlzHxfCTm8eXa842lYsI3XzMmoSJFQSYkF17j7BVUh/6We
-	 uj455tXZWiWoLoErU6er6vPgOmaCDdqh733ibFVa9dTZKRaoTcYjs2Ak/gJjKry8Ti3Xu
-	 VdQf9I7dHp+5J8s22uG0rlg4FiPzAyAAOxqu+RPaQYhULYBEHQK/4p/WdJ2C3P/89DQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798600516;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=zxt0X2FusEaianUustVqkz4R5MCoJpDqGcdgYdgFJus=;
-	b=Efo0SgtXv6jLEbPRHFrgf9VdFZUVII/JEt1Q9gh6FfTKnAsfgkhGq7QlmY7659nCV8yU
-	 Ka+4YZ714YlOVcjsKnNe6wVH7QvYpf1Qg5hwvLKQqe6dOOHWD0+jkPTgeJO9XG8pBeDOu
-	 QbXjofOADRjtoFMq+J6lfHRd2SQDCh+XswiQPxwKQMo0aqGw2yJDhQR8vcnqwy5fYEKOf
-	 cM2u4wmb70ELO0bV2PJL9XiHF+45W2rpVDDbgLNpJa5sH8z/8y06W2VKNrWmGVDUlFOtu
-	 HOTREHrxSlJAiKe4AcApBL1pP3qI1Tr0auT5cOVp7f2JwS2d1qLs98pTYJBOpE6N8jw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798600576;
+	b=CBfbmseom0sgpyXwzIRj2SqdXFzEb38uXh3pU9Pvh4aOjrdcPIjOcSp4a5obpOAgWbEK
+	 Xp5Z2DU0MauYXnwxWBGu/ThRAnPASSdxp5H2GeZosS2jnoYryqBYw+HewWGWv1cOoeJz1
+	 vhfA4azfOSyNerJN6/rOzqaoxxf/+TSsczP3k7K3nS4u9Hjh/D4uf8nWJuEsdWuIz4TeP
+	 eukEN+ucIlCEWKTp1lTzWMutPVPqDwc7rLsFQFCf9cbzS6rKy7Fqb763Qz1Hcc7zhctNB
+	 6bwRGPYvGaNGpLjDHucYTdIfT8SbSkI47bs6Aa5dHqeCvLbXywzdW3DgL5P/WIXjMPg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798600576;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=WWopiw9d3TeVfzV7lg3g7iWlltDk4OtgArGl7m3b6q8=;
+	b=yENIQbCIKAJekk8FCVUvHG1KTuLZe84r6L5U890tljjSq68CXH8/g7YNkCuaRK2hfDE7
+	 ItxBUzOpk4YkzKn/CJzbpY77AG4fbmgiUAxRdshWt3xpdDhMmgmiexAsy1V02z8C5NNgM
+	 701P2wAKgs5rzgKsfnS74KLLsHn5xJ5YrbKxI16oVA3UE1qtxT4wYXVSNLy3dWmT3DW2T
+	 ShTT8EMNXz6jAMMUeuHHgk9zps7M6pePCWolcWfvAgZtRD43s4/l5NAT7NnLduh2W7OJI
+	 wScusiYv7Q2OejtEXnhLGckhRiwlJQnKldjRCjqENZkjEjxPlSPzFpxaLlmCA3wpl2Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QnbRCMst;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 64D1E1F000DA;
-	Wed, 30 Dec 2026 03:15:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798600515;
-	bh=zxt0X2FusEaianUustVqkz4R5MCoJpDqGcdgYdgFJus=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=EUaBV6aAgO0DgX9XCwXH/93gTPe+4GD7gCy7hzOoBFAT7wSZbSWPksSXHkBg9EAR9
-	 TMI17AJ+HMgdc1lKf+6HKEn23/rxsnMLdji5HHelZhr8WqNpxPEX7oVW3gSo1mbR1T
-	 KDlj2Fk5CW9dyDo7nE+hCb7CDDesgFb/3qbjAN3MQeOMHNeKMn/OI080cginjFATnm
-	 c/oAnwQAFuszK7xtjHif2swaFoS8eXEJju9/e/NuU2dBY8dxTeY3D/8QUyfbpVdDzk
-	 +ugcx4BF+7GJlS/NDPQXT16GkZ9YEnz3IAvzCOSO9WljenorXMw/eXQqD9g8KwiVpQ
-	 fjky9YaiVix0A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B48755898F;
-	Wed, 30 Dec 2026 03:15:14 +0000 (UTC)
-From: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
-Date: Wed, 30 Dec 2026 12:15:15 +0900
-Subject: [PATCH v2] mm: zswap: don't add more entries than were written
- back at the limit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B646D606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 03:16:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B646D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QnbRCMst
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8f156ce1844so3874579b3a.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 19:16:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798600575; x=1799205375; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WWopiw9d3TeVfzV7lg3g7iWlltDk4OtgArGl7m3b6q8=;
+        b=QnbRCMstgNIk8gq2dN+hwZ8zesNA1n4SADd4dWVPSeEUCn2LLyZBmcHGAG5KE1qjFw
+         vLHIwI6wxALArXIUaJOqvMo+/mgw4kqiRUt58z8SFiNSItt9nfDhXYONcOQdalDoqtZF
+         h3mlP+OV04Y+OmveBCworweM4yzmit36eNMlMx3wSwhmxOtJ/1JyyxhvI101yELYipkG
+         Uq8fwVrFzu6dkXSKLGkvA985WM2FhIjWEnwWtpMeOIrfFNEhEFZzf3aMXCJg4/2tLzCT
+         jE8B7IlrSTxj+Q6QU3ARlFa/6uDlf4ovRHDaiTT5CeElUp0aU0wFtFgkPx11JSKNgZZR
+         GJBg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798600575; x=1799205375;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WWopiw9d3TeVfzV7lg3g7iWlltDk4OtgArGl7m3b6q8=;
+        b=A99z40bAaAy00Ix7ipf2cp5V88XkO7/fiWceNnEUrn7fWQ9nvcYPloKR7mvHUtIJTu
+         ZKUVLioPBP72vdnyxSSODB95LSHWKuw36AFtyXsNBPEyb2NJdPd+gAOBJOHsYBs4tnNf
+         FxWRNHN8wrfsDzWQ5MHu0bREqpaQAlrs9ElNAWqj3CJdPQDtiBEzrNJm+VJu4i6x1b2Z
+         q3u7jOlLNFSOTXQ5w+ROhjn5bXB5dKSw2xnl9IBJFD5RcbTwqpTfN61lz+e/DcYUBB0v
+         0cFi+7YuRWF11bTumui3sFXjgdpkRuT+cUVFRZmN2QsavLDlOsM9ONfZpDYywSTHsOtx
+         pq3g==
+X-Forwarded-Encrypted: i=1; AL+hErFAA/kUMZZNe1JSd4BsbrYR+dfXSe3mapMQNMu0gFJu66vBTG1t+l0saKBe7cW8wy+5kzAXel12qsvNNqQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFXjGl0LrZ9OwGd7p90cpZQEk7Cqbt6WgKedYi6aGk6AbvhLxq8
+	HdWmZOnRzMD9LXdgNbXtOTEVe5YzI+pBUc9ZxTqxQ1Q/SbWGo0lgINii
+X-Gm-Gg: AZFdTZfctWIYEeTRRW2PR214IvSEYMvu+9ZQ45dT01NA78gSw1jvtfz4dEoEK944WIY
+	W7fNaiVi1ilJThrU23a9uXkfVV6cD5H9z3GAU6gi9LSWkA/i88cdzMo39LeARQKXYxpiFEFpp9j
+	hIhyDWLcTq/6ELyIbwQmBwDT1+NJLrM1s/CEgpOjbQ64d9DHKKenRqOt+RunOO/L6/oiw0KedTR
+	d2rVKyp2JKxO9Wjcqw7eWKQ3bb03UNyIO96eSOzjJTlIUwRSughbLzGy1t4sUkDkZAjBP0pvSp7
+	3hmek4DhR5kaRtzkARDUV69fE30WWlEERsUGlagD+kSHLxWcRo9jbQhEfPh8lyWDmqMxiFK7TIt
+	JmDkCJBYYlmnFUa7Cjt/rMGMvPEIFKMgXjd6JijAI7tXoUNA7KDKWPxaLl59t3o0eDVsC/m6RNu
+	ddlv9g/R6ULAG5xkcSdT6DtBFWaBp95SBXnv8YwznUT/IOmJ9EZm8wVdHc+ROSByRkCvqCFfbPf
+	wH1tkX3H4kk+3Y4I/qX6CkU2KvEBNBCJj/aAJSmtvHTRfgS0DZhRgzy6Wn4Hn/ODx5lpGPX/J0t
+	R3fpLqIVnPH1ziyBJb9r9CnV4aWSi4DU/zmpHTAUI7wVc6eHZAHtciNzqHDqGge/asW7ddOgwEl
+	L5Z+uMF2vNYHpZVTL0nAnb9jZ+pldOnbOaGKiJuhuoUsXvjrSnFadYwO9Od3PHrXdxGcOIoDBZ2
+	gDUciRAG9fFpkjcZFb18suyD9cx8dhBkIMZNA=
+X-Received: by 2002:a17:90b:1dcd:b0:3b9:6a50:d4c9 with SMTP id 98e67ed59e1d1-3bbbb4c6d7amr18582146a91.47.1798600574638;
+        Tue, 29 Dec 2026 19:16:14 -0800 (PST)
+Received: from spider.bream-herring.ts.net ([103.6.151.236])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7a433861sm51430883a91.17.2026.12.29.19.16.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 19:16:14 -0800 (PST)
+From: Matthias Goergens <matthias.goergens@gmail.com>
+To: liuxiang.277@bytedance.com,
+	akpm@linux-foundation.org
+Cc: ridong.chen@linux.dev,
+	hannes@cmpxchg.org,
+	mhocko@kernel.org,
+	baohua@kernel.org,
+	baolin.wang@linux.alibaba.com,
+	qi.zheng@linux.dev,
+	shakeel.butt@linux.dev,
+	david@kernel.org,
+	ljs@kernel.org,
+	kasong@tencent.com,
+	axelrasmussen@google.com,
+	yuanchu@google.com,
+	weixugc@google.com,
+	baoquan.he@linux.dev,
+	lianux.mm@gmail.com,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mm: vmscan: do not rotate locked folios to the LRU tail
+Date: Wed, 30 Dec 2026 11:16:07 +0800
+Message-ID: <20261230031607.3230862-1-matthias.goergens@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261229131615.559130-1-matthias.goergens@gmail.com>
+References: <20261227101357.990838-1-liuxiang.277@bytedance.com> <20261227192558.949354bdecb16afe88423eed@linux-foundation.org> <20261229070153.2580621-1-liuxiang.277@bytedance.com> <20261229131615.559130-1-matthias.goergens@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,165 +115,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-zswap-max-recheck-v2-1-de8b4ce86f06@samsung.com>
-X-B4-Tracking: v=1; b=H4sIAEJ3NGsC/32NTQ6CMBBGr0Jm7Zj+ICSuvAdhUesAjaElHa0o6
- d2tHMDle8n3vg2YoiOGc7VBpOTYBV9AHSqwk/EjobsVBiVUI5XS+OGXWXA2K0ayE9k7tkMtr1I
- qrRsLZbdEGty6N7u+8OT4EeJ7v0jyZ//VkkSBtRaaqBa6PTUXNjM//Xi0YYY+5/wF5JZ10bQAA
- AA=
-To: Johannes Weiner <hannes@cmpxchg.org>, Yosry Ahmed <yosry@kernel.org>, 
- Nhat Pham <nphamcs@gmail.com>, Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, cgroups@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Shakeel Butt <shakeel.butt@linux.dev>, 
- Joanne Koong <joannelkoong@gmail.com>, 
- =?utf-8?q?Tom=C3=A1s_Senart?= <ts@perfloop.ai>, 
- Hao Jia <jiahao.kernel@gmail.com>, 
- "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, 
- Cai Xinchen <caixinchen1@huawei.com>, pdaejun@gmail.com, 
- Daejun Park <daejun7.park@samsung.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798600514; l=5184;
- i=daejun7.park@samsung.com; s=20261006; h=from:subject:message-id;
- bh=77c/krHBZmkylKzBxIAlhnQXFy/vIVvp/YmQDW1d2Bk=;
- b=tQquB6zWu1MRSAu0H9TRa17uQzARZIUE0nBewSfQMaCKoV8MHdufY5ImaTK/JFP4vEwX5yDh2
- nDmwSAq/7kDBopEGNbCQQH4pT1SljpgJclM91kPcpMPmFLz4ueLNYGI
-X-Developer-Key: i=daejun7.park@samsung.com; a=ed25519;
- pk=4yUfDqGRZTIj0Ik43z1GoMZRWCNm/rgX6uJuM9dtNIg=
-X-Endpoint-Received: by B4 Relay for daejun7.park@samsung.com/20261006 with
- auth_id=1122
-X-Original-From: Daejun Park <daejun7.park@samsung.com>
-Reply-To: daejun7.park@samsung.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Daejun Park <daejun7.park@samsung.com>
+Hi Xiang, hi Andrew,
 
-When a cgroup is at memory.zswap.max, zswap_store() stores the folio if
-shrink_memcg() wrote back at least one entry. A large folio adds one
-entry per page, so the number of entries can keep growing. With a limit
-of 16M, reclaiming 2G of 2M folios took usage to 260M.
+On Tue, 29 Dec 2026, Matthias Goergens wrote:
+> With 4 vCPUs on one host CPU and 100 ms time slices, 26 of 400
+> KVM guests panicked, and 0 of 400 with the same check as in your patch.
 
-Store the folio only if at least one entry per page was written back. A
-negative value from shrink_memcg() means that nothing can be written
-back.
+I've now run your patch itself under KVM, on mainline 19ccdec18fd3. Two
+variants of the slow disk reproducer, one for the whole VM and one in a cgroup,
+ran out of memory in 40 of 40 guests without your patch, and in 0 of 40 with
+it. I still think it's the right fix.
 
-One call writes back up to 32 entries per node, even if the folio is then
-rejected. With one node, folios of more than 32 pages now skip zswap
-until usage is below the limit.
+It doesn't stop all panics with the mapped file, though. In newer, shorter runs
+of that load, 2 of 100 guests panicked with your patch, and 2 of 100 without.
+The two with it came later, after 8 and 12 s, and almost all file pages were
+still mapped. I think that's a different problem, the one that patch 1 of my
+series is for ("mm/vmscan: wait for a contended rmap lock before giving up on
+reclaim"): if the vCPU that holds the file's i_mmap_rwsem gets preempted,
+reclaim can't unmap any page of that file. I could reproduce that in emulated
+guests with your check, but only with a long artificial sleep under the lock.
+So I haven't shown that it's what happened in these two.
 
-The check ignores the size of the entries. Usage can still grow when
-later pages compress worse than the ones they replace.
+Reading a file larger than RAM wasn't measurably slower with your patch: 1.01
+times the CPU time (95% confidence interval 0.99-1.03) in 300 shuffled pairs.
+But that load hardly ever reaches the changed code. My swap-out test can't say
+anything about the cost, because even reverting 664208a30604 made no difference
+there.
 
-Fixes: b7c0ccdfbafd ("mm: zswap: support large folios in zswap_store()")
-Suggested-by: Yosry Ahmed <yosry@kernel.org>
-Signed-off-by: Daejun Park <daejun7.park@samsung.com>
----
-Changes in v2:
-
-- Compare the number of entries written back with the folio size instead
-  of checking the limit again (Yosry). Single pages are checked as
-  before this patch.
-- Drop the selftest, which Yosry found a bit arbitrary. Nhat, I can send
-  a new version separately if you want one.
-
-Limit 16M, one node, lzo, zswap shrinker off, 2G reclaimed, half of each
-page is random. Usage is the highest value read after every 64M:
-
-                                                    base   patched
-  2M folios, usage                                  260M     17.1M
-  256K folios, usage                                262M     16.1M
-  128K folios, usage                                186M     16.1M
-  2M folios stored in zswap                          25%        4%
-  256K folios stored in zswap                        46%       21%
-  128K folios stored in zswap                        62%       51%
-
-Usage can still exceed the limit in three cases, as before:
-
-- A store that starts below the limit can exceed it by one folio, for
-  each concurrent reclaimer. That is the 17.1M above.
-- Later pages compress worse. When the first 1G has 128 random bytes per
-  page and the second 1G is all random, 128K folios reach 379M and stay
-  there. 64K folios reach 189M and return to the limit.
-- The limit is lowered. After going from 256M to 64M, usage with 128K
-  folios is still 256M when another 1G has been reclaimed. One call
-  writes back at most 32 entries, which is what a 128K folio adds.
-  With 2M folios it is still 256M after another 480M, because the calls
-  first only clear referenced bits.
-
-The check for a negative value is for "[PATCH v9 03/10] mm: zswap: Store
-large folios in batches", which makes nr_pages unsigned. Without it,
--ENOENT passes and the folio is stored: with patches 1-3 of that series
-on top, test_zswap_writeback_disabled then fails.
-
-No Cc: stable. v7.3 and later could take this patch, but I have seen the
-problem only in synthetic tests. Before commit 6f34b4126b8b ("mm/zswap:
-support batch writeback in shrink_memcg()") in v7.3, one call wrote back
-a single entry per node, so with one node this would reject every large
-folio at the limit there.
----
- mm/zswap.c | 20 ++++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
-
-diff --git a/mm/zswap.c b/mm/zswap.c
-index cbaf928f869a..0518441b1eb1 100644
---- a/mm/zswap.c
-+++ b/mm/zswap.c
-@@ -1403,8 +1403,7 @@ static struct shrinker *zswap_alloc_shrinker(void)
-  * Scan up to SWAP_CLUSTER_MAX pages on each per-node zswap LRU of @memcg
-  * and write back the reclaimable ones.
-  *
-- * Return: 0 if at least one entry was written back, -EAGAIN if entries
-- * were scanned but none could be written back, or -ENOENT if @memcg has
-+ * Return: the number of entries written back, or -ENOENT if @memcg has
-  * writeback disabled, is a zombie cgroup, or has empty zswap LRUs.
-  */
- static int shrink_memcg(struct mem_cgroup *memcg)
-@@ -1439,7 +1438,7 @@ static int shrink_memcg(struct mem_cgroup *memcg)
- 	if (!scanned)
- 		return -ENOENT;
- 
--	return shrunk ? 0 : -EAGAIN;
-+	return shrunk;
- }
- 
- static void shrink_worker(struct work_struct *w)
-@@ -1522,7 +1521,7 @@ static void shrink_worker(struct work_struct *w)
- 			goto resched;
- 		++attempts;
- 
--		if (ret && ++failures == MAX_RECLAIM_RETRIES)
-+		if (!ret && ++failures == MAX_RECLAIM_RETRIES)
- 			break;
- resched:
- 		cond_resched();
-@@ -1635,12 +1634,17 @@ bool zswap_store(struct folio *folio)
- 
- 	objcg = get_obj_cgroup_from_folio(folio);
- 	if (objcg && !obj_cgroup_may_zswap(objcg)) {
-+		int nr_written;
-+
- 		memcg = get_mem_cgroup_from_objcg(objcg);
--		if (shrink_memcg(memcg)) {
--			mem_cgroup_put(memcg);
--			goto put_objcg;
--		}
-+		nr_written = shrink_memcg(memcg);
- 		mem_cgroup_put(memcg);
-+		/*
-+		 * Each page adds an entry. Store the folio only if at least
-+		 * as many were written back, or the number can keep growing.
-+		 */
-+		if (nr_written < 0 || nr_written < nr_pages)
-+			goto put_objcg;
- 	}
- 
- 	if (zswap_check_limits())
-
----
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
-change-id: 20261223-zswap-max-recheck-7f41b112336c
-
-Best regards,
--- 
-Daejun Park <daejun7.park@samsung.com>
-
-
+Matthias
