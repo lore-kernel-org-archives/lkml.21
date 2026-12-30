@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798617559;
-	b=jZEzDgXLIpeVOz5R6xDu9PAvyeJXWhzpk7ZaY0XzV8guqlVp8HlzO7Fv1EFwRn6DeHlV
-	 UAhGc09FHSDzgCwK94pjwzJcjOI0M8F2sM3PVBxFg0BLukEoskuPAguGTPtcwifboW4jx
-	 uk9bbyTsL/+K6jEt/Z9ld3GfHWNEgeuSrk3SlpgfCZ+xuxtkt0yjwR/7Ky8QxPIRnP0A5
-	 jjYi/kDJpfs0a5ls4dOVynDlDX6FLaNSnp8SiyKN7SFdB0GC2XEgyWu/8jY5BVdrxGpah
-	 LsiF8fqvjnOzI8I+mBo4/lVZemuVJjOJCCMgFiCvm+BMsQE4M+JQflVWoF9PQzDn5WA==
+	t=1798617560;
+	b=NxLGdslDPYxiun5LmD4+Qvjyy2ZNfOeesvMI+Dnvro76QUFbpP2TPvv9W5+q0pcsMVF9
+	 baRU/tRvIZO/YM6ILVxNtKvObZViEKMUsZLtN+ZAi0Q8LqSUKXO0VpH9W4JQwivbrHvy8
+	 8CuuGSRmSRpYrCJv21pSXn5swqGkgK4CQlCH1P+NNTOhP2qKZD1H3D/ua1N/G1wfHlTmj
+	 4xxs26gnD+yk5Bdg07NzysU6dya0EbQNwEfL9SUm1mSvV2Yf/Ft1q2Og0adMGqvZgkLfd
+	 Fhkq7XEb0X37a9HZyDPlV7wClIHffNVP6sP1B6FR3zLW8zSxqo39AUQ7DrojCsLFIYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798617559;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798617560;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tcTTEdm30AoUHmO5tDxvaBFFvRldcsyLjYxAsnaGuFE=;
-	b=X+xaMWNE/nL06aqFEt4kMuieCaJ6baJBO7Fdn836wwbOwyby0hxqgCIrSN/cslNvW9G4
-	 OM5dxGXJY2ujE8utSR4vfKToIVcFExevbmN+eDp7MNotQ+kKdLRYqJisyqKKVN6Zy6lYs
-	 i7iggcm9cwQ9f9/2aEVUZruuZ4+YTqHEGzycHnEj9KJgSrDYc0fdi8+k0lCKSQ3LhduBG
-	 o0hJqiTFI7ETTXmiQmAn9I02uVTKtZ3ZQh0Q7PSwLauztiyoVgVA/VM4Ylz8jrn3eNSIx
-	 b5AjM1DqWS4iZfmf5w/jFI76zAeZeAi8zwEo9rbD5qlLuSfrR2N2ftF2EOzWoPpq3LQ==
+	bh=oR+1MCP3F2+zDw3eQ25WhAwEikrv2aa54Ls+SKtTKh4=;
+	b=aAZOOBN9Aru3BydwwRIv60fWjhUqbawI2ZmOv47Zxy0gXZY4Hkm5mcOOWd054pSYBlx8
+	 TJqaUerNtW1zj/7nkNUfRJs/xF/3VxPrdWPjxNOiggsLG+EuaYrYnne3q6Smd/5Y9SRZ+
+	 QsPj2NehmkmqUTarouBiHanS6c/Kw2yQA7zGz4zDzAabmgAxrgxIX5yot2ZjgpTA0V/qI
+	 MYfustRx2yags3Zgny2ar8I+kmZ05arYXe1JRjoGzkTckNf960mSAyjj2RrEYUwmXK+jy
+	 68PxhXoSb+P9yVejiV2QQxhRN39JLMCw7piNFXkoNNFEA+GB92Ycuflh3qT3t7Jdh7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="f+/aUl8S";
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fv5Zvhqa;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2C0E606A688
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 07:59:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2C0E606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BF7E606A690
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 07:59:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BF7E606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f+/aUl8S
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4f154008758so3373252f8f.0
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 23:59:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fv5Zvhqa
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4f15bc78ad7so2122375f8f.0
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 23:59:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798617557; x=1799222357; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798617558; x=1799222358; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tcTTEdm30AoUHmO5tDxvaBFFvRldcsyLjYxAsnaGuFE=;
-        b=f+/aUl8SCYcIufXN/BqWLE+wKhu/eWRb//Hbys5rjYaOAYyvsMWKB7uWC/mvhGPOrc
-         oNSuNUl0hS+U1brTOEnAB0fgl6X0gN//xvTQ8kfHhTwvdhhnmgY0KAlxaN6247h2+VPz
-         QN8KT/Bj8sujsUxw76alqffN/lHsAnN/63CMXiG39F/M7mMO7DXksS2bPEaeCaR0wl+Y
-         1icL53SQcxE4R9vaMn7McSG7FpoVP8SmWS709pSCDj7bm1J2JuIuD6kJPoYb2iy3QzqM
-         B+5Ttot/6zhJxEz81NOMSN4e0TKmfUHOhhN290u4a5rMnOCxrse0TGcJj5xJC68CxzFa
-         65zA==
+        bh=oR+1MCP3F2+zDw3eQ25WhAwEikrv2aa54Ls+SKtTKh4=;
+        b=Fv5Zvhqa7gertlqLEQlOOCNLuqddVpgV9ED4uwi3JL8mgrhL0C24IXbypqAnrLDULi
+         FPff7uZIoO9OgenUj448GKOv1TnHsEaadn1oknP8sBxmChA9jyV9eeOYd1pOdWkERTMv
+         xrGQHyEY7+pQAxUgp6VFIoix6LCpj3cYKkotkP6ILNc33qO3ZFa/uZ80QAJeLp+zzWzi
+         w5lfc/FWLYMDnOg3PA8GAoe7YdZi7MBu+H9+VNqvjm1aSwReXyUkOYySOLHSpMyRkQKV
+         h9qNNtdtsUhuwj1niWPTacq6lLQTU6FOXmmg6+/cV/0tRsgoZOCX+GbGnGNwDj03dklF
+         0cJg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798617557; x=1799222357;
+        d=1e100.net; s=20260707; t=1798617558; x=1799222358;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tcTTEdm30AoUHmO5tDxvaBFFvRldcsyLjYxAsnaGuFE=;
-        b=dvlKWILr54qWXGzZSrCFFH1dd7SVOfCb7VkiJ8slwUKZfZcXfFX413WAqGtAIXKyUR
-         l+jvIRrb4zc5kiL9k9G77P8d75fIAPv6yddcHpyEx9rKRlyR/lWTSi/Zmkje5l6CqX+f
-         4vQ4Cvlaw49SgC/Z2sgy7FRY6MgO00mkDbREQcI0zw/X82mEILbtPQ12anB5WmmdnQQW
-         PXE3F4LRnQdLDYndbp7bm081iUZiJ5KMiIsrDDVKeCmJ+q3UsBx4H0Bjd3jZPWxAVfjB
-         h1xybbvln6sVLfPucjtW7WWHlEOK2q0bGLYxqYsOTxoodAkJigmI4114V+kLevqSL7Sg
-         RxYw==
-X-Forwarded-Encrypted: i=1; AL+hErGgSorGl6gPf8oOUikETvIW6eW27MoBjL4Q5tQSLIc6jYFNlEod5H7I3e3hXGhHkEWZBYp8Xv11+gwSQ/A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEYekQigYOmtAaQWGJBkAC7OoPt8M56IfSzwYvWcKLbfOJSU8Iw
-	PSsjY9TQZvmUVhu/T8jbVjr4ETyfMP+vfiIzeBgsqtH9cH/idQrX0GQ3
-X-Gm-Gg: AZFdTZdvXimSedNKMcQzG4CLFFvshwWmsuRZ4wrbII9SU+0cVzVN371cRrjplOBtLFx
-	IredGltgE1lz5H/VM+h003HXAr00Ia4z0fEXXTuYVBp+6vY3VJp3rglg0eV80yEnz3oCQWpvIw6
-	5ytt3vfg13ex7l4s40F5ZdNOS45rhx6KnmzNpDUUDAiIE7O+HGu9gyGSXcFexAvmSFO24RAvCaB
-	thDsHIuI+eIuCuRTXkM230iz8NXI2autWxkQFh6cK4B4VfyUZpIEpUPkLYtBuTFbsuoJS+DbWlJ
-	R+XIO5PGYTT0yk1PPo1oFuSqP0afStyyiBnUmfexLHDLflL8bF44Ss5dKkouKIfi2A2yYl/cuPu
-	iraTsMVkY7Au8gOGU1W3sak6APHscvF4Tm1MHRe8Np+F9RddQJf7xX6CwgDXtUdFi1K5ev0qrkm
-	zEDXh088ZXL2s61NBtrHLDVKEQjAfKtOpzBwIRwYRL8MYosvmYQ9XYlZiaNV4SRePfGnzsooYOK
-	QzqK2mihIbcc490p7R5gPXL+lkqXhdVVDAddQ42jJl2dRhaS1oj4UvnJWfug4yurMd7horCLdf7
-	aQmPES8x8EkM154101apnr9W8MUmfeCqWVQm2K9z09yyLf5j5cEGR0CnucsbwDQQ3f7XRyff5Q6
-	XEsq5kKt8o1HDHFElTIw5iKX/IQWlK7ozEAUB8dZfOf9q5Psy1XQMtPd1WwfIokz1SSThUCEEKI
-	sgRSQYVtlRXwJcunINzyfb2lFKEtqQXUPgrjDuLITQcnYOcNuvGChFa0vGzHWyQALgFXlyNCMOq
-	sk=
-X-Received: by 2002:a5d:5f50:0:b0:4f1:5aa4:2c51 with SMTP id ffacd0b85a97d-4f15aa42f23mr22663889f8f.42.1798617557238;
-        Tue, 29 Dec 2026 23:59:17 -0800 (PST)
+        bh=oR+1MCP3F2+zDw3eQ25WhAwEikrv2aa54Ls+SKtTKh4=;
+        b=i9YEwKrZmbnJpjDbmeX2R2eX+o+eO1C8pHDmmY02snsudzwIfH+nPzG6B+i2L8ygTQ
+         7hgXCXWZI90YCUtWRx/S2tcHGJt10Xr9UUuJXjxTeCYzbzFaBx4zc6v0rWpetrhWiMwy
+         O4ZTdFenutytBksgfmEc8h8Jfoxv/nHyOsBM/m2jNg6kRJV69LQ6UX0l7SCn2EYhC5lU
+         4PZmiFD6/3WiQjd7aBM4JKpvnnwLy8xb0IX4LF/GsAI62SnmYBmzz9PHBtT7zKcjQ8QS
+         EzKG7iH2OFssl+0bK+kQ08BN14XKapgoQ3hXi9HMa3/MUAzKi0SFMgAXzP//jJ0a/Ypx
+         4ZfA==
+X-Forwarded-Encrypted: i=1; AL+hErHJ8PhE2kkpFJ8G0P1ZQKH0tXsEA5A06FvqaFOE2gEbm6MxUcCn2f4mSEfwwjxlBtV7v/qT9ob0t+/8Kds=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGbaQuklGlct9PfRYmHGdBBNxJozL5AEueqKdfkYKPbmqzwu59V
+	jdAWV4tgoInZG3YgsTM6HzVemqWSaDLN/e9hYLD2VTo+Nv+iCE9iTeLf
+X-Gm-Gg: AZFdTZdpdkPTsKgA4pAMuZUEMA67jnvmrhbJBbeawvYjoDwCQZe/Obge65uqcR+FeHH
+	aAB89Okzg8aVm9AzAfvlVymnDsSTxbYl/7NtT2KtRQyg6hUwTFPDVuRzEX81+ijwCUutgHkDP7P
+	pBF0YlHhh6yaAKsLXh5hJ+Fa2d8Z2ko4jJkltBjvIAokvKWjlIvDf4Ljq9UJiLPBtcTqoUkWSDp
+	HoW37bw6SzUB3x5qB31IvGu4kNY17/hLiJrjSQ3lGnsVR73GUsVpG1HLH3hydxJEPX3FKcDDS9N
+	BY154gfSRiP1RnvjkIUeTsKqDtS7A3fWbL2gMhHnQCe2P7fPoCkAgjjfqeNkuNV9lzWuA5CzZkP
+	JrJWCP3OKxdBcabneZ6sRs/9Mrr5WlSgdJ+0CCT9cXa/ybI9/FiE5cTEDKRxGrXXs8HEbKk2Bkj
+	s22YKJZsSujLlG0JKlGtJCIiO2tz4oeF6FmZ6lnrPNirZ8NrTI6RVR0leOKSjuqDJFVTBXi+Ptl
+	Oz2CKnrjuClp3Fr+6raBzZI1/sc3nPOnKhhZOUrW31wkIQAwa9C40bjj34aYxFV96qFOzQwUc6y
+	7vrYPgyKNZ141p3CKZhEYStxMJYuWDSEzGRKOecY02xbVEeNmhwPMCFPl6wnipNM7nfJDl0gDxB
+	0GPaBaHKsIjjw1h5Dy9HzWmNUwHI5x+ZWqkvC39zT8w/edKkIFhqN3rGhR3ZWaQ3o5I40YqdGij
+	GxQJADuNaTpjKZ9zFvWbNPt0cnY7YJi2AyrMWlRsCeNWj1Oa83KP006a/0cw8L5tRkXs30lPhqD
+	Hs=
+X-Received: by 2002:a05:6000:2282:b0:4f1:5b9e:926d with SMTP id ffacd0b85a97d-4f16a2e833emr12748108f8f.44.1798617558009;
+        Tue, 29 Dec 2026 23:59:18 -0800 (PST)
 Received: from localhost.localdomain (dynamic-2a00-1028-8388-a84e-e431-c441-f47f-61a6.ipv6.o2.cz. [2a00:1028:8388:a84e:e431:c441:f47f:61a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef8425c812sm62188600f8f.24.2026.12.29.23.59.16
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef8425c812sm62188600f8f.24.2026.12.29.23.59.17
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
         Tue, 29 Dec 2026 23:59:17 -0800 (PST)
 From: Josef Schlehofer <pepe.schlehofer@gmail.com>
@@ -99,9 +99,9 @@ Cc: Nathan Chancellor <nathan@kernel.org>,
 	llvm@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 1/2] LoongArch: Sign extend the compare value in 32-bit cmpxchg()
-Date: Wed, 30 Dec 2026 08:59:13 +0100
-Message-ID: <20261230075914.58767-2-pepe.schlehofer@gmail.com>
+Subject: [PATCH 2/2] LoongArch: Sign extend the compare value in the other LL/SC loops
+Date: Wed, 30 Dec 2026 08:59:14 +0100
+Message-ID: <20261230075914.58767-3-pepe.schlehofer@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261230075914.58767-1-pepe.schlehofer@gmail.com>
 References: <20261230075914.58767-1-pepe.schlehofer@gmail.com>
@@ -116,47 +116,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ll.w sign extends the loaded value and bne compares the whole registers.
-But the compiler does not have to sign extend a 32-bit argument of an
-inline asm. Neither GCC 16 nor Clang 23 does it when the value is
-truncated from a 64-bit register. When the upper half of the register
-contains something else, cmpxchg() does not store the new value although
-both values are the same. It still returns the old value, so the caller
-thinks that it worked.
+futex_atomic_cmpxchg_inatomic(), arch_atomic_fetch_add_unless() and
+__cmpxchg_small() have the same problem. The compiler does not have to
+sign extend the value that they compare with the result of ll.w.
 
-This happens in the BPF interpreter of a kernel built with Clang. A 32-bit
-BPF_CMPXCHG never stores the new value there when the old one has the
-highest bit set and the upper half of the register is zero.
+For example, Clang 23 can generate wrong code for a cmpxchg() on a u8 in
+the last byte of a word. The new value is then not stored when the old one
+has the highest bit set. With GCC 16, arch_atomic_fetch_add_unless() can
+add to a value that it should leave alone. I saw this only in a small
+test, not in the kernels that I built.
 
-Sign extend the value explicitly, as RISC-V does since commit 1898300abf35
-("riscv/atomic: Do proper sign extension also for unsigned in
-arch_cmpxchg").
+RISC-V fixed futexes in the same way in commit 599c44cd21f4 ("riscv/futex:
+sign extend compare value in atomic cmpxchg").
 
 Fixes: 5b0b14e550a0 ("LoongArch: Add atomic/locking headers")
+Fixes: 7153c3cbb5b9 ("LoongArch: Add misc common routines")
+Fixes: 720dc7ab252b ("LoongArch: Add subword xchg/cmpxchg emulation")
 Cc: stable@vger.kernel.org
 Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
 ---
+ arch/loongarch/include/asm/atomic.h  | 2 +-
  arch/loongarch/include/asm/cmpxchg.h | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ arch/loongarch/include/asm/futex.h   | 2 +-
+ 3 files changed, 7 insertions(+), 3 deletions(-)
 
+diff --git a/arch/loongarch/include/asm/atomic.h b/arch/loongarch/include/asm/atomic.h
+index 444b9ddcd004..27527385284b 100644
+--- a/arch/loongarch/include/asm/atomic.h
++++ b/arch/loongarch/include/asm/atomic.h
+@@ -60,7 +60,7 @@ static inline int arch_atomic_fetch_add_unless(atomic_t *v, int a, int u)
+ 		"2:\n"
+ 		: [p]"=&r" (prev), [rc]"=&r" (rc),
+ 		  [c]"=ZB" (v->counter)
+-		: [a]"r" (a), [u]"r" (u)
++		: [a]"r" (a), [u]"r" ((long)u)
+ 		: "memory");
+ 
+ 	return prev;
 diff --git a/arch/loongarch/include/asm/cmpxchg.h b/arch/loongarch/include/asm/cmpxchg.h
-index 909f9274fe71..ca082c64c8df 100644
+index ca082c64c8df..f18e54fac731 100644
 --- a/arch/loongarch/include/asm/cmpxchg.h
 +++ b/arch/loongarch/include/asm/cmpxchg.h
-@@ -195,8 +195,12 @@ __cmpxchg(volatile void *ptr, unsigned long old, unsigned long new, unsigned int
- 		return __cmpxchg_small(ptr, old, new, size);
+@@ -167,6 +167,10 @@ static inline unsigned int __cmpxchg_small(volatile void *ptr, unsigned int old,
+ 	 */
+ 	ptr32 = (volatile u32 *)((unsigned long)ptr & ~0x3);
  
- 	case 4:
-+		/*
-+		 * ll.w sign extends the value and bne compares the whole
-+		 * registers, so old needs to be sign extended too.
-+		 */
- 		return __cmpxchg_asm("ll.w", "sc.w", (volatile u32 *)ptr,
--				     (u32)old, new);
-+				     (long)(s32)old, new);
++	/*
++	 * ll.w sign extends the value and bne compares the whole registers,
++	 * so mask and old need to be sign extended too.
++	 */
+ 	asm volatile (
+ 	"1:	ll.w		%0, %3		\n"
+ 	"	and		%1, %0, %z4	\n"
+@@ -180,7 +184,7 @@ static inline unsigned int __cmpxchg_small(volatile void *ptr, unsigned int old,
+ 	__WEAK_LLSC_MB
+ 	"3:					\n"
+ 	: "=&r" (old32), "=&r" (temp), "=ZC" (*ptr32)
+-	: "ZC" (*ptr32), "Jr" (mask), "Jr" (old), "Jr" (new)
++	: "ZC" (*ptr32), "Jr" ((long)(s32)mask), "Jr" ((long)(s32)old), "Jr" (new)
+ 	: "memory");
  
- 	case 8:
- 		return __cmpxchg_asm("ll.d", "sc.d", (volatile u64 *)ptr,
+ 	return (old32 & mask) >> shift;
+diff --git a/arch/loongarch/include/asm/futex.h b/arch/loongarch/include/asm/futex.h
+index 042ca4448e4d..1fab382ac788 100644
+--- a/arch/loongarch/include/asm/futex.h
++++ b/arch/loongarch/include/asm/futex.h
+@@ -83,7 +83,7 @@ futex_atomic_cmpxchg_inatomic(u32 *uval, u32 __user *uaddr, u32 oldval, u32 newv
+ 	_ASM_EXTABLE_UACCESS_ERR(1b, 3b, %0)
+ 	_ASM_EXTABLE_UACCESS_ERR(2b, 3b, %0)
+ 	: "+r" (ret), "=&r" (val), "=ZC" (*uaddr)
+-	: "ZC" (*uaddr), "Jr" (oldval), "Jr" (newval)
++	: "ZC" (*uaddr), "Jr" ((long)(s32)oldval), "Jr" (newval)
+ 	: "memory", "t0");
+ 
+ 	*uval = val;
 -- 
 2.54.0 (Apple Git-157)
 
