@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798612652;
-	b=dbX4jAe66aUuY+9eo/i0+84IDFSHz1wg2dnBe1INP9Cz0K/FHcRf5YW0YaesnAVabATl
-	 qWAKwp8vCaTpyNCt7L0DXRjkljHUMOJclfjVipfaDsfPg2ixtu8dOR3FUBIp+4ta29LmT
-	 QET7ECJd5ykqLu8imS2fUZvIvfw3DH4Ck6IF/Hdh4JBYeIJQnq32fCqK9GlpIvF9Wdz6k
-	 uss8qAu4WaA1W79fvR6/rDoiS99g7YgI3tHvwCjfSWu3gY4TLH0BmkqWLvZ79uUkl8OUs
-	 3Qi1Gw3jHUxWjb3f+SabdsUdqbo7+iU2pZjL7NTPwHgS68WJ7dZ8enTHu1zz/QmprPg==
+	b=Q85XCI9eSBwu9ovTH9pAhuA7Bs2hgJnSCU5vFlSe13m7b2TZrg59NYe+3mTA7gx2zmBY
+	 uYnPADi01hnI9ZqmKQn09Qz1FFkTcfv6O909to34L61b5tEoIhXGw+xkf/+Pdh7TZ5cdN
+	 Bph6P2uV+k2GNuHFjgvnh2M9sA27G1PlBPbFpA0cj11K2g7LKINX7Fw8nUOJMqlb5zd38
+	 YunES9SZs3vt5E2pYG5JbSwqUjdoFH9kIlIjO5aWuhZDt6SYV+RLODY9RmXOcqzO+va//
+	 nqAMQRkwA4lXlHanG0aERMMzkeZxfxLv1Uidv9X88Hw27FJnkzpWP71PEtyjpKEu9wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798612652;
 	h=DMARC-Filter:Received:Received:From:To:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
 	 X-Coremail-Antispam;
-	bh=zUu4nR0t4Y4mbv/mlGbIPl4tq4PQRfxQ+y095oZBovQ=;
-	b=Wf6Ho3iUj49vhysdztkKAn9Ii+rvh0r25xeNVvntyJ+K3SquJy4/9rsJOsEnjoS4eon3
-	 nHuFkcK/EtHHKS7m7lLoOB7oOKTsX8G7pofxyg9wI0TO7F3+uJI6bf1N+C5sN7Ls7n2KW
-	 e+AFQOaAfG2efdmeL0gwC2xf78KAvU6NEs3W15SLwtC8Xriq3XnL1ooXV0m1g77IRa792
-	 Hw8tehfGrS8XuZrvo6otjXK7pwexR96j4n0oxnXWxsBN+OQ+v6Blo2ZAJKEZYN0iasz3H
-	 WYQXhVtw8C8o5XvMyGUJXTpcRCDhcNXFIPL5tQWHfHICZm7TmVKUTsMESGS46g4xHtQ==
+	bh=Eq6+VZDFjUp7bmHUQgpnbN0xUgIlx1tTInbgWoZSM+I=;
+	b=Xa6byRe8CBBsPkpNUr3tAlTkIVMXu6yMdOnvBHf8Z030IEg4R4ksvE8bs3cxqnAKjg17
+	 xfL/B+1c31psV3QOmDRIZ8c5iCLklGI67Y8zsv16Y7MqF+brPqPAkMbWBXo07gOxvc7Nz
+	 3mpzlHU7oU2vGxCTn0kFraNrGZt6VfEMNzxyf/JCnGwVWoJauq/SW42C3mxnPZScR3CUE
+	 K/r5PyXR5lDcNgICqpKp1UpOW4wEwrrzwCh1fKp0O5NEkXg2FNYmJGcNK6l2wHvElW8wZ
+	 RgqPx8/RR/cAe2EZ5JYGKAW8mJyPx0upBDsHy2H6xzT/Zc1KeSYXWOQ6qIXkGyZpEsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=loongson.cn;
 	spf=pass smtp.mailfrom=loongson.cn;
 	arc=none smtp.remote-ip=114.242.206.163
 Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 44229606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4142C606A683
 	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:37:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44229606A687
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4142C606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
 Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8Cxh7WgpjRrHXYtAA--.15720S3;
-	Wed, 30 Dec 2026 14:37:20 +0800 (CST)
-Received: from linux.localdomain (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJAxILOdpjRrf6sAAA--.3778S5;
+	by gateway (Coremail) with SMTP id _____8DxVrWfpjRrGnYtAA--.28039S3;
 	Wed, 30 Dec 2026 14:37:19 +0800 (CST)
+Received: from linux.localdomain (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJAxILOdpjRrf6sAAA--.3778S3;
+	Wed, 30 Dec 2026 14:37:18 +0800 (CST)
 From: Tiezhu Yang <yangtiezhu@loongson.cn>
 To: loongarch@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 3/7] LoongArch: BPF: Add support for UHMUL and SHMUL
-Date: Wed, 30 Dec 2026 14:37:11 +0800
-Message-ID: <20261230063715.13495-4-yangtiezhu@loongson.cn>
+Subject: [RFC PATCH 1/7] LoongArch: BPF: Unify sign_extend() and emit_abi_ext()
+Date: Wed, 30 Dec 2026 14:37:09 +0800
+Message-ID: <20261230063715.13495-2-yangtiezhu@loongson.cn>
 X-Mailer: git-send-email 2.42.0
 In-Reply-To: <20261230063715.13495-1-yangtiezhu@loongson.cn>
 References: <20261230063715.13495-1-yangtiezhu@loongson.cn>
@@ -53,101 +53,132 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJAxILOdpjRrf6sAAA--.3778S5
+X-CM-TRANSID:qMiowJAxILOdpjRrf6sAAA--.3778S3
 X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj93XoWxCw1fGr4DWw1xKrWxuFWUZFc_yoW5Jw4xpr
-	Wqkrn5CrWrXFySqF9rJanrur43KFs5Cry2qF1ayayrtFW3Xa45XF18Kw12gFZxJ3ykXFsY
-	gr4j9rn8uFy3J3gCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
+X-Coremail-Antispam: 1Uk129KBj93XoWxWF45JrWfWw1DWry8WFyUArc_yoWrXrWUpr
+	4akFnYkrWkJ34UWFWkJ3yrur1akr1kWrW7CF9Iy3y8tFZxZry5WF1rK34rKrZ5A395uF4r
+	X39Ykw1j9a1xJ3gCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
 	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
 	0xBIdaVrnRJUUUkYb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
 	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
 	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
 	6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
-	Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JF0_Jw1lYx0Ex4A2jsIE
+	Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF1lYx0Ex4A2jsIE
 	14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x
 	0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E
 	7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jrv_JF1lIxkGc2Ij64vIr41lIxAIcV
-	C0I7IYx2IY67AKxVWUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF
+	C0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF
 	04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7
-	CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU1LiSJUUUUU==
+	CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8r9N3UUUUU==
 
-Implement JIT lowering for UHMUL and SHMUL on LoongArch by utilizing
-hardware multiplication instructions MULH.{DU,D} and enabling support
-via bpf_jit_supports_hmul().
+Currently, sign_extend() behaves identically to emit_abi_ext()
+when rd is equal to rj. In addition, the name sign_extend() is
+misleading because it performs not only sign-extension but also
+zero-extension. Furthermore, sign_extend is used as both a local
+variable name and a function name, which makes it confusing when
+searching the related code.
+
+Unify sign_extend() and emit_abi_ext() into emit_extension(). No
+functional change intended.
 
 Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
 ---
- arch/loongarch/include/asm/inst.h |  2 ++
- arch/loongarch/net/bpf_jit.c      | 24 ++++++++++++++++++++++--
- 2 files changed, 24 insertions(+), 2 deletions(-)
+ arch/loongarch/net/bpf_jit.c | 14 ++++++++------
+ arch/loongarch/net/bpf_jit.h | 26 --------------------------
+ 2 files changed, 8 insertions(+), 32 deletions(-)
 
-diff --git a/arch/loongarch/include/asm/inst.h b/arch/loongarch/include/asm/inst.h
-index 1fc99b7d70be..ad16e58be07c 100644
---- a/arch/loongarch/include/asm/inst.h
-+++ b/arch/loongarch/include/asm/inst.h
-@@ -779,6 +779,8 @@ DEF_EMIT_REG3_FORMAT(subw, subw_op)
- DEF_EMIT_REG3_FORMAT(subd, subd_op)
- DEF_EMIT_REG3_FORMAT(mulw, mulw_op)
- DEF_EMIT_REG3_FORMAT(muld, muld_op)
-+DEF_EMIT_REG3_FORMAT(mulhd, mulhd_op)
-+DEF_EMIT_REG3_FORMAT(mulhdu, mulhdu_op)
- DEF_EMIT_REG3_FORMAT(divw, divw_op)
- DEF_EMIT_REG3_FORMAT(divd, divd_op)
- DEF_EMIT_REG3_FORMAT(modw, modw_op)
 diff --git a/arch/loongarch/net/bpf_jit.c b/arch/loongarch/net/bpf_jit.c
-index 3371aaea1017..c482b3a7295b 100644
+index 5ef191f79ff5..13304b3ed6f6 100644
 --- a/arch/loongarch/net/bpf_jit.c
 +++ b/arch/loongarch/net/bpf_jit.c
-@@ -831,6 +831,21 @@ static int add_exception_handler(const struct bpf_insn *insn,
+@@ -831,6 +831,8 @@ static int add_exception_handler(const struct bpf_insn *insn,
  	return 0;
  }
  
-+static void emit_mul64(struct jit_ctx *ctx, u8 dst, u8 src, s16 off)
-+{
-+	switch (off) {
-+	case BPF_UHMUL:
-+		emit_insn(ctx, mulhdu, dst, dst, src);
-+		break;
-+	case BPF_SHMUL:
-+		emit_insn(ctx, mulhd, dst, dst, src);
-+		break;
-+	default:
-+		emit_insn(ctx, muld, dst, dst, src);
-+		break;
-+	}
-+}
++static void emit_extension(struct jit_ctx *ctx, int rd, int rj, u8 size, bool sign);
 +
- static void emit_extension(struct jit_ctx *ctx, int rd, int rj, u8 size, bool sign);
- 
  static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx, bool extra_pass)
-@@ -954,7 +969,7 @@ static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx, bool ext
- 		emit_insn(ctx, mulw, dst, dst, src);
- 		break;
- 	case BPF_ALU64 | BPF_MUL | BPF_X:
--		emit_insn(ctx, muld, dst, dst, src);
-+		emit_mul64(ctx, dst, src, off);
- 		break;
+ {
+ 	u8 tm = -1;
+@@ -1389,7 +1391,7 @@ static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx, bool ext
+ 				u8 reg = regmap[BPF_REG_1 + i];
+ 				bool sign = m->arg_flags[i] & BTF_FMODEL_SIGNED_ARG;
  
- 	/* dst = dst * imm */
-@@ -964,7 +979,7 @@ static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx, bool ext
- 		break;
- 	case BPF_ALU64 | BPF_MUL | BPF_K:
- 		move_imm(ctx, t1, imm);
--		emit_insn(ctx, muld, dst, dst, t1);
-+		emit_mul64(ctx, dst, t1, off);
- 		break;
+-				emit_abi_ext(ctx, reg, m->arg_size[i], sign);
++				emit_extension(ctx, reg, reg, m->arg_size[i], sign);
+ 			}
+ 		}
  
- 	/* dst = dst / src */
-@@ -2832,3 +2847,8 @@ bool bpf_jit_inlines_helper_call(s32 imm)
- 		return false;
+@@ -2055,9 +2057,9 @@ int arch_protect_bpf_trampoline(void *image, unsigned int size)
+ }
+ 
+ /*
+- * Sign-extend the register if necessary
++ * Emit proper extension according to ABI requirements.
+  */
+-static void sign_extend(struct jit_ctx *ctx, int rd, int rj, u8 size, bool sign)
++static void emit_extension(struct jit_ctx *ctx, int rd, int rj, u8 size, bool sign)
+ {
+ 	/* ABI requires unsigned char/short to be zero-extended */
+ 	if (!sign && (size == 1 || size == 2)) {
+@@ -2081,7 +2083,7 @@ static void sign_extend(struct jit_ctx *ctx, int rd, int rj, u8 size, bool sign)
+ 			move_reg(ctx, rd, rj);
+ 		break;
+ 	default:
+-		pr_warn("bpf_jit: invalid size %d for sign_extend\n", size);
++		pr_warn("bpf_jit: invalid size %d for extension\n", size);
  	}
  }
-+
-+bool bpf_jit_supports_hmul(void)
-+{
-+	return true;
-+}
+ 
+@@ -2341,8 +2343,8 @@ static int __arch_prepare_bpf_trampoline(struct jit_ctx *ctx, struct bpf_tramp_i
+ 	if (save_ret) {
+ 		emit_insn(ctx, ldd, regmap[BPF_REG_0], LOONGARCH_GPR_FP, -(retval_off - 8));
+ 		if (is_struct_ops)
+-			sign_extend(ctx, LOONGARCH_GPR_A0, regmap[BPF_REG_0],
+-				    m->ret_size, m->ret_flags & BTF_FMODEL_SIGNED_ARG);
++			emit_extension(ctx, LOONGARCH_GPR_A0, regmap[BPF_REG_0],
++				       m->ret_size, m->ret_flags & BTF_FMODEL_SIGNED_ARG);
+ 		else
+ 			emit_insn(ctx, ldd, LOONGARCH_GPR_A0, LOONGARCH_GPR_FP, -retval_off);
+ 	}
+diff --git a/arch/loongarch/net/bpf_jit.h b/arch/loongarch/net/bpf_jit.h
+index d835e256310a..e3a817feaa04 100644
+--- a/arch/loongarch/net/bpf_jit.h
++++ b/arch/loongarch/net/bpf_jit.h
+@@ -77,32 +77,6 @@ static inline int epilogue_offset(const struct jit_ctx *ctx)
+ 	return (to - from);
+ }
+ 
+-/* Emit proper extension according to ABI requirements.
+- * Note that it requires a value of size `size` already resides in register `reg`.
+- */
+-static inline void emit_abi_ext(struct jit_ctx *ctx, int reg, u8 size, bool sign)
+-{
+-	/* ABI requires unsigned char/short to be zero-extended */
+-	if (!sign && (size == 1 || size == 2))
+-		return;
+-
+-	switch (size) {
+-	case 1:
+-		emit_insn(ctx, extwb, reg, reg);
+-		break;
+-	case 2:
+-		emit_insn(ctx, extwh, reg, reg);
+-		break;
+-	case 4:
+-		emit_insn(ctx, addiw, reg, reg, 0);
+-		break;
+-	case 8:
+-		break;
+-	default:
+-		pr_warn("bpf_jit: invalid size %d for extension\n", size);
+-	}
+-}
+-
+ static inline void move_addr(struct jit_ctx *ctx, enum loongarch_gpr rd, u64 addr)
+ {
+ 	u64 imm_11_0, imm_31_12, imm_51_32, imm_63_52;
 -- 
 2.42.0
 
