@@ -1,100 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798672992;
-	b=vhQ4LPv0W7m9f67A4kCGUqzzLLmtJbJ9193Z/mogh529mSL78txZHJan2guuJXdAK5cw
-	 fkBd2bMPpvjxcdyCk9oqz4+f+2El+WtgWxJgyKqGlXBSt0QvHfQMLoLjBFHEL56OzUMKc
-	 MRzCo3Zm2veiNr1pX2b6BsleCEMa/RoQNzq8l6etdlqsqPAZp/yfj7WOW1CdHJYKGQqvM
-	 5VGWwcUVFwU6xNhPpvVL698VjVRGKAougqogwIrrACHvq/wUX2I22wRFKJz8o6YxYGm8y
-	 FMrJRxyCRRRQW/wRiVrfph6CZ9o9uAv4nRX79nZsy05acj/HmAuvMJFPq2uH3Z4sGmQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798672992;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=xaJJkRJlPok9CQBgkq04f3BIEtVF91njaQ0WX8IrCTY=;
-	b=A6GjkpVVFLmvrwRZn/732g+t3lwtgE8H2J/qdqeKGeBszO5AMG2m7xxIUBOo2zyfpZl0
-	 E4zMCZC0w8VrWKzfkE4sNq7uQhXtxaOYFQZ9jBY+3c5ob9+EnrtY41xD2pw0BAkPRjleW
-	 9cXEn75+QYUQgyVZscYdrHhstoypbzhDUzkN7gW37O2ejbcthFw1kVSLiE6duz6urHk9j
-	 scUllp3mY7e5ok6IMsN8eJiLifm7/uFqx3ccAocu49S/6Pd2fVAhUS529TlfENJNTOaJD
-	 8B8G8BlT4OOgfhHv5V7djJaLYAzvXab6yCEJGkwjsJooaKnQnNRr1kgSq5xWpo4rbUA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hLwRRxpd;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.7
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798673060;
+	b=V6L8IyAI3qgEB/EvErjlj1yS5fwjB93Z3/JhuRdxazDIUcVAatB6eh5Iv152LD7skkM+
+	 99lJbuGD+lEuEEa5jzXBlnc4fuvgzB7HGcLz4g1p2305lWMiWzSJYSH6HsLa2TZb7OeGV
+	 HjzoD3eWrVoXyG9ZoJI2A/uHk0OUxj9iIHs78nQjUw+zk7OgcYze1GDZdIc8KCEmhllmd
+	 wMBcrvCB6Ilt4cnUJ51ZMzdn0S6rzh0P13+Gtndxg/TBhIC5wxJr2QWw6xt4Zq3TUo/PJ
+	 AFIcJj4KOHJwtcKxwvS7v5LWPGKFQRsyijGLm5gGqyta3ejsR8CMv+zZkgGL/w5qi8g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798673060;
+	h=DMARC-Filter:DKIM-Signature:Received:DKIM-Signature:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-Source:X-Source-Args:
+	 X-Source-Dir:X-SGantispam-id:X-AntiAbuse:AntiSpam-DLS:AntiSpam-DLSP:
+	 AntiSpam-DLSRS:AntiSpam-TS:CFBL-Address:CFBL-Feedback-ID;
+	bh=LbaieSBlrvp3/XtNcmpL9pcP4O7Azrggf05rLDdx0k0=;
+	b=mDdeo/2jYhdKjkvpVVRgzG/UdO90zHZrJaT+9a0Xx8w/JQbh4+9Xt+3gqV8oYsqit9Ru
+	 zAIlGCpFCX2HizzT8OnKshN6NdnW/WrFwRmn8ncURmoC70YCrqZouBLLnUtrfWMOOWRai
+	 5yW72mbVTtwAG46eX5d9KN94v7tajRBhK8KPvWKmnP46mCgutDuiwa+hKx8g94xLgR+0V
+	 YeTEr+5LUPh1kCcut5NIgQor1p4kBBV78gMj8Jp5HpN/Xi0DiJg+ExC88LzXN7LigPlS0
+	 CLH+SLaTW15WgV8ctbqA2JLQEqdKesDRYAUCrWtlVRm5CCcz5ialUUJMAeDBAtIfgqw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=valla.it;
+	spf=pass smtp.mailfrom=valla.it;
+	dkim=pass header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=ewJMaACG;
+	dkim=pass header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b="a0/EkRVU";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.7
+Received: from delivery.antispam.mailspamprotection.com (delivery.antispam.mailspamprotection.com [185.56.87.7])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BCE1606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 23:23:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BCE1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71D4F606A687;
+	Wed, 30 Dec 2026 23:24:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71D4F606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valla.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valla.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hLwRRxpd
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4f1540b4945so2706266f8f.1
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 15:23:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798672990; x=1799277790; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xaJJkRJlPok9CQBgkq04f3BIEtVF91njaQ0WX8IrCTY=;
-        b=hLwRRxpdk3yUkCROjN06A/m+4vXdQmE4adVPymI120V+EJbCSlyEpPuX0zlhAGM918
-         2fGNi1h6tgzkC4XatQOTsWrvF4OPGK5Jta2h/tWmAq/I2uNoy0gsRrWGFbxInGYx+ieZ
-         4zC/Ge1KZwtPdo7IDz//l5eRNe6gpUEs8B1YFVdL7fIbfo/UnExtOvA+pTiYTKKth4qH
-         kdf6K/+IjhIKrI+qeXOnnAdDlK4ChmuTyodFk/PmUm6VoziWak0522oEdqdjEIzqD2Pj
-         qsIMyimoM3C6QMwFJEQnkg6eiFDTilR6iLxKGysdxosZbpnDe3Gd54ODVZWlxvWIFWnX
-         YS4w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798672990; x=1799277790;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xaJJkRJlPok9CQBgkq04f3BIEtVF91njaQ0WX8IrCTY=;
-        b=Pr30yL6e9+5BduJtjCok9apqFKTnUQys6KjS8FsaGkPulQe0vrpskg12CqhP7FY3BI
-         v3KXv2Ook02LRIN0GX4Yze0G5SN3CKAS8e5fu/viN2ib5RdWbDX27dpH64VbwRskKjMv
-         ASWoO6lz2Y9kfK6Dj+JA7HHXIo8wRdBEtoTs4lhwDyw0jdtmyZ1HPMozrK6S7dL/8PL6
-         QwKwygYm5PxR7HSJHMER21NWTGP9QHUkF0aHsgqBdpvHAIUpFMv5DAxGrKl4A4cV6KR4
-         XMv+Rob0D7NAhOB831S4RXz8jasEtNjoyP0v613SjVs0IPJ0KQXBuz1ZOh4fUTXIPBRO
-         i7/Q==
-X-Forwarded-Encrypted: i=1; AL+hErEAMKDrvKkVpNlKC08GTi0Zj7GwmEc5dSF+7Is0vlBvTsL5cz/Fy1iLYqS2jT4w47iLLPtCegvJR+OVndI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHlO1c6wceV3Ym47Kgt2YpkpKdchwM9pfxG5oH+ILhDwQLRhiex
-	F+T5vRkZGlGpn1BgVot4SyoPCS67beOSW1+StMIz9sHV2hiJtAapuHYF
-X-Gm-Gg: AZFdTZc7GA38Yjeakgu6hNooZLeschnPki0xQftmIUWVH5UXTPG3jIlYnGbVsExkBau
-	KZ72DL/M5B7eHQcWsdwqw9anztS65jH0UOwDCLcmjc8g+gjGcexw/Z/AZLynsO97ZCTar26EpZI
-	O6JIKfdbmq3e+xFfwidnbV9unfeSMHX+Zj+SkfvRZq1qZ7lvAL4v2MRRmTkSU+OKagvpH4wgdQq
-	e2s0SmfsXocfQs2tsqRb4x7L5S2X8/IGukF4PEtAzReuSTndnTPOrhOpDyaHZGJrbKWuwMmuNn9
-	tn8Mv9vI6RnPksB0/c3vSv4fdrWp5O6gedfeI5+iI/MgPgSwinLg/Sirk7YXeOx1+2bKOW/v2vn
-	TcLWUITx9ejyhPkhY8rwdn4nQqYoUwtjcmummHwQPzVrPthq4KZAdqLlic4o5285voLIPUV3CDQ
-	4jpBs0+0rPCHfUaIQBASDp/5rTCM6RvuUdzDQnzvKpJfG2TKtHJqmo4ebaRCjLiuu1oe6/yOUl/
-	gR8MpSZakhuV5Hhn2CLOvvF8M9kNrlA1rvepHE5A1pdya09grOdlfqrRIczMhjXyH/eK2hJUuHH
-	mlEMFEAU6LVCuCxqpTUkSe7g9H09WJUaa23VyU655zrgoJ3NjpwwSd3gT8FtRFWOzpgp6LF1Ci/
-	7j4reQ0Lusxg=
-X-Received: by 2002:a05:6000:4203:b0:4f1:5165:ec09 with SMTP id ffacd0b85a97d-4f15165ef47mr33490129f8f.30.1798672990078;
-        Wed, 30 Dec 2026 15:23:10 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f17bf8cbf0sm7949229f8f.57.2026.12.30.15.23.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 15:23:09 -0800 (PST)
-Date: Wed, 30 Dec 2026 23:23:08 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Thomas =?UTF-8?B?V2Vpw59zY2h1aA==?= <linux@weissschuh.net>
-Cc: Danish Khateeb <danishkhateeb03@gmail.com>, Willy Tarreau <w@1wt.eu>,
- Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/5] tools/nolibc: reject base 1 in strtol()
-Message-ID: <20261230232308.54fc773a@pumpkin>
-In-Reply-To: <f19d7646-2242-44b4-ac24-38eb659dee96@message-id.t-8ch.de>
-References: <20261230135747.406694-1-danishkhateeb03@gmail.com>
-	<20261230135747.406694-3-danishkhateeb03@gmail.com>
-	<01c6f84d-4b3c-4822-ba27-86cabddf5482@message-id.t-8ch.de>
-	<20261230194131.5193ed64@pumpkin>
-	<f19d7646-2242-44b4-ac24-38eb659dee96@message-id.t-8ch.de>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (1024-bit key) header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=ewJMaACG;
+	dkim=pass (1024-bit key, unprotected) header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=a0/EkRVU
+ARC-Seal: i=1; cv=none; a=rsa-sha256; d=outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; s=arckey; t=1798673060;
+	 b=ElkHFn3lHHvXslGe//N+/XNyIqavBJpyoVyO4o44G7cAwDM/kMyNp+pKdiYENfmNCysetLZ7C5
+	  yDhk0oCPu+6nvuDc0rkIzlx52WpASPikEsxe+N7jNMbMbIsvDwN41g04AVHeCGuJ3z+j8Islwn
+	  LehZCJ2ORYR5o4sgv2HoXO2ueoxRO3ggaDtPgqYqocXAN/G2zULOuMay0xno5//oHhc+n+Nzme
+	  wj3VSuGMCNhptx/ehLlt3AVTVOITNv+71ryhNCqq5KGKlXpyWVdA3g9iXSNXGkvG9XCcDNgJqx
+	  IWc1iVNsryogErcEda9b3a8aqgVlC9W4U/iFR5wwqQnizQ==;
+ARC-Authentication-Results: i=1; outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; smtp.remote-ip=35.214.173.214;
+	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
+	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
+	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
+	arc=none
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed; d=outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; s=arckey; t=1798673060;
+	bh=j2VW98/dUgckJ9feqfAKw03ECsToeW2mhXIz6+kYINM=;
+	h=Message-ID:Date:References:In-Reply-To:Cc:To:From:Subject:
+	  Content-Transfer-Encoding:Content-Type:MIME-Version:DKIM-Signature:
+	  DKIM-Signature;
+	b=V8Sf3oPeOVhu8WW5VYHbkfRBHosfNK8lYQcyh4182G1IC017pvGDiFLo7ifn3qJOl8REBxHqhU
+	  /sfHFV9rFPpEw6LoAAvxf/Yi/oSZozd3noKsvfZ8ql+3exKrH2CPFclYpiEjwGsK2mmgn2OtYV
+	  lsbYRO3XouCIS+NXCF6scnQOp6b/PZJqToEcgCgvpANfIook2KyPx21Nt9Wkd4r/Y4nkKXLlGU
+	  x5GsIgC5o4zV/M7yl7AWIrymXiHx4iRHCupDU/e4eRGvHKfonTFqiBKjpHJxf3OHSxgAXzwX75
+	  NYOqCAjnN74ApbkO6xkUO8vKF+kuuKDEtOnPnxg4b731Lg==;
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=antispam.mailspamprotection.com; s=default; h=CFBL-Feedback-ID:CFBL-Address
+	:Message-Id:Date:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:List-Unsubscribe;
+	bh=LbaieSBlrvp3/XtNcmpL9pcP4O7Azrggf05rLDdx0k0=; b=ewJMaACGbXoBT9LpINlV79wBiW
+	8VftdPiEEOcOv5GoFf3nV4BVfkGBtvJiO6W9E4aWOoYsREjhiUciFSTiUO517CybX0U9WuGMHAgqm
+	+vtjYdY9SiICvI5VV8MAN7QwMGsAivgjBI1yY8diuWMVtPkxxaHLA2qDWUHE6/PAXDV0=;
+Received: from 214.173.214.35.bc.googleusercontent.com ([35.214.173.214] helo=esm19.siteground.biz)
+	by instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <francesco@valla.it>)
+	id 1xj31m-00000009M9k-1ZG2;
+	Wed, 30 Dec 2026 23:24:18 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=valla.it;
+	s=default; h=Date:Cc:To:From:Subject:list-help:list-unsubscribe:
+	list-subscribe:list-post:list-owner:list-archive;
+	bh=LbaieSBlrvp3/XtNcmpL9pcP4O7Azrggf05rLDdx0k0=; b=a0/EkRVUIg6g3uQkRkMlIk699q
+	bwriQCJI6/9yX7rfoacNks2hQYCIkkjRllaJCS0kAHLduki/yvINYjSLLowUy/ltT+Soj2rgPVjvb
+	KkMbMm1KR9e5QetqXyWV4+/MXfVDqhpDw2TFbPzabniwH94p9iC264hVWC+cJ2zeNaR4=;
+Received: from [87.15.232.140] (port=60681 helo=[10.0.0.1])
+	by esm19.siteground.biz with essmtpa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <francesco@valla.it>)
+	id 1xj31d-00000000D5N-1oRv;
+	Wed, 30 Dec 2026 23:24:09 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,127 +94,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [RFC PATCH 4/5] remoteproc: Fix vring placement within
+ pre-registered carveouts
+From: Francesco Valla <francesco@valla.it>
+To: Koichiro Den <den@valinux.co.jp>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+ Mathieu Poirier <mathieu.poirier@linaro.org>, 
+ Francesco Valla <francesco@valla.it>, 
+ Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>, 
+ Ohad Ben-Cohen <ohad@wizery.com>, Loic Pallardy <loic.pallardy@st.com>, 
+ linux-remoteproc@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261223044209.2741220-5-den@valinux.co.jp>
+References: <20261223044209.2741220-1-den@valinux.co.jp>
+ <20261223044209.2741220-5-den@valinux.co.jp>
+Date: Thu, 31 Dec 2026 00:23:57 +0100
+Message-Id: <179867303782.415918.13687590007390556529.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1997; i=francesco@valla.it;
+ h=from:subject:message-id; bh=j2VW98/dUgckJ9feqfAKw03ECsToeW2mhXIz6+kYINM=;
+ b=owGbwMvMwCX2aH1OUIzHTgbG02pJDNmmk6bbH91dmt2h6rMufvW79VZ93xyeNzvvX3cgX7Zqf
+ 121bGRwRykLgxgXg6yYIkvIuhv39sw1/5a2gfERzBxWJpAhDFycAjCRiBcM/0tf2t1au2/arv+z
+ RbZtuiljFVo2Ib3uxJdCdu+S0/WW18UZ/pfKRUfd8PL80vfgfuwclyWb73Su1Njb6bFqbt5O+yn
+ Le7gA
+X-Developer-Key: i=francesco@valla.it; a=openpgp;
+ fpr=CC70CBC9AA13257C6CCED8669601767CA07CA0EA
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - esm19.siteground.biz
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - valla.it
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-SGantispam-id: f371ca9f20208dae21e15a9a4d025858
+X-AntiAbuse: ID - f371ca9f20208dae21e15a9a4d025858
+AntiSpam-DLS: false
+AntiSpam-DLSP: 
+AntiSpam-DLSRS: 
+AntiSpam-TS: 1.0
+CFBL-Address: feedback@antispam.mailspamprotection.com; report=arf
+CFBL-Feedback-ID: 1xj31m-00000009M9k-1ZG2-feedback@antispam.mailspamprotection.com
+Authentication-Results: outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com;
+	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
+	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
+	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
+	arc=none
 
-On Wed, 30 Dec 2026 23:19:46 +0100
-Thomas Wei=C3=9Fschuh <linux@weissschuh.net> wrote:
+Hello Koichiro,
 
-> On 2026-12-30 19:41:31+0000, David Laight wrote:
-> > On Wed, 30 Dec 2026 16:56:47 +0100
-> > Thomas Wei=C3=9Fschuh <linux@weissschuh.net> wrote: =20
-> > > On 2026-12-30 07:57:44-0600, Danish Khateeb wrote: =20
-> > > > Base 1 is invalid, but strtol() accepts it.
-> > > >=20
-> > > > Also return directly if the base is invalid. endptr is then no long=
-er
-> > > > set, which matches glibc and makes the next fix simpler.
-> > > >=20
-> > > > Suggested-by: Thomas Wei=C3=9Fschuh <linux@weissschuh.net>
-> > > > Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
-> > > > ---
-> > > >=20
-> > > > Notes:
-> > > >     An LLM was used to help with this patch.
-> > > >=20
-> > > >  tools/include/nolibc/stdlib.h                | 4 ++--
-> > > >  tools/testing/selftests/nolibc/nolibc-test.c | 3 ++-
-> > > >  2 files changed, 4 insertions(+), 3 deletions(-)
-> > > >=20
-> > > > diff --git a/tools/include/nolibc/stdlib.h b/tools/include/nolibc/s=
-tdlib.h
-> > > > index cccb8922bde7..1d5f2b000266 100644
-> > > > --- a/tools/include/nolibc/stdlib.h
-> > > > +++ b/tools/include/nolibc/stdlib.h
-> > > > @@ -446,9 +446,9 @@ uintmax_t __strtox(const char *nptr, char **end=
-ptr, int base, intmax_t lower_lim
-> > > >  	uintmax_t val =3D 0, limit, old_val;
-> > > >  	char c;
-> > > > =20
-> > > > -	if (base < 0 || base > 36) {
-> > > > +	if (base < 0 || base =3D=3D 1 || base > 36) {
-> > > >  		SET_ERRNO(EINVAL);
-> > > > -		goto out;
-> > > > +		return 0;
-> > > >  	}
-> > > > =20
-> > > >  	while (isspace(*nptr))
-> > > > diff --git a/tools/testing/selftests/nolibc/nolibc-test.c b/tools/t=
-esting/selftests/nolibc/nolibc-test.c
-> > > > index f8f1c30bf5ff..fa605a84737c 100644
-> > > > --- a/tools/testing/selftests/nolibc/nolibc-test.c
-> > > > +++ b/tools/testing/selftests/nolibc/nolibc-test.c
-> > > > @@ -658,7 +658,7 @@ enum strtox_func {
-> > > >  static __attribute__((unused))
-> > > >  int expect_strtox(int llen, enum strtox_func func, const char *inp=
-ut, int base, intmax_t expected, int expected_chars, int expected_errno)
-> > > >  {
-> > > > -	char *endptr;
-> > > > +	char *endptr =3D (char *)input;   =20
-> > >=20
-> > > This is not explained. I am also not a fan of setting this
-> > > unconditionally for all tests. It is only necessary when the base is
-> > > invalid.
-> > >=20
-> > > What about the following? In its own commit.
-> > >=20
-> > > diff --git a/tools/testing/selftests/nolibc/nolibc-test.c b/tools/tes=
-ting/selftests/nolibc/nolibc-test.c
-> > > index 1ddbe1dd0619..c5819107a055 100644
-> > > --- a/tools/testing/selftests/nolibc/nolibc-test.c
-> > > +++ b/tools/testing/selftests/nolibc/nolibc-test.c
-> > > @@ -673,7 +673,13 @@ int expect_strtox(int llen, enum strtox_func fun=
-c, const char *input, int base,
-> > >                 return 1;
-> > >         }
-> > >         actual_errno =3D errno;
-> > > -       actual_chars =3D endptr - input;
-> > > +
-> > > +       if (actual_errno =3D=3D EINVAL) {
-> > > +               /* Unsupported base, endptr is not set. */
-> > > +               actual_chars =3D expected_chars; =20
-> >=20
-> > Would it be better to check that endptr hasn't been set?
-> > So set it so somewhere 'random' before the test and check it is unchang=
-ed. =20
->=20
-> It's not required by the standard. So the other libcs used with
-> nolibc-test might not do it and we'd need to account for this.
+> When the firmware requests a vring at an offset into a pre-registered
+> carveout, rproc_check_carveout_da() checks that the vring fits there.
+> However, rp_find_vq() ignores the offset, sets up the vring at the start
+> of the carveout and writes that address back to the resource table.
+> 
+> If the firmware uses the requested address directly, Linux and the
+> firmware will access the vring at different offsets.
+> 
+> Use the requested device address and apply the corresponding offset to
+> the kernel mapping. Keep using the carveout base for FW_RSC_ADDR_ANY.
+> 
+> Fixes: c6aed238b7a9 ("remoteproc: modify vring allocation to rely on centralized carveout allocator")
+> Signed-off-by: Koichiro Den <den@valinux.co.jp>
+>
+> diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/remoteproc_core.c
+> index c267820ebc9a..8dd80089ac4d 100644
+> --- a/drivers/remoteproc/remoteproc_core.c
+> +++ b/drivers/remoteproc/remoteproc_core.c
+> @@ -398,6 +398,7 @@ rproc_parse_vring(struct rproc_vdev *rvdev, struct fw_rsc_vdev *rsc, int i)
+>  		return -EINVAL;
+>  	}
+>  
+> +	rvring->da = vring->da;
+>  	rvring->num = vring->num;
+>  	rvring->align = vring->align;
+>  	rvring->rvdev = rvdev;
+> diff --git a/drivers/remoteproc/remoteproc_virtio.c b/drivers/remoteproc/remoteproc_virtio.c
+> index d065306dbaf9..b47e9c822f3b 100644
+> --- a/drivers/remoteproc/remoteproc_virtio.c
+> +++ b/drivers/remoteproc/remoteproc_virtio.c
+> @@ -157,8 +157,8 @@ static struct virtqueue *rp_find_vq(struct virtio_device *vdev,
+>  		return ERR_PTR(-ENOMEM);
+>  
+>  	rvring = &rvdev->vring[id];
+> -	da = mem->da;
+> -	addr = mem->va;
+> +	da = rvring->da == FW_RSC_ADDR_ANY ? mem->da : rvring->da;
+> +	addr = mem->va + (da - mem->da);
 
-Hmmm....
-I've just tried to understand the TOG version of the definition
-(https://pubs.opengroup.org/onlinepubs/9799919799/functions/strtoul.html)
-As usual it is as clear as mud.
-(The cpp version is even less useful.)
-EINVAL for an invalid base was added for issue 6, but it looks as though
-that change was agreed at about 7:30pm and the restaurant closed at 8pm
-(been there...).
+I assume that here we don't check that (da - mem->da) underflows because
+we rely on the rproc_check_carveout_da() call performed as part of
+rproc_alloc_vring(); am I correct?
 
-The MSVC docs say:
-If no conversion can be performed (no valid digits were found or an invalid
-base was specified), the value of strSource is stored at the location that's
-pointed to by endptr.
-(But only mentions ERANGE, not EINVAL.)
-
-It would definitely be safer to set *endptr to the start of the string
-when the base is invalid - since most code won't check for an error and
-may well blindly dereference it later on.
-
-So unless you think the standard mandates that endptr be unchanged when
-the base is invalid I'd continue setting it to the start of the string.
-
-David
-
->=20
-> > David
-> >  =20
-> > > +       } else {
-> > > +               actual_chars =3D endptr - input;
-> > > +       }
-> > >=20
-> > >  =20
-> > > >  	int actual_errno, actual_chars;
-> > > >  	intmax_t r;   =20
-> > >=20
-> > > (...) =20
-
+-- 
+Francesco Valla <francesco@valla.it>
