@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798643789;
-	b=NbX5KmJ4XA4Ow5rVOf3yJKTrAqn/7jwg+qXuNrV+5IvYkqKBaSqZoG5K2REwJfNoKLaK
-	 lB2t5+VBMvNiUPOcqnnJC3su3RLNkBgVXkZBAdqUQd/v+2bmzThyME12hB1vdzNHeh6CJ
-	 UrMWVByjydHeRZCI8VUswIqjnsVFh1oautWY4TrglR/6rbAFYG0s7y3T4ZZ5lbEYhYn7Y
-	 UbKJWuI+aWQtd6ItnwEX6YhzhT/8jnLCcL+FUrAuwguagKmVwAmwH6LF5NcShuURscrxg
-	 3NejHT2UQbS1QWpGS98tkLUoPtcWlEiWon4dunf4fMuvp4hwrr5tg15dFLxg+gHHzeA==
+	t=1798643794;
+	b=hbE1EjOwVxW63l/xAcehNCD5BRZBqbsySWexm5Lg96V29MroORaxxdmwKJJLFIjkjzyj
+	 KQN61Yr9hxBCRIIuAQ7Y3nyDMcj1prI9dI8LxB/yZVYHt0sBUvrxtLZqq6wAkvRkSS4jM
+	 GxoUUi3d4oLjOx8S/cW8Yb5wfDT4wg0uGGiNvflwhtgZh549oQuMsFHjXLvSIBfnt32u1
+	 wMVMXxg3jAHvZOlMclNbjOwndf9KOwxu5+KapKYuNrAGGFmzG1e7BbHSwl+4OX7MnG8+d
+	 0mgFHY9pK9vA5RofRm8VoDafmWvVTuGO+uWYxHoAJf7wKcKE01QH1dqDF3TjHQbOYCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798643789;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798643794;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=34+BGNxkBD1KFt3VyOB8LUzhw5Cc8olylOSKcj1Bo88=;
-	b=dOSR2PhnNhnj6+ejisP2EtUa5Vjz6fRDLo/+Nlbh4S3HTiRuAurByaGGFTf37cVSaYbG
-	 CXbaACVzTusEMIq7r9mM0mBfuLtY/89N5K6lrQXQppUMQZionVTwpwkzk4yHHWFGawizf
-	 Rq0HFc6BfJmBHaAA8Z5H/+/a2RwE44NcCEcE0XqkRooeYA/xQl8MHIBw835PxRoQPZE1p
-	 VpaQgpjQyp9xy1+ygL1z1EIrKBfngcXwDeFzd4His+lYWLsu2WnulJ3XjjKlaKmgRkMpt
-	 zvb0RjYp5H5aHhqgy0d0UL2x4rsVnRZKaQ1sFtiMmpiOmbIVjAzZLRY73k01AfY2ktg==
+	bh=3+l33W6MDbwjAXOYpdhaWMPDpDEbOd9URy/bXr9HJPE=;
+	b=VpVGIbMh5lSPAN/LIX+aT3Ob6t89UdjV+zraW8BcSJGqEdppmsteakwgGt05DEe7sD2u
+	 JhBvH66pCe8egUfJYuKNdIKo7DVDvqaCn0u14cD4HlcXrz9lThAUUSqXaMzJbUCtwx9SF
+	 WY4qbRd7OrRS2twdR2bssunoQku9Cl2e37HkfLX49rLDsVjQeZNwahDxfTr4/aqvVx57y
+	 2GAhAzFlJxNCV++lQmJONSWMAx+f1y4dfMyKx4d3ye0WdvPbVUvXal+LeKs/Noutrp6+D
+	 5xbDMV89FcpqS/mziqjKlmzljlxQivS1cm2s8OEzuoROFyBEJDP4eJtNvb2S1VfkYRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFR6gk0j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ap7GbYyO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19FF4606A685;
-	Wed, 30 Dec 2026 15:16:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A219F606A6AB;
+	Wed, 30 Dec 2026 15:16:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFR6gk0j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF9D71F000DA;
-	Wed, 30 Dec 2026 15:16:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ap7GbYyO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 727961F00AE9;
+	Wed, 30 Dec 2026 15:16:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798643788;
-	bh=34+BGNxkBD1KFt3VyOB8LUzhw5Cc8olylOSKcj1Bo88=;
+	s=k20260515; t=1798643794;
+	bh=3+l33W6MDbwjAXOYpdhaWMPDpDEbOd9URy/bXr9HJPE=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ZFR6gk0jCv3XVt4qRj2dfq4nzj9rTmxjMAqkmfxVqeDBSFpqfTy86vz7ODRveGS0B
-	 N1fM4bjdcKXswWXw0lDsl1TP74GRNKq6ZUFel3Bz8LyQMT0UiEhlDvyLUF4IOA41Hd
-	 NLJivOtkDYSzWwwejwMHUCpC6utJO6QdqpYMr/0TGeafkM3rH2xdcgozXgfNyo8e70
-	 KQ52aUyWMdVHccxjfYOYsDD3FEFPWJUWJ+9LYvc80cUZkKDI+ABa1uAcaKrCfUecJZ
-	 eRl0/i49zeWNu+a+pfhiCxeVWXVGchrzGDjqonN+bxovma1c7vjxgDjg3fnRopJa4b
-	 ks/LgQYesYBNw==
-Subject: Re: [PATCH net v3 02/10] sctp: restart RTT measurement when the timed
- chunk is abandoned
+	b=Ap7GbYyOCxsvb/NVjIXRvQLRLVkAsX9KVjOYyLSEoBhqpeGWgqTJ1cgZc5WUF5DEZ
+	 RdO6kQrej5aWWjemKyyJj2YOrDX00k/7px+KJXuFL+gaKVXhvxDc6rJFFM+Jhw9XNT
+	 Anc/f1iXqgF4WpuUY1AvZEy6nDXc3xUhukV1VOIQGkZYlXamEhfw2Qj+Z/y7W+r3AT
+	 4yphuwLUhXFChnHGbcaJaIAC7zhHEZID4RuLLWig1NWCR/DA3bRkYWcLQtwNqZOR/v
+	 Dq7PDn7xYXMmMSsByUjb374bGM05ffing2uEScxwWZEbVC9lZBLpJd0bOA12eNoHKX
+	 lhyqXiQjNjCUA==
+Subject: Re: [PATCH net v3 06/10] sctp: end partial delivery when the
+ association restarts
 From: netdev-bot+sashiko@kernel.org
 To: austin.linux@gmail.com
 Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
@@ -49,10 +49,10 @@ Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
  willemb@google.com, shuah@kernel.org, linux-kselftest@vger.kernel.org,
  linux-kernel@vger.kernel.org, zhangminghui01@kylinos.cn
-Date: Wed, 30 Dec 2026 15:16:27 +0000
-Message-ID: <179864378756.2435140.7091250933877789865@kernel.org>
-In-Reply-To: <20261226231437.304988-3-austin.linux@gmail.com>
-References: <20261226231437.304988-3-austin.linux@gmail.com>
+Date: Wed, 30 Dec 2026 15:16:33 +0000
+Message-ID: <179864379302.2435140.7578884235257426996@kernel.org>
+In-Reply-To: <20261226231437.304988-7-austin.linux@gmail.com>
+References: <20261226231437.304988-7-austin.linux@gmail.com>
 X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -66,10 +66,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 (2) · Low: 2
+Critical: 0 · High: 1 (1) · Medium: 1 (1) · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,235 +78,247 @@ know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
 New issues:
-- [High] In sctp_check_transmitted() (net/sctp/outqueue.c), the new
-  sctp_chunk_stop_rtt(tchunk) call cancels the RTT measurement before…
-- [Low] sctp_chunk_stop_rtt() (net/sctp/outqueue.c) treats a chunk's
-  rtt_in_progress bit as proof that the chunk owns its transport's…
-- [Low] sctp: sctp_retransmit_mark() duplicates sctp_chunk_stop_rtt()
+- [High] The new abort_pd() call in sctp_assoc_update() can queue an
+  SCTP_PARTIAL_DELIVERY_ABORTED event on the receive queue of a socket…
+- [Medium] The patch moves sctp_stream_clear() after sctp_ulpq_flush().
+- [Low] The changelog understates the I-DATA impact.
+- [Low] The changelog says of the stuck state that "Only a FORWARD TSN
+  ends it".
 
 Pre-existing issues:
-- [Medium] This problem wasn't introduced by this patch, but rto_pending
-  can still be left set with no measurement able to finish it when a…
-- [Medium] This problem wasn't introduced by this patch, but
-  sctp_chunk_stop_rtt() (net/sctp/outqueue.c) adds another…
+- [High] This problem wasn't introduced by this patch, but the same
+  socket-wide stall is reachable without a restart.
+- [Medium] This problem wasn't introduced by this patch, but the new
+  restart call exposes it on another path.
 
 --
 
-sctp: restart RTT measurement when the timed chunk is abandoned
+sctp: end partial delivery when the association restarts
 
-This commit clears rtt_in_progress on a timed DATA chunk, and rto_pending on
-its transport, when PR-SCTP abandons that chunk. A new helper,
-sctp_chunk_stop_rtt(), is called from sctp_prsctp_prune_sent(),
-sctp_retransmit_mark() and sctp_check_transmitted(). The goal is to let a
-later chunk be timed so that the RTO keeps following the path.
+When a peer restarts an association during partial delivery,
+sctp_assoc_update() flushes the ULP queues but leaves partial delivery on, so
+later data can be held back indefinitely. This patch calls the abort_pd
+operation after the flush and moves sctp_stream_clear() after it, so the
+I-DATA event can still name the aborted message.
 
-> diff --git a/net/sctp/outqueue.c b/net/sctp/outqueue.c
-> index 2bb803a83c8f0..187aa77c7d357 100644
-> --- a/net/sctp/outqueue.c
-> +++ b/net/sctp/outqueue.c
-> @@ -394,6 +394,16 @@ static int sctp_outq_abandon_unsent(struct sctp_outq *q,
->  	return n;
->  }
->  
-> +/* An abandoned chunk never gets acked, so it can't finish an RTT measurement. */
-> +static void sctp_chunk_stop_rtt(struct sctp_chunk *chunk)
-> +{
-> +	if (chunk->rtt_in_progress) {
+>  - Only a FORWARD TSN ends it, and a peer only sends one if it uses
+>    PR-SCTP and abandons a message.
 
 [Severity: Low]
-This isn't a bug, but could the retransmit branch further down in
-sctp_retransmit_mark() use the new helper as well?
+This isn't a bug in the code, but is "Only a FORWARD TSN ends it" accurate?
 
-That branch still open-codes the same cancellation:
+A successful SSN/TSN association reset through RE-CONFIG also ends partial
+delivery while keeping the association. In net/sctp/stream.c, both
+sctp_process_strreset_tsnreq(), for an accepted incoming request, and
+sctp_process_strreset_resp(), for a successful response to a local request,
+do this:
 
-	if (chunk->rtt_in_progress) {
-		chunk->rtt_in_progress = 0;
-		transport->rto_pending = 0;
-	}
+	asoc->stream.si->abort_pd(&asoc->ulpq, GFP_ATOMIC);
 
-so the function now has two copies of the logic that ends an RTT
-measurement, one through sctp_chunk_stop_rtt() and one by hand. A later
-change to how rtt_in_progress and rto_pending are paired would have to
-be made in both places.
+This needs reconf_enable, which is off by default. Could the sentence be
+qualified to mention it?
 
-The two look equivalent here. A chunk on transport->transmitted with
-rtt_in_progress set has chunk->transport == transport, and
-sctp_assoc_rm_peer() clears rtt_in_progress when it sets
-chunk->transport to NULL.
-
-If the helper is reused there, its comment would need to cover
-retransmitted chunks too, since it currently only talks about abandoned
-ones. Or was the open-coded version left alone on purpose, to keep the
-fix small for stable?
-
-[Severity: Medium]
-This is a pre-existing issue, but can rto_pending still be left set with
-nothing able to finish the measurement when a heartbeat or its ACK is lost?
-
-sctp_sf_heartbeat() in net/sctp/sm_statefuns.c queues SCTP_CMD_RTO_PENDING,
-and the handler in net/sctp/sm_sideeffect.c does:
-
-	t->rto_pending = 1;
-
-No DATA chunk carries rtt_in_progress in that state, so neither this helper
-nor the existing clear in sctp_retransmit_mark() fires.
-
-If the heartbeat goes unanswered and the application then starts sending,
-sctp_packet_pack() in net/sctp/output.c won't time any new chunk:
-
-	if (!sctp_chunk_retransmitted(chunk) &&
-	    !tp->rto_pending) {
-
-sctp_generate_heartbeat_event() also keeps deferring the next heartbeat while
-data is being sent.
-
-Does RTT sampling from data then stay off on that transport until a later
-heartbeat is acknowledged or the transport is reset?
-
-> +		chunk->rtt_in_progress = 0;
-> +		if (chunk->transport)
-> +			chunk->transport->rto_pending = 0;
+> With I-DATA, the kernel still delivers new messages.  But it never tells
+> the application that the rest of the partly delivered message won't
+> come.
 
 [Severity: Low]
-Can sctp_chunk_stop_rtt() clear rto_pending while a different chunk is the one
-being timed?
+This isn't a bug in the code, but does this paragraph understate what goes
+wrong with I-DATA before the patch?
 
-A heartbeat ACK breaks the pairing between the two flags.
-sctp_cmd_transport_on() in net/sctp/sm_sideeffect.c calls
-sctp_transport_update_rto(), which clears tp->rto_pending but leaves
-rtt_in_progress set on a DATA chunk that is still outstanding.
+On restart, sctp_stream_clear() calls sctp_stream_in_reset() in
+net/sctp/stream.c, which only does this:
 
-With a heartbeat requested through SPP_HB_DEMAND while data is in flight:
+	sin->mid = 0;
+	sin->skip_valid = 0;
+	sin->skip_valid_uo = 0;
 
-  DATA A sent and timed       A->rtt_in_progress = 1, rto_pending = 1
-  heartbeat ACK arrives       rto_pending = 0, A->rtt_in_progress still 1
-  DATA B sent and timed       B->rtt_in_progress = 1, rto_pending = 1
-  A expires and is abandoned  sctp_chunk_stop_rtt(A) sets rto_pending = 0
-  DATA C sent and timed       B and C are now both being timed
+So pd_mode, pd_mode_uo, fsn and fsn_uo keep their values from before the
+restart. Two more failures seem to follow on that stream.
 
-Both B and C would then update the RTT estimator. Before this patch,
-abandoning A left the measurement on B alone.
+First, a later message that needs partial delivery to make progress can't
+start it. sctp_intl_retrieve_first() skips the stream:
 
-The retransmit branch in sctp_retransmit_mark() already has the same weakness.
-Should the three abandonment sites avoid inheriting it?
+	if (csin->pd_mode)
+		continue;
 
-> +	}
-> +}
-> +
->  static int sctp_prsctp_prune_sent(struct sctp_association *asoc,
->  				  struct sctp_sndrcvinfo *sinfo,
->  				  struct list_head *queue, int msg_len)
-> @@ -410,6 +420,7 @@ static int sctp_prsctp_prune_sent(struct sctp_association *asoc,
->  			continue;
+and sctp_intl_retrieve_first_uo() does the same with pd_mode_uo.
+
+Second, sctp_intl_reasm() can match a fragment of the new MID 0 message
+against the stale fsn, if that fragment arrives before the new first
+fragment:
+
+	if (sin->pd_mode && event->mid == sin->mid &&
+	    event->fsn == sin->fsn)
+		retval = sctp_intl_retrieve_partial(ulpq, event);
+
+That would deliver it as the continuation of the old message.
+
+The new call fixes both through sctp_intl_abort_pd(). Could the changelog
+mention them, so that a stable backporter doesn't read the I-DATA half as
+only a missing notification?
+
+> diff --git a/net/sctp/associola.c b/net/sctp/associola.c
+> index c5d520c8d799a..0c9e0740bdbcd 100644
+> --- a/net/sctp/associola.c
+> +++ b/net/sctp/associola.c
+> @@ -1135,17 +1135,22 @@ int sctp_assoc_update(struct sctp_association *asoc,
+>  		asoc->ctsn_ack_point = new->ctsn_ack_point;
+>  		asoc->adv_peer_ack_point = new->adv_peer_ack_point;
 >  
->  		chk->msg->abandoned = 1;
-> +		sctp_chunk_stop_rtt(chk);
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but can this write to rto_pending
-race with the softirq write to pmtu_pending?
-
-Both are 1-bit fields in the same __u32 of struct sctp_transport
-(include/net/sctp/structs.h), so writing either one is a non-atomic
-read-modify-write of both. The packet transmit code and
-sctp_transport_update_rto() already write rto_pending this way, and this call
-adds another writer.
-
-sctp_prsctp_prune_sent() runs from sendmsg with the socket owned, but without
-the sk_lock spinlock held. That is the case in which sctp_icmp_frag_needed()
-in net/sctp/input.c writes the same word right away:
-
-	if (sock_owned_by_user(sk) || sk != READ_ONCE(asoc->base.sk)) {
-		atomic_set(&t->mtu_info, pmtu);
-		asoc->pmtu_pending = 1;
-		t->pmtu_pending = 1;
-		return;
-	}
-
-If the sendmsg store lands last with a stale word, t->pmtu_pending is lost and
-sctp_assoc_sync_pmtu() skips the transport.
-
-If the ICMP store lands last with a stale word, rto_pending goes back to 1
-with no chunk being timed, which is the state this patch is trying to remove.
-
-Would it make sense to move t->pmtu_pending out of the shared bitfield, as is
-already the case for asoc->pmtu_pending?
-
->  		list_del_init(&chk->transmitted_list);
->  		sctp_insert_list(&asoc->outqueue.abandoned,
->  				 &chk->transmitted_list);
-
-[ ... ]
-
-> @@ -1523,6 +1535,7 @@ static void sctp_check_transmitted(struct sctp_outq *q,
->  				    transmitted_list);
+> -		/* Reinitialize SSN for both local streams
+> -		 * and peer's streams.
+> -		 */
+> -		sctp_stream_clear(&asoc->stream);
+> -
+>  		/* Flush the ULP reassembly and ordered queue.
+>  		 * Any data there will now be stale and will
+>  		 * cause problems.
+>  		 */
+>  		sctp_ulpq_flush(&asoc->ulpq);
 >  
->  		if (sctp_chunk_abandoned(tchunk)) {
-> +			sctp_chunk_stop_rtt(tchunk);
+> +		/* That frees the rest of a message in partial delivery.
+> +		 * End it, before the streams forget which message it was.
+> +		 */
+> +		asoc->stream.si->abort_pd(&asoc->ulpq, GFP_ATOMIC);
 
 [Severity: High]
-Does this throw away a valid RTT sample when the SACK being processed is the
-one that acknowledges tchunk?
+Can this call in sctp_assoc_update() leak the socket, endpoint, association
+and event skb when userspace has already closed the socket?
 
-In sctp_check_transmitted() (net/sctp/outqueue.c), the abandoned check runs
-before the SACK is consulted, and the branch ends in a continue:
+The case is a peer restarting an association that is in partial delivery
+while the closed socket is still in SHUTDOWN_PENDING or SHUTDOWN_SENT, with
+SCTP_PARTIAL_DELIVERY_EVENT subscribed.
 
-	if (sctp_chunk_abandoned(tchunk)) {
-		sctp_chunk_stop_rtt(tchunk);
-		...
-		continue;
-	}
+If the application has read everything delivered so far and the ulpq queues
+are empty, sctp_close() purges the receive queue once and starts a graceful
+shutdown without looking at pd_mode:
 
-	tsn = ntohl(tchunk->subh.data_hdr->tsn);
-	if (sctp_acked(sack, tsn)) {
-		...
-				rtt = jiffies - tchunk->sent_at;
-				sctp_transport_update_rto(transport,
-							  rtt);
+sctp_close()
+  sk->sk_shutdown = SHUTDOWN_MASK;
+  sctp_queue_purge_ulpevents(&sk->sk_receive_queue)
+  sctp_primitive_SHUTDOWN()
 
-So sctp_transport_update_rto() is never reached for a chunk that
-sctp_chunk_abandoned() reports as abandoned when its SACK arrives, even if the
-chunk was only sent once.
+The peer then sends INIT and COOKIE ECHO:
 
-Two PR-SCTP workloads look like they lose every sample this way:
+sctp_sf_do_5_2_4_dupcook()
+  sctp_sf_do_dupcook_a()
+    sctp_assoc_update()
+      abort_pd()
+        __skb_queue_tail(&sk->sk_receive_queue, sctp_event2skb(ev));
 
-- TTL policy with a lifetime shorter than the path RTT. Each timed chunk has
-  already expired when its SACK arrives.
+Neither sctp_ulpq_abort_pd() nor sctp_intl_stream_abort_pd() checks
+sk_shutdown before queueing. Normal delivery in sctp_ulpq_tail_event() does:
 
-- RTX policy with pr_value 0. sent_count is 1 after the first transmission, so
-  this test in sctp_chunk_abandoned() is true at the first SACK processed,
-  whether or not that SACK covers the chunk:
+	if (sk->sk_shutdown & RCV_SHUTDOWN &&
+	    (sk->sk_shutdown & SEND_SHUTDOWN ||
+	     !sctp_ulpevent_is_notification(event)))
+		goto out_free;
 
-	chunk->sent_count > chunk->sinfo.sinfo_timetolive
+Nothing drains sk_receive_queue after sctp_close(). The event holds an
+association reference from sctp_ulpevent_set_owner(), and the association
+holds the endpoint and the socket. When the shutdown completes,
+sctp_association_free() only drops its own reference, so
+sctp_association_destroy() would never run.
 
-If an association carries only such traffic, does it still never get an RTT
-sample from data, leaving the RTO stale or backed off after a T3-rtx as
-described in the commit message?
+Would it make sense for both abort_pd implementations to skip the event when
+the socket is fully shut down, while still clearing the partial delivery
+state?
 
-The new comment says "An abandoned chunk never gets acked", and the commit
-message says "it's never acked". Are those accurate for this path?
-sctp_generate_fwdtsn() in the same file already handles acknowledged chunks on
-the abandoned queue:
+[Severity: Medium]
+This is a pre-existing issue, but the new call exposes it on the restart
+path: should the event identify the aborted message for DATA as well?
 
-	/* Remove any chunks in the abandoned queue that are acked by
-	 * the ctsn.
-	 */
+sctp_intl_abort_pd() reports the real stream, MID and unordered flag. For
+DATA, sctp_ulpq_abort_pd() in net/sctp/ulpqueue.c always passes zeros:
 
-The preceding patch in the series, "sctp: send a FORWARD TSN for the unsent
-rest of an abandoned message", also says "the SACK that acknowledges them
-abandons them".
+	ev = sctp_ulpevent_make_pdapi(ulpq->asoc,
+				      SCTP_PARTIAL_DELIVERY_ABORTED,
+				      0, 0, 0, gfp);
 
-Could the abandoned branch take the RTT sample first when this SACK newly
-acknowledges an un-retransmitted chunk with rtt_in_progress set, and cancel
-the measurement only otherwise?
+After a restart without I-DATA, an application whose partly delivered message
+was on stream 5 is told that stream 0, sequence 0 was aborted. Nothing in
+struct sctp_pdapi_event says that these fields aren't filled in for DATA.
 
-Chunks with an RTX limit of 0 that are abandoned by an earlier SACK not
-covering them would need extra handling, or the limitation could be
-documented.
+The new comment, "End it, before the streams forget which message it was",
+also only holds for I-DATA.
 
->  			/* Move the chunk to abandoned list. */
->  			sctp_insert_list(&q->abandoned, lchunk);
->  			sctp_outq_abandon_unsent(q, tchunk->msg, NULL);
+The later patch "sctp: only abort the partial delivery a FORWARD TSN skips"
+records pd_sid, pd_ssn and pd_unordered in struct sctp_ulpq, but
+sctp_ulpq_abort_pd() still passes zeros at the end of the series. Could it
+use those fields?
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can the same socket-wide stall
+be reached without a restart, when an association using DATA finishes a
+graceful shutdown during partial delivery?
+
+A peer can start partial delivery, withhold the rest of the message, and then
+complete a shutdown. sctp_sf_do_9_2_final() and sctp_sf_do_4_C() in
+net/sctp/sm_statefuns.c both queue the delete directly:
+
+	sctp_add_cmd_sf(commands, SCTP_CMD_DELETE_TCB, SCTP_NULL());
+
+which leads to:
+
+sctp_cmd_delete_tcb()
+  sctp_association_free()
+    sctp_ulpq_free()
+      sctp_ulpq_flush()
+
+Nothing on that path calls abort_pd or sctp_clear_pd(), so the association's
+count in sp->pd_mode is never dropped.
+
+On a one-to-many socket with fragment interleave off, the default,
+sctp_ulpq_tail_event() then puts messages and notifications from every other
+association in sp->pd_lobby until the socket is closed.
+
+Could a follow-up end partial delivery when the association is freed?
+
+> +
+> +		/* Reinitialize SSN for both local streams
+> +		 * and peer's streams.
+> +		 */
+> +		sctp_stream_clear(&asoc->stream);
+
+[Severity: Medium]
+With sctp_stream_clear() now after sctp_ulpq_flush() in sctp_assoc_update(),
+can pending ordered DATA be sent with an SSN or MID from before the restart?
+
+Freeing data events in the flush can send a window update SACK and flush the
+outqueue, if enough receive window is released and the outqueue isn't corked:
+
+sctp_ulpq_flush()
+  sctp_ulpevent_free()
+    sctp_ulpevent_release_data()
+      sctp_assoc_rwnd_increase()
+        sctp_outq_tail(&asoc->outqueue, sack, GFP_ATOMIC)
+          sctp_outq_flush()
+
+sctp_assoc_update() runs from the state function, before the command
+interpreter corks the queue. Any unsent DATA that goes out here is numbered
+in sctp_packet_append_data():
+
+	sctp_chunk_assign_tsn(chunk);
+	asoc->stream.si->assign_number(chunk);
+
+That gives it a TSN from the new association, but an SSN or MID from outgoing
+counters that sctp_stream_clear() has not reset yet. Before this patch those
+counters were already zero at this point.
+
+In sctp_sf_do_dupcook_a() the outqueue is purged afterwards, which limits the
+effect. In sctp_sf_do_dupcook_b(), with the association already established,
+no purge is queued. The chunk would then be retransmitted with the stale
+number, and the peer would hold it while waiting for SSN 0.
+
+Could the outgoing counters be reset before sctp_ulpq_flush(), with only the
+incoming stream state reset after abort_pd()? Corking the outqueue across the
+flush might also work.
+
+> +
+>  		/* reset the overall association error count so
+>  		 * that the restarted association doesn't get torn
+>  		 * down on the next retransmission timer.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261226231437.304988-1-austin.linux%40gmail.com
