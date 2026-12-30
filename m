@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798643791;
-	b=A8XsHjwvJqU9kfNDxyKYXxY7ciWNwzvvZgzcYKWn0XGD15RK/Uto1yIcMxG2Y6lLpMOc
-	 qlPXcdaTJq+X3FPS+B1hxta5vjfSXnefoN4JOKYbwRPYTB2WmFSHJipi5sMO80vl1nD+w
-	 JP37/xlWYDOrnsooYjWzH9dvtprF8nXZSMh76iCeil/hK2UEj506rGmK+c5z84bmgBVtX
-	 7P2cf36zRof4qYCbF6fie4ONp1Z2BJ+x526Gb29gUz+zEdsofez7eB++TtRNbP1/Ee7xx
-	 sh6IQkC+vOFt4W2ugu75TvYgncxMfSZHL85kVscKSPVRdwIcILoRGTEr+V3IrBXzTSA==
+	t=1798643798;
+	b=V6lZvXVTwRXIJLbsEqGQHn/z1dhPOYzFjQXFFWZwXWhxy2WozN6G0Z9EoxOXNPz9Bc3w
+	 OBemKS+YxbxWZEeyCYgKBZw3C2KuxX5Ke0zeXK0O26UPAy6fh08KorJhi6dQX1FaDezOJ
+	 jnWkx3lScxTPbv2zgnNQTxz7RWD83KWSfr62sb3+ttw9DdryZuoU5SJSjs2vp8VmQEe9I
+	 +hvb3VrnrhSLd6CTi6axSi8b6muD752knB8FJLtqOdjJbiAWohIVRYlaXv6CODpb6k2F3
+	 8T2w8kMdYvflPX+yLMyRL5y0y76PiYTEoyAHH5rRdlIfppbAwcsTTPhHI2CWOUIoAuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798643791;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798643798;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=LiVejelwML5KRJq9eVnh+pXV7riv6VT/T0OuXr+tOos=;
-	b=ypCNR93hGRRCudVbikpUVHwWCu+d2jdiaPZLTyS61H1+pr548edI/s/ulYu2KaORWLD4
-	 NYB/0fbHMAdudDR+8bZbRWtjADyDlnGywB1pXrFaeKJ/ckwlhFK57YzAcExEIW6wqETvL
-	 BIXHdxPI3tsRXQevi5ro56wDmm21amHxzW4RIEMVTRFyZqKnyy/nQ3QyqxVK7kxtV9glg
-	 TPniWQRAUqctF3NTAgq4mi7DVBaf9zwqnysYpNaVQZQaEfTWf0wuwIe/ZKM/jlpQhMPhR
-	 cnntqJW9Pmu10UHw2IK6iBkrm9GJEtrMbkMBqxpRh6/r7O+/px5xiLeiE4y2ikmjLog==
+	bh=ApByWrJ5kb3pMen9v5wY+RIWP1XEO1a5yezv5+C98ok=;
+	b=Yt/ZyCYLRIC41o3DWblm3bFIoksCbPAxEscfvITyUTPZEdbYq2O6Aq2+jyJCeZe7upjN
+	 CMBFuK+o6QtrvnzEHwOPHK5eo0l+7Rn1Iv6rMc2oloQXrh08esUkHUWvHcy0ndlwPOY1M
+	 KrCqH2jHWI2yQnK5iJ6JOHvtn38sYtmSz7L+ZN/VaT8Y71fsbZLH5mwQxbs6lLrJCwdyS
+	 DmeVKSaCgx0YMxF018oRf+PaToFC2yIDpS3aeitp51Oq0eF7zqn2YYnI4Bg+eW8gGZ8IQ
+	 tEPeaKE7Fg0g2cnbNHuGzZdcPg6C899hUrMx0qK4GH00t6ZpBjeNIwXkWSo/Xwv2iLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9X2CtzL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=huBrcuPN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5900606A69E;
-	Wed, 30 Dec 2026 15:16:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 991EC606A6A1;
+	Wed, 30 Dec 2026 15:16:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9X2CtzL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C120C1F000DA;
-	Wed, 30 Dec 2026 15:16:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=huBrcuPN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C7AD1F000E8;
+	Wed, 30 Dec 2026 15:16:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798643791;
-	bh=LiVejelwML5KRJq9eVnh+pXV7riv6VT/T0OuXr+tOos=;
+	s=k20260515; t=1798643798;
+	bh=ApByWrJ5kb3pMen9v5wY+RIWP1XEO1a5yezv5+C98ok=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=P9X2CtzLHFNc2UILDlWIxo2+EES9VEVW3kkI32KBIVQGq5rWHE5tDxQP6Ml1oRQz+
-	 wko+teHw7ahiSO/2MNJeriC5zHUMx8AGCNo7AoSTThLIOL/7V+5IT56et9gan9BO5i
-	 10oTY0rKgn/A+wZSApfwo1lppiUwSbbUHpL23oA6Yv5bsdL7jpA0vIfLdqRIiHn0/U
-	 +DLyhuxsapeRxzy/fGuIKLrVSE4DTbvNMvHYsXZbmRHmBDUtDFb3JiLMPRFM7Qv+WN
-	 aX62IcGMSiS8uoRiDi+5fg3jtAPh0rGzcFuLcDJ5x8syBJE+Yk5K0y5VNAEXYEqFNE
-	 IQTG2r4yaoxRA==
-Subject: Re: [PATCH net v3 04/10] sctp: deliver the lobby first when partial
- delivery ends
+	b=huBrcuPN1xotIWEW7lLIM2WjlNUf8CA0rvuYWNqADcfwBVIKkTqMeFrjY6WJGUyo1
+	 T5Bwf7iPkCOKlu1PX8jTZQHcWbH9sBk4H56wBnre6UaVxoH/UVmi1lZIZgreGT1w7D
+	 opI2YiupPbrMA1zrf0EIGmrLo7om9ZQfdaUcU9laNQ/HgZ9lu3RollcC4mBQ7YsnBl
+	 ztp4WCVcXs9WTnpwM9pjBuD4SU3000ptgqb9DED8nxciqr8SL6oF2iVjcsXqkAcDg9
+	 dpWDRW1gG/2FtaPfj4W/RY3itfGhQ4VDqB8U9NZGNtbhuqna7lHJpzTmuqBG46z6pt
+	 I3IeYrqQ215fw==
+Subject: Re: [PATCH net v3 09/10] selftests: net: sctp: test RTT measurement
+ after the timed chunk is abandoned
 From: netdev-bot+sashiko@kernel.org
 To: austin.linux@gmail.com
 Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
@@ -49,10 +49,10 @@ Cc: lucien.xin@gmail.com, marcelo.leitner@gmail.com,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
  willemb@google.com, shuah@kernel.org, linux-kselftest@vger.kernel.org,
  linux-kernel@vger.kernel.org, zhangminghui01@kylinos.cn
-Date: Wed, 30 Dec 2026 15:16:30 +0000
-Message-ID: <179864379036.2435140.17121132150833603844@kernel.org>
-In-Reply-To: <20261226231437.304988-5-austin.linux@gmail.com>
-References: <20261226231437.304988-5-austin.linux@gmail.com>
+Date: Wed, 30 Dec 2026 15:16:37 +0000
+Message-ID: <179864379722.2435140.9077224256099616605@kernel.org>
+In-Reply-To: <20261226231437.304988-10-austin.linux@gmail.com>
+References: <20261226231437.304988-10-austin.linux@gmail.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -66,10 +66,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (2) · Medium: 1 (2) · Low: 1 (1)
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,283 +78,243 @@ know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
 New issues:
-- [Medium] With only this patch applied, a drained message can still
-  overtake the partial delivery lobby on its own stream.
-- [Low] The commit message justifies flushing the lobby first with "they
-  all arrived before what the drain delivers".
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  sctp_cmd_assoc_failed() can start a new partial delivery that can…
-- [High] This problem wasn't introduced by this patch, but
-  sctp_ulpq_abort_pd() queues the SCTP_PARTIAL_DELIVERY_ABORTED event on…
-- [Medium] This problem wasn't introduced by this patch, but
-  sctp_sock_migrate() ignores the return value of sctp_clear_pd(oldsk,…
-- [Medium] This problem wasn't introduced by this patch, but enabling
-  SCTP_FRAGMENT_INTERLEAVE while another association is in partial…
-- [Low] This problem wasn't introduced by this patch, but the comment
-  block above sctp_clear_pd() does not match the function.
+- [Medium] The 1.5x SRTT check in test_rtt_abandon()
+  (tools/testing/selftests/net/sctp_ifwdtsn.c) can fail on a correct…
+- [Low] In main() of tools/testing/selftests/net/sctp_ifwdtsn.c, the
+  patch widens the SCTP_DELAYED_SACK block to `if (t->unsent_tail ||…
+- [Low] selftests: net: sctp: test_rtt_abandon() stalls 7s polling
+  immutable counter
 
 --
 
-sctp: deliver the lobby first when partial delivery ends
+selftests: net: sctp: test RTT measurement after the timed chunk is abandoned
 
-This commit moves an association's messages out of the partial delivery lobby
-before sctp_ulpq_clear_pd() drains the reassembly queue, so that drained
-messages no longer overtake earlier SSNs when fragment interleave is on. It
-also makes sctp_clear_pd() report messages moved out of the lobby while other
-associations are still in partial delivery, so that sctp_ulpq_abort_pd() wakes
-the reader.
+This commit adds four rtt_abandon cases to the sctp_ifwdtsn selftest, in which
+PR-SCTP abandons the chunk the client is timing for RTT. The link delay is
+then raised from 50 ms to 150 ms each way, and after eight pings the smoothed
+RTT must be at least 1.5 times its old value. The cases cover expiry found by
+a SACK (I-DATA and DATA), expiry found by T3-rtx, and priority pruning.
 
-> Move the association's messages out of the lobby first: they all arrived
-> before what the drain delivers.  sp->pd_mode stays set for the drain as
+> diff --git a/tools/testing/selftests/net/sctp_ifwdtsn.c b/tools/testing/selftests/net/sctp_ifwdtsn.c
+> index bb9a01d8fc1f7..a14ae13ea6999 100644
+> --- a/tools/testing/selftests/net/sctp_ifwdtsn.c
+> +++ b/tools/testing/selftests/net/sctp_ifwdtsn.c
 
-[Severity: Low]
-Is the statement that "they all arrived before what the drain delivers"
-accurate?
+[ ... ]
 
-During partial delivery, sctp_ulpq_reasm() in net/sctp/ulpqueue.c only calls
-sctp_ulpq_retrieve_partial(), so another fragmented message that completes
-stays in ulpq->reasm.
+> @@ -748,6 +768,79 @@ static bool set_delay(const char *netns, const char *delay)
 
-An unfragmented message on a different stream, an unordered message or a
-notification can arrive after that and be placed on sp->pd_lobby by
-sctp_ulpq_tail_event(). sctp_ulpq_clear_pd() then delivers that later arrival
-first.
+[ ... ]
 
-The change still looks right for ordered data, but for a different reason: a
-message only reaches pd_lobby after sctp_ulpq_order() has accepted it, so a
-drained ordered message on the same stream always has a later SSN.
-
-Could the changelog use that argument instead, and mention that with fragment
-interleave on, the relative order across streams, of unordered data and of
-notifications can change?
-
-> diff --git a/net/sctp/ulpqueue.c b/net/sctp/ulpqueue.c
-> index 04c2c56fcd981..968d73725cce9 100644
-> --- a/net/sctp/ulpqueue.c
-> +++ b/net/sctp/ulpqueue.c
-> @@ -118,6 +118,28 @@ int sctp_ulpq_tail_data(struct sctp_ulpq *ulpq, struct sctp_chunk *chunk,
->  	return event_eor;
->  }
->  
-> +/* Move @asoc's messages from the partial delivery lobby to the receive
-> + * queue.  Returns whether there were any.
-> + */
-> +static int sctp_pd_lobby_flush(struct sock *sk,
-> +			       struct sctp_association *asoc)
+> +static int test_rtt_abandon(int cfd, const char *netns,
+> +			    const unsigned char *small)
 > +{
 
 [ ... ]
 
-> +	sctp_skb_for_each(skb, &sp->pd_lobby, tmp) {
-> +		event = sctp_skb2event(skb);
-> +		if (event->asoc == asoc) {
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but can turning on
-SCTP_FRAGMENT_INTERLEAVE while another association is in partial delivery
-misorder an ordered stream?
-
-sctp_setsockopt_fragment_interleave() in net/sctp/socket.c changes the policy
-without handling messages already in the lobby:
-
-	sctp_sk(sk)->frag_interleave = !!*val;
-
-On a one-to-many socket that starts with interleave off:
-
-association A enters partial delivery
-association B's complete SSN 0 is queued on sp->pd_lobby
-setsockopt() turns interleave on
-association B's SSN 1 goes straight to sk_receive_queue
-association A's partial delivery ends
-  sctp_pd_lobby_flush() moves only A's messages
-  sctp_clear_pd() splices B's SSN 0 behind B's SSN 1
-
-> +			__skb_unlink(skb, &sp->pd_lobby);
-> +			__skb_queue_tail(&sk->sk_receive_queue, skb);
-> +			ret = 1;
+> +	srtt = client_srtt(cfd);
+> +	if (!set_delay(netns, RTT_DELAY))
+> +		return KSFT_FAIL;
+> +	for (i = 0; i < RTT_PINGS; i++) {
+> +		send_msg(cfd, 0, false, MARKER, sizeof(MARKER), 0);
+> +		if (!wait_acked(cfd)) {
+> +			printf("client: data not acked\n");
+> +			return KSFT_FAIL;
 > +		}
 > +	}
-> +	return ret;
+> +	/* spinfo_srtt is in jiffies, so compare it with itself: the new
+> +	 * round trip is three times the old, and the pings take the SRTT
+> +	 * to about twice its old value, as little as exactly twice at
+> +	 * HZ=100 after rounding, so check for 1.5 times.
+> +	 */
+> +	new_srtt = client_srtt(cfd);
+> +	printf("srtt %d before the delay change, %d after\n", srtt, new_srtt);
+> +	if (new_srtt <= srtt || 2 * new_srtt < 3 * srtt) {
+
+[Severity: Medium]
+Can this check in test_rtt_abandon() fail on a correct kernel if the single
+warmup is delayed?
+
+In rtt_abandon, rtt_abandon_data and rtt_abandon_t3, the baseline srtt comes
+from one RTT sample, the WARMUP message sent in main(). The first sample sets
+the SRTT directly:
+
+net/sctp/transport.c:sctp_transport_update_rto() {
+    ...
+	} else {
+    ...
+		tp->srtt = rtt;
+		tp->rttvar = rtt >> 1;
+	}
+    ...
+}
+
+The test doesn't check that this value is close to the configured 100 ms
+round trip.
+
+Each later ping only moves the average by 1/8:
+
+			tp->srtt = tp->srtt - (tp->srtt >> rto_alpha)
+				+ (rtt >> rto_alpha);
+
+An inflated baseline therefore raises the 1.5x threshold faster than eight
+pings can raise the average.
+
+For example, at HZ=1000 with pings of 310 jiffies, a warmup of 200 jiffies
+gives:
+
+    213, 225, 235, 244, 252, 259, 265, 270
+
+Then 2 * 270 < 3 * 200, and the test reports "client did not measure the new
+RTT" although every ping was measured. A warmup that is only about 75 ms late
+is enough to trigger this, and with an RTO.Min of 1000 ms it isn't
+retransmitted, so nothing else flags it.
+
+Would it make sense to send several warmups, compare against the known link
+delay, or retry when the baseline is too high?
+
+> +		printf("client did not measure the new RTT\n");
+> +		return KSFT_FAIL;
+> +	}
+> +	return KSFT_PASS;
 > +}
-> +
->  /* Add a new event for propagation to the ULP.  */
->  /* Clear the partial delivery mode for this socket.   Note: This
->   * assumes that no association is currently in partial delivery mode.
-
-[Severity: Low]
-This is a pre-existing issue, but could the comment above sctp_clear_pd() in
-net/sctp/ulpqueue.c be corrected while this function is being changed?
-
-The first line, "Add a new event for propagation to the ULP.", describes
-sctp_ulpq_tail_event().
-
-The note says no association is in partial delivery mode, while the else
-branch rewritten below handles the case where sp->pd_mode is still nonzero.
-
-The return value now reports moved messages in both branches, but neither
-this comment nor the one in include/net/sctp/ulpqueue.h documents it.
-
-> @@ -141,19 +163,8 @@ int sctp_clear_pd(struct sock *sk, struct sctp_association *asoc)
->  		 * associations that is exiting PD (all of its notifications
->  		 * are posted here).
->  		 */
 
 [ ... ]
 
-> +		if (asoc)
-> +			return sctp_pd_lobby_flush(sk, asoc);
+> @@ -801,7 +894,7 @@ int main(int argc, char **argv)
+>  		       sizeof(t->pd_point), "SCTP_PARTIAL_DELIVERY_POINT");
+>  		subscribe(lfd, SCTP_PARTIAL_DELIVERY_EVENT);
 >  	}
->  
->  	return 0;
+> -	if (t->unsent_tail) {
+> +	if (t->unsent_tail || t->rtt_abandon) {
+>  		/* One SACK for the first flight, so that none of it is still
+>  		 * in flight when the message is abandoned.
+>  		 */
 
-[Severity: Medium]
-This problem wasn't introduced by this patch, but should sctp_sock_migrate()
-in net/sctp/socket.c also use the return value of sctp_clear_pd()?
+[Severity: Low]
+This isn't a runtime bug, but should this comment in main() be extended now
+that the SCTP_DELAYED_SACK block also covers t->rtt_abandon?
 
-	if (assoc->ulpq.pd_mode)
-		sctp_clear_pd(oldsk, NULL);
+For rtt_abandon_t3 and rtt_abandon_prio the comment says the opposite of what
+happens. nft drops the whole message, and the timed chunk has to be unacked
+and still in flight when T3-rtx or pruning abandons it. test_rtt_abandon()
+says as much for the T3 case:
 
-If the association being peeled off was the last one in partial delivery,
-sctp_clear_pd() splices other associations' messages from the old socket's
-pd_lobby onto oldsk->sk_receive_queue and returns 1. The return value is
-dropped, and nothing on this path calls oldsk->sk_data_ready().
+	case RTT_T3:	/* nft drops it, so no SACK comes before T3-rtx */
 
-With fragment interleave off, can a thread already sleeping in
-sctp_wait_for_packet(), or waiting in poll or epoll on the old socket, miss
-the wakeup for those messages?
+The comment also doesn't mention what the option does for the RTT tests,
+where the 10 ms SACK delay keeps the RTT samples of the single-chunk pings
+close to the link round trip.
 
-> @@ -171,9 +182,18 @@ static void sctp_ulpq_set_pd(struct sctp_ulpq *ulpq)
->  /* Clear the pd_mode and restart any pending messages waiting for delivery. */
->  static int sctp_ulpq_clear_pd(struct sctp_ulpq *ulpq)
->  {
-> +	struct sctp_association *asoc = ulpq->asoc;
-> +	struct sock *sk = asoc->base.sk;
-> +	int ret;
-> +
->  	ulpq->pd_mode = 0;
-> +
-> +	/* The lobby is already ordered and goes ahead of what the drain
-> +	 * delivers, which with fragment interleave on bypasses it.
-> +	 */
-> +	ret = sctp_pd_lobby_flush(sk, asoc);
+[ ... ]
 
-[Severity: Medium]
-With only this patch applied, can a drained message still overtake the lobby
-on its own stream through sctp_ulpq_renege()?
-
-That function in net/sctp/ulpqueue.c drains the reassembly queue without
-checking ulpq->pd_mode:
-
-	else if (retval == 1)
-		sctp_ulpq_reasm_drain(ulpq);
-
-Suppose partial delivery of message Q started above a TSN gap, a different
-fragmented message M is complete in ulpq->reasm, and an earlier SSN of M's
-stream is waiting in sp->pd_lobby.
-
-If the receive queue is empty and an unfragmented chunk at ctsn+1 arrives
-under receive window or memory pressure, sctp_eat_data() selects
-SCTP_CMD_RENEGE:
-
-sctp_ulpq_renege()
-  sctp_ulpq_tail_data() returns 1
-  sctp_ulpq_reasm_drain()
-    sctp_ulpq_tail_event() for M
-      clear_pd = event->msg_flags & MSG_EOR;
-      M is spliced onto sk_receive_queue
-      sctp_ulpq_clear_pd()
-        sctp_pd_lobby_flush()
-
-The flush runs after M is already on the receive queue, so the earlier SSN is
-delivered after M. Partial delivery of the unfinished Q is also cleared,
-which strands Q's remaining fragments.
-
-This appears to be resolved later in the series by "sctp: only start partial
-delivery when the message can finish" and "sctp: only abort the partial
-delivery a FORWARD TSN skips", so it is not a problem in the final tree.
-
-Would it make sense to order the patches so that this one doesn't depend on
-the later ones, or to note the dependency for stable?
-
->  	sctp_ulpq_reasm_drain(ulpq);
-
-[Severity: High]
-This is a pre-existing issue, but can this drain start a new partial delivery
-that never finishes when the association has failed?
-
-sctp_cmd_assoc_failed() in net/sctp/sm_sideeffect.c calls abort_pd() while the
-reassembly queue is still populated. With fragment interleave on, and an
-incomplete message that has reached pd_point at the head of ulpq->reasm:
-
-sctp_cmd_assoc_failed()
-  sctp_ulpq_abort_pd()
-    sctp_ulpq_clear_pd()
-      ulpq->pd_mode = 0;
-      sctp_ulpq_reasm_drain()
-        sctp_ulpq_retrieve_reassembled()
-          sctp_ulpq_set_pd()         sp->pd_mode 1 -> 2
-      sctp_clear_pd()                sp->pd_mode 2 -> 1
-
-ulpq->pd_mode is set again at this point, so sctp_ulpq_tail_event() puts the
-SCTP_COMM_LOST notification on sp->pd_lobby with no wakeup. The association
-is then freed without adjusting sp->pd_mode.
-
-Does the stranded notification then keep its association reference and its
-receive buffer charge until the socket is closed?
-
-The later patch "sctp: only start partial delivery when the message can
-finish" closes the case caused by a TSN gap. The problem still looks reachable
-at the end of the series if the peer sends a first fragment of at least
-pd_point bytes on one stream, another one on a second stream, and then an
-ABORT.
-
-Could the abort path flush the reassembly queue or skip the drain when the
-association has failed? The I-DATA path already calls sctp_ulpq_flush() in
-sctp_intl_abort_pd().
-
-> -	return sctp_clear_pd(ulpq->asoc->base.sk, ulpq->asoc);
-> +	return sctp_clear_pd(sk, asoc) | ret;
+> @@ -748,6 +768,79 @@ static bool set_delay(const char *netns, const char *delay)
+>  	return false;
 >  }
+>  
+> +/* The client's smoothed RTT to the server, in jiffies. */
+> +static int client_srtt(int fd)
+> +{
+> +	struct sctp_paddrinfo pi = {};
+> +	socklen_t len = sizeof(pi);
+> +	struct sockaddr_in *sin = (struct sockaddr_in *)&pi.spinfo_address;
+> +
+> +	sin->sin_family = AF_INET;
+> +	sin->sin_port = htons(SRV_PORT);
+> +	inet_pton(AF_INET, SRV_ADDR, &sin->sin_addr);
+> +	if (getsockopt(fd, SOL_SCTP, SCTP_GET_PEER_ADDR_INFO, &pi, &len) < 0)
+> +		die("SCTP_GET_PEER_ADDR_INFO");
+> +	return pi.spinfo_srtt;
+> +}
+> +
+> +/* After the chunk being timed is abandoned, the client has to time later
+> + * chunks and pick up the higher RTT.
+> + */
+> +static int test_rtt_abandon(int cfd, const char *netns,
+> +			    const unsigned char *small)
+> +{
+> +	int i, srtt, new_srtt, policy = SCTP_PR_SCTP_TTL;
+> +
+> +	switch (t->rtt_abandon) {
+> +	case RTT_SACK:	/* acked only after the lifetime runs out */
+> +	case RTT_T3:	/* nft drops it, so no SACK comes before T3-rtx */
+> +		send_msg(cfd, 1, false, small, 3 * MAXSEG, SCTP_PR_SCTP_TTL);
+> +		break;
+> +	case RTT_PRIO:
+> +		/* nft drops the first, and the second doesn't fit in the
+> +		 * send buffer with it.
+> +		 */
+> +		policy = SCTP_PR_SCTP_PRIO;
+> +		send_msg(cfd, 1, false, small, RTT_PRIO_LEN, policy);
+> +		send_msg(cfd, 0, false, small, RTT_PRIO_LEN, policy);
+> +		break;
+> +	}
+> +	if (!wait_abandoned_policy(cfd, 1, policy, true) ||
+> +	    !wait_acked(cfd)) {
+> +		printf("client: message was not abandoned\n");
+> +		return KSFT_FAIL;
+> +	}
+> +	/* Only a chunk that was sent can have been timed.  A message with
+> +	 * a lifetime can expire first; the prioritized one can't.
+> +	 */
+> +	if (!wait_abandoned_policy(cfd, 1, policy, false)) {
+> +		printf("client: message was abandoned before it was sent\n");
+> +		return t->rtt_abandon == RTT_PRIO ? KSFT_FAIL : KSFT_SKIP;
+> +	}
+> +	srtt = client_srtt(cfd);
+> +	if (!set_delay(netns, RTT_DELAY))
+> +		return KSFT_FAIL;
+> +	for (i = 0; i < RTT_PINGS; i++) {
+> +		send_msg(cfd, 0, false, MARKER, sizeof(MARKER), 0);
+> +		if (!wait_acked(cfd)) {
+> +			printf("client: data not acked\n");
+> +			return KSFT_FAIL;
+> +		}
+> +	}
+> +	/* spinfo_srtt is in jiffies, so compare it with itself: the new
+> +	 * round trip is three times the old, and the pings take the SRTT
+> +	 * to about twice its old value, as little as exactly twice at
+> +	 * HZ=100 after rounding, so check for 1.5 times.
+> +	 */
+> +	new_srtt = client_srtt(cfd);
+> +	printf("srtt %d before the delay change, %d after\n", srtt, new_srtt);
+> +	if (new_srtt <= srtt || 2 * new_srtt < 3 * srtt) {
+> +		printf("client did not measure the new RTT\n");
+> +		return KSFT_FAIL;
+> +	}
+> +	return KSFT_PASS;
+> +}
+> +
+>  static int client_socket(const char *netns)
+>  {
+>  	int self, other, fd;
 
-[Severity: High]
-This isn't a bug introduced by this patch, but does sctp_ulpq_abort_pd(), the
-caller that uses this return value, leak the association and socket when it
-runs after sctp_close() has purged the receive queue?
+[Severity: Low]
+This isn't a correctness bug, but does the second
+wait_abandoned_policy() call in test_rtt_abandon() need to poll?
 
-sctp_ulpq_abort_pd() in net/sctp/ulpqueue.c queues the
-SCTP_PARTIAL_DELIVERY_ABORTED event without checking sk->sk_shutdown:
+By this point wait_abandoned_policy(cfd, 1, policy, true) has seen the
+message abandoned and wait_acked() has seen nothing left unacked, so
+sprstat_abandoned_sent is already final. For the TTL cases,
+sctp_chunk_abandoned() counts the message once, as either sent or
+unsent, and then sets chunk->msg->abandoned. For RTT_PRIO, the pruning
+is done synchronously from the second send_msg().
 
-	if (ev)
-		__skb_queue_tail(&sk->sk_receive_queue, sctp_event2skb(ev));
+If the message expired before any of it was sent,
+sprstat_abandoned_sent is 0 and stays 0. wait_abandoned_policy() then
+calls getsockopt(SCTP_PR_ASSOC_STATUS) every 10 ms until deadline()
+expires:
 
-If the association is in partial delivery, SCTP_PARTIAL_DELIVERY_EVENT is
-subscribed, and the socket is closed with unread data, a non-empty reassembly
-queue or a zero linger timeout:
+	return now_ms() + TIMEOUT_MS + 2 * t->rto;
 
-sctp_close()
-  sk->sk_shutdown = SHUTDOWN_MASK;
-  sctp_queue_purge_ulpevents(&sk->sk_receive_queue);
-  sctp_queue_purge_ulpevents(&sctp_sk(sk)->pd_lobby);
-  sctp_primitive_ABORT()
-    sctp_cmd_assoc_failed()
-      sctp_ulpq_abort_pd()
-        __skb_queue_tail(&sk->sk_receive_queue, ...)
+With TIMEOUT_MS at 5000 and RTT_RTO at 1000, that is a 7 second stall
+before the test returns KSFT_SKIP, or KSFT_FAIL for RTT_PRIO. The skip
+path is most likely to be taken on a slow or loaded CI runner, and up to
+three of the four new cases can hit it in one run.
 
-The event holds an association reference that only sctp_ulpevent_free()
-drops, and nothing purges the ulpevents on this queue again. The skb
-destructor, sctp_sock_rfree(), only undoes the memory accounting.
-
-sctp_association_destroy() is then never reached, so its endpoint and socket
-references are not dropped either. An ABORT from the peer after close()
-reaches the same code.
-
-sctp_intl_stream_abort_pd() in net/sctp/stream_interleave.c has the same
-unconditional enqueue for I-DATA associations.
-
-Could both skip creating the event when the socket is shut down, or apply the
-same shutdown check as sctp_ulpq_tail_event()?
+The result is still right, only late. Could this be a single read of
+sprstat_abandoned_sent instead, along the lines of the existing
+abandoned_unsent() helper?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261226231437.304988-1-austin.linux%40gmail.com
