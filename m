@@ -1,79 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798601211;
-	b=kA6tV4eVYr6N2jt4pcNrmxPW60sJwEmPZuw6+2KLqPuYk9mVFAxgOk+mG+DmLJn0uJlq
-	 yMsMD2azcaVVlN3USpTK+eqy+jR91twxKvf1AWIzcxCE7iHakDmWZt3tpVXaxUrq7rJ1f
-	 mubraLvOBn4dWO7xnbdAwOTNpmkaoAQcieygurHjP7zpCf1hfz1CnlzsWErVzYucPr11k
-	 ClmzbZ15re9yzskGhtZpwTzWpMRBYs0ZHjsLRzE1B3MuWm96DM98eJWcWyeVDnageeLsZ
-	 G6Bve9zwbfxa6whdY5m0/m1HhUaghYkEUXMhwqocUixMpfK/e6IWzpLk3JKjU75kA/Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798601211;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=x76LlmnRmhqYmafPY/9lwD1suEoi/Jz01XR5d54oKHk=;
-	b=KCsBszTm9zMi7xX9dWn1H93zM7RAi66i360tsNURzuasZOfkSQl++P/G5rYlrGgoVmQz
-	 B4R6RDA6nOKd5SG5RhaLFW95oHMuEjf9fK8lXx1AEbxFzXnZkVKia8uGQyjS0saUEfUt2
-	 x2XWabBQxT3vDJSUflqj4ZDBoiLtth4xuqzglqcu9qn/rFQFS+aMiVL5Q48ydVnduS4gR
-	 u5x3Gbp8IO4JqomSMNiJotcqNn/yEPpb37i7bIqsGZJQvSESD8UkgfHYlIhOsQEts9key
-	 0FeFmiQsKoc0TXpaWAdVktfRtY4V2gpQfSXnWNGDRV6V3wrI8CNI1NCUIKePBQ/3Ttg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RFPJWpqE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798601244;
+	b=s8GGc+Y3H9e8jYVKf7VmlgS42VwOpgZm8JK9+0QV3d53YKYmjS3jL8orFvTWxqZkacZU
+	 +Jtd5KAWuIR/MX5iEwvccMa5lME0fl2rUfvlenmmQEwv/VBzFPfThOU0oRK/BnJTj6w6y
+	 Jd8IuIP+WftQzi9wZi3Q/ic14OLxsHHHwcooTlCyCOGwOVCafog7ziB0jXCly0FGz/5D0
+	 p8K1ETPWFIKmdzZNhrZBgUvg40K+aSfOiXXbvP+nnGkOgj02m+XY9hXa2Ub+FJNuSMnUf
+	 hzxC7r3EwbX3VDSrQ4hxgI74zsyOnl3tFNlKG0OGjzwTHl7u0WtOKzKPuZGWa5O8kfw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798601244;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=PfPVYQp3JyAzkrMXxhhNMMQzjVvtv3xNNg/uvsJBJHc=;
+	b=yEVcwOK6Pw5uTPQ7cXRQYNTKlMH76Zu/pmBK+dz/qsTL/VIa4paIuj+e6+5piel5AbRx
+	 969/F1szrOtM7dT+ujDmKmhgWBv1SqcYYp08DECqzw1Z0rU1SL4ilmvEL9Yj4Ivqh+MHv
+	 AyuNho76mzn/ObAUyXVxtu7457JpYUPePVZ9XfvwrYR0rVxHEqVg4HK715orVtTGsBD4V
+	 keer5fSeHVL8WE9o4XNX3MA9eQQCksJ6sTr40BlxtISdYe0VHdCjjODS8nOnZCnsUGgO8
+	 nYStr/fUXNklwy9Tps+wtTNRyfRe2IE88cw4pieNbHInaFWYXGfDkFi/INi29m5/jWQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EHVUyvYu;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 760B7606A335;
-	Wed, 30 Dec 2026 03:26:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A31B606A31F;
+	Wed, 30 Dec 2026 03:27:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RFPJWpqE
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798601210;
-	b=a4wbRG9YBzFw/i+84RQgnoPWIGBEqUrJVXgFobkPyjcBzN/R0f4S0vPAzBFr3NWhkakM
-	 fd+WOCdJ97UrIGWKMDxqibtZwxfy4GjQuAu01imU8K5GwHQPhCp9FGB4SChV0BL2vflIa
-	 sKM6qr1vRQNN0GlrLqAtTt/H4Lh1TNmvt/9Mx2gF39mguTjEJ+T8Ps8BO0jA/goQJm7Xw
-	 8PPusLkqqRTIyz1Wrp3rpMJ2i43i0ioW0VIvB32rIcPLRD/ifhOP6sCLWaUOHSZYomUJr
-	 tdiq61LGDlF1hl1suWETeLn4Bib58T4MyPi2g8SyVYC6Xl91Lc3DH6rkbkUhicjVzaQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798601210;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=x76LlmnRmhqYmafPY/9lwD1suEoi/Jz01XR5d54oKHk=;
-	b=RvLdq4yl98CpN/wxVmoUUWKxS3B2f2Epb5ERX21AxKoBBdmWG88RGM9cBBs4UZC9ZP3j
-	 UjNnQJqupb7tatEr/nKY5B/1jzzkb2u4tI0cXv2VEkqpyoVzSMnFkMV516zUTptdh11hU
-	 gIGGe3L+Gy4u0OnQzMA3nVR1uSpAGva/304P/6mwJYa/Em3B1kFIvFBUEiEoqJ68QPtrA
-	 N3mBaoOLUON79SISdazXqdhrZoXvnAk1jpAaKrJrhfYVM6LgQIY717XGygyYyYsSl0bTl
-	 7xqcoLKegpP/qL09ptMpBFmJnJup1wOmrQEdpuJTr17DhQ9pzis7EVA64KFTzc5m79w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1914A1F000D9;
-	Wed, 30 Dec 2026 03:26:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EHVUyvYu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CFD01F000D9;
+	Wed, 30 Dec 2026 03:27:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798601210;
-	bh=x76LlmnRmhqYmafPY/9lwD1suEoi/Jz01XR5d54oKHk=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=RFPJWpqE2WIibJrQiffaFI9N2hvIqhcBDmiwVqTKLJO6hfsoaMkFFEPmgxX4huDS6
-	 v9vofWwZi689w18+y11aPe+ytnmr55T3tkSwJiyiZm/hk9fGZHLU+9D8YIIXLzMskD
-	 qsgRR9E/Y9PLpKJNGGqPiVlM9AebhWki1FfZjk/kE9+9U2UMb1QTG05DYIsmmdJVox
-	 Kj3/iAZRbDQEw4wF/x3PAdrBokz2Nahhs5q0jBvLcOabJz3sdjMeF3qDuoQH4WLNyz
-	 5NGf+YzyseJDrqb/Z6Z4uOUcNV9+d1U+BLOrEBCzBrFpelQD8zG35y636hArKzqCNA
-	 gI0hjoXPIAlSg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6CD14589A1;
-	Wed, 30 Dec 2026 03:26:49 +0000 (UTC)
-From: Harpreet Saini via B4 Relay <devnull+sainiharpreet29.yahoo.com@kernel.org>
-Subject: [PATCH v7 0/2] input: misc: Add PixArt PAJ7620 gesture sensor
-Date: Tue, 29 Dec 2026 22:26:36 -0500
-Message-Id: <20261229-paj7620-v7-0-346b8d6e3b83@yahoo.com>
+	s=k20260515; t=1798601244;
+	bh=PfPVYQp3JyAzkrMXxhhNMMQzjVvtv3xNNg/uvsJBJHc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=EHVUyvYuKXozTd8c8dIWZ3GVCEsUR37LtwE8WwlNZIE97H+nKPnnXLsDnYQ2dsH/J
+	 5wPr4q08Fx1i/eRPoKNZC+Hsa4jO3vJmW1LAqn1auQVT7LYyWiX7oLiqh0Pw3JStrz
+	 wipyBGH/QVWSTKVdTiuP/Jd4uwpqWwWKCSNcZlC7fmcGMwSpcnVFcu2NBE9jpKMIRS
+	 cZI/2j+aW10zMMc8MBipJa/XnTGPFcsrXZLBXM8om/yYa0+/XKB0S+GB9fuAuPIAuW
+	 uWhon6BDQ+deJdD/VyoxF5xf+3lOI4s3qDNqaU3AlM4O462TTnJeKgeOMxxWf3hSZN
+	 nrUyfUyuF3oLQ==
+Subject: Re: [PATCH net] ovpn: disallow TCP ULP stacking on ovpn sockets
+From: netdev-bot+sashiko@kernel.org
+To: luob87709@gmail.com
+Cc: antonio@openvpn.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, ncardwell@google.com,
+ ralf@mandelbit.com, sd@queasysnail.net, kuniyu@google.com, horms@kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Wed, 30 Dec 2026 03:27:23 +0000
+Message-ID: <179860124301.2435140.11007307029067656172@kernel.org>
+In-Reply-To: <179828446712.377.14245712116673847307.ovpn-tcp-ulp-v1@b4>
+References: <179828446712.377.14245712116673847307.ovpn-tcp-ulp-v1@b4>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,108 +63,376 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAOx5NGsC/2WNQQ6CMBBFr0JmbU2tZaquvIdhQctgh0RKWmwkh
- LsLuHT5kvffnyFRZEpwK2aIlDlx6FcwhwKcr/snCW5WBiUVnpQyYqg7g0oK2V5t2aCVWl9gtYd
- ILX/20qP6cXrbjty4zTfDcxpDnParjJv3X80opCgVOavRndHq+1T7EI4uvKBaluULzJUGjbAAA
- AA=
-X-Change-ID: 20261227-paj7620-0f9b5d6b0448
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Harpreet Saini <sainiharpreet29@yahoo.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798601209; l=3403;
- i=sainiharpreet29@yahoo.com; s=20260427; h=from:subject:message-id;
- bh=7MOeJy+iow8RY6U1Hdnw4+tKG/cSrjTWJCUDQVTf5TA=;
- b=UWXGbtd1I8adiZjujNftsOKYqVq4c2mBIlH+I8yyJHW8muP+JmVno75WEImZ0SURVvWXWPQHo
- hUPNtd65nMcBom5NuJ2UKbMPpm/IX+ft/Q8CILRjGq2cPjQu/7RCaZ5
-X-Developer-Key: i=sainiharpreet29@yahoo.com; a=ed25519;
- pk=xht+vKyGRLShWSTBYoH2qBaDzKUL90zr77TVwj1ra9s=
-X-Endpoint-Received: by B4 Relay for sainiharpreet29@yahoo.com/20260427
- with auth_id=754
-X-Original-From: Harpreet Saini <sainiharpreet29@yahoo.com>
-Reply-To: sainiharpreet29@yahoo.com
 
-This series adds support for the PixArt PAJ7620 hand gesture sensor.
-The sensor is connected via I2C and supports 9 different gestures. 
-The first patch adds the DT bindings, and the second patch adds the 
-driver itself.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Changes in v7:
-  - Listed the 9 gesture items explicitly under linux,keycodes in
-    pixart,paj7620.yaml per Krzysztof Kozlowski's review (dropped his
-    Reviewed-by tag due to the binding update).
-  - Protected register bank selection with mutex across IRQ and PM paths.
-  - Requested IRQ with IRQF_NO_AUTOEN, validated client->irq in probe,
-    and registered the input device last.
-  - Switched PM ops to DEFINE_RUNTIME_DEV_PM_OPS() with pm_ptr().
-  - Cleared stale latched gesture flags during initialization and
-    checked for malformed linux,keycodes properties.
+Critical: 0 (1) · High: 1 (1) · Medium: 0 (3) · Low: 2 (1)
 
-Changes in v6:
-  - Rebased onto current tree (no functional changes since v5).
-  - Resending as v5 went unreviewed.
-  - Link to v6: https://lore.kernel.org/all/20261227-paj7620-v6-0-d1b08137fcf7@yahoo.com/
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Changes in v5:
-  - Added this missing cover letter.
-  - Linked to previous v4 discussion.
-  - No functional changes since v4.
-  - Link to v5: https://lore.kernel.org/all/20260427-paj7620-v5-v5-0-6f9bbe7b4ce3@yahoo.com/
+- [High] The new ovpn_tcp_setsockopt() makes every non-SOL_SOCKET
+  setsockopt() on an attached TCP socket run through ovpn module text…
+- [Low] The commit message describes only a per-socket failure (leaked
+  TLS context and a sk_forward_alloc WARN on the ovpn socket).
+- [Low] The commit message names kTLS and espintcp as the affected ULPs
+  and says the old code allowed "a ULP to be stacked onto an ovpn TCP…
 
-Changes in v4:
-  - In pixart,paj7620.yaml dt-binding file added allOf: with $ref and 
-    unevaluatedProperties
-  - No changes in other files
-  - Link to v4: https://lore.kernel.org/all/20260421041505.4548-2-sainiharpreet29@yahoo.com
+Pre-existing issues:
+- [Critical] This problem wasn't introduced by this patch, but
+  ovpn_tcp_close() can race with ovpn_tcp_socket_detach() and skip…
+- [High] This problem wasn't introduced by this patch, but
+  ovpn_tcp_socket_attach() checks and assigns sk->sk_user_data under…
+- [Medium] This problem wasn't introduced by this patch, but
+  ovpn_tcp_socket_attach() sets sk->sk_allocation = GFP_ATOMIC and…
+- [Medium] This problem wasn't introduced by this patch, but
+  ovpn_tcp_poll() can run after ovpn_tcp_socket_detach() has cleared…
+- [Medium] This problem wasn't introduced by this patch, but the lockless
+  pointer updates in ovpn attach and detach remain incomplete.
+- [Low] This problem wasn't introduced by this patch, but the comment in
+  ovpn_tcp_socket_detach() says the restored callbacks "were saved in…
 
-Changes in v3:
-  - Moved sensor power-up and paj7620_init() to input open/close callbacks
-  - Implemented dynamic keymap support via 'linux,keycodes' DT property
-  and enabled userspace adjustment via EVIOCSKEYCODE.
-  - Updated YAML bindings to include mandatory vdd, vbus, and vled
-  supplies.
-  - Added gpio-controller properties to YAML for hardware completeness.
-  - Link to v3: https://lore.kernel.org/all/20260418062241.104697-1-sainiharpreet29@yahoo.com
+--
 
-Changes in v2:
-  - Moved driver from drivers/iio/light to drivers/input/misc
-  - Updated DT bindings to include mandatory vdd, vbus, and vled supplies
-  - Added Runtime PM support with autosuspend logic
-  - Combined bindings and driver into a single series
-  - Link to v2: https://lore.kernel.org/all/20260417052527.62535-1-sainiharpreet29@yahoo.com
+ovpn: disallow TCP ULP stacking on ovpn sockets
 
-Changes in v1:
-  - Initial patch for dt-binding and driver was added to iio/light
-    subsystem.
-  - Link to v1: https://lore.kernel.org/all/20260413000308.7618-1-sainiharpreet29@yahoo.com 
+This commit prevents TCP ULPs such as kTLS or espintcp from being combined
+with ovpn on the same TCP socket. It rejects sockets that already have a ULP
+in ovpn_tcp_socket_attach(), rejects TCP_ULP in a new ovpn_tcp_setsockopt()
+wrapper, and checks sk->sk_prot->setsockopt in __tcp_set_ulp(). The sk->sk_prot
+updates in attach and detach are also converted to WRITE_ONCE().
 
-Testing:
-  - Hardware: Raspberry Pi 3
-  - Method: Verified all hand gestures using 'evtest' to confirm correct
-    input event reporting.
+> Currently ovpn_tcp_socket_attach() only checks sk->sk_user_data, which
+> ULPs leave NULL, and ovpn_tcp_build_protos() inherits tcp_setsockopt(),
+> allowing a ULP to be stacked onto an ovpn TCP socket in either order.
 
-Signed-off-by: Harpreet Saini <sainiharpreet29@yahoo.com>
----
-Harpreet Saini (2):
-      dt-bindings: input: Add PixArt PAJ7620 gesture sensor
-      input: misc: Add PixArt PAJ7620 gesture sensor driver
+[Severity: Low]
+Is "in either order" accurate for espintcp, which the commit message names
+alongside kTLS?
 
- .../devicetree/bindings/input/pixart,paj7620.yaml  |  92 ++++++
- .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
- drivers/input/misc/Kconfig                         |  12 +
- drivers/input/misc/Makefile                        |   1 +
- drivers/input/misc/paj7620.c                       | 333 +++++++++++++++++++++
- 5 files changed, 440 insertions(+)
----
-base-commit: 716b3916fdf42dc02869e209074e437d05ff2a00
-change-id: 20261227-paj7620-0f9b5d6b0448
+espintcp_init_sk() in net/xfrm/espintcp.c already rejects a socket that has
+sk_user_data set:
 
-Best regards,
---  
-Harpreet Saini <sainiharpreet29@yahoo.com>
+	if (sk->sk_user_data)
+		return -EBUSY;
 
+ovpn_tcp_socket_attach() sets sk_user_data, so attaching espintcp after ovpn
+was already refused before this patch. Only espintcp followed by ovpn was
+possible.
 
+Could the "either order" wording be limited to kTLS?
+
+> Attaching kTLS after ovpn and then deleting the peer clobbers
+> sk->sk_prot back to tcp_prot, bypassing tls_sk_proto_close() on close,
+> leaking the TLS context, and triggering WARN_ON_ONCE(sk->sk_forward_alloc)
+> in inet_sock_destruct() when an open TX record is present.
+
+[Severity: Low]
+Should the commit message also mention the effect on other kTLS sockets? The
+text above describes only a failure on the ovpn socket itself.
+
+Before this patch, setsockopt(TCP_ULP, "tls") on an attached ovpn socket
+reached tls_build_proto() in net/tls/tls_main.c with sk->sk_prot pointing at
+ovpn_tcp_prot or ovpn_tcp6_prot. That rebuilt the global tables in place:
+
+	build_protos(tls_prots[TLSV4], prot);
+
+and build_protos() starts with:
+
+	prot[TLS_BASE][TLS_BASE] = *base;
+
+Every other kTLS socket of that address family then inherited the ovpn
+callbacks that TLS does not override, such as release_cb, poll, the base
+sendmsg, and recvmsg when TLS RX is not configured. This lasted until a later
+TLS init rebuilt the table.
+
+If ovpn was unloaded in that window, the table held pointers into freed module
+text.
+
+The code change closes this path, so this is only about the described impact.
+
+> diff --git a/drivers/net/ovpn/tcp.c b/drivers/net/ovpn/tcp.c
+> index f6a64e04d9af9..8aac85a32f327 100644
+> --- a/drivers/net/ovpn/tcp.c
+> +++ b/drivers/net/ovpn/tcp.c
+> @@ -209,7 +209,7 @@ void ovpn_tcp_socket_detach(struct ovpn_socket *ovpn_sock)
+>  	/* restore CBs that were saved in ovpn_sock_set_tcp_cb() */
+
+[Severity: Low]
+This is a pre-existing issue, but the comment in ovpn_tcp_socket_detach()
+refers to ovpn_sock_set_tcp_cb(), and no function of that name exists in the
+tree.
+
+The callbacks, including the sk_prot restored below, are saved in
+ovpn_tcp_socket_attach(). Could the comment name that function instead?
+
+>  	sk->sk_data_ready = peer->tcp.sk_cb.sk_data_ready;
+>  	sk->sk_write_space = peer->tcp.sk_cb.sk_write_space;
+> -	sk->sk_prot = peer->tcp.sk_cb.prot;
+> +	WRITE_ONCE(sk->sk_prot, peer->tcp.sk_cb.prot);
+
+[Severity: Critical]
+This isn't a bug introduced by this patch, but can ovpn_tcp_close() in
+drivers/net/ovpn/tcp.c skip closing the TCP socket when it races with
+ovpn_tcp_socket_detach()?
+
+inet_release() in net/ipv4/af_inet.c loads the close callback without the
+socket lock, then drops its pointer to the sk:
+
+	sk->sk_prot->close(sk, timeout);
+	sock->sk = NULL;
+
+Can this sequence occur?
+
+CPU0                                  CPU1
+inet_release()
+  loads sk->sk_prot->close
+  (ovpn_tcp_close)
+                                      ovpn_socket_release()
+                                        lock_sock()
+                                        ovpn_tcp_socket_detach()
+                                          restores sk->sk_prot
+                                          clears sk_user_data
+  ovpn_tcp_close()
+    reads sk_user_data == NULL
+    returns early
+  sock->sk = NULL
+
+The early return in ovpn_tcp_close() is:
+
+	if (!sock) {
+		rcu_read_unlock();
+		return;
+	}
+
+In that case the underlying tcp_close() and sock_orphan() never run, and the
+close is not retried. The sk is leaked with the connection still up, while
+sk->sk_socket and sk->sk_wq point into a struct socket that is about to be
+freed.
+
+The next data segment from the remote peer would then run
+sock_def_readable(), which dereferences the freed sk_wq:
+
+	wq = rcu_dereference(sk->sk_wq);
+	if (skwq_has_sleeper(wq))
+
+The synchronize_rcu() in ovpn_socket_release() doesn't appear to help, since
+CPU0 loaded the pointer outside any RCU section. WRITE_ONCE() doesn't
+serialize against a caller that already loaded the old proto either.
+
+ovpn_peer_remove() calls ovpn_nl_peer_del_notify() before the socket is
+released, so a daemon that closes the fd on that notification would run
+concurrently with detach.
+
+Could the !sock path fall back to the restored or base prot->close()?
+
+>  
+>  	/* tcp_close() may race this function and could set
+>  	 * sk->sk_socket to NULL. It does so by invoking
+> @@ -554,8 +554,8 @@ int ovpn_tcp_socket_attach(struct ovpn_socket *ovpn_sock,
+>  	};
+>  	int ret;
+>  
+> -	/* make sure no pre-existing encapsulation handler exists */
+> -	if (ovpn_sock->sk->sk_user_data)
+> +	/* make sure no pre-existing encapsulation handler or ULP exists */
+> +	if (ovpn_sock->sk->sk_user_data || inet_csk_has_ulp(ovpn_sock->sk))
+>  		return -EBUSY;
+>  	rcu_assign_sk_user_data(ovpn_sock->sk, ovpn_sock);
+
+[Severity: High]
+This is a pre-existing issue, but is lock_sock() enough to protect the check
+and assignment of sk_user_data in ovpn_tcp_socket_attach()? The field is
+documented as write-protected by sk_callback_lock.
+
+sock_map_update_elem() in net/core/sock_map.c, the BPF program path, takes
+only bh_lock_sock() and doesn't check sock_owned_by_user(). It can therefore
+run while another task holds lock_sock():
+
+CPU0                                  CPU1
+ovpn_tcp_socket_attach()
+  sk_user_data is NULL
+                                      sock_map_update_elem()
+                                        bh_lock_sock()
+                                        sock_map_update_common()
+                                          sock_map_link()
+                                            sk_psock_init()
+                                              sk_user_data is NULL
+                                              installs psock
+  rcu_assign_sk_user_data(ovpn_sock)
+                                          psock = sk_psock(sk)
+                                            returns NULL
+                                          sock_map_add_link()
+                                            dereferences psock
+
+The re-read in sock_map_update_common() only warns before continuing:
+
+	psock = sk_psock(sk);
+	WARN_ON_ONCE(!psock);
+
+Would this lead to a NULL pointer dereference on psock->link_lock, and also
+lose the psock and its sk reference? This path is limited to sockmap
+iterators, sk_lookup and sk_reuseport programs, so it needs BPF privileges.
+
+Could the check and assignment here, and the clear of sk_user_data in
+ovpn_tcp_socket_detach(), be done under
+write_lock_bh(&sk->sk_callback_lock)?
+
+>  
+> @@ -591,10 +591,10 @@ int ovpn_tcp_socket_attach(struct ovpn_socket *ovpn_sock,
+>  	ovpn_sock->sk->sk_write_space = ovpn_tcp_write_space;
+>  
+>  	if (ovpn_sock->sk->sk_family == AF_INET) {
+> -		ovpn_sock->sk->sk_prot = &ovpn_tcp_prot;
+> +		WRITE_ONCE(ovpn_sock->sk->sk_prot, &ovpn_tcp_prot);
+>  		ovpn_sock->sk->sk_socket->ops = &ovpn_tcp_ops;
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but should the sk_socket->ops
+stores in ovpn_tcp_socket_attach() and ovpn_tcp_socket_detach() also use
+WRITE_ONCE()?
+
+They remain plain stores, while net/socket.c reads the field without a lock,
+for example in sock_poll():
+
+	const struct proto_ops *ops = READ_ONCE(sock->ops);
+
+There is also an ordering question in ovpn_tcp_socket_attach(). sk_user_data
+is published before the strparser, user_queue and sk_cb in peer->tcp are
+initialized, and WRITE_ONCE() on sk_prot gives no release ordering for that
+state.
+
+On a weakly ordered CPU, could a recvmsg() concurrent with peer creation see
+ovpn_tcp_prot before user_queue is initialized? The memory model seems to
+allow it, although no concrete occurrence was demonstrated.
+
+>  	} else {
+> -		ovpn_sock->sk->sk_prot = &ovpn_tcp6_prot;
+> +		WRITE_ONCE(ovpn_sock->sk->sk_prot, &ovpn_tcp6_prot);
+>  		ovpn_sock->sk->sk_socket->ops = &ovpn_tcp6_ops;
+>  	}
+>  
+
+[Severity: Medium]
+This is a pre-existing issue, but are the socket allocation settings restored
+when the peer is deleted? Just after this hunk, ovpn_tcp_socket_attach() in
+drivers/net/ovpn/tcp.c overwrites both without saving the old values:
+
+	ovpn_sock->sk->sk_allocation = GFP_ATOMIC;
+	ovpn_sock->sk->sk_use_task_frag = false;
+
+ovpn_tcp_socket_detach() restores only sk_data_ready, sk_write_space, sk_prot
+and ops.
+
+If userspace keeps using the fd after the peer is deleted, the plain TCP
+socket still allocates with GFP_ATOMIC. Those allocations can't reclaim, draw
+on atomic reserves, and may fail under memory pressure.
+
+> @@ -669,6 +669,15 @@ static __poll_t ovpn_tcp_poll(struct file *file, struct socket *sock,
+>  	return mask;
+>  }
+>  
+> +static int ovpn_tcp_setsockopt(struct sock *sk, int level, int optname,
+> +			       sockptr_t optval, unsigned int optlen)
+> +{
+> +	if (level == SOL_TCP && optname == TCP_ULP)
+> +		return -EBUSY;
+> +
+> +	return tcp_prot.setsockopt(sk, level, optname, optval, optlen);
+
+[Severity: High]
+Can a thread blocked in this call return into freed module text if ovpn is
+unloaded in the meantime?
+
+ovpn_tcp_setsockopt() calls tcp_prot.setsockopt(), which can sleep, without
+holding a peer, netdev or module reference. Before this patch the proto
+inherited the built-in tcp_setsockopt(), so this path never ran module code.
+
+For TCP_CONGESTION, do_tcp_setsockopt() in net/ipv4/tcp.c copies from
+userspace before taking the socket lock:
+
+	val = strncpy_from_sockptr(name, optval,
+				min_t(long, TCP_CA_NAME_MAX-1, optlen));
+
+An optval backed by FUSE or userfaultfd can stall that copy for an arbitrary
+time:
+
+CPU0                                  CPU1
+sock_common_setsockopt()
+  ovpn_tcp_setsockopt()
+    tcp_prot.setsockopt()
+      do_tcp_setsockopt()
+        strncpy_from_sockptr()
+          blocks
+                                      peer or interface is deleted
+                                        detach takes the socket lock
+                                      ovpn module is unloaded
+                                        ovpn_cleanup()
+          copy completes
+    returns into ovpn_tcp_setsockopt()
+
+ovpn_cleanup() in drivers/net/ovpn/main.c flushes the workqueue and calls
+rcu_barrier(), but neither waits for this thread.
+
+A compiler may emit the final call as a tail call, which would leave no return
+address in the module. However, the top-level Makefile adds
+-fno-optimize-sibling-calls when CONFIG_FRAME_POINTER is set, and arm64 always
+selects FRAME_POINTER.
+
+Pinning the module only while the socket is attached wouldn't cover this,
+since detach drops that pin while the caller is still inside.
+
+Could this hold a peer reference across the call, as ovpn_tcp_recvmsg() does?
+Alternatively, could the wrapper be dropped, with the built-in __tcp_set_ulp()
+checking a marker that doesn't depend on the setsockopt pointer?
+
+> +}
+> +
+>  static void ovpn_tcp_build_protos(struct proto *new_prot,
+>  				  struct proto_ops *new_ops,
+>  				  const struct proto *orig_prot,
+> @@ -681,6 +690,7 @@ static void ovpn_tcp_build_protos(struct proto *new_prot,
+>  	new_prot->disconnect = ovpn_tcp_disconnect;
+>  	new_prot->close = ovpn_tcp_close;
+>  	new_prot->release_cb = ovpn_tcp_release;
+> +	new_prot->setsockopt = ovpn_tcp_setsockopt;
+>  	new_ops->poll = ovpn_tcp_poll;
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but can a userspace poll() racing
+with peer deletion trigger the WARN() in ovpn_tcp_poll()?
+
+sock_poll() in net/socket.c loads sock->ops without a lock and calls ->poll()
+later:
+
+CPU0                                  CPU1
+sock_poll()
+  ops = READ_ONCE(sock->ops)
+  (ovpn_tcp_ops)
+                                      ovpn_tcp_socket_detach()
+                                        restores sk_socket->ops
+                                        clears sk_user_data
+  ovpn_tcp_poll()
+    reads sk_user_data == NULL
+
+which then hits this check in drivers/net/ovpn/tcp.c:
+
+	if (WARN(!ovpn_sock || !ovpn_sock->peer,
+		 "ovpn: null state in ovpn_tcp_poll!")) {
+		rcu_read_unlock();
+		return 0;
+	}
+
+The comment there says the ovpn_socket lifecycle prevents this, but nothing
+seems to order the lockless ops load against detach. In this case poll also
+returns 0 without registering on a wait queue.
+
+Could the NULL case be handled without a WARN(), for example by falling back
+to tcp_poll()?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179828446712.377.14245712116673847307.ovpn-tcp-ulp-v1%40b4
