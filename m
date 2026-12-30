@@ -1,47 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798625991;
-	b=aEOzQDh2rDroc8UIKVR5Xfe6Hfs/2ImlMRNwLJr85aq1B8GCmfU2LTgShNTjZZnVfSCL
-	 06jT8nCd68LlZ6BR9NVdkrxL+V5WpYxNSJxDg4U7nPrNfx8DHDOseM3XQGc1dtrK3Ao9/
-	 0Xh4XNVSawmcfSOrHq3G4HoyRGU9FlKt4HORvEF4MwPJRpLCC8u7X4pisgj1oT+Kc7l8b
-	 bzzw7MNM1I9cqDsynuacoumh2mEuvUCNJKudsxgCrDyMkFcN0TX1jQPHSyIHTDmJy4ivI
-	 0BX5ByUbQHaVUQgOCatpUrOPVm9scywXamS885DFVi9vlEwl9prk9kdz35lzYGJeTOw==
+	t=1798626213;
+	b=LrOjQcQ0XBJ/rN1SOp5VQJW2790k7oM0gn6NmmOsPGUNFERJ7rmsy1ZqTZRKfYc9qt42
+	 53m7bMps0Tltf1BtTJRRz9jTZOL1soxwepB2jLH4FBbmraapah6IXQnkHyqHholLIfhb1
+	 zLeVVI7ZuGqEdME9MKsCmG1MPEAS0F4QUEEc7DG16bb+Jowg+lQRagxZBshbptkqiYfgX
+	 Wc+VWaoRzybaGjTX7skkb6slptDH+ZWsHWKf/jPSzlxYYPINFyixpcHCR/ZwmowzqSTX7
+	 bTYFWTdCArbaLrFXEvRtx9+lAfWlhW4j1dIW8M3lGUTfGpyWU7vkXfp0cE/mnQYZI9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798625991;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=fobTb2qEwGZJm9LGY5MsPQgIJwd19dfxIl3qW0kVuBU=;
-	b=ma/Fjrt7XT6RTFsGRc5NKDlGC6IlPfkT/tR/28ylJSa3qbEh0L1YnpniI6oMUOQnLRLD
-	 r4TzPHtp3Hq41XF9ownk7sLzlgxDacHHXMGUexyWbXY7W9BzAlh31YjGBZttHqAx/WAC+
-	 yTi3WZCUDUgABKQuPCSfO2EYI0zPgTlup85ABHK3REcDKyQxDuywD+yTmsCodOPHDrJ56
-	 ibM2l0n9qzMpreEvQT4J4G2hqXnsJNEdaCn6sPH7G95Ka3Hphcwmxk3RV1vDxLc85ciGJ
-	 mjzFwddxWxbQa6XNXdWRHdVV1Sfnqr0RQJgzuLVyroenvUrEcd9Js/g8OLPfF1jYv+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798626213;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=uWF0rkFnoSwMN30zQP6c+0H4v5Cfk0eVKXa2+yQ70fs=;
+	b=Xyi5W3jhK57nHo2ZBVKFqs8e+ez6AZploon5EHCTfteNQK7X1YE1xzGG5hs6wiYewHIe
+	 b9YTgZwyYQRswGEd2MTNC15yDoxS+R5Mb/nzKd+6b4TVqOZMy0cIJiNCNuHiKucT3CUB3
+	 c22U9Hm3SSa7oKNXJv1YzTX6dgTNx0KNEh9lo2LkL4ygibtH04vp3xkPnbyngyTcErANe
+	 caNELcYhSwhd4iF2xaXjzQ7qBrfOZzK715ZTWwgCIb6qMf6iiCi5ihCwgprZGf09kTORk
+	 GKqepfWPzuEh/wiQOdkcoVwScCcWlF/WxLkQZ/8cr7a4COXHnOJbZq6B9sGmoR+hGsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K0GkbiCZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lbJxQC4D;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0637D606A31F;
-	Wed, 30 Dec 2026 10:19:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A79D606A682;
+	Wed, 30 Dec 2026 10:23:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A79D606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K0GkbiCZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA7151F000D9;
-	Wed, 30 Dec 2026 10:19:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798625990;
-	bh=fobTb2qEwGZJm9LGY5MsPQgIJwd19dfxIl3qW0kVuBU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=K0GkbiCZ2eG1WPbuN5wxkDbyMd48fvjyYN/EihLkNfvkxkHBvRRF36l6/IP/1LrEs
-	 5wcSbMqEnnO2/8ww2yMvmp4y21Za1mBSzmqo1hxOnWxOcPSCTXniPNLLawNeavONBW
-	 52iKlBKsocE58hdULzIPWqUtELEz8E/zHtmHCfFvbnb3BIdYgNDUgCHaDOMqQjB0GZ
-	 gPoT5o+IC0FYmGBRjDVTATKjrO9jNiz+f2IQsK9QMaBWUUc4zZcBlelDiLlHuPviqE
-	 dj9aBC15PGRiskuEfWVaAcHSRySQ5aClOM7uskcP+FCPvPvdDSmZnyCFXYRGpDmmbX
-	 IJoT5psrZ/iig==
-Message-ID: <3d463337-876d-4c9f-97fb-eb41c1b2ff42@kernel.org>
-Date: Wed, 30 Dec 2026 19:19:48 +0900
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lbJxQC4D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=uWF0rkFnoSwMN30zQP6c+0H4v5Cfk0eVKXa2+yQ70fs=;
+	b=lbJxQC4DOigYYRt1ChQ3zK5Og9xzNrq8Y57Nxt/mX/LiyvpPnx5KJayLb4bBl2
+	nYLNdh5WRF/+Nv6faVv7D3oTgPvfyJzyq/wYwz29ClWpRMszuYDRg58leP3BnZcj
+	UYPyAIHl54ODRciMHm1mrnNmNE0Gfz4eVJokOKrH7vCQI=
+Received: from NUCI9.lan (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3N0CN2zRrmqyQSg--.53405S2;
+	Wed, 30 Dec 2026 18:23:10 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: andersson@kernel.org
+Cc: konradybcio@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, sre@kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, i@seaslug.moe
+Subject: Re: [RFC PATCH v2 0/2] [RFC PATCH 0/3] power: supply: Y700 PM8150B
+ charger policy (RFC)
+Date: Wed, 30 Dec 2026 18:23:09 +0800
+Message-ID: <179862618947.13120.7992928083013934917@163.com>
+In-Reply-To: <river-v2-06-power-y700-cover-20261228@163.com>
+References: <river-v2-06-power-y700-cover-20261228@163.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,50 +65,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] null_blk: Reject max_sectors smaller than a page or
- logical block
-To: zengwenzheng@ncti-gba.cn, axboe@kernel.dk, linux-block@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, 8209240404@csu.edu.cn, hch@lst.de
-References: <20261230-nullblk-limits-v1-1-b3a1166ed910@ncti-gba.cn>
-Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <20261230-nullblk-limits-v1-1-b3a1166ed910@ncti-gba.cn>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:_____wD3N0CN2zRrmqyQSg--.53405S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUYCztUUUUU
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7A4CBms02443+QAA3i
 
-On 12/30/26 18:41, zengwenzheng via B4 Relay wrote:
-> From: zengwenzheng <zengwenzheng@ncti-gba.cn>
-> 
-> Powering on a null_blk device with max_sectors set to 1 via configfs
-> triggers a warning in blk_validate_limits(). The old
-> blk_queue_max_hw_sectors() setter raised small limits to one page.
-> Since null_blk started passing queue limits to blk_mq_alloc_disk(),
-> the block layer sees the user-supplied value directly.
-> 
-> A limit large enough for a page can still be too small for a logical
-> block. For example, on a system with 4 KiB pages, an 8 KiB block size
-> and a limit of 8 sectors trigger a second warning in the same function.
-> 
-> Reject both cases in null_validate_conf() before allocating the disk.
-> Keep returning -EINVAL on activation and leave zero to select the
-> block layer default.
-> 
-> Developed with assistance from OpenAI Codex.
+Hi all,
 
-Irrelevant. Drop this please.
+I am withdrawing this v2 series from upstream review. It depends on the
+unmerged PM8150B charger base driver authored by Jiekai He (ShioUmiusi),
+who will handle the upstream submission of that base work himself. I will
+not submit, re-author, or take over those base patches.
 
-> 
-> Fixes: e440626b1caf ("null_blk: pass queue_limits to blk_mq_alloc_disk")
-> Reported-by: Kong lingchen <8209240404@csu.edu.cn>
-> Closes: https://lore.kernel.org/r/3b84ea5e.112cc.1a2b631fd07.Coremail.8209240404@csu.edu.cn/
-> Signed-off-by: zengwenzheng <zengwenzheng@ncti-gba.cn>
+I will hold these follow-ups and rework and validate them against the
+appropriate upstream baseline once the base charger driver is available.
+Sorry for the noise.
 
-With the nit addressed,
+Thanks,
+River Zhou
 
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-
--- 
-Damien Le Moal
-Western Digital Research
