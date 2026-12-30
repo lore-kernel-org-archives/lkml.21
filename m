@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798598465;
-	b=vcekaMoIucZIeQ+XZAdANYVB3CglgmP6jjB56+A6eQ+XRZlB+uOCijA3QieJKefI6e7T
-	 QPOqafm7MM7dOHup3k+pS3FXZnrpVJplPpeKchMEBfv88GYOeZRH/lTZIVycRhpMr9MY6
-	 STjma5oJ6NGKC0SozmdyKatYtiZ3cOmlyRp1WyW+m8BWY35mQtXq5rShd8vFiC50Q98Sp
-	 eGCTCKglkuDbwvXjZtHVcIhcYafP5Gxnzl0vTog3EC6nBASBEuqJetfjQjokHvlXKcSp9
-	 UMDFFMYJf6YQEfdJWUw5wuWs1paUfBI0bsMbsCgh4aO2LvvjYa3x0oPGuig2C1c3O6Q==
+	t=1798598474;
+	b=U/uCXrgsuocyqW6McSZvkIRk+bOakoGsllGxsqmpisFpqoSciHc5eG++qo8NXbdrhgno
+	 iCV1vlQlG3+Ocyj2mWo5SYh34GXfsMeWchy2UqmP4hx7P69r4Ah9MuI+lL/fzgduUTKcw
+	 mJdf87C14BOgSJl94Nc9CpyfzzL+cTzoc/DI6wUfBFRqcUgjDGxaBEy/BNlv1ZtU92Go2
+	 ErI1d+hCu1wW5l++ly7M/W2tSVCKq3rzrP3fXB3TBZivqR3QdYqmzjJH1JkMqI0dsnB7E
+	 EakASvQUZxpm32eNxGxxR6+VGvDQuDPW69ktyjGjw608rg+nkkWkd6Ztp4eqMAfHSBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798598465;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798598474;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=yKSHtNUTYlVegtGpIs/+oTSOlz13RCA/uwBYbPrMIOM=;
-	b=AYSStbjU+VZgJ5xQ1CC6cl4aeO5K6SIvWubiIiomKI6BsFDmi+SBXwQl1FUOc1Ctl8HP
-	 4kgCyCem8fc16Ty4LtiLjy+LjnpjMRLv8EAR92yczkp9MzAuDBSzoTavnMzUSXFC13mKa
-	 8gMNlOOwsJl7lHU5V0dqtTwMzRdKybW/nPnij7H1o5l4tZlkeJhTEa9FdIInVTgmTfzWO
-	 nzBPMBlM3iLmw5p2mwdLbFK4yqLeLL/pCxEQoEHhQRgq6BOxMv3n1XxE0EdOlCTkptkQb
-	 h53x8+AH/vlENImlK5D6lhOJNa8OWitt9OjWymXhHOnch3shTJ7zb7oNomZUTLvG7oA==
+	bh=inbJbYV+9LPGz5NX8xiBSnN5AkoB6NN0M6I3i/5hFvA=;
+	b=eg/z0WCxMyA8OseYIz4qc9hcs5ZeSmt7QMQ2iqSUAm9GdOQU93P/MJl/LXOu0jfrcUls
+	 tvM9x5t+HGUxl2Q4wajxboTrTz5TZ+J+eKvyLPUDN9+UQzkUeEXbvRaGxeYleZIzeZQjk
+	 k6dtvaukQ/Bq93+IG36FFPoeB+DyYJsgDk/xTPv8kAXR4ZFfsiSv1Abyqw/v+HiQTGwMp
+	 z30I/GyeglgeK3/6el+FQ9KUNHAR1/dGsX9ZColITb5hgqGf80xXNTjVkMZKmHbucCukZ
+	 ceJL+aTkytsK6vYcAtd+x+0jVtLk4rPCc4IdHFKPijiFIWa4/oNig4yMt5TppYqFO+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VRGF5gJF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iIywL3YW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E36DA606A689;
-	Wed, 30 Dec 2026 02:41:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3B72606A685;
+	Wed, 30 Dec 2026 02:41:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VRGF5gJF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE9271F000DB;
-	Wed, 30 Dec 2026 02:41:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iIywL3YW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C014C1F000DD;
+	Wed, 30 Dec 2026 02:41:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798598464;
-	bh=yKSHtNUTYlVegtGpIs/+oTSOlz13RCA/uwBYbPrMIOM=;
+	s=k20260515; t=1798598473;
+	bh=inbJbYV+9LPGz5NX8xiBSnN5AkoB6NN0M6I3i/5hFvA=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=VRGF5gJFRPXtSk9JO5kEx0IphLEpcJG9Vc+bBQnotqXNjvdceGt0N5jdLAqy1NAWM
-	 GK0uj1eZpAqFyM6v9jt0qOgjMb1hzvDchDtPnd/GLehcqz6XfS8J7yiV5+1MHy8JdA
-	 2WWs3qFeY2V5mqXQRaykt3d7SwGUXjjPlAte0Sb9z3gUFJJmHS1kq/BSv7foXlDKZ5
-	 GgNgjlgVUT280cANhwlIBYZVsV41IHalKpzk52Z99jy+4S17Yxcn8A31BdH4wmBk36
-	 rlJX0mPS0NxsXfVXzahO9+bA/uyRGMqYyrqhjBUDz3vUzopxAaf3+fK0om6j9/RyqM
-	 OI3qZo0cXJE/Q==
+	b=iIywL3YWdO4LzXcNLOdvanst47fQHyk6jSDat3z5adlHezP5ZseQ3VRy/UbNQuV1d
+	 D4/JydR3RJuG2RFR2Eq/FsqmLZFNQ7CsgnsnSt5Lsb3D/4OoGnMdb7/PlG8P2SiqzJ
+	 crgbNxHsWeeF0514vdmTnjgs0bkfd8KWslXOPSKd84plmp6blpPlz0Xx/uDCxCaAXt
+	 0mLX8INWy6BrPofbdU1sE4mpKKcaH61PdbFtSTA28D/AR6CjHSR7gzip571npRr650
+	 C2C0Ueso30RdqugqFsPyLAU6RKR5bPK47Zh7uLcba9rRdBJms+DHREhMVNPKlOjZIu
+	 ATzrfKn1xX4AQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6CD4380820F;
-	Wed, 30 Dec 2026 02:41:04 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6D5F380820F;
+	Wed, 30 Dec 2026 02:41:13 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,39 +54,42 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: dsa: sja1105: clear bridge PVID when the VLAN
- loses the PVID flag
+Subject: Re: [PATCH net v2] ice: fix 200G ethtool speed to AQ link speed
+ mapping
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179859846329.3146947.10226434422834121889.git-patchwork-notify@kernel.org>
-Date: Wed, 30 Dec 2026 02:41:03 +0000
-References: <20261222-kbug-l1929-v1-1-35621a8c849c@illinois.edu>
-In-Reply-To: <20261222-kbug-l1929-v1-1-35621a8c849c@illinois.edu>
-To: Weidong Wang <weidongw@illinois.edu>
-Cc: olteanv@gmail.com, andrew@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- f.fainelli@gmail.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+ <179859847229.3146947.9747849495052486216.git-patchwork-notify@kernel.org>
+Date: Wed, 30 Dec 2026 02:41:12 +0000
+References: <179800900787.3076131.17741693885420815262@gmail.com>
+In-Reply-To: <179800900787.3076131.17741693885420815262@gmail.com>
+To: Alex Guo <alexguo1023@gmail.com>
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, intel-wired-lan@lists.osuosl.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Tue, 22 Dec 2026 17:28:34 -0600 you wrote:
-> From: Weidong Wang <weidongw@illinois.edu>
+On Wed, 23 Dec 2026 06:56:47 +0000 you wrote:
+> ice_ksettings_find_adv_link_speed() walks ice_adv_lnk_speed_maps[],
+> which contains a 200000 entry since 200G support was added, and
+> translates each advertised speed with ice_speed_to_aq_link(). That
+> function has no case for SPEED_200000, so 200G is translated to
+> ICE_AQ_LINK_SPEED_UNKNOWN instead of ICE_AQ_LINK_SPEED_200GB.
 > 
-> sja1105_bridge_vlan_add() only updates bridge_pvid[port] when the VLAN
-> has BRIDGE_VLAN_INFO_PVID. After "bridge vlan add dev swp0 vid 1" drops
-> the PVID flag from VLAN 1, or VLAN 1 is deleted and re-added without
-> it, sja1105_commit_pvid() still programs VID 1 as the port PVID. The
-> port is a member of VID 1, so untagged frames keep being accepted and
-> forwarded instead of dropped.
+> When a user advertises a 200000base* link mode with "ethtool -s",
+> ice_set_link_ksettings() then finds no matching 200G PHY type and
+> fails with "The selected speed is not supported by the current media",
+> and the bogus UNKNOWN bit is stored in req_speeds.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net: dsa: sja1105: clear bridge PVID when the VLAN loses the PVID flag
-    https://git.kernel.org/netdev/net/c/d033238841cf
+  - [net,v2] ice: fix 200G ethtool speed to AQ link speed mapping
+    https://git.kernel.org/netdev/net/c/ad9622ecbfbc
 
 You are awesome, thank you!
 -- 
