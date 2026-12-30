@@ -1,57 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798626876;
-	b=3dRspTf1lZ8kNV5sqTNEhmL8ehtU1bmu4q30cAbnhK/deCJYQL2Wk0nXT81r5T6uXfxN
-	 c6TntTGyWON1LsOgX7TcoDmMFlTaYEHNbkZ8V92Bi7vd2hx5nuX8B1cqrSUgixPlgjF8m
-	 G4A3r7NxO7jXFIxeBqBzlJdp7Yk1FfEEulOt1OXi5UB8NSZTzQQg1XjIsFYWJci8KNSjM
-	 i4r3hOkJgo9aYCHXjWX1cMk4xSTCo6p+4P2zpztwur406wM9E+HQtCkka0z5HjZVJQ1hC
-	 h3aRIN4gayV5EoTNET4Nt9RFLKWw64xaj8OIhk1ImhRQufD8Dy28IWPf8okdTGxDwZQ==
+	t=1798626920;
+	b=ww5dq7GwHxSeaUH+Hcvyeo5QsGsyFmwhYoXG99SBIqVaai23TpNTlu0doRQoQRmEsTzV
+	 Qw7qDWm8khxITRtG76JCwgNn4B05AxAZ/g3tzZIixNo7eFkN2fExOULa2HA28M3lcgNUt
+	 B5zyYLnEZuOjX+qojqM4MnCcMsC/BjjHTjBSjNaPNkywHDzYDr1zm9GYM1biG60VszMI+
+	 1S/l6SIzKtXAGpUkcko6MLewsBqUO0n+FPCxKXNsZ6GxO/MA/K5bQVdxbmVMbnmtNLGkQ
+	 jr4M4FfdXa0ACNpbUkfU7jTxTzIflfCnRANoc5SzzFVKQDfAZ7E2urn19yIWxWgQNgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798626876;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8g/zPvS/EbEhlXMPVQLol+RnSo5N+7l0vRpnO54dGmM=;
-	b=0gQo/lyX+rDQFdiLIM7Wb5qnUoF0dmLXJY/6ZHkpTbWgZ6IKx1ULUo170qywoWclgzYC
-	 5pHstdxoCIBzvIqmzzp3u/YNIjwynwqUHCrSvhpsey97cu3WpsPN0TQ768Q6i+3xjp+ex
-	 IBrX1279Pot2NzcXlW2JGpiUOFneod+WBFJHjUuDVKjtQTtenZu40p3Q+VVouACtlO++6
-	 HtHTVf3/RwbkfXBoVhyEsKuooHgC+DFDLRVMwVj8SYGaar4PwiL1jZBUqC/rA/q4y258+
-	 9YEOMu+jBHb1oLS4ZsRSf9GJh6NK64A/IzaNpMUy5JQXRfqZFBtHv+DpGPsUWplkfWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798626920;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=29dxL4QdLEV54eDvD8MUS52sQ2A6fc1zlrCuTG7s1r8=;
+	b=Dh7lwAm6YN9WgH/h3XjzANlgds/1HXEJvXHSInOx4kmVr0hIIHABvrnouOB7oBsIp/vx
+	 fzVSdgfdhFXbvK2koIfTOuKfHVMQZUX8/c1KVXcBojaYTG59qrvThJzNuuvXIXhWnDe3Y
+	 YKUQ6M2H1AWjYKpj0bGFQWkc/I5m822Xdv3mhWuSmev37BxI/3nxeaJ0+5R2FUz0RD0qa
+	 C6l380VYvNYya12cXM1I3C+5BVgmYY0y+H1STpafM48SZl7R8vZ54h66173/YacQOMZIF
+	 UivvgKtzGpdPhpfKVCHbqj6EvcIGEesYupeQu3D8UHqZdqQUjpxCfhwhgQE5+Ixk1wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="X/UAYN9K";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=IVYi7ptw;
+	arc=none smtp.remote-ip=192.134.164.104
+Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66BC3606A31F;
-	Wed, 30 Dec 2026 10:34:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56955606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 10:35:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56955606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X/UAYN9K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 215D91F000D9;
-	Wed, 30 Dec 2026 10:34:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798626876;
-	bh=8g/zPvS/EbEhlXMPVQLol+RnSo5N+7l0vRpnO54dGmM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=X/UAYN9KMCNnZrnGVzsdkIejbvJga/SGinAs4NwBaeUn2JUFBUVgmdzh34FnMnKv/
-	 lV3VzVVmW9wgL+YoaAJ2QIYlwL1vKQ+qwaQWTOXg7UuG/ZUKsox4h/3k8fwyw5SmvW
-	 7Ql7oW9IwUuUE0abzQvQtYqIWVcFpzqEmYwwUz5/vOb/4kG6L/ylcjWLrgItsRhOWw
-	 gTLmELngPTmw9ZAcIPsZf8xGi5MzseMAlEAyf6UObUCdS3Fa4ZApcjyRPXdfRX0G4J
-	 Zh75fANOoNU+fin1NpViR3QqgPn2gS9swe04RcP8A4Gql6GmKe4prJ+IMrL/7/I2G7
-	 NPeZR4blWIwYw==
-Date: Wed, 30 Dec 2026 11:34:31 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Mathesh Velayudan <123v.mathesh@gmail.com>
-Cc: dan.scally@ideasonboard.com, robh@kernel.org, git@apitzsch.eu, 
-	linux-media@vger.kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org, 
-	sakari.ailus@linux.intel.com, linux-kernel@vger.kernel.org, krzk+dt@kernel.org, 
-	mchehab@kernel.org
-Subject: Re: [PATCH v2 3/4] dt-bindings: media: Add OmniVision OV13855 and
- OV13358 sensors
-Message-ID: <20261230-warping-infallible-quokka-5e087c@quoll>
-References: <20261229091725.345469-1-123v.mathesh@gmail.com>
- <20261229142530.553993-1-123v.mathesh@gmail.com>
- <20261229142530.553993-3-123v.mathesh@gmail.com>
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=IVYi7ptw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=inria.fr; s=dc;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=29dxL4QdLEV54eDvD8MUS52sQ2A6fc1zlrCuTG7s1r8=;
+  b=IVYi7ptwqLGZj1Ggf+JFfSMd5Qv8WrTZmwFJO3uMFlc5w79d048Ydsig
+   jF+8k8VlbcmtoZyrcTMpUKt7CS0B5o4IFMNtZVZilAfIdItzqSk+o3hlt
+   OiqWKN1QXVSTR0FbBSCYl1ukXti69PBoRlqbnfoOqoNw3KYcp4H2732ZK
+   c=;
+X-CSE-ConnectionGUID: CEzp6jkfRoWT6nkGe7z+sg==
+X-CSE-MsgGUID: 1ZFXMWdkRPi9Hbj5eZ3Ykw==
+Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,136,1794870000"; 
+   d="scan'208";a="166725772"
+Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 11:35:17 +0100
+Date: Wed, 30 Dec 2026 11:35:16 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: Matthew Brost <matthew.brost@intel.com>
+cc: Stuart Summers <stuart.summers@intel.com>, linux-kernel@vger.kernel.org, 
+    oe-kbuild-all@lists.linux.dev
+Subject: drivers/gpu/drm/xe/xe_tlb_inval.c:484:1-20: xe_tlb_inval_idle()
+ asserts &tlb_inval->seqno_lock is held but lacks __must_hold(&tlb_inval->seqno_lock)
+ or __must_hold_shared(&tlb_inval->seqno_lock); check prototype (fwd)
+Message-ID: <44fde48-315a-a430-33dc-370533083d8@inria.fr>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,27 +65,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261229142530.553993-3-123v.mathesh@gmail.com>
+Content-Type: text/plain; charset=US-ASCII
 
+Using __must_hold allows clang to check the callers.
 
-On Tue, 29 Dec 2026 19:55:27 +0530, Mathesh Velayudan wrote:
-> Add devicetree bindings for the OmniVision OV13855 (color Bayer) and
-> OV13358 (monochrome) 13-megapixel CMOS image sensors.
-> 
-> Signed-off-by: Mathesh Velayudan <123v.mathesh@gmail.com>
-> ---
->  .../bindings/media/i2c/ovti,ov13855.yaml      | 127 ++++++++++++++++++
->  1 file changed, 127 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/media/i2c/ovti,ov13855.yaml
-> 
+julia
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+---------- Forwarded message ----------
+Date: Wed, 30 Dec 2026 10:50:52 +0100
+From: kernel test robot <lkp@intel.com>
+To: oe-kbuild@lists.linux.dev
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: drivers/gpu/drm/xe/xe_tlb_inval.c:484:1-20: xe_tlb_inval_idle() asserts
+     &tlb_inval->seqno_lock is held but lacks
+    __must_hold(&tlb_inval->seqno_lock) or
+    __must_hold_shared(&tlb_inval->seqno_lock); check prototype
 
-Best regards,
-Krzysztof
+BCC: lkp@intel.com
+CC: oe-kbuild-all@lists.linux.dev
+CC: linux-kernel@vger.kernel.org
+TO: Matthew Brost <matthew.brost@intel.com>
+CC: Stuart Summers <stuart.summers@intel.com>
 
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   f69035c81d74357401522b7e4275fa6d7f482a85
+commit: 6b42b635d6a20fd418ecc7c4c3ad52ef99fe7227 drm/xe: Add xe_tlb_inval_idle helper
+date:   12 months ago
+:::::: branch date: 9 hours ago
+:::::: commit date: 12 months ago
+config: parisc-randconfig-r2108-20261229 (https://download.01.org/0day-ci/archive/20261230/20261230104944.A9KqKHnl-lkp@intel.com/config)
+compiler: hppa-linux-gcc (GCC) 8.5.0
 
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 6b42b635d6a2 ("drm/xe: Add xe_tlb_inval_idle helper")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261230104944.A9KqKHnl-lkp@intel.com/
 
+cocci warnings: (new ones prefixed by >>)
+   drivers/gpu/drm/xe/xe_tlb_inval.c:226:1-20: xe_tlb_inval_reset_timeout() asserts &tlb_inval->pending_lock is held but lacks __must_hold(&tlb_inval->pending_lock) or __must_hold_shared(&tlb_inval->pending_lock)
+   drivers/gpu/drm/xe/xe_tlb_inval.c:236:1-20: xe_tlb_inval_seqno_past() asserts &tlb_inval->pending_lock is held but lacks __must_hold(&tlb_inval->pending_lock) or __must_hold_shared(&tlb_inval->pending_lock)
+>> drivers/gpu/drm/xe/xe_tlb_inval.c:484:1-20: xe_tlb_inval_idle() asserts &tlb_inval->seqno_lock is held but lacks __must_hold(&tlb_inval->seqno_lock) or __must_hold_shared(&tlb_inval->seqno_lock); check prototype
+   drivers/gpu/drm/xe/xe_tlb_inval.c:47:1-20: xe_tlb_inval_fence_signal() asserts &fence->tlb_inval->pending_lock is held but lacks __must_hold(&fence->tlb_inval->pending_lock) or __must_hold_shared(&fence->tlb_inval->pending_lock)
 
+vim +484 drivers/gpu/drm/xe/xe_tlb_inval.c
+
+6b42b635d6a20fd Matthew Brost 2026-01-16  471
+6b42b635d6a20fd Matthew Brost 2026-01-16  472  /**
+6b42b635d6a20fd Matthew Brost 2026-01-16  473   * xe_tlb_inval_idle() - Initialize TLB invalidation is idle
+6b42b635d6a20fd Matthew Brost 2026-01-16  474   * @tlb_inval: TLB invalidation client
+6b42b635d6a20fd Matthew Brost 2026-01-16  475   *
+6b42b635d6a20fd Matthew Brost 2026-01-16  476   * Check the TLB invalidation seqno to determine if it is idle (i.e., no TLB
+6b42b635d6a20fd Matthew Brost 2026-01-16  477   * invalidations are in flight). Expected to be called in the backend after the
+6b42b635d6a20fd Matthew Brost 2026-01-16  478   * fence has been added to the pending list, and takes this into account.
+6b42b635d6a20fd Matthew Brost 2026-01-16  479   *
+6b42b635d6a20fd Matthew Brost 2026-01-16  480   * Return: True if TLB invalidation client is idle, False otherwise
+6b42b635d6a20fd Matthew Brost 2026-01-16  481   */
+6b42b635d6a20fd Matthew Brost 2026-01-16  482  bool xe_tlb_inval_idle(struct xe_tlb_inval *tlb_inval)
+6b42b635d6a20fd Matthew Brost 2026-01-16  483  {
+6b42b635d6a20fd Matthew Brost 2026-01-16 @484  	lockdep_assert_held(&tlb_inval->seqno_lock);
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
