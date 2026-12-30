@@ -1,78 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.77.92
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798671806;
-	b=eM+nsJWI0C8f9bxxQb4hOOgNktV8JguXpEiyAnK4KenN6uOF/1vTVhJrO4Pvatmwr5Jd
-	 zF3FHLzCS1ZLwq0rMDwdG3JdHNRsGqJBFJ1zJO7FIZ9Co1Bb9COIRJ/FkwjxGCQ3H/GUW
-	 kRTxaC0gJb1ZvWAMzWEhBR2mfcBpfab4Ef/4xvy0Z+O3TF+os8b8ZCfgXgxHuWk6ZdlhO
-	 FrtlMzjJse7IeHcB33RF80tSrqJF/78l7L9+/74fSxJJ7QxWu0EGGlPYWPgJYAIn4w8kd
-	 /OFjSQIk2pdInFu4BhbFChJQ8MDi+ylvtwOZyBWlz9LMq8Z1DILoXbEWnViVy0emzfw==
+	t=1798671879;
+	b=fdh0oujcMC2WSSID52H5T3lrzipQtOG7ohjrSLXVz3dzMTkyVWN5Bs+rauOoBIxopiLK
+	 miTc3iUDJPGoNTmgspsfuEgA4RU3jL215pFJ50foEZ2tEKA6Unsryajp08HYpKhBu7Wdy
+	 bhtFf1++joqsJcOwQuGonny6cPmBfM7t7lWMPzPQZBbwMrAZRC9HWcwFBa2vCZwCBnqDG
+	 Dp0U+YinL76uYRSGuvLwhNVjpBLI1DFvmdyI6dcJkg8q5Vt7BRAtElc+RAUVguSZC4Sps
+	 NFxzXFCmFG3d500222sEcDa7AKFtRq/bIx9tTauzukt/pQYgPgAIFbfnNSi9dletYlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798671806;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798671879;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=ZvEs93iB7o3y0HCd2xtbS5dU7JH4mAuqQ8HlR3OlU6s=;
-	b=Tkqv/oSWZQkVoaqJeFOEzQJO04d+rPKi6H78dy2vhtlQszEDXSi94RfBjsJiL53boyEH
-	 eYK3RJXILduLa2TasezPGSA6RDj275fy31FWEha07ZWbsrDzdz6O7YXQaBKoceSvrOVjm
-	 SPtlQcemBFhmZQbbD9AIV2j0Phh9PyGgC1cJEho2WVqYlJ4hmTi0fcZP7QtcTkDVnLhYg
-	 6Efi5dL37AuI4vnSm3atwLXbhI2bBnMUM6n8mEdAykQtoGpTvHKdPADlXMoagqE1KeahL
-	 dvIjkNw68LozaybfdB2+pUKvcv7y4FyRE+IyrlO5ieEZT75BmOc7i484nOYOOUIkSWQ==
+	bh=twqtTgPEKCSMxRtT9CXoYHS9m82E+Rc5QmGFGdhwrLs=;
+	b=W6Kp9zdHWGHoR/FDdMb+qHW5mJ9ImSNCZaMMu4DKu42YrdSm5IOjd1gQsjvm00J52K9K
+	 ASw7jWTnJeamt/TDAKp3IV5sgeU1WmYdHoMieTrN9gnycp/5gySQ3eqvsO04GrFMBjhdG
+	 9jrJlWuRSTSJ4FAo7InGOHdFOLNfzevtNSClpwhEwJNUYKuszV+spumZn5wQ2Np0M7tap
+	 EBcQQzjz6/wlRP7yG+7FJcpKTPL3cL+HvBgym+T/zmnM8EC4qkkUrK1murji/eqDQuQU8
+	 5kHLj9/t/N6uJxI/h04waPsuEHssHJ+9G2Idh9iblRbNlR5mwFJ/qAa8uoPF7nyyJZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.com;
 	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=cqZUWIUZ;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=rxeBVlEN;
 	arc=none smtp.remote-ip=44.246.77.92
 Received: from pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.77.92])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84FAF606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 23:03:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84FAF606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41345606A31F;
+	Wed, 30 Dec 2026 23:04:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41345606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=cqZUWIUZ
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=rxeBVlEN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1798671806; x=1830207806;
+  t=1798671879; x=1830207879;
   h=from:to:cc:subject:date:message-id:mime-version:
    content-transfer-encoding;
-  bh=ZvEs93iB7o3y0HCd2xtbS5dU7JH4mAuqQ8HlR3OlU6s=;
-  b=cqZUWIUZPXHhld5hGF5RcYBTfP5baNf3OCzIlQS6Lro5CLzr0QJhZ3tc
-   YPpi6shk+d9sGcrlzQAoQU5WiWBUru/qrEP2m2M9TmAFjEGyKUjz91+tZ
-   kLJVkhBxAKjl6Tzd3WDygkOYaWS01v5XgnLenlBUefBTXmgbbf6StEzMt
-   DpBNhUVAyYuBjNadM1popSAOrMbWs7nRFgJcz+WWiQnvtUBL+ffrFB0FF
-   /4OF2kWV2GlLqLqiDtaKJ/BgKuKendWayYGLDyMppj63ceZ5GnOKXwxvs
-   dbsSb5NCrM3Hja/AWiP/RLDb6kFPNsV2ZKE63+ZN17MZcFR1qTaIaDk1s
-   A==;
-X-CSE-ConnectionGUID: q3af16qfRaaMIxCh/pKtoA==
-X-CSE-MsgGUID: xrejl9bZRdiq9oHlEJriEw==
+  bh=twqtTgPEKCSMxRtT9CXoYHS9m82E+Rc5QmGFGdhwrLs=;
+  b=rxeBVlENAu+952sGss076IF5vK7bcskKepnZa2/eWjnDGnqq4SXV01no
+   84HnBIzspUT9wyMH3pduo35EBq6Eg1vq+F8mAd1VJX4jrA8BaWhWVsqND
+   UAv2fAT+kJWqFTa3/uF5QBYCIvEBKFa/Yw8jPU0rI3RkCrQHGAiwsko48
+   dipHw5CC4xx1iME7GmQX7rCQCcYURuqGHWAWZIi2xYoTcgH6ZR8Tp2I8s
+   prP9HdHFZz36PIig2v/d51GJkQLqDoPbrFzC93hjZc3pyF6JW7GD+Pjmg
+   vL2C2PWGvIXQV4FhnouZ8U0AC4wC19CO+VhmTE/+wDteFgVsY7WULlSl1
+   w==;
+X-CSE-ConnectionGUID: O7GdoDkGSdOMMsnPnf5+wA==
+X-CSE-MsgGUID: lwI95PXFR6OmTqVh806xCg==
 X-IronPort-AV: E=Sophos;i="6.29,136,1794873600"; 
-   d="scan'208";a="38436165"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 23:03:26 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:22111]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.45.217:2525] with esmtp (Farcaster)
- id 454d0562-2455-4583-a3c7-8c999f3e392b; Wed, 30 Dec 2026 23:03:25 +0000 (UTC)
-X-Farcaster-Flow-ID: 454d0562-2455-4583-a3c7-8c999f3e392b
+   d="scan'208";a="38436214"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 23:04:38 +0000
+Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:6831]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.5.24:2525] with esmtp (Farcaster)
+ id c9b0a268-aa8d-4aaa-80ff-1fd8bf366cd6; Wed, 30 Dec 2026 23:04:38 +0000 (UTC)
+X-Farcaster-Flow-ID: c9b0a268-aa8d-4aaa-80ff-1fd8bf366cd6
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Wed, 30 Dec 2026 23:03:25 +0000
+ Wed, 30 Dec 2026 23:04:38 +0000
 Received: from dev-dsk-wanjay-2c-d25651b4.us-west-2.amazon.com (172.19.198.4)
  by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Wed, 30 Dec 2026 23:03:25 +0000
+ Wed, 30 Dec 2026 23:04:38 +0000
 From: Jay Wang <wanjay@amazon.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>, Richard Weinberger
-	<richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>,
-	<linux-mtd@lists.infradead.org>
-CC: <linux-kernel@vger.kernel.org>
-Subject: [PATCH] mtd: mtdswap: parse a copy of the partitions parameter
-Date: Wed, 30 Dec 2026 23:03:23 +0000
-Message-ID: <20261230230323.3316-1-wanjay@amazon.com>
+To: Fan Wu <wufan@kernel.org>, <linux-security-module@vger.kernel.org>
+CC: Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, "Serge
+ E . Hallyn" <serge@hallyn.com>, <linux-kernel@vger.kernel.org>
+Subject: [PATCH] ipe: copy the whole plain-text policy in ipe_new_policy()
+Date: Wed, 30 Dec 2026 23:04:36 +0000
+Message-ID: <20261230230436.6280-1-wanjay@amazon.com>
 X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -85,64 +84,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
+X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-The partitions module parameter lists the MTD devices that mtdswap
-should use, for example partitions="1,3,5" as the parameter description
-suggests. mtdswap_add_mtd() runs once for every MTD device and parses
-the list with strsep() directly on the parameter buffer. strsep()
-replaces each ',' it passes with a NUL, so after the first call the
-buffer holds only its first entry and every later device is compared
-against that entry alone.
+ipe_new_policy() stores textlen for a plain-text policy but duplicates
+the text with kstrdup(), which stops at the first NUL byte. When the
+text has a NUL before textlen bytes, p->text is shorter than
+p->textlen claims, and ipe_parse_policy() then reads past the end of the
+allocation, because it calls kmemdup_nul(p->text, p->textlen).
 
-As a result mtdswap attaches to at most the first device in the list.
-With nandsim parts=64,64,64,64 and partitions=1,2,3 only /dev/mtdswap1
-is created; the swap devices for mtd2 and mtd3 are silently missing.
+The in-tree KUnit test ipe_parser_widestring_test() does exactly that:
+it passes a UTF-16 string, whose second byte is NUL, together with the
+full byte length. With KASAN enabled the test fails:
 
-Copy the parameter into a local buffer and parse the copy, so that
-every call sees the full list. With the change the same setup creates
-/dev/mtdswap1, /dev/mtdswap2 and /dev/mtdswap3.
+  BUG: KASAN: slab-out-of-bounds in kmemdup_nul+0x51/0xb0
+  Read of size 116 at addr ffff888002324b80 by task kunit_try_catch/115
+   kmemdup_nul+0x51/0xb0
+   ipe_parse_policy+0xfa/0x840
+   ipe_new_policy+0xca/0x1f0
+   ipe_parser_widestring_test+0x17a/0x280
+  The buggy address belongs to the object at ffff888002324b80
+   which belongs to the cache kmalloc-8 of size 8
+  The buggy address is located 0 bytes inside of
+   allocated 2-byte region [ffff888002324b80, ffff888002324b82)
 
-Fixes: a32159024620 ("mtd: Add mtdswap block driver")
+The other callers pass either a signed policy, whose text points into
+the PKCS#7 blob, or the boot policy with strlen(), so only the test
+reaches this today.
+
+Copy exactly textlen bytes with kmemdup_nul(), so that p->text and
+p->textlen agree and a policy with an embedded NUL is rejected by the
+parser, as the test expects.
+
+Fixes: 54a88cd25920 ("ipe: add policy parser")
 Signed-off-by: Jay Wang <wanjay@amazon.com>
 ---
- drivers/mtd/mtdswap.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ security/ipe/policy.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/mtd/mtdswap.c b/drivers/mtd/mtdswap.c
-index 92e38ece8931..282707953d6c 100644
---- a/drivers/mtd/mtdswap.c
-+++ b/drivers/mtd/mtdswap.c
-@@ -1335,6 +1335,7 @@ static void mtdswap_add_mtd(struct mtd_blktrans_ops *tr, struct mtd_info *mtd)
- {
- 	struct mtdswap_dev *d;
- 	struct mtd_blktrans_dev *mbd_dev;
-+	char buf[sizeof(partitions)];
- 	char *parts;
- 	char *this_opt;
- 	unsigned long part;
-@@ -1342,10 +1343,16 @@ static void mtdswap_add_mtd(struct mtd_blktrans_ops *tr, struct mtd_info *mtd)
- 	uint64_t swap_size, use_size, size_limit;
- 	int ret;
- 
--	parts = &partitions[0];
--	if (!*parts)
-+	if (!partitions[0])
- 		return;
- 
-+	/*
-+	 * strsep() writes into the string it parses, and this function runs
-+	 * once for every MTD device, so parse a copy of the parameter.
-+	 */
-+	strscpy(buf, partitions);
-+	parts = buf;
-+
- 	while ((this_opt = strsep(&parts, ",")) != NULL) {
- 		if (kstrtoul(this_opt, 0, &part) < 0)
- 			return;
+diff --git a/security/ipe/policy.c b/security/ipe/policy.c
+index e542329726bc..aa851c26eb4b 100644
+--- a/security/ipe/policy.c
++++ b/security/ipe/policy.c
+@@ -193,7 +193,7 @@ struct ipe_policy *ipe_new_policy(const char *text, size_t textlen,
+ 			goto err;
+ 	} else {
+ 		new->textlen = textlen;
+-		new->text = kstrdup(text, GFP_KERNEL);
++		new->text = kmemdup_nul(text, textlen, GFP_KERNEL);
+ 		if (!new->text) {
+ 			rc = -ENOMEM;
+ 			goto err;
 
-base-commit: d9b68b04256078f8918d9f6bfeabcc85f98aa83c
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
 2.47.3
 
