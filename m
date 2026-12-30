@@ -1,65 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798632640;
-	b=XHYcj+gABkpAswiGNjYsuFTOcGtEWuWamLQtMzO78iz9xgEMb8eIuQtF4AdxmspMKegs
-	 JqRQK70FO+9iImgZKTLXfZyiubxiYi+gOj3lz2cwOxurJ+BnyKDM281T1T9LZL67my/Br
-	 Nm/+SuzBjG04YYlizbXuKKPlbJJeZ54nK/TA2OzYKlMgQ3RpLwbkaSeTVnrLUrtt8KfNv
-	 cJHRtXiu4jFPGsjYGIyXQtbYophRSYz82q4bKB+yMG4jjfWmrgDTaacG22K+NljchpI9r
-	 ZCYMRmxltXZ2K1VTRDnKSIJ1p9y4KsqZCsSLL82Hnb/tfRYE45JDg+xk3nhYXyPp6nQ==
+	t=1798632642;
+	b=Nv7PeQgzWz1EK6iYop4VJYJTM9TSYidATuZPuriYpb4jNnwq6mGUngSfFLrO80ZjGJYH
+	 2ZWhRifRHxaaz73WVyyihqxHsralgul7dy/gRvg551BkW4MtnmmMKxn2yhh3N/vtJTuCG
+	 Me+yq8QXMSMyl409gNBBpXUb0OIsG0wbD5ucjCDeP4xqYliqSproxyqnSqtIoulse2ZJ0
+	 AvyrHvDJ85jBKCGX0xHlZ0LnsLMaEJsuuw0QnikS1kl53sCClP4AXjrAGhrvT86b2FXOD
+	 4iSJClscmgskItU/Y7SWX2IMF7CurW81lHmWXI4RExxWA+uUHRfHXmb53XG7XtGjh4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798632640;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=wB7ui2HUQnQlCKBCAUHsbwUYFzPDKWvrOBEwST0RSn0=;
-	b=VqbE2odjz/K3SItCRKl3U9N8JOMsBcbgnYb/q8Db/3PO9fSZIFn4awQgAeTVBw9xDuBT
-	 tmfWIOLulHYvxjwSwJa2XGhbeOE+uAaGlIQyO9jzhkpOYBCA501MHuyXtRLX7BHaI+hp9
-	 TNw+CkY8750y9vDZwRqT96DHDwUPu+ZEoOTX8uznZFv7/9+f4/EvETGYKKqDr/bUWBnuD
-	 ImsOST9arP9fHSlas7+3A46H3MCWHNqpGmrohC01b3B0VmaasMA+VJ2j/Dn7kpxQOpf9c
-	 jfqThBt/iuUYuXTDijvEiS06Z1+D6pbieQKQqGOA1NiShiFh8j3up8L0FReNmMX4yNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798632642;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=1YhJVbBixIu/CHlwuD5khNUlyaR0NT/ld35JK5pfSFQ=;
+	b=O8WIQROobrFn+e1i0KGUy57eK64aaUvzzezMxsqRcbhR9PvNAAvZ/cvTlJUqUMAw9bKU
+	 aHd2EzZRmeJ43wdiQs1N2cdRmcF0vK+2U9pNA+K/wWRG5vGGhM8ZJpiSpBBIJ6tnphHxb
+	 t8UTOzyKEMqeqzLUSPWRMsJY2Bj6XtlL39ufK8/7kQF0JJ5VZuC7uvAFE8QZH132MvilM
+	 XvAY30iChI3VWQUg6O8lEOCeZREu4aTKAg09I0pzAXZ++COrpWkEYjeVsLO7epfVuLssu
+	 MaHTF8uSPENY+GJAe+ssRMQsONBLeWc3AiyoWHEPevQ1qPIP8BQXCrsG+9zgbak2c/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JmW1dMIA;
-	arc=none smtp.remote-ip=91.218.175.218
-Received: from out-218.mta0.migadu.com (out-218.mta0.migadu.com [91.218.175.218])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hHNysqLU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7E0F606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 12:10:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7E0F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4AEB606A6A7;
+	Wed, 30 Dec 2026 12:10:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JmW1dMIA
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=n+/PoAk7FVCCXyzCxWxEfItTHDMdx9lzCU1O7RjD3TY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798632636; v=1; x=1799237436;
- b=JmW1dMIA6Tp9jHb3Hcp85/VGKyaHtrVX9K1PiGH9E7HoCQguzd7u0SlUk0o2kPFvd4JBrQ2c
- 1ZQgDo02TSycUjgJpoiKzXZnB2e2QwxCckyAhPcn0cmyWWjFERI+wIWQJd+K6GpzZK9c1ZKf3LC
- OA4AIZzEIRuCk8195kqQvk/E=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 20acdec68f91c2b6;
-	Wed, 30 Dec 2026 12:10:34 +0000
-X-Mizu-Trace-ID: 20acdec68f91c2b6
-X-Migadu-Flow: FLOW_OUT
-From: Hao Li <hao.li@linux.dev>
-To: Junseo Lim <zirajs7@gmail.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>,
-	Harry Yoo <harry@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] mm/slub: cap the number of sheaves in each barn
-Date: Wed, 30 Dec 2026 04:10:23 -0800
-Message-ID: <2e8cd90a-1990-4148-adbb-953b881bf9c0@linux.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221112846.17064-1-zirajs7@gmail.com>
-References: <20261221112846.17064-1-zirajs7@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hHNysqLU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C29B1F000D9;
+	Wed, 30 Dec 2026 12:10:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798632642;
+	bh=1YhJVbBixIu/CHlwuD5khNUlyaR0NT/ld35JK5pfSFQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=hHNysqLUk4gASUkIfKvy4H30B4QNlhLEu9Bq/xl5fdz4laORtTNrED/kTdOw/t+Ki
+	 /G9A+wo6o0JugsP59Cb/bBdi5pgoB2B3VDYNXAbvVSUVAQejVzuA/5A+XjBmMmYukq
+	 0G8Z7Qlt+9J9QAGcDaXngmR3bPbhdcIKYee6uKivAAQ15I9IkBebKS+JeehufOgjk3
+	 XQ8goW1Qtrkb1baf0DbB0gXcLlgDZuOP2rvN4x/yu/CFINq7Xc8199Kt0lGEImpYC0
+	 RgZTia2Mv8TYK4r4ihwXOEBZZTQHP3D/ZDA1bpSg8gTHMZkWqN4aQ/YY2Y2ppmr5bV
+	 dzBF6uHXU3jdw==
+Subject: Re: [PATCH v2 3/3] xdp: do not release the ZC buffer when a frame
+ redirect fails
+From: netdev-bot+sashiko@kernel.org
+To: l1za0.sec@gmail.com
+Cc: joshwash@google.com, hramamurthy@google.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, martin.lau@linux.dev,
+ andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, song@kernel.org,
+ yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, jordanrhee@google.com, nktgrg@google.com,
+ maolson@google.com, eddiephillips@google.com, kees@kernel.org,
+ jeroendb@google.com, pkaligineedi@google.com, willemb@google.com,
+ liuhangbin@gmail.com, toke@redhat.com, horms@kernel.org,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Wed, 30 Dec 2026 12:10:39 +0000
+Message-ID: <179863263991.2435140.13159360037789311592@kernel.org>
+In-Reply-To: <20261228080926.1415359-4-l1za0.sec@gmail.com>
+References: <20261228080926.1415359-4-l1za0.sec@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,236 +71,271 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 21, 2026 at 08:28:46PM +0900, Junseo Lim wrote:
-> During __pcs_replace_empty_main(), the per-CPU sheaf lock is released
-> while an empty sheaf is refilled. Other tasks can enter the same path
-> and obtain or allocate more sheaves before the first task returns.
-> The recovery paths then put those sheaves into the barn without
-> enforcing an overall limit. Although this recovery path is uncommon,
-> a userspace workload can trigger it repeatedly, causing the barn
-> to grow well beyond its intended limits.
-> 
-> Enforce a hard limit of 20 sheaves per barn, counting its full, empty,
-> and partial sheaves. Once the limit is reached, free the returned sheaf
-> instead, flushing its objects first if it is full.
-> 
-> Fixes: 2d517aa09bbc ("slab: add opt-in caching layer of percpu sheaves")
-> Signed-off-by: Junseo Lim <zirajs7@gmail.com>
-> ---
-> changelog
-> v1 -> v2:
-> - Drop the eviction of an empty sheaf in barn_put_full_sheaf() (Harry Yoo)
-> 
-> v1: https://lore.kernel.org/linux-mm/20261208140254.6380-1-zirajs7@gmail.com/
-> 
-> I tried limiting each list to 2*MAX_{FULL,EMPTY}_SHEAVES in
-> barn_put_{full,empty}_sheaf() respectively, but this still allowed some
-> overshooting in the adversarial workload. In 20 runs, all of them got up
-> to a total of 40, and two even exceeded that bound, by 7 and 20. So
-> while this limits the overshooting to some extent, there are still
-> interleavings like the one Hao pointed out, where
-> barn_replace_empty_sheaf() turns a full sheaf into an empty one without
-> checking the limit.
-> 
-> To ensure the hard limit, checking the total of full, empty and partial
-> sheaves under barn->lock is reliable, and it has little overhead from
-> what I've tested. In the regular alloc/free paths, the total stays
-> within 10 unless there is a race, since a new sheaf is only added when
-> the barn has no empty sheaf and nr_full is below its limit. So a cap of
-> 20 still leaves some room for rare races. It is also the most that
-> rcu_free_sheaf() would normally leave in the barn (10 full and 10
-> empty).
-> 
-> With this patch, the total stayed at or below 20 in 20 runs of the same
-> workload.
-> 
-> hackbench -T -g 16 -l 30000, 15 runs after one warm-up run:
-> 
->                          mean (s)   stddev (s)
->   unpatched                6.2067       0.0242
->   patched                  6.1984       0.0363
-> 
-> One thing I left as is: at the cap, a sheaf can be flushed and freed with
-> cpu_sheaves->lock held, as Sashiko pointed out. It only happens at the
-> cap and keeps the callers simple, but I can defer it if you prefer.
-> 
-> If there is a better benchmark for this, please let me know.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Maybe you can try the https://github.com/antonblanchard/will-it-scale
-Its mmap testcase could be more sensitive to slab performance.
+Critical: 0 (1) · High: 1 (2) · Medium: 0 · Low: 0
 
-For a change to the alloc/free behavior like this, I'm not quite sure if it
-might introduce any unexpected regressions. CONFIG_SLUB_STATS can provide
-detailed data on slab behavior.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> 
->  mm/slub.c | 78 ++++++++++++++++++++++++++++++++++++-------------------
->  1 file changed, 51 insertions(+), 27 deletions(-)
-> 
-> diff --git a/mm/slub.c b/mm/slub.c
-> index 45e077c7526c..3e9561906c21 100644
-> --- a/mm/slub.c
-> +++ b/mm/slub.c
-> @@ -448,6 +448,7 @@ void stat_add(const struct kmem_cache *s, enum stat_item si, int v)
->  
->  #define MAX_FULL_SHEAVES	10
->  #define MAX_EMPTY_SHEAVES	10
-> +#define MAX_BARN_SHEAVES	(MAX_FULL_SHEAVES + MAX_EMPTY_SHEAVES)
->  
->  struct node_barn {
->  	spinlock_t lock;
-> @@ -3198,8 +3199,8 @@ static struct slab_sheaf *barn_get_empty_sheaf(struct node_barn *barn,
->  
->  /*
->   * The following two functions are used mainly in cases where we have to undo an
-> - * intended action due to a race or cpu migration. Thus they do not check the
-> - * empty or full sheaf limits for simplicity.
-> + * intended action due to a race or cpu migration. The put helpers limit
-> + * the total number of sheaves in the barn.
->   */
->  
->  static void barn_put_empty_sheaf(struct node_barn *barn, struct slab_sheaf *sheaf)
-> @@ -3208,22 +3209,38 @@ static void barn_put_empty_sheaf(struct node_barn *barn, struct slab_sheaf *shea
->  
->  	spin_lock_irqsave(&barn->lock, flags);
->  
-> -	list_add(&sheaf->barn_list, &barn->sheaves_empty);
-> -	barn->nr_empty++;
-> +	if (barn->nr_empty + barn->nr_full +
-> +	    !!barn->sheaf_partial < MAX_BARN_SHEAVES) {
-> +		list_add(&sheaf->barn_list, &barn->sheaves_empty);
-> +		barn->nr_empty++;
-> +		spin_unlock_irqrestore(&barn->lock, flags);
-> +		return;
+New issues:
+- [High] This patch makes octeontx2 leak an XSK buffer on every failed
+  devmap, cpumap or map-less redirect of a zero-copy buffer.
+
+Pre-existing issues:
+- [Critical] This problem wasn't introduced by this patch, but a failed
+  xdp_do_redirect() on an octeontx2 zero-copy queue corrupts memory…
+- [High] This problem wasn't introduced by this patch, but the same leak
+  remains in the zero-copy XDP_TX error paths of i40e, ixgbe, igc, igb,…
+- [High] This problem wasn't introduced by this patch, but
+  __xdp_convert_zc_to_xdp_frame() ignores the fragments of a multi-…
+
+--
+
+xdp: do not release the ZC buffer when a frame redirect fails
+
+This commit changes xdp_do_redirect() so that a zero-copy buffer is copied
+into a new frame without releasing the original XSK buffer first. The XSK
+buffer is released only after a successful redirect, and the copy is released
+if the redirect fails. xdp_convert_zc_to_xdp_frame() keeps releasing the
+buffer for its XDP_TX users.
+
+> diff --git a/net/core/filter.c b/net/core/filter.c
+> index 4e1e1b71049cd..7520eb34e5c8a 100644
+> --- a/net/core/filter.c
+> +++ b/net/core/filter.c
+> @@ -4784,12 +4784,31 @@ int xdp_do_redirect(struct net_device *dev, struct xdp_buff *xdp,
+
+[ ... ]
+
+> +	zc = xdp->rxq->mem.type == MEM_TYPE_XSK_BUFF_POOL;
+> +	if (unlikely(zc))
+> +		xdpf = __xdp_convert_zc_to_xdp_frame(xdp, false);
+> +	else
+> +		xdpf = xdp_convert_buff_to_frame(xdp);
+> +	err = __xdp_do_redirect_frame(ri, dev, xdpf, xdp_prog);
+> +	if (unlikely(zc)) {
+> +		/*
+> +		 * On error, the XSK buffer is still owned and freed by the
+> +		 * driver, only its copy has to be released here.
+> +		 */
+> +		if (!err)
+> +			xsk_buff_free(xdp);
+> +		else if (xdpf)
+> +			xdp_return_frame(xdpf);
+
+[Severity: High]
+Is the XSK buffer really freed by the driver on error for octeontx2?
+
+otx2 registers its zero-copy rxq as MEM_TYPE_XSK_BUFF_POOL, so it takes the
+new zc branch in xdp_do_redirect(). When a devmap, cpumap or map-less
+redirect fails, for example with -EOPNOTSUPP or -ENETDOWN, the driver returns
+false without calling xsk_buff_free():
+
+drivers/net/ethernet/marvell/octeontx2/nic/otx2_txrx.c:
+otx2_xdp_rcv_pkt_handler() {
+	...
+	case XDP_REDIRECT:
+		cq->pool_ptrs++;
+		if (xsk_buff) {
+			err = xdp_do_redirect(pfvf->netdev, xsk_buff, prog);
+			if (!err) {
+				*need_xdp_flush = true;
+				return true;
+			}
+			return false;
+		}
+	...
+}
+
+The only caller, otx2_rcv_pkt_handler(), treats false as not consumed and
+goes on to build an skb, so it does not release the XSK buffer either.
+
+The buffer was already popped from pool->xdp[], and the refill in
+otx2_xsk_pool_alloc_buf() then overwrites that slot:
+
+	pool->xdp[pool->xdp_top++] = xdp;
+
+Before this patch, the conversion inside xdp_do_redirect() released the
+buffer once on this path. Does each failed redirect now leak one XSK buffer
+until the pool is drained and RX refill stops?
+
+Could the otx2 redirect error path call xsk_buff_free(xsk_buff) and return
+true, either in this patch or in a prerequisite patch?
+
+[Severity: Critical]
+This is a pre-existing issue, but can the same otx2 error path also drop a
+page reference it never took, and write past the end of pool->xdp[]?
+
+When xdp_do_redirect() fails for xsk_buff and otx2_xdp_rcv_pkt_handler()
+returns false, otx2_rcv_pkt_handler() continues into the regular skb path.
+otx2_skb_add_frag() then attaches the AF_XDP UMEM page to the skb without a
+get_page():
+
+	page = virt_to_page(va);
+	if (likely(skb_shinfo(skb)->nr_frags < MAX_SKB_FRAGS)) {
+		skb_add_rx_frag(skb, skb_shinfo(skb)->nr_frags, page,
+				va - page_address(page) + off,
+				len - off, pfvf->rbsize);
+
+The UMEM page is not a page_pool page, so napi_pp_put_page() returns false
+when the skb is freed, and skb_netmem_unref() falls through to
+netmem_dec_ref().
+
+Can that let the page be freed while it is still mapped in userspace?
+
+The refill counter is also incremented twice for one popped buffer, first in
+the XDP_REDIRECT case shown above and then in otx2_rcv_pkt_handler():
+
+			if (otx2_skb_add_frag(pfvf, skb, *seg_addr,
+					      seg_size[seg], parse, cq->cq_idx))
+				cq->pool_ptrs++;
+
+pool->xdp[] is allocated with exactly numptrs entries, and the initial fill
+uses all of them. If the XSK pool has spare buffers, can a complete refill
+after a failed redirect make otx2_xsk_pool_alloc_buf() store to
+pool->xdp[numptrs] or beyond?
+
+The stack would also be parsing packet data that the AF_XDP application can
+modify concurrently.
+
+Freeing the XSK buffer and returning true when the redirect fails would
+address both this and the XSK buffer leak described above.
+
 > +	}
->  
->  	spin_unlock_irqrestore(&barn->lock, flags);
-> +	free_empty_sheaf(sheaf->cache, sheaf);
+> +
+> +	return err;
 >  }
+>  EXPORT_SYMBOL_GPL(xdp_do_redirect);
 >  
-> -static void barn_put_full_sheaf(struct node_barn *barn, struct slab_sheaf *sheaf)
-> +static bool barn_put_full_sheaf(struct node_barn *barn, struct slab_sheaf *sheaf)
+> diff --git a/net/core/xdp.c b/net/core/xdp.c
+> index 1d679e8fd6493..0466b1d62231e 100644
+> --- a/net/core/xdp.c
+> +++ b/net/core/xdp.c
+> @@ -573,7 +573,8 @@ void xdp_attachment_setup(struct xdp_attachment_info *info,
+>  }
+>  EXPORT_SYMBOL_GPL(xdp_attachment_setup);
+>  
+> -struct xdp_frame *xdp_convert_zc_to_xdp_frame(struct xdp_buff *xdp)
+> +struct xdp_frame *
+> +__xdp_convert_zc_to_xdp_frame(struct xdp_buff *xdp, bool release)
 >  {
->  	unsigned long flags;
+>  	unsigned int metasize, totsize;
+>  	void *addr, *data_to_copy;
+
+[Severity: High]
+This isn't a bug introduced by this patch, but what happens to the fragments
+of a multi-buffer zero-copy xdp_buff in __xdp_convert_zc_to_xdp_frame()?
+
+The size calculation, the page-fit check and the memcpy() cover only the
+linear head, and the memset() leaves xdpf->flags at zero:
+
+	totsize = xdp->data_end - xdp->data + metasize;
+
+	if (sizeof(*xdpf) + totsize > SKB_WITH_OVERHEAD(PAGE_SIZE))
+		return NULL;
+	...
+	memset(xdpf, 0, sizeof(*xdpf));
+
+i40e_clean_rx_irq_zc() and ice_clean_rx_irq_zc() build multi-buffer packets
+with xsk_buff_add_frag() and pass the head to the XDP program. If the program
+redirects such a packet to a devmap, cpumap or ifindex target:
+
+xdp_do_redirect()
+  __xdp_convert_zc_to_xdp_frame()   copies only the head buffer
+  __xdp_do_redirect_frame()         sees a frame without the frags flag
+  xsk_buff_free()                   releases the head and all fragments
+
+Since xdp_frame_has_frags() is false for the copy, the
+NETDEV_XDP_ACT_NDO_XMIT_SG check in __xdp_enqueue() passes, and
+cpu_map_enqueue() accepts the frame as well.
+
+Is the packet then forwarded truncated to its first buffer while
+xdp_do_redirect() returns 0?
+
+The kernel-doc added below for xdp_convert_zc_to_xdp_frame() describes
+copying the buffer, or returning NULL if the data does not fit into a page,
+and does not mention that fragments are dropped.
+
+Could the conversion either copy the fragments, as xdp_build_skb_from_zc()
+does, or return NULL when xdp_buff_has_frags() is true? With the new
+ownership rule, NULL would give -EOVERFLOW, and drivers that free the buffer
+on error would drop the packet cleanly.
+
+[ ... ]
+
+> @@ -607,9 +608,23 @@ struct xdp_frame *xdp_convert_zc_to_xdp_frame(struct xdp_buff *xdp)
+>  	xdpf->frame_sz = PAGE_SIZE;
+>  	xdpf->mem_type = MEM_TYPE_PAGE_ORDER0;
 >  
->  	spin_lock_irqsave(&barn->lock, flags);
->  
-> -	list_add(&sheaf->barn_list, &barn->sheaves_full);
-> -	barn->nr_full++;
-> +	if (barn->nr_empty + barn->nr_full +
-> +	    !!barn->sheaf_partial < MAX_BARN_SHEAVES) {
-> +		list_add(&sheaf->barn_list, &barn->sheaves_full);
-> +		barn->nr_full++;
-> +		spin_unlock_irqrestore(&barn->lock, flags);
-> +		return true;
-> +	}
->  
->  	spin_unlock_irqrestore(&barn->lock, flags);
+> -	xsk_buff_free(xdp);
+> +	if (release)
+> +		xsk_buff_free(xdp);
 > +
-> +	sheaf_flush_unused(sheaf->cache, sheaf);
-> +	free_empty_sheaf(sheaf->cache, sheaf);
+>  	return xdpf;
+>  }
 > +
-> +	return false;
->  }
->  
->  static struct slab_sheaf *barn_get_full_or_empty_sheaf(struct node_barn *barn)
-> @@ -4828,9 +4845,8 @@ __pcs_replace_empty_main(struct kmem_cache *s, struct slub_percpu_sheaves *pcs,
->  
->  	/*
->  	 * If we put any empty or full sheaf to the barn below, it's due to
-> -	 * racing or being migrated to a different cpu. Breaching the barn's
-> -	 * sheaf limits should be thus rare enough so just ignore them to
-> -	 * simplify the recovery.
-> +	 * racing or being migrated to a different cpu. The put helpers
-> +	 * discard excess sheaves to keep the barn within its total limit.
->  	 */
->  
->  	if (pcs->main->size == 0) {
-> @@ -4854,8 +4870,10 @@ __pcs_replace_empty_main(struct kmem_cache *s, struct slub_percpu_sheaves *pcs,
->  	}
->  
->  barn_put:
-> -	barn_put_full_sheaf(barn, full);
-> -	stat(s, BARN_PUT);
-> +	if (barn_put_full_sheaf(barn, full))
-> +		stat(s, BARN_PUT);
-> +	else
-> +		stat(s, BARN_PUT_FAIL);
->  
->  	return pcs;
->  }
-> @@ -5344,8 +5362,10 @@ void kmem_cache_return_sheaf(struct kmem_cache *s, gfp_t gfp,
->  		return;
->  	}
->  
-> -	barn_put_full_sheaf(barn, sheaf);
-> -	stat(s, BARN_PUT);
-> +	if (barn_put_full_sheaf(barn, sheaf))
-> +		stat(s, BARN_PUT);
-> +	else
-> +		stat(s, BARN_PUT_FAIL);
->  }
->  
->  /*
-> @@ -5953,14 +5973,14 @@ static void __slab_free(struct kmem_cache *s, struct slab *slab,
->   * the empty sheaf, we need to handle some unlikely but possible cases.
->   *
->   * If we put any sheaf to barn here, it's because we were interrupted or have
-> - * been migrated to a different cpu, which should be rare enough so just ignore
-> - * the barn's limits to simplify the handling.
-> + * been migrated to a different cpu. The put helpers discard excess sheaves
-> + * to keep the barn within its total limit.
->   *
->   * An alternative scenario that gets us here is when we fail
->   * barn_replace_full_sheaf(), because there's no empty sheaf available in the
-> - * barn, so we had to allocate it by alloc_empty_sheaf(). But because we saw the
-> - * limit on full sheaves was not exceeded, we assume it didn't change and just
-> - * put the full sheaf there.
-> + * barn, so we had to allocate it by alloc_empty_sheaf(). If the barn is full
-> + * when we return the displaced full sheaf, barn_put_full_sheaf() flushes and
-> + * frees it.
->   */
->  static void __pcs_install_empty_sheaf(struct kmem_cache *s,
->  		struct slub_percpu_sheaves *pcs, struct slab_sheaf *empty,
-> @@ -5995,9 +6015,11 @@ static void __pcs_install_empty_sheaf(struct kmem_cache *s,
->  	 * We probably failed barn_replace_full_sheaf() due to no empty sheaf
->  	 * available there, but we allocated one, so finish the job.
->  	 */
-> -	barn_put_full_sheaf(barn, pcs->main);
-> -	stat(s, BARN_PUT);
-> -	pcs->main = empty;
-> +	swap(pcs->main, empty);
-> +	if (barn_put_full_sheaf(barn, empty))
-> +		stat(s, BARN_PUT);
-> +	else
-> +		stat(s, BARN_PUT_FAIL);
->  }
->  
->  /*
-> @@ -6191,14 +6213,16 @@ static void rcu_free_sheaf(struct rcu_head *head)
->  		goto empty;
->  
->  	/*
-> -	 * Checking nr_full/nr_empty outside lock avoids contention in case the
-> -	 * barn is at the respective limit. Due to the race we might go over the
-> -	 * limit but that should be rare and harmless.
-> +	 * Checking nr_full outside the lock avoids contention when the full
-> +	 * list is at its limit. The put helper enforces the total limit
-> +	 * under the lock.
->  	 */
->  
->  	if (data_race(barn->nr_full) < MAX_FULL_SHEAVES) {
-> -		stat(s, BARN_PUT);
-> -		barn_put_full_sheaf(barn, sheaf);
-> +		if (barn_put_full_sheaf(barn, sheaf))
-> +			stat(s, BARN_PUT);
-> +		else
-> +			stat(s, BARN_PUT_FAIL);
->  		return;
->  	}
->  
-> -- 
-> 2.56.1
-> 
+> +/**
+> + * xdp_convert_zc_to_xdp_frame - copy an XSk buffer into a new &xdp_frame
+> + * @xdp: XSk buffer to copy, freed if the copy succeeds
+> + *
+> + * Return: new %MEM_TYPE_PAGE_ORDER0 frame, or %NULL if the data does not
+> + * fit into a page or the allocation fails.
+> + */
+> +struct xdp_frame *xdp_convert_zc_to_xdp_frame(struct xdp_buff *xdp)
+> +{
+> +	return __xdp_convert_zc_to_xdp_frame(xdp, true);
+
+[Severity: High]
+This is a pre-existing issue, but do the XDP_TX users of
+xdp_convert_zc_to_xdp_frame() leak the copied page in the same way when the
+transmit fails?
+
+The XSK buffer is released here as soon as the copy succeeds, before the
+driver knows whether the frame was queued. In i40e, for example, a full XDP
+TX ring gives:
+
+i40e_xmit_xdp_tx_ring()
+  xdp_convert_buff_to_frame()     copies, releases the XSK buffer
+  i40e_xmit_xdp_ring()            returns I40E_XDP_CONSUMED, xdpf not freed
+
+i40e_handle_xdp_result_zc()
+  xsk_buff_free(xdp_buff)         releases the XSK buffer again
+
+The only pointer to the copied page is lost at that point. Similar zero-copy
+error paths appear in:
+
+  ixgbe:      ixgbe_run_xdp_zc(), when ixgbe_xmit_xdp_ring() finds too few
+              descriptors
+  igc:        igc_xdp_xmit_back(), when igc_xdp_init_tx_descriptor() fails
+  igb:        igb_xdp_xmit_back(), on a full ring or when tx_ring is NULL
+  tsnep:      tsnep_xdp_xmit_back(), on a full ring
+  icssg:      emac_run_xdp(), when emac_xmit_xdp_frame() has no descriptor
+  virtio_net: virtnet_xdp_handler(), only when virtnet_xdp_xmit() returns a
+              negative error
+
+The second xsk_buff_free() looks harmless in these loops today, because
+nothing is allocated between the two releases and xp_free() ignores a buffer
+that is already on the free list. The page leak remains.
+
+The commit message says the releasing behaviour is kept "for its XDP_TX
+users". Could it also mention that these users have the same defect?
+
+The earlier commit "gve: free converted XDP frame when DQO XDP_TX fails" in
+this series fixes this leak for gve.
+
+Could the other drivers return the copied frame on failure and skip the
+second release, as stmmac_xdp_xmit_back() and mlx5e_xmit_xdp_buff() already
+do? A non-releasing conversion would be another option, but
+__xdp_convert_zc_to_xdp_frame() is not exported to modules.
+
+> +}
+>  EXPORT_SYMBOL_GPL(xdp_convert_zc_to_xdp_frame);
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228080926.1415359-1-l1za0.sec%40gmail.com
