@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798652279;
-	b=fze5RxjV3HBpOkggLxrIEk8Nime8YpI/vuAz77whOqj3bYDDNChLDye3NQlQoBT3c4AB
-	 2W522WE1Ahh/flPGZf2K7kY36sUGshY3LoWigED2AdRPRQHS8sG/lYJGXHYrUhXKA7XmV
-	 P8aQKZC0X5KS3TH3ZZ4lWMlO1YqTucbfIrqfOAvjCLb4vZLxGFOxQB5obJ+Af7DZknWib
-	 CSBzKBbocsnMu0T13QMHxjzMZUh0upH1BlGVaorv7U9tG24ab6iSMcH5qNXQ05og/IkNG
-	 j2bHPcf4mcx+POGDjdTRiCmV793/JsasEsUC/G+8EfTERwuyIgJgQeWMCc2osA8L+oA==
+	t=1798652281;
+	b=xy5ZUMj/iJDxbHH96LY1g7havtbZCiFsLT6VAIBMMePfVn1EDB+GXiTMmtMpcjZwLm02
+	 FbDcsAEfgSiC1nIi+8ZWpNLXbJUTmW9hPyqeerHrRBxJqCtFOdUCi3OGGvuCc+wSkRAx3
+	 JV1UJsvLt0EVz+SDQbx24Ots+DvH9k2hffwZCOKTwfAC8F2ZdwPPsaBW4jkXn2m7WzXai
+	 SiuLmJNTsok/p5kby69PI71yGW6xTL0cucfI8lLyUP4PNBW/aSuptiKbOrlQKEeT8noEM
+	 fhhRxPMyv2pZDtScym0flV8FMhUJ67G+JkqzJIJOZZNx4eNTwZQv35AQcQ+1Cpe8M0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798652279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798652281;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=8aCLESdIpo6Tk/B1awaSpf7bcHaATDh9xv7FQZTUePs=;
-	b=3eJYekeBDW9CdTQ5Dxz1YLmln9vCT4FRAc917FV6j+p4NfQIUlSph7fGhJRVvRFH9ld1
-	 YJ7rmMrDfMvVqIPoRMdiRCcMErArOgvVHhDXTs1p4z/GNFa2CloiNJn7tDNSps1D/kiBV
-	 A7zZmgjzrDOuUYg6LBTDggwJq+uL0YE487gN0ywdo4Y5nnowLqVbFTmBcfI6niuRVrb8h
-	 f2K6/+U48NbOTB7pB5pUhBB8JIGdszEcxgqho/b2SQfyAvmZrsu3gSHX0xlzjgiRIhdW2
-	 0siloP2/z9Lpj6voe1nmx4Uy8iydQeklZRewWHNCr8/LKbq6fCVnwQAAReUigJAumMA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=1FdN/OJzMqXJAvs3JpuDssrD5sLawRwCN3iG9XhIEGo=;
+	b=ujoXuv203bIVrnO5b25elmyw64UVCjRmRwZvqf7odx/3RL6zwg/tRwBLiiV91qkKEYy/
+	 SCoz2iG6LrhmbuT7l7iRtn/QqczZ0rmgOx2zFCe9+UT+8ioo4Qe+A00KchnkWvvv2cChu
+	 0BY1yub+rvY+13De+JjpIk6FNAeyHSlSkH4D/OHD8Ly+9eaBBHwbmGWt9nuHQAjsgkNj7
+	 G8rVWqaIjtKHapmJ6kC/E7Gp5se9orpi078/FIWilSJICCFFF+0m6iJUYzjVX8IIQCNY3
+	 22okMEnWOe0P1fBAlH9XqgAqwOtCRSaw4cMfjU5uxQIVd95JY42hXUopB+ZEWql/X/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JtM41RFR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="God9b/fj";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F22AB606A31F;
-	Wed, 30 Dec 2026 17:37:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD17A606A68B;
+	Wed, 30 Dec 2026 17:38:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JtM41RFR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE1BD1F000C2;
-	Wed, 30 Dec 2026 17:37:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=God9b/fj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51EAD1F000CE;
+	Wed, 30 Dec 2026 17:38:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798652278;
-	bh=8aCLESdIpo6Tk/B1awaSpf7bcHaATDh9xv7FQZTUePs=;
-	h=From:To:Cc:Subject:Date;
-	b=JtM41RFRsDas1sygxgvYVx33wssJKDyFLofKi5g2ywp9rwXdvc17Y8Lubr1RQCTYg
-	 FxldLKCYML4ZYAI5QSUJMeV7eRlsn2G7546ucdacWDhBdHBJIb25or9MJKY89xnjSh
-	 tdJs/Gs4NQow2OfmHM1Io45oGvgCkRySklqA5mAiHmonOOdKzVoOCKOmnbhzx4LP5A
-	 sxFHCx4ZHkKVaO1QWWSTsZ0TZdzv7aUEATBpAZ64M+8MJj1rWE8D51elA1j3MjXgPE
-	 UpkF7egjnuz/RMn+bDrP7y/Wj5t5fYNjt8h/pgmQY3+iTqwJxjEKOwv6EiWpVNCdo7
-	 7KHTybLzpk2SA==
+	s=k20260515; t=1798652281;
+	bh=1FdN/OJzMqXJAvs3JpuDssrD5sLawRwCN3iG9XhIEGo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=God9b/fj31PKYGvmXo61HZOUh5lLhYAEMcKE9PSKjYgSG7ICFLXCLFDpHp5phiuJN
+	 7AHhRw0Pb/ylAaFSogSMfoZ9kHwZdCwwlFWeV3Q2CzX0eorM5eNLOmb9dM3Mcy4qKf
+	 hfw/qWqj4axmIwUX10KYynm3rB8pxKhgQkhWG+hUUEIoYOD4hFPgSjCcrd/x3vQgZ6
+	 3NVdQyPRyrkt0GyG8xV1KWOYQIcyeYXN7Y+qF99ff/SvienVPpaJFD9njJzEExceVO
+	 JC2uLZXMLn0+MC1jE0uhpz99eRHx70yjs0QreEcaDrN1sLHXVIsEJOdJC01FelGrZD
+	 7fR14voVKTF5g==
 From: Pasha Tatashin <tatashin@kernel.org>
 To: arnd@arndb.de,
 	bp@alien8.de,
@@ -56,10 +56,12 @@ Cc: akpm@linux-foundation.org,
 	linux-kernel@vger.kernel.org,
 	linux-mm@kvack.org,
 	liveupdate@lists.linux.dev
-Subject: [PATCH v2 0/4] kho: fix vmalloc restore and harden early boot
-Date: Wed, 30 Dec 2026 12:37:52 -0500
-Message-ID: <20261230173756.3150552-1-tatashin@kernel.org>
+Subject: [PATCH v2 2/4] kho: account restored vmalloc pages in NR_VMALLOC
+Date: Wed, 30 Dec 2026 12:37:54 -0500
+Message-ID: <20261230173756.3150552-3-tatashin@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+In-Reply-To: <20261230173756.3150552-1-tatashin@kernel.org>
+References: <20261230173756.3150552-1-tatashin@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,41 +73,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-While I was working on the kho-ro series, my AI agents found several
-latent issues.
+Restoring a vmalloc area bypasses the allocator that charges
+NR_VMALLOC. VmallocUsed therefore omits the restored pages. When
+vfree() eventually subtracts them, the counter stays too low even after
+the area is gone.
 
-This series addresses the kho-specific issues independently of kho-ro.
-Only the second patch carries a Fixes: tag. The first patch fixes a
-leak only on restore failure under memory pressure, and the last two
-harden early boot against malformed bootmem handover records.
+Charge each contiguous block of pages once on its first page, after the
+mapping succeeds and before publishing the vm_struct. This leaves the
+failure paths with no charge to undo.
 
-The two vmalloc fixes come first because both problems can occur with
-valid handover data. The last patch needs the helper in the third. The
-series is based on liveupdate/next.
+Fixes: a667300bd53f ("kho: add support for preserving vmalloc allocations")
+Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
+---
+ kernel/liveupdate/kho_core.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Changes in v2:
-- Split the generic x86/boot patches out for the tip tree and the
-  mm/early_ioremap patch out for the mm tree (Mike Rapoport).
-- Patch 1: drop the Fixes: tag and metadata-validity phrasing, and
-  reword "Restoring a run" to reference kho_restore_pages() (Mike
-  Rapoport).
-- Patch 2: charge NR_VMALLOC once per contig_pages chunk instead of per
-  page, and drop cond_resched() and the sched.h include (Mike Rapoport).
-- Collect Chris Down's Reviewed-by and Tested-by tags on patches 1, 3,
-  and 4 (omitted on patch 2 due to the code change).
-
-v1: https://lore.kernel.org/all/20261224202839.438231-1-tatashin@kernel.org
-
-Pasha Tatashin (4):
-  kho: free restored vmalloc pages on failure
-  kho: account restored vmalloc pages in NR_VMALLOC
-  kho: validate the bootmem array address and length
-  x86/boot: validate kho bootmem before choosing a KASLR slot
-
- arch/x86/boot/compressed/kaslr.c     |  5 +++++
- include/asm-generic/kexec_handover.h | 14 ++++++++++++++
- kernel/liveupdate/kho_core.c         | 19 ++++++++++++++++++-
- 3 files changed, 37 insertions(+), 1 deletion(-)
-
-
-base-commit: 507b1167dcd868ab7ad0fdb92051a723aa4bb44d
+diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
+index f185cf24f7d9..c19700b0b485 100644
+--- a/kernel/liveupdate/kho_core.c
++++ b/kernel/liveupdate/kho_core.c
+@@ -30,6 +30,7 @@
+ #include <linux/sort.h>
+ #include <linux/unaligned.h>
+ #include <linux/vmalloc.h>
++#include <linux/vmstat.h>
+ 
+ #include <asm/early_ioremap.h>
+ 
+@@ -1561,6 +1562,10 @@ void *kho_restore_vmalloc(const struct kho_vmalloc *preservation)
+ 	if (err)
+ 		goto err_free_vm_area;
+ 
++	/* Balance vm_area_free_pages() when the restored mapping is freed. */
++	for (unsigned long i = 0; i < total_pages; i += contig_pages)
++		mod_lruvec_page_state(pages[i], NR_VMALLOC, contig_pages);
++
+ 	area->nr_pages = total_pages;
+ 	area->pages = pages;
+ 
