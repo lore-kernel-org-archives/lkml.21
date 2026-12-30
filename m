@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798660282;
-	b=b0q3Nd8Ti3ck9cCUlQa/pWI0zi8+tdg8jCJJp5covpZ0SMo2WyUUyftEBopWERWPEJgp
-	 h7JX98omFmKAs4rZ2t0/6Fg5pbCXf4Qze7YMVXTUKa3j5BJLAE42VHqjZ7u3+4W2domFU
-	 bLN5VfGr9nD5FyQmREgyDtBW0Rjfxx1Jto/fo1Dj99+VbwKSmAZDJHzCAS76sRC2uiEvH
-	 KG+t0p/vXAqZB+TyGDNCAccBiztozrpkpBj7UXqM3Dt4kPAuyNthXb/ZCtSYWuGeO7vQY
-	 PD81TXy3kNULUAnp0+Y5TMydtcy6xu/cf5+5fVwAx1fglNtaYRKkrV3HZUpc5/r5lRw==
+	t=1798660281;
+	b=YAX2RtAHYHoH7LglCEvqtNkSYKQzP1U3G0ZaDO/kCSZn7D8oF95hjpdWyJuh2KIWvyfM
+	 i47z2Qq1q5JSHJxaqkCfoJFG24jwGWBWzni0uETjfW3YcmIDJm1L3wLvlvVpSbN5/KMpf
+	 R8MVi5uNs4/32eWimj05G9CklagR0VoAHF4Nu4Y7KSiKFE216wImqdaHZFdOpsA32PnVI
+	 lAFezRizKM0NxDkIFg7kpXUiIyNCE5gnybLlyusxa3UpaxWLBKaO2hmARkOu1B2N1+9Ci
+	 Jm9oQF6g/AmaBRqVjyxDF8ciGKM1kg9ImgXvguqk+e3asK29qRNKIWNPdYLpoXZG66A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660281;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vnezw7CwXm6jVEpX4tnbQuevKtqoKpUjvNuRVCEdgzM=;
-	b=oPljEQDlOPN2MiKP9z59hA0LWGx8MDmDReb1HZkYtLWU+wvOUg5zjm7aIX5p5GlkK2NL
-	 9d9iZF+1k23ch0d7t9qwPhbacf3VFpf/gG5RfBlYfP339mf1aUTA1Sx3/lpFRq6axjGJe
-	 8+6N9GXEWmvmAxO/HbUMjvwQYbdwV/27PdTitWUdB5lT/+nTiEXYgvUnPDeZnzYtpJ2HU
-	 l7anAErXy3NF6vKHyu9zy0Kzteqizc7jHG9eNTP8ulQ2rLpEQPtiiAQNth9HhmBJC3OrE
-	 h8OBp9jCnaFahJRVmSl8Rc6Io+0PKO2j+CLSxSu4t9qdBBepda1QZ7PsOGDnhSd3utw==
+	bh=xZhFL7ORFer+S8A9UlIOydKcd864NUjboW82to1u8K0=;
+	b=jXpdEU0k4MjpPPLZTtJ+DvyR9rD4j8ZJ9fJgtiJNQn/qbIcjP3AqXUX5z1y4eY2Q6sJs
+	 VEoXKdGlBFV+ZuajEq+QefrECF4AOokbcQgMeG0IVMdtycIrJ7Y1CGelUOi0QSNLfBaPP
+	 hrC7AcBfqsXbOf7FboX2VEzcx8vc1b9TsB6ea/NEn5VbpBV/WI5AzeYU8opIYUSsMfOcz
+	 McMJr20ZU0vvuROB/H1Tj036+ELr2/fF9/QHCPU/9jDAA1zIcvG4H5lZRyQ1hley3gr0K
+	 B1esw70GLAL/QIbj5bUwPZCSp1A/eBVGUr5pHZplOdjUEKwYT0/EZIvY8fuOXS70ZxQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8lCEwg2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OxhqnWEf;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A663E606A6A8;
-	Wed, 30 Dec 2026 19:51:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 985A5606A68A;
+	Wed, 30 Dec 2026 19:51:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K8lCEwg2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OxhqnWEf
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798660282;
-	b=YO+FGvpHkb1RiPy0RQ7unrgAUR95ROi8MaBJjgpY3V5SoBHA0sdG7XqncBIq1Om6ZpUJ
-	 xce4z3p07txvgaLsYmBCDJAo14/t+fxxOXg0YjLL8EEMPykTQ7xqNkWTiABjDawDtiIGP
-	 jMsu7Bzcoru6xMqrdpz2iKqdUdoO0kvVONyNXg2OHGoX7R8+ngKrKlPALWiGadrnFgZAR
-	 2Bk6KqpLpf3qucZWrHNFdbD4sQD5VJTAiT5JIZw/F+OdYrm/SgnOAepamF49SQNsMWTxS
-	 XgFpPR8/CIVHsX/KEuEaeUvIxivx6tNMdvnnu7So5fABhWPMFJLsg8PBhMIL1KgVA8A==
+	t=1798660281;
+	b=Dr95pY9+sfdMtRKyjP/CyMIB+Ic9I27sbLd84/inK3TxbRnbFfbeg4XK07MFXP7wTf0C
+	 69vic9/RJOX7kp6b9RvN8EAPEafdNo7l6DluisRAUK+TUWj7iIiUqpXWRXVGFsOAGUR4q
+	 6CoxoUK4jxWhPFK9Oocr8zMoT4XLcB2bIxbXXNaKuXG1BF14oQZUvZQXEbacQt3aeVCna
+	 0Wv4ocmFd9VPhYyqP33SvvAgqXfuCcikN7cCN6r2n6hGZSi+5Ijhn1zsW6t8ii3duczZR
+	 GgMpeICSbmCRgUTz0O7CrxZVoLwxFFTvf6Obf6fFbKzzdgAz8Dhe/pHzXG4sU9RoGnw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798660282;
+	c=relaxed/relaxed; t=1798660281;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=vnezw7CwXm6jVEpX4tnbQuevKtqoKpUjvNuRVCEdgzM=;
-	b=SBaPtSWL1wHUkoO3PTLzujOL/4lKGfgNHsISzrbbNQnKexMaimh64j0W7oV5De/wCwEg
-	 CQn99RnjrUkxXuT6VGFWbeEBoxm5mkTzE+bFQpFXxogcr6qtNwCWiiYqQkIONRTBONKlK
-	 ksYpdmuUNSOT5TStUHYxiNZufZo9qf5wxdvLammI//J8tnfMfmKEYb6/dnFQvMXwzb/lW
-	 LFQpsXIQtnFqEQQMCtIR7OQZ8Nbd5LXX5JbeYk8rgMLJXxoOqLmHx+1nx+7ft9+Hszvdf
-	 6c4N0m/7ICdF93Nazre6GsELZ0MO08DOSPbpijcdm23eAAe3GyeHMi86bXYdRVMsdoQ==
+	bh=xZhFL7ORFer+S8A9UlIOydKcd864NUjboW82to1u8K0=;
+	b=sSo9PXezvYnROMUzeZQKBo89fJsow9KyfIfzEUU8ppc8u5VehHEJj8sjCaoNAwHdmeTw
+	 VxF6tA0AAQ4ioBz4X7qQpovcYx2bqvNcopBL8eNUsSyoNiBZxUlAwUtKMU+ffpM3UC+qN
+	 mUB096jratMoUgp4sCkrl6Ypz3rEuc7IK+qw9APb/g5y1YaqkPp8xcGNz+ttNu0MjkFJF
+	 NRSSmbm1C/5IxqM4o6eOhTqvXg6V7UpUJuu+WM6miqgPEA36DYdEsZK0L3hxS6ytGMn8b
+	 RM0gFw2G4UaJ/rdQa4RUus/7FXEOMTEp1+sdme+gE3Ev/1VnVm1TL2+gQgBzVsqNaCQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7F4621F000E8;
-	Wed, 30 Dec 2026 19:51:21 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id A920A1F000DA;
+	Wed, 30 Dec 2026 19:51:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798660282;
-	bh=vnezw7CwXm6jVEpX4tnbQuevKtqoKpUjvNuRVCEdgzM=;
+	s=k20260515; t=1798660281;
+	bh=xZhFL7ORFer+S8A9UlIOydKcd864NUjboW82to1u8K0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=K8lCEwg2lNev67O5zYBC8v7ZS/F9QyyKxmdMgIvWpGFWoZc0PE3tIBFJYsBULKn7e
-	 0AeI4zCnIaOtJX6UW/J1kt133WBdEF892qKGWOqd2gJrMTsWQ0OsOkM7p3HLGWrO2k
-	 lxQvkc3Llhbm2JJQcst0ttyDjVBCFLJGtWc8KOLFCKqIh26peeBA9Ig6ruoIOfD7fc
-	 BB9V0JFVZWGRpWslHtOoyu7059veLAmMdo1BP9AkPeeck7h6kdaDoI2zUjXJBY+dEL
-	 govjK8ToCMD0CQmEFwnlmeisdKRiv4n3ojB6/cfGvX4n0xVelLnnUKI6lMjTmlhe9z
-	 zjxr+ZhvkqBmQ==
+	b=OxhqnWEfPLI0nu3PMJEhfU5Fkc3+BdJf/7QTPHB9kMKj6/qG5bdSueMldpHqaNt8l
+	 PT29l8QtTYikSHIWIRUYV1NbTtAv2Jwmd+4BYCj9it0a5XLhvxj5lp9zYdIFQNH52H
+	 tKht0Pp5aCvSBq0H7TuNJs6uYesMjfoJbhh98VyKl4xJKtzOO14JuFh9JDuzXtAYCH
+	 W5gKc56P/Y2HsG0kQD5PM4WlvarJMWbEjAgBqSk7GRlET0meJDJfrjSrpMhBUXAQaB
+	 YYKz886YGlp28W/4m4NcihIjwYcLDEZjluuSfZTKXzOyULeHbO7rc2BmrVonRN/mem
+	 DGwM3Afnw/seA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 099AA58C52;
-	Wed, 30 Dec 2026 19:51:21 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 31BAB58C44;
+	Wed, 30 Dec 2026 19:51:20 +0000 (UTC)
 From: Vladlen Grachev via B4 Relay <devnull+webholt.gmail.com@kernel.org>
-Date: Wed, 30 Dec 2026 19:50:20 +0000
-Subject: [PATCH 4/4] arm64: dts: qcom: msm8996-oneplus3t: Add the S6E3FA3
- panel variant
+Date: Wed, 30 Dec 2026 19:50:17 +0000
+Subject: [PATCH 1/4] dt-bindings: display: panel: Add Samsung S6E3FA3 and
+ S6E3FA5
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-op3t-panel-v1-4-86800fa5ea80@gmail.com>
+Message-Id: <20261230-op3t-panel-v1-1-86800fa5ea80@gmail.com>
 References: <20261230-op3t-panel-v1-0-86800fa5ea80@gmail.com>
 In-Reply-To: <20261230-op3t-panel-v1-0-86800fa5ea80@gmail.com>
 To: Vladlen Grachev <webholt@gmail.com>, 
@@ -99,11 +99,11 @@ To: Vladlen Grachev <webholt@gmail.com>,
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798660279; l=3086;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798660278; l=2572;
  i=webholt@gmail.com; s=20261029; h=from:subject:message-id;
- bh=i4SFZXnXA1COO81XF7gT/6bFIc1JDMlJS6ShUa6ktNQ=;
- b=ouT/aBNo94xQBj7WLSl9OtqpgTcE18ruazbceCC3oCbXCfKA43vYE964luIfpECKG2ychTfSU
- TPjby1lppN9B2ESjgNUzoMTN9ZWatxjpg4DXUDt+vwqeaXmC4I4aQeT
+ bh=DueptHAY6iHQKuEmoazh3pNaanoECPj1DqNxtelsXfs=;
+ b=nYMstxzxnu3rspDP7ADFUrpYJ2/rb+TKcNwqHY1JSGD8vkyWEqj/WnpaZm5B7Z7u5RI/Fr5ug
+ 3A4/kJsjtyDA611I5/3H4In4NuLNEBfGvaeJDKGsBOJMC3FjJvei7eK
 X-Developer-Key: i=webholt@gmail.com; a=ed25519;
  pk=8kq937AiLEx3pRQ9J+BUXm28cQqT4RyMTPY5dyb04kc=
 X-Endpoint-Received: by B4 Relay for webholt@gmail.com/20261029 with
@@ -114,90 +114,99 @@ Content-Transfer-Encoding: 7bit
 
 From: Vladlen Grachev <webholt@gmail.com>
 
-Some OnePlus 3T units have the Samsung S6E3FA3 panel instead of the
-S6E3FA5, so they need a different panel compatible. Split the 3T dts
-into a dtsi and a dts for each panel.
+Add a binding for the 1080x1920 AMOLED command mode DSI panels with the
+Samsung S6E3FA3 and S6E3FA5 display controllers. The OnePlus 3 uses the
+S6E3FA3, the OnePlus 3T was made with either of them, and the OnePlus 5
+uses the S6E3FA5. In the vendor device tree of the OnePlus 3 and 3T,
+both panels use the same supplies, GPIOs and timings. Only the init
+sequence is different.
+
+The model names of the panels themselves are not known, so the
+compatibles name the controllers.
 
 Signed-off-by: Vladlen Grachev <webholt@gmail.com>
 ---
- arch/arm64/boot/dts/qcom/Makefile                          |  3 ++-
- arch/arm64/boot/dts/qcom/msm8996-oneplus3t-s6e3fa3.dts     | 14 ++++++++++++++
- arch/arm64/boot/dts/qcom/msm8996-oneplus3t-s6e3fa5.dts     | 14 ++++++++++++++
- .../qcom/{msm8996-oneplus3t.dts => msm8996-oneplus3t.dtsi} |  4 ----
- 4 files changed, 30 insertions(+), 5 deletions(-)
+ .../bindings/display/panel/samsung,s6e3fa5.yaml    | 72 ++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 61659615615e..b725041ac1d3 100644
---- a/arch/arm64/boot/dts/qcom/Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -189,7 +189,8 @@ dtb-$(CONFIG_ARCH_QCOM)	+= msm8994-sony-xperia-kitakami-sumire.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8994-sony-xperia-kitakami-suzuran.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8996-mtp.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8996-oneplus3.dtb
--dtb-$(CONFIG_ARCH_QCOM)	+= msm8996-oneplus3t.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= msm8996-oneplus3t-s6e3fa3.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= msm8996-oneplus3t-s6e3fa5.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8996-sony-xperia-tone-dora.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8996-sony-xperia-tone-kagura.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8996-sony-xperia-tone-keyaki.dtb
-diff --git a/arch/arm64/boot/dts/qcom/msm8996-oneplus3t-s6e3fa3.dts b/arch/arm64/boot/dts/qcom/msm8996-oneplus3t-s6e3fa3.dts
+diff --git a/Documentation/devicetree/bindings/display/panel/samsung,s6e3fa5.yaml b/Documentation/devicetree/bindings/display/panel/samsung,s6e3fa5.yaml
 new file mode 100644
-index 000000000000..d1e7f0dc62a1
+index 000000000000..fa0fc77205ef
 --- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/msm8996-oneplus3t-s6e3fa3.dts
-@@ -0,0 +1,14 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * OnePlus 3T with the Samsung S6E3FA3 panel.
-+ */
++++ b/Documentation/devicetree/bindings/display/panel/samsung,s6e3fa5.yaml
+@@ -0,0 +1,72 @@
++# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/panel/samsung,s6e3fa5.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+#include "msm8996-oneplus3t.dtsi"
++title: Samsung S6E3FA3 and S6E3FA5 AMOLED DSI panels
 +
-+/ {
-+	model = "OnePlus 3T (S6E3FA3)";
-+};
++maintainers:
++  - Vladlen Grachev <webholt@gmail.com>
 +
-+&panel {
-+	compatible = "samsung,s6e3fa3";
-+};
-diff --git a/arch/arm64/boot/dts/qcom/msm8996-oneplus3t-s6e3fa5.dts b/arch/arm64/boot/dts/qcom/msm8996-oneplus3t-s6e3fa5.dts
-new file mode 100644
-index 000000000000..b284efa0cc1e
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/msm8996-oneplus3t-s6e3fa5.dts
-@@ -0,0 +1,14 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * OnePlus 3T with the Samsung S6E3FA5 panel.
-+ */
++description:
++  1080x1920 AMOLED command mode DSI panels driven by the Samsung S6E3FA3
++  or S6E3FA5 display driver IC, as used in the OnePlus 3, OnePlus 3T and
++  OnePlus 5.
 +
-+#include "msm8996-oneplus3t.dtsi"
++allOf:
++  - $ref: panel-common.yaml#
 +
-+/ {
-+	model = "OnePlus 3T (S6E3FA5)";
-+};
++properties:
++  compatible:
++    enum:
++      - samsung,s6e3fa3
++      - samsung,s6e3fa5
 +
-+&panel {
-+	compatible = "samsung,s6e3fa5";
-+};
-diff --git a/arch/arm64/boot/dts/qcom/msm8996-oneplus3t.dts b/arch/arm64/boot/dts/qcom/msm8996-oneplus3t.dtsi
-similarity index 95%
-rename from arch/arm64/boot/dts/qcom/msm8996-oneplus3t.dts
-rename to arch/arm64/boot/dts/qcom/msm8996-oneplus3t.dtsi
-index ab47d95467db..1d7b27c5aff6 100644
---- a/arch/arm64/boot/dts/qcom/msm8996-oneplus3t.dts
-+++ b/arch/arm64/boot/dts/qcom/msm8996-oneplus3t.dtsi
-@@ -40,10 +40,6 @@ &mss_pil {
- 	status = "okay";
- };
- 
--&panel {
--	compatible = "samsung,s6e3fa5";
--};
--
- &slpi_pil {
- 	firmware-name = "qcom/msm8996/oneplus3t/slpi.mbn";
- 	px-supply = <&vreg_lvs2a>;
++  reg:
++    maxItems: 1
++
++  vddio-supply:
++    description: I/O supply
++
++  vdda-supply:
++    description: Analog supply
++
++required:
++  - compatible
++  - reg
++  - vddio-supply
++  - vdda-supply
++  - enable-gpios
++  - reset-gpios
++  - port
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    dsi {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        panel@0 {
++            compatible = "samsung,s6e3fa5";
++            reg = <0>;
++
++            vddio-supply = <&vreg_l18a_3p3>;
++            vdda-supply = <&vreg_s5a_2p15>;
++
++            enable-gpios = <&tlmm 26 GPIO_ACTIVE_HIGH>;
++            reset-gpios = <&tlmm 8 GPIO_ACTIVE_LOW>;
++
++            port {
++                panel_in: endpoint {
++                    remote-endpoint = <&mdss_dsi0_out>;
++                };
++            };
++        };
++    };
++
++...
 
 -- 
 2.56.1
