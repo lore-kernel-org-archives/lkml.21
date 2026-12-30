@@ -1,95 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798641827;
-	b=XK4+BWrCnfEwxq9nVZtdDXb2ar/RtxUl2S8po9m6JTOIClF9zuHTvKYZQg3ec5iEC6kx
-	 gBhpAyxjXkJWnVnmnvWTjqvUu8D7F3CZFQi5cjOIpgo4GqjrvpmcbKiDP/EouE0P12ilx
-	 rjN5JxHABDCkTvd+XeKtk+rnSTtclIKtoMRaoGBkENMCUvpGKgs+r4S2CLahiayNVrm9P
-	 ZAXxiWFq8A2oxjjyp3QfBPJToT3DIeW6Fo2oNE0kMRozHX1gaxD1zk+ndRLYaUYOfk4Ht
-	 SMvVkxVHOkScguuG4rrgFTZ28TLxmAnfp1PBFp21FFFBk/+6RR762Iz7JipxQ50kDxA==
+	t=1798641924;
+	b=Rpt54mfbVaDZAVJ5Wgk4M0hi1dpgQZhiPot889qRHg7WlJWkyPyTiqndR22Ytj0x5Gey
+	 hQ5R0JCQEFekEUrYzU1vQ2H/PmeyxCFnZvfxS4oeNXwqPxCsXotLf2H/CaMW5zgjKX3zu
+	 ZgoM5klgxfK0OEfDiSbZd1b/PoWVkQCK7rEyV1w4bk10Hhbca85r5KAmMwgjy+/5RI2oC
+	 O3U3bk2HSuQCvltb68FGgZLC37OAipEnHNd9bxFnVEq3e4ilrynBnHqah+es7VRjm7drf
+	 wkrGJJKtkJ/Y8/7asn7ZEKgNcqB0s0ur/vo1SNT4T7LwVrLExnHhCdCZ0ZLVqVFc5tA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798641827;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ib+zTD0LIsHl32N34wYfHlLpue77HLo9RS8NI0LQu1s=;
-	b=3fQYDh6pwjTWYlcQhAXElfm2Mm3nYjG1v78RCQU3ghO8SXSBI+PWCMuMYfU4G3YR0HMy
-	 VVzUUFbQxzWNMPKbqzroI6cNgHF93PhCJ+1T6uzyKe+06kjNvW2FcpfcjCGJJHPHtu5Kf
-	 YWdAOljHZTcow1+NCMqHK7gMwQ7ygLEisnpeX3UgoDbFcYWnMzDK8Ax0ICPdPTdokNs/l
-	 cBx20nvaRuZayJ5bUBKXUsyjAa6Us97TUZ6w3bEME8G+iJ9BbZEY3ybVl74PcGCemYEyX
-	 u/vAVlPwUlKfQgpgm9h6a5iqFSYSyNUmlunt8OTY++cVUcabHx0LGjeYILOI44HzlQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798641924;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=Pn40ie6MyNmEyy70/SUPKc1SXU/16yIveCTe/VAC6aQ=;
+	b=THRfT1PvqQKUTIHhvME0I3M0n1r84SADpCMGoAYbvai78e7yHPCpcKg1xSjMC9KUUgQj
+	 +1k1sTApl4nGlkSIQNTf5lBtBx0gL1vCvniPLhAq5C2ofdCj0jrvk2irPdWayxXW1ZvQC
+	 u9m56JhCi3KKV//iLaLoqsopfMkGw850z2GDGN8Mn7yqRuTYoLW9t1W/Fbk1miu+gkof3
+	 10kDM6iy+PmtS8tdNX2hkzyj57kMxcmb02igThzx/8e4aDCz3ODLTojesi6dTF62r3E6J
+	 rjRcgOJ3SfACY+TAxvHLmrkipCDPOiDqkrofdnlINc64vsdKcntbB2oFMqrRw4WgNCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dXIWiVEp;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F25606A69E
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 14:43:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93F25606A69E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dXIWiVEp
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4f16c8604f0so1552002f8f.2
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:43:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798641825; x=1799246625; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ib+zTD0LIsHl32N34wYfHlLpue77HLo9RS8NI0LQu1s=;
-        b=dXIWiVEpYrnnmgaiyHPZDn4GS3XrhLpRsG/yxX17hVTCxNY69EMX5E5gVUNkJUCLq5
-         lUvK18rIgXCw0PIHA8pK/dbvMEKpOl9spMs2i8DIp8fPrhzAufEGLUGGCS6KPupEVBLf
-         255QGvqyCTNjjQ8bt5EdTTgVOWq26061xavTTNaFh5DH0Y5n2YlQuOIgGELZUgxFmGpl
-         QwQI/gjDNP1CjN48WvYeJVIoahEHryJOzkkwdcLa7Jlg1EC2qtD56eUTYBqXd8cvAMEL
-         raMqPSFbzQjodr384jh9DqlO6Tgymswgs4hmQR8f5xWROzp74pj2e0DOXud4wyBDqZi6
-         ro7w==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F643606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 14:45:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F643606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4db3db8687fso7755684b6e.0
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:45:24 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798641825; x=1799246625;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ib+zTD0LIsHl32N34wYfHlLpue77HLo9RS8NI0LQu1s=;
-        b=lBR9PaU4kF7X7HmKK9UkWrr7qrd0kl9hs4Nbwb2sC6S/6LJf1mLrhJxGPKkKr/bJ66
-         CqqPE4KO5os0afPqwYaFi8kmGRhr3Babmp5fwZne9Rq3AVKbTd8X7RZSeuRUPRuALtHS
-         VCB4xNLmDcJMYS1gsiW6FvtfpByCxi4oHkhfGBPE6ZwZxrk1XY9wj+HFhDbmzo/5gLSs
-         t0tuUDkjgjfcNDI78LS8Nb7A2Ns9eZ16qbEUI7MjY6dNNpqORK87pntYGCin41ggts0U
-         9okkVXrjy+DYdPgMzZBEYMBmJ5PRTb+7AzJmb50wxj8WZWJkhEQfsn5z885vPZMr1Cp/
-         n19g==
-X-Forwarded-Encrypted: i=1; AL+hErHJM7mVpjbZom81AmppXm65lWd/rO8QQbos+aB3Ke4X/F74ggHxhxYr+8c8OZ5wPQIgsRb58I4Q35OP740=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFQ0D5c3UnfzuNq5CQlLkONj8XT3633vaO/EM/9bQ4Sh89BIcmr
-	lhm+qvgBIA7dN4SPoDx9EqeC/v4U3JrA2xMRefO3K5bUvv5mO2HnZ/ZxBgaP9w==
-X-Gm-Gg: AZFdTZfho4IpGxYwLdEzl9Oj6MYhTRz+14a5I3yBvGAnZdvxNh98Xs+7q5QQ5ez9MwG
-	2g3S8JuzFjorNIZBH4mV2gbbPkHE4tHYSGR48KxECGUx64useaePS180Z4zNGYoJ7365uKYKH1/
-	MRrvhF/dCYy2YXe91cH9n5by3zOx3ui9HdHeiK6MsWUts9Fc9XXcHkI/eWH3Odahr8zemU0KtFo
-	tfq9I6/S3fp2yQ1A8bUyTsd97etj7/3yex+odiAvEMfoEjTjuBQ893MZqVWy+jrAx53fl2Ew16q
-	J0mmFHCICoJGqnagrIwFT02Gp2kF8BwsXZTwBYxCHiULY+jr6svJkMTxIxWNWydpeeO5rEj3y55
-	4XltHPgdapzB7VlWEN607Hmmbx70v20MBV7Nz7bWga3tDP9FbSxK62gieOoYw7vLiKLrqejxTW3
-	SF60foWK/cDLAmAgPcjrNA8PQ34bjCtDrrxkJz8hOWAcw+U34v7WbwLKYjDwzJRspfTkgjNy6Qy
-	mZEIdCeY9F7n6SMpP/lPkXVewTYFoaU5ijTZySoiT9TYekSVt4a2Oppeo7XQ3xHy77V4k4r9LC/
-	HSqFCrY77NK9OkMRCM6hdf86G+5G3ohZMgn+47f9QnLn3mZuQfJ9HVuZ
-X-Received: by 2002:a5d:5d88:0:b0:4ba:e268:831a with SMTP id ffacd0b85a97d-4effb7b538dmr44385371f8f.6.1798641824975;
-        Wed, 30 Dec 2026 06:43:44 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efbba2373fsm65321046f8f.27.2026.12.30.06.43.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 06:43:44 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: Luka Gejak <luka.gejak@linux.dev>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: [PATCH rtw-next v3 2/2] wifi: rtw88: keep the TIM download clear of the TBTT
-Date: Wed, 30 Dec 2026 15:43:41 +0100
-Message-ID: <20261230144342.3746453-3-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261230144342.3746453-1-mehmet.fide@gmail.com>
-References: <20261230144342.3746453-1-mehmet.fide@gmail.com>
+        d=1e100.net; s=20260707; t=1798641923; x=1799246723;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Pn40ie6MyNmEyy70/SUPKc1SXU/16yIveCTe/VAC6aQ=;
+        b=C3QcH42szZf8+NYZO7JV8wzv67mWKgYXZweIK7ZWs4gNw/fMGbQj1VxR9Kj9IVgfQU
+         iLoS4unsKsrIIxF784X+QmCOz3dX3qW7BWt0eErKww87uYTLeDSIbDxNBb94e47M4suV
+         Ywkr2vbB7SlOLv30TQ7idCjsbKxcUv2Pj84EMa0edXXybijaplHMMLqbIcoDqOrFnp5s
+         ODXUqg+P1ottIVTXM+tRJfbFXX+LBlbREvrQpdqz2Ba2eO0OFKDiDI1f2wSv3WqMlwst
+         DS+aVC4IOUECdlG0U/i25s/BBdC9cbtEriGly3L1b4wjx68mZrqkWbbUlnBRR91aKtL0
+         5sfw==
+X-Forwarded-Encrypted: i=1; AL+hErHfY19YI4p4BSu5dm8nykVnDEVRwcxonNvyuQOU/dmQbTmW5PYDF75zQbZmRfh/5mJlKXPoMako+Dpm2D8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHhIC7nI1r0otw3/KaoPCYnIujUFNe6bmJaxKx0khoNiyX+NTIi
+	qmGkWh8clggRmFAB/hmwIk8pQcuWwHqJvqTdVYqrStjZVZCZkqYFHPOpGJAZ34dLLOhoxpgbB0q
+	dAw8EjXG/JPlb5TEjLbcZSvlu6kV7a+HeXbUwDqvv7LYPoV6o/+I7LFFMuXk=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,154 +58,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:3c47:b0:587:d5d3:bab6 with SMTP id
+ 5614622812f47-589a04969b3mr21899807b6e.6.1798641923462; Wed, 30 Dec 2026
+ 06:45:23 -0800 (PST)
+Date: Wed, 30 Dec 2026 06:45:23 -0800
+In-Reply-To: <20261230144517.19278-1-yuanye.ma20@gmail.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b351903.2d87765f.1a89df.001a.GAE@google.com>
+Subject: Re: #syz test: git://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+ master
+From: syzbot <syzbot+eb269880649b099d5a49@syzkaller.appspotmail.com>
+To: yuanye.ma20@gmail.com
+Cc: yuanye.ma20@gmail.com, linux-kernel@vger.kernel.org, 
+	syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-From: Mehmet Fide <mehmet.fide@screeningeagle.com>
+> From 66642b95dfeba6e82a61c4039cbe98c4d3d88483 Mon Sep 17 00:00:00 2001
+> From: Yuanye Ma <yuanye.ma20@gmail.com>
+> Date: Wed, 30 Dec 2026 22:39:44 +0800
+> Subject: [PATCH] USB: idmouse: skip image validation after failed readout
+>
+> idmouse_create_image() breaks out of its bulk read loop when a transfer
+> fails or a signal is pending, leaving most of bulk_in_buffer
+> uninitialized. The image validation that follows runs regardless and
+> reads the border bytes of the incomplete buffer, which is a use of
+> uninitialized memory.
+>
+> Only validate the image when the readout completed, and otherwise fall
+> through to the device reset with the error preserved. This also gives
+> userspace the proper errno instead of a possibly bogus -EAGAIN.
+>
+> Reported-by: syzbot+eb269880649b099d5a49@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=eb269880649b099d5a49
+> Signed-off-by: Yuanye Ma <yuanye.ma20@gmail.com>
+> ---
+>  drivers/usb/misc/idmouse.c | 5 +++++
+>  1 file changed, 5 insertions(+)
+>
+> diff --git a/drivers/usb/misc/idmouse.c b/drivers/usb/misc/idmouse.c
+> index 3e37adf2bb57..19934b678229 100644
+> --- a/drivers/usb/misc/idmouse.c
+> +++ b/drivers/usb/misc/idmouse.c
+> @@ -178,6 +178,11 @@ static int idmouse_create_image(struct usb_idmouse *dev)
+>  		bytes_read += bulk_read;
+>  	}
+>  
+> +	/* bail out unless the readout completed; validating a partially
+> +	 * read buffer would access uninitialized memory */
+> +	if (result < 0)
+> +		goto reset;
+> +
+>  	/* check for valid image */
+>  	/* right border should be black (0x00) */
+>  	for (bytes_read = sizeof(HEADER)-1 + WIDTH-1; bytes_read < IMGSIZE; bytes_read += WIDTH)
+> -- 
+> 2.98.0
+>
 
-A reserved page download stops the beacon function while it writes, so
-a beacon that is due then is not sent: with a station in power save an
-RTL8822BU AP lost 50 of the 300 beacons whose TBTT a TIM download
-covered. Hold the TIM download back as the CSA downloads are.
-
-Suggested-by: Luka Gejak <luka.gejak@linux.dev>
-Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
----
-
-Notes:
-    v3: new, from Luka's review of v2
-    
-    Station in power save, pinged every 0.25 s and pinging every 0.35 s,
-    neighbour as in 1/2, 2 x 300 s. TBTTs with a TIM download in the
-    8.5 ms after them and the beacons lost there, 1/2 alone -> with 2/2:
-    
-      8822BU  300, 50 lost -> 29, 11 lost
-      8821CU  287, 52 lost -> 29, 10 lost
-    
-    rtw-next without the series: 280, 53 lost and 264, 48 lost. The
-    downloads that still reach a TBTT started ahead of the 10 ms margin
-    and took longer than it (median 8.5 ms).
-
- drivers/net/wireless/realtek/rtw88/fw.c       | 29 ++++++++++++++-----
- drivers/net/wireless/realtek/rtw88/mac80211.c |  2 +-
- drivers/net/wireless/realtek/rtw88/main.c     |  5 ++--
- drivers/net/wireless/realtek/rtw88/main.h     |  2 +-
- 4 files changed, 26 insertions(+), 12 deletions(-)
-
-diff --git a/drivers/net/wireless/realtek/rtw88/fw.c b/drivers/net/wireless/realtek/rtw88/fw.c
-index 48a905d5968a..7634b969298a 100644
---- a/drivers/net/wireless/realtek/rtw88/fw.c
-+++ b/drivers/net/wireless/realtek/rtw88/fw.c
-@@ -1862,7 +1862,7 @@ static u32 rtw_fw_csa_after(struct rtw_dev *rtwdev, u32 interval)
- 		     rtw_fw_csa_guard(rtwdev, interval));
- }
- 
--static u32 rtw_fw_csa_hold(struct rtw_dev *rtwdev, u32 interval)
-+static u32 rtw_fw_bcn_dl_hold(struct rtw_dev *rtwdev, u32 interval)
- {
- 	u32 rem;
- 
-@@ -1919,15 +1919,28 @@ void rtw_fw_csa_stop(struct rtw_dev *rtwdev, struct ieee80211_vif *vif)
- void rtw_fw_update_beacon_work(struct work_struct *work)
- {
- 	struct rtw_dev *rtwdev = container_of(work, struct rtw_dev,
--					      update_beacon_work);
-+					      update_beacon_work.work);
-+	u32 interval, hold;
- 
- 	mutex_lock(&rtwdev->mutex);
- 
--	if (!rtw_fw_csa_active(rtwdev)) {
--		rtw_fw_download_rsvd_page(rtwdev);
--		rtw_send_rsvd_page_h2c(rtwdev);
-+	if (rtw_fw_csa_active(rtwdev))
-+		goto out;
-+
-+	interval = rtw_read16(rtwdev, REG_MBSSID_BCN_SPACE);
-+	interval = ieee80211_tu_to_usec(interval);
-+	hold = interval ? rtw_fw_bcn_dl_hold(rtwdev, interval) : 0;
-+	if (hold) {
-+		ieee80211_queue_delayed_work(rtwdev->hw,
-+					     &rtwdev->update_beacon_work,
-+					     usecs_to_jiffies(hold));
-+		goto out;
- 	}
- 
-+	rtw_fw_download_rsvd_page(rtwdev);
-+	rtw_send_rsvd_page_h2c(rtwdev);
-+
-+out:
- 	mutex_unlock(&rtwdev->mutex);
- }
- 
-@@ -1936,7 +1949,7 @@ void rtw_fw_csa_beacon_work(struct work_struct *work)
- 	struct rtw_dev *rtwdev = container_of(work, struct rtw_dev,
- 					      csa.beacon_work.work);
- 	struct ieee80211_vif *vif;
--	u32 hold;
-+	u32 interval, hold;
- 	u8 count;
- 
- 	mutex_lock(&rtwdev->mutex);
-@@ -1945,8 +1958,8 @@ void rtw_fw_csa_beacon_work(struct work_struct *work)
- 	if (!vif || !vif->bss_conf.csa_active)
- 		goto out;
- 
--	hold = rtw_fw_csa_hold(rtwdev,
--			       ieee80211_tu_to_usec(vif->bss_conf.beacon_int));
-+	interval = ieee80211_tu_to_usec(vif->bss_conf.beacon_int);
-+	hold = rtw_fw_bcn_dl_hold(rtwdev, interval);
- 	if (hold) {
- 		ieee80211_queue_delayed_work(rtwdev->hw,
- 					     &rtwdev->csa.beacon_work,
-diff --git a/drivers/net/wireless/realtek/rtw88/mac80211.c b/drivers/net/wireless/realtek/rtw88/mac80211.c
-index 8e0b4383c198..96f33d0136f5 100644
---- a/drivers/net/wireless/realtek/rtw88/mac80211.c
-+++ b/drivers/net/wireless/realtek/rtw88/mac80211.c
-@@ -614,7 +614,7 @@ static int rtw_ops_set_tim(struct ieee80211_hw *hw, struct ieee80211_sta *sta,
- {
- 	struct rtw_dev *rtwdev = hw->priv;
- 
--	ieee80211_queue_work(hw, &rtwdev->update_beacon_work);
-+	ieee80211_queue_delayed_work(hw, &rtwdev->update_beacon_work, 0);
- 
- 	return 0;
- }
-diff --git a/drivers/net/wireless/realtek/rtw88/main.c b/drivers/net/wireless/realtek/rtw88/main.c
-index 6c142b4f2672..5f786c9d515b 100644
---- a/drivers/net/wireless/realtek/rtw88/main.c
-+++ b/drivers/net/wireless/realtek/rtw88/main.c
-@@ -1564,7 +1564,7 @@ void rtw_core_stop(struct rtw_dev *rtwdev)
- 	mutex_unlock(&rtwdev->mutex);
- 
- 	cancel_work_sync(&rtwdev->c2h_work);
--	cancel_work_sync(&rtwdev->update_beacon_work);
-+	cancel_delayed_work_sync(&rtwdev->update_beacon_work);
- 	cancel_delayed_work_sync(&rtwdev->csa.beacon_work);
- 	cancel_delayed_work_sync(&rtwdev->watch_dog_work);
- 	cancel_delayed_work_sync(&coex->bt_relink_work);
-@@ -2187,7 +2187,8 @@ int rtw_core_init(struct rtw_dev *rtwdev)
- 	INIT_WORK(&rtwdev->c2h_work, rtw_c2h_work);
- 	INIT_WORK(&rtwdev->ips_work, rtw_ips_work);
- 	INIT_WORK(&rtwdev->fw_recovery_work, rtw_fw_recovery_work);
--	INIT_WORK(&rtwdev->update_beacon_work, rtw_fw_update_beacon_work);
-+	INIT_DELAYED_WORK(&rtwdev->update_beacon_work,
-+			  rtw_fw_update_beacon_work);
- 	INIT_DELAYED_WORK(&rtwdev->csa.beacon_work, rtw_fw_csa_beacon_work);
- 	INIT_WORK(&rtwdev->ba_work, rtw_txq_ba_work);
- 	skb_queue_head_init(&rtwdev->c2h_queue);
-diff --git a/drivers/net/wireless/realtek/rtw88/main.h b/drivers/net/wireless/realtek/rtw88/main.h
-index a2afe45a83fb..e6b9f4d717da 100644
---- a/drivers/net/wireless/realtek/rtw88/main.h
-+++ b/drivers/net/wireless/realtek/rtw88/main.h
-@@ -2102,7 +2102,7 @@ struct rtw_dev {
- 	struct work_struct c2h_work;
- 	struct work_struct ips_work;
- 	struct work_struct fw_recovery_work;
--	struct work_struct update_beacon_work;
-+	struct delayed_work update_beacon_work;
- 	struct rtw_csa csa;
- 	u32 bcn_airtime;
- 
--- 
-2.56.0
+Patch testing via #syz test is temporarily disabled.
+See https://github.com/google/syzkaller/issues/8122 for details.
 
