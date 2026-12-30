@@ -1,89 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.35.192.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798669882;
-	b=dI2qIk+jod1xWyMV2/1fyyAXbQQ81pjz2qPmb+U/PNAuuzaTAs1NsIFw+48cGcvfAS+p
-	 JZue+jn6DqBHN+KJr8XtBI6KIBmJqG4IUolcyStdHV1hMnUPasxfZ1fR6HiQpKZ+3eF8T
-	 LB02JsE++Z2kEEMrBUAfjsqkUgvmURfzxnI9vStLCRaJCx4v6kld0y3dJPILK0Nq6b3lO
-	 OIZ5j4Qzqi8TX4/A4M/vSSEmGf4inmaMGxpoS6tIT0KAk7nyv2xnf1yl6zZI5wb276FA5
-	 jID1z2mYtEI/E8SOnWDY56h0cRto2NbWfkFruc5bAD9XPqWcvqQJCtqSiv4amtXfrKw==
+	t=1798670987;
+	b=eRTFSbNfMNTevm2Ddk1FYlEvJgb/87n4LiXOKRj+1SkYSCZx3FNy//wxUpZNKcUGbl2W
+	 4W/gdQbSJA8jdTh++3ENsoG8RnU/PQova+XRpdYDJm2icGL43qRj446Mu8nPOVl91a55c
+	 kHAWHAB+2bXk8QD8oPEbs7cnpZrBMBhwxqgkoP27//sBm2B8w+MS1F1vJIXN4YPP1c/GR
+	 b9UeCIJp9JRKBtfhuVviL+K9rFuNl3qCwhOrLcX/kcdjpMq+Ex9qfN7nCtkO1rkbHPoOX
+	 kQi+LPrYRy+UAAr/FIfkc+z/Is9Gck3MZjlGAMiDzBPEE2VX+JRbxAUegfcq+2IHRUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798669882;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=m08tK2zVrcRR+LLeiy0vBj3MlX4fChOXk3FVLx2XaaI=;
-	b=EeSBIvWedeXcIk/YHdFVsxMe+M3R6e6ID+gHEJ2pyWlLnxQx+oicAscyjw1tZvDsNOfW
-	 PRt5jUMX9c0bQwosmWyXdyLfwyruiFdrBAya7co7xz8/N7r/P0p2idbq3dHeyjSmI+ZN0
-	 HiVNKXwV4L0RXIQRUONmzD6Y3yIjr6B7FiAoFvBmCy9+Pfs4hAqMVPeH9XTNBzvwNI+O3
-	 qvfZX32+e5tp622CzOB9mmFTEARLp0k/EcJsWXd1+ibGBSbmUF7OEydSecDY0rVy6FLJJ
-	 A3OvVDJ/8WwTABQWBXuEGKy7Z2RnbKFXRF2NpnbJT/tR7gZZrLJr0XROenfjpRhVWPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798670987;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=i6QbFIA70R3vySgutoeUEp4HWIzxBbotNJV8Q1VOFIM=;
+	b=qCDsbr61rjAcz40pih7pojcE2ETxeqbmjJSN2tpEpu2BekKYu6Xr7k6vTpbyPWkAjhDJ
+	 /mUZgWKhhVr504CXDRzU+kwFm4tzkq52AIIfLGoBF1AR9/GYI6lbg3RqNcoxd49amde+/
+	 dCzX54TnU2xVltP7QVe7bpf2+jaX2Z6SFFboFE6w07Fq4DBxplwnxwTsmhn8Jr3KqjKiQ
+	 WZc40irS0dDdrTTQ3QjA13bbA4FuxixkeIRxoKFQ5Y0oIx4JsVVDp2ElVWqdxKPL+Vq5O
+	 19g7R4MbekOcrzAzsPkKL6xquQ6xJMHfdOz2LYpnABB9wwiYdGieBiaPmm9Rw8PfJag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Lk2Tb39C;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=FmrqOI9a;
+	arc=none smtp.remote-ip=52.35.192.45
+Received: from pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.35.192.45])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3B3E60A2620
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 22:31:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3B3E60A2620
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABCE7606A31F;
+	Wed, 30 Dec 2026 22:49:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABCE7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Lk2Tb39C
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4f16f23042fso1715333f8f.0
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 14:31:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=FmrqOI9a
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1798669880; x=1799274680; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=m08tK2zVrcRR+LLeiy0vBj3MlX4fChOXk3FVLx2XaaI=;
-        b=Lk2Tb39C5ouVuiWoTeeJtEXxlb8li0RgcgyaBQTisxj2ybMfNzzIMKc4DQO+JKkilo
-         VSQyPU+tB5Vas7e6kiRQ6qIbzXiv3wnX8M7orTdOUvSSCmwiR527sEuagHfxquIuu/7w
-         6i+emRy3aTjWYhq70hWi+ql1jneA6db9Bm3KA9OvL6+OrxBv3t1WYmjEyph6GZVGiGaT
-         g2kJSw8r+cr887HIv3MMA2EdQdK3RvNIfGqiptMg4FNWu6BAkTV+gozOVNfq0M7F7ghR
-         NS6QLlnja4yeNRvhnvpkOB0zY4xQus/a8gOk1waDcNbyMt+bl0oqWKt3qhFVOxjYtyu+
-         m2SQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798669880; x=1799274680;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=m08tK2zVrcRR+LLeiy0vBj3MlX4fChOXk3FVLx2XaaI=;
-        b=b4G+UDI+YzotirDfX/Vfs6ivHQZaPstS4ZzYt+uxZEee1OTjykJDQSV8/KjRiGvowi
-         1d6xMXn5nlXdr5BDjILIHGdtrUXDMfxiBAu4DCl8FN1BylM9H3tyi9a/VkR/Wc5hXpQC
-         9Ur0h4MW23dwBGeQXbmpps1GGOJMlHXADjrI3Ddirhukm4gdIBeQ5c3DjTZdal4W/pVa
-         w3Isyy0IVUdSEoPWfmEgxoLzU8t7LERZ00NG1CCdJkhlIy/5DK91fgs7igK6JRBqF6mZ
-         6wp0aq69TMrbfzPjtMO6pdTyzLqxB8QivivoiTk6Ukc1c+0dcCezchMJer6dLOM8R/2C
-         RB7g==
-X-Forwarded-Encrypted: i=1; AL+hErHA8ZL+M1luA1ugHu+Mh4AtExM1duImaE13PISEGTu+7EzqkBClPieU5OkIdUfKyVLrOEpn0w7aLv2sNN8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEGHEfpaShnw6U5qXPGfqZ14ADYNcik/iQGiX8MN5/wAw89fVtq
-	rHmzzSTdhSeKpT/h6wM5qJmj1916S3/9zhjq4QkBEPmAVtWP4WVqNQoXvqSuaW9lLqY=
-X-Gm-Gg: AZFdTZe9XEHxZroo8iP193DA/xt61VdVSqfuCN9k9kXb/oBVD72Jg2qWPe0kl+u3qUo
-	KHDcHLhiySUhN+6x9J8sIm5DwgKmgGRaFn0tk9QQwXDYYCmVtfqiILIz4/fp5tYjiXfVj69Vgu5
-	010GDZtdAFGEUPuKG8DO6nDwxsE350H0RSA2lBNpZgz2LBTMtUSWYcL5iOzlXbz6+5V7IWuvI35
-	CmFXlLwerZlP+Q4WJg1IopE0DVGxwSFTVATuaeNV8QZvoyGW2Wbj5e3WEkoeUvMYd3EaVZU0HA5
-	y+tRp8e6OYlcZ0nqSzF46zgkV+qz5yCjU0tO5HoSZCrPesdSMBSswqh1TRd9xd69dmu7SkSHMbA
-	qADb5wJZMaPjcKYf0aRrw9/dhsN9lAwJOygDySzxu+KfwT2F/CZ/kR6sKANd6NKy6EL0kzDabvQ
-	V69boXqhuPXkw/G5xqBvtML/krpgdGdaY46GCehgkV8+XnP91+JVwAy44EeJDo/GLtVNsDMTzLJ
-	72EarjJaaS37CuQo0CVe8kOb7aet4plMMot7EaYlu1gCBQ9dcPPU9/MVtr3smIc5RIgpMIO0ktb
-	Ro/FgruKJB5RbQzFt2tCKbBj8Snfn+THhWmjc+1KAtp5ksf8b2j68vb7LAB8FZT0QWFbbQ==
-X-Received: by 2002:a5d:5d82:0:b0:4ef:9595:62bb with SMTP id ffacd0b85a97d-4f00def14f7mr46356051f8f.32.1798669880316;
-        Wed, 30 Dec 2026 14:31:20 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff6109d84sm56762549f8f.48.2026.12.30.14.31.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 14:31:19 -0800 (PST)
-From: Jerome Brunet <jbrunet@baylibre.com>
-Date: Wed, 30 Dec 2026 23:30:50 +0100
-Subject: [PATCH v2 15/15] clk: warn when a child keeps its unregistered
- parent
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1798670986; x=1830206986;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=i6QbFIA70R3vySgutoeUEp4HWIzxBbotNJV8Q1VOFIM=;
+  b=FmrqOI9aIbbdoQvfBHM3PtetfB56RZ8n6L5HUS9d+3tgTU+tSmfVrhaS
+   jU5ovrtbzer4KxV8Rbpi6ZFtXuZ06ejuyJLS+iGJFPPg/f8nSvTJWZO9n
+   yyx85bLuiguf+puq2xtWbO3FXAzy9yzM28ZZACyZMSaOBYgtO+FWnOPDx
+   pnnsdbyBjGUffs5goBGKHR6C24NfmVjM4kgjX67N00/jthjBrKJFlBR3X
+   qMazYzEsiXO1vaTfv7HRU4mu2cDuB1tvtr3HSLj9/en87KKSkLRkjIcYE
+   nO2Oz1MXcWH8roOeBY/EmMeq7U1lf2Da6p8rebbB/lMbfp53nrlYu5M3C
+   A==;
+X-CSE-ConnectionGUID: 6GLwtNiST/y9DJbwqLOfig==
+X-CSE-MsgGUID: e1/sUr2VSfaHD9BFwJlebw==
+X-IronPort-AV: E=Sophos;i="6.29,136,1794873600"; 
+   d="scan'208";a="38203197"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 22:49:46 +0000
+Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:27553]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.27.171:2525] with esmtp (Farcaster)
+ id 669a26e9-d406-4dd0-96cc-67736d300a7f; Wed, 30 Dec 2026 22:49:46 +0000 (UTC)
+X-Farcaster-Flow-ID: 669a26e9-d406-4dd0-96cc-67736d300a7f
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
+ Wed, 30 Dec 2026 22:49:45 +0000
+Received: from dev-dsk-wanjay-2c-d25651b4.us-west-2.amazon.com (172.19.198.4)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
+ Wed, 30 Dec 2026 22:49:45 +0000
+From: Jay Wang <wanjay@amazon.com>
+To: Johannes Berg <johannes@sipsolutions.net>,
+	<linux-wireless@vger.kernel.org>
+CC: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+	<linux-kernel@vger.kernel.org>
+Subject: [PATCH wireless] wifi: mac80211: fix use-after-free when flushing NAN stations
+Date: Wed, 30 Dec 2026 22:49:35 +0000
+Message-ID: <20261230224935.21344-1-wanjay@amazon.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,71 +83,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-clk-ccf-range-fixups-v2-15-bfa55375deb0@baylibre.com>
-References: <20261230-clk-ccf-range-fixups-v2-0-bfa55375deb0@baylibre.com>
-In-Reply-To: <20261230-clk-ccf-range-fixups-v2-0-bfa55375deb0@baylibre.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- James Hogan <jhogan@kernel.org>, 
- Michael Turquette <mturquette@baylibre.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Marek Szyprowski <m.szyprowski@samsung.com>, Ulf Hansson <ulfh@kernel.org>, 
- Sergio Paracuellos <sergio.paracuellos@gmail.com>, 
- Heiko Stuebner <heiko@sntech.de>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Kishon Vijay Abraham I <kishon@kernel.org>, 
- Linus Walleij <linusw@kernel.org>, Tomeu Vizoso <tomeu@tomeuvizoso.net>, 
- Tero Kristo <t-kristo@ti.com>, Russell King <linux@armlinux.org.uk>, 
- Chanwoo Choi <cw00.choi@samsung.com>, Jian Hu <jian.hu@amlogic.com>, 
- Yu Tu <yu.tu@amlogic.com>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, linux-clk@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, linux-amlogic@lists.infradead.org, 
- linux-doc@vger.kernel.org, Jerome Brunet <jbrunet@baylibre.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1033; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=UspSywDX+cfRLGEQlM+eNjln4odrP6oXjcoImTUDV5E=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmmbVITt8erqScvjN0o/40jc/mPJ/+3HAuKNMps/Paln
- +XQ26w3HaUsDGJcDLJiiiw13NXi7yS1vsyarnMbZg4rE8gQBi5OAZiImD4jw0U14c+X6sKe9sVy
- F911ehO0IOXntYIgyzkHJZkPnRDT28PIMKVpy+2JiVHPNdcdkpz0je+x2FINq75u6wMn3N6bmy9
- 4wwcA
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-clk_unregister() moves the children of the clock to the orphan list with
-clk_core_set_parent_nolock(). This can fail, for example when the child is
-protected, and the error is ignored. The child then keeps a pointer to a
-parent that is about to be freed.
+Destroying the NMI station of a NAN peer also destroys the NDI stations
+of that peer, in __sta_info_destroy_part1(). Both kinds are on
+local->sta_list, so when __sta_info_flush() walks the list for the NAN
+device, an NDI station can be the next entry that
+list_for_each_entry_safe() has saved, and it is freed under the loop:
 
-Give a warning when this happens.
+  BUG: KASAN: slab-use-after-free in __sta_info_flush+0x5f5/0x770
+  Read of size 8
+   __sta_info_flush+0x5f5/0x770
+   ieee80211_del_station+0x76/0xb0
+   nl80211_del_station+0x46e/0x9c0
+  Freed by:
+   kfree+0x1d7/0x620
+   __sta_info_destroy_part2+0x395/0x500
+   sta_info_destroy_addr+0x7a/0x140
+   __sta_info_destroy_part1+0x8c5/0x1900
+   __sta_info_flush+0x371/0x770
 
-Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
+Remove the NDI stations before walking the list for the NAN device.
+
+Found by reading the code, then triggered on an unmodified kernel with
+KASAN and mac80211_hwsim in QEMU. With this change the same sequence of
+requests runs clean.
+
+Fixes: 27e9b326b674 ("wifi: mac80211: support NAN stations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jay Wang <wanjay@amazon.com>
 ---
- drivers/clk/clk.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ net/mac80211/sta_info.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-index 032de2731408..c5e4be1f8910 100644
---- a/drivers/clk/clk.c
-+++ b/drivers/clk/clk.c
-@@ -4780,7 +4780,9 @@ void clk_unregister(struct clk *clk)
- 		/* Reparent all children to the orphan list. */
- 		hlist_for_each_entry_safe(child, t, &clk->core->children,
- 					  child_node)
--			clk_core_set_parent_nolock(child, NULL);
-+			if (clk_core_set_parent_nolock(child, NULL))
-+				pr_warn("%s: %s still has %s as parent\n",
-+					__func__, child->name, clk->core->name);
- 	}
+diff --git a/net/mac80211/sta_info.c b/net/mac80211/sta_info.c
+index 99d777b4930a..7176aba9a86b 100644
+--- a/net/mac80211/sta_info.c
++++ b/net/mac80211/sta_info.c
+@@ -1904,6 +1904,18 @@ int __sta_info_flush(struct ieee80211_sub_if_data *sdata, bool vlans,
  
- 	clk_core_evict_parent_cache(clk->core);
+ 	sta_info_destroy_flush(local);
+ 
++	/*
++	 * Destroying an NMI station destroys its NDI stations too. They are on
++	 * the same list and could be the next entry of the loop below, so
++	 * remove them first.
++	 */
++	if (sdata->vif.type == NL80211_IFTYPE_NAN) {
++		list_for_each_entry_safe(sta, tmp, &local->sta_list, list) {
++			if (sta->sdata->vif.type == NL80211_IFTYPE_NAN_DATA)
++				WARN_ON(__sta_info_destroy(sta));
++		}
++	}
++
+ 	list_for_each_entry_safe(sta, tmp, &local->sta_list, list) {
+ 		if (sdata != sta->sdata &&
+ 		    (!vlans || sdata->bss != sta->sdata->bss))
 
+base-commit: 8a4df7805a923c5064cfbd342a3a37816f262368
 -- 
-2.53.0
+2.47.3
 
