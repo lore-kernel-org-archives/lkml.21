@@ -1,92 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798617377;
-	b=Uk498yvd6abUv6sUSWyf+dnN5OnrABuwXrodUUKs1ntmLnoK6Gm3b9FIoh1iHRhJna7H
-	 FYLWFaOvB6+vg0Xq/61gbE7sJSFvzH+ePABrJp+sjjNgOx3f+fAjG8vhxE6qlfNgdN5CV
-	 87Abyf7gyON/teDFx6RRO7Un0c9fmVTkhBEPmyaiCa+QjfUnihVkUcQm8mzWUi7dpcFWH
-	 JHshlJ9oBS5GVv2PKMMY6lGPTbFdcKtb8XmNvMR3arvWLEGCj1at5tsaNbycuzYJG4+TN
-	 xlLDlmFU75OiPWHbE34QYlY+1ZQmYFSFEAYZjWXcP8IkJnC7T7NgEvlRzjMxlnkNxpQ==
+	t=1798617389;
+	b=GnDjo1Qdyrx8zBC/1Hng2+raiMBH5mEcCVNrgjpCnM4nhEvWANTWJUJMBJEWXc0AojC3
+	 T6VhBEeQDwJEB9wgIF6NWKe6gO4e2QiJgQJklthZzw80sL8+oyxVpVrolyixMwGsgafwX
+	 v/T7CSCRSgg0GndnqSUs+bRwp2VJffHQOKZkXNDsnI6IICLeJNVcGBlZB6UGi7R43P0qR
+	 myPzoVP+C1dQq8s2unYX8PxzCVSFbT9e4qha/zknxABhVSuXVTtJbIXE40VZS/Jj4r2rx
+	 aGNbJptPBr3KZEOfKAMoSgZhJJWgXwzPSiFkDJWGKGeZ6RCckb5GL3AwfwrBX86NMMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798617377;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=XtQOJkj1Ov59MTUOgonclLI9zPpbsUhrRJBGfRItj40=;
-	b=UIiX76I4U5tAKpGJnUCXITrZYDRLGwFJzX+G56qy+28V/pMkfok6Qlf2sqE5vGJmEcnk
-	 nyKBH3dvoLqijX7FVDlfx9eKBtqoj6VlCXxc58BTt9A2lE/nFybafeUFdS91qyY5+T/xP
-	 blFcHkhNmTuZn/FdV3wvO5aozbdU4PnqKJoJfEs5sWSvqAeBcJTLjUAHrZGvuzPPaUTrS
-	 iir4W4xz7gsKXD3OKUG37cmsozqUAZ7pEYP9kiscNGZ898TpTFJLrLExRIFWhF1Joi9P9
-	 F1zmj0mQbzaIphUnvRHmSpcxw3qnkT8KyBN1o8Kij4NvrDS8tMPEh0BSz4n2zOmvZ4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798617389;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=v52+60jnPOAf2rKm5As6+MvEs93+lm6LBh71xTf3QDQ=;
+	b=sgkFloTh4K64QOsZn8oH7wRu59/eiKdrvAxKA/05HhNV4waqShmNjR3QJ3Jjar8fBXhg
+	 8J3zuQqe7m69SAFPRsiKBrDDqSYeSa65mDwcX8HwiXn4OtlOJSSPWsSDiVCNC0ZyPXEfD
+	 r5Xq429u6IfxiAuSPC1DpWksHaKw5FJTxTXPgcnkW2Rn2iobar88u8UO24UEMhTJPifkx
+	 aPuSHVdhtIuq5oDW4YrOQ94HFaOwOiBX4eVdyM0bgyLdUSWdeJ2C9A3IM+fmfC3NBfmEq
+	 3VwxYd/nc3saITcUJCy56+jkEoejDGnbWpZuaSJpuRlPQ1O2LEVRHz5wLrh/Bjb5jow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kNdy0kaL;
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiKtvZlz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5A41606A690
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 07:56:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5A41606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7FAC606A335;
+	Wed, 30 Dec 2026 07:56:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kNdy0kaL
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3bbd5501dd9so2865052a91.0
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 23:56:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798617376; x=1799222176; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XtQOJkj1Ov59MTUOgonclLI9zPpbsUhrRJBGfRItj40=;
-        b=kNdy0kaLE5lGx3Yu704lYYKkRrfJe/5QOszv6wGYLtZFt9PeJF+A9oQsl8qn4F7sX3
-         aJ9kTkTu2tAzbAk0LUiwykjUBi18LbwAuQQgj7b6KIcTrDF4a4ZPDgNsf6YHzsD0ZlAk
-         Sbzyqk0C1oF8+jL978fzQSVGwtW5mC8M7VTTetGGuOdZ3QWVZ3lXu3wl0b/2/i+m6S50
-         J6ErR/cn5w9xj2AC5Ooyy0CB31fePuw8uI05Ybow05+xsJ3Q6HyXi6VN+dS6u5Mzo9+3
-         kzhv0Ii8cim4aCJ0w4SCZBNzrVeGP3sOQFux1xHL731LUnWYs8vcYfKENHIo5zBDC3oC
-         J9jQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798617376; x=1799222176;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XtQOJkj1Ov59MTUOgonclLI9zPpbsUhrRJBGfRItj40=;
-        b=YP50axAkrbJMpigJFfSxs8n9dK+NHApC1NnTgt5tUdCa7sbS6Gr7TwG2j45nEnT79o
-         98n+0wbJk0ENZyYi3ROjVw0keb9Pulq2luxDIogr9bRPvKOSehilV+qB3fx1QXParpe9
-         kbdA4WE3RmAhzMVXGVidOFl3bJCfItpLtX8e/U4021LFT+t3F4eBiRWi7gjCEH1aB83c
-         EI951uDL+eMFSJuWUbjaAGY7ERQgJ0xV33Yr19YJ13q8RG2jl1eDixwouYPZiNJOibpA
-         Ge9nQ9BbnlwQnHqJaYo+NciurmMvd9Pwv3EU+6LCkacjOGNhpPlrtdGPAAP2XduFSgk7
-         NaiQ==
-X-Forwarded-Encrypted: i=1; AL+hErFEn0b8t7G1oA83NvoGXBrB7bL2WnH6QXmX19/+bAo1nFZEHtRD12f+hUbQ5B6NX8MAcscYFjHpeCvyC7k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE0tBl7QMTBv7KY9UhRJpa7nM/ERsqpxU0ahDstO+XSZTifaM90
-	PamzJAmfTk3/SKO4bqdoCQV6dOtq18IrGItektG6nvLVlJpFo69STK+fehJfnQ==
-X-Gm-Gg: AZFdTZf2cz/ye8u262Y8QsnpkLW8vuFmhegfbZ5oJ469TUvmho4ozawWqag9qvfBQIy
-	+VjB7BgrZ4PbFkQvTzrg+slgHozW05teflUE9QKPwQ+f2N9MojOMKCprA42YwrD60orDdBNk+rz
-	n+4pCBm+kemkKuN547dImPrVV7jKH0yE6pHFLoXpM7iqnfvAxvKcATGranTgpWvk9yPRPEQO+sc
-	k73rSEiZ4MAH9J2ZryS7UZSuSjEBtkLAXSnlLQAVZBc1EZp20gqT0jmiVdM6FGEmj5T2U+iRX+i
-	aMwGUxG5XY1JJ6k8VIKHhqBpg5KIM7v7FeZ3CcLq58GLY9C4tLeprisENFyDolueINvqShmkVgz
-	ENTAWIVgqsmNLegmbli3u7OTrlM8ylYzUHncIx8R09Getve85GCnkK6kvMnXaJEzogWOOX4s/By
-	C12pPDchwzNI6vuhF/1rZjeqit5KELRgajM1bRklsC8hNq7WEhTPVkoHzabPAR9AaarQr1YyI3K
-	Mqdj/cSs9ga2PKLNHITzIFTB+sAZTdveIU93cVegJBS1813BUpbsE50qSyZn8DtCzCqj5Lzl6Bj
-	YcdaHMwyzh1OQGFBpA1XBs219/frm49II9ll4PN4JiThzPrHIDNoB1tXxv0=
-X-Received: by 2002:a17:90b:384d:b0:3b7:e55b:c579 with SMTP id 98e67ed59e1d1-3bbbbbce3d8mr19386316a91.63.1798617375705;
-        Tue, 29 Dec 2026 23:56:15 -0800 (PST)
-Received: from [127.0.1.1] ([216.195.223.48])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6fb3441asm52549369a91.5.2026.12.29.23.56.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 23:56:15 -0800 (PST)
-From: Yangxi Xiang <xyangxi5@gmail.com>
-To: Andreas Gruenbacher <agruenba@redhat.com>
-Cc: gfs2@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Yangxi Xiang <xyangxi5@gmail.com>
-Subject: [PATCH] gfs2: Fix double put in the glockfd iterator
-Date: Wed, 30 Dec 2026 15:56:06 +0800
-Message-Id: <20261230075606.274038-1-xyangxi5@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eiKtvZlz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 158471F000DA;
+	Wed, 30 Dec 2026 07:56:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798617389;
+	bh=v52+60jnPOAf2rKm5As6+MvEs93+lm6LBh71xTf3QDQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eiKtvZlzP9ZnK6c2wJEOVFkYhpwRyvFX9OI4XYCvJquFSCwEVKo/iziMTmypPYb4n
+	 iG8pU5hQJbfe/L8djBB8tY92YuRkWvAOWJQhp1qBrrJCCPvCMIJh1EF/E94F+89MVH
+	 dS5i2vRJ3DJHQQUS7i8SmKGgfpQWwNbB4hCEFCrAHQHpsmHIwtGwjh0zhT7UG8qtk3
+	 y1SC9UacF+774kne7+EhTC8cIv+Q0+vH4NJzL9x0ieZaFyXQoMDJQ6rnv9LCtHi76W
+	 9d+2Kp9DeGSxF0fjNJycqGpnGsvB0f7lOGM83NmJrAE5pJyDxPDLQzQ1Qmigx6En4z
+	 AzJ9p016U4sHw==
+Date: Wed, 30 Dec 2026 08:56:24 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Yaozhong Li <yaozhonguwl@gmail.com>
+Cc: Lee Jones <lee@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Joseph Chen <chenjh@rock-chips.com>, 
+	Chris Zhong <zyw@rock-chips.com>, Zhang Qing <zhangqing@rock-chips.com>, 
+	Sebastian Reichel <sebastian.reichel@collabora.com>, mfd@lists.linux.dev, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v8 1/3] dt-bindings: mfd: rk8xx: add board level power
+ hold GPIOs
+Message-ID: <20261230-reliable-pistachio-cricket-4bc59d@quoll>
+References: <20261229070025.647-1-yaozhonguwl@gmail.com>
+ <20261229070025.647-2-yaozhonguwl@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,46 +62,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261229070025.647-2-yaozhonguwl@gmail.com>
 
-seq_read_iter() can stop filling its buffer with the glockfd iterator
-already pointing at the next file. gfs2_glockfd_seq_stop() drops the
-file and task references but leaves both pointers in the iterator.
+On Tue, Dec 29, 2026 at 03:00:23PM +0800, Yaozhong Li wrote:
+> Some boards route "power hold" lines from the SoC into the board's power
+> circuitry. Those lines have to be held asserted while the system is
+> running and released before the PMIC shutdown request is written,
+> otherwise the rails can drop and come back up instead of staying off.
+> 
+> Add power-hold-gpios to describe those lines and power-hold-delay-ms for
+> the settle time. The driver reads them for every RK8xx variant that is
+> the system power controller, so define them once, in a schema shared by
+> the seven RK8xx bindings, and reference it from each. The bindings
+> switch to unevaluatedProperties: false so that the shared properties are
+> allowed, except rk817, which keeps additionalProperties: false and lists
+> the two properties: it also references dai-common, of which it only
+> allows a subset.
+> 
+> The GPIO array is bounded at two entries. Firefly's vendor kernel
+> handles exactly two such lines, pmic,hold-gpio and pmic,stby-gpio, and
+> its board files use one or both of them with an RK808 or an RK818.
+> The delay applies once after the last GPIO is released, so limit it to
+> a single value even on boards with two GPIOs.
+> 
+> The lines are released from the PMIC's power-off path, so they are only
+> meaningful when the PMIC is the system power controller. Require that.
+> A board adding these lines is expected to switch to the generic
+> system-power-controller property at the same time, so the deprecated
+> rockchip,system-power-controller spelling is not accepted here.
+> 
+> Claude Code and OpenAI Codex assisted with this patch.
 
-On a subsequent read, gfs2_glockfd_seq_start() returns NULL for a
-nonzero position. seq_read_iter() still calls ->stop(), dropping
-the same references a second time. This can lead to a use-after-free.
+This belongs to the changelog, not commit msg.
 
-Clear i->file and i->task after dropping their references.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Fixes: 4480c27ca3ea ("gfs2: Add glockfd debugfs file")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
----
- fs/gfs2/glock.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/fs/gfs2/glock.c b/fs/gfs2/glock.c
-index 21b71fe286b7..44bd37c5be8c 100644
---- a/fs/gfs2/glock.c
-+++ b/fs/gfs2/glock.c
-@@ -2575,10 +2575,14 @@ static void gfs2_glockfd_seq_stop(struct seq_file *seq, void *iter_ptr)
- {
- 	struct gfs2_glockfd_iter *i = seq->private;
- 
--	if (i->file)
-+	if (i->file) {
- 		fput(i->file);
--	if (i->task)
-+		i->file = NULL;
-+	}
-+	if (i->task) {
- 		put_task_struct(i->task);
-+		i->task = NULL;
-+	}
- }
- 
- static void gfs2_glockfd_seq_show_flock(struct seq_file *seq,
--- 
-2.34.1
+Best regards,
+Krzysztof
 
