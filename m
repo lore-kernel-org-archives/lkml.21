@@ -1,47 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798594669;
-	b=bQgQjwyFDhcfxr28LJbFVjpttU67VSbERwGDlzmQJQ8Qyj8rGQxI/WWdxPLzA8zSwLwZ
-	 FaUjZ3gtRpZYY+MRL3Rgx0cF3cQMKfoFuABSEkx9giyA60VFWYjXjZ998iCm+0+wh8tSo
-	 VqsYR/vjKAplJm7FfPkfywX5BZ+24/8+RkKWJ7AweDZ/HAKMVieFv6U+2rici9yq8jpGR
-	 n0TTlrzwbEZjSILEd8kpTiFD824+iiXcjgCWF6FTfJW9EwNgRAQzce49nh2e8qlvenSDC
-	 kE6F3H+psfwDr2ZnAF+B7HwpkZQFNTcAETs/FwrNKsZo8RTWSVrJkrPeUy2jT5IV0rw==
+	t=1798594737;
+	b=DS1l8ecUrDurNhT2rEdWd+d4uWer2tDb5phstJYRv6xeeUdyr9H5pWktnn4+9uxKeVMB
+	 jZPQozuSbRWppLGEOPhTYQFVpqsV4VVyY1KpxGqgPbPkcYASQ4hFraSAqPOd9Lye8xhot
+	 hc8cOdwF05R5R9Mv8hCUFsXwLyCOouMrZjrgRG+7uHnu1RB6N5h9MhFomLf+vOMOb5P61
+	 /riUqlKi4poH9Yt7XLg9aBBUmuJFWw8aYazrcVa9IeWDVNj6WKEztyS3C8C6j34AIQA8A
+	 1orU9DYpLRSZ4LBuq1Q9o6f9DsXMRZ8Vcu+LBibLJyj0/CSO5CPu2bZFzC+pNN0VHtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798594669;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Z369mZhlbHOzG0B7rXv8P0+a9u31Aczk/4EG7kE/Xzs=;
-	b=m1YetyPHYROp5nJHrDKZvSPdO9oDiu8aXMvNK4ViMC/P7cOjzsHccCfcprnryrlDsiiz
-	 SpdMUX3KzkYPVPGw/FlvcyKDarjurFAqy3dPI43WHZF1Ta+mD3VexhEYtiR4r16aoY1RY
-	 nBkONJAZhqLqTSjyj7F02JH0S0sjoMm1R7bQp95J15LeNxtkfCmeWPfLo9TnJ9s6zJY5v
-	 lLz7TT0/5AgBUn7stzpT+sHFx2U5nRcgxTFBaAeA1uF+J15kcVEHYqpzybpFUHYYVcAfK
-	 5BM0PgyVzhTw3pUDgJljfXZTBmf/CwH6NhmkhALL3K9WmGRq0xnQEUxTAN2Y7pXmQ0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798594737;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=2yE8muDcLr2s/3H/phFGj0M3uITf7xCCUR3ysbWe6zk=;
+	b=QHWc5okXHBr6hqf12G4P6wVNsfZKW49qN9JA1CBO5XaiWoUI6OwjLddIl2S7/NZR0tlz
+	 HPu+CH2Bbyw7sgDrKFcX4OLzyjxB+67muZRi6gmEz+LG35vF4pfnPVyWfxGh6J3eT/yHK
+	 jGP3mu/6dChYgTtyXd+on2NYNHZUO1p7fDmvFbLHCoWV7i00uq1thSQ/MPwC6qm+pP9+x
+	 u1oM/1OKTkME5iyo8ZuuBWT0MUQ+oCYG51S79fs6+h2FpEjiLihPTvgzW1Tai9qrB5FVK
+	 GMUaj87EmErPFNaIS1IaFiI31MWr3i65oL2QbcbP5aoci0KyqYfLVbz+ftwpmIpUZWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jOuN0LfC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MeIcfYHw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CDC8606A31F;
-	Wed, 30 Dec 2026 01:37:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D367606A31F;
+	Wed, 30 Dec 2026 01:38:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jOuN0LfC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BB441F000D9;
-	Wed, 30 Dec 2026 01:37:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MeIcfYHw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E3821F000D9;
+	Wed, 30 Dec 2026 01:38:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798594669;
-	bh=Z369mZhlbHOzG0B7rXv8P0+a9u31Aczk/4EG7kE/Xzs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=jOuN0LfCpk3aeo7pycE7fKvZh0zTL9hQhVIxSreZtTdEeqVmXUpuImLjuk0CbrNxR
-	 DJruejNng8q20RIY4WMTa/6XIUB8L0ZAk+uZNCFB7HTeXLIVk2FccbZQSRufpPEezT
-	 wXteaXY7baKKSfRDUfk/BPcZH1fEbnxeWduTUXSgCbR4i0i7ZkPOg37NX8P00VOalg
-	 icGEpgnXQbfQ7Pp/eFLjjaaXttyrYRReeaJLDggBGC0LbgPCdyWxKxNvU+AqufzHhI
-	 E3G6RKefczn1veT07qNHf46YAmIb5GwNw+PTXOZ3yHEN+hlJINOz4Pw3LLNBEOK4pY
-	 1+hzNNwm2UnjQ==
-Message-ID: <0c917c0d-95cc-444e-8a86-50a429a8408d@kernel.org>
-Date: Wed, 30 Dec 2026 10:37:45 +0900
+	s=k20260515; t=1798594737;
+	bh=2yE8muDcLr2s/3H/phFGj0M3uITf7xCCUR3ysbWe6zk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=MeIcfYHwOzCroX9tra6aTYlMzcKym6XJk6/CscHo3G3JCmttNZSoNRj9um2Aa3rZq
+	 sbH5uSOHcDC95gF1h0MEnuTaoU1VCiwkIrhEXcBv4heyAvPP6B/9n0aQ7NXoO2tDh0
+	 9vTEnHpcifs5JEz8K67ct2L9TJFqUrZ0L1UTDComuA1CjWQU9BEiDGRBzVz+39IxHx
+	 qxbTT40RmcpUoTSahllGpyrgeI+MzNNxlH8R3JJ5TkOu6iTwymLTapFp9BcOs9NZFw
+	 yXjJX8L7bZBJPTB9eCSZrfpKYJS2zthSYU4c71vtq7ruKsjwTbLNiiaCKSDJ8hUWRP
+	 8kgNXjxNd9xkg==
+Date: Tue, 29 Dec 2026 17:38:56 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: l1za0.sec@gmail.com
+Cc: aconole@redhat.com, echaudro@redhat.com, i.maximets@ovn.org,
+ davem@davemloft.net, edumazet@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, netdev@vger.kernel.org, dev@openvswitch.org,
+ linux-kernel@vger.kernel.org, Yihe Zhang <l1zao@zju.edu.cn>,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v2] net: openvswitch: only export ND data for zero
+ ICMPv6 code
+Message-ID: <20261229173856.55fd25f2@kernel.org>
+In-Reply-To: <20261221112817.585657-1-l1za0.sec@gmail.com>
+References: <20261221112817.585657-1-l1za0.sec@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,44 +62,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] scsi: leapraid: Add __must_hold() annotations
-To: Dongdong Hao <doubled@leap-io-kernel.com>,
- James.Bottomley@HansenPartnership.com, mkp@kernel.org
-Cc: hare@kernel.org, julia.lawall@inria.fr, lkp@intel.com,
- yjzhang@leap-io-kernel.com, kezijie@leap-io-kernel.com,
- baikefan@leap-io-kernel.com, linux-scsi@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261229151227.381038-1-doubled@leap-io-kernel.com>
-Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <20261229151227.381038-1-doubled@leap-io-kernel.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On 12/30/26 00:12, Dongdong Hao wrote:
-> These functions already assert that the caller holds the required
-> lock. Add __must_hold() annotations to their declarations so that
-> Clang can also check callers at compile time.
+On Mon, 21 Dec 2026 19:28:17 +0800 l1za0.sec@gmail.com wrote:
+> The packet parser initializes the neighbor discovery fields only for
+> solicitation and advertisement messages with code zero. The netlink
+> serializer currently emits those fields based on the type alone, so an
+> upcall for a nonzero code can expose uninitialized key data.
 > 
-> Verified with Clang 23.1.9 and CONFIG_WARN_CONTEXT_ANALYSIS=y
-> that the driver builds without warnings and that removing the
-> required locking triggers the expected diagnostics.
-> 
-> Fixes: 5597088c9e79 ("scsi: leapraid: Add new SCSI driver")
-> Reported-by: kernel test robot <lkp@intel.com>
-> Closes: https://lore.kernel.org/r/20261228075211.y6nyHgxo-lkp@intel.com/
-> Closes: https://lore.kernel.org/r/20261228115505.Ap0ylG3X-lkp@intel.com/
-> Reported-by: Julia Lawall <julia.lawall@inria.fr>
-> Link: https://lore.kernel.org/r/cfb0c1ee-bbb8-222b-d8b9-e691f8540e14@inria.fr/
-> Link: https://lore.kernel.org/r/ffed0ee8-d11c-c315-24d6-2d0087f12512@inria.fr/
-> Signed-off-by: Dongdong Hao <doubled@leap-io-kernel.com>
+> Use the same neighbor discovery predicate as the parser when deciding
+> whether to emit the ND attribute.
 
-Looks OK to me.
-
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-
+The issue Sashiko complains about looks real / unintentional.
+Can you try to address it or at least explain it away in the commit msg?
 -- 
-Damien Le Moal
-Western Digital Research
+pw-bot: cr
