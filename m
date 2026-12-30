@@ -1,61 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.64.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798612926;
-	b=bz31pIIgUrGau5bpfKf3KesMltMeqCcc9zEM6+Pqy/3jGXwXkc1KPzab8YJBo7uq8zE8
-	 098L7HR4U7NEbI9Dyms2dXi3qWGLbmAGTCXuh5XXua7WZoVkQoEsJj6w2zdJYnkOPjbRe
-	 42DulzgjNYAWZ8xhj4HcaySq6snx8CL/HT18wqR4vzxZHUFTJSebSiPJS9FAT55DdAjLH
-	 34yWx7vXFq+Eorv/xEFilclxJnlWZZrInjcFOIpISqV8Zk6zRop4mHzzZH2jDhUitp/to
-	 d5Pmvp95dXWuLD3Hep90/Xw7Z1Ylr03PuJMuhMp+wJiDursAF5Y/PoX8o5h/uTfgMvQ==
+	t=1798613072;
+	b=ULYf6koeamAfXfSNKq5ArYT5DiOBAk+qZO8qLBKcJOfoFewpZf8Rk4jB+B3Ny/zbQgnl
+	 UL0OnSIV0HFMXOOzhp8v8QFdDd/7bpbcJw8K/+p/5KPmsXRbYWpeW32ky2xXt/nRY9DGf
+	 rORifEQSr6nZlmDv88uk8b0t55DLteGqVsfctMPmG9dWEMFuMT3VjYC3CRps7kIgG1E0J
+	 u5hE8zRqZlZpq56ejsrKf/k/IFtKzVQclcLnnlKHfq04UFf2LN8DDFtDERHjks61/BfaJ
+	 kMenA3LpQ4qcRn3LiAk9y+QwzTGZnSnal+zZ+R/B+vP42WDKnowV0Cs6hdogMXg0Nbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798612926;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=GJpisrnBqniMaC4wwlMWpNd8yOa89HN89UBPfyRy3po=;
-	b=zyjQkxuh+NN1h0+bkU1lGxe3Jpjds646v3n+xx7I0TVX2ke1vYDZ9rE93UD/7sV/lFYQ
-	 1xQC0TZZ+ju/HfaFw1kQHMCrVxHAzH8d93DkVbV2SA2sXU5Zzlc/wQpaNlzHVLPTbKkwK
-	 rWwx874Ec1RiorHgpK8aZEmbpeHWsQ5Lvt4ciLSoK6+1v5+eFLSSPEDFkH5ULvsTtZh7n
-	 z+LqdUJn4yEqf7KWtkcoqI1ql0JJFTssXWlGKcGaKjh1fD7NEIF60agq1FH+Svnj0jzIn
-	 pIqBH4x5wI2/hJwV0xPI6HxIrSpMOcPqWVZAknJX2jxs3cIVO8af/K9XqNIzcQBOb4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798613072;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Info-Out:X-JNJ;
+	bh=yJNNTral9XZ9iKsQBsmIKxspxeyFxKeOK2XDl5ic7Rc=;
+	b=4H2vcDYW+t/iK6FMRp/TVHDgWb4ESxmfPS2n/py/fk6a0xFUalWcQ68y9mS7ANOHuSYJ
+	 kk095UR1wiUlrn5GV3UxAxf1ERSKRsipbldXATHuajn/FZbJqdTdq718+cCYTiULYNrlj
+	 Y5eTUktlfuITsmpNFl8qfVCr/9YTRBI/Bbry3xA92yu9gWHMqSk14U8ttNanmbWP9nc7J
+	 4+ObwhmWu7BboD8MtP3tYacmSsWnDFhJKSVBcsc1Ur/v2IZfPBHUHiIpoN9H+OMvII0RH
+	 eZPYBOVErAs1KVlbedtOJztLiTNVn+MweCXAmmrX9YnhKyAOlSW+C4F/dP1A5fHXmag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uh7raRkd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=CBNLIsfP;
+	arc=none smtp.remote-ip=57.103.64.28
+Received: from outbound.pv.icloud.com (pv-2001g-snip4-5.eps.apple.com [57.103.64.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBAB5606A31F;
-	Wed, 30 Dec 2026 06:42:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E21A3606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:44:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E21A3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uh7raRkd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86CD41F000D9;
-	Wed, 30 Dec 2026 06:42:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798612926;
-	bh=GJpisrnBqniMaC4wwlMWpNd8yOa89HN89UBPfyRy3po=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Uh7raRkdpJOoZ5bVzCDjXu1585S8vRgsjEmvTSZ1t7xXJW0mdn1ou6kAjUoOvoXCX
-	 uL9z5PX8ovpSzIdyD0TbwPBn1sBhRyeonzoLcEC1cS53eJoGnDAtHEZLyGtdgGXd5o
-	 QBbBsWz4aQoBaFT8YtYIEcKJbIdBaSn40DPDZ24glkIoEFG02Jswkp5jE6dykLO7MD
-	 UZF3g3IqE58yAcbP9TvbL2JmZQwP3cwG1cRreD7qdBbtCnOKdsZk2dxuG+2zGer3q+
-	 s9WRNu7/swKeVf12EahPtI5rLzAw7J9vK8YFkVDW4aGXhIQCQgUvu6vXgasL21FSlS
-	 /79uhTjP0me7w==
-Subject: Re: [PATCH v2 1/2] net/handshake: pin consumer module across TLS
- handshake callbacks
-From: netdev-bot+sashiko@kernel.org
-To: luob87709@gmail.com
-Cc: hch@lst.de, sagi@grimberg.me, kch@nvidia.com, cel@kernel.org,
- kbusch@kernel.org, hare@suse.de, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- kernel-tls-handshake@lists.linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Wed, 30 Dec 2026 06:42:05 +0000
-Message-ID: <179861292510.2435140.4335849015293942450@kernel.org>
-In-Reply-To: <179828528297.375.9735988549923111688.nvmet-tcp-tls-teardown-v2-1@b4>
-References: <179828528297.375.9735988549923111688.nvmet-tcp-tls-teardown-v2-1@b4>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=CBNLIsfP
+Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-1a-60-percent-3 (Postfix) with ESMTPS id 312BF1800220;
+	Wed, 30 Dec 2026 06:44:26 +0000 (UTC)
+X-ICL-RepId: 01a2c5b1-6531-761e-8118-8159be631948
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798613071; x=1830149071; bh=yJNNTral9XZ9iKsQBsmIKxspxeyFxKeOK2XDl5ic7Rc=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=CBNLIsfPazU0qAP7G6J+zJTmpqZXBczGJyuk+MhDadtFBJ1qXuBigS0G7tFafq8PnrihgOqoJ9g5pNsmT1fLEgQiQXcxCZtCrJT8r2lgp3auUdbdcZUZkDFYYVZfmsyp9L+9Ac4KiOvE92y0lYM5TPD+SSoNUpRtTCUcHWspfuav9f/vfK+sIHlvE/qGam1UWnP6YowP7CA+AJzn65SBtDwqeEH2EnF3KoQFhu+/1G1ys33dFIKiCZS8tbHb3X3O0y1/TNo7spL5cj/bRbstcVdapd/cNU4tUIMdNYaw2z0kgryNXJYYlNYNiUjmTTCvM6CpK0X8dcHo3DzYLh+FOw==
+Received: from fedora (unknown [17.156.192.29])
+	by p00-icloudmta-asmtp-us-west-1a-60-percent-3 (Postfix) with ESMTPSA id AEA3018000AE;
+	Wed, 30 Dec 2026 06:44:22 +0000 (UTC)
+From: "Yuxiang (Kurath) Ji" <kurath0307@icloud.com>
+To: tytso@mit.edu
+Cc: adilger.kernel@dilger.ca,
+	baokun.li@linux.dev,
+	jack@suse.cz,
+	yi.zhang@huaweicloud.com,
+	ojaswin@linux.ibm.com,
+	ritesh.list@gmail.com,
+	haru@ten.jp,
+	linux-ext4@vger.kernel.org,
+	regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] ext4: set BH_Unwritten again when unwritten extents were not converted
+Date: Wed, 30 Dec 2026 14:44:11 +0800
+Message-ID: <20261230064411.4064260-1-kurath0307@icloud.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261230143000.417029-1-kurath0307@icloud.com>
+References: <20261230143000.417029-1-kurath0307@icloud.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,295 +71,155 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
-
-Critical: 0 · High: 1 (1) · Medium: 0 · Low: 4 (1)
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] The module pinning is opt-in through
-  tls_handshake_args.ta_owner, and most modular consumers never opt in.
-- [Low] The commit fixes possible execution of unmapped module text and
-  carries Cc: stable@vger.kernel.org, but it has no Fixes: tag and no…
-- [Low] Documentation/networking/tls-handshake.rst reproduces struct
-  tls_handshake_args in full and explains how consumers fill it in, but…
-- [Low] tls_handshake_submit() adds a new -ENODEV return when
-  try_module_get(args->ta_owner) fails.
-- [Low] The KUnit suite does not exercise the callback contract this
-  patch adds.
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but a successful
-  handshake cancellation does not synchronize with an in-flight…
-- [Low] This problem wasn't introduced by this patch, but both tls-
-  handshake.rst and the handshake_req_submit() kernel-doc promise a…
-
---
-
-net/handshake: pin consumer module across TLS handshake callbacks
-
-This commit adds an optional ta_owner module pointer to struct
-tls_handshake_args and an hp_cancel hook to struct handshake_proto. When
-ta_owner is set, a module reference is taken at submission and dropped from
-net/handshake code after ta_done() returns, on successful cancellation, or on
-error/destruction.
-
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bin Luo <luob87709@gmail.com>
-
-[Severity: Low]
-This isn't a bug in the code, but should this carry a Fixes: tag alongside
-the Cc: stable? There is no affected-version annotation either, so it isn't
-clear which stable releases need the change.
-
-The ownerless callback storage in tls_handshake_req_init()
-(net/handshake/tlshd.c) appears to come from:
-
-  2fd5532044a8 ("net/handshake: Add a kernel API for requesting a TLSv1.3
-  handshake")
-
-and the nvmet_tcp consumer named in the commit message, in
-nvmet_tcp_tls_handshake() (drivers/nvme/target/tcp.c), from:
-
-  675b453e0241 ("nvmet-tcp: enable TLS handshake upcall")
-
-The later patch in this series, "nvmet-tcp: cancel pending TLS handshakes on
-teardown", has a Fixes: tag for 675b453e0241 and needs the ta_owner field
-added here in order to compile.
-
-> diff --git a/include/net/handshake.h b/include/net/handshake.h
-> index 8ebd4f9ed26e6..a1e2e2060d6f8 100644
-> --- a/include/net/handshake.h
-> +++ b/include/net/handshake.h
-> @@ -20,8 +20,11 @@ enum {
-
-[ ... ]
-
->  struct tls_handshake_args {
->  	struct socket		*ta_sock;
-> +	struct module		*ta_owner;
->  	tls_done_func_t		ta_done;
-
-[Severity: Low]
-Could Documentation/networking/tls-handshake.rst be updated for ta_owner?
-That file reproduces struct tls_handshake_args in full and describes how
-consumers fill it in, but its copy still goes straight from ta_sock to
-ta_done. The field has no comment in include/net/handshake.h either.
-
-A consumer following the document isn't told that:
-
-  - modular callers should set ta_owner to THIS_MODULE
-  - tls_handshake_submit() accepts a NULL ta_owner and silently skips the
-    pinning
-  - a non-NULL ta_owner makes a normal rmmod fail while a handshake is
-    outstanding
-
-> diff --git a/net/handshake/request.c b/net/handshake/request.c
-> index ff739ee81cb82..fc660ae44901b 100644
-> --- a/net/handshake/request.c
-> +++ b/net/handshake/request.c
-> @@ -256,12 +256,16 @@ int handshake_req_submit(struct socket *sock, struct handshake_req *req,
->  	int ret;
->  
->  	if (!sock || !req || !sock->file) {
-> +		if (req && req->hr_proto->hp_destroy)
-> +			req->hr_proto->hp_destroy(req);
->  		kfree(req);
->  		return -EINVAL;
->  	}
-
-[Severity: Low]
-This isn't a bug, but would it make sense to extend the KUnit suite in
-net/handshake/handshake-test.c to cover the new callback calls?
-
-The early -EINVAL tests, handshake_req_submit_test2 and
-handshake_req_submit_test3, allocate with handshake_req_alloc_proto_good.
-That proto has no hp_destroy, so the new hp_destroy calls in
-handshake_req_submit() are never observed.
-
-No proto in the test file defines hp_cancel, so the new call in
-handshake_req_cancel() isn't observed either. The existing tests would still
-pass if these calls were removed, or if hp_cancel were also called when
-cancellation loses the race with completion.
-
-[ ... ]
-
-> @@ -380,6 +384,8 @@ bool handshake_req_cancel(struct sock *sk)
->  out_true:
->  	trace_handshake_cancel(net, req, sk);
->  
-> +	if (req->hr_proto->hp_cancel)
-> +		req->hr_proto->hp_cancel(req);
->  	fput(req->hr_file);
->  	return true;
->  }
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but can a
-successful cancel here race with an in-flight HANDSHAKE_CMD_ACCEPT and lead
-to a use-after-free read of th_peername?
-
-tls_handshake_req_init() in net/handshake/tlshd.c stores a borrowed pointer:
-
-	treq->th_peername = args->ta_peername;
-
-For the SunRPC client, xs_tls_handshake_sync() in net/sunrpc/xprtsock.c
-passes lower_xprt->servername, which is owned by the rpc_xprt.
-
-If the wait in xs_tls_handshake_sync() times out after the request has been
-dequeued but before th_peername is read, could this happen?
-
-CPU1 (handshake agent)
-handshake_nl_accept_doit()
-  handshake_req_next()            removes req from the pending list
-  tls_handshake_accept()
-    tls_handshake_private_keyring()
-    genlmsg_new(GFP_KERNEL)       can sleep
-
-CPU2 (SunRPC connect worker)
-xs_tls_handshake_sync()
-  tls_handshake_cancel()
-    handshake_req_cancel()
-      remove_pending()            false, already dequeued
-      test_and_set_bit(HANDSHAKE_F_REQ_COMPLETED)
-                                  was clear, so cancel returns true
-  xprt_put(lower_xprt)
-xs_tcp_tls_setup_socket()
-  rpc_shutdown_client(lower_clnt)
-    ...
-    xprt_destroy_cb()
-      kfree(xprt->servername)
-
-CPU1
-    nla_put_string(msg, HANDSHAKE_A_ACCEPT_PEERNAME, treq->th_peername)
-
-The accept path holds a reference on hr_file, which keeps the request and the
-sock alive but not servername. The freed bytes could then be copied into the
-netlink reply.
-
-Would duplicating the peer name into the request and freeing it in hp_destroy
-close this window?
-
-[Severity: Low]
-This is a pre-existing issue and was not introduced by this patch, but should
-the documented completion guarantee have an exception for cancellation?
-
-The kernel-doc for handshake_req_submit() in net/handshake/request.c says:
-
- * A zero return value from handshake_req_submit() means that
- * exactly one subsequent completion callback is guaranteed.
-
-and Documentation/networking/tls-handshake.rst says a zero return guarantees
-that @ta_done will be invoked.
-
-When handshake_req_cancel() sets HANDSHAKE_F_REQ_COMPLETED first and returns
-true, handshake_complete() sees the bit set and skips hp_done(), so ta_done
-is never called. The cancellation section of tls-handshake.rst already
-describes it that way.
-
-> diff --git a/net/handshake/tlshd.c b/net/handshake/tlshd.c
-> index 7567150c2a4f9..b6be113db4345 100644
-> --- a/net/handshake/tlshd.c
-> +++ b/net/handshake/tlshd.c
-
-[ ... ]
-
-> @@ -85,6 +86,39 @@ static void tls_handshake_remote_peerids(struct tls_handshake_req *treq,
-
-[ ... ]
-
-> +static int tls_handshake_submit(const struct tls_handshake_args *args,
-> +				struct handshake_req *req, gfp_t flags)
-> +{
-> +	struct tls_handshake_req *treq = handshake_req_private(req);
-> +
-> +	if (args->ta_owner) {
-
-[Severity: High]
-Does the unload race from the commit message stay reachable for the consumers
-that never set ta_owner?
-
-No consumer sets the field in this patch. The later patch "nvmet-tcp: cancel
-pending TLS handshakes on teardown" sets it in nvmet_tcp_tls_handshake()
-(drivers/nvme/target/tcp.c), but these callers still pass NULL at the end of
-the series:
-
-  nvme_tcp_start_tls()       drivers/nvme/host/tcp.c
-  svc_tcp_handshake()        net/sunrpc/svcsock.c
-  xs_tls_handshake_sync()    net/sunrpc/xprtsock.c
-
-For them, tls_handshake_submit() skips try_module_get() and
-tls_handshake_put_owner() does nothing.
-
-Taking nvme_tcp as an example, can this sequence occur?
-
-tlshd
-handshake_nl_done_doit()
-  handshake_complete()
-    tls_handshake_done()
-      nvme_tcp_tls_done()
-        complete(&queue->tls_complete);
-        <preempted before returning>
-
-connect task
-nvme_tcp_start_tls() returns
-nvmf_create_ctrl()
-  module_put(ops->module)
-
-rmmod
-nvme_tcp_cleanup_module()
-free_module()
-
-tlshd
-        <resumes in unmapped nvme_tcp text>
-
-nvme_tcp_cleanup_module() doesn't appear to wait for the tlshd syscall. With
-preemptible RCU, the synchronize_rcu() in free_module() doesn't wait for a
-preempted task that is outside a read-side section.
-
-svc_tcp_handshake_done() and xs_tls_handshake_done() have the same shape:
-they complete the waiter, drop a transport reference, and then return through
-sunrpc text.
-
-Could these callers set .ta_owner = THIS_MODULE as well, or could the
-tls_*_hello_*() functions capture THIS_MODULE through a macro wrapper so that
-it can't be omitted?
-
-> +		if (!try_module_get(args->ta_owner)) {
-> +			kfree(req);
-> +			return -ENODEV;
-
-[Severity: Low]
-This isn't a functional problem, but should -ENODEV be added to the
-kernel-doc "Return values" lists in net/handshake/tlshd.c?
-
-When ta_owner is set and that module is already being unloaded,
-try_module_get() fails and this new errno is returned by all five exported
-functions:
-
-  tls_client_hello_anon()
-  tls_client_hello_x509()
-  tls_client_hello_psk()
-  tls_server_hello_x509()
-  tls_server_hello_psk()
-
-None of their lists mention it, and the handshake_req_submit() kernel-doc
-doesn't cover it either.
-
-> +		}
-> +		treq->th_owner = args->ta_owner;
-> +	}
-> +
-> +	return handshake_req_submit(args->ta_sock, req, flags);
-> +}
-
-[ ... ]
-
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyNiBTYWx0ZWRfX7DqjnKJeelVl
+ /5RglLn4IzsLArjouzdtYhzIt6gbaK6fQnU7UPPlDpFJkcs7XNTh4QVssFsGCRTn3fCm6G1QYe6
+ zzc5fvvDmmN0J3drnc5QvM23xwWayok=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyNiBTYWx0ZWRfX4RBpSduHkrD7
+ raMuTdqa1QRMUzo6EjsI9Ts/nv368a8fNNHob4aHwRny11Beh2TjgTjHXdSyxnY+5oEykJEKiT4
+ 5ESqVp4FFPySmDW/XER3zxMJz0qVbkoVoynxearIyYecFMmrjlZguP2BShE69ndLWimbYIPGF51
+ HCIUxXPXz8shlZ3CCmFVIYEOAG6o9Z8tvI4Ej5oh/sFSxY0PAMx24akOe4BHphVsqU1hoDQP1sa
+ Cxne0StSz1Jb+GwTKacWGMb1wOkxqORXPmioQbs6JumG5T774H/dhYD/uM2ax9nXoITwZfBpwNs
+ ukLB+rXNedqu99hY4vnC/jmVQsEn11QzuNE0jRUwh1Qk3AjhjYM8YwrAxroFDw=
+X-Proofpoint-GUID: qKG2jLUEyNHO3ejT64zXFSsA1zQxn2og
+X-Proofpoint-ORIG-GUID: qKG2jLUEyNHO3ejT64zXFSsA1zQxn2og
+X-Authority-Info-Out: v=2.4 cv=JespPkKV c=1 sm=1 tr=0 ts=6b34a84d
+ cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
+ a=aW9mcIavGNWWFvFFKOxBSA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
+ a=O1aR1u3RWL4A:10 a=VkNPw1HP01LnGYTKEx00:22 a=51JdnUhQRHFq8RItG6ly:22
+ a=WPebEea6oYzwWx9jdHmQ:22 a=VwQbUJbxAAAA:8 a=v3ZZPjhaAAAA:8
+ a=MgxDkC761STRua4d004A:9
+X-JNJ: AAAAAAABTlG+P0/r5cxhj2vTI+fxSrJxzvHIsgz+QN003e+MPxy6MxsVGbBJD1PtPY1Zus
+ B8CRsfOW3Ky91uRqLePAQ2Yim32rJR+c68bv107Z9GdBJV3gG7mcPzwVa5Fb6B6dpGbhxH
+ KLTAVFAgUTeeCOLDRfEaNuXH1QQisvs/KhWp9jK+mi9/9oZnz5ys4b88s1njcW2tvxbcYW
+ mHqTaNs5LY2QBmxE6h+M/Dxxhe3spLbrrvX8MS9rWsCjKZQngXI8m2iCYdL3GGuCn8F8Jz
+ mmfIxS6mhbAWuh4HKHUY9ZtOZvaKtb1ohii1MP98Ad77juD3ZoYlcHug2fqwZ/K+PmRdKv
+ Rbjp4baes/+6io++q1bB1Cc2XSUZby4lf1cViumpIA0choWMyacFYjWBWN8iGoHlHPInyt
+ gTeihLpbRiB6+NXnJWIBs7UsEFs3O3WkQ7xhGrQInBmzhLoK1VZF7KalSo/4ULFSJh7EoX
+ zWGehXDIrjKRQHERjXFWTOBm10gxkpBejndrbLmpTsbYD2YFZd1I4ZnsQdMMmooldK0dEX
+ V6R4u62KkSgTZkPbhgX+RbXxyZooZ+fGi9nCpxy2tdLVM7PsHka9DZZHTJmHqb6HdbaAN8
+ PUO1AMFMaa9e7kvfW1Nk2b+KDDUDn0owddUv6WmfmimoomW51fpXubzrbLLk649AZBTL/h
+ 7vBPxWnEeplIKx3G2SSqdhQEwJ2RDBgwJRJNVUTIFZzg2ZLNh80T1p7LjVazeA7ygh/wHK
+ wD3Fsu/c5Y5V5oMX5Xu0waTqG79YlXBEUtfUTLulVeZ/oYFSwadaqeStSsUII/xNBjy04z
+ XZ1K/nJYIDf12OGNy4WmD8uw2YI3JdOcM3V1y4pIIP/B5/JG8mvoiqyW3WbeOybMloENRy
+ tk2+qW+JvanwNDvsHDK5WaA+mIMX5ZLryv001nZYfiqGn8vOW0xc2Jo54edOJZbsHY1KqH
+ CHU6+b+dkE/jI6E/bOXlUHpVu0vKzW37ENX36nnnn9+kE+JCyinY5q9NHvB2M01oec1gJo
+ 7n2yXb/AkzZBOolT2X5DXvJpQl87KQKRuxn56YJVY5Qt5eWiOwN/Enm+dZmFmsZMnn5ISF
+ wCT154Um7iBoTKR5A+XEzoACqlcY4xeqnWd6jPjCH7ioy4esu7HYo7VKW/pQZWP6Z0l3zd
+ I5XMHP/OavalsEgpa3DjDWgVuPXs6kD4MVkTBztMPZQMtNVh5sI2lAphhNh9y836y4aXEg
+ MyBs5ExUdV2V9T7hX87AEQJdnWiLrpwEQnx11t7uRthw3BUqXu6bP2B4cFCMbAJwmb4U9U
+ vtFe4hWrKL6RtiJ50CPwm+iBhmZ/MFonKtBk9uWclGuayOEzcWgFvR3LFXQ9Izf7kNK87k
+ vYyz75u0nvsBHZMl8w==
+
+mpage_process_folio() clears BH_Unwritten before the I/O is submitted.
+When the write then fails, or when the conversion of the extents fails,
+the extents stay unwritten, but nothing sets the flag again.  The buffers
+look like buffers of written blocks: a later write does not look the
+blocks up, the next writeback submits the folio without mapping it, and
+its io_end has nothing to convert.
+
+So data that a program writes again after fsync() has failed reaches the
+disk and is lost all the same.  The second fsync() returns 0, the page
+cache returns the data, and once the pages are dropped, or after a
+remount, the file reads as zeroes.  Appending to a block whose writeback
+has failed does the same.  Until commit e856f93e0fb2 ("ext4: do not
+convert the unwritten extents if data writeback fails") the extents were
+converted in spite of the I/O error, which stored data written again but
+exposed stale data when nobody wrote it.
+
+Set BH_Unwritten again on the buffers in the ranges of the io_end while
+their folios are still under writeback.  The next writeback of a buffer
+that is dirtied again then maps it and converts its extent.  Blocks that
+nobody writes again stay unwritten and read as zeroes, as before.  The
+path where the I/O and the conversion succeed does not change.
+
+If the conversion fails half way, some of the buffers belong to extents
+that have been converted.  That is harmless: the next writeback finds the
+blocks written.
+
+Kernels before 7.3 write encrypted data from bounce pages, whose private
+pointer is not a list of buffers.  A backport to them has to look up the
+pagecache folio first, as ext4_finish_bio() does there.
+
+Found with a test that fails the first writeback of a file and writes the
+data again.  Assisted by Claude Code.
+
+Tested on v7.4 in an x86_64 KVM guest with dm-flakey (error_writes) and
+with a loop device on a full tmpfs, without and with the patch: 4k and 1k
+blocks, preallocated and encrypted files, no journal, several bios of
+which some fail, folios dirtied again during the failing writeback, a
+write through mmap, and a conversion that gets ENOSPC.  xfstests on ext4
+(groups quick, eio and shutdown) gives the same results without and with
+the patch.
+
+Fixes: e856f93e0fb2 ("ext4: do not convert the unwritten extents if data writeback fails")
+Closes: https://lore.kernel.org/r/20261230143000.417029-1-kurath0307@icloud.com/
+Cc: stable@vger.kernel.org # 7.3.x
+Signed-off-by: Yuxiang (Kurath) Ji <kurath0307@icloud.com>
+---
+ fs/ext4/page-io.c | 42 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+
+diff --git a/fs/ext4/page-io.c b/fs/ext4/page-io.c
+index 059827b96..c03e64388 100644
+--- a/fs/ext4/page-io.c
++++ b/fs/ext4/page-io.c
+@@ -158,6 +158,46 @@ static void ext4_release_io_end(ext4_io_end_t *io_end)
+ 	kmem_cache_free(io_end_cachep, io_end);
+ }
+ 
++/*
++ * The extents of this io_end stay unwritten, but mpage_process_folio() has
++ * cleared BH_Unwritten on their buffers before the IO was submitted. Set it
++ * again. Otherwise, a later writeback would find the buffers mapped, submit
++ * them right away and never convert the extents, so that data written again
++ * would read as zeroes once it has left the page cache, without any error.
++ *
++ * The folios are still under writeback, so neither truncate nor another
++ * writeback can get at the buffers before we are done. A buffer that was
++ * dirtied again in the meantime stays dirty and gets mapped next time.
++ */
++static void ext4_restore_unwritten_buffers(ext4_io_end_t *io_end)
++{
++	struct ext4_io_end_vec *vec;
++	struct folio_iter fi;
++	struct bio *bio;
++
++	for (bio = io_end->bio; bio; bio = bio->bi_private) {
++		bio_for_each_folio_all(fi, bio) {
++			struct buffer_head *head = folio_buffers(fi.folio);
++			struct buffer_head *bh = head;
++
++			do {
++				loff_t pos = folio_pos(fi.folio) + bh_offset(bh);
++
++				if (bh_offset(bh) < fi.offset ||
++				    bh_offset(bh) >= fi.offset + fi.length)
++					continue;
++				list_for_each_entry(vec, &io_end->list_vec, list) {
++					if (pos >= vec->offset &&
++					    pos < vec->offset + vec->size) {
++						set_buffer_unwritten(bh);
++						break;
++					}
++				}
++			} while ((bh = bh->b_this_page) != head);
++		}
++	}
++}
++
+ /*
+  * On successful IO, check a range of space and convert unwritten extents to
+  * written. On IO failure, check if journal abort is needed. Note that
+@@ -202,6 +242,8 @@ static int ext4_end_io_end(ext4_io_end_t *io_end)
+ 			 "extents -- potential data loss!  "
+ 			 "(inode %llu, error %d)", inode->i_ino, ret);
+ 	}
++	if (ret < 0 && io_end->flag & EXT4_IO_END_UNWRITTEN)
++		ext4_restore_unwritten_buffers(io_end);
+ 
+ 	ext4_clear_io_unwritten_flag(io_end);
+ 	ext4_release_io_end(io_end);
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179828528297.375.18240648583500908070.nvmet-tcp-tls-teardown-v2-0%40b4
+2.98.0
+
