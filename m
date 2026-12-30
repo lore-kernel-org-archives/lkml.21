@@ -1,112 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798613145;
-	b=CnxqfU9mMvO5uoa/jCGAPE+OpBtWD9pgmBV0d/B8JQrJ6Tvpyd12sdVmQcHs21eOPr5i
-	 u1q2Y3lDchPdTbqo7+ajWknpielqfH9cW4tOqyv/cgQdPnRnetS5T8OC2b0cWuBy77oSk
-	 rozdHF7RAoCSSEFzKc7j+jTLsrvrBwK8V3/+9VmGzExEkJuF/U9jKbje5EFFlsRtcjTI5
-	 lplsA9aYI2q4DaYfbhJNFcL7LcQOZt4RoG/hJebiMFU2p5rHVS+nJyWOykkRBA566xHlY
-	 lJvDAnsUbvMlcVwFpglx8tvrISXiTnNhEfCtlpsJkunY7vXNDI+XSNB9HouaZ4LYabQ==
+	t=1798613151;
+	b=Xkn8wNT1VCF9HI6s6ab6VWfSJEkspDEoPtvbvUSAWpUUdntsz2mTbFlvOAKz+LaqgS8M
+	 xYPHNz54fIAjbN3gZLWP5eovdJrXlm07WW1sUlSPDZ+3IzbX9kjFUmx82z3GCJvG4yBlt
+	 E/r0GdCtRAPASJsCjz9ZudHeyDHeL4Sh9x94EtLpIWp65VowW3OEr6uHk7YXzqPB9OSmQ
+	 ByIcpq904PrZ95R31tIXDNs4TatHP6XQ+MeZnzGuC1AW51qpMJFNeM30u3QyhH91D3fq+
+	 M8qrK/QjvcTDInECHmSHm8B5H6tJApcMObfxxGsjT1/MIbjpM8X+irGeaHWufhKUG+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613145;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798613151;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=UPtZHEk2AlsNB0KUFcSCPmRvp4nS5GuNPCen9X9JHvs=;
-	b=T2s7ZW7mjSrb9ZX7wW6hs9ZwcnWAQ3HdI/680P4XNu0YdEelTHpaIT7OF/hoV7B5VNit
-	 gLf65ivr/hpMuGIvfZlyrY1OcRUwfH84C3tYc5XNwQlmwppscJf+gJCohxyekquuh59Zg
-	 DLFe6Br7KkQvH5x6c1GWkZIfSLcRy0JAs4qhgyEysbdbHTuo8wvKn9Pocd2H6TlrxrwN7
-	 qaHzsk+XO1xRFKA9oAxGh0kNyOdBy1Nfd6Xh+YfhY5g1VanEOogxF/bH517wecOqTOyTh
-	 nZH2tYPgikDcxhpo2I7shhLlFhB9CP+vctKnjpxptGEuyGD+kzPfiD4oILbwsQHtcng==
+	bh=vCb8IBM6KlOp0367tWfmZPXegNHUTaMYWG5j4brXteU=;
+	b=ljStyky08K7X6XC80SsbRWfqiNngdaDjX3T89VhbT0B7JukrrjcOnHuwlRYLFCSeDFHf
+	 QPOJlUdzLdmUnG1qItCwe1FicyC9oJO1o03sqr2vDbhQV05x1hhVI7rlOWBDgrnD6S0gW
+	 KoR1t0cDwwqyJlQFYHyz5+n+8rOXlzrjJ4tnRw9iCKAb33IbnftL+8JEAA8WcGiGftk2b
+	 s0nOdPDhNPCDWCmagxpccEljk1nMxYMbjNiXdHBSVQa20Em9eRtZJSfQrHm8zFa5jUPrF
+	 U/acfd6R6dbj4AQQheUwDohMS6VDrVDSaIbJtI5nFh6eLtV+OU9x2G/WN4IfkO9vx/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BtoRUmUF;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cytBVedP;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="CG/AliQZ";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EUEsf97T;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D0B4606A335
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:45:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D0B4606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D662606A683
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:45:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D662606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BtoRUmUF;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cytBVedP
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU6aCBf1325349
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:45:44 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=CG/AliQZ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EUEsf97T
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BU6a6n53440715
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:45:49 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	UPtZHEk2AlsNB0KUFcSCPmRvp4nS5GuNPCen9X9JHvs=; b=BtoRUmUFlIKQxyUj
-	mlIKQy+mIVCMOTZ3QAiIaoUFtuDks1eGLiyEW1exkeEBKksX6pxwmldFy9m6bKUz
-	yREmpQUtfEaxCDqx294Araie/BSy31o9MXbODIzkCQ3o7fWw4Zid/OA9u3PzsLns
-	DwTEMpIDbUlvQ/q5/pzHeZ2g9GfGrSotsM3rMvkH35+f/Bh+/WiiuX5S9RdZT2a3
-	V/UfMUlslDx8e5ZJWDdIQSXWKly7s0+0s/z1bSorwE7fihsuMK7d03JWsC0Wm0ez
-	g/K9BFSSREtY5Ti7jhWDReozPWD6M2ZhF+HiHIpaLcD1Td9CI1mLHGTatbrxHry1
-	vZ3wgw==
+	vCb8IBM6KlOp0367tWfmZPXegNHUTaMYWG5j4brXteU=; b=CG/AliQZNxxi0AHV
+	uzvuhnPwcrOgbjniF3f4UxiQ9g6HSIwqj97d2mNZyef2JmmFodjvCoqZGKimYpg2
+	e+JrpYtOfagLj6T3/of67h78VJbCT056ICPpbiYkKpGZsPMsuRZ2q0ZWvzUxr9+u
+	r2iA4NmsZRt6qt9J0YirYFljoqni6istaW49z7ve1+qUUaAwkgeeCIIlgy+sWdip
+	1xinuYdHH6OwvgETQnRfD7f5AZhEXv0Nap0BAB61yd5ycCrpbxYwnIvmGZiJiTVG
+	LJxSz4LSBBbBC1dEI12TmDPXmJUCo64cRIdVPHwXDG7KxRqLtsaH24YoAjI+SyDd
+	+WJmvw==
 Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjnm1rpe-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjp31qce-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:45:44 +0000 (GMT)
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f775b08b46so52010655ad.1
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 22:45:43 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:45:49 +0000 (GMT)
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f7a4f1caddso36810925ad.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 22:45:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798613143; x=1799217943; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1798613149; x=1799217949; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UPtZHEk2AlsNB0KUFcSCPmRvp4nS5GuNPCen9X9JHvs=;
-        b=cytBVedPY0fkXX+jTENaM0Sc+AMPwCrUw8aXCB1Ihi37aOwI4VNHytQkSHMdKc4gZ7
-         80kLsEiPfe0Wx2FP4us/0CFJTvHk5gcdkLAKpaAY8ItEGn3+Fi9u3qRei7P8STWU76Mv
-         xFKe1yW20lU8yw7gugVYqI6OseBJwZjxNUmtes368ScDTP8+i7lh64kpFNFGHrXf/xbr
-         ZDi+s33e6uWkYMBtDGG809iyYTNh0L3RpQbL6Eh/49D6joOFHp4j4NOn2U74JZhcZqdg
-         Etl1IkPgg+KC/DoOIwnGtCHZorTmi+lJRe66TR4sVsvmjN0jmxuQOc4ZtHiRjKHhjo6W
-         HaVg==
+        bh=vCb8IBM6KlOp0367tWfmZPXegNHUTaMYWG5j4brXteU=;
+        b=EUEsf97TjR547pZ0Vbhtzcc6CI9r2Aep1q+03VOrx7UP31e0w8QwkFbMn11qVJCpEO
+         BILGwQf8MCyrdpnF603rp8n2y2yJOQmKdYN6P4SylNA/tymjdku0v80mTtT/TPu76nul
+         RZnlWl8j1xoX3GWS95n+CO7BmCG597tIbVCY9cL4Fh+9gi9EGodi0A7/gJUpRV2IMBrY
+         0NgCN1N9myLIjE+Bw2tMIkWZOR8tjUPfoqRdzBBhiY6/9YxDKssjgtIWKai7pImXyoqw
+         c/ExQUv0Gf9QYc+aXoMqHGh+rhTlBJvOaXuQj4640ZxfNPwev4G725hlCsB0cniZOcyT
+         uBlA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798613143; x=1799217943;
+        d=1e100.net; s=20260707; t=1798613149; x=1799217949;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UPtZHEk2AlsNB0KUFcSCPmRvp4nS5GuNPCen9X9JHvs=;
-        b=M5j/Y8AYwx5Ef3zYirna1/FEvox2y0hDUpZAsuXEv3am8trtoKEohXp1wmVLYDJVtS
-         xoBvB+K70WmTT8Ph9acYAb259yrdJ/a05iCL++Hk0WOkWbKrlZcdI9MGTeTuoDISrteG
-         HH/MY4NGJwoWhuQdtnB9mJ7WgXXiaAHQprVH1CP0e5mJixRQbUbGfoawHRTl6tt5lGjz
-         RsogLd1f0v6Y0L+aGZJXBoSqCbrP/QaF17jV9iw/5S0421RNJLiD1MMx36xvoNywJ/yO
-         Mb9Rk/DZXPaaMK3BeCZm0fzMTudVp/jDfRfzM5UUUAH1lCKpTOwAazHA0uKQFl851mWC
-         oepw==
-X-Forwarded-Encrypted: i=1; AL+hErGcyktu7wzN2Cn9WhkR38NnupLj93777Ejb8FqE4FEN1fWDTW5EWUKpR7jGQhJhnBq4HwNUl+9nLLwFPj0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEwJJwQIpW2jtiVNAn3MAfl+c4YLSu7GuJBUXy+m/WGUPs5JGd7
-	04vwjcj1Wx+Bxvs9ltB9UGPKV4YELDwy2+bZPZBO265UkaBzuCQvMpTffGARZ0AI2NHKLqosbSe
-	UMkRplhbAGCfZS9lyt0IkwKnOUVSAr7gu5VlsmviJh95IIOnFsOaT+R3GYdBWmOY28Io=
-X-Gm-Gg: AZFdTZeTMSfehcj7TcXSQDZ37m+P0bvN0S6oeAYOg0OwXcKQdrx01WNaHqWxbhM+4Az
-	cmJYSp6wcq9aOB9isrL9bQUBq4gu+ubg2lCy4DnCguc3oWs6uEUnuLnnODrOhCfWT50sLOCdBX2
-	U7T2yOagL5z0NfJrK9Aq2kaDLlfOmxMwKpQHjPWDW6SIMUhB5RuJ3r5Z51dEGdo44akUB58yLUL
-	MYuWPEr3UktOPinzv86Ichk6GRF1oJ0Onwl+cWigXv6tTO3lWwdztd9weWnGYlCzJ9m7Pj0ja12
-	lS8L2lKsmkT3oY7/cI/Kx1gTh4tLDzw0FbXd9yRkx5NVinCB1f9EDr+ZNe23msZh+KkaaY2RFNL
-	SNzFPeqBbabUvgqDVGmMZX7VqVgWULE9C2hVtALlaD68I57bWgjKdV2N4CkMdHQtEH+eoQZKi9L
-	uAjbQFDDBsEN0UN6jRDoQ=
-X-Received: by 2002:a17:902:e805:b0:2f7:163f:e4c9 with SMTP id d9443c01a7336-2f7722cca5bmr219069535ad.32.1798613143136;
-        Tue, 29 Dec 2026 22:45:43 -0800 (PST)
-X-Received: by 2002:a17:902:e805:b0:2f7:163f:e4c9 with SMTP id d9443c01a7336-2f7722cca5bmr219069285ad.32.1798613142630;
-        Tue, 29 Dec 2026 22:45:42 -0800 (PST)
+        bh=vCb8IBM6KlOp0367tWfmZPXegNHUTaMYWG5j4brXteU=;
+        b=Jgy9CyDRBhnQuMF5Vr7l29OLlQxb7QDBwNQEoHf+fL9s2LMMdgbSQke2ARRr3m+eGJ
+         JaoNc09o/uyxVhkhmUTye33I2jQXL8h+Brfkw35MBQ/lVBaYrPk1lBHFnK74WrjfbSxV
+         o8fjJFCVUBOFFWwoUM2j77tx2JyZ8vrJAXbJRecCUWpQP4Z5qvh1/3CL2ApmU1+L3xDZ
+         thLNdc2Lm1VwdVcd8hMAiwLKbqN6Vl6epQHOfrZlOb9rjK5rc1PkuvgKFVQJke2seCEB
+         qnfOIplAszq+sCC6wFZ4XLfBOse4B0CHNgCr31VcmznBKGEuOxh95ryJiKK6JqNr4GLW
+         q7rw==
+X-Forwarded-Encrypted: i=1; AL+hErHpCFpO21PrzkiTOmh3gVUGsznsPYDylttkMEEEd15XhlNJc1xO8R6/O/UPEfELQvKeBZ2gPA/zFHhzrJI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHJdUsMAdeyWzl8H/YrgDUzu9zP3K2AyBs+rY47Ic2hH8mq5U5S
+	M7m76bRmuq9eSzSCk3CZtXGfU4fQ8+gN/oE8OkhMLS6vUI61LHYALyv1vW5U2ofkOPgWgDkBX2p
+	zitrA2CXFWbsqBVbSg1CoBuAuT+CtVDTWXNopqF/7Fqkp/2U5LyO4P4wUA31C88RsOYA=
+X-Gm-Gg: AZFdTZc1efmQCHTgd/uh+TPwMilCHzq951l0MXO1SOqI7svvWp6W6kr3VGBKbteHfe6
+	6pvesVuhSOagu07zZsQsyKdprPtYgJK/eaWC5D0wiVdTwv/gZ1sI8rDYk0SCiQou7kVmHGpPsa6
+	aSlChbEDpfmhjl8z/8SUYvcram+BiRUwx15AirE0VorkEnHoNIVv6leqa2XMzaKjfhNTd5y6w+R
+	6xgb6BVeGTb+YpEE7tuPe8jOjZDuyu43GPtolIqWzKJBM20DzOTZa/fXa0qVIBLlEkb2UPEy7YM
+	4MwwH8g1cqOyxUqJS8qHItdfCWtn3d7EurszAL/IrLZ2vhJl8ez/ku/0DkvJUzbgeVTtop5I5l4
+	Nfzc8gMzGhZINOEw56sKbXg+uwO0c/vN2bVJ3G/VRqCaKeM5vAIDkp2xQsjuU2x+6jb4+0aoRDc
+	yNEAHsgoqMILhx9l35zqw=
+X-Received: by 2002:a17:902:e949:b0:2f1:73d2:801 with SMTP id d9443c01a7336-2f7722fe7ccmr188718165ad.29.1798613148546;
+        Tue, 29 Dec 2026 22:45:48 -0800 (PST)
+X-Received: by 2002:a17:902:e949:b0:2f1:73d2:801 with SMTP id d9443c01a7336-2f7722fe7ccmr188717995ad.29.1798613148023;
+        Tue, 29 Dec 2026 22:45:48 -0800 (PST)
 Received: from hu-jshekhar-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f776db4c6bsm168282515ad.44.2026.12.29.22.45.37
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f776db4c6bsm168282515ad.44.2026.12.29.22.45.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 22:45:42 -0800 (PST)
+        Tue, 29 Dec 2026 22:45:47 -0800 (PST)
 From: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
-Date: Wed, 30 Dec 2026 12:15:30 +0530
-Subject: [PATCH v3 1/2] dt-bindings: display: panel: Add Novatek NT37802
+Date: Wed, 30 Dec 2026 12:15:31 +0530
+Subject: [PATCH v3 2/2] drm/panel: Add driver for Novatek NT37802
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-jshekhar-nt37802-v3-1-4dd8e67520a8@oss.qualcomm.com>
+Message-Id: <20261230-jshekhar-nt37802-v3-2-4dd8e67520a8@oss.qualcomm.com>
 References: <20261230-jshekhar-nt37802-v3-0-4dd8e67520a8@oss.qualcomm.com>
 In-Reply-To: <20261230-jshekhar-nt37802-v3-0-4dd8e67520a8@oss.qualcomm.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
@@ -136,138 +136,644 @@ Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
         linux-kernel@vger.kernel.org,
         Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798613132; l=2780;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798613132; l=19079;
  i=jayant.shekhar@oss.qualcomm.com; s=20260925; h=from:subject:message-id;
- bh=dB9IBb6B35eiudQ1RbNUyGtbIWcN1TpVxFZExaQbgR8=;
- b=N/yh8NyLpNWOfSe3hV+3zfMOvpvvuoYonK8eceKynfn+9IC891tYpULlac1Xo+3qV6wPZYXpg
- SSuWnxDahsAB848fZ4SKlarVZCKe8zAqlOlEosMAyvk4uLy6QW2TBe8
+ bh=OfE1u4B9XWHz1aMljhD2UQYC8JMpo/1wvRq/vR9jdEw=;
+ b=SV96lES1t76+m5oP4BjOa42hcwIt3MPyms1oxezGttMwLwxjifp/c2laI1WDKDEzT6eldnRil
+ ICxazsydiWMD9oMNRKV/E9tig1zUo+5hUEOpCPBWTor3OURGrsRLmIN
 X-Developer-Key: i=jayant.shekhar@oss.qualcomm.com; a=ed25519;
  pk=saYTwtCCpug4b0Hz0jHFoATgDtdhFVicwMzDJo2z5ZE=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyNiBTYWx0ZWRfX0Rw4JMdbG6Jq
- udxsQuQhaiyoPPjgs3zHDE7/lArxGt3jFkfabnwNEM6Q0228woHR5v1L3AMisnpLSPyfIXIOI3v
- q/YHD11fmxnCMZ39cS17/Ey3EPi0oAc=
-X-Proofpoint-ORIG-GUID: WQU5uatT88O0kH15E_S__d9rBQt1vZG-
-X-Authority-Analysis: v=2.4 cv=WNDqzXsR c=1 sm=1 tr=0 ts=6b34a898 cx=c_pps
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyNiBTYWx0ZWRfX1Nu3GaDlF8RL
+ QhPT/7Kfe58rTkLLMa5jIRqrD47+OedqHCcLm7mYC7yMs3PMHsJVZd+XMOJYAbEVuoaomTvmwBr
+ 9zlJJCKpu6q8VxQqQ2xaXMZmaXn9niuA2xg5ttbRWthNGvCnafkBpexdthL3/l27maNPRaBqOtJ
+ pLHOBZzDu4cVxCIXr3nyQWLNFkPOlJE1E4cTHM/UDZXvAlRyY0IbxCd/4XUzyXfHyET2Zn4zWEn
+ fO8q48Ida47JZK+HM97PQ4OfE3li5BJK/8RWojPFXWr7lnKFJ9C+maa+5OhMdezpocrmf4oEvHn
+ zfwxf9EqRtFcDVswAxNpg+PxifMUPWywVK5bUiczbbZGTaCG2MgMNeQxHiVQb/YNKLZmjKhryFh
+ GL4Yzx1IkhVmyO1AyVzZzpyyU5x8u8aWGdjtCno3GamPV7WjjbRAyom8VFbaEscWJdFVgQmKSYr
+ DPJxCCa1Xp5zpmB0f4w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyNiBTYWx0ZWRfX/EAq145SZHsZ
+ A+++jgo21gWwrYcQzSOGCx6GlouI9VSXZgg9ZLDS6yS7JJ0xazVepTiLbSf0o6o7GxJ6+G7DQv6
+ PQ//liAUOWP/8Gzs3Ywrmfdpsxkfhsw=
+X-Proofpoint-ORIG-GUID: ZFuGrcfoLkGwBbF3e6nHsjIPMo1iLqNx
+X-Proofpoint-GUID: ZFuGrcfoLkGwBbF3e6nHsjIPMo1iLqNx
+X-Authority-Analysis: v=2.4 cv=PuQG/AM3 c=1 sm=1 tr=0 ts=6b34a89d cx=c_pps
  a=IZJwPbhc+fLeJZngyXXI0A==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=gEfo2CItAAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=4LWvrIubDFmFlJ2n6vYA:9
- a=QEXdDO2ut3YA:10 a=uG9DUKGECoFWVXl0Dc02:22 a=sptkURWiP4Gy88Gu7hUp:22
-X-Proofpoint-GUID: WQU5uatT88O0kH15E_S__d9rBQt1vZG-
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyNiBTYWx0ZWRfX83lDFoe/ITq1
- NjtOMPKsNG15aID2Y/3LR6IQSzWrBv6Alkei7R04cbbvqbXh3cItW+yDKc5g+P8VIjkuRVxItDw
- qwm+kUBZ1CLJ/1W/chiYuUoER7rTM0TDBeM/opJNd4xlBKqRYbHcV2XHygVUuQNEBqv44DGfGq1
- sq2+6ZGv7kHu7qRCKQ8NFbojKVO8ULE7+ICoOjPyfvqaOp3DrHHTuRaAVU+B8scsJrzR5FSQEXj
- vllKVTQiFdvS7bxZP2BbY1WirKcOj3gqgMDv3gMK5N8f/RqOaaYqxk0/cYDS+8Lo/Nql35HlRcq
- WKV+2BiutdmkFG82SX7fyc2z8ji5a0R/tq0NWmGL5py30MdjU6KN9Rx8JI8/qIThEq0DATTRIhJ
- XGgWXWe9bdSSkF7Enjcg9NUojYUFxVU30bqTSMpc4Y2AThnJ3kP0+CL9ae0mwWu78CuFXXmIFs2
- NRgChwh7ox967D7KwGA==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=EUspDBNiAAAA:8 a=B58JBYhJEI5iD8mhelMA:9 a=QEXdDO2ut3YA:10
+ a=uG9DUKGECoFWVXl0Dc02:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-30_01,2026-12-29_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 spamscore=0 priorityscore=1501 suspectscore=0 impostorscore=0
- phishscore=0 bulkscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300026
+ malwarescore=0 lowpriorityscore=0 impostorscore=0 adultscore=0
+ priorityscore=1501 phishscore=0 bulkscore=0 clxscore=1015 suspectscore=0
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612300026
 
-Document the Novatek NT37802 AMOLED DSI command-mode panel.
+Add a DRM panel driver for the Novatek NT37802 AMOLED DSI command-mode
+panel.
+
+The panel runs at 1440x3200@120Hz over four DSI lanes and uses DSC
+1.2 compression. The driver supports a reset GPIO and exposes DCS
+brightness control.
 
 Signed-off-by: Jayant Shekhar <jayant.shekhar@oss.qualcomm.com>
 ---
- .../bindings/display/panel/novatek,nt37801.yaml    | 49 ++++++++++++++++++++--
- 1 file changed, 45 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/panel/Kconfig                 |  15 +
+ drivers/gpu/drm/panel/Makefile                |   1 +
+ drivers/gpu/drm/panel/panel-novatek-nt37802.c | 544 ++++++++++++++++++++++++++
+ 3 files changed, 560 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/display/panel/novatek,nt37801.yaml b/Documentation/devicetree/bindings/display/panel/novatek,nt37801.yaml
-index ff7afe5467b6..571bc5887877 100644
---- a/Documentation/devicetree/bindings/display/panel/novatek,nt37801.yaml
-+++ b/Documentation/devicetree/bindings/display/panel/novatek,nt37801.yaml
-@@ -4,26 +4,30 @@
- $id: http://devicetree.org/schemas/display/panel/novatek,nt37801.yaml#
- $schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
+index 40d186d41eae..c140cbf3fc5b 100644
+--- a/drivers/gpu/drm/panel/Kconfig
++++ b/drivers/gpu/drm/panel/Kconfig
+@@ -826,6 +826,21 @@ config DRM_PANEL_NOVATEK_NT37801
+ 	  NT37810) AMOLED DSI Video Mode LCD panel module with 1440x3200
+ 	  resolution.
  
--title: Novatek NT37801 AMOLED DSI Panel
-+title: Novatek NT37801 and NT37802 AMOLED DSI Panels
- 
- maintainers:
-   - Krzysztof Kozlowski <krzk@kernel.org>
- 
- description:
--  Naming is inconclusive and different sources claim this is either Novatek
--  NT37801 or NT37810 AMOLED DSI Panel.
-+  Naming is inconclusive and different sources claim the NT37801 panel is
-+  either Novatek NT37801 or NT37810. The NT37802 panel uses the same common
-+  DSI interface and regulator supplies, and additionally requires EXVDD.
- 
- allOf:
-   - $ref: panel-common.yaml#
- 
- properties:
-   compatible:
--    const: novatek,nt37801
-+    enum:
-+      - novatek,nt37801
-+      - novatek,nt37802
- 
-   reg:
-     maxItems: 1
-     description: DSI virtual channel
- 
-+  exvdd-supply: true
-   vci-supply: true
-   vdd-supply: true
-   vddio-supply: true
-@@ -40,6 +44,18 @@ required:
- 
- additionalProperties: false
- 
-+if:
-+  properties:
-+    compatible:
-+      contains:
-+        const: novatek,nt37802
-+then:
-+  required:
-+    - exvdd-supply
-+else:
-+  properties:
-+    exvdd-supply: false
++config DRM_PANEL_NOVATEK_NT37802
++	tristate "Novatek NT37802 AMOLED DSI command-mode panel"
++	depends on OF
++	depends on DRM_MIPI_DSI
++	depends on GPIOLIB
++	depends on BACKLIGHT_CLASS_DEVICE
++	select DRM_DISPLAY_DSC_HELPER
++	select DRM_DISPLAY_HELPER
++	select DRM_KMS_HELPER
++	help
++	  Say Y here to enable support for the Novatek NT37802 AMOLED
++	  DSI command-mode panel with 1440x3200 resolution and DSC 1.2
++	  compression. The driver supports DCS brightness control.
++	  To compile this driver as a module, choose M here.
 +
- examples:
-   - |
-     #include <dt-bindings/gpio/gpio.h>
-@@ -58,6 +74,31 @@ examples:
- 
-             reset-gpios = <&tlmm 98 GPIO_ACTIVE_LOW>;
- 
-+            port {
-+                endpoint {
-+                    remote-endpoint = <&dsi0_out>;
-+                };
-+            };
-+        };
-+    };
-+  - |
-+    #include <dt-bindings/gpio/gpio.h>
+ config DRM_PANEL_NOVATEK_NT39016
+ 	tristate "Novatek NT39016 RGB/SPI panel"
+ 	depends on OF && SPI
+diff --git a/drivers/gpu/drm/panel/Makefile b/drivers/gpu/drm/panel/Makefile
+index 964d7c889c63..39ba58052224 100644
+--- a/drivers/gpu/drm/panel/Makefile
++++ b/drivers/gpu/drm/panel/Makefile
+@@ -77,6 +77,7 @@ obj-$(CONFIG_DRM_PANEL_NOVATEK_NT36850) += panel-novatek-nt36850.o
+ obj-$(CONFIG_DRM_PANEL_NOVATEK_NT37700F) += panel-novatek-nt37700f.o
+ obj-$(CONFIG_DRM_PANEL_NOVATEK_NT37705) += panel-novatek-nt37705.o
+ obj-$(CONFIG_DRM_PANEL_NOVATEK_NT37801) += panel-novatek-nt37801.o
++obj-$(CONFIG_DRM_PANEL_NOVATEK_NT37802) += panel-novatek-nt37802.o
+ obj-$(CONFIG_DRM_PANEL_NOVATEK_NT39016) += panel-novatek-nt39016.o
+ obj-$(CONFIG_DRM_PANEL_NOVATEK_NT51021) += panel-novatek-nt51021.o
+ obj-$(CONFIG_DRM_PANEL_MANTIX_MLAF057WE51) += panel-mantix-mlaf057we51.o
+diff --git a/drivers/gpu/drm/panel/panel-novatek-nt37802.c b/drivers/gpu/drm/panel/panel-novatek-nt37802.c
+new file mode 100644
+index 000000000000..632520f04ffa
+--- /dev/null
++++ b/drivers/gpu/drm/panel/panel-novatek-nt37802.c
+@@ -0,0 +1,544 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) 2026 Qualcomm Innovation Center, Inc. All rights reserved.
++ * Novatek NT37802 AMOLED DSI command-mode panel.
++ */
 +
-+    dsi {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
++#include <linux/backlight.h>
++#include <linux/delay.h>
++#include <linux/gpio/consumer.h>
++#include <linux/kernel.h>
++#include <linux/module.h>
++#include <linux/regulator/consumer.h>
 +
-+        panel@0 {
-+            compatible = "novatek,nt37802";
-+            reg = <0>;
++#include <drm/display/drm_dsc.h>
++#include <drm/display/drm_dsc_helper.h>
++#include <drm/drm_mipi_dsi.h>
++#include <drm/drm_modes.h>
++#include <drm/drm_panel.h>
++#include <drm/drm_probe_helper.h>
 +
-+            vci-supply = <&vreg_l13b_3p0>;
-+            vdd-supply = <&vreg_l11b_1p2>;
-+            vddio-supply = <&vreg_l12b_1p8>;
-+            exvdd-supply = <&display_panel_vdd>;
++#include <video/mipi_display.h>
 +
-+            reset-gpios = <&tlmm 210 GPIO_ACTIVE_LOW>;
++struct nt37802_cmd {
++	u8 len;
++	u8 data[32];
++};
 +
-             port {
-                 endpoint {
-                     remote-endpoint = <&dsi0_out>;
++#define NT37802_CMD(...) \
++	{ .len = sizeof((u8[]){ __VA_ARGS__ }), .data = { __VA_ARGS__ } }
++
++struct novatek_nt37802 {
++	struct drm_panel panel;
++	struct mipi_dsi_device *dsi;
++	struct drm_dsc_config dsc;
++	struct gpio_desc *reset_gpio;
++	struct regulator_bulk_data *supplies;
++	bool prepared;
++	bool enabled;
++};
++
++enum nt37802_supply {
++	NT37802_SUPPLY_VDDIO,
++	NT37802_SUPPLY_VDD,
++	NT37802_SUPPLY_VCI,
++	NT37802_SUPPLY_EXVDD,
++};
++
++static const struct regulator_bulk_data novatek_nt37802_supplies[] = {
++	[NT37802_SUPPLY_VDDIO] = { .supply = "vddio", .init_load_uA = 154000 },
++	[NT37802_SUPPLY_VDD] = { .supply = "vdd", .init_load_uA = 220000 },
++	[NT37802_SUPPLY_VCI] = { .supply = "vci", .init_load_uA = 10000 },
++	[NT37802_SUPPLY_EXVDD] = { .supply = "exvdd" },
++};
++
++static int novatek_nt37802_set_supply_voltages(struct novatek_nt37802 *ctx)
++{
++	int ret;
++
++	ret = regulator_set_voltage(ctx->supplies[NT37802_SUPPLY_VDDIO].consumer,
++				    1800000, 2000000);
++	if (ret)
++		return ret;
++
++	ret = regulator_set_voltage(ctx->supplies[NT37802_SUPPLY_VDD].consumer,
++				    1100000, 1950000);
++	if (ret)
++		return ret;
++
++	return regulator_set_voltage(ctx->supplies[NT37802_SUPPLY_VCI].consumer,
++				     3000000, 3544000);
++}
++
++static int novatek_nt37802_enable_supplies(struct novatek_nt37802 *ctx)
++{
++	int ret;
++
++	ret = regulator_enable(ctx->supplies[NT37802_SUPPLY_VDDIO].consumer);
++	if (ret)
++		return ret;
++
++	msleep(20);
++
++	ret = regulator_enable(ctx->supplies[NT37802_SUPPLY_VDD].consumer);
++	if (ret)
++		goto disable_vddio;
++
++	ret = regulator_enable(ctx->supplies[NT37802_SUPPLY_VCI].consumer);
++	if (ret)
++		goto disable_vdd;
++
++	ret = regulator_enable(ctx->supplies[NT37802_SUPPLY_EXVDD].consumer);
++	if (ret)
++		goto disable_vci;
++
++	msleep(20);
++
++	return 0;
++
++disable_vci:
++	regulator_disable(ctx->supplies[NT37802_SUPPLY_VCI].consumer);
++disable_vdd:
++	regulator_disable(ctx->supplies[NT37802_SUPPLY_VDD].consumer);
++disable_vddio:
++	regulator_disable(ctx->supplies[NT37802_SUPPLY_VDDIO].consumer);
++
++	return ret;
++}
++
++static void novatek_nt37802_disable_supplies(struct novatek_nt37802 *ctx)
++{
++	regulator_disable(ctx->supplies[NT37802_SUPPLY_EXVDD].consumer);
++	regulator_disable(ctx->supplies[NT37802_SUPPLY_VCI].consumer);
++	regulator_disable(ctx->supplies[NT37802_SUPPLY_VDD].consumer);
++	regulator_disable(ctx->supplies[NT37802_SUPPLY_VDDIO].consumer);
++}
++
++static inline struct novatek_nt37802 *
++to_novatek_nt37802(struct drm_panel *panel)
++{
++	return container_of(panel, struct novatek_nt37802, panel);
++}
++
++static const struct nt37802_cmd nt37802_init_cmds[] = {
++	NT37802_CMD(0xf0, 0x55, 0xaa, 0x52, 0x08, 0x08),
++	NT37802_CMD(0xc1, 0x8e, 0xff, 0xee, 0xff, 0xff, 0xee, 0xff,
++		    0xff, 0xee, 0xff, 0xff, 0xee, 0xff, 0xff, 0xee,
++		    0xff, 0xff, 0xff, 0x7f, 0xff, 0x0e, 0xff),
++	NT37802_CMD(0x6f, 0x20),
++	NT37802_CMD(0xc1, 0x3f, 0xfd, 0xff),
++	NT37802_CMD(0x6f, 0x23),
++	NT37802_CMD(0xc1, 0x0e, 0xff, 0xee, 0xff, 0xff, 0xee, 0xff,
++		    0xff, 0xee, 0xff, 0xff, 0xee, 0xff, 0xff, 0xee,
++		    0xff, 0xff, 0xdf, 0x7f, 0x11),
++	NT37802_CMD(0x2a, 0x00, 0x00, 0x05, 0x9f),
++	NT37802_CMD(0x2b, 0x00, 0x00, 0x0c, 0x7f),
++	NT37802_CMD(0x90, 0x03, 0x43),
++	NT37802_CMD(0x91, 0xab, 0xa8, 0x00, 0x14, 0xc2, 0x00, 0x02,
++		    0x68, 0x02, 0x2e, 0x00, 0x0a, 0x05, 0x0e, 0x03, 0xd1, 0x10, 0xf0),
++	NT37802_CMD(0x35, 0x00),
++	NT37802_CMD(0x51, 0x0f, 0xff),
++	NT37802_CMD(0x6f, 0x04),
++	NT37802_CMD(0x51, 0x0f, 0xff),
++	NT37802_CMD(0x53, 0x20),
++	NT37802_CMD(0x6f, 0x01),
++	NT37802_CMD(0x8b, 0x00),
++	NT37802_CMD(0xf0, 0x55, 0xaa, 0x52, 0x08, 0x04),
++	NT37802_CMD(0xc0, 0x20),
++	NT37802_CMD(0x8c, 0x00, 0x00, 0x11),
++	NT37802_CMD(0xff, 0xaa, 0x55, 0xa5, 0x81),
++	NT37802_CMD(0x6f, 0x21),
++	NT37802_CMD(0xf5, 0x03),
++	NT37802_CMD(0x6f, 0x43),
++	NT37802_CMD(0xf5, 0x01, 0x02, 0x01, 0x04, 0x00, 0x01, 0x02, 0x00,
++		    0x00, 0x00, 0x43, 0x02, 0x00, 0x00, 0x10, 0x00, 0x00, 0x10,
++		    0x05, 0x00, 0x11, 0x31, 0x12, 0x11),
++	NT37802_CMD(0x6f, 0x1d),
++	NT37802_CMD(0xfb, 0x64, 0x07, 0x80),
++	NT37802_CMD(0x6f, 0x07),
++	NT37802_CMD(0xfc, 0x04),
++	NT37802_CMD(0xf0, 0x55, 0xaa, 0x52, 0x08, 0x01),
++	NT37802_CMD(0x6f, 0x02),
++	NT37802_CMD(0xd6, 0x03),
++	NT37802_CMD(0xff, 0xaa, 0x55, 0xa5, 0x84),
++	NT37802_CMD(0x6f, 0x9a),
++	NT37802_CMD(0xf3, 0x0f),
++	NT37802_CMD(0x6f, 0x02),
++	NT37802_CMD(0x2f, 0x32),
++	NT37802_CMD(0xf0, 0x55, 0xaa, 0x52, 0x08, 0x03),
++	NT37802_CMD(0xc8, 0x01, 0xff, 0xfb),
++	NT37802_CMD(0xff, 0xaa, 0x55, 0xa5, 0x80),
++	NT37802_CMD(0x6f, 0x22),
++	NT37802_CMD(0xfe, 0x06),
++	NT37802_CMD(0x6d, 0x00),
++	NT37802_CMD(0x68, 0x20),
++	NT37802_CMD(0xf0, 0x55, 0xaa, 0x52, 0x08, 0x00),
++	NT37802_CMD(0x6f, 0x31),
++	NT37802_CMD(0xc0, 0x01, 0x00),
++	NT37802_CMD(0x6f, 0x35),
++	NT37802_CMD(0xc0, 0x23, 0x20),
++	NT37802_CMD(0x6f, 0x01),
++	NT37802_CMD(0x5f, 0x40),
++	NT37802_CMD(0xf0, 0x55, 0xaa, 0x52, 0x08, 0x00),
++	NT37802_CMD(0x6f, 0x78),
++	NT37802_CMD(0xb0, 0x11, 0x00, 0x2a, 0x00, 0xc2, 0x01, 0xda, 0x03, 0x7c,
++		    0x05, 0xb1, 0x08, 0x80, 0x0b, 0xee, 0x0f, 0xff,
++		    0x05, 0x55, 0x05, 0x56, 0x05, 0x55),
++	NT37802_CMD(0x6f, 0x6f),
++	NT37802_CMD(0xb0, 0x02, 0xd0, 0x05, 0xa0, 0x02, 0xd0),
++	NT37802_CMD(0xf0, 0x55, 0xaa, 0x52, 0x08, 0x03),
++	NT37802_CMD(0x6f, 0x04),
++	NT37802_CMD(0xc7, 0xfd),
++	NT37802_CMD(0xf0, 0x55, 0xaa, 0x52, 0x08, 0x00),
++	NT37802_CMD(0xc7, 0x33),
++	NT37802_CMD(0xa3, 0x83, 0x01, 0x9b, 0x01, 0x9b, 0x02, 0x00, 0xc0, 0x09, 0x09, 0x00),
++	NT37802_CMD(0x6f, 0x53),
++	NT37802_CMD(0xa3, 0x02, 0x00, 0xc0, 0x09, 0x09, 0x55),
++	NT37802_CMD(0xf0, 0x55, 0xaa, 0x52, 0x08, 0x00),
++	NT37802_CMD(0xb5, 0x80, 0x02, 0x38, 0xc8, 0x00, 0x00, 0xff, 0x0c,
++		    0x60, 0x00, 0x00, 0x00, 0x0c, 0x60, 0x00, 0x00),
++	NT37802_CMD(0x6f, 0x10),
++	NT37802_CMD(0xb5, 0x00, 0x60, 0x60, 0x60, 0x60, 0x60, 0x00, 0x00,
++		    0x11, 0x2b, 0x00, 0x00, 0x00, 0x11, 0x2b, 0x00),
++	NT37802_CMD(0xf0, 0x55, 0xaa, 0x52, 0x08, 0x00),
++	NT37802_CMD(0x6f, 0x08),
++	NT37802_CMD(0xd5, 0x08),
++	NT37802_CMD(0xd5, 0x4e, 0x10),
++	NT37802_CMD(0x6f, 0x02),
++	NT37802_CMD(0xd5, 0x01),
++	NT37802_CMD(0x6f, 0xd9),
++	NT37802_CMD(0xd5, 0x7f, 0x7f),
++	NT37802_CMD(0x6f, 0x4e),
++	NT37802_CMD(0xd5, 0x02),
++	NT37802_CMD(0x6f, 0x4f),
++	NT37802_CMD(0xd5, 0x05, 0x07),
++	NT37802_CMD(0x6f, 0x52),
++	NT37802_CMD(0xd5, 0x11, 0x02),
++	NT37802_CMD(0x6f, 0x55),
++	NT37802_CMD(0xd5, 0x01),
++	NT37802_CMD(0x6f, 0x56),
++	NT37802_CMD(0xd5, 0x07),
++	NT37802_CMD(0x6f, 0x59),
++	NT37802_CMD(0xd5, 0x70),
++	NT37802_CMD(0x6f, 0x5c),
++	NT37802_CMD(0xd5, 0x03),
++	NT37802_CMD(0x6f, 0x5d),
++	NT37802_CMD(0xd5, 0x02, 0x03, 0x07),
++	NT37802_CMD(0x6f, 0x63),
++	NT37802_CMD(0xd5, 0x08, 0x60, 0x07),
++	NT37802_CMD(0x6f, 0x69),
++	NT37802_CMD(0xd5, 0x01),
++	NT37802_CMD(0x6f, 0x6a),
++	NT37802_CMD(0xd5, 0x07),
++	NT37802_CMD(0x6f, 0x70),
++	NT37802_CMD(0xd5, 0x16),
++	NT37802_CMD(0x6f, 0xb8),
++	NT37802_CMD(0xd5, 0x02),
++	NT37802_CMD(0x6f, 0xb9),
++	NT37802_CMD(0xd5, 0x1c, 0x1f),
++	NT37802_CMD(0x6f, 0xbc),
++	NT37802_CMD(0xd5, 0x5d, 0x02),
++	NT37802_CMD(0x6f, 0xbf),
++	NT37802_CMD(0xd5, 0x01),
++	NT37802_CMD(0x6f, 0xc0),
++	NT37802_CMD(0xd5, 0x1f),
++	NT37802_CMD(0x6f, 0xc3),
++	NT37802_CMD(0xd5, 0x00),
++	NT37802_CMD(0xf0, 0x55, 0xaa, 0x52, 0x08, 0x01),
++	NT37802_CMD(0x6f, 0x04),
++	NT37802_CMD(0xb2, 0x30),
++	NT37802_CMD(0x6f, 0x25),
++	NT37802_CMD(0xd8, 0x30),
++	NT37802_CMD(0xf0, 0x55, 0xaa, 0x52, 0x08, 0x00),
++	NT37802_CMD(0x6f, 0xd1),
++	NT37802_CMD(0xd5, 0x13),
++	NT37802_CMD(0x6f, 0xd2),
++	NT37802_CMD(0xd5, 0x56),
++	NT37802_CMD(0x6f, 0x03),
++	NT37802_CMD(0xb5, 0x35),
++	NT37802_CMD(0xf0, 0x55, 0xaa, 0x52, 0x08, 0x01),
++	NT37802_CMD(0x6f, 0x04),
++	NT37802_CMD(0xb2, 0x20),
++};
++
++static void novatek_nt37802_set_reset(struct novatek_nt37802 *ctx, int value)
++{
++	gpiod_set_value_cansleep(ctx->reset_gpio, value);
++}
++
++static void novatek_nt37802_reset(struct novatek_nt37802 *ctx)
++{
++	novatek_nt37802_set_reset(ctx, 0);
++	usleep_range(10000, 11000);
++	novatek_nt37802_set_reset(ctx, 1);
++	usleep_range(10000, 11000);
++	novatek_nt37802_set_reset(ctx, 0);
++	usleep_range(10000, 11000);
++	/* qcom,platform-reset-gpio-release-delay */
++	msleep(120);
++}
++
++static int novatek_nt37802_write_init(struct novatek_nt37802 *ctx)
++{
++	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
++	unsigned int i;
++
++	for (i = 0; i < ARRAY_SIZE(nt37802_init_cmds); i++)
++		mipi_dsi_dcs_write_buffer_multi(&dsi_ctx,
++						nt37802_init_cmds[i].data,
++						nt37802_init_cmds[i].len);
++
++	return dsi_ctx.accum_err;
++}
++
++static int novatek_nt37802_prepare(struct drm_panel *panel)
++{
++	struct novatek_nt37802 *ctx = to_novatek_nt37802(panel);
++	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
++	struct drm_dsc_picture_parameter_set pps;
++	int ret;
++
++	if (ctx->prepared)
++		return 0;
++
++	ret = novatek_nt37802_enable_supplies(ctx);
++	if (ret)
++		return ret;
++
++	novatek_nt37802_reset(ctx);
++	ctx->dsi->mode_flags |= MIPI_DSI_MODE_LPM;
++
++	ret = novatek_nt37802_write_init(ctx);
++	if (ret) {
++		novatek_nt37802_set_reset(ctx, 1);
++		novatek_nt37802_disable_supplies(ctx);
++		return ret;
++	}
++
++	mipi_dsi_dcs_exit_sleep_mode_multi(&dsi_ctx);
++	mipi_dsi_msleep(&dsi_ctx, 120);
++	mipi_dsi_dcs_set_display_on_multi(&dsi_ctx);
++	mipi_dsi_msleep(&dsi_ctx, 120);
++
++	drm_dsc_pps_payload_pack(&pps, &ctx->dsc);
++	mipi_dsi_picture_parameter_set_multi(&dsi_ctx, &pps);
++	mipi_dsi_compression_mode_multi(&dsi_ctx, true);
++	if (dsi_ctx.accum_err) {
++		novatek_nt37802_set_reset(ctx, 1);
++		novatek_nt37802_disable_supplies(ctx);
++		return dsi_ctx.accum_err;
++	}
++
++	ctx->prepared = true;
++	return 0;
++}
++
++static int novatek_nt37802_enable(struct drm_panel *panel)
++{
++	struct novatek_nt37802 *ctx = to_novatek_nt37802(panel);
++
++	if (!ctx->prepared)
++		return -EPERM;
++
++	if (ctx->enabled)
++		return 0;
++
++	ctx->enabled = true;
++	return 0;
++}
++
++static int novatek_nt37802_disable(struct drm_panel *panel)
++{
++	struct novatek_nt37802 *ctx = to_novatek_nt37802(panel);
++	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
++
++	if (!ctx->enabled)
++		return 0;
++
++	/* The off sequence sends display-off in HS mode, then waits 10 ms. */
++	ctx->dsi->mode_flags &= ~MIPI_DSI_MODE_LPM;
++	mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
++	mipi_dsi_msleep(&dsi_ctx, 10);
++
++	ctx->enabled = false;
++	return dsi_ctx.accum_err;
++}
++
++static int novatek_nt37802_unprepare(struct drm_panel *panel)
++{
++	struct novatek_nt37802 *ctx = to_novatek_nt37802(panel);
++	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
++
++	if (!ctx->prepared)
++		return 0;
++
++	ctx->dsi->mode_flags &= ~MIPI_DSI_MODE_LPM;
++	mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
++	mipi_dsi_msleep(&dsi_ctx, 120);
++
++	/* Assert the active-low reset after the downstream sleep delay. */
++	novatek_nt37802_set_reset(ctx, 1);
++	ctx->prepared = false;
++	novatek_nt37802_disable_supplies(ctx);
++
++	return dsi_ctx.accum_err;
++}
++
++static const struct drm_display_mode novatek_nt37802_mode = {
++	/* (1440 + 32 + 16 + 32) * (3200 + 16 + 2 + 48) * 120 Hz */
++	.clock = (1440 + 32 + 16 + 32) * (3200 + 16 + 2 + 48) * 120 / 1000,
++	.hdisplay = 1440,
++	.hsync_start = 1440 + 32,
++	.hsync_end = 1440 + 32 + 16,
++	.htotal = 1440 + 32 + 16 + 32,
++	.vdisplay = 3200,
++	.vsync_start = 3200 + 16,
++	.vsync_end = 3200 + 16 + 2,
++	.vtotal = 3200 + 16 + 2 + 48,
++	.width_mm = 74,
++	.height_mm = 156,
++	.type = DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED,
++};
++
++static int novatek_nt37802_get_modes(struct drm_panel *panel,
++				     struct drm_connector *connector)
++{
++	return drm_connector_helper_get_modes_fixed(connector,
++						    &novatek_nt37802_mode);
++}
++
++static const struct drm_panel_funcs novatek_nt37802_panel_funcs = {
++	.prepare = novatek_nt37802_prepare,
++	.enable = novatek_nt37802_enable,
++	.disable = novatek_nt37802_disable,
++	.unprepare = novatek_nt37802_unprepare,
++	.get_modes = novatek_nt37802_get_modes,
++};
++
++static int novatek_nt37802_bl_update_status(struct backlight_device *bl)
++{
++	struct mipi_dsi_device *dsi = bl_get_data(bl);
++
++	return mipi_dsi_dcs_set_display_brightness_large(dsi,
++							backlight_get_brightness(bl));
++}
++
++static const struct backlight_ops novatek_nt37802_bl_ops = {
++	.update_status = novatek_nt37802_bl_update_status,
++};
++
++static struct backlight_device *
++novatek_nt37802_create_backlight(struct mipi_dsi_device *dsi)
++{
++	struct device *dev = &dsi->dev;
++	const struct backlight_properties props = {
++		.type = BACKLIGHT_RAW,
++		.brightness = 4095,
++		.max_brightness = 4095,
++	};
++
++	return devm_backlight_device_register(dev, dev_name(dev), dev, dsi,
++					      &novatek_nt37802_bl_ops, &props);
++}
++
++static void novatek_nt37802_init_dsc(struct novatek_nt37802 *ctx)
++{
++	struct drm_dsc_config *dsc = &ctx->dsc;
++
++	dsc->dsc_version_major = 1;
++	dsc->dsc_version_minor = 2;
++	dsc->bits_per_component = 8;
++	dsc->bits_per_pixel = 8 << 4;
++	dsc->block_pred_enable = true;
++	dsc->slice_width = 720;
++	dsc->slice_height = 20;
++	dsc->slice_count = 2;
++}
++
++static int novatek_nt37802_probe(struct mipi_dsi_device *dsi)
++{
++	struct device *dev = &dsi->dev;
++	struct novatek_nt37802 *ctx;
++	int ret;
++
++	ctx = devm_drm_panel_alloc(dev, struct novatek_nt37802, panel,
++				   &novatek_nt37802_panel_funcs,
++				   DRM_MODE_CONNECTOR_DSI);
++	if (IS_ERR(ctx))
++		return PTR_ERR(ctx);
++
++	ctx->dsi = dsi;
++	mipi_dsi_set_drvdata(dsi, ctx);
++
++	ret = devm_regulator_bulk_get_const(dev,
++					    ARRAY_SIZE(novatek_nt37802_supplies),
++					    novatek_nt37802_supplies,
++					    &ctx->supplies);
++	if (ret)
++		return ret;
++
++	ret = novatek_nt37802_set_supply_voltages(ctx);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to set regulator voltages\n");
++
++	ctx->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
++	if (IS_ERR(ctx->reset_gpio))
++		return dev_err_probe(dev, PTR_ERR(ctx->reset_gpio),
++				     "Failed to get reset GPIO\n");
++
++	novatek_nt37802_init_dsc(ctx);
++
++	dsi->lanes = 4;
++	dsi->format = MIPI_DSI_FMT_RGB888;
++	dsi->mode_flags = MIPI_DSI_MODE_NO_EOT_PACKET |
++			  MIPI_DSI_CLOCK_NON_CONTINUOUS;
++	ctx->panel.prepare_prev_first = true;
++
++	ctx->panel.backlight = novatek_nt37802_create_backlight(dsi);
++	if (IS_ERR(ctx->panel.backlight))
++		return dev_err_probe(dev, PTR_ERR(ctx->panel.backlight),
++				     "Failed to create backlight\n");
++
++	dsi->dsc = &ctx->dsc;
++	drm_panel_add(&ctx->panel);
++
++	ret = mipi_dsi_attach(dsi);
++	if (ret < 0) {
++		drm_panel_remove(&ctx->panel);
++		return dev_err_probe(dev, ret, "Failed to attach to DSI host\n");
++	}
++
++	return 0;
++}
++
++static void novatek_nt37802_remove(struct mipi_dsi_device *dsi)
++{
++	struct novatek_nt37802 *ctx = mipi_dsi_get_drvdata(dsi);
++	int ret;
++
++	ret = mipi_dsi_detach(dsi);
++	if (ret < 0)
++		dev_err(&dsi->dev, "Failed to detach from DSI host: %d\n", ret);
++
++	drm_panel_remove(&ctx->panel);
++}
++
++static const struct of_device_id novatek_nt37802_of_match[] = {
++	{ .compatible = "novatek,nt37802" },
++	{}
++};
++MODULE_DEVICE_TABLE(of, novatek_nt37802_of_match);
++
++static struct mipi_dsi_driver novatek_nt37802_driver = {
++	.probe = novatek_nt37802_probe,
++	.remove = novatek_nt37802_remove,
++	.driver = {
++		.name = "panel-novatek-nt37802",
++		.of_match_table = novatek_nt37802_of_match,
++	},
++};
++module_mipi_dsi_driver(novatek_nt37802_driver);
++
++MODULE_AUTHOR("Jayant Shekhar <jshekhar@oss.qualcomm.com>");
++MODULE_DESCRIPTION("Panel driver for the Novatek NT37802 AMOLED DSI panel");
++MODULE_LICENSE("GPL");
 
 -- 
 2.43.0
