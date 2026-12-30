@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798656810;
-	b=1RM87gTjmiFW4GTfOczgNRk/q4Kb5paCqvZQqo1fGNL5Byv3UFKJOIdj80xJ9HJl6wbP
-	 XG3Tr/YyfGrhwiQHL2N6ywNrwZ1wegya6ZDTSBI666KYS/1L7WsO+RdAWFuiWevGup441
-	 owtCbjJ3ceFNM3qhqS64xB/Mi8pMf+Ld5AmXgIh+aZ3BEmLVUvGcjNWu0E14sHNHYlsBm
-	 OUa/g2wHq55HIwvlcvKJa6v7VhB/Q5+w6L2g4H/R1ExEoRAXVzl5qq2T9Dg/o+2n2dt/0
-	 fagzWlHIY2y9qVnK/2k+7PI5VGETxGeGxbjNhH1pWnOw4SGBjF5UTjNJjlh8aqPTu7Q==
+	t=1798656812;
+	b=VSIMCE/PkWvFYBDjB8neCoM3Knpkthbn6B8uzObmB3UbLOeMfK7UnrYFBhCiWMkD7UOf
+	 MZLQo2B/5i3mgAzCfUOVulizIB68oY6LHDwYRdb+kOCgMAX3xsqJCqqUHI3+DglfbNLue
+	 kvswpZMwc0hJUeBvcJNc05XlcKiaUszz+mwOggU3cRoHjuZS6mTN+VwVYXll4ordXn99G
+	 N6Oj7iGC3OciTN0vFj3IfB5wgu69cgRytaTpthQ2K+Twqe2cNuEBqLkzPJBNPVUlDWAeg
+	 KBYZX0/qhhbk8ANLFyf/8FwZpifII2hd2AcWWKw9gmVVNN/1QreIk6Z+/UmW86Nt80A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798656810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798656812;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=707tBqM0DpB4pe77FAtKTQFS7/M6YPQD1aDuDrU9YMc=;
-	b=vlCi/LdbGCL/z6Gg9VNahDlAkqxO65fJt8cG/YmaFasLNqmophHTTnB77KHf2ftM6Ku/
-	 ih5M3BcAd2PtiMohCtt9kjssfXjpbDcvTsAXNjuptHIu+9g9VN42v/tBEH/ft+sA3Aa63
-	 +BQh0XkHv627su3W/pCSF2wUfpv4rqfZ7BX1x9MEF6jLO8E+MWd26y3gvZwrTH8A5Lbpw
-	 a9aQjzAhgknyT4Z1lHMK7gWrv12r9Bg76mLtYUSY4iJPGzPdo20pUHhvD1nsaM13eIfgI
-	 jQJedPAy+xh0/0IEFoHLLqY2P+bmrMxrproeFqtdVOXlrRE/BbydrqzOAUlEwqqarAA==
+	bh=+q+rwrvm7LsAmqSz7xez6DCrNtfSRpdRV2w8IWIwNRg=;
+	b=tEg24ThFtG243JYHHRaOzeyvUe/1ekyw4u3gb3szC3vre3mYIhU1o72APQwo61SBSX6Y
+	 XtiEtXdv5ZaGVErOUfPRME/ZA3EFbcQ1BQa3mjQeaZ7u7wBDisAjpRbyDwYJ6W4Wl86bQ
+	 g7eTnWBXq0IhZyIjNqdaWufzMEg8IzBbeE5D4tA9q1ujFE6A2snuYOdacH8U1lriURKyw
+	 oa64DuvD++fze9IytbpPOybkuFYrE+ecA1GZ25pnA6IaRzI3Obp/CkPHjxAgrv1FrjBdy
+	 Q36Q3pO+KR/Yx2Uerl7UG9iNcHa67eDDAx/Mu6JvPxhw8K9vKtH41PFxNUm7WN4X0nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dbpuF70z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eZGhq+Ix;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A18B8606A68F;
-	Wed, 30 Dec 2026 18:53:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2A19606A697;
+	Wed, 30 Dec 2026 18:53:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dbpuF70z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94D151F000DB;
-	Wed, 30 Dec 2026 18:53:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eZGhq+Ix
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B390F1F000DA;
+	Wed, 30 Dec 2026 18:53:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798656810;
-	bh=707tBqM0DpB4pe77FAtKTQFS7/M6YPQD1aDuDrU9YMc=;
+	s=k20260515; t=1798656811;
+	bh=+q+rwrvm7LsAmqSz7xez6DCrNtfSRpdRV2w8IWIwNRg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dbpuF70zcxKXyt6sN+PJ8HVA/Gt25CVgDet7y5xDHHhk78kwkBvZde6X5HZa60x7s
-	 m7st4v0YlITF/7JkdcOb4noealRHx/6yyyE7+uv7EuwcJ35ZCRJOsVihsjUYWn9Hai
-	 kth9FxG+h3aUZcIf4Koi1HkN3/iPA2RMcAOc+FeEpz5U7OIc9wf4i0m1ZCfXqhh9Me
-	 1K2PnebU/Iow1GNt6JxQnprWZ3+8ls1A9OYNGFjwK9TwfIaWnLSki8pRctaLntxMuY
-	 pHVrTiJpPL0WgMA8A29eDvgDO9x6oXXdJXA09bwKZgKYxCrMnkv3mOj4ILGMD4aPhB
-	 0/cBa54Y+DlCg==
+	b=eZGhq+IxAEG7RVg9VFz8Jtnv6Tk7K3yo1tu1/ZhrParT4tQPKLhGRK80gSuCHgTRp
+	 B5exPB5T7kOFMO3oFxTkmP3lNIPWy1bf3KAKW7MBTs+D53QYJfhV9smYroi/oui2yA
+	 tfmTUw/mbHU1/HFhjOIPRluKkt2eMzQeoKDJQo/iBZDj453kDRNfHziCHF0QauhvHk
+	 /UfMiB206lw9XsHPCwO4Xx7LyxgHeaexGQPz9FUa1+HB4b1r+sDoticlJmd7jUyvet
+	 mfWqM95HHIesbi4SbIYmwUEaE3/NB8xNF/TFC2c0mkmaXanKKuwjur/0dkrVbqnblz
+	 gwPVAQoNcS3sg==
 From: Pasha Tatashin <tatashin@kernel.org>
 To: akpm@linux-foundation.org,
 	baoquan.he@linux.dev,
@@ -53,9 +53,9 @@ Cc: devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-mm@kvack.org,
 	liveupdate@lists.linux.dev
-Subject: [PATCH v2 2/3] mm/memblock: use get_unaligned() for kho memory reservations
-Date: Wed, 30 Dec 2026 13:53:24 -0500
-Message-ID: <20261230185325.3308678-3-tatashin@kernel.org>
+Subject: [PATCH v2 3/3] of: kexec: remove stale kho properties even without kho support
+Date: Wed, 30 Dec 2026 13:53:25 -0500
+Message-ID: <20261230185325.3308678-4-tatashin@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261230185325.3308678-1-tatashin@kernel.org>
 References: <20261230185325.3308678-1-tatashin@kernel.org>
@@ -70,82 +70,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-reserve_mem_kho_revive() reads the start and size of a reservation
-through phys_addr_t pointers. The two FDT properties are only
-four-byte aligned, even when the reserved memory is page aligned.
+A kernel built without CONFIG_KEXEC_HANDOVER ignores the kho
+properties in /chosen and can reuse the memory they describe. On the
+next kexec it copies its boot FDT, but the code that removes those
+properties is compiled out. A third kernel with kho enabled can then
+try to revive state at addresses that no longer belong to the handover.
 
-With CONFIG_UBSAN_ALIGNMENT=y, a kexec with reserve_mem=12M:4096:oops
-reports a misaligned load of start. With reserve_mem=4M:4096:log the
-shorter node name changes the layout and the load of size is
-misaligned instead.
-
-Read both values with get_unaligned() after checking the property
-lengths. Use the local copies for validation, diagnostics and
-reservation.
+Always remove linux,kho-fdt and linux,kho-bootmem from the copy. Add
+new properties only when the current kernel supplies a handover.
 
 Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
 Reviewed-by: Chris Down <chris@chrisdown.name>
 Tested-by: Chris Down <chris@chrisdown.name>
 ---
- mm/memblock.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ drivers/of/kexec.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/mm/memblock.c b/mm/memblock.c
-index 3e356299167c..7728cd5ad2da 100644
---- a/mm/memblock.c
-+++ b/mm/memblock.c
-@@ -18,6 +18,7 @@
- #include <linux/memblock.h>
- #include <linux/mutex.h>
- #include <linux/string_helpers.h>
-+#include <linux/unaligned.h>
- 
- #include <linux/libfdt.h>
- #include <linux/kexec_handover.h>
-@@ -2708,6 +2709,7 @@ static bool __init reserve_mem_kho_revive(const char *name, phys_addr_t size,
+diff --git a/drivers/of/kexec.c b/drivers/of/kexec.c
+index bb4e0d9bfd38..e6ccc66df002 100644
+--- a/drivers/of/kexec.c
++++ b/drivers/of/kexec.c
+@@ -258,7 +258,6 @@ static inline int setup_ima_buffer(const struct kimage *image, void *fdt,
+ static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node)
  {
- 	int err, len_start, len_size, offset;
- 	const phys_addr_t *p_start, *p_size;
-+	phys_addr_t start, saved_size;
- 	const void *fdt;
+ 	int ret = 0;
+-#ifdef CONFIG_KEXEC_HANDOVER
+ 	phys_addr_t fdt_mem = 0;
+ 	phys_addr_t fdt_len = 0;
+ 	phys_addr_t bootmem_arr = 0;
+@@ -271,6 +270,9 @@ static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node
+ 	if (ret && ret != -FDT_ERR_NOTFOUND)
+ 		return ret;
  
- 	fdt = reserve_mem_kho_retrieve_fdt();
-@@ -2734,15 +2736,17 @@ static bool __init reserve_mem_kho_revive(const char *name, phys_addr_t size,
- 		return false;
- 	}
++	if (!IS_ENABLED(CONFIG_KEXEC_HANDOVER))
++		return 0;
++
+ 	if (!image->kho.fdt || !image->kho.bootmem)
+ 		return 0;
  
--	if (*p_start & (align - 1)) {
-+	start = get_unaligned(p_start);
-+	saved_size = get_unaligned(p_size);
-+	if (start & (align - 1)) {
- 		pr_warn("KHO reserve-mem '%s' has wrong alignment (0x%lx, 0x%lx)\n",
--			name, (long)align, (long)*p_start);
-+			name, (long)align, (long)start);
- 		return false;
- 	}
+@@ -288,7 +290,6 @@ static int kho_add_chosen(const struct kimage *image, void *fdt, int chosen_node
+ 	ret = fdt_appendprop_addrrange(fdt, 0, chosen_node, "linux,kho-bootmem",
+ 				       bootmem_arr, bootmem_len);
  
--	if (*p_size != size) {
-+	if (saved_size != size) {
- 		pr_warn("KHO reserve-mem '%s' has wrong size (0x%lx != 0x%lx)\n",
--			name, (long)*p_size, (long)size);
-+			name, (long)saved_size, (long)size);
- 		return false;
- 	}
+-#endif /* CONFIG_KEXEC_HANDOVER */
+ 	return ret;
+ }
  
-@@ -2750,14 +2754,14 @@ static bool __init reserve_mem_kho_revive(const char *name, phys_addr_t size,
- 	 * KHO reserves the preserved memory, but that happens later. Handover
- 	 * failures can leave it unreserved.
- 	 */
--	err = memblock_reserve(*p_start, size);
-+	err = memblock_reserve(start, size);
- 	if (err) {
- 		pr_warn("KHO reserve-mem '%s' could not be reserved: %pe\n",
- 			name, ERR_PTR(err));
- 		return false;
- 	}
- 
--	reserved_mem_add(*p_start, size, name);
-+	reserved_mem_add(start, size, name);
- 	pr_info("Revived memory reservation '%s' from KHO\n", name);
- 
- 	return true;
