@@ -1,62 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620146;
-	b=wjwDYKk4FcUlS3rNbpvxBR7MjC50VOdLENUe2+ni0Qu3LOUT9xKnNKKE0Ai5ATQgIk2X
-	 fdBSCVWai1IsuExcyrILoIbzvTwnQSsIqIceqWoqK7VYzvZFEjEkjSBRvJ4Sqo6vg7q6Q
-	 nt9cD2WoLjgg1k+YpSzFlqJpEbCJWb274910AaJf87kjAxt3vfqoCeDN+LicYcJrVOnWf
-	 a2i7cFTUK8toOwGNeeTRcMS8/NKIjDwuaxKGIASXfboSZN5Wd+65qxSEYHTTU47Kxw2kq
-	 NjriuOOa6TOiAGT2HiD/2RrxjGGpQbG6l8X8Na95+reULCKX85lqjYTYNYnDBkOqW9A==
+	t=1798620149;
+	b=ZYzg1UTpLKfuMJnXfc4SrlfoDnTSQv9NjQlZilUbXwm6nzuWt3QUn6qfOfn8NgKNGauy
+	 UUbYDrdh9BH3Iv3jQ2/Bd0Um6hzdb8Fmi1hTjkUYD/S+Rd+D6NJDF9zi+0oIwNRftZKFG
+	 yvp/bBVyHoMVC40r9rcgZO20BAgDf7L+laU7lpe5kf2/DxwhSjKpD4y/gWOylMvuqHiUw
+	 aZE3tRQx93M3RmtwQIrEuuBpEx6LbQ2xy/NG7cTocIDZyxx1NJTMLLh2qU7osM651uoSm
+	 qkVvBwD/OzcVRkNb0l9qSi1ODjOUFVGIO1QLdpFdk0AVINwefzZLLSUK/ReDW+Vh4Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620146;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=MOjrbH5GiJnrwtLTl6yQeXE7yP8keGDqv9vylhiVEco=;
-	b=OVm+Extn1RseTtbjHiLc27G1q99DCT07TBxhPqkPlY/t1HIr8S3BuGjxMHwOHrPjlX5G
-	 NCKBg5nT//11kYbRZtgOJx1YUiggSjYn3tsHSY8/CP4AJHwkcx8226TBDjColtxBvCwc3
-	 FRysTptBufmWONUDrrR5643ax3ayytwxO1aGkZB9KTy1Jk7ZCtCkR869gUzaJ0uVJJsdX
-	 FzLGjKOocGso5emt22IRhZP2A8dUlqnUfdWP0Avtvw7UWCqfNtgChJt3Yqeh7EEvR5pgT
-	 ps5zMYsoSB9HBIouOzMb5DRC3QCq3f3VNkVHpg37+lxlEdHfINXRvAafl0UOOAejNCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798620149;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=3myJQMnk32Z/o08OlzSaYVQ1VJJWsqFg2XzgHL9RJNU=;
+	b=nRqpyBt2qrQtMOfTJJL82eF2XHJMrtFDOa3PiBL636twTZE5MmnyitUzgvch6jBquthz
+	 rrqC6AKzOujBzUAgsDJ/BkkbWB5IvQvp71BtOVT8fd6gvRQ6nNOebkKRfSefk7kq26s/o
+	 KFQpJ7cmdXZ2uEE+KAe00GoVT24hmXvfuhVUM+ivn6VbNU9MDDNviGbOwy67jC859LqY2
+	 tZ8T0qu48hwUXwXDcdZIWafsBFnKYbgQeUvfzeW+trX8V7cB0JvO0nR2gI7aUA+7KpyGl
+	 SKfuWKNgPcP/bn1ENUzw9FLPpKv28bpCqVbJjrt4BYu6zD6/kkkxXQGGFjiBBRb7BwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EahK+CuB;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=kIAPmxwm;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4558D606A682;
-	Wed, 30 Dec 2026 08:42:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4558D606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27BBD606A698
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:42:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27BBD606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EahK+CuB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=MOjrbH5GiJnrwtLTl6yQeXE7yP8keGDqv9vylhiVEco=;
-	b=EahK+CuBIjiPFew0g7PfVUMjtoBLn4fIEi4lpMDOpEBHdSC1g3pkMweGwP3xXy
-	aFgDl7RueAD+uc2XF/1lZt1dgU84iWICWR4W+HCn6RrDIih8+zSDVnnocQUawh44
-	9o+kywUS7VH/2WEXcxyfTkQbENaK4FVzlSW+zVdQsuvdg=
-Received: from NUCI9.lan (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgBn9JeIwzRrIyoIOw--.38538S2;
-	Wed, 30 Dec 2026 16:40:41 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: vkoul@kernel.org
-Cc: yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
- srini@kernel.org, david.rhodes@cirrus.com, rf@opensource.cirrus.com,
- lgirdwood@gmail.com, broonie@kernel.org, perex@perex.cz, tiwai@suse.com,
- i@seaslug.moe, j@metarealtyinc.ca, gregkh@linuxfoundation.org,
- arpith99@gmail.com, hverkuil+cisco@kernel.org, sakari.ailus@linux.intel.com,
- linux-arm-msm@vger.kernel.org, alsa-devel@alsa-project.org,
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: [PATCH v5 0/1] ASoC: qcom: q6asm: allow 96 kHz capture
-Date: Wed, 30 Dec 2026 16:40:40 +0800
-Message-ID: <179862004045.11796.8543406607782416682@163.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=kIAPmxwm
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1aefd1bf74aso6764158c88.1
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 00:42:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1798620148; x=1799224948; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3myJQMnk32Z/o08OlzSaYVQ1VJJWsqFg2XzgHL9RJNU=;
+        b=kIAPmxwmSzR5831csScBa6ex+cLIPDZ00hF+dxOj2/tf9XSPWwqCM+EfY5qVDwbYZQ
+         xiMSf4tH+s0JgXMfUKUfjokKgSUdflPY7jtfpVyGmr3X+ek4YlQJlMOYkHgofJ2GL5xN
+         mIW4dDvqpkBXoI0UsHqfWFCKJFZwvEv5ctBzNexO4QYkKyGBNzbCXsozmYdW2Jo2p2uH
+         MTOUaEWKVcYC7hz0VGNSk+9icnUl62A3N9g8Mkj1GvGE5gXB8/+haxxbDtl2A14CCCWy
+         5/TpCCaZRe+MH++fFjY9BsfAelQCkiGUD9syxdhCW193truXPN4C0jUjR9PhIt4DjG21
+         6kRg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798620148; x=1799224948;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3myJQMnk32Z/o08OlzSaYVQ1VJJWsqFg2XzgHL9RJNU=;
+        b=gOsooAdg3eXspaphi+Xe+cYOVIP2Dse4VepS5JV/6ZMhpRFDJy9f6pwY/F19yWuTvo
+         4uCUZgyDWDWyMlXRhFvRIcpq243TQgudjP7/tRSdmlW5w+ps58zGXCVBLbwh42d2lRpk
+         11QJ6QbanLmbhxGQlLcKkk5DUvSAhM4JoXOJMQhL3kLQqYju3JK35JEOhqyOMd8x+gcO
+         s4VTU50ycKlHR2aE+0XupU6LDVnttLOo968RvTok5FoqRdfvIYDajjZVGTI4cY7dFQtR
+         oUbzixGfGZqQ/Zrr3Xo3lLD1sQNL5xgO3towYdEA8XXhpj2QjyFgGJgU9r56S7c70GcK
+         zUKQ==
+X-Forwarded-Encrypted: i=1; AL+hErFm+P9xLhSfLD4OUSNCZ4thTFMyoywnAuligl+1nG8z5veiXt93A1cXUgfYr306M5sThrY9l45Sm19N+cE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFzXH9vgt4rgaI4Y8onpKu648pxC+i+cjpU/NnVt5ekndBgi4k6
+	VtMQbaoZ9+qzrAwR/ICWpj28mRh2mjTOxfJxdCxLA8tciJvmgcI8NwNGzcPP0v7Gq8E=
+X-Gm-Gg: AZFdTZd/kb9B1YIKVwzKEOKiyf98B7K7gfZqUsUgdE+De0vtJcXdWQcp5ldqO+ux1sH
+	EEu/u7SABLsg5S2H1Rs0mX6K02yA/+rJnfyf3qlPvvGMHY9o3C3V9V+ojsIDB9U5BlnkxQg8Iy6
+	r0EwdBua/3NvmxYs0nCkiuGqa/jgRxGWyTxK5E4UOOMJ+BNyeiKhd3wWRZzuX4O+gl0Px81mpn0
+	llZmOUpn0FTu6F8pqlcHbtPP/TUykJRLT6x//wUz7wa1lx5JQLH7EfOt/WIK0pj9eMc5mFMnAgu
+	aa8CIqPUbjFtYRjJiDTxxmyc6uf1fhMzOHK0zV+P7MVh3L9BeCZPUJ8GXQMVVwofoq8Pb/8f6QR
+	74H/R4Oo+p4SI3CqMrjRvkXaOL3kH004dWX11BfwukqW694GBslM5wkylPGNZkFZ7QgYEHoMvxH
+	Ie6wPq8O5pVwKP4wcj718/H3O9+lPqYWoTj8AdXZkCcGJeoAIgIpzWBGkvTjXtXIYmB8UuzNPIj
+	yCVoEVmQIIt6x4TCJC1GSiM75wyDnL0Nh4B2EhEeXYzw++a4BF6/1FgKBDH012weOFBTuOVM3mb
+	xo0RXTmtpEL+g1iY+qm7vr3gIJo48UOiM/fVQ/qL73m8soJrKDEvX9OW+vxsWWZL6SKWiEIClsv
+	V4anPhH0YePeFovNwSTNyv+8sC41d
+X-Received: by 2002:a05:7023:a5c:10b0:1b5:1a15:5d18 with SMTP id a92af1059eb24-1c8b7cd377amr25775237c88.14.1798620148103;
+        Wed, 30 Dec 2026 00:42:28 -0800 (PST)
+Received: from FJ7FR2JRQ3.bytedance.net ([186.240.245.239])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm97647824c88.1.2026.12.30.00.42.23
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 30 Dec 2026 00:42:27 -0800 (PST)
+From: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
+To: Atish Patra <atish.patra@linux.dev>,
+	Anup Patel <anup@brainfault.org>
+Cc: cuiyunhui@bytedance.com,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	linux-riscv@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 5/6] drivers/perf: riscv: Resume counters on an empty overflow interrupt
+Date: Wed, 30 Dec 2026 16:41:59 +0800
+Message-ID: <20261230084153.81032-13-zhangzhanpeng.jasper@bytedance.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261230084153.81032-8-zhangzhanpeng.jasper@bytedance.com>
+References: <20261230084153.81032-8-zhangzhanpeng.jasper@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,31 +105,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:QCgvCgBn9JeIwzRrIyoIOw--.38538S2
-X-Coremail-Antispam: 1Uf129KBjvdXoWrKryfKrWxJr1rCw1UCF43trb_yoWDXFbEgr
-	yDGFyUKayUJrZ8GF1fGr13Za4akFs5Aa4kKrn8WFsaqa4UJrWxJwn2vwn2yFy0y34FyFZ3
-	Krn5tF13u3ZavjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU0DEf5UUUUU==
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wn6-ms0w4kXwQAA3l
+Content-Transfer-Encoding: 8bit
 
-This is v5 of the qcom-only audio series. v4 raised the capture
-snd_pcm_hardware rates but left Q6ASM_FEDAI_DRIVER().capture.rate_max at
-48000. sashiko-bot pointed out that the DAI rate_max would clamp capture
-back to 48 kHz, and that the 8000_192000 hardware mask would be turned
-into a 192 kHz ceiling by snd_pcm_hw_limit_rates(). v5 raises the DAI
-capture rate_max and uses SNDRV_PCM_RATE_8000_96000 in both the hardware
-and DAI tables, keeping the 96 kHz ceiling.
+An event can overflow while interrupts are disabled and be scheduled
+out before the IRQ arrives. Resetting its counter can clear the
+overflow bit while the interrupt remains pending.
 
-The v3 2/2 SM8250 playback cap remains withdrawn; it needs a
-Y700-specific/CS35L45-level design.
+The handler pauses the remaining counters before reading the overflow
+status. If the mask is empty, it returns IRQ_NONE and leaves those
+counters frozen even though perf still considers them running.
 
-This patch applies to current linux-next and passes checkpatch --strict.
-The 96 kHz S32_LE capture path was verified on the Y700 with the local
-tree (768044-byte WAV). The equivalent mask changes were compile-tested
-in the Y700 7.3.11 tree; runtime validation of this exact upstream mask is
-pending a reboot because the test device is in active use.
+Resume the active counters before returning IRQ_NONE. When no counter
+needs a reload, use SBI START with both initialization flags clear so
+each counter continues from its current value.
 
-River Zhou (1):
-  ASoC: qcom: q6asm: allow 96 kHz capture
+This also preserves the counts if KVM stops the counters but fails to
+write the snapshot to guest memory. In that case the driver's shadow
+copy contains zeros, which would overwrite the counts saved by KVM.
+
+Fixes: 4905ec2fb7e6 ("RISC-V: Add sscofpmf extension support")
+Signed-off-by: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
 ---
+ drivers/perf/riscv_pmu_sbi.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
+diff --git a/drivers/perf/riscv_pmu_sbi.c b/drivers/perf/riscv_pmu_sbi.c
+index b5c8b4f6ed6f..1cb0dc12133f 100644
+--- a/drivers/perf/riscv_pmu_sbi.c
++++ b/drivers/perf/riscv_pmu_sbi.c
+@@ -1457,7 +1457,7 @@ static void rvpmu_start_overflow_mask(struct riscv_pmu *pmu, u64 ctr_ovf_mask,
+ 	ctr_ovf_mask &= ctrs_to_restart;
+ 
+ 	/* Delegated counters must not be re-armed from stale snapshot memory */
+-	if (sbi_pmu_snapshot_available() && !riscv_pmu_cdeleg_available())
++	if (ctr_ovf_mask && sbi_pmu_snapshot_available() && !riscv_pmu_cdeleg_available())
+ 		return rvpmu_sbi_start_ovf_ctrs_snapshot(cpu_hw_evt, ctr_ovf_mask, ctrs_to_restart);
+ 
+ 	/* Counters that did not overflow can resume without a reload. */
+@@ -1552,9 +1552,11 @@ static irqreturn_t rvpmu_ovf_handler(int irq, void *dev)
+ 	 */
+ 	ALT_SBI_PMU_OVF_CLEAR_PENDING(riscv_pmu_irq_mask);
+ 
+-	/* No overflow bit is set */
+-	if (!overflow)
++	/* The event that triggered the IRQ may have been scheduled out. */
++	if (!overflow) {
++		rvpmu_start_overflow_mask(pmu, 0, 0);
+ 		return IRQ_NONE;
++	}
+ 
+ 	regs = get_irq_regs();
+ 
