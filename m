@@ -1,60 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798649444;
-	b=EwDAlZhrYI0wc5Iq0/GXjU/qf1KXQ3KN5e43bEFWZ8IM8yTJReCqWdcitw9ObLXOJNza
-	 IvC5n2RPvjbVl7wkViafm36GZczG49fhW1HDruSa3+u+WbxeYADtTT4ZItyydCQ98XagI
-	 hZz67V0zsWffPS1tet7yXxg1vyXHWBaESGQm2b/3y28JL9jEo6AU/9ULds4aHDXchZ4yR
-	 G+YlNG1IzFjRL4Qcm/+IyflvgBza8bnnSOz9zrFdt8kYnj3649LCuRSt3OhMN0ckdPEU6
-	 5SlmipCOk2F6QLcJR/BuTSji89R18d7svtR8GnwU2dLJAafotat3e7LovQtlCi9QbDg==
+	t=1798649570;
+	b=pLoDnO5WIKP5jHhkCOONayrW3opOcob8Bl2Rt5n9wyGKfOtMqOpmztWYTkT24Z755Sq+
+	 vGj89H6ro/+FiK1SvS00DuUW/4A2r1RxrQaYyRH0xUyzyI0ueuPHi56IT1Cod78b/0ETW
+	 JBuo2gmUpWKuWrx8G19aQ752Djs+si6OhQ3YwQAgfVSoRyPsPtIT6A1S5Bd2uQs5ne4cW
+	 fn/Vh1jaXSdMCoD55aoUMus8M8NXhd8EC5BDkL5NgUYpQnQEp8cTlTunlkqJlSxU2YCBZ
+	 5yNONkIZ57afUXwR4vX9U4k6k2pLVR7RxrDG8MyzAw+Mlyi4SLijIeAnUzZNSuZkeYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798649444;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=iO9PquGcKK4MFUdlaIEzjtJgknTViopg9XvpiaqH6Z0=;
-	b=c5u96LHFPB11uzkKR1kWeGVyetNUxri2vrORHKH+jeeKTG+Gwsjpqs9UejTDJj3RLwFT
-	 5a2GZJdg325jEzMP2GIR8e2t5wVQvtCIBa4LNGWj5xKcchKl6VxorgF4xiwnlyeBnqAnt
-	 kgE3ERzocXqIqcLcpUfG9eKkniuzeU8goVq2bEhhqMUXsa7PW5ag09GJ0Iwn0PdmqOdte
-	 L9nAy+bsU2fn+QYBxuDYMC1pu6pKoQfJ2rLcR+0mGIEsKfJ6lULPOYMD2mLgyISai+vBH
-	 8deDUEYgDMJUIA1ecgQ/BSMYz/PKy3Wx/GmJvHDr0+tSvw9WbI5MhaLMab2Jk9aUHyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798649570;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=UXX/Bc/bJGuBx9VWYXiyhM0a+e4+OCliYBEUGFx5joE=;
+	b=kglseRFoUojStlBJcrZFnSfzqfRI7mTx56zvVEjrAU+ADFOjGS3kCAus1DNjBwCCP7vW
+	 4oZuPjJL+5DGu0s6gut2ekphln/BPbIGanp8pNW9mFreTEWCPQR0LMLya+U1wqiZacycu
+	 2b4UYlMpU73+PLx0eoutOHAjQSN+bpffjT8FVWeHbyCOvbqCfh9N46jgB/aQUwVrpmFpy
+	 N6zF+y+Mb1F5rqFzUkHCirrxp9vWyZY4i/l57lgL2sPIZdSP+66u35Pt0cFK9cTzlw41f
+	 yZIRQ8nc7r5xoTQynCFYewCx4zURmlTUoy8tHjdR9xqKxHQA2gtJ02HV97qI015Aivw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FBydbgOx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Qkr048uc;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Es18W+ke;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7459F606A31F;
-	Wed, 30 Dec 2026 16:50:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4119606A689
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:52:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4119606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FBydbgOx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B53A11F000C2;
-	Wed, 30 Dec 2026 16:50:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798649444;
-	bh=iO9PquGcKK4MFUdlaIEzjtJgknTViopg9XvpiaqH6Z0=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=FBydbgOxSlPUI5MIv23LxQSxNzvB6E+bCyl2httC1kbrYaHxnbazsxYkWbEGdKIoG
-	 7r+p2E3epajpHE3I4PAl6aG07gpNtZ1101Zlyq3KJ2tlXS+t/D7m0gV5AaiKqSft+p
-	 5dJQudZSsvDNoHLJ4PP70dpmKJM54l+EWW+K7NTJ2pxuKMV1Oo57SiWV4tFwOjmS5Y
-	 WoMup1nIQRopNup2FC8QMejs5lOSbwjRe+4Swg802iANDnZ7vz+BN47uE+4vqBlriK
-	 bFGZ1JlSri7zwEhy+Uk1YjjmklSQ0IU17RcqRY1Q8rnMLzuOUTErb+uZS8qkLZ2Rvl
-	 WvJtJcpQuBe4A==
-Subject:
- Re: [PATCH net v6] nfc: nci: stop queuing work when unregistering device
-From: netdev-bot+sashiko@kernel.org
-To: naveh.me123@gmail.com
-Cc: krzk@kernel.org, kuba@kernel.org, davem@davemloft.net, edumazet@google.com,
- pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, lkp@intel.com,
- syzbot+c2d417f06523d8133c6a@syzkaller.appspotmail.com
-Date: Wed, 30 Dec 2026 16:50:43 +0000
-Message-ID: <179864944328.2435140.15946321452866038198@kernel.org>
-In-Reply-To: <20261226163710.12402-1-naveh.me123@gmail.com>
-References: <20261226163710.12402-1-naveh.me123@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Qkr048uc;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Es18W+ke
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BUGqRi02676684
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:52:48 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=UXX/Bc/bJGuBx9VWYXiyhM0a+e4+OCliYBE
+	UGFx5joE=; b=Qkr048uczpDYbD5WA/fp9QeVQvrXaAoejTccWgQcyycoQnuJAP/
+	PEUYTCXN109H81zm5wB0gg+hzWdnA09iO3LUSvdnwJGIkeM5GJI8wP3kWDZps33/
+	kMBwlHN2tow/OhlAGIFl2m5PKcsuuH9B6KGTBr8meu/cvusgkT9r9cCCz2Io938s
+	Vj8OQfLCZG8sHXFPSgQVvGCCgs0Fj8fg/u2z7GWjzjIlA8T0H7kVkjHwm56C0zpO
+	iUWLwsNCalvhRpu0p9iouKxlyV3OWsZa078omnbKFB5oInjTCfaJLJSQfwCYkgOE
+	bHW4rwWpamxRLpVusNTewRWUvlF2AHiU0Dg==
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvjnm3eqx-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:52:48 +0000 (GMT)
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8e18bcbd9d7so5719806b3a.0
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:52:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798649567; x=1799254367; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UXX/Bc/bJGuBx9VWYXiyhM0a+e4+OCliYBEUGFx5joE=;
+        b=Es18W+keZwZ9TR/AN+MIswM7Eha+5EES+5+mHB7VaV9pD7Wpeo9U3SHjkkMfNZ2/BY
+         Es7ia6tBe/yapkXOt3Kc7HnQ7MTiALDN4pkLBPGEAQhbCPuJWbJEk0OaTvwrPWloO3qP
+         3viIBUjoWi04X+IpTbjZMPfFjv/ZiWF+TkhksI1iX3nTLZmmuUzc8K3D1YpMnB5tj546
+         Cq3lg+sDlO5UzD6B63cpbRoWy6x5r2BqyIzJ2dB/GMmbUVHZ6ZIOm6+vbspigAYHBrdz
+         LWFWUdZk2/kM053yiIEOrUcqzCOoOrjWrqqzHjGix9JHB/hzAukmBNO6UX2UIwZPwPEE
+         WeSg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798649567; x=1799254367;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UXX/Bc/bJGuBx9VWYXiyhM0a+e4+OCliYBEUGFx5joE=;
+        b=fMSFlWqAimpKdHEbwdvBKzHqy1gGYwtS+S4tCjbfCNC9pLxRNJPLqwUX49cPgLNoKT
+         vGFQKnz0S9lf5vxeh2O+uJaY7gNMQfRaZSoqh+vfjVfROl5ld2AjyPLmmp5h/vwgtQg7
+         ZP9WZgAQDd3AHw8jyOjjGsPoI1LQXKzmYpwJGZlEODKBTeLBRvu1bs6y/QVt90WFOHUN
+         K0CaG+ED6iPR9QG6qVgmFJfCZ5jyrRH7wizW9Ogno1bj/bWHc/vw/RUQt5oKQBzIixpo
+         Ax3bjuF+uEaJVbtLLNy6E5M/QSxJFtzgd/IhZg/vHacTx+gr72xB1WHgTjv3hgR+vtwj
+         zr4Q==
+X-Forwarded-Encrypted: i=1; AL+hErGPKZg9DaHfRVrgs8wRramaMPLEnpH3osI9b0AVkxCbzZ+yKZq2jXHxIN6n3J9IBJZ/1ndEGdbK4wrHPfQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFkGIenY6Zt7SpogpPFR+UVtDkTcAwAJw/krW1kwhArfu+DLZ/D
+	sStJCI5AhmfJZPjwBAmFG81aYVjuqW2iN6PqD578XCZ7+dmV/chJ5UYtQJER2asCpNLVyL+BMWd
+	Ic669gOVSg3x4cgBl6+QvXl/gSADLf00g8oddvPTmvzaoipLg4tBapbJsxpRgZVXt/pcjcitMOf
+	rCN161
+X-Gm-Gg: AZFdTZetTiM+vwONKncm6lHYUC1/6AI7PZHOaQL2matEMZ4mll3cc7iTbRyUEPngvCO
+	T9gkcW30K8QmDkSkTMhhOXmppVztR7P9m7OQtEPsiQE5T1WXQ758ew2LoKwvJDQlBK0tUwT8hD2
+	1zvvtmSHBgqmYQ8ERFfpsY8upE79JX7F2C0Y+1U668ddDTuLb5daCa0JWxb5D5WRKdzmjtA9PCI
+	bIomuT8QNfhfOOEX9LzhasQkkTlcJManj1Nux+5w+YcxSpBX8VKlPEdWWdCWGh3+ALcOGcnVPz5
+	4aNxsZF98n/z21RU2P3XmfUKzNXdhGMXXAp1yfnD77Mv36peYImTk2EaEebGxC7CynyN/vxpo90
+	GQQESmH2mX3fHHGVi0Ws8xkcnHVc7wOsXejB2NfYXyzbD9tHxGVZC0cMY96Q64ke3rldkO2kExN
+	0q5vOpukWFdstZzBOWqRD0vH/sDrtEexVGzu7Zt7B5/z6I0vEJk9c8lZS9JRvZYlQv8l2PycuhO
+	h8=
+X-Received: by 2002:a05:6a00:600b:b0:8f2:39ff:820f with SMTP id d2e1a72fcca58-8f274d806e0mr19891875b3a.15.1798649567204;
+        Wed, 30 Dec 2026 08:52:47 -0800 (PST)
+X-Received: by 2002:a05:6a00:600b:b0:8f2:39ff:820f with SMTP id d2e1a72fcca58-8f274d806e0mr19891851b3a.15.1798649566682;
+        Wed, 30 Dec 2026 08:52:46 -0800 (PST)
+Received: from hu-rsargar-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623aa64sm24854615b3a.10.2026.12.30.08.52.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 08:52:46 -0800 (PST)
+From: Ram Sargar <ram.sargar@oss.qualcomm.com>
+To: devicetree@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>,
+        linux-arm-msm@vger.kernel.org
+Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Jassi Brar <jassisinghbrar@gmail.com>,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Ricardo Salveti <ricardo.salveti@oss.qualcomm.com>,
+        Komal Bajaj <komal.bajaj@oss.qualcomm.com>, mfd@lists.linux.dev,
+        linux-kernel@vger.kernel.org
+Subject: [PATCH 0/8] Add RTSS IPC Device Tree groundwork for Lemans and Monaco Qualcomm SoCs
+Date: Wed, 30 Dec 2026 22:22:31 +0530
+Message-Id: <20261230165239.3626774-1-ram.sargar@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,478 +128,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
-
-Critical: 0 · High: 2 (3) · Medium: 2 (3) · Low: 1 (1)
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-New issues:
-- [High] nci_recv_frame() in net/nfc/nci/core.c, the main producer of
-  rx_work, is not converted to the NCI_DESTROYING protocol.
-- [High] nci_unregister_device() takes ndev->tx_q.lock with plain
-  spin_lock() while holding ndev->cmd_q.lock.
-- [Medium] The commit message says the race window exists "After commit
-  4527025d440c", and the Fixes: tag names that commit.
-- [Medium] The new NCI_DESTROYING branch in nci_send_cmd() returns
-  -ENODEV without queuing a command, but the void request callbacks used…
-- [Low] The two branches of nci_send_data() in net/nfc/nci/data.c report
-  teardown differently.
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  hci_dev->msg_rx_work is scheduled on the system workqueue from…
-- [High] This problem wasn't introduced by this patch, but the fdp and
-  nxp-nci I2C drivers free the nci_dev while their IRQ handlers are…
-- [High] This problem wasn't introduced by this patch, but
-  nci_queue_tx_data_frags() uses conn_info->max_pkt_payload_len as its…
-- [Medium] This problem wasn't introduced by this patch, but
-  nci_core_conn_credits_ntf_packet() returns as soon as one entry names…
-- [Medium] This problem wasn't introduced by this patch, but skbs still
-  queued on hci_dev->rx_hcp_frags or hci_dev->msg_rx_queue are leaked…
-- [Medium] This problem wasn't introduced by this patch, but
-  nci_tx_work() charges every packet to the connection named by…
-- [Low] This problem wasn't introduced by this patch, but a comment in
-  nci_close_device() says rx work that is still running "will see that…
-
---
-
-nfc: nci: stop queuing work when unregistering device
-
-This commit adds an NCI_DESTROYING flag that nci_unregister_device() sets
-under cmd_q.lock and tx_q.lock once nci_close_device() has completed. Most
-paths that queue cmd_work, tx_work or rx_work, or re-arm cmd_timer and
-data_timer, now check the flag under the matching lock. Teardown then cancels
-the timers and work items and purges cmd_q and tx_q before destroying the
-workqueues.
-
-Closes: https://syzkaller.appspot.com/bug?extid=c2d417f06523d8133c6a
-
-> After commit 4527025d440c ("nfc: nci: fix circular locking dependency in
-> nci_close_device"), there is a small window where new work can still get
-> added to cmd_wq, tx_wq, or rx_wq during teardown.
-
-[ ... ]
-
-> Fixes: 4527025d440c ("nfc: nci: fix circular locking dependency in nci_close_device")
-
-[Severity: Medium]
-Is 4527025d440c the commit that introduced this window?
-
-In net/nfc/nci/core.c, the parent of that commit already had the same ungated
-sequence. nci_unregister_device() called nci_close_device() and then
-destroy_workqueue() on all three workqueues, while nci_cmd_timer() and
-nci_data_timer() queued work unconditionally.
-
-4527025d440c only moved this flush in nci_close_device() from before the
-device reset to after req_lock is released:
-
-	/* rx_work may take req_lock via nci_deactivate_target */
-	flush_workqueue(ndev->rx_wq);
-
-The early return taken when NCI_UP is already clear flushes only cmd_wq, and
-it is the same before and after that commit.
-
-Could the message explain how moving the flush opened the race, or could the
-Fixes: tag name the older commit that added the unguarded teardown? With the
-current tag, trees without 4527025d440c could be skipped for backport.
-
-> diff --git a/net/nfc/nci/core.c b/net/nfc/nci/core.c
-> index 73e3a96470ace..e4d9abd29c7ce 100644
-> --- a/net/nfc/nci/core.c
-> +++ b/net/nfc/nci/core.c
-
-[ ... ]
-
-> @@ -1329,6 +1339,19 @@ void nci_unregister_device(struct nci_dev *ndev)
->  
->  	nci_close_device(ndev);
-
-[Severity: Low]
-This is a pre-existing issue, but is this comment in nci_close_device() in
-net/nfc/nci/core.c accurate?
-
-	/* After this point our queues are empty
-	 * rx work may be running but will see that NCI_UP was cleared
-	 */
-	ndev->ops->close(ndev);
-
-nci_rx_work() never tests NCI_UP. It loops on skb_dequeue(&ndev->rx_q) and
-dispatches every queued frame to nci_rsp_packet(), nci_ntf_packet() or
-nci_rx_data_packet() regardless of that flag.
-
->  
-> +	spin_lock_irq(&ndev->cmd_q.lock);
-> +	spin_lock(&ndev->tx_q.lock);
-
-[Severity: High]
-Will this trigger a "possible recursive locking detected" report from lockdep
-on the first NCI device unregister with CONFIG_PROVE_LOCKING?
-
-nci_register_device() in net/nfc/nci/core.c initialises the queues with:
-
-	skb_queue_head_init(&ndev->cmd_q);
-	skb_queue_head_init(&ndev->rx_q);
-	skb_queue_head_init(&ndev->tx_q);
-
-skb_queue_head_init() is a static inline that calls spin_lock_init(), so all
-three locks share one static lock_class_key in this file. Nothing in
-net/nfc/nci/ gives them separate classes.
-
-Taking tx_q.lock with plain spin_lock() while holding cmd_q.lock then looks
-like same-class recursion to check_deadlock(). The lock instances differ, so
-this isn't a real deadlock, but lockdep disables itself after the report.
-
-Each checker only needs to serialise against its own queue lock. Could the
-flag be set under cmd_q.lock, followed by a separate lock and unlock of
-tx_q.lock? Alternatively, would spin_lock_nested() with SINGLE_DEPTH_NESTING
-or distinct lock classes work here?
-
-> +	set_bit(NCI_DESTROYING, &ndev->flags);
-> +	spin_unlock(&ndev->tx_q.lock);
-> +	spin_unlock_irq(&ndev->cmd_q.lock);
-> +
-> +	timer_delete_sync(&ndev->cmd_timer);
-> +	timer_delete_sync(&ndev->data_timer);
-> +	cancel_work_sync(&ndev->cmd_work);
-> +	cancel_work_sync(&ndev->tx_work);
-> +	skb_queue_purge(&ndev->cmd_q);
-> +	skb_queue_purge(&ndev->tx_q);
-> +
->  	destroy_workqueue(ndev->cmd_wq);
->  	destroy_workqueue(ndev->rx_wq);
-
-[Severity: High]
-Can nci_recv_frame() still queue rx_work while rx_wq is being destroyed, or
-after it has been freed?
-
-The commit message says the flag is checked before queuing rx_work, but only
-nci_data_timer() does that. nci_recv_frame() in net/nfc/nci/core.c, the main
-producer of rx_work, is unchanged:
-
-	if (!ndev || (!test_bit(NCI_UP, &ndev->flags) &&
-	    !test_bit(NCI_INIT, &ndev->flags))) {
-		kfree_skb(skb);
-		return -ENXIO;
-	}
-
-	/* Queue frame for rx worker thread */
-	skb_queue_tail(&ndev->rx_q, skb);
-	queue_work(ndev->rx_wq, &ndev->rx_work);
-
-The state test takes no lock, so this sequence looks possible:
-
-CPU1 (driver receive thread)         CPU2 (device removal)
-nci_recv_frame()
-  NCI_UP or NCI_INIT is set
-                                     nci_unregister_device()
-                                       nci_close_device()
-                                         clears NCI_UP and NCI_INIT
-                                         flush_workqueue(rx_wq)
-                                       set NCI_DESTROYING
-                                       destroy_workqueue(rx_wq)
-  skb_queue_tail(&ndev->rx_q)
-  queue_work(ndev->rx_wq)
-
-__queue_work() would then either warn and drop the work, or read wq->flags
-from a freed workqueue. An skb added to rx_q at that point is never freed,
-since teardown neither cancels rx_work nor purges rx_q.
-
-Several in-tree drivers keep their receive path live across
-nci_unregister_device():
-
-  - drivers/nfc/fdp/i2c.c and drivers/nfc/nfcmrvl/i2c.c use devm-managed
-    threaded IRQs
-  - drivers/nfc/s3fwrn5/uart.c closes the serdev only after s3fwrn5_remove()
-  - drivers/nfc/st-nci/ndlc.c can schedule sm_work again through ndlc_close()
-    after ndlc_remove() has cancelled it
-
-Would it work to check NCI_DESTROYING in nci_recv_frame() under a lock that
-teardown also takes when setting the flag, such as rx_q.lock, and queue both
-the skb and the work under it? nci_unregister_device() could then cancel
-rx_work and purge rx_q as it does for the other queues.
-
->  	destroy_workqueue(ndev->tx_wq);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can hci_dev->msg_rx_work still
-be pending or running when hci_dev and ndev are freed?
-
-nci_hci_data_received_cb() in net/nfc/nci/hci.c puts it on the system
-workqueue, so draining cmd_wq, rx_wq and tx_wq does not wait for it:
-
-	skb_queue_tail(&ndev->hci_dev->msg_rx_queue, hcp_skb);
-	schedule_work(&ndev->hci_dev->msg_rx_work);
-
-Nothing in net/nfc/nci/ cancels or flushes msg_rx_work. After
-nci_unregister_device(), the driver calls nci_free_device(), where
-nci_hci_deallocate() does kfree(ndev->hci_dev) and ndev is freed next.
-
-If the work runs after that, nci_hci_msg_rx_work() uses the freed
-msg_rx_queue. For HCI commands it can also reach the freed ndev:
-
-nci_hci_msg_rx_work()
-  nci_hci_hcp_message_rx()
-    nci_hci_cmd_received()
-      nci_hci_send_data()
-        nci_send_data()
-          spin_lock_irq(&ndev->tx_q.lock)
-
-Could msg_rx_work be cancelled synchronously after rx_wq is destroyed and
-before hci_dev and ndev are freed?
-
-[Severity: Medium]
-This is a pre-existing issue, but are the skbs on hci_dev->rx_hcp_frags and
-hci_dev->msg_rx_queue leaked when the device is freed?
-
-nci_hci_data_received_cb() in net/nfc/nci/hci.c holds non-final fragments
-like this:
-
-	if ((packet->header & ~NCI_HCI_FRAGMENT) == 0) {
-		skb_queue_tail(&ndev->hci_dev->rx_hcp_frags, skb);
-		return;
-	}
-
-That queue is purged only after a final fragment arrives and the reassembly
-allocation succeeds. Messages on msg_rx_queue are freed only if msg_rx_work
-runs.
-
-If the device is removed first, nci_hci_deallocate() only calls
-kfree(ndev->hci_dev) and purges neither queue.
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can the fdp and nxp-nci I2C
-interrupt handlers use ndev after it has been freed?
-
-In drivers/nfc/fdp/i2c.c, fdp_nci_i2c_probe() uses
-devm_request_threaded_irq(), so the IRQ is released only after remove()
-returns. fdp_nci_i2c_remove() does:
-
-	fdp_nci_remove(phy->ndev);
-	fdp_nci_i2c_disable(phy);
-
-fdp_nci_remove() calls nci_unregister_device() and nci_free_device(). If an
-interrupt arrives after that, fdp_nci_i2c_irq_thread_fn() calls
-nci_recv_frame(phy->ndev, skb), which reads ndev->flags from freed memory.
-
-In drivers/nfc/nxp-nci/i2c.c, nxp_nci_i2c_remove() has a similar ordering:
-
-	nxp_nci_remove(phy->ndev);
-	free_irq(client->irq, phy);
-
-An interrupt between those two calls makes nxp_nci_i2c_irq_thread_fn() call
-nci_get_drvdata(phy->ndev) on the freed ndev. phy->ndev is not cleared, so
-the NULL check there does not help.
-
-NCI_DESTROYING can't cover either case because the flag lives in the freed
-object.
-
-> @@ -1411,8 +1434,15 @@ int nci_send_cmd(struct nci_dev *ndev, __u16 opcode, __u8 plen, const void *payl
->  	if (plen)
->  		skb_put_data(skb, payload, plen);
->  
-> -	skb_queue_tail(&ndev->cmd_q, skb);
-> +	spin_lock_irq(&ndev->cmd_q.lock);
-> +	if (test_bit(NCI_DESTROYING, &ndev->flags)) {
-> +		spin_unlock_irq(&ndev->cmd_q.lock);
-> +		kfree_skb(skb);
-> +		return -ENODEV;
-> +	}
-
-[Severity: Medium]
-What happens to this -ENODEV when nci_send_cmd() is called from a request
-callback?
-
-The callbacks used by __nci_request() in net/nfc/nci/core.c return void and
-drop the result, for example in nci_core_conn_create_req():
-
-	nci_send_cmd(ndev, NCI_OP_CORE_CONN_CREATE_CMD, data->length, data->cmd);
-
-__nci_request() then waits anyway:
-
-	req(ndev, opt);
-	completion_rc =
-		wait_for_completion_interruptible_timeout(&ndev->req_completion,
-							  timeout);
-
-No command was queued, so no response can arrive. The caller blocks for the
-full timeout and gets -ETIMEDOUT instead of an immediate -ENODEV.
-
-nci_request() checks NCI_UP, but this path bypasses it:
-
-nfc_genl_vendor_cmd()
-  st_nci_loopback()
-    nci_nfcc_loopback()
-      nci_core_conn_create()
-        __nci_request()
-
-nfc_genl_vendor_cmd() calls cmd->doit() without a shutting_down check or
-device_lock. The request can therefore start after nci_req_cancel() in
-nci_close_device() has run and NCI_DESTROYING is set, but before
-nfc_remove_device(). No later nci_req_cancel() ends the wait.
-
-A closed device already led to a timeout on this path before the patch. Could
-the new error be propagated, or the pending request be completed with it?
-
-> +	__skb_queue_tail(&ndev->cmd_q, skb);
->  	queue_work(ndev->cmd_wq, &ndev->cmd_work);
-> +	spin_unlock_irq(&ndev->cmd_q.lock);
-
-[ ... ]
-
-> diff --git a/net/nfc/nci/data.c b/net/nfc/nci/data.c
-> index 4253edea5c8db..28ae39128c213 100644
-> --- a/net/nfc/nci/data.c
-> +++ b/net/nfc/nci/data.c
-> @@ -148,6 +148,11 @@ static int nci_queue_tx_data_frags(struct nci_dev *ndev,
->  
->  	/* queue all fragments atomically */
->  	spin_lock_irqsave(&ndev->tx_q.lock, flags);
-
-[Severity: High]
-This is a pre-existing issue, but can the fragmentation loop just above this
-in nci_queue_tx_data_frags() in net/nfc/nci/data.c fail to make progress when
-conn_info->max_pkt_payload_len is 0?
-
-	while (total_len) {
-		frag_len =
-			min_t(int, total_len, conn_info->max_pkt_payload_len);
-		...
-		data += frag_len;
-		total_len -= frag_len;
-
-With a limit of 0, frag_len is 0 on every pass and total_len never decreases.
-Each pass allocates another GFP_ATOMIC skb until an allocation fails.
-
-The limit comes from the NFC controller with no zero check in either place
-that stores it. In nci_rf_intf_activated_ntf_packet() in net/nfc/nci/ntf.c:
-
-	conn_info->max_pkt_payload_len = ntf.max_data_pkt_payload_size;
-
-and in nci_core_conn_create_rsp_packet() in net/nfc/nci/rsp.c:
-
-	conn_info->max_pkt_payload_len = rsp->max_ctrl_pkt_payload_len;
-
-Any later nci_send_data() call with a non-empty skb then takes the
-fragmentation path. Could a zero payload size be rejected when it is parsed?
-
-> +	if (test_bit(NCI_DESTROYING, &ndev->flags)) {
-> +		spin_unlock_irqrestore(&ndev->tx_q.lock, flags);
-> +		rc = -ENODEV;
-> +		goto free_exit;
-> +	}
->  
->  	while ((skb_frag = __skb_dequeue(&frags_q)) != NULL)
->  		__skb_queue_tail(&ndev->tx_q, skb_frag);
-
-[ ... ]
-
-> @@ -194,10 +208,14 @@ int nci_send_data(struct nci_dev *ndev, __u8 conn_id, struct sk_buff *skb)
->  			pr_err("failed to fragment tx data packet\n");
->  			goto free_exit;
->  		}
-> -	}
->  
-> -	ndev->cur_conn_id = conn_id;
-> -	queue_work(ndev->tx_wq, &ndev->tx_work);
-> +		spin_lock_irq(&ndev->tx_q.lock);
-> +		if (!test_bit(NCI_DESTROYING, &ndev->flags)) {
-> +			ndev->cur_conn_id = conn_id;
-> +			queue_work(ndev->tx_wq, &ndev->tx_work);
-> +		}
-> +		spin_unlock_irq(&ndev->tx_q.lock);
-
-[Severity: Low]
-Should the fragmented branch of nci_send_data() in net/nfc/nci/data.c also
-return -ENODEV when NCI_DESTROYING is found set here?
-
-nci_queue_tx_data_frags() drops tx_q.lock after adding the fragments and
-returns 0. If nci_unregister_device() sets the flag before this second check,
-tx_work is not queued and the fragments are purged from tx_q, but rc stays 0.
-
-The unfragmented branch returns -ENODEV for the same condition, and the v6
-changelog describes both paths as "returning -ENODEV on teardown".
-
-Nothing leaks here, and the window is narrow with the in-tree callers. Would
-setting cur_conn_id and calling queue_work() inside the locked section of
-nci_queue_tx_data_frags() make the branches agree and remove the second
-check?
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but can nci_tx_work() in
-net/nfc/nci/core.c charge these fragments to the wrong connection?
-
-nci_tx_work() looks up one connection and uses it for every skb it dequeues:
-
-	conn_info = nci_get_conn_info_by_conn_id(ndev, ndev->cur_conn_id);
-	...
-	while (atomic_read(&conn_info->credits_cnt)) {
-		skb = skb_dequeue(&ndev->tx_q);
-		...
-			atomic_dec(&conn_info->credits_cnt);
-
-In the fragmented path, the fragments become visible on tx_q in one
-tx_q.lock section and cur_conn_id is updated in a later one. If tx_work runs
-in between, it sends the new connection's fragments on the previous
-connection's credits. The patch makes the two steps atomic only for the
-unfragmented path.
-
-The mismatch can also happen without that window. If packets for connection A
-are waiting for credits and a send on connection B sets cur_conn_id to B,
-tx_work sends A's packets on B's credits.
-
-Could nci_tx_work() select conn_info from the connection ID in the NCI header
-of the skb at the head of tx_q?
-
-> +	}
-
-[ ... ]
-
-> diff --git a/net/nfc/nci/ntf.c b/net/nfc/nci/ntf.c
-> index f5c9a8ab7ec10..39b19a08d2f08 100644
-> --- a/net/nfc/nci/ntf.c
-> +++ b/net/nfc/nci/ntf.c
-> @@ -91,8 +91,11 @@ static int nci_core_conn_credits_ntf_packet(struct nci_dev *ndev,
->  	}
->  
->  	/* trigger the next tx */
-> -	if (!skb_queue_empty(&ndev->tx_q))
-> +	spin_lock_irq(&ndev->tx_q.lock);
-> +	if (!test_bit(NCI_DESTROYING, &ndev->flags) &&
-> +	    !skb_queue_empty(&ndev->tx_q))
->  		queue_work(ndev->tx_wq, &ndev->tx_work);
-
-[Severity: Medium]
-This is a pre-existing issue, but can queued data stall because
-nci_core_conn_credits_ntf_packet() in net/nfc/nci/ntf.c returns before
-reaching this queue_work()?
-
-The loop above it stops at the first entry that names an unknown connection:
-
-		if (!conn_info)
-			return 0;
-
-		atomic_add(ntf->conn_entries[i].credits,
-			   &conn_info->credits_cnt);
-
-Suppose nci_tx_work() stopped at zero credits with skbs still on tx_q. If the
-first entry restores credits for that connection and the second names one that
-is not in conn_info_list, the function returns without queuing tx_work and
-skips any remaining entries.
-
-The queued data then waits until another send or a later credit notification
-schedules tx_work. Could the loop skip the unknown entry and continue
-instead?
-
-> +	spin_unlock_irq(&ndev->tx_q.lock);
-
-[ ... ]
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA2NSBTYWx0ZWRfX7muN7K7rv0qT
+ 0O1TI6JLoC5E9ZstK08LEcbIIKu3KdE5aH1B+r7iaKm/AXJmoG50/tl1BnaSWS48yZnnByj4+87
+ oxDkL5onq2LJh7mqFZ6NMIM8iTGodNU=
+X-Proofpoint-ORIG-GUID: jMr23RkeePINg4puDgN5gyKZKDQ_ylIb
+X-Authority-Analysis: v=2.4 cv=WNDqzXsR c=1 sm=1 tr=0 ts=6b3536e0 cx=c_pps
+ a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=SY4-wZqyWy8tLEPKpYEA:9
+ a=OpyuDcXvxspvyRM73sMx:22
+X-Proofpoint-GUID: jMr23RkeePINg4puDgN5gyKZKDQ_ylIb
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA2NSBTYWx0ZWRfX7KSzXSDn1NnA
+ 0i/EjRwkWYJJHYalLYt4BaNe4tPBT2co4wqmmPRVLur557v2AyVUw67KVl/nlqsWuCD2eHtbv05
+ +hFvV8YxtOhNYs5rD6D64b3wyJR0yDipE9nISf1E7XJmJ4lL6dHFWPa/lDYop/4V0B5h0LjwKgg
+ ge/FyIktKC/UXyj3Jny90AVwDzVlbfo9PuG+LR+rinz5UtSCQE4orFDrfYKbed3CWahprrtzDel
+ FdHpvtZhzLwn7XQx3DQHIPt+Qu37XYBuqj37kTePGyVVn1km7l4+AmW3Y0M6ZJluExbTLRv326a
+ yDTCs1HANhDw0rmf5LJfrUdmtsfy3S1npNS0LeK/cNNMtgDvjSZ1xczS/3zt77kLLXv1otHRNj3
+ Wpj+s5cFVHkorua+YjJnXh4YqGXHphbSrbzLmvfkB3vaVp2I/kPIp598+YpEhVVQoC0SQ5QKtNe
+ dqTAWAs7hVp3TIC/x9g==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-30_04,2026-12-29_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 spamscore=0 priorityscore=1501 suspectscore=0 impostorscore=0
+ phishscore=0 bulkscore=0 clxscore=1011 lowpriorityscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300065
+
+This series adds the foundational Device Tree hardware
+descriptions for RTSS IPC support on Qualcomm Lemans and
+Monaco platforms.
+
+Both platforms provide dedicated inter-processor communication
+hardware resources, including subsystem-specific IPCC instances,
+APSS Shared Memory Interrupt Notification Unit registers, and
+TCSR request/response registers used for milestone communication
+between the HLOS and RTSS subsystems.
+
+The series introduces:
+
+  - A Device Tree binding for the Qualcomm APSS Shared
+    Memory Interrupt Notification Unit.
+
+  - RTSS Cores related IPCC client IDs used to identify
+    communication endpoints within the SoC.
+
+  - The RTSS IPCC Compute L1 protocol hardware instances
+    (ipcc1-ipcc4) on each platform.
+
+  - An extended TCSR syscon register range to describe
+    the additional request/response registers.
+
+  - Device Tree nodes describing the APSS Shared Memory
+    Interrupt Notification Unit on both platforms.
+
+These changes extend the SoC-level hardware descriptions
+for inter-processor communication between RTSS and HLOS.
+
+Boot-tested on lemans and monaco hardware with all the
+patches applied, no regressions observed.
+
+The series is limited to Device Tree bindings, hardware
+definitions, and SoC-level descriptions, establishing the
+hardware description for RTSS support in upstream Linux.
+
+Ram Sargar (8):
+  dt-bindings: mfd: Add qcom,apsshm-shared-intu binding
+  dt-bindings: mailbox: qcom-ipcc: Add RTSS client IDs
+  arm64: dts: qcom: lemans: Add ipcc1-ipcc4 mailbox instances
+  arm64: dts: qcom: lemans: Extend TCSR register range
+  arm64: dts: qcom: lemans: Add APSS shared interrupt unit
+  arm64: dts: qcom: monaco: Add ipcc1-ipcc4 mailbox instances
+  arm64: dts: qcom: monaco: Extend TCSR register range
+  arm64: dts: qcom: monaco: Add APSS shared interrupt unit
+
+ .../bindings/mfd/qcom,apsshm-shared-intu.yaml | 38 ++++++++++++++++
+ arch/arm64/boot/dts/qcom/lemans.dtsi          | 43 ++++++++++++++++++-
+ arch/arm64/boot/dts/qcom/monaco.dtsi          | 43 ++++++++++++++++++-
+ include/dt-bindings/mailbox/qcom-ipcc.h       |  4 ++
+ 4 files changed, 126 insertions(+), 2 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/mfd/qcom,apsshm-shared-intu.yaml
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261226163710.12402-1-naveh.me123%40gmail.com
+2.34.1
+
