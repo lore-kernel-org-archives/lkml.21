@@ -1,91 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=60.244.123.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798623035;
-	b=Kxo22GIZdUIdkNKMsRocE/rDM9Qx0M5QlJ4+vtOfWMiqMslsNzAzVnb9+JsDW4fEC+iy
-	 ZAdzIBdbBQeUQCnSIvod6F1YqNLZH285to+XNQkv8NS/wogj7gSu0lB1qopQ7q9G97wj5
-	 r4BXbr0ujnuPybv4MTijIyboQK0m48vOo+gYddbDZr6kwwayuoBNAAXsEti+8Fh3kv1kL
-	 yfdK6lCYpT0pfub0YabuiWhcAme3NmQfDbfbX1e25eLSHg79SYEqJTe+YiHOYa+abzXUd
-	 xwqNrr5PGEdKkgCdljahQokuU4VASPF34BWalHR7BOH2asnNiiJNKs/FWpfuN9c39LA==
+	t=1798623054;
+	b=uKfi5Lo4DWa9YK8YckNzMHJhnQujs0KqcIICSl65Z4lsQgNQJM2BA8vbkr7dv7mkPvlX
+	 JAsCYx50/ecTpyZoVirN4mWDvsIApwnLhZmMBq7L+17dQpXZc7Z4toYihCAE3HCRASGS4
+	 /WzXSxgk/V9NBAa4MLnpUjv+uqoiMOcHdXQkT0U1RJdhG1oSh9c5hiXLRBvOYA4O1aXjK
+	 4qIaJI1fyraRSYJgT5sj9pE56PRHt6vvYZl8P5ZzQz+3xiJjxK/9ENrRXC2ALfYYsoDAv
+	 H4YNAF1E8MNuAvH6K7oPrY5jbb1wjvXkZWLgUH9MPq7zKXN7hU/dBMGzAlYIIJas0QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798623035;
-	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
-	 Received:Received:Message-ID:Subject:From:To:CC:Date:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version:X-MTK;
-	bh=FyljISRQb3KrXqS0ldU5RKGkumHp1VAz+MqJkPxKi6k=;
-	b=Cc+t8JxEcZnETzbJCskJGr51n4AjuAg/4rLt2/jjgBFNGB1N0CuN45kVNmMZOYs3k1tV
-	 /o6Wd+G6/Ebs+Nk73qPgyJvQLh2QtNc0HlFyY24nuguDUKau89L9odzbbdY4hF9I6Aikc
-	 +p6QtC4zangZ5E3seiA6l/uh+SKQ0kRe9nB2jlZfpOmoo2navcc1OvVdcb1PUaM1A8vL+
-	 JssQS4WmWbMdPdStZ9qENLhdWYFYyS+mPQlmJ+7svJn+hDoZuQHxLHsyCvFWsgRAeF7+f
-	 y8w8VV58zbHtpvzuByi7DZ4CVya9niatW76xzf5gJXrfzYbNsDM1SwgnnUANQuVFyhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798623054;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=VzkrWYWKR/OWeOUC17BdxeQ89u5vCpY2oXwt2VPhU8U=;
+	b=FvIn0xqs2wKj0PmGbbHIVUTB9hW/megfBCeL2Mx8lcjhcRWoWk52nzbbbvaQc01EgL/K
+	 ZEzE/dU1+YFeIhsfxqL7Uz2TQlR+swETZ4gKIOipbJCsmLx4lvjDpE4vJC3cnm9SAWEUQ
+	 lcW9y7rVZL6x0a1XWi496TSHKJQI0XzvonglQbUV/z4jeRS6/Ouu+tMfTytNhLaniGCAV
+	 gYlvzQK4T4oQXNCa0+PYAxBjsGq19j6kgZlkIoyjBqkTKDz5/avx9drXHGILAha7ZlhDq
+	 Yl9tl8PCnDcXz9yij+2/pi0Go+IaCChTdYua/4K0gsxXeXgQ20j/IPpSpqbG8X/JJkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mediatek.com;
-	spf=pass smtp.mailfrom=mediatek.com;
-	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=tWjK1OAU;
-	arc=none smtp.remote-ip=60.244.123.138
-Received: from mailgw01.mediatek.com (unknown [60.244.123.138])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bX0ZQdv9;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DBC1606A684;
-	Wed, 30 Dec 2026 09:30:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DBC1606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C40A606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 09:30:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C40A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=tWjK1OAU
-X-UUID: a6db089a043311f2b9cf3d4034dccee2-20261230
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:CC:To:From:Subject:Message-ID; bh=FyljISRQb3KrXqS0ldU5RKGkumHp1VAz+MqJkPxKi6k=;
-	b=tWjK1OAUKzON33PStXfr33rHHwDw0zBYoM1DGrK2XJvYWUqXf6UxFXBMSxqJWXwTbVMCwHKhzP3OQbzbvluaU06s6iPgMZnFlcp6qRoX0GWJYebJe2jqIQpZYgqFdLc7aICS0eaRsNpqdnUQWrIBKjWgzhVPQmFZF/kAkYBFJRs=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:9a078ae2-8d75-4dc7-ab84-284fcd80e4aa,IP:0,U
-	RL:0,TC:0,Content:2,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:2
-X-CID-META: VersionHash:d36851b,CLOUDID:25ff629a-8979-46f4-ac59-dab418d3de92,B
-	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|136|160|836|865|888|898,TC:-5,
-	Content:4|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil
-	,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:
-	0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: a6db089a043311f2b9cf3d4034dccee2-20261230
-Received: from mtkmbs10n1.mediatek.inc [(172.21.101.34)] by mailgw01.mediatek.com
-	(envelope-from <peter.wang@mediatek.com>)
-	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1423937563; Wed, 30 Dec 2026 17:30:29 +0800
-Received: from mtkmbs11n2.mediatek.inc (172.21.101.187) by
- mtkmbs11n1.mediatek.inc (172.21.101.185) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 30 Dec 2026 17:30:27 +0800
-Received: from [10.233.130.16] (10.233.130.16) by mtkmbs11n2.mediatek.inc
- (172.21.101.73) with Microsoft SMTP Server id 15.2.2562.56 via Frontend
- Transport; Wed, 30 Dec 2026 17:30:27 +0800
-Message-ID: <f08dcd1cf391b82454f8a1cb94c7140efb296732.camel@mediatek.com>
-Subject: Re: [PATCH] scsi: ufs: core: Use div64_ul() for request latency
- average
-From: Peter Wang <peter.wang@mediatek.com>
-To: <keosung.park@samsung.com>, Alim Akhtar <alim.akhtar@samsung.com>,
-	"bvanassche@acm.org" <bvanassche@acm.org>, "beanhuo@micron.com"
-	<beanhuo@micron.com>, "stanleyjhu@google.com" <stanleyjhu@google.com>,
-	"James.Bottomley@HansenPartnership.com"
-	<James.Bottomley@HansenPartnership.com>, "mkp@kernel.org" <mkp@kernel.org>,
-	"can.guo@oss.qualcomm.com" <can.guo@oss.qualcomm.com>, "hare@kernel.org"
-	<hare@kernel.org>, "john.garry@linux.dev" <john.garry@linux.dev>,
-	"himanshubatra@google.com" <himanshubatra@google.com>, Daejun Park
-	<daejun7.park@samsung.com>
-CC: "linux-scsi@vger.kernel.org" <linux-scsi@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Date: Wed, 30 Dec 2026 17:30:27 +0800
-In-Reply-To: <1860250540.01798534082663.JavaMail.EPCPADP2NEW$@epcpadp2new>
-References: <CGME20261229081006epcms2p5f595a0a0a6da0f9562a32ce0510ccfc0@epcms2p5>
-	 <1860250540.01798534082663.JavaMail.EPCPADP2NEW$@epcpadp2new>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.52.3-0ubuntu1.1 
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bX0ZQdv9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798623053; x=1830159053;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=VzkrWYWKR/OWeOUC17BdxeQ89u5vCpY2oXwt2VPhU8U=;
+  b=bX0ZQdv9X8u/O7caf9NYzqlJEE+WWwS7RB5VnIqn502dcLHfHQWedz6R
+   8HalnLLH/fSHNqqW9pu/7dIbwPxLFgYGSxGRKektZBWyKSRZVdFGi3/nm
+   uC+dq5/mxknTkYzNcjGXIwu5exetPRVBAyIAltFjX0OLMGZt2BWAQZaAI
+   W5yW8y7IgloOoOnhzi7+ihTCmPEZGEW2qCWgZa5TnG4yuGx12qucY18h2
+   IKynZ/K9rnujVqCrBlwtYFMF4g8EUbUZIFuz4w7q1rOIJGxU/gw2yN814
+   FBkprttx0j0HhObbyNs7hbWgAKZmNrLsvggo2ZJ/AIRkcxj4UD3YnJWAG
+   Q==;
+X-CSE-ConnectionGUID: O/71hJXuRJmcBNx2FWLUrg==
+X-CSE-MsgGUID: RVDG7oipT0ScmSnSXjnWTw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7437748"
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="7437748"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 01:30:53 -0800
+X-CSE-ConnectionGUID: gqNwaEh6RuykiLfRL+XHIw==
+X-CSE-MsgGUID: tT4xzQCAR5WGGtj1GZ9/CA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="22302236"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa012.fm.intel.com with ESMTP; 30 Dec 2026 01:30:51 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xiq1A-000000004ZR-3Wvw;
+	Wed, 30 Dec 2026 09:30:48 +0000
+Date: Wed, 30 Dec 2026 10:30:15 +0100
+From: kernel test robot <lkp@intel.com>
+To: Sasha Levin <sashal@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Linux Memory Management List <linux-mm@kvack.org>
+Subject: powerpc-linux-ld:
+ =?us-ascii?Q?drivers/gpu/drm/amd/display/modules/hdcp/hdcp1=5Fexecutio?=
+ =?us-ascii?Q?n.o:(.debug=5Faddr+0x278):?= undefined reference to
+ `__popcountdi2'
+Message-ID: <20261230102248.rjzkUJkt-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,29 +84,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MTK: N
+Content-Type: text/plain; charset=us-ascii
 
-On Tue, 2026-12-29 at 17:10 +0900, Keoseong Park wrote:
-> read_req_latency_avg_show() and write_req_latency_avg_show() divide
-> the
-> latency sum by hba->monitor.nr_req[], an unsigned long, using
-> div_u64(),
-> which takes a u32 divisor. On 64-bit systems the request count is
-> truncated to 32 bits, so the reported average is wrong once the count
-> reaches 2^32, and a division by zero occurs whenever its lower 32
-> bits
-> are zero (e.g. nr_req =3D=3D 2^32). The existing zero check tests the
-> full
-> 64-bit value and does not catch this.
->=20
-> Use div64_ul(), which takes an unsigned long divisor and is the same
-> as
-> div_u64() on 32-bit systems.
->=20
-> Fixes: 1d8613a23f3c ("scsi: ufs: core: Introduce HBA performance
-> monitor sysfs nodes")
-> Signed-off-by: Keoseong Park <keosung.park@samsung.com>
-> ---
+Hi Sasha,
 
-Reviewed-by: Peter Wang <peter.wang@mediatek.com>
+First bad commit (maybe != root cause):
 
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   f69035c81d74357401522b7e4275fa6d7f482a85
+commit: 6a058de2c2fb44cd8576e0bff01b4cb1f2812f85 kallsyms: embed source file:line info in kernel stack traces
+date:   3 weeks ago
+config: powerpc-randconfig-r2103-20261230 (https://download.01.org/0day-ci/archive/20261230/20261230102248.rjzkUJkt-lkp@intel.com/config)
+compiler: powerpc-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261230/20261230102248.rjzkUJkt-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 6a058de2c2fb ("kallsyms: embed source file:line info in kernel stack traces")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261230102248.rjzkUJkt-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+   powerpc-linux-ld: drivers/gpu/drm/amd/display/modules/hdcp/hdcp1_execution.o: in function `validate_bksv':
+   drivers/gpu/drm/amd/amdgpu/../display/modules/hdcp/hdcp1_execution.c:38:(.text+0xb30): undefined reference to `__popcountdi2'
+>> powerpc-linux-ld: drivers/gpu/drm/amd/display/modules/hdcp/hdcp1_execution.o:(.debug_addr+0x278): undefined reference to `__popcountdi2'
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
