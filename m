@@ -1,48 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=99.33.87.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798663373;
-	b=uuNVQn91XoXPX8VenbLT6V/U4dWhM/Z5XYE+KDy0tumNPExwNNTsUGR2RuT1D2HuvTF8
-	 VZUQXMZQCKkUzmKRe0kk6fKiCSKxt26b6VvKdXF2oWk+UAOd5uPq6lJiYRbJQR0CN16RZ
-	 te+vJHXUYrDNQb6lq8Gt8YAkUr5Cy/DXotTgu3nv+mdDXIVprHu0n4OgKLCb6tTE2XSkB
-	 jvHbLoQZlGauLZLNflgTr+QRq21OCYnHLUJOSj7eLP5OUz4HGHn8CyYWRaBvQP2zE4SBx
-	 fOwYLTcv0jGqNnv0QJFmxwKey+zAL42x6hbvVelFdHRfo6WxLTo9GdJBIzoCiOK7I+w==
+	t=1798663394;
+	b=ojJvIa0zPS7zkOMN5evu1ua9zVjIcRNZcFfsP7BwUERlcdBi5MUCsU9tiysLHLDeKX2c
+	 O0ZTLWB5Wo32J94qSKH4x7KlHoY08DU+zdrArULKto7gnLoBAI3KA6Er/Vztt4tKKXpZd
+	 hgMg5s6Tn6XbhEU/HLHACgX5STV5aBh1YO6rYcZ9ESal2R9/VMmiUpNq1naZbQC1uMNNM
+	 TskAX182oyk8coRnvu8VUIsq9qLUq/Bl078jATC6bWy/QAmLMCSAIvnpr0mFPxdMQ2XNn
+	 ZtrblIR8QrL/pBACbaLXCCC4qDaHDt/k4TLot74EQ8P11kV1BumAPdg9RLwxEPH4jNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798663373;
-	h=DMARC-Filter:Received:Date:From:X-X-Sender:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=oz3doTblEeoAKqUPSzqjSTG1x5PFrRFl509Lof+gUR4=;
-	b=MuK5iDxmleAkZst2Sq9WpbxwncmBlo3+EsgVcNxo2eWzIV84cCybvfdBSbcZVUL2ezEU
-	 FXWFkcjyRTCAIJhH+27Mua3/qciyWyWX47tmoKHliirHF/TwjQmGegenj49oIa2aL/jtd
-	 SnIlSICt6pvhQN+Xtod3c34fxTVt/omrzXuuxMfe+qRsOlUPBymS883ufNtC0UG5H7p/l
-	 TfHRS8CrC/+43wJIQC5S4LXglDSwkmwaMzp8hJsMhxCyFaB04qHYlF0Sjbnc2ktgJteoD
-	 4ecert6FDYJDMAIieCeVIWj/+07O4OAoo+GnzLASj+ENfKtCYg0XRCYfNaGV0GN4tbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798663394;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=zV6LwmCqK3VuRppmQR1NFFMSaz7ho4M5BDRa5qDKK58=;
+	b=nwMojJN4m7ji5V4UkEZPBGMkysbY4SFuzy653JdS+UddN1NUMMWLpv5rzMk8hvEpeR7x
+	 8kTOgaRq+LwuHBd/ABfe03aG0kgY/It+LVEepuI9IUrXjhO8ZwA9qgVolCk0qQGcXoOe7
+	 m+PSOomrG75wCwFu9xkPJ/hHj0USqS+0ieYX2wfBW9cJZ7GoZbF1/y2CaKoo4CMrEuTuI
+	 5hKdsqHYiEo86qYB0/qtd7eFdFIuIBcy2XFhZylruXPDAAy3X4EfkRLGkpc/25v4cNoxg
+	 +QlSE4bmDE80OOu+xMhE2Qt3J43LUvxuUuQXUXfFfyjcZTaSa/OPLQu7b5ia4AtJXug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=aaazen.com;
-	spf=pass smtp.mailfrom=aaazen.com;
-	arc=none smtp.remote-ip=99.33.87.210
-Received: from mail.aaazen.com (99-33-87-210.lightspeed.sntcca.sbcglobal.net [99.33.87.210])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bKnSuTNJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E66B8606A31F;
-	Wed, 30 Dec 2026 20:42:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E66B8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=aaazen.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aaazen.com
-Received: from localhost (localhost [127.0.0.1])
-	by thursday.test (OpenSMTPD) with ESMTP id 791417b5;
-	Wed, 30 Dec 2026 12:42:45 -0800 (PST)
-Date: Wed, 30 Dec 2026 12:42:45 -0800 (PST)
-From: Richard Narron <richard@aaazen.com>
-X-X-Sender: richard@thursday.test
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-cc: linux-kernel@vger.kernel.org, akpm@linux-foundation.org, 
-    torvalds@linux-foundation.org, stable@vger.kernel.org, lwn@lwn.net, 
-    jslaby@suse.cz
-Subject: Re: Linux 6.12.124
-In-Reply-To: <2026123052-passably-asleep-5e84@gregkh>
-Message-ID: <d256cd9-4e97-768c-34b-2d89f9c37964@aaazen.com>
-References: <2026123028-amusement-survey-0212@gregkh> <2026123052-passably-asleep-5e84@gregkh>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 764E8606A31F;
+	Wed, 30 Dec 2026 20:43:14 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bKnSuTNJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E60621F000DA;
+	Wed, 30 Dec 2026 20:43:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798663394;
+	bh=zV6LwmCqK3VuRppmQR1NFFMSaz7ho4M5BDRa5qDKK58=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bKnSuTNJQA4s00kdf4uP3TPIWnXnaj+4OnVtMe70FBxzJve7wl5FjZLTGjQ3JTTj9
+	 ng4+8C6GGECyQSRo3hehvD/7di96FE56J4fNiOKmgVamCVfuaCZUQ8FBa7VwIc2VF9
+	 id5Zh2YdFdzKkPCeYEJXGRjmc0l5QtqNqGVGsxpmH5NO8cZS0CoV7sn2svxb6V+v8h
+	 HILIc9d2F1w0jJBg5Rb4KVwXcL3pKJkJA9mXqTxSBAO/LQZcBDkuWLqBOTSVINPfg8
+	 Uet+k7JSTm0isdoVwNM6bu+ujJGWnWNPwbiuS790/lYUZ7UltDnfMXroSR4xNHay2W
+	 KNSY8EIglg++g==
+Date: Wed, 30 Dec 2026 12:43:12 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Chao Yu <chao@kernel.org>
+Cc: linux-fscrypt@vger.kernel.org, Jaegeuk Kim <jaegeuk@kernel.org>,
+	Xiubo Li <xiubo.li@clyso.com>, linux-ext4@vger.kernel.org,
+	linux-f2fs-devel@lists.sourceforge.net,
+	linux-mtd@lists.infradead.org, ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] fscrypt: don't report errors as policy violation
+ in permitted context check
+Message-ID: <20261230204312.GB2538@quark>
+References: <20261230084051.3372853-3-chao@kernel.org>
+ <20261230084051.3372853-4-chao@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,23 +61,16 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261230084051.3372853-4-chao@kernel.org>
 
-On Wed, 30 Dec 2026, Greg Kroah-Hartman wrote:
+On Wed, Dec 30, 2026 at 08:40:53AM +0000, Chao Yu wrote:
+> From: Chao Yu <chao@kernel.org>
 
-> On Wed, Dec 30, 2026 at 02:19:27PM +0100, Greg Kroah-Hartman wrote:
-> > I'm announcing the release of the 6.12.124 kernel.
-> >
-> > All users of the 6.12 kernel series must upgrade.
->
-> Just a short note to explain why there was a "no -rc announcement"
-> release for 6.1.y, 6.6.y, and 6.12.y....
->
+These two patches have no base-commit, and they don't apply to mainline
+or linux-next.  There's also no cover letter.  So while I'd like to
+apply these to fscrypt/for-current once they're ready, I can't really do
+anything with them yet.
 
-6.12.124 is as high as I can go on an x86 system and it works fine on my
-64-bit systems too.
-
-Tested on   AMD  amd64 12-core and 4-core                systems
-and    on Intel x86-64             4-core and x86 1-core systems
-
-Richard Narron
+- Eric
