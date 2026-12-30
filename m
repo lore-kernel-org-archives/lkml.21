@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798666037;
-	b=3nhjmxpbmQkiTeutBSacpHpmBfJz86euZsU2165uFFoXWi+QzocVuENABdapEnLzrS36
-	 3R9qEm8DMl+t/ccBPJ0vRQ8Ntx3ekGuFV9Q3uaCKFECEmzO/zEe7yHH4KILHge3oPIAr8
-	 zDgKpJ+V+7r4mnakAFWrqk72jDqN20XLy6yJtMDFPqk5W+VdG31i5FDlphOiXMoK5WMn/
-	 RokLppArrHPZH+2tRDjT6842EMpjAW7xI+ErgI8/bMko/U/wfbMC8NvFMPGOD4SKOwWu5
-	 Wx9Z+Jpr5XepdJXe9m/rRCV51w7FI0e+gvrscTYIoR9lMVApMweqZNFbILFWw+NxVdA==
+	t=1798666039;
+	b=GnanGLjwCQnJGoygNiFMAr6+pR3didEKsRM/PQulG6v35RnY5fQhSYPoDz61oMLXcWoE
+	 vC2ZvtyWM1lP/2UtkK/PcwUlu5S5foZEqeV7eJQR5RuoBjWogeZmlsREwvrqa3VPBVCa0
+	 WRdpALpgpAOw22b1wSL44SiiWSb5dM1xZC4wgQe3x5TI8is+OL8IgZSuEzhFpqsuDwgNn
+	 rxFWPh5LQtwbl9/3AFd0/Y1iL1+KgPq2q2Eq41UKVKoQSRFr5fE1loLat93XL8d5w1jyx
+	 hY98vJoN2UPLEWj+24s+d6GRwlJn5H/iP2ydzHj/NxHW83lVXmz9nDJCDl4nyqzY9og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798666037;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798666039;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=pBTPUfRf4Y0g6l/irPfy36aEmNGZMGQbaf8LqRstOE4=;
-	b=qfCaIdS/ZYP3XoabXD4AZi0UVcg2StsUyqVZGdRFl2QJV/2H7wYDWpBFQSIMWxVOgx4e
-	 F/vzA9Ss2B8NDbb2LuMmjppvh92OUxW0omDrxbx1ajUrAQ5B78s3fr5nwIbr7m28FAhZH
-	 lhDtcaTRFOr1XMUFcrQg2Y9NM4t37Mkm935VgTnj/Gkxp0mVwpDAP1fMQYNuw9O9o2fJW
-	 4JcnFng3l2HfvDfDArR/Y2GrdawJXV1tBD5Vy9XEh2AB2phjYNnmvBFXALtjbAXkKeOAf
-	 h+RkKGDJdAc34tlNJrf+jfn9Fzdhu7ZmV00Ky6qTx5YyPh/XcA89hTnD2t9L91sCjbw==
+	bh=8qvHyddqO/YoQxfdL9bwLVhLKxK7LFdvyZosT+77f1E=;
+	b=cl6rZ5zzmYfvofc0VmEi5jQVHQEQWoUDV+FJoNZ4iUZkQ6btOkHDT7BXm2FTnf35Gq2e
+	 ozgAHibmlPIbnRklVaHJ5awwe/NWJJ3d4+H+aBBmmgyHOEG150izN3CqVP4BGaoglU6sH
+	 uBGpS+dP0rcDkNvFofmHXJ/4LhyhqilaHqPomM9PdMzeTruS0FSkyZDxGrBdAUjubwTlc
+	 3BouVrFWWyi0C8dFv4+qPsD4SnYULL9xx9Q9donJQlPPsJgwU9Rdiq2h3VBx1m2TBrtSe
+	 geiADktNOaU2KgHk+3eXQkvGOOfZQQ6Aa6Bv1FVTafjaV3MaODMG26TFb4Jf3RIuuXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bd676l7Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aSX1LtZJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 749E360A2622
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 21:27:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD2A9606A6BF
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 21:27:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bd676l7Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B04131F000DC;
-	Wed, 30 Dec 2026 21:27:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aSX1LtZJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA2981F000DA;
+	Wed, 30 Dec 2026 21:27:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798666037;
-	bh=pBTPUfRf4Y0g6l/irPfy36aEmNGZMGQbaf8LqRstOE4=;
+	s=k20260515; t=1798666039;
+	bh=8qvHyddqO/YoQxfdL9bwLVhLKxK7LFdvyZosT+77f1E=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Bd676l7ZOC/tMXFi40jb1YcRpiXX1aRxgmlN87zCyIdS8/3BmA6rwfBfAgEFBckSZ
-	 3YsVJKs1RHxq5qaYc2aLyuV8dfbnPhJLa6R8Z61TsHWDuulcn3HglFtvB0KT8DMHwh
-	 jMnjYtuvDLxU0dHPwFNubmGosgz2qs+YHHUd5Z+jGWnnQGJ/M1iQdp0HvzUurf0hUU
-	 QPD5jjpFOvhHtDM9X/YT4g4WwbwEVVzwOjK8orTHzPiMedyna2WOpQ4s/iSkQzzZ64
-	 eJY8FSe+gNuBCbNCFMWnMF2Y6t3+DdWTTlPSH7h+clcasKIiOug54nLdEBkSy2Z+M1
-	 o5/0fG2xxGB8Q==
+	b=aSX1LtZJKzCRRQVXYZfQaXJTNoTh6m41zhj6D9mNtih7KL1STfo2fVX74dvWV4Ps9
+	 oRbr2R4rZV+YpeQ6Hkz8aHdi5KQtYXRKrC/haamNRDNs1euR9qn3+cRSlxvIU7y/4M
+	 Xq2vcjqjILEhODdwIr1QYy/Kf9wvCzse9N6lz9ic7tWJgyamajQ/ARnn9s0wsOPO9G
+	 w+00wmHJfAEvKl/AyWijfaJOAcYIFEKynj2leSiAAV95FOVrSnHbKDLJ/sUpn0S4PT
+	 rk49Ki9gTsT3xCLbPdPfs3JGqrmLPLbYgLCl3nSAY7lDm/lwPVw0xC3QJt+FSKpGHj
+	 UK059iMHMjw2g==
 From: "Rob Herring (Arm)" <robh@kernel.org>
-Date: Wed, 30 Dec 2026 15:26:29 -0600
-Subject: [PATCH v6 18/20] accel: ethosu: Support IFM upscaling
+Date: Wed, 30 Dec 2026 15:26:30 -0600
+Subject: [PATCH v6 19/20] accel: ethosu: Reject IFM broadcast on U65
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-ethosu-fixes-v6-18-3251e7b58fc2@kernel.org>
+Message-Id: <20261230-ethosu-fixes-v6-19-3251e7b58fc2@kernel.org>
 References: <20261230-ethosu-fixes-v6-0-3251e7b58fc2@kernel.org>
 In-Reply-To: <20261230-ethosu-fixes-v6-0-3251e7b58fc2@kernel.org>
 To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>, 
@@ -62,176 +62,37 @@ To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>,
 Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.17-dev
 
-Track the IFM upscaling mode while validating command streams and
-adjust feature-map bounds for its 2x resampling modes.
+IFM broadcasting is only supported by U85. Recording IFM_BROADCAST on
+U65 lets a command stream reduce the dimensions used for IFM bounds
+validation, or skip IFM validation entirely with scalar broadcasting.
+The hardware does not implement that broadcast configuration.
 
-Resize and elementwise operations require IFM upscaling mode to be
-none. For operations that support upscaling, validate unit kernel
-strides and non-chained storage when the operation reads IFM.
+Reject NPU_SET_IFM_BROADCAST on U65 rather than using an unsupported
+register command to determine the memory accessed by an operation.
 
-Also enforce the pooling-mode restrictions: max/min cannot insert zeros,
-and reduce_sum and argmax do not support IFM upscaling. The coordinate
-reduction used for bounds checking must not be applied to these
-undefined hardware configurations.
-
+Fixes: 5a5e9c0228e6 ("accel: Add Arm Ethos-U NPU driver")
+Closes: https://sashiko.dev/#/bug/linux-c74c700c-c823-4b8d-8c90-14842935cdf0
 Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
 ---
-v6:
- - Require IFM upscaling mode to be none for elementwise operations
-   on U65 and U85, including operations that skip the IFM read.
-
 v5:
- - Reject various invalid modes
- - IFM upscaling is not U85 specific, but supported on U65 too
-
-v4:
- - New patch
+ - New patch.
 ---
- drivers/accel/ethosu/ethosu_device.h |  7 ++++++
- drivers/accel/ethosu/ethosu_gem.c    | 49 ++++++++++++++++++++++++++++++++++++
- 2 files changed, 56 insertions(+)
+ drivers/accel/ethosu/ethosu_gem.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/accel/ethosu/ethosu_device.h b/drivers/accel/ethosu/ethosu_device.h
-index f8066a9cf610..40b7f28ae61d 100644
---- a/drivers/accel/ethosu/ethosu_device.h
-+++ b/drivers/accel/ethosu/ethosu_device.h
-@@ -93,6 +93,12 @@ struct gen_pool;
- 
- #define NPU_CMD_CTRL_CMD1		BIT(14)
- 
-+enum ethosu_ifm_upscale_mode {
-+	NPU_IFM_UPSCALE_NONE,
-+	NPU_IFM_UPSCALE_NEAREST,
-+	NPU_IFM_UPSCALE_ZEROS,
-+};
-+
- enum ethosu_cmds {
- 	NPU_OP_STOP = 0x0,
- 	NPU_OP_CONV = 0x2,
-@@ -109,6 +115,7 @@ enum ethosu_cmds {
- 	NPU_SET_IFM_PAD_BOTTOM = 0x103,
- 	NPU_SET_IFM_DEPTH_M1 = 0x104,
- 	NPU_SET_IFM_PRECISION = 0x105,
-+	NPU_SET_IFM_UPSCALE = 0x107,
- 	NPU_SET_IFM_BROADCAST = 0x108,
- 	NPU_SET_IFM_WIDTH0_M1 = 0x10a,
- 	NPU_SET_IFM_HEIGHT0_M1 = 0x10b,
 diff --git a/drivers/accel/ethosu/ethosu_gem.c b/drivers/accel/ethosu/ethosu_gem.c
-index 720517aade32..a09480214b7b 100644
+index a09480214b7b..955299d27270 100644
 --- a/drivers/accel/ethosu/ethosu_gem.c
 +++ b/drivers/accel/ethosu/ethosu_gem.c
-@@ -167,6 +167,7 @@ struct cmd_state {
- 	u8 acc_input_precision;
- 	bool fast_weights;
- 	u8 parallel_mode;
-+	u8 ifm_upscale;
- 	struct dma_state dma;
- 	struct buffer scale[2];
- 	struct buffer weight[4];
-@@ -401,6 +402,11 @@ static int feat_matrix_validate(struct ethosu_device *edev,
- 		if (!cmd_state_reg_is_set(st, NPU_SET_IFM_REGION) ||
- 		    !cmd_state_reg_is_set(st, NPU_SET_IFM_PRECISION))
- 			return -EINVAL;
-+		if (st->ifm_upscale &&
-+		    (!cmd_state_reg_is_set(st, NPU_SET_KERNEL_STRIDE) ||
-+		     feat_matrix_chained(edev, fm) ||
-+		     (st->ifm.stride_kernel & (BIT(0) | BIT(1) | BIT(6) | BIT(9)))))
-+			return -EINVAL;
- 		if (feat_matrix_chained(edev, fm))
- 			return 0;
- 		if (!cmd_state_reg_is_set(st, NPU_SET_IFM_WIDTH0_M1) ||
-@@ -744,6 +750,11 @@ static int calc_sizes_resize(struct drm_device *ddev,
- 	u64 len;
- 	int ret;
- 
-+	if (st->ifm_upscale != NPU_IFM_UPSCALE_NONE ||
-+	    feat_matrix_chained(edev, &st->ofm) ||
-+	    FIELD_GET(NPU_OFM_TRANSPOSE_MASK, st->ofm.precision))
-+		return -EINVAL;
-+
- 	if (!cmd_state_reg_is_set(st, NPU_SET_OFM_DEPTH_M1) ||
- 	    !cmd_state_reg_is_set(st, NPU_SET_KERNEL_WIDTH_M1) ||
- 	    !cmd_state_reg_is_set(st, NPU_SET_KERNEL_HEIGHT_M1) ||
-@@ -812,6 +823,19 @@ static int weight_streams(struct ethosu_device *edev, struct cmd_state *st,
- 	return 0;
- }
- 
-+static u32 ifm_upscale_coord(u32 coord, u8 mode)
-+{
-+	switch (mode) {
-+	case NPU_IFM_UPSCALE_NONE:
-+		return coord;
-+	case NPU_IFM_UPSCALE_NEAREST:
-+	case NPU_IFM_UPSCALE_ZEROS:
-+		return coord / 2;
-+	}
-+
-+	return 0;
-+}
-+
- static int buffer_size(struct ethosu_validated_cmdstream_info *info,
- 		       struct cmd_state *st, struct buffer *buf, s8 region,
- 		       u16 region_cmd, u16 base_cmd, u16 length_cmd, bool inactive)
-@@ -879,6 +903,8 @@ static int calc_sizes(struct drm_device *ddev,
- 
- 		if (ifm_height < 0 || ifm_width < 0)
- 			return -EINVAL;
-+		ifm_height = ifm_upscale_coord(ifm_height, st->ifm_upscale);
-+		ifm_width = ifm_upscale_coord(ifm_width, st->ifm_upscale);
- 
- 		ret = feat_matrix_size(edev, info, st, &st->ifm, FEAT_MATRIX_IFM,
- 			       ifm_width, ifm_height, ifm_depth, false,
-@@ -980,6 +1006,8 @@ static int calc_sizes_elemwise(struct drm_device *ddev,
- 		height = st->ifm.broadcast & 0x1 ? 0 : st->ofm.height[2];
- 		width = st->ifm.broadcast & 0x2 ? 0 : st->ofm.width;
- 		depth = st->ifm.broadcast & 0x4 ? 0 : st->ofm.depth;
-+		height = ifm_upscale_coord(height, st->ifm_upscale);
-+		width = ifm_upscale_coord(width, st->ifm_upscale);
- 
- 		ret = feat_matrix_size(edev, info, st, &st->ifm, FEAT_MATRIX_IFM,
- 				       width, height, depth, false, &len);
-@@ -1110,6 +1138,19 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
- 		case NPU_OP_POOL:
- 			if (param > (ethosu_is_u65(edev) ? 2 : 7))
- 				return -EINVAL;
-+			if (st.ifm_upscale) {
-+				switch (param) {
-+				case 0: /* max */
-+				case 5: /* min */
-+					if (st.ifm_upscale == NPU_IFM_UPSCALE_ZEROS)
-+						return -EINVAL;
-+					break;
-+				case 2: /* reduce_sum */
-+				case 6: /* argmax_x */
-+				case 7: /* argmax_y */
-+					return -EINVAL;
-+				}
-+			}
- 			use_ifm = param != 0x4;  // pooling mode
- 			if (!cmd_state_reg_is_set(&st, NPU_SET_OFM_PRECISION))
- 				return -EINVAL;
-@@ -1120,6 +1161,9 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
- 				return ret;
+@@ -1266,6 +1266,8 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
+ 			st.ifm_upscale = param;
  			break;
- 		case NPU_OP_ELEMENTWISE:
-+			if (st.ifm_upscale != NPU_IFM_UPSCALE_NONE)
-+				return -EINVAL;
-+
- 			switch (param) {
- 			case 0 ... 9:
- 				break;
-@@ -1216,6 +1260,11 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
- 				return -EINVAL;
- 			st.ifm.precision = param;
- 			break;
-+		case NPU_SET_IFM_UPSCALE:
-+			if (param > NPU_IFM_UPSCALE_ZEROS)
-+				return -EINVAL;
-+			st.ifm_upscale = param;
-+			break;
  		case NPU_SET_IFM_BROADCAST:
++			if (ethosu_is_u65(edev))
++				return -EINVAL;
  			st.ifm.broadcast = param;
  			break;
+ 		case NPU_SET_IFM_REGION:
 
 -- 
 2.53.0
