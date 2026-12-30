@@ -1,101 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798648041;
-	b=OjWL7y9iFwGWwdUU15I4NvPbHsOmFCZqoOG4onmTqPmxGWWPZR9TEfqEWYlBldUSO2BJ
-	 P0TwiE/yDfi3JLaxOzQkdh215QKmzlgE1soh+dBAUlm0k/1JbuRnSewGOyjcVPywgrbE1
-	 0gzIfmSZT3GIQkwFhCQTPTzLBKtvlcIK4kdvn5gQH05FNJW/6+BqCU9KLA1wtm5p+RzLU
-	 VP4cT3TQKP13J3sbDkvLStXeS4xrudB9C3msx6sD+DBRoynIM6h/9OicFPyBPJ/OkiECi
-	 nf81d3B0OkJUKUfRgRPk+UtzI7d21VHz/cVsMJ96cHHEuA1yp1wyGCVcqjkeKieLRBg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798648041;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=K74/Pntmduho8JZH4WUW2QlZYEnj3Nn+GWuBiuySo1o=;
-	b=HwOxungwjAm3bndrxz9il3I0hb9vOE+a3DroothgUgYm0R7xrIic4kM3WKwZbCqgknPv
-	 D55W2sUXE7VlEmMCT8TYeGcKgB5YZ9WCC277WCBvgHfMIqIi1zz4SXJ+LgnDiIwjCUwat
-	 G4zWGFWPiB/rSJhpQ36xHbY5FQoR4uoNTYs2GDvRkOhtSitKY6dC2C0a86GqzTXRNk46h
-	 leslyX193BGWvirRfoGrHIA5WXpBZ6mCTpg1vO4h5U/IZvi31ZdiM1Sb6j33z5wpjq7hE
-	 rPsM8fcQ+fCANx/FjX7GzqnK9kmYCV+v7DzuPUUERm/ro6yezZEH652gDPkhr+TBW9g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=paul-moore.com;
-	spf=pass smtp.mailfrom=paul-moore.com;
-	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=EuRGfOSe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.179
-Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798648262;
+	b=SZE+oUkhr8UatAF8Z9/OipuAqgPwv5Zt+7nbat+lh3QvG6Y7GQANBf3iHFJ5+5QZcWCc
+	 n+J15i71mcuE64YbmgcscoPyDBHfY9ExuQ7m8nidbN4zDwV1ECOTBGrlNhuFafkkOeoMc
+	 zQTdiEco4BEdB+d5T3fhF9/2QrO/n2z5NtvwaKK1eeaBbvMav25hI44MyckXxn58eVCIk
+	 d4GBjVDAXzfFyzTs8vQ8qhIeQ2gFUfvg20BaZNifhBNEjOmgikwsUsrmCTb7Ha0aHgg8K
+	 xPXxxlwk5INA4RcpX2SOXIh27RVFJeJyi/UuxvJn/6kZsERMGW3ZuvscuNNM62GQ2Ww==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798648262;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:Cc:
+	 Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=NDw1e6jmXZRiMHraCxFG31gxzVf9HJ1BBrCPKC85GWo=;
+	b=EGNLtlgLg1ikzmr12IzQEREMacvD57lxe+VmIcai/jIOzAF2V5NlZRBHgm+B8A82yUaZ
+	 77hcu6iJ8Z/UsIHQLmE3dGVBKxIiNqa73WVTNvB2ugRmhvMigNn2Rx/vNXYztyCgCQ/AS
+	 Tl38ZRZdU+0fYCHKsVHQiatZ5MVRoYGR2cwUJeYc0ab56oz9XYQWZ8AMy/CGAsGvFAaQu
+	 kr0nOXWvpsvkoXKrUjK52H+h024eTyknglzMLIi1609qIoHS0IjMWVNyXgJj75XzPyyO6
+	 V7lz4YRFVc7ncTcWwc88f8bNc8OQBC2V1No2V2XskQnL97M59viNUJgqaUhAqbiolyA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mqIx3EE1;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F1E9606A683
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:27:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F1E9606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F084606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:31:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F084606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=EuRGfOSe
-Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ce1b6a65227so3003468a12.1
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:27:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798648040; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ABoKx3QKrf7YFUfoykQQegvzQBYuP5f2yAiqAB4N9Q8H2PIp0IJDvcbqAz4gYYq8YB
-         RVw070zLqMbc30y0Dj4Hq5g3kTIBrglYHO+BZ2jvzJ+vS0noHUHehQQGWblQhLqDa7Be
-         WMGe0EpCAnMZ6DD9w3u/qHCNc/It54T8vSRWzPt00wDargiZKgoWDrPp28z2vKWO+FyG
-         7Fus/P8aPpR8DHbfN8Sr2FRK6CZWrH5rr+GbwT0GDqwvm/Ptterp6uLMPD6FyH9AkhEx
-         iH5aOn4RFF1HU+G3pFhqoBCre+O44pGWtx9G3Zi0caVuOGRRYu/MMLW2iXy+adrrm7rX
-         /0cw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=K74/Pntmduho8JZH4WUW2QlZYEnj3Nn+GWuBiuySo1o=;
-        fh=Lz4GdeerR48eGCxnCaGpgtLXkJZ+I2iNNZXADv01Hhc=;
-        b=TFyu0rJfL/iE5Ad79YNc5WTHyFR/JOHQl4pyidzaGBksgWM8JlGCtvMj8PQhvpCcpD
-         nFSlp6pPzzr19VRKwxUeyVhv45oyR/NlwPtObwtIIW4jNqLH+j9M3+Hsvsuk8L9KvyB+
-         PLYFwoJ8c+ZFWeyKwPPNUVb76FM7R7Gv0GB14Q+8a7NDOX/DzP/gJuZbpT/Kzggnahke
-         rn85rmjN0ybxOovQ6B0SN/A5wO4x3bGScneCOoliG4R/TEmAngfu0h+GIbuoH4dNO8eC
-         1Y+iUzjJcggrMWiVDDS/SfzC51VdhJhL3oCoI4A5xZniLF3QrqGD+2/FaF1z4kf/491g
-         5UKA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mqIx3EE1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=paul-moore.com; s=google; t=1798648039; x=1799252839; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=K74/Pntmduho8JZH4WUW2QlZYEnj3Nn+GWuBiuySo1o=;
-        b=EuRGfOSe1K0NwxSqUhop33LOLhmhT+RMUX7AkQc6+HZe94My+01s6NHFOWsJqnKoy7
-         yOkbUiLpAWL6pEGbRKU2L7skDiTgBX2Mghxs2Uq8YFqk+859aZlxENQtzDz5CavXV0X8
-         q9XU58J491JSfLhsc7B+DNi1Xb5pNsQGpvWBKl9DtnJECb5VpccJ4OchZQXtlRwkryzw
-         qIrfJatuHO6JaPUksQ+HksZHZpikstZb7xfYTVMYJVOUrXFVZij98kwD6LpedCd9zAKv
-         vIDVdxTsvPA02JzWvBLZWFEr0pfscHZNiGi9Vvtt+CzyG8GN8JhGDGdY4EUQazk8nkbB
-         EnbQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798648040; x=1799252840;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=K74/Pntmduho8JZH4WUW2QlZYEnj3Nn+GWuBiuySo1o=;
-        b=mZ9u0m0aEgiNnVFIlFFGcM/hliyfMCGv2Ww1u83MUhWno0mzJx4MW3yQ2DZHoXowc8
-         1p+9hEsf9TRhBxk20Hfn4vn1e0M/vS8XnW2DDIjENMSIOs8s+pfYOx632fTvqvUnhuGS
-         JtAkQw3PIfNpzAcsEbG5oq/IyuQr/v0mrbE/1Or1xQEMqfWTdG97PTZt0j8gNLU9aO/b
-         eDh0hUpojXZ9WXghvhicaendfXgpmX3I+oEn1KD2AMmx7euxZwp8BF9aycJuETEFIMkc
-         d50l1N2oaoXOOHpK8KW5WnmjYGHM2zem38Ag+KFTL+LOD5/bVYGZM4M3NasuN6Tex+V0
-         fEvQ==
-X-Forwarded-Encrypted: i=1; AL+hErECHoylPSIax/FNytPLHPSgza1KSPefJbbKnXs6poUGVBggcNVJXF504TTKyLQwyEj7BDyUP9QNlNp7phc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGLEEnBphzJPZOEmCw6WkoVVJ/h4ybJLi7lTfM8WWKAW0oZGNWv
-	Zm+2PSzg17cJPdf/55PaJ7Dw9aHm/rfV00T9gcvn/mFGwzVfRbzpUIYpTqa5zYSFz6YkbIpxnqR
-	b1fjeRpCPq17hVGgNMWbzk9JxFZKa4wLIZc6NYois
-X-Gm-Gg: AZFdTZc0aN00uD3RoSPPWOleTdzcc8Yebc+4cXbULJOwvkSYhZ7TU6QYM6HC4ZZ3VqI
-	ZyiV8Kx6ZihmAnHmOVvWGqpZ7996z0Ayly69m0a7ucnZCuR05ljpEQgNxokLQ7n+uHk3XaCdUtD
-	kLjGSDOlzg179hsqaPCx0XZfaRYzN8ncKmHSIEf/F8/foxhbKZKu4HnxdCRkifyB9homubVX2Tj
-	YQHPRSifZ7Znnsv1+eU5gv6mcl2AvHE5fMrDiSrX4mOsQlqfepIbEMzkhCfDhSw5w4rAsfZCN3R
-	0mLNxrAOtPrTxERqMzfBnYZxmiiVXk0dWGzuzmSgiUKJb6EB3D+1b4eirgLU8X/WAqcz/v1QTyM
-	lWH6OcUY8iwTj0DVLluVRWjSBufvbn5B867uQ/dyGjEZXmnz75/oI1NXSZFFQ4Kd9MuKCoSu1xN
-	KZfhC7f1TWFyAx6NfxMAyBYYYDHPi5L096gw+Q2fMU9wpuNnm9zQ==
-X-Received: by 2002:a17:90b:5606:b0:3bc:1581:1bb5 with SMTP id
- 98e67ed59e1d1-3bc15811df6mr15802720a91.65.1798648039383; Wed, 30 Dec 2026
- 08:27:19 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798648262; x=1830184262;
+  h=date:from:cc:subject:message-id:mime-version;
+  bh=NDw1e6jmXZRiMHraCxFG31gxzVf9HJ1BBrCPKC85GWo=;
+  b=mqIx3EE1jLVhbi0zM6fSWIkmNuEo0nENuR59Sk5IBV6nEl018AKh12/+
+   +l+VOQnIwB/FfVCCFO3MXsBmM6zSbAT97O9x9E9A3nsJleplTB56HIUzY
+   0WGYjeIhZ8GMN/Obx+ROK1A5z9Mw0UIDqXg/HMsDM0QU15JiGpZV7SBSM
+   Bkf8MD9BU8IbwjMGAvNMrTK1rPv1T6/I9C4Vpfwf1Qd+1BSdDYH8tBQQO
+   2eLBCKR5gPkSEkTR/2/Wp5/mTAGpoTrvSTPLun9+ff8pJDbgXCD5LD3a/
+   rZs8gFY85rJ5DRK/cesQTE2keUa5FxNWLfJdFdFyYywc7yek4cCi8+6QE
+   w==;
+X-CSE-ConnectionGUID: F+b7SftuR5OHWFbMTJ3isg==
+X-CSE-MsgGUID: YrUN4b/aT/ex5hQvEP5QWA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7487954"
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="7487954"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 08:31:01 -0800
+X-CSE-ConnectionGUID: jUlqfaeqQsSEQNxPl3wzyA==
+X-CSE-MsgGUID: //LB9IF2TaW/PXNyFtu7Wg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="21418760"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa010.fm.intel.com with ESMTP; 30 Dec 2026 08:31:00 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xiwZk-000000004fp-3KV2;
+	Wed, 30 Dec 2026 16:30:56 +0000
+Date: Wed, 30 Dec 2026 17:30:40 +0100
+From: kernel test robot <lkp@intel.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ "Piotr =?utf-8?Q?Pi=C3=B3rkowski"?= <piotr.piorkowski@intel.com>
+Subject: drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2202:1-20:
+ pf_bulk_set_exec_quantum() asserts xe_gt_sriov_pf_master_mutex(gt) is held
+ but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+ __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+Message-ID: <20261230172414.COBr3sfH-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,129 +82,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261230130025.11225-1-danishkhateeb03@gmail.com>
-In-Reply-To: <20261230130025.11225-1-danishkhateeb03@gmail.com>
-From: Paul Moore <paul@paul-moore.com>
-Date: Wed, 30 Dec 2026 11:27:06 -0500
-X-Gm-Features: Aa3M54rzIp6knKYFRN3y5fIydQ_hh8005yCnkUNj0QzduPqTVJbu-L_UGqxA5-8
-Message-ID: <CAHC9VhRq0Q3xXzY0ov+d4tZf=PBkR25rGPNJMF=DzraPWec0Ow@mail.gmail.com>
-Subject: Re: [PATCH v2 1/2] selinux: don't check setfcap when creating a
- nested user namespace
-To: Danish Khateeb <danishkhateeb03@gmail.com>
-Cc: Stephen Smalley <stephen.smalley.work@gmail.com>, 
-	John Johansen <john.johansen@canonical.com>, Georgia Garcia <georgia.garcia@canonical.com>, 
-	=?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
-	=?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	Christian Brauner <brauner@kernel.org>, Serge Hallyn <serge@hallyn.com>, 
-	Bradley Morgan <bradley.morgan@linux.dev>, "Dr. David Alan Gilbert" <linux@treblig.org>, 
-	Adam Williamson <adamwill@fedoraproject.org>, selinux@vger.kernel.org, 
-	apparmor@lists.ubuntu.com, linux-security-module@vger.kernel.org, 
-	regressions@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
 
-On Wed, Dec 30, 2026 at 8:00=E2=80=AFAM Danish Khateeb
-<danishkhateeb03@gmail.com> wrote:
->
-> Since commit 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP
-> snapshot for mapping uid 0"), creating a user namespace asks the LSMs for
-> CAP_SETFCAP, and if they deny it, the namespace can't map uid 0.
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   f69035c81d74357401522b7e4275fa6d7f482a85
+commit: 4f91e3a5b79f3962acff8038dfb89394496faa7d drm/xe/pf: Extract helpers for bulk EQ/PT provisioning
+date:   9 months ago
+config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/archive/20261230/20261230172414.COBr3sfH-lkp@intel.com/config)
+compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
 
-Looking at this quickly I don't really like the special casing with
-CAP_OPT_USERNS_CREATE in the SELinux code.  (Re)reading commit
-2397c70f7645 and the motivation in the description, I think the best
-option now is to revert 2397c70f7645 and find a different way to
-handle this.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 4f91e3a5b79f ("drm/xe/pf: Extract helpers for bulk EQ/PT provisioning")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261230172414.COBr3sfH-lkp@intel.com/
 
-> Existing policies never had to allow that.  In Fedora, xdm_t can create
-> user namespaces and has cap_userns { sys_admin }, but not setfcap, so
-> bubblewrap fails there:
->
->   bwrap: setting up uid map: Operation not permitted
->
-> "bwrap --dev" maps the user to uid 0 in one namespace, and then maps that
-> uid 0 back to the user in a second one.  It has all capabilities in the
-> first one, so this used to work.  GTK loads images in such a sandbox, so
-> lightdm-gtk-greeter aborts and there is no login screen.  The check isn't
-> audited, so nothing is logged either.
->
-> Only skip it if the parent isn't the initial user namespace, so that root
-> without setfcap still can't map uid 0.
->
-> Fixes: 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP snapshot for =
-mapping uid 0")
-> Reported-by: "Dr. David Alan Gilbert" <linux@treblig.org>
-> Closes: https://lore.kernel.org/all/ayr3aPtaYJyujvp4@gallifrey/
-> Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
-> ---
->
-> Notes:
->     v2:
->     - Only skip the check if the parent isn't init_user_ns. With v1, root=
- in a
->       domain without setfcap could map uid 0 again, like before 2397c70f7=
-645.
->       Found by Sashiko.
->     - I didn't add the Reviewed-by tags for v1, because the check has cha=
-nged.
->
->     v1: https://lore.kernel.org/all/20261225024254.88465-1-danishkhateeb0=
-3@gmail.com/
->
->     Serge: I kept CAP_OPT_USERNS_CREATE, because SELinux needs it to tell=
- this
->     check from a normal CAP_SETFCAP one. If you'd rather do it another wa=
-y, I
->     can change it.
->
->     Reverting 2397c70f7645 would fix this too, but then a task that Landl=
-ock
->     denies CAP_SETFCAP (new in 7.5) could still map uid 0. With this seri=
-es
->     that is still refused.
->
->     2397c70f7645 is marked for stable. If it gets backported, it needs th=
-is
->     series and 8db7265b44a2, which adds CAP_OPT_USERNS_CREATE.
->
->     Tested in a VM with Fedora 45 (selinux-policy 45.23-1, enforcing) and
->     a79543c10b20, with KASAN and lockdep:
->
->                                       before    v1      v2
->       lightdm login screen            missing   shown   shown
->       in xdm_t, as user lightdm:
->         bwrap --unshare-all --dev     EPERM     ok      ok
->         unshare -r unshare -r         EPERM     ok      ok
->       in xdm_t, as root:
->         unshare -r                    EPERM     ok      EPERM
->
->     The namespaces setfcap_test selftest passes, and the results of Landl=
-ock's
->     cap_test are the same before and after.
->
->     An LLM was used to help with this patch.
->
->  security/selinux/hooks.c | 4 ++++
->  1 file changed, 4 insertions(+)
->
-> diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
-> index 54bec0ff7680..1b105d705fbc 100644
-> --- a/security/selinux/hooks.c
-> +++ b/security/selinux/hooks.c
-> @@ -2261,6 +2261,10 @@ static int selinux_capset(struct cred *new, const =
-struct cred *old,
->  static int selinux_capable(const struct cred *cred, struct user_namespac=
-e *ns,
->                            int cap, unsigned int opts)
->  {
-> +       /* Policies that allow creating user namespaces may lack setfcap.=
- */
-> +       if ((opts & CAP_OPT_USERNS_CREATE) && ns !=3D &init_user_ns)
-> +               return 0;
-> +
->         return cred_has_capability(cred, cap, opts, ns =3D=3D &init_user_=
-ns);
->  }
+cocci warnings: (new ones prefixed by >>)
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:254:1-20: pf_pick_vf_config() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:427:1-20: pf_push_vf_cfg() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:462:1-20: pf_get_spare_ggtt() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:474:1-20: pf_set_spare_ggtt() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:862:1-20: pf_get_spare_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:873:1-20: pf_set_spare_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:905:1-20: pf_release_config_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1210:1-20: pf_get_spare_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1221:1-20: pf_set_spare_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1252:1-20: pf_release_config_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1481:1-20: pf_get_spare_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1492:1-20: pf_set_spare_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1623:1-20: pf_release_vf_config_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1766:1-20: xe_gt_sriov_pf_config_bulk_set_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1816:1-20: xe_gt_sriov_pf_config_get_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1835:1-20: xe_gt_sriov_pf_config_set_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2136:1-20: xe_gt_sriov_pf_config_set_exec_quantum_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2175:1-20: xe_gt_sriov_pf_config_get_exec_quantum_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+>> drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2202:1-20: pf_bulk_set_exec_quantum() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2369:1-20: xe_gt_sriov_pf_config_set_preempt_timeout_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2407:1-20: xe_gt_sriov_pf_config_get_preempt_timeout_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+>> drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2434:1-20: pf_bulk_set_preempt_timeout() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2634:1-20: xe_gt_sriov_pf_config_force_sched_priority_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2650:1-20: pf_reset_config_sched() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2744:1-20: pf_reset_config_thresholds() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
 
---=20
-paul-moore.com
+vim +2202 drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
+
+ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  2195  
+4f91e3a5b79f396 Michal Wajdeczko 2026-04-02  2196  static int pf_bulk_set_exec_quantum(struct xe_gt *gt, u32 exec_quantum,
+4f91e3a5b79f396 Michal Wajdeczko 2026-04-02  2197  				    unsigned int first_vf, unsigned int num_vfs)
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2198  {
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2199  	unsigned int n;
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2200  	int err = 0;
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2201  
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30 @2202  	lockdep_assert_held(xe_gt_sriov_pf_master_mutex(gt));
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2203  
+4f91e3a5b79f396 Michal Wajdeczko 2026-04-02  2204  	for (n = first_vf; n < first_vf + num_vfs; n++) {
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2205  		err = pf_provision_exec_quantum(gt, VFID(n), exec_quantum);
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2206  		if (err)
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2207  			break;
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2208  	}
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2209  
+4f91e3a5b79f396 Michal Wajdeczko 2026-04-02  2210  	return pf_config_bulk_set_u32_done(gt, first_vf, num_vfs, exec_quantum,
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2211  					   pf_get_exec_quantum, "execution quantum",
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2212  					   exec_quantum_unit, n, err);
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2213  }
+4610da71fc3e3f3 Michal Wajdeczko 2025-10-30  2214  
+
+:::::: The code at line 2202 was first introduced by commit
+:::::: 4610da71fc3e3f3726dc19c9acaa054b003113d6 drm/xe/pf: Add functions to bulk configure EQ/PT on GT
+
+:::::: TO: Michal Wajdeczko <michal.wajdeczko@intel.com>
+:::::: CC: Michal Wajdeczko <michal.wajdeczko@intel.com>
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
