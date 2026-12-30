@@ -1,96 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=87.98.162.229
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798637864;
-	b=BbX4t0EpGKvOarclaxgjGTAcCqFpXqrvFZjyroQlvxsYFjR+enpNP1/18dW5jxMjVcAE
-	 dCW9qXCqaYRuMMDG8Ka2Ui3462bAjKXBIkFuT+IVhOrPJfshPAaPy0aRuwAxr/Fvj/Lj1
-	 S6XAtExDB8sBmroXvFzwOnYYlv1RROgqk6xm1bQYY+Uj0c8ITpJMDpthvitGPBzM/EJQS
-	 if8lREED7MrW/snyY0YXkUlkVxvBLDJ2r2GET/uFEEng3eM13nrPuPgSp2+NA5P6/I+wO
-	 fQFtiEXQLKXoW3c7QH1/Of+tMh5pyWs9TN0lduUuquTC6X+aLkdKdZ4w86m/EOG3Row==
+	t=1798637919;
+	b=kVHALhSAcT5Y+zmdNXkljcopwEXE42RuOyORe/zH3qpxENgggru8J/xf42yAzvGl27L4
+	 bgkfPNBl6o9Fj/LTYUreQH1mlINh6tGJY3Zfbpy8AQeZY1UHF9w6mbEuM+meAox5qHaNA
+	 j74FRna7gP2pzcAmQEk91JBSnjorBTFYgkUHRb901AXx7AfrwfcyvDOwPlDsu2OTKA63d
+	 3pEDcMdnICi2igg/zhi6zbEMftxJo4d1n+V79ALgsmfuKtfqKiLrHNcZP1+xzdoZo1TwN
+	 lZt/56YAE4DGaaQXFpwZ+0uPSOB9Z7x9lo9A41rWnD8VbMUueyuETVsAW4D2Njmoq3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798637864;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=x72gdE1Xj+O4H4CE9t/4o3VP3HBGCpU1FAxEMaU9Ado=;
-	b=4Yobx8Ri2YG44rcAJ795/vLG+Qx53bxrH1JYvHfCKpC+tBg6sRWT6sBK7b1FfPYlee5P
-	 WEG4nnbg+r0giVUbR6Pk6rkXA6ipbZ4ZmeSoK/zI9mf0r4nglbQsZuS9OIXjWHFuLrHOg
-	 crt5tbSXxHmE/aFk9tmzjeJZbdA9ZJ5GTPMHqxgVkn0ZkH2/Iza5OFzqYHqoEqSX+TYQC
-	 wwwA+FruWKlK3+G3ydgxMXCK8jRBfxDcwb27vfnTR7j42BvkrGMsw1WWkG+w7EXxwM3Ge
-	 DW+9gNQNK+lLud2vdwm9IinZUrBNyS5oS1Z3lIKBBHoMSrvSYWF08cK5f4FLhPB/KLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798637919;
+	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
+	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
+	bh=O5CC6M5vlkb2cpG01iCsnNIRW7yyd8MX2cJTPQg2lvw=;
+	b=0I6fOFP7J1voEPvo1fqo4XXHlTA9fgGe5i0KCv9Rg+b+KHhSn9nQ6PHuyS11W7p4oGfj
+	 mpcrW89Fvc9RYT/UpHWxuReIQxsn0AqyoO4xljX7SOxKRrd5qn02oifWVkhkvX2FB133m
+	 yPYRBS1OarUSDFUH2uUZVyyiWlUXeS6v/otlHD/lp6Hw3IpbERLaRyvdPn0hgBHENB75E
+	 PMtd/Ey9zM44e4mxMY8iOow13gmETWtRNQCS4ZbUXQNoliTJsVJa+zksKZZQjgD/mnNuP
+	 nVo32flbOIGCABKd/6+GIzhpt6ii8UDs1eZoS9dQIcC7lq6IjPMHEcYxogfVveV0INg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=UG4YrdVN;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=axos-project.com;
+	spf=pass smtp.mailfrom=axos-project.com;
+	arc=none smtp.remote-ip=87.98.162.229
+Received: from 12.mo550.mail-out.ovh.net (12.mo550.mail-out.ovh.net [87.98.162.229])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9CF4606A69C
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 13:37:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9CF4606A69C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=UG4YrdVN
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1d46385cc95so4552853c88.0
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 05:37:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1798637863; x=1799242663; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=x72gdE1Xj+O4H4CE9t/4o3VP3HBGCpU1FAxEMaU9Ado=;
-        b=UG4YrdVNmU8Grhao40YLYTTWSnbo7znbN6ZIixiTBr7t8T/XVzMH7bOx6zwVvErEu2
-         itKUiwmWWJVFIxvYC5FJ5bc16lebnYOM247Ila4zuOlcbRA7fQVaQU4KkjiG5pPZrN6k
-         shKZEP1AuINlVXmKeV4qLTkMFaIbJ6WbYmulDdOIwOOi3TBQVMpodlpyT6SUfowUl8D0
-         4Ly0I1LIwCl+urwokMaWYoDNziPJFx43I4XTI1NVeio6gEPPEn8gHkua94M3HMLn7Iw/
-         SWxSkPndvMtWjmy/hPpd9gNbHEKE62E5Xv0F/rHh6FoOCN+GPULELR5Kabaw/jjUsLYF
-         lauA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798637863; x=1799242663;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=x72gdE1Xj+O4H4CE9t/4o3VP3HBGCpU1FAxEMaU9Ado=;
-        b=Ixog+UMdqwCsCuUWoETNFvefzXZNZmAXww4ANy+XVbGx7pXgZnZokC6GsflWlElBUZ
-         W730KVxRRwoFzzhJZ3/mNwQG0psD3IiyZtNY9oAeou8bwvG1ZK0Z46wbnLfdauPzQG7U
-         DIjFCzjuZz0bdDXJP5VC/aC6pdLr0YH3ok1ivVYiPO0fD0eWOr1+qU0dzNf5BjMmxRc4
-         msSxvNU5EllNNwiurpwqTx+2YTKPgmB4paEyGo3bsCY8iERhQR4LJVAtnYufJ3o56IPl
-         SGdK8g/HQOjGUp1eYib7s/Yw8onMmRxFCdTMCFMUb7dlHpLe0+alF84oNbuhXaLHyMR0
-         soIA==
-X-Forwarded-Encrypted: i=1; AL+hErE36dDEoQ32scGopVkc+rYWkJGDI0f24zFX6heK06uYGAYnG/3azkcd/BRfIhvuam8JiwZNssfSHIUStsQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHILXBkmpS7C52p6mVXkJHSfKAhMl24eR3hUFXk3RefqJ4i4YS
-	w0BiLkn2cZ5fNGZH80cvvJK1+IYg7+/+G4sokNqw9QG6VQyo8T+g2n7NJRAYVIlUiWw=
-X-Gm-Gg: AZFdTZfQCGjo1gOGbnAH5fs4FaeIeARiFnC+hxPYBBXcrzqAi7XBPhsMNRuVO+fMurW
-	aCdpLdVA74sTdhWAM0zOMm56fRaNbwttc+7TEKrWeHb8pyNxBP/GTShVzDD6Y6KU0jIdv6lWPGK
-	lD2LU+GaXEc6yukTGCgC87n6TRQU1pzGwfLKc7nEO4QtI6jH3SipDdH+nN6ezBh37RoKN+eUS2H
-	sntb1PSqNzvJjoZ+jvQEmshopmIsdFwkt69bYn14JfrSjqlbS1ygxwUKOmX+AzsAnI40bZK6ZvC
-	LdZuck6TqlYUIS6X+u36r669FElaN2qAlmLiptwH7e0JMT1ThGl8UmIPczQn8FrpAOQwd0lPbSC
-	H6EQ+vCfNw1nAjCeeigKXb+H/XziT9I3zb4qoF2x8wglHnaJC4qhBCrivj619Zf9tF9eAEUyHq6
-	JR5NaZCiC/4tfYVxuQ3IWLlc51wvjhaDi0IuQgGAaHQEsc7JhbbGecVxSoKCjnAB0UPS52PNXYZ
-	3JuyzkUEVS/aawFo0Ac8mun7x13DOvBFO04J9h9KwQ+3I0k7C/te2AAsJC1YcaUGGa6f/T9Jza7
-	KgTqB3YDyq5rbWoqTSXBij+TTyWWdCufdDxpjNetBi7AQl3nig6aF9/AtgFjuO2+ICL8X1MrybZ
-	mEmYivPH9SMTHkxahfOw2jkRAlicFPr1NWXV4bkInTjvNxCnFiq+jExlviPRGD21DxhquwG0+
-X-Received: by 2002:a05:701a:8152:10b0:1b6:aa23:a37c with SMTP id a92af1059eb24-1c9b3738800mr27609521c88.3.1798637862753;
-        Wed, 30 Dec 2026 05:37:42 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c16074af22sm98735641c88.14.2026.12.30.05.37.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 05:37:42 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Bin Luo <luob87709@gmail.com>
-Cc: Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>, 
- Christoph Hellwig <hch@lst.de>, linux-block@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <179828246311.375.7896022133591245275.null-blk-lbs-oob-v2@b4>
-References: <179828246311.375.7896022133591245275.null-blk-lbs-oob-v2@b4>
-Subject: Re: [PATCH v2] null_blk: clamp cache flush and discard chunks to
- PAGE_SIZE
-Message-Id: <179863786193.30787.3263716314845426966.b4-ty@b4>
-Date: Wed, 30 Dec 2026 06:37:41 -0700
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC92E606A684
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 13:38:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC92E606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axos-project.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axos-project.com
+Received: from director11.ghost.mail-out.ovh.net (unknown [10.110.43.142])
+	by mo550.mail-out.ovh.net (Postfix) with ESMTP id 4jzrkb1xhnz5xDC
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 13:38:31 +0000 (UTC)
+Received: from ghost-submission-5ff4cb4fd7-c7prl (unknown [10.110.168.82])
+	by director11.ghost.mail-out.ovh.net (Postfix) with ESMTPS id E34BEC2A02;
+	Wed, 30 Dec 2026 13:38:30 +0000 (UTC)
+Received: from axos-project.com ([37.59.142.109])
+	by ghost-submission-5ff4cb4fd7-c7prl with ESMTPSA
+	id rOGrCFYJNWswEgMAryvmLw:T2
+	(envelope-from <ardox@axos-project.com>); Wed, 30 Dec 2026 13:38:30 +0000
+Authentication-Results:garm.ovh; auth=pass (GARM-109S003503cce76-25ba-4a32-9f45-bd21cc76e9e2,
+                    E03DE417A2298C30D69F14E6336AC09E6FAAE612) smtp.auth=ardox@axos-project.com
+X-OVh-ClientIp:88.188.1.141
+From: Adrian Arjoca <ardox@axos-project.com>
+To: Jiri Kosina <jikos@kernel.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Cc: linux-input@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Adrian Arjoca <ardox@axos-project.com>
+Subject: [PATCH v3 1/4] HID: hid-sensor-hub: Support Ordinal 1 fallback and filter NullState values
+Date: Wed, 30 Dec 2026 14:38:37 +0100
+Message-ID: <20261230133840.35156-2-ardox@axos-project.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261230133840.35156-1-ardox@axos-project.com>
+References: <20261230133840.35156-1-ardox@axos-project.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,30 +68,427 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
+x-ovh-tracer-id: 673006672148949738
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTGswId2RauQOdqz9HNgpTmqTLRVtUaRzxCehlBhxX65VITMcA0f97l8tXCqZ4KAph4ymY8/ZPV6Te1V3qLiemNfKYV9XFOnKDsIDj13Sy/KweLycFSDtBePljET8k8zi4w4KFEHg+0CNJHaRRt9yi8UZbIchtl8BcV1JjzHNhAqyVJhUrDwjIBzdILfL5lDqhFdN5GTd8OseA92o23cgPprV4NDe0rSCNoR4aW+VLPsUpZ6pIqgpvjKucy9piLqu6Usjn4CDFrYA/mX6GCIihwmKlwy3zuaFmgM+X32V3BWuMd7pO7z8+puxrLfcEBixDWpWgcP4CNSEyJ4WxKgTiufSz/P+RJAhZjMvRGSEZNhlkLUcqvZcLR0uj3orXz+9EkMmEpzjt9OGFvZFv6NlzrRRy97yVnEu2Vvm3luaeCZUWh6hFEGqP35PQc0GBNUF/a4iUve6J1ypcTfQOE3BiWkXvLwv4HSx35U+3haL+OSLG5ousCvKOX8TnrkwjIEzMnVHlvUH008yRML4FFDqLoKgdwNTJZKamSvoj4+oFUvBB6xHwnI91M3/J6CqM6lzvFVu4rPwTrXkstfvU8x1mJhg4MufPVAmgEOBIRnT7gbJzId0kAN8J6ABeaax2jWM2pgGDiHCFGLs/2meUxHrD5vEDn2vvFSq8NCYnolRkmp1g
+DKIM-Signature: a=rsa-sha256; bh=O5CC6M5vlkb2cpG01iCsnNIRW7yyd8MX2cJTPQg2lvw=;
+ c=relaxed/relaxed; d=axos-project.com; h=From; s=ovhmo-selector-1;
+ t=1798637911; v=1;
+ b=nXZW86OI0A+tfdFG0czpTfjT2KuZppdx/lQmQdicPopQSCIAaGFWlMEvpFR8VrhC2eFuyCMQ
+ XGItXj1jhomlKi4Xa71m0syT4I5H8cCAScejL4NJmh6Wgo74T1+qzl6z49v+LrA6d0zBlAeWZXg
+ VBdb4s5oNzE+VgXEK/hEU++UOLqR4dPGoQy/qPZE7U9mI+juNyUJw9gESSELzSoV0uM77D0q0vX
+ Usfh/s2RicIrEAzeMM5qjNK41zpuqd8w+6aP1bhaoxZc2aaKv++GPte1iyv7jzFdEe0AcRSZoyB
+ psHLQOzZtA9rkgXk7GR/h0h8WXTB4pMzV8FwAFsrIQ8fA==
 
-On Sat, 26 Dec 2026 18:50:35 +0800, Bin Luo wrote:
-> Each page tracked in a memory-backed null_blk device's cache and data
-> xarrays is a single order-0 page (PAGE_SIZE). Since commit 47dd67532303
-> ("block/bdev: lift block size restrictions to 64k") allows logical block
-> sizes up to 64K when CONFIG_TRANSPARENT_HUGEPAGE is enabled, dev->blocksize
-> can exceed PAGE_SIZE.
-> 
-> While copy_to_nullb() and copy_from_nullb() clamp each chunk to PAGE_SIZE
-> via null_block_span(), two paths still assume dev->blocksize <= PAGE_SIZE:
-> 
-> [...]
+Some HID sensor hubs expose primary measurements under an Ordinal 1
+logical collection (HID_UP_ORDINAL | 1) alongside top-level fields that
+emit zero or out-of-range NullState sentinels (e.g., 0xFF or 0xFFFF).
+Currently, sensor_hub_input_get_attribute_info() can match Ordinal fields
+unintentionally, and sensor_hub_raw_event() completes synchronous reads
+prematurely on empty top-level fields or forwards NullState values.
 
-Applied to block-7.5, thanks!
+Ignore HID_UP_ORDINAL fields unless explicitly requested, validate
+scalar field values against [logical_minimum..logical_maximum], and
+defer completion to the Ordinal 1 field when a top-level field carries
+no valid non-zero measurement.
 
-[1/1] null_blk: clamp cache flush and discard chunks to PAGE_SIZE
-      commit: 29979962f7b2a6cfeb7bcfc13f2b9cadbc8d8b88
+Fixes: 401ca24fb34a ("HID: sensors: introduce sensor framework")
+Signed-off-by: Adrian Arjoca <ardox@axos-project.com>
+---
+ drivers/hid/hid-sensor-hub.c | 339 +++++++++++++++++++++++++++++------
+ 1 file changed, 287 insertions(+), 52 deletions(-)
 
-Best regards,
+diff --git a/drivers/hid/hid-sensor-hub.c b/drivers/hid/hid-sensor-hub.c
+index 6470a290e..28d5faa3e 100644
+--- a/drivers/hid/hid-sensor-hub.c
++++ b/drivers/hid/hid-sensor-hub.c
+@@ -12,6 +12,7 @@
+ #include <linux/list.h>
+ #include <linux/hid-sensor-ids.h>
+ #include <linux/hid-sensor-hub.h>
++#include <linux/unaligned.h>
+ #include "hid-ids.h"
+ 
+ #define HID_SENSOR_HUB_ENUM_QUIRK	0x01
+@@ -453,6 +454,11 @@ int sensor_hub_input_get_attribute_info(struct hid_sensor_hub_device *hsdev,
+ 		for (i = 0; i < report->maxfield; ++i) {
+ 			field = report->field[i];
+ 			if (field->maxusage) {
++				if ((field->logical & HID_USAGE_PAGE) == HID_UP_ORDINAL &&
++				    (usage_id & HID_USAGE_PAGE) != HID_UP_ORDINAL &&
++				    (attr_usage_id & HID_USAGE_PAGE) != HID_UP_ORDINAL)
++					continue;
++
+ 				if ((field->physical == usage_id ||
+ 				     field->application == usage_id) &&
+ 					(field->logical == attr_usage_id ||
+@@ -519,6 +525,226 @@ static int sensor_hub_reset_resume(struct hid_device *hdev)
+ 	return 0;
+ }
+ 
++/*
++ * Check whether a scalar raw report field value lies within its HID
++ * [logical_minimum..logical_maximum] bounds (rejecting NullState sentinels
++ * such as 0xFF for 0..1 or 0xFFFF for 0..65534).
++ */
++static bool sensor_hub_raw_value_in_range(const struct hid_field *field,
++					  const u8 *ptr, int sz, s64 *out_val)
++{
++	s64 val;
++
++	if (field->report_count != 1)
++		return false;
++
++	switch (sz) {
++	case 1:
++		if (field->logical_minimum < 0)
++			val = *(const s8 *)ptr;
++		else
++			val = *(const u8 *)ptr;
++		break;
++	case 2:
++		if (field->logical_minimum < 0)
++			val = (s16)get_unaligned_le16(ptr);
++		else
++			val = (u16)get_unaligned_le16(ptr);
++		break;
++	case 4:
++		if (field->logical_minimum < 0)
++			val = (s32)get_unaligned_le32(ptr);
++		else
++			val = (u32)get_unaligned_le32(ptr);
++		break;
++	default:
++		return false;
++	}
++
++	if (out_val)
++		*out_val = val;
++
++	if (field->logical_minimum < 0)
++		return val >= field->logical_minimum &&
++		       val <= field->logical_maximum;
++
++	return (u64)val >= (u32)field->logical_minimum &&
++	       (u64)val <= (u32)field->logical_maximum;
++}
++
++/*
++ * Return true if an earlier top-level (non-logical/non-ordinal) field for the
++ * same sensor collection in this INPUT report already carries an in-range
++ * non-zero measurement for usage_hid.
++ */
++static bool sensor_hub_global_field_has_value(struct hid_report *report,
++					      const struct hid_sensor_hub_device *hsdev,
++					      const u8 *raw_data, int size,
++					      int max_idx, u32 usage_hid)
++{
++	int off = report->id ? 1 : 0;
++	int j;
++
++	for (j = 0; j < max_idx; j++) {
++		struct hid_field *gfield = report->field[j];
++		int gsz = (gfield->report_size * gfield->report_count) / 8;
++		s64 gval = 0;
++
++		if (off + gsz > size)
++			break;
++
++		if (gfield->logical == 0 && gfield->maxusage &&
++		    gfield->usage[0].collection_index >= hsdev->start_collection_index &&
++		    gfield->usage[0].collection_index < hsdev->end_collection_index &&
++		    gfield->usage[0].hid == usage_hid) {
++			if (sensor_hub_raw_value_in_range(gfield, raw_data + off,
++							  gsz, &gval) &&
++			    gval != 0)
++				return true;
++		}
++		off += gsz;
++	}
++
++	return false;
++}
++
++/*
++ * Return true if the received INPUT packet contains a subsequent Ordinal 1
++ * field belonging to hsdev with the requested usage_hid.
++ */
++static bool sensor_hub_has_ordinal1_fallback(struct hid_report *report,
++					     const struct hid_sensor_hub_device *hsdev,
++					     int start_idx, int start_off,
++					     int size, u32 usage_hid)
++{
++	int off = start_off;
++	int j;
++
++	for (j = start_idx; j < report->maxfield; j++) {
++		struct hid_field *ofield = report->field[j];
++		int osz = (ofield->report_size * ofield->report_count) / 8;
++
++		if (off + osz > size)
++			break;
++
++		if (ofield->logical == (HID_UP_ORDINAL | 1) &&
++		    ofield->maxusage &&
++		    ofield->usage[0].collection_index >= hsdev->start_collection_index &&
++		    ofield->usage[0].collection_index < hsdev->end_collection_index &&
++		    ofield->usage[0].hid == usage_hid)
++			return true;
++
++		off += osz;
++	}
++
++	return false;
++}
++
++static void sensor_hub_append_pending_chunk(struct hid_sensor_hub_device *hsdev,
++					    const u8 *ptr, int sz)
++{
++	struct sensor_hub_pending *pending = &hsdev->pending;
++	u32 avail, copy_size;
++
++	if (sz <= 0 || pending->index >= pending->max_raw_size)
++		return;
++
++	avail = pending->max_raw_size - pending->index;
++	copy_size = min_t(u32, (u32)sz, avail);
++	memcpy(pending->raw_data + pending->index, ptr, copy_size);
++	pending->index += copy_size;
++	if (pending->index >= pending->max_raw_size) {
++		pending->raw_size = pending->index;
++		pending->status = false;
++		complete(&pending->ready);
++	}
++}
++
++static void sensor_hub_store_pending_value(struct hid_sensor_hub_device *hsdev,
++					   const u8 *ptr, int sz,
++					   bool complete_now)
++{
++	struct sensor_hub_pending *pending = &hsdev->pending;
++
++	kfree(pending->raw_data);
++	pending->raw_data = kmemdup(ptr, sz, GFP_ATOMIC);
++	pending->raw_size = pending->raw_data ? sz : 0;
++	if (complete_now || !pending->raw_data) {
++		pending->status = false;
++		complete(&pending->ready);
++	}
++}
++
++static bool sensor_hub_process_pending_field(struct hid_device *hdev,
++					     struct hid_report *report,
++					     struct hid_sensor_hub_device *hsdev,
++					     const struct hid_field *field,
++					     const u8 *raw_data, int size,
++					     int field_idx, const u8 *ptr,
++					     int sz)
++{
++	struct sensor_hub_pending *pending = &hsdev->pending;
++	u32 attr_id = pending->attr_usage_id;
++	bool want_ordinal = (attr_id & HID_USAGE_PAGE) == HID_UP_ORDINAL;
++	bool is_ordinal = (field->logical & HID_USAGE_PAGE) == HID_UP_ORDINAL;
++	bool is_ordinal1 = field->logical == (HID_UP_ORDINAL | 1);
++	bool has_fallback;
++	bool valid_nonzero;
++	int next_off;
++	s64 val = 0;
++
++	if (!pending->status)
++		return false;
++
++	if (want_ordinal) {
++		if (attr_id != field->logical)
++			return false;
++		if (pending->max_raw_size)
++			sensor_hub_append_pending_chunk(hsdev, ptr, sz);
++		else
++			sensor_hub_store_pending_value(hsdev, ptr, sz, true);
++		return false;
++	}
++
++	if (!is_ordinal) {
++		if (attr_id != field->usage->hid && attr_id != field->logical)
++			return false;
++
++		hid_dbg(hdev, "data was pending ...\n");
++		if (pending->max_raw_size) {
++			sensor_hub_append_pending_chunk(hsdev, ptr, sz);
++			return false;
++		}
++
++		valid_nonzero = sensor_hub_raw_value_in_range(field, ptr, sz,
++							      &val) &&
++				val != 0;
++		next_off = (ptr - raw_data) + sz;
++		has_fallback = !valid_nonzero &&
++			       sensor_hub_has_ordinal1_fallback(report, hsdev,
++								field_idx + 1,
++								next_off, size,
++								attr_id);
++		sensor_hub_store_pending_value(hsdev, ptr, sz, !has_fallback);
++		return has_fallback && pending->status;
++	}
++
++	if (!is_ordinal1 || pending->max_raw_size ||
++	    attr_id != field->usage->hid)
++		return false;
++
++	if (!sensor_hub_global_field_has_value(report, hsdev, raw_data, size,
++					       field_idx, field->usage->hid) &&
++	    sensor_hub_raw_value_in_range(field, ptr, sz, NULL)) {
++		sensor_hub_store_pending_value(hsdev, ptr, sz, true);
++	} else if (pending->raw_data) {
++		pending->status = false;
++		complete(&pending->ready);
++	}
++
++	return false;
++}
++
+ /*
+  * Handle raw report as sent by device
+  */
+@@ -534,8 +760,7 @@ static int sensor_hub_raw_event(struct hid_device *hdev,
+ 	struct hid_collection *collection = NULL;
+ 	void *priv = NULL;
+ 	struct hid_sensor_hub_device *hsdev = NULL;
+-	u32 copy_size;
+-	u32 avail;
++	bool any_deferred = false;
+ 
+ 	hid_dbg(hdev, "sensor_hub_raw_event report id:0x%x size:%d type:%d\n",
+ 			 report->id, size, report->type);
+@@ -549,67 +774,77 @@ static int sensor_hub_raw_event(struct hid_device *hdev,
+ 
+ 	spin_lock_irqsave(&pdata->lock, flags);
+ 
+-	for (i = 0; i < report->maxfield; ++i) {
++	for (i = 0; i < report->maxfield; ++i, ptr += sz) {
++		struct hid_field *field = report->field[i];
++		bool is_ordinal;
++		bool is_ordinal1;
++
++		sz = (field->report_size * field->report_count) / 8;
++		if ((ptr - raw_data) + sz > size)
++			break;
++		if (!field->maxusage)
++			continue;
++
+ 		hid_dbg(hdev, "%d collection_index:%x hid:%x sz:%x\n",
+-				i, report->field[i]->usage->collection_index,
+-				report->field[i]->usage->hid,
+-				(report->field[i]->report_size *
+-					report->field[i]->report_count)/8);
+-		sz = (report->field[i]->report_size *
+-					report->field[i]->report_count)/8;
+-		collection = &hdev->collection[
+-				report->field[i]->usage->collection_index];
++				i, field->usage->collection_index,
++				field->usage->hid, sz);
++		collection = &hdev->collection[field->usage->collection_index];
+ 		hid_dbg(hdev, "collection->usage %x\n",
+ 					collection->usage);
+ 
+ 		callback = sensor_hub_get_callback(hdev,
+-				report->field[i]->physical ? report->field[i]->physical :
+-							     report->field[i]->application,
+-				report->field[i]->usage[0].collection_index,
++				field->physical ? field->physical :
++						  field->application,
++				field->usage[0].collection_index,
+ 				&hsdev, &priv);
+-		if (!callback) {
+-			ptr += sz;
++		if (!callback)
+ 			continue;
++
++		is_ordinal = (field->logical & HID_USAGE_PAGE) == HID_UP_ORDINAL;
++		is_ordinal1 = field->logical == (HID_UP_ORDINAL | 1);
++
++		if (hsdev->pending.status &&
++		    sensor_hub_process_pending_field(hdev, report, hsdev, field,
++						     raw_data, size, i, ptr, sz))
++			any_deferred = true;
++
++		if (!callback->capture_sample)
++			continue;
++
++		if (!is_ordinal) {
++			u32 sample_id = field->logical ? field->logical :
++							 field->usage->hid;
++
++			callback->capture_sample(hsdev, sample_id, sz, ptr,
++						 callback->pdev);
++		} else if (is_ordinal1 &&
++			   !sensor_hub_global_field_has_value(report, hsdev,
++							      raw_data, size, i,
++							      field->usage->hid) &&
++			   sensor_hub_raw_value_in_range(field, ptr, sz, NULL)) {
++			callback->capture_sample(hsdev, field->usage->hid, sz,
++						 ptr, callback->pdev);
+ 		}
+-		if (hsdev->pending.status && (hsdev->pending.attr_usage_id ==
+-					      report->field[i]->usage->hid ||
+-					      hsdev->pending.attr_usage_id ==
+-					      report->field[i]->logical)) {
+-			hid_dbg(hdev, "data was pending ...\n");
+-			if (hsdev->pending.max_raw_size) {
+-				if (hsdev->pending.index < hsdev->pending.max_raw_size) {
+-					avail = hsdev->pending.max_raw_size - hsdev->pending.index;
+-					copy_size = clamp(sz, 0U, avail);
+-
+-					memcpy(hsdev->pending.raw_data + hsdev->pending.index,
+-					       ptr, copy_size);
+-					hsdev->pending.index += copy_size;
+-					if (hsdev->pending.index >= hsdev->pending.max_raw_size) {
+-						hsdev->pending.raw_size = hsdev->pending.index;
+-						complete(&hsdev->pending.ready);
+-					}
+-				}
+-			} else {
+-				hsdev->pending.raw_data = kmemdup(ptr, sz, GFP_ATOMIC);
+-				if (hsdev->pending.raw_data)
+-					hsdev->pending.raw_size = sz;
+-				else
+-					hsdev->pending.raw_size = 0;
+-				complete(&hsdev->pending.ready);
++	}
++
++	if (any_deferred) {
++		struct hid_sensor_hub_callbacks_list *cb_entry;
++		unsigned long cb_flags;
++
++		spin_lock_irqsave(&pdata->dyn_callback_lock, cb_flags);
++		list_for_each_entry(cb_entry, &pdata->dyn_callback_list, list) {
++			struct hid_sensor_hub_device *c_hsdev = cb_entry->hsdev;
++
++			if (c_hsdev->pending.status &&
++			    !c_hsdev->pending.max_raw_size &&
++			    c_hsdev->pending.raw_data) {
++				c_hsdev->pending.status = false;
++				complete(&c_hsdev->pending.ready);
+ 			}
+ 		}
+-		if (callback->capture_sample) {
+-			if (report->field[i]->logical)
+-				callback->capture_sample(hsdev,
+-					report->field[i]->logical, sz, ptr,
+-					callback->pdev);
+-			else
+-				callback->capture_sample(hsdev,
+-					report->field[i]->usage->hid, sz, ptr,
+-					callback->pdev);
+-		}
+-		ptr += sz;
++		spin_unlock_irqrestore(&pdata->dyn_callback_lock, cb_flags);
+ 	}
++
+ 	if (callback && collection && callback->send_event)
+ 		callback->send_event(hsdev, collection->usage,
+ 				callback->pdev);
 -- 
-Jens Axboe
-
-
+2.56.1
 
