@@ -1,62 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798674908;
-	b=RGFnOo+VmBbUZP93A7fMyRWG4Up5kzX5ld5XRKN+D25DqIw07osDxiToT59Ikg4rLG21
-	 hHNn3CaNaeXrxnLs2Tolc+llOBTsfMsNu6bDIYizJJ+cEf7XnICpxiwrM+sX0uYJMgKqy
-	 AEwE97ObEH6lduXQLTJi5FDifsTwdIiEY1RMpy0l8bSSTVR2Ck5Q8XEM2Q5KSug8f4sdk
-	 629jKAOuVnY1f+/qTJtisFA7C7lAp8qMgRXjnTTXB18Sgj3JWODtsXbRJYIAZGfI1LsYi
-	 /qLludUEeGgAjmXjK8QXPZd5ODaLAK/MQCCDcql1mNarSXOq6cERfGrqamZ/tAdR19A==
+	t=1798675013;
+	b=mIr6TxojZvoIUFbLzGyxLg1n4QXo60QVKtEZJEjoAzyn19fHpax4Hs1V9KSsMFuNYMyh
+	 4BN0wEQMLaPZcQbX29HSRK24ZfYjkl79SB5Q0PGdiKJid9P58wsvH+2pH1MBA0T28E9iV
+	 M18h/gOhR3gmkLkiHylpMetOF2g0KEVL19N6Ohrn5TYWkdel87fM4HNUQ+jdygXISxErp
+	 HoHqLn+6LMjD8Nnuyyyn+6S0fCCdoLteb8xQw66FcCisBaCTYzpaOSGQYfNZ+FHn37BDQ
+	 xpMyMShi6LoYIn/EfuBH0QAbSL9757xzG0FJH9+VXCClaHxx3MAt4xgNZKw/9SPxb4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798674908;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=RtPfDOa05n01dNo+Zo/61h/Ci8qBwNPRIWsB1H1pAxs=;
-	b=cTRjvM/Wa0S8b3u0yC8dbM1KGZATfgKUf0sbukoQfF6OP62rf21FrAkSdSZ6d8nfkRDl
-	 JURdT+OxHklOWq/le+aAxZmTTbHP96GPUrL2eUwR53IsEB83IizjX4U8puM8y4V7UX7qB
-	 wNtZXmFgSCTaT/SPsDx0euwxuIqax+dMFXftRAiUC76tLKFrJY0vxoMXIy0FQFvtxHnCB
-	 TD+KWmnpn0hA0qKA71FBvEA1g31oe9v2XAVO03EadA2Ue5QTfX7Dbb/53OAmYRikheTj9
-	 EEpDV4N67N3n89drVhlVSPkhGDs6So/owf+qh3/anxZr446uESZ2sT8oHQGJB93I8+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798675013;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=ej2Q9wZ5WHYgQDhECZWdkzTvq6XCcSFFcSUsvzaal54=;
+	b=f5tOcUPfJclyTAD62vLa2cwQNlHTS7HRjwdhwkDkAlVh0oCBjNtC4fEYpLittIYMuRLF
+	 XSs5Jzs7Kofhdcf7+JexUW4nhyCMZBZtT4i31xX3luhXEbmM/YFn9iK7qjFR/r60aNz7H
+	 7TuYs88uvYT0KbYvXrDT6ndPCrHB6PMmTl4f/VkEi97ynzTm3ylf2yFhR5HdDu/uVISb1
+	 4wAtOScKlTbmIC/y1xjfo4A2ArTNyYqaf/9a6zCLbF5Q9uZcR0hyE9ifwQCRt+PRB2iEp
+	 TPndWWJavfH/nAzAFWd6FNARZZ1jsm/TlfH5pUHNjTd2+uKpOwKK+ypYA6e4V1Qo7rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e7n2Aat7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=embeddedor.com;
+	spf=pass smtp.mailfrom=embeddedor.com;
+	dkim=pass header.d=embeddedor.com header.i=@embeddedor.com header.a=rsa-sha256 header.s=default header.b=DDw0dXOp;
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94132606A683;
-	Wed, 30 Dec 2026 23:55:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 305B4606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 23:56:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 305B4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=embeddedor.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=embeddedor.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e7n2Aat7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D6C41F000DA;
-	Wed, 30 Dec 2026 23:55:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798674908;
-	bh=RtPfDOa05n01dNo+Zo/61h/Ci8qBwNPRIWsB1H1pAxs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=e7n2Aat7WVuVuMFUHk4I6es8njRl5TXXAhjivC+D94QaKK9sB28onm+WEOU5L6l+3
-	 Au5IfWTnkFsVSuoBKkRHDV1KKuQ60PiRxTXMp8a0qv2ByB+9JTLvi5B0UmVyytDnTA
-	 3DCGsLnDEQyibWiReT5qesInGcn54dWrNZmMaQB+s7CI5Zo/b7zpY/OLuHhQIu0HS+
-	 gHVOu6WHFWDmPFwF/aUJLYCdwFG9mUXJ/3/2ahtC3wUvnf9YyVjm4QBfMdA+MsMp+2
-	 9B4CEHvf06ED5eEktzSmrmUFmAqSUmyI9I9iAmkltBoqaajPPIENbgTxBuRCyzGJvU
-	 lVedkymSq424Q==
-Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
-	id A22C1440B7BD; Wed, 30 Dec 2026 23:55:05 +0000 (GMT)
-Date: Wed, 30 Dec 2026 23:55:05 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Ricardo Castro <ricardo.castro@zoysoftware.com>
-Cc: linux-sound@vger.kernel.org,
-	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
-	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ASoC: amd: yc: add HP Victus 15-fb3xxx quirk
-Message-ID: <66112520-b9b7-48e7-b84a-edeb53fe75c6@sirena.org.uk>
-References: <20261211154533.208852-1-ricardo.castro@zoysoftware.com>
- <sashiko-outbox-263897@kernel.org>
- <179700556694.290339.5545098438552350735@zoysoftware.com>
- <179867385832.533453.6118365839667214899@zoysoftware.com>
+	dkim=pass (2048-bit key, unprotected) header.d=embeddedor.com header.i=@embeddedor.com header.a=rsa-sha256 header.s=default header.b=DDw0dXOp
+Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
+	by cmsmtp with ESMTPS
+	id j0ZYx6WULV16Ij3XBxd187; Wed, 30 Dec 2026 23:56:45 +0000
+Received: from gator4166.hostgator.com ([108.167.190.91])
+	by cmsmtp with ESMTPS
+	id j3XAxREzeaLMjj3XAxopIH; Wed, 30 Dec 2026 23:56:45 +0000
+X-Authority-Analysis: v=2.4 cv=PdH/hjhd c=1 sm=1 tr=0 ts=6b359a3d
+ a=vY9Mjuda9oMEc2E4Cx1x2A==:117 a=vY9Mjuda9oMEc2E4Cx1x2A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=7T7KSl7uo7wA:10 a=pGLkceISAAAA:8
+ a=VwQbUJbxAAAA:8 a=CFGj1A3kTfisuSzu2REA:9 a=QEXdDO2ut3YA:10
+ a=2aFnImwKRvkU0tJ3nQRT:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=embeddedor.com; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=ej2Q9wZ5WHYgQDhECZWdkzTvq6XCcSFFcSUsvzaal54=; b=DDw0dXOpujmY
+	EDQHFtW/Ex7LuGV0xsn2Cowky7jtFxRx+GhcnvaN5FTfsuvJxZygKIurIQZet8OSZn3PQLOLTxWA9
+	hEGAtSgxot9qEWu2LHYkXyRprfr6/kCACNk6u6NtGEgWh2uzPGhXDijUJetf91Ip3z/E+S5p72dkj
+	/4ZiZEJIkbeOnrvvjMsiNzlAn4mLF8fkaRSJyKvqp/h7rcR4vA5smsdDmHGwFpJBTAlWZUp1DB31q
+	QbiRsLqDQFPUis2Jkfk/wj4QQPWteIQoDThZQgMik7HxhQg251tLg5kSE+o6xyDxrhMt0xZSngPDG
+	j5L7N/w2Zo0dApFkXM3NoQ==;
+Received: from [116.44.51.189] (port=51376 helo=[192.168.219.102])
+	by gator4166.hostgator.com with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
+	(Exim 4.100.3)
+	(envelope-from <gustavo@embeddedor.com>)
+	id 1xj3XA-00000000ghD-0qrA;
+	Wed, 30 Dec 2026 17:56:44 -0600
+Message-ID: <cc20c320-d608-454a-9cae-e16ec5485a54@embeddedor.com>
+Date: Thu, 31 Dec 2026 08:56:33 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,51 +76,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="PwNWTBgzYQ6hurbg"
-Content-Disposition: inline
-In-Reply-To: <179867385832.533453.6118365839667214899@zoysoftware.com>
-X-Cookie: Phasers locked on target, Captain.
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] misc: bcm-vk: fix false fortify panic when appending
+ inband SGL
+To: Muhammad Abdullah Maaz <krnlbash@gmail.com>,
+ Scott Branden <scott.branden@broadcom.com>
+Cc: Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Arnd Bergmann <arnd@arndb.de>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Kees Cook
+ <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org
+References: <20261227080718.350-1-krnlbash@gmail.com>
+Content-Language: en-US
+From: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
+In-Reply-To: <20261227080718.350-1-krnlbash@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator4166.hostgator.com
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - embeddedor.com
+X-BWhitelist: no
+X-Source-IP: 116.44.51.189
+X-Source-L: No
+X-Exim-ID: 1xj3XA-00000000ghD-0qrA
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: ([192.168.219.102]) [116.44.51.189]:51376
+X-Source-Auth: gustavo@embeddedor.com
+X-Email-Count: 2
+X-Org: HG=hgshared;ORG=hostgator;
+X-Source-Cap: Z3V6aWRpbmU7Z3V6aWRpbmU7Z2F0b3I0MTY2Lmhvc3RnYXRvci5jb20=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfOtweHr50wHVXOv7fUgwUvOnbKW4oU4uQ3Y7MdGLXupGv6pSMW6qtIWlRhvENP+H1jr7ClFz4XuSKZ2XtlENglXYYgJDkrfM6qO4mlVxnYGAqXM8AO3T
+ xNWA9mTaXq/5EWTqYcpu1lFegO0O3S3EAzG4Q3Y0tbNf0MOZG9nruKZxLC11HqZO8oF10VN7zLcAIxK9cUGxC+6BkZduQSKLB5vUD1T4KCH4FvO3psnZrDrd
 
 
---PwNWTBgzYQ6hurbg
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 30, 2026 at 07:37:38PM -0400, Ricardo Castro wrote:
-> Hi,
->=20
-> Gentle ping on this, in case it fell through the cracks before the
-> holidays.
+On 12/27/26 17:07, Muhammad Abdullah Maaz wrote:
+> bcm_vk_write() allocates room for the message plus ib_sgl_size extra
+> bytes, but sets to_v_blks to the size of the message only.
+> bcm_vk_append_ib_sgl() then copies the scatter lists to
+> to_v_msg[to_v_blks], and to_v_blks is only raised after it returns.
+> 
+> As to_v_msg[] is __counted_by(to_v_blks), the space left at that point
+> is computed as zero. With CONFIG_FORTIFY_SOURCE=y and a compiler which
+> tracks the count for this access (seen with GCC 16.2), the check in
+> memcpy() fails and the kernel hits a BUG() on a valid copy. Embedding is
+> enabled by default, so sending a buffer with a short enough scatter
+> list should be enough to hit this.
+> 
+> Raise to_v_blks before each copy. GCC reads the count where the array is
+> referenced, so compute the destination after the update instead of
+> keeping a pointer to the old end. The final count is the same as before,
+> so drop the update in the caller.
+> 
+> The problem was found by comparing the fortify checks which GCC and
+> Clang emit for __counted_by arrays, with the help of an AI assistant
+> (Claude), which also wrote the fix and this changelog.
+> 
+> Build tested with GCC 16.2 and Clang 23.1.7. The function was also run
+> in userspace with fortified string functions: the old code aborts with
+> GCC, the new code gives the expected buffer and count with both. It was
+> not tested on hardware.
+> 
+> Fixes: 3c69d52e3e12 ("misc: bcm-vk: Annotate struct bcm_vk_wkent with __counted_by")
+> Signed-off-by: Muhammad Abdullah Maaz <krnlbash@gmail.com>
 
-Please don't send content free pings and please allow a reasonable time
-for review.  People get busy, go on holiday, attend conferences and so=20
-on so unless there is some reason for urgency (like critical bug fixes)
-please allow at least a couple of weeks for review.  If there have been
-review comments then people may be waiting for those to be addressed.
+LGTM
 
-Sending content free pings adds to the mail volume (if they are seen at
-all) which is often the problem and since they can't be reviewed
-directly if something has gone wrong you'll have to resend the patches
-anyway, so sending again is generally a better approach though there are
-some other maintainers who like them - if in doubt look at how patches
-for the subsystem are normally handled.
+Reviewed-by: Gustavo A. R. Silva <gustavoars@kernel.org>
 
-Please don't top post, reply in line with needed context.  This allows
-readers to readily follow the flow of conversation and understand what
-you are talking about and also helps ensure that everything in the
-discussion is being addressed.
+Thanks
+-Gustavo
 
---PwNWTBgzYQ6hurbg
-Content-Type: application/pgp-signature; name="signature.asc"
+> ---
+>   drivers/misc/bcm-vk/bcm_vk_msg.c | 14 ++++++++++----
+>   1 file changed, 10 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/misc/bcm-vk/bcm_vk_msg.c b/drivers/misc/bcm-vk/bcm_vk_msg.c
+> index 17114092a284..bbc8ebfc8907 100644
+> --- a/drivers/misc/bcm-vk/bcm_vk_msg.c
+> +++ b/drivers/misc/bcm-vk/bcm_vk_msg.c
+> @@ -549,7 +549,7 @@ static u32 bcm_vk_append_ib_sgl(struct bcm_vk *vk,
+>   	struct bcm_vk_msgq __iomem *msgq;
+>   	struct bcm_vk_sync_qinfo *qinfo;
+>   	u32 ib_sgl_size = 0;
+> -	u8 *buf = (u8 *)&entry->to_v_msg[entry->to_v_blks];
+> +	u32 msg_blks = entry->to_v_blks;
+>   	u32 avail;
+>   	u32 q_num;
+>   
+> @@ -568,9 +568,16 @@ static u32 bcm_vk_append_ib_sgl(struct bcm_vk *vk,
+>   		if (data[i].address &&
+>   		    (ib_sgl_size + data[i].size) <= vk->ib_sgl_size) {
+>   			item_cnt++;
+> -			memcpy(buf, entry->dma[i].sglist, data[i].size);
+> +			/*
+> +			 * to_v_msg[] is counted by to_v_blks, so grow the
+> +			 * count before referencing the appended blocks.
+> +			 */
+> +			entry->to_v_blks = msg_blks +
+> +				DIV_ROUND_UP(ib_sgl_size + data[i].size,
+> +					     VK_MSGQ_BLK_SIZE);
+> +			memcpy((u8 *)&entry->to_v_msg[msg_blks] + ib_sgl_size,
+> +			       entry->dma[i].sglist, data[i].size);
+>   			ib_sgl_size += data[i].size;
+> -			buf += data[i].size;
+>   		}
+>   	}
+>   
+> @@ -1201,7 +1208,6 @@ ssize_t bcm_vk_write(struct file *p_file,
+>   		/* try to embed inband sgl */
+>   		sgl_extra_blks = bcm_vk_append_ib_sgl(vk, entry, data,
+>   						      num_planes);
+> -		entry->to_v_blks += sgl_extra_blks;
+>   		entry->to_v_msg[0].size += sgl_extra_blks;
+>   	} else if (entry->to_v_msg[0].function_id == VK_FID_INIT &&
+>   		   entry->to_v_msg[0].context_id == VK_NEW_CTX) {
 
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCazWZ2QAKCRAv73Ows9A4
-iZXLAP4gXXocGeBgKjDQkrz6K5+dQHJzwfjiPBCJxtNb1IQQ8QD/W7woZRE17ClU
-2RFF8HOWsqitz+zC3HtD9E1ti/CJ5As=
-=06dq
------END PGP SIGNATURE-----
-
---PwNWTBgzYQ6hurbg--
