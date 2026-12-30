@@ -1,94 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.23
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798593245;
-	b=F28q0OfIOCuzrCILAni552rL63EuUWTTVzLWejxZo5Io3KBjJq0EwSG1AjZMQcWajFs9
-	 wWYyQU8NTkUvIAudkDKFtjTj4g+Nw5u6Z//ZUeXo2TDpsoBXoI6DhKv6ullU6ckluaAPg
-	 eHc5yx80rj08LtVmtb1z/OTVVDrpzfg/dBfS7rq21ieaC8H8+sSDBeMYR+buFNQRE85GF
-	 qF/6Sl3LiQquFzyaMrYJ260W7l48tfZmQi60Z+WkKGUWZlLXojhWcnUC227G7ZHndkJTA
-	 x+SGHOu5CKQhTJ3c42wF/lSKNteFDn7D++zynY4rYXOypQu7x//jZkatfTbr3O8H1Ng==
+	t=1798593557;
+	b=wf+BwK7VkDEjlEGQUiOTH5fNHuyidUTxyulq20DweEC4mD5vgsML/F8FK+UKu5s5o/Vo
+	 7XY8E6WUGyZNLu+2hUO4rBuf91qoRA4f01qtrKH3sD22/t3Dnx7mBi6b3iGGabimjAIMV
+	 IDhqKrShJDIzdITh0c3BpdC1cXoZaB1TOqOO5st5jQtqSCLlntZeiBhlFH3018X8GxcWM
+	 TI3y62oKuCPrWlvhVA2Q1kEInTvhc7w63yfUuxmkxU8GT5FqEnAEIe2qi89XRYPFlVMFX
+	 xT8GGA9myUFJcTdG8oCzZqi3MII1oyxB4sP9IImegeZiYuvcgT5ADR5SgiodG80C+gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798593245;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=z6sdU0JqYZGk2fVZUxnwxM6rZxTn36Yhsv22QUxpAdQ=;
-	b=LWyqQlK4WEA5c88mg5SwMZmpy1aqwuaWC67dvDSw19HvAY4oPUsLLkVd1L0MCZ4pvakj
-	 eQakutNoKIdOO1pKztM0C1XsepiBqeFfX5NHJy8mprbOn7WRnydpI3ULRzH3zAzBykpR7
-	 J48oOKkTkPa7E02fvXb8Jh3vlDxwb28WiYdsughHJ/7sbTcjGokopUrCsWFzK44cdGvPX
-	 o4xECTLAEWrU/K2xD+TrSBNt9xUrKkKeU+jm7rc8dghtG7en3AjJdwDZ3an1doHvOgc5k
-	 JhXWvwqRFMRbrapAXlvagUXjXY0a+FsGlZNMuYzQqU2IaQdUO+LqL8TALKSn7HiIbJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798593557;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=smm1UqxCTUgzYGVXTh8giHIrA5NqyxY+WsTXPUZhgi0=;
+	b=aPyYUbEzwf9RXpSEmdtkC79nJuSG4URWtnO9ejrMH3K2IFb0ppEXY0Jjt3nONxsJzOtb
+	 AZQjv7IXRbVCmgna8yEaEYCdwns6QhVMGh6mFxGbtBFp5OVjpPP1rUJQ3qanfe6IiY3C7
+	 tt0SgddhyZSkpilD+Yh42B8qlp5uLT/JM5f+sNR8xHsZToMYkvsmlXy8LGUWyq9GOgc6J
+	 4xJmm7Vip+yWfZs1o+fpPQmH1rfydzqsRsAn0nYib0HLDZDQLi2WH6aa+Q9+W0UgCvRyB
+	 GlCZLSIF90YTdGGuUZ0y6IAcVBnIa6eaaWYzX0qRJS2zFM29d7cEf8549CUc+yOv7WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=dF0Zx3JK;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Ti/HOC5U";
+	arc=none smtp.remote-ip=91.218.175.23
+Received: from out-23.mta0.migadu.com (out-23.mta0.migadu.com [91.218.175.23])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C00EE606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 01:14:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C00EE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AC0C606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 01:19:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AC0C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=dF0Zx3JK
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd8c5f3c53so47436975e9.0
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 17:14:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1798593243; x=1799198043; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=z6sdU0JqYZGk2fVZUxnwxM6rZxTn36Yhsv22QUxpAdQ=;
-        b=dF0Zx3JKp8xSATv47PRlQcla+f9CeFbmdx5h1kzYqEPmdbI48LikC2XL/7F4ImbvR1
-         ymOL7zk6Xs+KgeQNmw3qpYbfR69r/PJAkpHdBrNTkRkgf0W+pC//078D3UM4jDECurwa
-         48bI15+atXrC4VRXQdLfGL836Oll0U4Jruixq/CyeELIGv3fk+ETlx+lwpEdfvMJ1T05
-         F3Ez/jnrm6tUfuNxRQ5TEKwMG9bjaeuWEZAXZpFNezAtWd6VQ0anjWHtfhdEqHfl9GON
-         pNhbC+IPM9D0MLxFSkUXDO3t4MOAYz1c6+e9tE2FkuvV0D/e5xCOpKOSQoiU3jhqBPd2
-         yaug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798593243; x=1799198043;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=z6sdU0JqYZGk2fVZUxnwxM6rZxTn36Yhsv22QUxpAdQ=;
-        b=J4LldV/XmGQtJ5qzpK7LlZ6ONz0dyoRydEY54og5VFqaPCgIsnsPfQec6ETrt5suB9
-         uQehBiUiWEiERv8NXHmllLyDOXbO9YLaM7qq9DIew7pBPvYDEjpQaUtZcfomx+A+CRNP
-         05lYqZblQ+EOx5cLnDDPaC5eTBI29m5sWbXxsPPdrlFYze/UoNiwWSBpKJFdxteY/0eY
-         NMlb+H0QW8wtZf2Fcb73ReLDvsL+3F3FVKxSRGxLY9+G4vSKZDvl0MDn+KwdOmMV+t9F
-         QtEecLY4u7ltW6i03yBGP3xJJU+b5ijdm8CINJSAwLhCL2G9yzsFrZgCOQFxTIn95AkI
-         Yimw==
-X-Forwarded-Encrypted: i=1; AL+hErF8NP6fY4YFmffFoRa1IukUik1ZKymuWeHnonQYckMorFpHeg5aEGPzMtAvQNx3uzLstE3nwZgkIfjoEfY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEx2uj6RNW59inehttqHDlciajDSVMFwhVJ1hOH/cWnMm/j68d2
-	Vhh+aK1XKQHgrhz1AenkbPsIQdYk9CNaOMf3N0ME9/eUE+5aZRLhL/u2pqQDqFcchqw=
-X-Gm-Gg: AZFdTZdv4sHfWABcqD6qjHwSOzaXAkPskjhg/r6GRkiUsnKBbnIMyksSIW5m3esjm5u
-	PzmqimsqrRXPVluEL/dls1hpndcKgGiXEmd7738wHS1wJzMzs5349d3DY+5L2f6UCPC8Zi7fQAk
-	uUyWdnCr6jaCVKImFnPpsTEADOQw4/W3FBUuYa7Nk8tFtnOvN/E8Krk8e8Jzosa98/fLO974kef
-	dKiZ9g6Gvedqr1mSW1QECw+94Bcu8ubYtx7tjeWuJ7g94Y/vdVcOwrhSf35ozR2W9C0AfHK7pZ2
-	kfDBqvraSmwFfQZ6CwXN2gqoTwRNmZv+0IhVMTKIDOmgyDoK2EqfwavvWk8Qbp682mlUxfduiVl
-	6O9lD/wC59UY4B/CNfzbvz9UFBbBlKfJi0PXV2N/gN+b1XaUht52PV4uBv3FiNxgK4Vt6i+xY6G
-	NNu/zRwhrrjB9EXu8IN4RLv+R17aKMevOSlhPRtwfKCC9qgRSQ2jFIRP/yH/awcy9B450x7U2D3
-	hhSxQOUbpqUBBYJ3sObqnvSkX1xZ0zgpsm174wYoPbTBJZIc7ZNfgSaxR0s2ykeSzN2nDTfAsdf
-	i/nnUVbGN2Hl8rVQ7Xn6F4bdMgmRrB9OYIT2Sl3eKzuJBXThhjiCfMs=
-X-Received: by 2002:a05:6000:2c05:b0:4ec:f2d8:3bf2 with SMTP id ffacd0b85a97d-4f00dbfa44dmr40329510f8f.55.1798593242785;
-        Tue, 29 Dec 2026 17:14:02 -0800 (PST)
-Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff4c22bf5sm56718106f8f.54.2026.12.29.17.13.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 17:14:01 -0800 (PST)
-Date: Wed, 30 Dec 2026 02:13:58 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Fabian Lippold <fabianlippold1184@gmail.com>
-Cc: Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] media: i2c: Add OmniVision OV08A10 camera sensor driver
-Message-ID: <azRajIre0iY30gxt@monoceros>
-References: <20261224071222.29042-1-fabianlippold1184@gmail.com>
- <azIsJcWXmPEXmjfS@monoceros>
- <20261228094147.157014-1-fabianlippold1184@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ti/HOC5U
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=VT6dgop8dG/xm/QEw9RJz9be+IYmvGoMqU/0+hdrfj0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798593554; v=1; x=1799198354;
+ b=Ti/HOC5USUHpg+KD6XQohEp6QR0KlibSzBxQIbz2trksG8lEsXhFMS76DDX/TExB6IPsyVek
+ kOGmtIxyUdBlR5T5HVW3GDWcNAYmKQh9OeXoJkRsd5XijHaubPk7CPUw6fAZNWIzrHZrxjXzbAm
+ GGLXoGho6LJZiIeD3sorIvSM=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 57a05989dae9b3e6;
+	Wed, 30 Dec 2026 01:19:10 +0000
+X-Mizu-Trace-ID: 57a05989dae9b3e6
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Qiliang Yuan <qiliang.yuan@linux.dev>,
+	Matthew Wilcox <willy@infradead.org>,
+	Jan Kara <jack@suse.cz>,
+	Vishal Moola <vishal.moola@gmail.com>,
+	fujunjie <fujunjie1@qq.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] mm/filemap: read ahead for mmap readers that move backwards
+Date: Wed, 30 Dec 2026 09:19:01 +0800
+Message-Id: <20261230011901.1318728-1-qiliang.yuan@linux.dev>
+X-Mailer: git-send-email 2.39.5
+In-Reply-To: <20261229153410.abb34894482769f02d9bcef5@linux-foundation.org>
+References: <20261109-bug-mm-mmap-readahead-descending-v2-0-abac52890a9c@linux.dev> <20261227224653.0c5013ef4c3e02f3748ab255@linux-foundation.org> <20261229153410.abb34894482769f02d9bcef5@linux-foundation.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,50 +75,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="iitfx7iociii43xk"
-Content-Disposition: inline
-In-Reply-To: <20261228094147.157014-1-fabianlippold1184@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+On Tue, 29 Dec 2026 15:34:10 -0800 Andrew Morton <akpm@linux-foundation.org> wrote:
 
---iitfx7iociii43xk
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] media: i2c: Add OmniVision OV08A10 camera sensor driver
-MIME-Version: 1.0
+> And boy I agree with myself now!  I've done ~7 rounds on this and every
+> damn thing I tried ended up regressing some other case during testing.
 
-On Mon, Dec 28, 2026 at 10:41:42AM +0100, Fabian Lippold wrote:
-> On Mon, Dec 28, 2026 at 10:32:47AM +0100, Uwe Kleine-K=F6nig wrote:
-> > (Orthogonal to that, is it right to not use i2c_device_id in an i2c
-> > driver?)
->=20
-> I left it out on purpose: the sensor is only enumerated through ACPI
-> (OVTI08A1), and the driver needs the clock, the reset GPIO and the
-> CSI-2 endpoint from the firmware description, so it could not work
-> when instantiated by name. The other ACPI-only sensor drivers (ov2740,
-> ov13b10, hi556, ...) do the same. If you prefer to have one I can add
-> it.
+Thanks for spending that much time on it. I ran into the same thing.
 
-If it's known to work and matches best current practise, that's fine for
-me.
+> Qiliang, am I correct in believing that we've never adequately handled
+> this access pattern?  That there's no known previous kernel which did
+> this well?
 
-Bet regards
-Uwe
+For MADV_SEQUENTIAL, yes, as far as I have tested: it was already slow
+on 6.17.
 
---iitfx7iociii43xk
-Content-Type: application/pgp-signature; name="signature.asc"
+For MADV_HUGEPAGE, no, it worked until 7.2. The 2 GiB walk took 1.42 s
+on a 6.17 distro kernel and 0.53 s on the parent of 0b9c0aeba938, with
+read_ahead_kb 8192. That part is a regression.
 
------BEGIN PGP SIGNATURE-----
+Without madvise(), current mainline does fine: 0.6 to 0.9 s and 514 major
+faults, because read-around also covers the pages below the fault.
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAms0WtIACgkQj4D7WH0S
-/k5Qhgf/eRteInjPxBXf1T/bPHFOc+KUURzJBVkpZpEYuVxE4dRddVsNDj5cDvtj
-oFsxHcwYwEFw+nsz3zlNvV02xTeoCSNt3CHTHgLQC6sAMB4S4xrMyUadSHo3bSdc
-4FG3kP52X+R6IUS6mweCOuYDrI3RavmecKL9MWNIBDgunWQCTx+7wOq2CPHEDI9f
-y2RmFkhnLV8rZDQXfW/UPGnDDm1FO4GbCBwm3lFS6YfS1DzEEk/du6TptDT0qT2R
-ZCcSIdbaWNXZz/HzEQ5e9zHpxI/5rnhrzAIKcAy1TiV5fzFnVyrnLMvcByCfIR0q
-Q75GTOQPKz/mS0Sys2xX7rj0O1MXaw==
-=Z8xv
------END PGP SIGNATURE-----
+[...]
 
---iitfx7iociii43xk--
+> I'm presently trying to find an adequate solution which avoids adding a
+> field to the vma to track corner-case readahead mmap access patterns
+> and which avoids newly introducing page-table-peeking into readahead.
+
+I tried something after your first mail that needs neither. When the 2 MiB
+range above a MADV_HUGEPAGE miss is cached and the one below is not, read
+the faulting folio, then the one below it in a separate call, and set
+PG_readahead on the lower one. The fault that reaches the marker reads the
+next folio down. Misses still count in mmap_miss as they do today, but a
+backward walk hardly has any.
+
+The walk then takes 0.38 s with 4 major faults. A mainline run earlier on
+the same day and VM took 16.85 s.
+
+It is not free either. With 8 forked processes reading a cached 2 GiB
+file at random in a smaller memcg, it reads more than mainline (medians
+of 10 runs, 20000 reads per process, measured on an earlier prototype of
+the same idea):
+
+  memcg   mainline (MB)   marker (MB)   change
+  1536M             928           981    +5.7%
+  1792M             729           840   +15.2%
+  1920M             547           622   +13.6%
+
+This comes from random misses that happen to have a cached range above
+and an uncached one below, until mmap_miss stops them. I can send the
+code if it is useful to you.
+
+I have not run your patch yet.
+
+On your first mail: two of the problems on that list are real in v2, so
+please don't take it. In the forked random read case with a cold cache
+and a 1792M memcg, mainline read 1430 MB on average and 1492 MB at most
+over 100 runs, v2 2914 MB and 18604 MB. And with 8 threads walking
+backwards, only 211 to 323 of 400 ranges were mapped with a PMD, against
+361 to 400 on mainline.
+
+I also have to correct my cover letter. I said that loaders copying large
+files out of a mapping hit this. I have since tested memcpy() of a 2 GiB
+file in chunks of 1 to 32 MiB, with 1 and 8 threads: mainline takes 0.3 to
+0.4 s, because the copy only runs backwards within a chunk while the chunks
+themselves move forwards. So far I have seen the slowdown only when a
+whole file is walked backwards.
+
+Thanks,
+Qiliang
