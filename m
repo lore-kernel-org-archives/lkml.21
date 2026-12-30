@@ -1,97 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798638001;
-	b=339lUGplgMRH0zq+9zmmVs8/ht3nHpla9IPk5Jx8mtJb3tc3dsEd1Cpfd23YWFmBrE2Y
-	 Rbf4eCE4aqCvoT/5GaTkjESi2XiFf253IRdaDXI1UxDhemXMi3jFm+bcnnCxPMUmVupwO
-	 TxgLsWdpIbYez71mEoPF2pUFNnzMUQVpYRejGZpHq81094LllnpbE+CPauQYqpAM2ueSv
-	 s5Phq979/+nBku7QWEulRFrRVuirqQoEkiosgbEt3ewgQw1zy5XhMCZD4MvdZv3P/PjjG
-	 oqySJlxcmayEZq6lGlcuZh8X7/uFI1Q8XKQu9wIDveTEEUVlzsdj8It/GVkjgNsA/SA==
+	t=1798638046;
+	b=CGm4dN6xtZHZwl0ChHgQvleWkMshmb+mwy+mAteC1pddINQFcke47uk/mLp/zgnkxeYD
+	 QHJl437+WicBbVyqZXFrOoZLAp09dd3Y9r+D3mJkcFf5nEpqNs4Z++MwpHYkaPxvvw2z6
+	 ykn7C243tyQrqIhOEXSlLg8qtGvV2908jFhTpcb+IVkO+habksFoiZOtHnl0duNW9BTdX
+	 eiJ5eZ6WhdgJWFHGBHtoCz2g/ethpg/Z2JMkTn2vA9rmvgCVHfcrR2JkYp7KbL9qsoQKk
+	 phW15geqGL58gEAj967Z1aAGE5vAQRY4OEVzlIvsygSzQNadtirdJMu6Gm4maNzO4jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798638001;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798638046;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=xcZyQT4doEqFCeIEsGtR8On9gGosYKKVZFjIVXRNl+g=;
-	b=Hc9PMt31Xk0W6LmR97S/vx1tH8HYTvOCnYHwZfUuOEt2wYjlInskDQ/TLabukTLcu0da
-	 hbXLfD61G5UP3zH6qcBjPrjWtXENpvNGvlLYnqLz/1qTIky7FO7WT05wKZ0c6JUCo/ehv
-	 kZH03FS/tSN3ZlodZnIHOCIotS+fvSyyxmBTQHQuASW0/WX2pSxVHkxqxG5o2niXi9SS7
-	 vBgtbIVntNCYGlidtTRz/bvD+lwao6zXubMMnTrH+xnAvBgzoMpAWNtHdUzG92ley5IdV
-	 vNHYdhUFY2/HJ3pjuYipOM/LiK9OhQdj93GJgqiM6L7aPpiEEv9mQY9QsoHeowZOYkg==
+	bh=JVxYvc9bKyfUrxucFNwUIrTePw7562jqHE09bsutrO4=;
+	b=lsDzd7I5la0+xZMt7tchd8uT1oj/cr+Bm2ZACElWxB48tmbMygbsfBFBcxBdEPlNqB34
+	 vAzA8QO0I1sX4lIo1VLtYioPczWK3sqNKYTnv6aiHPbDRAp3C8s07dpoA9znrYjM8p9R7
+	 KTXhKwIS7y6P6NyGgmlDWUq96i/2lHObo9hSR0XZEzgFFtft8dSu8fbQ8a76UBQKaBbml
+	 MvF3L5V6hrHRY74VzVpCDnKvmKrzudmeKJ6zIu2eVjyMUH79oVyWKNOEQnuXpuxxMaSxe
+	 uWcxkyECyYRq0KF6X7FLy3S9PkL+ofy4xrbPv3uH7cTPK7xQAog38SBI6fxMk6FIqng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wdrx2OZE;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PaAKB22L;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA04606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 13:40:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DA04606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAA40606A31F;
+	Wed, 30 Dec 2026 13:40:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wdrx2OZE
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38431138772so8559888eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 05:40:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798638000; x=1799242800; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xcZyQT4doEqFCeIEsGtR8On9gGosYKKVZFjIVXRNl+g=;
-        b=wdrx2OZExu/9MFv47bNWTf9B06pveuksWIpwE/c8mBaccFOQTbNDFM00kbZZYTiMTy
-         kDTc9SSZ0X4/cGGMGUuRPvW6ryhCCMbZ3ZP/5QkFyycBY4r1hL/mnGOV+hD3/Ftftg/G
-         eAOAk47aEWYNiWKxew8sztrNkBxpc+BQwPWTEfpuo0VlV9EKihjP2fepaUqALj6RyHvK
-         ZMy3gY0fIgzzN2E80PWP9P4bBMRwgjkSEwzjZ5Xeoh8ZrQAd/LMcR82PoOlQ1U0HA1Bl
-         0E6W4oBiTRNxl+loLLzlJD9SPXBSC3B/Zp0E9HTOt+7CTIXtU3ZPSrpmbouNwnLj0WPI
-         4vdw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798638000; x=1799242800;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xcZyQT4doEqFCeIEsGtR8On9gGosYKKVZFjIVXRNl+g=;
-        b=KHYJaUmEw9ZZGSDj8NeP+D0qNdW68igFyIU2+HA4aG5EzTy/Jtn5YzXcaGpOLPwhYU
-         NUagKbzvCwjbn+uRohAyquKsnwlCOk3mpnZnyyR1yQnK5HikAJL2sb81k2EDsGc9A7tc
-         j7TiZDpm6saqzNOIQzM6hjOisvkgzXDOERHyp9R0K/+u7b4DVaV36j0hiMJ49bhi+Fs4
-         4Uk8OtVmKQZkQKQqt5z2F66wvoxfY4IWyhGf7VjR/Dmt00wqMKedb2yVqpHv5jQNk+2F
-         NTr16Y1HcGOXf/rWT0xIp8Sjx3+k4UYBGyhaANuyekA0gKM1O6GqpVugDPDlXsptkL7d
-         hDlg==
-X-Forwarded-Encrypted: i=1; AL+hErEeHtL3VeuMwkH3MhiP4faVZHhwjWqK2K7mhqlYqyyDGn9To8nGFeqwul5k+g1RuW/NS7E+eozxvabV5Yo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGe2RjHhfA/0WU75bSpFbxc5IjmfaIaS/0nyvBCv1sD8+xlSAzh
-	Bpm/ta5iCgDw5DV/Jae5OIaPWgn0d5CmLPjOZfnPkmQskQJvUqJmOuxz
-X-Gm-Gg: AZFdTZeQxXL3IXAccQrm8egAzPOyuk93dnxEwpjjBJ8RPFp7ftVqhDLoeAyLM8WG/HX
-	qeQzIh5fFGi1y6GrgzsePlO8+d+GxXuMs5hUG8kEWLhnfRW5ddmKqU8wGJsoMHgAtIM81CdZYAc
-	LtFPf90Iod2ZDXAR5mwQgrmbsNC2z9cE7YIKQh9fXBOQtWMRkZS7lLuz1vQxUTuptn/4npsoGQf
-	Np1SknJnM1Cx/xErZVnBJpy0wQneqvbmYE0bH7lj4a3XbDX6ulyQa1z+ILch7aZlvN/KHHAtUGj
-	4N7Fb8DuFK54pR3pexOwuKGNpMaEJvoOOhsqnm3NiO5WeZOKEP9YH4J3ef6t+guU/YCIg+PGBJ9
-	k4Cu8/f7b0I2W6mDyX+beKfTCf3+x6wOzx26z+zY/V98HGzcK8b5cJo5/2cYoa9xiboOv+8vPhq
-	a1DLUAetBuPDLDviCniBCDWDAcKg4e5F+S71Ros9H3xqh8iF/TaqyWbCeSNDaEqZ7+9wYfM5TjN
-	xTW1nyUF6MKoCnuKe1P5FFU7DF0wtc3OTjmqSFFcFWMZpMgHVJIIiMgspZ35O+ezXFF/yT5JZJy
-	QzckfhmBh+/qulHYT4eAJvNNTY86Yzxc3z1p+aXMrw4RBwb9ed+GIhgNnh8r
-X-Received: by 2002:a05:7300:3b1f:b0:38d:2e62:b835 with SMTP id 5a478bee46e88-38d2e62b90bmr25119871eec.24.1798637999578;
-        Wed, 30 Dec 2026 05:39:59 -0800 (PST)
-Received: from Hruday.lan ([2409:40f2:2081:9cad:66c9:453d:49a7:f53e])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d297552bdsm70569629eec.11.2026.12.30.05.39.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 05:39:59 -0800 (PST)
-From: Hruday Rao <shreeramrahul94@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R . Howlett" <liam@infradead.org>
-Cc: Alice Ryhl <aliceryhl@google.com>,
-	Andrew Ballance <andrewjballance@gmail.com>,
-	Matthew Wilcox <willy@infradead.org>,
-	maple-tree@lists.infradead.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Hruday Rao <shreeramrahul94@gmail.com>,
-	syzbot+caa2ebc5f1f594970675@syzkaller.appspotmail.com
-Subject: [PATCH] maple_tree: use WRITE_ONCE()/READ_ONCE() for dead node parent
-Date: Wed, 30 Dec 2026 19:08:28 +0530
-Message-ID: <20261230133828.12486-1-shreeramrahul94@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PaAKB22L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E01F81F000D9;
+	Wed, 30 Dec 2026 13:40:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798638046;
+	bh=JVxYvc9bKyfUrxucFNwUIrTePw7562jqHE09bsutrO4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=PaAKB22LVE1e66WZUDl525hOmk+G2EvdllEdVwTA0iyHmWFxY11d3ArmtpE7xqf01
+	 9eQmgdIou/J+XI9dJrVkS2P3PmStL3aZFP5cMsfjhrrf8MAW1uc81bzFCU9RWk3HYr
+	 clfeuHmdu5ybobN7cbyHr4pSASiWibKPrd6esJJ7zsX+CRd9MunAaCnNxZHpesAnJj
+	 QBs9DeeUi4Z/1yZKtYv573T3cKLcjntQM8t9Aa8rxtBqTB1moUpvd/U1j+cub2NLvW
+	 z1rfEbSA35lIujKkfA67xE5SJuEZplCKovZg31qlcMM2SikZ4Mj2+bMGiv0jkQzxUW
+	 P2hun24vOXEaQ==
+Date: Wed, 30 Dec 2026 13:40:36 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Haipeng Lin via B4 Relay <devnull+jimmie.lin.gmail.com@kernel.org>
+Cc: jimmie.lin@gmail.com, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] iio: accel: add a driver for the Bosch BMA530
+ and BMA580
+Message-ID: <20261230134036.1d81e455@jic23-hlaptop>
+In-Reply-To: <20261214-b4-bma530-v2-2-b309a8948973@gmail.com>
+References: <20261214-b4-bma530-v2-0-b309a8948973@gmail.com>
+	<20261214-b4-bma530-v2-2-b309a8948973@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,72 +64,374 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-KCSAN reports a data race on node->parent between mte_set_node_dead()
-and ma_dead_node() when a writer replaces a node in an RCU-enabled
-maple tree concurrently with a lockless reader in mtree_load():
+On Mon, 14 Dec 2026 19:15:51 -0500
+Haipeng Lin via B4 Relay <devnull+jimmie.lin.gmail.com@kernel.org> wrote:
 
-  write to 0xffff88810493bb00 of 8 bytes by task 3643 on cpu 1:
-   mte_set_node_dead lib/maple_tree.c:305 [inline]
-   mas_put_in_tree lib/maple_tree.c:1652 [inline]
-   mas_replace_node lib/maple_tree.c:1667 [inline]
-   mas_wr_node_store lib/maple_tree.c:3276 [inline]
-   mas_wr_store_entry+0x3c1f/0x5ac0 lib/maple_tree.c:3606
+> From: Haipeng Lin <jimmie.lin@gmail.com>
+> 
+> Add a basic I2C driver for the BMA5 family of accelerometers with raw
+> acceleration and temperature read on demand with selectable range and
+> output data rate in continuous mode, and a mount matrix.
+> 
+> Feature engine and FIFO are not implemented and left unused.
+> 
+> Add the driver to the MAINTAINERS entry.
+> 
+> The datasheets specify BMA530 (0xc2) and BMA580 (0xc4) so these IDs are
+> recognized by the driver.
+> 
+> Feature tested on Motorola Moto Pad (2026) XT2575 with BMA530 (0xc0).
+> The feature-engine configuration registers of the chip on this device
+> accept the BMA530's documented reset values but has ID 0xc0 for an
 
-  read to 0xffff88810493bb00 of 8 bytes by task 3646 on cpu 0:
-   ma_dead_node lib/maple_tree.c:505 [inline]
-   mtree_lookup_walk lib/maple_tree.c:3049 [inline]
-   mtree_load+0x3fd/0x600 lib/maple_tree.c:5822
+Probably yet another variant that was never on general release.
 
-  value changed: 0xffff888100b7f70e -> 0xffff88810493bb00
+> unknown reason.
+> 
+> Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
 
-mte_set_node_dead() stores a self-pointer into node->parent before
-smp_wmb(), and ma_dead_node() loads node->parent after smp_rmb() to
-detect whether a node was retired while the reader inspected its pivots
-and slots.  Using plain accesses allows the compiler to tear, reload,
-or cache node->parent, breaking LKMM pairing guarantees for the
-barriers and triggering KCSAN.
+https://sashiko.dev/#/patchset/20261214-b4-bma530-v2-0-b309a8948973%40gmail.com
+Has some useful feedback, particularly around locking.
 
-Use WRITE_ONCE() in mte_set_node_dead() and READ_ONCE() in
-ma_dead_node() to mark both sides of the concurrent access.  Keep
-smp_wmb() after the write and smp_rmb() before the read because the
-ordering protects subsequent writes reusing the dead node (e.g. via
-kfree_rcu() or mat_add()) and prior reads of its pivots and slots.
+Fairly clean for a new driver submission so only minor feedback inline.
 
-Reported-by: syzbot+caa2ebc5f1f594970675@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=caa2ebc5f1f594970675
-Fixes: 54a611b60590 ("Maple Tree: add new data structure")
-Signed-off-by: Hruday Rao <shreeramrahul94@gmail.com>
----
- lib/maple_tree.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Thanks,
 
-diff --git a/lib/maple_tree.c b/lib/maple_tree.c
-index f7f51f1b40d9..d3939ad96eed 100644
---- a/lib/maple_tree.c
-+++ b/lib/maple_tree.c
-@@ -302,7 +302,9 @@ static inline struct maple_node *mas_mn(const struct ma_state *mas)
-  */
- static inline void mte_set_node_dead(struct maple_enode *mn)
- {
--	mte_to_node(mn)->parent = ma_parent_ptr(mte_to_node(mn));
-+	struct maple_node *node = mte_to_node(mn);
-+
-+	WRITE_ONCE(node->parent, ma_parent_ptr(node));
- 	smp_wmb(); /* Needed for RCU */
- }
- 
-@@ -502,7 +504,8 @@ static __always_inline bool ma_dead_node(const struct maple_node *node)
- 
- 	/* Do not reorder reads from the node prior to the parent check */
- 	smp_rmb();
--	parent = (void *)((unsigned long) node->parent & ~MAPLE_NODE_MASK);
-+	parent = (void *)((unsigned long)READ_ONCE(node->parent) &
-+			  ~MAPLE_NODE_MASK);
- 	return (parent == node);
- }
- 
--- 
-2.43.0
+Jonathan
+
+> diff --git a/drivers/iio/accel/bma530.c b/drivers/iio/accel/bma530.c
+> new file mode 100644
+> index 000000000000..83192ff5f2c8
+> --- /dev/null
+> +++ b/drivers/iio/accel/bma530.c
+
+> +/*
+> + * Wait for a valid sample for up to two periods of the slowest output
+> + * data rate (12.5 Hz) after a configuration change.
+> + */
+> +#define BMA530_ACC_DATA_POLL_US		2000
+> +#define BMA530_ACC_DATA_TIMEOUT_US	160000
+> +
+> +#define BMA530_ODR_MIN			3	/* 12.5 Hz (0x3) */
+
+Not sure we need this when we can just use the define you'll be adding for 12_5
+
+> +#define BMA530_ODR_DEFAULT		6	/* 100 Hz (0x6) */
+
+Add defines for the various ODR values rather than having a _DEFAULT + comment.
+Then we can see at the call what you are setting it to by default.
+
+> +#define BMA530_RANGE_DEFAULT		1	/* +-4 g (0x1) */
+
+Same for this.
+
+
+> +static int bma530_set_config(struct bma530_data *data, u8 odr, u8 range)
+> +{
+> +	unsigned int status;
+> +	int ret;
+> +
+> +	/* The accelerometer must be disabled while it is being configured. */
+> +	ret = bma530_set_enabled(data, false);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = regmap_write(data->regmap, BMA530_REG_ACC_CONF_1,
+> +			   BMA530_POWER_MODE_HPM |
+> +			   FIELD_PREP(BMA530_ACC_BWP, BMA530_ACC_BWP_NORMAL) |
+> +			   FIELD_PREP(BMA530_ACC_ODR, odr));
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = regmap_update_bits(data->regmap, BMA530_REG_ACC_CONF_2,
+> +				 BMA530_ACC_RANGE,
+> +				 FIELD_PREP(BMA530_ACC_RANGE, range));
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = regmap_read(data->regmap, BMA530_REG_CONFIG_STATUS, &status);
+> +	if (ret)
+> +		return ret;
+> +	if (status & BMA530_ACC_CONF_ERR)
+> +		return -EINVAL;
+> +
+> +	ret = bma530_set_enabled(data, true);
+
+Sashiko calls this out.  Roll back is tricky on error and another attempt
+to set the config should clean things up. So probably leave it as it stands
+rather than attempting to get back to a valid state.
+
+> +	if (ret)
+> +		return ret;
+> +
+> +	data->odr = odr;
+> +	data->range = range;
+> +
+> +	return 0;
+> +}
+
+> +/*
+> + * The first transaction selects the I2C or SPI interface after power-on.
+> + * The result is invalid and is not acknowledged on I2C.
+> + * Discard it and read the chip ID again.
+
+This is odd enough I'd not hide it in this helper which one day may get called
+in other locations than power up.  Just put this code inline in both places
+it is used with the comment on why the first read is there.
+
+> + */
+> +static int bma530_read_chip_id(struct bma530_data *data, unsigned int *chip_id)
+> +{
+> +	regmap_read(data->regmap, BMA530_REG_CHIP_ID, chip_id);
+> +
+> +	return regmap_read(data->regmap, BMA530_REG_CHIP_ID, chip_id);
+> +}
+> +
+> +static int bma530_read_accel(struct bma530_data *data, unsigned int axis,
+> +			     int *val)
+> +{
+> +	__le16 sample[BMA530_NUM_AXES];
+> +	int ret, err;
+> +
+> +	/*
+> +	 * ACC_DATA_0 through ACC_DATA_5 must be read in a single burst.
+> +	 * Reads as 0x8000 (ACC_DATA_INVALID) until ready.
+The datasheet is a little unclear on whether this sequence is needed to prevent
+individual axis value tearing or whether it is just about consistent sets.
+Ah well, I guess doing it this way avoids any potential problems.
+
+
+> +	 */
+> +	ret = read_poll_timeout(regmap_bulk_read, err,
+> +				err || sample[axis] != BMA530_ACC_DATA_INVALID,
+> +				BMA530_ACC_DATA_POLL_US,
+> +				BMA530_ACC_DATA_TIMEOUT_US, false,
+> +				data->regmap, BMA530_REG_ACC_DATA_X,
+> +				sample, sizeof(sample));
+> +	if (ret)
+> +		return ret;
+> +	if (err)
+> +		return err;
+> +
+> +	*val = sign_extend32(le16_to_cpu(sample[axis]), 15);
+> +	return IIO_VAL_INT;
+> +}
+> +
+> +static int bma530_read_temp(struct bma530_data *data, int *val)
+> +{
+> +	unsigned int regval;
+> +	int ret;
+> +
+> +	ret = regmap_read(data->regmap, BMA530_REG_TEMP_DATA, &regval);
+> +	if (ret)
+> +		return ret;
+> +	if (regval == BMA530_TEMP_DATA_INVALID)
+> +		return -EAGAIN;
+
+Add a comment on why we'd expect a future read to succeed.
+
+> +
+> +	*val = sign_extend32(regval, 7);
+> +	return IIO_VAL_INT;
+> +}
+> +
+> +static int bma530_read_raw(struct iio_dev *indio_dev,
+> +			   struct iio_chan_spec const *chan,
+> +			   int *val, int *val2, long mask)
+> +{
+> +	struct bma530_data *data = iio_priv(indio_dev);
+> +	unsigned int regval;
+> +	int ret;
+> +
+> +	switch (mask) {
+> +	case IIO_CHAN_INFO_RAW: {
+> +		if (chan->type == IIO_TEMP)
+> +			return bma530_read_temp(data, val);
+> +
+> +		guard(mutex)(&data->lock);
+> +		return bma530_read_accel(data, chan->address, val);
+> +	}
+> +	case IIO_CHAN_INFO_OFFSET:
+> +		*val = BMA530_TEMP_OFFSET;
+> +		return IIO_VAL_INT;
+> +	case IIO_CHAN_INFO_SCALE:
+> +		if (chan->type == IIO_TEMP) {
+> +			*val = MILLIDEGREE_PER_DEGREE;
+> +			return IIO_VAL_INT;
+> +		}
+> +		ret = regmap_read(data->regmap, BMA530_REG_ACC_CONF_2, &regval);
+> +		if (ret)
+> +			return ret;
+> +		regval = FIELD_GET(BMA530_ACC_RANGE, regval);
+> +		*val = bma530_scale_table[regval][0];
+> +		*val2 = bma530_scale_table[regval][1];
+> +		return IIO_VAL_INT_PLUS_NANO;
+> +	case IIO_CHAN_INFO_SAMP_FREQ:
+> +		ret = regmap_read(data->regmap, BMA530_REG_ACC_CONF_1, &regval);
+
+It came up in v1 review. I'd enable the regmap cache from the start.
+Whilst doing so adds a fair line count, it is all easy to check stuff and
+then we don't need to think about whether it makes sense to cache data here etc.
+
+> +		if (ret)
+> +			return ret;
+> +		regval = FIELD_GET(BMA530_ACC_ODR, regval);
+> +		if (regval < BMA530_ODR_MIN ||
+> +		    regval >= BMA530_ODR_MIN + ARRAY_SIZE(bma530_odr_table))
+> +			return -EINVAL;
+> +		regval -= BMA530_ODR_MIN;
+> +		*val = bma530_odr_table[regval][0];
+> +		*val2 = bma530_odr_table[regval][1];
+> +		return IIO_VAL_INT_PLUS_MICRO;
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +}
+
+> +
+> +static int bma530_probe(struct i2c_client *client)
+> +{
+> +	struct device *dev = &client->dev;
+> +	struct iio_dev *indio_dev;
+> +	struct bma530_data *data;
+> +	unsigned int val;
+> +	size_t max_read;
+> +	int ret;
+> +
+> +	/*
+> +	 * All three axes must be read in one burst so that they belong to
+> +	 * the same sample. Require I2C block reads.
+
+Hmm. As above. The data sheet is vague on whether appropriate register pair reads
+are guaranteed not to tear or if that protection only works for the whole
+6 register set. 
+
+> +	 */
+> +	if (!i2c_check_functionality(client->adapter, I2C_FUNC_I2C) &&
+> +	    !i2c_check_functionality(client->adapter, I2C_FUNC_SMBUS_I2C_BLOCK))
+> +		return dev_err_probe(dev, -EOPNOTSUPP, "burst reads required\n");
+> +
+> +	indio_dev = devm_iio_device_alloc(dev, sizeof(*data));
+> +	if (!indio_dev)
+> +		return -ENOMEM;
+> +
+> +	data = iio_priv(indio_dev);
+> +	ret = devm_mutex_init(dev, &data->lock);
+> +	if (ret)
+> +		return ret;
+> +
+> +	data->regmap = devm_regmap_init_i2c(client, &bma530_regmap_config);
+> +	if (IS_ERR(data->regmap))
+> +		return dev_err_probe(dev, PTR_ERR(data->regmap),
+> +				     "failed to set up the register map\n");
+> +
+> +	max_read = regmap_get_raw_read_max(data->regmap);
+> +	if (max_read && max_read < BMA530_NUM_AXES * sizeof(__le16))
+> +		return dev_err_probe(dev, -EOPNOTSUPP, "short maximum read length\n");
+> +
+> +	ret = devm_regulator_get_enable(dev, "vdd");
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to enable VDD\n");
+> +
+> +	/*
+> +	 * Recommended waiting time before the first register access
+> +	 * (BMA530 Datasheet Figure 1)
+> +	 */
+> +	fsleep(3000);
+> +
+> +	ret = iio_read_mount_matrix(dev, &data->orientation);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = bma530_read_chip_id(data, &val);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to read the chip ID\n");
+> +
+> +	if (val != BMA530_CHIP_ID && val != BMA580_CHIP_ID)
+> +		dev_info(dev, "unknown chip ID 0x%02x\n", val);
+> +
+> +	ret = bma530_wake(data);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to wake sensor\n");
+> +
+> +	ret = devm_add_action_or_reset(dev, bma530_disable, data);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = regmap_read(data->regmap, BMA530_REG_HEALTH_STATUS, &val);
+> +	if (ret)
+> +		return ret;
+> +	if ((val & BMA530_HEALTH_OK) != BMA530_HEALTH_OK)
+> +		dev_warn(dev, "sensor health status 0x%02x\n", val);
+> +
+> +	ret = bma530_set_config(data, BMA530_ODR_DEFAULT, BMA530_RANGE_DEFAULT);
+
+See above. I'd rather see defines used here that tell me what those default values
+are than a magic _DEFAULT.
+
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to configure\n");
+> +
+> +	indio_dev->name = client->name;
+
+Hard code this, or get it from a chip specfic table via data in the tables.
+There are all sorts of fun corner cases that occur in getting names from other
+sources.  You might be fine here, but I'd rather not think about it!
+
+> +	indio_dev->info = &bma530_info;
+> +	indio_dev->channels = bma530_channels;
+> +	indio_dev->num_channels = ARRAY_SIZE(bma530_channels);
+> +	indio_dev->modes = INDIO_DIRECT_MODE;
+> +
+> +	i2c_set_clientdata(client, indio_dev);
+> +
+> +	return devm_iio_device_register(dev, indio_dev);
+> +}
+> +
+> +static int bma530_suspend(struct device *dev)
+> +{
+> +	struct bma530_data *data = iio_priv(dev_get_drvdata(dev));
+> +
+> +	guard(mutex)(&data->lock);
+> +
+> +	return bma530_set_sleep_state(data, true);
+> +}
+> +
+> +static int bma530_resume(struct device *dev)
+> +{
+> +	struct bma530_data *data = iio_priv(dev_get_drvdata(dev));
+> +	unsigned int chip_id;
+> +	int ret;
+> +
+> +	guard(mutex)(&data->lock);
+> +
+> +	/*
+> +	 * VDD may have been cut while suspended, e.g. across hibernation,
+> +	 * which resets the interface selection and the configuration
+> +	 * registers.
+
+If we are supporting vdd getting cut, good to actually control it.
+So do a regulator disable in the suspend path and reenable it here.
+That may allow it to power down on devices where it isn't just cut
+during suspend.  That will mean you can't use devm_regulator_get_enabled() though
+and will have to register your own disable callback.
+
+
+> +	 */
+> +	ret = bma530_read_chip_id(data, &chip_id);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = bma530_wake(data);
+> +	if (ret)
+> +		return ret;
+> +
+> +	return bma530_set_config(data, data->odr, data->range);
+> +}
+> +
+> +static DEFINE_SIMPLE_DEV_PM_OPS(bma530_pm_ops, bma530_suspend, bma530_resume);
+
 
