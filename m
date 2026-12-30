@@ -1,90 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798622452;
-	b=vSZZgvBvzy2fEQAwKpFdoZHcbzTE8CjGe+XW9JKHSqWKWAq5H4SJyiMszurDZKdNUPJV
-	 gLTcd78lywTewtSM2WSHPHGML1YP+h3D5rOqbfeFuQNeSUZsDg07bIeNUCldZF9Iyzttz
-	 3BXyfrO9J7CZOUJDZ3qKdCNIr95mubilQRL9kUMAwF1FHwBT13SE1rOvTYH7l+DX7Ardn
-	 Crd96oDJH4l3pcOyXp7R85FsBoBvAB16D5fTOKMMZe0Q5Cm+CqH1NCfcQpOZQKEFPhxXb
-	 5yXMGYJNyZ1s+/FM70/vnx56+T1eYsBLR/c/LAInHpkD5nolN5YaYkBJ/OAOcKD7qNA==
+	t=1798622532;
+	b=nD7t9Ccqqs2BFgILqLlGX8TZr3zD11Ufs04X5Jxh6HUcGFoaAIlPzaXtZk2iYCpIwFOS
+	 CYNKwC0FJa5uk7AX9L/hj6MA2mnn1BZHh1up7sFH3ch/ja3x8BsIw3mB3srMbWYglk7NM
+	 zA8u2comg8VjrNzHuPsJW8SFa1eXzcgrBhlRfhvEFQGFooir1BPm6l3PRk3aZjO0cXBjw
+	 JsSWKR2TKufDyyv1lVkotZBkZaZt81jB/nG2SlID0S+k5tDWaKDjeL50AtfqrrT4RzSPd
+	 YmWm1OeQRc8p3SAuFQxhA3Xt0uq84uSbwUNGJLwiZq6dS2NobPQT65C8azJHpV9eK2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798622452;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=mC3YYfZi0+/Oe3tqIoGOYGZVNGd2xgwzPgehqeQKes8=;
-	b=5i5CF4oRz677PKK1QlHrzBy9jeRf3R3VGu6GkIxc6tIdEQt/z3ZGrfgl5NujFoQ14q+l
-	 HFKy+nus7kB/IDVgVoz3NdydpI7IFFieAeeNmtAntn/xm8ApSEMnD4GTNR9VY0KvyGlST
-	 TCJU9BA067XtvJO451FhRnrE2HZZLGreW/L1dsMs5r5s8NMpUzQ5cQcaQpUSjzjlgVUvy
-	 rIS/siPr1xCVcWWT81GtfgwN9UfPqDbr6aKouZ7IMFokf77rCWxOejtthqVOzDwBT1MmI
-	 jNeO+g1Ccsiv9z3z8UHJAK/F+7eJQri970MMhrscEE6LPEIwe8tsZU0iBNqITQypp7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798622532;
+	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=BLJIi1nm7G4nWMxT4ujo7hJDc883apNrT/hxQrnOxr4=;
+	b=jS4WWaIOOLvPeFVmt9098dUg+KO6N/PgySiSg9sCCHtPGsbqnD6wyxXZL8mKjQkvpQ2A
+	 mpjkYy//jTm+Z2xhQDNap78Ry17EqEPVRdVQ/tbyFUF/rpAIA3LTofSmLHu65OSK9RceM
+	 sSBtcHoRVhv/Q2vEdIZE9T/ACyiRwGYQ6vMqVadODCfJkdWqg9JPSt/G5upVAEx64OnsK
+	 M5x3odoEvRBhBcF4L9WE+uW6mDR53t9f2b+6nsxsuuuEESM6vq2KGwYD7Kd4YvGqLVBvp
+	 7lZ94qJ8o6jQTBmywfVAXbUcpcVVbE3bx4IuuDjr9YSArj2I+GbVvSgkbC4ytXBfS+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=LLuNJm44;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.94.104
+Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7672606A687
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 09:20:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7672606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=LLuNJm44
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4f157907a7dso2381134f8f.2
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 01:20:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798622450; x=1799227250; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mC3YYfZi0+/Oe3tqIoGOYGZVNGd2xgwzPgehqeQKes8=;
-        b=LLuNJm44Uka91FQYU3Wb3OIg9hCDzU5K1jU3bz9UhuzI824DLTVLkv11J+twMvnFig
-         pRq59Q5o/aprunZSq8LClY/1+KQEZArIPB8pBZhfsNpufwwu4XxKN/CLB9QC1E+4T5gg
-         0dmORXDXTw3LJU+QCZfykyYeP0DtD8fPe8gz6F7rYuU0KXwFfY+QQ9Xehyaz+fRIzOHz
-         CZoUNf3ZsP0YaYJVUFUI0DWTwM8RrguBsMNcA8hTOQ8oa9sm4aTowfpeqN2ZVDBvZEgD
-         CndJ0epJUYZBdifK065b85n7w0Jh66kVx5+4qcOGrKNqylj0D7PLX3XxxGZfg7gPnlrH
-         a4+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798622450; x=1799227250;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mC3YYfZi0+/Oe3tqIoGOYGZVNGd2xgwzPgehqeQKes8=;
-        b=NM9cW3sSgy8X+3CqUKTiBMmVv8/70wa2TOyURtYQnSKDwNsrXR+3HhlPcqwfKHybsi
-         g6nBlP47n9lRnFKt6wXHCwCAsxB+6e6LHZhh+NQQNtySjLZ174lGkCTLlVH8ERSbIcTH
-         25Pvg5eUPbISFOFIL+CcmRFkwlepBpu5DomyGU53mYNnxEkL8YpWP4rh9lOiM+Iwoew7
-         Skjc5pu/QEKtmfnjXshul0+E5TFr2TZ7qR104c7VfjaprV9aWUlnkLSLlMNN8MWlgVMo
-         T3O52b3sOzhA1sMxjfDjh0imh3Wvj3ezWesQYOSHKkKlGo2+8/LmWIwKHVK3wd9HCkCs
-         yZkQ==
-X-Forwarded-Encrypted: i=1; AL+hErEXJtw3e+weVLuYNsE10eAVKqRJAenrRSaB3PXJHx8XqUdqM+jjPRKuou4XNJU1+PdcDzaaNNTOZ2Nf1L0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEeEpM3kZ95AqYavSctrg6EzFAJJHU6v7eZkaxSepvHUtmNQ5d2
-	15HNR7VXGKvGEWHjs2qhnYMD2neigDtVwLnRLf/bspue7F+g+ELfBkey5yNztVl4NVMEe4nlSGV
-	D0hPb
-X-Gm-Gg: AZFdTZexiaiL0zfNsoWGXe1WTsvhCcmW1am7A+9HSXCeGLQTlrF57xPNsTPJ4RWGJRn
-	5t0/iWlCcoOeABs9gqDIBkWnB1ey02rQSOmAC1BfmnN2fWJ3YKWyrAETdDTKNiS9Mb70rJDZIY0
-	WVCRjgnMax4o0qH/dva0QyicOjkVnMmsK5a5AM2H0A8r9LFf2vfDhlfwridVXMTIs016tH9ZhTZ
-	fyd4vZb5m3MCUHxeBJoUr2onW18zS7cPIyx6VRK/FSw6r8Xx0rWNvde1Ff3x0azveADzyoH+U/x
-	f4zz12FApBSwYTqInlbdJF+L6m7HP7vqiKeJCoVKyd+433WppGQ47881TZmXmyE+AU0B3D2xLeL
-	0F6NvwgYNfxTvdWZeCtCrPIsC9m+4STj8csU5vc51VN2tMS9iN4dHI5qhI8x00ITnsOiyqbwoGb
-	DTtczGFuJp9mD7hngQX2mQuKw4I4TRajDxAEqFiEYvEYIjSBUHJavVvie4rZRYMsHymClCLoZrG
-	GM1IPztg9FxjpGZ9Gvl4/NDaVs/whJ6AFEAEuTKaZnjAlNwsYrhmgsizZt9/4CELBeeRaoPY/RX
-	CFeVbHnbNrV/54mU2qGIF6gS8ks3uNzhLJe5J9TbkWEOE8CwP37jd9OKFsIMJGi7Uve041URvT7
-	D8CV0sWl0CrF+Y2I=
-X-Received: by 2002:a05:600c:4f4c:b0:4bf:341a:a8 with SMTP id 5b1f17b1804b1-4bf341a0169mr167899945e9.28.1798622450022;
-        Wed, 30 Dec 2026 01:20:50 -0800 (PST)
-Received: from ?IPV6:2001:a61:13d0:5801:c7a:d8f8:a0f5:f179? ([2001:a61:13d0:5801:c7a:d8f8:a0f5:f179])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb95c42e5sm628787795e9.10.2026.12.30.01.20.49
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 30 Dec 2026 01:20:49 -0800 (PST)
-Message-ID: <5ff69386-78bc-4072-8ef4-abacf05d3735@suse.com>
-Date: Wed, 30 Dec 2026 10:20:48 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57050606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 09:22:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57050606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.177])
+	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jzl2W5j47z1rrjL
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 17:21:55 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.112])
+	by mail.maildlp.com (Postfix) with ESMTP id 5371C4083D
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 17:22:01 +0800 (CST)
+Received: from huawei.com (unknown [10.67.174.193])
+	by APP1 (Coremail) with UTF8SMTPA id cCh0CgDHsJclzTRr05JkDA--.33838S2;
+	Wed, 30 Dec 2026 17:22:01 +0800 (CST)
+From: Luo Gengkun <luogengkun@huaweicloud.com>
+To: yu.c.chen@intel.com,
+	jhladky@redhat.com
+Cc: bsegall@google.com,
+	dietmar.eggemann@arm.com,
+	hang.zhengyang1010@gmail.com,
+	jemmywong512@gmail.com,
+	juri.lelli@redhat.com,
+	kprateek.nayak@amd.com,
+	linux-kernel@vger.kernel.org,
+	luogengkun@huaweicloud.com,
+	mgorman@suse.de,
+	mingo@redhat.com,
+	pauld@redhat.com,
+	peterz@infradead.org,
+	rostedt@goodmis.org,
+	tim.c.chen@linux.intel.com,
+	vincent.guittot@linaro.org,
+	vschneid@redhat.com
+Subject: [PATCH v2] sched/cache: Fix nr_running_avg getting stuck on small changes
+Date: Wed, 30 Dec 2026 09:52:51 +0000
+Message-Id: <20261230095251.3770870-1-luogengkun@huaweicloud.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <ay5Sfn2TSwKYm5dB@chenyu-dev>
+References: <ay5Sfn2TSwKYm5dB@chenyu-dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,41 +74,205 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] USB: cdc-acm: send ZLP to Uno R3 clones with a fake
- 16U2
-To: Alan Almeida <alan241093@gmail.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261229170442.621087-1-alan241093@gmail.com>
-Content-Language: en-US
-From: Oliver Neukum <oneukum@suse.com>
-In-Reply-To: <20261229170442.621087-1-alan241093@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:cCh0CgDHsJclzTRr05JkDA--.33838S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxKw1kuF43ZrWxWF1fXr1UJrb_yoWxZry8pr
+	WagF13tF4vvrn2ga4qyw1UXr15G3W3GryUtw17KF4F93s09w1Yyry8Kr4FvFWUA398Aaya
+	yFZ8Kr17CryUKF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9014x267AKxVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4U
+	JVW0owA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oV
+	Cq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0
+	I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r
+	4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIFxwACI402YVCY1x02628v
+	n2kIc2xKxwCY1x0262kKe7AKxVW8ZVWrXwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7x
+	kEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E
+	67AF67kF1VAFwI0_GFv_WrylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCw
+	CI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1x
+	MIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIda
+	VFxhVjvjDU0xZFpf9x0pRHUDLUUUUU=
+X-CM-SenderInfo: 5oxrwvpqjn3046kxt4xhlfz01xgou0bp/
 
+When updating nr_running_avg, the current code truncates
+(sample - avg) / divisor toward zero.
+If the magnitude of the difference is less than the divisor, the
+update is zero. As a result, nr_running_avg may never converge to
+a steady sample and can stay above the LLC limit after a load drop.
 
+Rounding the integer update away from zero would restore convergence.
+However, even small deltas could then make nr_running_avg oscillate
+across the LLC limit and incorrectly allow cache-aware scheduling.
 
-On 29.12.26 18:04, Alan Almeida wrote:
-> Some Arduino Uno R3 clones have a USB chip that is marked ATmega16U2 but
-> is a different part with its own firmware. It uses the VID and PID of the
-> genuine board (2341:0043).
-> 
-> Its firmware passes data from the host on only after a short packet or
-> after 1024 bytes. A write whose length is a multiple of 64 bytes gets
-> stuck until a shorter one follows.
-> 
-> Set SEND_ZERO_PACKET for it, so that such writes end with a zero-length
-> packet. Match on bcdDevice, which is 1.00 on the clone and 0.01 in the
-> genuine firmware.
-> 
-> This does not help with another bug of the chip: it stops accepting data
-> when a single write is longer than 1024 bytes by a full packet or more.
-> 
-> Tested with v7.0 on such a clone (marked MEGA16U2 2248 PH M3E28Q): 64 byte
-> writes to the Uno bootloader get 32 of 32 replies in three runs, and none
-> without this change until a shorter write follows.
-> 
-> Link: https://github.com/iwtga/uno-r3-fake-16u2
-> Assisted-by: Claude:claude-opus-5-6
-> Signed-off-by: Alan Almeida <alan241093@gmail.com>Acked-by: Oliver Neukum <oneukum@suse.com>
+To fix both problems, keep nr_running_avg in fixed point using
+SCHED_FIXEDPOINT_SHIFT. Initialize the average with the first
+nonzero sample. Round the update away from zero and round the
+average to the nearest integer only when checking the LLC limit.
+
+In addition, LLCs on asymmetric systems can have different numbers
+of CPUs. Fix the divisor at 4, the value used for a 16-CPU LLC(SMT2), so
+the sample weight does not depend on which CPU scans the group.
+
+Both examples start with nr_running_avg = 0 and use the default
+llc_aggr_tolerance of 1.
+
+"before" shows nr_running_avg with the original integer update.
+"after (Q10)" shows nr_running_avg in fixed point (scaled by 1024).
+"after (count)" shows the rounded thread count used in the LLC check.
+
+1. Two busy sem workers (8 CPUs per LLC, SMT4)
+
+For comparison, "round-away" uses the original divisor of 2 and
+rounds the integer update away from zero.
+
+epoch            1     2     3     4     5     6     7     8     9    10
+sample           2     1     2     1     2     2     1     2     1     2
+before           1     1     1     1     1     1     1     1     1     1
+round-away       1     1     2     1     2     2     1     2     1     2
+after (Q10)   2048  1792  1856  1648  1748  1823  1623  1730  1553  1677
+after (count)    2     2     2     2     2     2     2     2     2     2
+
+At epochs 4, 7 and 9, missing one worker lets the group pass the
+LLC check with integer round-away. With fixed point, the rounded
+count stays at 2.
+
+10,000-epoch simulation on a 2-thread workload (sample=1 on miss, 2 otherwise):
+
+  miss rate   integer round-away   fixed-point (count == 1)
+  ---------   ------------------   ------------------------
+      4%              4.00%              1 / 10000 (0.01%)
+      8%              8.00%             18 / 10000 (0.18%)
+     13%             13.00%             85 / 10000 (0.85%)
+
+2. Load drops from 10 to 4 at epoch 11 (16 CPUs per LLC, SMT2)
+
+epoch            1     2     3     4     5     6     7     8     9    10
+sample          10    10    10    10    10    10    10    10    10    10
+before           2     4     5     6     7     7     7     7     7     7
+after (Q10)  10240 10240 10240 10240 10240 10240 10240 10240 10240 10240
+after (count)   10    10    10    10    10    10    10    10    10    10
+
+epoch           11    12    13    14    15    16    17    18    19    20
+sample           4     4     4     4     4     4     4     4     4     4
+before           7     7     7     7     7     7     7     7     7     7
+after (Q10)   8704  7552  6688  6040  5554  5189  4915  4710  4556  4441
+after (count)    9     7     7     6     5     5     5     5     4     4
+
+Fixes: deee5e27d5b6 ("sched/cache: Disable cache aware scheduling for processes with high thread counts")
+Signed-off-by: Luo Gengkun <luogengkun@huaweicloud.com>
+---
+Changes in v2:
+- Store nr_running_avg in fixed point (SCHED_FIXEDPOINT_SHIFT) and round
+  to the nearest integer only in exceed_llc_nr(), avoiding integer
+  round-away oscillations on transient sample dips (such as a sibling
+  thread briefly blocked on sem_wait) as pointed out by Chen Yu.
+- Initialize nr_running_avg directly with the first nonzero sample
+  instead of ramping up from 0.
+- Rename update_avg_scale() to update_nr_running_avg() and fix the
+  divisor at 4 so the EWMA weight does not vary across asymmetric LLCs.
+- Use READ_ONCE()/WRITE_ONCE() when updating nr_running_avg to pair with
+  lockless readers in exceed_llc_nr().
+
+10,000-epoch simulation on a 2-thread workload (sample=1 on miss, 2 otherwise):
+
+  miss rate   integer round-away   fixed-point (count == 1)
+  ---------   ------------------   ------------------------
+      5%              5.00%                2 / 10000 ( 0.02%)
+     10%             10.00%               43 / 10000 ( 0.43%)
+     20%             20.00%              380 / 10000 ( 3.80%)
+     30%             30.00%             1273 / 10000 (12.73%)
+     40%             40.00%             2842 / 10000 (28.42%)
+     50%             50.00%             5026 / 10000 (50.26%)
+
+Fixed point suppresses false drops at low miss rates (e.g., 4-13% in the
+sem workload), while higher miss rates still degrade toward the sample
+rate. I am exploring follow-up improvements to better handle high-miss
+workloads.
+
+Link to v1: https://lore.kernel.org/all/20261225093928.3548663-1-luogengkun@huaweicloud.com/
+---
+ include/linux/sched.h |  2 +-
+ kernel/sched/fair.c   | 37 ++++++++++++++++++++++---------------
+ 2 files changed, 23 insertions(+), 16 deletions(-)
+
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index 1c31e31ec8c3..6ad93ad1e64f 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -2398,7 +2398,7 @@ struct sched_cache_group {
+ 	struct sched_cache_time __percpu *pcpu_sched;
+ 	raw_spinlock_t lock;
+ 	unsigned long epoch;
+-	u64 nr_running_avg;
++	u64 nr_running_avg;	/* Scaled by SCHED_FIXEDPOINT_SCALE */
+ 	unsigned long next_scan;
+ 	unsigned long footprint;
+ 	int cpu;
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index 44dbc3a02668..4271ee4d143c 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -1504,7 +1504,9 @@ static bool exceed_llc_nr(struct sched_cache_group *grp, int cpu)
+ 	if (scale == INT_MAX)
+ 		return false;
+ 
+-	return !fits_llc_nr(READ_ONCE(grp->nr_running_avg) * cpu_smt_num_threads,
++	return !fits_llc_nr(cpu_smt_num_threads *
++			    DIV_ROUND_CLOSEST_ULL(READ_ONCE(grp->nr_running_avg),
++						  SCHED_FIXEDPOINT_SCALE),
+ 			    scale * per_cpu(sd_llc_size, cpu));
+ }
+ 
+@@ -1969,22 +1971,27 @@ static void task_tick_cache(struct rq *rq, struct task_struct *p)
+ 	}
+ }
+ 
+-static inline void update_avg_scale(u64 *avg, u64 sample)
++static inline void update_nr_running_avg(u64 *avg, u64 sample)
+ {
+-	int factor = per_cpu(sd_llc_size, raw_smp_processor_id());
+-	s64 diff = sample - *avg;
+-	u32 divisor;
+-
+ 	/*
+-	 * Scale the divisor based on the number of CPUs contained
+-	 * in the LLC. This scaling ensures smaller LLC domains use
+-	 * a smaller divisor to achieve more precise sensitivity to
+-	 * changes in nr_running, while larger LLC domains are capped
+-	 * at a maximum divisor of 8 which is the default smoothing
+-	 * factor of EWMA in update_avg().
++	 * On asymmetric systems, LLCs may have different numbers of CPUs.
++	 * Use a base weight of 1/4 regardless of which CPU scans the group.
+ 	 */
+-	divisor = clamp_t(u32, (factor >> 2), 2, 8);
+-	*avg += div64_s64(diff, divisor);
++	u32 divisor = 4;
++	u64 val = READ_ONCE(*avg);
++
++	sample <<= SCHED_FIXEDPOINT_SHIFT;
++	if (sample == val)
++		return;
++
++	if (!val)
++		val = sample;
++	else if (sample > val)
++		val += DIV_ROUND_UP_ULL(sample - val, divisor);
++	else
++		val -= DIV_ROUND_UP_ULL(val - sample, divisor);
++
++	WRITE_ONCE(*avg, val);
+ }
+ 
+ static void task_cache_work(struct callback_head *work)
+@@ -2105,7 +2112,7 @@ static void task_cache_work(struct callback_head *work)
+ 	}
+ 
+ 	/* Update nr_running_avg before exceed_llc_nr() uses it */
+-	update_avg_scale(&grp->nr_running_avg, nr_running);
++	update_nr_running_avg(&grp->nr_running_avg, nr_running);
+ 	if (exceed_llc_nr(grp, curr_cpu)) {
+ 		if (READ_ONCE(grp->cpu) != -1)
+ 			WRITE_ONCE(grp->cpu, -1);
+-- 
+2.34.1
+
