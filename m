@@ -1,79 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798619273;
-	b=MBjkH0M6TQccLkX4TbxbPX9a8TSGe8IxsP/7R2Qfq8Qe9hf6NA4k3uw7aDrJYZYUwdhc
-	 bYCl+TFR3RR4v2ep1McOcjC+gdp/G/isdFuOGMW5IGoxm/0ybhlERhttrUbOe5ldRN53U
-	 blwpwi6GfP9PxL8wI4Ddtc/xwFhlLrB14E3kOOOTt2Uo8ZFur5rfliIjae5xrrbpNN7iZ
-	 euRQPqEbLDeayRPQkwg+5xZsjHiPycGGtdmFf3pYpDRiSy58fPDn1goAkEr8nBhf2+4ic
-	 S1ZhmLU5b7P0ejhOmAcvGImFHvioAvvWk0gXs/gXMyYkQDuLlMhCsJtDh7PSJzr+kIA==
+	t=1798619344;
+	b=rqVPDCVmyalBcLD01wCYwmUM/dLvnAmZ0eN47vChI7G86E1yisFbywu63OtnaXXw1maf
+	 8n7WWceVyXOEEbt5wnEBCRsVTQ4N6iTkTtE+e7VkV9BJBsm2Vmc849TPZLVDf848cCxs5
+	 PCfiW9XqXAcWGjkXLIZFES93sY4KPemcdGBtlqJgixk/6x09x55tTmbv2pJg873RfePfy
+	 XPZ7+WUbH5/Gblj1RdOB/CR4kIBWvQEEpcugKi44GnDDpXCYu/6HN1ZzKNJLHPy66ZPSA
+	 9sbEJRADUF68bZ25YN6Ls8Adltu0A8B4XdlEAjpzbBqFX3YDOpSVIgYQ3Vhq1KLduiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619273;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=EmqlJAqB/iXY01s555oHy2CZGupO4W0wccYa80Q0iWo=;
-	b=JZNm6VhtdOoSloSFrlzegt03utMhzwHnHsLejUNxxmmFPOQJ2vyfxK+u9RaWUX0Z10pr
-	 AusVdVQl7nZmUS3r+Zin3v1FEcmJ+Vib94sK4RjyWLJHcumvlRYHAqIyWzoGlFakTzzf1
-	 yPVLpP7E8u8/ZkEUZWLvaKIpuJ6sDWE7RXSonF6CtpbWVqPA02jb03wkIwZAHB1pY9r1i
-	 S2BrahgTi66i+lPD3Mb7+lT5+zG+uWi9YtqBnVp+gEMJGufQSOaBb6cXJsmXDWS8/QO5E
-	 6hpf0kApKvzxQtIw1/9ksdrW934fhqHDgZHhxs1zEhoEorf7FrU2+OrBtvQmYUZJ0wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619344;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=pkGRFyNQtCKfJYw1TtosCJ0pnFWqgHylkouDpCzLHeQ=;
+	b=PfdYRz0AEs3Yg7wN/ysqhUyVCToKkQFoRc0zzMx6H8dH/gZ5QCAymfPEXkb6L6+osTJG
+	 YRHdvF8rbmu9AirgYbTmzNbatGXn4zpgBkGXtyhxk3Ky3fADMETkm1sbh4g7JYorMGm9c
+	 Aq+xbxVNXzP8zYMeycCQGdcqBQL3lO2ng+gZw99l/WnCdyUwJypCLj4PDsBA/33ADFAmc
+	 f19rqXI6dstsphgQE16PFpwnXPDnLRXcjNlg8L0zmwbhlAv5zPDgtWHhMZXfKccclorj1
+	 M9rcdg1QEi0NzZrzjpB5XbI2HLR/Q/9zmUpkiP/Tu7nLL5fdAD8NPZLzBgbskFV+PpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JgOyJwOX;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oe7jKIn6;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47269606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:27:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47269606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5FFB606A31F;
+	Wed, 30 Dec 2026 08:29:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5FFB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JgOyJwOX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798619272; x=1830155272;
-  h=date:from:to:cc:subject:message-id;
-  bh=EmqlJAqB/iXY01s555oHy2CZGupO4W0wccYa80Q0iWo=;
-  b=JgOyJwOXRLPug7l/XrKnIWPTUttUAAEjbpmFQZINgpWqugAgVgW265EJ
-   1E8yE+Dt91d0FQLoll3SrPvOUThRAd0eLhuI1eA2WFMXs6FODi99fgRqI
-   u+K+ISbEm/zsSfuEvot8Rro9KaXJIDZdRvc/Y8BIqUvfOjSzF2T1MeLDj
-   rfYSHQRDyRsU9st4sTukCcpKWB49NPaaJpVLua1cDn6E0p4VuQ0iItEzW
-   M2ZLKx5YDXnpGOj+Cevwq2KqmNNjxOLs93E2iHjKrHbVYvz+6tNaWw/Lf
-   NwE0YRxYp5+fG/0ZwYvfSWX1XILNZKHGxsu9xbq9JuUStcVSZmVwSdRGy
-   g==;
-X-CSE-ConnectionGUID: kz06jvr2RbuLaGvxyP2cSw==
-X-CSE-MsgGUID: fbbphQggTE6c3IZArfQEcA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7531214"
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="7531214"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 00:27:51 -0800
-X-CSE-ConnectionGUID: YZ8m8jZGSuaAc7v6eHT2Ag==
-X-CSE-MsgGUID: vSu6VqGoQsmYF9DQpBjVJQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
-   d="scan'208";a="20625618"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa004.fm.intel.com with ESMTP; 30 Dec 2026 00:27:50 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xip2C-000000004Yb-0YZh;
-	Wed, 30 Dec 2026 08:27:48 +0000
-Date: Wed, 30 Dec 2026 09:27:41 +0100
-From: kernel test robot <lkp@intel.com>
-To: Matthew Brost <matthew.brost@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Stuart Summers <stuart.summers@intel.com>
-Subject: drivers/gpu/drm/xe/xe_guc_tlb_inval.c:195:1-20:
- send_tlb_inval_asid_ppgtt() asserts &tlb_inval->seqno_lock is held but lacks
- __must_hold(&tlb_inval->seqno_lock) or
- __must_hold_shared(&tlb_inval->seqno_lock)
-Message-ID: <20261230092058.Ur9V6PVy-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oe7jKIn6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=pkGRFyNQtCKfJYw1TtosCJ0pnFWqgHylkouDpCzLHeQ=;
+	b=oe7jKIn6Gq/bndc2T8ahkJGOIYvMFW8TM5sI09kaAHk54gd0xuJGDuIXhAq3z2
+	t9Zg3ed2XGs8I9K6vhIKe87tt7VFD+84WafPU6/veGL+2r66n4Z65lc+XQZtVr9a
+	2HL47t0R4JHR8PjrVJmbRvX5E8f+6U22knC8cz86A+Hwc=
+Received: from NUCI9.lan (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3H+WnwDRr3k4ARw--.65086S2;
+	Wed, 30 Dec 2026 16:28:24 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: mchehab@kernel.org, vikash.garodia@oss.qualcomm.com
+Cc: dikshita.agarwal@oss.qualcomm.com, abhinav.kumar@linux.dev, bod@kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-media@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v5 0/1] media: iris: fix SM8250 HFI Gen1 decode EOS and
+ drain handling
+Date: Wed, 30 Dec 2026 16:28:23 +0800
+Message-ID: <179861930352.14772.1955846280890373365@163.com>
+In-Reply-To: <179861919524.6276.1601401174261651784@163.com>
+References: <179861919524.6276.1601401174261651784@163.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,42 +64,28 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-CM-TRANSID:_____wD3H+WnwDRr3k4ARw--.65086S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrJryDZr4ktF15ZFW5KFWUXFb_yoWxWrg_uF
+	yDWwnrGw4Dt397Z3Z7GFs8Wr4IkFWaq3s0vayjqr40y34UCFs5WaykZr1S934xGanYgFZx
+	Ar4UJr48KryDJjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IUUeT5JUUUUU==
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6whCRms0wKiSzAAA3O
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   f69035c81d74357401522b7e4275fa6d7f482a85
-commit: 2d93d5d53024257e686b3aa839e148cde776e35e drm/xe: Add send_tlb_inval_ppgtt helper
-date:   12 months ago
-config: parisc-randconfig-r2108-20261229 (https://download.01.org/0day-ci/archive/20261230/20261230092058.Ur9V6PVy-lkp@intel.com/config)
-compiler: hppa-linux-gcc (GCC) 8.5.0
+Hi all,
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 2d93d5d53024 ("drm/xe: Add send_tlb_inval_ppgtt helper")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261230092058.Ur9V6PVy-lkp@intel.com/
+I'm withdrawing this v5 patch. The EOS/drain change needs a proper rework:
+the SM8250 quirk must be gated by firmware version (the compatible string
+also matches SM8350/SC8280XP fallbacks), the FTB drain path needs to match
+packet_buffer against device_addr and handle NULL EOS, duplicate EOS flush
+and the INPUT_STREAMING state-machine edge cases, and the Fixes tags need
+to be added. I don't want to leave a known-incomplete drain fix in the
+tree.
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/gpu/drm/xe/xe_guc_tlb_inval.c:195:1-20: send_tlb_inval_asid_ppgtt() asserts &tlb_inval->seqno_lock is held but lacks __must_hold(&tlb_inval->seqno_lock) or __must_hold_shared(&tlb_inval->seqno_lock)
+The VA-API/10-bit patch was already withdrawn in v5. I'll rework the media
+changes separately once the firmware-version and state-machine handling is
+solid.
 
-vim +195 drivers/gpu/drm/xe/xe_guc_tlb_inval.c
+Thanks,
+River
 
-   188	
-   189	static int send_tlb_inval_asid_ppgtt(struct xe_tlb_inval *tlb_inval, u32 seqno,
-   190					     u64 start, u64 end, u32 asid,
-   191					     struct drm_suballoc *prl_sa)
-   192	{
-   193		struct xe_guc *guc = tlb_inval->private;
-   194	
- > 195		lockdep_assert_held(&tlb_inval->seqno_lock);
-   196	
-   197		if (guc_to_xe(guc)->info.force_execlist)
-   198			return -ECANCELED;
-   199	
-   200		return send_tlb_inval_ppgtt(guc, seqno, start, end, asid,
-   201					    XE_GUC_TLB_INVAL_PAGE_SELECTIVE, prl_sa);
-   202	}
-   203	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
