@@ -1,65 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798632449;
-	b=L60i0UjKEnJDFP1KgvOBnzSOeT/X4ymDGDP6ODxg+Y0KBDvS0JQbEn9LUP/JmZVb68UT
-	 MangDLgOCUnmqv5jxRWIJcw187CmXgNMRZoAaEATbL24Dy94hMAxeWK92qsTY3g5kpW5V
-	 sf65ZES+Wlb+prL/md3oh/k2tMAbrTpRAFzikaW1zUrM9AKxa/w9YEGXFxb3PCE/21URA
-	 /prufO9IH1Il6vE1spaa7l8qv6SQ+gp9jFJFk/oROEwqSbYxC3hLxL6Vf0D05t+U197ce
-	 84YNkpNU4OdQigmFwynJ9jugjDTpbnLC/b8oZDvwZaNKqL+NxnW6ZshK3x+VCrlT55A==
+	t=1798632640;
+	b=SiXpe6b9ZFaUJoPuKg1ztOhS2hJRVtg8ym8rxnjGnmBWLaT5YGW9g7OziBX63f/pnQKE
+	 X+/7auwhyPsxjcfC59RcjA8Tg85bFrE3SfGinTpf53i3l8RTmekbLCnGpXPB1G197cEwB
+	 swQ3fUr1b9iQy5BLrTTo4MGvLcNPRWunv3VShRZicD3NXuimDJq/ER6esIZnO4I0xyKBW
+	 +wouwgpts+fuHLUG/JWjGQWjYg6gVND7hzUeyZ1ORO2QkcB2mmmZ9gvfdxyrWSdgcfVGI
+	 c0XszfE+ON8EE+TsgmRfByUPkw2OC94NqZC/UmsLcJ+LoPG0Z7pwEwmhwmbMtDrC/hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798632449;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Date:From:To:cc:Subject:In-Reply-To:Message-ID:
-	 References:MIME-Version:Content-Type;
-	bh=D5qsFdrcW74YehWSwkA1TZypHcR/HHmN9fwqibtoe50=;
-	b=ASspXo4+CyDnGOUJON4J6vcKV+2UQdNylgZMaX1a+TVJL4Qf6iAa1szwNhG9W+GtcB07
-	 tbtBznYtuE0zGTcnKyaIKtNCVpo+ejy3FzyKEB+QE6zteb1j9WSL3J7bujNflULFMjKGn
-	 Iylj6N0td7FIJrfANA44FMRs1Jg2m3RjrQkqEDT6hJ3I8HFs19ZpSSs/pxbAQQbPBPJR/
-	 XM5LVpakicpw4jrP0QhVLsm8KvGIMfgDzwG9dcCXQ3OVOau3ZogIESqWT3tfqTryjBlc2
-	 g21Fac0HOFLkt4zzcAOdsrPra4LaxqFaruT72es2sRammMFvVEv2xQtCExF33BCRADA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798632640;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=X7TSTLsfvAmd72HuRMjH0/sgjNQTKK++CLvUx/KBSxw=;
+	b=H1CuzWxuxAmKxTtEeB5h5dEhb0+5BlLWi3ryLXSLYXSToo3XqNV/OXEK9gqbM6l788EW
+	 r4I+YU30LeDVLQxNuwv97fMsLpCYOI1oyaqiRCzttjGwpJoIQ77bWHIibngBe7wkeQ05n
+	 siRqdm46Hx+9A5kqSC90zbpeloNihmxuZDycuoHmtz6KXr/CZ0xGezTH8xVwFe7wVTB8R
+	 WvhE9yLGYL9Sda75LfE83Z2Aj1z8DlPS5nSJoJBS+esW3TYObguF6hjiDR36rsCIYcCli
+	 CQSTzDGdrf+Rffzi29FAyt+yuH2G7PYg0Hv9EEHhhYDyw/uJ+dhhVmytl2LjXhD+Nig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b="TWaxi/FQ";
-	arc=none smtp.remote-ip=192.134.164.104
-Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KhJfFV0M;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67527606A335
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 12:07:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67527606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29B07606A335;
+	Wed, 30 Dec 2026 12:10:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=TWaxi/FQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=date:from:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=D5qsFdrcW74YehWSwkA1TZypHcR/HHmN9fwqibtoe50=;
-  b=TWaxi/FQefBR1x1lfsNIlXxDfEvIhgTMVEMRtA9VYWwPuaf/QoxgsoNY
-   kbSZeU4KZX5wcEAYP0CqCjMpHW1z/R9agcihoKBvLi3S1OOciDt97MWAE
-   mK3GHrBfmbgOx12jVf3JqlOgLuMR2Y/TWWuqXVLwo6FAubTRT6PcqMYO4
-   M=;
-X-CSE-ConnectionGUID: 5exkxRIfR+Woml7/bt7hBw==
-X-CSE-MsgGUID: yTMOJf+VSmWtuYJBMU5teQ==
-Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,136,1794870000"; 
-   d="scan'208";a="166729641"
-Received: from dt-lawall.paris.inria.fr ([128.93.67.65])
-  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 13:07:24 +0100
-Date: Wed, 30 Dec 2026 13:07:23 +0100 (CET)
-From: Julia Lawall <julia.lawall@inria.fr>
-To: "Piorkowski, Piotr" <piotr.piorkowski@intel.com>
-cc: "oe-kbuild-all@lists.linux.dev" <oe-kbuild-all@lists.linux.dev>, 
-    "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1853:1-20:
- xe_gt_sriov_pf_config_set_preempt_timeout_locked() asserts
- xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt))
- or __must_hold_shared(xe_gt_sriov_pf_mas...
-In-Reply-To: <PH8PR11MB8039116AC0CE5771795F58759720A@PH8PR11MB8039.namprd11.prod.outlook.com>
-Message-ID: <65a8cf8a-7d88-7f0a-9426-aabc1e17fc9b@inria.fr>
-References: <d938d33c-762d-1385-e1cc-7c6523fe55da@inria.fr> <PH8PR11MB8039116AC0CE5771795F58759720A@PH8PR11MB8039.namprd11.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KhJfFV0M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2D4A1F000DD;
+	Wed, 30 Dec 2026 12:10:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798632639;
+	bh=X7TSTLsfvAmd72HuRMjH0/sgjNQTKK++CLvUx/KBSxw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=KhJfFV0Mmw8DiNg3hITOds/cxmh0bh6Rsf3HmeWndgobOFnA/Q5MbTVGSnlB1o6P+
+	 8P9Qr36TabxUXy/1MChJmB9Y1J8WiMq3gFDWC717uUHSY91WbScYTpLP+RnGO+9thR
+	 GqDVOO06m1q2wYvGARATf2ua8C0VXF2J8eRM0oektyP0I8ZovG2pwie89kVA65JMiS
+	 vvWEuf+YxC3kSGWdgLMj4bP48tMZ6STuHVMwaMaGaJ63KzmIhcdGTNsAxDcGGPTooL
+	 jqOm+1KAK0/gXlB+Ya/qf1RGn7N4K5TwYiAWshOu+7gRaGCJwJvpwc0lOs6gLEwLj4
+	 VJ5krCaWN071Q==
+Subject:
+ Re: [PATCH v2 2/3] gve: free converted XDP frame when DQO XDP_TX fails
+From: netdev-bot+sashiko@kernel.org
+To: l1za0.sec@gmail.com
+Cc: joshwash@google.com, hramamurthy@google.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, martin.lau@linux.dev,
+ andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, song@kernel.org,
+ yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
+ ihor.solodrai@linux.dev, jordanrhee@google.com, nktgrg@google.com,
+ maolson@google.com, eddiephillips@google.com, kees@kernel.org,
+ jeroendb@google.com, pkaligineedi@google.com, willemb@google.com,
+ liuhangbin@gmail.com, toke@redhat.com, horms@kernel.org,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Wed, 30 Dec 2026 12:10:37 +0000
+Message-ID: <179863263757.2435140.18297633374206606669@kernel.org>
+In-Reply-To: <20261228080926.1415359-3-l1za0.sec@gmail.com>
+References: <20261228080926.1415359-3-l1za0.sec@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,284 +71,317 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323329-862837379-1798632444=:5684"
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
---8323329-862837379-1798632444=:5684
-Content-Type: text/plain; charset=iso-8859-1
-Content-Transfer-Encoding: 8BIT
+Critical: 0 Â· High: 1 (5) Â· Medium: 0 (3) Â· Low: 0
 
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
+New issues:
+- [High] The new error path in gve_xdp_tx_dqo() decides who owns the
+  frame by reading rx->xsk_pool after the transmit attempt.
 
-On Wed, 30 Dec 2026, Piorkowski, Piotr wrote:
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but ixgbe's zero-
+  copy XDP_TX path has the same leak that this patch fixes in gve.
+- [High] This problem wasn't introduced by this patch, but enabling an
+  XSK pool on a running DQO RDA queue causes type confusion forâ€¦
+- [High] This problem wasn't introduced by this patch, but
+  gve_tx_clean_pending_packets() frees every outstanding pending packetâ€¦
+- [High] This problem wasn't introduced by this patch, but disabling an
+  XSK pool leaves the live queue with the wrong memory model.
+- [High] This problem wasn't introduced by this patch, but the DQO miss-
+  completion path treats every pending packet as an skb.
+- [Medium] This problem wasn't introduced by this patch, but enabling an
+  XSK pool on a running DQO RDA queue leaks that queue's old page_pool.
+- [Medium] This problem wasn't introduced by this patch, but
+  gve_xdp_tx_flush_dqo() reads tx->dqo_tx.tail and writes the TXâ€¦
+- [Medium] This problem wasn't introduced by this patch, but writers of
+  tx->statss are not serialized.
 
-> Hi Julia,
->
-> Thanks for forwarding these.
->
-> This reply covers the whole set of reports for xe_gt_sriov_pf_config.c
-> and xe_sriov_pf_provision.c from the last two days, since they all come
-> from the same check.
->
-> As far as I can see, none of them is a real locking bug. Every flagged
-> function already has lockdep_assert_held() on the SR-IOV PF master
-> mutex, and all callers take that mutex, either directly or through the
-> non-_locked wrappers with guard(mutex). So the warning asks for an extra
-> annotation; it does not point at missing locking.
->
-> Right now xe is not built with context analysis (there is no
-> CONTEXT_ANALYSIS := y for drivers/gpu/drm/xe), so __must_hold() would
-> expand to nothing and would not check anything yet. For the same reason
-> I don't think these should get Fixes: tags or go to stable.
+--
 
-Seems fine.  If you prefer I can drop any further reports for your code.
+gve: free converted XDP frame when DQO XDP_TX fails
 
-julia
+On a zero-copy DQO queue, xdp_convert_buff_to_frame() copies the packet into
+a new page and releases the original XSK buffer, so the copy leaks when
+gve_xdp_xmit_one_dqo() fails. This patch calls xdp_return_frame() on the
+converted frame in gve_xdp_tx_dqo() when the transmit fails and rx->xsk_pool
+is set.
 
->
->
-> Thanks,
-> Piotr
->
-> ____________________________________________________________________________
-> From: Julia Lawall <julia.lawall@inria.fr>
-> Sent: Wednesday, December 30, 2026 11:34 AM
-> To: Piorkowski, Piotr <piotr.piorkowski@intel.com>
-> Cc: oe-kbuild-all@lists.linux.dev <oe-kbuild-all@lists.linux.dev>;
-> linux-kernel@vger.kernel.org <linux-kernel@vger.kernel.org>
-> Subject: drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1853:1-20:
-> xe_gt_sriov_pf_config_set_preempt_timeout_locked() asserts
-> xe_gt_sriov_pf_master_mutex(gt) is held but lacks
-> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
-> __must_hold_shared(xe_gt_sriov_pf_master_...  
-> Using __must_hold allows clang to check the callsites.
->
-> julia
->
-> ---------- Forwarded message ----------
-> Date: Wed, 30 Dec 2026 11:11:32 +0100
-> From: kernel test robot <lkp@intel.com>
-> To: oe-kbuild@lists.linux.dev
-> Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-> Subject: drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1853:1-20:
->     xe_gt_sriov_pf_config_set_preempt_timeout_locked() asserts
->     xe_gt_sriov_pf_master_mutex(gt) is held but lacks
->     __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
->     __must_hold_shared(xe_gt_sriov_pf_master_mut...
->
-> BCC: lkp@intel.com
-> CC: oe-kbuild-all@lists.linux.dev
-> CC: linux-kernel@vger.kernel.org
-> CC: "Piotr Piórkowski" <piotr.piorkowski@intel.com>
->
-> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-> master
-> head:   f69035c81d74357401522b7e4275fa6d7f482a85
-> commit: 83c02a7f4eca41d577ee547bef4245c19a766f7a drm/xe/pf: Add _locked
-> variants of the VF PT config functions
-> date:   1 year, 2 months ago
-> :::::: branch date: 9 hours ago
-> :::::: commit date: 1 year, 2 months ago
-> config: x86_64-randconfig-2100-20261228(https://download.01.org/0day-ci/archive/20261230/20261230110146.u05ogPG3-l
-> kp@intel.com/config)
-> compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
->
-> If you fix the issue in a separate patch/commit (i.e. not just a new version
-> of
-> the same patch/commit), kindly add following tags
-> | Fixes: 83c02a7f4eca ("drm/xe/pf: Add _locked variants of the VF PT config
-> functions")
-> | Reported-by: kernel test robot <lkp@intel.com>
-> | Reported-by: Julia Lawall <julia.lawall@inria.fr>
-> | Closes: https://lore.kernel.org/r/20261230110146.u05ogPG3-lkp@intel.com/
->
-> cocci warnings: (new ones prefixed by >>)
->    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:236:1-20: pf_pick_vf_config()
-> asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks
-> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
-> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
->    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:367:1-20: pf_push_vf_cfg()
-> asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks
-> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
-> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
->    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:402:1-20: pf_get_spare_ggtt()
-> asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks
-> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
-> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
->    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:414:1-20: pf_set_spare_ggtt()
-> asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks
-> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
-> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
->    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:741:1-20: pf_get_spare_ctxs()
-> asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks
-> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
-> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
->    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:752:1-20: pf_set_spare_ctxs()
-> asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks
-> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
-> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
->    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:784:1-20:
-> pf_release_config_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but
-> lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
-> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
->    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1043:1-20: pf_get_spare_dbs()
-> asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks
-> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
-> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
->    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1054:1-20: pf_set_spare_dbs()
-> asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks
-> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
-> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
->    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1085:1-20:
-> pf_release_config_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but
-> lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
-> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
->    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1297:1-20: pf_get_spare_lmem()
-> asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks
-> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
-> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
->    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1308:1-20: pf_set_spare_lmem()
-> asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks
-> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
-> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
->    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1442:1-20:
-> pf_release_vf_config_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held
-> but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
-> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
->    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1750:1-20:
-> xe_gt_sriov_pf_config_set_exec_quantum_locked() asserts
-> xe_gt_sriov_pf_master_mutex(gt) is held but lacks
-> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
-> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
->    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1789:1-20:
-> xe_gt_sriov_pf_config_get_exec_quantum_locked() asserts
-> xe_gt_sriov_pf_master_mutex(gt) is held but lacks
-> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
-> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-> >> drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1853:1-20:
-> xe_gt_sriov_pf_config_set_preempt_timeout_locked() asserts
-> xe_gt_sriov_pf_master_mutex(gt) is held but lacks
-> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
-> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-> >> drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1891:1-20:
-> xe_gt_sriov_pf_config_get_preempt_timeout_locked() asserts
-> xe_gt_sriov_pf_master_mutex(gt) is held but lacks
-> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
-> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
->    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1985:1-20:
-> pf_reset_config_sched() asserts xe_gt_sriov_pf_master_mutex(gt) is held but
-> lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
-> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
->    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2070:1-20:
-> pf_reset_config_thresholds() asserts xe_gt_sriov_pf_master_mutex(gt) is held
-> but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
-> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
->
-> vim +1853 drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
->
-> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1836
-> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1837  /**
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1838   *
-> xe_gt_sriov_pf_config_set_preempt_timeout_locked() - Configure PF/VF
-> preemption timeout.
-> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1839   * @gt: the &xe_gt
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1840   * @vfid: the PF or VF
-> identifier
-> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1841   * @preempt_timeout:
-> requested preemption timeout in microseconds (0 is infinity)
-> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1842   *
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1843   * This function can only
-> be called on PF with the master mutex hold.
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1844   * It will log the
-> provisioned value or an error in case of the failure.
-> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1845   *
-> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1846   * Return: 0 on success
-> or a negative error code on failure.
-> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1847   */
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1848  int
-> xe_gt_sriov_pf_config_set_preempt_timeout_locked(struct xe_gt *gt, unsigned
-> int vfid,
-> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15 
-> 1849                                                     u32
-> preempt_timeout)
-> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1850  {
-> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1851        int err;
-> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1852
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30 @1853       
-> lockdep_assert_held(xe_gt_sriov_pf_master_mutex(gt));
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1854
-> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1855        err =
-> pf_provision_preempt_timeout(gt, vfid, preempt_timeout);
-> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1856
-> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1857        return
-> pf_config_set_u32_done(gt, vfid, preempt_timeout,
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30 
-> 1858                                      pf_get_preempt_timeout(gt, vfid),
-> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15 
-> 1859                                      "preemption timeout",
-> preempt_timeout_unit, err);
-> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1860  }
-> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1861
-> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1862  /**
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1863   *
-> xe_gt_sriov_pf_config_set_preempt_timeout() - Configure PF/VF preemption
-> timeout.
-> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1864   * @gt: the &xe_gt
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1865   * @vfid: the PF or VF
-> identifier
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1866   * @preempt_timeout:
-> requested preemption timeout in microseconds (0 is infinity)
-> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1867   *
-> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1868   * This function can only
-> be called on PF.
-> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1869   *
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1870   * Return: 0 on success
-> or a negative error code on failure.
-> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1871   */
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1872  int
-> xe_gt_sriov_pf_config_set_preempt_timeout(struct xe_gt *gt, unsigned int
-> vfid,
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30 
-> 1873                                              u32 preempt_timeout)
-> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1874  {
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1875       
-> guard(mutex)(xe_gt_sriov_pf_master_mutex(gt));
-> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1876
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1877        return
-> xe_gt_sriov_pf_config_set_preempt_timeout_locked(gt, vfid, preempt_timeout);
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1878  }
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1879
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1880  /**
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1881   *
-> xe_gt_sriov_pf_config_get_preempt_timeout_locked() - Get PF/VF preemption
-> timeout.
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1882   * @gt: the &xe_gt
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1883   * @vfid: the PF or VF
-> identifier
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1884   *
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1885   * This function can only
-> be called on PF with the master mutex hold.
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1886   *
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1887   * Return: preemption
-> timeout in microseconds (or 0 if infinity).
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1888   */
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1889  u32
-> xe_gt_sriov_pf_config_get_preempt_timeout_locked(struct xe_gt *gt, unsigned
-> int vfid)
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1890  {
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30 @1891       
-> lockdep_assert_held(xe_gt_sriov_pf_master_mutex(gt));
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1892
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1893        return
-> pf_get_preempt_timeout(gt, vfid);
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1894  }
-> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1895
->
-> --
-> 0-DAY CI Kernel Test Service
-> https://github.com/intel/lkp-tests/wiki
->
->
---8323329-862837379-1798632444=:5684--
+> diff --git a/drivers/net/ethernet/google/gve/gve_rx_dqo.c b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
+> index 349b42d60fc2d..b566a2e7220f3 100644
+> --- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
+> +++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
+> @@ -669,6 +669,9 @@ static int gve_xdp_tx_dqo(struct gve_priv *priv, struct gve_rx_ring *rx,
+>  	err = gve_xdp_xmit_one_dqo(priv, tx, xdpf);
+>  	spin_unlock(&tx->dqo_tx.xdp_lock);
+>  
+> +	if (unlikely(err) && rx->xsk_pool)
+> +		xdp_return_frame(xdpf);
+> +
+
+[Severity: High]
+Can this release a page_pool page twice if an XSK pool is being enabled on
+the queue at the same time?
+
+The check in gve_xdp_tx_dqo() reads rx->xsk_pool after the transmit attempt,
+but frame ownership was decided earlier, when xdp_convert_buff_to_frame() in
+include/net/xdp.h tested a different field:
+
+	if (xdp->rxq->mem.type == MEM_TYPE_XSK_BUFF_POOL)
+		return xdp_convert_zc_to_xdp_frame(xdp);
+
+In drivers/net/ethernet/google/gve/gve_main.c, gve_xsk_pool_enable() calls
+gve_reg_xsk_pool() on the running ring, before gve_configure_rings_xdp()
+stops NAPI. That seems to allow:
+
+CPU0 (RX NAPI)                      CPU1 (AF_XDP bind)
+gve_xdp_tx_dqo()
+  xdp_convert_buff_to_frame()
+    mem.type is MEM_TYPE_PAGE_POOL
+  spin_lock(&tx->dqo_tx.xdp_lock)
+                                    gve_xsk_pool_enable()
+                                      gve_reg_xsk_pool()
+                                        rx->xsk_pool = pool;
+  gve_xdp_xmit_one_dqo()
+    returns -EBUSY
+  rx->xsk_pool is now set
+    xdp_return_frame(xdpf)
+gve_xdp_done_dqo()
+  goto err
+    gve_free_buffer(rx, buf_state)
+
+Here the frame lives inside the RX buffer, so both calls release the same
+page.
+
+page_pool_unref_netmem() returns 0 without decrementing when pp_ref_count is
+already 1, so both puts look like the last one. Could the page then be
+recycled twice and handed to two RX buffers? Before this patch, the same
+interleaving released the buffer once.
+
+There is also a smaller reverse case. If gve_configure_rings_xdp() fails,
+gve_unreg_xsk_pool() clears rx->xsk_pool on the live ring, and a copied frame
+in flight at that moment would still leak.
+
+Would it be safer to test state that belongs to the frame, for example
+xdpf->mem_type == MEM_TYPE_PAGE_ORDER0, or to do the free only for the XSK
+caller, gve_xsk_done_dqo()?
+
+>  	return err;
+>  }
+
+[Severity: High]
+This is a pre-existing issue, but can enabling an XSK pool on a running DQO
+RDA queue make xsk_buff_free() operate on an on-stack xdp_buff?
+
+gve_xsk_pool_enable() in gve_main.c switches rx->xdp_rxq.mem.type to
+MEM_TYPE_XSK_BUFF_POOL while NAPI is still running. For page_pool buffers
+still in the ring, gve_rx_dqo() uses a stack object that points at the same
+rxq:
+
+	struct gve_xdp_buff gve_xdp;
+	...
+	xdp_init_buff(&gve_xdp.xdp, buf_state->page_info.buf_size,
+		      &rx->xdp_rxq);
+
+With an XDP_TX verdict in that window, the call chain would be:
+
+gve_xdp_tx_dqo()
+  xdp_convert_buff_to_frame()
+    xdp_convert_zc_to_xdp_frame()
+      xsk_buff_free(xdp)
+
+xsk_buff_free() uses container_of() to get a struct xdp_buff_xsk, whose pool
+and list_node members lie past the end of struct gve_xdp_buff. The NULL-frame
+cleanup in gve_xdp_tx_dqo() can reach the same call once rx->xsk_pool is set.
+
+Does xp_free() in net/xdp/xsk_buff_pool.c then read list_node out of bounds
+on the stack, and write through a bogus pool pointer if that stale word looks
+like an empty list?
+
+On success, gve_reuse_buffer() also drops the driver's reference while the
+transmitted frame is only a copy. Is the original page_pool page lost there?
+
+Should NAPI or the queue be stopped before the memory model changes?
+
+[Severity: High]
+This isn't a bug introduced by this patch, but does gve_xsk_pool_disable() in
+gve_main.c leave the live queue with the wrong memory model?
+
+It restarts the rings first, which registers a new MEM_TYPE_PAGE_POOL model
+through gve_reg_xdp_info(), and only then unregisters the pool:
+
+	err = gve_configure_rings_xdp(priv, priv->rx_cfg.num_queues);
+	...
+	gve_unreg_xsk_pool(priv, qid);
+
+gve_unreg_xsk_pool() removes whichever model is currently installed:
+
+	if (xdp_rxq_info_is_reg(&rx->xdp_rxq))
+		xdp_rxq_info_unreg_mem_model(&rx->xdp_rxq);
+
+After that, mem.type is 0, which is MEM_TYPE_PAGE_SHARED, while the queue
+keeps running on page_pool buffers.
+
+If an AF_XDP zero-copy socket is closed while the XDP program stays attached,
+would completed XDP_TX and XDP_REDIRECT frames then be freed with
+page_frag_free() in __xdp_return() instead of going back to the page_pool?
+
+XDP_PASS skbs would also miss skb_mark_for_recycle() in
+xdp_build_skb_from_buff(), since that is conditional on MEM_TYPE_PAGE_POOL.
+
+[Severity: Medium]
+This is a pre-existing issue, but does enabling an XSK pool on a running DQO
+RDA queue leak that queue's old page_pool?
+
+gve_reg_xsk_pool() in gve_main.c registers the XSK model over the live
+MEM_TYPE_PAGE_POOL registration without unregistering it first:
+
+	err = xdp_rxq_info_reg_mem_model(&rx->xdp_rxq,
+					 MEM_TYPE_XSK_BUFF_POOL, pool);
+
+This overwrites mem->type and mem->id. When gve_close() later unregisters the
+model, xdp_unreg_mem_model() in net/core/xdp.c calls page_pool_destroy() only
+for MEM_TYPE_PAGE_POOL, so the user_cnt reference taken by
+page_pool_use_xdp_mem() is not dropped.
+
+The page_pool_destroy() call from gve_rx_free_ring_dqo() would then only take
+user_cnt from 2 to 1. Do the pool, its cached pages and its xdp_mem_allocator
+entry stay allocated after each such bind?
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can ring teardown free an
+in-flight xdp_frame as an skb?
+
+gve_xdp_xmit_one_dqo() stores the frame in pkt->xdpf, which shares a union
+with skb in struct gve_tx_pending_packet_dqo (gve.h):
+
+	union {
+		struct sk_buff *skb;
+		struct xdp_frame *xdpf;
+	};
+
+gve_tx_clean_pending_packets() in gve_tx_dqo.c does not look at the packet
+type:
+
+	if (cur_state->skb) {
+		dev_consume_skb_any(cur_state->skb);
+		cur_state->skb = NULL;
+	}
+
+gve_tx_stop_ring_dqo() drains only the completions the device has already
+written before calling this. If an XDP frame is still outstanding, for
+example in gve_reset() after a TX hang, is the xdp_frame passed to
+dev_consume_skb_any() and never returned with xdp_return_frame()?
+
+The normal completion path, gve_handle_packet_completion(), does switch on
+the type.
+
+[Severity: High]
+This is a pre-existing issue, but what happens if the device reports a miss
+completion for an XDP or XSK packet?
+
+gve_handle_miss_completion() in gve_tx_dqo.c checks the packet state but not
+pending_packet->type before doing:
+
+	*bytes += pending_packet->skb->len;
+
+For packets posted by gve_xsk_tx_dqo(), skb is never set and the union is
+NULL. Would this be a NULL pointer dereference?
+
+For packets posted by gve_xdp_xmit_one_dqo(), the union holds an xdp_frame,
+so the read returns unrelated bytes. If the re-injection completion then
+times out, remove_miss_completions() does:
+
+	dev_kfree_skb_any(pending_packet->skb);
+	pending_packet->skb = NULL;
+
+Does that free the xdp_frame as an skb?
+
+This depends on the device sending miss completions for these tags. The driver
+appears to expect that for XSK, since remove_timed_out_completions() handles
+GVE_TX_PENDING_PACKET_DQO_XSK explicitly.
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but can the XDP TX doorbell move
+backwards?
+
+gve_rx_poll_dqo() calls gve_xdp_tx_flush_dqo() in gve_tx_dqo.c after XDP_TX
+work, and the flush reads the tail and writes the doorbell without
+tx->dqo_tx.xdp_lock:
+
+	gve_tx_put_doorbell_dqo(priv, tx->q_resources, tx->dqo_tx.tail);
+
+gve_xdp_xmit_dqo() advances the same tail and rings the same doorbell under
+that lock, possibly on another CPU:
+
+CPU A                               CPU B
+gve_xdp_tx_flush_dqo()
+  reads tail N
+                                    gve_xdp_xmit_dqo()
+                                      advances tail to N+k
+                                      writes doorbell N+k
+  writes doorbell N
+
+If the device treats the older value as authoritative, would the last k
+descriptors stay unannounced until the next doorbell? The device's reaction
+isn't documented in the driver, so that part is uncertain.
+
+gve_tx_update_tail() also stores the tail before it sets report_event. Could
+an unlocked flush announce a descriptor before that bit is written?
+
+[Severity: Medium]
+This is a pre-existing issue, but are the writers of tx->statss serialized
+against each other?
+
+gve_xdp_xmit_dqo() in gve_tx_dqo.c updates the counters after dropping the
+lock:
+
+	spin_unlock(&tx->dqo_tx.xdp_lock);
+
+	u64_stats_update_begin(&tx->statss);
+	tx->xdp_xmit += n;
+
+Several CPUs can pick the same ring through smp_processor_id() %
+num_xdp_queues. gve_xsk_tx_dqo() also updates this syncp after unlocking, and
+gve_clean_tx_done_dqo() updates it from TX NAPI without a common lock.
+
+u64_stats_sync requires writers to be mutually exclusive for each syncp. Can
+concurrent callers lose xdp_xmit and xdp_xmit_errors updates here, and on
+32-bit SMP leave the sequence odd so that stats readers spin?
+
+[Severity: High]
+This isn't a bug introduced by this patch, but does the ixgbe zero-copy
+XDP_TX path have the same leak that is being fixed here?
+
+ixgbe_run_xdp_zc() in drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c converts
+the XSK buffer into a new page-backed xdp_frame, and the conversion releases
+the original buffer:
+
+	xdpf = xdp_convert_buff_to_frame(xdp);
+	...
+	result = ixgbe_xmit_xdp_ring(ring, xdpf);
+	...
+	if (result == IXGBE_XDP_CONSUMED)
+		goto out_failure;
+
+ixgbe_xmit_xdp_ring() in ixgbe_main.c returns IXGBE_XDP_CONSUMED without
+freeing xdpf when the XDP TX ring is full or when dma_map_single() fails, and
+out_failure only emits a trace event.
+
+ixgbe_clean_rx_irq_zc() then calls xsk_buff_free(bi->xdp) on the original
+buffer. That buffer is already on the pool free list, so xp_free() returns
+early.
+
+Is the copied page leaked for each failed XDP_TX? If so, a fix would belong
+in a separate patch.
+
+-- 
+Sashiko AI review Â· https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228080926.1415359-1-l1za0.sec%40gmail.com
