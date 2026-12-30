@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798652392;
-	b=Z5j0ixUv8NUxJrsMsTDPkHD6QZlvDvu6mbj5KfagetfpXwf4fmfVi7NZYkLmmYiSrufu
-	 maL9VE/0rd7qB+UN0HuIqnSD1n+l+BibPdBkb5R7rzB1xTMMAgrlutA9eKiuJIqbbpf+6
-	 q/9vAn4QMj8EuxNzihRXJ1FUh3oMoafqmO/jqVYIqSS4P0kQCnrcMFnILMePEZ0pVZa+2
-	 kcqcNa9SfuNXvNhxgxkFN7TZ186fTjxCaZU1CCHjVkHdCQeaxL4JJU2cjaa9N3i070Oym
-	 kSQsIZsFlCA7NwS/YPvcGCfAlRc+uPr44m35az9or6+cZveAzR+Lj9hYvntTo3PZ/dw==
+	t=1798652455;
+	b=N6zQLlclLh2YuqH2LT5iHFFHpKy8wNzHyqmg6FPCcko/7TX04+S4+W3xKmcPDYXQcPIK
+	 m0sFwCIEp++Nv2Er99uiJaY7d2o+Hyey5tquQ3PFDcdG0JHVGQ6LyMzHT79EMqF9F1ToA
+	 FMFTM6zhl1tHaUSVhs0phHNrW2RkiygjMqsMrAXHP866wJ34t9dmJAQi3C9pOHiiZRwYB
+	 7g6lBWGtTZ5LpRa96aBLN1jAh26tbH9kpaCKgwgnjHFiz2UT157gBFYUKL7kGre0porFG
+	 IrSNXW/caRycaIlzbxlREspfvlM5bcbn16tJWHqFqDd5KN74ZjihC5VEk9ps+Kwbv2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798652392;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798652455;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XUjyyqVMwe1PFzlE0FabLNCqipafkhgup2Yg9gUvCA0=;
-	b=bMzyabGHx2qlEACa1vyRo0JN9v5t0l7VWMNQP9kfTZnf97kHjXI9l1Cf8lpSj0KJjClA
-	 P/teqgZrq6LQtpjnwM55/zh78WzFmh2kDEzG4lq2rQ1dr6/2B4W4F2gmGXT9hGCscC3O8
-	 C5GqdIWwJzoE/8sRCTf93SyoqKB+xZVRjw+T0uEx14v3XsV7DGcRsRQI2LKQZMuYcH93y
-	 AY30RuOix4JSuoZTsx2AnyTn216c7Eac2aIklqiKGxdSWk1RC6jNHlg7PA+oBUdfKBGMm
-	 XI14UjARyeFqIz+J+xFJK5+QZYbBZ/S6W74MBAJQZebc6uCpyZ6RDf5MPpi9U8Es3GQ==
+	bh=oj8MUpZCzSHD5nNJKfV9XeVR15qU7yAqFchYMtohgSg=;
+	b=gbYiXIQfZJgMjA6teIPz1RN75gUvKv7bBF/CN273aSMongcbj2SZxXsfksRFoEHt3EKu
+	 Iy732jTJ2U6HMgx0vh4vh1qMVy9sIf7V2ElPKWUtDV0Hn30mbCAn07/5wOgEhQ920ZDVz
+	 z0aF5aIUk+3tPxv+GxCqz2tSpU14osrYBRsYw5n3ufCwgi/mJvtMxz2mPIPa72V055VWm
+	 Otc4TNNSqEkXz0zp1WxNyjDDfT3eA7gmy2hLz5y1jjGXlWKU/mmkZjRP9drBFBDGArOz6
+	 VUXO5VhjaC5a10u6p5DcVHzqv56qHeVOH6yE+LhnzXwjBDbt8NPnhb93BMfgmI0cwpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ojUp+GBL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fN4wxRw6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4A84606A697;
-	Wed, 30 Dec 2026 17:39:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3CC0606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 17:40:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ojUp+GBL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DA911F000C2;
-	Wed, 30 Dec 2026 17:39:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fN4wxRw6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD4EB1F000C2;
+	Wed, 30 Dec 2026 17:40:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798652392;
-	bh=XUjyyqVMwe1PFzlE0FabLNCqipafkhgup2Yg9gUvCA0=;
+	s=k20260515; t=1798652455;
+	bh=oj8MUpZCzSHD5nNJKfV9XeVR15qU7yAqFchYMtohgSg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ojUp+GBLVHXqhpELJdEJRgl9kD/MAAfCtiP2TPDzI1DRes+yTSHx6lbYpju7uH5VH
-	 ryEdVV8jY9TyT6z7h5mKCkRxGlDmfHL9bpYrj8cJTUET1vqww+T0Nu0gvZ07xQqVhx
-	 xb2UghVIVaZ08f0D8dMu53zPmveVAAwNcf5fXPhV7BUofGtTUaDr732rBQjNysTLb1
-	 xR7pO0dPAVJEwDBRyq6TpURU9S/EGeTI9PyaI4hs1hZyfKz5gSTz/VXFVzR1Kg49YS
-	 mMMfdpysYtQ7EOHN7dMIDNGTGBI4jTXduukLsRegGcq3gXguqz54zdZ9DdWc3+6gLF
-	 7S9flzIyHoh9A==
-Date: Wed, 30 Dec 2026 11:39:51 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Seke Kazuru <kazuruuni@gmail.com>
-Cc: regressions@lists.linux.dev, Mike Rapoport <rppt@kernel.org>,
-	linux-kernel@vger.kernel.org, Pratyush Yadav <pratyush@kernel.org>,
-	devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
-	liveupdate@lists.linux.dev, Chen Pei <cp0613@linux.alibaba.com>,
-	Saravana Kannan <saravanak@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>, linux-mm@kvack.org,
-	Pasha Tatashin <tatashin@kernel.org>
-Subject: Re: [PATCH v2 2/2] of/fdt: warn when KHO data comes without its boot
- memory range
-Message-ID: <179865238866.4194206.1482172358576838861.robh@kernel.org>
-References: <20261229150506.1644-1-kazuruuni@gmail.com>
- <20261229150506.1644-3-kazuruuni@gmail.com>
+	b=fN4wxRw60Pyq1gV7tNLA0CBP9jo0d8b1mTlHd2FztbrlQZbuk0UDPl0DKvaZyfw+a
+	 WNhSfmGB7rpRLWcBuAFJMqSgurTsex7FqrzppSYMzVhBVeamhrdnSe2DKSiJLvR/Qq
+	 DLcTUxBn4WpymOoLHEHwFWuxOweChf9GCbQyzqSupTTNWkfJpF64Ro2iQKVFKRP+j3
+	 dE2iqJNUIBOeqrEQU0gs4Fsdv6rYA0KLK2L7p5cp4WCd3qmGnaUGrbJitbpgj2wzjV
+	 EVXy6R2JibX9siYsfI1yH39JZFQNiCMRj6wjFlfnTTw3VCPBW6bhw6OEjZsN8SGTaM
+	 qroKsRbMma5Lg==
+Date: Wed, 30 Dec 2026 09:40:53 -0800
+From: Harry Yoo <harry@kernel.org>
+To: zzallirog@gmail.com
+Cc: Vlastimil Babka <vbabka@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Brendan Jackman <brendan.jackman@linux.dev>, 
+	Zi Yan <ziy@nvidia.com>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mm/page_alloc: inline free_tail_page_prepare()
+Message-ID: <azVAZIa8orCs-E-e@kernel.org>
+References: <20261229-tail-page-v1-1-bf2edd86f0dc@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,24 +61,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261229150506.1644-3-kazuruuni@gmail.com>
+In-Reply-To: <20261229-tail-page-v1-1-bf2edd86f0dc@gmail.com>
 
-
-On Tue, 29 Dec 2026 17:05:05 +0200, Seke Kazuru wrote:
-> early_init_dt_check_kho() returns before kho_populate() when
-> "linux,kho-bootmem" is missing, so the compatible string is never
-> checked. A v7.3 kernel passes the range as "linux,kho-scratch". On
-> arm64, a kexec from v7.3 then boots as if from a cold boot, and the
-> preserved state is lost without a message.
+On Tue, Dec 29, 2026 at 05:12:38PM +0200, Ivan Bush via B4 Relay wrote:
+> From: Ivan Bush <zzallirog@gmail.com>
 > 
-> Print a warning when "linux,kho-fdt" is present and
-> "linux,kho-bootmem" is not.
+> Freeing a compound page calls free_tail_page_prepare() for every tail
+> page, which is 511 times for a 2 MB folio. The function has one call
+> site, in __free_pages_prepare(), but that one is inlined into four
+> callers, and gcc 16.2 keeps free_tail_page_prepare() out of line. For
+> all tail pages but the first three it only runs a few instructions,
+> with page checks enabled (init_on_alloc=1 does that) and without them.
 > 
-> Signed-off-by: Seke Kazuru <kazuruuni@gmail.com>
+> With Safe RET, the SRSO mitigation of AMD Zen 1 to Zen 4, every return
+> is mispredicted by design, so the loop spends most of its time on
+> these returns.
+> 
+> Mark the function __always_inline, like __free_pages_prepare() which
+> contains the loop.
+> 
+> MADV_DONTNEED on faulted anonymous memory in a guest on Zen 4 with Safe
+> RET, CPU cycles per folio, median of 12 boots per kernel. The change is
+> the median over pairs of boots, with its 95% confidence interval:
+> 
+>                            before    after    change
+>   2 MB,  init_on_alloc=1    21440    11654    -45%  [-48, -44]
+>   2 MB,  init_on_alloc=0    15968    10441    -36%  [-44, -34]
+>   64 KB, init_on_alloc=1     1804     1492    -18%  [-19, -16]
+>   64 KB, init_on_alloc=0     1607     1433    -11%  [-17,  -7]
+> 
+> There are 511 fewer branch misses per 2 MB folio. A whole cycle of
+> fault, clear and free gets about 4% cheaper with init_on_alloc=1 and
+> stays within the noise without it. With spec_rstack_overflow=off the
+> difference between the builds is within the noise.
+> 
+> The kernel text grows by 1.6 KB.
+> 
+> Signed-off-by: Ivan Bush <zzallirog@gmail.com>
 > ---
->  drivers/of/fdt.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
-> 
+>
+> Built without new warnings: x86 allmodconfig (objects under test),
+> allnoconfig, tinyconfig, i386, W=1; arm64 and riscv defconfig with clang
+> (mm/page_alloc.o). With DEBUG_VM, DEBUG_PAGEALLOC and PROVE_LOCKING
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+> a tail page with a corrupted ->mapping is still reported.
 
+This sounds bit scary.
+Could you please take a look at what went wrong here?
+
+> The mm selftests
+> split_huge_page_test, khugepaged, madv_populate and transhuge-stress
+> give the same results before and after.
+
+-- 
+Cheers,
+Harry / Hyeonggon
