@@ -1,99 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798652807;
-	b=1Gh8peedwaWnRWib8hp/yYA8znxqXl2spRvBggHPWTG66KLY9qx705NLihyLneEnLtmc
-	 XrHoSOYwuDfbUWUtCtz2mAncpe76uGr9eSzbD+M/DpctXSoaMCesz2fL4UJDhjGHPEZmZ
-	 jiPsButLrY0ZDO5e4VXxLgxYnTJPeoYDZxv5vLstRkN+tNVFYKDRx+f4OrZNw2R9YD3EW
-	 cHcWckF1fqSF8qr/D2mCUgUgQoz1+cBcFhbZtKLbXtb/SmJ0HzRBEumf8Q7/VN8s+jtEj
-	 HqiU1on1hE1WX918IM6kKv9T8r7+apz3QREqBaR8cbRNtOFZxbz3GIaRPHDVkKZktbQ==
+	t=1798652930;
+	b=SUhBoeRWPuEPm7kBebWzoVak7pFKJ5FuCO53ikmYOdDdD+ma5LiMCqMJgwVteDJUj9KI
+	 HcC6jy/25LMbPNTWuEGQjMDhQOzoNF8BrwM0DiYRum462Os49ZTyuBaI8UscKoNxcXNYB
+	 tYIbjVFzNpIBerT7LKwZMmPgpJx3yUMMkXxCuPpylN7e06LyJVJUPTAWWvYjw3LsdxskM
+	 mAL3XNzYRBhjmNHb+2voZQi/TvxM4TYRx/LmitWvmxufDc5+9e+pWeLYkyuqtULQMgFJ4
+	 fJdWbcLIrrZmGyHw0Vx+Mpk7H465m1TWcHhwaSE8imm8NvwzL7AVh3jGUNZs7Z/nB2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798652807;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=/1LYPSOSD8bDgJbSLIgw9J3J0TCgB9InCmAiCrbNFJw=;
-	b=Y9VADqKVNclN3F7S8exxscG01+wlxXAERJQks7iv7p3uDNHVLDZI1Rg1qJtBi5WsNUYV
-	 7HFhsCx6OxA8vx8Cdatk1/1eFWi2G6G4CO2feRl22w+H69At4ETcqPw3gx82skh1Lt8wD
-	 rHPHXrFWU0KELMpk6kjYj5Ahc6UNDEse0u0sYJUFFIjhgtF4SBlfKRBiL0IrT/gE2tmxd
-	 FUtQv/xVWWEFsEMYkxvbaSD5Tx3nNnp52O894/qVqhDkyB5gWYU0Qo/EqfOqcmOSr40sP
-	 F5tjGbKiVnOpgbFvh2q+F8bM97Sp6/d7Ti9hoQzZGrDFSHnN3EWhIvMkXgatEZHDOCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798652930;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=YfxySuiSIisd8lGQfLNf1WPHCd29ZXx9Lf4Qzx1zPHo=;
+	b=AafCHqiEeePxMwTEOi15fgyD4jYxDP1j+eByjWbrQv1eavgVCxFPaEpe0/KIDE7mgDt+
+	 KnhZ9igL10SOxEUhpx0wltHLn7t6tMGajb63IyNwNW4axkU6+6KvyLw+KcBn0taGda/fl
+	 /yhKC6ANrmh0mbGLYh9goD55Z2hZzL/zcMwDqN/q/ucQZhWCAI7rmn0gBOpEcfG6u4YZz
+	 biO1XFtw2KTvJjo/c/dwhdUeK+1rPNcFH7yU431g/0V9ZnelcYNWf+2EKgkHNZiICEie8
+	 lSkmZ3Qyuyo7j91jZTcVPV1JTIMEVDyB7cjedmzzsza/OC37sYbbLhdIJf9kwOSlWvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bi+RrMsb;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=j7W3TDWe;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (unknown [213.167.242.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E16F7606A6A3
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 17:46:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E16F7606A6A3
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41AFC606A697;
+	Wed, 30 Dec 2026 17:48:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41AFC606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bi+RrMsb
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38a456f1491so3330525eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 09:46:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798652805; x=1799257605; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/1LYPSOSD8bDgJbSLIgw9J3J0TCgB9InCmAiCrbNFJw=;
-        b=Bi+RrMsbaiekK6Hh8wADHlyIrtSUWZpX8r9hXfALoGhBJ0b6dpRGz0/1InU8QBa4o0
-         VrSEWuG+ntfKxKRjxRsp7WcPCg+Pv9FKjE/MjsVnCYGYNnJE8/9LNIduWaQ2iwnC1Iui
-         8e3tLVS5c6HiOgHkvZ1HwAvV0z1WM1rXL3C/eWfdcnCn4rTbWhDoTg7x+1XPGMnlELg/
-         yAb3knnTCgLizcSP69T5nf+rweZVdrM8qDIR99ip1NJNxYhXnp+ZyccQp9usY9eavtCv
-         pcnGJbiOo2q+7tNzOr0RG4kcvrNngi3K9aH2FHrwYDgNkxBDFcJuW7wmp4W9h0uWmU5O
-         qQaA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798652805; x=1799257605;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/1LYPSOSD8bDgJbSLIgw9J3J0TCgB9InCmAiCrbNFJw=;
-        b=RN4+DHGiIHhZWnV5cwZFm173Cv44cAQlNBa+mlMkpipNJm6+lbxMrPkeGF0RqndGeN
-         VNlBg7FrDUlHxWq8IZ3sWNJ9YNppBN9HekPttQWtirH82m9SX8pskkK24qsq8PNO59FY
-         zPhIfeyyXGxxQcPwwtjG+qXKxEliWKrRfReM2qmGVM2xrSSGUCfwLrpT2lXr1yZjFAB3
-         3dOU579xxz+rU+9kRYxd+eD97Xo5iIq3Hu3HYEJs4M6QWKcqrUF0UaC/jSkwPpzyNXjU
-         BYFXNtcirRnm4oKPq+zjqWUpFPdMceNhKN3SMOQBMvsRHgeChBCF9s6Wl23RnK/qGxg8
-         RJHQ==
-X-Forwarded-Encrypted: i=1; AL+hErG7iW8KA11djHu0ZmVu4Xs9oL/fxPfBHN8KpFsLgYGP3kQ/OHehkctYoOJD5fHZSmomZyW5nWIGq0by2DI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH+z33pAkJ0/du2F45n/J9nWqf7x2+Al1NQi9QlSrCqfKfFt/8X
-	KaongvcNs99HC9Cd2ePgFcVgjQSW8LhqIuW6WHknpV5tUh+enmD1YmYH
-X-Gm-Gg: AZFdTZch+9ThZZIWxcx6DyGN3bcFZMg8IeWdqViutFp78MFRv7UWD/fKJdwDz6J5cOE
-	ohYWcvbpD1QArQKafsCEx2C1XztMud5WkycKpjLluD+87CS14kMRh4nTL21vhrSsFEOMtJdvbZM
-	V6ZgjPpFcXdnU0KBPYeSpUhbbAgMj5RZ7RgY0C7nkxjOnUYz3TRhEbqVnkgBu/mk1L5CWpCv96X
-	D0RmZ6h/yK6SZ2T+3mKuDBa4lMJmB9fPIaAMrQIiHG38QgSCPBC6TFkTD/OvLC6ykH4caBeBOSb
-	WPi6cnRB9bMur7rHgmN/Bfmf8wInlFt2fLXJFaSnbTHA4vCZvYwe6scroyIhYF6U28ETEPTYyYj
-	urw+Z5drt+O/dDjNeezuw2hSW/vz1bToGK/Zbhe1+DmWEKsjswLoqvDBLSHQvz6dVuAhR4ReaWT
-	jU9PhkOj07Xi3xZuaet7SZRKPdyJI7IwOnCJFC4BiNhgedfY5dkLUY/Q10HYpfTzIZBnYuLwOam
-	E7ThT+zig8z4RC5rXNWOZ2EYebFECiaL6nL5c+56Sf8SO/N3sqRwi+hoMXlGhH8plltqzJbrJTF
-	xow8As5ZUELz/h9/hd461RERhXsoag==
-X-Received: by 2002:a05:7301:9c81:b0:38d:3a33:7f81 with SMTP id 5a478bee46e88-38d3a3381c2mr23675213eec.12.1798652804858;
-        Wed, 30 Dec 2026 09:46:44 -0800 (PST)
-Received: from eldorado ([2600:8802:b00:1f88::287])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24c0asm46576292eec.18.2026.12.30.09.46.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 09:46:44 -0800 (PST)
-From: Florian Fainelli <f.fainelli@gmail.com>
-To: linux-mips@vger.kernel.org,
-	Yury Norov <yury.norov@gmail.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: Florian Fainelli <f.fainelli@gmail.com>,
-	Ralf Baechle <ralf@linux-mips.org>,
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-kernel@vger.kernel.org,
-	kaloz@kernel.org
-Subject: [PATCH v2 2/2] MIPS: Speed up the IRQ-masked bitops fallback
-Date: Wed, 30 Dec 2026 09:44:59 -0800
-Message-ID: <20261230174459.1131808-3-f.fainelli@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261230174459.1131808-1-f.fainelli@gmail.com>
-References: <20261230174459.1131808-1-f.fainelli@gmail.com>
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=j7W3TDWe
+Received: from killaraus.ideasonboard.com (81-175-209-152.bb.dnainternet.fi [81.175.209.152])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 260ADFBE;
+	Wed, 30 Dec 2026 18:45:39 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1798652739;
+	bh=Oj7k2FdqI1RD3i0tS1ncF0OOxI6L3faM25E8IfOn5iA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=j7W3TDWeYguNY/diOZy9anMypB7ZTsbDvGp09LvN27681XOPHYIQrbjfClCw4Plf5
+	 +iAFmvTyno6uj6SqwV0E6Lf2vTBc0eXhmR/0pnFr0E6p9TYFkpaI1pG3IMQ1ic+WVf
+	 eg4mm3hmaxYqOzg4pdiWsUsNX3IQ/3KUW8HZSTXI=
+Date: Wed, 30 Dec 2026 19:48:37 +0200
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+Cc: Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Christian Hemp <c.hemp@phytec.de>,
+	Guoniu Zhou <guoniu.zhou@nxp.com>, Jacopo Mondi <jacopo@jmondi.org>,
+	Dong Aisheng <aisheng.dong@nxp.com>,
+	Stefan Riedmueller <s.riedmueller@phytec.de>,
+	linux-media@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] media: imx8-isi: Fix chroma DMA addresses for discard
+ buffers
+Message-ID: <20261230174837.GB274457@killaraus.ideasonboard.com>
+References: <20261215-isi_discard_buffer-v1-1-afb861e19c20@oss.nxp.com>
+ <20261230164710.GA274457@killaraus.ideasonboard.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,382 +71,145 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261230164710.GA274457@killaraus.ideasonboard.com>
 
-Without usable LL/SC, the MIPS test-and-modify bitops load the same
-volatile word twice. Use the generic non-atomic bitops under a raw
-IRQ save guard so the test and update share one load.
+On Wed, Dec 30, 2026 at 06:47:11PM +0200, Laurent Pinchart wrote:
+> Hello Zhou,
+> 
+> On Tue, Dec 15, 2026 at 03:42:12PM +0800, Guoniu Zhou wrote:
+> > The driver allocates and initializes discard buffers at stream-on
+> > for use when no vb2 buffer is available.
+> > 
+> > For formats such as NV12, where multiple color planes share a single
+> > memory plane, the discard path initializes only the luma DMA address.
+> > This leaves the chroma DMA address unset, potentially causing the ISI
+> > to write chroma data outside the discard buffer and corrupt memory.
+> > 
+> > Reuse the existing chroma DMA address calculation for both vb2 and
+> > discard buffers.
+> > 
+> > Fixes: cf21f328fcaf ("media: nxp: Add i.MX8 ISI driver")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+> > ---
+> >  .../media/platform/nxp/imx8-isi/imx8-isi-video.c   | 48 ++++++++++++++--------
+> >  1 file changed, 30 insertions(+), 18 deletions(-)
+> > 
+> > diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+> > index af91bd65b2c1..439a16d9eaa7 100644
+> > --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+> > +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+> > @@ -767,9 +767,30 @@ static void mxc_isi_video_free_discard_buffers(struct mxc_isi_video *video)
+> >  	}
+> >  }
+> >  
+> > +static void
+> > +mxc_isi_video_fill_contiguous_chroma_dma_addrs(const struct mxc_isi_format_info *info,
+> 
+> That's a very long function name.
+> 
+> > +					       const struct v4l2_pix_format_mplane *pix,
+> > +					       dma_addr_t dma_addrs[3])
+> > +{
+> > +	unsigned int size;
+> > +	unsigned int i;
+> > +
+> > +	if (info->color_planes == info->mem_planes)
+> > +		return;
+> > +
+> > +	/* In a single memory plane, the chroma planes follow luma. */
+> > +	size = pix->plane_fmt[0].bytesperline * pix->height;
+> > +	for (i = 1; i < info->color_planes; ++i) {
+> > +		unsigned int vsub = i > 1 ? info->vsub : 1;
+> > +
+> > +		dma_addrs[i] = dma_addrs[i - 1] + size / vsub;
+> > +	}
+> > +}
+> > +
+> >  static int mxc_isi_video_alloc_discard_buffers(struct mxc_isi_video *video)
+> >  {
+> > -	unsigned int i, j;
+> > +	dma_addr_t dma_addrs[3] = { 0 };
+> > +	unsigned int i;
+> >  
+> >  	/* Allocate memory for each plane. */
+> >  	for (i = 0; i < video->pix.num_planes; i++) {
+> > @@ -783,19 +804,22 @@ static int mxc_isi_video_alloc_discard_buffers(struct mxc_isi_video *video)
+> >  			return -ENOMEM;
+> >  		}
+> >  
+> > +		dma_addrs[i] = buf->dma;
+> > +
+> >  		dev_dbg(video->pipe->isi->dev,
+> >  			"discard buffer plane %u: %zu bytes @%pad (CPU address %p)\n",
+> >  			i, buf->size, &buf->dma, buf->addr);
+> >  	}
+> >  
+> > -	/* Fill the DMA addresses in the discard buffers. */
+> > +	mxc_isi_video_fill_contiguous_chroma_dma_addrs(video->fmtinfo,
+> > +						       &video->pix, dma_addrs);
+> > +
+> > +	/* All discard buffers share the same memory. */
+> >  	for (i = 0; i < ARRAY_SIZE(video->buf_discard); ++i) {
+> >  		struct mxc_isi_buffer *buf = &video->buf_discard[i];
+> >  
+> >  		buf->discard = true;
+> > -
+> > -		for (j = 0; j < video->pix.num_planes; ++j)
+> > -			buf->dma_addrs[j] = video->discard_buffer[j].dma;
+> > +		memcpy(buf->dma_addrs, dma_addrs, sizeof(dma_addrs));
+> 
+> As the data will be discarded, we could set all dma_addrs to point to
+> the beginning of the buffer. That would allow decreasing the amount of
+> memory we allocate for discard buffers. The only thing I'm not sure
+> about is how the hardware will deal with concurrent DMA transactions
+> targetting the same addresses. Can that cause a significant slow down or
+> any other bad side effects ?
 
-The public bitops compute a word pointer and a bit offset, but pass
-the original bitmap and bit number to the fallback. Split the bit
-number before acquiring the guard. On a 64-bit Cobalt Qube 2 build,
-GCC 15.3 then emits the three word address instructions before
-masking interrupts.
+As that can be handled in a separate patch (it's an optimization
+compared to the existing code, not a regression introduced in this
+patch), I'll rename the mxc_isi_video_fill_contiguous_chroma_dma_addrs()
+function to mxc_isi_video_compute_chroma_addrs() and merge this.
 
-Move the fallbacks into mips-atomic.c so the compiler can inline
-the IRQ helpers without expanding the CP0 status register sequences
-at each bitop call site. This removes two calls per operation on the
-Qube 2 and adds 96 bytes to the kernel text. Keep the original
-copyright notices with the moved code.
+Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
 
-  Qube 2 64-bit, ns per sequence      Before    After   Change
-  Test-and-set-lock, change, clear    795.41   498.66   -37.31%
-  Set, change, clear                  674.82   473.91   -29.77%
+Note that I haven't been able to test this change as it requires a
+non-raw sensor, and I'm currently lacking one I can easily connect to my
+i.MX8 development boards. I hope to fix that at some point in the not
+too distant future.
 
-These are the original direct fallback measurements. An initcall
-rotated the implementations in the same boot, discarded a warm-up
-and timed 12 rounds of 50,000 iterations on a private two-word
-bitmap with ktime_get_ns(). The guarded helpers generate the same
-instructions as the ones measured on this board.
+> >  	}
+> >  
+> >  	return 0;
+> > @@ -946,19 +970,7 @@ void mxc_isi_video_buffer_init(struct vb2_buffer *vb2, dma_addr_t dma_addrs[3],
+> >  	for (i = 0; i < info->mem_planes; ++i)
+> >  		dma_addrs[i] = vb2_dma_contig_plane_dma_addr(vb2, i);
+> >  
+> > -	/*
+> > -	 * For single-planar pixel formats with multiple color planes, split
+> > -	 * the buffer into color planes.
+> > -	 */
+> > -	if (info->color_planes != info->mem_planes) {
+> > -		unsigned int size = pix->plane_fmt[0].bytesperline * pix->height;
+> > -
+> > -		for (i = 1; i < info->color_planes; ++i) {
+> > -			unsigned int vsub = i > 1 ? info->vsub : 1;
+> > -
+> > -			dma_addrs[i] = dma_addrs[i - 1] + size / vsub;
+> > -		}
+> > -	}
+> > +	mxc_isi_video_fill_contiguous_chroma_dma_addrs(info, pix, dma_addrs);
+> >  }
+> >  
+> >  int mxc_isi_video_buffer_prepare(struct mxc_isi_dev *isi, struct vb2_buffer *vb2,
+> > 
+> > ---
+> > base-commit: fd568e1139cc43b39fad1108463d1f7681d82ce2
+> > change-id: 20261215-isi_discard_buffer-61ba310a3766
 
-Cc: Ralf Baechle <ralf@linux-mips.org>
-Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
----
- arch/mips/include/asm/bitops.h |   5 +-
- arch/mips/lib/Makefile         |   2 +-
- arch/mips/lib/bitops.c         | 162 ---------------------------------
- arch/mips/lib/mips-atomic.c    | 128 ++++++++++++++++++++++++++
- 4 files changed, 130 insertions(+), 167 deletions(-)
- delete mode 100644 arch/mips/lib/bitops.c
+-- 
+Regards,
 
-diff --git a/arch/mips/include/asm/bitops.h b/arch/mips/include/asm/bitops.h
-index 42f88452c920..c3e54e93fd3d 100644
---- a/arch/mips/include/asm/bitops.h
-+++ b/arch/mips/include/asm/bitops.h
-@@ -60,10 +60,7 @@
- 	__orig;							\
- })
- 
--/*
-- * These are the "slower" versions of the functions and are in bitops.c.
-- * These functions call raw_local_irq_{save,restore}().
-- */
-+/* IRQ-masked fallbacks for CPUs without usable LL/SC. */
- void __mips_set_bit(unsigned long nr, volatile unsigned long *addr);
- void __mips_clear_bit(unsigned long nr, volatile unsigned long *addr);
- void __mips_change_bit(unsigned long nr, volatile unsigned long *addr);
-diff --git a/arch/mips/lib/Makefile b/arch/mips/lib/Makefile
-index 5d5b993cbc2b..03f21ebb3b8b 100644
---- a/arch/mips/lib/Makefile
-+++ b/arch/mips/lib/Makefile
-@@ -3,7 +3,7 @@
- # Makefile for MIPS-specific library files..
- #
- 
--lib-y	+= bitops.o csum_partial.o delay.o memcpy.o memset.o \
-+lib-y	+= csum_partial.o delay.o memcpy.o memset.o \
- 	   mips-atomic.o strncpy_user.o \
- 	   strnlen_user.o uncached.o
- 
-diff --git a/arch/mips/lib/bitops.c b/arch/mips/lib/bitops.c
-deleted file mode 100644
-index 00aee98e9d54..000000000000
---- a/arch/mips/lib/bitops.c
-+++ /dev/null
-@@ -1,162 +0,0 @@
--/*
-- * This file is subject to the terms and conditions of the GNU General Public
-- * License.  See the file "COPYING" in the main directory of this archive
-- * for more details.
-- *
-- * Copyright (c) 1994-1997, 99, 2000, 06, 07 Ralf Baechle (ralf@linux-mips.org)
-- * Copyright (c) 1999, 2000  Silicon Graphics, Inc.
-- */
--#include <linux/bitops.h>
--#include <linux/bits.h>
--#include <linux/irqflags.h>
--#include <linux/export.h>
--
--
--/**
-- * __mips_set_bit - Atomically set a bit in memory.  This is called by
-- * set_bit() if it cannot find a faster solution.
-- * @nr: the bit to set
-- * @addr: the address to start counting from
-- */
--void __mips_set_bit(unsigned long nr, volatile unsigned long *addr)
--{
--	volatile unsigned long *a = &addr[BIT_WORD(nr)];
--	unsigned int bit = nr % BITS_PER_LONG;
--	unsigned long mask;
--	unsigned long flags;
--
--	mask = 1UL << bit;
--	raw_local_irq_save(flags);
--	*a |= mask;
--	raw_local_irq_restore(flags);
--}
--EXPORT_SYMBOL(__mips_set_bit);
--
--
--/**
-- * __mips_clear_bit - Clears a bit in memory.  This is called by clear_bit() if
-- * it cannot find a faster solution.
-- * @nr: Bit to clear
-- * @addr: Address to start counting from
-- */
--void __mips_clear_bit(unsigned long nr, volatile unsigned long *addr)
--{
--	volatile unsigned long *a = &addr[BIT_WORD(nr)];
--	unsigned int bit = nr % BITS_PER_LONG;
--	unsigned long mask;
--	unsigned long flags;
--
--	mask = 1UL << bit;
--	raw_local_irq_save(flags);
--	*a &= ~mask;
--	raw_local_irq_restore(flags);
--}
--EXPORT_SYMBOL(__mips_clear_bit);
--
--
--/**
-- * __mips_change_bit - Toggle a bit in memory.	This is called by change_bit()
-- * if it cannot find a faster solution.
-- * @nr: Bit to change
-- * @addr: Address to start counting from
-- */
--void __mips_change_bit(unsigned long nr, volatile unsigned long *addr)
--{
--	volatile unsigned long *a = &addr[BIT_WORD(nr)];
--	unsigned int bit = nr % BITS_PER_LONG;
--	unsigned long mask;
--	unsigned long flags;
--
--	mask = 1UL << bit;
--	raw_local_irq_save(flags);
--	*a ^= mask;
--	raw_local_irq_restore(flags);
--}
--EXPORT_SYMBOL(__mips_change_bit);
--
--
--/**
-- * __mips_test_and_set_bit_lock - Set a bit and return its old value.  This is
-- * called by test_and_set_bit_lock() if it cannot find a faster solution.
-- * @nr: Bit to set
-- * @addr: Address to count from
-- */
--int __mips_test_and_set_bit_lock(unsigned long nr,
--				 volatile unsigned long *addr)
--{
--	volatile unsigned long *a = &addr[BIT_WORD(nr)];
--	unsigned int bit = nr % BITS_PER_LONG;
--	unsigned long mask;
--	unsigned long flags;
--	int res;
--
--	mask = 1UL << bit;
--	raw_local_irq_save(flags);
--	res = (mask & *a) != 0;
--	*a |= mask;
--	raw_local_irq_restore(flags);
--	return res;
--}
--EXPORT_SYMBOL(__mips_test_and_set_bit_lock);
--
--
--/**
-- * __mips_test_and_clear_bit - Clear a bit and return its old value.  This is
-- * called by test_and_clear_bit() if it cannot find a faster solution.
-- * @nr: Bit to clear
-- * @addr: Address to count from
-- */
--int __mips_test_and_clear_bit(unsigned long nr, volatile unsigned long *addr)
--{
--	volatile unsigned long *a = &addr[BIT_WORD(nr)];
--	unsigned int bit = nr % BITS_PER_LONG;
--	unsigned long mask;
--	unsigned long flags;
--	int res;
--
--	mask = 1UL << bit;
--	raw_local_irq_save(flags);
--	res = (mask & *a) != 0;
--	*a &= ~mask;
--	raw_local_irq_restore(flags);
--	return res;
--}
--EXPORT_SYMBOL(__mips_test_and_clear_bit);
--
--
--/**
-- * __mips_test_and_change_bit - Change a bit and return its old value.	This is
-- * called by test_and_change_bit() if it cannot find a faster solution.
-- * @nr: Bit to change
-- * @addr: Address to count from
-- */
--int __mips_test_and_change_bit(unsigned long nr, volatile unsigned long *addr)
--{
--	volatile unsigned long *a = &addr[BIT_WORD(nr)];
--	unsigned int bit = nr % BITS_PER_LONG;
--	unsigned long mask;
--	unsigned long flags;
--	int res;
--
--	mask = 1UL << bit;
--	raw_local_irq_save(flags);
--	res = (mask & *a) != 0;
--	*a ^= mask;
--	raw_local_irq_restore(flags);
--	return res;
--}
--EXPORT_SYMBOL(__mips_test_and_change_bit);
--
--bool __mips_xor_is_negative_byte(unsigned long mask,
--		volatile unsigned long *addr)
--{
--	unsigned long flags;
--	unsigned long data;
--
--	raw_local_irq_save(flags);
--	data = *addr;
--	*addr = data ^ mask;
--	raw_local_irq_restore(flags);
--
--	return (data & BIT(7)) != 0;
--}
-diff --git a/arch/mips/lib/mips-atomic.c b/arch/mips/lib/mips-atomic.c
-index a9b72eacfc0b..cde3f6fbaa0a 100644
---- a/arch/mips/lib/mips-atomic.c
-+++ b/arch/mips/lib/mips-atomic.c
-@@ -10,7 +10,10 @@
-  */
- #include <asm/irqflags.h>
- #include <asm/hazards.h>
-+#include <linux/bitops.h>
-+#include <linux/cleanup.h>
- #include <linux/compiler.h>
-+#include <linux/irqflags.h>
- #include <linux/preempt.h>
- #include <linux/export.h>
- #include <linux/stringify.h>
-@@ -111,3 +114,128 @@ notrace void arch_local_irq_restore(unsigned long flags)
- EXPORT_SYMBOL(arch_local_irq_restore);
- 
- #endif /* !CONFIG_CPU_HAS_DIEI */
-+
-+/*
-+ * IRQ-masked bitops for CPUs without usable LL/SC. Keep these here so
-+ * the compiler can inline the IRQ save and restore helpers above.
-+ *
-+ * The callers pass the original bit number and bitmap. Split the bit
-+ * number before taking the guard so the compiler can calculate the
-+ * word address with interrupts still enabled.
-+ *
-+ * Copyright (c) 1994-1997, 99, 2000, 06, 07 Ralf Baechle (ralf@linux-mips.org)
-+ * Copyright (c) 1999, 2000  Silicon Graphics, Inc.
-+ */
-+DEFINE_LOCK_GUARD_0(raw_irqsave,
-+		    raw_local_irq_save(_T->flags),
-+		    raw_local_irq_restore(_T->flags),
-+		    unsigned long flags)
-+
-+/**
-+ * __mips_set_bit - Atomically set a bit in memory.  This is called by
-+ * set_bit() if it cannot find a faster solution.
-+ * @nr: the bit to set
-+ * @addr: the address to start counting from
-+ */
-+void __mips_set_bit(unsigned long nr, volatile unsigned long *addr)
-+{
-+	addr += BIT_WORD(nr);
-+	nr %= BITS_PER_LONG;
-+
-+	guard(raw_irqsave)();
-+	__set_bit(nr, addr);
-+}
-+EXPORT_SYMBOL(__mips_set_bit);
-+
-+/**
-+ * __mips_clear_bit - Clears a bit in memory.  This is called by clear_bit() if
-+ * it cannot find a faster solution.
-+ * @nr: Bit to clear
-+ * @addr: Address to start counting from
-+ */
-+void __mips_clear_bit(unsigned long nr, volatile unsigned long *addr)
-+{
-+	addr += BIT_WORD(nr);
-+	nr %= BITS_PER_LONG;
-+
-+	guard(raw_irqsave)();
-+	__clear_bit(nr, addr);
-+}
-+EXPORT_SYMBOL(__mips_clear_bit);
-+
-+/**
-+ * __mips_change_bit - Toggle a bit in memory. This is called by change_bit()
-+ * if it cannot find a faster solution.
-+ * @nr: Bit to change
-+ * @addr: Address to start counting from
-+ */
-+void __mips_change_bit(unsigned long nr, volatile unsigned long *addr)
-+{
-+	addr += BIT_WORD(nr);
-+	nr %= BITS_PER_LONG;
-+
-+	guard(raw_irqsave)();
-+	__change_bit(nr, addr);
-+}
-+EXPORT_SYMBOL(__mips_change_bit);
-+
-+/**
-+ * __mips_test_and_set_bit_lock - Set a bit and return its old value.  This is
-+ * called by test_and_set_bit_lock() if it cannot find a faster solution.
-+ * @nr: Bit to set
-+ * @addr: Address to count from
-+ */
-+int __mips_test_and_set_bit_lock(unsigned long nr,
-+				 volatile unsigned long *addr)
-+{
-+	addr += BIT_WORD(nr);
-+	nr %= BITS_PER_LONG;
-+
-+	guard(raw_irqsave)();
-+	return __test_and_set_bit(nr, addr);
-+}
-+EXPORT_SYMBOL(__mips_test_and_set_bit_lock);
-+
-+/**
-+ * __mips_test_and_clear_bit - Clear a bit and return its old value.  This is
-+ * called by test_and_clear_bit() if it cannot find a faster solution.
-+ * @nr: Bit to clear
-+ * @addr: Address to count from
-+ */
-+int __mips_test_and_clear_bit(unsigned long nr, volatile unsigned long *addr)
-+{
-+	addr += BIT_WORD(nr);
-+	nr %= BITS_PER_LONG;
-+
-+	guard(raw_irqsave)();
-+	return __test_and_clear_bit(nr, addr);
-+}
-+EXPORT_SYMBOL(__mips_test_and_clear_bit);
-+
-+/**
-+ * __mips_test_and_change_bit - Change a bit and return its old value. This is
-+ * called by test_and_change_bit() if it cannot find a faster solution.
-+ * @nr: Bit to change
-+ * @addr: Address to count from
-+ */
-+int __mips_test_and_change_bit(unsigned long nr, volatile unsigned long *addr)
-+{
-+	addr += BIT_WORD(nr);
-+	nr %= BITS_PER_LONG;
-+
-+	guard(raw_irqsave)();
-+	return __test_and_change_bit(nr, addr);
-+}
-+EXPORT_SYMBOL(__mips_test_and_change_bit);
-+
-+bool __mips_xor_is_negative_byte(unsigned long mask,
-+				 volatile unsigned long *addr)
-+{
-+	unsigned long data;
-+
-+	guard(raw_irqsave)();
-+	data = *addr;
-+	*addr = data ^ mask;
-+
-+	return (data & BIT(7)) != 0;
-+}
+Laurent Pinchart
