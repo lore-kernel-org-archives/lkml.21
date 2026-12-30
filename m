@@ -1,95 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798622976;
-	b=49vBgQf/vzWIjepTb7tRrjgTPbasEtkYXVmkSvSlCrkdclOS/awItSNQeEv/vlW222Lx
-	 NRQSBenY4JxQn7P6saj0p7t7qJow77d1Y/ntFY+z0D+1adrM3DFRrsaf6RCQuX0vq3LHK
-	 JFh3CiWbRsIE2+In31nWkT2DivF1fmlxW61Tf3BJQD0N65PB3lFPjc/joC7Q4L27/cK4O
-	 fLC4vlUNTkJnFILwS0thT19v+t+UUigSwxu0e1ulwYE20hh/dZJEr/EBQBh8aiP0X93eM
-	 eIW6nUDgP7BGaXIAC9QDe8JX1Y26kPWHB5GTFZ1omQLHmj0RvTzFqnWyVAjg8OQiw5g==
+	t=1798622982;
+	b=X4T0vZWYfuMw0lVNWpHIUQ85yuh/6DqYBd4J09b5nPTFNXfIefb8GK1MhOdtOEgsW2Rb
+	 VS3U25PHM+QPbEQ949I3Dc36P8f66XJt0PXDTFXJJPJVCHO3X4SZQpmZGlunrGgm0cT/D
+	 kggnwctA+jVTroUcx1UX8kTVD7IaUbbmSRtca1rCPRn/SIFK1YGMxYCEQHgUJyvQ9Gch/
+	 4aILbQHlXM1kKRTOkRz6p09g1DxfBcCIbLOu20Y5KZ0CDHwBJgXNvFY7CXWglNOxaKyum
+	 cwqoACLYFOilYFMARZfgtdctL4tEDzmJcq8+8kNnHzHEZOEgqS9Mv6TxQGk/Q059Oew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798622976;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798622982;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=amGJammFvEF09a/wBIugRLyikOAV4m+SC1Ycb65hfLA=;
-	b=LiA738DAYRI8bNued0fXrtNG+ud1wyDLxoZ5GRGxpO/eMkqOKLCtRbbACma/8jnbaeA2
-	 rndAHeZF7WpYmoA9iVPAP+FAv9YOiM0Yhz2pDIKTSHjF5orNNaeXAe/wc/lKgiFZAAuGT
-	 3/CMRe0nIOVGlsri/eQG4NxzNV6sHu4Nxhb9IcjYhj5TqYO7fhvVFkHaEyEsrC9hkw76G
-	 BPv19qSg3WGr+pMED7C7edSPU+urPcOerHY3HzdcJ7VFJJ5Mm2TFvTx3qlqvzJJarwmZx
-	 wQhY2zA8B1KC40Gf4dyC50pRH+SWB4y/8g2POcXfiWRV9YTkHBjl9UsrnpHKUUHrZTQ==
+	bh=O+g/hNpaV14PvrqCZ8iMhfHRDSH9zuzFzRyw2p5gwSc=;
+	b=JUAqEXxqRtf35I/guPzSmcH2/6PUVUbsqlYDQtF6NmoAyiDMgSQEX/s3c6oxhvWpBfbM
+	 QSJpOW6dgIj/7C1J65E9YxvuzurlWzQ0zBBwhvb9AMVgRNvT1fTiWfiMPW80iONLbNZbU
+	 oI2bwaiYU9mbJpI0aC0JKCxzeFhhderby1CY3O5qkoNXf8jJtBYiyCItUproX8Nw+v6TO
+	 QmRu6jO5mGMdLN5dBkC9ygr1REYLEiX8YWsd5FiWFHy4IlZVCzrwzKvwXM1zcuhf/MgYh
+	 BRhzL8SpokoX8JzlbVZWG7BQo66Xsur2iAISbeGD4ZWr5dR5aRxmx/7153FdKPKrw3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nDhaZePg;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="wIdQa/cb";
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9736606A335
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 09:29:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9736606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2D40606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 09:29:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2D40606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nDhaZePg
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f71bcc2762so38645445ad.3
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 01:29:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wIdQa/cb
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3bba3afdf60so3733064a91.0
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 01:29:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798622975; x=1799227775; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798622981; x=1799227781; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=amGJammFvEF09a/wBIugRLyikOAV4m+SC1Ycb65hfLA=;
-        b=nDhaZePgXWxiCp/6MAngjXMXPmZ81JszStaxMZ7E4qc4Z1wmn+g0Usqfi5KfbKpfJ3
-         bebRkQji0C3SUR6HaonU/hsCJVw+CDtgGNCcq7JemqfZp/3WaxC7LrpU1UnzMOuPyhZB
-         TjNCpp2tolgZ9S2Zwvr5NFcSODSukvLgtD4y3p5YIcDRRGztSjH0hzjv0pPJTSZ/4Jwf
-         8BRGDTzfvO4EMeif1SBVC4GLv1+rl995PbPvPQCB4X7vHoJ7RTNcEytQMKb/iVTyJzyx
-         YqGLRxRT1B1EzsOrwYNIqeJNazo6B9ulD7sQHKe6XKEmaik0VNS5ExfIpmk7waK7CFQz
-         0l5A==
+        bh=O+g/hNpaV14PvrqCZ8iMhfHRDSH9zuzFzRyw2p5gwSc=;
+        b=wIdQa/cb8fGPA2QbDUBJOlUBphiQEe8M7Yvhm8IpYIAACJMgMkYlOHTIWRwiMX5pnD
+         ypWRLFlrAX1tnZaHgAmrcxXgNCf4pN5RwA7UwiNutHXuehY/qLRKw284kSngmNW1byyw
+         s3njyrjCKHemYpzA9QLWvEPg+xWyvdvkCDucEkRtlC2US4Ehi7ryd59yK62KpTpIS3Az
+         SQyib2VKFsDYD9rMK31bTtUJ/b1A5Mim2eTaOAHo+qKSGEiwh4tVsDe4UqAWRCF3H5ec
+         8Re5tPmcspb2U6C6IWjORrykzOSkbZfttNQHI1HsyUW4v6oRIlOdEyA3+Lc0NagPV4nh
+         hRug==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798622975; x=1799227775;
+        d=1e100.net; s=20260707; t=1798622981; x=1799227781;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=amGJammFvEF09a/wBIugRLyikOAV4m+SC1Ycb65hfLA=;
-        b=fqEOOO6bFpSWEUtCAZJJZ4qfFEXSIXmkLqtiVFPd9Degb35dwvX4FCekPwTGRDltCh
-         4jQiWA1DleOA87m4MkfFgiypIbS9WoR+EhT2GoVXsvfsty2BhrzZsv/auoE8Rgb25yrQ
-         m11p+1d6yKJwlESZEHvCwz4m/YsZIEn3ca9qvMkQqZL6o0tZztjESoHal4sjqlo3dvq+
-         nR9RY2Zo26LJA+Lzp6Osve+ex/Hy92hmFt2p7zJSA3gBYjziJZ4sxlb4Tw774dMMCr6o
-         14B+raqdtVEY4inqvWpnnNv2YTbgB7crkrQl2L43C9hBm51vjGbOfwNDug/bI+fA2M8u
-         sCTA==
-X-Forwarded-Encrypted: i=1; AL+hErGQjw/41ODvFFOJ160Ej9veiHACYV34Vq7GcVuSGXwkzBlZwOb71zlAFIwT0CQF3fngBJwyKum7Bjncw3s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEdD7eDSG1WGJJFWcjcEn3vIzQkEYKlRziQGG2XY+5cO5t13vhf
-	bQBqIGHRbhxp8Xjefdb6Bo08jb/ARq5MPLlQjksSvYizLuJuJIFDCl9v
-X-Gm-Gg: AZFdTZezLeIEKE5esMgQ8kMiINiJNYJDnGgGqJMONx/AbQ7oz5Ey9qza9J2TFQpy9S0
-	sab4m7GRVnUgoiUajVitSLnCmIcP0rz1RiQiVCfAG6pIWKiNte3YS2+DWMj3hurSM42mwvyDEsl
-	jtEimkWkrG88gR2/MB37ZQHgajsOBeTGjw9jnl/WxG73R3OzwRobTe99AXeMwXvwJPWYSfPdfw1
-	lv3USZ7stSR4dnOk2oyAeqJbPSPMe0y2WWKunhxchTbPNc2iVtEa2ifDdYkAWWRCVGCoD5A1NIJ
-	KvV5SpVcQXXSs0gZdOrYZL11qiM9CkZTyi/6vgpZ3CbTMTJ4deWLgi2nF3Lq7g1yzEKs/gmuPvo
-	CVedWrReN4avem127Aiy15lyyJBDJZbnvk4o2T4jlPDpGc8abYXPfXfIrL2e1jlaelJ9KEjXBub
-	BpKPyNvKTu/9WISgIJWpRXAIIns/+nZHsgJDneLaTVhUZOC/O6Vhri2yYYOjlc05XzHMTT2y9+t
-	CQzXKNyScTh1gMTdy1olOOpFyCEQNxxR0dqe0CHDSaITYqD1qAQpalUR/k8dllb40lp83SrnXzF
-	zL78gV496Pd2pm1v6ojrGnxRMc5LcfGoZy4=
-X-Received: by 2002:a17:903:3c4d:b0:2f5:34d5:54ee with SMTP id d9443c01a7336-2f7abdb1511mr160737985ad.36.1798622974663;
-        Wed, 30 Dec 2026 01:29:34 -0800 (PST)
+        bh=O+g/hNpaV14PvrqCZ8iMhfHRDSH9zuzFzRyw2p5gwSc=;
+        b=Mj28H762IWKGTpmM5mZtA4/Fxl1rv0CxpXbcuxas0gWIOOGygr8Z/VA+gdbDYNeuua
+         b0u7hEk3w/wzBpHCjEelftip8Z8RflkNIMOb9k5DIgr6h4fifhCowX5SwlZIvHKPNEdf
+         iZd1+nZJWIg8ZlzXy73IrU8OAqo8U4Xr8L8pxRtCg+6seN0f+h4iooPPgm2OqINjmzmO
+         QRRWt+YglJCJk4Ae+5v077WPqmM8Sz3Aajo8C1jkZOfFcFr5v9hCrPMUvBDjKZCdXNdI
+         JZdt7zt0rL5CyPlRGovdtuMNLPhqj8tPshjz7vbQrF5v7OD6ycEJnxy1ixwbA17EMj52
+         6dpA==
+X-Forwarded-Encrypted: i=1; AL+hErHeeW0fqS/efOVX3mY6OeKCvn70TgnSh3HEhPExga8SmwOFUVFRjxwcOdwwM1JkE8oBXSnEHHM4ph8+DS0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGUJ0WQ1ZoVCNywXIoxCtMnC8fu1jmac1E8j+DpYfm0s41gBTzp
+	NoYzXstoPIi8SUXbrhU9WlR+4ssmkUSmZYTTv2CMge6KVID4ypF5k9iW
+X-Gm-Gg: AZFdTZd1FZsR51pKH7y9pfWK+bOkJ4tl+i6IYmRHgKWeYUdf82vrnwU/KKw7tjrY7FT
+	iOqb+He+D4KFjF0EGajQiHSuXIM7RKrzAfmOlqUpgZge8PtIbuwxiv2q67bKGFloVM7aEZVWcr1
+	h7lb/qFw2Lg1TpjBqWb0JOvoFAqenPBA5nC1jnVqUuJg036M8QxLC60ao2BOwhv+zZJBNeEUpXq
+	rQrARFjoOE5lDTM/1sbS747eYst4C3ll02xmT1nJWKxU75HNedhiLyDl90mahelc2fbNqVEff6l
+	FoYnOnKrqPn7KxvfFOPz0AigetooXlDefe7XPepAxyaW9176Pw1DyN8XlwAbNoITJERd8jUxqSq
+	G5qRkcWKBrJwFia/yYi1IF+7MGyJkLGMtX31HRfzQxJ0leSfMJtXyqxpw/+W/ZCad1eWsVJkDxh
+	M76Fkfatl0hwxOWPoAuMdjkLUYuhGFQ5kPE7aZnJEwWn+jMesr7f4wGGHFugevrQZW3bJx+nxCh
+	B7XAmbzJv+x57cuDmY/VCPIFcwOOvwabgDNPisXYjR75iSCw1Evh3JGGFne6Y9c8Xt+2XwIew2z
+	qzrKzLfxTEW3jYP6W7STZPxZtSrHwteVaCM=
+X-Received: by 2002:a17:90b:3c83:b0:3b9:730d:678c with SMTP id 98e67ed59e1d1-3bbbb42112dmr16246552a91.20.1798622981181;
+        Wed, 30 Dec 2026 01:29:41 -0800 (PST)
 Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7323c9782sm201616455ad.57.2026.12.30.01.29.31
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc0099250bsm34921689a91.2.2026.12.30.01.29.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 01:29:34 -0800 (PST)
+        Wed, 30 Dec 2026 01:29:40 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
-To: Lucas Stach <l.stach@pengutronix.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>
-Cc: Russell King <linux+etnaviv@armlinux.org.uk>,
-	Christian Gmeiner <christian.gmeiner@gmail.com>,
-	etnaviv@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
+To: Jean-Christophe Trotin <jean-christophe.trotin@foss.st.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v4] drm/etnaviv: quiesce GPU and disable IRQ before destroying workqueue
-Date: Wed, 30 Dec 2026 17:29:28 +0800
-Message-ID: <20261230092928.1506460-1-0xbeac@gmail.com>
+Subject: [PATCH v3] media: sti: hva: unregister video device before releasing m2m_dev
+Date: Wed, 30 Dec 2026 17:29:35 +0800
+Message-ID: <20261230092935.1506587-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -102,403 +98,144 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-etnaviv_gpu_platform_probe() registers irq_handler() via
-devm_request_irq() with the interrupt enabled by default, while gpu->wq
-is only allocated in etnaviv_gpu_bind() and is destroyed as the very
-first step of etnaviv_gpu_unbind() before stopping the scheduler,
-draining in-flight jobs, suspending the hardware, or disabling the IRQ.
+hva_unregister_device() calls v4l2_m2m_release(hva->m2m_dev) before
+video_unregister_device(hva->vdev), and hva_open() initializes its m2m
+context without serializing against teardown. A concurrent open() can
+enter hva_open() and pass the freed m2m_dev to v4l2_m2m_ctx_init(),
+causing a use-after-free when subsequent m2m operations (such as
+v4l2_m2m_ctx_release() on close) access m2m_dev:
 
-If a sync-point interrupt fires during unbind after gpu->wq has been
-destroyed, irq_handler() calls queue_work(gpu->wq, &gpu->sync_point_work)
-and triggers a workqueue slab-use-after-free:
+  BUG: KASAN: slab-use-after-free in do_raw_spin_lock
+  v4l2_m2m_cancel_job
+  v4l2_m2m_ctx_release
+  hva_release
 
-  BUG: KASAN: slab-use-after-free in __queue_work
-  Call Trace:
-   __queue_work
-   queue_work_on
-   irq_handler
-   ...
-   etnaviv_gpu_unbind
+Unregister the video device before tearing down hva->m2m_dev, detach and
+clear hva->m2m_dev under hva->lock, and hold hva->lock across
+v4l2_m2m_ctx_init() in hva_open() while checking video_is_registered()
+and hva->m2m_dev so in-flight open() calls past v4l2_open() cannot bind
+to a released m2m_dev.
 
-Request gpu->irq with IRQF_NO_AUTOEN in etnaviv_gpu_platform_probe()
-and enable it at the end of etnaviv_gpu_init() once gpu->wq is ready
-and the hardware has been initialized while clocked, avoiding any
-runtime PM usage in etnaviv_gpu_bind().
+In addition, hva_remove() destroyed hva->work_queue only after
+hva_unregister_device() had released hva->m2m_dev. hva_device_run()
+queues ctx->run_work on hva->work_queue, and hva_run_work() finishes with
+v4l2_m2m_job_finish(ctx->hva_dev->m2m_dev, ...), reading hva->m2m_dev
+without hva->lock. A job that is still queued or running when the device
+is removed could therefore see the NULL hva->m2m_dev or use the freed
+m2m_dev. Pause m2m scheduling with v4l2_m2m_suspend() and destroy
+hva->work_queue after unregistering the video device and before releasing
+m2m_dev, so no new run_work can be queued and any in-flight
+hva_run_work() completes while m2m_dev is still valid.
 
-During etnaviv_gpu_unbind(), reject new job pushes/runs/hang resets and
-stop the scheduler workqueues (drm_sched_wqueue_stop() and
-cancel_delayed_work_sync(&gpu->sched.work_tdr)) before quiescing the
-GPU so no concurrent submission or event_alloc() can race with teardown.
-Then wait briefly for in-flight events to finish (exiting early on MMU
-fault), mask VIVS_HI_INTR_ENBL, disable gpu->irq, flush gpu->wq without
-restarting the FE, reset the GPU and abort any remaining events on
-timeout or fault, and halt the FE before tearing down the scheduler
-(with .cancel_job implemented to signal and free pending jobs),
-suspending/disabling clocks, resetting gpu->state to
-ETNA_GPU_STATE_UNKNOWN for clean rebind, and destroying gpu->wq. Also
-ensure clocks are disabled on platform removal if the device remained
-runtime-active.
+Note that file descriptors already opened before unregistration (or an
+open() thread delayed until after remove frees the devm-allocated
+hva_dev) still require converting driver state to a reference-counted
+V4L2 release callback, which is left for a separate patch.
 
-The issue was found with a static analysis tool, confirmed by manual
-code review, and reproduced under KASAN in QEMU with mocked hardware
-registers.
-
-Fixes: a7790d78092e ("drm/etnaviv: move workqueue to be per GPU")
+Fixes: 57b2c0628b60 ("[media] st-hva: multi-format video encoder V4L2 driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
-Changes in v4:
-- Stop the scheduler workqueues with drm_sched_wqueue_stop() and cancel
-  work_tdr before quiescing/aborting events in etnaviv_gpu_unbind(),
-  eliminating the race with concurrent work_run_job -> event_alloc()
-  and removing the redundant unbinding check from etnaviv_gpu_submit()
-  (Sashiko).
-- Drop the extra dma_fence_get()/dma_fence_put() refcounting on
-  gpu->event[].fence (which raced between irq_handler() and
-  etnaviv_gpu_recover_hang()) and let etnaviv_sched_cancel_job() inside
-  drm_sched_fini() signal and free remaining job fences once the
-  scheduler and IRQ are stopped (Sashiko).
-- Move enable_irq(gpu->irq) to the end of etnaviv_gpu_init() (guarded by
-  gpu->irq_enabled) and remove the runtime PM resume/autosuspend cycle
-  from etnaviv_gpu_bind() so commit 448406eaf6c2 ("drm/etnaviv: avoid
-  runtime PM usage in etnaviv_gpu_bind") is preserved and gpu->state is
-  not prematurely advanced to ETNA_GPU_STATE_IDENTIFIED; reset
-  gpu->state to ETNA_GPU_STATE_UNKNOWN on unbind for clean rebind
-  (Sashiko).
-- Keep etnaviv_gpu_rpm_suspend()'s idle and credit checks active until
-  gpu->irq_enabled is cleared in etnaviv_gpu_quiesce(), and cancel
-  sync_point_work with cancel_work_sync() in the suspended fallback
-  branch instead of flushing it with clocks off.
-- Drop etnaviv_gpu_isolate(), which skipped VIVS_MMUv2_AHB_CONTROL_RESET
-  on ETNA_SEC_KERNEL cores and left ISOLATE_GPU | SOFT_RESET latched
-  across rebind on platforms without an external reset (Sashiko).
-- Use WRITE_ONCE() for gpu->state = ETNA_GPU_STATE_FAULT in
-  irq_handler() to pair with READ_ONCE(gpu->state) in
-  etnaviv_gpu_quiesce() (Sashiko).
-- v3: https://lore.kernel.org/r/20261230064426.1395786-1-0xbeac@gmail.com
-- v2: https://lore.kernel.org/r/20261229095335.2923222-1-0xbeac@gmail.com
-- v1: https://lore.kernel.org/r/20261229044906.2618216-1-0xbeac@gmail.com
+Changes in v3:
+- Suspend m2m scheduling via v4l2_m2m_suspend() and destroy
+  hva->work_queue in hva_unregister_device() after
+  video_unregister_device() and before hva->m2m_dev is cleared and
+  released, instead of destroying the workqueue in hva_remove() after
+  hva_unregister_device(), so no new run_work can be queued and an
+  in-flight hva_run_work() cannot pass a NULL or freed m2m_dev to
+  v4l2_m2m_job_finish(). Reported by Sashiko.
+- v2: https://lore.kernel.org/r/20261230064437.1395899-1-0xbeac@gmail.com
 
-This conflicts textually with patch 4/9 of Christian Gmeiner's
-"Report GPU clock changes to userspace" v3 series. I can rebase on top
-of it if preferred.
+Changes in v2:
+- Detach and clear hva->m2m_dev under hva->lock in
+  hva_unregister_device(), and check video_is_registered() and
+  hva->m2m_dev under hva->lock across v4l2_m2m_ctx_init() in hva_open()
+  to close the race with in-flight v4l2_open() calls.
+- Clarify the remaining devm lifetime limitation in the commit message.
+- v1: https://lore.kernel.org/r/20261229044919.2618443-1-0xbeac@gmail.com
 
 Notes:
-  Compile-tested with `make W=1 drivers/gpu/drm/etnaviv/` (x86_64 with
-  CONFIG_COMPILE_TEST=y) under both CONFIG_PM=y and CONFIG_PM=n
-  (0 warnings), and re-verified under KASAN in QEMU with mocked
-  registers (10/10 iterations across idle, in-flight completing, hung
-  timeout + cancel_job, power/control=on, and MMU fault + component
-  rebind modes, 0 KASAN errors). Not tested on physical Vivante
-  hardware.
+  Compile-tested with W=1 on x86_64 with COMPILE_TEST (0 warnings) and
+  re-verified under KASAN in QEMU with mocked registers (10/10
+  iterations, 0 KASAN errors). Not tested on physical STi hardware.
 
- drivers/gpu/drm/etnaviv/etnaviv_gpu.c   | 148 ++++++++++++++++++++----
- drivers/gpu/drm/etnaviv/etnaviv_gpu.h   |   2 +
- drivers/gpu/drm/etnaviv/etnaviv_sched.c |  28 +++++
- 3 files changed, 158 insertions(+), 20 deletions(-)
+ drivers/media/platform/st/sti/hva/hva-v4l2.c | 34 +++++++++++++++++---
+ 1 file changed, 29 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-index 9faf528..8ad3de3 100644
---- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-+++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.c
-@@ -939,6 +939,9 @@ int etnaviv_gpu_init(struct etnaviv_gpu *gpu)
- 	etnaviv_gpu_hw_init(gpu);
- 	mutex_unlock(&gpu->lock);
+diff --git a/drivers/media/platform/st/sti/hva/hva-v4l2.c b/drivers/media/platform/st/sti/hva/hva-v4l2.c
+index 47d84b0..41f2eac 100644
+--- a/drivers/media/platform/st/sti/hva/hva-v4l2.c
++++ b/drivers/media/platform/st/sti/hva/hva-v4l2.c
+@@ -1186,9 +1186,17 @@ static int hva_open(struct file *file)
  
-+	WRITE_ONCE(gpu->irq_enabled, true);
-+	enable_irq(gpu->irq);
-+
- 	pm_runtime_mark_last_busy(gpu->dev);
- 	pm_runtime_put_autosuspend(gpu->dev);
+ 	mutex_init(&ctx->lock);
  
-@@ -1483,7 +1486,8 @@ static void sync_point_worker(struct work_struct *work)
- 	event_free(gpu, gpu->sync_point_event);
- 
- 	/* restart FE last to avoid GPU and IRQ racing against this worker */
--	etnaviv_gpu_start_fe(gpu, addr + 2, 2);
-+	if (READ_ONCE(gpu->irq_enabled))
-+		etnaviv_gpu_start_fe(gpu, addr + 2, 2);
- }
- 
- void etnaviv_gpu_recover_hang(struct etnaviv_gem_submit *submit)
-@@ -1596,8 +1600,9 @@ static irqreturn_t irq_handler(int irq, void *data)
- 
- 		if (intr & VIVS_HI_INTR_ACKNOWLEDGE_MMU_EXCEPTION) {
- 			dump_mmu_fault(gpu);
--			gpu->state = ETNA_GPU_STATE_FAULT;
--			drm_sched_fault(&gpu->sched);
-+			WRITE_ONCE(gpu->state, ETNA_GPU_STATE_FAULT);
-+			if (!READ_ONCE(gpu->unbinding))
-+				drm_sched_fault(&gpu->sched);
- 			intr &= ~VIVS_HI_INTR_ACKNOWLEDGE_MMU_EXCEPTION;
- 		}
- 
-@@ -1833,6 +1838,10 @@ static int etnaviv_gpu_bind(struct device *dev, struct device *master,
- 	INIT_WORK(&gpu->sync_point_work, sync_point_worker);
- 	init_waitqueue_head(&gpu->fence_event);
- 
-+	mutex_lock(&gpu->sched_lock);
-+	WRITE_ONCE(gpu->unbinding, false);
-+	mutex_unlock(&gpu->sched_lock);
-+
- 	priv->gpu[priv->num_gpus++] = gpu;
- 
- 	return 0;
-@@ -1850,27 +1859,119 @@ out_thermal:
- 	return ret;
- }
- 
-+static void etnaviv_gpu_abort_events(struct etnaviv_gpu *gpu)
-+{
-+	unsigned int i;
-+
-+	lockdep_assert_held(&gpu->lock);
-+
-+	for_each_set_bit(i, gpu->event_bitmap, ETNA_NR_EVENTS) {
-+		struct etnaviv_gem_submit *submit = gpu->event[i].submit;
-+
-+		gpu->event[i].fence = NULL;
-+		gpu->event[i].submit = NULL;
-+		gpu->event[i].sync_point = NULL;
-+
-+		if (submit)
-+			etnaviv_submit_put(submit);
-+		event_free(gpu, i);
++	mutex_lock(&hva->lock);
++	if (!video_is_registered(video_devdata(file)) || !hva->m2m_dev) {
++		mutex_unlock(&hva->lock);
++		ret = -ENODEV;
++		goto err_ctrls;
 +	}
-+}
 +
-+static void etnaviv_gpu_quiesce(struct etnaviv_gpu *gpu)
-+{
-+	unsigned long timeout = jiffies + msecs_to_jiffies(1000);
+ 	ctx->fh.m2m_ctx = v4l2_m2m_ctx_init(hva->m2m_dev, ctx,
+ 					    &hva_queue_init);
+ 	if (IS_ERR(ctx->fh.m2m_ctx)) {
++		mutex_unlock(&hva->lock);
+ 		ret = PTR_ERR(ctx->fh.m2m_ctx);
+ 		dev_err(dev, "%s failed to initialize m2m context (%d)\n",
+ 			HVA_PREFIX, ret);
+@@ -1197,7 +1205,6 @@ static int hva_open(struct file *file)
+ 	}
+ 
+ 	/* set the instance name */
+-	mutex_lock(&hva->lock);
+ 	hva->instance_id++;
+ 	snprintf(ctx->name, sizeof(ctx->name), "[%3d:----]",
+ 		 hva->instance_id);
+@@ -1333,13 +1340,32 @@ err:
+ 
+ static void hva_unregister_device(struct hva_dev *hva)
+ {
++	struct v4l2_m2m_dev *m2m_dev;
++
+ 	if (!hva)
+ 		return;
+ 
++	video_unregister_device(hva->vdev);
 +
 +	/*
-+	 * Wait for already-submitted jobs to complete while gpu->irq is
-+	 * still enabled, so completion IRQs can release event_alloc()
-+	 * runtime PM references and signal scheduler fences.
++	 * Pause m2m scheduling and wait for any running job to finish before
++	 * destroying the workqueue and releasing m2m_dev, so no new run_work
++	 * can be queued and no in-flight hva_run_work() can pass a NULL or
++	 * freed m2m_dev to v4l2_m2m_job_finish().
 +	 */
-+	while (!bitmap_empty(gpu->event_bitmap, ETNA_NR_EVENTS) &&
-+	       READ_ONCE(gpu->state) != ETNA_GPU_STATE_FAULT &&
-+	       time_is_after_jiffies(timeout))
-+		usleep_range(1000, 2000);
+ 	if (hva->m2m_dev)
+-		v4l2_m2m_release(hva->m2m_dev);
++		v4l2_m2m_suspend(hva->m2m_dev);
+ 
+-	video_unregister_device(hva->vdev);
++	destroy_workqueue(hva->work_queue);
++	hva->work_queue = NULL;
 +
-+	WRITE_ONCE(gpu->irq_enabled, false);
-+	gpu_write(gpu, VIVS_HI_INTR_ENBL, 0);
-+	disable_irq(gpu->irq);
-+	flush_workqueue(gpu->wq);
++	mutex_lock(&hva->lock);
++	m2m_dev = hva->m2m_dev;
++	hva->m2m_dev = NULL;
++	mutex_unlock(&hva->lock);
 +
-+	if (!bitmap_empty(gpu->event_bitmap, ETNA_NR_EVENTS) ||
-+	    READ_ONCE(gpu->state) == ETNA_GPU_STATE_FAULT) {
-+		if (!bitmap_empty(gpu->event_bitmap, ETNA_NR_EVENTS) &&
-+		    READ_ONCE(gpu->state) != ETNA_GPU_STATE_FAULT)
-+			dev_warn(gpu->dev,
-+				 "timed out waiting for GPU events during unbind, resetting\n");
-+		mutex_lock(&gpu->lock);
-+		etnaviv_hw_reset(gpu);
-+		etnaviv_gpu_abort_events(gpu);
-+		mutex_unlock(&gpu->lock);
-+	}
-+
-+	etnaviv_gpu_hw_suspend(gpu);
-+	gpu_read(gpu, VIVS_HI_INTR_ACKNOWLEDGE);
-+}
-+
- static void etnaviv_gpu_unbind(struct device *dev, struct device *master,
- 	void *data)
- {
- 	struct etnaviv_gpu *gpu = dev_get_drvdata(dev);
-+	bool pm_tried = false, pm_held = false;
- 
- 	DBG("%s", dev_name(gpu->dev));
- 
--	destroy_workqueue(gpu->wq);
-+	mutex_lock(&gpu->sched_lock);
-+	WRITE_ONCE(gpu->unbinding, true);
-+	mutex_unlock(&gpu->sched_lock);
-+
-+	drm_sched_wqueue_stop(&gpu->sched);
-+	if (READ_ONCE(gpu->irq_enabled))
-+		synchronize_irq(gpu->irq);
-+	cancel_delayed_work_sync(&gpu->sched.work_tdr);
-+	drm_sched_wqueue_stop(&gpu->sched);
-+
-+	if (READ_ONCE(gpu->irq_enabled)) {
-+		if (IS_ENABLED(CONFIG_PM)) {
-+			pm_tried = true;
-+			pm_held = !pm_runtime_resume_and_get(gpu->dev);
-+			if (pm_held || !pm_runtime_status_suspended(gpu->dev)) {
-+				etnaviv_gpu_quiesce(gpu);
-+			} else {
-+				WRITE_ONCE(gpu->irq_enabled, false);
-+				disable_irq(gpu->irq);
-+				cancel_work_sync(&gpu->sync_point_work);
-+				mutex_lock(&gpu->lock);
-+				etnaviv_gpu_abort_events(gpu);
-+				mutex_unlock(&gpu->lock);
-+			}
-+		} else {
-+			etnaviv_gpu_quiesce(gpu);
-+		}
-+	}
- 
- 	etnaviv_sched_fini(gpu);
- 
- 	if (IS_ENABLED(CONFIG_PM)) {
--		pm_runtime_get_sync(gpu->dev);
--		pm_runtime_put_sync_suspend(gpu->dev);
-+		if (pm_held) {
-+			pm_runtime_put_sync_suspend(gpu->dev);
-+		} else if (!pm_tried &&
-+			   !pm_runtime_status_suspended(gpu->dev)) {
-+			if (!pm_runtime_resume_and_get(gpu->dev))
-+				pm_runtime_put_sync_suspend(gpu->dev);
-+		}
- 	} else {
- 		etnaviv_gpu_hw_suspend(gpu);
- 		etnaviv_gpu_clk_disable(gpu);
- 	}
- 
--	if (gpu->mmu_context)
-+	gpu->state = ETNA_GPU_STATE_UNKNOWN;
-+	destroy_workqueue(gpu->wq);
-+
-+	if (gpu->mmu_context) {
- 		etnaviv_iommu_context_put(gpu->mmu_context);
-+		gpu->mmu_context = NULL;
-+	}
- 
- 	etnaviv_cmdbuf_free(&gpu->buffer);
- 	etnaviv_iommu_global_fini(gpu);
-@@ -1931,7 +2032,7 @@ static int etnaviv_gpu_platform_probe(struct platform_device *pdev)
- 	if (gpu->irq < 0)
- 		return gpu->irq;
- 
--	err = devm_request_irq(dev, gpu->irq, irq_handler, 0,
-+	err = devm_request_irq(dev, gpu->irq, irq_handler, IRQF_NO_AUTOEN,
- 			       dev_name(dev), gpu);
- 	if (err) {
- 		dev_err(dev, "failed to request IRQ%u: %d\n", gpu->irq, err);
-@@ -1988,6 +2089,10 @@ static void etnaviv_gpu_platform_remove(struct platform_device *pdev)
- 
- 	component_del(&pdev->dev, &gpu_ops);
- 	pm_runtime_disable(&pdev->dev);
-+	if (IS_ENABLED(CONFIG_PM) && !pm_runtime_status_suspended(&pdev->dev)) {
-+		etnaviv_gpu_clk_disable(gpu);
-+		pm_runtime_set_suspended(&pdev->dev);
-+	}
- 
- 	mutex_destroy(&gpu->lock);
- 	mutex_destroy(&gpu->sched_lock);
-@@ -1998,18 +2103,21 @@ static int etnaviv_gpu_rpm_suspend(struct device *dev)
- 	struct etnaviv_gpu *gpu = dev_get_drvdata(dev);
- 	u32 idle, mask;
- 
--	/* If there are any jobs in the HW queue, we're not idle */
--	if (atomic_read(&gpu->sched.credit_count))
--		return -EBUSY;
--
--	/* Check whether the hardware (except FE and MC) is idle */
--	mask = gpu->idle_mask & ~(VIVS_HI_IDLE_STATE_FE |
--				  VIVS_HI_IDLE_STATE_MC);
--	idle = gpu_read(gpu, VIVS_HI_IDLE_STATE) & mask;
--	if (idle != mask) {
--		dev_warn_ratelimited(dev, "GPU not yet idle, mask: 0x%08x\n",
--				     idle);
--		return -EBUSY;
-+	if (!READ_ONCE(gpu->unbinding) || READ_ONCE(gpu->irq_enabled)) {
-+		/* If there are any jobs in the HW queue, we're not idle */
-+		if (atomic_read(&gpu->sched.credit_count))
-+			return -EBUSY;
-+
-+		/* Check whether the hardware (except FE and MC) is idle */
-+		mask = gpu->idle_mask & ~(VIVS_HI_IDLE_STATE_FE |
-+					  VIVS_HI_IDLE_STATE_MC);
-+		idle = gpu_read(gpu, VIVS_HI_IDLE_STATE) & mask;
-+		if (idle != mask) {
-+			dev_warn_ratelimited(dev,
-+					     "GPU not yet idle, mask: 0x%08x\n",
-+					     idle);
-+			return -EBUSY;
-+		}
- 	}
- 
- 	etnaviv_gpu_hw_suspend(gpu);
-diff --git a/drivers/gpu/drm/etnaviv/etnaviv_gpu.h b/drivers/gpu/drm/etnaviv/etnaviv_gpu.h
-index e89d591..f14ddd6 100644
---- a/drivers/gpu/drm/etnaviv/etnaviv_gpu.h
-+++ b/drivers/gpu/drm/etnaviv/etnaviv_gpu.h
-@@ -150,6 +150,8 @@ struct etnaviv_gpu {
- 
- 	void __iomem *mmio;
- 	int irq;
-+	bool unbinding;
-+	bool irq_enabled;
- 
- 	struct etnaviv_iommu_context *mmu_context;
- 	unsigned int flush_seq;
-diff --git a/drivers/gpu/drm/etnaviv/etnaviv_sched.c b/drivers/gpu/drm/etnaviv/etnaviv_sched.c
-index 3cc50d6..7eed645 100644
---- a/drivers/gpu/drm/etnaviv/etnaviv_sched.c
-+++ b/drivers/gpu/drm/etnaviv/etnaviv_sched.c
-@@ -23,6 +23,9 @@ static struct dma_fence *etnaviv_sched_run_job(struct drm_sched_job *sched_job)
- 	struct etnaviv_gem_submit *submit = to_etnaviv_submit(sched_job);
- 	struct dma_fence *fence = NULL;
- 
-+	if (unlikely(READ_ONCE(submit->gpu->unbinding)))
-+		return ERR_PTR(-ECANCELED);
-+
- 	if (likely(!sched_job->s_fence->finished.error))
- 		fence = etnaviv_gpu_submit(submit);
- 	else
-@@ -39,6 +42,9 @@ static enum drm_gpu_sched_stat etnaviv_sched_timedout_job(struct drm_sched_job
- 	u32 dma_addr, primid = 0;
- 	int change;
- 
-+	if (READ_ONCE(gpu->unbinding))
-+		return DRM_GPU_SCHED_STAT_NO_HANG;
-+
- 	/*
- 	 * If the GPU managed to complete this jobs fence, the timeout has
- 	 * fired before free-job worker. The timeout is spurious, so bail out.
-@@ -98,10 +104,27 @@ static void etnaviv_sched_free_job(struct drm_sched_job *sched_job)
- 	etnaviv_submit_put(submit);
++	if (m2m_dev)
++		v4l2_m2m_release(m2m_dev);
  }
  
-+static void etnaviv_sched_cancel_job(struct drm_sched_job *sched_job)
-+{
-+	struct dma_fence *fence = sched_job->s_fence->parent;
-+	unsigned long flags;
-+
-+	if (!fence)
-+		return;
-+
-+	dma_fence_lock_irqsave(fence, flags);
-+	if (!dma_fence_is_signaled_locked(fence)) {
-+		dma_fence_set_error(fence, -ECANCELED);
-+		dma_fence_signal_locked(fence);
-+	}
-+	dma_fence_unlock_irqrestore(fence, flags);
-+}
-+
- static const struct drm_sched_backend_ops etnaviv_sched_ops = {
- 	.run_job = etnaviv_sched_run_job,
- 	.timedout_job = etnaviv_sched_timedout_job,
- 	.free_job = etnaviv_sched_free_job,
-+	.cancel_job = etnaviv_sched_cancel_job,
- };
+ static int hva_probe(struct platform_device *pdev)
+@@ -1425,8 +1451,6 @@ static void hva_remove(struct platform_device *pdev)
  
- int etnaviv_sched_push_job(struct etnaviv_gem_submit *submit)
-@@ -116,6 +139,11 @@ int etnaviv_sched_push_job(struct etnaviv_gem_submit *submit)
- 	 */
- 	mutex_lock(&gpu->sched_lock);
+ 	hva_unregister_device(hva);
  
-+	if (unlikely(READ_ONCE(gpu->unbinding))) {
-+		ret = -ENODEV;
-+		goto out_unlock;
-+	}
-+
- 	ret = xa_alloc_cyclic(&gpu->user_fences, &submit->out_fence_id,
- 			      NULL, xa_limit_32b, &gpu->next_user_fence,
- 			      GFP_KERNEL);
+-	destroy_workqueue(hva->work_queue);
+-
+ 	hva_hw_remove(hva);
+ 
+ #ifdef CONFIG_VIDEO_STI_HVA_DEBUGFS
 
 base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 -- 
