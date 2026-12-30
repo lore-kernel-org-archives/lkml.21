@@ -1,61 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798655361;
-	b=5I6DVrSTbTIjQ9gbqgx3Jp7YluMlAE853W1SlZgt2BEA1YwVY2g81P71u7TTX2CE+0ZG
-	 0P6XxaslJykiEH7EmK8ihmleNciBkNFZS2E8G5P1kRO2ayEnvXOfQUcgsSC4nyIwbdf8e
-	 Myi4olCdE11TGu1QxFP0cSCktz6jG6q21CPk6X4PIs0gKr025mOmjsAZkr0+zr3Gc3Uh7
-	 P+E9+8uA4IJl5xlFzhzJGQ4SxWrdcK+kmRHUhQ1ZvsyLZHn2KAdtRswmabgYJl2ZSGiGW
-	 GOWfTjjctj50z+wOoaz+YtYlfnWZkRaWlG5Aq3TvnEX19gN9cQfQzQhojcitJFHakjg==
+	t=1798655551;
+	b=MpuC7/Tw+isLR49jWS4OZDDBBQrzh6wZ2kJhvCw76wIDO5MI06eNx7w69kdqSLBgk3EN
+	 txPgxhIlEJYVXDfy+x43yGqVHzs4pAkcgllfYVjiwknJPDxIk+2qdhRdLNPFKtdTTt75L
+	 9HEQIYrTjqa1NgubzeqHtKeY2filoti3lyx8qk4PVVv6iz8OnnZiPkduns9DFL5pfl5KC
+	 cUip573vwEvhsxNXk4P9ZZGFhwUNXmLF6enxGBOKcIWmpuisB6slyuKNoCLqIaoeBbwo8
+	 7/K8xdIZipvaBbn6vkN1gg4hsV2uJvk0CFEG9plNIwRqoNoHBBKK2v8D4soD+b6q1Gg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798655361;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=idjQ/+P+ouySpsdtYW9dFb0I06bufdmZrUTzI3S8A/M=;
-	b=YEthM5BVWSoxr3Fv1U8yL2mjuLKwFQvGjhiuyQNJ5aBzyBFUpLLmvssw0mLg+03QQ1ES
-	 sob7WerXPcdkI4iCGrEvPQhMsdCibRcI6blLv1K0XQk/isun+ZNBkNYffEWKf2xL4yEGr
-	 98RfGlQ/qmS7Kun1m/EuVl7sg38uAzdejVye/GcIeDGght9LJMrVjLayJDUMlZA2qPq9b
-	 JNtWpbcqE4ZgNyPkEb2yIIXB+V2U4cT3jsQS+apGf9ByzNogughr0PFoYZLllTPe6EsYD
-	 dJQjuD00bV55er5041Zl3ALgtzApT9xs+gKTYR1G84ZsE/mKAbefdiy3CoXdozy676g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798655551;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=/eL/upz/f0Z7JTJCcIg9H3K22j6gKB6cgda/5mnt4ko=;
+	b=damFqvgmvNCc2Tl4fgJvfVPFUbpro28Cel4SciZBFBdL01UEiwnCmryvQUklwh1bBIYB
+	 /l8saOK/4+SNfHzJiga4hxBzBCd8NuXxBLAKJoxlaQNfPXCXkWlb5O7nDJVLOltJ56tia
+	 VAbWyZIrbyLKqP6J46lzo7mjkxUuZybaYY2Q4K2UJoqjPxyP8Te8cwQ/kz9VGIoEtWtft
+	 6ZIIGLW4lkpL3/689F3yCOXlQquy3oMidEToItYSdh06kEaruFFhNEKnNK4zdu+Z+fjEs
+	 yCvMhWrkx7n/97Y3V9OpER8xK26pgTPRh4m9TicubDgSUf9rO9cKsGbkzcNBfoVUcPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hyx8pX1P;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JDgg1VJm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9E16606A31F;
-	Wed, 30 Dec 2026 18:29:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBCEC606A683;
+	Wed, 30 Dec 2026 18:32:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hyx8pX1P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A13A1F000C2;
-	Wed, 30 Dec 2026 18:29:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JDgg1VJm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 135151F00934;
+	Wed, 30 Dec 2026 18:32:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798655361;
-	bh=idjQ/+P+ouySpsdtYW9dFb0I06bufdmZrUTzI3S8A/M=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Hyx8pX1PdeT8a8fNbdAJcu2CLX/BP3FdbK6cTv+6KbsmqS3Orh4lTuSt9OcoKtuQj
-	 NsbeaQCoHyQZsme51mutnA9G9OnTRPzdUUu7YqubfpP+OP9D8b4lLJNyEBdmZ2Bwhr
-	 2rXVYjW1GAejcMy/8BSpNF0/O+pq3wQdP21PjvJXUPUuJq03KDLxrp0Nu12XGM4HSe
-	 0lH1wqT3K1lVY+VdldGxMZo+3x5PLyHfsvwqvNTs4KCXHQnxJDwuE3sO+L+nxzL8k8
-	 hxBg6WCiOMR/oB02UNNMfPrvbqY6tSfCyLiG79nO7eLiLQBqU3CJ2ASNoN7X+mlHG2
-	 TSVo2o6DXDWuQ==
-Date: Wed, 30 Dec 2026 18:29:11 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
- devicetree@vger.kernel.org, linux@analog.com, Michael Hennerich
- <Michael.Hennerich@analog.com>, David Lechner <dlechner@baylibre.com>, Andy
- Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Arnd
- Bergmann <arnd@arndb.de>, Andy Shevchenko <andriy.shevchenko@intel.com>
-Subject: Re: [PATCH v3 0/9] iio: adc: ad7793: drop platform data and add
- firmware support
-Message-ID: <20261230182911.37644a0c@jic23-hlaptop>
-In-Reply-To: <20261216120408.7827f12b052ac435@analog.com>
-References: <20261216-iio-adi-legacy-platdata-v3-0-e1f7fe5e40b4@analog.com>
-	<20261216120408.7827f12b052ac435@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798655550;
+	bh=/eL/upz/f0Z7JTJCcIg9H3K22j6gKB6cgda/5mnt4ko=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=JDgg1VJmC3xugZek0sOhj7Gx3U9aQatPYYgt70ZOEr4++a7c13auayzapSV/ftsVG
+	 wLVvKch0krH0WB1gA1oaontrBQAofzIOI7fv5hUTBwe44X2W0T3Twps098YErvvW3R
+	 xq9ZvSx5OSsjcpyY1xatZR0JpN2JlmJes/Kcj56lg57gN/ACKMc5HffCq8CDnD1tsM
+	 Li85Xv6t8CfgXnmnoev0o5l4Cp7yD00OkBKarSU9rhAKbUrFyf/uFzYrQC0EvKeWon
+	 MsKQGLCik4LNoy9Yjq5/c4dk1XR6YgVC+BBfZZwKymvorRT2igiueJaqfbU9nIhOK1
+	 jZsPaPWKUKcVA==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 8C2F2198003A;
+	Wed, 30 Dec 2026 13:32:28 -0500 (EST)
+Received: from ams-frontend-01 ([10.64.2.36])
+  by ams-compute-02.internal (MEProxy); Wed, 30 Dec 2026 13:32:28 -0500
+X-ME-Sender: <xms:O041a7UFkKna9DvQ0goDAw_3gL9hRQs6n4vd3StN9C4OaFMsGVD_Tg>
+    <xme:O041a2LsAgOwySd4Ri55-eFCSiXjpxfJm9ItM5UaJ81yVfQmHQzON0oe02qieQTeo
+    8iStIBqBNn0XpTVZNa9-obgc2bNtpt-gkuiaf47y2btPI_Dp2uD099r>
+X-ME-Received: <xmr:O041a7CGFFbYZ4FEFB6DRLJNJqwrJL3KSn82jOo9OOjGH-7NVoOa44t5CzQNHZY7z1k>
+X-ME-Proxy-Cause: dmFkZTE1Q2RkHIYSNRHOw8iSmUVZkNhLzfnorDcCSDRZ4Yv0GY2Ov+xJgVLYKfd8GYfPe8
+    DPwnK/fHApXWgcLH+6B1GYZit46BHxC6WI9jo2bsAUO29eDl7EQ4wacvmjIUVtTc/4YXNd
+    MIsiJTqklvFu1DnqzLpIChA8tXAcMb7KV2Cda52eL/Cu/vDrOcUvmrF087Gnl9UFmYDpKR
+    8r/HIj2x/9AZImlNVRRMlA3FWcZHxwBhrFnXaEKK6vrhkzpznxLC8EBHfpqXLdtfJT5Ykd
+    OT0FJ9Qz/uV/Bph+4rCJzNo9sRUB+J/Z2hAa/N03MwbNkvcSHtusrHa0rpT6WE7OATB/mG
+    0w/uECdbTdOhpVdg3RKd0rH/MECy7WHjLx91bVG4Dycp4RliMcCJdOiu4ODZmEolwad0DZ
+    Hc1y2uB6qI1nH18Wrj4OGMkNxn4KpLGVOiXfqi8D4rk5lX8PzkOiMiQGvrMgo7xUTZhYIs
+    Xbj+sNRPsv5dbEG3+E0T6qywH1elIBv7soWzh2xqQtZFugrdo+FIdiyJV1OH303u/W/z9g
+    jRs1McQ89DrPp24iG7ShucSeGxsosa6gAnpnATdQF/Sr+uvKwNv6m5/j6Tv25O0tjdFAn4
+    RlGJNoQGIbyaGhbN/nzgZdaBV9zwduiFZozhH3BG8YySzbcTA93nlR+VKr1Q
+X-ME-Proxy: <xmx:PE41a2cujO-KgYA2Lc5swwAzWsOT31eLAk_Rm50VD0JgJvEpUUcWsg>
+    <xmx:PE41a6171Iqzt538EOdSE3dATD06m1qWch3odPuU0r9P2g3QAV3kXg>
+    <xmx:PE41a9jMsx65pP3dEzi1vWqMNF_MzYe85t2noKutGpzTWml6dwJ_6Q>
+    <xmx:PE41azlEv4zGtgJTWRnwBkVxZ8RK4iSNZ79z3_larm6OfeuAWiuXrA>
+    <xmx:PE41azYpE48B864dZndoVriBPWstBXSRY1QG_fCj5Uwzxy3z7aDedycM>
+Feedback-ID: i78584a88:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 30 Dec 2026 13:32:25 -0500 (EST)
+Message-ID: <07faa14c-02cf-43e3-a08b-db380a2ab73b@kernel.org>
+Date: Wed, 30 Dec 2026 19:32:25 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,86 +79,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] rpmsg: char: Allow binding through driver_override
+To: Luciano Nery <luciano@lucianonery.dev>, andersson@kernel.org,
+ mathieu.poirier@linaro.org
+Cc: u.kleine-koenig@baylibre.com, arnaud.pouliquen@foss.st.com,
+ linux-remoteproc@vger.kernel.org, driver-core@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+References: <20261225174039.3339366-1-luciano@lucianonery.dev>
+From: Danilo Krummrich <dakr@kernel.org>
+Content-Language: en-US
+In-Reply-To: <20261225174039.3339366-1-luciano@lucianonery.dev>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 
-On Wed, 16 Dec 2026 12:04:08 +0000
-Nuno S=C3=A1 <nuno.sa@analog.com> wrote:
+On 12/25/26 6:40 PM, Luciano Nery wrote:
+> Since commit 9472d33e3998 ("driver core: Disable driver overriding by
+> default") a driver has to set .support_driver_override to be matched
+> through the driver_override attribute. rpmsg_ctrl and rpmsg_ns do that,
+> because the kernel itself binds them that way, but rpmsg_chrdev does not.
+> 
+> rpmsg_chrdev is bound that way from userspace. Its ID table only has the
+> names "rpmsg-raw" and "rpmsg_chrdev", so a channel with any other name
+> gets a /dev/rpmsgN by writing "rpmsg_chrdev" to driver_override and
+> binding the driver. Commit 39e47767ec9b ("rpmsg: Add driver_override
+> device attribute for rpmsg_device") names this as an important use case
+> of the attribute. The demos in OpenAMP's openamp-system-reference bind
+> their channel like this first, and exit when the bind fails [1]. It fails
+> now:
+> 
+>   # echo rpmsg_chrdev > /sys/bus/rpmsg/devices/$dev/driver_override
+>   # echo $dev > /sys/bus/rpmsg/drivers/rpmsg_chrdev/bind
+>   bash: echo: write error: No such device
+>   # dmesg | tail -n 1
+>   rpmsg $dev: Denied matching to rpmsg_chrdev via driver override.
+> 
+> The driver does not depend on the channel name, so allow it.
+> 
+> The bug was found with the help of an AI coding assistant, which also
+> helped write the fix. More exactly, I used an Opus 5.6 orchestrator with
+> Sonnet 5.6 subagents.
+> 
+> Tested in QEMU with a module that registers a fake rpmsg channel: the
+> commands above fail without this change, and create /dev/rpmsg0 with it.
+> Not tested with a real remote processor.
 
-> On Wed, 16 Dec 2026 11:12:30 +0000, Nuno S=C3=A1 wrote:
-> > The ad7793 driver can still only be configured through platform data,
-> > which nothing in tree provides anymore, and it refuses to probe without
-> > it. That leaves the driver unusable on any modern system. This series
-> > drops the platform data and adds a binding and firmware properties
-> > instead.
-> >
-> > The ad7266, ad7887 and ad7791 patches from previous revisions were
-> > already applied, so only the ad7793 ones are left.
-> >
-> > I want to keep the changes to a minimum and not end up with a big
-> > refactor.
-> >
-> > This series was also prepared with the help of AI tools.
-> >
-> > Changes in v3:
-> > - Drop the ad7887, ad7266 and ad7791 patches (applied).
-> > - Collect Reviewed-by tags from Rob and Andy.
-> > - Patches 2-3 (new):
-> >   - Sort the includes alphabetically and follow IWYU, as requested by
-> >     Andy, before the firmware support adds more of them.
-> > - Patch 4:
-> >   - Return -ENODATA instead of -ENODEV if there's no match data.
-> > - Patch 9:
-> >   - Check for adi,excitation-current-microamp presence first, so that
-> >     errors reading a present property are no longer ignored.
-> >   - Split the adi,excitation-pins error handling so that a read error
-> >     and a wrong number of entries are reported separately.
-> >   - Add a comment explaining why device_property_match_string() can
-> >     not be used for adi,excitation-pins.
-> >   - Use _mV for the new reference voltage variables.
-> >   - Put the ad7793_parse_excitation() prototype on a single line.
-> > - Link to v2: https://patch.msgid.link/20261202-iio-adi-legacy-platdata=
--v2-0-0fd64abe73f4@analog.com
-> >
-> > --- =20
->=20
-> Please disregard this! msmtp lost connection and failed to send the
-> complete series!
-If this happens again, there are easy ways to fix it up.
-Just send the remaining patches with git-send-mail with --reply-to
-set to the cover letter.  That should end up with the right threading.
+Those two paragraphs should go below the '---' separator and not be part of the
+commit message. Otherwise this looks good to me.
 
-If you have to resend for another reason stick RESEND before PATCH in the
-titles.  Can use --subject-prefix for that IIRC .
+> Link: https://github.com/OpenAMP/openamp-system-reference/blob/4cec7f818eb2077ad46851c2a909eaba750f8b92/examples/linux/common/common.c#L66-L138 [1]
+> Fixes: 9472d33e3998 ("driver core: Disable driver overriding by default")
+> Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
+> ---
+> This is the same kind of fix as the opt-ins in "[PATCH 00/10] driver core:
+> Follow-up fixes for driver_override", for a driver which that series does
+> not cover. As the commit in Fixes went through driver-core, I suggest the
+> same tree for this one, with an ack from the rpmsg maintainers.
+> https://lore.kernel.org/r/20261220231616.2142382-1-dakr@kernel.org/
 
-Jonathan
+Bjorn, Mathieu, please let me know if you want me to pick this up via the
+driver-core tree together with my other fixes.
 
->=20
-> - Nuno S=C3=A1
->=20
-> > Nuno S=C3=A1 (9):
-> >       dt-bindings: iio: adc: add AD7793 and similar ADCs
-> >       iio: adc: ad7793: sort includes alphabetically
-> >       iio: adc: ad7793: follow IWYU principle for includes
-> >       iio: adc: ad7793: use spi_get_device_match_data()
-> >       iio: adc: ad7793: enable the AVDD and DVDD supplies
-> >       iio: adc: ad7793: move platform data definitions into the driver
-> >       iio: adc: ad7793: rename platform data to config
-> >       iio: adc: ad7793: drop burnout current support
-> >       iio: adc: ad7793: add firmware support
-> >
-> >  .../devicetree/bindings/iio/adc/adi,ad7793.yaml    | 228 +++++++++++++
-> >  MAINTAINERS                                        |   9 +
-> >  drivers/iio/adc/ad7793.c                           | 378 +++++++++++++=
-++++----
-> >  include/linux/platform_data/ad7793.h               | 111 ------
-> >  4 files changed, 551 insertions(+), 175 deletions(-)
-> > ---
-> > base-commit: d0ac0ed03397698072d7b3b146b75cef734b70f9
-> > change-id: 20261111-iio-adi-legacy-platdata-63eaa0e33063
-> > --
-> >
-> > Thanks!
-> > - Nuno S=C3=A1 =20
->=20
-
+Thanks,
+Danilo
