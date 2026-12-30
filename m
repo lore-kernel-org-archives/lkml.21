@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798666012;
-	b=5sKhqN6o52sp6vbsPnI0rcUr4WzJC3qGVVyEbECfe88n8txErcUiHlEvh+60p/eVLGW8
-	 Uw5QeDk5yrVIhUtyosr5Jt4rPnb9Q+EkfPFKFpnraDOpxXZtYdOyA1p2irF3l7OELPVSG
-	 5kyIxSLHwgPTk5goBgCgJLKsGgxJ9PiBHbmyM/9+Ut9MEItwgUF5bk5JstnfbztL+sFmE
-	 k9+meDJs3+Y2h6WTOMiF2oGPgch/I5M0UouKqhidlLKqghbFxNNuyj4fbFL/bq/WQTgJE
-	 9pono/r58XLtndcOtyjhdSXLg2HprsozOyDGxulAyrxJZjBtYpyEY1KWteKGl6Ig3pg==
+	t=1798666014;
+	b=qZ3qaMuGfHYJyKgfX2TmdMZAmyBiD6iWXud/CTEI+u3l4L4OI5p8AfUUh8FH0b7P34S5
+	 xzIRLxo7kF7VwVWcgNrksUtotPROljKe/TLl9lUIDcTQAqsEcJs3k0jglzG7RCigqVYDC
+	 kYY0BD+DBidlHjOxihw+Wg2CjCI6mFOEXnYNxg8q6/nCTyUT1obpGpmrYQkXs0cSzHHl9
+	 5/7lSHCn6PGoTpAc8Qvj+piLXGgPPtXCFlAfP4Y73I/E0DfEgQnbkNGE72cCWNPpgbzXY
+	 inqn465UMWRTrLYO/B+cT4+tpfnAVdquN9lVYmZSINQ0xCYe2LSNYmWeOUbEjFOLvTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798666012;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798666014;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=WVn/4OBpiuwPuLJ1cbf+xz3jT7/lXKzCfJvdGaPL6rs=;
-	b=4scA07dv1ZfcLP4aF9iFnQVNdIR+1n9EvCzGD6xT1E3o+dxMknlncatY0DRajhaInS44
-	 1POSHquoEGJ0VKPl3CPpGVkHxlC9pFK8IgQiF6+R44eNCYCMEyTRLOnjeRbfmlgTTUFA5
-	 zc2wky0HQk/o3Pi9hu3c/G1vIboUtrx4YhBzg/9FSbgesZJIPO8ayytYDOtxf6704GESi
-	 RF0tuzGKbn1pl/MBTQwK9zdoopoLnsdc5Q9exfj34vwdcRYWQkZJFY0HALlm7rApJGYYi
-	 OwPWy9XWNagUAzwwutKtIgWL4S9z2y1yYa7gCmmBAdhSUBIYUTOCRfUZWxuKNOKnJ4g==
+	bh=2qKp0pw9B9o+iporrV91Z5XJu9JFS2Mjs1GgRxQwQ10=;
+	b=Q4Iec4oULQBooLOYhP2ZqOVEbjkJ2WL4aIQSl10M/s8PLz9RekGPoHimUnS0dPvlSJ3q
+	 gUtqu9aAjyaiAJHh81Ua4VEAQGMOk9ryzTFyMlMhyCKhKYxPF3heLTA/hUEy28fT48fnz
+	 WdkGqgk+iuMal2z668exXSp4x5Om9O1oT8xKkP73lR40sYJLlJmKAwRFyS1j1D7371T1l
+	 js/4/4xxbJe/rBp5dFMV3UqYucMe15VQJijWo6dBt9SUeLGWuW679qsRq7D9Pn5qcqNgd
+	 uUxWMlXlAkkzIZPsYl2ZIVvonoakN/X5shaD1envdOTgE+YvpkGwIAOhhYrH4hxvnIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLnkfM5m;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTtZqmwd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A947A606A6AB
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 21:26:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AD0B606A692
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 21:26:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLnkfM5m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C3DB1F000DC;
-	Wed, 30 Dec 2026 21:26:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YTtZqmwd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFFC31F000DB;
+	Wed, 30 Dec 2026 21:26:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798666012;
-	bh=WVn/4OBpiuwPuLJ1cbf+xz3jT7/lXKzCfJvdGaPL6rs=;
+	s=k20260515; t=1798666014;
+	bh=2qKp0pw9B9o+iporrV91Z5XJu9JFS2Mjs1GgRxQwQ10=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=SLnkfM5mEdgrMJICj9n0yy7CiUtQxTAjnoI7U8luMZlLpNM+1VVnpzFykAm74bRx5
-	 TPbj8wUvJY4xMJZCrXmw6B98lzt84ecYxtfa1bJIKiS7hEXVZo9GqX3ZUVBNRM5JZj
-	 zk78rDgIzOAYuamPc6qF9rMYUZBf6x+pjOko3MyhImWm1CVdnUiY5Q5UuFW/J8SZQ/
-	 giw6W2NdeKWfB4nGMDogg6SgklGVyKZ+UhfxU/RyIUNUjgswwd+Wg65Z0EyDEUpp1p
-	 eUuzHBZxA5MyE57WIHVhyDAWYqywczyTEOw84v+M2lxibcDmUFYmig5G6sloopc4ue
-	 naqnGCSJIZgzw==
+	b=YTtZqmwd4N4Sp8CUYH3Bj2BsYcIZQneIlD2GdStKyN7w704AI/CEgPRn15COv8SLN
+	 8dJ/M0Dc6EV4I0gzVH+nI2biqn0eksSuL/EguMjuyFUG9BZCukJUVdrRS6NctIeX8r
+	 HorYOSCwpfuW4u3SKc8xGpVP85UHY6Y7wmHydQIGtJlGCyG5uUysPuQcU7uImXF6i+
+	 P1gD99ltxSk8Y9hrDcmSlVfOqcM0YC/9ie+qyGLZhY+al0odU2z6y8uX5LP/cE4j1X
+	 KugY18eOqGFfrh0ij3JNEmljV0n6/nw8hHhSv8jDvLChN0TCOeuGbl9NcX89Ssc3R9
+	 cthhgJBWQruHw==
 From: "Rob Herring (Arm)" <robh@kernel.org>
-Date: Wed, 30 Dec 2026 15:26:15 -0600
-Subject: [PATCH v6 04/20] accel: ethosu: Factor buffer bounds checks
+Date: Wed, 30 Dec 2026 15:26:16 -0600
+Subject: [PATCH v6 05/20] accel: ethosu: Fix NHCWB16 bounds calculation
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,91 +54,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-ethosu-fixes-v6-4-3251e7b58fc2@kernel.org>
+Message-Id: <20261230-ethosu-fixes-v6-5-3251e7b58fc2@kernel.org>
 References: <20261230-ethosu-fixes-v6-0-3251e7b58fc2@kernel.org>
 In-Reply-To: <20261230-ethosu-fixes-v6-0-3251e7b58fc2@kernel.org>
 To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>, 
  Frank Li <Frank.Li@nxp.com>, Thomas Zimmermann <tzimmermann@suse.de>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ sashiko-bot@kernel.org
 X-Mailer: b4 0.17-dev
 
-Move the repeated command-stream buffer range validation into a
-helper in preparation for validating all weight and scale streams.
+The Ethos-U NPU inherently processes NHCWB16 data in 16-channel bricks.
+The NHCWB16 address calculation uses the final channel of the last
+accessed brick. If the channel depth modulo 16 is less than 15, the
+hardware will still read or write the full 16-element brick.
 
+Fixes: 5a5e9c0228e6 ("accel: Add Arm Ethos-U NPU driver")
+Reported-by: sashiko-bot@kernel.org
+Closes: https://lore.kernel.org/all/20260905010523.866411F00A3D@smtp.kernel.org/
 Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
 ---
 v5:
  - No changes.
 
-v2:
- - Adjust due to previous patch
+v3:
+ - new patch
 ---
- drivers/accel/ethosu/ethosu_gem.c | 37 +++++++++++++++++++++++++------------
- 1 file changed, 25 insertions(+), 12 deletions(-)
+ drivers/accel/ethosu/ethosu_gem.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/accel/ethosu/ethosu_gem.c b/drivers/accel/ethosu/ethosu_gem.c
-index c6350128d151..cea79ca50383 100644
+index cea79ca50383..9fd19138b3a6 100644
 --- a/drivers/accel/ethosu/ethosu_gem.c
 +++ b/drivers/accel/ethosu/ethosu_gem.c
-@@ -432,6 +432,25 @@ static u64 feat_matrix_length(struct ethosu_device *edev,
- 	return addr;
- }
+@@ -414,9 +414,10 @@ static u64 feat_matrix_length(struct ethosu_device *edev,
+ 	case 1: //nhcwb16:
+ 		element_size = BIT((fm->precision >> (ofm ? 1 : 2)) & 0x3);
  
-+static int buffer_size(struct ethosu_validated_cmdstream_info *info,
-+		       struct cmd_state *st, struct buffer *buf, s8 region,
-+		       u16 region_cmd, u16 base_cmd, u16 length_cmd)
-+{
-+	u64 end;
-+
-+	if (region < 0 || !cmd_state_reg_is_set(st, region_cmd) ||
-+	    !cmd_state_reg_is_set(st, base_cmd) ||
-+	    !cmd_state_reg_is_set(st, length_cmd))
-+		return -EINVAL;
-+
-+	if (check_add_overflow(buf->base, (u64)buf->length, &end))
-+		return -EINVAL;
-+
-+	info->region_size[region] = max(info->region_size[region], end);
-+
-+	return 0;
-+}
-+
- static int calc_sizes(struct drm_device *ddev,
- 		      struct ethosu_validated_cmdstream_info *info,
- 			      u16 op, u16 param, struct cmd_state *st,
-@@ -491,26 +510,20 @@ static int calc_sizes(struct drm_device *ddev,
- 		dev_dbg(ddev->dev, "op %d: W:%d:0x%llx-0x%llx\n",
- 			op, st->weight[0].region, st->weight[0].base,
- 			st->weight[0].base + st->weight[0].length - 1);
--		if (!cmd_state_reg_is_set(st, NPU_SET_WEIGHT_REGION) ||
--		    !cmd_state_reg_is_set(st, NPU_SET_WEIGHT_BASE) ||
--		    !cmd_state_reg_is_set(st, NPU_SET_WEIGHT_LENGTH))
-+		if (buffer_size(info, st, &st->weight[0], st->weight[0].region,
-+				NPU_SET_WEIGHT_REGION, NPU_SET_WEIGHT_BASE,
-+				NPU_SET_WEIGHT_LENGTH))
- 			return -EINVAL;
--		info->region_size[st->weight[0].region] =
--			max(info->region_size[st->weight[0].region],
--			    st->weight[0].base + st->weight[0].length);
- 	}
- 
- 	if (scale) {
- 		dev_dbg(ddev->dev, "op %d: S:%d:0x%llx-0x%llx\n",
- 			op, st->scale[0].region, st->scale[0].base,
- 			st->scale[0].base + st->scale[0].length - 1);
--		if (!cmd_state_reg_is_set(st, NPU_SET_SCALE_REGION) ||
--		    !cmd_state_reg_is_set(st, NPU_SET_SCALE_BASE) ||
--		    !cmd_state_reg_is_set(st, NPU_SET_SCALE_LENGTH))
-+		if (buffer_size(info, st, &st->scale[0], st->scale[0].region,
-+				NPU_SET_SCALE_REGION, NPU_SET_SCALE_BASE,
-+				NPU_SET_SCALE_LENGTH))
- 			return -EINVAL;
--		info->region_size[st->scale[0].region] =
--			max(info->region_size[st->scale[0].region],
--			    st->scale[0].base + st->scale[0].length);
- 	}
- 
- 	len = feat_matrix_length(edev, info, st, &st->ofm, FEAT_MATRIX_OFM,
++		/* NHCWB16 accesses the complete final channel brick. */
+ 		if (check_mul_overflow(c / 16, (u64)fm->stride_c, &offset) ||
+ 		    check_add_overflow(addr, offset, &addr) ||
+-		    check_mul_overflow(16 * x + (c & 0xf), element_size, &offset) ||
++		    check_mul_overflow(16 * x + 15, element_size, &offset) ||
+ 		    check_add_overflow(addr, offset, &addr))
+ 			return U64_MAX;
+ 		break;
 
 -- 
 2.53.0
