@@ -1,67 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798632640;
-	b=SiXpe6b9ZFaUJoPuKg1ztOhS2hJRVtg8ym8rxnjGnmBWLaT5YGW9g7OziBX63f/pnQKE
-	 X+/7auwhyPsxjcfC59RcjA8Tg85bFrE3SfGinTpf53i3l8RTmekbLCnGpXPB1G197cEwB
-	 swQ3fUr1b9iQy5BLrTTo4MGvLcNPRWunv3VShRZicD3NXuimDJq/ER6esIZnO4I0xyKBW
-	 +wouwgpts+fuHLUG/JWjGQWjYg6gVND7hzUeyZ1ORO2QkcB2mmmZ9gvfdxyrWSdgcfVGI
-	 c0XszfE+ON8EE+TsgmRfByUPkw2OC94NqZC/UmsLcJ+LoPG0Z7pwEwmhwmbMtDrC/hA==
+	b=XHYcj+gABkpAswiGNjYsuFTOcGtEWuWamLQtMzO78iz9xgEMb8eIuQtF4AdxmspMKegs
+	 JqRQK70FO+9iImgZKTLXfZyiubxiYi+gOj3lz2cwOxurJ+BnyKDM281T1T9LZL67my/Br
+	 Nm/+SuzBjG04YYlizbXuKKPlbJJeZ54nK/TA2OzYKlMgQ3RpLwbkaSeTVnrLUrtt8KfNv
+	 cJHRtXiu4jFPGsjYGIyXQtbYophRSYz82q4bKB+yMG4jjfWmrgDTaacG22K+NljchpI9r
+	 ZCYMRmxltXZ2K1VTRDnKSIJ1p9y4KsqZCsSLL82Hnb/tfRYE45JDg+xk3nhYXyPp6nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798632640;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=X7TSTLsfvAmd72HuRMjH0/sgjNQTKK++CLvUx/KBSxw=;
-	b=H1CuzWxuxAmKxTtEeB5h5dEhb0+5BlLWi3ryLXSLYXSToo3XqNV/OXEK9gqbM6l788EW
-	 r4I+YU30LeDVLQxNuwv97fMsLpCYOI1oyaqiRCzttjGwpJoIQ77bWHIibngBe7wkeQ05n
-	 siRqdm46Hx+9A5kqSC90zbpeloNihmxuZDycuoHmtz6KXr/CZ0xGezTH8xVwFe7wVTB8R
-	 WvhE9yLGYL9Sda75LfE83Z2Aj1z8DlPS5nSJoJBS+esW3TYObguF6hjiDR36rsCIYcCli
-	 CQSTzDGdrf+Rffzi29FAyt+yuH2G7PYg0Hv9EEHhhYDyw/uJ+dhhVmytl2LjXhD+Nig==
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wB7ui2HUQnQlCKBCAUHsbwUYFzPDKWvrOBEwST0RSn0=;
+	b=VqbE2odjz/K3SItCRKl3U9N8JOMsBcbgnYb/q8Db/3PO9fSZIFn4awQgAeTVBw9xDuBT
+	 tmfWIOLulHYvxjwSwJa2XGhbeOE+uAaGlIQyO9jzhkpOYBCA501MHuyXtRLX7BHaI+hp9
+	 TNw+CkY8750y9vDZwRqT96DHDwUPu+ZEoOTX8uznZFv7/9+f4/EvETGYKKqDr/bUWBnuD
+	 ImsOST9arP9fHSlas7+3A46H3MCWHNqpGmrohC01b3B0VmaasMA+VJ2j/Dn7kpxQOpf9c
+	 jfqThBt/iuUYuXTDijvEiS06Z1+D6pbieQKQqGOA1NiShiFh8j3up8L0FReNmMX4yNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KhJfFV0M;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JmW1dMIA;
+	arc=none smtp.remote-ip=91.218.175.218
+Received: from out-218.mta0.migadu.com (out-218.mta0.migadu.com [91.218.175.218])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29B07606A335;
-	Wed, 30 Dec 2026 12:10:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7E0F606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 12:10:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7E0F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KhJfFV0M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2D4A1F000DD;
-	Wed, 30 Dec 2026 12:10:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798632639;
-	bh=X7TSTLsfvAmd72HuRMjH0/sgjNQTKK++CLvUx/KBSxw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=KhJfFV0Mmw8DiNg3hITOds/cxmh0bh6Rsf3HmeWndgobOFnA/Q5MbTVGSnlB1o6P+
-	 8P9Qr36TabxUXy/1MChJmB9Y1J8WiMq3gFDWC717uUHSY91WbScYTpLP+RnGO+9thR
-	 GqDVOO06m1q2wYvGARATf2ua8C0VXF2J8eRM0oektyP0I8ZovG2pwie89kVA65JMiS
-	 vvWEuf+YxC3kSGWdgLMj4bP48tMZ6STuHVMwaMaGaJ63KzmIhcdGTNsAxDcGGPTooL
-	 jqOm+1KAK0/gXlB+Ya/qf1RGn7N4K5TwYiAWshOu+7gRaGCJwJvpwc0lOs6gLEwLj4
-	 VJ5krCaWN071Q==
-Subject:
- Re: [PATCH v2 2/3] gve: free converted XDP frame when DQO XDP_TX fails
-From: netdev-bot+sashiko@kernel.org
-To: l1za0.sec@gmail.com
-Cc: joshwash@google.com, hramamurthy@google.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, sdf@fomichev.me, martin.lau@linux.dev,
- andrii@kernel.org, eddyz87@gmail.com, memxor@gmail.com, song@kernel.org,
- yonghong.song@linux.dev, jolsa@kernel.org, emil@etsalapatis.com,
- ihor.solodrai@linux.dev, jordanrhee@google.com, nktgrg@google.com,
- maolson@google.com, eddiephillips@google.com, kees@kernel.org,
- jeroendb@google.com, pkaligineedi@google.com, willemb@google.com,
- liuhangbin@gmail.com, toke@redhat.com, horms@kernel.org,
- netdev@vger.kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 30 Dec 2026 12:10:37 +0000
-Message-ID: <179863263757.2435140.18297633374206606669@kernel.org>
-In-Reply-To: <20261228080926.1415359-3-l1za0.sec@gmail.com>
-References: <20261228080926.1415359-3-l1za0.sec@gmail.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JmW1dMIA
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=n+/PoAk7FVCCXyzCxWxEfItTHDMdx9lzCU1O7RjD3TY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798632636; v=1; x=1799237436;
+ b=JmW1dMIA6Tp9jHb3Hcp85/VGKyaHtrVX9K1PiGH9E7HoCQguzd7u0SlUk0o2kPFvd4JBrQ2c
+ 1ZQgDo02TSycUjgJpoiKzXZnB2e2QwxCckyAhPcn0cmyWWjFERI+wIWQJd+K6GpzZK9c1ZKf3LC
+ OA4AIZzEIRuCk8195kqQvk/E=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 20acdec68f91c2b6;
+	Wed, 30 Dec 2026 12:10:34 +0000
+X-Mizu-Trace-ID: 20acdec68f91c2b6
+X-Migadu-Flow: FLOW_OUT
+From: Hao Li <hao.li@linux.dev>
+To: Junseo Lim <zirajs7@gmail.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>,
+	Harry Yoo <harry@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] mm/slub: cap the number of sheaves in each barn
+Date: Wed, 30 Dec 2026 04:10:23 -0800
+Message-ID: <2e8cd90a-1990-4148-adbb-953b881bf9c0@linux.dev>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261221112846.17064-1-zirajs7@gmail.com>
+References: <20261221112846.17064-1-zirajs7@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,317 +69,236 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Mon, Dec 21, 2026 at 08:28:46PM +0900, Junseo Lim wrote:
+> During __pcs_replace_empty_main(), the per-CPU sheaf lock is released
+> while an empty sheaf is refilled. Other tasks can enter the same path
+> and obtain or allocate more sheaves before the first task returns.
+> The recovery paths then put those sheaves into the barn without
+> enforcing an overall limit. Although this recovery path is uncommon,
+> a userspace workload can trigger it repeatedly, causing the barn
+> to grow well beyond its intended limits.
+> 
+> Enforce a hard limit of 20 sheaves per barn, counting its full, empty,
+> and partial sheaves. Once the limit is reached, free the returned sheaf
+> instead, flushing its objects first if it is full.
+> 
+> Fixes: 2d517aa09bbc ("slab: add opt-in caching layer of percpu sheaves")
+> Signed-off-by: Junseo Lim <zirajs7@gmail.com>
+> ---
+> changelog
+> v1 -> v2:
+> - Drop the eviction of an empty sheaf in barn_put_full_sheaf() (Harry Yoo)
+> 
+> v1: https://lore.kernel.org/linux-mm/20261208140254.6380-1-zirajs7@gmail.com/
+> 
+> I tried limiting each list to 2*MAX_{FULL,EMPTY}_SHEAVES in
+> barn_put_{full,empty}_sheaf() respectively, but this still allowed some
+> overshooting in the adversarial workload. In 20 runs, all of them got up
+> to a total of 40, and two even exceeded that bound, by 7 and 20. So
+> while this limits the overshooting to some extent, there are still
+> interleavings like the one Hao pointed out, where
+> barn_replace_empty_sheaf() turns a full sheaf into an empty one without
+> checking the limit.
+> 
+> To ensure the hard limit, checking the total of full, empty and partial
+> sheaves under barn->lock is reliable, and it has little overhead from
+> what I've tested. In the regular alloc/free paths, the total stays
+> within 10 unless there is a race, since a new sheaf is only added when
+> the barn has no empty sheaf and nr_full is below its limit. So a cap of
+> 20 still leaves some room for rare races. It is also the most that
+> rcu_free_sheaf() would normally leave in the barn (10 full and 10
+> empty).
+> 
+> With this patch, the total stayed at or below 20 in 20 runs of the same
+> workload.
+> 
+> hackbench -T -g 16 -l 30000, 15 runs after one warm-up run:
+> 
+>                          mean (s)   stddev (s)
+>   unpatched                6.2067       0.0242
+>   patched                  6.1984       0.0363
+> 
+> One thing I left as is: at the cap, a sheaf can be flushed and freed with
+> cpu_sheaves->lock held, as Sashiko pointed out. It only happens at the
+> cap and keeps the callers simple, but I can defer it if you prefer.
+> 
+> If there is a better benchmark for this, please let me know.
 
-Critical: 0 · High: 1 (5) · Medium: 0 (3) · Low: 0
+Maybe you can try the https://github.com/antonblanchard/will-it-scale
+Its mmap testcase could be more sensitive to slab performance.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+For a change to the alloc/free behavior like this, I'm not quite sure if it
+might introduce any unexpected regressions. CONFIG_SLUB_STATS can provide
+detailed data on slab behavior.
 
-New issues:
-- [High] The new error path in gve_xdp_tx_dqo() decides who owns the
-  frame by reading rx->xsk_pool after the transmit attempt.
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but ixgbe's zero-
-  copy XDP_TX path has the same leak that this patch fixes in gve.
-- [High] This problem wasn't introduced by this patch, but enabling an
-  XSK pool on a running DQO RDA queue causes type confusion for…
-- [High] This problem wasn't introduced by this patch, but
-  gve_tx_clean_pending_packets() frees every outstanding pending packet…
-- [High] This problem wasn't introduced by this patch, but disabling an
-  XSK pool leaves the live queue with the wrong memory model.
-- [High] This problem wasn't introduced by this patch, but the DQO miss-
-  completion path treats every pending packet as an skb.
-- [Medium] This problem wasn't introduced by this patch, but enabling an
-  XSK pool on a running DQO RDA queue leaks that queue's old page_pool.
-- [Medium] This problem wasn't introduced by this patch, but
-  gve_xdp_tx_flush_dqo() reads tx->dqo_tx.tail and writes the TX…
-- [Medium] This problem wasn't introduced by this patch, but writers of
-  tx->statss are not serialized.
-
---
-
-gve: free converted XDP frame when DQO XDP_TX fails
-
-On a zero-copy DQO queue, xdp_convert_buff_to_frame() copies the packet into
-a new page and releases the original XSK buffer, so the copy leaks when
-gve_xdp_xmit_one_dqo() fails. This patch calls xdp_return_frame() on the
-converted frame in gve_xdp_tx_dqo() when the transmit fails and rx->xsk_pool
-is set.
-
-> diff --git a/drivers/net/ethernet/google/gve/gve_rx_dqo.c b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-> index 349b42d60fc2d..b566a2e7220f3 100644
-> --- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-> +++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-> @@ -669,6 +669,9 @@ static int gve_xdp_tx_dqo(struct gve_priv *priv, struct gve_rx_ring *rx,
->  	err = gve_xdp_xmit_one_dqo(priv, tx, xdpf);
->  	spin_unlock(&tx->dqo_tx.xdp_lock);
+> 
+>  mm/slub.c | 78 ++++++++++++++++++++++++++++++++++++-------------------
+>  1 file changed, 51 insertions(+), 27 deletions(-)
+> 
+> diff --git a/mm/slub.c b/mm/slub.c
+> index 45e077c7526c..3e9561906c21 100644
+> --- a/mm/slub.c
+> +++ b/mm/slub.c
+> @@ -448,6 +448,7 @@ void stat_add(const struct kmem_cache *s, enum stat_item si, int v)
 >  
-> +	if (unlikely(err) && rx->xsk_pool)
-> +		xdp_return_frame(xdpf);
-> +
-
-[Severity: High]
-Can this release a page_pool page twice if an XSK pool is being enabled on
-the queue at the same time?
-
-The check in gve_xdp_tx_dqo() reads rx->xsk_pool after the transmit attempt,
-but frame ownership was decided earlier, when xdp_convert_buff_to_frame() in
-include/net/xdp.h tested a different field:
-
-	if (xdp->rxq->mem.type == MEM_TYPE_XSK_BUFF_POOL)
-		return xdp_convert_zc_to_xdp_frame(xdp);
-
-In drivers/net/ethernet/google/gve/gve_main.c, gve_xsk_pool_enable() calls
-gve_reg_xsk_pool() on the running ring, before gve_configure_rings_xdp()
-stops NAPI. That seems to allow:
-
-CPU0 (RX NAPI)                      CPU1 (AF_XDP bind)
-gve_xdp_tx_dqo()
-  xdp_convert_buff_to_frame()
-    mem.type is MEM_TYPE_PAGE_POOL
-  spin_lock(&tx->dqo_tx.xdp_lock)
-                                    gve_xsk_pool_enable()
-                                      gve_reg_xsk_pool()
-                                        rx->xsk_pool = pool;
-  gve_xdp_xmit_one_dqo()
-    returns -EBUSY
-  rx->xsk_pool is now set
-    xdp_return_frame(xdpf)
-gve_xdp_done_dqo()
-  goto err
-    gve_free_buffer(rx, buf_state)
-
-Here the frame lives inside the RX buffer, so both calls release the same
-page.
-
-page_pool_unref_netmem() returns 0 without decrementing when pp_ref_count is
-already 1, so both puts look like the last one. Could the page then be
-recycled twice and handed to two RX buffers? Before this patch, the same
-interleaving released the buffer once.
-
-There is also a smaller reverse case. If gve_configure_rings_xdp() fails,
-gve_unreg_xsk_pool() clears rx->xsk_pool on the live ring, and a copied frame
-in flight at that moment would still leak.
-
-Would it be safer to test state that belongs to the frame, for example
-xdpf->mem_type == MEM_TYPE_PAGE_ORDER0, or to do the free only for the XSK
-caller, gve_xsk_done_dqo()?
-
->  	return err;
+>  #define MAX_FULL_SHEAVES	10
+>  #define MAX_EMPTY_SHEAVES	10
+> +#define MAX_BARN_SHEAVES	(MAX_FULL_SHEAVES + MAX_EMPTY_SHEAVES)
+>  
+>  struct node_barn {
+>  	spinlock_t lock;
+> @@ -3198,8 +3199,8 @@ static struct slab_sheaf *barn_get_empty_sheaf(struct node_barn *barn,
+>  
+>  /*
+>   * The following two functions are used mainly in cases where we have to undo an
+> - * intended action due to a race or cpu migration. Thus they do not check the
+> - * empty or full sheaf limits for simplicity.
+> + * intended action due to a race or cpu migration. The put helpers limit
+> + * the total number of sheaves in the barn.
+>   */
+>  
+>  static void barn_put_empty_sheaf(struct node_barn *barn, struct slab_sheaf *sheaf)
+> @@ -3208,22 +3209,38 @@ static void barn_put_empty_sheaf(struct node_barn *barn, struct slab_sheaf *shea
+>  
+>  	spin_lock_irqsave(&barn->lock, flags);
+>  
+> -	list_add(&sheaf->barn_list, &barn->sheaves_empty);
+> -	barn->nr_empty++;
+> +	if (barn->nr_empty + barn->nr_full +
+> +	    !!barn->sheaf_partial < MAX_BARN_SHEAVES) {
+> +		list_add(&sheaf->barn_list, &barn->sheaves_empty);
+> +		barn->nr_empty++;
+> +		spin_unlock_irqrestore(&barn->lock, flags);
+> +		return;
+> +	}
+>  
+>  	spin_unlock_irqrestore(&barn->lock, flags);
+> +	free_empty_sheaf(sheaf->cache, sheaf);
 >  }
-
-[Severity: High]
-This is a pre-existing issue, but can enabling an XSK pool on a running DQO
-RDA queue make xsk_buff_free() operate on an on-stack xdp_buff?
-
-gve_xsk_pool_enable() in gve_main.c switches rx->xdp_rxq.mem.type to
-MEM_TYPE_XSK_BUFF_POOL while NAPI is still running. For page_pool buffers
-still in the ring, gve_rx_dqo() uses a stack object that points at the same
-rxq:
-
-	struct gve_xdp_buff gve_xdp;
-	...
-	xdp_init_buff(&gve_xdp.xdp, buf_state->page_info.buf_size,
-		      &rx->xdp_rxq);
-
-With an XDP_TX verdict in that window, the call chain would be:
-
-gve_xdp_tx_dqo()
-  xdp_convert_buff_to_frame()
-    xdp_convert_zc_to_xdp_frame()
-      xsk_buff_free(xdp)
-
-xsk_buff_free() uses container_of() to get a struct xdp_buff_xsk, whose pool
-and list_node members lie past the end of struct gve_xdp_buff. The NULL-frame
-cleanup in gve_xdp_tx_dqo() can reach the same call once rx->xsk_pool is set.
-
-Does xp_free() in net/xdp/xsk_buff_pool.c then read list_node out of bounds
-on the stack, and write through a bogus pool pointer if that stale word looks
-like an empty list?
-
-On success, gve_reuse_buffer() also drops the driver's reference while the
-transmitted frame is only a copy. Is the original page_pool page lost there?
-
-Should NAPI or the queue be stopped before the memory model changes?
-
-[Severity: High]
-This isn't a bug introduced by this patch, but does gve_xsk_pool_disable() in
-gve_main.c leave the live queue with the wrong memory model?
-
-It restarts the rings first, which registers a new MEM_TYPE_PAGE_POOL model
-through gve_reg_xdp_info(), and only then unregisters the pool:
-
-	err = gve_configure_rings_xdp(priv, priv->rx_cfg.num_queues);
-	...
-	gve_unreg_xsk_pool(priv, qid);
-
-gve_unreg_xsk_pool() removes whichever model is currently installed:
-
-	if (xdp_rxq_info_is_reg(&rx->xdp_rxq))
-		xdp_rxq_info_unreg_mem_model(&rx->xdp_rxq);
-
-After that, mem.type is 0, which is MEM_TYPE_PAGE_SHARED, while the queue
-keeps running on page_pool buffers.
-
-If an AF_XDP zero-copy socket is closed while the XDP program stays attached,
-would completed XDP_TX and XDP_REDIRECT frames then be freed with
-page_frag_free() in __xdp_return() instead of going back to the page_pool?
-
-XDP_PASS skbs would also miss skb_mark_for_recycle() in
-xdp_build_skb_from_buff(), since that is conditional on MEM_TYPE_PAGE_POOL.
-
-[Severity: Medium]
-This is a pre-existing issue, but does enabling an XSK pool on a running DQO
-RDA queue leak that queue's old page_pool?
-
-gve_reg_xsk_pool() in gve_main.c registers the XSK model over the live
-MEM_TYPE_PAGE_POOL registration without unregistering it first:
-
-	err = xdp_rxq_info_reg_mem_model(&rx->xdp_rxq,
-					 MEM_TYPE_XSK_BUFF_POOL, pool);
-
-This overwrites mem->type and mem->id. When gve_close() later unregisters the
-model, xdp_unreg_mem_model() in net/core/xdp.c calls page_pool_destroy() only
-for MEM_TYPE_PAGE_POOL, so the user_cnt reference taken by
-page_pool_use_xdp_mem() is not dropped.
-
-The page_pool_destroy() call from gve_rx_free_ring_dqo() would then only take
-user_cnt from 2 to 1. Do the pool, its cached pages and its xdp_mem_allocator
-entry stay allocated after each such bind?
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can ring teardown free an
-in-flight xdp_frame as an skb?
-
-gve_xdp_xmit_one_dqo() stores the frame in pkt->xdpf, which shares a union
-with skb in struct gve_tx_pending_packet_dqo (gve.h):
-
-	union {
-		struct sk_buff *skb;
-		struct xdp_frame *xdpf;
-	};
-
-gve_tx_clean_pending_packets() in gve_tx_dqo.c does not look at the packet
-type:
-
-	if (cur_state->skb) {
-		dev_consume_skb_any(cur_state->skb);
-		cur_state->skb = NULL;
-	}
-
-gve_tx_stop_ring_dqo() drains only the completions the device has already
-written before calling this. If an XDP frame is still outstanding, for
-example in gve_reset() after a TX hang, is the xdp_frame passed to
-dev_consume_skb_any() and never returned with xdp_return_frame()?
-
-The normal completion path, gve_handle_packet_completion(), does switch on
-the type.
-
-[Severity: High]
-This is a pre-existing issue, but what happens if the device reports a miss
-completion for an XDP or XSK packet?
-
-gve_handle_miss_completion() in gve_tx_dqo.c checks the packet state but not
-pending_packet->type before doing:
-
-	*bytes += pending_packet->skb->len;
-
-For packets posted by gve_xsk_tx_dqo(), skb is never set and the union is
-NULL. Would this be a NULL pointer dereference?
-
-For packets posted by gve_xdp_xmit_one_dqo(), the union holds an xdp_frame,
-so the read returns unrelated bytes. If the re-injection completion then
-times out, remove_miss_completions() does:
-
-	dev_kfree_skb_any(pending_packet->skb);
-	pending_packet->skb = NULL;
-
-Does that free the xdp_frame as an skb?
-
-This depends on the device sending miss completions for these tags. The driver
-appears to expect that for XSK, since remove_timed_out_completions() handles
-GVE_TX_PENDING_PACKET_DQO_XSK explicitly.
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but can the XDP TX doorbell move
-backwards?
-
-gve_rx_poll_dqo() calls gve_xdp_tx_flush_dqo() in gve_tx_dqo.c after XDP_TX
-work, and the flush reads the tail and writes the doorbell without
-tx->dqo_tx.xdp_lock:
-
-	gve_tx_put_doorbell_dqo(priv, tx->q_resources, tx->dqo_tx.tail);
-
-gve_xdp_xmit_dqo() advances the same tail and rings the same doorbell under
-that lock, possibly on another CPU:
-
-CPU A                               CPU B
-gve_xdp_tx_flush_dqo()
-  reads tail N
-                                    gve_xdp_xmit_dqo()
-                                      advances tail to N+k
-                                      writes doorbell N+k
-  writes doorbell N
-
-If the device treats the older value as authoritative, would the last k
-descriptors stay unannounced until the next doorbell? The device's reaction
-isn't documented in the driver, so that part is uncertain.
-
-gve_tx_update_tail() also stores the tail before it sets report_event. Could
-an unlocked flush announce a descriptor before that bit is written?
-
-[Severity: Medium]
-This is a pre-existing issue, but are the writers of tx->statss serialized
-against each other?
-
-gve_xdp_xmit_dqo() in gve_tx_dqo.c updates the counters after dropping the
-lock:
-
-	spin_unlock(&tx->dqo_tx.xdp_lock);
-
-	u64_stats_update_begin(&tx->statss);
-	tx->xdp_xmit += n;
-
-Several CPUs can pick the same ring through smp_processor_id() %
-num_xdp_queues. gve_xsk_tx_dqo() also updates this syncp after unlocking, and
-gve_clean_tx_done_dqo() updates it from TX NAPI without a common lock.
-
-u64_stats_sync requires writers to be mutually exclusive for each syncp. Can
-concurrent callers lose xdp_xmit and xdp_xmit_errors updates here, and on
-32-bit SMP leave the sequence odd so that stats readers spin?
-
-[Severity: High]
-This isn't a bug introduced by this patch, but does the ixgbe zero-copy
-XDP_TX path have the same leak that is being fixed here?
-
-ixgbe_run_xdp_zc() in drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c converts
-the XSK buffer into a new page-backed xdp_frame, and the conversion releases
-the original buffer:
-
-	xdpf = xdp_convert_buff_to_frame(xdp);
-	...
-	result = ixgbe_xmit_xdp_ring(ring, xdpf);
-	...
-	if (result == IXGBE_XDP_CONSUMED)
-		goto out_failure;
-
-ixgbe_xmit_xdp_ring() in ixgbe_main.c returns IXGBE_XDP_CONSUMED without
-freeing xdpf when the XDP TX ring is full or when dma_map_single() fails, and
-out_failure only emits a trace event.
-
-ixgbe_clean_rx_irq_zc() then calls xsk_buff_free(bi->xdp) on the original
-buffer. That buffer is already on the pool free list, so xp_free() returns
-early.
-
-Is the copied page leaked for each failed XDP_TX? If so, a fix would belong
-in a separate patch.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228080926.1415359-1-l1za0.sec%40gmail.com
+>  
+> -static void barn_put_full_sheaf(struct node_barn *barn, struct slab_sheaf *sheaf)
+> +static bool barn_put_full_sheaf(struct node_barn *barn, struct slab_sheaf *sheaf)
+>  {
+>  	unsigned long flags;
+>  
+>  	spin_lock_irqsave(&barn->lock, flags);
+>  
+> -	list_add(&sheaf->barn_list, &barn->sheaves_full);
+> -	barn->nr_full++;
+> +	if (barn->nr_empty + barn->nr_full +
+> +	    !!barn->sheaf_partial < MAX_BARN_SHEAVES) {
+> +		list_add(&sheaf->barn_list, &barn->sheaves_full);
+> +		barn->nr_full++;
+> +		spin_unlock_irqrestore(&barn->lock, flags);
+> +		return true;
+> +	}
+>  
+>  	spin_unlock_irqrestore(&barn->lock, flags);
+> +
+> +	sheaf_flush_unused(sheaf->cache, sheaf);
+> +	free_empty_sheaf(sheaf->cache, sheaf);
+> +
+> +	return false;
+>  }
+>  
+>  static struct slab_sheaf *barn_get_full_or_empty_sheaf(struct node_barn *barn)
+> @@ -4828,9 +4845,8 @@ __pcs_replace_empty_main(struct kmem_cache *s, struct slub_percpu_sheaves *pcs,
+>  
+>  	/*
+>  	 * If we put any empty or full sheaf to the barn below, it's due to
+> -	 * racing or being migrated to a different cpu. Breaching the barn's
+> -	 * sheaf limits should be thus rare enough so just ignore them to
+> -	 * simplify the recovery.
+> +	 * racing or being migrated to a different cpu. The put helpers
+> +	 * discard excess sheaves to keep the barn within its total limit.
+>  	 */
+>  
+>  	if (pcs->main->size == 0) {
+> @@ -4854,8 +4870,10 @@ __pcs_replace_empty_main(struct kmem_cache *s, struct slub_percpu_sheaves *pcs,
+>  	}
+>  
+>  barn_put:
+> -	barn_put_full_sheaf(barn, full);
+> -	stat(s, BARN_PUT);
+> +	if (barn_put_full_sheaf(barn, full))
+> +		stat(s, BARN_PUT);
+> +	else
+> +		stat(s, BARN_PUT_FAIL);
+>  
+>  	return pcs;
+>  }
+> @@ -5344,8 +5362,10 @@ void kmem_cache_return_sheaf(struct kmem_cache *s, gfp_t gfp,
+>  		return;
+>  	}
+>  
+> -	barn_put_full_sheaf(barn, sheaf);
+> -	stat(s, BARN_PUT);
+> +	if (barn_put_full_sheaf(barn, sheaf))
+> +		stat(s, BARN_PUT);
+> +	else
+> +		stat(s, BARN_PUT_FAIL);
+>  }
+>  
+>  /*
+> @@ -5953,14 +5973,14 @@ static void __slab_free(struct kmem_cache *s, struct slab *slab,
+>   * the empty sheaf, we need to handle some unlikely but possible cases.
+>   *
+>   * If we put any sheaf to barn here, it's because we were interrupted or have
+> - * been migrated to a different cpu, which should be rare enough so just ignore
+> - * the barn's limits to simplify the handling.
+> + * been migrated to a different cpu. The put helpers discard excess sheaves
+> + * to keep the barn within its total limit.
+>   *
+>   * An alternative scenario that gets us here is when we fail
+>   * barn_replace_full_sheaf(), because there's no empty sheaf available in the
+> - * barn, so we had to allocate it by alloc_empty_sheaf(). But because we saw the
+> - * limit on full sheaves was not exceeded, we assume it didn't change and just
+> - * put the full sheaf there.
+> + * barn, so we had to allocate it by alloc_empty_sheaf(). If the barn is full
+> + * when we return the displaced full sheaf, barn_put_full_sheaf() flushes and
+> + * frees it.
+>   */
+>  static void __pcs_install_empty_sheaf(struct kmem_cache *s,
+>  		struct slub_percpu_sheaves *pcs, struct slab_sheaf *empty,
+> @@ -5995,9 +6015,11 @@ static void __pcs_install_empty_sheaf(struct kmem_cache *s,
+>  	 * We probably failed barn_replace_full_sheaf() due to no empty sheaf
+>  	 * available there, but we allocated one, so finish the job.
+>  	 */
+> -	barn_put_full_sheaf(barn, pcs->main);
+> -	stat(s, BARN_PUT);
+> -	pcs->main = empty;
+> +	swap(pcs->main, empty);
+> +	if (barn_put_full_sheaf(barn, empty))
+> +		stat(s, BARN_PUT);
+> +	else
+> +		stat(s, BARN_PUT_FAIL);
+>  }
+>  
+>  /*
+> @@ -6191,14 +6213,16 @@ static void rcu_free_sheaf(struct rcu_head *head)
+>  		goto empty;
+>  
+>  	/*
+> -	 * Checking nr_full/nr_empty outside lock avoids contention in case the
+> -	 * barn is at the respective limit. Due to the race we might go over the
+> -	 * limit but that should be rare and harmless.
+> +	 * Checking nr_full outside the lock avoids contention when the full
+> +	 * list is at its limit. The put helper enforces the total limit
+> +	 * under the lock.
+>  	 */
+>  
+>  	if (data_race(barn->nr_full) < MAX_FULL_SHEAVES) {
+> -		stat(s, BARN_PUT);
+> -		barn_put_full_sheaf(barn, sheaf);
+> +		if (barn_put_full_sheaf(barn, sheaf))
+> +			stat(s, BARN_PUT);
+> +		else
+> +			stat(s, BARN_PUT_FAIL);
+>  		return;
+>  	}
+>  
+> -- 
+> 2.56.1
+> 
