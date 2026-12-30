@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.158.217
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798673464;
-	b=PuWtO6Vg1dJ4xULrpx5K8ciU6M5gyDuCUe5hhij2v8k0R9QE1XlGIiPAANNDdtULpIRp
-	 yYDIG0pS6icvRsl9JOWm2Byj8R+82PwgIbiBVc5CI0/gYPaQUS5bO4eQ27KNYvizqniXO
-	 dUibIAyJcuZo0U+HAlFJS2bJpz2nv3mvJl+JosZZZ0dfgQP4qf4ruzyxpydd0Dvblc/kP
-	 ujYcPVxIZ0UAmejDHXVqOzO9RE+UL8O6hHQLWLI5hed1nBJRXWJ2Z7rOtzSneYbZVREZk
-	 ZJBPphtM1ayqfTFYm8sqWQZAewNbXQKnA5mnqAWGSquZrGDmGH11VNeAswsvoaLOT4Q==
+	b=YOasiCC9kKtbyBj+RAZUe7mi1VKZuVOMYKgCJ+xrfk1RLPYN2Xg+MCKOMNeKN+dEYs9G
+	 muLaUPabnPWSG5kS4wFsjKK10O0/H14EUiEsg1FcDhEcd685Z8OpxjPNWvnYvTYwgNddi
+	 359JKXbkQhy4g+38JtCf3uZhemmxKDV4KUWSuFLLgLNC9FMHjmStS0vv0SK9CwwAsp7pA
+	 H0KABbQ4BQN7EowbDMEmNGHo/IpbS0iOTi7le5WBcwsDSPkFHFx9Vyc0GS6Vi4BqasCQL
+	 2Z2hiohF3LruI5rYEZodaTu6iBgWxxXEFqh27pPvUVipp3e9oN74v2PPUsjNhNxeT+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798673464;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CMAE-Envelope;
-	bh=OUK3R3U4iDl1im2gs9Fpi1EC2qSNqCS5uRE2MZVQZm0=;
-	b=UgV2Y7KgX7ryY4kbYlStslRIyIiCS7/avZyT6T5fYDddJpHMQdclrESdeYIWwk8l+YKo
-	 hppbRsy81msa8AQFx/fmerC3wQ1RItk2Tqo1tilpfxW8Q0Y0PK3Gx7FwfBpUyum18Om2I
-	 bL3xb6SztB7UDgWRJL79dp9nLDijPdKjpvU8kmoLsrZyLi+jTEAzg6boQk78T6Cb187wq
-	 dWIisWV6gP2+pYqQ/6P0mb/FIaaq5CIaW36PYToiKLSK/t8kqS+96SRm7GcgS2HoqjkA3
-	 QIfn4zvJD2RdpMqDXMZAzuJ1s07om8Rjm8wKYB+w3ppTduJZml24/QXPJj+CMhH+SBg==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CMAE-Envelope;
+	bh=h0Zrt8GiSDEg9OBCOPMRX0PkAnOCJud9InjgZRxQM8A=;
+	b=K8u6Bmz4wNJoeB5RiQFgWwt1+uEiFcWdsG3eIKnyFub8QMY8wsEleIMgJ4ZZ0pIvFL0V
+	 ZN+JiniA5GkfIWxK2A6rHZdskPQ6vKxUQ8xrL8cIDgY5AW+CvEzQw1/MmO1r5eT5yk26d
+	 uWsS+Vwy9wc3BoERjXYJBU0AvvH/Bh81RJ9OBmyrSSu+QEI2TOjHuzH0d1oRTlT6f+vH5
+	 lUDYjtLG8e1Y9pOXYPDMqTDuJHz7Qm09ZIFyAvop2+0kFLdr7O+tTStonC8818Ckb8j35
+	 qcvU7yw0wuqyCkebU6C4ZUaWRYonJyEQG/frM4/yCUkCZrvWLk+9gQ/byjvbszhY06g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=benettiengineering.com;
 	spf=pass smtp.mailfrom=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=H2coGr4W;
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=SNqJhdDT;
 	arc=none smtp.remote-ip=62.149.158.217
 Received: from smtpcmd01-g.aruba.it (smtpcmd01-g.aruba.it [62.149.158.217])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A374606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A289606A685
 	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 23:31:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A374606A686
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A289606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=benettiengineering.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=benettiengineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=H2coGr4W
+	dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=SNqJhdDT
 Received: from localhost.localdomain ([87.2.175.133])
 	by Aruba SMTP with ESMTPSA
-	id j389xsGhfLOpzj389xLoTJ; Thu, 31 Dec 2026 00:30:53 +0100
+	id j389xsGhfLOpzj38AxLoTi; Thu, 31 Dec 2026 00:30:54 +0100
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1798673453; bh=rQ8tyw9Iq8XOlRYhat3CBQZtTN/dsu3wx0+c8mW1WhI=;
+	t=1798673454; bh=YtGBRzYvu9eScBn2+m08mtoMOBHmPu69nd8AWx6Na1M=;
 	h=From:To:Subject:Date:MIME-Version;
-	b=H2coGr4Wb7vbtqFjJ0nEWOtAwffsizPZFoqHlcPFtcI2VBW1L3HHRZ1cREDMq2wkz
-	 I6AJmEcndKqdMaxIr0XFDGh+eHHFrJ7lwO/PyoK5basPUcfbynQTOw7V4cHqSd3z6X
-	 RqZHrQP365FLh2QGRy26G+ljr+df95WPj1XowYNNFCFxlTlr3XdUxxSgr0FchduJ6M
-	 KvRi5AzVe7wmPBvWz7SgCZttvny2rEdkluP0hK/+zGkEaaiidnsLSvnmuwN9wbwx9u
-	 BcMF2XxH2nrMNHRQKxXGowgXDjtTKDw9GRMRIKplqON7PGnJXVa9yJyePxV/FeLot2
-	 ptVC1UFquaKiA==
+	b=SNqJhdDTO7FqjtyLLXt0eaFJD2q29Od+t0bYNJ3H/ROVZZuvaASN5QNQIIJL+cj8S
+	 k92ylGj4ODbSIOgDNX32tFXyWtY+jaM0aq80LfE4WD9/yMWx6iry+nKp1tDGNlgpxb
+	 iyp1MCgoKx1TrPTN+pt3a/EjEGTL/YOasbo1CdeYmi2TSXui7DuRMb92KUqp6X/XZF
+	 7RiBPuSuWVq99MbRy/+khOYjYPuEcsgC2fqMcSCWIP/YqLa4Rf4co7qZYchrBdUZTW
+	 fbYBjYizROpLIabP0ITn+Ce2V65Yc/+CYIghCgeo575PMth522zdeZPvxlnymNRifI
+	 HSks/Bi1aSx1w==
 From: Giulio Benetti <giulio.benetti@benettiengineering.com>
 To: Heiko Stuebner <heiko@sntech.de>,
 	Stephen Boyd <sboyd@kernel.org>,
@@ -58,10 +58,12 @@ Cc: Elaine Zhang <zhangqing@rock-chips.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Giulio Benetti <giulio.benetti@benettiengineering.com>
-Subject: [PATCH 0/2] clk: rockchip: px30: limit the input rate of the fractional dividers
-Date: Thu, 31 Dec 2026 00:30:50 +0100
-Message-ID: <20261230233053.3819208-1-giulio.benetti@benettiengineering.com>
+Subject: [PATCH 1/2] clk: rockchip: allow to limit the input rate of fractional dividers
+Date: Thu, 31 Dec 2026 00:30:51 +0100
+Message-ID: <20261230233053.3819208-2-giulio.benetti@benettiengineering.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261230233053.3819208-1-giulio.benetti@benettiengineering.com>
+References: <20261230233053.3819208-1-giulio.benetti@benettiengineering.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,54 +74,157 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfMJGzRZMjxBHEk8Ndin83pJ7FuE0PK0AtSiq4Tqu7W3QzJRbB3URFD9dol4Pmy3XTOMCZUqZidgWF75L2UA0Jmo+REGMzfTGuLhQ70Fv/g4kEAn9QyZR
- mibI7+bSgdJFPruWX33MW+j+8LwbITWX1HNtVX7MeCvzwRT/ZqztD/4Ihu3zeuk+4BIcSvKnqpHMt6vE+Ic0sXU++wbC8Y0vLx4fx0E6RTumtbX0/3Kuv9xj
- 2PqTWEBMA5ahg4KFiJfOdCl5GeZh/ucmTigoXKnQNQyd+sJmiU4tOAFppAH0v3At2A+o9GXxV+y3gZPYW+r2uTcZc1SrRQYLq9UPeCCc84pxce6uJznTBrEL
- l1o1MMPMeZ3Zuta2zMgNiVd0DIdZvtzIkBJaVSqd/Vyzdd2MxhL6SAKVXdNu1GObPeyDADhIdBbY8cYIGYgGPfgzUdFlTnVMMRO+DspweuiWqbB3zTMcUges
- RhyAY9lb/AWcDhUO5qigzAzQGNiapvzaZYeeEeTd5uJh46J4V9XRthkWrMnHSmWmRhId3zSsTDer3fmqejtEsbFejOgdGV986MDmek9QFmuh28z38ePHdvJm
- QmlFg7e4jKB4wlxoc4X3uPdq/HUcRjolC09H5vUxE7reeKzZf5d1wuaH9ky+LwVIbvO237ueMavelLgaHtxsq28H
+X-CMAE-Envelope: MS4xfJgDBb0lD+xnBXnGoLmUNMTBxcQ6b6OpsH+kElnbHdSL+wJHMpFSOElwRaz+SAesXIeG9KhJEjZ2oJpWSJPhj/D2OXwQ338WVE8gANGMxgKCn0ltne8Z
+ ZGMJa0KBGEuaHfEF+Uv/0diuspkBzDHyZuuvYAOtkBznwQ5mHgV70ApeTXvKqh94uUimTVgyeCCX70M2kRuQhh0iv2KusiVFTinMICnfFZ33ROLTXhD7Iz+l
+ 4nu1pNCpI83o5ogmbUGpEQ1Kz9ONnJ1o5JHpD+Qw7UDqJ5wW6ojft3c189J1JWMBEnqizovEUE6o79YZHDz8t7wekUpULQHihx4wBYY5VD2hbBWXYBk9kp8J
+ Jgd6XeANG0mWL5x1yFtTd30ILmzXrmjERaxLk29H1Arbc+n2Aq//18SYk9RzDpvV8AjK0DrX1lGzyR8RvYSDd4dUp9aN2yz9YL1PIEdXf6pXPtmxbdHfLnMD
+ 7PsFQHSGhT5t4cqKT4DBtcBG9jQ2AZXy4MCev1/ois+ABE4EniwFyma8NP+InZDI59Bv/LzKLY+xJAMRXVzFUHmTrspkvouMX5+mN+oLsD7gDY6icteqb/AG
+ DcDrYvVm5iipvIWvvq6pFL646mmQtzyxechQ01iepBwkp99tcZBpPMImaYmy05UsLJLlXu1PRMEuWfcc6F86lDrn
 
-The PX30 fractional dividers do not work with 1200 MHz at their input, which
-breaks some UART rates. This lets the Rockchip clock driver limit that rate
-and sets the limit for the PX30.
+From: Finley Xiao <finley.xiao@rock-chips.com>
 
-Rockchip and Jagan Teki sent patches for this in 2019 and 2020, which were
-not merged. Patch 1 is a rework of those:
-https://lore.kernel.org/r/20201014022812.6733-2-zhangqing@rock-chips.com
-https://lore.kernel.org/r/20201028114259.219698-1-jagan@amarulasolutions.com
+The fractional dividers of some Rockchip SoCs only work up to a maximum
+input rate, lower than the rate of the PLLs that feed them. The driver does
+not know about it and always asks for the full PLL rate when it needs more
+precision.
 
-I did all the tests on a PX30 Mini EVB.
+Add COMPOSITE_FRACMUX_LIMIT(), which takes that maximum rate. When the PLL
+is faster, let the integer divider in front of the fractional one bring the
+rate below the limit. Nothing changes for the clocks without a limit.
 
-Bluetooth, BCM43430A1 on uart1:
-- Problem: at 921600, 1000000, 1500000 and 2000000 baud the controller did
-  not answer after the speed change, at 460800 baud the firmware download
-  failed. 115200 and 3000000 baud worked.
-- Cause: at the failing speeds the uart clock came from the fractional
-  divider with 1200 MHz at its input. At 1500000 baud the same 24 MHz worked
-  when made from 48 MHz. 3000000 baud does not use the fractional divider.
-- Fix: with the input limited to 600 MHz all the speeds work, 20 runs out of
-  20 in different orders, 13 of them with 600 MHz at the input.
+Link: https://lore.kernel.org/r/20201014022812.6733-2-zhangqing@rock-chips.com
+Link: https://lore.kernel.org/r/20201028114259.219698-1-jagan@amarulasolutions.com
+Signed-off-by: Finley Xiao <finley.xiao@rock-chips.com>
+Signed-off-by: Elaine Zhang <zhangqing@rock-chips.com>
+Signed-off-by: Jagan Teki <jagan@amarulasolutions.com>
+[Giulio: rebase, keep the limit inside the Rockchip driver, don't refuse
+ rates above 1/20 of the input rate, reword the commit log]
+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
+---
+ drivers/clk/rockchip/clk.c | 25 +++++++++++++++++++++----
+ drivers/clk/rockchip/clk.h | 21 +++++++++++++++++++++
+ 2 files changed, 42 insertions(+), 4 deletions(-)
 
-Audio, RK809 codec on I2S1:
-- I2S1 has the same kind of divider, so it gets the same limit. I did not
-  see a failure there without the patches. With them, playback runs at 44.1
-  and 48 kHz with 600 MHz at the input of the divider.
-
-The board ran Linux 7.3.10 with these patches. On rockchip/for-next they are
-only build tested. The other UARTs, I2S0, I2S2 and PDM get the same limit
-but are not tested.
-
-Finley Xiao (1):
-  clk: rockchip: allow to limit the input rate of fractional dividers
-
-Giulio Benetti (1):
-  clk: rockchip: px30: limit the input rate of the fractional dividers
-
- drivers/clk/rockchip/clk-px30.c | 45 +++++++++++++++++----------------
- drivers/clk/rockchip/clk.c      | 25 +++++++++++++++---
- drivers/clk/rockchip/clk.h      | 21 +++++++++++++++
- 3 files changed, 65 insertions(+), 26 deletions(-)
-
+diff --git a/drivers/clk/rockchip/clk.c b/drivers/clk/rockchip/clk.c
+index 8160e07ed102..c51c9f62c9e2 100644
+--- a/drivers/clk/rockchip/clk.c
++++ b/drivers/clk/rockchip/clk.c
+@@ -134,11 +134,16 @@ struct rockchip_clk_frac {
+ 
+ 	bool					rate_change_remuxed;
+ 	int					rate_change_idx;
++
++	unsigned long				max_prate;
+ };
+ 
+ #define to_rockchip_clk_frac_nb(nb) \
+ 			container_of(nb, struct rockchip_clk_frac, clk_nb)
+ 
++#define to_rockchip_clk_frac_div(_div) \
++			container_of(_div, struct rockchip_clk_frac, div)
++
+ static int rockchip_clk_frac_notifier_cb(struct notifier_block *nb,
+ 					 unsigned long event, void *data)
+ {
+@@ -177,20 +182,31 @@ static int rockchip_clk_frac_notifier_cb(struct notifier_block *nb,
+ /*
+  * fractional divider must set that denominator is 20 times larger than
+  * numerator to generate precise clock frequency.
++ *
++ * Some fractional dividers do not work above a maximum input rate. In that
++ * case let the integer divider in front of them bring the rate below it.
+  */
+ static void rockchip_fractional_approximation(struct clk_hw *hw,
+ 		unsigned long rate, unsigned long *parent_rate,
+ 		unsigned long *m, unsigned long *n)
+ {
+ 	struct clk_fractional_divider *fd = to_clk_fd(hw);
+-	unsigned long p_rate, p_parent_rate;
++	struct rockchip_clk_frac *frac = to_rockchip_clk_frac_div(fd);
++	unsigned long max_prate = frac->max_prate;
++	unsigned long p_rate, p_parent_rate, div;
+ 	struct clk_hw *p_parent;
+ 
+ 	p_rate = clk_hw_get_rate(clk_hw_get_parent(hw));
+-	if ((rate * 20 > p_rate) && (p_rate % rate != 0)) {
++	if (((rate * 20 > p_rate) && (p_rate % rate != 0)) ||
++	    (max_prate && p_rate > max_prate)) {
+ 		p_parent = clk_hw_get_parent(clk_hw_get_parent(hw));
+ 		p_parent_rate = clk_hw_get_rate(p_parent);
+ 		*parent_rate = p_parent_rate;
++
++		if (max_prate && p_parent_rate > max_prate) {
++			div = DIV_ROUND_UP(p_parent_rate, max_prate);
++			*parent_rate = DIV_ROUND_UP(p_parent_rate, div);
++		}
+ 	}
+ 
+ 	fd->flags |= CLK_FRAC_DIVIDER_POWER_OF_TWO_PS;
+@@ -204,7 +220,7 @@ static struct clk *rockchip_clk_register_frac_branch(
+ 		void __iomem *base, int muxdiv_offset, u8 div_flags,
+ 		int gate_offset, u8 gate_shift, u8 gate_flags,
+ 		unsigned long flags, struct rockchip_clk_branch *child,
+-		spinlock_t *lock)
++		unsigned long max_prate, spinlock_t *lock)
+ {
+ 	struct clk_hw *hw;
+ 	struct rockchip_clk_frac *frac;
+@@ -243,6 +259,7 @@ static struct clk *rockchip_clk_register_frac_branch(
+ 	div->nwidth = 16;
+ 	div->lock = lock;
+ 	div->approximation = rockchip_fractional_approximation;
++	frac->max_prate = max_prate;
+ 	div_ops = &clk_fractional_divider_ops;
+ 
+ 	hw = clk_hw_register_composite(NULL, name, parent_names, num_parents,
+@@ -587,7 +604,7 @@ void rockchip_clk_register_branches(struct rockchip_clk_provider *ctx,
+ 				list->div_flags,
+ 				list->gate_offset, list->gate_shift,
+ 				list->gate_flags, flags, list->child,
+-				&ctx->lock);
++				list->max_prate, &ctx->lock);
+ 			break;
+ 		case branch_fraction_divider_v2:
+ 			clk = rockchip_clk_register_frac_v2(NULL, list->name,
+diff --git a/drivers/clk/rockchip/clk.h b/drivers/clk/rockchip/clk.h
+index f086065f3fea..5d3e89b2282e 100644
+--- a/drivers/clk/rockchip/clk.h
++++ b/drivers/clk/rockchip/clk.h
+@@ -883,6 +883,7 @@ struct rockchip_clk_branch {
+ 	unsigned int			linked_clk_id;
+ 	enum rockchip_grf_type		grf_type;
+ 	struct rockchip_clk_branch	*child;
++	unsigned long			max_prate;
+ };
+ 
+ #define COMPOSITE(_id, cname, pnames, f, mo, ms, mw, mf, ds, dw,\
+@@ -1079,6 +1080,26 @@ struct rockchip_clk_branch {
+ 		.child		= ch,				\
+ 	}
+ 
++#define COMPOSITE_FRACMUX_LIMIT(_id, cname, pname, f, mo, df, go, gs,	\
++				gf, ch, prate)			\
++	{							\
++		.id		= _id,				\
++		.branch_type	= branch_fraction_divider,	\
++		.name		= cname,			\
++		.parent_names	= (const char *[]){ pname },	\
++		.num_parents	= 1,				\
++		.flags		= f,				\
++		.muxdiv_offset	= mo,				\
++		.div_shift	= 16,				\
++		.div_width	= 16,				\
++		.div_flags	= df,				\
++		.gate_offset	= go,				\
++		.gate_shift	= gs,				\
++		.gate_flags	= gf,				\
++		.child		= ch,				\
++		.max_prate	= prate,			\
++	}
++
+ #define COMPOSITE_FRAC_V2(_id, cname, pname, f, mo, ms, mw, do, ds, dw, df) \
+ 	{							\
+ 		.id		= _id,				\
 -- 
 2.47.3
 
