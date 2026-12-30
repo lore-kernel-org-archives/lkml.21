@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798657329;
-	b=mWI/m3tSllG0yMNNGolMaE4CfI1PQ8s0iaWY+N3CiCLu88B1l5KLST61u+Gyq7jojPSm
-	 ndrk4N0V4tTXAABFzZdqkis11Hqz3sp/Qlee3BRnhKmZ6RinHH33Rg/I7DUL1FTU9I7iB
-	 JV2u36/iaDz2ZL9Y0u+v6v+X+EZo5z3pSn14rolIu3fLjKtNP2HMrXuZ9o2Gy4jsc+QOM
-	 Xqh6ETkntv5VKiZDoglBBEsEGgQprBgoGVsEzCrvI9vst46VQd1lT+d/nAQt3SsrN9mFi
-	 Dz7ckauYEGOkRpZiqqEAOemfcfbkK8S4hdFvbXjqPlka0md3CIIimSAwoWmi3dEwImg==
+	t=1798657359;
+	b=QY4Ki51XUqo4IdvBvQOE1wZQJm/G7/AKsr0F98Ysy6StvAGXyouNjXyQc8ul6vsqYLbf
+	 HnJb72Sz0w8GhuMTgrgyk8c0WrG+xIrT6b/xFvTHRaD6oJ6LVMgFcqKYAiBBwlnsmEYC6
+	 s331wtAVdSY/L4yNN9hg9Y/JU6SHoE1yMrNRt5Kgw4NUMbHlPrJKmPayOrGUHyZLA5IiC
+	 qYAjDyIGNOE97GpRd5IS059BmWj7j6SZNbIgH4CTKFtVsGLKisqLicif9MWlc0zQA/Jvl
+	 bePFZXJLL4pTZ1az/mCdxiQmNZCi6nm94Je4Lm/MEu2uPBf26lkROPNnBwGMECnBHZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798657329;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=0AGamS/6SKBMnSds0GRjyGdI47YpI0OWQhaQT5h81Zk=;
-	b=lOlmKvsnZgYyLxMHRUIFxqoIbcUfHohlvY/ksAjAYgdQhXeok3LLi/S7EtmiMPgDCodO
-	 NErJB39kjQOIvetG63NiJjFuXUlwXCBFxMSKJno1kJvHS/Esat/2yB2Gi7tozAYtH1D3z
-	 vjgMwZbIS0cZYMnd4CozRXfyZRluA36vU48IaU3M+4NX3rxoV9oXgQZwDzwHjA9sAp4ZK
-	 2uCUfgvDqcMWeoCZohQwUAhqW7eFgna7L8bccn+mSkB8sGWhSQ3lvSqA5fUPqM0j/Jyn5
-	 /+DMdi0joV9Nd+JXAMbm2cLhpqhGKr8BdYMd1ZJEIWZov8b6NyyvOq6Jqpk6azo8t0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798657359;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 User-Agent:Date:Message-ID:MIME-Version:Content-Type;
+	bh=kiLAOmELYG+B1AoT87iNsEFx4GCz9Uma8Rc1ZmS6D4Y=;
+	b=TmGW9VpxjkTEpmbgW3PzQlLrVZfWco52ni0z6DVAm/0vC87FXbYo7MJ5udF+0SUcijCb
+	 OcpFIt4rm7nAn+4tlMffVuG3pp8yMzKhcqROUTn6WEacE14Ry6fDxAbCS/QZfpDzoRvcF
+	 7qGviVRDyNSsJpiIIfn5SIisZN8BbiWbjfEl+1duEyM7dYKunI+fz5+agsUaXjkl/EcRl
+	 STn80R6PyMRfCIXGVtK8hwHkrjxIzyGvkzs3tDx8GhBpB2av9uIrfqcv2jgXkIR1Lo0O8
+	 43ogEj+ipIm4+g4ZQYu1y2IPB/O1YdEnxZprufOuQnlXf+esZ9u/k4UBTpQgoc3CPzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U4I3bts3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rws0QyNI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8E93606A31F;
-	Wed, 30 Dec 2026 19:02:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F563606A31F;
+	Wed, 30 Dec 2026 19:02:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U4I3bts3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 781851F000DA;
-	Wed, 30 Dec 2026 19:02:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rws0QyNI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D83281F000DB;
+	Wed, 30 Dec 2026 19:02:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798657329;
-	bh=0AGamS/6SKBMnSds0GRjyGdI47YpI0OWQhaQT5h81Zk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=U4I3bts3AfIGm1UVas6vEw6k3iCcF/n3rouXz58JWVFg+XhumNlvAF4Qg3mD6ofGS
-	 S2t3b2+72rFUgnune6Gk6vnVCucGhOTt7rL7OSc9tAuym2/1Z9TvM3rXlPcbmEGjL4
-	 uiRRPiMnqgP2hdijc96RQlWKi2xfQPJoFO3ykrqdqF6ESkWWoqu6Tgivd5DjtrnE4/
-	 SkWZh2tFo2JBUVcdi59N8e5ODhRYWvh+tTQk2mwaDnle8wMeaIPMigTWD+YCjH7fna
-	 plPzKBqC/aAT0t62eaJrJHVtldBcGjfa6jAtCyet8c/UGaCYOCzG8g2ypX08IxEBJ+
-	 9eVZUJKWcKOaA==
-Date: Wed, 30 Dec 2026 19:02:00 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>
-Cc: Joonhoe Kim <26rote@gmail.com>, Srinivas Pandruvada
- <srinivas.pandruvada@linux.intel.com>, Jiri Kosina <jikos@kernel.org>,
- Benjamin Tissoires <bentiss@kernel.org>, David Lechner
- <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>, Hans de Goede
- <hansg@kernel.org>, linux-iio@vger.kernel.org, linux-input@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] iio: hid-sensor-trigger: Power active sensors back up
- after resume
-Message-ID: <20261230190200.45e708e5@jic23-hlaptop>
-In-Reply-To: <20261216162608.38c2ff642ff59cd8@analog.com>
-References: <20261216155355.10149-1-26rote@gmail.com>
-	<20261216162608.38c2ff642ff59cd8@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798657359;
+	bh=kiLAOmELYG+B1AoT87iNsEFx4GCz9Uma8Rc1ZmS6D4Y=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=Rws0QyNIx6A2Qh+j4cjj6mYd6t5TUqVA9UM82fYbD0rO9BCgVNJKNqjspRMPEaVau
+	 mjAPphI+tcCKJRnC5fnC5548dM6AZKn3IrbfIuJEOjKve29khpBreIQe2GCa5TsumA
+	 FHzJng9Iex9+fANXtOI4026f3PlMgjBri1wl+o8gKa84HnAZSHBKxwTw+K8BCrqtc7
+	 JT5kXr4bSy/SxLHNHr+tVRf8wo4iYKylvBjbbN4Klf+5qIyOj3NYTyhWI0baU5SZ/5
+	 PFikI+9v9EplGnrvMdhETnSTdUJkjyvJAbIa3w3qL9TaQyvnXUAHeprmkD6eyymmqo
+	 PzAGgzh3ZvZHA==
+From: Roman Gushchin <roman@kernel.org>
+To: Michal Hocko <mhocko@suse.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,  linux-mm@kvack.org,  Robert
+ Kolchmeyer <rkolchmeyer@google.com>,  Johannes Weiner
+ <hannes@cmpxchg.org>,  Shakeel Butt <shakeel.butt@linux.dev>,  Roman
+ Gushchin <guroan@gmail.com>,  Muchun Song <muchun.song@linux.dev>,
+  regressions@lists.linux.dev,  LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 1/3] memcg: make MEMCG_CHARGE_BATCH page size aware
+In-Reply-To: <azUDW5FXYgqZIZiS@tiehlicka> (Michal Hocko's message of "Wed, 30
+	Dec 2026 14:12:59 +0100")
+References: <20261228175443.1531068-1-rkolchmeyer@google.com>
+	<20261230095927.237372-1-mhocko@kernel.org>
+	<20261230023057.7c87a621dae0c664ae272de7@linux-foundation.org>
+	<azUDW5FXYgqZIZiS@tiehlicka>
+User-Agent: mu4e 1.14.2; emacs 30.2
+Date: Wed, 30 Dec 2026 19:02:38 +0000
+Message-ID: <7ia4h5fu3835.fsf@castle.c.googlers.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,149 +65,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
 
-On Wed, 16 Dec 2026 16:26:08 +0000
-Nuno S=C3=A1 <nuno.sa@analog.com> wrote:
+Michal Hocko <mhocko@suse.com> writes:
 
-> On Thu, 17 Dec 2026 00:53:55 +0900, Joonhoe Kim wrote:
-> > When the last user of a sensor goes away, runtime PM keeps the sensor on
-> > for the 3 s autosuspend delay. If the system suspends within that time,
-> > hid_sensor_suspend() powers the sensor off, but its runtime PM status
-> > stays active. On resume hid_sensor_set_power_work() does not power it =
-=20
->=20
-> I guess there are good reasons for this but still odd to me that we
-> can get into a state where the system is suspended but runtime status is
-> active. Guess is up to driver to make sure to respect the device runtime
-> status when it was interrupted by system suspend.
+> On Wed 30-12-26 02:30:57, Andrew Morton wrote:
+>> On Wed, 30 Dec 2026 10:59:25 +0100 Michal Hocko <mhocko@kernel.org> wrote:
+>> 
+>> > From: Michal Hocko <mhocko@suse.com>
+>> > 
+>> > Robert has noticed that their arm64 systems with many cpus cache
+>> > excessively and this is especially noticeable with smaller memcgs. This
+>> > causes a bigger discrepancies between memory.current and memory.stat as
+>> > well as cause early OOMs.
+>> > 
+>> > There is no specific reason to cache 64 pages. This turned out to work
+>> > quite well on typical 4kB page size systems. With 64kB pages this is 4MB
+>> > which is a lot even for systems with moderate number of CPUs.
+>> > 
+>> > Fix this by making MEMCG_CHARGE_BATCH page size aware and keep the
+>> > current 256kB size so there is no difference on 4kB page size systems.
+>> > Long term we likely want to make this more dynamic.
+>> 
+>> Converging!
+>> 
+>> 1/3: I'd still prefer to restrict the 256kB change to charge
+>>      caching, for the reasons mentioned earlier.  I also see that
+>>      changing MEMCG_CHARGE_BATCH will alter the behaviour of
+>>      bpf_proactive_reclaim().
+>
+> Dunno, it feels we are adding more arbitrary scaling for different
+> usecases which will be harder to reason about in the future. Especially
+> when this is not backed by any real life data. My general take is that
+> whoever uses MEMCG_CHARGE_BATCH is basing their heuristics to scale with
+> batching. So they should stay in sync.
+>
+> What do you think Johannes, Shakeel, Roman?
 
-The hand off of resume to a work item is what makes things more complex
-here as otherwise we could just call pm_runtime_force_suspend() / resume()
+I'd redefine MEMCG_CHARGE_BATCH to be the same size on arm64 as x86_64,
+as I initially suggested. Andrew's approach is fine too, but having
+different granularity for charge and stats IMO makes things more
+complicated.
 
-Though now this has me wondering. Can we just call pm_runtime_force_resume()
-in the work item?  I can't immediately spot a reason why not as long as that
-is guaranteed to run before we can see userspace interactions (I've no idea
-if that is true).
+MEMCG_CHARGE_BATCH being the same size in bytes on all platforms just
+makes sense IMO.
 
->=20
-> > up, because user_requested_state is 0. The next user finds the device
-> > already active, so the runtime resume callback is not called and the
-> > sensor stays off: raw reads time out and return 0, and an enabled buffer
-> > gets no samples. This lasts until the sensor is left alone for long
-> > enough to autosuspend.
-> >
-> > A desktop that releases the accelerometer when it turns the display off
-> > for suspend, and claims it again after resume, loses automatic screen
-> > rotation this way. A program that polls a raw value every two seconds is
-> > affected too: it reads 0 after resume for as long as it keeps polling.
-> >
-> > Decide by the runtime PM status instead, and hold a reference so that
-> > the sensor cannot autosuspend while it is being powered up. If it has no
-> > user after resume, autosuspend powers it off again. Sensors that were
-> > never used are still not touched, as their status is suspended.
-> >
-> > user_requested_state has no other use, remove it.
-> >
-> > Fixes: ad7532cefd11 ("iio: hid-sensor-trigger: Don't touch sensors unle=
-ss user space requests")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Joonhoe Kim <26rote@gmail.com>
-> > ---
-> > Tested on a Surface Pro 9 with next-20261215. Raw reads of the
-> > accelerometer work right after resume when its last user left just befo=
-re
-> > the suspend, when it was polled across the suspend, and when it was in
-> > use. Without a user after resume it is powered off again, and sensors
-> > that were never used get no power-on request.
-> >
-> > Commit 6f92253024d9 ("iio: hid-sensor-trigger: Fix sometimes not poweri=
-ng
-> > up the sensor after resume") fixed the same symptom for a sensor that w=
-as
-> > in use, but counted as unused. Here the count is right: there is no user
-> > at the time of the resume, only an active device.
-> >
-> > An open report about the accelerometer of the Surface Go and the Surface
-> > Pro 6 and 8 looks like this bug [1]: no automatic rotation after resume,
-> > but on the Surface Go it keeps working if monitor-sensor is left runnin=
-g,
-> > that is, if the sensor always has a user. I have not confirmed it on the
-> > reporter's machine. =20
->=20
-> Makes sense to me
->=20
-> Reviewed-by: Nuno S=C3=A1 <nuno.sa@analog.com>
->=20
-> >
-> > [1] https://github.com/linux-surface/linux-surface/issues/1681
-> >
-> > Claude Code helped find the problem and write the patch
-> > and the changelog.
-> >
-> >  .../iio/common/hid-sensors/hid-sensor-trigger.c    | 14 ++++++++------
-> >  include/linux/hid-sensor-hub.h                     |  1 -
-> >  2 files changed, 8 insertions(+), 7 deletions(-)
-> >
-> > diff --git a/drivers/iio/common/hid-sensors/hid-sensor-trigger.c b/driv=
-ers/iio/common/hid-sensors/hid-sensor-trigger.c
-> > index 4709f74381a7..bfd61c8c53b3 100644
-> > --- a/drivers/iio/common/hid-sensors/hid-sensor-trigger.c
-> > +++ b/drivers/iio/common/hid-sensors/hid-sensor-trigger.c
-> > @@ -187,18 +187,14 @@ int hid_sensor_power_state(struct hid_sensor_comm=
-on *st, bool state)
-> >  	if (atomic_add_unless(&st->runtime_pm_enable, 1, 1))
-> >  		pm_runtime_enable(&st->pdev->dev);
-> > =20
-> > -	if (state) {
-> > -		atomic_inc(&st->user_requested_state);
-> > +	if (state)
-> >  		return pm_runtime_resume_and_get(&st->pdev->dev);
-> > -	}
-> > =20
-> > -	atomic_dec(&st->user_requested_state);
-> >  	pm_runtime_use_autosuspend(&st->pdev->dev);
-> >  	pm_runtime_put_autosuspend(&st->pdev->dev);
-> > =20
-> >  	return 0;
-> >  #else
-> > -	atomic_set(&st->user_requested_state, state);
-> >  	return _hid_sensor_power_state(st, state);
-> >  #endif
-> >  }
-> > @@ -225,8 +221,14 @@ static void hid_sensor_set_power_work(struct work_=
-struct *work)
-> >  	if (attrb->latency_ms > 0)
-> >  		hid_sensor_set_report_latency(attrb, attrb->latency_ms);
-> > =20
-> > -	if (atomic_read(&attrb->user_requested_state))
-> > +	/*
-> > +	 * System suspend powers the sensor off without changing its runtime =
-PM
-> > +	 * status, so a sensor without users can still be active here.
-> > +	 */
-> > +	if (pm_runtime_get_if_active(&attrb->pdev->dev) > 0) {
-> >  		_hid_sensor_power_state(attrb, true);
-> > +		pm_runtime_put_autosuspend(&attrb->pdev->dev);
-> > +	}
-> >  }
-> > =20
-> >  static int buffer_postenable(struct iio_dev *indio_dev)
-> > diff --git a/include/linux/hid-sensor-hub.h b/include/linux/hid-sensor-=
-hub.h
-> > index aa4ff9a95d86..0506e20a9e30 100644
-> > --- a/include/linux/hid-sensor-hub.h
-> > +++ b/include/linux/hid-sensor-hub.h
-> > @@ -272,7 +272,6 @@ struct hid_sensor_common {
-> >  	struct platform_device *pdev;
-> >  	unsigned usage_id;
-> >  	atomic_t data_ready;
-> > -	atomic_t user_requested_state;
-> >  	atomic_t runtime_pm_enable;
-> >  	int poll_interval;
-> >  	int raw_hystersis;
-> > --=20
-> > 2.56.1 =20
->=20
-
+Thanks!
