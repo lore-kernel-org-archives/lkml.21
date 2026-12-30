@@ -1,67 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798635782;
-	b=QFM0nLVdXB0nU/C6a/cuy0BHMf26d2xfmEIc3EDUjq7TuI1CQHpemD/MmFbTwRneo1Vz
-	 He5vntnAn8uzU1SZeWj2IU7Cf4bHCQlpwgesysfBE2EqkRSAZlmmFBjUiSzh6aS7XGli/
-	 ITz2S86WGEIRwa2oJjNOmATHURc4OYl3bdxImGMcqtqZPSxQxpFoCzBprnlNgyxIWMg/H
-	 3DX1zC9NUyYjQl87YJYthyqS+NzqLIRnuuXSs66YOVKNNukSmxPI8QIeiEW1mGxUtiwfw
-	 5maR0qa7nFzHPOTk9poEmqvumgW6znLxWsfxX5U/5P8AFxYq9wQi4EMv9zBDAGYMGww==
+	t=1798635924;
+	b=rSK3YaiDYB7cBV75qVTHNTCNZzxOpmn0vHOY5wiYJghulKsDIkVsuBBHP4IJkSTRluZS
+	 xM3e3kpHp4PCG6xU1NgdN7ry7zO16jpyIKceTpy6qU8+yAu4ANJ+H7pzxxVC0e5ZwXnk4
+	 w/ZHgPHEr/VVyF9R7bbuWhiQhQScRlhI75O7rh6cbumUKpmfMHaUJCWpY9vC34Q64RCck
+	 BRZZzagbKzyMGysKda8HczgahfEm2vJnxXR+pvszFCwXRUjdsH/CiDAN7HIof9rSXxPDy
+	 5VzqFhC1+uGWUMFUZyNfjfXR4rZJu7A/k6mfm3UBXhuVl5zs4qXEBNY52hgfQ6eX9ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798635782;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Xa3PUW6SaTWsHk04ahJMsBrPWh+clKn3mZwOxNfchnk=;
-	b=izO5eW2I5DQ+2G/ir/nGc+Ko14l2BWjdOHngVPaWQD7rhBe7k3f/HJsZOn20KcE7sISN
-	 Bg9dM34YdlZDOoIycxyU83s6oG+dljC+HYV0XhHbhpUDh+0tImMBaCsNNDb5PPa5nBqOY
-	 1wrGa/+UNYtvD3XaMwJawlb2ENU3JN4TdAe+ep6eU0rpxLBGr+baW2Eo5ni2hG+4N8eM1
-	 IU9aH/jIETTX76SVNQygNtx8Eqz2EQaGqJC8yfUOIYNvx+/mp15PkuwlwqZozwwOU1Cor
-	 VkPXduNTONUVKhJm6Tp8DxDGHEpFmU5pcELj6ElXTqS8o44bXQHnKHliiRGpqXQvvvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635924;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mo7EXxhHtRGU7hboRGcmo1jlGLTZpiLBdFITbQPok+g=;
+	b=O643Z83WoviLMn642N6QPsTrJ5RYYtml+CzetZUEoNqQdtHukvWrFXhucqIe4a+Y+jU5
+	 n3jOyuSur/fcGBSMJgzSSCg8kUJFUeRG23cjbQDKWIHXVKc8Kl+rA7gSpvgDHEZj8PSa3
+	 XX0BTp4jqOgWXklZ+r8oz/J6w3JMSgSqxJFTtiL0DNHHPeCLhya1xyI5Tv8ZoASJUmX/v
+	 pnzoJY3V7Xdmi1ivsSvQ+GmADRRlL9wqtiGbA/Su3cKb9f1HYLvpAy94zVI9nEfc+AqXV
+	 NznfJep+NiR2nMYgjkt91IIM/8+vp+q2vXLfSeMwUUnYBV5BrlASOrcqawDjR7t/SbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ec+EwKS3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xlelv0U9;
+	arc=none smtp.remote-ip=74.125.227.135
+Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D004606A31F;
-	Wed, 30 Dec 2026 13:03:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8749F606A335
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 13:05:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8749F606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ec+EwKS3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52BD41F000DA;
-	Wed, 30 Dec 2026 13:03:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798635781;
-	bh=Xa3PUW6SaTWsHk04ahJMsBrPWh+clKn3mZwOxNfchnk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ec+EwKS3cgbF8w2wcDbWcKGxzLkpElnyX6zS5uNeiZidwRtJQekwGTMAPXJG1CkQq
-	 MtSSFzneVjnAM28GsR1JfUA77dQEwZqDre66uuvZ+Ckfh3FFgx/Ib4b7kuWDVFOZ3O
-	 FNVt1p1LqA85BOS9bwaA4o7cTX9ClVG8TWLv6kxx5Uj7cozIDIvJPxofRSaQ0tUAQB
-	 TspZXoEJFsZRvvwua3X6lov0FF/OnhN5We2n4r/y+FJnsVOuLEOO6FgrjPmXET29s2
-	 wVMwhHkrcsSStaseX5wlz9wrXGwLbbYad+9M+h4DylFaEVhrqmRV65f+fh2ENr3snZ
-	 3PwNwuBYDnA5w==
-Date: Wed, 30 Dec 2026 07:03:00 -0600
-From: Rob Herring <robh@kernel.org>
-To: Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>
-Cc: Lee Jones <lee@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Guru Das Srinagesh <linux@gurudas.dev>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>, linux-arm-msm@vger.kernel.org,
-	mfd@lists.linux.dev, devicetree@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xlelv0U9
+Received: by mail-pj2-f7.google.com with SMTP id 98e67ed59e1d1-3bc1dd7bf43so1068677a91.0
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 05:05:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798635923; x=1799240723; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mo7EXxhHtRGU7hboRGcmo1jlGLTZpiLBdFITbQPok+g=;
+        b=xlelv0U9bzAx9y3JnzwTZgcPfaQX9QY+zcJhZ1hT2ZA5cOJE0cDUKLnkU210TI5dQz
+         YS2zbY4qQqVL7/suddDNJRRFEAzp3CqmFLfdslGg8e70H/XvMDBqHTYy9rfm5NNYsblJ
+         cFbY/8BLN6K6Rk1iBg0jpCGep4wnDJDLmt3oqSr/swyab4Z3T3YbJHxV9QziaSbG/jF0
+         p2+/El/3V6S5lezwqQlXCUa+pxS1+BNPi8RJU9dxbnOL4sCbvxhV0e4cYvkMWGQmvXiY
+         K2KjeO1abrwRGwE0bR+f7HXivc95hoQvUvkkrbmhEQF+p+nHsFrJHWBUvyXPpdbK76Az
+         INng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798635923; x=1799240723;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mo7EXxhHtRGU7hboRGcmo1jlGLTZpiLBdFITbQPok+g=;
+        b=vMK1iX46C8ojb10zFlgo3MINcjhfy3JBCfGNELMyvV49/1mLQr6zRgejtvEZqgdPoa
+         v5VsPQ7Y+Q9wkw2tM/wDcuaXNB2Xay4LBx8aIMLL2b1PCJbjqVXjQU1aMT/YZ8LA147Z
+         kRm3ZK+JMIVLD1y5B7R+6+2FWJzo5dQr1lTruvej2qedLGliCBaGr+6WYB5h0x7uVBDX
+         yKoCK9ywlIixKP2RMSzpo8b1F82tNK65Q/lLDrkAs+gVRvwg6D28I1EfdX8NR6Ne6ZQq
+         sO1rgMyIk807CcoHx+Z7Mb+ME9RJnrQZ0Z9uOwDYjNI282W2y6358+k44A2/uiDqG1Va
+         tDiQ==
+X-Forwarded-Encrypted: i=1; AL+hErG1LXtnd9n9jazeJKQwaTOUWA+/5e2Lz/fiCjn8dil4JAR/7eaXZ0692aWDq90VJTBQwm8lE8dY6hzHIX8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE/jmdBeZTeWe4L+YYbXI7/FU7ZEbWwFiGZBMVjwxWzfwgheGP5
+	XTrEvxJruwKyrAeObrZe3nO0eE6Dz0YhcAB3EVK0mcKeHu6CU2Xn3hyfpycwVjE7+iLiJpNBXgc
+	=
+X-Gm-Gg: AZFdTZejLrw/F8Ui7Ubc0aeCznm+oXuPBS0+6j/YwIYUZiX7lywJp39jdwPEAwTruPa
+	3dvjuvoD6kqId5D8OQ6X2J7bOb74sl/ZtCQugujCIFrZuAxRLyVRSWZoP1CIIt4L/HXgTuVD8RX
+	7NjtLnVxeLDaHgNJYxvDNi6FSflY4jmfT+HQfTeK5rBAZ/oT6tOvuZ8qWT1T21+uj/d5BqY7/cl
+	3sMB7cgm7GYtoHLIQ6szZUTkEc621lQ5b1kZfS5DPmEnl93vP92Qld6dJJNXt8ZyiB3eAYLipkr
+	pSF5rYhlkd8fZw5WZ1CgK4rhai9L7L6IkhD0EbBGzmo0DOawYUdrU8zdla57cK8ZoWb859qytZZ
+	aT/hFcUS33h/Sn8/r75opgEF4VYUulOTIGT+XTQC4e+Seuf1YYN3i+ATnLcy4JLfBiGZL7D417D
+	2jBLXKycG0g/0uq4nL5tTjBxms9z7c3SSk1dZIr/d5tdwhnN/qw71nyUh/PxuJGAjIZ7MBmguHm
+	/VXrqkhShgb6ro6IDY0eqv4FJzzXZZ8wlyarKaKTEQVrBDBKLThrLtRrYrRDv9SNB2xxVNMWf4N
+	vxc/Xda5KhLGu3FglPDjjiQHYJZ4ILODp+cPAl5zC2oKS+NU14GOs7NjYIO2MLHN3bB/AvSshv0
+	cANOS
+X-Received: by 2002:a17:90b:3843:b0:3bc:99b0:8906 with SMTP id 98e67ed59e1d1-3bc99b08a99mr6675446a91.25.1798635922687;
+        Wed, 30 Dec 2026 05:05:22 -0800 (PST)
+Received: from amax.cluster.local ([115.233.223.43])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9ae221f3esm60131826a91.0.2026.12.30.05.05.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 05:05:22 -0800 (PST)
+From: l1za0.sec@gmail.com
+To: alexander.deucher@amd.com
+Cc: christian.koenig@amd.com,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	timur.kristof@gmail.com,
+	pierre-eric.pelloux-prayer@amd.com,
+	amd-gfx@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>,
-	Dhruvin Rajpura <drajpura@qti.qualcomm.com>,
-	Oleg Keri <okerixx@gmail.com>, Burke Cates <burke.cates@gmail.com>,
-	Christian Cortner <ccortner@gmail.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>,
-	Adine Vikash <hello@adinetech.com>,
-	=?iso-8859-1?Q?Lo=EFc?= Minier <loic.minier@oss.qualcomm.com>
-Subject: Re: [PATCH v11 0/8] mfd: qcom-pm8008: Add support for PM8010 over I2C
-Message-ID: <20261230130300.GA3093703-robh@kernel.org>
-References: <20261230-pm8010_i2c_support-v11-0-39427d57d98d@oss.qualcomm.com>
+	Yihe Zhang <l1zao@zju.edu.cn>,
+	stable@vger.kernel.org,
+	Haocheng Yu <l1za0.sec@gmail.com>
+Subject: [PATCH] drm/amdgpu: subtract the VCE1 firmware signature size
+Date: Wed, 30 Dec 2026 21:05:08 +0800
+Message-Id: <20261230130508.4137844-1-l1za0.sec@gmail.com>
+X-Mailer: git-send-email 2.30.2
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,213 +105,299 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261230-pm8010_i2c_support-v11-0-39427d57d98d@oss.qualcomm.com>
 
-On Wed, Dec 30, 2026 at 02:39:42PM +0530, Kamal Wadhwa wrote:
-> Jishnu Prakash, the original author of this series, is no longer able to
-> continue it upstream. I'm taking over as the submitter for v7 to carry it
-> forward; thanks to Jishnu for all the work on the previous versions.
-> 
-> PM8010 is the next generation PMIC following PM8008 and has similar
-> functionality, providing 7 LDOs that power camera sensors and associated
-> hardware, with some differences from PM8008 LDOs. The series also adds
-> support for skipping interrupt configurations which is needed to support
-> SoCs where the PMIC's interrupt pin is grounded, such as Glymur.
-> 
-> Patch 1 adds the new compatible string for PM8010 over I2C
-> 
-> Patch 2 adds PM8010 LDO support
-> 
-> Patch 3 adds dt-binding macros for PM8010 regulator modes and updates
-> documentation for supported modes
-> 
-> Patch 4 adds mode voting support for PM8010, which is not supported on PM8008
-> 
-> Patch 5 adds PM8010 support in the MFD driver
-> 
-> Patch 6 updates documentation to make interrupt configuration optional
-> 
-> Patch 7 updates the MFD driver to tolerate a missing interrupt
-> 
-> Patch 8 updates documentation to make vdd-l1-l2-supply conditional on
-> LDO1/LDO2 use, needed for boards where those LDOs are unused
-> 
-> Signed-off-by: Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>
-> ---
-> Changes in v11:
-> - dt-bindings: Add mode constants for PM8010 regulators (patch 3): fixed
->   trailer order - Krzysztof's Reviewed-by had landed after my
->   Signed-off-by in v10; moved it back above, per convention.
-> - dt-bindings: Make interrupts optional (patch 6): re-added Krzysztof's
->   Reviewed-by, which was inadvertently dropped from v10 even though the
->   patch is unchanged since v9, when he gave it. Thanks to Krzysztof for
->   flagging the miss.
-> - dt-bindings: Make vdd-l1-l2-supply conditional on LDO1/LDO2 use (patch
->   8): changed Loïc's tag from Cc to Suggested-by, since he's the one who
->   proposed this exact fix (posted the diff himself) in reply to v9. Also
->   collected Krzysztof's Reviewed-by, given directly on this patch in
->   reply to v10.
-> - Link to v10: https://patch.msgid.link/20261229-pm8010_i2c_support-v10-0-8aa52effc7c0@oss.qualcomm.com
-> 
-> Changes in v10:
-> - dt-bindings: Make vdd-l1-l2-supply conditional on LDO1/LDO2 use (new
->   patch 8): some boards don't use LDO1/LDO2 and ground VIN_1_2 instead
->   of wiring it to a real rail, so there's nothing to put in
->   vdd-l1-l2-supply. Mirrors the existing interrupts/interrupt-controller
->   allOf: if/then already in this file: only require vdd-l1-l2-supply
->   when the regulators node actually declares ldo1 or ldo2.
-> - Link to v9: https://patch.msgid.link/20261218-pm8010_i2c_support-v9-0-d2559081e265@oss.qualcomm.com
-> 
-> Changes in v9:
-> - dt-bindings: Add mode constants for PM8010 regulators (patch 3):
->   collected Krzysztof's Reviewed-by.
-> - dt-bindings: Make interrupts optional (patch 6): simplified the
->   allOf: if/then/else added in v8, as pointed out by Krzysztof:
->   - Dropped the explicit "required: - #interrupt-cells" in the then
->     branch; the common interrupt-controller.yaml meta-schema already
->     requires #interrupt-cells whenever interrupt-controller is
->     present, so restating it here was redundant.
->   - Dropped the oneOf of interrupts/interrupts-extended in the then
->     branch in favour of a plain "required: - interrupts"; dtschema's
->     interrupts fixup already treats a required interrupts as satisfied
->     by interrupts-extended too (verified this still passes dtbs_check
->     on all 7 in-tree qcom,pm8008 users, which all use
->     interrupts-extended), so the explicit oneOf wasn't needed.
->   - Reworded the commit message to explain the rationale for the
->     if/then/else (interrupts and interrupt-controller only make sense
->     together on this PMIC) instead of restating the diff.
-> - Link to v8: https://patch.msgid.link/20261215-pm8010_i2c_support-v8-0-bcc15d4e5c75@oss.qualcomm.com
-> 
-> Changes in v8:
-> - dt-bindings: Make interrupts optional (patch 6): also disallow
->   "#interrupt-cells" in the else branch of the new allOf: if/then/else,
->   alongside interrupts, as pointed out by Sashiko. Without this, a node
->   that omits interrupt-controller could still declare #interrupt-cells
->   and incorrectly pass dtbs_check.
-> - Link to v7: https://patch.msgid.link/20261215-pm8010_i2c_support-v7-0-928aeadb71e7@oss.qualcomm.com
-> 
-> Changes in v7:
-> - Jishnu is no longer continuing this series; I've taken over as the
->   submitter.
-> - Dropped the "mfd: qcom-pm8008: Drop GPIO support" patch (v6 patch 5):
->   it was already merged independently as commit 4a1d9b4fa4d9 ("mfd:
->   qcom-pm8008: Drop GPIO support"), so the series shrinks from 8 patches
->   to 7.
-> - dt-bindings: Add mode constants for PM8010 regulators (now patch 3):
->   documented the meaning of the regulator-allowed-modes/regulator-initial-
->   mode enum values (0/1) and moved the new allOf: block to after
->   required:, as suggested by Krzysztof. Reworded the new header's comment
->   to clarify the constants apply only to the I2C-connected PM8010
->   (qcom,pm8010-i2c), as suggested by Sashiko.
-> - regulator: Add mode voting support for PM8010 (now patch 4): corrected
->   the commit message, which incorrectly referred to a "status register" -
->   the driver only uses the mode control register (LDO_MODE_CTL1_REG), as
->   pointed out by Sashiko.
-> - dt-bindings: Make interrupts optional (now patch 6): replaced the
->   dependencies: construct with an allOf: if/then/else, since dtschema's
->   implicit interrupts/interrupts-extended equivalence doesn't apply inside
->   dependencies:. Without this fix, dtbs_check would regress on every
->   in-tree qcom,pm8008 user, all of which use interrupts-extended, as
->   flagged by Sashiko. Dropped Rob's Acked-by from v6 since this changes
->   the schema's technical approach; would appreciate a re-review of this
->   patch.
-> - mfd: Tolerate missing interrupt (now patch 7): updated the commit
->   message to mention that pm8008_no_irq_cells/pm8010_no_irq_cells also
->   skip the qpnp-temp-alarm cell when there is no parent IRQ, as pointed
->   out by Sashiko.
-> - Link to v6: https://patch.msgid.link/20261204-pm8010_i2c_support-v6-0-55c4146e1bd4@oss.qualcomm.com
-> 
-> Changes in v6:
-> - Rebased series to for-mfd-next tip, fixing merge conflicts from style changes
->   in of_device_id array in drivers/mfd/qcom-pm8008.c.
-> - Made a binding patch to add mode macros for PM8010 regulators and documented
->   them, as suggested by Mark.
-> - Updated mode voting support driver patch to use new PM8010 mode macros in
->   pm8010_regulator_of_map_mode().
-> - Link to v5: https://patch.msgid.link/20261116-pm8010_i2c_support-v5-0-5626ba17c0fb@oss.qualcomm.com
-> 
-> Changes in v5:
-> - Corrected value of HPM threshold load currents for L1/L2 of PM8010.
-> - Link to v4: https://patch.msgid.link/20261111-pm8010_i2c_support-v4-0-4549cab1c8e4@oss.qualcomm.com
-> 
-> Changes in v4:
-> - Made following changes to address Konrad's comment to implement mode voting
->   through load currents set by consumers:
->   - Specified threshold current values for HPM for LDOs supporting mode setting.
->   - Implemented .get_optimum_mode callback in PM8010 regulator ops.
->   - Assigned PM8010 regulator ops only for LDOs supporting mode setting
->     (L1 and L2 of PM8010 right now).
-> - Removed ops member from struct pm8008_match_data and in probe, checked
->   hpm_min_load_uA in place of removed ops to identify LDOs supporting mode
->   voting.
-> - Link to v3: https://patch.msgid.link/20261030-pm8010_i2c_support-v3-0-995ed1ec7a72@oss.qualcomm.com
-> 
-> Changes in v3:
-> - Updated commit message of mode support patch and added regulator ops in match
->   data as suggested by Guru.
-> - Updated pm8010_regulator_get_mode() to read LDO_MODE_CTL1_REG instead of
->   LDO_STATUS1_REG as suggested by Sashiko.
-> - Added NULL check for of_device_get_match_data() as suggested by Sashiko and
->   updated TYPE_PM8008 from 0 to 1 to avoid confusion with this function
->   returning 0.
-> - Link to v2: https://patch.msgid.link/20261014-pm8010_i2c_support-v2-0-b395d2b3f668@oss.qualcomm.com
-> 
-> Changes in v2:
-> - Simplified of_device_is_compatible() call in mode support patch as
->   suggested by sashiko.
-> - Added a change to drop GPIO support in MFD driver as suggested by Konrad.
-> - Replaced match_data parsing in probe in PM8010 MFD support patch with enum
->   identifier and switch() statement as suggested by Lee.
-> - Moved interrupt configuration from probe into separate function in missing
->   interrupt support patch as suggested by Lee.
-> - Added MFD cells for no-IRQ variants of PM8008/PM8010 and updated probe to
->   use them in missing interrupt support patch as suggested by sashiko.
-> - Collected Rob's Acked-by tags on binding changes and Oleg's Tested-by tags
->   on regulator driver changes (not on MFD changes since some significant
->   changes are made in them now).
-> - Link to v1: https://patch.msgid.link/20260918-pm8010_i2c_support-v1-0-de33d78fad9d@oss.qualcomm.com
-> 
-> To: Lee Jones <lee@kernel.org>
-> To: Rob Herring <robh@kernel.org>
-> To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-> To: Conor Dooley <conor+dt@kernel.org>
-> To: Guru Das Srinagesh <linux@gurudas.dev>
-> To: Liam Girdwood <lgirdwood@gmail.com>
-> To: Mark Brown <broonie@kernel.org>
-> Cc: linux-arm-msm@vger.kernel.org
-> Cc: mfd@lists.linux.dev
-> Cc: devicetree@vger.kernel.org
-> Cc: linux-kernel@vger.kernel.org
-> 
-> ---
-> Dhruvin Rajpura (1):
->       regulator: pm8008: Add mode voting support for PM8010
-> 
-> Jishnu Prakash (1):
->       dt-bindings: mfd: pm8008: Add mode constants for PM8010 regulators
-> 
-> Kamal Wadhwa (1):
->       dt-bindings: mfd: pm8008: Make vdd-l1-l2-supply conditional on LDO1/LDO2 use
-> 
-> Konrad Dybcio (5):
->       dt-bindings: mfd: pm8008: Add qcom,pm8010-i2c compatible
->       regulator: pm8008: Add PM8010 support
->       mfd: qcom-pm8008: Add PM8010 support
->       dt-bindings: mfd: pm8008: Make interrupts optional
->       mfd: qcom-pm8008: Tolerate missing interrupt
-> 
->  .../devicetree/bindings/mfd/qcom,pm8008.yaml       |  73 +++++++-
->  drivers/mfd/qcom-pm8008.c                          | 156 +++++++++++++---
->  drivers/regulator/qcom-pm8008-regulator.c          | 206 ++++++++++++++++++---
->  .../dt-bindings/regulator/qcom,pm8008-regulator.h  |  22 +++
->  4 files changed, 402 insertions(+), 55 deletions(-)
-> ---
-> base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
+vce_v1_0_load_fw() copies the microcode payload with
 
-Why are you using a 2 week old linux-next especially as that one has 
-broken DT schemas. You noticed that when running the checks, right?
+	ucode_size = hdr->ucode_size_bytes - sizeof(struct vce_v1_0_fw_signature *);
 
-Rob
+which subtracts the size of a pointer instead of the size of the
+signature object. On 64-bit that makes the copy 324 bytes longer than
+the microcode payload, so it reads past the end of the firmware buffer.
+
+Subtract sizeof(*sign), decode the little-endian length, and reject
+lengths shorter than the signature before subtracting.
+
+Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+Fixes: 3e5a1d5bb2ff ("drm/amdgpu/vce1: Fix VCE 1 firmware size and offsets")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+---
+Testing:
+Validated on Linux 7.4.0-rc7 at commit
+9e74372f2d5d53703018ea93805f0f3315399193 in a QEMU TCG x86_64 guest
+(-machine q35, 512 MiB, one vCPU, no disk or network device) with
+CONFIG_DRM_AMDGPU=y and CONFIG_DRM_AMDGPU_SI=y.
+
+The guest has no AMD GPU, and the VCE1 path is normally reached during
+amdgpu probe on Southern Islands hardware. A restricted test-only harness
+therefore fabricates the minimum amdgpu_device/vce state, resolves the
+unmodified static vce_v1_0_load_fw() through a temporary kprobe on its
+symbol, and calls it directly. It does not exercise a real PCI probe or
+a VCE engine; this is a software-harness test of the firmware-size
+arithmetic in the target function, not a test on AMD hardware.
+
+The synthetic firmware is a 12288-byte vmalloc buffer placed so that its
+end is at a page boundary. It has a 4096-byte header area, a
+ucode_size_bytes value of 8192, and a 332-byte signature at offset 4096.
+CHIP_TAHITI is selected and the signature table contains one matching
+entry.
+
+Before the patch, ucode_size is 8192 - 8 = 8184, while the source
+&sign[1] starts at offset 4428. The copy therefore reaches the unmapped
+guard page at offset 12288 and causes a native page fault Oops in
+memcpy_toio (RIP: memcpy_toio+0x35/0x50) called from
+vce_v1_0_load_fw+0x10f/0x150. The fault address equals the end of the
+vmalloc buffer, the source pointer RSI equals that address, and RDX is
+0x1ff8 (8184). In five fresh boots this happened 5/5 times.
+
+With this patch applied, the same frozen initramfs, firmware buffer and
+call path return 0 and set keyselect to the signature value in ten fresh
+boots, with no page fault, Oops or panic (0/10). Summary: before 5/5
+page faults; after 0/10.
+
+On this x86_64 configuration memcpy_toio() uses string instructions, so
+KASAN does not instrument this source read. The observed symptom is the
+native guard-page page fault, not a KASAN report. The buffer is aligned
+at a page boundary to make the overread observable; a firmware buffer
+not placed there can read into adjacent memory without faulting.
+
+ drivers/gpu/drm/amd/amdgpu/vce_v1_0.c | 7 +++++--
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c b/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c
+--- a/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c
+@@ -201,7 +201,10 @@
+ 
+ 	hdr = (const struct common_firmware_header *)adev->vce.fw->data;
+ 	ucode_offset = le32_to_cpu(hdr->ucode_array_offset_bytes);
+-	ucode_size = hdr->ucode_size_bytes - sizeof(struct vce_v1_0_fw_signature *);
++	ucode_size = le32_to_cpu(hdr->ucode_size_bytes);
++	if (ucode_size < sizeof(*sign))
++		return -EINVAL;
++	ucode_size -= sizeof(*sign);
+ 	cpu_addr = adev->vce.cpu_addr;
+ 
+ 	sign = (void *)adev->vce.fw->data + ucode_offset;
+
+base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+-- 
+2.51.0
+
+
+===== vce1_fw_probe.c =====
+
+#include <linux/err.h>
+#include <linux/firmware.h>
+#include <linux/io.h>
+#include <linux/kernel.h>
+#include <linux/kprobes.h>
+#include <linux/module.h>
+#include <linux/slab.h>
+#include <linux/string.h>
+#include <linux/vmalloc.h>
+
+#include "amdgpu.h"
+#include "amdgpu_vce.h"
+
+#define VCE1_TEST_PAGE_SIZE 4096U
+#define VCE1_TEST_FW_LEN (3U * VCE1_TEST_PAGE_SIZE)
+#define VCE1_TEST_UCODE_OFFSET VCE1_TEST_PAGE_SIZE
+#define VCE1_TEST_UCODE_BYTES (2U * VCE1_TEST_PAGE_SIZE)
+#define VCE1_TEST_SIGNATURE_SIZE 332U
+#define VCE1_TEST_SIGN_LENGTH 256U
+#define VCE1_TEST_BO_SIZE (1024U * 1024U)
+
+struct vce1_test_fw_signature {
+	int32_t offset;
+	uint32_t length;
+	int32_t number;
+	struct {
+		uint32_t chip_id;
+		uint32_t keyselect;
+		uint32_t nonce[4];
+		uint32_t sigval[4];
+	} val[8];
+};
+
+_Static_assert(sizeof(struct vce1_test_fw_signature) ==
+	       VCE1_TEST_SIGNATURE_SIZE,
+	       "unexpected VCE1 firmware signature size");
+
+static struct amdgpu_device *test_adev;
+static struct firmware *test_fw;
+static struct amdgpu_bo *test_bo;
+static void *test_vcpu;
+
+static int __init vce1_fw_probe_init(void)
+{
+	struct kprobe kp = {
+		.symbol_name = "vce_v1_0_load_fw",
+	};
+	struct common_firmware_header *hdr;
+	struct vce1_test_fw_signature *sign;
+	struct device *dev;
+	u8 *fw_data;
+	typedef int (*load_fw_fn)(struct amdgpu_device *adev);
+	load_fw_fn load_fw;
+	int ret;
+
+	test_adev = kzalloc(sizeof(*test_adev), GFP_KERNEL);
+	test_fw = kzalloc(sizeof(*test_fw), GFP_KERNEL);
+	test_bo = kzalloc(sizeof(*test_bo), GFP_KERNEL);
+	test_vcpu = kzalloc(VCE1_TEST_BO_SIZE, GFP_KERNEL);
+	if (!test_adev || !test_fw || !test_bo || !test_vcpu)
+		return -ENOMEM;
+
+	test_fw->size = VCE1_TEST_FW_LEN;
+	fw_data = vmalloc(VCE1_TEST_FW_LEN);
+	if (!fw_data)
+		return -ENOMEM;
+	test_fw->data = fw_data;
+	memset(fw_data, 0, VCE1_TEST_FW_LEN);
+
+	hdr = (struct common_firmware_header *)test_fw->data;
+	hdr->size_bytes = VCE1_TEST_FW_LEN;
+	hdr->header_size_bytes = sizeof(*hdr);
+	hdr->ucode_size_bytes = VCE1_TEST_UCODE_BYTES;
+	hdr->ucode_array_offset_bytes = VCE1_TEST_UCODE_OFFSET;
+
+	sign = (struct vce1_test_fw_signature *)
+		(test_fw->data + VCE1_TEST_UCODE_OFFSET);
+	sign->offset = 0;
+	sign->length = VCE1_TEST_SIGN_LENGTH;
+	sign->number = 1;
+	sign->val[0].chip_id = 0x01000014; /* CHIP_TAHITI */
+	sign->val[0].keyselect = 0x5a5a1234;
+	sign->val[0].nonce[0] = 0x11111111;
+	sign->val[0].nonce[1] = 0x22222222;
+	sign->val[0].nonce[2] = 0x33333333;
+	sign->val[0].nonce[3] = 0x44444444;
+	sign->val[0].sigval[0] = 0x55555555;
+	sign->val[0].sigval[1] = 0x66666666;
+	sign->val[0].sigval[2] = 0x77777777;
+	sign->val[0].sigval[3] = 0x88888888;
+
+	dev = root_device_register("vce1-fw-probe");
+	if (IS_ERR(dev))
+		return PTR_ERR(dev);
+
+	test_adev->dev = dev;
+	test_adev->asic_type = CHIP_TAHITI;
+	test_adev->vce.fw = test_fw;
+	test_adev->vce.cpu_addr = test_vcpu;
+	test_adev->vce.vcpu_bo = test_bo;
+	test_bo->tbo.base.size = VCE1_TEST_BO_SIZE;
+
+	ret = register_kprobe(&kp);
+	if (ret) {
+		pr_err("VCE_FW_PROBE_KPROBE_FAIL rc=%d\n", ret);
+		return ret;
+	}
+	load_fw = (load_fw_fn)kp.addr;
+	unregister_kprobe(&kp);
+
+	pr_err("VCE_FW_PROBE_BEGIN fw_len=%u ucode_offset=%u ucode_bytes=%u signature_size=%u\n",
+	       VCE1_TEST_FW_LEN, VCE1_TEST_UCODE_OFFSET,
+	       VCE1_TEST_UCODE_BYTES, (unsigned)VCE1_TEST_SIGNATURE_SIZE);
+	pr_err("VCE_FW_PROBE_INPUT buggy_len=%u fixed_len=%u vmalloc_start=%px vmalloc_end=%px\n",
+	       VCE1_TEST_UCODE_BYTES - 8U,
+	       VCE1_TEST_UCODE_BYTES - VCE1_TEST_SIGNATURE_SIZE,
+	       fw_data, fw_data + VCE1_TEST_FW_LEN);
+
+	ret = load_fw(test_adev);
+	pr_err("VCE_FW_PROBE_RET rc=%d keyselect=0x%x\n",
+	       ret, test_adev->vce.keyselect);
+	return 0;
+}
+
+static void __exit vce1_fw_probe_exit(void)
+{
+	if (test_vcpu)
+		kfree(test_vcpu);
+	if (test_bo)
+		kfree(test_bo);
+	if (test_fw) {
+		vfree((void *)test_fw->data);
+		kfree(test_fw);
+	}
+	if (test_adev) {
+		if (test_adev->dev)
+			root_device_unregister(test_adev->dev);
+		kfree(test_adev);
+	}
+}
+
+module_init(vce1_fw_probe_init);
+module_exit(vce1_fw_probe_exit);
+MODULE_LICENSE("GPL");
+MODULE_DESCRIPTION("Restricted VCE1 firmware load probe");
+
+===== init.c =====
+
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <stdarg.h>
+#include <stdio.h>
+#include <string.h>
+#include <sys/mount.h>
+#include <sys/reboot.h>
+#include <sys/stat.h>
+#include <sys/syscall.h>
+#include <sys/types.h>
+#include <unistd.h>
+
+#ifndef SYS_finit_module
+#define SYS_finit_module 313
+#endif
+
+static void say(const char *format, ...)
+{
+	char buffer[4096];
+	va_list args;
+	int length;
+
+	va_start(args, format);
+	length = vsnprintf(buffer, sizeof(buffer), format, args);
+	va_end(args);
+	if (length <= 0)
+		return;
+	if ((size_t)length >= sizeof(buffer))
+		length = (int)sizeof(buffer) - 1;
+	(void)write(STDOUT_FILENO, buffer, (size_t)length);
+}
+
+static void power_off(void)
+{
+	fflush(stdout);
+	sync();
+	(void)reboot(RB_POWER_OFF);
+	for (;;)
+		pause();
+}
+
+int main(void)
+{
+	int fd;
+	int rc;
+	int saved;
+
+	say("VCE1_RUNNER_BEGIN\n");
+	fd = open("/vce1_fw_probe.ko", O_RDONLY | O_CLOEXEC);
+	if (fd < 0) {
+		say("VCE1_RUNNER_OPEN_FAILED errno=%d\n", errno);
+		power_off();
+	}
+	errno = 0;
+	rc = (int)syscall(SYS_finit_module, fd, "", 0);
+	saved = errno;
+	close(fd);
+	say("VCE1_RUNNER_MODULE_LOAD rc=%d errno=%d\n", rc,
+	    rc < 0 ? saved : 0);
+	sleep(1);
+	say("VCE1_RUNNER_END\n");
+	power_off();
+	return 0;
+}
