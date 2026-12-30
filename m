@@ -1,82 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798668029;
-	b=2YSAHFJgRmWilFvT5mDgjJuLETlMRp3pOy5xf3oNENzzEIhIUd7edM4Nt+haaPQlIm1I
-	 //k0ANlJm904ZfPAyNZaSYfnMNRTYsF7DUMeoYleaAhhUAoKJaYTkyRORfzD59ZNmhxcd
-	 tvC+Mgo+ELj9CWMsBxiTlSGhobKqvJ4DHxuD/ZrFfC2KXIg2JvUE3CvI6jcuCLLbDGU9R
-	 IQE8JBENqfUGZyRsQ1Cs+4QCCTAJLbbocR9gAynZ3+XXV6SU6OE/9dZxUhyaQT2M98RTs
-	 pHLsq76NQSnWZ2jMI1V/8kmXBKNh/TuowGJIENscvXNUxPe4zKBhfJ/tVjh6SbYHelA==
+	t=1798668031;
+	b=TaYhmLGvp1kPsvLn+mO+UL7OHuEa2Ggs0MJ4V3IBoxlLq5ecu15D62NKGVuPYYsBB0XY
+	 a5eislMrO7XOY+IydSBgbo0Dhiv523Ju/CojpWGfQF+AJA3pdH9eEYmX+vAZlRs5AptyO
+	 RwbTqdU91Qr44xHY1ol4ziHkPN43SnguMoJkc4y/HJR4rLem8VNdYx8qGqrJd4Pl1ZTtb
+	 zAy10JLi6uujpMKrf0ZvPa6/L7iS66zhetxLRYiTzNMUZbVWzrwFfMJqwWivOzy72vo0R
+	 SqZNOWfF5B30dabPs/Z2kEM60NZVSj6lt+9X74Pwjbq1UPqbi+8i2T7lI8b2SoUTsDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798668029;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798668031;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=nmqG0xwI961SD76QOOuU6PY7rTewfpWo55emmboMl2A=;
-	b=WKOd1giTEcK6iZ6c/MhAY8U9PcP/TgOPEcB+d2NHnAhGlyW4DJEQpAhkLU7IU7xsbfQW
-	 TN3Al0RC34D0xbv80z84ZQTNF2AIkO8o2Qzo5mSgAnVtIQOlyc9pgPCSwO5YkEWy7MYFh
-	 YU+WdkVDpbemh67jtFTTXeoMgWTsl/9nTp2Icm2J+OE3OhJ/KLMscti0ew81Ju4eB/IGD
-	 vBQcyR0EtRfdoe27iP4JzGD7CJ6Fq1JesWJ1rYNi20hIGwXGrfAd9aW0Cuqm5zSCT6tQO
-	 usnTAZ7on0Xw2POjJT5vVEE6m/RFbd77E53uHT6VnClEXV2B+7mcFm7JEyr73TeS/yg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=esvCbI/gyMxqcBGXY6mxldVF6sfyyjdIbWRn6NF1P1E=;
+	b=vcLzAHbt2gWuT04euZgFqmeU2zM7m/ZvxbOJRggW5bBrG5OUR+dUtQtBwvX2HLcXAjOD
+	 zKdLgXoJquM5Oin4361Wl2DShWlzFySpoXT2yqjq7YRGtKrVzmu67qGxWSyhq5pA3yp6S
+	 MGCT3ogPIvtgUQl7JJG48G1uSrwPoIrRUpMJuV3gYAibu+1rxyZaqfene6hvR/YKGkmD2
+	 C6HdXMdGK0p/IvKE6rzPSY5xZyuGhr2ZnN/26o91rJEG9RGm7YFAE3iwypTvEwGNEAzam
+	 Meb20wflBvPb5DJNb5p7NzqK+fveXcjYkV8zY/f+9RpdMuYHhMwoXtonplJqGNL2K5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aIYUFF3Y;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UOR2Ycum;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCB3B606A683
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 22:00:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCB3B606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99D45606A684
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 22:00:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99D45606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aIYUFF3Y
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso65670435e9.3
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 14:00:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UOR2Ycum
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bdd1aca78bso49642705e9.3
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 14:00:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798668027; x=1799272827; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nmqG0xwI961SD76QOOuU6PY7rTewfpWo55emmboMl2A=;
-        b=aIYUFF3YwnpfxHX4UzkVmDF3GPG99sH0U11ZnwD/Pe672Sqk+kDEJ24mP/EKVbRAB/
-         ONDZF1sDwpyQYafm8y9TxvfDTgSOB5CwbjV1HhpRZfLu5HcMN+s6vHuaEnerf4gkwWjE
-         uRhuaO07zgqfhsppnd64AtTuEgbSqYdopOIFjRCbPFWzr9SlL4f5PInpr8LSIfjxsFpP
-         K885w4mfyzacmz3e/ZOpqBKouc7NMjOsNMJx8nZfQNRLm4xe+mcmvPsipamg8f28VZVJ
-         yWmzZz7dFIUueAd1blRZDOiwyX248hJ91isTbJZjPldjfIzPwKKvtGIrVWpKu95mw+QQ
-         DaZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798668027; x=1799272827;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798668029; x=1799272829; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nmqG0xwI961SD76QOOuU6PY7rTewfpWo55emmboMl2A=;
-        b=a5U34mJBHnQpF47KLM9x8OAKvriPMHDMjfbaX+6MjXQppmIKNKT3SOSlHh+UXm5Wbk
-         ivdaO34xOK99XORmg0HXQ+kNyClgj5b5vOIXJb3uEgHrkFWtr0goUmYlMdLRAn9xgzgX
-         E3vfOuip497tOX6qTp73qlOY7qVXKRvo9kOv14PGdmerbpl1+g/WsOk/PdEadqPV57P1
-         lq0yDv2hmQQmkIBit+lyoFmV468eyzEXQVmOwwxwa8lmc6YT5Av7YrwzPxZEXziUztms
-         1tDDFOQY8Mxfa2m87l58s3+Lc3E1CET1uLVnaJfKSKYrSdfpFfWwnhwUuHic+sIfgTbR
-         u/Ww==
-X-Forwarded-Encrypted: i=1; AL+hErHgE96A3QG2fRwRx4ISDjer4B4E1++yrdtP+8urzyYa0S75aIixeJpjqG5AVZ3pxrC9ad+eU97KGZYZ0Yc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uExL1dhWZZ8t+smYy7g8lZKFKDFV7yjBEJ3SEx3SJfbMofIUPKt
-	OEUlDTdM0MwDiarhIeAeu6SQM2YNgHYGlslz8BRFsxwaPhwQ48qk6/rH
-X-Gm-Gg: AZFdTZc4i7uNZmJ4M7r/pZG6+oqi8pcEHFqToLfJ30FXBgqaDTNFqSnd7xjB6TAixRN
-	UfR/3Ior5yEBMZ2/4boJwHncG3ixB05rVz4ZtLEQ632YYfzBA6FY+o444isZbj9tcHBrkVMldrP
-	lL+licsx9XT4cC5Q3NX19Rb/ncuGQA5zGug1wcGiTYEFek1MsXe6aDMkupGGx0L+afKFQgEHGwn
-	A3vAu+DqsVuK+XLe2zSofBKhU4v4G1DRHRAEDJzUrX8Uqt+cFnurDw5SHF/sy25jByWCfqIcYGm
-	i1aGn8/Fl/OcbierBMSzb6snMmgi/YsuAwQSgbudTruJKNiD2bOFE4nzmTg+ADMU7rjnK34Wr3J
-	49D3PhLxTrwefLD5p5doZ2wK7kL673CjR9n2/0lsT6baO5/g7Y4F3ZI814CVYak0HO6B93Egx7k
-	sMhFNoTCG5lRh0/MBqWh50ySmn+IeyF9V9f5LA0ny2QW4vqYVrxbGR7U6nRncCfl5w9c2L+VN8P
-	+HdbDbvEnEhPGZ/mBkkvxQ0XJt7Wrdmnpx42Xc8I/JqXVG1UnosjU8o2s89k1b6zTtaT2VePjc0
-	UlA6jix0KP0P5JeGzC58yEwxILr8aUaIsGvtt4bQj2E+rs/diR74hZxi
-X-Received: by 2002:a05:600c:3e85:b0:4bb:6f77:1e35 with SMTP id 5b1f17b1804b1-4bdcf8d67e4mr437167755e9.21.1798668026957;
-        Wed, 30 Dec 2026 14:00:26 -0800 (PST)
+        bh=esvCbI/gyMxqcBGXY6mxldVF6sfyyjdIbWRn6NF1P1E=;
+        b=UOR2YcumaEKAOZyti5veV2GM9ek5PYwth/sepcAtbY0M3RZ/zC/mlrS1J7JiXKmLvC
+         SAPIOXkQC/Mv56TSAkL+G8lyEXGuIhxkOtNAuZI2ZfVAQq3j1p7Zs4W7ASOLd44E4nEd
+         0WlikNU7MiALMBdoneFMy8DmmB603xb16Ur2Z28lrWwyrivQ1z/5n80eSj9U8WDskxX7
+         sl7WHoHrWaxYciWxxfM05Q7DJnvc+wtKaweB8F5ltGu/9Go+F7ulh3ZTmIQGBIEzkkhq
+         BM74imWjrqtEDMVLJae5YR9ymV3OP3oU8vyNwZgOj8fqirMgYoQxn6mMtdlGObko78pH
+         ZxIQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798668029; x=1799272829;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=esvCbI/gyMxqcBGXY6mxldVF6sfyyjdIbWRn6NF1P1E=;
+        b=GuA1eBZsDlUpECevXBQJaqfM+9CfxipjmHVIwxW6lSVzvULO4yRjAg4M6s4+QW5zPM
+         b3c1cN/uLanw8VfihnyQwrR1sb55iWmJkBGq7Ia7LF0lt4YIqIFXsr/DDhE+/zxVfAW/
+         5lnAKGR/Cl6fZu2KemTOiXfUiUWjtoevTP65HHAPvlKc0zNFMMsH9CGs8y/0wt2IbMCL
+         BTbpXdxx8GLoSX8vbAPS0EO7fJl+46/H/KWAY3VXm6yP2Lj9lKDd6Ul/InvsltYO1taM
+         uyFh4EbHaahahZ8gPWxYx//Phz+7NVjxrfHnf7H/dQUJMnxzU1XLstuktNWEPYbr6nw5
+         Flng==
+X-Forwarded-Encrypted: i=1; AL+hErFqKRoWK+MyuzG3q/oukvBOT+OJjdaVBxQDQGmw4VenYWlC9UptsEwG4+754OyKGfbIAWJOVX07UMQh83U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0Q0ckDDAznEmQAYZFWIRzEkD+z1LNkQ3gN39O0sTTYqCv94o2
+	SCY0DV/4NsexEG6hyAysnat35r1Bi/fa3cCVXy1w8pw0THKCCpWh71Jd
+X-Gm-Gg: AZFdTZdSTd59NDwi0LhqoKVV9jCHIfRMK0t2r6MQschNJqiR6azt0s0siBNTgOUPnCa
+	s7Fhwcd4oYKz7KpgM7ef3NJB6MZdAvYSyXCYPPIhFn5VXf7mK6nPX7z2iIgAz/9rLTK+ZRqIdbJ
+	PeqEAMeeEpsmnS97e4OgVsFfO6tsvQLgfHvcTqCpp+q7qaZtRoZBbpIrR1Td2Qq0L1yheSeO85T
+	GixlzzkSJvnjBkof/E06CuzP6piFrsml0O02+zeFtAcCvNIW8F+dgHDRbz3o9HVClBHWqIFQSIt
+	o2N176sVbA4iMwlhj62uvlzzx2zxYaWMydZd1k1qfKF5oZ/UF5f3AbxQXBwZC0ekdrAeJPFdn1M
+	pPvywk12EiFk+yWq2zJmBsaMxrfMHvCkfZnAgUZHdDWSRrLaebhxf0wL8jF2JtglQe6zAeOo3kR
+	8oLZIbQ7yAiBMNjGXAG5updOEiAx/rTWQyn0J2N9lMxlL4GAoHNRtETWixUI1zPb3DjybOdPWUz
+	bnGYPBx+i7YnHOUAVFT/X4yuC2OXfxVi8cxRHddJWO26Z620DJg2o1K1+NdxR3u7OBsMY0d67GO
+	eYaYfy72wSj0ywOWY7C3JZcgk9CypJyOEWVodE9iPhNLogjKz8vLxvZS+KkYaELLgtM4nBSb4HT
+	BLQ==
+X-Received: by 2002:a05:600c:34c3:b0:4bd:813f:5585 with SMTP id 5b1f17b1804b1-4bdcf8ba15amr429876945e9.6.1798668028697;
+        Wed, 30 Dec 2026 14:00:28 -0800 (PST)
 Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm73525805f8f.9.2026.12.30.14.00.25
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm73525805f8f.9.2026.12.30.14.00.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 14:00:26 -0800 (PST)
+        Wed, 30 Dec 2026 14:00:28 -0800 (PST)
 From: Mehmet Fide <mehmet.fide@gmail.com>
 To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
 Cc: Brooke Basile <brookebasile@gmail.com>,
@@ -85,10 +87,12 @@ Cc: Brooke Basile <brookebasile@gmail.com>,
 	linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	mehmet.fide@screeningeagle.com
-Subject: [PATCH ath-next 0/3] wifi: ath9k: hif_usb: TX stops or pauses after a channel change
-Date: Wed, 30 Dec 2026 23:00:21 +0100
-Message-ID: <20261230220024.3867650-1-mehmet.fide@gmail.com>
+Subject: [PATCH ath-next 1/3] wifi: ath9k: hif_usb: clear HIF_USB_TX_FLUSH when the TX URBs are allocated
+Date: Wed, 30 Dec 2026 23:00:22 +0100
+Message-ID: <20261230220024.3867650-2-mehmet.fide@gmail.com>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261230220024.3867650-1-mehmet.fide@gmail.com>
+References: <20261230220024.3867650-1-mehmet.fide@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,27 +106,37 @@ Content-Transfer-Encoding: 8bit
 
 From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-An ath9k_htc access point under traffic stops sending data for good
-after a few channel switches, because hif_usb_stop() frees the TX
-buffers of the URBs it cancels. 2/3 fixes that and needs 1/3. 3/3
-removes a pause of two to three seconds that follows some of the
-channel switches.
+ath9k_hif_usb_dealloc_tx_urbs() sets HIF_USB_TX_FLUSH and nothing clears
+it. After a suspend the URBs are allocated again with the flag still
+set, so the completion handlers keep treating every cancelled URB as
+one that is being freed.
 
-1/3 and 2/3 apply to 7.2.y and later; older stable trees need a
-backport of 2/3.
+Clear the flag when the TX URBs are allocated.
 
-Mehmet Fide (3):
-  wifi: ath9k: hif_usb: clear HIF_USB_TX_FLUSH when the TX URBs are
-    allocated
-  wifi: ath9k: hif_usb: keep the TX buffers of cancelled URBs
-  wifi: ath9k: hif_usb: do not leave the device with half a TX frame
+Fixes: ff8f59b5bbdf ("ath9k_htc: Handle pending URBs properly")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+---
 
- drivers/net/wireless/ath/ath9k/hif_usb.c | 60 ++++++++++++++++++++----
- drivers/net/wireless/ath/ath9k/hif_usb.h |  3 ++
- 2 files changed, 54 insertions(+), 9 deletions(-)
+Notes:
+    2/3 depends on it: with the flag still set the completion handler
+    leaves a cancelled buffer on the pending list.
 
+ drivers/net/wireless/ath/ath9k/hif_usb.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-base-commit: 6c17058df51333bde765894cdb421862187d8c9d
+diff --git a/drivers/net/wireless/ath/ath9k/hif_usb.c b/drivers/net/wireless/ath/ath9k/hif_usb.c
+index 8df49611f166..9e73efcfc24d 100644
+--- a/drivers/net/wireless/ath/ath9k/hif_usb.c
++++ b/drivers/net/wireless/ath/ath9k/hif_usb.c
+@@ -850,6 +850,7 @@ static int ath9k_hif_usb_alloc_tx_urbs(struct hif_device_usb *hif_dev)
+ 	spin_lock_init(&hif_dev->tx.tx_lock);
+ 	__skb_queue_head_init(&hif_dev->tx.tx_skb_queue);
+ 	init_usb_anchor(&hif_dev->mgmt_submitted);
++	hif_dev->tx.flags &= ~HIF_USB_TX_FLUSH;
+ 
+ 	for (i = 0; i < MAX_TX_URB_NUM; i++) {
+ 		tx_buf = kzalloc_flex(*tx_buf, buf, MAX_TX_BUF_SIZE);
 -- 
 2.56.0
 
