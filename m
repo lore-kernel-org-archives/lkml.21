@@ -1,72 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798632402;
-	b=K6YlfklK7W/DV6uZtmRqvfzchYnJdYan4vwdR2e4yECh043vw3YXhXin7xvsD8kWh/7/
-	 T/6w5Z0ttXbFRkK7M5CEItRDMOoSXNFK4bz+bXSfJKPNshIODF68sosxFcQokbuE0iBEe
-	 SGgTzXmt1G873B/CT2X+/XtejRCt477CllK9YU83Sulhi+oQus+ohwOID/3+qnq14oleC
-	 ltOIgRIIApon4AmuYMnV+2W8pxibGum2yQLojyf0Ksvai3m1GYjQsp9pndYub3IOPx5hD
-	 vG8ACugo8eXSyaR2vADIeN+51zQDmakttcYflEtxu1K02aLFYxd3ip3Gt16kXP0F5Yg==
+	t=1798632449;
+	b=L60i0UjKEnJDFP1KgvOBnzSOeT/X4ymDGDP6ODxg+Y0KBDvS0JQbEn9LUP/JmZVb68UT
+	 MangDLgOCUnmqv5jxRWIJcw187CmXgNMRZoAaEATbL24Dy94hMAxeWK92qsTY3g5kpW5V
+	 sf65ZES+Wlb+prL/md3oh/k2tMAbrTpRAFzikaW1zUrM9AKxa/w9YEGXFxb3PCE/21URA
+	 /prufO9IH1Il6vE1spaa7l8qv6SQ+gp9jFJFk/oROEwqSbYxC3hLxL6Vf0D05t+U197ce
+	 84YNkpNU4OdQigmFwynJ9jugjDTpbnLC/b8oZDvwZaNKqL+NxnW6ZshK3x+VCrlT55A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798632402;
-	h=DMARC-Filter:Received:DKIM-Signature:Content-Type:Date:Message-Id:Cc:
-	 Subject:From:To:Mime-Version:Content-Transfer-Encoding:X-Mailer:
-	 References:In-Reply-To:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=izYoWdJwefE90PTtvekB0jvIFf24sP9VyHWBzjRnYRM=;
-	b=tPzhoyzp88HpP2Z9+EpkXhcOWGG4l7+vVzURNExLxE5cwFhbgb9/NK/cjE/e3Nw4Aium
-	 Zvua3znM4ob5fmIkzsBk4lY/uSGjMICck3brapZ4NfcGxW1Qk1ClwwVG/Xl4LUT2rqjor
-	 Mf1+If7VVMRFvT8oR8BL9j8xJE8TCtyja7oJDcWUCZx5/t6I88Ama1SZ87udI1gO5C58P
-	 AUw4wKBboLdHOtxioha/LqJF26aojbzOoKnE95dz0RvTk3jSyHAHgqJSc0xT9Qfp1OHDf
-	 uwJpaHR8oerJob3rEkfcw3AIFitp4GCjMNAO7yD6I1QtfRQy5HdLSWjODeBHAAPpo6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798632449;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Date:From:To:cc:Subject:In-Reply-To:Message-ID:
+	 References:MIME-Version:Content-Type;
+	bh=D5qsFdrcW74YehWSwkA1TZypHcR/HHmN9fwqibtoe50=;
+	b=ASspXo4+CyDnGOUJON4J6vcKV+2UQdNylgZMaX1a+TVJL4Qf6iAa1szwNhG9W+GtcB07
+	 tbtBznYtuE0zGTcnKyaIKtNCVpo+ejy3FzyKEB+QE6zteb1j9WSL3J7bujNflULFMjKGn
+	 Iylj6N0td7FIJrfANA44FMRs1Jg2m3RjrQkqEDT6hJ3I8HFs19ZpSSs/pxbAQQbPBPJR/
+	 XM5LVpakicpw4jrP0QhVLsm8KvGIMfgDzwG9dcCXQ3OVOau3ZogIESqWT3tfqTryjBlc2
+	 g21Fac0HOFLkt4zzcAOdsrPra4LaxqFaruT72es2sRammMFvVEv2xQtCExF33BCRADA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=oKthSXHV;
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b="TWaxi/FQ";
+	arc=none smtp.remote-ip=192.134.164.104
+Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66D70606A335;
-	Wed, 30 Dec 2026 12:06:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66D70606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67527606A335
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 12:07:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67527606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=oKthSXHV
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jzphR0PqJzKnDW;
-	Wed, 30 Dec 2026 13:06:31 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1798632391;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=izYoWdJwefE90PTtvekB0jvIFf24sP9VyHWBzjRnYRM=;
-	b=oKthSXHVgRH9gKFmFF3IGNGyTu3F8w747OxDNWnBi6039ISscR0ckIX3vnn0ELplR+fth5
-	kmSpUZnIZNC7kllmTziJlbfaUHAYrDxTJoNdjwQH00Y8J532+nnaVwWyLVo6f1snO/TBAH
-	Zf0fkQkpPdmu95fO30wTaY3PW091KP/UcwDqt5hwh3juwE5MESl0//4H+VHLBKW8CRSatn
-	GIQfWudRsSOpc8RHhO61mHwLSqZys4AxvsLbdHRlx8C4hMgkiCip8ztnwXOqOhrd8dycJT
-	6HfXkqAGb+KbHcKFXBtJXjoKLnZg2bUgx64tL/ZY6iGo8qSSVatKUT0zetRT6A==
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 30 Dec 2026 20:06:08 +0800
-Message-Id: <DNY1YN8T1ORV.14JGZ0YO0PLN0@mailbox.org>
-Cc: <mfd@lists.linux.dev>, <devicetree@vger.kernel.org>,
- <sophgo@lists.linux.dev>, <linux-media@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>
-Subject: Re: [PATCH 3/7] dt-bindings: media: Add Sophgo SG2000 ISP
-From: "Shuwei Wu" <shuwei.wu@mailbox.org>
-To: "Inochi Amaoto" <inochiama@gmail.com>, "Shuwei Wu"
- <shuwei.wu@mailbox.org>, "Lee Jones" <lee@kernel.org>, "Rob Herring"
- <robh@kernel.org>, "Krzysztof Kozlowski" <krzk+dt@kernel.org>, "Conor
- Dooley" <conor+dt@kernel.org>, "Chen Wang" <chen.wang@linux.dev>, "Mauro
- Carvalho Chehab" <mchehab@kernel.org>, "Philipp Zabel"
- <p.zabel@pengutronix.de>, "Paul Walmsley" <pjw@kernel.org>, "Palmer
- Dabbelt" <palmer@dabbelt.com>, "Albert Ou" <aou@eecs.berkeley.edu>,
- "Alexandre Ghiti" <alex@ghiti.fr>
+	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=TWaxi/FQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=inria.fr; s=dc;
+  h=date:from:to:cc:subject:in-reply-to:message-id:
+   references:mime-version;
+  bh=D5qsFdrcW74YehWSwkA1TZypHcR/HHmN9fwqibtoe50=;
+  b=TWaxi/FQefBR1x1lfsNIlXxDfEvIhgTMVEMRtA9VYWwPuaf/QoxgsoNY
+   kbSZeU4KZX5wcEAYP0CqCjMpHW1z/R9agcihoKBvLi3S1OOciDt97MWAE
+   mK3GHrBfmbgOx12jVf3JqlOgLuMR2Y/TWWuqXVLwo6FAubTRT6PcqMYO4
+   M=;
+X-CSE-ConnectionGUID: 5exkxRIfR+Woml7/bt7hBw==
+X-CSE-MsgGUID: yTMOJf+VSmWtuYJBMU5teQ==
+Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,136,1794870000"; 
+   d="scan'208";a="166729641"
+Received: from dt-lawall.paris.inria.fr ([128.93.67.65])
+  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 13:07:24 +0100
+Date: Wed, 30 Dec 2026 13:07:23 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: "Piorkowski, Piotr" <piotr.piorkowski@intel.com>
+cc: "oe-kbuild-all@lists.linux.dev" <oe-kbuild-all@lists.linux.dev>, 
+    "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1853:1-20:
+ xe_gt_sriov_pf_config_set_preempt_timeout_locked() asserts
+ xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt))
+ or __must_hold_shared(xe_gt_sriov_pf_mas...
+In-Reply-To: <PH8PR11MB8039116AC0CE5771795F58759720A@PH8PR11MB8039.namprd11.prod.outlook.com>
+Message-ID: <65a8cf8a-7d88-7f0a-9426-aabc1e17fc9b@inria.fr>
+References: <d938d33c-762d-1385-e1cc-7c6523fe55da@inria.fr> <PH8PR11MB8039116AC0CE5771795F58759720A@PH8PR11MB8039.namprd11.prod.outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,197 +68,285 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Mailer: aerc 0.21.0
-References: <20261228-sg2000-camera-v1-0-f5e7c5b5377e@mailbox.org>
- <20261228-sg2000-camera-v1-3-f5e7c5b5377e@mailbox.org>
- <azG8XqWf0WR9D-B_@inochi.infowork>
-In-Reply-To: <azG8XqWf0WR9D-B_@inochi.infowork>
-X-MBO-RS-ID: a4af84a566c51b3a18d
-X-MBO-RS-META: h4dh5e4zz5fodsz67mwtn9sugrjzznw1
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="8323329-862837379-1798632444=:5684"
 
-Hi Inochi,
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-On Mon Dec 28, 2026 at 9:35 AM CST, Inochi Amaoto wrote:
-> On Mon, Dec 28, 2026 at 09:24:58AM +0800, Shuwei Wu wrote:
->> Add Devicetree binding for the Sophgo SG2000 ISP, which receives video
->> streams from the two CSI-2 MACs and writes RAW frames to memory.
->>=20
->> Signed-off-by: Shuwei Wu <shuwei.wu@mailbox.org>
->> ---
->>  .../bindings/media/sophgo,sg2000-isp.yaml          | 101 ++++++++++++++=
-+++++++
->>  1 file changed, 101 insertions(+)
->>=20
->> diff --git a/Documentation/devicetree/bindings/media/sophgo,sg2000-isp.y=
-aml b/Documentation/devicetree/bindings/media/sophgo,sg2000-isp.yaml
->> new file mode 100644
->> index 000000000000..bdafd7707c88
->> --- /dev/null
->> +++ b/Documentation/devicetree/bindings/media/sophgo,sg2000-isp.yaml
->> @@ -0,0 +1,101 @@
->> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
->> +%YAML 1.2
->> +---
->> +$id: http://devicetree.org/schemas/media/sophgo,sg2000-isp.yaml#
->> +$schema: http://devicetree.org/meta-schemas/core.yaml#
->> +
->> +title: Sophgo SG2000 Image Signal Processing Unit
->> +
->> +maintainers:
->> +  - Shuwei Wu <shuwei.wu@mailbox.org>
->> +
->> +description:
->> +  The Sophgo SG2000 ISP is a RAW image processing and capture unit.
->> +
->> +properties:
->> +  compatible:
->> +    const: sophgo,sg2000-isp
->> +
->> +  reg:
->> +    maxItems: 1
->> +
+--8323329-862837379-1798632444=:5684
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: 8BIT
+
+
+
+On Wed, 30 Dec 2026, Piorkowski, Piotr wrote:
+
+> Hi Julia,
 >
-> NAK on this binding and patch 5 too, the same reason for the requirement
-> to split the device into small, maintainable device. Submitting vendor
-> design directly is not accepted as it can be maintained across different
-> sophgo IPs.
+> Thanks for forwarding these.
+>
+> This reply covers the whole set of reports for xe_gt_sriov_pf_config.c
+> and xe_sriov_pf_provision.c from the last two days, since they all come
+> from the same check.
+>
+> As far as I can see, none of them is a real locking bug. Every flagged
+> function already has lockdep_assert_held() on the SR-IOV PF master
+> mutex, and all callers take that mutex, either directly or through the
+> non-_locked wrappers with guard(mutex). So the warning asks for an extra
+> annotation; it does not point at missing locking.
+>
+> Right now xe is not built with context analysis (there is no
+> CONTEXT_ANALYSIS := y for drivers/gpu/drm/xe), so __must_hold() would
+> expand to nothing and would not check anything yet. For the same reason
+> I don't think these should get Fixes: tags or go to stable.
 
-Thanks for pointing this out.
+Seems fine.  If you prefer I can drop any further reports for your code.
 
-In the public TRM [1], the 512 KB range from 0x0a000000 to 0x0a07ffff is
-only listed as a single ISP block without an internal breakdown.
-From checking the vendor driver and register headers [2], the internal
-layout splits into these sub-blocks:
-
-  - PRE_RAW_FE0 at +0x0000 with CSIBDG0 and DMA
-  - PRE_RAW_FE1 at +0x8000 with CSIBDG1 and DMA
-  - PRE_RAW_FE2 at +0x10000 for the third VI / BT input
-  - PRE_RAW_BE at +0x18000, RAWTOP at +0x30000, RGBTOP at +0x50000,
-    and YUVTOP at +0x60000
-  - ISP_TOP at +0x70000
-
-[1] https://github.com/sophgo/sophgo-doc/releases/download/sg2000-trm-v1.02=
-/sg2000_trm_en_v1.02.pdf
-[2] https://github.com/milkv-duo/duo-buildroot-sdk-v2/blob/main/osdrv/inter=
-drv/include/chip/cv181x/uapi/linux/isp_reg.h
-
-In addition, the following hardware resources are shared by all of the
-above blocks:
-
-  - A single PLIC interrupt.
-  - ISP_TOP mode and routing registers:
-    SCENARIOS_CTRL and CTRL_MODE_SEL0.
-  - Clocks:
-    CLK_RAW_VIP, CLK_ISP_TOP_VIP, CLK_CFG_REG_VIP, and CLK_SRC_VIP_SYS_0.
-  - Resets.
-
-We can improve the binding and driver in two ways:
-
-  1. Keep one flat ISP DT node, as in qcom,glymur-camss.yaml and
-     amlogic,c3-isp.yaml. Replace the single 512 KB reg range with
-     per-block reg and reg-names entries such as top, fe0, and fe1.
-      =20
-  2. Split isp-top at 0x0a070000 into a standalone controller and irqchip
-     device, and model fe0, fe1, and the other sub-blocks as separate
-     platform devices.
-
-I prefer option 1. It matches the shared IRQ, clock, and reset boundaries
-and avoids a virtual irqchip just to demux one ISP interrupt, while keeping
-the binding modular across SoCs.
-
-What do you think?
+julia
 
 >
-> Regards,
-> Inochi
 >
->> +  clocks:
->> +    maxItems: 4
->> +
->> +  clock-names:
->> +    items:
->> +      - const: sys
->> +      - const: raw
->> +      - const: top
->> +      - const: cfg
->> +
->> +  interrupts:
->> +    maxItems: 1
->> +
->> +  resets:
->> +    maxItems: 1
->> +
->> +  ports:
->> +    $ref: /schemas/graph.yaml#/properties/ports
->> +
->> +    properties:
->> +      port@0:
->> +        $ref: /schemas/graph.yaml#/properties/port
->> +        description: Video input from CSI-2 MAC 0.
->> +
->> +      port@1:
->> +        $ref: /schemas/graph.yaml#/properties/port
->> +        description: Video input from CSI-2 MAC 1.
->> +
->> +    required:
->> +      - port@0
->> +      - port@1
->> +
->> +required:
->> +  - compatible
->> +  - reg
->> +  - clocks
->> +  - clock-names
->> +  - interrupts
->> +  - resets
->> +  - ports
->> +
->> +additionalProperties: false
->> +
->> +examples:
->> +  - |
->> +    #include <dt-bindings/clock/sophgo,cv1800.h>
->> +    #include <dt-bindings/interrupt-controller/irq.h>
->> +
->> +    isp@a000000 {
->> +        compatible =3D "sophgo,sg2000-isp";
->> +        reg =3D <0x0a000000 0x80000>;
->> +        clocks =3D <&clk CLK_SRC_VIP_SYS_0>,
->> +                 <&clk CLK_RAW_VIP>,
->> +                 <&clk CLK_ISP_TOP_VIP>,
->> +                 <&clk CLK_CFG_REG_VIP>;
->> +        clock-names =3D "sys", "raw", "top", "cfg";
->> +        interrupts =3D <24 IRQ_TYPE_LEVEL_HIGH>;
->> +        resets =3D <&rst 6>;
->> +
->> +        ports {
->> +            #address-cells =3D <1>;
->> +            #size-cells =3D <0>;
->> +
->> +            port@0 {
->> +                reg =3D <0>;
->> +
->> +                endpoint {
->> +                    remote-endpoint =3D <&csi2_out0>;
->> +                };
->> +            };
->> +
->> +            port@1 {
->> +                reg =3D <1>;
->> +
->> +                endpoint {
->> +                    remote-endpoint =3D <&csi2_out1>;
->> +                };
->> +            };
->> +        };
->> +    };
->>=20
->> --=20
->> 2.55.0
->>=20
-
---=20
-Best regards,
-Shuwei Wu
+> Thanks,
+> Piotr
+>
+> ____________________________________________________________________________
+> From: Julia Lawall <julia.lawall@inria.fr>
+> Sent: Wednesday, December 30, 2026 11:34 AM
+> To: Piorkowski, Piotr <piotr.piorkowski@intel.com>
+> Cc: oe-kbuild-all@lists.linux.dev <oe-kbuild-all@lists.linux.dev>;
+> linux-kernel@vger.kernel.org <linux-kernel@vger.kernel.org>
+> Subject: drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1853:1-20:
+> xe_gt_sriov_pf_config_set_preempt_timeout_locked() asserts
+> xe_gt_sriov_pf_master_mutex(gt) is held but lacks
+> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+> __must_hold_shared(xe_gt_sriov_pf_master_...  
+> Using __must_hold allows clang to check the callsites.
+>
+> julia
+>
+> ---------- Forwarded message ----------
+> Date: Wed, 30 Dec 2026 11:11:32 +0100
+> From: kernel test robot <lkp@intel.com>
+> To: oe-kbuild@lists.linux.dev
+> Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+> Subject: drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1853:1-20:
+>     xe_gt_sriov_pf_config_set_preempt_timeout_locked() asserts
+>     xe_gt_sriov_pf_master_mutex(gt) is held but lacks
+>     __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+>     __must_hold_shared(xe_gt_sriov_pf_master_mut...
+>
+> BCC: lkp@intel.com
+> CC: oe-kbuild-all@lists.linux.dev
+> CC: linux-kernel@vger.kernel.org
+> CC: "Piotr Piórkowski" <piotr.piorkowski@intel.com>
+>
+> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+> master
+> head:   f69035c81d74357401522b7e4275fa6d7f482a85
+> commit: 83c02a7f4eca41d577ee547bef4245c19a766f7a drm/xe/pf: Add _locked
+> variants of the VF PT config functions
+> date:   1 year, 2 months ago
+> :::::: branch date: 9 hours ago
+> :::::: commit date: 1 year, 2 months ago
+> config: x86_64-randconfig-2100-20261228(https://download.01.org/0day-ci/archive/20261230/20261230110146.u05ogPG3-l
+> kp@intel.com/config)
+> compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
+>
+> If you fix the issue in a separate patch/commit (i.e. not just a new version
+> of
+> the same patch/commit), kindly add following tags
+> | Fixes: 83c02a7f4eca ("drm/xe/pf: Add _locked variants of the VF PT config
+> functions")
+> | Reported-by: kernel test robot <lkp@intel.com>
+> | Reported-by: Julia Lawall <julia.lawall@inria.fr>
+> | Closes: https://lore.kernel.org/r/20261230110146.u05ogPG3-lkp@intel.com/
+>
+> cocci warnings: (new ones prefixed by >>)
+>    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:236:1-20: pf_pick_vf_config()
+> asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks
+> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+>    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:367:1-20: pf_push_vf_cfg()
+> asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks
+> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+>    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:402:1-20: pf_get_spare_ggtt()
+> asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks
+> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+>    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:414:1-20: pf_set_spare_ggtt()
+> asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks
+> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+>    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:741:1-20: pf_get_spare_ctxs()
+> asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks
+> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+>    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:752:1-20: pf_set_spare_ctxs()
+> asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks
+> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+>    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:784:1-20:
+> pf_release_config_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but
+> lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+>    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1043:1-20: pf_get_spare_dbs()
+> asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks
+> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+>    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1054:1-20: pf_set_spare_dbs()
+> asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks
+> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+>    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1085:1-20:
+> pf_release_config_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but
+> lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+>    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1297:1-20: pf_get_spare_lmem()
+> asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks
+> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+>    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1308:1-20: pf_set_spare_lmem()
+> asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks
+> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+>    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1442:1-20:
+> pf_release_vf_config_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held
+> but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+>    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1750:1-20:
+> xe_gt_sriov_pf_config_set_exec_quantum_locked() asserts
+> xe_gt_sriov_pf_master_mutex(gt) is held but lacks
+> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+>    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1789:1-20:
+> xe_gt_sriov_pf_config_get_exec_quantum_locked() asserts
+> xe_gt_sriov_pf_master_mutex(gt) is held but lacks
+> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+> >> drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1853:1-20:
+> xe_gt_sriov_pf_config_set_preempt_timeout_locked() asserts
+> xe_gt_sriov_pf_master_mutex(gt) is held but lacks
+> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+> >> drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1891:1-20:
+> xe_gt_sriov_pf_config_get_preempt_timeout_locked() asserts
+> xe_gt_sriov_pf_master_mutex(gt) is held but lacks
+> __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+>    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1985:1-20:
+> pf_reset_config_sched() asserts xe_gt_sriov_pf_master_mutex(gt) is held but
+> lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+>    drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2070:1-20:
+> pf_reset_config_thresholds() asserts xe_gt_sriov_pf_master_mutex(gt) is held
+> but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+> __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+>
+> vim +1853 drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
+>
+> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1836
+> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1837  /**
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1838   *
+> xe_gt_sriov_pf_config_set_preempt_timeout_locked() - Configure PF/VF
+> preemption timeout.
+> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1839   * @gt: the &xe_gt
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1840   * @vfid: the PF or VF
+> identifier
+> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1841   * @preempt_timeout:
+> requested preemption timeout in microseconds (0 is infinity)
+> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1842   *
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1843   * This function can only
+> be called on PF with the master mutex hold.
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1844   * It will log the
+> provisioned value or an error in case of the failure.
+> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1845   *
+> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1846   * Return: 0 on success
+> or a negative error code on failure.
+> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1847   */
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1848  int
+> xe_gt_sriov_pf_config_set_preempt_timeout_locked(struct xe_gt *gt, unsigned
+> int vfid,
+> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15 
+> 1849                                                     u32
+> preempt_timeout)
+> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1850  {
+> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1851        int err;
+> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1852
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30 @1853       
+> lockdep_assert_held(xe_gt_sriov_pf_master_mutex(gt));
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1854
+> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1855        err =
+> pf_provision_preempt_timeout(gt, vfid, preempt_timeout);
+> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1856
+> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1857        return
+> pf_config_set_u32_done(gt, vfid, preempt_timeout,
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30 
+> 1858                                      pf_get_preempt_timeout(gt, vfid),
+> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15 
+> 1859                                      "preemption timeout",
+> preempt_timeout_unit, err);
+> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1860  }
+> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1861
+> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1862  /**
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1863   *
+> xe_gt_sriov_pf_config_set_preempt_timeout() - Configure PF/VF preemption
+> timeout.
+> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1864   * @gt: the &xe_gt
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1865   * @vfid: the PF or VF
+> identifier
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1866   * @preempt_timeout:
+> requested preemption timeout in microseconds (0 is infinity)
+> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1867   *
+> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1868   * This function can only
+> be called on PF.
+> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1869   *
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1870   * Return: 0 on success
+> or a negative error code on failure.
+> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1871   */
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1872  int
+> xe_gt_sriov_pf_config_set_preempt_timeout(struct xe_gt *gt, unsigned int
+> vfid,
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30 
+> 1873                                              u32 preempt_timeout)
+> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1874  {
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1875       
+> guard(mutex)(xe_gt_sriov_pf_master_mutex(gt));
+> ac6598aed1b36d0 Michal Wajdeczko 2024-04-15  1876
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1877        return
+> xe_gt_sriov_pf_config_set_preempt_timeout_locked(gt, vfid, preempt_timeout);
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1878  }
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1879
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1880  /**
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1881   *
+> xe_gt_sriov_pf_config_get_preempt_timeout_locked() - Get PF/VF preemption
+> timeout.
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1882   * @gt: the &xe_gt
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1883   * @vfid: the PF or VF
+> identifier
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1884   *
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1885   * This function can only
+> be called on PF with the master mutex hold.
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1886   *
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1887   * Return: preemption
+> timeout in microseconds (or 0 if infinity).
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1888   */
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1889  u32
+> xe_gt_sriov_pf_config_get_preempt_timeout_locked(struct xe_gt *gt, unsigned
+> int vfid)
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1890  {
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30 @1891       
+> lockdep_assert_held(xe_gt_sriov_pf_master_mutex(gt));
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1892
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1893        return
+> pf_get_preempt_timeout(gt, vfid);
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1894  }
+> 83c02a7f4eca41d Michal Wajdeczko 2025-10-30  1895
+>
+> --
+> 0-DAY CI Kernel Test Service
+> https://github.com/intel/lkp-tests/wiki
+>
+>
+--8323329-862837379-1798632444=:5684--
