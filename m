@@ -1,75 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798598013;
-	b=otYGX1RnJ7QVm2asg0B3Py6aMV14gyvDWPin0P7lCr6bSQ7K0QVIcVI/n8mZkSEaqhHa
-	 fVCvS1S6hmPTen+S32+qbaGRzsgyM5AcLRzSwPA1cBUcHYIa353pAmurrVZ/O6xaT/PAO
-	 suuyfDHtbzBetbCqljZjHANS4IpTTk57tLtIi3zsEjnrTs1fsCmQ02HR8nPiRozhabnFJ
-	 bqMNk4tQhThqCmjBuTzqfY/rvkTyfu6KIhCrktu8Qwa14Bau8zZ/z4mLgEBaAFVc1bk0b
-	 SiWeY/IEDiWueCmdZoFgp1vYo5moElsJME3wq10jpqZBnzq49Adi8TfPgze5JRSXg6g==
+	t=1798598020;
+	b=L2iNoxep0FlqLD3lqtgT00U+ESS6WfvwLW7dPpmhhQG8KNZjVmDVOqVqgfuwYfaKegio
+	 NRWlHvhyhmF4Fzjdwa3Mugh/gGBH26LNthwxpN5hKL7EaCEpKejhE0AzJi5gbfaVO6u1m
+	 eLsG5PWAprXX7ZpDijmjyzxcR6FvVZSbeyeiMghpc2Hmg9xh2caAnknDyoabiCfBiXTuY
+	 fSFnaWbPwPBK2acsSU8YWbGEdXczMv1Upvo0HnA/Bg37rtV5CR3Effuf59bZX7dqlPpYQ
+	 18fcAyGoDtH09GBwdIfPkttl9O3PtFLOSIkPnU4PLuedw77MFnk/BO/7Kp9V1Xsq40w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798598013;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798598020;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=+ntyppE5FpvSLmt9i1mCA4OufhYD4hMqy9ScjI0z3RQ=;
-	b=L5rX3WgW4Tj9yAld+Kh7R1O7IwwIj2cCRubNsqtrFl79W0K5lgygUOGvZZrFUmb/i/da
-	 O/KdFsnJk8lDb/saq4ZMMDAzTf4QaNZ3R6u4uFWdGtHWnSiSmzTVuZRTAYasHmqRrRD5H
-	 WPPkonsKK4cmwVBDqTz8oKIIPFLOe1122O61O7Xi+4Os5AW8TZWnENQVyPDzjcPrAJjRS
-	 g7jecV1aWZ63gaZGClS3YqT4dCx5flJd0rJ73dMu6neZeUQQyiHwkK/OTtiw4vTr2OrXG
-	 G+wGIfKG8CYq2xxv2RLGix1l0egr8XBikYxWZAVMmYzaQhllzSLHROsr7yRMD2dME/g==
+	bh=e//QhqRRbwNv6xI7GtqTGGKKcYEepRLvfDD7zuWtq7w=;
+	b=wsPvlSUYTTSetu9wvdaPi6F8cTPFdT1735RGIGBnqnci9Hx4F004sU027HsjLxf0yMa1
+	 fKdmt4VzjsCDxUDwNgigMS+pANZif/KgWEDodXkcZObtptqM8NEkCEEZzamDSUzCH1W3E
+	 yToNCPnYCUU0EZJeNFQtaH4S/6e7qJt8qewy1qRpI6hSAygGouvZXcuhhaFnY3sPK8wfO
+	 ZrwK2SswQaxAHalijyO0XxEzAowuc7GPj5tjglOR7dy7O+fbz3PDZGMev4jSFvl8e4vHZ
+	 F0zd3EmDSetZb8V2mp0fYzRyme7wFzjqzf9TQOWNfR0EZ64lID09Wa0i9LaVnnQpCZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=lDBUEVYT;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=EiYOy641;
 	arc=none smtp.remote-ip=162.62.57.64
 Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB921606A335;
-	Wed, 30 Dec 2026 02:33:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB921606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 621B6606A683;
+	Wed, 30 Dec 2026 02:33:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 621B6606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=lDBUEVYT
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=EiYOy641
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798598000; bh=+ntyppE5FpvSLmt9i1mCA4OufhYD4hMqy9ScjI0z3RQ=;
+	t=1798598014; bh=e//QhqRRbwNv6xI7GtqTGGKKcYEepRLvfDD7zuWtq7w=;
 	h=From:To:Cc:Subject:Date;
-	b=lDBUEVYTVe0VZtXyP2m6JZ0NaR8APpYSUJLfMYtRVCaJuLm5t32qb5jxyJ5+7amTi
-	 D719RQJcO22la+44O4mmZgH6mEF1Xma64H0WcFsNOcCQYk9mlUKKtWf3Gb/EIS3ug4
-	 YiGCcTnnF14P+lr3ZaXDJQFjaDGpLGH1/rVPuTXE=
+	b=EiYOy641m7p13WobEq0LozHDLl6eE/GVVESoZVVKtqfvDa/LgoPJjFsWuMlh1l+W3
+	 D8cc615RjbFqNdVCqhd7NzhvrXtKX5ITS8x6+WS1eUb0uao2W6YUQxFaU8CpznzyZ7
+	 xS/ib5Al27vh3rJfG2jpM2WNgSJZmbS52WUIB2Uc=
 Received: from DESKTOP-6LNKCJL.localdomain ([2400:dd01:103a:4062::44a])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id 850A2629; Wed, 30 Dec 2026 10:33:16 +0800
-X-QQ-mid: xmsmtpt1798597996t0h1g62z2
-Message-ID: <tencent_EE4C85A7903C3C23DA508BF3E987FBA1AE06@qq.com>
-X-QQ-XMAILINFO: MbJWO7vLYgc1cV3FbS+XJ97Yb6/t9EYmS4Q1Cbn/rvjs8a4grGRxAfFANOwhGJ
-	 SB7gmMK28ivepwas17jOsgokyNEYlOpMovE/q6aO+QVOE/XC7/IdBCHgzPYMJztOL1SCnz1BVTlS
-	 TIi/R2WgOQe0bgDtMiQytrb3XT+JQuHVPATpmkulNbFQareN1cCvVMO8tynTdf3NujuQbOVPmyxs
-	 Zl2tY6LdmY8/v2S/cFyra+hSCJYsrlDQ9tNuYElNC2Udr/uDMKCeH3NtN/qPAvOu88bVviSPSrtj
-	 wn8p545t5wlDzqDjN3hck/wWx9BmMIKBDdSKqwuwhzfQH5VTabT42p8adZphD6Xoa9ZpaB08r+bs
-	 wzJwKQ6t+NipiKUBmvD+is8kmf0tuiONh3jZpOcmGY5HVlHfzo61i6pZWKWuHdxTXwmckQjkyCOf
-	 xXGbmu3qoK3SNyululkRocXPCUVCDUJG3Ed69ojfEuYgpPktZQ/qWA0J11IzN7cAr+bGSuJKM/sr
-	 SA9gINL7tCCrh3yu6bchubrSChpprzH83+rkgkrPbxrPbGCb/+oAiJ2ae29GG0Nu0LzVhgVCkibp
-	 LCcwsQ/Lcvt3kujdJaYFz+hketAi3c9nva1facia7xGNr7P+IUTxKgYj2ucmBqyc9NA2iXeyF8G0
-	 m/WZq3c8zumop68aUdWYw6wzR4yhenr/N0XP4Cnb6e1HVU2Jb1PpPHgTJRuZNogwuUCG6ktCG0JX
-	 Jwwa2Qj2gKBkUclfrSoKnjJkAtdEzDOIYjxvIuRXlF3RiW7QrA8RZq5B1vjkbZjdQ8liqxXk44ua
-	 RXagZ642KOVo+Pi+1EgmR66UqPlnaLHQZrDqWVrZYiPjLAk5ZT1U0fRkuasHP1EdoGU2DwsaGvzg
-	 jE0xN9Pv0pk/myKrZPo2YypbAZ7vzc3OUN8E9ZepSYRw1HFmcXYYfb9iQB14SP0ZkOON+RsFjNBx
-	 idNA0aZd1VBxXBmIeYpJhfMHRt04EBNaOYyq/OF1M7+7m/sLcpsGpnhb8BbXJ6Ln9nsreMa6s2Ko
-	 FKYHTTOVxu3XkxfIADiV0254tjy4RUX2p2ENv2WdOaCCM43ukTRKVuHEBBklw=
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
+	id 85DAC808; Wed, 30 Dec 2026 10:33:29 +0800
+X-QQ-mid: xmsmtpt1798598009t8a92837w
+Message-ID: <tencent_30333C1DDA680BE1E991FB9F2E4005929006@qq.com>
+X-QQ-XMAILINFO: Nx5J06Esz7r7wj95BwrK1ofzrWM1YmEa+UNkP4FED0ARmI66+JKpX7g+BWLFz+
+	 4CG0HIv9pkFD2ME5kVyO3YSzEVSkcVgits5iAd2pscLBjSbU/KWefOukdZBL4ZvE5o5CBLJ1QncJ
+	 jFXv6VTmtRRHNadBRt2xrTgt9iq5qZSctCVX3BMG6zv//re024uJE/sNSeh/8R23Ki0CoM74JHlf
+	 2/j2l7ftXsoNCzNKd1fZh2lvPEmovfvma4Lv8+UoXAYUyzL9BoGp3daCmlBJyAVZvb9w2Qj96ffE
+	 i8YUX8pwVW2CzlN6voxDZgfdnnZym3Cw68OMb6XoKug5Tpxvb0jxQlmCfz8zbOIsqqdBmTxIBMnv
+	 Do6QTSoVCfzVoQXaomLuEpidpif+qwz/8hGtugumA1bNW91zfRXnPp4W/TwCo78u49m3Jt5OchEb
+	 Uu9nn5mz91SVKmaYoor8snagiMmbxq/s9eK7lrDSHg1cuq+ngdAfq6owUuBQr4C0uhN7IoMqzlMy
+	 96UBhQyzbiZOQ476cyGB4eYNUDsO0u80GoZ19fxIQnn4E1RcDcIa/07XqWsGHZdODR7hChuWvwEr
+	 HJvDJcfb6jKabQ9u1++ZzzfMYk11S9RebdzKOeqk6ltN2/u+8oxH2GGhjuvnOksPwr9D/ZfNwRYT
+	 cGITHl7GARWqx+jz/vu6z0WHOVKZ/iE6IMqHup2Trs51C5JCgo3nMnHw654tdOJQdOb9OieJtMIt
+	 Xfiby5Ra9wxpK6ImznsiyATHT0tM5ZDuth45qW+hnDWgPermhER8Hw5X7JgB40GERDn4H1t2KP2o
+	 Nvc25dGQG42ydb+lZQZn/LU0af0DdDcq44DaYNPjju8D+HF02h3uqECDU2BnRmu/04HLxpSePwv4
+	 k0Ew7RkYABCRBLUpQ1RenMjBXJFt/j7teA1iomamksw/jKxVfayQhIEHftHKcJ3ZJs86LbJ+qTQg
+	 XCqJpktO+4g+oW9oq2nF0aTygvAMLcYbkWC3IiqXVcEuDYvX9TNej71MPX50MyNPwdXEttEBMcfS
+	 Cp3QOu6CYkqx2VdV3NORkVz+PthLcvrBQZPxzIIzsIT7n8AFXdUmDnpx8g4y49u1MPUkZwAw==
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
 From: Jingyi Sun <1045704958@qq.com>
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>
-Cc: Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org,
+To: John Fastabend <john.fastabend@gmail.com>,
+	Jakub Sitnicki <jakub@cloudflare.com>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>
+Cc: Andrii Nakryiko <andrii@kernel.org>,
+	Eric Dumazet <edumazet@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Simon Horman <horms@kernel.org>,
+	bpf@vger.kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
 	Jingyi Sun <1045704958@qq.com>
-Subject: [PATCH] fs/file: use !IS_ENABLED(CONFIG_64BIT) in alloc_fdtable()
-Date: Wed, 30 Dec 2026 10:33:10 +0800
-X-OQ-MSGID: <20261230023310.13858-1-1045704958@qq.com>
+Subject: [PATCH bpf] bpf, sockmap: reject max_entries > 1UL << 31 in sock_hash_alloc()
+Date: Wed, 30 Dec 2026 10:33:24 +0800
+X-OQ-MSGID: <20261230023324.13875-1-1045704958@qq.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -82,47 +92,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-alloc_fdtable() intends to enforce a minimum capacity of 256 slots
-(1 KiB fd array) on 32-bit architectures, skipping 64- and 128-slot
-allocations:
+sock_hash_alloc() passes the user-supplied u32 attr->max_entries directly
+to roundup_pow_of_two() after only checking attr->max_entries == 0:
 
-	if (IS_ENABLED(CONFIG_32BIT) && slots_wanted < 256)
-		nr = 256;
+	htab->buckets_num = roundup_pow_of_two(htab->map.max_entries);
 
-However, CONFIG_32BIT is not a tree-wide Kconfig symbol -- it is only
-defined by five architectures (loongarch, mips, powerpc, riscv, and sh)
-and is not defined at all on 32-bit arm, x86 (i386), m68k, parisc,
-sparc32, or xtensa. In fact, fs/file.c is the only user of CONFIG_32BIT
-in core kernel code outside arch/.
+On 32-bit architectures where unsigned long is 32 bits wide, any
+max_entries > (1UL << 31) yields fls_long(n - 1) == 32 and triggers
+undefined behavior (1UL << 32 shift out of bounds). On 32-bit
+architectures with modulo-32 shift semantics (such as x86_32 and
+riscv32), 1UL << 32 evaluates to 1, which silently bypasses the
+subsequent check:
 
-As a result, IS_ENABLED(CONFIG_32BIT) evaluates to 0 on 32-bit arm and
-x86_32, compiling out the nr = 256 floor and causing alloc_fdtable() to
-fall back to 64- and 128-slot allocations via roundup_pow_of_two().
+	if (htab->buckets_num == 0 ||
+	    htab->buckets_num > U32_MAX / sizeof(struct bpf_shtab_bucket))
 
-Use !IS_ENABLED(CONFIG_64BIT), which is defined consistently across all
-architectures, so the 256-slot minimum applies on every 32-bit
-architecture as documented.
+allowing a SOCKHASH map with max_entries > 2^31 to be created with only
+a single bucket.
 
-Fixes: 1d3b4bec3ce5 ("alloc_fdtable(): change calling conventions.")
-Cc: stable@vger.kernel.org
+Other BPF hash-based map types (hashtab, devmap_hash, and stackmap)
+already reject max_entries > 1UL << 31 before calling
+roundup_pow_of_two(). Add the same upfront bound check to
+sock_hash_alloc() before allocating htab and remove the now-redundant
+htab->buckets_num == 0 check.
+
+Fixes: 81110384441a ("bpf: sockmap, add hash map support")
 Signed-off-by: Jingyi Sun <1045704958@qq.com>
 ---
- fs/file.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/core/sock_map.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/fs/file.c b/fs/file.c
-index 628ca07dc4b1..4a1e3333853f 100644
---- a/fs/file.c
-+++ b/fs/file.c
-@@ -180,7 +180,7 @@ static struct fdtable *alloc_fdtable(unsigned int slots_wanted)
- 	 * 3.  on 64bit don't skip anything, 1Kb fd array means 128 slots there
- 	 * and we are never going to be asked for 64 or less.
- 	 */
--	if (IS_ENABLED(CONFIG_32BIT) && slots_wanted < 256)
-+	if (!IS_ENABLED(CONFIG_64BIT) && slots_wanted < 256)
- 		nr = 256;
- 	else
- 		nr = roundup_pow_of_two(slots_wanted);
+diff --git a/net/core/sock_map.c b/net/core/sock_map.c
+index ca49bc7f8687..5d0343324529 100644
+--- a/net/core/sock_map.c
++++ b/net/core/sock_map.c
+@@ -1108,6 +1108,11 @@ static struct bpf_map *sock_hash_alloc(union bpf_attr *attr)
+ 		return ERR_PTR(-EINVAL);
+ 	if (attr->key_size > MAX_BPF_STACK)
+ 		return ERR_PTR(-E2BIG);
++	/* Hash table size must be power of 2; roundup_pow_of_two()
++	 * can overflow into UB on 32-bit arches.
++	 */
++	if (attr->max_entries > 1UL << 31)
++		return ERR_PTR(-EINVAL);
+ 
+ 	htab = bpf_map_area_alloc(sizeof(*htab), NUMA_NO_NODE);
+ 	if (!htab)
+@@ -1118,8 +1123,7 @@ static struct bpf_map *sock_hash_alloc(union bpf_attr *attr)
+ 	htab->buckets_num = roundup_pow_of_two(htab->map.max_entries);
+ 	htab->elem_size = sizeof(struct bpf_shtab_elem) +
+ 			  round_up(htab->map.key_size, 8);
+-	if (htab->buckets_num == 0 ||
+-	    htab->buckets_num > U32_MAX / sizeof(struct bpf_shtab_bucket)) {
++	if (htab->buckets_num > U32_MAX / sizeof(struct bpf_shtab_bucket)) {
+ 		err = -EINVAL;
+ 		goto free_htab;
+ 	}
 -- 
 2.43.0
 
