@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.106.246.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798639449;
-	b=lF5UHAUVeuU3UgUcs3i7xy9KIGsfBT0AgdmJajZQuHs2Vk9CUrDTr28fB48LyozUdywp
-	 yaBpAhbTiJcm7OTQz5bE/hl2cgUBKLlsVfxtHC2By6jkePUAiYnWSF0/N7JGkV2eEByQp
-	 QjH3NiUqQuoGSCl2yD5ZLrCVWXT3Z/m5ifF/k+j98zmfIwrtwmaeQ3qWTa+r475u/RpX/
-	 Rybn41RLHnk6AF4iUVBLI6Sg8/5lHVFBGqC5m3Fv5B2q8bg8Ydr3o/g6kKosMFgHAF2DA
-	 JKM33Tfrn7DdHtefNJ3ekW5dr+bJkgDy5EEldCpj0s7jj5CFro4zzK1xoRvBug45kVw==
+	t=1798639462;
+	b=bKP7x7Yq4RgR826dSOF8Yyo9Zcm8OmgvVvbPrtaPXdupqdMaXhBJWleXOCop+cFd/ENg
+	 6RCe5SVZILTLNpZZAGzoyhlh107PlXimN8VJlp0dxolj2G2ad0t2rtRaDInpYor6Q/nJc
+	 lueyKiAIYG8YBfuJF9SoNCjnoCp7SLGDxhvbcrwuZMHGqZ/yw3+GZHkMrYz0qmta3AIah
+	 78aeufcKBO1R5CuV408mldX0ZZ88tUxia4Er3HdxDDEM683Lq3OvrKTNu0q4XIOssJCQQ
+	 T1ZRG1HXZNTFUP0eZtG7ql/Q8qsV6RjB3r0lIyOTSRaSmMEximBHSmfkVAxhB57r8sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798639449;
-	h=DMARC-Filter:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-Originating-IP:X-ClientProxiedBy;
-	bh=uLnMC9I9je0dNI0MLnaX0SfrRLGqe3vIcfdRw4R/3rU=;
-	b=KtJ0AVpjetSjIiYWWqYjdc7etppjhcVTggHjmMmPYkli1vrOKCJQ58NpPCI6lQ4/SHUd
-	 nZOp7MneN5/EoQ4lnL60m6CoL+10cf4p7U0sbBwAKIE9TNHUMC2pueUiDilgFAJKO0+vs
-	 S7j13iCNqkttpiHSy1Wz9Tl79QYUjg9x519/Gk9KBKfgZoPOIoG7GXwsPVlNPSsBlkiUZ
-	 ecj0Z9nRPFIML9FM+7HdxrrpQ9XzVPIup9wbbrxQYXRIqWJb8wFmwRIOwjmAifTMr2VU+
-	 5Ul1WD2/07ymqPOItaaHKLJA9rX4Hvysj0zDLLHPL57lpY0D8MvcTYBqWaC/mm0u1oA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798639462;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=lvDVSY/6SA9jcD8QUM4G/CaZiW4ue2d6n7VeVD3900s=;
+	b=hkr1HJkSlP0/Z26i+Dc17w07tlusyYmQBugiOJRlDcn6fLxPL7k9/akWaLuapuYj/T9L
+	 Y5sVAvmwXot6/NUQH1pDDjZR+175dM8N9cIPGIJEOMqIm9FT5SRMzbH/HEfw2H1s3OPZu
+	 1+F9JnkjlnH0FjfuabNX81tVh+HKCrbXw8/HbR9l7ksF8yT5ymrkbTx4pCZ6LjqiOACI9
+	 D4baqRzZG8zMS417UyU4NG2RfdZ/H67W5y2/vb824xFAf56leh2kxOp6I7eKUsChtbirT
+	 1mBQls/IWgGJyqjvrE/1Cvq3LCJzticrwCfTnEpeIw4MIc8BIVQvTN3Vi0LoSc5FhMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	arc=none smtp.remote-ip=64.106.246.77
-Received: from mailsc.amlogic.com (unknown [64.106.246.77])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=POpKCeHl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A644606A31F;
-	Wed, 30 Dec 2026 14:04:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A644606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
-Received: from droid17-sz (10.28.11.139) by mailsc.amlogic.com (10.8.11.35)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 30 Dec
- 2026 06:04:03 -0800
-From: Cheng Li <cheng.li@amlogic.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-CC: <vkoul@kernel.org>, <neil.armstrong@linaro.org>, <mani@kernel.org>,
-	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
-	<khilman@baylibre.com>, <jbrunet@baylibre.com>,
-	<martin.blumenstingl@googlemail.com>, <maarten.lankhorst@linux.intel.com>,
-	<mripard@kernel.org>, <tzimmermann@suse.de>, <airlied@gmail.com>,
-	<simona@ffwll.ch>, <linux-phy@lists.infradead.org>,
-	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-amlogic@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<dri-devel@lists.freedesktop.org>
-Subject: Re: [PATCH v3 1/6] dt-bindings: phy: Add bindings for the Amlogic Meson CVBS DAC
-Date: Wed, 30 Dec 2026 14:03:50 +0000
-Message-ID: <20261230140350.1299809-1-cheng.li@amlogic.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261230-imperial-delightful-seal-fef4ff@quoll>
-References: <20261229-cvbs-community-v3-0-04e920cf14ea@amlogic.com> <20261229-cvbs-community-v3-1-04e920cf14ea@amlogic.com> <20261230-imperial-delightful-seal-fef4ff@quoll>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD8D5606A696;
+	Wed, 30 Dec 2026 14:04:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=POpKCeHl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A4671F000DA;
+	Wed, 30 Dec 2026 14:04:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798639462;
+	bh=lvDVSY/6SA9jcD8QUM4G/CaZiW4ue2d6n7VeVD3900s=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=POpKCeHlCU/6HSzNlI2NjlN6Quxc5ineyyWITddEC3oILwJ5x2VwE5fJEN+/n21a2
+	 VAjdXxLQkWcFuWE7NYJwKvtXsBDkeLqQggmUK45gLVkEhtbgqNru8v5nqqTT0PXbLT
+	 r6BVlDNePpRNKE2O549CmpAp2RnPrXzrFd2ssDhdcvko9wdMUXQnezdrX1dy6GZJcE
+	 KpCOdgucUdtmp4KM/oqHgbKtnmr5IrEoxcdM8PLhXfyNY4GdBU3+N8XbbYqgOXFN0p
+	 TKNDaXs2lkZ3NC2PTwt/QDZ3vRjLEjBpX716i2Mex3S5irN9Ax+kMuA5c8ayoKH8IH
+	 7l0EySQ4FsW2w==
+Date: Wed, 30 Dec 2026 14:04:14 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Joshua Crofts <crofts@kernel.org>
+Cc: Nikhil Gautam <nikhilgtr@gmail.com>, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
+ andy@kernel.org, andriy.shevchenko@intel.com
+Subject: Re: [PATCH] iio: chemical: ccs811: Restrict data-ready trigger to
+ own device
+Message-ID: <20261230140414.46efe698@jic23-hlaptop>
+In-Reply-To: <b480c687-6ee4-42f9-91cb-56d13c195892@kernel.org>
+References: <20261214114829.20358-1-nikhilgtr@gmail.com>
+	<b480c687-6ee4-42f9-91cb-56d13c195892@kernel.org>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,62 +62,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
- (10.8.11.35)
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Wed, 30 Dec 2026 09:40:49 +0100, Krzysztof Kozlowski wrote:
-> On Tue, Dec 29, 2026 at 08:50:34AM +0000, Cheng Li wrote:
-> >   GXM reuses the GXL programming interface and is therefore described using
-> >   the amlogic,meson-gxl-cvbs-dac compatible.
->
-> Do not write schema in free form text.
+On Thu, 17 Dec 2026 12:37:07 +0100
+Joshua Crofts <crofts@kernel.org> wrote:
 
-Ack, I'll remove that sentence from description in v4 and express it in
-compatible below.
+> On 14-Dec-26 12:48, Nikhil Gautam wrote:
+> > The CCS811 data-ready trigger is driven by the sensor's nINT line, and
+> > its set_trigger_state() callback reprograms the MEAS_MODE register of
+> > the sensor. Nothing prevents another IIO device from attaching to this
+> > trigger, in which case set_trigger_state() is called without the
+> > CCS811 device being in buffered mode, so the MEAS_MODE read-modify-write
+> > is not serialised against direct mode accesses of the CCS811 itself.
+> > 
+> > The data-ready interrupt is also only useful to the CCS811, as nINT is
+> > only released when ALG_RESULT_DATA is read, which is done by the CCS811
+> > trigger handler.
+> > 
+> > Set .validate_device to iio_trigger_validate_own_device so that only the
+> > CCS811 IIO device can use its data-ready trigger.
+> > 
+> > Fixes: f1f065d7ac30 ("iio: chemical: ccs811: Add support for data ready trigger")
+> > Signed-off-by: Nikhil Gautam <nikhilgtr@gmail.com>
+> > ---  
+> 
+> LGTM.
+> 
+> Reviewed-by: Joshua Crofts <crofts@kernel.org>
+> 
+Applied to the fixes-togreg branch of iio.git and marked for stable.
 
-> > properties:
-> >   compatible:
-> >     enum:
-> >       - amlogic,meson8-cvbs-dac
-> >       - amlogic,meson8b-cvbs-dac
-> >       - amlogic,meson-gxbb-cvbs-dac
-> >       - amlogic,meson-gxl-cvbs-dac
-> >       - amlogic,meson-g12a-cvbs-dac
-> >       - amlogic,meson-s4-cvbs-dac
->
-> What happened with the fallback compatible? First you claim ALL of these
-> were compatible. Now you claim NOTHING is compatible.
+thanks
 
-Sorry, I misread your v2 comment and dropped all fallbacks instead of
-only removing the generic one. The register layouts and programming
-differ between meson8, gxbb, gxl, g12a and s4, while gxm matches gxl
-and meson8b matches meson8 in the driver. In v4 I'll use:
+Jonathan
 
-  compatible:
-    oneOf:
-      - enum:
-          - amlogic,meson8-cvbs-dac
-          - amlogic,meson-gxbb-cvbs-dac
-          - amlogic,meson-gxl-cvbs-dac
-          - amlogic,meson-g12a-cvbs-dac
-          - amlogic,meson-s4-cvbs-dac
-      - items:
-          - const: amlogic,meson-gxm-cvbs-dac
-          - const: amlogic,meson-gxl-cvbs-dac
-      - items:
-          - const: amlogic,meson8b-cvbs-dac
-          - const: amlogic,meson8-cvbs-dac
 
-> This is just confusing and with several comments unaddressed I am
-> assuming you just send us slop.
-
-Fair enough. I already dropped $nodename, trimmed the parent syscon
-text, reduced to one example and updated the HHI sysctrl example in v3,
-and ran dt_binding_check/CHECK_DTBS=y, though I missed the free-form
-text and over-corrected the fallback compatible. I'll fix both and
-wait for any other reviews before sending v4 next week.
-
-Best regards,
-Cheng Li
