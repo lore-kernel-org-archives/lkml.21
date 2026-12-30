@@ -1,48 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798612652;
-	b=oSV/Hn09do38XCKLrM5xZxL8t6GbLVzrYvr4LxBHbrT0CDZGodxB5xhY3jmhOn3A+Aj0
-	 MN9S75QeUCNvDyZ+pPiR3xQcBUSznV4n48/rapQN3JOjIBmNyjxYPXXrw6sSuSiTfKGRM
-	 QCYj1AXsObQT+TkAykGcvdZ7NbXmmaIQepdOD3z9O4GbZE1Qm8LhW/tRKYK61PLL71kjr
-	 LhE8lcmKRkbVn9ftgv17T2u2Lm89jChzSzYf2bJ3D/ETWS+8ylHRagbXUs8SWzArVA9uE
-	 ia9tuj8znvlGOu6iZjhyFa5B1S7CXKuupoUtEjSR86VaXk7ekmO8zRjzJ8HwEAVqYvw==
+	b=PA0pEXqbCRzIBoI/DkcKZ1umrMEaz26vKDpAVzWfXuuRjP0i3lO21bAXOepB/SMebWPo
+	 WJmDB+p4uJ/8dsXjgHeBVaIHbyeKSTqOA9bukzFqGeY5Y+rvUPqOupM5KZ6LjWDt6KG18
+	 W+UQRDukNC4YDo7JHEY8WGH1hktY1n6ExizobQZCr0PXviAnEbH3tTvrfAp/Urq3G0Ql7
+	 w72vtgwKXhGblyCmFJl2IYWURB+xvA4oYxXjjz68fOq1vWWbcOl0c8QIK665jZwblpO7F
+	 1nP8gPk7axA0LYcYGrEgJVDt8iJwFt1xJk+kjnMVMYg1vtGnyfRtVI3vUDPCL1VPj4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798612652;
 	h=DMARC-Filter:Received:Received:From:To:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=G1HJooQg5D/HfV8/JH+EMJe1iIQ+H4O79fNlZgXsL1k=;
-	b=mXHLWVOiev4IgxZjQnx5CElLeEByGvvUElnpPsq1L9vXPyvTgpVUKw6QdczMi8n5xGPT
-	 yaW9/qPB88barfF6iX0uLi3Yri7ykcJxo+UUEK14wO2Wx5ps+50ShhlqbY/DDZxB6GLl0
-	 86HBypIH9VXrg+I9WmSpuJbHFGMPMQ7pM0P5tZweCyYpDLRy/bR6Of2deleq5sJ4KqQ9J
-	 k6efnMFZVyDu481pKtdW2jyOa0dTwNC4Om3IlvvJga6y+92Tt09KpwsC5YAD9jxvP45BN
-	 F7URVnIe8F7800jAPzuqzb3bu6IYcxm0/KXB7wgovooSwSHhoIAuLHJogAUHPVPzArQ==
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=L79hPUFJB34OIu9PfrYVx9e9GfnBfNQqp/90gE+RRBs=;
+	b=I14PmSV7lrbm//iKch5qrP6DjFXLP4Avyqcunjwr1cUHGTB42AMOcc5CgWZs/VpZUQFT
+	 FdV36KGqwG9HkJYh/imTptxWw3r2UQjOPQLQZEcUASGLvkCku6ZFPM6Fbf91paMsHgpxP
+	 WlFKJ1Bp9IqmnPbjpx4FNNaqGuDPAa/r+l0PjvxnU/1aLs3KWE7Cb5p0IiU45/Ii7qELS
+	 AH8WgRwfy6F/6YSY7VwpTyZ68EbfCcq8G8TZyDO9IdTQKjnMqJZggHHmr+0EmjrGit2y9
+	 lJ1m8KQk4ftc1Can/bZ9e/pKZULMVVr7enSzNuHc8xG7NE9nyQllbORYj7lPCcn+hnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=loongson.cn;
 	spf=pass smtp.mailfrom=loongson.cn;
 	arc=none smtp.remote-ip=114.242.206.163
 Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4044F606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 420C7606A684
 	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:37:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4044F606A335
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 420C7606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
 Received: from loongson.cn (unknown [123.138.236.242])
-	by gateway (Coremail) with SMTP id _____8Ax29GgpjRrH3YtAA--.16144S3;
-	Wed, 30 Dec 2026 14:37:20 +0800 (CST)
+	by gateway (Coremail) with SMTP id _____8BxLNKepjRrF3YtAA--.55940S3;
+	Wed, 30 Dec 2026 14:37:19 +0800 (CST)
 Received: from linux.localdomain (unknown [123.138.236.242])
-	by front1 (Coremail) with SMTP id qMiowJAxILOdpjRrf6sAAA--.3778S6;
-	Wed, 30 Dec 2026 14:37:20 +0800 (CST)
+	by front1 (Coremail) with SMTP id qMiowJAxILOdpjRrf6sAAA--.3778S2;
+	Wed, 30 Dec 2026 14:37:18 +0800 (CST)
 From: Tiezhu Yang <yangtiezhu@loongson.cn>
 To: loongarch@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 4/7] selftests/bpf: Enable UHMUL and SHMUL tests for LoongArch
-Date: Wed, 30 Dec 2026 14:37:12 +0800
-Message-ID: <20261230063715.13495-5-yangtiezhu@loongson.cn>
+Subject: [RFC PATCH 0/7] LoongArch: BPF: Add support for HMUL and stack arguments
+Date: Wed, 30 Dec 2026 14:37:08 +0800
+Message-ID: <20261230063715.13495-1-yangtiezhu@loongson.cn>
 X-Mailer: git-send-email 2.42.0
-In-Reply-To: <20261230063715.13495-1-yangtiezhu@loongson.cn>
-References: <20261230063715.13495-1-yangtiezhu@loongson.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,79 +50,67 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJAxILOdpjRrf6sAAA--.3778S6
+X-CM-TRANSID:qMiowJAxILOdpjRrf6sAAA--.3778S2
 X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
-X-Coremail-Antispam: 1Uk129KBj93XoWxJr48CFWxKFW7uFyUJrykXrc_yoW8KrWfpa
-	1kuasxt3yrAw17uF1rCF4UWFy5WFn7urWjvw48trWrJ3WUJr9Fqrs7KF15Gr90gFWF9wsY
-	vF1I9345Z3y8AwcCm3ZEXasCq-sJn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7ZEXa
+X-Coremail-Antispam: 1Uk129KBj93XoW7Zr45Jr43uw4kCF4rAw1xtFc_yoW8Zryrpa
+	4kZF9IqFn7CF42v3W7AFWUuryUtFnY9a4Ykr4rArWjkF1UJry5XF4xKFsxXwn8J3yxurnY
+	v3WI93sxJa18X3cCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
 	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
 	0xBIdaVrnRJUUUkYb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r106r15M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
 	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
 	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
 	6r4UJVWxJr1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I27w
-	Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jw0_WrylYx0Ex4A2jsIE
-	14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x
+	Aqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF1lYx0Ex4A2jsIE
+	14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCF04k20xvY0x
 	0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E
 	7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jrv_JF1lIxkGc2Ij64vIr41lIxAIcV
-	C0I7IYx2IY67AKxVWUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF
+	C0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF
 	04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7
-	CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU8QJ57UUUUU==
+	CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU1QVy3UUUUU==
 
-As the LoongArch JIT supports the UHMUL and SHMUL instructions,
-enable the corresponding BPF selftests in verifier_hmul.c and
-verifier_hmul_arena.c for LoongArch.
+This series is based on the latest torvalds/linux.git tree.
 
-Before:
-  $ sudo ./test_progs -t verifier_hmul | tail -1
-  Summary: 2/0 PASSED, 3 SKIPPED, 0/0 FAILED
+Since the merge window is currently open, these patches are sent
+as an RFC to gather early feedback.
 
-After:
-  $ sudo ./test_progs -t verifier_hmul | tail -1
-  Summary: 2/20 PASSED, 0 SKIPPED, 0/0 FAILED
+I will do more testing and send formal patches after the merge
+window.
 
-Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
----
- tools/testing/selftests/bpf/progs/verifier_hmul.c       | 3 ++-
- tools/testing/selftests/bpf/progs/verifier_hmul_arena.c | 4 ++--
- 2 files changed, 4 insertions(+), 3 deletions(-)
+Tiezhu Yang (7):
+  LoongArch: BPF: Unify sign_extend() and emit_abi_ext()
+  LoongArch: BPF: Optimize signed word loads with ldptr.w
+  LoongArch: BPF: Add support for UHMUL and SHMUL
+  selftests/bpf: Enable UHMUL and SHMUL tests for LoongArch
+  LoongArch: BPF: Remap BPF_REG_0 and REG_TCC
+  LoongArch: BPF: Add support for stack arguments
+  selftests/bpf: Enable stack argument tests for LoongArch
 
-diff --git a/tools/testing/selftests/bpf/progs/verifier_hmul.c b/tools/testing/selftests/bpf/progs/verifier_hmul.c
-index acd92355c636..47f70467240d 100644
---- a/tools/testing/selftests/bpf/progs/verifier_hmul.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_hmul.c
-@@ -25,7 +25,8 @@
-  */
- 
- #if defined(__TARGET_ARCH_x86) || defined(__TARGET_ARCH_arm64) || \
--	(defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64)
-+	(defined(__TARGET_ARCH_riscv) && __riscv_xlen == 64) || \
-+	defined(__TARGET_ARCH_loongarch)
- 
- /*
-  * BPF_PROG_TEST_RUN reports a 32-bit retval. Fold both halves of
-diff --git a/tools/testing/selftests/bpf/progs/verifier_hmul_arena.c b/tools/testing/selftests/bpf/progs/verifier_hmul_arena.c
-index b4bcfb6b9646..47ba2437a5c9 100644
---- a/tools/testing/selftests/bpf/progs/verifier_hmul_arena.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_hmul_arena.c
-@@ -20,7 +20,7 @@ struct {
- SEC("syscall")
- __description("UHMUL64 with arena pointer dst")
- __failure __msg("UHMUL/SHMUL with arena pointers are not supported")
--__arch_x86_64 __arch_arm64 __arch_riscv64
-+__arch_x86_64 __arch_arm64 __arch_riscv64 __arch_loongarch
- __load_if_JITed()
- __naked void uhmul64_arena_ptr(void)
- {
-@@ -39,7 +39,7 @@ __naked void uhmul64_arena_ptr(void)
- SEC("syscall")
- __description("SHMUL64 with arena pointer src")
- __failure __msg("UHMUL/SHMUL with arena pointers are not supported")
--__arch_x86_64 __arch_arm64 __arch_riscv64
-+__arch_x86_64 __arch_arm64 __arch_riscv64 __arch_loongarch
- __load_if_JITed()
- __naked void shmul64_arena_ptr(void)
- {
+ arch/loongarch/include/asm/inst.h             |   2 +
+ arch/loongarch/net/bpf_jit.c                  | 157 +++++++++++++++---
+ arch/loongarch/net/bpf_jit.h                  |  27 +--
+ arch/loongarch/net/bpf_timed_may_goto.S       |   6 +-
+ .../selftests/bpf/progs/aggregate_arg_kfunc.c |   2 +-
+ .../bpf/progs/btf__stack_arg_precision.c      |   3 +-
+ .../bpf/progs/btf__verifier_stack_arg_order.c |   3 +-
+ .../plain_c_tracing_stack_arg_tailcall_tgt.c  |   2 +-
+ .../bpf/progs/plain_c_xdp_lb_bench.c          |   3 +-
+ tools/testing/selftests/bpf/progs/stack_arg.c |   3 +-
+ .../selftests/bpf/progs/stack_arg_kfunc.c     |   3 +-
+ .../selftests/bpf/progs/stack_arg_precision.c |   3 +-
+ .../bpf/progs/tracing_struct_int128_tgt.c     |   6 +-
+ .../bpf/progs/verifier_aggregate_arg.c        |   2 +-
+ .../selftests/bpf/progs/verifier_hmul.c       |   3 +-
+ .../selftests/bpf/progs/verifier_hmul_arena.c |   4 +-
+ .../selftests/bpf/progs/verifier_jit_inline.c |   4 +-
+ .../bpf/progs/verifier_kfunc_uninit_multi.c   |   2 +-
+ .../selftests/bpf/progs/verifier_ldsx.c       |   6 +-
+ .../selftests/bpf/progs/verifier_passes.c     |   2 +-
+ .../selftests/bpf/progs/verifier_stack_arg.c  |   3 +-
+ .../bpf/progs/verifier_stack_arg_order.c      |   3 +-
+ .../selftests/bpf/progs/verifier_tailcall.c   |   3 +-
+ 23 files changed, 180 insertions(+), 72 deletions(-)
+
 -- 
 2.42.0
 
