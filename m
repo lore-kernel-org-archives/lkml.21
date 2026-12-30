@@ -1,103 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798613841;
-	b=JqtlsEgdNg5gzafv5/d1rTOSNK7dSNTNrWwi2DTGWGkczHs3lGSBLtkyvx7sU0otD8uc
-	 b+XPpT0fNVKNvxhfWE+HgS9DX8OBWNxwCb762/8NJd6NFzm2E9c1ny3Fm397x1gk15x0+
-	 zqFP8MEmWjf6Yvch/4cSKzNEyLJLs6yc4M1566YKnn1uso4qpdyFcO0BsomJza6A21GdT
-	 lGVA5mY7RL5YviPXY+SduySr3qP4203Txfauo331u6K0nBUsDFbxQSb2h9oOI8Ci1VBu+
-	 olaHGb7SjyVAkUwjeEbT24Ou3EBIRhRFXr7p0tde9YvzFl/LwV2ymfKu+XxrzLUemIQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613841;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:MIME-Version:In-Reply-To:References:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=zyo8Uvl70VnZNmR2YsQ9M6GPNkURdagrhTelYspcjt4=;
-	b=mAiezUODIzUtbbYaFfg2tEeMX6yhVTXtZhPdMVZc+3cG+/UHH54KCIAtAJZiVl2M4aX7
-	 yw1dFRnNlDOH3ox9AyC+BmZnBgeVl6QVSDa+IXw14iuYEWvSbagvUzZLcQke0I19CVG7X
-	 JAwqSnUp72Rb/SE6jEcXXPkcYcrx5IYaTwIH+a+xIkohjAHhBADb4yeOY87a8h6boIjNs
-	 3CdB+gcZM7XVR7uxaR3nHiBW1UAjBsKn0MC1IVt+L04lDOM/TJ+SuBDc3Z4mqlp/zsP1B
-	 fcw2bd1cFBL8vGfViu1lpq1LkGHxR3C6r5qPHtlZxVI3QWKoyKDIgCzL1KGCA9DH7YQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="bENKN/z/";
-	arc=fail smtp.remote-ip=209.85.208.41
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798613896;
+	b=ntDmWMx61/I95+JhsYrEZfmAhF1xyvQArvrCfE7KHAEoh6sDGfOQvrPBZB1OLpm+ilpU
+	 Qhqdrx5kuArR6KMP03Fe72QPwrsx79iqic8pzot1qSktFzoeUV5e6rWbmWtmn+Eaw4GCf
+	 NuhWBwAEPkgGVIpz1J2Z7GFTV3bIfuvnTtyr1dnnDRiThxqINLJpxKTJuIjq3HT29paXt
+	 5zbwj2OuwS/rw+EtteKrnHla1OG4Zym0sHLHq19GbkF9EJPkpGxbsPUW0ImafpEuFAjPY
+	 Snm2mvx51NE7q+M9X3pjxqKD309aeztvsT0fr/6xHFNyFXi3rrS4iQDbFYhTX0pyi4Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798613896;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=a2sndE1gJc0czW44GvJpGpGFaLpvRU+v3kAAlurHVfs=;
+	b=UDvWOLtApAvecZJ/BwVfwpylnYlV5hfcc033yCYW17elyIXkMxjs/mrmKdp/4hNsftd4
+	 /z/2tQsIqTEI1Y4pGSN2KB5oNwEjfHRCX7rKdDErhge3LZucOf9u56tapTsmQY4DBLGMU
+	 wz1RDcPqZzX206/Q76ZavaV3ZP7V7uKOV9D1IViHoXX0lgQU6MKUY4xAs0X0DA37IQy+V
+	 fTh3OrMqqP0N2vYMgmMI2ca+vSDJqxg+GHQus0joJbNg/hdvoMUvi/McTzLBR06F/vDni
+	 QM+1PsEW7m6KWfM+n42ayIjAjVolhfW9y4R3N0AXfLGrz5IZLsiFq9Kq5+4ypH8t/0Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=V6OsYWs2;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2327606A682
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:57:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2327606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA8FD606A31F;
+	Wed, 30 Dec 2026 06:58:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA8FD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bENKN/z/
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6de557d8be2so2616037a12.3
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 22:57:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798613839; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JJWBiR2V2/XhMXRCvkiVy3nqt6oGwx87n9Fx3bwU+ieH2a3gB0kNLYgbTK/UQq2MpI
-         SvMtlxDkbHAZFLB3wuovPIUSwzGen2sTFpAF8wFa1V8wKPQ3+8RcPoAkXFV1nMb8uYDC
-         MJTIeiz9vnMc4I7+ZbAQ48ilAKSpgXh4bXrK/j3YRPl4OyhME4QMy9D6H7EEf/fGD2EM
-         eTaDFx1PXgdzDZRD+iKm8CKCyUwN4t6woUl2joDA3DwyRFgLblHK1NlBWE7lRNDnHkUh
-         oQMf5t+jrgSwK5SCtl+qBNajAtydztA43YceuuxMfFSgNyI6EC/Xr3rbTxrNTp3NeT0x
-         VDbg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:references:in-reply-to:mime-version
-         :from:dkim-signature;
-        bh=zyo8Uvl70VnZNmR2YsQ9M6GPNkURdagrhTelYspcjt4=;
-        fh=7ZM3YlFPldDpH7t8q7gxqeVxONEBmEXa6y6puyA+kqQ=;
-        b=AbnBz0saZD+4O+TdxIfEhZ5yGjlMt4pvko4P/aN15h2eCclpwIRWDQnbFx9Ez2QskV
-         zf18to9qJrE7hTIjrLhl6Y+KfyaGQmEFm4QA0CfcOZIkZfR1Jdz0D/F36BnUiijO+3+0
-         LB9AAUwM8TDz6uXWlonnbN/TzorUhsvNdhVn5PWw7+lDovZVn8mzowGyBczDUAgN/ruE
-         WE8fmD8iLnGdU84cl42seFJ8Gbl/7MScv0leMGrD/EodG0R5X2Aj7CUq38QxAJNMVvpA
-         U35vfl/y0dFc+hFIi/hhJzJdLtidOfEGEFG0xM8dVNBVEbMGC2C5aLsMTd9DY/OVUi3N
-         mvlg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798613839; x=1799218639; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :mime-version:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zyo8Uvl70VnZNmR2YsQ9M6GPNkURdagrhTelYspcjt4=;
-        b=bENKN/z/iNc3SckURYFssIUQ/W7RAJr7HEHFR5SACArJVIeLvzcnIBpoN0HL3RPF3B
-         BRBKcgP/vod3Y92OQI1BjW1A1uLk3hnFCnuMnXf2N/ka6uNRR7R3VImC1Mu3YvyLHEqJ
-         RpYrfudWq8tyPr6YcmZHEGZEeCezA3IOWG0El+lHIY2Dh955tr2ZNMCNPytlrgdQsnKW
-         VvdwdLBhpFxP+T0P0ajIc9eyB9blIOp8MmjRVNbhnoPU9UWwR/kIqrAk4796PVPpZDIO
-         fpbg0WJ+Rybf1sOlf0e12FKBTmqtqXxaDPrrTqDuddg14mRxksPAZlywgfxA3Ry4I3c2
-         ffRA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798613839; x=1799218639;
-        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
-         :mime-version:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=zyo8Uvl70VnZNmR2YsQ9M6GPNkURdagrhTelYspcjt4=;
-        b=n/geTJ957zc4tGHV1TslfgaxWzEwyrZ7TtymMEkzGIN3q7PEdA9Ok0K1V9R2TAWGhm
-         X3VvX+wfJuuOiLVcXO0iIVJsCr8Gsb7wA+2g5LuHD/6GGyUcdHLRG331NpusbX1kz0VG
-         BK/oRdxrS/fWDUOdj22LFssmcmjewPTO6PY+HUSLsimhsYXXJOMiuxUx49BEqnW461ba
-         PNw+ryyW1qYWPQhv0O7lNDXJVNJcEnDERme+lEiqiJ7AKYiJCc+0CUBYSzkikmEu5UZt
-         vR27qi/jiOwWIdALZMfROfWtBZNnBpnfCAptcTAWvz5+/t/USsyLoaOHt3I8Hli110P5
-         RQZA==
-X-Forwarded-Encrypted: i=1; AL+hErE0GCPO2M2GKQ+zh7+1/8MefiADY6dZP7QnLCW8cBcNqUfqQddtXw4vF8Tv2uSdRw5CBfEueIO5fjQWl4c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEX0111ysRNeoH+gX7yGrfBYIh88dGpskKTK3oedKCAiXiEvKv6
-	N6BowszdDLiLGnPDfq5rBQ12UczfrsBfEVUV0DDQuaIVgVORl1Vln1DX8/6rdJRz4EuXKd2a7lW
-	4Z/iMMpjP4SG21NqCTUelBtpF9QKyWw8=
-X-Gm-Gg: AZFdTZeUROJ5urAGTRcD3eIlTiIia5fT8hXlMs4N4C4aHLRhCkrhe7T8I20UkulUfUa
-	OiqibT0n6QXz2/srRZazWm3Nu+oxlYt5IjAtUm0skwwqGub17V2WxKDNxbpWI94vZ2CWmYsJ7N9
-	0L9HEb/AFl4bW2qA7RAifnrikLykln8WPqLseTi2/4CQRFBWYzUL00o2TbxAwJWkzMtDx0ossf2
-	NoJbTu9FRbiZh1Z9DFrQDnHDpMT3fe6+f9g36TNuMDuw3K9x5Al/H/GLQVQp/Qm2Fdtr+k81eHp
-	w5hqSrtiM+iibc7R9h2eyysyw/hfE7gMMI8G5/8VZJNdQfSz6cX0JnhFcqqimYQt0KpHTDoByxy
-	sLqwiqVYprjFt6cvEJomoXoXMT4lUf23dYtNseo652EXG8WLnshdTyN0gNMuoSnRPo/HruOp9jW
-	ssVis6Uehoo8j49Q==
-X-Received: by 2002:a05:6402:13d5:b0:6d3:7a3:300a with SMTP id
- 4fb4d7f45d1cf-6d307a330cbmr13681090a12.22.1798613838921; Tue, 29 Dec 2026
- 22:57:18 -0800 (PST)
-Received: from 844359873254 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 30 Dec 2026 00:57:17 -0600
-From: Marco Sousa <marcomsousa@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=V6OsYWs2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=a2
+	sndE1gJc0czW44GvJpGpGFaLpvRU+v3kAAlurHVfs=; b=V6OsYWs2CsPbW1/jA7
+	a+OLxX5XFWqRlVNCC/pelk3jlSTN9R3sqDWG+Kr7Ux1RXOmu8l8z/B8hYq6uX5lA
+	mdKPi+QPrZUXyRM29fPJPaipPCURObpQxpLtPlQc72XPECSDcyJGuyCwXlTYFYrg
+	vbukG0w7FRmlFf2MeS1fy2pPk=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3XyN7qzRrwZA_SA--.4578S2;
+	Wed, 30 Dec 2026 14:58:04 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Hans Verkuil <hverkuil@kernel.org>,
+	Zhipeng Lu <alexious@zju.edu.cn>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] media: cx231xx: Clear stale pointers and num_bufs on init OOM
+Date: Wed, 30 Dec 2026 14:58:03 +0800
+Message-ID: <20261230065803.2569726-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,120 +62,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261228-amd-usb4-rp-no-msi-v3-0-d97ed5239f2a@kernel.org>
-References: <20261228-amd-usb4-rp-no-msi-v3-0-d97ed5239f2a@kernel.org>
-Date: Wed, 30 Dec 2026 00:57:17 -0600
-X-Gm-Features: Aa3M54qMfIztvUCi0wMzXYGRDBDvxgw_P8Cx78vQd2oAGpOPcI_YkrATqjtJcUg
-Message-ID: <CAHRsBfatWhVnznVyZAh3e9JkJ+P2d1R-TPUB3w9BCVd+5T_U0A@mail.gmail.com>
-Subject: Re: [PATCH v3 0/3] PCI: Disable PME IRQ in D3 on AMD USB4 tunneled
- Root Ports
-To: superm1@kernel.org
-Cc: bhelgaas@google.com, westeri@kernel.org, lukas@wunner.de, tglx@kernel.org, 
-	mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com, 
-	x86@kernel.org, linux-pci@vger.kernel.org, linux-usb@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, SHD-ISAC@outlook.com, igotmysoul@gmail.com, 
-	jcurzone@gmail.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3XyN7qzRrwZA_SA--.4578S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxZr4kCF15JFyrGF4rAF47Jwb_yoWruF4kpa
+	yUXFyUJayUJryDurnrG343WF1jy3WDWFZ5GFy7J3WDWr1UGrn5Ja1Fvw129Fy5uan2vasY
+	vw18XrWUta1vya7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jn-B_UUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hzxQms0q3ymeAAA3X
 
-Hi Mario,
+cx231xx_init_isoc(), cx231xx_init_bulk(), and cx231xx_init_vbi_isoc()
+set num_bufs before allocating the urb and transfer_buffer arrays. On
+early OOM, cx231xx_init_isoc() frees dma_q->p_left_data or urb without
+clearing them. cx231xx_init_bulk() and cx231xx_init_vbi_isoc() free
+urb without clearing it either.
 
-I tested [PATCH v3 0/3] (applied cleanly onto v7.3.6-arch1, exact
-diffstat match, local pre-enum workaround disabled, with
-pci_acpi.dyndbg=+p and thunderbolt.dyndbg=+p) on my ASUS Zenbook S 16
-(UM5606WA, AMD Ryzen AI 9 HX 370 / Strix Point, BIOS UM5606WA.321,
-0000:00:01.1 [1022:150a], FADT PCIEXP_WAK=0) with an HP Thunderbolt Dock
-G4 (Goshen Ridge 8086:0b26 + igc 8086:5502).
+cx231xx_close() and cx231xx_usb_disconnect() call the matching uninit
+helpers unconditionally. Non-zero num_bufs sends teardown into loops
+over NULL or freed arrays. That causes a NULL dereference or
+use-after-free, followed by double-freeing urb (and p_left_data on the
+isoc path).
 
-Short result: the series DOES eliminate the D3 PME MSI Unsupported
-Request error and stale RootSta.PMEStatus, but it does NOT fix
-Bugzilla #222327 on this machine. 0000:00:01.1 still remains stuck in
-D3cold on both cold boot and awake hotplug because ACPI GPE 0x1A never
-fires when the USB4 PCIe tunnel activates. Please drop my Closes: tag
-from Patch 3/3 (or keep Bug 222327 open).
+Set num_bufs only after both urb and transfer_buffer allocations
+succeed. Clear freed dma_q->p_left_data and urb pointers on error.
 
-1. Quirk active and DPC not granted by _OSC:
+Found by LLM-assisted static analysis. Tested in x86_64 QEMU (KASAN and
+lockdep) with a synthetic direct-call harness invoking
+cx231xx_init_isoc()/uninit_isoc() under failslab fault injection. Not
+tested on real USB cx231xx hardware.
 
-  [    1.729275] acpi PNP0A08:00: _OSC: platform does not support
-[SHPCHotplug AER LTR DPC]
-  [    1.729733] acpi PNP0A08:00: OS native features: SHPCHotplug-
-PCIeHotplug+ PME+ AER- DPC- LTR-
-  [    1.746056] pci 0000:00:01.1: Disabling PME IRQ in D3 for USB4
-tunneled root port
-  [    1.746100] pci 0000:00:01.2: Disabling PME IRQ in D3 for USB4
-tunneled root port
+Fixes: e0d3bafd0258 ("V4L/DVB (10954): Add cx231xx USB driver")
+Fixes: 64fbf4445526 ("[media] cx231xx: Added support for Carraera, Shelby, RDx_253S and VIDEO_GRABBER")
+Fixes: 5d3c8990e2bb ("media: cx231xx: fix a memleak in cx231xx_init_isoc")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ drivers/media/usb/cx231xx/cx231xx-core.c | 8 ++++++--
+ drivers/media/usb/cx231xx/cx231xx-vbi.c  | 3 ++-
+ 2 files changed, 8 insertions(+), 3 deletions(-)
 
-2. Cold boot (dock connected, workaround disabled):
+diff --git a/drivers/media/usb/cx231xx/cx231xx-core.c b/drivers/media/usb/cx231xx/cx231xx-core.c
+index d8312201694f..2703ea8162f6 100644
+--- a/drivers/media/usb/cx231xx/cx231xx-core.c
++++ b/drivers/media/usb/cx231xx/cx231xx-core.c
+@@ -998,7 +998,6 @@ int cx231xx_init_isoc(struct cx231xx *dev, int max_packets,
+ 		return -ENOMEM;
+ 
+ 	dev->video_mode.isoc_ctl.isoc_copy = isoc_copy;
+-	dev->video_mode.isoc_ctl.num_bufs = num_bufs;
+ 	dma_q->pos = 0;
+ 	dma_q->is_partial_line = 0;
+ 	dma_q->last_sav = 0;
+@@ -1024,6 +1023,7 @@ int cx231xx_init_isoc(struct cx231xx *dev, int max_packets,
+ 		dev_err(dev->dev,
+ 			"cannot alloc memory for usb buffers\n");
+ 		kfree(dma_q->p_left_data);
++		dma_q->p_left_data = NULL;
+ 		return -ENOMEM;
+ 	}
+ 
+@@ -1033,10 +1033,13 @@ int cx231xx_init_isoc(struct cx231xx *dev, int max_packets,
+ 		dev_err(dev->dev,
+ 			"cannot allocate memory for usbtransfer\n");
+ 		kfree(dev->video_mode.isoc_ctl.urb);
++		dev->video_mode.isoc_ctl.urb = NULL;
+ 		kfree(dma_q->p_left_data);
++		dma_q->p_left_data = NULL;
+ 		return -ENOMEM;
+ 	}
+ 
++	dev->video_mode.isoc_ctl.num_bufs = num_bufs;
+ 	dev->video_mode.isoc_ctl.max_pkt_size = max_pkt_size;
+ 	dev->video_mode.isoc_ctl.buf = NULL;
+ 
+@@ -1135,7 +1138,6 @@ int cx231xx_init_bulk(struct cx231xx *dev, int max_packets,
+ 	cx231xx_uninit_bulk(dev);
+ 
+ 	dev->video_mode.bulk_ctl.bulk_copy = bulk_copy;
+-	dev->video_mode.bulk_ctl.num_bufs = num_bufs;
+ 	dma_q->pos = 0;
+ 	dma_q->is_partial_line = 0;
+ 	dma_q->last_sav = 0;
+@@ -1168,9 +1170,11 @@ int cx231xx_init_bulk(struct cx231xx *dev, int max_packets,
+ 		dev_err(dev->dev,
+ 			"cannot allocate memory for usbtransfer\n");
+ 		kfree(dev->video_mode.bulk_ctl.urb);
++		dev->video_mode.bulk_ctl.urb = NULL;
+ 		return -ENOMEM;
+ 	}
+ 
++	dev->video_mode.bulk_ctl.num_bufs = num_bufs;
+ 	dev->video_mode.bulk_ctl.max_pkt_size = max_pkt_size;
+ 	dev->video_mode.bulk_ctl.buf = NULL;
+ 
+diff --git a/drivers/media/usb/cx231xx/cx231xx-vbi.c b/drivers/media/usb/cx231xx/cx231xx-vbi.c
+index 338e10148465..ca3dd5134f6e 100644
+--- a/drivers/media/usb/cx231xx/cx231xx-vbi.c
++++ b/drivers/media/usb/cx231xx/cx231xx-vbi.c
+@@ -357,7 +357,6 @@ int cx231xx_init_vbi_isoc(struct cx231xx *dev, int max_packets,
+ 				       dev->vbi_mode.end_point_addr));
+ 
+ 	dev->vbi_mode.bulk_ctl.bulk_copy = bulk_copy;
+-	dev->vbi_mode.bulk_ctl.num_bufs = num_bufs;
+ 	dma_q->pos = 0;
+ 	dma_q->is_partial_line = 0;
+ 	dma_q->last_sav = 0;
+@@ -383,9 +382,11 @@ int cx231xx_init_vbi_isoc(struct cx231xx *dev, int max_packets,
+ 		dev_err(dev->dev,
+ 			"cannot allocate memory for usbtransfer\n");
+ 		kfree(dev->vbi_mode.bulk_ctl.urb);
++		dev->vbi_mode.bulk_ctl.urb = NULL;
+ 		return -ENOMEM;
+ 	}
+ 
++	dev->vbi_mode.bulk_ctl.num_bufs = num_bufs;
+ 	dev->vbi_mode.bulk_ctl.max_pkt_size = max_pkt_size;
+ 	dev->vbi_mode.bulk_ctl.buf = NULL;
+ 
+-- 
+2.54.0 (Apple Git-157)
 
-  [    6.324557] pcieport 0000:00:01.1: power state changed by ACPI to D3cold
-  [    9.615009] xhci_hcd 0000:c6:00.3: power state changed by ACPI to D0
-  [    9.616023] pcieport 0000:00:01.1: power state changed by ACPI to D0
-  [    9.766017] pcieport 0000:00:01.1: power state changed by ACPI to D3cold
-  [   10.683739] thunderbolt 0000:c6:00.5: 0:5 <-> 2:9 (PCI): activating
-  [   10.684382] thunderbolt 0000:c6:00.5: PCIe Down path activation complete
-  [   10.685034] thunderbolt 0000:c6:00.5: PCIe Up path activation complete
+base-commit: 870d766e75582759e2cb3d214a4c39aad4b031ea
 
-  State afterward (before touching lspci):
-  - 0000:00:01.1: D3cold (suspended), wakeup_active_count=1
-  - gpe1A: 1 (only the XHC3 wake at 9.615 s)
-  - IRQ 33 (0000:00:01.1 PCIe PME, pciehp): 1
-  - 0000:01:00.0 and enp96s0: ABSENT
-
-3. Awake hotplug (unplug ~35 s, replug):
-
-  [  168.395760] thunderbolt 0000:c6:00.5: 0:5 <-> 2:9 (PCI): deactivating
-  [  168.720124] xhci_hcd 0000:c6:00.3: power state changed by ACPI to D3cold
-  [  187.111061] thunderbolt 0000:c6:00.5: power state changed by ACPI to D3cold
-  -- replug --
-  [  221.574081] thunderbolt 0000:c6:00.5: power state changed by ACPI to D0
-  [  223.466095] xhci_hcd 0000:c6:00.3: power state changed by ACPI to D0
-  [  224.732725] thunderbolt 0000:c6:00.5: 0:5 <-> 2:9 (PCI): activating
-  [  224.734106] thunderbolt 0000:c6:00.5: PCIe Up path activation complete
-
-  State afterward (before touching lspci):
-  - 0000:00:01.1: STILL D3cold (suspended), wakeup_active_count=1
-  - gpe1A: STILL 1 (did not fire at all)
-  - IRQ 33: STILL 1
-  - IRQ 40 (0000:00:08.3 above NHI0/XHC3, stays in D0): 2 -> 4
-  - 0000:01:00.0 and enp96s0: ABSENT
-
-4. Register proof right after hotplug (`sudo lspci -vvnn -s 00:01.1`):
-
-  Compared to unpatched 7.3.6 (which showed DevSta: NonFatalErr+
-  UnsupReq+, UESta: UnsupReq+, and RootSta: PME ReqID 0009, PMEStatus+
-  PMEPending+), [PATCH v3 0/3] clearly cleaned up those status bits:
-
-    DevSta: CorrErr- NonFatalErr- FatalErr- UnsupReq-
-    UESta: ... UnsupReq- ... (First Error Pointer: 00)
-    RootCtl: ErrCorrectable- ErrNon-Fatal- ErrFatal- PMEIntEna+ CRSVisible+
-    RootSta: PME ReqID 0009, PMEStatus- PMEPending-
-    DpcCtl: Trigger:0 Cmpl- INT- ErrCor- PoisonedTLP- SwTrigger- DL_ActiveErr-
-    DpcSta: Trigger- Reason:00 INT- RPBusy- TriggerExt:00 RP PIO ErrPtr:1f
-
-  And the instant lspci woke 0000:00:01.1 from D3cold, pciehp
-  immediately enumerated 0000:01:00.0 and 0000:60:00.0 (igc / enp96s0
-  NIC Link is Up 1000 Mbps). So the link was healthy (not disabled by
-  DPC) and disabling PMEIE in D3 prevented the UR error, yet ACPI GPE
-  0x1A still never signals GPP0 wake out of D3cold on UM5606WA BIOS
-  321 (FADT PCIEXP_WAK=0).
-
-5. Side effect to note in Patch 3/3:
-
-  Because quirk_amd_usb4_rp_no_d3_pme_irq() clears pme_poll = false
-  whenever acpi_pm_device_can_wakeup() is true, even the
-  d3cold_allowed=0 (D3hot) polling fallback is disabled on systems
-  where _PRW lists GPE 0x1A but firmware never fires it for GPP0.
-
-(I did not run an s2idle test in this state because it would trigger
-the same mid-suspend pciehp D3cold->D0 race and hard hang.)
-
-Given that Joe Curzone's Strix Halo (ProArt PX13, BIOS HN7306EAC.314)
-also has FADT PCIEXP_WAK=0 and exhibited the same stuck-in-D3hot/D3cold
-behavior, what is the right path forward for AMD systems where GPE 0x1A
-never wakes GPP0 from D3cold? Should Linux keep these Root Ports out
-of D3 when FADT PCIEXP_WAK is clear (or via another AMD wake check), in
-addition to preventing pciehp hot-add during pci_pm_suspend()?
-
-Happy to test a v4 or any additional diagnostic patch on this machine.
-
-Thanks,
-Marco
