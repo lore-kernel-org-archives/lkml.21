@@ -1,105 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798613202;
-	b=R0/ppSGhqxjK4F4Ir2EUHntD9EdBWDKj4bLU1Fi/VksfJ1yd3FeZ/UqfTRRY1dD3rtcK
-	 Gzx30E/fsov2WKytwXSxm93flh3YBX4m+VebQefEqPcXyIHsunV1q3sIa0lXWu5iFl/dV
-	 hHKIgqPWVUejl91UbxXa/lV/yEGx5MFMpSroiZ/qE1KU1HtPHaaxMZHMbMTM470C0WOzg
-	 JPnlcXcT36Wne+6OA+ObcK/mwtRFevfRnTiU6z7LZhStMHeIm1SBgyxOyCABAJrPVB9QB
-	 JbftwQaRuj+BCPT+iE1PZNCJoWGErXfuM6z+kWedfqObQjD97y5/g2eOW3qslcFKX7w==
+	t=1798613221;
+	b=412Hdwn4rpwp9QagWM+TFsCMD42l6qbsKjUw8kpKLH35vx6PK5BPADtHi4EEZBhCYeRw
+	 p9hnXHMau7uBOOVkN/x3MeFdFIexfM06hByJ8xndJhhAZE9CvYXJdbMUcBM655CYvHVoJ
+	 LMIdW0I/5B3IHOufcBeVLMBKwM31vK5tP06mw5i9DHSBDdUEYUL57wAz6BtKZ4uBsT8Ts
+	 MtInROftR2a4VHOvz29x8tsR5rHz6zRHDupdd+bp2a/KE+dBUCqtcE3H29x7lM+iyGsAf
+	 QzlGf9h/eioPMF34JylAeXbYrKGCUyk+gaNsygzkU16Won50HPaYgIwdIrbw2esFy4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613202;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=AD4yYsDwBFsZSzQMZJlrTseYWEtQ8z9gCSy6r9F6tD0=;
-	b=CD+6dfnYtrOYjZ9YgktBS8tmvSw8rBXeLz/Z8B+VLUfQhRcrOfugjhAbFZdatWQFqGds
-	 RSuh7uQR1M5ig0Hcs/n7nIEvOzjJaP1XAjTGMIsBj6BN6fEA62/ptz15WUR93cRq+K264
-	 Y6pYULdU5S8BW4gYauLhudFsl5Qn8V/ita9HOsOMgOsD11XbgE5B8JkMHaNIK9gq7/IuO
-	 fWAEtRYgp0nKGidUZmtjgcHeogH4WTZnpUySMMmLWKwIRAi9M0xjSKpxp+P8ez+Nqabmn
-	 d9q05XnbDBUw68GNuYpGCXpAiekMbEt8KZakahgFr8F+hXSx9uXa9IOGQdjLm3Lylww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798613221;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=I79Bfv/6o98SfZqljhjsybqiJIIqcjolpMoRsTY/ChQ=;
+	b=i4VAcq24bogilw/vXmRsmRuRPAwhjVqtRrfRM5HfEs0Xgeh6dnzVxXUzccV21yOYmo2M
+	 s6N/p0xAKeJGa13RVoBlTFgl1ubebY/5SxbPssB7TKIMbGHPHNarty9430pTp7DjcjyDN
+	 ENuD/kxH0loTA+p0vdugiWaLxm88UwVVwlNh2Su6ms57mWKKkQmRMF0Tc4GA25QUFCnpC
+	 KnoRSn1d2xSph44HlKMJ0StkYSrzLZgfSPxEJEI/ndFjAbLwmZgblEtyNvO7LscAhMdmA
+	 k2xi14xx5cgL040orp39uPZwM7Aug/ib81lFAMbhD1xbyUo2Kx1y4c9koMfKeMuOxYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sifive.com;
-	spf=pass smtp.mailfrom=sifive.com;
-	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=HSXIS7t2;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D77DA606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:46:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D77DA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sifive.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sifive.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=HSXIS7t2
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8b271e573adso3169313b3a.2
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 22:46:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sifive.com; s=google; t=1798613201; x=1799218001; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AD4yYsDwBFsZSzQMZJlrTseYWEtQ8z9gCSy6r9F6tD0=;
-        b=HSXIS7t2gwbrURfqC43IHB0Kq1RsvcM0coJNLiwf2pyngad+jCetaJDwjg2L5BULNI
-         snWDkZeCUllJOS6MpzshfJ3csBvO+dq8vmgRTojJeV3/8lI4k1T8Yp4qDn3FL9cvj1R6
-         VHOywX+fbi5imdJ3X6ONFHcQxP2gpfcTfz2APmulN1iEhmYamFLqOysyPrHduaLXM0Ly
-         uH8/eUljybpqatAhqgzlNT2eE4LD89MPJB2+OeduYfc9cYGuS9kdM9evHYG7ZA8qc1n+
-         54bYb7+LSVb/sUZ/5Hj0Xfo4/NrQX3S1jRngELYWrYuaJsmUHSmST+c+L3IVxx5/j7mP
-         dPdA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 334A2606A335
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:47:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 334A2606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-59542d21b00so1684806b6e.3
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 22:47:00 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798613201; x=1799218001;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1798613220; x=1799218020;
+        h=content-type:to:from:subject:message-id:date:mime-version
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=AD4yYsDwBFsZSzQMZJlrTseYWEtQ8z9gCSy6r9F6tD0=;
-        b=u0EQh7M/APb1z8fXOIHVXKJhe7i7GQgj2j0pztS4hRN62bqOEFqB1misq8UnjUdren
-         bT7Dblmbjb9bQv/Uzb3fdoO95EYb6xwNZ1dXvSCPb3R2WAYVB/YxyktOo6dVMbYarTib
-         Go21d7RejxWuG4EjoLdaT2trz+Sn8EQpIQhGf0csC1GPfzlpt7zKZs0x3EqMLn6ZsxxR
-         PuymRMn/+lCQLaSrBx9ToGSaIKLGagIphre4GBfc6w4jHIv27PZYJZzk/Vk7AYQEbT9d
-         DcfuQhTQpV0n+XBfQRL5gpK1M9UrtgmRxtZ/Fv9oj5DFnsaCAF3AAPpuAKEtWYsT9Flb
-         1ulw==
-X-Forwarded-Encrypted: i=1; AL+hErG/DEzgpLTHCNxx1I21vhpJm4FiT+XqshDyD2R3cQr4muUwAOpAmzeWcdTnNnz2Jm3e3GypTjdauMHwrjw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGHVD8H02Hlg/yFOtB+PcU70Ed80c3M6cl3zDgfmeYBGcSmXwty
-	+TIKDTrRFsoaXCT+KjdpmeCV5mZQszgbw7aRii9spgyTfSzSVDf0fV90igR7SZJAqzo=
-X-Gm-Gg: AZFdTZdf+Jgc1oJ57Ndl+w6cBzyzYafVheu/6RdAO571Z4i5Ioa2Jtc5zF42h1mBlsE
-	MeaSmzVDvgY8iwAZe6cUJZVCD69HDq1YnexwwmG4kK/og1GnXqKoRw+mEYiZgDToOLyVZzz30Bz
-	wa58ajj53KLjtcdkjW/vGIxbo0mRGU3eRzh1+2s4CMUBbC9FyfIIA159azaYfCHQdc51ha0EWtl
-	Y1mYsxkiuEJq4kUFSOfdtAdyH8T5M2Ze3cZ70dtUwEkFHhq20HQWEHugwiLz/kjPyiXtgO8CRON
-	AnqpSBT8ReTbJSYdi4Xa/hVoSyQaVRx4BE1It1jAyWhL2Q/aJC8nUhMUEFy+PjHpiNbn+WW7ATM
-	vWl8lVoAeAQ9Uhl2iJvspBnrPmijZvQeIJ/gKtPFTMsNazr9Squ2lgLfXEn2cN11PV9vvZzfu66
-	ocJ5/qhPgDAoxGMnWKadWLPQvchnsC404CScNH3n/xm/3FlBpCZ0AO1pm5qR1om4kSRQZ2KHA8L
-	oC4au4uxKl2et9i8Air6W9/4gr7+weKQU4RCLqn3gV2I1mD+klh1XGBXupO37Diq3dorL5oYiGs
-	J6o+2WDvdDNhlNciWtBqhcN1yy6PrMR3BzBflb96wW97HRwQm7Cfv+KOkQNkV24b45ZEoA==
-X-Received: by 2002:a17:90a:6c90:b0:3bb:bc5b:a344 with SMTP id 98e67ed59e1d1-3bbbc6ae7d3mr13298647a91.44.1798613201044;
-        Tue, 29 Dec 2026 22:46:41 -0800 (PST)
-Received: from localhost ([136.226.240.189])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd5be0efcsm41333303a91.11.2026.12.29.22.46.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 22:46:40 -0800 (PST)
-From: Yu-Chien Peter Lin <peter.lin@sifive.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: sashiko-bot@kernel.org,
-	devicetree@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	samuel.holland@sifive.com,
-	jim.shu@sifive.com,
-	zong.li@sifive.com,
-	greentime.hu@sifive.com,
-	robin.randhawa@sifive.com,
-	raymond.mao@riscstar.com
-Subject: Re: [PATCH] dt-bindings: access-controllers: Add SiFive WorldGuard Checker
-Date: Wed, 30 Dec 2026 14:46:38 +0800
-Message-Id: <20261230064638.4144215-1-peter.lin@sifive.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <sashiko-outbox-258551@kernel.org>
-References: <sashiko-outbox-258551@kernel.org>
+        bh=I79Bfv/6o98SfZqljhjsybqiJIIqcjolpMoRsTY/ChQ=;
+        b=p11mB65cWmw0hfEoCyhDidsNUFiqJ40pqPzeOLFE1vkizwL3DeL6WoXqZOcZsBjXJU
+         uWlLkScta4VUEh7/HYXRHiCTAh/xRL8Db92SiAnXdAxNP/QGWHcQAh3S/dK4ViP7E/cW
+         ZdgffUjfADKq5YYn4UjpDawdg/5F8rylDH4FvkUQ1kDhFUut3HxwKMduAHyxMDuFIfFE
+         oi6bzRjushF7nQlycU+vDvjAKlywfH2qM/AQW6Fh609hwteXO1fxJdVMr+0qLxddIFJW
+         XYiCITHbmEhKLleqC4PJWXj60zC9WixF2fqapbbMot0zm5wwi50WYKAH2QPpRjH9Hdjp
+         u23w==
+X-Forwarded-Encrypted: i=1; AL+hErF38mWNGCg7NJd2ye+ujLhk3IWXdUxY7iS2s7/LGcXG4bknQJM+3/nm8OhNYqVTAzJDppIB9yVmRhYzqz0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGlPchpXSB1aDBwlczQgMOrA9s9wWi0SMOsjhiddsPSOOg8uhUY
+	bpCpu4A4p8CefOsPfcdPsftuikET1i0SlrpOVlvmT26Vwx7gVcRkrmJZJLNL1qSN/jyFbwe1J7O
+	Xf8hXc48UA9rNWyUsiW/2ZizOZzIGDtsnD4C9jQrKly0zQ6A50Td/pomRvjk=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,137 +58,325 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:bce:b0:588:e381:548c with SMTP id
+ 5614622812f47-5899d5b775cmr22091545b6e.61.1798613220159; Tue, 29 Dec 2026
+ 22:47:00 -0800 (PST)
+Date: Tue, 29 Dec 2026 22:47:00 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b34a8e4.c414113d.21e78.1367.GAE@google.com>
+Subject: [syzbot] [ext4?] [block?] possible deadlock in mpol_rebind_mm
+From: syzbot <syzbot+c623550646f9be657bbb@syzkaller.appspotmail.com>
+To: cgroups@vger.kernel.org, hannes@cmpxchg.org, linux-block@vger.kernel.org, 
+	linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, longman@redhat.com, 
+	mkoutny@suse.com, ridong.chen@linux.dev, syzkaller-bugs@googlegroups.com, 
+	tj@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi,
+Hello,
 
-Below are my responses and planned updates for v2.
+syzbot found the following issue on:
 
-> [Severity: Medium]
-> Can the 0xFFFFFFFF sentinel in #access-controller-cells actually guarantee
-> that no access is granted?
->
-> Because wgChecker matches by address range, omitting a partition only
-> denies access if an unspecified catch-all deny policy is active and no
-> other partition overlaps the consumer.  Standard DT marks inaccessible
-> devices with status = "disabled" or omits the node instead.
+HEAD commit:    f69035c81d74 Merge tag 'kgdb-7.5-rc1' of git://git.kernel...
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=146294ed580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=12af03aecade4f19
+dashboard link: https://syzkaller.appspot.com/bug?extid=c623550646f9be657bbb
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=137da4a7580000
 
-Agreed on the 0xFFFFFFFF sentinel. In v2 I will remove the sentinel and
-change #access-controller-cells to 0 so all partition child nodes under a
-wgChecker are active and enforced by the provider, with non-overlapping
-address ranges.
+AI-generated root cause summary:
+Lockdep reports an 8-lock circular dependency linking cpuset_mutex ->
+&mm->mmap_lock -> mapping.invalidate_lock -> &sbi->s_writepages_rwsem ->
+&mk->mk_sem -> tfms_init_lock -> bio_slab_lock -> cpu_hotplug_lock ->
+cpuset_mutex. The cycle is formed because (1) ext4_ext_migrate() holds
+sbi->s_writepages_rwsem for write (and an active journal transaction with
+memalloc_nofs_save()) while calling ext4_new_inode(), which invokes
+fscrypt_prepare_new_inode() and acquires mk->mk_sem; (2)
+blk_crypto_fallback_start_using_mode() lazily calls blk_crypto_fallback_init()
+-> bioset_init() -> bio_find_or_create_slab() (acquiring bio_slab_lock) under
+tfms_init_lock from filesystem/fscrypt contexts; and (3) bio_put_slab() calls
+kmem_cache_destroy() while holding bio_slab_lock, pulling cpu_hotplug_lock
+(cpus_read_lock()) underneath bio_slab_lock. On the cpuset side,
+cpu_hotplug_lock -> cpuset_mutex -> &mm->mmap_lock already exists in
+cpuset_attach() and cpuset_update_tasks_nodemask(), while cpuset_fork()
+(CLONE_INTO_CGROUP) additionally acquires cpuset_mutex -> &mm->mmap_lock without
+holding cpus_read_lock().
 
-I will also document the default violation reporting and lock properties
-(sifive,bus-error-on, sifive,interrupt-on, sifive,lock) directly on the
-wgChecker node so the catch-all policy is explicit.
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=c623550646f9be657bbb
 
-> In addition, sifive,wg-region manually splits 64-bit base and size into a
-> four-cell uint32-array instead of using standard DT address/size encoding
-> or uint64-array, and duplicates a peripheral consumer's reg without
-> defining mismatch or overlap handling.
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+c623550646f9be657bbb@syzkaller.appspotmail.com
 
-wgChecker is not a bus container (a single memory region can sit behind
-multiple wgCheckers on different ingress paths), so ranges does not apply;
-and the protected address range is not a register block belonging to the
-wgChecker itself, so it is kept out of reg. Keeping a 4-cell
-<base_hi base_lo size_hi size_lo> uint32-array follows the usual 64-bit DT
-<hi lo> cell convention without requiring /bits/ 64 in DTS, while
-uniformly covering 34-bit physical addresses on RV32 and 64-bit physical
-addresses on RV64.
+fscrypt: AES-256-XTS using blk-crypto-fallback
+======================================================
+WARNING: possible circular locking dependency detected
+syzkaller #0 Not tainted
+------------------------------------------------------
+syz-executor178/6079 is trying to acquire lock:
+ffff8880795e1bc0 (&mm->mmap_lock){++++}-{4:4}, at: mmap_write_lock include/linux/mmap_lock.h:572 [inline]
+ffff8880795e1bc0 (&mm->mmap_lock){++++}-{4:4}, at: mpol_rebind_mm+0xe3/0x670 mm/mempolicy.c:627
 
-In other words: sifive,wg-region is not a 1:1 duplication of a consumer's
-reg:
-- A single memory node is commonly split into multiple partitions for
-  different worlds.
-- Conversely, one partition may cover multiple adjacent MMIO peripherals,
-  or a device with separate MMIO domains (e.g., APLIC M-mode and S-mode
-  domains) may need distinct partitions with different world permissions.
+but task is already holding lock:
+ffffffff903aafa0 (cpuset_mutex){+.+.}-{4:4}, at: cpuset_fork+0x3ad/0x860 kernel/cgroup/cpuset.c:3856
 
-> Finally, reg allows an arbitrary 32-bit partition ID while sibling
-> properties configure hardware checker slots, without specifying whether
-> reg maps 1:1 to a hardware slot index, how overlapping regions are
-> prioritized, or how the default catch-all slot is configured.
+which lock already depends on the new lock.
 
-In v2:
-- Because #access-controller-cells is now 0 and there is no runtime
-  partition-ID lookup, I will drop #address-cells, #size-cells, and
-  partition reg altogether, using named child nodes matching
-  ^partition-[a-z0-9-]+$ instead. This removes the unused numeric ID and
-  avoids any ambiguity about mapping to hardware slot indices (the trusted
-  agent allocates hardware slots for each partition).
-- Partition address ranges within a wgChecker are required to be
-  non-overlapping, so no overlap prioritization is needed.
-- Default catch-all violation reporting and lock configuration are
-  described on the parent wgChecker node via sifive,bus-error-on,
-  sifive,interrupt-on, and sifive,lock.
 
-> [Severity: Medium]
-> Should M-mode firmware security policy and raw hardware register bitfields
-> be encoded in the Devicetree binding?
->
-> The partition child nodes embed software-chosen policy as raw register
-> values: arbitrary DRAM splits, a 64-bit WID permission bitmap in
-> sifive,slot-permissions, and hardware slot control bits (bus error,
-> interrupt reporting, and slot lock) in sifive,slot-config.
+the existing dependency chain (in reverse order) is:
 
-Agreed on avoiding raw hardware register bitfields. In v2 I will replace
-sifive,slot-permissions with semantic uint32-array properties
-(sifive,read-worlds and sifive,write-worlds) and replace sifive,slot-config
-with semantic properties (sifive,bus-error-on, sifive,interrupt-on, and
-sifive,lock).
+-> #8 (cpuset_mutex){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+       cpuset_full_lock kernel/cgroup/cpuset.c:330 [inline]
+       cpuset_css_online+0x69/0x1c0 kernel/cgroup/cpuset.c:3694
+       online_css+0xbf/0x310 kernel/cgroup/cgroup.c:6130
+       css_create kernel/cgroup/cgroup.c:6210 [inline]
+       cgroup_apply_control_enable+0x9ed/0xda0 kernel/cgroup/cgroup.c:3686
+       cgroup_apply_control+0x9b/0x730 kernel/cgroup/cgroup.c:3770
+       cgroup_subtree_control_write+0xa65/0x1090 kernel/cgroup/cgroup.c:3924
+       cgroup_file_write+0x331/0x8f0 kernel/cgroup/cgroup.c:4638
+       kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:352
+       new_sync_write fs/read_write.c:580 [inline]
+       vfs_write+0x612/0xba0 fs/read_write.c:672
+       ksys_write+0x150/0x270 fs/read_write.c:724
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-> Existing access-controllers provider bindings in the tree (such as
-> st,stm32-etzpc.yaml, st,stm32mp25-rifsc.yaml, and fsl,imx8mp-aipstz.yaml)
-> do not embed firewall policy tables, permission bitmaps, or lock register
-> bits as DT child nodes.
+-> #7 (cpu_hotplug_lock){++++}-{0:0}:
+       percpu_down_read_internal include/linux/percpu-rwsem.h:53 [inline]
+       percpu_down_read include/linux/percpu-rwsem.h:77 [inline]
+       cpus_read_lock+0x3d/0x160 kernel/cpu.c:490
+       kvfree_rcu_barrier_on_cache mm/slab_common.c:2219 [inline]
+       kmem_cache_destroy+0x39/0x180 mm/slab_common.c:573
+       bio_put_slab block/bio.c:163 [inline]
+       bioset_exit+0x3c3/0x4d0 block/bio.c:2031
+       mddev_destroy+0x31/0x50 drivers/md/md.c:842
+       raid_set_free+0x49f/0x4e0 drivers/md/dm-raid.c:806
+       raid_ctr+0xdf0/0x2af0 drivers/md/dm-raid.c:3330
+       dm_table_add_target+0x58d/0xc70 drivers/md/dm-table.c:736
+       populate_table drivers/md/dm-ioctl.c:1602 [inline]
+       table_load+0x325/0x8a0 drivers/md/dm-ioctl.c:1645
+       ctl_ioctl drivers/md/dm-ioctl.c:2212 [inline]
+       dm_ctl_ioctl+0x9ec/0xe10 drivers/md/dm-ioctl.c:2234
+       vfs_ioctl fs/ioctl.c:52 [inline]
+       __do_sys_ioctl fs/ioctl.c:604 [inline]
+       __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-Unlike those bindings which only describe the Linux-visible side of a
-peripheral firewall, this binding is consumed by the trusted agent
-(holding the trusted WID) — e.g., M-mode firmware such as OpenSBI, and
-possibly other DT-based trusted S-mode OSes — to configure static
-boot-time hardware partitioning on Worlds-capable platforms. Having the
-partition schema here allows the complete platform DT to be validated
-with dt-schema in one place.
+-> #6 (bio_slab_lock){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+       bio_find_or_create_slab block/bio.c:130 [inline]
+       bioset_init+0x244/0x7e0 block/bio.c:2072
+       blk_crypto_fallback_init+0xb7/0x440 block/blk-crypto-fallback.c:549
+       blk_crypto_fallback_start_using_mode+0xf8/0x5f0 block/blk-crypto-fallback.c:645
+       fscrypt_prepare_inline_crypt_key+0x51a/0x8f0 fs/crypto/block.c:123
+       setup_v1_file_key_derived fs/crypto/keysetup_v1.c:251 [inline]
+       fscrypt_setup_v1_file_key+0x1ed/0x5e0 fs/crypto/keysetup_v1.c:264
+       setup_file_encryption_key fs/crypto/keysetup.c:535 [inline]
+       fscrypt_setup_encryption_info+0x6e1/0x1460 fs/crypto/keysetup.c:621
+       fscrypt_prepare_new_inode+0x27a/0x3b0 fs/crypto/keysetup.c:796
+       __ext4_new_inode+0x80b/0x3e80 fs/ext4/ialloc.c:1069
+       ext4_ext_migrate+0x726/0x1170 fs/ext4/migrate.c:475
+       __ext4_ioctl fs/ext4/ioctl.c:1734 [inline]
+       ext4_ioctl+0x2311/0x4ba0 fs/ext4/ioctl.c:1963
+       vfs_ioctl fs/ioctl.c:52 [inline]
+       __do_sys_ioctl fs/ioctl.c:604 [inline]
+       __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-> Indexing sifive,slot-permissions directly by numeric WID also freezes a
-> WID-based DT ABI before any RISC-V Worlds or WID bindings exist under
-> Documentation/devicetree/bindings/riscv/, risking an incompatible ABI
-> once those bindings are defined.
+-> #5 (tfms_init_lock){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+       blk_crypto_fallback_start_using_mode+0xb3/0x5f0 block/blk-crypto-fallback.c:641
+       fscrypt_prepare_inline_crypt_key+0x51a/0x8f0 fs/crypto/block.c:123
+       setup_v1_file_key_derived fs/crypto/keysetup_v1.c:251 [inline]
+       fscrypt_setup_v1_file_key+0x1ed/0x5e0 fs/crypto/keysetup_v1.c:264
+       setup_file_encryption_key fs/crypto/keysetup.c:535 [inline]
+       fscrypt_setup_encryption_info+0x6e1/0x1460 fs/crypto/keysetup.c:621
+       fscrypt_prepare_new_inode+0x27a/0x3b0 fs/crypto/keysetup.c:796
+       __ext4_new_inode+0x80b/0x3e80 fs/ext4/ialloc.c:1069
+       ext4_ext_migrate+0x726/0x1170 fs/ext4/migrate.c:475
+       __ext4_ioctl fs/ext4/ioctl.c:1734 [inline]
+       ext4_ioctl+0x2311/0x4ba0 fs/ext4/ioctl.c:1963
+       vfs_ioctl fs/ioctl.c:52 [inline]
+       __do_sys_ioctl fs/ioctl.c:604 [inline]
+       __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-World IDs 0..31 are the 5-bit numeric IDs carried on the interconnect and
-matched directly by SiFive wgChecker v2 hardware. Referencing those
-numeric WIDs in sifive,read-worlds and sifive,write-worlds reflects the
-wgChecker hardware interface itself and does not depend on how future
-RISC-V ISA DT bindings represent Worlds extensions on CPU nodes.
+-> #4 (&mk->mk_sem){.+.+}-{4:4}:
+       down_read+0x45/0x320 kernel/locking/rwsem.c:1584
+       setup_file_encryption_key fs/crypto/keysetup.c:512 [inline]
+       fscrypt_setup_encryption_info+0x5a4/0x1460 fs/crypto/keysetup.c:621
+       fscrypt_prepare_new_inode+0x27a/0x3b0 fs/crypto/keysetup.c:796
+       __ext4_new_inode+0x80b/0x3e80 fs/ext4/ialloc.c:1069
+       ext4_ext_migrate+0x726/0x1170 fs/ext4/migrate.c:475
+       __ext4_ioctl fs/ext4/ioctl.c:1734 [inline]
+       ext4_ioctl+0x2311/0x4ba0 fs/ext4/ioctl.c:1963
+       vfs_ioctl fs/ioctl.c:52 [inline]
+       __do_sys_ioctl fs/ioctl.c:604 [inline]
+       __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-For the preview, the next version of wgChecker node will be:
+-> #3 (&sbi->s_writepages_rwsem){++++}-{0:0}:
+       percpu_down_read_internal include/linux/percpu-rwsem.h:53 [inline]
+       percpu_down_read include/linux/percpu-rwsem.h:77 [inline]
+       ext4_writepages_down_read+0x72/0x230 fs/ext4/ext4.h:1906
+       ext4_writepages+0x1f1/0x4e0 fs/ext4/inode.c:3246
+       do_writepages+0x39a/0x640 mm/page-writeback.c:2569
+       filemap_writeback mm/filemap.c:391 [inline]
+       filemap_fdatawrite_range mm/filemap.c:416 [inline]
+       filemap_write_and_wait_range+0x335/0x3f0 mm/filemap.c:688
+       ext4_zero_range+0x83a/0xf50 fs/ext4/extents.c:4946
+       ext4_fallocate+0x36b/0x400 fs/ext4/extents.c:5101
+       vfs_fallocate+0x714/0x890 fs/open.c:342
+       ksys_fallocate fs/open.c:366 [inline]
+       __do_sys_fallocate fs/open.c:371 [inline]
+       __se_sys_fallocate fs/open.c:369 [inline]
+       __x64_sys_fallocate+0xbf/0x110 fs/open.c:369
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-  serial@c0000 {
-      compatible = "ns16550a";
-      reg = <0xc0000 0x1000>;
-      interrupts = <10 4>;
-      access-controllers = <&wgchecker0>;
-  };
+-> #2 (mapping.invalidate_lock#2){++++}-{4:4}:
+       down_read+0x45/0x320 kernel/locking/rwsem.c:1584
+       filemap_invalidate_lock_shared include/linux/fs.h:1096 [inline]
+       filemap_fault+0x6ab/0x12f0 mm/filemap.c:3632
+       __do_fault+0x139/0x410 mm/memory.c:5733
+       do_shared_fault mm/memory.c:6283 [inline]
+       do_fault mm/memory.c:6357 [inline]
+       do_pte_missing+0x612/0x3540 mm/memory.c:4812
+       handle_pte_fault mm/memory.c:6772 [inline]
+       __handle_mm_fault mm/memory.c:6924 [inline]
+       handle_mm_fault+0x186e/0x3120 mm/memory.c:7091
+       do_user_addr_fault+0xb35/0x1480 arch/x86/mm/fault.c:1343
+       handle_page_fault arch/x86/mm/fault.c:1483 [inline]
+       exc_page_fault+0x6a/0xc0 arch/x86/mm/fault.c:1536
+       asm_exc_page_fault+0x26/0x30 arch/x86/include/asm/idtentry.h:595
 
-  wgchecker0: access-controller@c1000 {
-      compatible = "qemu,wgchecker2", "sifive,wgchecker2";
-      reg = <0xc1000 0x1000>;
-      #access-controller-cells = <0>;
-      interrupts = <80 4>;
-      sifive,bus-error-on = "read", "write";
-      sifive,interrupt-on = "read", "write";
-      sifive,lock;
+-> #1 (vm_lock){++++}-{0:0}:
+       __vma_start_exclude_readers+0x283/0x9b0 mm/mmap_lock.c:124
+       __vma_start_write+0xdc/0x290 mm/mmap_lock.c:147
+       vma_start_write include/linux/mmap_lock.h:326 [inline]
+       mprotect_fixup+0x57e/0xe20 mm/mprotect.c:804
+       setup_arg_pages+0x5a3/0xb30 fs/exec.c:675
+       load_elf_binary+0xd2f/0x2980 fs/binfmt_elf.c:1041
+       search_binary_handler fs/exec.c:1792 [inline]
+       exec_binprm fs/exec.c:1824 [inline]
+       bprm_execve+0x8d2/0x1500 fs/exec.c:1879
+       kernel_execve+0x8af/0x9a0 fs/exec.c:2021
+       try_to_run_init_process+0x13/0x60 init/main.c:1551
+       kernel_init+0xb2/0x1d0 init/main.c:1684
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
 
-      partition-uart {
-          sifive,wg-region = <0x0 0x000c0000 0x0 0x00001000>;
-          sifive,read-worlds = <0 3>;
-          sifive,write-worlds = <0 3>;
-          sifive,bus-error-on = "read", "write";
-          sifive,interrupt-on = "read", "write";
-          sifive,lock;
-      };
-  };
+-> #0 (&mm->mmap_lock){++++}-{4:4}:
+       check_prev_add kernel/locking/lockdep.c:3209 [inline]
+       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+       validate_chain kernel/locking/lockdep.c:3952 [inline]
+       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5284
+       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
+       down_write+0x91/0x200 kernel/locking/rwsem.c:1641
+       mmap_write_lock include/linux/mmap_lock.h:572 [inline]
+       mpol_rebind_mm+0xe3/0x670 mm/mempolicy.c:627
+       cpuset_attach_task+0x18d/0x270 kernel/cgroup/cpuset.c:3347
+       cpuset_fork+0x5ac/0x860 kernel/cgroup/cpuset.c:3868
+       cgroup_post_fork+0x43c/0xaa0 kernel/cgroup/cgroup.c:7416
+       copy_process+0x3fc0/0x4380 kernel/fork.c:2620
+       kernel_clone+0x2d7/0x940 kernel/fork.c:2837
+       __do_sys_clone3 kernel/fork.c:3140 [inline]
+       __se_sys_clone3+0x33c/0x360 kernel/fork.c:3119
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-Thanks,
-Peter
+other info that might help us debug this:
+
+Chain exists of:
+  &mm->mmap_lock --> cpu_hotplug_lock --> cpuset_mutex
+
+ Possible unsafe locking scenario:
+
+       CPU0                    CPU1
+       ----                    ----
+  lock(cpuset_mutex);
+                               lock(cpu_hotplug_lock);
+                               lock(cpuset_mutex);
+  lock(&mm->mmap_lock);
+
+ *** DEADLOCK ***
+
+locks held by syz-executor178/6079: 3, on CPU#0:
+ #0: ffffffff9039aa20 (cgroup_mutex){+.+.}-{4:4}, at: cgroup_lock include/linux/cgroup.h:490 [inline]
+ #0: ffffffff9039aa20 (cgroup_mutex){+.+.}-{4:4}, at: cgroup_css_set_fork kernel/cgroup/cgroup.c:7159 [inline]
+ #0: ffffffff9039aa20 (cgroup_mutex){+.+.}-{4:4}, at: cgroup_can_fork+0x7c/0xf90 kernel/cgroup/cgroup.c:7289
+ #1: ffffffff9039ad90 (cgroup_threadgroup_rwsem){++++}-{0:0}, at: copy_process+0x27d5/0x4380 kernel/fork.c:2456
+ #2: ffffffff903aafa0 (cpuset_mutex){+.+.}-{4:4}, at: cpuset_fork+0x3ad/0x860 kernel/cgroup/cpuset.c:3856
+
+stack backtrace:
+CPU: 0 UID: 0 PID: 6079 Comm: syz-executor178 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
+ check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
+ check_prev_add kernel/locking/lockdep.c:3209 [inline]
+ check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+ validate_chain kernel/locking/lockdep.c:3952 [inline]
+ __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5284
+ lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5941
+ down_write+0x91/0x200 kernel/locking/rwsem.c:1641
+ mmap_write_lock include/linux/mmap_lock.h:572 [inline]
+ mpol_rebind_mm+0xe3/0x670 mm/mempolicy.c:627
+ cpuset_attach_task+0x18d/0x270 kernel/cgroup/cpuset.c:3347
+ cpuset_fork+0x5ac/0x860 kernel/cgroup/cpuset.c:3868
+ cgroup_post_fork+0x43c/0xaa0 kernel/cgroup/cgroup.c:7416
+ copy_process+0x3fc0/0x4380 kernel/fork.c:2620
+ kernel_clone+0x2d7/0x940 kernel/fork.c:2837
+ __do_sys_clone3 kernel/fork.c:3140 [inline]
+ __se_sys_clone3+0x33c/0x360 kernel/fork.c:3119
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f80a4d5fa29
+Code: c0 79 93 eb d5 48 8d 7c 1d 00 eb 99 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 d8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007ffd7a6acdc8 EFLAGS: 00000246 ORIG_RAX: 00000000000001b3
+RAX: ffffffffffffffda RBX: 00007ffd7a6ace38 RCX: 00007f80a4d5fa29
+RDX: 0000000000000000 RSI: 0000000000000058 RDI: 00007ffd7a6ace30
+RBP: 0000000000000000 R08: 0000000000000000 R09: 00007ffd7a6ace30
+R10: 0000000000000000 R11: 0000000000000246 R12: 00007f80a4db8173
+R13: 0000000200000100 R14: 00007f80a4de9ad0 R15: 0000000000000003
+ </TASK>
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
