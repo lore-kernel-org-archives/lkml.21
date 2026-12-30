@@ -1,92 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798613083;
-	b=b1R0z5gmt1sF6FMOTkpb6Is4gkaqjiKeXyY7J8kx1N6PjBUxeJWLSa/lCBuj4rLtDMre
-	 b4E5u3pmRJetDWgTmJg0W3Fpt2SI7bNbaPD4ww/6dP6YYonurG6KoJeFUbMokfWKlNJjJ
-	 Z4JWZQGZzvbmKgA+RhY1VCkfqCZoe4i72m215heDwDarGjRdMTtQX5HvGHxbv76kKzjBy
-	 JLTe3ab5hHsgD3i79n2d02j4MUNADECpKVdnUjywQ8vmS5y3e/fv6LcXoSpih9Xmm4OPF
-	 s4M1X3b6RH6VlaMKY9DLmm41v4lOa00HhtsKN71cxOqZkWGelVK/kdBbvB0vy9gFDRQ==
+	t=1798613089;
+	b=JI7+q3aoFcVuGk3qt41AMzkh9EhTVSgxUrFMQSznpwJ4W2FqTSOiqB/xYI++H4xu2PpC
+	 zWW/EpC42LwgpBpepqmoqETyoqPUlimyoXTDP3qZMBBqZ1Idlzpqc0YPV2/XOpGrYctbA
+	 xKEJ2sDX6Y0vH1PEZJpuBVE3k6EsqDny82f6G72VrBfJUYzd+Bs7cWJuNhSAIH9j6L82Z
+	 p3Mo2zNUS2yzdie61/wtSjvKLFGH61H0HRHahhJgChzz50oqfnXQylT93hTbbFt7QAVcV
+	 zMOAZvvy2peP7gQz2Ksv0XWjvuigM9wZO8GeRH5ieKFzPDm+cpAzO6q52dwGRCeA4Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613083;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xOf3dIf/F/IiApOR8TC+TkmP0EkQD025fUUiHS463Zk=;
-	b=ZCQOonsYs626FwjGHuEkk7b4SgAwCqoDPTABXrysKWBhHga4iGyiJAL3HTi/K+BumY8D
-	 O6PkHo874LD2h9qWPKxTFHyvNIuP1uyMJClrIbpW3RAW9jz4x28ue3T7Dxf0CBrNm01+9
-	 huhlRY3bGwnxF6wR+6Z/Ibo0H681gNf0b8PmfISUWFs9/GIxf34iK3+c/hcvTn7BXra2p
-	 iEJKYrKeCOWENh6lD+fSQozaus7wplJUbH3dx3oNiWRqmZFyID9LBHd0fmBQqXSHkJpsI
-	 0VN09J94ipDcJSCUV1PUrPPZXD+RSMPPmtL4EiR648DZNJIO/usJwYy0p3KZUB6Ievw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798613089;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=3TcduSxVe2Vq9hv3wBYJCSdvf9+hOlesrvvSVWGV8LQ=;
+	b=rVrDZyw6m+b6oHNUzwfjqElsB8ZpLOWv2JIorrsJ9nktcRUsBG10zzyDWVEmxjRfNwGE
+	 g0PsoBFTi8gzxOm+Ffyn6q3us1W5Qp8PX8pzGxCzDeM/JWqSg9TZoiWRn0wmsYkyFM2IN
+	 CnNPpwjUoWGpy0/Hqqh0oNMwce6wy2qbSkU1vrN8wZjBf5o5SXRg/jAFfHHP+Fcm1eAE5
+	 09uySOT6gk37sDYOEeAwKQbkW4sKsMH4MmaYpVYAZYmTS+3GUsSyQVR8jsrEmMuUoPZic
+	 hnOTxObAjztvlmbB5UD3xCO88v/7rMEkZ+Ie1AdkB2ctT26U0GRld7oHHOihhjnZaAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wGzAqnt2;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mKaW0TMF;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D37C606A684
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:44:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D37C606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DC75606A335;
+	Wed, 30 Dec 2026 06:44:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DC75606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wGzAqnt2
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce1bf5f41deso2210201a12.3
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 22:44:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798613082; x=1799217882; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xOf3dIf/F/IiApOR8TC+TkmP0EkQD025fUUiHS463Zk=;
-        b=wGzAqnt2QK/B5DRNU0GjWrQYcQHtl9Im1TRLkUdkm1xflfJLAaDUwwlx8wAF5GRgok
-         7mVXj8G49Ndf6Sa96bMl/DF+CYjjFyZHn38joz+041XshKiCJkzsLcY8QQIChtCSb/8b
-         rlsO5EiefXB14rVqZcNIkDxsNf5zNuzqSabrRoYe2otbRk7dQZtf40mf/ZR6C2802gEC
-         fQJxcUN7xebWyZ4ekrGLBnaRJ+hS4VJf5Kri5HejaByBpdRop+/NGJW9uiOYbzxWqwBm
-         1n0VvFDWS5uxX6EB1NuUhLTaZIOdchbMC+MRyR24YJTregqWFoIjO6J8yyxd7tpkZmSt
-         xWfg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798613082; x=1799217882;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xOf3dIf/F/IiApOR8TC+TkmP0EkQD025fUUiHS463Zk=;
-        b=oA0ewXaMyTTfuwFaJdl4SFadBRkOv5aehj5tEzSsVKXkkWtXFzVr+8ugCqbaEoUUIM
-         viuT9JPO2zK5R0ZeUrQTAQ1fZsmXs6EZdbeKZTwrZN2Cnjmluqq07y2Zam3DKfyZuHyR
-         aEyNniW8Lvt/UOxopbYBCI88M08WeNwrlg/HsfWhpVCin6IMJMBVJvVskbE4UbYZp1uA
-         qsXuAKNn3UNF5ZVX5pWlKKoRfxSClZrVJSntJfB3/Z19M/6QBx1GPmzxGkv422eQeO9H
-         Lb8v0e93KfpvAgN16rrzIHMhGQ5Q4b315sGysPxeKR9NPkEGTJJ7F7IJN7i/4aqbYPyJ
-         n32A==
-X-Forwarded-Encrypted: i=1; AL+hErEropLS2AJUjDSbqsNVa4sf2rBWLRcpxoXcGtlWFdhDrOafZSLWsWku9jRl3po6X3Vxq4b1yms3XK3vsb8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpgFpLk9quOuD1SVMYvg8+6KG2E8xcKSlF2EYl6geUfIVec+IU
-	5/tuN4cbtiq+CMTrTfayuss8PAG321BeBQluFxRuLX50pHRyT/rV/ZBJ
-X-Gm-Gg: AZFdTZevSj4AhggAHZB3Q600+Y5FkSfz/15GxH3ncuNUA5Uwk5AqAHflEq/fs20DCrH
-	z4DzzDJbzsfcFFzJ0A7nQeigCp7OA5nOxnN51Qv3cC9ZzQYoq1a2llf91tV8wNE4Y7oTdOOlTQ/
-	+1M9BZ3t6VllIQwj+HlAQeaJpbi94DqQm1KP1/FNro+yfL0PkH7NWxTn09mOjhIGpg5/Xvx259X
-	89sYN5mxRGerSebdjMiqzv//wzDMuAiTJAREMRvQW3PSMlnaPZoghLLFtbmJSFsh1bjP1gMvVKP
-	+KpkTTt9Cm6TcXnkZ9gPrhI9FZmOw9kBAL7yhA6rpVfRyfuhsvlrmP/ngCavksy2styVQQI+1aD
-	7r3aqfbg7Pk3b4zWy7zR7IiTT0ALOG23HJbSzC+ouK8QEWx9pspCbv4XHE38WOWQ74tg0k+IGrP
-	+unmrNrVYOfu1p4ZrZLETDf7AtA17u2r1ORYxxz7l5zCnLMDtqWbL9S18ApUO2SNgpU1fWKJ89/
-	cU1w8T0h2ltJ9xr2nxeaLh27T28qF05Wqdfr4yfCkiTy/41JzWuYzx3Yl/tLXANx2aAZ0Tf4FJk
-	JQ72yoNyVOhpj7kcvRnGMmC2y3HNUX2KJD5C
-X-Received: by 2002:a17:90b:1c11:b0:3bc:188f:d86f with SMTP id 98e67ed59e1d1-3bc188fdbfcmr14447111a91.9.1798613082192;
-        Tue, 29 Dec 2026 22:44:42 -0800 (PST)
-Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc3cbbeca6sm26931860a91.0.2026.12.29.22.44.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 22:44:41 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Jean-Christophe Trotin <jean-christophe.trotin@foss.st.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] media: sti: hva: unregister video device before releasing m2m_dev
-Date: Wed, 30 Dec 2026 14:44:37 +0800
-Message-ID: <20261230064437.1395899-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mKaW0TMF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=3T
+	cduSxVe2Vq9hv3wBYJCSdvf9+hOlesrvvSVWGV8LQ=; b=mKaW0TMFJbxCyYIHN9
+	X2PgJlfGnKNYkXSEfcjfnUNTwLZvJTqIvVvQzStFGCn5RKg1C0GvsVSaenedJsb6
+	4ZYiSHgWuWVSb8WPiKTh91rzhtWyhb0qgStHAiVfY1/bUhL/wDZt5RkfFkCzIagQ
+	FClLAlVKxVwEGXahuvnfxhyus=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wC3vxNEqDRr8gBJSQ--.59756S2;
+	Wed, 30 Dec 2026 14:44:24 +0800 (CST)
+From: Hongxing Xu <xing1989093@163.com>
+To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>
+Cc: Manivannan Sadhasivam <mani@kernel.org>,
+	mhi@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] bus: mhi: host: Add debug port personality switching
+Date: Wed, 30 Dec 2026 14:44:07 +0800
+Message-Id: <20261230064407.1210-1-xing1989093@163.com>
+X-Mailer: git-send-email 2.40.0.windows.1
+In-Reply-To: <6b3fbc60-34ec-4b7e-bbc7-84a0ec5d496e@oss.qualcomm.com>
+References: <6b3fbc60-34ec-4b7e-bbc7-84a0ec5d496e@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,107 +65,46 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wC3vxNEqDRr8gBJSQ--.59756S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7AFWDJF4xJr4kCF13tr1xuFg_yoW8Gw4kpw
+	s8KF90qr4kWw1fAry8X3yxGrWSka95G345GryrZ34jvr15uF9F934fKrW8ZFZ8Xrn5Xr4Y
+	kF9293sxJFWkAaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UZiSLUUUUU=
+X-CM-SenderInfo: 50lqwiqzyzimqt6rljoofrz/xtbC-Agk4Gs0qEho7AAA3L
 
-hva_unregister_device() calls v4l2_m2m_release(hva->m2m_dev) before
-video_unregister_device(hva->vdev), and hva_open() initializes its m2m
-context without serializing against teardown. A concurrent open() can
-enter hva_open() and pass the freed m2m_dev to v4l2_m2m_ctx_init(),
-causing a use-after-free when subsequent m2m operations (such as
-v4l2_m2m_ctx_release() on close) access m2m_dev:
+Thanks Jeff and Mani. You are right that the premise needs work before
+the implementation details matter. I will drop patch 2 for now, since
+hiding DIAG on sdx65/sdx55/sdx24 is a regression I did not justify.
 
-  BUG: KASAN: slab-use-after-free in do_raw_spin_lock
-  v4l2_m2m_cancel_job
-  v4l2_m2m_ctx_release
-  hva_release
+On why this has to be sysfs rather than the existing MHI debugfs: it is
+because MHI debugfs is not available on every OS image. I checked stock
+Ubuntu 26.04 and Ubuntu 26.10, installed from images downloaded from
+ubuntu.com:
 
-Unregister the video device before tearing down hva->m2m_dev, detach and
-clear hva->m2m_dev under hva->lock, and hold hva->lock across
-v4l2_m2m_ctx_init() in hva_open() while checking video_is_registered()
-and hva->m2m_dev so in-flight open() calls past v4l2_open() cannot bind
-to a released m2m_dev.
+  $ grep CONFIG_MHI_BUS_DEBUG /boot/config-$(uname -r)
+  CONFIG_MHI_BUS_DEBUG is not set
 
-Note that file descriptors already opened before unregistration (or an
-open() thread delayed until after remove frees the devm-allocated
-hva_dev) still require converting driver state to a reference-counted
-V4L2 release callback.
+Since not all OS images support this MHI debugfs interface, so I did not
+choose to mhi debug fs method.
 
-Fixes: 57b2c0628b60 ("[media] st-hva: multi-format video encoder V4L2 driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
----
-Changes in v2:
-- Detach and clear hva->m2m_dev under hva->lock in
-  hva_unregister_device(), and check video_is_registered() and
-  hva->m2m_dev under hva->lock across v4l2_m2m_ctx_init() in hva_open()
-  to close the race with in-flight v4l2_open() calls.
-- Clarify the remaining devm lifetime limitation in the commit message.
-- v1: https://lore.kernel.org/r/20261229044919.2618443-1-0xbeac@gmail.com
+Let me add the background and purpose of this patch, which I should have
+given from the start. 
 
-Notes:
-  Compile-tested with `make W=1 drivers/media/platform/st/sti/hva/hva-v4l2.o`
-  (0 warnings). Reproduced the slab-use-after-free in an x86_64 KASAN
-  QEMU guest using an out-of-tree test module with mocked MMIO, and
-  verified 10/10 iterations pass cleanly with this patch applied. Not
-  tested on physical STi hardware.
+We have an Ubuntu OS Linux project running on a QC
+SDX75m chip. The current MHI driver creates a device node in /dev for
+every channel we configure, including DIAG, AT and ADB. These ports are
+very useful for developers debugging a WWAN module, but from an end
+user's point of view they do not need to care about them.
 
- drivers/media/platform/st/sti/hva/hva-v4l2.c | 22 ++++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+Our goal is simple: DIAG, AT and ADB should only be exposed when they
+are actually needed, for example when capturing logs or when a developer
+is debugging, and hidden the rest of the time so that users do not see
+them.
 
-diff --git a/drivers/media/platform/st/sti/hva/hva-v4l2.c b/drivers/media/platform/st/sti/hva/hva-v4l2.c
-index 47d84b0..38e5f4e 100644
---- a/drivers/media/platform/st/sti/hva/hva-v4l2.c
-+++ b/drivers/media/platform/st/sti/hva/hva-v4l2.c
-@@ -1186,9 +1186,17 @@ static int hva_open(struct file *file)
- 
- 	mutex_init(&ctx->lock);
- 
-+	mutex_lock(&hva->lock);
-+	if (!video_is_registered(video_devdata(file)) || !hva->m2m_dev) {
-+		mutex_unlock(&hva->lock);
-+		ret = -ENODEV;
-+		goto err_ctrls;
-+	}
-+
- 	ctx->fh.m2m_ctx = v4l2_m2m_ctx_init(hva->m2m_dev, ctx,
- 					    &hva_queue_init);
- 	if (IS_ERR(ctx->fh.m2m_ctx)) {
-+		mutex_unlock(&hva->lock);
- 		ret = PTR_ERR(ctx->fh.m2m_ctx);
- 		dev_err(dev, "%s failed to initialize m2m context (%d)\n",
- 			HVA_PREFIX, ret);
-@@ -1197,7 +1205,6 @@ static int hva_open(struct file *file)
- 	}
- 
- 	/* set the instance name */
--	mutex_lock(&hva->lock);
- 	hva->instance_id++;
- 	snprintf(ctx->name, sizeof(ctx->name), "[%3d:----]",
- 		 hva->instance_id);
-@@ -1333,13 +1340,20 @@ err:
- 
- static void hva_unregister_device(struct hva_dev *hva)
- {
-+	struct v4l2_m2m_dev *m2m_dev;
-+
- 	if (!hva)
- 		return;
- 
--	if (hva->m2m_dev)
--		v4l2_m2m_release(hva->m2m_dev);
--
- 	video_unregister_device(hva->vdev);
-+
-+	mutex_lock(&hva->lock);
-+	m2m_dev = hva->m2m_dev;
-+	hva->m2m_dev = NULL;
-+	mutex_unlock(&hva->lock);
-+
-+	if (m2m_dev)
-+		v4l2_m2m_release(m2m_dev);
- }
- 
- static int hva_probe(struct platform_device *pdev)
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
--- 
-2.53.0
+Given the above, I would like to ask for your advice: if this goal is
+worth solving in the kernel at all, what would be the acceptable way to
+do it? Any direction from you is very welcome.
+
+Thanks,
+Hongxing
 
