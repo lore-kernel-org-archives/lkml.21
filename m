@@ -1,112 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660087;
-	b=b/QL4CtmLn3617yXU4MYZpb8RcwFxGf8kqJJno1cV9s5j2xNFC0J5YXkJdDHod0y5lmq
-	 jARIZ2U4Y3SMasxsnQZYHQi1ntBXtj/s0vnrOdT6QMFGbIS7+cZi1K+X9j5KtjIiYuUlp
-	 a/IwqHRTx2cveBTOek8dCpisJJlfdNSwWtsxtolT+OC0kCmGIwButXAfQlRHpkAa5C5MH
-	 OWsB5wrccTb8+rzkHRUwtOJXQodtqxi46HDAaGCieqTChV2pIaNjhGGbXCTSFq40bEFAY
-	 XbPUXfUQYNIDKlnBSZ5rlNZghHHyumBydOGMLhyTfrL+0cvVGS8qkDtrmJrWvQKAc2g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660087;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=H3nvcGBa3Hei4vCxqLNKWPysgnlno+y6TL8EPgZVkrk=;
-	b=2CW38m0aHwgz0Yhz03YvR3t93Gzz/DYyiqCZ5WlUzxoQRWJdbozzru/HBD5HudmlaYYn
-	 UcND0ysRn5B97m+dl4iTTxalQ5mSiO0Pvc/86mMFUCOSGsYuppKfETQVzPWMYdY+KZBm6
-	 jm//r75Y4KdShnt6afPGmau2ojFhfs+1G4Y/tSlWuBMzjWSi5K2iFVaTaorDUHvUMOMER
-	 bpMKDph+6B1Q9UG/DpHm7SsEghR/ILh9Xo3mmafMmLG6O/sXS6my1nqil1deu/lcr1+nY
-	 zJSVQy9q2bt0EUlO2XIYpFQMeimMKpb8m8hThK2c1aXvsxBIP6qdg0EdQmraWiABu+w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nU77djOx;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798660281;
+	b=TzV5CPeEJEfSM9TaBxgzeZMGR5K9Q1ZmA3u3API3u217i6evsJejqmFca2tRpZf5w21N
+	 sidxOPMiW1sAcLm5cDBbqzCUrZ0Irb5oETxm2K3sSwjPV1dc1+vMQOmT8Bdvyp3UqES7m
+	 WNFBcpOJTRMYUZJ+e6wKIXO/6bsFe0lQlF4bV7Wnp+dKvQTimAbNAqZWaAg47nfQcXZMH
+	 MRCnFbZvs/WH7E+ru5Uf7Hrxj5tXBY2uOIQywrIgEll6AASzfT6qdE4pOGCq0X/hcnYRB
+	 zqzw5dbCtDQmfX8mgT9hWp7pD6FXyfgm5CkdmxP08yaFntsIIlbXSdO3OFUNauksJ6A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660281;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=hYNHVKw6U7uClqVOjHlwzBgNdSvNBZW2/riKdhiHUGA=;
+	b=UABOzntoP555QlYX9+eH+QziZ8eMbAlYcJV6ZmBrMz3sCx6bbUNLjQzoSmHBN3anHqtD
+	 covVttjrD3+zrCMC5Y1aQjpmcMqNZ48rWPk5qoRa+J5l4nJqEnpDuJ68WOnpizU5bCDk+
+	 duLQnP5owebB1I+6u4m/ElQMmk1oXY/GxyH2chKt10xeihEo+RI58EBPWxlod7d2GchPc
+	 W0oBniAuBW/seJmkdSt1da3Q+2CEZzGb5HeGC7uDelbvqTKk55sXf4sNGSs5F/7/YlFNC
+	 tNczfXE6m6Z+N0f+aG9iAVNa1GLJWl62tbzZwZgyb/e8TmlFFEiYflOuaT5Xv3DSRxw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCtFvghq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09A6E606A31F;
+	Wed, 30 Dec 2026 19:51:21 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BCtFvghq
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798660280;
+	b=xzveH6O6heDJCMeWo7cQh17HLUkRLQptF1ZgldcqQ6dnU0HkQ0+MP6kzDHVAEzMCAYgb
+	 xnS03Q88b9l8yUxEOy3TaCQSVu4xkZoUHoiRXcUtUQ2f2RrG579dFk2rxF+sZt6hWL1pX
+	 fhl7h3pijMJ7iDC3vGtL3vFeCz6RB0VJYnc6Chks1Z/ZoFQKJ1d3Ol2WHdbRZlBVykqjy
+	 Dc4P9Gpz+qMCOUnlJwdP5S4ZTXLLRD+ROU3FK8jfZVsGy8dksB0BPsL4KbaGwNjP35WjX
+	 22uF/hgBFSiB/LHqS7At5XPXmVozVI1/LAdx3MOkAVqif3Xbyk6U+hLS1E9Xw0AitGA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798660280;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=hYNHVKw6U7uClqVOjHlwzBgNdSvNBZW2/riKdhiHUGA=;
+	b=H0cAELkn52hWZImTjLn35Udc0D7wCVWVqBGxJcekj7nBRnytnHk+z5kfYDQyJF0H8ajd
+	 byoQrCLcw6Vu5whcDZC46T57ChX0tdyXEde+LeRcTbrpmYztM+Vk9RLsBgzNCRvYkY6X4
+	 9RIkj0zTZr2IRe3H8fqcBl5NB0WuuIZtBuiNQxHe5T56gvTaydrE/s/L2TttMB8Dp16gX
+	 llz4sK0NHTxBRIpBgpajhvZq50LhYZeNAQc8RSyfkpb4a5PipAOpadw3zVYHq1rewHn4K
+	 VetsfL9pE+/kBpkJpqQyjGKo/qXMNd4nIXt4fKn4x2QNYiO/dqaJeM73oKllwBU4UCA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C2ED606A695
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 19:48:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C2ED606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nU77djOx
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4f157907a7dso2713782f8f.2
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 11:48:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798660085; x=1799264885; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=H3nvcGBa3Hei4vCxqLNKWPysgnlno+y6TL8EPgZVkrk=;
-        b=nU77djOxdjJLUiDvC1GQ1zIDxgRya5ltKswztrYImisWhMwXPmq4R0FNiNrwMGiNu7
-         nfdHIyICvVYlbVg0PMC6pJ//580ieJKYK12Gd7hFCuPU2Tn979cqzIxclSAyO7yDO7fm
-         47iA+BAhOOdgOlsMXxZZdQ5fF47xUvryuVxrHBejbcN0J+JfzXRffIekWwdg6fKlE5xX
-         ijBjDR5RwE02k8yVoAjD569DawUk4e91bl4mPzlWQTa6stBqmA3appHVXA4iGWdoBiYC
-         YjRHmsfcuLcsaieI7uSL0NiAH23JZZkvrqbFPSDhsvE81B7m5lVrSgCK/fAsx9H3ZCkb
-         bBcw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798660085; x=1799264885;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H3nvcGBa3Hei4vCxqLNKWPysgnlno+y6TL8EPgZVkrk=;
-        b=aLC5doV7uCY+5o00VnnZ9T1bykfhDKIF5R45mH/4pfmgfdd6MK8K8QKejHRudoLjkE
-         MK+lBZdYHuvHny2qHQy5OTPSvsmWAQwZl65eB2lIBI6KVyOZAm4/k49fnhK98M7z3eNu
-         KeINBW8cvebf8LSB6aqGneGE9sZ38pLnnVe/KqMH/Kp69GY86GzGmNXDMIbB/CngW0x4
-         UK6kqazy8T3QDzgH0yBxZJdZ1ugszy/d0e59FLrQ54SnAoQzP38uDrAJidQjeQrn4ITM
-         i0Z8qcH5lk28SelNPi+3roT1bOUyTLq8MzYdFtM0bGyCE1cVxLzpWqb+TvgXRNvU4aib
-         62Rg==
-X-Gm-Message-State: AB4q+uFK/YTm6Z4U/kD84kUk/g3U1GEipyrBIdgn+Odis9C705M3Rhn9
-	aeJFd9opCRWm9P/aprpYfDAwJOggOOAnFsVoOE7PcoqsNTYScajz6sZb
-X-Gm-Gg: AZFdTZdhA0tgsLUO8GddPtydFIheOfqyAYBD8fDQx1DJD3Ur/ArsnnKF0A4Zn9s+RBE
-	rkzurmd1o/g0tpevedDkRZ6cf9zh/YP6hq2sECQ96tEjXfKcYLvlFsiMRVBL6Au9mI7jrIhFvF3
-	06Y5T4QJxOyS3ksZ8zlhPSacttdeUY4SDKqh+qFsbVXGBYxnFpBi5ght1lj/WDbt2eOgGyhlSAK
-	EOarb25k7caA7V2O7nSHw5pavy6AAv247V2WJ5nzGctT/Vtp6qsaaeqelnEZvGUFE2S+5BnL70J
-	9VJ1vL4bXJGacns/BEqQA2C7c6dSHZxLSlcTbjWcWyBb3J1rK5O3dSiFkRqChxciR5nbuZvq36t
-	ZxPbafDHQVVZ9VxUPYCp3AHNiuth/lPeBv467hO1FTkadWrVIRdRs0pvm1Jt8c6Iz1ORuiQMHvi
-	kCEghuBewqWSGGx/PsWOGN72mnVrB1GfeOybTxQaZZJcwfuUlut9kfyjUlVwFCG9VKe9gAA086o
-	37WcCmZWeEkoWb+sYrFq0VqDrzcijJ1VgW9SwAyx/KYGvmF77ZPLVZNW4hhE0tbOEnWukrPzLA7
-	OvTKuH9jd0ujJPQxMlEYB3RGmK5qgT1TOAtUrSdM1SXobJucic7T17lpFW1/FPs5rVzsdIWe1SU
-	0eiSk7IAHmsntG7xNOHgGJ/8JTTOPgOPcyFGF3PqaYEMG
-X-Received: by 2002:a05:6000:471c:b0:4a7:b365:19df with SMTP id ffacd0b85a97d-4f00e0e021bmr50047787f8f.35.1798660084803;
-        Wed, 30 Dec 2026 11:48:04 -0800 (PST)
-Received: from nixos ([2a0d:e487:6ef:7157:76c6:b8a2:cffe:8619])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8a077ccsm59248468f8f.26.2026.12.30.11.48.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 11:48:04 -0800 (PST)
-From: Titouan Ameline de Cadeville <titouan.ameline@gmail.com>
-To: netdev@vger.kernel.org,
-	linux-nfs@vger.kernel.org,
-	keyrings@vger.kernel.org,
-	David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: linux-kernel@vger.kernel.org,
-	Wang Lei <wang840925@gmail.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>,
-	Benjamin Coddington <bcodding@hammerspace.com>,
-	Steve French <stfrench@microsoft.com>,
-	Thorsten Blum <blum@kernel.org>,
-	BINAND Nicolas <nibi8z@proton.me>,
-	Titouan Ameline de Cadeville <titouan.ameline@gmail.com>
-Subject: [PATCH v3 2/2] NFSv4: reject id_resolver keys not requested by the idmapper
-Date: Wed, 30 Dec 2026 20:47:43 +0100
-Message-ID: <20261230194743.427843-3-titouan.ameline@gmail.com>
-X-Mailer: git-send-email 2.51.2
-In-Reply-To: <20261230194743.427843-1-titouan.ameline@gmail.com>
-References: <20261229001646.338502-1-titouan.ameline@gmail.com>
- <20261230194743.427843-1-titouan.ameline@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 627B71F000DB;
+	Wed, 30 Dec 2026 19:51:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798660280;
+	bh=hYNHVKw6U7uClqVOjHlwzBgNdSvNBZW2/riKdhiHUGA=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=BCtFvghqYvKQoD+MUuayqz5mqvs4QP7EItxuwIk+TWwEKKWK48+cKw9zZ4JxDajNE
+	 QXsRv+av4AHrb+mLA/ymsv15YGaR7LEmPf3iD2E/+6oydf1qEnlJFH+l/O93ZVXoK/
+	 ghc9LEDSNHvOeXI3stFn6CYnMJGz97v1b7Or6zx/BIKLXNWqCm+LXy2HE97ytfjAUL
+	 Bzu0dgzKGUuKWDc2MoqDdpiEhlZaMvlaNKmChMJL8Snbwd3mRge2UDMHflweslPfOG
+	 ZGRe/1BogkedyRq2zlQkyH3iLX3rbalVm9Okg/ESHM5wj71dUz9h+LVZKo0mzMrmVe
+	 v14eNmMDzm0Sw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D0A2058C46;
+	Wed, 30 Dec 2026 19:51:19 +0000 (UTC)
+From: Vladlen Grachev via B4 Relay <devnull+webholt.gmail.com@kernel.org>
+Subject: [PATCH 0/4] Add the display panel of the OnePlus 3 and 3T
+Date: Wed, 30 Dec 2026 19:50:16 +0000
+Message-Id: <20261230-op3t-panel-v1-0-86800fa5ea80@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,76 +83,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI2MD3fwC4xLdgsS81Bxdo+SU1CRzixTL1ERjJaCGgqLUtMwKsGHRsbW
+ 1ABz3EaRcAAAA
+X-Change-ID: 20261230-op3t-panel-2cdeb78d9ea3
+To: Vladlen Grachev <webholt@gmail.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ Yassine Oudjana <y.oudjana@protonmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798660278; l=2179;
+ i=webholt@gmail.com; s=20261029; h=from:subject:message-id;
+ bh=tUyiaMMBeUz6S7i+uM6ZH5QfFri3BkMDNEtHe12QNXk=;
+ b=gXAey3Z+HDrH1isuAMdQNl7r8lDC6TOnMJNOSwYlFnMnRg9eAOV+PxWxGKRLtLNXSkmNOHOwh
+ 4B3TGbTTawED0FU+8b+PXxRvBPLY/79EtGQ6JOSzFm9NpNzHDZoKrFQ
+X-Developer-Key: i=webholt@gmail.com; a=ed25519;
+ pk=8kq937AiLEx3pRQ9J+BUXm28cQqT4RyMTPY5dyb04kc=
+X-Endpoint-Received: by B4 Relay for webholt@gmail.com/20261029 with
+ auth_id=1356
+X-Original-From: Vladlen Grachev <webholt@gmail.com>
+Reply-To: webholt@gmail.com
 
-The id_resolver key type has exactly the same shape as dns_resolver. No
-vet_description() and no ->request_key(), so an unprivileged task can
-create an id_resolver key with a description it chooses, and the kernel
-runs /sbin/request-key for it.
+The OnePlus 3 uses a panel with the Samsung S6E3FA3 controller. The 3T
+was made with either that panel or one with the Samsung S6E3FA5. The
+two panels differ only in the init sequence, so one driver handles both
+and picks the sequence by the compatible. I can split it into two
+drivers if you prefer, but I don't see much benefit in that. The
+OnePlus 5 also uses the S6E3FA5, with the same init sequence in its
+vendor device tree, but I did not test it there.
 
-This patch is more defense in depth of the same kind of patterns !
+The model names of the panels are not known, so the compatibles name
+the controllers.
 
-Did the same as first patch about publish cache credentials before 
-registering the key type so the new vet_description cant observe a 
-NULL cache during module load
+The last patch renames msm8996-oneplus3t.dts to a dtsi and only moves
+the panel compatible out of it, so the other patches for this file that
+are on the list now still apply with git am -3.
 
-Fixes: 955a857e0626 ("NFS: new idmapper")
-Reported-by: BINAND Nicolas <nibi8z@proton.me>
-Signed-off-by: Titouan Ameline de Cadeville <titouan.ameline@gmail.com>
+Testing:
+- S6E3FA5: tested on a OnePlus 3T (display, brightness, blanking and
+  unblanking).
+- S6E3FA3: not tested yet. An older driver for this panel in the
+  msm8996 mainline fork was used on OnePlus 3 phones.
+
 ---
- fs/nfs/nfs4idmap.c | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+Vladlen Grachev (4):
+      dt-bindings: display: panel: Add Samsung S6E3FA3 and S6E3FA5
+      drm/panel: Add Samsung S6E3FA3/S6E3FA5 panel driver
+      arm64: dts: qcom: msm8996-oneplus: Add the display panel
+      arm64: dts: qcom: msm8996-oneplus3t: Add the S6E3FA3 panel variant
 
-diff --git a/fs/nfs/nfs4idmap.c b/fs/nfs/nfs4idmap.c
-index f629c397557d..48507091ef13 100644
---- a/fs/nfs/nfs4idmap.c
-+++ b/fs/nfs/nfs4idmap.c
-@@ -183,8 +183,16 @@ static int nfs_map_numeric_to_string(__u32 id, char *buf, size_t buflen)
- 	return snprintf(buf, buflen, "%u", id);
- }
- 
-+static int id_resolver_vet_description(const char *description)
-+{
-+	if (current_cred() != id_resolver_cache)
-+		return -EPERM;
-+	return 0;
-+}
-+
- static struct key_type key_type_id_resolver = {
- 	.name		= "id_resolver",
-+	.vet_description = id_resolver_vet_description,
- 	.preparse	= user_preparse,
- 	.free_preparse	= user_free_preparse,
- 	.instantiate	= generic_key_instantiate,
-@@ -217,6 +225,11 @@ int nfs_idmap_init(void)
- 		goto failed_put_cred;
- 	}
- 
-+	set_bit(KEY_FLAG_ROOT_CAN_CLEAR, &keyring->flags);
-+	cred->thread_keyring = keyring;
-+	cred->jit_keyring = KEY_REQKEY_DEFL_THREAD_KEYRING;
-+	id_resolver_cache = cred;
-+
- 	ret = register_key_type(&key_type_id_resolver);
- 	if (ret < 0)
- 		goto failed_put_key;
-@@ -225,15 +238,12 @@ int nfs_idmap_init(void)
- 	if (ret < 0)
- 		goto failed_reg_legacy;
- 
--	set_bit(KEY_FLAG_ROOT_CAN_CLEAR, &keyring->flags);
--	cred->thread_keyring = keyring;
--	cred->jit_keyring = KEY_REQKEY_DEFL_THREAD_KEYRING;
--	id_resolver_cache = cred;
- 	return 0;
- 
- failed_reg_legacy:
- 	unregister_key_type(&key_type_id_resolver);
- failed_put_key:
-+	id_resolver_cache = NULL;
- 	key_put(keyring);
- failed_put_cred:
- 	put_cred(cred);
+ .../bindings/display/panel/samsung,s6e3fa5.yaml    |  72 +++++
+ MAINTAINERS                                        |   6 +
+ arch/arm64/boot/dts/qcom/Makefile                  |   3 +-
+ .../boot/dts/qcom/msm8996-oneplus-common.dtsi      |  23 ++
+ arch/arm64/boot/dts/qcom/msm8996-oneplus3.dts      |   4 +
+ .../boot/dts/qcom/msm8996-oneplus3t-s6e3fa3.dts    |  14 +
+ .../boot/dts/qcom/msm8996-oneplus3t-s6e3fa5.dts    |  14 +
+ ...sm8996-oneplus3t.dts => msm8996-oneplus3t.dtsi} |   0
+ drivers/gpu/drm/panel/Kconfig                      |  11 +
+ drivers/gpu/drm/panel/Makefile                     |   1 +
+ drivers/gpu/drm/panel/panel-samsung-s6e3fa5.c      | 325 +++++++++++++++++++++
+ 11 files changed, 472 insertions(+), 1 deletion(-)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261230-op3t-panel-2cdeb78d9ea3
+
+Best regards,
 -- 
-2.51.2
+Vladlen Grachev <webholt@gmail.com>
+
 
