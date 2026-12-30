@@ -1,57 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798660393;
-	b=xHXs/DJvW71tD2Nj0vpgHE+U/YoqmIyaA11o97RrD/hR4NAUZvG+0vNtaxgcZx8thm2r
-	 UulcDbyHyP0hoMuzH3sbj9Izll7v6uFpNpypQBEjFUWfSDfPgpn6B2NjshrgOBib9C8fy
-	 JiD8AVftks9pniADPGm2XAfaXjSXFOPFiRqoxLSSZQW0PlJzxt+BdNx3iipX4dvijiNfs
-	 5xLbAESzYJMff6jhDyQshcsCqU2qK7uJ9f09te2hFmmjv5uld2omw3d9G4LHSVtSER39z
-	 50dm2dZ02zGIxhnrO3KFKQurHzSafiVsgC80pDysmwEGZW0lytdJO5hPb6uIypXC1Gw==
+	t=1798660588;
+	b=qvwAHVkE84YAc4OVFD4uuRmLicLTiXgNRjd8w7U8V5ErvjjjsmWOLhqI3aH16KXamWBo
+	 822IESBdNwhiZFTuc6ShRKwa94T3/G3lo6JyUZ42WvYTfl++8gDO8uE42bWK9kyD/1p8d
+	 I9w6IascbBxLhx0W4aTWwZo0PBx9VJyv3tIOLQ1hlK7btg2M1dgNg7HKz+XQiNKdxN1O2
+	 J4VyH1vCpw0BdBB41tqLFkNcKme4oOXxjwO0GKE+OK6nXU5KW0f2hznkAqxRwdcNSQsis
+	 k0rjUtDt39eg0Jiqr8+UaktOHH9FxzJwgYtw34h6aN91Hs41tUpRsPjpfFslPaHeQEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798660393;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=JQftmKOJb1CiJtllyEuiD9fZJWOBqk8yAw49xctrTAE=;
-	b=lio3LpWGDPXaDY2FQWX5KcnzCtW/REW0laD+JNEBtcUjeulZ1xLsMHp8x0cZ3lV9yd4T
-	 M4daCZU0mwDtL+SonVC47pcJInrziIFhlKolF8LoleL7H5FxwVv/beDrWDVKDHaqUW3va
-	 Dg4IPVIAaix0eXBVpP6sTu0oCYsBtVBTqpoUr0MhaRcjz+0AkzHM4WJf7Xr0SBqKhLo9N
-	 CFvoiPlIcc4dkaJovbCGhXNzsFZHXelwtRDUjT/GWBNuqGntSp7GNNtZ7At7pl5eF1WBG
-	 +htvwDZHCNzd8oCgC0Kpchtf6nJ+ttIA607ZYPHAnomlZp9WbG5hDJKzHVPp5JLSIuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798660588;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=QyKgvf0iVMXGkO4PbbzzpF/E6j6JfXPG1cuDewr3niA=;
+	b=3WUKUgYNDdoGFl/nyr1EFvfT4QGugcJkPOTkOzkPGZH//GwEOW1owyvzkwRBJRaJbjIa
+	 j2TKvxZXvB76KbA0uVt5924mOkPEDz/sjJBZLjQCF0ifEmY5Lm7yKJ+DiQ2S+OC6SWLev
+	 Np5Xis3NJZfspdhBLAqCbusq/WgxBziBjoyhcq6k+lmyKKMaVLEFfenMbzNT4FV5+uT7P
+	 bxpBFmJlBxR51jRAxOPmBBYro+gFPtRHuJizDenO+r+tgnStNefw+kGEhPjRjvdos4n0M
+	 JT5cvdVVc74c22U2qagX44Ov2fiPM9JXMgYw2QtebzhNWpp2c/J4KrHBywFKxUzRhdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W6ChQJDE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVwYK3T+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76AAD606A31F;
-	Wed, 30 Dec 2026 19:53:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEEAF606A31F;
+	Wed, 30 Dec 2026 19:56:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W6ChQJDE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB6291F000DA;
-	Wed, 30 Dec 2026 19:53:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVwYK3T+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0EBC1F000DC;
+	Wed, 30 Dec 2026 19:56:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798660393;
-	bh=JQftmKOJb1CiJtllyEuiD9fZJWOBqk8yAw49xctrTAE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W6ChQJDEMu8MDYPJfpipzGGpQD9Bk5cKtzRwwq+JR+G9/acP0JNf6zFz0dkqQQRFk
-	 3DFzKMAN9MFKkmCxCQPIsUZfOiz8hVqoKQ3UpKuTggCOvdktBtzDBm9S6kHysUm0Gn
-	 wqLpXL0JFjll4ynab54RAcjfDI5EUfKo7Fm0YongsIf5esshP/mconsjTrNufU5g4x
-	 q15z5DJv5qTr9yUvC4HWNuHiM0jsR/1K5wv6//O7oVqrkB6Xp+szwuHPL8pzRVwCqB
-	 D7xoGBMzBv/CR46pcfd+1+X/lcrrkopq/Hw5q38hyQzDwHyk6vYoaDLzxqrvgZULlJ
-	 emPBiYBLqYJmg==
-From: Jakub Kicinski <kuba@kernel.org>
-To: justiceupholdyqm@gmail.com
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	netdev@vger.kernel.org,
-	bharat@chelsio.com,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net v6] cxgb4: fix unbounded ETHTOOL_GRXCLSRLALL walk and NULL deref
-Date: Wed, 30 Dec 2026 11:53:05 -0800
-Message-ID: <20261230195305.2883125-1-kuba@kernel.org>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <179819474894.24688.7109767202166191650@gmail.com>
-References: <179819474894.24688.7109767202166191650@gmail.com>
+	s=k20260515; t=1798660588;
+	bh=QyKgvf0iVMXGkO4PbbzzpF/E6j6JfXPG1cuDewr3niA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=YVwYK3T+6J1ROLk22tS1BjpQNj0Or/n4YBGe7M6Gq/qjUSb/SK26vT8yACddjFqgg
+	 2zPjG97SheoDuFdKVjrZyn8qP8FSee8hwRG8ujk2fKFjx6gAEAEZyHQ9FKcckEkZDT
+	 q4jl2yOpwPCuG0hEroQwgm/C/t4ZKpvrAQk/RT8hXliNz+kdCngXU2entxewBsWpz8
+	 t5as5Na+mAlqPSt21TeavmwiN1WWFGxTKAi1m1F9cJzJ4xXs9j9iRhDex6PKP8PVFC
+	 jtlZQvdr7BHMK1YCOZr4enAtGoGsgZF/bRf+NF+sPMgPxlfuPdMDUhMSgRwwiDuYPu
+	 Esd7/zb3IioSA==
+Message-ID: <1778fd8f-cab7-4554-b15f-00a2f6b41daf@kernel.org>
+Date: Wed, 30 Dec 2026 20:56:21 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,163 +51,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/khugepaged: fix bufferless folio left behind on
+ collapse rollback
+To: Jelasin <captainai@foxmail.com>, Zi Yan <ziy@nvidia.com>,
+ linux-mm@kvack.org
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Nico Pache <nico.pache@linux.dev>, Dev Jain <dev.jain@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+ Jan Kara <jack@suse.cz>, linux-ext4@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Pedro Falcato <pfalcato@suse.de>
+References: <tencent_E69EE4DA422DCF54D489253ACCCEB3EE880A@qq.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <tencent_E69EE4DA422DCF54D489253ACCCEB3EE880A@qq.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-This is an AI-generated review of your patch. The human sending this
-email has considered the AI review valid, or at least plausible.
----
-cxgb4: fix unbounded ETHTOOL_GRXCLSRLALL walk and NULL deref
+On 12/30/26 11:53, Jelasin wrote:
+> collapse_file() calls filemap_release_folio() on each folio before
+> try_to_unmap() and before checking folio_ref_count().  For buffer-head
+> filesystems such as ext4, filemap_release_folio() detaches the
+> buffer_heads via try_to_free_buffers() and clears the folio dirty bit.
+> 
+> If a folio has an unexpected reference, for example a GUP pin acquired
+> by process_vm_writev() racing with MADV_COLLAPSE, the refcount check
+> fails with SCAN_PAGE_COUNT and collapse_file() rolls back.  The folio
+> is put back into the page cache, but its buffer_heads are already gone.
+> When the GUP pin is released, unpin_user_pages_dirty_lock() calls
+> folio_mark_dirty(), which reaches ext4_dirty_folio() and triggers
+> WARN_ON_ONCE(!folio_buffers(folio)).  With panic_on_warn disabled,
+> ext4 writeback later drops the dirty folio with a "page ... does not
+> have buffers attached" warning, losing the data written through the
+> GUP pin.
+> 
+> Fix this by unmapping the folio and verifying that it has no unexpected
+> references while its private data is still attached, then releasing the
+> private data.  The expected reference count includes the private data
+> reference.
+> 
+> Fixes: 1b6444331beb ("mm/khugepaged: enable clean pagecache folio collapse for writable files")
 
-This commit bounds the ETHTOOL_GRXCLSRLALL walk in get_rxnfc() by the filter
-table size and propagates errors other than -ENOENT. It also checks for a
-NULL adap->ethtool_filters, returns -EMSGSIZE when the caller's buffer is too
-small, and returns -EAGAIN while CXGB4_FULL_INIT_DONE is clear.
+IIRC, Pedro is already looking into this and related issues.
 
-> diff --git a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-> index c72c0bcd45c80..320f791292534 100644
-> --- a/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-> +++ b/drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c
-> @@ -1801,19 +1801,31 @@ static int get_rxnfc(struct net_device *dev, struct ethtool_rxnfc *info,
->  
->  	switch (info->cmd) {
->  	case ETHTOOL_GRXCLSRLCNT:
-> +		if (!adap->ethtool_filters)
-> +			return -EOPNOTSUPP;
->  		info->rule_cnt =
->  		       adap->ethtool_filters->port[pi->port_id].in_use;
->  		return 0;
->  	case ETHTOOL_GRXCLSRULE:
->  		return cxgb4_ntuple_get_filter(dev, info, info->fs.location);
->  	case ETHTOOL_GRXCLSRLALL:
-> +		if (!(adap->flags & CXGB4_FULL_INIT_DONE))
-> +			return -EAGAIN;
-
-[Severity: Medium]
-Can this check in get_rxnfc() make ETHTOOL_GRXCLSRLALL fail on a healthy
-adapter that has been probed but never opened?
-
-The commit message describes the check as covering "a device that is going
-down", but CXGB4_FULL_INIT_DONE is only set in cxgb_up():
-
-drivers/net/ethernet/chelsio/cxgb4/cxgb4_main.c:cxgb_up() {
-    ...
-	adap->flags |= CXGB4_FULL_INIT_DONE;
-    ...
-}
-
-That runs on the first cxgb_open() or during EEH recovery, so the flag is
-also clear from probe until a port is first opened.
-
-In that state ethtool_filters is normally allocated and in_use is 0, since
-cxgb4_ntuple_set_filter() requires the same flag. An empty list would be the
-accurate answer.
-
-Before this patch, a query with rule_cnt == 0 skipped the loop, set
-info->data and returned 0. Now it returns -EAGAIN, while the
-ETHTOOL_GRXCLSRLCNT query that normally precedes it still succeeds and
-reports 0 rules.
-
-The two commands also seem to disagree in two other states:
-
-  - after cxgb_down() in eeh_reset_prepare(), in_use is not cleared, so
-    ETHTOOL_GRXCLSRLCNT can report N > 0 rules while ETHTOOL_GRXCLSRLALL
-    returns -EAGAIN
-
-  - on the fw_attach_fail path, ETHTOOL_GRXCLSRLCNT returns -EOPNOTSUPP but
-    ETHTOOL_GRXCLSRLALL returns -EAGAIN, because the flag is tested before
-    the NULL table
-
-Is the check needed here? Without it, in_use > rule_cnt already returns
--EMSGSIZE, and a walk with rule_cnt > 0 gets -EAGAIN from the first
-cxgb4_ntuple_get_filter() call, which the new loop propagates.
-
-Could it be dropped, or could the missing table be tested first, with -EAGAIN
-returned only when in_use is non-zero?
-
-> +		if (!adap->ethtool_filters)
-> +			return -EOPNOTSUPP;
->  		info->data = adap->ethtool_filters->nentries;
-> -		while (count < info->rule_cnt) {
-> +		if (adap->ethtool_filters->port[pi->port_id].in_use >
-> +		    info->rule_cnt)
-> +			return -EMSGSIZE;
-> +		for (index = 0; index < adap->ethtool_filters->nentries &&
-> +		     count < info->rule_cnt; index++) {
->  			ret = cxgb4_ntuple_get_filter(dev, info, index);
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but can
-this walk still hit a NULL pointer dereference or a use-after-free on struct
-filter_entry?
-
-cxgb4_ntuple_get_filter() treats a set bit in the ethtool bitmap as proof
-that the entry exists, and does not check f:
-
-drivers/net/ethernet/chelsio/cxgb4/cxgb4_ethtool.c:cxgb4_ntuple_get_filter() {
-    ...
-	f = cxgb4_get_filter_entry(adap, ftid);
-
-	cxgb4_fill_filter_rule(&cmd->fs, &f->fs);
-    ...
-}
-
-For hash filters, cxgb4_get_filter_entry() returns lookup_tid(), which is
-NULL once the tid has been removed.
-
-The entry is freed from the firmware event queue handler:
-
-drivers/net/ethernet/chelsio/cxgb4/cxgb4_filter.c:hash_del_filter_rpl() {
-    ...
-	clear_filter(adap, f);
-	cxgb4_remove_tid(t, 0, tid, 0);
-	kfree(f);
-    ...
-}
-
-This takes no lock shared with the ethtool reader, does not wait for an RCU
-grace period, and does not update the ethtool bitmap. The bit is only cleared
-in cxgb4_ntuple_del_filter(), when cxgb4_flow_rule_destroy() returns 0.
-
-There appear to be two ways to leave the bit set after the entry is freed.
-
-The first is device removal. remove_one() deletes the filters without RTNL
-and before the netdevs are unregistered:
-
-remove_one()
-  clear_all_filters()
-    cxgb4_del_filter()
-      hash_del_filter_rpl()     <- from the firmware reply, frees f
-  ...
-  unregister_netdev()
-
-In between, the netdev is still registered and CXGB4_FULL_INIT_DONE is still
-set, so the ioctl passes every check, including the new ones.
-
-The second is a delete timeout. cxgb4_del_filter() gives up after 10 seconds:
-
-	ret = wait_for_completion_timeout(&ctx.completion, 10 * HZ);
-	if (!ret)
-		return -ETIMEDOUT;
-
-The bitmap bit and in_use are then kept, but a late reply still frees the
-entry. Would every later ETHTOOL_GRXCLSRLALL or ETHTOOL_GRXCLSRULE on that
-location then dereference NULL?
-
-If the reader fetches f just before the kfree(), it would read freed memory
-instead. TCAM entries are not freed, but filter_rpl() clears them in place,
-so could a reader also report a torn or all-zero rule as valid?
-
-A NULL check on f would stop the deterministic oops. Closing the race would
-also need a shared lock or RCU-deferred freeing, with the bitmap cleared
-whenever a filter is torn down.
-
->  			if (!ret)
->  				rules[count++] = index;
-> -			index++;
-> +			else if (ret != -ENOENT)
-> +				return ret;
->  		}
-
-[ ... ]
 -- 
-pw-bot: cr
+Cheers,
+
+David
