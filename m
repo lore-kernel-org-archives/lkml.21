@@ -1,45 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798645327;
-	b=meVIx/uNx/EPvvr2ni+XLqq9Yol8TDBgzyaygy3qFADFe2HXYaE2BBScL7NEFZWNziXu
-	 Z9zwTzQs9PPBqrBRH8li0WnGy7QhkBwWNiO6+7PfOvLM/MO035Lse6Xc3GFFmDNPh8WuQ
-	 HAR1XR10B02N21KQk1Pk+n0kSZuCZPDG1+KuBrREFvx62B7USKptdSWRT1y6hiDac3l0/
-	 HQ/jkH0jf/KG+BG89Rt3xU43CjPeiaoNjGkFqEHUALqg7xTBP6HrjaW1FFSS+2/1CMPk+
-	 ele7zOFSDQnnQDJE8aAGlGKcdXFjOtAmChfpZTJqQcM9yCfHDSuazxiyyzmctBX2TjA==
+	t=1798645393;
+	b=ZxuZriariV+az7Ge37rNtV/5QUihVGvVPeUlZwYQi552cIgPo39ZtGcq/L0gALIxA4kb
+	 OtFSL90z2gMFNqYhr4Y4euApl113F4TdUfdG5vjhnfRAFTM6wiJJk29+tH9LKcT2fAGIl
+	 7QrYycz/go+LRVNyQM7zbK9A+pMqIttyGxCsfxEMYINLb8thvWnQ+Mfi+36YpysL6CKp8
+	 kFpKf5WTpj3PKQtAnI3P+MuqGI7y9PPrZ0fp2UdqxZEv2fC02qVFb+aPTuW0vK9AufR+q
+	 A9O1HrhQUP8OhLmdG1J4ypbKiMmC0osBwzEJU5g8IAS0PkspTRwuw3hucGl1Ub4/abA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798645327;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=+DEAf8k+cIHL2sk4E+abMWsyH77ZhyAfn0vROKWyilU=;
-	b=WXoaBm2zUWr6qUD/cvC4MpRWQseqHDAwUpP3CUBhL3+gfGrkgD9uC6MpXTGXdvda5yF6
-	 I5lxBhtjnH4Q/AOICYDotUtExr18mcbKAlLt69tjDr4orZImw44g3VdTXlEa0yPtUU6jQ
-	 h3CwofLF35/6occuSwW7FztemJJ9jiufHuUVQSHTPBqYol4TssBT1k6bkxvSY+YGi40E5
-	 nmS7tNRuCozW+w6pTZsOdzkI5aBCs7dp/qyvskrsK6dY9T1UqV7HLoN8Tqw7mOiJkCRq4
-	 oUhnnshtNqtSVJBzxdLt9OY1Xlz7KbIioc+Pb3yvQIDyYGwpgq5RR4bOuK+W/25dcPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798645393;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 X-Change-ID:Content-Transfer-Encoding;
+	bh=w9C194BlKif0fhh8dyTxmzk4BjcL7s6FM4A13lz7Hxk=;
+	b=KPBgyxRa2mIlb15a4iNANty8ITOaJ5z8sLQwvy1PjNzdatxxkcv/jXMSnYhdyohkfcU8
+	 NQy1JFnT2j/BZN6HgLWDSVBh7Qb4DpzD+YJY3uzrv7ibGUdfnj8GV9rKuobqBAtuPJQPK
+	 qyW+J8mRgF87+ABOpEbfsGQctdqqDH/GikOJ0q6I2Tes7ZPcFOgjlg9eBRQmqSDixENgB
+	 IkZTzMg/AuLnFobBMIuOFK+bHQaP5KcGshsPjZR5EnGrlWyNu0z8cAHvkSSHrClEj29Ce
+	 W2S7BM/VYzP/jXg8s6Rbi3wLl9Sgn/UZ9HfVcXkNK4rzBxTVAOujrGuVO8lDw5yl26g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MIz3Je6r;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j99rLNum;
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A31B606A31F;
-	Wed, 30 Dec 2026 15:42:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 135F9606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 15:43:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 135F9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MIz3Je6r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CC1D1F000D9;
-	Wed, 30 Dec 2026 15:42:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798645327;
-	bh=+DEAf8k+cIHL2sk4E+abMWsyH77ZhyAfn0vROKWyilU=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=MIz3Je6rLfWjogxg/+NiTGL3qA/txLInjAaaC0ETJ0LPqSV13AHyTb4NSASjW6+CE
-	 gJC7fL+Cfzqk/vMeggWZ236DY6aVpNLQmg4o7h+VSyb+Dvjkq4sTIxY+8kW4WhNUWR
-	 TQEsky21kOZMXVqSZqpeFDbpTPrXF4E4x+mIDJnx3M5VPRuk31hAS4r0CGlz7iilXP
-	 FuVEUh2KRPLagOd/QTYbYWWBZq7T4G7nzqzaLNE3EHvr9e2vIAfAxdwi03w7u9Eql1
-	 LcqwVmvjmvOtUX8LAUH7uX+C6EuVWI6WJAjsE0RheyT6/bLgREKwo+90b2O31fMask
-	 jueVt/jzOukGQ==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j99rLNum
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3bca4bb8f23so1269321a91.0
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 07:43:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798645392; x=1799250192; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=w9C194BlKif0fhh8dyTxmzk4BjcL7s6FM4A13lz7Hxk=;
+        b=j99rLNumeLN09hXYrj37WJxGSRd5LnvvWhHMqgGQRofjM/7sl5DTynsmm75MXvRgz1
+         e4NciPFqL0/louVRWmUd8bDOeNhQbmzS17K5/Yl3zsWADYXWdJHXXy86oTI0y2Yjgojm
+         sPkkyFeyf8iAV02whhLK9+KI1MyAIDK+HCFIEFd1SgSUgRFVOwPRNpiqJZ9D8TeZduok
+         Z+/ZvM194KcJGwtZQCQlncrZVMiv7pvBVmnblca9Fz7+nDGAUDD7dInk5lXmr0JMriXI
+         HEsVPOs5csqOobUzwoGbiox3cabzt8sZ1zjWz7CayQ63cQVTq88eLhdjO+evi4uN2jF2
+         mhSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798645392; x=1799250192;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=w9C194BlKif0fhh8dyTxmzk4BjcL7s6FM4A13lz7Hxk=;
+        b=L0Wq8o3rTFKQOu7mCYNFzKTb2ohhVfBojJf4fxBXLIGomLYkqvQv7ljukOOKRRNYdr
+         GMGyyvdut1/9Jq8wbQGyxbRK7CCou33TskfZ9fm2sr6J2tS3LtbiwRzHAE+mGeFAWSIz
+         p96HUtVlffKO8shysO+icP5ErX/2tPXCf0xr7q9kK0WjYq0i0b0PjVjD7dqF/ceZmyrB
+         5so4C4oXJe76kykFBMch2P83vua/XGKh8ujy3XJKPL2eZr3DnjpC3EW1si476TNhFPGq
+         ESQasSxhB/PW7JTK3r17jickgiT2wCVk79SP/Mg4PihQc7F10bdYSKrQacnhzHl9HOdI
+         lyiQ==
+X-Forwarded-Encrypted: i=1; AL+hErH25U0lEJixPW1FfqKl7Hen7HZZZa/+CrYEkNW50771A9PUPtmHvi/LZcbBsnG6JiINpTZrsmCj2ysf0Uo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFLoRzalbn31EgfWP2b7ciE9qGBLu/gHPpPsCdNAEUHu5wv3Ruq
+	COpA5bL1CqTGLw738NCH3pz6Z5HMGrO41nct5ZFEHcnqtNijqp2ezKjwCZQ5cQ==
+X-Gm-Gg: AZFdTZeSYzWqAfhZ1Etu2yiTplZLCbOqyw+FKmCtZO+GJ93bqdyhginh3gtmade9AZB
+	0TwT88IBrdS+PmGPPw+oSPboUBgdJFisMOY4K0FRMlpsJmVxk1g/YFvaUnOmVxvb4aRoemiS+aV
+	JOic/iJYU1VZUfgKdtOtGGJt2B3O0TuLDe6L9/WDxQq9ZErALfoBMW0EBwQ/Z9EOYvhO6PhyFrn
+	8LF2gRUCDdrFj6+HL4++/6GFCqbH+lEVjKZbnkWPKR4fNRkLcJfElGiWNT1hqoDIyI176qGMITH
+	f1pkS6xJfMRDL/CIctY6kGz4+PRaEZtEPCYdYVCQVL1gjxLJ/Vh6fsxZDXJabhV3pkq1utS5cBX
+	AkJEjScUcz5rfmWWL6HKLLcnoy7eZ+s3PXORnODq3htBrK9/nAKZN8i/hSw5unjb0jRZDws7SC1
+	gSV0OczNyB3dIql9+LNkVjmoidAW5j0r5A2ps/EgbafPBa0FuBsyZgskCBIC/xWaNe43BQYQHmN
+	pTJtVGhSbrvETcmUzh4Uc+1wx3DZI628mSSXkTX0oZsvdDQ/cHtsUS97AyR7L3XfVOXhu1Mh+zI
+	lXkU1ThbAf8TGkLU3iMuzAO3yNDIqee2Sc+fMcPy8PKGBtj7Hm4oM5hyRjmFn6d/4yGIEEEkrK5
+	uBRJlCFmA05LZXgQOtuAZ20OGIcxZMR26Tgxx0A==
+X-Received: by 2002:a17:90b:4a90:b0:3ac:860e:1af9 with SMTP id 98e67ed59e1d1-3bbbb8db03amr16194875a91.41.1798645392322;
+        Wed, 30 Dec 2026 07:43:12 -0800 (PST)
+Received: from localhost ([2401:4900:1c70:74bf:43cd:5a20:384d:3b08])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc08e62bd5sm35366255a91.9.2026.12.30.07.43.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 07:43:11 -0800 (PST)
+From: Punnay Sharma <punnaysharma805@gmail.com>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Mark Pearson <mpearson-lenovo@squebb.ca>,
+	"Derek J. Clark" <derekjohn.clark@gmail.com>,
+	Rong Zhang <i@rong.moe>,
+	Armin Wolf <W_Armin@gmx.de>,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Punnay Sharma <punnaysharma805@gmail.com>
+Subject: [PATCH 0/2] platform/x86: lenovo-wmi-gamezone: Fix the saved thermal mode
+Date: Wed, 30 Dec 2026 21:12:55 +0530
+Message-ID: <20261230-lwmi-gz-selected-mode-v1-0-e51df87e7bf9@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,91 +103,43 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v1 2/7] kho: account restored vmalloc pages in
- NR_VMALLOC
-From: Pasha Tatashin <tatashin@kernel.org>
-To: Mike Rapoport <rppt@kernel.org>
-Cc: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org, 
- arnd@arndb.de, bp@alien8.de, dave.hansen@linux.intel.com, david@kernel.org, 
- mingo@redhat.com, pratyush@kernel.org, tglx@kernel.org, x86@kernel.org, 
- baoquan.he@linux.dev, catalin.marinas@arm.com, graf@amazon.com, 
- hpa@zytor.com, liam@infradead.org, linux-arch@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- liveupdate@lists.linux.dev, mhocko@suse.com, msalter@redhat.com, 
- nivedita@alum.mit.edu, vbabka@kernel.org
-In-Reply-To: <179861776034.2345675.12900014454240923729.b4-review@b4>
-References: <20261224202839.438231-1-tatashin@kernel.org>
- <20261224202839.438231-3-tatashin@kernel.org>
- <179861776034.2345675.12900014454240923729.b4-review@b4>
-Date: Wed, 30 Dec 2026 10:42:04 -0500
-Message-Id: <179864532431.942462.380426446574941121.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1814; i=tatashin@kernel.org;
- h=from:subject:message-id; bh=7Mk5E8sqhgmMbnMGllyJNTALFFY3hXPBn43VI+qfPy4=;
- b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrNSZMzCGN2IbR0EcmSydhZZY0uG43UtjyB0jji
- bWiugM0ObaJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCazUmTAAKCRC7dyhM23N6
- 3n6dD/9BuR0gca1+S7oelUXJ7cA8aO/iqMwl5VVzxe/gWd8+HZK9xijmv/2Rbi4VVHMCDIt9utL
- D+HltRIpyKGEJIPLGDjhaeWGfAQi7PlSpIBMKlQ3tnGX88Fhw5X/x1zOGNn3wUKbabLmx8r1G5t
- ptGBQlZVNqCyIf8GHNbmoBW8gF+QY/S2TxsknoEH2QeYWJr7WZX/eXaPxQyTCV/PaGpCzQpBPGA
- vxfAUoT8gna/8ybVN8PAra4usmLmqj1gOFNM2w31pR5yGR8gclDEbjkIar/0dUPR1Hz/hiCLh5t
- 9hafnZf2wD4Sx0j6sx/ItL4/qBTriMyEpPdaeCXaZ5KH51PjI3Ep3Kf5vUeB+nTjpWnuqCTxZ9q
- qz9Q540AZtrUW+DHv3qd29TpGZyuXOMHxoriS4QqzVXtoGbYzxwL2+8u6bQB8DcK5F5OTLvFelH
- v6Y49R2uPwWUm74HMj8IQHLOK3JqN3jopKf6O8p+CUwELdvTWvzGjEJYcWAgBgFAwHU8VRblsQD
- oDfsUEqJqrknLR+qEwfXodCBx8Hz+sB6MWwbdb4agk4Flv3XfXXi2PWNUVAZiDRVSnE+S1V5EgY
- XVqVqeI+crZhXsG0PeLC2wxNmOYqOfdDVJ8kfJ0ZEx4C5yfotASMc1UwXlmWb2BvslikaL6GmsJ
- UfIU2mxzEfA+4zA==
-X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
- fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
+X-Change-ID: 20261230-lwmi-gz-selected-mode-23a24bcf85de
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-30 10:02:40+02:00, Mike Rapoport wrote:
-> Hi Pasha,
-> 
-> > Restoring a vmalloc area bypasses the allocator that charges
-> > NR_VMALLOC. VmallocUsed therefore omits the restored pages. When
-> > vfree() eventually subtracts them, the counter stays too low even after
-> > the area is gone.
-> > 
-> > Charge the pages after the mapping succeeds and before publishing the
-> > vm_struct. This leaves the failure paths with no charge to undo.
-> > 
-> > Fixes: a667300bd53f ("kho: add support for preserving vmalloc allocations")
-> > Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
-> > ---
-> >  kernel/liveupdate/kho_core.c | 8 ++++++++
-> >  1 file changed, 8 insertions(+)
-> >
-> > diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
-> > index f185cf24f7d98..282821eab7291 100644
-> > --- a/kernel/liveupdate/kho_core.c
-> > +++ b/kernel/liveupdate/kho_core.c
-> > @@ -27,9 +27,11 @@
-> >  #include <linux/list.h>
-> >  #include <linux/memblock.h>
-> >  #include <linux/page-isolation.h>
-> > +#include <linux/sched.h>
-> >  #include <linux/sort.h>
-> >  #include <linux/unaligned.h>
-> >  #include <linux/vmalloc.h>
-> > +#include <linux/vmstat.h>
-> >  
-> >  #include <asm/early_ioremap.h>
-> >  
-> > @@ -1561,6 +1563,12 @@ void *kho_restore_vmalloc(const struct kho_vmalloc *preservation)
-> >  	if (err)
-> >  		goto err_free_vm_area;
-> >  
-> > +	/* Balance vm_area_free_pages() when the restored mapping is freed. */
-> > +	for (unsigned long i = 0; i < total_pages; i++) {
-> > +		mod_lruvec_page_state(pages[i], NR_VMALLOC, 1);
-> > +		cond_resched();
-> > +	}
-> 
-> If we charge only the first page in contiguous chunks like vmalloc does,
-> this loop will be faster and we might drop cond_resched() here too.
+When I select custom on my LOQ 15IRX10 and unplug the charger, I can't
+write the power limits anymore, I just get -EBUSY. tuned-ppd and
+power-profiles-daemon usually hide this, so I had tuned off for the test.
+Patch 1 fixes the -EBUSY. It's a small fix for a real bug and can go in
+alone, so I tagged it for stable.
 
-Good idea, I will update it.
+Patch 2 fixes a race I found on the way. I could only hit it in QEMU with
+a fake firmware and an added delay, never on real hardware, so no stable
+tag there. It needs my lock fix [1], so I added that as a dependency with
+b4. Patch 1 doesn't need it.
 
+I tested both on the LOQ (83JE, BIOS R3CN44WW) with v7.4 and lockdep. I
+wrote "x" to a limit, so nothing reaches the firmware: I got -EBUSY before
+and -EINVAL now, so it gets past the mode check. I also pressed Fn+Q a lot
+and reloaded the module 138 times, no lockdep warnings :)
+
+I don't have any other Lenovo laptop, so for those I only read the ACPI
+dumps, the links are in the patches.
+
+[1] https://lore.kernel.org/all/20261228105659.17254-1-punnaysharma805@gmail.com/
+
+---
+Punnay Sharma (2):
+      platform/x86: lenovo-wmi-gamezone: Keep the selected mode on events
+      platform/x86: lenovo-wmi-gamezone: Serialize thermal mode updates
+
+ drivers/platform/x86/lenovo/wmi-gamezone.c | 36 +++++++++++++++++++++---------
+ 1 file changed, 26 insertions(+), 10 deletions(-)
+---
+base-commit: 47c288728a64eb14e1a8f739bcb6309dcb0173e7
+change-id: 20261230-lwmi-gz-selected-mode-23a24bcf85de
+prerequisite-message-id: <20261228105659.17254-1-punnaysharma805@gmail.com>
+prerequisite-patch-id: 2a531b0c0be08368fe2b1655eba511d6b13db498
+
+Best regards,
 -- 
-Pasha
-
+Punnay Sharma <punnaysharma805@gmail.com>
