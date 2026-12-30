@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798648279;
-	b=dujKw+FAqH4r/NTz4qKkc2pwtMuirhW0SH/gqFXw56SYeslpwXCkUeWpmePiGfWqNwkf
-	 OLWN0H9pQG2ObyGV8FLEgX7ceNeKpG79yK2gwy7RDK7L9DOkgmvr4Xz4VQ8oF4ntbfdJb
-	 5sHx+TJQMO2Y7267zxGC/A2MGrat3c9Z1cfs+gHEYKy9WZCVZukA9DYWCtlmbfZj01//6
-	 sbmn+45j6/xoF6umGxXUzhvMa4Wh8tkzvK6Bpvfg1UCDpAJEMxAutyu0x1pidO6adh7nj
-	 ALHDP4x26aI+1Nb10hxsTA4iUbr2xubmU3FHm5NNr4XiPgMx8QsWmsyp0/b7vllX0jw==
+	t=1798648293;
+	b=Nyax5RdBYICGEdJuDrG+gsWeWt2RbmYCetzLofM2pEXaBiWt1VV3neDtQgc2BEzdAhLz
+	 N0lS7Xxia0m+NRwsqYJrdphzLBMuc7YSQVgbI5M/o6fYolaSMj4XNzxUIH7j8iBfOS+IL
+	 M8RWrOxMnMtl/yQsJSNQm4oncdOa5KhpHARtzc3LvTK4ItNW+5f48M76zcakYoLFNHiNS
+	 WcP5htMpkmn+MgQV5gBPniqAkEJ8GcTQnsh61sGTDpuqz2Xj8e9+2qFqqC8dIMt06YK2W
+	 jl5MrA5vvG39CoBSQ8KaRqamTurKQsCKWH7+gYi+Q41H4EpPXaGbSvMZac6bY9H5FyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798648279;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798648293;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xxIgpiJxb7pvXlkCfX7JeS1W/+IKjJOD7S7QLs+rWaM=;
-	b=MDcsSo+TtVMzhW0eMprnLsYweaweDvGn+eRPH7eo3mdpohi+Fx9qK/26eAbfwxsRcJ0B
-	 UsqYWT4UNrDMl5bL+1PodfqOrbTksOduF1KKavCDoAWSdoXoLZ6EL6eVS3+S0SpNKLQrn
-	 8oMj6U/1R77KrU51rEgiiFmQxstve+H5M4IFb8hZwwqOwwrmg+MplsBFBP9o1kJaW1xJM
-	 L+5wGJkFTVH70NwbPwvvoDtZv/Va0sF+mADEnhuZ5j+yRsnBwM3+zDMMVe7ZgPudbGYy/
-	 i5Cw4myYLmy/gVIP5imiKvXoon/XFBWN1oyzAnJQEsCR11TvXvSg3LNGDF7QW/I03cw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=A/1adu4QO2hKOHrajQ57J19+7FZxSKfHeOPlYjNjgoc=;
+	b=fNpnzm+G7DLssMTPPz91EJj+k7k59HZd+PGZ0azdd+Zo+1pZo6/t5Waclouag7J9jPBw
+	 B1JqNorfrfFvVPA1HoL4UIGXWmrfPqhzOrN0/UTMGcaSOa0dqhtzD6b+odNlsT4k2uai4
+	 7/6rVoIQ8eJnirEUc/YwLH1pEvffVbqsuBJjveesrr089eEfFVLT2osCnXR0j6zZPQYw2
+	 2TFAIteOdeR9oY/RWhpVwKsY7KQL/4P3QFA248MllnpytANDs8N2fKoqXGm9/Nj9CyvvC
+	 e4nU/ALgJba2VyqQWxQkzw5Vu8MwW0Ryi65tgIeux4jUBJ+zopwHCT8RhVw6sXtBJbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aRA9QJ9A;
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iwqEAZ4S;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09121606A685
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:31:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09121606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D36DA606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:31:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D36DA606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aRA9QJ9A
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce1bc747a59so6153564a12.3
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:31:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iwqEAZ4S
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce3fbd1c7a1so3081672a12.0
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:31:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798648278; x=1799253078; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xxIgpiJxb7pvXlkCfX7JeS1W/+IKjJOD7S7QLs+rWaM=;
-        b=aRA9QJ9AB9kkdljtle2om7yh/238RX3RtONKs0XA/1lrGlwcL+S0FcYs6neu7oZNjk
-         V0o/VxCGlVurNtJOFumSLf07+usLLtI6jJZ3kYCqZwf9NSW5S4q2gxFJKTp5u6PSwWy3
-         U9+esBkbR5eErZcXNDBoZNDCkSMh7DLAX8EWmOpkQmrJ8CDEh/O3+w4lupyCGGyM13/a
-         0AnAbWUY9zKDT4xPohiqhyNBEbl8TQGPj8Bo5D6THwb9brZdiWmq5/hHIURSfH1EPLPg
-         Y6kAOEJvaBpsQ0nWFn+VurImK1oXLR/VEgS4s7ZHunMtbYrtNKxqKUqcZdoLvqU8Lcfd
-         RgSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798648278; x=1799253078;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798648292; x=1799253092; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xxIgpiJxb7pvXlkCfX7JeS1W/+IKjJOD7S7QLs+rWaM=;
-        b=vTBBaGk9mNrqhKkbFIArmS4/KEJIc+WCLNbDs3vp6Oj1jkRX1fXjE9OJxgeu1+pQlj
-         B7p+NpjAwa1mbB6zCwmBihhiR91gaEDRUuFgZ0khWSNIXMajCQrnAVSREAcJFMnZQt8V
-         MRiiv/OsUFOrFHEjdsqboiBulVJhP9udNvuhh/Ploozm0+CUvR1eTcsGRa2zAdrcwGJ1
-         4GCeZwJz6hYCYwXBdZpUcozSHCGv1qViLilYk3fgQezPRNygDmi7Uyc75CC3/6v1zpPl
-         0p+LymefNLGgD0HdcBaHGQtQawA7Jt/NDsQOxYT/NWXaTSz2HsbxAKcD7U0Qj3MbDQtZ
-         9Ksg==
-X-Forwarded-Encrypted: i=1; AL+hErGibVZWDj2tXRFlDStZgkHFg545wi4ppWC1uZJTRRxhrcrAb+bs22IcpOGunmjnjCVQSyOF2DmQPGDUKHA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEUvWOOLw5wi8xI2U+w3kyXdovx/v55/EI0oLQWbtsXmEdg7mm+
-	lSdY9VUFM5Lev13lhEx0aQhrr/jh+rxFi4DWLcIfs8vablszVFUxlOEN
-X-Gm-Gg: AZFdTZeBxe8Y7polIs0DfH56HuJZ9HaGR9nQL3RXfSKUOHeK9KdWe6dkuisqxYDEd7E
-	zC9e9CHXWbyukZTqT0glCu6S+9QST2Cpq77mic9BZVn8Q+pfHFNbcpoHYz4nUq/qO9WmSMSJ8Gw
-	mklS6f8CqTPfVJfS4dywahEMU2z9Z2JrzXbU/PEhNyAn6SwBR8K47CI128rvJNfhdZl7Xrav5Gv
-	9VVSlfD/QF3Ue4mUixpeu8FAImreaIP2F/YviWr83TXcPVKtdLCT6U1zuSbjB+rMPgEg2pvRjsw
-	ow7+2kyo/lWf46loGDAekKaqQPLRLNCjtkbQDeNnpZkUMUyOSLIhsz0L56ytN4siM4rBlGgwt7H
-	65h3AopB8TMJMGjNRMrytA9N0UlkG9IdT+A+HMC3uQbqPhxUQIMNgQEabLQKx9TGea9GwI+Qhdo
-	j1DhkTaZDp6ecM/r1Wxhz4smdJY01madXOFGyiqy7a+Yi6c11eUfvoMbEgrRz6KgJrmWKsiTak3
-	F0iqasnyeor9Dx1gRUmDKUYRTcOCmNvTjp2I0y3dVT1DjMM2SGx1GQZEWxnHqxPBKioglJAWXOk
-	Idrrv4ahCtPcS/N77V9UaXVYBYI4I8ziElQut/9bHIGMNcnpdrJEA1hNPY2ELXxESuxSZCYBZrU
-	sOmBJLI4zzE6f6wtZ/K35zhIoKIGrkMMX1IF6PeqYZXDz+ASmt31mzeHQbGSIsn6ETP0KXQbC3k
-	7mieA=
-X-Received: by 2002:a05:6a20:2586:b0:42e:1cc0:452b with SMTP id adf61e73a8af0-430dd41b2c3mr25147857637.33.1798648278094;
-        Wed, 30 Dec 2026 08:31:18 -0800 (PST)
+        bh=A/1adu4QO2hKOHrajQ57J19+7FZxSKfHeOPlYjNjgoc=;
+        b=iwqEAZ4Sc+mM9dCs8V0UhMKwDkfo0A5FWphvEGl6An+4DJdfU/hXnT/gB13v8UwD3s
+         x5pg+p1ofwCInzo1J+L74aPhb9CFDE0oEF4DuN28yNXxGj7tMTlY/bY/PsVCtYnwp/8S
+         0FUw3BR5kTwePJGdgvJ9k5H5n6ZeNtLAgZUUTodhx4TTV6L9lTwc0iCemcE5Fuv/AwUI
+         Gv3GEqhxxtSCT+6T6qxvglYjNEcJqyG4qMD6oVMqQpf+cmpYXq7lfhkxbPF30ZncBri0
+         2Zhnjc1gp+gsn3EIJ931gBlRT9tag1l9e5vs3DbEaKq+/wc9p808TLWMgEz5y1dNkF+Z
+         Gy5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798648292; x=1799253092;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=A/1adu4QO2hKOHrajQ57J19+7FZxSKfHeOPlYjNjgoc=;
+        b=y8AD05csVzCT3zVo5kOOwwjmz593oQ7YyUP89OWRqmX9IIQxFD/PDPtUhEO+mJPf9l
+         6OaywKL4u1tOVeJvGj6834vyz9Z0NpGkOV5jIcnepLNohQccsiSKgTEfmio+muJ5VkRa
+         STZiJKOZ/NtMCxzNyrNY/2KNnQ5xxSMXpfA0QgfvDoQeZnvWmEy60g6G9FfLoXdmhyH/
+         j2pS2Xcz5abHkaIZNKMriJknDuWbJEgopzlZ4JswWWCSeq5+AtJ2Y80JIPtVuxSkzYTN
+         GmY3+us72vuP2cwTYA8PKacRm1uZ8L4R7TOm+XZaDETQFrtsqIECVKeCXnPagPyTvyqx
+         TXfQ==
+X-Forwarded-Encrypted: i=1; AL+hErH+Q687WXrKFMrv7KBXcII6SuN+vluk5BxpF7kSWelm8+/8E379YBk4HghDBM79c+M8DI2mQE6jEh7UzZ0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFXL9DiXApV675hzHvZR0C3lRl0VvY1OnBft0NTbdECICJ4u0q0
+	oEsYLP2f91Fqg1uG0RvFo5ZaJr+1lw6iIqTWEZmZgTIPvIF4Wokers7y
+X-Gm-Gg: AZFdTZfgqT0+7UnhCfNDI3JnPEF222gM8Xd/i4VXm0waO8KifR0ZZ11sKXmqvP+ccvh
+	MKB5LNiJoN336eZw2eqbsNsClIaLx5w74P7R9UOIT81SAXV7W9nCi8BDLFs2JWB+Y1JlAOuDY20
+	M5TVzFqbj0NKOx3ghtASffurPKgBVBwqF1YK3Jkdv0TeqA6oIB4zNzAevTyE4nRro1FFaxzTQgW
+	5F/HOhZEb5IxJzdhIAoAGGMNz3XZ/o5ES8CifvdFL34QTju6uWRZf9KvOv8seLtT9s8ypKmrskr
+	GMdCzuuuL5FmbUNER5gEpt20dVolgCCsDbBrOPrKI1aWcxm3+D/3I0D2gjAEJePNh9OQLqDOKXE
+	kmD/SXIUWYl/7+OQx/J4+ybYOix1VM5BKy0EMJ8MBo4QQP3mikRrmJeSNa1mabRcrXuSsdXf52J
+	lQf5q4L7YBVV3RkxNQKWxjf4GO/Q5lIhpqIuQcNAubqhx9aO+ZwZ5PjyOEK9rUNkaeVQed6dgN2
+	YJgsjI4TKTsjU2b1R+WjQXpMBDQE6Hf9Z9OiruiMaHMhWEC4HmAqd3O3wICd8DiRie+zQg8Xi1R
+	1/7HLenMnHkbrv/eS37RNIYX9RI3QyHjfhRKtMq7MqCWKstlGzQIYfMohE7AwGP6/Ar1FI0TDq3
+	JLsOmo75BI5UZ2RJgUsgtEY5wzYHwtaSE71fkpzzuJsro4LYERnu37peKS6HJAPbr5K2fX0VZks
+	pN4ZDlqJSBu038C4H0nkQAFn6h
+X-Received: by 2002:a05:6a20:4328:b0:42f:c198:b9d with SMTP id adf61e73a8af0-430de001c90mr24391638637.51.1798648291980;
+        Wed, 30 Dec 2026 08:31:31 -0800 (PST)
 Received: from localhost.itotolink.net ([42.117.110.163])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce47a0ecf04sm7590768a12.28.2026.12.30.08.31.14
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce47a0ecf04sm7590768a12.28.2026.12.30.08.31.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 08:31:17 -0800 (PST)
+        Wed, 30 Dec 2026 08:31:31 -0800 (PST)
 From: Lee Seong Hyeon <ihopenre@gmail.com>
 To: dhowells@redhat.com,
 	jarkko@kernel.org
@@ -89,10 +90,12 @@ Cc: paul@paul-moore.com,
 	linux-security-module@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3 0/2] KEYS: limit the work done by nested keyring searches
-Date: Wed, 30 Dec 2026 23:31:00 +0700
-Message-ID: <20261230163102.1899-1-ihopenre@gmail.com>
+Subject: [PATCH v3 1/2] KEYS: limit the number of links a nested keyring search looks at
+Date: Wed, 30 Dec 2026 23:31:01 +0700
+Message-ID: <20261230163102.1899-2-ihopenre@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261230163102.1899-1-ihopenre@gmail.com>
+References: <20261230163102.1899-1-ihopenre@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,55 +107,121 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A search through nested keyrings has no limit on the total work, so an
-unprivileged user can keep a CPU busy in the kernel for tens of seconds
-with a single system call. Patch 1 adds a limit to the search. Patch 2
-stops /proc/keys, which searches once per key, from holding
-key_serial_lock during the searches.
+search_keyring_tree() limits how deep a search goes, but not how much work
+it does. A keyring that is linked from several parents is searched again
+through each of them, so the work can grow exponentially with the depth.
+The search runs under rcu_read_lock() and does not check for signals.
 
-Tested in a VM on top of ec4bfec84a86, also with KASAN, PROVE_LOCKING and
-PROVE_RCU. Finding a key six keyrings deep and in the last of 150 sibling
-keyrings, searching for a missing key and refusing a cycle work as before.
-/proc/keys gives the same output for different read sizes and for pread(),
-and was read while other tasks created, revoked and invalidated keys.
-Unregistering a key type during a read was only checked by reading the
-code.
+An unprivileged user can build such a tree within the default key quota.
+On 7.4.0+ in a VM with 2 vCPUs, a single request_key() call then ran for
+about 25 s and triggered an RCU stall warning. The task ignored SIGKILL,
+and another task bound to the same CPU did not run until the search ended.
 
-An AI assistant was used to find the problem and to write the patches, the
-descriptions and the tests. A reproducer is available to the maintainers
-on request.
+Count the links that the search looks at and fail it with -ELOOP after
+2^18 of them. Count links to revoked keyrings and to keyrings without
+search permission as well, and all keys in a keyring if the key type needs
+an iterative search. Skipping those is cheap, but it can be repeated just
+as often.
 
-v2 -> v3:
- - Patch 1: no change.
- - Patch 2: rewritten. Drop key_serial_lock during the searches instead of
-   sharing one limit between them. The shared limit could hide possessed
-   keys and made the output depend on the read size and on the keys of
-   other users.
- - Patch 2: corrected the Fixes tag.
+Let all keyrings searched by one search_process_keyrings_rcu() call share
+the limit. Report -ELOOP from there even if another keyring was searched
+without finding a match. Otherwise request_key() would treat the key as
+missing and go on to construct a new one.
 
-v1 -> v2:
- - Rewrote the commit message.
- - Also count revoked keyrings, keyrings without search permission and
-   the keys checked by an iterative search.
- - Share the limit between all keyrings searched by one call.
- - Do not hide -ELOOP behind -EAGAIN from another keyring.
- - New patch 2 for /proc/keys.
+keyring_detect_cycle() uses the same search, so linking a keyring whose
+own tree exceeds the limit now fails with -ELOOP. In a tree over the
+limit, a key may not be found even though it is linked. Reaching 2^18
+links without linking keyrings repeatedly takes far more keys than the
+default quota of 200 allows a non-root user.
 
-v2: https://lore.kernel.org/20261230131743.1916-1-ihopenre@gmail.com
-v1: https://lore.kernel.org/20261229164916.46379-1-ihopenre@gmail.com
+With this change the call above returns -ELOOP within 10 ms.
 
-Lee Seong Hyeon (2):
-  KEYS: limit the number of links a nested keyring search looks at
-  KEYS: do not hold key_serial_lock while listing /proc/keys
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
+---
+ security/keys/internal.h     |  2 ++
+ security/keys/keyring.c      | 15 +++++++++++++++
+ security/keys/process_keys.c |  6 ++++++
+ 3 files changed, 23 insertions(+)
 
- security/keys/internal.h     |  2 +
- security/keys/keyring.c      | 15 +++++++
- security/keys/proc.c         | 77 ++++++++++++++----------------------
- security/keys/process_keys.c |  6 +++
- 4 files changed, 53 insertions(+), 47 deletions(-)
-
-
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+diff --git a/security/keys/internal.h b/security/keys/internal.h
+index 4cf6b8070..b29c56527 100644
+--- a/security/keys/internal.h
++++ b/security/keys/internal.h
+@@ -134,6 +134,8 @@ struct keyring_search_context {
+ 
+ 	/* Internal stuff */
+ 	int			skipped_ret;
++	unsigned int		nr_visited;	/* Links charged to this search */
++	bool			too_many;	/* Search was cut short */
+ 	bool			possessed;
+ 	key_ref_t		result;
+ 	time64_t		now;
+diff --git a/security/keys/keyring.c b/security/keys/keyring.c
+index 5080047ae..d45c207db 100644
+--- a/security/keys/keyring.c
++++ b/security/keys/keyring.c
+@@ -31,6 +31,12 @@
+  */
+ #define KEYRING_SEARCH_MAX_DEPTH 6
+ 
++/*
++ * A keyring can be reached through many paths, so the depth limit alone does
++ * not bound the search.  Bound the number of links it looks at as well.
++ */
++#define KEYRING_SEARCH_MAX_VISITS (1U << 18)
++
+ /*
+  * Keyrings are inserted at the head of @list, other keys at the tail, so
+  * recursive search can stop at the first non-keyring.
+@@ -621,6 +627,7 @@ static int search_keyring(struct key *keyring, struct keyring_search_context *ct
+ 		return ctx->iterator(key, ctx);
+ 	}
+ 
++	ctx->nr_visited += keyring_nr_links(keyring);
+ 	return keyring_iterate(keyring, ctx->iterator, ctx);
+ }
+ 
+@@ -659,6 +666,14 @@ static int search_keyring_tree(struct key *keyring,
+ 			return -ELOOP;
+ 		}
+ 
++		/* Charge for keyrings that get skipped below, too. */
++		if (ctx->nr_visited >= KEYRING_SEARCH_MAX_VISITS) {
++			ctx->too_many = true;
++			ctx->result = ERR_PTR(-ELOOP);
++			return -ELOOP;
++		}
++		ctx->nr_visited++;
++
+ 		if (!(ctx->flags & KEYRING_SEARCH_NO_CHECK_PERM) &&
+ 		    key_task_permission(make_key_ref(key, ctx->possessed),
+ 					ctx->cred, KEY_NEED_SEARCH) < 0)
+diff --git a/security/keys/process_keys.c b/security/keys/process_keys.c
+index c878a5f8d..1e62078ae 100644
+--- a/security/keys/process_keys.c
++++ b/security/keys/process_keys.c
+@@ -526,6 +526,10 @@ key_ref_t search_process_keyrings_rcu(struct keyring_search_context *ctx)
+ 	struct request_key_auth *rka;
+ 	key_ref_t key_ref, ret = ERR_PTR(-EACCES), err;
+ 
++	/* all the keyrings searched below share one limit */
++	ctx->nr_visited = 0;
++	ctx->too_many = false;
++
+ 	key_ref = search_cred_keyrings_rcu(ctx);
+ 	if (!IS_ERR(key_ref))
+ 		goto found;
+@@ -557,6 +561,8 @@ key_ref_t search_process_keyrings_rcu(struct keyring_search_context *ctx)
+ 	/* no key - decide on the error we're going to go for */
+ 	if (err == ERR_PTR(-ENOKEY) || ret == ERR_PTR(-ENOKEY))
+ 		key_ref = ERR_PTR(-ENOKEY);
++	else if (ctx->too_many)
++		key_ref = ERR_PTR(-ELOOP);
+ 	else if (err == ERR_PTR(-EACCES))
+ 		key_ref = ret;
+ 	else
 -- 
 2.53.0
 
