@@ -1,97 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798668034;
-	b=zb+qiY6w2UEuafeb8hrmuNkBXsaWecHtnaSrAW5ZOSj5U9rTbpgOYoqVADwZZvgEGRs3
-	 eVf/zd5p9YoVciCrG52wKoflNQYF7K94nRPn07bfD2NK///74oHfE8DDvl/iuHstD1uza
-	 VjSoAtvC1TGC77OL/t8MVjMIjvcosnW85dvHSLznlXOv9XAn+617lHt4ydhHLZY7kn8X0
-	 zNnkbIU9Kp9vqDzyQr4sx6lVSvsK8phaaN0ss2iFs5MLx64WLlnv9sO9FySyamq+awgEp
-	 jr+vUZh7ijlMpZzx0DQnKHYx0R9CJA+ksSQdJNPSMgFExS7C5XlA3Zv5oid1Cb357ug==
+	t=1798668164;
+	b=HneesWgmr58OqmLntYqrpD5YxgTmUp3N/dabTAQHxWY5761O1qA9d6MxvW3KmE+GZmDD
+	 bdEcT4k2rSncr6YNNIcyHsmOmhmcf6h+WAJDoPU54umWRvVIYqohg+ApoI79XGNGTqOv1
+	 PA9uWx/rPttlCz9dzhZdAAArBdsxiuMDg8rIy4uuNKVZE0wHTks5a5iZPAIHJfexrXxGV
+	 iKrjD00mPbCJbthah/LMOxc4XljqWnic2YOu9oE6a+4hSLhAFhqxpljQKBpTD2aPBmBIQ
+	 uhxZ/f3D+OtWz4M94DYLO99hb1s3fNMKgu3G/Rcdaaj2NCFo7mIbe4UbFy3cWTtIKow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798668034;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798668164;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=FqVyC5UYxCmNGdB7/tg6ExcYCIvjj1UcnsFVnOqiMOM=;
-	b=0SbrQy0YKEAtjDyK9ym5GwFo1mUfnRzpPrYdjVacIvigS7ry4Un6jgUTb8uy8yQ9clNP
-	 oZEmzYeEYrZUoUW/pJ4OoLdVeJ1R/6UKWZtrhEyxDewvzWXhCh7L+ZQmrx+IIMLEbbLKq
-	 BT4rzsS5abURvEteQzZavgIsze5L45FQYH/MfnGdaUviqAiFyuRX5Yy+/lykzkIPgk7Y0
-	 4qPlghsjxNtITx4TN+6VVpTbNmJWsBsD6hgPhvRdx1RMooqdETU6igCACSZwAoVEVw1cY
-	 iGuHGLGW+5PJFQrJbs+n4uCS8SmcGcudT/41UJXtE1+gTg0kbR5jxfQsVYjjDxKC9fQ==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=qdX762/JtLlPPZ+W380o4h4yajceqv7PgFZJMugb+Ac=;
+	b=jjyHOFGCXEZKahww5vti7qmHJpvXsf115C51bVH50NBBp3rbjGSsZZl5GHU41oz8uRbt
+	 +mToqGIRtxC8a8ZuBL48i/CHcc9k+fFPnpgssLX4mgFgAlXnLyP5QrKE5YBOhvDKT6adm
+	 wFgWV8Xp/CMmaChkoJy8bvjSKFrW6jbP0wM1CyMZCzbTIsA+xaEfTG53OMR2tb4johSSZ
+	 smYzV5AF+5JtvqjGBBjBKC/JVyjR3dpO/fmRhAkdciSyZwXnM8XRPObrAJlEe7ffEjbsM
+	 xEGg1yFBcnd9I+fsd6AbCFhT7ncj6QSRbKZ7NpVVJD2CyrWEnodP+SzPAARsYotUKdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=APxmCfDn;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dmarc=pass header.from=googlemail.com;
+	spf=pass smtp.mailfrom=googlemail.com;
+	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=qMPrvHlt;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07F08606A69F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 22:00:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07F08606A69F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA2A1606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 22:02:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA2A1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=APxmCfDn
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4f15bc78ad7so2470540f8f.0
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 14:00:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=qMPrvHlt
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so60768715e9.3
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 14:02:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798668032; x=1799272832; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FqVyC5UYxCmNGdB7/tg6ExcYCIvjj1UcnsFVnOqiMOM=;
-        b=APxmCfDniRmFrkF5FRETpkFI6CF+Z6+EnM04wv7Xg6BlxJ1PBBDEP17TGALbpsQ+/j
-         wnDTjBXXZQXZqGtO5NhEFeYe7bsWYpsLao6VhhL66os1ggXSr/N9fKR647mtO5wAefG/
-         +J7oDmyMPh61Rsl5GVKQKB7dtPtS0f1x+vq/vBjkagZMySxbMWhJL+fIvO36rW2f5uO/
-         d5dZPX54qbSB5uiTREwSRnpuB6SQi/fDLlaLUedef+MaAoIuhVpZuD1Xnw8GrA/f4WwO
-         q8mJiFOrfwzypRBtJutsEZbcjCqLWM+d5PdB4NSHUs51pBBQfCOploDjT/XIMQEioMw1
-         oCeg==
+        d=googlemail.com; s=20260707; t=1798668162; x=1799272962; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qdX762/JtLlPPZ+W380o4h4yajceqv7PgFZJMugb+Ac=;
+        b=qMPrvHltP68ALt9CxOLvI2xI0wg2/V/BBJnExfxRqvGKqT6D/s2JtBW+yJubbC27eK
+         wIJ/28ziJWtd9juNduUsaA6T/rVYkP8ZADA1quAAEsxU+EJBvK4XVosuZICf7xISj4QA
+         8Y7X/UQIfHRJpQRjaRcNk69hbuESZi0z4B5OmVaMb8SKyL5OZEoR2MMJjoxKzKw4qhXp
+         cCs6h6Tqh82FToSYpZGGYNU/wmY0W+QrAKPiBp00JDoZzYx8bMNklJDVtmBymle5KSX8
+         mJb4KoP70lda5RtsuQCK8lsJqen/ilxZIdvODhLoraxsTMf2ogYcsnSLSOeEfN36VvxM
+         K2OQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798668032; x=1799272832;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FqVyC5UYxCmNGdB7/tg6ExcYCIvjj1UcnsFVnOqiMOM=;
-        b=Hai4m/Jl1+asWdPUcgdHbxpTCAQxm8oJ6Obcb4QG2PWZWuPOQSZP49sRHSZ1nl50gw
-         GiOP2ksv1Jsg9YSFTMjA2BarRT3/tgkq+I7YOuFu85Y3Kgv10YlHuyGGMo4YIixn98fS
-         BAzx6mpDRP7EL4AGRo8djpyF6SrOfNuLTlsKr9DCCrp71owRC9Cl4+WDooYO7ldZEqxC
-         8Rq2FwXNTqIxKYSORxopn3UXcYBmoVoNtXIMmV1a6qTDm9BL3040mjWuwalcwH1a4zZg
-         vxMcozF/mIYi28iwlOeb2dFJPCMxevwDmEwYbMuq918JI0tN+JcNq0sHbrxUYZ43DgWU
-         8UlA==
-X-Forwarded-Encrypted: i=1; AL+hErHp8ct3Rr4Q3KIECRtpSyaUgC9IoABy52nYycsrq/tFHXlXqOO8+sP2m2Uk8o+hleNIm0SY2rnAX+owPrE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHlg19GQVQcmqMa01nH5fsEmWpb3PJq83PiKuE2kVIGuoepg91R
-	Zp25cW1LDoGX25HU9J1r9pK1umoiguv3UM6ABA2117YSPS4J2fAdYhFMeG+T67Ed
-X-Gm-Gg: AZFdTZe8WA1uiTY9pxO6Clq+aQbxH98wQWIAKRsvtS7Ww945K0BN5QnYU0pLg1llQK0
-	v/ny+F24w9U4Esm9DoYzXm58D/+zsCHLL52kJinVEx+bK3z7JoGtnLHIH+EFk5m36z2qyG4DW4P
-	94SqmqaXsaayZKg1j+YlAM6xzmGBXMne49vz1BtyGpgA9q3eJ8XLJ9fQxXprs5D7VD6Rnncppcm
-	/1k+tadu1ruDN6k5vRSR4zAOuUBc5RFGj4iX/A+l4sPdmMhsPOmwJNZhi8WlKFsxmC3c4r8yWho
-	ks22RD4H0XA2w8SZTXZ7tQmzObUUp4PdJ0NTvIaEvT+6c5rYDL3tNr5FWiFZ/dmv4FSrNsBo0K1
-	wBc55Jf5i/KzewK66dBwZp8Xjtm5gEfoxiUkp3L92TVx3wFRkJRNeDIp/57L3AvLRuQbRkyRpXR
-	KaLINzkQLhu6Ve8Eu+1WQ7rrhNgKKEPyuR18MjEoL5q7LNF8LJbMGVeNEQlJoqCJ22z/RgUzjLJ
-	5y4ozNhP45xVaWP/DXv8qhQk1hehFNPxb7bIa0Cdo25RViL/2Pxu5gK2NOut0YUE7EDgDXl/8rE
-	86MgSU7IrhIRWnwkQ+avSL/5399koTL/YsvBy+uhhZJG8tcKnvJizQ4r
-X-Received: by 2002:a05:6000:4510:b0:4f1:53c1:2c8f with SMTP id ffacd0b85a97d-4f153c13119mr21122204f8f.8.1798668032298;
-        Wed, 30 Dec 2026 14:00:32 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee0f4612fsm73525805f8f.9.2026.12.30.14.00.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 14:00:31 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: =?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
-Cc: Brooke Basile <brookebasile@gmail.com>,
-	Kalle Valo <kvalo@kernel.org>,
-	"John W . Linville" <linville@tuxdriver.com>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: [PATCH ath-next 3/3] wifi: ath9k: hif_usb: do not leave the device with half a TX frame
-Date: Wed, 30 Dec 2026 23:00:24 +0100
-Message-ID: <20261230220024.3867650-4-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261230220024.3867650-1-mehmet.fide@gmail.com>
-References: <20261230220024.3867650-1-mehmet.fide@gmail.com>
+        d=1e100.net; s=20260707; t=1798668162; x=1799272962;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qdX762/JtLlPPZ+W380o4h4yajceqv7PgFZJMugb+Ac=;
+        b=M/+ZU4duUrmUf1Vjeg9OH4wdFepKJI6uiY4SXDgsONMWrBe1uILCgCUQvHRO+Ts486
+         dg+ovvFoev583fx71oGphPpsXMt38BIJrasKfAi6lIBaxg0Q9ZU26F+jNgjYsdHU+861
+         nIid/KUOaKqUf11Ft4dtaTtYKmqNyPaE36S7vwW1aM+8R6MGy5RbC4CbJ3CqSOFMcIBE
+         Wqbu791SdaGfYgGxCl1DghQ/rdkMjOOGMCivgHkBuRRnAZVA8QfmTwSKIBB0c+CsWzjZ
+         1oCGThHC2+7h0tO0g44EeokkWpvwDIPDN7uqMafq/QhKGcWKDZHKn/mKgrVu8v+IOR4l
+         UaBg==
+X-Gm-Message-State: AB4q+uEH9//FVf/6mfKKVcUyGu0pA3Ffvm/igzNBmwsHQ9ilKMM/dfjL
+	qdh5MKyZSDO93us8uukGd8/v7iTbKVymM+DMhtBf/qqE+vcrPbPE94qcGreFPk8=
+X-Gm-Gg: AZFdTZfQdZ3cz4Bf8xDddc4lT2BjIUyCSzVpgicQWiIsuSiE9mwrhCN0+ru0Ne1KjXD
+	zYp3nQrkpiDRzoJTVmOCDhgLKUsnv4q3MWI5TDVgBgpnz5ST6wZS3bER07e/4DvpEcmdlp1hxHy
+	tA/5XnOjI4Z4+o1g7FRte4AOvo5Xwx9DKLJpaAnmXFG9Dfqk+nfcztzI35a+0ZR6rhFn6MhRqyr
+	yMbPw/oWKQDmPu3De2y2XQUQtJ+m+5cBPGRCC96940ieUfw14OG2RrqmEIdoN4a5thcne0GJL2J
+	hdnWHlErMjWJDvXItFdB37xu101+IVrZWYvXV0eHrSvA7EDtJni2Ba6AcS/pl26uTSQH0HFNds6
+	6GW0xh/s6L4dJaLK4pbQMwgF93ChbO3KKco8jwRiXtDZWs7QnazrHpbmcdRROfrhLBsTxtP4Iqt
+	BI4I7JTxpwFXtLX4FZRfEzJprSKukWlG0/3JcRtJOhJhxBTmT4K8SagvsTpk3kqVXtlwomPMoyN
+	9AH/PtcDoihwj0Ing6qrwcpwkmMMQ5hqSJm6MLgj+Gz5HePU5pbXktuJv3nSNhBeec1+M9qIDfr
+	fWxLwDOgrS/+mlTsbrn2OeaS1Zps7peVwdOBIHgbse0a4BElHCkgYYe8HlelEemYYLcTFmKkKs4
+	RO49iicTdCOnOlQKCDzync+9eqVU=
+X-Received: by 2002:a05:600c:3b0e:b0:4bb:e561:dda3 with SMTP id 5b1f17b1804b1-4bdd4b23460mr426749935e9.23.1798668162122;
+        Wed, 30 Dec 2026 14:02:42 -0800 (PST)
+Received: from [192.168.1.3] (p5b2acdd2.dip0.t-ipconnect.de. [91.42.205.210])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4ad9a82sm587849565e9.3.2026.12.30.14.02.41
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 30 Dec 2026 14:02:41 -0800 (PST)
+Message-ID: <0cee09cc-a589-4671-8fe6-9be2b26d56d3@googlemail.com>
+Date: Wed, 30 Dec 2026 23:02:41 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,151 +90,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Betterbird (Windows)
+Subject: Re: Linux 6.12.124
+Content-Language: de-DE
+To: Brett A C Sheffield <bacs@librecast.net>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Sasha Levin <sashal@kernel.org>
+Cc: linux-kernel@vger.kernel.org, akpm@linux-foundation.org,
+ torvalds@linux-foundation.org, stable@vger.kernel.org, lwn@lwn.net,
+ jslaby@suse.cz
+References: <2026123028-amusement-survey-0212@gregkh>
+ <2026123052-passably-asleep-5e84@gregkh>
+ <azVFccdQ2HtE334I@auntie.librecast.net>
+From: Peter Schneider <pschneider1968@googlemail.com>
+In-Reply-To: <azVFccdQ2HtE334I@auntie.librecast.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-From: Mehmet Fide <mehmet.fide@screeningeagle.com>
+Am 30.12.2026 um 18:54 schrieb Brett A C Sheffield:
+> On 2026-12-30 14:32, Greg Kroah-Hartman wrote:
+>> On Wed, Dec 30, 2026 at 02:19:27PM +0100, Greg Kroah-Hartman wrote:
+>>> I'm announcing the release of the 6.12.124 kernel.
+>>>
+>>> All users of the 6.12 kernel series must upgrade.
+>>
+>> Just a short note to explain why there was a "no -rc announcement"
+>> release for 6.1.y, 6.6.y, and 6.12.y....
+> 
+> FWIW all 3 test OK here.  Thought I'd better test given the changes to MLD2 ;-)
+> 
+> Enjoy what remains of your holidays.
+> 
+> Cheers,
+> 
+> Brett
 
-hif_usb_stop() kills the TX URB in flight in the middle of a frame of
-the stream. The device takes the first bytes of the next transfer as
-the rest of that frame, so the first frame after a channel change is
-lost without a TX status, its skb is held for the three seconds of the
-TX timeout and a TCP flow pauses for two to three seconds.
 
-Let the URBs in flight finish before they are killed and send the rest
-of a frame that was cut all the same before TX is started again.
+I have now tested all three of your today's 6.x releases, and so I'd like to join Brett in stating that they build, boot 
+and work fine on my 2-socket Ivy Bridge Xeon E5-2697v2 server. No dmesg oddities or regressions found.
 
-Fixes: ff8f59b5bbdf ("ath9k_htc: Handle pending URBs properly")
-Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
----
+Because they are already out of the door, my Tested-by is obviously just for the record, not for the books (git) ;-)
 
-Notes:
-    Same test: with 1/3 and 2/3 the flow paused for 2 to 2.5 s after 5 of
-    70 channel switches, with this patch after none of 70.
+Tested-by: Peter Schneider <pschneider1968@googlemail.com>
 
- drivers/net/wireless/ath/ath9k/hif_usb.c | 47 ++++++++++++++++++++++--
- drivers/net/wireless/ath/ath9k/hif_usb.h |  3 ++
- 2 files changed, 47 insertions(+), 3 deletions(-)
+I also would like to join Brett in wishing you and all other ppl in the stable team (and everybody else who happens to 
+read this) an enjoyable remainder of your holidays, and thank you all for all of your hard work for making Linux what it 
+is! Much appreciated!
 
-diff --git a/drivers/net/wireless/ath/ath9k/hif_usb.c b/drivers/net/wireless/ath/ath9k/hif_usb.c
-index e71a9d2aac1a..e01ef1df5c0d 100644
---- a/drivers/net/wireless/ath/ath9k/hif_usb.c
-+++ b/drivers/net/wireless/ath/ath9k/hif_usb.c
-@@ -258,6 +258,25 @@ static inline void ath9k_skb_queue_complete(struct hif_device_usb *hif_dev,
- 	}
- }
- 
-+/* The device still waits for the rest of the frame this transfer ends in */
-+static void hif_usb_tx_cut(struct hif_device_usb *hif_dev,
-+			   struct tx_buf *tx_buf, u32 sent)
-+{
-+	struct sk_buff *skb;
-+	u32 start = 0, end;
-+
-+	skb_queue_walk(&tx_buf->skb_queue, skb) {
-+		end = min_t(u32, start + round_up(skb->len + 4, 4),
-+			    tx_buf->len);
-+		if (sent > start && sent < end) {
-+			hif_dev->tx.cut_buf = tx_buf->buf + sent;
-+			hif_dev->tx.cut_len = end - sent;
-+			return;
-+		}
-+		start += round_up(skb->len + 4, 4);
-+	}
-+}
-+
- static void hif_usb_tx_cb(struct urb *urb)
- {
- 	struct tx_buf *tx_buf = urb->context;
-@@ -288,6 +307,8 @@ static void hif_usb_tx_cb(struct urb *urb)
- 			ath9k_skb_queue_purge(hif_dev, &tx_buf->skb_queue);
- 			return;
- 		}
-+		if (hif_dev->tx.flags & HIF_USB_TX_STOP)
-+			hif_usb_tx_cut(hif_dev, tx_buf, urb->actual_length);
- 		spin_unlock(&hif_dev->tx.tx_lock);
- 
- 		break;
-@@ -434,6 +455,14 @@ static void hif_usb_start(void *hif_handle)
- 
- 	hif_dev->flags |= HIF_USB_START;
- 
-+	if (hif_dev->tx.cut_len) {
-+		usb_bulk_msg(hif_dev->udev,
-+			     usb_sndbulkpipe(hif_dev->udev, USB_WLAN_TX_PIPE),
-+			     hif_dev->tx.cut_buf, hif_dev->tx.cut_len, NULL,
-+			     100);
-+		hif_dev->tx.cut_len = 0;
-+	}
-+
- 	spin_lock_irqsave(&hif_dev->tx.tx_lock, flags);
- 	hif_dev->tx.flags &= ~HIF_USB_TX_STOP;
- 	spin_unlock_irqrestore(&hif_dev->tx.tx_lock, flags);
-@@ -441,10 +470,12 @@ static void hif_usb_start(void *hif_handle)
- 
- static void hif_usb_stop(void *hif_handle)
- {
-+	unsigned long end = jiffies + msecs_to_jiffies(HIF_USB_TX_STOP_WAIT);
- 	struct hif_device_usb *hif_dev = hif_handle;
- 	struct tx_buf *tx_buf;
- 	unsigned long flags;
- 	struct urb *urb;
-+	bool pending;
- 
- 	spin_lock_irqsave(&hif_dev->tx.tx_lock, flags);
- 	ath9k_skb_queue_complete(hif_dev, &hif_dev->tx.tx_skb_queue, false);
-@@ -452,11 +483,20 @@ static void hif_usb_stop(void *hif_handle)
- 	hif_dev->tx.flags |= HIF_USB_TX_STOP;
- 	spin_unlock_irqrestore(&hif_dev->tx.tx_lock, flags);
- 
--	/* The pending URBs have to be canceled. */
-+	/* A URB that is killed in flight ends in the middle of a frame. */
-+	do {
-+		spin_lock_irqsave(&hif_dev->tx.tx_lock, flags);
-+		pending = !list_empty(&hif_dev->tx.tx_pending);
-+		spin_unlock_irqrestore(&hif_dev->tx.tx_lock, flags);
-+		if (pending)
-+			usleep_range(500, 1000);
-+	} while (pending && time_before(jiffies, end));
-+
-+	/* The pending URBs have to be canceled, the one in flight last. */
- 	spin_lock_irqsave(&hif_dev->tx.tx_lock, flags);
- 	while (!list_empty(&hif_dev->tx.tx_pending)) {
--		tx_buf = list_first_entry(&hif_dev->tx.tx_pending,
--					  struct tx_buf, list);
-+		tx_buf = list_last_entry(&hif_dev->tx.tx_pending,
-+					 struct tx_buf, list);
- 		urb = usb_get_urb(tx_buf->urb);
- 		spin_unlock_irqrestore(&hif_dev->tx.tx_lock, flags);
- 		usb_kill_urb(urb);
-@@ -822,6 +862,7 @@ static void ath9k_hif_usb_dealloc_tx_urbs(struct hif_device_usb *hif_dev)
- 
- 	spin_lock_irqsave(&hif_dev->tx.tx_lock, flags);
- 	hif_dev->tx.flags |= HIF_USB_TX_FLUSH;
-+	hif_dev->tx.cut_len = 0;
- 	spin_unlock_irqrestore(&hif_dev->tx.tx_lock, flags);
- 
- 	spin_lock_irqsave(&hif_dev->tx.tx_lock, flags);
-diff --git a/drivers/net/wireless/ath/ath9k/hif_usb.h b/drivers/net/wireless/ath/ath9k/hif_usb.h
-index b3e7b0fb54b8..7b75172f8dc5 100644
---- a/drivers/net/wireless/ath/ath9k/hif_usb.h
-+++ b/drivers/net/wireless/ath/ath9k/hif_usb.h
-@@ -55,6 +55,7 @@ extern int htc_use_dev_fw;
- #define MAX_TX_BUF_NUM  256
- #define MAX_TX_BUF_SIZE 32768
- #define MAX_TX_AGGR_NUM 20
-+#define HIF_USB_TX_STOP_WAIT 200 /* ms */
- 
- #define MAX_RX_URB_NUM  8
- #define MAX_RX_BUF_SIZE 16384
-@@ -102,6 +103,8 @@ struct hif_usb_tx {
- 	struct list_head tx_buf;
- 	struct list_head tx_pending;
- 	spinlock_t tx_lock;
-+	u8 *cut_buf;
-+	u32 cut_len;
- };
- 
- struct cmd_buf {
+I think I've already said it some time ago, but I'll repeat: you all are doing an outstanding and extremely challenging 
+and difficult job, and I'm so damn glad that I don't have your job, but I hope you are glad and happy that you have 
+yours, and that despite of the sheer amount of work, the stress and the responsibilty, you all still can enjoy what you 
+are doing for the Linux community every day.
+
+Happy New Year and Beste Grüße,
+Peter Schneider
+
 -- 
-2.56.0
+Climb the mountain not to plant your flag, but to embrace the challenge,
+enjoy the air and behold the view. Climb it so you can see the world,
+not so the world can see you.                    -- David McCullough Jr.
 
+OpenPGP:  0xA3828BD796CCE11A8CADE8866E3A92C92C3FF244
+Download: https://www.peters-netzplatz.de/download/pschneider1968_pub.asc
+https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@googlemail.com
+https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@gmail.com
