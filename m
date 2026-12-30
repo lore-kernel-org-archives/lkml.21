@@ -1,107 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.75
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798600796;
-	b=pYkVBrt8AAVShjafGM/IJxpG+LAyurbmYs60q2gvU4afwq42cZFAXjRGPrDaoFquvb4C
-	 eBRYPZ5jtQhVzFKazqvFrhhqhtAB/Sq/lw0RttBMvf5QR4/d5L1dxnT3w0FTyXIoi/HQL
-	 3N7qB9d1NgX2EUv5bO/2DVXerHVmzFuJ2HF9BqqefId0ZqjOt2JTuQDcuFgqfkDv38N0w
-	 OBrruA9LQk0xZeo2p3BEx3khafOZibZCc0KpZ6tOyoF4SVNUdA1jdNB3ifQPDfKlGlgD9
-	 YUq5KGsLeBCWQt25AD7nqmnMIdRV/NhITl7ywMXI9PmfxrWjWmVbpFBI86/sbW0CUfw==
+	t=1798600902;
+	b=Ndx7z718DBx/7SvXUzizEYRxXbmbPCQId++hMBqIKK2Jkp1xgxW4eEa8y6OZUYbSgVSb
+	 xYUztfh51i6lFZyV3uD9JHajXuz24CGa5pPdFHC1IKmtYuEJ0yUlf99zt3KjLcY9Q+KEb
+	 DysyBF1yVxKrSXybu/AeXJlW2gIy6ErITPlxGfRlpON/berbpoITH98KAOw/098chn/WL
+	 qgm2IYx4XpSWkZG42MIyqhdXo4CBVV5OAWaCKgHeDUIIrQdC5loPLF2YpFIXbJJ98+FsR
+	 JhipNVQLaUdgUr30Iof6sEHcQezND6MY78gjwDOCmuZQbhE4hfpk0sWDhdVxvRegCaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798600796;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=NGDlW5dXf4DxMZq7FDjIOyxdNy8JqLWVON0MUjd5oTo=;
-	b=RRTd62hZTzR7DAwcAC7Otf34IyZRTFB/+8KCf4IRk1rArPMCUmTpO18d503+uYGrunP2
-	 Oas/o78sQLii5/odnF9+eoBhp8LV4e5Q7j3bcgjoPF3Sf33I7XRGL2NSDhBUxtHka9rKa
-	 8uytE8ojekVu3fds8zLtr7+ExaoCQTgvJ+9NEkriS6i1yDMQe9/Ra4E99ClDVOgjLeUgQ
-	 /0pR8QuajMz7ejyysfrsPzfc7kgI052+u7IHvYMsUgeAd5r921gR+w5AfHH6ML8uf7AsZ
-	 oh3+D9MDDVKNnDGIg92vS7UeA5/EfxndGeVd9jJlKvuH5IwQKVNlEy9Rh5P2TmjAi7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798600902;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=gtOIq1uoqggAB+oC4FQyoO9VDbKO3gq0xtv2zwg8ET8=;
+	b=lMEr2hA3lestz5lCOlBSYSLAua/X0l1Nq4JpszjIwlDGdO1bQN5hRj9avPsMVsRo+BSf
+	 V+WQ1QS5+ui116RIXel6XAN5OLjqraoQPMz7uvtC9XHn4FeH6Qg1xGsIOyDf4Cyvrjw8v
+	 U/NPBBRTZB13uWi7swRxs832cpFLpdaU0MFbBKH9ucXDTPbBQ5jrXS10ifBtgXm0F1kKz
+	 3jCgwZD4PalQKCbqdiRMw0WObPTI3QNVVrOfI7HpUUl424dleWStnngTx1E9ctJpaWkPa
+	 8PnX+SdC8zzhcoJo9Vb4OqxpHAztTIvAacUCF+byPyZyN/u4He5rxLX4akkZxGVvPRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q14jlZg9;
-	arc=none smtp.remote-ip=74.125.227.130
-Received: from mail-pj2-f2.google.com (mail-pj2-f2.google.com [74.125.227.130])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.75
+Received: from mail-oa2-f11.google.com (mail-oa2-f11.google.com [74.125.231.75])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48330606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 03:19:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48330606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q14jlZg9
-Received: by mail-pj2-f2.google.com with SMTP id d9443c01a7336-2f547eb30e1so26392855ad.0
-        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 19:19:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798600796; x=1799205596; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NGDlW5dXf4DxMZq7FDjIOyxdNy8JqLWVON0MUjd5oTo=;
-        b=q14jlZg9YFz+huhRwfhACAPxhLTxEnoOGwvNORfeBAz3KZsnJKuC9KzrIw2AQgOZJA
-         TuewIjSBlvhxbIccGKXHjvbKEYslO+FgCVpL0nfKTfHqunvt6x2qFqaUUrXjHVKEz2c/
-         bsoqnAAPv3/44tRvxMdyt/Jre4uzS3oE2x4oQwB2vjfOSY4mSMVqjf2+sfRZXr21GHIa
-         VL5ve+E8D8TzL64EqIqKufK6zl0XklwtxPwadH81lMWkb92tmPvD6zkbYqTvyWxmHXm1
-         rwbN66qQg6jH42dS1yp3ebNGjZQkTdRp14/q2KQr9YGxit26wV8mXZAWFmf97191U8Uu
-         6Afg==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61E9F606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 03:21:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61E9F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oa2-f11.google.com with SMTP id 586e51a60fabf-462dec1c4c5so2980442fac.0
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 19:21:42 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798600796; x=1799205596;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NGDlW5dXf4DxMZq7FDjIOyxdNy8JqLWVON0MUjd5oTo=;
-        b=GTKzA0rxkXmgZzG1Zwjz4bwLkmPgrj01PRQz8wtyzPeX+KjfCE+QQZkZshnz4RKNFv
-         LRIh4IDZknzIZrQG5vadFHiPJ+fHU6uCS2G6unDjCuqvcb3of5PF262S0dpPMODPI4YI
-         qQeks1MMfzUbA9vO0PKqB6g7UW0+i4jHKJ2CvqtmVuiqYKSjkvJ2NZ+KBbhoXoNQ8HTu
-         dpNmg4myeRwCWMKHKWJeTNB3MFdVnJbAzNYqAw8u9vFa5/P/AlBsze93To5bOSDYJ894
-         m03aEHyVVorJsnhRDobb5K8hmwFw4D1j77HI5TTs7I43DI57KXk7u4cBxn8wkSGG/8mt
-         9lXg==
-X-Forwarded-Encrypted: i=1; AL+hErH+BSbt+rXCQ+CtoDiZiKgekUsku2BYvBlD1N3dA740gZYRuo3JLRqfR5plM6LRBGiCl2+0mTtUGtsmfhs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGvXEsmMfeuWk/5G6HtMYuRDtvMp5rbZw17319LGRiUN9+2xRay
-	k4WuqQdJj2+njaRgB2GyfsTRkoDwaUwY9r4WcpXh9m5Bt0zOQVXW7ohE
-X-Gm-Gg: AZFdTZeg6VhpLKax2iPIotoILEpSCjTvFqrnrJHH6+ih4Th2CNklcD51uUX9Z+eW9pB
-	v5v72HarBuuVT0SOiuKMXnX4vwSvjNhifE54g8OSATjf+kj9vEo15jZoH1rFV08Yt30kUxCTGlI
-	AyqyVmZJloehADOGATH1Rp2leBrZqp5g374zlV48qyLbS0aftyvYF1IisyhCiLawEmREg0GGJ/8
-	DPVzHA5g6qFyp8Qe+PtrgTPDFqA1tEFvn5ycympFn0PbZaWX9m7fMEcMGAdh0369Gz3OHgUQknW
-	XxisKEfV4oDIUAsFs7OFVil1YSabAltF9wIQ4MSDyoFuNmiyRGrE2J1zOIaSl6YITLCrNKeBPvf
-	JWr4sg1Zv3YCnHwWDxNYsuU+PnaVCDwTHHu/XXZCjTGhhu6Cosa0rhmc9+tWmWwd75Fj3MWmJ+4
-	gQ/wC/C+inLDtjlexwgTBaw6nKb+FX7JnwGPgsKO5RkekhrqOysYDvd3qOcmZTi9oIQTGUvzw3Q
-	99XAsizngs4/t8c1vdGEepvdPDqwvIB/0/ufqL7BmSfWeFfM1A5BEJh6O5HIHAkD+lIjPaZ2Hph
-	b4iQc3ICFAgydV8XyZutS40rbJQ8BirmSUEYFOBdJiyd0UQDqo/4Sw5zGVcq4NRbXXsAHV5NpGx
-	2hQ==
-X-Received: by 2002:a17:902:f684:b0:2f5:9ff9:5c57 with SMTP id d9443c01a7336-2f7722fd2d4mr203833435ad.27.1798600795464;
-        Tue, 29 Dec 2026 19:19:55 -0800 (PST)
-Received: from lima-ubuntu.hz.ali.com ([47.246.98.220])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a1a0120sm217984105ad.2.2026.12.29.19.19.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 19:19:54 -0800 (PST)
-From: Qing Wang <wangqing7171@gmail.com>
-To: luogengkun2@huawei.com,
-	peterz@infradead.org
-Cc: bsegall@google.com,
-	dietmar.eggemann@arm.com,
-	jamessawyer@outlook.com,
-	juri.lelli@redhat.com,
-	kprateek.nayak@amd.com,
-	linux-kernel@vger.kernel.org,
-	mgorman@suse.de,
-	mingo@redhat.com,
-	rostedt@goodmis.org,
-	tim.c.chen@linux.intel.com,
-	vincent.guittot@linaro.org,
-	vschneid@redhat.com,
-	wangqing7171@gmail.com,
-	yu.c.chen@intel.com
-Subject: Re: [PATCH] sched/cache: Avoid redundant per-CPU initialization in mm_init_sched()
-Date: Wed, 30 Dec 2026 11:19:44 +0800
-Message-Id: <20261230031944.360743-1-wangqing7171@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <73fa59e2-16b2-4273-acba-eafe90392805@huawei.com>
-References: <73fa59e2-16b2-4273-acba-eafe90392805@huawei.com>
+        d=1e100.net; s=20260707; t=1798600901; x=1799205701;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gtOIq1uoqggAB+oC4FQyoO9VDbKO3gq0xtv2zwg8ET8=;
+        b=g7r004PEsMbMsiKEg5ejdizSALyNGL8HRMsbzIgVAgswx7HCzPk9m+1WNY4+NrYpis
+         uo6VxErQ0qd3l+2Q0uhN+G34PQqTzWjT4NzO6JMlqWfFUkA1QzFC50I3iCRxP2uvJCo9
+         W0F/WWr5IVddLnLjnDsghpi5vhJL8QBnE4UdeeetTZb9nz87V+Rnak8KTYMj03ZGDRVT
+         3n+/8L7TlzZ0wq0cLZ/Z8M6LXYp04y/akMN6ubp57Qd/xa5AHE1TRzqM1/+FO/OLl0T2
+         YviGsEH7lQULdJLOsjj3OvYUysFCTLaFACY00nqBoRFwe634lgee5PT0X7zbuD5BvGak
+         A7vg==
+X-Forwarded-Encrypted: i=1; AL+hErGDpGwmygjwDgbjdUEq78SJineKPgpU3oe+MSbf+W0+sUUUSh+zqEcMUtzE+67VYvmmS2KJ9SRWr4x5LHc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmA3LIECLd7WOiVQxn9cTETLiv7C665tQvJdHRDWuAtVEBhhc3
+	7oaKVbHJGWiJWcOCR2AhtIjJ63wleaUwYUS68UIDpGmHLfSbOMyF+pMz4BtLrX3RbTlSYLK7v1B
+	om8cEbOQtb+tBDz+yh5L8iXPqzfrbshNconvx2LBYvoEsGWh9nZ2d5i8aTXA=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,38 +58,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:c126:b0:583:79d7:838a with SMTP id
+ 5614622812f47-5899a4979e8mr21904498b6e.9.1798600901460; Tue, 29 Dec 2026
+ 19:21:41 -0800 (PST)
+Date: Tue, 29 Dec 2026 19:21:41 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b3478c5.00b9346b.be1cf.0770.GAE@google.com>
+Subject: [syzbot] [jfs?] KASAN: slab-use-after-free Read in diUpdatePMap
+From: syzbot <syzbot+e78517cafd28382f60f3@syzkaller.appspotmail.com>
+To: brauner@kernel.org, cel@kernel.org, dave.kleikamp@oracle.com, jack@suse.cz, 
+	jfs-discussion@lists.sourceforge.net, jlayton@kernel.org, 
+	linux-kernel@vger.kernel.org, shaggy@kernel.org, 
+	syzkaller-bugs@googlegroups.com, yun.zhou@windriver.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, 29 Dec 2026 at 10:24, Luo Gengkun <luogengkun2@huawei.com> wrote:
-> > +	cpu = cpumask_last(cpu_possible_mask);
-> >   	raw_spin_lock_init(&grp->lock);
-> > -	grp->epoch = epoch;
-> > +	grp->epoch = READ_ONCE(cpu_rq(cpu)->cpu_epoch);
-> 
-> Hi Qing,
-> 
-> Using the last possible CPU's epoch for grp->epoch doesn't seem very
-> meaningful here. Would it be better to just use raw_smp_processor_id()
-> instead?
-> 
-> grp->epoch = READ_ONCE(cpu_rq(raw_smp_processor_id())->cpu_epoch);
-> 
-> Thanks,
-> Gengkun
-> 
-> >   	grp->cpu = -1;
-> >   	grp->next_scan = jiffies;
+Hello,
 
-Hi Gengkun,
+syzbot found the following issue on:
 
-I used the last possible CPU to preserve the existing initialization
-logic. I don't know why it was done that way either. I think the epoch
-of any possible CPU would work here.
+HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=16c037bb580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=b3f1e1c92b3ef8ea
+dashboard link: https://syzkaller.appspot.com/bug?extid=e78517cafd28382f60f3
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=12eccfb5580000
 
-Peter, could you clarify the original intent?
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/d69a14993349/disk-a79543c1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/1e5ad6b8b12d/vmlinux-a79543c1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/58bcbfa0dea3/bzImage-a79543c1.xz
+mounted in repro: https://storage.googleapis.com/syzbot-assets/8b8a1746a0e9/mount_0.gz
+  fsck result: failed (log: https://syzkaller.appspot.com/x/fsck.log?x=15d9b66b580000)
 
-Cc: Peter Zijlstra (Intel) <peterz@infradead.org>
+The issue was bisected by AI to:
 
---
-Best regards,
-Qing
+commit 3c778ec882084626ac915d6c6ec88aff87b82221
+Author: Yun Zhou <yun.zhou@windriver.com>
+Date:   Sun Nov 9 07:58:18 2025 +0000
+
+    jfs: fix corrupted list in dbUpdatePMap
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=86de4464-83a5-4c38-9a05-bc2fd83fddb8
+
+AI-generated root cause summary:
+JFS uses `mp->lsn != 0` and `tblk->lsn != 0` as the sentinel indicating that
+`mp->synclist` and `tblk->synclist` are linked on the log sync list, so all
+unlinking paths (`remove_from_logsync()`, `last_write_complete()`,
+`metapage_release_folio()`, `release_metapage()`, `__invalidate_metapages()`,
+and `txUnlock()`) skip list deletion when `lsn == 0`. However, `lmLogInit()`
+leaves `log->lsn == 0` when `log->no_integrity` is set (via the `nointegrity`
+mount option / `open_dummy_log()`), and `lmLog()` skips initializing `tblk->lsn`
+when `tlck` is NULL, `tlckBTROOT`, or has no `mp`, allowing transactions to
+reach `txUpdateMap()` with `tblk->lsn == 0`. `diUpdatePMap()` and
+`dbUpdatePMap()` (as well as `lmLog()` when `log->lsn == 0`) unconditionally
+link `&mp->synclist` onto `&tblk->synclist` (or `&log->synclist`) even when `lsn
+== 0`. As a result, the metapage is never unlinked before `free_metapage()`
+returns it to the `jfs_mp` slab cache, and `txUnlock()`/`txBegin()` leave
+`tblk->synclist.next` dangling at the freed metapage, causing a
+slab-use-after-free read of `next->prev` (offset `0x18`) in
+`__list_add_valid_or_report()` when `diUpdatePMap()` calls
+`list_add(&mp->synclist, &tblk->synclist)`.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=e78517cafd28382f60f3
+
+AI patch candidate, your feedback is welcome:
+jfs: fix lbmIODone UAF and prevent zero-LSN synclist links
+https://lore.kernel.org/all/8dc98254-c0db-4083-ae15-e3a8e24e2ee3@mail.kernel.org/T/
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+e78517cafd28382f60f3@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 3c778ec88208 ("jfs: fix corrupted list in dbUpdatePMap")
+
+==================================================================
+BUG: KASAN: slab-use-after-free in __list_add_valid_or_report+0x4e/0x130 lib/list_debug.c:29
+Read of size 8 at addr ffff88802eac3018 by task jfsCommit/138
+
+CPU: 1 UID: 0 PID: 138 Comm: jfsCommit Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ print_address_description+0x55/0x1e0 mm/kasan/report.c:378
+ print_report+0x58/0x70 mm/kasan/report.c:482
+ kasan_report+0x117/0x150 mm/kasan/report.c:595
+ __list_add_valid_or_report+0x4e/0x130 lib/list_debug.c:29
+ __list_add_valid include/linux/list.h:104 [inline]
+ __list_add include/linux/list.h:169 [inline]
+ list_add include/linux/list.h:192 [inline]
+ diUpdatePMap+0x5c8/0xd70 fs/jfs/jfs_imap.c:2831
+ txUpdateMap+0x808/0x9f0 fs/jfs/jfs_txnmgr.c:2358
+ txLazyCommit fs/jfs/jfs_txnmgr.c:2734 [inline]
+ jfs_lazycommit+0x3f3/0xa20 fs/jfs/jfs_txnmgr.c:2803
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
