@@ -1,87 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798619028;
-	b=sZbdGcw2f7D3nJUbkybT70f38KfBK79ap+v/xzc+OWIaaTUnSTv51l/6dMN+HuIC/9d0
-	 Kqmjf/5FjlwrJMC+3D0K8BD/2Sw+k8nKr9QQG8bPhUJpUqf/705yt570reRFec0toFUkQ
-	 /5qYtvJTYrHDUl3uNGv1KpSokrAP2f3AlBAVCW7vGmU9KmDa+ICK+d+rsoSUhoekiG8+A
-	 T3nqS/EUpJTKP93HEFky/SUAAK2xtuQ4wJd8/SHLnvqwNKwq8eYSwNyU2gDlaTEGDevaq
-	 1nH6+wa3G2H9hsL7pYysB8e3g38nfqDpw2F3bW3lYAGYuTN2GhJBsFKL0MlBPasGsZg==
+	t=1798619048;
+	b=JxIuek2tNB+xeb4zn3dHmTJvdfXvxfzmGtbG7Dk6+wMJKL1L/j69Ljo4+9LUqGgII87i
+	 AkkdZvMhVUFMn4LdwwuxIZHowb/Y/tfHKvjpcSvMrgjtHoKwUgaIBbG7e0z6R3oLKIHM0
+	 bfvb+2W/d0NiWVrW1z8qqWcdnXlyZh9I5/ABOe7UrfPMuP2qmJ0ficwuyXUBTJp7Rp3Eg
+	 tcuhf3i97cVh5L++mMCaQL6Ah3QuPbzEcZoAKe3reWCMjNJNJ5Hnn6AMrYGfGPgkJ6qlB
+	 VitJ6vEvzjHICT4YQ39CPOgeatQSkoKayP2IYKPR0+htCT2nKERDHDJ4+C5gb3wn0PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619028;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=hatxQBx+wWupw1FVr/uPi1oM1pNwLw7o8VKi8OwBLwQ=;
-	b=N9iuQBaKlcpaVNosMX91/yVdn27hHfuKYkRBoPQK5EfFWijik3ZRmQi0/DYB07tk450W
-	 IQvwK8ZSxXbKy44/PMWlKZ48Tuui+VtAxqi5GhKNaosqpfenUfGcXV9JSuyuF7yOGAFkn
-	 IMFD5L93a97DFjm7nDe2wi04fypIQD5yLcw85XeJ1PxzKpNvUfPZcH7ibcKhxrT8pMn6i
-	 m45AZCMU0IJbZwWlOIpK64ufEoo0124Clo6bXR8izPl20y4tY2TWuq5WL8bo/w17g1GBH
-	 EPFCv6AfZ4xJzyd+AQwvvN8wu88y19rCRlbESHZhUiZ7IaC6+YqmmMdQO+sdDt3KXbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619048;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=q+aTfM9UzN5JusK2nwBItPSdvRFsCC6e0SbTIM96ypg=;
+	b=Pa77nlh9xdhnVRF1k1bNibvX/5HvRaDlaM4GUD/y6SXS0mwe+jCMjljz1AryQ/hk0ajQ
+	 CAoJqIKSiKFVutCT2Sf4mbYWtrOiIuABqpkTc/6Oeas9hPIsxXz3BJvN775QjRO0690zz
+	 NoQklecQHY8srIBB+g/TEyJPNrBM10OjP+hg+vJA5b51s8M5mqFb8ItPlwMrOvDjtDzrZ
+	 cjiK0YXUQ7R8Gk/n/dH8UdPHpXOEf06xc1FqGu3v9VSn9InV1cKao8JjhDdHV8akdH3Hv
+	 Tqn+eCDRpD78ehIHLZCEC9hjK7cRCPje6f5VxYVj2dpY/dZVwB2kwuNIXLimuUNAxSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pl39vL54;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IsDTH9hR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 102A7606A69F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:23:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 102A7606A69F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 084AD606A335;
+	Wed, 30 Dec 2026 08:24:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pl39vL54
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdb779be7fso45710305e9.1
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 00:23:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798619026; x=1799223826; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hatxQBx+wWupw1FVr/uPi1oM1pNwLw7o8VKi8OwBLwQ=;
-        b=Pl39vL548PwPShWwfvOzwYCtW8Z/J+VSZkPiq3/2YrrKUDDqAMFDdHe2m85xWI9n/W
-         bgutH7cmGl24CfBTGWUdmNmv17wqKQh+hfmU8h+OJW40xH4LRAMkN6+5MkdA5zuRbU5g
-         XQOLW1LsN55UY9LpWLfwAx2bDBezvAjjsMwUUZTJcI86qu0FjbtN0r821WYlwEFEUqY+
-         bXwW4Gm05W5oAdoxGIlukTDzIXqw1jXeTaLsHiMGe00e2IqeKmM8H6imP5BZ9R8UMXEP
-         6WM562q1wZT3gIDQVWl/IWojPK94jbdPIKASTYVjWoGa3/s5oC3a7nxrFiqBn4OGZPoK
-         1ueg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798619026; x=1799223826;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hatxQBx+wWupw1FVr/uPi1oM1pNwLw7o8VKi8OwBLwQ=;
-        b=0XIf7pMlFQ+UB+wI4P2YQ2ePOnlhAdmCzFZs9pjUm/aknmrKnBFgfmFwd/wKu2ETmp
-         Jy4fCy8nfhT3lE2SylN04cmidq+lm8zy2NUP7dHVsM3A+Ek3ikechIeHnd8UW6Fjl7s5
-         I4ktlD1sSMRIOPqovcSNY9luj/87pTCS/HNwAf7tpKYpu7WgkPRqkO9KjBYJ1002+zYW
-         IPFS3M+DWPvTI36qBG6TVcqdf/+yzYXU5aCFtcC3XEiK71lztWCz1VZudGepdV/kbGky
-         Q45MYv+gFHKKwqMdew82N0+5xSrGtaX+SozSESvSu06ETTb4396I7wojECRUz9wqcu7o
-         9Okw==
-X-Forwarded-Encrypted: i=1; AL+hErFMkZZQ/IyoHwpFFHwKnmvcxwrvVDvGj/TOctNQPQf5L55Q1Ze/wmqwL4uLLvSyXgYNXr6Y9igSnpXNMtw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGAo+YZ2C+wm4UPuuDl+UNse+qEtLZk9kDpPeXn/5dYfjLfuM2G
-	sQ4yW/zcZ2kZJo3EXrY7xd860McWRxIhKuSGty7y+42/zvgSNW6xwqfVK7Tm5HvFT0g=
-X-Gm-Gg: AZFdTZdg5k4GirbxTWv4t/bHGxM3+2jlmcR8S1quyB5EhMG0cs6A7YFJf+oxg8gVBi3
-	MQ97fjf0blcJZ5mUTb8ku4qu909dFyxmSMzEgXG2zv5DvpQXjJQxgK7UWSu8Jy8vwXJJsoByN3k
-	nd4eBitnvIRcuqBvDl9x7M9PsAzBxHXxI/VCPKwJiQ8mKQwgACLf0OKVRJHEBNrq7nfpVmwCPNL
-	sXbhT9ZIICCUviVKZVJL017lfO/H+qk6dPqZfLDa+AO8jVZFI5sqG+1tmLpvugpkzy6mcmRPRYS
-	C+spI5WW+hBmOpZ0RRbv5iY2QdMjCfaGYiNREG5Sdq6A0eJ0uY7zl+AYN2/x4st4QEImuuVjWTE
-	4R6FI9KWy+FDnaTZGM6XU6f35mNjT5tgwCzelPp/60YB4CvZRCnNios/5XCdvUKr5jpSrgvHtVj
-	zzgHsNFexE4e+CIoiWdAi9nXWPw8qlQ7twjcYD4cO/eB28sR+sB1VjxvH+emwTHm7ARlWnu/eEA
-	/NKtS6XNhmn9kqCAYTkagc3bjuAyMTMeEprAKfrentCGXufCzR2oclj2AK35a/8c0tuZY6ulXzj
-	HirpZjqKe0zjyZS9i41+e/HAK5BuHpZVQBCkPaCsOuftjDhZ
-X-Received: by 2002:a05:600c:468a:b0:4bd:8d8c:26cf with SMTP id 5b1f17b1804b1-4bdcf8b771cmr443170545e9.8.1798619026233;
-        Wed, 30 Dec 2026 00:23:46 -0800 (PST)
-Received: from [127.0.1.1] ([79.117.201.4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d3asm73305677f8f.40.2026.12.30.00.23.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 00:23:45 -0800 (PST)
-From: Josema <jomadeto@gmail.com>
-Date: Wed, 30 Dec 2026 09:23:30 +0100
-Subject: [PATCH v5 3/3] arm64: dts: amlogic: add Magicsee C400 Plus
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IsDTH9hR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 135B71F000D9;
+	Wed, 30 Dec 2026 08:24:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1798619047;
+	bh=q+aTfM9UzN5JusK2nwBItPSdvRFsCC6e0SbTIM96ypg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IsDTH9hRxP3RxTrVpAPgsKLP7vZpnaXqR+o17g5Odp2a3BAs7LJDDWG9JxzchNwe7
+	 40nZFL+1nofMC9p9p2BYaRLuSlgbNELY2lhADZp5THpKmQOiF6CBidXDUvogvL8t4N
+	 PzHFpyfFLEIkWRLhTE7Frcs/CFurZhZ8DeCYvqUc=
+Date: Wed, 30 Dec 2026 09:24:40 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Rahul Priolkar <rahul.priolkar@asu.edu>
+Cc: Jiri Slaby <jirislaby@kernel.org>, linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org
+Subject: Re: [BUG] tty: output can remain stopped after the final TCOON
+Message-ID: <2026123023-triangle-happiest-699f@gregkh>
+References: <6b345f72.0792333c.a44eb.b8f4@mx.google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,95 +53,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-magicsee-c400-plus-v5-3-6e6472dd33ee@gmail.com>
-References: <20261230-magicsee-c400-plus-v5-0-6e6472dd33ee@gmail.com>
-In-Reply-To: <20261230-magicsee-c400-plus-v5-0-6e6472dd33ee@gmail.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Jerome Brunet <jbrunet@baylibre.com>, Kevin Hilman <khilman@baylibre.com>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
- Josema <jomadeto@gmail.com>
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <6b345f72.0792333c.a44eb.b8f4@mx.google.com>
 
-Add device tree for the Magicsee C400 Plus, an Amlogic S912 (GXM)
-based TV box.
+On Tue, Dec 29, 2026 at 05:33:38PM -0800, Rahul Priolkar wrote:
+> Hello,
+> 
+> We have identified a race in TTY flow control. When TCOON is issued while
+> tty_send_xchar() is handling flow control on the same pty, the final TCOON
+> can succeed while output remains stopped.
+> 
+> tty_send_xchar(), used for TCIOFF on a pty (which has no
+> ->send_xchar()), reads flow.stopped without holding flow.lock, and if
+> that read found flow.stopped set, calls start_tty() and then stop_tty().
+> The start_tty() is a no-op while TCOOFF is in effect. If a TCOON runs
+> after the read and before the final stop_tty(), it restarts output, but
+> tty_send_xchar() stops it again from the stale read, leaving
+> flow.tco_stopped clear, so later TCOONs have no effect.
+> 
+> Starting from TCOOFF (flow.stopped=1, flow.tco_stopped=1):
+> 
+>   T1: TCIOFF                       T2: TCOON
+>     |                                 |
+>     |-- tty_send_xchar()              |
+>     |   was_stopped = flow.stopped=1  |
+>     |   (unlocked read)               |
+>     |   start_tty(): no-op            |
+>     |                                 |
+>     |                                 |-- TCOON:
+>     |                                 |   flow.tco_stopped = 0
+>     |                                 |   flow.stopped = 0
+>     |                                 |
+>     |-- stop_tty()                    |
+>     |   flow.stopped = 1              |
+>     |   (stale was_stopped=1)         |
+> 
+> A final TCOON then does nothing, as flow.tco_stopped is clear.
+> 
+> We reproduced the issue on v7.4-rc4, v7.4-rc5 (fe6ff8d5d675), and v7.4
+> (87b69755cfd3) using x86_64 KVM guests. On v7.4, output stayed stopped in
+> 344 of 20,000 trials. With the TCIOFF operation omitted, output resumed
+> in all 20,000 trials.
+> 
+> We found the following data race on v7.4:
+> 
+> [   16.257144][ T5052] BUG: KCSAN: data-race in __start_tty / tty_send_xchar
+> [   16.257154][ T5052] 
+> [   16.257157][ T5052] write to 0xffff88801bb76c68 of 1 bytes by task 5053 on cpu 0:
+> [   16.257162][ T5052]  __start_tty+0x64/0x170
+> [   16.257169][ T5052]  n_tty_ioctl_helper+0x119/0x370
+> [   16.257176][ T5052]  n_tty_ioctl+0x116/0x250
+> [   16.257182][ T5052]  tty_ioctl+0x827/0xb60
+> [   16.257189][ T5052]  __se_sys_ioctl+0xd8/0x150
+> [   16.257196][ T5052]  __x64_sys_ioctl+0x4d/0x70
+> [   16.257204][ T5052]  x64_sys_call+0x2472/0x2660
+> [   16.257210][ T5052]  do_syscall_64+0x171/0x590
+> [   16.257217][ T5052]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> [   16.257223][ T5052] 
+> [   16.257225][ T5052] read (reordered) to 0xffff88801bb76c68 of 1 bytes by task 5052 on cpu 1:
+> [   16.257229][ T5052]  tty_send_xchar+0x51/0x2b0
+> [   16.257236][ T5052]  n_tty_ioctl_helper+0x2b8/0x370
+> [   16.257243][ T5052]  n_tty_ioctl+0x116/0x250
+> [   16.257249][ T5052]  tty_ioctl+0x827/0xb60
+> [   16.257256][ T5052]  __se_sys_ioctl+0xd8/0x150
+> [   16.257263][ T5052]  __x64_sys_ioctl+0x4d/0x70
+> [   16.257270][ T5052]  x64_sys_call+0x2472/0x2660
+> [   16.257277][ T5052]  do_syscall_64+0x171/0x590
+> [   16.257284][ T5052]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+> [   16.257289][ T5052]   |
+> [   16.257289][ T5052]   +-> reordered to: tty_send_xchar+0xdd/0x2b0
+> [   16.257296][ T5052] 
+> [   16.257298][ T5052] Reported by Kernel Concurrency Sanitizer on:
+> [   16.257302][ T5052] CPU: 1 UID: 0 PID: 5052 Comm: tty-xchar-tcoon Not tainted 7.4.0 #1 PREEMPT(full) 
+> [   16.257309][ T5052] Hardware name: QEMU Ubuntu 26.04 PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1ubuntu1 04/01/2014
+> 
+> Could you please confirm this finding in TTY flow control?
 
-- Ethernet uses the internal PHY in RMII mode.
-- The SD card detect GPIO is unreliable (electrical noise on the CD
-  signal), so broken-cd is used to poll for card presence instead
-  of relying on hotplug detection.
-- Bluetooth (QCA9377) is attached to UART_A with RTS/CTS.
-
-Signed-off-by: Josema <jomadeto@gmail.com>
----
- arch/arm64/boot/dts/amlogic/Makefile               |  1 +
- .../dts/amlogic/meson-gxm-magicsee-c400-plus.dts   | 40 ++++++++++++++++++++++
- 2 files changed, 41 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/amlogic/Makefile b/arch/arm64/boot/dts/amlogic/Makefile
-index 369c435f03d8..18feee7a4d68 100644
---- a/arch/arm64/boot/dts/amlogic/Makefile
-+++ b/arch/arm64/boot/dts/amlogic/Makefile
-@@ -76,6 +76,7 @@ dtb-$(CONFIG_ARCH_MESON) += meson-gxlx-s905l-p271.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-gxlx-s905l-xiaomi-mibox4.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-gxm-gt1-ultimate.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-gxm-khadas-vim2.dtb
-+dtb-$(CONFIG_ARCH_MESON) += meson-gxm-magicsee-c400-plus.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-gxm-mecool-kiii-pro.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-gxm-minix-neo-u9h.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-gxm-nexbox-a1.dtb
-diff --git a/arch/arm64/boot/dts/amlogic/meson-gxm-magicsee-c400-plus.dts b/arch/arm64/boot/dts/amlogic/meson-gxm-magicsee-c400-plus.dts
-new file mode 100644
-index 000000000000..bad9e112975d
---- /dev/null
-+++ b/arch/arm64/boot/dts/amlogic/meson-gxm-magicsee-c400-plus.dts
-@@ -0,0 +1,40 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/dts-v1/;
-+
-+#include "meson-gxm.dtsi"
-+#include "meson-gx-p23x-q20x.dtsi"
-+#include <dt-bindings/gpio/gpio.h>
-+
-+/ {
-+	compatible = "magicsee,c400-plus", "amlogic,s912", "amlogic,meson-gxm";
-+	model = "Magicsee C400 Plus";
-+};
-+
-+&ethmac {
-+	phy-mode = "rmii";
-+	phy-handle = <&internal_phy>;
-+};
-+
-+&sd_emmc_b {
-+	/delete-property/ cd-gpios;
-+	/*
-+	 * The card-detect GPIO is unreliable on this board (electrical noise
-+	 * on the CD signal causes the card to be missed at boot), so poll for
-+	 * card presence instead of relying on hotplug detection.
-+	 */
-+	broken-cd;
-+};
-+
-+&uart_A {
-+	status = "okay";
-+	pinctrl-0 = <&uart_a_pins>, <&uart_a_cts_rts_pins>;
-+	pinctrl-names = "default";
-+	uart-has-rtscts;
-+
-+	bluetooth {
-+		compatible = "qcom,qca9377-bt";
-+		enable-gpios = <&gpio GPIOX_17 GPIO_ACTIVE_HIGH>;
-+		max-speed = <2000000>;
-+		clocks = <&wifi32k>;
-+	};
-+};
-
--- 
-2.98.0
-
+Why not send a patch to confirm this on your side, as you have a
+reproducer?
