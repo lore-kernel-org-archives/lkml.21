@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798661797;
-	b=JNnhgrGqpkKWNV+s6wLan4uqxXBPYuC+m7d6MkmIMvn6duULCM2nvEH+UiC+kUTpyM9s
-	 asxDps31/jareSiiiMVsgcwPLVirR76oWp6iKk7wTLzqMKWMxa5lGe2YmRfItnkP731NU
-	 MWsukRdy5+T3++m/IAwfbiTNnlAEzTrSKVFR/8dTAUEz5CbCaJOzVZXdNnGT1fRa0vFCZ
-	 C9b5XIez/HESFgBQcL/OZHc86ROzBXjs3eMXt9/hc3D3b7mPVSL11NhxHlMxQDH4qtVte
-	 /OYNIugoUgNTKXsebGBAz5DY478Wm5EHF0sBoGMAVHuU/6NYjNi6aqM9srjsk+U6DAw==
+	t=1798661798;
+	b=Jzv1olIrRHLBBt67JTdr3UfQQ0wqlVxDymqgfgYn2fdhotJuGCrPBCcFppKtkEJ28wQV
+	 XMnrpeZaRKNZvRa+7gLlGCyfdwhs3X3HaNIiNwpeo28gYdTeahHwpyTyF8tLRbvAHUvfA
+	 9ffA0weXyu8Z439ExXCkPHtTnh4RjhMSk6hZN5oPzG33tt24YHrsaVJcudD8mcUUkTqQl
+	 F7QNTkmNR2xXKa0FS2QG/SOXD5F4SjkTsnfVhz4Vqtit2Y+a441YPekQ3hPvVR7jcz5rj
+	 KcHRsIC7sC+qn/sdhMnBJSs98zTIc/N5lZUlY7CFb4cdPBMlaDp9ButXIjTquRc7Mrw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798661797;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798661798;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tVy6yH1/IvQP+6jyrvnXegKT+vBy31d1cxJMdVyqc/o=;
-	b=oci0m0MFtzwPxS+vtzBOCCmc07YB7G9uCs6aieCWLbRoFOHBcL5zZhtrgUEor8TP3pma
-	 gPR7KyNUA5OYMAV+5zEsLVdorCIXbteWL+lyES1TpnPmGXpTAodMyxl06xjAcRpIMIZ0b
-	 scVyIBODazyM7dPWugLPsiVAJfAZlpDXPDL1UQhHxNDWfJX3ZXBr7eXyMeN6K7B+E2koY
-	 uvivGOyZhTDuHgAqoIGMlV3aB8cfEKDvJ4txru7RkwdQRGuMwHtyrPs2a52SrTBvvr4N2
-	 QWV9LN5VZqNqC6cwS5V9Pt9t7ugoqJ26KVYsM2mhq3wzI7jYOA7mcSR9O56BlcbBmoA==
+	bh=5I4V09wVRu4qi0A3yN/JQ2sPUDNwXfwRbcf7t7zXiZA=;
+	b=V4OWKku2M1OQJI1hM9BaYb+6atAd7A3J/3BwspbM/gHE7l41DOoAOPi03o70S66REC3P
+	 WNmQuhx8gwStAXblyTRICBEFSIvv7EYGda8OChpScZAO4tYlF9ctxI1UBp8OB+9BEctuY
+	 99tbPFeJKKdtvGwsH55+rv52oY1oOCymMuYmZ1biYsRNSD9PGNKdH178LGS6aSaWjk+Ec
+	 KYMF1ZihWXwtUb9zMc/PQ+KWdqqcqCIoJm7OhmXsVwF0/vRE6zOdXsqxh7vvf66xe1W+l
+	 za0OkWhzpewKJ6uv2JFfn517irvwwMvBWczRdPD2Ww+6wPdkdOJHaueISoKQBcXz3tQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gq+Pqo40;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A4YG0vXT;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB9C5606A683;
-	Wed, 30 Dec 2026 20:16:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61F03606A69B;
+	Wed, 30 Dec 2026 20:16:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gq+Pqo40
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A4YG0vXT
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798661797;
-	b=ydlM5Zb6XNuFEu1OQ+RdYIQh4atb+8nBZEBia98OQZJ+oCbtXaJlx1EQo5uYHzAzsz3c
-	 WsM6nNXRoBKn9TlsbxO0DY6ykjvnhv7dguol+3hdUOCi7B7rPDNdltqcAQARsabPn1RpT
-	 49mxXVsg1PpMipVwQ60qmGrYYc9mSXO87q6tfzUty+Pl1W/frTE3BMad3CX5RKDEomyol
-	 SV0Z83aKzbVJHg28h9MxeLOh8EV7Jei5KmS/rWh/9gqkQdJn03763W1+8jvaWp3h4oBIn
-	 BXjwqteIxMsozwqEAOiDzp6t8rxqGau4+Yllxon0ulR2xpFqLArLrC9SSxP1rAysqag==
+	b=ZMGWJ9WKKtyGhrOFSlTbR7+R6BjThcL6js6CWBSkcXgSeqqXVdkriq+RVdq0ea+4oVIX
+	 tHEwNrp9zkT7kdUemw4TFQRCIZ1BlL0YRx27E29B3qDtpNIQMgHlHWKxndUw/VLv6+uyt
+	 7WyP4Juyq3AxGRhtm6LNjBR9+jkeqT689x+Ub6SifwpCVeJ/uNy+DjpKQ8VVN8Eu8CRcP
+	 84OjoYUrgTeFb+I5zaf2/ObVbUaPHPchhzmQykBvjm90bQQGL4UaVcBmuhNDxUB4K8eZR
+	 YI63GzVS+EHgLb4rt5bYHYEwojlztiuOeuIlqu3/jR35xQXHkq+nPSKc+3U6whAPBsQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798661797;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=tVy6yH1/IvQP+6jyrvnXegKT+vBy31d1cxJMdVyqc/o=;
-	b=yRfQKaW0ZXVen+8q72dIHkkRkvu3Pq/Clv3t6AKoV2nP83T5CmInl1rtd8vM9llWbeVy
-	 0ZO1BT21Ixa02g1JmfzL1QjYI5Eg/ytBvB36lyTaC2k2WkPmxDFPopb1DS4ErPSQ64eXP
-	 YdkxpEav8SDZ/rXN5g1/ZSuJT7spXuw9Z9VgmBIs3aZbSZcQW3X1qp4LD0n42n3iB8DwI
-	 MCN5LWaN2EW4jHwIntspNfi6EAwKXwDU9pjK5zSDtH9hwMsdYA0HjH8rxP0HvED1TecVB
-	 trlGURS6uXhSVWNC9+q+nBItnt+U7NDgRsCWAPe1S84B56lz9NLycf5dSgkCllZKsYQ==
+	bh=5I4V09wVRu4qi0A3yN/JQ2sPUDNwXfwRbcf7t7zXiZA=;
+	b=JvN0vTWbtqwb36QQxGnpI+DHtnJZtL8lHJeIOXyOU87OIfzJByavUdAHAcQV2JoimhYa
+	 WR52nUgGZQQOdqufM0k6+OcQs3t8gEbz+JUUJvWbhnpbxLBgujc4HXWYxIpN30wZ9G1Xn
+	 44QE1CHIM31EORQxuOWvVF4vPFbNOgnxhlkHNmVVs3dZrq5d0badmuYMRdGxdhIwMi4S8
+	 wVOwFQRUBe8pUxIhYUoo6cb7BTv5V0DoUjsz9mbPkXMl7ylLKF2gOpuEqfrgKq59w0gP3
+	 gZMChcyCQP+FdMH135iO+vvNAeQkxgJ5zd0cMTjAA8DQaXM9eryQg4uriDScJt2jX1A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AB31C1F000DD;
+	by smtp.kernel.org (Postfix) with ESMTPS id EE3D51F000DE;
 	Wed, 30 Dec 2026 20:16:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798661797;
-	bh=tVy6yH1/IvQP+6jyrvnXegKT+vBy31d1cxJMdVyqc/o=;
+	bh=5I4V09wVRu4qi0A3yN/JQ2sPUDNwXfwRbcf7t7zXiZA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Gq+Pqo407rcpwdiZsVHz1Tz/wXtXZl5PRat7J4J4tuT1b9RfhpcxRgjiXZWWo7q9k
-	 zZS0z8MfxGj7ytLs23J6OpTQSklK5S+ihQ0OkGAEpUaeKypk/R1XiCFwK9qS9G3Mx7
-	 kKdFOS6aIyMzrNJb9I7I4wk/zDSvUiveCHN7wEN8q2568Vuj3BmGIZsl7bPphOP5Ee
-	 neIBl6qZWkHxnFODPDaceH7s5os86Cue3LYyJfGF8S7R/QkA0wG73xl5sYy2Yxh6O9
-	 dbdb94gfMHlPxIVbEzRwejyJCsc4dNworuaKRSHveAgJDBHgbBnxk+R3g+XdW0yobe
-	 XFr4LPZE5vBGg==
+	b=A4YG0vXTh/k1lljl+apILmn4ml9c7keodeyMukbHJjR5cUVJJ3DlygVRbKlc1SjQF
+	 /KPzr/a6oPItJECSrcipHWABgCPbHysMEc0H0Fazc6tR/IZzCAxomNeCFtFD8IVPv0
+	 m80uzPsd/aqmMMTVcBtbbcqc7gcO8TqzCxKgvwpUTu0Sl6mTYrC6G+xACYqbOGQEIC
+	 ZbAmjgiFC+xs/SfpvL6NMMmAzMv1+19NwLYobl7RtLaXPBfZPZ7z8y44EUKnaolAgO
+	 dyww4m3DSopfJcjM6da9BvBaFEaXn39Wfip49mGrCCDUJ2ZvZVCzN57FjiLQurQJ+Q
+	 2fScU2FmsNJpA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3703858C58;
+	by lkml.kernel.org (Postfix) with ESMTP id 7891F58C60;
 	Wed, 30 Dec 2026 20:16:36 +0000 (UTC)
 From: Harpreet Saini via B4 Relay <devnull+sainiharpreet29.yahoo.com@kernel.org>
-Date: Wed, 30 Dec 2026 15:16:16 -0500
-Subject: [PATCH v8 1/2] dt-bindings: input: Add PixArt PAJ7620 gesture
- sensor
+Date: Wed, 30 Dec 2026 15:16:17 -0500
+Subject: [PATCH v8 2/2] input: misc: Add PixArt PAJ7620 gesture sensor
+ driver
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,21 +84,20 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-paj7620-v8-1-49d10781b37f@yahoo.com>
+Message-Id: <20261230-paj7620-v8-2-49d10781b37f@yahoo.com>
 References: <20261230-paj7620-v8-0-49d10781b37f@yahoo.com>
 In-Reply-To: <20261230-paj7620-v8-0-49d10781b37f@yahoo.com>
 To: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>
 Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Harpreet Saini <sainiharpreet29@yahoo.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+ linux-kernel@vger.kernel.org, Harpreet Saini <sainiharpreet29@yahoo.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798661795; l=4065;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798661795; l=13206;
  i=sainiharpreet29@yahoo.com; s=20260427; h=from:subject:message-id;
- bh=dXAgcdIlqSnXjWtnlhWfLWmdHbsU9KO8Ckr8Q2E/23E=;
- b=368Qq9f5LMlpUyWOZlRLTpa8et5Vv6286xYJjuZydpO2x/+DaxBI2UABkxjeZxZANgdUEGI77
- BLg6EhT8j27AwNjWz3LFhehP+XmNfKv5ToKQpU1n3Gq59kVclJ2D+7q
+ bh=a2atVrO2SLH8YaKpV6oFf4GkX/l4lNZs3eVKZpMMkzQ=;
+ b=4jKyo7sa2ZR6grcns2Bebm+pRFX+XMHc1hVl5OoHVJOL916ZpQW2kcKeoMeRS/YiP1ZOFQiOK
+ et6/tp6HQdXBAWfGzGW0qcO7zwWiEUIg6pbvdJdPww9fFz2xd7PZTgC
 X-Developer-Key: i=sainiharpreet29@yahoo.com; a=ed25519;
  pk=xht+vKyGRLShWSTBYoH2qBaDzKUL90zr77TVwj1ra9s=
 X-Endpoint-Received: by B4 Relay for sainiharpreet29@yahoo.com/20260427
@@ -109,131 +108,439 @@ Content-Transfer-Encoding: 7bit
 
 From: Harpreet Saini <sainiharpreet29@yahoo.com>
 
-Add Device Tree bindings for Pixart PAJ7620 gesture sensor.
-The sensor supports 9 hand gestures via I2C interface.
+This driver adds support for the PixArt PAJ7620 gesture sensor.
+It implements hand gesture recognition (up, down, left, right,
+etc.) and reports them as standard input key events. The driver
+powers down the sensor when closed and supports system sleep PM.
 
-The GPIO controller properties are included to describe the
-hardware's ability to repurpose SPI pins as GPIOs when the
-sensor is used in I2C mode.
-
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Harpreet Saini <sainiharpreet29@yahoo.com>
 ---
- .../devicetree/bindings/input/pixart,paj7620.yaml  | 92 ++++++++++++++++++++++
- .../devicetree/bindings/vendor-prefixes.yaml       |  2 +
- 2 files changed, 94 insertions(+)
+ drivers/input/misc/Kconfig   |  12 ++
+ drivers/input/misc/Makefile  |   1 +
+ drivers/input/misc/paj7620.c | 380 +++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 393 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/input/pixart,paj7620.yaml b/Documentation/devicetree/bindings/input/pixart,paj7620.yaml
+diff --git a/drivers/input/misc/Kconfig b/drivers/input/misc/Kconfig
+index b108776ae09e..7f8cb96ad73c 100644
+--- a/drivers/input/misc/Kconfig
++++ b/drivers/input/misc/Kconfig
+@@ -453,6 +453,18 @@ config INPUT_KXTJ9
+ 	  To compile this driver as a module, choose M here: the module will
+ 	  be called kxtj9.
+ 
++config INPUT_PAJ7620
++	tristate "PixArt PAJ7620 Gesture Sensor"
++	depends on I2C
++	select REGMAP_I2C
++	help
++	  Say Y here if you want to support the PixArt PAJ7620 gesture
++	  sensor. This sensor supports 9 hand gestures and communicates
++	  over the I2C bus.
++
++	  To compile this driver as a module, choose M here: the
++	  module will be called paj7620.
++
+ config INPUT_POWERMATE
+ 	tristate "Griffin PowerMate and Contour Jog support"
+ 	depends on USB_ARCH_HAS_HCD
+diff --git a/drivers/input/misc/Makefile b/drivers/input/misc/Makefile
+index 46aadeaba67b..78f23c0efb14 100644
+--- a/drivers/input/misc/Makefile
++++ b/drivers/input/misc/Makefile
+@@ -60,6 +60,7 @@ obj-$(CONFIG_INPUT_MAX8925_ONKEY)	+= max8925_onkey.o
+ obj-$(CONFIG_INPUT_MAX8997_HAPTIC)	+= max8997_haptic.o
+ obj-$(CONFIG_INPUT_MC13783_PWRBUTTON)	+= mc13783-pwrbutton.o
+ obj-$(CONFIG_INPUT_MMA8450)		+= mma8450.o
++obj-$(CONFIG_INPUT_PAJ7620)		+= paj7620.o
+ obj-$(CONFIG_INPUT_PALMAS_PWRBUTTON)	+= palmas-pwrbutton.o
+ obj-$(CONFIG_INPUT_PCF8574)		+= pcf8574_keypad.o
+ obj-$(CONFIG_INPUT_PCSPKR)		+= pcspkr.o
+diff --git a/drivers/input/misc/paj7620.c b/drivers/input/misc/paj7620.c
 new file mode 100644
-index 000000000000..ef7e150f6688
+index 000000000000..d11e6c034b75
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/input/pixart,paj7620.yaml
-@@ -0,0 +1,92 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/input/pixart,paj7620.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
++++ b/drivers/input/misc/paj7620.c
+@@ -0,0 +1,380 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * PixArt PAJ7620 Gesture Sensor - Input driver
++ *
++ * Copyright (C) 2026 Harpreet Saini <sainiharpreet29@yahoo.com>
++ */
 +
-+title: PixArt PAJ7620 Gesture Sensor
++#include <linux/delay.h>
++#include <linux/i2c.h>
++#include <linux/input.h>
++#include <linux/interrupt.h>
++#include <linux/module.h>
++#include <linux/pm.h>
++#include <linux/regmap.h>
++#include <linux/regulator/consumer.h>
 +
-+maintainers:
-+  - Harpreet Saini <sainiharpreet29@yahoo.com>
++/* Registers */
++#define PAJ7620_REG_PART_ID_L		0x00
++#define PAJ7620_REG_PART_ID_H		0x01
++#define PAJ7620_PART_ID			0x7620
++#define PAJ7620_REG_GES_RESULT1		0x43
++#define PAJ7620_REG_GES_RESULT2		0x44
++#define PAJ7620_REG_SLEEP_BANK0		0x65
++#define PAJ7620_REG_SLEEP_BANK1		0x05
++#define PAJ7620_REG_BANK_SEL		0xEF
 +
-+description:
-+  The PixArt PAJ7620 is a gesture recognition sensor with an integrated
-+  infrared LED and CMOS array. It communicates over an I2C interface and
-+  provides gesture data via a dedicated interrupt pin. When operating in
-+  I2C mode, the unused SPI pins can be repurposed as GPIOs.
++#define PAJ_MAX_GESTURES		9
 +
-+allOf:
-+  - $ref: input.yaml#
-+  - $ref: /schemas/spi/spi-peripheral-props.yaml#
++struct paj7620_data {
++	struct i2c_client *client;
++	struct regmap *regmap;
++	struct input_dev *idev;
++	struct regulator_bulk_data supplies[3];
++	u32 keymap[PAJ_MAX_GESTURES];
++};
 +
-+properties:
-+  compatible:
-+    const: pixart,paj7620
++static const u32 paj7620_default_keymap[PAJ_MAX_GESTURES] = {
++	KEY_UP,
++	KEY_DOWN,
++	KEY_LEFT,
++	KEY_RIGHT,
++	KEY_ENTER,
++	KEY_BACK,
++	KEY_NEXT,
++	KEY_PREVIOUS,
++	KEY_MENU,
++};
 +
-+  reg:
-+    maxItems: 1
++/*
++ * Undocumented register sequences required to initialize the sensor's
++ * internal DSP and gesture engine, derived from vendor reference code.
++ */
++static const struct reg_sequence init_register[] = {
++	{ 0xEF, 0x00 }, { 0x37, 0x07 }, { 0x38, 0x17 }, { 0x39, 0x06 },
++	{ 0x41, 0x00 }, { 0x42, 0x00 }, { 0x46, 0x2D }, { 0x47, 0x0F },
++	{ 0x48, 0x3C }, { 0x49, 0x00 }, { 0x4A, 0x1E }, { 0x4C, 0x20 },
++	{ 0x51, 0x10 }, { 0x5E, 0x10 }, { 0x60, 0x27 }, { 0x80, 0x42 },
++	{ 0x81, 0x44 }, { 0x82, 0x04 }, { 0x8B, 0x01 }, { 0x90, 0x06 },
++	{ 0x95, 0x0A }, { 0x96, 0x0C }, { 0x97, 0x05 }, { 0x9A, 0x14 },
++	{ 0x9C, 0x3F }, { 0xA5, 0x19 }, { 0xCC, 0x19 }, { 0xCD, 0x0B },
++	{ 0xCE, 0x13 }, { 0xCF, 0x64 }, { 0xD0, 0x21 }, { 0xEF, 0x01 },
++	{ 0x02, 0x0F }, { 0x03, 0x10 }, { 0x04, 0x02 }, { 0x25, 0x01 },
++	{ 0x27, 0x39 }, { 0x28, 0x7F }, { 0x29, 0x08 }, { 0x3E, 0xFF },
++	{ 0x5E, 0x3D }, { 0x65, 0x96 }, { 0x67, 0x97 }, { 0x69, 0xCD },
++	{ 0x6A, 0x01 }, { 0x6D, 0x2C }, { 0x6E, 0x01 }, { 0x72, 0x01 },
++	{ 0x73, 0x35 }, { 0x74, 0x00 }, { 0x77, 0x01 },
++};
 +
-+  interrupts:
-+    maxItems: 1
++static const struct reg_sequence init_gesture_array[] = {
++	{ 0xEF, 0x00 }, { 0x41, 0x00 }, { 0x42, 0x00 },
++	{ 0x48, 0x3C }, { 0x49, 0x00 }, { 0x51, 0x10 }, { 0x83, 0x20 },
++	{ 0x9F, 0xF9 }, { 0xEF, 0x01 }, { 0x01, 0x1E }, { 0x02, 0x0F },
++	{ 0x03, 0x10 }, { 0x04, 0x02 }, { 0x41, 0x40 }, { 0x43, 0x30 },
++	{ 0x65, 0x96 }, { 0x66, 0x00 }, { 0x67, 0x97 }, { 0x68, 0x01 },
++	{ 0x69, 0xCD }, { 0x6A, 0x01 }, { 0x6B, 0xB0 }, { 0x6C, 0x04 },
++	{ 0x6D, 0x2C }, { 0x6E, 0x01 }, { 0x74, 0x00 }, { 0xEF, 0x00 },
++	{ 0x41, 0xFF }, { 0x42, 0x01 },
++};
 +
-+  vdd-supply:
-+    description: Main power supply.
++static const struct reg_sequence paj7620_suspend_regs[] = {
++	{ PAJ7620_REG_BANK_SEL, 0x00 },
++	{ PAJ7620_REG_SLEEP_BANK0, 0x01 },
++	{ PAJ7620_REG_BANK_SEL, 0x01 },
++	{ PAJ7620_REG_SLEEP_BANK1, 0x01 },
++};
 +
-+  vbus-supply:
-+    description: I/O and I2C bus power supply.
++static void paj7620_report_keys(struct paj7620_data *data, unsigned int gesture)
++{
++	int i;
 +
-+  vled-supply:
-+    description: Power for the integrated IR LED.
++	for (i = 0; i < PAJ_MAX_GESTURES; i++) {
++		if (gesture & BIT(i)) {
++			unsigned int key = data->keymap[i];
 +
-+  linux,keycodes:
-+    description:
-+      List of keycodes mapping to the 9 supported gestures.
-+    items:
-+      - description: Keycode for up gesture
-+      - description: Keycode for down gesture
-+      - description: Keycode for left gesture
-+      - description: Keycode for right gesture
-+      - description: Keycode for forward gesture
-+      - description: Keycode for backward gesture
-+      - description: Keycode for clockwise gesture
-+      - description: Keycode for counter-clockwise gesture
-+      - description: Keycode for wave gesture
++			input_report_key(data->idev, key, 1);
++			input_sync(data->idev);
++			input_report_key(data->idev, key, 0);
++			input_sync(data->idev);
++		}
++	}
++}
 +
-+  gpio-controller: true
++static irqreturn_t paj7620_irq_thread(int irq, void *ptr)
++{
++	struct paj7620_data *data = ptr;
++	unsigned int g1, g2;
++	int error;
 +
-+  "#gpio-cells":
-+    const: 2
++	error = regmap_write(data->regmap, PAJ7620_REG_BANK_SEL, 0x00);
++	if (error)
++		return IRQ_NONE;
 +
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
-+  - vdd-supply
-+  - vbus-supply
-+  - vled-supply
++	error = regmap_read(data->regmap, PAJ7620_REG_GES_RESULT1, &g1);
++	if (error)
++		return IRQ_NONE;
 +
-+unevaluatedProperties: false
++	error = regmap_read(data->regmap, PAJ7620_REG_GES_RESULT2, &g2);
++	if (error)
++		return IRQ_NONE;
 +
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+    #include <dt-bindings/input/input.h>
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
++	if (g1 || g2)
++		paj7620_report_keys(data, (g2 << 8) | g1);
 +
-+        gesture@73 {
-+            compatible = "pixart,paj7620";
-+            reg = <0x73>;
-+            interrupt-parent = <&gpio>;
-+            interrupts = <4 IRQ_TYPE_EDGE_FALLING>;
-+            vdd-supply = <&reg_3v3>;
-+            vbus-supply = <&reg_1v8>;
-+            vled-supply = <&reg_3v3>;
-+            linux,keycodes = <KEY_UP KEY_DOWN KEY_LEFT KEY_RIGHT
-+                             KEY_ENTER KEY_BACK KEY_NEXT KEY_PREVIOUS
-+                             KEY_MENU>;
-+            gpio-controller;
-+            #gpio-cells = <2>;
-+        };
-+    };
-diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-index 5471a06f93f1..6a0d9b0d1d5a 100644
---- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-+++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -1337,6 +1337,8 @@ patternProperties:
-     description: Pine64
-   "^pineriver,.*":
-     description: Shenzhen PineRiver Designs Co., Ltd.
-+  "^pixart,.*":
-+    description: PixArt Imaging Inc.
-   "^pixcir,.*":
-     description: PIXCIR MICROELECTRONICS Co., Ltd
-   "^plantower,.*":
++	return IRQ_HANDLED;
++}
++
++static int paj7620_wake_and_check_id(struct paj7620_data *data)
++{
++	unsigned int id_l, id_h;
++	u16 part_id;
++	int error;
++
++	/* Stabilization delay after enabling regulators */
++	usleep_range(1000, 2000);
++
++	/* Select Bank 0 and clear sleep registers in case supplies stayed on */
++	error = regmap_write(data->regmap, PAJ7620_REG_BANK_SEL, 0x01);
++	if (!error)
++		regmap_write(data->regmap, PAJ7620_REG_SLEEP_BANK1, 0x00);
++
++	error = regmap_write(data->regmap, PAJ7620_REG_BANK_SEL, 0x00);
++	if (error)
++		return error;
++
++	regmap_write(data->regmap, PAJ7620_REG_SLEEP_BANK0, 0x00);
++
++	error = regmap_read_poll_timeout(data->regmap, PAJ7620_REG_PART_ID_L,
++					 id_l, id_l == (PAJ7620_PART_ID & 0xff),
++					 1000, 15000);
++	if (error) {
++		dev_err(&data->client->dev, "Sensor wake-up failed (%d)\n", error);
++		return error;
++	}
++
++	error = regmap_read(data->regmap, PAJ7620_REG_PART_ID_H, &id_h);
++	if (error)
++		return error;
++
++	part_id = (id_h << 8) | id_l;
++	if (part_id != PAJ7620_PART_ID) {
++		dev_err(&data->client->dev,
++			"Unexpected part ID: 0x%04x\n", part_id);
++		return -ENODEV;
++	}
++
++	return 0;
++}
++
++static int paj7620_power_on(struct paj7620_data *data)
++{
++	unsigned int dummy;
++	int error;
++
++	error = regulator_bulk_enable(ARRAY_SIZE(data->supplies), data->supplies);
++	if (error)
++		return error;
++
++	error = paj7620_wake_and_check_id(data);
++	if (error)
++		goto err_disable_regulators;
++
++	error = regmap_multi_reg_write(data->regmap, init_register,
++				       ARRAY_SIZE(init_register));
++	if (error) {
++		dev_err(&data->client->dev,
++			"Init register write failed (%d)\n", error);
++		goto err_disable_regulators;
++	}
++
++	error = regmap_multi_reg_write(data->regmap, init_gesture_array,
++				       ARRAY_SIZE(init_gesture_array));
++	if (error) {
++		dev_err(&data->client->dev,
++			"Gesture register write failed (%d)\n", error);
++		goto err_disable_regulators;
++	}
++
++	/* Clear any stale latched gesture flags so edge-triggered IRQs fire */
++	regmap_read(data->regmap, PAJ7620_REG_GES_RESULT1, &dummy);
++	regmap_read(data->regmap, PAJ7620_REG_GES_RESULT2, &dummy);
++
++	return 0;
++
++err_disable_regulators:
++	regulator_bulk_disable(ARRAY_SIZE(data->supplies), data->supplies);
++	return error;
++}
++
++static void paj7620_power_off(struct paj7620_data *data)
++{
++	int error;
++
++	error = regmap_multi_reg_write(data->regmap, paj7620_suspend_regs,
++				       ARRAY_SIZE(paj7620_suspend_regs));
++	if (error)
++		dev_warn(&data->client->dev,
++			 "Failed to write suspend registers (%d)\n", error);
++
++	regulator_bulk_disable(ARRAY_SIZE(data->supplies), data->supplies);
++}
++
++static int paj7620_input_open(struct input_dev *idev)
++{
++	struct paj7620_data *data = input_get_drvdata(idev);
++	int error;
++
++	error = paj7620_power_on(data);
++	if (error)
++		return error;
++
++	enable_irq(data->client->irq);
++
++	return 0;
++}
++
++static void paj7620_input_close(struct input_dev *idev)
++{
++	struct paj7620_data *data = input_get_drvdata(idev);
++
++	disable_irq(data->client->irq);
++	paj7620_power_off(data);
++}
++
++static int paj7620_suspend(struct device *dev)
++{
++	struct paj7620_data *data = dev_get_drvdata(dev);
++	struct input_dev *idev = data->idev;
++
++	guard(mutex)(&idev->mutex);
++
++	if (input_device_enabled(idev)) {
++		disable_irq(data->client->irq);
++		paj7620_power_off(data);
++	}
++
++	return 0;
++}
++
++static int paj7620_resume(struct device *dev)
++{
++	struct paj7620_data *data = dev_get_drvdata(dev);
++	struct input_dev *idev = data->idev;
++	int error;
++
++	guard(mutex)(&idev->mutex);
++
++	if (input_device_enabled(idev)) {
++		error = paj7620_power_on(data);
++		if (error)
++			return error;
++
++		enable_irq(data->client->irq);
++	}
++
++	return 0;
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(paj7620_pm_ops, paj7620_suspend, paj7620_resume);
++
++static const struct regmap_config paj7620_reg_config = {
++	.reg_bits = 8,
++	.val_bits = 8,
++	.max_register = 0xEF,
++};
++
++static int paj7620_probe(struct i2c_client *client)
++{
++	struct paj7620_data *data;
++	int error, i;
++
++	if (client->irq <= 0)
++		return dev_err_probe(&client->dev, -EINVAL, "Missing IRQ\n");
++
++	data = devm_kzalloc(&client->dev, sizeof(*data), GFP_KERNEL);
++	if (!data)
++		return -ENOMEM;
++
++	data->client = client;
++	i2c_set_clientdata(client, data);
++
++	data->supplies[0].supply = "vdd";
++	data->supplies[1].supply = "vbus";
++	data->supplies[2].supply = "vled";
++
++	error = devm_regulator_bulk_get(&client->dev, ARRAY_SIZE(data->supplies),
++					data->supplies);
++	if (error)
++		return dev_err_probe(&client->dev, error, "Failed to get regulators\n");
++
++	error = device_property_read_u32_array(&client->dev, "linux,keycodes",
++					       data->keymap, ARRAY_SIZE(data->keymap));
++	if (error == -EINVAL)
++		memcpy(data->keymap, paj7620_default_keymap, sizeof(data->keymap));
++	else if (error)
++		return dev_err_probe(&client->dev, error, "Invalid linux,keycodes\n");
++
++	data->regmap = devm_regmap_init_i2c(client, &paj7620_reg_config);
++	if (IS_ERR(data->regmap))
++		return PTR_ERR(data->regmap);
++
++	/* Power on briefly to verify the 16-bit part ID, then power down */
++	error = regulator_bulk_enable(ARRAY_SIZE(data->supplies), data->supplies);
++	if (error)
++		return dev_err_probe(&client->dev, error, "Failed to enable regulators\n");
++
++	error = paj7620_wake_and_check_id(data);
++	regulator_bulk_disable(ARRAY_SIZE(data->supplies), data->supplies);
++	if (error)
++		return dev_err_probe(&client->dev, error, "Failed to detect sensor\n");
++
++	data->idev = devm_input_allocate_device(&client->dev);
++	if (!data->idev)
++		return -ENOMEM;
++
++	data->idev->name = "PAJ7620 Gesture Sensor";
++	data->idev->id.bustype = BUS_I2C;
++	data->idev->open = paj7620_input_open;
++	data->idev->close = paj7620_input_close;
++	data->idev->keycode = data->keymap;
++	data->idev->keycodemax = ARRAY_SIZE(data->keymap);
++	data->idev->keycodesize = sizeof(u32);
++
++	for (i = 0; i < ARRAY_SIZE(data->keymap); i++)
++		input_set_capability(data->idev, EV_KEY, data->keymap[i]);
++
++	input_set_drvdata(data->idev, data);
++
++	error = devm_request_threaded_irq(&client->dev, client->irq,
++					  NULL, paj7620_irq_thread,
++					  IRQF_ONESHOT | IRQF_NO_AUTOEN,
++					  "paj7620", data);
++	if (error)
++		return dev_err_probe(&client->dev, error, "Failed to request IRQ\n");
++
++	error = input_register_device(data->idev);
++	if (error)
++		return error;
++
++	return 0;
++}
++
++static const struct of_device_id paj7620_of_match[] = {
++	{ .compatible = "pixart,paj7620" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, paj7620_of_match);
++
++static struct i2c_driver paj7620_driver = {
++	.driver = {
++		.name = "paj7620",
++		.of_match_table = paj7620_of_match,
++		.pm = pm_sleep_ptr(&paj7620_pm_ops),
++	},
++	.probe = paj7620_probe,
++};
++module_i2c_driver(paj7620_driver);
++
++MODULE_LICENSE("GPL");
++MODULE_AUTHOR("Harpreet Saini <sainiharpreet29@yahoo.com>");
++MODULE_DESCRIPTION("PAJ7620 Gesture Input Driver");
 
 -- 
 2.43.0
