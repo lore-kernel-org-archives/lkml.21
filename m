@@ -1,79 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.159
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798621070;
-	b=P4fJpiE3Y6YUNY64/rPlTf7XEWIycNbXr3FDRbnnf7OMVgQD+M4QHWfW8PL7f9MGvogM
-	 /JvBB50nt8Kq8WK4XaFhMlEi44sGSdoFZn5/ZMlck6wL0Q26PZ72u9x3axq/oks/iKIg+
-	 GMeUk/oXE5sFgJ3cd3Llcezmf/IV+UDsehcXZds3By5c/LWW1AZA5nzVKS/f/7FsEdHW9
-	 jkT9xMYFeVyEqywHjQ/PPC+VLKaK0HhdmEitFdyjybizFugJnnRkrma5vd1s5RuHN0VsY
-	 cpZJyqP2ZooouJnAQKsWJqJz3Y/rKL12cZlmV7SVALCRRE52gjVPqNOf8QQvJiuV6rg==
+	t=1798621121;
+	b=xXX0Wsehn02//ALQm93SbZZ7ye9iubcTK5efjRQ0+MaB/l+O+fSadpFXbPBDCiF1OWNA
+	 gsZHHXX5ZZ2QzXrr1PMI9ArjmurDgzcwqOY6ICkI0l1s7ctarDRttaaPxA5fq0SJc7c73
+	 5EPp5TrW0vhCUZfYG7MbsonFXA+aDZ1ABWVKO8ubjWnaSslMoJ3QtAN+gha6xivdNf31v
+	 V4SfFJsGBXupQJe1KHMEgk7KHmyXjmH61V+dv3P+tuaf5JYPHL2x9O43pszpQe97LUIc3
+	 8nEtSK7Z1MTDKTFs3A88Y0j18hyg4znEk2BBfOiNAktYLp1+/RqBX8UdDjsWFZJaAFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798621070;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=eRvizYXrq25kfws46kqwCFQFkgKjC+AOpx7hmsULpjI=;
-	b=i5QM9yTMZvdQSAt5u+XMMYfifxsJwRMpm+hW8YgQWJ49ROOxKh9xE0h3b3idOnPoBLC7
-	 8C/BQ1xEevO8t3ky8EBTPMnLI/w9pNeFT6KHo8fIX0I9kIVn18sLU//WkxjD9UhMhCI9A
-	 YnvwpdP4xyto3TBlq/XpTKqjETR00mpaewLCzF8SIJGIjwlsGo+hN5IvYwprvFTfsLWpT
-	 8GxDIgXotd6xibP1lZaPDBou9kqvznCUq/dhCXtBC8sRR4a/vDJUe5490M7mcOOCKWrJn
-	 eu4Vlrp21i/avS+koeMHPK2PaLkExYns1h+fw3zPoKSK454Fri2Y9o3ZODLz5TajfHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798621121;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=j0BiZxd3V7jQannYXbCFmdYnO/uhi4E/PNlMTDYOufo=;
+	b=woApwNcsN8UTPbhUD2cNkEgFfQu2YbxgrR1twHPNiTJpT1GDjwHtVYoATW4yUH5nix7G
+	 /9Vy6XnP1vCQhPIkiOWCx2PIBJIjHWw3eZqVRlyQyvN7QiiDj2lsCe/RxdJ1hVpGMlRGo
+	 f123e+oWJnIYZU6dFX6egPJonbAZcGfQxUa3bB3Hvjl/2TxFMEIgHjqajijyUqqHsKszu
+	 ulAy93fYPihPzXFhcUpumQVvfZo/v4ZybmQ25/IhiMzEuspNbCfeUqdK5Oy3VlsGhZAZJ
+	 cC+Yy/qXgKAjpXC5fjNgZvDxGfgr8yl2X8NHLwtmZ3neEEAVXINfDnrXgn1bgGJs3Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=l6wm4Zt7;
-	arc=none smtp.remote-ip=202.12.124.159
-Received: from fhigh-b8-smtp.messagingengine.com (fhigh-b8-smtp.messagingengine.com [202.12.124.159])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TfJHMuUy;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EA9F606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:57:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EA9F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51A80606A31F;
+	Wed, 30 Dec 2026 08:58:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51A80606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=l6wm4Zt7
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 7AA387A015F;
-	Wed, 30 Dec 2026 03:57:48 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Wed, 30 Dec 2026 03:57:49 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798621067; x=
-	1798707467; bh=eRvizYXrq25kfws46kqwCFQFkgKjC+AOpx7hmsULpjI=; b=l
-	6wm4Zt7uOzLoIfJ91aBwABkx0lYzXk6mSTzfzBWk0bGdZ6LQ4dPERuk9saFqN1SY
-	tcrxFOWLjxh5nRIke3FuFVdchBE2LoV8be1phLt6j6SbaqUAwXprb8xhef50nwCC
-	wb91u2VsqwviSJzD/MMY1lZ2P04RSU0AEdwQS/lhwIAiow5ZtSaMRJzR1iA/tjer
-	NeVSq0oCcjf8xV4yAo/HXcNjoY2DcK9FmSgOJ1wdWptPfu813asGCr6LemI0nDmr
-	trO//om7Y2rI3ajLab5c/+tYOO2jL72xc97JUZOhDLInyBxKQBmLw6PpH9shKPtM
-	x7qGFsQ1unBxVGxOqZSRg==
-X-ME-Sender: <xms:iMc0a1sRsd5mOu3kuDdz26EtuZKFJjxhQ3WcZR_agi3Y1UE8Axi6-A>
-    <xme:iMc0a5T5bqxR9xu0f67Dn_R5-lJE-wdMurWfnNKTYdxZGhOIF8d8Ru_fNCiYFAZ_1
-    p4GAemfsQ3wL8vBikXXlr_4KpkLFMur1fgS4CZpfWN-lWm6eAfrmoQ>
-X-ME-Proxy-Cause: dmFkZTEezxfkaVWlqbi92o7ncHZUWL/TB/SakEtvtfsw4pDGNPHEgkUJCAxbx6li18OWlk
-    oRx8tJRyJx/5FjGT79cqHjkmdJnmFBjAQKfSfPauy8b6aDZz/S8rIFmEWTY1ZVhrjlSU2R
-    5stxcSA9dtFcMJmQW/TWiapL4SWeGX+uyIJfpqfGQI0GQMe1IDIpld67OSuMGFZXl9UVS2
-    BmGffAnEvhjsxP0bCjWUlpYOjVtJR8vHechak/MrMzBYapZxWM1jGerDtRdOmTC+LmIWsC
-    NBtB9s0+FlyGgKl/OrsAcdFHsyk19LZXc6eJYVnRTEkVrE3xKgOgiHjGsP8GGMVrBQBMB3
-    yv7RfTtu8sOb1r9ZutVUzLNEt7EFIIOGaglb09lLKyyQAPvj8Jai4qjJEaWSGiYLljM04T
-    shcNPEqtO6tX4EuZgDiSJzVkJB7AKlcTM3e5PmqsdKKo4pjB7qu380hW0RhEUPjHaWlSIu
-    2Gp4r64r02TRo0d1DaZnP44OH5Z2XDA8lPPOiFZxtfTYlcSEAGjaMavunp9KCOzCC00gfs
-    qZwR5CgY/qHJTYCS+3NL3FjzK3dmJUzlYrz8TQgRKs6Oj3eGGlBgsUV/SheWIkyhqEuRqI
-    ryrX+gERB2YT4V/wEQXcGSw0UjtBgB+iFg78yReLtUzs28zQ4qsZbf+cQSng
-X-ME-Proxy: <xmx:isc0a_HzSF18DcM_4l4KwI8Smw3QmigX_iDCh3hUfNGHLQm6sh30ng>
-    <xmx:isc0a9DRFbLXfFMyy8I9GxWV2ARkfaLXqhds1oi8i9Qzgb9wGn_c4g>
-    <xmx:isc0a_UJQIFtTv3geBj3Nt1c9LEe0yyaUcOkSaRRZSton5t4XHyPCg>
-    <xmx:isc0axq7X4f6kG6CgJDYzqFYIkQPmEOf3NYXns5Diz_EYssbJOlpHg>
-    <xmx:i8c0azFNRfdn4ymU867BR6-tbw5fs0TTP0KJqYz7MsbBozAa9avbbOQD>
-Feedback-ID: i59e84a84:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 932ABF800A1; Wed, 30 Dec 2026 03:57:44 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TfJHMuUy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=j0BiZxd3V7jQannYXbCFmdYnO/uhi4E/PNlMTDYOufo=;
+	b=TfJHMuUy/U7BqtlSUkkvq7/qBrg/kqb4Qb0Au/0sWVn373e09jrbjhmUSpDfEp
+	FqOGiOhMuv+UWHg7rAH6x7D++u9U6MFjTzZYppICwkZF0E3X+woVEs6qLZb7wniw
+	iXpi6xYuVldsinwg/1ufigj/KyiUdwOtLMbWgW2omtl3E=
+Received: from NUCI9.lan (unknown [])
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3nxIkxzRreYCaRQ--.29103S2;
+	Wed, 30 Dec 2026 16:56:05 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: vkoul@kernel.org
+Cc: yung-chuan.liao@linux.intel.com, pierre-louis.bossart@linux.dev,
+ srini@kernel.org, david.rhodes@cirrus.com, rf@opensource.cirrus.com,
+ lgirdwood@gmail.com, broonie@kernel.org, perex@perex.cz, tiwai@suse.com,
+ i@seaslug.moe, j@metarealtyinc.ca, gregkh@linuxfoundation.org,
+ arpith99@gmail.com, hverkuil+cisco@kernel.org, sakari.ailus@linux.intel.com,
+ linux-arm-msm@vger.kernel.org, alsa-devel@alsa-project.org,
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: [PATCH v6 0/1] ASoC: qcom: q6asm: allow 96 kHz capture
+Date: Wed, 30 Dec 2026 16:56:05 +0800
+Message-ID: <179862096512.3992.3158524164715507640@163.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,58 +66,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AYX_YRKsjd3c
-Date: Wed, 30 Dec 2026 09:57:24 +0100
-From: "Geert Uytterhoeven" <geert@linux-m68k.org>
-To: "Arnd Bergmann" <arnd@arndb.de>
-Cc: "Stephen Boyd" <sboyd@kernel.org>,
- "Miroslav Lichvar" <mlichvar@redhat.com>, linux-kernel@vger.kernel.org,
- "Ashutosh Desai" <ashutoshdesai993@gmail.com>,
- "John Stultz" <jstultz@google.com>, "Thomas Gleixner" <tglx@kernel.org>
-Message-Id: <1aa4fd3f-7bea-4403-89ea-a66d929d5054@app.fastmail.com>
-In-Reply-To: <8fd5e0a7-0334-48b6-96fd-37f2a0d9f8fe@app.fastmail.com>
-References: <20261230022422.933766-1-ashutoshdesai993@gmail.com>
- <8fd5e0a7-0334-48b6-96fd-37f2a0d9f8fe@app.fastmail.com>
-Subject: Re: [PATCH] time: Fix jiffies_to_msecs() rounding on 32-bit systems
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:_____wD3nxIkxzRreYCaRQ--.29103S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Kw17Cr47Gr1kXrW7Wr47XFb_yoW8Gr1rp3
+	yIyF4rA397Ary0krnrCw10qr4rJayxGrWrKFWjv3yIkas8JF18GFyUA3Z293W5Gwn3G3s7
+	ta1Duw4a939F93DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j3zVbUUUUU=
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6wbi5ms0xya6eQAA3U
 
-Hi Arnd,
+This is v6 of the qcom-only audio series. v5 used
+SNDRV_PCM_RATE_8000_96000, which adds 64 kHz (not supported by Q6ASM
+playback/compress) and drops the 12 kHz/24 kHz capture rates. v6 keeps
+SNDRV_PCM_RATE_8000_48000 | SNDRV_PCM_RATE_12000 | SNDRV_PCM_RATE_24000 |
+SNDRV_PCM_RATE_88200 | SNDRV_PCM_RATE_96000 in both the hardware capture
+table and Q6ASM_FEDAI_DRIVER capture, with rate_max 96000.
 
-On Wed, Dec 30, 2026, at 09:42, Arnd Bergmann wrote:
-> On Wed, Dec 30, 2026, at 03:24, Ashutosh Desai wrote:
->> diff --git a/kernel/time/time.c b/kernel/time/time.c
->> index 9d179ba93111..7047d575dbaf 100644
->> --- a/kernel/time/time.c
->> +++ b/kernel/time/time.c
->> +	 * With a remainder of at most one, truncating the multiplier
->> +	 * loses less than 1 / HZ_TO_MSEC_DEN for any 32-bit j. This
->> +	 * cannot change the result when rounding up to milliseconds.
->> +	 */
->> +	if (BITS_PER_LONG == 32 && scaled % HZ_TO_MSEC_DEN <= 1)
->> +		return (j * (scaled / HZ_TO_MSEC_DEN) + U32_MAX) >> 32;
->> +
->> +	return DIV_ROUND_UP_ULL((u64)j * HZ_TO_MSEC_NUM, HZ_TO_MSEC_DEN);
->>  #endif
->
-> DIV_ROUND_UP_ULL seems way too expensive on 32-bit systems. What even
+The v5 commit message also cited an S32_LE capture test, but upstream
+capture advertises S16_LE/S24_3LE (S32_LE is playback-only). v6 records
+the Y700 96 kHz stereo S16_LE capture test (384044-byte WAV, rc=0).
 
-Agreed.
+The 4096-byte capture period cap is a pre-existing limit. It still allows
+10 ms periods for 96 kHz stereo S16_LE capture (3840 bytes); 96 kHz stereo
+S24_3LE is limited to 5 ms periods. Raising CAPTURE_MAX_PERIOD_SIZE would
+change buffer sizing for all rates and is left for a separate change.
 
-> uses HZ_300 these days? The last Arm defconfig that referenced this was
-> removed in 2021, so maybe we can just remove the special case
-> entirely?
+The patch applies to current linux-next and passes checkpatch --strict.
+The exact upstream mask change is compile-tested in the Y700 7.3.11 tree;
+runtime validation of this exact mask is pending a reboot because the
+device is in active use.
 
-FWIW, https://elixir.bootlin.com/linux/v7.4/source/kernel/Kconfig.hz#L32
-still recommends HZ_300 for NTSC multimedia...
- 
-Gr{oetje,eeting}s,
+The v3 2/2 SM8250 playback cap remains withdrawn; it needs a
+Y700-specific/CS35L45-level design.
 
-                                                Geert
+River Zhou (1):
+  ASoC: qcom: q6asm: allow 96 kHz capture
+---
 
---
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
-
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                                            -- Linus Torvalds
