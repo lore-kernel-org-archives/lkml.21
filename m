@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.7
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.9
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798673060;
-	b=sU4ZTsE9HJ8GPgUisgCJkSEXJoCG9ZWr4V3HpZno47v5Rfdff3xyBTM5WLUAElry4qG1
-	 YmNmj/mru89wc9xiL9xWalTj3FP1UEK04OqwoO++6dyibNYVPcDDgLHUwzGY9VD66bLJM
-	 zR6PxaSWk748+HB0hKpeLHAm++h6pGHOX4zYiD8q4xTDp7lHsB4GneIWjlFsVkiHPkmLg
-	 loO2q/YFcgluwykht0uQya8WOjiYeof9I5b/02mhp5vXq9DbwoXGyEVtpym9WXWSvVEOx
-	 towauE1lBwkqVMPev1+DkqoDhl6IwR5iiMjYskxHVFm5fVse7C3VeY4BF0uYsUzZxgA==
+	t=1798673067;
+	b=xCNBDhxsxs3uOn1NszKtVMHF0zpo+Npy+vVnoDWuOTMrGdeWZ0esEstvcfVcZSIm2qcK
+	 yuGH4Le2lv58dB16RG4jqd3PgViaj6Zkl89AxGeSTOSUC5T1iy4gCPZ+04BExWDh7F1Lx
+	 zzC+WAemAfsVGrsnK/Br7eNWWvB9sHFBV9vbv2osmTUa37pOUkodJgzf9SV8yZZyPlI1k
+	 sRpb6QQgNZnNzMdVFCtVDNKlJEq6kpnznVb98zTzaDFw3UjFgSg17RKRwlPANlzv+NwHN
+	 a98ZZvx4Y2PRCdePEB6laQ4fVkbbebH7h/jr4lFJz+4vU5AcZbVJef+HzUvW9OY93Fg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798673060;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798673067;
 	h=DMARC-Filter:DKIM-Signature:Received:DKIM-Signature:Received:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
 	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
@@ -15,76 +15,76 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-Source:X-Source-Args:
 	 X-Source-Dir:X-SGantispam-id:X-AntiAbuse:AntiSpam-DLS:AntiSpam-DLSP:
 	 AntiSpam-DLSRS:AntiSpam-TS:CFBL-Address:CFBL-Feedback-ID;
-	bh=i3sIW1Y51AgfKxIb9U4lWI73oAxXq4oHXa8ww+Serv4=;
-	b=f+T0WznYGHgh724L0Mkac/6lWT3hG+rBrNcDvgL4RGT/3iWmdoGwaCW4JLOiaMdrNSwt
-	 uAitzPXsb7OBbDNlDMgTmOwa7f0TKnZcOCcKuB+ud7PwAyUbqu/kBeUYFwbq8vqMdS7DL
-	 Ks/5sjT+GfdHZF+eSxDS67N+g6OnaE91Cat7wGGOBDAKCD2KyMvd7IjLa4GJjAEJG8r2C
-	 WUUHvRBmhFY15AoHwuX6aIVxhbS7HGFoApK5LoJfmJo98sMELxGf4kYuiVCyIMOHHq9ya
-	 p5h1VANdTLKe96HNeRH4Jatx+xGSD+5zKRtBGjzHP3MACB5GDs8uC1f3B5Jey4odZVA==
+	bh=wWW6+o3IBRTRj37jbu1RHGhJMicebkXDi0cBdoo4N2s=;
+	b=a9xIAN6dpCVrw9b4Ia0/sRM9IDdEWt8hSHCR2nblsoBTwHmbr5+bULYJF+0OvoSJXSln
+	 UoYIG38CX1E3BmcACTz4NNLQfM0jvig/apau3DELvuWCRR7zc5ph03VVm5u2sDdb4KpLQ
+	 qkPudJyKEH1c6v7GAgVpQup2h2BCG4J0pSSVkJKleuQpRvuNxqbhchBBsSYIxI0+3kIQG
+	 I7BLw1yUVqUTuS7C96yFsPx9z6gD7IrI3Dvv5980sXyTEawHuc3Syx0EjcZx5cPvlav6w
+	 x3HQgJzlfBmbA54mRF6YpJUxULeqV2e0ymW6yjgpAjYV0l63HuIyYsudTrZ1F4fuZPg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=valla.it;
 	spf=pass smtp.mailfrom=valla.it;
-	dkim=pass header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=vE8PNiHb;
-	dkim=pass header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=R78zTvKc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.7
-Received: from delivery.antispam.mailspamprotection.com (delivery.antispam.mailspamprotection.com [185.56.87.7])
+	dkim=pass header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=S1tf5RCu;
+	dkim=pass header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=WImkBtk5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.56.87.9
+Received: from delivery.antispam.mailspamprotection.com (delivery.antispam.mailspamprotection.com [185.56.87.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84090606A683;
-	Wed, 30 Dec 2026 23:24:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84090606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AAE3606A68F;
+	Wed, 30 Dec 2026 23:24:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AAE3606A68F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valla.it
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valla.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=vE8PNiHb;
-	dkim=pass (1024-bit key, unprotected) header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=R78zTvKc
-ARC-Seal: i=1; cv=none; a=rsa-sha256; d=outgoing.instance-europe-west4-c9nw.prod.antispam.mailspamprotection.com; s=arckey; t=1798673059;
-	 b=A9ixGXemdxFmX4r8q4wBA+oYPz+TcoH3xcjX9lEdBznDihbdA9ItVVFOmZOIAy4K8XhV00+CJe
-	  ohXR+cKWkSQkUT5tv/2pN5FT1HUSSL4lnlgt6lygSeuEmA8iCMzAGPC44JAgXYt96HzyzxlXAi
-	  krtRhelnSwsQOxp167NTzaJZizEs0axHlNOTM2awo1U4DLMaHrnMVVJB2vWOwzln13c9HJio0/
-	  TnjzbP0rTrpAiCz9k1AnhGJDrop0XPhhsdtrJuv02aRI4PXM+UGTVqKgRl20QPrJAwrvonmQVc
-	  WWuv43ADv5St0+9xMxw1AYu8Zulkn4cwabMqLtMJkNxf8A==;
-ARC-Authentication-Results: i=1; outgoing.instance-europe-west4-c9nw.prod.antispam.mailspamprotection.com; smtp.remote-ip=35.214.173.214;
+	dkim=pass (1024-bit key) header.d=antispam.mailspamprotection.com header.i=@antispam.mailspamprotection.com header.a=rsa-sha256 header.s=default header.b=S1tf5RCu;
+	dkim=pass (1024-bit key, unprotected) header.d=valla.it header.i=@valla.it header.a=rsa-sha256 header.s=default header.b=WImkBtk5
+ARC-Seal: i=1; cv=none; a=rsa-sha256; d=outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; s=arckey; t=1798673065;
+	 b=Euc+CZ+p2Pk46dEWwZ3zBY7n1gkzo5QAEtThQ4ANK4Oxx7VHyeotVxqwI3nx0VODX1pskb0fSY
+	  HpstJT9gFuyw5a476BgwlFbv33Jx2zGaUSM7ufvLbPyVxxmED0pOGaAcTTIim184zWwgTSg0qr
+	  xs1UO4SxTVc9qssDQ03i3gMoXRjvCB68EeQXdjJJMZom+LpQ9BdeiD5kfSovPIcI/8PEGReGSS
+	  os0NLmYlkReEtQjC2IAdrOwAIqwEw09eYnHRlnXx0cv+3xDXTx1wma503ykpmX/1KGKEU4MvYr
+	  TjRhlgkK5y4jjsfC5OyHx0+c8hs7Qe5mS5rIondi3orWgg==;
+ARC-Authentication-Results: i=1; outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; smtp.remote-ip=35.214.173.214;
 	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
 	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
 	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
 	arc=none
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed; d=outgoing.instance-europe-west4-c9nw.prod.antispam.mailspamprotection.com; s=arckey; t=1798673059;
-	bh=k+m61pmPS3eQv90ZsGGSxZcTcLUhGi68/1lCECjWU7k=;
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed; d=outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com; s=arckey; t=1798673065;
+	bh=inctTeJ3xN9hA0t5TBVecrGyCS85CvGDdvBDr8Wu2n4=;
 	h=Message-ID:Date:References:In-Reply-To:Cc:To:From:Subject:
 	  Content-Transfer-Encoding:Content-Type:MIME-Version:DKIM-Signature:
 	  DKIM-Signature;
-	b=kyM6ArP3U2wx8eQWyCWehs77fS2ekf9cURdQKlsFM7jtJ47rcqfpbgbgHblrg2KvGvkglSk2/I
-	  XuWo7OgDgE/pwomgDcfGIsVQTPfBX5T0JfWTZmr38Dj5oT1hLcxfcAOfV0NEze2v7VwlfktSd+
-	  5A9tQXRAbCHyeNymt4c1QM65bgUpNmtuRCMu3xc4I47fcKJ9V+RSYPD4m3NDtmUSLMxF+G9miL
-	  B/6hNPtPNCvsF4jaASYGeLBsZQ0HEjYWbBRVu1SlnHD1JOdDWbEnqHrIuJzIIoBBkkv702/vZm
-	  mYou2Xogh48ej2CfxtTU+auOHvjSc5YAyPlhMtSA7c1Olw==;
+	b=nQLWV+MzEvExN/DdDTX0qDQ2SsERldSLRPK3UKcnn1zxa9kpnr2wTnjnqUgbSkqaPLPMggGHXZ
+	  WTkB1SbdPmtz2U8dGmWgEcQNYNmeseAvawdBBLwrhlBYyPIgWB964B2yoEmJzCNHq9kCN4MfQ4
+	  Hefs64YeFLZgHb+fMdY0DkZJ5BsLnRVUj4Z8tpop21O1OC57OmblfZiQ2ZOHmipU9pjBSkbMNS
+	  +g9I7CZ6+Fk7kUw/tB5JwqSzfyB+zrPsD8PVVX/WJPazBbOnRQdch3C++3ft8mRgrek2Ja35rw
+	  NYHGMaeTSMNrgwgAG6cgtPLtiH2nVC5t65tMf67D3dzBpA==;
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=antispam.mailspamprotection.com; s=default; h=CFBL-Feedback-ID:CFBL-Address
 	:Message-Id:Date:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
 	MIME-Version:Reply-To:List-Unsubscribe;
-	bh=i3sIW1Y51AgfKxIb9U4lWI73oAxXq4oHXa8ww+Serv4=; b=vE8PNiHb1s1gMcXMoncIRuIRGD
-	5LrSavrpvLkqvoWQz1RBMUdXSZ95ti01AECIUC1XFf2qSjtZUR4LBUDadNOWwvchxOw+MksDpOH77
-	SnzlDK+anINvgbDHiDH9sZk2gdE84SOcxJ5RBwR9HcsuSDgBIyfIt2s/v4NWSCn7SfF4=;
+	bh=wWW6+o3IBRTRj37jbu1RHGhJMicebkXDi0cBdoo4N2s=; b=S1tf5RCuJQ/EwIV1HuuHwg9Hki
+	Son37M28db1AYqUSh2Ca1/hKWNh1aNR/XNkxlOr/DUDQmLfyLYPw49Hadr2JfLmEmvNQzbCVaA7Ux
+	ZJ/xswjVfSQI3DTC10OqaFAhg3XmFS5J8KAjQQexj7azyBrKVq5yE1lNwej1lmcLYmhE=;
 Received: from 214.173.214.35.bc.googleusercontent.com ([35.214.173.214] helo=esm19.siteground.biz)
-	by instance-europe-west4-c9nw.prod.antispam.mailspamprotection.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	by instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <francesco@valla.it>)
-	id 1xj31l-0000000BjWR-1V4c;
-	Wed, 30 Dec 2026 23:24:17 +0000
+	id 1xj31m-00000009M9w-2QkC;
+	Wed, 30 Dec 2026 23:24:19 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=valla.it;
 	s=default; h=Date:Cc:To:From:Subject:list-help:list-unsubscribe:
 	list-subscribe:list-post:list-owner:list-archive;
-	bh=i3sIW1Y51AgfKxIb9U4lWI73oAxXq4oHXa8ww+Serv4=; b=R78zTvKcoO1EPzDP4DtDDIER55
-	NugFjjSYzO0PEzalfffWlJobcdjz7GeNLbVg7clcUrQtjYbUFURPWJg6xowCpoiQN9bsrVkv7uvW6
-	pXrPagwO7clGfdJNn7yPOwzbeFn0R/OZMeahzznV7jaqVmXjYn3+GgMkjNnysAllIum4=;
+	bh=wWW6+o3IBRTRj37jbu1RHGhJMicebkXDi0cBdoo4N2s=; b=WImkBtk5yxSrWUj9BbNZXcswUx
+	0vip6y4+XmgI2Sm5yDvPJN20low2ONRHWX6DdjRYT5CMFbwlLLOueYR9oXOIsPkexpmm6fDN3h8HM
+	QSK1tY8dWcGnMjYgY4gS+WSq+xejbv5MeAHSKgYoRLsK4eDgfjSkVnZFQq35LXr/k/0Q=;
 Received: from [87.15.232.140] (port=60681 helo=[10.0.0.1])
 	by esm19.siteground.biz with essmtpa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.100.3)
 	(envelope-from <francesco@valla.it>)
-	id 1xj31c-00000000D5N-3ihm;
-	Wed, 30 Dec 2026 23:24:08 +0000
+	id 1xj31d-00000000D5N-461k;
+	Wed, 30 Dec 2026 23:24:10 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,8 +96,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [RFC PATCH 2/5] remoteproc: virtio: Reject requests for
- undeclared vrings
+Subject: Re: [RFC PATCH 5/5] remoteproc: core: Allow pre-registered vring
+ carveouts smaller than a page
 From: Francesco Valla <francesco@valla.it>
 To: Koichiro Den <den@valinux.co.jp>
 Cc: Bjorn Andersson <andersson@kernel.org>, 
@@ -106,18 +106,18 @@ Cc: Bjorn Andersson <andersson@kernel.org>,
  Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>, 
  Ohad Ben-Cohen <ohad@wizery.com>, Loic Pallardy <loic.pallardy@st.com>, 
  linux-remoteproc@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261223044209.2741220-3-den@valinux.co.jp>
+In-Reply-To: <20261223044209.2741220-6-den@valinux.co.jp>
 References: <20261223044209.2741220-1-den@valinux.co.jp>
- <20261223044209.2741220-3-den@valinux.co.jp>
+ <20261223044209.2741220-6-den@valinux.co.jp>
 Date: Thu, 31 Dec 2026 00:23:57 +0100
-Message-Id: <179867303782.415918.3147726915797045176.b4-review@b4>
+Message-Id: <179867303783.415918.4243123798919455340.b4-review@b4>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=673; i=francesco@valla.it;
- h=from:subject:message-id; bh=k+m61pmPS3eQv90ZsGGSxZcTcLUhGi68/1lCECjWU7k=;
- b=owGbwMvMwCX2aH1OUIzHTgbG02pJDNmmk6Y7TXN46vDmrbfsrv3nhPguMGYvMnt+RsdIhHtXn
- UHt3blHOkpZGMS4GGTFFFlC1t24t2eu+be0DYyPYOawMoEMYeDiFICJnLrFyLBL+ntGtv/+Hws2
- MghPect2JmvC4orqNV1JEV83von5nqPHyPBa4fuP/kVhzJPn7xL9bz3v4yeGzT+nXVJwM9JfVLb
- pWhMXAA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=592; i=francesco@valla.it;
+ h=from:subject:message-id; bh=inctTeJ3xN9hA0t5TBVecrGyCS85CvGDdvBDr8Wu2n4=;
+ b=owGbwMvMwCX2aH1OUIzHTgbG02pJDNmmk6afa8ifNXeL/lyt3mOHQm8v64jUcwr/P9s/IOd89
+ bpD4u9rOkpZGMS4GGTFFFlC1t24t2eu+be0DYyPYOawMoEMYeDiFICJHDRgZDgt6F8bbaUgY25w
+ 8evu1Y8SUnau86i8IMA/w1rqhprFv1UM/8w2LH7IvvPVxlahQCmWObOtYydtZ93BbjO5ytfl7Ne
+ vs3gB
 X-Developer-Key: i=francesco@valla.it; a=openpgp;
  fpr=CC70CBC9AA13257C6CCED8669601767CA07CA0EA
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -128,29 +128,29 @@ X-AntiAbuse: Sender Address Domain - valla.it
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-SGantispam-id: f1f8577d16751f2e86b66382eeb8ed9c
-X-AntiAbuse: ID - f1f8577d16751f2e86b66382eeb8ed9c
+X-SGantispam-id: f1d60479b0848494624adda25bc5e328
+X-AntiAbuse: ID - f1d60479b0848494624adda25bc5e328
 AntiSpam-DLS: false
 AntiSpam-DLSP: 
 AntiSpam-DLSRS: 
 AntiSpam-TS: 1.0
 CFBL-Address: feedback@antispam.mailspamprotection.com; report=arf
-CFBL-Feedback-ID: 1xj31l-0000000BjWR-1V4c-feedback@antispam.mailspamprotection.com
-Authentication-Results: outgoing.instance-europe-west4-c9nw.prod.antispam.mailspamprotection.com;
+CFBL-Feedback-ID: 1xj31m-00000009M9w-2QkC-feedback@antispam.mailspamprotection.com
+Authentication-Results: outgoing.instance-europe-west4-4zq2.prod.antispam.mailspamprotection.com;
 	iprev=pass (214.173.214.35.bc.googleusercontent.com) smtp.remote-ip=35.214.173.214;
 	auth=pass (LOGIN) smtp.auth=esm19.siteground.biz;
 	dkim=pass header.d=valla.it header.s=default header.a=rsa-sha256;
 	arc=none
 
-On Wed, 23 Dec 2026 13:42:06 +0900, Koichiro Den <den@valinux.co.jp> wrote:
-> rpmsg_probe() requests two virtqueues even if the firmware declares only
-> one vring. Since rvdev->vring has two entries, the second request still
-> passes the array bounds check in rp_find_vq(). If a pre-registered
-> carveout for the second vring has a valid kernel virtual address
-> (ie. mem->va != NULL), rp_find_vq() proceeds with an unparsed entry.
+On Wed, 23 Dec 2026 13:42:09 +0900, Koichiro Den <den@valinux.co.jp> wrote:
+> rproc_alloc_vring() checks pre-registered carveouts against the
+> page-rounded vring size. This can cause it to reject a carveout even
+> when the vring fits.
 > 
-> rproc_parse_vring() only runs for declared vrings, so the second
-> entry has neither a queue size nor an alignment.
+> Rounding up to a page can mask an underestimate by vring_size() when the
+> vring base is misaligned. Now that rp_find_vq() checks the base
+> alignment, we can rely on vring_size() to account for the padding before
+> the used ring.
 > 
 > [...]
 
