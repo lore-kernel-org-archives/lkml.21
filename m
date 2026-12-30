@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798593690;
-	b=hgdJDMlJMNz+yOaFV6zxaffLmkKdxyVzi0B9tnWJMYGyWzPqQCBMx69H/WtwfOCAO666
-	 6oWEjIfhRHpen32KboB23NFTgcYHSNkMyVoN0bAr0eUZjDwPEYjgqnuZiJVJ84uLJIbXZ
-	 Sos8PcR9r1cnc6gmpIu+JBjNJUdAlXhAjwOzT8M/0/7fKXGeiI3Su9yp0fNycWqQh3BHV
-	 MsyHJsXKI8rqKGmeXdPJsvfODffRPZ6HjKDrjXj1wmayaAgnjB62sh6eQag8J4J4Qh4Fi
-	 hkuWW/B/qIHVutWYJykjfWY4S2R5RzIlMh7ruTY1WjjZan82qrKEEUS1d5zqH12IO3w==
+	t=1798593693;
+	b=U7hehAopXZrrt+DjoOiyja37YD8IPWu0IgY1fKXpDY39YIqA/ciCQC/m/IuTstFVmWH7
+	 4ssF0ez9xhUZXshNjf6iErOgotriG+o7ilGDilUx0hE/caLVMfPuZqoNCE64SyeMk9Ip2
+	 efTaS6keIDfP68uLN9b1dBnKmtRnV/scLqkNOPj+K2kLZDAA07RtYW5Eq/oTaVugM5oPx
+	 zpFn2SxLsMFlHe9DPzWb14qyonhDG7eN0aiYJygEb6bnjdL9vyZ52ki8sE5aDrWAN2Dui
+	 OqILfdZJiY0h5yLJQXinOKaEhp4iXNsdxvugwYVHnoEAodwSELl/OGuODEg9T8AzD6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798593690;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798593693;
 	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
 	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
 	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
 	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=lizMW+qTpC2VI4cBFLTQcUabxnCgnDo3xEpxgWRm5WE=;
-	b=H30VzmglsHQYGI3fQmB/IcmKzvwfos42cOuNMAuSsLWZDUMl0KsTFoOwy2YvYTDO0wSH
-	 PHOubzZOwrH1hn1IaPbMSJfLaoZDEEFeZR0zgelvylk6ut0OoX1XkKib8EXAEimsc6gcT
-	 eYLBsm0Z5G+Ta8p6FQOzo+EwD9s55vhmSQHgSPs54lf/PtJmI9IfVVyFE8zrRKpf8C/1U
-	 q0djnSAIuEz2qg57LgcjNUSsMQ8MIE8ifSTgaPBPBKx/jEQ9Ye4cKRKGKB7I5H7swoKNt
-	 wlJgilrWKhzz00MDEaN8Qlz+yc2cidNQUm08OT5hNhItSIG4DqPcy4Eihh+/X+ixsMA==
+	bh=kZC0CyZgYwIwDD0ufKxP6UVxq9/WjWW0oyAqDDwOtAA=;
+	b=U8nCr1bS2VK/Xfjytad2IaNYQj0Nkr1zleV8I1q7BriRSuE+wyE2aHeXmmULaBYgiJ4M
+	 RnO4meiC6K0DBWyrYc5uW66s5XmrLWMHLZl3z7s3o/dL+WXizzXCdgdctOANnlQCjErmM
+	 xVx3WoL0QnpLaltEErbeC9sVYzPym0dpRUfZFqbCo0kGZRlkn5pVo+5qtVQx2+Eq2bR2t
+	 cCuH3pDTGZFZ/ywX8Yd5GUTx+7uSvsVSh0X2rFs3j+K7sfzTS+5sDgU8yRNhhmEmlPtp5
+	 JfmBFV5vO/mVeMxtsILsLygA8ngE4VN0PfNN/ZHDd+rxdQneFBYgmxOd08NHQiyEiTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OX+y7Txi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ob4Zx6n/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B13CC606A683;
-	Wed, 30 Dec 2026 01:21:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D058606A692
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 01:21:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OX+y7Txi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 488951F000D9;
-	Wed, 30 Dec 2026 01:21:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ob4Zx6n/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48E5D1F000DC;
+	Wed, 30 Dec 2026 01:21:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798593690;
-	bh=lizMW+qTpC2VI4cBFLTQcUabxnCgnDo3xEpxgWRm5WE=;
+	s=k20260515; t=1798593693;
+	bh=kZC0CyZgYwIwDD0ufKxP6UVxq9/WjWW0oyAqDDwOtAA=;
 	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=OX+y7TxiJK68+fHh06qI9JZnhL66bSDyxKbNQkdRu0jvikWMn48Z8chWSJmK8gcIU
-	 GxMwHg8kVsaIRBgisKxJR7AuScuaoxFNe8MP31VeLN6r1T6e+hvZCvixbYp+okpSS/
-	 2f62leZGVxSnZPf0MX2EHGUemFeyj0tUsDnR/95jYv6vKiiAGxTKEt3R2xVoJ0iUXT
-	 CiJ7oxZjqEHrgVEU698vgZuuAGyj//L+MQ76NgbBezkyiEUlyghSkdlHy745tkor2o
-	 5fbBKvb5FLUHSxQyLHvK3XWhCmBVn6+Tk4ctWEKgZRD8/RjacQSruPEt9rzbWe+qBr
-	 Hj3DjxqUCX9XQ==
+	b=ob4Zx6n/1v8V8h1K5EwsOgY8LOYV35kOV12bZa9/KIrwirRHgdF9me9q48U39dEaO
+	 8lcksRkXrqC76yOvNEpxiHffPUSCZmQBfkTWUcmROatOGLn5cwKvu5pg7h3emHdcgP
+	 amAliolOrJmmmaC4/QA/lHlWfsv/PTDPjWKrMqin6bJHHI+yOjoJwmsfMEuOWPipmU
+	 IIDFhwaJm10cAwRXgXIxbLzvXOcnqtbRUmFiDU2kHob2o2gSN+nwogc/CXXHn4/KbI
+	 dH7xQbkKvNDqjhKrj/kzgiGsqhMNvSLsTeitp6y/rBUFsAy0bg9tmq8TjZYcQTArYL
+	 A0JOicOpHPRSQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3D0B4380820F;
-	Wed, 30 Dec 2026 01:21:30 +0000 (UTC)
-Subject: Re: [GIT PULL] AppArmor bugfixes for 7.5
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3E6CB380820F;
+	Wed, 30 Dec 2026 01:21:33 +0000 (UTC)
+Subject: Re: [GIT PULL] kgdb changes for v7.5
 From: pr-tracker-bot@kernel.org
-In-Reply-To: <3d8aacc8-72ac-4554-8af1-e69bd87372e4@canonical.com>
-References: <3d8aacc8-72ac-4554-8af1-e69bd87372e4@canonical.com>
+In-Reply-To: <azPHyATwZZ0eSnvX@aspen.lan>
+References: <azPHyATwZZ0eSnvX@aspen.lan>
 X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
-X-PR-Tracked-Message-Id: <3d8aacc8-72ac-4554-8af1-e69bd87372e4@canonical.com>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/jj/linux-apparmor tags/apparmor-pr-2026-12-28
-X-PR-Tracked-Commit-Id: 502f7067120893dcbebbc181dd0ae3439c98520f
+X-PR-Tracked-Message-Id: <azPHyATwZZ0eSnvX@aspen.lan>
+X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/danielt/linux.git/ tags/kgdb-7.5-rc1
+X-PR-Tracked-Commit-Id: 2a76ad66546fd370d22792de7958064bc92b5991
 X-PR-Merge-Tree: torvalds/linux.git
 X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: e182ec0160947099e3c446eddca3776cc6583c79
-Message-Id: <179859368872.3146953.11255670475462423805.pr-tracker-bot@kernel.org>
-Date: Wed, 30 Dec 2026 01:21:28 +0000
-To: John Johansen <john.johansen@canonical.com>
-Cc: Linus Torvalds <torvalds@linux-foundation.org>, LKLM <linux-kernel@vger.kernel.org>, "open list:SECURITY SUBSYSTEM" <linux-security-module@vger.kernel.org>
+X-PR-Merge-Commit-Id: f69035c81d74357401522b7e4275fa6d7f482a85
+Message-Id: <179859369172.3146953.10020563205532776648.pr-tracker-bot@kernel.org>
+Date: Wed, 30 Dec 2026 01:21:31 +0000
+To: Daniel Thompson <danielt@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, Jason Wessel <jason.wessel@windriver.com>, linux-kernel@vger.kernel.org, Douglas Anderson <dianders@chromium.org>, Fang Xieyan <fangxy@xiaopeng.com>, Xionggui Chen <chenxionggui@lanxincomputing.com>, Chris Mason <mason@kernel.org>, Alex Kazinsky <a.kazinsky@ideco.ru>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,12 +68,12 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 
-The pull request you sent on Tue, 29 Dec 2026 05:21:08 -0800:
+The pull request you sent on Tue, 29 Dec 2026 14:46:32 +0000:
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/jj/linux-apparmor tags/apparmor-pr-2026-12-28
+> git://git.kernel.org/pub/scm/linux/kernel/git/danielt/linux.git/ tags/kgdb-7.5-rc1
 
 has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/e182ec0160947099e3c446eddca3776cc6583c79
+https://git.kernel.org/torvalds/c/f69035c81d74357401522b7e4275fa6d7f482a85
 
 Thank you!
 
