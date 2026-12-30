@@ -1,60 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.224.83.79
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798600928;
-	b=FbuI6ZHujoeVvOaiWdTUHQUgtcuJSkIOKJWmewPJ6wfkCR4Iig01adbbUhPB+Tgihe3V
-	 6YW/XAkMvfi7gqiklAJYwY2zVARqbedKSj+2aF6gTFhACikrROnv1+9CQWojuH/+nw++H
-	 ib9BQOgEPLHS+5+VHS2fDhiInDbjkZjcnMb5cfD5uTx1svaBGw5UumO0chdbO5FgFcnCK
-	 TXIxK3U0e7Hipp0n5u8JGdllVTcilEXQ5UKwdLfe/R3kmP/gotEx+yUEBHtZuDyxDHYMJ
-	 9NTPipe6GTdWeEtwfCjdKa2zqIq5LzR3JlV1VtuwE06hiqbndOPN0mSiakhFYvnXCow==
+	t=1798601018;
+	b=ssnPEZ7pc4cMx5YDNdLRal0Y0ZbVl2u0+kd6m6EO85ACksQ3fRa/cNPl4blAQzfMDleF
+	 DHxN3TX0IvFGybWEAQ7RUmDjDphW9fzmYGAksY0TZ9dNrevtWLcH2sy0FXvZaAGhlnHX6
+	 A/5QifgSh4HAbL/L23etKeYNnxzEbBduLJcD2mJpe9Ug/z14fuw6TVDaWfycvHLBJjbY1
+	 RAdNuXUS9a1+J/jvYR9fZ6EusM26PVenbGn9MwKv4RzV90pT6iUHtotUVF+v0LzedYGvu
+	 niF1p6oFTvwjv4ONnfaNHELEQJXVIx3vhcUhEv8mJ4tT3BVmHr32bMy1i7YAlQ+47Yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798600928;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=wq866nTgCRh10/ESq+unN+O/BwJpv/DCX2uUmwjo+uM=;
-	b=HTdiKIex+V9u0oTdsUsfhZMqykxfeKnK6quBuQbM5NsLRq7wboAxJUFxQZM0PMUHG2QU
-	 yEDsUCyaZ+qpfEjttjDTtjenJcgT5b+ZsZF8PSy+pW94EpIhi/mPAPNEtWfu9mFhZi4Jw
-	 QRPGehIpybijTWHvYzc+hm1d5PrWEk+uflLqzSSWuGnAgxIb7K3s+P6YEJC7ZEO0TLbCA
-	 MUxp/uM/Ei9cOFW7fEWIZX/ywfdhe8OB+dI5+/P4MNvvh0bmevjEcFOUwul8EngqjLNkw
-	 55lvZvtxqSNFgWF9cMidYkRP3I1xDQ9HP7+bxxWjEHT1fZPi0mXOFJ5PLGKsarbCa9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798601018;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=xjSr8ZMetUfCMOJuWfZcr7XFv3QFxEoKXYSpwHmLqFU=;
+	b=VnngV2d2S3JV783L4adMbd6RQqebBucCsLEVRbJep+gfY3PA7sw5BbX0FELqRlIEkaUx
+	 vJJBaDWsptTLzHtU2IcAlEiNgLZdD/8V3HzB1V9oa7svEADPjkBIWn9VoB9NBQ1hlU46D
+	 yZR36xRhBXvjRN5/zSxDIG932lhw2C1YHGFFCgln4qKMpXNX4einyV9JC93j7PgPq0Zoy
+	 zWHwArz+bstbQZYidhJ4k1mOruz2otw9LZbUPIO+4qixGuGGKXu/TbdrAyH1UdDF/0Gan
+	 xXIHVcdKaoZSJHJnTn7kRkbBMmOrXMjymMZ1i3v9ivVs5iUQQE7rBxE3SOk30V/ldIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=fiO0th3l;
-	arc=none smtp.remote-ip=156.224.83.79
-Received: from mail-m8379.xmail.ntesmail.com (mail-m8379.xmail.ntesmail.com [156.224.83.79])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=74.125.229.6
+Received: from mail-dy2-f6.google.com (mail-dy2-f6.google.com [74.125.229.6])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88645606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 03:22:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88645606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=fiO0th3l
-Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 72ae41ffa;
-	Wed, 30 Dec 2026 11:21:54 +0800 (GMT+08:00)
-From: Damon Ding <damon.ding@rock-chips.com>
-To: Vinod Koul <vkoul@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Alexey Charkov <alchark@flipper.net>,
-	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Sandy Huang <hjc@rock-chips.com>,
-	Algea Cao <algea.cao@rock-chips.com>,
-	linux-phy@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v1] phy: rockchip: samsung-hdptx: Support PLL as VOP clock source
-Date: Wed, 30 Dec 2026 11:21:50 +0800
-Message-Id: <20261230032150.316565-1-damon.ding@rock-chips.com>
-X-Mailer: git-send-email 2.34.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA262606A682
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 03:23:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA262606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-dy2-f6.google.com with SMTP id 5a478bee46e88-38d75e27ae4so285649eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 19:23:37 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798601017; x=1799205817;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xjSr8ZMetUfCMOJuWfZcr7XFv3QFxEoKXYSpwHmLqFU=;
+        b=KwcrWZY5zs3Bp9jG2aR0TcIQTArNmUvIscmUVcrBDkLFfS1GG2EaMUdJMbsCQHvZZt
+         /Q3xbjhgKYKW5uuLVcrUvWg4a8DYxg9+dxGanJA64jy/yWDTlu/LffrHh3XSFj5Ti+mK
+         XHL3MqPRvSY/laayr3PKZr/fkow1CAny6vJ85KhXOHmk1V+o+LdyUSoAZajMutCAOHgS
+         nDFAqdT4bmJyAY3uK7TUdDXI5TB31KMVQxytoz2rbpoozwyqTYZZI2OmzYQHXc/x+7oq
+         4BYgzoGyyhkjqomjYkJRAjuMA4t1WuezDKcUJesEOm+uWhymscjI5XLc7ozn0klO9oC7
+         2gCA==
+X-Gm-Message-State: AB4q+uF2cpgzvf4LyZtfwKx6tbrRaAVXNbmX7Od6xcUu57lA0vTe9RcI
+	6X2zZbrvyaKbRV3QlJvNjKPcf2xhTDU+NTlCoEPoWGZQyXkwEc8JHtWv
+X-Gm-Gg: AZFdTZe/ghEv3ivboiyxjMqjGBQdurCu1vL0YQWkskO0Iz2X2n+l4iBkZ7MeqWQCeZ6
+	S+7fSZcpbUrFng9c44TktzYf4bB4Kd4fMvSfrGVMzY9EA7ncOuMdL6+eA7ZP8F7cnMURgCgcTCt
+	oSZ3U/k2Ef8FneBdOZCHVolJabNf1BzXssGxQ1ahM7jJ0PY83zXiQYHn8KHwtkfCbMs/xgRzPM9
+	6kzVTDCT0eAKCRs2l+B7+JhlhvZdrwFrizXeCKeM4MKJ0PBfcmIwpHYolJfBZxDxBZVjH/JBq+7
+	wMt0SVH6p38F5/mTN7zAdgWzk6Nc/FtSfxvvx1l1D1otWD4BZYKPHC2f0b3gUm/Pl8DNJZlhXAA
+	wPlZDiYgxlgm2nTnSJSyJjEbSzFmgXQHeJ+6mYdSLYjiXUrTxBw7VoYAN4lk4B7vIVMkA8YC+PX
+	ZP5xML7J7y1QDJr2+OLvL9OsprTB95+RBVOvwzLbCHvKvfbpH5PF7UETK1kBlgIxiPx3GicZV7F
+	fOlqklxQ+ui2qyClltNvzW9rIMjmYyZAwlDi5cVvljrkkSS0Cqe8xk3OBqgvdCDqqGstldCUxDD
+	8HNiOjg7MTABTQ4nU0zGNsDkGUNc+EG0/wAFhsDrIb88Idby8ec=
+X-Received: by 2002:a05:693c:23c9:b0:38d:74:dba3 with SMTP id 5a478bee46e88-38d0074dde9mr37004428eec.14.1798601016638;
+        Tue, 29 Dec 2026 19:23:36 -0800 (PST)
+Received: from [127.0.1.1] ([103.142.140.133])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2c04302asm49296256eec.13.2026.12.29.19.23.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 19:23:36 -0800 (PST)
+From: Y.f Chu <yifeichu24@gmail.com>
+To: brauner@kernel.org, ptikhomirov@virtuozzo.com, alexander@mihalicyn.com, viro@zeniv.linux.org.uk, jack@suse.cz, dhowells@redhat.com
+Cc: linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org
+Subject: [PATCH] namespace: prevent cross-userns propagation from detached mounts
+Date: Wed, 30 Dec 2026 11:23:31 +0800
+Message-ID: <20261230032331.903640-1-yifeichu24@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,106 +76,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2c4f7f6ff03a8kunm02bef72d51b58
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCTh4eVkkdThlNHUMaGRlPTVYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=fiO0th3lbxVijToiJ+dtfQ5nAx7XA2IFxyINxq1A94PFs8/rJ4+omxY9rmwych35iQiraEIbL48BIM1sU+rbXUOxNTmVSIxV4nHvvMKeKA6bVtOj5BqVJ7xAlEHhKOrhZP6hrqHO0Qg1lUUnqgfU8/We7Z4vYKl3KXfrQfYdkc4=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=wq866nTgCRh10/ESq+unN+O/BwJpv/DCX2uUmwjo+uM=;
-	h=date:mime-version:subject:message-id:from;
 
-The HDPTX PHY PLL can be used as a clock source for RK3576/RK3588 VOP
-even when the HDMI/eDP controller is disabled and only the HDPTX PHY is
-enabled.
+A detached mount created with open_tree(OPEN_TREE_CLONE) retains the
+propagation state of its source. In particular, clone_mnt() joins a shared
+clone to its source's peer group unless the clone is explicitly made a
+slave or private.
 
-Extend the clock provider to accept the requested pixel clock in this
-case and ensure the PHY is runtime-resumed while its clock is prepared.
+move_mount() allows an anonymous mount namespace root to be attached and
+checks mount privileges only for the destination. A task privileged in a
+child user namespace can therefore attach a detached shared mount created
+in a parent user namespace. The mount remains a peer of the original, so
+mounts and unmounts below it can propagate across the user namespace
+boundary.
 
-Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+Require CAP_SYS_ADMIN in the user namespace owning the detached tree when
+that tree contains shared mounts. Private detached mounts remain
+transferable between namespaces, as intended for mount brokers. We also
+remember whether an anonymous source tree crosses a user namespace
+boundary when attaching it: after removing it from the anonymous namespace,
+the parent-based check no longer detects that boundary. Lock the tree so
+its mount flags and covered mounts receive the same protection as other
+cross-userns copies.
+
+This leaves same-userns moves unchanged and still permits the transfer of
+private detached mounts. Callers able to administer the source user
+namespace can still move shared trees; an unprivileged receiver can no
+longer use one to affect a privileged namespace.
+
+Fixes: 44dfd84a6d54 ("teach move_mount(2) to work with OPEN_TREE_CLONE")
+Cc: stable@vger.kernel.org
+
+Signed-off-by: Y.f Chu <yifeichu24@gmail.com>
 ---
- .../phy/rockchip/phy-rockchip-samsung-hdptx.c | 29 ++++++++++++++++++-
- 1 file changed, 28 insertions(+), 1 deletion(-)
+ fs/namespace.c | 24 ++++++++++++++++++++++--
+ 1 file changed, 22 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
-index 515646f9cb64..4fb4b5c34e72 100644
---- a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
-+++ b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
-@@ -422,6 +422,7 @@ struct rk_hdptx_phy {
- 	/* clk provider */
- 	struct clk_hw hw;
- 	bool pll_config_dirty;
-+	bool clk_only;
+diff --git a/fs/namespace.c b/fs/namespace.c
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -2810,6 +2810,7 @@ static int attach_recursive_mnt(struct mount *source_mnt,
+ 	struct mount *top;
+ 	struct hlist_node *n;
+ 	int err = 0;
++	bool foreign = false;
+ 	bool moving = mnt_has_parent(source_mnt);
  
- 	atomic_t usage_count;
+ 	/*
+@@ -2827,6 +2828,9 @@ static int attach_recursive_mnt(struct mount *source_mnt,
+ 	else
+ 		user_ns = ns->user_ns;
  
-@@ -2138,6 +2139,8 @@ static int rk_hdptx_phy_configure(struct phy *phy, union phy_configure_opts *opt
- 		if (ret) {
- 			dev_err(hdptx->dev, "invalid hdmi params for phy configure\n");
- 		} else {
-+			hdptx->clk_only = false;
-+
- 			if (hdptx->hdmi_cfg.mode == PHY_HDMI_MODE_FRL &&
- 			    opts->hdmi.frl.set_ffe_level) {
- 				dev_dbg(hdptx->dev, "%s ffe_level=%u\n", __func__,
-@@ -2217,8 +2220,17 @@ static struct rk_hdptx_phy *to_rk_hdptx_phy(struct clk_hw *hw)
- static int rk_hdptx_phy_clk_prepare(struct clk_hw *hw)
- {
- 	struct rk_hdptx_phy *hdptx = to_rk_hdptx_phy(hw);
-+	int ret;
-+
-+	ret = pm_runtime_resume_and_get(hdptx->dev);
-+	if (ret)
-+		return ret;
-+
-+	ret = rk_hdptx_phy_consumer_get(hdptx);
-+	if (ret)
-+		pm_runtime_put_sync(hdptx->dev);
- 
--	return rk_hdptx_phy_consumer_get(hdptx);
-+	return ret;
- }
- 
- static void rk_hdptx_phy_clk_unprepare(struct clk_hw *hw)
-@@ -2226,6 +2238,7 @@ static void rk_hdptx_phy_clk_unprepare(struct clk_hw *hw)
- 	struct rk_hdptx_phy *hdptx = to_rk_hdptx_phy(hw);
- 
- 	rk_hdptx_phy_consumer_put(hdptx, true);
-+	pm_runtime_put_sync(hdptx->dev);
- }
- 
- #define PLL_REF_CLK 24000000ULL
-@@ -2405,6 +2418,14 @@ static int rk_hdptx_phy_clk_determine_rate(struct clk_hw *hw,
- {
- 	struct rk_hdptx_phy *hdptx = to_rk_hdptx_phy(hw);
- 
-+	if (hdptx->clk_only || !hdptx->hdmi_cfg.rate) {
-+		if (req->rate > HDMI20_MAX_RATE)
-+			return -EINVAL;
-+
-+		hdptx->clk_only = true;
-+		return 0;
-+	}
++	if (source_mnt->mnt_ns && is_anon_ns(source_mnt->mnt_ns))
++		foreign = source_mnt->mnt_ns->user_ns != user_ns;
 +
  	/*
- 	 * For uncommitted PLL configuration, invalidate the current clock rate
- 	 * to ensure rk_hdptx_phy_clk_set_rate() will be always invoked.
-@@ -2428,6 +2449,12 @@ static int rk_hdptx_phy_clk_set_rate(struct clk_hw *hw, unsigned long rate,
- {
- 	struct rk_hdptx_phy *hdptx = to_rk_hdptx_phy(hw);
+ 	 * Preallocate a mountpoint in case the new mounts need to be
+ 	 * mounted beneath mounts on the same mountpoint.
+@@ -2902,7 +2906,7 @@ static int attach_recursive_mnt(struct mount *source_mnt,
+ 		struct mount *q;
+ 		hlist_del_init(&child->mnt_hash);
+-		/* Notice when we are propagating across user namespaces */
+-		if (child->mnt_parent->mnt_ns->user_ns != user_ns)
++		/* Lock the tree when crossing user namespaces. */
++		if (foreign || child->mnt_parent->mnt_ns->user_ns != user_ns)
+ 			lock_mnt_tree(child);
+ 		q = __lookup_mnt(&child->mnt_parent->mnt,
+ 				 child->mnt_mountpoint);
+@@ -3745,6 +3749,17 @@ static inline int tree_contains_unbindable(struct mount *mnt)
+ 	return 0;
+ }
  
-+	if (hdptx->clk_only) {
-+		hdptx->hdmi_cfg.mode = PHY_HDMI_MODE_TMDS;
-+		hdptx->hdmi_cfg.rate = rate;
-+		hdptx->hdmi_cfg.bpc = 8;
-+	}
++static bool tree_contains_shared(struct mount *mnt)
++{
++	struct mount *p;
 +
- 	/*
- 	 * The link rate would be normally programmed in HW during
- 	 * phy_ops.power_on() or clk_ops.prepare() callbacks, but it might
++	for (p = mnt; p; p = next_mnt(p, mnt)) {
++		if (IS_MNT_SHARED(p))
++			return true;
++	}
++	return false;
++}
++
+ static int do_set_group(const struct path *from_path, const struct path *to_path)
+ {
+ 	struct mount *from = real_mount(from_path->mnt);
+@@ -3991,6 +4006,13 @@ static int do_move_mount(const struct path *old_path,
+ 		 */
+ 		if (!anon_ns_root(old))
+ 			return -EINVAL;
++		/*
++		 * Shared mounts can propagate changes back into their peer
++		 * namespaces. Require authority over the detached source.
++		 */
++		if (tree_contains_shared(old) &&
++		    !ns_capable(old->mnt_ns->user_ns, CAP_SYS_ADMIN))
++			return -EPERM;
+ 		/*
+ 		 * Bail out early if the target is within the same namespace -
+ 		 * subsequent checks would've rejected that, but they lose
 -- 
-2.34.1
-
+2.47.1
