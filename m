@@ -1,90 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798635046;
-	b=NoqrZdvHSLRABhFK2ELJwyprgqfD25d4prbuj9KDXNpxsu6kEzY/O2jiNFxXPRgCEE3w
-	 cFLxHlC+AVkft+aMfUGa6HG/JRKeKpisha+uZxdkTPnJuQ7fk8zCBvbXGD1EEtVNAN8jt
-	 aIn0tNtx+SKyxn4rBsUYHilchQr4EZjYWi2Zvckz00ZJ04cnoCPEk8S14F3HVuCAKOUY6
-	 +BwagRVsKhssuI63rx6ttP2f5NWs/fnC8N5Z+dbuv1xl1ij/vCTeOkB7GX7uaTMoIICbB
-	 si3/PusKc+z3nCP2+GQEhEbI96XUTJVKeikJdNsvGQdM/8UE63AsNveoPTljWK/5Jjw==
+	t=1798635057;
+	b=qU3DZ4NK9e3RNaoY2+BbGwOUY6aHgZAPwEc8Ep5btEks6jjNfyNM86vCk6R9zg0NdQ4Y
+	 zMPUsVytDSofDwmWy9vrWtK/ha3wYRUjXTiR/8mTM6YsjhMlsfmGZ7Oxxwv9/OhEPVx7k
+	 9lzA/5h8tfOQ9osvwkwYbhrbRx/iDUvtL4Cyy9mG/JJH5/2b6aKnI9eCP6zgeBweQTxZB
+	 kqvWobFF2y9/oZgG2T4a5Z0Rg90GNHqNeW0yXqBHA0eI6WuZJiQgafEuXi/KIBSgwhiGr
+	 wi5mRhhc7GgKyCd6Gt2MdzoDAntrhlbfcYVBw0MSGfss2vRUdPcWjtRqZ6rkt5yHmeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798635046;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635057;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
 	 Content-Disposition;
-	bh=3YFl2mWxQn5Xs4/YRA4JDFwBD7mqMziqsw6w6szCmuE=;
-	b=zEyZPqFXYdyX1qtufCOWlj9/gPSjCOVbLdKMmWYOj7PyMeJ0J94edgr4pfTGikY8+YNa
-	 b60gEulIJOaErjb+XZoRnN0ZCU/7PLLZhnSmfUoEMbiFNeZhoRKy59/PhUhsBj8Q7I3S1
-	 fou9hrptRTG2Rqa9ncneM4oh5njP+9ytejkLeA6/oxKlxUkhgCARH9JVuaNz7Iqb3GY9G
-	 s6qmbOQU5ZV3XezHLpDmbx6Y5i1ri+9shNyrXT4zNA5q0d1a3x2fUWsrLdab4n41EzbuD
-	 LLz8n1cyl8RLhV6scnjRdr/IM+0O/bawyL2FAF2gUeE7jcLg5+EXwb5fUl7Qn9mQ1eA==
+	bh=n8L0fqevLXRUVQ4wrk++bIhXzlIRWv9HUDhJmRWrOAI=;
+	b=icIcunUL0lzU4pivnCDaB8FHxQ1/mgKnbq1E2qdoXbjGR3Oi0FZBRWpszRVREHf70dQi
+	 8JCblH9vTATPWb09lx+6nNIleiwO1tMK4iaDfof0lAGQ4Y8kI3IqhH9qD06HDlqICW2e9
+	 j5zkJ/ViwNBbMVNCBtreMYQMGQi3Yn0XKH6mdk2dFCebKOGdhN6YL7j0vN+w3gh/F4HFp
+	 rPcEUKmueCpIQokJ4Yy5648zDs4ihCJpY/lUgNWA8BqgwyjUSN5oYioZNtAZzxuHvjYyr
+	 gfnJC9XAZa8ZJq87dEKL/Q12Nc2pD3d3GfnKv/64jrXtjhdnpUEEhG7r6Cyi8K3nowg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pereq.eu;
 	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=MztT10fi;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=GphRW8hb;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 672B9606A683
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 12:50:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 672B9606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC457606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 12:50:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC457606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=MztT10fi
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ef905a69b2so4541833f8f.1
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 04:50:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=GphRW8hb
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so57651105e9.3
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 04:50:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1798635045; x=1799239845; darn=vger.kernel.org;
+        d=pereq.eu; s=google; t=1798635055; x=1799239855; darn=vger.kernel.org;
         h=content-disposition:content-type:mime-version:message-id:subject:cc
          :to:from:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3YFl2mWxQn5Xs4/YRA4JDFwBD7mqMziqsw6w6szCmuE=;
-        b=MztT10fiU1+KpOlEe7SdVqZV9Jii+sxQgY7IlA1nil4gvl0FJgVVkyb+dx2p1GypNo
-         p2YJL2+Q2nRyzLH63bgu51nn4imAol/l7UREZZRQh5gRpLjnPVURVMffFqH0dVveHlKK
-         Qtr9n2ejYDQvfHQKsxvfEGVJGG72wZ7l5kN41mC7PAvAtxUqMRQijMLwyptBNXGry6CI
-         7OIN/stGPUBDmoBnBTKxKJrc0HKRrsIn68ggVjEE77HgPIi3unrwEdWShx0X6QeaMQvN
-         5/9ywtPS0fYPtNteA0fIsgNGwB2xWJlQd57q/Gcy5W2vKymS0GLIkCEdX7yzljbbmrTO
-         MrhQ==
+        bh=n8L0fqevLXRUVQ4wrk++bIhXzlIRWv9HUDhJmRWrOAI=;
+        b=GphRW8hbm8Ncy9LE4lpwIpBtp+JMzJH6R5R4vAF2U395ygFyRXXjswsPlx9zdS5L4d
+         iNjF7y4mxB0g5WStb+wajlTgco9wrKCLxZPz10cUBJUyb0U8YzpTTfYPf6ds8Bs8ZZgN
+         s0GeNg91TkChoc1Gz/rr04nqrDkIWjkN9hDBRrB1gv+bMDJ+mX34cE1vhcoBwI8vIbac
+         1FRL5kz6jY77qZQfNRcZhSWqc1/yyCyYUkTI3k9QnF05SCpx/jCv8Z1Jk0/1vMfnY2d1
+         V/U744vQ0nNDvTVj5YhhkhrynqRPVHdHXELWIJOL6WafJNlwLzsY54SukDYQ8K2tbzhh
+         jyMQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798635045; x=1799239845;
+        d=1e100.net; s=20260707; t=1798635055; x=1799239855;
         h=content-disposition:content-type:mime-version:message-id:subject:cc
          :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3YFl2mWxQn5Xs4/YRA4JDFwBD7mqMziqsw6w6szCmuE=;
-        b=WHKlFfQgbGZElNaBHEH3NQhtliK074ivVZyhw4tSioBueqZrxY9aFtFcZN3mMhUoJw
-         IalPmWEc6HseL89+vAoK66mZrGF/lO6wLpIfhQJYAMCw8Hg6G35bjLMVxMnVyESOcwDb
-         ms+Y7tGrojqFt9umlq/oGewjh6jxWYBRyBDwiUCq7akDYK8NGJ4/kJLCfZifI5s2+Hxk
-         bdVFOMzSjA7r5LTFgjuh/uT0P9bnqiB6MGp30Bfo6KtiDAeGteVhG9Vt3HmmlU0cvn5e
-         2iAOt88E80G8APCbZvl8bSPj66QHAwXXV+bIS5C2y9N/dEbO4UXSWjzcVwdGuj6aqx7o
-         jnFw==
-X-Forwarded-Encrypted: i=1; AL+hErGJWLqEPY1sNuB59iVrGWXFQ1gtGUBcz1GeHGAuscmNGxsIUps75AHgAZ7FtcDhPIgiTReGPsQ2VM4HQAI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFTUm1eZd2c235H/UDXmNh98xsTJS+bSTPh/okUAk93FuKQ18Fw
-	JaVBs9gtXtD9hrmzARAXUYpSaabwVJ1FJvge7K0qbdhkXGQGmRR2XjPAFkt0O2ygpDmO0C+F6WM
-	FZbwbwt0=
-X-Gm-Gg: AZFdTZeSAbR/D33DmuUL4IzztoWeK4zSUrdy+JVe4NoNUq13+nGR1nwKJmCqNHptO2k
-	VuD/OZ7mHXyxi0+VkmjjJNDIQvI5w0rbRqB6gKtamE59ebo887IRseBGEfl9seby8u3nAQ6CMyM
-	nAI8KnOsSY0MJmxX1Szr+YSl/CpVRFBk624bfTnukBV7TEtI1pUC6eJW2ZXVlb3ntQPVrH2va2k
-	rDwwlatbQOkNZlnUaUwh/TD7TwTHCvurA9qhkFR+d/mUE5mK8In6iZwZM659JomAGoG7Eq5iBEJ
-	BvuYHAowHidh5FZmNZUSlB77CvCAimj5cC4VWqLnsYTzU/oKhSiCqQUUISYLsGwUOauj+UmeZ1d
-	CSl8LzRMkmNdmA7toWMjCrpaaQiWIQoO5+Dx7yTJAc7AL1V4kJRfZZW1uqikZ70pZ+/z635peO4
-	t5D+8W6ZPQFCBkW9LKv+nVFhNiETJCIrNn80IKJTkHMwNjDwO+eOQ6WG+Mw5exqXqA8SU68GuoP
-	juYKUACMCgf5csge0Ok73yKxLMK0V7mwWFn8qrXti/tjSQuPSKXejGu7BYIESz1Z/IadcJgiHxA
-	OXDWDA/0pl4MZPm9iB2vTS8fJOUP2KQCQkEvDDL4
-X-Received: by 2002:a05:6000:420a:b0:4f1:580e:4506 with SMTP id ffacd0b85a97d-4f1580e487fmr22925636f8f.20.1798635044659;
-        Wed, 30 Dec 2026 04:50:44 -0800 (PST)
+        bh=n8L0fqevLXRUVQ4wrk++bIhXzlIRWv9HUDhJmRWrOAI=;
+        b=eUvnARoedp2XPyLr+HS83Svya2h9QXYcuA6fO5PGoweYxZO4ovl/n0VA5FDLuuP32P
+         yR36CPY0Mzb+49/D7IRiiIjXR4EgwukSZlQ7Kcj+GtQilG+3XhQAc8wJzWKYw4I2QacG
+         fVJs5KNzeNl2xHWxI43DiFsUnAozJsGtgK22jwlhhaP3IaQE1GeMGe3TulyLjZM3uL/a
+         fysY1m90yC7A1N918pLoIP+MOMVVeb4Eebyj4n8VOdyv2yEtycdokIOZUyG8lg5qpjnl
+         /x5DXSo3ukXc6leypBGSAicxBaaSOMZcU9m6WA7dwOwy2NUD8tV4gp+it6DwlQp36KhK
+         z/fA==
+X-Forwarded-Encrypted: i=1; AL+hErGoKHqSWJBZT/sAiEd9HBwqWShgyOWHwF9Ip1NXVP/d5OvjLSAuOCvpoi+0Y6Dryt77UkTjAMD/UCyePNY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHKg1h9QtZKzQqrP0n6hKvPYxBy7pIgUVj+UsnlcTpys+DcI9IP
+	FVRs+YYgdVljOyrmzTcd7OyLN9jh6YHErfHR3Y4jMuX0JBGj5K1YaCtN59gnl+seQnx4Jh9rMsD
+	h6mFo/kQ=
+X-Gm-Gg: AZFdTZeWKdd17SPkwys44OBz+Qc/7ePfPaQm81uugHTiTTfDCb3sNvFUpLh6F+6pWVd
+	pML2yKhoZ3evi98CCRSmkHaJycc7EXi2CnekiS7L988fRZNhSKL7CYIUxd9J6QoDY11VswZGa7R
+	Z3aBlVbpT4vzX8rPr+DEZE1jzqOJDA8WhYu6pWuNbDs7BkaQjEK5NOmBc/1hT5X7daYSre+RWPI
+	sKr4jF3NI5xOUTZr2fTn3UJvVVUi6Ls7yLHIOrvi16GdCf3w2BNdIIKyk9Fbbnb55fa9kO9Z+Yj
+	8k2/gQVPGJr0qNbJWE2iA/B2PKkSEbj7HCN5BqiBGnsPcCjPxlN52dhe38vQ8dAbnyQbtuBLHZR
+	zBw2p13ISesEDnejaI4TPIzH/SOfo6J1po5Wc6TwxtzIk+8Ex3N+ecoB/YWeYi2XrEG7pEQYvlf
+	g/savD/HnBzZRrxf7x3wOG6V2Fs0n23IANiA+izQKEgLBeSijSab9JzjvOCxI0wFFEwnVfyEzZE
+	I/eDldQgZcNKo8k3K3KdOgGcuYI6KY5qjK8kgjM2zhxYjn8E27s0UhzdTBE/9cNy2WSpyqg3Bqg
+	USx0ntV2uaN5cYLGpe2pActo9s+kkzyuFLMaq+ai
+X-Received: by 2002:a05:600c:45c3:b0:4bd:ab80:92f5 with SMTP id 5b1f17b1804b1-4bdcf8aa30bmr400709095e9.15.1798635055002;
+        Wed, 30 Dec 2026 04:50:55 -0800 (PST)
 Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0e76c8086sm48367199f8f.55.2026.12.30.04.50.43
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a20esm735177665e9.11.2026.12.30.04.50.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 04:50:44 -0800 (PST)
-Date: Wed, 30 Dec 2026 15:50:41 +0300
+        Wed, 30 Dec 2026 04:50:54 -0800 (PST)
+Date: Wed, 30 Dec 2026 15:50:51 +0300
 From: Dan Carpenter <dan@pereq.eu>
-To: Thomas Gleixner <tglx@kernel.org>
-Cc: Radu Rendec <radu@rendec.net>, linux-kernel@vger.kernel.org
-Subject: [PATCH] genirq/cpuhotplug: Check for a NULL chip before using it
-Message-ID: <azT-IS34w4t93tr-@stanley.mountain>
+To: David Howells <dhowells@redhat.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	"Christian A. Ehrhardt" <lk@c--e.de>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Thomas =?iso-8859-1?Q?Wei=DFschuh?= <linux@weissschuh.net>,
+	linux-kernel@vger.kernel.org, Paulo Alcantara <pc@manguebit.org>
+Subject: [PATCH] iov_iter: kunit: check for allocation failure before using
+ the xarray
+Message-ID: <azT-K40L2sPA8LvA@stanley.mountain>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,39 +103,30 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
-The irq_can_move_pcntxt() function dereferences d->chip, but
-migrate_one_irq() calls it before checking whether the chip is NULL.
-The comment says the chip might already be torn down.  Move the
-maskchip assignment after the check.
+The xa_init() is called before the check for whether the allocation
+failed, so it would dereference a NULL pointer.  Check for failure
+first.
 
-Fixes: f94a18249b7f ("genirq: Remove IRQ_MOVE_PCNTXT and related code")
+Fixes: 2d71340ff1d4 ("iov_iter: Kunit tests for copying to/from an iterator")
 Signed-off-by: Dan Carpenter <dan@pereq.eu>
 ---
- kernel/irq/cpuhotplug.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ lib/tests/kunit_iov_iter.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/kernel/irq/cpuhotplug.c b/kernel/irq/cpuhotplug.c
-index 6669e4547d8b2..938a6ac0bb4be 100644
---- a/kernel/irq/cpuhotplug.c
-+++ b/kernel/irq/cpuhotplug.c
-@@ -54,7 +54,7 @@ static bool migrate_one_irq(struct irq_desc *desc)
- {
- 	struct irq_data *d = irq_desc_get_irq_data(desc);
- 	struct irq_chip *chip = irq_data_get_irq_chip(d);
--	bool maskchip = !irq_can_move_pcntxt(d) && !irqd_irq_masked(d);
-+	bool maskchip;
- 	const struct cpumask *affinity;
- 	bool brokeaff = false;
- 	int err;
-@@ -69,6 +69,8 @@ static bool migrate_one_irq(struct irq_desc *desc)
- 		return false;
- 	}
+diff --git a/lib/tests/kunit_iov_iter.c b/lib/tests/kunit_iov_iter.c
+index 82531b454ab4a..60a0e4bdc6751 100644
+--- a/lib/tests/kunit_iov_iter.c
++++ b/lib/tests/kunit_iov_iter.c
+@@ -589,8 +589,8 @@ static struct xarray *iov_kunit_create_xarray(struct kunit *test)
+ 	struct xarray *xarray;
  
-+	maskchip = !irq_can_move_pcntxt(d) && !irqd_irq_masked(d);
-+
- 	/*
- 	 * Complete an eventually pending irq move cleanup. If this
- 	 * interrupt was moved in hard irq context, then the vectors need
+ 	xarray = kzalloc_obj(struct xarray);
+-	xa_init(xarray);
+ 	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, xarray);
++	xa_init(xarray);
+ 	kunit_add_action_or_reset(test, iov_kunit_destroy_xarray, xarray);
+ 	return xarray;
+ }
 -- 
 2.55.0
 
