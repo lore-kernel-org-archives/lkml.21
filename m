@@ -1,62 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798617767;
-	b=zx83p3GAovsKlAXTIYFMBSxFFiZ/Tnvrywminrk7zMSB4DEKVsQB6kRA9UuhF4SL8CCW
-	 AFioWXVJCnumw0rQHmhd0IbBUR1lTnwsknYYXAYBK4QI+oYMpemItuY/6Fai2q0P0Ftf5
-	 trqJOB0+/aMH+eVEkdA5NF1DSj9Z0QCq/JnhBCyj+SqXUYP16QiH5OZIBX+Nsy9ROWlSU
-	 fpsrX08nyNXulB4Xr33WBwQ5YMAi3kVjMXVX0MnN9+bnF1a7MyDgPSMcv2LXlTCpLSHT5
-	 h1qqyNak5n0a8c32Zig2n+quKKlHqyfU3rTCH1Yo2gRmDY0BAOWlXJavDcj9MoCj3Eg==
+	t=1798617775;
+	b=H5nFqtf9egamjpWCPssQj7GvI5ExQXtjW+ECT2DeMl15ocFzZprbvge5FruzRwoRyhBG
+	 tnpAXoAtL1XaGASd4YKYvWRt7NT/UAmCKCuGh4Y7ApH1s5ihZkYuFtb9ck7c4puZp7Efo
+	 xRnRHQmEGEHHDHYqbtB89CftSz6XD3/8sKa6sTQEzEHyvRg3DyNwFvvKX0aXYxOlwL+jN
+	 /b8WIjDe2A877jMSkcfit7qUAefWdxelv8imvu3IPixFlPd3anJ2bteA5S4HeVwrQpUMQ
+	 IvVCw4Skm8UZBsXDXNMyxcVy9XzrhFEQSNYbtW2Z2YUvreENzfeEHjvzbK9+b8CglBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798617767;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=7ppd62Lz5MzE6wpECUOzG168BmuYEYQkcojVS3Kzw9s=;
-	b=ILAAutBvKAfcrmAGlqOg2fcQoIbPeQJtDqn7VO+tlBRgrCySXvQA6gOGG3x7gv94q80d
-	 DpwEYwy0Na8tcJgHUc72YpONV5O9+ATpAeoAjpOTC7Gy5k797dLV/J4m3Red5z4RM8wf0
-	 soTKvnQMObnzJBlEvfLvV0j/brEPGIXpJnOyyZVQm1eHUl7IycjtM7nFeg+EgHD3DTTGI
-	 B2YoVVJjwfXNpanhQQA5Et/9vU97CK7FGpSOouiNs3kb/+RnNvutsHVYqqodaTAw0ny75
-	 sA9rOOu5p0j29qaqSndNYyUEBq8Ww+kjrDhWWvEvd7UwHB7pSV3NTvB2rPBI7VqMwUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798617775;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=DbimlGfl7cjT4eSqjtzIj4Kuov4dmz4Q9Fev4J5WADg=;
+	b=g1IoY4zvZcm7MVbNzak0bBAR72Tb9OrRvPeW+Azn+0Wqhba1GlIIft4H5v4/lK/yb52x
+	 DF5UD8dvD0rliUoFrPhbJSvIwfns9nXHyPVNhHAnzrBK4qwmKpA3oMO/Lf0UD+L6uN/a1
+	 bwUebQPm9F6XNVQcUTWkd9YwFv/oz4xrY9gzQfwPf35cKnUKwSIFxNswAC4h8My8JrcYL
+	 +UY6ijT5Rsnic3cXqLX8jNXOpdg5g+VFp7GwjaLgZBzX++uHcKbK8QwsfIIyKCxQmL7p1
+	 nnFMkCRMwePtb+BrEQIs3ZNcrczqy7yY/xTLLPCaMo1MllHfFwbbL2xYGtUaPJwH49Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=f0ipAJDl;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UnlJMStS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC3FD606A335;
-	Wed, 30 Dec 2026 08:02:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC3FD606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E12E6606A31F;
+	Wed, 30 Dec 2026 08:02:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=f0ipAJDl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=7ppd62Lz5MzE6wpECUOzG168BmuYEYQkcojVS3Kzw9s=;
-	b=f0ipAJDlMtDwhSG39Mi8hFMBY+fMqc+H6A+nmhMoV+eMtjd7HlvFR3rGuGUlB8
-	NE+ur6Z5v+DusUabeHlaZ1Rww3D6vSctzypdAS/ioxfw6fIEzOAuzRWbWodZnNYf
-	jPkl8ujS+RuIkyqUM0ek+fp9IBGRZh1uBDiniPLHi0lpQ=
-Received: from NUCI9.lan (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3l09VujRrbi41Tg--.61086S8;
-	Wed, 30 Dec 2026 16:01:39 +0800 (CST)
-From: River Zhou <riverzhou2000@163.com>
-To: dmitry.torokhov@gmail.com
-Cc: hverkuil+cisco@kernel.org, j@metarealtyinc.ca,
- sakari.ailus@linux.intel.com, i@seaslug.moe, gregkh@linuxfoundation.org,
- linux-arm-msm@vger.kernel.org, linux-input@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v3 6/6] input: nt36523: restore vendor 0xFE WDT reset
- sequence before firmware reload
-Date: Wed, 30 Dec 2026 16:01:39 +0800
-Message-ID: <179861769917.17124.10681380433957134435@163.com>
-In-Reply-To: <179861768606.17124.13496759685606759675@163.com>
-References: <179861768606.17124.13496759685606759675@163.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UnlJMStS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B38431F000D9;
+	Wed, 30 Dec 2026 08:02:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798617774;
+	bh=DbimlGfl7cjT4eSqjtzIj4Kuov4dmz4Q9Fev4J5WADg=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=UnlJMStS1IWkKMvf1vZLgU2uZV/k6gqeV4qG0BT794lmCnhuq5aaL1YlGLhBmokll
+	 kjF+OIDECT2xLEcQdxoHLBpFuOKw1A9jumo8qLmNYqW1XaAkJBvwAk6l1Ln9/fFP5i
+	 8LgTSsd4If0xhKkYYVVSTwBn0frTA1BPRV/MgRsQRfhyOOiHRQHRbGFCvvXkCANfpc
+	 Sd0RQwVpHFwKey5NxX1A7U+Khfa9LXGnCqXcSJDtTu9gA39+Z9gytPYtyULffveW+V
+	 kOt2HQBbzMQ3Hhq/ZloVBHyR/q4OCatjdSrVGuZXdDSFWjPqh40c/VsaGt0MxbsTCs
+	 LBtDW4E5sO35w==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,41 +49,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wD3l09VujRrbi41Tg--.61086S8
-X-Coremail-Antispam: 1Uf129KBjvdXoW7XrWkGFWkKFyfuF1xCF1rZwb_yoWDuFX_Cr
-	y8uF4kXr1YkFWDtFyDCrn3ZrySyr45Z34kWw1Yqr45J347X3yDJas8Zan3Z34kAr97GryD
-	Gr13KF1v9wnaqjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IUnq9aPUUUUU==
-X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC7AOusms0umNg9gAA3j
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v1 2/7] kho: account restored vmalloc pages in
+ NR_VMALLOC
+From: Mike Rapoport <rppt@kernel.org>
+To: Pasha Tatashin <tatashin@kernel.org>
+Cc: akpm@linux-foundation.org, arnd@arndb.de, bp@alien8.de, 
+ dave.hansen@linux.intel.com, david@kernel.org, mingo@redhat.com, 
+ pratyush@kernel.org, rppt@kernel.org, tglx@kernel.org, x86@kernel.org, 
+ baoquan.he@linux.dev, catalin.marinas@arm.com, graf@amazon.com, 
+ hpa@zytor.com, liam@infradead.org, linux-arch@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ liveupdate@lists.linux.dev, mhocko@suse.com, msalter@redhat.com, 
+ nivedita@alum.mit.edu, vbabka@kernel.org
+In-Reply-To: <20261224202839.438231-3-tatashin@kernel.org>
+References: <20261224202839.438231-1-tatashin@kernel.org>
+ <20261224202839.438231-3-tatashin@kernel.org>
+Date: Wed, 30 Dec 2026 10:02:40 +0200
+Message-Id: <179861776034.2345675.12900014454240923729.b4-review@b4>
+X-Mailer: b4 0.16.1-dev
 
-When the WDT recovery sees a 0xFE frame, issue the vendor software reset
-before reloading firmware. This matches the vendor sequence and gives
-the firmware loader a clean controller state.
+Hi Pasha,
 
-Signed-off-by: River Zhou <riverzhou2000@163.com>
+> Restoring a vmalloc area bypasses the allocator that charges
+> NR_VMALLOC. VmallocUsed therefore omits the restored pages. When
+> vfree() eventually subtracts them, the counter stays too low even after
+> the area is gone.
+> 
+> Charge the pages after the mapping succeeds and before publishing the
+> vm_struct. This leaves the failure paths with no charge to undo.
+> 
+> Fixes: a667300bd53f ("kho: add support for preserving vmalloc allocations")
+> Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
+> ---
+>  kernel/liveupdate/kho_core.c | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+>
+> diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
+> index f185cf24f7d98..282821eab7291 100644
+> --- a/kernel/liveupdate/kho_core.c
+> +++ b/kernel/liveupdate/kho_core.c
+> @@ -27,9 +27,11 @@
+>  #include <linux/list.h>
+>  #include <linux/memblock.h>
+>  #include <linux/page-isolation.h>
+> +#include <linux/sched.h>
+>  #include <linux/sort.h>
+>  #include <linux/unaligned.h>
+>  #include <linux/vmalloc.h>
+> +#include <linux/vmstat.h>
+>  
+>  #include <asm/early_ioremap.h>
+>  
+> @@ -1561,6 +1563,12 @@ void *kho_restore_vmalloc(const struct kho_vmalloc *preservation)
+>  	if (err)
+>  		goto err_free_vm_area;
+>  
+> +	/* Balance vm_area_free_pages() when the restored mapping is freed. */
+> +	for (unsigned long i = 0; i < total_pages; i++) {
+> +		mod_lruvec_page_state(pages[i], NR_VMALLOC, 1);
+> +		cond_resched();
+> +	}
 
----
- drivers/input/touchscreen/nt36523/nt36xxx.c | 5 +++++
- 1 file changed, 5 insertions(+)
+If we charge only the first page in contiguous chunks like vmalloc does,
+this loop will be faster and we might drop cond_resched() here too.
 
-diff --git a/drivers/input/touchscreen/nt36523/nt36xxx.c b/drivers/input/touc=
-hscreen/nt36523/nt36xxx.c
-index 765d21183..90ca9c7dd 100644
---- a/drivers/input/touchscreen/nt36523/nt36xxx.c
-+++ b/drivers/input/touchscreen/nt36523/nt36xxx.c
-@@ -1059,6 +1059,11 @@ static irqreturn_t nvt_ts_work_func(int irq, void *dat=
-a)
- 			NVT_ERR("Dump FW history:\n");
- 			nvt_dump_fw_history();
- 		}
-+		if (point_data[1] =3D=3D 0xFE) {
-+			NVT_ERR("WDT 0xFE: SW reset before firmware reload");
-+			nvt_write_addr(SWRST_N8_ADDR, 0xAA);
-+			usleep_range(15000, 20000);
-+		}
- 		NVT_ERR("WDT all-0xFD/0xFE frame; reloading firmware");
- 		nvt_update_firmware(ts->fw_name);
- 		goto XFER_ERROR;
---=20
-2.43.0
+-- 
+Sincerely yours,
+Mike.
 
