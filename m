@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798666030;
-	b=fWcklT97FjfEXRVGAsVKfOor39nAPEnoZUTXXUuXpDG5sKEgARcJUFjv1fha8tcJeFva
-	 LRjB76zhd6QmS46UKD/UaXwhWl0Yn6OmbXH8eywMHiYMTZcn+e9IDhLouRpLD1e7qzBY0
-	 R/Ag6OXuXL22e7U7ndXFqAtBQygnDntchbQfz5cF4sr9MmFjl4Tb2Ol81gG/EzEPik1MF
-	 CjMl3E93lMeVS4P6mdbMWmag1iPq72t4Z8YQvsXdeYx1c+H434rCuzpzHsi10Yy8NbQ6l
-	 oMrNWKkL7SNGbxY7cU4/m8XkGUjWWzt7NLaDq8S+dIvyavuukudeEuX07fv6ulal0vQ==
+	t=1798666032;
+	b=AzoZn9L1HNO94k+VYp8BYhOXg5hLhbK5rdC3j/CHO17XekJFAKiEKR3h7X31wh8LCVhe
+	 QCzJa8sv3fb6vmsoV1xCcU8INy9JdpLEd/znuL4JXf66ag0YCzE6L/rAeityA7/CAcc3j
+	 nxn33h/tott6Q7bYgPyYOoBzdl6hr7xWuZ+hjQlRsvZd4xr1P658LtBkdvAyNpM2Vl9ol
+	 Yy4hdUlu6eErxdpf4cCxkSO7sfzVNqnQWIq268lxr6A9GBpNvxccm+AtVC9B9aTlyQvTL
+	 M2GTjz7qJDvxf6rqxojdo2KwJ7t5n9ChxAZeiBJs+wt24KvW1KpZMYz6JzBl1CV/q7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798666030;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798666032;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer;
-	bh=shsXRk4lWNB+z7malZ0QWutoRczKYl81WPqCP3teHzM=;
-	b=RJGlQBRiFHgGatDloiOCS8z3N+5rd0LtRV7UTQzN1RWFNlNkac1wW3iLri2waaaPKSIX
-	 IXqxlGlw6xucVoo+e56jifVbh9rt92FpK+N+1hDhGzcxSOyilbARlyV8bknpALqQZwXgX
-	 xVkx7sRIIMwayK/MypBUI168UD/G04zlHuwR4x0cpmhnu9Wc9woCUGVYSh+gNyojNRDuZ
-	 q/v/S8auJa8C+PIp5K0vuzKSO1e14dR6/SslQw6Ttjpx4vEJQSNVDO1p98bQ9VdfeU58J
-	 frjzfi/qXEqjxSbVSO3GVT2obvuFiLGRfuOnVqVii9S/uD3P9YZx1MyLLta2gFX14bA==
+	bh=ED1nuDFn+Om5wfpFiWjvELERpx29XKFq1wxheiIIm9k=;
+	b=W3LE+7u0yyumGIctwxXjG6I26yPUMaBZ2Ey1tsC7hjWYyK5+X9qk06bKU3Q3Sd3q7yZb
+	 pjyl4z0AwokqQPpn9U8Hd2pklZqlmO18ZT7qarEanZmK/aFyH3WCf9a8qrFkU/J3pW8A/
+	 hgnaxpSTHQNPZxOqJKxf1BoKlGI1bwpxvADC1kUct4q5+nKobpI5+3fWaAtjZB6kk3BUU
+	 aHQi1rnNvP2i7aN7DSu70d10s15dsstPNqBM9/V8IjmduTUMFySQZSOzywdH8+bsnPmWg
+	 QOis+nfabNe5bDpZPvbqvBChTkh/UINtuYo7YeKzYW6KqCzLvw6cUVh6+hoQyqX50yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iumg35AT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZgCnqgi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51ACB60A260C
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 21:27:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F23C60A3811
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 21:27:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iumg35AT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8C9D1F000DD;
-	Wed, 30 Dec 2026 21:27:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZgCnqgi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97F1A1F000DD;
+	Wed, 30 Dec 2026 21:27:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798666030;
-	bh=shsXRk4lWNB+z7malZ0QWutoRczKYl81WPqCP3teHzM=;
+	s=k20260515; t=1798666032;
+	bh=ED1nuDFn+Om5wfpFiWjvELERpx29XKFq1wxheiIIm9k=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=iumg35ATApJIgw0s8D6mrHlqgzC8bb0oCN/jcMbDTxCikXhbS7fA15zSNhheLH0jp
-	 nwNPJ+hVEUVK9Z31oeIpSK9Hup5iZjUR2uzSYeRxN+m3c4nT0kE5wj5FytbmEKOox/
-	 qrrNZ2tN9NG9wTW5vRYo7ZPm/9xzjtaZRGSYVOS06ZlAvEkrt4T9fJNda7BCYsUTWo
-	 vZSa4LPFz72JITkz1VAPrXDA5FiGRtNPRNpqml90CYZ9c9+ZgbOKT9hjBDCO3oBlDt
-	 iVO4x67muj9PvxgDW80RnTEKd3vwItlCJr1+G8tIqachHYWnRuyR9asnAa2oRXv8do
-	 35m72SKZJTNxA==
+	b=PZgCnqgilSrepv+qHn9vPe4kctmwn1YczAI0QzfMFtpYXZ8uDlykX+jsQ946/N21B
+	 cib2AMqKhkCBSmrsq2KCd2QnoPJQdB+aQChlUu/lDUetNSomxsI4nKTX6uKzeHRRzs
+	 VsS/YgyKzMGfyNJXASYD0lE9EO0OSe39bf1PQRyT+xg5RG8LvbbAa5usRpLyd79bhq
+	 Mp9k1nr6/kBt6qBiBuOtVm3Q9SNuar//F50Y7oUzJ1NdL7+OLVoDrzpW6LLfspEygt
+	 om7Wx+FvbspWSNYU272aLm8AqUoknu93JoptcP//b3uYj61rwzKr81QwH6TjEwswL2
+	 T2AkYAqaN8SAw==
 From: "Rob Herring (Arm)" <robh@kernel.org>
-Date: Wed, 30 Dec 2026 15:26:25 -0600
-Subject: [PATCH v6 14/20] accel: ethosu: Validate OFM transpose
+Date: Wed, 30 Dec 2026 15:26:26 -0600
+Subject: [PATCH v6 15/20] accel: ethosu: Validate resize operations
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-ethosu-fixes-v6-14-3251e7b58fc2@kernel.org>
+Message-Id: <20261230-ethosu-fixes-v6-15-3251e7b58fc2@kernel.org>
 References: <20261230-ethosu-fixes-v6-0-3251e7b58fc2@kernel.org>
 In-Reply-To: <20261230-ethosu-fixes-v6-0-3251e7b58fc2@kernel.org>
 To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>, 
@@ -62,142 +62,294 @@ To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>,
 Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.17-dev
 
-U85 OFM dimensions are specified before transposition, while
-tile bases and strides address the transposed feature map. Permute
-the output endpoint before validating its tile and stride accesses.
+Resize input coordinates are controlled by the scale, offset, and step
+registers. Require those values to be explicitly programmed and validate
+their scale and step relationships before calculating feature-map bounds.
 
-Allow the defined U85 transpose encodings and reject the two
-reserved encodings.
+KERNEL_WIDTH_M1 and KERNEL_HEIGHT_M1 specify the input dimensions for
+resize, not a convolution footprint to add to each sampling coordinate.
+Compute the final sampling position using the signed resize offset,
+check it against the input dimensions, and include the upper sample
+only for interpolation modes that use it.
+
+Pass zero-based maximum coordinates to feature-map validation, as for
+other operations. Keep the block-step relationship based on the stored
+M1 block dimensions, as required by the hardware.
 
 Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
 ---
-v5:
- - No changes.
+v6:
+ - Use OFM_DEPTH_M1 for input channel bounds and allow resize
+   commands to omit IFM_DEPTH_M1.
 
-v4:
- - Allow only HWC, HCW, and CHW output layouts for elementwise ops
- - Don't allow 64-bit output precision and chained output storage
+v5:
+ - Use signed resize offsets and the programmed input dimensions.
+ - Account for interpolation mode when including an upper sample.
+ - Avoid adding input dimensions to the sampling footprint or converting
+   the maximum coordinate to an element count.
+ - Do not validate an accumulator input for resize as the accumulator is
+   never used for resize.
+
+v3:
+ - Fix width and height calculations to account for kernel size reported
+   by sashiko
 
 v2:
- - no change
+ - new patch
 ---
- drivers/accel/ethosu/ethosu_device.h |  1 +
- drivers/accel/ethosu/ethosu_gem.c    | 69 ++++++++++++++++++++++++++++++++++--
- 2 files changed, 68 insertions(+), 2 deletions(-)
+ drivers/accel/ethosu/ethosu_device.h |   8 ++
+ drivers/accel/ethosu/ethosu_gem.c    | 163 ++++++++++++++++++++++++++++++++++-
+ 2 files changed, 170 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/accel/ethosu/ethosu_device.h b/drivers/accel/ethosu/ethosu_device.h
-index 716c648c2dfd..368daac25acc 100644
+index 368daac25acc..6aa7f035f32c 100644
 --- a/drivers/accel/ethosu/ethosu_device.h
 +++ b/drivers/accel/ethosu/ethosu_device.h
-@@ -88,6 +88,7 @@ struct gen_pool;
+@@ -117,6 +117,8 @@ enum ethosu_cmds {
+ 	NPU_SET_OFM_HEIGHT_M1 = 0x112,
+ 	NPU_SET_OFM_DEPTH_M1 = 0x113,
+ 	NPU_SET_OFM_PRECISION = 0x114,
++	NPU_SET_OFM_BLK_WIDTH_M1 = 0x115,
++	NPU_SET_OFM_BLK_HEIGHT_M1 = 0x116,
+ 	NPU_SET_OFM_WIDTH0_M1 = 0x11a,
+ 	NPU_SET_OFM_HEIGHT0_M1 = 0x11b,
+ 	NPU_SET_OFM_HEIGHT1_M1 = 0x11c,
+@@ -127,6 +129,10 @@ enum ethosu_cmds {
+ 	NPU_SET_ACC_FORMAT = 0x124,
+ 	NPU_SET_WEIGHT_REGION = 0x128,
+ 	NPU_SET_SCALE_REGION = 0x129,
++	NPU_SET_RESIZE_X_SCALE_N_M1 = 0x12a,
++	NPU_SET_RESIZE_Y_SCALE_N_M1 = 0x12b,
++	NPU_SET_RESIZE_X_OFFSET = 0x12c,
++	NPU_SET_RESIZE_Y_OFFSET = 0x12d,
+ 	NPU_SET_DMA0_SRC_REGION = 0x130,
+ 	NPU_SET_DMA0_DST_REGION = 0x131,
+ 	NPU_SET_DMA0_SIZE0 = 0x132,
+@@ -177,6 +183,8 @@ enum ethosu_cmds {
+ 	NPU_SET_WEIGHT2_LENGTH = 0x4093,
+ 	NPU_SET_WEIGHT3_BASE = 0x4094,
+ 	NPU_SET_WEIGHT3_LENGTH = 0x4095,
++	NPU_SET_RESIZE_X = 0x4096,
++	NPU_SET_RESIZE_Y = 0x4097,
+ };
  
- #define NPU_DMA_REGION_INDEX_MODE	BIT(11)
- #define NPU_OP_CONV_WEIGHTS_IFM2	BIT(0)
-+#define NPU_OFM_TRANSPOSE_MASK		GENMASK(13, 11)
- 
- #define NPU_CMD_CTRL_CMD1		BIT(14)
- 
+ #define NPU_ACC_FORMAT_INPUT_MASK	GENMASK(5, 4)
 diff --git a/drivers/accel/ethosu/ethosu_gem.c b/drivers/accel/ethosu/ethosu_gem.c
-index ea59326c4e65..a1d75a8366ed 100644
+index a1d75a8366ed..7b9eee4de6cf 100644
 --- a/drivers/accel/ethosu/ethosu_gem.c
 +++ b/drivers/accel/ethosu/ethosu_gem.c
-@@ -431,6 +431,52 @@ static int feat_matrix_validate(struct ethosu_device *edev,
+@@ -149,6 +149,15 @@ struct feat_matrix {
+ 	u8 pad_right;
+ };
  
- 	return 0;
++struct resize_axis {
++	u16 scale_n;
++	s16 offset;
++	u16 one_step_int;
++	u16 one_step_mod;
++	u16 blk_step_int;
++	u16 blk_step_mod;
++};
++
+ #define NPU_CMD0_REGS	0x200
+ #define NPU_CMD1_REGS	0x100
+ 
+@@ -162,6 +171,9 @@ struct cmd_state {
+ 	struct feat_matrix ofm;
+ 	struct feat_matrix ifm;
+ 	struct feat_matrix ifm2;
++	u16 ofm_blk_width;
++	u16 ofm_blk_height;
++	struct resize_axis resize[2];
+ };
+ 
+ static void cmd_state_init(struct cmd_state *st)
+@@ -680,6 +692,100 @@ calc_acc_input_size(struct drm_device *ddev,
+ 	return ret;
  }
-+
-+static int feat_matrix_permute(struct ethosu_device *edev,
-+			       struct feat_matrix *fm, u32 *x, u32 *y,
-+			       u32 *c, bool ofm)
+ 
++static int resize_axis_size(struct cmd_state *st, int axis, u16 ofm_size,
++			    u16 ofm_blk_size, u16 ifm_size, u16 mode, u32 *size)
 +{
-+	u32 width = *x;
-+	u32 height = *y;
-+	u32 depth = *c;
-+	u32 transpose;
++	struct resize_axis *resize = &st->resize[axis];
++	u64 one_step, blk_step, coord;
++	s64 position;
++	u32 remainder;
 +
-+	if (ethosu_is_u65(edev) || !ofm)
-+		return 0;
-+
-+	transpose = FIELD_GET(NPU_OFM_TRANSPOSE_MASK, fm->precision);
-+
-+	switch (transpose) {
-+	case 0: /* HWC */
-+		break;
-+	case 1: /* WHC */
-+		*x = height;
-+		*y = width;
-+		break;
-+	case 2: /* HCW */
-+		*x = depth;
-+		*c = width;
-+		break;
-+	case 3: /* WCH */
-+		*x = depth;
-+		*y = width;
-+		*c = height;
-+		break;
-+	case 6: /* CHW */
-+		*x = height;
-+		*y = depth;
-+		*c = width;
-+		break;
-+	case 7: /* CWH */
-+		*y = depth;
-+		*c = height;
-+		break;
-+	default:
++	if (resize->offset < -(s16)resize->scale_n ||
++	    resize->offset >= resize->scale_n ||
++	    resize->one_step_mod >= resize->scale_n ||
++	    resize->blk_step_mod >= resize->scale_n)
 +		return -EINVAL;
-+	}
++
++	one_step = resize->one_step_int * resize->scale_n +
++		resize->one_step_mod;
++	blk_step = resize->blk_step_int * resize->scale_n +
++		resize->blk_step_mod;
++	if (check_mul_overflow((u64)ofm_blk_size, one_step, &coord) ||
++	    blk_step != coord)
++		return -EINVAL;
++
++	if (check_mul_overflow((s64)ofm_size, (s64)one_step, &position) ||
++	    check_add_overflow(position, (s64)resize->offset, &position))
++		return -EINVAL;
++
++	/* Sampling positions are clamped to the programmed IFM dimensions. */
++	coord = div_u64_rem(max_t(s64, position, 0), resize->scale_n,
++			    &remainder);
++	if (coord > ifm_size)
++		return -EINVAL;
++
++	if ((mode == 0 && position >= 0) ||
++	    (mode == 2 && 2 * remainder >= resize->scale_n))
++		coord = min_t(u64, coord + 1, ifm_size);
++
++	*size = coord;
++	return 0;
++}
++
++
++static int calc_sizes_resize(struct drm_device *ddev,
++			     struct ethosu_validated_cmdstream_info *info,
++			     struct cmd_state *st, u16 mode)
++{
++	struct ethosu_device *edev = to_ethosu_device(ddev);
++	u32 ifm_width, ifm_height;
++	u64 len;
++	int ret;
++
++	if (!cmd_state_reg_is_set(st, NPU_SET_OFM_DEPTH_M1) ||
++	    !cmd_state_reg_is_set(st, NPU_SET_KERNEL_WIDTH_M1) ||
++	    !cmd_state_reg_is_set(st, NPU_SET_KERNEL_HEIGHT_M1) ||
++	    !cmd_state_reg_is_set(st, NPU_SET_OFM_BLK_WIDTH_M1) ||
++	    !cmd_state_reg_is_set(st, NPU_SET_OFM_BLK_HEIGHT_M1) ||
++	    !cmd_state_reg_is_set(st, NPU_SET_RESIZE_X_SCALE_N_M1) ||
++	    !cmd_state_reg_is_set(st, NPU_SET_RESIZE_Y_SCALE_N_M1) ||
++	    !cmd_state_reg_is_set(st, NPU_SET_RESIZE_X_OFFSET) ||
++	    !cmd_state_reg_is_set(st, NPU_SET_RESIZE_Y_OFFSET) ||
++	    !cmd_state_reg_is_set(st, NPU_SET_RESIZE_X) ||
++	    !cmd_state_reg_is_set(st, NPU_SET_RESIZE_Y))
++		return -EINVAL;
++
++	ret = resize_axis_size(st, 0, st->ofm.width, st->ofm_blk_width,
++			       st->ifm.width, mode, &ifm_width);
++	if (ret)
++		return ret;
++	ret = resize_axis_size(st, 1, st->ofm.height[2], st->ofm_blk_height,
++			       st->ifm.height[2], mode, &ifm_height);
++	if (ret)
++		return ret;
++
++	/* Resize reads one input channel for each output channel. */
++	ret = feat_matrix_size(edev, info, st, &st->ifm, FEAT_MATRIX_IFM,
++			       ifm_width, ifm_height, st->ofm.depth, false, &len);
++	dev_dbg(ddev->dev, "op %d: IFM:%d:0x%llx-0x%llx\n", NPU_OP_RESIZE,
++		st->ifm.region, st->ifm.base[0], len);
++	if (ret)
++		return ret;
++
++	ret = feat_matrix_size(edev, info, st, &st->ofm, FEAT_MATRIX_OFM,
++			       st->ofm.width, st->ofm.height[2], st->ofm.depth,
++			       true, &len);
++	dev_dbg(ddev->dev, "op %d: OFM:%d:0x%llx-0x%llx\n", NPU_OP_RESIZE,
++		st->ofm.region, st->ofm.base[0], len);
++	if (ret)
++		return ret;
++
++	if (!feat_matrix_chained(edev, &st->ofm))
++		info->output_region[st->ofm.region] = true;
 +
 +	return 0;
 +}
- static u64 feat_matrix_length(struct ethosu_device *edev,
- 			      struct ethosu_validated_cmdstream_info *info,
- 			      struct cmd_state *st, struct feat_matrix *fm,
-@@ -537,6 +583,9 @@ static int feat_matrix_size(struct ethosu_device *edev,
- 	int ret;
- 
- 	*max_len = 0;
-+	ret = feat_matrix_permute(edev, fm, &x, &y, &c, ofm);
-+	if (ret)
-+		return ret;
- 
- 	if (storage == 0) {
- 		ret = feat_matrix_check_location(edev, info, st, fm, type, 0, 0,
-@@ -933,6 +982,11 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
- 			default:
- 				return -EINVAL;
- 			}
-+			if (!ethosu_is_u65(edev) &&
-+			    FIELD_GET(NPU_OFM_TRANSPOSE_MASK, st.ofm.precision) != 0 &&
-+			    FIELD_GET(NPU_OFM_TRANSPOSE_MASK, st.ofm.precision) != 2 &&
-+			    FIELD_GET(NPU_OFM_TRANSPOSE_MASK, st.ofm.precision) != 6)
-+				return -EINVAL;
- 			if (!ethosu_is_u65(edev) &&
- 			    !cmd_state_reg_is_set(&st, NPU_SET_IFM_BROADCAST))
- 				return -EINVAL;
-@@ -1035,8 +1089,19 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
- 		case NPU_SET_OFM_PRECISION:
- 			if (((param >> 6) & 0x3) > 1)
- 				return -EINVAL;
--			if (!ethosu_is_u65(edev) && (param & GENMASK(13, 11)))
--				return -EINVAL;
-+			if (!ethosu_is_u65(edev)) {
-+				u32 transpose = FIELD_GET(NPU_OFM_TRANSPOSE_MASK, param);
 +
-+				switch (transpose) {
-+				case 4:
-+				case 5:
-+					return -EINVAL;
-+				}
-+				if (transpose && ((param >> 1) & 0x3) == 3)
-+					return -EINVAL;
-+				if ((param >> 14) == 2 && transpose)
-+					return -EINVAL;
-+			}
+ static int buffer_size(struct ethosu_validated_cmdstream_info *info,
+ 		       struct cmd_state *st, struct buffer *buf, s8 region,
+ 		       u16 region_cmd, u16 base_cmd, u16 length_cmd, bool optional)
+@@ -1005,7 +1111,12 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
+ 				return ret;
+ 			break;
+ 		case NPU_OP_RESIZE: // U85 only
+-			return -EINVAL;
++			if (ethosu_is_u65(edev) || param > 2)
++				return -EINVAL;
++			ret = calc_sizes_resize(ddev, info, &st, param);
++			if (ret)
++				return ret;
++			break;
+ 		case NPU_SET_KERNEL_WIDTH_M1:
+ 			st.ifm.width = param;
+ 			break;
+@@ -1104,6 +1215,12 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
+ 			}
  			st.ofm.precision = param;
  			break;
++		case NPU_SET_OFM_BLK_WIDTH_M1:
++			st.ofm_blk_width = param & 0x7f;
++			break;
++		case NPU_SET_OFM_BLK_HEIGHT_M1:
++			st.ofm_blk_height = param & 0x7f;
++			break;
  		case NPU_SET_OFM_REGION:
+ 			st.ofm.region = param & 0x7;
+ 			break;
+@@ -1174,6 +1291,34 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
+ 		case NPU_SET_SCALE_REGION:
+ 			st.scale[0].region = param & 0x7;
+ 			break;
++		case NPU_SET_RESIZE_X_SCALE_N_M1:
++			if (ethosu_is_u65(edev))
++				break;
++			if (param & GENMASK(15, 11))
++				return -EINVAL;
++			st.resize[0].scale_n = param + 1;
++			break;
++		case NPU_SET_RESIZE_Y_SCALE_N_M1:
++			if (ethosu_is_u65(edev))
++				break;
++			if (param & GENMASK(15, 11))
++				return -EINVAL;
++			st.resize[1].scale_n = param + 1;
++			break;
++		case NPU_SET_RESIZE_X_OFFSET:
++			if (ethosu_is_u65(edev))
++				break;
++			if (param & GENMASK(15, 12))
++				return -EINVAL;
++			st.resize[0].offset = sign_extend32(param, 11);
++			break;
++		case NPU_SET_RESIZE_Y_OFFSET:
++			if (ethosu_is_u65(edev))
++				break;
++			if (param & GENMASK(15, 12))
++				return -EINVAL;
++			st.resize[1].offset = sign_extend32(param, 11);
++			break;
+ 		case NPU_SET_WEIGHT_BASE:
+ 			st.weight[0].base = addr;
+ 			break;
+@@ -1210,6 +1355,22 @@ static int ethosu_gem_cmdstream_copy_and_validate(struct drm_device *ddev,
+ 		case NPU_SET_WEIGHT3_LENGTH:
+ 			st.weight[3].length = cmds[1];
+ 			break;
++		case NPU_SET_RESIZE_X:
++		case NPU_SET_RESIZE_Y:
++			if (ethosu_is_u65(edev))
++				break;
++			if ((cmds[0] & BIT(31)) ||
++			    (cmds[1] & (GENMASK(31, 27) | GENMASK(15, 11))))
++				return -EINVAL;
++			st.resize[cmd - NPU_SET_RESIZE_X].one_step_int =
++				FIELD_GET(GENMASK(19, 16), cmds[0]);
++			st.resize[cmd - NPU_SET_RESIZE_X].blk_step_int =
++				FIELD_GET(GENMASK(30, 20), cmds[0]);
++			st.resize[cmd - NPU_SET_RESIZE_X].one_step_mod =
++				FIELD_GET(GENMASK(10, 0), cmds[1]);
++			st.resize[cmd - NPU_SET_RESIZE_X].blk_step_mod =
++				FIELD_GET(GENMASK(26, 16), cmds[1]);
++			break;
+ 
+ 		case NPU_SET_DMA0_SRC_REGION:
+ 			if (param & NPU_DMA_REGION_INDEX_MODE)
 
 -- 
 2.53.0
