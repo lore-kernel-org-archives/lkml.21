@@ -1,170 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.32.38
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798662448;
-	b=GRSoXmlqfziq+HblRTCk5jAx5YQmUFgFmDl6Jwj7sKwKPxjbUHSUB1IHBqudwMf13omt
-	 PkjVm5oSl+Eohm/YZH5UqaozPcOwmzg8SyNtfn3Ldeef6a9bcscJ1mfcVNooqgYMxWQc1
-	 1a9nrOAm3YfHwhwjaJHcSNj8pb26UyWMSoNYy7a58kjiG8F7410fUtpBFWP+v76navF9M
-	 V3fKWV+I/QthQmTMXjoRlzpBhE1QB9eHmemQdD0MZDjR4ChZKXS6tRI8Y8STJxeXZ1TLg
-	 i1G8M6M1MIqHjoN5zdxshB+5JcR3aQFQMUJ90ezyyfB/pdnOIHF+ILvROFjgWWyIhmw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798662448;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=1Rgl5a2CxmjK+gZXDAM8JFvQEz/wridnPPiVF/HIVlY=;
-	b=CrOwZme+xmi1EAxPUX+621092/MkFoaBKMoRHgDocRworFWzrNtYRmSdsusEC77ZIMHm
-	 hyLqMm6dV734WQqScFmncWbGJz/xQsdWs+a0w08HIla3ca55TIWWm1P5MfXMBMUVqPR7C
-	 7Vs90jVeTmSZOVt+LiflFY8/zTyM7XYakW2xxgYgjF9Excun6xBFVZ48EbC9pX2oVbsRp
-	 Zw7oBDQtan0z7m5SrAtxsHEohbTgYAgnqDRSftm8X5JKYYnYzsXyEgf4E7Yi3TTCNI6it
-	 dYMNWMODFhRLySlQtQT+As0zE5GIv2j69HGpnZ/5XR1bYOHVZjVzUx6nbCIydTLUCQA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=q6SZsjfX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.32.38
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazolkn19011038.outbound.protection.outlook.com [52.103.32.38])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798662444;
+	b=EEkkH6du0vEpMESzd4xK3WNtiEmlDskwHaMiMoMdHrso3IlturXfVF7igsD9WJbIbq4g
+	 g0bO+go49EAekAMaHxVXD19tOosgXaYg/WvWxvRJlNjrIyk+lws95Acq3Mezq9LUW14/P
+	 DVr9iLJhlQFq4m9zxQ4pPqi3k9CRr3vdU5pWSLECKafCr4+CytlsUtgel/UuM0mFPPzbJ
+	 /WzOv15uGx4nYdQ+75OB9qemrxr4XYtldNLK1Ibs1mJ1nw4lKDIdzt/xSrSrxb8BqIeEf
+	 qU6iHvtWrf20hloxYf+Bpw62+0WSbkg3/xqimr1SjhPQYMr6kzQWskH6oPn73qtwb+g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798662444;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=elTjBQqgy+edjv8Gyrm2yI22uRRYfa3EUlPnUV90dLM=;
+	b=1I3XqBHG67zWHaCMC1YGliAbmtiHi2LaDkipBWTOyJkzYWRWJ1hLafTCSVDBvxb+9gyp
+	 HLGRdBcksVOAiM55VkTrdEyRj3aOrUiSSmJFu2IEGpAlUX3h/HUK5XCv6+cECUp4rZ+Mp
+	 ISonrMPY/BHHPiqP35kplcqxx9I3tqz/yX65WUx9GgPrKvZsUsOqd1KlVqtPP1lFo18io
+	 QncjkvagC+zjtsrERQQDVbJIzfz0k5l+gd5q8RaW+jjdCFWgx2/Itj3+T1t5hGLK4yE1z
+	 RcS2/MQF211nLPBUn23P8IhNirliygS01wYZi0QkVvZFZaMwCWkJfQwu0DfuJy0UQ5Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrSbaZtB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AE47606A683;
-	Wed, 30 Dec 2026 20:27:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AE47606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D39A606A31F;
+	Wed, 30 Dec 2026 20:27:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=q6SZsjfX
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EdbIsy3Zewft7UVKofQO+NQNazpTjsZIIeeoeRkwJxpxeaBgO+hTot5YfdIQwWBTDnnHxZ0Mc8DZWwKlrhxZUgUI2fWoufVpfJFl4nV6lCnd87/KbJj4Sod6BT4BAuzoM5Pm6YQ1C0LjaiQxpnl4Ak77gGhZAFLWpIxjCd59U6acIityjcGyT15xuwyWnCQRvuzu1LWSpWgBKj5Zx5IvtsxG7h1TSCI+Jv7+ZsuS5BWXyDUBtLs8SE3i65lWsSpzDBRcCB6G77ek/GADmS/wTryV88wufa5IOSDWujyKe8+YUo3LBns/kZNJqFUPlPUAV1Oq0vaynr4JPY6k+SHJKQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1Rgl5a2CxmjK+gZXDAM8JFvQEz/wridnPPiVF/HIVlY=;
- b=mesik/PP5eb8SDkB3Roa/e6RvZOYAwzDRIu3yyign7LPPdZcuTqmPmYPH6WWZpD3vc23EhLGW8ysaQv19PDqfrJXpHVX1Ht76Wrg2Eg5vcPoDGSaMG4E46qfuvOra+62eq7QBUKfZdqm+RQ7phdhhHFySqzp/JwdTfBY9pvCy8XvXGd+gqemdGmqBSIdUu3G9q8w02/b9Z/4VgLeFyht3PGFjhbv/HjACMF/MPuGwUkvIoXWPVa3Jc3XpqkPxDUwMeipxy1aHQqONl3n+XhCHvier1uuBIdw89p1LCv3DnuyYuRsreBx32HEG+iK/tlhEyMv2B4LpJ/cxksZBAdK0g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1Rgl5a2CxmjK+gZXDAM8JFvQEz/wridnPPiVF/HIVlY=;
- b=q6SZsjfXQXIGztG10VuW9uhZ1bvV+1lFTyFJLWRfoywQ/cOjujRAlT9v4C9QMYlKsWgMf5M5Ig4YBKMAGhljV5UkF6HjHpCJl/E4/mJindicYxkjl+CZBRaeFCspyUOkZpxVNhrQqMAn8oLJIaSrpp5NZzJz1avDn62lX1FUL6HJapv57tdqvHPzH/5TsfCq+IzrWwrolbOwdB9oKjirxxyJj9yUDjLWxGjoLd3XoAjNWI6QBrg6k7FYaDVTa4YF03s8wfZzh22FRtvDVWjMnXv2nzx8dGLoZjWmgKVt+xu0skPUTWRiK/S8iE+7lm5jc7DQncYhRDvQkgMz2AxaEQ==
-Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM (2603:10a6:10:641::19)
- by VI0P194MB2311.EURP194.PROD.OUTLOOK.COM with HTTP via P2P; Wed, 30 Dec 2026
- 20:27:24 +0000
-Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
- ([fe80::e38e:ed60:52c6:4554]) by DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
- ([fe80::e38e:ed60:52c6:4554%7]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
- 20:27:24 +0000
-From: James Sawyer <jamessawyer@outlook.com>
-To: Jakub Kicinski <kuba@kernel.org>
-CC: Jiayuan Chen <jiayuan.chen@linux.dev>, Eric Dumazet <edumazet@kernel.org>,
-	Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>,
-	"David S. Miller" <davem@davemloft.net>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>, "netdev@vger.kernel.org"
-	<netdev@vger.kernel.org>, "regressions@lists.linux.dev"
-	<regressions@lists.linux.dev>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [REGRESSION] tcp: loopback throughput down 38% with 4K reads
- since d59fc95be9d0
-Thread-Topic: [REGRESSION] tcp: loopback throughput down 38% with 4K reads
- since d59fc95be9d0
-Thread-Index: AQHdlSaSa3mOkk6MYE2c2/hiRZXqmA==
-Date: Wed, 30 Dec 2026 20:27:24 +0000
-Message-ID:
- <DU4P194MB29719ABE1203E817F160DC9FA720A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
-References:
- <DU4P194MB29717D76C0E77493B341D365A724A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
- <66eded1a-9192-43cb-aa04-5d1caba5cd4e@linux.dev>
- <20261229144606.38012a6a@kernel.org> <20261230071835.2855e6bb@kernel.org>
-In-Reply-To: <20261230071835.2855e6bb@kernel.org>
-Accept-Language: en-GB, en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-ms-traffictypediagnostic: DU4P194MB2971:EE_|VI0P194MB2311:EE_
-x-ms-publictraffictype: Email
-client-request-id: 2a484572-772a-4cdb-a95a-ef56236526ad
-request-id: 04c981f3-8769-480b-7bf4-08df66b35045
-x-ms-office365-filtering-correlation-id: 04c981f3-8769-480b-7bf4-08df66b35045
-x-microsoft-antispam:
- BCL:0;ARA:14566002|8060799015|31061999003|38102599003|51005399006|55001999006|25010399006|37011999003|24021099003|15080799012|24121999003|25031999004|8062599012|22091999003|19110799012|261223233016899003|40105399003|102099032|3412199025|440099028;
-x-microsoft-antispam-message-info:
- =?utf-8?B?b2JNN3h3MnEvYXZZYk5RTHlsVGs0b2RYV2YxYVNnSTBEZjFSNnFadnVqc1Fm?=
- =?utf-8?B?R2xjQklVOUV2YlNHZFRtTXkzVzBDZ0JDOWZsUVlseXh2MnRqZFlzWWZNN3JY?=
- =?utf-8?B?TmJzeFhuQXp5MXN4ZHI4T0NKMkwxRGxjMDZKaTg0cDhvVkxMY3Q4KzJHSjF1?=
- =?utf-8?B?djhuR2xnaTdjY1p5ZUF2cC9La0JaRFBOWHpOVVFIcmV4RnZmVUZPTE5WRTFp?=
- =?utf-8?B?SnVaSkU5bnJHMUJiOFNlOE4vTHhyOXQrTUFyTVFrejBLZkpLY2hjeFN1MUcz?=
- =?utf-8?B?bEFUc3lubFJsZ3pleUQ5YTczdUN2VnM5Sm1xZGxMQ2pzY01FQk5KUW1keWw0?=
- =?utf-8?B?RE9tbjRnMnBGYnV1WE9IZ0hqQkJMRVQ1UC9mRzdFQ2ptdFVwL2pCazNxVXBW?=
- =?utf-8?B?NFp2V3BYUkVlVytlTFFidElqVGpVSktWc2pDY0g2eFR5WEllemtUVi9xaTl1?=
- =?utf-8?B?M2IybDJLbEY3V3lINjNoeVVsMjV2clp4Ni9RMTk5czA3VmhnOTFreWJlVGFa?=
- =?utf-8?B?SUZPL2dTTFFmdVRWNGQvaWIvS3d0YnZnbzZRblhlQUdxN0doWHlHc3ozMUgy?=
- =?utf-8?B?Tk5lSGJoZEVEdTFVWnhCVnRyWlJCU2VRbXRVdzViOWxwcGFGbGpsYlUxOEty?=
- =?utf-8?B?Y0tSeThiN0psYzhUMlpBY0JpTHpQODN2NVd3bUQ0YVBaRE9MaVE0elMxSHZO?=
- =?utf-8?B?bm5mOEExNUd0Nkw2QmN3ZDRkSmVYQmc1R2FIcldQUUpWRDB2blU3cEg1TTNO?=
- =?utf-8?B?eGhpbWcwVGVHb3BrcTN4K3JaYS9IS2xkUytPbXM4d2ZiZ3ZXS0xHS3I1dGor?=
- =?utf-8?B?RnF6eFNTcFd6V3M5M2ZJTTRScHgydnppbVZCb2wwOUM5TStsNXJnejQzR2Qy?=
- =?utf-8?B?QTVaSFUvZXFhang1QjVwcUFZMGpDYWtXaUNJSFhHaUJiV21WVTlmd1RVNkUz?=
- =?utf-8?B?ZWY3RmlZTGNoQkU0Ump1NDhHd1VETUtLS0xkTitXelAxalRQbVd5SC9COHdQ?=
- =?utf-8?B?RkVDN2NnSEFPOEdvOVIxWklkZm90NW1QQlBxMXd0YTFXNkpzUStaODVTZXgw?=
- =?utf-8?B?TWFkR3NUTUoxRGgyWmJER2hOa3BQaTRjUG5hZ2JMQnVJVVVnN2o4T2Y5TTV5?=
- =?utf-8?B?QVJ6MHE3LzFLZDZ4UFBFZm5NNEIxaXFSdCsxQlpjOE1ZbFpwQ2FhLzdJVm9a?=
- =?utf-8?B?SEx0ODJ0dDlGVEhHTm1wM1grUHFCM3pZdzFhd1hlMi9IOFlYYmR5aFlnK0xZ?=
- =?utf-8?B?UUpLUzJiT0pmSjdmMXRxcG1YTDZpYUxheHRjdVBvL0lJT2hJUUFYWUZVdHha?=
- =?utf-8?B?VlJhNEtveW90V3BmQ1RjUndKc1pFRXIxN2RGa08rUkM0dWtzQVZjajdRUFli?=
- =?utf-8?B?MWg3YXNGcTdOdENVR2VLeHFJazR1ckhnNm5wNnlhYmFOOGs1VHVGNW9EM213?=
- =?utf-8?B?Tng4LzhJb2dXVzhra3RHYUJUaVUwNUdZYTV6Q3l5VFQ4azRsQjdqeVJQZWd0?=
- =?utf-8?Q?xZiA7Mm5t7xiDLHNmbVuB1gGTHS?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?MmZlTSsvRzZlR0M0RDRGNnF3OXh5MWtLZGJPU0pJb2o3NXd6Vm9hOXA5L0Z3?=
- =?utf-8?B?L0tXVjB5eTZRaE4xZmtwWVMwQm85OGJ0RUgxTEl0aXE2Um5OeFYwVmc1WTdF?=
- =?utf-8?B?VVlEbUl0SFBwYU5YWkg4cW94SnZYNUhOK3JWOWFrb0xvblVDQ0poaENkWmJi?=
- =?utf-8?B?NXBpVmNhUzQrRHF4YXFFbTN3WUZrNXRXNXJIMC9tdmpIazIyV04rQlFtWGxy?=
- =?utf-8?B?RHpjeVIwUXY5bnN5bHQ2bnlaZlk2R2c3UTB1ZnlEcGViVElEb0dqQWEyZ3pp?=
- =?utf-8?B?YkJXSHZnb1N4ajBhWXplRUV5ejREU0hXSkpTWU9WaEtkZjgwSzQraHMxWSto?=
- =?utf-8?B?SHBaVEx4Wnhjc2ptc2docWQ3d1J5cXRtWU9xVlVUMmh2N2EwaWVidnZZNjkv?=
- =?utf-8?B?QkRvR3ArVGt3Vyt4Y3BjQUViNy9uTWxaaTlwOFUzS1JVV3VVRWVMeWcxWUFO?=
- =?utf-8?B?MFJKaHBxYUg1T24ranBZWUFobjdsdnpPWHA2dG5BSmlIdzRmZXA5aER5SGdt?=
- =?utf-8?B?Q0VjNm4xR29FTjBzNU91MGNOVVh4alhQY2xKWnUycmtxNW5rS3JSNmtsTkdC?=
- =?utf-8?B?Y2NPTHhoeUZVZWhUQVBYNk55RzZKbjlnYzVsYjBmakxkOHBuMjNEcmJoY2cw?=
- =?utf-8?B?M1hIZDFjdkNQMHlmeHhpUWZUcVpYZHVpUEpiRWJRYjEzS0g1elcvcVV2NEFk?=
- =?utf-8?B?dmdBZUJ1QzI5cUpyM3pUT1FhcG1sYUpGYVFPa1ViOXRPeEk4UFNHTWFxR0g1?=
- =?utf-8?B?ay9sdkxUZHRrVlFCejlVWXV4dXNTalMyTVY5NzZwQWN5K3RUdkxnMmo5UVVh?=
- =?utf-8?B?MjVmUkkyblNMMVh3ZWhvWTU1RW9FYkFuVDkrNFh6MmJMaHRRWlNHZE4yYXJY?=
- =?utf-8?B?THBPcnRGL2MzVHlyaVg4dnVtaVIycGx6eFpGTFI1ZGN6eDZQeExveFk3TFZ1?=
- =?utf-8?B?RTM4eHArR1NLNnNPMlU1MGlsSVdGcW0wSzVJcHVLMWhGOEhvNW5FWmdpV2cz?=
- =?utf-8?B?WGFybHJpUllSRmIrck5OVEVZWklqOWs0RWFhNE1NWTJ0WGVhdTFrdTJEU2tr?=
- =?utf-8?B?ZXpYY1pVdzNmMWkzY2dka0s5UTNzd2hCNmNPMXJSdWtESGU3YkFMbjZnMW9h?=
- =?utf-8?B?N2kxUEYwalRyQ0paVjc1TFVSWGtybWVDZ1Ribm94TGUyUGlma3U4NElFVjFY?=
- =?utf-8?B?cHJsVUZGcnptcGNnVFpDYytxeDkxUUZvVzJwTE9EaGJONjk2SjBDbWZsMUFV?=
- =?utf-8?B?L1ViVC9aY3FrRWcyUG5KOUpsRWpxd2N1bm1MK2gyeTQrd21JcDNHN0w3QVhG?=
- =?utf-8?B?eDhVbUZJWStDVTZDRzhvTnQ1eWZYYnBrbERRZ3FsNGlrV2p0bjJXTlU1TDVk?=
- =?utf-8?B?a2l0T2Uzd0t6bXpmSzVtOTlCSnpUMjViVlh1RHIwa3N3dnd2VEdVcjU1aGZY?=
- =?utf-8?B?M0U0YXhadWpSbGp5RmJBbHZBb24rOFIxZUZmWW1Bd1o3bHpxTytEYi9ad0M5?=
- =?utf-8?B?UDEvdGJYY1dNcjM1dFI1Q010Q1NwaTdzTVJRL2FWdW04czhQL09rcElLTzBv?=
- =?utf-8?B?RlRZSlludmlybzhLKzd5RERObkt1TEpyZHlVd0pOck1MR01mRmozTWd5QmVW?=
- =?utf-8?B?ZEozU2w1ejAzTXpISDNOOTFxd0IwY1kzdHhQMkVxMktReDlqNnpnbmhSeFhl?=
- =?utf-8?B?MWljbVZWbEIyYTN0ZXF6VUJBUktTaE5YZjFhMk16MC83U3dkV2hPUUNIcFpo?=
- =?utf-8?B?OHVyUU10and6U1BYV09FMFBtTXdtMmgzMHY0alpwYXFCekZqaW4xQWVtSGFY?=
- =?utf-8?B?amkrRVJaRDB1YWpIck9UYmZSbHBHVGpMcW5ZWWQxOHNoVi9RODM4R1I3TXpo?=
- =?utf-8?Q?82nuaQGrBaaEF?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <CAA70096EAD5834DBDD3BDC7B107F782@EURP194.PROD.OUTLOOK.COM>
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PrSbaZtB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 534821F000DA;
+	Wed, 30 Dec 2026 20:27:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798662444;
+	bh=elTjBQqgy+edjv8Gyrm2yI22uRRYfa3EUlPnUV90dLM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=PrSbaZtB2jjZfHwduv0fcPsHYPW1OIX2uzaLR0hpn6Bzu+TRhQ0Z/C+CKuZE51ESe
+	 VMgNqYoDJQ1PwI7WKPcBSPpK9SLHPqUTB7wWD2oM0XiorSo/QxWS+BoVad3fl132OJ
+	 dl/pQd/RsFfVsW5gOZovgPnCZV1d9IYxQCpqNI291iOs33SnHmUWY1GZkMk8zZQ4Dw
+	 Xdr+gyB4vi6MhtjE0shzi8GHkWlt/I4VQawgsuTq4GWM1lflhM8akZRENgNEHyN8z4
+	 wN04ntvTPi10TSU6bibgM3FJRMNSSnrmRY7rdSinBOrBMfZ62S3osA/ZZZhPs+sr46
+	 Tg1oLSm2vZs6Q==
+Message-ID: <9662104e-5147-43ac-8b64-e9a6b3ae6144@kernel.org>
+Date: Wed, 30 Dec 2026 21:27:17 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -174,39 +51,199 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 04c981f3-8769-480b-7bf4-08df66b35045
-X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Dec 2026 20:27:24.1438
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0P194MB2311
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/3] fs/proc/task_mmu: avoid subpage loop for uniform PMD
+ THPs
+To: =?UTF-8?Q?Colin_Sch=C3=A4fer?= <colinwsnm@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R . Howlett"
+ <liam@infradead.org>, Suren Baghdasaryan <surenb@google.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Pedro Falcato <pfalcato@suse.de>,
+ linux-mm@kvack.org, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261222231710.319374-1-colinwsnm@gmail.com>
+ <20261222231710.319374-4-colinwsnm@gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261222231710.319374-4-colinwsnm@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-SGkgSmFrdWIsDQoNCk9uIFdlZCwgMzAgRGVjIDIwMjYgMDc6MTg6MzUgLTA4MDAsIEpha3ViIEtp
-Y2luc2tpIHdyb3RlOg0KPiBGV0lXIEkgaGF2ZSB0aGlzIHF1ZXVlZCB3YWl0aW5nIGZvciBhIGNv
-d29ya2VyIHRvIHRlc3Q6DQoNCkkgdHJpZWQgaXQgb24gYTc5NTQzYzEwYjIwIChhcm02NCBndWVz
-dCkuIEl0IGRvZXMgbm90IGNoYW5nZSB0aGUgNjRLIE1TUw0Kc3RhbGwuIE1lZGlhbiBHYml0L3Mg
-YW5kIGZpbmFsIHNrX3JjdmJ1ZiwgMTIgcnVucyBvdmVyIHRocmVlIGJvb3RzOg0KDQogIGRldmlj
-ZSwgcmVhZCBzaXplICAgICBtYWlubGluZSAgICAgIHlvdXJzICAgICAgICAgSmlheXVhbidzICAg
-ICBib3RoDQogIGxvLCA0SyAgICAgICAgICAgICAgIDc2LjEgIDEyOEsgICAgNzQuOCAgMTI4SyAg
-IDExNS41IDEzMTdLICAgMTIzLjYgMTMwMksNCiAgdmV0aCBtdHUgNjU1MzUsIDRLICAgNzYuMiAg
-MTI4SyAgICA3NS4yICAxMjhLICAgMTE3LjcgMTMwMksgICAxMjAuNCAxMzAySw0KDQpJIHNhdyBu
-byBjbGVhciBjaGFuZ2UgYXQgTVRVIDE1MDAuDQoNCkkgYWxzbyB0cmllZCBzb21ldGhpbmcgY2xv
-c2UgdG8geW91ciBjYXNlOiB2ZXRoLCBNVFUgMTUwMCBzZW5kZXIsIDkwMDANCnJlY2VpdmVyLCBY
-RFBfUEFTUywgMjAgbXMgUlRULCB0Y3Bfcm1lbVsyXSA9IDYgTUIuIEZsb3dzIHdpdGggc2tfcmN2
-YnVmDQpzdGlsbCBhdCAxMjhLIGFmdGVyIDY0IFJUVHMsIHdpdGggYSByZWFkZXIgdGhhdCBwb2xs
-cyBldmVyeSAyMDAgdXM6DQoNCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBtYWlu
-bGluZSAgIHlvdXJzDQogIGFzIGlzICAgICAgICAgICAgICAgICAgICAgICAgICAgIDIzLzYwICAg
-ICAyMy82MA0KICB3aXRob3V0ICJjb3BpZWQgLT0gaW5xIiAgICAgICAgICAxMi8zMCAgICAgIDAv
-MzANCg0KU28geW91ciBwYXRjaCBmaXhlcyB0aGUgdGhyZXNob2xkLCBidXQgd2l0aCB0aGlzIHJl
-YWRlciB0aGUganVzdC1hcnJpdmVkDQpkYXRhIHlvdSBtZW50aW9uIGlzIGVub3VnaCB0byBrZWVw
-IHRoZSBmbG93IHN0dWNrLiBSZW1vdmluZyB0aGUNCnN1YnRyYWN0aW9uIHdhcyBvbmx5IGEgd2F5
-IHRvIHNlcGFyYXRlIHRoZSB0d28sIG5vdCBhIHByb3Bvc2FsLiBXaXRoIGENCmJsb2NraW5nIHJl
-YWRlciB0aGUgc3RhbGwgd2FzIHRvbyByYXJlIHRvIGNvbXBhcmUgKDEvMzAgYW5kIDAvMzApLg0K
-DQpJIGRpZCBub3QgdGVzdCBhIHJlYWwgTklDIG9yIGEgMTYwIG1zIFJUVC4NCg0KQW4gQUkgYXNz
-aXN0YW50IChDbGF1ZGUpIGhlbHBlZCB3aXRoIHRoZSB0ZXN0aW5nLCB0aGUgYW5hbHlzaXMgYW5k
-IHRoaXMNCm1haWwuDQoNClRoYW5rcywNCkphbWVzDQo=
+On 12/23/26 00:17, Colin Schäfer wrote:
+> In smaps_account_pmd(), when a PMD THP has folio_ref_count(folio) > 1
+> (e.g. shared across processes after fork or via shmem), the accounting
+> path loops over all nr sub-pages (512 on 4K x86_64, up to 8192 on 64K
+> ARM64):
+> 
+> - Under CONFIG_NO_PAGE_MAPCOUNT, mapcount and exclusive are already
+>   computed once outside the loop, yet the loop still executes nr
+>   identical iterations calling smaps_page_accumulate() for each
+>   PAGE_SIZE chunk.
+> - Under CONFIG_PAGE_MAPCOUNT, when the large folio has no sub-page PTE
+>   mappings anywhere (folio_large_mapcount(folio) <=
+>   folio_entire_mapcount(folio)), every sub-page has the exact same
+>   mapcount equal to folio_entire_mapcount(folio), yet the loop still
+>   reads page->_mapcount across nr struct page entries.
+> 
+> Introduce smaps_account_uniform() to compute the per-base-page PSS once
+> (preserving exact integer-division rounding without 64-bit division) and
+> accumulate the full nr * PAGE_SIZE range in a single
+> smaps_page_accumulate() call. Use it for CONFIG_NO_PAGE_MAPCOUNT and for
+> uniformly mapped large folios under CONFIG_PAGE_MAPCOUNT, mirroring
+> folio_average_page_mapcount()'s unlocked <= comparison so transient
+> unlocked mapcount races remain safe. Partially PTE-mapped folios
+> (large > entire) still fall back to the exact per-subpage loop.
+> 
+> Also widen smaps_page_accumulate()'s pss parameter to u64 and cast
+> (u64)size << PSS_SHIFT on the refcount == 1 / !present fast path, fixing
+> a pre-existing 32-bit unsigned long overflow for >= 2 MiB THPs
+> (2 MiB << 12 == 2^33) while accommodating (u64)pss * nr safely
+> (fs/proc/task_mmu.o .text: 28195 -> 28371 bytes, +176 bytes).
+> 
+> Benchmarking /proc/<pid>/smaps_rollup on a 256 MiB anonymous PMD-THP
+> mapping shared across 2 processes (128 PMD THPs, CONFIG_XEN_PV=y,
+> GCC 16.2.1) in QEMU/KVM (-cpu host, 2 vCPUs, AMD Ryzen 5 7600, median of
+> 40 runs, on top of the preceding patch):
+> 
+>   workload             before      after    delta   (mitigations=off)
+>   pmd_thp_sh2_256M    0.123 ms   0.017 ms  -86.2%   0.110 -> 0.008 ms
+> 
+> Google Antigravity (Gemini) assisted with profiling analysis, code
+> drafting, changelog writing, and the QEMU/KVM test harness.
+> 
+> Signed-off-by: Colin Schäfer <colinwsnm@gmail.com>
+> ---
+>  fs/proc/task_mmu.c | 74 ++++++++++++++++++++++++++++++++--------------
+>  1 file changed, 51 insertions(+), 23 deletions(-)
+> 
+> diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
+> index 1c58b6864228..d25ddbc6f902 100644
+> --- a/fs/proc/task_mmu.c
+> +++ b/fs/proc/task_mmu.c
+> @@ -836,7 +836,7 @@ struct mem_size_stats {
+>  
+>  static inline void
+>  smaps_page_accumulate(struct mem_size_stats *mss, struct folio *folio,
+> -		      unsigned long size, unsigned long pss, bool dirty,
+> +		      unsigned long size, u64 pss, bool dirty,
+>  		      bool locked, bool private)
+>  {
+>  	mss->pss += pss;
+> @@ -1011,45 +1011,73 @@ static void smaps_pte_entry(pte_t *pte, unsigned long addr,
+>  }
+>  
+>  #ifdef CONFIG_TRANSPARENT_HUGEPAGE
+> +static inline void smaps_account_uniform(struct mem_size_stats *mss,
+> +					 struct folio *folio, unsigned long nr,
+> +					 int mapcount, bool dirty, bool locked,
+> +					 bool exclusive)
+> +{
+> +	unsigned long pss = PAGE_SIZE << PSS_SHIFT;
+> +
+> +	if (mapcount >= 2)
+> +		pss /= mapcount;
+> +	smaps_page_accumulate(mss, folio, nr * PAGE_SIZE, (u64)pss * nr,
+> +			      dirty, locked, exclusive);
+> +}
+> +
+>  static void smaps_account_pmd(struct mem_size_stats *mss, struct page *page,
+>  			      bool young, bool dirty, bool locked, bool present)
+>  {
+>  	struct folio *folio = page_folio(page);
+> -	int i, nr = compound_nr(page);
+> +	unsigned long i, nr = compound_nr(page);
+>  	unsigned long size = nr * PAGE_SIZE;
+> -	bool exclusive;
+> -	int mapcount;
+>  
+>  	smaps_account_common(mss, folio, size, young, dirty);
+>  
+>  	if (folio_ref_count(folio) == 1 || !present) {
+> -		smaps_page_accumulate(mss, folio, size, size << PSS_SHIFT,
+> +		smaps_page_accumulate(mss, folio, size, (u64)size << PSS_SHIFT,
+>  				      dirty, locked, present);
+>  		return;
+>  	}
+>  
+>  	if (IS_ENABLED(CONFIG_NO_PAGE_MAPCOUNT)) {
+> -		mapcount = folio_average_page_mapcount(folio);
+> -		exclusive = !folio_maybe_mapped_shared(folio);
+> -	}
+> +		smaps_account_uniform(mss, folio, nr,
+> +				      folio_average_page_mapcount(folio),
+> +				      dirty, locked,
+> +				      !folio_maybe_mapped_shared(folio));
+> +	} else {
+> +		/*
+> +		 * If a large folio has no sub-page PTE mappings anywhere
+> +		 * (large <= entire), every sub-page has the same mapcount
+> +		 * equal to folio_entire_mapcount(). Account the whole folio in
+> +		 * O(1) without walking every tail struct page.
+> +		 *
+> +		 * Because mapcounts are read without holding the folio lock,
+> +		 * use <= (mirroring folio_average_page_mapcount()) to handle
+> +		 * transient unlocked races safely.
+> +		 */
+> +		if (nr > 1 && folio_test_large(folio)) {
+> +			int large = folio_large_mapcount(folio);
+> +			int entire = folio_entire_mapcount(folio);
+> +
+> +			if (large <= entire) {
+> +				smaps_account_uniform(mss, folio, nr, entire,
+> +						      dirty, locked,
+> +						      entire < 2);
+> +				return;
+> +			}
+> +		}
+
+Just stumbled over this, there is way too much going on here just to tweak some
+performance numbers. NAK from my side to the patch as is.
+
+-- 
+Cheers,
+
+David
