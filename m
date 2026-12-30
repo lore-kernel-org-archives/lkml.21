@@ -1,111 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798608850;
-	b=d9GL3n0mQHo2H4CgMsXeP8otePiIJShUrJsfO3FIVT+vWuaIdpksKcYvpevfu+P0zPut
-	 aRk+MJ3nP4O4uJV6dnwzy7R4rX49xq1yds2/9kAuZpymnmlqTe7GwAe4h5Y3lJnKCHzQU
-	 cS2zlDYigG2gqjGdOPjhOA/WoBvDN6bJW6Hd/7TSzs7kCV3//AI0gBtqbk2xgJ05YfBAd
-	 fOzz8ZPfdVeldMkOuouXKhbOEIkMcS2s8+1eSunQV38knLKYskvN50Gv1txl2HrDjobFi
-	 w8rL5qbsVPCHLTzDCJcEbSXX6gXAQ8uMwzdOCZggj4LUuD3dsU89uQ/TZ5DiPVeQTTA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798608850;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=MNQbE7CkzfD4RoUcIccTpRB+sZU8cE1oYNFASBtyRXU=;
-	b=WU840TyJdxdC7BG/j72oQ+i3PEkcMNH1caCChIYoUcRzS/p08Ye9s4SU+hntXLEf+feU
-	 dxag0ui4w0UZZV3lm2rsEX8kB5+1eQhUgfbIL/n8ykSIkkUCfueR0S+P4kBuUysquGEQU
-	 aqrMlVAi5dI/AaoW+KSF7eVKwe4+xHhQt2qYOUQPj8wIGHoDpp8EA++13kqdHgc70xlC3
-	 Tyjb+nCFOPXugdV88XiZVcGRtRIM0Goxp3+Z3RT/8C2f8GIAl10D2oKaahSvMHCUWQ+GJ
-	 Yl1cC4Lc17Y1rijAfJDeLfBHHz/aIGdQwsthw0SrBohYT8QAyQGN/yeDPAdD2d445+Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nxp.com;
-	spf=pass smtp.mailfrom=nxp.com;
-	dkim=pass header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=OfunhvwD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.45
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013045.outbound.protection.outlook.com [40.107.159.45])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798609106;
+	b=CBL6VhWPHzrmOG0xq1OM9ykLlvO62fy6QtkmLDBqj2pVP7ot61S23G1Qw8cn1bCNVg3J
+	 zXeEKTBZxXTsV3CtTlXgxoCox2C4mfzfkoFrbouJcjR3BTq/jYd9i5kloVU4EjVykBMrX
+	 SrZS2uI6D4PgcVRXbvMPrQtujrYj2P2ClaX/0HIDwh8dnBP+18DT1+PuOXW5unxDRNTDe
+	 /FNwjgT8rEmpM9pPQkvGup9JyDXDxWyiZ34DGg3F4DS/3b3BuGeHYIFgDqD1081RWlE1f
+	 gFvICCQe2EJbpR8diQuELRS3V7ZyRc0vxKb6HK85irzCCQHXNW4clGTOImib6DMKBaA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798609106;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fFMb8f1M/+dOrhjgITVZqWi0JRrx5kRG9llRsN5RoE8=;
+	b=wRnNe93MfBDsQ96KeEpgd+3Yy3AqE8bL9reTdLD2lQwdiVZBwFv7eiHjjbpTVIYO0XkB
+	 vR0XlMMFidl7xitGC078Y8dkhDTu0OsFttAysH2GWyw2GEoqtspiQ4UlB9FVwtj+WVttY
+	 hJAQLM63q2Xilnf96xr0VZmAzj17e7DWcGhrXigvcCtgj+pfO7MPEcgduQMlD6z0+39SP
+	 z8EF/Zp5Vm0D2IXrh2UiBwSj+bjVMQ5UA9H1ZDuIfmFrH44Nfx/twi3uOpxu1+OhBsGS8
+	 EKk/+BPxxyeIMLcMwrFPTqE5l99LxfyBXSv0g7iGNQJD/u2Gq2dnxWyKvjJBec1tamg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hbkxtLtV;
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FD3E606A335;
-	Wed, 30 Dec 2026 05:34:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FD3E606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5378606A682
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 05:38:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5378606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=OfunhvwD
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dGfxA90LXzF7ogxQ6uemsg2Z93jJtGxptnc+V5ID4pVne43ZmdGraPgiibANlOioT6GsCIFzvhnFZWC0Q670seXlQUmnOs3q3SxW5fJ68xgJc6j9lZKPbIJ/uilagO8nbn6rs1bnif2pTqjsscOO2n5cZRvg83H5Os+S+xwzBUlje84hxSqU2pA80H2ld5M+WL0wgxf+pr5oA8MHLM2LJy9W4X4iM/QWgFAWsZMqD7s+Dn2biN7HH5MauNQ9q/WFia0Bwdr3v100yLT1sfJRS075wu6If3OGeCr0CqJK+8Kegm+3YwhZU9kPaV5KSQ6SLoab88YWZX1jwEOlmZbpNw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MNQbE7CkzfD4RoUcIccTpRB+sZU8cE1oYNFASBtyRXU=;
- b=SMfwdUPISvMC3wi+1FMvnBYo8Ch+2iZftWNv0n4LHnDdi8B7DEhTdo0Xe7yZ++BrgvT48rB2Gqlpx/LPAhEyHOeDsdTEFdrPJ/2LFED7c/JVfY1pNWqwrJxXByiE0IDCpJc5v5pVw6Ec3KOq72GaV1+sfyj2LapT4aiQ78N1K0lykVB+/fcUGUVNG2MUYMv+muaNuvy+XBskFUXCLhwBNxYDX6uFBETK+TPxCO0ocPlX9vYkeZ/C6BrqDZrOHUELtx/b/+2Zc1Xja7v+EI/Hgt5T062IHSu5pmGhRVdsMtEAwkDCdRI/f+njWaNP1QcHxQobHsKFu8Zp5qw5da+kRg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
- header.d=nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MNQbE7CkzfD4RoUcIccTpRB+sZU8cE1oYNFASBtyRXU=;
- b=OfunhvwDkXUbEUGTs8xa02gjNUDNiOGIPNOzixd0Jnvcnf3f3dUqfPxlRmVNXKY6bO2lSdsPa2h1G1TZfNrfbdqXSDb2t0Xoe1/D3OEaVmR98P3VRP0AR4kSGvYLJ87qRpA7IZv7aTx/Kw5k/1iF6vkRcg431mpVsPkd5750VsiPfk90iKdjuQogSfk9W9mcvohqyxdrCJvr0e7VfzhioTNHrhPvzdvbJX02YzcSncBOp0CtHTBPoyNsClNB64r1X+LvRow/FzGqf31xo7xIgR8XO8lj6/gUuMMr9HVSeYkntcCpqLflb4GyXDTtBremlb+RQtVyVYsLCbC/6vDFFw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nxp.com;
-Received: from MI9PR04MB350878.eurprd04.prod.outlook.com (2603:10a6:290:c0::7)
- by AS8PR04MB9080.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 30 Dec
- 2026 05:34:06 +0000
-Received: from MI9PR04MB350878.eurprd04.prod.outlook.com
- ([fe80::8537:1cdd:6c49:6151]) by MI9PR04MB350878.eurprd04.prod.outlook.com
- ([fe80::8537:1cdd:6c49:6151%4]) with mapi id 15.21.0779.004; Wed, 30 Dec 2026
- 05:34:06 +0000
-From: Liu Ying <victor.liu@nxp.com>
-To: Philipp Zabel <p.zabel@pengutronix.de>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Shawn Guo <shawnguo@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Liu Ying <victor.liu@nxp.com>
-Cc: dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hbkxtLtV
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce447b0e92dso229622a12.2
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 21:38:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798609105; x=1799213905; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fFMb8f1M/+dOrhjgITVZqWi0JRrx5kRG9llRsN5RoE8=;
+        b=hbkxtLtVRdrTaL7O2AFVT7vPBD6xIlkh3pCRebSa+QXIYlmRGqSPXuRbeCvGIlKRB/
+         he5N5N9F33/KirbWQGhNJsUzQbxgsMLIxIEAVyjTTYfSf0MMDeWrMgJMjYEYhI5FIZPj
+         ykDc+Z8QXmXSWhZJFryTNV745adCPiCG39vo3QJdBgYuOTxxeoBQFpkG7ffQv3skO2Y8
+         oGQu+vhjdRNcoBOWnZTo4BMwrGY3qV08TCe9Zt7TF/CLuAdoE9pq8NJJynw8zJmx/ZFL
+         Dd2ydALWC6PA4yM9aF0qvps/po4CpIeJiwcpxBfAU5P1z+PdeYNdZnWmgBc8oykCw4Ed
+         mxZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798609105; x=1799213905;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fFMb8f1M/+dOrhjgITVZqWi0JRrx5kRG9llRsN5RoE8=;
+        b=e2BRE8un8q3Vt/4R0Tv7WkwFkRw3uEWO4ABe+BjAo98zciNzqpAcCalbvWPabm/Mz8
+         zkw5MjWTVyIakUByXNwXctiQEQzFsQco4tcafb8Ffi+x2y3M/wfkGq5T+0dFsjz4oUVR
+         Te/JA8lYT4eHcRueJ2h9lLiE0b1vcBD4aNM1K6oPRQCrIlLHOWwAwGPDEYHb197LIu8x
+         eIfgdGK5duF9+iFV0LT4vwxH///M/R+KBbaHRKjQybu255XqG1XPTuG/X1VBCezQ3mBl
+         1+wf26NHcdl96Aj8J6tT/ZsVVZ+D+Lm1brey/p4rUGoS5qd5cnjDby9YbHDM634fRRnM
+         rFBg==
+X-Forwarded-Encrypted: i=1; AL+hErE1poN0mI4grvsE6M/b2bWmgmLi9lop/3mCdCPAARD0AFTAtdnCQ4XBxu2rJRiQ1rU7Adl+VX1JgVqpnMI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHmYPUC14xV7Ow534IwdxcoGHA0wA8xzzCE4hcJV6eLNSyI3Ice
+	rSUthHovJnZWBV3tWEgBWxj6D6f9cxXOMyTnSLK8oiRpSdup4s4DMkCO
+X-Gm-Gg: AZFdTZc92xyr4VP5prLbRlM/ZH9n2QClNl7ZOlfUrChUVO1fzUOFmpGhaZRFRyiUtf6
+	5RKlp17ht4uT9B+fd7OVfp4eqjCZIMDxtTilGk7RRxaR1i0ihngOnOWiVNSFJs17GBhbgRi501M
+	oWSKk8dMGiL/pd4NvQuSiSJuSekgXm1XVCB0/HGoSHjhuMuO6Rgl6blNbT5Df9JoplfbElRIfUj
+	EecjwCsB5/aF9aWIwKBI1G+fj8WxiVxJzFWk96PZ2Xi23w19uYwFgY23Q2jOOcqxdIycGD2ahDo
+	16l9JmcZopQwteVvAcl8wKcKe2E9EfUvVB7cSC9Gi9VBlbsmMe3F/psQskoMY+uolG06ze6a3YH
+	q3cXdF6fWuTMqkGus9sYsd1tHRtdutEDiQ34WvAyyEfPfkGYPVXZX9jMcOnQI0HVGM/KB6xljAx
+	OSA96G2gRrFxfqWadhiMDgS4zWokdo3yEq8mQWeMtYZlEJgKyUtH5jlaBfWcQLHCY1yKbdAJ6o5
+	D0yPLfbGGyO2dncPt0CqGOv/Hvqc6U7brK+IDzHGNg/gT6y+nUNV9xGdF6V2GUhINx6wg8HVEiq
+	j3JOdqtNhlTOZuRnDWDZEYd9r6yZR/tXMGzRkp/+fzuCCbLPyfPCz9co7xgD9WAyACqg9gE=
+X-Received: by 2002:a05:6a00:f09:b0:8f2:23ec:3cc9 with SMTP id d2e1a72fcca58-8f274c0746cmr33914198b3a.1.1798609104939;
+        Tue, 29 Dec 2026 21:38:24 -0800 (PST)
+Received: from security.datascience.hku.hk ([175.159.181.20])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246264551sm23692561b3a.30.2026.12.29.21.38.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 21:38:24 -0800 (PST)
+From: Junzhe Yu <junzheyu1@gmail.com>
+To: Arnaldo Carvalho de Melo <acme@kernel.org>
+Cc: linux-perf-users@vger.kernel.org,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
 	linux-kernel@vger.kernel.org,
-	Marek Vasut <marek.vasut@mailbox.org>,
-	Alexander Stein <alexander.stein@ew.tq-group.com>,
-	Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>,
-	Frank Li <Frank.Li@nxp.com>
-Subject: Re: (subset) [PATCH v9 00/16] drm/imx: dc: Use prefetch engine
-Date: Wed, 30 Dec 2026 13:35:49 +0800
-Message-ID: <179860875084.2412315.5249078401628768474.b4-ty@b4>
+	linux-trace-kernel@vger.kernel.org
+Subject: [BUG] perf probe: heap overflow in the "$vars"/"$params" expansion when a scope holds more than MAX_PROBE_ARGS (128) variables
+Date: Wed, 30 Dec 2026 05:38:11 +0000
+Message-ID: <20261230053811.1289-1-junzheyu1@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261103-imx8-dc-prefetch-v9-0-3b985e7636e2@nxp.com>
-References: <20261103-imx8-dc-prefetch-v9-0-3b985e7636e2@nxp.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SG2PR01CA0195.apcprd01.prod.exchangelabs.com
- (2603:1096:4:189::17) To MI9PR04MB350878.eurprd04.prod.outlook.com
- (2603:10a6:290:c0::7)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,90 +102,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI9PR04MB350878:EE_|AS8PR04MB9080:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 53f25259-ea98-47f4-b01d-ddfb76bda7f7
-request-id: 630664f1-d00a-4f69-f668-08df66368528
-X-MS-Office365-Filtering-Correlation-Id: 630664f1-d00a-4f69-f668-08df66368528
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|19092799006|7416014|376014|261223233116899003|22082099003|18002099003|921020|10067099003|261021121427099003|261022105027099003|261026140227099003|261009223027099003|261028144727099003|261102123227099003|11063799006|5023799004|56012099006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	buxsIOQ/RinsCcwX/Dt9DEpj9b7HkGRwoobB7VdpG3a7QGbTY6sCHzsHFNsNilCqdpLq+PEBheJTMzDF9plo7Nuz93ZlJ4lECgQT4lrqDJ2C3dYQJsOnfnS27e8l95TyXVxAhEmgySv4iI2n3++Dze6lpmwF4PaH3JQZoDO1C4wyYPQVzI8kr03fQshNmX0ZHc4bDbTlWvm9W5MxD1WBuL+fVVMj7Ju3+tYQzckINxzmk2TjM2FG+3X8Yx3WbDKUrSvhC3ITL6nRJSvEmBv2RkLoqgQSDUPMx8hXfnTjxlPcaQuwYQz8B3sfAeHakOfrMlwB5GMM7EbjulnWR1Tx+HeiTTTinaLIwt8EWivxodDqMEJarP1nyRh0awb/LSVOIhBiLRlavnLCKE48wdXfLxyybxdzaNfBWqfyMy7IrBhZTsafjYkLrQsuW13fEHDe/24bAQQorb535VYEIP0Sv40RDPKz8KT8+OucAxG2oaKR88nMnmRLdlISEM0x1r3Tq3K8y43EWXoEwRpSV6Z5zPW+PrFK2bTauM0rQF+XWmjSeZQPp89ulV2XN7ffYVtec1hHWtC3bhkn41pTJWiJ099UP6+4KR6VBc6b4VyPkMetSbX4JfIpsiHSxhHmQ5tsOJ/cJj8IQBpi059d8FM4mRZour6UAEwoy+yam2PuQc3R5qQ38onw3AUM52k6FKP5xIU/7gH4NXNjNqGmYyWqCg==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(19092799006)(7416014)(376014)(261223233116899003)(22082099003)(18002099003)(921020)(10067099003)(261021121427099003)(261022105027099003)(261026140227099003)(261009223027099003)(261028144727099003)(261102123227099003)(11063799006)(5023799004)(56012099006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?dGgveTRxTVI5TzFqcDdaY29DT043RzNtRTdLamFSSmMxZDljVER3VFlPNEtQ?=
- =?utf-8?B?SVFTUTI4VWZQRTFvQVlXaCs4ZUUwd2V5K1l6ZVZrcGJzVE92elIyVDNtUnVs?=
- =?utf-8?B?NmZDQzVxd2hmL0lyazVaWjZIUEZvbzd3eVo2a2VZRzk2dEFxYThQejRTbSth?=
- =?utf-8?B?T21selZ0ZVZrTUozQjB2d2lCR0ZoeWUyVU9sVTZQL1cyNzBYRzRONEFUZExS?=
- =?utf-8?B?MDdjMXdLMHdmSGRTeEZnOW4xWEM2YThmV0h4bWh6VURCTGg4bm1LeDh0ZWpa?=
- =?utf-8?B?TFpjQTRLWmljbUVjcHU4aHpIUjBiaUVTRERZZDg1WDgxcHVuQXB4dy9TWHlj?=
- =?utf-8?B?U2FSSysvd2dJTFRKOEhrbFB5Mk5YeFZFbjZTeHg1YnJxTDBZQ2tyTVEwMFZq?=
- =?utf-8?B?TW40VUdDSFpCcUQ5bk1WeDYrS1RRbU1hTDhaTE9YYWFDNXh6R2pITGVxSndx?=
- =?utf-8?B?WFlvRFBRSXFSYXhoNFhiSnNOdU4vczhnVXllNTg4c3VMMnpEeURteS9YTm1h?=
- =?utf-8?B?M2lBZXZ3UnF0aEhhMkNVcmpIVjI4ZTFjWUtkTmtkTVlwOGtqZkFvZFNqRVY4?=
- =?utf-8?B?ZnVxMTVqK1Fzd2RONmg1czR5M2pqZHhrczBGbFFiZ3lCeHJrdzhZanluYTJM?=
- =?utf-8?B?Y2JMaFV6RXhWWEE4aHlzNU5PTFZYa3JNYWxpN2NEUmZFOFh6T2xTWTVLQ1NB?=
- =?utf-8?B?WmoyRTNLUFJNUHgvSnRWRkRHWS9Lam03OFJ0U1VneTYrdjRjbU1UaUtFUTJY?=
- =?utf-8?B?dU84VlpESmg3WmQxRmF3R2N2ODNKckw5MkN1TTV5UG45M2twMzZxSUVEZVFU?=
- =?utf-8?B?YlJKbkpwNWVwYSt2WXRTYTNhdFZpeEh0UVJPcC9ySTF6QktSeDdOK01TNXNS?=
- =?utf-8?B?bmozMDJ0Zm11Mkp0WUVScm9WY0ZESEUwZ1NUbXJvSFd2TzJMOS9oOUxTeXk5?=
- =?utf-8?B?UWlpYTlIQ0xRRmpuaEtwM2t6M3NkaUxNMERKdzNHSlNwQjczZ3I4RUNHVXIv?=
- =?utf-8?B?VWhrVUdkMm43aDAxZVB3Q3B6cUFFNGhTY0RCS2hhQWRRb0JvQ3VJV01hTVhs?=
- =?utf-8?B?KzJEZFRFYWJsb3pncm12VkY5TXZHaFM4ZmFvSGt2Q29jREk0c0NHd0huOXpK?=
- =?utf-8?B?M3VYSWFqcmgyQlJZamlWN1EzTzdKeG1iR2xiM3NzbS9aRFJQRWtSNjg0SjVB?=
- =?utf-8?B?eUR3VjQvMDRGcXhtcmVuZ05ENitHK0lvWXhzeUNnM0hxRVJLWmI3YjE0YkI5?=
- =?utf-8?B?QXhNUDN3dlJ1WFJ0WjdVQ0ZqVlc2WXFNUGVwY0c3M0U2Nis1cG5CWXJTNHc0?=
- =?utf-8?B?NzRXaVVCZDlsMTBZSmdnZDZFckZMTE5iNC8xSTBKcTBUT3FiR1BjWGtYZ1pi?=
- =?utf-8?B?cStuMUEwWnNZbVp2NzdGZWluQWxWSkI4NlY4Um1GdVlwbEorSHBqUmlZSHMy?=
- =?utf-8?B?WGdGZDdiZFRvUXJvRUdJcnNSVXVpNjVCNzdMSXhCTURlSDhrWHhWbVI1d1RQ?=
- =?utf-8?B?TmdCRDFjNkQ3bUpXYXQwR3h6akxoNzdjd1RDemw3N2VZakJiSEpLSHBTRGlB?=
- =?utf-8?B?R05icGNMTkU3eVczQTNvNEJrNjQ2OCtWNnBiRXMvMUxuYnFKTTRWZXBYeXdr?=
- =?utf-8?B?aTJXNHJSTWYzamhLdkdqdEJYbHFMTjJORlM4dTB6ZGNkc2R2RXRNNlhvWWJL?=
- =?utf-8?B?aVk1cGc0NGJ0NnZMeHpKeG41VEVKSHRqOG9XTG1zd202QmhtMjE4L1R4aWtO?=
- =?utf-8?B?bCtrdXljYmkycXBWeUErZ0ZHRkVvZXdSSU1VNmxxaTYyeWlXVk9kREdXQWFr?=
- =?utf-8?B?WHJjRjQ0di8wNm9yRkdRSXFLT3NnQjN1UTBPSFUzc20vSU54NHkvZUx6dDVI?=
- =?utf-8?B?WUs2QjN2M09tUEZOdzZ3bTlIbVc1V3p4OWM2UnlmeEJITnJobTdicmpTdVoz?=
- =?utf-8?B?LzAwZmt2V29GbXhsRFJPa3RJTWJxUG91cmJpVHN0bzhJQ1ZDcGNSV1pBbGFY?=
- =?utf-8?B?VHpQcjhkOTlzeUtDOTVyWmpsY1g0OFlLQW95dHM5elVXMVYzRzdKNkJzWE55?=
- =?utf-8?B?Qm9UMmZDSWU3YUZFT3hwdTdVYk9xODl3ankrYlBqL1N5MTRKWEsyNklhM3hM?=
- =?utf-8?B?QTZnUnVFQU9hN1V2eHFQTTZ4Mk85c1pOTk15SGhPcnNJYll1MnhrTGtlY1Qz?=
- =?utf-8?B?Mk8wYUJTdDBic1A3RjkxNGxGNkxuS0htbFNhbThrTUt0Z0FDb0RGa2ViOVk4?=
- =?utf-8?B?cmNXVFF2bHBjb1hmL1UrTWxLV01meWxiQVBsazlLV2htNWdoRTNGbkhFY1U5?=
- =?utf-8?B?cVJTWXRVWGlUY2NaZUFoTExpcU1aZEhjSUZvU3pMd2FDTkxPbTRvZz09?=
-X-OriginatorOrg: nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 630664f1-d00a-4f69-f668-08df66368528
-X-MS-Exchange-CrossTenant-AuthSource: MI9PR04MB350878.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 05:34:05.9064
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: JwN/F8xlLtN8mHtNZLxtiupqI5FXtNMc3IULj3Uqx145zzo+weW8tO8ItRda0XXNyQxlIAZCIN5Pw+LvsdQAzQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB9080
+Content-Transfer-Encoding: 8bit
 
-On Tue, 03 Nov 2026 14:21:56 +0800, Liu Ying wrote:
-> This patch series aims to use prefetch engine in imx8-dc KMS driver.
-> 
-> One prefetch engine consists of one DPR Channel(DPRC) and one or two
-> Display Prefetch Resolve Gaskets(PRGs).  It prefetches data from
-> DDR, resolves data in tile formats if needed and outputs the result
-> data to FetchUnit(s).  When one PRG is used, a prefetch engine supports
-> processing pixel formats with one planar, e.g., RGB formats.  When two
-> are used, pixel formats with two planars are supported, e.g., NV12.
-> 
-> [...]
+Hello,
 
-Applied to misc/kernel.git (drm-misc-fixes), thanks!
+perf probe overflows a heap buffer while expanding the "$vars" and
+"$params" meta arguments: copy_variables_cb() appends one perf_probe_arg
+per locatable variable of the probed DWARF scope into the fixed array
+that add_probe_trace_event() allocated with
+calloc(MAX_PROBE_ARGS /* 128 */, sizeof(struct perf_probe_arg)),
+without ever comparing vf->nargs against vf->max_args
+(struct local_vars_finder carries max_args = MAX_PROBE_ARGS since
+7969ec7728ba, but nothing reads it). expand_probe_args() likewise
+copies normal arguments into args[n++] without a bound check, while n
+accumulates across all earlier $vars/$params expansions. Any probed
+scope with more than 128 locatable variables -- or a definition with
+enough repeated $params arguments, each re-expanding the same formal
+parameters -- writes past the end of the 5120-byte allocation. The
+command-line arity check in parse_perf_probe_command()
+(probe-event.c, "argc - 1 > MAX_PROBE_ARGS") does not bound the
+expansion.
 
-[03/16] drm/imx: dc-plane: Disable plane when it is invisible
-        commit: dcdf2b4908be4273457fc5f9ea67e69c239dfabd
+With a perf built with libdw (the analysis path is stubbed out
+otherwise), target any binary with debuginfo:
 
--- 
-Regards,
-Liu Ying
+  # target: bigfunc() declares 300 locals at -O0 -g
+  gcc -O0 -g -o poc poc.c
+  perf probe -x ./poc -D 'bigfunc $vars'
 
+On an ASan build of tools/perf from c44104f3642d (v7.4-rc3-803) this
+reports:
+
+  WRITE of size 8 at 0x522000002d08 thread T0
+      #0 0x630e62179fad in copy_variables_cb util/probe-finder.c:1215
+      #1 0x630e62192a25 in die_find_child util/dwarf-aux.c:596
+      #2 0x630e6217abe4 in expand_probe_args util/probe-finder.c:1266
+      #3 0x630e6217abe4 in add_probe_trace_event util/probe-finder.c:1340
+  
+    allocated by thread T0 here
+      #0 0x7b7231ba6340 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+      #1 0x630e6217a914 in add_probe_trace_event util/probe-finder.c:1334
+  
+    0x522000002d08 is located 8 bytes after 5120-byte region [0x522000001900,0x522000002d00)
+
+
+"-D" only analyses the definition and prints it, so no probe is ever
+registered and no tracing filesystem is involved. Repeated "$params"
+trip the same write (same first frame,
+`perf probe -x ./poc -D "pfunc $params $params ..."`, 128 times, on a
+three-parameter function: 384 entries for the 128-entry array).
+
+
+
+Patch below (against tools/perf); it bounds both write sites:
+
+The second check is not redundant: a scope with exactly 128 locatable
+variables fills the array without tripping the callback check, and a
+normal argument after "$vars" would still write args[128].
+
+With the patch, the same commands fail cleanly with
+"Too many variables (> 128) in this scope." and
+"Error: Failed to add events." (-E2BIG) instead of corrupting the heap.
+
+
+Tested on c44104f3642d; master ec4bfec84a86 (checked 2026-12-30) has the
+identical probe-finder.c. I can send the target generator and the ASan
+log if you want them.
+
+Thanks,
+Junzhe Yu
+junzheyu1@gmail.com
+
+Fixes: 7969ec7728ba ("perf probe: Support "$vars" meta argument syntax for local variables")
+---
+ tools/perf/util/probe-finder.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+diff --git a/tools/perf/util/probe-finder.c b/tools/perf/util/probe-finder.c
+index f3f9a15..dbd26e6 100644
+--- a/tools/perf/util/probe-finder.c
++++ b/tools/perf/util/probe-finder.c
+@@ -1209,6 +1209,12 @@ static int copy_variables_cb(Dwarf_Die *die_mem, void *data)
+ 	tag = dwarf_tag(die_mem);
+ 	if (tag == DW_TAG_formal_parameter ||
+ 	    (tag == DW_TAG_variable && vf->vars)) {
++		if (vf->nargs >= vf->max_args) {
++			pr_warning("Too many variables (> %d) in this scope."
++				   "\n", vf->max_args);
++			vf->ret = -E2BIG;
++			return DIE_FIND_CB_END;
++		}
+ 		if (convert_variable_location(die_mem, vf->pf->addr,
+ 					      vf->pf->fb_ops, &pf->sp_die,
+ 					      pf, /*tvar=*/NULL) == 0) {
+@@ -1256,6 +1262,11 @@ static int expand_probe_args(Dwarf_Die *sc_die, struct probe_finder *pf,
+ 			vf.vars = true;
+ 		else if (strcmp(pf->pev->args[i].var, PROBE_ARG_PARAMS) != 0) {
+ 			/* Copy normal argument */
++			if (n >= MAX_PROBE_ARGS) {
++				pr_warning("Too many probe arguments"
++					   " (> %d).\n", MAX_PROBE_ARGS);
++				return -E2BIG;
++			}
+ 			args[n] = pf->pev->args[i];
+ 			n++;
+ 			continue;
