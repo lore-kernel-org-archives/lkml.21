@@ -1,57 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798639778;
-	b=X2jJ0Bj3zHwdlT7YxpmmA5eg4zUurCl9W+l6QdUr1didWk3pb4sdhKjSrOLToQLaUHRG
-	 Xtu8wfFGhUx2xINWryB84y7EHRAbhvl5rf4a6vlwhcPQpQUGAUQwbDWBasKdWSd6cu0hJ
-	 4CaAe+ncsq+DkvZKaHwJJmRFv/MVTnP8KPOq++l7RZCFOq+07k+qYzJb4g5384bNaxDL/
-	 qPmp7cut2Ss9tEeV7S2k/8bMDVGG63zGCX8SI39+l+1G+8EgxKxpofXjt+e8/zuU9SK4u
-	 rwq6CLlpez5t+aZTuc719kdrb8fqz4X3NWA8U4S/EkrKlRWz4v2jhCkVk+YGIHyRbkw==
+	t=1798640100;
+	b=R6dP3w4B88JFi0LvplADvFgIbpjLerTmRb+Nk3kfNhIjrMJF1Wb8eqXU8SJADrjepoXj
+	 /W2r8t1zOdWs6Ay/CflGobjYW1WYpn/9biad3CA7GPhi5n8HHbynvtbeLPrGd/lLIcQ2b
+	 JDnwJwxQ4L0l3zrpqLlcqsEjd/a7d1aDJAFWEAj5uCWv0JMx0GZd+rWAcG3H5AZJky1jw
+	 CsP1ugnkOOWH6cD/wLNSm3uxqNNq878/FMm4a3+jaVKzwy/uDQ6rmd6MU4LOgP280qoq7
+	 vZwb2KAv2J4p4bnDFDTpBXlJdbboS2BZImtefj4ZrpXJFLHeuBVL77w4AJF3b7Dzblw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798639778;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798640100;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=WDMsaFAnk3JC3Q3kjlH/SqC5RzcEXA/BsTUev8DtIDA=;
-	b=m5ixKDOiPjahguWGhodWB2icV0xXlXa5UrkNIFnyFgLIs2P7ldLKIvojki6EBeFVisU1
-	 Lw9rY9NEXbSE3wW86p2c5jQOQ3WKChqvFSs0sEnQOwPWleqZpg7orJFTD4g96AFc/gqtj
-	 gr9iWvl+9gdhHTmeaL0GAPgWEWzmIJfiIBDMHYeYiaH8GjjOl2OenGNWMoUoPpM3WhbaJ
-	 fRC+0AkwwouoR52hQuhXMb6lGSa/h6BqxWhZXq8cB1o/GAb7Rw4QTa/kzDKerGvz4VwUv
-	 UoAeFqaN3t65RzTqN6FARESsEU7Q6OdRuUQenEowaj+tTQm92Oy14Il/rhgDF8+pR8A==
+	bh=RJGZmiT1qVU7eNuwqK20+yL0tKHqXI1AePh0MDyuGTk=;
+	b=F362eL7X/V3bFcj2m6PrK9wPEjUrZwOkSpCiVqy1iYhCh50INWEGF/5XhfZO4QoFysvu
+	 Qg4dleU/PYgGskhVvn30LkYHTkETVH6ja2/feNqVmZ0L9bAdyEFBenoQQKOWMINGUr05L
+	 LiJ5XgIj3eyu0Fl988Z0PVv+OP9XbXL2FLv452Y0OLbJWsc0f9YwIE9CnIDYekq56C0AB
+	 TJipftFL+8req4Xl6FWWqdREktjaFyPNBtzwjy43VkubeeYsmFCD+PrV7MhXVh2kwijCr
+	 bnCp9utvrhwVOjhrpyo54rgWw5KpL8bbTudd9su9oDmVC1FbOiE0AS1SbY4xKtgkGPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=ZIzZ0pyj;
-	arc=none smtp.remote-ip=79.135.106.103
-Received: from mail-106103.protonmail.ch (mail-106103.protonmail.ch [79.135.106.103])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JtgLiXTq;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 042B4606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 14:09:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 042B4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D06606A335
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 14:14:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9D06606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=ZIzZ0pyj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1798639775; x=1798898975;
-	bh=WDMsaFAnk3JC3Q3kjlH/SqC5RzcEXA/BsTUev8DtIDA=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=ZIzZ0pyj1T+ewxlhHzxtGrSCJ6KU8Ca0rozUYUFm7oEnpNuUSnh2Agi8I2EgFgX9x
-	 iYP4KqxXsVyMGS2a+uBr6Epv9UU6Lbl97j94V82hFATKK1PfyS1vSU97Ko1RRtQDEh
-	 HY1cNrcHpCyiS2F+5DpkcOoVCFuEjGGSyZIhRL4JNf7SjBUQiNxMmGMbTAe/zx5qyW
-	 tCkuxq3PWKtCLIIOGoWUsOQeimd5K39smIWqD8Ewjta2OL96MzuEOMqC1W66tzQ/X5
-	 pMQd3k+t6OYWjQYeBC/+KIAk0OkSo8j3F7tNmnOYZIYvjvLJCk9HfxtzzuKIlALSn8
-	 SQNbXFgkc4ITQ==
-Date: Wed, 30 Dec 2026 14:09:28 +0000
-To: "seanjc@google.com" <seanjc@google.com>, "pbonzini@redhat.com" <pbonzini@redhat.com>
-From: Yuma Kurogome <yuma.kurogome@proton.me>
-Cc: "kvm@vger.kernel.org" <kvm@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [PATCH] KVM: x86/mmu: Read parent SPTE under tdp_mmu_pages_lock in NX recovery
-Message-ID: <5D4knzm_P1TDAci8fMV8iNl67s_e7GHODF7zUfcpZCrqE_8lFKVNeMbir8Dky_444i8sNJJrSxnO-OkMxdA69b1sjz6dmkX15Z6DuJB0hw4=@proton.me>
-Feedback-ID: 204489101:user:proton
-X-Pm-Message-ID: 8b597fe7529d64424ca519791217adccc83b1c07
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JtgLiXTq
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso10956765c88.0
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:14:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798640099; x=1799244899; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RJGZmiT1qVU7eNuwqK20+yL0tKHqXI1AePh0MDyuGTk=;
+        b=JtgLiXTqi7zo+/7MwRVfijTH8fQ2nHWj9O575ScI8IClFmMu5v8TQfG1W403q3y/FN
+         U1eMB+5ZLPNqiEk5/9h+S4GVafI2JgEouWC26GxsEztNcX141A90LJfPz2bM2jzuU9oN
+         IJIEwWmZSRrMY4d6CDL7W+3aBjgwSGA/z+T33+d7E/EQjPo/4nHjt6ObLLjZTa9PtWk4
+         ltG/xZslmkea1em8ZMu+hSXPwArCF2QZwCX8VIMJrWL6kVJ/A3tIU0xivhS7+MhQvaRr
+         5gzIA7VPoZSeI4nFuvNHyW3/6jcvMlffazqYWAx1oK0Y5fzPScsRP7w8TmBfQICrT4rq
+         TINw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798640099; x=1799244899;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RJGZmiT1qVU7eNuwqK20+yL0tKHqXI1AePh0MDyuGTk=;
+        b=k76PJAnmJYkw2Onk+d2XwCdNTM/BjN8/qz++NGehsp5tW7i/L3oHtVeLD0seuPyny+
+         LreOuSdVt3kgPYVEmQWG975VqCMIdj4ueSNLA6gXk5hegHqU4jOhUqYXwaWr4Z3UGoWa
+         iZzi5w2VvcKv039h8KhkfUvWlocwh+qbbLM2wUCJkh19lXizv7yiU37A0rEe033mV5XO
+         ubIxTXyRaPfuoNlfikGRa/gL3bCoVfZjePHG0vfQFAWX/duVTVUysnIqf7Pb9gHAvYHZ
+         UTEh07oWcUyaCHqETk+LC71gGQgDmQeHTsdLs8lTf2VzYd2S6wbB//SatrlGvlyYTyJv
+         YWWA==
+X-Forwarded-Encrypted: i=1; AL+hErGKPydEVri3+wvdDcFgyZ+PoeD8aERfCoiItWZKnkihp2+X3lzoQTYHL03WQKiIFylBkvaEws+5FNqwDDI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEvNRQbnffbH6V0/h/8uXICeYqSI4emfzz2gk1mI6hj05ZpD0C8
+	d/1qnSOG0gy5QYkYSKQhEEB8UX7w0petyxLPRBUsjYEuVKIZ3aWojXoj
+X-Gm-Gg: AZFdTZe6zPZi7sznPaYjZx8yMj41xdrORgHXPwXKYIBHB1QCd2QBFSJ44pjSDlxWGeC
+	s0JGORWs6IxTKgKVrbbPEtOgXMgAm2+2+x37T7wSpclNIUBNVTkRVeHs8bgH6+uKAJIP1JJj6Z2
+	BqE/eujD/7xGqTZhxwXiHAuxKT/IaPy7MIJyjpyMim0tH7rAjKZcBTk5HzF4nYVMQlElT3T+te2
+	MSN7sjwZFDDIQUXSEBjzWbe03c63J6puJ4acrHp7OH618FOvVxoGZbOUjvDG5CWQ+c+nl4CCopy
+	vMmbMYM8sj/IynuRzsHRXAOGgPyfsF8UnIz79h2aoPhDpBpJ3cgKzPknvMvKBeXZim9M9fgOWtK
+	9wAe9cWk1ATHRIuAHiUuaZBHVjBXWDVEdXQnDWqQCm7AUGLLHPp3zW56NTA82ScykwIvDhft6f/
+	Fw7G6b7Pj+WFZror/LLokMhb3zmiceko3j8bveI59u7A3GHFiDHJO4510BAG882iAqH6IsU7pjv
+	HYxDaB8xpVTe2OhKEA5nNkzNNsoEtgFUBbX/pg5aiSrAr3+Ky/j+8xD+y+xE3uJq4c5aNySclyH
+	+AA1FNynx/fBJZicoOVibg78nfkAkdpeCh+bAtcv6Y5v1LohxwafquYfW8U=
+X-Received: by 2002:a05:7300:d70b:b0:38a:6aa7:1523 with SMTP id 5a478bee46e88-38b278d06afmr40136706eec.8.1798640098616;
+        Wed, 30 Dec 2026 06:14:58 -0800 (PST)
+Received: from predatorphn1671 ([124.123.83.182])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38adaa0ad4fsm87911856eec.15.2026.12.30.06.14.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 06:14:58 -0800 (PST)
+From: Mathesh Velayudan <123v.mathesh@gmail.com>
+To: mchehab@kernel.org,
+	sakari.ailus@linux.intel.com,
+	dan.scally@ideasonboard.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: git@apitzsch.eu,
+	linux-media@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	phone-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Mathesh Velayudan <123v.mathesh@gmail.com>
+Subject: [PATCH v3 0/5] media: Add DW9800W VCM and OV13855/OV13358 sensor support
+Date: Wed, 30 Dec 2026 19:43:58 +0530
+Message-ID: <20261230141404.155589-1-123v.mathesh@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,163 +103,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-When recovering a TDP MMU NX huge page, read the parent SPTE before the
-shadow page is taken off the list of possible NX huge pages, i.e. while
-holding tdp_mmu_pages_lock, instead of after dropping the lock.
+This series adds support for the Dongwoon DW9800W VCM controller and
+the OmniVision OV13855 (color Bayer) and OV13358 (monochrome) CMOS
+image sensors.
 
-A task that zaps the parent SPTE of a shadow page on the list then takes
-tdp_mmu_pages_lock to remove the shadow page from the list, all in the
-RCU critical section in which it reached the parent page table. If the
-parent is itself on the list, the recovery worker can zap the parent in
-between, at which point the child is still on the list. If the worker
-then reschedules, and thus starts a new RCU critical section, that
-section doesn't protect the parent, and reading the child's sp->ptep is
-a use-after-free.
+Tested on the 10or G (Qualcomm MSM8953).
 
-While a shadow page is on the list, its parent can't have been freed. If
-the parent SPTE still points at the shadow page, the parent hasn't been
-handed to call_rcu() yet, i.e. the worker's RCU critical section also
-keeps it alive for the subsequent CMPXCHG. If the parent SPTE was
-zapped, the zapping task is still in the RCU critical section in which
-it reached the parent.
+Changes in v3:
+- Split the dongwoon,dw9800k dongwoon,sac-mode constraint into its own
+  patch and move default: 4 into the else branch (Krzysztof Kozlowski,
+  Sashiko).
+- Pick up Reviewed-by from Krzysztof Kozlowski for ovti,ov13855.yaml.
+- ov13855: default register 0x3820 to unflipped (0xa8).
+- ov13855: preserve bits [6:2] in ov13855_enable_test_pattern().
+- ov13855: use OV13855_EXPOSURE_DEFAULT in __v4l2_ctrl_modify_range().
+- ov13855: check pm_runtime_get_if_in_use() == 0 for !CONFIG_PM.
+- ov13855: return 0 from ov13855_disable_streams() after
+  pm_runtime_put().
 
-A parent page table can be on the list only if the host maps the memory
-with a 1GiB page.
+Changes in v2:
+- Merge OV13358 into ovti,ov13855.yaml and ov13855.c using OF match data.
+- Factor common sensor init registers and drop unverified secondary modes.
+- Migrate ov13855 to V4L2 CCI, active state, enable/disable_streams,
+  4-arg set_fmt, DEFINE_RUNTIME_DEV_PM_OPS, and endpoint validation.
+- Fix ovti,ov13855.yaml binding check issues (drop clock-frequency,
+  use powerdown-gpios, fix example bus node and 1-based data-lanes).
+- Update DW9800W description/comment and mask dongwoon,sac-mode to 2 bits.
 
-  BUG: KASAN: use-after-free in kvm_tdp_mmu_zap_possible_nx_huge_page+0xf0/=
-0x290
-  Read of size 8 at addr ffff888103545000 by task kvm-nx-lpage-re/81
-  Call Trace:
-   kvm_tdp_mmu_zap_possible_nx_huge_page+0xf0/0x290
-   kvm_recover_nx_huge_pages+0x765/0xa30
-   kvm_nx_huge_page_recovery_worker+0xe6/0x140
-   vhost_task_fn+0x161/0x330
+Link: https://lore.kernel.org/all/20261229142530.553993-1-123v.mathesh@gmail.com/ [v2]
+Link: https://lore.kernel.org/all/20261229091725.345469-1-123v.mathesh@gmail.com/ [v1]
 
-The splat was obtained with added delays to widen the race.
+Mathesh Velayudan (5):
+  dt-bindings: media: dongwoon,dw9719: Constrain sac-mode for DW9800K
+  dt-bindings: media: dongwoon,dw9719: Add DW9800W
+  media: i2c: dw9719: Add support for DW9800W
+  dt-bindings: media: Add OmniVision OV13855 and OV13358 sensors
+  media: i2c: ov13855: Add OmniVision OV13855 and OV13358 sensor driver
 
-Fixes: a57750909580 ("KVM: x86/mmu: Recover TDP MMU NX huge pages using MMU=
- read lock")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-6
-Signed-off-by: Yuma Kurogome <yuma.kurogome@proton.me>
----
- arch/x86/kvm/mmu/mmu.c     | 19 ++++++++++++++++++-
- arch/x86/kvm/mmu/tdp_mmu.c | 13 +++++++++++--
- arch/x86/kvm/mmu/tdp_mmu.h |  3 ++-
- 3 files changed, 31 insertions(+), 4 deletions(-)
+ .../bindings/media/i2c/dongwoon,dw9719.yaml   |   33 +-
+ .../bindings/media/i2c/ovti,ov13855.yaml      |  127 ++
+ drivers/media/i2c/Kconfig                     |   11 +
+ drivers/media/i2c/Makefile                    |    1 +
+ drivers/media/i2c/dw9719.c                    |   17 +
+ drivers/media/i2c/ov13855.c                   | 1049 +++++++++++++++++
+ 6 files changed, 1233 insertions(+), 5 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/media/i2c/ovti,ov13855.yaml
+ create mode 100644 drivers/media/i2c/ov13855.c
 
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index 9a5c13e..3e32640 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -20,6 +20,7 @@
- #include "ioapic.h"
- #include "mmu.h"
- #include "mmu_internal.h"
-+#include "tdp_iter.h"
- #include "tdp_mmu.h"
- #include "x86.h"
- #include "regs.h"
-@@ -8120,6 +8121,7 @@ static void kvm_recover_nx_huge_pages(struct kvm *kvm=
-,
- =09struct list_head *nx_huge_pages;
- =09struct kvm_mmu_page *sp;
- =09LIST_HEAD(invalid_list);
-+=09u64 parent_spte =3D 0;
- =09bool flush =3D false;
- =09int rcu_idx;
-=20
-@@ -8161,6 +8163,20 @@ static void kvm_recover_nx_huge_pages(struct kvm *kv=
-m,
- =09=09WARN_ON_ONCE(!sp->nx_huge_page_disallowed);
- =09=09WARN_ON_ONCE(!sp->role.direct);
-=20
-+=09=09/*
-+=09=09 * Read the parent SPTE before dropping tdp_mmu_pages_lock, as
-+=09=09 * the parent page table can't be freed while the SP is on the
-+=09=09 * list.  If a different task zapped the parent SPTE, that task
-+=09=09 * must take the lock to remove the SP from the list before it
-+=09=09 * exits the RCU critical section in which it reached the parent
-+=09=09 * page table.  Once the lock is dropped, sp->ptep can be used if
-+=09=09 * and only if the SPTE pointed at the SP, in which case the
-+=09=09 * parent page table hasn't been handed to call_rcu() yet and is
-+=09=09 * protected by this task's RCU critical section.
-+=09=09 */
-+=09=09if (is_tdp_mmu)
-+=09=09=09parent_spte =3D sp->ptep ? kvm_tdp_mmu_read_spte(sp->ptep) : 0;
-+
- =09=09unaccount_nx_huge_page(kvm, sp, mmu_type);
-=20
- =09=09if (is_tdp_mmu)
-@@ -8175,7 +8191,8 @@ static void kvm_recover_nx_huge_pages(struct kvm *kvm=
-,
- =09=09=09 */
- =09=09if (is_tdp_mmu)
--=09=09=09flush |=3D kvm_tdp_mmu_zap_possible_nx_huge_page(kvm, sp);
-+=09=09=09flush |=3D kvm_tdp_mmu_zap_possible_nx_huge_page(kvm, sp,
-+=09=09=09=09=09=09=09=09       parent_spte);
- =09=09else
- =09=09=09kvm_mmu_prepare_zap_page(kvm, sp, &invalid_list);
-=20
+-- 
+2.56.1
 
-diff --git a/arch/x86/kvm/mmu/tdp_mmu.c b/arch/x86/kvm/mmu/tdp_mmu.c
-index 97c9d3e..d7938c2 100644
---- a/arch/x86/kvm/mmu/tdp_mmu.c
-+++ b/arch/x86/kvm/mmu/tdp_mmu.c
-@@ -866,11 +866,17 @@ static void tdp_mmu_zap_root(struct kvm *kvm, struct =
-kvm_mmu_page *root,
- =09rcu_read_unlock();
- }
-=20
-+/*
-+ * @parent_spte must have been read from @sp->ptep while holding
-+ * tdp_mmu_pages_lock, with @sp still on the list of possible NX huge page=
-s, and
-+ * in the current RCU critical section.  See kvm_recover_nx_huge_pages().
-+ */
- bool kvm_tdp_mmu_zap_possible_nx_huge_page(struct kvm *kvm,
--=09=09=09=09=09   struct kvm_mmu_page *sp)
-+=09=09=09=09=09   struct kvm_mmu_page *sp,
-+=09=09=09=09=09   u64 parent_spte)
- {
- =09struct tdp_iter iter =3D {
--=09=09.old_spte =3D sp->ptep ? kvm_tdp_mmu_read_spte(sp->ptep) : 0,
-+=09=09.old_spte =3D parent_spte,
- =09=09.sptep =3D sp->ptep,
- =09=09.level =3D sp->role.level + 1,
- =09=09.gfn =3D sp->gfn,
-@@ -896,6 +902,9 @@ bool kvm_tdp_mmu_zap_possible_nx_huge_page(struct kvm *=
-kvm,
- =09 * sufficient, e.g. the SPTE could be replaced by a leaf SPTE, or even
- =09 * another SP. Note, spte_to_child_pt() also checks that the SPTE is
- =09 * shadow-present, i.e. guards against zapping a frozen SPTE.
-+=09 *
-+=09 * Do not dereference sp->ptep before this check.  If the SPTE doesn't
-+=09 * point at the SP, the parent page table may already have been freed.
- =09 */
- =09if ((tdp_ptep_t)sp->spt !=3D spte_to_child_pt(iter.old_spte, iter.level=
-))
- =09=09return false;
-diff --git a/arch/x86/kvm/mmu/tdp_mmu.h b/arch/x86/kvm/mmu/tdp_mmu.h
-index bd62977..2ae481f 100644
---- a/arch/x86/kvm/mmu/tdp_mmu.h
-+++ b/arch/x86/kvm/mmu/tdp_mmu.h
-@@ -65,7 +65,8 @@ static inline struct kvm_mmu_page *tdp_mmu_get_root(struc=
-t kvm_vcpu *vcpu,
-=20
- bool kvm_tdp_mmu_zap_leafs(struct kvm *kvm, gfn_t start, gfn_t end, bool f=
-lush);
- bool kvm_tdp_mmu_zap_possible_nx_huge_page(struct kvm *kvm,
--=09=09=09=09=09   struct kvm_mmu_page *sp);
-+=09=09=09=09=09   struct kvm_mmu_page *sp,
-+=09=09=09=09=09   u64 parent_spte);
- void kvm_tdp_mmu_zap_all(struct kvm *kvm);
- void kvm_tdp_mmu_invalidate_roots(struct kvm *kvm,
- =09=09=09=09  enum kvm_tdp_mmu_root_types root_types);
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
---=20
-2.52.0.windows.1
