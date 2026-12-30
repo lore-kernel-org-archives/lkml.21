@@ -1,85 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798614301;
-	b=hLHiYjx1PvkGN24wLRb/9QRFJ3JLBKA4lsAhLnDywHbMCyb1vKIilyBJMSkVyi6CMZs+
-	 xuXEtw0G6GuLkVRLz2hgC6o6fUUMeeUJYQuP7CAMDBuLXRRa4Lw9o0hwaFsLxijJPy5Ug
-	 EsW35J5nmDsJ5qX1fxzZ2ELZBwWg3U7WY+3aSxU5iDo2y4r9quhDiQaAtuaRdWBWf5odO
-	 sN6maoFR6k5KgR9yoEFzA5SaiWvk//N5qLAHBTVeDU867nqehxOYm5WQzKJ5vuWfPtocT
-	 jUKuu2hWelmWoPF+/0mccPP6FiCiU600XB+/OYUG+ik9jG0f1bxDw34hJ7jlmKvPiCw==
+	t=1798614322;
+	b=4PRArU4y7p/XSqLOlTd4OYOVhL80wa8LG7m3i4HNH4PEdP8hjuKVUPkaNsK4pl8DGEff
+	 ngq0Yv7NjowrYz6qXlliA5avD8bng2gyyCALqPFFnQEDuXYgfd4j2QP285PH0TWY0c+Qy
+	 Ki0qtIBv+P5+PF3KKi8mLQfwdNT9e8y6bcIEF5ae2EIf1eIQSjp1R3XgyUL418Dh2eyWN
+	 NuxXtV0rwqhFptuhoKkEuBfgv7D9oLgaXnmIUCtofoaGEQW/RGkSuHk/j5bh/x7S5Iq/D
+	 kOcH5KynlWa2qyrUHOJKtSZTaJrDlzRwlhpvSrDuI3ET9RRkj7PSsEgW24dAhwQISWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798614301;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:
-	 Message-ID:References:In-Reply-To:Accept-Language:Content-Language:
-	 X-MS-Has-Attach:x-originating-ip:Content-Type:MIME-Version;
-	bh=U3OMl5jsdfq5e4NIM110PV4CSC4psWCVg9G+TU5UFJ4=;
-	b=EBCdKu9tbcLsqv+vVS3WtkhtNOQ6zQr7Y/EEC/Vhh8DpSq1su5gMPKlB3vBdzm0QBajX
-	 GCgME7DU47efZ2Q50Jsy4th7TJSU9xRk6BX3wXkUY0fm03ETWx7tIPxMgcPX2YsXaFYBJ
-	 ZuCCd46ZQ5gIETMjFwcy1wGSrBv/MlhdVlDj5YnLJCPaxCpurxP/HIz6xLqFp/g92BX91
-	 KQ8lWbmcB0EBWC8nAlPxPFy7DXYCZgoZVQEzQ81Q35j2j28wXwv7qUE7CuyMteEAbfUKx
-	 zcLAZjpcRYsBRRt1dfOIlIBJsh7SD14c0xEY/o21FvR5gRvZAlWVpQLnIHPLIl6bU3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798614322;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=QtJITUolQ8iCOr6SeF6kiVboDU5d1wjuwDlAH8zDLbg=;
+	b=LksY0MIca4aGWg6dGt1qHwFeDNmkBfZWMTkMLpOBtrbDgpziRyRKpGJmD+pgflc4WUxh
+	 34YhKqcaVpfMfkeE4cA09fs8smZfzN6eCHTWFTQJH8J38pn5Ts+3SfbbOMrH39GXRH/fQ
+	 XekK5+DKq0Qcmx8Yr70RJr/UXmOzKEBQJPZLExFh7FUQnnNBlyGTKIfJ0lT9u8mD39JRf
+	 pbYTXMgMo3RMSxLi0v5Qz4ORpUboeSnYbyIlPDkoHRxf+zCuwn2AbUzf4VGFlHCvgoPAi
+	 ycLkC1F7KRzmUomVGBHFSLycC1aOUG/ulxAeCN8Jfi1D00ir8bcoS20Ig0xlYDNEUWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=ZVBjgEU+;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Tf6PY8iY;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F70606A31F;
-	Wed, 30 Dec 2026 07:04:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56F70606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FB67606A31F;
+	Wed, 30 Dec 2026 07:05:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FB67606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=ZVBjgEU+
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BU74ZJ403941323, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1798614275; bh=U3OMl5jsdfq5e4NIM110PV4CSC4psWCVg9G+TU5UFJ4=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:MIME-Version;
-	b=ZVBjgEU+kVZ6U64G2Q/FTjdARD7kGvcdPKTLE88veFSaPc2wckNUo0teK9RNRrOCy
-	 DpDzL2o3TfiTJnPnhGHYysweXq1ksayjC0WCyP7AuKXObkOKYUeg/yKBnqCYi3d4Iu
-	 +2IhB3Tgjv2PglwhZodg0nzzLtwqGf2vrMID+Z9ZOqnPjoWIeZERfbeeYmdc9wxVcw
-	 Q/0aO/44JOSVSmHnHwIBHXgUjG7+g6ARdCfQwU1nce/WVOivF4MmFQqlbcQeaBmo5P
-	 pT4/RvTS74o9+gEMpJBeukzZoXwLik7e33d1VYZlNPCuv9oTorlUuHi72y91YRutme
-	 +gy0qux6RHZag==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BU74ZJ403941323
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Wed, 30 Dec 2026 15:04:35 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 30 Dec 2026 15:04:35 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS06.realtek.com.tw (10.21.1.56) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 30 Dec 2026 15:04:35 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Wed, 30 Dec 2026 15:04:35 +0800
-From: Kailang <kailang@realtek.com>
-To: David Diaz Fernandez <davidiazfz@gmail.com>
-CC: "tiwai@suse.com" <tiwai@suse.com>, "perex@perex.cz" <perex@perex.cz>,
-	"linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: RE: [BUG] ALSA: hda/realtek: No speaker output on HP Pavilion x360
- 14m-dh1xxx (ALC295, codec SSID 103c:866e)
-Thread-Topic: [BUG] ALSA: hda/realtek: No speaker output on HP Pavilion x360
- 14m-dh1xxx (ALC295, codec SSID 103c:866e)
-Thread-Index: AQHdl04zWVigKUrUh0uWSNjJjoMRLbdzlbgA///rFoCAAah2QA==
-Date: Wed, 30 Dec 2026 07:04:35 +0000
-Message-ID: <55f38b7e25fa44d593ffae542d8c9c80@realtek.com>
-References: <a75e47b8011a431099707a5f09f37a5a@realtek.com>
- <81C3D3F6-6EC5-4D2C-A606-01571E4A7C64@getmailspring.com>
-In-Reply-To: <81C3D3F6-6EC5-4D2C-A606-01571E4A7C64@getmailspring.com>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
-X-MS-Has-Attach: yes
-Content-Type: multipart/mixed;
-	boundary="_002_55f38b7e25fa44d593ffae542d8c9c80realtekcom_"
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Tf6PY8iY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Qt
+	JITUolQ8iCOr6SeF6kiVboDU5d1wjuwDlAH8zDLbg=; b=Tf6PY8iYkkYXUmMr/f
+	fc2JaNlV0MpKefD9xXp4YNxQ78aN2S36eytqOuj4hDon/vjad+GjdUTTK8Da/6ph
+	yCQ6i4t3qAbgoLoPmHz1W7mFW/eFcZTeIXQPNQNmFVIuYuFccslqKoB89r69pXOZ
+	2MwhIeueJoc3ewckMDL3TcBx8=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wDHpREhrTRrZzdNSQ--.1911S2;
+	Wed, 30 Dec 2026 15:05:06 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>,
+	Michael Bommarito <michael.bommarito@gmail.com>,
+	Jiale Yao <yaojiale02@163.com>,
+	Li RongQing <lirongqing@baidu.com>
+Cc: linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] RDMA/mad: Reserve hi_tid with XA_ZERO_ENTRY before registering
+Date: Wed, 30 Dec 2026 15:05:04 +0800
+Message-ID: <20261230070504.2571168-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,51 +64,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDHpREhrTRrZzdNSQ--.1911S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7WFWrKw1UCr1Dur1fGrW3Jrb_yoW8tw47pr
+	WUJa4UtFyDJa1Sva1DAw1DZrySya4xWay8ZFW8Kw1IkFsIvr1xKrWDKFyavFyakry8ZF4q
+	vryUKw4kuay7CaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UQNVkUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gJbq2s0rSIqzgAA3o
 
---_002_55f38b7e25fa44d593ffae542d8c9c80realtekcom_
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+ib_register_mad_agent() publishes mad_agent_priv in ib_mad_clients via
+xa_alloc_cyclic() before registering mad_reg_req under
+port_priv->reg_lock. If add_nonoui_reg_req() or add_oui_reg_req()
+fails, error6 calls xa_erase() and frees mad_agent_priv immediately
+without waiting for existing references or an RCU grace period.
 
-SGVyZSB1IHIuDQoNCi0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQpGcm9tOiBEYXZpZCBEaWF6
-IEZlcm5hbmRleiA8ZGF2aWRpYXpmekBnbWFpbC5jb20+IA0KU2VudDogVHVlc2RheSwgRGVjZW1i
-ZXIgMjksIDIwMjYgOTo0NSBQTQ0KVG86IEthaWxhbmcgPGthaWxhbmdAcmVhbHRlay5jb20+DQpD
-YzogdGl3YWlAc3VzZS5jb207IHBlcmV4QHBlcmV4LmN6OyBsaW51eC1zb3VuZEB2Z2VyLmtlcm5l
-bC5vcmc7IGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmcNClN1YmplY3Q6IFJlOiBbQlVHXSBB
-TFNBOiBoZGEvcmVhbHRlazogTm8gc3BlYWtlciBvdXRwdXQgb24gSFAgUGF2aWxpb24geDM2MCAx
-NG0tZGgxeHh4IChBTEMyOTUsIGNvZGVjIFNTSUQgMTAzYzo4NjZlKQ0KDQoNCkV4dGVybmFsIG1h
-aWwgOiBUaGlzIGVtYWlsIG9yaWdpbmF0ZWQgZnJvbSBvdXRzaWRlIHRoZSBvcmdhbml6YXRpb24u
-IERvIG5vdCByZXBseSwgY2xpY2sgbGlua3MsIG9yIG9wZW4gYXR0YWNobWVudHMgdW5sZXNzIHlv
-dSByZWNvZ25pemUgdGhlIHNlbmRlciBhbmQga25vdyB0aGUgY29udGVudCBpcyBzYWZlLg0KDQoN
-Cg0KSGkgS2FpbGFuZywNCg0KVGhhbmsgeW91LiAweDBkID0gMHhhMDIzIHdvcmtzIG9uIHRoaXMg
-bWFjaGluZS4NCg0KSSB0ZXN0ZWQgaXQgd2l0aCBDT0VGIDB4MDcgbGVmdCBhdCBpdHMgb3JpZ2lu
-YWwgdmFsdWUgKDB4MDIwMCk6DQoNCiAgQ09FRiAweDBkICAgU3BlYWtlcnMNCiAgMHhhMDJmICAg
-ICAgc2lsZW50ICAgICAob3JpZ2luYWwgdmFsdWUpDQogIDB4YTAyMyAgICAgIHdvcmsNCg0KVGhl
-IHNwZWFrZXJzIGFsc28gd29yayBhZnRlciByZWxvYWRpbmcgc25kX2hkYV9pbnRlbCB3aXRoIHlv
-dXIgdmVyYiBpbiB0aGUgcGF0Y2ggZmlsZS4gVGhlIGhlYWRwaG9uZXMgd29yayBhbmQgYXJlIGNs
-ZWFuLCB3aXRoIG5vIHdoaW5lLg0KDQpJIGNhbiB0ZXN0IGEga2VybmVsIHBhdGNoIGZvciBjb2Rl
-YyBTU0lEIDEwM2M6ODY2ZS4NCg0KVGhhbmtzLA0KRGF2aWQNCg0KT24gRGVjIDI5IDIwMjYsIGF0
-IDQ6MDIgYW0sIEthaWxhbmcgPGthaWxhbmdAcmVhbHRlay5jb20+IHdyb3RlOg0KDQo+IEhpIERh
-dmlkLA0KPg0KPiBDb3VsZCB5b3UgdGVzdCBhZ2FpbiB3aXRoIGJlbG93IHZlcmI/DQo+DQo+IFt2
-ZXJiXQ0KPiAgMHgyMCAweDUwMCAweDBkDQo+ICAweDIwIDB4NDAwIDB4YTAyMw0KPg0KPiAweDBk
-IDogMHgzMDAwICB0aGlzIHZhbHVlIHdhcyB3cm9uZy4NCj4NCj4gQlIsDQo+IEthaWxhbmcNCg==
+A concurrent response MAD with a matching hi_tid can look up that entry
+in find_mad_agent() under rcu_read_lock(). It then bumps the refcount
+from 1 to 2 and dereferences freed memory in ib_mad_complete_recv()
+(use-after-free).
 
---_002_55f38b7e25fa44d593ffae542d8c9c80realtekcom_
-Content-Type: application/octet-stream; name="0000-alc295-hp-spk.patch"
-Content-Description: 0000-alc295-hp-spk.patch
-Content-Disposition: attachment; filename="0000-alc295-hp-spk.patch";
-	size=524; creation-date="Wed, 30 Dec 2026 07:04:03 GMT";
-	modification-date="Wed, 30 Dec 2026 06:52:54 GMT"
-Content-Transfer-Encoding: base64
+Reserve the hi_tid slot with XA_ZERO_ENTRY so xa_load() returns NULL
+until registration succeeds. Publish mad_agent_priv via xa_store()
+after dropping port_priv->reg_lock. The slot already exists, so
+xa_store() with gfp 0 cannot fail.
 
-ZGlmZiAtLWdpdCBhL3NvdW5kL2hkYS9jb2RlY3MvcmVhbHRlay9hbGMyNjkuYyBiL3NvdW5kL2hk
-YS9jb2RlY3MvcmVhbHRlay9hbGMyNjkuYwppbmRleCA0YzBkYTk4Y2ZlNDIuLmM3YTkzNzk5ZGM1
-OCAxMDA2NDQKLS0tIGEvc291bmQvaGRhL2NvZGVjcy9yZWFsdGVrL2FsYzI2OS5jCisrKyBiL3Nv
-dW5kL2hkYS9jb2RlY3MvcmVhbHRlay9hbGMyNjkuYwpAQCAtNjU4LDYgKzY1OCw3IEBAIHN0YXRp
-YyB2b2lkIGFsYzIyNV9pbml0KHN0cnVjdCBoZGFfY29kZWMgKmNvZGVjKQogCQlhbGNfdXBkYXRl
-X2NvZWZfaWR4KGNvZGVjLCAweDRhLCAzIDw8IDEwLCAwKTsKIAkJYWxjX3VwZGF0ZV9jb2VmZXhf
-aWR4KGNvZGVjLCAweDU3LCAweDA0LCAweDAwMDcsIDB4NCk7IC8qIEhpZ2h0IHBvd2VyICovCiAJ
-fQorCWFsY191cGRhdGVfY29lZl9pZHgoY29kZWMsIDB4MGQsIDM8PDIsIDApOyAvKiBzcGVha2Vy
-IHVubXV0ZSAqLwogfQogCiBzdGF0aWMgdm9pZCBhbGMyMjVfc2h1dHVwKHN0cnVjdCBoZGFfY29k
-ZWMgKmNvZGVjKQo=
+Found by LLM-assisted static analysis.
+Compile-tested only on x86_64; not tested on real hardware.
 
---_002_55f38b7e25fa44d593ffae542d8c9c80realtekcom_--
+Fixes: 9a41e38a467c ("IB/mad: Use IDR for agent IDs")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ drivers/infiniband/core/mad.c |    9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/infiniband/core/mad.c b/drivers/infiniband/core/mad.c
+index 8124e0b5a87d..6c8731a1c136 100644
+--- a/drivers/infiniband/core/mad.c
++++ b/drivers/infiniband/core/mad.c
+@@ -437,7 +437,7 @@ struct ib_mad_agent *ib_register_mad_agent(struct ib_device *device,
+ 	 * function generated the MAD, so we must avoid using it.
+ 	 */
+ 	ret2 = xa_alloc_cyclic(&ib_mad_clients, &mad_agent_priv->agent.hi_tid,
+-			mad_agent_priv, XA_LIMIT(0, (1 << 24) - 1),
++			XA_ZERO_ENTRY, XA_LIMIT(0, (1 << 24) - 1),
+ 			&ib_mad_client_next, GFP_KERNEL);
+ 	if (ret2 < 0) {
+ 		ret = ERR_PTR(ret2);
+@@ -487,6 +487,13 @@ struct ib_mad_agent *ib_register_mad_agent(struct ib_device *device,
+ 	}
+ 	spin_unlock_irq(&port_priv->reg_lock);
+ 
++	/*
++	 * hi_tid was reserved with XA_ZERO_ENTRY above, so replacing it
++	 * cannot allocate or fail.
++	 */
++	xa_store(&ib_mad_clients, mad_agent_priv->agent.hi_tid,
++		 mad_agent_priv, 0);
++
+ 	trace_ib_mad_create_agent(mad_agent_priv);
+ 	return &mad_agent_priv->agent;
+ error6:
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.43.0
+
