@@ -1,103 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798668370;
-	b=Hv0lwhw1z4wTFPw+kSAcp26RSKkioRnt0kTTZWdQvzbJKchoo6SkI87jJo9nMBahsJbB
-	 EzZkVjwKvVc2KEi3YqCP31qqhb7ZnFVbqc0WasT9Xh259pG8Nk3YPL5y4Jb7nc9CTdlIz
-	 8NcsZ5gH6mj78bArUuwvgN7j1mTlisHIgj6U/KKaymy10nTaOmGz2YuWr2Q/HqNMub2ht
-	 emEL6v3K1Dz+Q9AtlsL1nB31cdVB1cRgMvZ0PgfJkh4lqNVimF+AO6Lwz3KGc6CH0CRSE
-	 XisEk3aVSZR2aMIcQXKHsd7FJSQ1R3NFLeukGKpIaPxZco8zKM1cTkEzxNrFL0hRICQ==
+	t=1798668892;
+	b=DI8neepmjKJw8T6YTtlE6nHPus7UX/YSsiC+ttFXFg0DE71Xi0eHjlTwnwCSoI3+JJZi
+	 Fj+bM7e+bXfj0WAAwsHMFUnxq31344U+K0VhtYucr6EBmA4iOghBe0yT9cAvadVEfN82t
+	 u/A+ua3hj7dgQdTBJdzWGgbPIR0ANQvPdwZNtgA3qbSNyzpIZiCLDZfz7fbUJCKEU45SQ
+	 GYpPiD9WzD/yDUmD8J+181WPXBARqoX77tKbAEXgJvw2C4frENBZnigl1oz8ew2ZgyKeA
+	 1ZgychQ16KzEKZvGxv6LgGXAWLts5NVjYOLFo25eYKkGOBpC75gEzT0Dw+AmhgZqlLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798668370;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZR++Zpde+DZLNw0UOgAkGqDw43exKKoZhkN0SfueDn0=;
-	b=ZGhJ1YyKkNMGf1g0TGnFt0vsl8T5ihLDN7sMqwCzYsmZq5LHt94QYAo3KBXcL7pznHRa
-	 yFDa4p7RnECyAupIuHPW/KtC9FEzgzYjpF5d03z+7NjFTasNGk7ks3V87IIvwmUbhPjR6
-	 uKwGDk1X0eYn1Jo3Zkzl1c9yL02MLL9SsAj4tbX3z+uSrbO9ehboPhDQwb8oP7DkwhBHC
-	 K9rh2/f8YA32FL89EdpRdreXLjNmS6C+USuU3uRS263o+leF1y6VsV0y/7FKMPqwSL6e+
-	 z0Uk02fLosQckKfFNa0P7+IKlucWIRKatBHbZBlJhAjcl5ZTHR49Iy6/IUAzdDxKXNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798668892;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:DKIM-Signature;
+	bh=Z24u71fFwuwqVbnIqpr83D9889jjPmHIcUZjP6h6AQ0=;
+	b=uk13kDAAb5PmeLJn0f+LpXjFfJXWaG9V9GLkMskmutWl5xNAJuxa7DK6IB7E+A9I3IYg
+	 4mMcLEX72mXFWUQwIpW5/v+A7308FBj1XoHJji/xg5jUGM2XZ5v+OB0B5mGCWzV0o88xQ
+	 YGoUWbM272Yk2MpsFGhJczQWxiRIUKWKm30SVZx9R8fUfLJhN/BdwVSYK5fpjv4g5DQAk
+	 SC++3qzODOTINIYM/sWjWFCKgj6aCCYPMApK6jvWqI6bT6Slh61BpMOkFJhIhjxH7hK9k
+	 0TFMkC06ADJvXEMJ89i/mNLmxAAtLzHr9ElGsTRirSi0tS0d93RjzxzqQW/SUGUybRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xnlMD9rB;
-	arc=none smtp.remote-ip=209.85.160.176
-Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=molgen.mpg.de;
+	spf=pass smtp.mailfrom=molgen.mpg.de;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b="jnpVf7/+";
+	arc=none smtp.remote-ip=141.14.17.11
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B75E1606A684
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 22:06:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B75E1606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD8EB606A31F;
+	Wed, 30 Dec 2026 22:14:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD8EB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xnlMD9rB
-Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-5603d476bc8so85718041cf.1
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 14:06:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798668368; x=1799273168; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZR++Zpde+DZLNw0UOgAkGqDw43exKKoZhkN0SfueDn0=;
-        b=xnlMD9rBzolb8AvW9pdk4ojAryCuKqDINeQ91S5T5gPKfDhs/0pyXbmpLV0RZw+tnR
-         gmsMVToIr3eeebgqVWw2ed8y03js13zvbdcrqZ+wZ8ONQhDJucHhYpuMeV5dUCpHRtO+
-         lPI11DxO9rUSAp0u1J/VqbaWWrLxAwbYztEZErgxs7LaPhlDstIIAAl4y3yPsap7Sst9
-         msp8Xyp9E2gjnN+4w9CzjkTrTMpkojgTbT3U52gSAGNL6FBLPC3c89xqIl+5HYwXFra+
-         O3RFtr1PYGxDnNFiFF2rm9MwwuQiBKJejcEuqaDh1SpTcB6cyarvwAc/GuAHp5kI84Vw
-         o+9g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798668368; x=1799273168;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZR++Zpde+DZLNw0UOgAkGqDw43exKKoZhkN0SfueDn0=;
-        b=mplTVBSLsH3UQIUYyh2PIGMIKVJrrhcY9bUft8QHAq3vINjgvRoSkRo9b75CmWiMGF
-         vy0OGqI72bTzoNb4a6YaMdpPqCiWjaWrjF5JZ9OAGDLuJPI6oACK/DkctOh312kiSRLc
-         AKKcxa+ooaGwcTq6cXsRwwxwteUTT19w6H7AYFumxa+ZMjHrBNM4eNa/o/IFRVsVRyNu
-         nQ4NVxaVuLD+pWM4W0hBDWumGRO+xpGTXgJqfjAOLPoaEh8fmN8KkqtMvMtOZPYQ7dAP
-         GHdCZVKq93xk1eFjJ8TvE6Fim7wFtWQXc+X1EEmSCyFoAmmTg4L69csBEjjoy+y/cVGv
-         /Dcg==
-X-Forwarded-Encrypted: i=1; AL+hErHVI7Vebnu8Zc9RiR7PYEGZZYBHn0irGjIJLkCrkuEhF5yb61JR/j+5RE6Qs2MFtg+guHNBwZYtyp3m2Ws=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHiHqc/SStEVM3hy7uhrtSLF9qS0wwXg4WKwQ5JAmymmTk9/+kO
-	vNixnqFWuTRSjGZ2zWHps+6VjLSwXu1gDLAJP/3FT/64VSMfhA9Ppg47IXty0H7PLOU+
-X-Gm-Gg: AZFdTZc3F5ej4aC4vYvji0LH5YyM+w6mQPCHTCLvPbwZf3ukG8U7p86+ivRhGGHfCBj
-	UQjP2AFcyefcItHgaJ8Vr6obL+z8/Sp/M4D8Q5r2WFW8dBz8GdAwSpugP0FzBdjrcvLFPSq9V+9
-	ZElalQGl6dpP/mYijHiFMWPCTJIitbyn4qE79YtAOAHCEXq+Q+G56wx/Sy/nNOFiWyp0AZu6nZ9
-	VIsF1aIP/+ZnqzD4C0l77xxbDGu05TEZUuwxCuFM+E9B1G0AiXbKgEWRpORlwUDlP/dfJbAwxgo
-	ZLFvWZ1hOAwmCAEabu0zgWJdVYYtGqUfrB7YGpsYYVjyJROhr7WXZBdvZjBKLkU5v/a3ShGb5Iz
-	47vQAPLKHVSsySrSGwuo3N0Gv96juhOIHlc+4jb7zfFERILpuYbwEo4IuFI3so/uzQ8J+LCUrfn
-	gwP7SgzGYY4oBU5WO4DkhEeIauHwzKsw4qMjLjrz4qQ3Lr2kxv2ap2gu/HTz2Bhc97VXNzPNbkr
-	SEeSLqYGV3OhYEp4rBtZGtwcHW3N3XnKLx5RzgtTO96jecVMwZNY4L8guxFZt109kiMzhhY7ijL
-	w16Gm2o0uYstCp4RSP0wlzZsaZdm5oqnCVhAn7+pVCWtxTZCpZUHzagvYHyAPd7Rd7oyCoG7XLy
-	G0pe7uLzSXdP5KPgTl4o=
-X-Received: by 2002:a05:6214:29c9:b0:926:a93a:86fd with SMTP id 6a1803df08f44-926a93a8716mr9270046d6.18.1798668368393;
-        Wed, 30 Dec 2026 14:06:08 -0800 (PST)
-Received: from earl.dab-ling.ts.net ([2601:46:900:b332:47fb:cff4:1d20:4f29])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9249900e86esm250485486d6.12.2026.12.30.14.06.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 14:06:07 -0800 (PST)
-From: Burke Cates <burke.cates@gmail.com>
-To: hekatombe@gmail.com
-Cc: andersson@kernel.org,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=jnpVf7/+
+Received: from abreu (ip-095-090-243-043.vkd79.pools.vodafone-ip.de [95.90.243.43])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 19A024C442F80E;
+	Wed, 30 Dec 2026 23:14:18 +0100 (CET)
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+To: "Paul E . McKenney" <paulmck@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Uladzislau Rezki <urezki@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>
+Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] arm64: dts: qcom: glymur-asus-zenbook-a16: Protect the OOB QUP clocks
-Date: Wed, 30 Dec 2026 17:06:04 -0500
-Message-ID: <20261230220604.549158-1-burke.cates@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <azVrVMEgNm1nfiE0@d846a13d4d58841d76ad46512da>
-References: <20261229225524.52753-1-burke.cates@gmail.com> <azVrVMEgNm1nfiE0@d846a13d4d58841d76ad46512da>
+	Joel Fernandes <jfern@kernel.org>,
+	Puranjay Mohan <puranjay@kernel.org>,
+	rcu@vger.kernel.org
+Subject: [PATCH] hazptr: Build hazard pointers only when they are used
+Date: Wed, 30 Dec 2026 23:14:09 +0100
+Message-ID: <20261230221412.38403-1-pmenzel@molgen.mpg.de>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,20 +70,152 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1798668859; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=Z24u71fFwuwqVbnIqpr83D9889jjPmHIcUZjP6h6AQ0=; 
+	b=jnpVf7/+DktYXILMT5J3ZnJ9Lla7w8cotSoD/MlFbgyAkAzF/QQOpCXSmfmFkp0kDfhJTz0S76o9
+	VPCU0JJm4wCCKnU6Y1wKk4njywtIb/bkQGUhnt2uoof1pUzaSb/TGUL0ejUs2D2zOOmmNeD67o0QGw
+	PjM4i2HSJ6FHDIZK/5sZysAsl0U1QMwgLebzcmP4Sfj+Gpy3GitopMV81joFmGVvs/rzJH5BmO9O9J
+	LHm5lTwtNsj/LPMzVBYH7uDbISjECgu97L+p/gLBVnDHiVsaXa7fWrkBa6eUK+2019wqI4oSCtcTWw
+	6mZPvf+Qw32FzjojessDfPp5/Hs6odeg==
 
-On Wed, Dec 30, 2026 at 21:55:10 +0100, Troels Vognbjerg wrote:
-> At the very least Asus' Zenbook A14 (ux3407na) needs the same change
-> as well.
->
-> I applied the same change to ux3407na's dts file.
+Fitting Linux into size-constrained environments, like flash ROM chips,
+gets harder with each release, so code without any user should not be
+built in.
 
-Thanks for testing! The A14 uses glymur-cob.dtsi and the A16 uses
-glymur-sip.dtsi, so this affects both packages. That smells more like
-it belongs in glymur.dtsi.
+Commit c17cd0a8e176 ("hazptr: Implement Hazard Pointers") builds hazard
+pointers into every kernel, and has the scheduler check the per-CPU slots
+on each context switch. So far, only refscale and hazptrtorture use them.
 
-Bjorn, Konrad: unless you'd prefer it per board, I'll move it there
-for v2.
+Add the hidden option HAZPTR, select it from these two tests, and use
+empty stubs for the initialization and the context switch hook without
+it. New users need to select the option. HAZPTR_DEBUG only makes sense
+with it, so let it depend on HAZPTR.
 
-Troels, I'll Cc you on v2. A Tested-by there would be very welcome.
+As the tests can be modules, they now need a kernel that was configured
+with one of them.
 
-Burke
+With GCC 12.5.0, this shrinks the text of tinyconfig by 584 bytes on i386
+and by 656 bytes on x86_64.
+
+Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+---
+
+Notes:
+    Claude Code (claude-opus-5-6) wrote the patch and the commit message.
+    
+    The patch is based on next-20261229, as hazard pointers are not in Linus'
+    tree yet. The pending patch "locking/lockdep: Use hazptr to wait for
+    dynamic key lookups" would need to select HAZPTR.
+    
+    i386 and x86_64 tinyconfig, i386 defconfig, and an x86_64 configuration
+    with both tests and HAZPTR_DEBUG build without warnings. The i386 kernels
+    boot in QEMU. hazptrtorture with HAZPTR_DEBUG ran for 40 s on 8 virtual
+    CPUs in KVM, and ended with SUCCESS.
+
+ include/linux/hazptr.h   | 9 +++++++--
+ kernel/Makefile          | 3 ++-
+ kernel/rcu/Kconfig       | 6 ++++++
+ kernel/rcu/Kconfig.debug | 4 +++-
+ 4 files changed, 18 insertions(+), 4 deletions(-)
+
+diff --git a/include/linux/hazptr.h b/include/linux/hazptr.h
+index d37792af34939..8819a0f03252e 100644
+--- a/include/linux/hazptr.h
++++ b/include/linux/hazptr.h
+@@ -169,6 +169,9 @@ void hazptr_detach(struct hazptr_ctx *ctx)
+ 	hazptr_promote_to_backup_slot(ctx, slot);
+ }
+ 
++#ifdef CONFIG_HAZPTR
++void hazptr_init(void);
++
+ static inline
+ void hazptr_note_context_switch(void)
+ {
+@@ -190,6 +193,10 @@ void hazptr_note_context_switch(void)
+ 		hazptr_promote_to_backup_slot(item->ctx.ctx, slot);
+ 	}
+ }
++#else
++static inline void hazptr_init(void) { }
++static inline void hazptr_note_context_switch(void) { }
++#endif /* CONFIG_HAZPTR */
+ 
+ /* Try hazard pointer protection. */
+ static inline
+@@ -341,6 +348,4 @@ void hazptr_release(struct hazptr_ctx *ctx, void *addr)
+ 		hazptr_unchain_backup_slot(ctx);
+ }
+ 
+-void hazptr_init(void);
+-
+ #endif /* _LINUX_HAZPTR_H */
+diff --git a/kernel/Makefile b/kernel/Makefile
+index bfa7ecfd07d82..68592b2c8b53d 100644
+--- a/kernel/Makefile
++++ b/kernel/Makefile
+@@ -7,12 +7,13 @@ obj-y     = fork.o exec_domain.o exec_state.o panic.o \
+ 	    cpu.o exit.o softirq.o resource.o \
+ 	    sysctl.o capability.o ptrace.o user.o \
+ 	    signal.o sys.o umh.o workqueue.o pid.o task_work.o \
+-	    extable.o params.o hazptr.o \
++	    extable.o params.o \
+ 	    kthread.o sys_ni.o nsproxy.o nstree.o nscommon.o \
+ 	    notifier.o ksysfs.o cred.o reboot.o \
+ 	    async.o range.o smpboot.o ucount.o regset.o ksyms_common.o
+ 
+ obj-$(CONFIG_MULTIUSER) += groups.o
++obj-$(CONFIG_HAZPTR) += hazptr.o
+ obj-$(CONFIG_VHOST_TASK) += vhost_task.o
+ 
+ ifdef CONFIG_FUNCTION_TRACER
+diff --git a/kernel/rcu/Kconfig b/kernel/rcu/Kconfig
+index b413ac69f3125..4d5a2a98391e7 100644
+--- a/kernel/rcu/Kconfig
++++ b/kernel/rcu/Kconfig
+@@ -386,3 +386,9 @@ config RCU_DOUBLE_CHECK_CB_TIME
+ 	  Say N here if you are unsure.
+ 
+ endmenu # "RCU Subsystem"
++
++config HAZPTR
++	bool
++	help
++	  Hazard pointers, see include/linux/hazptr.h.  Users of
++	  hazptr_acquire() and hazptr_synchronize() need to select this.
+diff --git a/kernel/rcu/Kconfig.debug b/kernel/rcu/Kconfig.debug
+index 7c3c6017b2660..91d0c750defe8 100644
+--- a/kernel/rcu/Kconfig.debug
++++ b/kernel/rcu/Kconfig.debug
+@@ -101,6 +101,7 @@ config RCU_TORTURE_TEST_LOG_GP
+ config RCU_REF_SCALE_TEST
+ 	tristate "Scalability tests for read-side synchronization (RCU and others)"
+ 	depends on DEBUG_KERNEL
++	select HAZPTR
+ 	select TORTURE_TEST
+ 	default n
+ 	help
+@@ -116,6 +117,7 @@ config RCU_REF_SCALE_TEST
+ config HAZPTR_TORTURE_TEST
+ 	tristate "Torture tests for hazard pointers"
+ 	depends on DEBUG_KERNEL
++	select HAZPTR
+ 	select TORTURE_TEST
+ 	default n
+ 	help
+@@ -253,7 +255,7 @@ config TRIVIAL_PREEMPT_RCU
+ 
+ config HAZPTR_DEBUG
+ 	bool "Provide debugging asserts for Hazard Pointers"
+-	depends on DEBUG_KERNEL
++	depends on DEBUG_KERNEL && HAZPTR
+ 	default n
+ 	help
+ 	  This option provides consistency checks for hazard pointers.
+
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+-- 
+2.56.1
+
