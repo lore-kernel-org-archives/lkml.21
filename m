@@ -1,62 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.160
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798592592;
-	b=CtTO1F0ejSavBWCDcXwrPjxeFdiLAbsS/zpakqN5uIeuUku3LY9lVjonlW1r5Tbmi903
-	 LsdFhQXGgBsgRyVkZlb77mkVgLiTbZQb6i+EgMO3A8bq4B+Y+WIJaAx7t/F3uYv/LdDHX
-	 EX7cIg5E+1LlydZTwLXNSWw6QwR5eFhCpQx7rlYhCNf58Bjz9zMxu1UXLU7+e7p4H5Wu+
-	 qM1flOquTb+t5ySrhg/10VnnaZYDCR+OMLKXQGSKA85BI0vkRh3P3jhIjSOlFNNudIhYT
-	 PUhEf7mqVOhd0OVEfM45qbJL1YM6kXvD+UraFVoafz7R76SkRgX8Yx9bif6YskNeCWw==
+	t=1798592600;
+	b=R3I1rSLsquDEvB0WWjsweE74aHTp6nNa5c/n8jhPrnX75MTf8LWfwjVJUT7XMY/SYIiN
+	 hNP8VI2FWmD3gdTF4GSrn8CbYKTBi9R4eWFFvUPce6k9mZ8Veegjr2UkUxQfOR3L3SaoL
+	 8VxnVE0jTky2ruTfY/GiD54zUqHS8FX2VUfBr/mgkHm8AvMJrUZ/6McW3kjCdNAoH4v19
+	 s7hf6ZJvvQE0oKn1N4wwbVYs5YEK4rp5A9bdHZKtjfxuuTlY71Kvx49tGT9youqV2ghD+
+	 l6XNYopeUNHVpRjoCfMn1LP2YCJgrJA9t7ro/Vu/kRyGStQmBsFV6OicE15+hoLS9RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798592592;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=1diNQO+rAeAJREORYY17ws4Gv9mGdXD+gIDX5NhzD4U=;
-	b=CmNeogGOJLpPv98sws/RLKJlx0FqNs27E3RyW25ecoUbFqnqsndI496jfXPFDdBz14vK
-	 CmM03Xn9CwXt6pK9HrCDyAGyidyGivkrvi9Vio89fYUn+AiA/Pb2nAnh1CCLpESsEZwqw
-	 RPHh/Slk9SUq5in7EGh6sx5Od1RlZnBtglAyFpYk9Sawt//V08KCl1J+c60eVVBFj0/9N
-	 SQ+RU4H/UvXPE80e6q4EortrGSyqYwQ0Bm8eOHBOcJ0YAg03xxCNuROljY55mbnpnYYPj
-	 2ohIdVdAA0C6R7Ietsgtnz0AaIpgPd/rCHO6eq+t4fY0G5jIZeUGSgHp6Oin0kbJS1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798592600;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=F6mbLwr4pqekxWy44VsZoSwScfYB1851T1qRe+l1p3k=;
+	b=2vATn3q8CDvtZr/j/uzqc9gOb7NCNcO+cfD97ngFyF3XZ97nPGVBJ6jl8CYBYwv5SZDW
+	 A+EF8naN7VX9jOdVTfDDkSDtFyWJOMTZzaQuvCicHMKsIf0VL2eezbfA6nZAYi48FwvQa
+	 7NUlRyccMGDpYhTLGmiWAjx5Gm+plVjWVSUarB4thF7L2EexR2lrgxg6o42APgOM/lDaA
+	 bnI4jTZ/LCQ69b4RJ0pu7DvMW9cHGNQ7iotlfwXFLvxgx4hTOHE+Lj9fIIPdlEGcBLFZ+
+	 D81o1J1eXniJwF3IvDPfkI9raSq/vjb2tmTHu5B7WwZV0uD6NjkdIXH2UIoVCL10rBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HEmXvb4M;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gBeEbd2f;
+	arc=none smtp.remote-ip=91.218.175.160
+Received: from out-160.mta0.migadu.com (out-160.mta0.migadu.com [91.218.175.160])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 685A1606A31F;
-	Wed, 30 Dec 2026 01:03:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66FBC606A686
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 01:03:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66FBC606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HEmXvb4M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52D661F000D9;
-	Wed, 30 Dec 2026 01:03:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798592592;
-	bh=1diNQO+rAeAJREORYY17ws4Gv9mGdXD+gIDX5NhzD4U=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=HEmXvb4M3kJ2F8XsF4F41s7AjEeG1KbTFQZufp1VdUZ8sM9uR23eNFs2tgbMNOm34
-	 +AbcKEEV7Qy9pMvonbN0Em/ghW0vqZOg8EpBJkQnzRYA1G1L7260enr6ai4FzLvVfj
-	 ReWKTfUrI60iY/93uuNHxwggzg7HE100XSi8usO8eZzH3EEUCGnh3xfjwkKSGHPn72
-	 c+OXCEBncGRdkFczDsRkZY3KNCfkOMPbJ6hVKQjl2BkTST+y5fyBXmwrxl+015vECg
-	 BYTfGosGAeybonfJRw7S8SDOcnvTPQxIlZHZlXQhc/8SbprlpxOJD3QtPiQ5PB9YLZ
-	 haFLX49Hox8bA==
-Date: Tue, 29 Dec 2026 17:03:10 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: netdev-bot+sashiko@kernel.org
-Cc: luowentao077@gmail.com, netdev@vger.kernel.org, jbenc@redhat.com,
- fmancera@suse.de, guwen@linux.alibaba.com, dust.li@linux.alibaba.com,
- hangbin.liu@linux.dev, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, pabeni@redhat.com, willemb@google.com,
- kuniyu@google.com, idosch@nvidia.com, razor@blackwall.org,
- roopa@nvidia.com, aroulin@nvidia.com, petrm@nvidia.com,
- antonio@openvpn.net, ecree.xilinx@gmail.com, stable@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v3 1/4] vxlan: fix multicast join rollback and
- group-used checks
-Message-ID: <20261229170310.4d630ce9@kernel.org>
-In-Reply-To: <179811334788.179043.2588362689499549910@kernel.org>
-References: <b4ed5625-4af6-429b-93bd-c8e81348b156@gmail.com>
-	<179811334788.179043.2588362689499549910@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gBeEbd2f
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=v6g4a0gCgM7arAjW6th8NcUSxe2Y48QW8QLaILyTKhU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798592596; v=1; x=1799197396;
+ b=gBeEbd2fNd971dSm4f8cyJcehHHbuXD7YH+Jw+GVckqJplcIGvPcba4hU5givMgXJGfn2vtl
+ +0HrJCIdJOAk6pjVni3wnJytHRF7ZnNg0yq9sH5T/muOzaR2iZ3kfa+e+TkeJWN9+iCg3TcMiE6
+ PMzUtAi9fJOvPyRF91CzRj88=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 834b218a486b907f;
+	Wed, 30 Dec 2026 01:03:16 +0000
+X-Mizu-Trace-ID: 834b218a486b907f
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 30 Dec 2026 01:03:17 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: 1850029304@qq.com
+CC: alexander@mihalicyn.com, brauner@kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, ptikhomirov@virtuozzo.com
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v2=5D_nsproxy=3A_fix_pidfd_setns=28=29?=
+ =?US-ASCII?Q?_TOCTOU_between_access_check_and_snapshot?=
+In-Reply-To: <tencent_E21C57DD858C7ED1CF68B799923239DFF107@qq.com>
+Message-ID: <15C1939C-5881-453C-94C9-A8993EE924BF@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,29 +64,149 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, 24 Dec 2026 11:55:47 +0000 netdev-bot+sashiko@kernel.org wrote:
-> > @@ -263,10 +270,15 @@ int vxlan_multicast_join(struct vxlan_dev *vxlan)
-> >  			return ret;
-> >  	}
-> >  
-> > -	if (cfg->flags & VXLAN_F_VNIFILTER)
-> > -		return vxlan_multicast_join_vnigrp(vxlan, cfg);
-> > +	if (cfg->flags & VXLAN_F_VNIFILTER) {
-> > +		ret = vxlan_multicast_join_vnigrp(vxlan, cfg);
-> > +		if (ret && vxlan_addr_multicast(&cfg->remote_ip) &&
-> > +		    !vxlan_group_used(vn, vxlan, 0, NULL, 0))
-> > +			vxlan_igmp_leave(vxlan, &cfg->remote_ip,
-> > +					 cfg->remote_ifindex);
-> > +	}  
+On 28 December 2026 09:43:17 GMT, Syh-Xiong <1850029304@qq.com> wrote:
+>validate_nsset() checks access to the target task with
+>ptrace_may_access() and then snapshots the target's nsproxy and
+>credential user namespace. These operations are not atomic:
+>
+>- ptrace_may_access() only holds task_lock() for the duration of the
+>  check. The target task can concurrently exec(), setns(), unshare(),
+>  change credentials, or transition its LSM credentials between the
+>  check and the snapshot.
+>- nsproxy is sampled under task_lock(), while cred->user_ns is read
+>  afterwards under RCU only. Credentials and nsproxy can change
+>  independently, so the resulting namespace set may combine state from
+>  different points in time.
+>- pid_task(pid, PIDTYPE_PID) can return a different task if a non-leader
+>  thread executes and takes over the thread-group PID in de_thread().
+>
+>As a result, the state checked by ptrace_may_access() may differ from
+>the state whose namespaces are installed, and by the time commit_nsset()
+>runs the target may have changed again. The active pid namespace is
+>fixed for a live task (setns()/unshare() with CLONE_NEWPID only update
+>nsproxy->pid_ns_for_children); get_pid_ns() is only needed to keep it
+>alive during validation.
+>
+>Fix this by pinning the target's cred and nsproxy before the access
+>check, deriving user_ns from the pinned cred, and verifying after
+>ptrace_may_access() that the pinned objects are still the current state
+>of the task and that @pid still resolves to @tsk. The pinned objects are
+>immutable and cannot be recycled while references are held, so pointer
+>identity proves that the check and the installation refer to the same
+>task state. If a concurrent change is detected, fail with -EAGAIN so
+>callers can retry against the new state.
+
+Looks good, cheers
+
+Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
+
+
+>
+>Fixes: 303cc571d107 ("nsproxy: attach to namespaces via pidfds")
+>Signed-off-by: Syh-Xiong <1850029304@qq.com>
+>---
+> kernel/nsproxy.c | 40 ++++++++++++++++++++++++++++++----------
+> 1 file changed, 30 insertions(+), 10 deletions(-)
+>
+>diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
+>index 2dcf105e8ee2..117cb596e600 100644
+>--- a/kernel/nsproxy.c
+>+++ b/kernel/nsproxy.c
+>@@ -14,6 +14,7 @@
+> #include <linux/nsproxy.h>
+> #include <linux/ns/ns_common_types.h>
+> #include <linux/init_task.h>
+>+#include <linux/cred.h>
+> #include <linux/mnt_namespace.h>
+> #include <linux/utsname.h>
+> #include <linux/pid_namespace.h>
+>@@ -409,6 +410,7 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
+> 	struct pid_namespace *pid_ns = NULL;
+> 	struct nsproxy *nsp;
+> 	struct task_struct *tsk;
+>+	const struct cred *cred;
 > 
-> [Severity: Medium]
-> This new leave runs for both callers of vxlan_multicast_join(), so it
-> also runs from vxlan_changelink(). In that path, can it leave a running
-> device with no membership for its default group?
+> 	/* Take a "snapshot" of the target task's namespaces. */
+> 	rcu_read_lock();
+>@@ -418,11 +420,6 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
+> 		return -ESRCH;
+> 	}
+> 
+>-	if (!ptrace_may_access(tsk, PTRACE_MODE_READ_REALCREDS)) {
+>-		rcu_read_unlock();
+>-		return -EPERM;
+>-	}
+>-
+> 	task_lock(tsk);
+> 	nsp = tsk->nsproxy;
+> 	if (nsp)
+>@@ -433,13 +430,14 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
+> 		return -ESRCH;
+> 	}
+> 
+>+	cred = get_task_cred(tsk);
+>+
+> #ifdef CONFIG_PID_NS
+> 	if (flags & CLONE_NEWPID) {
+> 		pid_ns = task_active_pid_ns(tsk);
+> 		if (unlikely(!pid_ns)) {
+>-			rcu_read_unlock();
+> 			ret = -ESRCH;
+>-			goto out;
+>+			goto out_unlock;
+> 		}
+> 		get_pid_ns(pid_ns);
+> 	}
+>@@ -447,8 +445,26 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
+> 
+> #ifdef CONFIG_USER_NS
+> 	if (flags & CLONE_NEWUSER)
+>-		user_ns = get_user_ns(__task_cred(tsk)->user_ns);
+>+		user_ns = get_user_ns(cred->user_ns);
+> #endif
+>+	if (!ptrace_may_access(tsk, PTRACE_MODE_READ_REALCREDS)) {
+>+		ret = -EPERM;
+>+		goto out_unlock;
+>+	}
+>+
+>+	task_lock(tsk);
+>+	if (tsk->nsproxy != nsp) {
+>+		task_unlock(tsk);
+>+		ret = -EAGAIN;
+>+		goto out_unlock;
+>+	}
+>+	task_unlock(tsk);
+>+
+>+	if (pid_task(pid, PIDTYPE_PID) != tsk ||
+>+	    __task_cred(tsk) != cred) {
+>+		ret = -EAGAIN;
+>+		goto out_unlock;
+>+	}
+> 	rcu_read_unlock();
+> 
+> 	/*
+>@@ -522,11 +538,15 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
+> out:
+> 	if (pid_ns)
+> 		put_pid_ns(pid_ns);
+>-	if (nsp)
+>-		put_nsproxy(nsp);
+>+	put_nsproxy(nsp);
+>+	put_cred(cred);
+> 	put_user_ns(user_ns);
+> 
+> 	return ret;
+>+
+>+out_unlock:
+>+	rcu_read_unlock();
+>+	goto out;
+> }
+> 
+> /*
+>
 
-Looks legit, please fix
--- 
-pw-bot: cr
+--- Thanks!
