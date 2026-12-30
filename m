@@ -1,47 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798631422;
-	b=S21+UEalJhgqw7Exhj7NEUxBdqgY9OeTjG/s4Q6vLScprGTTc1udYLhCWqNUR6wvO9GA
-	 wDne64nxpM8lTcfKC5Ow3+ZCuLul7j/zkz3wn1omrfPeLiGUGRFw2EtVjjxmC+92Eejzm
-	 n0dJ73FwRFP1uUKXfP66R+8iE3P8ll6ZL9ywgKUCqqEjh0rhlP/kUbsmaWzY6KETUoOVk
-	 C7ksFgpmLF/KVptIBxChbyHHBh9sZ8DQQw+Kr/rELZmOkRzos8zo3zvBW8QrPzsRTYuZf
-	 Nw9WPQt4G8d63wop6cwEpo2EuNg3xwmKnHmyJHy6FeUa68hsD4+YrQ/nenPgN3YlZPg==
+	t=1798631495;
+	b=T6UcEG82O6K5Z8SeiOjCyj08d9EROWkydE5gEQbrFK7ixecsfnZAXMTXDqj8m4P3RhtX
+	 6a0higvqzu+dKgbBHNjMQt6HSPBEtI8jynDSRd0dfWctqPjhGBdE0cRFEN23/Z/0CS/LM
+	 BLGE/SKiUCa7MCF1fmmxQRlSoL5TUSDjNWIZdBssVfGJpS/SHjVTVPykFGBHA12pe2ibV
+	 l+mEp1/jz/4lQGF44H3vrAk76foSvY3Ia1kWTeMU6Lg/6lXXcQDIL6zvHJGT2pe2GWehL
+	 Ea0EBNKpEOcoRlIcguFgrGTpuUpds0k3SLpglzD5HDlgNkPkbPQ2YXUAkxHjOFcw4dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798631422;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Fd4gWv6oDW5ETP5ExY43X2o01fkLk8yjbXMDjMYihcE=;
-	b=zxPXv3PA6+CYfdDMQeWJPimuwvAffSvBrrY6XEVYkYbMIvNBIVQP2jYS1L+FJrKFI1yC
-	 9G5ZpoiRphsgyNiDfp1FKsEdvmME/x0eGHc2OvpXbcsmdFZ7OTLGA3rhlmhhO1Dx085oN
-	 vaS3TVpwHj0fU5KKWTK9iyZf1kjn4MB6Mk0d0ZUmAzVLr/eS7xTUgWEv1AGmrgAPyFije
-	 tKWxan9FwNXmPOgrN9pWijKM5BggqkjTNu7ckTfMU+l3dtjUBakb69M2NHxuRmePFF1tI
-	 8ehmUVVKaH06sLaIaf0v6b/eb/oa1ROk+Wx9IGIEzIDiNMDVKRmFpPvY9eFbuKaY2fQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798631495;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=esIk0oL1JXvfRdE121f6hBVFOU+cf8vTI0y/bculnfI=;
+	b=IFa2RmUFAHLkfTaNRF6hp54QdNyoJoJFevd+nVlsTVS7dgwUTnFBnVUQ9lS+60MNdJ9h
+	 o2S2Yvgi27ciZNyM0F7cDoSlwXtlC8JRT7JwEkMon8twcQSFB69XiL8gjNaBLT3zwRNWh
+	 4sPYwFDk1Z+hdF5OTQOO+Hu+4nXMzTfoet4e6fYvKie798N17Ss4yM0Bpai5loQDQKeuC
+	 MwA7U2+Ni6qP6dGgV9kmgBC+e6tMpjfJDI4qC7TFWosgtExDxtjtHBK/doolmkQ30ZDeX
+	 3CjSXm1mvfnW7X5OevF5SSQO2Vl8Mz1FLaqpRClpoH+9g8FVaGigSb6cXiW7sKawQ3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gel+bQJH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OAiS3ryK;
+	arc=none smtp.remote-ip=74.125.229.5
+Received: from mail-dy2-f5.google.com (mail-dy2-f5.google.com [74.125.229.5])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06C44606A31F;
-	Wed, 30 Dec 2026 11:50:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61903606A682
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 11:51:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61903606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gel+bQJH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 962FE1F000D9;
-	Wed, 30 Dec 2026 11:50:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798631421;
-	bh=Fd4gWv6oDW5ETP5ExY43X2o01fkLk8yjbXMDjMYihcE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Gel+bQJHCYxQh0Kthht4khCemNFoY76THGiHLfDGyn+LbJiEaATIe/HtdYCwz34Qq
-	 fZuQlI9xh1nC5xlOoDMqjzYTzN/j1KV5OFtZGj2ahj/a8KwfN4VzY5Avv6Z1sukGva
-	 ZuQ66dLSpktiLsCXCca1bHO5pKwYtoIfGw55kIveRx56XVx0/1h0xMqo4RTZ7gIiIH
-	 5P2CMuekxgusMPQ3gifpNoHrLSE8S9ql7ZP1Uz0ufXuGEw2DSmM6thTP1DYhwZXvcG
-	 iTs6tO0B7XxoMKdl2d6KgdDmQ5LXowPh3PrZB2Whr8zAcv80sHlqiGkYddjd2QLB7j
-	 OIahqvJv7OBqQ==
-Message-ID: <22d1ca51-fc62-4232-b197-9505add80e8f@kernel.org>
-Date: Wed, 30 Dec 2026 12:50:17 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OAiS3ryK
+Received: by mail-dy2-f5.google.com with SMTP id 5a478bee46e88-38ab487eddaso2094234eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 03:51:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798631494; x=1799236294; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=esIk0oL1JXvfRdE121f6hBVFOU+cf8vTI0y/bculnfI=;
+        b=OAiS3ryKWup/I2RschtaD/sSae838OoJ8hIB/08IE4j4cVuvn1sAGeSvsHnMrTNBdn
+         nJn9HKwx8HyC9FC8G68WEKbmDdWhiUEhrlDIur539Z7m1P+9qxghbPD1XZKZ3algOwcq
+         Sp4AZUj6NPMGdBHRzFqb7hMHfPlsh7rKnLH9VPfGA72aRXvQOr0GTLnBtn8a31nwxHKl
+         lhqFV7mYjv8jt8BwFT2pS3jZc4xSRxGWZOY9vLEV5722xb9tT2ppCeg4bgKz9bSjTK7l
+         fDdgxzv8AiOKhED477Qt7hLAeuKzw2NspmjsrG0/fz6FMq3kWXq/lMA4+f6L5+kw4U7T
+         PBkQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798631494; x=1799236294;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=esIk0oL1JXvfRdE121f6hBVFOU+cf8vTI0y/bculnfI=;
+        b=pSx8ivHI11zmhNe6xDP+a8pUuLGlK6GxR7X9m5IS8AYAZv07SZLjT+a1ANAS+83zj2
+         0rd9M9k9ZdgDkrzRGt0TOiwSIAx+B2pXPbzpTnrjfyBr1xnjGTV0XZ4O/aIC1yb6XBwT
+         b/qHpUw8dYi9Vfa/OEdXWZRQ7+MbaU504VWxadLb7d0OPGHoIJwFPN4hysnOakHe5g12
+         1+L7S+7oLY4uXlGFnvKP2WiO6R7lK5L5iJ1e7e5KKXBWn12e1zlbeswhurZHDzfgZk+q
+         JN4vY6i6/abzndlYhnhlUeCf57UnVEvWSBXytMJYRncB/Yc52dcdqgg5URSo6gfqayBh
+         u1QQ==
+X-Forwarded-Encrypted: i=1; AL+hErH354cqhR4QH15Q6s4f7lwacCZHElatokD7yUgPVGcSqvl2bYSbW9kzzN1nbIWOewlHhQ5jxKPnJioCtwE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH2v7ezg/qN9lUKXB20uboPQ/Waipslt4cBRjM59BmO8ByV8m53
+	6/nupTPAdxgpFQiiMQC4BMCGRLjbkeicgJCgdPb+8wmMX4EfWno6HdE=
+X-Gm-Gg: AZFdTZe5FbHfl0CUh0hwjgA/vYKr+i/BEKRXixfbgby/kYJ0bUIxsoMfXo3T2ltYukC
+	BKYA187qCwzgUPu06y5l9nds5y6LSVIlNwHrQz9WfjpJeQVdU20ou+pJD6iK6/92y0MLdcYr7Yc
+	Wpv2VhCOCCo3AU84VQnXipGnQzV7KQQyP5VqhesKCHBebe+xhsd6PfkTYUgmJrtOIbHvLhcqrUe
+	NDrR8NoJbKsJgIGR4GmFQ75FNJN7JscDjhj5lQtN8Ye1rW55jfsl4lpJ6iGqz3xg03OdhVkPiBe
+	+p0xyuk3xMQAtJs3beeGksRdYgu+BW/NFd3uPSXFaOG/wXnLa1C7ZHFPgGXmlPyFbx9XQjp6udA
+	C2LsF428NF46H+Ve0DBmu6v4Eierg18Ijlyf39UxeUcoDLQ4h2ctbrTMy1Zh3U66QYNSOsZPelE
+	WcKj7NFkGLANO0+wi0qV4ngEKJ/rEjpnO1eVQ199ZydhDzuhNynfpenyuab1ej4dL0fSZU1IN76
+	OaqXx7DfSQKndF3x72OLW12l3yprXa4mC/tUNNl4+Ie1nNEtiy4oU/RQ5QyAE+LbQJzlCUPZENZ
+	0p/pMGr0KtlsbJNK3FMAE1oQVm+VjAGbcB/stMVIKHvC7SM=
+X-Received: by 2002:a05:7300:dc05:b0:38a:45de:f6d5 with SMTP id 5a478bee46e88-38b182d2085mr35000958eec.7.1798631494391;
+        Wed, 30 Dec 2026 03:51:34 -0800 (PST)
+Received: from localhost ([2a09:bac5:3faa:11c3::1c5:155])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38bfd67a38asm84036987eec.3.2026.12.30.03.51.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 03:51:33 -0800 (PST)
+From: Murali Krishna <muralikrishna2444b@gmail.com>
+To: Philipp Weber <kernel@phwe.de>
+Cc: Murali Krishna <muralikrishna2444b@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Courtney Cavin <courtney.cavin@sonymobile.com>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net] net: qrtr: Don't let remote nodes change local services
+Date: Wed, 30 Dec 2026 17:20:37 +0530
+Message-ID: <20261230115104.41816-1-muralikrishna2444b@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261229135304.454244-1-kernel@phwe.de>
+References: <20261229135304.454244-1-kernel@phwe.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,42 +110,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Subject: Re: [PATCH v5 2/3] iio: accel: bmc150: take the lock before checking
- ev_enable_state
-To: Gabriel Rondon <grondon@gmail.com>, Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Maxwell Doose <m32285159@gmail.com>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org, Stepan Ionichev <sozdayvek@gmail.com>,
- Yash Suthar <yashsuthar983@gmail.com>, stable@vger.kernel.org
-References: <20261230092048.59286-1-grondon@gmail.com>
- <20261230092048.59286-3-grondon@gmail.com>
-Content-Language: en-US
-From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <20261230092048.59286-3-grondon@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 30-Dec-26 10:20, Gabriel Rondon wrote:
-> bmc150_accel_write_event_config() compares the requested state against
-> data->ev_enable_state before acquiring data->mutex. Each axis has its own
-> event enable attribute, but all of them share ev_enable_state, so two
-> concurrent writes of the same value can both pass the check and then both
-> call bmc150_accel_set_interrupt(), which counts users.
-> 
-> After two such enables the count is 2 while ev_enable_state is 1. The next
-> disable only drops the count to 1 and clears ev_enable_state, further
-> disables return early, and the interrupt is left enabled.
-> 
-> Do the check with the lock held.
-> 
-> Fixes: 3e825ec98d36 ("iio: bmc150: introduce bmc150_accel_interrupt")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Gabriel Rondon <grondon@gmail.com>
-> ---
-Reviewed-by: Joshua Crofts <crofts@kernel.org>
+On Tue, Dec 29, 2026 at 02:53:01PM +0100, Philipp Weber wrote:
+> Murali, if you have already started on this, please let me know.
 
--- 
-Kind regards,
-Joshua Crofts
+Hi Philipp,
 
+I haven't started on this, so please go ahead. Thanks for picking it up.
+
+One thing: qrtr_endpoint_post() still passes the node from a NEW_SERVER
+payload to qrtr_node_assign(), so a remote can still claim the local
+node, and a BYE is sent for it when the endpoint goes away. With
+955ca0b401da ("net: qrtr: ns: reject BYE from local sockets") that BYE
+is ignored, but without it the local services are still removed. I
+tested both with /dev/qrtr-tun. Ignoring the local node in
+qrtr_node_assign() as well fixes it, which would help if this gets to a
+stable tree without that commit.
+
+With 955ca0b401da applied, the patch works as described here:
+
+Tested-by: Murali Krishna <muralikrishna2444b@gmail.com>
