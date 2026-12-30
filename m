@@ -1,64 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798648325;
-	b=MCP9dt0NMKReA6HzuVyHZRS3hrMKyUIjG7spyrL8FXirD2nwkvgrv3LgsCB6bypi7eXo
-	 flcT/qECWKibkiqNJmFprZHTAjqAXeKkoHjGfAYAyf6/fTb1VJsL7h4/JHz1wPfpxlvPb
-	 RTF9UCdol7kGwAo7wEuBnE8nbuGP87jjhJmYVx8Rh3r4BH2Jf+1H4uTh2JaQHnz6D+Lk1
-	 HDJ0zfEEWlL19TS3eeE8XA41ACXQBm2v+GEy9YaI4vRseIFzNvnwsKzn5BJDEVFfACejb
-	 NIKTr/9pBH21nFY9jeLgIRXWzsaDG/6qQ1t2I74szMiR+CVQf/9lRPMTKZnC1QlyLcQ==
+	t=1798648383;
+	b=OxwyBHTyPH5P4Xq3Rc6KBBDlTigAuy98QUYGzjtHq1jYchcN2yOdfpzMZvy+kdbVKuQj
+	 f+hMdJnQ3M1XGvp6wcanMY8UapjqEsAIoCmGZCTVT+2nMEpDh2zVkgWch+6YfBkrw4/ZT
+	 hrkSiFkjuCgk7xLKG6UEV6/krp+mQBYEsDqBaqTC1DxdMtvnfP1tK2VZW8v73mJi6hvPi
+	 cy6GY1GqcTi1ksEQxLbKzRiuS7bkC3tos3JfbiNif3NOI/MyCDtT9ERntGI1m+UAPO7GE
+	 6wfkO1WjZFid7AeTr68dDpDVc9AUgFOlOstIKq5TWihb1ld0EK5cUigh1kpDbX85yCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798648325;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=UHOBQcV/PMi/9gC9eZDcCk5wm5SzZC/bpky5zkim5J8=;
-	b=kuMByLbshwHXXLjoTkkMDvuwyPgRfLQ7KD05JqRX70DdFeUHMGh9iZRlhT2drkY6FzWx
-	 yeg5+IQJPiVBZ02QwGauw1Jv1HhM7KAhwzuh4ve8ppD9sDPhOFfAf244Kg18yQAu+cr9M
-	 59VVhY1PWBkPKfHrbWFliMGRt2qHLG1TqKo/Ory3B5L9eTRXjUGFts5QQxRFpb05J3AhJ
-	 nMI0uZ+TEIQLYnegIzju7kQL5S70pjLAhSiK1dGcfjWvlQeDtFLNDcEP5emsknz99IRXk
-	 USH9wMBdGOPDI1I+hSSQc1EOHaWeuLEIeA8XjgJxJ57QmdTSxqS86TiALsPdVpwvxDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798648383;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=G24V9jvne7uHlRHgJKd2yMJ2x/aSsefYk5gySxTEEiM=;
+	b=el6QGqVjbDhZaSaILUmknalcO0jjmGWktUy0DCRjVZZDWklAKlGoJWBKcQt+1u3g7G5X
+	 dfwkXuTsMFjgduob4q/lgx1rNMEsAwWRUmzfHOOAZNhjUd7j7oYWfD2kMRDilVx1B1x7U
+	 ERAcTtH6sZ4KZ5knpnE69QCiIYm4qMxAWAbgIowMrwjRI6m/TZPYZvklfUBpLQ+O0sOt2
+	 NKzUSqflWDOSxqbXlD9dSpuYzHOFtpAIFJD3PVphjXHkFyypBoi25d9XVCYeGuVd3e6jW
+	 BR8ryf6mz50hu1b7alVcGcwkmPVtqbnY4hnIdXwMAK7NGHpkaKFMN5t8P250OlJgg5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZZTRksPm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jyC2w0bx;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0554D606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:32:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6B6B606A687;
+	Wed, 30 Dec 2026 16:33:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6B6B606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZZTRksPm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAA8C1F000DA;
-	Wed, 30 Dec 2026 16:32:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798648324;
-	bh=UHOBQcV/PMi/9gC9eZDcCk5wm5SzZC/bpky5zkim5J8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZZTRksPm/7+MFgq03fDckKWpDjemhUr6t+eti8U9GXwouKpv1vIizdQ4qAWHqyln9
-	 mrem0BKdt6fiGURlveBA+Gd3ETLQC9adC7nWEUdJtscwDoHpWgvx4lSG2su1FST+5v
-	 0ZIYdZJhdBPzNR5fdrTuMCNCY0Kz8VuSIef4rv8uITN4Dhx4mWUL2l9jK4AYebKGul
-	 2ghZTlp52jXbztNY8oFCtFRvKeZphpMkElGWV8P+VIiICkOmACKqvxYjUXBp39D8K0
-	 XXQmbR3X4hGM3h194JUVQoLsr12wwDmN1Rj4qtPqgOp3rB4FuKuia453OegsVRBaKW
-	 ff6Oy8YpUfHwQ==
-Date: Wed, 30 Dec 2026 17:31:57 +0100
-From: Gao Xiang <xiang@kernel.org>
-To: Chih-Chun Tsai <noiroao@gmail.com>
-Cc: Gao Xiang <xiang@kernel.org>, Chao Yu <chao@kernel.org>,
-	Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>,
-	Sandeep Dhavale <dhavale@google.com>,
-	Hongbo Li <hongbohbli@tencent.com>,
-	Chunhai Guo <guochunhai@vivo.com>, linux-erofs@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] erofs: tell 4-byte extent records by their size
-Message-ID: <azUx_TaqPZRp7R99@MacBookPro.fritz.box>
-Mail-Followup-To: Chih-Chun Tsai <noiroao@gmail.com>,
-	Gao Xiang <xiang@kernel.org>, Chao Yu <chao@kernel.org>,
-	Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>,
-	Sandeep Dhavale <dhavale@google.com>,
-	Hongbo Li <hongbohbli@tencent.com>,
-	Chunhai Guo <guochunhai@vivo.com>, linux-erofs@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org
-References: <20261230083850.696126-1-noiroao@gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jyC2w0bx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798648383; x=1830184383;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=G24V9jvne7uHlRHgJKd2yMJ2x/aSsefYk5gySxTEEiM=;
+  b=jyC2w0bxfH315t9aehMKUVcTqQGJnTnvKTI3MYtzUBsIfor92yYZ1oSx
+   6BMsFGw+xnswMmYfkXlox3/YcQvk0/9dU6EMZSDhLNFzzE6Uamcgo8NoG
+   PUoltMeaLey0zBeZVuaXHUyy1KYJ3nmnxPzeedojhtbrOcJlpPWyY7+0x
+   E0sj3VpmaXR68b5rP9YTNogZyzo/obJYEJjkBcge87pEagkUotq/X7QQz
+   bIXGRHfUvG+SJWcAfjcqltJIE6IMPTieIkLB2s/kvuawNHKcA5BPQ4dP5
+   ZEvMIP+lgalME2jWkiTg6Bj6NKGpXFlHLAbqGd2UGvVEzpZGE0c268FWJ
+   A==;
+X-CSE-ConnectionGUID: OlHYONJPTryohG8j2GNxEg==
+X-CSE-MsgGUID: 5fVlyccCS1Gr0qUE1jUlgg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7492659"
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="7492659"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 08:32:02 -0800
+X-CSE-ConnectionGUID: rBznQVMdQGGSQfXsdbiLRQ==
+X-CSE-MsgGUID: ukP0SzLNQpqTxOovpouO1Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="20690389"
+Received: from 9cc2c43eec6b.jf.intel.com ([10.54.77.29])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 08:32:01 -0800
+From: Zide Chen <zide.chen@intel.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Andi Kleen <ak@linux.intel.com>,
+	Eranian Stephane <eranian@google.com>
+Cc: Chun-Tse Shao <ctshao@google.com>,
+	linux-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>,
+	Zide Chen <zide.chen@intel.com>
+Subject: [PATCH v2 01/23] perf/x86/intel/uncore: Fix PCU occ_edge format and add occ_edge_det
+Date: Wed, 30 Dec 2026 09:19:55 -0700
+Message-ID: <20261230162017.511945-2-zide.chen@intel.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261230162017.511945-1-zide.chen@intel.com>
+References: <20261230162017.511945-1-zide.chen@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,66 +91,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261230083850.696126-1-noiroao@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Chih-Chun,
+In {snbep,ivbep}_uncore_pcu_formats_attr[] (shared by SNB-EP, IVB-EP,
+HSW-EP, and BDX-EP), occ_edge was mistakenly defined with
+"config:14-51" instead of "config:31".
 
-On Wed, Dec 30, 2026 at 04:38:50PM +0800, Chih-Chun Tsai wrote:
-> z_erofs_map_blocks_ext() walks 4-byte and 8-byte extent records in the
-> same loop and takes pa == EROFS_NULL_ADDR to mean 8-byte ones.  For
-> 4-byte records, however, pa comes from the disk, so a corrupted image
-> can hold that very value.  ext->pstart_lo is then read from its 4-byte
-> records too, and for a record at the end of a metadata page that field
-> lies in the page after it:
-> 
->   BUG: KASAN: use-after-free in z_erofs_map_blocks_iter (fs/erofs/zmap.c:553 fs/erofs/zmap.c:780)
->   Read of size 4 by task dd/67
->   Call Trace:
->    z_erofs_map_blocks_iter (fs/erofs/zmap.c:553 fs/erofs/zmap.c:780)
->    z_erofs_pcluster_readmore (fs/erofs/zdata.c:1822)
->    z_erofs_readahead (fs/erofs/zdata.c:1902)
->    read_pages (mm/readahead.c:174)
->    page_cache_ra_unbounded (mm/readahead.c:315)
->    filemap_read (mm/filemap.c:2874)
->    erofs_file_read_iter (fs/erofs/data.c:469)
-> 
-> Go by the record size instead, as the code above the loop does.
-> 
-> Found with a coverage-guided fuzzer that mounts generated images in a
-> virtual machine.  An AI coding assistant (Claude) traced the cause and
-> wrote the patch and this text.
-> 
-> Fixes: 1d191b4ca51d ("erofs: implement encoded extent metadata")
-> Signed-off-by: Chih-Chun Tsai <noiroao@gmail.com>
+In hardware specifications, bit 31 of PCU_MSR_PMON_CTL is named
+occ_edge_det to distinguish it from the generic edge detect bit
+(bit 18).  Later platforms (KNL, SKX, etc.) already expose this
+field as occ_edge_det.
 
-As sashiko suggested, could you drop "pa = EROFS_NULL_ADDR;"?
-https://sashiko.dev/#/patchset/20261230083850.696126-1-noiroao%40gmail.com
+Fix occ_edge to cover bit 31 only, and add an occ_edge_det format
+file (new ABI) so the spec name is available on all platforms. Keep
+occ_edge as an alias so existing users keep working.
 
-Thanks,
-Gao Xiang
+Fixes: 7c94ee2e0917 ("perf/x86: Add Intel Nehalem and Sandy Bridge-EP uncore support")
+Signed-off-by: Zide Chen <zide.chen@intel.com>
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+---
+ arch/x86/events/intel/uncore_snbep.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/fs/erofs/zmap.c b/fs/erofs/zmap.c
-index e0d5987b742b..419752048037 100644
---- a/fs/erofs/zmap.c
-+++ b/fs/erofs/zmap.c
-@@ -538,7 +538,6 @@ static int z_erofs_map_blocks_ext(struct inode *inode,
- 		} else {
- 			lstart = round_down(map->m_la, 1 << vi->z_lclusterbits);
- 			pos += (lstart >> vi->z_lclusterbits) * recsz;
--			pa = EROFS_NULL_ADDR;
- 		}
+diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
+index 26bac8b06eb1..f9d7a579373b 100644
+--- a/arch/x86/events/intel/uncore_snbep.c
++++ b/arch/x86/events/intel/uncore_snbep.c
+@@ -512,7 +512,7 @@ DEFINE_UNCORE_FORMAT_ATTR(thresh6, thresh, "config:24-29");
+ DEFINE_UNCORE_FORMAT_ATTR(thresh5, thresh, "config:24-28");
+ DEFINE_UNCORE_FORMAT_ATTR(occ_sel, occ_sel, "config:14-15");
+ DEFINE_UNCORE_FORMAT_ATTR(occ_invert, occ_invert, "config:30");
+-DEFINE_UNCORE_FORMAT_ATTR(occ_edge, occ_edge, "config:14-51");
++DEFINE_UNCORE_FORMAT_ATTR(occ_edge, occ_edge, "config:31");
+ DEFINE_UNCORE_FORMAT_ATTR(occ_edge_det, occ_edge_det, "config:31");
+ DEFINE_UNCORE_FORMAT_ATTR(port_en, port_en, "config:32-35");
+ DEFINE_UNCORE_FORMAT_ATTR(rs3_sel, rs3_sel, "config:36");
+@@ -732,6 +732,7 @@ static struct attribute *snbep_uncore_pcu_formats_attr[] = {
+ 	&format_attr_thresh5.attr,
+ 	&format_attr_occ_invert.attr,
+ 	&format_attr_occ_edge.attr,
++	&format_attr_occ_edge_det.attr,
+ 	&format_attr_filter_band0.attr,
+ 	&format_attr_filter_band1.attr,
+ 	&format_attr_filter_band2.attr,
+@@ -1600,6 +1601,7 @@ static struct attribute *ivbep_uncore_pcu_formats_attr[] = {
+ 	&format_attr_thresh5.attr,
+ 	&format_attr_occ_invert.attr,
+ 	&format_attr_occ_edge.attr,
++	&format_attr_occ_edge_det.attr,
+ 	&format_attr_filter_band0.attr,
+ 	&format_attr_filter_band1.attr,
+ 	&format_attr_filter_band2.attr,
+-- 
+2.56.1
 
- 		for (; lstart <= map->m_la; lstart += 1 << vi->z_lclusterbits) {
-@@ -546,7 +545,7 @@ static int z_erofs_map_blocks_ext(struct inode *inode,
- 			if (IS_ERR(ext))
- 				return PTR_ERR(ext);
- 			map->m_plen = le32_to_cpu(ext->plen);
--			if (pa != EROFS_NULL_ADDR) {
-+			if (recsz <= offsetof(struct z_erofs_extent, pstart_lo)) {
- 				map->m_pa = pa;
- 				pa += map->m_plen & Z_EROFS_EXTENT_PLEN_MASK;
- 			} else {
---
-2.50.1 (Apple Git-155)
