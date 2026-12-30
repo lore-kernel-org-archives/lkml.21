@@ -1,59 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.128.210.58
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798653442;
-	b=wLzlpvcAHahLMycc0KSh7IWiAC9dA8au+yMaHcjuFnuzrkZN7f4ANvTJBGNBHr9G0f5o
-	 nr2bjj+g/q4VjiUvXnTS+kIzs3Tkc2Umi7IbagUFF6bQhDPvYMrs+M4Ghttsn6rm9aEHt
-	 UC92nZdceOaOtMFPsV1x09y6KUEMGiOiwqwaBvYBjehVHJt8fj/+ZzN7wpfuauJGEej8b
-	 jeGadlyDnHQb3+1nl9MwPWOAWLIoGm4Uln4oK8To8mXffDhyZus53X0vz4yp56j1YWPdG
-	 IXxG+05s5FY1N41o27BaSujMFoCGTK7T6g7kg2APe6vfKFTjxPVLubSUry/YEIin5bQ==
+	t=1798653452;
+	b=Z7Wk5jhGHjQyfZ0qoFgLWK5SqqzHqqkzx5IZaM8+IHEksgHTmBfYiGJqgTCzuuzPd6y5
+	 UPBvW/8UdmUMabLh3XzDQ40jGAmGHYjDJnCeu0HyzdPg8jiub0IGFvB/x2dJ5rV0twMjo
+	 PLe5bkgcHMkpL557cR1nybBE5cIwH9LIFO8KzW7lmHTb8TPhID537AC09I8ZpVlzr4yIN
+	 ABfJgY4C46X85VYG22Jy/i0XO822W798tGDVcrgx/ABOzMgKQKIDPyWdgRDMepoy50u7M
+	 Jp4GnI9zJF/Efnr67ufVPN0eME2vWfcZMCnrh4VVIxzW30l3yrRf0KBpwbfhjVvq2Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798653442;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Y+80v/ro3a88awFS8I5Wx0PEwh01JT2ibe3x0Yv3Nqk=;
-	b=Z9SbTE/8DIph3gV0Tq9VQ2wRLVZ6XBO42E4koaOtHZIflZlzExyVvcVqVClCG4x1by5b
-	 iUYzQuKh77sZpIxtVJS+QtvEyt5R1CmJpNsCzzVBcweA3ipY9QGaZons1ml/uPRrFxJ54
-	 zTBnDjVQF87OCn61GVi/Uir4DCHn5T6bafIKr3ry+lHky6ENL6hf5mBm6/5Yp0xEXkGKy
-	 A87kRsezO1IAhSOvlvxH3kK2+DVgOCZbPMf3c8jLB6FTk2kgealPa8S3AbWaOLXeQFyz4
-	 9pPKetUo9TziLvXAgXy+Rrwb5ZS0ZdahYOW1lGi0HboWYEGM2cqEeCswq33PUzQWMTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798653452;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=tYwidot9oj0nwHwpVsF8jtd5U1tM9DF7lc2H8sWMoso=;
+	b=J2W8atD68mdvSENcgutykusOtAcwfW+v40QKp6Fl3mjFjUIoKT3DtQ4xsMGtj1t4JNOq
+	 sdQnjRDfrEwzZ3eDmKe3oOCu6676GHrNaIFW+OCI8XY2xQ87ofSEFuYSCJ1rDC53847uj
+	 9gBjxzXsALlQFDL8N95k0uK9OoCaX3LEVFVg1ML5ZgERMJ3w7cZvK7xqz5QCThOoUmiFB
+	 0tR8fQHSZwxn3kOiHJ/AhCUIjTQOt/cuUbTwzzh7DFGhQs6e+nZUhvh4PvSVq91Rm+w97
+	 kb9Xu6vOOwQTwPqEraIDwbvgO/+hZmSHkSLOIjaDUJ58pstYyFNzjbWzX9bZmlNZMWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=librecast.net;
-	spf=pass smtp.mailfrom=librecast.net;
-	dkim=pass header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b="cwV/G0Nk";
-	arc=none smtp.remote-ip=185.128.210.58
-Received: from bregans-0.gladserv.net (bregans-0.gladserv.net [185.128.210.58])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K31UMFnS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6953B606A31F;
-	Wed, 30 Dec 2026 17:57:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6953B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=librecast.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=librecast.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF0BB606A683
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 17:57:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=cwV/G0Nk
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=librecast.net; s=2026110900; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
-	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=Y+80v/ro3a88awFS8I5Wx0PEwh01JT2ibe3x0Yv3Nqk=; t=1798653439; x=1799517439; 
-	b=cwV/G0NkCJ+XWnJ1622ksBD+cvq0sB7FF7h0sPHEHMJW6MKhEyZ6f2Kmof5+zj7A0dEuX6uMh5O
-	O0CwEt6DGkMUROEdbc3Is/3zy+eFGSU7Vc9hxrnDE6YybFP+MOE6l4KCv+ZmiuKWxUtvYugKhCBy0
-	lWziX21L6MJnfgiOEZgBPfB2XbfLqBuQW8bRRFrbZg0iubSdjuFD/4GmpBCxXiPWMvuXYPp8Juu7Z
-	7zk5BB2eB4hyOMvGNH2qB8q60jCbOeXad/BM+gx6xNrNTb/Z8PRWFXX7G6nAusDOFAjm3BSArttlH
-	0boOTJQ+qYfB4rQ5L14JeUREPA55hwi+bnjg==;
-Date: Wed, 30 Dec 2026 17:54:57 +0000
-From: Brett A C Sheffield <bacs@librecast.net>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-kernel@vger.kernel.org, akpm@linux-foundation.org,
-	torvalds@linux-foundation.org, stable@vger.kernel.org, lwn@lwn.net,
-	jslaby@suse.cz
-Subject: Re: Linux 6.12.124
-Message-ID: <azVFccdQ2HtE334I@auntie.librecast.net>
-References: <2026123028-amusement-survey-0212@gregkh>
- <2026123052-passably-asleep-5e84@gregkh>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K31UMFnS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E6AB1F000C2;
+	Wed, 30 Dec 2026 17:57:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798653452;
+	bh=tYwidot9oj0nwHwpVsF8jtd5U1tM9DF7lc2H8sWMoso=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=K31UMFnS5R/EsR9yqd292dKOmlG10AMJL+g2n+aq4ovHma6cJ6S9R7GaYM3lsCAz5
+	 IhST6ZIMk2ItAVvJ/DLUdQBqeaPiGAyayCN/51jr+kHSODY29V3Zx+bj+x8wWyCTnz
+	 Ep6mKW0BdBlqaTFbpRHI11QuUo36h/Tf3lUZbF+epIXGKwqfI6YWbXhYobU8JOVCTr
+	 Vlr3ljJeguldtuvJkHhau0VBoxjuU3feUXvSFGWT80zlxBGDRyTTmIls3yKEVA+DhX
+	 widR3CTB2Uok7sR68M/Ku1qC0QuI2nFORW9Yc53ay6s+LnugxGFsbVEGLjbj1gEH0b
+	 5yu1r8mK1VuKA==
+Date: Wed, 30 Dec 2026 19:57:28 +0200
+Message-ID: <d6083d3a1ba4f812f846f66af296224a@kernel.org>
+From: Konstantin Sinyuk <ksinyuk@kernel.org>
+To: Haoxiang Li <haoxiang_li2024@163.com>
+Cc: elbaz.koby@gmail.com, ogabbay@kernel.org,
+    kees+treewide@kernel.org, oshpigelman@habana.ai,
+    dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] accel/habanalabs: add missing unmap in map_device_va()
+In-Reply-To: <20261117092320.1267136-1-haoxiang_li2024@163.com>
+References: <20261117092320.1267136-1-haoxiang_li2024@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,22 +60,26 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <2026123052-passably-asleep-5e84@gregkh>
+Content-Transfer-Encoding: 7bit
 
-On 2026-12-30 14:32, Greg Kroah-Hartman wrote:
-> On Wed, Dec 30, 2026 at 02:19:27PM +0100, Greg Kroah-Hartman wrote:
-> > I'm announcing the release of the 6.12.124 kernel.
-> > 
-> > All users of the 6.12 kernel series must upgrade.
-> 
-> Just a short note to explain why there was a "no -rc announcement"
-> release for 6.1.y, 6.6.y, and 6.12.y....
+Hi Haoxiang,
 
-FWIW all 3 test OK here.  Thought I'd better test given the changes to MLD2 ;-)
+> Unmap the page pack and invalidate the MMU cache under mmu_lock
+> before continuing with the existing cleanup.
 
-Enjoy what remains of your holidays.
+This looks good to me. In both error paths the entire page pack
+is already mapped, so we need to unmap it before returning the
+VA range to the free list.
 
-Cheers,
+I also checked the rollback paths under QEMU/KASAN with a mock
+MMU. The tests passed for both cache invalidation and prefetch
+setup failures, including a case where invalidation failed
+during cleanup.
 
-Brett
+I haven't tested this on physical hardware, but given
+the scope of the change, I don't see that as a blocker.
+
+Reviewed-by: Konstantin Sinyuk <ksinyuk@kernel.org>
+
+Thanks,
+Konstantin
