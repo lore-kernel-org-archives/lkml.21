@@ -1,54 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798673985;
-	b=aunVfOPOKMq7zgdNxwpH/VOuU0jPpv3AnpROS2ToA4EodNFwb1GsOZ70NwETY7oOKhbF
-	 TPGHgAgMBItPj4obGmTe07osZFR7ytO/9/jJuRlAcIol/ZAbSX941fDiVv8uKjDOisfbZ
-	 1LV1kulb06yqRyFE0+5yey2+EpRx7DzReFL9CfZRK36I7+/c1TdNDl3nbWnEkk8BCNlVf
-	 WtLSM0J+pQv1jD7baTv1NpvxCtbOY/Cd+k6cIpjDQJXR39/KRo0KkXhliCrtemJSb2/BJ
-	 RD8B0Z5ccPfS2CLukpcK94+5PWle+JlbADq3per6tMYcPWd3aDmkZqE7bps5lPTXXSg==
+	t=1798674166;
+	b=0PRSQqe2yf7BkfVFkNWFFRhicr/Zu4TFkb0XAY4t4WC/yC3OGTjjKG7ZQRQJQkyBsBgJ
+	 1vwK2OU5YOPYbqm98W0sKpmbGKddiEVLfuiY+9PxcXGeQlNoZtBze13WAVJFeNNZp7jVH
+	 OFzBfws4RNKCue26W7nkRYwVYfbii02JaX8lfXKm944zPJmoS5szmVNx08gqe3PRtEWQK
+	 uvWS+T4ugF/rzeV882/btRvOO4qIPIJHlOa9jawc/cdciqhYXeCStAheL/lNfvT9idRJA
+	 YkxNw8TriPxsN/5uPx7dvNs6Q2J1uOvG0o4H/47Kxdv8mBWH9OHsfaTnFDkLu8Rwlgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798673985;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=8fFMpvBOrquHIj33d8rJsO3atLZmJ9jP10NxGCrDJrk=;
-	b=wmQsv/5rWieTn6pEZc2uquke+GIF/6G9FuwNsTBxXBCgV9M8kLkwbPBC5/8hYAfi/sg2
-	 ztCJ8TWLK+TEvHPwudxgju0bZWHY1c2Ooxa7bR/jelfQLC3e0AmNToAYd5LFAIlpFS2hD
-	 TRM64r6mpOhIWgSPOpyWVxXES+7I5AR1jcR5pPjwzFK+q5ZGLm3latavx6/WANn1SRZ3b
-	 vsJed4ziLWIUzLkUOMcjktJfaNtEdpYUQ0yWPNxjfas8a0mX+nQ43uQhh5+IeyDe4jdoQ
-	 rsg+oPWA+hQDp44OCzwoHq6F4So/Gs546DXl1cAojtOUyDEFa/PgyDArxv/36BcJD+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798674166;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=t5i67QSf0ZY70LeLf8TJVNYqpGZCCBmjAbUDJSRPPzE=;
+	b=l/a6/cSrw5jNuZ3p5fYNk2EpIFqEp8+0MeFwpAchbquTOSdkSXQJa2p5Q3DlpP73BVAK
+	 vgk44zMmmQueuMBavGR5xN7iUqm7Lo3FRtzgsunll9tf1ps1U98A6nDJzMeTcQ/pr7/oT
+	 I/A5lRWNUI2SWLAQayIKkAQMxZtA7MbpzCCw+pBayr3whez5lSV81/F3esuK7pb87J8zB
+	 vVtjFj3b3D6kAxslmYzsfuXM+ZlrbekX41h4ByJ+xCUoMyN6Ba8NSV9gyKNI1R6xGUgGP
+	 TMB6HnOWmM/Wis9mpKEm/jBtGlWNckKCvlcHzCGiLI/LaBPVeeed3FRCz26z0z94BOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.65
-Received: from mail-oa2-f1.google.com (mail-oa2-f1.google.com [74.125.231.65])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jyPkLGGM;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31975606A683
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 23:39:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31975606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oa2-f1.google.com with SMTP id 586e51a60fabf-51c286c19c3so1319089fac.1
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 15:39:44 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5520606A683
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 23:42:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5520606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jyPkLGGM
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bdc09f8e68so67051335e9.1
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 15:42:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798674164; x=1799278964; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=t5i67QSf0ZY70LeLf8TJVNYqpGZCCBmjAbUDJSRPPzE=;
+        b=jyPkLGGM6oa7WEnU553O8nvYJ5QPf0jJ0+rw0Jd0HIt1eymaD2hfC4dgg1m56h22ID
+         0yBJ5asywL+it7sjy8I4JVE9KWIJhTKbtlVRQv7tzvSZhUGBcsO4syHOaoNMgDpqZhnN
+         MvJExw4EyDiBo5jIoOrlzdFc1yHPX3XzlthJgjYa3oBSz5lXKcaQ9NT+1NlUJeWfYPZH
+         Fa2eCqkXi7QcJILGDGRVSW63vxuaD3rMwz9WrTM8ZtRuy2rqom/V10NhsglG4cqSHrZe
+         s7iqwTWwAMMwrZ5PMcQTbG+3Q8YRnCy1OQ8pnbsQyxD9eUZoLEurgNQ1oatdiH/MfgCU
+         g1Mw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798673984; x=1799278784;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8fFMpvBOrquHIj33d8rJsO3atLZmJ9jP10NxGCrDJrk=;
-        b=aEWlkHtRVD4YN5YlpYHvImUy9SVo7WU8igemA2CBP6HgzkmF7PwNdUPi/vxYIYx7Fl
-         cMTsZIy6/yIuVJZRvKc2E3femT5dxC7dDTg2RV2m5L53zKJITp/iCSgMF5YdqBSR1nLE
-         paBMO5FU9DX/JtqmY1gbSiCGw3H6KFQYXR1hJV0H2jSX4d0v36rizhY9vVWfwNtjOY+H
-         z49CK15rUPLuicjCX8eT3+IUvGoOOuSMqIVGUhrID4AUf6vc+QiXbaWqZ2/m0PkG71zo
-         uMC/rKDdDBO8gVwGnhmQPceprfrYYNFVduMnvl7hm+mo+mhJ1mWXPgtSLjEtELF+nnpq
-         SM5Q==
-X-Forwarded-Encrypted: i=1; AL+hErHhZfOGknm4sGSDMgSIEGEPvwCKhXbQOY+3HWjTDOAtT0eNjfMXnXouUp98VB3RURtZLC9lDzOrbAL5g8o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF9XpFHle7x+VSCIre6rPt9ODhvjdj7MXJHgRdEd8OScsk3txDP
-	4dmWVZnIRk6cPi6P+QrLxHQASAD9VIZFlvcxHVYik74WxinBkFNF9SoCunpxRqT2/QUnhB2Jtpl
-	j8NFF7DFPlKydFQQYz6r7yqA/WtLkqYTYd7mLf7AUL408dmx7qYqoIv1SsZU=
+        d=1e100.net; s=20260707; t=1798674164; x=1799278964;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=t5i67QSf0ZY70LeLf8TJVNYqpGZCCBmjAbUDJSRPPzE=;
+        b=IMrzASiyVLh+vYy0lAatYRxllVorn+idA7wMNvQ+Vp7NQHzkIjac/G2RRNS1uG1cSf
+         qQOmbqOW1TCflyHZfP+GDnJRowrHOOR9BY5W0SD/KoZN6ZF2tSV1luTjD5hYpWk+i9Vu
+         Bbnm8MpNOzo0ttTCX3tEY9prduaBi3P5+Yj2AMfzqZ17+tY6U2KpiSJvMjW04KRBZGZq
+         Ot4U/mTJUtPPJ7ckdu9QDuLiYs1V2xOHFEe5kyXeY1IjgVXgpD+0hL1+5PhO2VR/8OLn
+         eaw2T4GL5qtxosUGodxoe5MhImmzq+JsR8NMG9nIGYrDh4tyTn0P3k3vY7fWLyP9bty4
+         lLvg==
+X-Forwarded-Encrypted: i=1; AL+hErFYfI8gMaiorOb6n0/34pU4MJtnNvQsStY9Ok7O39H5MgC7yTnxaU3fkuhNetOjS/tnsXXIfOnlAzrFobU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHkqtEUq/SGVSLN029rfX+YrBh3Sqv6NtFuMEd2M3BYpnl37Z9Z
+	E8v22DlUiSYJViakdK0Ai1a2R8CiCe+OxiFkdjA4jUxD4lw7SMy/t1M=
+X-Gm-Gg: AZFdTZdA0s+iPc5DM9iZ7ky8nnOEg2otDEM9ZVi63G2lIgsRpWV2acWiwrGIBvTDM3f
+	pDKV6KFrgzrvu4TwTFRhTxGcVJn0qjO8T1/WLbaIXF7JbcneossHikzFntYqFHXe0SPn5BlPWL8
+	vJn5PAV6ObPcaTGuSp4dTY9JXjGAEUVpei4KAYbMGKLblL110RIG8lhd8y6xxaoZ7YYfxS88yQj
+	crFjBMsRjzvK8BwjnVAKnK+wiNjLLplReAhI6aMs5eWqtf/aQF3YS6HHR3oi5w5KE8saf50xQWA
+	sHdWZuDnUkmWZp9XmoUtrYSwBU6BWhoussdtQ+re5GMZIGuiYZFbKIBD2BS02Jr0cJuBMhE8Kil
+	y9RaHrGrwGkJe/MPHS5mqsZMt/XaCgXSWow2H0BxYJgHZn+ZHpkHdkkagl3pHTt+oGpjlwDp8tk
+	JB4/GCwGG6NneWN3vUeDnBDc5wjnm+FZVtjto3B4P9dxx0tmIwjo3GQaQ9s9EHtPHArMXHPrONv
+	2i9tHipC5szQ1kf3D7qz6ypHuUFpEtATIlGY1LNa7MIo8zXKzwV+sl1RZz34KNnvgRfFfKxN/Ws
+	Ere47Z0c+N9GtTvLo9VWr6hoPg18qEjBqkczkeS/QHtT4eF25r8=
+X-Received: by 2002:a05:600c:4ed2:b0:4bd:acdd:b37e with SMTP id 5b1f17b1804b1-4bdcf8c6ademr428328075e9.35.1798674163946;
+        Wed, 30 Dec 2026 15:42:43 -0800 (PST)
+Received: from localhost.localdomain ([2001:41d0:303:db6b::])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2a0125d5sm520979555e9.0.2026.12.30.15.42.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 15:42:43 -0800 (PST)
+From: Tristan Madani <tristmd@gmail.com>
+X-Google-Original-From: Tristan Madani <tristan@talencesecurity.com>
+To: jhs@mojatatu.com,
+	jiri@resnulli.us,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org
+Cc: brauner@kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Tristan Madani <tristan@talencesecurity.com>
+Subject: [PATCH v4 net] net/sched: cls_flow: stabilize file credential reads against recycling
+Date: Wed, 30 Dec 2026 23:42:34 +0000
+Message-ID: <20261230234234.3472078-1-tristan@talencesecurity.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,157 +105,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:6617:b0:580:3f5c:450c with SMTP id
- 5614622812f47-598f83cb780mr1030777b6e.18.1798673984176; Wed, 30 Dec 2026
- 15:39:44 -0800 (PST)
-Date: Wed, 30 Dec 2026 15:39:44 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b359640.6a70fc7c.20349.000d.GAE@google.com>
-Subject: [syzbot] [media?] BUG: corrupted list in media_request_object_unbind
-From: syzbot <syzbot+3c0566c79f8808a9b313@syzkaller.appspotmail.com>
-To: hans.verkuil@cisco.com, laurent.pinchart@ideasonboard.com, 
-	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
-	mchehab+samsung@kernel.org, mchehab@kernel.org, sakari.ailus@linux.intel.com, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+flow_get_skuid() and flow_get_skgid() read sk->sk_socket->file->f_cred
+without stabilizing the file pointer. Since the file slab uses
+SLAB_TYPESAFE_BY_RCU, a concurrent close() may free and reallocate the
+file object, causing a stale credential read through f_cred.
 
-syzbot found the following issue on:
+Take a stable snapshot of sk->sk_socket with READ_ONCE to prevent the
+compiler from reloading after the NULL check, then read sock->file with
+READ_ONCE to capture the file pointer. After reading f_cred, an
+smp_rmb() followed by a re-read of sock->file verifies that the file
+was not recycled between the credential access and the check. This
+avoids taking a file reference altogether, so the fix introduces no
+atomic operations on the fast path and cannot trigger fput() from BH
+context.
 
-HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=15193fb5580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=b3f1e1c92b3ef8ea
-dashboard link: https://syzkaller.appspot.com/bug?extid=3c0566c79f8808a9b313
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=13afa187580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=161fea1d580000
+Found by manual code inspection; not triggered at runtime.
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/5199d1fb37d8/disk-a79543c1.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/886944182230/vmlinux-a79543c1.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/685539b2bb40/bzImage-a79543c1.xz
-
-The issue was bisected by AI to:
-
-commit 6fa6f831f0950bf46934e6c3a9766b258a9ea85f
-Author: Hans Verkuil <hans.verkuil@cisco.com>
-Date:   Mon May 21 08:54:40 2018 +0000
-
-    media: v4l2-ctrls: add core request support
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=76b5f52d-7d44-4d5d-be42-5abf162c86d2
-
-AI-generated root cause summary:
-A race condition exists between closing a media request fd
-(media_request_close() -> media_request_release() -> media_request_clean()) and
-freeing a V4L2 control handler that has cloned request objects bound to that
-request (v4l2_ctrl_handler_free() -> v4l2_ctrl_handler_free_request()). Because
-v4l2_ctrl_request_bind() does not take a reference on the target struct
-media_request, the request's kref can drop to zero while
-v4l2_ctrl_handler_free_request() still holds pointers to its bound control
-handlers via main_hdl->requests and concurrently calls
-media_request_object_unbind() without holding req->lock or main_hdl->lock.
-Furthermore, media_request_clean() iterates req->objects without req->lock, and
-media_request_object_unbind() reads obj->req before acquiring req->lock and
-never re-checks whether the object was already unbound, causing a second
-list_del() on a LIST_POISON1 entry and a kernel BUG.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=3c0566c79f8808a9b313
-
-AI patch candidate, your feedback is welcome:
-media: mc, v4l2: fix request object unbind and teardown race
-https://lore.kernel.org/all/c3f310d7-23ca-45f4-b27d-eb48fb331ecb@mail.kernel.org/T/
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+3c0566c79f8808a9b313@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 6fa6f831f095 ("media: v4l2-ctrls: add core request support")
-
- non-paged memory
-list_del corruption, ffff888026af0d18->next is LIST_POISON1 (dead000000000100)
-------------[ cut here ]------------
-kernel BUG at lib/list_debug.c:58!
-Oops: invalid opcode: 0000 [#1] SMP KASAN PTI
-CPU: 0 UID: 0 PID: 6010 Comm: syz.0.50 Not tainted syzkaller #0 PREEMPT_{RT,(full)} 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-RIP: 0010:__list_del_entry_valid_or_report+0x10e/0x190 lib/list_debug.c:56
-Code: 60 f6 2e 8c 48 89 de e8 00 d9 1d fc 90 0f 0b 4c 89 e7 e8 e5 c5 23 fd 48 c7 c7 c0 f6 2e 8c 48 89 de 4c 89 e2 e8 e3 d8 1d fc 90 <0f> 0b 4c 89 e7 e8 c8 c5 23 fd 48 c7 c7 20 f7 2e 8c 48 89 de 4c 89
-RSP: 0018:ffffc9000433fb30 EFLAGS: 00010246
-RAX: 000000000000004e RBX: ffff888026af0d18 RCX: cb728ca71b2ea600
-RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
-RBP: dffffc0000000000 R08: 0000000000000000 R09: 0000000000000000
-R10: dffffc0000000000 R11: fffffbfff1ef65ca R12: dead000000000100
-R13: dffffc0000000000 R14: dead000000000100 R15: dead000000000122
-FS:  00007fd75d6ed6c0(0000) GS:ffff888124238000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007fd75d6ecff8 CR3: 0000000036308000 CR4: 00000000003526f0
-Call Trace:
- <TASK>
- __list_del_entry_valid include/linux/list.h:140 [inline]
- __list_del_entry include/linux/list.h:261 [inline]
- list_del include/linux/list.h:275 [inline]
- media_request_object_unbind+0x66/0x4d0 drivers/media/mc/mc-request.c:445
- media_request_clean+0x11e/0x480 drivers/media/mc/mc-request.c:49
- media_request_release drivers/media/mc/mc-request.c:72 [inline]
- kref_put include/linux/kref.h:65 [inline]
- media_request_put+0x98/0x1e0 drivers/media/mc/mc-request.c:83
- media_request_close+0x3b/0x50 drivers/media/mc/mc-request.c:91
- __fput+0x41a/0xa70 fs/file_table.c:512
- fput_close_sync+0x11f/0x240 fs/file_table.c:618
- filp_close_sync+0x6e/0xa0 fs/open.c:1632
- __range_close fs/file.c:919 [inline]
- __do_sys_close_range fs/file.c:1003 [inline]
- __se_sys_close_range+0xa7d/0xef0 fs/file.c:954
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7fd75e0b9c99
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007fd75d6ed028 EFLAGS: 00000246 ORIG_RAX: 00000000000001b4
-RAX: ffffffffffffffda RBX: 00007fd75e346098 RCX: 00007fd75e0b9c99
-RDX: 0000000000000000 RSI: ffffffffffffffff RDI: 0000000000000003
-RBP: 00007fd75e14e253 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007fd75e346130 R14: 00007fd75e346098 R15: 00007ffe6f2310d8
- </TASK>
-Modules linked in:
----[ end trace 0000000000000000 ]---
-RIP: 0010:__list_del_entry_valid_or_report+0x10e/0x190 lib/list_debug.c:56
-Code: 60 f6 2e 8c 48 89 de e8 00 d9 1d fc 90 0f 0b 4c 89 e7 e8 e5 c5 23 fd 48 c7 c7 c0 f6 2e 8c 48 89 de 4c 89 e2 e8 e3 d8 1d fc 90 <0f> 0b 4c 89 e7 e8 c8 c5 23 fd 48 c7 c7 20 f7 2e 8c 48 89 de 4c 89
-RSP: 0018:ffffc9000433fb30 EFLAGS: 00010246
-RAX: 000000000000004e RBX: ffff888026af0d18 RCX: cb728ca71b2ea600
-RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000000000000
-RBP: dffffc0000000000 R08: 0000000000000000 R09: 0000000000000000
-R10: dffffc0000000000 R11: fffffbfff1ef65ca R12: dead000000000100
-R13: dffffc0000000000 R14: dead000000000100 R15: dead000000000122
-FS:  00007fd75d6ed6c0(0000) GS:ffff888124238000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007fd75d6ecff8 CR3: 0000000036308000 CR4: 00000000003526f0
-
-
+Fixes: 0ede61d8589cc ("file: convert to SLAB_TYPESAFE_BY_RCU")
+Cc: stable@vger.kernel.org
+Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+Changes in v4:
+- Replace get_file_active()/fput() with lockless READ_ONCE + smp_rmb()
+  re-check to avoid fput() from BH context, which could defer socket
+  release to the shared delayed_fput kworker (Willem de Bruijn)
+- Remove linux/fs.h include that is no longer needed
+- Eliminate per-packet atomic RMW overhead on file->f_ref
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+Changes in v3:
+- Use READ_ONCE(sk->sk_socket) for a stable snapshot instead of plain
+  dereference, preventing compiler reload after the NULL check (sashiko)
+- Reference the parallel netfilter series that fixes the sibling sites
+  with the same pattern
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+Changes in v2:
+- Use get_file_active() instead of get_file_rcu() since socket->file is
+  not __rcu-annotated, fixing sparse warnings (Jakub Kicinski)
+- Include discovery method per sashiko-bot request
+ net/sched/cls_flow.c | 58 ++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 48 insertions(+), 10 deletions(-)
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
+diff --git a/net/sched/cls_flow.c b/net/sched/cls_flow.c
+index 2e1825f09ea17..8183a24fc7fe8 100644
+--- a/net/sched/cls_flow.c
++++ b/net/sched/cls_flow.c
+@@ -208,25 +208,63 @@ static u32 flow_get_rtclassid(const struct sk_buff *skb)
+ static u32 flow_get_skuid(const struct sk_buff *skb)
+ {
+ 	struct sock *sk = skb_to_full_sk(skb);
++	struct socket *sock;
++	struct file *filp;
++	kuid_t skuid;
+ 
+-	if (sk && sk->sk_socket && sk->sk_socket->file) {
+-		kuid_t skuid = sk->sk_socket->file->f_cred->fsuid;
++	if (!sk)
++		return 0;
+ 
+-		return from_kuid(&init_user_ns, skuid);
+-	}
+-	return 0;
++	sock = READ_ONCE(sk->sk_socket);
++	if (!sock)
++		return 0;
++
++	filp = READ_ONCE(sock->file);
++	if (!filp)
++		return 0;
++
++	skuid = filp->f_cred->fsuid;
++
++	/*
++	 * Ensure the credential read completes before verifying that the
++	 * file has not been recycled under SLAB_TYPESAFE_BY_RCU.
++	 */
++	smp_rmb();
++	if (unlikely(READ_ONCE(sock->file) != filp))
++		return 0;
++
++	return from_kuid(&init_user_ns, skuid);
+ }
+ 
+ static u32 flow_get_skgid(const struct sk_buff *skb)
+ {
+ 	struct sock *sk = skb_to_full_sk(skb);
++	struct socket *sock;
++	struct file *filp;
++	kgid_t skgid;
+ 
+-	if (sk && sk->sk_socket && sk->sk_socket->file) {
+-		kgid_t skgid = sk->sk_socket->file->f_cred->fsgid;
++	if (!sk)
++		return 0;
+ 
+-		return from_kgid(&init_user_ns, skgid);
+-	}
+-	return 0;
++	sock = READ_ONCE(sk->sk_socket);
++	if (!sock)
++		return 0;
++
++	filp = READ_ONCE(sock->file);
++	if (!filp)
++		return 0;
++
++	skgid = filp->f_cred->fsgid;
++
++	/*
++	 * Ensure the credential read completes before verifying that the
++	 * file has not been recycled under SLAB_TYPESAFE_BY_RCU.
++	 */
++	smp_rmb();
++	if (unlikely(READ_ONCE(sock->file) != filp))
++		return 0;
++
++	return from_kgid(&init_user_ns, skgid);
+ }
+ 
+ static u32 flow_get_vlan_tag(const struct sk_buff *skb)
+-- 
+2.47.3
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
