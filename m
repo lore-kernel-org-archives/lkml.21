@@ -1,45 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.120.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798643588;
-	b=2DfuDf+rPgrVP2zvDJcHTwT2liTIECN4td8c93apgvlVOdCfXjHcTsDUOEt9HYGclKYF
-	 56EfT0lA+4Z651LPf5u6R5sGckuS4cvu2JnsEW9t+J/frTNT9dKaIocggZyHbwkKzmQdr
-	 fM+5IdzabTqZKWlwzPJ5NyJTrcAvG0uVkHUreno5x4XPzzWrADGPcmpfy2Se66zpHYd9s
-	 tUsbEzBfblRO1rah4eZD3ridIDbKLOvn29oMIGWjSH2kbNLdn5LngjMV5UaA8CNW78D7l
-	 fWrZPVRtjfsq6tsIliWoWRjqSkMcOO8hqgPMvTWGVQ/CmlkUlCUktxB6+Ol0ouT686w==
+	t=1798643645;
+	b=mY1qyuBoroNtBcV7wDuwo3WoPAbIt29kwRqx5/RZqjN+XLXjVBHCz5t20f8qAyCLaxRG
+	 30JpRIYa0I6w578WNEYYSX6HMD/KW/aD7R/7+Osg4OfYGekmjZXAsecB1+pWlZ2uQ61pv
+	 v9jib2+sHd+SmYgkSqYHYzbnSQ4MC+EeYqHlBpbzi+J/oPqqmKc9kl5jZhiMXN85aEYSK
+	 T1y7D87Ts98Mg8gtyNFqAjmC/bvMoE1sZMrxdZSf82k4OpuJSOUPN6z2o1HN26taTgl1g
+	 gYRMrPKURe5JgIgXvwdWbaI39KhevHy6aVXoXflxbcet22o16WeIUCyvbWt+LNSKOyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798643588;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=UkPxrRAWfHmS/drypIE19a1igjT0AdN6z/nFnimdXI0=;
-	b=cjMnSkCpDnfBkA2yuCzof1IKEJLOpm3W6NJM+UHWYMCCU1QUoKkd99l6TvmsnpW9E9hm
-	 +iMFbzRbfJKW+ZouLT6pfWXghYTD8tCzCd5DogwZnlCNbZXIsVdVXIIYnKFSYd4S9oOKN
-	 OpbgLtzzVh/5I4p69mWg3e3gmYkTpwt4ha/f38OxSZ3UGd/t/eLT3e/Q5DqCTptnHrzN7
-	 arjymNb+Ho8zUXPEF4L0I3l/94sOSx+P51l03RDW0EQCbWVa1EyGUtumvYCtyrN+ouMKU
-	 4P0he9mz00Xa4ae4w+llh87pwNKbQ5oA9tU12MeXt0gdntUOu9QcrBErmgsj1jWpe5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798643645;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=XKONiuwVnRRu+F9xtRzZhvIDqbgL4iDxfKozc89gOAE=;
+	b=KAEDft3F9TqyMhePhMNYYAap8b8SupAcCcPoPfhiDiKJuEGV2Y6Fo2raxmiWtrxlxxTE
+	 EWufMi8jZE+qYlBwZoduwXVydHSH2mFjzvg9xYXCw0KOzJzuTEH4uqykX4CrumwNWPudt
+	 w0FuenOwH8s/yGx1olOw+tk24EDB093qCM5aOcl760dcMs7M5kEFoYzKsS4FQF+WhKYr3
+	 toe7q6J6+BwU1Cef4BJDXsKQkAobgVi1wyMGC6OS1SPx/RAUaYCG1F7Fb9asg0BK36RM3
+	 7pw9bkyPfUSuj5li2gjfinfC3XCum3kCN8DL9MKoh9iBEQytJeV1bvQqaPlzqVhbgbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IUZTGTOd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=erikinkinen.fi;
+	spf=pass smtp.mailfrom=erikinkinen.fi;
+	arc=none smtp.remote-ip=172.234.120.78
+Received: from mail.erikinkinen.fi (mail.erikinkinen.fi [172.234.120.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E18BA606A31F;
-	Wed, 30 Dec 2026 15:13:07 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IUZTGTOd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DFD61F000DB;
-	Wed, 30 Dec 2026 15:13:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798643587;
-	bh=UkPxrRAWfHmS/drypIE19a1igjT0AdN6z/nFnimdXI0=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=IUZTGTOd8otNdXnM3svtIFm8+mulOy/DdEYCh1edwAQElxY7D34uB0lSJztTb+Tpj
-	 WQkTmZ+p6mRv4I+zNzwIOsHPGrvgEAtaOtQHav4A1DVgQuB7/iYNIHpiQv5deFBR/B
-	 FpwySlhtuEHLRnuJDQtzwLtW+rayXZjssfeM9dlZyr5KVf51zDn/o2ln4EHpZPQ59m
-	 0qDGC1zjbcce6ywC+ChZe9uEKCgBhFFhbEUX/6ZlPJhKe8UkbjygF/pg1Y/zGUTNEl
-	 bcycIxEfo5B3prKCpKW4hVT1yb+J478Cv9my2oWulzV1BBeiD1JX161a2451F5NSO3
-	 q6Wj0iVs4hWVA==
-Content-Type: multipart/mixed; boundary="===============0046631564760971675=="
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2200606A31F;
+	Wed, 30 Dec 2026 15:14:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2200606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=erikinkinen.fi
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=erikinkinen.fi
+Received: from toolbx (91-152-59-168.elisa-laajakaista.fi [91.152.59.168])
+	by mail.erikinkinen.fi (Postfix) with ESMTPSA id 8FC7B20076;
+	Wed, 30 Dec 2026 15:14:02 +0000 (UTC)
+From: Erik Inkinen <erik.inkinen@erikinkinen.fi>
+To: Roman Vivchar <rva333@protonmail.com>
+Cc: Lee Jones <lee@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	ChiYuan Huang <cy_huang@richtek.com>,
+	Andy Shevchenko <andy.shevchenko@gmail.com>,
+	ChiaEn Wu <chiaen_wu@richtek.com>,
+	mfd@lists.linux.dev,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH 0/2] mfd: mt6370: Allow boards without indicator LEDs
+Date: Wed, 30 Dec 2026 17:13:51 +0200
+Message-ID: <20261230151352.19935-1-erik.inkinen@erikinkinen.fi>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <l_QN1-_Peus6Q8ZQVCQeEjqrAfyrKgFEbjDtI29JMvL2OZYnybtf7Y2WX3nySqtw0LVFdCVtAULRI2Z0OCX4eYIthWQ444nz2CCsqzp305o=@protonmail.com>
+References: <cover.1798619643.git.erik.inkinen@erikinkinen.fi> <l_QN1-_Peus6Q8ZQVCQeEjqrAfyrKgFEbjDtI29JMvL2OZYnybtf7Y2WX3nySqtw0LVFdCVtAULRI2Z0OCX4eYIthWQ444nz2CCsqzp305o=@protonmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,72 +63,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <af008378fa066c7fa293a53695bb5740176d18d85c402a873c2836a202a0cb3a@mail.kernel.org>
-In-Reply-To: <20261230141802.549628-1-pmenzel@molgen.mpg.de>
-References: <20261230141802.549628-1-pmenzel@molgen.mpg.de>
-Subject: Re: [PATCH 4/4] perf: Build SIMD register output only if a PMU driver supports it
-From: bot+bpf-ci@kernel.org
-To: pmenzel@molgen.mpg.de,peterz@infradead.org,mingo@redhat.com,dapeng1.mi@linux.intel.com,tglx@kernel.org,bp@alien8.de,dave.hansen@linux.intel.com,x86@kernel.org,hpa@zytor.com,acme@kernel.org,namhyung@kernel.org,mark.rutland@arm.com,alexander.shishkin@linux.intel.com,jolsa@kernel.org,irogers@google.com,adrian.hunter@intel.com,james.clark@linaro.org
-Cc: pmenzel@molgen.mpg.de,linux-kernel@vger.kernel.org,linux-perf-users@vger.kernel.org,bpf@vger.kernel.org,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed, 30 Dec 2026 15:13:05 +0000 (UTC)
+Content-Transfer-Encoding: 8bit
 
---===============0046631564760971675==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+Dear Roman,
 
-> perf: Build SIMD register output only if a PMU driver supports it
+Thank you for reviewing the series. I included the Devicetree
+maintainers and mailing list in Cc. Could you please clarify which
+recipients you would expect in To for the binding patch?
 
-TL;DR: Not a bug, but the weak perf_simd_reg_value() default in
-kernel/events/core.c may now be unneeded; dropping it or guarding both
-definitions could turn a silent all-zero SIMD register output into a link
-error.
+> Are you sure the chip is physically present on the board?
 
-> diff --git a/kernel/events/core.c b/kernel/events/core.c
-> --- a/kernel/events/core.c
-> +++ b/kernel/events/core.c
+Yes. On the Volla Phone, register 0x00 at I2C address 0x34 returned
+0xe6 on five consecutive reads. The upper nibble identifies the MT6370.
+I verified that flash channel 1 drives the rear LED on both phones.
+On the Volla Phone X, I also tried all four indicator outputs. None
+produced any visible light.
 
-[ ... ]
+I should have been clearer about "downstream". I reproduced the probe
+failure on both phones and tested the same driver change as patch 2/2
+on both. The kernels were based on v7.4-rc7 for the Volla Phone and
+next-20261218 for the Volla Phone X, with out-of-tree board support.
+I tested the standalone series in User-Mode Linux (UML) with a
+simulated I2C adapter. I had no board with indicator LEDs fitted.
 
-> @@ -8606,7 +8606,8 @@ void perf_output_sample(struct perf_output_handle *handle,
->  			perf_output_sample_regs(handle,
->  						data->regs_user.regs,
->  						mask);
-> -			if (abi & PERF_SAMPLE_REGS_ABI_SIMD) {
-> +			if (IS_ENABLED(CONFIG_HAVE_PERF_SIMD_REGS) &&
-> +			    (abi & PERF_SAMPLE_REGS_ABI_SIMD)) {
->  				perf_output_sample_simd_regs(handle, event,
->  							     data->regs_user.regs,
->  							     attr->sample_simd_vec_reg_user,
+> Perhaps, add mt6370.dtsi like most PMICs do, include it in your board,
+> [...]
 
-This isn't a bug, but is the weak perf_simd_reg_value() default in
-kernel/events/core.c still needed after this change?
+I agree that a separate check for each unused function would not scale.
+I tried adding an indicator node with status = "disabled" and no LED
+children to both board DTBs. That cleared the missing-indicator error
+with the existing binding.
 
-Its only caller is perf_output_sample_simd_regs(), which is now reached
-only under IS_ENABLED(CONFIG_HAVE_PERF_SIMD_REGS).  Only x86 with
-CPU_SUP_INTEL selects that option, and there the strong definition in
-arch/x86/kernel/perf_regs.c always replaces the weak one:
+In UML with CONFIG_SYSFS=y, the unmodified MFD core skipped the
+disabled indicator and the flash driver bound successfully.
 
-u64 __weak perf_simd_reg_value(struct pt_regs *regs, int idx,
-			       u16 qwords_idx, bool pred)
-{
-	return 0;
-}
+I did find one exception. With CONFIG_SYSFS=n, CONFIG_OF_KOBJ is also
+off, so the kernel drops disabled nodes when unflattening the tree.
+In that configuration the MFD core registered the indicator device
+and the RGB driver failed to probe, just as when the node was absent.
 
-With HAVE_PERF_SIMD_REGS=n nothing references the symbol, yet the x86
-perf_simd_reg_value() is still built and linked for x86 kernels without
-CPU_SUP_INTEL, which is the i386 configuration the commit message measures.
+Both phones use CONFIG_SYSFS=y, so a shared mt6370.dtsi with the
+indicator disabled by default looks sufficient for these boards.
 
-perf_simd_reg_validate() has to stay since perf_copy_attr() still calls it,
-but perf_simd_reg_value() has no such role.  Could both definitions be put
-under CONFIG_HAVE_PERF_SIMD_REGS, or the weak default dropped, so that an
-architecture selecting the option without providing the function fails at
-link time instead of silently emitting zeros for every SIMD register?
+Would the MFD and Devicetree maintainers prefer the shared .dtsi
+approach, leaving the CONFIG_OF_KOBJ=n case to be addressed separately?
 
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/52775204389
---===============0046631564760971675==--
+Best regards,
+Erik Inkinen
