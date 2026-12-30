@@ -1,57 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798663394;
-	b=ojJvIa0zPS7zkOMN5evu1ua9zVjIcRNZcFfsP7BwUERlcdBi5MUCsU9tiysLHLDeKX2c
-	 O0ZTLWB5Wo32J94qSKH4x7KlHoY08DU+zdrArULKto7gnLoBAI3KA6Er/Vztt4tKKXpZd
-	 hgMg5s6Tn6XbhEU/HLHACgX5STV5aBh1YO6rYcZ9ESal2R9/VMmiUpNq1naZbQC1uMNNM
-	 TskAX182oyk8coRnvu8VUIsq9qLUq/Bl078jATC6bWy/QAmLMCSAIvnpr0mFPxdMQ2XNn
-	 ZtrblIR8QrL/pBACbaLXCCC4qDaHDt/k4TLot74EQ8P11kV1BumAPdg9RLwxEPH4jNg==
+	t=1798663526;
+	b=MlpMzk7EBKe6bPuBFAIzlYfWuYZMN4tl39FzZRIgHfz81tKDO7QXtRHQyEoNVtEIRfdP
+	 BVDIPlsTgxw7NhihABD+BJhOqxFfGSpJkIHV9ntmvRfNm/h/6/DZMba5n/1WmxWdRIHls
+	 DXNDMsgoihOei6julZ3Y1HvjNspODuEn1noCuDU8Zm+1VNLt4bV13VPl8UUsYeQzN7Vq3
+	 sr9Wm8RUfvZeOXwqz4MybrT84GylhRyIJK+NVRmWY896lLv03PBZanjUPSyz8UN+HOmej
+	 93jd3WCrlO+jH7zN96ZTbUZ2lwycmiCbqNglHbUePj/q6U8mJ77atowAQvBJTC6N4Ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798663394;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zV6LwmCqK3VuRppmQR1NFFMSaz7ho4M5BDRa5qDKK58=;
-	b=nwMojJN4m7ji5V4UkEZPBGMkysbY4SFuzy653JdS+UddN1NUMMWLpv5rzMk8hvEpeR7x
-	 8kTOgaRq+LwuHBd/ABfe03aG0kgY/It+LVEepuI9IUrXjhO8ZwA9qgVolCk0qQGcXoOe7
-	 m+PSOomrG75wCwFu9xkPJ/hHj0USqS+0ieYX2wfBW9cJZ7GoZbF1/y2CaKoo4CMrEuTuI
-	 5hKdsqHYiEo86qYB0/qtd7eFdFIuIBcy2XFhZylruXPDAAy3X4EfkRLGkpc/25v4cNoxg
-	 +QlSE4bmDE80OOu+xMhE2Qt3J43LUvxuUuQXUXfFfyjcZTaSa/OPLQu7b5ia4AtJXug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798663526;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=JNyiJ+AuoihuK/ORsbDmrJkRudJjTpAnNL5B8hQ4egA=;
+	b=Z5HdtR/L3qgMvJW7G06XdZMhhKEeDmHTZu/4YE7Dm/G+mWqyWcY0xeTKQYKMNLLHnmXW
+	 lSg202PpqTHv1RDgTNjLXgK2DwDQ609O18cavMd28Br2+7lw2KseXzGNdpxkaQl+qje7Q
+	 9PjfuOJUhJgMjsxNvjMkzYMbu/Mo7NnQQZds26F0pfEHkBI+6ATkxLgT/YlX5Dcjmly6r
+	 ztoOjY0ZMA0b6rGC7KXulH0/ymCqfTM1kIBM257vPxSFErYRqOGzy4bsoGAe2XWm+xwVZ
+	 SJ+g44xRANLnr23kL6EO+PcQ5PJGvNVYU5C05oxwIoENkvzpTKOcj2NE0ZdVsZczUYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bKnSuTNJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KI/E5GbY";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 764E8606A31F;
-	Wed, 30 Dec 2026 20:43:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EF2B606A688;
+	Wed, 30 Dec 2026 20:45:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bKnSuTNJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E60621F000DA;
-	Wed, 30 Dec 2026 20:43:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KI/E5GbY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5AA81F000DB;
+	Wed, 30 Dec 2026 20:45:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798663394;
-	bh=zV6LwmCqK3VuRppmQR1NFFMSaz7ho4M5BDRa5qDKK58=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bKnSuTNJQA4s00kdf4uP3TPIWnXnaj+4OnVtMe70FBxzJve7wl5FjZLTGjQ3JTTj9
-	 ng4+8C6GGECyQSRo3hehvD/7di96FE56J4fNiOKmgVamCVfuaCZUQ8FBa7VwIc2VF9
-	 id5Zh2YdFdzKkPCeYEJXGRjmc0l5QtqNqGVGsxpmH5NO8cZS0CoV7sn2svxb6V+v8h
-	 HILIc9d2F1w0jJBg5Rb4KVwXcL3pKJkJA9mXqTxSBAO/LQZcBDkuWLqBOTSVINPfg8
-	 Uet+k7JSTm0isdoVwNM6bu+ujJGWnWNPwbiuS790/lYUZ7UltDnfMXroSR4xNHay2W
-	 KNSY8EIglg++g==
-Date: Wed, 30 Dec 2026 12:43:12 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Chao Yu <chao@kernel.org>
-Cc: linux-fscrypt@vger.kernel.org, Jaegeuk Kim <jaegeuk@kernel.org>,
-	Xiubo Li <xiubo.li@clyso.com>, linux-ext4@vger.kernel.org,
-	linux-f2fs-devel@lists.sourceforge.net,
-	linux-mtd@lists.infradead.org, ceph-devel@vger.kernel.org,
+	s=k20260515; t=1798663526;
+	bh=JNyiJ+AuoihuK/ORsbDmrJkRudJjTpAnNL5B8hQ4egA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=KI/E5GbYn9vgLxwOvZZxEGc0Niq9Hh3pgbg3ZZuNYVZY04TmaPHAw94lL2kiY8vqY
+	 x/QgYhlM4XBJHtVWxn19BTZ/wI7QZNwagB94vFCRuaRIiaeQW72EiwV63+a9g7cFWj
+	 eTpvWeUlJMGC/5fv2HQ7oxrmuQtIfztTcRDdffoB+Kc9H66mqm2QhJJkbsyEV2AjLh
+	 dB5Er6Dl3ZFDLmnWKMfDXSkExJPPRC03po53zKbuzeBdHsNUMYru2njcqWw0SfwV3d
+	 UGrIPknkQBzjlH4xw0HU6joIWx41VSsMyxIYKY0+O+aJUt3TfAHjL2ETbA4lQTvxM0
+	 OIV/o7qj2QIeQ==
+From: Sasha Levin <sashal@kernel.org>
+To: Jay Wang <wanjay@amazon.com>,
+	stable@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Will Deacon <will@kernel.org>,
+	Mostafa Saleh <smostafa@google.com>,
+	Pranjal Shrivastava <praan@google.com>,
+	Nicolin Chen <nicolinc@nvidia.com>,
+	Vijayanand Jitta <vijayanand.jitta@oss.qualcomm.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Joerg Roedel <joro@8bytes.org>,
+	Jean-Philippe Brucker <jpb@kernel.org>,
+	iommu@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] fscrypt: don't report errors as policy violation
- in permitted context check
-Message-ID: <20261230204312.GB2538@quark>
-References: <20261230084051.3372853-3-chao@kernel.org>
- <20261230084051.3372853-4-chao@kernel.org>
+Subject: Re: [PATCH 6.18.y] iommu/arm-smmu-v3: Handle ARM erratum for CONT under invalidation with SVA
+Date: Wed, 30 Dec 2026 15:44:52 -0500
+Message-ID: <2026-12-30-1-daily-reply-0020@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261229223028.15486-1-wanjay@amazon.com>
+References: <20261229223028.15486-1-wanjay@amazon.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,16 +70,13 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261230084051.3372853-4-chao@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 30, 2026 at 08:40:53AM +0000, Chao Yu wrote:
-> From: Chao Yu <chao@kernel.org>
+On Tue, Dec 29, 2026 at 10:30:28PM +0000, Jay Wang wrote:
+> [ Upstream commit 84c6089a365ff5547f9ea30cb407dc5fe3124fd3 ]
 
-These two patches have no base-commit, and they don't apply to mainline
-or linux-next.  There's also no cover letter.  So while I'd like to
-apply these to fscrypt/for-current once they're ready, I can't really do
-anything with them yet.
+Queued for 6.18, thanks.
 
-- Eric
+-- 
+Thanks,
+Sasha
