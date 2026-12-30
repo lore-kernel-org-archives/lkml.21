@@ -1,63 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798655065;
-	b=JkWP50I6QzAit6jrft9LmGZS9GJDkX8KtbgDCErKbUiK1ELjyGeZHjAq+q5rB5YrDv5R
-	 GB8nJkkHYl88cVKSxtLqQV60RfRoKk10DL+Qc8y7+AVcKaOF/Nze8oCpdoMjuWZn7vTP1
-	 6/SuNd8uQewddBxiLSM1ONpAlp9JM6OAdMIjzS+qxwjVLUFolUY4QRx3z2bKWSUgf/1/3
-	 tOdXQiwuvebczVEUlr9jd8PqyPC8TCRGedhzUZbqVCQoDYFXjQk0OMh/Rt7qmJvO5byrh
-	 Hc7uVPkK6t9vT7oj4qbqzrkB5yg9MKfECukEUct85LxGEzgQB9aKAyAT7Qu2SBKJ35A==
+	t=1798655140;
+	b=gS3xGif9zhIlL8OZQ8vHkrzKETy1f3FoRX83cS5eJ7Rc0BoM3yIcbhxxs2DStdy4NEqT
+	 opYbHBHpCKhBGavNoSiAhTV4acTU5/L6WS670MPXQ+Y+8fgQr5ZbTu7Yl2/+7JdBQZLT0
+	 QsDe3bgbvlaS0QGiOJ1JzfyzSrn9K1przZKGtlnOSlKQNiRHDN6S6o/M2NhEUyv1E3tTU
+	 t5thhOa06ESeB4FUED7kJLd8vG1kO9YpgQnULmjgLCbRtT9uiIR3dziYcDDV6PvX5xPAI
+	 qGkspn2nGN2Ty5PCi7mSPgYZtvndELrTQnQV1Q9gPbGprB1YoE75ykOjROgg9yG3hww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798655065;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=B8pbWSwQStx4Z4vSVD0f0SEoIGRwZuPyjIv8hC+r0Mw=;
-	b=NdX4pW9GAFb2BX5KLzogIAaexy1+z/PANEM65RptG/c4xZJeX+45aWfQ+AvUnK7sovXL
-	 F05b+o0P9IV4ENlEHrbplQiJfk+vFtGxmp0oeqG6MGN7Yq/ytdmhcPUc8lR16lzsAjAyK
-	 6G4yTYLTCL6+YYYxdUSzVNY/nNLWhKhRFHeNWttsrbEOZ7HE5gXaamR5nYZ6g9BmD0sCQ
-	 Jce41X5VnC+qmo+h8swuWblMjDKIidgRcjCa2F76d7t+l9qZxryv4eFyPeSJRmi++Orzr
-	 4tzO/jWgd4qPaBNrAANDz2W8VgAaUTWx+EXMYa4HjXztWit5C/PeX2TZG62qJOQRQNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798655140;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4/vBsxkLzARu8n6M24zTcGIeDwtXrgPQvAjD0HJqBWo=;
+	b=fFsDdqOxH66G2sH8Nx4RcIQ5/qDhizKXBWEyCxTbOj84Qnj3oFTXVMkfsaRMas22NnL/
+	 thfXOq6z3HdqYA34OxWxtk5nTcfdW9vHe+IgUW7TDF5YVgPFk+2+9fAf+95noo0YPa3on
+	 wc9buSkC2eMxvlnttYsGXzUzoGWaZYlRKTSUgg/Sycy0pVrY7M4KHupRt+r+p7Nfohiol
+	 hqVxW2gKTdBc0YRvaZfpCpq1m2om49Fd2VzMICaF8MQ5ppJfBzsQ2OLhyk7PMdLdGcJjL
+	 Zp9JCAYmiUd6vsQ781CixEJz9t/2VrtgOclaZCzCvbEGlLIAsZnXKMT8jqo4Lk2S2Sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z/J/Tnw8";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VbNNsvsY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68C51606A31F;
-	Wed, 30 Dec 2026 18:24:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32FD4606A31F;
+	Wed, 30 Dec 2026 18:25:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/J/Tnw8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD1901F000C2;
-	Wed, 30 Dec 2026 18:24:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VbNNsvsY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 603501F00934;
+	Wed, 30 Dec 2026 18:25:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798655065;
-	bh=B8pbWSwQStx4Z4vSVD0f0SEoIGRwZuPyjIv8hC+r0Mw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z/J/Tnw8IwUoyQ0rTWIbwOfxJq6b8lPH5VjGn7DeE7rv+/Y/MeaSc8ThhebZPTect
-	 S4b/N2pgv+01rftDlJEPtL9oc5LlfOTSvOiONPhcuBb0arFaJd4rhyu6Jhoh3SejzP
-	 qQKdtF8E2Vd7Lqzy0Vy+u/2TwOs3yapSjQ/QR7mIBE7ojOrKJvp2pbmBixuFUwN0+F
-	 PfsSWa8W3brPggPXQDbsixbY1Z6e+/SiAOhMjgXeteQEf8REW9iru3uqdyLNKJykks
-	 BIx+HYNiS2K074qcnrQqMbl4XqBWzmzL1Fa/EQQnQPdsR8IouG3WZvan2IvJz9UVMP
-	 uys8b95VoySyw==
-From: Jakub Kicinski <kuba@kernel.org>
-To: justiceupholdyqm@gmail.com
-Cc: Jakub Kicinski <kuba@kernel.org>,
-	andrew@lunn.ch,
-	f.fainelli@gmail.com,
-	olteanv@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	lukeh@padl.com
-Subject: Re: [PATCH net-next v5] net: dsa: mv88e6xxx: size ATU snapshot buffer and region by num_macs
-Date: Wed, 30 Dec 2026 10:24:23 -0800
-Message-ID: <20261230182423.2820032-1-kuba@kernel.org>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <179819473969.28596.9228144768098135270@gmail.com>
-References: <179819473969.28596.9228144768098135270@gmail.com>
+	s=k20260515; t=1798655139;
+	bh=4/vBsxkLzARu8n6M24zTcGIeDwtXrgPQvAjD0HJqBWo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VbNNsvsYCxP5Cv9NYMCjoU9x+E7ZB6UJ8t91ZsSvzHrbWJDx7gu5gEZhkIShCkksy
+	 56xoZbWU9rp3z5egZZMFZFU3Zxjb6AniPlR4mrR8a852Y+t+9begwcRX72XyEznKiz
+	 MxjeSI9Rb8frYUHIHIxCpXBEvV5OUw0v5vo/n/WWfsmZrHsssVvJsf+j7qn2nS9K3J
+	 sVTwCwGryWjzHtzVqdShhn8CkGnQR+hj2vrgMpS+EwYf/EWD8vAUg9BJM6W6rXSABU
+	 MnBFLY84fwVZW9UGXv/ChXv6DhR7S91ZeiNQlWWGK+UnuZJ8uMr6ayt34JYLLlXiA3
+	 Qjnq2KbnSikTQ==
+Date: Wed, 30 Dec 2026 12:25:38 -0600
+From: Rob Herring <robh@kernel.org>
+To: Xiang Wang <2502644103@qq.com>
+Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>,
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] accel/ethosu: Hold a reference for the active perfmon
+Message-ID: <20261230182538.GA2378766-robh@kernel.org>
+References: <tencent_141A510BEACE81654A20ADC68D1E26DF9007@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,154 +57,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <tencent_141A510BEACE81654A20ADC68D1E26DF9007@qq.com>
 
-This is an AI-generated review of your patch. The human sending this
-email has considered the AI review valid, or at least plausible.
----
-net: dsa: mv88e6xxx: size ATU snapshot buffer and region by num_macs
-
-This commit sizes the ATU devlink region and its snapshot buffer with
-mv88e6xxx_num_macs() instead of mv88e6xxx_num_databases(), because the ATU can
-hold more entries than there are forwarding databases.
-
-> The ATU devlink region and its snapshot buffer are both sized by the
-> number of forwarding databases, but the ATU can hold up to
-> mv88e6xxx_num_macs() entries (which is 8192 on the 6352 series).
-
-[Severity: Low]
-This isn't a bug in the code, but could the commit message state what goes
-wrong as a result of the size mismatch?
-
-In the old code, mv88e6xxx_region_atu_snapshot_fid() in
-drivers/net/dsa/mv88e6xxx/devlink.c writes past the end of the kzalloc'd table
-when "devlink region new" is run on the atu region with more than
-num_databases valid entries present.
-
-The notes below the --- line describe it differently:
-
-> so a region access beyond the FDB count walks past the allocation.
-
-Is that description accurate? devlink_nl_region_read_dumpit() in
-net/devlink/region.c clamps reads to the region size:
-
-	if (end_offset > region->size)
-		end_offset = region->size;
-
-The old region size matched the old allocation, so reads stayed in bounds. The
-out-of-bounds access is a heap write during snapshot creation.
-
-Could the changelog also list the affected chips? The gap is larger than on
-the 6352 for 88E6095, 88E6131 and 88E6185 (256 databases, 8192 MACs) and for
-88E6141 and 88E6341 (256 databases, 2048 MACs).
-
-It may also be worth mentioning that the region size visible to userspace
-changes.
-
-> diff --git a/drivers/net/dsa/mv88e6xxx/devlink.c b/drivers/net/dsa/mv88e6xxx/devlink.c
-> index 124f9865a99fc..add181133bd7a 100644
-> --- a/drivers/net/dsa/mv88e6xxx/devlink.c
-> +++ b/drivers/net/dsa/mv88e6xxx/devlink.c
-> @@ -380,7 +380,7 @@ static int mv88e6xxx_region_atu_snapshot(struct devlink *dl,
->  	int fid = -1, err = 0, count = 0;
+On Mon, Dec 28, 2026 at 03:02:56PM +0800, Xiang Wang wrote:
+> ethosu_perfmon_start() stores the perfmon pointer in
+> ethosu->perfmon_state.active without taking a reference, and jobs keep
+> the perfmon active until the next job switches it in
+> ethosu_switch_perfmon().
+> 
+> If userspace destroys a perfmon via DRM_IOCTL_ETHOSU_PERFMON_DESTROY
+> while a job referencing it is still queued (before ethosu_job_run()
+> activates it), ethosu_perfmon_delete() skips stopping it and drops the
+> xarray reference, leaving only job->perfmon holding the last reference.
+> When the job runs, ethosu_perfmon_start() sets perfmon_state.active
+> without incrementing refcnt; when the job subsequently finishes,
+> ethosu_job_err_cleanup() drops the final reference and frees the
+> perfmon while perfmon_state.active still points to it. The next
+> ethosu_switch_perfmon() call then reads and writes freed memory in
+> ethosu_perfmon_stop_locked().
+> 
+> Fix this by taking a reference in ethosu_perfmon_start() (under
+> perfmon_state.lock) and dropping it in ethosu_perfmon_stop_locked()
+> whenever perfmon_state.active is cleared. Also check
+> pm_runtime_get_if_active() <= 0 rather than !pm_runtime_get_if_active()
+> so that both suspended (0) and runtime-PM-disabled (-EINVAL) states drop
+> the active reference without touching PMU registers or calling an
+> unbalanced pm_runtime_put(). Finally, stop any remaining active perfmon
+> via ethosu_perfmon_fini() in ethosu_remove() after ethosu_job_fini() has
+> stopped the scheduler, so an orphaned active perfmon cannot leak on
+> device removal.
+> 
+> Fixes: 17cdb54644e7 ("accel: ethosu: Add performance counter support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Xiang Wang <2502644103@qq.com>
+> ---
+> Testing notes:
+> - Build-tested only on arm64 (W=1, zero warnings); no Ethos-U hardware
+>   available locally.
+> - Verified the reference-counting lifecycle and concurrent destroy/switch/
+>   remove paths with a host-side ASan/UBSan model reproducing the UAF on
+>   the unpatched code and confirming zero UAF/leaks with this fix.
+> - Keeps the existing lazy-switch behavior intact and is scoped strictly
+>   to active perfmon reference ownership (general DRM unplug hardening
+>   and the separate get_values() copy_to_user locking race are left out
+>   of this patch).
+> 
+>  drivers/accel/ethosu/ethosu_drv.c     |  1 +
+>  drivers/accel/ethosu/ethosu_drv.h     |  1 +
+>  drivers/accel/ethosu/ethosu_perfmon.c | 16 +++++++++++++++-
+>  3 files changed, 17 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/accel/ethosu/ethosu_drv.c b/drivers/accel/ethosu/ethosu_drv.c
+> index 4a24bbd..a156dfb 100644
+> --- a/drivers/accel/ethosu/ethosu_drv.c
+> +++ b/drivers/accel/ethosu/ethosu_drv.c
+> @@ -389,6 +389,7 @@ static void ethosu_remove(struct platform_device *pdev)
 >  
->  	table = kzalloc_objs(struct mv88e6xxx_devlink_atu_entry,
-> -			     mv88e6xxx_num_databases(chip));
-> +			     mv88e6xxx_num_macs(chip));
->  	if (!table)
->  		return -ENOMEM;
+>  	drm_dev_unregister(&ethosudev->base);
+>  	ethosu_job_fini(ethosudev);
+> +	ethosu_perfmon_fini(ethosudev);
 
-[Severity: High]
-What happens here on chips that never set .num_macs?
+I think this has to be done after the FD is closed. See the prior patch 
+posted for this issue.
 
-mv88e6xxx_num_macs() in drivers/net/dsa/mv88e6xxx/chip.h returns
-chip->info->num_macs with no fallback. These entries in mv88e6xxx_table[] in
-drivers/net/dsa/mv88e6xxx/chip.c set .num_databases but not .num_macs, so the
-helper returns 0 for them:
+>  	if (ethosudev->sram)
+>  		gen_pool_free(ethosudev->srampool, (unsigned long)ethosudev->sram,
+>  			      ethosudev->npu_info.sram_size);
+> diff --git a/drivers/accel/ethosu/ethosu_drv.h b/drivers/accel/ethosu/ethosu_drv.h
+> index 2193bc5..b5f8211 100644
+> --- a/drivers/accel/ethosu/ethosu_drv.h
+> +++ b/drivers/accel/ethosu/ethosu_drv.h
+> @@ -58,6 +58,7 @@ void ethosu_perfmon_stop(struct ethosu_device *ethosu,
+>  			 struct ethosu_perfmon *perfmon, bool capture);
+>  void ethosu_perfmon_stop_locked(struct ethosu_device *ethosu, struct ethosu_perfmon *perfmon,
+>  				bool capture);
+> +void ethosu_perfmon_fini(struct ethosu_device *ethosu);
+>  struct ethosu_perfmon *ethosu_perfmon_find(struct ethosu_file_priv *ethosu_priv,
+>  					   int id);
+>  void ethosu_perfmon_open_file(struct ethosu_file_priv *ethosu_priv);
+> diff --git a/drivers/accel/ethosu/ethosu_perfmon.c b/drivers/accel/ethosu/ethosu_perfmon.c
+> index 26f6253..e43709a 100644
+> --- a/drivers/accel/ethosu/ethosu_perfmon.c
+> +++ b/drivers/accel/ethosu/ethosu_perfmon.c
+> @@ -54,6 +54,7 @@ void ethosu_perfmon_start(struct ethosu_device *ethosu, struct ethosu_perfmon *p
+>  	writel_relaxed(mask, ethosu->pmu_regs + NPU_REG_PMCNTENSET);
+>  	writel_relaxed(PMCR_CNT_EN | PMCR_EVENT_CNT_RST | PMCR_CYCLE_CNT_RST,
+>  		ethosu->pmu_regs + NPU_REG_PMCR);
+> +	ethosu_perfmon_get(perfmon);
+>  	ethosu->perfmon_state.active = perfmon;
+>  }
+>  
+> @@ -71,8 +72,14 @@ void ethosu_perfmon_stop_locked(struct ethosu_device *ethosu, struct ethosu_perf
+>  
+>  	ncounters = perfmon->ncounters - 1;
+>  
+> -	if (!pm_runtime_get_if_active(ethosu->base.dev)) {
+> +	/*
+> +	 * pm_runtime_get_if_active() returns 0 when suspended and -EINVAL
+> +	 * when runtime PM is disabled; no usage count is acquired in either
+> +	 * case.
+> +	 */
+> +	if (pm_runtime_get_if_active(ethosu->base.dev) <= 0) {
 
-    88E6020, 88E6071, 88E6191X, 88E6193X,
-    88E6220, 88E6250, 88E6290, 88E6393X
+This is  a separate issue for which a patch was already posted. Please 
+see:
 
-On those chips the allocation becomes kzalloc(0), which returns ZERO_SIZE_PTR,
-and the !table check doesn't catch that.
+https://lore.kernel.org/all/20261029-ethosu-fixes-v4-6-4aa25e22578e@kernel.org
 
-When "devlink region new <dev>/atu" is run, can this then oops on the first
-valid ATU entry?
-
-mv88e6xxx_region_atu_snapshot()
-  mv88e6xxx_region_atu_snapshot_fid()
-    table[*count].fid = fid;    <-- write through ZERO_SIZE_PTR
-
-The ATU is not expected to be empty at that point, since mv88e6xxx_setup()
-calls mv88e6xxx_broadcast_setup(chip, 0), which loads a static broadcast entry
-into MV88E6XXX_FID_BRIDGED. That FID is set in the fid_bitmap walked by the
-snapshot. The fault would happen with reg_lock held.
-
-mv88e6xxx_setup_devlink_regions_global() uses the same helper, so the atu
-region is also registered with size 0 on these chips.
-
-Before this patch these chips had room for 64 or 4096 entries, so this looks
-like a regression. Could .num_macs be filled in for every table entry before
-or together with this change, and could the region be refused when num_macs is
-0?
-
-[Severity: High]
-Is num_macs a sufficient bound for the loop that fills this buffer?
-
-mv88e6xxx_region_atu_snapshot_fid() in drivers/net/dsa/mv88e6xxx/devlink.c
-never compares *count with the number of allocated entries, and
-mv88e6xxx_region_atu_snapshot() doesn't pass that limit down:
-
-	do {
-		err = mv88e6xxx_g1_atu_getnext(chip, fid, &addr);
-		...
-		table[*count].atu_45 = atu_45;
-		(*count)++;
-	} while (!is_broadcast_ether_addr(addr.mac));
-
-Each iteration is a separate GET_NEXT_DB operation on the live ATU, and count
-accumulates across all FIDs. The reg_lock serialises register access by the
-driver, but nothing in the snapshot code pauses hardware learning or ageing.
-
-If the ATU is close to full, can this sequence push *count past num_macs?
-
-    - an entry is read and counted
-    - that entry ages out during the walk
-    - its slot is reused by a higher MAC in the same FID, or by an address in
-      a later FID
-    - the walk reaches the new entry and counts the slot again
-
-Each extra entry would write 12 bytes past the end of the table, 6 of which
-are a MAC address that can be learned from the network.
-
-The exact hardware replacement policy was not verified, nor whether the
-.num_macs values match the real ATU sizes. On 88E6123 and 88E6161 this patch
-reduces the buffer from 4096 to 1024 entries, so those chips depend on
-.num_macs being correct.
-
-Could the capacity be passed to mv88e6xxx_region_atu_snapshot_fid() so that it
-stops, or returns an error, when *count reaches it? That would also prevent
-the write in the num_macs == 0 case above.
-
-[Severity: Low]
-Would a kvzalloc-based allocation be a better fit in
-mv88e6xxx_region_atu_snapshot() now that the buffer is larger?
-
-struct mv88e6xxx_devlink_atu_entry is 12 bytes, so kzalloc_objs() now asks for
-this much physically contiguous memory:
-
-    8192 MACs:   96 KiB
-    16384 MACs: 192 KiB
-
-The previous maximum was 48 KiB. If memory is fragmented when
-"devlink region new <dev>/atu" is run, the allocation can fail with a page
-allocation warning and the command returns -ENOMEM.
-
-The buffer is only accessed by the CPU, so it doesn't need to be contiguous.
-If the allocator is changed, the kfree(table) on the error path in
-mv88e6xxx_region_atu_snapshot() and the .destructor in
-mv88e6xxx_region_atu_ops would both need to become kvfree.
-
-[ ... ]
--- 
-pw-bot: cr
+Rob
