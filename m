@@ -1,61 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.46.175.68
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798592961;
-	b=26QH+KtPtFIOSYQTa1MaRkYAg5/As8Lqlk6QD1RE+tscZrhqcsO5vRi1hdmViBUhtFbo
-	 pSU8kbHv8GcfuOhunaD7FXVTGVEFKTU8GFB2vKFkJHSidXLotSK4GGO44yyb78v93/sd5
-	 jHqTIW/1L5nJ+z3MCEqOymZcKO+IptYukif515Ncq4C5r5jXAyEjc+kV8eN0HFX56mkOc
-	 mWJV31krTvPdwmvmSs+u74jtqrVccjnt1dVgjPqinFO6dpdvInNFmn3LzMTcto/HM5G/a
-	 SHZEmFOGc4BgQhA0WL4PzQ3DxsuWZZIxx1/5Sy7PpQ5BdMkqjxlUNrhsRhFPP60crYA==
+	t=1798593001;
+	b=4KqEBvuHs6P4i6lbRpbW9yyKcMoaQtIgV5+SirH8aKXeDye9b7MTQ7E5gDgkoEJNP5fY
+	 dIuQB+hZfHFVVQ+jDs8d5hewKq86kUlYqLjPTtF/AYlfmqdd81ORJr9zNDqYLMYFjV3nd
+	 EALaQaU8oln1eJUyDurgbF+dAeIg2B7de0sK2Pw5ZDIQEDGiS+eVwTU2l7+lLCp+KPIuC
+	 yyB3mm86AIJFuQSEupMc7FwMngmsC6WJj5YcNhChmSSr99V3GlCDR4esWretRE5cNWCUo
+	 BxL0m9gGkJCTz/hxTVUhlMGFvLoDrvADwMo964i7Gz0FY9RXzOUpbXReuHZXXPDRjGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798592961;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798593001;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-Last-TLS-Session-Version;
-	bh=xWoPTD7cdsAfsDYj+oTPE79cjJHNTelClPOhfJd+y0w=;
-	b=C1ORjSBlwl5VsIJcLNvsbR1s2k4KcdD6xiDweS4iM5gug9tFXeuHQeQh7f3mhs3u8ghD
-	 wFf9ZlbdksAbHGMBbz/DvAUPZetB6zhnfnoZu6Wkbm1hladKoCQKDWtBt4W5+tjwASKBz
-	 dF584NZTbcsKqGizVgJpsa3cw+yI+3meTM8j5xPwkPsyRhproeTiByc5wjaxuH6IOVzwr
-	 amr3hezTJ+rw/yrptqv8iNHfGwHE2IY5xou7gC5le8PFm+e/NikXOM8ZVWWmyryz6j2/E
-	 uwzfJtISE9w0ICyJCFYoK4QpM31lva6BrifY/jpIVbiqbZ51yk8Is52V0yNe6NnozEQ==
+	bh=YZdDjMTdm6t94UT5NnFGj5TvReqJc4y0C3RXXBf7UEk=;
+	b=iNrxjRkWrE3oLkjwfzt5wVitiAYLjUS+o0KX5gqt9HxlC57N6EqT7U1zQaiWYXiYndD7
+	 RC3JaKBexzTjZKwVncRULl4fmZp384pRPcv0YZCuH4K1SKbKoeyIMTWuNvaI8wGU0i04G
+	 HbbCcBh4/BkmQ8JkArbN5sukomX0dEAQ793NDlxHSuRWU4nk9ovHJa+Ov0lXv1qTQbmhl
+	 70ykNRrWV/4xsHbySOMNrfLQuKJRHbh/p4v4+nKk6PtElRRWyxvwKM6zoEMZPC51DzmJs
+	 /0Ks1Eu6p77eUEOM+Ox3AfFvZSp8bQQObiN310xU4rqAVdyS5VTDopeNAaywShrIchg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lucidmail.xyz;
 	spf=pass smtp.mailfrom=lucidmail.xyz;
-	dkim=pass header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=LOQtkxhr;
+	dkim=pass header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=ZECoAI4w;
 	arc=none smtp.remote-ip=78.46.175.68
 Received: from mail.lucidmail.xyz (mail.lucidmail.xyz [78.46.175.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40289606A335;
-	Wed, 30 Dec 2026 01:09:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40289606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DECD0606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 01:10:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DECD0606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=lucidmail.xyz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucidmail.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=LOQtkxhr
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A7603177F9B;
-	Wed, 30 Dec 2026 02:09:10 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=ZECoAI4w
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1CE75179D4D;
+	Wed, 30 Dec 2026 02:09:58 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lucidmail.xyz;
-	s=dkim; t=1798592952; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding; bh=xWoPTD7cdsAfsDYj+oTPE79cjJHNTelClPOhfJd+y0w=;
-	b=LOQtkxhrDCMShWGF/GdfvbZiVk3YYsqVZSqoECpsnyM1ls2fFK4oKi9Mf2Z/QpmeyDYetK
-	8jhoe0wL8Q2Mhz9zvoYrRk7d0P2sqtG4edCssUUnaGWSCbPu8gxkZhppX2gVtCjN2m+sWw
-	6amv5NVVKvRCMGP1aCoGEaDJeDYNSzN+XNEi8LkOFqUF1v6uNlnsPy3MXs0Jklga+Ye0x8
-	Od/Hm6A+Dtb89Ob46PKcvf7ggf0bRwdfAhchjQLlH4/zGQOQfvXEVkqbQaKvWn5B8fuSkM
-	IV6Lthmye0jsS1iH51cXj/I23N2fhrnT0sT0aPLPUUymdEHmv/T0fN164l94pg==
+	s=dkim; t=1798592998; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=YZdDjMTdm6t94UT5NnFGj5TvReqJc4y0C3RXXBf7UEk=;
+	b=ZECoAI4w87/nH5xeumkiFQKUJjtFHFzkZA3bWwmCj9frvvS2amt/kPsC991Ub48/HvSDDT
+	GuOFIlTC3uAycKju6iIBDpF3eGqEnvrXlcdApAMSiMFIffHGslJdhTKiYqoUHQwd8+Nd79
+	uQ3ajPZZkhOXAH7vPrSrjgq0xJ8Ozr4Aofw1MOU3nlo9bhEhJkvTUFhpjyLwsDzixhFfPK
+	dyPMilN461eqP0XRa80iqwNRLTmzZ7XrymWdmidDAYBp1ROmWkmReld4fgj7hVtN8oVq37
+	CNwMum5Qinsar32uZHJSdaayyw4ZEGcsBnE/Z2z/X2zRM7t+9O1pXYi9Y51B4A==
 From: Leonard Widler <leow149@lucidmail.xyz>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Chris Morgan <macromorgan@hotmail.com>,
-	linux-iio@vger.kernel.org,
-	linux-sunxi@lists.linux.dev,
+To: Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>
+Cc: Victor Krawiec <victor.krawiec@arturia.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] iio: adc: axp20x_adc: Fix the AXP717 battery current scale
-Date: Wed, 30 Dec 2026 02:09:05 +0100
-Message-ID: <20261230010905.2072708-1-leow149@lucidmail.xyz>
+Subject: [PATCH] regulator: fan53555: Clear the PWM mode bit in the right register
+Date: Wed, 30 Dec 2026 02:09:55 +0100
+Message-ID: <20261230010955.2073064-1-leow149@lucidmail.xyz>
 X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -69,61 +64,40 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-The AXP717 reports the battery charge current in steps of 0.5 mA, but the
-driver uses 1 mA. With a charge limit of 512 mA, it reads 1127 mA.
+fan53555_set_mode() sets the mode bit in mode_reg, but clears it in
+vol_reg. On chips where these are two registers, the regulator never
+leaves forced PWM mode, and a bit of the voltage register is cleared
+instead. On a TCS4525 running from VSEL0, that is the enable bit.
 
-The offset of this channel is still unknown, so the reading does not drop
-to 0 when the battery is not charging.
+Clear the bit in mode_reg too.
 
-Fixes: 5ba0cb92584b ("iio: adc: axp20x_adc: add support for AXP717 ADC")
+Fixes: f2a9eb975ab2 ("regulator: fan53555: Add support for FAN53526")
 Signed-off-by: Leonard Widler <leow149@lucidmail.xyz>
 ---
-I measured this on a TrimUI Smart Pro with a USB meter in the charging
-cable, at different charge current limits. The last column is calculated
-from the additional input power (minus 10 % losses) and the battery
-voltage:
+Only compile tested, I don't have a board with one of these chips. No
+device tree in the kernel uses this mode on them so far. The review bot
+had also mentioned the bug in the SYR82X mode thread in July:
+https://lore.kernel.org/r/20260723094001.120264-1-victor.krawiec@arturia.com
 
-  limit      raw    raw / 2    from input power
-   128 mA    286     143 mA    about  153 mA
-   512 mA   1127     564 mA    about  532 mA
-  1024 mA   2172    1086 mA    about 1035 mA
+Claude Opus 5.6, an AI coding assistant, found this while reading the
+driver and wrote the patch and its description.
 
-The vendor driver for the AXP2202, which has the same registers, halves
-the value as well.
+ drivers/regulator/fan53555.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-The patch and its description were written with Claude Opus 5.6, an AI
-coding assistant.
-
- drivers/iio/adc/axp20x_adc.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/iio/adc/axp20x_adc.c b/drivers/iio/adc/axp20x_adc.c
-index d9016fe1a..0f7b3d92b 100644
---- a/drivers/iio/adc/axp20x_adc.c
-+++ b/drivers/iio/adc/axp20x_adc.c
-@@ -285,8 +285,8 @@ static const struct iio_chan_spec axp22x_adc_channels[] = {
- };
- 
- /*
-- * Scale and offset is unknown for temp, ts, batt_chrg_i, vmid_v, and
-- * bkup_batt_v channels. Leaving scale and offset undefined for now.
-+ * Scale and offset is unknown for temp, ts, vmid_v, and bkup_batt_v
-+ * channels, and the offset for batt_chrg_i. Leaving them undefined for now.
-  */
- static const struct iio_chan_spec axp717_adc_channels[] = {
- 	AXP20X_ADC_CHANNEL(AXP717_BATT_V, "batt_v", IIO_VOLTAGE,
-@@ -658,8 +658,10 @@ static int axp717_adc_scale(struct iio_chan_spec const *chan, int *val,
- 		return IIO_VAL_INT;
- 
- 	case IIO_CURRENT:
-+		/* Battery charge current: 0.5 mA per count */
- 		*val = 1;
--		return IIO_VAL_INT;
-+		*val2 = 2;
-+		return IIO_VAL_FRACTIONAL;
- 
- 	case IIO_TEMP:
- 		*val = 100;
+diff --git a/drivers/regulator/fan53555.c b/drivers/regulator/fan53555.c
+index 374cd1caa..2530877f9 100644
+--- a/drivers/regulator/fan53555.c
++++ b/drivers/regulator/fan53555.c
+@@ -201,7 +201,7 @@ static int fan53555_set_mode(struct regulator_dev *rdev, unsigned int mode)
+ 				   di->mode_mask, di->mode_mask);
+ 		break;
+ 	case REGULATOR_MODE_NORMAL:
+-		regmap_update_bits(rdev->regmap, di->vol_reg, di->mode_mask, 0);
++		regmap_update_bits(rdev->regmap, di->mode_reg, di->mode_mask, 0);
+ 		break;
+ 	default:
+ 		return -EINVAL;
 
 base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
 -- 
