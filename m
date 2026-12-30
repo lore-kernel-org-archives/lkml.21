@@ -1,48 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798666042;
-	b=S8Q4A5/Exez1tGO3vrNlxyqBsy8m03Zmmb3dprig1Ud5wRk9r8yX0ZXaJXQDFRoV7gca
-	 le5uno33PFHg8pzZrrGejGwBAok7o+WircK0xu1WjeQYQnCIE++QjPypGEXAfOfjH2KtC
-	 RPMSif4Z2x8xm8ulo+Xo52GbsRKQswEAeDJo9uqQ2d6vi4FaFbiTePwzW3MHC0uBnXa5q
-	 2IvvmqzHBHBhD2FYJSFaccdC9xYVS1BkMrEyXoMlwWIlzufjEhG+VKl+Zsjk1Dxq0wZdZ
-	 0KZVqZp202+Rm7yNhQoSff+iJRRHCzSv7SukMovCQfVDwpeMP6hUCWYLn/XpwaiKU8g==
+	t=1798666599;
+	b=ftrS1zJyBfKvD4UsNt3RjNvotqywaEB/V0mtV5tLXtOiniwP7dP//r5nN9a0Wp4ooNCK
+	 i9zsTIjXVZdL88aBTSQNVJjGvK+Q3iBYGev0MC4mU/r5UNAUsmIn4lBZkd3UVpywPUKRA
+	 Us54oYFdGH5aq7+pzg3Y3luPnwewr291vdbSvIGDkZOzFNoO6rD7ei+alm84yYoDaWIjf
+	 UfXyrH1bbUS2elK6MsmBEv0ilr58SARCsRdS9lcgTSPJw53r/JM0gzQixb6JH10KglufE
+	 W0eS5bBGVf4d3Su3QPd1ih1B0ndIT9rOjI+kCfRNHXxMQF/nH4CnM1GKUvq54k02vJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798666042;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer;
-	bh=mdLcybusxzmdS8yDS4oCckWCwArY5Npxj8DPFDlXtCM=;
-	b=KowtWgAKZyKz6kIcisrHB+gz/b4cOQ+tpT2K7vvD7EUVzaWZuWzseRCwsThW4AZfsotM
-	 v3KgY4YYq5+tV1PnjAeghYdXhKGnsNRfG8UNOBObii2GYOBavNXkffFDTjBUesMaYTphi
-	 6qWQ6F5JCRB7wn73H5UdGGzqbuekShsfU60vvbgRUXlxhi0H05b7bfXRX7xkGpFgvUNqN
-	 YtymgVdxvfpmdvmd2SgGTCCgDzWO53IlOTfJRGAf5Ii4K0as6D9HPGkVubF5puQIFa3s5
-	 Kx5VszfGAixwpaLh0F0lZdfIbWCRkbvXITq3Ts10cd5wjFGbaL/lEltOzphgET9RlkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798666599;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=6L5Q0fKI4z5pjcXc51NNJOclcwpMVi500DxCiUw0pb0=;
+	b=g/99RW0ZDR9TDgY38AFUznr5xGdXhiG1IX10gOehNSmwx1Jsy9n5pxh1evStHR+X5lDw
+	 ZdJimv6GoA6+Iqv/1Cfz6n3veb5I4y5lxbjczmNyzLtcwmcmAs6TmuZtmBn7CZLY8MHmn
+	 ya2GSad+e4euM8u3FoXNFYvAu4yJ7Hb9BJfWvlEFjoBO5XOaLR2QZRqLChvJ7cqyFeqil
+	 unfN6aNFjFZIQok8grv6LbGnmSnlVUvOPkZaOF64R4xMmufptmDUcZiD4zYSrWbY+NK/K
+	 AF1/CBcULfHkw8AXF9YnUTTUHIg+6rv2giQ3o5ztL5gO4585wURD4EN80eGu0tT5xWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZGW5KYl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MbqTHmpN;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=q4qpPSHi;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2967F606A69D
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 21:27:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13150606A683
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 21:36:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13150606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZGW5KYl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D1141F000DA;
-	Wed, 30 Dec 2026 21:27:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798666042;
-	bh=mdLcybusxzmdS8yDS4oCckWCwArY5Npxj8DPFDlXtCM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=JZGW5KYlfpwRFwnNcLGKbXItfPQdAxGmD5939BgqRo3F6/+vS5sEKp2r293Tz4J7B
-	 U5Yzx2Z+1+IZjB4RpJi3dkX3oJf9PIdufkOwIz1grsV2+twQHlVYvGqeNwcEx2Urdv
-	 HJ0h3nHcdga2ytz6acZU1WtR2Eoni2ygonV5BKCxPWT7TOIi1JC6SxxxIThHATKpQt
-	 ABoW3Do4UZygGvduHZsrmDH1exGfC94byiLb6OEhbcesxN1LbLy6ygxriq3zqAkdzx
-	 FXPsPrl2Iov/VPJOnfZuc2Qwb/DdnhQiigKu2riPWpE1nH+g/sMS/nXGNgRhTPfBAN
-	 /yk43XUuV3nww==
-From: "Rob Herring (Arm)" <robh@kernel.org>
-Date: Wed, 30 Dec 2026 15:26:31 -0600
-Subject: [PATCH v6 20/20] accel: ethosu: Support U85 OFM storage mode none
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=MbqTHmpN;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=q4qpPSHi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1798666592;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=6L5Q0fKI4z5pjcXc51NNJOclcwpMVi500DxCiUw0pb0=;
+	b=MbqTHmpN+NCIfQ5/SHzhjqOxQ1KtUmtcn3bBzoiFkorpi7zum3trrs7JtgYnABBWqDk6Rj
+	15r3reHvnOwPSSzOojFPHTE3QPpnj7mRE+1VIIH3APUFOiTHl0GDBuWqiD8oe3tCwvVwlq
+	2nFIwptiz2scQqIxJN5Umdq+Xf387kE=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-495-3S3vazBqPYyobLvYn0HDSw-1; Wed, 30 Dec 2026 21:36:30 +0000
+X-MC-Unique: 3S3vazBqPYyobLvYn0HDSw-1
+X-Mimecast-MFC-AGG-ID: 3S3vazBqPYyobLvYn0HDSw_1798666590
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4a0284121c6so99542365e9.3
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 13:36:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1798666589; x=1799271389; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6L5Q0fKI4z5pjcXc51NNJOclcwpMVi500DxCiUw0pb0=;
+        b=q4qpPSHigbh9wxUeP3X4KHjIxkaiTuEmx85VM+xr+bzf1WRx9zhT3D0k0juFrnCgJp
+         8/Rvu3qdF4sXVCoa4H9CdjwchPaWKqcwUcrliD8G4N1K+2Q0bf7tpDvc30IY2beGL/aF
+         RCk1itPvCXGls29ew9Bb368KHEmtLOABXbsTt2xFmH4zDOCcH7ZPqmwXUfr40hLWV8yM
+         3zOskzAxUGqOy78waSR6n+NWdTvh8qRbcKqf8hVLqNgbBOoCqkywgeJKs6dBsnFIs08i
+         Rn5BtXd7QdCnA+qRa4/ELCGJlka0fugVeXe+1GeKYjf3SgpPV+ClX/Goelv8rqphhXev
+         Ynjg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798666589; x=1799271389;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6L5Q0fKI4z5pjcXc51NNJOclcwpMVi500DxCiUw0pb0=;
+        b=zdTlA25Yi35MvsTJOfgv0ZiGUJhSRtsdXz022E1m2YO4DWr095XDy3k5/s2PdXwPAp
+         1UXjCL7deCRL367w4IeMntoR2n3okIx84K/W5gUNK89bde6P6FUZ6t4vmuO0hoKuIzSu
+         VCPUHffIdF3oexucUR2BrH+kdpaXebjGJBFcViI51hPCL8AI/LYKFO8WFChSxxq6uto5
+         lbRSBB2TIu1kinpZ1WKsY3Tx2CljjigLhrHPopJIbQyb0hgUjGvL8oinroyVkad7CEvE
+         6gFmk0diswrOgBVGnFaA2zfGf7zZNKR4KYSBbxnbBNO09Dskf+lDxavQcSv3WJq+i9CQ
+         gzmg==
+X-Forwarded-Encrypted: i=1; AL+hErHP/tYfkNk6SQ281sQBY1ObVYmu9Yo7jUrjxUQiZ9Uu7EU8wHuXuR2feHVbrGfMT9Rx25bsS7TAPuEsvR8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEeu5lNleU3U2lWteeXP9Jd0Yow2WfJ4gwgzF88lI+9ROhrbJYB
+	MvxIseGhD2NqVuZqYWEnHBRxm7jLb5SYOnyhcTPUWsnGspH6PE0SQZxmd1kI/hnj5sxtpVxZktt
+	l14LtmDy+A3E8IfDOBQovBdU33sv7fVGc3Al3tZ53S4caPRiW/Qw4196pv9qmSq/lxg==
+X-Gm-Gg: AZFdTZePvBSqi6wvHJ671ZDG+cA22iq9gv9AiwGLItGolX2TEpqF1KkB8T9oJLC2Uea
+	LB2psBn7qUhbprn4YuDUuqV4fjakZDN0BKJAnzrdY8YknIlhM2H4VlKVr2gWcsPU9WUhPYkcJ1C
+	1RtTPcqSxogxR3LZkfJ8mb5dl07VIqcenKJlproUJAhkm4jCA5KC/lxJLdFnZnPI29v6ztaIPun
+	hfR/IsZ1HK+rby2U5kSKhUXEadylNPthNWlL4RNl13b2J5CcG58s8kvdxpFp/kNteW8AAcoJL4l
+	fkeIp8iB73f39rIZolGsYt3SOTKMY7ya1XQSZ9ccfI4wFUg7RWf5fCkUNGmu7sZzMCPSBWUH4th
+	JGP2Ox3qVlQUg5252AaZKjD00Hd77Z7rJsgiypwMrCUvfF1Iq6+oF
+X-Received: by 2002:a05:600c:34c3:b0:4bd:813f:5585 with SMTP id 5b1f17b1804b1-4bdcf8ba15amr429429615e9.6.1798666589477;
+        Wed, 30 Dec 2026 13:36:29 -0800 (PST)
+X-Received: by 2002:a05:600c:34c3:b0:4bd:813f:5585 with SMTP id 5b1f17b1804b1-4bdcf8ba15amr429429385e9.6.1798666588933;
+        Wed, 30 Dec 2026 13:36:28 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:1401:eb00:f6ac:f9d1:6f57:bfe])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm957541075e9.13.2026.12.30.13.36.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 13:36:28 -0800 (PST)
+Date: Wed, 30 Dec 2026 16:36:22 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: kvm@vger.kernel.org, virtualization@lists.linux-foundation.org,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	bobbyeshleman@meta.com, cuitao@kylinos.cn, flyingpenghao@gmail.com,
+	flyingpeng@tencent.com, oss.patchbox@gmail.com,
+	physicalmtea@gmail.com, pulpannie@gmail.com, stable@vger.kernel.org,
+	stjepan.poljak@gmail.com, yangguikun19@qq.com,
+	yhlee@isslab.korea.ac.kr
+Subject: Re: [GIT PULL] vhost,virtio: fixes, memcg accounting
+Message-ID: <20261230163419-mutt-send-email-mst@kernel.org>
+References: <20261230094131-mutt-send-email-mst@kernel.org>
+ <CAHk-=whqmn=Ogk5aX=SP=1j_OQS4Tgs91JYwksvPBwY71dwHqw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,111 +120,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-ethosu-fixes-v6-20-3251e7b58fc2@kernel.org>
-References: <20261230-ethosu-fixes-v6-0-3251e7b58fc2@kernel.org>
-In-Reply-To: <20261230-ethosu-fixes-v6-0-3251e7b58fc2@kernel.org>
-To: Tomeu Vizoso <tomeu@tomeuvizoso.net>, Oded Gabbay <ogabbay@kernel.org>, 
- Frank Li <Frank.Li@nxp.com>, Thomas Zimmermann <tzimmermann@suse.de>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAHk-=whqmn=Ogk5aX=SP=1j_OQS4Tgs91JYwksvPBwY71dwHqw@mail.gmail.com>
 
-Ethos-U85 can suppress OFM writeback with activation storage mode
-none. Vela uses this mode for intermediate operations that leave
-results in the accumulator.
+On Wed, Dec 30, 2026 at 10:09:00AM -0800, Linus Torvalds wrote:
+> On Wed, 30 Dec 2026 at 06:41, Michael S. Tsirkin <mst@redhat.com> wrote:
+> >
+> > We now correctly account the vhost kernel memory allocations to memcg,
+> > which is the right thing to do, but of course there's always a
+> > small risk of some misconfigured userspace somewhere breaking.
+> 
+> So this merge window I've been doing LLM checks of all the pull
+> requests (ok, so some of them admittedly got more checking than
+> others, but they all got "some" checking).
+> 
+> And that check actually says that this
+> 
+> > Tao Cui (1):
+> >       vhost: account the per-device kernel allocations to memcg
+> 
+> is misleading or incorrect.
+> 
+> The commit changes drivers/vhost/{scsi,vdpa}.c but the message talks
+> about vhost-net and vhost-vsock too.
+> 
+> Following the message-id in that commit, the original patch actually
+> *did* change those other cases, but this commit only does scsi/vdpa.
+> 
+> I've merged this locally, but I'll hold off on pushing it out for a
+> while in case you have a quick fix if it was a mistake.
+> 
+>                   Linus
 
-Validate the OFM precision and dimensions, but skip memory layout and
-bounds checks and do not mark an output region. Keep the mode distinct
-from chained storage, which uses the region to select a FIFO.
+Thanks for pointing this out, Linus.  Ugh. Somehow I dropped part of
+that commit.  Question is what to do. I feel it's trivial enough to just
+fix it up and re-apply, so this is what I did.
 
-Reported-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Link: https://lore.kernel.org/all/CAPsqS2RB-Dejz+L6joynr6DmbXE9nyADOAutwWCsT2hiKedWkg@mail.gmail.com/
-Signed-off-by: Rob Herring (Arm) <robh@kernel.org>
----
-v6:
- - New patch
----
- drivers/accel/ethosu/ethosu_gem.c | 26 +++++++++++++++++++++-----
- 1 file changed, 21 insertions(+), 5 deletions(-)
+Pull v2 sent.
 
-diff --git a/drivers/accel/ethosu/ethosu_gem.c b/drivers/accel/ethosu/ethosu_gem.c
-index 955299d27270..128557f5b747 100644
---- a/drivers/accel/ethosu/ethosu_gem.c
-+++ b/drivers/accel/ethosu/ethosu_gem.c
-@@ -370,6 +370,16 @@ static bool feat_matrix_chained(struct ethosu_device *edev, struct feat_matrix *
- 	return !ethosu_is_u65(edev) && storage == 2;
- }
- 
-+static bool ofm_storage_none(struct ethosu_device *edev, struct feat_matrix *fm)
-+{
-+	return !ethosu_is_u65(edev) && (fm->precision >> 14) == 3;
-+}
-+
-+static bool ofm_writes_memory(struct ethosu_device *edev, struct feat_matrix *fm)
-+{
-+	return !feat_matrix_chained(edev, fm) && !ofm_storage_none(edev, fm);
-+}
-+
- enum feat_matrix_type {
- 	FEAT_MATRIX_IFM,
- 	FEAT_MATRIX_OFM,
-@@ -416,12 +426,15 @@ static int feat_matrix_validate(struct ethosu_device *edev,
- 			return -EINVAL;
- 		break;
- 	case FEAT_MATRIX_OFM:
--		if (!cmd_state_reg_is_set(st, NPU_SET_OFM_REGION) ||
--		    !cmd_state_reg_is_set(st, NPU_SET_OFM_PRECISION) ||
-+		if (!cmd_state_reg_is_set(st, NPU_SET_OFM_PRECISION) ||
- 		    !cmd_state_reg_is_set(st, NPU_SET_OFM_DEPTH_M1) ||
- 		    !cmd_state_reg_is_set(st, NPU_SET_OFM_WIDTH_M1) ||
- 		    !cmd_state_reg_is_set(st, NPU_SET_OFM_HEIGHT_M1))
- 			return -EINVAL;
-+		if (ofm_storage_none(edev, fm))
-+			return 0;
-+		if (!cmd_state_reg_is_set(st, NPU_SET_OFM_REGION))
-+			return -EINVAL;
- 		if (feat_matrix_chained(edev, fm))
- 			return 0;
- 		if (!cmd_state_reg_is_set(st, NPU_SET_OFM_WIDTH0_M1) ||
-@@ -603,6 +616,9 @@ static int feat_matrix_size(struct ethosu_device *edev,
- 	int ret;
- 
- 	*max_len = 0;
-+	if (type == FEAT_MATRIX_OFM && ofm_storage_none(edev, fm))
-+		return feat_matrix_validate(edev, st, fm, type);
-+
- 	ret = feat_matrix_permute(edev, fm, &x, &y, &c, ofm);
- 	if (ret)
- 		return ret;
-@@ -793,7 +809,7 @@ static int calc_sizes_resize(struct drm_device *ddev,
- 	if (ret)
- 		return ret;
- 
--	if (!feat_matrix_chained(edev, &st->ofm))
-+	if (ofm_writes_memory(edev, &st->ofm))
- 		info->output_region[st->ofm.region] = true;
- 
- 	return 0;
-@@ -986,7 +1002,7 @@ static int calc_sizes(struct drm_device *ddev,
- 	ret = calc_acc_input_size(ddev, info, st);
- 	if (ret)
- 		return ret;
--	if (!feat_matrix_chained(edev, &st->ofm))
-+	if (ofm_writes_memory(edev, &st->ofm))
- 		info->output_region[st->ofm.region] = true;
- 
- 	return 0;
-@@ -1037,7 +1053,7 @@ static int calc_sizes_elemwise(struct drm_device *ddev,
- 		op, st->ofm.region, st->ofm.base[0], len);
- 	if (ret)
- 		return ret;
--	if (!feat_matrix_chained(edev, &st->ofm))
-+	if (ofm_writes_memory(edev, &st->ofm))
- 		info->output_region[st->ofm.region] = true;
- 
- 	return 0;
 
 -- 
-2.53.0
-
+MST
