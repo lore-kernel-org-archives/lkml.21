@@ -1,64 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798637817;
-	b=RkAZ28xRuo9jEob/MqOFc1Hdi2LosCPmyHO2Ei7ZLvpqzyXyQ7M3NOT+mhs56c43JpeE
-	 bOMd6qjeeRCDjjAqFiBnvUY9Jf7tYdke1SiwSQBRAZcCMOku234f37TZtWLV4ZQ/9p0Hc
-	 sLGCCVX2deYEmpCwCeb9iiTVgAVfOY9Nn/SamIsBAJcEMlv/ruHddZmMlAA5ILDfCMyxX
-	 jNLiQnFBHlgN+LTUCNNseNuTjuNEb++PFoYy3JCRWoLJUS74wi7qQZS49CoWPAraMDfDd
-	 z48D+Dge3/31Jqx2YPJxsHUQiSwk8zld2bKR0dFfdwCOKU8p95phlXIA8g/cFzpr9ww==
+	t=1798637862;
+	b=aFhqFvL/ko6TqbvGQ2ZAo5BSeeYtJm+78FSZv+cgo56l2q+BrCHG6Ef8ds1DEzyn1R/f
+	 bUcRX+4JjG1eE0QXC7OontnTM5cYqm58qvDXiQbRpHQ+/X95FMTMZ9HAXL0yxN8sgzfBW
+	 gWPv5tnBMPVUq9eIqK4N5fVoo82Bkw+15FSvlVBZdVtxadbgcGuvCTd3YHQmWWoDZeeR1
+	 52VfxU846g0SgDfTl70q9GpfQ6rVTsjgOE5eSCqlr810LhlNyuAQlS8cW3CWkdrkgx0MI
+	 gzRdHgt70tQ2qp3sozjwbNS+yyTO9bHx8XZri5CsDxyFx6lJi0Ll6gBtbAiZaRzZAnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798637817;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=+sQ8QLbW5J/+l6kwypzxwS89ErO9uEjh+NsjuIr/H2Q=;
-	b=sJ+3h7+3fZoeFkg2IDSSWzVplufcfXxHa1680z8BCPuVcg+rZOCv7qtlxeQqkBryuhWl
-	 CdudbkApUsaf/U79VKlBefFzee8l2s80cd5G3Q0u5pded5BhJfa4Y6zbMWhF1pSI/p1jM
-	 9TytFSNstztgybj5YbqaHL7hqwoqQ3m9+K5jwoy0IRF2g9WS5k1I1CK5No/EPi3UyhXnR
-	 C4POsu5W/j3PIKRHgZp3VNDtbPHGYlivnwL32tq2QodWWioaThor+toO9rLWVRTrpqAN7
-	 Y5TQJzryHrDKWcxpGuGAfwhLs9JAj3E1WR/6BmhGEX7UX9aED6wTHAP5DiU22jrFweQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798637862;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xpUHpTriUegMmWPjh6IvLEN3ualACDIveYwsVOerz+g=;
+	b=r8c9wXaLB9IFVMgp0gbeNYxvveOsgkWdELfnjytk11big23IcAEn4ATXmgjuWpYtlz2n
+	 ddwgQVf77lWSoVZCk+mwlrmtLY5L2ZxW8HIuZfYn+DpDAaRrTKmdixUB2JR8OGuElGjLd
+	 ew7tf7q9aP8zaH7ddSkKRmqrvfIEC8grWKwgUYPnJUZXhtqQlCAp3nsS1PvbNdegd8zsR
+	 dONBGj+WIbi25NtEH9/00mdyTgwqnCmAP0uB+/YMLQt6ovFsQvBesyPbGvVhhLL62Eipl
+	 iH6PzOcFN0VbKzBghJe5KtRWXrvY+NBC6S3mpOJGJ2hVnoZOZ3f1ckgAYuYq9ccg4Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TT6Xn6jx;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zh17fSnI;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE90B606A31F;
-	Wed, 30 Dec 2026 13:36:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE90B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 442B1606A683
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 13:37:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 442B1606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TT6Xn6jx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=+s
-	Q8QLbW5J/+l6kwypzxwS89ErO9uEjh+NsjuIr/H2Q=; b=TT6Xn6jxG4of9W2ZKT
-	h5QqkB7W+mWy9LjpUNBJfEVBgCF1R/1TOCVwkzOKNR/MMTHXE/e8lwxw65h9p3sM
-	8f31KYRUxwGG/tQu5vFy+iZjkD8vTLM0V50ka7eRl/EytrIolaEahhTIb6HuvDxm
-	j1L+YMdO21WuusdWquCYHobsM=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wBXNSLDCDVrLetPSQ--.22530S2;
-	Wed, 30 Dec 2026 21:36:04 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: Sunil Goutham <sgoutham@marvell.com>,
-	Ratheesh Kannoth <rkannoth@marvell.com>,
-	Geetha sowjanya <gakula@marvell.com>,
-	Subbaraya Sundeep <sbhatta@marvell.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Zh17fSnI
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c598e3634b5so1231033666b.1
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 05:37:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798637861; x=1799242661; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xpUHpTriUegMmWPjh6IvLEN3ualACDIveYwsVOerz+g=;
+        b=Zh17fSnIP6gRT1A0/IM7ae6H+Opp/e5F6JTq0IsC69IElXyBHlfsfjg0vqRz1Et+kN
+         xlg01ud2vKkE0ri7KvsQqNM9llm1ulKnx099dQv9HURPSZ44z4j3xHDgev6/Ne7CtynH
+         yhZ/7gDU4cv/zZeF97gYkMY11xj5YGe/kwnY1LT45zXTnMMZ7x64heFb49wMmkCO4iTG
+         /+puS87I7kdDEq+KNjcnvlM6KQL9OqeyCI7dU/FDEioCpD+QtG8FfapBK4ixHm5qA6R/
+         5h1Uqk4e8KyrXl2nSAZPk3UU9MSOSUVe94eaOygSGtzshQ70uWo9MELvpdIvQ65t3cjV
+         JQ9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798637861; x=1799242661;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xpUHpTriUegMmWPjh6IvLEN3ualACDIveYwsVOerz+g=;
+        b=IXIs0VIDV8Got6ktOBV6v2IpkuHKnlaoAKLptx6MIU10L0yS6OQSsOb+y7kN2Urk4L
+         qQOPN8V/qk45Pc/ATALcCc8+DU4AiaMSti947bTcf8bBo2QZk2xmf0Uyqoirl1GduClZ
+         5fVPlEVQDhWkV5WyMTw756ZL4/t0pBvHXmhpV6Swz+cYBvDGg++YzHUGoMkoV2gIRQU0
+         iYknX/ejBSXYbWSFKGls9W4CNNXe7IB5LUgYKc/5jBZsWqBZRPWs5hPV+d/1SSlqfiR/
+         I3w5s8BPpyd254EzpZRMnkhmG53Sy7UlQ6ICm4d1weeiLT4DTJsJhc+uAQm4Dd0z4PYH
+         pRDA==
+X-Forwarded-Encrypted: i=1; AL+hErF9SHATyramd9Ly2er8dODda4BEtkkJ3TBstkyz41z/s6BNNvLsf1VtWRQNfRaggTSdsf0rIWeVfFk6Aq0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHad7IxB2hobNtpEQEcn+Ufp/rKoqcEHY+P72Ag7AN+btIHo2J5
+	VlnXBJE5ymL6eCJ3CmJEoM/C4IiPVv0y54KVj90prxUckN7CXmpERwNxVNr0n7BauPc=
+X-Gm-Gg: AZFdTZefEREozMd9R7k85IOAM6MP6fEY5JBD66szfyhkllqgN4YKClQVjdgpXbJ/v3h
+	5RYpsl8a5+oFuc3pQPmxO0USvumbOGWqaB7Z3eln7IZSCofsl/q3GqR5AO8vpAJ7YafwJOPZcto
+	dYFRgYQXGyZUKI6htTZzirwPVw8vv5jTnTskXbTrdl4sLygioVRRKac1j6E1w7f7gT6QuTibxg3
+	fMb7Tl1Hf2Ece0DnP/rtIixPK3SNlLjmLFz79Mp4BR/6FI51BuiF2ytcWrv3K8BzTrCOYVM2hb3
+	HPEVvpLXOr7TWaC1+ffkaeCpLWApvklhLAY6vMiWWe3UQdPAcUfJ9vNorRfySZNSYnTwCzJdD3X
+	7QeGKyox+lKXO5yLmIHzS8TvnDCRZii4YU7CdBoSptmRrVaPKHsC8LLWvQq4xNc/VuFQZ0q3vmu
+	Q6DUrBnVUrDQREATzaPlhx6ItMtKUqSSK0xeAXXWNf5ILC4eZL0uhyjGXtZAfPXAinAmHuJQJtA
+	mOpKIBEkG9+iqnBy4Uro1wG8pN+A5IRO81o0t32QCvGgjW689pgfaTVHdehcvpMpQdr0bXzxQHB
+	VK4fZ+fIyYTRjaPGz9Gemj9n6xO3YnRieYc0g4Lv8nxHSuCN/Y7zXc7zJgk2s+47WCMLIIVa8J0
+	bdqtoxvY38h4NTtc9ofQcrA==
+X-Received: by 2002:a17:907:180a:b0:c59:a638:7769 with SMTP id a640c23a62f3a-c59ea8264e0mr1455044366b.34.1798637860337;
+        Wed, 30 Dec 2026 05:37:40 -0800 (PST)
+Received: from kordpc.lan ([80.248.138.39])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a43f6e3sm990794466b.8.2026.12.30.05.37.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 05:37:39 -0800 (PST)
+From: Kordian Chmielewski <kudzo51@gmail.com>
+To: netdev@vger.kernel.org
+Cc: Florian Fainelli <f.fainelli@gmail.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Jonas Gorski <jonas.gorski@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>,
+	"David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Suman Ghosh <sumang@marvell.com>,
-	netdev@vger.kernel.org,
+	Paolo Abeni <pabeni@redhat.com>,
+	Russell King <linux@armlinux.org.uk>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net] octeontx2-af: Fix NPC MCAM resource double-free and reinit rollback
-Date: Wed, 30 Dec 2026 21:36:01 +0800
-Message-ID: <20261230133601.2637549-1-junlin_0118@163.com>
-X-Mailer: git-send-email 2.43.0
+Subject: [PATCH net v4] net: dsa: b53: enable assisted learning on the CPU port
+Date: Wed, 30 Dec 2026 14:37:38 +0100
+Message-ID: <20261230133738.403552-1-kudzo51@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,400 +105,163 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wBXNSLDCDVrLetPSQ--.22530S2
-X-Coremail-Antispam: 1Uf129KBjvAXoWfJF1kAw4kWr4UCw1xKryfZwb_yoW8Jw43Co
-	WxZF45Zr48CryDCr4DJwn7XrnFqFZay3y8Xr47Jw4UuFZIyF1UZ3srJa1xG343KFyrKFW3
-	X343ZwsrCFsaqr15n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
-	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUfmL9UUUUU
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC2wRb7ms1CMR0gwAA3P
 
-On allocation failure, npc_mcam_rsrcs_init() frees its MCAM bitmaps and
-mapping arrays without clearing the pointers in struct npc_mcam. The
-error propagates to rvu_setup_hw_resources(), which jumps to npc_err
-and calls rvu_npc_freemem() -> npc_mcam_rsrcs_deinit(). That
-double-frees every freed buffer.
+The switch does not learn addresses from the frames that the CPU sends.
+b53_setup_port() turns learning off on the CPU port, but turning it on
+is not enough: with the bit of the CPU port in the Disable Learning
+register cleared by hand, a BCM4908 still flooded the frames for a
+station behind the CPU port.
 
-rvu_af_dl_nix_maxlf_set() has the same pattern. It frees active MCAM
-tables via npc_mcam_rsrcs_deinit() without clearing pointers, writes
-block->lf.max without holding rvu->rsrc_lock, and ignores
-npc_mcam_rsrcs_init() errors. On reinit failure, devlink reports
-success while leaving dangling MCAM table pointers.
+So when a station moves from a LAN port to an interface of the same
+bridge that is outside the switch, for the switch it stays behind that
+port, as long as the link of the port stays up. This is what happens to
+a client that roams from an access point behind a LAN port to the Wi-Fi
+of the router itself: the bridge knows where it is now, but frames from
+the LAN do not reach it until the old entry ages out, which takes five
+minutes by default. Commit d5f19486cee7 ("net: dsa: listen for
+SWITCHDEV_{FDB,DEL}_ADD_TO_DEVICE on foreign bridge neighbors")
+describes the same case.
 
-Allocate new MCAM tables into locals and swap them under mcam->lock.
-Initialize mcam->lock once in rvu_npc_init() and NULL all freed
-pointers in npc_mcam_rsrcs_deinit(). Hold rvu->rsrc_lock in
-rvu_af_dl_nix_maxlf_{get,set,validate}() (keeping rsrc_lock ->
-mcam->lock order), recheck that no NIX LFs are assigned, and restore
-block->lf.max if npc_mcam_rsrcs_init() fails.
+Let DSA put the addresses that the bridge learns on such interfaces into
+the address table, as static entries towards the CPU port. DSA removes
+such an entry when the bridge sees the station on a LAN port again. This
+also stops the switch from flooding the frames for Wi-Fi clients to all
+LAN ports, which it did because it did not know their addresses.
 
-Found by LLM-assisted static analysis.
-Compile-tested with W=1 on x86_64; not tested on real octeontx2
-hardware.
+Set assisted_learning_on_cpu_port in the setup function of b53 and of
+bcm_sf2, but not for a switch without Broadcom tags. In the bridge setup
+that Documentation/networking/dsa/b53.rst has for it, a VLAN interface
+on the conduit is a port of the bridge, and the bridge learns the
+stations behind the LAN ports on it. DSA would add them all as entries
+towards the CPU port, and they would lose their connection. Such a
+switch keeps the old behaviour, including the problem above. So do the
+BCM5325 and the BCM5365, which I could not test.
 
-Fixes: f92749586176 ("octeontx2-af: NPC MCAM entry alloc/free support")
-Fixes: dd7842878633 ("octeontx2-af: Add new devlink param to configure maximum usable NIX block LFs")
-Signed-off-by: Junlin Li <junlin_0118@163.com>
+The problem also stays when a station moves to a port of another DSA
+switch tree in the same bridge. DSA does not pass that on to the first
+tree.
+
+b53 has one address table for all bridges. With this patch, if one of
+them learns an address on an interface outside the switch, and a station
+behind a LAN port of another one has the same address in the same VLAN,
+the other LAN ports do not reach that station until the first bridge
+forgets the address. mt7530, ksz9477, lan937x and yt921x also use
+assisted learning without FDB isolation.
+
+This was found by chance in the driver code, while working on OpenWrt
+support for the TP-Link Archer AX6000 v1 and analysing the feedback of a
+user on GitHub. It was then reproduced on that router, which has LAN
+ports on a BCM4908 (bcm_sf2) and on a BCM53134 (b53). A station moves
+from a LAN port to a TAP interface in the bridge, with the same MAC
+address, and is then pinged from the port it left. Without this patch,
+none of 15 pings was answered on the BCM53134, and on the BCM4908 the
+first answer came about five minutes after the move. With it, all 15
+were answered on both.
+
+The kernel was Linux 6.18 with out-of-tree patches. One of them lets b53
+use Broadcom tags on the BCM53134, which is behind a port of the
+BCM4908; mainline does not use them there. With the tags off and the
+bridge set up as in b53.rst, a station on the BCM53134 reached the
+router with this patch (15 of 15 pings), but not with the flag set for
+every switch (0 of 15). No selftests were run.
+
+Fixes: 12f460f23423 ("net: dsa: bcm_sf2: add HW bridging support")
+Fixes: 7edc58d614d4 ("net: dsa: b53: Turn on Broadcom tags")
+Suggested-by: Jonas Gorski <jonas.gorski@gmail.com>
+Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
 ---
- .../marvell/octeontx2/af/rvu_devlink.c        |  41 ++++-
- .../ethernet/marvell/octeontx2/af/rvu_npc.c   | 157 +++++++++++-------
- 2 files changed, 131 insertions(+), 67 deletions(-)
 
-diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c
-index c7c7230dc588..f76ee090f0e8 100644
---- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c
-+++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_devlink.c
-@@ -1494,7 +1494,9 @@ static int rvu_af_dl_nix_maxlf_get(struct devlink *devlink, u32 id,
- 	struct rvu_devlink *rvu_dl = devlink_priv(devlink);
- 	struct rvu *rvu = rvu_dl->rvu;
- 
-+	mutex_lock(&rvu->rsrc_lock);
- 	ctx->val.vu16 = (u16)rvu_get_nixlf_count(rvu);
-+	mutex_unlock(&rvu->rsrc_lock);
- 
- 	return 0;
- }
-@@ -1505,21 +1507,49 @@ static int rvu_af_dl_nix_maxlf_set(struct devlink *devlink, u32 id,
- {
- 	struct rvu_devlink *rvu_dl = devlink_priv(devlink);
- 	struct rvu *rvu = rvu_dl->rvu;
-+	u16 old_max[MAX_NIX_BLKS];
- 	struct rvu_block *block;
- 	int blkaddr = 0;
-+	int err, i = 0;
- 
--	npc_mcam_rsrcs_deinit(rvu);
-+	mutex_lock(&rvu->rsrc_lock);
- 	blkaddr = rvu_get_next_nix_blkaddr(rvu, blkaddr);
--	while (blkaddr) {
-+	while (blkaddr && i < MAX_NIX_BLKS) {
-+		block = &rvu->hw->block[blkaddr];
-+		if (rvu_rsrc_free_count(&block->lf) != block->lf.max) {
-+			NL_SET_ERR_MSG_MOD(extack,
-+					   "NIX LFs already assigned, can't resize");
-+			err = -EPERM;
-+			goto unlock;
-+		}
-+		old_max[i++] = block->lf.max;
-+		blkaddr = rvu_get_next_nix_blkaddr(rvu, blkaddr);
-+	}
-+
-+	blkaddr = rvu_get_next_nix_blkaddr(rvu, 0);
-+	i = 0;
-+	while (blkaddr && i < MAX_NIX_BLKS) {
- 		block = &rvu->hw->block[blkaddr];
- 		block->lf.max = ctx->val.vu16;
-+		i++;
- 		blkaddr = rvu_get_next_nix_blkaddr(rvu, blkaddr);
- 	}
- 
- 	blkaddr = rvu_get_blkaddr(rvu, BLKTYPE_NPC, 0);
--	npc_mcam_rsrcs_init(rvu, blkaddr);
-+	err = npc_mcam_rsrcs_init(rvu, blkaddr);
-+	if (err) {
-+		blkaddr = rvu_get_next_nix_blkaddr(rvu, 0);
-+		i = 0;
-+		while (blkaddr && i < MAX_NIX_BLKS) {
-+			block = &rvu->hw->block[blkaddr];
-+			block->lf.max = old_max[i++];
-+			blkaddr = rvu_get_next_nix_blkaddr(rvu, blkaddr);
-+		}
-+	}
- 
--	return 0;
-+unlock:
-+	mutex_unlock(&rvu->rsrc_lock);
-+	return err;
- }
- 
- static int rvu_af_dl_nix_maxlf_validate(struct devlink *devlink, u32 id,
-@@ -1544,12 +1574,14 @@ static int rvu_af_dl_nix_maxlf_validate(struct devlink *devlink, u32 id,
- 	 * can be done only before any LF attach requests from PFs and VFs
- 	 * and not later or concurrently.
+Notes:
+    v4, from the Sashiko review of v3:
+     - set the flag in b53_setup() and bcm_sf2_sw_setup(), instead of
+       setting it in b53_switch_alloc() and clearing it in b53_setup() only.
+       So bcm_sf2 without tags keeps the old behaviour, too.
+     - the BCM5325 and the BCM5365 stay as they are because I could not test
+       them, and no longer because they should learn by themselves. So this
+       does not have to wait for a test on them any more.
+     - describe what this does not solve, and what happens with the same
+       address in two bridges. I tried that on the BCM4908: none of 10 pings
+       from another LAN port was answered while the second bridge had the
+       address, and all 10 before and after that.
+     - tested again on both switches, with the same results. Up to v3 the
+       kernel for the tests had an earlier version of a fix that is not
+       merged, for the way DSA counts these entries when an address moves.
+       Now it does not:
+       https://patchwork.kernel.org/project/netdevbpf/patch/bf1624a8295e435bfbe75534f51c9c87809378c7.1794696609.git.julius@bairaktaris.de/
+       The race that it is about exists for all drivers with assisted
+       learning, so with this patch for b53 and bcm_sf2 as well. I did not
+       repeat the tests without this patch.
+     - dropped Florian's Reviewed-by, because the code has moved
+    v3: https://lore.kernel.org/netdev/20261229110632.660606-1-kudzo51@gmail.com/
+     - leave out the BCM5325 and the BCM5365 (Jonas Gorski)
+     - dropped the part about opcode 1 from the description. It says now
+       only what I measured: turning learning on for the CPU port of the
+       BCM4908 is not enough. So the Fixes tags still name the commits since
+       which the CPU sends tagged frames to a bridged switch, and not
+       f9b3827ee66c, which turned learning off on the CPU port of b53.
+    v2: https://lore.kernel.org/netdev/20261226201728.857489-1-kudzo51@gmail.com/
+     - cover b53 and bcm_sf2, instead of bcm_sf2 only (Jonas Gorski)
+     - do not set the flag for a switch without Broadcom tags
+     - tested on a BCM53134, too
+    v1: https://lore.kernel.org/netdev/20261222124254.362678-1-kudzo51@gmail.com/
+    
+    I could test only these two switches. On net this is compile-tested only.
+    
+    In the first test on the BCM53134, the kernel without this patch had v1,
+    so the flag was set for the BCM4908 only.
+    
+    When the conduit is a port of another DSA switch and is in the bridge
+    itself, without a VLAN interface, the flag did no harm in my test for
+    v2. It even solved the problem there: after the move, 15 of 15 pings were
+    answered with the flag, and 0 of 15 without it. b53 cannot tell these
+    setups apart, so it is off for all of them.
+    
+    On the BCM63xx each hash bucket holds one entry. If another station is
+    in it, b53_fdb_add() returns -ENOSPC, DSA prints an error and the switch
+    keeps flooding, as before.
+
+ drivers/net/dsa/b53/b53_common.c | 10 ++++++++++
+ drivers/net/dsa/bcm_sf2.c        |  4 ++++
+ 2 files changed, 14 insertions(+)
+
+diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
+index 686d5eaf0bbe..4e3a1b6e00b9 100644
+--- a/drivers/net/dsa/b53/b53_common.c
++++ b/drivers/net/dsa/b53/b53_common.c
+@@ -1406,6 +1406,16 @@ static int b53_setup(struct dsa_switch *ds)
  	 */
-+	mutex_lock(&rvu->rsrc_lock);
- 	blkaddr = rvu_get_next_nix_blkaddr(rvu, blkaddr);
- 	while (blkaddr) {
- 		block = &rvu->hw->block[blkaddr];
+ 	ds->untag_bridge_pvid = dev->tag_protocol == DSA_TAG_PROTO_NONE;
  
- 		free_lfs = rvu_rsrc_free_count(&block->lf);
- 		if (free_lfs != block->lf.max) {
-+			mutex_unlock(&rvu->rsrc_lock);
- 			NL_SET_ERR_MSG_MOD(extack,
- 					   "NIX LFs already assigned, can't resize");
- 			return -EPERM;
-@@ -1557,6 +1589,7 @@ static int rvu_af_dl_nix_maxlf_validate(struct devlink *devlink, u32 id,
- 
- 		blkaddr = rvu_get_next_nix_blkaddr(rvu, blkaddr);
- 	}
-+	mutex_unlock(&rvu->rsrc_lock);
- 
- 	if (max_nix0_lf && val->vu16 > max_nix0_lf) {
- 		NL_SET_ERR_MSG_MOD(extack,
-diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
-index 7fadd0e1329c..f3b088d444fb 100644
---- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
-+++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
-@@ -2358,19 +2358,37 @@ void npc_mcam_rsrcs_deinit(struct rvu *rvu)
- 	struct npc_mcam *mcam = &rvu->hw->mcam;
- 
- 	bitmap_free(mcam->bmap);
-+	mcam->bmap = NULL;
- 	bitmap_free(mcam->bmap_reverse);
-+	mcam->bmap_reverse = NULL;
- 	kfree(mcam->entry2pfvf_map);
-+	mcam->entry2pfvf_map = NULL;
- 	kfree(mcam->cntr2pfvf_map);
-+	mcam->cntr2pfvf_map = NULL;
- 	kfree(mcam->entry2cntr_map);
-+	mcam->entry2cntr_map = NULL;
- 	kfree(mcam->cntr_refcnt);
-+	mcam->cntr_refcnt = NULL;
- 	kfree(mcam->entry2target_pffunc);
-+	mcam->entry2target_pffunc = NULL;
- 	kfree(mcam->counters.bmap);
-+	mcam->counters.bmap = NULL;
- }
- 
- int npc_mcam_rsrcs_init(struct rvu *rvu, int blkaddr)
- {
- 	int nixlf_count = rvu_get_nixlf_count(rvu);
- 	struct npc_mcam *mcam = &rvu->hw->mcam;
-+	u16 total_entries, bmap_entries;
-+	struct rsrc_bmap counters = {};
-+	unsigned long *bmap_reverse;
-+	u16 *entry2target_pffunc;
-+	unsigned long *bmap;
-+	u16 *entry2pfvf_map;
-+	u16 *entry2cntr_map;
-+	u16 *cntr2pfvf_map;
-+	u8 banks_per_entry;
-+	u16 *cntr_refcnt;
- 	int rsvd, err;
- 	u16 index;
- 	int cntr;
-@@ -2378,30 +2396,29 @@ int npc_mcam_rsrcs_init(struct rvu *rvu, int blkaddr)
- 
- 	cfg = (rvu_read64(rvu, blkaddr,
- 			  NPC_AF_INTFX_KEX_CFG(0)) >> 32) & 0x07;
--	mcam->keysize = cfg;
- 
- 	/* Number of banks combined per MCAM entry */
- 	if (is_cn20k(rvu->pdev)) {
- 		/* In cn20k, x2 entries is allowed for x4 profile.
- 		 * set total_entries as 8192 * 2 and key size as x2.
- 		 */
--		mcam->total_entries = mcam->banks * mcam->banksize;
-+		total_entries = mcam->banks * mcam->banksize;
- 		if (cfg == NPC_MCAM_KEY_X2)
--			mcam->banks_per_entry = 1;
-+			banks_per_entry = 1;
- 		else
--			mcam->banks_per_entry = 2;
-+			banks_per_entry = 2;
- 
- 		rsvd = 0;
- 	} else {
--		mcam->total_entries = (mcam->banks / BIT_ULL(cfg)) *
--						mcam->banksize;
-+		total_entries = (mcam->banks / BIT_ULL(cfg)) *
-+					mcam->banksize;
- 
- 		if (cfg == NPC_MCAM_KEY_X4)
--			mcam->banks_per_entry = 4;
-+			banks_per_entry = 4;
- 		else if (cfg == NPC_MCAM_KEY_X2)
--			mcam->banks_per_entry = 2;
-+			banks_per_entry = 2;
- 		else
--			mcam->banks_per_entry = 1;
-+			banks_per_entry = 1;
- 
- 		/* Reserve one MCAM entry for each of the NIX LF to
- 		 * guarantee space to install default matching DMAC rule.
-@@ -2412,106 +2429,118 @@ int npc_mcam_rsrcs_init(struct rvu *rvu, int blkaddr)
- 		 */
- 		rsvd = (nixlf_count * RSVD_MCAM_ENTRIES_PER_NIXLF) +
- 			((rvu->hw->total_pfs - 1) * RSVD_MCAM_ENTRIES_PER_PF);
--		if (mcam->total_entries <= rsvd) {
-+		if (total_entries <= rsvd) {
- 			dev_warn(rvu->dev,
- 				 "Insufficient NPC MCAM size %d for pkt I/O, exiting\n",
--				 mcam->total_entries);
-+				 total_entries);
- 			return -ENOMEM;
- 		}
- 	}
- 
--	mcam->bmap_entries = mcam->total_entries - rsvd;
--	/* cn20k does not need offsets to alloc mcam entries */
--	if (!is_cn20k(rvu->pdev)) {
--		mcam->nixlf_offset = mcam->bmap_entries;
--		mcam->pf_offset = mcam->nixlf_offset + nixlf_count;
--	}
-+	bmap_entries = total_entries - rsvd;
- 
- 	/* Allocate bitmaps for managing MCAM entries */
--	mcam->bmap = bitmap_zalloc(mcam->bmap_entries, GFP_KERNEL);
--	if (!mcam->bmap)
-+	bmap = bitmap_zalloc(bmap_entries, GFP_KERNEL);
-+	if (!bmap)
- 		return -ENOMEM;
- 
--	mcam->bmap_reverse = bitmap_zalloc(mcam->bmap_entries, GFP_KERNEL);
--	if (!mcam->bmap_reverse)
-+	bmap_reverse = bitmap_zalloc(bmap_entries, GFP_KERNEL);
-+	if (!bmap_reverse)
- 		goto free_bmap;
- 
--	mcam->bmap_fcnt = mcam->bmap_entries;
--
- 	/* Alloc memory for saving entry to RVU PFFUNC allocation mapping */
--	mcam->entry2pfvf_map = kzalloc_objs(u16, mcam->bmap_entries);
--
--	if (!mcam->entry2pfvf_map)
-+	entry2pfvf_map = kzalloc_objs(u16, bmap_entries);
-+	if (!entry2pfvf_map)
- 		goto free_bmap_reverse;
- 
--	/* Reserve 1/8th of MCAM entries at the bottom for low priority
--	 * allocations and another 1/8th at the top for high priority
--	 * allocations.
--	 */
--	if (!is_cn20k(rvu->pdev)) {
--		mcam->lprio_count = mcam->bmap_entries / 8;
--		if (mcam->lprio_count > BITS_PER_LONG)
--			mcam->lprio_count = round_down(mcam->lprio_count,
--						       BITS_PER_LONG);
--		mcam->lprio_start = mcam->bmap_entries - mcam->lprio_count;
--		mcam->hprio_count = mcam->lprio_count;
--		mcam->hprio_end = mcam->hprio_count;
--	}
--
- 	/* Allocate bitmap for managing MCAM counters and memory
- 	 * for saving counter to RVU PFFUNC allocation mapping.
- 	 */
--	err = rvu_alloc_bitmap(&mcam->counters);
-+	counters.max = mcam->counters.max;
-+	err = rvu_alloc_bitmap(&counters);
- 	if (err)
- 		goto free_entry_map;
- 
--	mcam->cntr2pfvf_map = kzalloc_objs(u16, mcam->counters.max);
--	if (!mcam->cntr2pfvf_map)
-+	cntr2pfvf_map = kzalloc_objs(u16, counters.max);
-+	if (!cntr2pfvf_map)
- 		goto free_cntr_bmap;
- 
- 	/* Alloc memory for MCAM entry to counter mapping and for tracking
- 	 * counter's reference count.
- 	 */
--	mcam->entry2cntr_map = kzalloc_objs(u16, mcam->total_entries);
--	if (!mcam->entry2cntr_map)
-+	entry2cntr_map = kzalloc_objs(u16, total_entries);
-+	if (!entry2cntr_map)
- 		goto free_cntr_map;
- 
--	mcam->cntr_refcnt = kzalloc_objs(u16, mcam->counters.max);
--	if (!mcam->cntr_refcnt)
-+	cntr_refcnt = kzalloc_objs(u16, counters.max);
-+	if (!cntr_refcnt)
- 		goto free_entry_cntr_map;
- 
- 	/* Alloc memory for saving target device of mcam rule */
--	mcam->entry2target_pffunc = kzalloc_objs(u16, mcam->total_entries);
--	if (!mcam->entry2target_pffunc)
-+	entry2target_pffunc = kzalloc_objs(u16, total_entries);
-+	if (!entry2target_pffunc)
- 		goto free_cntr_refcnt;
- 
--	for (index = 0; index < mcam->bmap_entries; index++)
--		mcam->entry2pfvf_map[index] = NPC_MCAM_INVALID_MAP;
-+	for (index = 0; index < bmap_entries; index++)
-+		entry2pfvf_map[index] = NPC_MCAM_INVALID_MAP;
- 
--	for (index = 0; index < mcam->total_entries; index++)
--		mcam->entry2cntr_map[index] = NPC_MCAM_INVALID_MAP;
-+	for (index = 0; index < total_entries; index++)
-+		entry2cntr_map[index] = NPC_MCAM_INVALID_MAP;
- 
--	for (cntr = 0; cntr < mcam->counters.max; cntr++)
--		mcam->cntr2pfvf_map[cntr] = NPC_MCAM_INVALID_MAP;
-+	for (cntr = 0; cntr < counters.max; cntr++)
-+		cntr2pfvf_map[cntr] = NPC_MCAM_INVALID_MAP;
- 
--	mutex_init(&mcam->lock);
-+	mutex_lock(&mcam->lock);
-+	npc_mcam_rsrcs_deinit(rvu);
-+
-+	mcam->keysize = cfg;
-+	mcam->total_entries = total_entries;
-+	mcam->banks_per_entry = banks_per_entry;
-+	mcam->bmap_entries = bmap_entries;
-+	mcam->bmap_fcnt = bmap_entries;
-+
-+	/* Reserve 1/8th of MCAM entries at the bottom for low priority
-+	 * allocations and another 1/8th at the top for high priority
-+	 * allocations. cn20k does not need offsets to alloc mcam entries.
++	/* b53_setup_port() turns learning off on the CPU port, so let DSA tell
++	 * the switch which stations are behind it. Not without tags: then the
++	 * conduit or a VLAN interface on it is a port of the bridge, which
++	 * learns the stations behind the user ports there. Not tested on the
++	 * BCM5325 and the BCM5365.
 +	 */
-+	if (!is_cn20k(rvu->pdev)) {
-+		mcam->nixlf_offset = bmap_entries;
-+		mcam->pf_offset = mcam->nixlf_offset + nixlf_count;
-+		mcam->lprio_count = bmap_entries / 8;
-+		if (mcam->lprio_count > BITS_PER_LONG)
-+			mcam->lprio_count = round_down(mcam->lprio_count,
-+						       BITS_PER_LONG);
-+		mcam->lprio_start = bmap_entries - mcam->lprio_count;
-+		mcam->hprio_count = mcam->lprio_count;
-+		mcam->hprio_end = mcam->hprio_count;
-+	}
++	ds->assisted_learning_on_cpu_port =
++		dev->tag_protocol != DSA_TAG_PROTO_NONE &&
++		!is5325(dev) && !is5365(dev);
 +
-+	mcam->bmap = bmap;
-+	mcam->bmap_reverse = bmap_reverse;
-+	mcam->entry2pfvf_map = entry2pfvf_map;
-+	mcam->counters.bmap = counters.bmap;
-+	mcam->cntr2pfvf_map = cntr2pfvf_map;
-+	mcam->entry2cntr_map = entry2cntr_map;
-+	mcam->cntr_refcnt = cntr_refcnt;
-+	mcam->entry2target_pffunc = entry2target_pffunc;
-+	mutex_unlock(&mcam->lock);
+ 	/* The switch does not tell us the original VLAN for untagged
+ 	 * packets, so keep the CPU port always tagged.
+ 	 */
+diff --git a/drivers/net/dsa/bcm_sf2.c b/drivers/net/dsa/bcm_sf2.c
+index c46b378e7150..5c8010aa877f 100644
+--- a/drivers/net/dsa/bcm_sf2.c
++++ b/drivers/net/dsa/bcm_sf2.c
+@@ -1103,6 +1103,10 @@ static int bcm_sf2_sw_setup(struct dsa_switch *ds)
+ 	unsigned int port;
+ 	int ret;
  
- 	return 0;
- 
- free_cntr_refcnt:
--	kfree(mcam->cntr_refcnt);
-+	kfree(cntr_refcnt);
- free_entry_cntr_map:
--	kfree(mcam->entry2cntr_map);
-+	kfree(entry2cntr_map);
- free_cntr_map:
--	kfree(mcam->cntr2pfvf_map);
-+	kfree(cntr2pfvf_map);
- free_cntr_bmap:
--	kfree(mcam->counters.bmap);
-+	kfree(counters.bmap);
- free_entry_map:
--	kfree(mcam->entry2pfvf_map);
-+	kfree(entry2pfvf_map);
- free_bmap_reverse:
--	bitmap_free(mcam->bmap_reverse);
-+	bitmap_free(bmap_reverse);
- free_bmap:
--	bitmap_free(mcam->bmap);
-+	bitmap_free(bmap);
- 
- 	return -ENOMEM;
- }
-@@ -2671,6 +2700,8 @@ int rvu_npc_init(struct rvu *rvu)
- 	struct npc_mcam *mcam = &rvu->hw->mcam;
- 	int blkaddr, entry, bank, err;
- 
-+	mutex_init(&mcam->lock);
++	/* As in b53_setup() */
++	ds->assisted_learning_on_cpu_port =
++		priv->dev->tag_protocol != DSA_TAG_PROTO_NONE;
 +
- 	blkaddr = rvu_get_blkaddr(rvu, BLKTYPE_NPC, 0);
- 	if (blkaddr < 0) {
- 		dev_err(rvu->dev, "%s: NPC block not implemented\n", __func__);
+ 	ret = b53_mirror_init(ds);
+ 	if (ret)
+ 		return ret;
 
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+base-commit: a522a9955927556602df5ed2d8be68cd72531f16
 -- 
-2.43.0
+2.98.0
 
