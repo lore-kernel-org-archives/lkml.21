@@ -1,66 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.46.175.68
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798595662;
-	b=qtnkNuilayawL4dgACNJ/j0eDaTDpLGFE+2XUfd13LGuuzoD2UPEKJoeV6x90+h3utmS
-	 Mj5rrEh6bRqxVVWDhFfAHIZYLTG3aohamJO/1itK/HACANy+k6rsh8oqZrIEozA0XIGDk
-	 B1qf7Ld17r+vhFZ5hqa80smKWAvSgl5olxGyxCQGI6e67CtIAhN8B2Qk0KCKHhflvX3mo
-	 PP8mc3Ys+TJ8G/SfPHpSCo+XybE5+Ayltb5JawEswH9lghaot7DlWn+7FKXAS/ZidprNI
-	 DBlYgDTbDAWB5g2sr/Ducs/iM0L0OCtM7Mq6GEQd0pPvB0Fk5WQ5tQcUSajlBabLyOw==
+	t=1798595698;
+	b=fIY2nZtB1X2UQYXFft0PNRojwv/bTzhz/GPSLHP0RUzQ+wisGhVaD9ApLVwFOVP0+As8
+	 gaRfb1DXfkwUxZxijhzq62bp0TzmWoWpOLed91uXnXKFZ52BiqgL+jG4ehQa7Qi+gVz8c
+	 LYxlRcepaEeglwve442bzZXN53LhyXB/KPLWTw1NiBNP2EJuhpkrGOnBkNexYcAPsArrb
+	 BY0A2X74l1dvsxPaWuFmTAooz/ruNnKqT1OfhkyBIXkNOf17bvIC+DNcfihqWADgDrhW7
+	 RiDpczTFlzR+OO+Zk2nHm7EYVqgre8zOInWCF77+ElAnbIAeUXcDnjj1D2Pzw9fQ0Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798595662;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798595698;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=8y9h5MvtX/DBL5iIHB1CUBl9DAHUVVBR4Abi8KSmIxM=;
-	b=BeopBRiOaEVWG4IU0EFw6Upror1OqRB1MYS9wzUZj9cTae2UiLHgjNeTIxDWRrpHH4tt
-	 jmV/YtWWt0xxBij8kP81xSCcsLAFJIz+KPzHApuN2PI339SClkEJT4+S1H6tAuQLeq0d3
-	 li53O0J7DUNzpEGbypnaDw0JoxvZOgXSiAnndPQEQ9Au3zM1t+4Ft2/tsijYT0HFhFrUr
-	 gnWnDT5vX05kNTqnCiSZjRgFilLOEXGP882TWdBNl5bhEtM4Xz3tp/1YexFL+PbiPMZGM
-	 Cvyt+Uv5KxR05z83a1OEA7ok9qOwPHSWkvOY6wQ+SPrpUBVpvvC69PpiL5NprY02jfA==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=YOauRdz2AcAo33sBg8mmtr/hD1J5hQ5UNjzedQ3vXag=;
+	b=B+2Zf0sxcGMD7GMUXQ7oWQ7FKNZLeaH24pfhCOzwQ8GHs3JGotTsq4j2qlsU2IOfCd5u
+	 C3MECqVcu7UiYyz4kJUTjrAjBTtfBFKbruigjxuSFpOcyrEIiXVPnQMut2i1fHvQraxVF
+	 /g7KpgUbrd+4hbpgWChjBD+7dn6Zr6ZANXyUVvFkpjHzavRHXIZEKckSIDDsEf1TmCWjM
+	 0WQEM+D2kCH2/TmZjjCtSM9EzvHx4D/pYm7dX8nuVtQzOFhPmVSlgfCI0AAHLpdcuiXKz
+	 LQy4kkZLFhBuLHhZbPkbejk0ILlEAPhblANiO5TEc+Qqz2/fsJHMSmA9gEZqo6sCyUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lucidmail.xyz;
 	spf=pass smtp.mailfrom=lucidmail.xyz;
-	dkim=pass header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=UWn8h4iD;
+	dkim=pass header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=YzuS6XdF;
 	arc=none smtp.remote-ip=78.46.175.68
 Received: from mail.lucidmail.xyz (mail.lucidmail.xyz [78.46.175.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1620606A683
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 01:54:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1620606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38CC5606A31F;
+	Wed, 30 Dec 2026 01:54:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38CC5606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=lucidmail.xyz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucidmail.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=UWn8h4iD
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5579A1780A7;
-	Wed, 30 Dec 2026 02:54:18 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=YzuS6XdF
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 61CCB1780A7;
+	Wed, 30 Dec 2026 02:54:55 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lucidmail.xyz;
-	s=dkim; t=1798595658; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=8y9h5MvtX/DBL5iIHB1CUBl9DAHUVVBR4Abi8KSmIxM=;
-	b=UWn8h4iDR8npIGv2s9e/NbdNxEpZJaWaW4WaLsSgWt9Q2ecSlVKe2s+H3XzbPdJ2b5CbZU
-	ngVxcXXjeqRpX3T/R24ULO6HHkJerTT9sSKAk0Ors18qNa91uu85DDJ8lmhHVRncOxGCms
-	1Fs5uQQBrfoq719d2WMCrNU8ZsfiLFSdQUWmPoTtE0JXZt2bwmNVoGcJuWL/faYE7SLrne
-	yvAXvlKZNOunY1PGUyWlTWfZxCcyhL4MWmt4ugqBKF652knbEYmuwyq8K+p5Rpp+od6jV7
-	KMnVoo9J5JvzMRpw35wF6V3mAtIhhJQbcjQt+p+qEg4xXHFoDDJrDi2Q5hi0qw==
+	s=dkim; t=1798595696; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=YOauRdz2AcAo33sBg8mmtr/hD1J5hQ5UNjzedQ3vXag=;
+	b=YzuS6XdF+B2w8VNMC0Nh7rJzT4my6gz+wo4CdrpSUmf5F1sWup8P/iSGoemtfyEclder97
+	NvtrPBkyyUtiuAqghRq0dWf0i/USCETt9AKwrm4pZBw8DFYyHkBTkdidbuB2FEYFQGbvXv
+	Vvg9kbrHBGxz6qhJDJr5QKN4QT6pu08/VNtWCWtrUTCXwGj0wbdcbyVKNVmdKtM+xfcogy
+	zWh9/2H5P7Ei2gAl/ffgeZNq6SKBGIgCNp+hDa4CjlKsqg1QdI3ZCVD783Ip905gT52GfM
+	QS+JFi6NrKjBd9E/wlbkiEFODCrVDQyTuKCI0OXBui36Jt8BvA414pOO0O+cGA==
 From: Leonard Widler <leow149@lucidmail.xyz>
-To: Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>
-Cc: Robin Murphy <robin.murphy@arm.com>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	iommu@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
+To: Helge Deller <deller@gmx.de>,
+	Thomas Zimmermann <tzimmermann@suse.de>
+Cc: Yao Yiqi <yyaqia@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	linux-fbdev@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] iommu/sun50i: Restore the registers after system suspend
-Date: Wed, 30 Dec 2026 02:54:03 +0100
-Message-ID: <20261230015403.2105669-3-leow149@lucidmail.xyz>
+Subject: [PATCH] fbcon: Keep the cursor blinking when the console lock is busy
+Date: Wed, 30 Dec 2026 02:54:53 +0100
+Message-ID: <20261230015453.2106011-1-leow149@lucidmail.xyz>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261230015403.2105669-1-leow149@lucidmail.xyz>
-References: <20261230015403.2105669-1-leow149@lucidmail.xyz>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,71 +67,48 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-On the A133, some IOMMU registers are cleared in system suspend, among
-them the interrupt enable and the domain permissions. The driver only
-writes them when a domain is attached, so they stay cleared after resume.
+fb_flashcursor() gives up when it can't get the console lock, and does not
+queue itself again. The cursor then stops blinking until the next console
+output. With a slow serial console I see this now and then after booting.
 
-A page fault then raises no interrupt, and the master that caused it is
-stuck. If that is the display engine, the screen freezes until the next
-suspend.
+Queue the work for the next blink in that case.
 
-Turn the IOMMU off in suspend and set it up again in resume.
-
+Fixes: 3b0fb6ab25dd ("fbcon: Use delayed work for cursor")
 Signed-off-by: Leonard Widler <leow149@lucidmail.xyz>
 ---
- drivers/iommu/sun50i-iommu.c | 35 +++++++++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
+Tested on a TrimUI Smart Pro (A133) with kernel 7.4 and a serial console
+at 115200 baud: after printing 1500 lines to the kernel log, the cursor
+still blinks, and it stops when I turn blinking off in sysfs.
 
-diff --git a/drivers/iommu/sun50i-iommu.c b/drivers/iommu/sun50i-iommu.c
-index 14579ae6f..2d0ace757 100644
---- a/drivers/iommu/sun50i-iommu.c
-+++ b/drivers/iommu/sun50i-iommu.c
-@@ -1086,10 +1086,45 @@ static const struct of_device_id sun50i_iommu_dt[] = {
- };
- MODULE_DEVICE_TABLE(of, sun50i_iommu_dt);
+The patch and its description were written with Claude Opus 5.6, an AI
+coding assistant.
+
+ drivers/video/fbdev/core/fbcon.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/video/fbdev/core/fbcon.c b/drivers/video/fbdev/core/fbcon.c
+index 6013b8422..741ac4933 100644
+--- a/drivers/video/fbdev/core/fbcon.c
++++ b/drivers/video/fbdev/core/fbcon.c
+@@ -404,8 +404,15 @@ static void fb_flashcursor(struct work_struct *work)
+ 	/* instead we just fail to flash the cursor if we can't get
+ 	 * the lock instead of blocking fbcon deinit */
+ 	ret = console_trylock();
+-	if (ret == 0)
++	if (ret == 0) {
++		/*
++		 * Try again at the next blink. If the blinking was stopped
++		 * meanwhile, that run sees cursor_blink_on and ends it.
++		 */
++		queue_delayed_work(system_power_efficient_wq, &par->cursor_work,
++				   par->cur_blink_jiffies);
+ 		return;
++	}
  
-+static bool sun50i_iommu_is_enabled(struct sun50i_iommu *iommu)
-+{
-+	return iommu->domain && iommu->domain != &sun50i_iommu_identity_domain;
-+}
-+
-+/*
-+ * The registers may be lost in system suspend. The masters are suspended in the
-+ * normal phase, so use the late and early ones.
-+ */
-+static int sun50i_iommu_suspend_late(struct device *dev)
-+{
-+	struct sun50i_iommu *iommu = dev_get_drvdata(dev);
-+
-+	if (sun50i_iommu_is_enabled(iommu))
-+		sun50i_iommu_disable(iommu);
-+
-+	return 0;
-+}
-+
-+static int sun50i_iommu_resume_early(struct device *dev)
-+{
-+	struct sun50i_iommu *iommu = dev_get_drvdata(dev);
-+
-+	if (!sun50i_iommu_is_enabled(iommu))
-+		return 0;
-+
-+	return sun50i_iommu_enable(iommu);
-+}
-+
-+static const struct dev_pm_ops sun50i_iommu_pm_ops = {
-+	LATE_SYSTEM_SLEEP_PM_OPS(sun50i_iommu_suspend_late,
-+				 sun50i_iommu_resume_early)
-+};
-+
- static struct platform_driver sun50i_iommu_driver = {
- 	.driver		= {
- 		.name			= "sun50i-iommu",
- 		.of_match_table 	= sun50i_iommu_dt,
-+		.pm			= pm_sleep_ptr(&sun50i_iommu_pm_ops),
- 		.suppress_bind_attrs	= true,
- 	}
- };
+ 	/* protected by console_lock */
+ 	info = par->info;
+
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
 -- 
 2.98.0
 
