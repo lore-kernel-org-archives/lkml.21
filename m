@@ -1,95 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.70
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798652570;
-	b=QCGxx89pUWFtN0NmfK0MAOtgrOqGejBIqwLrPGb1XEVkTTU8vJ8ah1QX+B0C22VFHl+S
-	 JmlLblM73xsYfDz8vae0/JwEmCfBQAYAzq3CL7XfSM8ixXA3dZbvzQ3K+21cEmwf9pXeA
-	 qJFdJpw9KBg7/RLM88Q74RQGTK4bVq9u/1U/KvMCr1B28t0Af3A+phHb+lY+CIDyubfC+
-	 R6ZPnQj1ZmcGPr1O7o08ihpSdymgi7qTLu66cRpm4myxj39jk/zqEqnTvSZnKP7oFIDLq
-	 ccA3CJ44d7Emc1NuK/KbydZK6kKsQ7XPVpS8qSivAKd9EHsZY8SdAGoNnVO/HQxz4XA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798652570;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-ClientProxiedBy:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=coSPLEW6EwS+N8QKfu2rwbdj6CE+rD3V+1grHs4dkmM=;
-	b=Am3DDH8xUQbflm8Jj0U7sc8jyRhtV1X98T1ovimHUvkmnyuEM6T/gXy8IOA9yw+6cCVe
-	 eLH8AfxvzaN18edbdY0ZqqXDhgoeo5ua/wDpOpEEDPxXzW56njq2EZxd8jw2YzYJ9VdyB
-	 tkmVE2CKCe6hPA0wp+Av4vf1n0RF+Fsrkyq7g2Vbl5nTZMUfwbhDOIQxZrKh0oUcMZwbN
-	 bY2GXmbTawlfpMX8sw7YFN0X7ocX/YcS4w/lVR/qGpxF69GxWXrItZfGsaIudMKgtLgoI
-	 IgmHx62/HGZMHd5o6XthWBkU75k1F9b+C9UOg/Xi1G4UMcJRUoc+VxBPgpRM8rzHEug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=SAHLxlbJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.70
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012070.outbound.protection.outlook.com [52.101.48.70])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.202
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798652748;
+	b=4tzMv2OMEYXZSnG+8gIWpB2x2nCn0xCXFAMgYSWVxJB45yZeZmVMro1GXVV71tr8BmQT
+	 oYNu5uDX2+52dN4+L+k3USVbPfLETR66Nq3WVMvrZQfS0KAHc44zsfvF0ZYmQ8Yvm59vG
+	 ijJDOjHHNmqApAzIwpHissXZ/doD3H+8IubVSHwgyaDuldzU5+Q1LYqMLq06NQKYqzms3
+	 /nTNb3jnjLl+Gnxsez6VvR7T5JkTJWRfF9mS+ixjh+zNcjysXt1f+aDwgAzeMv1MlebWi
+	 Nou+/4oqRKSsoaYS17kycOiREZLG7oOKPZ+cClgMnAOopZNCo/R+yDeDkBJJfmOF0xA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798652748;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=ue0u5rAg/uZzeeXBDHEhV1jw6YFfHbqQ+mODX+t0tqc=;
+	b=u/mT17jhvJ7cZGDsk7796jAO8OkD0gO6rDTrmjY5U0BBr5W3mrKnuojHE0UcnWEVvDx0
+	 BP3MuWlvRpRGfm3nURSja0cekWNhbL56Kjr/4R7f/+1m/41ZnOLrKJF/U0ykPOES+IET/
+	 mBn3+D4oLpFj2MZrXYWmraxVBVshj0luZcGa+xqzEyx6QweQivZAAM37wdSMe3jCR9BVs
+	 ALEzvnyfkgCOEusn5vIl571yW0wbgbXLCHMayvEbAYEi33ry/t72fa+e4eZJ9/UEFPOyG
+	 epkXt0tKqMmFbJuiQo7SO9GTvM89q7aKkKep4o4vpqC8wl1AgD9syXj3zh9MlJ8QfPQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.202
+Received: from mail-oi2-f10.google.com (mail-oi2-f10.google.com [74.125.231.202])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6B03606A31F;
-	Wed, 30 Dec 2026 17:42:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6B03606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=SAHLxlbJ
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EMc61gfY9owDfw8QkIRYPU14ZeZO9/7erQKfKM6ZL5HXICNSuIOeNy26qxMDP47ltITVXB40+RcNwfixjxMlChzU0qGzqz/pg7oVRCEpd3bjYcQ5eWvHct2CB5sYd94gcjPRobX05Db7CqcHjL0BuLLJwBY4SuoJuu3xgRhYq8lnSE4ZIjkv65YFsPPin1fPaAzSLE/clhIqGWBG92BoQ28tkQ8qowhMma+YPAHvedSIB9IbLKqSaDTDTCP/L6Aq3JHx/fWEhHuggZpVmDW227Z1CTNCA1YyASHtPIzk1vnAc5k/W1u79kF7THn86C+ecHQT7OCllhfJw7FIHUNirg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=coSPLEW6EwS+N8QKfu2rwbdj6CE+rD3V+1grHs4dkmM=;
- b=tEg2EVhpsNeomP+CYr9E9Q5MEKm4+ugR/rUH9nwV7jNNgsLejAxn6Ys8E3c4n082N0orrhvkZB5EDHSaPiJ1jUDuMhhMfhnUmE4KZ0J8iZkGrAzUW/wJ4IO4ofKYz7aEaRPg5IoLBLCRhZtEwxW5ApK9S93ir6ANqOs+iUcgXCRr0Ri9EoFWIuqQLNDgJXXRFWNdrpmdgRAHJz81VtuY7Ej/YqmdcBgNLYXQQ6VlY6okt6ULLtNoud9ki86dgXiIEGiEI/LIBiSMtq+ymWIAPYFeP4RVoiYqnLWamcUwEj7MsF7blqdr5XzLDWDRXJZ/DGvFzptxNf9JaTuliJ/hHw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=gmail.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=coSPLEW6EwS+N8QKfu2rwbdj6CE+rD3V+1grHs4dkmM=;
- b=SAHLxlbJ054oFU+5ik/fmsNUTpMANJjNr00/Zvb+F7rthBn89VfI9M5d3CmU6yACPGjoXo8ckxW46UCW8YcwI+gnS/noWngvY3Jt2pzm1lw/tPfM7KEKxqxBLdNrKl0XMc/WuxDX3ieVvnqT5SqKwmwarjJJEOqVE3pNo94db+Q=
-Received: from CH5P222CA0012.NAMP222.PROD.OUTLOOK.COM (2603:10b6:610:1ee::7)
- by CH1PR12MB9573.namprd12.prod.outlook.com (2603:10b6:610:2ae::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.7; Wed, 30 Dec
- 2026 17:42:45 +0000
-Received: from CH2PEPF000166BA.namprd04.prod.outlook.com
- (2603:10b6:610:1ee:cafe::32) by CH5P222CA0012.outlook.office365.com
- (2603:10b6:610:1ee::7) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.9 via Frontend Transport; Wed, 30
- Dec 2026 17:42:45 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
-Received: from satlexmb09.amd.com (165.204.84.17) by
- CH2PEPF000166BA.mail.protection.outlook.com (10.167.252.4) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.8 via Frontend Transport; Wed, 30 Dec 2026 17:42:45 +0000
-Received: from [10.236.176.235] (10.180.168.240) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 30 Dec
- 2026 11:42:44 -0600
-Message-ID: <1c518cf0-5d3d-4e51-bb93-531095321614@amd.com>
-Date: Wed, 30 Dec 2026 11:42:31 -0600
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDC51606A684
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 17:45:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDC51606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f10.google.com with SMTP id 5614622812f47-56d3169ad31so876638b6e.1
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 09:45:47 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798652747; x=1799257547;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ue0u5rAg/uZzeeXBDHEhV1jw6YFfHbqQ+mODX+t0tqc=;
+        b=zUZpEbI1na1eWFwxWQgHMO6xx/y0pbk6A1pMitZ+jPLsxf8rGvt6gonx0ZCYPfjUVz
+         7eDnfcHhE8AQv0VM6MXitd9sY/vZKrPQLoDmYUTgGViymVoA/1FXYSPucuenMUPeJBdw
+         rl4INz7FcXrBiJl2TicPdpRDA9QO3qYDrlopsOcrzHxcwg0YxsfXCyDpExv9nR5jei89
+         ovko7C3SPHuJQTQ1Cl8BMZ4LES4Qk76L05iBR3RW24bVM6DezTp6kRoAoCCOPEMnVeFM
+         GMiGRLH4NbX/YQ3K1qFM8g7FjoF8AZSOA5vCgWMSMUKkAsTwM7K1OgWt0F9mxSnWT6Zm
+         Owvw==
+X-Forwarded-Encrypted: i=1; AL+hErHkDYyoDzqgDOId1S/onYbYGxaoUuMA6VMSRC8YpfXy5bpEl/v4iy2IM18TZ3d8vfIVgyL6tqlkI9QDozg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGOA+e+OWOahy0D0TjEGAcFCznmIdLgYRpcZi/iMS9Z4VjxHmPX
+	HVIj4TTRmPL/vkIMNchW5xauVj/S3OI7r7xDUQObhLFv06CaearDYHNExsJTQie9oGyJ2s3W1NK
+	vUPJtxj/zulE2xmqqY5ofpVdM2xmw/1r7oHWDNeB585HSaQuNnuNTqZzjGVw=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,70 +58,277 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] cxl/core: Remove cxl_debugfs on cxl_core_init() error
- paths
-To: Cong Nguyen <congnt264@gmail.com>, Davidlohr Bueso <dave@stgolabs.net>,
-	Jonathan Cameron <jic23@kernel.org>, Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>, Vishal Verma
-	<vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>
-CC: Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>,
-	<linux-cxl@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-References: <20261229152119.1555907-1-congnt264@gmail.com>
-Content-Language: en-US
-From: "Cheatham, Benjamin" <benjamin.cheatham@amd.com>
-In-Reply-To: <20261229152119.1555907-1-congnt264@gmail.com>
+X-Received: by 2002:a05:6808:1b09:b0:573:5cd9:3111 with SMTP id
+ 5614622812f47-5899b58e0f6mr24204587b6e.9.1798652746768; Wed, 30 Dec 2026
+ 09:45:46 -0800 (PST)
+Date: Wed, 30 Dec 2026 09:45:46 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b35434a.00b9346b.be1cf.0778.GAE@google.com>
+Subject: [syzbot] [input?] KASAN: slab-use-after-free Read in v4l2_ioctl (3)
+From: syzbot <syzbot+a5dd23205f1dd13082a2@syzkaller.appspotmail.com>
+To: floe@butterbrot.org, hans.verkuil@cisco.com, hverkuil+cisco@kernel.org, 
+	laurent.pinchart+renesas@ideasonboard.com, linux-input@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, mchehab@kernel.org, 
+	mchehab@osg.samsung.com, ribalda@chromium.org, sakari.ailus@linux.intel.com, 
+	syzkaller-bugs@googlegroups.com
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
- (10.181.42.218)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH2PEPF000166BA:EE_|CH1PR12MB9573:EE_
-X-MS-Office365-Filtering-Correlation-Id: 04c713a1-7663-48d2-0ff6-08df669c5004
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|7416014|261223233116899003|18002099003|22082099003|10067099003|261102123227099003|261022105027099003|261021121427099003|261009223027099003|261022075727099003|261028144727099003|261026140227099003|6133799003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	/zkavsclxBmZvTZo+SsKEBAGVyzySjw3cULt8/A15NuMABw9Fmu5csCFRiki2tjzrDEpql/BJxhnsWqxU9qpX8I+RvHIzU3Cz6rO5EksXCS1MKEfAGYZ+TSLbZYrkOmaD3g+kC5PMkJRs3cDzkBAgCf/X5d0tWMjLABUYjOe8iT72BNZDSrAP9vBBGN5ITjoJjyXWqFW7pB0E+Xe6gfLf9LM7Hx2AGntdm/l2axTBR8lK7SaOBy/xUpE9yVX918F9L+UODt9BDoqS466z+SFyX6bdXTUwP9n94rbCQwzptCBnqkdZxcFsrjzvBN+OryGyAZC3FLH800Usnwpuw7q69b2w182njjOAeM+VUXnzpvohHN0tjR1J5DHzFi7xVM05dR5Y7d1JM4OA2SZ//B2h78MHCse1x7gdK44x+eq5PeeSo5GuNONnaxc+K/PYupDQh+XLT+c84ZhfiKtrp+izN93ofhnc77RXp8dGZhzCJ2UIFEsU5Okna8YnjR9S4xkNdPD3Wv+prpo1ffVjazwKgpIk/oCnn7O5mIa/FBETioU3yRyovaeUFafI3VdchcHC4RMdvkf73azG+5NAWm2iZ9mgSm0LmWG0Xk0AVW4lCra2duKR0c1rBadWnljJGLPDW12HdBu9V6bCfpVyEsZi/I8fbQ7NKFQz3NpzWqZYeVJyY1L62VVrx1HEOAgjxAdqBw2XRzP0JMCCzJORd7azw==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(7416014)(261223233116899003)(18002099003)(22082099003)(10067099003)(261102123227099003)(261022105027099003)(261021121427099003)(261009223027099003)(261022075727099003)(261028144727099003)(261026140227099003)(6133799003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	3m9n/CuGITJsgawN0tEm8eFBIEGL91Fkg0cggEfZSknsRh12pnD5JOug1aALK9lIM9oEeNwNbjoFH/dOsYdhS8yY2VoFHA/aX6HhxGKqltJMidgqRADJoWYdasU8y6JMrVIdfIFUiO0qpOL4G6KZlR292bvXymF21YgAOHWIeJc7zckv+aiBANStSzkBjRo0Wb4GvNoQNHoWFs3WaxRfAVY6Yjai/lqZL727viukyHuXIOCJj4MJj5AWVXRpVg+QrUD+nvS6unUqVhsM2PQi3C8PB4Rtsk4LETxU8rfQe1QQNC/LvctucfGv/gMsywlDGGp4X1IIxioeLHBPQlmJ77Xjr/IYXju0FX4Z1+9RnCYP/RVwn6+aHMoho8gYUgDTe6YIekPiAmqx1LEXGSA2xDCGQfJel6RnDBC9gUBbOT/O37DHNRFlhXjG+6fkppVs
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 17:42:45.2731
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 04c713a1-7663-48d2-0ff6-08df669c5004
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CH2PEPF000166BA.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PR12MB9573
 
-On 12/29/2026 9:21 AM, Cong Nguyen wrote:
-> cxl_core_init() creates the cxl_debugfs directory and its child entries
-> before calling cxl_memdev_init(), alloc_ordered_workqueue(),
-> bus_register(), and cxl_region_init(), but none of the error paths call
-> debugfs_remove_recursive(cxl_debugfs).
-> 
-> Add an err_memdev label to remove cxl_debugfs on all failure paths after
-> debugfs initialization, matching cxl_core_exit().
-> 
-> Fixes: 9b99ecf5a316 ("cxl/debug: Move debugfs init to cxl_core_init()")
-> Signed-off-by: Cong Nguyen <congnt264@gmail.com>
-> ---
+Hello,
 
-This is taken care of in cxl_core_exit(). The lifetime of the debugfs entry
-should match the module's, so that seems correct to me.
+syzbot found the following issue on:
 
-In any case, a failure in cxl_core_init() should result in a (somewhat) immediate
-call to cxl_core_exit(), at which point the debugfs entry will be removed. Are
-you seeing it stick around after a failure in cxl_core_init(), or was this
-found by code inspection?
+HEAD commit:    c912c0c963de Merge tag 'for-linus' of git://git.kernel.org..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=177c2511580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=a8575b34a1cb9f79
+dashboard link: https://syzkaller.appspot.com/bug?extid=a5dd23205f1dd13082a2
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=144367bb580000
 
-Thanks,
-Ben
+The issue was bisected by AI to:
+
+commit e831cd251fb91d6c25352d322743db0d17ea11dd
+Author: Florian Echtler <floe@butterbrot.org>
+Date:   Mon Mar 16 09:48:23 2015 +0000
+
+    [media] add raw video stream support for Samsung SUR40
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=66eb87f5-a6b7-4b11-b444-be21d08dff1f
+
+AI-generated root cause summary:
+In `drivers/input/touchscreen/sur40.c`, `sur40_disconnect()` unconditionally
+calls `kfree(sur40)` immediately after `video_unregister_device(&sur40->vdev)`
+and `v4l2_device_unregister(&sur40->v4l2)` without tying the lifetime of `struct
+sur40_state` to the V4L2 device reference count. Because `sur40_video_device`
+uses `.release = video_device_release_empty` and `sur40->v4l2.release` is left
+`NULL`, any open `/dev/v4l-touch*` file descriptor continues to hold a dangling
+reference to the embedded `struct video_device` in `video_devices[vdev->minor]`
+after `sur40` is freed. When another task invokes an `ioctl()` on that open
+descriptor, `v4l2_ioctl()` fetches the freed `struct video_device` via
+`video_devdata(filp)` and reads `vdev->fops` at offset 376 inside the freed
+4096-byte `sur40_state` object, triggering a slab-use-after-free.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=a5dd23205f1dd13082a2
+
+AI patch candidate, your feedback is welcome:
+Input: sur40 - tie state lifetime to v4l2_device release
+https://lore.kernel.org/all/0912b374-3214-4dbd-9794-a09011391382@mail.kernel.org/T/
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+a5dd23205f1dd13082a2@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: e831cd251fb9 ("[media] add raw video stream support for Samsung SUR40")
+
+=========================================
+==================================================================
+BUG: KASAN: slab-use-after-free in v4l2_ioctl+0x1ff/0x250 drivers/media/v4l2-core/v4l2-dev.c:364
+Read of size 8 at addr ffff88807bb98178 by task syz-executor175/5984
+
+CPU: 0 UID: 0 PID: 5984 Comm: syz-executor175 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+Call Trace:
+ <TASK>
+ __dump_stack lib/dump_stack.c:94 [inline]
+ dump_stack_lvl+0x100/0x190 lib/dump_stack.c:120
+ print_address_description mm/kasan/report.c:378 [inline]
+ print_report+0x13d/0x4b0 mm/kasan/report.c:482
+ kasan_report+0xdf/0x1c0 mm/kasan/report.c:595
+ v4l2_ioctl+0x1ff/0x250 drivers/media/v4l2-core/v4l2-dev.c:364
+ vfs_ioctl fs/ioctl.c:52 [inline]
+ __do_sys_ioctl fs/ioctl.c:604 [inline]
+ __se_sys_ioctl fs/ioctl.c:590 [inline]
+ __x64_sys_ioctl+0x18e/0x210 fs/ioctl.c:590
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f704060630b
+Code: 00 48 89 44 24 18 31 c0 48 8d 44 24 60 c7 04 24 10 00 00 00 48 89 44 24 08 48 8d 44 24 20 48 89 44 24 10 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1c 48 8b 44 24 18 64 48 2b 04 25 28 00 00
+RSP: 002b:00007f703fdc30d0 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+RAX: ffffffffffffffda RBX: 00007f703fdc3170 RCX: 00007f704060630b
+RDX: 00007f703fdc3170 RSI: 0000000080685600 RDI: 0000000000000005
+RBP: 0000000000000005 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000005
+R13: 000000000000013d R14: 0000000080685600 R15: 00007ffc47239708
+ </TASK>
+
+Allocated by task 2282:
+ kasan_save_stack+0x30/0x50 mm/kasan/common.c:57
+ kasan_save_track+0x14/0x40 mm/kasan/common.c:79
+ poison_kmalloc_redzone mm/kasan/common.c:412 [inline]
+ __kasan_kmalloc+0xaa/0xb0 mm/kasan/common.c:429
+ kasan_kmalloc include/linux/kasan.h:267 [inline]
+ __kmalloc_cache_noprof+0x2f8/0x6d0 mm/slub.c:5680
+ _kmalloc_noprof include/linux/slab.h:991 [inline]
+ _kzalloc_noprof include/linux/slab.h:1312 [inline]
+ sur40_probe+0x1a8/0x1580 drivers/input/touchscreen/sur40.c:675
+ usb_probe_interface+0x386/0x980 drivers/usb/core/driver.c:399
+ call_driver_probe drivers/base/dd.c:630 [inline]
+ really_probe+0x241/0xa60 drivers/base/dd.c:708
+ __driver_probe_device+0x210/0x460 drivers/base/dd.c:870
+ driver_probe_device+0x4a/0x140 drivers/base/dd.c:900
+ __device_attach_driver+0x1df/0x320 drivers/base/dd.c:1028
+ bus_for_each_drv+0x159/0x1e0 drivers/base/bus.c:500
+ __device_attach+0x1e4/0x4c0 drivers/base/dd.c:1132
+ device_initial_probe+0xaf/0xf0 drivers/base/dd.c:1191
+ __bus_probe_device+0x60/0x160 drivers/base/bus.c:614
+ device_add+0x121d/0x1970 drivers/base/core.c:3778
+ usb_set_configuration+0xd97/0x1dc0 drivers/usb/core/message.c:2280
+ usb_generic_driver_probe+0xa1/0xe0 drivers/usb/core/generic.c:250
+ usb_probe_device+0xef/0x400 drivers/usb/core/driver.c:293
+ call_driver_probe drivers/base/dd.c:630 [inline]
+ really_probe+0x241/0xa60 drivers/base/dd.c:708
+ __driver_probe_device+0x210/0x460 drivers/base/dd.c:870
+ driver_probe_device+0x4a/0x140 drivers/base/dd.c:900
+ __device_attach_driver+0x1df/0x320 drivers/base/dd.c:1028
+ bus_for_each_drv+0x159/0x1e0 drivers/base/bus.c:500
+ __device_attach+0x1e4/0x4c0 drivers/base/dd.c:1132
+ device_initial_probe+0xaf/0xf0 drivers/base/dd.c:1191
+ __bus_probe_device+0x60/0x160 drivers/base/bus.c:614
+ device_add+0x121d/0x1970 drivers/base/core.c:3778
+ usb_new_device.part.0+0xcc2/0x1686 drivers/usb/core/hub.c:2713
+ usb_new_device include/linux/workqueue.h:713 [inline]
+ hub_port_connect drivers/usb/core/hub.c:5585 [inline]
+ hub_port_connect_change drivers/usb/core/hub.c:5725 [inline]
+ port_event drivers/usb/core/hub.c:5889 [inline]
+ hub_event.cold+0x1e3/0xe90 drivers/usb/core/hub.c:5971
+ process_one_work+0xaeb/0x1b20 kernel/workqueue.c:3522
+ process_scheduled_works kernel/workqueue.c:3606 [inline]
+ worker_thread+0x5ef/0xe50 kernel/workqueue.c:3687
+ kthread+0x373/0x450 kernel/kthread.c:436
+ ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+Freed by task 2282:
+ kasan_save_stack+0x30/0x50 mm/kasan/common.c:57
+ kasan_save_track+0x14/0x40 mm/kasan/common.c:79
+ kasan_save_free_info+0x3b/0x60 mm/kasan/generic.c:599
+ poison_slab_object mm/kasan/common.c:267 [inline]
+ __kasan_slab_free+0x73/0x90 mm/kasan/common.c:299
+ kasan_slab_free include/linux/kasan.h:239 [inline]
+ slab_free_hook mm/slub.c:2780 [inline]
+ slab_free mm/slub.c:6637 [inline]
+ kfree+0x22d/0x6d0 mm/slub.c:6930
+ sur40_disconnect+0xb8/0x170 drivers/input/touchscreen/sur40.c:835
+ usb_unbind_interface+0x1dd/0x9b0 drivers/usb/core/driver.c:460
+ device_remove drivers/base/dd.c:620 [inline]
+ device_remove+0x12a/0x180 drivers/base/dd.c:612
+ __device_release_driver drivers/base/dd.c:1358 [inline]
+ device_release_driver_internal+0x441/0x610 drivers/base/dd.c:1381
+ bus_remove_device+0x2bc/0x560 drivers/base/bus.c:678
+ device_del+0x376/0x9b0 drivers/base/core.c:3967
+ usb_disable_device+0x367/0x810 drivers/usb/core/message.c:1484
+ usb_disconnect+0x2e2/0x9a0 drivers/usb/core/hub.c:2355
+ hub_port_connect drivers/usb/core/hub.c:5425 [inline]
+ hub_port_connect_change drivers/usb/core/hub.c:5725 [inline]
+ port_event drivers/usb/core/hub.c:5889 [inline]
+ hub_event+0x1bb1/0x4420 drivers/usb/core/hub.c:5971
+ process_one_work+0xaeb/0x1b20 kernel/workqueue.c:3522
+ process_scheduled_works kernel/workqueue.c:3606 [inline]
+ worker_thread+0x5ef/0xe50 kernel/workqueue.c:3687
+ kthread+0x373/0x450 kernel/kthread.c:436
+ ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
+ ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+The buggy address belongs to the object at ffff88807bb98000
+ which belongs to the cache kmalloc-4k of size 4096
+The buggy address is located 376 bytes inside of
+ freed 4096-byte region [ffff88807bb98000, ffff88807bb99000)
+
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x7bb98
+head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
+flags: 0xfff00000000040(head|node=0|zone=1|lastcpupid=0x7ff)
+page_type: f5(slab)
+raw: 00fff00000000040 ffff88813ff16140 dead000000000100 dead000000000122
+raw: 0000000000000000 0000000000040004 00000000f5000000 0000000000000000
+head: 00fff00000000040 ffff88813ff16140 dead000000000100 dead000000000122
+head: 0000000000000000 0000000000040004 00000000f5000000 0000000000000000
+head: 00fff00000000003 fffffffffffffe01 00000000ffffffff 00000000ffffffff
+head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000008
+page dumped because: kasan: bad access detected
+page_owner tracks the page as allocated
+page last allocated via order 3, migratetype Unmovable, gfp_mask 0xd2040(__GFP_IO|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 5175, tgid 5175 (v4l_id), ts 29995575020
+ set_page_owner include/linux/page_owner.h:33 [inline]
+ post_alloc_hook+0xfd/0x120 mm/page_alloc.c:1873
+ prep_new_page mm/page_alloc.c:1881 [inline]
+ get_page_from_freelist+0xdae/0x2c80 mm/page_alloc.c:3963
+ __alloc_frozen_pages_noprof+0x2ad/0x31e0 mm/page_alloc.c:5505
+ alloc_slab_page mm/slub.c:3384 [inline]
+ allocate_slab mm/slub.c:3499 [inline]
+ new_slab+0xb1/0x6d0 mm/slub.c:3550
+ refill_objects+0xe3/0x410 mm/slub.c:7554
+ refill_sheaf mm/slub.c:2917 [inline]
+ __pcs_replace_empty_main+0x35e/0x650 mm/slub.c:4811
+ alloc_from_pcs mm/slub.c:4887 [inline]
+ slab_alloc_node mm/slub.c:5021 [inline]
+ __do_kmalloc_node mm/slub.c:5530 [inline]
+ __kmalloc_noprof+0x677/0x840 mm/slub.c:5556
+ _kmalloc_noprof include/linux/slab.h:995 [inline]
+ tomoyo_realpath_from_path+0xb6/0x690 security/tomoyo/realpath.c:251
+ tomoyo_get_realpath security/tomoyo/file.c:151 [inline]
+ tomoyo_path_perm+0x276/0x460 security/tomoyo/file.c:827
+ security_inode_getattr+0x116/0x280 security/security.c:1918
+ vfs_getattr fs/stat.c:268 [inline]
+ vfs_fstat+0x4b/0xe0 fs/stat.c:290
+ __do_sys_newfstat+0x8b/0x110 fs/stat.c:569
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+page last free pid 5002 tgid 5002 ts 29900463141 stack trace:
+ reset_page_owner include/linux/page_owner.h:26 [inline]
+ __free_pages_prepare mm/page_alloc.c:1415 [inline]
+ __free_frozen_pages+0x7b1/0x10f0 mm/page_alloc.c:2971
+ qlink_free mm/kasan/quarantine.c:163 [inline]
+ qlist_free_all+0x47/0xf0 mm/kasan/quarantine.c:179
+ kasan_quarantine_reduce+0x1a0/0x1f0 mm/kasan/quarantine.c:286
+ __kasan_slab_alloc+0x69/0x90 mm/kasan/common.c:364
+ kasan_slab_alloc include/linux/kasan.h:257 [inline]
+ slab_post_alloc_hook mm/slub.c:4720 [inline]
+ slab_alloc_node mm/slub.c:5033 [inline]
+ kmem_cache_alloc_noprof+0x269/0x6a0 mm/slub.c:5047
+ alloc_filename fs/namei.c:147 [inline]
+ do_getname+0x35/0x390 fs/namei.c:187
+ class_filename_flags_constructor include/linux/fs.h:2633 [inline]
+ do_sys_openat2+0xc3/0x1d0 fs/open.c:1500
+ do_sys_open fs/open.c:1507 [inline]
+ __do_sys_openat fs/open.c:1523 [inline]
+ __se_sys_openat fs/open.c:1518 [inline]
+ __x64_sys_openat+0x12d/0x210 fs/open.c:1518
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Memory state around the buggy address:
+ ffff88807bb98000: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+ ffff88807bb98080: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+>ffff88807bb98100: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+                                                                ^
+ ffff88807bb98180: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+ ffff88807bb98200: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+==================================================================
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
