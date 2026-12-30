@@ -1,56 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.89.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798648977;
-	b=ChoPmriijG+kyHt0AaCFcs1O6fXqcLn8nksm5KpMiKJEd2B0h8rBevmTrsm6murcphUe
-	 7AW1hpkJeHI7uhWBxa7ZqITwjfLvoMzuvAg7CKnxFfjIR6mMBKAycZjgCic0KlZVAvui8
-	 ixwmT6kK5Q1oksUI3Zg5v6bDnjGE+l8ADE4Es/zjJZKvNMcEyZ79FqFlGWtNRmj9huGOG
-	 oBos6uIfRzbdGtX7DTKMZ7dT6tWYBcxBO/otdiz8mqhSzPtsQ1FP8ox+MG8GSrYuauE73
-	 sAMV0cVM047sxBS8Hcnt33uGFSUMMdlMhBin/Z4GStLDO3GMg39q5O13oEHM8glTAGA==
+	t=1798648981;
+	b=meK6tauOCs8ch4LMBoasnz6dcbxnwiOKAVeXEALznTcbepDdO7cy2PHDd64zpVGf9FyS
+	 iOijl/Lh9eGRjyoB0GOOz1b7tXqv+riJncBUcKhdc2UzD/DyM5zFdS5JNEImd40NQaOEu
+	 5PvsF366dIFxfgHuYC+udQDrt+K1+Vo5bOUUuU4AJ0mUEVX+jB/lcm79L0tqevroQ059S
+	 u6F5Z8R70nwPMmKwjVgPgwSK/YeMYWnACMOXMlNKLVdRNm8CqotqOasFrCY5OANI4dj43
+	 c9pBrQ0K2TyIr7/lNPNpPLuQG0m4tJ/7XwLfG2WYm1LdxpkES4MTCvfU9HZ8lotTUBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798648977;
-	h=DMARC-Filter:DKIM-Signature:Date:References:X-Original-From:From:
-	 In-Reply-To:Content-Transfer-Encoding:To:Message-Id:Mime-Version:
-	 Subject:X-Mailer:X-Lms-Return-Path:Content-Type:Cc;
-	bh=7HSmMBHpGYjfk5V8u1j3dDygyz5qLoq0QpZ5xH+98yA=;
-	b=sLjsSG6pfIflCaugPk4VabAIs4HdyR4eXYvIrrYjcMUlLKWvtxeXPWH97AQiAu6W3CpQ
-	 S4IFlcLsjVzl/+CNF5oJzGZxZA4unHPs5AndKCcCltnZeK+nUdIrQzu6Qi83PpgFuQhHw
-	 SR6s+5WzAegaZJS/ISY685bfrAa9F0j9BICqL76ZQ7D6DVnv4Zmhwc9r1p05YKw1FUUqt
-	 AfewVK/QlFinPW49LHUuAc2wShyo9STlHI+LiI/IIhFAPEngIpglQ+wxmGxXgVrKWR2Ci
-	 pR9wMCVJrwTNjPlrZUK/OZPamshKYrIuIGO1C6/tJgRBUKpneWqHc3L0uEE2T6muJIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798648981;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Info-Out:X-JNJ;
+	bh=J2gzHI7z8qIdjS1DJW4/U6rPIycWEcXzpwkWfTY7q7A=;
+	b=Xdq3cQ1Sdhvl+zpwZh28mRn8KN7vzgnfrtv2VS797V5JR/+4brztI6NvMi/RldLceFES
+	 bn8J2GcKvwSeeGmHoq/g9sXxCmTrTESM3+QMNONvEKvU/938dwbyiPW6mITS96xdttPR6
+	 Pr0Lz5ESxHiso26WM9cPp+2vlwQ5o9ZAWo2wmGtg1fGmkQpfLSXu6DUvuPVs4XyCdxoF/
+	 DTfRU+Z/BNjmY2hXcTRxJGfwLmV6C5f3ouvg0TqPJ18Fbio8akHJER7ERS1jIYRqsDSoj
+	 jn7Wi4DnH4gT5y7bHWoiDMk/bd8IyOmO0jabyZ7x8zMGa3NmWFbRGLIabyLtNSzKlwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="mg/nyDTm";
-	arc=none smtp.remote-ip=209.127.230.111
-Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ciderboi.xyz;
+	spf=pass smtp.mailfrom=ciderboi.xyz;
+	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=fyCV9bxO;
+	arc=none smtp.remote-ip=57.103.89.211
+Received: from outbound.ci.icloud.com (ci-2005h-snip4-11.eps.apple.com [57.103.89.211])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A747606A685
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:42:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A747606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61ADD606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:43:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61ADD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ciderboi.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ciderboi.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=mg/nyDTm
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1798648970; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=7HSmMBHpGYjfk5V8u1j3dDygyz5qLoq0QpZ5xH+98yA=;
- b=mg/nyDTm24OkWj/SP34TsgMLtn7+wu/ssgUcx5TK4RAxOFjEbff0kKsW0U+2LoG7QNDb4D
- Quw9JrE8j/zDDtspVF8nzkibppbAVB8xjXPfkZdDWZdpfGaGx21AtGPBJouIhermR4bTnn
- 3ec3PCkKLTgRoWIazhnlyAzJR5rQoQnXy/IYiTdev5YZVweBnQPkzN6Vbu6N1GXBqViJcJ
- Uyg+dAPRyKyew6aZqnd5khBbzhmffMb0s1q4MrHucXaSitIdc44jRuNm0hwMzU9NS5ZjE5
- 7I2dbOzy64zatHK9d8kYxwVw08X8dqZpfsQTe4GOdXn4eugJjIMb6aAerhPUBg==
-Date: Thu, 31 Dec 2026 00:42:23 +0800
-References: <20261227101357.990838-1-liuxiang.277@bytedance.com> <CAGsJ_4yyy+8fhnujfsHJffwSJKqTKL66Gxe1KfwgSDxzpS28OA@mail.gmail.com> <20261229165735.1336595-1-liuxiang.277@bytedance.com> <CAGsJ_4zTM_c4y8y0GwFLtMbo1-gGu7DBJM5QuMLp_1DtGSeRjA@mail.gmail.com>
-X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
-From: "Xiang Liu" <liuxiang.277@bytedance.com>
-In-Reply-To: <CAGsJ_4zTM_c4y8y0GwFLtMbo1-gGu7DBJM5QuMLp_1DtGSeRjA@mail.gmail.com>
-Content-Transfer-Encoding: 7bit
-To: "Barry Song" <baohua@kernel.org>
-Message-Id: <20261230164223.528314-1-liuxiang.277@bytedance.com>
+	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=fyCV9bxO
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-central-1k-10-percent-2 (Postfix) with ESMTPS id C63861800183;
+	Wed, 30 Dec 2026 16:42:57 +0000 (UTC)
+X-ICL-RepId: 01a2c7d5-592e-7299-a5d9-0f33fd6be1f6
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798648980; x=1830184980; bh=J2gzHI7z8qIdjS1DJW4/U6rPIycWEcXzpwkWfTY7q7A=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=fyCV9bxO3qKtTJHe4H/5ShqQiU8M/6kpOd5fuJ66TKcD9FwqGrYRUJ1YxqicrMa9WZ2NDVx7oUzf7i6Ixyv1wABoe9OIddRND0PetlvemS/Aby2OF3oHbR3wq6LHMRb2vwB4IXZLtIQEtNaYA17pgq99AQq7w3yLZvNDi/7QTRN3sdIBWVO4uEsfJ2KLuUgxZ0fbUmzUBh9PappZYHkwJuVHZOwY+bTNJ//iWLn/tSPnej1j+kkAuFLFDhwz+IW+mLRvxWu2RS78n3iGnfokAEYEtGydF3cWVs1nJEbPbJiqZQPv5CmgYKxdiWtqZ0I4wnY1aJKhvuiLuwNO0Apj9w==
+mail-alias-created-date: 1729973774170
+Received: from omnibook.tail82b8b.ts.net (unknown [17.57.156.36])
+	by p00-icloudmta-asmtp-us-central-1k-10-percent-2 (Postfix) with ESMTPSA id 941BA180015E;
+	Wed, 30 Dec 2026 16:42:54 +0000 (UTC)
+From: Nitya Naman <me@ciderboi.xyz>
+To: Jorge Lopez <jorge.lopez2@hp.com>
+Cc: Muhammad Bilal <meatuni001@gmail.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v7 2/5] platform/x86: hp-bioscfg: Compare eloc in package string guards
+Date: Wed, 30 Dec 2026 22:12:33 +0530
+Message-ID: <20261230164236.4832-3-me@ciderboi.xyz>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261230164236.4832-1-me@ciderboi.xyz>
+References: <d6a540a3-1b5b-9f93-d77c-592cf18d3033@linux.intel.com>
+ <20261230164236.4832-1-me@ciderboi.xyz>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,113 +67,112 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Subject: Re: [PATCH] mm: vmscan: do not rotate locked folios to the LRU tail
-X-Mailer: git-send-email 2.20.1
-X-Lms-Return-Path: <lba+26b353488+88f38b+vger.kernel.org+liuxiang.277@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-Cc: "Xiang Liu" <liuxiang.277@bytedance.com>, 
-	"Andrew Morton" <akpm@linux-foundation.org>, 
-	"Ridong Chen" <ridong.chen@linux.dev>, 
-	"Johannes Weiner" <hannes@cmpxchg.org>, 
-	"Michal Hocko" <mhocko@kernel.org>, 
-	"Baolin Wang" <baolin.wang@linux.alibaba.com>, 
-	"Qi Zheng" <qi.zheng@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, 
-	"David Hildenbrand" <david@kernel.org>, 
-	"Lorenzo Stoakes" <ljs@kernel.org>, "Kairui Song" <kasong@tencent.com>, 
-	"Axel Rasmussen" <axelrasmussen@google.com>, 
-	"Yuanchu Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, 
-	"Baoquan He" <baoquan.he@linux.dev>, <linux-mm@kvack.org>, 
-	<linux-kernel@vger.kernel.org>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: ROdGcGfCy5bLeR5I5bntfVRgrtZG1XXD
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA2NCBTYWx0ZWRfXz2tIgL1J3rN2
+ +GSlqAiWqQ9nBSVQgMa5QvZVIOMwgaR6K7SleRNsooLvlIQjCs3hyAbJlE81ScNtEwZ2JlnAcxa
+ i4YEfYs65LnOZ09JIZshXDj/izX0GXs=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA2NCBTYWx0ZWRfX4CJs4EGzOu1x
+ 0W8WYlDfVgNqlCiMvN2ej18iqDFoSlKP5VHYLWgdY8v9v/EoXnlVld147pSvC+AJZBR7iyMjrBd
+ xSADphLCyhLZdrZ8SaFMDbtjuhIUNNDKY7huINOFx5GqvBcC6kQ2ji3r+0jo+mTNTn5RRt+MlY0
+ CpCMFpUtGP/QMSwvhXGZLUTIrDqkuYETG7E9PhdwqE4UleXQY/LyftmHXY+7tEEOYq3C4Fj+mrm
+ C+7oV5gAZcA0UKwEgs8gfE3qBkSdJkliEZskQqVkypvrHxu3f5J2dw2fBGqfPnaHyaoIPE75PbR
+ 2RY4pexoxwqIcxGa9x9jOhTwAUT8HIAxk50HEp60iNIVGKfdAl4xLJgEXFjJEU=
+X-Proofpoint-GUID: ROdGcGfCy5bLeR5I5bntfVRgrtZG1XXD
+X-Authority-Info-Out: v=2.4 cv=FsKQbGrq c=1 sm=1 tr=0 ts=6b353492
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=MKtGQD3n3ToA:10 a=1oJP67jkp3AA:10
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=4Xuvw5ty44FKcjjuTMQI:22
+ a=hHvwbdgKY0McbUz7__Iz:22 a=SUtkaYZUAAAA:8 a=p-HHp99oOsaFbEul1xgA:9
+ a=h1_--Z1uHpqHRtDfDhuu:22
+X-JNJ: AAAAAAABhMUsSpGAxtg5HEhsZAlXbqeF30TLVMlYQwBsxUD91srusmerGrpcLKte+e+57J
+ I3/1SUw8XXWmwRBmG+0Qo/m0xhbMdWCcOwz5oDU8Y2xMLTkOrWnv5W0yzuZYjMr0c7U/hs
+ zx7BF+EGhNXzVMetO05uPeRaF7qtf58LJCCFSBhRLOGXVaZ0OGzSIUGfbj8t/zHmTGTYUD
+ BQfxlcq6xtLI8kzT0+B58CX7IbkrhC9gaYU9EXDhYJi6bcUUzGB8GWMTWJuU++v3kwnMdv
+ nVamSBA03GIXTZobPfJxjfaMXwuQ8IwMnjmsSGwWFHQgjMtz/Lco06g+mtZn/eUex5l1mp
+ x13gfHVO9q3eTZG5OWH4Idk0ptRKuFsAnjx7mGaSFTVitJeOGdt8A+n/AXkqIae3+ngf3B
+ huCONLK5w9k/mYQk7uQSdMubKo7O9cyDZ/QeG0GMvXTNFIdwf+PuFDkPDdHOvkNLH8Rsql
+ UueqqQpTZ9ngOR3HhnOlAPyc0BIfA01kgPRMsH/biogRr+IsuPi4jUpKnj09hLuKXD12YV
+ jCrc1Izxde/iZ3kgcUzwsO5tPUAJCN1STypebDOEImrLqJlQvS5G/s8OgR7uWpt1ny23t3
+ MaalMX71qNfPN3a9NChGSgX/SZ6BqKQUc+KjYJn1mYtwORQb4A3NQwQs3zdAeuF3JIqED7
+ 8XGgotVXD/w23p+7ErPWsUbZyckDjqECaJyoLjTcuzqfDHAd001e0B1/DmEEXqVPMAXhVH
+ eFaSDe59ALP9FBmOVFsUVQv9zydGHjbrcshPrRw+/nkyPCYT9YPyPBUL8zamcYa5wF4kKj
+ BqrS
 
-On Wed, 30 Dec 2026 05:52:24 +0800 Barry Song <baohua@kernel.org> wrote:
+The package parsers use eloc for the logical element position and elem
+for the physical ACPI package index. The string pre-conversion guards in
+the integer, string, ordered-list and password parsers compare elem, so
+when a zero prerequisites_size shifts eloc relative to elem they can
+pre-convert a field before its dedicated handling (for example password
+encodings decoded twice and leaked, or ordered-list elements skipped).
 
-> I agree that it would be good to address the locked-folio case
-> first and look into the extra-reference cases separately.
->
-> There might be another related case as well. I posted an RFC
-> patch a while ago:
->
-> https://lore.kernel.org/linux-mm/20261003054216.9155-1-baohua@kernel.org/
->
-> I ran out of time and didn't get a chance to follow up on it.
-> Perhaps we could revive it together if you're interested.
+Compare eloc in these guards. Enumeration was already fixed separately.
 
-Hi Barry,
+Fixes: 6f2c06d5a467 ("platform/x86: hp-bioscfg: int-attributes")
+Fixes: e6c7b3e15559 ("platform/x86: hp-bioscfg: string-attributes")
+Fixes: 4b2672ec71a3 ("platform/x86: hp-bioscfg: order-list-attributes")
+Fixes: 8646a3b5ee3a ("platform/x86: hp-bioscfg: passwdobj-attributes")
+Signed-off-by: Nitya Naman <me@ciderboi.xyz>
+---
+ drivers/platform/x86/hp/hp-bioscfg/int-attributes.c        | 2 +-
+ drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c | 2 +-
+ drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c  | 2 +-
+ drivers/platform/x86/hp/hp-bioscfg/string-attributes.c     | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
 
-I'd definitely be interested in working on this together.
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c
+index 07654e8..9ce5320 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c
++++ b/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c
+@@ -158,7 +158,7 @@ static int hp_populate_integer_elements_from_package(union acpi_object *integer_
+ 
+ 		switch (integer_obj[elem].type) {
+ 		case ACPI_TYPE_STRING:
+-			if (elem != PREREQUISITES) {
++			if (eloc != PREREQUISITES) {
+ 				ret = hp_convert_hexstr_to_str(integer_obj[elem].string.pointer,
+ 							       integer_obj[elem].string.length,
+ 							       &str_value, &value_len);
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c
+index ccb1ea0..be858de 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c
++++ b/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c
+@@ -152,7 +152,7 @@ static int hp_populate_ordered_list_elements_from_package(union acpi_object *ord
+ 
+ 		switch (order_obj[elem].type) {
+ 		case ACPI_TYPE_STRING:
+-			if (elem != PREREQUISITES && elem != ORD_LIST_ELEMENTS) {
++			if (eloc != PREREQUISITES && eloc != ORD_LIST_ELEMENTS) {
+ 				ret = hp_convert_hexstr_to_str(order_obj[elem].string.pointer,
+ 							       order_obj[elem].string.length,
+ 							       &str_value, &value_len);
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
+index 42fc1a8..4875bbc 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
++++ b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
+@@ -244,7 +244,7 @@ static int hp_populate_password_elements_from_package(union acpi_object *passwor
+ 
+ 		switch (password_obj[elem].type) {
+ 		case ACPI_TYPE_STRING:
+-			if (PREREQUISITES != elem && PSWD_ENCODINGS != elem) {
++			if (PREREQUISITES != eloc && PSWD_ENCODINGS != eloc) {
+ 				ret = hp_convert_hexstr_to_str(password_obj[elem].string.pointer,
+ 							       password_obj[elem].string.length,
+ 							       &str_value, &value_len);
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
+index c433b67..63b4d62 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
++++ b/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
+@@ -153,7 +153,7 @@ static int hp_populate_string_elements_from_package(union acpi_object *string_ob
+ 
+ 		switch (string_obj[elem].type) {
+ 		case ACPI_TYPE_STRING:
+-			if (elem != PREREQUISITES) {
++			if (eloc != PREREQUISITES) {
+ 				ret = hp_convert_hexstr_to_str(string_obj[elem].string.pointer,
+ 							       string_obj[elem].string.length,
+ 							       &str_value, &value_len);
+-- 
+2.56.1
 
-I looked at your RFC and noticed one catch on current mm-unstable: now
-that MGLRU-FG has merged, PG_referenced is bit 0 of folio_lru_refs(),
-and lru_gen_eviction() uses the full refs value for tier eviction
-accounting and refault shadow entries.  So clearing PG_referenced in
-folio_check_references() and testing !folio_test_referenced() in
-evict_folios() is no longer safe.
-
-Looking more closely at the retry path in evict_folios(), it was only
-meant for folios that finished fast async writeback while isolated and
-missed folio_rotate_reclaimable().  Because the check currently only
-filters out active/mapped/dirty/writeback folios, several unrelated
-cases can slip onto the clean list -- e.g. locked readahead folios,
-extra-referenced folios (from concurrent filemap_read(), splice(), or
-do_swap_page()), the FOLIOREF_KEEP + concurrent munmap case from your
-RFC, concurrently truncated (!mapping) folios, and swap-in readahead
-folios that happen to unlock right before the retry check.
-
-Given all of those, my first thought was to track async writeback folios
-explicitly (e.g. via an extra output list from shrink_folio_list())
-instead of chasing them one by one.  However, adding another parameter
-and branch to shrink_folio_list() just for MGLRU retry felt too
-invasive.  So I started thinking whether we could cover most of these
-cases purely inside evict_folios() by tightening the retry check with
-existing invariants, without touching shrink_folio_list() or
-PG_referenced.  A rough sketch of what I have in mind is something like:
-
-	bool skip_retry = !IS_ENABLED(CONFIG_SWAP) || type != LRU_GEN_ANON;
-	...
-	if (!skip_retry && folio_test_swapcache(folio) &&
-	    !folio_test_active(folio) && !folio_test_dirty(folio) &&
-	    !folio_test_writeback(folio) && !folio_test_locked(folio) &&
-	    !folio_test_readahead(folio) && !folio_mapped(folio) &&
-	    folio_ref_count(folio) == folio_expected_ref_count(folio) + 1) {
-		list_move(&folio->lru, &clean);
-		continue;
-	}
-
-The rough rationale behind each check:
-
-  - type != LRU_GEN_ANON: reclaim only queues async pageout() for
-    swap-backed folios (anon and shmem both sit on LRU_GEN_ANON; dirty
-    or writeback file folios go through activate_locked).  This skips
-    retry completely for file batches (e.g. filemap_read()/splice()
-    extra-ref, locked file readahead, truncated !mapping, and file
-    FOLIOREF_KEEP).
-
-  - folio_test_swapcache(): excludes non-swapcache anon folios, freed
-    swapcache folios, and mapped shmem folios (shmem_swapin_folio()
-    deletes them from swapcache before mapping).  That covers the
-    meaningful FOLIOREF_KEEP + munmap cases (file and shmem) without
-    touching PG_referenced; for a swapcache anon folio unmapped by its
-    last user, reclaiming it is fine anyway.
-
-  - !folio_test_readahead(): async writeback completion clears
-    PG_reclaim (aliased with PG_readahead) before clearing PG_writeback
-    in folio_end_writeback_no_dropbehind(), whereas unconsumed swap-in
-    readahead folios keep PG_readahead even if I/O finishes and unlocks
-    before the retry check.
-
-  - folio_ref_count() == folio_expected_ref_count() + 1: skips swapcache
-    folios holding an extra reference (e.g. concurrent do_swap_page()
-    via swap_cache_get_folio()), with +1 for the isolation reference
-    still held before move_folios_to_lru().
-
-Of course, this is still just a rough idea -- tightening the check like
-this may not catch every possible path, and I still need to double-check
-the edge cases and test it properly to make sure nothing regresses.
-
-What do you think of this direction?  If it sounds reasonable, we can
-still land the minimal !folio_test_locked() fix first, and then look
-more closely at the rest together.
-
-Thanks,
-Xiang
