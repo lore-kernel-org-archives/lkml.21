@@ -1,89 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798652491;
-	b=KRBcsDOQXtFptGRnaKCiM41Y0CJ3M1TS+ZSPJKOqxFHdghBMk4h6uLk/HZKY6G2+o7d9
-	 g3tyPOdyvpPxGjWzjJoY/gHWsnYOx0S3ZD+x9ZAbwMFXbWDWUdeSrz0UZcyQEm2Lhm8ZJ
-	 K/nifJNRbTS9Ma0gz//QkxqmEEpFun+0KbA0YGLhrLjtEiV/OHoPaZlgcpkUzUApKlfra
-	 pN+y+3lcX6PBtxq5SNsI/xtEArO3zifyrN/LxfTqope3XNnRG8KlQaNlwk64NeqobQUrI
-	 4Syk40xYPo53zZsskf4ZxHM8Fji3D2qb3j3DUKv6fqj2UxfHonzl2iDj9wdIHtedDqA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798652491;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=h/a/py9NVKLEYwuBRJ1jIN9m8ChQDOPEy4phf948g6o=;
-	b=NKFsbrQvMP688TN7O6gRQL09OBGdAEF5NIQj453/a9QRYJ+0u3jR1+EMhB2+/Po+nB0F
-	 HUh60VOThXQpqVfF3no5XXVw4Ott5V8sgB72fnUVOP9n5kTXWQ4984b8glRRl1gRHb6v2
-	 mHkrZyCS58Y4XWSdgh4S8ucCn4nbh0u/LZb1RR4Z5u8JyD7JL3j4Fhowz0+PZ+9NKtsj5
-	 HUxDroYHjHteYEROYpjv7Jqys64AcwueI5Fa+hcmQIoRCOkGKFkP7iTVU6Blm3vAPj4yO
-	 3EUdhluoa6OS6k+QFikJB2tH361Zq1HEAA3m+YZS6sJ3agngkjOoiJwxFVUEVyNuQqQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QV8fG0zM;
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798652506;
+	b=Ril+z7HIE+AhMGg/K+oqjWJshOgyutuNzvJg6KnmSQWTX3sm+yQPYAycIMnF+0A73i1O
+	 FGHqidNDcUQhcG82TVy5EY+eKgJiaSFa9VrWLauT8JPLbKZ6CZslf6uq8VfIBNT4AXvv1
+	 +rh1v1nU1Jo5kGeCnCa32Zl8bmOesUMna92G5kIsLO69gzBVc+HMNcdT7kbg1DiptW1AB
+	 RzE9SZp8a7VV+NS8m0ghsR7l+9zykiZAh50mUUMKVM9nC3jEWLLnVypxS/2gVsWuACF5i
+	 YPsgReRaHTOWpI8L678Zh5/6T7I/Ky3vInr7UK6EvZK7h8qgO4ehRvaOWP8QfDk2N5g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798652506;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=5a/r+tnbNSvJoOoDJkbKBvccNkn97iyzAxyHg5p5M2c=;
+	b=5cj5tIBjF32pTdWHReOl1BoA8k3lwshQY5i2xTxV7V6+7cVlxdvR32g+dTj8j/tZ6Ta5
+	 Piir/DOGHezVimJat1f2XTS6LlELfGyT+NdFfSL25ScZdb0UkKM24QnC3xMNxUNarZPC6
+	 gGywG6ISLY8lUj0e8hDJjbjRI+44Byzxd1pwCVy034bJ7zmLsl6BP5Ftnw79Y4qaomeCB
+	 6CuHWt2dscWAMFIpEjQ74uU8hrEXgezaAs7ilZW6HDQTOEmrn/SETBmjAHy0nhIFiuvLg
+	 znh/nqvQij1EQ0TIdAUwzosV9zWGZedOF8iyrYe9khMGRXPeyC+zpJ3lSR/2N1Gf/OQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Y4VUdUGE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.42
+Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010042.outbound.protection.outlook.com [40.93.198.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D46A606A683
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 17:41:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D46A606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92742606A31F;
+	Wed, 30 Dec 2026 17:41:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92742606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QV8fG0zM
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso7337287c88.1
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 09:41:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798652489; x=1799257289; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=h/a/py9NVKLEYwuBRJ1jIN9m8ChQDOPEy4phf948g6o=;
-        b=QV8fG0zMFjaXQSsfpa7DZOvelOvrZ9H4GV6MaACgg8viYzS1XT77TKqe1S/TSkxunw
-         tjhKsWVp55FXUL6XBmvu6fYa+COItqIAHAGJcXgx/BcWVq2NrXKWnlHNLJn/2wZ5Mr7i
-         U4QH6yJFe4FA1lDybsfQfmfPuYWsI6iPUkfKRVtGVF/MMdi9P+c9PHWDXJjjPGWyH4ui
-         Zcybm9vBQhJ4Lv5pt1MzV/WBdYSje6toLJtyjpVIFC/I7tWmbrvkmHpqmRu4QkBAHbrQ
-         5tMDos739HEDZEl/B0se+3nGi4iNZY1ftOPj/RTmTcponT0HX6/X5tyigGoW5nyYc0/F
-         fwZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798652489; x=1799257289;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=h/a/py9NVKLEYwuBRJ1jIN9m8ChQDOPEy4phf948g6o=;
-        b=Zpg/lDU83fT4WqDlzbyTAiyV0QgjfTWuCLFsp/VqMtIJFaeVS9LkhTqJtC9UCZzTdk
-         fcw3kGulE8yQqBMdGhWoI4asxyo/8UBG8vKyNiV/+/DcQvnBfseL97v2q1GWMfPHU5+z
-         bHv5se+3ITx2RNnpMo/Xgpy6KqoRHXkk+M1hXUeG91PtBjLzckVF3Efw0ltLcm+p1MLD
-         8glomJ2x+oAFTFFhiIdj0eva2PSW2dgfGzBNkZ41EQ2LaOKCbgrQpWx0U25XQv/WhTpY
-         4h8VqAesxBAmZ+hzWC1rjMA7DpyI83Jtmw1nhwaxdkrZaLC+/mLetAoUN3lSEv3TrIBb
-         kYEg==
-X-Forwarded-Encrypted: i=1; AL+hErEDjSvMAvXEUcS7OrGs79bcTck1UzCzO7uja9mBFQ+Dv/otOQ1NK35huYpolfMYAA8hGcaVaEL3ugzdir4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGnWD3T0fZIX+t6ZUMqLQu/fS2w/QPucztYN2QIeP8U6uGjZqNQ
-	3HY53oPnW3uZjIcwC8O5eokclWRURyOt9e6pIUwZoHJZ/fyoabAZs7pS
-X-Gm-Gg: AZFdTZfwdqgBK6qSYolimSmL/4wNGl7+vvrXXaKVbhi6PoFbzedahT/7eOZpXHwFabH
-	7Up5orhy0faBEUYjjLxBU0eQbbrz5kbKRQMrz/BaQMxHponpC/vZS2k6GWkL51sypKxVQo2rzxm
-	BQnQbFEe8fuOQN//yCCgCuV8ff3MojrdpFXKnJJSN0rfzTfAX3hAHcK7SYk/jUNU0M9m/X2ePGs
-	Yyn6QIgKKdkLr9sZv35ACll6iOv54S3bWAVOX9BBUrePVZofnfapY3DLyEwT4AU5ZZj3l4YSEqm
-	CnWo2ZHZnLWVzGGzqtbq7+nlFLM1SQHgxbJCWJP9gMTL1T12cIrfsxBZz2or+IZTKJ5ASF1jC3m
-	1hBj9uqPPpofqkWTQG8+o54/UAx5Xjkx7Quy4HZ8ujIieQqnxALCOipS4oijm+NWPNwGzwXKN7D
-	UAHSL24NSZKu0s+bROSKJlcOibq5NCQp54VAVHT7fwCBOOlkshLsJsAOcARwzOWrizXFgqt8dOr
-	ou1ZW2HLhOigGuhIa1yIkQhw766j1U8S7q1+Vmjs/q8gJcSl2vDDceboyClNfl6jLR0WCG9zVWJ
-	RDIC1aOiiPcphTkQYbXGZEEGg1jaVUciL+Ehk7S0ZIsQagk1Br/klpuNlZH6r3hNo2fM7xKAOR0
-	6wOU88xmvxznW5oqeu8YyPg==
-X-Received: by 2002:a05:7022:b18b:10b0:1b5:ff72:bf58 with SMTP id a92af1059eb24-1c9b8753fb9mr26248653c88.28.1798652489277;
-        Wed, 30 Dec 2026 09:41:29 -0800 (PST)
-Received: from [192.168.10.3] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm98507316c88.9.2026.12.30.09.41.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 30 Dec 2026 09:41:28 -0800 (PST)
-Message-ID: <bd3c3bae-5330-4640-b96b-b677ff321c01@gmail.com>
-Date: Wed, 30 Dec 2026 09:41:28 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Y4VUdUGE
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Xy8/7BRnn7LFIvKtN1/HWnQ6UJG26A7vqoopD9dgEdXZD2i+Qyp1Slsgul+sVXpvlbW74T+RKNsYMemgISXnw74kPtIqm/uJeWInCxoZb+nmcHZso9cErwJ0N1tpnyIvw78MiNGJaXvNVPgEdruCecViNT2EVhRgEzZzf2WDzh6aK+17whhLMiTEv+f63z8/0pEwli5vGS0py6llFQfAy7oY1zM+wk6NxdLdDwUFYCPtvMyySjhe7sN9cs0f5c+fOm0hmx9wkeKaylyi6sRHDo5EhMgjLLGQiIOs9z/Fc5fH0kdHtdWjxHsaJbIpSs/n8sLnaZm+sGHuuT71hPEPOA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=5a/r+tnbNSvJoOoDJkbKBvccNkn97iyzAxyHg5p5M2c=;
+ b=JTUUY2Uc1B544I4tzinKRBCL/h/KjtbrLmi+M6LJAKQz4v7LK3L0j7o21HWlIBxyLdLTIm3Zv59SxnpyjXymp5rX8QrA/wvk2oRhyXN0PePr4RDBXJ+OHy+kWSo6v+vr9o2y+2vxQStD69jBIOHEaqWXQpZ3gOdozwx7CzYbQd1oSQQwMFmPpm17IGyD0Pa4cl9AlzofSE8Zdeh7idm8qghZS1isTTIJcMyKGYtJaj7W0z2/em1w3SHlD9AU9U2s7gTq1jiU2AwyCENBX+kxnYea5ZjeadRbDaFmZP71uxe2jGb1PWCDpy/0b1EwSF5WV1dLHIM5vymUPwSD7IdycA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=5a/r+tnbNSvJoOoDJkbKBvccNkn97iyzAxyHg5p5M2c=;
+ b=Y4VUdUGE4GACOVugVy+OZkwZGmEG3ljKU8jVS/89doEUE20FjOCQEXWN3OnqovB2UFvCTSnfZ0BucRM5nqP66Wk4L99M43uJr/KmBS9ppRjS/mpR/rGblTTf57FZ522Tds8+JxIDYGTuO1BCjGTYy1xAWIQ/S1QBVS5Kd9Oiep6NKp95cIX5oRXmyoOyekzScygMchXcGW4HlkgtmrGpAWHY6yAFb4jhhEEBxyk4H4rxzidBWcavemjbfu3YSMXhj73MuUeTz/n73HruY/ezTZe+zjlQklUeVIHZED6Mi5OtICQ2Ma7lLrzaOI1KzgwC//+6ulCMMRPJkVoGSY6MLA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+ by SN7PR12MB8026.namprd12.prod.outlook.com (2603:10b6:806:34b::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.7; Wed, 30 Dec
+ 2026 17:41:40 +0000
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
+ 17:41:40 +0000
+Date: Wed, 30 Dec 2026 19:41:30 +0200
+From: Ido Schimmel <idosch@nvidia.com>
+To: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
+Cc: Petr Machata <petrm@nvidia.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Jiri Pirko <jiri@resnulli.us>, Moshe Shemesh <moshe@nvidia.com>,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] mlxsw: avoid devl_lock deadlock with port mapping
+ and health works
+Message-ID: <20261230174130.GA1617628@shredder>
+References: <20261229213339.9986-1-wang-p23@mails.tsinghua.edu.cn>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229213339.9986-1-wang-p23@mails.tsinghua.edu.cn>
+X-ClientProxiedBy: TL2P290CA0007.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:2::9)
+ To LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,370 +99,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] MIPS: Speed up the IRQ-masked bitops fallback
-To: Yury Norov <ynorov@nvidia.com>
-Cc: linux-mips@vger.kernel.org, kaloz@openwrt.org,
- Yury Norov <yury.norov@gmail.com>,
- Rasmus Villemoes <linux@rasmusvillemoes.dk>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- open list <linux-kernel@vger.kernel.org>
-References: <20261217191531.1298617-1-f.fainelli@gmail.com>
- <azPwLddZW9KYJLPc@yury>
-Content-Language: en-US
-From: Florian Fainelli <f.fainelli@gmail.com>
-In-Reply-To: <azPwLddZW9KYJLPc@yury>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|SN7PR12MB8026:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3373ae25-1b4b-4c4b-25f5-08df669c2943
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|261223233116899003|18002099003|22082099003|10067099003|261022105027099003|261022075727099003|261021121427099003|261021123027099003|261026121527099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|261009220027099003|261009221227099003|261009223327099003|261009221727099003|6133799003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info:
+	nNEid7E8IeW7p6P+dX8Xpbh8JrajBw3/We8jT6JhZIOPfOAdVMxVHWPSMrFmm9bqXdC6OjjcBR4rGiHfvvIdYw1/L6LattvA64y5oYbZP6z35BAZvre+TiNEGjvTMnkiaRrabxdjYu4R3bMXa6lCjlTDwvmcRIIaN7gTrl6mRfTzQxtQH2M5+x+QvTLoqUx2Cs6Xxz/ZTwY9Bpyd9Aa5bU9f+Zgg8W0sydNdoFKr9ePhGwbH8MEMZE4cFt/5mPJIr5NBbm/bJOQUUafW+UWg4JSc01nJcou502qs697x6kqT52/FXPEg2cshUZ9HqCoNCwIiBa7uAZfZcK/qTorrL/f07Uz2v9A1wJyKgqgP8BxFO0ngyEPS9v9tnWTaxVnZfyM8aIrB+Hug51xXAMaecRDPWaBI6m+eHUWXGnqXS8D8PtaGLiqFh1ugq3ybd0DLZobRl667i91kpbkA8O3MRVD2cOswoy4XA5+vRJYrzVI0tb/H6grjdDFfYjgFjt701sULz8zIl+03uXZjN76ddRkGfNjGOhZl2fXHtnJcjFtKsp1g48vNBJdMYKzxYKs79OViJ5fXSuJRr8GPO+cPmZfNB5QxAlgC3H3g4TcYnemRXKXjr+sP/wIiET58E+pEfvfPmZ61sG/quJUf9w2vOhtACNWQaCSSiLndCHBBh/E=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(261223233116899003)(18002099003)(22082099003)(10067099003)(261022105027099003)(261022075727099003)(261021121427099003)(261021123027099003)(261026121527099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(261009220027099003)(261009221227099003)(261009223327099003)(261009221727099003)(6133799003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?I7k9dNsHaYYpyX7IjHqHlJt4eDE0ae/WGV9so7/wIMRtUwnZhAxsYOzS69eJ?=
+ =?us-ascii?Q?aqVxEPKNqFeG0Tl+CvbMGKLyH0tAIWxvfvyvmUiWygftJxMKnCAHhrkb3Fmm?=
+ =?us-ascii?Q?l8AK4ANQsWYEFUIdLLfw3HDI0bV4iutCWAg2pMUDP1ppc7qQYOzClm/W6G3I?=
+ =?us-ascii?Q?UjRlp0l73rccw++Aui3UJLJ0Deid3eZNqCx8WmYJC+PBKVfWj5MRRWHNq+LS?=
+ =?us-ascii?Q?nUC5NMZn+cL6tKw6nCV+i3lJzP40h0Sze3lExjOHzXEMlNEK+XbqdgnWBuwS?=
+ =?us-ascii?Q?MaREP4s/XfX/Sjd1NidZCvYAfA7ZdCF3Q+EjjPQsIg23H7GhpfSAsNIh3HF7?=
+ =?us-ascii?Q?BJUz3Dw9EnurL0f9GXXJOVO5eNg+3xvU5nMjztHYRLvuTzsKrslv58qvtrL0?=
+ =?us-ascii?Q?ty8W72lQaW2cf3K7JeBgLipjrZoBj3ffhayzw3EzufKV642rEYz+m5Pi668s?=
+ =?us-ascii?Q?tT/MEWATKHuqnU9kbDcA/RIgnIU9W7rA4pJD1f3MrEdlrBB1a4GjvJkjPW2h?=
+ =?us-ascii?Q?1DlErw4Ts+1O9Xx8PdNSeIzCQO4fCtyOqnGbrC8ozq5tes1zZzJFeH7VWoYY?=
+ =?us-ascii?Q?G0ApxfXe5doU6YDQnKMOqOGTwMheR2Zvq6gN/b8lOKE2GsuWqBikYXhYVOS0?=
+ =?us-ascii?Q?djMLcIoZyI/iPaUnQrS+E1ZDHyweKw/nu9ezhSDuLtWgGtIuUY4QdCMtFOZk?=
+ =?us-ascii?Q?Z0XUP9/XGoJYGKOI4vQ3DFmtCBGtO8xf0mSJwB0/IvLMGc89xeCKeQrbFpwu?=
+ =?us-ascii?Q?KwyPwYxPpeXnvenKBpmLKZ53EtQ0mqZpIiQ/997R2xvEczqWgrpt7JG53+X9?=
+ =?us-ascii?Q?wcQvA5ESvNK7d6bCxlzE2TP3+i4U9kOR07H9L14Pah5+CwnY7YnoBS4l3uac?=
+ =?us-ascii?Q?ABpeNNY/4BWJhpaerWtuPkN8I8hbP9OniI9PB9we7g+Go5CDZ0F90sRt5JJU?=
+ =?us-ascii?Q?ric36zNeWTwe3hvpxE3yj1XomWwrUSGRmpFJWpS3PeN4NceP2LcztjSGZzH8?=
+ =?us-ascii?Q?+5VJSEmctvisrNlee2JtSGXZJv6U9GXSsk4LzqoawuPMvDyCTg6gNjeX+jsf?=
+ =?us-ascii?Q?JMtFbUsWXP+YqftT4kL4jH0UyEIRbujL2O8IzOHJH9w/TZTS6vV5QWZDPRCd?=
+ =?us-ascii?Q?iVu10k7h0zC6BEw0CbZQZxu8QdfbD+C+Xvai4llAhTNTeyWWsLPMnNhy+Ccp?=
+ =?us-ascii?Q?FtZZFcncLfMlUH7DfpNq0EKwufiGgK3lGEpCcZmjt4LCUKjh9VMLwAbw8jmh?=
+ =?us-ascii?Q?yd5Qe7m8EPz/FsUw5oeDWTW9AEZZBUGVQ9ECT/Anu7cW1LG4MFg+jhBqEdPw?=
+ =?us-ascii?Q?RdiFL0M4dMqf46CT5/DF0A5xxNGx3NtlCZdUusYETBylE8ci3tnvcuyPsbdn?=
+ =?us-ascii?Q?d+PstD2fFfavzrCmH4xabQFl4qDxNyUE2/Bd72Q4lWlVBQBhIscS2wYCkLtb?=
+ =?us-ascii?Q?JdsOpCoUX70lB5WKj6p0n5M3/wCJ9Z35OZKg86k+O0N7LI55iTia6Yt+OANw?=
+ =?us-ascii?Q?aDYFy6Uky3zrTBtvNKedqDxyXRa6Nuf8VNqtGJGXdqTDRfDzOoU1lsB45Wdt?=
+ =?us-ascii?Q?pI5+WSMGpGTGrXhCuacon7k1u3v3JheZEVUt+aL8WaEqWba/aZn+d/wj7mtH?=
+ =?us-ascii?Q?fmYomEqxdl8ILPo6XDen/abFX0gKySA4cLQqsXsL7IXPBFdRRWOhT01zYkoO?=
+ =?us-ascii?Q?tvWzMNOPxXIFN7ByKLJtDPsbQFbD5N939FcQYHMAgNmySUU/?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3373ae25-1b4b-4c4b-25f5-08df669c2943
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 17:41:40.5314
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 6PZFj1h3z/6ZCI4LNrRAoPEZ/5yGEs/1ADuAupmcuuS3H7u467EX4s5nXbtxpo/dmhvwu4/1SqkhkwyvBaGufA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB8026
 
+On Wed, Dec 30, 2026 at 05:33:39AM +0800, Pei Wang wrote:
 
+[...]
 
-On 12/29/2026 9:38 AM, Yury Norov wrote:
-> On Thu, Dec 17, 2026 at 11:15:24AM -0800, Florian Fainelli wrote:
->> Without LL/SC, the MIPS test-and-modify bitops read the same volatile
->> word twice. Use generic non-atomic bitops under the existing IRQ
->> protection to test and update the word with a single load.
->>
->> Only the read-modify-write needs IRQ protection. Compute the target
->> word address (addr) and bit offset (nr) before raw_local_irq_save()
->> so the compiler can keep this work outside the critical section
->> whenever possible and shorten the time spent with IRQs disabled.
->>
->> Move the fallbacks into mips-atomic.c so the compiler can inline the
->> IRQ save and restore helpers. On the 64-bit Cobalt Qube 2 build,
->> GCC 15.3 eliminates two calls per operation.
->>
->> A kernel initcall timed the old and new fallbacks directly with
->> ktime_get_ns() in the same boot, rotating the order each round.
->> After a warm-up, it ran 12 rounds of 50,000 iterations per sequence
->> on a private two-word bitmap. Times are medians in ns per sequence.
->> The first sequence runs test-and-set-lock, test-and-change and
->> test-and-clear.
->>
->>                      Test and modify         Set, change, clear
->> Kernel              Old     New  Change       Old     New  Change
->> Qube 2 64-bit    795.41  498.66 -37.31%    674.82  473.91 -29.77%
->> Qube 2 32-bit    766.13  494.55 -35.45%    656.90  446.20 -32.08%
->> SiByte 64-bit    172.89  146.58 -15.22%    154.06  136.58 -11.35%
->> SiByte 32-bit    172.84  150.34 -13.02%    154.06  136.57 -11.35%
->> MTX-1            508.42  449.22 -11.64%    453.49  414.43  -8.61%
->> CI20             143.31  140.84  -1.72%    130.61  130.75  +0.11%
->>
->> QEMU MIPS32r2   1208.91 1159.32  -4.10%   1044.84 1044.82   0.00%
->> QEMU MIPS64r2   1234.29 1186.25  -3.89%   1120.65 1088.65  -2.86%
->> QEMU Nevada     2528.48 1648.08 -34.82%   2169.38 1500.05 -30.85%
->>
->> Only the 64-bit Qube 2 kernel normally uses this fallback among the
->> boards tested. The others use LL/SC, which is unchanged. The CI20
->> set/change/clear difference is within run-to-run variation.
->> QEMU timings use virtual time (-icount). The Nevada kernel ran on
->> an emulated 24Kf.
+> Fix both lock inversion paths within mlxsw:
 > 
-> Can you submit that test as well? We've got lib/test_bitops.c, but it
-> only benchmarks fns(). Would be nice to add your tests in there.
+> 1. Convert mlxsw_sp_port_mapping_events to a delayed_work running on
+>    mlxsw_owq via mlxsw_core_schedule_owq_dw(), preserving non-reentrant
+>    FIFO ordering within the port-mapping queue (including port_mapping[]
+>    updates outside devl_lock). Use devl_trylock(devlink) and reschedule
+>    unprocessed events after a 10 ms backoff when devl_lock(devlink) is
+>    contended while !stopping, avoiding mlxsw_owq starvation and
+>    flush_workqueue() livelocks, and mark stopping before
+>    cancel_delayed_work_sync() on teardown.
 
-Yes, will do!
+The port mapping code is only used with line cards. We're going to
+remove line card support in net-next and this code will go with it.
 
-> 
->> Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
->> ---
->>   arch/mips/include/asm/bitops.h |   5 +-
->>   arch/mips/lib/Makefile         |   2 +-
->>   arch/mips/lib/bitops.c         | 162 ---------------------------------
->>   arch/mips/lib/mips-atomic.c    | 144 ++++++++++++++++++++++++++++-
->>   4 files changed, 144 insertions(+), 169 deletions(-)
->>   delete mode 100644 arch/mips/lib/bitops.c
->>
->> diff --git a/arch/mips/include/asm/bitops.h b/arch/mips/include/asm/bitops.h
->> index 42f88452c920..c3e54e93fd3d 100644
->> --- a/arch/mips/include/asm/bitops.h
->> +++ b/arch/mips/include/asm/bitops.h
->> @@ -60,10 +60,7 @@
->>   	__orig;							\
->>   })
->>   
->> -/*
->> - * These are the "slower" versions of the functions and are in bitops.c.
->> - * These functions call raw_local_irq_{save,restore}().
->> - */
->> +/* IRQ-masked fallbacks for CPUs without usable LL/SC. */
->>   void __mips_set_bit(unsigned long nr, volatile unsigned long *addr);
->>   void __mips_clear_bit(unsigned long nr, volatile unsigned long *addr);
->>   void __mips_change_bit(unsigned long nr, volatile unsigned long *addr);
->> diff --git a/arch/mips/lib/Makefile b/arch/mips/lib/Makefile
->> index 5d5b993cbc2b..03f21ebb3b8b 100644
->> --- a/arch/mips/lib/Makefile
->> +++ b/arch/mips/lib/Makefile
->> @@ -3,7 +3,7 @@
->>   # Makefile for MIPS-specific library files..
->>   #
->>   
->> -lib-y	+= bitops.o csum_partial.o delay.o memcpy.o memset.o \
->> +lib-y	+= csum_partial.o delay.o memcpy.o memset.o \
->>   	   mips-atomic.o strncpy_user.o \
->>   	   strnlen_user.o uncached.o
->>   
->> diff --git a/arch/mips/lib/bitops.c b/arch/mips/lib/bitops.c
->> deleted file mode 100644
->> index 00aee98e9d54..000000000000
->> --- a/arch/mips/lib/bitops.c
->> +++ /dev/null
->> @@ -1,162 +0,0 @@
->> -/*
->> - * This file is subject to the terms and conditions of the GNU General Public
->> - * License.  See the file "COPYING" in the main directory of this archive
->> - * for more details.
->> - *
->> - * Copyright (c) 1994-1997, 99, 2000, 06, 07 Ralf Baechle (ralf@linux-mips.org)
->> - * Copyright (c) 1999, 2000  Silicon Graphics, Inc.
->> - */
->> -#include <linux/bitops.h>
->> -#include <linux/bits.h>
->> -#include <linux/irqflags.h>
->> -#include <linux/export.h>
->> -
->> -
->> -/**
->> - * __mips_set_bit - Atomically set a bit in memory.  This is called by
->> - * set_bit() if it cannot find a faster solution.
->> - * @nr: the bit to set
->> - * @addr: the address to start counting from
->> - */
->> -void __mips_set_bit(unsigned long nr, volatile unsigned long *addr)
->> -{
->> -	volatile unsigned long *a = &addr[BIT_WORD(nr)];
->> -	unsigned int bit = nr % BITS_PER_LONG;
->> -	unsigned long mask;
->> -	unsigned long flags;
->> -
->> -	mask = 1UL << bit;
->> -	raw_local_irq_save(flags);
->> -	*a |= mask;
->> -	raw_local_irq_restore(flags);
->> -}
->> -EXPORT_SYMBOL(__mips_set_bit);
->> -
->> -
->> -/**
->> - * __mips_clear_bit - Clears a bit in memory.  This is called by clear_bit() if
->> - * it cannot find a faster solution.
->> - * @nr: Bit to clear
->> - * @addr: Address to start counting from
->> - */
->> -void __mips_clear_bit(unsigned long nr, volatile unsigned long *addr)
->> -{
->> -	volatile unsigned long *a = &addr[BIT_WORD(nr)];
->> -	unsigned int bit = nr % BITS_PER_LONG;
->> -	unsigned long mask;
->> -	unsigned long flags;
->> -
->> -	mask = 1UL << bit;
->> -	raw_local_irq_save(flags);
->> -	*a &= ~mask;
->> -	raw_local_irq_restore(flags);
->> -}
->> -EXPORT_SYMBOL(__mips_clear_bit);
->> -
->> -
->> -/**
->> - * __mips_change_bit - Toggle a bit in memory.	This is called by change_bit()
->> - * if it cannot find a faster solution.
->> - * @nr: Bit to change
->> - * @addr: Address to start counting from
->> - */
->> -void __mips_change_bit(unsigned long nr, volatile unsigned long *addr)
->> -{
->> -	volatile unsigned long *a = &addr[BIT_WORD(nr)];
->> -	unsigned int bit = nr % BITS_PER_LONG;
->> -	unsigned long mask;
->> -	unsigned long flags;
->> -
->> -	mask = 1UL << bit;
->> -	raw_local_irq_save(flags);
->> -	*a ^= mask;
->> -	raw_local_irq_restore(flags);
->> -}
->> -EXPORT_SYMBOL(__mips_change_bit);
->> -
->> -
->> -/**
->> - * __mips_test_and_set_bit_lock - Set a bit and return its old value.  This is
->> - * called by test_and_set_bit_lock() if it cannot find a faster solution.
->> - * @nr: Bit to set
->> - * @addr: Address to count from
->> - */
->> -int __mips_test_and_set_bit_lock(unsigned long nr,
->> -				 volatile unsigned long *addr)
->> -{
->> -	volatile unsigned long *a = &addr[BIT_WORD(nr)];
->> -	unsigned int bit = nr % BITS_PER_LONG;
->> -	unsigned long mask;
->> -	unsigned long flags;
->> -	int res;
->> -
->> -	mask = 1UL << bit;
->> -	raw_local_irq_save(flags);
->> -	res = (mask & *a) != 0;
->> -	*a |= mask;
->> -	raw_local_irq_restore(flags);
->> -	return res;
->> -}
->> -EXPORT_SYMBOL(__mips_test_and_set_bit_lock);
->> -
->> -
->> -/**
->> - * __mips_test_and_clear_bit - Clear a bit and return its old value.  This is
->> - * called by test_and_clear_bit() if it cannot find a faster solution.
->> - * @nr: Bit to clear
->> - * @addr: Address to count from
->> - */
->> -int __mips_test_and_clear_bit(unsigned long nr, volatile unsigned long *addr)
->> -{
->> -	volatile unsigned long *a = &addr[BIT_WORD(nr)];
->> -	unsigned int bit = nr % BITS_PER_LONG;
->> -	unsigned long mask;
->> -	unsigned long flags;
->> -	int res;
->> -
->> -	mask = 1UL << bit;
->> -	raw_local_irq_save(flags);
->> -	res = (mask & *a) != 0;
->> -	*a &= ~mask;
->> -	raw_local_irq_restore(flags);
->> -	return res;
->> -}
->> -EXPORT_SYMBOL(__mips_test_and_clear_bit);
->> -
->> -
->> -/**
->> - * __mips_test_and_change_bit - Change a bit and return its old value.	This is
->> - * called by test_and_change_bit() if it cannot find a faster solution.
->> - * @nr: Bit to change
->> - * @addr: Address to count from
->> - */
->> -int __mips_test_and_change_bit(unsigned long nr, volatile unsigned long *addr)
->> -{
->> -	volatile unsigned long *a = &addr[BIT_WORD(nr)];
->> -	unsigned int bit = nr % BITS_PER_LONG;
->> -	unsigned long mask;
->> -	unsigned long flags;
->> -	int res;
->> -
->> -	mask = 1UL << bit;
->> -	raw_local_irq_save(flags);
->> -	res = (mask & *a) != 0;
->> -	*a ^= mask;
->> -	raw_local_irq_restore(flags);
->> -	return res;
->> -}
->> -EXPORT_SYMBOL(__mips_test_and_change_bit);
->> -
->> -bool __mips_xor_is_negative_byte(unsigned long mask,
->> -		volatile unsigned long *addr)
->> -{
->> -	unsigned long flags;
->> -	unsigned long data;
->> -
->> -	raw_local_irq_save(flags);
->> -	data = *addr;
->> -	*addr = data ^ mask;
->> -	raw_local_irq_restore(flags);
->> -
->> -	return (data & BIT(7)) != 0;
->> -}
->> diff --git a/arch/mips/lib/mips-atomic.c b/arch/mips/lib/mips-atomic.c
->> index a9b72eacfc0b..d68e8afe04ab 100644
->> --- a/arch/mips/lib/mips-atomic.c
->> +++ b/arch/mips/lib/mips-atomic.c
->> @@ -3,14 +3,16 @@
->>    * License.  See the file "COPYING" in the main directory of this archive
->>    * for more details.
->>    *
->> - * Copyright (C) 1994, 95, 96, 97, 98, 99, 2003 by Ralf Baechle
->> + * Copyright (C) 1994-2000, 2003, 2006, 2007 Ralf Baechle (ralf@linux-mips.org)
->>    * Copyright (C) 1996 by Paul M. Antoine
->> - * Copyright (C) 1999 Silicon Graphics
->> + * Copyright (C) 1999, 2000 Silicon Graphics, Inc.
->>    * Copyright (C) 2000 MIPS Technologies, Inc.
-> 
-> Not sure about this copyright section. But at least, please add Ralf
-> in CC for it.
+> 2. Move firmware fatal health reporting onto a single per-device
+>    work_struct on mlxsw_wq draining a FIFO event list, so
+>    mlxsw_core_flush_owq() under devl_lock(devlink) never waits on
+>    devlink_health_report() while FIFO order is preserved among health
+>    events. Start dispatching health.work once initial registration
+>    succeeds before devl_unlock(devlink), purge undispatched events when
+>    the MFDE trap is unregistered on init rollback, reload_down, or final
+>    removal, preserve the fw_fatal reporter (including its cumulative
+>    state and any cached dump, matching devlink reload conventions)
+>    across devlink reload while rejecting .test() with -EBUSY when
+>    stopped, and drain health.work via mlxsw_core_health_stop() before
+>    acquiring devl_lock(devlink) on final device unregister.
 
-This is basically merging the copyright from the now removed 
-arch/mips/lib/bitops.c to arch/mips/lib/mips-atomic.c, I will CC Ralf in 
-the next iteration though we have not heard from him in a long time.
+This one seems real, but given that it was not observed in practice and
+given the planned line card removal in net-next, I prefer to take care
+of it in net-next with a simpler change. No need for a v2. Will mention
+you in the Reported-by tag.
 
-> 
->>    */
->>   #include <asm/irqflags.h>
->>   #include <asm/hazards.h>
->> +#include <linux/bitops.h>
->>   #include <linux/compiler.h>
->> +#include <linux/irqflags.h>
->>   #include <linux/preempt.h>
->>   #include <linux/export.h>
->>   #include <linux/stringify.h>
->> @@ -111,3 +113,141 @@ notrace void arch_local_irq_restore(unsigned long flags)
->>   EXPORT_SYMBOL(arch_local_irq_restore);
->>   
->>   #endif /* !CONFIG_CPU_HAS_DIEI */
->> +
->> +/*
->> + * Keep the non-LL/SC bit operations here so the compiler can inline the
->> + * IRQ helpers above. Split the bit number before masking interrupts to
->> + * keep the word address calculation out of the critical section.
->> + */
->> +
->> +/**
->> + * __mips_set_bit - Atomically set a bit in memory.  This is called by
->> + * set_bit() if it cannot find a faster solution.
->> + * @nr: the bit to set
->> + * @addr: the address to start counting from
->> + */
->> +void __mips_set_bit(unsigned long nr, volatile unsigned long *addr)
->> +{
->> +	unsigned long flags;
->> +
->> +	addr += BIT_WORD(nr);
->> +	nr %= BITS_PER_LONG;
-> 
-> set_bit() already does this math, so you don't have to. With that, this
-> function may be as simple as:
-> 
->   DEFINE_LOCK_GUARD_0(raw_irqsave,
->   		    raw_local_irq_save(_T->flags),
->   		    raw_local_irq_restore(_T->flags),
->   		    unsigned long flags)
->   
->   void __mips_set_bit(unsigned long nr, volatile unsigned long *addr)
->   {
->   	guard(raw_irqsave)();
->   	__set_bit(nr, addr);
->   }
-> 
-> And with that, maybe it's worth to inline those 2 lines straight into
-> set_bit(), and get rid of the outline calls entirely? That would need
-> to have inline versions of arch_local_irq_save(), though, to keep your
-> optimization alive. But it might worth it for ops like set_bit()...
+pw-bot: reject
 
-I tried the two-line version. set_bit() computes m and bit for the LL/SC 
-path, but the fallback call is __mips_set_bit(nr, addr). GCC drops the 
-unused calculations on that path. With just the guard and __set_bit(nr, 
-addr), GCC 15.3 puts the three address instructions (dsrl, dsll and 
-daddu) after disabling interrupts on a 64-bit Qube 2.
-
-Keeping the split before the guard moves all three ahead of the IRQ 
-save. The same applies to the other five operations.
-
-I also tried inlining the IRQ sequences at the bitop call sites on that 
-build. Inlining set_bit() alone grew .text by 53,952 bytes, and inlining 
-all six grew it by 120,720 bytes. Keeping the helpers out of line and 
-letting GCC inline the IRQ save and restore inside them costs 96 bytes. 
-That also keeps the preemption handling out of asm/bitops.h.
-
-So v2 uses your raw_irqsave guard and keeps the split and out-of-line 
-helpers. The seven helpers match v1 instruction for instruction on the 
-nine original configurations.
--- 
-Florian
-
+Thanks
