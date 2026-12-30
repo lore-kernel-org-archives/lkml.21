@@ -1,60 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.85.231
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798645857;
-	b=QueXr6ME9D6pg7TDdS/Q+E+CvXQXe7UrdXtVlYl++jkrW5hfgIQ34YFLDYRCYVPyyEFQ
-	 h23z+4vhQ6lTxGC+GYPA8gkYWCr4M3QP68Y/X7fFs9yywq/Wq2LhAaEyB/yamzEB0pHCe
-	 SSpG2nO4UJC+MsujO1LzRmXJQoo28deEcQGzEEfUizTwaTHwcDY26dXQVVmntNQvdo7yP
-	 kwvlCa16glmD/WBF3XF0MF+TJSj+mztgHcEEM3SPoDs5XnQdKfod633TXlC3r1f1U+mwR
-	 2+7GCtphRi5tC7YZyUBEnX7nVKHKR4hlcOXJBpCXbnggukiHMJzP0ShX24bV9KTTtQQ==
+	t=1798645917;
+	b=PSrrHYe5VBEu52DslfM4D5GjHro9wM3w9I8YzJ4RT1VxwguZshIJCG6q1FMZMx7POJwQ
+	 Fstl31gleRho6S4r2HgwVVGpgl6EaR9b7QEbdF1VrAE/Ho8g1/txK3NYas63uLlb/FYJ+
+	 2DQnxQrPjQegur49Lzlyxi6C/v7pzcMOSMnfczdPo/DP866tHIH1tI85UVKwrpGdU7qtR
+	 s35Ndu1daul98AdRDegxvYQ8c/ciGKkWGSozHFIdr4FVSSk0sEHVOEUw5eu8rhQx0w8Zf
+	 aPaCSgMtI0Lp6spAhPtXB4d5PIZC2EJQ61vtwJudhkAdi9Kn4hT7Wdt5PXoRTrGVHuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798645857;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:From:To:Cc:Subject:In-Reply-To:
-	 References:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 Message-ID:X-Authority-Info-Out:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-JNJ;
-	bh=eyYO948VwpEgBv7C+AKmf/U+pQ/YIAaA/CTeR4+weV4=;
-	b=x+lfCnFbScjECxHIdiY+yLoiNVH4Q8MTIxTHXWTOW0EUJyF+nPGuKXICwY7qWljAWEc4
-	 3vSJ+IzuAzLrYRjNRzEj5Ytcz6LM7SfbqDBgvOSubBGe7yZ8s2yl1mJ+gAEsRJMu05wcK
-	 UHmAq6p4VYmXXLh58boO6zI94FKZYZ1w8byaX3GHGX8K3icpnBAGv23qA+5pN9F/GNXCx
-	 ewy53wVURK33fMZ09dQ7eUP5EQhSTD5YKC3vHv/srNPQPHKjbl09I/coV03u01asBbxhh
-	 5UHZO+L8x1YhQyTDbHeKpbzDS9zBK+3hJfx3/vgfWeOvKeStENv5FJXpesT7mRiF0zg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798645917;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=gJBa0BDmAwGkHoVU7MxDxqiKRa6bguM0KG6hXvCGbxc=;
+	b=ijgLE3PLlawWn6oM7OCJ4YwdQHLegE08l24XTTbiiIeORKE9mtSdEd2gDsTvcGVDLuK+
+	 SOLJB9qIE+zv7zOu6UORJPqEAcRYlOy/4ZlHBHxpIG7Zcl0RCZpg2+nmAPMmOCwQiZtic
+	 3veQD9WL4WEBm/x/o9dpij6JBi9T9TNNSQ5l+bq/Irl2g8FpydyCPylQ+q14vpjAhZG6n
+	 jU6VU3lC8SVJk8bvKEKNxUgEyczJKmSaZAmNkpPvV5QUNlC3lDa/BP5gLDOl5i7XlGxLq
+	 5QfKbsRXfh+ercfmZrkUxCoKVixTrzuuVn6hqusQIXKL5eqYNwVeMkIEH04Q36JTlVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ciderboi.xyz;
-	spf=pass smtp.mailfrom=ciderboi.xyz;
-	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b="UABSuB/h";
-	arc=none smtp.remote-ip=57.103.85.231
-Received: from outbound.qs.icloud.com (qs-2006j-snip4-11.eps.apple.com [57.103.85.231])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U5dKYnzO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28A37606A685
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 15:50:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28A37606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ciderboi.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ciderboi.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 669BC606A31F;
+	Wed, 30 Dec 2026 15:51:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=UABSuB/h
-Received: from outbound.qs.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-2d-100-percent-5 (Postfix) with ESMTPS id 420CD3000180;
-	Wed, 30 Dec 2026 15:50:55 +0000 (UTC)
-X-ICL-RepId: 01a2c7a5-b3cd-7dfc-a219-d2045c1f039d
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798645856; x=1830181856; bh=eyYO948VwpEgBv7C+AKmf/U+pQ/YIAaA/CTeR4+weV4=; h=From:To:Subject:Content-Type:MIME-Version:Message-ID:x-icloud-hme; b=UABSuB/hhvRvqRKCFChp03zAdAlsEICcMHoVV/CekC/5+AzufqeEkVHqJThk1B4ppFUqc3ZAU2lJIEWfcw5SAW8Vc0GgDzMMN+bvOHyUaB1CMP+8mMvjpJjexQq2v04dMc8OQ6ZT5d49qyqcV2AvmzT2Vi1ceYWa2CYZQPez81FUHf5ZDgCeZZVHp0ba1PDPtmz8AYFTQZQuM358iu8jwtuc05N0E7F57T4HEPrzTZLcxzd0N/bQA5BLfV4qIwe6CG2Vo1kpz9tG/rQlNtbiwCgQhTuuuarhnl3Tjk2jFtBAGRVJb+zQzbp/vgpJmoEK+zODBIT/z+ibs9n8Qcvk7g==
-mail-alias-created-date: 1729973774170
-Received: from [192.168.29.197] (unknown [17.57.155.37])
-	by p00-icloudmta-asmtp-us-east-2d-100-percent-5 (Postfix) with ESMTPSA id 4062230000A2;
-	Wed, 30 Dec 2026 15:50:52 +0000 (UTC)
-From: Nitya Naman <me@ciderboi.xyz>
-To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] HID: i2c-hid: add ELAN2514 quirk and salvage
- misaligned input reports
-In-Reply-To: <20261230154726.15998-1-me@ciderboi.xyz>
-References: <20261228113017.14200-1-me@ciderboi.xyz>
- <20261230154726.15998-1-me@ciderboi.xyz>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U5dKYnzO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7450F1F000D9;
+	Wed, 30 Dec 2026 15:51:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798645917;
+	bh=gJBa0BDmAwGkHoVU7MxDxqiKRa6bguM0KG6hXvCGbxc=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=U5dKYnzOuFZj5VpWUGtUV82GlHXGq1eQdorTW+AfgiRWJIQTitGDBtrr6DKvOLEmz
+	 6dsIzMSEQSJNjs9Aga8Fm9Z8zi312Yi2xV2GVLknFmTNk8rf3Ucf32W5AZJ3j3fvFm
+	 /LE7JG/2czDMNl7l8nutRmB7idOxnd1XeNNqYUI9KnJjAtJ2YxBLrOgFB8VVRClza+
+	 iE3VPnLFln4GrhmR0LUvWo4RLaQS+hhdU81mXymeO1/8t+kX70USwUSuqOKVBrYjp0
+	 /IboYwdeG34BNcKjJttQPkHTabJHqkEmTG+qL/2X0BqaN80GyC0LBeDnc0cwizYi5X
+	 MMTbExS8uHLUQ==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,46 +49,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <4jttk0rxgn-1@st43p00im-qukt15041102.me.com>
-X-Authority-Info-Out: v=2.4 cv=RPMmjIi+ c=1 sm=1 tr=0 ts=6b35285f
- cx=c_apl:c_pps:t_out a=bsP7O+dXZ5uKcj+dsLqiMw==:117
- a=bsP7O+dXZ5uKcj+dsLqiMw==:17 a=HpEJnUlJZJkA:10 a=DBwwDor5xuMA:10
- a=IkcTkHD0fZMA:10 a=MKtGQD3n3ToA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=FseGFa0Ubrda8wqeEFuV:22 a=XGALQVQ-rAbCEoqNnscQ:22
- a=AHMXkUKxSUGHqkMT7cIA:9 a=QEXdDO2ut3YA:10 a=QYH75iMubAgA:10
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA2MSBTYWx0ZWRfX/EPC/guwu0dk
- IPuIIUXHInZ5u/Z6B+cHQ/QgYs6eIOo+t4J67QR9vGhuZlT0J7Meh8sNyw17Sd/Sg8aHFsZkALl
- 1jc0usxhjozZtazP/INcYvdorZ01fOg=
-X-Proofpoint-ORIG-GUID: 81qNpYfK1bQobziCxvSANvekcMOZTS3N
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA2MSBTYWx0ZWRfX2jOBVMxMPpoI
- je002epUbbUPA6H7d5tUn5Au3nZe0i9CEDX53wrVWcA/UzfN4ZBsXwC2Mt+ukH7i42WgE5w9h17
- 3c4qckEkR28NvktTp7jlDZkhc8o2WhjeGBHFI/YfSaVU1SEuznsWrWLp+ws7W7LdslchuJtw0lX
- bfL35a9brJcZn1pXPn7O/AW3FPFOkD2advqf85ZYN9pQMesgoyuDASWfLtT3HLia8j6gY3FRbOO
- 00SIsAB43mi17E/QJem8ENjxW5Lu8F/8NK8KaAM/MJUQ4oJsBVHFLCbdbWvxelShk+s7hsH+DbC
- JYRnYKl0V0ZKbClhFyJ+jlecBRsMFi90ij+yepq9DWxVKqG+N332sFirG+bC8k=
-X-Proofpoint-GUID: 81qNpYfK1bQobziCxvSANvekcMOZTS3N
-X-JNJ: AAAAAAABqlFrJIv36z8GYSTcQbKCUwA8/qFpcpAMOUFH8tDZW6PrCvXu4PHuRLP8v/jniO
- Nw4DKBi15VjmbIoaxWt9pnfKSCWOSoIXzbAkQ+10WH7iUhhrorILpUBB7Kg14ACWKjRE25
- /EesDNOVz4i4jbefCpoyysnMpVjtbXPnMO8dPAqQpNrvkLuueRj3hrWJY7FA6ODvCu9v+O
- Jqp6p7GeN6Mi/5ldikRdmCPikzT3khRrbwapQt+cmPbk2Im83U/5e3GXiN1q1G6L/u+flO
- O6EKaquAW5TLvwZem10WjRlbTFXZr2lknXnn12kSJyS3Plq4DsRfjouZpf1I7GFx6GlvYG
- UgKc+icgazBBtGZ70egKnF3rIVy4vYNeRoTVYG9JYiVcFms33pdUXe+DrTYHBPXgWHkmg8
- WaEARgJJHUEBUDyTDXgtmLmL2NOjr5iwiUSvT3CutWrS0RKnqFVrZxTEbkYrX2Z8HLZqhz
- xzAj7Qk0bpi6wVd41EbLWO3Y5YSBIN/Z5Hrf+h/+UuR79vy2xQgXgnlxZqggnojVsWfmz6
- sHU34/kD/O2kkjODNNoX2eWezGpX0kWSDZ2bPrlaoxMD3j5PmpAU/KJtKc5UdxF28YFepi
- 0lSxtPr8CY54vRM+/skCNG4L7r86VgUZaxIyZK5Q8LEjjmfCQv6IgPfZzRYNzrxMSJHSu4
- qVzScxUjmxLAeyG99d2l3dv2UqKF0lmu6skJ3l5kjHkr5R/cc+XVmEvIAu/cMu2+hmXs7q
- hZFiCvLIJsf4mZbIxYxCTqFF1PAfb7VgGLk1iU3z9o8wPh1+XYS5AZJcWiXA7GNPr8hLAY
- NPpndXM32SHL+GO1laHR2EUPVai5Wazg3tXci8MYbufpYrltKVMpTIlhP6P64woeEFyU9H
- r5S9PM9jcifo93vLntQ1BRWNcF3OxC709J7XgIMj/QjwfGpaApgTMcRAigmVr2d1V+U+B6
- 2wpnKz4uRzmCY9PdAAC3J0MPxU4QIFnM2jitpwYdBgW+kFlOB+bZnM8f0DJkSnDZAovcte
- V9k/Fn3QoenldfSJV/WvoPsWtLTeKl1ZF0asYtWsco+TOaAqoEeRez2WQgtAhbOFVNcGZf
- Kl0CDRMshki/nXSVmcuhYp2QwBJKCXz+wgMoZQ7cg3HGBQ6r87rp5vqoV4uPvfp+0dX4uD
- ExRtL5Hciwz0OhORxwjGQArjrO2lYs4Q==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v1 3/7] x86/boot: skip huge page arguments without a
+ value
+From: Pasha Tatashin <tatashin@kernel.org>
+To: Mike Rapoport <rppt@kernel.org>
+Cc: Pasha Tatashin <tatashin@kernel.org>, akpm@linux-foundation.org, 
+ arnd@arndb.de, bp@alien8.de, dave.hansen@linux.intel.com, david@kernel.org, 
+ mingo@redhat.com, pratyush@kernel.org, tglx@kernel.org, x86@kernel.org, 
+ baoquan.he@linux.dev, catalin.marinas@arm.com, graf@amazon.com, 
+ hpa@zytor.com, liam@infradead.org, linux-arch@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ liveupdate@lists.linux.dev, mhocko@suse.com, msalter@redhat.com, 
+ nivedita@alum.mit.edu, vbabka@kernel.org
+In-Reply-To: <179861776034.2345675.15821874751270080741.b4-review@b4>
+References: <20261224202839.438231-1-tatashin@kernel.org>
+ <20261224202839.438231-4-tatashin@kernel.org>
+ <179861776034.2345675.15821874751270080741.b4-review@b4>
+Date: Wed, 30 Dec 2026 10:51:54 -0500
+Message-Id: <179864591419.942462.11589336095605352372.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1062; i=tatashin@kernel.org;
+ h=from:subject:message-id; bh=4VOac0RX3jorRdbWQNZVN4Dp3hHzyzBFke39nMFDV9g=;
+ b=owEBbQKS/ZANAwAKAbt3KEzbc3reAcsmYgBrNSiawO3ADrW7/hJLs70NaX4eEGP9xAfk6uUeH
+ 10Jr8gfcfiJAjMEAAEKAB0WIQRBMaqT7LRvGvB/NmK7dyhM23N63gUCazUomgAKCRC7dyhM23N6
+ 3vZ6EACDVWi9mSSeNQPoXTug0MoVSPaenMuRIWjNK2oshEF0rDY6PbzSkBkpfApu6IzvF7jccJ7
+ SFunXqFI2vcUB2MkSGeLhVGOUxNZuqdQMMKRNq6K7AlZPPZZNaqRBsOss+cRAc9o3gZ86elc9Zs
+ C8UB5G79YUra2q2r7CPTBKjz7DIZcxxPVIeeFqd1GtzTmt5FQVV3j9LjSc6VY0PhrnFY8q3m0OC
+ ZdmtbBj17jw4m5BE7exDabeBryZGF9zHxIz2F4if4BKddS+3MQd0Qa+uPct4kxt4cEWRRNSH6jC
+ V7UMtTQoHJe5DUJ0+5PhWnMRRdGb0hEVtTO93CHjmKgupPgt/X6WsgD0qgmsoTMagwSLLQRvf+L
+ qFpKAP94+QEbj6uklksg0vK8/TKkisjZ/s22Bmb+XKsUgorJs2OU8xHSFLkQSoSkaDuPJKt9Oz+
+ IXuQdxlEboxSzQvh68jUPORDRvoMKuklTuOBB9acLPQIsembrC+KzBVKn3rwYuIEhK4ivUV7MUT
+ mdfoZbiyPvXjeLiBcqL9kbcWk30RyBU222q57wCG8GXznYja+dRDEZaSdxQ+ZkyrLBF7IA1S2pB
+ xlSSDkg4fKi//p4oA0kTeJGbfeDthto9gInxzR3cportplqCSntbPXjq5yci9C1Iwa9y1SVtfUe
+ t/bj+FHzY33VQ2Q==
+X-Developer-Key: i=tatashin@kernel.org; a=openpgp;
+ fpr=CAAAB722DD22A081F0D49F35633A6A993D43B569
 
-Please drop this patch (and v1); I withdraw it.
+On 2026-12-30 10:02:40+02:00, Mike Rapoport wrote:
+> Hi Pasha,
+> 
+> > A bare hugepagesz or a bare hugepages after hugepagesz=1G causes a
+> > NULL pointer dereference in the x86-64 decompressor when KASLR is enabled.
+> > 
+> > Without an '=' sign, next_arg() sets val to NULL. parse_gb_huge_pages()
+> > passes it to memparse() or boot_kstrtoul(). Since the decompressor can
+> > identity-map address zero, the parser may read unrelated memory as the
+> > option value instead of faulting.
+> > 
+> > Skip these options as the kernel does and continue scanning for memory
+> > limits.
+> > 
+> > Fixes: 747ff6265db4 ("x86/boot/KASLR: Skip specified number of 1GB huge pages when doing physical randomization (KASLR)")
+> > Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
+> > ---
+> >  arch/x86/boot/compressed/kaslr.c | 2 +-
+> >  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> I believe this should go via the tip tree, it has nothing to do with
+> KHO/liveupdate.
 
-The shifted 0xff reports come from the broken PTPL._ON interrupt routing
-already fixed by commit ebe5e01019951 ("HID: i2c-hid-acpi: restore
-touchscreen IRQ routing on HP OmniBook Flip laptops"). The salvage quirk
-is unnecessary. Sorry for the noise.
+Agreed, I will drop it from this series and send it separately
+
+-- 
+Pasha
+
