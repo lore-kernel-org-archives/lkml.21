@@ -1,69 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.46.175.68
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798596826;
-	b=Gz+oeE7JQt7a6JXB8QdN+ED3BhBrDlZqSJsPZ3LmQ+RDbxqx23ZSqgXCFOBWp/InX1SZ
-	 jbgJkCFvl2JHGCdknTCt9rDkz5RHUSL563iWq+ewsyZ7ZcxfLMoTrdDXXDrwtxYhMleA5
-	 qoEexZjkri1ZHBOOMefmOhZF33gQEs6dVzRrDfa1+ev0TfhKYq7Wb+GoNc0rZf4yD2G09
-	 AUtQcxflCwfGNeSDzW+kCrToPzj/7uigtpQihjahNnqS1INJ6nCpvzsqn3UzINoZ/KJRs
-	 oNzQOE2mrfeZ644HmT46NP2FBYSOrNqYDhCWU4t4tNcDp352EmxmD+c7dByV6Bd5o3Q==
+	t=1798596994;
+	b=NnOwd7bQWOa0AgTVNEyEAgNNcJ++k9R3HeGxZ43gDAtIyz5Be+KPyruIzpI44dIa85Fu
+	 6fepvtAjLA5xOVOjKPyMIdhDHGaVLsmlPUHyyvKbMMOo70F/+965ElbNUrnuu5CvuCsKg
+	 zaEWtOWTQVxc8sEbGAVIfBuqaXGnq/7c/o/USLEaJzN/NpPASInHM+O90j7ALJsWRCtHN
+	 6wOPyOAQxBdJvOeQWkY4I2jvQe8C0Pd3yG7YsenywKk7xl/DRBVfjOqAiYZVnDaeWUHld
+	 erREfvyWyzZEOJfWSJ5yYLpzfBcRZiIDShICsEEzleW5SWkC58YjuRPleX9FIT7Og1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798596826;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=UVHDRUV0f8JdcMmOfUHAqjW0OuCwchZr9F8XJ9z4Clo=;
-	b=jABFkkollpwPOzgbQ5h9twLM3EO+i77LuAAEM1dLg5CXE2xp30zj93sNP9pSGVvkjqEb
-	 niwVyb4E4b4wrEvKl+iCCGNOfK74Bti0JSo/JwLzpILW9HXgIFq7ieCPbUyNd59nRNo+c
-	 MzWl/wlFs6uQgn2R1k3suUESbO1ZSRmIrh9iuxA2v9D4prTPiAOk+0ibamcrHZHLdYcNa
-	 hxC+RdpzFRKBYYMlCCPsX8+AfqWk7ctwXgeneF00qM0wWOPKgnfJdSQD59oZATyDONES9
-	 XoZvjhpTHRykbzngF02t7AqdpZm8o8k5OI68OStR6aLao+wVNGX4OTYEgIfN5gkeD8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798596994;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=WRlGh0r9aT/m0Jk5+M65678si0Ll27I+ahbsnGBvoaP9E+2xARw73g2EOAKdQo38X3FM
+	 CjeyWOPP7REpNuAkdbDd15t0bUAuY3Vf8OUTilTIiw/nWunc741lNcGHK1RGJRa4zy42J
+	 LNgI2hTqDY5tnCDWCeFcNt4itJeZYzB27Qxd3BPcE2rnTewYXjio4UdgT37JusI+ew45U
+	 siuSBkZPuQ+bgMGbCuY+oxMyIj0BB8xihxPHVvRH6ese3SRSQdfnkwUqsLxAHlmgsyagS
+	 Og86K7+D9HUsE0iBNXiaRERh7A4TVsWdKMeHA2F2MuycT1pRGKZC7Bs9evV5jaCWKNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lucidmail.xyz;
-	spf=pass smtp.mailfrom=lucidmail.xyz;
-	dkim=pass header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=CxhP1pAF;
-	arc=none smtp.remote-ip=78.46.175.68
-Received: from mail.lucidmail.xyz (mail.lucidmail.xyz [78.46.175.68])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B216rwJO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C819606A689
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 02:13:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C819606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=lucidmail.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucidmail.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 086A5606A31F;
+	Wed, 30 Dec 2026 02:16:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=CxhP1pAF
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id BD629179D4D;
-	Wed, 30 Dec 2026 03:13:42 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lucidmail.xyz;
-	s=dkim; t=1798596824; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=UVHDRUV0f8JdcMmOfUHAqjW0OuCwchZr9F8XJ9z4Clo=;
-	b=CxhP1pAFxD8JwWpqDaKJByxd3ABqTrJdB3FPorSSkCz/xjcdYwyydyCc5HgUkxzwxjOv9f
-	7EdbTZNlGMB1dbF0uS+MgYZk8+WNCA51wxh1GLZg3QsabSpqkV4cszl282bXPtF4afunFt
-	yDXpZNVniRhQTehZmYH4vFyN2h3EbZrftdWNs52kbCAdZ50plAcRjsf9q6F3AH8yxzUyOE
-	LC5bP5OBQnBxxIgpdIXATeVwnLZtwehj7o2Tj0DDuK3TjM4uIajVSsT5TXS7fLLC7fLMUD
-	J3HLrjPpEFMAQ5t8rA0+8+vyynII+lXeOAR+mwOTB4dilL8PvfrXBpqiW136NQ==
-From: Leonard Widler <leow149@lucidmail.xyz>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>
-Cc: sashiko-bot@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Samuel Holland <samuel@sholland.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH] drm/sun4i: dsi: Handle long responses to DCS reads
-Date: Wed, 30 Dec 2026 03:13:42 +0100
-Message-ID: <20261230021342.2115302-1-leow149@lucidmail.xyz>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <sashiko-outbox-292226@kernel.org>
-References: <20261230011043.2073398-1-leow149@lucidmail.xyz> <sashiko-outbox-292226@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B216rwJO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CFF41F000D9;
+	Wed, 30 Dec 2026 02:16:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798596993;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=B216rwJOFUBgHMy4Fm/hMqsRmOS1lvOjwJ56otIdAtLxnCgIupRTzXEb2A2MBOTmW
+	 kIrQwMxboyzz5vDS8F8jxuWJHpvaoChwPmIS4pj2gvALR+nfCzRb1ruGgTiF2cvsPJ
+	 9DkeVdFhEdPG+nxNK/C36P6WX+e2NQcNmBtY0+j2yJm83aTyreplv7wWJQtwAHmj1S
+	 CPl9gvQ/JY1rXRD/Ulr6HeIOSFpRBXjmhZvgELbVfcH75Z2Up8JPTFvDgOUDZ994Zh
+	 3GvCuKXfUGHiQYmWDy2YJV6hFScz71cDLqMjLyL09XVOhCwXMV1bXKXtPRSKdrA/u6
+	 0gLKa/ATLahCQ==
+From: netdev-bot+sinfo@kernel.org
+To: javen <javen_xu@realsil.com.cn>
+Cc: hkallweit1@gmail.com, nic_swsd@realtek.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: 
+ Re: [Patch net v1 0/2] r8169: fix TD_MSS_MAX overflow and RTL8127a TSO
+Date: Wed, 30 Dec 2026 02:16:32 +0000
+Message-ID: <179859699267.3287.3750052313809818926@kernel.org>
+In-Reply-To: <20261230021217.2005-1-javen_xu@realsil.com.cn>
+References: <20261230021217.2005-1-javen_xu@realsil.com.cn>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,20 +63,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-On Wed, 30 Dec 2026, sashiko-bot@kernel.org wrote:
-> - [Medium] drm/sun4i: unverified RX_FLAG check in sun6i_dsi_dcs_read()
->   risks regression
-> - [Low] drm/sun4i: dead multi-byte loops and CRC bound in
->   sun6i_dsi_dcs_read()
-> - [Low] drm/sun4i: missing 0x3f Data Type mask in sun6i_dsi_dcs_read()
+Hi!
 
-All three are valid. In v2, I'll drop the RX flag check, since I can't
-test the A31 or the A64. I'll also copy only one byte and mask out the
-virtual channel.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-I'll wait for other comments before sending it.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Leonard
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
+
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
