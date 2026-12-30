@@ -1,54 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.122
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.91.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798651969;
-	b=aYGav+so+1jOOEDH2N54gZeF8CxEiHpfEk1LAskv4LGT/4R1lvdiD4GRAQ4sWpMPcCIv
-	 Vh25BMUeIEnXFMoyOrPmB5gYVP9KmcpvZaBOwgChoPKMu4S57cj7eSifak9OBeTc5Cvia
-	 c/E4lAigcwhYg2E5uXql4sbuXF9Z2K+G4YnwC3XOQHlgfAYf67XsWVtFhTYDXsSwg2j61
-	 iJww8sOuzQmV9DHQlJGLrAB5aZdSZhojm3OLV1g+2lnhJBiR1tXkGzb6ZlxSpwmuzh0rv
-	 VHiMNftqzv9kO6Vk62TdUSAVcs0UxRSkF4XEg8bX6Fy6hHFw8FCQ0mteazIZazxavfw==
+	t=1798652003;
+	b=iCKbi/0jfcYnWBFuiHKTd2+u32hbs0La4ZnEQz6vcWF2bS+sq4kWXyJoPHiVVGo0lEzc
+	 ET7Kzv+co2AD3qSvWbUI0ELHmeXk9BuswKh3s+MaZiq0JCrWg4UmDrRhEfN3aDNj1OdDv
+	 EB0ZFH8KAarSEIiRIZkMfjJrab7uhZ6Zk0Nyn083GCPUPxq/zgk+AAIocE7o87LBWxa8k
+	 JHbtINy1yuTFUxJFCcl6t4ptzj9k7lF5ILw5ic3pkNT9VODuakWnorXDydLqNzl/rEPUZ
+	 yguYZXzWwcmIW/U03Lz7mHENzzD/xsDjuUIOWIzP3GnefQU7C9uqkZ+T5RR+LqoSlxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798651969;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:Content-Language:From:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=K1Sd24dyhIEE3acOPGydw1hSJg9RxOgNpPb3SfoCbz0=;
-	b=YPzDDIMZ3PkR1sWj9XD2JLNY/FFFqU85ah72M+yGN2m6r9s7o/mN6cbYodiw/b7/HAWc
-	 9hCedLx5JalMXmqKa37wyYggS+g34NO2HOPbNmJ8vCKsz6mf9qXrk9QPydOvvAtLY30Kg
-	 o18sH1IjOHt8xZHHHO/yOJOWo5MCnfmfmwCi/Temk0hxsERKb4dfh1P2aPjDFeRESwZ33
-	 4JEu+DHRCoP0kiv6pJZ1Z30mO5UC5oEVm/uB8JqYYYKXGn2nPzw11p+UiBA3GTPlSAkS6
-	 RVez/4ZDZmPpC1DaFKHZZWQWRBmzmUUgOPJSvFo8xD/BCxSstJBWsBn4n+/nfSeKnCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798652003;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Authority-Info-Out:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-JNJ;
+	bh=J2gzHI7z8qIdjS1DJW4/U6rPIycWEcXzpwkWfTY7q7A=;
+	b=37J8H32VNqguOFBys5g5yE/Zqc6XI5/CVqfyUxsww4kXzvCN4rzUaQmic9aStU6hHdNN
+	 cZW2mG/9ztkExT6IuTdi2vnfMtiTm+d1I8/3eZX9nt1mSZ2Iuxdf0esf4rvA3UL/GUuMr
+	 Hhll0T5q8SNF5NcUe7EwloEIcu5MuWZ+Dwgv5myO5Hw1Myzs9fEIwdkn6opVHwStrBxig
+	 ak0X/TY4FdBaWWbB4/YWGGggADevwcNa5Y3RRa16X4/pI6vsKphiMLrpUALiANv65OjYh
+	 ewPi1B5KflLZA3SkvuFL/TC5z1vMqMg/ewxnoglUr9PLsMFbfWWwIEvxU8GFwcZV0Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=X9VeaoBp;
-	arc=none smtp.remote-ip=91.218.175.122
-Received: from out-122.mta0.migadu.com (out-122.mta0.migadu.com [91.218.175.122])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=ciderboi.xyz;
+	spf=pass smtp.mailfrom=ciderboi.xyz;
+	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=Hul5YKgT;
+	arc=none smtp.remote-ip=57.103.91.119
+Received: from outbound.ci.icloud.com (ci-2001l-snip4-6.eps.apple.com [57.103.91.119])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24751606A683
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 17:32:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24751606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A74A606A689
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 17:33:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A74A606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ciderboi.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ciderboi.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=X9VeaoBp
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=K1Sd24dyhIEE3acOPGydw1hSJg9RxOgNpPb3SfoCbz0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798651966; v=1; x=1799256766;
- b=X9VeaoBpKCxYU+cX8Vy+LAGhzVSWX8whjtmfRQk/3TxvmMW1S21MXvsaPSQ79iygI1pJq/NW
- hXH+7Cbbqanz6cyeR5utE6Ewy+EOwmVZmMkVbaSffwXjqNElhvy+rDSL1h96dlAk3aV0bYkoEBN
- 9f8wKvYG6wQd/yQQCw29r63o=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id eddbbf94219636cc;
-	Wed, 30 Dec 2026 17:32:45 +0000
-X-Mizu-Trace-ID: eddbbf94219636cc
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <0a0cbf7e-c0d3-419b-b01d-b36a6d456274@linux.dev>
-Date: Wed, 30 Dec 2026 18:29:13 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=Hul5YKgT
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-central-1k-10-percent-1 (Postfix) with ESMTPS id 0864F1802EB0;
+	Wed, 30 Dec 2026 17:33:22 +0000 (UTC)
+X-ICL-RepId: 01a2c803-7eea-77ab-8e09-182c2c6258f0
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798652002; x=1830188002; bh=J2gzHI7z8qIdjS1DJW4/U6rPIycWEcXzpwkWfTY7q7A=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=Hul5YKgT1w9fgXmf4yFhxHu1nOv+OP6H7hHcfUr0ejd/8d0eMbgdndNG4KAlVI5IR6LTKfnYbHj+/JyhEhol3n7wDfgIXPzmx9f4PZG9j0BOs8X6F0ibeJGCkzzegfeUf/jxLTC92OMaAzxpJHxNfg3k6vd1LgE+8/p8vNHB0wuhtg8rXcbk+gicTHLDbcK2WbJ5rZTnmH/BeNu83jdyZLO1UASluiPnaR9Cdx03EwdThYkBxq8EiBXWjt0pfEskAYoMqQHwAaFLfghg9qOxjVPQ/rYt0In7GSxNBC+ELbmO65EcelnQDpi7oe29xYHocz+DoaxCZiZOLCWnPc1IIw==
+mail-alias-created-date: 1729973774170
+Received: from omnibook.tail82b8b.ts.net (unknown [17.57.156.36])
+	by p00-icloudmta-asmtp-us-central-1k-10-percent-1 (Postfix) with ESMTPSA id 7C1B51802EA0;
+	Wed, 30 Dec 2026 17:33:19 +0000 (UTC)
+From: Nitya Naman <me@ciderboi.xyz>
+To: Jorge Lopez <jorge.lopez2@hp.com>
+Cc: Muhammad Bilal <meatuni001@gmail.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v9 2/7] platform/x86: hp-bioscfg: Compare eloc in package string guards
+Date: Wed, 30 Dec 2026 23:02:56 +0530
+Message-ID: <20261230173301.16686-3-me@ciderboi.xyz>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261230173301.16686-1-me@ciderboi.xyz>
+References: <d6a540a3-1b5b-9f93-d77c-592cf18d3033@linux.intel.com>
+ <20261230173301.16686-1-me@ciderboi.xyz>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,91 +68,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/12] soundwire: mediatek: add MediaTek SoundWire master
- driver
-To: =?UTF-8?B?VHJldm9yIFd1ICjlkLPmlofoia8p?= <Trevor.Wu@mediatek.com>,
- Vinod Koul <vkoul@kernel.org>, Bard Liao <yung-chuan.liao@linux.intel.com>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
- "linux-arm-kernel@lists.infradead.org"
- <linux-arm-kernel@lists.infradead.org>,
- "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>,
- =?UTF-8?B?V2VpeWkgSHNpZWggKOisnee2reavhSk=?= <Weiyi.Hsieh@mediatek.com>,
- David Cemin <dcemin@nvidia.com>
-Content-Language: en-US
-From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Authority-Info-Out: v=2.4 cv=dasVTnXe c=1 sm=1 tr=0 ts=6b354062
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=MKtGQD3n3ToA:10 a=1oJP67jkp3AA:10
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=wbbCu9YnSpm8ZdSLOl1R:22
+ a=_mclknXjrhVi08tC7Eh6:22 a=SUtkaYZUAAAA:8 a=p-HHp99oOsaFbEul1xgA:9
+ a=h1_--Z1uHpqHRtDfDhuu:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA2NyBTYWx0ZWRfX56yT87ZxDZnD
+ 82KbbCSC8cI0imfukkeXSESh2i1X249YEm7umDyGYDiUEAMpQkBJ595YgDXC1lu51OxyxcEFmKc
+ CfQ8QCig8lss8jmVpR87q9nKb58IHRiq3+T8K0rs6M80LkRqAjdoiBYfJKFlaeHyKU2gX/J1gS6
+ MYWwEnlveVrPyvtZiR5bF2EulAuQ8lchpIniMMyrD3dNeXq/thDcbvAkrmdeos+gS0hSg7NvIup
+ 8kjdYk4oLTd/QPv7Wbm6xkL36R6JPaxFNd+lwEAr/JH3KKoESWPSIv13Ef0+rZ2xo9agGcMpxzD
+ Qwp2sC1vvVWVFiHriFqI2Dm4pw3Ie2VU7+/v4wCpL8wD3e1SgtvBNcpSRrD6SQ=
+X-Proofpoint-GUID: 0J0w_lfqmXI3I1bOtIAhvtg4bNmiw7hw
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA2NyBTYWx0ZWRfXys1M+iFp6aDA
+ uAcq2NTGfxOS4z2rKbMyRzJWAFm4Cp4yRyZBbDQGMs2MvnjKdUGIynWcR98x9Pd0VAXny1OPSdh
+ 7k2/MYpVyga7IqMVXnIHJaH5cH9I5ak=
+X-Proofpoint-ORIG-GUID: 0J0w_lfqmXI3I1bOtIAhvtg4bNmiw7hw
+X-JNJ: AAAAAAABxTKChZDJQte5KrPpvQahQF9xu/BfKSTd1bRLzfSSNW1DjYv75/uahPszWw6aZq
+ VN4didC+3RyIJx3mt66LsGzGje42mTSjxbhJdUPe4AYpKnS3kfVM3EyQZhhUE5jlue4n4b
+ lbwicTth+tLFfgP0aqmmZGSjla9kNcgxaWNLhS7jghN+Lt/AK5Nnr9udyq+bQnQnETnUzK
+ f2hsBFWM4wvCWJR94NTxPMaN4We850F/ElWhChZ1TuptjQrEC1vKN8SAzu0HG+5EBZR7p6
+ yPvX2XrsPJ+4oxAhGNMQTBG5zcIXZfhMjFnLbkUdX9jHtvhC9gkTc0XEJPVedELjKJkLQ6
+ aIpe42EuxQvgLvC7/0cBM/BG1kvBwC48kMdZclEvydYhdedav9hJRqDDv3DFMiSsW5xdD4
+ 4jBHw4dZfbK1bReZpAt7Gbm6i+2E3fYn2xgANWcfCDoN7Pfg2nRrycPSG5m2v6C59QTapF
+ ejIa/QP0Yb/s/bHTSVtLiJpJdb4lMRwg3H3MWUci/lJAP73Jkz3TexA2JOM4g2TcbYsGqm
+ 2hTPNvtLRMBKnFmzDZrmrvEKRFdjTJcGNCl43dkMB7UC5Ih0lWn0ooGyP2cPspPFGEs4DQ
+ p68K1g7dzeoGTkUN0pyllRCkpAmfmAtmyfl1uiiL6vfwGuYNSla/cLp0F+s5jHLRnhZltB
+ WgCZYF0ucCUM9dPj8Wg4COP758nEXJCG/0BQAWOIDg6XpeW0JTuc3VGSfy2n8WHHszWvg7
+ e1ob/0bnT2kZicLL3eyhiPS+UCsqH8nF0F6H3k2CLkkJrrN87IRcKQSTw/P8f+LWv5wrBo
+ 6RLdRfph3Q==
 
+The package parsers use eloc for the logical element position and elem
+for the physical ACPI package index. The string pre-conversion guards in
+the integer, string, ordered-list and password parsers compare elem, so
+when a zero prerequisites_size shifts eloc relative to elem they can
+pre-convert a field before its dedicated handling (for example password
+encodings decoded twice and leaked, or ordered-list elements skipped).
 
->>> Each playback PDI (PDI2-PDI6) has a demux that can connect it to any of
->>> DP2-DP6, and each capture PDI (PDI7-PDI15) has a mux that selects which
->>> of DP7-DP15 feeds it. The "PDIn Demux Select" / "PDIn Mux Select"
->>> control
->>> chooses the active DP, so a PDI is connected to at most one DP at a
->>> time.
->>>
->>>  Playback:
->>>
->>>               +- "DP2" -> DP2
->>>               +- "DP3" -> DP3
->>>  PDI2 -> PDI2 +- "DP4" -> DP4
->>>         Demux +- "DP5" -> DP5
->>>               +- "DP6" -> DP6
+Compare eloc in these guards. Enumeration was already fixed separately.
 
-[1]
+Fixes: 6f2c06d5a467 ("platform/x86: hp-bioscfg: int-attributes")
+Fixes: e6c7b3e15559 ("platform/x86: hp-bioscfg: string-attributes")
+Fixes: 4b2672ec71a3 ("platform/x86: hp-bioscfg: order-list-attributes")
+Fixes: 8646a3b5ee3a ("platform/x86: hp-bioscfg: passwdobj-attributes")
+Signed-off-by: Nitya Naman <me@ciderboi.xyz>
+---
+ drivers/platform/x86/hp/hp-bioscfg/int-attributes.c        | 2 +-
+ drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c | 2 +-
+ drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c  | 2 +-
+ drivers/platform/x86/hp/hp-bioscfg/string-attributes.c     | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
 
->>>  "PDI2 Demux Select" = None/DP2..DP6
->>>
->>>  Capture:
->>>
->>>  DP7  - "DP7"  -+
->>>  DP8  - "DP8"  -+
->>>   ...           +-> PDI7 Mux -> PDI7
->>>  DP15 - "DP15" -+
->>>
->>>  "PDI7 Mux Select" = None/DP7..DP15
->>>
->>>
->>> A PDI can connect to only one DP, but it can actually connect to any DP
->>> (though this limitation may be removed in V2, where playback could only
->>> connect to DP2~DP6 and capture could only connect to DP7~DP15).
->>
->> Ah ok, I think we were talking past each other.
->>
->> In the original Cadence design, the PDI had scatter/gather capabilities,
->> where the data could be send to multiple data ports or received from
->> multiple data ports. In this design, the 'Mux' is really only a 1:1
->> route selector.
->>
->> We had a similar flexibility in the Intel design, but we ended-up
->> routing PDIn to DPn. There was no point in managing a more flexible
->> routing since the SoC-side data ports could be programmed at will
->> (Hstart, Hstop, offset, etc).
->>
->> Unless you have a strong reason to keep a flexible DPIn-DPm routing I
->> would suggesting simplifying it to 1:1 - or fixed assignments for
->> playback and capture as required.
->>
->>
-> Yes, we need the routing because of a limitation in the IP integration. In
-> the original Cadence design a PDI can carry up to 8 channels, but on MT8901
-> each PDI is connected to only one pair of I/O ports (Ixxx/Oxxx), so it
-> carries only 2 channels. Multi-channel streams are therefore built from
-> several PDIs. One DP takes a different number of PDIs depending on the
-> channel count and use case (for example, 2 channels use PDI2, and 8
-> channels use PDI2–PDI5 on the same DP), so a fixed PDI-to-DP assignment
-> doesn't work. The demux/mux select lets us attach the required PDIs to the
-> DP.
-
-ok, then your diagram [1] above is rather misleading, you should
-represent the connections differently to show how multiple PDIs feed
-data into to the same data port.
-Note that the SoundWire spec does not require multichannel data to be
-sent through the same data port. You could virtually stitch data by
-playing with the DPn registers, specifically the offset register, to
-make the stream appear as multichannel.
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c
+index 07654e8..9ce5320 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c
++++ b/drivers/platform/x86/hp/hp-bioscfg/int-attributes.c
+@@ -158,7 +158,7 @@ static int hp_populate_integer_elements_from_package(union acpi_object *integer_
+ 
+ 		switch (integer_obj[elem].type) {
+ 		case ACPI_TYPE_STRING:
+-			if (elem != PREREQUISITES) {
++			if (eloc != PREREQUISITES) {
+ 				ret = hp_convert_hexstr_to_str(integer_obj[elem].string.pointer,
+ 							       integer_obj[elem].string.length,
+ 							       &str_value, &value_len);
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c
+index ccb1ea0..be858de 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c
++++ b/drivers/platform/x86/hp/hp-bioscfg/order-list-attributes.c
+@@ -152,7 +152,7 @@ static int hp_populate_ordered_list_elements_from_package(union acpi_object *ord
+ 
+ 		switch (order_obj[elem].type) {
+ 		case ACPI_TYPE_STRING:
+-			if (elem != PREREQUISITES && elem != ORD_LIST_ELEMENTS) {
++			if (eloc != PREREQUISITES && eloc != ORD_LIST_ELEMENTS) {
+ 				ret = hp_convert_hexstr_to_str(order_obj[elem].string.pointer,
+ 							       order_obj[elem].string.length,
+ 							       &str_value, &value_len);
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
+index 42fc1a8..4875bbc 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
++++ b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
+@@ -244,7 +244,7 @@ static int hp_populate_password_elements_from_package(union acpi_object *passwor
+ 
+ 		switch (password_obj[elem].type) {
+ 		case ACPI_TYPE_STRING:
+-			if (PREREQUISITES != elem && PSWD_ENCODINGS != elem) {
++			if (PREREQUISITES != eloc && PSWD_ENCODINGS != eloc) {
+ 				ret = hp_convert_hexstr_to_str(password_obj[elem].string.pointer,
+ 							       password_obj[elem].string.length,
+ 							       &str_value, &value_len);
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
+index c433b67..63b4d62 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
++++ b/drivers/platform/x86/hp/hp-bioscfg/string-attributes.c
+@@ -153,7 +153,7 @@ static int hp_populate_string_elements_from_package(union acpi_object *string_ob
+ 
+ 		switch (string_obj[elem].type) {
+ 		case ACPI_TYPE_STRING:
+-			if (elem != PREREQUISITES) {
++			if (eloc != PREREQUISITES) {
+ 				ret = hp_convert_hexstr_to_str(string_obj[elem].string.pointer,
+ 							       string_obj[elem].string.length,
+ 							       &str_value, &value_len);
+-- 
+2.56.1
 
