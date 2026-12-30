@@ -1,64 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.89.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798648976;
-	b=Yk2+cegL+8t0wcyDKZ4rpJneqQUrewBd0h+mBDLl+KNMVqSz7j7bMVa7q4bQ3ygZ6ekS
-	 s+gIrZq3wokcVOphXxIqI0dVREVNUCWuRoJy4a0iZOTc4FGuZf30Ur5SNsXfz3T8tCRrz
-	 0ardB1wMrIN551y/2N+BqG+5+ORh16SgatyJrYn1Z3AlC4S1Qy8AI0Ov4xrd71ZfI41gV
-	 iYAImsUkIUEiDogzYHeXQgwL3YK3cbFotmTsgM/zZZD5G3ILigDMdBtRRKt28ttlBTo/m
-	 WdCqdRbO2LQqDcBfoNcpmU1IKEKfpdHrBISYJptBODy8gxsK+1XO5qcCFSfYw1jOE1Q==
+	t=1798648977;
+	b=ChoPmriijG+kyHt0AaCFcs1O6fXqcLn8nksm5KpMiKJEd2B0h8rBevmTrsm6murcphUe
+	 7AW1hpkJeHI7uhWBxa7ZqITwjfLvoMzuvAg7CKnxFfjIR6mMBKAycZjgCic0KlZVAvui8
+	 ixwmT6kK5Q1oksUI3Zg5v6bDnjGE+l8ADE4Es/zjJZKvNMcEyZ79FqFlGWtNRmj9huGOG
+	 oBos6uIfRzbdGtX7DTKMZ7dT6tWYBcxBO/otdiz8mqhSzPtsQ1FP8ox+MG8GSrYuauE73
+	 sAMV0cVM047sxBS8Hcnt33uGFSUMMdlMhBin/Z4GStLDO3GMg39q5O13oEHM8glTAGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798648976;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-JNJ;
-	bh=dzJvaAk35BU/7LpeHI65+Ez/4iVGIWkdrPoEV0MJ0gQ=;
-	b=MJCNhArylU7JTZoOyORpFWk8gM8m+SKzs9htmUrSjDRvliOpVTv/CWciBX7c4WvKwxri
-	 1P+0k/DnJaw6HDSAvEHneWjwgLti6P0nzP8cN1GHZ3eVW85tRDUM7LJbCaNsJW6CJhTs9
-	 jfHV/1KLocUVfzDCg5whPHqc/8DkPMVQDjVfbuWFjXJTaWgHFwH0YWpbtxyARvMyJ7RHR
-	 nwjHydRpeMoG86oKJMXC2zKhtgi+MotMw3hjkKkZvcqIpFDxfjjTx2eniiSKG/eQcr0J3
-	 HoH5uuv3ye2V1/wp8qXtg+xNyQBfHx6v6ioTlG74W2MRF/YeTI8+5LFKtv1o5nliwcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798648977;
+	h=DMARC-Filter:DKIM-Signature:Date:References:X-Original-From:From:
+	 In-Reply-To:Content-Transfer-Encoding:To:Message-Id:Mime-Version:
+	 Subject:X-Mailer:X-Lms-Return-Path:Content-Type:Cc;
+	bh=7HSmMBHpGYjfk5V8u1j3dDygyz5qLoq0QpZ5xH+98yA=;
+	b=sLjsSG6pfIflCaugPk4VabAIs4HdyR4eXYvIrrYjcMUlLKWvtxeXPWH97AQiAu6W3CpQ
+	 S4IFlcLsjVzl/+CNF5oJzGZxZA4unHPs5AndKCcCltnZeK+nUdIrQzu6Qi83PpgFuQhHw
+	 SR6s+5WzAegaZJS/ISY685bfrAa9F0j9BICqL76ZQ7D6DVnv4Zmhwc9r1p05YKw1FUUqt
+	 AfewVK/QlFinPW49LHUuAc2wShyo9STlHI+LiI/IIhFAPEngIpglQ+wxmGxXgVrKWR2Ci
+	 pR9wMCVJrwTNjPlrZUK/OZPamshKYrIuIGO1C6/tJgRBUKpneWqHc3L0uEE2T6muJIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ciderboi.xyz;
-	spf=pass smtp.mailfrom=ciderboi.xyz;
-	dkim=pass header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=FQ8nUW19;
-	arc=none smtp.remote-ip=57.103.89.171
-Received: from outbound.ci.icloud.com (ci-2005d-snip4-11.eps.apple.com [57.103.89.171])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="mg/nyDTm";
+	arc=none smtp.remote-ip=209.127.230.111
+Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C252606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A747606A685
 	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:42:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C252606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ciderboi.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ciderboi.xyz
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A747606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ciderboi.xyz header.i=@ciderboi.xyz header.a=rsa-sha256 header.s=sig1 header.b=FQ8nUW19
-Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-central-1k-10-percent-2 (Postfix) with ESMTPS id 57CC1180017A;
-	Wed, 30 Dec 2026 16:42:54 +0000 (UTC)
-X-ICL-RepId: 01a2c7d5-4be4-7542-abef-6ca4e759c1a5
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ciderboi.xyz; s=sig1; t=1798648975; x=1830184975; bh=dzJvaAk35BU/7LpeHI65+Ez/4iVGIWkdrPoEV0MJ0gQ=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=FQ8nUW19ETxvtuK+s7SgSm8Ks7X8jCMjdrOVwwPVFMQQG3qGPndYyyX2tP5poUIB4q0161qWq9lC49HmJwOH9231qvbQat5VLhcnkegdPSYcMrvAmrT6csCzBQVveS58KnfW1aZ1llLZW/cSwV6KN+wdAbbdhxKrzGqZZ42nkMfjEm21nbTvstxIc4ik5yBCfV5pU8eOU2ppBIFFrFcP/skJIxEQD+hvh4zk44dgI3PbxpHXL/Z1T1rBMOy1EKO79melDVfIrJth6rwJ6blACetMlgJm6ldAQFSD9se0E/b57XuK6b5ecYzjwLEYwfJepxSxGH+Maqd0hlx05jjZoA==
-mail-alias-created-date: 1729973774170
-Received: from omnibook.tail82b8b.ts.net (unknown [17.57.156.36])
-	by p00-icloudmta-asmtp-us-central-1k-10-percent-2 (Postfix) with ESMTPSA id 853841800183;
-	Wed, 30 Dec 2026 16:42:51 +0000 (UTC)
-From: Nitya Naman <me@ciderboi.xyz>
-To: Jorge Lopez <jorge.lopez2@hp.com>
-Cc: Muhammad Bilal <meatuni001@gmail.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 1/5] platform/x86: hp-bioscfg: Skip unparseable enumeration elements
-Date: Wed, 30 Dec 2026 22:12:32 +0530
-Message-ID: <20261230164236.4832-2-me@ciderboi.xyz>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261230164236.4832-1-me@ciderboi.xyz>
-References: <d6a540a3-1b5b-9f93-d77c-592cf18d3033@linux.intel.com>
- <20261230164236.4832-1-me@ciderboi.xyz>
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=mg/nyDTm
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1798648970; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=7HSmMBHpGYjfk5V8u1j3dDygyz5qLoq0QpZ5xH+98yA=;
+ b=mg/nyDTm24OkWj/SP34TsgMLtn7+wu/ssgUcx5TK4RAxOFjEbff0kKsW0U+2LoG7QNDb4D
+ Quw9JrE8j/zDDtspVF8nzkibppbAVB8xjXPfkZdDWZdpfGaGx21AtGPBJouIhermR4bTnn
+ 3ec3PCkKLTgRoWIazhnlyAzJR5rQoQnXy/IYiTdev5YZVweBnQPkzN6Vbu6N1GXBqViJcJ
+ Uyg+dAPRyKyew6aZqnd5khBbzhmffMb0s1q4MrHucXaSitIdc44jRuNm0hwMzU9NS5ZjE5
+ 7I2dbOzy64zatHK9d8kYxwVw08X8dqZpfsQTe4GOdXn4eugJjIMb6aAerhPUBg==
+Date: Thu, 31 Dec 2026 00:42:23 +0800
+References: <20261227101357.990838-1-liuxiang.277@bytedance.com> <CAGsJ_4yyy+8fhnujfsHJffwSJKqTKL66Gxe1KfwgSDxzpS28OA@mail.gmail.com> <20261229165735.1336595-1-liuxiang.277@bytedance.com> <CAGsJ_4zTM_c4y8y0GwFLtMbo1-gGu7DBJM5QuMLp_1DtGSeRjA@mail.gmail.com>
+X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
+From: "Xiang Liu" <liuxiang.277@bytedance.com>
+In-Reply-To: <CAGsJ_4zTM_c4y8y0GwFLtMbo1-gGu7DBJM5QuMLp_1DtGSeRjA@mail.gmail.com>
+Content-Transfer-Encoding: 7bit
+To: "Barry Song" <baohua@kernel.org>
+Message-Id: <20261230164223.528314-1-liuxiang.277@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,136 +59,113 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authority-Info-Out: v=2.4 cv=Yc4odARf c=1 sm=1 tr=0 ts=6b35348e
- cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
- a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=MKtGQD3n3ToA:10 a=1oJP67jkp3AA:10
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=4Xuvw5ty44FKcjjuTMQI:22
- a=788SybWvmYwSByz6lwXL:22 a=pGLkceISAAAA:8 a=SUtkaYZUAAAA:8
- a=vHGXpFcy9dIMDY-HiycA:9 a=h1_--Z1uHpqHRtDfDhuu:22
-X-Proofpoint-ORIG-GUID: pxzScsMijZb3R1APnvV0RmRvqZCkmnPG
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDA2NCBTYWx0ZWRfX/NRynK5SxXk2
- BDUsP5difmkbvi9n61fhkiMvfGn++EhxZu5TRI4VTUYAxMoImw5NdFXiZtY7WoxH01rI9ABUfQJ
- 1L4OhQsRfoHQ7A/j6d9gya9DdRSvKy1jKHA1trvl/5Vulsx20Kzz/iF4RtPr4hMhkheQwwbOOt1
- gs4lgV78GyiceldB1mAARnyB6xwyBoMvja3pGJvoR5tPJMYjvSpZkZo8l7EV741mWrg4cOGsTT2
- 0/uX8lJFu7b882vquDEAQ3oKHfUV9IFlVg4ByXL3P0lX3nR3zZq177vwNKag6RD4LoCmkWxdN7B
- IFY5PCtmZKTUeL1+AQNrKWykEvXLPztvsNBPh8ahFUJp6Gt5CxHj5YKZtjqEK0=
-X-Proofpoint-GUID: pxzScsMijZb3R1APnvV0RmRvqZCkmnPG
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDA2NCBTYWx0ZWRfX3kCai3qHufB1
- oDkSlNApsYanIgKcUTwdofSiI+ppgYjTRrXRLj9Be/tg01yahvqc0HsMSI0MWImwFTvoWe3UBMu
- iNidnygwvfd3ilWvIZAurIlqvShyLO8=
-X-JNJ: AAAAAAABbhrhsaqjTEOkW4bFoUB2V0JXOLufTAmXgGT3fnXrE49nYFzrz1byw5WK2ipKMK
- z//Vi6cOSsX8M8zL8VindGvxZjDshTdAiXaGpkOU8KzblkMbYWZaAo0VtnRT9eTCkeLcbt
- k4A0auObkXpxXU2k5VrCLRrGp8tFHko/pszfZwh4wPQNI7hnN7edy4DBG0WpsGYmyE5+jV
- 0iDxXlD+xWJTLObgVr9AIS43685nDVf124Bu6exyvXB7nZRyBXj7LUEvQ5UKyhmari7Rjm
- jCpvbFXvRst4lxBPMqwAQaFMDmjElRDn0sVDkoNCtwZMGLj4+AkRXFDzydoz3VMT/QokJh
- f+pHovtzpQXYY+CTM7is6NS04CunjZ0vCqDizZ7+hMgncmOSOpj0X0DQCRuclGrsaU+xRH
- lN/iPDuhygk1yU95HGojsxLWW0UokG3yjVhf+bd764+bSxd1w+UFVNJPw8t6Jy0aqEzDYn
- YJCe27WqAElVxQe8sKG9n8c0QZak0G4L/uGhslfnp53SfchNGFyg985+DJ7HvHZS+9niGl
- q/sBeUONZw3nK6rE2CgbUr6/famongIX2ZN6TcnR7gH5YEPGr8s/MbMX2a9FA4do3hw1h5
- /VNLeteOSNIB0P/us8wQJVBjHgZBzabcAHYAOaeYZNWqIvRs1blBNxttBkv2s6qe+PUGRC
- X0qQfvnwkrcB2T61IZ4YI6XLxZ/D5E2mzTVr8JsPm3thbicjAWRANdCut/dNRvL8SnkgVj
- YXL9nYMnpzEso4VswmKeD2ydK/sjZkiVxLOSgl10wCLlzV+rgtha8U1GNoxlAy0Iqka3gx
- dI24VaT54w==
+Mime-Version: 1.0
+Subject: Re: [PATCH] mm: vmscan: do not rotate locked folios to the LRU tail
+X-Mailer: git-send-email 2.20.1
+X-Lms-Return-Path: <lba+26b353488+88f38b+vger.kernel.org+liuxiang.277@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+Cc: "Xiang Liu" <liuxiang.277@bytedance.com>, 
+	"Andrew Morton" <akpm@linux-foundation.org>, 
+	"Ridong Chen" <ridong.chen@linux.dev>, 
+	"Johannes Weiner" <hannes@cmpxchg.org>, 
+	"Michal Hocko" <mhocko@kernel.org>, 
+	"Baolin Wang" <baolin.wang@linux.alibaba.com>, 
+	"Qi Zheng" <qi.zheng@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, 
+	"David Hildenbrand" <david@kernel.org>, 
+	"Lorenzo Stoakes" <ljs@kernel.org>, "Kairui Song" <kasong@tencent.com>, 
+	"Axel Rasmussen" <axelrasmussen@google.com>, 
+	"Yuanchu Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, 
+	"Baoquan He" <baoquan.he@linux.dev>, <linux-mm@kvack.org>, 
+	<linux-kernel@vger.kernel.org>
 
-Enumeration packages from HP firmware can contain empty or malformed
-strings in optional fields. For example, unused possible-value slots are
-returned as zero-length strings once ACPICA accepts the firmware's
-zero-length CreateField calls, and hp_convert_hexstr_to_str() rejects
-zero-length input.
+On Wed, 30 Dec 2026 05:52:24 +0800 Barry Song <baohua@kernel.org> wrote:
 
-The enumeration parser currently aborts the whole package on the first
-failed conversion, and its string guard compares element indices even
-when a zero prerequisites_size shifts the semantic element position.
-Compare eloc instead of elem, skip unparseable entries, and compact the
-valid possible values while storing their real count. This also prevents
-sysfs from exposing empty possible values and validate_enumeration_input()
-from accepting empty writes.
+> I agree that it would be good to address the locked-folio case
+> first and look into the extra-reference cases separately.
+>
+> There might be another related case as well. I posted an RFC
+> patch a while ago:
+>
+> https://lore.kernel.org/linux-mm/20261003054216.9155-1-baohua@kernel.org/
+>
+> I ran out of time and didn't get a chance to follow up on it.
+> Perhaps we could revive it together if you're interested.
 
-Fixes: 6b2770bfd6f9 ("platform/x86: hp-bioscfg: enum-attributes")
-Reviewed-by: Muhammad Bilal <meatuni001@gmail.com>
-Signed-off-by: Nitya Naman <me@ciderboi.xyz>
----
- .../x86/hp/hp-bioscfg/enum-attributes.c       | 32 ++++++++++++-------
- 1 file changed, 20 insertions(+), 12 deletions(-)
+Hi Barry,
 
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c
-index cc18cd7..8e0cd2d 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/enum-attributes.c
-@@ -130,6 +130,7 @@ static int hp_populate_enumeration_elements_from_package(union acpi_object *enum
- 	char *str_value = NULL;
- 	int value_len;
- 	u32 size = 0;
-+	u32 out_values = 0;
- 	u32 int_value = 0;
- 	int elem = 0;
- 	int pos_values;
-@@ -144,12 +145,15 @@ static int hp_populate_enumeration_elements_from_package(union acpi_object *enum
- 
- 		switch (enum_obj[elem].type) {
- 		case ACPI_TYPE_STRING:
--			if (PREREQUISITES != elem && ENUM_POSSIBLE_VALUES != elem) {
-+			if (eloc != PREREQUISITES && eloc != ENUM_POSSIBLE_VALUES) {
- 				ret = hp_convert_hexstr_to_str(enum_obj[elem].string.pointer,
- 							       enum_obj[elem].string.length,
- 							       &str_value, &value_len);
--				if (ret)
--					return -EINVAL;
-+				if (ret) {
-+					kfree(str_value);
-+					str_value = NULL;
-+					continue;
-+				}
- 			}
- 			break;
- 		case ACPI_TYPE_INTEGER:
-@@ -211,31 +215,35 @@ static int hp_populate_enumeration_elements_from_package(union acpi_object *enum
- 
- 		case ENUM_POSSIBLE_VALUES:
- 			size = enum_data->possible_values_size;
-+			out_values = 0;
- 
- 			for (pos_values = 0; pos_values < size && pos_values < MAX_VALUES_SIZE;
- 			     pos_values++) {
- 				if (elem + pos_values >= enum_obj_count) {
- 					pr_err("Error enum-objects package is too small\n");
-+					enum_data->possible_values_size = out_values;
- 					return -EINVAL;
- 				}
- 
- 				ret = hp_convert_hexstr_to_str(enum_obj[elem + pos_values].string.pointer,
- 							       enum_obj[elem + pos_values].string.length,
- 							       &str_value, &value_len);
-+				if (ret) {
-+					kfree(str_value);
-+					str_value = NULL;
-+					continue;
-+				}
- 
--				if (ret)
--					return -EINVAL;
--
--				/*
--				 * ignore strings when possible values size
--				 * is greater than MAX_VALUES_SIZE
--				 */
--				if (size < MAX_VALUES_SIZE)
--					strscpy(enum_data->possible_values[pos_values], str_value);
-+				if (str_value && str_value[0]) {
-+					strscpy(enum_data->possible_values[out_values],
-+						str_value);
-+					out_values++;
-+				}
- 
- 				kfree(str_value);
- 				str_value = NULL;
- 			}
-+			enum_data->possible_values_size = out_values;
- 			if (size)
- 				elem += (size < MAX_VALUES_SIZE ? size : MAX_VALUES_SIZE) - 1;
- 			break;
--- 
-2.56.1
+I'd definitely be interested in working on this together.
 
+I looked at your RFC and noticed one catch on current mm-unstable: now
+that MGLRU-FG has merged, PG_referenced is bit 0 of folio_lru_refs(),
+and lru_gen_eviction() uses the full refs value for tier eviction
+accounting and refault shadow entries.  So clearing PG_referenced in
+folio_check_references() and testing !folio_test_referenced() in
+evict_folios() is no longer safe.
+
+Looking more closely at the retry path in evict_folios(), it was only
+meant for folios that finished fast async writeback while isolated and
+missed folio_rotate_reclaimable().  Because the check currently only
+filters out active/mapped/dirty/writeback folios, several unrelated
+cases can slip onto the clean list -- e.g. locked readahead folios,
+extra-referenced folios (from concurrent filemap_read(), splice(), or
+do_swap_page()), the FOLIOREF_KEEP + concurrent munmap case from your
+RFC, concurrently truncated (!mapping) folios, and swap-in readahead
+folios that happen to unlock right before the retry check.
+
+Given all of those, my first thought was to track async writeback folios
+explicitly (e.g. via an extra output list from shrink_folio_list())
+instead of chasing them one by one.  However, adding another parameter
+and branch to shrink_folio_list() just for MGLRU retry felt too
+invasive.  So I started thinking whether we could cover most of these
+cases purely inside evict_folios() by tightening the retry check with
+existing invariants, without touching shrink_folio_list() or
+PG_referenced.  A rough sketch of what I have in mind is something like:
+
+	bool skip_retry = !IS_ENABLED(CONFIG_SWAP) || type != LRU_GEN_ANON;
+	...
+	if (!skip_retry && folio_test_swapcache(folio) &&
+	    !folio_test_active(folio) && !folio_test_dirty(folio) &&
+	    !folio_test_writeback(folio) && !folio_test_locked(folio) &&
+	    !folio_test_readahead(folio) && !folio_mapped(folio) &&
+	    folio_ref_count(folio) == folio_expected_ref_count(folio) + 1) {
+		list_move(&folio->lru, &clean);
+		continue;
+	}
+
+The rough rationale behind each check:
+
+  - type != LRU_GEN_ANON: reclaim only queues async pageout() for
+    swap-backed folios (anon and shmem both sit on LRU_GEN_ANON; dirty
+    or writeback file folios go through activate_locked).  This skips
+    retry completely for file batches (e.g. filemap_read()/splice()
+    extra-ref, locked file readahead, truncated !mapping, and file
+    FOLIOREF_KEEP).
+
+  - folio_test_swapcache(): excludes non-swapcache anon folios, freed
+    swapcache folios, and mapped shmem folios (shmem_swapin_folio()
+    deletes them from swapcache before mapping).  That covers the
+    meaningful FOLIOREF_KEEP + munmap cases (file and shmem) without
+    touching PG_referenced; for a swapcache anon folio unmapped by its
+    last user, reclaiming it is fine anyway.
+
+  - !folio_test_readahead(): async writeback completion clears
+    PG_reclaim (aliased with PG_readahead) before clearing PG_writeback
+    in folio_end_writeback_no_dropbehind(), whereas unconsumed swap-in
+    readahead folios keep PG_readahead even if I/O finishes and unlocks
+    before the retry check.
+
+  - folio_ref_count() == folio_expected_ref_count() + 1: skips swapcache
+    folios holding an extra reference (e.g. concurrent do_swap_page()
+    via swap_cache_get_folio()), with +1 for the isolation reference
+    still held before move_folios_to_lru().
+
+Of course, this is still just a rough idea -- tightening the check like
+this may not catch every possible path, and I still need to double-check
+the edge cases and test it properly to make sure nothing regresses.
+
+What do you think of this direction?  If it sounds reasonable, we can
+still land the minimal !folio_test_locked() fix first, and then look
+more closely at the rest together.
+
+Thanks,
+Xiang
