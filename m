@@ -1,88 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798619024;
-	b=5eD6InFl5fhPzC6HsCToYcnFbhX7STvZpaWURmdwbe5Cqd7+u3ZZd+afuO4ZUYCzpVXT
-	 OxPAGdV4e4LgWenXoUwyLfBZNMshqY1UE7iFiocDqaCPaq2G1HblwWv6l3GObLbhvIfpl
-	 jvmhFyqr1SIxktGD5YuicPxZ7PVNiKjEWFLkL+USrCdvZSPJXoqr5z0IdJPD8kqyOV4f8
-	 LTHCj5wBslIzs82JoQf3/ee8EuVSJI1AUss8Mb6a76bQcSH0h47JVkdBMeB1eL/6DDCrq
-	 fNO2H/xKnI0cms8CFjk4N6qz81A2AayY0bt7m05FseI69JciSYXXbeqXJ8gYvUbpAvQ==
+	t=1798619025;
+	b=RkgvaLFpTZE3CRe0SoLpl/q/7GX2gM94aamgmwuQsbVAp8hNNalHgpYFf0H9lAZfbCoU
+	 zaH1gb+didEeoM2nr2vXpLYxUgqiL8cntWUWtkOg3CB4nlQtcj1Dafx9Ea2nWfMgsPBrs
+	 eDlFgDSRcVO/AJ691t1CG1uY90Eh3N8ySgIyQB7og15OokPFDzDDqe5cuBYcghHSWsyaJ
+	 Mf9D5oBClq/6TPAiynR5NBPDrxmAOBzpfeQ9s9++ZXEo9C+GnGpPNc/wmc6YF9JuwgCNR
+	 y3VuvwuDw58wlHr/5QZdcN9v2T5Y0wcpR4D6HcaocAKozsr7ckorvG2q34sObj08Ycg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798619024;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798619025;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=WEEeqoBxAgsEDIrPxwr4mg5smmUZM54haIkSmUgv72Y=;
-	b=P62VE9WDbv1YK0aUckcDeXiCq1HUtnrXOOnrwArj9SUXHBzQq8+EaLplV7OCHjnCbOPU
-	 KaeEg43uwKcCnMN12f+NYIQ4AosLuFRg1kAgKNLkbXOwI1LZHLPBrjIM6Z/CBXa0NwsuQ
-	 o+pmRgkvb5qy/92LcniXcwUGXFHUYiErfdN8N0OdQIuX1AuRHimIjo7HlKRQMBRyoevMU
-	 HDOwIrgj7xARTiTg5tCiFEJKFazN8RhgScv+YVmtmSurbcW9OyXMYTnJU7CZm8uCjplIa
-	 lC6SCC6YjUis1FqboyVnpoL1HBeiTOWQ3a/zCdxPCXJYARACKMi8rxS6XngfSDLz30w==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=vqeQxEZP9168bs5IwELSzAQux0x05ln7jpKHzx3Lv2Q=;
+	b=EAAPTJEMav56DKzvfVt1Sl/ESjN8RAR+oJB40Lv7z9S0bRp6MAvEneJ8Mo1dTJcCnkWP
+	 n8lhaBPRC5mwE6iZHyKVF9a2DbN+nvaCtkgUMwebLTbC/daOGsUpvTJk5afqcIdMDenWy
+	 kxl/6e6hRX/zjTS5HAqR7rDNzhLdYUR5eOWOt6zOlcRI2P9/K4dm/58NGYNRCNjB02+ra
+	 N0GJRwywGqIoZe/MZX2l6DZOCpe0g+zXwtQ0BhXysJzuuXe3iwTk3J5iVjkBTFcgOKdNr
+	 Q3cw6ua0ACyz/ujMILDt+UewYa1W4EtXoiQdbFeZJffftIEn2/Z+952sBSkI6i80zLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KknpkywU;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f5fxLa1+;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66D1C606A335
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:23:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66D1C606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36978606A682
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:23:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36978606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KknpkywU
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4f151f8c807so3983650f8f.3
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 00:23:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f5fxLa1+
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4eff4679153so5954105f8f.2
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 00:23:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798619022; x=1799223822; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=WEEeqoBxAgsEDIrPxwr4mg5smmUZM54haIkSmUgv72Y=;
-        b=KknpkywU4L0zibcC7/F1oARjD+XTbvggGPprhOVFMpb8Jqgz3NrTzUGCNP+12o7Rng
-         j11zL2Jd7rBEdF9GC6WYwo2MVMS7A82kebrLY75hyQEGqRSO78smpbCV/UYL9sWvyTKE
-         twDo7m0VvnDxNKrUC8+X2T0tNCK3wZHcUK2GV0yPWGeOBYNMy2GXRI81aCQpIik2TEs/
-         ERFxcZlXe7zgpXtBGZ6u4fiXCoIaY5pM9BUH3BJQfWa7uoR6Uvbax+PnydCsxeM+KtGw
-         c5Kpf9j/vQ4ISHmEjCjLzGvvFzlXssNpxalz3rF6qLjZWe3qKy4pdOH4aqOgmnK8+QY2
-         lDqQ==
+        d=gmail.com; s=20260707; t=1798619024; x=1799223824; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vqeQxEZP9168bs5IwELSzAQux0x05ln7jpKHzx3Lv2Q=;
+        b=f5fxLa1+Rx8L15zsxdWWCL8Y6tUR5/cc0fzb33pRVbHAwxunHTCuG52xmPTzDCssLH
+         qtaHxn+dCbaoKtkUtSkZvPFf2FqACUi+/anpOi6/v6rS5Vk6b8yVzyH4dbPua92maC1u
+         9AZfW37O08jTXx8bQpCYyfrXa9PjnFy3KqlaATQsD1snLQ1ebkRu1Hxghk1Gr2DkSypE
+         535bPoNNGSvgOMlRK7b92lG2FRE2GeCUT/shLfx7cfBdPiX/FU4XalZEH51Z2a4DnpTQ
+         FRdkl4J6OLpkkfW4WCVnwN2NxxctnSokSN4tUxguJRWb0UplaZzZJ9uxjjCfYFy0tToH
+         q+/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798619022; x=1799223822;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=WEEeqoBxAgsEDIrPxwr4mg5smmUZM54haIkSmUgv72Y=;
-        b=C3bzXhaPqRJrrb5vRhDLaOgwHdFp4Mrr1FyH3M5xwYnUg9eTp7Ng8wzFBPV0sfe4Mh
-         FnFwo+xPx3H35vNImQO0WicFgzNdajVTTxuiHQA0jN/7tLfABN3VnT30Q6Lf+lW8vW07
-         ZWxgHBrv5RrS4r5TEIyfoPfpnmClwh0xa1ZcqCldvGWf1uAbqdLL35/yxd7cPgWu6Cks
-         srBTZIG09hxN9OODhhb/zaFLtosgddFvkioICA6fxWAWuglLyWED5GdFDAZcBI4gUXEG
-         6DlfGybSyZQ3tRZgqrUZgTcwA/Dmk8Yg53wGqT9nSb/RNpd1btCt0gz3R7yWXoAKfFrR
-         gxMQ==
-X-Forwarded-Encrypted: i=1; AL+hErEahxPs8IFI6PL6VV0ng8mZXPKvswzzSZlceV4LkOErw7KU1yZlEGNokPvs90Xl7c0+UHVe8H+4udFkKv8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEeDRopupCBQJ+qOG4Zz0+UAJf8h9aTjjxI6Oo+e47ZLkHxm5uY
-	WCOLEO9sPd0qthqsqBD/siCSoYg6vKHwI9bW3fYVJiNiTuagpyB4f/HQ
-X-Gm-Gg: AZFdTZeWFG3Fx5Qeesrg/Ee30iXrMam5Q34yvCebcrTPPfFFzPrkOgOsID6XJHkY75e
-	k+BbHFcUzB5mp3x5/Mmj5TSbuDTnKLIiUvA4WImrnJzSx8br716/MiqvvH0h07JloYSV1wR5rmq
-	/wu6foOqkPhEl/EUqdT+J/nUZmFqHvBcEROuUV2BFJUSTtJLOWyrzevgUnHmqgc1Ub7tLyqgGBS
-	dRxZxZwwLLpnptgAKdkOVlCAlLpL7AAHfvkHzDyvVo2RPtcQPzUSIvJdduzPEyw7Wu4vFRejkMc
-	WWtI3pBRm7Z0diEeI8zOKADreTaGHQnYI330L5uqrtDeVT/FI4MjmL/3tKI74QFaXZJr+BI8X7M
-	OBWykizOZCrYcnvfPWxDZSvnm98Nh6RFxPCz3UCdWfLnqD/VD2LMs5yzuBxQBqMyA5qHt/+DDRM
-	eL7KAn9k9d2Cpxd+63susJLk5vr5f7Tz+1xT5WpYUqBTLZB4OpD2VVCl7WJuhBAKR3X6AZmRyKw
-	a0JWJoBtJRNCREbMxM1FWvvtjg5xEu6qSzUjaib1ksqSLzBV70aCymP1y5zU4TJPVUCUP4Zm6bB
-	aovam0EeR42sxwxyyx9TWrCWpToSh7LUI8P87x3hsv3ZVs8o
-X-Received: by 2002:a05:6000:220e:b0:4e9:3ada:a5dd with SMTP id ffacd0b85a97d-4effe8bb430mr42328456f8f.10.1798619022296;
-        Wed, 30 Dec 2026 00:23:42 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798619024; x=1799223824;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vqeQxEZP9168bs5IwELSzAQux0x05ln7jpKHzx3Lv2Q=;
+        b=S2R6a+62BiGX1KqEcJ0zOz2pgQm0qkK0WRyOzgUF6BNyQXX+zUIIwa+ToUdlSVJWm8
+         ebkVZV7WqkpOl+xWopBOvRP7K1Zh7wODsjaYn01h38GI7LXERfqf2UTFhpgGtEC4at9W
+         EIIEDOUyrwpHlFKsPc04veLSI7I5+KFDYacpZEBFFWS8HP5h5/Egw7Rlig9nfD22OEVl
+         FvKeu/mKB4nboUzEiUUwhFwoMEMDnZlb092WlhgTtEI9mEORppdv0yeixr1B5VYOM1Zp
+         pzaaOLAovWnBO1uxvmHmzwL+AcI+foJ1Xcn2SNuZ88TEVpB/yk8NRK+bX0im5X7T7b92
+         VHZQ==
+X-Forwarded-Encrypted: i=1; AL+hErFiytRYUZaJdTR24onc0w5JRWsSHZFozw/OjfsG8PK2M+x7c+h5eqjSGG1GA9tM/aDb3FHSrDON0nETcxY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF9OUScjYkVvIDKEZKRWWZm9PeerQg04ivp3KYLE8/Pt8TWnUuK
+	UyXXclFp9eSbpmiIJrS+AXNhifCex14TX5DzEi+ayBsny4ia+CjxaPw+
+X-Gm-Gg: AZFdTZfl7fKMbu8uTzJDwvU/CkMHkPLAE12VNT27btrR7hObSD0DKOBgRTveBuDWRe5
+	fKOsfM4ZOJ7Pq2tR7BIUyMZ9Bs5bHhNe+CUIKW+TvqYr44G6xK57n4Xk6p4vptn4SG3VxoYzScO
+	75g03J9HOWTAUrYDMOqYTL7qpj1AyjiZn8hrtFjvTuHmsgGcHXuJgcqfcwRvIKqgJsmDYq8qBWo
+	n2t9envkI8WSMSkIWyHzTRd9JfCn1xI11Et/xD5JXBav+OzICcFtsrwQ9G2OL07m+QXpDj4Oloz
+	B9AxsbuIp/ibPlRiPp7IUCfUezfRku+8LQhzmp+SjzJJA4Qt9y3ZFES9PdrHfMQrKRzn+rOuuAH
+	CNZb0ayNfl+wsaUZOX3kL5VNM0QZC5h6+Y1ljouSLFOLH32Dz8ou752BFh2PI+wpR9wi/3jvmyQ
+	MrGHarUzGq4PrezWbzM7BA9Ufgy+xddZYt5I2qWupU9378luzCT/M+raEnhb0okUuFdZ97AkC2v
+	V0lvZXLLHcyW7KI+CK3HIb4GHWp/juP626MqjZevFxEoH5EiwgF9ey6hnXlaUPs5f4/DEgQqQih
+	MpbbBPHWPnhYlSSLUs09dcl+UzdvGkpT488H7WVp4QpEb+Eq
+X-Received: by 2002:a5d:5f88:0:b0:4aa:e105:381a with SMTP id ffacd0b85a97d-4f00e1d6a2emr41811992f8f.51.1798619023603;
+        Wed, 30 Dec 2026 00:23:43 -0800 (PST)
 Received: from [127.0.1.1] ([79.117.201.4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d3asm73305677f8f.40.2026.12.30.00.23.40
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d3asm73305677f8f.40.2026.12.30.00.23.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 00:23:41 -0800 (PST)
+        Wed, 30 Dec 2026 00:23:43 -0800 (PST)
 From: Josema <jomadeto@gmail.com>
-Subject: [PATCH v5 0/3] Add Magicsee C400 Plus support: vendor prefix,
- board binding and DTS
-Date: Wed, 30 Dec 2026 09:23:27 +0100
-Message-Id: <20261230-magicsee-c400-plus-v5-0-6e6472dd33ee@gmail.com>
+Date: Wed, 30 Dec 2026 09:23:28 +0100
+Subject: [PATCH v5 1/3] dt-bindings: vendor-prefixes: add Magicsee
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,10 +93,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCQAxG4auUrA1kohX0KuJiOvNbI1rLpBWh9
- O6OuvwW7y3kKAanY7NQwcvcnkNFu2koXePQgy1Xk4rug26FH7G35ACnnQiP99m5PXQ5xKDQLFT
- DseBi79/0dP7b5+6GNH1PtK4fnJ7gy3YAAAA=
-X-Change-ID: 20261230-magicsee-c400-plus-59bd1a12e2d0
+Message-Id: <20261230-magicsee-c400-plus-v5-1-6e6472dd33ee@gmail.com>
+References: <20261230-magicsee-c400-plus-v5-0-6e6472dd33ee@gmail.com>
+In-Reply-To: <20261230-magicsee-c400-plus-v5-0-6e6472dd33ee@gmail.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
  Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -108,32 +106,28 @@ Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
  Josema <jomadeto@gmail.com>
 X-Mailer: b4 0.15.2
 
-This series adds support for the Magicsee C400 Plus, an Amlogic S912
-(GXM) based TV box. It includes:
-- a new vendor prefix entry for Magicsee
-- the board compatible in amlogic.yaml
-- the device tree source for the board
-
-The DTS has been tested on a physical device: Wi-Fi, Bluetooth,
-Ethernet, GPU (Panfrost) and SD card detection all work.
+Add vendor prefix for Magicsee Technology Co., Ltd., manufacturer of
+the Magicsee C400 Plus TV box.
 
 Signed-off-by: Josema <jomadeto@gmail.com>
 ---
-Josema (3):
-      dt-bindings: vendor-prefixes: add Magicsee
-      dt-bindings: arm: amlogic: add Magicsee C400 Plus
-      arm64: dts: amlogic: add Magicsee C400 Plus
+ Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+ 1 file changed, 2 insertions(+)
 
- Documentation/devicetree/bindings/arm/amlogic.yaml |  1 +
- .../devicetree/bindings/vendor-prefixes.yaml       |  2 ++
- arch/arm64/boot/dts/amlogic/Makefile               |  1 +
- .../dts/amlogic/meson-gxm-magicsee-c400-plus.dts   | 40 ++++++++++++++++++++++
- 4 files changed, 44 insertions(+)
----
-base-commit: 706f2c822c2e65b77d2be43618f8ad38e89ae495
-change-id: 20261230-magicsee-c400-plus-59bd1a12e2d0
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index 5471a06f93f1..d50862e7e9bf 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -1035,6 +1035,8 @@ patternProperties:
+     description: M5Stack
+   "^macnica,.*":
+     description: Macnica Americas
++  "^magicsee,.*":
++    description: Magicsee Technology Co., Ltd.
+   "^mantix,.*":
+     description: Mantix Display Technology Co.,Ltd.
+   "^mapleboard,.*":
 
-Best regards,
---  
-Josema <jomadeto@gmail.com>
+-- 
+2.98.0
 
