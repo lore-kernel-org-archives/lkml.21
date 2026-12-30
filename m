@@ -1,49 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=150.101.241.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798635566;
-	b=P8U2hfvN8WjhREXbjtwQ7jBAIuzZNuGWBabAqsXO/paukyhHJt+NAjTVUgbfrcpgw6Qt
-	 rPYjjsl1e7r5C2yzQjy506+VDBNX+UZCdfZKC2lxBWgSwdW9w9YsRvyxqKf8u0t0Y0XbB
-	 +1QwtkzDjWTLCMLEU76XtBApUOexph73H8uff6xGh9i9yRxraCt2qFAEoBytu06KBSp7x
-	 hnSMBj9jTA0C8f5BBwaVmmCx0o5cHgSSVcC6jxFq0b4OvgYNr3iJzEMMlpnmwX2mTXltp
-	 3asLqv0I4RPv/XaK1FMx7IlWQzJufb6lUJkN5r8ak29iTegg44t6FrNHLsKMOzXy+Tw==
+	t=1798635581;
+	b=aIyaeQnjsP9217qtj45b+Clrget64XITHzCY5EqDIo+SC/f2Sb2N4sffn0B58hetP3u4
+	 GEOWHByO0xp30FVCFgkwmJ/F3zlMeARtd7M6m62n3Yle7zUDLY7eG/TEanyk75PS0qR1i
+	 DUAKE5Vy5eThHGBovghYb+NAref7s6vZ5gwD6RKoQZigy285BvgUFR9I+kGDvd4sMP0sA
+	 NDZPVTD4hgXBXruwsimuCbuGdyPq4EIky1P17MOZX2NGu0S8A31uGp2+Jr1ayGdVmR4hl
+	 ka7nTE4ePBTQfYeuqdPz3epIBEYzO6ibqUyDidFfkkq7AXKXCRkWjyUAdYbKDE1Zo5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798635566;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-MIMEDefang-action:X-Scanned-By;
-	bh=DFxs9ZgQaAy2K1kLYzfwod/lyBRFl0+SS1uKWAw5M/E=;
-	b=K+tfB34g5YNcjMyXDySUv2uZ3U63Dg9NlddfO/T2q7kKgaqQrNb4nRnhx1MulE6c8hcD
-	 LB2GQTFfjeTChYCMCZHxLWFyKE5oWN8+CUWuNZ1cFDCvNKAzGFf/pIEYaLCuBzMzE9cRl
-	 tlN5sG+PLLfGD3fLQ/NfEX88SGI4ilEglNUOVDEQh/IO0KB4qzKLPoNcKx3PFNQnkOgSz
-	 aMDWDWxNENoy7UxQNv7c8He4E73ymZTV6RL2vuflWxGA/dFl6nI8RYH7YxGriqy4VSesw
-	 ec8K2COS5c+tInUCVagMM9YcaSeJ5y72No0UTsaBOeEVDPMopWWQaeK/b21RAenr8bA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798635581;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=mzRpjCjgN11Y7U/6nOk+QHVw+gFz9d5Sh1vqFeud+KM=;
+	b=EJtBQ2BpakmwWx64/WxzabJFI3PplQk5TUesGWrYVIeQQc3vNFRA1+JaZxQ7AgLbMLXW
+	 JXdzZeJejNNu+ae1TK8vWoWPHcXepy/rWIRrfs7aYRDBZ8YJlsdFSClxpQMZVNJ2SZXnT
+	 ztH5BIRbkX4hP8HmLy9Ul0b+vr1hBb44e0b9H38aUyeZQ49FHtShbSO84LcsgprI6nKPh
+	 0wqPRntl030naS346w3zo2IklIsssxCILf4eXQYi88Uyj9uDc8/cCK8Ho9g7hn504S9TD
+	 V9hdWuIj+7g2n3ULReXenkFMQgGlh7giq9kX0YvaY/Gw0irgVJsKxQQozyyYbHfPAJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=just42.net;
-	spf=pass smtp.mailfrom=just42.net;
-	arc=none smtp.remote-ip=150.101.241.2
-Received: from server.atrad.com.au (unknown [150.101.241.2])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=Yv4V1wdQ;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E8CF606A31F;
-	Wed, 30 Dec 2026 12:59:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E8CF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=just42.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=just42.net
-Received: from marvin.atrad.com.au (marvin.atrad.com.au [192.168.0.2])
-	by server.atrad.com.au (8.18.1/8.18.1) with ESMTPS id 6BUCwQIT007575
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Wed, 30 Dec 2026 23:28:28 +1030
-Date: Wed, 30 Dec 2026 23:28:26 +1030
-From: Jonathan Woithe <jwoithe@just42.net>
-To: Marco Kemmerling <accounts@kemmerling.me>
-Cc: Hans de Goede <hansg@kernel.org>,
-        Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-        platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] platform/x86: fujitsu-laptop: Fix check for missing
- charge control
-Message-ID: <azT_8t8po_meVeyA@marvin.atrad.com.au>
-References: <20261227185242.24151-1-accounts@kemmerling.me>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD3BF606A31F;
+	Wed, 30 Dec 2026 12:59:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD3BF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=Yv4V1wdQ
+Received: from lgs.. (unknown [101.76.242.43])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 72c0580de;
+	Wed, 30 Dec 2026 20:59:22 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: james.morse@arm.com,
+	ben.horgan@arm.com,
+	reinette.chatre@intel.com,
+	fenghuay@nvidia.com,
+	gregkh@linuxfoundation.org,
+	rafael@kernel.org,
+	dakr@kernel.org,
+	andriy.shevchenko@linux.intel.com
+Cc: johan@kernel.org,
+	corbet@lwn.net,
+	ruanjinjie@huawei.com,
+	driver-core@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	dinghao.liu@sdu.edu.cn,
+	guoshanqing@sdu.edu.cn
+Subject: [PATCH v3 0/2] arm_mpam: Free per-CPU error IRQ dev_id on probe failure and disable
+Date: Wed, 30 Dec 2026 20:59:17 +0800
+Message-ID: <20261230125919.1743252-1-liguangshuo@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,71 +67,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261227185242.24151-1-accounts@kemmerling.me>
-X-MIMEDefang-action: accept
-X-Scanned-By: MIMEDefang 2.86 on 192.168.0.1
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2c708a38003a1kunm76f7e5ec9e780
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGU5LVhhJHxoYTkxOSEJKT1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9JVU9IWVdZFhoPEhUdFFlBWU9LSFVKS0hKTk
+	xOVUpLS1VKQktLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=Yv4V1wdQIQRAIlXImNPK2biKG8tIhE/xaAmOFA+hDifIK53wp+neqWGUW5M+03z4PKenBmqejuKWhnaBx3cOa/h5JP+WlSZC5JPunEYJl5na33fMAeC3eAJQ6GdWbko8KvNIII+166m6oZTaRJKy38aeEcaDT77Zzxj08t4SEIE=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=mzRpjCjgN11Y7U/6nOk+QHVw+gFz9d5Sh1vqFeud+KM=;
+	h=date:mime-version:subject:message-id:from;
 
-On Sun, Dec 27, 2026 at 07:52:38PM +0100, Marco Kemmerling wrote:
-> fujitsu_battery_charge_control_add() probes for charge control support and
-> compares the result with UNSUPPORTED_CMD (0x80000000). The result is stored
-> in an int, where that value is negative, so the preceding "< 0" check
-> returns it to the caller as if it were an errno and the UNSUPPORTED_CMD
-> check is never reached.
-> 
-> Machines that have the FUJ02E3 device but no battery charge control, such
-> as the ESPRIMO Q958 desktop, therefore log this on every boot:
-> 
->   fujitsu_laptop: Unable to register battery charge control: -2147483648
-> 
-> Check for UNSUPPORTED_CMD first. Return 0 in that case, because missing
-> charge control is not an error and does not deserve a warning.
-> charge_control_supported stays false, so the battery hook is still not
-> registered. Real errors are still returned and logged.
-> 
-> The bug was found, and the fix and this changelog were written, with the
-> help of Claude Code, an AI coding assistant.
-> 
-> Fixes: 14c8a1451810 ("platform/x86/fujitsu-laptop: Add battery charge control support")
-> Signed-off-by: Marco Kemmerling <accounts@kemmerling.me>
+__setup_ppi() allocates msc->error_dev_id with alloc_percpu(), leaking
+the per-CPU allocation both when probe fails after
+mpam_msc_setup_error_irq() and when mpam_disable() tears down MPAM at
+runtime while the platform driver remains bound.
 
-Ideally the testing would include a machine which supports charge control. 
-Unfortunately I don't have access to such a system.  However, the change
-looks safe for such machines.
+As suggested by Ben Horgan, patch 1 restores devm_free_percpu(), and
+patch 2 switches __setup_ppi() to devm_alloc_percpu() while explicitly
+freeing msc->error_dev_id with devm_free_percpu() in mpam_msc_destroy().
 
-Acked-by: Jonathan Woithe <jwoithe@just42.net>
+Changes in v3:
+  - Add patch 1 reverting commit 4d24145a7833 ("devres: Remove unused
+    devm_free_percpu()") with the declaration in
+    include/linux/device/devres.h (Ben Horgan).
+  - Free msc->error_dev_id via devm_free_percpu() in mpam_msc_destroy()
+    so the mpam_disable() path does not leak it while the driver stays
+    bound (Ben Horgan).
+  - Drop Cc: stable and move commentary out of the commit message
+    (Ben Horgan).
+  - Drop Fenghua Yu's and Jinjie Ruan's Reviewed-by tags on patch 2 due
+    to the new mpam_msc_destroy() teardown logic.
+  - Link to v2: https://lore.kernel.org/r/20261124135843.2276437-1-liguangshuo@mail.sdu.edu.cn
 
-> ---
-> Testing: the same change on v6.12.122, built without warnings (W=1) and loaded on an ESPRIMO Q958: the driver loads as
-> before and the message is gone. Not tested on a machine that supports charge control. On current mainline
-> (a79543c10b20) the file compiles without warnings (W=1), not run there.
-> 
->  drivers/platform/x86/fujitsu-laptop.c | 8 ++++++--
->  1 file changed, 6 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/platform/x86/fujitsu-laptop.c b/drivers/platform/x86/fujitsu-laptop.c
-> index f435371..88252e3 100644
-> --- a/drivers/platform/x86/fujitsu-laptop.c
-> +++ b/drivers/platform/x86/fujitsu-laptop.c
-> @@ -261,10 +261,14 @@ static int fujitsu_battery_charge_control_add(struct device *dev)
->  	 */
->  	s006_cc_return = call_fext_func(fext, FUNC_S006_METHOD,
->  					CHARGE_CONTROL_RW, 0x21, 0x0);
-> +	/*
-> +	 * UNSUPPORTED_CMD is negative when stored in an int, so check for it
-> +	 * before checking for errors. Lacking charge control is not an error.
-> +	 */
-> +	if (s006_cc_return == UNSUPPORTED_CMD)
-> +		return 0;
->  	if (s006_cc_return < 0)
->  		return s006_cc_return;
-> -	if (s006_cc_return == UNSUPPORTED_CMD)
-> -		return -ENODEV;
->  
->  	priv->charge_control_supported = true;
->  	acpi_battery_hook_register(&battery_hook);
-> -- 
-> 2.47.3
+Guangshuo Li (2):
+  Revert "devres: Remove unused devm_free_percpu()"
+  arm_mpam: Fix per-CPU memory leak on probe failure and disable
 
+ .../driver-api/driver-model/devres.rst        |  1 +
+ drivers/base/devres.c                         | 25 +++++++++++++++++++
+ drivers/resctrl/mpam_devices.c                |  6 ++++-
+ include/linux/device/devres.h                 |  1 +
+ 4 files changed, 32 insertions(+), 1 deletion(-)
+
+
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
 -- 
+2.43.0
+
