@@ -1,94 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798639310;
-	b=4QZIHDyDnd3Cm2Lp17M3nahyVj8lSNi6ab3jNaUIoenJZxzQ0ZG1T0BQmwaHyU4dL2HS
-	 sMg7csiUVZyj9wMJWQ9fOHNntky07L7IutYlYoeoQIiMBBeyhHmMA2cC408KKGzh0e4e5
-	 McDnE8yyQIgRgKNY+UXDmp01hPnzx5NiS5Fo7QblxgmmE0p9HGBuaY7OsnZlycBT5vUsx
-	 j8O+kBxluMhWcloK4vxcKyuRxPmF1cgROb7MfMcRoT3MtpKOfIufo4v1Q41wIStsW94p0
-	 3giFvrL19SFXABkxQAEyCXfqEPhAImbRvxgmVO7dTnP5SDutK3VZkgGQ5zP2zSdrihQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798639310;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=HfH9ek3gkM/6UAl4IgwXl8dwoIFd6ZBTlzZwtkuQweg=;
-	b=am1r0donIik8St3Lhd27jEcfYjWYmEqkzRfEomKPAcodf8QTgGNWkXfChaeXPLJBzci4
-	 +VxtyQqK9771/R9HQh4jTI1Z0b0S8ux0cxyw16mgHv8u+3ZXdD70c8Nnjuh1KEfaSESTx
-	 esc5TqZ7zbZRMQOcJ5J16yjRLavPja13OYJcYety0JxPY8oYTxKN9Td4vnREFgIwg0PIA
-	 2hBCJxuUSHRHx7NsdFfYO5izrR0eDc1tLfxGTfzfdyIBUzA9loe2Ce4XiGvyfVOxxvaij
-	 U+g7GCKj8roxrPBAu8WtkiD3JUcHF4etaz/FNyT2xd8mkfImzOiafQdpvPJOqwpbPzQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X9HCSX+W;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798639431;
+	b=yPGTtfa+omtP/9lSbiseD4LM4/z7Hqyk1vWw2I39lU/kHbrIrWXB2AHSaa0OKUpeTOfS
+	 OeKLWMsL2CMlk4hGRb7dcWGd+EDJGyV0Qb5k8frEtR1096X7fgGYqNnYmKpRoRO9BgaF1
+	 0pk09ve1wE49zQUQbc972yU4K4dXgRFaL8ZOn8WDRhNEUmaOq7xo9GZHx9slVVRzUO4SQ
+	 vEAcldQuUExiTMC9pSmVozlRDySjsHcf9CAIQrJaFL8/ZoTQdwoxy/+7Mnnk+cCsL6XY3
+	 AJ/vJNcbsf3FeYi5FyyB7AiyHhS8FX5ktNdEgehVEkGKnwUetEm1+WMv56fJ/SboJBA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798639431;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=cuA5kSb0+SFNdfxXHUD3oGMEDtLTR7wHRfU2I9xxKGI=;
+	b=D6NGHGdH/1g2JuuJfBihnV0/JMDHMjTJ0unxc6yW9ZnT2f3IwitKq+gjAoHyhN2d4lFF
+	 /+OC1uCujBqtNau2qPKqPG7UzKnGh9RbMR6cG/UlXZjVX+LZ77D1C8o8YTVf7tre8z7o4
+	 5W/B5bfJIB/ZjdDiVvmJHSc8zIuCRYojshvD6hRYNtumOySGy4u1Tf12wLxNfJDQH/ktd
+	 Wu0LYg95DsdEiamFOEP1s8pYrd7aSUuMWB4aj07vuDMhr3up3tY/fJw7INZTa0x9VP9bS
+	 JE80uAgyRieW8LVWSH1rEgOq9yZH/wy6L4yWM3Tkm62DhlsCMi72sgirvmDbijWGUFQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkaBAZMf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C722F606A31F;
+	Wed, 30 Dec 2026 14:03:51 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkaBAZMf
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798639431;
+	b=eEofnGOS6s5BEYw1zDu3TwZFxNxd+LFI2xdqnSFCtU8QugRLHRXowgJDV0vHwuJ6WFsU
+	 8JlFZzrnhdMZuLQN53TBu89xAaMfNVM2/qUGqZzKFxA0NWQ4AOneS3ul9EykrsLPXcdBV
+	 6CBt0WQboj0X+dglpUNAixVv972RTUPvEiZO1Rj7qZPyuVAFLfy59RlpQ5FFGOTS4p+ZK
+	 EM6qU6o2hg9LXcuyUN5anS7AmFD8QEr77DsRaXDctGd1VOZOdH5XFMNTszwK1Qr2OavU6
+	 rqP3+vVHPs7Ee7M/P+QZWx0RLkd2gO0rWF5LaJ2hs2pr9p1YHU3lo7egSz/7GY3Kqug==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798639431;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=cuA5kSb0+SFNdfxXHUD3oGMEDtLTR7wHRfU2I9xxKGI=;
+	b=IleaMyF25cEq+VIFCeZ+EEGBQ9zEZI5LqFkyDUt+0BFOsq/XIGapWxJ56wTEndkUnvil
+	 f7cFNX7FrRI3WeDd9CtFghwW9VTzj9TbsPVIQLrilDf+/vQYIN3DiLdpbDeKB8EO1h/tq
+	 evFmXKt8li3dYXquLyy0hqjjbfplPH2GX2SkOLcVXWd9MZJrFFbwHMO6ym9MKR3Jzbkek
+	 Q5qQdMgIAFeXaWH0mb2j///D/pn6Wz/LqmkU7EhpwQ6dx79AvhBvzCYcWYUJPTn0V+YbU
+	 Bv4k+P1ZB+sOoVFfKUoOwafnrE0GSwOrTaSOBYwYTNTnmW5gcHYOkb0kp6N8jcIfyFA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0C98606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 14:01:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0C98606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X9HCSX+W
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4f15bc78ad7so2293831f8f.0
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:01:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798639308; x=1799244108; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HfH9ek3gkM/6UAl4IgwXl8dwoIFd6ZBTlzZwtkuQweg=;
-        b=X9HCSX+WOc7pXMhJf94eVahV8jARjpNho8zvxR8fjLdQOHPZ1xsQEFkFpmap2YzxDN
-         0UG7nO8equhMcpEO3JzHGIPfAp235UE8wPeTGfq62QdyJVUbE9uFChgN+xJPlFP8zXyx
-         4AEo1PqsdeXaEhqCLubAHjwITpHx6UGaUnoXlG6A2nIZYHBNPu2sad4FCTt1YTdK7AIx
-         Cj5vlrJ+U2sVdrVxm03I7gZWaR9WoMHSSSgVxZfPsWx768Ttb5PTMWirH3YAngn+dHlT
-         pifx/hLD9uYmJcOqgPgUXqdsX7iWAxlqOG32OV2QZhiYddXDYRcWEuSg9IelGQwQWCpn
-         jaAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798639308; x=1799244108;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HfH9ek3gkM/6UAl4IgwXl8dwoIFd6ZBTlzZwtkuQweg=;
-        b=F95TKsTkJxs+isfOo0bBfOKqsk6uhRIOQ3OG3zBaZOO8qoXJ/G7mzYpXK6Mqor42Bo
-         U03jsjOuvF0LKOAI/+sQiI9rPVVGguhXq+xZVYBSpQdkhlbTKOJL22jggzKGEcWNV9EM
-         34cowuw6spXp3wuU6Wmgf9ZRkqu6FKnxCY3iUUybH52B2Sj3mrZxwTgETfZ9bxzN3w6I
-         W+NqkNpHRczUe3K+NfEaAvoXkUXiCSLq6HbxPtlEezp3YxHwV1kMwk2SH9qZQbhZi8kV
-         Eu8QYdOyXdIlOqcaUprAJCDRBMcnIMGq4G3pE7ab2iBgPAjVeBL45LORRDiLQBSuQaum
-         04Gg==
-X-Forwarded-Encrypted: i=1; AL+hErFp3Mwd900FaLM1mfu6KHPZsPC1yVvrIViI6uon4uhAh2mrRkGgycQtTJii8SiZaku1xpeebyukephJFrE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG01w1RUYfhfMWQCI+DClEDmQpSFJDpHX+AmW5fGazlB9u81PqV
-	YmUCsPpC0Kxk0hKMKXBLXeB8oJj0o9GYqaAyCkc2VrOPSkPN2aO+BdbQ
-X-Gm-Gg: AZFdTZcwO8tC3KFwqq+7PNMq6WrhR6W6FbitVVDeeKBHgnLMqJZYFl7T2xfoQuSQ31c
-	b0Q/zgrlSV8lOK8ccCMrsaCcLU5MKnfQ4Y1bGbIYYw10qZZQeio9h/AcFOIhsTjTlkG6LD3d/Ji
-	UA0Uqe0UY4d8fD3x2N/kMIbwZvTtCBRScOOp+Q7gQWqTgfnaNGbDk68k3ytG1qe1/vls/SGE+3O
-	zLk+JdneDvbDOCPsfkF8HoNVBXg+N+gcrVDcJtj5J0PpWJiQca3hAVIOe5kcsYXzabXkcbE7k5G
-	64nl7vE37JWFfFpqXCHbs5AQ/8XnZvmjcgri/8vH2p8TWSjw1mT/7p583h1eCyc5pSxg+e8p7Nn
-	kFOVftfIRUfWqIMdAhw4QLLSZIJ+Ox5zIJkPVug/YSQQSjUOIaFXoTQAgGkNlfRcprEh2CyWANM
-	mI29xFgrcqrPR/hCJU0IfRcc8xiU5ZfBEGHurEVutznLiIIKL3zwOOgUAS4dhlHIJ0xxLL6nx84
-	OX6WBeBMxc71FNknj+l3s2ViIzZ6pBlzxfJIwWVw/SjeLVMnhyyDE2yFHUxlpg8i4Eh3bg7jfKb
-	NqPa9WH24G3vibuCsUW8QybiBsx4Hsly6qpylz7S2R565oKj94KfWUoujr55ZNRi3SAf3yg=
-X-Received: by 2002:a05:6000:2f86:b0:4eb:b9bb:6c48 with SMTP id ffacd0b85a97d-4effe8b8679mr40511603f8f.33.1798639307867;
-        Wed, 30 Dec 2026 06:01:47 -0800 (PST)
-Received: from 192.168.1.242 ([41.82.70.235])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13f133095sm36713940f8f.14.2026.12.30.06.01.46
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 30 Dec 2026 06:01:47 -0800 (PST)
-From: Alassane Ndoye <aloutndoye.an@gmail.com>
-To: mhocko@suse.com
-Cc: akpm@linux-foundation.org,
-	rientjes@google.com,
-	shakeel.butt@linux.dev,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Alassane Ndoye <aloutndoye.an@gmail.com>
-Subject: [PATCH] mm, oom: drop the VM_FAULT_OOM warning from pagefault_out_of_memory()
-Date: Wed, 30 Dec 2026 14:01:26 +0000
-Message-ID: <20261230140126.36833-1-aloutndoye.an@gmail.com>
-X-Mailer: git-send-email 2.54.0
+	by smtp.kernel.org (Postfix) with ESMTPS id DDCAA1F000DA;
+	Wed, 30 Dec 2026 14:03:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798639431;
+	bh=cuA5kSb0+SFNdfxXHUD3oGMEDtLTR7wHRfU2I9xxKGI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=KkaBAZMfS8wlu99LuYBpBiJaGO5+hA2rAcj1t4Zdt8i5I5PPRopT3Btt16/Xetl8V
+	 IlKD2ZrRfqmU6fmOPDBPkzs+PI7nn3ah/mJY19838CVTRv13WoTFWUCanSkcchp8kl
+	 XbPrH4IMGTJIoXXCh3LJlgawBOcdrOtwFYp8FnuuiCXnx7lALr06V7tNcab8iKeHom
+	 XrH0WGdCcB2o0e3aXryuFjsjqd7ITuwVSDOVWFFMN1wmHU3DDdbpzzVTcpIGzjhXU7
+	 ltIZ8bmFj/mLjFdCLxQ5aVaYNKwmPgoeD2HEZqcWltf/3hynf8+9/QDOD3ybKC+HxI
+	 KL2+Gq4NByEMQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3DF1258B57;
+	Wed, 30 Dec 2026 14:03:50 +0000 (UTC)
+From: zengwenzheng via B4 Relay <devnull+zengwenzheng.ncti-gba.cn@kernel.org>
+Date: Wed, 30 Dec 2026 22:03:48 +0800
+Subject: [PATCH] tty: pty: Send flow control characters while output is
+ stopped
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,70 +83,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261230-pty-xchar-v1-1-4204734223e0@ncti-gba.cn>
+X-B4-Tracking: v=1; b=H4sIAEMPNWsC/yWM0Q6CMAxFf4X02SasIKK/QnzYZpWaOEmLBkP4d
+ zd9PPeenBWMVdjgVK2g/BaTZ8rgdhXE0acbo1wyA9XUOWpqnOYPLvlSbPc9ddS3rjkcIfuT8lW
+ WX2s4/9le4c5xLoFiBG+MQX2KY5keXhJs2xdgxibUhAAAAA==
+X-Change-ID: 20261230-pty-xchar-458262841379
+To: gregkh@linuxfoundation.org, jirislaby@kernel.org
+Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ teel4res@gmail.com
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798639429; l=3044;
+ i=zengwenzheng@ncti-gba.cn; s=nctigba01; h=from:subject:message-id;
+ bh=oNhu3knLlcmwka/JUdI9HgvYhc3p14DmGNlM9mGESeI=;
+ b=b+xj953Lkbpnv92k8x7UuqeRlhXKq25rE0kHajql4BDRQL3Do7Tc4lmj2UAN7N2iXXiQQZDvd
+ TUdWvdP4odaDSA7NOldOYf73E7u6z1glY5XLxY+WgMT1bMdkWRyWuls
+X-Developer-Key: i=zengwenzheng@ncti-gba.cn; a=ed25519;
+ pk=mzZOBwIIcXrlIx91GE+d+0VlVsFSE6X9j6CF09cRh+8=
+X-Endpoint-Received: by B4 Relay for zengwenzheng@ncti-gba.cn/nctigba01
+ with auth_id=2044
+X-Original-From: zengwenzheng <zengwenzheng@ncti-gba.cn>
+Reply-To: zengwenzheng@ncti-gba.cn
+Content-Transfer-Encoding: 7bit
 
-pagefault_out_of_memory() prints
+From: zengwenzheng <zengwenzheng@ncti-gba.cn>
 
-  Huh VM_FAULT_OOM leaked out to the #PF handler. Retrying PF
+After tcflow(fd, TCOOFF), TCIOFF and TCION succeed on a PTY but the
+peer never receives the STOP or START character, even after TCOON.
 
-when a page fault failed with VM_FAULT_OOM and there is no cgroup v1 OOM
-to wait for. Commit 60e2793d440a ("mm, oom: do not trigger out_of_memory
-from the #PF") added it to notice faults that return VM_FAULT_OOM without
-a failed allocation.
+Without a send_xchar callback, tty_send_xchar() tries to restart
+output before calling pty_write(). TCOOFF prevents start_tty() from
+restarting output, so pty_write() returns zero and the character is
+lost.
 
-It also fires when nothing is wrong with the fault path. If the only task
-in a memcg has oom_score_adj set to -1000 and the memcg is at its limit,
-the charge fails and each fault ends up here. The OOM killer has already
-reported that there is no killable process by then. The warning adds
-nothing to that. It names neither the task nor the fault handler, so it
-is not much help with a broken handler either.
+Implement send_xchar for both ends of UNIX98 and legacy PTYs. Push
+the character directly into the peer's flip buffer without changing
+the flow control state or allowing ordinary writes to proceed.
 
-Drop it, along with the fatal signal check that only guarded it. The
-fault is retried as before.
+Developed with assistance from OpenAI Codex.
 
-Suggested-by: Michal Hocko <mhocko@suse.com>
-Link: https://lore.kernel.org/all/azTn6LM9GN9YkXrs@tiehlicka/
-Signed-off-by: Alassane Ndoye <aloutndoye.an@gmail.com>
+Reported-by: Cheng Yongkang <teel4res@gmail.com>
+Link: https://lore.kernel.org/r/20261115163638.226086-1-teel4res@gmail.com/
+Signed-off-by: zengwenzheng <zengwenzheng@ncti-gba.cn>
 ---
+I tested both ends of UNIX98 and legacy PTYs in x86_64 QEMU.
+With output stopped, the peer received neither character before
+the change and both characters afterwards. Ordinary nonblocking
+writes still returned EAGAIN until TCOON.
 
-Notes:
-    As discussed in the RFC thread linked above. I am dropping the
-    throttling part of that RFC.
-    
-    Tested in an arm64 VM with a small custom config: the warning is gone,
-    the OOM report is still there, and test_memcontrol passes 19/19.
-    
-    Also applies to linux-next. oom/for-next needs git am -3, because the
-    line after the function differs there.
+This addresses the PTY part of the report only.
+---
+ drivers/tty/pty.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
- mm/oom_kill.c | 12 +-----------
- 1 file changed, 1 insertion(+), 11 deletions(-)
-
-diff --git a/mm/oom_kill.c b/mm/oom_kill.c
-index e025efb35..29768246e 100644
---- a/mm/oom_kill.c
-+++ b/mm/oom_kill.c
-@@ -1216,17 +1216,7 @@ bool out_of_memory(struct oom_control *oc)
-  */
- void pagefault_out_of_memory(void)
- {
--	static DEFINE_RATELIMIT_STATE(pfoom_rs, DEFAULT_RATELIMIT_INTERVAL,
--				      DEFAULT_RATELIMIT_BURST);
--
--	if (mem_cgroup_oom_synchronize(true))
--		return;
--
--	if (fatal_signal_pending(current))
--		return;
--
--	if (__ratelimit(&pfoom_rs))
--		pr_warn("Huh VM_FAULT_OOM leaked out to the #PF handler. Retrying PF\n");
-+	mem_cgroup_oom_synchronize(true);
+diff --git a/drivers/tty/pty.c b/drivers/tty/pty.c
+index cece2efa5868..a230883b51f7 100644
+--- a/drivers/tty/pty.c
++++ b/drivers/tty/pty.c
+@@ -116,6 +116,12 @@ static ssize_t pty_write(struct tty_struct *tty, const u8 *buf, size_t c)
+ 	return tty_insert_flip_string_and_push_buffer(to->port, buf, c);
  }
  
- #ifdef CONFIG_MMU
++static void pty_send_xchar(struct tty_struct *tty, u8 ch)
++{
++	/* Flow control characters must pass even when output is stopped. */
++	tty_insert_flip_string_and_push_buffer(tty->link->port, &ch, 1);
++}
++
+ /**
+  *	pty_write_room	-	write space
+  *	@tty: tty we are writing from
+@@ -493,6 +499,7 @@ static const struct tty_operations master_pty_ops_bsd = {
+ 	.open = pty_open,
+ 	.close = pty_close,
+ 	.write = pty_write,
++	.send_xchar = pty_send_xchar,
+ 	.write_room = pty_write_room,
+ 	.flush_buffer = pty_flush_buffer,
+ 	.unthrottle = pty_unthrottle,
+@@ -508,6 +515,7 @@ static const struct tty_operations slave_pty_ops_bsd = {
+ 	.open = pty_open,
+ 	.close = pty_close,
+ 	.write = pty_write,
++	.send_xchar = pty_send_xchar,
+ 	.write_room = pty_write_room,
+ 	.flush_buffer = pty_flush_buffer,
+ 	.unthrottle = pty_unthrottle,
+@@ -723,6 +731,7 @@ static const struct tty_operations ptm_unix98_ops = {
+ 	.open = pty_open,
+ 	.close = pty_close,
+ 	.write = pty_write,
++	.send_xchar = pty_send_xchar,
+ 	.write_room = pty_write_room,
+ 	.flush_buffer = pty_flush_buffer,
+ 	.unthrottle = pty_unthrottle,
+@@ -740,6 +749,7 @@ static const struct tty_operations pty_unix98_ops = {
+ 	.open = pty_open,
+ 	.close = pty_close,
+ 	.write = pty_write,
++	.send_xchar = pty_send_xchar,
+ 	.write_room = pty_write_room,
+ 	.flush_buffer = pty_flush_buffer,
+ 	.unthrottle = pty_unthrottle,
 
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
--- 
-2.54.0 (Apple Git-157)
+---
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+change-id: 20261230-pty-xchar-458262841379
+
+Best regards,
+--  
+zengwenzheng <zengwenzheng@ncti-gba.cn>
+
 
