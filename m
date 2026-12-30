@@ -1,60 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.160
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798592600;
-	b=R3I1rSLsquDEvB0WWjsweE74aHTp6nNa5c/n8jhPrnX75MTf8LWfwjVJUT7XMY/SYIiN
-	 hNP8VI2FWmD3gdTF4GSrn8CbYKTBi9R4eWFFvUPce6k9mZ8Veegjr2UkUxQfOR3L3SaoL
-	 8VxnVE0jTky2ruTfY/GiD54zUqHS8FX2VUfBr/mgkHm8AvMJrUZ/6McW3kjCdNAoH4v19
-	 s7hf6ZJvvQE0oKn1N4wwbVYs5YEK4rp5A9bdHZKtjfxuuTlY71Kvx49tGT9youqV2ghD+
-	 l6XNYopeUNHVpRjoCfMn1LP2YCJgrJA9t7ro/Vu/kRyGStQmBsFV6OicE15+hoLS9RA==
+	t=1798592806;
+	b=IgUnrpMFb7tY/3F6qgb80LdnoQ7gwCYqSy+lev++YWpeZBdvXuMUkHfMuCFdUMPzVX66
+	 uHcvbSBzLqp6Zc8M6vYxxjdlEUwlx+1vTQDBddxw1pp19DL+LxZy+f+xXtyzzgt5hb6GP
+	 soxWLyetDHNOt5NqnMj08p+XwB5QG6arxhN8MIqLsCMM7IsUNROIcfHgC3mLgxeUthxbL
+	 QyhpFlPdY9TWC+21i3vf2MXJvpIoN24WXeJXJs24mG7jkHv7nRva7pFstXru1F+Mq04PR
+	 fMXCQzdezOea9EVb9ZBRcqBrQUlcAWCV4YkkCp7fr40C47Z17iwDM8fvo6/BiUi8FDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798592600;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798592806;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
 	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=F6mbLwr4pqekxWy44VsZoSwScfYB1851T1qRe+l1p3k=;
-	b=2vATn3q8CDvtZr/j/uzqc9gOb7NCNcO+cfD97ngFyF3XZ97nPGVBJ6jl8CYBYwv5SZDW
-	 A+EF8naN7VX9jOdVTfDDkSDtFyWJOMTZzaQuvCicHMKsIf0VL2eezbfA6nZAYi48FwvQa
-	 7NUlRyccMGDpYhTLGmiWAjx5Gm+plVjWVSUarB4thF7L2EexR2lrgxg6o42APgOM/lDaA
-	 bnI4jTZ/LCQ69b4RJ0pu7DvMW9cHGNQ7iotlfwXFLvxgx4hTOHE+Lj9fIIPdlEGcBLFZ+
-	 D81o1J1eXniJwF3IvDPfkI9raSq/vjb2tmTHu5B7WwZV0uD6NjkdIXH2UIoVCL10rBg==
+	bh=6yA7SCMgXEVXWni++AfjlBIk/mF1Veog3ceUPlB96dI=;
+	b=MOYbBr5Zk7XbRFT66/a0zyBw5U0A/D4MDwOBaOiBI4HmNEKXPvhAmE6m63eIc4gFBf7Q
+	 1flPL4aJv6R4RM33X3hxlyWIGnhvbiVRJxyBRO0cTXEBc9iIgYXoDdY00+YuACm94Z5JW
+	 rtIUXByJf5tKAPXKJG/8fmefxXpEwuxL+XhBWfrWbT6LTzLxBSeHj21TGGXnF002SwjQc
+	 W/sgJf+Ono2R1gCwgSxnYDJ/t0uq5+X5WuDbeMY38N2lq0kZg/5hstFN5FlshT+zhpN+F
+	 OZfHQ/9VhNRch9qjdMHqkrL3l3+ccciawLXcTxbHnlneyNUoib0Fj2znsEZFBIgDODQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gBeEbd2f;
-	arc=none smtp.remote-ip=91.218.175.160
-Received: from out-160.mta0.migadu.com (out-160.mta0.migadu.com [91.218.175.160])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DeXsYQg4;
+	arc=none smtp.remote-ip=95.215.58.226
+Received: from out-226.mta1.migadu.com (out-226.mta1.migadu.com [95.215.58.226])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66FBC606A686
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 01:03:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66FBC606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5151B606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 01:06:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5151B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gBeEbd2f
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DeXsYQg4
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=v6g4a0gCgM7arAjW6th8NcUSxe2Y48QW8QLaILyTKhU=;
+DKIM-Signature: a=rsa-sha256; bh=6yA7SCMgXEVXWni++AfjlBIk/mF1Veog3ceUPlB96dI=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798592596; v=1; x=1799197396;
- b=gBeEbd2fNd971dSm4f8cyJcehHHbuXD7YH+Jw+GVckqJplcIGvPcba4hU5givMgXJGfn2vtl
- +0HrJCIdJOAk6pjVni3wnJytHRF7ZnNg0yq9sH5T/muOzaR2iZ3kfa+e+TkeJWN9+iCg3TcMiE6
- PMzUtAi9fJOvPyRF91CzRj88=
+ t=1798592803; v=1; x=1799197603;
+ b=DeXsYQg4+Lx5KZ4z3VmB9O9RGA+W1rs0b7XyekSa3gTFb0XSLnrfS1TBchbCVPRuajUkriE4
+ 92L2afVoFGXJpyOxM5AZ/EAX9uluOz2ONIVoQQH47pQJE839Z6nonzBr1Dadr2q7YNOQOPV6g4x
+ GcCclPPn0fl/OSo09mrtcpBU=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 834b218a486b907f;
-	Wed, 30 Dec 2026 01:03:16 +0000
-X-Mizu-Trace-ID: 834b218a486b907f
+Received: by smtp.migadu.com with ESMTPS id d13de5edcc3818ed;
+	Wed, 30 Dec 2026 01:06:43 +0000
+X-Mizu-Trace-ID: d13de5edcc3818ed
 X-Migadu-Flow: FLOW_OUT
-Date: Wed, 30 Dec 2026 01:03:17 +0000
+Date: Wed, 30 Dec 2026 01:06:44 +0000
 From: Bradley Morgan <bradley.morgan@linux.dev>
-To: 1850029304@qq.com
-CC: alexander@mihalicyn.com, brauner@kernel.org, linux-fsdevel@vger.kernel.org,
- linux-kernel@vger.kernel.org, ptikhomirov@virtuozzo.com
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v2=5D_nsproxy=3A_fix_pidfd_setns=28=29?=
- =?US-ASCII?Q?_TOCTOU_between_access_check_and_snapshot?=
-In-Reply-To: <tencent_E21C57DD858C7ED1CF68B799923239DFF107@qq.com>
-Message-ID: <15C1939C-5881-453C-94C9-A8993EE924BF@linux.dev>
+To: eyupcanakman@gmail.com
+CC: alx+linux-man@kernel.org, brauner@kernel.org, ebiederm@xmission.com,
+ linux-kernel@vger.kernel.org, linux-man@vger.kernel.org, oleg@redhat.com,
+ raphael.bauer@atsec.com
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH=5D_signal=3A_make_sigtimedwait?=
+ =?US-ASCII?Q?=28=29_sleep_again_after_a_spurious_wakeup?=
+In-Reply-To: <20261229184043.15571-1-eyupcanakman@gmail.com>
+Message-ID: <E57F0197-9062-4298-A045-8BCD87C7C587@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,145 +69,46 @@ Content-Type: text/plain;
  charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On 28 December 2026 09:43:17 GMT, Syh-Xiong <1850029304@qq.com> wrote:
->validate_nsset() checks access to the target task with
->ptrace_may_access() and then snapshots the target's nsproxy and
->credential user namespace. These operations are not atomic:
+On 29 December 2026 18:40:43 GMT, "Eyüp Can Akman" <eyupcanakman@gmail.com>
+wrote:
+>On 12/29, Oleg Nesterov wrote:
+>> Well, this is even simpler. A thread T sleeps in sigtimedwait(), a
+>signal
+>> comes and wakes it up. Another thread calls get_signal() for any reason
+>> and dequeues that signal. T returns EINTR.
 >
->- ptrace_may_access() only holds task_lock() for the duration of the
->  check. The target task can concurrently exec(), setns(), unshare(),
->  change credentials, or transition its LSM credentials between the
->  check and the snapshot.
->- nsproxy is sampled under task_lock(), while cred->user_ns is read
->  afterwards under RCU only. Credentials and nsproxy can change
->  independently, so the resulting namespace set may combine state from
->  different points in time.
->- pid_task(pid, PIDTYPE_PID) can return a different task if a non-leader
->  thread executes and takes over the thread-group PID in de_thread().
+>I can reproduce that one too. It gave about 12000 wrong EINTRs in 20
+>seconds, and none with the patch.
 >
->As a result, the state checked by ptrace_may_access() may differ from
->the state whose namespaces are installed, and by the time commit_nsset()
->runs the target may have changed again. The active pid namespace is
->fixed for a live task (setns()/unshare() with CLONE_NEWPID only update
->nsproxy->pid_ns_for_children); get_pid_ns() is only needed to keep it
->alive during validation.
+>> How come? That comment didn't change this behaviour.
 >
->Fix this by pinning the target's cred and nsproxy before the access
->check, deriving user_ns from the pinned cred, and verifying after
->ptrace_may_access() that the pinned objects are still the current state
->of the task and that @pid still resolves to @tsk. The pinned objects are
->immutable and cannot be recycled while references are held, so pointer
->identity proves that the check and the installation refer to the same
->task state. If a concurrent change is detected, fail with -EAGAIN so
->callers can retry against the new state.
+>The general behaviour is older, so the tag is wrong. The reporter's case,
+>one signal and two waiters, does come from that commit.
+>__set_task_blocked() now runs before the dequeue and wakes the second
+>waiter for the same signal.
+>
+>> signal_pending() can be true due to TIF_NOTIFY_SIGNAL. in this case
+>> do_sigtimedwait() will spin "forever" in a busy wait loop.
+>
+>The loop ends when signal_pending() is true, so it doesn't spin. With an
+>io_uring timeout during the wait, sigtimedwait() returns EINTR at once,
+>with and without the patch. That case would need ERESTART_RESTARTBLOCK,
+>as you say.
+>
+>> IMO this isn't worth the trouble.
+>
+>Then I'll drop the retry. Dequeueing before the mask is restored is
+>enough for the reporter's case. It failed in 20 of 20 rounds before and
+>in none after. With more signals pending, wrong EINTRs remain.
+>
+>Would you take that smaller change, or should I leave it?
 
-Looks good, cheers
-
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
-
+Sorry for chiming in at around the end of the review, but I don't think
+this should be persued much further, it's not really worth the bother I
+don't think, but sometimes I'm silly so feel free to correct me if
+something I said here is wrong
 
 >
->Fixes: 303cc571d107 ("nsproxy: attach to namespaces via pidfds")
->Signed-off-by: Syh-Xiong <1850029304@qq.com>
->---
-> kernel/nsproxy.c | 40 ++++++++++++++++++++++++++++++----------
-> 1 file changed, 30 insertions(+), 10 deletions(-)
->
->diff --git a/kernel/nsproxy.c b/kernel/nsproxy.c
->index 2dcf105e8ee2..117cb596e600 100644
->--- a/kernel/nsproxy.c
->+++ b/kernel/nsproxy.c
->@@ -14,6 +14,7 @@
-> #include <linux/nsproxy.h>
-> #include <linux/ns/ns_common_types.h>
-> #include <linux/init_task.h>
->+#include <linux/cred.h>
-> #include <linux/mnt_namespace.h>
-> #include <linux/utsname.h>
-> #include <linux/pid_namespace.h>
->@@ -409,6 +410,7 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
-> 	struct pid_namespace *pid_ns = NULL;
-> 	struct nsproxy *nsp;
-> 	struct task_struct *tsk;
->+	const struct cred *cred;
-> 
-> 	/* Take a "snapshot" of the target task's namespaces. */
-> 	rcu_read_lock();
->@@ -418,11 +420,6 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
-> 		return -ESRCH;
-> 	}
-> 
->-	if (!ptrace_may_access(tsk, PTRACE_MODE_READ_REALCREDS)) {
->-		rcu_read_unlock();
->-		return -EPERM;
->-	}
->-
-> 	task_lock(tsk);
-> 	nsp = tsk->nsproxy;
-> 	if (nsp)
->@@ -433,13 +430,14 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
-> 		return -ESRCH;
-> 	}
-> 
->+	cred = get_task_cred(tsk);
->+
-> #ifdef CONFIG_PID_NS
-> 	if (flags & CLONE_NEWPID) {
-> 		pid_ns = task_active_pid_ns(tsk);
-> 		if (unlikely(!pid_ns)) {
->-			rcu_read_unlock();
-> 			ret = -ESRCH;
->-			goto out;
->+			goto out_unlock;
-> 		}
-> 		get_pid_ns(pid_ns);
-> 	}
->@@ -447,8 +445,26 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
-> 
-> #ifdef CONFIG_USER_NS
-> 	if (flags & CLONE_NEWUSER)
->-		user_ns = get_user_ns(__task_cred(tsk)->user_ns);
->+		user_ns = get_user_ns(cred->user_ns);
-> #endif
->+	if (!ptrace_may_access(tsk, PTRACE_MODE_READ_REALCREDS)) {
->+		ret = -EPERM;
->+		goto out_unlock;
->+	}
->+
->+	task_lock(tsk);
->+	if (tsk->nsproxy != nsp) {
->+		task_unlock(tsk);
->+		ret = -EAGAIN;
->+		goto out_unlock;
->+	}
->+	task_unlock(tsk);
->+
->+	if (pid_task(pid, PIDTYPE_PID) != tsk ||
->+	    __task_cred(tsk) != cred) {
->+		ret = -EAGAIN;
->+		goto out_unlock;
->+	}
-> 	rcu_read_unlock();
-> 
-> 	/*
->@@ -522,11 +538,15 @@ static int validate_nsset(struct nsset *nsset, struct pid *pid)
-> out:
-> 	if (pid_ns)
-> 		put_pid_ns(pid_ns);
->-	if (nsp)
->-		put_nsproxy(nsp);
->+	put_nsproxy(nsp);
->+	put_cred(cred);
-> 	put_user_ns(user_ns);
-> 
-> 	return ret;
->+
->+out_unlock:
->+	rcu_read_unlock();
->+	goto out;
-> }
-> 
-> /*
 >
 
 --- Thanks!
