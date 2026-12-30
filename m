@@ -1,63 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.14.17.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798644469;
-	b=u42dIUW5R7WOgpeUbqvLfBfqJ6Ij3UPU+eulRkpF7nYa1ii9IF8X/dzyt+jD0/B5sxwJ
-	 MUsCZNp3038GSCMv4OPN+bEqnqPadAJTVHUsbx4KNtYQ2T5Rfysfup5q4nbjjl0l6W/b2
-	 SsXbfuH1gWIwVr+XfG0ErW/FJjKE5/w0F4T26OxvPQz/xRHx08TVLX00+HzJGy2FitHvV
-	 qXSO5AfsyE4Ffqd97AQvmGDI1ua9oj9vl6OXKAy3eax7khoHlQRStJFYAiuBqgcmJlwb9
-	 5DnqP4A2tWbnKbh4Cre7DmTCrJUj0qDoFImI3/1QOPzOWaO7EezzYAK6AHzeDIrua2Q==
+	t=1798644565;
+	b=N5pqwMdq2mW9aRzV76NMclvJ48gleiqjSJbO0VIZSZjvrhvOC/2U9UBUo4CmqOmMYumz
+	 mmfqkevfS7mXkf03pRW2OXtfMgCEz2aqwt6brjaKBAO+NvZqaBqZ0Cj4nsI3dnH2ZkCf4
+	 Rdzjf+u215ZoA283vaAZyLpCIprxSqCdeudJ49Xbp/CMgcGq5NRbB5U/RRTo9l5LpbfRt
+	 qigmIAIRu5G/Z5lxZQ+4iVvTxfKjNmbm2g0dVVDS2neAmazN9/pIfm4TqRBQOcMGwjkgg
+	 DDBMe5xaGREQXMLOH7M9a4P+5VPpjbI2v4la9DScOw1e+x7aMuYluSKWP+LK1yO974A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798644469;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=H4tcE1YIBGPGyuQdrQi6q8ZiXr4pHXv/nkOVrDPoing=;
-	b=COSmPsYFcaKZUgMsbPT/oglPCJSXVehbLfAy4Qi0/n+pcMrwYx7CNVTrvePviRmFyk/Q
-	 D8HsjI5dS6bFaiTgFyVIIsq91jLXO/16RLAIkDu0kQ4pfjRcPElmiQuqRto2S9kbQSHSi
-	 J2p+DxfRD0pftaX3/w3hZKf+fiwLXd8/amW9CWuyQxewhO+4LWWtC9Wut9IKmgKKs3QjS
-	 f+xmfe43FSoRLRH0Yi9BbT1FfiWwYAa+lPBlupEMOfseK1mtGKwcaP2lDaSPEWf2YA4DP
-	 KL2HnQnzQ9oK4chd+2B1VHLKlhtRhgLL4O/YmN2tsduDAseTrdYZSzJu/DE0IBPO+EQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798644565;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:DKIM-Signature;
+	bh=o6qqhL2L6VML6BgNeVjmR6a6znz2um7UaUooZpcWNdE=;
+	b=eWY77+QfnXgjP1mWU9SrgsZf/YrzKG/FDX/F8MJSTxOwGnw7uHNuEJZM+Jzd7vsJg39B
+	 jHEWmsk2RejnsqagB/Fg9B4L+HOxEoSKl0FiRElI5q9Hc46LTfRAcTIhuJCcRhYK4Ymw/
+	 /JnvNnZu2pMW8XAUdfrHX5zLwfON06ocmZXeDRsbjH+RJYR2QVeYwrZS/WoHIlTsLcR4g
+	 DTiFdePXLLqRNmCo1v2wY7ugYMf28WVAoOdY2ItjY7boWcOWZJUgwEYnMempIZ8en6WYp
+	 /30rQZxFrP6YOiaIbHokCzRMfOiYxF0tesUP6AeXjuWF6cGKQWAZNOJlGOUjlfKkFtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=DV39KmF1;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	dmarc=pass header.from=molgen.mpg.de;
+	spf=pass smtp.mailfrom=molgen.mpg.de;
+	dkim=pass header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=c5SmaDLd;
+	arc=none smtp.remote-ip=141.14.17.11
+Received: from mx3.molgen.mpg.de (mx3.molgen.mpg.de [141.14.17.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D72606A31F;
-	Wed, 30 Dec 2026 15:27:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7D72606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FB17606A31F;
+	Wed, 30 Dec 2026 15:29:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FB17606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=molgen.mpg.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=molgen.mpg.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=DV39KmF1
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=H4tcE1YIBGPGyuQdrQi6q8ZiXr4pHXv/nkOVrDPoing=; t=1798644468; x=1799854068; 
-	b=DV39KmF1HeHOXzir6Tyqo0SsILpAJFXxtaLnx4JZVP1+iGxAqzyJCV5/L/nXRiasTaSgcIlO+Ys
-	UML92U4ulEsa8oN5+59DlHE45bipBdOddnhmZwmPAY+Src+5rHNgU+3oAWRMhisuW2zqQTxZi76XB
-	tnkoUByWT1oNz2zLNKxpEEqk8JTFzuwC7njnBDzyNEN5GOneOAMWBGix2BD1TnMTecp74TgP6UyUI
-	pbrgpjZ5+9tuBzAddKQaVRS3e/sBy0CSiVaoQhzN66txAwmNNor9zGu3AVgsIAsBk8TWg1TMGZCNq
-	2Um9vLjbutGIMf5bj8cUBaFSbsU1F8oRmC6w==;
-Date: Wed, 30 Dec 2026 16:27:35 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Luka Panio <lukapanio@gmail.com>
-Cc: lee@kernel.org, danielt@kernel.org, jingoohan1@gmail.com,
- pavel@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- deller@gmx.de, griffin@kroah.com, junjie.cao@linux.dev,
- mitltlatltl@gmail.com, dri-devel@lists.freedesktop.org,
- linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
- linux-fbdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/6] dt-bindings: leds: backlight: Add Awinic AW99703
- backlight
-Message-ID: <20261230162735.60e64877@kemnade.info>
-In-Reply-To: <20261228173021.55758-1-lukapanio@gmail.com>
-References: <20261205105528.33771db4@kemnade.info>
-	<20261228173021.55758-1-lukapanio@gmail.com>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=c5SmaDLd
+Received: from [192.168.0.21] (ip-095-090-243-043.vkd79.pools.vodafone-ip.de [95.90.243.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 6BCF64C2C90B58;
+	Wed, 30 Dec 2026 16:28:21 +0100 (CET)
+Message-ID: <97852c11-d8d6-4c57-a195-93ef0d308230@molgen.mpg.de>
+Date: Wed, 30 Dec 2026 16:28:16 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,38 +51,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/4] perf: Build SIMD register output only if a PMU driver
+ supports it
+To: bot+bpf-ci@kernel.org
+Cc: peterz@infradead.org, mingo@redhat.com, dapeng1.mi@linux.intel.com,
+ tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
+ hpa@zytor.com, acme@kernel.org, namhyung@kernel.org, mark.rutland@arm.com,
+ alexander.shishkin@linux.intel.com, jolsa@kernel.org, irogers@google.com,
+ adrian.hunter@intel.com, james.clark@linaro.org,
+ linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ bpf@vger.kernel.org, ast@kernel.org, andrii@kernel.org,
+ daniel@iogearbox.net, martin.lau@kernel.org, eddyz87@gmail.com,
+ yonghong.song@linux.dev, mason@kernel.org, ihor.solodrai@linux.dev
+References: <20261230141802.549628-1-pmenzel@molgen.mpg.de>
+ <af008378fa066c7fa293a53695bb5740176d18d85c402a873c2836a202a0cb3a@mail.kernel.org>
+Content-Language: en-US
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+In-Reply-To: <af008378fa066c7fa293a53695bb5740176d18d85c402a873c2836a202a0cb3a@mail.kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1798644502; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=o6qqhL2L6VML6BgNeVjmR6a6znz2um7UaUooZpcWNdE=; 
+	b=c5SmaDLdi7tXHR3pue/UUfm7spenlXk95sCWGgvkuROOkvjed7Iu8rlPuzos4+J5qqvx2/e//qYR
+	Zeo0UKJidsdwpeNC6HHgYiyKyIWE35N3PN649LTAbvagBy16YRgqpwE1AwX1HC0ua9Es3pjCq0uI79
+	GCweBzQJuI3BaPnN/pNlCZkNQbwjL3XwwM6l7Q2orixmLMhUsXcz/5CObWAFBejMkToKY6kAzfmsg2
+	tBz0TsQLzFvFgrUwFatDA16u003IO0ONqqF0YW76KBH2WMk1pAuAgn+6HASPE9jhxfUDQm9zMuOQ2D
+	Hi+8JS59gXUzu3ZogX82t+qWsCZMwytg==
 
-On Mon, 28 Dec 2026 18:30:21 +0100
-Luka Panio <lukapanio@gmail.com> wrote:
+Dear bot,
 
-> On Sat, 5 Dec 2026 10:55:28 +0100, Andreas Kemnade wrote:
-> >> +  awinic,pwm-input:
-> >> +    description:
-> >> +      The PWM input pin is connected and its duty cycle is combined with the
-> >> +      brightness set over I2C.
-> >> +    type: boolean
-> >> +  
-> > Hmm, shouln't this be a type object and a phandle for a pwm intput.
-> > But no idea what is a sane way to translate brightness input into pwm
-> > duty cycle and brightness register setting.
-> > The driver can just ignore that for now.  
+
+Am 30.12.26 um 16:13 schrieb bot+bpf-ci@kernel.org:
+>> perf: Build SIMD register output only if a PMU driver supports it
 > 
-> Neither the Nexphone nor the Kobo uses the PWM input, so
-> for v3 I can drop the property and the driver will keep the PWM input
-> disabled, if you prefer that? If a board needs it later, it can be added as a proper
-> "pwms" phandle together with a way to split the brightness between the
-> two.
-> 
-Quoting writing-bindings.rst:
-- DO attempt to make bindings complete even if a driver doesn't support some
-  features. For example, if a device has an interrupt, then include the
-  'interrupts' property even if the driver is only polled mode.
+> TL;DR: Not a bug, but the weak perf_simd_reg_value() default in
+> kernel/events/core.c may now be unneeded; dropping it or guarding both
+> definitions could turn a silent all-zero SIMD register output into a link
+> error.
 
-so as long as we know how to describe it, then add it. So I would
-say a pwms phandle now in the bindings, but the code does not need to do
-anything now. We cannot test it now anyways.
+[…]
 
-Regards,
-Andreas
+Thank you, good point. Nothing calls perf_simd_reg_value() without 
+HAVE_PERF_SIMD_REGS, so I will guard the x86 version and drop the weak 
+default in v2. This saves another 224 bytes in the i386 configuration 
+without CPU_SUP_INTEL.
+
+
+Kind regards,
+
+Paul
