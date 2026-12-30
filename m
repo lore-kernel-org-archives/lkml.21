@@ -1,45 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798617769;
-	b=LARJ/TM9w0D0pZn5TZMn7mBrSmjNUxj6dmeUczYfdCJZ3RZzGNi+gKAx2Wxbl+7GOe0R
-	 4QWn5mmletHd11HblbiyEcqPre0g65g5lC/tpRR6lOmdxwW3LNuee+C9UKkjBybLIrixv
-	 TMCiKlkYoPtm6B5BE+7QxeTNyYaxc4K9Lh2f9k9Z3nYupZUidSiJH2ozxplCweu5/rOPx
-	 Pi5BKvgnU3kKsqw8n4tgWZOzY3Lx4nV16wvfOybAjrmzEM7dLRMrEbNJvWbDJfL881Gp6
-	 cmzOZVKGOmVisgi5ud6VpTLthTF1xHn3Ms0wrsyho/3J+81R5fOVy0V2R1QBWfHSJWg==
+	t=1798617766;
+	b=0ZLYp8hO9uO3LH27HtTlECKGGtwixsIBOkRyINZBYFVZb6t5MRDJIKW/+X717Cc6BaJT
+	 yNpfEWHG9uqZlz/MqcOnxa/7D5Fl8mhZ3/nciAo0Js+CMbBdHIsNk7Zze5knYvLBxqOyf
+	 q7MQn3nn/llH3FyxamZOSKlKuSCdZx1YxphPx1Q1zFjNNp1fW9zL2/JRcRMF5NMffyQiL
+	 t3Eow/yAk/PH4gvYi/KjgFuUB/zUnwuVz8DmBOVF9q0gWMaei8yL6a6ehFj4fuvL4FqK6
+	 P8UxghP4gaayXCoHixOld2rRLNMSjG1uM6CBgn5QyZcCyyZkjoMB9l6t1EktzRQUhuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798617769;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=W/Q6c/B0Yle7Ip5MMDk+0Xhv0ZEd+c2iHcuGRaowptU=;
-	b=OPgMJ/swig+JijRqHbRf/oiT6vbOFWut2Dj6MPcO7SjA3xcUsiAGaIYGWvk+a6Iz4I5O
-	 ikmqBhg7W7MN7QWJJg1+HfZXjMAsfApqNh2v5E1ro9fi3cE262QO8SF5cghO+IvR74/+x
-	 dD7WwbZ5uLCFfFriPDkh1i3cKf6qlV5DoYOvqzEH21RdE72J41Wnj5W08rhatA0ertiXH
-	 di9t6cspvm4bFy4gYmmLSBnv79Zh07EOa2fu18gLV9kjMFXT3cwQvH3If8V7Rx8So2Nwn
-	 cYQCPbV35zW+HZqkjJZRrUjM6HwTcBjOlMN5aROf7I6nW4zqPaqPeN0g/XA1IYYx98g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798617766;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=XY9uXqHXyy6Lh493z6IyNGDi6VzGJmB8apxPlL4WYb4=;
+	b=YVuERoWIyQvwufBu1wMTsOh82NTz7nl33mEWcIFNJnRtsfZdjR2304JgXE32iidmKYKj
+	 HOSf/CnOYxd2PeJgMPs5fJV/I7ih5fGxWf70smzcCsJau4QgDk0r2Ft1voiugfVas0sui
+	 6Z0AumTOXqU6b3UaBlax/4ADVMa3SRjbXvynus5RQ6tZbFrYr4It1cZp6P//zaDRCOx8y
+	 BbNW03dkkis7qmdGvsilcQRLMLxSU0HyT11ZrEyubWrnjn/zaSoWUKNOkGwyHNofy5W4p
+	 UCZZSv5Guxto5wmFu+rIr7hBgccxUmdDxdNE+Yy3tkzLHDxtLEOXDCXfBmCARFFfUKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2pex4tR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cVFfx1Xd;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0835606A683;
-	Wed, 30 Dec 2026 08:02:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C8A6606A31F;
+	Wed, 30 Dec 2026 08:02:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C8A6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2pex4tR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EC3E1F000DA;
-	Wed, 30 Dec 2026 08:02:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798617769;
-	bh=W/Q6c/B0Yle7Ip5MMDk+0Xhv0ZEd+c2iHcuGRaowptU=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=L2pex4tRRZlzFFhFfFMQ27IuqmD92FpX0pry7QFy9MaZfJ2dAoy737IYPNdHW7EIu
-	 4IWEvAoc0jwQVQeCSpkAqzCRM7DTNt0wWdTVIwOPx/dHCBQImCbO8P8xJbbMHXNsH8
-	 e7/ID/6IM+UHQ5CcprtLPB5Y1LMIcbIVA/e65wYEhBvsWCUbpqzoGTYNwq11H4338h
-	 P2OQxZo2OROSFUj3St2FgJezP9LaQ0zwHyrb48mJX8qp30ua23IA4KSIUc6KWFEtWN
-	 8EdCv5g//jbcLhqeXxxokGmwYogAZ0eHQbuXreVvskNJp6wGjKLrw6GLpitik9lVu6
-	 3Few2+D3nt9mQ==
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cVFfx1Xd
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=XY9uXqHXyy6Lh493z6IyNGDi6VzGJmB8apxPlL4WYb4=;
+	b=cVFfx1XdzUjV3dbhI8HCr8gvod5k95cJpkf84ibkfzIkHUCZxwZWe/gss1gpAP
+	XR/dL/f42zE6oGSWU0vVw4ahuBGXTMQKuMbINtJXB5zK2r0fKorltd0Lzamucvlv
+	A35q3qf3vAxA9mmjcMq6F0ANidohoxANjGeEJhKIVNW4M=
+Received: from NUCI9.lan (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3l09VujRrbi41Tg--.61086S2;
+	Wed, 30 Dec 2026 16:01:26 +0800 (CST)
+From: River Zhou <riverzhou2000@163.com>
+To: dmitry.torokhov@gmail.com
+Cc: hverkuil+cisco@kernel.org, j@metarealtyinc.ca,
+ sakari.ailus@linux.intel.com, i@seaslug.moe, gregkh@linuxfoundation.org,
+ linux-arm-msm@vger.kernel.org, linux-input@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: [RFC PATCH v3 0/6] input: Novatek NT36523 SPI touch and Y700 input
+ support (RFC)
+Date: Wed, 30 Dec 2026 16:01:26 +0800
+Message-ID: <179861768606.17124.13496759685606759675@163.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,83 +63,16 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v1 1/7] kho: free restored vmalloc pages on failure
-From: Mike Rapoport <rppt@kernel.org>
-To: Pasha Tatashin <tatashin@kernel.org>
-Cc: akpm@linux-foundation.org, arnd@arndb.de, bp@alien8.de, 
- dave.hansen@linux.intel.com, david@kernel.org, mingo@redhat.com, 
- pratyush@kernel.org, rppt@kernel.org, tglx@kernel.org, x86@kernel.org, 
- baoquan.he@linux.dev, catalin.marinas@arm.com, graf@amazon.com, 
- hpa@zytor.com, liam@infradead.org, linux-arch@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- liveupdate@lists.linux.dev, mhocko@suse.com, msalter@redhat.com, 
- nivedita@alum.mit.edu, vbabka@kernel.org
-In-Reply-To: <20261224202839.438231-2-tatashin@kernel.org>
-References: <20261224202839.438231-1-tatashin@kernel.org>
- <20261224202839.438231-2-tatashin@kernel.org>
-Date: Wed, 30 Dec 2026 10:02:40 +0200
-Message-Id: <179861776034.2345675.9804063641727108753.b4-review@b4>
-X-Mailer: b4 0.16.1-dev
+X-CM-TRANSID:_____wD3l09VujRrbi41Tg--.61086S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxU4G-eUUUUU
+X-CM-SenderInfo: pulyv2p2kr3jqqqqqiywtou0bp/xtbC6xarr2s0ulZhPwAA3U
 
-Hi Pasha,
+This is v3 of the River-authored input RFC. v2 was sent with the commit
+messages missing from the email bodies; v3 includes them and restores
+the complete patch subjects. No code changes from v2.
 
-> kho_restore_vmalloc() can permanently leak the physical pages backing
-> an entire vmalloc allocation even when the handover metadata is valid.
-
-How metadata validity is relevant here? ;-) 
-
-> It restores all the pages before reserving the virtual address range
-> with __get_vm_area_node() and populating the page tables with
-> vmap_pages_range(). Either step can fail under memory pressure.
-
-If we have memory pressure at restore time we are fscked anyway, so I
-doubt the importance of backporting this.
-
-> Restoring a run clears its kho marker and sets each page's reference
-
-A run where? ;-)
-
-> count to one. The error path frees the array of page pointers but
-> never drops those references. The caller gets NULL and has no mapping
-> to pass to vfree(). Retrying the restore cannot recover the pages
-> because the kho marker is gone.
-> 
-> Call free_pages_bulk() before freeing the array. Release only the idx
-> pages recorded so far, since a later chunk can fail before the array
-> is full.
-> 
-> Fixes: a667300bd53f ("kho: add support for preserving vmalloc allocations")
-> Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
-> ---
->  kernel/liveupdate/kho_core.c | 2 ++
->  1 file changed, 2 insertions(+)
->
-> diff --git a/kernel/liveupdate/kho_core.c b/kernel/liveupdate/kho_core.c
-> index 055e0fa3e6048..f185cf24f7d98 100644
-> --- a/kernel/liveupdate/kho_core.c
-> +++ b/kernel/liveupdate/kho_core.c
-> @@ -15,6 +15,7 @@
->  #include <linux/crash_dump.h>
->  #include <linux/kmemleak.h>
->  #include <linux/count_zeros.h>
-> +#include <linux/gfp.h>
->  #include <linux/kasan.h>
->  #include <linux/kexec.h>
->  #include <linux/kexec_handover.h>
-> @@ -1575,6 +1576,7 @@ void *kho_restore_vmalloc(const struct kho_vmalloc *preservation)
->  err_free_vm_area:
->  	free_vm_area(area);
->  err_free_pages_array:
-> +	free_pages_bulk(pages, idx);
-
-Does it work if we jump to err_free_pages_array from the middle of the
-loop that restores pages?
-Even if it does, it feels fragile to me as we rely on free_pages_bulk()
-being able to actually free KHO pages.
-
--- 
-Sincerely yours,
-Mike.
+Testing was done on Lenovo Legion Y700 Gen1 (TB-9707F, SM8250-AC)
+with Linux 7.3.11 and the corresponding board support.
+---
 
