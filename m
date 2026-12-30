@@ -1,71 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798603405;
-	b=lOd+JkkNegAukLswMJKlkHLzk7iyIMgUORaOuH9AElBB6IYqqp4NjG1tkxS0r4SSqhHZ
-	 Zr9x6Z42YtLsDJkdGArGdyteZ8qNlpmTuYJ3foUBYgNV6mmsp9Tv6Cn3NId8R7S42KB2i
-	 VJUtKTUbxW9Vv9HVK7IRleU3fQKZjYRTQhmt9T2J9ekXWkgrtdN0figCdURGVaec1OmCx
-	 1NSD0WflQwMnOP71X17G2sXQ/7TCO8YevWtitUFNxAPgWwAUuLccDAeU93DmxxEUdvkQf
-	 yHHbFrP07IX5NRjOtj2fb2RT5eD/A7mUFizk4x5oOvPKKONoejzlMTV+zE6IXu8o4Ag==
+	t=1798604086;
+	b=nauR//h32w2FKpeDkLjSh1paT7ccBcEp4dPR/7mbYoyuZ6vv/ZLQOIyALD7i8iS3Q+3e
+	 zP7Klz51yvIBgtagKoaWMLYcWldMeB3k+7uzpLHTmrJl/n9AXIVLxzo5uJCVbUBha8qSS
+	 mL4zCemB2SY4hCDNcXRM0QjAU3u7QaH9S0fTsFUmGrM7yP5m0/blTQ4GBXflhUwWw5GKx
+	 qJnSG8xrEYQhsD68aZZrU+8WnZqQbC6oCQ0pfV6X08cph2I6DMfOVHK53rjFLZREjOdvp
+	 tL7c6n1YaeZvyhhppws+/SIbjkvIbR3/0fnnKH1mek6HKGwgGujIvagP5g7RXWa9b9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798603405;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Debian-User;
-	bh=FotuoYCuKMzvp/DjUgTKlo8UeWq7JM8j0Y6rdgzhPtY=;
-	b=zkPQEPJ6hzM046lxtdUFh6XOsAW4Mxa22PPGVrIQobPR2NGhHSGzC1pyIcUb5P7a3Qk5
-	 HwYOHstDja8prt2OAhHr5Bod/8YFd5LCxvXwknRWGDToUNKBtUtBRAdV8CEu5stQ+45Pv
-	 IIWPwMTsXHzcewmYnc2yHe/EsmBAnpPtAIOgeB1bD3KV45SS4nEr+BfAUJR8KLjsAlLIk
-	 Sdvwt+9RtD94xm5C835mqfMjbFbbvHRZF2cliW5Dqg1cPBZfZFhJnoxfrRPni2C+aqKY/
-	 +/zdklCdfJ2ImkJvzpCvol417Bxycp4pFOc00J9XOSG0eCmF57i6wkbudN7HCnz9I3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798604086;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=oFtFo8LDj2pz56BqNmlHItQflv5La6UPgnA02ZTJH9w=;
+	b=J5XfTGyCVWMf5E+hx+8wD9rfjHFsTWhp5Zrtvp0b8uzH46V7gZjP1pBp6eczr75n/Y77
+	 oyxnAcakMF8RPORVP7b95JcPWH+yh9htZh3UX6PALxSVcfM8G3jT7BTDKlbjLUuUIbXY8
+	 Y/czM/al2+XbCMnJtoSGpQ9IEZtTIwUR9q6ZR908/K5awXd2VnDKwYbMYyOkeIaQf0JyI
+	 k4/uKk6heSqvlbtdrppkNTQqYqd1Q5Ut292jUGbNuXNhnjkVZmv1SY909OoYtQ8FKhE4W
+	 ft8u5rGVqZorBXEx4J3Sn7svYYhKIyTkscgOWPac/yQpQ6T2avA/BnuyFKRhhkD0q1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=RWntPfDo;
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PejF9VD+;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3588606A31F;
-	Wed, 30 Dec 2026 04:03:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3588606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C10D606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 04:14:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C10D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=RWntPfDo
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:Content-Type
-	:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=FotuoYCuKMzvp/DjUgTKlo8UeWq7JM8j0Y6rdgzhPtY=; b=RWntPfDorFAXIjcxq/uJNOlPxT
-	yXW2w047esV4eiJ+KwrOH3QfC26aI7hsCBM40HsJl0LQGGX3jMvsNKJ7xZ+eMzw4nxzR2Hqos0ZgO
-	waduRUe9gF0CCmkBDXYixBYZxGYiaiJJZns4akoRdn5Cqfr406MqwE1SQDucmGCF+3lazf0bRx/ny
-	0qTLgPHSZkTK8CooMiFtkJ72x2Tzdxs5t52uMWNwPktDcAwZIJ/LAKm2JZuX8hMxHrypj+csJ3yJt
-	N/b4KdOZdXuxzdMqT/AxbsNqhqmKLbfI+hNB0HYpX43X1i35pzBTqm/fxWXCqpBr9UkKAlXeC6NgP
-	LyKdAmBA==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <emfox@debian.org>)
-	id 1xiku0-007U17-0j;
-	Wed, 30 Dec 2026 04:03:04 +0000
-From: Emfox Zhou <emfox@debian.org>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>,
-    Guenter Roeck <linux@roeck-us.net>
-Cc: Daniel Palmer <daniel@thingy.jp>,
-    Romain Perier <romain.perier@gmail.com>,
-    Rob Herring <robh@kernel.org>,
-    Krzysztof Kozlowski <krzk+dt@kernel.org>,
-    Conor Dooley <conor+dt@kernel.org>,
-    linux-watchdog@vger.kernel.org,
-    linux-arm-kernel@lists.infradead.org,
-    devicetree@vger.kernel.org,
-    linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] watchdog: mstar: msc313e: add the M7642
-Date: Wed, 30 Dec 2026 11:56:09 +0800
-Message-ID: <1798602969.watchdog-withdraw.emfox@debian.org>
-In-Reply-To: <20261210115236.7-1-emfox@debian.org>
-References: <20261210115236.7-1-emfox@debian.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PejF9VD+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798604086; x=1830140086;
+  h=date:from:to:cc:subject:message-id;
+  bh=oFtFo8LDj2pz56BqNmlHItQflv5La6UPgnA02ZTJH9w=;
+  b=PejF9VD+pgA+RuzXTNOoQemAglbNyoIRpb9qDV3/Gyyi5SNS1wt9qCDq
+   LE9HMsGgCPGTjaEGIbaschMDEVj4WJ8ydxM+t0pzFnV+PbK+PxHdJLhJi
+   f9aytyu1Yc1OD1dgEW2sgLPnoW+AR+bO2b8P6413YuysjeM6vTRjmGh/7
+   roX8aT90rXW39Pba77OPUKP/2GJRoHvyoe7LGsc7IbVA8ByLcp6MR+2MV
+   SFBLhElc2HgQA7sIWmsaEddRvBVfaKDjlCWVW5yqhql8eCXK22sB5TSxB
+   uc4tfjQUnwcxEAszXMJQRgqNZsfIE52TmIPsIF5mxfXkzhgsPZDN7Zvp9
+   Q==;
+X-CSE-ConnectionGUID: zozgaD2AQcmVKvP3uqHEaQ==
+X-CSE-MsgGUID: rreAVeS2TnyQGGtA4iA1gA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12010"; a="7594565"
+X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
+   d="scan'208";a="7594565"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 29 Dec 2026 20:14:45 -0800
+X-CSE-ConnectionGUID: BSRKWWI7RQ+NHna0wJSssw==
+X-CSE-MsgGUID: Pm67EeSKT6a/Y1u3/9Gnww==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,135,1794902400"; 
+   d="scan'208";a="20906229"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa009.fm.intel.com with ESMTP; 29 Dec 2026 20:14:44 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xil5E-000000004V3-3QVK;
+	Wed, 30 Dec 2026 04:14:40 +0000
+Date: Wed, 30 Dec 2026 05:13:42 +0100
+From: kernel test robot <lkp@intel.com>
+To: Karthik Poosa <karthik.poosa@intel.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Rodrigo Vivi <rodrigo.vivi@intel.com>,
+ Soham Purkait <soham.purkait@intel.com>
+Subject: drivers/gpu/drm/xe/xe_hwmon.c:2091:1-20:
+ xe_hwmon_get_pwm_from_pmt() asserts &hwmon->hwmon_lock is held but lacks
+ __must_hold(&hwmon->hwmon_lock) or __must_hold_shared(&hwmon->hwmon_lock)
+Message-ID: <20261230050917.Ec1uOUEQ-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,22 +82,80 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Debian-User: emfox
 
-On 12/10/26 19:52, Emfox Zhou wrote:
-> v1 added a second driver for the M7642 watchdog. Daniel pointed out that
-> it is the same block the MSC313e already uses, so v2 adds a compatible to
-> that driver instead.
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   f69035c81d74357401522b7e4275fa6d7f482a85
+commit: 2e62fd3fa53bc3e17faef3dae41eaf99a046226a drm/xe/hwmon: Expose pwm[1-3]
+date:   4 weeks ago
+config: parisc-randconfig-r2108-20261229 (https://download.01.org/0day-ci/archive/20261230/20261230050917.Ec1uOUEQ-lkp@intel.com/config)
+compiler: hppa-linux-gcc (GCC) 8.5.0
 
-The M7642 DTS now uses the existing "mstar,msc313e-wdt" compatible directly,
-and the ARCH_MSTAR Kconfig dependency is part of the DTS v4 series:
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 2e62fd3fa53b ("drm/xe/hwmon: Expose pwm[1-3]")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261230050917.Ec1uOUEQ-lkp@intel.com/
 
-  https://lore.kernel.org/all/20261226145004.5-1-emfox@debian.org/
+cocci warnings: (new ones prefixed by >>)
+   drivers/gpu/drm/xe/xe_hwmon.c:2044:1-20: xe_hwmon_get_stock_table_pwm() asserts &hwmon->hwmon_lock is held but lacks __must_hold(&hwmon->hwmon_lock) or __must_hold_shared(&hwmon->hwmon_lock)
+>> drivers/gpu/drm/xe/xe_hwmon.c:2091:1-20: xe_hwmon_get_pwm_from_pmt() asserts &hwmon->hwmon_lock is held but lacks __must_hold(&hwmon->hwmon_lock) or __must_hold_shared(&hwmon->hwmon_lock)
 
-so I'm dropping this standalone watchdog series and will not send a v3.
+vim +2091 drivers/gpu/drm/xe/xe_hwmon.c
 
-Thanks,
-Emfox
+  2076	
+  2077	/**
+  2078	 * xe_hwmon_get_pwm_from_pmt - Read active fan PWM from PMT telemetry
+  2079	 * @hwmon: hwmon instance, with hwmon_lock held and runtime PM active
+  2080	 * @channel: fan channel
+  2081	 * @val: raw PWM percentage returned by PMT
+  2082	 *
+  2083	 * Return: 0 on success, or a negative error code.
+  2084	 */
+  2085	static int xe_hwmon_get_pwm_from_pmt(struct xe_hwmon *hwmon, int channel, long *val)
+  2086	{
+  2087		u64 pmt_val;
+  2088		u32 guid, pwm;
+  2089		int ret;
+  2090	
+> 2091		lockdep_assert_held(&hwmon->hwmon_lock);
+  2092	
+  2093		if (hwmon->xe->info.platform != XE_BATTLEMAGE)
+  2094			return -EOPNOTSUPP;
+  2095	
+  2096		ret = xe_vsec_get_guid(hwmon->xe, &guid);
+  2097		if (ret) {
+  2098			xe_warn(hwmon->xe, "failed to read pwm, PMT unavailable: %d\n", ret);
+  2099			return ret;
+  2100		}
+  2101	
+  2102		ret = xe_pmt_telem_read(hwmon->xe->drm.dev, guid, &pmt_val,
+  2103					BMG_FAN_PWM_PMT_OFFSET, sizeof(pmt_val));
+  2104		if (ret != sizeof(pmt_val)) {
+  2105			xe_warn(hwmon->xe, "pwm read from PMT failed: %d\n", ret);
+  2106			return ret < 0 ? ret : -EIO;
+  2107		}
+  2108	
+  2109		switch (channel) {
+  2110		case FAN_1:
+  2111			pwm = REG_FIELD_GET64(BMG_FAN1_PWM, pmt_val);
+  2112			break;
+  2113		case FAN_2:
+  2114			pwm = REG_FIELD_GET64(BMG_FAN2_PWM, pmt_val);
+  2115			break;
+  2116		case FAN_3:
+  2117			pwm = REG_FIELD_GET64(BMG_FAN3_PWM, pmt_val);
+  2118			break;
+  2119		default:
+  2120			return -EOPNOTSUPP;
+  2121		}
+  2122	
+  2123		xe_dbg(hwmon->xe, "fan %d: active pwm from PMT: %u\n", channel, pwm);
+  2124	
+  2125		*val = pwm;
+  2126		return 0;
+  2127	}
+  2128	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
