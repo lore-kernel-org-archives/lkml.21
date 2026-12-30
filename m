@@ -1,53 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798657577;
-	b=0Mv1UCXrH9xkIs0vkpLK4CfzCy7m+xaN9ZaQJCAbN0IJ4SxZ+2JUKlB7UxYCqCbIjyco
-	 6rgDieVtFfZt7JQQW7WERZbf4bI4SVjAYTNJpj73+jddJb3P8orc83aJxDVgeXxfCDwVw
-	 +JBYYA+4AUqXMeqbvrmZgjLNXrMbhl7oWgk8eACYmWtcVXwhbCfYpgMgGUZ9YKe0KkSYk
-	 8Swt+eMjX3p4F3nkLzhmClmAiUAcsDiTOcGfGrIizXCxrzoXFijF/6qA9civZjcYVXx2H
-	 TufVDpie+h4F/egZ9EyKN0cwhLxztZf2ivO+Y0tvfjk50aYdB81qC8YvFp4Btjb8KEA==
+	t=1798657603;
+	b=xRfA9mXrZRUEIp+Bj8KJ21i2Q+DmuGg+EhQmVgcm7+1we9unSk35TBBM1F/fxiwhXO5O
+	 BWHLt3VnwoqgSsmOR4DcynUIiXfSADJxrXvMgGN8cFL5UUNxbKL6vvjAYB+mr6KeMnhlq
+	 0OPsyAkbZkYXCkEY/K3Jwh4ylPCK9jQ94LhwlwHpu/qLelT/Ts97tS2kvw2V1B87KyKK2
+	 SuYfaYw4L8QExkgoL0eDgCYcB2y0cfdRi4aW4ogTxwiHkNZm5F4e4CMC6QL3FFO4kyb5h
+	 t5QEQ7vPCx8XzPo3dmscEgvDPSb5jHtkWHorlg0s2HWZhq09X9VtTRr/Z2/ofbdHC9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798657577;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=HDAaTvxKXWPgPUfy2hxAMAYXBcPsomY4D21CmO9f/zc=;
-	b=Mbg4Rua6xERyS80lwrKniQqMS20qHeL8xjg02L7ThicQCAqOmkkaeZ+7Wjj8gt7RJra0
-	 AE3lOiPhkHXqLcXTOLvy5ZHv5NlLx4N7oAVElpQeX6KLmnEYRkcIDjiyADhsuoAtoDJJv
-	 P7ywPMWiR1jf9SPMeR31JGjmtxdTSYgBKNYIiBxbT0/9oHeIfTIE2V7UOH77D06Cm9XkN
-	 TeSz/pEBveoYOH7jelgl/xGpC44cIC0pctsMU2xpJcmLzXs5TPRQ+DGmm7QP38f177moO
-	 9DETJXlmwaYn8dgqYwnFJghDY2+qKFnvafDEqAlydzsWVLyGlWBJmlNQhtZy/Qj87jA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798657603;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 User-Agent:Date:Message-ID:MIME-Version:Content-Type;
+	bh=pdPNMlHDVC0sUgPVG9Foxt9j9kxuzm4G2F4XD964FXk=;
+	b=ltxWNr/4vx5qXs8h4v9K47/uxQkL8FMIWnAJSI+BWXZm+iIPuDs3eaZqCBtIXXNc/vfI
+	 8L9PWHWZht2QyzvNN5V2uH8BLrgsSffKivcooH/3th+9HDobsicSdiBlQkdtmveh2AMZi
+	 cwV50Hjrl71wZcvLHHDSiGjCiJzDZHtW4QDORi2mavD4o9Qc5i1RephBUc7QWB4J+jX/G
+	 oHtJqCwuVVsAIz19NxRzi6HtSRpVlarkIYqVuN7SR3Ward5pjq6G91qJ61YoqGsJQqGkN
+	 NMemQ0lWG2Fqg5nD14syDYxbEIsShf6AIiYvKiEmgexDFuzP5YMjP+tuxxyJTbLx6iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUfvgmn4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ieF8Wh4H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23611606A31F;
-	Wed, 30 Dec 2026 19:06:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E37B6606A684;
+	Wed, 30 Dec 2026 19:06:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bUfvgmn4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55DAE1F000DB;
-	Wed, 30 Dec 2026 19:06:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ieF8Wh4H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 891A01F000DE;
+	Wed, 30 Dec 2026 19:06:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798657576;
-	bh=HDAaTvxKXWPgPUfy2hxAMAYXBcPsomY4D21CmO9f/zc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bUfvgmn4xPaLdwaTOjDxa1RzQglDRQ3RX8UR2t7Jg/Z0IIHYkOfVrhsdaEzIU0Hfk
-	 5zeHZMfb//Z1QNXkvHpXox2I94Yj9caKUm21THeqJoaKUMU61qduvBQe5f1I0qmR4k
-	 fmVCl09RHCT5A+/4geQ51e+ANqjJmdzUIhFX4QCiEQIkEOdCRt97oTv0Lf9NGwlrH6
-	 NLfbfMmyleTv1djui2AhnBTQywYUJfdnS0LopxddV+wjb61Y8WebubSsAwjHxSLR20
-	 6kTYcTCY8MB9vFHCRnTNUnP718KwTtpg9L6MJ/UpuvGa0Y8Uc7ZOiFyRLeolG+20aM
-	 qvQ8MaRTxcqCw==
-Date: Wed, 30 Dec 2026 13:06:15 -0600
-From: Rob Herring <robh@kernel.org>
-To: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
-Cc: tomeu@tomeuvizoso.net, ogabbay@kernel.org, Frank.Li@nxp.com,
-	tzimmermann@suse.de, dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] accel: ethosu: Read the NPU ID before configuring AXI
-Message-ID: <20261230190615.GC249558-robh@kernel.org>
-References: <20261227100404.9310-1-congthanh.ml.2509@gmail.com>
+	s=k20260515; t=1798657602;
+	bh=pdPNMlHDVC0sUgPVG9Foxt9j9kxuzm4G2F4XD964FXk=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=ieF8Wh4HDvskaTkroyctZXNVY3EEtcU1PWJgfdegisVXOUyaIG6TPNMZ3gh19e9Zb
+	 z5aLAJ3k8vYBHByABAPhh8EM6amA6f8fto8Ay/cHmQqsfD0yg6hlObHIMchcxfASy7
+	 6wSJgGIv/qFa9WteURCEsO9eL9GOsHvA4AvM87c8XiUYNBNZJsE/J1i+KgeIpoF0oH
+	 aNj3pYtqEYL8q/aIcZcX915YIK6NpkCGBAz0PYbz+zRImEy/v58Fh3cXvViMsXa7Id
+	 xOTd3DoN1QGktzsHgMH60ArB0Cc/jyweEnNLc7OMWGajeGZc5YpLvsmHeNvq8Iaafp
+	 tawCVLeThuHRA==
+From: Roman Gushchin <roman@kernel.org>
+To: Mohamed Bekheira <moha.bekh.pro@gmail.com>
+Cc: Tejun Heo <tj@kernel.org>,  Johannes Weiner <hannes@cmpxchg.org>,
+  Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,  Roman Gushchin
+ <roman.gushchin@linux.dev>,  Michal Hocko <mhocko@kernel.org>,  Shakeel
+ Butt <shakeel.butt@linux.dev>,  Andrew Morton <akpm@linux-foundation.org>,
+  Muchun Song <muchun.song@linux.dev>,  Vlastimil Babka
+ <vbabka@kernel.org>,  Harry Yoo <harry@kernel.org>,  Hao Li
+ <hao.li@linux.dev>,  Alexei Starovoitov <ast@kernel.org>,
+  cgroups@vger.kernel.org,  linux-mm@kvack.org,  bpf@vger.kernel.org,
+  sched-ext@lists.linux.dev,  linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] cgroup: queue css release work from irq_work
+In-Reply-To: <20261230135934.77825-1-moha.bekh.pro@gmail.com> (Mohamed
+	Bekheira's message of "Wed, 30 Dec 2026 14:59:34 +0100")
+References: <20261229214205.389094-1-moha.bekh.pro@gmail.com>
+	<20261230135934.77825-1-moha.bekh.pro@gmail.com>
+User-Agent: mu4e 1.14.2; emacs 30.2
+Date: Wed, 30 Dec 2026 19:06:42 +0000
+Message-ID: <7ia48q1637wd.fsf@castle.c.googlers.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,129 +67,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261227100404.9310-1-congthanh.ml.2509@gmail.com>
+Content-Type: text/plain
 
-On Sun, Dec 27, 2026 at 05:04:04PM +0700, Nguyen Cong Thanh wrote:
-> ethosu_reset() uses the NPU ID to tell a U65 from a U85. On probe,
-> ethosu_init() can read the ID only after ethosu_device_resume() has
-> enabled the clocks, and that call already runs ethosu_reset(). A U65 is
-> then set up as a U85: AXILIMIT0 and AXILIMIT2 get the values meant for
-> MEM_ATTR0 and MEM_ATTR2.
-> 
-> They stay wrong until the next reset, normally the first runtime resume.
-> On i.MX93, an inference that reads its weights from SRAM hangs at the
-> first convolution if it is submitted before that:
-> 
->   NPU sched timed out: NPU running, cmdstream offset 0x14c: 0x2
-> 
-> By default only a job soon after probe hits this, as the autosuspend
-> delay is 50 ms. With power/control set to "on" before probe, the settings
-> stay wrong until something else resets the NPU.
-> 
-> Read the ID register in ethosu_reset() if npu_info does not have the ID
-> yet.
-> 
-> Fixes: 5a5e9c0228e6 ("accel: Add Arm Ethos-U NPU driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
-> ---
-> Tested on i.MX93 (Ethos-U65-256, MYIR MYD-LMX9X) with the driver of
-> mainline 204d9a62039b. First inference after loading the module, output
-> compared byte for byte, number of correct runs:
-> 
->                                     without the patch   with it
->   NPU not suspended since probe     0 of 15             15 of 15
->   NPU suspended once                10 of 10            10 of 10
-> 
-> Of the 15, 10 had power/control "on" before probe and 5 the default
-> settings. Every failure is the timeout above. The driver of linux-fslc
-> 7.3.9 gives the same four numbers.
-> 
-> In 10 more runs of four jobs each, with the unpatched driver loaded once
-> per run, the first job timed out and the next three were correct (30 of
-> 30).
-> 
-> With the patch, both registers read back the U65 values after the first
-> job, a small copy, in 3000 of 3000 module reloads; without it, in 0 of 30.
-> On a kernel with KASAN, UBSAN and lockdep, 1000 reloads and 108 inferences
-> with the patch gave no report. Not tested on U85 hardware, where the
-> branch taken does not change.
-> 
-> Patch 1 of the v4 fixes series [1], not part of v5, suspends the NPU at
-> the end of probe. On an emulated U65 with that patch, the registers were
-> still wrong when power/control was "on" before probe, and right in the
-> other four sequences tried.
-> 
-> [1] https://lore.kernel.org/dri-devel/20261029-ethosu-fixes-v4-1-4aa25e22578e@kernel.org/
-> 
-> Tools: Used Claude (Anthropic) to spot this ordering bug during code
-> review and assist with drafting the patch, test scripts and text. I
-> reproduced the hang on my i.MX93 board, verified the register behavior
-> and edge cases, reviewed every line, and take full responsibility for
-> the patch.
-> 
->  drivers/accel/ethosu/ethosu_device.h | 7 ++++++-
->  drivers/accel/ethosu/ethosu_drv.c    | 7 +++++--
->  2 files changed, 11 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/accel/ethosu/ethosu_device.h b/drivers/accel/ethosu/ethosu_device.h
-> index 1eca8590e68d..81d36f829c9b 100644
-> --- a/drivers/accel/ethosu/ethosu_device.h
-> +++ b/drivers/accel/ethosu/ethosu_device.h
-> @@ -221,9 +221,14 @@ struct ethosu_device {
->  #define to_ethosu_device(drm_dev) \
->  	((struct ethosu_device *)container_of(drm_dev, struct ethosu_device, base))
->  
-> +static inline bool ethosu_id_is_u65(u32 id)
-> +{
-> +	return FIELD_GET(ID_ARCH_MAJOR_MASK, id) == 1;
-> +}
-> +
->  static inline bool ethosu_is_u65(const struct ethosu_device *ethosudev)
->  {
-> -	return FIELD_GET(ID_ARCH_MAJOR_MASK, ethosudev->npu_info.id) == 1;
-> +	return ethosu_id_is_u65(ethosudev->npu_info.id);
+Mohamed Bekheira <moha.bekh.pro@gmail.com> writes:
 
-Why the extra indirection?
+> kmalloc_nolock() can be called with a raw spinlock held. BPF local
+> storage uses it, so it runs from sched_ext callbacks and tracepoints
+> with a runqueue lock held, and charges the map's memcg there.
+>
+> That charge can drop the last reference of an offline memcg: when the
+> per-CPU memcg stock is full, refill_stock() evicts another memcg with
+> drain_stock(), which calls css_put(). An offline memcg can be pinned
+> only by that stock, for example after a container exits with live
+> sockets. css_release() then queues css->destroy_work, and waking the
+> worker takes another CPU's runqueue lock while this CPU holds its own.
+>
+> This deadlocked a 24-CPU host running a sched_ext scheduler that creates
+> task local storage in ops.running(), while Docker containers were
+> started and stopped. CPU 16 holds its rq lock:
+>
+>   raw_spin_rq_lock_nested+0x27/0xb0
+>   try_to_wake_up+0x261/0x860
+>   __queue_work+0x191/0x5c0
+>   queue_work_on+0x91/0xb0
+>   drain_stock+0xaa/0xb0
+>   refill_stock+0xb3/0x1d0
+>   obj_cgroup_uncharge_pages+0x47/0xe0
+>   __memcg_slab_post_alloc_hook+0x405/0x540
+>   __kmalloc_nolock_noprof+0x473/0x4c0
+>   [...]
+>   bpf_task_storage_get+0xb8/0xd0
+>   bpf_prog_a8bff38abf6f14c2_aegis_running+0x1e9/0x13a8
+>   [...]
+>   __schedule+0x155/0x17c0
+>
+> and CPU 15, holding its own rq lock, waits for CPU 16's in
+> ops.dispatch().
+>
+> sched_ext is not needed: a tp_btf/sched_switch program that creates
+> task storage gives, in a 4-CPU lockdep VM, on the first trigger:
+>
+>   WARNING: possible circular locking dependency detected
+>   memcg_nolock/114 is trying to acquire lock:
+>    (&pool->lock){-.-.}-{2:2}, at: __queue_work+0x110/0x780
+>   but task is already holding lock:
+>    (&rq->__lock){-.-.}-{2:2}, at: raw_spin_rq_lock_nested+0x28/0xc0
+>
+> followed by an RCU stall in try_to_wake_up().
+>
+> Any css_put() from such a context can hit this, not only the memcg
+> stocks. Do what obj_cgroup_release() does: css_release() adds the css to
+> a lockless list and queues an irq_work, which queues css->destroy_work
+> on cgroup_release_wq as before. llist_add() and irq_work_queue() are
+> safe in any context. release_node shares storage with destroy_work,
+> which is only set up after the css has been taken off the list.
+>
+> Suggested-by: Roman Gushchin <roman.gushchin@linux.dev>
+> Fixes: af92793e52c3 ("slab: Introduce kmalloc_nolock() and kfree_nolock().")
+> Acked-by: Harry Yoo (Meta) <harry@kernel.org>
+> Signed-off-by: Mohamed Bekheira <moha.bekh.pro@gmail.com>
 
->  }
->  
->  #endif
-> diff --git a/drivers/accel/ethosu/ethosu_drv.c b/drivers/accel/ethosu/ethosu_drv.c
-> index 4a24bbd2bb61..924c53f86cce 100644
-> --- a/drivers/accel/ethosu/ethosu_drv.c
-> +++ b/drivers/accel/ethosu/ethosu_drv.c
-> @@ -219,7 +219,7 @@ static const struct drm_driver ethosu_drm_driver = {
->  static int ethosu_reset(struct ethosu_device *ethosudev)
->  {
->  	int ret;
-> -	u32 reg;
-> +	u32 id, reg;
->  
->  	writel_relaxed(RESET_PENDING_CSL, ethosudev->regs + NPU_REG_RESET);
->  	ret = readl_poll_timeout(ethosudev->regs + NPU_REG_STATUS, reg,
-> @@ -233,12 +233,15 @@ static int ethosu_reset(struct ethosu_device *ethosudev)
->  			 readl_relaxed(ethosudev->regs + NPU_REG_PROT));
->  	}
->  
-> +	/* The first reset comes before ethosu_init() has filled in npu_info */
-> +	id = ethosudev->npu_info.id ?: readl_relaxed(ethosudev->regs + NPU_REG_ID);
+Acked-by: Roman Gushchin <roman@kernel.org>
 
-Please set all of npu_info (i.e. config too) in one place.
-
-> +
->  	/*
->  	 * Assign region 2 (SRAM) to AXI M0 (AXILIMIT0),
->  	 * everything else to AXI M1 (AXILIMIT2)
->  	 */
->  	writel_relaxed(0x0000aa8a, ethosudev->regs + NPU_REG_REGIONCFG);
-> -	if (ethosu_is_u65(ethosudev)) {
-> +	if (ethosu_id_is_u65(id)) {
-
-Unnecessary change.
-
->  		writel_relaxed(U65_SRAM_AXI_LIMIT_CFG, ethosudev->regs + NPU_REG_AXILIMIT0);
->  		writel_relaxed(U65_DRAM_AXI_LIMIT_CFG, ethosudev->regs + NPU_REG_AXILIMIT2);
->  	} else {
+Thanks!
