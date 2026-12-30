@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.167.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798646664;
-	b=OSCgKVWXQnhdUjVMpJkQBXM2IM6PpKEJIxZN1zCtv/HBgKhkUjMK1uA7pEkBAomGDvSZ
-	 SOnihiWUBPgkMp6SrbVpX0d1SBtcX3DwPCkNkzWZIP2qWUmPrw+pWUe5pY7SejU37KZfB
-	 iid5k8jlPHWJQKUI7AVtdtQSNnoICF748RXMredmsiTuTx2/hZ2+FyGORnLUWuW4blvFm
-	 aJAM3nIKwlm6t8BhzNN+SxGILqczEijDFIP8o6Qow6+cTbf1ZfglBqJpwAR4raHR1ygHt
-	 Uk9uSWBPSttV94uznJtu4n9U1dsj7XfwTaka1mqiNInmHiLKznOEGsH16YeOWAdBV8g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798646664;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798646786;
+	b=AyzsMSHi+ZSyIaksXa9fms02iZvncB1dUw/W2ozumuGy58A9eCTbtQZox05GFse79+sL
+	 xtsdRb9ZSMse14y8ypq/8DthaTcOdBCsmgpE5y/dBK7ngIF4dMPo15N3PLMXRwEEoMiUn
+	 xfl39CMdnFaHoatVkeTQ2d5GaeF1txvC27ptyk7MG5pmsGxsrj0vHDfCmAfW1yuGAYMFZ
+	 /WAZnzcn9uuwdSFk7IsghS8EjV8n+7GhS62rgmd8Kqg1h/L55PS2LaD/z55JJ1v7uad/5
+	 qJ58VwsIE+FNQLHo/vtnsDAsxEarVHUAkdJFBxloa4iDI0rLQSrT1AHpblZVgO+HXiA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798646786;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=g4Lke0cdvudxOpzhfy4NtZ90zSQ3Be1DPaBrjVYQHeg=;
-	b=TZIGCLhhsE16tMHczWvSYqulbQqr1Wc66Fy9O0pNaF1IzMDme4yUraYwFn//+q403Bpj
-	 n4HcI6eXoCHQKtWGNrUQUZTbQJk44ewh6KyrfTDNn4lacP05E52XlAyPCiB9U0+CsV/wg
-	 ibVlHFqKWNiSY6dFNQPI3XaYkP34qeWVSnDrrA2iakgomUf4IDjrej2ZamR2LKKSN3FBJ
-	 nTX3XpzOeLrrviaY/SitMMxs+ufCLnc3S9MYdnqUCcOxy6R32QkFT9PLmRVPZZ3K+yIrK
-	 0zj6wZwxGjFLpY2/M58RrzWLptsrqv387/VQOB5qJ5/6mCh68LE86HDR7BQlU/rNcfA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=90HQJU3AqStGWvRXNvgJ4UIXTDjtXXEE1G2N25PvBFA=;
+	b=tZ/2H8zcxUdceI0wdNygjgX0JwIvDy7N/ZGqLxWTWNxmZ3XU/eYdFtTICZv47PSSktD4
+	 Ssh6JN/ovYU3thNdhWGXqRzOp2IzgjltDcshq58rH7n+Mgn9FAnZ0BEwQZZMdbeCTuaqX
+	 tLOMtlDki/7XIFrBC2hT3UAAi2uHFJyR5+3SEkbMO5gkIlRa0xxrQc43FI7VG4Y7I2XYR
+	 8OLJKSWqYX34PDiN4kYt1j8gLUplqfY9KwuOVgCn88vyM7ivYlljdYlS0q7Gpv4eeHmTa
+	 ywYcs1ywIyAmNDevmjPFIiV9pEJ7+q+UArXcAvrFzSj6qc0bFrh5QMvRKRBrwQxyyEg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FfMivmbl;
-	arc=fail smtp.remote-ip=209.85.167.169
-Received: from mail-oi1-f169.google.com (mail-oi1-f169.google.com [209.85.167.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lB4ec+dO;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB57B606A684
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:04:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB57B606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E291606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:06:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E291606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FfMivmbl
-Received: by mail-oi1-f169.google.com with SMTP id 5614622812f47-58420540a1cso4308580b6e.2
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:04:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798646662; cv=none;
-        d=google.com; s=arc-20260327;
-        b=KXq10MX6Z07TJlqtUdMZPeB5gNXjAPjAUtvuLIOTeOyxdESVyeyEx3LJ6RSVCJFnHO
-         m+fHONr2BUtxvNoErCR1VpYOdYMogIbFraxfBjQnVcpL6tFOrDGoP+6Blhg7sqY0fFH/
-         i09ZRwHLnPGWEtTF+cwD98sOg5djAZ6Bv0zd+qjOSrPgahGV3GPwJ0T4gSORj7yVGmiK
-         08eQD5NLHzkeMjW1HjXBfsoDzyfA31Qbo3kGywrFwkYKtDq7UgF7GTL2ev5XmVWGkt9a
-         50VwccVWvbrlbyrpy4Aui3F4VUIZioI/keUMwQZIBh/jmuA9x+qZqOOlvfHBFGeDV1nx
-         ShQQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=g4Lke0cdvudxOpzhfy4NtZ90zSQ3Be1DPaBrjVYQHeg=;
-        fh=HeeuxkI4nGq5GxQh37CdcUaIO+v9zFIQyA+8LP6XX5E=;
-        b=AD2wJAgGvjIIhKqzoYgjOWIY2MRnsXgxaF/Lxr0QX5QjqypIrpjowCjfeCpuTjai2M
-         G1rApPzs1HNhYeTmCD3/kzN7QzrfC5n3BGMw8quZYFPa4d/IiqKvAIgHSMWDXFQq3eMj
-         P2VJ8DtXpP6NVD8YUchJQj4CooBVtkuPNj4PwvMOefyWM70ZGZsrOXBO5uKdnT3us7s5
-         sU6I7M6u/lxf2dT+/hh91BGdTAGV3taUM0KvO0PWG1BBzIMmdfQIddzGpTblCNjZmKak
-         bFo06IIygatjWhRkwU8dFLCGnl6wxuZuO+Lw2q+inX3xub0MrGPNQHpvzrHfvIzHH1ND
-         j+QQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lB4ec+dO
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-386bd881d39so12010210eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:06:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798646662; x=1799251462; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798646785; x=1799251585; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=g4Lke0cdvudxOpzhfy4NtZ90zSQ3Be1DPaBrjVYQHeg=;
-        b=FfMivmbluWYncIyHXoZxhvOxftClVfQ4m9RZujzYWYQKzCotii0cALLongMlXZcZal
-         robEReFlnFK1izpajeIcp+fPaecZP9kw+wu+AY+bj4K7NRzmz28rQ2R5hH3toEPu8jRY
-         ir4MXPnNZbpdKzwg04zqg+3v0Biq82EZUR1KdqQNGWrDtgNacL1S2t3JkClo2wOSJBUm
-         3mowfwlLogmB+w4kt1UjTmTYTS/K97y+e5p9+LkzenToqjzeAB+w7kTyW9SIw4VvlBG7
-         z7+qevXBnvl2+ow3b7pSjtqfMopLm1xO1mbWidfY9PSUHGyF7JCdF2oockjzoUVBgz26
-         SIdg==
+        bh=90HQJU3AqStGWvRXNvgJ4UIXTDjtXXEE1G2N25PvBFA=;
+        b=lB4ec+dOlMHe27A4rU5MQcQcritCCrPZakgm0ks055BR+ZzNtiEMDcY/pMK2yxGI/9
+         cw1229bnr7iZADB6NR5K8J6aF0jHEafVySqve4A93OuhzP3UgYlc1i1xjKYFnprP947k
+         E6xuKBFt6AKNdhaUlbAYYrY7ywin58K5tOX7PC5C/HMBR1sYOhW9RLm/WCgBG/90O3j8
+         GFkn5i/QJxfVIE+1wOKnUpyQxnsnQgGaSqgFh8jVRKcmCvGZkSWxCAZDOZxcUrcyRrGY
+         n98+Tc8pWyt5LzRqW/f8IUsti1W5k6pBnmijmiItR84QqFUbGNxEESBxKcU88N+bZLTA
+         QJgQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798646662; x=1799251462;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=g4Lke0cdvudxOpzhfy4NtZ90zSQ3Be1DPaBrjVYQHeg=;
-        b=Jma2ceXftsavbavGmO1jz7l1Ae/I0BGCpxqgLWhQB8npFtfS+Ohcb8eSTG9XUFBmXY
-         sFHBAtYqXYOPu6rYqAyFmaRR4EaQwUFAQIzkPq180oHTwkT4szbH/+WBP+Uz+Ed/8TPB
-         IJy5ZS8v9dpEvcmcOkot+jv+1jc5O9yoAAIzUiYPpJmStwWpwlotgx7+RWY+zKmnl0qP
-         MLr1ZoayJv7/Rn4aqV4wsutQdo4MSr6YxdsxiNCfBKQ6RNgICC0SLJVxjEabocktO2kt
-         blAiLDPx45ypLkqtcWBTgNM2hrsOXmoEs6fOWGw8SDusk8B7vvXQOSzn1zQMMjIxn29o
-         nzXw==
-X-Forwarded-Encrypted: i=1; AL+hErEB+nZBQJt3CNTZug12sEilku/ST3/8MkG19X8U/kDPKVIzzlZQGFaDWOgUsYE3Y9liJmCe5BCqZXdZE1c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFY2u77ma+wu8MHZDC4CGdc4f8v0TFp1S7uZnl55I02bab5NOfb
-	meecVyu7Wkkmn4pjQhr6HaIUjaC370csNzxeuGBQIR+HzKkoowyNJ32H0b71xGSNIqRjNVFJNVH
-	WMyzv878jZ8p2upnb1XLw36N7ZGVRjaA=
-X-Gm-Gg: AZFdTZf03nDVAPjp7p+7SEQnw+lh7sZCjXg4WgszwH3jXNt7kqxFIhOHS/F5Dl8TfYf
-	idr162o8z5G6Ot+pfr3zIZiUt4kzvLGc49XKuAdKWdSUAYG/ToVWrx/l00O3xb9jMX79iRQy4yN
-	Y24YrnVPtl/X+8G6as643uADPu4D8yc27vL+KGElw8T7mA3WiWRWIpbAF2CjrVxBYNl/dXAS4IM
-	tlYmR5/XvYaDjNsswnsdcbfmmK0LNLL6i2c90jrWDfhQ/j123TSlKF13jMj+ABVKQa6D6QfFxgT
-	UXdtfraBF5+pPjl628gWxA3A8wLnqWi+ugtzajGkDpqTvJMdfASSE7PGJUb2eJm7qzZBW5QtnMI
-	AiVKohha+jju0h8D6uj4seuUn/o97FQVCH+xnqwGsBqd9j3K3na8sQKqjno81OFdv6OxfnzgckZ
-	n0Wt2JNzxDzWKU
-X-Received: by 2002:a05:6808:c236:b0:581:4c78:2927 with SMTP id
- 5614622812f47-5899cabccb5mr21861368b6e.36.1798646662659; Wed, 30 Dec 2026
- 08:04:22 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798646785; x=1799251585;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=90HQJU3AqStGWvRXNvgJ4UIXTDjtXXEE1G2N25PvBFA=;
+        b=rCBdVTFQhBSQJuezJGlxXRmpJVAwjWimrOQf087jokcv4NxUGnKOMlrqIQn02ZtRiv
+         nrTIp5H7dF+1eEkoOoVnPyfpF1Xlqus+VlDqKehNwpJ5GuaNt95G4U/fwylB/YP7AeWa
+         7ic9eNNwlNFrZJs+6eOfqy5wY5KSMUKyW4p5e6kvLQW+YdBb85ppVXypCTv0eD3WaG1o
+         ZQVRX2k2fbQeDSEESXTETy7hhmFWuHuta2Us6mNVfDo+LPlc8m6tkxdZq1vpk5YQVLn6
+         8zw4WworDLmY2XKaSVZJT1u7DZEqrmaghj0ZGBkLGwdp4GgZ46kH1raqQhm7c6YabjFi
+         cy/g==
+X-Forwarded-Encrypted: i=1; AL+hErHAc9UFUEa2MtmUi0DvvkFpTsH/R/BFUh2NxDdmRp9q1u/TT3/Pvoig5ncCkvp9qbL/X+Rj0/tHES6ZAWQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uECWmvEm5Zr5av/Dv2wT8cyOmvOpTbGy6Y8Xf8RL0ZxisPwm1GL
+	xa/q+Elf2x2n+gfLzMSdqpgFJIB0FeSGZa8gzwl/YJbG8lOmu+/GnU5M
+X-Gm-Gg: AZFdTZebsGyGOFNSyltGA6kdhmluX6brkc1u8Wz1U8bmhW5IvHgtzqZYfS0/GP9/A+X
+	aBDL0LbXIrzohs6Pcn8ii9zLhrZz+qPI3Wxi4aCN2GcL3G8sCaQiXzEGUS990L1KXeqlcOoPMnP
+	uo7PxhdG92atpEcehkUFV+l1fJqBl8ZePTC+k+vhSg6nRuZ6kls/FHemTEVAk6PnnZgYRLQvdvA
+	d4XqwXver9/adjIpnMo4WIGf1I5en9jVOHgNjVBtRoI3keYR1KBlA5pZQrZLSlzpmnIR2YKy9OI
+	QFgV54cWiYptVckZIOVPtv8PFwbH0dOCDdSb9/jP5Nrzv3Tiwr9zd9OANR+qoK2TD+t0rOvTBbD
+	fMSzgLEc1mwMAvYKE/Uh/v8EY9XBJ7kYqAImSs/vGmUXvCkl4odLO0Upa3Nv+C8OTZnHikSd7dA
+	P+fAm9igqdgCvssdJTRTFNy0VSAkZTkwZcCJr0ctk6XvUQgq6HyVsLOYVatHf7eSiN/JUGHcG78
+	MZWKGd0ex2ZsgkbL7QtwJa/4JDfNVnxzGIJlm5Ni/9J0lQVZR9ZY3k9JXBHbfHSSV1Z3WODa3TL
+	3oEB3Pk/gXIfQlh8N+T2K/B4TJ9c0DFvJ2o+X0wbnzuksPohPwWeY2+In0/Ocba6wi/I50K4RiL
+	IJVtmr5FnAeIW18+v78Dh5vIa9yRLvMHIkW3iPxDy
+X-Received: by 2002:a05:693c:41dc:10b0:38c:6400:f717 with SMTP id 5a478bee46e88-38c6400f907mr25783689eec.6.1798646785306;
+        Wed, 30 Dec 2026 08:06:25 -0800 (PST)
+Received: from JoaoMessiasEdge.venturus.local ([2804:6b00:319:df00::4a6])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24cecsm45078748eec.10.2026.12.30.08.06.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 08:06:24 -0800 (PST)
+From: =?UTF-8?q?Jo=C3=A3o=20Messias=20Lima=20Pereira?= <jmessiaslp856@gmail.com>
+To: Lyude Paul <lyude@redhat.com>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	nouveau@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	jmessiaslp856@gmail.com
+Subject: [PATCH] drm/nouveau/disp: honour the display fuse on GB20x
+Date: Wed, 30 Dec 2026 13:06:06 -0300
+Message-ID: <20261230160606.27636-1-jmessiaslp856@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,34 +104,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261230135934.77825-1-moha.bekh.pro@gmail.com> <7b5e2131c34913eaa8916f0179a38dd6018831b2270a8531b009aa0aceac0fa3@mail.kernel.org>
-In-Reply-To: <7b5e2131c34913eaa8916f0179a38dd6018831b2270a8531b009aa0aceac0fa3@mail.kernel.org>
-From: Mohamed Bekheira <moha.bekh.pro@gmail.com>
-Date: Wed, 30 Dec 2026 17:04:10 +0100
-X-Gm-Features: Aa3M54oj_gG1LHDw5ylbeUIaHcS_efI9NWe3rAuwIYWMD8KcSz_LU3lKFmCwTxg
-Message-ID: <CA+TGQ+obgV8ez2MXT6J_mHMc=vyfz8zb_xGP+TN2d-k8mE1ZkQ@mail.gmail.com>
-Subject: Re: [PATCH v3] cgroup: queue css release work from irq_work
-To: bot+bpf-ci@kernel.org
-Cc: tj@kernel.org, hannes@cmpxchg.org, mkoutny@suse.com, 
-	roman.gushchin@linux.dev, mhocko@kernel.org, shakeel.butt@linux.dev, 
-	akpm@linux-foundation.org, muchun.song@linux.dev, vbabka@kernel.org, 
-	harry@kernel.org, hao.li@linux.dev, ast@kernel.org, cgroups@vger.kernel.org, 
-	linux-mm@kvack.org, bpf@vger.kernel.org, sched-ext@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, andrii@kernel.org, daniel@iogearbox.net, 
-	martin.lau@kernel.org, eddyz87@gmail.com, yonghong.song@linux.dev, 
-	mason@kernel.org, ihor.solodrai@linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 30, 2026 at 16:17, bot+bpf-ci@kernel.org wrote:
-> Does that match the tree this patch applies to?
+Before GH100, the devinit subdev reads NV_FUSE_STATUS_OPT_DISPLAY and
+disables the display engine when display is fused off. GB20x has no
+devinit subdev, so nothing checks the fuse and the display engine is
+always created.
 
-No, both traces are from v7.3.7. Since ce857f202923, refill_stock()
-calls css_put() itself; same deadlock. On a79543c10b20:
+On a GB207 laptop GPU without display outputs (10de:2db8, PCI class
+0302), GSP-RM halts during r535_disp_oneinit(). Every later RPC times
+out and probe fails:
 
-  queue_work_on+0x61/0xc0
-  css_put+0x11d/0x130
-  __refill_obj_stock+0xec/0x3e0
-  __memcg_slab_post_alloc_hook+0x4a8/0x6f0
-  __kmalloc_nolock_noprof+0x5bc/0x660
+  nouveau 0000:01:00.0: NVIDIA GB207 (1b7000a1)
+  nouveau 0000:01:00.0: gsp: RM version: 570.144
+  nouveau 0000:01:00.0: gsp: intr 00000010
+  nouveau 0000:01:00.0: disp: one-time init failed, -110
+  nouveau 0000:01:00.0: probe with driver nouveau failed with error -110
 
-I will fix the changelog if a v4 is needed.
+The same GPU probes with nouveau.modeset=2, which never initialises the
+display engine.
+
+OpenRM reads this fuse on GB202, GB203, GB205, GB206 and GB207
+(gpuFuseSupportsDisplay_GB100()), and does not initialise display when
+bit 0 is set. Do the same in gb202_disp_new() and return -ENODEV, which
+nvkm_device_ctor() treats as an absent engine. nouveau_display_create()
+already handles a GPU without one. If the register cannot be read, keep
+display enabled as before.
+
+On the affected GPU the fuse reads 0x00000001. With this check, plus a
+line to print the fuse value, nouveau probes with the default modeset
+setting, and the GSP halt and RPC timeouts are gone. Suspend/resume and
+GB20x GPUs with display enabled have not been tested.
+
+An AI assistant, Claude (Anthropic), was used to analyse the failure,
+compare nouveau with OpenRM, and write this patch and changelog.
+
+Fixes: 284ad706ad2f ("drm/nouveau: add support for GB20x")
+Link: https://gitlab.freedesktop.org/drm/nouveau/-/work_items/538
+Signed-off-by: João Messias Lima Pereira <jmessiaslp856@gmail.com>
+---
+ .../gpu/drm/nouveau/nvkm/engine/disp/gb202.c  | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/disp/gb202.c b/drivers/gpu/drm/nouveau/nvkm/engine/disp/gb202.c
+index d036061..3b104f8 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/engine/disp/gb202.c
++++ b/drivers/gpu/drm/nouveau/nvkm/engine/disp/gb202.c
+@@ -183,9 +183,30 @@ gb202_gsp_disp = {
+ 	.gsp.hdmi_infoframe_vsi = gb202_sor_hdmi_infoframe_vsi,
+ };
+ 
++/* NV_FUSE_STATUS_OPT_DISPLAY: bit 0 is set when display is fused off. */
++#define GB202_FUSE_STATUS_OPT_DISPLAY 0x820c04
++
++static bool
++gb202_disp_fused_off(struct nvkm_device *device)
++{
++	u32 fuse = nvkm_rd32(device, GB202_FUSE_STATUS_OPT_DISPLAY);
++
++	/* A failed read says nothing about the fuse, so keep display. */
++	if (fuse == 0xffffffff || (fuse & 0xfff00000) == 0xbad00000)
++		return false;
++
++	return fuse & 0x00000001;
++}
++
+ int
+ gb202_disp_new(struct nvkm_device *device, enum nvkm_subdev_type type, int inst,
+ 	       struct nvkm_disp **pdisp)
+ {
++	/* GB20x has no devinit subdev to disable a fused-off display engine. */
++	if (gb202_disp_fused_off(device)) {
++		nvdev_debug(device, "display is fused off\n");
++		return -ENODEV;
++	}
++
+ 	return r535_disp_new(&gb202_gsp_disp, device, type, inst, pdisp);
+ }
+-- 
+2.98.0
+
