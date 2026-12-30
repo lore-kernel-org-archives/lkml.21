@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798622982;
-	b=X4T0vZWYfuMw0lVNWpHIUQ85yuh/6DqYBd4J09b5nPTFNXfIefb8GK1MhOdtOEgsW2Rb
-	 VS3U25PHM+QPbEQ949I3Dc36P8f66XJt0PXDTFXJJPJVCHO3X4SZQpmZGlunrGgm0cT/D
-	 kggnwctA+jVTroUcx1UX8kTVD7IaUbbmSRtca1rCPRn/SIFK1YGMxYCEQHgUJyvQ9Gch/
-	 4aILbQHlXM1kKRTOkRz6p09g1DxfBcCIbLOu20Y5KZ0CDHwBJgXNvFY7CXWglNOxaKyum
-	 cwqoACLYFOilYFMARZfgtdctL4tEDzmJcq8+8kNnHzHEZOEgqS9Mv6TxQGk/Q059Oew==
+	t=1798622988;
+	b=CxOMM+IkhY5V01zAlUzvHIKoZ9Fv2XvvplJkjahuQUROyyKK/YF5wbwXjCSOI7FtFzet
+	 FNV3znACrvykuDACHcNWiU9j/L7OAFCzzst5TOatp36h2ZardnF40Tsuud4pXT3Wjl6/B
+	 AnsQLVVwusbJVVqzsJ2JZv8fjvQHT3wFRNrE/RccxU0V6mrvKpyheFMIBH63s5oR5DM5u
+	 wpr6aHMQjDI0TVW4bq8mzhDEKLP/4tRPLxbQeGPiegMvyCofOVw1XDuhxFKMHrRiqJgQ4
+	 cHc4Op2uoZT/jBkTcvuQ55KytD+JA2wBFbXWCsnYNJAUfi8xJe4B+sfbnX2aXOTq0dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798622982;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798622988;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=O+g/hNpaV14PvrqCZ8iMhfHRDSH9zuzFzRyw2p5gwSc=;
-	b=JUAqEXxqRtf35I/guPzSmcH2/6PUVUbsqlYDQtF6NmoAyiDMgSQEX/s3c6oxhvWpBfbM
-	 QSJpOW6dgIj/7C1J65E9YxvuzurlWzQ0zBBwhvb9AMVgRNvT1fTiWfiMPW80iONLbNZbU
-	 oI2bwaiYU9mbJpI0aC0JKCxzeFhhderby1CY3O5qkoNXf8jJtBYiyCItUproX8Nw+v6TO
-	 QmRu6jO5mGMdLN5dBkC9ygr1REYLEiX8YWsd5FiWFHy4IlZVCzrwzKvwXM1zcuhf/MgYh
-	 BRhzL8SpokoX8JzlbVZWG7BQo66Xsur2iAISbeGD4ZWr5dR5aRxmx/7153FdKPKrw3A==
+	bh=XQJa5Wyeb8Vy3LSgkCYVu/B8oHPMTDV52UTYon2Qr9Q=;
+	b=FZyAsMLlMa/n5o24isEosgWnnqOP7BulIIpq3JVkxO4b5Y+LxZur7flypmthZLdv8UiI
+	 i0u8SLsScQoBqEKwMU//JD41iVQsl8/Vw5oN4kVNnlVaolFtZX+mSfS3HpO2yU9AHUxoj
+	 dZ++OkcNFe7RBVNCMWqsX3ZMXPwJmQUacNW2DSxsmSpZBc4xuy3LAALPf81ETw2CvTAav
+	 h6AKCWglupHoXFzKNnikyipdVtD2GEKuVAFulq1EcSbQeVrid20Q8djmQXnOZJEkxtTmn
+	 VXN9KWfIvXdhQyiwAQnt47kNJn690ohuNVYNYoZ2ZZm3rGyr5gzTiWaW8yE76W9xMoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="wIdQa/cb";
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YLZNi9Zr;
+	arc=none smtp.remote-ip=209.85.215.179
+Received: from mail-pg1-f179.google.com (mail-pg1-f179.google.com [209.85.215.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2D40606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 09:29:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2D40606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85F9F606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 09:29:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85F9F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wIdQa/cb
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3bba3afdf60so3733064a91.0
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 01:29:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YLZNi9Zr
+Received: by mail-pg1-f179.google.com with SMTP id 41be03b00d2f7-ce1a838a5b6so3933531a12.1
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 01:29:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798622981; x=1799227781; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798622988; x=1799227788; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O+g/hNpaV14PvrqCZ8iMhfHRDSH9zuzFzRyw2p5gwSc=;
-        b=wIdQa/cb8fGPA2QbDUBJOlUBphiQEe8M7Yvhm8IpYIAACJMgMkYlOHTIWRwiMX5pnD
-         ypWRLFlrAX1tnZaHgAmrcxXgNCf4pN5RwA7UwiNutHXuehY/qLRKw284kSngmNW1byyw
-         s3njyrjCKHemYpzA9QLWvEPg+xWyvdvkCDucEkRtlC2US4Ehi7ryd59yK62KpTpIS3Az
-         SQyib2VKFsDYD9rMK31bTtUJ/b1A5Mim2eTaOAHo+qKSGEiwh4tVsDe4UqAWRCF3H5ec
-         8Re5tPmcspb2U6C6IWjORrykzOSkbZfttNQHI1HsyUW4v6oRIlOdEyA3+Lc0NagPV4nh
-         hRug==
+        bh=XQJa5Wyeb8Vy3LSgkCYVu/B8oHPMTDV52UTYon2Qr9Q=;
+        b=YLZNi9Zr5H1N84jZ2nb5Nldgp1ey/d1oBJWBQvW63fcwyfvGpNJ6y9sgwhwEdy8pPh
+         D9ICCWuUTgKYcjYfAAkCK/ncK84gxrEii03I54rBfc0kK24ooyvmSgR+qq5erfkGELaT
+         rZImrBCYse0Zg/w2bgCeisBmvvBCxDWDL8hicwqgTP+DZMR6/ZD7HAormVtPgqQJQy+0
+         aNfptJPoY67Fio1LJ1eLGxqUjjGQjnYdYOQVdR8Whi0ddQoScSusFddKepUf/7clLhUj
+         Ixz0CLrrxMJqA26cLC5NmJNZpLqHeYbEZxv1o0mHR754MnyhiDOHLkJOvz52vw1D7uE6
+         gktg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798622981; x=1799227781;
+        d=1e100.net; s=20260707; t=1798622988; x=1799227788;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=O+g/hNpaV14PvrqCZ8iMhfHRDSH9zuzFzRyw2p5gwSc=;
-        b=Mj28H762IWKGTpmM5mZtA4/Fxl1rv0CxpXbcuxas0gWIOOGygr8Z/VA+gdbDYNeuua
-         b0u7hEk3w/wzBpHCjEelftip8Z8RflkNIMOb9k5DIgr6h4fifhCowX5SwlZIvHKPNEdf
-         iZd1+nZJWIg8ZlzXy73IrU8OAqo8U4Xr8L8pxRtCg+6seN0f+h4iooPPgm2OqINjmzmO
-         QRRWt+YglJCJk4Ae+5v077WPqmM8Sz3Aajo8C1jkZOfFcFr5v9hCrPMUvBDjKZCdXNdI
-         JZdt7zt0rL5CyPlRGovdtuMNLPhqj8tPshjz7vbQrF5v7OD6ycEJnxy1ixwbA17EMj52
-         6dpA==
-X-Forwarded-Encrypted: i=1; AL+hErHeeW0fqS/efOVX3mY6OeKCvn70TgnSh3HEhPExga8SmwOFUVFRjxwcOdwwM1JkE8oBXSnEHHM4ph8+DS0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGUJ0WQ1ZoVCNywXIoxCtMnC8fu1jmac1E8j+DpYfm0s41gBTzp
-	NoYzXstoPIi8SUXbrhU9WlR+4ssmkUSmZYTTv2CMge6KVID4ypF5k9iW
-X-Gm-Gg: AZFdTZd1FZsR51pKH7y9pfWK+bOkJ4tl+i6IYmRHgKWeYUdf82vrnwU/KKw7tjrY7FT
-	iOqb+He+D4KFjF0EGajQiHSuXIM7RKrzAfmOlqUpgZge8PtIbuwxiv2q67bKGFloVM7aEZVWcr1
-	h7lb/qFw2Lg1TpjBqWb0JOvoFAqenPBA5nC1jnVqUuJg036M8QxLC60ao2BOwhv+zZJBNeEUpXq
-	rQrARFjoOE5lDTM/1sbS747eYst4C3ll02xmT1nJWKxU75HNedhiLyDl90mahelc2fbNqVEff6l
-	FoYnOnKrqPn7KxvfFOPz0AigetooXlDefe7XPepAxyaW9176Pw1DyN8XlwAbNoITJERd8jUxqSq
-	G5qRkcWKBrJwFia/yYi1IF+7MGyJkLGMtX31HRfzQxJ0leSfMJtXyqxpw/+W/ZCad1eWsVJkDxh
-	M76Fkfatl0hwxOWPoAuMdjkLUYuhGFQ5kPE7aZnJEwWn+jMesr7f4wGGHFugevrQZW3bJx+nxCh
-	B7XAmbzJv+x57cuDmY/VCPIFcwOOvwabgDNPisXYjR75iSCw1Evh3JGGFne6Y9c8Xt+2XwIew2z
-	qzrKzLfxTEW3jYP6W7STZPxZtSrHwteVaCM=
-X-Received: by 2002:a17:90b:3c83:b0:3b9:730d:678c with SMTP id 98e67ed59e1d1-3bbbb42112dmr16246552a91.20.1798622981181;
-        Wed, 30 Dec 2026 01:29:41 -0800 (PST)
+        bh=XQJa5Wyeb8Vy3LSgkCYVu/B8oHPMTDV52UTYon2Qr9Q=;
+        b=L9BsTz56WUn/yy7mdqmlKyBKbDYyyZZdsUi3vMl7gfxAfJurQkQK14XlNb0xx8ty7J
+         FDCe7cgnN1djKHTYtwmtun1NeNGub6aH4rduKJufK+5hL5sioCI5LUoxcwCbo6vXXDQV
+         K6T8jlXw4XuYHgv35V/cb/beQdeR45gM0gUo2W7ReorhyWWWQ2CHcUMuB8IKcCFTbt+M
+         QG2qBpT60ldPJIHnxsI1igMf/eZU/KLOCFrGo5X7ZmvbcwsrmTIWmYHiSLjSBFjQBRJJ
+         1M3DZWOZJhgcPB0ISlJPNH2kfssPnALT73+NZCVy7c8Y0mgaLBRX/cNi2DRjXZEzwVQH
+         pQOQ==
+X-Forwarded-Encrypted: i=1; AL+hErEcSQ0eMhqUZfcy0/NvuARjtsf39Bv9OSii+0tMTAT34GcTM0hbohgg3QRYJ7JNn8DS0zwh8TWY7bqLB1I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGI5XagdS/VYGCAj3SA9GbTzjHp3DmMkELaeR1kvx0ld17HG5vE
+	+yuwy6bGUZlyGKIEOKR2tf36ui2aAbcCntUnyZxt2PXQzurMapLduosP
+X-Gm-Gg: AZFdTZeMrneLy/f8PKx0qda8utpqvm38lJWqO/7/QOYWquWhAPxe3iGyCoyGbidvHNO
+	VwGKnStWJ/iaZFBwFrn7he7SD6ZxcVO+aa0nlZZH6jMgJAxyuqccHbMWp++QzD284o9BJ7HVs0q
+	8eGH5MtAR5wJ1lzZzcd8XK9KB5paKkHkdURR1XgSvTuEDASqKKljqsSsQeslo1ViUtS1GYdlnRG
+	BAgJMhP+yoezq8rLqlr9ermewcPk3NtwUNKAGmgQHpWmL2W0dYYtQjKF90vf2jieF77QNABbrVf
+	TfDFEp+bwoe8siNl7D8oUD9tkKIgnFyff27c/jUWVvO3FfLbVLDKAI71hlBZ5dduXd9TBmrpq9f
+	1AZAADoODx73Sf931lLJ88x53RIWxIErHF5mLR1ttu5dubvK93NrZ+H4M+n9yGgnVzBsKdo+VAC
+	ulK7GriPXz1cPTs/ViOu09WXsby2+QP8lV3oPNCElQHXe5fX/T3vUkpP3BqY1Dvl/V3ayiIj9xD
+	PJ+MdfhEdTDXsXqiumCaQvR/YGl93wp6Z4eVMqbTkKmBpivjSkZuoRsDzB+RrMz1E5VAvANYLcL
+	BfAsyE5wsWNdBYNvf0oFzvfe8jPMkG4o27k=
+X-Received: by 2002:a05:6a20:e212:b0:3fa:c74c:7564 with SMTP id adf61e73a8af0-430dd41b1famr21658785637.44.1798622987752;
+        Wed, 30 Dec 2026 01:29:47 -0800 (PST)
 Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc0099250bsm34921689a91.2.2026.12.30.01.29.38
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d361551sm23429809a12.30.2026.12.30.01.29.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 01:29:40 -0800 (PST)
+        Wed, 30 Dec 2026 01:29:47 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
-To: Jean-Christophe Trotin <jean-christophe.trotin@foss.st.com>,
+To: Hugues Fruchet <hugues.fruchet@foss.st.com>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>
 Cc: linux-media@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3] media: sti: hva: unregister video device before releasing m2m_dev
-Date: Wed, 30 Dec 2026 17:29:35 +0800
-Message-ID: <20261230092935.1506587-1-0xbeac@gmail.com>
+Subject: [PATCH v3] media: sti: delta: unregister video device before releasing m2m_dev
+Date: Wed, 30 Dec 2026 17:29:42 +0800
+Message-ID: <20261230092942.1506724-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -98,144 +98,128 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-hva_unregister_device() calls v4l2_m2m_release(hva->m2m_dev) before
-video_unregister_device(hva->vdev), and hva_open() initializes its m2m
-context without serializing against teardown. A concurrent open() can
-enter hva_open() and pass the freed m2m_dev to v4l2_m2m_ctx_init(),
-causing a use-after-free when subsequent m2m operations (such as
-v4l2_m2m_ctx_release() on close) access m2m_dev:
+delta_unregister_device() calls v4l2_m2m_release(delta->m2m_dev) before
+video_unregister_device(delta->vdev) and without holding delta->lock. A
+concurrent open() can enter delta_open() and pass the freed m2m_dev to
+v4l2_m2m_ctx_init(), causing a use-after-free when subsequent m2m
+operations (such as v4l2_m2m_ctx_release() on close) access m2m_dev:
 
   BUG: KASAN: slab-use-after-free in do_raw_spin_lock
   v4l2_m2m_cancel_job
   v4l2_m2m_ctx_release
-  hva_release
+  delta_release
 
-Unregister the video device before tearing down hva->m2m_dev, detach and
-clear hva->m2m_dev under hva->lock, and hold hva->lock across
-v4l2_m2m_ctx_init() in hva_open() while checking video_is_registered()
-and hva->m2m_dev so in-flight open() calls past v4l2_open() cannot bind
-to a released m2m_dev.
+Unregister the video device before tearing down delta->m2m_dev, detach
+and clear delta->m2m_dev under delta->lock, and check
+video_is_registered() and delta->m2m_dev under delta->lock in
+delta_open() so in-flight open() calls past v4l2_open() cannot bind to a
+released m2m_dev.
 
-In addition, hva_remove() destroyed hva->work_queue only after
-hva_unregister_device() had released hva->m2m_dev. hva_device_run()
-queues ctx->run_work on hva->work_queue, and hva_run_work() finishes with
-v4l2_m2m_job_finish(ctx->hva_dev->m2m_dev, ...), reading hva->m2m_dev
-without hva->lock. A job that is still queued or running when the device
-is removed could therefore see the NULL hva->m2m_dev or use the freed
-m2m_dev. Pause m2m scheduling with v4l2_m2m_suspend() and destroy
-hva->work_queue after unregistering the video device and before releasing
-m2m_dev, so no new run_work can be queued and any in-flight
-hva_run_work() completes while m2m_dev is still valid.
+In addition, delta_remove() destroyed delta->work_queue only after
+delta_unregister_device() had released delta->m2m_dev. delta_device_run()
+queues ctx->run_work on delta->work_queue, and delta_run_work() finishes
+with v4l2_m2m_job_finish(delta->m2m_dev, ...), reading delta->m2m_dev
+without delta->lock. A job that is still queued or running when the
+device is removed could therefore see the NULL delta->m2m_dev or use the
+freed m2m_dev. Pause m2m scheduling with v4l2_m2m_suspend() and destroy
+delta->work_queue after unregistering the video device and before
+releasing m2m_dev, so no new run_work can be queued and any in-flight
+delta_run_work() completes while m2m_dev is still valid.
 
 Note that file descriptors already opened before unregistration (or an
 open() thread delayed until after remove frees the devm-allocated
-hva_dev) still require converting driver state to a reference-counted
+delta_dev) still require converting driver state to a reference-counted
 V4L2 release callback, which is left for a separate patch.
 
-Fixes: 57b2c0628b60 ("[media] st-hva: multi-format video encoder V4L2 driver")
+Fixes: f386509e4959 ("[media] st-delta: STiH4xx multi-format video decoder v4l2 driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
 Changes in v3:
 - Suspend m2m scheduling via v4l2_m2m_suspend() and destroy
-  hva->work_queue in hva_unregister_device() after
-  video_unregister_device() and before hva->m2m_dev is cleared and
-  released, instead of destroying the workqueue in hva_remove() after
-  hva_unregister_device(), so no new run_work can be queued and an
-  in-flight hva_run_work() cannot pass a NULL or freed m2m_dev to
+  delta->work_queue in delta_unregister_device() after
+  video_unregister_device() and before delta->m2m_dev is cleared and
+  released, instead of destroying the workqueue in delta_remove() after
+  delta_unregister_device(), so no new run_work can be queued and an
+  in-flight delta_run_work() cannot pass a NULL or freed m2m_dev to
   v4l2_m2m_job_finish(). Reported by Sashiko.
-- v2: https://lore.kernel.org/r/20261230064437.1395899-1-0xbeac@gmail.com
+- v2: https://lore.kernel.org/r/20261230064446.1396012-1-0xbeac@gmail.com
 
 Changes in v2:
-- Detach and clear hva->m2m_dev under hva->lock in
-  hva_unregister_device(), and check video_is_registered() and
-  hva->m2m_dev under hva->lock across v4l2_m2m_ctx_init() in hva_open()
-  to close the race with in-flight v4l2_open() calls.
+- Detach and clear delta->m2m_dev under delta->lock in
+  delta_unregister_device(), and check video_is_registered() and
+  delta->m2m_dev under delta->lock in delta_open() to close the race
+  with in-flight v4l2_open() calls.
 - Clarify the remaining devm lifetime limitation in the commit message.
-- v1: https://lore.kernel.org/r/20261229044919.2618443-1-0xbeac@gmail.com
+- v1: https://lore.kernel.org/r/20261229044934.2618673-1-0xbeac@gmail.com
 
 Notes:
   Compile-tested with W=1 on x86_64 with COMPILE_TEST (0 warnings) and
-  re-verified under KASAN in QEMU with mocked registers (10/10
-  iterations, 0 KASAN errors). Not tested on physical STi hardware.
+  re-verified under KASAN in QEMU (10/10 iterations, 0 KASAN errors).
+  Not tested on physical STi hardware.
 
- drivers/media/platform/st/sti/hva/hva-v4l2.c | 34 +++++++++++++++++---
- 1 file changed, 29 insertions(+), 5 deletions(-)
+ .../media/platform/st/sti/delta/delta-v4l2.c  | 29 ++++++++++++++++---
+ 1 file changed, 25 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/media/platform/st/sti/hva/hva-v4l2.c b/drivers/media/platform/st/sti/hva/hva-v4l2.c
-index 47d84b0..41f2eac 100644
---- a/drivers/media/platform/st/sti/hva/hva-v4l2.c
-+++ b/drivers/media/platform/st/sti/hva/hva-v4l2.c
-@@ -1186,9 +1186,17 @@ static int hva_open(struct file *file)
+diff --git a/drivers/media/platform/st/sti/delta/delta-v4l2.c b/drivers/media/platform/st/sti/delta/delta-v4l2.c
+index f1aeed6..23cb683 100644
+--- a/drivers/media/platform/st/sti/delta/delta-v4l2.c
++++ b/drivers/media/platform/st/sti/delta/delta-v4l2.c
+@@ -1628,6 +1628,10 @@ static int delta_open(struct file *file)
+ 	int ret = 0;
  
- 	mutex_init(&ctx->lock);
- 
-+	mutex_lock(&hva->lock);
-+	if (!video_is_registered(video_devdata(file)) || !hva->m2m_dev) {
-+		mutex_unlock(&hva->lock);
+ 	mutex_lock(&delta->lock);
++	if (!video_is_registered(video_devdata(file)) || !delta->m2m_dev) {
 +		ret = -ENODEV;
-+		goto err_ctrls;
++		goto err;
 +	}
-+
- 	ctx->fh.m2m_ctx = v4l2_m2m_ctx_init(hva->m2m_dev, ctx,
- 					    &hva_queue_init);
- 	if (IS_ERR(ctx->fh.m2m_ctx)) {
-+		mutex_unlock(&hva->lock);
- 		ret = PTR_ERR(ctx->fh.m2m_ctx);
- 		dev_err(dev, "%s failed to initialize m2m context (%d)\n",
- 			HVA_PREFIX, ret);
-@@ -1197,7 +1205,6 @@ static int hva_open(struct file *file)
- 	}
  
- 	/* set the instance name */
--	mutex_lock(&hva->lock);
- 	hva->instance_id++;
- 	snprintf(ctx->name, sizeof(ctx->name), "[%3d:----]",
- 		 hva->instance_id);
-@@ -1333,13 +1340,32 @@ err:
+ 	ctx = kzalloc_obj(*ctx);
+ 	if (!ctx) {
+@@ -1796,13 +1800,32 @@ err:
  
- static void hva_unregister_device(struct hva_dev *hva)
+ static void delta_unregister_device(struct delta_dev *delta)
  {
 +	struct v4l2_m2m_dev *m2m_dev;
 +
- 	if (!hva)
+ 	if (!delta)
  		return;
  
-+	video_unregister_device(hva->vdev);
++	video_unregister_device(delta->vdev);
 +
 +	/*
 +	 * Pause m2m scheduling and wait for any running job to finish before
 +	 * destroying the workqueue and releasing m2m_dev, so no new run_work
-+	 * can be queued and no in-flight hva_run_work() can pass a NULL or
++	 * can be queued and no in-flight delta_run_work() can pass a NULL or
 +	 * freed m2m_dev to v4l2_m2m_job_finish().
 +	 */
- 	if (hva->m2m_dev)
--		v4l2_m2m_release(hva->m2m_dev);
-+		v4l2_m2m_suspend(hva->m2m_dev);
+ 	if (delta->m2m_dev)
+-		v4l2_m2m_release(delta->m2m_dev);
++		v4l2_m2m_suspend(delta->m2m_dev);
  
--	video_unregister_device(hva->vdev);
-+	destroy_workqueue(hva->work_queue);
-+	hva->work_queue = NULL;
+-	video_unregister_device(delta->vdev);
++	destroy_workqueue(delta->work_queue);
++	delta->work_queue = NULL;
 +
-+	mutex_lock(&hva->lock);
-+	m2m_dev = hva->m2m_dev;
-+	hva->m2m_dev = NULL;
-+	mutex_unlock(&hva->lock);
++	mutex_lock(&delta->lock);
++	m2m_dev = delta->m2m_dev;
++	delta->m2m_dev = NULL;
++	mutex_unlock(&delta->lock);
 +
 +	if (m2m_dev)
 +		v4l2_m2m_release(m2m_dev);
  }
  
- static int hva_probe(struct platform_device *pdev)
-@@ -1425,8 +1451,6 @@ static void hva_remove(struct platform_device *pdev)
+ static int delta_probe(struct platform_device *pdev)
+@@ -1907,8 +1930,6 @@ static void delta_remove(struct platform_device *pdev)
  
- 	hva_unregister_device(hva);
+ 	delta_unregister_device(delta);
  
--	destroy_workqueue(hva->work_queue);
+-	destroy_workqueue(delta->work_queue);
 -
- 	hva_hw_remove(hva);
+ 	pm_runtime_put_autosuspend(delta->dev);
+ 	pm_runtime_disable(delta->dev);
  
- #ifdef CONFIG_VIDEO_STI_HVA_DEBUGFS
 
 base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
 -- 
