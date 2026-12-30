@@ -1,62 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.105.72.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798636571;
-	b=3cOq3dxtwcI07bgVLKJco9AZ/Yn/uW3dqAh5CEki2LT2w3ZedxqmuRAPMVftWxTPr3g6
-	 QpWQh1t9IF9Tj3NnISpXLT9ZGvaMjZOrE1YgXIbjNim1JhZbKPwBMJ92SODKLJYEC3I9I
-	 z7PAFTVdAXrIvRBaJQ+yRgxVyjNBM5v2cj8SgBLK9gqCyatABNcj8NpkNguHcR27gveaS
-	 EWObGrkW7yd5yTXoySiDb+Yr8WN2G3v01wVq+EKCcPqNdPU88R/3BYRH11WGY0nHriG8y
-	 lKqMcpMsPz+dW6Wai1W7N1ZBhZli4iDNgbrbhaboneH9/gPtGjr2lrirwUHeqEouk7Q==
+	t=1798636585;
+	b=Kz7UNj9/HbxTH7BAC1PXrEz1C4xwJ76Q+sDBJ+fE+VXtOh/wJozXrfKuwtyd8kL2UoFi
+	 4/D+VNRlg3gRiNNSf2OOFwgK9K2Qv0Vvckmppo6XuALP0PuAHOi+IXHaU1UrTLCcYLnEH
+	 T7XQI6KprLiqNwRPSPWFL+J30AfPIrCjK7TfWtoY0APLSMq27VJ8OnQBd4tdRFNx7IQXB
+	 FlijnzIibayohkedX5EXQpc4ESgY3iWgCY3oloXnvKscKkHcW/V3TB9/ebT3mF6effQP+
+	 cdQZZxKHu2cahjt5iwpR9JFdEOiD4SLTfk5h1j2cFGPu4D1Ii0K9C80YDnPi/0GKMWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798636571;
-	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
-	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=9GgRwwe4b9CFDY+nXSNxvUYvV2FPycTc2odBjFBYl+0=;
-	b=lmfxj6aro3Nxp9mxrxdWaSk0jcLHz7HIJkmTC8FRElQx5ieuhXUpmvCJfOqc2FF9v9WI
-	 HcJtvA5XjO7Zs4rRzI1bbAS45HZQsUT3Bu78+db+QbuffAGBSbxEqO48+Za0zFJp9z9zL
-	 1wEj8w+aIRrmm/tvakvos1v0byEUw9Vq/pr0Zihn6/yGEq52+YW7u4vrd6x0iN+GvH54a
-	 OCqyxt85GTwMuiaUBbVkUJUDXlAYb4q2bLFtu8EW2ToJLbCZJBciqpmRjMpQl6LHyqcpg
-	 8peRFtVuXKBgMeYj0HP2OJbIcNoTuBCNpt+MSTLm3jvCibB2RMYTL5jft1f0F+rMFeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798636585;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=yGaLfpv35Lrx3YCAmv7EtQtJ+Zp6d9ijBhzzjyGZSDQ=;
+	b=n7liWx9cVFCa7Hxa+XO7QausiwpVxloKoUSWfUPuUMitHV61dc17FrSALBzoR/WsOe2O
+	 ptUPL73tKefWt4tBLlXqTlpYihH2i4FDTeQqQIoK5FxKDZlxYkEl9IuPt2kc6TKUmkN7K
+	 XeFtlFVBfOvRDH21rggaqxT+eBWZjWDxo5YSLZv2WXTbUdMXBupR8EeIXDtpnGWMKjSf+
+	 OerScsQHfN6A1ifO0AmRGVBmxgFZOZzp9YidV9dJ0QiFZ7YCIBXEBKN3Wac/BliOOsxIt
+	 0nUatiznabtYZYjFHS5Q23Ua4XFU0bT6+BrvWtWo2dXFY3vbKqGO1GWZNFp5BzqXvVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=axos-project.com;
-	spf=pass smtp.mailfrom=axos-project.com;
-	arc=none smtp.remote-ip=46.105.72.36
-Received: from 2.mo584.mail-out.ovh.net (2.mo584.mail-out.ovh.net [46.105.72.36])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b+Lh4Q8C;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4CA3606A687
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 13:16:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4CA3606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axos-project.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axos-project.com
-Received: from director11.ghost.mail-out.ovh.net (unknown [10.110.37.246])
-	by mo584.mail-out.ovh.net (Postfix) with ESMTP id 4jzrDf2C2Nz8BXZ
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 13:16:01 +0000 (UTC)
-Received: from ghost-submission-5ff4cb4fd7-tcszb (unknown [10.110.178.62])
-	by director11.ghost.mail-out.ovh.net (Postfix) with ESMTPS id 4BD7FC2738;
-	Wed, 30 Dec 2026 13:16:01 +0000 (UTC)
-Received: from axos-project.com ([37.59.142.111])
-	by ghost-submission-5ff4cb4fd7-tcszb with ESMTPSA
-	id QNR1CxEENWsHBwMAEOIxrA
-	(envelope-from <ardox@axos-project.com>); Wed, 30 Dec 2026 13:16:01 +0000
-Authentication-Results:garm.ovh; auth=pass (GARM-111S00540e93c25-4e15-4a03-8305-c478ca888859,
-                    E03DE417A2298C30D69F14E6336AC09E6FAAE612) smtp.auth=ardox@axos-project.com
-X-OVh-ClientIp:88.188.1.141
-From: Adrian Arjoca <ardox@axos-project.com>
-To: jic23@kernel.org
-Cc: ardox@axos-project.com,
-	bentiss@kernel.org,
-	jikos@kernel.org,
-	linux-iio@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16094606A335
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 13:16:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16094606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b+Lh4Q8C
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8f22973cad1so3587701b3a.2
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 05:16:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798636584; x=1799241384; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yGaLfpv35Lrx3YCAmv7EtQtJ+Zp6d9ijBhzzjyGZSDQ=;
+        b=b+Lh4Q8CK1tLz+CdY15k/yesBCGsEgsHk+rpWjCdJL390RkL1Qe960yftnWclpHIW8
+         WECTt/oHIrwKybkB1dNkQDIgpt9Opng3tmwdk/TfemsQazpI18UzhCLvMjsTHKImzggn
+         yJesZERY+g4nRkomNSsODtW19L4GZGAZsJDzk51DXkHILPvxHOMRXMgdUg/cngYM3wqI
+         Tw8MLGZtozcQY06OQ6LaWX0djqNTWvbuwkmup3EoLbR6cY90Cy3Ju8b8wOWrTHBtM2gb
+         bldX6r4JjZmZvuhKdFSpt9r21/G/Om/vTNqKpZQgCTczOiROk9Q8srWKr5dnHa+FrjSQ
+         RsVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798636584; x=1799241384;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yGaLfpv35Lrx3YCAmv7EtQtJ+Zp6d9ijBhzzjyGZSDQ=;
+        b=b8XcUID7/1ydxnChMjcEMpZbH35YkeW2Mxm2xw6J987ovuAjPh9tWFtEAg4V2RyIWa
+         DbAk/V8AI+qNJSNWXzopn02oHBrq/RRl3y8oL+DV0sRaDCzvoATaARdxHhn8/B9E2pBt
+         RkCg0maqzhRLuLbuaAAgBQMGI7YOnyWe56U1vzvg8nJt73LsbmTLmWz4NSJkrCzUO2nL
+         DUX+Qd5Ev6S1QjYdectPFqMaHFeGPW11SSUIxFeucN4ufsgDdTmcqwaeWzOlh9xvQ5sI
+         MeD3H3SVMiAbFlng5GSQ4DERBVN2XckD3Ei6yHeIOGXkwonG3mAVj5PmWibW7luVsJYF
+         BlGQ==
+X-Forwarded-Encrypted: i=1; AL+hErF9ahEobwCc8Hu5/MYDCzAbCaCb/mk5pZbsw7RQW9toepOHhOCfyvDd6Fklajs0gmK8PCyJCSn650E7CMU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFoUcUESOvMK0WBC6vjU16HUa8F7pHf1nG5H6e/QQcKvLJD6pgJ
+	ZBesoZg/PNHyXk5v8tucvMFPCq2RHCQvg41gRwplfx6WIFvsdPbd1DSk
+X-Gm-Gg: AZFdTZfrroEFql9GOAGlnB6mOFHcOfMK9jviGkHm9z6LDrE3av+0LbwmB1tQWWTF/87
+	nMaIdlEx8VgjtON6xVeneukyMW9UbD4mhfgvqkZn9uD307y64BlxPcS7i6iX5ytuzLyt4fIAdC3
+	m9SOgJO2MhkAIn7IDIRGr+xHgYUmWF8vUKhNYdTt8AQV2liZGjxcXYTbCNdDwJUmUHlYqW5SWoW
+	HA3PF50yu8/0VjAlbnp8nb46JvCfhKORJzE5WDq9qZ46IooOPjsekGsYYpqJFsIrGYB8p7ef/cW
+	+xXibMBv7ng+3IHwiMyorp+K06MN/+7XOcSLQpibD1ud5vZUwuBaAR2PnAl3amccc4o27h6rRTd
+	QtT+g5XHsu6hcYkUANyIIsGRJ91RuN+dm/NfqSKsVIA40UAA27L0/IAAbOcNEUAgx4pr9gJHjpv
+	G2kXc11u16ZWqehx6KOz8an4NjsXTR71lGJ1PzTKQ4iYPPZU/FYc/yntc0ApL1aeS5zKiqOdE4Y
+	e8zsXjVSdBpoNXWe0MN0YRNI7Ky9kpcPWzd3wX5SGNggSRFIqZT3b/c7l4fd2VRuhLLmf2q9pzd
+	RVjGYMTyH4hHDyZIFnrvlMJAY7A60GyaLxmXmmt6eH6zenTT4/H7m0bn7G67vbw=
+X-Received: by 2002:a05:6a00:14c3:b0:8f2:3cdd:b89d with SMTP id d2e1a72fcca58-8f274dfd299mr20836075b3a.55.1798636584195;
+        Wed, 30 Dec 2026 05:16:24 -0800 (PST)
+Received: from localhost ([47.82.103.134])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626801bsm24786323b3a.31.2026.12.30.05.16.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 05:16:23 -0800 (PST)
+From: Guangshuo Li <lgs201920130244@gmail.com>
+To: dmitry.torokhov@gmail.com
+Cc: sanjay.govind9@gmail.com,
+	vi@endrift.com,
+	kees@kernel.org,
+	lkml@antheas.dev,
+	contact@zharov.dev,
+	q.tanaka@gmx.com,
+	elliotctester@gmail.com,
+	ted@mielczarek.org,
 	linux-input@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	srinivas.pandruvada@linux.intel.com
-Subject: Re: [PATCH v2 4/4] iio: light: hid-sensor-prox: Initialize default low presence threshold
-Date: Wed, 30 Dec 2026 14:16:15 +0100
-Message-ID: <20261230131615.28714-1-ardox@axos-project.com>
-X-Mailer: git-send-email 2.56.1
+	dinghao.liu@sdu.edu.cn,
+	guoshanqing@sdu.edu.cn
+Subject: Re: [PATCH] Input: xpad - ignore short Xbox One packets
+Date: Wed, 30 Dec 2026 21:16:11 +0800
+Message-ID: <20261230131611.1745083-1-lgs201920130244@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <9ae1761486e8e9d01203591edd5896d1@gmail.com>
+References: <20260708135939.774433-1-lgs201920130244@gmail.com> <9ae1761486e8e9d01203591edd5896d1@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,70 +108,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-x-ovh-tracer-id: 293015450818439765
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: 0
-X-VR-SPAMCAUSE: dmFkZTEVbZy8uVxgyBCCKr6QrR8lYk/o4UnwI6nDcMAbifMty/xKWdJNu4z7CJpM4j3Lf779RnzpHiHEAMGGZy4/DwTeJnNa5/Im9l2PYNAetcGKYbhMR87Crd+Tt6m86hkxfue+EX5yisafR9z0jk3y4erXVRUs2L0LOVnp1bh9/MH9hQF6nase/uAwdafbqSVqtrNJR8TnOMMwrWkZwT27IoeD14aCiniK6lrVCneo01Jbty11hxAnfKVovIjvXGJzc+k0vRxg7aYCsf19RBjlHNuuUrJOPPrlcBb9E6p7l+LRERuq97SncoR8LpBf5W13jE+W6lIDcgRNokXLzCodjikdjGJWbM1UJZT6kX/7xAXfE8K8jq/i3NQdtjUN2DNezjIujdiNJ5J6lIXKJIF6EhDLEsNG8zmRy65Su5SVwJztOSFEFrvODRlH+2/Ywh5XjsOwICoNbZffljW0Y1D2z8Gqe/bFOCHFZTAanjIr3ssEg+xwt4DOWGB4mlklCFWiJN5B4fiq+RdCPWJ4YvIc3KwZUXWC0uNJxWf/tjc9uXZe+yyIT6ngPcXNhw0+K4pCUwCY37/VankPpEECTaOKd05mlg6WFKM73LJcNQnwA458WfKRuPb5euuz1SSeyI001vuvxXvBoUzQCCG130npibCvDKVUEJpVq+wkRekI09LyZQ
-DKIM-Signature: a=rsa-sha256; bh=9GgRwwe4b9CFDY+nXSNxvUYvV2FPycTc2odBjFBYl+0=;
- c=relaxed/relaxed; d=axos-project.com; h=From; s=ovhmo-selector-1;
- t=1798636562; v=1;
- b=UkTiFezlBZ70Nubk4Sr8axjb9d1XD1AuaEZNWFMDEMsif6HG8OuyltX7i5I3CFSYVRCu/VLc
- +3WilW8NeCiTkLk51ktNNRi8D3o583oDVuIuaOts0m3gv2EhBVcys9zOeTNXg2tUsB3/8GsWgXX
- +dvnu8eXaUzht++i6nSs+f/OiGAFO/id0QDouVa5ZF9Bi+zcHOC0zuX2qPfvqNuknsJslg00V4Q
- SSmFPC80XTHit97Gl2z0+lz3tc17Y06g5Vv87jz5COHlYHOHR0Qu00OwXXmYtarJhXTMUbxZPmx
- ITzu0scfGrC1rfXOYZ3wMbNCRQIHqmi1S17eQ0lOCJnRg==
 
-On Wed, 30 Dec 2026 11:51:43 +0000
-Jonathan Cameron <jic23@kernel.org> wrote:
-> I'd like a bit more on how this device actually presents its data.
-> 1) Fixed frequency output of whether presence detected or not?
-> 2) Event on change of status e.g. 0/1 value (which should really
->    be going via the events interface, not the buffer).
-> 3) Something else? (hysteresis based change detection and range 0-X values
->    for example).
+Hi Dmitry,
 
-I captured raw hidraw traffic alongside the 971-byte report descriptor
-on the UM5606GA (3277:0059) while moving in front of the sensor (distance
-between 344 mm and 650 mm, below the 1200 mm low threshold):
+On Sat, Dec 26, 2026 at 10:16:31PM -0800, Dmitry Torokhov wrote:
+> Every GIP packet has a 4-byte header, so we can check "if (len < 4)"
+> once at the top instead of "!len". For GIP_CMD_VIRTUAL_KEY, check
+> "if (len < 5)" once before calling xpadone_ack_mode_report(); there is
+> no reason to ack a malformed 3- or 4-byte packet.
+...
+> Instead of adding a "goto no_paddles" inside this long if/else chain,
+> could we convert xpadone_process_packet() to a switch on data[0] and
+> split the per-command and paddle handling into small helpers? Each
+> helper can validate its own length at entry and call input_sync()
+> directly, which drops "do_sync" (and fixes the double input_sync() on
+> GIP_CMD_VIRTUAL_KEY) and avoids the goto.
 
-It is closest to (3); a continuous multi-field Data Updated stream,
-not a standalone 0/1 presence event:
+Thanks for the review.
 
-- Feature Report ID 1 reports ReportingState = All Events (0x0841),
-  PowerState = D0 Full Power (0x0851), ReportInterval = 100 ms
-  (MinimumReportInterval = 50 ms), distance sensitivity = 0 mm,
-  THRESHOLD_LOW = 1200 mm (with MIN = 50 mm, MAX = 6000 mm), and
-  head-orientation sensitivities (az/al = 10, roll/pitch/yaw = 20).
-
-- Input Report ID 2 (43 bytes) carries SensorState (0x0201), SensorEvent
-  (0x0202, consistently 4 = 0x0813 "Data Updated" in this capture),
-  global boolean human presence (0x04b1), global boolean human attention
-  (0x04bd), global distance in mm (0x04b2, 0..65534 mm, unit exp -3),
-  plus three Ordinal logical collections (1..3) tracking up to 3 targets
-  (distance, attention, head orientation angles, correlation ID).
-
-- Unused Ordinal slots emit NullState sentinels: 0xFF/0xFFFF on unsigned
-  fields and logical_max + 1 on signed angle fields (e.g. 91 for
-  -90..90, 181 for -180..180).
-
-- Timing: while distance/head pose were changing, asynchronous Report ID 2
-  updates arrived at a steady ~330 ms cadence (~3 Hz, likely the sensor's
-  internal CV frame rate) rather than the configured 100 ms interval.
-  During the first ~1.5 s when distance stayed at 650 mm and angles were
-  nearly static, no standalone asynchronous report fired (only cached
-  echoes from synchronous reads).
-
-- In this trace a second person also briefly appeared in Ordinal 2
-  (691-791 mm, attention=0) for ~1.6 s before returning to NullState,
-  while global presence and attention stayed 1 throughout. I haven't yet
-  captured a presence 1->0 crossing past the 1200 mm threshold, so I
-  can't yet confirm whether the firmware adds hysteresis on 0x04b1.
-
-So from the device side it continuously streams distance and presence/
-attention state at ~3 Hz when active, which fits the existing buffered
-proximity/attention channels, while THRESHOLD_LOW controls the internal
-presence boolean (0x04b1) computed by the firmware.
+I have sent v2 rebased on linux-next with those changes: checking
+len < 4 once at the top of xpadone_process_packet(), switching on
+data[0], and splitting the per-command and paddle handling into helpers
+that validate their required packet length at entry (including len < 5
+before xpadone_ack_mode_report()) and call input_sync() directly.
 
 Thanks,
-Adrian
+Guangshuo
