@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798639462;
-	b=bKP7x7Yq4RgR826dSOF8Yyo9Zcm8OmgvVvbPrtaPXdupqdMaXhBJWleXOCop+cFd/ENg
-	 6RCe5SVZILTLNpZZAGzoyhlh107PlXimN8VJlp0dxolj2G2ad0t2rtRaDInpYor6Q/nJc
-	 lueyKiAIYG8YBfuJF9SoNCjnoCp7SLGDxhvbcrwuZMHGqZ/yw3+GZHkMrYz0qmta3AIah
-	 78aeufcKBO1R5CuV408mldX0ZZ88tUxia4Er3HdxDDEM683Lq3OvrKTNu0q4XIOssJCQQ
-	 T1ZRG1HXZNTFUP0eZtG7ql/Q8qsV6RjB3r0lIyOTSRaSmMEximBHSmfkVAxhB57r8sg==
+	t=1798639464;
+	b=y0KxHjGzS+OS14omMZAGeXFB0DPPMZdhAXJrvs2DWaiVWl3Xxvo4XSKHydOIXFxV+La3
+	 9kHkp3LpImdJSl0fUqnlYg/h3LcZTfY3NmCaLAOukZiltuu5pd/s5YWnuD9TULdfZ7zPh
+	 pjIFE3wvTgOgffU0lvhbCEjMUoJJHJkRAVLi1jOBbWBFK4cU2I1YDv7oR+3Bo1xLdq7Yn
+	 nA1JHOZdMP6W3pzXsE+qXaiNDVFv22FWlubpZfrM52ud3FEOnWFFH2tMvBfEFDfZEJWlm
+	 YfGH6egMnhpPI+jP8bIqc4tuj4bezQ4sQIE2kp9yfvr15OtC/GbUkqOpcR3k3mc5rVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798639462;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=lvDVSY/6SA9jcD8QUM4G/CaZiW4ue2d6n7VeVD3900s=;
-	b=hkr1HJkSlP0/Z26i+Dc17w07tlusyYmQBugiOJRlDcn6fLxPL7k9/akWaLuapuYj/T9L
-	 Y5sVAvmwXot6/NUQH1pDDjZR+175dM8N9cIPGIJEOMqIm9FT5SRMzbH/HEfw2H1s3OPZu
-	 1+F9JnkjlnH0FjfuabNX81tVh+HKCrbXw8/HbR9l7ksF8yT5ymrkbTx4pCZ6LjqiOACI9
-	 D4baqRzZG8zMS417UyU4NG2RfdZ/H67W5y2/vb824xFAf56leh2kxOp6I7eKUsChtbirT
-	 1mBQls/IWgGJyqjvrE/1Cvq3LCJzticrwCfTnEpeIw4MIc8BIVQvTN3Vi0LoSc5FhMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798639464;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=dvexH/7PMa3DA0ROrJJO4QlWx/PbXyYvV6wIgjhcLbI=;
+	b=YHznt/ewr6tRC3Gje3DG9DbS+F65OCcRMMeHjcYcYF0nyIlliALWoy+LJ847xYHECKeQ
+	 BCKyra42jdaRIQoIXWCVIUvDjG8MS/MDRJr3NocEuQ/TrrhQQc+NQ5UxczmU8Ddo3CZTv
+	 Bh7/pEWrkzkm8JA1qGblz7VL6BmUy9LnRir02y7vVSZcc3371DJXJ6IikoN98i/Xo/0zU
+	 gbngKk9zgiWBF8iXC78JfYRHdlU69V42YTq1eXLI6Z+qNHs0eDsOV4SPFAHAX7hWzp7Fu
+	 C7yoOyGEdUUxO6wE7++8mi8kuhKEgDbIOhshjKIhugChhlT899meq3vq1iyvvxt6s7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=POpKCeHl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NLtEqw4e;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD8D5606A696;
-	Wed, 30 Dec 2026 14:04:22 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=POpKCeHl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A4671F000DA;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FB90606A690;
 	Wed, 30 Dec 2026 14:04:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798639462;
-	bh=lvDVSY/6SA9jcD8QUM4G/CaZiW4ue2d6n7VeVD3900s=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=POpKCeHlCU/6HSzNlI2NjlN6Quxc5ineyyWITddEC3oILwJ5x2VwE5fJEN+/n21a2
-	 VAjdXxLQkWcFuWE7NYJwKvtXsBDkeLqQggmUK45gLVkEhtbgqNru8v5nqqTT0PXbLT
-	 r6BVlDNePpRNKE2O549CmpAp2RnPrXzrFd2ssDhdcvko9wdMUXQnezdrX1dy6GZJcE
-	 KpCOdgucUdtmp4KM/oqHgbKtnmr5IrEoxcdM8PLhXfyNY4GdBU3+N8XbbYqgOXFN0p
-	 TKNDaXs2lkZ3NC2PTwt/QDZ3vRjLEjBpX716i2Mex3S5irN9Ax+kMuA5c8ayoKH8IH
-	 7l0EySQ4FsW2w==
-Date: Wed, 30 Dec 2026 14:04:14 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Joshua Crofts <crofts@kernel.org>
-Cc: Nikhil Gautam <nikhilgtr@gmail.com>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
- andy@kernel.org, andriy.shevchenko@intel.com
-Subject: Re: [PATCH] iio: chemical: ccs811: Restrict data-ready trigger to
- own device
-Message-ID: <20261230140414.46efe698@jic23-hlaptop>
-In-Reply-To: <b480c687-6ee4-42f9-91cb-56d13c195892@kernel.org>
-References: <20261214114829.20358-1-nikhilgtr@gmail.com>
-	<b480c687-6ee4-42f9-91cb-56d13c195892@kernel.org>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FB90606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NLtEqw4e
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=dv
+	exH/7PMa3DA0ROrJJO4QlWx/PbXyYvV6wIgjhcLbI=; b=NLtEqw4eMQxdjr3K8p
+	pWIQcOo3G7YzpkSiaclahdPMSzdjfQQfes/tUBc9F0xLxhNgSON8EH/CX3Fd3+iU
+	iUtkL3wroBiq1yTtbTx7KGp8K9pUM/ix/lTwDk0JHyFthtGuZRAQRGNifJn8mlwv
+	HwWuHNCId31QZo+LEDmamKxJ8=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgBHSpREDzVrSf0yOw--.41417S2;
+	Wed, 30 Dec 2026 22:03:49 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: loberman@redhat.com,
+	jmeneghi@redhat.com,
+	James.Bottomley@HansenPartnership.com,
+	mkp@kernel.org
+Cc: linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] scsi: st: validate EOM sense residual against transfer blocks
+Date: Wed, 30 Dec 2026 22:03:48 +0800
+Message-ID: <20261230140348.2653192-1-junlin_0118@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,39 +63,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgBHSpREDzVrSf0yOw--.41417S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Cw1UAw1fXw13Xr1fWw4Uurg_yoW8Zw1kp3
+	9xK3yYya98Ka4vyF17Ga13XFyay3s8tFy2gr15Wa45Za4DJry3uw1kKay2qa43GrZ7try2
+	gFsrWF9Y9F4qkaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jNUUbUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC9wX8kGs1D0UUsgAA3s
 
-On Thu, 17 Dec 2026 12:37:07 +0100
-Joshua Crofts <crofts@kernel.org> wrote:
+In st_write(), when WRITE(6) returns SENSE_EOM with remainder_valid
+set, cmdstatp->uremainder64 is cast to int without checking it against
+blks.
 
-> On 14-Dec-26 12:48, Nikhil Gautam wrote:
-> > The CCS811 data-ready trigger is driven by the sensor's nINT line, and
-> > its set_trigger_state() callback reprograms the MEAS_MODE register of
-> > the sensor. Nothing prevents another IIO device from attaching to this
-> > trigger, in which case set_trigger_state() is called without the
-> > CCS811 device being in buffered mode, so the MEAS_MODE read-modify-write
-> > is not serialised against direct mode accesses of the CCS811 itself.
-> > 
-> > The data-ready interrupt is also only useful to the CCS811, as nINT is
-> > only released when ALG_RESULT_DATA is read, which is done by the CCS811
-> > trigger handler.
-> > 
-> > Set .validate_device to iio_trigger_validate_own_device so that only the
-> > CCS811 IIO device can use its data-ready trigger.
-> > 
-> > Fixes: f1f065d7ac30 ("iio: chemical: ccs811: Add support for data ready trigger")
-> > Signed-off-by: Nikhil Gautam <nikhilgtr@gmail.com>
-> > ---  
-> 
-> LGTM.
-> 
-> Reviewed-by: Joshua Crofts <crofts@kernel.org>
-> 
-Applied to the fixes-togreg branch of iio.git and marked for stable.
+In variable-block mode (STp->block_size == 0), blks == transfer ==
+do_count. A buggy or malicious target returning uremainder64 > do_count
+makes undone exceed do_count and enter the fixed-block EOT retry branch.
+That branch passes negative (transfer - undone) to move_buffer_data()
+(out-of-bounds memmove()) and then divides by STp->block_size == 0
+(kernel panic). Narrowing uremainder64 to int or multiplying by
+STp->block_size without an upper bound can also overflow byte counts.
 
-thanks
+Require cmdstatp->uremainder64 <= blks before entering SENSE_EOM
+residual handling. Fall back to -EIO on invalid residuals. Because blks
+equals do_count in variable-block mode and transfer / block_size in
+fixed-block mode, this blocks both the negative offset and division by
+zero.
 
-Jonathan
+Found by LLM-assisted static analysis.
+Compile-tested only on x86_64; not tested on real hardware.
 
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Signed-off-by: Junlin Li <junlin_0118@163.com>
+---
+ drivers/scsi/st.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/scsi/st.c b/drivers/scsi/st.c
+index e9d41e3cc2dd..018ef7b43e19 100644
+--- a/drivers/scsi/st.c
++++ b/drivers/scsi/st.c
+@@ -1825,7 +1825,10 @@ st_write(struct file *filp, const char __user *buf, size_t count, loff_t * ppos)
+ 			struct st_cmdstatus *cmdstatp = &STp->buffer->cmdstat;
+ 
+ 			DEBC_printk(STp, "Error on write:\n");
+-			if (cmdstatp->have_sense && (cmdstatp->flags & SENSE_EOM)) {
++			if (cmdstatp->have_sense &&
++			    (cmdstatp->flags & SENSE_EOM) &&
++			    (!cmdstatp->remainder_valid ||
++			     cmdstatp->uremainder64 <= blks)) {
+ 				scode = cmdstatp->sense_hdr.sense_key;
+ 				if (cmdstatp->remainder_valid)
+ 					undone = (int)cmdstatp->uremainder64;
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+-- 
+2.54.0 (Apple Git-157)
 
