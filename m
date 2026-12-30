@@ -1,52 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.201
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798658414;
-	b=ocvN+eWHfeaCyCwFPmOCIBg0oHixV7/s1guRv5aVQavORjHyRmAVWE9E49J9ajR2Q8Z3
-	 IVd2fzvw++rMUfKoHFcnFkfzsmCc9bzoPGtfNdjvsDYqrSD22Bm2YBqaRPJpeHRTEASKm
-	 Rnxf4hd7mJSguBb7QI4qUgOZRMRweJIktvV8e34xW1ZLGqn5Q5zkGvauh8TcAIz6g6t34
-	 Y3kCGZAAu1RBr4J9RpJl7w4gPVUjq9M775dSCAwVmUgGYt9wPV406gvslgmHeLNkUWdG4
-	 b0nb0YXZEo1kzbb5YzjKWbTSYhgkdArVsUypZlSq+eJoj1aODl7MzN7Q9njeN86f1Qw==
+	t=1798658449;
+	b=GdLgfMF1Uvuob8g7zAMi7/DFLYMrqekdYQ+sX37rBrhigpXzpB8B+mDKTLrSQ+e0sAzz
+	 2heBGkzG6FizjKaFClJ/DqbKkIFHWAagb2Nkix8pveBVox8m/mtU1uKDtYy0JfbtLGegP
+	 zyf4akwVBExGLsJBrQ5+4M0PmtO9bMaPRmU89wJ4Mj0mn9MgP/VZJ4IvA/dsRALaWRFdy
+	 7J5xBPuylEQSFGjXykBFToGSOC5NvHzdSan9vaOFTK9DeaEoEPgNyr6wA+iGQ8pgtyHcs
+	 l2AeeX0kFi4iJ43f9H8mHYZMFzh8duJ8fvviAmzHd3VByRLO+3M1cey1Ow1L3ndC30Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798658414;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=uyj7Lcnrm9uD8ZL5a/h360Tdh+UQRj9U9yrpGYNrEZo=;
-	b=FGmFKLCwMpL9HU7/pOaiDlptc77Fnc3HhriqUnP+g+A+ILd6PnlNkHmUNeEC/QBVhyoE
-	 mUrBnhYShcMQ4khuWiPgYHT/yTaMnw53NE5YhBtzKmCVaVPNtt2cjCw1NMmJ9kT1SF2Xz
-	 +oZyrKsD7FWGaCrvr62rshvAZNuaUbkWOs06s+rposC+aSac4dIo+E7RnKBNPuBpZ7zpO
-	 DuVyFMVd6W/agx5VajBJVUtVI3HA/rkWxfJoswfEQCTz3DoMaphadNqkwV00Eo46fnoQB
-	 bTUPGEOC7afQvTkrFK4Qv0EQQoVh79aPaP8EH/XyqDbjWjVUQYAFBj4ZzrVU59tDmxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798658449;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=nUyZIB7yD9o5wacaogw5tDxss00MeIYybquoxEmdtVo=;
+	b=hJ2UIMwNmvURvDDaO7Xr9VSqbMFhECW/kTUVBw95xjZtO3ijwSUVXsmDS85o9SwG09Cf
+	 QuXe5PxRE17Zw+hfOBRm/rJo9eP+QnoPvA7wdjdIidZ3PE3uitUu6dsiMuOfVAw/0+2sF
+	 jaCee+pMxM3Jb18GC7d3Q1btYdyAoUJiZbpMe2Gy/vg6L8NCaCB5ktIRFVK4kbuwhXMAv
+	 P2uk9dVG31233UAq2MvEjP6ulWUOwQFFOmlDa2lK7Q2yieZImf7DLz3ghi4bFbRVaa9Jf
+	 PIjfmDySHsTdUVxpxKTIxDjVseHzBJNHqlXm6cGVEk5nR2wHe0ljT9tXlK4DhcSknwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GuaKFjar;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.201
+Received: from mail-oi2-f9.google.com (mail-oi2-f9.google.com [74.125.231.201])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0159D606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 19:20:14 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GuaKFjar
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAF541F000DA;
-	Wed, 30 Dec 2026 19:20:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798658413;
-	bh=uyj7Lcnrm9uD8ZL5a/h360Tdh+UQRj9U9yrpGYNrEZo=;
-	h=From:To:Cc:Subject:Date;
-	b=GuaKFjarm54zNbebgUNh+/LomEBcNRl1BXnr1CyMm4ER0RFho9nwIgu3x+G7t9Mj0
-	 Ui/+oHN5ybTqk3W5NtC9g/+pgwIWh16r3VjOXOIoNAild9qF9E7qE0Tcxv+c9WTDEw
-	 IWLaZwNsBEcsEqCsDtI2gYvuMZe1q8GPRIaHuN0zTNo2Aw5V5rUUKr6++VWEeqEpgl
-	 yzFtr4gI50Djkv6Tym4uyzeK9t6Q+Tb5aNceTh1QB0GoU4Mg86fW6iyQ3Vt1HsjsoE
-	 HqFujQIZ+QwSFXLK7Um5rvoqulXYXdPNAXpmIQwC8noJmvFyJ1NjxcbgETsSoCEa8Q
-	 45BRpsZPXyCTw==
-From: Jaegeuk Kim <jaegeuk@kernel.org>
-To: linux-kernel@vger.kernel.org,
-	linux-f2fs-devel@lists.sourceforge.net
-Cc: Jaegeuk Kim <jaegeuk@kernel.org>
-Subject: [PATCH] f2fs: unify bio crypt context setup and merge checks
-Date: Wed, 30 Dec 2026 19:20:04 +0000
-Message-ID: <20261230192004.2433114-1-jaegeuk@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3775E606A683
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 19:20:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3775E606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f9.google.com with SMTP id 5614622812f47-58047a75c63so3215842b6e.0
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 11:20:49 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798658448; x=1799263248;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nUyZIB7yD9o5wacaogw5tDxss00MeIYybquoxEmdtVo=;
+        b=hNm71RqgkN2NnEu2E0FPNdx1BdLt7npZFyL00CTiBDInarQ63hr3QwAU9rRPRodgcl
+         jKPtvSt3njK2MulY2tKVniYXgQBdPJQ37E4A9vJvlQw8bA7NX+gw5DPhnO0SBtB+atUE
+         2MnHDLzIk4CBWa4ovz/HRXCw1aHC5pKUBHajqoQHXl9B2nCnvoY52krJ+VD7TDHL3huJ
+         pVEVxYn/VbDskzKDka/0mBEau2Vr4CTwmZ9EOz9WNapIiyRchJ/0FZY6zABZSNPBehaD
+         cPz2AoL1T4/iKVm8OfVfJanw4uSbo3eJr3GInZH74WXtuSHe6H/No9KQVB8wAH9JF/N4
+         4qYg==
+X-Forwarded-Encrypted: i=1; AL+hErH96NZViikL765vukiw6xGiiOT5Qge0PIx2Xhvz/qg6qQFeYe34c1n+9Kx5jzEi00YtnqdIFtrtjUH9Qoo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHjXaJ0hoAnQUKMllk7dL/Nju+MZMsLF0AHa751AVGINYiMCvh3
+	Gdy1h1iQG0Q3LuBd419X9YYuCRIaGh7Nn6hn1Gg/xvV1KuzgguGMDiZOAmx46qCzP22XzvEdzxt
+	t7+689prI3IbScMvrEdQgXhjQ28tAzQt2Af/ap0REtxSg8p1K/wiN8BisSRo=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,216 +58,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:2e49:b0:594:d8c:9d09 with SMTP id
+ 5614622812f47-5940d8ca180mr8808125b6e.61.1798658448196; Wed, 30 Dec 2026
+ 11:20:48 -0800 (PST)
+Date: Wed, 30 Dec 2026 11:20:48 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b355990.c414113d.21e78.136c.GAE@google.com>
+Subject: [syzbot] [i2c?] KMSAN: kernel-infoleak in i2cdev_ioctl_smbus (2)
+From: syzbot <syzbot+182789e06938f059140a@syzkaller.appspotmail.com>
+To: andi.shyti@kernel.org, linux-i2c@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-Currently, f2fs_set_bio_crypt_ctx() is duplicated right after every
-__bio_alloc() call in the page I/O paths (f2fs_submit_page_bio(),
-f2fs_merge_page_bio(), and f2fs_submit_page_write()), while
-f2fs_crypt_mergeable_bio() is checked alongside io_is_mergeable() in
-f2fs_submit_page_write(). Meanwhile, the cache I/O paths
-(f2fs_submit_cache_read() and f2fs_submit_cache_write()) bypass both
-helpers even for GC data I/O where fio->folio is populated.
+Hello,
 
-Move f2fs_set_bio_crypt_ctx() into __bio_alloc() and
-f2fs_crypt_mergeable_bio() into io_is_mergeable(), guarded by
-fio->folio so that metadata and node cache I/O are unaffected while
-all folio-backed I/O (including cache-based GC data I/O) goes through
-the same crypto context and mergeability helpers.
+syzbot found the following issue on:
 
-Also simplify io_is_mergeable() to check !io->bio internally, drop the
-now-unused fio_lblk local variables, and use folio_inode() in
-add_ipu_page().
+HEAD commit:    c4a6ad67fcaf Merge tag 'perf-tools-for-v7.5-2026-12-21' of..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=145445e9580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=e827de4d0c646b4
+dashboard link: https://syzkaller.appspot.com/bug?extid=182789e06938f059140a
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+userspace arch: i386
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=16ec5f9b580000
 
-No functional change.
+AI-generated root cause summary:
+In `i2c_smbus_xfer_emulated()` (`drivers/i2c/i2c-core-smbus.c`), the 34-byte
+stack receive buffer `msgbuf1` is left uninitialized except for `msgbuf1[0] =
+0`. For an emulated `I2C_SMBUS_WORD_DATA` read or `I2C_SMBUS_PROC_CALL`, the
+function requests a 2-byte read (3 bytes with PEC) via `__i2c_transfer()` and,
+upon receiving `status == nmsgs`, unconditionally composes `data->word =
+msgbuf1[0] | (msgbuf1[1] << 8)`. When an `i2c_adapter` driver violates the
+`struct i2c_algorithm.xfer` contract by returning `nmsgs` without writing
+`msgbuf1[1]` (e.g., a short read in a USB/HID/media I2C adapter such as
+`drivers/i2c/busses/i2c-cp2615.c`, though the report does not record which
+adapter was active), uninitialized stack byte `msgbuf1[1]` is stored into
+`temp.word` and copied to userspace by `i2cdev_ioctl_smbus()`.
 
-Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=182789e06938f059140a
+
+AI patch candidate, your feedback is welcome:
+i2c: cp2615: validate USB bulk IN response lengths
+https://lore.kernel.org/all/8636d404-becb-4064-802c-c2c8b2f43344@mail.kernel.org/T/
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+182789e06938f059140a@syzkaller.appspotmail.com
+
+=====================================================
+BUG: KMSAN: kernel-infoleak in instrument_copy_to_user include/linux/instrumented.h:131 [inline]
+BUG: KMSAN: kernel-infoleak in _inline_copy_to_user include/linux/uaccess.h:201 [inline]
+BUG: KMSAN: kernel-infoleak in _copy_to_user+0xcc/0x120 lib/usercopy.c:24
+ instrument_copy_to_user include/linux/instrumented.h:131 [inline]
+ _inline_copy_to_user include/linux/uaccess.h:201 [inline]
+ _copy_to_user+0xcc/0x120 lib/usercopy.c:24
+ copy_to_user include/linux/uaccess.h:230 [inline]
+ i2cdev_ioctl_smbus+0x588/0x660 drivers/i2c/i2c-dev.c:383
+ compat_i2cdev_ioctl+0x5ce/0xcb0 drivers/i2c/i2c-dev.c:602
+ __do_compat_sys_ioctl fs/ioctl.c:702 [inline]
+ __se_compat_sys_ioctl fs/ioctl.c:645 [inline]
+ __ia32_compat_sys_ioctl+0x7f9/0x1250 fs/ioctl.c:645
+ ia32_sys_call+0x2163/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:55
+ do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
+ __do_fast_syscall_32+0x195/0x410 arch/x86/entry/syscall_32.c:286
+ do_fast_syscall_32+0x37/0x80 arch/x86/entry/syscall_32.c:311
+ do_SYSENTER_32+0x1f/0x30 arch/x86/entry/syscall_32.c:349
+ entry_SYSENTER_compat_after_hwframe+0x84/0x8e
+
+Uninit was stored to memory at:
+ __i2c_sm
+ i2c_smbus_xfer_emulated drivers/i2c/i2c-core-smbus.c:505 [inline]
+ __i2c_smbus_xfer+0x2690/0x3d20 drivers/i2c/i2c-core-smbus.c:629
+ i2c_smbus_xfer+0x2d9/0x480 drivers/i2c/i2c-core-smbus.c:555
+ i2cdev_ioctl_smbus+0x4a3/0x660 drivers/i2c/i2c-dev.c:378
+ compat_i2cdev_ioctl+0x5ce/0xcb0 drivers/i2c/i2c-dev.c:602
+ __do_compat_sys_ioctl fs/ioctl.c:702 [inline]
+ __se_compat_sys_ioctl fs/ioctl.c:645 [inline]
+ __ia32_compat_sys_ioctl+0x7f9/0x1250 fs/ioctl.c:645
+ ia32_sys_call+0x2163/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:55
+ do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
+ __do_fast_syscall_32+0x195/0x410 arch/x86/entry/syscall_32.c:286
+ do_fast_syscall_32+0x37/0x80 arch/x86/entry/syscall_32.c:311
+ do_SYSENTER_32+0x1f/0x30 arch/x86/entry/syscall_32.c:349
+ entry_SYSENTER_compat_after_hwframe+0x84/0x8e
+
+Local variable msgbuf1.i created at:
+ i2c_smbus_xfer_emulated drivers/i2c/i2c-core-smbus.c:343 [inline]
+ __i2c_smbus_xfer+0x993/0x3d20 drivers/i2c/i2c-core-smbus.c:629
+ i2c_smbus_xfer+0x2d9/0x480 drivers/i2c/i2c-core-smbus.c:555
+
+Byte 1 of 2 is uninitialized
+Memory access of size 2 starts at ffff8881319f3c4e
+Data copied to user address 00000000ff8fadfe
+
+CPU: 1 UID: 0 PID: 6131 Comm: syz-executor308 Not tainted syzkaller #0 PREEMPT(lazy) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+=====================================================
+
+
 ---
- fs/f2fs/data.c | 76 ++++++++++++++++++++++++--------------------------
- 1 file changed, 36 insertions(+), 40 deletions(-)
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
-index c5957a149cfd..b60560e8f7ba 100644
---- a/fs/f2fs/data.c
-+++ b/fs/f2fs/data.c
-@@ -624,6 +624,21 @@ static blk_opf_t f2fs_io_flags(struct f2fs_io_info *fio)
- 	return op_flags;
- }
- 
-+static void f2fs_set_bio_crypt_ctx(struct bio *bio, const struct inode *inode,
-+				  pgoff_t first_idx,
-+				  const struct f2fs_io_info *fio,
-+				  gfp_t gfp_mask)
-+{
-+	/*
-+	 * The f2fs garbage collector sets ->encrypted_page when it wants to
-+	 * read/write raw data without encryption.
-+	 */
-+	if (!fio || (!fio->encrypted_page && !fio->is_cache))
-+		fscrypt_set_bio_crypt_ctx(bio, inode,
-+				(loff_t)first_idx << inode->i_blkbits,
-+				gfp_mask);
-+}
-+
- static struct bio *__bio_alloc(struct f2fs_io_info *fio, int npages)
- {
- 	struct f2fs_sb_info *sbi = fio->sbi;
-@@ -661,24 +676,13 @@ static struct bio *__bio_alloc(struct f2fs_io_info *fio, int npages)
- 	if (fio->io_wbc)
- 		wbc_init_bio(fio->io_wbc, bio);
- 
-+	if (fio->folio)
-+		f2fs_set_bio_crypt_ctx(bio, fio_inode(fio),
-+			fio->is_cache ? 0 : F2FS_FIO_LBLK(fio),
-+			fio, GFP_NOIO);
- 	return bio;
- }
- 
--static void f2fs_set_bio_crypt_ctx(struct bio *bio, const struct inode *inode,
--				  pgoff_t first_idx,
--				  const struct f2fs_io_info *fio,
--				  gfp_t gfp_mask)
--{
--	/*
--	 * The f2fs garbage collector sets ->encrypted_page when it wants to
--	 * read/write raw data without encryption.
--	 */
--	if (!fio || (!fio->encrypted_page && !fio->is_cache))
--		fscrypt_set_bio_crypt_ctx(bio, inode,
--				(loff_t)first_idx << inode->i_blkbits,
--				gfp_mask);
--}
--
- static bool f2fs_crypt_mergeable_bio(struct bio *bio, const struct inode *inode,
- 				     pgoff_t next_idx,
- 				     const struct f2fs_io_info *fio)
-@@ -687,7 +691,7 @@ static bool f2fs_crypt_mergeable_bio(struct bio *bio, const struct inode *inode,
- 	 * The f2fs garbage collector sets ->encrypted_page when it wants to
- 	 * read/write raw data without encryption.
- 	 */
--	if (fio && fio->encrypted_page)
-+	if (fio && (fio->encrypted_page || fio->is_cache))
- 		return !bio_has_crypt_ctx(bio);
- 
- 	return fscrypt_mergeable_bio(bio, inode,
-@@ -952,7 +956,6 @@ int f2fs_submit_page_bio(struct f2fs_io_info *fio)
- 	struct folio *fio_folio = fio->folio;
- 	struct folio *data_folio = fio->encrypted_page ?
- 			page_folio(fio->encrypted_page) : fio_folio;
--	pgoff_t fio_lblk = F2FS_FIO_LBLK(fio);
- 	size_t bio_offset;
- 	size_t bio_len;
- 
-@@ -969,9 +972,6 @@ int f2fs_submit_page_bio(struct f2fs_io_info *fio)
- 
- 	/* Allocate a new bio */
- 	bio = __bio_alloc(fio, 1);
--
--	f2fs_set_bio_crypt_ctx(bio, fio_folio->mapping->host,
--			fio_lblk, fio, GFP_NOIO);
- 	bio_add_folio_nofail(bio, data_folio, bio_len, bio_offset);
- 
- 	if (!is_read_io(fio->op))
-@@ -1025,15 +1025,23 @@ static bool io_type_is_mergeable(struct f2fs_bio_info *io,
- 	return (io->fio.op_flags & mask) == (fio->op_flags & mask);
- }
- 
--static bool io_is_mergeable(struct f2fs_sb_info *sbi, struct bio *bio,
-+static bool io_is_mergeable(struct f2fs_sb_info *sbi,
- 					struct f2fs_bio_info *io,
- 					struct f2fs_io_info *fio,
- 					block_t last_blkaddr,
- 					block_t cur_blkaddr)
- {
--	if (!page_is_mergeable(sbi, bio, last_blkaddr, cur_blkaddr))
-+	if (!io->bio)
-+		return true;
-+	if (!page_is_mergeable(sbi, io->bio, last_blkaddr, cur_blkaddr))
-+		return false;
-+	if (!io_type_is_mergeable(io, fio))
- 		return false;
--	return io_type_is_mergeable(io, fio);
-+	if (fio->folio &&
-+	    !f2fs_crypt_mergeable_bio(io->bio, fio_inode(fio),
-+			fio->is_cache ? 0 : F2FS_FIO_LBLK(fio), fio))
-+		return false;
-+	return true;
- }
- 
- static void add_bio_entry(struct f2fs_sb_info *sbi, struct bio *bio,
-@@ -1093,7 +1101,7 @@ static int add_ipu_page(struct f2fs_io_info *fio, struct bio **bio,
- 							    *fio->last_block,
- 							    fio->new_blkaddr));
- 			if (f2fs_crypt_mergeable_bio(*bio,
--					fio_folio->mapping->host,
-+					folio_inode(fio_folio),
- 					fio_lblk, fio) &&
- 			    bio_add_folio(*bio, folio, bio_len, bio_offset)) {
- 				F2FS_BIO(*bio)->entry_cnt++;
-@@ -1251,7 +1259,6 @@ int f2fs_merge_page_bio(struct f2fs_io_info *fio)
- 	struct folio *data_folio = fio->encrypted_page ?
- 			page_folio(fio->encrypted_page) : fio->folio;
- 	struct folio *folio = fio->folio;
--	pgoff_t fio_lblk = F2FS_FIO_LBLK(fio);
- 	unsigned int fio_cnt = F2FS_FIO_BLKCNT(fio);
- 	size_t bio_offset;
- 	size_t bio_len;
-@@ -1272,9 +1279,6 @@ int f2fs_merge_page_bio(struct f2fs_io_info *fio)
- alloc_new:
- 	if (!bio) {
- 		bio = __bio_alloc(fio, BIO_MAX_VECS);
--		f2fs_set_bio_crypt_ctx(bio, folio->mapping->host,
--				fio_lblk, fio, GFP_NOIO);
--
- 		add_bio_entry(fio->sbi, bio, data_folio, bio_len,
- 			     bio_offset, fio->temp);
- 	} else {
-@@ -1350,7 +1354,6 @@ void f2fs_submit_page_write(struct f2fs_io_info *fio)
- 	struct folio *bio_folio;
- 	struct f2fs_lock_context lc;
- 	enum count_type type;
--	pgoff_t fio_lblk;
- 	unsigned int fio_cnt;
- 	size_t bio_offset;
- 	size_t bio_len;
-@@ -1386,24 +1389,18 @@ void f2fs_submit_page_write(struct f2fs_io_info *fio)
- 	/* set submitted = true as a return value */
- 	fio->submitted = 1;
- 
--	fio_lblk = F2FS_FIO_LBLK(fio);
- 	fio_cnt = F2FS_FIO_BLKCNT(fio);
- 
- 	type = WB_DATA_TYPE(bio_folio, fio->compressed_page);
- 	for (unsigned int i = 0; i < fio_cnt; i++)
- 		inc_cache_count(sbi, type);
- 
--	if (io->bio &&
--	    (!io_is_mergeable(sbi, io->bio, io, fio, io->last_block_in_bio,
--			      fio->new_blkaddr) ||
--	     !f2fs_crypt_mergeable_bio(io->bio, fio_inode(fio),
--				fio_lblk, fio)))
-+	if (!io_is_mergeable(sbi, io, fio, io->last_block_in_bio,
-+			      fio->new_blkaddr))
- 		__submit_merged_bio(io);
- alloc_new:
- 	if (io->bio == NULL) {
- 		io->bio = __bio_alloc(fio, BIO_MAX_VECS);
--		f2fs_set_bio_crypt_ctx(io->bio, fio_inode(fio),
--				fio_lblk, fio, GFP_NOIO);
- 		io->fio = *fio;
- 	}
- 
-@@ -1507,9 +1504,8 @@ void f2fs_submit_cache_write(struct f2fs_io_info *fio)
- 	fio->submitted = 1;
- 	inc_cache_count(sbi, F2FS_WB_CP_DATA);
- 
--	if (io->bio &&
--	    (!io_is_mergeable(sbi, io->bio, io, fio, io->last_block_in_bio,
--			      fio->new_blkaddr)))
-+	if (!io_is_mergeable(sbi, io, fio, io->last_block_in_bio,
-+			      fio->new_blkaddr))
- 		__submit_merged_bio(io);
- alloc_new:
- 	if (io->bio == NULL) {
--- 
-2.98.0.rc2.307.g244b56dba8-goog
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
 
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
