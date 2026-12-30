@@ -1,99 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798652804;
-	b=QeMMGHbFwpqgd86PJubjkcA+tMqs+olnTyyXHCTEdL4K5LYhsWqjR8I5v9xmgoQinoSe
-	 ZqJRD3JrsVlHC5P1hNom1gJ4ReBOxocVqYvO4fKFCARtyhMElt0vJLZTmYYcVKYYM2tHV
-	 wH0n4nLczx/6MNBIzrFTwK+hg7RiZRnoHwUR7omrr+HXZGEKUDl3ebjq7VYG7uSvLBi3b
-	 6kj+3D1iZf9J/hQW6fC3W7MEVfsYDgLhtOxKCg36frtkMqXdhIX7qUGwCrvZ3s1Fahhyh
-	 fiFI5CYMUY4SkmqOpy8oQnTJwSixQd11bbnfNlWJBZ1Y6L746mdrDDsY7THpU2kjtxQ==
+	t=1798652805;
+	b=AUzVc3d0YGl0ayL7CyuqDvRe32VMDvLJ5YKTPBLF5Iimq2M5/7BEaMP3tMnKpEXSIPu9
+	 x1kr4kbT/Fmae59WePphTlGewgglpjXz5TmP87zx4bJe2A4qN+vTWClrgi+Lhd1Toq58d
+	 3NLY5MwzORyus2tIAIc5wgmk6iHwz0Dus4s6rFqfUl+VIolofsYBNc/wKG3ZfFTXktDU+
+	 AB4HuYz7Os252TfMs82/DF0p4/2OdFFFW+e+oi4Mth/1rJlGDlsqL2RHW+oc2TSBcuU7e
+	 41jnVzSXswyaej+/5+uPda0u49q2JnfXuCFzLvjOPgy6A3zDLBKQITFyWBEVIT7BIlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798652804;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798652805;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Tq/3Bg2E01PccGbXkg/YemVE1FSZZHiVYx0TNyRLiRE=;
-	b=rlGWyEL8tgM9+0Wji/0jd8LRCqUEY/rgRtGdR8e1ARyG0XJoyhIwTtfGfVFtt0yfmM47
-	 wvRgNSql2Ft+O4/2SM7dQI0qf1PE/2OjZpf/FP0bj/L8EQ4UFimmxO6nlstfTa2JQJseB
-	 oPppcEfnT+017ncRV2q6Zb1ZhGXrHA/QWf4j0pc/w/xrAQ/owVnoBiQGcj3R5dymnJB3A
-	 eQTgztGDTntfR6UfXIi3rYEgBCjqCK5/GW7GMb9AiSFNtkJ63G725yU6qxoPiCmTN521i
-	 WJaUMAhPqudrG0zLRQUNwqagdLkMZTgN2lbyzEf+Ho11Nn32e3gSjsYuAnjsoZcRN7Q==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=WXjwxOsM6UjMYSeaWelvbqUxRzoWDU8xA+KIxQIvxZ8=;
+	b=Lt5HFiorOWONmTWgqUSlFj+i072EL/aM1wblgdlvBkI4WDbDobAILleygrAPrkdOvexp
+	 sWme19LGGRBqliR/OySnu+v7VXkkaoc+JpJG5KY+mkDFp9jmfuQwxF8mx2Dt683ru8gLE
+	 VxGg8r2MZXnPgoVdi7qAVuIRydCMIt86X247zwJ/Oy1q/BoKb7CsHkGad0ly2CrOsRYdw
+	 GAH9zdNud6lop7sFPTHvTxZ6cSqMtwAHTyB1BUpkesVN93pJ7GOKVINozJeBfsp1o2kV9
+	 QWfKgtNEtd+FHE8flLcG1PTE6QkXt15jFXu3ALqUiL8ChgtG8ZwRNpElDNnriICoUsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yv+NK5aj;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dmarc=pass header.from=googlemail.com;
+	spf=pass smtp.mailfrom=googlemail.com;
+	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=qSWL70PM;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78250606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 279ED606A692
 	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 17:46:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78250606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 279ED606A692
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yv+NK5aj
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38d03109f4cso3693989eec.0
+	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=qSWL70PM
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so43803585e9.3
         for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 09:46:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798652804; x=1799257604; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Tq/3Bg2E01PccGbXkg/YemVE1FSZZHiVYx0TNyRLiRE=;
-        b=Yv+NK5ajnoQ9JHn/aoLiakKZkOnQXepa3cOja95xoDOAyrIpblod6eMChtDkwVdQ7F
-         M4vLBWSCBFYz/dqBEyUm2eBkyu26/pH3bqBvsyDACSjHGuF3VFd5Nv5CQ0NOSAKWlnZa
-         zThVo8JdE8aCXvPTUwbC0gwA06uj51iHGVxQhxZyKPglMb7INxH1YWOTAA5WJ0JuqVDS
-         zzA0447cZGUAga4zGBGrrASw2Ixw9BM3bum0eIHvc+9vpVVrKbz8vRMEtGuo3nMDCvls
-         6e6JH0t2XNlXJid4SmO+QBGV10OaLXS9xMMYYJ1K0Aqvv2gJrrwoNQSwYmZHVYO0M6uZ
-         txFw==
+        d=googlemail.com; s=20260707; t=1798652803; x=1799257603; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WXjwxOsM6UjMYSeaWelvbqUxRzoWDU8xA+KIxQIvxZ8=;
+        b=qSWL70PMcvt2+g6C9rvJWtTAPK1KL7KeHawIn7p9VMgFOuKVLV/3x7R0e9o1amgEFL
+         r24vInZ6RuIPoBhdcM3LZ9jyc/Hrlc7b0J+DbZOnxqEyclJRct194tOzi0FaEQkkkXwx
+         GXamFmyvySc3Yd+AOTHObbJeWr3NeLsrDkPms3rsP2lqfjeJsXHOJzYKwirurYTQDABs
+         kG0Rz7CVxJgALo10lgcT4FtFLTmI4PH8Yj95Cj/WWadOQNInd0qiq1dw54biaHbzcPTr
+         92t3DEx3mdNPfiObbosScHMdRZafwqdIm7oSGloyu+VFommBxCUA+qHL3cbnxSbTaSAH
+         SpHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798652804; x=1799257604;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Tq/3Bg2E01PccGbXkg/YemVE1FSZZHiVYx0TNyRLiRE=;
-        b=SLVgdbj0su/giVdy29h2hpCxlB23++hGdrmJbhs9eUbmJ1nOpaR/hg4/XGf+dl4Ot3
-         7ew9KgPF9rXuG2PcHBz/cxiNe9OTthkEIzAvqCmds5C/+oUmY42u+KROoiL9gXi7FwSw
-         QABq+//xU5V92UJ4DZXW0L9Qzop0d4OfBXkF5FDVFGSJjgD/+b1AJAKllXwFvaSs0Oc2
-         hIpBKnjAjfhchQOohtwUR840xj2S9tivgFf83uBV3jdbPOQ2WPTH4ZojCTHFy3jE3q8K
-         3B+BV5E2yqV0wQWFuYqGirXSD56acqhA0h6nH8uMBmAA+QA3WgRpzEDeeaVCHGxDKee8
-         zl+w==
-X-Forwarded-Encrypted: i=1; AL+hErEZeb6qop1TjB5s1hxyFM3IhILvXVn+YxoZDvvmkzS6nU/rxTtaHC/Qd6bfjkzHw+3UjoPWum76rg+ezsE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHxjQedczVgZi/kfYeFvhQA3QN0hTVJoBAJjhva1r3/xCKSGYqq
-	sqjglJiV7b1ZUDanZ+ZGgfgkG/upQrPtPHvYqUZK2160AzsUDI75Fi6P
-X-Gm-Gg: AZFdTZeI38oG714Mah4mdPT5eCFGN5AHgFDDVM3x/gAByExD9eisdfE0vp4x/1R8cqO
-	aTIm8jOXrLhvFhyLctx+HDxLj3G43I2w4gtIkzKc815ZrLLGsBCl8jeZeKkCz9BNou2ij+vUSX9
-	Dkh9U4I3IhdENLAFVF43+G5Phl2WSeyNoJCH9Eb8KyBs3usmsX6MWctuXpZl/dhhPqmsJwfca3A
-	zWHL8y1Ph4R2efRgAEOFl30zyEQmITACOLsSn8QbQjWTIq8OKwCg8RZ5N5uZEPLNRX1Uj4YF9q4
-	quOq8f0RWs8ix75lJDGVbMJS7LeIJm7/uFTDOGpVfHNABk54kOTnY209Z5RaSwAwatrt4mJmhsM
-	B0KtSb/EBjOc/7kdriPWmah16ol4P4b7ET+hq/HMphTb5VHhfAm46pY6uGKt8yhRwovzu5rSUJm
-	FoWYNJ1Qt/Mb9a6ZXNOHQFnxXpgaNyJpQ5wSV8PSmNijnj2TU+39mVnNLZMboXUtHWfLQNUYext
-	y8PTF7VSldcDVaVzNZSNoRZAWaDxdxn9V300AXXhFPiMPYZS2H5cP1yTLdvAmwe3gYhthIgLIA9
-	mVN3kSTM7UvzqO4Jos1ZD7TyrrpZFkE8536lTLp6dVRdfLZcDYg=
-X-Received: by 2002:a05:7300:a14b:b0:387:6345:48b0 with SMTP id 5a478bee46e88-38b27839a19mr40586665eec.31.1798652803452;
+        d=1e100.net; s=20260707; t=1798652803; x=1799257603;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WXjwxOsM6UjMYSeaWelvbqUxRzoWDU8xA+KIxQIvxZ8=;
+        b=cj+Mh4fqvbJdb0dP/N4R7pNoZEipBD47rNaPUL0DgJ4sMqnrBhFUY26dRVScN6mSBo
+         9je00w+7ZyB+cHgcTqPqikZ4XfXpPxrqzDtAvduCA8yghe6jT3csoHpyy6OsQVUu62uy
+         ZxP0JlJ573TpaLyTwQ/Om+SdNaaJLr9tY0uZscqi+n9P+KTOTfyrHJOoDN0oSlSK0nU9
+         E3fxazUQ4HSDKpCRRV34F921adKq+3RTvhtJkExCSoxGiW9Tyyx8ItX6AbOyGuStgRQR
+         9iyd7hIsmt+UkowEQH7hD+kFAjaIVQMCYHzLCG2AzAVesyiX6qD7nHxLwUzNHW4JGOA2
+         hYgA==
+X-Forwarded-Encrypted: i=1; AL+hErGwsdNu+Mj6W3/wK0j5JjvBWM035JKJfZZE8ZP2igT6T7rojP4ekjeys4wsakPe4R2B1ZTSBrn++t9iUcE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFQLEyeVZK/AIR50QWhc8EMA2zzBrll1x+HFfRbSYjH6GkBTJwA
+	RMhjatNHDsgO4djNwo85OLI2A6XK0Twl/21GWkEdm2XXJ3A8aM528mU=
+X-Gm-Gg: AZFdTZesVltYwpHZHBiJ/F0GWcnIHGsPTgDRIxgrNhMhPxQPVHJ7Z0KObzG9WS1Q/oY
+	F5ZyqFOzEGi0FU2r4njc04mQ9rxLQ8ZptA8CIyB+TtwxFgSRDMzq90G/zRR6r/KajJgQP+nfsWS
+	vODBQd54YzCp/JYPV7u2wi0eyoFNf5AeJo2AwK8FegRxJjFRDC9kNCdEUnPWpGbKDgMvWQIIQWZ
+	8Hffa+R/GBhCMQMJNcXb1f5rwDlxJfexUldD3q10Q4m49IBUzkRQ4e/fTfHPnbHDCWSRK4FsPlW
+	+jHOIVOFrorJapauBZKAdl7smTusYY5PPLFKdLbWeNJw5yKh9FYBRwzPkR3oMkDQPB/UU6xqAVY
+	RJn6xvApAXt/ji92umyiufwkEG8/4bPn2kro5VFtWmgeDV+IdNCrRLhL055x0L5fJe8cQOjkdv7
+	sjRs9ORVliDCJcFWZOLH7b4KHNGvW3pS6c8ZitnaGLf5sXMYTSLPFtaRWi/fmgXgtRNTOm+8oq6
+	0QE7RIQfeD+9rQYZ3yYYj0gNc/CcqTN3sR1AwhXv1iBlMnNYji24IfCAgZhs1z++TbTYbgH/OIF
+	kXDqdicvtQ1T/y7XDl6T+DF+PehlpS2bL5WbXOcHARkA3kMMMlK859jwkx8BH9OOAkzp/+ee1j2
+	DsUEutlVGaados3fFoPL8xR5IB1g=
+X-Received: by 2002:a05:600c:524e:b0:4bd:c0f3:c05b with SMTP id 5b1f17b1804b1-4bdcf8c9abemr453584605e9.12.1798652803341;
         Wed, 30 Dec 2026 09:46:43 -0800 (PST)
-Received: from eldorado ([2600:8802:b00:1f88::287])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24c0asm46576292eec.18.2026.12.30.09.46.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 09:46:42 -0800 (PST)
-From: Florian Fainelli <f.fainelli@gmail.com>
-To: linux-mips@vger.kernel.org,
-	Yury Norov <yury.norov@gmail.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-Cc: Florian Fainelli <f.fainelli@gmail.com>,
-	Ralf Baechle <ralf@linux-mips.org>,
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	linux-kernel@vger.kernel.org,
-	kaloz@kernel.org
-Subject: [PATCH v2 1/2] lib/test_bitops: Benchmark atomic bit updates
-Date: Wed, 30 Dec 2026 09:44:58 -0800
-Message-ID: <20261230174459.1131808-2-f.fainelli@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261230174459.1131808-1-f.fainelli@gmail.com>
-References: <20261230174459.1131808-1-f.fainelli@gmail.com>
+Received: from [192.168.1.3] (p5b2acdd2.dip0.t-ipconnect.de. [91.42.205.210])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb0dd40a5sm793046455e9.1.2026.12.30.09.46.42
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 30 Dec 2026 09:46:43 -0800 (PST)
+Message-ID: <9db68607-0c52-45df-8c3c-1a08ca0c342b@googlemail.com>
+Date: Wed, 30 Dec 2026 18:46:42 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,171 +93,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Betterbird (Windows)
+Subject: Re: Linux 6.12.124
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ linux-kernel@vger.kernel.org, akpm@linux-foundation.org,
+ torvalds@linux-foundation.org, stable@vger.kernel.org
+Cc: lwn@lwn.net, jslaby@suse.cz, Salvatore Bonaccorso <carnil@debian.org>
+References: <2026123028-amusement-survey-0212@gregkh>
+ <2026123052-passably-asleep-5e84@gregkh>
+Content-Language: de-DE
+From: Peter Schneider <pschneider1968@googlemail.com>
+In-Reply-To: <2026123052-passably-asleep-5e84@gregkh>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-test_bitops times fns(), but provides no way to compare the cost of
-updating a bit. Add two benchmarks that exercise the public bitops so
-they measure the implementation selected by each architecture.
+Am 30.12.2026 um 14:32 schrieb Greg Kroah-Hartman:
 
-Cycle through a private two-word bitmap, using the same bit for all
-three operations in a sequence. The first sequence tests the old bit
-while setting, changing and clearing it. Only test_and_change_bit()
-should find it set. The second sequence does the same updates without
-returning the old value. Check the return values and verify that both
-words are clear after each batch.
+[...]
+> But for those odd users who still rely on the older
+> LTS releases for some reason, here's some releases for these issues that
+> you are now free to upgrade to in order to feel better (you can just
+> ignore the other few hundred unfixed CVEs in those trees for some reason
+> just fine allowing yourself to stick to these old kernel trees, so hey,
+> whatever makes you sleep better...)
+I would hesitate to call Debian Bookworm (kernel 6.1) or Trixie (kernel 6.12) users "odd", especially because I am one 
+of them.
 
-Discard a warm-up and report the median time per sequence over 12
-rounds of 50,000 iterations. Allow rescheduling between batches.
+I had the impression that the reason why LTS kernels exist is that at least all fixes for very serious CVEs (i.e. those 
+with either RCE, or LPE triggerable remotely via typical web/mail hosting software stack) are backported to those 
+kernels. If not only by the upstream stable kernel team, you and Sasha, then at least in cooperation with disto kernel 
+maintainers for distros known as "rock solid", like Debian and the RHEL familiy (OEL, Rocky, Alma).
 
-Suggested-by: Yury Norov <yury.norov@gmail.com>
-Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
----
- lib/Kconfig.debug | 13 +++----
- lib/test_bitops.c | 89 +++++++++++++++++++++++++++++++++++++++++++----
- 2 files changed, 87 insertions(+), 15 deletions(-)
+If that is NOT the case, please educate me: are there any such serious open CVEs (RCE, LPE) in uptodate stable 6.1, 
+(6.6.), 6.12 which are neither fixed in stable nor in distro stable?
 
-diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index 2d22638ec13a..3e8365d81518 100644
---- a/lib/Kconfig.debug
-+++ b/lib/Kconfig.debug
-@@ -2629,14 +2629,11 @@ config TEST_LKM
- 	  If unsure, say N.
- 
- config TEST_BITOPS
--	tristate "Test module for compilation of bitops operations"
--	help
--	  This builds the "test_bitops" module that is much like the
--	  TEST_LKM module except that it does a basic exercise of the
--	  set/clear_bit macros and get_count_order/long to make sure there are
--	  no compiler warnings from C=1 sparse checker or -Wextra
--	  compilations. It has no dependencies and doesn't run or load unless
--	  explicitly requested by name.  for example: modprobe test_bitops.
-+	tristate "Test and benchmark bit operations"
-+	help
-+	  Build test_bitops to exercise bit operations, get_count_order()
-+	  and get_count_order_long(). It also benchmarks fns() and two
-+	  sequences of atomic bit operations at boot or module load time.
- 
- 	  If unsure, say N.
- 
-diff --git a/lib/test_bitops.c b/lib/test_bitops.c
-index e6f3987ca270..677fe7110be5 100644
---- a/lib/test_bitops.c
-+++ b/lib/test_bitops.c
-@@ -5,17 +5,16 @@
- 
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
- 
-+#include <linux/bitops.h>
- #include <linux/cleanup.h>
- #include <linux/init.h>
-+#include <linux/math64.h>
- #include <linux/module.h>
- #include <linux/printk.h>
-+#include <linux/sched.h>
- #include <linux/slab.h>
--
--/* a tiny module only meant to test
-- *
-- *   set/clear_bit
-- *   get_count_order/long
-- */
-+#include <linux/sort.h>
-+#include <linux/timekeeping.h>
- 
- /* use an enum because that's the most common BITMAP usage */
- enum bitops_fun {
-@@ -76,9 +75,81 @@ static int __init test_fns(void)
- 	return 0;
- }
- 
-+#define BITOPS_LOOPS	50000
-+#define BITOPS_ROUNDS	12
-+
-+static int __init cmp_time(const void *a, const void *b)
-+{
-+	return cmp_int(*(const u64 *)a, *(const u64 *)b);
-+}
-+
-+static void __init report_median(const char *name, u64 *times)
-+{
-+	unsigned int mid = BITOPS_ROUNDS / 2;
-+	u32 rem;
-+	u64 ns;
-+
-+	sort(times, BITOPS_ROUNDS, sizeof(*times), cmp_time, NULL);
-+	ns = div_u64_rem(times[mid - 1] + times[mid], 2 * BITOPS_LOOPS, &rem);
-+	pr_info("%s: median %llu.%02u ns/sequence\n", name, ns,
-+		rem * 100 / (2 * BITOPS_LOOPS));
-+}
-+
-+static int __init benchmark_bitops(void)
-+{
-+	u64 test[BITOPS_ROUNDS], plain[BITOPS_ROUNDS];
-+	unsigned long bits[2] = {};
-+	unsigned int round, i;
-+	u64 start, elapsed;
-+
-+	/* Discard the first round to warm up both loops. */
-+	for (round = 0; round <= BITOPS_ROUNDS; round++) {
-+		int error = 0;
-+
-+		cond_resched();
-+		start = ktime_get_ns();
-+		for (i = 0; i < BITOPS_LOOPS; i++) {
-+			unsigned int bit = i % (2 * BITS_PER_LONG);
-+
-+			/* Only test_and_change_bit() should see a set bit. */
-+			error |= test_and_set_bit_lock(bit, bits);
-+			error |= !test_and_change_bit(bit, bits);
-+			error |= test_and_clear_bit(bit, bits);
-+		}
-+		elapsed = ktime_get_ns() - start;
-+		if (error || bits[0] || bits[1]) {
-+			pr_err("test-and-modify sequence failed\n");
-+			return -EINVAL;
-+		}
-+		if (round)
-+			test[round - 1] = elapsed;
-+
-+		cond_resched();
-+		start = ktime_get_ns();
-+		for (i = 0; i < BITOPS_LOOPS; i++) {
-+			unsigned int bit = i % (2 * BITS_PER_LONG);
-+
-+			set_bit(bit, bits);
-+			change_bit(bit, bits);
-+			clear_bit(bit, bits);
-+		}
-+		elapsed = ktime_get_ns() - start;
-+		if (bits[0] || bits[1]) {
-+			pr_err("set/change/clear sequence failed\n");
-+			return -EINVAL;
-+		}
-+		if (round)
-+			plain[round - 1] = elapsed;
-+	}
-+
-+	report_median("test_and_set_bit_lock/test_and_change_bit/test_and_clear_bit", test);
-+	report_median("set_bit/change_bit/clear_bit", plain);
-+	return 0;
-+}
-+
- static int __init test_bitops_startup(void)
- {
--	int i, bit_set;
-+	int i, bit_set, ret;
- 
- 	pr_info("Starting bitops test\n");
- 	set_bit(BITOPS_4, g_bitmap);
-@@ -122,6 +193,10 @@ static int __init test_bitops_startup(void)
- 
- 	test_fns();
- 
-+	ret = benchmark_bitops();
-+	if (ret)
-+		return ret;
-+
- 	pr_info("Completed bitops test\n");
- 
- 	return 0;
+Because if that's the case, then there is absolutely no point in having LTS kernels at all, and you should declare them 
+EOL immediately, and tell users to update to the newest stable kernel available (now 7.3, next week probably 7.4.1).
+
+I use Debian for web/mail hosting, for some private, non-commercial, yet important websites and mail domains. And the 
+daily admin and maintenance for such sites is more than enough work on its own, and for software updates, I want to be 
+able to rely on "apt update; apt list --upgradable; apt full-upgrade -y" and still be safe, without having to build my 
+own kernels, and distribute them to all hosting VMs, and keeping them uptodate by manually rebuilding them each time. 
+That's why I contribute some of my spare time to test all your stable RCs and give feedback when I find something odd: 
+to help achieve that running older kernels is still a viable thing and a sensible decision.
+
+Am I wrong?
+
+Wishing you a very happy new year, and best regards from Upper Bavaria!
+Peter Schneider
+
+-- 
+Climb the mountain not to plant your flag, but to embrace the challenge,
+enjoy the air and behold the view. Climb it so you can see the world,
+not so the world can see you.                    -- David McCullough Jr.
+
+OpenPGP:  0xA3828BD796CCE11A8CADE8866E3A92C92C3FF244
+Download: https://www.peters-netzplatz.de/download/pschneider1968_pub.asc
+https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@googlemail.com
+https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@gmail.com
