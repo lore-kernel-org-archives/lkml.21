@@ -1,98 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798647588;
-	b=Ms5L7Q2KYgU1zAg5s+fQ4nn68sEkrP608d0ACcqYB6ir0tJQCmHsFpEIcm958hFC1/Hv
-	 CzFNDfsT2gB8AlQDTerYbCXHy8cl11vgj8eNJyYm3EgQobnMN8cLRT5LwZbEtyvsmEuoz
-	 zlKcjkkboAIQOMqCLILaZIcvlHp87TCVtY1uKYSSvVNWpbZIqaze52MAe7SWguuAia8lc
-	 cCSZC2OSnSvH7LPvXlh3+9Sh7VbTLlbBJ6jtIr8rRb/5u9wvjfP/EV/4ECAMsK6agwasc
-	 s8eVVhdMJfx3kpQJz4Yjt7rec8OaQid7Y5qle3YfPPiBXgscAxuoZw69wbJxN7y7Qow==
+	t=1798647782;
+	b=h0Sg8XUds3AFqqRraM16msPGoCD6cFc9eLYJY6bTfX18fjOcijcaBXWEXP90uKj84wFQ
+	 AsQmQKyP8OJUnPCgCtPaTFBetwJNOy4Hk9SO5HQjUJ+T63eLGCnBvdwF/RthLayQoEM7l
+	 aTxeh099LTE0lpBby2t94LNpMB+AzLKBOgT3rv1ix4L733NeRKcjTmxB8KOL7n2XI8PsF
+	 Diqqq0IOO8mygmcVZRKjHQXQqKJ9Bru68EheVJCWwLO0XQJPsBRh6eLMVsQEK1kQaFlT0
+	 R0cy3arZDuXkBpUq5Dbq7f0RkGHQMHhfhjX0gzdSkU+Iv7z37u6VMe/tInAF18l6yRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798647588;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798647782;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:CC:Subject:User-Agent:In-Reply-To:References:Message-ID:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=qy4Etwzn/9OfciMCHlK8qnwehi1zajBBuAO9HQWQRxY=;
-	b=aowrejx9AYelYJRqS1S203f/FZqyLR63mxtYvI29zoDuKOaPHyqAKaIdAzh7CDusm/8z
-	 p0fqgbTWje4Ad7gEBcAiSuvTPgYIwU8RtvvGB1MuFan69T05blp+adr8P85CTiDYuEhck
-	 vyyDc+mmdnZfSHXNyzIdqoC1Ctib1/bVKim53CeIdK0FpvCvZngVe+tIbdgRSZlGMBLaZ
-	 koy8exFIdiBCeHYdR6rqhsNCeYdqwJt7lk5JHdZ7njeikiu0E20ev68SXbLmJZtChSIgo
-	 8Xp2isxTaZHJu+dE10rZUCdbjbJ05eeTFY8g4mEvZf7NA55l6hv90BATBfz4JYw/DkA==
+	bh=sSwGul6/pHMs1cA2CM3OHPoQNnNgnrfgY/EwYng4MPM=;
+	b=sg0XMfX6iwZ1cb50CNw8Xn6JssdEUYng/vuQFRwSd345XdGRuGmj9y8Ozl9SqUUtH0NW
+	 i7OJD3tgEWjXfK1nz2JdHz0d+0XvLyoe6Ecd+eENuE4iGLYx4Ttz7O8SPC9cGf4OajQou
+	 dXI5PPPC+ZrR6t8wCv4TurDagj5q9p1Z+I0PWo3J4h23Gi8W8jt3pSC+09G0gykkdpE2X
+	 gDBaSEF3hjnBNGa6xIJ39lNU6XTW4bxJPMWOF3+42zk8eLVdoayo/onLQArkW7kkqNKaY
+	 oIEI1I+E2CGSwwzH2XYlbb5xVFkumXikhbMQAvFp6WHvfCSXHYTkOXNgeTm5Dm+3hzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rS8BGAzf;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nHohIqIv;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D97F606A683
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:19:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D97F606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F3F606A683
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:23:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6F3F606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rS8BGAzf
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38af265f23cso16160284eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:19:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nHohIqIv
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bdd03bf9e9so5413875e9.0
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:23:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798647587; x=1799252387; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id
-         :references:in-reply-to:user-agent:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=qy4Etwzn/9OfciMCHlK8qnwehi1zajBBuAO9HQWQRxY=;
-        b=rS8BGAzf88HPBzA9ypxNhZ/c1I4KwbrGcJ3V9cp80kIc8xXc+YC6O0D/vroXRgBKea
-         mr2MU0O8Psxyi1tRUwLp1EYJxw+BKjz8RPVbQs5MU5xAf9gdgGpMRFWiSe9CZGCQzGxu
-         1vI2mh09ibHnJ8aMoCbH2Sd8zbQBon4WCeIAsmoFKBbSULU4QzOdJrhG9j1F2XpSJcbP
-         S7JYk3m+EcLXZuY4u4g/CM2X31aBQQoHhi0lvcOSBSg36XHd2EJ8JypcI+VHv87+KAxq
-         f5zDWnah3vKY/9hnNS7dtDlx2XIBUjNCb5q0rfwr1i7TmP9uocZ4zvplOrg7AFL0jPGA
-         XyqQ==
+        d=gmail.com; s=20260707; t=1798647780; x=1799252580; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=sSwGul6/pHMs1cA2CM3OHPoQNnNgnrfgY/EwYng4MPM=;
+        b=nHohIqIv7/ljfEyW/wyUixOIabjMj6dZaO0zgRasHX0wVBUPnV9fAGPcJ9+CWLyclc
+         ipxyS5cldBptLnDNHVm/evw/07VVkOK/O79TLi9bIq2MBCdLkKhdt1kJ8ZXNg0RRc2sF
+         TCfm7oKyCj2H660Qqr6JYoJbwrDlmQSw8pQvO0VB6jSBUjo/nE9CKAUz1ohSx3ko6bKZ
+         tab4hYLe4ThD994tv12QnX4WeOphEszEV51TT2LKSIVWbHue9tZSd2qUzNFA23tBxpkw
+         50VxmKWcjt29XbTiKvqTtXowYR4dfXdQQjcIATwZywISm7A1bSqGWoassqAchJ30nOMg
+         78uw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798647587; x=1799252387;
-        h=content-transfer-encoding:content-type:mime-version:message-id
-         :references:in-reply-to:user-agent:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1798647780; x=1799252580;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qy4Etwzn/9OfciMCHlK8qnwehi1zajBBuAO9HQWQRxY=;
-        b=tal65hb2dxkH463dh7MhdjQHHuMMuLZqvosAyHy3n+rueSPcqZFAvZmlL+CBxVcGEo
-         i77gky1ajNxOYjxChhiQFnhl9NivaXrfycTuyQGa9GTgPoQJ9iw6kemp0/CoKssqIj5n
-         s67+u6GkMUO0JAX2Sqr/ahbKyVc5LNNoYArB2v5kc6omqmVn4cgek+zH8W8bGfXBGZ0K
-         YE44wBj86AHvVYK+jpbfUs2nHESl99eKDG6EZU15YmSFXJe6D7Q/ds1SLXbooV57NBU2
-         f2/X3tAvcflRP74wGQm5qmIU1+/OJdkfjg3MbfMWARGi2aGwv75mRhzRS6K0baMdy9dB
-         BTgQ==
-X-Forwarded-Encrypted: i=1; AL+hErFBR97IV6NAVfEIxEBzMmnSgP5zgNnOtWhQEo7vCZSIZMy4iELvNSJux4uh/CnvY0aK+jaooEfB/gECqWU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFlqgBLp9xvxaltm9w2+qUbM0yAknm6oKnBU9xLaZxO88ruce9K
-	jgAg0iDA7KT293zNPaRZjXtujQDOLMULoOx/pJMrQbD3vlnh5uNbbn5S
-X-Gm-Gg: AZFdTZeD6i2WsdAx2f1NRTErxAazIfRUE/AVVxhsglSpCsbav/TnP1Qrf4Ik0S1pfzq
-	Qcoc3/hk6Cc0xykxTt0kVSIBK5KpNsgacSHhodBf6OEvB9XHiqVwy9czAznHeHNNziOyzoxEm63
-	Kmy5Fc+NNrXhmY73MdlAD1NJ32v7ysdUVwaw6XW/XCZzaeOG/mV0bEhvWWYSH+g08GhR+/yoc0B
-	mBgxqcpJtr7EicaVq5um8+ap4HA14oJOxlcJNJ64CmFOgAydIloQnqAU1EgHwwBaT53qcMitycl
-	/6cwr33GgIrmq6CgZgiegL1JP9oGfDoaDfA6dCGa2yX4TZihXlvH/VA5qTV71zNBiRVCQPfHoOQ
-	1mil6K+bHMTI9i82s0wA4DrPbbphbFbm4CBJBEceZjEcNflD5h4u+GCFWDBsuu4kqz9P57jgKWL
-	t7IAuQRzYnIiwdf/BNa3rqqnUzEalsTzRNHGFq9scPOsndm3xtm4xQOPXTbZW9wSdJGzlTP13TH
-	nSJr4hrUT9YTggCPDBKJhXBAOlU7ASEOpTQOM6HjyrOrBwqBtinHkJ+YzOesLEOA8isggbN256W
-	CdXSuk1Thvh3A56+x6iQhevAbe9zhijmnrbJ+1zqMTisZgA9vJKBLvkcGEQ8cxOxJNXjQyIIgpL
-	vyKDogT3pbsN3MywAro7k3va/AsrSmSIsexycqwPcHpKs
-X-Received: by 2002:a05:7300:a90c:b0:386:9f89:aa80 with SMTP id 5a478bee46e88-38b142e5dacmr40498334eec.0.1798647587457;
-        Wed, 30 Dec 2026 08:19:47 -0800 (PST)
-Received: from ehlo.thunderbird.net (108-228-232-20.lightspeed.sndgca.sbcglobal.net. [108.228.232.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d2b40ce42sm57175008eec.14.2026.12.30.08.19.46
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 30 Dec 2026 08:19:47 -0800 (PST)
-Date: Wed, 30 Dec 2026 08:19:45 -0800
-From: "Derek J. Clark" <derekjohn.clark@gmail.com>
-To: Punnay Sharma <punnaysharma805@gmail.com>, Hans de Goede <hansg@kernel.org>,
- =?ISO-8859-1?Q?Ilpo_J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>
-CC: Mark Pearson <mpearson-lenovo@squebb.ca>, Rong Zhang <i@rong.moe>,
- Armin Wolf <W_Armin@gmx.de>, platform-driver-x86@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_2/2=5D_platform/x86=3A_lenovo-wmi?=
- =?US-ASCII?Q?-gamezone=3A_Serialize_thermal_mode_updates?=
-User-Agent: Thunderbird for Android
-In-Reply-To: <20261230-lwmi-gz-selected-mode-v1-2-e51df87e7bf9@gmail.com>
-References: <20261230-lwmi-gz-selected-mode-v1-0-e51df87e7bf9@gmail.com> <20261230-lwmi-gz-selected-mode-v1-2-e51df87e7bf9@gmail.com>
-Message-ID: <1546EE07-F1FA-4C52-968B-5C29DBE10618@gmail.com>
+        bh=sSwGul6/pHMs1cA2CM3OHPoQNnNgnrfgY/EwYng4MPM=;
+        b=nR1o3Riy7Li2rRGCOn1bEHMvsUvmKLvvCsC2BfKIOVBEavTQVQsQoJGkGMQGi/K7gN
+         WD3wsvZKbYSmgYzMKXPrcLUijXcvSVt4bsAE7qNZdUca+frrPd/BdxEhMoFZ1TP3NM0v
+         S8/XTEC0yt3EO2qe9Y5v8GJjrRTE8MDlkeSi+Cmc4fgPzWAoyVWxJ1/Ws3jVY5gwoqVO
+         /xcfDqsfr91LdIk8GFVNZS37KvLWGTf66501xTA3VR/5WFOb2ecnZH8JdDM1S8+eJD/T
+         ZTymzRs6cv5rrEuD9mj0hos1pl7irplNMxYYVQPz8NwofDMoSalT4QmyWdEeL8IUPO1X
+         iJoQ==
+X-Forwarded-Encrypted: i=1; AL+hErGKWpuGeQSW9IvHqkbukFNNfWg9omU5HzIFh/hpQiyXMAYyUSPxMIe5zc5wTWuqG7SGD6reAMX6yZ1/rAs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+ZeTip1soV2wUpmpFWefVHhEAHNsQTjiCSNOpgC9lSU6K8oMM
+	EpnHL0XoZBmN6qmqemvGWcrA/480MymtVCgTvWflxGbWIe2nwMpE7Y9f
+X-Gm-Gg: AZFdTZeLNHZezude+VHtmN6ulKYA0MArtIdquvtBMKGlThSdDwxFaudkyM+CgfIubXG
+	0ptvvqa+lft3ryO0fkb52V7geOxD16mLP6n6OFSOle+DZmxIJxcf9lXWw9DYqstRZ9MtHaS65ov
+	TyMmsIHRuT0BUYGYO22QQJloOZhTzRegZmhMZoAIopsKdcLFbtTmBXAIr1gjNZhe5R4Tclej7y/
+	el7VQZuLTN+XnwMheeiiog0bVWbOVX+44mzCeL9JxRGDF2GCTkS/f+se5IkzTHKVHcvLvSdbZzm
+	5ov7/4YiAexepVOK64ZQNJwcieGAe53lkDUH8DK7VggzUthZ8IaKPRUNg/0imeGxR7QUsemU2XB
+	LJ4fr3NLB2ogVn922GrH+dv0COs0bk+VYCz9gXRxxAYFb9cqWbjF4D/uv2XHzEuW2cJZgxDaH1s
+	cOztkiLLZj1XBPO0Iu26rUuw74/3Bt2xJl3k3EIOsuE58d8tiqczdN5fcbwXCt825itHmBSITB7
+	UrhHuLUwHV5x+Oh/Shiamj7UxqLhlzYX9r9HrjRS9LLAxf3xx4iValrcfXaQcSJ4Se51KoErg+r
+	Nk2qGJJwh3bzmeIpUpzNTTYrpfFl98ux99Lf8utQko+hySbsFoNubBgA9X+aXRH/TLE5x55W70e
+	VlQYWVtlypW1w22om9/ABPVrDYiQf2V4H300tg+jzCByixAjCLfQ48rE=
+X-Received: by 2002:a05:600c:215a:b0:4bc:a43:762 with SMTP id 5b1f17b1804b1-4bdcf8934bfmr309229875e9.1.1798647780321;
+        Wed, 30 Dec 2026 08:23:00 -0800 (PST)
+Received: from aether.tail04ad90.ts.net ([151.135.219.163])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f71f3sm873809375e9.12.2026.12.30.08.22.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 08:23:00 -0800 (PST)
+From: =?UTF-8?q?Yi=C4=9Fit=20Turan?= <yigitturan29@gmail.com>
+To: Tamaki Yanagawa <ty@000ty.net>
+Cc: netfilter-devel@vger.kernel.org,
+	pablo@netfilter.org,
+	fw@strlen.de,
+	phil@nwl.cc,
+	coreteam@netfilter.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH nf v2] netfilter: ipset: don't mask the element in place in mtype_test_cidrs()
+Date: Wed, 30 Dec 2026 19:22:57 +0300
+Message-ID: <20261230162257.494841-1-yigitturan29@gmail.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261018052340.29588-1-ty@000ty.net>
+References: <20261018052340.29588-1-ty@000ty.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,105 +103,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On December 30, 2026 7:42:57 AM PST, Punnay Sharma <punnaysharma805@gmail=
-=2Ecom> wrote:
->The driver first reads or sets the thermal mode in the firmware and then
->saves it in current_mode=2E If an event comes in between, the old mode ca=
-n
->overwrite the new one, and then a power limit write is refused or accepte=
-d
->by mistake=2E
->
->Hold a mutex over both steps=2E Keep the spinlock for current_mode, so
->lenovo-wmi-other doesn't have to wait for the firmware=2E
->
->Fixes: 22024ac5366f ("platform/x86: Add Lenovo Gamezone WMI Driver")
->Signed-off-by: Punnay Sharma <punnaysharma805@gmail=2Ecom>
->---
->I only hit this in QEMU with an added 10 ms delay=2E My laptop runs these
->WMI calls one at a time, so it's probably very hard to hit there=2E The
->Legion Pro 5 16IRX9 [1] doesn't do that, so maybe it can happen there whe=
-n
->Fn+Q comes within a few ms of a profile write=2E
->
->Fn+Q while the driver is still loading gets lost, same as before=2E
->
->[1] https://github=2Ecom/hhd-dev/hwinfo/tree/master/devices/Legion_Pro_5_=
-16IRX9
->
-> drivers/platform/x86/lenovo/wmi-gamezone=2Ec | 13 ++++++++++++-
-> 1 file changed, 12 insertions(+), 1 deletion(-)
->
->diff --git a/drivers/platform/x86/lenovo/wmi-gamezone=2Ec b/drivers/platf=
-orm/x86/lenovo/wmi-gamezone=2Ec
->index 644410ce279a=2E=2E843faf017090 100644
->--- a/drivers/platform/x86/lenovo/wmi-gamezone=2Ec
->+++ b/drivers/platform/x86/lenovo/wmi-gamezone=2Ec
->@@ -13,6 +13,7 @@
-> #include <linux/export=2Eh>
-> #include <linux/list=2Eh>
-> #include <linux/module=2Eh>
->+#include <linux/mutex=2Eh>
-> #include <linux/notifier=2Eh>
-> #include <linux/platform_profile=2Eh>
-> #include <linux/spinlock=2Eh>
->@@ -34,6 +35,7 @@ struct lwmi_gz_priv {
-> 	struct notifier_block event_nb;
-> 	struct notifier_block mode_nb;
-> 	spinlock_t gz_mode_lock; /* current_mode lock */
->+	struct mutex gz_wmi_lock; /* Keeps a mode call and its current_mode upd=
-ate together */
+Tamaki Yanagawa <ty@000ty.net> wrote:
+> Work on a local copy of the element that is reinitialised on every scan
+> instead.
 
-This is a bit longer than the line above it, please preserve reverse Xmas =
-tree order=2E=20
+This is still marked New in patchwork, and nf and nf-next still have the
+bug. v2 no longer applies there: the rhashtable conversion
+(d9e64be130e1) kept the in-place masking but changed the code around it,
+so all four hunks in ip_set_hash_gen.h fail. It still applies to v7.4.
 
- - Derek
+The IPSET_NET_COUNT == 2 types are affected as well.
+mtype_data_reset_elem() only restores ip[1], so ip[0] stays masked
+across a retry. Your fix covers that too, only the changelog doesn't
+mention it.
 
-> 	struct wmi_device *wdev;
-> 	int extreme_supported;
-> 	struct device *ppdev;
->@@ -160,6 +162,8 @@ static int lwmi_gz_profile_get(struct device *dev,
-> 	enum thermal_mode mode;
-> 	int ret;
->=20
->+	guard(mutex)(&priv->gz_wmi_lock);
->+
-> 	ret =3D lwmi_gz_thermal_mode_get(priv->wdev, &mode);
-> 	if (ret)
-> 		return ret;
->@@ -230,6 +234,8 @@ static int lwmi_gz_profile_set(struct device *dev,
->=20
-> 	args=2Earg0 =3D mode;
->=20
->+	guard(mutex)(&priv->gz_wmi_lock);
->+
-> 	ret =3D lwmi_dev_evaluate_int(priv->wdev, 0x0,
-> 				    LWMI_GZ_METHOD_ID_SMARTFAN_SET,
-> 				    (u8 *)&args, sizeof(args), NULL);
->@@ -370,12 +376,17 @@ static int lwmi_gz_probe(struct wmi_device *wdev, c=
-onst void *context)
-> 	dev_set_drvdata(&wdev->dev, priv);
-> 	spin_lock_init(&priv->gz_mode_lock);
->=20
->+	ret =3D devm_mutex_init(&wdev->dev, &priv->gz_wmi_lock);
->+	if (ret)
->+		return ret;
->+
-> 	priv->ppdev =3D devm_platform_profile_register(&wdev->dev, "lenovo-wmi-=
-gamezone",
-> 						     priv, &lwmi_gz_platform_profile_ops);
-> 	if (IS_ERR(priv->ppdev))
-> 		return -ENODEV;
->=20
->-	ret =3D lwmi_gz_thermal_mode_get(wdev, &priv->current_mode);
->+	scoped_guard(mutex, &priv->gz_wmi_lock)
->+		ret =3D lwmi_gz_thermal_mode_get(wdev, &priv->current_mode);
-> 	if (ret)
-> 		return ret;
->=20
->
+I rebased v2 without changing the logic and tested it in QEMU with KASAN
+and lockdep, on top of ec4bfec84a86. The test sends packets from an
+address that is in no element while a prefix length is added and removed
+in a loop.
+The set has 22 (inet) or 30 (inet6) prefix lengths, to widen the window.
+Wrong matches:
 
+                         unpatched        patched
+  hash:net               3064 / 372352    0 / 355200
+  hash:net,port           495 / 419200    0 / 458240
+  hash:net,iface         5648 / 482432    0 / 616704
+  hash:ip,port,net        804 / 489088    0 / 418240
+  hash:net,net           2960 / 362304    0 / 354688
+  hash:net,port,net       642 / 456000    0 / 403072
+  hash:net (inet6)       8595 / 469696    0 / 507520
+  hash:net,net (inet6)   5672 / 407360    0 / 502272
+
+The ipset.git testsuite passes on both kernels, with no KASAN or lockdep
+reports.
+
+Would you like to send a v3 yourself? If not, I can post the rebase with
+your authorship and Signed-off-by kept, and the changelog updated for
+the two-net types.
+
+I found this independently in an LLM-assisted review, before I saw your
+patch. The rebase and the tests were done with an LLM (Claude) as well.
+
+Thanks,
+Yiğit Turan
