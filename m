@@ -1,108 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798622760;
-	b=jS+6mkVmhkqwwA8PWpxuZsbtWzoMOHTgDb6royc0NdPa7l9uXmWh8/fHO8BmBf2b4O2G
-	 9rGp9xQXTQSXfcF2UKytuoDEQX/Z7o4yjiy2CorQ7orp7FtQshtHR9zwvzqQ3IxAOx/T0
-	 ezUfnk/S5QuEHkHxSrcGUmF+r29HM6kt1evIx4CaCc9KvvZO4SKDkgQ9Uu/ROxhFkhNFp
-	 hlrfQ35ckspjCCFNzjC+RgTqp7zbuJ8dO2fxYxI7PxBuLDDB/1cv/a3jl3G1HLPDibFXF
-	 5HAZfMi3qAGKcEQMkD24wnuLes6QvM8nG0vt/urF2Ll1yE6dnGdU9v6b+JdXrVkMgAw==
+	t=1798622776;
+	b=5nz8NN5PujdPFUFdY8px2cig4cDmp+So+g+Usy23agT0dCiEeh/PlzZuUWJae/11zBgl
+	 N9Vol1ecG3Ja0W2rNlUNXoorLZdEnsTUmJdrpBy9CBE7zuFRhDcSgD3mj+DsiZX2xsV8H
+	 3jnaCc1cuNFBo8IvYwetYT8fp6rXZjJdrbCaC944V8uVC63nLBJzDlWvN6wTj6tEbpJFW
+	 otMcloK2o6yAiz/PFzex55VZqNOAz8RWN9l5zNNAVZDspOxi+SHMbbzDFrZhDbbVAq/f0
+	 0kxZgAcz613ArlwR2o1oQowerlXNCWqzsLjT+vKuMBNfnEEW8P9YZsCaEpADIkXvEKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798622760;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=GiT6HHf1+2keULIptM2Ik/BaBfTTZZ+5/ewQiyeSOfk=;
-	b=ZD32GUQpgPdxTs+eCTgNkEXwQLYGKUZM+KFVibe46+UMqVMiNUAPUeChAiSr9LOzKvUp
-	 LPm15jpDADVjiYxK8FNbyQDDFRHCwBJv84H7gyBp7HzuHKTZZiD6VPeeJvcnOsreo5D+S
-	 fCwy708K+qr8oOh3B5aq7ZK/i3jEeCXNOuCJFHlN07zqbTQsayZJTZP0Rn1EUOnzwzuIv
-	 zGad+7MFeXLGsv85X5/N93FokjwYGyrLZ4+Eg46juROEzT+Jfx5S5JypcWhnOEMA7hrGc
-	 DKK0vs9/Ymw2SFZNBRdCYLwx313B3gc+HUHJmDNa+Cmhs8b7542Ag3ls8HeI+1yujvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798622776;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=edAt8nD8Y9bwlKT1DX4T9korvVtYt5M1LxnOnqB8Gjk=;
+	b=lRhJQXSU7JfIc0ArGHY7WZeY8g46HfcsbsN9/tsCIB76iRu1BhbGVRNmOTVvl3LeMmCd
+	 HPYEjPSGzVgYY8ColKPcbtpmvFEA89EwsgvsOZ9iHi/Ng+M2mfdT7sTVFjAN7COPCdPx0
+	 wsoTQLOazUp33Mk2sqMWi+tQP1BEeGXaTXoiYA5LUl1iawrQot8azDH+G9jVXrknNxvfz
+	 MXS316zZMdIfQ1rmILbJ4BUexw0jQwkzH/HkVdRbtkS3MnyUEermxEjoDhs5mxI0SJ7yh
+	 bVKUDKmPAwQIHTMLlZn1ZRPwHPm3O7Rma+twOpgZ7HVc2PYOASubcC+ERUSYUwK5MWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WMOmyxlB;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=daP1LuIs;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KzPi9Z6r;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D003D606A68A
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 09:25:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D003D606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFDF7606A335
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 09:26:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFDF7606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=WMOmyxlB;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=daP1LuIs
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798622757;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=GiT6HHf1+2keULIptM2Ik/BaBfTTZZ+5/ewQiyeSOfk=;
-	b=WMOmyxlBotkrxaurBwL3pY2d9/+Ex3MRPSHkqPInHoXSn3a4O5Q8FWQ06BrFlsjhnszSgd
-	/lGvUmWQlaT2iGrwosjAq+Kdy7XfKFx7a6baeBV7a5YrIwYpMpIsHPLzEIqhNZCWw/30X7
-	JT+9+Cy+ltmIa0Xcq9Y2A273z5Ijh3A=
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com
- [209.85.210.198]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-437-b0Lhwd50MBS_DrkYicEcyQ-1; Wed, 30 Dec 2026 09:25:55 +0000
-X-MC-Unique: b0Lhwd50MBS_DrkYicEcyQ-1
-X-Mimecast-MFC-AGG-ID: b0Lhwd50MBS_DrkYicEcyQ_1798622755
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8ea828e2415so4132729b3a.1
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 01:25:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KzPi9Z6r
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b546061d58so1518775c88.1
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 01:26:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798622754; x=1799227554; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GiT6HHf1+2keULIptM2Ik/BaBfTTZZ+5/ewQiyeSOfk=;
-        b=daP1LuIs5O+Lw3BZCWUTspMt2a2nUX0A3BD/2kYlxWETkj/5NOTAUAyiBtmZ6uqtVC
-         Mox1xxtqyw1sicmn3Wjn9EvKSUBIL1vRpd+eGx3WERxsQ5IKTjP/uilFQao2VwO/17Bl
-         /iWFt7CP/X0tv8+UM3sZlcIbYr0pjih3oSu6KaVb6cdFG7yJFbrlX7wbqoFIXyhuD1r6
-         SsysDDUuR80RKih3aIGeA4mPmvrSDYtx/sBdwjsvUtCzyHj4aPRw2swb5ShxXVFisK6W
-         DRRrGbgMe0L0Kxqp+jLpAz8ihvyDxEcJDIBJrpHFNJGd3YWnO5kg2UgYke5JNXkvOtuJ
-         /LYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798622754; x=1799227554;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798622775; x=1799227575; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GiT6HHf1+2keULIptM2Ik/BaBfTTZZ+5/ewQiyeSOfk=;
-        b=1WCYZVJVsRRHPw0HGrPtZcmgmYMVK8/K+Es2dvC0+Fv9Jk+Bep2m6aB7kuEH7RFYHN
-         0kmdj8AA0Er7S3Etl3ihKfWNUP6S+awfsUCWVrVmzMgWkAvfB751H3x0XFH6X8YXXsqq
-         ZarQrwww4wif9wgsc3uIUw9CbU5zN+znwtPItrOPQ/a23Ig4wjpQYXLQ2YCXuDmYEfSQ
-         ciCViFICJzHKJt+nRdI7KRBijZeGLWAwThW8KRByvFOWDKEZidIjMU3dXnSpBStl5quH
-         c7b7AJDrOieeclibI+EnSp6q559Sxv3puj85uNllu9xINcLEblXnRzm66pL5UyqEeXFT
-         81EQ==
-X-Forwarded-Encrypted: i=1; AL+hErG/pw14oivaury83gEsxyp7pDGojhnt9jYZrycjaenUvWmRh5kxI3kaEhgNx9fFGXBJTxrbC0jHzmzp5Ck=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGd5vWbKE14ipozLgQRuinSqzXglpJtw+qIWQtKge2XxRIpuEjZ
-	RuFFO59KftdElYWUBmiwBh2CX+2dqcAF7BWn5GGLkQIU2nCW10gXq/X2GiILDXTiXGvFhhXLtMH
-	5Yalf7Fpu0l9ppfehaH8SSbSAgq6horJRkmWhJjQONpAWb4+CAec32skDoClE1flCkQ==
-X-Gm-Gg: AZFdTZfb4p/PcElnXt6+ORh0xeWZBnyHehX4JZSpCi3jsNFl9B9YItHW0PQUtMAjMZy
-	4T5D5GIhYfPaOAW+u1X7I3lCPYlTN0Fa7+6U+KI+rGPzz+L/5RAZy4/f1LLm3LIyrSJCW0DM6Gi
-	xaajekxt7MKzIw7PP8kCiOdLDRYOm5D2lswm9FPgc/OyAXZg9XYZP2gA2tBxHefGF0EKCbubF7C
-	/JvvROXiFfRxzZpS1E5M0fiAELfM7YApAU3AanTou3b07ILNGpyb/UCnCv91T++m39f+GTebWds
-	OAuyEkaZTMDqiDVy4rWqMOzvsulHPLudQFsBWpk0I7AEEQoJvYLrX0a0RA1lBS4pnlt944ikrrH
-	xi1CrDSyX5T1Fc8syVtv0nksup67GFFZlEtkAvNhyVlqt2/QBLhD3hcBOI1rTWUxfBGznS2JEPS
-	ppOeLTm8L2wX8xG6fqdSS107DSPCSkiBE68dezim6P83U+0+QWrIUxtlw=
-X-Received: by 2002:a05:6a00:801a:b0:8f2:406f:9a91 with SMTP id d2e1a72fcca58-8f274d87c41mr19572918b3a.33.1798622754282;
-        Wed, 30 Dec 2026 01:25:54 -0800 (PST)
-X-Received: by 2002:a05:6a00:801a:b0:8f2:406f:9a91 with SMTP id d2e1a72fcca58-8f274d87c41mr19572887b3a.33.1798622753770;
-        Wed, 30 Dec 2026 01:25:53 -0800 (PST)
-Received: from ?IPV6:2401:4900:1cc5:c01a:49d5:9548:e34f:8f57? ([2401:4900:1cc5:c01a:49d5:9548:e34f:8f57])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628fd41sm23818708b3a.50.2026.12.30.01.25.44
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 30 Dec 2026 01:25:53 -0800 (PST)
-Message-ID: <f4d1b9f8-cbb5-42d4-9444-4fb8f51de998@redhat.com>
-Date: Wed, 30 Dec 2026 14:55:43 +0530
+        bh=edAt8nD8Y9bwlKT1DX4T9korvVtYt5M1LxnOnqB8Gjk=;
+        b=KzPi9Z6rA/NzSNQdcKgx/APGXA6MSIvOTTZAKV9rbN4eSDXNXahZ3ZP6SjgoJCxvV2
+         RKuQXdn27kMx8GmP3hz7NHN0IFCfDDizgkpyLbdHx9qcEAcHasBywK8WHVHeZYkolLxH
+         XeLwhm50zeyavFt91QBL4JMcSvER4AFPciR2WBY8wObg6yNoIda+H1vSGqaUFlx4aVLF
+         ZRfuX6jOGP2MOTmrwLbQC0E50+5Fb3YIeiPFbBWQPEHZdeZ1eBrU64b360ULYg0ezd4j
+         w1FN0gT7EFXsQJhjnqJH8PF8JVALQwDq/SqvhOQkLPMbF4teVDWVxMSFGr6eKUPafNuD
+         olHQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798622775; x=1799227575;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=edAt8nD8Y9bwlKT1DX4T9korvVtYt5M1LxnOnqB8Gjk=;
+        b=iojpmgX5ejhdcMldpkHHnuW089HD61UbraWGql+FF1wETBjtiPA51vE/EejGX657Cr
+         cxSC6ZUWcjWusYUjIUIvx2q0tqGquz/WyomPAwRvkqy/bF05EMgXWLC2sdQpdfwFNMPJ
+         uIrRLBxCgytYErOcIdEU68ksg2reIHSyLbfLQMQpaWDpwgknwinuMrRgckJLce51t2zO
+         ov4K8Ow2eLCFgSsGf2l0rtUB0Ju1VJWEF2igiDVnJwf+v17LIHby/AbxVLS+GVPvnWwp
+         LcS1wlcxQJ3j4Lv78D/JjaIQCMQfByT7Hjgw6DLMxQBbLvgIJ0kzellGkJhNVfZNPBKQ
+         UPbQ==
+X-Forwarded-Encrypted: i=1; AL+hErGg9VS5ncEkyGDEn85pHvGDieISOgHQFZiSH5lMqTiM1bm4tS37XQNLWfcsWuqNo4UfOxyIfVBFleijI0c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmYUucA4tjNSYrfoCxY2pLqJKkW9tzpANOnAb5LvKb27MoqzTY
+	AYKMkXVItcArptvrkvbL5LqO5q/X15d6N+O5eTg8KQH8JEzcceJBSgAa
+X-Gm-Gg: AZFdTZd9i7oZN0TdGi2BKhn+zLT41OHXv8CQPBa9c29SGc9n7S+AXqrGF6Yj9VQSBSp
+	vW1PZ2P9KvL/IeDdTEjOvkBZA7mTthHy6qZ808uqQFF1AZTuQTHNC9hLswlO/nyiL3q4IPhmkAd
+	yVvROEAzuCpYOYEHftEiYclblzhHnTIWyTHm79QwjxL9U26e+6Ds5qf62dyPhd3aCLo7TdC5gyA
+	lsEngdGgvoldcgFF5JXgQNrC0xFw3ANux7rA9M/O8OBPMKcd4zzXuV/m6FLqI4+MaG2PEi7lbaw
+	BdN3ZElA+rqDNBKTveFM7NtIaTyKS42s39e9jl1zgGJCNYQx1zvI87+hkJ285dvNLarp9HknYvt
+	yRe3AS/0b6cAvjm2s875fOmSO7fyE2IFf3azjKwP6IZWwv6YICHojPLZPVCDeIT422YPNMSx0be
+	CrZGiwSlstPw2wtiQuWEKSjAysR+icGQ9jziyCmPd8d5x2jHLb91UqfJCtG0Cvvw8ccgRFkMDHL
+	qE/zODash/OmQ+VHHjPDERRkYF13qsrLtkmj/QeWHprCjP4LXxB+BK/fx94H2I7L/+I9GUo6GPH
+	FgRFUPd5b7NxZVhEVxf96xmFmV730g9LS9L5Jo6XNTp1Thi/6u5FFrNQi3WFGZb4Ob3IPQmkdnM
+	mKUBrsODX8sRW0wKGpg10EWLn8ix1Lg1wxUqJEkLFg0Ehykyic/2mOdVyn9Huvvt8t5pEFONUZj
+	1kK+FMm81ceTFKurGV63+DnrM3TjFMOPp7heHe4BqR
+X-Received: by 2002:a05:7300:4349:b0:387:5117:e0 with SMTP id 5a478bee46e88-38b2785a3c2mr39211593eec.7.1798622774703;
+        Wed, 30 Dec 2026 01:26:14 -0800 (PST)
+Received: from mini.taild15e12.ts.net ([2804:14c:55:497e:a5e1:a65:ffbb:b3fa])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24c0asm43234505eec.18.2026.12.30.01.26.05
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 30 Dec 2026 01:26:14 -0800 (PST)
+From: Gabriel Rondon <grondon@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Maxwell Doose <m32285159@gmail.com>,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Stepan Ionichev <sozdayvek@gmail.com>,
+	Yash Suthar <yashsuthar983@gmail.com>
+Subject: [PATCH v5 3/3] iio: accel: bmc150: use guard(mutex) for mutex handling
+Date: Wed, 30 Dec 2026 06:20:48 -0300
+Message-ID: <20261230092048.59286-4-grondon@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261230092048.59286-1-grondon@gmail.com>
+References: <20261230092048.59286-1-grondon@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,243 +105,207 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 8/8] selftests/liveupdate: check handover revival,
- sequence and memory stats
-To: Chris Down <chris@chrisdown.name>, Pasha Tatashin <tatashin@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Pratyush Yadav <pratyush@kernel.org>
-Cc: Alexander Graf <graf@amazon.com>, Baoquan He <baoquan.he@linux.dev>,
- Rob Herring <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- "H. Peter Anvin" <hpa@zytor.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, x86@kernel.org,
- liveupdate@lists.linux.dev, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- kernel-team@meta.com, Breno Leitao <leitao@debian.org>,
- sashiko-bot@kernel.org
-References: <cover.1798561164.git.chris@chrisdown.name>
- <7cbfd56fd2dc29b37778acb3338fc5a4cb944e1e.1798561164.git.chris@chrisdown.name>
-Content-Language: en-US
-From: Mukesh Pilaniya <mpilaniy@redhat.com>
-In-Reply-To: <7cbfd56fd2dc29b37778acb3338fc5a4cb944e1e.1798561164.git.chris@chrisdown.name>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+Replace manual mutex_lock()/mutex_unlock() pairs with guard(mutex) from
+cleanup.h in the functions where the critical section covers the whole
+function body. This simplifies the error paths by removing the explicit
+unlock calls before returning.
 
+bmc150_accel_trigger_handler() is left untouched, as its lock scope is
+expected to change with the DMA-safety rework of the scan buffer. The
+remaining open-coded sites either cover part of a function or unlock
+through a goto label, and can be converted separately.
 
-On 29/12/26 9:50 pm, Chris Down wrote:
-> Extend the handover stats test to cover the new files. On the first
-> boot, kho/incoming/state should be none, liveupdate_num 0, and both KHO
-> sizes 0. After the kexec, the handover should be revived and
-> liveupdate_num should be 1.
-> 
-> restored_size should grow by at least a page each time a memfd is
-> retrieved or dropped. The memfd in the unclaimed session is retrieved
-> last, once everything else is done.
-> 
-> Reviewed-by: Pasha Tatashin <tatashin@kernel.org>
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-Reviewed-by: Mukesh Pilaniya <mpilaniy@redhat.com>
+Reviewed-by: Stepan Ionichev <sozdayvek@gmail.com>
+Signed-off-by: Gabriel Rondon <grondon@gmail.com>
+---
+ drivers/iio/accel/bmc150-accel-core.c | 67 ++++++++-------------------
+ 1 file changed, 20 insertions(+), 47 deletions(-)
 
-> ---
->  .../selftests/liveupdate/luo_handover_stats.c | 78 ++++++++++++++++---
->  1 file changed, 69 insertions(+), 9 deletions(-)
-> 
-> diff --git a/tools/testing/selftests/liveupdate/luo_handover_stats.c b/tools/testing/selftests/liveupdate/luo_handover_stats.c
-> index 4c23ad0c140d..8e6ca20448b8 100644
-> --- a/tools/testing/selftests/liveupdate/luo_handover_stats.c
-> +++ b/tools/testing/selftests/liveupdate/luo_handover_stats.c
-> @@ -10,6 +10,7 @@
->  #include <libliveupdate.h>
->  
->  #define LUO_DIR "/sys/kernel/liveupdate/"
-> +#define KHO_INCOMING_DIR "/sys/kernel/kho/incoming/"
->  
->  #define SESSION_CLAIMED "stats-claimed"
->  #define SESSION_UNCLAIMED "stats-unclaimed"
-> @@ -34,13 +35,13 @@ static struct {
->  	unsigned long long files;
->  } before_open;
->  
-> -static void read_luo(const char *name, char *buf, size_t len)
-> +static void read_sysfs(const char *dir, const char *name, char *buf, size_t len)
->  {
->  	char path[128];
->  	ssize_t n;
->  	int fd;
->  
-> -	snprintf(path, sizeof(path), LUO_DIR "%s", name);
-> +	snprintf(path, sizeof(path), "%s%s", dir, name);
->  	fd = open(path, O_RDONLY);
->  	if (fd < 0)
->  		fail_exit("open %s", path);
-> @@ -60,6 +61,11 @@ static void read_luo(const char *name, char *buf, size_t len)
->  		buf[n - 1] = '\0';
->  }
->  
-> +static void read_luo(const char *name, char *buf, size_t len)
-> +{
-> +	read_sysfs(LUO_DIR, name, buf, len);
-> +}
-> +
->  static void expect_state(const char *state, const char *expected)
->  {
->  	if (strcmp(state, expected))
-> @@ -67,13 +73,13 @@ static void expect_state(const char *state, const char *expected)
->  				   expected);
->  }
->  
-> -static unsigned long long read_number(const char *name)
-> +static unsigned long long read_number(const char *dir, const char *name)
->  {
->  	unsigned long long val = 0;
->  	char buf[32];
->  	char *p;
->  
-> -	read_luo(name, buf, sizeof(buf));
-> +	read_sysfs(dir, name, buf, sizeof(buf));
->  	for (p = buf; *p >= '0' && *p <= '9'; p++) {
->  		if (val > (ULLONG_MAX - (*p - '0')) / 10)
->  			break;
-> @@ -81,19 +87,45 @@ static unsigned long long read_number(const char *name)
->  	}
->  	if (p == buf || *p)
->  		ksft_exit_fail_msg("%s%s reads '%s', not a 64-bit unsigned number\n",
-> -				   LUO_DIR, name, buf);
-> +				   dir, name, buf);
->  	return val;
->  }
->  
->  static void expect_count(const char *name, unsigned long long expected)
->  {
-> -	unsigned long long val = read_number(name);
-> +	unsigned long long val = read_number(LUO_DIR, name);
->  
->  	if (val != expected)
->  		ksft_exit_fail_msg("%s is %llu, expected %llu\n", name, val,
->  				   expected);
->  }
->  
-> +static void expect_kho_state(const char *expected)
-> +{
-> +	char state[16];
-> +
-> +	read_sysfs(KHO_INCOMING_DIR, "state", state, sizeof(state));
-> +	if (strcmp(state, expected))
-> +		ksft_exit_fail_msg("kho/incoming/state is '%s', expected '%s'\n",
-> +				   state, expected);
-> +}
-> +
-> +static unsigned long long kho_size(const char *name)
-> +{
-> +	return read_number(KHO_INCOMING_DIR, name);
-> +}
-> +
-> +static unsigned long long expect_more_restored(unsigned long long prev)
-> +{
-> +	unsigned long long restored = kho_size("restored_size");
-> +
-> +	if (restored < prev + getpagesize() ||
-> +	    restored > kho_size("preserved_size"))
-> +		ksft_exit_fail_msg("restored_size went from %llu to %llu\n",
-> +				   prev, restored);
-> +	return restored;
-> +}
-> +
->  static void expect_counts(unsigned long long retrieved,
->  			  unsigned long long dropped)
->  {
-> @@ -118,8 +150,8 @@ static void read_before_open(void)
->  	}
->  
->  	read_luo("incoming/state", before_open.state, sizeof(before_open.state));
-> -	before_open.sessions = read_number("incoming/sessions/count");
-> -	before_open.files = read_number("incoming/files/count");
-> +	before_open.sessions = read_number(LUO_DIR, "incoming/sessions/count");
-> +	before_open.files = read_number(LUO_DIR, "incoming/files/count");
->  }
->  
->  static void expect_before_open(const char *state, unsigned long long sessions,
-> @@ -145,6 +177,10 @@ static void run_stage_1(int luo_fd)
->  
->  	ksft_print_msg("[STAGE 1] Checking state on a cold boot...\n");
->  	expect_before_open("none", 0, 0);
-> +	expect_count("incoming/liveupdate_num", 0);
-> +	expect_kho_state("none");
-> +	if (kho_size("preserved_size") || kho_size("restored_size"))
-> +		ksft_exit_fail_msg("KHO sizes aren't 0 on a cold boot\n");
->  
->  	create_state_file(luo_fd, STATE_SESSION_NAME, STATE_MEMFD_TOKEN, 2);
->  
-> @@ -178,11 +214,16 @@ static void run_stage_1(int luo_fd)
->  
->  static void run_stage_2(int luo_fd, int state_session_fd)
->  {
-> -	int claimed_fd, err, mfd, stage;
-> +	int claimed_fd, unclaimed_fd, err, mfd, stage;
-> +	unsigned long long restored;
->  
->  	ksft_print_msg("[STAGE 2] Checking state before and after the first open...\n");
->  	expect_before_open("pending", 3, 4);
->  	expect_counts(0, 0);
-> +	expect_count("incoming/liveupdate_num", 1);
-> +	expect_kho_state("revived");
-> +	if (!kho_size("preserved_size"))
-> +		ksft_exit_fail_msg("kho/incoming/preserved_size is 0\n");
->  
->  	restore_and_read_stage(state_session_fd, STATE_MEMFD_TOKEN, &stage);
->  	if (stage != 2)
-> @@ -197,6 +238,7 @@ static void run_stage_2(int luo_fd, int state_session_fd)
->  	if (claimed_fd < 0)
->  		fail_exit("luo_retrieve_session for '%s'", SESSION_CLAIMED);
->  
-> +	restored = kho_size("restored_size");
->  	mfd = restore_and_verify_memfd(claimed_fd, MFD_RETRIEVED_TOKEN,
->  				       MFD_RETRIEVED_DATA);
->  	if (mfd < 0)
-> @@ -204,6 +246,7 @@ static void run_stage_2(int luo_fd, int state_session_fd)
->  			  MFD_RETRIEVED_TOKEN);
->  	close(mfd);
->  	expect_counts(2, 0);
-> +	restored = expect_more_restored(restored);
->  
->  	mfd = restore_and_verify_memfd(claimed_fd, MFD_RETRIEVED_TOKEN,
->  				       MFD_RETRIEVED_DATA);
-> @@ -225,6 +268,7 @@ static void run_stage_2(int luo_fd, int state_session_fd)
->  	close(claimed_fd);
->  
->  	expect_counts(2, 1);
-> +	expect_more_restored(restored);
->  
->  	ksft_print_msg("[STAGE 2] Finishing the state session...\n");
->  	if (luo_session_finish(state_session_fd) < 0)
-> @@ -233,6 +277,22 @@ static void run_stage_2(int luo_fd, int state_session_fd)
->  
->  	/* Finishing the state session must not drop anything. */
->  	expect_counts(2, 1);
-> +	restored = kho_size("restored_size");
-> +
-> +	ksft_print_msg("[STAGE 2] Retrieving the memfd in '%s'...\n",
-> +		       SESSION_UNCLAIMED);
-> +	unclaimed_fd = luo_retrieve_session(luo_fd, SESSION_UNCLAIMED);
-> +	if (unclaimed_fd < 0)
-> +		fail_exit("luo_retrieve_session for '%s'", SESSION_UNCLAIMED);
-> +	mfd = restore_and_verify_memfd(unclaimed_fd, MFD_UNCLAIMED_TOKEN,
-> +				       MFD_UNCLAIMED_DATA);
-> +	if (mfd < 0)
-> +		fail_exit("restore_and_verify_memfd for token %#x",
-> +			  MFD_UNCLAIMED_TOKEN);
-> +	close(mfd);
-> +	close(unclaimed_fd);
-> +	expect_counts(3, 1);
-> +	expect_more_restored(restored);
->  
->  	ksft_print_msg("\n--- HANDOVER STATS TEST PASSED ---\n");
->  }
-
+diff --git a/drivers/iio/accel/bmc150-accel-core.c b/drivers/iio/accel/bmc150-accel-core.c
+index 91642c4..d2a0e46 100644
+--- a/drivers/iio/accel/bmc150-accel-core.c
++++ b/drivers/iio/accel/bmc150-accel-core.c
+@@ -5,6 +5,7 @@
+  */
+ 
+ #include <linux/acpi.h>
++#include <linux/cleanup.h>
+ #include <linux/delay.h>
+ #include <linux/i2c.h>
+ #include <linux/iio/buffer.h>
+@@ -600,18 +601,15 @@ static int bmc150_accel_get_temp(struct bmc150_accel_data *data, int *val)
+ 	int ret;
+ 	unsigned int value;
+ 
+-	mutex_lock(&data->mutex);
++	guard(mutex)(&data->mutex);
+ 
+ 	ret = regmap_read(data->regmap, BMC150_ACCEL_REG_TEMP, &value);
+ 	if (ret < 0) {
+ 		dev_err(dev, "Error reading reg_temp\n");
+-		mutex_unlock(&data->mutex);
+ 		return ret;
+ 	}
+ 	*val = sign_extend32(value, 7);
+ 
+-	mutex_unlock(&data->mutex);
+-
+ 	return IIO_VAL_INT;
+ }
+ 
+@@ -624,25 +622,22 @@ static int bmc150_accel_get_axis(struct bmc150_accel_data *data,
+ 	int axis = chan->scan_index;
+ 	__le16 raw_val;
+ 
+-	mutex_lock(&data->mutex);
++	guard(mutex)(&data->mutex);
++
+ 	ret = bmc150_accel_set_power_state(data, true);
+-	if (ret < 0) {
+-		mutex_unlock(&data->mutex);
++	if (ret < 0)
+ 		return ret;
+-	}
+ 
+ 	ret = regmap_bulk_read(data->regmap, BMC150_ACCEL_AXIS_TO_REG(axis),
+ 			       &raw_val, sizeof(raw_val));
+ 	if (ret < 0) {
+ 		dev_err(dev, "Error reading axis %d\n", axis);
+ 		bmc150_accel_set_power_state(data, false);
+-		mutex_unlock(&data->mutex);
+ 		return ret;
+ 	}
+ 	*val = sign_extend32(le16_to_cpu(raw_val) >> chan->scan_type.shift,
+ 			     chan->scan_type.realbits - 1);
+ 	ret = bmc150_accel_set_power_state(data, false);
+-	mutex_unlock(&data->mutex);
+ 	if (ret < 0)
+ 		return ret;
+ 
+@@ -807,22 +802,17 @@ static int bmc150_accel_write_event_config(struct iio_dev *indio_dev,
+ 	struct bmc150_accel_data *data = iio_priv(indio_dev);
+ 	int ret;
+ 
+-	mutex_lock(&data->mutex);
++	guard(mutex)(&data->mutex);
+ 
+-	if (state == data->ev_enable_state) {
+-		mutex_unlock(&data->mutex);
++	if (state == data->ev_enable_state)
+ 		return 0;
+-	}
+ 
+ 	ret = bmc150_accel_set_interrupt(data, BMC150_ACCEL_INT_ANY_MOTION,
+ 					 state);
+-	if (ret < 0) {
+-		mutex_unlock(&data->mutex);
++	if (ret < 0)
+ 		return ret;
+-	}
+ 
+ 	data->ev_enable_state = state;
+-	mutex_unlock(&data->mutex);
+ 
+ 	return 0;
+ }
+@@ -847,13 +837,10 @@ static ssize_t bmc150_accel_get_fifo_watermark(struct device *dev,
+ {
+ 	struct iio_dev *indio_dev = dev_to_iio_dev(dev);
+ 	struct bmc150_accel_data *data = iio_priv(indio_dev);
+-	int wm;
+ 
+-	mutex_lock(&data->mutex);
+-	wm = data->watermark;
+-	mutex_unlock(&data->mutex);
++	guard(mutex)(&data->mutex);
+ 
+-	return sysfs_emit(buf, "%d\n", wm);
++	return sysfs_emit(buf, "%d\n", data->watermark);
+ }
+ 
+ static ssize_t bmc150_accel_get_fifo_state(struct device *dev,
+@@ -862,13 +849,10 @@ static ssize_t bmc150_accel_get_fifo_state(struct device *dev,
+ {
+ 	struct iio_dev *indio_dev = dev_to_iio_dev(dev);
+ 	struct bmc150_accel_data *data = iio_priv(indio_dev);
+-	bool state;
+ 
+-	mutex_lock(&data->mutex);
+-	state = data->fifo_mode;
+-	mutex_unlock(&data->mutex);
++	guard(mutex)(&data->mutex);
+ 
+-	return sysfs_emit(buf, "%d\n", state);
++	return sysfs_emit(buf, "%d\n", data->fifo_mode ? 1 : 0);
+ }
+ 
+ static const struct iio_mount_matrix *
+@@ -908,9 +892,9 @@ static int bmc150_accel_set_watermark(struct iio_dev *indio_dev, unsigned val)
+ 	if (val > BMC150_ACCEL_FIFO_LENGTH)
+ 		val = BMC150_ACCEL_FIFO_LENGTH;
+ 
+-	mutex_lock(&data->mutex);
++	guard(mutex)(&data->mutex);
++
+ 	data->watermark = val;
+-	mutex_unlock(&data->mutex);
+ 
+ 	return 0;
+ }
+@@ -1027,13 +1011,10 @@ static int __bmc150_accel_fifo_flush(struct iio_dev *indio_dev,
+ static int bmc150_accel_fifo_flush(struct iio_dev *indio_dev, unsigned samples)
+ {
+ 	struct bmc150_accel_data *data = iio_priv(indio_dev);
+-	int ret;
+ 
+-	mutex_lock(&data->mutex);
+-	ret = __bmc150_accel_fifo_flush(indio_dev, samples, false);
+-	mutex_unlock(&data->mutex);
++	guard(mutex)(&data->mutex);
+ 
+-	return ret;
++	return __bmc150_accel_fifo_flush(indio_dev, samples, false);
+ }
+ 
+ static IIO_CONST_ATTR_SAMP_FREQ_AVAIL(
+@@ -1236,31 +1217,23 @@ static int bmc150_accel_trigger_set_state(struct iio_trigger *trig,
+ 	struct bmc150_accel_data *data = t->data;
+ 	int ret;
+ 
+-	mutex_lock(&data->mutex);
++	guard(mutex)(&data->mutex);
+ 
+-	if (t->enabled == state) {
+-		mutex_unlock(&data->mutex);
++	if (t->enabled == state)
+ 		return 0;
+-	}
+ 
+ 	if (t->setup) {
+ 		ret = t->setup(t, state);
+-		if (ret < 0) {
+-			mutex_unlock(&data->mutex);
++		if (ret < 0)
+ 			return ret;
+-		}
+ 	}
+ 
+ 	ret = bmc150_accel_set_interrupt(data, t->intr, state);
+-	if (ret < 0) {
+-		mutex_unlock(&data->mutex);
++	if (ret < 0)
+ 		return ret;
+-	}
+ 
+ 	t->enabled = state;
+ 
+-	mutex_unlock(&data->mutex);
+-
+ 	return ret;
+ }
+ 
 -- 
-Regards,
-Mukesh Pilaniya
+2.56.1
 
