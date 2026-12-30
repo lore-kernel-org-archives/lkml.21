@@ -1,38 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.47.186.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798609824;
-	b=guO4bq524yc3CYZ/Xi58vuv16YunNhVXnM2kY8GKFwttYMm790NbmVh2GqJY6krhLVbe
-	 PMtA77+E8WO8f4OmcVKkGBUmSpp6AZBw4eCpn/Ctq7B6zP/1+xxQydh9gCVC/C1QmaPJY
-	 nvEi1C81paaXMvDyiZExrppfb7zr3HarsXnO194OLvnF6sHZfkAhfzljgO6KsfbPYtFEE
-	 Jjk929FhPsMihHZePzP97Nrcseq3Nxw54r46ZikrZ6geo3mqlKprwCyd3GzFhj86huf4V
-	 HChoG6JL/Qdr/Zjqw1Zu0N+4mhcv48nkVgYWWwfMWroUwMqBhsDrthVaou1IWYXbB+A==
+	t=1798609822;
+	b=PRrUlbH4nSqqb3QVhQcSPFQyhPcEGgQrnzjzxfh5gUXzz9DhKKkA2hAaGZcE/SoaLTmb
+	 usum3LGpceW50oG+2/mQP4yql7c959TQedqIfURAzh1o4r+gNTtisAMC7l8sObbDV7zIv
+	 gRgyuBFI18rYlozbY1ssIKtIBWeOyHl8Rl0xqgy9CNdwBkyFxB1S83CBuMBhFCldM2QwC
+	 FkalaV2QcjVXw6OwALV2Q56YSyJauccHZYwaPriWFsTqQY5b8YAGi2VHXgdaS/BAzqubV
+	 ra5ussjgyPp3xj6oxZltSCRJ+i1K6+047l2E+35+nU42o8ZvtTMJiow94NWgFgZ8nPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798609824;
-	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=uVi8yAWh3jjjIa46Voa/ddUueOeiXL6NY/2v2/hiw/E=;
-	b=u3MNdKLosmj/b3T4PxbUgWSI3PxTEdLJltsliDw/e/PYq8OvHo9GvQLmYOPWlDX+2d8s
-	 q3yyBMt/DVU09WFEEHusjpbrfvF91BMsln1c61AKDATPCJfaIrq/arBKhZtAz5cxsVmYO
-	 Zh707mMQi+9+/fn0APMEa8UHjz548fvTbPzfqPj7kAhiYw0wgScsee1LG/+k4RhKuRPUD
-	 aE7FvcJ11LEeWY7psub4v0V7BAoLGfGCCWkRTLaYDk2BfbDmBvZyORDt4vSxGNlGPRko0
-	 18kn6E9hyHIo4nkQvEsdP+9yU8uwId9IgKus0RB8BMxJzZ2bpr744w08soppW4AHTQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798609822;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-QQ-SENDSIZE:Feedback-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=DiXejJguswyfr+XEPPdlgflwZCb5jBqiofDZtPWj3ro=;
+	b=Tk1WtSZ8W30w/3uLcD1Wykhng6aKMk8aNgHUHRCmJzCoI20FYcOTu7rh1WQUN2ASbMb4
+	 YM0d7bmHlzveFee05GkkHzCoA85oaeQj6j6qAvif7Y+WI6cc0yYJ96/eUOPtmu1W5nFlV
+	 g9HhnS/JGmSR1Cp9EdTlowAN1jrdsC8dDm6j30pFoG4IuzjSXq2KN5V5SY3wrIQEet8F6
+	 hZKDbObEO3r9Y4VqoVv+mnO1PIMd6hxeluo1uKAWu5EwlQwc/wXb68Mm+MWyCG6eQ9FG0
+	 /bLWUZ7eG0J3WIPmaH2lIXoLGVlE1Fyr3ksVNlDbhpp45JXZTSLP6lLKJ30p2ZB+XUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=krgm.moe;
-	spf=pass smtp.mailfrom=krgm.moe;
-	arc=none smtp.remote-ip=103.47.186.116
-Received: from krgm.moe (krgm.moe [103.47.186.116])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7F16E606A688;
-	Wed, 30 Dec 2026 05:50:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F16E606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=krgm.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=krgm.moe
-Received: from [10.42.0.96] (unknown [114.242.206.180])
-	by krgm.moe (Postfix) with ESMTPSA id C4A9F82B;
-	Wed, 30 Dec 2026 11:20:14 +0530 (IST)
-From: SignKirigami <prcups@krgm.moe>
-Date: Wed, 30 Dec 2026 13:48:21 +0800
-Subject: [PATCH v4 1/4] dt-bindings: clock: Add Qualcomm Netrani GCC
+	dmarc=none header.from=kylinsec.com.cn;
+	spf=pass smtp.mailfrom=kylinsec.com.cn;
+	arc=none smtp.remote-ip=54.92.39.34
+Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CFA5606A31F;
+	Wed, 30 Dec 2026 05:50:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CFA5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinsec.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinsec.com.cn
+X-QQ-mid: esmtpsz18t1798609753tb8ba2fcc
+X-QQ-Originating-IP: QyBjtuMSqWE0QDh+eCpftdKyXDtmMm6AUEN/A58kdXc=
+Received: from localhost ( [175.0.188.152])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Wed, 30 Dec 2026 13:49:00 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 12272116414128444262
+EX-QQ-RecipientCnt: 10
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -41,327 +48,212 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-netrani-clock-v3-v4-1-d9c833c70099@krgm.moe>
-References: <20261230-netrani-clock-v3-v4-0-d9c833c70099@krgm.moe>
-In-Reply-To: <20261230-netrani-clock-v3-v4-0-d9c833c70099@krgm.moe>
-To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, SignKirigami <prcups@krgm.moe>, 
- Taniya Das <taniya.das@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Dra <oss@bydra.dev>
-X-Mailer: b4 0.15.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10730; i=prcups@krgm.moe;
- h=from:subject:message-id; bh=xmxXLvs3B3JjJi7GLtGAgtTTMX52Bf6VfEYdqo/Z7B4=;
- b=owEBCQL2/ZANAwAIAV0dOJt2umJjAcsmYgBrNJtCAxj6pMYIlPkcY99VbPePOKWvwR/GRxE/L
- ysos/y10U2JAc8EAAEIADkWIQRSClJ2zjncUdNU0FFdHTibdrpiYwUCazSbQhsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwwLDIACgkQXR04m3a6YmOUqAv/fSyX6LjMwrSfKeh5+GWxlUJxhq2I0pu
- DN/hSd/7hXKtz7HDu8WcyULlmHDAmg+1gbpur2iDXFXq6Raeq68bure71I64YddvQFxRX434RL2
- oBdFjMKNDcLzbmM5JNMe8ipcqtZ8/hrD9T9P71rGEwPeeqF/LXNUAVTNuLQGFHBdnni+37oZZUa
- f4zmLWMMDdu4rStoJjqkbxa/LIX+23qHLQV7w02NQ4n8vC5BqAazB2Hq0b+Y0yTrkB0sSaQZT75
- TTOBb4hS/J8pb8jodTrqkCQHhAu2MAFPKYmckrdAsvs2CChZMZ46HISxaAR44+qQxfkYn9wAhA8
- 9cJkESKILWPDFTIfASsbDLPB0zE9zheE6pQjUcFPp0zJFk4/sXssD9GmO67OUfN2sNcMgLXgdRm
- DzGdyXHM7+fa0Oe+FQo8F6udo5tcDe8bpT69L6JmJDk1yk+m5Ra/ExeortmB3pkx6t1Lnle5WQ2
- q3pnNJ2mbla9lW5C1QwSVMJ6x5TEv74
-X-Developer-Key: i=prcups@krgm.moe; a=openpgp;
- fpr=520A5276CE39DC51D354D0515D1D389B76BA6263
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 30 Dec 2026 13:48:40 +0800
+Message-Id: <DNXTXMTEPTB2.2HYVEJLN8PW65@kylinsec.com.cn>
+Cc: "ilpo.jarvinen" <ilpo.jarvinen@linux.intel.com>, "ikepanhc"
+ <ikepanhc@gmail.com>, "mpearson-lenovo" <mpearson-lenovo@squebb.ca>,
+ "derekjohn.clark" <derekjohn.clark@gmail.com>, "hansg" <hansg@kernel.org>,
+ "platform-driver-x86" <platform-driver-x86@vger.kernel.org>, "linux-kernel"
+ <linux-kernel@vger.kernel.org>, "stable" <stable@vger.kernel.org>
+Subject: Re: [PATCH v3] platform/x86: ideapad-laptop: Fix DYTC profile
+ use-after-free
+From: "Luo Qiu" <luoqiu@kylinsec.com.cn>
+To: "Rong Zhang" <i@rong.moe>, "luoqiu" <luoqiu@kylinsec.com.cn>
+X-Mailer: aerc 0.22.1-0-g43ddce806469
+References: <F06BA9926C942537+20261228023508.182979-1-luoqiu@kylinsec.com.cn> <179856897108.738135.6184790180406564112.b4-review@b4>
+In-Reply-To: <179856897108.738135.6184790180406564112.b4-review@b4>
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:kylinsec.com.cn:qybglogicsvrgz:qybglogicsvrgz3a-0
+X-QQ-XMAILINFO: MmGQh6kTA06XbemSpLSA5Lf8+eCNlryvuRhkJjn8E2Y8IEU5r0fLaQnf
+	dRtmPil2edUx/mzb7KYl3ES1Sbea5vEYVFELn7/z81CYnmrO962KyyhooS5+aI8Q9bgrGs1
+	QgWlhQlkA+dZKCS68KINz7o3pVfq3l4L1GKXXFmccRndh5UPkj72BLndt3km3mFcMd5zrvH
+	sAR3Ul69DwuwRbGXabzv+wDZtuNtXam4iAm5tQHkKjgVKKIXMswAYMqXDyKiVpXGTrQT1Xy
+	PPI3LlIF+GmUwmmsgmr7/V1myTqFIQKxhftyRMD65WGYjKg+Ew4ZRQQjfcozTLLb383TdJ5
+	nTaoLsozO8z2jYneO3XBpZgknzEgVTugRN40fElO8ULG3+oomFPQcvgyub+mx/LrQcWuzOf
+	uKb06RqZeorDs9XszS+qGLyQs4jshkTOvQ54waikO2vDEOjoZb0aCUK+QSNGLumk67GDMQz
+	eBprb+hDp4rPuEdzn6I+HoKyDzRJlFe7Ig/9shBRfpiVvqCs+YOou3J43pm3hJ+0x3Zolr4
+	RKvU2zt1Hg4ryPFpbZDI9BxyJY7CWn+iFd/iN0tr6yLLKCuauk5rBSqJjZsLXHc9ZgE+3g0
+	2H2Truwsi67Jgv7hFcub9p0RXJnDShuSE73ta3mTRr25HwWZomactobjnx7D997srIhkJtn
+	Ju2gDa/afiK86zVVHgruqN76dclaElq9hkvpvbgjeYBFXloZm65MZGhp+zJyTOu8Y4ttdx5
+	jOp5xkYJjrMgES8wFqbH4BBTxRzV4GH8btWMttVDEdl1hOAqSgXgubp+sUg0DEwbmrLfRx8
+	L63ad/wlZDsttoH5/zxcSKjOkmnEdltmFSZrgjMWtDWRhhLImIK4aWvT3wyRKEqt02EfqBQ
+	w97o41URMEysQvFQAoxYKiT1UbKyarOPwsbaHW00qN7VTAd5vPl1Nh7wq1CCDcTv0RJHOuX
+	AdtQk9dgfkFAle/tlZVVLCC76uVxMB0gXFWg5ncZCZSBgiqERuYmgj+z7Ec2yIA5r6bGtCq
+	xdgDn6PNwUb1oPThWY6ZIGc7hSDjeSd7PjcdiYTwaKjBD0cqwFOd72TqlCuScFV1xddS7YQ
+	R8FQ/LhM8hFcxMSCK131DA=
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+X-QQ-RECHKSPAM: 0
 
-Add the Netrani global clock, reset and power-domain controller.
+On Wed Dec 30, 2026 at 2:29 AM CST, Rong Zhang wrote:
+> Hi Luo,
+>
+> Thanks for working on this.
+>
+> On Mon, 28 Dec 2026 10:35:08 +0800, Luo Qiu wrote:
+>> ideapad_dytc_profile_exit() is called from both
+>> ideapad_acpi_remove() and the probe failure path. It destroys
+>> priv->dytc->mutex and frees priv->dytc, but the platform profile
+>> device is registered with devm_platform_profile_register().
+>>=20
+>> Devres cleanup runs after the driver remove callback, so the profile
+>> device remains registered after its drvdata has been freed. A concurrent
+>> read of its profile sysfs attribute then calls into the driver with the
+>> stale pointer:
+>>=20
+>>   BUG: KASAN: slab-use-after-free in dytc_profile_get+0xb1/0xe0 [ideapad=
+_laptop]
+>>=20
+>>   Call Trace:
+>>     dytc_profile_get+0xb1/0xe0 [ideapad_laptop]
+>>     profile_show+0xe4/0x1d0
+>>     dev_attr_show+0x4a/0x90
+>>     sysfs_kf_seq_show+0x29e/0x4a0
+>>=20
+>>   Allocated by task 411:
+>>     ideapad_acpi_add+0xd1f/0x2420 [ideapad_laptop]
+>>=20
+>>   Freed by task 7150:
+>>     kfree+0x1c7/0x500
+>>     ideapad_acpi_remove+0x148/0x3d0 [ideapad_laptop]
+>>     device_release_driver_internal+0x35c/0x560
+>>     unbind_store+0xde/0x100
+>>=20
+>> Subsequent reads through the stale drvdata also observe corrupted
+>> values. They trigger WARN_ON(val >=3D PLATFORM_PROFILE_LAST) in
+>> get_class_profile() and fail with -EINVAL.
+>>=20
+>> Keep the DYTC allocation and mutex lifetime under devres with
+>> devm_kzalloc_obj() and devm_mutex_init(). Register the platform profile
+>> last so reverse-order devres cleanup unregisters it before destroying th=
+e
+>> mutex and freeing dytc.
+>>=20
+>> The caller continues probing when DYTC setup fails. Wrap the optional
+>> setup in a devres group and release the group on error so partially
+>> initialized resources are cleaned up without a custom devres callback.
+>>=20
+>> Fixes: 0d882fae334b ("platform/x86: ideapad-laptop: Use devm_platform_pr=
+ofile_register()")
+>> Cc: stable@vger.kernel.org
+>> Suggested-by: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
+>> Link: https://lore.kernel.org/4130b5c2-34e8-8a3f-562a-a39f64a314b7@linux=
+.intel.com
+>> Signed-off-by: Luo Qiu <luoqiu@kylinsec.com.cn>
+>> ---
+>> Changes in v3:
+>> - Use devm_kzalloc_obj() and devm_mutex_init() and remove the custom
+>>   devres release callback.
+>> - Wrap the optional DYTC setup in a devres group, release the group on
+>>   failure, and remove it on success because ideapad_acpi_add() logs the
+>>   error and continues probing.
+>
+> I am not in favor of the extra gotos.
+>
+> Could you try (on top of your patch, untested, feel free to add my
+> Co-developed-by and Signed-off-by):
+>
+> diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platf=
+orm/x86/lenovo/ideapad-laptop.c
+> index 9c1bcb1b4405..510bc1186619 100644
+> --- a/drivers/platform/x86/lenovo/ideapad-laptop.c
+> +++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
+> @@ -1203,11 +1203,13 @@ static const struct platform_profile_ops dytc_pro=
+file_ops =3D {
+>  	.profile_set =3D dytc_profile_set,
+>  };
+> =20
+> +DEFINE_FREE(ideapad_release_dr_group, struct ideapad_private *,
+> +	    if (_T) devres_release_group(&_T->platform_device->dev, _T));
+> +
+Hi Rong,
 
-Signed-off-by: SignKirigami <prcups@krgm.moe>
----
- .../bindings/clock/qcom,netrani-gcc.yaml           |  84 ++++++++++
- include/dt-bindings/clock/qcom,netrani-gcc.h       | 185 +++++++++++++++++++++
- 2 files changed, 269 insertions(+)
+Thanks for the DEFINE_FREE()/__free() suggestion. I am preparing v4 and
+have a formatting question about the cleanup expression.
 
-diff --git a/Documentation/devicetree/bindings/clock/qcom,netrani-gcc.yaml b/Documentation/devicetree/bindings/clock/qcom,netrani-gcc.yaml
-new file mode 100644
-index 00000000000..67e56b8c892
---- /dev/null
-+++ b/Documentation/devicetree/bindings/clock/qcom,netrani-gcc.yaml
-@@ -0,0 +1,84 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/clock/qcom,netrani-gcc.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Qualcomm Global Clock & Reset Controller on Netrani
-+
-+maintainers:
-+  - SignKirigami <prcups@krgm.moe>
-+
-+description: |
-+  Qualcomm global clock control module provides the clocks, resets and power
-+  domains on Netrani (Qualcomm codename parrot).
-+
-+  The controller is register compatible with the SM4450 one, but its clock
-+  tree is not: it has no GPLL3, no HLOS1 vote clocks and no VCODEC0/Venus
-+  functional clocks or associated GDSCs.  It adds the QUPV3 SE5/QSPI0 clocks
-+  of both wrappers and the video AXI0 clock.  Clock IDs therefore come from
-+  qcom,netrani-gcc.h and are not interchangeable with SM4450's.
-+
-+  See also: include/dt-bindings/clock/qcom,netrani-gcc.h
-+
-+properties:
-+  compatible:
-+    const: qcom,netrani-gcc
-+
-+  clocks:
-+    items:
-+      - description: Board XO source
-+      - description: Sleep clock source
-+      - description: PCIe 0 pipe clock source
-+      - description: UFS Phy Rx symbol 0 clock source
-+      - description: UFS Phy Rx symbol 1 clock source
-+      - description: UFS Phy Tx symbol 0 clock source
-+      - description: USB3 Phy wrapper pipe clock source
-+
-+  clock-names:
-+    items:
-+      - const: bi_tcxo
-+      - const: sleep_clk
-+      - const: pcie_0_pipe_clk
-+      - const: ufs_phy_rx_symbol_0_clk
-+      - const: ufs_phy_rx_symbol_1_clk
-+      - const: ufs_phy_tx_symbol_0_clk
-+      - const: usb3_phy_wrapper_gcc_usb30_pipe_clk
-+
-+  power-domains:
-+    items:
-+      - description: CX power domain
-+
-+required:
-+  - compatible
-+  - clocks
-+  - clock-names
-+  - power-domains
-+  - '#power-domain-cells'
-+
-+allOf:
-+  - $ref: qcom,gcc.yaml#
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/clock/qcom,rpmh.h>
-+    #include <dt-bindings/power/qcom,rpmhpd.h>
-+    clock-controller@100000 {
-+      compatible = "qcom,netrani-gcc";
-+      reg = <0x00100000 0x001f4200>;
-+      clocks = <&rpmhcc RPMH_CXO_CLK>, <&sleep_clk>,
-+               <&pcie_0_pipe_clk>, <&ufs_mem_phy 0>, <&ufs_mem_phy 1>,
-+               <&ufs_mem_phy 2>, <&usb_1_qmpphy>;
-+      clock-names = "bi_tcxo", "sleep_clk", "pcie_0_pipe_clk",
-+                    "ufs_phy_rx_symbol_0_clk", "ufs_phy_rx_symbol_1_clk",
-+                    "ufs_phy_tx_symbol_0_clk",
-+                    "usb3_phy_wrapper_gcc_usb30_pipe_clk";
-+      power-domains = <&rpmhpd RPMHPD_CX>;
-+      #clock-cells = <1>;
-+      #reset-cells = <1>;
-+      #power-domain-cells = <1>;
-+    };
-+
-+...
-diff --git a/include/dt-bindings/clock/qcom,netrani-gcc.h b/include/dt-bindings/clock/qcom,netrani-gcc.h
-new file mode 100644
-index 00000000000..e63bbcec82a
---- /dev/null
-+++ b/include/dt-bindings/clock/qcom,netrani-gcc.h
-@@ -0,0 +1,185 @@
-+/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
-+/*
-+ * Copyright (c) 2021, 2024, Qualcomm Innovation Center, Inc. All rights reserved.
-+ */
-+
-+#ifndef _DT_BINDINGS_CLK_QCOM_NETRANI_GCC_H
-+#define _DT_BINDINGS_CLK_QCOM_NETRANI_GCC_H
-+
-+/* GCC clocks */
-+#define GCC_GPLL0						0
-+#define GCC_GPLL0_OUT_EVEN					1
-+#define GCC_GPLL0_OUT_ODD					2
-+#define GCC_GPLL1						3
-+#define GCC_GPLL10						4
-+#define GCC_GPLL4						5
-+#define GCC_GPLL9						6
-+#define GCC_AGGRE_NOC_PCIE_0_AXI_CLK				7
-+#define GCC_AGGRE_UFS_PHY_AXI_CLK				8
-+#define GCC_AGGRE_UFS_PHY_AXI_HW_CTL_CLK			9
-+#define GCC_AGGRE_USB3_PRIM_AXI_CLK				10
-+#define GCC_BOOT_ROM_AHB_CLK					11
-+#define GCC_CAMERA_AHB_CLK					12
-+#define GCC_CAMERA_HF_AXI_CLK					13
-+#define GCC_CAMERA_SF_AXI_CLK					14
-+#define GCC_CAMERA_SLEEP_CLK					15
-+#define GCC_CAMERA_XO_CLK					16
-+#define GCC_CFG_NOC_PCIE_ANOC_AHB_CLK				17
-+#define GCC_CFG_NOC_USB3_PRIM_AXI_CLK				18
-+#define GCC_DDRSS_GPU_AXI_CLK					19
-+#define GCC_DDRSS_PCIE_SF_TBU_CLK				20
-+#define GCC_DISP_AHB_CLK					21
-+#define GCC_DISP_HF_AXI_CLK					22
-+#define GCC_DISP_XO_CLK						23
-+#define GCC_EUSB3_0_CLKREF_EN					24
-+#define GCC_GP1_CLK						25
-+#define GCC_GP1_CLK_SRC						26
-+#define GCC_GP2_CLK						27
-+#define GCC_GP2_CLK_SRC						28
-+#define GCC_GP3_CLK						29
-+#define GCC_GP3_CLK_SRC						30
-+#define GCC_GPU_CFG_AHB_CLK					31
-+#define GCC_GPU_GPLL0_CLK_SRC					32
-+#define GCC_GPU_GPLL0_DIV_CLK_SRC				33
-+#define GCC_GPU_MEMNOC_GFX_CLK					34
-+#define GCC_GPU_SNOC_DVM_GFX_CLK				35
-+#define GCC_PCIE_0_AUX_CLK					36
-+#define GCC_PCIE_0_AUX_CLK_SRC					37
-+#define GCC_PCIE_0_CFG_AHB_CLK					38
-+#define GCC_PCIE_0_CLKREF_EN					39
-+#define GCC_PCIE_0_MSTR_AXI_CLK					40
-+#define GCC_PCIE_0_PHY_RCHNG_CLK				41
-+#define GCC_PCIE_0_PHY_RCHNG_CLK_SRC				42
-+#define GCC_PCIE_0_PIPE_CLK					43
-+#define GCC_PCIE_0_PIPE_CLK_SRC					44
-+#define GCC_PCIE_0_PIPE_DIV2_CLK				45
-+#define GCC_PCIE_0_PIPE_DIV2_CLK_SRC				46
-+#define GCC_PCIE_0_SLV_AXI_CLK					47
-+#define GCC_PCIE_0_SLV_Q2A_AXI_CLK				48
-+#define GCC_PDM2_CLK						49
-+#define GCC_PDM2_CLK_SRC					50
-+#define GCC_PDM_AHB_CLK						51
-+#define GCC_PDM_XO4_CLK						52
-+#define GCC_QMIP_CAMERA_NRT_AHB_CLK				53
-+#define GCC_QMIP_CAMERA_RT_AHB_CLK				54
-+#define GCC_QMIP_DISP_AHB_CLK					55
-+#define GCC_QMIP_GPU_AHB_CLK					56
-+#define GCC_QMIP_PCIE_AHB_CLK					57
-+#define GCC_QMIP_VIDEO_VCODEC_AHB_CLK				58
-+#define GCC_QUPV3_WRAP0_CORE_2X_CLK				59
-+#define GCC_QUPV3_WRAP0_CORE_CLK				60
-+#define GCC_QUPV3_WRAP0_QSPI0_CLK				61
-+#define GCC_QUPV3_WRAP0_S0_CLK					62
-+#define GCC_QUPV3_WRAP0_S0_CLK_SRC				63
-+#define GCC_QUPV3_WRAP0_S1_CLK					64
-+#define GCC_QUPV3_WRAP0_S1_CLK_SRC				65
-+#define GCC_QUPV3_WRAP0_S2_CLK					66
-+#define GCC_QUPV3_WRAP0_S2_CLK_SRC				67
-+#define GCC_QUPV3_WRAP0_S3_CLK					68
-+#define GCC_QUPV3_WRAP0_S3_CLK_SRC				69
-+#define GCC_QUPV3_WRAP0_S4_CLK					70
-+#define GCC_QUPV3_WRAP0_S4_CLK_SRC				71
-+#define GCC_QUPV3_WRAP0_S5_CLK					72
-+#define GCC_QUPV3_WRAP0_S5_CLK_SRC				73
-+#define GCC_QUPV3_WRAP0_S5_DIV_CLK_SRC				74
-+#define GCC_QUPV3_WRAP1_CORE_2X_CLK				75
-+#define GCC_QUPV3_WRAP1_CORE_CLK				76
-+#define GCC_QUPV3_WRAP1_QSPI0_CLK				77
-+#define GCC_QUPV3_WRAP1_S0_CLK					78
-+#define GCC_QUPV3_WRAP1_S0_CLK_SRC				79
-+#define GCC_QUPV3_WRAP1_S1_CLK					80
-+#define GCC_QUPV3_WRAP1_S1_CLK_SRC				81
-+#define GCC_QUPV3_WRAP1_S2_CLK					82
-+#define GCC_QUPV3_WRAP1_S2_CLK_SRC				83
-+#define GCC_QUPV3_WRAP1_S3_CLK					84
-+#define GCC_QUPV3_WRAP1_S3_CLK_SRC				85
-+#define GCC_QUPV3_WRAP1_S4_CLK					86
-+#define GCC_QUPV3_WRAP1_S4_CLK_SRC				87
-+#define GCC_QUPV3_WRAP1_S5_CLK					88
-+#define GCC_QUPV3_WRAP1_S5_CLK_SRC				89
-+#define GCC_QUPV3_WRAP1_S5_DIV_CLK_SRC				90
-+#define GCC_QUPV3_WRAP_0_M_AHB_CLK				91
-+#define GCC_QUPV3_WRAP_0_S_AHB_CLK				92
-+#define GCC_QUPV3_WRAP_1_M_AHB_CLK				93
-+#define GCC_QUPV3_WRAP_1_S_AHB_CLK				94
-+#define GCC_SDCC1_AHB_CLK					95
-+#define GCC_SDCC1_APPS_CLK					96
-+#define GCC_SDCC1_APPS_CLK_SRC					97
-+#define GCC_SDCC1_ICE_CORE_CLK					98
-+#define GCC_SDCC1_ICE_CORE_CLK_SRC				99
-+#define GCC_SDCC2_AHB_CLK					100
-+#define GCC_SDCC2_APPS_CLK					101
-+#define GCC_SDCC2_APPS_CLK_SRC					102
-+#define GCC_UFS_0_CLKREF_EN					103
-+#define GCC_UFS_PAD_CLKREF_EN					104
-+#define GCC_UFS_PHY_AHB_CLK					105
-+#define GCC_UFS_PHY_AXI_CLK					106
-+#define GCC_UFS_PHY_AXI_CLK_SRC					107
-+#define GCC_UFS_PHY_ICE_CORE_CLK				108
-+#define GCC_UFS_PHY_ICE_CORE_CLK_SRC				109
-+#define GCC_UFS_PHY_PHY_AUX_CLK					110
-+#define GCC_UFS_PHY_PHY_AUX_CLK_SRC				111
-+#define GCC_UFS_PHY_RX_SYMBOL_0_CLK				112
-+#define GCC_UFS_PHY_RX_SYMBOL_0_CLK_SRC				113
-+#define GCC_UFS_PHY_RX_SYMBOL_1_CLK				114
-+#define GCC_UFS_PHY_RX_SYMBOL_1_CLK_SRC				115
-+#define GCC_UFS_PHY_TX_SYMBOL_0_CLK				116
-+#define GCC_UFS_PHY_TX_SYMBOL_0_CLK_SRC				117
-+#define GCC_UFS_PHY_UNIPRO_CORE_CLK				118
-+#define GCC_UFS_PHY_UNIPRO_CORE_CLK_SRC				119
-+#define GCC_USB30_PRIM_MASTER_CLK				120
-+#define GCC_USB30_PRIM_MASTER_CLK_SRC				121
-+#define GCC_USB30_PRIM_MOCK_UTMI_CLK				122
-+#define GCC_USB30_PRIM_MOCK_UTMI_CLK_SRC			123
-+#define GCC_USB30_PRIM_MOCK_UTMI_POSTDIV_CLK_SRC		124
-+#define GCC_USB30_PRIM_SLEEP_CLK				125
-+#define GCC_USB3_0_CLKREF_EN					126
-+#define GCC_USB3_PRIM_PHY_AUX_CLK				127
-+#define GCC_USB3_PRIM_PHY_AUX_CLK_SRC				128
-+#define GCC_USB3_PRIM_PHY_COM_AUX_CLK				129
-+#define GCC_USB3_PRIM_PHY_PIPE_CLK				130
-+#define GCC_USB3_PRIM_PHY_PIPE_CLK_SRC				131
-+#define GCC_UFS_PHY_AXI_HW_CTL_CLK				132
-+#define GCC_UFS_PHY_ICE_CORE_HW_CTL_CLK				133
-+#define GCC_UFS_PHY_PHY_AUX_HW_CTL_CLK				134
-+#define GCC_UFS_PHY_UNIPRO_CORE_HW_CTL_CLK			135
-+#define GCC_VIDEO_AHB_CLK					136
-+#define GCC_VIDEO_AXI0_CLK					137
-+#define GCC_VIDEO_THROTTLE_CORE_CLK				138
-+#define GCC_VIDEO_XO_CLK					139
-+
-+/* GCC resets */
-+#define GCC_CAMERA_BCR						0
-+#define GCC_DISPLAY_BCR						1
-+#define GCC_EMMC_BCR						2
-+#define GCC_GPU_BCR						3
-+#define GCC_PCIE_0_BCR						4
-+#define GCC_PCIE_0_LINK_DOWN_BCR				5
-+#define GCC_PCIE_0_NOCSR_COM_PHY_BCR				6
-+#define GCC_PCIE_0_PHY_BCR					7
-+#define GCC_PCIE_0_PHY_NOCSR_COM_PHY_BCR			8
-+#define GCC_PCIE_PHY_CFG_AHB_BCR				9
-+#define GCC_PCIE_PHY_COM_BCR					10
-+#define GCC_PDM_BCR						11
-+#define GCC_QUPV3_WRAPPER_0_BCR					12
-+#define GCC_QUPV3_WRAPPER_1_BCR					13
-+#define GCC_QUSB2PHY_PRIM_BCR					14
-+#define GCC_QUSB2PHY_SEC_BCR					15
-+#define GCC_SDCC2_BCR						16
-+#define GCC_UFS_PHY_BCR						17
-+#define GCC_USB30_PRIM_BCR					18
-+#define GCC_USB3_DP_PHY_PRIM_BCR				19
-+#define GCC_USB3_DP_PHY_SEC_BCR					20
-+#define GCC_USB3_PHY_PRIM_BCR					21
-+#define GCC_USB3_PHY_SEC_BCR					22
-+#define GCC_USB3PHY_PHY_PRIM_BCR				23
-+#define GCC_USB3PHY_PHY_SEC_BCR					24
-+#define GCC_VIDEO_AXI0_CLK_ARES					25
-+#define GCC_VIDEO_BCR						26
-+
-+/* GCC power domains */
-+#define GCC_PCIE_0_GDSC						0
-+#define GCC_UFS_PHY_GDSC					1
-+#define GCC_USB30_PRIM_GDSC					2
-+
-+#endif
+The concise form is:
 
--- 
-2.56.1
+  DEFINE_FREE(ideapad_release_dr_group, struct ideapad_private *,
+              if (_T) devres_release_group(&_T->platform_device->dev, _T))
+
+This matches existing usage in files such as include/linux/tsm.h and
+include/linux/i3c/master.h, but checkpatch --strict reports:
+
+  WARNING: Statements should start on a tabstop
+  ERROR: trailing statements should be on next line
+
+Splitting the if statement onto two lines reduces this to only:
+
+  CHECK: Alignment should match open parenthesis
+
+Using a small helper function makes checkpatch --strict completely clean,
+but adds a five-line helper for a single if statement.
+
+Which form would you prefer for v4? I would prefer to keep the code concise
+unless checkpatch cleanliness is required.
+
+Thanks
+>  static int ideapad_dytc_profile_init(struct ideapad_private *priv)
+>  {
+>  	struct device *dev =3D &priv->platform_device->dev;
+>  	struct ideapad_dytc_priv *dytc;
+> -	void *devres_group;
+>  	int err, dytc_version;
+>  	unsigned long output;
+> =20
+> @@ -1239,41 +1241,35 @@ static int ideapad_dytc_profile_init(struct ideap=
+ad_private *priv)
+>  		return -ENODEV;
+>  	}
+> =20
+> -	devres_group =3D devres_open_group(dev, NULL, GFP_KERNEL);
+> +	void *devres_group __free(ideapad_release_dr_group) =3D
+> +		devres_open_group(dev, priv, GFP_KERNEL);
+> +
+>  	if (!devres_group)
+>  		return -ENOMEM;
+> =20
+>  	dytc =3D devm_kzalloc_obj(dev, *dytc);
+> -	if (!dytc) {
+> -		err =3D -ENOMEM;
+> -		goto err_release;
+> -	}
+> +	if (!dytc)
+> +		return -ENOMEM;
+> =20
+>  	err =3D devm_mutex_init(dev, &dytc->mutex);
+>  	if (err)
+> -		goto err_release;
+> +		return err;
+> =20
+>  	dytc->priv =3D priv;
+> =20
+>  	/* Create platform_profile structure and register */
+>  	dytc->ppdev =3D devm_platform_profile_register(dev, "ideapad-laptop",
+>  						     dytc, &dytc_profile_ops);
+> -	if (IS_ERR(dytc->ppdev)) {
+> -		err =3D PTR_ERR(dytc->ppdev);
+> -		goto err_release;
+> -	}
+> +	if (IS_ERR(dytc->ppdev))
+> +		return PTR_ERR(dytc->ppdev);
+> =20
+> -	devres_remove_group(dev, devres_group);
+> +	devres_remove_group(dev, no_free_ptr(devres_group));
+>  	priv->dytc =3D dytc;
+> =20
+>  	/* Ensure initial values are correct */
+>  	dytc_profile_refresh(priv);
+> =20
+>  	return 0;
+> -
+> -err_release:
+> -	devres_release_group(dev, devres_group);
+> -	return err;
+>  }
+> =20
+>  /*
+
 
