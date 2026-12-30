@@ -1,49 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798612332;
-	b=3+g9l7XaLsXgQ7tEMloyRSnUAyMb+eSpUNa3n4S+ha27u1avMdJqHIMGmdIJ+Ogss+S4
-	 KwmijspDMasU8M5vaQkZ9t3bfJfCqOayqnS8xjOqTtxWltC6+MmpPs8O+lXFCv7ZC6gXH
-	 r8+p3lqlp3JQTVHKdirKK9jWR4IqFT9NUceFQO+BfWx1jmm0xOI2VJa2ugs1HMtTZXUhP
-	 A1urT4JLUxtHSrIhyPZZdayKAXJJc+oyoEsOnlimL/nXGGXfDxVsDnSMjGN0DU1G356bm
-	 R3A8Zt0cShWfRgbsLsojipdTfUV38rDo9LDlKNBxOydZJfov7WPgnc0wlzSCwVZtB7Q==
+	t=1798612383;
+	b=DP6RYR4MqNFO3XosfOSbZGLLJjnPgXt6YnuwrYBLYE3D/A6Bo9DmSXCfO3BJTyhaAf5D
+	 JWPQ9aCWumDLVhaY24D6LfM5MMSfmb33PWnXthcwRfItl/xJ3llJes7GAynRgovg1jWRI
+	 rHtR/MUIH43grrWu//+qt7kA40IxjLSydXKqL4rv5ZRDiPEmK/IKm/5tgnwvZSIZYqxW2
+	 Qed2CG4diBDnV8b50nwAxWZmIzT2TjNOVHZL926fJnYsxHrGNLcYgXgSJGnHaftgeWvOO
+	 R3vAvqEL54Hg7lRmD0g84Pxsmg9AIa8yTtYguBvCS1Tz0uGh9J6+6vHbeaVmgZeKtUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798612332;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:References:From:Content-Language:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=FSbSB4sFfcHqT/r8qHBLzVztUcTtcvwhqAJZwMHJo+o=;
-	b=Fp+MXrVokFSwldL0vZhunDc9e7lmWLpGl64AXqPG/fGAGgWXKGQYq0N+6od68vSqr4Lo
-	 RgaPKut74Bi65p5YXeKK4K7QOpePurnjR3wNSOs6gdU6dV8qtCfFqYvIcY2c2vO547NmL
-	 ZI/2O+BaVzUDNffWk0p1ZXsnAEigHuK2XXBK+mVnWnCFW9vpnEwIoFAdJgyabvlbH0+iR
-	 J563ODrqqSGnxNvvFNkZjwZex0DOMOf6TDkObJ95UTMvCuiIs67/8mNF4c6GU6/C7Sy1O
-	 aA42WDDCKylI/heTUn2OTkQcXUtETmCJRXqEB+gmFGdKPdgo1/Bi2KHJDW3+bIqiEsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798612383;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=dBLNGraIUjqgWKFdc6AEzpBMbaj92a0zVsqqGNjqW0g=;
+	b=vYlZep0Yd/DTxePhaxXQs1Fvi3hVaw5p+PFbMhlbTelYAp61BntLgB+FqmH5uKBwUdm9
+	 hOccFqVTCl00lMvAIIWQjGwtCCZ4fdACYDXJPTprk7jKIkgcxu0GLK0c1Z/pfIl2giyr5
+	 hHkITzmaninHnaCxmWUCKcpN73CZ2oWAWqgaSWfQuYYFsRaGKy2ZSjZXzNxV106sVpA0I
+	 EbjyRSz06XtsOmTMBizTCHx9H1fUENhiI0jtGkpOnBmkKhs/aF9kKOTSGtGqTL8O6ark0
+	 x+zdqJMAAPT7aKz2LCkjEAf79azAfd/mEJRODYHN2X41wl5v9pUo9WNXg4vil/Jf9jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=OpJtlqjt;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CD9A2606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:32:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD9A2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pH95DVsI;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ScUErF5d;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5A8F606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:33:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5A8F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=OpJtlqjt
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C7727143D;
-	Tue, 29 Dec 2026 22:32:06 -0800 (PST)
-Received: from [10.164.19.63] (unknown [10.164.19.63])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C27453F632;
-	Tue, 29 Dec 2026 22:32:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798612329; bh=mJp08mtYnc0T97yo1lE564brAC9ZfbAy2ICPz4aZjKs=;
-	h=Date:Subject:To:References:From:In-Reply-To:From;
-	b=OpJtlqjtuzUV/hk2aFNhL5RKx4k1I44iE5otA7F+zSZnENn0tNXoT3qGo7Ns0X2Sv
-	 uT2nX2yQhsoCd/0MjR2VMtisgSV8YwaJ+j5PS4+8MOxNWzeiIu3aO35teknm6nl7qK
-	 2HCmQ7JLgT5oG3KjW+GPR8mfRJuMkd0x7wv8Ddyo=
-Message-ID: <1ad40d99-e616-4a7c-bfa7-7ba9d91092b7@arm.com>
-Date: Wed, 30 Dec 2026 12:02:04 +0530
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pH95DVsI;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ScUErF5d
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BTNb9AB1366514
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:33:01 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=dBLNGraIUjqgWKFdc6AEzpBMbaj92a0zVsq
+	qGNjqW0g=; b=pH95DVsIiDUNxfFPBQMRvHTCHcFLBMin4Qm6pWlDIPy4V2e6roZ
+	S+Pc8oOFL/A1naj7kh+Nd+80QCiSW9Z66N0xFD8A2U8KY2lInMQyOVTIFFncx/QI
+	j5wyrsXpX8r0fCNi4Rs9FklK74FTnobmStseNwXPXStNQov6KnvC0wvOeqYKJxut
+	WUTjCxAYgJiiSaIAHzq0Yk6ZlGAXtr69lVML48mP8f/mOSLJeS4Dm4h/acyK9tMK
+	48Kk9c4Uxp45nBc9B9QeB+WVbw6uUBbYa6s/NIP/i3P5lf9CKKCRWSfxwm4mefoM
+	svCuwBq0Qr29hHhFHsyNIXys+UMFtcmAnUQ==
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvf89jaws-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 06:33:01 +0000 (GMT)
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-ce131c6d29dso6913680a12.1
+        for <linux-kernel@vger.kernel.org>; Tue, 29 Dec 2026 22:33:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798612380; x=1799217180; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dBLNGraIUjqgWKFdc6AEzpBMbaj92a0zVsqqGNjqW0g=;
+        b=ScUErF5dqf15gTEMuVIGoT9YU6dIhMpvtXF2CHTT+AXGk7l6BCJBN1A24YQ/iznxId
+         eQ6Fn3E5iHwjnlsoLUTschIMnDCJuFjRX5QpvCMJdVqbsf0c5r7oSIBNj7q5CuhCwbpE
+         /dwffjvr1hFyGlvi7a4iqvaJBSPY9w0iNNURL1WitnXAPNpbodXIQEW3bN3pnbmk6x4b
+         NMpOJ3Zna/tfqZNfo3bu2kZaQ1RVPuLZZinfS9TYDqypl7nbFfm5UTi1r1BgGf+c8XXd
+         UlMmjhH7/vImRYjR1WPtX3PIWj6g6hzOC97xvj41PZozVz1OTkcSacJztqnzdY0jmCvT
+         722w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798612380; x=1799217180;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dBLNGraIUjqgWKFdc6AEzpBMbaj92a0zVsqqGNjqW0g=;
+        b=0/MhJhxRotzSQ7adL8iE2AGJ/leC9/YxPEX8Z5JmtQbuUQSOAKFdmlKFTIwfEiDND0
+         EkVAEQU/xPvYlUHJpIxKGt8sFdStB1vFzV3lpqvPRYfnXIrszlNGThJr4uYLWgweo1wi
+         XMo9Bc2san7RTEHepT7yhNPowZgLmRbyavJEPIni0LMRqyWLpr+dXGW8ldKVeBPqc4/L
+         EvSBD5AzZgqLtGxzHs3pZxGjdmosyR1++nWOK6fcamgrrD6whZY/RYMDUsy9gSU2wB+m
+         Fpgid1PR5kMyF4Gkx8tDdBrMafGOByAmXYbxtDEkDGeJJh33A8ZP/ORzRIjJ06tAI1Kf
+         OV7w==
+X-Forwarded-Encrypted: i=1; AL+hErEoubGklQlBjcFKHgZWJcmEzSJCBgDYXgtYDfo9uUn44iqS6fVCThOW/ShiBMh5YVPnzcP+ekiHRixAtVQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0wAW/DB81uFeQ/aU7lanNRJHw/c1TIj/dRhNPtMy+z7+wSfn1
+	PAcoT51GRe891sNH4zM/Dnu+Rr5H09PC3NE8eaJVQiY0MVdX5q44vc+7G+ASiYE7gqt0B0x7c/h
+	v/tHFT666g5yy/Kv7l3pH/RUipv75/VStOI2DY55m0RAaugvnJa6lEbmlGFIUWQIqsSs=
+X-Gm-Gg: AZFdTZdlboeGXcX7witpKCToAzH/BTGAFiz7ebMPBxCTtkrK2FZY1nh7TFMOnYNh+UF
+	mTRy3WBQIl7FFEES/2ifDfXCFcAH0QkPWvjDB3j0jvROEjVCvspDQfR9RtouT1Td/sey6VSMGZL
+	wZe8um4mxcwrnsR71U2rUaCIbWyZJO9sYBvy86RmdDc1AX9ildYTEEFikugqm7AHueoRfn79hUC
+	7CIbnJiMkPD5O0rQ55Evs69S7v3mVcxUryBFgOYD/e79Px0UBDWVF/6MhPNUBMfNTHxXNfL2AhA
+	ZB9wi8qVskCD2uedLhJUPQ4ycqMsRa8G23KdRBDnCExPSjYKLjCKz3b1O8/CcPKmMYAm9RD5lK8
+	+t3arpiUjBLVAs/DENSGNV0y81tMn1cTP+94igq0JzRvIYTslhtvRiFu40grRR/8SQ8z6Zu9gVR
+	g+6S9mJwZkb6UMxH57eEI=
+X-Received: by 2002:a05:6a20:10d1:b0:423:8c6f:1ddf with SMTP id adf61e73a8af0-430df1d1389mr26886107637.21.1798612380476;
+        Tue, 29 Dec 2026 22:33:00 -0800 (PST)
+X-Received: by 2002:a05:6a20:10d1:b0:423:8c6f:1ddf with SMTP id adf61e73a8af0-430df1d1389mr26886085637.21.1798612379981;
+        Tue, 29 Dec 2026 22:32:59 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y.qualcomm.com ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d34fc6csm23037014a12.23.2026.12.29.22.32.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 22:32:59 -0800 (PST)
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Bjorn Andersson <andersson@kernel.org>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Dmitry Baryshkov <lumag@kernel.org>, devicetree@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Subject: [PATCH RFC v3 0/2] arm64: dts: qcom: nord: Add DTs for "AD" SKUs
+Date: Wed, 30 Dec 2026 14:32:44 +0800
+Message-ID: <20261230063246.2151156-1-shengchao.guo@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,206 +122,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/page_alloc: inline free_tail_page_prepare()
-To: zzallirog@gmail.com, Vlastimil Babka <vbabka@kernel.org>,
- Johannes Weiner <hannes@cmpxchg.org>, Suren Baghdasaryan
- <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
- Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org
-References: <20261229-tail-page-v1-1-bf2edd86f0dc@gmail.com>
-From: Dev Jain <dev.jain@arm.com>
-Content-Language: en-US
-In-Reply-To: <20261229-tail-page-v1-1-bf2edd86f0dc@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyNSBTYWx0ZWRfX9Dn7qvikL5SY
+ vkpuDOH+nVnxX68/Q4PqHHsBTB1+LKF6D8zpSqRMNw6BmvBOl0yNLv+ZBxFIscG1RuhGWODj5I9
+ Qt8Ri9UPB1g4ImNdsPblVapCbYaNXhL6xu7sq94tUTeCZrbsOl3STd+mYUpakNqJSF3ipV24Ccq
+ YtA52ybm0+ZWYseFe+BEtVDGkbDArWX+3uaQz2vh3Me9u6xch2epdifh0n6sWs3eH85JIZBSno+
+ LAc+2YxEnfdL5uh8qwJJXzVUZ6zdTfepYdwf1IIPjtOwxnR3dumy6PKSpvti73agEtGDiChLtcq
+ Fnjy3fDQTwgTL4QY1ejz0BFdeO9WDA4d/1bZL7jKWGy7Pg4uX29Zn3aQyyqkrwcDY9oZfOmIMgs
+ Q63MhfG+2nvvYmgfB7sdd/sF6VKNL6TNLv8KaDT4/6CVTFwInQVUJ3GTFG7GugmlXfFCQfQkDlf
+ VoqZpSv0ne1Kc+K357Q==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyNSBTYWx0ZWRfX+jAqSsbbsLLt
+ FzZQw6ILLk/4ekQvqe0FyM8l0eulDnFjJsdWg9Mf99P0/mrzrmDzv/we5OwA6anuNUahE0FnUVT
+ oLPYrUl4c97qfckM8uD8IWnGin+3Yzc=
+X-Proofpoint-GUID: Zc03VxFFhcXV3BjwyetNMG4OrOhET59C
+X-Proofpoint-ORIG-GUID: Zc03VxFFhcXV3BjwyetNMG4OrOhET59C
+X-Authority-Analysis: v=2.4 cv=LPzz05W9 c=1 sm=1 tr=0 ts=6b34a59d cx=c_pps
+ a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=-acTPLJ-4tNwGxJ_MIcA:9 a=_Vgx9l1VpLgwpw_dHYaR:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-29_06,2026-12-29_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1015 phishscore=0 bulkscore=0 adultscore=0
+ malwarescore=0 lowpriorityscore=0 spamscore=0 impostorscore=0
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612300025
 
+Nord "AD" SKUs, such as QAM8797P-AD and IQ10800MD-AD, have NSP2/3 fused
+off. Booting them with the full-feature DTB results in crashes when the
+kernel tries to bring up the fused-off CDSP2/3 remoteprocs and the
+NSP2/3 CoreSight nodes. Both RRD and Ride boards are shipped with AD
+parts.
 
+This series adds AD variants of the nord-rrd, nord-ride and
+nord-ride-embedded DTs. A shared nord-sku-ad.dtsi disables the nodes
+describing the fused-off hardware, and each nord-sku-ad-<board>.dts
+includes the board DTS plus that dtsi.
 
-On 29/12/26 8:42 pm, Ivan Bush via B4 Relay wrote:
-> From: Ivan Bush <zzallirog@gmail.com>
-> 
-> Freeing a compound page calls free_tail_page_prepare() for every tail
-> page, which is 511 times for a 2 MB folio. The function has one call
-> site, in __free_pages_prepare(), but that one is inlined into four
-> callers, and gcc 16.2 keeps free_tail_page_prepare() out of line. For
-> all tail pages but the first three it only runs a few instructions,
-> with page checks enabled (init_on_alloc=1 does that) and without them.
-> 
-> With Safe RET, the SRSO mitigation of AMD Zen 1 to Zen 4, every return
-> is mispredicted by design, so the loop spends most of its time on
-> these returns.
-> 
-> Mark the function __always_inline, like __free_pages_prepare() which
-> contains the loop.
-> 
-> MADV_DONTNEED on faulted anonymous memory in a guest on Zen 4 with Safe
-> RET, CPU cycles per folio, median of 12 boots per kernel. The change is
-> the median over pairs of boots, with its 95% confidence interval:
-> 
->                            before    after    change
->   2 MB,  init_on_alloc=1    21440    11654    -45%  [-48, -44]
->   2 MB,  init_on_alloc=0    15968    10441    -36%  [-44, -34]
->   64 KB, init_on_alloc=1     1804     1492    -18%  [-19, -16]
->   64 KB, init_on_alloc=0     1607     1433    -11%  [-17,  -7]
-> 
-> There are 511 fewer branch misses per 2 MB folio. A whole cycle of
-> fault, clear and free gets about 4% cheaper with init_on_alloc=1 and
-> stays within the noise without it. With spec_rstack_overflow=off the
-> difference between the builds is within the noise.
-> 
-> The kernel text grows by 1.6 KB.
-> 
-> Signed-off-by: Ivan Bush <zzallirog@gmail.com>
-> ---
+The AD DTs come with their own board compatibles and models, so loaders
+that pick a DTB by compatible can tell them apart from the full-feature
+ones. One example is systemd-stub with .dtbauto sections, which takes
+the first embedded DTB that matches. Patch 1 documents the new
+compatibles, and patch 2 adds the DTs.
 
-I could get approx 16% improvement on an arm64 machine with this patch,
-with init_on_alloc on. I did not see a regression with 4K folios. The
-kernel text increased approx by same amount you mention. So:
+Dependencies:
+- [PATCH v3] arm64: dts: qcom: nord: Add EL2 overlay for remoteproc SMMU mappings
+  https://lore.kernel.org/all/20261210-nord_soccp_el2_dt_change-v3-1-bb20e0b5dc62@oss.qualcomm.com/
+- [PATCH v8 0/2] arm64: dts: qcom: nord: add CoreSight debug nodes
+  https://lore.kernel.org/all/20261218082531.536405-1-shengchao.guo@oss.qualcomm.com
 
-Tested-by: Dev Jain <dev.jain@arm.com>
+Changes in v3:
+- Add dt-bindings patch documenting board compatibles for the AD variants
+- Override the root compatible and model in nord-sku-ad-<board>.dts
+- Link to v2: https://lore.kernel.org/all/20261221025509.555162-1-shengchao.guo@oss.qualcomm.com
 
+Changes in v2:
+- Rename "lite" to "sku-ad" (Krzysztof)
+- Disable the nodes for fused-off hardware instead of deleting them (Bjorn)
+- Add labels for CDSP2/3 SMP2P nodes to disable them by reference
+- Add AD DTs for nord-ride and nord-ride-embedded, as Ride boards are
+  shipped with AD parts too
+- Link to v1: https://lore.kernel.org/all/20261211074334.988348-1-shengchao.guo@oss.qualcomm.com
 
-Interestingly, with init_on_alloc on, I also get approx 6% improvement with
-the following change, without increasing kernel text (there is obvious
-improvement with !init_on_alloc, which I didn't check):
+Shawn Guo (2):
+  dt-bindings: arm: qcom: Add Nord "AD" SKU boards
+  arm64: dts: qcom: nord: Add DTs for "AD" SKUs
 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 2fef4092c913..8c8095807e9e 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -1096,10 +1096,6 @@ static int free_tail_page_prepare(struct page *head_page, struct page *page)
- 	 */
- 	BUILD_BUG_ON((unsigned long)LIST_POISON1 & 1);
+ .../devicetree/bindings/arm/qcom.yaml         |  3 ++
+ arch/arm64/boot/dts/qcom/Makefile             | 11 ++++
+ .../dts/qcom/nord-sku-ad-ride-embedded.dts    | 12 +++++
+ arch/arm64/boot/dts/qcom/nord-sku-ad-ride.dts | 12 +++++
+ arch/arm64/boot/dts/qcom/nord-sku-ad-rrd.dts  | 12 +++++
+ arch/arm64/boot/dts/qcom/nord-sku-ad.dtsi     | 52 +++++++++++++++++++
+ arch/arm64/boot/dts/qcom/nord.dtsi            |  4 +-
+ 7 files changed, 104 insertions(+), 2 deletions(-)
+ create mode 100644 arch/arm64/boot/dts/qcom/nord-sku-ad-ride-embedded.dts
+ create mode 100644 arch/arm64/boot/dts/qcom/nord-sku-ad-ride.dts
+ create mode 100644 arch/arm64/boot/dts/qcom/nord-sku-ad-rrd.dts
+ create mode 100644 arch/arm64/boot/dts/qcom/nord-sku-ad.dtsi
 
--	if (!is_check_pages_enabled()) {
--		ret = 0;
--		goto out;
--	}
- 	switch (page - head_page) {
- 	case 1:
- 		/* the first tail page: these may be in place of ->mapping */
-@@ -1377,8 +1373,15 @@ static __always_inline bool __free_pages_prepare(struct page *page,
- 		for (i = 1; i < (1 << order); i++) {
- 			struct page *tail_page = page + i;
-
--			if (compound)
--				bad += free_tail_page_prepare(page, tail_page);
-+			if (compound) {
-+				if (!is_check_pages_enabled()) {
-+					tail_page->mapping = NULL;
-+					clear_compound_head(tail_page);
-+				}
-+				else {
-+					bad += free_tail_page_prepare(page, tail_page);
-+				}
-+			}
- 			if (is_check_pages_enabled()) {
- 				if (free_page_is_bad(tail_page)) {
- 					bad++;
-
-
-
-
-> Found, written and measured with the help of an AI coding assistant
-> (Claude).
-> 
-> The cost of a return from a small function under Safe RET was shown by
-> Kiryl Shutsemau in "x86/mm: Remove the zapped-entry checks"
-> (https://github.com/linux-mm/linux-mm/pull/6030).
-> 
-> Moving only the is_check_pages_enabled() test into the loop gains nothing
-> with init_on_alloc=1, because the checks are enabled then and the call
-> stays.
-> 
-> The gain for 2 MB folios repeats in two more builds: -49% with all
-> functions aligned to 64 bytes, and -43% with a config based on
-> x86_64_defconfig. The 4 KB fault and zap paths, fork and exit, pipe and
-> loopback TCP show no slowdown. Filling new slabs with small objects is
-> 1.4% slower [0.7, 2.2] in one code layout and unchanged in the other;
-> aligning the functions of the unpatched kernel moves it by 1.3% as well.
-> 
-> As a cross-check, a test kernel can bring the out-of-line call back at
-> run time, so both forms run in the same boot and the same code layout.
-> There the calls cost 10850 cycles per 2 MB folio with Safe RET, and 1690
-> cycles (16% of the free, 0.4% and within the noise for the whole cycle)
-> with spec_rstack_overflow=off.
-> 
-> Setup: Ryzen 9 7940HS, QEMU/KVM guest with 2 pinned vCPUs, "Mitigation:
-> Safe RET", gcc 16.2.1, the config of a distribution kernel without
-> modules. Boots of the kernels were interleaved in random order.
-> 
-> Built without new warnings: x86 allmodconfig (objects under test),
-> allnoconfig, tinyconfig, i386, W=1; arm64 and riscv defconfig with clang
-> (mm/page_alloc.o). With DEBUG_VM, DEBUG_PAGEALLOC and PROVE_LOCKING a
-> tail page with a corrupted ->mapping is still reported. The mm selftests
-> split_huge_page_test, khugepaged, madv_populate and transhuge-stress
-> give the same results before and after.
-> 
-> This small program goes from 4277 to 2134 ns per folio here (median of
-> 10 boots):
-> 
->   /* gcc -O2 repro.c; prints ns per 2 MB folio freed, needs THP enabled=always or madvise */
->   #include <stdint.h>
->   #include <stdio.h>
->   #include <sys/mman.h>
->   #include <time.h>
-> 
->   #define SZ (2UL << 20)
->   #define N 128
-> 
->   static double now(void)
->   {
->         struct timespec t;
-> 
->         clock_gettime(CLOCK_MONOTONIC, &t);
->         return t.tv_sec * 1e9 + t.tv_nsec;
->   }
-> 
->   int main(void)
->   {
->         char *p = mmap(NULL, (N + 1) * SZ, PROT_READ | PROT_WRITE,
->                        MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
->         double t, best = 1e18;
-> 
->         p = (char *)(((uintptr_t)p + SZ - 1) & ~(SZ - 1));
->         madvise(p, N * SZ, MADV_HUGEPAGE);
->         for (int r = 0; r < 50; r++) {
->                 for (int i = 0; i < N; i++)
->                         p[i * SZ] = 1;
->                 t = now();
->                 madvise(p, N * SZ, MADV_DONTNEED);
->                 t = now() - t;
->                 if (t < best)
->                         best = t;
->         }
->         printf("%.0f ns\n", best / N);
->   }
-> ---
->  mm/page_alloc.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-> index eb64be8f8..dfea6aabb 100644
-> --- a/mm/page_alloc.c
-> +++ b/mm/page_alloc.c
-> @@ -1106,7 +1106,8 @@ static inline bool is_check_pages_enabled(void)
->  	return static_branch_unlikely(&check_pages_enabled);
->  }
->  
-> -static int free_tail_page_prepare(struct page *head_page, struct page *page)
-> +static __always_inline int free_tail_page_prepare(struct page *head_page,
-> +						  struct page *page)
->  {
->  	struct folio *folio = (struct folio *)head_page;
->  	int ret = 1;
-> 
-> ---
-> base-commit: 1d13ac1521613f14596217d28de93389b3cd2924
-> change-id: 20261229-tail-page-7d33338649fc
-> 
-> Best regards,
-> --  
-> Ivan Bush <zzallirog@gmail.com>
+-- 
+2.43.0
 
