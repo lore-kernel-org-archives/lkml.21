@@ -1,79 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798613389;
-	b=va6qmwBetMkd1TshHPGyurG6NxKPs0OHaJ47ugd79601vCa+W1UhJnp7Gyg52buduFMJ
-	 fY6hNIKUZwUbUnyri3KoMbUc8I42SJ06IME+0j4yPMcUtWbNPX+JTuVq1I2wFR3KZxTDy
-	 LWljIeONPd2ZZOB8u9SGrWwXSjq0KuXNC8x9v2cB/SjcT62ecfIJWpPYupw2Waahw9m8T
-	 qbB42J5272ygoq2N5LnLtzdZVh64uIDyJQwhInm/wo1I7A1w+0N/XgfHbWL+BykpPlLOX
-	 OfhMr12byt9daRBXLzhxa9bE05GaBCwYLzOmrVGlbmgTIa1kEjLKRqp+su6cLr4ISxQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613389;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uoqTeE71MdCagefv38by5nxxB20U3XAsQBgYi0FKJZk=;
-	b=1pMrRiE3izflZTQl6aiXonudKOE3zM4vQL5dKdaqYjcLMNd7ktMov6lvEmwldgydsYbd
-	 dg+77mViNO3+PTKojTGnd6atXdA5QsYFfdaWBRfiYFGq4Zp2RhR/rxYR1HlSagcdsROl1
-	 RRNtdvOfdiqWd0OZfndG4wPUEi9ES0oYnFPaNeOqjF+D2o2iWTRfAy/eZM2Gge4tQ0dUo
-	 czJxofODFSHmEj9jWOCOAXZ344mJapF3eO6Zfc/DwGni61iTz3PBblfo5E1prbdDOSV4Q
-	 3peTUyk5iE3PUciwCzjP8p8KgixmpsECAxrMCkoo4+/VmZlyNWXSfG0AZAJJm22iang==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hpw6lo+C;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE12F606A31F;
-	Wed, 30 Dec 2026 06:49:48 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hpw6lo+C
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798613388;
-	b=XQxvMKOoLQ6Hq06Du8gfRpA/oL7pqCtDDgOp7/6bNZnWLI3vI/kfTnYXmCXn1m03RBdh
-	 vjH6MuzpvSHjY+muupp1YYMxgM1oLu29torRZmMZyph9aPCbcA1U++/bYiffiDgdE+fYC
-	 lhDkj3Nu6djUwntsnAcnujz9IM9MvqNV27iiohCvj1WqLz+CGVePGslF9mlkQLIKT2bZg
-	 B3JmMp/zTg5Hw97zwXh1tzzgAGOieCqeADvQ/GgHBolKvED7N2nq51KeMEOLzwyIpCO9g
-	 t4897ukl62alatd95Ym4OClDuj6KfkDQNGF5pudskRKqvvcOYdvglPZ+ZYSurx2ZCzw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798613388;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=uoqTeE71MdCagefv38by5nxxB20U3XAsQBgYi0FKJZk=;
-	b=xnyHJz268UZ4uXGtskzIj5jeiw0KP18RbE6KHOsQ7mfQ7wTq5Sch/u2fvkOw2rzR+bBV
-	 xX1DyGqH5Wvgb5znleLnWhYpfrNuJosxSMOcF9aaqXaE3jyhEQ1Ocu/41zM5He4KiNwri
-	 fzC1QWPDEudE0TpisWw6TWV4pt/YOJM1RcRnJI1PM2yZmotHNWYOOCEjOJIrPUx/qinZF
-	 6hkovdluTpml5WO60RlWq9HQR/DAROVCuYyIkGidFmy47paETGPHOPL4xUmWK9DHX9Wqx
-	 FgSSBZlA3GRqMSfywGC5AHy9tKR/R8lxjC7rOg3rxf3vVMW28lWn0zXGIyxmZIDYpag==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798613434;
+	b=SyKi/MJu5OEKCyrFI3VoEGrYs514Sfd7kqAWZ1rxWVa9g6eETxJ7DRhcaUgRBz3KICqJ
+	 RgD+OrLnrMWwHWTZ1fAXdtOhuMm9MSB0HoixTBbjINRTxVjkqaRtVu0Ys6BmlCdoRcprQ
+	 VwHMhs8/5T062fui2ld0vV9u8596JVhHSeO2lq5WmfYMiADw1NaEhoxqfL9nGFAghVMeY
+	 ti57fD0BTbrNskLuwN0IOegTDuJTtA1KJTzhd6kcxx0uKbLUbVxj65K5eichANMXpPkF5
+	 3alX2Ul+Wy++CtFdxtOXNBpgf77ZY2hbfffk8xKTS850V4DDeEmjQjWqpvs6ZEDX17A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798613434;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=XtVtoS3/4rpkxa5Kz/E71MVgNfd2yXsVpf/3DtTPkPU=;
+	b=aSBrnXd8Qz+UrehBwJVRd+evLTfcoqTcEAd/17zgmNqj0GRvP/ILBkpjL2ORHZ1HoJ7S
+	 39MArgKOyXH5wiViAbLzMJBp1QfPxaY7QrqpZYITKucj+pOVf8WMNto7agO5ZL5Rqo586
+	 nji2gFaWNi7GUyPHfj+Cv/uBhVohAWqLdGWiVnJiok2WPcpasbIah2+Endo5Bz+M9vkW2
+	 /vHGdI9h/dHmkStKWPAHLi417xF97AjT+DXCR7QTopbPo6w/2QwPWbxBfXKmSzZET4atR
+	 sgGe16l1khDl+EMmYT0Rn58qfnZt7DgpLI0nZtDXz43hL3Qxd2j/LYd7Csqt3VcT4pg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OrxfECI4;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 145881F000D9;
-	Wed, 30 Dec 2026 06:49:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798613388;
-	bh=uoqTeE71MdCagefv38by5nxxB20U3XAsQBgYi0FKJZk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Hpw6lo+Cfp81AzvFA9mPYk6pmzfBj0uZYjB3e3K7MCauyj9TiMl8tUfW3MzozZTlX
-	 /8oVeOui38WThjLmT1WoDjxNK1SW/vk75m7rAMqconJ+ChsEQ8iBbarI5vy3+GVXrN
-	 loMtQSqRv2Lxs+VyxkkqTyiszYAQenE7uj+eY8K8IEY4bgydutL9EjmEFdsLjDwMEe
-	 Y5D/q+GChjizFJcp32vRYUgNbsxPzUGjT5QaINEOOjTWOg1NvjUjJI/2GEOpnF2Jha
-	 Y2bFd5tUfbX4vxQ5/jc0DLV5Yo+AEKRlT7iOIVLVmqzYMCUugLvneQprS9/tCWo6MR
-	 94t1V05CXil/Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9679D589F4;
-	Wed, 30 Dec 2026 06:49:47 +0000 (UTC)
-From: exioz via B4 Relay <devnull+l1ax.pm.me@kernel.org>
-Date: Wed, 30 Dec 2026 11:49:06 +0500
-Subject: [PATCH] usb: typec: ucsi: acpi: Add quirk for ASUS Zenbook S 16
- UM5606WA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C951C606A31F;
+	Wed, 30 Dec 2026 06:50:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C951C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OrxfECI4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Xt
+	VtoS3/4rpkxa5Kz/E71MVgNfd2yXsVpf/3DtTPkPU=; b=OrxfECI4dRc0uA43MW
+	Mx7hMv9QFeyaVUK2/flutE0t6rTdYZ6ALNILDzNqTvKsCtwZn7JMSzYFZDff0gA2
+	wBlSOnD8E+pACWzSEFpan9TSOBfQiECuOOcsFoye5Esv22SzqZlfKy5yHb7fCZg2
+	TJwSffyXjBYXFgf9q8GBwKiIg=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wBXNhKHqTRrPhJKSQ--.62691S2;
+	Wed, 30 Dec 2026 14:49:44 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Tal Gilboa <talgi@nvidia.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	virtualization@lists.linux.dev
+Subject: [PATCH net] net: dim: clear dev->irq_moder and free after unregister_netdev
+Date: Wed, 30 Dec 2026 14:49:42 +0800
+Message-ID: <20261230064942.2565771-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,156 +69,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-ucsi-um5606wa-quirk-v1-1-e7c076e38e94@pm.me>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3Myw5AMBBA0V+RWZukBq34FbHwGEzEq02RiH/XW
- J7FvQ84tsIOyugBy6c42daAJI6gm5p1ZJQ+GEiRTihV6Dsn6JdcK301eHixMypj2BClbZEVEMr
- d8iD3f63q9/0A4k98EmUAAAA=
-X-Change-ID: 20261230-ucsi-um5606wa-quirk-077e7223b848
-To: heikki.krogerus@linux.intel.com, gregkh@linuxfoundation.org
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, exioz <l1ax@pm.me>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798613387; l=4449;
- i=l1ax@pm.me; s=20261230; h=from:subject:message-id;
- bh=ABF/baZ0DtVmwY63wkZHY8AB9/kj1QorLzK8bfozx/U=;
- b=uCkMsoV0iSlBtF1rKmM+VGEAq0iCgLjBBu9WX5AHk/pF0mG2PtzQKLFbBp7eBTCHUWO+Cxu9i
- +XuceUp9JvYA33lXJq30OkLVcEcEWyHP/vyFZfs3cw1UpY0aYJPPZRB
-X-Developer-Key: i=l1ax@pm.me; a=ed25519;
- pk=say+rTluW9gIBC2haHMbzbgGbmkDcJvwFCrybBsQJT0=
-X-Endpoint-Received: by B4 Relay for l1ax@pm.me/20261230 with auth_id=2053
-X-Original-From: exioz <l1ax@pm.me>
-Reply-To: l1ax@pm.me
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wBXNhKHqTRrPhJKSQ--.62691S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCw4furyUKFWDZw1xJr17trb_yoW5CryUpF
+	W5Gan8tr1kJr90gFZ7GFykJFy2qrWkG3WxuryUW343WFZIyrZ0vryjvry2q34avrs5Ar4U
+	Kr48Aw4IqFyq9F7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jbAwsUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Ql0xGs0qYkhsAAA36
 
-From: exioz <l1ax@pm.me>
+net_dim_free_irq_moder() frees dev->irq_moder without clearing it.
+net_dim_init_irq_moder() also leaves the pointer dangling on -ENOMEM.
 
-The UCSI 1.1 PPM on the ASUS Zenbook S 16 UM5606WA (BIOS UM5606WA.321)
-has three firmware bugs that hide all USB PD power information:
+virtnet_remove() calls virtnet_free_irq_moder() before
+unregister_netdev(). After RTNL drops and before virtnet_close() runs,
+an RX DIM worker or ethtool coalesce request can read the freed
+dev->irq_moder or a NULL rx_profile, causing a use-after-free.
 
-- GET_CAPABILITY reports no optional features, so the driver never
-  issues GET_PDOS, although the PPM supports it. No PDOs are registered
-  and the port power supply reports 0 V / 0 A.
-- GET_CAPABILITY reports bcdPDVersion 0x0030 instead of 0x0300, shown
-  as PD revision 0.3 in sysfs.
-- GET_PDOS always sets the CCI data length to 16. For port Source/Sink
-  and partner Sink Capabilities, MESSAGE_IN[0] holds the byte count of
-  the PDOs, which follow from byte 1. Partner Source Capabilities start
-  at byte 0, without the count.
+Clear dev->irq_moder on both paths and free moder via
+kfree_rcu_mightsleep() under RTNL. Move virtnet_free_irq_moder() after
+unregister_netdev() so ethtool access stops and RX DIM workers finish
+before the struct goes away.
 
-For example, port Sink Capabilities read as 08 2c 91 01 3e 45 41 06
-(5 V / 3 A, 20 V / 3.25 A), while the Source Capabilities of a USB-C
-monitor that supplies 60 W read as 2c 91 11 3f 2c d1 02 00 2c b1 04 00
-2c 41 06 00 (5/9/15/20 V at 3 A).
+Found by LLM-assisted static analysis. Tested in QEMU on virtio-net-pci
+with ethtool coalesce updates racing unbind/bind (KASAN and
+PROVE_LOCKING, 0 warnings). Not tested on real hardware.
 
-Add a sync_control wrapper for this board that sets
-UCSI_CAP_PDO_DETAILS, fixes the PD revision, and returns GET_PDOS data
-without the count byte, with a matching CCI data length.
-
-Cc: stable@vger.kernel.org
-Signed-off-by: exioz <l1ax@pm.me>
+Fixes: f750dfe825b9 ("ethtool: provide customized dim profile management")
+Fixes: dcb67f6a9ead ("virtio-net: support dim profile fine-tuning")
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
-Tested on v6.18.68 (UM5606WA, BIOS 321) with the same change;
-mainline build-tested only.
----
- drivers/usb/typec/ucsi/ucsi_acpi.c | 70 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 70 insertions(+)
+ drivers/net/virtio_net.c |  4 ++--
+ lib/dim/net_dim.c        | 15 +++++++++------
+ 2 files changed, 11 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/usb/typec/ucsi/ucsi_acpi.c b/drivers/usb/typec/ucsi/ucsi_acpi.c
-index e685b65..547d2f3 100644
---- a/drivers/usb/typec/ucsi/ucsi_acpi.c
-+++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
-@@ -249,6 +249,69 @@ static const struct ucsi_operations ucsi_dell_ops = {
- 	.async_control = ucsi_acpi_async_control
- };
+diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
+index ed20e76fbc4c..f042f40f0932 100644
+--- a/drivers/net/virtio_net.c
++++ b/drivers/net/virtio_net.c
+@@ -7216,10 +7216,10 @@ static void virtnet_remove(struct virtio_device *vdev)
+ 	flush_work(&vi->config_work);
+ 	disable_rx_mode_work(vi);
  
-+/*
-+ * ASUS Zenbook S 16 UM5606WA (UCSI 1.1): GET_CAPABILITY reports no optional
-+ * features and PD revision 0x0030, but GET_PDOS works. CCI always reports 16
-+ * bytes of data. MESSAGE_IN starts with the byte count of the PDOs that follow,
-+ * except for partner Source Capabilities, which start at byte 0.
-+ */
-+static int ucsi_zenbook_s16_sync_control(struct ucsi *ucsi, u64 command,
-+					 u32 *cci, void *val, size_t len,
-+					 void *msg_out, size_t msg_out_size)
-+{
-+	struct ucsi_capability *cap = val;
-+	u8 buf[16];
-+	u8 *pdos = buf;
-+	size_t n;
-+	int ret;
+-	virtnet_free_irq_moder(vi);
+-
+ 	unregister_netdev(vi->dev);
+ 
++	virtnet_free_irq_moder(vi);
 +
-+	if (UCSI_COMMAND(command) != UCSI_GET_PDOS) {
-+		ret = ucsi_sync_control_common(ucsi, command, cci, val, len,
-+					       msg_out, msg_out_size);
-+		if (!ret && val && UCSI_COMMAND(command) == UCSI_GET_CAPABILITY &&
-+		    (*cci & UCSI_CCI_COMMAND_COMPLETE)) {
-+			cap->features |= UCSI_CAP_PDO_DETAILS;
-+			if (cap->pd_version == 0x0030)
-+				cap->pd_version = 0x0300;
-+		}
-+		return ret;
-+	}
-+
-+	ret = ucsi_sync_control_common(ucsi, command, cci, NULL, 0, NULL, 0);
-+	if (ret || !val || (*cci & UCSI_CCI_ERROR) ||
-+	    !(*cci & UCSI_CCI_COMMAND_COMPLETE))
-+		return ret;
-+
-+	ret = ucsi_acpi_read_message_in(ucsi, buf, sizeof(buf));
-+	if (ret)
-+		return ret;
-+
-+	if ((command & UCSI_GET_PDOS_PARTNER_PDO(1)) &&
-+	    (command & UCSI_GET_PDOS_SRC_PDOS)) {
-+		for (n = 0; n + 4 <= len && get_unaligned_le32(buf + n); n += 4)
-+			;
-+	} else {
-+		pdos = buf + 1;
-+		n = round_down(min3((size_t)buf[0], sizeof(buf) - 1, len), 4);
-+	}
-+
-+	memcpy(val, pdos, n);
-+	memset((u8 *)val + n, 0, len - n);
-+	*cci = (*cci & ~GENMASK(15, 8)) | ((u32)n << 8);
-+
-+	return 0;
-+}
-+
-+static const struct ucsi_operations ucsi_zenbook_s16_ops = {
-+	.read_version = ucsi_acpi_read_version,
-+	.read_cci = ucsi_acpi_read_cci,
-+	.poll_cci = ucsi_acpi_poll_cci,
-+	.read_message_in = ucsi_acpi_read_message_in,
-+	.write_message_out = ucsi_acpi_write_message_out,
-+	.sync_control = ucsi_zenbook_s16_sync_control,
-+	.async_control = ucsi_acpi_async_control
-+};
-+
- static const struct dmi_system_id ucsi_acpi_quirks[] = {
- 	{
- 		.matches = {
-@@ -264,6 +327,13 @@ static const struct dmi_system_id ucsi_acpi_quirks[] = {
- 		},
- 		.driver_data = (void *)&ucsi_acer_ops,
- 	},
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
-+			DMI_MATCH(DMI_BOARD_NAME, "UM5606WA"),
-+		},
-+		.driver_data = (void *)&ucsi_zenbook_s16_ops,
-+	},
- 	{
- 		.matches = {
- 			DMI_MATCH(DMI_SYS_VENDOR, "HP"),
+ 	net_failover_destroy(vi->failover);
+ 
+ 	remove_vq_common(vi);
+diff --git a/lib/dim/net_dim.c b/lib/dim/net_dim.c
+index d8d4f6553559..3ac4ab825901 100644
+--- a/lib/dim/net_dim.c
++++ b/lib/dim/net_dim.c
+@@ -140,6 +140,7 @@ int net_dim_init_irq_moder(struct net_device *dev, u8 profile_flags,
+ free_rxp:
+ 	kfree(rxp);
+ free_moder:
++	dev->irq_moder = NULL;
+ 	kfree(moder);
+ 	return -ENOMEM;
+ }
+@@ -148,20 +149,22 @@ EXPORT_SYMBOL(net_dim_init_irq_moder);
+ /* RTNL lock is held. */
+ void net_dim_free_irq_moder(struct net_device *dev)
+ {
++	struct dim_irq_moder *moder = dev->irq_moder;
+ 	struct dim_cq_moder *rxp, *txp;
+ 
+-	if (!dev->irq_moder)
++	if (!moder)
+ 		return;
+ 
+-	rxp = rtnl_dereference(dev->irq_moder->rx_profile);
+-	txp = rtnl_dereference(dev->irq_moder->tx_profile);
++	rxp = rtnl_dereference(moder->rx_profile);
++	txp = rtnl_dereference(moder->tx_profile);
+ 
+-	rcu_assign_pointer(dev->irq_moder->rx_profile, NULL);
+-	rcu_assign_pointer(dev->irq_moder->tx_profile, NULL);
++	rcu_assign_pointer(moder->rx_profile, NULL);
++	rcu_assign_pointer(moder->tx_profile, NULL);
++	WRITE_ONCE(dev->irq_moder, NULL);
+ 
+ 	kfree_rcu(rxp, rcu);
+ 	kfree_rcu(txp, rcu);
+-	kfree(dev->irq_moder);
++	kfree_rcu_mightsleep(moder);
+ }
+ EXPORT_SYMBOL(net_dim_free_irq_moder);
+ 
 
----
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
-change-id: 20261230-ucsi-um5606wa-quirk-077e7223b848
-
-Best regards,
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 -- 
-exioz <l1ax@pm.me>
-
+2.43.0
 
