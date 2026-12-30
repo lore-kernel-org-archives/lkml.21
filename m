@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620134;
-	b=Ru0onRo+8n0X8BtyfGLjCQG6uhrRP59ywd8LtnrH9PSOIuMJ4FyTQM+bXj+kO1kZUIeN
-	 L8oBgU9uSPB6sopfRKJJkcWBCFQ7XMtWuwI+wzMe5AXuaMvu02alArF3DOwVgpmGzGvHq
-	 05EWQIJl8DP1D9AEQw03BboU2bhCO3dR1Q+vxbWAxR5MeP4Z24IYv3qkaamUbax4WpmeV
-	 ZQw4TMMUFxOwYO5Djx/OkkGO0x5GdYRk6WbrKbTSdvzUCwX+7cXLabUona/VaegbLAWIU
-	 m9wN9j5AJvVO+ZCF275HFajGbxyTGRt3zTnHmb65C6p33Wz1vqlRbt3xROTki+eI6/A==
+	t=1798620140;
+	b=uaJZzXhGtnsWSOsyDI8ufITP7HDMFYmKq2Zr6zmvTuHDLrv9btOn40Hn3LLFY8PQGTii
+	 nl2ve5hteAXcnMkFIpQvHwMFjJ7RT3HFAaJRBKgwnd4vnE7t1mmFWG05XD8/IaNoSgWak
+	 ujU+8+aADwA3GyWbK79bYtu1HWwpk2zIy131woY0+TKXyNSbN++dTFgwEx2yoZ4/wnZrX
+	 Jbxs19sFCF8MLA6mB0V+7Tc33LqIWDB0BsugZBP51S3f3O9ZIsiGEExgXDMkUz30aXwyU
+	 igPBtu/bymIEzfkqMjxIe/ULgLYt4DsfsAysb/rPBrj+PlrpBwxaMOXpT2pAhRjf8Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620134;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798620140;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cHchiUVbqxvRSbxwDTNUuP6OHnzWYnE5KSGJlMXOs9I=;
-	b=HNFFm6r9OhnrlB8LRq7E1eAQKqyitpbMWxNw8uejcCWNQvLKrTbBqT+TppA1Jh7WknpD
-	 5DjRjLt1zQvW4XWfUdaYpa5avzl7hUUcI1YpleIKZ8YdAhtaVWgkfq7nKxurcJxehIxqQ
-	 xqvlMIYZ+FrVFxWGpef8A+xnZyYmzc5hcrAmOX49PkTTsAwQkW2Z2aepj8X9/wUFxubjA
-	 B2cJIhgeMk8JF3WgcL5D+8G29X9cNCuoWx+nCze3x3mb9vPafbGHQZWJAjNbTGliV3Nnr
-	 LVpXgwYta8uWSnebzS+ImEvuMDcXB5kWMvcDFxyqF3YmT3dnu/6AI0t29AlAjzLYj0Q==
+	bh=JYWVxwrpfZi4kdFQ7s7wjYhZOf/b4O0KK3hgrjGFbWM=;
+	b=PZnOaUg5dW1kdV/poJWqkJMEtRVd1tfjXkOr9fud0I8FDsUpvW5cqNhlbO0wMJRT6Tev
+	 IEMwI/pqdzEGwDEG0sbEDSYI/feGz/utJv1pTlf/uXH6IBlBdWlH0vO2myQixbsGy7wJ+
+	 1s5QjBmFjujWZ+uwMK8xqBttNOze/+hZBC4+62yju6VPl7YG5xpLV5FhiQ8p0Cm4T2jcJ
+	 pQKivZ1hDQIVJT99csx2u0zxiJSKDEDbVVFPaqs3quB6ZInznZ4BV5Srf6Lgln/b64hM4
+	 Q0ynQ9ZW/ZBKraxB9nASYnbztytT5vyxZbOraoDzYtvRykB8iTkHuFT37ealVaoSKXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=RUU27XL2;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=cD0Pib6j;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D60606A335
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:42:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82D60606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95BFA606A683
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:42:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95BFA606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=RUU27XL2
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38431138772so8299300eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 00:42:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=cD0Pib6j
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38abd922fc3so10977700eec.0
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 00:42:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1798620134; x=1799224934; darn=vger.kernel.org;
+        d=bytedance.com; s=google; t=1798620139; x=1799224939; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cHchiUVbqxvRSbxwDTNUuP6OHnzWYnE5KSGJlMXOs9I=;
-        b=RUU27XL29n0fDGSxGFLNFhI3U0aGNOYymHUZ/p2WSvxesg9iQoqBkdQYeDocNTP/Ih
-         qpMhX88Raid/X2Xent3MKO1PXeFrRlpROUkN2hS/TwNi64hcbFZ/L7xg6udW692JZcdQ
-         VRJDt3BpHaTWhjxYk5bvxM6/xxBYNQOtXbHnF29nBYOJd/hY4KkQS0Db5DOM21jEB4Ki
-         SGR8+H5ceu+F9e8xF5Z1fiCqbGYus7LFmk/hPdC8a6gLAlpvqepQC8pGA1SK+TyW1wGA
-         nupU1NZ1fda+gJXpDV1PIzbcrcSuO4pRr3LgqDtG98wPY8mGy1Tesk1fgTrs8D4hqlTZ
-         NtFg==
+        bh=JYWVxwrpfZi4kdFQ7s7wjYhZOf/b4O0KK3hgrjGFbWM=;
+        b=cD0Pib6jHeEu3MZLs0cH7MJZ4prR7DrmXLfLxcC8XL70Y2lzRLrg2dx6vRyhCwtsM3
+         y6AlN2Pe8z+LftiVhwsBLUe138SbkCL9SGZQ9ho+QWEYKngQMOCzgroXZ6lvyIlLunHv
+         1zt57JUfmmJGs+IQHaR06EMwq/rcMVMnxqa1Ri4IEyI7vElKjPJsbKJ/Vf4EZuZcjvbV
+         QzgHGYRwBZPR2anuUHCdfnWiZEeKwUdGRbYwTILzo2plt79cRyatjGOcyI5c/HghVSY0
+         eI2tZDf5ejbbCuhYMdfRRs+wiFFIe5ZBJCKxSFFlUNO7voQUpAR0AzYiH6kpBinBBVD5
+         c/GA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798620134; x=1799224934;
+        d=1e100.net; s=20260707; t=1798620139; x=1799224939;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cHchiUVbqxvRSbxwDTNUuP6OHnzWYnE5KSGJlMXOs9I=;
-        b=ZZOQuMTZBMnUbENXZJHnjbgcfUOFTMkCsSlwGPlRyjEfHIDFfaJHEwVJ315y3bHmUU
-         a8m5DW1e8UoZcWYQnnsLOzi99eIxbT/r3yhbo/R0DSStwowHUU71BZNMZB2oGWOUQGC+
-         i7Dst6Usa9Ni9pC/Iq6BhE5GxGYMLnVHszGhNMGj88HX2jQd0UWsAwKnoklHizVd4zro
-         fYm3++WGVj/sPLwMppjeqXqofgGtDRgiggJZEsgkBDL6nHHts0Mr1QPlg4ANdIIzWf5Q
-         pD/Ah/600kOSd06dPsrlElAQMhqW3zzhYVvcYsGfneReB9+sAJsfGc3bNDlEmMsYSWJD
-         VTRw==
-X-Forwarded-Encrypted: i=1; AL+hErHoixtnB6W2cxpkk6z+AaHb0I3Z1u57DUfnSlhGVA6vztYzKtEMoR/mtwQHtOEPWZE2AT4OrWQiuMiUtbI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF27GQsuV0FbPd3bC07hThNJlS3E4HoAm0elQw0uTCDBCRbIpxy
-	6Ma4oX94fogtWxiyUFp8G0OW3bzOcIqTNP9iOWGmw905brOH5bk51QEybuaZjFRpiiU=
-X-Gm-Gg: AZFdTZehKSkX8JgoTZ7YF1RvChxqWMNhSuZSM/Vs5096wPmo6DrykJFc4HGjhZt2ZPz
-	VRGFpCRx3D+lxjKxSkvi6IO+H1J6WfR8GXlmz6YqURsoCAoew+EzJOECKKOKBlFbLPZBhtY3uJ6
-	BmFVsc2J6RryXU03hZnRew23V/OSVXDY0G22WA3+jmoiMT7y50+JsamwUuy1y1epc1AirwcgO2w
-	lMhEoWz+UBO6MjVcuWP1wdf1PHeI33q2valUjpHgr8DGchu1cIMFk5pfBi5Z4tCBR4FT1sWgMGD
-	3EBiTzMKqPBTa/OvFtlRptHt8GIV6RZltGP18YY1/J8xM+rnb3dmry9XHHI60ZqoUYatXE8GRo3
-	pzOJVeBLrN5173CwyQ6jfzXhkBa6XIwu/kwlJ0zrcCr035pqHHjfh4L7us5UTchkDiVS+YEveVX
-	2KWoFC54Pd8fNgASExyw6r1doWpfkPVWt0Mi6tXv9Q9RI52QHAyyBSmmcJc/Z+eD9hiwr+JloFR
-	EB7JXVfz2En6HBetXmkE5pLCzctAmsxIE3LKp3wDnBLVRCjsXivqDFr005lecTP7pW2WvPrvRwG
-	SDIWrJeEUDvMQdic0tD+el+ip2BnrAECcY/egUOl1psdmFuVOfTXlBsS8A582Q5UpuayQx1eibM
-	F1TNLwWbGLeoz6TV88ZGgj9bkPk34
-X-Received: by 2002:a05:701a:cc5d:20b0:191:a5b2:ef4a with SMTP id a92af1059eb24-1c9b7bc8203mr23710916c88.28.1798620133654;
-        Wed, 30 Dec 2026 00:42:13 -0800 (PST)
+        bh=JYWVxwrpfZi4kdFQ7s7wjYhZOf/b4O0KK3hgrjGFbWM=;
+        b=2Eiv9eJHbqvXXDrSkDXNFgxfeEbI3B1RoA356zaj2eQPlT5oOyOmruzUch1aSc7Pe5
+         fLxPceNT4UiP6Ue8HE8R8QTl8Dzio22Hd2ti3IHwVi6wpbwy5rzCEaAsBFKvaxz6yDDu
+         gaYFC+MxHPPoePJ2zVp2Em4LUVXaqYsN1HB+qs9WCt3S800+SYQxeEnfQPsVLTmGLapV
+         +cyo8whqHoq6KZFc3DnzAw5RywALbpHhx/8VhmRPXhu70K1SqXssbaantBe2bVsba4Tn
+         8O2bfsMZDIHKAn8HVJUEGKNcQW7/luXOUS6xUc5KzNhDH8cPb7rcinvriSeNQwxz51hV
+         Tv1A==
+X-Forwarded-Encrypted: i=1; AL+hErEnvkgagStaa2D5EWv9PbunlZHbRxiFc19sE+i5GRL0xHZ10my7MXPWuk76R1BJKuAzEILewDmrlhDXbis=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFVGkB+6gU+twxcFCHbu3kz79lkyzxG8D9gG9wdLmQ89obPJs4X
+	G2jEOEAZT2JqbEmVomxI6n1I3MU9CIRcngwHXK1rMkqvaWCZ6FyA97zr+2S5+UqWiH+ctAN6z/v
+	zErHu
+X-Gm-Gg: AZFdTZcJ69oGBEQG4HbO+zipxede2JkFrEZ9b3gnmcOYQ8073uaXAr8Wu7K+TIJeXuL
+	XBgWucek2DMdsbLjw3jvfbLSRquphdc7Xhi5AcWf2X/tdyk4yQB7WJpMbpP5ShY0TcCTraziuZR
+	ZVxK9Ba53LVo4y7QTds6Xa+o0jL75qOoR+YgeUmKidBU3hAbjaKSbKGohZs9Uj04kxaNq1HsEbk
+	Ap2BN4NBdTFS9lbSRAzDbkuzDmhST0mXPt+2sYrD0T8OiKPSXBnY+N+2ZbnIEaCNuqFJtwE+94P
+	tP8kUO+TM2QcuntsPAZom21EATclgZmS9mS5Or0sxSwZZ5+Ftg4pGbVVWp50HHfwg9Hp+Ym2Ioh
+	uzDMZcK2Qus9qbD0kVtB8yCDvseIWAXmNkrDOsVv2p3tejvgCo5vuDpIyhel4bBekO+YiUrF3V/
+	Bxe7aRPgglbkBTxX6ndwSi4Om/O8hg7xPZEBm4USpGihRg+Mdz8H7Eruyl0oKq0IDATCMGIq2gR
+	wdHreCayCV5cSVD8/Qy5rzpTvU+7D1HWNE5eeEGBtdFAiH7PHTRZ3sZg2DyVU68VBbaNN80HPWs
+	mxNvl7noKvJ7DNSbLpDk6wgN4Y/Q6jwA90zVOIMJPrpLrOcyN6fBcWmwnMr/rHCiHIuYgN5TeLo
+	eoMCWJ+irvp06nYg9nwUODAT+UZBR
+X-Received: by 2002:a05:7300:dc11:b0:38a:3cd6:10f7 with SMTP id 5a478bee46e88-38b181e6befmr33209897eec.4.1798620138548;
+        Wed, 30 Dec 2026 00:42:18 -0800 (PST)
 Received: from FJ7FR2JRQ3.bytedance.net ([186.240.245.239])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm97647824c88.1.2026.12.30.00.42.09
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c158ade5bfsm97647824c88.1.2026.12.30.00.42.14
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 30 Dec 2026 00:42:13 -0800 (PST)
+        Wed, 30 Dec 2026 00:42:18 -0800 (PST)
 From: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
 To: Atish Patra <atish.patra@linux.dev>,
 	Anup Patel <anup@brainfault.org>
@@ -90,9 +91,9 @@ Cc: cuiyunhui@bytedance.com,
 	linux-riscv@lists.infradead.org,
 	linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/6] drivers/perf: riscv: Restore event state on SBI START failure
-Date: Wed, 30 Dec 2026 16:41:56 +0800
-Message-ID: <20261230084153.81032-10-zhangzhanpeng.jasper@bytedance.com>
+Subject: [PATCH 3/6] drivers/perf: riscv: Keep throttled events stopped after overflow
+Date: Wed, 30 Dec 2026 16:41:57 +0800
+Message-ID: <20261230084153.81032-11-zhangzhanpeng.jasper@bytedance.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261230084153.81032-8-zhangzhanpeng.jasper@bytedance.com>
 References: <20261230084153.81032-8-zhangzhanpeng.jasper@bytedance.com>
@@ -107,46 +108,239 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-riscv_pmu_start() clears hw.state and sets prev_count for the next
-period before asking SBI to start the counter. If START fails, the
-counter still holds its old value. A subsequent read can charge the
-difference to the new period.
+A throttled event keeps its counter. The overflow handler restarts
+all allocated counters, so an event with a short sample period can
+keep generating interrupts while perf is throttling it.
 
-Restore PERF_HES_STOPPED and PERF_HES_UPTODATE on failure so that
-subsequent reads use the saved count. Enable user access only when
-the counter is running. Treat SBI_ERR_ALREADY_STARTED as success.
+Honor the stop request from perf_event_overflow() even if the
+callback restarted the counter. A later callback can throttle the
+whole group, including members already processed. Recheck
+PERF_HES_STOPPED after all callbacks and use the resulting mask for
+both batch restarts and individual reloads.
 
-Fixes: e9991434596f ("RISC-V: Add perf platform driver based on SBI PMU extension")
+Keep PERF_HES_UPTODATE set until the counter is reloaded. If two
+members overflow together, the second callback can read or stop the
+first member while its prev_count already refers to the next period.
+The flag prevents the driver from counting the old period twice.
+
+Limit SBI STOP requests to running counters as well. Including a
+stopped counter can cause KVM to return SBI_ERR_ALREADY_STOPPED,
+which makes the driver discard the snapshot for the whole batch.
+
+Fixes: 4905ec2fb7e6 ("RISC-V: Add sscofpmf extension support")
+Link: https://lore.kernel.org/r/20260415032017.10712-1-zhangzhanpeng.jasper@bytedance.com
+Link: https://lore.kernel.org/r/6f07e5eb-306a-4d29-840c-c29771cff9bd@kernel.org
 Signed-off-by: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
 ---
- drivers/perf/riscv_pmu_sbi.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/perf/riscv_pmu_sbi.c | 113 +++++++++++++++++++++--------------
+ 1 file changed, 69 insertions(+), 44 deletions(-)
 
 diff --git a/drivers/perf/riscv_pmu_sbi.c b/drivers/perf/riscv_pmu_sbi.c
-index 2a86bb4dba34..e106c24524d8 100644
+index e106c24524d8..d41b268b47f5 100644
 --- a/drivers/perf/riscv_pmu_sbi.c
 +++ b/drivers/perf/riscv_pmu_sbi.c
-@@ -1170,9 +1170,12 @@ static void rvpmu_sbi_ctr_start(struct perf_event *event, u64 ival)
- 	ret = sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_COUNTER_START, hwc->idx,
- 			1, flag, ival);
- #endif
--	if (ret.error && (ret.error != SBI_ERR_ALREADY_STARTED))
-+	if (ret.error && ret.error != SBI_ERR_ALREADY_STARTED) {
-+		/* The counter still holds the old period's value. */
-+		hwc->state |= PERF_HES_STOPPED | PERF_HES_UPTODATE;
- 		pr_err("Starting counter idx %d failed with error %d\n",
- 			hwc->idx, sbi_err_map_linux_errno(ret.error));
+@@ -1275,10 +1275,27 @@ static inline void rvpmu_sbi_stop_all(struct riscv_pmu *pmu)
+ 	}
+ }
+ 
++/* Build a mask of running counters from used_hw_ctrs. */
++static u64 rvpmu_get_running_ctr_mask(struct cpu_hw_events *cpu_hw_evt)
++{
++	struct perf_event *event;
++	u64 ctr_mask = 0;
++	int idx;
++
++	for_each_set_bit(idx, cpu_hw_evt->used_hw_ctrs, RISCV_MAX_COUNTERS) {
++		event = cpu_hw_evt->events[idx];
++		if (event && !(event->hw.state & PERF_HES_STOPPED))
++			ctr_mask |= BIT_ULL(idx);
 +	}
++
++	return ctr_mask;
++}
++
+ static inline void rvpmu_sbi_stop_hw_ctrs(struct riscv_pmu *pmu)
+ {
+ 	struct cpu_hw_events *cpu_hw_evt = this_cpu_ptr(pmu->hw_events);
+ 	struct riscv_pmu_snapshot_data *sdata = cpu_hw_evt->snapshot_addr;
++	u64 ctrs_to_stop = rvpmu_get_running_ctr_mask(cpu_hw_evt);
+ 	unsigned long flag = 0;
+ 	int i, idx;
+ 	struct sbiret ret;
+@@ -1291,12 +1308,16 @@ static inline void rvpmu_sbi_stop_hw_ctrs(struct riscv_pmu *pmu)
+ 	memset(cpu_hw_evt->snapshot_cval_shcopy, 0, sizeof(u64) * RISCV_MAX_COUNTERS);
+ 
+ 	for (i = 0; i < BITS_TO_LONGS(RISCV_MAX_COUNTERS); i++) {
+-		/* No need to check the error here as we can't do anything about the error */
+-		ret = sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_COUNTER_STOP, i * BITS_PER_LONG,
+-				cpu_hw_evt->used_hw_ctrs[i], flag);
++		unsigned long ctr_stop_mask = ctrs_to_stop >> (i * BITS_PER_LONG);
++
++		if (!ctr_stop_mask)
++			continue;
++
++		ret = sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_COUNTER_STOP,
++				i * BITS_PER_LONG, ctr_stop_mask, flag);
+ 		if (!ret.error && sbi_pmu_snapshot_available()) {
+ 			/* Save the counter values to avoid clobbering */
+-			for_each_set_bit(idx, &cpu_hw_evt->used_hw_ctrs[i], BITS_PER_LONG)
++			for_each_set_bit(idx, &ctr_stop_mask, BITS_PER_LONG)
+ 				cpu_hw_evt->snapshot_cval_shcopy[i * BITS_PER_LONG + idx] =
+ 							sdata->ctr_values[idx];
+ 			/* Save the overflow mask to avoid clobbering */
+@@ -1381,7 +1402,7 @@ static void rvpmu_deleg_ctr_stop_mask(unsigned long mask)
  }
  
- static void rvpmu_sbi_ctr_stop(struct perf_event *event, unsigned long flag)
-@@ -1786,7 +1789,8 @@ static void rvpmu_ctr_start(struct perf_event *event, u64 ival)
- 		rvpmu_sbi_ctr_start(event, ival);
+ static inline void rvpmu_sbi_start_ovf_ctrs_snapshot(struct cpu_hw_events *cpu_hw_evt,
+-						     u64 ctr_ovf_mask)
++						     u64 ctr_ovf_mask, u64 ctrs_to_restart)
+ {
+ 	int i, idx = 0;
+ 	struct perf_event *event;
+@@ -1394,6 +1415,7 @@ static inline void rvpmu_sbi_start_ovf_ctrs_snapshot(struct cpu_hw_events *cpu_h
+ 		if (ctr_ovf_mask & BIT_ULL(idx)) {
+ 			event = cpu_hw_evt->events[idx];
+ 			hwc = &event->hw;
++			hwc->state &= ~PERF_HES_UPTODATE;
+ 			max_period = riscv_pmu_ctr_get_width_mask(event);
+ 			init_val = local64_read(&hwc->prev_count) & max_period;
+ 			cpu_hw_evt->snapshot_cval_shcopy[idx] = init_val;
+@@ -1405,56 +1427,60 @@ static inline void rvpmu_sbi_start_ovf_ctrs_snapshot(struct cpu_hw_events *cpu_h
+ 	}
  
- 	if ((hwc->flags & PERF_EVENT_FLAG_USER_ACCESS) &&
--	    (hwc->flags & PERF_EVENT_FLAG_USER_READ_CNT))
-+	    (hwc->flags & PERF_EVENT_FLAG_USER_READ_CNT) &&
-+	    !(hwc->state & PERF_HES_STOPPED))
- 		rvpmu_set_scounteren((void *)event);
+ 	for (i = 0; i < BITS_TO_LONGS(RISCV_MAX_COUNTERS); i++) {
+-		/* Restore the counter values to relative indices for used hw counters */
+-		for_each_set_bit(idx, &cpu_hw_evt->used_hw_ctrs[i], BITS_PER_LONG)
++		unsigned long ctr_start_mask = ctrs_to_restart >> (i * BITS_PER_LONG);
++
++		if (!ctr_start_mask)
++			continue;
++
++		/* Snapshot indices are relative to the SBI counter base. */
++		for_each_set_bit(idx, &ctr_start_mask, BITS_PER_LONG)
+ 			sdata->ctr_values[idx] =
+ 					cpu_hw_evt->snapshot_cval_shcopy[idx + i * BITS_PER_LONG];
+-		/* Start all the counters in a single shot */
++
+ 		sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_COUNTER_START,
+-			  i * BITS_PER_LONG,
+-			  cpu_hw_evt->used_hw_ctrs[i], flag);
++			  i * BITS_PER_LONG, ctr_start_mask, flag);
+ 	}
  }
  
+-/*
+- * This function starts all the used counters in two step approach.
+- * Any counter that did not overflow can be start in a single step
+- * while the overflowed counters need to be started with updated initialization
+- * value.
+- */
+ static void rvpmu_start_overflow_mask(struct riscv_pmu *pmu, u64 ctr_ovf_mask)
+ {
+ 	int idx = 0, i;
+ 	struct perf_event *event;
+-	unsigned long ctr_start_mask = 0;
+ 	u64 max_period, init_val = 0;
+ 	struct hw_perf_event *hwc;
+ 	struct cpu_hw_events *cpu_hw_evt = this_cpu_ptr(pmu->hw_events);
++	u64 ctrs_to_restart;
++
++	/* A later overflow can throttle a group member we already handled. */
++	ctrs_to_restart = rvpmu_get_running_ctr_mask(cpu_hw_evt);
++	ctr_ovf_mask &= ctrs_to_restart;
+ 
+ 	/* Delegated counters must not be re-armed from stale snapshot memory */
+ 	if (sbi_pmu_snapshot_available() && !riscv_pmu_cdeleg_available())
+-		return rvpmu_sbi_start_ovf_ctrs_snapshot(cpu_hw_evt, ctr_ovf_mask);
++		return rvpmu_sbi_start_ovf_ctrs_snapshot(cpu_hw_evt, ctr_ovf_mask, ctrs_to_restart);
+ 
+-	/* Start all the counters that did not overflow */
++	/* Counters that did not overflow can resume without a reload. */
++	ctrs_to_restart &= ~ctr_ovf_mask;
+ 	if (riscv_pmu_cdeleg_available()) {
+-		ctr_start_mask = cpu_hw_evt->used_hw_ctrs[0] & ~ctr_ovf_mask;
+-		rvpmu_deleg_ctr_start_mask(ctr_start_mask);
++		rvpmu_deleg_ctr_start_mask(ctrs_to_restart);
+ 	} else {
+ 		for (i = 0; i < BITS_TO_LONGS(RISCV_MAX_COUNTERS); i++) {
+-			ctr_start_mask = cpu_hw_evt->used_hw_ctrs[i] & ~ctr_ovf_mask;
++			unsigned long ctr_start_mask = ctrs_to_restart >> (i * BITS_PER_LONG);
++
+ 			if (!ctr_start_mask)
+ 				continue;
+-			/* Start all the counters that did not overflow in a single shot */
+-			sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_COUNTER_START, i * BITS_PER_LONG,
+-				  ctr_start_mask, 0, 0, 0, 0);
++
++			sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_COUNTER_START,
++				  i * BITS_PER_LONG, ctr_start_mask, 0, 0, 0, 0);
+ 		}
+ 	}
+ 
+-	/* Reinitialize and start all the counter that overflowed */
++	/* Each overflowed counter needs its own reload value. */
+ 	while (ctr_ovf_mask) {
+ 		if (ctr_ovf_mask & 0x01) {
+ 			event = cpu_hw_evt->events[idx];
+ 			hwc = &event->hw;
++			hwc->state &= ~PERF_HES_UPTODATE;
+ 			max_period = riscv_pmu_ctr_get_width_mask(event);
+ 			init_val = local64_read(&hwc->prev_count) & max_period;
+ 			if (riscv_pmu_cdeleg_available())
+@@ -1531,12 +1557,6 @@ static irqreturn_t rvpmu_ovf_handler(int irq, void *dev)
+ 	regs = get_irq_regs();
+ 
+ 	for_each_set_bit(lidx, cpu_hw_evt->used_hw_ctrs, RISCV_MAX_COUNTERS) {
+-		struct perf_event *event = cpu_hw_evt->events[lidx];
+-
+-		/* Skip if invalid event or user did not request a sampling */
+-		if (!event || !is_sampling_event(event))
+-			continue;
+-
+ 		info = &pmu_ctr_list[lidx];
+ 		/* Do a sanity check */
+ 		if (!info || info->type != SBI_PMU_CTR_TYPE_HW)
+@@ -1553,6 +1573,11 @@ static irqreturn_t rvpmu_ovf_handler(int irq, void *dev)
+ 		if (!(overflow & BIT_ULL(hidx)))
+ 			continue;
+ 
++		event = cpu_hw_evt->events[lidx];
++		if (!event || !is_sampling_event(event) ||
++		    (event->hw.state & PERF_HES_STOPPED))
++			continue;
++
+ 		/*
+ 		 * Keep a track of overflowed counters so that they can be started
+ 		 * with updated initial value.
+@@ -1564,19 +1589,19 @@ static irqreturn_t rvpmu_ovf_handler(int irq, void *dev)
+ 		riscv_pmu_event_update(event);
+ 		hw_evt->state |= PERF_HES_UPTODATE;
+ 		perf_sample_data_init(&data, 0, hw_evt->last_period);
+-		if (riscv_pmu_event_set_period(event)) {
+-			/*
+-			 * Unlike other ISAs, RISC-V don't have to disable interrupts
+-			 * to avoid throttling here. As per the specification, the
+-			 * interrupt remains disabled until the OF bit is set.
+-			 * Interrupts are enabled again only during the start.
+-			 * TODO: We will need to stop the guest counters once
+-			 * virtualization support is added.
+-			 */
+-			perf_event_overflow(event, &data, regs);
++		if (riscv_pmu_event_set_period(event) &&
++		    perf_event_overflow(event, &data, regs)) {
++			/* A callback may have restarted a throttled event. */
++			riscv_pmu_stop(event, PERF_EF_UPDATE);
++			continue;
+ 		}
+-		/* Reset the state as we are going to start the counter after the loop */
+-		hw_evt->state = 0;
++
++		/*
++		 * A sibling's overflow can trigger a group read or stop.
++		 * Keep UPTODATE set until we reload the counter from prev_count
++		 * so the old period is not counted twice.
++		 */
++		hw_evt->state &= ~PERF_HES_STOPPED;
+ 	}
+ 
+ 	rvpmu_start_overflow_mask(pmu, overflowed_ctrs);
