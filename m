@@ -1,67 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.207.68.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.177.127.194
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798618181;
-	b=ESU557Anrf2EebiRiGGKZQmxLlh6eR6jlVYuI7TSCCKzwyKyCN/ILQ5E1MGa9l++rRkj
-	 RsLLya3ttVHjbF/1QjVAhsy5Q+RFCayq34EzPxt3Dj6Bs4T2kJldf6WIlr4GjtgNsCGWK
-	 MWEtqJmrx9rVw1bUmZrbq4woKCl0GSP4qrZ2roM9zsvbhzov37Gm2eTVX4oQdjOhNfFot
-	 tAahxUmWYm5wWm16l2BD/rQlEpvAwOLakfST/2yo4acIHXU1Vsl5C8UWjiC5c7fQpQL93
-	 19aSwcryb0jgsyC2cl49kIjWULf55Y4Rc6Xmnp1kTUADbFrM4ctfJSSUEiUV423mRpw==
+	t=1798618205;
+	b=Fb0Dpt942vpMvJl+mh51NL818Ch58OXt2/atRh9CTUfeXoKd1JBua9TgKzoLvaZj8Prc
+	 6NA7N+b0/v6k/LFvZ4D/DGDoG4lvDxLsh2oiQiDCgz6KHdfcSE3BEBCNi+g4g9xVkcBjt
+	 4uWmjBwhgWiWZ0U5gpZsHeCFTVqf3HscX/R328UHl6rC7ouV/4atZZCckzV7d68FOAkTo
+	 ay3MzL5tdcZxLzlxkdRCSd1tRfl+jPrFNbJoU8JYZK5N5tXlH2/98xH1XboVIrChXdJ7L
+	 qDWyqyQ78k5/TQaY8CPo8w9XNxFInl0ozkiJnA3ds8OUICLDVu5xAVuzHsjC06zToRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798618181;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798618205;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:In-Reply-To:References:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:X-Envelope-From;
-	bh=KY3pVBZH+RhnKbLSipX99WyXGWVEcghaleDRPavEyNg=;
-	b=XO9GF27sjT4/pf2bMlouy1+6C3TClluLCI9hRdWieKhOgH8GtruLNBeat7DgdNmNDUzc
-	 IaykLXRw1yfPLiL8kf47SmMHcSxDLoYOCdqr2h5XwcZJMQseVvzP4GDnEjurrP8vPOJeL
-	 6nDq6WnIbhcCjlAJ8GoVR724ONSPszK+henAxpaAUzzrA1sUnE1jFB9rIe+V/dlmaMuY3
-	 LjvaT5+K8VswFoaACplrruYYdU9gPb9Hgwwh+ZdbiQycneNmAWJ3R/6Wgfqvl4xv1h0n2
-	 i9AdXR7u+FbSJpkBYQgwAME7SinGmdcBRxaul/5OYAORZ8bWBULX6WT5B6jsVhLL7Lg==
+	bh=8PyxsHwC8zBvSuPDHi6CrXiglRHxSrCGwznxGs6kyEY=;
+	b=BSNC+4UBLQ4agN3oxoVwLTQfDaVHV3dy//XJPTw/4AQWFygMvPL1TJdaKbYI94ZPgz3L
+	 QrBOR86XlNFPpaAoCX4Mp78KcwL+NNzrKiRAoZ82Um5Nuq4pUHYM1gxld85Yc3BdZKIho
+	 0NwylTMLWERtMThFQMkwBICnf5fBgEOpM+NTzx2GU2jIRxiI50va0q5XTLuFtYs5PSoLu
+	 5bbWLdTf517zHpTrA7SLTKzZPvLAu41De9NiZZK49FWnh5dXhsgqNWjDRJWqq08151/DD
+	 Go1GhU3A2iXX6w3RrKzpgRZrHBQ27a7d/za+R7kiyUOnteD1ypIQj4COl8Ai6NffLFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=eltavine.com;
 	spf=pass smtp.mailfrom=eltavine.com;
-	arc=none smtp.remote-ip=104.207.68.11
-Received: from out-93wp-a11.jellyfish.systems (out-93wp-a11.jellyfish.systems [104.207.68.11])
+	arc=none smtp.remote-ip=198.177.127.194
+Received: from out-utut-a194.jellyfish.systems (out-utut-a194.jellyfish.systems [198.177.127.194])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADA85606A682
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:09:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADA85606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE668606A335
+	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 08:10:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE668606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eltavine.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eltavine.com
 Received: from localhost.localdomain (unknown [185.220.236.198])
 	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA512)
 	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jzjQn0L23z2x9B;
-	Wed, 30 Dec 2026 08:09:20 +0000 (UTC)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jzjR93s3Yz8sWP;
+	Wed, 30 Dec 2026 08:09:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eltavine.com;
-	s=spacemail; t=1798618167;
-	bh=KY3pVBZH+RhnKbLSipX99WyXGWVEcghaleDRPavEyNg=;
+	s=spacemail; t=1798618188;
+	bh=8PyxsHwC8zBvSuPDHi6CrXiglRHxSrCGwznxGs6kyEY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=X2R573UY3Gf3ixWk2sxW49VPSAKj0isl8sBZC/lYNdslGhUnbDhW5PkRlx/CgEiHV
-	 4WB+ct/4beDm09zMbX9vpovlchTwBHpSYy3KTnw2MQnkrxn/hkWjv3CNBjowEmdw78
-	 ZK9WrC5dXKdxXuOryQCfYd1PkmgcfPVG4NZF+zw0sZQHxVmpTvGrfCDZQo+03R7Zrq
-	 1TCRQOZ9r8H8DvWAJYYiUsbD6sjQamfq28Fedcr99Y9sP6zcQ7SYbIrsRDYsR1KU44
-	 rGfqYRf+6uLo0BlX2osP1QScRcy9EoH0Q5bPkJvdt0dC3KpCKCw1niv6IGPH4eL/t5
-	 pZSp+qyhCllcQ==
+	b=j9I0YMjVAaPufW3Cldx8kMVKJUoKuP6kEl/YEuK4qvqfbMrvzYxiSM3HlGrgiBmD+
+	 hVSKAjVULmjwnkR8m2LpazSZOABtkZV5Y6gvibBDR135pM0xjCBMQ5qVg/MnGiJH4u
+	 xOQlfa4QbPUBBXr3X8rcnzBrQylajSXGEYFCz606CcclUF876Jgooo5Am+1zD4CUvD
+	 8axw38WECtUFxaBqUFeC45d2l/OFWJ8VZON0seGt4qb18irhfxkpQ1cSQxtFC4SV6p
+	 CHqmiwpz9FkoV/FuCpTmTBTXJ04yWxcIfAAVXMbkk2GWoGVKeDaXrKp1P/BHMZYzNX
+	 4XrsoibQfik2Q==
 From: eltavine <me@eltavine.com>
 To: Jason Gunthorpe <jgg@ziepe.ca>,
 	Kevin Tian <kevin.tian@intel.com>,
 	Joerg Roedel <joro@8bytes.org>,
 	Will Deacon <will@kernel.org>
 Cc: Robin Murphy <robin.murphy@arm.com>,
-	Yi Liu <yi.l.liu@intel.com>,
 	Nicolin Chen <nicolinc@nvidia.com>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
 	iommu@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] iommufd: Validate per-area alignment in iopt_insert_area()
-Date: Wed, 30 Dec 2026 16:08:27 +0800
-Message-ID: <179861789050.49394.12561425512647990223@eltavine.com>
-In-Reply-To: <20261213150656.13514-1-me@eltavine.com>
-References: <20261213150656.13514-1-me@eltavine.com>
+Subject: Re: [PATCH] iommufd: Drop viommu refcount after unlocking in veventq destroy
+Date: Wed, 30 Dec 2026 16:09:28 +0800
+Message-ID: <179861789055.49394.17397341154910956691@eltavine.com>
+In-Reply-To: <20261213150706.13536-1-me@eltavine.com>
+References: <20261213150706.13536-1-me@eltavine.com>
 Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -77,9 +77,9 @@ X-Envelope-From: me@eltavine.com
 
 Hi Jason and Kevin,
 
-When you have a chance, could you review this alignment fix? I'd
-appreciate your thoughts on checking each area individually when a
-copy spans several areas.
+Could you take a look at this vEVENTQ teardown change when you have
+a moment? I'd appreciate your feedback on keeping the vIOMMU
+reference until after the lock is released.
 
 Thanks,
 eltavine
