@@ -1,59 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.158.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798740252;
-	b=GzBPiOK1KVgzLmAGVkiZVRG2N15M1ryPXgBHSKo/46mZRmLXtO7WwsmRL7FCCQjvWlfg
-	 5KSvL1vPquZDnya6AReQLfnWZYTFF8QB5yGvsbSd5TOsc6w9a49/LmqCpNs5gKRkabTD/
-	 Ikq7emInuKoDf3pdW0CJkM+K8qQE3JyhjK7uF/8RCus3GlYG2jjO8nYFtBsPQxygUU8Fa
-	 EwCrvhPOQHOVyzRsFNacFuv3rq5IDZFskPX79HuBU1rfsqYIpJrMsEg9dY4hgqLy/b2F5
-	 ceLQxgqOPQfpk0i1Q3DcuEXvV1pUUHSvKZJUJqqy/U84IjO0cmw3wtvEZJQ9Gryz8Zw==
+	t=1798740269;
+	b=l+olKKr9/m4Xw7Y5DptenUY8or3pl3HcDgbfKgWTw1RLe0obR5A4+h6TCcyt15FwxmLK
+	 hsx2lQHhshUTXX/19qWrh180iUj8joWQ3ld1ZJoWXqKTJXwmhvYsyiwr6l8HoRI1VWJN+
+	 RpU1eafs9f49hwcsfalFDw+8vP6kkLaiijJLYFgqcNQNX7JVYWBxn9bX+Ug3b/mGD9qyX
+	 YjVCThESg1+b8WLmD8tepCn9rylMfBXPfbmZRPzUY+S4QYKgZIiZV4c9H/magQPOghSVF
+	 fQvnspQcxc5ZXC+gQQye5lgD9YyUWSZR5JRnaAAOmwS/jCLky25VX/BPpXyghqzFqfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798740252;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ynUzEb5tUFSCAqoARPwqqJz6/pvQX+bvLIejS4TNsNg=;
-	b=Z8bNAs3Sip7BivGGTEAPuieI36zCMrrteEyO6003XT42804OLB4XEuB3odEM+6Y1IluD
-	 8hMzcj0ccJ9DGoPYhDUq3SHaEvSpeZCfbrf+hHeN6Rlvhk62x9NpR7lE1yy6scFv5nrKB
-	 8lLMsc4S8o3mRyf0YD2MsJNpajonobYRCCClgZ0aBlgXqM0pkMlCZsr6BICbqOW1Z9Aqz
-	 JqQQ4oIezMO5iyjyvH2GVugbhpuYrB3mzINfzddijzE7RWoGT1EqPYBTrWqxCgopqAkOW
-	 d7A2soaWUZsECDTvR1Sp5DGAd/IEn2nNti58LryQe6lDW/tlxoDYC2EVLkozzJaSmBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798740269;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Message-ID:Subject:To:
+	 Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-CMAE-Envelope;
+	bh=bETyVJ0qqTNMXOcXDyR3GxIXizqx4u59HypU/JepU6Y=;
+	b=5SygQ2twEu3VNmf1Dqe/s7eNscl2+9WTmbSysYHe/Abq+9Sk7qBC8QSatNZ2zzNsvv9u
+	 PebiZ2+GnXeX0mQeaFw1eK1yg04+B9+3S9hNJn9jj+3C3O6jJOs+aBxCMxG/akhjb7hqs
+	 YMfMl4Ul9cJyKctEUgk0QnBFx83McdHmoUfUlf+EPiXpVKFUPaFFSKu/i7o5LRY6grZ6j
+	 rjl6SHMikPARQ+wO9ReeNwQDapecI6IJXHUoEhztoxKwARMYDubAPikz03EiQnX7Iwbbh
+	 1/PG0+x3KYQj0nGYWajT6XhBXCRJrqG6NCKLQ1LUO1vDz2CMRvGn4mgihDiINY/dbFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LXrYlBSF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=benettiengineering.com;
+	spf=pass smtp.mailfrom=benettiengineering.com;
+	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=LFE4jJUG;
+	arc=none smtp.remote-ip=62.149.158.218
+Received: from smtpcmd01-sp1.aruba.it (smtpcmd01-sp1.aruba.it [62.149.158.218])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 968F5606A31F;
-	Thu, 31 Dec 2026 18:04:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43823606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 18:04:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43823606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=benettiengineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=benettiengineering.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LXrYlBSF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DFD81F000C4;
-	Thu, 31 Dec 2026 18:04:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798740252;
-	bh=ynUzEb5tUFSCAqoARPwqqJz6/pvQX+bvLIejS4TNsNg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=LXrYlBSFnto4gal1+75GdrIU3mqsf1VWyf7dJeI+xkN72Yww+HrzYntW6CybSZVop
-	 RIs9/K55k4gBu/GcLBkKrnoIVA6sKzecwURLj97OeUjP51DtP8ANDl1XEkQpJj3XGZ
-	 qJYG9KIYN31V4Mx0fhy254qo8e1d5OJugXTWfsOqjtZvAWkWAsfhzTbo8jnA8AuSkP
-	 Zw0/M4BjCQz/qSyZFG2VJ8Ly2Y68JpUA2dKzLvtVwlVBZTUDO7SkRxNMkA3e067Qo6
-	 EKsZKEW2+o3BckTBZf7AEJm1Ze3tq+XFqwpa/gYZnnRLw45MlekuIrUwRr6OD7Qhae
-	 S7avy6fe68sdA==
-Date: Thu, 31 Dec 2026 18:04:01 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Marcelo Schmitt <marcelo.schmitt@analog.com>
-Cc: <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <devicetree@vger.kernel.org>, <linux@analog.com>,
- <Michael.Hennerich@analog.com>, <nuno.sa@analog.com>,
- <eblanc@baylibre.com>, <dlechner@baylibre.com>, <andy@kernel.org>,
- <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
- <olivier.moysan@foss.st.com>, <marcelo.schmitt1@gmail.com>
-Subject: Re: [PATCH v4 0/5] Add support for ADA4355
-Message-ID: <20261231180401.342f4711@jic23-hlaptop>
-In-Reply-To: <cover.1798572990.git.marcelo.schmitt@analog.com>
-References: <cover.1798572990.git.marcelo.schmitt@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=LFE4jJUG
+Received: from beng-casa.benettiengineering.com ([87.2.175.133])
+	by Aruba SMTP with ESMTPSA
+	id jKVix12fULOpzjKVixQCoi; Thu, 31 Dec 2026 19:04:24 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
+	t=1798740265; bh=4eqXb2w2fBbLPtdU9ka0hsYmbMIqllR3nag0u36kXMs=;
+	h=From:Date:Subject:To:MIME-Version:Content-Type;
+	b=LFE4jJUGcNE8rmfKoecYNrQLtSfr0HRjiTjWS5ZDOtHKZhudKrYDSCWpSxFT860GL
+	 0Rw/MPaNhWRRQLCWR0jRF9XWYL1l0QENw4789lmwj1oHv0k8+zPwqjPUGuvYxlHq9H
+	 7vW0h33yh9sQpM8hkGS1AME96k0UgOHjKeV7AIOAmu+JWLK1yUSeDMIap2IKoa4VLK
+	 vw1/4bkEt5svsbEE9gXQRHvkSz6LqQUK9qN4cZMJhfTgIGuKVbqMmwS6sniiGyXuBb
+	 0Lel2tO/mHOrWk+AhkP4IRJTRWAv4vKv51v7gplLGveeqZmR47XpkBlMSYEDSZ51DT
+	 h7CpgnNBCdsZg==
+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
+Date: Thu, 31 Dec 2026 19:04:22 +0100
+Message-ID: <179874026250.2065838.6055071206807447815@benettiengineering.com>
+Subject: [PATCH net v3] net: phy: realtek: Reset after clock enable
+To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
+ Russell King <linux@armlinux.org.uk>
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Detlev Casanova <detlev.casanova@collabora.com>,
+ Florian Fainelli <florian.fainelli@broadcom.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,75 +66,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
+X-CMAE-Envelope: MS4xfA+46LRBPe/WKeOFgNM2Oj6FrTKy2CnsRQrmZc9u9OCebxhndsAlJkRhdngI0Gp/Cmk/WGDslHNnx0FFlXyK0GgaIomibVxVjAy3wUbPoWFbH7N2mTS0
+ IMoD/RkWN/Vaykc3cLWWAZSONSH2SCaWG2Y1F5KjEftAS7KMxKglvDpJv1bGlFqqu+LvWjabcb9jNg9jm67aTOEX4Ll7DjSArgP5jejpvwmdcd13BurEPBiT
+ si/YcE6+/uiDVcCq3QW0yJsJD59nNwzIfr4HbDWHvqhlolJeVhWIdfjRi5OLZrGqZnbrrigBTYcMLTPhFXD3uicYg3JGtWU3ap+Sl4tK6F4ur77Bls2T3LOH
+ 8WseEx6S41KCsBf8pGQZk+jpomotTf9wi/z2EAkxgZAmu1GrDHMDxxHltfz7b2VflOkDHZUzRP7A7/+ceQq0KjM5byrqU2pbKJXt0H801oP3FcP0fmJNshpD
+ oJ1di4nItgqaxqrVNGfGmODVmGoOWjdSdGWIIKsupJ/V5u+o0PookbdPFlEuEw2PM9q+UXgm62rGnZOku334Xl1Cp5gTxgzfL1GK5WBDF4u0oCtrvU31JosK
+ JT1O6eP0gF9v6J5FQ73ZFGVI
 
-On Tue, 29 Dec 2026 16:42:59 -0300
-Marcelo Schmitt <marcelo.schmitt@analog.com> wrote:
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
 
-> ADA4355 (and ADA4356) are programmable transimpedance, current to bits receivers.
-> ADA4356 main difference from ADA4355 is the set of configurable transimpedance
-> (Tz) options which result in different scaling to miliampere units.
+On Radxa ROCK 4D boards we are seeing some issues with PHY detection and
+stability (e.g. link loss or not capable of transceiving packages) after
+new board revisions switched from a dedicated crystal to providing the
+25 MHz PHY input clock from the SoC instead.
 
-Silly question, but why are we now upstreaming support for two parts both of
-which are 'not recommended for new designs'.
+This board is using a RTL8211F PHY, which is connected to an always-on
+regulator. Unfortunately the datasheet does not explicitly mention the
+power-up sequence regarding the clock, but it seems to assume that the
+clock is always-on (i.e. dedicated crystal).
 
-That doesn't exclude driver support, but I would like to know a bit more
-given we have to maintain this long term.  If there is an ADI customer out there
-that cares about having this upstream then fair enough!
+By doing an explicit reset after enabling the clock, the issue on the
+boards could no longer be observed.
 
-Jonathan
+The Rongpin PRO-T507 has the same problem: the clock of its RTL8211F
+comes from the Allwinner T507, and the PHY is out of reset before the
+driver enables it. Autonegotiation completes, but the link drops within
+a second at 100 Mbps and never comes up at 1 Gbps. With a reset while
+the clock is running the link is stable at 1 Gbps.
 
-> 
-> Change log v3 -> v4:
-> [device tree]
-> - Picked up Conor's tag.
-> [IIO]
-> - Dropped explicit iio mailing list from ADA4355 MAINTAINERS file entry.
-> - Use correct gpio string for the GPIO connected to FSEL pin.
-> - Open-coded endian converted MSBybtes and LSBytes that go into device registers.
-> - Now using regmap reg_sequence instead of bulk_write.
->   It's not much more compact compared to v3 or v2. Though, it might help regmap
->   know these writes can be run in batch-like mode.
-> - Dropped spurious includes (debugfs.h, device.h).
-> - Indented register defines for better readability.
-> - Revised ADA4355 calibration procedures for error path improvement.
-> - Allowed recalibration at same clock rate.
->   If clock update fails for any reason (clock change fail, device write
->   fail, or calibration fail), rolling back to the previous clock rate
->   might not put the device back to a proper configuration. So, return the
->   error code and let the user retry clock/sample rate update.
-> - ada4355_state struct fields adjusted to become pahole compliant.
-> - Codestyle minor adjustments (mostly line length).
-> 
-> Previous submissions:
->   v1: https://lore.kernel.org/linux-iio/cover.1795003864.git.marcelo.schmitt@analog.com/
->   v2: https://lore.kernel.org/linux-iio/cover.1795816065.git.marcelo.schmitt@analog.com/
->   v3: https://lore.kernel.org/linux-iio/cover.1797961545.git.marcelo.schmitt@analog.com/
-> 
-> With best regards,
-> Marcelo
-> 
-> Marcelo Schmitt (5):
->   iio: backend: Add calibration source interface
->   dt-bindings: iio: adc: Add AXI ADA4355 IP CORE
->   iio: adc: adi-axi-adc: Support AXI ADA4355 IP core
->   dt-bindings: iio: adc: Add ADA4355
->   iio: adc: Add support for ADA4355 and similar ADCs
-> 
->  .../bindings/iio/adc/adi,ada4355.yaml         | 106 +++
->  .../bindings/iio/adc/adi,axi-adc.yaml         |   1 +
->  MAINTAINERS                                   |   7 +
->  drivers/iio/adc/Kconfig                       |  11 +
->  drivers/iio/adc/Makefile                      |   1 +
->  drivers/iio/adc/ada4355.c                     | 814 ++++++++++++++++++
->  drivers/iio/adc/adi-axi-adc.c                 |  66 ++
->  drivers/iio/industrialio-backend.c            |  28 +
->  include/linux/iio/backend.h                   |  22 +
->  9 files changed, 1056 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/iio/adc/adi,ada4355.yaml
->  create mode 100644 drivers/iio/adc/ada4355.c
-> 
-> 
-> base-commit: 0531f18b3cf9074eba0455214951a50fda55ea2a
+Fixes: 7300c9b574cc ("net: phy: realtek: Add optional external PHY clock")
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/r/20250724-phy-realtek-clock-fix-v2-1-ae53e341afb7@kernel.org
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+[only reset if there is a clock, only at probe, add the PRO-T507]
+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
+---
+Tested on the Rongpin PRO-T507 with Linux 7.4 and 7.3.11. I don't have a
+ROCK 4D.
+
+Changes in v3:
+- Only reset if there is a clock (Russell King, Florian Fainelli)
+- Back to phy_device_reset(): with PHY_RST_AFTER_CLK_EN the FEC driver
+  would also start to reset this PHY
+- Drop the reset in rtl821x_resume(): it also runs when the interface is
+  brought up, after config_init(), and would undo part of that setup
+- Add the Rongpin PRO-T507 to the commit message
+- Drop the Reviewed-by tags from Andrew Lunn and Florian Fainelli, as the
+  code changed
+- Rebase
+- Link to v2: https://lore.kernel.org/r/20250724-phy-realtek-clock-fix-v2-1-ae53e341afb7@kernel.org
+
+ drivers/net/phy/realtek/realtek_main.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/net/phy/realtek/realtek_main.c b/drivers/net/phy/realtek/realtek_main.c
+index 460184e1e6d5..47839d9768c8 100644
+--- a/drivers/net/phy/realtek/realtek_main.c
++++ b/drivers/net/phy/realtek/realtek_main.c
+@@ -747,6 +747,12 @@ static int rtl821x_probe(struct phy_device *phydev)
+ 		return dev_err_probe(dev, PTR_ERR(priv->clk),
+ 				     "failed to get phy clock\n");
+ 
++	/* The PHY needs a reset once its input clock is running */
++	if (priv->clk) {
++		phy_device_reset(phydev, 1);
++		phy_device_reset(phydev, 0);
++	}
++
+ 	priv->enable_aldps = of_property_read_bool(dev->of_node,
+ 						   "realtek,aldps-enable");
+ 	priv->disable_clk_out = of_property_read_bool(dev->of_node,
+
+base-commit: 32e1a480465c3651c2afcf064910df15726ba5c6
+-- 
+2.47.3
 
