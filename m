@@ -1,49 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798745421;
-	b=KUbsoa9wQRiXrVuFZxMKKPC0KPhhLzNcy2rMTB1xJJvLLmw0b9Jg1dFfDZn98yYAp7sl
-	 ryfy6wUOwYNaPQ8EG27FmEnLkdQcdfQrx8zyJrSlbmuO/+LZYRxtkhmb+5D9brLeqoK8F
-	 8CdHBgmAiqccf9aVIr2pqtR0Q3/PSiQ6cDz7rGEVq7ZcVXAqK8eyv4yssBust9Bia+R52
-	 tfCXRPdZh/9QmX4GwKz2JRtji5Bha+4ReJMvey1+i9OZFzeEhGQynaN1J5h9wcO9jcquy
-	 lwvAQT4CSvsvmaV0/kMrjNKAwk4FOUV+H0ZbML4fEdDe07vXbqqdqWXA3/ecXAPGwsw==
+	t=1798745500;
+	b=RAOe+9cc8b5secEy+pA+utfUXM0URFqUUbXONZ9JEqtKTxEnCS9PXZa9dqW0ZIFNnZKe
+	 biJkMh0BZ4BddfO18KQ0RmQk+NLl1HIlof9IDWIMmGpzI+S3djNQ+IgapDZkunpfWKCZJ
+	 jFGhjJZeUKcdoBVYCflMUO9MQj8kLWn30uOQyrcD2Dr1hga/v6zWbO+MGPTyTLUNW9xh+
+	 UdIj8WskDNnoFoEuXeIPdGhqq/rAYp/3b1IDplXl9Fd23hm08creoYFmBQcglx/bIx1if
+	 BXokgi4WIum7wxoRNvIcvKGoYhEBFieSOrlOEQf9SSeN3Ex3DFxvcLoFo2S66ltdCTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798745421;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=UCeaxjX4JDC8Fz5mKWKreDX9w3a5ljJalp5enoOziHs=;
-	b=VFqW+wOZa+Xn+vN8KjJre3eLyY5zjLxyPJAnhxowavuGeIXyCmy3RuoxpHQgC4AbI9c8
-	 t+jaD0YFfbwsrtCAylvEIom1yhvZJZyawawQl1xmx0cN/SrnsOLFPb4wMDIhg8BMFKccM
-	 5IVH6kcmi7evewGKTgXFb15nqMtq41ef6vp0xySCDKSIYR0DttLtkK7rypDitCpdHaMxr
-	 XSzVMFEJljE8StGNUgVgW1tlkc9sVMBmdhzYjmPJpztR5Ax95r5C0HkYeO5aAY1w40+b+
-	 vZSvKSD2T5/WNFW5EbSngkGoJr/IlY8s7JF1wRACVSn7sgwEUIjoAu9vHPUypXgWZQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798745500;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 Organization:MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=kJBPxYIbxlSN8qktRHKFkTvxG1gvR/qn7ZcbickD+5M=;
+	b=OumDR0hYBEbhQ+Z729JEuGlfZVK7EfXymA6AKi51nI8MXKidSi0+0kmB4uwikDC5dt1M
+	 KhDJOqhNs66tZC5VuID+S7WMLWYXm+FqNQrr7WU8NeQZ0yXkbRt9vExwHvyEs74KINpkO
+	 asir7hw+Ne6IWQCad1BXv2F6KU3Ez72K0gLMWdVk2lA1muWCyTYcspASlxxPecq+ClPL1
+	 ZK4fuJVTUu8612lSf+sAOt6TJv5stR5mbI7aJbZDPi9Vv/+idcj3BxYMi8e/B9ivJca0g
+	 Z0QSXymML4CDNA08jgoutm51J3ctsvemYjCjiZX+M6uxNy0/KJqcX2PU1zon78QUSTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g+Hj1B1I;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f9apLks/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22BAC606A6A0;
-	Thu, 31 Dec 2026 19:30:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C92E9606A31F;
+	Thu, 31 Dec 2026 19:31:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g+Hj1B1I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE0961F000D3;
-	Thu, 31 Dec 2026 19:30:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9apLks/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F4F31F000C4;
+	Thu, 31 Dec 2026 19:31:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798745420;
-	bh=UCeaxjX4JDC8Fz5mKWKreDX9w3a5ljJalp5enoOziHs=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=g+Hj1B1IHqSoUK5Q/j7fnd6Nw1SEH4QAQWw3I7oLwAGsFHhLuoFV/wj5pO2sIp5VW
-	 Xw7iRV6ZCFGvuE3HW93+0C6fsmLTxM4vWjaYE9O/SEa/Rqu3pRHxn7DiqMvbDEMwTm
-	 OOo+96F9OoTmV3ppCvRDFnHpU2wR5sr3pLFiOSkYABOJNJM1vTs+S/ZE/Rkql4nJx2
-	 Or0kY6gETrbYQQteelAS0Ya3JiypT3ZBlTgAyHXf/N/6M1GNJg92Li4MBVBdZB7aBe
-	 ufDk2dUot5gpJ3AUeIOdU+0hfXjm/MgIaDL5amQjY/GNziZ/GDEw3607n1DXfOfLRL
-	 D4sboiSj+u8Ow==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6C45380820F;
-	Thu, 31 Dec 2026 19:30:20 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1798745500;
+	bh=kJBPxYIbxlSN8qktRHKFkTvxG1gvR/qn7ZcbickD+5M=;
+	h=From:To:Cc:Subject:Date;
+	b=f9apLks/kti0JoNELYckYaBewVHeNovvSpZxOyLXp9t6d4sjv3NC3J0djiinVh7IF
+	 bULfL/OOWvQ6JF+s1w4y6JWv0FMJyU33iGwd9QQXwuSUFMSGB3Tt6iPwbHekz/NbKm
+	 9xO/H8CpIeiwlds7BIF6j0H7nLRLWIMH3nhlrNqRVc2Me5sA8pVAMZiFGhsxq+L4Bf
+	 bVE0WvhkDzLzI9FmBs0+yZwz4WURBT0A7TgyxfnsHfqiV2S8q+I7Ie2zuDF7sB+AOg
+	 rBCb8TOiaUZa5J59Uy8va0w55mVnv6pvHwM3Tqkyio8hLN0hY6bp0VU/OQYjO43gLl
+	 lSwDEqO8+WO3g==
+From: "Rafael J. Wysocki" <rafael@kernel.org>
+To: Linux ACPI <linux-acpi@vger.kernel.org>
+Cc: LKML <linux-kernel@vger.kernel.org>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Brian Cardozo Unrein <cardozounreinbrian@gmail.com>
+Subject: [PATCH v1] ACPI: PNP: Do not use acpi_pnp_handler unnecessarily
+Date: Thu, 31 Dec 2026 20:31:36 +0100
+Message-ID: <13049360.O9o76ZdvQC@rafael.j.wysocki>
+Organization: Linux Kernel Development - Intel
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,48 +56,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net 0/2] bnge fixes
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179874541927.4157065.841648625503398518.git-patchwork-notify@kernel.org>
-Date: Thu, 31 Dec 2026 19:30:19 +0000
-References: <20261225102830.1689017-1-vikas.gupta@broadcom.com>
-In-Reply-To: <20261225102830.1689017-1-vikas.gupta@broadcom.com>
-To: Vikas Gupta <vikas.gupta@broadcom.com>
-Cc: davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
- pabeni@redhat.com, andrew+netdev@lunn.ch, horms@kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- bhargava.marreddy@broadcom.com, rahul-rg.gupta@broadcom.com,
- vsrama-krishna.nemani@broadcom.com, rajashekar.hudumula@broadcom.com,
- dharmender.garg@broadcom.com, ajit.khaparde@broadcom.com
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
 
-Hello:
+From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 
-This series was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+Do not build acpi_pnp.c if CONFIG_PNP is unset and do not add
+acpi_pnp_handler in acpi_pnp_init() if pnpacpi_disabled is set.
 
-On Fri, 25 Dec 2026 15:58:28 +0530 you wrote:
-> Hi,
->    This series fixes a few RoCE auxiliary device bugs.
-> 
-> Thanks,
-> Vikas
-> 
-> Dharmender Garg (1):
->   bnge: detach RoCE auxiliary state before releasing it
-> 
-> [...]
+Link: https://lore.kernel.org/linux-acpi/CAJZ5v0ipvau+qJ-ievph_+rGDstAn5X_tbcwqU0tebFWh9L1Xw@mail.gmail.com/
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+---
+ drivers/acpi/Makefile   |    2 +-
+ drivers/acpi/acpi_pnp.c |    3 +++
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
-Here is the summary with links:
-  - [net,1/2] bnge: Set the RoCE netdev before adding the auxiliary device
-    https://git.kernel.org/netdev/net/c/af611b44e71c
-  - [net,2/2] bnge: detach RoCE auxiliary state before releasing it
-    https://git.kernel.org/netdev/net/c/f826f3ac1605
+--- a/drivers/acpi/Makefile
++++ b/drivers/acpi/Makefile
+@@ -51,7 +51,7 @@ acpi-$(CONFIG_PCI)		+= pci_root.o pci_li
+ obj-$(CONFIG_ACPI_MCFG)		+= pci_mcfg.o
+ acpi-y				+= acpi_apd.o
+ acpi-y				+= acpi_platform.o
+-acpi-y				+= acpi_pnp.o
++acpi-$(CONFIG_PNP)		+= acpi_pnp.o
+ acpi-y				+= power.o
+ acpi-y				+= event.o
+ acpi-y				+= evged.o
+--- a/drivers/acpi/acpi_pnp.c
++++ b/drivers/acpi/acpi_pnp.c
+@@ -359,5 +359,8 @@ EXPORT_SYMBOL_GPL(acpi_is_pnp_device);
+ 
+ void __init acpi_pnp_init(void)
+ {
++	if (pnpacpi_disabled)
++		return;
++
+ 	acpi_scan_add_handler(&acpi_pnp_handler);
+ }
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
