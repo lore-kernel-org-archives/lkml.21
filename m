@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798712593;
-	b=o9cm9o5Vo7lGYvqFurfUX+YuiE0X/HU1WgowyG/DVSZs9lUSnLWuniHypZFqw4Y3Ben4
-	 HH+b+Vj7mZpxPFflkZFK3rPaKvKa4YHrB4lZebl/5LyIH8UMnCqWROCHxiEfekTgiYmx/
-	 +oFgUUEuQECheZW9xnnbVogvfmvAlUIJQpbQCHLi84FA/Rs/TiS/wUHbDawEj4TceEkby
-	 kDLXcntgkOzjCNYX9KKM7urLXF3YGCT6cZS7/A60Bat02OOddW7CwSajDCIAV4grn4qhP
-	 zuX/KaeQYqxCoTZG8Rrqq5/aDbfNH1Wy7cTWOB21oasEmpN8TCXzLPHrirRFIbfT5DA==
+	t=1798712687;
+	b=ql5Pdx5w5R67K09wgA19AsaiNMjYKzlDAxHBtst0J8YVkqlgtQwzpr9Nn9x95APzAKPI
+	 Pgz8lwM0mtyLtLBWbiAJ1eFct1Sl+AoDlxpQonC4frDA0+lyuNddjRZfGZu/XNjuqbcdu
+	 R+T2c/R3xFAZvcKHUn2QBKtzaDZ3pKhYjeomqhpz8znhACRzkry8zPcEmxGikZJ8jCKmV
+	 c+P9VgX+DLz2Jh9fOjADZB9Ph6ZpM+JRgpZKKSDE+G8XSvEJ6jcR3LOfnniK29XP1RUWN
+	 nNK1ox0EgaKV9GjczIGxcQlaLpDdS+ocZJyaU5bfZ7gkOq2LBu82jQ+Wjon1eXsLE4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798712593;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798712687;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/B6v1BmGJUQgIzIDR+YaJiLAM9iJJ5aDLXG/iSjKDrU=;
-	b=B9Jxx3WnN213+B2E+eOfkTy9jPFiOfSjAdWaUvuFVQpfe5zXSa1dqos0d9Ho0joo9N4J
-	 ym5dVP5cNj4Rvq/lDTSh0JHlxEIoR7dQSgNIbIbTB5yYctg6IT11Z3ss/JRr6w2SviZqC
-	 /rCkjWMa0wZX2B0llJxLbuCTZ2Nf11rvrGLIy4FIOTokpiWgOLH90zsocUOk33o3kphur
-	 jByf0kBXnnLP+gSvLfAOAx8N5NS1JL+5O3ZDZbYGEdnjecSAZJHLUnid3tNpNWtv5wVET
-	 pKxSKW18rkfqz7I8SH3NmQtGiIs3CVuBg+LnnqPS6eqz/p9ZrtBzUylw6r2MT3+e0Rg==
+	bh=FN2A+AWqhKNKGpLrurtb33BdQxeF+CVJOknqxxKOeVA=;
+	b=RCxGSm+mzw0Jrgdsre3xpZlY1Jsh7zU9Wfd83VENnf5uyPi0QEbJxqF7TtNHvwx07iIr
+	 wJRg+Kz6QBmIA5m+fU1MuhycB4OTu4ISDBh/PyCKbrp2AwP22rGRFWEpFMnjt9B2UZPMg
+	 qNBKQONaSdkPJkWVRfGObjiCkz1fMhpR8v63AYCrOFGLdFS5A4tfHy5luSv1JBE4jn8RN
+	 czxn1pyGTUL0CAC/pGjGTWT3Sd59u2N9uhq5m/VSnEDtfuq2pnvo1kZiSwQlkeRRxb6W3
+	 84p3UTyp/kb4F2lGA9bH2zODpuNXCkf5vcXpyYnBEVtXequfMzyxS5F3qgVg4H/SPjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aG07srGs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6s9TBJ4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 958E9606A31F;
-	Thu, 31 Dec 2026 10:23:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FD2E606A31F;
+	Thu, 31 Dec 2026 10:24:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aG07srGs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80CC71F000DA;
-	Thu, 31 Dec 2026 10:23:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6s9TBJ4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2C281F000DA;
+	Thu, 31 Dec 2026 10:24:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798712593;
-	bh=/B6v1BmGJUQgIzIDR+YaJiLAM9iJJ5aDLXG/iSjKDrU=;
+	s=k20260515; t=1798712687;
+	bh=FN2A+AWqhKNKGpLrurtb33BdQxeF+CVJOknqxxKOeVA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=aG07srGswGi5h3EvFllyul8owLTH8ZFOODb98O4OtYzHPMpcxGgDV0g26Mxdc1wSo
-	 y2TEaM1sG0WvSPPOx+SlCLUS5u83np0VgiYzwaOPj2xy+nufXtUEYg/tcJKlJdrbqY
-	 2P615/gjoAANvCdIvyNCBQwC1nYKYbH2CVKn5TtDruYPaXa+PWRkewtU4Dw2161vIn
-	 M8RH2E45fstXr4ITaHDmJ3VaaKrjTvO745Rt03QurV6f9KpgqdULkj4+e2vqF+S6qp
-	 7IEuR9ruP7YTfbFHDi0Svve2CerpsIY2zQmftB5kIsgWX8GhodCosrshHRnwikimx1
-	 fZWv+cvLgz+pA==
-Date: Thu, 31 Dec 2026 11:23:09 +0100
+	b=G6s9TBJ40vX6F1zs4kpm2+UaHijsgHj2PWxaS+0xzvdjEi1kEgKuoUaR5L/B/iDrG
+	 NNY1g0a6exyzreQgfhKu/9Ep1SsNLt5LAiykb+Ule/OUZuM4F1nAheaFxyhleEZU/o
+	 LxXeSgIH+m5blYs9a5SYHtKOQC0kIeyZWsxQDUFti7nh0KB9dniz+4TS4SqX7B/Um1
+	 l0pPkZ+FL9TFSZjtiRmuiAPuib+FGDoT2/4KgZr8MFgCKfV6hMDDS9+s5bK7117Xwg
+	 UWpJg9xTh8blti5svXqdKQ8WdulFd1QG13mmySi37SUbJ0dEqpAy5GHK3goAX9qa0o
+	 CwqZcj+iG1Jfg==
+Date: Thu, 31 Dec 2026 11:24:42 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-Cc: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, ChiYuan Huang <cy_huang@richtek.com>, 
-	Andy Shevchenko <andy.shevchenko@gmail.com>, ChiaEn Wu <chiaen_wu@richtek.com>, mfd@lists.linux.dev, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH 2/2] mfd: mt6370: Register the indicator only when
- described
-Message-ID: <20261231-fanatic-chowchow-of-perfection-de5ded@quoll>
-References: <cover.1798619643.git.erik.inkinen@erikinkinen.fi>
- <ac4f5ac471bff33a6f91b9b4ac86dd1ff454a8a9.1798619643.git.erik.inkinen@erikinkinen.fi>
+To: Illia Novikov <illania22@gmail.com>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Arec Kao <arec.kao@intel.com>, 
+	Sakari Ailus <sakari.ailus@linux.intel.com>, Abel Vesa <abelvesa@kernel.org>, linux-media@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] media: dt-bindings: Add OmniVision OV13B10 sensor
+Message-ID: <20261231-masked-jaybird-of-renovation-edaeec@quoll>
+References: <20261230140407.72041-1-illania22@gmail.com>
+ <20261230140407.72041-2-illania22@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,46 +63,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <ac4f5ac471bff33a6f91b9b4ac86dd1ff454a8a9.1798619643.git.erik.inkinen@erikinkinen.fi>
+In-Reply-To: <20261230140407.72041-2-illania22@gmail.com>
 
-On Wed, Dec 30, 2026 at 10:44:39AM +0200, Erik Inkinen wrote:
-> The MFD core still creates a platform device when it cannot find a
-> matching child node. On the Volla Phone and Volla Phone X, which have
-> no indicator LEDs, this causes the MT6370 RGB driver to probe with
-> zero LED outputs and fail with -EINVAL at boot.
+On Wed, Dec 30, 2026 at 02:04:05PM +0000, Illia Novikov wrote:
+> Add Device Tree bindings for the OmniVision OV13B10 13MP CMOS image sensor.
 > 
-> Register the indicator separately when an available child matches
-> "mediatek,mt6370-indicator". Keep the independent flashlight in the
-> common cell array so the camera flash remains available on both phones.
-> 
-> Fixes: b2adf788e603 ("mfd: mt6370: Add MediaTek MT6370 support")
-> Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-> ---
->  drivers/mfd/mt6370.c | 25 +++++++++++++++++++------
->  1 file changed, 19 insertions(+), 6 deletions(-)
-> 
-> diff --git a/drivers/mfd/mt6370.c b/drivers/mfd/mt6370.c
-> index a7e5808b98ab..1f14d29d6323 100644
-> --- a/drivers/mfd/mt6370.c
-> +++ b/drivers/mfd/mt6370.c
-> @@ -12,6 +12,7 @@
->  #include <linux/kernel.h>
->  #include <linux/mfd/core.h>
->  #include <linux/module.h>
-> +#include <linux/of.h>
->  #include <linux/regmap.h>
->  
->  #include "mt6370.h"
-> @@ -137,13 +138,14 @@ static const struct mfd_cell mt6370_devices[] = {
->  		    NULL, NULL, 0, 0, "mediatek,mt6370-charger"),
->  	MFD_CELL_OF("mt6370-flashlight",
->  		    NULL, NULL, 0, 0, "mediatek,mt6370-flashlight"),
-> -	MFD_CELL_OF("mt6370-indicator",
-> -		    NULL, NULL, 0, 0, "mediatek,mt6370-indicator"),
+> Signed-off-by: Illia Novikov <illania22@gmail.com>
 
-This looks wrong, you should create all platform devices for entire
-device. If your LED driver fails for some reason, that needs fixing, not
-MFD.
+Use lore to avoid duplication.
+
+https://lore.kernel.org/linux-devicetree/8or0YwK4oKEWSf5sBtuu8Xo6CYaQTVSu3BhkNBR_xv6se8zLgy4VVO3Q5gvuNk4UyQs_omqdqaqHhZBfLJuoaibc7A8foK9ISRweQCkInb8=@proton.me/
 
 Best regards,
 Krzysztof
