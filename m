@@ -1,78 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798728730;
-	b=Us9Ps4FhSWl+/v1vNfa0ohGx2hytcXOlqhKCT+0E9aFs2xefFSw32nqk4OgnbJkTiPLC
-	 06Q7Q5ZmdK1zCYvG8jZQHe/WTTx9cm0hBPmhljguMiYpfLQX/QRXGXvw6UDayULXuoNxk
-	 Tg2qbaZxUb0qPaLZgn1mOr8/4aL92RQzgk9pDmMOOGWdBQwZpE0ddNDctA1SnhVRIVgua
-	 B3P/aN5hnVxpz3dN87vVwMR8KsQOlwFXee52I08fdPBKVKlWljucfASxPhjzSQy3QU93+
-	 mkZkfiDaaYx2fwDbEyJCV9V9CMW5tQIcX5gdMDOfhhbhFC3QJpa7baFJXzRPM6QYwsQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798728730;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=y4D0k9c3SaVBMIv4H23IXbxeupmDO1Izd3ALqnwIvJo=;
-	b=V84PeXh1IBiMWB2PfXnSbNqpGAPt9oOLIePLpEImKsYh8XWHIkb3lO+R2Ua33L/KiT2G
-	 XAOeajr4qetDhY9lC9hg3qdFJPbwX+5vAcloM7du1UgkehLcHGLYMaJRom7ij1OZy5SFA
-	 Ne9izBi57+cys3gBb9JoZiscijGsTRFsZbAygEbaUh+k6Rljk5jt1S81fCk0Q3NsCQa8Y
-	 eT14zhx+IvHMlU8tmjQAauQZpHReFe4AbrphYDbbJHkI5uFmywO/a7QUKp5Db24/ylgu/
-	 kIyQAawoHgQfvTntFyi9Z01lookQcnZtBn0kpbHTHW8m3SmsBjgBn7lIrp6PZ+IHaeQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIENIJEC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 641BA606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 14:52:10 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIENIJEC
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798728730;
-	b=vtaXLzVFhEcCrhHyxBfhRd+amSiXbisQ3Jd9hotYU7jQsJkVdDl1tCYt/UzFuvqDd4N4
-	 aqzxvm2vtQRGmLxT6zaRZq49s7xSUd3eKBk0C1o3fwRtQpDtT+ppAtLK+yXxuI6eicuiR
-	 OZRZoXqBChlIP0x649pUnAVuc+HKKMatvWIZFedM+PDUr/QXYVXpfn9xncuzuM5a7klyr
-	 zuxuowrRdbFIzZMn0YokKWN0hstaKubIxNJ/tfkdhQ8otAWhX23lUj0tFPajLCJEDraSz
-	 ngmsFlt4fIK5luX+hl80Le5ipo/93tUR9NjxQamzhuoVTMMoWzTbpss1eDBi0zJChSQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798728730;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=y4D0k9c3SaVBMIv4H23IXbxeupmDO1Izd3ALqnwIvJo=;
-	b=unn82luJQDCQk/PgLoI8VJmbprmRM7iGqdL9OqLBHJXBikya+NgX96iVlwq9y0HPCAkC
-	 Cyj/Lyjr6/uZUaHI7N8zpmeShDD/XeOXY9PasDy+Ob8peDZYNR5Wm58a++za2PvFZJA+X
-	 J6s9JINRYJAJNBKdy5wYoaab2REF4fcRjOHoldATx/qx/Hm6aWGLskEV79HrILk7f5ZCI
-	 U54MDjHWF+a73oSxuDYqMY9jeBl/iB254OSG2AnW4iQjWN1zHpNFlE5e/bp4v9KdFTg+Z
-	 fKck/JNiZIZonXShedFtOwIojAwEzE7ZfBM3rZv6NgxMTkbNNEyS82k2CBUAt+wxhkA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.25
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798728748;
+	b=rdCWdrLXalBQ7G7f1SCCveAJ+dONPb6nbpGe04fIvYi/tZYpCAM1o9zgH5GQQ4AsEViT
+	 Rrk4czofk7cQcDTB5uFnZM7KjV1XUczq4FnZRLKSzVIIGYn2KCbDgohAuZQQWbckWUaql
+	 Ba43oYNjUspPefCrTl6gFxhWwfLeZope93quMFqMNZv2hjzNKCkQVECo687TIpuaCFiyK
+	 wAEkjhv63HoWR0vNpz9jGosHAq/XnaCCjmvF6cLBccEpeyN6jP4DGLS/zmuyTqdm9ejYv
+	 SNMuQY09bknXpWTdjxLSSJEUfUFiEHuQsl6SfXeoy9gMVLn7uMfIr2FlpWtuT54OSwQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798728748;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=B17e+zEJBlZzoF3kAM+itXKLBr7Y/ZZSVwGWhD/8IL4=;
+	b=Shdg3rJrT9wBrvdqutOUPnlJgBWLl3tf58pyQmfYPnObJe71sb8Xfn2u9CUQzgQI3b++
+	 QqYsd0BRcTkeJuNfs4gfd29ZOfhntbbp9G5dAIru/kPYi8582ah/rZF2CfASgfGk+puQK
+	 qFOdccl6umuJ4HQ3FlkmYs4ORoscjMMwDWgOTttkGu7d561TNXmJAuuPx1vGmzsidsW7N
+	 xpLbKMUpVJYvzlyJSBR0PBiY5ToBO2CR6kFLzP57cu2Si7MicYBRI1yTQvcqaWNoHEMb9
+	 oWWNp3y0rfiXMY0hiVhZvhCaE7d6UUNrgzaWXb5HNLo9PQJx2J0zX0sh1+DZrKDPRiQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=wb4slkruhzajraxt7ghztvx4ni.protonmail2 header.b=hnc9hihS;
+	arc=none smtp.remote-ip=185.70.43.25
+Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C1B051F000DA;
-	Thu, 31 Dec 2026 14:52:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798728730;
-	bh=y4D0k9c3SaVBMIv4H23IXbxeupmDO1Izd3ALqnwIvJo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=cIENIJECL4NkKoMKsi49A7UntWU9lhI9sHGkdJEP2DN6UoY/+yrFl3e3BKpF6BfKn
-	 Wtcuj3BdZtClJJdqmWNn8G5OuIv4oMjSEkstX0Z3h/QmSB/gS8xuIF1bDW86mghN/M
-	 wokR7Gv0S3UDofJMiCPgZ/rcgMRCVejrZITKwlj3ER7ERAvnarNLT9An2puXkNp2QA
-	 Bc5Aa1i/UHhNJDR0a5NjoTdiKyJNOBX/v8pvaZSBl7xJHX4RxUzMNf7YrM7yvPcmKI
-	 ggEXAUvaEEIXohz1+6Xo7YJCSboYrGP3BRQtrggM5VmD4GmMBa/Buk0iw31KtUkq7W
-	 FnAwVRB4gMsgQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2201158EC7;
-	Thu, 31 Dec 2026 14:52:09 +0000 (UTC)
-From: Peder Bergan via B4 Relay <devnull+peder.bergan.gmail.com@kernel.org>
-Date: Thu, 31 Dec 2026 15:52:03 +0100
-Subject: [PATCH] futex: Avoid zeroing the wait vector in futex_waitv()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F36606A31F;
+	Thu, 31 Dec 2026 14:52:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0F36606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=wb4slkruhzajraxt7ghztvx4ni.protonmail2 header.b=hnc9hihS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=wb4slkruhzajraxt7ghztvx4ni.protonmail2; t=1798728745;
+	x=1798987945; bh=B17e+zEJBlZzoF3kAM+itXKLBr7Y/ZZSVwGWhD/8IL4=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=hnc9hihSb+kfq24WQ1VuFVkdF14GVWzAs/IttPo2WLona4YOWq9yubPC7CWYnnR2p
+	 C2FjLNDffrUBBcSNLTQe++qG9jd8QyHD8pzIfSFjsECtpNra1FtD4+MV54HlqoKhn4
+	 9qeQ2AG1X4f6TZ+5LeqjR65KL337SU2+B1nHY6y6dzAP35s1ARothvS07+x8O5k3+H
+	 y1e7KICehCYFqzAfTLfqxtkadf/zuyVFo266+SchV0bpLVP20kgQBFakzyseVQHbPG
+	 9yMPvFsGHWpeM6LEckw1wrNZYkv+vxFe6OKVNurK9OX8KFGgiHmpzMmUfLsNC61kwW
+	 sgsSRXuzAiJJg==
+Date: Thu, 31 Dec 2026 14:52:18 +0000
+To: Ivan Bush <zzallirog@gmail.com>
+From: 24bit192khz <24bit192khz@proton.me>
+Cc: Yu Kuai <yukuai@fygo.io>, Jens Axboe <axboe@kernel.dk>, Tejun Heo <tj@kernel.org>, Josef Bacik <josef@bacik.io>, Zheng Qixing <zhengqixing@huawei.com>, linux-block@vger.kernel.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] block, bfq: fix null pointer dereference in bfq_end_wr_async()
+Message-ID: <f31293bc-1909-4b8f-b29b-c10e6a2c247a@proton.me>
+In-Reply-To: <20261223-bfq-end-wr-null-v2-1-4f490fb279d6@gmail.com>
+References: <20261223-bfq-end-wr-null-v2-1-4f490fb279d6@gmail.com>
+Feedback-ID: 209992423:user:proton
+X-Pm-Message-ID: 4094f222a04d38add7832be68052f07fc6d192b3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,73 +64,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-perf-futex-waitv-init-once-v1-1-9b658028a727@gmail.com>
-X-B4-Tracking: v=1; b=H4sIABNsNmsC/yXMQQ6CMBCF4auQWTvRTpWoVzEupmUq46KQtiAJ4
- e5SXf4vL98KWZJKhnuzQpJZsw5xD3NowPccX4La7Q10otaQNThKChimIgt+WMuMGrXgEL0gcUs
- d3y50tWfYgTFJ0OWHP57/zpN7iy9VrA/HWdAljr6vU7WNPdYVtu0LlcSWbJwAAAA=
-X-Change-ID: 20261231-perf-futex-waitv-init-once-2a62da952834
-To: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, 
- Darren Hart <dvhart@infradead.org>, Davidlohr Bueso <dave@stgolabs.net>, 
- =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798728727; l=1416;
- i=peder.bergan@gmail.com; s=kernel-contributions;
- h=from:subject:message-id;
- bh=2XZY5vdSkAv0UpsKJlKN8hCXdSPBt+IM47R1tuTNUzQ=;
- b=Hsai0YZ5pPW/WYFpr0EKAp2KmEhRE5LAvG/QLYclK8rEFY1pGNkbPrWen41NR6MYvAz4ohKzo
- 4L+dxWWfLhqBqePZYA+mwcnvy3/iukum2XKZ1Yuewf5t43c6K5ANbUB
-X-Developer-Key: i=peder.bergan@gmail.com; a=ed25519;
- pk=39790pn1YZCulHBoUG1uiQI1Hm01EvhBEa2zVrS/yN0=
-X-Endpoint-Received: by B4 Relay for
- peder.bergan@gmail.com/kernel-contributions with auth_id=1395
-X-Original-From: Peder Bergan <peder.bergan@gmail.com>
-Reply-To: peder.bergan@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Peder Bergan <peder.bergan@gmail.com>
+On Wed, 23 Dec 2026 10:26:40 +0200, Ivan Bush wrote:
+> Writing 0 to the low_latency attribute of bfq oopses if the queue was
+> switched to bfq while a removed cgroup had bios in flight, and these
+> bios are still not done:
 
-futex_parse_waitv() initializes each queue and all fields the wait
-uses. It checks __reserved in the user copy. A parse error frees
-the vector without using it.
+This happened to me on a real server, without trying to trigger it, so
+it is not only a theoretical case. The server runs Proxmox VE with
+kernel 7.0.14-36-pve, which carries a backport of 5e9220389920, and many
+containers. I switched a busy disk from mq-deadline to bfq and wrote 0
+to low_latency right after that:
 
-Use kmalloc_objs() to skip the redundant clear in futex_waitv().
+  CR2: 0000000000000160
+  Call Trace:
+   <TASK>
+   bfq_end_wr_async+0x41/0x80 [bfq]
+   bfq_low_latency_store+0x1a9/0x1c0 [bfq]
+   elv_attr_store+0x85/0xa0
+   sysfs_kf_write+0x72/0x90
+   kernfs_fop_write_iter+0x153/0x200
+   vfs_write+0x274/0x490
+   ksys_write+0x6f/0xf0
 
-I measured a mismatch on the first private futex across 12 pairs
-of single-vCPU x86-64 KVM boots. Median paired time per call fell
-by 13% for two entries and 9% for 128 entries. With init_on_alloc=1,
-the allocator still clears the vector. Both median changes were
-below 1% across ten pairs.
+It was not the disk with the root file system, but the whole machine
+still hung and had to be reset.
 
-Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
----
-OpenAI Codex assisted with coding and testing.
----
- kernel/futex/syscalls.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I then reproduced it in a QEMU guest (2 CPUs, null_blk) in a slightly
+different way: a task in the child cgroup submits O_DIRECT AIO reads
+that the io.max of the parent holds back, and moves to the root cgroup.
+The child cgroup is removed, the disk is switched to bfq and 0 is
+written to low_latency.
 
-diff --git a/kernel/futex/syscalls.c b/kernel/futex/syscalls.c
-index 2fa19d9d008de9..59f6a4356d2c51 100644
---- a/kernel/futex/syscalls.c
-+++ b/kernel/futex/syscalls.c
-@@ -336,7 +336,7 @@ SYSCALL_DEFINE5(futex_waitv, struct futex_waitv __user *, waiters,
- 	if (timeout && (ret = futex2_setup_timeout(timeout, clockid, &to)))
- 		return ret;
- 
--	futexv = kzalloc_objs(*futexv, nr_futexes);
-+	futexv = kmalloc_objs(*futexv, nr_futexes);
- 	if (!futexv) {
- 		ret = -ENOMEM;
- 		goto destroy_timer;
+ - 7.0.14-37-pve: oopses, same trace as on the server
+ - 7.4 without the patch: oopses in 2 boots out of 2
+ - 7.4 with the patch: 3 boots with 3 rounds each pass, no warnings with
+   PROVE_LOCKING and DEBUG_ATOMIC_SLEEP, all held back reads complete
+ - control, the cgroup is not removed: 3 rounds pass on 7.0.14-37-pve
+   and on 7.4 without the patch
 
----
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
-change-id: 20261231-perf-futex-waitv-init-once-2a62da952834
+So the patch fixes it for me. I can send the reproducer (one small C
+file that runs as init of the guest) if it is useful, for example for
+blktests.
 
-Best regards,
---  
-Peder Bergan <peder.bergan@gmail.com>
+I write under a nickname, so I leave out a Tested-by tag. An AI
+assistant helped with the test and with this mail.
 
+Thanks for the fix,
+24bit
 
