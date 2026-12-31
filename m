@@ -1,108 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798733134;
-	b=GLYnSkct4XIbtikNvMT8FW/YEfZdQ6YRBr9NWo75UnrlyGLk5F1YqMwLHK1UvqLe12L/
-	 o8b1YstS6z1d0Bi3/I+ZaDzbbGf4JGQ8mJ3R7S8SH0W6g/C/YUF3T2FiLhfdDxnd2UVfB
-	 RDA9zLxdSOEy10xEk/CR5tajlvevtfaJleYD9cb9/x4Pp1GaTZI3RIw3wo9Cl2WXVUrL3
-	 vF3y9ttsiq7maVR9QjcX73oqcyl3aEmdJoq8gb0lVwDFwt4k5afWcGu7yA1tOz11OcMyp
-	 bJ2GF4ukVLEmRc06Jqvw3pCRqGfadULbtACpz4lxtcAI/2ArHe2FGMJ37ZRWbJzkelQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798733134;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ls0zFl8Ma1BHwsEG+ReBI/J4WzmC9mneyyxsJ3lOg+4=;
-	b=v7UHaMMt/XQ0464H38mSTwcKCBLTTkyPE9fyOCys8/1lkd2LbV5e1f00ivTvbsoqx3PK
-	 T3y4S05TEeKg8Y6q0WpABpSV9xvK5ISiGdcdFR1++7OldAWu/JmcMTKRUrf4y0Zy/ViFP
-	 aHigz4EKFcbpi9BkgU5iokrEd1NjDEsB0Mwy9vgOcpXPR29BKv3s2pX1atdo512qcj4/M
-	 D7caZ7Gn50OFwbgcNdMD3rJ641lCx6BulhuXZERYijGBmq8qgLKQyw21AuCXlsNSCydl5
-	 MHcH2tCNMjgosRyTdcjVg7daA2n6IKq3xamyM43Rixy9iQIy7MM0wXw/2Pk7F4BeEGw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ajaJWzK9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.13
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011013.outbound.protection.outlook.com [52.101.57.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.59
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798733140;
+	b=4BIQaS8CyJATrK5tpZ1tIkjfBRUn6Fd/pdj48GUOlWe+Cs60L9ArPdkYkOdkfJI4PH4w
+	 +WVF/EkYEoOO1QgfVRM6Y31pI8GYJLjGD0/QnaVfUX1nrdTObFfRmTuBdgTsN+8dxt4GY
+	 ojInlyu7hmw+tY6DmkFJx36LTyslMRMMD1z/EnjM58UNKyNcLiZ7AAjIx0XIYS37/epsH
+	 u/sa8UcB0XtHs/sUHC76ly7CebQZK1rY0qaCP8UgYWGmbf5H60trY0c/VC5NnXM3yw3lV
+	 o4aMQSq2fZKsZ1vK53ZCAks3o81nuYjB02pQZxTp3dpD4WRfXA17Y7uOedPz1xvQfdw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798733140;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fBzUoPhNwJtiqwrspZBhqflLUbmscthOV1b3BLsedq4=;
+	b=wEa8uJvv1Nb7r5ScPzEfExqfgTC6eV2QqEoVyEVtP0IUy22XLrS8i1vB7LStR7lV+3wc
+	 +70Li/Lk+DfAezMZ8HYGNgiATrFdtLLjPJsXKd3Jp5GqrdxkQEHLNXXugm73qEbo6Rzo+
+	 BgEPrOvYCi63Bxv/JKEDsxuB+PIALtE3BX/TlJ8cJIMO3/Qhe41Y9OcC5ZDpsG5gzB8wZ
+	 BBAZd6V+5miSwdm847ebfNQd4Q1F/d8hsfu3B+lLwd+Q9g8nVE/ibzqUb3pVGoAEQsAsK
+	 xZMR4Gfv4rHEJWEY6YCKUfeKbBqvMvF4V287SfGyyV/yJFVR32hc5v9nOGAscJkeUmg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=hitmux.com;
+	spf=pass smtp.mailfrom=hitmux.com;
+	dkim=pass header.d=hitmux.com header.i=@hitmux.com header.a=rsa-sha256 header.s=default header.b=lDYvlAMy;
+	arc=none smtp.remote-ip=115.124.28.59
+Received: from out28-59.mail.aliyun.com (out28-59.mail.aliyun.com [115.124.28.59])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99425606A31F;
-	Thu, 31 Dec 2026 16:05:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99425606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53DFF606A685
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:05:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53DFF606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hitmux.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hitmux.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ajaJWzK9
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=soHzFJbVvzwzzsuKpx2lE/WpBa7F/jEhf5uorGTybia83hIGyHgr3dw3I6CETl5nK+dWHYxwccLjSXBfo4yZBxag4CnF/iwN9n1LtnIC0A1jZWsvOfYiLjVYI5dGEiTHdiuE8b76ChYaq525gYVG9nOX54JGhxi5HqSH5SPkrbC5k90EI9AXXBHip5yQk93gNnNOjX/wWiX/95/xtECgowZ2FbDRT+fbH4q01aC8yRPdQNzbA+qbvwZIaA/5GzTncFENT97FxX68SR7PZV3NhkZp749kOgDNpBqQX+/+Y6vIbWSKw98t6Qf6iq95NQmdPrbbssDmRv/pIc4XCsmPAA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ls0zFl8Ma1BHwsEG+ReBI/J4WzmC9mneyyxsJ3lOg+4=;
- b=c+bnAMJ0btJZjtyA4Rt3I2+GX35RFcrr7y2BEsSTXRMe5ZL2V0iHSA9ZYGo4rKamZSMS4SpyDQaHDgqgT0h8AnFvV9G0Cw68PJHDDm75KO7qN8AS2N5NRPG12WQvTOVcXN9XiZBfLlhgwlVF9n49nYhAtu+TseFILuCKM4ciBRLq4i6ccYBK/1cbJSigoLD+chfsOms9NquqNCo2m6GtMjoJegOyBrrQPh5IRvDyqm6IVpXlAMY9rRSUAFOBZ4KHLlg5Y8bEBkPUX2SubyoY5XOfBp8rE61VZ70jNZ/pPALTbjlj4L8zm3C0JXbkhzS/W976wy1GGLtBeIctP/G4fg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ls0zFl8Ma1BHwsEG+ReBI/J4WzmC9mneyyxsJ3lOg+4=;
- b=ajaJWzK9o6pkl79CIEYQot6C3nkUvSYoHEhwcSO7+rRDrgr1i0/L1LdRlpqisl1GTnbsjALvbKrJrjZlGk6P6LRsTFhQWm9gxL6orTHs18tZpAby4vGn+HuWeJxc3cTA3LwFQvno7Hy5lp60w7q+0ToHkWzfJZfQ1K1cC66GjLYEBcvEGNO5eSqOoOJtpHPLBuWPcrAO8553NhVTZ9P8Q8ZiP0Ud0RaPqHS23Yg/jYcWpBG7stSKvvNnBJgUp+s2v0s/3IAmhSytbpTeS0ufav2Raj6vZM2a7Sc7yhjXui6BNg7onHU9KJccc/bVni2Xsx4KZ85PCjBQXrk3NuWoPg==
-Received: from DS7PR03CA0036.namprd03.prod.outlook.com (2603:10b6:5:3b5::11)
- by SN7PR12MB6670.namprd12.prod.outlook.com (2603:10b6:806:26e::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Thu, 31 Dec
- 2026 16:05:27 +0000
-Received: from CY7PEPF000000F0.namprd05.prod.outlook.com
- (2603:10b6:5:3b5:cafe::17) by DS7PR03CA0036.outlook.office365.com
- (2603:10b6:5:3b5::11) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.779.9 via Frontend Transport; Thu, 31
- Dec 2026 16:05:27 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.160) by
- CY7PEPF000000F0.mail.protection.outlook.com (10.167.247.148) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.804.2 via Frontend Transport; Thu, 31 Dec 2026 16:05:27 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 31 Dec
- 2026 08:05:10 -0800
-Received: from vdi.nvidia.com (10.126.230.37) by rnnvmail201.nvidia.com
- (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 31 Dec
- 2026 08:05:08 -0800
-From: Chris Babroski <cbabroski@nvidia.com>
-To: <kuba@kernel.org>
-CC: <andrew+netdev@lunn.ch>, <cbabroski@nvidia.com>, <davem@davemloft.net>,
-	<davthompson@nvidia.com>, <edumazet@kernel.org>,
-	<linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>, <pabeni@redhat.com>
-Subject: Re: [PATCH net-next v1 0/2] mlxbf_gige: disable MAC after panic
-Date: Thu, 31 Dec 2026 11:04:57 -0500
-Message-ID: <20261231160457.538837-1-cbabroski@nvidia.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261216154348.7dad8b55@kernel.org>
-References: <20261216154348.7dad8b55@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=hitmux.com header.i=@hitmux.com header.a=rsa-sha256 header.s=default header.b=lDYvlAMy
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=hitmux.com; s=default;
+	t=1798733136; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=fBzUoPhNwJtiqwrspZBhqflLUbmscthOV1b3BLsedq4=;
+	b=lDYvlAMyBhhVsNQX2OhQOONn90VYjoSw+LU/FfvSoVGJ0mrVhB+efcdFrR25+GrHpht5enFmx37VrX+ZZCGLfNy8y4TTbD9sf+XUE4M8FwqDql5am2X/KEHwMKkHmZjeW58ujAV79AwDfv8DCb493nUf3pk5gTSYp3b6w4qrcb4/KwZJzgSzYMjiGhL4ilXQMtiWqU8vGICAu5S9vq7Hd2APCeUoap0xehxpJFbDpMncEE3g2ugBzrNNbZVMLyT2+0+0cQ12sBm87zc7wHnMu7j2cIpwvOp8MWtIDq40Ewvn/dYwmOLTW4unJ4fJM7LHC7IbhEHouL3hsnXpYAtOYQ==
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.0743664|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.510381-0.00773459-0.481885;FP=13686894662839462115|3|1|12|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=ck@hitmux.com;NM=1;PH=DS;RN=7;RT=7;SR=0;TI=SMTPD_---.kabSu2j_1798733132;
+Received: from hitmux.org(mailfrom:ck@hitmux.com fp:SMTPD_---.kabSu2j_1798733132 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 01 Jan 2027 00:05:35 +0800
+From: Cao Kai <ck@hitmux.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: Michal Hocko <mhocko@suse.com>,
+	Zi Yan <ziy@nvidia.com>,
+	Hui Zhu <zhuhui@kylinos.cn>,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	Cao Kai <ck@hitmux.com>
+Subject: [PATCH v2 2/2] mm/compaction: check MIGRATE_MOVABLE freelist before taking zone->lock
+Date: Fri,  1 Jan 2027 00:05:30 +0800
+Message-ID: <20261231160531.639079-1-ck@hitmux.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261231131803.567383-1-ck@hitmux.com>
+References: <20261231131803.567383-1-ck@hitmux.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,44 +66,100 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY7PEPF000000F0:EE_|SN7PR12MB6670:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0c20793d-24ed-4504-1218-08df6757e2b8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|23010399003|36860700016|1800799024|376014|82310400026|18002099003|22082099003|10067099003|261026140227099003|261022105027099003|261028144727099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	9aVyEj0qwWRK5qkGxEL9KEsJ/MDp79R8kUDHs0PTLWYaLRCIi/S/iyVa9wAwIpcOijcoKl8l+NRr4eGPKwrmb+7e6ISVJYaAzlLzFetsqjnDis64nH95JQkN0DT40zAMwrg37De4CoMuPaS7EwpGpFt+cmT53smLUARkI2GT5A/gNZGjNd5lRiL9QsA4V4uUGTSgng+LZManrgEy1ZIW64s3ar577h2NpkGPN8ne67mf/lzyYMmq/ca8mJrQQu/QHB4+c5oj9ME/7CYBpYzRuPKR0a0hE8DSklc6TV+9OUs6IivfJxLDgfaae9GGKQzdu3MSHHr2gpZ21uK8tS+P7x8NHYNf1CeP+VEmLTRE/vpTZF4VF4vvSEGkSrSzj6uyWgWg/bzeFMFKVo1oDMQarDW0fCM5g3qVrmW2tMZNHixy8vylds0MihHSJbTqw0iSS5UeUVmLHS1qPuVJqIxCnZOOnaRGL64P4gwTIDPohA7MCj3Y4ryjYLICAxxAyx6YOFXEGTUi9AQR5+K/hH34EH0JOQFrNQK0rnR1/49XEaFUc3cUN06exlvTkqsgWDVHTodZ8c3F1/QIe5vs7i6IF4sE2rWjeTzvZTDSR0EOiUajA8JeQsOfEpmqLq6OelJ7mQNnXRe/EjG77EO3cX7Lnpqz/JPE30nf7mX6PAIDsjsuSLPmm0dUTOO8dgZIEPlv93kl/1OSRD0StCo+VjuhGg==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(261223233116899003)(23010399003)(36860700016)(1800799024)(376014)(82310400026)(18002099003)(22082099003)(10067099003)(261026140227099003)(261022105027099003)(261028144727099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	nE9Awn584aPCH1xxkKNWk7GLDAi2NoReq2S/AgSn1G7QwlUoef1kIw+azBrkDbxN0gq3o4K9fwusJpfOWvWEC4t6Yz65ZuTkB+9+YGtUWpZrnJpmWGaXexLDPOs6Y+jxbnx5ahBiwW8cARLF+FIICcyJG1SYEVbpmAD/vuppAgLgxG7ge8ZegD+FyfQWIrqAGZ1lzQy+mGH78uwz9hk8UMJsD3z1EQ+gWVg3Hi2x1yrB0/Z+85XkyD7WBjCtlDkY6xrZebd1cSAlqF5rndfC8ZUbG07B31VrAH47DlkA5Ap2/DBtKHpvCz/OOvDwTlqujBsw5ke+vbgONtSNSB3IsySKlQYiyWKG21ZsTSiMegbwmHvjDeQQlVJPUgg/sabm5kf4GOCaJyztb1DmQYb+Vy1+6VxItirjycrNT306KX7hIZwl/e+nSpQukBfhB3E+
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 16:05:27.2422
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0c20793d-24ed-4504-1218-08df6757e2b8
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CY7PEPF000000F0.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB6670
 
-Hi Jakub,
+fast_isolate_freepages() and fast_find_migrateblock() currently check
+!data_race(area->nr_free) before acquiring zone->lock, even though both
+functions only scan area->free_list[MIGRATE_MOVABLE]. When free pages at
+a given order exist only in other migrate types (such as
+MIGRATE_UNMOVABLE or MIGRATE_RECLAIMABLE), area->nr_free is non-zero and
+compaction repeatedly acquires and releases zone->lock only to find the
+MIGRATE_MOVABLE freelist empty.
 
-> These patches fell between the cracks.
-> If none of the AI complaints are legit please update the commit
-> messages and repost.
+Pre-check data_race(free_area_empty(area, MIGRATE_MOVABLE)) instead so
+empty MIGRATE_MOVABLE freelists are skipped without taking zone->lock
+and without touching area->nr_free, which is updated for all
+migratetypes and typically sits in a separate cacheline on 64-bit
+systems (verified with pahole on x86_64 with MIGRATE_TYPES == 5:
+free_list[MIGRATE_MOVABLE] sits at offset 16 within struct free_area,
+while nr_free sits at offset 80, 64 bytes apart and thus in separate
+64-byte cachelines).
 
-Some of the complaints look valid; I'll work on v2 and post again when
-net-next is open again.
+Keep the data_race() annotation added by commit da6d4940b75e
+("mm/compaction: annotate data race for zone->free_area[order].nr_free"):
+although free_area_empty() uses READ_ONCE(head->next) via list_empty(),
+locked freelist reorderers (list_cut_before(), __list_cut_position(),
+and list_rotate_to_front()) update freelist->next with plain stores, so
+data_race() remains necessary for KCSAN. Any transient false-empty or
+false-non-empty reading remains benign: both helpers are opportunistic
+fast paths where skipping an order simply tries other orders or falls
+back to linear scanning, while a false non-empty read merely acquires
+zone->lock and observes an empty list.
 
-Thanks,
-Chris
+To measure how often zone->lock acquisitions are avoided, both helpers
+were instrumented on linux-next (next-20261221) in a 16-vCPU 3 GiB KVM
+VM (single ZONE_DMA32) under order-9 THP direct compaction. Each run
+pre-allocates 48,000 tmpfs files and 1,024 pipes, drains high-order
+MIGRATE_MOVABLE blocks by touching 2,500 MiB of MADV_NOHUGEPAGE
+anonymous memory and punching alternating 4 KiB MADV_DONTNEED holes,
+then unlinks half the tmpfs files and closes the pipes so non-movable
+and reclaimable freelists remain populated while higher-order
+MIGRATE_MOVABLE freelists are mostly empty. Across 5 runs per workload,
+each ratio below reports (lockless pre-checks where area->nr_free != 0
+and MIGRATE_MOVABLE is empty) / (all pre-checks where area->nr_free != 0),
+i.e., the percentage of baseline zone->lock acquisitions skipped:
+
+  12 THP threads (64 MiB each) + 4 concurrent slab/pipe churn threads:
+    fast_find_migrateblock(): 1,297 /  4,678 (27.7% skipped)
+    fast_isolate_freepages(): 2,611 / 53,953 ( 4.8% skipped)
+  16 THP threads (48 MiB each, no background churn):
+    fast_find_migrateblock(): 2,552 /  6,846 (37.3% skipped)
+    fast_isolate_freepages(): 6,122 / 48,022 (12.7% skipped)
+
+Signed-off-by: Cao Kai <ck@hitmux.com>
+---
+Changes since v1:
+- Rewrite the benchmark/instrumentation description to remove shorthand
+  labels ("720 MB frag", "5x 1T") and explicitly explain the workload
+  setup and lock-avoidance percentage definition per Dev Jain's review.
+- Update instrumentation counts to the 16-vCPU 3 GiB KVM setup.
+
+ mm/compaction.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/mm/compaction.c b/mm/compaction.c
+index 6cfc3e063..87966cc7d 100644
+--- a/mm/compaction.c
++++ b/mm/compaction.c
+@@ -1605,11 +1605,11 @@ static void fast_isolate_freepages(struct compact_control *cc)
+ 		unsigned long high_pfn = 0;
+ 
+ 		/*
+-		 * Opportunistic lockless check.  A false non-zero is fine, we
+-		 * inspect the freelist under the lock.  A false zero is fine,
++		 * Opportunistic lockless check.  A false non-empty is fine, we
++		 * inspect the freelist under the lock.  A false empty is fine,
+ 		 * we just miss this order.
+ 		 */
+-		if (!data_race(area->nr_free))
++		if (data_race(free_area_empty(area, MIGRATE_MOVABLE)))
+ 			continue;
+ 
+ 		spin_lock_irqsave(&cc->zone->lock, flags);
+@@ -2040,11 +2040,11 @@ static unsigned long fast_find_migrateblock(struct compact_control *cc)
+ 		struct page *freepage;
+ 
+ 		/*
+-		 * Opportunistic lockless check.  A false non-zero is fine, we
+-		 * inspect the freelist under the lock.  A false zero is fine,
++		 * Opportunistic lockless check.  A false non-empty is fine, we
++		 * inspect the freelist under the lock.  A false empty is fine,
+ 		 * we just miss this order.
+ 		 */
+-		if (!data_race(area->nr_free))
++		if (data_race(free_area_empty(area, MIGRATE_MOVABLE)))
+ 			continue;
+ 
+ 		spin_lock_irqsave(&cc->zone->lock, flags);
+-- 
+2.47.3
+
