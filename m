@@ -1,93 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798686676;
-	b=wKoIob7v1IHRaazTZlczJ6zlU8aLHw8C22DS+qP5TlBoeh5XvS7CqrxXzJq0kE2SgWz6
-	 2KJeimNB3usbVF1P3nvXpEpl1eOrlp9xZJuIyYQoicNVp6vzQYr4k2vSx5lyCQJvYAp+p
-	 Dkx1XrNWM4kFlmkcceuXKxTEy7fsr0r5GN0ovKAX9uEspmHISZektmOvr58WlWN7DuqET
-	 Cnyyg/0MCaL8V5KQ1uNQWAybBvhDUFUQ6shelrtoW9bvDyy84UFXbgK3hW4u1nGy7KGnT
-	 x44ae2Go6mEQnamwP9vkUs+CriE19uUnSl/34TxVjuTUnVcvn+rEcgdG4BzdkcHPGiA==
+	t=1798686910;
+	b=LavmdV5f5LHBKp6KxQNd2Fwxum7m0ZNMrfrsJTVq5m60ivwWlXpVUYaIJmL40VqgxTqo
+	 VNwOCzzbu4i568jubX6KDnFJl69oJm8a1uTCH94I+uD/N4hNghnUHnm2p80k05qX2Mv8U
+	 P6L/VuVHn0hU/32fCzVs7g+Da6EKKoVTiE+DMETWRFplerbp37qNrLrNmnz1cbBMmwKBB
+	 xQtN8zYUb/BtpONMjLwnaRq4wl3nEerFZgm0qaNtAgQ2fiP6X/Rki7kOgNQs22STykxEd
+	 X8Vg99skvQib3v3jKNfB9/3l8DmSblavouTAmasKHseGLs0WRigA/YdCC8r8cPYy4oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798686676;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798686910;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ck4ZoL1QxdqNiFjOSR7Cbh9+BnAzonF0rfqwSjRSQHE=;
-	b=bGEfcqOSVtmR4QyjB5w6RkT3WPfNmrlxFzUECWJKlxvYenStKoJ0W6Ru+5sM9pdS61Ip
-	 SZsot9JDhVoYBew4y6nqU1oiuLRpAaAuiHePeqS9XOanILSUhT6ZtkcKLVn+Z8FwiZvkg
-	 rEIX+PbUttsrDI5qRu2IzJ4rjFXuAfEAYpO2U+PuvivbrQoY/xqyPPqW5lsHIyB+Ix5Lo
-	 2FNYpHPRs0ZWOz6jr13TDHIDar19A3VCgTJVIMd9ccT54wnDdsHrLR4tJIZgjKQmLZoiB
-	 2QiBcyT7N6c5krdAMePvAsgmWSRbh1XdsOAxaChZwNZ44JApseCD1fm2gXw1Xuh/M5A==
+	bh=f5N7VrWwp1tTfyHphUZCnBhAwRS4iAKHA/u2sC+RvRA=;
+	b=c1C0nEYm2PyHgLz9kU+JoRFxhrkWqqhA48Uicg6banK0BergfkFFTyoxOsh/6Bdnp6fR
+	 OevR9BXiKdiKyLH7EHsRjogNwqq7p4bf7G0n6GMpY3qTkkpLOBiK4tWAHLwiVqQvxI2vC
+	 R7pxE6J8jZ3s5ZzwO7gujnPqWPWVVPJryr642N8ml/OyNinXgtRTu03bhmlvD1fVeqVyZ
+	 p8Utwy/u+++1DkmYM1J5b8jVFad+aysCsIowDBHXL95Lt/1/pclQqnukF5YI5SwqsrTq3
+	 JllvUEIFvEXmm64BYx7gDFrjg3PUeHIzJiNUCNW4RBAtnGMGGsXEFnQxPd7k/SwEjTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="OrE3/Vx0";
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dsdvTUnu;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E40A2606A684
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 03:11:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E40A2606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68705606A685;
+	Thu, 31 Dec 2026 03:15:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68705606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OrE3/Vx0
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3bb88bc379dso3853690a91.3
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 19:11:15 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dsdvTUnu
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798686675; x=1799291475; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ck4ZoL1QxdqNiFjOSR7Cbh9+BnAzonF0rfqwSjRSQHE=;
-        b=OrE3/Vx0Tqa7ZXc28rkGc9ge5nGVsoigHXoCanjVQ4h8UPEPW882CzKiYVApLeLfJh
-         pbh90KE4pOJV3PNWqxkV7nOVibqhH7rX0U/RCaf1Gbi68XxQFIVUB6tIwCjO+tX/33gh
-         VD3VJEmMK7YPW3lNEx4z/yVkLOvxFs0Lqerj0AVkQjaC3kNiT21pRw72SCHmi1ng6G+a
-         frGI47PDhZX/aQWPlNvGxPQbQnHx5KAJUdqCjLZ3JvvGQxOfBOD74J4rCfq11pJStg1c
-         RbKY34v73KJcLCPnJVjYKDLR1ryGLzf5S3xeT4powWXCbHKCUm6Ur4ZSpD8AM9xQ9WGV
-         ofVw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798686675; x=1799291475;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ck4ZoL1QxdqNiFjOSR7Cbh9+BnAzonF0rfqwSjRSQHE=;
-        b=SVusDF0PJTZifItjPtwA/086kxf4/GZs3QB3LztW/sJFEgZZ0z3nv4kQ/SLn6xCzZq
-         Vy+xfBS2Mv0jhSqYOwpIN01ilxcJCSBO0kH9Rfon7AOfL/8mZ/psH+B3g7XGBSVHIDLq
-         l/+v6MStJcYpyl18Bb4MxR43AugJ6I4JbLlwEa+rtC1idmqNOTurqoxiZfFO61ogqDLO
-         NhBQ8J20zrYmG6HDLW52JaKreUncxYt3NJzbevkeV/u1HtO1+HM7NTJDeTyH+y28/m18
-         a0yzlQ1opw8GyKqrPkg9aQgHU9/9+JL5p9LbXC5QRJilu1BuO8iBuHNflr3+wuaVZZCw
-         2pFA==
-X-Forwarded-Encrypted: i=1; AL+hErHMfF805tck7AbVnUbBr5yiCsvlPnacplJl3C2MOx2bLH12WpYaY1bfcmSAKtx/wOsbgZt2U+eYdaIZS5I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4ZYiB/AoEyYuTaH/azqL0Cnx0OEZUdqn05rwLk0PCevs+3Zdz
-	Mj/O+QB0NoYaO4rPDLW0XL4ZtocgO/q7p7vRTDeRugLQW+LtPPhOxvtW
-X-Gm-Gg: AZFdTZeRMrVqBo4vRRtugFwFC0tGsiO3eEDsye7mHU0mERHkk/hWdYgkg/BawJ5rHjJ
-	BqlQ6y48/5zQqFLEtDZBcIwwH/MI0eH6hYYkxeuFKCsfV80Nd8K9CrXQA5FMP058zqa1gcb0T5g
-	V4EYtno3Z0d0cToDvbj/DkFGP8hkR4iUhgsXca25HdlY89K/fgtB/GitGzbonoLEHcC6lewoIgc
-	ePU8w3R3zdRzlmjr641A6qqkfR9WDKw0gtXrgCzOwef9SZRYOp+dZ/1ZMSUbPtbZOCHiHCQonQa
-	iCsvzZBdQasD9PqR20wARrKDrCCxURM0h/7XRBosNupYhIV9ZFfOFkM7PCK6/KuyaWQIN26oQku
-	4Cxo04X/I2mRXqiB5wnPOH/AF8axZEbPhiNNr4SRMvMvooqerUlyoDxA2R5vkjaSFWw/8baBwWt
-	b/f0Iye+8DZYRqyDGF7aSy+5LUjDZfFmZNcho6MgowgACNzdYcdz3CUOkZtBYqarRNUxhwqWKHM
-	DCSXA63mWI24HvMcKs1CGjJkOclRwbBDT3lZzB2grw4eprM9P+3+9DhWXYkGHxmklXhSCdG7W6F
-	HU4qDVoK38expwxNhqLB9PXwmyTgj39pIAaKsHt3Y0F0SiiMIGv9IWw/AAEEbiHI3uSdn249OLr
-	mQeN2d6Ilsg==
-X-Received: by 2002:a17:90a:ec87:b0:3bb:f37d:effd with SMTP id 98e67ed59e1d1-3bbf37df437mr15039014a91.19.1798686674939;
-        Wed, 30 Dec 2026 19:11:14 -0800 (PST)
-Received: from localhost.localdomain ([112.10.199.210])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bc3cbbeca6sm31537660a91.0.2026.12.30.19.11.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 19:11:14 -0800 (PST)
-From: Qijun Xie <xqjun0315@gmail.com>
-To: rostedt@goodmis.org,
-	mhiramat@kernel.org
-Cc: mathieu.desnoyers@efficios.com,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] function_graph: Check the depth limit before matching graph roots
-Date: Thu, 31 Dec 2026 03:11:10 +0000
-Message-ID: <20261231031110.515885-1-xqjun0315@gmail.com>
-X-Mailer: git-send-email 2.47.3
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798686909; x=1830222909;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=f5N7VrWwp1tTfyHphUZCnBhAwRS4iAKHA/u2sC+RvRA=;
+  b=dsdvTUnuchHJuW13SLx46me/ZczOEgFLXuDjf3JVOLnLNbkxfoXTtDFL
+   2rj0uii80a5jDz73o3V5JxrWf8wW0PePwad1KegMGYKSNLJFsD6j6Tojh
+   HjdR74Z5dN+uvYfMYwMghqrMfhq93tHiKKPvqNoUpRDu3mxPuPwqBeXQh
+   nW74U9cg6amCb5ZX4pQwu7mFD6yZmm3pvCOINEArNbaXKZ9n7bI1kXr90
+   Zy/DGWNtpg1AeXMEJjPHLPySB7sv2VqtpTCtSJlC93PLMNtm2w1hsMtKa
+   lUZVWIekfW/KwEmJfjDIp9W24h0xjl1N9gEcgpdHeYaiJT7KQRIYSIL5h
+   g==;
+X-CSE-ConnectionGUID: AmNWaRKcTjWTE+Gx3ZsPzA==
+X-CSE-MsgGUID: JhhJAMJuRqKwT0PfAB6CWg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7741036"
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="7741036"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 19:15:09 -0800
+X-CSE-ConnectionGUID: F8/mjpeqSXGtzM+0XXC8ow==
+X-CSE-MsgGUID: gybUmgNDSTyDT51UJ9zOxw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="17623246"
+Received: from linux.intel.com ([10.54.29.200])
+  by fmviesa003.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 19:15:08 -0800
+Received: from [10.247.41.227] (unknown [10.247.41.227])
+	by linux.intel.com (Postfix) with ESMTP id 1AA0320B8CEE;
+	Wed, 30 Dec 2026 19:15:05 -0800 (PST)
+Message-ID: <68ccdd06-b94a-4873-913c-85d0e991b354@linux.intel.com>
+Date: Thu, 31 Dec 2026 11:15:00 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,51 +76,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/5] pps: generators: fix races in enable, disable and
+ removal
+To: Rodolfo Giometti <giometti@enneenne.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Thomas Gleixner <tglx@kernel.org>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, david.zage@intel.com,
+ weifeng.voon@intel.com, hong.aun.looi@intel.com,
+ christopher.s.hall@intel.com, khai.wen.tan@intel.com,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261224170008.2261788-1-khai.wen.tan@linux.intel.com>
+ <f4e959a1-a389-4839-8c52-20c1dde56a8b@enneenne.com>
+Content-Language: en-US
+From: KhaiWenTan <khai.wen.tan@linux.intel.com>
+In-Reply-To: <f4e959a1-a389-4839-8c52-20c1dde56a8b@enneenne.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Two function graph tracers can share a call depth but have different
-function filters. If one tracer accepts a call, the other can first
-match a graph root in a nested call at its depth limit.
+On 12/29/2026 8:16 PM, Rodolfo Giometti wrote:
+> On 24/12/2026 17:59, KhaiWenTan wrote:
+>> Voon Weifeng (5):
+>>    pps: generators: serialize sysfs callbacks with ioctls
+>>    pps: generators: reject opens and report a hangup after removal
+>>    pps: generators: handle character device registration failure
+>>    pps: generators: cancel TIO timer outside spinlock
+>>    pps: generators: stop TIO driver from writing pps_gen->enabled
+> 
+> Isn't there one more race, in pps_gen_tio_probe()? It registers the
+> source before the ioremap, hrtimer_setup() and spin_lock_init(): what
+> happens if userspace enables the generator right there, or if the
+> ioremap fails?
+> 
+> After 5/5 pps_tio_disable() writes tio->hw_enabled and not
+> tio->pps_gen->enabled, so can you add a patch on top that registers the
+> source last? Something like this:
+> 
+> 	platform_set_drvdata(pdev, tio);
+> 
+> 	tio->pps_gen = pps_gen_register_source(&tio->gen_info);
+> 	return PTR_ERR_OR_ZERO(tio->pps_gen);
+> 
+> Ciao,
+> 
+> Rodolfo
+> 
+Good catch. I will be adding this fix as a new patch in this series.
 
-For example, set max_graph_depth to 1 and set_graph_function to
-__x64_sys_dup2 and ksys_dup3. Trace ksys_dup3 and __x64_sys_fcntl in
-one instance and __x64_sys_dup2 in another. A task calling dup2() and
-then fcntl() can leave an unrelated fcntl() in the first trace.
-
-ftrace_graph_addr() sets TRACE_GRAPH_FL for ksys_dup3, but the depth
-check then rejects the entry. No return callback will clear the flag
-for that instance, so subsequent calls look like nested calls.
-
-Check the depth before changing the graph filter state.
-
-Made with an AI coding assistant, reviewed by the submitter.
-
-Fixes: 12117f3307b6 ("function_graph: Move set_graph_function tests to shadow stack global var")
-Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
----
- kernel/trace/trace.h | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
-index 748cab355b..1d81b365fb 100644
---- a/kernel/trace/trace.h
-+++ b/kernel/trace/trace.h
-@@ -1218,12 +1218,15 @@ static inline bool
- ftrace_graph_ignore_func(struct fgraph_ops *gops, struct ftrace_graph_ent *trace)
- {
- 	unsigned long *task_var = fgraph_get_task_var(gops);
-+	unsigned int max_depth = READ_ONCE(fgraph_max_depth);
-+
-+	/* A depth-rejected entry has no return to clear TRACE_GRAPH_FL. */
-+	if (trace->depth < 0 || (max_depth && trace->depth >= max_depth))
-+		return true;
- 
- 	/* trace it when it is-nested-in or is a function enabled. */
- 	return !((*task_var & TRACE_GRAPH_FL) ||
--		 ftrace_graph_addr(task_var, trace)) ||
--		(trace->depth < 0) ||
--		(fgraph_max_depth && trace->depth >= fgraph_max_depth);
-+		 ftrace_graph_addr(task_var, trace));
- }
- 
- void fgraph_init_ops(struct ftrace_ops *dst_ops,
+Best Regards,
+KhaiWen
