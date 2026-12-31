@@ -1,75 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.59.177.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798699459;
-	b=fgqUDwNrDirEwoncK6OcFGSZyV1MkKeEzN3ib7D5bpGqbYECGZnJ7tq81IX5YWlXNv4O
-	 UQ/rOF4u2g1w5ng3m0s4pqnJYq7IaxHd9kumdSOeqXPkYCdX6XmIf6AnnAUsSsyukc2CA
-	 2kJ0kR6PqU0rhhfUVwypHTU7+xERoscdE8CS5mQW3W/GYzEeundXyvp8A2iHXEChlhzwD
-	 SWU6qHnwRF65tyai4qQcJKc2T5UaCn1B8mdouClt146242kXjOclyozl89uPNNplbN+IF
-	 JG1X5B9+6AUJLiruvEmNV81JyohVUP2vRKHqO2Pj4tHXOSzrbdy/auftd8ezQ0K2O8A==
+	t=1798699556;
+	b=VBlZMbP+qwjM2kMtlG2RADaHfDERbjbNMuuXp59J1dIeijGBxD98j66pVlYiEGVuxjqu
+	 w8Bucc2a9d9AsE7pdfVjzqCa7jmwrQq+a04WX3REGRhZsLHqSo3kt2oisp3A7pfFjKDNw
+	 2FP4WrJ5lVnlHu8EjyyZCElCc9Q2ifEC+7xqKEY0X3kXkfn4oQSU3lDUIY0rV1RcgEyw6
+	 f+IC98o3szE+iOjvX5yrzegGnO2ox2UYm0yU0bJ6vRvwjz1wevPBh4419dapTo8eHzVZB
+	 lg6rCjxuuunt9weIwtZbgn3JHL0yyQ7G81YDe366VrCHGK6ZgiLGrkrfypWikYbt++A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798699459;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:x-originating-ip:
-	 Content-Type:MIME-Version;
-	bh=QoNnG4DWR6S6MOWSx5wV+oigU25OOA9iSSwXByKablU=;
-	b=HNBN+7RLLZUwhChEIwvt32eD5Tdh3VwnJy71Ii9ZADlITebCTxD/DTu+I6t5KH6TQEdx
-	 dvC7OYdarjoLuW6hIRiksWntTAQb365ZFs+dRz34P5swwNOkm2GDqyqzryR+tXu9hESKX
-	 kPXY/SRCMwshvblJTKwX3IX7x/rffr4rEfJAO6NyIlA2gh+qqU3Lg3wjvGzeQXLPxepEC
-	 ly864FOWrHap9Q/ojr8BNwiQMEMHT7IBmp8G2SfzC9Ik2VFG0yLuRsUalMnogYVHBRIxp
-	 PwZai1t+86VpRorHb7Vg1ut3hqEruuVwKLZrYo+b73H2AJRH1N3WIJDg4i0XLNdZRfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798699556;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
+	 X-QQ-RECHKSPAM;
+	bh=HCf47t2JeqmkwrWwKuIH41HLAKobzDp5BLZnSrAphL0=;
+	b=Rw/57GDNAw4xawJnxrCxRFOohZOkFzaqLbFWSRAPeHH+qdYHuZkwJ2aLbpgYp0cWxbhE
+	 065q3Y4262L7a1O7Wqj0ewkkKjfPk/C5zTMXaT1e6k9lhlIOrlH/pToxbcW43f+c8VFem
+	 IqYCqAUBEe8517y0kJLV1yDAVZAxx+2qR4FOQnw7HZ72cGVnnLLbD/YNEVtGLU0DjKXwh
+	 tiNJRSmVE7lRcaJiZ7MKCZTT3W/Hr8X+cCxsXZ78P/RgHbo1AQkNLqMRjfKUxpIKqlIav
+	 CfaczrQRxes6OyAJxcyxZ7ScEJvBeekEPyz+8rCFNkXiKiyObTolEnnu9f5uBIuAMow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=vqWi8afP;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=radxa.com;
+	spf=pass smtp.mailfrom=radxa.com;
+	arc=none smtp.remote-ip=52.59.177.22
+Received: from smtpbgeu1.qq.com (smtpbgeu1.qq.com [52.59.177.22])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7EEC606A31F;
-	Thu, 31 Dec 2026 06:44:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7EEC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=vqWi8afP
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BV6hxNgB607216, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1798699439; bh=QoNnG4DWR6S6MOWSx5wV+oigU25OOA9iSSwXByKablU=;
-	h=From:To:CC:Subject:Date:Message-ID:Content-Type:MIME-Version;
-	b=vqWi8afPxI1Klxhl7niKzw2c6s8TH3IcpMkcmRRQDoOe3l9uj8q+RTq5UN6LLMYxh
-	 YR6BZjbo+SbZzyRGXD+4GLXlqfRCQVqEBMGwC8SqRysJa5ONIFxtRaxjC+U3UCcWyW
-	 Rc6/Ay2wA0FZMCc6x68n2AaBd2VKfKrGHi7+G14mSTFCCjxBst4Cmi7CYjouf9z6hN
-	 o7ZywkXqMZdTYzGwJ1Gni3blaKzDErku4qoL0GRFRfwwq6mFLto6AUXdCZGM8WWvH1
-	 F7nMMZ/RMeggMr2HbANjVCSY5F7ZJ3LjG0xMlAHZBr5I+BRSf7O1w7UGBhzKGKHDqX
-	 l8y/ESdbi0YHw==
-Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BV6hxNgB607216
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Thu, 31 Dec 2026 14:43:59 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 31 Dec 2026 14:44:00 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Thu, 31 Dec 2026 14:44:00 +0800
-From: Kailang <kailang@realtek.com>
-To: "Takashi Iwai (tiwai@suse.de)" <tiwai@suse.de>
-CC: " (alsa-devel@alsa-project.org)" <alsa-devel@alsa-project.org>,
-	"linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Speaker no sound on  HP Pavilion platform
-Thread-Topic: Speaker no sound on  HP Pavilion platform
-Thread-Index: Ad2Y8fG6y4ooATeXQ5SygPoMrFowWQ==
-Date: Thu, 31 Dec 2026 06:43:59 +0000
-Message-ID: <1d649bdcca8a44d592668e49299e098b@realtek.com>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
-X-MS-Has-Attach: yes
-Content-Type: multipart/mixed;
-	boundary="_002_1d649bdcca8a44d592668e49299e098brealtekcom_"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 488A0606A683;
+	Thu, 31 Dec 2026 06:45:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 488A0606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
+X-QQ-mid: zesmtpip4t1798699503t045198c1
+X-QQ-Originating-IP: PBVS57U8pewdt73/2ckCVgxycuF8reBmNQyXcE6WGGQ=
+Received: from [192.168.30.32] ( [localhost])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Thu, 31 Dec 2026 14:45:00 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 4524809507546982640
+EX-QQ-RecipientCnt: 25
+From: Xilin Wu <sophon@radxa.com>
+Date: Thu, 31 Dec 2026 14:44:31 +0800
+Subject: [PATCH v2 2/5] drm/bridge: simple-bridge: keep CH7218A powered for
+ HPD
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,52 +54,359 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261231-b4-ps786-dts-v2-2-c78590cc480e@radxa.com>
+References: <20261231-b4-ps786-dts-v2-0-c78590cc480e@radxa.com>
+In-Reply-To: <20261231-b4-ps786-dts-v2-0-c78590cc480e@radxa.com>
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Robert Foss <rfoss@kernel.org>
+Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Songjun Li <lisongjun@radxa.com>, Stephen Chen <stephen@radxa.com>, 
+ dragon@radxa.com, Xilin Wu <sophon@radxa.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9336; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=Rgc2YCSRH0znM4MfZOJtaukElZI0F/09Y+BJ6xvPvnI=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNmmPx9ryNpGbhLbeWnf1oSLER1bFhhMiTz9TsUytlH0Q
+ +3vS47+HaUsDGJcDLJiiiwK8Qxz2Stzrz0VK9WDmcPKBDKEgYtTACbi9J3hn9o+Y02FVb8kDySf
+ y1bX5FmafSFUU0WygdHiQrb38XORbowMHVd0RG0igjzFUkVl1sxSttwhF7exW+T0/mBr/en82xU
+ 5AA==
+X-Developer-Key: i=sophon@radxa.com; a=openpgp;
+ fpr=205F009D07796DD6E516752E32C31567AD9E324E
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: NJUpruR5GkPls3cegVRLbL80DB4AvpmpIzR0BLnj5IzXHDKmQuKH0I45
+	eujV4zAkDrOmBb896jL4PxEsL+eSeBZA0a+PfRibdi/mAYesYXI2OUyipHlHe64NEm6B0Am
+	4Hpwcn9fAO2utjksc0nSXcuZPkgCq9lGVuPPVShBin093JfpxwpETKMXD1m7UTwCeHoGRox
+	a/aBVJsC8jZYEaruJnj8jHTQEuy6HVTHkmp7kYe3RfP6uRqk3bokBP3zdx87ZssZY0gkQhm
+	hittTSh6AiqZEK20UNFJZnuodyUqIs4GcPUtmnOes4FgTfiMksxdwiGPp8Mecvx6gEUI98l
+	CVk05CPtr9kHoVdukeRSu55wfgPy2s+sUCnzESdNBVkVA0qmkgItPqkXNnmrR/eJHgnw5Qv
+	LBIgd1tirCarSzdP0gQNn7TNqVRos5z0YmVJVDUhPNYJRwa6ImFsueZkEbZlCUF1uxIrJiL
+	Mg8Pl2Rj4lFpIEd32wvmQgUp/CCTafIbV7lfyzdW3rL9uQLC45nLL+OuNrHtndMsRP64na5
+	ohooeQJkxwreTdnFxhI93FRrHYQKBMT9z4THwFEs9ISwTL7piiCl4NCXZ0ebeyaNobvBIor
+	9vmHt04YgrSY1PgnmecsjkjktRlroA06cKD+sTh5quX71Zr0VFf48iCQrrEs8FLXsZl7tz6
+	aqVaJ7GaO/ZqoqVde+dZW6wBfCEo5pkqCT9GQ++TKzEA+YuJQS1LahvYByC4gNIIdtrzeNQ
+	sJJ1ZUK11WA0HHBrta7Nls1TyCkWWvhKGaHKPig7fWq/TWshDb/5e6xcJy6QScCeM3xGEqQ
+	TsZ8Iy1OlLGg/uMflntk8xRA3WQ4c19u3zhuoaFMpPVNQIk6s95dhkp0WZO/sRVbnJhJmPw
+	Sp+Lm4yBFhQNjpoZUNHwWT4+00jACnZyRsCjR8fjjwqo9B39LMiXtntgGEL9Lj4nlu6yuUw
+	4L7CiYY0WdsaRWiVFyAyhmzhHkvYXcRcNPIHgWWKGdfKVC6AV5dSnWEcXEC3GqLQiW8EiVO
+	erIh7djf0p0nV/9MPYXigmvCm/+mU0Cjo+7kb54fLdHJq6iPhKb6GzBbRwY29N73z/Z1BmJ
+	A==
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+X-QQ-RECHKSPAM: 0
 
---_002_1d649bdcca8a44d592668e49299e098brealtekcom_
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+The CH7218A needs power to signal HPD and respond to DisplayPort AUX
+transactions. On the Radxa DragonStation 6, the display remains
+disconnected when the bridge supply is first enabled at modeset time.
+The source needs to detect the sink before it can select a mode.
 
-Hi Takashi,
+Power the CH7218A before registering the bridge and keep it powered
+while the output is blanked. Use the regular system sleep callbacks
+so that GPIO expanders and regulator suppliers on an I2C bus are
+still accessible when the bridge powers down and back up.
 
-HP Pavilion x360 14m-dh1xxx (103c:866e) codec:ALC295
-HP Pavilion Power 15-cb0xx (103c:836b) codec:ALC295
+Link the display controller to the bridge so it suspends first and
+resumes after the bridge. If power-up fails on resume, retry it on
+the next atomic enable without taking a second regulator reference.
 
-Both platforms have the same issue: there is no sound from the speaker afte=
-r booting up.
-Take this patch will solve the issue.
+Fixes: f146c6086b79 ("drm/bridge: simple: add Chrontel CH7218A")
+Signed-off-by: Xilin Wu <sophon@radxa.com>
+---
+ drivers/gpu/drm/bridge/simple-bridge.c | 152 +++++++++++++++++++++++++++++++--
+ 1 file changed, 147 insertions(+), 5 deletions(-)
 
-BR,
-Kailang
+diff --git a/drivers/gpu/drm/bridge/simple-bridge.c b/drivers/gpu/drm/bridge/simple-bridge.c
+index a1a1d8c4c035..107a98803a06 100644
+--- a/drivers/gpu/drm/bridge/simple-bridge.c
++++ b/drivers/gpu/drm/bridge/simple-bridge.c
+@@ -11,11 +11,13 @@
+ #include <linux/of.h>
+ #include <linux/of_graph.h>
+ #include <linux/platform_device.h>
++#include <linux/pm.h>
+ #include <linux/regulator/consumer.h>
+ 
+ #include <drm/drm_atomic_helper.h>
+ #include <drm/drm_bridge.h>
+ #include <drm/drm_crtc.h>
++#include <drm/drm_device.h>
+ #include <drm/drm_edid.h>
+ #include <drm/drm_print.h>
+ #include <drm/drm_probe_helper.h>
+@@ -23,6 +25,7 @@
+ struct simple_bridge_info {
+ 	const struct drm_bridge_timings *timings;
+ 	unsigned int connector_type;
++	bool needs_power_for_hpd;
+ };
+ 
+ struct simple_bridge {
+@@ -31,8 +34,12 @@ struct simple_bridge {
+ 
+ 	const struct simple_bridge_info *info;
+ 
++	struct device		*dev;
++	struct device_link	*link;
+ 	struct regulator	*vdd;
+ 	struct gpio_desc	*enable;
++	bool			hpd_vdd_enabled;
++	bool			hpd_powered;
+ };
+ 
+ static inline struct simple_bridge *
+@@ -101,6 +108,16 @@ static const struct drm_connector_funcs simple_bridge_con_funcs = {
+ 	.atomic_destroy_state	= drm_atomic_helper_connector_destroy_state,
+ };
+ 
++static void simple_bridge_detach(struct drm_bridge *bridge)
++{
++	struct simple_bridge *sbridge = drm_bridge_to_simple_bridge(bridge);
++
++	if (sbridge->link) {
++		device_link_del(sbridge->link);
++		sbridge->link = NULL;
++	}
++}
++
+ static int simple_bridge_attach(struct drm_bridge *bridge,
+ 				struct drm_encoder *encoder,
+ 				enum drm_bridge_attach_flags flags)
+@@ -108,10 +125,18 @@ static int simple_bridge_attach(struct drm_bridge *bridge,
+ 	struct simple_bridge *sbridge = drm_bridge_to_simple_bridge(bridge);
+ 	int ret;
+ 
++	/* Restore HPD before the display controller resumes sink detection. */
++	if (sbridge->info->needs_power_for_hpd) {
++		sbridge->link = device_link_add(bridge->dev->dev, sbridge->dev,
++						DL_FLAG_STATELESS);
++		if (!sbridge->link)
++			return -EINVAL;
++	}
++
+ 	ret = drm_bridge_attach(encoder, sbridge->bridge.next_bridge, bridge,
+ 				DRM_BRIDGE_ATTACH_NO_CONNECTOR);
+ 	if (ret < 0)
+-		return ret;
++		goto err_detach;
+ 
+ 	if (flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR)
+ 		return 0;
+@@ -124,12 +149,63 @@ static int simple_bridge_attach(struct drm_bridge *bridge,
+ 					  sbridge->bridge.next_bridge->ddc);
+ 	if (ret) {
+ 		DRM_ERROR("Failed to initialize connector\n");
+-		return ret;
++		goto err_detach;
+ 	}
+ 
+ 	drm_connector_attach_encoder(&sbridge->connector, encoder);
+ 
+ 	return 0;
++
++err_detach:
++	simple_bridge_detach(bridge);
++	return ret;
++}
++
++static int simple_bridge_disable_vdd(struct simple_bridge *sbridge)
++{
++	int ret;
++
++	if (!sbridge->hpd_vdd_enabled)
++		return 0;
++
++	ret = regulator_disable(sbridge->vdd);
++	if (!ret)
++		sbridge->hpd_vdd_enabled = false;
++
++	return ret;
++}
++
++static int simple_bridge_power_on_for_hpd(struct simple_bridge *sbridge)
++{
++	int ret;
++
++	if (sbridge->hpd_powered)
++		return 0;
++
++	if (sbridge->vdd && !sbridge->hpd_vdd_enabled) {
++		ret = regulator_enable(sbridge->vdd);
++		if (ret)
++			return ret;
++
++		sbridge->hpd_vdd_enabled = true;
++	}
++
++	ret = gpiod_set_value_cansleep(sbridge->enable, 1);
++	if (ret) {
++		simple_bridge_disable_vdd(sbridge);
++		return ret;
++	}
++
++	sbridge->hpd_powered = true;
++	return 0;
++}
++
++static void simple_bridge_power_off(void *data)
++{
++	struct simple_bridge *sbridge = data;
++
++	gpiod_set_value_cansleep(sbridge->enable, 0);
++	simple_bridge_disable_vdd(sbridge);
+ }
+ 
+ static void simple_bridge_enable(struct drm_bridge *bridge,
+@@ -138,6 +214,14 @@ static void simple_bridge_enable(struct drm_bridge *bridge,
+ 	struct simple_bridge *sbridge = drm_bridge_to_simple_bridge(bridge);
+ 	int ret;
+ 
++	if (sbridge->info->needs_power_for_hpd) {
++		/* Retry if the supply or the enable GPIO failed on resume. */
++		ret = simple_bridge_power_on_for_hpd(sbridge);
++		if (ret)
++			drm_err(bridge->dev, "Failed to power on bridge: %d\n", ret);
++		return;
++	}
++
+ 	if (sbridge->vdd) {
+ 		ret = regulator_enable(sbridge->vdd);
+ 		if (ret)
+@@ -152,6 +236,9 @@ static void simple_bridge_disable(struct drm_bridge *bridge,
+ {
+ 	struct simple_bridge *sbridge = drm_bridge_to_simple_bridge(bridge);
+ 
++	if (sbridge->info->needs_power_for_hpd)
++		return;
++
+ 	gpiod_set_value_cansleep(sbridge->enable, 0);
+ 
+ 	if (sbridge->vdd)
+@@ -163,6 +250,7 @@ static const struct drm_bridge_funcs simple_bridge_bridge_funcs = {
+ 	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
+ 	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
+ 	.attach		= simple_bridge_attach,
++	.detach		= simple_bridge_detach,
+ 	.atomic_enable = simple_bridge_enable,
+ 	.atomic_disable = simple_bridge_disable,
+ };
+@@ -171,12 +259,14 @@ static int simple_bridge_probe(struct platform_device *pdev)
+ {
+ 	struct simple_bridge *sbridge;
+ 	struct device_node *remote;
++	int ret;
+ 
+ 	sbridge = devm_drm_bridge_alloc(&pdev->dev, struct simple_bridge,
+ 					bridge, &simple_bridge_bridge_funcs);
+ 	if (IS_ERR(sbridge))
+ 		return PTR_ERR(sbridge);
+ 
++	sbridge->dev = &pdev->dev;
+ 	sbridge->info = of_device_get_match_data(&pdev->dev);
+ 
+ 	/* Get the next bridge in the pipeline. */
+@@ -195,9 +285,11 @@ static int simple_bridge_probe(struct platform_device *pdev)
+ 	/* Get the regulator and GPIO resources. */
+ 	sbridge->vdd = devm_regulator_get_optional(&pdev->dev, "vdd");
+ 	if (IS_ERR(sbridge->vdd)) {
+-		int ret = PTR_ERR(sbridge->vdd);
+-		if (ret == -EPROBE_DEFER)
+-			return -EPROBE_DEFER;
++		ret = PTR_ERR(sbridge->vdd);
++		if (ret == -EPROBE_DEFER ||
++		    (ret != -ENODEV && sbridge->info->needs_power_for_hpd))
++			return dev_err_probe(&pdev->dev, ret,
++					     "Unable to retrieve vdd regulator\n");
+ 		sbridge->vdd = NULL;
+ 		dev_dbg(&pdev->dev, "No vdd regulator found: %d\n", ret);
+ 	}
+@@ -208,6 +300,21 @@ static int simple_bridge_probe(struct platform_device *pdev)
+ 		return dev_err_probe(&pdev->dev, PTR_ERR(sbridge->enable),
+ 				     "Unable to retrieve enable GPIO\n");
+ 
++	platform_set_drvdata(pdev, sbridge);
++
++	/* HPD must work before the first modeset and while the output is off. */
++	if (sbridge->info->needs_power_for_hpd) {
++		ret = devm_add_action_or_reset(&pdev->dev, simple_bridge_power_off,
++					       sbridge);
++		if (ret)
++			return ret;
++
++		ret = simple_bridge_power_on_for_hpd(sbridge);
++		if (ret)
++			return dev_err_probe(&pdev->dev, ret,
++					     "Failed to power on bridge\n");
++	}
++
+ 	/* Register the bridge. */
+ 	sbridge->bridge.of_node = pdev->dev.of_node;
+ 	sbridge->bridge.timings = sbridge->info->timings;
+@@ -279,6 +386,7 @@ static const struct of_device_id simple_bridge_match[] = {
+ 		.compatible = "chrontel,ch7218a",
+ 		.data = &(const struct simple_bridge_info) {
+ 			.connector_type = DRM_MODE_CONNECTOR_HDMIA,
++			.needs_power_for_hpd = true,
+ 		},
+ 	}, {
+ 		.compatible = "mstar,tsumu88adt3-lf-1",
+@@ -322,11 +430,45 @@ static const struct of_device_id simple_bridge_match[] = {
+ };
+ MODULE_DEVICE_TABLE(of, simple_bridge_match);
+ 
++static int simple_bridge_suspend(struct device *dev)
++{
++	struct simple_bridge *sbridge = dev_get_drvdata(dev);
++	int ret;
++
++	if (!sbridge->info->needs_power_for_hpd)
++		return 0;
++
++	ret = gpiod_set_value_cansleep(sbridge->enable, 0);
++	if (ret)
++		return ret;
++
++	sbridge->hpd_powered = false;
++	ret = simple_bridge_disable_vdd(sbridge);
++	if (ret)
++		simple_bridge_power_on_for_hpd(sbridge);
++
++	return ret;
++}
++
++static int simple_bridge_resume(struct device *dev)
++{
++	struct simple_bridge *sbridge = dev_get_drvdata(dev);
++
++	if (!sbridge->info->needs_power_for_hpd)
++		return 0;
++
++	return simple_bridge_power_on_for_hpd(sbridge);
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(simple_bridge_pm_ops, simple_bridge_suspend,
++			       simple_bridge_resume);
++
+ static struct platform_driver simple_bridge_driver = {
+ 	.probe	= simple_bridge_probe,
+ 	.driver		= {
+ 		.name		= "simple-bridge",
+ 		.of_match_table	= simple_bridge_match,
++		.pm		= pm_sleep_ptr(&simple_bridge_pm_ops),
+ 	},
+ };
+ module_platform_driver(simple_bridge_driver);
 
+-- 
+2.56.1
 
---_002_1d649bdcca8a44d592668e49299e098brealtekcom_
-Content-Type: application/octet-stream; name="0000-alc295-hp-spk.patch"
-Content-Description: 0000-alc295-hp-spk.patch
-Content-Disposition: attachment; filename="0000-alc295-hp-spk.patch";
-	size=1145; creation-date="Thu, 31 Dec 2026 06:43:37 GMT";
-	modification-date="Thu, 31 Dec 2026 06:37:01 GMT"
-Content-Transfer-Encoding: base64
-
-RnJvbSAwM2E4YjFmMWI0NmMzOTEwZTYzMmUxNmJlZTBlZWU3MDgxZTAxYmUwIE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBLYWlsYW5nIFlhbmcgPGthaWxhbmdAcmVhbHRlay5jb20+CkRh
-dGU6IFRodSwgMzEgRGVjIDIwMjYgMTQ6MTQ6MTIgKzA4MDAKU3ViamVjdDogW1BBVENIXSAgQUxT
-QTogaGRhL3JlYWx0ZWsgLSBTcGVha2VyIG5vIHNvdW5kIGZvciBIUCBQYXZpbGlvbiBwbGF0Zm9y
-bQoKSFAgUGF2aWxpb24geDM2MCAxNG0tZGgxeHh4ICgxMDNjOjg2NmUpIGNvZGVjOkFMQzI5NQpI
-UCBQYXZpbGlvbiBQb3dlciAxNS1jYjB4eCAoMTAzYzo4MzZiKSBjb2RlYzpBTEMyOTUKQm90aCBw
-bGF0Zm9ybXMgaGF2ZSB0aGUgc2FtZSBpc3N1ZTogdGhlcmUgaXMgbm8gc291bmQgZnJvbSB0aGUg
-c3BlYWtlciBhZnRlciBib290aW5nIHVwLgpUYWtlIHRoaXMgcGF0Y2ggd2lsbCBzb2x2ZSB0aGUg
-aXNzdWUuCgpUZXN0ZWQtYnk6IERhdmlkIERpYXogRmVybmFuZGV6IDxkYXZpZGlhemZ6QGdtYWls
-LmNvbT4KCQlJYnJhaGltIFZhdGFuc2V2ZXIgPGlicmFoaW12YXRhbnNldmVyQGdtYWlsLmNvbT4K
-U2lnbmVkLW9mZi1ieTogS2FpbGFuZyBZYW5nIDxrYWlsYW5nQHJlYWx0ZWsuY29tPgoKZGlmZiAt
-LWdpdCBhL3NvdW5kL2hkYS9jb2RlY3MvcmVhbHRlay9hbGMyNjkuYyBiL3NvdW5kL2hkYS9jb2Rl
-Y3MvcmVhbHRlay9hbGMyNjkuYwppbmRleCA0YzBkYTk4Y2ZlNDIuLmM3YTkzNzk5ZGM1OCAxMDA2
-NDQKLS0tIGEvc291bmQvaGRhL2NvZGVjcy9yZWFsdGVrL2FsYzI2OS5jCisrKyBiL3NvdW5kL2hk
-YS9jb2RlY3MvcmVhbHRlay9hbGMyNjkuYwpAQCAtNjU4LDYgKzY1OCw3IEBAIHN0YXRpYyB2b2lk
-IGFsYzIyNV9pbml0KHN0cnVjdCBoZGFfY29kZWMgKmNvZGVjKQogCQlhbGNfdXBkYXRlX2NvZWZf
-aWR4KGNvZGVjLCAweDRhLCAzIDw8IDEwLCAwKTsKIAkJYWxjX3VwZGF0ZV9jb2VmZXhfaWR4KGNv
-ZGVjLCAweDU3LCAweDA0LCAweDAwMDcsIDB4NCk7IC8qIEhpZ2h0IHBvd2VyICovCiAJfQorCWFs
-Y191cGRhdGVfY29lZl9pZHgoY29kZWMsIDB4MGQsIDM8PDIsIDApOyAvKiBzcGVha2VyIHVubXV0
-ZSAqLwogfQogCiBzdGF0aWMgdm9pZCBhbGMyMjVfc2h1dHVwKHN0cnVjdCBoZGFfY29kZWMgKmNv
-ZGVjKQo=
-
---_002_1d649bdcca8a44d592668e49299e098brealtekcom_--
