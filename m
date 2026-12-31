@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798721185;
-	b=iVf5ZLBmGKcKcX2WuiZnoaJq4CfOOAZSCUOVPtA+pbOFvlHB3uzRYvnJWGQcrQCIECVT
-	 gS3kFgPusrepjvlGYn23obX8/ok/ngY+ma1CL1AtTrNx5Qq27AgkeGYA3c3CrUkDJGdlu
-	 2RhVZjg3TDVvTiJFW2nwCPMClMbaCy8kv3oDVOKdni0sZGLiVNW52RiVLTNImZ65VMB3w
-	 OfnqMKxQDSxxGZuhJtqJ4uQgJWHzCE9RoUCBzFC2RdrEt870z7LebrpQQBQbK9pk+iIWa
-	 iRRmgKh58ISiRq7Vgh2v790SwUBGrvU1DavKXl+hp9GaKhk0XnqMvUjmqnlBOLnu3bw==
+	t=1798721190;
+	b=L9aSADG2b1q9euZHajNQqXHDgSd9XjdH6zUi5az2gSf84gyCdpqd02oH7mWFeemnRYQ0
+	 p7hXLVgXJKSiDwR0Dv6p20T73ZaitdMO5VJ7WBZv7oZZ2oO/CKc2fLxxL7a5hGBh+ZmoV
+	 9Fvq7dR37eFxBXETiNz0zKnswJ5IYyMjPr0PtVLbwihZ4hhzuoOBlexKzOsyAVL0VW08t
+	 l80jCk3maYjv4y/TifJZaG3uU1uZbG4o+pEODTJUYzonR89VFn7egJFJ7DEjFqzE0MFJ9
+	 nyyuryeNvwsll2LFF8sC+wYyXGX5JquLoIBrriK+LJhdoFlfa6hLDr/YpuDTmDWWa6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798721185;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798721190;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xZ8zXiRTsakv5nF/l4a+Q2Ima9JX8Cdbds6TkLFhJDM=;
-	b=wXyMjyA24+dajkYL5lGyDJJDU3ZNimJn5/cOu6R+PdDWUt56OssUKVi5THsmZSqMgp9m
-	 CovIO7VHGOVVpERVULRfvs3VvdgHVjU6gJI5lUvraHio0lrRDlgnezrpSzeiqrzK7jwHV
-	 kZ3bnOzTeUXl01gJvEHNZWkM/E2br8zhV3QvC8jvZosbqS5ColxwdzMLlN/EMSapXtUUW
-	 jn5ss3o3B70+aeWb5f1JJyBBKMzqLFyqFM/ukqlojNmQIFHLUWmj5D84QjERsNu3HomAO
-	 mkkiyhnAeBij7eW8P5c797DhhYNrAFv7VWFOMEyhNDcDSh0SawQR7xXoZYXYakAkPIg==
+	bh=ADzP5nWnQ3Dlr80AcAK9VguaHC7fqdI5PTsyhLYuZUk=;
+	b=JH1JIVg8NHPOWvCOoPRe1AQ0WMaG/DEB4QCcyDMOMdbAuBnIcs1hVupH9Nv/8nHAMIct
+	 CUpSSti8Zbc8dgUEyJBlaEOjM3amJk1s5ZHIry6x8s6J3P7sIkPDCsY3uOWTRGkHJR/St
+	 4wFI6MbaLwT+OS2x9DGZE7WgkJya4BRIuIo6DMtWsD4XboLPCu48IRvePZ27PHevvv4eu
+	 rAGRhV7kVBcJLyK/WQJTHmfinSteMYMnX5wZdvIloZnzMSQPs29QX6WvVhvHbzX/rQ2pr
+	 Ya9epk8JZO5MXI46j8P3qE0hGfu6iZF0XowucIjZPEKmz/2jY35wcLvan0NADDC6+IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o52xEcox;
-	arc=none smtp.remote-ip=209.85.208.43
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NGeyuvEa;
+	arc=none smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00D2C606A689
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 12:46:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00D2C606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F652606A69E
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 12:46:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F652606A69E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o52xEcox
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6da6da36764so5940109a12.0
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 04:46:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NGeyuvEa
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c5a82078eb6so290903766b.2
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 04:46:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798721183; x=1799325983; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798721189; x=1799325989; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xZ8zXiRTsakv5nF/l4a+Q2Ima9JX8Cdbds6TkLFhJDM=;
-        b=o52xEcoxJZ4PmpfVsIYWbeHhYwiDbeq7rL5DFvwsuMGmCkynkun/DQKrtKgcs0dXfo
-         iIT9uODYW8iKtHRxHsky2EPhSTCYrjHQ7qLa/0RL3p1p3A9qahKXyCiqEbky7VL1Mx5v
-         QoWM16iA+aI4sbER9gl2mwVY3PlbGVivi2psRueKozJ+8X90kfEJHAFW7PikBEeSYoM2
-         KtFPv9goEA8lH32SY+pVkyuRj9gHbdZhrjibE/9h1sTsOZyNlq6p54M5NlA1JC41g8p3
-         coqssFgsN7OWySsX82ywhkjZl9hft67UAZ7HuNEeOddQpmEKnnQveG/3Ppwb5/oe2d1E
-         5fMw==
+        bh=ADzP5nWnQ3Dlr80AcAK9VguaHC7fqdI5PTsyhLYuZUk=;
+        b=NGeyuvEaNA91icFx4KtPSMsf9sJqBNWNxDbKnIs3kX8AZ6w1HV7yoVmgVR78KXRjqL
+         /MA5LPebg1twXG0Wk8FeHM20/ECkKRLhVNOVRZJzQ1gV4SGmuvk45iWzl1k7Mbcjr6oB
+         IKXY3E5oaTnt265uef35fgZ4W/qs0/496Rfe8X7HGYCceyrdX2CzM+9H6bzNnKbsyTuz
+         NiBhTzDxYDxhkcObwbl0lNhumcbMCtUQyqLw45epTuMCOMnEcVD7+A1+SM0MTOkl5BOj
+         +wA6JoDewcinb88dEdCYxqbYfHoOkAu7j0S0L9g0rbC4BEBOmtNaGQLfTVC2ZHS2m0fH
+         FiHg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798721183; x=1799325983;
+        d=1e100.net; s=20260707; t=1798721189; x=1799325989;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xZ8zXiRTsakv5nF/l4a+Q2Ima9JX8Cdbds6TkLFhJDM=;
-        b=tqi2wl9vY22VcWTfXW5U9LrRcfgY420g7jbJXcbC0zmNesfhC76eJBt1aSCw0DZppZ
-         VQVW0delfBkT/jjy7REcGO/suiQuerFY3vrl0fhPhFVaUx/O11IVvIpdfFWqsg1bHOCu
-         vxtob/EDj8a1UELRF9lvywVWY1+pG9fO+Bk9ZHvwLkLjbuM6aHniPKz+pI0ExLu+Iuk6
-         AmWqE+v7lDbuV7HvE87YOU/gPdpV7lntDDKfy2rjgg4n/UYjREQs5I2UO+AcJPuKT/jt
-         I0EdDaR7nvu/dwjV54J2FZCJ6HTkG1vz9gZ84YYA8979G+nCUKfbisjw2IGU+CN0EhWL
-         01Dg==
-X-Forwarded-Encrypted: i=1; AL+hErG0dYkoAdpvceaOp+XZzsifA1pHD1+i0WHIAXb5y6QgGh+w0cjx0b5+yaBilCRGrPKvC6ngJ4KdB0PaAsA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHdCaFpDrrtrxAbAZnaYwnPumCajfINNDjMnNGNEULH798vy8M8
-	0jNQYGuvh2BrziXyJo6WxkRGdeONai1yyE5AhCjM23t9XKwaE9tHIW7f
-X-Gm-Gg: AZFdTZcd7wQ3m9q4K0vn06U2F0mNcMhHhY9XrYe+aaCVwkqIdeLTMt95iXGgnUqGVJN
-	K9gydE6qBHixGOW+rN+z34vHu6vzVtNegqJIOZZUNwNQhkO0R3xg44Fwf4Yt5GMrdMu+bSE0AXC
-	MewZks1+Y0yYQ8ZJPl8ThCVZfMm3ZL1dSBV0O8VdWXCQw+OYL7HahyEKYlm+Mcqe74Zdp/MNOHR
-	DKvAoW02/OWdXPUjeBdagHgV+vwL/UeT7Q09xyWVujfBTEl0O0mSFwh4PK7hmcLysmKSQwyUO9j
-	w48Ztm7Nbr7XzKAm6iUstMuMd72RuUxia1+177l7lIXGUXxkQ4QI/pZW/s8zMVzTZBQfmdJ1fod
-	v/fsiwAoTk2LrI5W4aaEpeR/EmND2w5/DsNPthOMdwyd8VOfrhlcvDsfRNSpWj7WuPGEEyAVohp
-	GOwnkfKBxRAY1NUV3OzTPLtKJxRTPt6XRbUjzJscGTD5dad2fqLHZ23q34QNS8cOWomKaiQedwh
-	lzaxUHZVGdsSrEwM9LGdW9PTQRIj9eFOVsvJntPsy52xGk/6BR/Y7Eo1YtJjIrkbZcnl1oCtOSw
-	YaASghDMggUhHw4phRuysWNhB26mXnKaIlZiep3GVzI7g6DNse14mHghCNdSIv+PiIfsNxEhpNr
-	suITzVdvApWE+tciUdy0Z2TTzBINHj7X7oMg01A==
-X-Received: by 2002:a17:907:d643:b0:c50:52b4:eb04 with SMTP id a640c23a62f3a-c59ea7f87bfmr1875668066b.16.1798721183235;
-        Thu, 31 Dec 2026 04:46:23 -0800 (PST)
+        bh=ADzP5nWnQ3Dlr80AcAK9VguaHC7fqdI5PTsyhLYuZUk=;
+        b=f4INEWLTY8//WmpbEUzM4GaIt9uGh8OwUb0+5UAFWskNcdgqZE3g82lEq9yU64Lq3o
+         MtmBfiPPnEiFWK63w6SioPguTPcCFcFzhMlvrjCkdb99Wj24edg6TS8E7RI6LQjRr1rN
+         FgYg42+0R4qn0UjE+QPgJKEb3hNKyj28Lr2CxUR+jfxZvxmKE3ps+bozFWZog5nyfW9S
+         P0Eaoakczo5MC3sCbPG95tons2PkXcaEv1D2dP+eoBEOn/Sb6K/r6KK28AjYdKkqJQUM
+         d8r2KVaN0B/tTpFQsTcRCWXkJcKD/E8R9rzb+JJSPHlrszMziEokBIPu5sVOufryLzu4
+         p0rQ==
+X-Forwarded-Encrypted: i=1; AL+hErH/SK6O9BosBy0YBnK7heprawJOhW9j/jhEfFMwCfMxwyXlkHGIMU9Awai4SjOFiN3wqYV8YYxjtNmokAA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGkLN6Hg1SlbOXGm4qDmd3VQ4ZJ5JtTFolEIVbhiBmK6sLo8UKZ
+	jsuanCSK8Rwcnx2b1u6wPxlfYasYw41hUbvx3wso+EFmvhvruaDbrYag
+X-Gm-Gg: AZFdTZd/aThCFTDX6kS/A9OaZ7POjte/8aTZ76ujfCjDXiHjW0vKbZ3KY3D1j6tnYA8
+	wN5g1yUFZQy/BDoWLkXhYd9+i8I6Jj/YgVZPYJQ3uuhTv3gpcLSnEGhI4HATGVpn4tR0Wys19P+
+	wpej1EQuijWmPn0cWXnup0que5HNuJ8eYXJ+tlCmBRGrV8RdlIifeAhoxI6j2kGKbz0WmkWaxKP
+	GCmrqAn31He1Z0SuKzPTr8dsxD4cdnAPgpRhHTczwt788e1TZ6FUzEMbm37OI3OHHvsHTIRpqAu
+	ezZ92Ufk0gDGRACyrtA75PR4blPtopoA2s7cBxOP3b8TeF7eISC8HPS/M69m7K+7QSIEvHKgh1e
+	4+QILrwcvwTRfvopEzbFsP6jToYt5XImCFj9NcKI+2+OrzqLnDTZqdJ0hqT4Me9XqFb10PpYvR1
+	nvfpx+AUxyjk7SjvAggb9mjafxpVryCImXZe8e/DZDbSha+MD9VVyhUkkJulInvVSdeDjwgi5MP
+	2hMTMHJpwIWLy/R4HC9PaxV5/wUwnmFkzLIof9OptCCvUxenWtC2kjQPbWBM9bITHYOM4Y3VLUa
+	RbBj35HvNH3JjEyh3gmVnDzBeIzjujn4PMflzGL9GDe89VZEk7Mf22eIjZLJZDRvNXJPRL/z+RA
+	Xza+jd3WWK/FdAJiW
+X-Received: by 2002:a17:907:2d2a:b0:c55:47e4:686f with SMTP id a640c23a62f3a-c59ea7f87edmr1757327366b.12.1798721188874;
+        Thu, 31 Dec 2026 04:46:28 -0800 (PST)
 Received: from buildhost.darklands.se ([2001:9b1:ff:d701:51eb:176f:63d9:53f8])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6374basm1076528966b.63.2026.12.31.04.46.22
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6374basm1076528966b.63.2026.12.31.04.46.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 04:46:22 -0800 (PST)
+        Thu, 31 Dec 2026 04:46:28 -0800 (PST)
 From: Magnus Lindholm <linmag7@gmail.com>
 To: richard.henderson@linaro.org,
 	mattst88@gmail.com,
@@ -88,9 +88,9 @@ To: richard.henderson@linaro.org,
 Cc: linmag7@gmail.com,
 	kees@kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 1/8] alpha: fix strncat() termination at quadword boundaries on EV67
-Date: Thu, 31 Dec 2026 13:45:23 +0100
-Message-ID: <20261231124614.1639465-2-linmag7@gmail.com>
+Subject: [PATCH 6/8] alpha: fix unaligned clears in EV6 __clear_user()
+Date: Thu, 31 Dec 2026 13:45:28 +0100
+Message-ID: <20261231124614.1639465-7-linmag7@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261231124614.1639465-1-linmag7@gmail.com>
 References: <20261231124614.1639465-1-linmag7@gmail.com>
@@ -105,50 +105,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When strncat() exhausts the count at the last byte of a quadword,
-it must clear the first byte of the next quadword.  __stxncpy returns
-an address in $16 that still has the low bits of the append pointer.
-Unlike stq_u, stb uses those bits, so storing at 8($16) can leave the
-result unterminated and clear a later byte instead.
+When the destination is unaligned, the first masked store clears
+the rest of the first quadword. Adding eight to the original
+pointer leaves its low bits set. The unaligned quadword stores
+ignore those bits, but the final byte stores use them.
 
-For example, appending one byte to "abc" at offset four in a
-quadword puts the appended byte at offset seven. The byte store
-then lands seven bytes past the intended terminator.
+For example, clearing eight bytes starting one byte into a quadword
+should clear seven bytes in the first quadword and one in the next.
+The byte loop skips that last byte and clears the following one
+instead. If these stores run into an unmapped page, a read can
+return a short count even though the whole buffer is valid.
 
-Clear the low three address bits before the byte store. Use one of
-the existing nop slots, keeping the code size and the other paths
-unchanged.
+Reads from /dev/zero reproduced the misplaced clear on an ES40 and
+under QEMU. Under QEMU, 516 of 1,600 valid reads near a page
+boundary returned short counts before the fix and none afterwards.
 
-The source need not be truncated.  Appending "d" with a count of one
-uses the whole count even though the source fits. I know of no
-production caller in the tree that triggers this on EV67.
+Compute the base of the first quadword in $2 in place of the unused
+tail count. Advance from that base after preparing the masked
+store. Short clears that fit within the first partial quadword
+still enter the byte loop with the original pointer.
 
-A new string_kunit test, added separately, fails without this fix and
-passes with it on a DP264 EV67 kernel under QEMU. On an AlphaServer
-ES40, a userspace harness running the kernel code went from 57,344
-mismatches to none in 788,480 strncat() checks.
+On both systems a user-space test checked the return value, the
+cleared bytes and their surroundings at all 64 offsets within a
+cache line. Mismatches fell from 56,280 to zero in 72,768 calls.
 
-OpenAI Codex assisted with the diagnosis and testing.
+OpenAI Codex found the problem and assisted with the patch and
+testing.
 
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
 Signed-off-by: Magnus Lindholm <linmag7@gmail.com>
 ---
- arch/alpha/lib/ev67-strncat.S | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/alpha/lib/ev6-clear_user.S | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/arch/alpha/lib/ev67-strncat.S b/arch/alpha/lib/ev67-strncat.S
-index 8f313233e3a7..6c52d2a66ab6 100644
---- a/arch/alpha/lib/ev67-strncat.S
-+++ b/arch/alpha/lib/ev67-strncat.S
-@@ -81,9 +81,9 @@ $found:	cttz	$2, $3		# U0 :
- 	ret			# L0 :
+diff --git a/arch/alpha/lib/ev6-clear_user.S b/arch/alpha/lib/ev6-clear_user.S
+index 35f8f8b58055..85a6fe038462 100644
+--- a/arch/alpha/lib/ev6-clear_user.S
++++ b/arch/alpha/lib/ev6-clear_user.S
+@@ -54,9 +54,7 @@ __clear_user:
+ 	beq	$0, $zerolength # U  .. .. ..	:  U L U L
  
- 1:	/* Here we must clear the first byte of the next DST word */
-+	andnot	$16, 7, $16	# E : __stxncpy can leave $16 unaligned
- 	stb	$31, 8($16)	# L :
- 	nop			# E :
--	nop			# E :
- 	ret			# L0 :
+ 	addq	$0, $4, $1	# .. .. .. E	: bias counter
+-	and	$1, 7, $2	# .. .. E  ..	: number of misaligned bytes in tail
+-# Note - we never actually use $2, so this is a moot computation
+-# and we can rewrite this later...
++	bic	$16, 7, $2	# .. .. E  ..	: base of first quadword
+ 	srl	$1, 3, $1	# .. E  .. ..	: number of quadwords to clear
+ 	beq	$4, $headalign	# U  .. .. ..	: U L U L
  
- $zerocount:
+@@ -67,7 +65,7 @@ __clear_user:
+ 	EX( ldq_u $5, 0($16) )	# .. .. .. L	: load dst word to mask back in
+ 	beq	$1, $onebyte	# .. .. U  ..	: sub-word store?
+ 	mskql	$5, $16, $5	# .. U  .. ..	: take care of misaligned head
+-	addq	$16, 8, $16	# E  .. .. .. 	: L U U L
++	addq	$2, 8, $16	# E  .. .. ..	: next aligned quadword
+ 
+ 	EX( stq_u $5, -8($16) )	# .. .. .. L	:
+ 	subq	$1, 1, $1	# .. .. E  ..	:
+@@ -79,7 +77,6 @@ __clear_user:
+  * (The .align directive ought to be a moot point)
+  * values upon initial entry to the loop
+  * $1 is number of quadwords to clear (zero is a valid value)
+- * $2 is number of trailing bytes (0..7) ($2 never used...)
+  * $16 is known to be aligned 0mod8
+  */
+ $headalign:
