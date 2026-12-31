@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798721185;
-	b=cS4vfePn8anL8cVXIC0sHlXfepfHxpBr0+F8ji5+wBd53PdSmWgo0CG0aFcta2m3BGO0
-	 hDAmLB+WxmdL1gxdahnBamDSpGPNuS45s1c3R/qNZfMXa9Tcqw89XbAEPZbV4hszOr4j/
-	 KVfcd+5fv9nD0F8qOXTbh+uMdcWXpxi/0D/BTmliYcFE4XjavBUfXRPu3ik3nj9A7lDIt
-	 VCyusUXGT7Qdmeou0G8bZS0YSKVqv4Ed9WyLIxqRV+weJNZ0l38F8uyKADuTXN5370tIs
-	 JZ4jc1UNIQ+FjFHJXBs2K2Bqs9qcBL1lUQHixBYt2kt0LRvmiNYJ9TDu4WQbsIKXVaw==
+	t=1798721186;
+	b=4n5Z+a83+cgt4HOhk9uBnnHZOupgXh859icwEneFhmEW0J7zg61mdJe+1yfb3JQIqf3d
+	 5YsDlGlNS9HxeSn4mhZO6viUu0N2GTfD9AGsiW31Myj8GNHI2Smj3ExJ45mxBQOvu3ihb
+	 c2su3Ro667SsQ9Fmqj7lzYjM3GWKkAdKhRcjGhdVIxwmzeHFXmZTaIoQ7gKkJrxRdaarj
+	 BgAjp2l5TLTxSDxvPGO4HxzZc7pYe4xNdN6TGJvD7ixtaBV2nIZUbQkb2ImLqXlTyD2D6
+	 zoXiHlmip+Z5PCGDpPSOib2nUEzT8fXst1Rau02R0RCnpd5jPlDHaWt2LB/CRj4HNtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798721185;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798721186;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=VmCeGXogdxIl4npAa0yAUZBKfDZvneduW/01hjqpG4w=;
-	b=Mx6Ybtk/Ic2EojvSctq/xU3xFwD7Yo2DVEnfPR/hPsBPXAlPKtTeCuJIDbV+6dNzg3Is
-	 UymW8dw24SupWTXsMRNU4//G0FrZUtNGdnsqdTrNC0rs49tEVCliFppN2MxVUPSfSw8YE
-	 HNTRKcEDLGMF7VgHGOkqC4LRr8qVIs1T6u1t1GDiwPX/YQlwrWWZKgEf4vlEeMgKOGCy/
-	 rNIfs9Xd2Hi0XV1eKTJM8lx2UZkP3KUdfAjJuhiQR85CCrEtZZq8l9pYe0FXEps9y2a+v
-	 9uPsYsvfUDBzMr1IprseBFBJQBly02V5syLwvl5Xzq08cEz9EUssgAiEXJuFQyCBjiQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=lAMOaTqpBkMHWbtOiYPU14ll4BD3yxe1W0ZzgGhGXTA=;
+	b=ApB9JCOpLVaW9I6uActR8ezRNfUtpU3hMTU/G9hpXucHQtbZU0T0+jTAg1BOtddqwRIO
+	 5XeRKZBN4rOBn8NgwUZGVJMgURRFAohARUrdlxmwUZDOWMNXNqe2SanzsmjDYrUjQL5kX
+	 fQ8YUtyC3BMC4Wsrhtpdt1AycYyMO5GvfQrQEV/sviTo7o3nAe3GQ35vMy8pWprfZk0Gx
+	 wdDuWcl7rlGQDWnaAmBhrJh+DtoK8N5Sshpa/F8GJNS+yJ3o6YwuDcYpxREd5aL2i05+5
+	 bhLsVQqLfHLAMzmZVM2JyfbnZ8c7eooibWQprz/+fu/B8MFg3Ok0qhiwOuHhI0+dk2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DxlRXbFS;
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nQCzlAd3;
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A2EB606A683
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 12:46:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A2EB606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 112D1606A686
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 12:46:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 112D1606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DxlRXbFS
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c59a1620ef2so1293009966b.1
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 04:46:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nQCzlAd3
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c59f8a10782so910322866b.2
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 04:46:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798721182; x=1799325982; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VmCeGXogdxIl4npAa0yAUZBKfDZvneduW/01hjqpG4w=;
-        b=DxlRXbFSDPR5En0BxWTMhAOHVAnTbddLFKW/yIl20h+YWkt1ebHBc3jv59toAdpWfH
-         RI8HOukJsgRTK1a4qDg361mVxIQVtoialc8AWhuXkr+BUyrpGCCWMDVuKNsBb3XXVNub
-         Pov6WJOxs/M3ahO51FEZgCpO06Qh71rOcxljgMFIGUlzLOhwR27bIs5Hg6SxOSKBefwm
-         2Egmsm9BhLvOrEM0aWC0rytBPIZa4fizqO23MhSq+S6O9g8MMl9qZVkCQXeyzd3Yk8uJ
-         RiVbx/7bWPdkwpBGD8dykG5TPga3Q4aHhqvn6romI6vXCai2fwiz7R0DhJGPlpsgsXTA
-         O4Zw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798721182; x=1799325982;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798721184; x=1799325984; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VmCeGXogdxIl4npAa0yAUZBKfDZvneduW/01hjqpG4w=;
-        b=chS9uVSV2bgaLTtt08SaDz9zzEkr+UEhYuRrkJaeMtW7D6w9TmZ/LukxajTXI6QX7c
-         lV7Nb8onFFOxdj5AebLGeufMfvA3P4xlAOE0gvAO7eaPNnxc0+AuKDGnnmTMeZprobF6
-         QFFEWyyLD9b6vQX9t9U/KVPwylvEmssiJp9B9Jgdc3LHxt/kQsrTPtR7oTGyp2lHEvYC
-         fL6/EKKvNY2e79s83OACP5zvRdK7Uqycs+VGeoKTLNCjloOc6/1kp7SnYsP58lWIJqyZ
-         X9Nci0UFfZB4wQbzq+0wpyCPZxbK2BKjXUwzgH/XLCZYpEhvXJu1WSlZ1V0TN7kUoyYU
-         JSHQ==
-X-Forwarded-Encrypted: i=1; AL+hErFlq6r7u8CpP0V/6993VRj9MCO7UtAOfpsXAlN3VlXVzMgA5OBfPTD5mfTeWz5rnT3Jrouine6l9GwcNek=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHyXuLhAkW7ZGq0JrPtwIv6fpY2Ww75ayjlD0F4tWrHCb0CwKOM
-	oHv0Zia8ube69F9OMg7iHUO6LsuTgJ9iNvK8YsnDHheqn0zolKFAxnfr
-X-Gm-Gg: AZFdTZetm6/zOHODXjQjgAbxBb22+0QGbVAtR6TUfHC55CfcwcsAx6vtGKjoctmzaB7
-	n2ftXbBv6OhifYLAku0+8iZZKcxGdqP4ycTzk/FxnWOFqnFcXJjGE4TGtBgkPljSlmAdwbwhlT9
-	1IHqGM//vYfaUrJQNG5hlgnaV97LNt5kl3ESU+M8k+H7+O1FWjatx8dSIq5p25+irRqLCOVGd13
-	R0pb3jH482BPEdUJ6dtztV50gj17OiE8qDliaMq9hYtxELyMrhr0JBWbyAqiAVzQOgaeMpaRHyh
-	4Zz10jnj4bPF91HuidwHCNEyG6stkZeVuPMxdV+wwzmOVbmYkbwn6T/E3afT5F6fD1F2dm0OukC
-	ZE0zJP0+KlNOGbJjLmqVX3+eo+hMs7SsZ7IPFPw9yg4jWNNbnj15rmzOkEhW4ipVEIhEw6hARC5
-	k5QMSfbDDNpA+kJjOtgwg4kGKnyE95NPpCbGZAUSe8uwfmYrpn+9eyLzkBqzILYg7zmD19/p1oM
-	7J4hVpSPAG19NMYBqYwMSigK5ZYHrQUysvAN7Qp4E4n4O0KRKYOi9scwWr1PTJDzboNQ13N/Mhs
-	LUM79DKAeEwbW+AdndCnptrLiW8swERocPSPzNMMf8ub93Axgay1Afml4NHpnWXt3GQZBZHZRMW
-	sPif6QAVZhLWZp6gL
-X-Received: by 2002:a17:907:9411:b0:c56:7fdc:e36c with SMTP id a640c23a62f3a-c59ea7f8d24mr1828174366b.25.1798721182235;
-        Thu, 31 Dec 2026 04:46:22 -0800 (PST)
+        bh=lAMOaTqpBkMHWbtOiYPU14ll4BD3yxe1W0ZzgGhGXTA=;
+        b=nQCzlAd3io+EhEcHJFOwlsHT5xD/2TMkl8duiBItRkYDK3qoeROneyu+Dx+Cl6hgBw
+         zxqbb+9ESfliUCyHihteiA+ZZdPpeCQrtDqUYsr8ZyTb4Or49gYZuopKP80uhm1BR0Ur
+         gJbXBWp+yHuBtp3CtU1TyQ5EPC4xRopO5Twu4WdE4rRPmuFa2lC5R5gtO67yZgD3EtnA
+         +GvdY3tlro9+ZM8WZtzFHubPztGQdq4+ZWxhJ61NyO9UNq/KN82tR/h9NNCZipMoagI6
+         18jchLPum0s+BSWGuUnPFd1DYhQF9EDP9D4pS+lmog0n25K2AjGOD2dArNDXvs6q18CY
+         7Q5Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798721184; x=1799325984;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lAMOaTqpBkMHWbtOiYPU14ll4BD3yxe1W0ZzgGhGXTA=;
+        b=Y/HO7jfEtAKsCf5JNaTVaM/nYa+zGaR5x8moG/6KUdeX5axkaNvaRGIOgIddz9Nwqb
+         oMbKVclpR/FykjKvkO3HDi+/1+nmmYY/+svpQ+2Kgv1rupruQkxgtaYMQCFjjKB2nCoF
+         bjZGeKk+c0PD30XYkVNsM6naEL5bzuiXdeM0XXzX5ZgpV3zfzJ8aju9wAsR9TdCvXpvv
+         63xDVAbfIZ7RC8nAOZJiGJQv2OV/HhmSo42o78GcWEJ8vldY041FA11v5Uv/9D/VxAHA
+         bNFWC5N35wLiUoaVyIgLtnNPZ5ja343vZAhTxy7OSi1/60iWoI1jj+tUalUFoiHInsV3
+         xfkQ==
+X-Forwarded-Encrypted: i=1; AL+hErHidOQhq5vh137Z0bn9gsm15i3vi+JOnATkll8RAYnHTQTis9oJEn6gwDTAtgszuy3Wn9ObwFpvWcFQTwE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFsKsY/6uu3r9wNqpI+R/LObSP2OQdQlCvqOJWQWmEAELr6u/FT
+	/mHMq4u4HLFSjiqIWTHmQmCNPVJiNALuvVMuQS3+BXCBHPlc2odiXIC0
+X-Gm-Gg: AZFdTZfSkYf5Y5RAPNK7cvO1UZmBECKF0sdkV6abfqDhJWtzLki+l72eqznBrJOE94c
+	5X1AU61Ts98m2EhZeirJpNIPYz0GHrm0O5dOGqpdan27tfwREM4+MrbJl3+ymKtowaHqhHeqB+A
+	n1U+kUMdiAq9uRKGYlPFbqtfp4YqP9maJWt7yum9yItpxl/Vo1JgmyerNSBwH8n+NHg/Ll6c6Oq
+	l9slED/39bjruVangW7NVFZ9moT6mTYwbxCLGIZ6qOLVuoDeGKBHTfL6U2GqnPdOAWStVeqjKQ6
+	rcWEwCiVQIX/GTxuGRpLB9OZMVAt08Pd29mXzA/SJRV7HhyHKSt3HO1u9Tf7qhmSW3DHVBhocWc
+	zzomSgorhQ6csl0XFAYHi4n3hrRJaE9svgHqmLyjavXAP1sL7Yi+WGlvHjIkEAfWNvY4R/MH93n
+	ChQyzk6HGPTVn+DTmZQpOdE55u0mkeh4RLXSgts9i3vfY367eU7p9RFHZac0p/H9A0GRnbtlig4
+	VGmqG++d53yf8Uab4nPgQRMNl0NY1e3MBWj6Uf1uNSG8fjr1a4OWqb6oiLVPeSzqNS6kBI0ABAn
+	zTlFsnicvb8vEY+Uh9Gnb4oyOIoju9oUCwyOPh1MbXSJ3vhmuf65ll1WTJc8gmmXdq5rHjt2iBX
+	mhAVs2oIDycIspshv7kPz8SclDmZ6ppyrkbPZ1w==
+X-Received: by 2002:a17:907:a287:b0:c55:410f:73a1 with SMTP id a640c23a62f3a-c59ea7bfd12mr1726527166b.14.1798721184234;
+        Thu, 31 Dec 2026 04:46:24 -0800 (PST)
 Received: from buildhost.darklands.se ([2001:9b1:ff:d701:51eb:176f:63d9:53f8])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6374basm1076528966b.63.2026.12.31.04.46.21
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6374basm1076528966b.63.2026.12.31.04.46.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 04:46:21 -0800 (PST)
+        Thu, 31 Dec 2026 04:46:23 -0800 (PST)
 From: Magnus Lindholm <linmag7@gmail.com>
 To: richard.henderson@linaro.org,
 	mattst88@gmail.com,
@@ -86,10 +87,12 @@ To: richard.henderson@linaro.org,
 	linux-hardening@vger.kernel.org
 Cc: linmag7@gmail.com,
 	kees@kernel.org
-Subject: [PATCH 0/8] alpha: fix strncat() and clear_user(), tune moves and fills
-Date: Thu, 31 Dec 2026 13:45:22 +0100
-Message-ID: <20261231124614.1639465-1-linmag7@gmail.com>
+Subject: [PATCH 2/8] lib/string_kunit: check strncat() termination across word boundaries
+Date: Thu, 31 Dec 2026 13:45:24 +0100
+Message-ID: <20261231124614.1639465-3-linmag7@gmail.com>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261231124614.1639465-1-linmag7@gmail.com>
+References: <20261231124614.1639465-1-linmag7@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,111 +104,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+A zero-filled destination can hide a missing NUL when strncat()
+appends exactly count bytes. Seed the next two bytes with nonzero
+values and check both the terminator and the following byte.
 
-This series fixes strncat() on EV67 and __clear_user() on Alpha.
-It also speeds up overlapping moves and large fills. The fixes can
-be taken independently of the performance changes.
+Vary the starting offset so that the last character and the NUL
+land in different words in one iteration. On Alpha with
+CONFIG_ALPHA_EV67, offset four fails without the strncat() fix.
+The test also passes on UML, i386 and x86_64.
 
-Patch 1 fixes strncat() on EV67. When the count runs out at the last
-byte of a quadword, the result can be left unterminated and a byte
-farther along can be cleared instead.
+OpenAI Codex helped develop the test and ran it on Alpha under QEMU.
 
-Patch 2 adds a KUnit test for this to lib/tests, because the strncat()
-contract is the same on every architecture. It fails on EV67 without
-patch 1. Kees and Andy, could you ack patch 2 so I can take both
-patches through the Alpha tree?
+Signed-off-by: Magnus Lindholm <linmag7@gmail.com>
+---
+ lib/tests/string_kunit.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-Patch 3 addresses a case where generic C beat the Alpha memmove(). When
-overlapping ranges differ in alignment, the old loop does a
-read-modify-write for each byte. The new loop combines adjacent source
-quadwords. Across 2,992 of these cases per machine, with hot buffers,
-the median speedup over the old code was 7.98x on EV67 and 6.99x on
-EV56. It costs 288 bytes of text.
-
-Patch 4 moves the EV6 write hint from one to three cache lines ahead in
-memset() and memset16(). On the ES40, median time for streaming fills
-fell 33.2% at 4 KiB but rose 2.3% at 384 bytes and 7.0% at 448 bytes.
-Hot-buffer medians barely changed. The AS4000 uses a different fill
-routine, so results from another EV6-family machine would be welcome.
-
-Patch 5 fixes a separate problem with the EV6 __clear_user() loop.
-Near the end of a clear, the loop can issue wh64 for a line it has
-already zeroed. The fix selects the line the next iteration will
-clear. With each hint modeled as clobbering its line, the number of
-failed clears fell from 4,872 to zero in 6,184 quadword-aligned tests.
-
-Patch 6 fixes the handling of an unaligned destination in the same
-routine. After a partial first quadword, the byte loop can start at
-the wrong address. This also happens without write hints. The two
-fixes touch separate parts of the routine and apply independently.
-
-Patch 7 fixes the other Alpha __clear_user(), which GENERIC kernels
-use on every CPU. The old code zeroes the byte count too early and
-leaves the trailing bytes unchanged. Even a one-byte read from
-/dev/zero can show the bug.
-
-Patch 8 adds a KUnit test for clear_user(), again in lib/tests. It
-fails on EV6 kernels without patch 6 and on GENERIC kernels without
-patch 7. Kees, could you ack this one as well?
-
-Using the generic C helpers would leave less assembly to maintain.
-Commit 4cb5e246e65c ("alpha: Remove arch-specific strncpy()
-implementation") did that for strncpy() once it had no callers left.
-strncat() still has callers, and the choice depends on the CPU and
-the size of the append.
-
-For seven short strncat() calls modeled on UART and tg3 users, C was
-faster in six on the ES40 and in one on the AS4000. For a hot 64-byte
-append to a 16-byte prefix, C took 2.14 times as long as the fixed
-EV67 code and 3.30 times as long as the EV56 code. The other ten
-overrides also had cases where assembly was faster. This series
-keeps all 11.
-
-The timings come from user-space harnesses running the kernel routines
-on an AlphaServer ES40 (EV67) and an AlphaServer 4000 (EV56). The
-distribution of calls in real workloads is unknown.
-
-I booted both machines with all eight patches applied. All 44 tests
-in the memcpy, string, string_helpers and usercopy KUnit suites
-passed on each machine. The new clear_user() test exercised
-ev6-clear_user.S on the ES40 and clear_user.S on the AS4000.
-
-In earlier runs on both machines, a separate /dev/zero test failed
-before the fixes and passed afterwards. It checks the returned
-count, the cleared range, the surrounding bytes and partial reads
-across a page boundary.
-
-All 44 tests also passed under QEMU on DP264 EV6, DP264 EV67 and
-GENERIC. Each configuration was built UP and SMP and booted as both
-vmlinux and a compressed vmlinuz, for 12 boots in all. The new
-clear_user() test also passed on UML, i386 and x86_64.
-
-I used OpenAI Codex to compare the C and assembly implementations,
-diagnose the strncat() and __clear_user() bugs, prepare the patches,
-write this cover letter, run tests and analyze the measurements.
-
-Thanks,
-Magnus
-
-Magnus Lindholm (8):
-  alpha: fix strncat() termination at quadword boundaries on EV67
-  lib/string_kunit: check strncat() termination across word boundaries
-  alpha: copy differently aligned memmove() overlaps a quadword at a
-    time
-  alpha: issue write hints earlier in the EV6 fill loops
-  alpha: avoid hinting an already cleared line in __clear_user()
-  alpha: fix unaligned clears in EV6 __clear_user()
-  alpha: clear the trailing bytes in __clear_user()
-  kunit/usercopy: check that clear_user() clears the exact range
-
- arch/alpha/lib/clear_user.S     |   2 +-
- arch/alpha/lib/ev6-clear_user.S |  19 +++---
- arch/alpha/lib/ev6-memset.S     |  32 +++++-----
- arch/alpha/lib/ev67-strncat.S   |   2 +-
- arch/alpha/lib/memmove.S        | 106 ++++++++++++++++++++++++++++++--
- lib/tests/string_kunit.c        |  18 ++++++
- lib/tests/usercopy_kunit.c      |  35 +++++++++++
- 7 files changed, 178 insertions(+), 36 deletions(-)
-
-base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
+diff --git a/lib/tests/string_kunit.c b/lib/tests/string_kunit.c
+index 0819ace5b027..9ecce617b843 100644
+--- a/lib/tests/string_kunit.c
++++ b/lib/tests/string_kunit.c
+@@ -595,6 +595,23 @@ static void string_test_strncat(struct kunit *test)
+ 	KUNIT_EXPECT_STREQ(test, dest, "fourAB");
+ }
+ 
++static void string_test_strncat_alignment(struct kunit *test)
++{
++	const char src[] __aligned(8) = "d";
++	char buf[16] __aligned(8);
++	int i;
++
++	/* The appended byte and its terminator can span two words. */
++	for (i = 0; i < 8; i++) {
++		char *dest = buf + i;
++
++		memcpy(dest, "abc\0!!", 6);
++		KUNIT_EXPECT_PTR_EQ(test, strncat(dest, src, 1 + unconst), dest);
++		KUNIT_EXPECT_MEMEQ_MSG(test, dest, "abcd\0!", 6,
++				       "destination offset %d", i);
++	}
++}
++
+ static void string_test_strlcat(struct kunit *test)
+ {
+ 	char dest[8] = "";
+@@ -902,6 +919,7 @@ static struct kunit_case string_test_cases[] = {
+ 	KUNIT_CASE(string_test_strscpy),
+ 	KUNIT_CASE(string_test_strcat),
+ 	KUNIT_CASE(string_test_strncat),
++	KUNIT_CASE(string_test_strncat_alignment),
+ 	KUNIT_CASE(string_test_strlcat),
+ 	KUNIT_CASE(string_test_strtomem),
+ 	KUNIT_CASE(string_test_memtostr),
