@@ -1,50 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.84.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798737538;
-	b=gPPrFA/bzjPha9QfDOWa7ZXrMIfVMw9WAdfxZcCWgHqBEMLnn4QBHRRvUEdL7B1dVgOF
-	 3cD2nDAkw1G4TJ5CCa6ybSRVaE20/o1ws962E6GN9G154hqdhAFaTmhwJsgxSGrsdtSD7
-	 mQIVEVREwsZGP9kbR0r70F80O2XkAQCFAJgBSnLf9PCQrxYgE3CavZJ6ZMa5VO+ooJCS9
-	 PJnWW9oEyM4zvuNOSGs7o+2oyoO1ssVtn147z+AxGTzvHTG0vIxq6pplAsYTnPJQSmvPZ
-	 cCwrwjst1CnLKrVR8j2+WAmvHS91z8JQZN8u1VFW0IPU6dQgf41jPeo0Yu1+dwVpC0A==
+	t=1798737554;
+	b=W5EyMCSjCkSM2jywMUG1sJrFD013l+hjLiqznkE0VTLYOP4cpsPilzXxTZ1WXsXnqfJE
+	 VoueYF22XDl7bf+PFSKw6x07ANWo3KLYVtzbGJ2ncONR6FApKtilN6x3zJ1FSBPOgogYg
+	 kFf4//ma6J7lD8g2e40vGy8hflMVBYlZwyPInCJ8oyHn8mIR8/iOnih9jBUSSIpYXnkvZ
+	 skQo1BFDQT0rPH6bvq68mPQQooJIFe30lqFkB4m5LqC9l668gtUk/QMlpDO60iLXSpV3R
+	 Adt6N5+cLXpjGVCqQCLkiM59oK7WL3fW8+s9Tz8Z8QItaZYcAgu6NkKYi8ZxGHKorzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798737538;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:
-	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Info-Out:X-JNJ;
-	bh=CGFpxvkTzPjWr/mM2z9BYwA14KTcZz6hL2POajem/2w=;
-	b=gFWkKnpls8/wjOjpTRCFeiuxVU2VMs7ObcmB/LSG5YRxX07a1jCdD1WxGc2H1Z/0lZNN
-	 O2hH499wOEGVkX4beMv68/UF9O7tu+W9cF5Se46pbjxgWrWhhm87zDRNrgknparfcMOhQ
-	 u+ud7T1fXxgWN0TOGD8kjaukZPmYhGt8+yFdeawuDY7EqYTsL6YBCOPzppZAXpqdc3s6t
-	 8hU0BsQO7RquspYg/MlZ3DSXx8Sq0fAX80M+tGMHyySeed5Kjsw8Z3iSo4jpF4LlBUmWY
-	 hOCyDWXzdmssmcmUZzQgYGGVKwCoGiQoz0qSoCIehwsuhsDO2iSVTewRX+CTZ0dgASA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798737554;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=syPgXXKWE4+ep/C672Oorc0mnuOWKVZoU3A4WmGqtYU=;
+	b=N0xQGjasVVjPdy2H4CFhRrQpMFM6b48fq1AvV5uhIPBEjWP2Iw7Z0CA/nhBGFF2OLztz
+	 +ZvhMYHYS3OCQGYwJ01T5tE903vW8enNGbYsr10/WqTH4BxuGNyBjZYwEjENgLmkWWYKF
+	 eOwiVfipWU/Glm2ZBeQVnGTB66zRsFDeHZCqTklLMIHAdx4EypJsDNupPKW9SXmkGmjbW
+	 /JxJJt3DMf9hfkniRZ/WLVb5aZ0tCPmFHOF3kx9cWaNoJYM1mXhrgxaIty9MxDaLtWSKP
+	 wF7GfPI7rLZhTNEVErzSFcXVNzKkKsm30tczoWvJGiC6s/qtsk28T2A8ZBBphlO8q9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=g2sXfrcq;
-	arc=none smtp.remote-ip=57.103.84.161
-Received: from outbound.qs.icloud.com (qs-2007c-snip4-11.eps.apple.com [57.103.84.161])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvuZW98R;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 628AD606A683
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 17:18:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 628AD606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FBD1606A31F;
+	Thu, 31 Dec 2026 17:19:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=g2sXfrcq
-Received: from outbound.qs.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-2d-100-percent-9 (Postfix) with ESMTPS id 0BD353002C97;
-	Thu, 31 Dec 2026 17:18:53 +0000 (UTC)
-X-ICL-RepId: 01a2cd1c-9c0c-71af-8627-d31db110889f
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798737536; x=1830273536; bh=CGFpxvkTzPjWr/mM2z9BYwA14KTcZz6hL2POajem/2w=; h=Content-Type:Mime-Version:Subject:From:Date:Message-Id:To:x-icloud-hme; b=g2sXfrcqMGlH01AHmYlN/0CYV/MnPKo763GfB7CFX+T9rVEBMlos/Atc7T+O2Bq0/wg0u3Z4cXGzS3+5bnpQ4RZasauCYZtjk8B7Gj0jSYmj9oz17/1G06vqdYzrPEb7jH5wQCpQjz+6a1/gMLR4Nwq0lFIJZAHnI/2+js/3EMG9w8EY7BVPEn9MI5A8JHjHuQSfPyGDxWJ6Wkd+7yFiw852yfz3d0ufT09H6zF+TzJnaDy5dLDIH4ltIsz/NjSLp2zOfinsju1jW5s4BrtnDTI2QnOXj/9FmhsKAgFxP2U1+Lr73iZbOAW1q4+VMb3w+x22H4e25Qv7zXV3ywSSNA==
-Received: from smtpclient.apple (unknown [17.57.155.37])
-	by p00-icloudmta-asmtp-us-east-2d-100-percent-9 (Postfix) with ESMTPSA id DBF2B3003CD3;
-	Thu, 31 Dec 2026 17:18:52 +0000 (UTC)
-Content-Type: text/plain;
-	charset=utf-8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvuZW98R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E3E41F000C4;
+	Thu, 31 Dec 2026 17:19:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798737554;
+	bh=syPgXXKWE4+ep/C672Oorc0mnuOWKVZoU3A4WmGqtYU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=gvuZW98RUl7CgfY95K9RSWFGHE0pxP+MOU4yUDUawgYJ7jxohlLnThO0mF0uun6X8
+	 CGa38AJnAdtTLBmPyDmX4P0fUc8c9CnaOR7KahrVtj/0QRWaMChC+gEOMvE/TN9SEh
+	 Z1wzTSJYg5RctNucAXUoYkVwr9SQwWd/UE+FNKuhkOKpoazKblYb2InLAdkNyndBg2
+	 ug6TnglotR48whU/mjP5dxDbbRQPTSWlEkjzAtDB1Iu1P/GcqhFXRbj0weqBLyirtw
+	 y9A4U9sN1yjl89elHwrt1HX0WAxKA+E9ECQnXO6gxtIQWwqM/m4ZkldQ6Os04J1KWp
+	 25emzudSzxJ1g==
+Date: Thu, 31 Dec 2026 17:19:06 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Yuansheng Yang <0xbeac@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v4 1/2] iio: trigger: serialize pollfunc attach and
+ detach with pool_lock
+Message-ID: <20261231171906.330c0ac4@jic23-hlaptop>
+In-Reply-To: <20261230062749.1388607-2-0xbeac@gmail.com>
+References: <20261230062749.1388607-1-0xbeac@gmail.com>
+	<20261230062749.1388607-2-0xbeac@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,172 +62,165 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.300.60.1.1\))
-Subject: Re: [PATCH RFC 1/3] entry/sud: add PR_SYS_DISPATCH_TRAMPOLINE_ON core
- plumbing
-From: alexanderjarnold@icloud.com
-In-Reply-To: <87tsjt4c4c.fsf@cartola>
-Date: Thu, 31 Dec 2026 12:18:41 -0500
-Cc: Alexander Arnold via B4 Relay <devnull+alexanderjarnold.icloud.com@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>,
- Andy Lutomirski <luto@kernel.org>,
- Borislav Petkov <bp@alien8.de>,
- Peter Zijlstra <peterz@infradead.org>,
- Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>,
- Ingo Molnar <mingo@redhat.com>,
- Dave Hansen <dave.hansen@linux.intel.com>,
- "H. Peter Anvin" <hpa@zytor.com>,
- Kees Cook <kees@kernel.org>,
- Oleg Nesterov <oleg@redhat.com>,
- Elizabeth Figura <zfigura@codeweavers.com>,
- Paul Gofman <pgofman@codeweavers.com>,
- x86@kernel.org,
- linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org,
- linux-doc@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <2D40C169-6CCE-4574-B88B-29A2EB7AC49C@icloud.com>
-References: <20261231-sud-trampoline-v1-0-450f07bf57c2@icloud.com>
- <20261231-sud-trampoline-v1-1-450f07bf57c2@icloud.com>
- <87tsjt4c4c.fsf@cartola>
-To: Gabriel Krisman Bertazi <krisman@suse.de>
-X-Mailer: Apple Mail (2.3901.300.60.1.1)
-X-Proofpoint-ORIG-GUID: xqjJYtmAzLUCb9uXHwuxEFsa5-FsMFZc
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDA2OCBTYWx0ZWRfX+lptxlv5qz7f
- oOaW6sCG12sRgeAkw5Eh8gHc6amh0V7UBVic6/jFPwth4vuxfoULf0Oguqbn5I7s2SbmHNUHmSG
- 1xgh+Q3pga5E+YoSw3hKtAdnwepS6Vsjubb44R/rPRA/4NJ6Gqof3Bm6rnzFagX6Tq7WBz+EHq/
- MX5O/6gIJaqZzZH7BfIgPG2rfgA5GLQMqhpZay60Xd5wnTDdHXnDN8DutVstbkYkqx8ru6/Ejb+
- yexFO+Kx7Ht6HnVIi/s7cUVG4tyh75tCtaKi9eWz4A6zsASqLSjcw95O0AZdcA/Aud6YGSbTJlU
- MKBOBE0B3ml1rs7Uo6cmN3Q/05e8+kOovGExSXq9YO5YodAhzd7sTZczJJbUUM=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDA2OCBTYWx0ZWRfX/XP6SJ5qN2tf
- 0TsMD8r0BzuAxF1CbF3CMxkQM237kt+KQX9eNLuAgmnagqOj+/bVdwjDI4l3Gy/Wb7XRpmZoRZ/
- 5ufvG83LL96ZgKnEfxmXVtcFQ7tpU+M=
-X-Proofpoint-GUID: xqjJYtmAzLUCb9uXHwuxEFsa5-FsMFZc
-X-Authority-Info-Out: v=2.4 cv=XeYcX455 c=1 sm=1 tr=0 ts=6b368e7f
- cx=c_apl:c_pps:t_out a=bsP7O+dXZ5uKcj+dsLqiMw==:117
- a=bsP7O+dXZ5uKcj+dsLqiMw==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=x7bEGLp0ZPQA:10 a=HmMFWD98CSUA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=Lz8lNifEoAKVmCoaIBl5:22 a=50o8XvzfaAj-AnhJYp_H:22 a=VwQbUJbxAAAA:8
- a=v3ZZPjhaAAAA:8 a=lE5p0aozc_fSu8YoRAoA:9 a=QEXdDO2ut3YA:10
-X-JNJ: AAAAAAAB27GZPCIkJqYwbHdq0wcH92P5/9xU7jL7b9HBTGBM676nT5+el2/+HjiAKC/Epj
- 8e22w5L/9lDEW4JNGyGlsTtoiz6iXsUPHUNOIbz7fQwhqPS2zlXOinlJ0M+6bz3FCjIJMs
- OcLhKwS9Z38RTP1hO5iwm7RlojQSqTgAN3tUIGbPB0qd0YNpjPP/1CKCVXPoPZcBfLAhP3
- aWugr7eSwu4/gKGZCmGNWBX7+qRGHB30RRpHnuCRnIFweieNofRyWWv9W8fQdCnhKoYiU4
- dU63a9kYsi4Miak9ggaT+mV4WD6WkE8hAIpjZf9qpRsRdqsFJkp8bJU3JLM6s//0Fqayg3
- 34S+1+gX0c9fRJqY8jHY9BlCJcCkrCrHLwO540DNw1w8XiK66Th+gDqSVEIIz/dnzGBcGa
- 6b/2GC5gg1U6uhUAa1/rD1uAFkWYisOvh8O3C+Z6BJhGhdxbWkKDpq5c4Amo3q8xwud0kq
- tXrn8r7oYXhSSzW0GeOdB7F3cMz0As3iH9uWsloQc76yJTkAKprzcs6CHHZhoMPdXzjakf
- m5ShkA61qXPJ0+pQc2SDpR8P3cJirJT++mOz6j0SrtQs8BoRUbLClfECjwN260oJkwI6XJ
- yoRLwZ/n9LNtY/8viNotmsCxmSjhZXsLoVXR9BHH8EER/WQTutbeiZdFMArjFfSdXzIJa4
- CzNQZKb4yONCB2ERDt1Ggn5Q2QFWZxIOTydJcftJsi1WnpnAlDk+jq/5VQJ3UzIgRLj5K9
- ES+R2UFA7U9t7M8az/tZUF5qIDiQx7CzV3UeiNLRH1iJzwYhfPdCj/+JGMHdFdblinICY2
- vFWKY/Og3xB8X2/AIC24AL72FyXERKvcvxuAr6t6ZGihqGG63YoOvE3CcR8Iqya5q0G4SG
- 1U9btNtrxWxDYOpMG7uJDPPYCsIAaDI7EMfJXQ4LayKWGNOjFW3h1TUzBRiI9FTNeG2PFX
- nUBgYkZKhskt0RTbITLqgmI7UsAf8C7X3Iu8qsolyXugUP1QkPeuQWvV1QoyrOci2xgTyk
- fVv7izIIgpUs0PnMHFwSxxJ9mFhH7K4izNKaZynCGK6jxb1xoZH94tt+/0Kq+OOOyfhFd6
- /1kTozeZ7TOOCXXy5LlYorGO/BI5V7YLTM9TsgHfkWH2CqVpYvywqrezK/RtMOmppKI8Vq
- +or6irRe0dKnxtlXul76KPusRQHKdM765Ai04pXatmJdLtBZnbj4URE37m0W0EmeadLlV4
- DaBju79lBUxN/KYwKpd+kXUaaYsYNVep9X5pa5GcE2ToqwCSrAjCtpd66bxl+4oiEdUlXt
- wZO0osJpSzs9h3Z+2B1czL+FRICCijZEQmVYKuid+faoF0JK5auQU4tFJfTy6bqPGPqDie
- RaXlHfpMyj7BgOKPFeLOivf1CjIl2J4t3M/cji2iZ11CxpFDXganQwl84TrDLeOJ5Rd3ce
- 2TYPwsBVbBdWDTLK7i/eS1mHbWVMWt22OwC0HvSF8OQhoZYlk6FK3ODXsA7+Aue65gzYPz
- cGA/NcLJvG6PBVs7APqfBPzwXecUpOmgHXETrNr2KX+cMny+sL9RLPjyJJkHmkLlpSv0Xc
- 8oYUGLQw==
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Gabriel,
+On Wed, 30 Dec 2026 14:27:48 +0800
+Yuansheng Yang <0xbeac@gmail.com> wrote:
 
-Thanks for taking a look!
+> iio_trigger_attach_poll_func() and iio_trigger_detach_poll_func() only
+> take trig->pool_lock inside iio_trigger_get_irq() and
+> iio_trigger_put_irq(). Checking whether the trigger pool is empty or has
+> a single remaining user, calling trig->ops->set_trigger_state(), and
+> updating trig->attached_own_device are all performed outside
+> trig->pool_lock.
+> 
+> Callers serialize per consumer device via iio_dev_opaque->mlock rather
+> than per trigger. When two consumer devices share a trigger and attach
+> or detach concurrently:
+> 
+> - Two attaches can both see bitmap_empty(trig->pool, ...) == true and
+>   call set_trigger_state(trig, true) twice (for example, leaking a
+>   running kthread in iio-trig-loop).
+> - Two detaches from the last two consumers can both see
+>   bitmap_weight(trig->pool, ...) == 2 and skip set_trigger_state(trig,
+>   false), leaving the trigger active with no consumers attached.
+> - Concurrent attach and detach can run set_trigger_state() transitions
+>   out of order with respect to trig->pool updates.
+> 
+> Hold trig->pool_lock across iio_trigger_attach_poll_func() and
+> iio_trigger_detach_poll_func(), moving the goto-based attach path into
+> __iio_trigger_attach_poll_func() to avoid mixing guard() with goto, and
+> replace the inner pool_lock guards in iio_trigger_get_irq() and
+> iio_trigger_put_irq() with lockdep_assert_held().
+> 
+> Suggested-by: Jonathan Cameron <jic23@kernel.org>
 
-On on_dispatch: you're right that it looks wrong there. I added it =
-because those force_exit_sig() paths happen after syscall_trace_enter() =
-was already skipped, and without on_dispatch set, PTRACE_SYSCALL emits =
-an unpaired syscall-exit stop on the way out. That's a pre-existing edge =
-case unrelated to the trampoline itself, so I'll pull it out of this =
-patch in v2 (and can send it separately if it's worth fixing).
+Really it was a sashiko suggestion IIRC.  I just commented that it was a good one :)
 
-On fast SIGSYS vs. a trampoline: FPU/AVX save/clear is the biggest chunk =
-of the ~1.5-1.6 us entry cost, but not the only one =E2=80=94 =
-force_sig_info()/get_signal() still takes sighand->siglock, =
-queues/dequeues a signal, saves/restores sigmask, runs =
-rseq_signal_deliver(), and pushes a full rt_sigframe onto the caller's =
-stack (which on Windows x64 has no red zone and can be near a guard =
-page). Also, skipping FPU save on a SIGSYS handler would silently =
-corrupt caller vector state if anything in the handler touches XMM, =
-whereas an explicit opt-in trampoline entry point skips all of the =
-signal machinery cleanly and lets Wine handle FPU/fallback itself (and =
-avoids rt_sigreturn on exit).
+> Fixes: d96d1337e339 ("staging:iio: Add infrastructure for irq_chip based triggers")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 
-On eBPF: that could maybe cover a few pure read-only calls like =
-NtQueryPerformanceCounter, but not general Nt* dispatch =E2=80=94 most =
-calls need wineserver IPC, blocking, user-mode state, or exact error =
-handling (for example, the The Finals regression Paul mentioned was =
-spamming invalid direct syscalls). Wine also runs unprivileged, so =
-requiring CAP_BPF wouldn't be workable on typical setups. A generic =
-trampoline handles both valid and invalid calls with no extra =
-privileges.
+Other than preferring the __must_hold() style lock markings this looks good to me.
+However it is in code that affects pretty much everyone using IIO so it is definitely one
+I'd like more eyes on!
 
-Thanks, Alexander
+> ---
+> Changes in v4:
+> - New patch to close the pollfunc attach/detach race at the IIO trigger
+>   core level, removing the need for the -EBUSY check in iio-trig-loop.
+> 
+> Gemini was used to assist with code path verification, QEMU KASAN
+> testing, and drafting this patch; the final code and changelog were
+> reviewed and edited by me.
+> 
+>  drivers/iio/industrialio-trigger.c | 45 ++++++++++++++++++++----------
+>  1 file changed, 31 insertions(+), 14 deletions(-)
+> 
+> diff --git a/drivers/iio/industrialio-trigger.c b/drivers/iio/industrialio-trigger.c
+> index edd00eeaddae..e89014a4e478 100644
+> --- a/drivers/iio/industrialio-trigger.c
+> +++ b/drivers/iio/industrialio-trigger.c
+> @@ -11,6 +11,8 @@
+>  #include <linux/device.h>
+>  #include <linux/interrupt.h>
+>  #include <linux/list.h>
+> +#include <linux/lockdep.h>
+> +#include <linux/mutex.h>
+>  #include <linux/slab.h>
+>  
+>  #include <linux/iio/iio.h>
+> @@ -252,20 +254,21 @@ static int iio_trigger_get_irq(struct iio_trigger *trig)
+>  {
+>  	int ret;
+>  
+> -	scoped_guard(mutex, &trig->pool_lock) {
+> -		ret = bitmap_find_free_region(trig->pool,
+> -					      CONFIG_IIO_CONSUMERS_PER_TRIGGER,
+> -					      ilog2(1));
+> -		if (ret < 0)
+> -			return ret;
+> -	}
+> +	lockdep_assert_held(&trig->pool_lock);
 
-> On Dec 31, 2026, at 12:02=E2=80=AFPM, Gabriel Krisman Bertazi =
-<krisman@suse.de> wrote:
->=20
-> Alexander Arnold via B4 Relay
-> <devnull+alexanderjarnold.icloud.com@kernel.org> writes:
->=20
->> From: Alexander Arnold <alexanderjarnold@icloud.com>
->>=20
->> On architectures with costly signal delivery (such as x86-64, where
->> SIGSYS setup_rt_frame() saves extended FPU/AVX/AVX-512 state and =
-calls
->> fpu__clear_user_states()), Syscall User Dispatch (SUD) incurs =
-~1.5-1.6 us
->> of kernel entry overhead per intercepted syscall even when userspace
->> avoids rt_sigreturn() on exit.
->=20
-> Is the overhead solely from setup_rt_frame?  If so, could we have a
-> faster signal delivery only for SUD that doesn't save FPU/AVX/AVX-512,
-> by assuming the signal handler won't touch it?  I'd much rather we =
-make
-> signal delivery faster for SUD instead of adding the complexity of a
-> separate return path.  I understand there are other problems for games
-> with sigreturn but it is not clear to me what they are.
->=20
-> Either way, I was asking Wine devs on another thread if Wine could
-> implement their critical Windows syscalls semantics using eBPF. If =
-that
-> is at all possible, having SUD call an eBPF hook instead of jumping =
-back
-> to userspace would be a cleaner approach.=20
->=20
->> static void trigger_sigsys(struct pt_regs *regs)
->> {
->> struct kernel_siginfo info;
->> @@ -46,6 +62,7 @@ bool syscall_user_dispatch(struct pt_regs *regs)
->>=20
->> if (likely(sd->selector)) {
->> if (unlikely(get_user(state, untagged_addr(sd->selector)))) {
->> + sd->on_dispatch =3D true;
->> force_exit_sig(SIGSEGV);
->> return true;
->> }
->> @@ -54,6 +71,7 @@ bool syscall_user_dispatch(struct pt_regs *regs)
->> return false;
->>=20
->> if (state !=3D SYSCALL_DISPATCH_FILTER_BLOCK) {
->> + sd->on_dispatch =3D true;
->> force_exit_sig(SIGSYS);
->> return true;
->> }
->=20
-> =46rom a quick look, this looks fishy.  These checks handle
-> unexpected values in the SUD variable and the case where the pointer =
-is
-> invalid. Both cases are a bug in the application and not a dispatch
-> attempt.  Doesn't make any sense to set on_dispatch here.
->=20
->=20
-> --=20
-> Gabriel Krisman Bertazi
+Can we use __must_hold()?   Good to catch this stuff at compile time
+if we can and that stuff is all enabled for recent clang for all IIO.
+
+> +
+> +	ret = bitmap_find_free_region(trig->pool,
+> +				      CONFIG_IIO_CONSUMERS_PER_TRIGGER,
+> +				      ilog2(1));
+> +	if (ret < 0)
+> +		return ret;
+>  
+>  	return ret + trig->subirq_base;
+>  }
+>  
+>  static void iio_trigger_put_irq(struct iio_trigger *trig, int irq)
+>  {
+> -	guard(mutex)(&trig->pool_lock);
+> +	lockdep_assert_held(&trig->pool_lock);
+
+likewise.
+
+> +
+>  	clear_bit(irq - trig->subirq_base, trig->pool);
+>  }
+>  
+> @@ -276,14 +279,17 @@ static void iio_trigger_put_irq(struct iio_trigger *trig, int irq)
+>   * the relevant function is in there may be the best option.
+>   */
+>  /* Worth protecting against double additions? */
+> -int iio_trigger_attach_poll_func(struct iio_trigger *trig,
+> -				 struct iio_poll_func *pf)
+> +static int __iio_trigger_attach_poll_func(struct iio_trigger *trig,
+> +					  struct iio_poll_func *pf)
+>  {
+>  	struct iio_dev_opaque *iio_dev_opaque = to_iio_dev_opaque(pf->indio_dev);
+> -	bool notinuse =
+> -		bitmap_empty(trig->pool, CONFIG_IIO_CONSUMERS_PER_TRIGGER);
+> +	bool notinuse;
+>  	int ret = 0;
+>  
+> +	lockdep_assert_held(&trig->pool_lock);
+
+and here.  Basically if we can do it at compile time I'm not sure lockdep
+adds much value.
+
+> +
+> +	notinuse = bitmap_empty(trig->pool, CONFIG_IIO_CONSUMERS_PER_TRIGGER);
+> +
+>  	/* Prevent the module from being removed whilst attached to a trigger */
+>  	__module_get(iio_dev_opaque->driver_module);
+>  
+> @@ -329,14 +335,25 @@ out_put_module:
+>  	return ret;
+>  }
+>  
+> +int iio_trigger_attach_poll_func(struct iio_trigger *trig,
+> +				 struct iio_poll_func *pf)
+> +{
+> +	guard(mutex)(&trig->pool_lock);
+> +
+> +	return __iio_trigger_attach_poll_func(trig, pf);
+> +}
+> +
+>  int iio_trigger_detach_poll_func(struct iio_trigger *trig,
+>  				 struct iio_poll_func *pf)
+>  {
+>  	struct iio_dev_opaque *iio_dev_opaque = to_iio_dev_opaque(pf->indio_dev);
+> -	bool no_other_users =
+> -		bitmap_weight(trig->pool, CONFIG_IIO_CONSUMERS_PER_TRIGGER) == 1;
+> +	bool no_other_users;
+>  	int ret = 0;
+>  
+> +	guard(mutex)(&trig->pool_lock);
+> +
+> +	no_other_users =
+> +		bitmap_weight(trig->pool, CONFIG_IIO_CONSUMERS_PER_TRIGGER) == 1;
+>  	if (trig->ops && trig->ops->set_trigger_state && no_other_users) {
+>  		ret = trig->ops->set_trigger_state(trig, false);
+>  		if (ret)
 
