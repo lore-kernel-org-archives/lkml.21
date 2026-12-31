@@ -1,56 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798702404;
-	b=b/9UPb6ttcxrJEEjVO6TPmwPuZd7lIuSKxIudjs8rYn0tqj13rQRuu+dcOJSI8j+8N3J
-	 /jrE3jeoUwBmJrfI1GFKWF4zpGW5i6ZqxH5MjVKTy1ZSkY4nqTqdyIW2rxNlbe2nnZWE7
-	 eBGfAAl4dg6FQMKSeHl4yRiS9tGBt50tMV4IDRo4buDLMNASHQ8HRnOM9WkUgvOHxzbUO
-	 jA/oDJr90gRIYyo762GAb6asFEk4Az1Hs2WUYkwp0WuEpR77vILADGZy8xF5KB4nE8Ox5
-	 Q77CytPYvBXklZJKjJtjArC2F4T39LUR1KolTiyGJ7I/8mrsz2UCDJJSbYSZAGPCDow==
+	t=1798702458;
+	b=n3wQVAm8WbBoyNRYeLLiaSnEbMiQF07AY3+Xo2ZIdUIc7wJ/RvH+YfnEYJ170LIdwOIM
+	 CeSmEcqejt2tcIRl3BFLP8KbkvaeaWxFOHs/yOmQKKcl6OkULSvBYHTI8zAnww3P0t89x
+	 C4MRxN5+7Xb3Hcuhju/UaJiWGBscmUmkQTAHWzicbYiN+LDyTAa8HcYwmYUP5gsQJMqy9
+	 wnAfugW8xUuPSas9xZRLUbvVIsbTfj47AgAHDMBJ7KNc30K2w5h1gxdRL9nEiPiI4u3/L
+	 SwLMy1il9mWJ8iLGXmhHyxbpkFYWY0jk1i2NjLcvhWydxpCdnwPG7yKODCYkIGZB7xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798702404;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ezSjy4a/FWvfy3WMILSDpE/FvHtZw6l0lHuqRQMJ3Os=;
-	b=Tu5ZSDQFYKK8d6oimegkMQBp1TRXLOF4EOLiUxkSn/CuuytfkPlZRMn/naf5x5AL2yDD
-	 fZmjEKvQTiExRnTEZEL8d70tsELm9LoYJ4Ar5qv2DzHBoWmuCo+auVYhbNNkMNaiJy7FL
-	 25TYoghR74/8tmJt0rDZs//AP+3LSP6JCKWTUGeT4iYi4nNHmbtreHoziWltmGNW8Kdar
-	 lUrSKlnf6wUEIRcJZGh8hpb8jVurgokmkEgqpg3gzh59Nxu8fln/RwSKKarUF5Omm6YOQ
-	 VzVI8VMQYFlGDIl2/HKEZVzxUmrWS4HQbM2IU9XcG5VuX9H0HzxwwJZRsqeVNdtWyQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798702458;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=X/+b1uEHMnR5DPdy6key4kFx00xAP4Tq9WFV5KtckB4=;
+	b=Kk4dgkJjOiQG02r1MhxvkRCUWJigdnqh/YfuM5qFq1akrvsFbxiD7uHgBxjd1rx8ysK2
+	 S9J9cKne8v1UHcQo/9A/UZ4xX8G2IRTXnOWk6p35a1wR0/Wfq8hl5wepUacTxlZt0Dk5E
+	 a9xtLtRbyKPEvcDk0PaGnpL0Ru9ElD0xJIDx/1VlzMmhpQPCqNG1D1EVW+BUH6xZY1jmK
+	 ALNru0Dsl7VQc8njdTb4FOojXaAp6yA/94YBMUv71c6nImTmAFWkOLmh/69bniXradIVp
+	 PWsaYm/PqMPEmyDZaDUFcxNlYEmDoyvJX0SoYC3ZAY2R6aftfusRv6kMHOfFZrP1J0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DWlxL9wy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b1bKQoLz;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78064606A31F;
-	Thu, 31 Dec 2026 07:33:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D470606A31F;
+	Thu, 31 Dec 2026 07:34:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D470606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DWlxL9wy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A3D81F000DA;
-	Thu, 31 Dec 2026 07:33:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798702404;
-	bh=ezSjy4a/FWvfy3WMILSDpE/FvHtZw6l0lHuqRQMJ3Os=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DWlxL9wyGIFI1ER52M6R+A30PDRGFrymBZ29lemg3/T8o1XXe/h4zjx9+PuPf0GZL
-	 6Tk8+ahQIxYxnMPzkKeAuYG1os1qix8151p2LqRCLuAcCfQld7QawgzbPY822RVZ3N
-	 ZRG80TZFJ12RR5YwQEwXobz6xNovKCUpFDWrgEAZ7tu+4usc/ffNJKlq7v0sPagTga
-	 j4mEaHvWdMg02RVaai6gEFiqz6seqhSrc9IGtr4hex/J9EGq1dJxWHgngrPKNKNB4M
-	 NXOtRapeox9xoWV7vqekgWtMVI5BRyKSdY6iisj7rizVC1XYExltEghNc9q37R7wQT
-	 yE9Ix2Bnvrs4g==
-Date: Thu, 31 Dec 2026 08:33:20 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Ye He <ye.he@amlogic.com>
-Cc: Marcel Holtmann <marcel@holtmann.org>, 
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH 4/5] dt-bindings: net: bluetooth: Add Amlogic w165s1-bt
- binding
-Message-ID: <20261231-neon-upbeat-bandicoot-a1dd4e@quoll>
-References: <20261230-bt-aml-w165s1-full-v1-0-1d9da20034c4@amlogic.com>
- <20261230-bt-aml-w165s1-full-v1-4-1d9da20034c4@amlogic.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b1bKQoLz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798702458; x=1830238458;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=X/+b1uEHMnR5DPdy6key4kFx00xAP4Tq9WFV5KtckB4=;
+  b=b1bKQoLzZjiBkLXVOV7XrKORdHnvsFPtJ66xHHX160WeRxb1pwH3E2mI
+   mr+rHuyg4oav9kuYXxNtaBFTyN0kQs5DeYPytvln0NYqfFkBuhZ2RIM7U
+   jxi9dq3eEUsGyP5sEPHdTpNv9nJXaoDAy0Tbqg6Tu9pTgQv/RPV1pMi5O
+   qjqCT1q+p2imLdCWlHQMJl3yYMor4SiszlyBHx8NRRUSNoYTVJ1amHFdN
+   KliPSMWjvLCZ6TRuyRPBme3lZYzGImGGWsTATDCe9YdYGA8bW9Yt8vERQ
+   CXZt/2W7WhYhGRj+l5dlXDZk9zugUbNJmUe0ylLMk6TCgaWEt6FdHRUd5
+   w==;
+X-CSE-ConnectionGUID: h1K2l7+JQgiUbYUznkfguQ==
+X-CSE-MsgGUID: RksqSrODS9CTfZn+60J3Xg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7613552"
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="7613552"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 23:34:18 -0800
+X-CSE-ConnectionGUID: HxmafFq5ROSMDnu+NQdz/A==
+X-CSE-MsgGUID: iIRfcH1GTX+10UnzZRdQXw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="12422187"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.244.114])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 23:34:15 -0800
+Date: Thu, 31 Dec 2026 09:34:12 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: KhaiWenTan <khai.wen.tan@linux.intel.com>
+Cc: Rodolfo Giometti <giometti@enneenne.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Thomas Gleixner <tglx@kernel.org>, david.zage@intel.com,
+	weifeng.voon@intel.com, hong.aun.looi@intel.com,
+	christopher.s.hall@intel.com, khai.wen.tan@intel.com,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 3/7] pps: generators: fix poll support
+Message-ID: <azYFdCdgwdQZ6hd_@ashevche-desk.local>
+References: <20261231153637.3736847-1-khai.wen.tan@linux.intel.com>
+ <20261231153637.3736847-4-khai.wen.tan@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,40 +83,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261230-bt-aml-w165s1-full-v1-4-1d9da20034c4@amlogic.com>
+In-Reply-To: <20261231153637.3736847-4-khai.wen.tan@linux.intel.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, Dec 30, 2026 at 05:43:56PM +0800, Ye He wrote:
-> Add the Bluetooth device binding for the Amlogic w165s1-bt
-> wireless chip under the Amlogic Bluetooth bindings.
+On Thu, Dec 31, 2026 at 11:36:13PM +0800, KhaiWenTan wrote:
 > 
-> Signed-off-by: Ye He <ye.he@amlogic.com>
-> ---
-
-A nit, subject: drop second/last, redundant "bindings". The
-"dt-bindings" prefix is already stating that these are bindings.
-See also:
-https://elixir.bootlin.com/linux/v7.1-rc7/source/Documentation/devicetree/bindings/submitting-patches.rst#L23
-
->  Documentation/devicetree/bindings/net/bluetooth/amlogic,w155s2-bt.yaml | 1 +
->  1 file changed, 1 insertion(+)
+> pps_gen_cdev_poll() always returns EPOLLIN, so poll() on /dev/pps-genN
+> returns at once even when there is no event to read. The program then
+> calls PPS_GEN_FETCHEVENT and sleeps there until the next event.
 > 
-> diff --git a/Documentation/devicetree/bindings/net/bluetooth/amlogic,w155s2-bt.yaml b/Documentation/devicetree/bindings/net/bluetooth/amlogic,w155s2-bt.yaml
-> index 6fd7557039d22eb3dbd2efd3b5ca5c59aef55d32..39f5f09adc2061f24a22d51e7a45b490d38a5445 100644
-> --- a/Documentation/devicetree/bindings/net/bluetooth/amlogic,w155s2-bt.yaml
-> +++ b/Documentation/devicetree/bindings/net/bluetooth/amlogic,w155s2-bt.yaml
-> @@ -26,6 +26,7 @@ properties:
->        - enum:
->            - amlogic,w155s2-bt
->            - amlogic,w265s2-bt
-> +          - amlogic,w165s1-bt
+> Remember the last fetched event, as commit 12c409aa1ec2 ("pps: fix poll
+> support") does for the PPS sources, and report EPOLLIN only when there is
+> a newer one.
+> 
+> This is not enough, because PPS_GEN_FETCHEVENT waits for an event that
+> comes after its own call: it would sleep even when poll() has just
+> reported one. Make it wait for an event newer than the last fetched one,
+> so that it returns at once when there is an event nobody has read yet.
+> 
+> Found while reviewing the TIO fixes with Claude, an AI assistant, which
+> also wrote this change and its message.
 
-Why random order?
+...
 
+> struct pps_gen_device {
+
+>  	unsigned int sequence;
 >  
->    clocks:
+>  	unsigned int last_ev;			/* last PPS event id */
+> +	unsigned int last_fetched_ev;		/* last fetched PPS event id */
+>  	wait_queue_head_t queue;		/* PPS event queue */
+>  
+>  	unsigned int id;			/* PPS generator unique ID */
 
-Best regards,
-Krzysztof
+Side question (mostly to Rodolfo), are we planning to switch to kernel-doc
+format for this (these) structure(s)?
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
 
