@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798705244;
-	b=tWT6V2HcO8fpCBLbhVhKg9c43AxgNzeg6BbFMYcKF8qAa8+iopAx3ojBh4RJMT7PE28d
-	 wKRhy3B+SGxpeo79P0xhiJbmYr+klKvI5o6L+e4LWLUEHwfr0NHiPzwPJ04rIyWIsasNN
-	 9GNedd87Lobv214x2E6o5TSLrVxvIIOj4oC2/qGY3H+pKt+t8JlrPKxKimRoTe3WBGAHm
-	 Y1rErm+9baxVlf6vuxUpQHyQ798l+tKN0yQ5nM5JMe5zlHkSt/jdg7cvbFdsFYqHIuHZV
-	 xWxYWv0IebjF/xl5SQG/WupMj1Aw8gBgtFIu4mREjYOnDNBWR3JXZF8UI54+pUa1SWQ==
+	t=1798705247;
+	b=EDUzZEP9RpZOIwQ8iUoNyGEIi4uTzAudWYzPrgpCsLkP8QtX+DnYXl2cbUfdPIzZe9aQ
+	 ZDQMi+hlCh8LIBLsEEnVT/moIOJ3T0ZMqi7v16v4qRtZ1SN+vbtxd3sMPuNVGkLunMSUr
+	 t8wbgbTm9R8+N17+uwYx0IcEqnXvU44zLFi8e2RwEXvhf2iOX3mtoGBFWNaZAiGM9r4yW
+	 agDkci2TEceWhV7dc+5EaXJQT6N+wAv79AENBlvXuKAV2CnkD4MazTEJd2tBrmjrzDEgu
+	 gJ2aEhsEwmXxx7ko2gUX0htQg7nMIIEZRqnead2EiinJazmWmd/yaqjXwyEPNeDzjFw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798705244;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798705247;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jc0B2UK+/93owX87wiw1NFiVWHFNZRemQd8ZERj5vr4=;
-	b=j2OGwSMldJyD2YDbopLZRrV5+MmjdSbZh4HU8e3i7MpWN5bAqqPSBueo3CDYdml9NMXM
-	 QceogiBCaOqkPXolvyWKqI9R/XILaQ0l7+sEqhRuGOytRx5hR3Dr6r2bLkY4y+7E5j+cf
-	 ApJDMl5eIrmo9TwzBaIr1kzvrQVkThciK1X8Hbk0ToyWyMSk+HocJURZzsRaxobtfEGSv
-	 5cuNZL4djmTefJVGV1l8rr/8WczUA60xBDc92+g045TK6sLOQVNcN04miNgdjZbStdnYD
-	 Cz9PI9qZeUV9mnilGMZG2lrzWR+H9Ns812yjQ8QG8khikc8l3XyyqX8+TRaPV/ibZpg==
+	bh=lFoawUwyPYGPb7cG0CfuyJyGArXq99HjaF5sZaR+D/4=;
+	b=Yu352V3EBf9kivgA9MPxDhWh2LUw1eM21y3477RVaABj/KDSNFl6cG9yC6Y77k5i6uGW
+	 xnfQ/HVCXky/nLeD5BTKv+9b0HCdsm/8Wz/o/6LV4cHxBW9Li68zwwlwG94UJYpfp8n/8
+	 KyqFhga6O3Dm4xfwyE2cbtcX+gLgOJzwAhr1sEmidSBW08t2hyv+IVAnyIAWsTg+PxKQy
+	 zFl6iZYAZy99MkipdXiN4KJLHtyHEnUEefzahyZCfGOPw/XwwXVIQ7kfhib5FW3PszPqG
+	 aP8JWAXO/Ilo7OLt6P3Hz8+/X6R/3eerUMRZZHXRF8wNsxJ0hEonO/atdDWXw3C/dBw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F/Apl2DO";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQLBZbOO;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DFED606A683;
-	Thu, 31 Dec 2026 08:20:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0ADE60A262E;
+	Thu, 31 Dec 2026 08:20:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F/Apl2DO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQLBZbOO
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798705244;
-	b=UzXF+uRHWbAtJDH/I4wg6r0cPp67FNkgOAbe7PqeOGEEgIIIDCTED+Nz02hbvxvT6KUN
-	 2GAbxj35rKxtyWqdRXh0eW8R+ugX9M+jyPpc8154KBu/oZQXGN37/22E9v0ZkVZsG9Yuw
-	 LPN5pvZXJUnDvLNcNeWoO3wK9QU/yymNRmq3lYzgCwYwjKPT6uvZzdhOr3RqRjwj2B4d4
-	 AnyKj8Z+V2QFvKpVil5ZuLMBlGod0OaxZJa83jxopZE+nLIFExdrc6vF01etN8XJrNzwH
-	 LW4QWMlYO6oKRxTGCgML7MRowMiFm4/+i3nuGQNL8UuEe4SBjOs7BxvvCslqtqm7hsw==
+	t=1798705246;
+	b=k0hjpOOxNEqun8/lpo1Kfq3ZhsRGs7VyOuWP0NrDBytr/0Qn+CDllMmoSaf7P5XlyCOb
+	 Xu22h1klmhlUb1rO0n3/CvOgKbOT5XgM79kjO/+QXUPbwIOUxB7UzhwQyXsx8RfQSIQcg
+	 PTy+bpvJjbjH5KCSd9seGiEKQYoOch7jw5QZYNiPjCyqDwaxHbwsXSrr0gmupEDYHGm2s
+	 AIPwgo7zAvSTwHnE2QDL0PMPbJqjN7/4j/XPM0cxc+NwZ8ijkDOeTS5EITE/poz0MWeo6
+	 8s2XKIw14Il4BrJEe4s6+iVsysGXE0Ku8et4UH8502Ztoe1GkWOpRTEnoVfSLLdDi/A==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798705244;
+	c=relaxed/relaxed; t=1798705246;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jc0B2UK+/93owX87wiw1NFiVWHFNZRemQd8ZERj5vr4=;
-	b=GwJhEd7hbBGBVCpT+RYsqZ1X6qz3xV/Rsiu1ZM+a6vYAi5RB89D9ZuWlc0k0eck5bBDF
-	 dYuNL4bsYOdNb2bOQnbv01odYTZP1s3VTN6HV2FMsKJUKlIeaAc1IvH8sLMw4IzioCWGk
-	 s+0Y99FCY0fCoEnWkZrHWfGqbFFjV9NUctLSav3Jm7sYtKft5tSKTF62BFdgWdaTmLWro
-	 fXWjfb07AFNHIpEcfWJemRRdHGtG6lJhVO4QRzSPNZTyToYwkEbys7I4CeWBvB6Fm7+Uz
-	 bmr69pXkFt2TPtdPbqHDF/r3n6gJEE5Y333jkQywjwfLOXftsTDueWi+KItrCM4o5MA==
+	bh=lFoawUwyPYGPb7cG0CfuyJyGArXq99HjaF5sZaR+D/4=;
+	b=ZTx1ORYEx9NcKRKjiBafoRmlWiwMRPuk/FYX6zDLBT5cHCQ1vnfuxARSrrGpxjWhsEsQ
+	 hn0UdR5woMnxHho2Nii0OWwEoc/89rCbH6BErImfT0pEcDLAy6U+ZlBnxziBTECHKkFsh
+	 OtN9i50Keg24iu3NijiwYT7PxUF92XESGty0wQdaetR1UvNUUMBCn4EXqDTUoNcFcsAzh
+	 mgM/9Z6DM0RVm0uoEuARPsJEHY1Cx5HU+FnObVGgvX3hN/MxvTszUisKzdWA86X6oeXiu
+	 k+u9HvLshl01rFm74ZF56r/NK9MLHZ3GIddgwWyh9zFa93uY2Ma6sR3Wx4YumL/6xxw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 991D71F000E4;
-	Thu, 31 Dec 2026 08:20:43 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id BC0C81F00934;
+	Thu, 31 Dec 2026 08:20:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798705244;
-	bh=jc0B2UK+/93owX87wiw1NFiVWHFNZRemQd8ZERj5vr4=;
+	s=k20260515; t=1798705246;
+	bh=lFoawUwyPYGPb7cG0CfuyJyGArXq99HjaF5sZaR+D/4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=F/Apl2DOASDZ5S6zizAi9F4KvY47QxhQDapKktcPGHbLkdsuDfWyR5LTyhgJHOR2s
-	 0Q+apoPu7GHHKhDH+ycxOVD8Iq/QSrKJTfJAAT2aSUWaLVzae2jD4EhsIwjT8YbGtR
-	 WRo6jA7bX/yDVwR8W+MSC5+F7acrFOFzi+SoPGM2k+x22ZxZjJUjkVnbe1oC7eVjeZ
-	 bptl7lIjr1VBAMn8J8rO1aT6qXOD7Wv7a6EUqn7i/gfgSl7TWaSecDw7XkSRDJgwy8
-	 A30IbHwXlDhrIkmM9fnMoYxA24dkA+OK7FQmKFQaLC24h8+KNfMIleqAvnyE4ZjaSZ
-	 bf9NU76MPRDXQ==
+	b=jQLBZbOOnWdZCGFFHzQ1Dr9IjW1yjDk7k5MPROjK6ceP20T4JrEVQi0kPglBydEWo
+	 HGJidK+nh9k3I5r301oDwrEwMmh56vz6LONJ8ijLIci23BK4COTRCAzSDYKNXA3gO7
+	 AxAUCnZONsKhfkdZUBoao3hQhm1iIuye0IIhjhgvSEGUJbAhrhbfxPCVT/5eN8WDfK
+	 eGJfQrP2ronEZXY1LvAFj81XpRbxKkdmndF/aD37qlrGAU9OuJAkrJhL9K1ZPsaHVg
+	 HHAmMw5bI/Q909KI/9Y0QuF24IScF6S3sILBF1bIMjsGLyEnQ+Q1xhT8rIvmjxA0Rs
+	 KDC+kjQaX1mpw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 25BAC58DCC;
-	Thu, 31 Dec 2026 08:20:43 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4CAC058DE8;
+	Thu, 31 Dec 2026 08:20:45 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Thu, 31 Dec 2026 09:20:32 +0100
-Subject: [PATCH 03/11] ceph: count the open files, caps and dentries per
- CPU
+Date: Thu, 31 Dec 2026 09:20:40 +0100
+Subject: [PATCH 11/11] ceph: keep i_ceph_lock from putting the last cap ref
+ to ceph_check_caps()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-ceph-scalability-v1-3-75fc86bb7c08@clyso.com>
+Message-Id: <20261231-ceph-scalability-v1-11-75fc86bb7c08@clyso.com>
 References: <20261231-ceph-scalability-v1-0-75fc86bb7c08@clyso.com>
 In-Reply-To: <20261231-ceph-scalability-v1-0-75fc86bb7c08@clyso.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -92,11 +92,11 @@ To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798705239; l=9587;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798705239; l=3287;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=ZXr4lIWa8W169rzUy/VufcUpsTAa9eTT3AD/fOInwVU=;
- b=hvi5ClTjp7Lc6xx9a2drZczf+qJ2bKbD805gM0hOZRCpcUK7cV6W6ETHSzWyF9z7H5UZuUshB
- JRTUPj5UQ6DAUoVw2YrUV4hTVNXD6TOJlFpLMfHu3QepCroMfNqFq6w
+ bh=J+OM6SPsQ2CwK2+NUlTT9FdiENn2SRo2BfAkDhfHyug=;
+ b=ud46u/TKYOo61ssf9Tq8OkLwwF7jMzZ+FxLugAEZmvC1mw7uQHxe/cMz8TY8B9CRtxxV60TJT
+ GNbmLPACA1gCWeAjGj7TtyIM7+AbSNnh6gIMgkEL+EF42vZrR3Fb/eK
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
@@ -107,261 +107,96 @@ Content-Transfer-Encoding: 7bit
 
 From: Xiubo Li <xiubo.li@clyso.com>
 
-opened_files, total_caps and total_dentries are atomics that every open
-and close, every cap added or removed and every dentry allocated or
-freed changes, for the whole mount.  They also share cache lines with
-the percpu_counters around them, whose per-CPU pointer every lookup and
-every cap check reads.
+When the last reference to a cap is put, __ceph_put_cap_refs() drops
+i_ceph_lock and calls ceph_check_caps(), which takes it again at once.
+That is what every read and write of a file with no other I/O in flight
+does.
 
-Only the metrics sender, once per second, and debugfs read them.  Make
-them percpu_counters like total_inodes and opened_inodes next to them.
+Let ceph_check_caps() take the lock and call __ceph_check_caps(), which
+wants it held and drops it, and call that one directly from
+__ceph_put_cap_refs().  The checks are the same, only that nothing can
+change any more between the put and the check.  The asynchronous variant
+still queues the work after dropping the lock.
 
-None of the loads that were measured (stat, fstat, open, cached and
-direct 4 KiB I/O with 28 threads) shows a difference with this patch alone.
+A cached read of 4 KiB takes 2618 instead of 2640 instructions in the
+kernel.  How fast it is depends as much on where the linker puts the code:
+one and the same source gives 643 to 685 kops/s if only the link order of
+fs/ceph is shuffled.  The mean over eight such orders, one thread, release
+kernel, in kops/s, with the 95% range of the change:
+
+                 before  after
+read, own file    682.5  689.9  +1.1%  [-0.4%, +2.6%]
+read, shared      684.9  702.0  +2.5%  [+1.2%, +3.7%]
 
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- fs/ceph/caps.c       |  8 ++++----
- fs/ceph/debugfs.c    |  8 ++++----
- fs/ceph/dir.c        |  4 ++--
- fs/ceph/mds_client.c |  2 +-
- fs/ceph/metric.c     | 31 ++++++++++++++++++++++++-------
- fs/ceph/metric.h     |  6 +++---
- 6 files changed, 38 insertions(+), 21 deletions(-)
+ fs/ceph/caps.c | 25 +++++++++++++++++++------
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
 diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
-index 617047ad2aa9..60c6dacde55d 100644
+index 8676f7f69ff6..ee4a17532db4 100644
 --- a/fs/ceph/caps.c
 +++ b/fs/ceph/caps.c
-@@ -785,7 +785,7 @@ void ceph_add_cap(struct inode *inode,
- 		spin_lock(&session->s_cap_lock);
- 		list_add_tail(&cap->session_caps, &session->s_caps);
- 		session->s_nr_caps++;
--		atomic64_inc(&mdsc->metric.total_caps);
-+		percpu_counter_inc(&mdsc->metric.total_caps);
- 		spin_unlock(&session->s_cap_lock);
- 	} else {
- 		spin_lock(&session->s_cap_lock);
-@@ -1364,7 +1364,7 @@ static void __ceph_remove_cap(struct ceph_inode_info *ci, struct ceph_cap *cap,
- 	} else {
- 		list_del_init(&cap->session_caps);
- 		session->s_nr_caps--;
--		atomic64_dec(&mdsc->metric.total_caps);
-+		percpu_counter_dec(&mdsc->metric.total_caps);
- 		cap->session = NULL;
- 		removed = 1;
- 	}
-@@ -5369,7 +5369,7 @@ void ceph_get_fmode(struct ceph_inode_info *ci, int fmode, int count)
- 	int i;
+@@ -2363,8 +2363,11 @@ bool __ceph_should_report_size(struct ceph_inode_info *ci)
+  *    further delay.
+  *  CHECK_CAPS_FLUSH_FORCE - we should flush any caps immediately, without
+  *    further delay.
++ *
++ * Called with i_ceph_lock held, drops it.
+  */
+-void ceph_check_caps(struct ceph_inode_info *ci, int flags)
++static void __ceph_check_caps(struct ceph_inode_info *ci, int flags)
++	__releases(&ci->i_ceph_lock)
+ {
+ 	struct inode *inode = &ci->netfs.inode;
+ 	struct ceph_mds_client *mdsc = ceph_sb_to_mdsc(inode->i_sb);
+@@ -2381,7 +2384,8 @@ void ceph_check_caps(struct ceph_inode_info *ci, int flags)
+ 	bool queue_writeback = false;
+ 	struct ceph_mds_session *session = NULL;
  
- 	if (count == 1)
--		atomic64_inc(&mdsc->metric.opened_files);
-+		percpu_counter_inc(&mdsc->metric.opened_files);
- 
- 	spin_lock(&ci->i_ceph_lock);
- 	for (i = 0; i < CEPH_FILE_MODE_BITS; i++) {
-@@ -5403,7 +5403,7 @@ void ceph_put_fmode(struct ceph_inode_info *ci, int fmode, int count)
- 	int i;
- 
- 	if (count == 1)
--		atomic64_dec(&mdsc->metric.opened_files);
-+		percpu_counter_dec(&mdsc->metric.opened_files);
- 
- 	spin_lock(&ci->i_ceph_lock);
- 	for (i = 0; i < CEPH_FILE_MODE_BITS; i++) {
-diff --git a/fs/ceph/debugfs.c b/fs/ceph/debugfs.c
-index 7851cfe51d06..23a5e9078bd9 100644
---- a/fs/ceph/debugfs.c
-+++ b/fs/ceph/debugfs.c
-@@ -197,9 +197,9 @@ static int metrics_file_show(struct seq_file *s, void *p)
- 	seq_printf(s, "%-35s%lld\n", "total inodes",
- 		   percpu_counter_sum(&m->total_inodes));
- 	seq_printf(s, "%-35s%lld\n", "opened files",
--		   atomic64_read(&m->opened_files));
-+		   percpu_counter_sum_positive(&m->opened_files));
- 	seq_printf(s, "%-35s%lld\n", "pinned i_caps",
--		   atomic64_read(&m->total_caps));
-+		   percpu_counter_sum_positive(&m->total_caps));
- 	seq_printf(s, "%-35s%lld\n", "opened inodes",
- 		   percpu_counter_sum(&m->opened_inodes));
- 	return 0;
-@@ -277,11 +277,11 @@ static int metrics_caps_show(struct seq_file *s, void *p)
- 	seq_printf(s, "-------------------------------------------------\n");
- 
- 	seq_printf(s, "%-14s%-16lld%-16lld%lld\n", "d_lease",
--		   atomic64_read(&m->total_dentries),
-+		   percpu_counter_sum_positive(&m->total_dentries),
- 		   percpu_counter_sum(&m->d_lease_mis),
- 		   percpu_counter_sum(&m->d_lease_hit));
- 
--	nr_caps = atomic64_read(&m->total_caps);
-+	nr_caps = percpu_counter_sum_positive(&m->total_caps);
- 	seq_printf(s, "%-14s%-16d%-16lld%lld\n", "caps", nr_caps,
- 		   percpu_counter_sum(&m->i_caps_mis),
- 		   percpu_counter_sum(&m->i_caps_hit));
-diff --git a/fs/ceph/dir.c b/fs/ceph/dir.c
-index 08030007c26b..4a6eed65a8e3 100644
---- a/fs/ceph/dir.c
-+++ b/fs/ceph/dir.c
-@@ -51,7 +51,7 @@ static int ceph_d_init(struct dentry *dentry)
- 	dentry->d_fsdata = di;
- 	INIT_LIST_HEAD(&di->lease_list);
- 
--	atomic64_inc(&mdsc->metric.total_dentries);
-+	percpu_counter_inc(&mdsc->metric.total_dentries);
- 
- 	return 0;
- }
-@@ -2185,7 +2185,7 @@ static void ceph_d_release(struct dentry *dentry)
- 
- 	doutc(fsc->client, "dentry %p '%pd'\n", dentry, dentry);
- 
--	atomic64_dec(&fsc->mdsc->metric.total_dentries);
-+	percpu_counter_dec(&fsc->mdsc->metric.total_dentries);
- 
- 	spin_lock(&dentry->d_lock);
- 	__dentry_lease_unlist(di);
-diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-index 5931d6d819dc..48a73ec97446 100644
---- a/fs/ceph/mds_client.c
-+++ b/fs/ceph/mds_client.c
-@@ -2010,7 +2010,7 @@ int ceph_iterate_session_caps(struct ceph_mds_session *session,
- 			cap->session = NULL;
- 			list_del_init(&cap->session_caps);
- 			session->s_nr_caps--;
--			atomic64_dec(&session->s_mdsc->metric.total_caps);
-+			percpu_counter_dec(&session->s_mdsc->metric.total_caps);
- 			if (cap->queue_release)
- 				__ceph_queue_cap_release(session, cap);
- 			else
-diff --git a/fs/ceph/metric.c b/fs/ceph/metric.c
-index b6450fdace94..5eb83a9b079a 100644
---- a/fs/ceph/metric.c
-+++ b/fs/ceph/metric.c
-@@ -104,7 +104,7 @@ static bool ceph_mdsc_send_metrics(struct ceph_mds_client *mdsc,
- 	struct ceph_write_io_size *wsize;
- 	struct ceph_client_metric *m = &mdsc->metric;
- 	struct ceph_subvol_metric_snapshot *subvols = NULL;
--	u64 nr_caps = atomic64_read(&m->total_caps);
-+	u64 nr_caps = percpu_counter_sum_positive(&m->total_caps);
- 	u32 header_len = sizeof(struct ceph_metric_header);
- 	struct ceph_client *cl = mdsc->fsc->client;
- 	struct ceph_msg *msg;
-@@ -222,7 +222,7 @@ static bool ceph_mdsc_send_metrics(struct ceph_mds_client *mdsc,
- 	dlease->header.data_len = cpu_to_le32(sizeof(*dlease) - header_len);
- 	dlease->hit = cpu_to_le64(percpu_counter_sum(&m->d_lease_hit));
- 	dlease->mis = cpu_to_le64(percpu_counter_sum(&m->d_lease_mis));
--	dlease->total = cpu_to_le64(atomic64_read(&m->total_dentries));
-+	dlease->total = cpu_to_le64(percpu_counter_sum_positive(&m->total_dentries));
- 	items++;
- 
- 	sum = percpu_counter_sum(&m->total_inodes);
-@@ -233,7 +233,7 @@ static bool ceph_mdsc_send_metrics(struct ceph_mds_client *mdsc,
- 	files->header.ver = 1;
- 	files->header.compat = 1;
- 	files->header.data_len = cpu_to_le32(sizeof(*files) - header_len);
--	files->opened_files = cpu_to_le64(atomic64_read(&m->opened_files));
-+	files->opened_files = cpu_to_le64(percpu_counter_sum_positive(&m->opened_files));
- 	files->total = cpu_to_le64(sum);
- 	items++;
- 
-@@ -412,16 +412,22 @@ int ceph_metric_init(struct ceph_client_metric *m)
- 	if (!m)
- 		return -EINVAL;
- 
--	atomic64_set(&m->total_dentries, 0);
--	ret = percpu_counter_init(&m->d_lease_hit, 0, GFP_KERNEL);
-+	ret = percpu_counter_init(&m->total_dentries, 0, GFP_KERNEL);
- 	if (ret)
- 		return ret;
- 
-+	ret = percpu_counter_init(&m->d_lease_hit, 0, GFP_KERNEL);
-+	if (ret)
-+		goto err_d_lease_hit;
+-	spin_lock(&ci->i_ceph_lock);
++	lockdep_assert_held(&ci->i_ceph_lock);
 +
- 	ret = percpu_counter_init(&m->d_lease_mis, 0, GFP_KERNEL);
- 	if (ret)
- 		goto err_d_lease_mis;
+ 	if (ci->i_ceph_flags & CEPH_I_ASYNC_CREATE) {
+ 		set_bit(CEPH_I_ASYNC_CHECK_CAPS_BIT, &ci->i_ceph_flags);
  
--	atomic64_set(&m->total_caps, 0);
-+	ret = percpu_counter_init(&m->total_caps, 0, GFP_KERNEL);
-+	if (ret)
-+		goto err_total_caps;
+@@ -2667,6 +2671,12 @@ void ceph_check_caps(struct ceph_inode_info *ci, int flags)
+ 		ceph_queue_invalidate(inode);
+ }
+ 
++void ceph_check_caps(struct ceph_inode_info *ci, int flags)
++{
++	spin_lock(&ci->i_ceph_lock);
++	__ceph_check_caps(ci, flags);
++}
 +
- 	ret = percpu_counter_init(&m->i_caps_hit, 0, GFP_KERNEL);
- 	if (ret)
- 		goto err_i_caps_hit;
-@@ -444,7 +450,9 @@ int ceph_metric_init(struct ceph_client_metric *m)
- 		metric->latency_max = 0;
+ /*
+  * Try to flush dirty caps back to the auth mds.
+  */
+@@ -3765,16 +3775,19 @@ static void __ceph_put_cap_refs(struct ceph_inode_info *ci, int had,
+ 			flushsnaps = 1;
+ 		wake = 1;
  	}
+-	spin_unlock(&ci->i_ceph_lock);
  
--	atomic64_set(&m->opened_files, 0);
-+	ret = percpu_counter_init(&m->opened_files, 0, GFP_KERNEL);
-+	if (ret)
-+		goto err_opened_files;
- 	ret = percpu_counter_init(&m->opened_inodes, 0, GFP_KERNEL);
- 	if (ret)
- 		goto err_opened_inodes;
-@@ -460,13 +468,19 @@ int ceph_metric_init(struct ceph_client_metric *m)
- err_total_inodes:
- 	percpu_counter_destroy(&m->opened_inodes);
- err_opened_inodes:
-+	percpu_counter_destroy(&m->opened_files);
-+err_opened_files:
- 	percpu_counter_destroy(&m->i_caps_mis);
- err_i_caps_mis:
- 	percpu_counter_destroy(&m->i_caps_hit);
- err_i_caps_hit:
-+	percpu_counter_destroy(&m->total_caps);
-+err_total_caps:
- 	percpu_counter_destroy(&m->d_lease_mis);
- err_d_lease_mis:
- 	percpu_counter_destroy(&m->d_lease_hit);
-+err_d_lease_hit:
-+	percpu_counter_destroy(&m->total_dentries);
+ 	doutc(cl, "%p %llx.%llx had %s%s%s\n", inode, ceph_vinop(inode),
+ 	      ceph_cap_string(had), last ? " last" : "", put ? " put" : "");
  
- 	return ret;
- }
-@@ -480,10 +494,13 @@ void ceph_metric_destroy(struct ceph_client_metric *m)
- 
- 	percpu_counter_destroy(&m->total_inodes);
- 	percpu_counter_destroy(&m->opened_inodes);
-+	percpu_counter_destroy(&m->opened_files);
- 	percpu_counter_destroy(&m->i_caps_mis);
- 	percpu_counter_destroy(&m->i_caps_hit);
-+	percpu_counter_destroy(&m->total_caps);
- 	percpu_counter_destroy(&m->d_lease_mis);
- 	percpu_counter_destroy(&m->d_lease_hit);
-+	percpu_counter_destroy(&m->total_dentries);
- 
- 	ceph_put_mds_session(m->session);
- }
-diff --git a/fs/ceph/metric.h b/fs/ceph/metric.h
-index 519cd4d47aaa..1c58ab0eb005 100644
---- a/fs/ceph/metric.h
-+++ b/fs/ceph/metric.h
-@@ -203,18 +203,18 @@ struct ceph_metric {
- 
- /* This is the global metrics */
- struct ceph_client_metric {
--	atomic64_t            total_dentries;
-+	struct percpu_counter total_dentries;
- 	struct percpu_counter d_lease_hit;
- 	struct percpu_counter d_lease_mis;
- 
--	atomic64_t            total_caps;
-+	struct percpu_counter total_caps;
- 	struct percpu_counter i_caps_hit;
- 	struct percpu_counter i_caps_mis;
- 
- 	struct ceph_metric metric[METRIC_MAX];
- 
- 	/* The total number of directories and files that are opened */
--	atomic64_t opened_files;
-+	struct percpu_counter opened_files;
- 
- 	/* The total number of inodes that have opened files or directories */
- 	struct percpu_counter opened_inodes;
++	/* every read ends here: do not drop the lock just to take it again */
++	if (last && mode == PUT_CAP_REFS_SYNC)
++		__ceph_check_caps(ci, 0);
++	else
++		spin_unlock(&ci->i_ceph_lock);
++
+ 	switch (mode) {
+ 	case PUT_CAP_REFS_SYNC:
+-		if (last)
+-			ceph_check_caps(ci, 0);
+-		else if (flushsnaps)
++		if (!last && flushsnaps)
+ 			ceph_flush_snaps(ci, NULL);
+ 		break;
+ 	case PUT_CAP_REFS_ASYNC:
 
 -- 
 2.53.0
