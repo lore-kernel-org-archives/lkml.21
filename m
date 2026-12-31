@@ -1,78 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798752864;
-	b=TWoVNPRMrvdRdVJRiDuw5C0AvQWaR6PJ3EOOWIOENl8kxDDDKeMaqnHXP5PRpwXrvULr
-	 EmbQK1Y+oLO1tCDbvPED6yPT2ze8dQ9Prmk4ZjI/2MyBcAXNBO76IyhX9iTZJBsK2lI9v
-	 CTc0EKRvx7aPy9Ou21rYdh2R65X5XFiBkVrQHUOPq+KQ3JH8YjlpevSNP1ZKh4u8ftZrL
-	 H9XkZ8wV2iXl/0BGXuN8dU+f6hu2GVpwPxDyqtqb1uJpE1wb4OQb2Xn3sXQseYDQl3ZeI
-	 SpspAKDNLUaO4TtOJ4uR97D/EK0LMCkEZXo9lfUcBiH/d1DlbfNYEvHxveW0Ggw6kdg==
+	t=1798753336;
+	b=ocPjSIULpZ/1+9PR1UeEoaMsE7S8Hp7pEC0HZUTZfUr+lRLIANUIReqLGWnaBlZ+Rw78
+	 VTinogut0/IgqINBDK2v+iIi0+rkhvCpPyXeh8IVXtzAfMu4w9mnGGlNR36XW6q9gB0kV
+	 mY2jNvLCIGH5MwP8h9y5lkpjbtqr9Q9Pll2r0blu5DCWEJGafHxwH6NDCpYplrYTnefAL
+	 qvB8yoCE3b8Lm062weMNsHgn7kxUDfnPBitXURDJWy5e+VPeyWPK+giRVZcCvgpRHjm3U
+	 E8vfjHrorP86f7e5FrCv9wknnCe9F7zO4go4zExB5nb19CttmQpj14mUUIeIFsGAKvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798752864;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=FXU5sn6u3vqTmvdD/2dwfYp9G9R1BCjHer5qJIP8m6c=;
-	b=pxB/Hg8fWkOxo1r7P/++dd1GYTJtpcWrwLlDoh/XkQ3L8MTBGk4U6DzA+WSrEyhqIkRR
-	 gxj5QqZdY+cmJEvBfW4vB0SjTAZFE7Qi+0xwN7UwLsr5bfXoouKCc6cqZ56Ns3e23f1np
-	 qP/BuoKbH+PbyisOy4X39R1IuYB2gSVXolk/yRap5BFY45N1LSpDIf0/E4D+A1wk7WJAJ
-	 DrG2LNpssSuwxI2rO6xvDLD6KVBlppzMKwyUruaI4FQnPzc024Irnf1g3xbSSm/7PuI+R
-	 SHvdlUIt0QyVw67gKLxOvuMrepUXQqngA9517WK0/mJ9wx+8wNJZzczBhC9QV5uctFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798753336;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=wzFEylZPLs01bdfdliIBqj8MVw/mH07b8+uUnp/ZTIM=;
+	b=ozcOTtnmjvrNBNXWCqR27dvPu1yUmZVNZEIUUqZ80hL1KxXewc4XYdh+QdOS5XUXiZpO
+	 9h7fCGv0EfHlOuJjZDv1kpcpHKJ5DPZ4+9Ao+yrqQ3NQ6/1R9hRnhWUKsHKWKUOu+YBR9
+	 oCbpZgqpXe1xlklyAdZRROrYL0ACq3LfyzPZ/R9UyP0RweYyJF1RIm+lX8dtfc8AAg5l/
+	 ldMOCDR7CuiCK8A5jLCWqgB520twuyRuhiB3xGprKLMK0rOY+wXdpvm8oj9KiVpoqZ6p0
+	 Pmstu0KC28N3UbQTiq3nPAE/JfacEIf0WTZPifBKia8sN0UivMQ0xyxF1RVn0U+ObTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g8k+OvRf;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=hallyn.com;
+	spf=(null) smtp.mailfrom=hallyn.com;
+	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=fMcXEcPV;
+	arc=none smtp.remote-ip=178.63.66.53
+Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6573C606A685
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 21:34:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6573C606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA5BD606A683;
+	Thu, 31 Dec 2026 21:42:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA5BD606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
+Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=hallyn.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g8k+OvRf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798752865; x=1830288865;
-  h=date:from:to:cc:subject:message-id;
-  bh=FXU5sn6u3vqTmvdD/2dwfYp9G9R1BCjHer5qJIP8m6c=;
-  b=g8k+OvRfPb41h1KOH9Z/gRrmrAgKerdmvqe1g0oaepVhw+wQksoorTBp
-   aPi+RsYIped47EOolGCXxn7BAvnRyYMsywIAUuF1vogBIz6WLR+PyYg6u
-   mV8nxCIVsj/q190mwxXgGXYY7edlqXxXhF/KdX58c3MHB2MxWs6OUabzs
-   GP+K3cwaLndBCY2HLPuHaRXwq4+V8De/r6T1pLQDMQc6kXZehGdRvjS65
-   iu9JIRT9UnHii/XOCChgx47D4o3kxcMLY9JsVpltOEmN+f2lf598bJo+s
-   srqMdiApulORLHNqkwwM4n+UHV40uVnIwadAQuU8prcDqtqc5EtocZUC6
-   Q==;
-X-CSE-ConnectionGUID: doEOjNWLQfeWpcOH8Mc2Lg==
-X-CSE-MsgGUID: ppCKfoi8RoK4qShXQ837qw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7610685"
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7610685"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 13:34:23 -0800
-X-CSE-ConnectionGUID: 7PKtajSpRTyj8r2TMqR/2Q==
-X-CSE-MsgGUID: 9po2J1acSrqEE06xxlrkWQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="20814564"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by orviesa008.jf.intel.com with ESMTP; 31 Dec 2026 13:34:21 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjNmt-000000000cT-0KIG;
-	Thu, 31 Dec 2026 21:34:19 +0000
-Date: Thu, 31 Dec 2026 22:33:35 +0100
-From: kernel test robot <lkp@intel.com>
-To: Jeff Layton <jlayton@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Chuck Lever <cel@kernel.org>
-Subject: fs/nfsd/nfs4state.c:1088:1-20: nfsd4_unhash_cpntf_state()
- asserts &nn->s2s_cp_lock is held but lacks __must_hold(&nn->s2s_cp_lock) or
- __must_hold_shared(&nn->s2s_cp_lock)
-Message-ID: <20261231222310.krc0NxJh-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=fMcXEcPV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
+	t=1798753332; bh=V4EfZKM1lnI0o7TvQmMDLP4/LmRJ3assk5hRK4drU9A=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=fMcXEcPVXnHduZ24qD4l3Gtm7wSMwvti5BM9iAwoupDejjO+xUVEUEtU1awC0IWjh
+	 WLKrX0e9rNdUWID1GUhvRv7E00ufuzW3x47oTPocX9Myz2csd8eHWcbw5B7c7AaL+i
+	 6cpI+O/rza9EUJ3bgXH9yUZ7dpLpdQgxJqdRWDbu7Ql7NRGZn+eR6uSB+K4yT+Buxb
+	 4VbaSeoWkjgi4JA0+3lMt7KNtIKS9VEU5FGonrU2pWqQ0UqPCDChTXrl2SdKed22yR
+	 85bXSWkVY3NVoqWmYgbqFP//mK7HlOVgpfEF7gv5WsAw4A1BWdVqtRmsAVMY9V3x6G
+	 vyVqYHmqpH0IQ==
+Received: by mail.hallyn.com (Postfix, from userid 1001)
+	id B39B8402; Thu, 31 Dec 2026 15:42:12 -0600 (CST)
+Date: Thu, 31 Dec 2026 15:42:12 -0600
+From: "Serge E. Hallyn" <serge@hallyn.com>
+To: Bradley Morgan <bradley.morgan@linux.dev>
+Cc: Danish Khateeb <danishkhateeb03@gmail.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Paul Moore <paul@paul-moore.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>,
+	John Johansen <john.johansen@canonical.com>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	James Morris <jmorris@namei.org>,
+	"Dr. David Alan Gilbert" <linux@treblig.org>,
+	Adam Williamson <adamwill@fedoraproject.org>,
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
+	apparmor@lists.ubuntu.com, linux-fsdevel@vger.kernel.org,
+	regressions@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] Revert "userns: security: Inform LSMs of
+ capability check during userns creation"
+Message-ID: <azbMNO6vczfN6FR0@hallyn.com>
+References: <20261231190023.147890-1-danishkhateeb03@gmail.com>
+ <20261231190023.147890-2-danishkhateeb03@gmail.com>
+ <EE1D338B-6727-40C1-AD95-4ADDC4967C20@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,66 +75,67 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <EE1D338B-6727-40C1-AD95-4ADDC4967C20@linux.dev>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   60033c8dd82da88b3dc7bfdd0895dfcea7017078
-commit: 3b0c3595db99bb4bebd7c8aa8a36f3c50e411bb7 nfsd: revoke copy-notify stateids before dropping their reference
-date:   5 months ago
-config: x86_64-randconfig-2105-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231222310.krc0NxJh-lkp@intel.com/config)
-compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
+On Thu, Dec 31, 2026 at 07:11:17PM +0000, Bradley Morgan wrote:
+> On 31 December 2026 19:00:22 GMT, Danish Khateeb
+> <danishkhateeb03@gmail.com> wrote:
+> >This reverts commit 8db7265b44a2fcf613aaf0666573b256bb94520b.
+> >
+> >The next patch removes the only check that passes CAP_OPT_USERNS_CREATE,
+> >and no LSM looks at it.
+> 
+> Huh?? What does this have to do with the bug?????? 
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 3b0c3595db99 ("nfsd: revoke copy-notify stateids before dropping their reference")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261231222310.krc0NxJh-lkp@intel.com/
+This, nothing.  Except that the fn it adds a flag to isn't
+used after the next revert, and that is 100% the cause of the
+regression.
 
-cocci warnings: (new ones prefixed by >>)
-   fs/nfsd/nfs4state.c:2072:1-20: nfsd4_revoke_states() asserts &nfsd_mutex is held but lacks __must_hold(&nfsd_mutex) or __must_hold_shared(&nfsd_mutex); check prototype
-   fs/nfsd/nfs4state.c:2160:1-20: nfsd4_revoke_export_states() asserts &nfsd_mutex is held but lacks __must_hold(&nfsd_mutex) or __must_hold_shared(&nfsd_mutex); check prototype
-   fs/nfsd/nfs4state.c:587:1-20: find_openstateowner_str() asserts &clp->cl_lock is held but lacks __must_hold(&clp->cl_lock) or __must_hold_shared(&clp->cl_lock)
-   fs/nfsd/nfs4state.c:5607:1-20: hash_openowner() asserts &clp->cl_lock is held but lacks __must_hold(&clp->cl_lock) or __must_hold_shared(&clp->cl_lock)
-   fs/nfsd/nfs4state.c:8760:1-20: find_lockowner_str_locked() asserts &clp->cl_lock is held but lacks __must_hold(&clp->cl_lock) or __must_hold_shared(&clp->cl_lock)
-   fs/nfsd/nfs4state.c:628:1-20: find_writeable_file_locked() asserts &f->fi_lock is held but lacks __must_hold(&f->fi_lock) or __must_hold_shared(&f->fi_lock)
-   fs/nfsd/nfs4state.c:653:1-20: find_readable_file_locked() asserts &f->fi_lock is held but lacks __must_hold(&f->fi_lock) or __must_hold_shared(&f->fi_lock)
-   fs/nfsd/nfs4state.c:693:1-20: find_any_file_locked() asserts &f->fi_lock is held but lacks __must_hold(&f->fi_lock) or __must_hold_shared(&f->fi_lock)
-   fs/nfsd/nfs4state.c:765:1-20: nfs4_resolve_deny_conflicts_locked() asserts &fp->fi_lock is held but lacks __must_hold(&fp->fi_lock) or __must_hold_shared(&fp->fi_lock)
-   fs/nfsd/nfs4state.c:793:1-20: __nfs4_file_get_access() asserts &fp->fi_lock is held but lacks __must_hold(&fp->fi_lock) or __must_hold_shared(&fp->fi_lock)
-   fs/nfsd/nfs4state.c:804:1-20: nfs4_file_get_access() asserts &fp->fi_lock is held but lacks __must_hold(&fp->fi_lock) or __must_hold_shared(&fp->fi_lock)
-   fs/nfsd/nfs4state.c:1463:1-20: nfs4_delegation_exists() asserts &fp->fi_lock is held but lacks __must_hold(&fp->fi_lock) or __must_hold_shared(&fp->fi_lock)
-   fs/nfsd/nfs4state.c:1494:1-20: hash_delegation_locked() asserts &fp->fi_lock is held but lacks __must_hold(&fp->fi_lock) or __must_hold_shared(&fp->fi_lock)
-   fs/nfsd/nfs4state.c:5637:1-20: nfsd4_find_existing_open() asserts &fp->fi_lock is held but lacks __must_hold(&fp->fi_lock) or __must_hold_shared(&fp->fi_lock)
-   fs/nfsd/nfs4state.c:4015:1-20: find_confirmed_client() asserts &nn->client_lock is held but lacks __must_hold(&nn->client_lock) or __must_hold_shared(&nn->client_lock)
-   fs/nfsd/nfs4state.c:4024:1-20: find_unconfirmed_client() asserts &nn->client_lock is held but lacks __must_hold(&nn->client_lock) or __must_hold_shared(&nn->client_lock)
-   fs/nfsd/nfs4state.c:4036:1-20: find_confirmed_client_by_name() asserts &nn->client_lock is held but lacks __must_hold(&nn->client_lock) or __must_hold_shared(&nn->client_lock)
-   fs/nfsd/nfs4state.c:4043:1-20: find_unconfirmed_client_by_name() asserts &nn->client_lock is held but lacks __must_hold(&nn->client_lock) or __must_hold_shared(&nn->client_lock)
->> fs/nfsd/nfs4state.c:1088:1-20: nfsd4_unhash_cpntf_state() asserts &nn->s2s_cp_lock is held but lacks __must_hold(&nn->s2s_cp_lock) or __must_hold_shared(&nn->s2s_cp_lock)
-   fs/nfsd/nfs4state.c:1977:1-20: revoke_ol_stid() asserts &stp->st_mutex is held but lacks __must_hold(&stp->st_mutex) or __must_hold_shared(&stp->st_mutex)
-   fs/nfsd/nfs4state.c:1879:1-20: nfs4_openowner_unhashed() asserts &oo->oo_owner.so_client->cl_lock is held but lacks __must_hold(&oo->oo_owner.so_client->cl_lock) or __must_hold_shared(&oo->oo_owner.so_client->cl_lock)
-   fs/nfsd/nfs4state.c:1844:1-20: release_open_stateid_locks() asserts &open_stp->st_stid.sc_client->cl_lock is held but lacks __must_hold(&open_stp->st_stid.sc_client->cl_lock) or __must_hold_shared(&open_stp->st_stid.sc_client->cl_lock)
-   fs/nfsd/nfs4state.c:8841:1-20: find_lock_stateid() asserts &ost->st_stid.sc_client->cl_lock is held but lacks __must_hold(&ost->st_stid.sc_client->cl_lock) or __must_hold_shared(&ost->st_stid.sc_client->cl_lock)
-   fs/nfsd/nfs4state.c:1782:1-20: unhash_lock_stateid() asserts &stp->st_stid.sc_client->cl_lock is held but lacks __must_hold(&stp->st_stid.sc_client->cl_lock) or __must_hold_shared(&stp->st_stid.sc_client->cl_lock)
-   fs/nfsd/nfs4state.c:1857:1-20: unhash_open_stateid() asserts &stp->st_stid.sc_client->cl_lock is held but lacks __must_hold(&stp->st_stid.sc_client->cl_lock) or __must_hold_shared(&stp->st_stid.sc_client->cl_lock)
-   fs/nfsd/nfs4state.c:1714:1-20: unhash_ol_stateid() asserts &stp->st_stateowner->so_client->cl_lock is held but lacks __must_hold(&stp->st_stateowner->so_client->cl_lock) or __must_hold_shared(&stp->st_stateowner->so_client->cl_lock)
-
-vim +1088 fs/nfsd/nfs4state.c
-
-  1081	
-  1082	/*
-  1083	 * Unhash from the IDR and sc_cp_list. Gated on list_empty() to avoid
-  1084	 * evicting a recycled so_id.
-  1085	 */
-  1086	static void nfsd4_unhash_cpntf_state(struct nfsd_net *nn, struct nfs4_cpntf_state *cps)
-  1087	{
-> 1088		lockdep_assert_held(&nn->s2s_cp_lock);
-  1089	
-  1090		if (!list_empty(&cps->cp_list)) {
-  1091			list_del_init(&cps->cp_list);
-  1092			idr_remove(&nn->s2s_cp_stateids, cps->cp_stateid.cs_stid.si_opaque.so_id);
-  1093		}
-  1094	}
-  1095	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+> Unless I'm dumb and this is a hidden cause
+> 
+> NAK. This will have a user later
+> 
+> >
+> >Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
+> >---
+> >
+> >Notes:
+> >    An LLM was used to help with this patch.
+> >
+> > include/linux/security.h | 2 --
+> > kernel/user_namespace.c  | 3 +--
+> > 2 files changed, 1 insertion(+), 4 deletions(-)
+> >
+> >diff --git a/include/linux/security.h b/include/linux/security.h
+> >index 16483d552be6..1b58f53cce16 100644
+> >--- a/include/linux/security.h
+> >+++ b/include/linux/security.h
+> >@@ -75,8 +75,6 @@ struct nsset;
+> > #define CAP_OPT_NOAUDIT BIT(1)
+> > /* If capable is being called by a setid function */
+> > #define CAP_OPT_INSETID BIT(2)
+> >-/* Is capable being called from the user namespace creation path? */
+> >-#define CAP_OPT_USERNS_CREATE BIT(3)
+> > 
+> > /* LSM Agnostic defines for security_sb_set_mnt_opts() flags */
+> > #define SECURITY_LSM_NATIVE_LABELS	1
+> >diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+> >index 2a5ae7f338f9..46e0ea2bcad0 100644
+> >--- a/kernel/user_namespace.c
+> >+++ b/kernel/user_namespace.c
+> >@@ -134,8 +134,7 @@ int create_user_ns(struct cred *new)
+> > 	 * audit: the creator may never map uid 0.
+> > 	 */
+> > 	ns->parent_could_setfcap =
+> >-		!security_capable(new, parent_ns, CAP_SETFCAP,
+> >-				  CAP_OPT_NOAUDIT | CAP_OPT_USERNS_CREATE);
+> >+		!security_capable(new, parent_ns, CAP_SETFCAP, CAP_OPT_NOAUDIT);
+> > 
+> > 	ret = ns_common_init(ns);
+> > 	if (ret)
+> >
+> 
+> --- Thanks!
