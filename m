@@ -1,70 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798742154;
-	b=s04wTgTgeMbE65UxZvDdoos3WvRC7KT4hwvfWzJzWV/5uJThlyxlCBa2MYR7khLRd5ib
-	 Q8ZUEf6qW4a3/AlIqVtKw42GszvfChpNySQrbl5PjFUYxBP2KBA4sEkbttblA9b221+wP
-	 BG5+6axj3E9ivr3oBB8FR+iDMVryAEqSNEQSgiN2n8rrpNwYw8n4qToKnnZw9Mn4cNNh7
-	 3AMdhI3FIVBh9/iBtNJXN1K336I8Z9vq9clviCRRg7N8rmyf9JE25h2TqiE5viwUcogID
-	 X+490SfhZylIqcUoA6Q3UmXEYpAQGO5XBh0QpUdaVmalelY0GdLaVaxTBhKRkrRVSNQ==
+	t=1798742181;
+	b=33Rn8HHWcR7w17Y5BDsxTFjlyH063odd+8W3ht4ZOXHY2lkA6pnXMGWvge0vp65WPJBt
+	 z8VUFk4pGhdTW6tbMXH6xpGhMR5ZG4jErTpsLO3PCADBibaoouTHe6A6v/+A5/GWQU4el
+	 ovslFSdzOfcDyVt9AuMc3WKjkzFTJm0ar3J+ZTEcDoh/hITE28JG4anqc/TZVDrqqFWTX
+	 tjd7xl3yF9BXuYdrac8mE7rz8sTYbTi4tqSQvJCLwFqn+lPFJDPxLLgVWYeEztHqWprOe
+	 REXUGWu+Y+Ki8E1553vEDqw5AU6I9ppJ9QLiP/FnEeaYNMVQUxRgq9R8c1klZppi+UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798742154;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
-	 X-Mailer:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
-	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=JY3QtinRVvKs4C09Kw2wzblRPo9vL8pqUc8iauwVja4=;
-	b=SNLFsuMj7g0/vbVWKZr9mzPPliN4Wk8rgp2UPgUtrDcGKZmZX0XsaQC6CFNDbNIB3c5c
-	 nwpYm5eYLV1gcFrM7FznKBoAo83mHHSafcI2EkWWBqDs9v4zYb+vy5+x0gjXgRwAl6bfv
-	 2GUK7xjVMjDneexNft2PisIEOrgF97YAym2RJPTW21R0wEqiKMESfH0IE90YYG5r1FHMt
-	 LKxFbPgmz/m8R3GmxlZKlc0I5A/QbhSCIoLkl7c2eCHl30e4BR2w3jWzyENRmfzq+K9B7
-	 xX9NVEdRWjaeGnHA9JI9PFX2iQ6nPqiCweaKPi8E6dZbU3hPRoc3xNkIjk1Kssh+mAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798742181;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=JAvHnmhY7NaxyITpv8dZuACeRtMTrOPh3x3pZJR2b6I=;
+	b=jZlpVTvorf7dmDTVMyPd+tlx0/9aM+QFlqRVj7LUEn6B150FqqBBtQ6ROYoUf/4U+RaF
+	 C3AYACohzoi6XBjMtLm0t97eSbKKSHIC41sdS3LSAmJRbCZ6ivBJRPZ29AzIMfPWBpBVn
+	 PRCllTtNjbFTesE3S9MB1wsFRGkqtycNrcMyqFlE+3KhhhEjw6KjAQqKGIozQJEbLbJPD
+	 JOtbibu8kht0NffEiWYURf5pWMgANvIv5u7rY1WpS0y0+vdNIoDSOTPoUoYhfjc4cwOgL
+	 KcJwlADobc2hXn+FcDrhNsDunYUIipeJE6PY3ARO5tyXVLAYCJONorIVZyBVN5bgV3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fqwqf.xyz;
-	spf=pass smtp.mailfrom=send.fqwqf.xyz;
-	dkim=pass header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=oTB9BGbc;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=Pxcl4gDs;
-	arc=none smtp.remote-ip=23.251.234.50
-Received: from e234-50.smtp-out.ap-northeast-1.amazonses.com (e234-50.smtp-out.ap-northeast-1.amazonses.com [23.251.234.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MT9A8CHl;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF691606A31F;
-	Thu, 31 Dec 2026 18:35:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF691606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fqwqf.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.fqwqf.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC9AD606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 18:36:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC9AD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=oTB9BGbc;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=Pxcl4gDs
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=fqwqf.xyz; t=1798742152;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=2LYtyjM3TN5aQImXI/DFurM0YNL286iCGko2h5rWoBE=;
-	b=oTB9BGbcILcDODbTvc3Z9ClfogeN/A2tNEHtmDtqR+dM6qEnPr3qn206efyRVZ1f
-	c5s+zGmgYCPAVZtjjYhiVkCN3H0Ze4tSbu/76WbKpmQEvSgFMydfYGAh3zEUyjRYotJ
-	05AYIL8/nl+cpKPJSmzmipaUymQH/EaYOm/CzbzQ=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1798742152;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=2LYtyjM3TN5aQImXI/DFurM0YNL286iCGko2h5rWoBE=;
-	b=Pxcl4gDsoBLE8Fg2zfeFAJ50VQ8amGQUb082o7wnAF3mt4oJnVvZUnhc2TBF1FtX
-	l0MmOG90bEocHi+PEtDRmdZfjUfYQI82Zmgg+DzKBLSMhLXbxSxhuhCKuUtNSPoCv/E
-	T4qolFWyRrUx7vMKPVpWnDXCPbymB38rFmd2O0fc=
-In-Reply-To:
- <010601a2cd50e4d4-de8bba07-106b-4998-960e-898c50975ad1-000000@ap-northeast-1.amazonses.com>
-References:
- <010601a2cd50e4d4-de8bba07-106b-4998-960e-898c50975ad1-000000@ap-northeast-1.amazonses.com>
-X-Mailer: git-send-email 2.53.0
-From: Jizhou Tong <fqwqf@fqwqf.xyz>
-To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Cc: vladimir.zapolskiy@linaro.org, loic.poulain@oss.qualcomm.com, 
-	mchehab@kernel.org, wenmeng.liu@oss.qualcomm.com, 
-	william.bright@imd-tec.com, linux-media@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 4/4] media: qcom: camss: Enable full-resolution NV12 on
- X1E80100
-Message-ID: <010601a2cd6313e6-c16e7f2f-18fb-4a78-bcbf-4ccc427b3f29-000000@ap-northeast-1.amazonses.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 31 Dec 2026 18:35:52 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MT9A8CHl
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798742181; x=1830278181;
+  h=date:from:to:cc:subject:message-id;
+  bh=JAvHnmhY7NaxyITpv8dZuACeRtMTrOPh3x3pZJR2b6I=;
+  b=MT9A8CHl/bkxjFR/IBgdPkIKHpysdKgAMDWWIfNGQzLIG0lBYX1SdMi5
+   Bwpbv9eVmYEIxC1KL6IhfPUWnsr92xaw82FRS8fgXAx/OR838Nj7Qgs+s
+   ITz6KHiyKNUi2WEVUBKTZTOrgYgwcZPcOOhUJwNC0ZTnLHa5PYSZqafsZ
+   aPYGn90p9f31FWR+4iMNqKgjGBzdReVpbVoJZHJb7rgosZ3wlVgZxq/v9
+   qQFsbxNwpWJxAZ2o297WP9hRD7i8H+AXBQATyIELmPf4/L953pPW1JXaz
+   sdY65D2W4I7JgZgL1vMXfw08g3v4a2K5axar4LuRdtWx5+V9388Y9UPbL
+   w==;
+X-CSE-ConnectionGUID: 0nqUZaFPS/Oj+zaufUk/wA==
+X-CSE-MsgGUID: n45LJdNQTQqNY1gbyprquw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7581445"
+X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
+   d="scan'208";a="7581445"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 10:36:20 -0800
+X-CSE-ConnectionGUID: XG3W0IiTTGq+ZBaKxr4+Zg==
+X-CSE-MsgGUID: DKLJjc9lRdaAik6hkthKxw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
+   d="scan'208";a="20989939"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by fmviesa005.fm.intel.com with ESMTP; 31 Dec 2026 10:36:17 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjL0Z-000000000Xz-0Muu;
+	Thu, 31 Dec 2026 18:36:15 +0000
+Date: Thu, 31 Dec 2026 19:35:57 +0100
+From: kernel test robot <lkp@intel.com>
+To: David Jander <david@protonic.nl>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Jonathan Cameron <Jonathan.Cameron@huawei.com>,
+ Oleksij Rempel <o.rempel@pengutronix.de>,
+ David Lechner <dlechner@baylibre.com>
+Subject: drivers/iio/adc/ti-ads131m02.c:163:1-20:
+ ads131m_tx_frame_unlocked() asserts &priv->lock is held but lacks
+ __must_hold(&priv->lock) or __must_hold_shared(&priv->lock)
+Message-ID: <20261231193501.ONU5Fsrt-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,448 +83,249 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.ap-northeast-1.6BGMgStFQE7EJYq5syaCRzdneEHVt/+DAaGDrqUmDs9QLO4/SllUBZ3fHvnZ8rcAX/3IjUyTRgi5JFZsWrikFHwlPJqCkqEMlxDFM4JXh+ycxH/J5Tudg5bGdz6h4331g1L1EFsGR8kuYNfGLsrxz4Nym4YXoPcZxeVkrHry4Zx21n8vEVLEjc7s+OCM8PU9:1.ap-northeast-1.DTXDV/V9GPBWozcllKo8innbNB2qs2O/3F8XZSzd9ZM=:AmazonSES
-X-SES-Outgoing: 2026.12.31-23.251.234.50
 
-Expose the fourth port on each full IFE680 as a pixel line. Link
-it to the CSID that reports its completions. Accept the four RAW10
-Bayer orders and produce NV12 without cropping or scaling.
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   f69035c81d74357401522b7e4275fa6d7f482a85
+commit: 4aa91223fd6c9b9e6c73f9dc6ffb55cbf04df4ac iio: adc: Add TI ADS131M0x ADC driver
+date:   1 year ago
+config: arm64-randconfig-r2105-20261230 (https://download.01.org/0day-ci/archive/20261231/20261231193501.ONU5Fsrt-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
 
-Use even dimensions up to the 4096 by 4096 full output limit. For
-the multiplanar capture API, advertise one contiguous memory plane
-with a 16-byte aligned stride. Derive the chroma address from the
-padded luma size on each buffer preparation and check that the
-entire image fits in the 32-bit DMA address range.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 4aa91223fd6c ("iio: adc: Add TI ADS131M0x ADC driver")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261231193501.ONU5Fsrt-lkp@intel.com/
 
-Assisted-by: Codex:GPT-6
-Signed-off-by: Jizhou Tong <fqwqf@fqwqf.xyz>
----
- .../media/platform/qcom/camss/camss-vfe-680.c | 12 ++++
- drivers/media/platform/qcom/camss/camss-vfe.c | 61 ++++++++++++++++---
- .../media/platform/qcom/camss/camss-video.c   | 55 +++++++++++++++++
- .../media/platform/qcom/camss/camss-video.h   | 10 +++
- drivers/media/platform/qcom/camss/camss.c     | 12 +++-
- 5 files changed, 140 insertions(+), 10 deletions(-)
+cocci warnings: (new ones prefixed by >>)
+>> drivers/iio/adc/ti-ads131m02.c:163:1-20: ads131m_tx_frame_unlocked() asserts &priv->lock is held but lacks __must_hold(&priv->lock) or __must_hold_shared(&priv->lock)
+>> drivers/iio/adc/ti-ads131m02.c:207:1-20: ads131m_check_status_crc_err() asserts &priv->lock is held but lacks __must_hold(&priv->lock) or __must_hold_shared(&priv->lock)
+>> drivers/iio/adc/ti-ads131m02.c:249:1-20: ads131m_write_reg_unlocked() asserts &priv->lock is held but lacks __must_hold(&priv->lock) or __must_hold_shared(&priv->lock)
+>> drivers/iio/adc/ti-ads131m02.c:331:1-20: ads131m_read_reg_unlocked() asserts &priv->lock is held but lacks __must_hold(&priv->lock) or __must_hold_shared(&priv->lock)
+>> drivers/iio/adc/ti-ads131m02.c:414:1-20: ads131m_verify_output_crc() asserts &priv->lock is held but lacks __must_hold(&priv->lock) or __must_hold_shared(&priv->lock)
 
-diff --git a/drivers/media/platform/qcom/camss/camss-vfe-680.c =
-b/drivers/media/platform/qcom/camss/camss-vfe-680.c
-index 258a1b5b59..cad32bf39e 100644
---- a/drivers/media/platform/qcom/camss=
-/camss-vfe-680.c
-+++ b/drivers/media/platform/qcom/camss/camss-vfe-680.c
-@@ -226,17 +226,29 @@ static const struct camss_video_ops vfe_video_ops_680=
- =3D {
-=20
- static void vfe_subdev_init(struct device *dev, struct =
-vfe_device *vfe)
- {
-+	struct vfe_line *pix =3D &vfe->line[VFE_LINE_PIX];
- 	unsigned int i;
-=20
- 	vfe->video_ops =3D vfe_video_ops_680;
- 	for (i =3D 0; i < vfe->res->line_num; i++) {
- 		struct vfe_output *out =
-=3D &vfe->line[i].output[0];
-=20
-+		if (i =3D=3D VFE_LINE_PIX && !=
-vfe_is_lite(vfe))
-+			break;
-+
- 		if (vfe_is_lite(vfe))
- 			vfe_add_rdi(out, i, VFE_V3_COMP_GRP_1 + i);
- 		else
- 			vfe_add_rdi(out, VFE_680_WM_RDI0 + i, VFE_V3_COMP_GRP_14 + i);
- 	}
-+
-+	if (vfe_is_lite(vfe) || vfe->res->line_num <=3D VFE_LINE_PIX)
-+		return;
-+
-+	/* A single source pad feeds both full-resolution write masters. */
-+	pix->is_pix =3D true;
-+	pix->output[0].video_out.fixed_nv12 =3D true;
-+	vfe_add_yuv(&pix->output[0], 0, 1, VFE_V3_COMP_GRP_0);
- }
-=20
- static void vfe_reg_update(struct vfe_device *vfe, enum vfe_line_id =
-line_id)
-diff --git a/drivers/media/platform/qcom/camss/camss-vfe.c =
-b/drivers/media/platform/qcom/camss/camss-vfe.c
-index 6d37ac3228..=
-659c5c0117 100644
---- a/drivers/media/platform/qcom/camss/camss-vfe.c
-+++ b/drivers/media/platform/qcom/camss/camss-vfe.c
-@@ -176,6 +176,27 @@ static const struct camss_format_info =
-formats_rdi_845[] =3D {
- 	  PER_PLANE_DATA(0, 1, 1, 1, 1, 16) },
- };
-=20
-+static const struct camss_format_info formats_680_raw10[] =3D {
-+	{ MEDIA_BUS_FMT_SBGGR10_1X10, 10, V4L2_PIX_FMT_SBGGR10P, 1,
-+	  PER_PLANE_DATA(0, 1, 1, 1, 1, 10) },
-+	{ MEDIA_BUS_FMT_SGBRG10_1X10, 10=
-, V4L2_PIX_FMT_SGBRG10P, 1,
-+	  PER_PLANE_DATA(0, 1, 1, 1, 1, 10) },
-+	{ MEDIA_BUS_FMT_SGRBG10_1X10, 10, V4L2_PIX_FMT_SGRBG10P, 1,
-+	  PER_PLANE_DATA(0, 1, 1, 1, 1, 10) },
-+	{ MEDIA_BUS_FMT_SRGGB10_1X10, 10=
-, V4L2_PIX_FMT_SRGGB10P, 1,
-+	  PER_PLANE_DATA(0, 1, 1, 1, 1, 10) },
-+};
-+
-+static const struct camss_formats vfe_formats_680_raw10 =3D {
-+	.nformats =3D ARRAY_SIZE(formats_680_raw10),
-+	.formats =3D =
-formats_680_raw10,
-+};
-+
-+static const struct camss_format_info =
-formats_680_nv12[] =3D {
-+	{ MEDIA_BUS_FMT_YUYV8_1_5X8, 8, =
-V4L2_PIX_FMT_NV12, 1,
-+	  PER_PLANE_DATA(0, 1, 1, 2, 3, 8) },
-+};
-+
- static const struct camss_format_info formats_pix_845[] =3D {
- 	/* Passthrought formats */
- 	{ MEDIA_BUS_FMT_UYVY8_1X16, 8, =
-V4L2_PIX_FMT_UYVY, 1,
-@@ -445,11 +466,23 @@ static u32 =
-__vfe_src_pad_default(unsigned int index, u32 sink_code)
- 	return sink_code;
- }
-=20
-+static bool vfe_fixed_nv12(struct vfe_line =
-*line)
-+{
-+	return line->output[0].video_out.fixed_nv12;
-+}
-+
- static u32 vfe_src_pad_code(struct vfe_line *line, u32 sink_code,
- 			    unsigned int index, u32 src_req_code)
- {
- 	struct vfe_device *vfe =
-=3D to_vfe(line);
-=20
-+	if (vfe_fixed_nv12(line)) {
-+		if (index || !__vfe_pix_fmt_is_raw(&vfe_formats_680_raw10, sink_code))
-+			return 0;
-+
-+		return formats_680_nv12[0].code;
-+	}
-+
- 	switch (vfe->camss->res->version) {
- 	case CAMSS_8x16:
- 	case CAMSS_8x39:
-@@ -1820,9 +1853,13 @@ static void vfe_try_format(struct vfe_line *line,
- 			if (fmt->code =3D=3D line->formats[i].code)
- 				break;
-=20
--		/* If not found, use UYVY as default */
- 		if (i >=3D line->nformats)
--			fmt->code =3D MEDIA_BUS_FMT_UYVY8_1X16;
-+			fmt->code =3D =
-vfe_fixed_nv12(line) ? line->formats[0].code :
-+				    =
-MEDIA_BUS_FMT_UYVY8_1X16;
-+		if (vfe_fixed_nv12(line)) {
-+			fmt->width =3D camss_nv12_dimension(fmt->width);
-+			fmt->height =3D camss_nv12_dimension(fmt->height);
-+		}
-=20
- 		fmt->width =3D clamp_t(u32, fmt->width, 1, 8191);
- 		fmt->height =3D clamp_t(u32, fmt->height, 1, 8191);
-@@ -1841,7 +1878,7 @@ static void vfe_try_format(struct vfe_line *line,
-=20
- 		fmt->code =3D vfe_src_pad_code(line, fmt->code, 0, code);
-=20
--		if (line->is_pix) {
-+		if (line->is_pix && !vfe_fixed_nv12(line)) {
- 			struct v4l2_rect *rect;
-=20
- 			rect =3D __vfe_get_crop(line, sd_state,=
- which);
-@@ -2119,7 +2156,7 @@ static int vfe_set_format(struct v4l2_subdev=
- *sd,
- 		vfe_try_format(line, sd_state, MSM_VFE_PAD_SRC, format,
- 			       fmt->which);
-=20
--		if (!line->is_pix)
-+		if (!line->is_pix || =
-vfe_fixed_nv12(line))
- 			return 0;
-=20
- 		/* Reset sink pad compose =
-selection */
-@@ -2153,7 +2190,7 @@ static int vfe_get_selection(struct =
-v4l2_subdev *sd,
- 	struct v4l2_rect *rect;
- 	int ret;
-=20
--	if (!line->is_pix)
-+	if (!line->is_pix || vfe_fixed_nv12(line))
- 		return -EINVAL;
-=20
- 	if (sel->pad =3D=3D MSM_VFE_PAD_SINK)
-@@ -2224,7 +2261,7 @@ static int vfe_set_selection(struct v4l2_subdev *sd,
- 	struct v4l2_rect *rect;
- 	int ret;
-=20
--	if (!line->is_pix)
-+	if (!line->is_pix || vfe_fixed_nv12(line))
- 		return -EINVAL;
-=20
- 	if (sel->target =3D=3D V4L2_SEL_TGT_COMPOSE &&
-@@ -2463,6 +2500,8 @@ int =
-msm_vfe_subdev_init(struct camss *camss, struct vfe_device *vfe,
- 		const struct camss_formats *f =3D l->is_pix ? res->vfe.formats_pix :
- 							    res->vfe.formats_rdi;
-=20
-+		if (vfe_fixed_nv12(l))
-+			f =3D &vfe_formats_680_raw10;
- 		l->nformats =3D f->nformats;
- 		l->formats =3D f->formats;
- 	}
-@@ -2578,6 +2617,7 @@ static bool =
-vfe_pix_line_based(struct vfe_device *vfe)
- {
- 	switch =
-(vfe->camss->res->version) {
- 	case CAMSS_8650:
-+	case CAMSS_X1E80100:
- 		return false;
- 	default:
- 		return true;
-@@ -2774,8 +2814,13 @@ int =
-msm_vfe_register_entities(struct vfe_device *vfe,
- 			video_out->line_based=
- =3D 0;
- 		}
-=20
--		video_out->nformats =3D vfe->line[i].nformats;
--		video_out->formats =3D vfe->line[i].formats;
-+		if =
-(video_out->fixed_nv12) {
-+			video_out->formats =3D formats_680_nv12;
-+			video_out->nformats =3D ARRAY_SIZE(formats_680_nv12);
-+		} else {
-+			video_out->nformats =3D vfe->line[i].nformats;
-+			video_out->formats =
-=3D vfe->line[i].formats;
-+		}
-=20
- 		snprintf(name, ARRAY_SIZE(name), =
-"%s%d_%s%d",
- 			 MSM_VFE_NAME, vfe->id, "video", i);
-diff --git a/drivers/media/platform/qcom/camss/camss-video.c =
-b/drivers/media/platform/qcom/camss/camss-video.c
-index 7b4f826e67..=
-1737cc3ee7 100644
---- a/drivers/media/platform/qcom/camss/camss-video.c
-+++ b/drivers/media/platform/qcom/camss/camss-video.c
-@@ -156,6 +156,9 @@ static int video_buf_init(struct vb2_buffer *vb)
- 						&video->active_fmt.fmt.pix_mp;
- 	unsigned int i;
-=20
-+	if (video->fixed_nv12)
-+		return 0;
-+
- 	for (i =3D 0; i < =
-format->num_planes; i++)
- 		buffer->addr[i] =3D vb2_dma_contig_plane_dma_ad=
-dr(vb, i);
-=20
-@@ -170,6 +173,36 @@ static int video_buf_init(struct =
-vb2_buffer *vb)
- 	return 0;
- }
-=20
-+/* One contiguous VB2 allocation feeds =
-two byte-addressed write masters. */
-+static int video_prepare_nv12(struct =
-vb2_buffer *vb,
-+			      const struct v4l2_pix_format_mplane *fmt)
-+{
-+	struct camss_buffer *buf =3D container_of(to_vb2_v4l2_buffer(vb),
-+						struct camss_buffer, vb);
-+	const struct v4l2_plane_pix_format =
-*plane =3D &fmt->plane_fmt[0];
-+	u32 stride =3D plane->bytesperline;
-+	u64 base, y, bytes;
-+
-+	if (fmt->pixelformat !=3D V4L2_PIX_FMT_NV12 || =
-fmt->num_planes !=3D 1 ||
-+	    vb->num_planes !=3D 1 || fmt->width !=3D =
-camss_nv12_dimension(fmt->width) ||
-+	    fmt->height !=3D =
-camss_nv12_dimension(fmt->height) ||
-+	    stride !=3D ALIGN(fmt->width, =
-16))
-+		return -EINVAL;
-+
-+	y =3D (u64)stride * fmt->height;
-+	bytes =3D y + y / 2;
-+	if (bytes !=3D plane->sizeimage || bytes > =
-vb2_plane_size(vb, 0))
-+		return -EINVAL;
-+
-+	base =3D =
-vb2_dma_contig_plane_dma_addr(vb, 0);
-+	if (base > U32_MAX || bytes - 1 > =
-U32_MAX - base)
-+		return -ERANGE;
-+
-+	buf->addr[0] =3D base;
-+	buf->addr[1] =3D base + y;
-+	return 0;
-+}
-+
- static int =
-video_buf_prepare(struct vb2_buffer *vb)
- {
- 	struct vb2_v4l2_buffer *vbuf =
-=3D to_vb2_v4l2_buffer(vb);
-@@ -177,6 +210,13 @@ static int =
-video_buf_prepare(struct vb2_buffer *vb)
- 	const struct =
-v4l2_pix_format_mplane *format =3D
- 						&video->active_fmt.fmt.pix_mp;
- 	unsigned int i;
-+	int ret;
-+
-+	if (video->fixed_nv12) {
-+		ret =3D video_prepare_nv12(vb, format);
-+		if (ret)
-+			return ret;
-+	}
-=20
- 	for (i =3D 0; i < format->num_planes; i++) {
- 		if =
-(format->plane_fmt[i].sizeimage > vb2_plane_size(vb, i))
-@@ -573,6 +613,17 @@ static int video_enum_framesizes(struct file *file, =
-void *fh,
- 	if (i =3D=3D video->nformats)
- 		return -EINVAL;
-=20
-+	if (video->fixed_nv12) {
-+		fsize->type =3D V4L2_FRMSIZE_TYPE_STEPWISE;
-+		fsize->stepwise.min_width =3D 2;
-+		fsize->stepwise.max_width =3D =
-CAMSS_NV12_MAX_DIMENSION;
-+		fsize->stepwise.min_height =3D 2;
-+		fsize->stepwise.max_height =3D CAMSS_NV12_MAX_DIMENSION;
-+		fsize->stepwise.step_width =3D 2;
-+		fsize->stepwise.step_height =3D 2;
-+		return 0;
-+	}
-+
- 	fsize->type =3D V4L2_FRMSIZE_TYPE_CONTINUOUS;
- 	fsize->stepwise.min_width =3D CAMSS_FRAME_MIN_WIDTH;
- 	fsize->stepwise.max_width =3D CAMSS_FRAME_MAX_WIDTH;
-@@ -630,6 +681,10 @@ static int __video_try_fmt(struct camss_video *video, =
-struct v4l2_format *f)
- 	pix_mp->pixelformat =3D fi->pixelformat;
- 	pix_mp->width =3D clamp_t(u32, width, 1, CAMSS_FRAME_MAX_WIDTH);
- 	pix_mp->height =3D clamp_t(u32, height, 1, max_height);
-+	if (video->fixed_nv12) {
-+		pix_mp->width =3D camss_nv12_dimension(width)=
-;
-+		pix_mp->height =3D camss_nv12_dimension(height);
-+	}
- 	pix_mp->num_planes =3D fi->planes;
- 	for (i =3D 0; i < =
-pix_mp->num_planes; i++) {
- 		struct v4l2_plane_pix_format *p =3D =
-&pix_mp->plane_fmt[i];
-diff --git a/drivers/media/platform/qcom/camss/camss=
--video.h b/drivers/media/platform/qcom/camss/camss-video.h
-index 21a951b7fe..0ecab90659 100644
---- a/drivers/media/platform/qcom/camss=
-/camss-video.h
-+++ b/drivers/media/platform/qcom/camss/camss-video.h
-@@ -10,6 +10,7 @@
- #ifndef QC_MSM_CAMSS_VIDEO_H
- #define =
-QC_MSM_CAMSS_VIDEO_H
-=20
-+#include <linux/minmax.h>
- #include <linux/mutex.h>
- #include <linux/videodev2.h>
- #include <media/media-entity.h>
-@@ -19,6 +20,14 @@
- #include <media/v4l2-mediabus.h>
- #include <media/videobuf2-v4l2.h>
-=20
-+/* The full-resolution PIX path has no scaler and subsamples both axes. */
-+#define CAMSS_NV12_MAX_DIMENSION	4096
-+
-+static inline u32 =
-camss_nv12_dimension(u32 size)
-+{
-+	return clamp_t(u32, size, 2, =
-CAMSS_NV12_MAX_DIMENSION) & ~1U;
-+}
-+
- struct camss_buffer {
- 	struct vb2_v4l2_buffer vb;
- 	dma_addr_t addr[3];
-@@ -54,6 +63,7 @@ struct=
- camss_video {
- 	struct mutex q_lock;
- 	unsigned int bpl_alignment;
- 	unsigned int line_based;
-+	bool fixed_nv12;
- 	const struct =
-camss_format_info *formats;
- 	unsigned int nformats;
- };
-diff --git a/drivers/media/platform/qcom/camss/camss.c =
-b/drivers/media/platform/qcom/camss/camss.c
-index 123df1d259..f90d8c6ccc =
-100644
---- a/drivers/media/platform/qcom/camss/camss.c
-+++ b/drivers/media/platform/qcom/camss/camss.c
-@@ -4430,7 +4430,7 @@ =
-static const struct camss_subdev_resources vfe_res_x1e80100[] =3D {
- 		.reg =3D { "vfe0" },
- 		.interrupt =3D { "vfe0" },
- 		.vfe =3D {
--			.line_num =3D 3,
-+			.line_num =3D 4,
- 			.pd_name =3D "ife0",
- 			.hw_ops =3D &vfe_ops_680,
- 			.formats_rdi =3D &vfe_formats_rdi_845,
-@@ -4454,7 +4454,7 @@ static const struct camss_subdev_resources =
-vfe_res_x1e80100[] =3D {
- 		.reg =3D { "vfe1" },
- 		.interrupt =3D { "vfe1"=
- },
- 		.vfe =3D {
--			.line_num =3D 3,
-+			.line_num =3D 4,
- 			.pd_name =3D "ife1",
- 			.hw_ops =3D &vfe_ops_680,
- 			.formats_rdi =3D &vfe_formats_rdi_845,
-@@ -5005,6 +5005,14 @@ static =
-int camss_link_entities(struct camss *camss)
- 					struct v4l2_subdev *csid=
- =3D &camss->csid[i].subdev;
- 					struct v4l2_subdev *vfe =3D =
-&camss->vfe[k].line[j].subdev;
-=20
-+					/* IPP completions are routed by =
-hardware instance. */
-+					if (camss->res->version =3D=3D CAMSS_X1E80100 =
-&&
-+					    j =3D=3D VFE_LINE_PIX && i !=3D k &&
-+					    (camss->vfe[k].=
-line[j].is_pix ||
-+					     (i < camss->res->vfe_num &&
-+					      camss->vfe[i].line[j].is_pix)))
-+						continue;
-+
- 					ret =3D media_create_pad_link(&csid->entity,
- 								    =
-MSM_CSID_PAD_FIRST_SRC + j,
- 								    &vfe->entity,
+vim +163 drivers/iio/adc/ti-ads131m02.c
+
+   147	
+   148	/**
+   149	 * ads131m_tx_frame_unlocked - Sends a command frame with Input CRC
+   150	 * @priv: Device private data structure.
+   151	 * @command: The 16-bit command to send (e.g., NULL, RREG, RESET).
+   152	 *
+   153	 * This function sends a command in Word 0, and its calculated 16-bit
+   154	 * CRC in Word 1, as required when Input CRC is enabled.
+   155	 *
+   156	 * Return: 0 on success, or a negative error code.
+   157	 */
+   158	static int ads131m_tx_frame_unlocked(struct ads131m_priv *priv, u32 command)
+   159	{
+   160		struct iio_dev *indio_dev = priv->indio_dev;
+   161		u16 crc;
+   162	
+ > 163		lockdep_assert_held(&priv->lock);
+   164	
+   165		memset(priv->tx_buffer, 0, ADS131M_FRAME_BYTES(indio_dev->num_channels));
+   166	
+   167		/* Word 0: 16-bit command, MSB-aligned in 24-bit word */
+   168		put_unaligned_be16(command, &priv->tx_buffer[0]);
+   169	
+   170		/* Word 1: Input CRC. Calculated over the 3 bytes of Word 0. */
+   171		crc = crc_itu_t(0xffff, priv->tx_buffer, 3);
+   172		put_unaligned_be16(crc, &priv->tx_buffer[3]);
+   173	
+   174		return spi_sync(priv->spi, &priv->msg);
+   175	}
+   176	
+   177	/**
+   178	 * ads131m_rx_frame_unlocked - Receives a full SPI data frame.
+   179	 * @priv: Device private data structure.
+   180	 *
+   181	 * This function sends a NULL command (with its CRC) to clock out a
+   182	 * full SPI frame from the device (e.g., response + channel data + CRC).
+   183	 *
+   184	 * Return: 0 on success, or a negative error code.
+   185	 */
+   186	static int ads131m_rx_frame_unlocked(struct ads131m_priv *priv)
+   187	{
+   188		return ads131m_tx_frame_unlocked(priv, ADS131M_CMD_NULL);
+   189	}
+   190	
+   191	/**
+   192	 * ads131m_check_status_crc_err - Checks for an Input CRC error.
+   193	 * @priv: Device private data structure.
+   194	 *
+   195	 * Sends a NULL command to fetch the STATUS register and checks the
+   196	 * CRC_ERR bit. This is used to verify the integrity of the previous
+   197	 * command (like RREG or WREG).
+   198	 *
+   199	 * Return: 0 on success, -EIO if CRC_ERR bit is set.
+   200	 */
+   201	static int ads131m_check_status_crc_err(struct ads131m_priv *priv)
+   202	{
+   203		struct device *dev = &priv->spi->dev;
+   204		u16 status;
+   205		int ret;
+   206	
+ > 207		lockdep_assert_held(&priv->lock);
+   208	
+   209		ret = ads131m_rx_frame_unlocked(priv);
+   210		if (ret < 0) {
+   211			dev_err_ratelimited(dev,
+   212					    "SPI error on STATUS read for CRC check\n");
+   213			return ret;
+   214		}
+   215	
+   216		status = get_unaligned_be16(&priv->rx_buffer[0]);
+   217		if (status & ADS131M_STATUS_CRC_ERR) {
+   218			dev_err_ratelimited(dev,
+   219					    "Input CRC error reported in STATUS = 0x%04x\n",
+   220					    status);
+   221			return -EIO;
+   222		}
+   223	
+   224		return 0;
+   225	}
+   226	
+   227	/**
+   228	 * ads131m_write_reg_unlocked - Writes a single register and verifies the ACK.
+   229	 * @priv: Device private data structure.
+   230	 * @reg: The 8-bit register address.
+   231	 * @val: The 16-bit value to write.
+   232	 *
+   233	 * This function performs the full 3-cycle WREG operation with Input CRC:
+   234	 * 1. (Cycle 1) Sends WREG command, data, and its calculated CRC.
+   235	 * 2. (Cycle 2) Sends NULL+CRC to retrieve the response from Cycle 1.
+   236	 * 3. Verifies the response is the correct ACK for the WREG.
+   237	 * 4. (Cycle 3) Sends NULL+CRC to retrieve STATUS and check for CRC_ERR.
+   238	 *
+   239	 * Return: 0 on success, or a negative error code.
+   240	 */
+   241	static int ads131m_write_reg_unlocked(struct ads131m_priv *priv, u8 reg, u16 val)
+   242	{
+   243		struct iio_dev *indio_dev = priv->indio_dev;
+   244		u16 command, expected_ack, response, crc;
+   245		struct device *dev = &priv->spi->dev;
+   246		int ret_crc_err = 0;
+   247		int ret;
+   248	
+ > 249		lockdep_assert_held(&priv->lock);
+   250	
+   251		command = ADS131M_CMD_WREG(reg, 0); /* n = 0 for 1 register */
+   252		/*
+   253		 * Per Table 8-11, WREG response is: 010a aaaa ammm mmmm
+   254		 * For 1 reg (n = 0 -> m = 0): 010a aaaa a000 0000 = 0x4000 | (reg << 7)
+   255		 */
+   256		expected_ack = 0x4000 | (reg << 7);
+   257	
+   258		/* Cycle 1: Send WREG Command + Data + Input CRC */
+   259	
+   260		memset(priv->tx_buffer, 0, ADS131M_FRAME_BYTES(indio_dev->num_channels));
+   261	
+   262		/* Word 0: WREG command, 1 reg (n = 0), MSB-aligned */
+   263		put_unaligned_be16(command, &priv->tx_buffer[0]);
+   264	
+   265		/* Word 1: Data, MSB-aligned */
+   266		put_unaligned_be16(val, &priv->tx_buffer[3]);
+   267	
+   268		/* Word 2: Input CRC. Calculated over Word 0 (Cmd) and Word 1 (Data). */
+   269		crc = crc_itu_t(0xffff, priv->tx_buffer, 6);
+   270		put_unaligned_be16(crc, &priv->tx_buffer[6]);
+   271	
+   272		/* Ignore the RX buffer (it's from the previous command) */
+   273		ret = spi_sync(priv->spi, &priv->msg);
+   274		if (ret < 0) {
+   275			dev_err_ratelimited(dev, "SPI error on WREG (cycle 1)\n");
+   276			return ret;
+   277		}
+   278	
+   279		/* Cycle 2: Send NULL Command to get the WREG response */
+   280		ret = ads131m_rx_frame_unlocked(priv);
+   281		if (ret < 0) {
+   282			dev_err_ratelimited(dev, "SPI error on WREG ACK (cycle 2)\n");
+   283			return ret;
+   284		}
+   285	
+   286		/*
+   287		 * Response is in the first 2 bytes of the RX buffer
+   288		 * (MSB-aligned 16-bit response)
+   289		 */
+   290		response = get_unaligned_be16(&priv->rx_buffer[0]);
+   291		if (response != expected_ack) {
+   292			dev_err_ratelimited(dev, "WREG(0x%02x) failed, expected ACK 0x%04x, got 0x%04x\n",
+   293					    reg, expected_ack, response);
+   294			ret_crc_err = -EIO;
+   295			/*
+   296			 * Don't return yet, still need to do Cycle 3 to clear
+   297			 * any potential CRC_ERR flag from this failed command.
+   298			 */
+   299		}
+   300	
+   301		/*
+   302		 * Cycle 3: Check STATUS for Input CRC error.
+   303		 * This is necessary even if ACK was wrong, to clear the CRC_ERR flag.
+   304		 */
+   305		ret = ads131m_check_status_crc_err(priv);
+   306		if (ret < 0)
+   307			return ret;
+   308	
+   309		return ret_crc_err;
+   310	}
+   311	
+   312	/**
+   313	 * ads131m_read_reg_unlocked - Reads a single register from the device.
+   314	 * @priv: Device private data structure.
+   315	 * @reg: The 8-bit register address.
+   316	 * @val: Pointer to store the 16-bit register value.
+   317	 *
+   318	 * This function performs the full 3-cycle RREG operation with Input CRC:
+   319	 * 1. (Cycle 1) Sends the RREG command + Input CRC.
+   320	 * 2. (Cycle 2) Sends NULL+CRC to retrieve the register data.
+   321	 * 3. (Cycle 3) Sends NULL+CRC to retrieve STATUS and check for CRC_ERR.
+   322	 *
+   323	 * Return: 0 on success, or a negative error code.
+   324	 */
+   325	static int ads131m_read_reg_unlocked(struct ads131m_priv *priv, u8 reg, u16 *val)
+   326	{
+   327		struct device *dev = &priv->spi->dev;
+   328		u16 command;
+   329		int ret;
+   330	
+ > 331		lockdep_assert_held(&priv->lock);
+   332	
+   333		command = ADS131M_CMD_RREG(reg, 0); /* n=0 for 1 register */
+   334	
+   335		/*
+   336		 * Cycle 1: Send RREG Command + Input CRC
+   337		 * Ignore the RX buffer (it's from the previous command)
+   338		 */
+   339		ret = ads131m_tx_frame_unlocked(priv, command);
+   340		if (ret < 0) {
+   341			dev_err_ratelimited(dev, "SPI error on RREG (cycle 1)\n");
+   342			return ret;
+   343		}
+   344	
+   345		/* Cycle 2: Send NULL Command to get the register data */
+   346		ret = ads131m_rx_frame_unlocked(priv);
+   347		if (ret < 0) {
+   348			dev_err_ratelimited(dev, "SPI error on RREG data (cycle 2)\n");
+   349			return ret;
+   350		}
+   351	
+   352		/*
+   353		 * Per datasheet, for a single reg read, the response is the data.
+   354		 * It's in the first 2 bytes of the RX buffer (MSB-aligned 16-bit).
+   355		 */
+   356		*val = get_unaligned_be16(&priv->rx_buffer[0]);
+   357	
+   358		/*
+   359		 * Cycle 3: Check STATUS for Input CRC error.
+   360		 * The RREG command does not execute if CRC is bad, but we read
+   361		 * STATUS anyway to clear the flag in case it was set.
+   362		 */
+   363		return ads131m_check_status_crc_err(priv);
+   364	}
+   365	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
