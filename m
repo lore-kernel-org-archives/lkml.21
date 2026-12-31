@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798759687;
-	b=mK3a3/dIA+RMQMXjCyfi1n+szMTpZIN4Lg93uA3QwaBnf3wlVeQJHeO3n5La3IDiZwtz
-	 cgTZYR/fBeNflBSYRJlUGe2QfTcP72SDdNsStyNvukLddPZNS9hzabOeUrwBG5FVeW61j
-	 ZIiLh+JKefLZvZT3m5ajBAZ3UHpFaC9wC7YEgUpFYCGW4Y/Xk+JSQInmCcNEJgmLeyGWS
-	 040aI0zr5bYTQM8QS5U1CtubbL2+KkF3PO3ug2dIL41I8NzTEKE0197sKmtcXJRsskbju
-	 zlRSuelHyXlnlBRi03emoR0S8xSAuDr4m37nAgbsGgBahhp3f7+Rg7m0fxRGwGKEXwA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798759687;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mfpBQhhE7S38ZGp36b83m5YSYcyDkn+rkegU+jmBd+Q=;
-	b=ys425dw+smBwIRabqyYIRxHSynGioZh6V5I26wRhDm3SdhYKP3iTrRg2ladcb6ffbcXM
-	 FAlxIrxK+Slo+riIZ2bJncZX2D8QiWAyo5A+psiCNdiQMhQSWzeoPtO/+X/C7V6rAcBRP
-	 8Vuv+JPv8DZ7moBCuvjlloNQV3zGaryGlq5aWmQM571CQiAhjV7ML2k/wH5qu8MRKVV+m
-	 TFhyD7m9TpJL07iwsGJb0RaDmb87shTk327srcujr6esWY/XW8aVUT/pH0BxJ4b4DDVup
-	 iCfBklbSkvuCkyj9qwNyY55sQ+Z14lXs6DcElBN3VEiuyv0JZiSvm1RPVg5CTAphdFg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PYKO9rIL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798759710;
+	b=fjdJQdDBbWkwja/5QkrT3LOixgXICkvW8+iGnXnaFlH78EEhQ5oSPOL9uFN/AZOm15PU
+	 2ajIk2LEHjV5IfuK5Kj/KwcWeBfhT2bRU0EvEycYg16JnfICmSHTF+ztRG0mV7iFJUzZe
+	 hr/Lt2ltAlxUDuFAPJnSfjcrKYN9cGOX16Slgow4seqq3IKdLZ4Sn9ThG8ZxzQvN0QIiN
+	 F32TcMT75PFTXrZ+5/92cTvE95PXmEMIQ0eOAEZhtGvi6C7re5ozPw+HEqwkFO6XulVYM
+	 AFRBXV2AoOu9BDgUz5ZCZ1nRaVTBN8Zr+W2Y/bMS860w7+oHFtOSTu/f5mOArXcNXEg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798759710;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=YihaC/uPxsg/f8ytYgUEzaybQn6ka5SEF4co5Y+jZwM=;
+	b=nYVCqPNoCqz1Y2Ev8LVnA2DTyXfWOCufUB9liFMEVaIch0cSNOGGC43K04PsrmEuaCxf
+	 1YE2Z+m4N29aZOzChqVSAx08RDUK6CruSqbkUsobMVDC+yuEf3J7zORQwbnD3qKw6gMha
+	 4K89F9gdBgN35KAcK+u1DvntfwVDewlhP8NC778yTj4DOukC0NxXVRUaZaWyCBNIUWRZ5
+	 Lh+d7bTcnPAm8A0I+9u6quoLWcBctyswv3DvQpvgY1g2enVD+fskdo+uwR9XrcsFeKNJT
+	 UCk5PSxHRQPQno+rlMz9WCEeWgEBynjRR1IoFb7fGC6swjqll3ii3XdK0Ov3+sz0llQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VgIZgHbi;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74EE1606A31F;
-	Thu, 31 Dec 2026 23:28:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0633606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 23:28:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0633606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PYKO9rIL
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798759687;
-	b=I+QG2p3lwgW5iaJ78yjhlKVgGrqjEM9hbuLKaNs9jwyM/nTUjYVnC656F+PAJKGBbYvy
-	 Dwr58zd026zI2MDmpzLFYvDUado2QEmLGr2eVSkj6I8WacGsFIHoVqlRb2BC9ZzeSPvHN
-	 OGFIzor5Gx76fotqfcv+2fIN+cH90M/DnCdi4mtxwTzEK1bC5ekW/IAilQudEDoAikcnP
-	 uoRZN3/yP8BRsBUGAIGwRHnv6kDEdG/ArxL/n+XTzJXWsCA3e8q3f6bNkxvQcVVAQo2N8
-	 Ny7DzJ9fAaFqyF4QWdOL7v2sesAq+fTiCl7NON2NY0r78B/yVgabuAOIt6DucqokEhQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798759687;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mfpBQhhE7S38ZGp36b83m5YSYcyDkn+rkegU+jmBd+Q=;
-	b=WHi9FvqNYLi/+32ev6wd/3OuE579+IGbbCEMNVMWUOOdFDFB+adu343rzFA7rfP/9I98
-	 5qzY3iEZfavdEFCdkA2d43WNPWOc7L6PV7wxbaZqLH02Hfw+hV+gg/V+vzFkAZ6ENXY4K
-	 992FjBahDbNRX+h6BnMYjoDr3o7QoKU1P+G/mJkiYwBBmQjHB3PJOYDfDASdKbnH/a5eh
-	 gw6Ltit/0ay89IkdF4GzRkervpDuR8yq81M04TnPYKsRTjNDgQDn+b6TegeOReII3jurn
-	 0h5DhVXZunsUSaz9tVuB+ThDPCLCZMKnqLJbUJLWN9ExyXOIH80tTcd2mGTyrMsstxg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 843B11F000C4;
-	Thu, 31 Dec 2026 23:28:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798759686;
-	bh=mfpBQhhE7S38ZGp36b83m5YSYcyDkn+rkegU+jmBd+Q=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=PYKO9rILT/BT3fVn9RCJ/oQdwRmQLfL2iVJwgUqnWYUJUccM5Gc06p4q9H1ZpEAXZ
-	 KmuCcmL6YElMkTgl6I82FHVcguXdpP1RwhCmclDuzwrPBm8YNTatm3t2IyBTbfOpTM
-	 33buPplnTnDyFnbhnB/FxoRFJOmnA43pRnTGGGy0KJu9HJnat8YtNBaM10IqV5Aol8
-	 VtIm/x/NDLTtnl3Q413CMXh+1NF0c4qEpSSbLRqa1PIAdkE/hfzwiowxagAxkGFTV8
-	 /m8LiVX7J3X2GnG0Q20eLySA3b1ucGh9nnQT26EPwzehIPbLEtLlLkfh3YIUGesMFx
-	 hKtnmJU3I34fQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D997B54F18;
-	Thu, 31 Dec 2026 23:28:05 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Thu, 31 Dec 2026 23:28:01 +0000
-Subject: [PATCH rdma-next] RDMA/siw: Don't report private data that was
- never received
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VgIZgHbi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798759710; x=1830295710;
+  h=date:from:to:cc:subject:message-id;
+  bh=YihaC/uPxsg/f8ytYgUEzaybQn6ka5SEF4co5Y+jZwM=;
+  b=VgIZgHbiNcrZ7R8duXFA+MpRIML2BfcjvpRlpUFGDeMI1/JiTLsfvRw8
+   XEa6/ZBbp4q5YJPH1QFvFfeNeOSmCtNYywI//XL7s7r6MqTMJTmF9TBtT
+   QxYqjGZNifRchyk9LsQxM93Li9NeJ5jC9JEJXQSgG1h45wV2qrMoTTKNW
+   6c1RXjpNyj9gjynF4NCm5JwVARKwE45i6Bfw5enbsnPuavgsnfmNMiCq7
+   lMg3dBP9LK/tPrt7Ilbk4zJcz2kv9uHpOuImvoQZMiPbEeEVr3vk+/DAT
+   yPTAhhTEVYkdJCitoCC463VBRzLIoK3ZNrVveVBkbDLhlj+UvoAWpRRUm
+   A==;
+X-CSE-ConnectionGUID: X8v7nbMbQPy083Ryl+/V6Q==
+X-CSE-MsgGUID: 34EuL5rdQwe4J/O29hXR7Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7556188"
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="7556188"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 15:28:30 -0800
+X-CSE-ConnectionGUID: 8t/A3eJpQpKrhlSYdnPbRQ==
+X-CSE-MsgGUID: uO0D5qyVQfaKkY6SF1RH+Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="18162602"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by fmviesa001.fm.intel.com with ESMTP; 31 Dec 2026 15:28:28 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjPZJ-000000000hF-2dcX;
+	Thu, 31 Dec 2026 23:28:25 +0000
+Date: Fri, 01 Jan 2027 00:27:48 +0100
+From: kernel test robot <lkp@intel.com>
+To: Daejun Park <daejun7.park@samsung.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>,
+ Benjamin Coddington <bcodding@hammerspace.com>
+Subject: fs/nfsd/nfs4layouts.c:351:1-20:
+ nfsd4_recall_file_layout_locked() asserts &ls->ls_lock is held but lacks
+ __must_hold(&ls->ls_lock) or __must_hold_shared(&ls->ls_lock)
+Message-ID: <20270101001818.5OsZYrkm-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,95 +82,48 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-siw-mpa-reply-v1-1-cba8f4dc3941@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQrCMBAFf6W8swtJhAr+iniIzUZXbAy7VSul/
- 27U4zDMLDBWYcO+W6D8FJN7aeA3HYZLLGcmSY0RXOh92HoyedFYIynX25tC77JLO+dTjmhNVc4
- y/34HaBojFZ4nHP/KHqcrD9P3h3X9AEHpvVd8AAAA
-X-Change-ID: 20261231-siw-mpa-reply-260f0d701dfa
-To: Bernard Metzler <bernard.metzler@linux.dev>, 
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
-Cc: linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798759685; l=2563;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=MY2UknnWHmAyh7T5bETTYQOMo6FfuGkSAJkY8E5/jqw=;
- b=ic8zqFMRHznVPbmqju7FHLKy7xQJBFqHSigVycshoBA9xfPWTKiEjI+3yhp/Abw/IJY/UxRBq
- egG0HjipkYgC/itNVKWCg2iyuq1dJIkkTJTsJIVzgIY8UTGJfqEWGjS
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
-Content-Transfer-Encoding: 7bit
 
-From: James Sawyer <james@jamessawyer.co.uk>
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   60033c8dd82da88b3dc7bfdd0895dfcea7017078
+commit: 24d263105cf8e1b8fcf896dc51381f2514e13871 nfsd: fail a LAYOUTGET in progress when the layout lease is broken
+date:   3 weeks ago
+config: x86_64-randconfig-2105-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101001818.5OsZYrkm-lkp@intel.com/config)
+compiler: clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)
 
-siw_recv_mpa_rr() rejects an MPA reply with a private data length above
-MPA_MAX_PRIVDATA before it allocates cep->mpa.pdata. siw_proc_mpareply()
-then reports the failure with an IW_CM_EVENT_CONNECT_REPLY event, and
-siw_cm_upcall() takes the length from the rejected header. The event has a
-length but no data, and the IWCM copies from the NULL pointer:
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 24d263105cf8 ("nfsd: fail a LAYOUTGET in progress when the layout lease is broken")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101001818.5OsZYrkm-lkp@intel.com/
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000004
-  Workqueue: siw_cm_wq siw_cm_work_handler
-  RIP: 0010:memcpy_orig+0x16/0x140
-   kmemdup_noprof+0x36/0x50
-   cm_event_handler+0x129/0x180
-   siw_cm_upcall+0x104/0x160
-   siw_cm_work_handler+0x578/0xb30
+cocci warnings: (new ones prefixed by >>)
+>> fs/nfsd/nfs4layouts.c:351:1-20: nfsd4_recall_file_layout_locked() asserts &ls->ls_lock is held but lacks __must_hold(&ls->ls_lock) or __must_hold_shared(&ls->ls_lock)
 
-The server that a client connects to can trigger this with one 20 byte
-reply. The worker dies with cm_id_priv->lock held and interrupts disabled.
+vim +351 fs/nfsd/nfs4layouts.c
 
-Pass private data on only if there is a buffer for it.
+   347	
+   348	static void
+   349	nfsd4_recall_file_layout_locked(struct nfs4_layout_stateid *ls)
+   350	{
+ > 351		lockdep_assert_held(&ls->ls_lock);
+   352	
+   353		if (ls->ls_recalled)
+   354			return;
+   355	
+   356		if (list_empty(&ls->ls_layouts))
+   357			return;
+   358	
+   359		ls->ls_recalled = true;
+   360		atomic_inc(&ls->ls_stid.sc_file->fi_lo_recalls);
+   361		trace_nfsd_layout_recall(&ls->ls_stid.sc_stateid);
+   362	
+   363		if (!test_and_set_bit(NFSD4_CALLBACK_RUNNING, &ls->ls_recall.cb_flags)) {
+   364			refcount_inc(&ls->ls_stid.sc_count);
+   365			nfsd4_run_cb(&ls->ls_recall);
+   366		}
+   367	}
+   368	
 
-The bug was found, and the fix and this text were written, with AI
-assistance (Claude). The fix was tested in a VM.
-
-Fixes: 6c52fdc244b5 ("rdma/siw: connection management")
-Cc: stable@vger.kernel.org
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
----
-Tested in a VM on mainline f69035c81d74, with an NVMe/RDMA host connecting
-over siw to a test server. siw_cm.c is the same there and in for-next. A
-reply with a private data length of 513 oopses the unpatched kernel. With
-the patch the connect fails with -ECONNRESET and the kernel keeps running.
-A reply with a length of 4 does not crash either kernel. Not tested with
-other consumers or with a real iWARP peer.
-
-Commit d0249cf2185a ("RDMA/siw: Reject an MPA reply too short for the
-IRD/ORD block") fixed the other end of the range, lengths 0 to 3. It does
-not cover lengths above MPA_MAX_PRIVDATA.
-
-I have a reproducer and can send it privately.
----
- drivers/infiniband/sw/siw/siw_cm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/infiniband/sw/siw/siw_cm.c b/drivers/infiniband/sw/siw/siw_cm.c
-index 0fe1d16f291c..9fbf01d7b89b 100644
---- a/drivers/infiniband/sw/siw/siw_cm.c
-+++ b/drivers/infiniband/sw/siw/siw_cm.c
-@@ -391,7 +391,7 @@ static int siw_cm_upcall(struct siw_cep *cep, enum iw_cm_event_type reason,
- 	    reason == IW_CM_EVENT_CONNECT_REPLY) {
- 		u16 pd_len = be16_to_cpu(cep->mpa.hdr.params.pd_len);
- 
--		if (pd_len) {
-+		if (pd_len && cep->mpa.pdata) {
- 			/*
- 			 * hand over MPA private data
- 			 */
-
----
-base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
-change-id: 20261231-siw-mpa-reply-260f0d701dfa
-
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
-
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
