@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798714690;
-	b=ab4ap9/9rlM/h4lbFGIaOBF8IxOaLiF4GO9YGOHAgvP5jJJ7RFeJeqQM+AZmSjj4wXk4
-	 9+KoU9SchPJ305dxQmcouwhkxmFPixFhnne8IuzirPHgOv/sJDu0DKFW+Lc3TbkjD0tiA
-	 9eyKIQRtD9z2ypb8yx/10YnARdsKtIG2b3y1xRsmSIE2My8QL5X41C0/4+9vtwq9Nb3s/
-	 Ltfaf1tPPH+RIDIlZC2pVjVLJOQhCMFjVgz+LNMBr1ONRGBd/iDLem0gQS9AOdldqw6P7
-	 UXAL4mrj1/Dysk4fQincmPLtyMkuoF62doA7fZ8A/3mNuZR/2OHeAvJNVtu241of59w==
+	t=1798714697;
+	b=ErCl69im0SnEMVVlFDrWWwQT+kMYuJx0oAkXr1aX5U4RXFqSNLQYAb4DrkSqrPcYoq2h
+	 yJIhmFWnIRu0LzJfNLnVMiIqPAD9YqJJ/ThVHcnXLbNYhlcZcv8Au5ssH+Dyf3A/rBMus
+	 wZjzWHCgQxr0YVPX0P0ikhWJuqTbJtR0B/Y95autAUV0yLk3bmN4yEZ0Xd/L8RTVILozh
+	 AvOY8rIb8mKebeCDtJw8SpQMe6KaltfT3rGJbrLSg3eeCFEEKkqvzoJZbPXw2dDVr2pR+
+	 R2alKJVXfnwi5Zl0UZaRsE5BuXdBUkHefYu9LU3ZqbkH7uwtGgzVMAUbHDA/al1sWwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798714690;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798714697;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:To:Cc:
 	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=S+zVJ4cE4OQxl/HaqTI05PpADpFYjAXm2OrRAdRUOMY=;
-	b=E3qqPKccwICtSo3cMUGNOnIFflU+c3eL5TujTYz+04Zv9PteHUsjTPTXGr/jOCMgYWeN
-	 KCeJMnlzVb8winxr9plfwNzq0BuB9CJfUd3JUwo2wtQHBuR+JonKs57cis5jVVflapO7L
-	 CgmajInpBQj63kj24BIAE9V3uSn+TGTJ8X9wMYXw/XeGfe27Jp0WAYHDGDyeou5VWbcQ0
-	 OIH1uSyLmCz8LgwFbe57EZVttNdzLiEAtq2hvj62GLvD1xPsEfTw46kimHihnEj/65wGs
-	 EdqNGUeSMeQNW0pZ1/6ZVOM3bJ8bo0JEehK+SKT8q+curWKEphvh6nZfUTtNyyMXTtQ==
+	bh=xep6Vw8XoIiEzTKhy5kPjwg5ZPGjDc4HhQomVGCbg+I=;
+	b=HP5T97HOPTNI0ZXvt+TTMfQDw5L7zaOQJSpV1kX495/fBIZTUYQuXgErdn7e/q+uWEOt
+	 9LHNHya8LpIcoCJjZStqwN7j8FQ1wQfatUw5TFX13MzxXgxMVn5uPynEsI9q0fiBlfgYQ
+	 z+GUzExKGnfwJ5ucs0FQImQ7hP80/J3DgudnJOx6iORpRl5SFDSefpY0esHaJAnNnYrEF
+	 51UvD9WPZKE6ZQSOSoSTEB7TP0l/pWATk3mCBMAVZ5ztPBLnsEjI9n21ajwHtr1BFiIx/
+	 P/gFKGttkpDfBDfLckgpeGPA7M7fuZNp6mD2hBD5UhKpqY4d0bG/Y2RNW6yiUWNNIBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=gmail.com;
 	spf=pass smtp.mailfrom=runbox.com;
-	dkim=pass header.d=runbox.com header.i=@runbox.com header.a=rsa-sha256 header.s=selector1 header.b=aLDBiOXM;
-	arc=none smtp.remote-ip=185.226.149.38
-Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
+	dkim=pass header.d=runbox.com header.i=@runbox.com header.a=rsa-sha256 header.s=selector1 header.b="Tk8/znNX";
+	arc=none smtp.remote-ip=185.226.149.37
+Received: from mailtransmit04.runbox.com (mailtransmit04.runbox.com [185.226.149.37])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2964560A2615
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 10:58:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2964560A2615
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18714606A6A3
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 10:58:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18714606A6A3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=runbox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=runbox.com header.i=@runbox.com header.a=rsa-sha256 header.s=selector1 header.b=aLDBiOXM
+	dkim=pass (2048-bit key, unprotected) header.d=runbox.com header.i=@runbox.com header.a=rsa-sha256 header.s=selector1 header.b=Tk8/znNX
 Received: from mailtransmit02.runbox ([10.9.9.162] helo=aibo.runbox.com)
-	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	by mailtransmit04.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
 	(Exim 4.93)
 	(envelope-from <david.laight.linux_spam@runbox.com>)
-	id 1xjDr9-00FZ8M-B7; Thu, 31 Dec 2026 11:58:03 +0100
+	id 1xjDr8-00EeKd-Vn; Thu, 31 Dec 2026 11:58:03 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=runbox.com;
 	 s=selector1; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To
 	:Message-Id:Date:Subject:Cc:To:From;
-	bh=S+zVJ4cE4OQxl/HaqTI05PpADpFYjAXm2OrRAdRUOMY=; b=aLDBiOXMEufW+Xta4hvKnP0XOt
-	A+2wYwKBG5q1knKB1c/aUtNgmUcnsRBWdbZ85rhErx0O0g3eJDKlt1+MM8r3zybCrSZB2m1AXK3io
-	X9Ok71W7jBwb4FWS56AJSkEvXiIb74/3HovHUmyOzUdMlyJT1sHMvogW3AGkij0qDuYdfUHYKN8L5
-	BX/k8IaGRz1k89it2sJx3s3KF7bNHVK0n0zD5lHb5NoCttv5R9pNYxA0XPCWv92+W2lgebDwUjKtG
-	Mo46wI+UTrobwDz0wt9nXqdd24Rln1pdSf3GlopxeFvVKMLX0pRzlY8t2/8an96bxsczCedynwZVB
-	DODBinYg==;
+	bh=xep6Vw8XoIiEzTKhy5kPjwg5ZPGjDc4HhQomVGCbg+I=; b=Tk8/znNXwzpKKgPRi+yuFN5QEm
+	du0KI2bP5ni9PIPZVamDUf/q/3BtJQaq51mBzn9vaYXpxpY0Lkwz8i77dG7a27GEd5ajw881VDfd6
+	BaGQQTE3S+nvkSIfMxqQHXZdpTQ8L9xS7+S6FljSOwiTDMhZIl35dtwVthlM4DJR44c7AOxA0MTBL
+	ci70sjKjDL6HX2FR6fZMAYVPZO4SURQFSAaEHveqiZCZVFExR/3O6/nX3D0ey9VxDBoaoEJwYxTLI
+	Z9BmCDx4tjFL95GPjxN63znhvypct7QTvC8V0Zd4t+5F+MkibvyLUaGegWTK+2mhxJcn/UBXvv5cm
+	tOnpcR0Q==;
 Received: from [10.9.9.72] (helo=submission01.runbox)
 	by mailtransmit02.runbox with esmtp (Exim 4.86_2)
 	(envelope-from <david.laight.linux_spam@runbox.com>)
-	id 1xjDqy-0000PP-T9; Thu, 31 Dec 2026 11:57:53 +0100
+	id 1xjDqy-0000PL-Ez; Thu, 31 Dec 2026 11:57:52 +0100
 Received: by submission01.runbox with esmtpsa  [Authenticated ID (1493616)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
 	(Exim 4.95)
-	id 1xjDqo-00AKxS-UU;
-	Thu, 31 Dec 2026 11:57:43 +0100
+	id 1xjDqq-00AKxS-TZ;
+	Thu, 31 Dec 2026 11:57:45 +0100
 From: David Laight <david.laight.linux@gmail.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
@@ -74,9 +74,9 @@ To: Andrew Morton <akpm@linux-foundation.org>,
 	Steven Rostedt <rostedt@goodmis.org>,
 	Yury Norov <ynorov@nvidia.com>
 Cc: David Laight <david.laight.linux@gmail.com>
-Subject: [PATCH next 06/11] rcu: Explicitly include trace_printk.h
-Date: Thu, 31 Dec 2026 10:57:20 +0000
-Message-Id: <20261231105725.293069-7-david.laight.linux@gmail.com>
+Subject: [PATCH next 09/11] trace: Include trace_printk.h in trace/trace.h
+Date: Thu, 31 Dec 2026 10:57:23 +0000
+Message-Id: <20261231105725.293069-10-david.laight.linux@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261231105725.293069-1-david.laight.linux@gmail.com>
 References: <20261231105725.293069-1-david.laight.linux@gmail.com>
@@ -91,25 +91,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Currently the code relies on it being included by kernel.h
+trace/trace.h includes the headers used by the implementation of the
+trace code.
+Explicitly include trace_printk.h so that it doesn't rely on it being
+included by kernel.h
 
 Signed-off-by: David Laight <david.laight.linux@gmail.com>
 ---
- kernel/rcu/rcu.h | 1 +
+ kernel/trace/trace.h | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/kernel/rcu/rcu.h b/kernel/rcu/rcu.h
-index d60444bf3a02..a1ee8f90a8c7 100644
---- a/kernel/rcu/rcu.h
-+++ b/kernel/rcu/rcu.h
-@@ -11,6 +11,7 @@
- #define __LINUX_RCU_H
- 
- #include <linux/slab.h>
+diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
+index eb82962fda7b..92fe3a67f21d 100644
+--- a/kernel/trace/trace.h
++++ b/kernel/trace/trace.h
+@@ -15,6 +15,7 @@
+ #include <linux/hw_breakpoint.h>
+ #include <linux/trace_seq.h>
+ #include <linux/trace_events.h>
 +#include <linux/trace_printk.h>
- #include <trace/events/rcu.h>
- 
- /*
+ #include <linux/compiler.h>
+ #include <linux/glob.h>
+ #include <linux/irq_work.h>
 -- 
 2.39.5
 
