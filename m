@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798678470;
-	b=FyugZU4Ag78SRBnxqxG/+hVv7NwFuhbGxk55TMIeZSN0Rz/1r9WKvxeU9ZIGukxcNzgh
-	 GQBSobKF6NLqieACPwdIRX6VLLFxpt182v9W1SdqkPCi3VNQIFFyIxUe/CEaorAvgHDIp
-	 wSP7CdFMBcoAMBDdksJ3I2No91ekedrxLa69fkGTwTNpz30yg0S44aal0Z1aZViqj0cJ2
-	 EPZXg0dm+yDkN3oi8XkMNxKQ06lWKJbUYRmMzarVwqONd/BBKU0xwHIPkx1Ov05eIcs2w
-	 UrB2E45g3VwZMvz5tqn4R8EvJX6kfBQuFHlm0eFm3SJTYBlOqcwINNs113o7lXPf/ow==
+	t=1798678471;
+	b=BvflEiqJhH+qTfiTArrtwpruEZ7TtHICMXVutJUsFH+oBxKubdUgHRIBJ56fMgDRXa1a
+	 +weW0+TaNARvGRYHB2BTvnDoN4lRaLGHe+nh3tVQP2VCJotglKeoVN3hnN0nucSFjQX8r
+	 3ChOko8fBaqWGK/20hR7qmKtykryFZtQ51YEZr44g6zDcRTCe5tpizMb1StAS/fRypSAy
+	 hbUVrW1+MWTQv1dWfNXiBM2SCJzG4RWLSzJqby6rtnv7vFw7cz1yrNickQDP/Mcu3kvaJ
+	 Le4PAtYx4FyOePpBtSlUcYdw40jSSL4gkhhf5EekS7SrjCbrH6KMlb0+rbk1g36r3PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798678470;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798678471;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=h0KPpTrh9J9Q3sgCHG5MfZnjafWgOs6s9L63N3eiZVY=;
-	b=psR1e2Gq9xzNV2kYlImEA9gt/sDM1ZRrgtfH7Unr8xdWu6pju4P8UMEYVL8vS9EveLuV
-	 lYHUAyVkmKIdezdL/Vh4Uxps17/nJxc/MZQ6xgwbYJciLS5qd7EkyIj2UI6/vjFHHoE6m
-	 2PXR6CgbsKnWpN8SRueYh3y4KIFDDjAFpr7Z3ZCqjri69M5vv+xZdDjTkm/04tftLWqzB
-	 +k7RyPjvphWISNycupEMrz6Lxk4i8SXnlZb2uPM4qZDc9WIgZM6NN0Mj+pr7qaV5OQZ9F
-	 1FuBzktazWwJJxnCSclA7nMx6oC45kiCRpBTAy0JUjl5tecXqXMXuAFfuvwn2DC1ONA==
+	bh=Qst+HFKIunmvtTqDnXTrne0UjYK+pdQ7E13UFQUZFLw=;
+	b=OjyguKyOhHRuiBvK7KBsJ5e8T7iAnyDnr+P7cnBAD0j9ZqE6B1x86Qr/WrvOICtYJdl2
+	 WohxEsIlPyRjTTcgi5+GmOMacCYTpyDo7KRCvQ0Bf6qXHF+R9KLg+9Lq5z6b2kLexTs74
+	 hCC2Cx4FRuAqUmqbPdH0KbqH5+iH22Fgv4/UGoYPZgFPL7RXGeAi1fsnPvbRfrpbLxj5k
+	 FxQ+WsgwY0Jks9z/uuZeNoLkpxcGS2BN5EE8AACyco4o6H7Bq5WRUtyxSogleM0HtHN5V
+	 9SKYP14cs4/1G5flDT4tpoFp6Xu+urYX2YdLVBj2urNhlDzN9090Q//tf0zJYR+PBcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aOwAdk8Q;
-	arc=none smtp.remote-ip=209.85.167.179
-Received: from mail-oi1-f179.google.com (mail-oi1-f179.google.com [209.85.167.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GMwXXS20;
+	arc=none smtp.remote-ip=209.85.160.49
+Received: from mail-oa1-f49.google.com (mail-oa1-f49.google.com [209.85.160.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19E8660A260B
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 00:54:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19E8660A260B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1514060A260F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 00:54:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1514060A260F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aOwAdk8Q
-Received: by mail-oi1-f179.google.com with SMTP id 5614622812f47-4ab8cb2a6e4so4611611b6e.0
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:54:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GMwXXS20
+Received: by mail-oa1-f49.google.com with SMTP id 586e51a60fabf-5279dbc0db5so1503520fac.3
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:54:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798678468; x=1799283268; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798678470; x=1799283270; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=h0KPpTrh9J9Q3sgCHG5MfZnjafWgOs6s9L63N3eiZVY=;
-        b=aOwAdk8Qvq5K7pL4nOXHVtyPWILwya4rFVhKcnBNdPeFdRRRtYVhLeRmM0NdxfKO/F
-         Zd/AiWvfA/y/fuh2IK0uzZ7qBWVJY24t+j9XAxofhghoARC2/Vv+FwwthPj6jYqEgokI
-         eZrV9wfwe+OKmb2K9mgNMW7UB37436TNZPh5vImI1bqqKsH/DJ8yj2On7tQjjaZ6RCot
-         eKONAPw8oe75jf0hiXQ8xMcWFvbgFT4WZmqT1N1QEPTfADFHjlAi7pr73uHkj5d3qD6U
-         D9YoHMhyJgC8vi+bKaEnSZbJhWo51duv28Qd/d3uQAQhBxsSq9EJFlHwYEW/Dh05Kmtw
-         CqFQ==
+        bh=Qst+HFKIunmvtTqDnXTrne0UjYK+pdQ7E13UFQUZFLw=;
+        b=GMwXXS20NCUVEcXZ6Iu3NTtLsHf9F71266r3bdx2qFWjUwiTbj2E+sKi2AsQ8dMJL6
+         5HZ+9AlYgLqf4c8kz8Ap4JpcOWklwSMiDgBQUv4KghEp3hpI6PFW53vq+u3Id+Lt0DIu
+         2+Mfe5RYS2xFfPyjEeqpXjcx0UfWI6hUaxga5J45wORQ9NpdwospGd6ynIvEdMHw40n8
+         T2ktgB4HulPl4DgtBMhR4J68XO2wvNDPE6qt3+S18QGFMcMqSW5p4ycxeM3bbgiQzk+Q
+         c1g2MV6vD/yS6ltBp8y5V0V72ozJqCiyGkciv1/mLniW9EhaRumIX0YbT+bgrm/6JnQY
+         BEeg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798678468; x=1799283268;
+        d=1e100.net; s=20260707; t=1798678470; x=1799283270;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=h0KPpTrh9J9Q3sgCHG5MfZnjafWgOs6s9L63N3eiZVY=;
-        b=pHUWS/X4h6b0BifoVA7xTsyiSrdh+unL4vkl31O5vIp71RoN0WQU/1FtEP469F181b
-         ecB7lDqDA+AU1nYjlZY1rfZlnU4xb9UecHzYq86WhNQts7iRLBoL8CSK5aI3SUJ4Aycb
-         7bsJs//WZCrTGczfwxqHg7yN4BfzLo62GJFpTEbuRHPdgoisI3b4PpPcXFL6/3TLhKEZ
-         Pj3cbViEamrAVhFjUacIjWVhjJUn8Dte+TYjznY/TsjdLdnAiOgm66FjvhtoKhyh5sHf
-         7TXJpTDetfbACoFZN36qxjz0V0PlvDto/dKG4+4dDUKkwDO9w3exgjfGMsaD8YryD5v8
-         6vog==
-X-Forwarded-Encrypted: i=1; AL+hErHhL9+vRfYOGlS/651jKZFh5lLgP2xNKuacX3xShyZzO3j51Y1q4FWfcHdntBWmqkfP8sSAcxmI8Ivyuec=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHdLVRy8xLkRSNtLYv+ymHJ4pHlNv+NZPHX+/moBBcq3mMpQike
-	xMRPnlJ3+ec4JoyGSHqCLpBT2QzYWcrzfuRBsOn1dlFxV/Fja7WYXJUA
-X-Gm-Gg: AZFdTZc4QDuF9j0Owe0vAMPYzw+ih41YTJyu0lxm+pXi/jaC4eZAoEorT+wZvpyUJLP
-	8CEQ0TUgn6fEjMl4rUIpwGEts2yhktPol/hZoHH1BLtWOTcPZZP6kgFhJwKDugDoia4kjm+W5MS
-	ZXctbD+lFvhOkt3Don8ZnLsqnFgEKW2tkxKm9/sw80258cbDz9MpeDAG862+cx/myAgPVLQ5i6Y
-	Znt3x7HyygM175CJ19OUakhAz6CbdLhTHd0dOLqm2d0BktfWsDuhEjrXL2mLD7fG7/Rd1iBGoi2
-	qhFI2/qErS3AwJNi5UNQ/80mvD54WR3+QEI2neGVrdEH9EVkH6PFpdzeMvhLUoAmWgtEpXaP5Af
-	ct0MdpXOwvdwvB7I5iz9i/RQgbKIn6tAs01SZZpvdkCplmJFmLuvZQhkQGeX3Ss8S3iLBTkkL5D
-	sQkG77iVA9sIg+stB0YTgvnRCCMqpu+YeQ3IQT9Ak66M3CEl0pQwortuTfXTpeuIRDGL8MmZGIj
-	IVDQh0goWxbuDPf86zMHec3Nx0+6FflSbgNJF1fiWWuvn4+MTdRdCNh93x2evjMCRU2DfP8cCQM
-	MAFVjLHV5pxsY+R3tAHxOsy+ljGhsjrlUdilLiIWI3GGdxqp8FHFmO8iDaOEChpROluPTnJulAq
-	8yq4yYcmwvqPmf4bctRODwFjDijeaG6ZD/HWemjnLI04U0mmyj6XFPPK5MBA/VdfzIPmuh+LlgA
-	QMww1DUfUJXoULt5YEw86IdveskneNxYFU/0fJJ5fOxyF689N/kXFZHJa5hcbLxzPfscLKAzDS4
-	i4=
-X-Received: by 2002:a05:6808:124e:b0:599:7b9b:644b with SMTP id 5614622812f47-5997b9b662dmr112430b6e.62.1798678468082;
-        Wed, 30 Dec 2026 16:54:28 -0800 (PST)
+        bh=Qst+HFKIunmvtTqDnXTrne0UjYK+pdQ7E13UFQUZFLw=;
+        b=H+vLXps8k+0fotNmmVvKmh4pJaP3ul1qcSPBbw3re/qYSBZUpJ3Dk9ZtQl/4a/QMW0
+         r7BFD/5tYQCCxswLIT37FuR2JzRIA9dur72ew5tCY7oeCs6dj65vnLndrVflwqTJLlM3
+         EzhX+3uQoCp9a/GYRRVWC72JOwr0XxRBCjLWm9YrLXeJ2KFYhhNfe1tJ9ubMnnsW1kfL
+         x+73tri7MKetVhiMgrJMOVLADNPnhXmcwo7vLoXmHYyeePGvmWMhGNlfXmnkqhXOQaYv
+         CyTgBa1tGReDHz9F3DX2Avb3eaxRaH6NQQAzaerAWHtCXYrqyiodKxo+nTIimk+f8h6b
+         bSNw==
+X-Forwarded-Encrypted: i=1; AL+hErEfZqSUaoEzTtzX6u87qSuQfKAaFw+hE0xL17++1mc0d5mvhOmSUl9Mqvha05gne5CKGRt25TZGG5xTk0M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGFuZ+dE6CxEicTSpuKXj9FWNFZIfW0+G4wNFq87+74LygyepV0
+	pOLmOOG+tYLFJMkti7oyylvmKIJLgYBU2/c4CusdljLuVlgHize+b6tu
+X-Gm-Gg: AZFdTZd2ReZeS0y022rjkHI7L2cldBaNNS4JalpcY1nN/3GzrPAQjfOc50WdW77euWT
+	ulFiZj5mv+GsAAg6X7IS1j22/hvtW/ze5m3sWjnwhyEGRmbK07disiW/epr/FKpYWWuYpMVs7r6
+	ARHAUyuTIzN5ErPB6UZdTW3ZOHSkJeKm1HFeefTu4lg/bcI0jzAA6EHitQ+FJ0Ih1fgOdKltFMB
+	hzfdBywpofi0U6tzaoPnqtvUFD4zIZpx23uzS4H0QQWkDl71tnyBjY4OzBeZKH+Mm9WWixM+h2i
+	QC0/C8Bv4VesjIZYPRHNu6rxlwP2UP4DFvHTENSxBTJaZt61oBX5A24R50MpZcTL4LTeh0sM/HM
+	dznyN10pqrVJPhE0k3PgDETdMYM0HHtdu2pxDFOAEuDknhuMjyesR6JFdqQ9+tjyRgeMKlqVIcv
+	5lFpCMuhqT9Z+ot5gzY6hCmp8pVsVLVcoxpyl+0z2BjT2pSROtyMHRz4LD/eCvED2FgwFK6tfo9
+	ALE2CNtRPl9uBEKBINNMib+GxN+EU04z47ejISAxOPljzPHxEIWfi9kJaYhGMl7JkwOUdOcO/Zz
+	6phXqRh7Vm/ZJXUbgyiSHyPxEhFP/X0RcjvyZeSRdorAGnb/GisZuC5dTKBYVig9uf1+v3Zdy6M
+	mYgSu1FyeJrL+xxhu8f7hKkNaA3ue74k7cU5lZGX89p+nSTMoJ5M5jSDwqgKGE7SgV7RK7hraYh
+	zzQCyF5k/c+S37n2vivRxhdt1UlfeD+D7euBr0AFoAOvvGiMHulbs7GS39r+KBeqOdGNXRU+XMQ
+	fs=
+X-Received: by 2002:a05:6808:3c4d:b0:586:e203:66b8 with SMTP id 5614622812f47-5899d9d1d90mr23120507b6e.37.1798678469912;
+        Wed, 30 Dec 2026 16:54:29 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-587d1da5a05sm22769339b6e.1.2026.12.30.16.54.26
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-587d1da5a05sm22769339b6e.1.2026.12.30.16.54.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 16:54:27 -0800 (PST)
+        Wed, 30 Dec 2026 16:54:29 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Wed, 30 Dec 2026 17:53:49 -0700
-Subject: [PATCH v7 22/25] i2c: cadence: Keep master transfers out of
- pending clock changes
+Date: Wed, 30 Dec 2026 17:53:51 -0700
+Subject: [PATCH v7 24/25] clk: tests: Check notifier rollback on parent
+ changes
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,833 +97,662 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-submit-clk-parent-abort-v1-v7-22-6d602ab83f8d@gmail.com>
+Message-Id: <20261230-submit-clk-parent-abort-v1-v7-24-6d602ab83f8d@gmail.com>
 References: <20261230-submit-clk-parent-abort-v1-v7-0-6d602ab83f8d@gmail.com>
 In-Reply-To: <20261230-submit-clk-parent-abort-v1-v7-0-6d602ab83f8d@gmail.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
  Jerome Brunet <jbrunet+clk@baylibre.com>
 Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
  James Hilliard <james.hilliard1@gmail.com>, 
- Michal Simek <michal.simek@amd.com>, Andi Shyti <andi.shyti@kernel.org>, 
- Wolfram Sang <wsa@kernel.org>, 
- Shubhrajyoti Datta <shubhrajyoti.datta@xilinx.com>, 
- linux-arm-kernel@lists.infradead.org, linux-i2c@vger.kernel.org
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 X-Mailer: b4 0.17-dev
 
-If a master transfer starts after PRE, it can resume with dividers
-selected for a proposed faster input while the input still has its old
-rate, or span the eventual input-clock switch. Deferring register writes
-until the transfer ends does not keep its input clock stable.
+Check that clk_set_parent() returns -EBUSY and leaves the mux on its
+old parent. A veto at the mux must leave an unvisited child alone; a
+veto at the child must restore its temporary divider with the rates
+proposed before PRE. Neither veto should deliver POST to the child.
 
-Validate the proposed input rate with cdns_i2c_calc_divs() before
-acquiring the controller lock or reserving a clock change, so an
-unrepresentable rate never drains transfers or asserts
-clk_change_pending. Then reserve clock changes under the controller
-lock, capture whether a sleepable message batch is already active, and
-establish a 10 ms high-resolution deadline inside that same critical
-section. This accommodates two SMBus blocks at 100 kHz plus interrupt
-latency rather than immediately rejecting a shared clock change,
-including a Zynq CPU frequency change. Share that transition deadline
-across all Cadence controllers notified under the same clock transition
-(and any nested transition it triggers) so multiple controllers sharing
-a parent clock do not compound drain delays. Accept an initially idle
-controller immediately without applying a drain deadline. Longer or
-stuck batches and active atomic transfers still veto the change. PRE
-holds the clock framework's prepare lock, so use a zero-slack absolute
-timer rather than inheriting the initiating task's timer slack or
-extending the deadline when arming is delayed. Rearm the same deadline
-after spurious wakeups and check elapsed monotonic time after waking.
-A completion observed at or beyond the deadline must veto even if it
-won the race against the timer. Scheduling can delay the notifier's
-return; the deadline is an acceptance threshold, not a hard bound on
-scheduler latency.
+Have the mux provider reject a change after both the mux and child
+notifiers have prepared. Check that ABORT reports their original PRE
+rates, the child divider and cached rate are restored, the provider's
+error reaches the caller, and a retry can switch parents.
 
-Draining inside PRE_RATE_CHANGE holds the clock framework's global
-prepare lock across the wait, stalling unrelated clock operations for
-up to the shared 10 ms transition deadline plus scheduler latency,
-including when a longer transfer (such as 256 bytes at 100 kHz) still
-vetoes at the deadline. Accept this bounded global prepare-lock
-contention so short concurrent I2C batches do not immediately reject
-shared Zynq CPU frequency transitions.
+Request a child rate above a temporary maximum. Drop the limit after
+a notifier veto, a provider error and a successful parent switch.
+Both failures must preserve the original request. A successful
+switch must make the child's actual rate its new requested rate.
 
-Keep controller ownership separate from the message phase. PRE must
-not wait for runtime resume or bus recovery, which can themselves need
-that prepare lock. Serialize the pending clock-change check with
-switching an idle registered slave into master mode under the controller
-lock (keeping the master settling delay outside the lock), and restore
-slave mode before sleeping if a clock change intervenes during settling
-or bus polling. After polling the bus, recheck for a pending change
-before the first message touches the live control register, waiting for
-clock completion and re-polling when a clock change intervenes.
+Exercise nested proposals with different and identical rates. Make
+clk_hw_reparent() available to KUnit to check that a provider-only
+POST cannot complete an outer preparation. An inner veto must leave
+the outer rollback intact. If allocation fails before the inner PRE,
+only the outer ABORT is expected.
 
-Give each sleepable transfer attempt its own monotonic clock-admission
-deadline, initialized on its first clock wait from
-READ_ONCE(adap->timeout) (paired with WRITE_ONCE in I2C_TIMEOUT) and
-falling back to CDNS_I2C_TIMEOUT when the configured timeout is zero or
-negative. Wait with an absolute zero-slack timer so scheduling delays
-before arming or spurious wakeups cannot rebase a relative timeout past
-the deadline. Once an attempt has waited for a clock change, poll bus
-availability against that same absolute deadline, stepping each sleep to
-at most a quarter of the remaining time (floored at 1 ms and capped at
-CDNS_I2C_POLL_US) so an early bus release is observed before expiry
-without oversleeping the deadline, skip bus recovery if a capped or
-expired poll fails, and recheck the deadline after waking, before and
-after bus polling and recovery, on slave-busy exits, and under the lock
-at both admission points, returning -ETIMEDOUT rather than -EAGAIN once
-expired. Leave transfers that never waited for a clock change outside
-this admission deadline.
+Use separate consumer handles to switch parents and receive
+notifications. Check that a completion error on one handle does not
+prevent delivery to another.
 
-Keep the admission deadline per transfer attempt rather than sharing an
-exhaustible budget across adap->bus_lock. A parent-locked mux such as
-i2c-mux-pca954x holds the physical bus lock across channel selection,
-payload, and idle-disconnect deselection, clearing its cached channel
-before issuing the disconnect write whose error the mux core discards.
-Sharing a bus-lock budget (or treating I2C_TIMEOUT == 0 as a zero wait)
-would let an exhausted payload reject the subsequent disconnect write
-and leave the hardware channel connected. Accept the bounded trade-off
-that a retryable -EAGAIN failure started before __i2c_transfer()'s retry
-cutoff (or a parent-locked mux retry loop) starts a fresh per-attempt
-admission deadline if another clock change intervenes, extending
-bus-lock occupancy by up to one additional admission timeout past a
-direct retry cutoff and separately across each select, payload, and
-deselect sub-transfer of a parent-locked mux; expired clock waits return
--ETIMEDOUT and stop retries immediately.
-
-Release the clock reservation and wake waiters after a failed PRE or
-after its matching POST or ABORT updates the dividers. This relies on
-the clock core completing every preparation even when a parent change
-is vetoed or the resulting rate stays unchanged. Atomic transfers still
-return -EAGAIN on pending changes without touching the controller.
-
-Sleepable attempts add a controller-lock section before the message
-phase, including short transfers with a stable input clock and every
-arbitration retry. Accept this per-attempt synchronization cost to make
-the transition into active messages atomic with PRE's reservation.
-Moving it before runtime resume or recovery would make PRE wait for
-operations that may need the prepare lock. Neither the lock nor the
-deadline handling runs in the FIFO interrupt path.
-
-Fixes: df8eb5691c48 ("i2c: Add driver for Cadence I2C controller")
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
-Cc: Michal Simek <michal.simek@amd.com>
-Cc: Andi Shyti <andi.shyti@kernel.org>
-Cc: Wolfram Sang <wsa@kernel.org>
-Cc: Shubhrajyoti Datta <shubhrajyoti.datta@xilinx.com>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-i2c@vger.kernel.org
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
- drivers/i2c/busses/i2c-cadence.c | 512 ++++++++++++++++++++++++++++++---------
- drivers/i2c/i2c-dev.c            |   2 +-
- 2 files changed, 403 insertions(+), 111 deletions(-)
+ drivers/clk/clk.c      |   1 +
+ drivers/clk/clk_test.c | 497 +++++++++++++++++++++++++++++++++++++++++++------
+ 2 files changed, 436 insertions(+), 62 deletions(-)
 
-diff --git a/drivers/i2c/busses/i2c-cadence.c b/drivers/i2c/busses/i2c-cadence.c
-index 6b5f809b2f40..b25a19ad3408 100644
---- a/drivers/i2c/busses/i2c-cadence.c
-+++ b/drivers/i2c/busses/i2c-cadence.c
-@@ -7,10 +7,12 @@
+diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+index 37b53250537b..112680cacc9b 100644
+--- a/drivers/clk/clk.c
++++ b/drivers/clk/clk.c
+@@ -3595,6 +3595,7 @@ void clk_hw_reparent(struct clk_hw *hw, struct clk_hw *new_parent)
  
- #include <linux/clk.h>
- #include <linux/delay.h>
-+#include <linux/hrtimer.h>
- #include <linux/i2c.h>
- #include <linux/interrupt.h>
- #include <linux/io.h>
- #include <linux/iopoll.h>
-+#include <linux/jiffies.h>
- #include <linux/module.h>
- #include <linux/platform_device.h>
- #include <linux/of.h>
-@@ -18,6 +20,7 @@
- #include <linux/pinctrl/consumer.h>
- #include <linux/reset.h>
- #include <linux/spinlock.h>
-+#include <linux/wait.h>
- 
- /* Register offsets for the I2C device. */
- #define CDNS_I2C_CR_OFFSET		0x00 /* Control Register, RW */
-@@ -113,6 +116,8 @@
- 					 CDNS_I2C_IXR_COMP)
- 
- #define CDNS_I2C_TIMEOUT		msecs_to_jiffies(1000)
-+/* Allow two SMBus blocks at 100 kHz plus interrupt and scheduling latency. */
-+#define CDNS_I2C_CLK_DRAIN_TIMEOUT	ms_to_ktime(10)
- /* timeout for pm runtime autosuspend */
- #define CNDS_I2C_PM_TIMEOUT		1000	/* ms */
- 
-@@ -185,7 +190,10 @@ enum cdns_i2c_slave_state {
-  * @clk_lock:		Serializes divider updates with clock gating and restore
-  * @clk_users:		Clock enables held by runtime PM and atomic transfers
-  * @clk_update_pending:	Cached dividers to install after the master transfer
-- * @xfer_active:		Master transfer in progress
-+ * @clk_change_pending:	Clock change waiting for POST or ABORT
-+ * @clk_wait:		Wait for clock completion or a running master to drain
-+ * @xfer_reserved:	Master owns the controller, including PM and recovery
-+ * @xfer_active:		Master needs stable input clock and exclusive CR access
-  * @reset:		Reset control for the device
-  * @quirks:		flag for broken hold bit usage in r1p10
-  * @ctrl_reg:		Cached value of the control register.
-@@ -220,6 +228,9 @@ struct cdns_i2c {
- 	raw_spinlock_t clk_lock;
- 	unsigned int clk_users;
- 	bool clk_update_pending;
-+	bool clk_change_pending;
-+	wait_queue_head_t clk_wait;
-+	bool xfer_reserved;
- 	bool xfer_active;
- 	struct reset_control *reset;
- 	u32 quirks;
-@@ -318,21 +329,100 @@ static int cdns_i2c_runtime_resume(struct device *dev)
- 	return 0;
+ 	clk_core_reparent(hw->core, !new_parent ? NULL : new_parent->core);
  }
- 
--static int cdns_i2c_begin_xfer(struct cdns_i2c *id, bool atomic)
-+struct cdns_i2c_wait_state {
-+	ktime_t deadline;
-+	bool waited;
-+};
-+
-+/* Serialized by the clock framework prepare lock across controllers. */
-+static struct clk_notifier_guard cdns_i2c_drain_guard;
-+static ktime_t cdns_i2c_drain_deadline;
-+
-+static bool cdns_i2c_wait_expired(const struct cdns_i2c_wait_state *ws)
- {
--	guard(raw_spinlock_irqsave)(&id->clk_lock);
-+	return ws && ws->waited && !ktime_before(ktime_get(), ws->deadline);
-+}
- 
-+static int cdns_i2c_wait_for_clk(struct cdns_i2c *id,
-+				 struct cdns_i2c_wait_state *ws)
-+{
-+	DEFINE_WAIT(wait);
-+
-+	if (!ws->waited) {
-+		int timeout = READ_ONCE(id->adap.timeout);
-+		struct timespec64 ts;
-+
-+		jiffies_to_timespec64(timeout > 0 ? timeout : CDNS_I2C_TIMEOUT,
-+				      &ts);
-+		ws->deadline = ktime_add_safe(ktime_get(),
-+					      timespec64_to_ktime(ts));
-+		ws->waited = true;
-+	}
-+
-+	for (;;) {
-+		prepare_to_wait(&id->clk_wait, &wait, TASK_UNINTERRUPTIBLE);
-+		if (!READ_ONCE(id->clk_change_pending) ||
-+		    !ktime_before(ktime_get(), ws->deadline))
-+			break;
-+		/* Keep one absolute deadline across preemption and wakeups. */
-+		schedule_hrtimeout(&ws->deadline, HRTIMER_MODE_ABS);
-+	}
-+	finish_wait(&id->clk_wait, &wait);
-+
-+	return ktime_before(ktime_get(), ws->deadline) ? 0 : -ETIMEDOUT;
-+}
-+
-+static int cdns_i2c_begin_xfer(struct cdns_i2c *id,
-+			       struct cdns_i2c_wait_state *ws, bool atomic)
-+{
-+	for (;;) {
-+		scoped_guard(raw_spinlock_irqsave, &id->clk_lock) {
-+			if (cdns_i2c_wait_expired(ws))
-+				return -ETIMEDOUT;
-+			if (id->xfer_reserved)
-+				return -EAGAIN;
- #if IS_ENABLED(CONFIG_I2C_SLAVE)
--	/* Switching from slave to master requires a sleepable settling delay. */
--	if (atomic && id->dev_mode == CDNS_I2C_MODE_SLAVE)
--		return -EAGAIN;
-+			/* Switching to master needs a sleepable settling delay. */
-+			if (atomic && id->dev_mode == CDNS_I2C_MODE_SLAVE)
-+				return -EAGAIN;
- #endif
-+			if (!id->clk_change_pending) {
-+				id->xfer_reserved = true;
-+				id->atomic = atomic;
-+				/* The polled path cannot wait after admission. */
-+				WRITE_ONCE(id->xfer_active, atomic);
-+				return 0;
-+			}
-+		}
- 
--	if (id->xfer_active)
--		return -EAGAIN;
-+		if (atomic)
-+			return -EAGAIN;
-+		if (cdns_i2c_wait_for_clk(id, ws))
-+			return -ETIMEDOUT;
-+	}
-+}
- 
--	id->xfer_active = true;
--	return 0;
-+static void cdns_i2c_finish_clk_change(struct cdns_i2c *id)
-+{
-+	scoped_guard(raw_spinlock_irqsave, &id->clk_lock)
-+		WRITE_ONCE(id->clk_change_pending, false);
-+	wake_up_all(&id->clk_wait);
-+}
-+
-+static bool cdns_i2c_drain_xfer(struct cdns_i2c *id, ktime_t deadline)
-+{
-+	DEFINE_WAIT(wait);
-+
-+	for (;;) {
-+		prepare_to_wait(&id->clk_wait, &wait, TASK_UNINTERRUPTIBLE);
-+		if (!READ_ONCE(id->xfer_active) ||
-+		    !ktime_before(ktime_get(), deadline))
-+			break;
-+		/* An absolute, zero-slack timer also survives spurious wakeups. */
-+		schedule_hrtimeout(&deadline, HRTIMER_MODE_ABS);
-+	}
-+	finish_wait(&id->clk_wait, &wait);
-+	return !READ_ONCE(id->xfer_active) && ktime_before(ktime_get(), deadline);
- }
- 
- /* clk_lock protects cached dividers and every idle-time divider write. */
-@@ -354,17 +444,24 @@ static void cdns_i2c_update_dividers(struct cdns_i2c *id)
- 	id->clk_update_pending = false;
- }
- 
--static void cdns_i2c_end_xfer(struct cdns_i2c *id, bool atomic)
-+static void cdns_i2c_end_xfer(struct cdns_i2c *id, bool disable_clk)
- {
-+	bool wake;
-+
- 	scoped_guard(raw_spinlock_irqsave, &id->clk_lock) {
--		id->xfer_active = false;
-+		wake = id->xfer_active && id->clk_change_pending;
- 		if (id->clk_update_pending)
- 			cdns_i2c_update_dividers(id);
--		if (atomic)
-+		if (disable_clk)
- 			id->clk_users--;
-+		id->xfer_reserved = false;
-+		id->atomic = false;
-+		WRITE_ONCE(id->xfer_active, false);
- 	}
-+	if (wake)
-+		wake_up_all(&id->clk_wait);
- 	/* Clock enable_lock cannot nest under the raw controller lock on RT. */
--	if (atomic)
-+	if (disable_clk)
- 		clk_disable(id->clk);
- }
- 
-@@ -388,51 +485,100 @@ static inline bool cdns_is_holdquirk(struct cdns_i2c *id, bool hold_wrkaround)
- }
- 
- #if IS_ENABLED(CONFIG_I2C_SLAVE)
--static void cdns_i2c_set_mode(enum cdns_i2c_mode mode, struct cdns_i2c *id)
-+static void cdns_i2c_wait_master_mode(void)
- {
--	scoped_guard(raw_spinlock_irqsave, &id->clk_lock) {
--		/* Disable all interrupts */
--		cdns_i2c_writereg(CDNS_I2C_IXR_ALL_INTR_MASK,
--				  CDNS_I2C_IDR_OFFSET);
-+	/*
-+	 * This delay is needed to give the IP some time to switch to
-+	 * the master mode. With lower values(like 110 us) i2cdetect
-+	 * will not detect any slave and without this delay, the IP will
-+	 * trigger a timeout interrupt.
-+	 */
-+	usleep_range(115, 125);
-+}
-+
-+static void cdns_i2c_set_mode_locked(enum cdns_i2c_mode mode,
-+				     struct cdns_i2c *id)
-+{
-+	lockdep_assert_held(&id->clk_lock);
-+
-+	/* Disable all interrupts */
-+	cdns_i2c_writereg(CDNS_I2C_IXR_ALL_INTR_MASK, CDNS_I2C_IDR_OFFSET);
- 
--		/* Clear FIFO and transfer size */
--		cdns_i2c_writereg(CDNS_I2C_CR_CLR_FIFO,
-+	/* Clear FIFO and transfer size */
-+	cdns_i2c_writereg(CDNS_I2C_CR_CLR_FIFO, CDNS_I2C_CR_OFFSET);
-+
-+	/* Update device mode and state */
-+	id->dev_mode = mode;
-+	id->slave_state = CDNS_I2C_SLAVE_STATE_IDLE;
-+
-+	if (mode == CDNS_I2C_MODE_MASTER) {
-+		/* Enable i2c master */
-+		cdns_i2c_writereg(id->ctrl_reg_diva_divb |
-+				  CDNS_I2C_CR_MASTER_EN_MASK,
-+				  CDNS_I2C_CR_OFFSET);
-+	} else {
-+		/* Enable i2c slave */
-+		cdns_i2c_writereg(id->ctrl_reg_diva_divb &
-+				  CDNS_I2C_CR_SLAVE_EN_MASK,
- 				  CDNS_I2C_CR_OFFSET);
- 
--		/* Update device mode and state */
--		id->dev_mode = mode;
--		id->slave_state = CDNS_I2C_SLAVE_STATE_IDLE;
-+		/* Setting slave address */
-+		cdns_i2c_writereg(id->slave->addr & CDNS_I2C_ADDR_MASK,
-+				  CDNS_I2C_ADDR_OFFSET);
- 
--		if (mode == CDNS_I2C_MODE_MASTER) {
--			/* Enable i2c master */
--			cdns_i2c_writereg(id->ctrl_reg_diva_divb |
--					  CDNS_I2C_CR_MASTER_EN_MASK,
--					  CDNS_I2C_CR_OFFSET);
--		} else {
--			/* Enable i2c slave */
--			cdns_i2c_writereg(id->ctrl_reg_diva_divb &
--					  CDNS_I2C_CR_SLAVE_EN_MASK,
--					  CDNS_I2C_CR_OFFSET);
-+		/* Enable slave send/receive interrupts */
-+		cdns_i2c_writereg(CDNS_I2C_IXR_SLAVE_INTR_MASK,
-+				  CDNS_I2C_IER_OFFSET);
-+	}
-+}
-+
-+static void cdns_i2c_set_mode(enum cdns_i2c_mode mode, struct cdns_i2c *id)
-+{
-+	scoped_guard(raw_spinlock_irqsave, &id->clk_lock)
-+		cdns_i2c_set_mode_locked(mode, id);
-+
-+	if (mode == CDNS_I2C_MODE_MASTER)
-+		cdns_i2c_wait_master_mode();
-+}
-+
-+static void cdns_i2c_restore_slave_role(struct cdns_i2c *id, bool *change_role)
-+{
-+	if (change_role && *change_role) {
-+		cdns_i2c_set_mode(CDNS_I2C_MODE_SLAVE, id);
-+		*change_role = false;
-+	}
-+}
-+
-+static int cdns_i2c_enter_master_role(struct cdns_i2c *id,
-+				      struct cdns_i2c_wait_state *ws,
-+				      bool *change_role)
-+{
-+	bool slave_busy = false;
-+	bool switched = false;
- 
--			/* Setting slave address */
--			cdns_i2c_writereg(id->slave->addr & CDNS_I2C_ADDR_MASK,
--					  CDNS_I2C_ADDR_OFFSET);
-+	if (id->dev_mode != CDNS_I2C_MODE_SLAVE)
-+		return 0;
-+
-+	scoped_guard(raw_spinlock_irqsave, &id->clk_lock) {
-+		if (id->clk_change_pending)
-+			return 1;
- 
--			/* Enable slave send/receive interrupts */
--			cdns_i2c_writereg(CDNS_I2C_IXR_SLAVE_INTR_MASK,
--					  CDNS_I2C_IER_OFFSET);
-+		if (id->slave_state != CDNS_I2C_SLAVE_STATE_IDLE) {
-+			slave_busy = true;
-+		} else {
-+			cdns_i2c_set_mode_locked(CDNS_I2C_MODE_MASTER, id);
-+			switched = true;
- 		}
- 	}
- 
--	if (mode == CDNS_I2C_MODE_MASTER) {
--		/*
--		 * This delay is needed to give the IP some time to switch to
--		 * the master mode. With lower values(like 110 us) i2cdetect
--		 * will not detect any slave and without this delay, the IP will
--		 * trigger a timeout interrupt.
--		 */
--		usleep_range(115, 125);
-+	if (slave_busy)
-+		return cdns_i2c_wait_expired(ws) ? -ETIMEDOUT : -EAGAIN;
-+
-+	if (switched) {
-+		*change_role = true;
-+		cdns_i2c_wait_master_mode();
- 	}
-+	return 0;
- }
- 
- static void cdns_i2c_slave_rcv_data(struct cdns_i2c *id)
-@@ -530,6 +676,17 @@ static irqreturn_t cdns_i2c_slave_isr(void *ptr)
- 
- 	return IRQ_HANDLED;
- }
-+#else
-+static void cdns_i2c_restore_slave_role(struct cdns_i2c *id, bool *change_role)
-+{
-+}
-+
-+static int cdns_i2c_enter_master_role(struct cdns_i2c *id,
-+				      struct cdns_i2c_wait_state *ws,
-+				      bool *change_role)
-+{
-+	return 0;
-+}
- #endif
++EXPORT_SYMBOL_IF_KUNIT(clk_hw_reparent);
  
  /**
-@@ -1085,33 +1242,152 @@ static int cdns_i2c_process_msg(struct cdns_i2c *id, struct i2c_msg *msg,
+  * clk_has_parent - check if a clock is a possible parent for another
+diff --git a/drivers/clk/clk_test.c b/drivers/clk/clk_test.c
+index 0505ed357b20..0e6fea042f15 100644
+--- a/drivers/clk/clk_test.c
++++ b/drivers/clk/clk_test.c
+@@ -156,6 +156,7 @@ struct clk_multiple_parent_ctx {
+ 	struct clk_dummy_context parents_ctx[2];
+ 	struct clk_hw hw;
+ 	u8 current_parent;
++	bool fail_set_parent;
+ };
+ 
+ static int clk_multiple_parents_mux_set_parent(struct clk_hw *hw, u8 index)
+@@ -166,6 +167,9 @@ static int clk_multiple_parents_mux_set_parent(struct clk_hw *hw, u8 index)
+ 	if (index >= clk_hw_get_num_parents(hw))
+ 		return -EINVAL;
+ 
++	if (ctx->fail_set_parent)
++		return -EIO;
++
+ 	ctx->current_parent = index;
+ 
  	return 0;
- }
+@@ -2352,45 +2356,72 @@ static struct kunit_suite clk_leaf_mux_set_rate_parent_test_suite = {
+ };
  
--static int cdns_i2c_master_common_xfer(struct i2c_adapter *adap,
--				       struct i2c_msg *msgs,
--				       int num)
-+static int cdns_i2c_poll_bus_until(struct cdns_i2c *id,
-+				   ktime_t admission_deadline,
-+				   bool *poll_capped)
- {
--	int ret, count;
-+	ktime_t now = ktime_get();
-+	ktime_t deadline;
+ struct clk_mux_notifier_rate_change {
+-	bool done;
++	unsigned int count;
+ 	unsigned long old_rate;
+ 	unsigned long new_rate;
+-	wait_queue_head_t wq;
++};
 +
-+	if (!ktime_before(now, admission_deadline))
-+		return -ETIMEDOUT;
-+
-+	deadline = ktime_add_us(now, CDNS_I2C_TIMEOUT_US);
-+	if (!ktime_after(admission_deadline, deadline)) {
-+		deadline = admission_deadline;
-+		*poll_capped = true;
-+	}
-+
-+	for (;;) {
-+		u64 rem_ns, step_ns;
-+		ktime_t next;
-+		bool expired;
-+		u32 reg;
-+
-+		now = ktime_get();
-+		expired = !ktime_before(now, deadline);
-+		/* Sample the status register once after expiration too. */
-+		barrier();
-+		reg = cdns_i2c_readreg(CDNS_I2C_SR_OFFSET);
-+		if (!(reg & CDNS_I2C_SR_BA))
-+			return 0;
-+		if (expired)
-+			return -ETIMEDOUT;
-+
-+		rem_ns = ktime_to_ns(ktime_sub(deadline, now));
-+		if (rem_ns > NSEC_PER_MSEC)
-+			step_ns = min_t(u64,
-+					(u64)CDNS_I2C_POLL_US * NSEC_PER_USEC,
-+					max_t(u64, rem_ns >> 2, NSEC_PER_MSEC));
-+		else
-+			step_ns = rem_ns;
-+		next = ktime_add_ns(now, step_ns);
-+		set_current_state(TASK_UNINTERRUPTIBLE);
-+		schedule_hrtimeout(&next, HRTIMER_MODE_ABS);
-+	}
-+}
-+
-+static int cdns_i2c_wait_for_bus(struct cdns_i2c *id,
-+				 struct cdns_i2c_wait_state *ws,
-+				 bool *change_role)
++struct clk_mux_notifier {
++	struct notifier_block nb;
++	struct kunit *test;
++	struct clk *clk;
++	struct clk_notifier_guard guard;
++	struct clk_mux_notifier_rate_change pre;
++	struct clk_mux_notifier_rate_change post;
++	struct clk_mux_notifier_rate_change abort;
++	unsigned int commits;
++	unsigned int rollbacks;
++	bool veto;
+ };
+ 
+ struct clk_mux_notifier_ctx {
+ 	struct clk_multiple_parent_ctx mux_ctx;
+ 	struct clk *clk;
+-	struct notifier_block clk_nb;
+-	struct clk_mux_notifier_rate_change pre_rate_change;
+-	struct clk_mux_notifier_rate_change post_rate_change;
++	struct clk *new_parent;
++	struct clk_mux_notifier notifier;
+ };
+ 
+-#define NOTIFIER_TIMEOUT_MS 100
++static void clk_mux_notifier_record(struct clk_mux_notifier_rate_change *change,
++				    const struct clk_notifier_data *data)
 +{
-+	bool poll_capped;
-+	int ret;
- 	u32 reg;
--	struct cdns_i2c *id = adap->algo_data;
--	bool hold_quirk;
++	change->count++;
++	change->old_rate = data->old_rate;
++	change->new_rate = data->new_rate;
++}
  
--	/* Check if the bus is free */
--	if (!id->atomic)
--		ret = readl_relaxed_poll_timeout(id->membase + CDNS_I2C_SR_OFFSET,
--						 reg,
--						 !(reg & CDNS_I2C_SR_BA),
--						 CDNS_I2C_POLL_US, CDNS_I2C_TIMEOUT_US);
--	else
-+retry:
-+	poll_capped = false;
-+	if (!id->atomic) {
-+		if (cdns_i2c_wait_expired(ws))
-+			return -ETIMEDOUT;
-+		if (READ_ONCE(id->clk_change_pending)) {
-+			cdns_i2c_restore_slave_role(id, change_role);
-+			ret = cdns_i2c_wait_for_clk(id, ws);
-+			if (ret)
-+				return ret;
-+			goto retry;
-+		}
-+		ret = cdns_i2c_enter_master_role(id, ws, change_role);
-+		if (ret > 0) {
-+			ret = cdns_i2c_wait_for_clk(id, ws);
-+			if (ret)
-+				return ret;
-+			goto retry;
-+		}
-+		if (ret)
-+			return ret;
-+		if (READ_ONCE(id->clk_change_pending)) {
-+			cdns_i2c_restore_slave_role(id, change_role);
-+			ret = cdns_i2c_wait_for_clk(id, ws);
-+			if (ret)
-+				return ret;
-+			goto retry;
-+		}
-+		if (ws && ws->waited) {
-+			ret = cdns_i2c_poll_bus_until(id, ws->deadline,
-+						      &poll_capped);
-+		} else {
-+			ret = readl_relaxed_poll_timeout(id->membase + CDNS_I2C_SR_OFFSET,
-+							 reg,
-+							 !(reg & CDNS_I2C_SR_BA),
-+							 CDNS_I2C_POLL_US,
-+							 CDNS_I2C_TIMEOUT_US);
-+		}
-+	} else {
- 		ret = readl_poll_timeout_atomic(id->membase + CDNS_I2C_SR_OFFSET,
- 						reg,
- 						!(reg & CDNS_I2C_SR_BA),
- 						CDNS_I2C_POLL_US_ATOMIC, CDNS_I2C_TIMEOUT_US);
-+	}
- 	if (ret) {
--		ret = -EAGAIN;
--		if (id->adap.bus_recovery_info)
--			i2c_recover_bus(adap);
--		return ret;
-+		if (poll_capped || cdns_i2c_wait_expired(ws))
-+			return -ETIMEDOUT;
-+		if (id->adap.bus_recovery_info) {
-+			i2c_recover_bus(&id->adap);
-+			if (cdns_i2c_wait_expired(ws))
-+				return -ETIMEDOUT;
-+		}
-+		return -EAGAIN;
+ static int clk_mux_notifier_callback(struct notifier_block *nb,
+ 				     unsigned long action, void *data)
+ {
+-	struct clk_notifier_data *clk_data = data;
+-	struct clk_mux_notifier_ctx *ctx = container_of(nb,
+-							struct clk_mux_notifier_ctx,
+-							clk_nb);
+-
+-	if (action & PRE_RATE_CHANGE) {
+-		ctx->pre_rate_change.old_rate = clk_data->old_rate;
+-		ctx->pre_rate_change.new_rate = clk_data->new_rate;
+-		ctx->pre_rate_change.done = true;
+-		wake_up_interruptible(&ctx->pre_rate_change.wq);
++	struct clk_mux_notifier *n = container_of(nb, struct clk_mux_notifier, nb);
++	struct clk_notifier_data *cnd = data;
++
++	KUNIT_EXPECT_PTR_EQ(n->test, cnd->clk, n->clk);
++	switch (action) {
++	case PRE_RATE_CHANGE:
++		clk_mux_notifier_record(&n->pre, data);
++		if (n->veto || !clk_notifier_prepare(&n->guard, data))
++			return NOTIFY_BAD;
++		break;
++	case POST_RATE_CHANGE:
++		clk_mux_notifier_record(&n->post, data);
++		if (clk_notifier_complete(&n->guard, data))
++			n->commits++;
++		break;
++	case ABORT_RATE_CHANGE:
++		clk_mux_notifier_record(&n->abort, data);
++		if (clk_notifier_complete(&n->guard, data))
++			n->rollbacks++;
++		break;
  	}
  
-+	if (id->atomic)
-+		return 0;
-+
-+	/*
-+	 * Only the message phase can drain independently of the clock
-+	 * prepare lock. In particular, never make PRE wait for runtime PM
-+	 * or bus recovery. Recheck bus ownership after a clock wait and keep
-+	 * any registered slave enabled while sleeping for clock admission.
-+	 */
-+	scoped_guard(raw_spinlock_irqsave, &id->clk_lock) {
-+		if (cdns_i2c_wait_expired(ws))
-+			return -ETIMEDOUT;
-+		if (!id->clk_change_pending) {
-+			WRITE_ONCE(id->xfer_active, true);
-+			return 0;
-+		}
-+	}
-+	cdns_i2c_restore_slave_role(id, change_role);
-+	ret = cdns_i2c_wait_for_clk(id, ws);
-+	if (ret)
-+		return ret;
-+	goto retry;
-+}
-+
-+static int cdns_i2c_master_common_xfer(struct i2c_adapter *adap,
-+				       struct i2c_msg *msgs, int num,
-+				       struct cdns_i2c_wait_state *ws,
-+				       bool *change_role)
-+{
-+	int ret, count;
-+	u32 reg;
-+	struct cdns_i2c *id = adap->algo_data;
-+	bool hold_quirk;
-+
-+	ret = cdns_i2c_wait_for_bus(id, ws, change_role);
-+	if (ret)
-+		return ret;
-+
- 	hold_quirk = !!(id->quirks & CDNS_I2C_BROKEN_HOLD_BIT);
- 	/*
- 	 * Set the flag to one when multiple messages are to be
-@@ -1175,13 +1451,12 @@ static int cdns_i2c_master_common_xfer(struct i2c_adapter *adap,
- static int cdns_i2c_master_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs,
- 				int num)
- {
--	int ret;
-+	struct cdns_i2c_wait_state ws = {};
- 	struct cdns_i2c *id = adap->algo_data;
--#if IS_ENABLED(CONFIG_I2C_SLAVE)
- 	bool change_role = false;
--#endif
-+	int ret;
- 
--	ret = cdns_i2c_begin_xfer(id, false);
-+	ret = cdns_i2c_begin_xfer(id, &ws, false);
- 	if (ret)
- 		return ret;
- 
-@@ -1191,32 +1466,11 @@ static int cdns_i2c_master_xfer(struct i2c_adapter *adap, struct i2c_msg *msgs,
- 		return ret;
- 	}
- 
--#if IS_ENABLED(CONFIG_I2C_SLAVE)
--	/* Check i2c operating mode and switch if possible */
--	if (id->dev_mode == CDNS_I2C_MODE_SLAVE) {
--		if (id->slave_state != CDNS_I2C_SLAVE_STATE_IDLE) {
--			ret = -EAGAIN;
--			goto out;
--		}
--
--		/* Set mode to master */
--		cdns_i2c_set_mode(CDNS_I2C_MODE_MASTER, id);
--
--		/* Mark flag to change role once xfer is completed */
--		change_role = true;
+-	if (action & POST_RATE_CHANGE) {
+-		ctx->post_rate_change.old_rate = clk_data->old_rate;
+-		ctx->post_rate_change.new_rate = clk_data->new_rate;
+-		ctx->post_rate_change.done = true;
+-		wake_up_interruptible(&ctx->post_rate_change.wq);
 -	}
--#endif
--
--	ret = cdns_i2c_master_common_xfer(adap, msgs, num);
-+	ret = cdns_i2c_master_common_xfer(adap, msgs, num, &ws, &change_role);
- 	if (!ret)
- 		ret = num;
--#if IS_ENABLED(CONFIG_I2C_SLAVE)
--out:
--	/* Switch i2c mode to slave */
--	if (change_role)
--		cdns_i2c_set_mode(CDNS_I2C_MODE_SLAVE, id);
--#endif
++	return NOTIFY_OK;
++}
  
-+	cdns_i2c_restore_slave_role(id, &change_role);
- 	cdns_i2c_end_xfer(id, false);
- 	pm_runtime_put_autosuspend(id->dev);
- 	return ret;
-@@ -1242,7 +1496,7 @@ static int cdns_i2c_master_xfer_atomic(struct i2c_adapter *adap, struct i2c_msg
- 		return 0;
- 	}
+-	return 0;
++static void clk_mux_notifier_unregister(void *data)
++{
++	struct clk_mux_notifier_ctx *ctx = data;
++
++	clk_notifier_unregister(ctx->clk, &ctx->notifier.nb);
+ }
  
--	ret = cdns_i2c_begin_xfer(id, true);
-+	ret = cdns_i2c_begin_xfer(id, NULL, true);
+ static int clk_mux_notifier_test_init(struct kunit *test)
+@@ -2403,15 +2434,14 @@ static int clk_mux_notifier_test_init(struct kunit *test)
+ 	if (!ctx)
+ 		return -ENOMEM;
+ 	test->priv = ctx;
+-	ctx->clk_nb.notifier_call = clk_mux_notifier_callback;
+-	init_waitqueue_head(&ctx->pre_rate_change.wq);
+-	init_waitqueue_head(&ctx->post_rate_change.wq);
++	ctx->notifier.nb.notifier_call = clk_mux_notifier_callback;
++	ctx->notifier.test = test;
+ 
+ 	ctx->mux_ctx.parents_ctx[0].hw.init = CLK_HW_INIT_NO_PARENT("parent-0",
+ 								    &clk_dummy_rate_ops,
+ 								    0);
+ 	ctx->mux_ctx.parents_ctx[0].rate = DUMMY_CLOCK_RATE_1;
+-	ret = clk_hw_register(NULL, &ctx->mux_ctx.parents_ctx[0].hw);
++	ret = clk_hw_register_kunit(test, NULL, &ctx->mux_ctx.parents_ctx[0].hw);
  	if (ret)
  		return ret;
  
-@@ -1252,12 +1506,10 @@ static int cdns_i2c_master_xfer_atomic(struct i2c_adapter *adap, struct i2c_msg
+@@ -2419,7 +2449,7 @@ static int clk_mux_notifier_test_init(struct kunit *test)
+ 								    &clk_dummy_rate_ops,
+ 								    0);
+ 	ctx->mux_ctx.parents_ctx[1].rate = DUMMY_CLOCK_RATE_2;
+-	ret = clk_hw_register(NULL, &ctx->mux_ctx.parents_ctx[1].hw);
++	ret = clk_hw_register_kunit(test, NULL, &ctx->mux_ctx.parents_ctx[1].hw);
+ 	if (ret)
  		return ret;
- 	}
  
--	id->atomic = true;
--	ret = cdns_i2c_master_common_xfer(adap, msgs, num);
-+	ret = cdns_i2c_master_common_xfer(adap, msgs, num, NULL, NULL);
- 	if (!ret)
- 		ret = num;
+@@ -2427,69 +2457,413 @@ static int clk_mux_notifier_test_init(struct kunit *test)
+ 	ctx->mux_ctx.hw.init = CLK_HW_INIT_PARENTS("test-mux", top_parents,
+ 						   &clk_multiple_parents_mux_ops,
+ 						   0);
+-	ret = clk_hw_register(NULL, &ctx->mux_ctx.hw);
++	ret = clk_hw_register_kunit(test, NULL, &ctx->mux_ctx.hw);
+ 	if (ret)
+ 		return ret;
  
--	id->atomic = false;
- 	cdns_i2c_end_xfer(id, true);
- 	return ret;
+-	ctx->clk = clk_hw_get_clk(&ctx->mux_ctx.hw, NULL);
+-	ret = clk_notifier_register(ctx->clk, &ctx->clk_nb);
++	ctx->clk = clk_hw_get_clk_kunit(test, &ctx->mux_ctx.hw, NULL);
++	if (IS_ERR(ctx->clk))
++		return PTR_ERR(ctx->clk);
++
++	ctx->new_parent = clk_hw_get_clk_kunit(test, &ctx->mux_ctx.parents_ctx[1].hw, NULL);
++	if (IS_ERR(ctx->new_parent))
++		return PTR_ERR(ctx->new_parent);
++
++	ctx->notifier.clk = ctx->clk;
++	ret = clk_notifier_register(ctx->clk, &ctx->notifier.nb);
+ 	if (ret)
+ 		return ret;
+ 
+-	return 0;
++	return kunit_add_action_or_reset(test, clk_mux_notifier_unregister, ctx);
  }
-@@ -1467,39 +1719,78 @@ static int cdns_i2c_clk_notifier_cb(struct notifier_block *nb, unsigned long
- 		unsigned long input_clk = ndata->new_rate;
- 		unsigned long fscl = id->i2c_clk;
- 		unsigned int div_a, div_b;
-+		ktime_t deadline = 0;
-+		bool active;
- 		int ret;
  
- 		if (clk_notifier_is_prepared(&id->clk_guard, ndata))
- 			return NOTIFY_STOP;
--		/* Do not change dividers while a transfer owns the controller. */
+-static void clk_mux_notifier_test_exit(struct kunit *test)
++static void clk_mux_notifier_expect_change(struct kunit *test,
++					   const struct clk_mux_notifier_rate_change *change,
++					   unsigned int count)
++{
++	KUNIT_EXPECT_EQ(test, change->count, count);
++	KUNIT_EXPECT_EQ(test, change->old_rate, DUMMY_CLOCK_RATE_1);
++	KUNIT_EXPECT_EQ(test, change->new_rate, DUMMY_CLOCK_RATE_2);
++}
 +
-+		if (cdns_i2c_calc_divs(&fscl, input_clk, &div_a, &div_b)) {
-+			dev_warn(id->adap.dev.parent,
-+				 "clock rate change rejected\n");
-+			return NOTIFY_STOP;
++/* A second consumer can switch the mux and notify the first one. */
++static void clk_mux_notifier_set_parent_test(struct kunit *test)
+ {
+ 	struct clk_mux_notifier_ctx *ctx = test->priv;
+-	struct clk *clk = ctx->clk;
++	struct clk *clk;
+ 
+-	clk_notifier_unregister(clk, &ctx->clk_nb);
+-	clk_put(clk);
++	clk = clk_hw_get_clk_kunit(test, &ctx->mux_ctx.hw, NULL);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, clk);
++	KUNIT_ASSERT_PTR_NE(test, clk, ctx->clk);
++	KUNIT_ASSERT_EQ(test, clk_set_parent(clk, ctx->new_parent), 0);
+ 
+-	clk_hw_unregister(&ctx->mux_ctx.hw);
+-	clk_hw_unregister(&ctx->mux_ctx.parents_ctx[0].hw);
+-	clk_hw_unregister(&ctx->mux_ctx.parents_ctx[1].hw);
++	clk_mux_notifier_expect_change(test, &ctx->notifier.pre, 1);
++	clk_mux_notifier_expect_change(test, &ctx->notifier.post, 1);
++	KUNIT_EXPECT_EQ(test, ctx->notifier.abort.count, 0);
++	KUNIT_EXPECT_EQ(test, ctx->notifier.commits, 1);
++}
++
++static void clk_mux_notifier_expect_vetoed(struct kunit *test, int ret, unsigned int count)
++{
++	struct clk_mux_notifier_ctx *ctx = test->priv;
++
++	KUNIT_EXPECT_EQ(test, ret, -EBUSY);
++	clk_mux_notifier_expect_change(test, &ctx->notifier.pre, count);
++	clk_mux_notifier_expect_change(test, &ctx->notifier.abort, count);
++	KUNIT_EXPECT_EQ(test, ctx->notifier.post.count, 0);
++	KUNIT_EXPECT_EQ(test, clk_get_rate(ctx->clk), DUMMY_CLOCK_RATE_1);
++	KUNIT_EXPECT_EQ(test, ctx->mux_ctx.current_parent, 0);
++}
++
++struct clk_mux_notifier_child_ctx {
++	struct clk_hw hw;
++	struct clk *clk;
++	struct notifier_block nb;
++	unsigned int div;
++	bool veto;
++	struct clk_mux_notifier_rate_change pre_rate_change;
++	struct clk_mux_notifier_rate_change post_rate_change;
++	struct clk_mux_notifier_rate_change abort_rate_change;
++};
++
++static unsigned long clk_mux_notifier_child_recalc_rate(struct clk_hw *hw,
++							unsigned long parent_rate)
++{
++	struct clk_mux_notifier_child_ctx *child =
++		container_of(hw, struct clk_mux_notifier_child_ctx, hw);
++
++	return parent_rate / child->div;
++}
++
++static const struct clk_ops clk_mux_notifier_child_ops = {
++	.recalc_rate = clk_mux_notifier_child_recalc_rate,
++};
++
++static int clk_mux_notifier_child_callback(struct notifier_block *nb,
++					   unsigned long action, void *data)
++{
++	struct clk_mux_notifier_child_ctx *child =
++		container_of(nb, struct clk_mux_notifier_child_ctx, nb);
++	struct clk_notifier_data *clk_data = data;
++	struct clk_mux_notifier_rate_change *change;
++
++	if (action == PRE_RATE_CHANGE) {
++		/* Use a safe divider while the input is changing. */
++		child->div = 4;
++		change = &child->pre_rate_change;
++	} else if (action == POST_RATE_CHANGE) {
++		change = &child->post_rate_change;
++	} else if (action == ABORT_RATE_CHANGE) {
++		child->div = 1;
++		change = &child->abort_rate_change;
++	} else {
++		return NOTIFY_DONE;
++	}
++
++	clk_mux_notifier_record(change, clk_data);
++
++	return action == PRE_RATE_CHANGE && child->veto ? NOTIFY_BAD : NOTIFY_OK;
++}
++
++static struct clk_mux_notifier_child_ctx *
++clk_mux_notifier_create_child(struct kunit *test, struct clk_hw *parent)
++{
++	struct clk_mux_notifier_child_ctx *child;
++
++	child = kunit_kzalloc(test, sizeof(*child), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, child);
++
++	child->div = 1;
++	child->hw.init = CLK_HW_INIT_HW("test-mux-child", parent,
++					&clk_mux_notifier_child_ops, 0);
++	KUNIT_ASSERT_EQ(test, clk_hw_register_kunit(test, NULL, &child->hw), 0);
++	child->clk = clk_hw_get_clk_kunit(test, &child->hw, NULL);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, child->clk);
++	child->nb.notifier_call = clk_mux_notifier_child_callback;
++
++	return child;
+ }
+ 
+ /*
+- * Test that if the we have a notifier registered on a mux, the core
+- * will notify us when we switch to another parent, and with the proper
+- * old and new rates.
++ * A veto at the mux leaves its child untouched. A veto at the child or
++ * a provider error must undo its temporary divider using the PRE rates.
+  */
+-static void clk_mux_notifier_set_parent_test(struct kunit *test)
++static void clk_mux_notifier_set_parent_abort_child_test(struct kunit *test)
+ {
+ 	struct clk_mux_notifier_ctx *ctx = test->priv;
+-	struct clk_hw *hw = &ctx->mux_ctx.hw;
+-	struct clk *clk = clk_hw_get_clk(hw, NULL);
+-	struct clk *new_parent = clk_hw_get_clk(&ctx->mux_ctx.parents_ctx[1].hw, NULL);
++	struct clk_mux_notifier_child_ctx *child;
+ 	int ret;
+ 
+-	ret = clk_set_parent(clk, new_parent);
++	child = clk_mux_notifier_create_child(test, &ctx->mux_ctx.hw);
++	KUNIT_ASSERT_EQ(test, clk_notifier_register(child->clk, &child->nb), 0);
++
++	ctx->notifier.veto = true;
++	ret = clk_set_parent(ctx->clk, ctx->new_parent);
++	clk_mux_notifier_expect_vetoed(test, ret, 1);
++	KUNIT_EXPECT_EQ(test, ctx->notifier.rollbacks, 0);
++	KUNIT_EXPECT_EQ(test, child->pre_rate_change.count, 0);
++	KUNIT_EXPECT_EQ(test, child->post_rate_change.count, 0);
++	KUNIT_EXPECT_EQ(test, child->abort_rate_change.count, 0);
++	KUNIT_EXPECT_EQ(test, child->div, 1);
++
++	ctx->notifier.veto = false;
++	child->veto = true;
++	ret = clk_set_parent(ctx->clk, ctx->new_parent);
++	clk_mux_notifier_expect_vetoed(test, ret, 2);
++	KUNIT_EXPECT_EQ(test, ctx->notifier.rollbacks, 1);
++
++	clk_mux_notifier_expect_change(test, &child->pre_rate_change, 1);
++	KUNIT_EXPECT_EQ(test, child->post_rate_change.count, 0);
++	clk_mux_notifier_expect_change(test, &child->abort_rate_change, 1);
++	KUNIT_EXPECT_EQ(test, child->div, 1);
++
++	/* Both notifiers accept the change, but the mux fails to switch. */
++	child->veto = false;
++	ctx->mux_ctx.fail_set_parent = true;
++	ret = clk_set_parent(ctx->clk, ctx->new_parent);
++	clk_notifier_unregister(child->clk, &child->nb);
++
++	KUNIT_EXPECT_EQ(test, ret, -EIO);
++	clk_mux_notifier_expect_change(test, &ctx->notifier.pre, 3);
++	clk_mux_notifier_expect_change(test, &ctx->notifier.abort, 3);
++	KUNIT_EXPECT_EQ(test, ctx->notifier.post.count, 0);
++	KUNIT_EXPECT_EQ(test, ctx->notifier.rollbacks, 2);
++	KUNIT_EXPECT_EQ(test, ctx->mux_ctx.current_parent, 0);
++	KUNIT_EXPECT_EQ(test, clk_get_rate(ctx->clk), DUMMY_CLOCK_RATE_1);
++	clk_mux_notifier_expect_change(test, &child->pre_rate_change, 2);
++	clk_mux_notifier_expect_change(test, &child->abort_rate_change, 2);
++	KUNIT_EXPECT_EQ(test, child->post_rate_change.count, 0);
++	KUNIT_EXPECT_EQ(test, child->div, 1);
++	KUNIT_EXPECT_EQ(test, clk_get_rate(child->clk), DUMMY_CLOCK_RATE_1);
++
++	ctx->mux_ctx.fail_set_parent = false;
++	KUNIT_ASSERT_EQ(test, clk_set_parent(ctx->clk, ctx->new_parent), 0);
++	clk_mux_notifier_expect_change(test, &ctx->notifier.post, 1);
++	KUNIT_EXPECT_EQ(test, ctx->notifier.commits, 1);
++	KUNIT_EXPECT_EQ(test, clk_get_rate(child->clk), DUMMY_CLOCK_RATE_2);
++}
++
++/*
++ * A child can run below its requested rate while a limit is in effect.
++ * Dropping the limit exposes which rate the core saved across reparenting.
++ */
++static void clk_mux_notifier_check_request(struct kunit *test, int expected_ret)
++{
++	struct clk_mux_notifier_ctx *ctx = test->priv;
++	const unsigned long request = 120 * HZ_PER_MHZ;
++	const unsigned long limit = 100 * HZ_PER_MHZ;
++	struct clk_dummy_context *child;
++	struct clk *clk;
++	int ret;
++
++	child = kunit_kzalloc(test, sizeof(*child), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, child);
++	child->rate = DUMMY_CLOCK_INIT_RATE;
++	child->hw.init = CLK_HW_INIT_HW("test-mux-child", &ctx->mux_ctx.hw,
++					&clk_dummy_rate_ops, 0);
++	ret = clk_hw_register_kunit(test, NULL, &child->hw);
+ 	KUNIT_ASSERT_EQ(test, ret, 0);
+ 
+-	ret = wait_event_interruptible_timeout(ctx->pre_rate_change.wq,
+-					       ctx->pre_rate_change.done,
+-					       msecs_to_jiffies(NOTIFIER_TIMEOUT_MS));
+-	KUNIT_ASSERT_GT(test, ret, 0);
++	clk = clk_hw_get_clk_kunit(test, &child->hw, NULL);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, clk);
++	KUNIT_ASSERT_EQ(test, clk_set_max_rate(clk, limit), 0);
++	KUNIT_ASSERT_EQ(test, clk_set_rate(clk, request), 0);
++	KUNIT_ASSERT_EQ(test, clk_get_rate(clk), limit);
++
++	ret = clk_set_parent(ctx->clk, ctx->new_parent);
++	KUNIT_ASSERT_EQ(test, ret, expected_ret);
++	KUNIT_EXPECT_EQ(test, ctx->mux_ctx.current_parent, expected_ret ? 0 : 1);
++	KUNIT_ASSERT_EQ(test, clk_get_rate(clk), limit);
+ 
+-	KUNIT_EXPECT_EQ(test, ctx->pre_rate_change.old_rate, DUMMY_CLOCK_RATE_1);
+-	KUNIT_EXPECT_EQ(test, ctx->pre_rate_change.new_rate, DUMMY_CLOCK_RATE_2);
++	KUNIT_ASSERT_EQ(test, clk_drop_range(clk), 0);
++	KUNIT_EXPECT_EQ(test, clk_get_rate(clk), expected_ret ? request : limit);
++}
+ 
+-	ret = wait_event_interruptible_timeout(ctx->post_rate_change.wq,
+-					       ctx->post_rate_change.done,
+-					       msecs_to_jiffies(NOTIFIER_TIMEOUT_MS));
+-	KUNIT_ASSERT_GT(test, ret, 0);
++static void clk_mux_notifier_veto_keeps_request_test(struct kunit *test)
++{
++	struct clk_mux_notifier_ctx *ctx = test->priv;
+ 
+-	KUNIT_EXPECT_EQ(test, ctx->post_rate_change.old_rate, DUMMY_CLOCK_RATE_1);
+-	KUNIT_EXPECT_EQ(test, ctx->post_rate_change.new_rate, DUMMY_CLOCK_RATE_2);
++	ctx->notifier.veto = true;
++	clk_mux_notifier_check_request(test, -EBUSY);
++}
+ 
+-	clk_put(new_parent);
+-	clk_put(clk);
++static void clk_mux_notifier_error_keeps_request_test(struct kunit *test)
++{
++	struct clk_mux_notifier_ctx *ctx = test->priv;
++
++	ctx->mux_ctx.fail_set_parent = true;
++	clk_mux_notifier_check_request(test, -EIO);
++}
++
++static void clk_mux_notifier_switch_updates_request_test(struct kunit *test)
++{
++	clk_mux_notifier_check_request(test, 0);
++}
++
++struct clk_nested_parent_ctx {
++	struct clk_multiple_parent_ctx mux;
++	struct clk_hw *parent;
++	struct notifier_block nb;
++	struct kunit *test;
++	bool nested;
++	int nested_ret;
++	unsigned int aborts;
++};
++
++static int clk_nested_parent_callback(struct notifier_block *nb,
++				      unsigned long action, void *data)
++{
++	struct clk_nested_parent_ctx *ctx = container_of(nb, struct clk_nested_parent_ctx, nb);
++	struct clk_notifier_data *cnd = data;
++	unsigned long new_rate = ctx->nested ? DUMMY_CLOCK_RATE_1 : DUMMY_CLOCK_RATE_2;
++
++	KUNIT_EXPECT_EQ(ctx->test, cnd->old_rate, DUMMY_CLOCK_RATE_1);
++	KUNIT_EXPECT_EQ(ctx->test, cnd->new_rate, new_rate);
++	if (action == ABORT_RATE_CHANGE) {
++		ctx->aborts++;
++		return NOTIFY_OK;
++	}
++
++	KUNIT_EXPECT_EQ(ctx->test, action, PRE_RATE_CHANGE);
++	if (!ctx->nested) {
++		ctx->nested = true;
++		ctx->nested_ret = clk_hw_set_parent(&ctx->mux.hw, ctx->parent);
++		ctx->nested = false;
++	}
++
++	return NOTIFY_BAD;
++}
++
++/* Veto two overlapping changes to the same clock with different proposals. */
++static void clk_mux_notifier_nested_parent_test(struct kunit *test)
++{
++	struct clk_mux_notifier_ctx *ctx = test->priv;
++	static const char * const parents[] = { "test-mux", "parent-0" };
++	struct clk_nested_parent_ctx *child;
++	struct clk *clk;
++	int ret;
++
++	child = kunit_kzalloc(test, sizeof(*child), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, child);
++	child->test = test;
++	child->parent = &ctx->mux_ctx.parents_ctx[0].hw;
++	child->nb.notifier_call = clk_nested_parent_callback;
++	child->mux.hw.init = CLK_HW_INIT_PARENTS("nested-mux", parents,
++						 &clk_multiple_parents_mux_ops, 0);
++	ret = clk_hw_register_kunit(test, NULL, &child->mux.hw);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	clk = clk_hw_get_clk_kunit(test, &child->mux.hw, NULL);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, clk);
++
++	ret = clk_notifier_register(clk, &child->nb);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	ret = clk_set_parent(ctx->clk, ctx->new_parent);
++	clk_notifier_unregister(clk, &child->nb);
++
++	clk_mux_notifier_expect_vetoed(test, ret, 1);
++	KUNIT_EXPECT_EQ(test, child->mux.current_parent, 0);
++	/* A failed nested allocation stops before the inner PRE. */
++	if (child->nested_ret == -ENOMEM) {
++		KUNIT_EXPECT_EQ(test, child->aborts, 1);
++		return;
++	}
++
++	KUNIT_EXPECT_EQ(test, child->nested_ret, -EBUSY);
++	KUNIT_EXPECT_EQ(test, child->aborts, 2);
++}
++
++struct clk_guard_test_ctx {
++	struct notifier_block nb;
++	struct clk_notifier_guard guard;
++	struct clk *clk;
++	struct kunit *test;
++	int nested_ret;
++	unsigned int vetoes;
++	unsigned int ignored_aborts;
++	unsigned int ignored_posts;
++	unsigned int rollbacks;
++};
++
++static int clk_guard_nested_callback(struct notifier_block *nb, unsigned long action, void *data)
++{
++	struct clk_guard_test_ctx *state = container_of(nb, struct clk_guard_test_ctx, nb);
++	struct clk_mux_notifier_ctx *ctx = state->test->priv;
++	struct clk_notifier_data *cnd = data;
++
++	KUNIT_EXPECT_PTR_EQ(state->test, cnd->clk, state->clk);
++	switch (action) {
++	case PRE_RATE_CHANGE:
++		if (!clk_notifier_prepare(&state->guard, data)) {
++			state->vetoes++;
++			return NOTIFY_BAD;
 +		}
 +
-+		/* Reserve the next idle interval before waiting for messages. */
- 		scoped_guard(raw_spinlock_irqsave, &id->clk_lock) {
--			if (id->xfer_active ||
-+			if (id->atomic ||
- 			    !clk_notifier_prepare(&id->clk_guard, ndata))
- 				return NOTIFY_STOP;
-+			WRITE_ONCE(id->clk_change_pending, true);
-+			active = READ_ONCE(id->xfer_active);
-+			if (active) {
-+				if (clk_notifier_is_prepared(&cdns_i2c_drain_guard,
-+							     ndata)) {
-+					deadline = cdns_i2c_drain_deadline;
-+				} else {
-+					deadline = ktime_add(ktime_get(),
-+							     CDNS_I2C_CLK_DRAIN_TIMEOUT);
-+					if (clk_notifier_prepare(&cdns_i2c_drain_guard,
-+								 ndata))
-+						cdns_i2c_drain_deadline = deadline;
-+				}
-+			}
- 		}
- 
--		if (input_clk > ndata->old_rate)
--			ret = cdns_i2c_setclk(input_clk, id);
--		else
--			ret = cdns_i2c_calc_divs(&fscl, input_clk, &div_a, &div_b);
--		if (ret) {
-+		if (active && !cdns_i2c_drain_xfer(id, deadline)) {
- 			clk_notifier_complete(&id->clk_guard, ndata);
--			dev_warn(id->adap.dev.parent,
--					"clock rate change rejected\n");
-+			clk_notifier_complete(&cdns_i2c_drain_guard, ndata);
-+			cdns_i2c_finish_clk_change(id);
- 			return NOTIFY_STOP;
- 		}
- 
-+		if (input_clk > ndata->old_rate) {
-+			ret = cdns_i2c_setclk(input_clk, id);
-+			if (ret) {
-+				clk_notifier_complete(&id->clk_guard, ndata);
-+				clk_notifier_complete(&cdns_i2c_drain_guard,
-+						      ndata);
-+				cdns_i2c_finish_clk_change(id);
-+				dev_warn(id->adap.dev.parent,
-+					 "clock rate change rejected\n");
-+				return NOTIFY_STOP;
-+			}
-+		}
++		/* A provider POST and an identical inner proposal are both independent. */
++		clk_hw_reparent(&ctx->mux_ctx.hw, &ctx->mux_ctx.parents_ctx[0].hw);
++		state->nested_ret = clk_hw_set_parent(&ctx->mux_ctx.hw,
++						      &ctx->mux_ctx.parents_ctx[1].hw);
++		KUNIT_EXPECT_TRUE(state->test, clk_notifier_is_prepared(&state->guard, data));
++		break;
++	case POST_RATE_CHANGE:
++		if (!clk_notifier_complete(&state->guard, data))
++			state->ignored_posts++;
++		break;
++	case ABORT_RATE_CHANGE:
++		if (clk_notifier_complete(&state->guard, data))
++			state->rollbacks++;
++		else
++			state->ignored_aborts++;
++		break;
++	}
 +
- 		return NOTIFY_OK;
- 	}
- 	case POST_RATE_CHANGE:
--		if (clk_notifier_complete(&id->clk_guard, ndata) ||
--		    !clk_notifier_is_prepared(&id->clk_guard, ndata))
-+		if (clk_notifier_complete(&id->clk_guard, ndata)) {
-+			clk_notifier_complete(&cdns_i2c_drain_guard, ndata);
-+			cdns_i2c_setclk(ndata->new_rate, id);
-+			cdns_i2c_finish_clk_change(id);
-+		} else if (!clk_notifier_is_prepared(&id->clk_guard, ndata)) {
- 			cdns_i2c_setclk(ndata->new_rate, id);
-+		}
- 		return NOTIFY_OK;
- 	case ABORT_RATE_CHANGE:
--		if (clk_notifier_complete(&id->clk_guard, ndata) &&
--		    ndata->new_rate > ndata->old_rate)
--			cdns_i2c_setclk(ndata->old_rate, id);
-+		if (clk_notifier_complete(&id->clk_guard, ndata)) {
-+			clk_notifier_complete(&cdns_i2c_drain_guard, ndata);
-+			if (ndata->new_rate > ndata->old_rate)
-+				cdns_i2c_setclk(ndata->old_rate, id);
-+			cdns_i2c_finish_clk_change(id);
-+		}
- 		return NOTIFY_OK;
- 	default:
- 		return NOTIFY_DONE;
-@@ -1679,6 +1970,7 @@ static int cdns_i2c_probe(struct platform_device *pdev)
- 	cdns_i2c_detect_transfer_size(id);
++	/* Completion must continue on the other handle despite this error. */
++	return action == PRE_RATE_CHANGE ? NOTIFY_OK : NOTIFY_BAD;
++}
++
++static void clk_mux_notifier_guard_nested_test(struct kunit *test)
++{
++	struct clk_mux_notifier_ctx *ctx = test->priv;
++	struct clk_guard_test_ctx state = {
++		.nb.notifier_call = clk_guard_nested_callback,
++		.test = test,
++	};
++	int ret;
++
++	ctx->notifier.veto = true;
++	/* The most recently registered handle sees PRE before the veto. */
++	state.clk = clk_hw_get_clk_kunit(test, &ctx->mux_ctx.hw, NULL);
++	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, state.clk);
++	KUNIT_ASSERT_PTR_NE(test, state.clk, ctx->clk);
++	ret = clk_notifier_register(state.clk, &state.nb);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	ret = clk_set_parent(ctx->clk, ctx->new_parent);
++	clk_notifier_unregister(state.clk, &state.nb);
++
++	KUNIT_EXPECT_EQ(test, ret, -EBUSY);
++	KUNIT_EXPECT_EQ(test, state.ignored_posts, 1);
++	KUNIT_EXPECT_EQ(test, state.rollbacks, 1);
++	KUNIT_EXPECT_EQ(test, ctx->notifier.post.count, 1);
++	if (state.nested_ret == -ENOMEM) {
++		KUNIT_EXPECT_EQ(test, state.vetoes, 0);
++		KUNIT_EXPECT_EQ(test, state.ignored_aborts, 0);
++		KUNIT_EXPECT_EQ(test, ctx->notifier.abort.count, 1);
++		return;
++	}
++
++	KUNIT_EXPECT_EQ(test, state.nested_ret, -EBUSY);
++	KUNIT_EXPECT_EQ(test, state.vetoes, 1);
++	KUNIT_EXPECT_EQ(test, state.ignored_aborts, 1);
++	KUNIT_EXPECT_EQ(test, ctx->notifier.abort.count, 2);
+ }
  
- 	raw_spin_lock_init(&id->clk_lock);
-+	init_waitqueue_head(&id->clk_wait);
- 	id->clk_rate_change_nb.notifier_call = cdns_i2c_clk_notifier_cb;
- 	ret = clk_notifier_register(id->clk, &id->clk_rate_change_nb);
- 	if (ret && IS_ENABLED(CONFIG_COMMON_CLK)) {
-diff --git a/drivers/i2c/i2c-dev.c b/drivers/i2c/i2c-dev.c
-index d219eb89f978..84ba6d978920 100644
---- a/drivers/i2c/i2c-dev.c
-+++ b/drivers/i2c/i2c-dev.c
-@@ -494,7 +494,7 @@ static long i2cdev_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
- 		if (arg > INT_MAX / 10)
- 			return -EINVAL;
+ static struct kunit_case clk_mux_notifier_test_cases[] = {
+ 	KUNIT_CASE(clk_mux_notifier_set_parent_test),
++	KUNIT_CASE(clk_mux_notifier_set_parent_abort_child_test),
++	KUNIT_CASE(clk_mux_notifier_veto_keeps_request_test),
++	KUNIT_CASE(clk_mux_notifier_error_keeps_request_test),
++	KUNIT_CASE(clk_mux_notifier_switch_updates_request_test),
++	KUNIT_CASE(clk_mux_notifier_nested_parent_test),
++	KUNIT_CASE(clk_mux_notifier_guard_nested_test),
+ 	{}
+ };
  
--		client->adapter->timeout = msecs_to_jiffies(arg * 10);
-+		WRITE_ONCE(client->adapter->timeout, msecs_to_jiffies(arg * 10));
- #ifdef CONFIG_I2C_DYNAMIC_TIMEOUT
- 		client->adapter->user_timeout = client->adapter->timeout;
- #endif
+@@ -2502,7 +2876,6 @@ static struct kunit_case clk_mux_notifier_test_cases[] = {
+ static struct kunit_suite clk_mux_notifier_test_suite = {
+ 	.name = "clk-mux-notifier",
+ 	.init = clk_mux_notifier_test_init,
+-	.exit = clk_mux_notifier_test_exit,
+ 	.test_cases = clk_mux_notifier_test_cases,
+ };
+ 
 
 -- 
 2.53.0
