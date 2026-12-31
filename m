@@ -1,110 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798743637;
-	b=dNkn4R92MkAm15tcMDU1HzkJdddV6PVlq5t4PktwP/gtQqu92PT+/CmQqdseWal4E1jJ
-	 asa35B923oM6Tpt7J2M1UZYz06VBI8Z3WGgC3Rs+pwY5LdOVYB3y5gK+VuDe3IuLonHmK
-	 v6rl6n2aAM0PxGy07nhqb8l4+oQLvyFYjGoFBm7b7j/eRKI3si5log5S8A4io2W+T537L
-	 qeQqL3Is49hB7X6QlJdiyEMkg5oxAkUT9M1lVkbO//5h5xtllYTS1u2q4HnrF+sVXpawq
-	 rQUhOjYBHr8XlggL2o0+8Nw6hqsyQOEwSZoVqDoq72YEe5/gKknpNfhwFIfeZou/YNw==
+	t=1798743791;
+	b=pvgSUkYHMz4VbDaOn+S5u3j5C1EkKwS8fL2/z2P8G3U0mRKCyrJkBV3JpzCtQf1c3GHw
+	 5thtqNJLVHRWIW4p0NzKs/kMi3JyzkFbFkKnp0C7Y3egvBvl4KY5QtZfCLuz97uZL4Lom
+	 /NkKCMEkfjc83RmjOdKIJRupAWF+jcNn4sFE2RrqTC755nKYeHd0X6JXl6CHRhz/KF1Dk
+	 BwPZ78AceVydxlGDCKQGCOGfeSeOWp/tmFTjo05OgY1KvuQxXDhD3JrLKQAKuYnoq+WS+
+	 fqWCTxAeHy+MnqN2O6HgYIBi5bJGyfuBjn8MXFe9VtJ0haGgJI1AaQlGtO9tuch3evA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798743637;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=rOBk/sI2QrzleHAnKTnKQfnX1BbUrj/JVQQBMe9q+Zg=;
-	b=mgKl2FuHd+2YYXp3kfA5e0TQmLQZwuOsCfwtKupMArxTaGItu836c3es5qlV0Er0aaa2
-	 sOBkZ6RoZUUj3NV0GtutVaN9tJ1sdQpWM1HlRxWtRVQ+Y/8ZD7dEcOSzg8NffUeGLBjyy
-	 Oeenqum0rAkt0rvdPBHu3CuV9i8pLrhq2bETdikvdWd6KDKQk74OZfGVBsYGn+MlGJsQQ
-	 r82v4v4tSV3C8p0vK5Nz1WvUiUNT+QtKR4Ju+Hl1ZwTVQr+NJsoDMHth6xQtyNVoLIq8Z
-	 3ckBEOGPU0cna2Ezit7tQVqV4pIpVHkyO6VetDNNF/UafY8Gz7Tb+jxxn4uk8I7ekjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798743791;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KjHdYL1JUMDmGbuZFzJkH9N8uIRp6nHSmnL+S81NTdU=;
+	b=2VwJ+Vy3XDEk1PhB/A8hEWZutonzgaOcT/irSWwtREcd3AGH1uu2B7H8GUp8frgEPBMm
+	 ZyPiAKKHRNwsSkVj5HDCIxuWup5bGwINCXBgok/DmAWgRdFvRInktVb35d0vZoHmQQd1o
+	 43DXxIlG10WhgaI8VHrcTvQai+XrpskZPUS7v68sSaJVoAyS4KC1FgIa95ENHZ8E1NL+F
+	 J52cWD+Q5Fn94on+hfUm4FkSbG7cg2E9gEYnSNHek+0IIalHLWKiBOs0q2S+GzzK4rtRu
+	 zWzRyqgp9dujzO4VNLIwviIVZrizdPgH4bH4DRU2SlSOj53cf3056bWMD9n/IrIN5aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fW4DouGX;
-	arc=none smtp.remote-ip=209.85.161.49
-Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VjR/fyMW";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA675606A686
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 19:00:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA675606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52A8B606A31F;
+	Thu, 31 Dec 2026 19:03:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fW4DouGX
-Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-721201be263so4246165eaf.3
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 11:00:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798743636; x=1799348436; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rOBk/sI2QrzleHAnKTnKQfnX1BbUrj/JVQQBMe9q+Zg=;
-        b=fW4DouGXtOIFaQAO2xJzDVoh/ymom9qhJKkCIaenWz3DSiFqswgVnyCgjb4hu8KT0H
-         OKrqh4O1SSu92zAnMvDtYkMu4U2IJ2CscQ9q8Woo7HUbom+ieljAc9dao+p85Hhf1BcR
-         hf76dNuZ+Qmw0jtMBxpUe9hfKvSwOLe+3WTO6Y1A/Xd/BJJLJksem3wkgCk8G/sVH6mL
-         RXmyZf0RN/nGNX13Hqwji0s8p9/N9+1uc217Ka9SDB8YTrbfOrx5PoTAiOJJtGIzSoqy
-         xxBVpux+gCFFW1rrXJG6WAODTD4eQ9MtzvCmDjwPCFAWfO4eNdeyg5lyL3BwnCu5Pcjg
-         v3vw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798743636; x=1799348436;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rOBk/sI2QrzleHAnKTnKQfnX1BbUrj/JVQQBMe9q+Zg=;
-        b=kEHFZT1DV3RKAdy2Waea/eEpOE9NjVj0vudSnG+qNksFy+PNmi2JvEQNaowVIxR4x6
-         WyMRXWRMQ3Whegt03p32xr3M0/nfMJWB+4od8Gd0c8EXtZcdvgICW2OeMZxG5rnN9rPX
-         KDRIVkhALaQNGoDvrb537lFIJ4qZF9wyy7xjbvg95goFG+NGubx1mIzOVF1hizOx4ubr
-         IyTvhSO0ByR28s3ojikZoKoIQ741/9yhlbdl/O95n0yZJdZ/WvPi+rFKiw+urDz+qbrA
-         23IVgUK4nZEkdyY8NjXpdoa1jzoUnK02sVzgQWyp7i6/aaS/7TBMnEXwfbXErqUI6ZTG
-         jblg==
-X-Forwarded-Encrypted: i=1; AL+hErHvYmP8M/zuHbKgb2h0VyeW52zOuYhPpgD1oNdn1nxTGDfW58JbzqTLN4l0jchO6EjLeKKrLYSZGT3dnUw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGhMtO9pwe6Qge2fACJVSlHyXAWQUii327lX4QdCa2TOiZrNaO1
-	vp9MBlxhEREMI9IfY2EwYGm/iQeNO9xqXzIwGKqMNQDJcr42MMjef5+g
-X-Gm-Gg: AZFdTZe7mqmCzIoghJNPvVbsSJo4XfnGfuoDiSXeSHYiUNdTOI4B9SZ6kFnggPTto1C
-	6834duoZk1kUROgCE+EqBTCHNAetoUEfdEIrjVBmhCbvuc5GWQfDEJFTmmUqZ9rXe/evJSjwTyu
-	WtCe+ydORIZLZLgEhPZ0FikDQYzQRPtQTNkCLXoPFoYRT2ekZIxyg6lR2T5IZzg8ABpMmN8oN0g
-	37SDUuZus1Ua6Srzg3n6TEYkHDOC9ojosObdlVTbiqMiCpNQjZTYWQwcHxcJ6jcuAPaO/XHAyJK
-	PC82XYWAzRe/g87Z4isRlgsyQWDFWn6UAKnN3kvYp1j1XCTTxCtaHnZEzpjU3JBOi/pYNShKr7v
-	53n3HA77CnQiqathlJ4Yp7ozM4IJ2lKmsUE0MfmP+Ru/I2XMMQzDDoB3Kbz3OBW6t4tP1Xqxu4C
-	oVXoA+W7dPH43nNqcvctrvDTqQ+Dn4L92kNjmSNZ6nlKU39qH6z6cSRGPEE4psNza4FiDfTGryw
-	KuSuj8cWtGNtAzKkNrMPz+DFzgu8K2/LwHbrQbH3n3k0LZvNv8lr+7t3WfIaAb3UUQ1mHqNMNcx
-	KDgpg82Q2bp1rFi+Rvm2oYOjDVOV8W3a9Cm6DICDkqhEvKwTlSfoMMTdZE0k5r3RlTqWA9XGZJb
-	jWiGTEE0Fdosokvlz+g==
-X-Received: by 2002:a4a:ee0a:0:b0:750:d75d:c46a with SMTP id 006d021491bc7-750d75dca0dmr12792475eaf.37.1798743635565;
-        Thu, 31 Dec 2026 11:00:35 -0800 (PST)
-Received: from archlinux.lan ([136.34.156.120])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6735cd73sm29624629eaf.5.2026.12.31.11.00.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 11:00:34 -0800 (PST)
-From: Danish Khateeb <danishkhateeb03@gmail.com>
-To: Christian Brauner <brauner@kernel.org>,
-	Paul Moore <paul@paul-moore.com>,
-	Serge Hallyn <serge@hallyn.com>,
-	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
-Cc: Bradley Morgan <bradley.morgan@linux.dev>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	=?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
-	John Johansen <john.johansen@canonical.com>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	James Morris <jmorris@namei.org>,
-	"Dr. David Alan Gilbert" <linux@treblig.org>,
-	Adam Williamson <adamwill@fedoraproject.org>,
-	linux-security-module@vger.kernel.org,
-	selinux@vger.kernel.org,
-	apparmor@lists.ubuntu.com,
-	linux-fsdevel@vger.kernel.org,
-	regressions@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Danish Khateeb <danishkhateeb03@gmail.com>
-Subject: [PATCH v3 2/2] Revert "userns: Let LSMs deny the CAP_SETFCAP snapshot for mapping uid 0"
-Date: Thu, 31 Dec 2026 13:00:23 -0600
-Message-ID: <20261231190023.147890-3-danishkhateeb03@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261231190023.147890-1-danishkhateeb03@gmail.com>
-References: <20261231190023.147890-1-danishkhateeb03@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VjR/fyMW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B4A91F000CA;
+	Thu, 31 Dec 2026 19:02:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798743790;
+	bh=KjHdYL1JUMDmGbuZFzJkH9N8uIRp6nHSmnL+S81NTdU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=VjR/fyMWfMb1VibFKffZqSe4S4JcZJSWu6qI6hrnFh9nLcBoUjWxyE/IMaL7ddVYr
+	 QyBxR/p+aukhsg2JIyJVu43T12NJiTcLt++O030lz5lvn51p/uC3fQikNDkJlUTp6E
+	 VMBF/KsQs71av91ufyf8gVI4AACAT1kpYRUSmhDGNsKkYco1GTR3AbkQ5cnBoacs6u
+	 y8hHtT+rCg6lo2WbBoWGTHvDlhANxeasnBbWG3MpJKeQzr2N5BHHvmHb5+Jt8xNUQA
+	 V990AtaW0bnKTZOBGWfreLNu6OeFncxc9uo7AXsFYy+ezVO9cdOVEXDCPcS+NQKI5r
+	 UTS/bkhr2h+TA==
+Date: Thu, 31 Dec 2026 19:02:54 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Olivier Moysan <olivier.moysan@foss.st.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, Stephen Boyd
+ <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet
+ <jbrunet+clk@baylibre.com>, Philipp Zabel <p.zabel@pengutronix.de>, Sumit
+ Semwal <sumit.semwal@linaro.org>, Christian =?UTF-8?B?S8O2bmln?=
+ <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, Arnaud
+ Pouliquen <arnaud.pouliquen@foss.st.com>, "Liam Girdwood"
+ <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, "Jaroslav Kysela"
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ <linux-iio@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+ <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+ <linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
+ <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linaro-mm-sig@lists.linaro.org>, <linux-sound@vger.kernel.org>
+Subject: Re: [PATCH v3 03/12] iio: adc: stm32-mdf: provide cck clocks
+Message-ID: <20261231190254.2d2ed62c@jic23-hlaptop>
+In-Reply-To: <20261215-upstream_mdf_v2-v3-3-62589170d6fd@foss.st.com>
+References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
+	<20261215-upstream_mdf_v2-v3-3-62589170d6fd@foss.st.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,94 +75,235 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-This reverts commit 2397c70f76451e3d6b8f85458229b8f93b1f5cb7.
+On Tue, 15 Dec 2026 18:38:08 +0100
+Olivier Moysan <olivier.moysan@foss.st.com> wrote:
 
-That commit asks the LSMs for CAP_SETFCAP whenever a user namespace is
-created, and if they deny it, the namespace can't map uid 0. Existing
-policies never had to allow that. In Fedora, xdm_t can create user
-namespaces but lacks cap_userns { setfcap }, so bubblewrap, which nests
-two of them, fails there:
+> MDF clock outputs can supply the serial interfaces and their external
+> converters. Register CCK0 and CCK1 with the common clock framework so that
+> consumers can configure and gate these outputs through the clock API.
+> 
+> Implement rate selection using the processing and CCK dividers, checking
+> the hardware limits and clock accuracy.
+> 
+> Expose helpers for child drivers to retrieve the CCK rate and restore its
+> configuration.
+> 
+> Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
+> ---
+>  drivers/iio/adc/stm32-mdf-core.c | 334 ++++++++++++++++++++++++++++++++++++++-
+>  drivers/iio/adc/stm32-mdf.h      |   5 +
+>  2 files changed, 336 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/iio/adc/stm32-mdf-core.c b/drivers/iio/adc/stm32-mdf-core.c
+> index 3a66a86f0aef..766ed5780c40 100644
+> --- a/drivers/iio/adc/stm32-mdf-core.c
+> +++ b/drivers/iio/adc/stm32-mdf-core.c
+> @@ -9,18 +9,25 @@
+>  #include <linux/bitfield.h>
+>  #include <linux/cleanup.h>
+>  #include <linux/clk.h>
+> +#include <linux/clk-provider.h>
+>  #include <linux/container_of.h>
+>  #include <linux/delay.h>
+>  #include <linux/device.h>
+> +#include <linux/device-id/of.h>
 
-  bwrap: setting up uid map: Operation not permitted
+Shouldn't need this as bus header should be enough.
 
-GTK loads images in such a sandbox, so lightdm-gtk-greeter aborts and
-there is no login screen.
+>  #include <linux/err.h>
+>  #include <linux/errno.h>
+>  #include <linux/export.h>
+> +#include <linux/gfp_types.h>
+>  #include <linux/io.h>
+>  #include <linux/list.h>
+> -#include <linux/mod_devicetable.h>
 
-This reopens the gap that the commit closed. As in v7.4, a task can map
-uid 0 in a namespace it creates even if an LSM denies it CAP_SETFCAP.
-Fixing that needs a way that doesn't break existing policies.
+How to get Uwe to be really grumpy with you ;)
 
-Fixes: 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP snapshot for mapping uid 0")
-Reported-by: "Dr. David Alan Gilbert" <linux@treblig.org>
-Closes: https://lore.kernel.org/all/ayr3aPtaYJyujvp4@gallifrey/
-Suggested-by: Paul Moore <paul@paul-moore.com>
-Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
----
+> +#include <linux/math.h>
+> +#include <linux/math64.h>
+> +#include <linux/minmax.h>
+>  #include <linux/module.h>
+>  #include <linux/mutex.h>
 
-Notes:
-    Tested in VMs on 98540d5e5c12, with KASAN and lockdep:
-    
-                                          before    after
-      Fedora 45, SELinux enforcing:
-        lightdm login screen              missing   shown
-        in xdm_t, as user lightdm:
-          bwrap --unshare-all --dev       EPERM     ok
-          unshare -r unshare -r           EPERM     ok
-        in xdm_t, as root:
-          unshare -r                      EPERM     ok
-      AppArmor, profile without setfcap:
-        bwrap --unshare-all --dev         EPERM     ok
-        unshare -r unshare -r             EPERM     ok
-      Landlock without CAP_SETFCAP:
-        mapping uid 0                     EPERM     ok
-    
-    The root and Landlock lines are the gap that this reopens. The namespaces
-    setfcap_test selftest passes, and the results of Landlock's cap_test are
-    the same before and after.
-    
-    An LLM was used to help with this patch.
+>  /**
+>   * stm32_mdf_core_stop_mdf() - Stop an MDF channel
+>   * @mdf: MDF instance
+> @@ -261,6 +323,265 @@ int stm32_mdf_core_stop_mdf(struct stm32_mdf *mdf)
+>  }
+>  EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_core_stop_mdf, "stm32-mdf-adc");
+>  
+> +static int stm32_mdf_core_cck_dividers(struct device *dev, unsigned long rate,
+> +				       unsigned long parent_rate, unsigned long *procdiv,
+> +				       unsigned int *cckdiv)
+> +{
+> +	unsigned long ratio, delta, delta_ppm;
+> +
+> +	if (!rate || rate > STM32_MDF_MAX_CCK_RATE || !parent_rate)
+> +		return -EINVAL;
+> +
+> +	ratio = DIV_ROUND_CLOSEST(parent_rate, rate);
+> +	if (!ratio) {
+> +		dev_err(dev, "CCK frequency above kernel frequency\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	delta = abs(parent_rate - (ratio * rate));
+> +
+> +	delta_ppm = div64_ul(1000000ULL * delta, parent_rate);
+> +	if (delta_ppm > 1000) {
+> +		/* If frequency deviation is higher than 1000 ppm return error */
+> +		dev_dbg(dev, "CCK clock deviation [%lu] ppm too large: [%lu] vs [%lu] Hz\n",
+> +			delta_ppm, DIV_ROUND_CLOSEST(parent_rate, ratio), rate);
+> +		return -EINVAL;
+> +	} else if (delta_ppm) {
+	if (delta_ppm)
 
- include/linux/user_namespace.h | 5 ++---
- kernel/user_namespace.c        | 8 +-------
- 2 files changed, 3 insertions(+), 10 deletions(-)
+given returned.
 
-diff --git a/include/linux/user_namespace.h b/include/linux/user_namespace.h
-index 370961fde45f..91232053775d 100644
---- a/include/linux/user_namespace.h
-+++ b/include/linux/user_namespace.h
-@@ -86,9 +86,8 @@ struct user_namespace {
- 	kgid_t			group;
- 	struct ns_common	ns;
- 	unsigned long		flags;
--	/* parent_could_setfcap: true if the creator of this ns could use
--	 * CAP_SETFCAP in the parent ns at the child ns creation time.
--	 */
-+	/* parent_could_setfcap: true if the creator if this ns had CAP_SETFCAP
-+	 * in its effective capability set at the child ns creation time. */
- 	bool			parent_could_setfcap;
- 
- #ifdef CONFIG_KEYS
-diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
-index 46e0ea2bcad0..7491dc4c05b2 100644
---- a/kernel/user_namespace.c
-+++ b/kernel/user_namespace.c
-@@ -128,13 +128,7 @@ int create_user_ns(struct cred *new)
- 	if (!ns)
- 		goto fail_dec;
- 
--	/*
--	 * verify_root_map() relies on this once the creator only has
--	 * capabilities in the new namespace.  Let LSMs deny it, but do not
--	 * audit: the creator may never map uid 0.
--	 */
--	ns->parent_could_setfcap =
--		!security_capable(new, parent_ns, CAP_SETFCAP, CAP_OPT_NOAUDIT);
-+	ns->parent_could_setfcap = cap_raised(new->cap_effective, CAP_SETFCAP);
- 
- 	ret = ns_common_init(ns);
- 	if (ret)
--- 
-2.56.1
+> +		dev_dbg(dev, "CCK clock frequency not accurate: [%lu] ppm deviation\n", delta_ppm);
+> +	}
+> +
+> +	/*
+> +	 * The total divider ratio must be split between proc divider and cck divider. Try to
+> +	 * maximize cck divider first, to help fulfilling frequency ratio requirements between fproc
+> +	 * and fcck.
+> +	 */
+> +	*cckdiv = min_t(unsigned long, ratio, MDF_CKG_CCKDIV_MAX);
+
+min() doesn't work? 
+
+> +	while (ratio % *cckdiv)
+> +		(*cckdiv)--;
+> +	*procdiv = ratio / *cckdiv;
+> +
+> +	if (*procdiv > MDF_PROCDIV_MAX) {
+> +		dev_err(dev, "Proc divider out of range: %lu > %lu\n", *procdiv, MDF_PROCDIV_MAX);
+> +		return -EINVAL;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +struct clk_cckx_gate {
+> +	struct clk_hw hw;
+> +	struct regmap	*map;
+> +	u32		map_offset;
+> +	u8		bit_idx;
+> +	u8		flags;
+> +};
+> +
+> +#define to_clk_cckx_gate(_hw) container_of(_hw, struct clk_cckx_gate, hw)
+
+> +
+> +static struct clk_cckx_gate clk_cck0 = {
+> +	.map_offset = MDF_CKGCR_REG,
+> +	.bit_idx = 1,
+> +};
+> +
+> +static struct clk_cckx_gate clk_cck1 = {
+> +	.map_offset = MDF_CKGCR_REG,
+> +	.bit_idx = 2,
+> +};
+
+This is the non const static data I'm moaning about below
+
+> +
+> +static int stm32_mdf_core_register_clock_provider(struct platform_device *pdev,
+> +						  struct stm32_mdf_priv *priv)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct device_node *node = dev_of_node(dev);
+> +	struct clk_hw_onecell_data *clk_data;
+> +	struct property *prop;
+> +	const char *clk_name;
+> +	u32 ckgcr = 0;
+> +	int index = 0, ret, clk_id;
+> +	struct clk_hw *mdf_hw[] = { &clk_cck0.hw, &clk_cck1.hw };
+> +	struct clk_cckx_gate *gate;
+> +
+> +	clk_cck.hw.init = CLK_HW_INIT_PARENTS_DATA("clk_cck", clk_cck_parent_data, &clk_cck_ops, 0);
+> +	clk_cck0.hw.init = CLK_HW_INIT_HW(STM32_MDF_CCK0, &clk_cck.hw, &clk_cckx_gate_ops,
+> +					  CLK_SET_RATE_PARENT | CLK_IGNORE_UNUSED);
+> +	clk_cck1.hw.init = CLK_HW_INIT_HW(STM32_MDF_CCK1, &clk_cck.hw, &clk_cckx_gate_ops,
+> +					  CLK_SET_RATE_PARENT | CLK_IGNORE_UNUSED);
+
+I'd rather we avoided the static data. Sure we may be guaranteed there is only one
+instance of this today, but maybe that'll change in future? It's too hard to reason
+about whether we are safe it that happens so best to avoid it.
+
+> +
+> +	clk_cck.priv = priv;
+> +
+> +	ret = devm_clk_hw_register(dev, &clk_cck.hw);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to register clk_cck");
+> +
+> +	clk_data = devm_kzalloc(dev, struct_size(clk_data, hws, STM32_MDF_MAX_CCK), GFP_KERNEL);
+
+devm_kzalloc_flex() IIRC.
+
+> +	if (!clk_data)
+> +		return -ENOMEM;
+> +
+> +	/*
+> +	 * Set num to max number of clock. This allows any clocks indice below maximum in
+> +	 * of_clk_hw_onecell_get, whatever the actual number of providers.
+> +	 */
+> +	clk_data->num = STM32_MDF_MAX_CCK;
+> +
+> +	of_property_for_each_string(node, "clock-output-names", prop, clk_name) {
+> +		if (index >= STM32_MDF_MAX_CCK) {
+> +			dev_err(dev, "Too many cck providers defined\n");
+> +			return -EINVAL;
+
+I'd use dev_err_probe() even for fixed return values just because
+it saves needing {}
+
+
+> +		}
+> +
+> +		if (!strncmp(clk_name, "cck0", 4)) {
+> +			clk_id = 0;
+> +		} else if (!strncmp(clk_name, "cck1", 4)) {
+> +			clk_id = 1;
+> +		} else {
+> +			dev_err(dev, "Unexpected cck clock provider name [%s]\n", clk_name);
+> +			return -EINVAL;
+> +		}
+> +
+> +		gate = to_clk_cckx_gate(mdf_hw[clk_id]);
+> +		gate->map = priv->regmap;
+> +
+> +		ret = devm_clk_hw_register(dev, mdf_hw[clk_id]);
+> +		if (ret)
+> +			return dev_err_probe(dev, ret, "Failed to register %s clock provider",
+> +					     clk_name);
+> +
+> +		clk_data->hws[clk_id] = mdf_hw[clk_id];
+> +
+> +		/* Configure the CCKx clock as output */
+> +		ckgcr |= clk_id ? MDF_CKG_CCK1DIR : MDF_CKG_CCK0DIR;
+> +
+> +		index++;
+> +	}
+> +
+> +	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get, clk_data);
+> +	if (ret) {
+> +		dev_err(dev, "Failed to add %s clock provider: %d\n",
+> +			clk_name ? clk_name : "", ret);
+> +		return ret;
+> +	}
+> +
+> +	/* Configure CKGCR register */
+
+Seems like an overly obvious comment. I'd drop it.
+
+> +	return regmap_update_bits(priv->regmap, MDF_CKGCR_REG,
+> +				  MDF_CKG_CCK1DIR | MDF_CKG_CCK0DIR, ckgcr);
+> +}
+
 
