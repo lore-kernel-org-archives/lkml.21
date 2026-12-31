@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798695185;
-	b=NPik1Kr0eXWl5SMdM4dOcK4UsDOzDE5B79Gc3bmXE7YIBf/dRg99oHgK8Ag2/b6RxNd4
-	 C105ZbtAc+4RVtSpcGYvNPuVkoJ8uMIZI1cXBrpsgvYHicV/heW/7di8tVClb9ugqdhGH
-	 03NbbIfTo3G768margvntzXk7bafGoFLhgpRMI1mjbvlNueYBVWVIyS5efW23YpJnFJbo
-	 mdcRWjaG/NMKnJx4t+iJQNFrSuM+tLAiiIBOZxFv4L8RHLEYc+vB8/6oBH8MLTd29zXxP
-	 ScIePKX+vOcwGojcHkqkHJs5H1dPlHoRcy5h5DarvjOEI0E7I7+iYIoGCJctMlsp9Xg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798695185;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NIERjOPdpyZ1Kjg+JKOQWW1Eg8hjdxdrEzrU73yb07A=;
-	b=Zn3Ju5Tdd11s0UWSEXxD5qaMi0IluRL9O1uPLLmwhjORzZ7zanDZYevCsae7CytPID4F
-	 QJQ3w3w1wiPOZp3WK+oWT0pDBAC8aCpd2Q+gmT8mICk/paAQDowxUcdWyZRHMBB6WpNwL
-	 Qv7bT0TnWfhdWZ4ZOHtxx7KSFb5M3halSU7SKrLErBzXDnzchQpwownrq5+YN3F8I5yhj
-	 MPo4pJN8IkcBmqLoRYbpBchXGp7Ib3+JC08N5RoISUH4/Wbp3mkgAs2qOZEb4TgF4OQcd
-	 wULFOVHxcrOSr7UvbOm/OTxRJI53OD1TQuFW+ic5vQK9mYvTmi6lOVdW69GRiIjj+Jg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzTyXn5I;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798695768;
+	b=09OFZamrPB//yJFDs1om6E/CW5Edpf7+oPwOi9nPKV9sN1b1ndvBENvjtw4Yp1gMAT8T
+	 Kvryv+h1+1fGyVQ4zcbKsQcqFbaFM/Ez9N0FSNJHTyh3Qt3sJYDYiBqzqTSn+qvIJB1sB
+	 VUNgxzQKlyW9JC6wtzIxurrS2W0aIwdErQC5nAj6cOCqUAgCXHEWKV9hSgzi836wApsUG
+	 vWB3IQzeha7tN8IXelTpLOrGWEX8hDplg/lynVexqIOuw2OEY23QO7FqWx0uBzqlthTOQ
+	 IFJCWwik+HPHcoK+UUqzaGg3PTeQHsZfjTGid1G4doN1Fx5iqYYWU0/QWNknzO3ApUg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798695768;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=4cdsgWCi2vYVHoWcX995oVRdtQynR+Qr6uNEMRz2OCs=;
+	b=1i+nYhVLNmUhP5A7q5G/wexeB33RxNrtgMMkSwFhqk+eLlJK97vpNDhGuIJ7GqsE39u0
+	 KKAt9kJZnrsw+d2Qk2/LvvOyZbqimfZ5g3+gHCMHdgE0VpyywFobf2tTuhwHlons78sZx
+	 ewLN6UZp5zt2Zur5LMbzing7xxwjC3tSTBOv/cGsjH56EN6j8i0BQS3xXUQZYZ4zniX8G
+	 JgxCZ/71FnUDoThthfMLMtjT40CXstbPHMRi1EjsoO+npWS9CQ3EfKlAJU7MPMFI6fQ7H
+	 rDC9M0BxJySSfSAukoKPpDYXBEcjQ1jLl/jErYvIJ3cpEUYiQ2zBb5Xz4zP9vedlcEA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hX/Lt0Sx";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8746C606A685
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 05:33:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3441606A31F;
+	Thu, 31 Dec 2026 05:42:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bzTyXn5I
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798695185;
-	b=05PadvZotVglE/Zd8ye5yGb9QoAB1RmBmocsjfbFyXyvgRq6jX/hzuPS3QwFvhArdt7b
-	 1AJ+aN03iAQUZ/7JiiCJWzNDzsbBoUo6dG4XOgYsknlnBSu/7syHB6YIYNwwCoecr9NjN
-	 rwFafcV0Pse6ropvvnOpKtBwqdPo1BOqmq1JMDbHRyjtxo6vPZpH91cVsVjCY8wm2Gj10
-	 ukrJ2Zf6xxwU7o37sQIxIIB2tKbtqSIVm58dbOUEiukScTlrK380qIUGl4o8/Rqd6EJ+p
-	 9frfizDukIsNAqXeVMDrie6+/8UloNgwTyiDBgyPPH46Zv6HXE8JfWYX3Ok665LLR/A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798695185;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NIERjOPdpyZ1Kjg+JKOQWW1Eg8hjdxdrEzrU73yb07A=;
-	b=2ooM5SAJ1dHfNVtqyGYSBvZJNQo13n66pWOOJ8OivlfQtR53gI5h843J2IRzLzcJHpZ1
-	 mXeOrF8AT7b2HLwyLyY+Ub7U0vx+XmaoJFvi8yTla0RK3Y/XJg03O4lEnxkpUczLIlVpQ
-	 fLkW4np6KRs/3kj/ouZEKYqmJ8sM7DQy7GgdyE9fbaCVGHxdf34DIVR+khZgM9bQXbNyV
-	 a/7d4MF43aSHhccWc6ZIXwk2h0lgpfeYqjQ6SXNaWAhO1jSVXiia8vi77vMT7bGKUmVJp
-	 x8bYwxx9MYBb7mvNUZglnVVIck2BHAD49NozGpRACdwrJrQbHB1iuWS7Zp77ne4KEFw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 977151F000DB;
-	Thu, 31 Dec 2026 05:33:04 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hX/Lt0Sx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2EA31F000DA;
+	Thu, 31 Dec 2026 05:42:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798695185;
-	bh=NIERjOPdpyZ1Kjg+JKOQWW1Eg8hjdxdrEzrU73yb07A=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=bzTyXn5I5m67/FviccCRzu/TYZlS2sKFgJK+3XFIQzk/fZtmepF8muABKPzZqNV0V
-	 0wsH5Tj5H1IGPI+4CEmT/7PONYymC+kCvzI+xQIIR+/zn7Q+IyLRMqaW84eaxoLfL8
-	 +A2g1sa0Ft6InmPpEYmd0ev4ke4kuoGbZ9ghJrkbn0L6zDpXsIRHmV/4tzfweCIM4k
-	 arIDUcOtfQAwCjyORy59yA3UUhSqLPi1re8YpFZZLPc0fU3WhPjpTC5J0imMOYFPip
-	 jxEIeJqd0SZ8bNQvf4cyJSC3y79NPfoh4KMf7/wuTnxogvhWceBQnRgyavHjov+ui3
-	 lV1TdYAhI+tiw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2415458D82;
-	Thu, 31 Dec 2026 05:33:04 +0000 (UTC)
-From: Sidharth Saha via B4 Relay <devnull+ssaha2000.gmail.com@kernel.org>
-Date: Wed, 30 Dec 2026 22:33:00 -0700
-Subject: [PATCH v4 2/3] drm/vkms: Add KUnit tests for RGB332 and BGR233
- read conversions
+	s=k20260515; t=1798695768;
+	bh=4cdsgWCi2vYVHoWcX995oVRdtQynR+Qr6uNEMRz2OCs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=hX/Lt0Sx0xt1ItOapIakoQIpWdF9z6BBhyLF2eMcT1Achd4aR3vp6j9O7AA6SKyf8
+	 viGFlvAKugVdTXIbo56uWHiiYdLzOToC2WeeZGWrvxm3aUeewoPD2k896CwJuF1L0Q
+	 a7mUmlckcO+f1C9/s5uAdI3Y7WEkVOyHJsgGrEpFXIHhNTiZjIhFeb3Uz3exrHplVg
+	 WZoPXg2WVDN6i02XBiiWkqlLx1RbohK/RXL2Mq5Kp5pIhLUpG7xgyFn6Uvbr0i8yEy
+	 S5/Jp6UZBGwIRqNdMe5IySuW4YKc4ze+YYL4UMT+XRAQtuouCPZq6u0UCwkFJFUpyw
+	 pdH6hyRAMWm2g==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Steven Rostedt <rostedt@goodmis.org>, Mark Rutland <mark.rutland@arm.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/4] tracing: Fix deadlock when an enable_event function probe is removed
+Date: Thu, 31 Dec 2026 14:42:41 +0900
+Message-ID: <undine-1798695761996710437-36fd37aae4eec57f@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261229022653.1252141-2-sashal@kernel.org>
+References: <20261229022653.1252141-1-sashal@kernel.org> <20261229022653.1252141-2-sashal@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,145 +58,171 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261230-rgb565-test-v4-2-df36eee3529b@gmail.com>
-References: <20261230-rgb565-test-v4-0-df36eee3529b@gmail.com>
-In-Reply-To: <20261230-rgb565-test-v4-0-df36eee3529b@gmail.com>
-To: Louis Chauvet <louis.chauvet@bootlin.com>, 
- Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Melissa Wen <melissa.srw@gmail.com>, Oarora Etimis <oaroraetimis@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Sidharth Saha <ssaha2000@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798695183; l=5340;
- i=ssaha2000@gmail.com; s=20261116; h=from:subject:message-id;
- bh=/b0+bYfpaepQcp9/BrdOG9cE/42kuBZZwLmfaYR60wc=;
- b=Ndu6CyE7HsfTgWfOPQjCJdQY9hnlQ97M2DYbeQ6IL1BufEXN6A+ltzrjaa8eW2x4hQqvJ4U5f
- 18p0tO05gp4D0ARxL1QS/PUdlP/Ha36/aX2idB21KpdjFqyt2bnrqrK
-X-Developer-Key: i=ssaha2000@gmail.com; a=ed25519;
- pk=wMWW9xOklVZkO7Yh4yIXvhVVRs/3ROsqgjTt8XBGybI=
-X-Endpoint-Received: by B4 Relay for ssaha2000@gmail.com/20261116 with
- auth_id=1541
-X-Original-From: Sidharth Saha <ssaha2000@gmail.com>
-Reply-To: ssaha2000@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-From: Sidharth Saha <ssaha2000@gmail.com>
+On Mon, 28 Dec 2026 21:26:50 -0500, Sasha Levin <sashal@kernel.org> wrote:
+> Removing an enable_event or disable_event function probe hangs when its
+> event is still soft disabled and is a kprobe event on a function entry
+> or an fprobe event:
+> 
+>   # cd /sys/kernel/tracing
+>   # echo 'p:myevent vfs_read' > kprobe_events
+>   # echo 'vfs_write:disable_event:kprobes:myevent' > set_ftrace_filter
+>   # echo '!vfs_write:disable_event:kprobes:myevent' > set_ftrace_filter
+> 
+>   INFO: task sh:400 blocked for more than 15 seconds.
+>   Call Trace:
+>    __mutex_lock+0x5ea/0x1400
+>    unregister_ftrace_function+0x2d/0x270
+>    disarm_kprobe_ftrace+0xc8/0x270
+>    __disable_kprobe+0x343/0x4a0
+>    disable_kprobe+0x26/0x50
+>    disable_trace_kprobe+0x22a/0x2b0
+>    __ftrace_event_enable_disable+0x3ce/0x530
+>    event_enable_free+0x98/0x1b0
+>    unregister_ftrace_function_probe_func+0x7b0/0xa20
+>    event_enable_func+0x12a/0x4e0
+>    ftrace_process_regex+0x1d7/0x250
+>    ftrace_regex_write+0x163/0x2c0
+>   INFO: task sh:400 is blocked on a mutex likely owned by task sh:400.
 
-Test argb_u16_from_RGB332() and argb_u16_from_BGR233(), which expand
-3/3/2-bit channels to 16 bits, using the same table-driven layout as
-the writeback test. The expected values are computed by hand and
-include channel values 4-6, where the result must be rounded up.
+Oops, good catch! It needs to modify ftrace, so nested deadlock is caused.
 
-Make both functions visible to KUnit.
+> 
+> The task keeps event_mutex and ftrace_lock, so every later user of them
+> hangs as well. Removing a tracing instance that has such a probe hangs
+> in the same way.
+> 
+> The function probe code calls ->free() with ftrace_lock held. For the
+> last function of a probe, event_enable_free() takes the event out of
+> soft mode, which unregisters an event that is still soft disabled, and
+> that takes ftrace_lock again for these events. For other kprobe events
+> it takes kprobe_mutex inside ftrace_lock, against the order in which a
+> kprobe on a function entry is armed.
+> 
+> Let the callback only queue the data, and release the event when the
+> function probe code has returned, in event_enable_func() and in
+> event_trace_del_tracer(), which run with event_mutex held all along.
+> Calling ->free() outside of ftrace_lock is not enough: the regex_lock
+> of the probe is held as well, and lockdep cannot tell it from the one
+> that arming a kprobe takes inside kprobe_mutex.
+> 
+> Found while analysing a report from slockdep, a static lock-order checker.
+> 
+> Fixes: 3cd715de2611 ("tracing: Add function probe triggers to enable/disable events")
+> Cc: stable@vger.kernel.org # 6.1.x: db29e94eb113: tracing: Fix double free of event probe data on registration failure
+> Cc: stable@vger.kernel.org # 6.1.x
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
 
-Reviewed-by: Louis Chauvet <louis.chauvet@bootlin.com>
-Acked-by: Oarora Etimis <oaroraetimis@gmail.com>
-Signed-off-by: Sidharth Saha <ssaha2000@gmail.com>
----
- drivers/gpu/drm/vkms/tests/vkms_format_test.c | 40 +++++++++++++++++++++++++++
- drivers/gpu/drm/vkms/vkms_formats.c           |  6 ++--
- drivers/gpu/drm/vkms/vkms_formats.h           |  2 ++
- 3 files changed, 46 insertions(+), 2 deletions(-)
+Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-diff --git a/drivers/gpu/drm/vkms/tests/vkms_format_test.c b/drivers/gpu/drm/vkms/tests/vkms_format_test.c
-index 9fb48defc423..674e9406d699 100644
---- a/drivers/gpu/drm/vkms/tests/vkms_format_test.c
-+++ b/drivers/gpu/drm/vkms/tests/vkms_format_test.c
-@@ -353,9 +353,49 @@ static void vkms_format_test_argb_u16_to_packed(struct kunit *test)
- 	KUNIT_EXPECT_MEMEQ(test, out, &expected, c->width);
- }
- 
-+struct u8_read_case {
-+	const char *name;
-+	struct pixel_argb_u16 (*read)(u8 pixel);   /* which converter to test */
-+	u8 in;
-+	u16 r, g, b;                               /* expected result */
-+};
-+
-+static const struct u8_read_case u8_read_cases[] = {
-+	{ "RGB332/zero",       argb_u16_from_RGB332, 0x00,     0,     0,     0 },
-+	{ "RGB332/max",        argb_u16_from_RGB332, 0xff, 65535, 65535, 65535 },
-+	{ "RGB332/red-only",   argb_u16_from_RGB332, 0xe0, 65535,     0,     0 },
-+	{ "RGB332/green-only", argb_u16_from_RGB332, 0x1c,     0, 65535,     0 },
-+	{ "RGB332/blue-only",  argb_u16_from_RGB332, 0x03,     0,     0, 65535 },
-+	{ "RGB332/low-steps",  argb_u16_from_RGB332, 0x29,  9362, 18724, 21845 }, /* r=1 g=2 b=1 */
-+	{ "RGB332/round-up",   argb_u16_from_RGB332, 0x96, 37449, 46811, 43690 }, /* r=4 g=5 b=2 */
-+	{ "RGB332/mixed",      argb_u16_from_RGB332, 0xcc, 56173, 28086,     0 }, /* r=6 g=3 b=0 */
-+	{ "BGR233/zero",       argb_u16_from_BGR233, 0x00,     0,     0,     0 },
-+	{ "BGR233/max",        argb_u16_from_BGR233, 0xff, 65535, 65535, 65535 },
-+	{ "BGR233/red-only",   argb_u16_from_BGR233, 0x07, 65535,     0,     0 },
-+	{ "BGR233/green-only", argb_u16_from_BGR233, 0x38,     0, 65535,     0 },
-+	{ "BGR233/blue-only",  argb_u16_from_BGR233, 0xc0,     0,     0, 65535 },
-+	{ "BGR233/low-steps",  argb_u16_from_BGR233, 0x51,  9362, 18724, 21845 }, /* r=1 g=2 b=1 */
-+	{ "BGR233/round-up",   argb_u16_from_BGR233, 0xac, 37449, 46811, 43690 }, /* r=4 g=5 b=2 */
-+	{ "BGR233/mixed",      argb_u16_from_BGR233, 0x1e, 56173, 28086,     0 }, /* r=6 g=3 b=0 */
-+};
-+
-+KUNIT_ARRAY_PARAM_DESC(u8_read, u8_read_cases, name);
-+
-+static void vkms_format_test_argb_u16_from_u8(struct kunit *test)
-+{
-+	const struct u8_read_case *c = test->param_value;
-+	struct pixel_argb_u16 out = c->read(c->in);
-+
-+	KUNIT_EXPECT_EQ(test, out.r, c->r);
-+	KUNIT_EXPECT_EQ(test, out.g, c->g);
-+	KUNIT_EXPECT_EQ(test, out.b, c->b);
-+	KUNIT_EXPECT_EQ(test, out.a, 0xffff);
-+}
-+
- static struct kunit_case vkms_format_test_cases[] = {
- 	KUNIT_CASE_PARAM(vkms_format_test_yuv_u16_to_argb_u16, yuv_u16_to_argb_u16_gen_params),
- 	KUNIT_CASE_PARAM(vkms_format_test_argb_u16_to_packed, packed_write_gen_params),
-+	KUNIT_CASE_PARAM(vkms_format_test_argb_u16_from_u8, u8_read_gen_params),
- 	{}
- };
- 
-diff --git a/drivers/gpu/drm/vkms/vkms_formats.c b/drivers/gpu/drm/vkms/vkms_formats.c
-index 79e99c330533..ed76d926bb88 100644
---- a/drivers/gpu/drm/vkms/vkms_formats.c
-+++ b/drivers/gpu/drm/vkms/vkms_formats.c
-@@ -267,17 +267,19 @@ static struct pixel_argb_u16 argb_u16_from_BGR565(const __le16 *pixel)
- 				    (bgr_565 >> 11) & 0x1f, 0xffff, 5, 6, 5, 0);
- }
- 
--static struct pixel_argb_u16 argb_u16_from_RGB332(u8 pixel)
-+VISIBLE_IF_KUNIT struct pixel_argb_u16 argb_u16_from_RGB332(u8 pixel)
- {
- 	return channels_to_argb_u16((pixel >> 5) & 0x7, (pixel >> 2) & 0x7,
- 				    pixel & 0x3, 0xffff, 3, 3, 2, 0);
- }
-+EXPORT_SYMBOL_IF_KUNIT(argb_u16_from_RGB332);
- 
--static struct pixel_argb_u16 argb_u16_from_BGR233(u8 pixel)
-+VISIBLE_IF_KUNIT struct pixel_argb_u16 argb_u16_from_BGR233(u8 pixel)
- {
- 	return channels_to_argb_u16(pixel & 0x7, (pixel >> 3) & 0x7,
- 				    (pixel >> 6) & 0x3, 0xffff, 3, 3, 2, 0);
- }
-+EXPORT_SYMBOL_IF_KUNIT(argb_u16_from_BGR233);
- 
- static struct pixel_argb_u16 argb_u16_from_gray8(u8 gray)
- {
-diff --git a/drivers/gpu/drm/vkms/vkms_formats.h b/drivers/gpu/drm/vkms/vkms_formats.h
-index dda4604c95b5..368b778592d4 100644
---- a/drivers/gpu/drm/vkms/vkms_formats.h
-+++ b/drivers/gpu/drm/vkms/vkms_formats.h
-@@ -18,6 +18,8 @@ struct pixel_argb_u16 argb_u16_from_yuv161616(const struct conversion_matrix *ma
- 					      u16 y, u16 channel_1, u16 channel_2);
- void argb_u16_to_RGB565(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel);
- void argb_u16_to_BGR565(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel);
-+struct pixel_argb_u16 argb_u16_from_RGB332(u8 pixel);
-+struct pixel_argb_u16 argb_u16_from_BGR233(u8 pixel);
- void argb_u16_to_RGB332(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel);
- void argb_u16_to_BGR233(u8 *out_pixel, const struct pixel_argb_u16 *in_pixel);
- #endif
+Thank you!
+
+> ---
+>  kernel/trace/trace_events.c | 42 +++++++++++++++++++++++++++++++++----
+>  1 file changed, 38 insertions(+), 4 deletions(-)
+> 
+> diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
+> index de74a9da718d5..56ace39b93759 100644
+> --- a/kernel/trace/trace_events.c
+> +++ b/kernel/trace/trace_events.c
+> @@ -4307,8 +4307,19 @@ struct event_probe_data {
+>  	unsigned long			count;
+>  	int				ref;
+>  	bool				enable;
+> +	struct list_head		list;
+>  };
+>  
+> +/*
+> + * Probe data that has lost its last reference. The function probe code
+> + * calls event_enable_free() with ftrace_lock held, and removing the soft
+> + * mode can unregister the event, which takes ftrace_lock for a kprobe or
+> + * fprobe event. So the data waits here for release_probe_data(), which is
+> + * called once the function probe code has returned.
+> + * Protected by event_mutex.
+> + */
+> +static LIST_HEAD(event_probe_free_list);
+> +
+>  static void update_event_probe(struct event_probe_data *data)
+>  {
+>  	if (data->enable)
+> @@ -4420,14 +4431,27 @@ static int free_probe_data(void *data)
+>  {
+>  	struct event_probe_data *edata = data;
+>  
+> +	lockdep_assert_held(&event_mutex);
+> +
+>  	edata->ref--;
+> -	if (!edata->ref) {
+> +	if (!edata->ref)
+> +		list_add_tail(&edata->list, &event_probe_free_list);
+> +	return 0;
+> +}
+> +
+> +static void release_probe_data(void)
+> +{
+> +	struct event_probe_data *edata, *tmp;
+> +
+> +	lockdep_assert_held(&event_mutex);
+> +
+> +	list_for_each_entry_safe(edata, tmp, &event_probe_free_list, list) {
+> +		list_del(&edata->list);
+>  		/* Remove soft mode */
+>  		__ftrace_event_enable_disable(edata->file, 0, 1);
+>  		trace_event_put_ref(edata->file->event_call);
+>  		kfree(edata);
+>  	}
+> -	return 0;
+>  }
+>  
+>  static void
+> @@ -4523,8 +4547,11 @@ event_enable_func(struct trace_array *tr, struct ftrace_hash *hash,
+>  	else
+>  		ops = param ? &event_disable_count_probe_ops : &event_disable_probe_ops;
+>  
+> -	if (glob[0] == '!')
+> -		return unregister_ftrace_function_probe_func(glob+1, tr, ops);
+> +	if (glob[0] == '!') {
+> +		ret = unregister_ftrace_function_probe_func(glob + 1, tr, ops);
+> +		release_probe_data();
+> +		return ret;
+> +	}
+>  
+>  	if (param) {
+>  		number = strsep(&param, ":");
+> @@ -4567,6 +4594,9 @@ event_enable_func(struct trace_array *tr, struct ftrace_hash *hash,
+>  	 * Consider no functions a failure too.
+>  	 */
+>  
+> +	/* Its error paths call event_enable_free() as well */
+> +	release_probe_data();
+> +
+>  	/* Just return zero, not the number of enabled functions */
+>  	if (ret > 0) {
+>  		data->ref--;
+> @@ -4608,6 +4638,7 @@ static __init int register_event_cmds(void)
+>  }
+>  #else
+>  static inline int register_event_cmds(void) { return 0; }
+> +static inline void release_probe_data(void) { }
+>  #endif /* CONFIG_DYNAMIC_FTRACE */
+>  
+>  /*
+> @@ -4843,6 +4874,9 @@ int event_trace_del_tracer(struct trace_array *tr)
+>  {
+>  	lockdep_assert_held(&event_mutex);
+>  
+> +	/* For the function probes that clear_ftrace_function_probes() removed */
+> +	release_probe_data();
+> +
+>  	/* Disable any event triggers and associated soft-disabled events */
+>  	clear_event_triggers(tr);
+>  
+> -- 
+> 2.53.0
+> 
+>
 
 -- 
-2.53.0
-
-
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
