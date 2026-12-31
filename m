@@ -1,79 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798742841;
-	b=QKRilS7X344F7X1fXqCWYi9OeTtDDkQDZQXIJnpSlozn7HTsDFoBvJl3SU/kBMvrrpGo
-	 CLrGyOlhgqKjNP8kklPbnjXh3GfG9yvfVNkeDq2kqi0tz/AjBu8Rsj7FVL/rcdhEMN1BN
-	 w+grATeA15W5nFG+uTqqAexxr9wbltxVGk0MT6TF8zsFOONkDv8aTEPYblvQFTvxxlici
-	 OZH2oiFdxCOdkKLBMyZORhMnpZj9OkIlkoqGn1NLCN5PE07kKyYiEVY8nXq5TdHA0yD4a
-	 Ng2hhwp7Dsb924h2xrpQBLQjT3Cn+uZg41xhSkia438S7I81ZlOBrOb8yCkSp3tWRSQ==
+	b=DroaFrmxFXYfOORczfGJ5hCYpPoMv07fHwqPjC8o+yqWxjyCwvfaEG1YVG5JdoYYZggd
+	 ZdKz/Iwbh+S7Eqyia/Jwl29V2zfUB+S3EMp0dbWg6v00u633cnVw14iKTqlqMR48Opbd6
+	 E0wkSJT63S1zsqMLNs8hVUZiyHPHiTIeojVGdUKX2oeDDT58GRLbmewb80VSxCEsrRBm+
+	 V2ct8GY6r9IlKk5yqCC8rzNxhCJwo5jQb1UPm2S1WYsWVe2U5J+q1b3CgyYkBB3PW71S6
+	 Zl3jLhWSKjHn7/iHEniNVlKTp+elLZAJqwjbvZH7OpT8ggWa6g/69NKxl5N9VzMy1xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798742841;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:Cc:
-	 Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=8xDk4hP0p8xG+bfydGNQlOG4BuwXoHMCO0SIWaSKftY=;
-	b=JxRjhaQvqWVkFCqH/D7Upl4QxHmV14bS33zpop5hDrj8tjQdhFOoOItL5XKloSq6reB+
-	 ZmsmFuqVJ/uVGPvI05+5uJ55537wEoPn1rxPS9UAsAik9n33BaR9+Wb9k13aFCnZmadJ5
-	 7lotzz3l1AcNnsbpfWLzdbf6hB2Cr7gfBXLnBRWVWsIcGhfzIE9+2Clfpszj1aZVi9vaW
-	 mRFo7OhF43yuxHz94FeC0cULvNogtlCshT33ljrQ7ZycNDOUz27YCjgOefuKlmv+xtbaU
-	 LAgPda02Dn5/sfm2BWB3LHTqlQNyfhokArciOpZ1lR+EjyLWwfE41pguodZ102Z+SFw==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=CzleqQ1ht1g3mKKqV8wT4Q7az8NbJBG73gAfLF7FeLY=;
+	b=ZELE499u0oQEAyyjZouWvp+CJq22Y2l1sFAupfogqdXmfZca1/r4dI19p+JxYQ6qC7vY
+	 tjvNY0UCHmbfXhT0yUmSdgTMWV4pFlKWx03mQbiyZQ10NrtKCmFnAQCGhZaprPVRIPAhh
+	 8Uz5C/rOp5r3U+Kc7wIjejLrIhvIqA6ictUH8UTltHPsecxIjXqatNaT1Uv6iRtqzcPD0
+	 KxL0T9P6cIUqyyar2JhqKmHnojAmdvNM70ZhmSpV/AyjF79jkVBU5sZffPeNwr4DTcSMz
+	 wxN0At8QjT20xRMiis5zoRvChdnWhDNNfNQ5s/6eloivCt961JbEXep/OlB5kqIWI3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jq+aE9QS;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WUo9rHhM;
 	arc=none smtp.remote-ip=198.175.65.12
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D7AA606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 18:47:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D7AA606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C9AF606A686;
+	Thu, 31 Dec 2026 18:47:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C9AF606A686
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jq+aE9QS
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WUo9rHhM
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798742841; x=1830278841;
-  h=date:from:cc:subject:message-id:mime-version;
-  bh=8xDk4hP0p8xG+bfydGNQlOG4BuwXoHMCO0SIWaSKftY=;
-  b=jq+aE9QSv5WypEMhJsDFwaJ7jypT39mIn916qLHn6Kp6jZ2e6EoDghcD
-   4tuhOhUIFulsx4L3r3i0K97sFKFObEUKr4Lr4B4btuq1/GG4UgvaR97Tk
-   2Dkk7kjdidTQbqQqQCylfIxDhzBe35pHhDbt948rPvgU1OeiAXJr4eqqg
-   SUl0QMgKNF9JLG95Jhk5tJtdj9dUeZmNE3EdYN+Nq+d4mfZCjmfMxLXOB
-   TupvrhpGXuj8KqIZrMzPkxy21qdu3/VsQgtPV33QYOlR6Fumw2MIXe2bL
-   EzE1KQbGCoX+IowBakPIrGGztUqkCDZo8QDN/WN/apPmz7lDcJ6xUqbnd
-   w==;
-X-CSE-ConnectionGUID: 3HnjW5mmRxWMnJ/uFR12gQ==
-X-CSE-MsgGUID: Qz7tFVsfSTiZh9gyWLGM0w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7557030"
+  t=1798742842; x=1830278842;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=CzleqQ1ht1g3mKKqV8wT4Q7az8NbJBG73gAfLF7FeLY=;
+  b=WUo9rHhMO9Al4oJw7A8sI4VbgaBXHRqlsItvXLOeJyPb93t0oHK3sYU3
+   lqK6jsmJcqOEbdzGg+/HpFMaNckxDFTdcyTnC3bZKfViHu18iBFjV8uyS
+   4PAStmi3884Kf679jL65bXsa6UYZLOViUJk+Q3hSmMLWAfHSZ4e+NhzAa
+   LzQNsoBppvJa3+ua2Fy/dtAah3XbutmTKPkEXr3H+E4qQKLjQe9nVusGx
+   AApVL4gKg0AnpszaNF1eJFA7U03fgPFJmWkeah3V24zTfq7Gb6yvr72R5
+   7R5MaIobLxn1mTmDwhg4Ra8/pI8aZEwPcbMQsHHnDe1UV0BznaEk5pfnF
+   A==;
+X-CSE-ConnectionGUID: iKtM2+zQTMG7mCKmjalCzg==
+X-CSE-MsgGUID: kb/RNa7hRjm5sErjaEIltg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7557032"
 X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="7557030"
+   d="scan'208";a="7557032"
 Received: from fmviesa003.fm.intel.com ([10.60.135.143])
   by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 10:47:21 -0800
-X-CSE-ConnectionGUID: MSRdSg6cSWimYdXp5+F6aw==
-X-CSE-MsgGUID: VbJBAIohT+OyNDpPEMTebQ==
+X-CSE-ConnectionGUID: 7Xxf8FNXSlGJveUXB/hGVA==
+X-CSE-MsgGUID: 55qgGTbHTEK4TvO+Y7sRmA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="17737856"
+   d="scan'208";a="17737860"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
   by fmviesa003.fm.intel.com with ESMTP; 31 Dec 2026 10:47:18 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjLBD-000000000YT-2bJZ;
+	id 1xjLBD-000000000YR-2OyS;
 	Thu, 31 Dec 2026 18:47:15 +0000
-Date: Thu, 31 Dec 2026 19:46:42 +0100
+Date: Thu, 31 Dec 2026 19:46:56 +0100
 From: kernel test robot <lkp@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- "Piotr =?utf-8?Q?Pi=C3=B3rkowski"?= <piotr.piorkowski@intel.com>,
- Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
-Subject: drivers/gpu/drm/xe/xe_sriov_pf_provision.c:59:1-20:
- pf_unprovision_vfs() asserts xe_sriov_pf_master_mutex(xe) is held but lacks
- __must_hold(xe_sriov_pf_master_mutex(xe)) or
- __must_hold_shared(xe_sriov_pf_master_mutex(xe))
-Message-ID: <20261231194354.zpGO3WT6-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: eltavine <me@eltavine.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+	Kevin Tian <kevin.tian@intel.com>, Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, Robin Murphy <robin.murphy@arm.com>,
+	Nicolin Chen <nicolinc@nvidia.com>,
+	Lu Baolu <baolu.lu@linux.intel.com>, iommu@lists.linux.dev,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] iommufd: Drop viommu refcount after unlocking in
+ veventq destroy
+Message-ID: <20261231194604.DOlHaw5o-lkp@intel.com>
+References: <20261231044508.58439-1-me@eltavine.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,41 +88,49 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261231044508.58439-1-me@eltavine.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   98540d5e5c12be07ea1ea735db8e9f76a9eb5b51
-commit: eb1980e4220b3a2c94d9bbf1ed5aefd4235cff72 drm/xe/pf: Change provisioning mode under mutex
-date:   7 weeks ago
-config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/archive/20261231/20261231194354.zpGO3WT6-lkp@intel.com/config)
-compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
+Hi eltavine,
+
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on b9e6e52465c9671bf006314041a9f8fd5277f9b1]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/eltavine/iommufd-Drop-viommu-refcount-after-unlocking-in-veventq-destroy/20261231-124508
+base:   b9e6e52465c9671bf006314041a9f8fd5277f9b1
+patch link:    https://lore.kernel.org/r/20261231044508.58439-1-me%40eltavine.com
+patch subject: [PATCH v2] iommufd: Drop viommu refcount after unlocking in veventq destroy
+config: i386-randconfig-r2111-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231194604.DOlHaw5o-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: eb1980e4220b ("drm/xe/pf: Change provisioning mode under mutex")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261231194354.zpGO3WT6-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261231194604.DOlHaw5o-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
->> drivers/gpu/drm/xe/xe_sriov_pf_provision.c:59:1-20: pf_unprovision_vfs() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
-   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:119:1-20: pf_reprovision_default() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
-   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:393:1-20: pf_bulk_apply_priority() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
+>> drivers/iommu/iommufd/eventq.c:233:1-26: __iommufd_veventq_abort() asserts &veventq->viommu->veventqs_rwsem is held but lacks __must_hold(&veventq->viommu->veventqs_rwsem)
 
-vim +59 drivers/gpu/drm/xe/xe_sriov_pf_provision.c
+vim +233 drivers/iommu/iommufd/eventq.c
 
-    52	
-    53	static void pf_unprovision_vfs(struct xe_device *xe, unsigned int num_vfs)
-    54	{
-    55		struct xe_gt *gt;
-    56		unsigned int id;
-    57		unsigned int n;
-    58	
-  > 59		lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
-    60	
-    61		for_each_gt(gt, xe, id)
-    62			for (n = 1; n <= num_vfs; n++)
-    63				xe_gt_sriov_pf_config_release_locked(gt, n, true);
-    64	}
-    65	
+   227	
+   228	static void __iommufd_veventq_abort(struct iommufd_veventq *veventq)
+   229	{
+   230		struct iommufd_eventq *eventq = &veventq->common;
+   231		struct iommufd_vevent *cur, *next;
+   232	
+ > 233		lockdep_assert_held_write(&veventq->viommu->veventqs_rwsem);
+   234	
+   235		list_for_each_entry_safe(cur, next, &eventq->deliver, node) {
+   236			list_del(&cur->node);
+   237			if (cur != &veventq->lost_events_header)
+   238				kfree(cur);
+   239		}
+   240	
+   241		list_del(&veventq->node);
+   242	}
+   243	
 
 -- 
 0-DAY CI Kernel Test Service
