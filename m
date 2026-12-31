@@ -1,89 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798749002;
-	b=we8iO/E3bPqup/JA295haKe1uD5HYMwoHM8bbJMEWaYG079KzLLR2hYO5MGuE0gi7GiE
-	 YY7VAiJmGzxVJSL69mvbWAdM2peRPDgfkMuOqgz6owb+2snjdJIsg39BUxliqOTgaYcnT
-	 3ndUehetR24Ixx1a6I2LgELn5uVL7WTxJVKOVRwvXEn9HSFe8wu51Sbbo5NcZvHIWgKJJ
-	 IEqvCose1FA2dOzuD5Qxngu2jcKskgfodmwH7pXu8TPJyiyjzLhE6wpYIMGoc26RkHdvi
-	 3X1H/uiI7g0R9tLByW20TnVspzsOmX9vZpOnlpSl8IayqCi/22Ykavz6Z3na2Q0R4bg==
+	t=1798749008;
+	b=Gnaj1G0pZ3jYlGX0VM/aWbmtJsVS06Chpc4Hx/KPuhUqb0P446P19bLCJ2K66Buzjq2Z
+	 gadJcphhCGgh82ZeMfJzB2Gql+pMfDwzUcsAMThQDPPZwEEXbvfibJPSPTCldMdFPa1Wt
+	 tWK3BEqqUJhV0Q/FhN3UPfQzILOzpgvNHAcbOKwDxsIl45/wmB4ZPof10V5xQ5+JbUmBK
+	 KFfYMmTv1s4FFd5YRWkqqe/ByYkumU3DdeDQSk7qhKkbSYtc+v7aK8UhSfXbZwx8ZMXwS
+	 /SJV82AEg7hW0EU1VHkWqMZkIQjZXNncn/6MBe0jVYRfuMUKNquFBHMAe6sNrCCsASg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798749002;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798749008;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=N86UAx19syVzxVJBA89MbRo9d/dTgUXyRz+GGmf2sQY=;
-	b=jboJ4uF3ARkgyzAy364vUPShXsccTTPx9Bq3WIuIyMuLLApfBYwmKct4RY0HAVBjcpL1
-	 ziOPDs8zy0gTjEupwLar5XPHLuweZJ03qYfCy+ODkInAH0EgJyXSwu1M4ICIlTauLQlin
-	 N6Fv/x1v3/pV6ZfCNhU4qzdEi5jSxJuGfWuev26XYWRVwVEmXLLxWyYZ5EVMuh5KO10iy
-	 UFGaakGwYuBFljPy8hVMfGxpAdH8qeXDNYh4Ky7vZuuBzqo/h+q7Rm7/nP3BCyEG6kbf5
-	 gQKk0tDYbakSDpDarP0H3uxUQC28xRPlH746tCj8LWCFW16JqCFrPIBnCtURv5GCXJA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pkAMwvNaddubRNmn46u0ZyPgqSdt16S2aPFegvJLICU=;
+	b=KQl3ODhYlkU6fImN15upXXsbFaxgM4sVzEagOnlgQp6Ox1hbTwQ8TZWrEhNr7NlWieLu
+	 QrndN0Cw7VpociJqEPlR2FWRNEbjB0XsVpsKlxoubn/F7ZcJBtUzIj88rqpCNUyA0EWtN
+	 WorTA8EApBLeF9axAB1bn9QV7Hc5plrHmuMBBiWX/Tkx2yiW6zIxJSFfYv+IWUmxMYxw0
+	 Wfzl72Hp/qCUDkCfIBOlD3J6Q+5RvrGnzugQ4o/066vyHTJe88dNqY5yYK4t0HuZxL6i3
+	 haoW8NrAyGtKl149LfopCTCUle+0ya+e+tBc/jCFHQmG23HRU83xNoZywimjfq7OaVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a3BTtF0L;
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C2L08kqT;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37240606A689
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 20:30:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37240606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09424606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 20:30:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09424606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a3BTtF0L
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1c00498b978so4852654c88.0
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 12:30:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C2L08kqT
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso15353887eec.0
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 12:30:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798749001; x=1799353801; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798749007; x=1799353807; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=N86UAx19syVzxVJBA89MbRo9d/dTgUXyRz+GGmf2sQY=;
-        b=a3BTtF0LBgi+p5JhtbzU+7eB75r+23iCeKywFZnUrZ3GQX9LpS1IxDTVn9O45E0siE
-         Ha/01KHMwhbsV03f07yJK2ja4XqvGdp+MsY1y7zJM9G+Io/9bPNbrgPA6RsX4hgOJ9JA
-         e17f3XboymDsWd0lNCyjVFAyjBY3HGO7dFovVRPXIUUBBEpqOafFrExrJwybnPjmNeul
-         TvPSl6mKogXT84dM393YamwubTSlhajAUs65Ikij/6lsHEs4AYNljNbWGQFezjiA14hF
-         qYvu6Zb1/587n+TgkQLOh4vRy5f2xc8sZPMCA871ZuCVzDHalKhu7wxAaOKLc0Q4Yvm7
-         EMyg==
+        bh=pkAMwvNaddubRNmn46u0ZyPgqSdt16S2aPFegvJLICU=;
+        b=C2L08kqTsKdWgJJL/os9kc9us49wkmoP8O3SdtduGioeeQWWJBmijU2amiNfcXuRgZ
+         1PS5JH9KAGd+iy9GYm3upTPijlc3iMRHrZLwxuE7IDDQp3f2E/G28ySHiek27edPWTb/
+         q5N1dFLcO/g1X+DSwLe27XrOIhhujo49bTWO0DuGzKzOF0L/2n3GtCU4SsdaAo3t/n8Z
+         KDzLlBFb2KD6ev/e+gDSa9FxpXBRVeYQ9cMEbD0Oqtyq9dFZvqS/VlLTQ2988TGp+pjG
+         o0oUDS41WAMPQLEgJrSyxuV/CV5Xpdqe41IHUamwjbb23xOcmmZlZ8CKGJnvN5ojfZ++
+         6TPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798749001; x=1799353801;
+        d=1e100.net; s=20260707; t=1798749007; x=1799353807;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=N86UAx19syVzxVJBA89MbRo9d/dTgUXyRz+GGmf2sQY=;
-        b=XLm5FtzqRLb7BshiE3yTb4J5QoDbln4AN5WlXeeQ3xADiHLGvuqDl/v1Ou10vQm+xc
-         oYKNan4Jv4wFTa9URpGodrUqI1jEmPbgsgCd3z9zQmDVNp+Hj+NsFa5q70lHGWzYrErj
-         XQDDIqh174JiAzF5y9+rrRqK52LvDzVulFLwioWONFZNpDwp2+X/sk6+NH3RbnuVHZey
-         mCnq4Ltv2CvGdB9yUfu/svfvmZb1BzKqH8ARIX9r0pUfK0wbWCS6EKlHvJo0yOkEVF9l
-         z/Rnvk6Io8b+1U6ZSrkcJnf73VJmpiMeNSBt3wLtEWWVjXlj0yDlbPupGU5mcUDImqxV
-         8T1w==
-X-Gm-Message-State: AB4q+uHfopt+LcoOfFTx9J6RO91zQDqKud/WMnDfePOm3IUkfBkVBhby
-	ouyvc4UbDe3uRHFrHygHgTudESrSz/GbuvTQQY4EA6tfz64LvLjWac+sjh+bo+rjqdY=
-X-Gm-Gg: AZFdTZdAcArzqjjYj/0RKH7CBLGzkLaA5X8QcDPcvc5D7FskWz4QWbHP7OyxdlNnHIT
-	HOztmSmKeEfL+7HiR7XIIeNXVJ7xbZ0Eudoa1Wny27yTAceBwehRIZCqiqdl3/23KgMloHHOxVA
-	MsVMCoa/XlPbxNqpxeTgzrBnfMVx5/EDfS73qjlx/iAlM5cTrd5OGM96bdfuyxtuQ2iBvoWZC84
-	QR/kPupOU2/NXxfJSitkViaoO41ABxSzD+JDu56B9S7lRyUcntcfopj/ghgK4qfWBl1MNVeHgi9
-	jLF8sRs8aCMWIjHsJQPW7ykSlHNLTQGSo4JAJjqaf6JnD/E5fu/yJWBPECGs3tXFhdY9ZeT1ozj
-	z9H5CTZijDoHu8rxjbJfLFfP0CjHYBxnbv+h4pkAlFQS2l1bD8aeRQ5gZAFKhct+Jv++ghBxi+i
-	0o4mepOda+UaRXTqGyCSipPScfn8dFrdv3wJpUA1nljvyJW2ZlNDv2JksIjHmeknOWgKyaPObAd
-	DHxtLZFZsd2Otduknkt5xiXiwL13tiWa43Zuw6WgWvuA9iehhg4LRoZFwvT+F17hE2/lvWARWE1
-	QJCj4oFuVGjMwxw6F69D36bSPcDLzF3x6lI=
-X-Received: by 2002:a05:693c:8604:b0:38d:289d:b304 with SMTP id 5a478bee46e88-38d289dba0dmr27045653eec.1.1798749001186;
-        Thu, 31 Dec 2026 12:30:01 -0800 (PST)
+        bh=pkAMwvNaddubRNmn46u0ZyPgqSdt16S2aPFegvJLICU=;
+        b=V0KqWy89vy/oWuut0YJH1G+0tdAhbXTFB0H0V9iCIo6WNPsm3j5oTS77pteM1gHU1r
+         UKJ2yA74eI10+hqEAIgfvDtQxEZ/1tjkXQQkhZdRne1U1ZTn5dGTuan997CF7S6ZMtxF
+         56ThvQxwX/zDWUy44dYhcwS71vSGNh8P3r5yL7IortRuhhcS1nJctqCnl56COsDon51T
+         GZH4Rwt7cYycEN69ZwVRdelTYHNeyjN/zQ4PI29CddljhutGNFU2Na4aS7ctlDnxML+2
+         cr1N9LJhNz8pi1QpN959qFPM5xGd2N7GQ+S5KU5h89yp50Mv5sG0HwVk/h6zqtELA9+F
+         bRHQ==
+X-Forwarded-Encrypted: i=1; AL+hErEzaNme3UX8qBmR+QZV9AFhS4AzjYNVO//sSgKNLjr6Sz+YXR2xVheG+sBo+2+Kkk3Xgfyfta72YGMqLPs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG0xOtBCQF0B3Y9toUVsgRmKXTjKRXF7nwtUm0jW7470ylo0tEH
+	DpAWc1rMxa4VeiEfvKJfxd+IbGZfYV1z9hYL+Dy61uUZKT413vJScOFX
+X-Gm-Gg: AZFdTZehS0BTVfGnSBjC118M8ym62nRcMXg3meiSFLtGsvbHw7b78HGZEAN6LI/AzZt
+	bVj1I9vOlG8I1fQ72z4jI4w5zLGLP3y+7sdZBHvZKRCo89eyphTfya5Ddx3ET/DSUF1SpebxSTI
+	rHHMBeAu6n1vR5ZO3/fKyWWOFMaMUjTAGPXTdaYIZneZ8VwmFGYWPDUG8fl+XBrcgskpM6n91nh
+	xOHMyo8Rj8GhftTj9tQfP2aY91N9iNNyJpgd/34uibwecMMQzjKOAOShQosS31YXGrZM+nb7S/n
+	KcdQduNavFf5NsIXykblE5jQRX0BfKUgmnVUFKdqxHZCgs+M93mPzXWQW1hDTU8XcrtRouklgzv
+	YC4lt/42bBF/mgkxe0jr9bvk+SLUSeicZfFq8Mx5SlghkpRvz1sGcmUK8oiioLpalSh9VW/pnEe
+	uE7zoHXEtp7RFy8DamoAV76In6R+7Mf/31/5WtazdNIHBdmpUcyjK+rXj4sqwh/DT0KXjoEdjxt
+	RYO1P/wef+xe2dO/PzEa80QvDqNyIlsZM0zfPkcbLR/yAxJeURsJnQRd6Z7GowxQnEoj3+yMkUm
+	sLVhdJCghU9PKWY9edHYNqmkq1HJ+KZiDuk=
+X-Received: by 2002:a05:7301:4181:b0:38a:3d57:ad5 with SMTP id 5a478bee46e88-38b2785b111mr47493174eec.11.1798749007028;
+        Thu, 31 Dec 2026 12:30:07 -0800 (PST)
 Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm73133058eec.27.2026.12.31.12.29.58
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm72740811eec.20.2026.12.31.12.30.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 12:30:00 -0800 (PST)
+        Thu, 31 Dec 2026 12:30:06 -0800 (PST)
 From: Yuansheng Yang <0xbeac@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org,
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] tty: n_gsm: shut down timers before releasing DLCIs
-Date: Fri,  1 Jan 2027 04:29:56 +0800
-Message-ID: <20261231202956.3226757-1-0xbeac@gmail.com>
+Subject: [PATCH] tracing/osnoise: use xchg for timerlat kthread release
+Date: Fri,  1 Jan 2027 04:30:02 +0800
+Message-ID: <20261231203002.3226915-1-0xbeac@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -96,71 +99,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-gsm_cleanup_mux() deletes gsm->kick_timer, t2_timer and ka_timer before
-unregistering devices and releasing DLCIs, but it leaves each DLCI's t1
-timer alive. A concurrent t1 callback can call gsm_dlci_open() and re-arm
-ka_timer after the mux timer was deleted; gsm_mux is then freed while
-that timer remains pending, causing a use-after-free when it fires.
+stop_kthread() clears per_cpu_osnoise_var.kthread with xchg_relaxed()
+and does not hold interface_lock, while timerlat_fd_release() still uses
+a non-atomic check-and-clear under interface_lock. If stop_kthread()
+runs while release is between its check and put_task_struct(), both paths
+drop the task_struct reference and release also overwrites the NULL
+written by stop_kthread(), leading to a refcount underflow.
 
-Shut down the mux timers, shut down each DLCI's t1 timer before releasing
-it, and reinitialize the mux timers when activating a mux again.
+Use xchg_relaxed(&osn_var->kthread, NULL) in timerlat_fd_release() so
+only one path takes ownership of the task reference.
 
-Fixes: 72206cc730b5 ("tty: n_gsm: add keep alive support")
+Fixes: b484a02c9ced ("tracing/timerlat: Drop interface_lock in stop_kthread()")
 Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
- drivers/tty/n_gsm.c | 25 ++++++++++++++++---------
- 1 file changed, 16 insertions(+), 9 deletions(-)
+ kernel/trace/trace_osnoise.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/tty/n_gsm.c b/drivers/tty/n_gsm.c
-index babd9df..8cdb241 100644
---- a/drivers/tty/n_gsm.c
-+++ b/drivers/tty/n_gsm.c
-@@ -3142,22 +3142,25 @@ static void gsm_cleanup_mux(struct gsm_mux *gsm, bool disc)
- 		dlci->dead = true;
+diff --git a/kernel/trace/trace_osnoise.c b/kernel/trace/trace_osnoise.c
+index fbba422..51ad5b8 100644
+--- a/kernel/trace/trace_osnoise.c
++++ b/kernel/trace/trace_osnoise.c
+@@ -2633,10 +2633,15 @@ static int timerlat_fd_release(struct inode *inode, struct file *file)
+ 
+ 	/*
+ 	 * We are leaving, not being stopped... see stop_kthread();
++	 * Stop_kthread() clears kthread with xchg_relaxed() and does not
++	 * hold interface_lock, so take ownership atomically here as well.
+ 	 */
+-	if (osn_var->kthread) {
+-		put_task_struct(osn_var->kthread);
+-		osn_var->kthread = NULL;
++	{
++		struct task_struct *kthread;
++
++		kthread = xchg_relaxed(&osn_var->kthread, NULL);
++		if (kthread)
++			put_task_struct(kthread);
  	}
  
--	/* Finish outstanding timers, making sure they are done */
--	timer_delete_sync(&gsm->kick_timer);
--	timer_delete_sync(&gsm->t2_timer);
--	timer_delete_sync(&gsm->ka_timer);
--
--	/* Finish writing to ldisc */
--	flush_work(&gsm->tx_work);
-+	/* Shut down mux timers; live DLCI timers must not re-arm them. */
-+	timer_shutdown_sync(&gsm->kick_timer);
-+	timer_shutdown_sync(&gsm->t2_timer);
-+	timer_shutdown_sync(&gsm->ka_timer);
- 
- 	/* Free up any link layer users and finally the control channel */
- 	if (gsm->has_devices) {
- 		gsm_unregister_devices(gsm_tty_driver, gsm->num);
- 		gsm->has_devices = false;
- 	}
--	for (i = NUM_DLCI - 1; i >= 0; i--)
--		if (gsm->dlci[i])
-+	for (i = NUM_DLCI - 1; i >= 0; i--) {
-+		if (gsm->dlci[i]) {
-+			timer_shutdown_sync(&gsm->dlci[i]->t1);
- 			gsm_dlci_release(gsm->dlci[i]);
-+		}
-+	}
-+
-+	/* Finish writing to ldisc after all DLCI timers are quiet. */
-+	flush_work(&gsm->tx_work);
- 	mutex_unlock(&gsm->mutex);
- 	/* Now wipe the queues */
- 	tty_ldisc_flush(gsm->tty);
-@@ -3194,6 +3197,10 @@ static int gsm_activate_mux(struct gsm_mux *gsm)
- 	else
- 		gsm->receive = gsm1_receive;
- 
-+	timer_setup(&gsm->kick_timer, gsm_kick_timer, 0);
-+	timer_setup(&gsm->t2_timer, gsm_control_retransmit, 0);
-+	timer_setup(&gsm->ka_timer, gsm_control_keep_alive, 0);
-+
- 	ret = gsm_register_devices(gsm_tty_driver, gsm->num);
- 	if (ret)
- 		return ret;
+ 	mutex_unlock(&interface_lock);
 base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
 -- 
 2.53.0
