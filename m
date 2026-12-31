@@ -1,62 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.120.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798746625;
-	b=Vo2X9ePq/j5q47bvFQnumAj2E3676pJZHpgoNVzzikLH1wSAzSUuJ1LgEOKVATn4j6xw
-	 MDopr/4YTUSpZ+cWF0vWi8Rrie93FcX7MDp4Cz/NIC/TUSvyNbEsX/u34wa1/3+kAQ7r+
-	 UBWGC/6L94/j1yZg9l1NpaBnUZOPLi8vrfSrBM1ipjKN40uCl0+uyolozTSh4JOx2FbyA
-	 UtkW6L1SP+Vxd/ocf+crcQBdIKS43vfQ7+PL2BOOdowHS7uk9vTtpWZSO5XXTSkHtoiYq
-	 Ljc3VjA1eXqRFViMxpv8wj11tcmN/ZyVHVmtlJfrpnySmlteuC/LoTwTVcPkJb/48ow==
+	b=Tcijyf6CiHcFcenXt381xVgOP4clixOVtiOtparXUFviYCURdM0+2mFexj3EpcHQIgqU
+	 kSWO/B5OvBNJ3Jw0dUcp1vZaJeGIi7Shc2cWFUI4wwdpk7Nm7MFMaYhj9jNb0YEs9MUJv
+	 ecgvpcZ0TRB7WAtlGZdPhT2+I32WeHnSgZ3IQylACvXakjcuLj5ZAC+M+ScOeqo/NUt/c
+	 CFe7gnkBd7kUOTIVXBuDKpHZ2+SlbTZxNSLXPYtCFaCeFDcl1FJLb+JnqbsGpSRl7HZup
+	 /DFo1t+kWmstvM6IX2GS8vkcX8zwORqpo3QCF0LNa7DPY3B4z2zafFPf2enAY+rEvag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798746625;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-Id:In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Spam_score:X-Spam_bar;
-	bh=TWe4CGrvbaRzfYXnunh+yj9Qs3xPiaPz0NyP/lH5Nic=;
-	b=O54cMyFzG6Qu3yufB61JawT7CCSfab8HP6R8FWgST+x9Aa5JQgESTnv4Rl6NeMMua8CH
-	 ++wIss05w++W8hIYQvcEUagJCg35b/IWkIZadgh56TmTuSpfgIPJmXfDeq0S4snVFXNB6
-	 /BQnPiZ6nl2hJRaI5QXPasKxppIbvJX5+ief6hEbYskMDllQyLpTQYPidedAF6UumQ7Uv
-	 SWq4mWLNURqOIjoCd8SaEbSvRxhE8bCLbvweXNkjQrWoA8CumCfdgkF4qsZwPRWdnduei
-	 YjsYvEUk7zr48lumTWLijoPBKN71V0rJ+wmaUqkFKtrt/g5XPtxIhe30FVtG3lKZipw==
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/h7z2YXVTYdyKcfooRqGjT439ze25awQ8/bIBXb765k=;
+	b=o9JCo6R5Oh+IluNZoNN6AHH3xPLuut0r7nfl7bcO/auDXRKDpvmi9xUbSa7ow+zUangO
+	 DcdVhUCNTVACzllxxELXMMSZ7bPBtKZhjgub9UIVqXXm+1L/pFMh8jz22+dnx2Rz95rJX
+	 ++CIPvG1D8KfSDUL+ZQrLmoHiavFSAGg2n6PJ+DA5btzi3XaUZyMruje2w44LC2dCjm92
+	 e93ZhX7rtMIx3WCeKasRRzCQihwBuhOJEC3X771IS4us9AGY1rQDzDVYEBIB10L3TOd6Y
+	 oczl7icUpIbrtFmg7v7QR41Uv2Szr91V/e97Q4DqAWipdrmu+GORNYOwarkirUn77DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hugovil.com;
-	spf=pass smtp.mailfrom=hugovil.com;
-	dkim=pass header.d=hugovil.com header.i=@hugovil.com header.a=rsa-sha256 header.s=default header.b=LqiKD4WM;
-	arc=none smtp.remote-ip=162.243.120.170
-Received: from mail.hugovil.com (mail.hugovil.com [162.243.120.170])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AV+mHG+R;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BBC5606A31F;
-	Thu, 31 Dec 2026 19:50:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BBC5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hugovil.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hugovil.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9931606A685;
+	Thu, 31 Dec 2026 19:50:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=hugovil.com header.i=@hugovil.com header.a=rsa-sha256 header.s=default header.b=LqiKD4WM
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=hugovil.com
-	; s=default; h=Content-Transfer-Encoding:Mime-Version:Message-Id:Subject:Cc:
-	To:From:Date:subject:date:message-id:reply-to;
-	bh=TWe4CGrvbaRzfYXnunh+yj9Qs3xPiaPz0NyP/lH5Nic=; b=LqiKD4WM8z2RNo6d3Dlgi9jvFN
-	ow/3YuSqbO1z+0VPyALjsKiBjUmlKL7vfktZwZsf7JxNoxL9I1lqWO79QGK8cNWfEq10E1iFnM3Il
-	Pypvi40o3jEheqHvcLmaPwdmgftncALFJZ7kBac4N0XBZJFOVHZlaCKa8MM39sRLDvfs=;
-Received: from modemcable061.19-161-184.mc.videotron.ca ([184.161.19.61] helo=debian-acer)
-	by mail.hugovil.com with esmtpa (Exim 4.98.2)
-	(envelope-from <hugo@hugovil.com>)
-	id 1xjLV2-000000004Xq-0rD0;
-	Thu, 31 Dec 2026 14:07:44 -0500
-Date: Thu, 31 Dec 2026 14:07:43 -0500
-From: Hugo Villeneuve <hugo@hugovil.com>
-To: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: linux-rtc@vger.kernel.org, linux-kernel@vger.kernel.org,
- bruno.thomsen@gmail.com, giampiero@sferalabs.cc, p.rosenberger@kunbus.com,
- antonio@amsobr.com, Hugo Villeneuve <hvilleneuve@dimonoff.com>
-Subject: Re: [PATCH 0/4] rtc: pcf2127: add support for battery low voltage
- detection
-Message-Id: <20261231140743.f7924e68c84b712b9206a7f6@hugovil.com>
-In-Reply-To: <179850444180.2685085.13963098161459381260.b4-ty@b4>
-References: <20260311200237.3531981-1-hugo@hugovil.com>
-	<179850444180.2685085.13963098161459381260.b4-ty@b4>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AV+mHG+R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFAEB1F000D0;
+	Thu, 31 Dec 2026 19:50:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798746625;
+	bh=/h7z2YXVTYdyKcfooRqGjT439ze25awQ8/bIBXb765k=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=AV+mHG+RrPtrdog9gWIsC82Os5rEYLwI7gvkis7cu/BP7CWCyWtV2JhuJBPOcY6tk
+	 e98mRl09M+DWqxr53r689/fA8gY0ei4bMRXQJIGTtu1xdir+wICI1OkdyBQ3kpVnV0
+	 s5fWf/UVw2dkWPOUmTbmwBOZcW4lLqi3Bg8XJqasVcV1iob0QnBngtsUQc6kwY9a+U
+	 B1aaNsXUwyXUDoThANd3pcEwKwaYhGNoITobv9fI0cudCPrQM2ozlixi/gthausulE
+	 vkgCGKLlieuM1LYJdXQnAzKwDprrHsVUDNdDOktQ1cKlQhr9bjzRPumYuxMBMJgSHk
+	 85kxsYvIl/FqQ==
+Date: Thu, 31 Dec 2026 19:50:10 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Olivier Moysan <olivier.moysan@foss.st.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, Stephen Boyd
+ <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet
+ <jbrunet+clk@baylibre.com>, Philipp Zabel <p.zabel@pengutronix.de>, Sumit
+ Semwal <sumit.semwal@linaro.org>, Christian =?UTF-8?B?S8O2bmln?=
+ <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, Arnaud
+ Pouliquen <arnaud.pouliquen@foss.st.com>, "Liam Girdwood"
+ <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, "Jaroslav Kysela"
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ <linux-iio@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+ <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+ <linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
+ <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linaro-mm-sig@lists.linaro.org>, <linux-sound@vger.kernel.org>
+Subject: Re: [PATCH v3 08/12] iio: adc: stm32-mdf: add dma buffered
+ acquisition support
+Message-ID: <20261231195010.73d232cd@jic23-hlaptop>
+In-Reply-To: <20261215-upstream_mdf_v2-v3-8-62589170d6fd@foss.st.com>
+References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
+	<20261215-upstream_mdf_v2-v3-8-62589170d6fd@foss.st.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,43 +75,112 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-X-Spam_score: -2.0
-X-Spam_bar: --
 
-On Tue, 29 Dec 2026 01:35:37 +0100
-Alexandre Belloni <alexandre.belloni@bootlin.com> wrote:
+On Tue, 15 Dec 2026 18:38:13 +0100
+Olivier Moysan <olivier.moysan@foss.st.com> wrote:
 
-> On Wed, 11 Mar 2026 16:02:26 -0400, Hugo Villeneuve wrote:
-> > From: Hugo Villeneuve <hvilleneuve@dimonoff.com>
-> > 
-> > Hello,
-> > this patch series adds support for battery low voltage detection configuration
-> > for RTC devicesm, with specifc changes targeted at the pcf2127/2131 devices.
-> > 
-> > The origin of this patch goes back to the initial commit to add support for the
-> > PCF2131 device. On the PCF2131, the battery low voltage detection is disabled by
-> > default at the hardware level, contrary to the PCF2127 where it is enabled by
-> > default. Because of that, a lot of people are stuck with a PCF2131 RTC device
-> > using a battery backup, but unable to use it!
-> > 
-> > [...]
+> Add optional cyclic DMA acquisition with buffer enable and disable
+> operations. Push completed DMA scans to the IIO buffer or deliver periods
+> to a registered consumer callback.
 > 
-> Applied, thanks!
+> Add the buffer watermark callback to size a cyclic DMA buffer with two
+> periods. Limit the requested watermark to the available buffer capacity
+> and reject invalid scan sizes.
 > 
-> [1/4] rtc: pcf2127: remove redundant break statement in switch-case
->       https://git.kernel.org/abelloni/c/c6b661ce3327
-> [2/4] rtc: pcf2127: add pcf2127_pwrmng_get/set
->       https://git.kernel.org/abelloni/c/6ecd6f0f5550
-> [3/4] rtc: add battery low voltage detection feature
->       https://git.kernel.org/abelloni/c/e3e4ce2c49a3
-> [4/4] rtc: pcf2127: support battery low voltage detection function
->       https://git.kernel.org/abelloni/c/d06168a93339
+> Set up analog IIO buffers when DMA is available, retaining direct-only
+> operation without DMA. Keep internal TRGO triggering for synchronized
+> and interleaved acquisition.
 > 
-> Best regards,
+> Stop active buffers during system suspend and restore their configuration
+> and acquisition on resume. External timer trigger support follows in a
+> separate commit.
+> 
+> Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
+A couple of quick comments as I'm running out time for 2026 ;)
 
-Thank you!
+> +
+> +static int stm32_mdf_adc_predisable(struct iio_dev *indio_dev)
+> +{
+> +	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
+> +	int i = 0;
+> +
+> +	stm32_mdf_adc_stop_conv(indio_dev);
+> +
+> +	stm32_mdf_adc_dma_stop(indio_dev);
+> +
+> +	regmap_clear_bits(adc->regmap, MDF_DFLTIER_REG,
+> +			  MDF_DFLTIER_DOVRIE_MASK | MDF_DFLTIER_SATIE_MASK);
+> +
+> +	stm32_mdf_adc_stop_mdf(indio_dev);
+> +
+> +	while (i < indio_dev->num_channels && adc->channels[i].backend) {
+> +		iio_backend_disable(adc->channels[i].backend);
+> +		i++;
 
-Hugo.
+Smells more like a for loop with early exit.  Brings i to local scope.
+
+	for (int i = 0; i < indio_dev->num_channels; i++) {
+		if (!adc->channels[i].backend)
+			break;
+
+Same applies in other locations.
+
+> +	}
+> +
+> +	return 0;
+> +}
+
+> @@ -1499,10 +1805,64 @@ static void stm32_mdf_adc_remove(struct platform_device *pdev)
+>  	}
+>  }
+>  
+> +static int stm32_mdf_adc_suspend(struct device *dev)
+> +{
+> +	struct iio_dev *indio_dev = dev_get_drvdata(dev);
+> +	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
+> +	int ret = 0;
+> +
+> +	if (iio_buffer_enabled(indio_dev))
+> +		ret = stm32_mdf_adc_predisable(indio_dev);
+> +
+> +	regcache_cache_only(adc->regmap, true);
+> +	regcache_mark_dirty(adc->regmap);
+> +
+> +	return ret;
+> +}
+> +
+> +static int stm32_mdf_adc_resume(struct device *dev)
+> +{
+> +	struct iio_dev *indio_dev = dev_get_drvdata(dev);
+> +	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
+> +	int ret;
+> +
+> +	regcache_cache_only(adc->regmap, false);
+> +	ret = regcache_sync(adc->regmap);
+
+This stuff feels independent of dma buffered support.
+perhaps introduce it earlier.
+
+> +
+> +	if (!ret && iio_buffer_enabled(indio_dev)) {
+This might make sense in later patches but for now
+
+	if (ret)
+		return ret;
+
+	if (iio_buffer_enabled()...
+
+> +		/* Issue TRGO once all filters have resumed and are armed */
+> +		adc->resume_trgo = true;
+> +		ret = stm32_mdf_adc_postenable(indio_dev);
+> +		if (ret)
+> +			adc->resume_trgo = false;
+> +	}
+> +
+> +	return ret;
+> +}
+
+
