@@ -1,101 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798679495;
-	b=1oN1+MD5Y6lu//gNyLJeJuAaBMNdHeYKTqdAUOnGH15bgwAV/NcfVq7IHx+tEGTYiJ/r
-	 eXPBfDDMi0AMBTebxAv89Yy9zdfcX35/zMS6EharxgSfka2G2OJXYKjkoyYD95aPwAGrp
-	 Uncu5rNRBDdQ5ZQWuZFEfuBf0mZYUiXUyf6N/D2sK4+2WOWLnZiY4AMhY5ZNdPvae5UD9
-	 mSXFZoSMJpYA0bH1Iv5U7hTuEc0Mxl8PkcneR8ExIjhKZMqXnqKIbAzcbk4oAlP0JQP7z
-	 h9bAdjo4isqsdnQ9op6Yqj40DJS1qM1NZOqfyM3fyRvTwc20D3cq33PZtRZGE/W3D+w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798679495;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=d/7hUBY2J8qwAa4NKG+3DcjDaQzg7kpcANlSQ1xbzZM=;
-	b=TyyKeOpgF8RfcSZRLo3KeKtx0ZzxOhqupRB+h/laTAP9EOLoYEUDkk26m05bn63IGF5e
-	 WyihC7r+VbHcUEUIvFEQXapF1IzjYS/sTGLJFD6WmdrZmdNkNwMEkWvuOOUmCq55FpUyz
-	 zlOcgyXVXTOgwvRfuGuY0Nuai8RdDuzPFj1qeD2MJE3Y/c2DaoT4NlLS24jUfutV7BC1O
-	 hNokeUWCmM2FiODvVKy9ca96zdOyn6R1Duitlq/1FwmT+ac0r1FgQ0F8Cem1uylD/266q
-	 BN4QNlyxfb94QCn8r0i/PPnCjIJt8ahfiVfUlZBMh0+X1EItFwiWpdZlw9EJ138fv1Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FcEhbvbQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798679723;
+	b=E+IGb9dkdazpt/QoRg7MPAxpatg4OBkttjwEYfY2KWHJmtU2NLXo8U3Z4HBkiXA2M7GS
+	 CLif0Vcif9tXfNb4Fm4VlVrenhWsH/x4HeS3C+JIjuZF62fcgqmatiAGR3qNgoS0/k/8X
+	 hmOvFZ84dips/E4Ov0/iLqn7Ur97dBPl1638beZyUOuprdoUo/Ow+zPTiA0i0VHOI2X8A
+	 ljHZB/eVLWxXXsZOvlOx9t24JOUeHaN8MWGI0J9oatvfboUDyq8BpPplOxixpMN029M1q
+	 UuGe3BtNptVKKRl6IeSPn2Ok5JhISuCeDtTuayHO6pKbBhl3M+Gn86VjJWRFldTpgKw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798679723;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=JKgiXbWAnDlhC6lBy892E0tJu50tF1AoD4KS4aNFCjE=;
+	b=tawgRcuVpLtJiUiufbhIJH8tx0Pvs9pwhmkBiU+98ZSvrYe+2zsVLm6KZQEHQ30UBYHo
+	 xpd/EiuJrJsArvIwxZ2NiHmQ/CpI6XvBhRZ3aJQAiUUFoRNo+iAHBVvxqDfEiqGo+L2QI
+	 ZEap0xFJsYG1GtZpR7e5zu+PK/nNDnXmc7cusgg6WSmjhA1gnXKZKTYhVTyoJBrZUtTy4
+	 TUXIE+u5D9Ikif9MEqcsK9X7L4Wvg1GSdLcFpADgqhq4dvCaqF7qHwD5tVgWNRtsVBEF5
+	 YX0mrCGNvRPdGM9FYyS3EmPoLGjBt2WcsOD+66BzUY+Re/ljkUk88T2syiM1yt8z5Lg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=eSMNTRBU;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F0BA606A684
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 01:11:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F0BA606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F150F606A31F;
+	Thu, 31 Dec 2026 01:15:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F150F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FcEhbvbQ
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so8293923b3a.0
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 17:11:35 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798679495; cv=none;
-        d=google.com; s=arc-20260327;
-        b=B+c9QI0iZqwFeD6bAgdE3ZCsN79AvNAQmYufA0xnTqwDI/ylih9r2s1YT2vboqXEWM
-         y2MXu53TI7LSnkERKbhxDosuZnjsZKV6Mw+wHFsmltir7a0ppBAO0hxC/HymBtuNy5fa
-         qboaDwhXo5IyVCVaVr1aFflfy4IeqhvCjhXn85MiLsT+e/eSnlpMshj+yH8sjegOk38O
-         KnFNszR5TVORsMT0XU7UFy/8IRJ8a8pWQBlwVRA6FHo7EfUUox/QqOteAiaZPuzbqVci
-         +6dNj+CaIvJKPsOyZE6nMDC2KvS/qOPGOpgywCqbQAo/qbm4BMJ3ZgLBWEqtBDoXu4CS
-         jTww==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=d/7hUBY2J8qwAa4NKG+3DcjDaQzg7kpcANlSQ1xbzZM=;
-        fh=DcIFScAMEFsJUMRg9cC2+1wNfEWphufSZQYPW5gdvEs=;
-        b=omiJ+XQxZegG+AvKwSgds9d25f3PKzNNZ5tlJKZkgEqkxSKHzwNARCsBexrwTYHVAR
-         GhAitaJMD7MZMfWMqGjCmzibN98aMR/O6aAZVS9Q7OG/Aospy1hdwD+YOTtSyVhcJQPF
-         g6dzSUHcKJsNWiMtZ/nS+nW8aZNHtJuMNJKetXaN0hAYybjYvOvDOH8r8mO5xXQ1zPe1
-         AMbqXsV4mAluxu0AzSaAUTQ+3+EgnvwxIoWpSBCCFInVZJzg5ObyxXfh2KsMwTrR3vJB
-         y4C9Yg0MMEglwBo+Q6htHbkljRMfzN/CgO3PfYisra3jyXESsHVY44KV80CP3sTRPIjC
-         M84g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798679495; x=1799284295; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=d/7hUBY2J8qwAa4NKG+3DcjDaQzg7kpcANlSQ1xbzZM=;
-        b=FcEhbvbQ5NPMpsNwELSqKw/pqIytInuPfI/P6OKKy4Jq7pNpfMGNN9r7DXBRaFpUFJ
-         osyYq0yr8otIOJrxn1w7Jbi0tf0GpblzVy9lJ3JwUgOlcwr+8y5wUaKm48O65Cd/vp7A
-         H3+vUyKkphT8rYe+8lM5/3I16CzDWRLgCY3Zb9ep8AZPanXcnGVmcHEbGe21IHJhY5kw
-         TRS4AunhDsk3WKBE++y8xMRKLez85uWPMSVPMAHsuDL3dmlUxu+9aK/Dbr2JvF6N7JpS
-         BMG9IzFd7rzSrp9jI8QWZ18uw8i5a5cutGH+7lWGkJ+yKAYwoXqYTCzmdCnSoxAGArKI
-         R6IA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798679495; x=1799284295;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=d/7hUBY2J8qwAa4NKG+3DcjDaQzg7kpcANlSQ1xbzZM=;
-        b=ZAW6UWlqLH5hL1NFhhqRi2GuAfti8mn9BQ9qh8pKL1/eFpnlH233VFW5XtdXWuiNcu
-         fttoF28z3xCk/p2yrd6TVIUHTogBZhjUoXxSw+GtgscYidxcKV94ryE0omuvwgW6ehIn
-         EL3/fxjaEHMujuyPYZkRrlR1JAc+m0WR5bs7LhbBa0ieL+6sg4iudy6mTjYWjZtJKPda
-         P3IJ+TDKmtYwDd7ZRsf/snoOx2VorWF/7jTB61Tazr+Cyj2jcwdSnOiHQ0Jg9uz2E8Ls
-         GeVjm9IAYJGfhtc/tkFZtTubXemg4W4YOt+tMCwPMzr5lR7P7ijMYFL/eZmEcGaW+6jO
-         +9oQ==
-X-Forwarded-Encrypted: i=1; AL+hErHVqc8c0a18aiJEuPnamhYr/kr2UEdbKkOhqpVmuq1alejp05bckm3lqRN9boE2DClas+3bunBROobfK7Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGN+wX6Ixh8TPKcb4rEOI9MmhoR4pJOTSWQv2xozMM2c5u1kdUN
-	1bSX+YdeAWpOjdFqROSr7nGgm0RvKGl9i/ePeHgtvKxBO7ow/qASQbz+ba5iOahZ7Wub3G/5Orz
-	EqlFiwydHHCWvVUJDAgUIGfc6Q/k9m6M=
-X-Gm-Gg: AZFdTZfSUNH/L2zIrIUlwjFsMLLvsOCuvDsRhuoL7jCGY1QGNgVzBYugYOhJv2oEM5/
-	kuWGYIi7XfGh3DQtwCXQtg4hblELqyY2A+Yga2545jSnTByCmB26SPiVhQAwSoXyZb3aJ089uT7
-	QIMc+KRw5hL8ALg6v0eD3EN1eZE/czNPaJbGYuyJnrLeLm/lq/SogegSaC0nEvdkewModKhAdh+
-	njxgtTgajsAXHWCiNve+f1KDUrK0l4KCbKuhZeN8lJOFX3mDyrw7cMKyxnYedw57kC39nXrgZx6
-	t+dl/7LXUCZ8SDp5+giYiYFrQyKz1YyY18+5gvYNG5+6OtgaQfUekST5loY74LgPEoRAoZOEpHw
-	w2YJoPyZfsu19w7hTprmEOe6GleGd4k1Aa+40KOIGyBiAlKkcTW92XeS3A0wE1unQ06gifu51FE
-	nywz437LTvILkyefL3M21cDdu4bkdlLkBqAHCZKWxrobKIL+JPce624A==
-X-Received: by 2002:a05:6a00:4f93:b0:879:2178:b312 with SMTP id
- d2e1a72fcca58-8f274dca539mr21648798b3a.21.1798679494706; Wed, 30 Dec 2026
- 17:11:34 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=eSMNTRBU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1798679714;
+	bh=kzyoFCYUNwbsMcCq0OEJxdy13Qc1IHAPGfYavnf9AiE=;
+	h=From:Subject:Date:To:Cc:From;
+	b=eSMNTRBUjN0d+9Sm5kHlRq330ghqdj1lGYDOcdYcj3O229v32xBP8p94dJ6yqZWNu
+	 SB67TQ5mrCnr3EgJLGkgwvYz5AKh9ApYC+S2Z9ihlDDuid4d8+znjA6OIqsotnuMAo
+	 NPeFeuXy85Ftd7PlF20yubokxNWRKTnHbuZNZimqK9ezoRbEgx14aSMjmgVYeGWXTr
+	 HhIO7X+rng5J4CbHJpTIPHY1bSajYvgmgT/UrcnsWljMLe+D78Uwhg83YhEd/zAJpK
+	 iJZ6DvWDi7VjbCeZDYccBJ0v2kNg5RlCyS3Xz4luqVSbJW50UCHYZMPOZ7P5Kii/IZ
+	 jfYYUXpuuDLpA==
+Received: from localhost (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 951C417E04D0;
+	Thu, 31 Dec 2026 02:15:14 +0100 (CET)
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Subject: [PATCH 00/11] drm: Add HDMI Auto Low-Latency Mode (ALLM) support
+Date: Thu, 31 Dec 2026 03:14:11 +0200
+Message-Id: <20261231-hdmi21-allm-v1-0-e7318ba37732@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,115 +63,199 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261226235438.466890-1-austin.linux@gmail.com>
-In-Reply-To: <20261226235438.466890-1-austin.linux@gmail.com>
-From: Xin Long <lucien.xin@gmail.com>
-Date: Wed, 30 Dec 2026 20:11:22 -0500
-X-Gm-Features: Aa3M54rmzAxIN9OFmO7dXmTlPycObtzFfySabwBZzPo6lqbM-onFvN2FV0xP4sg
-Message-ID: <CADvbK_cojusAiNF8j4os4OySWirK7FF85MR95F_JmbCyQp-nMQ@mail.gmail.com>
-Subject: Re: [PATCH net] sctp: take the RCU read lock in sctp_bind_addr_state()
-To: Austin Schuh <austin.linux@gmail.com>
-Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, linux-sctp@vger.kernel.org, 
-	netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, Willem de Bruijn <willemb@google.com>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw5AMBBA0V+RWWui4xV+RSxapox4pUUk4t8Vy
+ 7O49wJHlslBGVxg6WDHy+whwwCaXs0dCW69ASPMJGIh+nZilEKN4ySMLrRO4yQ3uQRfrJYMn9+
+ tqn+7XQ/UbO8C7vsBu9k1SW8AAAA=
+X-Change-ID: 20261229-hdmi21-allm-fb9bb5347f71
+To: Helge Deller <deller@gmx.de>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: Daniel Stone <daniel.stone@collabora.com>, 
+ Marius Vlad <marius.vlad@collabora.com>, kernel@collabora.com, 
+ linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
+X-Mailer: b4 0.15.2
 
-On Sat, Dec 26, 2026 at 6:54=E2=80=AFPM Austin Schuh <austin.linux@gmail.co=
-m> wrote:
->
-> With CONFIG_PROVE_RCU_LIST, an ABORT that arrives while the application
-> is using the socket can trigger this warning:
->
->   WARNING: suspicious RCU usage
->   net/sctp/bind_addr.c:419 RCU-list traversed in non-reader section!!
->   1 lock held:
->    #0: (sk_lock-AF_INET){+.+.}-{0:0}, at: sctp_setsockopt
->   Call Trace:
->    sctp_bind_addr_state
->    sctp_sf_do_9_1_abort
->    sctp_do_sm
->    sctp_assoc_bh_rcv
->    sctp_backlog_rcv
->    __release_sock
->    release_sock
->    sctp_setsockopt
->
-> sctp_bind_addr_state() used to take the RCU read lock itself.  That was
-> removed because its callers were thought to always hold it, as the
-> packet receive path does.  But if the application owns the socket when a
-> packet arrives, the packet goes on the socket backlog.  release_sock()
-> processes it later, without the RCU read lock.
->
-> We found no way for this to cause more than the warning.  The backlog
-> runs with the socket lock held, and addresses are only removed from an
-> association's list under that lock.
->
-> Take the RCU read lock in sctp_bind_addr_state() again, as
-> sctp_bind_addr_match() and sctp_bind_addr_conflict() do.
->
-> Found by the tests of our userspace SCTP message bridge application, on
-> a kernel with lockdep.  A small program that aborts associations while
-> other threads call setsockopt() on them triggers the warning on net/main
-> in every 20-second run, and in none with this patch.
->
-> Fixes: 3cab2afb149c ("sctp: remove rcu_read_lock from sctp_bind_addr_stat=
-e")
-> Signed-off-by: Austin Schuh <austin.linux@gmail.com>
-> ---
-> The fix and this message were written by an LLM coding agent (Claude)
-> working with me.  I reviewed them before posting.
->
-> Tested on net/main in a virtme-ng VM with KASAN, lockdep and kmemleak:
-> the reproducer above, sctp_ifwdtsn.sh, sctp_vrf.sh, lksctp-tools
-> func_tests (v4 and v6) and the bridge's own tests pass without reports.
->
->  net/sctp/bind_addr.c | 13 +++++++++----
->  1 file changed, 9 insertions(+), 4 deletions(-)
->
-> diff --git a/net/sctp/bind_addr.c b/net/sctp/bind_addr.c
-> index 31737f144c7f..0b20dac2df1e 100644
-> --- a/net/sctp/bind_addr.c
-> +++ b/net/sctp/bind_addr.c
-> @@ -411,19 +411,24 @@ int sctp_bind_addr_state(const struct sctp_bind_add=
-r *bp,
->  {
->         struct sctp_sockaddr_entry *laddr;
->         struct sctp_af *af;
-> +       int state =3D -1;
->
->         af =3D sctp_get_af_specific(addr->sa.sa_family);
->         if (unlikely(!af))
-> -               return -1;
-> +               return state;
->
-> +       rcu_read_lock();
->         list_for_each_entry_rcu(laddr, &bp->address_list, list) {
->                 if (!laddr->valid)
->                         continue;
-> -               if (af->cmp_addr(&laddr->a, addr))
-> -                       return laddr->state;
-> +               if (af->cmp_addr(&laddr->a, addr)) {
-> +                       state =3D laddr->state;
-> +                       break;
-> +               }
->         }
-> +       rcu_read_unlock();
->
-> -       return -1;
-> +       return state;
->  }
->
->  /* Find the first address in the bind address list that is not present i=
-n
->
-> base-commit: d1073e098336e9e00a8621ca7b39ea029e87bc31
-> --
-> 2.47.3
->
+This series adds support for the HDMI Auto Low-Latency Mode (ALLM) to
+the DRM HDMI connector framework, allowing the source to request the
+sink's low-latency presentation mode, commonly labelled "Game Mode" on
+TVs.
 
-This is actually a revert of the commit in the 'Fixes' tag, which assumed
-sctp_backlog_rcv() is called with rcu_read_lock() incorrectly.
+ALLM is signalled via the HDMI Forum Vendor Specific InfoFrame
+(HF-VSIF), introduced in HDMI 2.0 and extended by HDMI 2.1.  Since the
+HDMI infoframe library had no HF-VSIF support so far, the series starts
+by adding the related pack, unpack and logging helpers.
 
-Acked-by: Xin Long <lucien.xin@gmail.com>
+Userspace controls ALLM via a new "allm_mode" connector property,
+automatically attached by drmm_connector_hdmi_init() for controllers
+supporting HDMI 2.0 or later.  The supported values are:
+
+- "Auto" (default): follow Gaming VRR, as required by the HDMI 2.1 spec
+- "Disabled": never signal ALLM; may be rejected while Gaming VRR is
+  enabled
+- "Enabled": always signal ALLM
+
+ALLM is only signalled to sinks advertising support for it in their
+EDID.  When enabled, the HF-VSIF replaces the legacy HDMI VSIF, hence
+the AVI InfoFrame carries the equivalent CTA-861-G VIC for the HDMI 1.4b
+4Kx2K modes, which cannot be identified via an HDMI VIC in that case.
+
+Relation to other work
+======================
+
+The uAPI is modelled on the "allm_mode" property proposed for amdgpu
+[1], but with different values and semantics: "Auto" follows the HDMI
+2.1 Gaming VRR requirement rather than the content type hint, and no
+separate "allm_capable" property is exposed, as sink support can be
+determined from the EDID.
+
+The "Auto" mode is meant to be coupled with HDMI Gaming VRR, i.e. the
+VRR_EN signalling via the VTEM, as being introduced for drivers using
+the HDMI state helper by the VRR target rate limiter series [2].  Until
+such support lands, "Auto" doesn't signal ALLM and "Disabled" is never
+rejected.
+
+Although the ALLM bit was only defined in HDMI 2.1, it is carried by the
+HF-VSIF introduced in HDMI 2.0.  Therefore, this series doesn't depend
+on any of the FRL support patches [3].
+
+Weston gained ALLM support via a dedicated merge request [4], which
+allows enabling ALLM when the client sets the content type to game, i.e.
+by configuring 'allm-mode=game-content-type'.  Additionally, it can be
+forced to 'enabled' or 'disabled'.
+
+Known limitations
+=================
+
+The HDMI state helper cannot update infoframes without a full modeset,
+as drivers only reprogram them from their enable path.  Since userspace
+doesn't expect "allm_mode" changes to require a modeset, the updated
+HF-VSIF only reaches the sink on the next modeset, as it is already the
+case for HDR output metadata changes.  The VTEM handling in [2] is
+subject to the same limitation.
+
+Patch series structure
+======================
+
+Patch 1 adds the HF-VSIF data structures and the init/check/pack helpers
+to the HDMI infoframe library, routing the HDMI Forum OUI through the
+generic vendor infoframe helpers.
+
+Patch 2 adds a DRM helper to build an HF-VSIF from a display mode.
+
+Patch 3 adds the "allm_mode" connector property, attached by
+drmm_connector_hdmi_init() for HDMI 2.0+ controllers.
+
+Patch 4 adds a helper to map the HDMI 1.4b 4Kx2K modes to their
+equivalent CTA-861-G VICs.
+
+Patch 5 resolves the ALLM state in the HDMI state helper and emits the
+HF-VSIF accordingly, including the AVI VIC override.
+
+Patches 6-7 extend the infoframe logging and unpacking helpers to handle
+HF-VSIF, allowing e.g. HDMI receiver drivers to decode them.
+
+Patches 8-11 add KUnit coverage for the HF-VSIF helpers, a 4K@60Hz EDID
+with HDMI 1.4b VICs, ALLM and VRR, and tests for the ALLM handling and
+AVI VIC override in the HDMI state helper and bridge connector.
+
+Testing
+=======
+
+The series provides DRM KUnit tests, which include coverage for the new
+HF-VSIF, ALLM and AVI VIC override.
+
+I also validated this on my Radxa ROCK 5B (RK3588) board with an
+ALLM-capable display, the Acer XV275K P3.  Unfortunately, the monitor
+cannot show the current ALLM status via its OSD, nor does it provide any
+sort of game mode indicator, so I resorted to edid-decode to check the
+generated infoframe.
+
+- Using modetest
+
+This is a quick method to set the allm_mode property.  In the example
+below, 86 is the connector ID and 2 is the 'Enabled' value of the DRM
+property:
+
+  $ modetest -M rockchip -w 86:allm_mode:2
+  $ edid-decode -c -I /sys/kernel/debug/dri/1/HDMI-A-1/infoframes/hdmi
+
+  edid-decode InfoFrame (hex):
+
+  81 01 05 7d d8 5d c4 01 02
+
+  ----------------
+
+  HDMI InfoFrame Checksum: 0x7d
+
+  Vendor-Specific InfoFrame (HDMI Forum), OUI C4-5D-D8
+    Version: 1
+    Length: 5
+    Color Content Bits Per Component: No Indication
+    Auto Low-Latency Mode: Yes
+
+  ----------------
+
+  edid-decode 1.33.0
+
+  Vendor-Specific InfoFrame (HDMI Forum), OUI C4-5D-D8 conformity: PASS
+
+- Using Weston
+
+As mentioned above, the MR [4] exposes an 'allm-mode' setting that
+allows controlling the related DRM property, e.g.:
+
+  [output]
+  allm-mode=enabled
+
+Those patches are a bit outdated, though, and require a fixup [5] to
+sync with the current allm_mode property values.
+
+[1] https://lore.kernel.org/all/20260216164516.36803-26-tomasz.pakula.oficjalny@gmail.com/
+[2] https://lore.kernel.org/all/20261105-vrr-limiter-uapi-v2-0-55f4215be2c2@collabora.com/
+[3] https://lore.kernel.org/all/20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com/
+[4] https://gitlab.freedesktop.org/wayland/weston/-/merge_requests/2189
+[5] https://gitlab.freedesktop.org/cristicc/weston/-/commits/allm
+
+Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+---
+Cristian Ciocaltea (11):
+      video/hdmi: Add HDMI Forum Vendor Specific InfoFrame (HF-VSIF) support
+      drm/edid: Add helper to build HF-VSIF from display mode
+      drm/connector: Add allm_mode property for HDMI Auto Low-Latency Mode
+      drm/edid: Add helper to map HDMI 1.4b 4Kx2K modes to CTA-861-G VIC
+      drm/display/hdmi: Emit HF-VSIF when ALLM is enabled
+      video/hdmi: Decode HF-VSIF in hdmi_infoframe_log()
+      video/hdmi: Unpack HF-VSIF in hdmi_infoframe_unpack()
+      drm/tests: Add KUnit tests for HF-VSIF helpers
+      drm/tests: edid: Add 4K@60Hz EDID with HDMI 1.4b VICs, ALLM and VRR
+      drm/tests: hdmi: Add ALLM and AVI VIC override coverage
+      drm/tests: bridge: Check allm_mode property exposure on HDMI bridges
+
+ Documentation/gpu/drm-kms.rst                      |   6 +
+ drivers/gpu/drm/display/drm_hdmi_state_helper.c    | 104 ++++-
+ drivers/gpu/drm/drm_atomic.c                       |   3 +
+ drivers/gpu/drm/drm_atomic_uapi.c                  |   4 +
+ drivers/gpu/drm/drm_connector.c                    | 117 +++++
+ drivers/gpu/drm/drm_crtc_internal.h                |   2 +
+ drivers/gpu/drm/drm_edid.c                         |  72 +++
+ drivers/gpu/drm/tests/Makefile                     |   1 +
+ drivers/gpu/drm/tests/drm_bridge_test.c            |  79 +++-
+ drivers/gpu/drm/tests/drm_hdmi_infoframe_test.c    | 353 ++++++++++++++
+ drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 482 +++++++++++++++++++
+ drivers/gpu/drm/tests/drm_kunit_edid.c             | 142 ++++++
+ drivers/gpu/drm/tests/drm_kunit_edid.h             |   1 +
+ drivers/video/hdmi.c                               | 510 ++++++++++++++++++---
+ include/drm/drm_connector.h                        |  49 ++
+ include/drm/drm_edid.h                             |   6 +
+ include/linux/hdmi.h                               |  88 ++++
+ 17 files changed, 1959 insertions(+), 60 deletions(-)
+---
+base-commit: 5eb3613c6c87bfb44d8c5758d021aee28320622b
+change-id: 20261229-hdmi21-allm-fb9bb5347f71
+
