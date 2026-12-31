@@ -1,100 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798725810;
-	b=CMCDeb+Iqy0X3rqPuwxp2whgZvQGBG5HVIH+TMDhshmi6IwxfgwBnxTiOibaCvlPdzz+
-	 3KQzRPerlhonZXi7rZ92LFz4VudwyigbxO02DRlBhBks5K+rwU3m/lfZlOxCDLCO1Cev2
-	 Mewvmo3SRgD72GVnRAi0FqeaWCYUVaEtsjjdxd34rPWxaVBgx1Zm9UVW7wTGdrqn/eqCW
-	 ZmAMi/EKrrcEX1PP++v8GGSW5WBfmDueA6miu+/E8jhpRAvS7V2JZetwvariukuyCctJ0
-	 vee9Nil2Spofr8E9BrryAduylqeHrCGSY3tIdm3SsYOLaX4/ktDUuGumeoAtLDtMP7w==
+	t=1798725899;
+	b=pYw8SnxDoF86cja0yDk6ENbAQBhokJhg5ysK5zlNTyzdK8IrDwSUiWCso+Zyq2nkBGFD
+	 /m6K7frhbUateb4GvV/t61w5IvpJTXw9i/da+O6aL3l0rNfXRljekeXZitFnvYDrAW5gJ
+	 EAWio1cmbDdaTbwaUFbxyAfkRin9EV9aiVKZaE2OtMsAqZfMF1ECpIwLq8x9uZER1iZz4
+	 f2En+FqNuouCXzNGnm0kLWaJoJ7UFbHhpF2sDXux8/xemCPbH93jxiZ8uhjY4avMjEbVI
+	 5xu3cGXtW12djStz/ugk7jzVnu28Hq1QMgv1tFcuq7y4QQBaEydNAEoZ/kfKI4KZFyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798725810;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=IFY87zM/WIRZ7LSzE1VU07tyTfJrhrjaBkhgNjzPFPk=;
-	b=bFVIbZwPMWWeMbCqh/PAFUnZXDJIHoloauFu4+HnzMNJNoK82AhWefidJdVMpiYokm3e
-	 vQXwc3b1WD0tQ2SD5yZnO3MFHiOrCHbH5p4V3JYK+v6PT0dDAi04KQzGpsDzwTllRYSqM
-	 /yn0KpzAMne0DiN9ip4xIlTQCiTn3F6ANpOayBjDCSaE0VkTlDMP1YfodL6qDapR4eWJ6
-	 1mBAlycUHk5EZQuqEBppXwKlfUfc2yHj5a6BFiUXW5jY4A9j9qsXJpU8xdm3EtL+kO8h+
-	 1h2sDsjK9M5y685SX/DGZBe4F8ZuxU+BPMiSUS/R6DJ6jZ+m7pz66gotqpB1CorMsJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798725899;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=EF0CtYw0QRLRC68w0x29MqoCdoa4Y11sc5iLR8HwiSE=;
+	b=NgfrG8q+5fXQ6/3NK2oq1xuFkjt3grsNVvxsuDnxpig+qiHsl43cVW5Nkedq5rRoCLE5
+	 Zhixr83D2Lvfx+yUKJwOpdNYJgXbZ+2GcELv2a2nsU8Xmwwpcfco87b5szX/22EAZaj+q
+	 A0rJVns+S4aUyO9nRgE1xLQ58an/gxp9+On5s9Bc0WhOk8jTPholbZ8H1AEFHfPx4fQeu
+	 F+spuxkvCnGTEhNAWEBZCNq2vKHRkgy1BaO1OnsV4QkS+zdez1wU3WP1sFskbRiApQV0s
+	 Uu3/xpLhHdhaaIq7A/hQxwnqrAegVrtSc24h10v/vdRBNDtZYOvNRgIyCD7PIOC74BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=furiosa.ai;
-	spf=pass smtp.mailfrom=furiosa.ai;
-	dkim=pass header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=cSKNQ+sQ;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	dmarc=pass header.from=grimler.se;
+	spf=pass smtp.mailfrom=grimler.se;
+	dkim=pass header.d=grimler.se header.i=@grimler.se header.a=rsa-sha256 header.s=key1 header.b=QSudNXtx;
+	arc=none smtp.remote-ip=91.218.175.52
+Received: from out-52.mta0.migadu.com (out-52.mta0.migadu.com [91.218.175.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50C2A606A683
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 14:03:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50C2A606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=furiosa.ai
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=furiosa.ai
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28B9D606A683
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 14:04:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28B9D606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=grimler.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=grimler.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=furiosa.ai header.i=@furiosa.ai header.a=rsa-sha256 header.s=google header.b=cSKNQ+sQ
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38a2a394335so10782316eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 06:03:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=furiosa.ai; s=google; t=1798725809; x=1799330609; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IFY87zM/WIRZ7LSzE1VU07tyTfJrhrjaBkhgNjzPFPk=;
-        b=cSKNQ+sQwUSzjkCZFeZD5FMI83KkIklHSWZsyxBFTT4rKd99Cgk5PEe92L70VhsPd6
-         n7XEMbPZH8MLkapJ3txYItkY47LQ3z6G9w2VZ2Dm8a2e5LZuxfXfcKMZhF/cPTh+GhmF
-         ZK+kBS2I4QWBwhc3V+Sfa3aFcY2VKhbw+b/2I=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798725809; x=1799330609;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IFY87zM/WIRZ7LSzE1VU07tyTfJrhrjaBkhgNjzPFPk=;
-        b=iSdFNzz4jyiPBmZmaZoYq8b49OMMIFmNYm01U6LFzuHJJHQl/tee0zs3bYGKalgmcf
-         3MzXJbTjAt2dCbImO48pSKg6psYWv2Fm91rVnb99WXHg1bomJoSZrUDBR4azFRTRqb19
-         /L1dAy8amB2rxB+sj/Hw75Y1V9VR4jrq5WqmkuCsmZPiAn5vOFVF9/jqFJUThByKlaRq
-         PKbOLmv37UU/GjTBqtJ2DCSMaSxyWXvKMKeYjeynjJ+N7qzU4qoFPub1bJhznPxa6jly
-         bfzEMYYPpW6ozJfWkhyTUeFrvJC+V/nLheOjkuYnMkTkqxslSNCAqFsRxUYFOonfVC8a
-         beWQ==
-X-Forwarded-Encrypted: i=1; AL+hErHpSkYph8yXC+6P96f5d6gdotcX5cBelLVNv83U+fKHw/xlsBcngPdU61PCbplZi4HLjazIhjR0CgR1tS4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGKSWEBnDgqEQzHpbFevJLEA9ZpiUPaWkQmRlZe8YxQn9Msjidd
-	UpqxOmxII8xmn4DkB+z2CkiCcZrhuNF4pxokKnTfGlrAP3aVWkx/1aICGSSeI8vqiRAWr1CZsdv
-	dgD+VyMo=
-X-Gm-Gg: AZFdTZcV3RZhKdq2ds++zQkNtX1PPCqmLfZXVHjA1jmm3ovyGIEIv85W2QHhUV+/X2p
-	O21mMzNdywvSBjNITKhjIlE2Rh6/ZTzHB4mrB1veJC2oOnh/mCKguJIjV0oILdHWtUwuAnFFa0p
-	5J/6LIqmBgvKCvNb0P8QMWuLrfhvCimiWw/kKWpOhnlaRqtGJrcU4BG8IsveCjs4UsZuqAhUfZT
-	ns4lTyzKCuW5EhmeO/REgYLer7yBasfTkirdGUTx8qAEagJgwrztTvgcJd3GctaVIz47wD80S2k
-	P/Y8OobmhRjkgo0mvQEevxVOpvoJ97a5hc1IStMFNphj1g/FOA8i9StNuCZMibLBFxFR4wA94/Y
-	F4+Mq5f5plmXUoMjgB5OgamyjHfGsnr9EAaZYVxypJuP7v5QLHJfcH2Yap3HwTypOxdFgLox2p7
-	Qvf8mwQt8hX7HTh2ZE284CD8XP3GPqCeE9nCCz2QmiZf1NRPwopJVmMfxBJRvH9RoVzJrUkbI46
-	pOZxJ8WFaKJ9DZiv+NwoyzSMaM3af1jaWN2VJyVrjHUIX/qM9r8LZ+Nf2G5s64wSAzqn7rwfkuy
-	a3mCPQQf7e/SF0jcspka8LuCNcjrUbrqpXBybk/5wMqvFJy2i1TZ20Z9B8ocrn3a0D/73T+XiCr
-	ZlXZLdgSOBFapk+bPl6NU0fwWG34EJN0Sqw==
-X-Received: by 2002:a05:7300:3082:b0:38d:ee1:4198 with SMTP id 5a478bee46e88-38d0ee1461bmr40544971eec.22.1798725809257;
-        Thu, 31 Dec 2026 06:03:29 -0800 (PST)
-Received: from rock-5b-plus ([61.83.209.48])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d267a474csm71835047eec.22.2026.12.31.06.03.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 06:03:28 -0800 (PST)
-From: Sidong Yang <sidong.yang@furiosa.ai>
-To: Utsav Balar <utsavbalar1231@gmail.com>
-Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
-	Oded Gabbay <ogabbay@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Igor Paunovic <royalnet026@gmail.com>,
-	Arun Iyengar <aiyengar1990@gmail.com>,
-	Gyeyoung Baek <gye976@gmail.com>,
-	dri-devel@lists.freedesktop.org,
-	linux-rockchip@lists.infradead.org,
+	dkim=pass (1024-bit key, unprotected) header.d=grimler.se header.i=@grimler.se header.a=rsa-sha256 header.s=key1 header.b=QSudNXtx
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=RIt1xgdAiFA6G8TJ0TIusk+Lme5/wovN+MemE81sbTY=;
+ c=simple/simple; d=grimler.se;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798725895; v=1; x=1799330695;
+ b=QSudNXtxI56Q+iK+AS4a9WSQn/+vSrD+hAi/YBZLeRC9re7ui5Mc/UMRA2nJOrDUXqPLNkLd
+ GFcsrpAhu96EzEg5X0GwTA+ZhO5PAfpCS1QAEg41qFrDsnRY0cCx5g+PTmaufuC3E+PgQAoud8I
+ xbqfJxarwfFrcGM5CS9LF5hA=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 8e6361a914c18f83;
+	Thu, 31 Dec 2026 14:04:55 +0000
+X-Mizu-Trace-ID: 8e6361a914c18f83
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 31 Dec 2026 15:04:53 +0100
+From: Henrik Grimler <henrik@grimler.se>
+To: Nicholas Lim <niclimcy@lineageos.org>
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] accel/rocket: Tear the device down after the devres of the last core
-Date: Thu, 31 Dec 2026 23:03:09 +0900
-Message-ID: <20261231140309.521956-1-sidong.yang@furiosa.ai>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261230104711.12a127184be9-utsavbalar1231@gmail.com>
-References: <20261230104711.12a127184be9-utsavbalar1231@gmail.com>
+	linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 0/3] ARM: EXYNOS: Fix Exynos4210 suspend and turn off
+ more supplies
+Message-ID: <20261231140453.GA83897@grimfrac.localdomain>
+References: <20261226-i9100-suspend-v1-0-47d9e9d9a361@lineageos.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,33 +72,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261226-i9100-suspend-v1-0-47d9e9d9a361@lineageos.org>
 
-On Wed, Dec 30, 2026 at 04:17:17PM +0530, Utsav Balar wrote:
-> +static void rocket_release_device(void *data)
-> +{
-> +	if (rdev->num_cores > 0)
-> +		return;
++ CC: Marek Szyprowski
 
-The ordering looks right to me. This overlaps with two pending patches:
+Hi Nicholas,
 
-Arun's "Serialise core probe and removal" [1] changes the same code but
-does not fix this bug. On top of it, this function has to take
-rocket_cores_lock as well. rocket_probe() already holds that lock, so
-devm_add_action_or_reset() would then deadlock if it fails and calls the
-action directly.
+This series conflicts with the the series Marek sent some weeks ago:
+https://lore.kernel.org/linux-samsung-soc/20261209115304.2507207-1-m.szyprowski@samsung.com/
 
->  	ret = rocket_core_init(&rdev->cores[core]);
-> -	if (ret) {
-> +	if (ret)
->  		rdev->num_cores--;
+Please change subjects to use `ARM: exynos:` instead of `ARM: EXYNOS:`
+prefix.  See commit 45984f0c70cc ("ARM: samsung: Rename Samsung and
+Exynos to lowercase") for rationale.
 
-My "Count a core only after it is initialized" [2] conflicts here too. It
-increments num_cores only after rocket_core_init() succeeds, so with your
-patch the error path can simply return ret.
+On Sat, Dec 26, 2026 at 11:55:09PM +0800, Nicholas Lim wrote:
+> Hi everyone,
+> 
+> LineageOS 17.0 on the Galaxy S II (GT-I9100) uses Samsung's 3.0 kernel,
+> which turns off VDD_ARM and VDD_INT in sleep. When I did the same on 6.18,
+> the device never woke up. Leaving them on works, but it didn't make sense to
+> me that the old kernel could do this and the new one can't.
+> 
+> The reason I found is that the L2 cache is not invalidated on resume.
+> The 3.0 kernel does that. Mainline did too, but it got lost in 2012.
+> Patch 1 adds it back.
+> 
+> Patch 2 is a separate bug in the same file. After one suspend,
+> CPU1 resumes from coupled AFTR into a corrupt context.
+> 
+> Patch 3 turns off VDD_ARM, VDD_INT and the GPU supply in sleep on the
+> Galaxy S II. It needs patch 1, or the device won't wake up.
+> 
+> I tested all three on my device, with a kernel based on the Android Common
+> Kernel (android17-6.18, 6.18.70). On mainline they are only build-tested.
 
-[1] https://lore.kernel.org/all/20261206-rocket-fixes-v4-4-75a6279bce98@gmail.com/
-[2] https://lore.kernel.org/all/20261206025407.560876-1-sidong.yang@furiosa.ai/
+Please test with a kernel that is at least based on up-to-date
+mainline Linux as well. How can you be sure the fix is needed in
+mainline if you have only tested Google's 6.18 android kernel?
+6.18(.0) was release more than a year ago.
 
-Thanks,
-Sidong
+Best regards,
+Henrik Grimler
+
+> I have not tested Exynos4412, so it would help if someone can.
+> 
+> I used an AI assistant (Claude Code) to help debug the hang,
+> to write the patches, and to script some of the tests.
+> 
+> Signed-off-by: Nicholas Lim <niclimcy@lineageos.org>
+> ---
+> Nicholas Lim (3):
+>       ARM: EXYNOS: Invalidate the L2 cache when resuming from sleep
+>       ARM: EXYNOS: Restore S5P_CENTRAL_SEQ_OPTION after suspend
+>       ARM: dts: samsung: exynos4210-i9100: Turn off VARM, VINT and G3D in sleep
+> 
+>  arch/arm/boot/dts/samsung/exynos4210-i9100.dts | 12 ++++++++++++
+>  arch/arm/mach-exynos/common.h                  |  1 +
+>  arch/arm/mach-exynos/sleep.S                   |  7 +++++++
+>  arch/arm/mach-exynos/suspend.c                 | 12 ++++++++++--
+>  4 files changed, 30 insertions(+), 2 deletions(-)
+> ---
+> base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+> change-id: 20261226-i9100-suspend-e3fe7c0d9520
+> 
+> Best regards,
+> -- 
+> Nicholas Lim <niclimcy@lineageos.org>
+> 
+> 
