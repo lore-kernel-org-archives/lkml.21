@@ -1,47 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798702277;
-	b=Era7TscaR6Y6FTG8vEsRxVtfYc468RUUwILxsK8vWqMEqmY+/VwSkvLr6ycyOqwSygNF
-	 bGehMGzJ+2BfdF8LBeOIT0oPBGpzld823FcwpnmYyl6a2nhQK6/rFKwFOgk+/Vnt1YWkx
-	 ceDQ2qwLBR+rYwHl8wt4kkyLWdHwVLORNAN84U2Ln8kpoLA3xmMk6w9EDy6uFPCLL069+
-	 BESMaKdPPP+7IRBHG0WaSLbkvovnsdyHoaoePKmjTALkXhIo65Cf9NgBKgMLgf+VXxfwx
-	 OaPwUtAEezER9yPXmkafw0t4sagwRBGUK56/xMf8DHH8ZmMzoyXxNH9Z1d/BJAJ2/eA==
+	t=1798702286;
+	b=nKENLAb+E8+1mt9Zzq30uVXVWJRtVOuqmUngbfJXQoiDRhlkZQOcgRClvFCghqjU/Pky
+	 OjCecyy2kkfB8uZQewyeJQv1G1AaPLs4VpH5NYYqajIlOJcshxKxefNnXMePlQ2tkp2jn
+	 N2e6PzawwYWUhZpX2xbpX0tyNSTa5plKLDSlUzAJVa/YR/+qy5WCaEYaKV9xWWFWluY8u
+	 Je9a6qlpoushp3Q5dEwgthLUyu2ewUL+Lc0zzmmJEbrSkgT5OogpIacPgjETZFWsPag4V
+	 b/XmXLi4OljZGm0DXp4QUEBo5s8DLrAkuaRCMcS0CcXg4wl+gaVe6lPmYiSIGw4jP5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798702277;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=pL5UNhLh12IN5SaAjgzhjXcqQtSfW8H/WxtTeyN7Gaw=;
-	b=QRoNMD3rcrgmbhWpAFZ7R5zlF8Xk6qv7y/sLF5flNtl7EXQSfk6nQu01CuzocY0u3CbK
-	 eDvUX6O+Z8XifgPlabsaEcnInKLSaQ+6muVAMqHSwTpMRHj/++MxQLqPqRbv+n1NrEf2l
-	 152/wlfecMAzToEgARtrLCx7Z6Gv1QA7ab3aUBb8EY+yYCo82WB1lgZBBX1AZWwjXvEwf
-	 Wtu/Qt2XZweKd6PX0+QWi87qD4yKl/RpK9VWXnXjb6tD8ADHJPK7z2MFjBhttDGHeBm8o
-	 57peLx5Jr3q+jxy/FKSnpNOvk8+W+sMJIp08WgbcfSpelRCW+9PHLwY6VG+2fcmK5UQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798702286;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=EieZCqlB4QVDAlTB7HmYDCppEQqEIgQQop8Y05M9bIY=;
+	b=o6XH+4rbtKvtY2GTDpdOnto4Lj94LeuwgNmPR2w7NXzYSMrY8a14XbHL+mznHsZHTVqk
+	 XJU8EqsuTnvq0qV9eaMNsB1ETCKVnVqIavNUP34EJZoDMsyiuRQQcsUcktWPYGWAx3d1W
+	 PrwV5oj2C71K8QBP6y0dLsGzwwQZ4MkFVbcxAcftuao6JwlXxDmPlz25AiK/0cqGthFq6
+	 lhGD2C74PMJ7ub7VWy59Lkbm534MRKUl3VJBo7Gppcd1E/hjak7P535tIWZccWjy5+KqI
+	 fY8bIe1DHaPubyRopEFQWaEGnGecBhaiRJEjqqFKWkyRYKZVj4/ET4yF8YuM5+SF3fQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3e2MweO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA15F606A31F;
-	Thu, 31 Dec 2026 07:31:17 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3e2MweO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 416F11F000DB;
-	Thu, 31 Dec 2026 07:31:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798702277;
-	bh=pL5UNhLh12IN5SaAjgzhjXcqQtSfW8H/WxtTeyN7Gaw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Q3e2MweO1OXAHrfHL8KN6jmhO3QHm6gDRktzfsPBtGxzjtB7/i4zQrS+Xx5c7xKWb
-	 Gz8fEFZhzYuFVHzTNzEUNMempBl9P90FWGllWXw0J+lQ/SZEWQ+8dZ8lXJCtnx+Hzl
-	 l62HqKt0iO2ZF+B5IMWpPke4IFt4d9dvtW9Ql6QY7i06eIu1gHO8xKvhhokcohfFzq
-	 Q/RMyKxVkwEbjd4bT8OQKX4eEGqGTGmJKsKgUe/lQMDpsiAiFGT2jfxkGpbdwivCZV
-	 lTQCB8AJbV1jdXJVO/SJnlbtrcSyGpAyN1fcs1+ts+CxpqvldMBcje2Hd3B2ZaAlQ2
-	 fg+aVapdqUvXg==
-Message-ID: <8371cc49-10fe-4376-832a-da9d1f8148a3@kernel.org>
-Date: Thu, 31 Dec 2026 08:31:08 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9950606A687
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 07:31:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9950606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-cd62c570b5dso5519725a12.2
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 23:31:24 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798702284; x=1799307084;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EieZCqlB4QVDAlTB7HmYDCppEQqEIgQQop8Y05M9bIY=;
+        b=t852Yge38awPZJ6xDlAO5yMoFQaqm/iamnz4lfIF0raNZV56JxSzpTPaJi1kk+oP5Z
+         rIt9fXdamV0sLgZv2v2zCx6xwe6BFj8XIHVjaFDap9Sw9+q6VxrVhIlzYdlEf0jEjU6L
+         6RZdSg4MeEtO2Loo9hELx2D0YKviybmZcrl+F8Q7Z3ULeSc70MjK6FieXQsrTzy/Ig1X
+         t1aUdadgCPW01K4FDU/IoXkaV6VpmOJfao7rvSPa5aZRoaA6uExVALT6XA/O2iAm0Lkj
+         WfjySiwYAcXcYPEYMolb7S4obsPl5lNKXtk+b9ohB9Il/6ltghC+Gfzx056PKsncjowi
+         Unzg==
+X-Forwarded-Encrypted: i=1; AL+hErF+4YgnbvocGth8rV7TKazIaRLws7uPfDfxJcvOJZglLKFsWKcrog8blbnhOFKAiRehet62uVlI5eKnfJE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0TDaxtIxqHuteHNXvY1XAq65roMgvgNkEXc7BGVfQNqbWp3KI
+	c+JUlwr8LdP8XRHL14FBWuwCsghU3/l9OvYPTTno//f007GiImHEqdnT
+X-Gm-Gg: AZFdTZdoI9xYoXPpid4r0zdaFdkS6Q9siCqoVi9KrrgxHcB/xkR+ZaIZXhbw4oKw0uB
+	u4JCwA2z9NWoy4yX3Q9cv0Xwm77EveZgCTW6QAw/DaVp03bURDhqRE197NZ1Q2u7X/BtDRaI3Nn
+	gigSRzSZMta0ZVE7vxCRT2VYtFN52qbjIniWZONTeGFAaChtOqWjzIkN7Inavin8g28qctcyMTG
+	YaTLjfXKTajVMMD+JmSJ98nL1+v7KPwtk8wm58crqdJwHaYNbfe0xGpV4ZS/DOmSSnxeesLUNkj
+	Fgci+bAVVB7w69hYVsQKcCQUxkeQ1r5+sMUqVu7AzkOCuZkPPaHMr9a4FT0x5MnVERz+24Lb18l
+	Mt5AbQX1/bgydbk9KMeEfFuCrkK/S+wQdiqU8qtJElGhwbfaC9BVijTH11A0t/nBlV1abNnkqWy
+	0Barl3/upBXawuTRzko6fLwZ3fVxxMW7wAAu4VfGgDZ0oraZsecspFL984BL36li1ousJrGqoy2
+	xzVq9D3ddet32DHY7dkMUMB/OwaFXXOYO4riP4B0HUkuzakAFTQvDZj+Od3y08n80jcJvVTjkvp
+	n6N9IOcYtc8kXikxRwt53hQcXikk0IEPgtkhyHy9Tqo9jTfL3pdd/p/AZ9gUDmyI2Pfyu55vkwN
+	Ovw==
+X-Received: by 2002:a17:90a:c10f:b0:3bb:f26d:4b56 with SMTP id 98e67ed59e1d1-3bbf26d4c06mr19443641a91.13.1798702283604;
+        Wed, 30 Dec 2026 23:31:23 -0800 (PST)
+Received: from localhost.localdomain ([134.195.101.30])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd176597dsm45676663a91.11.2026.12.30.23.31.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 23:31:23 -0800 (PST)
+From: Hongyu Xie <xiehongyu1@kylinos.cn>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Kees Cook <kees@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Juergen Gross <jgross@suse.com>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Tejun Heo <tj@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-watchdog@vger.kernel.org,
+	kvmarm@lists.linux.dev,
+	virtualization@lists.linux.dev,
+	linux-perf-users@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	rcu@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hongyu Xie <xiehongyu1@kylinos.cn>
+Subject: [PATCH v5 0/7] arm64/watchdog: close hardlockup detection and debuggability blind spots
+Date: Thu, 31 Dec 2026 15:31:04 +0800
+Message-Id: <20261231073111.22366-1-xiehongyu1@kylinos.cn>
+X-Mailer: git-send-email 2.32.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,171 +112,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v2 1/5] dt-bindings: perf: Describe IBM Power PMU
-To: Shivani Nittor <shivani@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org
-Cc: devicetree@vger.kernel.org, mpe@ellerman.id.au, npiggin@gmail.com,
- maddy@linux.ibm.com, chleroy@kernel.org, ritesh.list@gmail.com,
- sshegde@linux.ibm.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, linux-kernel@vger.kernel.org, atrajeev@linux.ibm.com
-References: <20261230091413.516195-1-shivani@linux.ibm.com>
- <20261230091413.516195-2-shivani@linux.ibm.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261230091413.516195-2-shivani@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 30/12/2026 10:14, Shivani Nittor wrote:
-> Add a Device Tree binding to describe the Performance Monitoring
-> Unit (PMU) of IBM Power processors.
-> 
-> The binding defines the PMU properties required by the DTS-based
-> PowerPC perf driver to discover PMU capabilities, event encodings,
-> control register mappings and event scheduling constraints from
-> the device tree.
-> 
-> The binding describes the following:
-> 
-> - PMU identification properties, including compatible, pmu-name,
->   pmu-version and ibm,nr-pmc.
-> 
-> - Programmable counter configuration, including counter count,
->   width and base address.
-> 
-> - Control register definitions and their corresponding SPR
->   numbers.
-> 
-> - Event code format fields and their mappings to MMCR registers,
->   including per-counter field placement.
-> 
-> - PMU event descriptions with support for 32-bit and 64-bit
->   event codes.
-> 
-> - Event scheduling constraints covering counter restrictions,
->   sampling, threshold, cache, privilege and other PMU-specific
->   capabilities.
-> 
-> This binding provides a standardized representation of Power
-> PMU hardware characteristics and enables the driver to obtain
-> PMU descriptions from the device tree rather than relying
-> entirely on hard-coded architecture-specific tables.
-> 
-> Signed-off-by: Shivani Nittor <shivani@linux.ibm.com>
-> ---
->  .../bindings/perf/ibm,power-pmu.yaml          | 670 ++++++++++++++++++
->  1 file changed, 670 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/perf/ibm,power-pmu.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/perf/ibm,power-pmu.yaml b/Documentation/devicetree/bindings/perf/ibm,power-pmu.yaml
-> new file mode 100644
-> index 000000000000..7159c1dc405f
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/perf/ibm,power-pmu.yaml
-> @@ -0,0 +1,670 @@
-> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/perf/ibm,power-pmu.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: IBM Power CPU Performance Monitoring Unit
-> +
-> +maintainers:
-> +  - Madhavan Srinivasan <maddy@linux.ibm.com>
-> +
-> +description: |
-> +  Describes the CPU Performance Monitoring Unit (PMU) of an IBM Power
-> +  processor as data, so that the powerpc perf driver (pmu_dts) can build its
-> +  event list, event-encoding rules and scheduling constraints from the device
-> +  tree instead of from hard-coded tables.
-> +
-> +  The PMU node is the "pmu" child of a "pmus" container, so its path is
-> +  /pmus/pmu. The driver looks it up by this exact path, which is why the node
-> +  has no unit address and no "reg" property. The container is a pure grouping
-> +  node and is not covered by this schema.
-> +
-> +  Terminology used below:
-> +    - "event code" is the raw 64-bit value a user passes as config to perf.
-> +    - "control register" is one of the MMCR registers programmed from the
-> +      event code. The index of a control register (the "reg" of its
-> +      ctrl-reg@N node) is the index used by the driver for its per-register
-> +      values: 0 = MMCR0, 1 = MMCR1, 2 = MMCR2, 3 = MMCR3, 4 = MMCRA.
-> +    - "constraint" is a (mask, value) pair that the perf core uses to decide
-> +      whether a group of events can be scheduled on the counters together.
-> +
-> +  event-code-format describes how fields of the event code are copied into
-> +  control registers. A field is placed in one of two ways:
-> +    - at a fixed position, with ibm,target-fields = <first last>, or
-> +    - at a per-counter position, with ibm,target-field-base and
-> +      ibm,target-field-shift. The destination bit offset for counter N (1-based)
-> +      is ibm,target-field-base - N * ibm,target-field-shift.
-> +  Fields are programmed for counters 1 to 4 only. Counters 5 and 6 are
-> +  restricted to a single event each in constraints/pmc-constraints and are
-> +  not programmed through event-code-format.
-> +
-> +  Some properties specific to this binding carry the "ibm," vendor prefix.
-> +  Property names use hyphens.
-> +
-> +properties:
-> +  $nodename:
-> +    const: pmu
-> +
-> +  compatible:
-> +    const: ibm,power-pmu
-> +
-> +  status:
-> +    enum: [okay, disabled]
+This v5 series hardens all 7 patches based on multi-round per-patch
+blind review, module/Kconfig build-matrix verification, and QEMU
+regression testing:
 
-So you sent us pure slop.
+- Patch 1 (watchdog touch budget): default watchdog_touch_budget to 0
+  (opt-in to preserve legacy touch_nmi_watchdog() semantics), scale
+  exemptions by watchdog_hardlockup_miss_thresh across buddy and perf
+  detectors, serialize buddy per-CPU state updates, and gate buddy
+  checks around CPU hotplug teardown.
+- Patch 2 (arm64 paravirt PV_TIME_ST): initialize per-CPU stolen-time
+  baselines before publishing reg->kaddr under raw_spin_lock_irqsave()
+  (unpublishing via RCU before teardown), sample (stolen_time,
+  monotonic_ns) consistently, cap the pause threshold against lockup,
+  RCU CPU stall (rcu_jiffies_till_stall_check() / 2), and workqueue
+  watchdog (wq_watchdog_thresh_secs() / 2) timeouts, and drop stray
+  static_key redeclarations.
+- Patch 3 (WDOG_STOP_ON_PANIC / sbsa_gwdt): add WDOG_ATOMIC_PANIC_STOP
+  so only lockless, atomic-safe ops->stop() callbacks execute from the
+  INT_MAX atomic panic notifier, publish WDOG_HW_RUNNING before
+  ops->start() (clearing on error), and document
+  crash_kexec_post_notifiers.
+- Patch 4 (cpu/hotplug AP stall): select st->thread vs
+  idle_thread_get(cpu) strictly by caller context independently of
+  cpu_online(cpu) while gating trigger_single_cpu_backtrace() on
+  cpu_online(cpu).
+- Patch 5 (arm_pmuv3 cycle counter reservation): make
+  reserve_cycle_for_watchdog read-only (0444), document
+  arm_pmuv3.reserve_cycle_for_watchdog= in kernel-parameters.txt, add
+  memory-barrier pairing comments for cpu_irq/cpu_irq_ops release/
+  acquire ordering, and tighten per-PMU NMI and chained-counter checks.
+- Patch 6 (cross-CPU idle diagnostics & nohz_full heartbeat): report
+  factual remote idle_cpu= and tick_stopped= state without heuristic
+  labels, and prefer HK_TYPE_KERNEL_NOISE / HK_TYPE_DOMAIN housekeeping
+  CPUs with an unpinned 1 Hz timer and unbound system_dfl_long_wq.
+- Patch 7 (KUnit & LKDTM tests): keep upstreamable LKDTM fault-injection
+  triggers (HARDLOCKUP_TOUCH, HARDLOCKUP_DAIF, HARDLOCKUP_WFI,
+  HARDLOCKUP_ALLCPU, CPUHP_AP_STALL, NOHZ_HB_STALL) and 11 KUnit test
+  cases verified both built-in and as loadable modules.
 
-NAK
+Verified on arm64 across 4 configurations (CONFIG_KUNIT=y buddy,
+CONFIG_HARDLOCKUP_DETECTOR_PERF=y, CONFIG_KUNIT=n, and CONFIG_MODULES=y
+with CONFIG_LKDTM=m + CONFIG_WATCHDOG_KUNIT_TEST=m + modpost: 0 errors),
+QEMU KUnit 11/11 PASS plus runtime fault-injection scenarios, and
+scripts/checkpatch.pl --strict (0 errors, 0 code warnings).
 
-Please start from scratch from tutorials or DTS101 slides...
+Hongyu Xie (7):
+  watchdog: add touch budget limit to detect touch_nmi_watchdog()
+    livelocks
+  arm64: paravirt: implement kvm_check_and_clear_guest_paused() via
+    PV_TIME_ST
+  watchdog: add WDOG_STOP_ON_PANIC support and wire up sbsa_gwdt
+  cpu/hotplug: add AP state transition stall timeout and backtrace
+    diagnostics
+  perf: arm_pmuv3: reserve cycle counter for kernel hardlockup watchdog
+  watchdog: add cross-CPU idle diagnostics and nohz_full heartbeat
+    monitor
+  lkdtm/bugs & watchdog: add KUnit white-box and arm64 hardlockup
+    fault-injection tests
+
+ .../admin-guide/kernel-parameters.txt         |  55 ++
+ Documentation/admin-guide/sysctl/kernel.rst   |  33 +
+ .../watchdog/watchdog-parameters.rst          |  11 +
+ arch/arm64/include/asm/kvm_para.h             |  32 +
+ arch/arm64/include/asm/paravirt.h             |   9 +
+ arch/arm64/include/uapi/asm/Kbuild            |   2 -
+ arch/arm64/include/uapi/asm/kvm_para.h        |  11 +
+ arch/arm64/kernel/paravirt.c                  | 509 ++++++++++-
+ drivers/misc/lkdtm/bugs.c                     | 173 ++++
+ drivers/perf/arm_pmu.c                        |  48 +-
+ drivers/perf/arm_pmu_acpi.c                   |   1 +
+ drivers/perf/arm_pmuv3.c                      | 122 ++-
+ drivers/watchdog/sbsa_gwdt.c                  |  12 +-
+ drivers/watchdog/watchdog_core.c              | 106 ++-
+ drivers/watchdog/watchdog_dev.c               |  14 +-
+ include/linux/cpuhotplug.h                    |   7 +
+ include/linux/nmi.h                           |  53 ++
+ include/linux/perf/arm_pmu.h                  |   2 +
+ include/linux/perf/arm_pmuv3.h                |   5 +
+ include/linux/rcutiny.h                       |   1 +
+ include/linux/rcutree.h                       |   2 +
+ include/linux/watchdog.h                      |  30 +
+ include/linux/workqueue.h                     |   4 +
+ kernel/Makefile                               |   1 +
+ kernel/cpu.c                                  | 136 ++-
+ kernel/rcu/tree_stall.h                       |  12 +
+ kernel/watchdog.c                             | 820 +++++++++++++++++-
+ kernel/watchdog_kunit.c                       | 536 ++++++++++++
+ kernel/watchdog_perf.c                        | 166 +++-
+ kernel/workqueue.c                            |  13 +
+ lib/Kconfig.debug                             |  16 +
+ 31 files changed, 2849 insertions(+), 93 deletions(-)
+ create mode 100644 arch/arm64/include/asm/kvm_para.h
+ create mode 100644 arch/arm64/include/uapi/asm/kvm_para.h
+ create mode 100644 kernel/watchdog_kunit.c
 
 
-Best regards,
-Krzysztof
+base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+-- 
+2.39.5 (Apple Git-154)
+
