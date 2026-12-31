@@ -1,82 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798755055;
-	b=mZJFWIzB5VHzj2Zlhoy38IOYPHqoI5MSvV9a2e4ATyZjz1k9nMh85agVcQewVwf4tnDM
-	 K/n+qoZ+NmDIAC4Y5W8ZupZv6HN4hYbVldDtu6FPhvkWnD12hNecCmTFS/lyP6rohCR2j
-	 0hkV7Ol5xoVZohSlrU3bPK0Tthub+T0e5Hr8VXhx+ocp+a1nPFSy/JkwGPdfJ4apkisLh
-	 5rMGDU/4Ve1PRbSNrHHpwMwfO0YYplEd3AXQAjFZl576BMQallOF9hJTFcqHv7ATLBfMV
-	 nY9lWcQmriYsbB9kLeJZOXLw7iNqr6oHvlZTgFYt9nbxMSixi03MjbkWinnplCFG2Rg==
+	t=1798755650;
+	b=wgqS3Q8u81tYVbeLgfhvGnV47rQF4viMqYUhi6BdYCCe2e6dy/UzDInNIfxfhMEYkQ6T
+	 AztErfeT+TVYa9BXAtcWQxXyrwzSMkgOAqG4f0ULsx75Y90wq0tDQCBMl5FLLn2oDtabQ
+	 JGUyPqqkx3xlGxj1p7H+EwG8x5AIZzreCxkiq8eiyCJsmYtPKFeHX7CGJ1D2w5PvOT7bU
+	 oiZLStZW8Ar/LapQ1Y4/zWvrtqZUsUYCbeXMw9GYnQXwiCoGdNnWWYt2Z6ESU/+iSTavO
+	 +1wYVhOuO3Q7vHEQqqUXYKH7fJOaD6bZhqa/XUqMNrCgmcpQtmc6TIU4XH9eVpE5+pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798755055;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=ENcT7+If84DIzKkzKlPQoZa1/kGuu8h2SFGSaRrD6z4=;
-	b=YCxmxyoF3ssWL1URSRnjFq8ADpmXNO/Yw48OQtQZYZLc8/X9RGfjizWdW7aznTi1+e+/
-	 QZvx7a2Rn3WC/4CH6mImx/93Hu4XmHUGD9f+7IlCdnholRBpuZYeDi+okp7KnZ41gH37c
-	 EQcLl940RH3abhOEGIO4P+1NfaO6Ix28NLtME2iA0S1Iwgz9m8J3923ACwCvn2SL1Onym
-	 95jkmo81PyTaypflq5nHMBE5lfuq8MyR5PxgaP/cIhpUO6V+Yg8u4c/f45TZ1Kf8xCrbP
-	 AlYeCLAuDkxK/8ssFsJCLVTxbG70uys70tVGEFGuF6VXQmbal348gIaTBQNPIg3rBDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798755650;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=BxOMqfQPoh6dhAwlwLP9/HHnJB6B1F18GAXe4n0nCew=;
+	b=Ks1B5dG+bpIzDyQ360+dZAamrG0TrhnIOIB3u2207zCWym/kQcVLRWbGE/YBg0yabHLB
+	 vYmWSj+UTuOuXLNMuaH/EFRl3v0VWUvqcxIIQcAClfh8bzCNxmyPMjnOZzhx0/RapLZrn
+	 LgBQJm2rB9JSfIqQGy+TSgCuRxI4QEvSd2TpE4+37f9Il2dV9w65r1CRqmLZ9zRkBB1uF
+	 fXxacXRUQIn+DmQ8Z7e3GtmTTMH/pz1qmfQDrgjPMI3p0CJnjHONlUeMEhpcfAlWNeN9V
+	 PtBh1YMab+QEl13+VVl28vKFzVDXys6Yi7HvQH6H9p/ATZUYN7GuYB9Mta1hoJU9YTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HvnwVX3u;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ozl5Wchl;
+	arc=none smtp.remote-ip=209.85.161.49
+Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17DE5606A683;
-	Thu, 31 Dec 2026 22:10:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17DE5606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 032AE606A685
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 22:20:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 032AE606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HvnwVX3u
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ozl5Wchl
+Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-70059e4dab6so4337720eaf.3
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 14:20:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798755055; x=1830291055;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=ENcT7+If84DIzKkzKlPQoZa1/kGuu8h2SFGSaRrD6z4=;
-  b=HvnwVX3uwo8YPx4OznFjhy67CzITn9uC4xy6OekAdw7qZJwnUAQWhAjQ
-   hQJlyYF7tABDikNEiihZtKhpC6Wf0F1E5EeIV1MZmhP/m4b9kYRCNNSQT
-   rdajxHneMHpSU2fBvJOE/3B1MCUX4pcSDbI3LLrgC/leet0wKsTThUXyx
-   bI/AAwaQYwtQ/mmXvp/lXpZIVuWP9q4hKc7X8XHf/2GhdjX8zxXijyrYP
-   G9yE8xeFDqSldwPx9InLnmfq4yOZf/uTx4TCZqS2Z3IAB1QYvzadGsKSY
-   0aHtXPQWyFngKafB1BaPHp19tEn7rnYeZRORNTgfhoDR9/1EWfU3BBvVD
-   A==;
-X-CSE-ConnectionGUID: 1uK0eu3mSba2bJKvNjgKjQ==
-X-CSE-MsgGUID: QrsBiE5hTYq2I/CYPmSIDw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7695854"
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7695854"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 14:10:55 -0800
-X-CSE-ConnectionGUID: wfUeUEywRhqbw5NwR+1Gzg==
-X-CSE-MsgGUID: gysUDJDuRy2BDaYTGSW2Xw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="17757001"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.244.150])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 14:10:50 -0800
-Date: Fri, 1 Jan 2027 00:10:48 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Ben Horgan <ben.horgan@arm.com>
-Cc: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>, james.morse@arm.com,
-	reinette.chatre@intel.com, fenghuay@nvidia.com,
-	gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
-	johan@kernel.org, corbet@lwn.net, ruanjinjie@huawei.com,
-	driver-core@lists.linux.dev, linux-doc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	dinghao.liu@sdu.edu.cn, guoshanqing@sdu.edu.cn
-Subject: Re: [PATCH v3 0/2] arm_mpam: Free per-CPU error IRQ dev_id on probe
- failure and disable
-Message-ID: <azbS6CeE-CRewr6X@ashevche-desk.local>
-References: <20261230125919.1743252-1-liguangshuo@mail.sdu.edu.cn>
- <azVjdRdFjqLpoUVm@ashevche-desk.local>
- <7226259e-058e-4db0-b7ac-b00c679f4d06@arm.com>
+        d=gmail.com; s=20260707; t=1798755649; x=1799360449; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BxOMqfQPoh6dhAwlwLP9/HHnJB6B1F18GAXe4n0nCew=;
+        b=Ozl5WchldCR3F50Q65qzMQA+jc9EBlKOymM1ovlmFEJTLc3+ilHP26VDZsoXT+EFem
+         xAYs1365SoZSaAj0RHXtZpgnPLSE0O9yKlVPuDZr9ugz/IEsNoE+ASGuyrG3x0jHH5In
+         PCX2RAMak22Y2UYR/HmYTgkTq93ZOWCxo4VGW1k4hbQYe3vtk4r9V9gRaUhvGyYBOTGu
+         g87X/bqNQ1vI6FjwwYNxGd7/oR9grNZ6G9Lb27GxLBY2elzYlQ+MVs7kHQmMiYxSS1Qm
+         j8EhOkTBHVLz1saC7J3fRVEUQYfDWwA8qHlYRJHX7z3XHL9C8GIDAIpJtUkc+RsI4KeE
+         DIqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798755649; x=1799360449;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BxOMqfQPoh6dhAwlwLP9/HHnJB6B1F18GAXe4n0nCew=;
+        b=Q81UBDHPV0TOYy15Yht2utG5iiu60Tx7NFaL4j7eQ5ful2JhxQMgxuLboKuWtdhTcG
+         Jy0oO6yjM0c7IQZDHebW0sI10CWCyeyNb/c4vB1Lh/Lwudc8R5VKhDaCoeOF6Je/vPJp
+         bIhLlaE3IH3P5Peq/vWRFmzge83Z++TC0LezVmZ22kzLkuTeCPMAuWH2XBpy6C2nKMzF
+         ZddY6ry8rxkZroNeTAzprYSYXtfg/Tc1VL/pHlWed/MPN4tp0ttiZHvqLtWS9bunWiuG
+         gB0ywQKrZlPy/XZtwv441Wz+XVJzUZAUbYSeDPw4Lc7olpwbdN1gOz3ksMc8Nz1+43Ta
+         unLQ==
+X-Forwarded-Encrypted: i=1; AL+hErG+TXa9nf1S2vM5nfLA5dJA0r1SYnE0C8Y5VTjycyiQ4t1OqS0AGW5rirso2A5QSK9yOvTYb5zHXbXItDw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uELXO1S8Ep2+xIuRNaEpNAn/DcFdwyQE870HTdRtFqP5F5h4VR5
+	o3Osj+eStX4oJ+RwIGRYUON2jGyEbIdC0FyipCpEpd5s4bqG6tlI0CLL
+X-Gm-Gg: AZFdTZc3jZB2O0qGZfgZ/Q1X+xrNdkifAAQNVyK19PQG9Kp+RrX7jsHbp78B+zf4VYG
+	tAa+n2Xa2ZwbRTjgDKxYL7P++QkYm7LvNymc0rPbleL3bcO4j2t51iNGaSmCiU9CS9CudxUUIgX
+	4sCSEcXNHPx7mV81DeP48rTnqhFSg5cmyH++20+ii0AVnse47WVVr53uhU4neNHu8YdgfkUuR10
+	D8SS6l/wqDNXFHDIGHYGKrckaWqXNAtXKBAkfVIGcBqjpjobCXerLnUAZFqwRkSUydXacl308ei
+	EBDSmTaDHbdRNy8olEpN/Rb6FE7/p8TlaU3dbG+4KFTtxGjEGshRy4aXV5H37AkToMvRrOgdnp5
+	zz9Bsf6vW0Phu8MlK69HMHTFC3AHOMqqmRzWezZjRog/ljf98Qnv1KQlc5WQc61/cYXAKQbULno
+	m1+zFEtgbHMk9ebcj0INauKJWeu/AVSuCS4QN+Hq9uQIGn10v9f6l6RqYXgaGkfA9nuBY8scBTu
+	JHrWhWa8UrnUKVweqYulBmr4l8816jqDK64vvyYXIe2KQWrJ8u9zMM3QYEY6ZabJYE+QFkYgefT
+	SOYGTpIlHYMn2j8d8f3DSdJii9Eh75MxmGuKV+X9FaefDmUwzobHdfoaZ7eXZJRMCvrt3A4ouTf
+	CBrHk7eOjOvFLz7Q79g==
+X-Received: by 2002:a05:6820:61d:b0:726:f21d:d2fd with SMTP id 006d021491bc7-73ac49a2620mr23786890eaf.19.1798755648935;
+        Thu, 31 Dec 2026 14:20:48 -0800 (PST)
+Received: from archlinux.lan ([136.34.156.120])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1dbed4sm37097685a34.17.2026.12.31.14.20.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 14:20:48 -0800 (PST)
+From: Danish Khateeb <danishkhateeb03@gmail.com>
+To: "Serge E . Hallyn" <serge@hallyn.com>
+Cc: Paul Moore <paul@paul-moore.com>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	John Johansen <john.johansen@canonical.com>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	=?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
+	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Christian Brauner <brauner@kernel.org>,
+	Bradley Morgan <bradley.morgan@linux.dev>,
+	"Dr . David Alan Gilbert" <linux@treblig.org>,
+	Adam Williamson <adamwill@fedoraproject.org>,
+	selinux@vger.kernel.org,
+	apparmor@lists.ubuntu.com,
+	linux-security-module@vger.kernel.org,
+	regressions@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] selinux: don't check setfcap when creating a user namespace
+Date: Thu, 31 Dec 2026 16:20:45 -0600
+Message-ID: <20261231222045.157917-1-danishkhateeb03@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <azbI4ydIgHV3WwhX@hallyn.com>
+References: <azbI4ydIgHV3WwhX@hallyn.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,66 +111,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <7226259e-058e-4db0-b7ac-b00c679f4d06@arm.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 31, 2026 at 01:29:40PM +0000, Ben Horgan wrote:
-> On 30/12/2026 20:03, Andy Shevchenko wrote:
-> > On Wed, Dec 30, 2026 at 08:59:17PM +0800, Guangshuo Li wrote:
-> >> __setup_ppi() allocates msc->error_dev_id with alloc_percpu(), leaking
-> >> the per-CPU allocation both when probe fails after
-> >> mpam_msc_setup_error_irq() and when mpam_disable() tears down MPAM at
-> >> runtime while the platform driver remains bound.
-> >>
-> >> As suggested by Ben Horgan, patch 1 restores devm_free_percpu(), and
-> >> patch 2 switches __setup_ppi() to devm_alloc_percpu() while explicitly
-> >> freeing msc->error_dev_id with devm_free_percpu() in mpam_msc_destroy().
-> > 
-> > Can somebody explain why do we need this revert? Wouldn't be better to follow
-> > the used pattern and add respective cleanup calls?
-> 
-> You mean just keep the alloc_per_cpu() and add the required free_percpu()?
-> Certainly doable but I don't know whether it is better.
+On Thu, Dec 31, 2026 at 03:28:03PM -0600, Serge E. Hallyn wrote:
+> I'm curious, what is the goal of this mapping?  Is there a reason why it
+> can't use a different uid than 0 for the nested mapping out uid?
 
-Yes.
+It's only there to mount devpts, which needed uid 0 mapped before v4.9.
+bwrap --dev still works here without it, so no new API is needed. That uid 0
+is just the user's own uid on the host, not host root.
 
-> > Using devm_*() and cleaning it explicitly should be well justified. Is the
-> > driver already using other devm_*() calls?
-> 
-> devm_kzalloc() is used in at probe in do_mpam_msc_drv_probe() to allocate the
-> struct mpam_msc. This allocation last for the whole usable lifetime of the
-> driver. The complication is that the driver can become unusable until reboot
-> as the result of an MPAM error (e.g. an MPAM error interrupt or a
-> communication failure with the MPAM firmware). As this isn't a probe failure
-> or detach the cleanup on MPAM error needs to be explicit. On MPAM error,
-> mpam_disable() is scheduled the msc are added to a garbage list in
-> mpam_msc_destroy() and then free'd with devm_free() in free_garbage(). The
-> garbage handling avoids multiple waits for the srcu grace period. (The
-> synchronize_srcu() in mpam_msc_destroy() is a mistake and I will remove it
-> shortly.) This error handling strategy is more complicated then I'd like so
-> if you have any suggestions on how to do it better they would be very
-> welcome. Perhaps I could look into calling platform_unregister_driver() on
-> MPAM error.
-> 
-> Anyhow, for the moment do you think it is best to stick with alloc_per_cpu()
-> or it is worth reinstating devm_free_per_cpu()?
+Existing bwrap versions still do this, so the revert is needed either way.
 
-In 99.9% cases the cleaning up resources allocated with devm_*() explicitly is
-a red flag and shows some design issues and/or misunderstanding the lifetime of
-devm. There are, of course, exceptions, but I do not think this is the case.
-
-Also note devm_*() is only allowed for probe stage of the drivers, due to as
-I just mentioned above object lifetime issues (even though, one needs to be
-careful about use of devm allocated resources).
-
-With that being said, I do not see a good justification for use of devm in your
-case. Correct me, if I'm wrong, and happy new year!
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Thanks,
+Danish
