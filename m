@@ -1,95 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798699997;
-	b=TtisMBRFRkB4bKGXiBmSQ7BozkvVQYMpcQtKgg+Qxa27USIYdGfTS5u5GsXy78eAXSu3
-	 PnyrupplKy4eEz+ax5scWLl2cA3eBevwOzEfsaCD12yJEC4c45ZRRx3dpawXQBDUC89F+
-	 aHo3mSmeptpJIpEfpCKIVPPfH06HwuD3Cz9dTB80qCVoMiRUK+1mlvbIkrXW1mYwOTdHk
-	 saOpZDt2plE5QfFYNriTehGsYUoa001pLlYgrDLXwJJhUb9TxzWfEgmqRKCRsh+3N+WbW
-	 xeaTX8scpLpouuwWm4RkMKyS/PUGDUECld8+2RjVQyBbh+OFORA7XVwxvhFT2bNDQNQ==
+	t=1798700096;
+	b=xQJDfSeD54RaKFrg1djlzEY7mtZLWMLKOdl07aGct2gRkUZbwQC7Xs1+KOt2pOwvL4ei
+	 zpPZyBgr2pJ3CP103ZKthTJAnL9xWJH0vlFAnFVNQnx/Oep+X9DSJCr79AdJYPdnK/dnK
+	 RsHWLVdn+q7ZkIn7wjGcuZkAtimL/Cmjz3UZ8wbhAs/x3l3k4KUVIldWVsEd+Ri6Zr4m7
+	 GIXt+2AN9y5ZGF6reOShb0I0SANLdJ/NUzaGN7AHpTmfybbBHXd1isWQmEiYOWBmdKouP
+	 t1lfd/RVw9Sye8fhKjjvfbPQG0STsj8kvoheGT/0JkmXwcecPO69j181QsUsG7/X14Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798699997;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Havqx/Sf6QaSiVUFgzlgvbUvstDZ+259BzlB89RV0ag=;
-	b=SydGuQqeZeXgcetphxA9n2GT9G/IaNXhjrWLKOU8iYH7qvu/GIQbC59ws4peh8iaMqVY
-	 QMTB7gFuYRGh16ioGfyYKjk0wET/yWCIhLekVf9yoRJQij+H2xZilKYDLu+LcTXjPBGpq
-	 IOJEA2i8ToVoOqzgpuVHhx2MUcDWG9wEmGOpPegYrK78hveyloA8g/zxKzNQzi1DIMID8
-	 rmA4OhpGybWnvkPoQJoUw8CJniIZhXpC8OtaeaJkvhGW9F7BPowfiE0dvpsSe96Xbem3E
-	 AqnjcAKnvg/Y0n+koqLKvSNSEfYHLR/et7ZVq7Vn6EWcCx3gj8Fy8eG98+kP9So/zXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798700096;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:Cc:
+	 Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=ppd/gVSQy1DMw0XW7adihP6czcesMybjfX/+LcE7F6M=;
+	b=roR4zYlh3KmKpz87D5e3D5AzvgdhkRzjykLVxJusltZqgW3JPJjyU4FM5w8AiXGydYRO
+	 CBCpjYRDH41Bh/w028I/YHOhS2ScIewGw4PFdKGo5XmN545dOJyKR7obXI3wN2O6Z46up
+	 4jSjhuNvXiyVZ/S9xYUXT19hiffptz7j4+EFaeLWnBoYFvhlOLfS1q2DgBhhjzRPHzczT
+	 GZ+nKATtTgqyHBWZvEV0nxP2hy+eOzN4X/mdaWbZ6357nf8TzKng7gI3cDF9ti5FyBYoO
+	 pWi/mFe+sZUpA6B9hqlM3Iw5JAMCLMt59dQd2qCxxQNvcH4El8FllYcnYfc6zVzCorw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M93ti9MM;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GN7KNWD5;
+	arc=none smtp.remote-ip=192.198.163.14
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B386606A683
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 06:53:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B386606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6443606A683
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 06:54:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6443606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M93ti9MM
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3bbf844da7dso2919131a91.3
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 22:53:16 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GN7KNWD5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798699996; x=1799304796; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Havqx/Sf6QaSiVUFgzlgvbUvstDZ+259BzlB89RV0ag=;
-        b=M93ti9MMxvpx7QhdWKHti1oXXDaVAB1vTsCHXZggUaB6ZzqJUUazvFN4V5rA8HRGCB
-         XqIXaNZYJsRU6F8G/ZIOaP/L1wmrg3UfNDvXQRibMjyowcNSeW0PzYxoavJvhY7h/+p0
-         IfUucXMQJVaz0aGE6Wh6M7MjilS8RmVKmeoNSFc9hu2vPUHgT1oa04iu9SZyM4VbF5qG
-         uozomGsc9a0FnN/3dAEqomHsiiT6aLP7u72O6bf9eRHguSLk5wek5sfw0W1pO7HTbV1t
-         v+tByA+5WtIO/vglb4VWerjuEAietFpps+bRZ5p5lGV1W5WBRdLNw5lF0i0+cuKMjllI
-         xE/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798699996; x=1799304796;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Havqx/Sf6QaSiVUFgzlgvbUvstDZ+259BzlB89RV0ag=;
-        b=e2ITF91p9ScHY4W+O+0xlL1Pic/wxk+wgZGW2D+C1BL254PfRJm1iKhFr59FrVmz5a
-         LRBRsLcn0wUrl9y5BqoHNk37ekrvnOROh/Li50EqfCvsqoO4AlyOb4MkSDNDBWfPbREW
-         y1/CuKzdakgUddvicDbjOBv2VuqjXkRuflDIVsl84c+IyTAXEpHbueuMayyin/xI6WZg
-         qZxYMxCEqzXPCbK1mzjpVDCNJWUVU305eIHfhtce+X919WEFKA1gPIEV1R1loxoymrbo
-         D7/VM54HHQ/7pfT1r12tclcJUzrRiuATLYrAnDKWVXGXmjl16v3C3aFtkZbAm/IA0SjZ
-         A/6Q==
-X-Forwarded-Encrypted: i=1; AL+hErHDJbKcVbjTMVv0Xyg9j/fuiwQBDgXxb4DMLhsMQSLJntenMUO/E1nL2yMNDPJBLUZ3vBoIzBnQmkYX0Sk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGMXfHbZ28pUHS3cPa+M1qb9+RHAamvjoSqevc9nAO2Vn6Pytlq
-	/ocI+DL+SKtAItym5AMlD9MrH7a3ke6jm42BAwQdgr5YwKsB2JEnMLlHCvAz70k=
-X-Gm-Gg: AZFdTZcpQPpUb32/NAQFzy4gfjq4ufv5x/VHe36CR4lgu4Sns7SAsldwqKi9W487zwO
-	2U7F197rw7wUIOrxaoTS9HQPOK/IqsxpnfeW3GGm1TR04KipIm7gGzFbm0mOlHmCuFD4itFHI7d
-	MbKbMBd0f2mPBR7jn6xpHC5o90fikZzVa4P9JBA2lujht0R7oa2tNMVhBdopLBB31R7cTqxrX++
-	ZFkwSU8Lz2wPKsLDelTUbQDWKsQ5W0WCjo4ZSXRxmcabEEm/z5P7TPVcFcy6NxhV/4xdETNqsN9
-	CHSgnFyfg+MV9qnAAiO37TpOmzXd5DBoRjUQLdfqRSwSD77Npjsa7+7TKDdbNVG4o5LgyqehdcL
-	oUaMjv+fdC+AOTzRp2uKYyyCM6hUNsnFYvTGw83ItyImQf2wuiawTyXV64hL2wbJNf3WsBRFnAO
-	M/b5RSiYR54CyNipfxjkkEG5qMed5D1caEMFyPMLXNhzwQUBcS4yGIDezrCthaAVheeOlh0RCAt
-	1bgPnN+O1jQTW6ZMbjVnn1etf+Y0xwUCweFFj8coTe1PuYavpLpI+yAhhbBEk9whrHNvWq7Z5Eh
-	CDChD+oCz0wlD8LxfyVKhnFUwxJdqfUZxn1b6RBLwxchtNi2tD99OK4p8LQqdkFg
-X-Received: by 2002:a17:90b:4c48:b0:3bb:a838:3e42 with SMTP id 98e67ed59e1d1-3bbbb450b55mr21184818a91.16.1798699995746;
-        Wed, 30 Dec 2026 22:53:15 -0800 (PST)
-Received: from CONGTHANH ([2405:4802:1bb5:ee70:95b2:4c86:5ea2:ca15])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb71eab5csm6284084a91.0.2026.12.30.22.53.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 22:53:15 -0800 (PST)
-From: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
-To: robh@kernel.org,
-	tomeu@tomeuvizoso.net
-Cc: ogabbay@kernel.org,
-	Frank.Li@nxp.com,
-	tzimmermann@suse.de,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] accel: ethosu: Read the NPU ID before configuring AXI
-Date: Thu, 31 Dec 2026 13:52:58 +0700
-Message-ID: <20261231065259.266496-1-congthanh.ml.2509@gmail.com>
-X-Mailer: git-send-email 2.51.0.windows.2
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798700096; x=1830236096;
+  h=date:from:cc:subject:message-id:mime-version;
+  bh=ppd/gVSQy1DMw0XW7adihP6czcesMybjfX/+LcE7F6M=;
+  b=GN7KNWD5wxk3NUpyWbNFEE8aZ7iRxv9iL/9PVvsRFQlYzjI90fsGKr5T
+   4O5H126AiypL9HI7SKaMhK3Cg2vbtIPWsY5aF69X3sP1tKRyFgSXXyF6Q
+   qzkvXAQI5mUCzeLZ59+f/4LjO8MGEq6cMtwZJhNJHcqEM5MKSKE2Y7yKN
+   ex6BvrmAuQmzMbyFX8N0pZrvGEWdrS9ib54nB++5U3AXuzTq0XEfxxMJg
+   JiTfckR1jXznZJeyQAMCKckX5sVBQFobc00cFUmJjzjsSkAGvF2XdsTxs
+   sLZvPl3SImFuDhlxer/3sTOEsOSdGFPM8b85f3f4bHuhVsWC0RfjdVFUK
+   Q==;
+X-CSE-ConnectionGUID: VMI7Wi2IRLG7PLB4MFPHiQ==
+X-CSE-MsgGUID: aPHvVos1RTeKO7mk5GpVmg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7580631"
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="7580631"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 22:54:56 -0800
+X-CSE-ConnectionGUID: VSN3jwqZSJG+X0uymWDt9w==
+X-CSE-MsgGUID: rKOzwn+cR5i5rUni1o+BeQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="22811037"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by fmviesa013.fm.intel.com with ESMTP; 30 Dec 2026 22:54:54 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjA3o-000000000K1-14YE;
+	Thu, 31 Dec 2026 06:54:52 +0000
+Date: Thu, 31 Dec 2026 07:54:27 +0100
+From: kernel test robot <lkp@intel.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ "Piotr =?utf-8?Q?Pi=C3=B3rkowski"?= <piotr.piorkowski@intel.com>
+Subject: drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2202:1-20:
+ pf_bulk_set_exec_quantum() asserts xe_gt_sriov_pf_master_mutex(gt) is held
+ but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
+ __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+Message-ID: <20261231074943.MAXsKnwx-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,99 +82,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
 
-ethosu_reset() uses the NPU ID to tell a U65 from a U85. On probe,
-ethosu_init() can read the ID only after ethosu_device_resume() has
-enabled the clocks, and that call already runs ethosu_reset(). A U65 is
-then set up as a U85: AXILIMIT0 and AXILIMIT2 get the values meant for
-MEM_ATTR0 and MEM_ATTR2.
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   f69035c81d74357401522b7e4275fa6d7f482a85
+commit: 4f91e3a5b79f3962acff8038dfb89394496faa7d drm/xe/pf: Extract helpers for bulk EQ/PT provisioning
+date:   9 months ago
+config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/archive/20261231/20261231074943.MAXsKnwx-lkp@intel.com/config)
+compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
 
-They stay wrong until the next reset, normally the first runtime resume.
-On i.MX93, inferences that read their weights from SRAM hung at the first
-convolution when submitted before that:
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 4f91e3a5b79f ("drm/xe/pf: Extract helpers for bulk EQ/PT provisioning")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261231074943.MAXsKnwx-lkp@intel.com/
 
-  NPU sched timed out: NPU running, cmdstream offset 0x14c: 0x2
+cocci warnings: (new ones prefixed by >>)
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:254:1-20: pf_pick_vf_config() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:427:1-20: pf_push_vf_cfg() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:462:1-20: pf_get_spare_ggtt() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:474:1-20: pf_set_spare_ggtt() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:862:1-20: pf_get_spare_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:873:1-20: pf_set_spare_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:905:1-20: pf_release_config_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1210:1-20: pf_get_spare_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1221:1-20: pf_set_spare_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1252:1-20: pf_release_config_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1481:1-20: pf_get_spare_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1492:1-20: pf_set_spare_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1623:1-20: pf_release_vf_config_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1766:1-20: xe_gt_sriov_pf_config_bulk_set_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1816:1-20: xe_gt_sriov_pf_config_get_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1835:1-20: xe_gt_sriov_pf_config_set_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2136:1-20: xe_gt_sriov_pf_config_set_exec_quantum_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2175:1-20: xe_gt_sriov_pf_config_get_exec_quantum_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+>> drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2202:1-20: pf_bulk_set_exec_quantum() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2369:1-20: xe_gt_sriov_pf_config_set_preempt_timeout_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2407:1-20: xe_gt_sriov_pf_config_get_preempt_timeout_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+>> drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2434:1-20: pf_bulk_set_preempt_timeout() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2634:1-20: xe_gt_sriov_pf_config_force_sched_priority_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2650:1-20: pf_reset_config_sched() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
+   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2744:1-20: pf_reset_config_thresholds() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
 
-By default, jobs can hit this before the first runtime suspend. The
-driver sets a 50 ms autosuspend delay. With power/control set to "on"
-before probe, the settings stay wrong until something else resets the
-NPU.
+vim +2202 drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
 
-Set npu_info.id and npu_info.config in ethosu_reset(), before the ID is
-used there, instead of in ethosu_init(). ethosu_reset() also runs on
-every resume, so read the two registers only if npu_info is not filled in
-yet.
+ac6598aed1b36d Michal Wajdeczko 2024-04-15  2195  
+4f91e3a5b79f39 Michal Wajdeczko 2026-04-02  2196  static int pf_bulk_set_exec_quantum(struct xe_gt *gt, u32 exec_quantum,
+4f91e3a5b79f39 Michal Wajdeczko 2026-04-02  2197  				    unsigned int first_vf, unsigned int num_vfs)
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2198  {
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2199  	unsigned int n;
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2200  	int err = 0;
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2201  
+4610da71fc3e3f Michal Wajdeczko 2025-10-30 @2202  	lockdep_assert_held(xe_gt_sriov_pf_master_mutex(gt));
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2203  
+4f91e3a5b79f39 Michal Wajdeczko 2026-04-02  2204  	for (n = first_vf; n < first_vf + num_vfs; n++) {
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2205  		err = pf_provision_exec_quantum(gt, VFID(n), exec_quantum);
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2206  		if (err)
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2207  			break;
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2208  	}
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2209  
+4f91e3a5b79f39 Michal Wajdeczko 2026-04-02  2210  	return pf_config_bulk_set_u32_done(gt, first_vf, num_vfs, exec_quantum,
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2211  					   pf_get_exec_quantum, "execution quantum",
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2212  					   exec_quantum_unit, n, err);
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2213  }
+4610da71fc3e3f Michal Wajdeczko 2025-10-30  2214  
 
-Fixes: 5a5e9c0228e6 ("accel: Add Arm Ethos-U NPU driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
----
-Changes in v2:
-- Read ID and CONFIG into npu_info together, in ethosu_reset() (Rob)
-- Drop ethosu_id_is_u65() and leave the ethosu_is_u65() check as it was
-  (Rob)
-- Link to v1: https://lore.kernel.org/all/20261227100404.9310-1-congthanh.ml.2509@gmail.com/
+:::::: The code at line 2202 was first introduced by commit
+:::::: 4610da71fc3e3f3726dc19c9acaa054b003113d6 drm/xe/pf: Add functions to bulk configure EQ/PT on GT
 
-Tested on i.MX93 (Ethos-U65-256, MYIR MYD-LMX9X) with the driver of
-mainline 204d9a62039b. First inference after loading the module, output
-compared byte for byte, number of correct runs:
+:::::: TO: Michal Wajdeczko <michal.wajdeczko@intel.com>
+:::::: CC: Michal Wajdeczko <michal.wajdeczko@intel.com>
 
-                                    without the patch   with it
-  NPU not suspended since probe     0 of 15             15 of 15
-  NPU suspended once                10 of 10            10 of 10
-
-Of the 15, 10 had power/control "on" before probe and 5 the default
-settings. Every failure is the timeout above. The driver of linux-fslc
-7.3.9 gives the same four numbers.
-
-In 10 more runs of four jobs each, with the unpatched driver loaded once
-per run, the first job timed out and the next three were correct (30 of
-30).
-
-After a small copy as the first job, AXILIMIT0 and AXILIMIT2 held the U65
-values in 3000 of 3000 module reloads with the patch and 0 of 30 without
-it. On a kernel with KASAN, UBSAN and lockdep, 1000 reloads and 108
-inference jobs with the patch gave no report. Not tested on U85 hardware,
-where the branch taken does not change.
-
-Tools: Used Claude (Anthropic) to spot this ordering bug during code
-review and assist with drafting the patch, test scripts and text. I
-reproduced the hang on my i.MX93 board, verified the register behavior
-and edge cases, reviewed every line, and take full responsibility for
-the patch.
-
- drivers/accel/ethosu/ethosu_drv.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/accel/ethosu/ethosu_drv.c b/drivers/accel/ethosu/ethosu_drv.c
-index 4a24bbd2bb61..6ae941ebb956 100644
---- a/drivers/accel/ethosu/ethosu_drv.c
-+++ b/drivers/accel/ethosu/ethosu_drv.c
-@@ -233,6 +233,15 @@ static int ethosu_reset(struct ethosu_device *ethosudev)
- 			 readl_relaxed(ethosudev->regs + NPU_REG_PROT));
- 	}
- 
-+	/*
-+	 * AXI setup needs the ID on the first reset. Avoid rewriting
-+	 * npu_info on resume as DEV_QUERY reads it without locking.
-+	 */
-+	if (!ethosudev->npu_info.id) {
-+		ethosudev->npu_info.id = readl_relaxed(ethosudev->regs + NPU_REG_ID);
-+		ethosudev->npu_info.config = readl_relaxed(ethosudev->regs + NPU_REG_CONFIG);
-+	}
-+
- 	/*
- 	 * Assign region 2 (SRAM) to AXI M0 (AXILIMIT0),
- 	 * everything else to AXI M1 (AXILIMIT2)
-@@ -315,8 +324,8 @@ static int ethosu_init(struct ethosu_device *ethosudev)
- 		return ret;
- 	pm_runtime_get_noresume(ethosudev->base.dev);
- 
--	ethosudev->npu_info.id = id = readl_relaxed(ethosudev->regs + NPU_REG_ID);
--	ethosudev->npu_info.config = config = readl_relaxed(ethosudev->regs + NPU_REG_CONFIG);
-+	id = ethosudev->npu_info.id;
-+	config = ethosudev->npu_info.config;
- 
- 	ethosu_sram_init(ethosudev);
- 
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
