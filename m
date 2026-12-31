@@ -1,60 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.82
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798709758;
-	b=3hgnyLuaw24Alr8oQVs11MwUd9QMJBLjygV48ySocgWa5SqiucLbC3LksxVXFr1WMjo7
-	 rRbqcmhcZ293nAbpVYFvTx7ak8YXoIWW4zAx3Ix4yHCR1KvfwLqDiao2bqb1mZQQhGBUV
-	 hQDAdCpgUfiKmTZbwYiQARYBl67lE8CzecqST/08QiXlpop9aEgoGxyo6Mx7i+4exi1Yj
-	 akCnXGegoMjs5UAg1pRkC/OZcfqYOsVz7TBreNST7QKaBkz41accaol1UQq62+D8T+4Xv
-	 Ay44As4eCJwjI7YSi5Awmh1bFMFPKrBadIUMmTH8CQnsdtjv57g9YGPgqGKX5VVvDew==
+	t=1798709770;
+	b=0uUra9bLANh3WIoqm0WU6K69mlgUqCo4qsILx1dZffx8cZbqkDfSZP1OIskDDuewbNP9
+	 gzdWNosv7Tl4IhTTyYx+WpKQp93W/JsAFG4pNJS/dQRKPpJ/mmhxk/viOm11b+mk+QCyR
+	 LLedEKuRNDZvxC5EdwtkbHeRQH/JPDkwM4fTCtFfDhjCFlNY1lzRq/O3A/l/R0UQuvWKz
+	 d4lTzjJoFjj9EXcPVP3BODCt9ZTgm/5dUBINR6FCGQCbCny3aMaaWK8ivc4P+hGVj8es9
+	 B3ibfmAHAGXFm2+LjeZZF9hN97eQofEidClGTVOAunX0JITB3Y3VDIg5wVrUG1rGkgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798709758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798709770;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=xTwJBb7A7ryDhpdoImmsElPjnfgSG1NURXAdBY8suRM=;
-	b=cxGs+SDhPtXm9QNvmTYglz2HWxoSH44s7ty5SK74pMDDTJn1jV87yRYiRG3XoHkWsTTQ
-	 mSygQX8/DpCtJfcT8rriA3lxhsxDT9xwojP5xqB+oo4i1ZcH8kQVz0r54cQhIn68IhBHg
-	 jHSCxCKiwPjXaZrTPrFw600j4+2iT+pNNES4jS7N/yccvV8Fb/vXklgXdtPWqOw/L8w5V
-	 onrY91GUI5goRm8mgJLmcQgsIXKizap1Q2USv0Hgtdrz5r1fZfv3d/0H/4qBVGSp2pUbY
-	 vn0s4gl5ldMIsaTS9R/1yK6ZwIEnnYhkfSedrNh0Eb+s5rBUgMGYvIaWT0783kyqRJQ==
+	bh=YfErAbeoH4Sr3f16HoNxDAXNqYhvhk7OEJrj88Z4CVA=;
+	b=sf0pNCesOFJB9RMcNPg2WSq98wRR40OQ38EhWG8JDiEQpO0tCAGLMKmy2XWGiKKVcUYD
+	 Lv/b9BYZwp6g8dQAdoRWb72jQ7gfZc7v2v/iz9489jDdSFRjweJ0JFIbUTH4DlsOQFkGZ
+	 6VxHnyv0fFEuwt4Ly+A+BgZaRY/449CZm7r5lD1qYzjPKQyxm5F6FX55qmzNKs2SWHOT8
+	 1gsLsIdvfrve++uB2mK7eSfvbWYzUmHQOT8Wff23abr0WcneA98t1B2e8qOA1g64klONh
+	 F4TQ3mCwdcSZ4ctZXHusRVFiiIKtfFsABAA4l/v9RGbaLLHR1PQPT3a8OKNkQRB54EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=hitmux.com;
 	spf=pass smtp.mailfrom=hitmux.com;
-	dkim=pass header.d=hitmux.com header.i=@hitmux.com header.a=rsa-sha256 header.s=default header.b=LNL+SX5Q;
-	arc=none smtp.remote-ip=115.124.28.82
-Received: from out28-82.mail.aliyun.com (out28-82.mail.aliyun.com [115.124.28.82])
+	dkim=pass header.d=hitmux.com header.i=@hitmux.com header.a=rsa-sha256 header.s=default header.b=dO+bm1OM;
+	arc=none smtp.remote-ip=115.124.28.56
+Received: from out28-56.mail.aliyun.com (out28-56.mail.aliyun.com [115.124.28.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3316606A31F;
-	Thu, 31 Dec 2026 09:35:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3316606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4538606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 09:36:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4538606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hitmux.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hitmux.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hitmux.com header.i=@hitmux.com header.a=rsa-sha256 header.s=default header.b=LNL+SX5Q
+	dkim=pass (2048-bit key) header.d=hitmux.com header.i=@hitmux.com header.a=rsa-sha256 header.s=default header.b=dO+bm1OM
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=hitmux.com; s=default;
-	t=1798709747; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=xTwJBb7A7ryDhpdoImmsElPjnfgSG1NURXAdBY8suRM=;
-	b=LNL+SX5Qoq1aQ7bzfWkxDpFVqDjJ4sQAeuNSYCvgPlPGBQE5+P1Pc91HCYAhznlS4r/k6TZXVNDvfAfn4QXk1xnM3a4UrCxKTLyukuTstKkzQOqUPV0KHGs4fiWnXYbKaLZbcBMhuZ9Xm60cewC/rDUIj+syifio5U61WA/+4G6PS0PNM9GcLCyfZJ880fhsPfPnr7xyDyMmtiHHmR/ZW/yx3ZhKX2riRIiL3AvVE/1DMzqIE+7/u1yo8IkpSE5L5ybbVbO5fls6nhzLlcnOh3OglKvXkMhuwRuWqstC9Q8xU+ZgqnzAG8eUslLzbgbu/2HOmaKzUKQozLGsgOyoJA==
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.340667-0.000117393-0.659216;FP=4327170118278319350|1|1|1|0|-1|-1|-1;HT=maildocker-contentspam033037026024;MF=ck@hitmux.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kaRkyML_1798709742;
-Received: from hitmux.org(mailfrom:ck@hitmux.com fp:SMTPD_---.kaRkyML_1798709742 cluster:ay29)
+	t=1798709761; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=YfErAbeoH4Sr3f16HoNxDAXNqYhvhk7OEJrj88Z4CVA=;
+	b=dO+bm1OMwjtojmz3h3uu5jlux3BIqI1/PgkeNe+Px8dUmfwuz3Tot4RDXG2abFChnV4Su1HlPAt7SD8mrZ2x65dwKEAMwES1tM2Tkp79nAGmivXbI27RWXBYzaeO628eh0HLfVdFbGXL8r3ozQUjeAFt989ahTp27NQeHlG1ZwotyxxR0GVyAG6pOC8fx/+bWzDxPjiQOov2jHNe4SpyfJlrz/U3jQoQHPqBcNOJlYPYGthwXjtsrHCwtQU4ZTRrr3yl6wgjnfG5HUvBtwBWacVBEWFInMaCawxJdtQEZg3yBIPtw2Ns3uUhrCoxEI+5/HMvh56g8wyx7BmNu6hemA==
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.9243615|0.1023465;CH=green;DM=|AD|false|;DS=CONTINUE|ham_system_inform|0.0072821-0.00146907-0.991249;FP=13642596911951971510|2|1|1|0|-1|-1|-1;HT=maildocker-contentspam033068002237;MF=ck@hitmux.com;NM=1;PH=DS;RN=7;RT=7;SR=0;TI=SMTPD_---.kaNclB3_1798709757;
+Received: from hitmux.org(mailfrom:ck@hitmux.com fp:SMTPD_---.kaNclB3_1798709757 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Thu, 31 Dec 2026 17:35:46 +0800
+          Thu, 31 Dec 2026 17:36:00 +0800
 From: Cao Kai <ck@hitmux.com>
-To: Jeff Layton <jlayton@kernel.org>,
-	Chuck Lever <cel@kernel.org>
-Cc: Alexander Aring <alex.aring@gmail.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org,
+To: Keith Busch <kbusch@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>
+Cc: linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Cao Kai <ck@hitmux.com>
-Subject: [PATCH] filelock: avoid second scan of flc_posix list in posix_lock_inode()
-Date: Thu, 31 Dec 2026 17:35:38 +0800
-Message-ID: <20261231093538.468621-1-ck@hitmux.com>
+Subject: [PATCH] nvme: use XArray for namespace lookup in nvme_find_get_ns()
+Date: Thu, 31 Dec 2026 17:35:54 +0800
+Message-ID: <20261231093555.468837-1-ck@hitmux.com>
 X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -67,201 +65,249 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-For non-F_UNLCK requests, posix_lock_inode() currently traverses
-ctx->flc_posix twice under ctx->flc_lock: first to check for conflicts
-against other owners, and then a second time from the head of the list
-to locate the first existing lock owned by the caller.
+nvme_find_get_ns() performs a linear SRCU walk of ctrl->namespaces on
+every call.  Since NVMe-oF target passthrough
+(drivers/nvme/target/passthru.c) invokes nvme_find_get_ns() on every
+non-admin I/O command, controllers with many namespaces pay an avoidable
+O(N) linked-list traversal per I/O, and nvme_scan_ns() incurs O(N^2)
+lookup cost during rescans.
 
-Factor the overlap and conflict check into __posix_locks_conflict(),
-check posix_same_owner() explicitly during the conflict-detection pass,
-and record the first same-owner entry in first_same (resetting it at
-retry: in case an expirable lock drops ctx->flc_lock).  Keep the
-separate owner lookup only for F_UNLCK requests.  When no same-owner
-lock exists, skip the owner-processing loop and jump directly to
-insert: (handling tail insertion or the FL_EXISTS -ENOENT unlock check)
-using an explicit list_head pointer for insertion and split placement.
+In 2020, Chaitanya Kulkarni proposed replacing ctrl->namespaces outright
+with an XArray [1][2].  That conversion stalled over deletion-time
+allocation complexity and the broad synchronization churn of rewriting
+all list iterators across freeze, multipath, sysfs, and ioctl paths.
 
-This is a small, zero-memory-overhead cleanup that removes an
-unconditionally redundant list walk and shortens ctx->flc_lock hold
-time on every non-unlock posix_lock_inode() call, independent of any
-future flc_posix data-structure rework.
+Take a minimal-risk incremental approach: keep ctrl->namespaces intact
+for the existing SRCU list iterators and list_splice_init_srcu() bulk
+detachment, and add an auxiliary struct xarray namespaces_xa to struct
+nvme_ctrl for bounded-depth logarithmic radix-tree lookups (depth <= 6
+for 32-bit NSIDs) in nvme_find_get_ns():
 
-Verified on linux-next (next-20261221) with W=1, sparse (C=2), and
-regression suites on both non-debug SMP and LOCKDEP+PROVE_RCU+KASAN+
-DEBUG_LIST kernels (0 warnings/splats): local tmpfs and ext4 POSIX/OFD
-semantics (merge, split, downgrade, upgrade, multi-range replace,
-deadlock -EDEADLK, concurrent multi-process/thread stress), NFSv3
-(NLM), NFSv4.2, and cross-protocol NFSv4/NFSv3/local lock conflict and
-wakeup checks.
+- Place namespaces_xa immediately before srcu in struct nvme_ctrl so
+  nvme_find_get_ns() touches both in the same cacheline on 64-bit
+  non-debug builds (growing struct nvme_ctrl by 16 bytes, from 3136 to
+  3152 bytes).
+- Lookup uses xa_load() under srcu_read_lock(&ctrl->srcu) followed by
+  nvme_get_ns(), preserving struct nvme_ns lifetime guarantees against
+  synchronize_srcu() before kfree(ns).
+- Insertion uses xa_insert(..., GFP_KERNEL) under ctrl->namespaces_lock
+  in nvme_ns_add_to_ctrl_list(), rolling back cleanly with a warning on
+  error.
+- Deletion uses non-allocating xa_cmpxchg(..., ns, NULL, 0) in
+  nvme_ns_del_from_ctrl_list() (idempotent across double-removal paths
+  from nvme_remove_nsid_range() / nvme_remove_namespaces() without
+  clobbering a newer ns reusing the same nsid) and xa_destroy() before
+  list_splice_init_srcu() in nvme_remove_namespaces() and in
+  nvme_free_ctrl().
 
-In a 4-vCPU non-debug KVM VM with N distinct OFD owners on a single
-inode (10 symmetric AB/BA interleaved rounds per arm), median latency
-(ns/op) for separate lock-only, unlock-only (unchanged control), and
-combined lock+unlock operations:
+Verified on linux-next (next-20261221) with W=1, sparse (C=2), blktests
+nvme suite (004-006, 008, 010, 014, 021-022, 026-028, 031-038, 040,
+051, 053, 055, 058), and concurrent passthru I/O + rescan/disconnect/
+PCI unbind-rebind stress on both non-debug SMP and LOCKDEP+PROVE_RCU+
+KASAN+DEBUG_ATOMIC_SLEEP kernels (0 warnings/splats).  All runtime tests
+were run in QEMU/KVM VMs (emulated NVMe PCI + nvme-loop/nvmet passthru);
+physical NVMe hardware has not been tested.
 
-  N owners | lock-only (base -> patch) | unlk | lock+unlock (base->patch)
-  ---------+---------------------------+------+--------------------------
-       256 |  3904 ->  2509 ns (-35.7%)| +2.7%|  6397 ->  5075 (-20.7%)
-      1024 | 14193 ->  7800 ns (-45.1%)| +1.5%| 22048 -> 15892 (-27.9%)
-      2048 | 28172 -> 14576 ns (-48.3%)| +1.3%| 42406 -> 29204 (-31.1%)
+In a 4-vCPU non-debug KVM VM with a 256-namespace QEMU NVMe controller
+exposed via nvmet passthrough over nvme-loop (4 symmetric AB/BA rounds;
+46k-84k calls/run via ftrace function_profiler; untraced 4k randread
+fio io_uring QD=32, 4 jobs):
 
-(N=2048 row reports tail existing-owner medians; new-owner lock-only
-baseline also exhibited cache-thrashing spikes up to 61.7 us vs steady
-15.2 us patched, while unlock-only stayed within +/-2.7% across all N.)
+  nsid | nvme_find_get_ns() avg (base -> patch) | fio IOPS (base->patch)
+  -----+----------------------------------------+-----------------------
+     1 |  243.2 -> 374.1 ns (+53.9%,  0.65x)    | 36.3k -> 35.1k ( -3.2%)
+    32 |  775.2 -> 317.4 ns (-59.1%,  2.44x)    | 39.8k -> 40.9k ( +2.8%)
+    64 | 1319.1 -> 336.4 ns (-74.5%,  3.92x)    | 38.1k -> 38.3k ( +0.4%)
+   128 | 2696.6 -> 287.2 ns (-89.4%,  9.39x)    | 37.3k -> 40.0k ( +7.2%)
+   256 | 6826.7 -> 319.4 ns (-95.3%, 21.38x)    | 33.9k -> 41.2k (+21.6%)
+
+[1] https://lore.kernel.org/linux-nvme/20200720133454.GA2837@lst.de/
+[2] https://lore.kernel.org/linux-nvme/20200814065711.GA2070@lst.de/
 
 Signed-off-by: Cao Kai <ck@hitmux.com>
 ---
- fs/locks.c | 68 +++++++++++++++++++++++++++++++++++++++---------------
- 1 file changed, 50 insertions(+), 18 deletions(-)
+ drivers/nvme/host/core.c | 73 +++++++++++++++++++++++++++++-----------
+ drivers/nvme/host/nvme.h |  2 ++
+ 2 files changed, 55 insertions(+), 20 deletions(-)
 
-diff --git a/fs/locks.c b/fs/locks.c
-index 9968ad600..e44859406 100644
---- a/fs/locks.c
-+++ b/fs/locks.c
-@@ -952,26 +952,34 @@ static bool locks_conflict(struct file_lock_core *caller_flc,
- 	return false;
- }
+diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
+index cb2773773..d12b7b2c8 100644
+--- a/drivers/nvme/host/core.c
++++ b/drivers/nvme/host/core.c
+@@ -4321,40 +4321,60 @@ static int nvme_init_ns_head(struct nvme_ns *ns, struct nvme_ns_info *info)
  
-+/*
-+ * Determine if lock sys_fl blocks lock caller_fl. Callers must have already
-+ * verified !posix_same_owner(&caller_fl->c, &sys_fl->c).
-+ */
-+static bool __posix_locks_conflict(struct file_lock *caller_fl,
-+				   struct file_lock *sys_fl)
-+{
-+	/* Check whether they overlap */
-+	if (!locks_overlap(caller_fl, sys_fl))
-+		return false;
+ struct nvme_ns *nvme_find_get_ns(struct nvme_ctrl *ctrl, unsigned nsid)
+ {
+-	struct nvme_ns *ns, *ret = NULL;
++	struct nvme_ns *ns;
+ 	int srcu_idx;
+ 
++	/*
++	 * xa_load() acquires regular RCU internally for xa_node traversal,
++	 * while ctrl->srcu protects struct nvme_ns lifetime up through
++	 * nvme_get_ns() against synchronize_srcu() before kfree(ns).
++	 */
+ 	srcu_idx = srcu_read_lock(&ctrl->srcu);
+-	list_for_each_entry_srcu(ns, &ctrl->namespaces, list,
+-				 srcu_read_lock_held(&ctrl->srcu)) {
+-		if (ns->head->ns_id == nsid) {
+-			if (!nvme_get_ns(ns))
+-				continue;
+-			ret = ns;
+-			break;
+-		}
+-		if (ns->head->ns_id > nsid)
+-			break;
+-	}
++	ns = xa_load(&ctrl->namespaces_xa, nsid);
++	if (ns && !nvme_get_ns(ns))
++		ns = NULL;
+ 	srcu_read_unlock(&ctrl->srcu, srcu_idx);
+-	return ret;
++	return ns;
+ }
+ EXPORT_SYMBOL_NS_GPL(nvme_find_get_ns, "NVME_TARGET_PASSTHRU");
+ 
+ /*
+- * Add the namespace to the controller list while keeping the list ordered.
++ * Add the namespace to the controller XArray and ordered list.
+  */
+-static void nvme_ns_add_to_ctrl_list(struct nvme_ns *ns)
++static int nvme_ns_add_to_ctrl_list(struct nvme_ns *ns)
+ {
+ 	struct nvme_ns *tmp;
++	int ret;
 +
-+	return locks_conflict(&caller_fl->c, &sys_fl->c);
++	lockdep_assert_held(&ns->ctrl->namespaces_lock);
++
++	ret = xa_insert(&ns->ctrl->namespaces_xa, ns->head->ns_id, ns,
++			GFP_KERNEL);
++	if (ret)
++		return ret;
+ 
+ 	list_for_each_entry_reverse(tmp, &ns->ctrl->namespaces, list) {
+ 		if (tmp->head->ns_id < ns->head->ns_id) {
+ 			list_add_rcu(&ns->list, &tmp->list);
+-			return;
++			return 0;
+ 		}
+ 	}
+ 	list_add_rcu(&ns->list, &ns->ctrl->namespaces);
++	return 0;
 +}
 +
- /* Determine if lock sys_fl blocks lock caller_fl. POSIX specific
-  * checking before calling the locks_conflict().
-  */
- static bool posix_locks_conflict(struct file_lock_core *caller_flc,
- 				 struct file_lock_core *sys_flc)
- {
--	struct file_lock *caller_fl = file_lock(caller_flc);
--	struct file_lock *sys_fl = file_lock(sys_flc);
--
- 	/* POSIX locks owned by the same process do not conflict with
- 	 * each other.
- 	 */
- 	if (posix_same_owner(caller_flc, sys_flc))
- 		return false;
- 
--	/* Check whether they overlap */
--	if (!locks_overlap(caller_fl, sys_fl))
--		return false;
--
--	return locks_conflict(caller_flc, sys_flc);
-+	return __posix_locks_conflict(file_lock(caller_flc),
-+				      file_lock(sys_flc));
++static void nvme_ns_del_from_ctrl_list(struct nvme_ns *ns)
++{
++	lockdep_assert_held(&ns->ctrl->namespaces_lock);
++
++	/*
++	 * Use pointer-matched xa_cmpxchg() with gfp=0: storing NULL never
++	 * allocates, and double removal from nvme_ns_remove() after
++	 * nvme_remove_nsid_range() / nvme_remove_namespaces() is a safe no-op
++	 * that cannot erase a newer ns reusing the same nsid.
++	 */
++	xa_cmpxchg(&ns->ctrl->namespaces_xa, ns->head->ns_id, ns, NULL, 0);
++	list_del_rcu(&ns->list);
  }
  
- /* Determine if lock sys_fl blocks lock caller_fl. Used on xx_GETLK
-@@ -1208,11 +1216,13 @@ static int posix_lock_inode(struct inode *inode, struct file_lock *request,
- 			    struct file_lock *conflock)
- {
- 	struct file_lock *fl, *tmp;
-+	struct file_lock *first_same;
- 	struct file_lock *new_fl = NULL;
- 	struct file_lock *new_fl2 = NULL;
- 	struct file_lock *left = NULL;
- 	struct file_lock *right = NULL;
- 	struct file_lock_context *ctx;
-+	struct list_head *before;
- 	int error;
- 	bool added = false;
- 	LIST_HEAD(dispose);
-@@ -1237,16 +1247,23 @@ static int posix_lock_inode(struct inode *inode, struct file_lock *request,
+ static void nvme_alloc_ns(struct nvme_ctrl *ctrl, struct nvme_ns_info *info)
+@@ -4364,6 +4384,7 @@ static void nvme_alloc_ns(struct nvme_ctrl *ctrl, struct nvme_ns_info *info)
+ 	struct gendisk *disk;
+ 	int node = ctrl->numa_node;
+ 	bool last_path = false;
++	int ret;
+ 
+ 	ns = kzalloc_node(sizeof(*ns), GFP_KERNEL, node);
+ 	if (!ns)
+@@ -4425,7 +4446,14 @@ static void nvme_alloc_ns(struct nvme_ctrl *ctrl, struct nvme_ns_info *info)
+ 		goto out_unlink_ns;
  	}
- 
- retry:
-+	first_same = NULL;
- 	percpu_down_read(&file_rwsem);
- 	spin_lock(&ctx->flc_lock);
- 	/*
- 	 * New lock request. Walk all POSIX locks and look for conflicts. If
- 	 * there are any, either return error or put the request on the
--	 * blocker's list of waiters and the global blocked_hash.
-+	 * blocker's list of waiters and the global blocked_hash. Also record
-+	 * the first lock with the same owner to avoid a second scan below.
- 	 */
--	if (request->c.flc_type != F_UNLCK) {
-+	if (!lock_is_unlock(request)) {
- 		list_for_each_entry(fl, &ctx->flc_posix, c.flc_list) {
--			if (!posix_locks_conflict(&request->c, &fl->c))
-+			if (posix_same_owner(&request->c, &fl->c)) {
-+				if (!first_same)
-+					first_same = fl;
-+				continue;
-+			}
-+			if (!__posix_locks_conflict(request, fl))
- 				continue;
- 			if (fl->fl_lmops && fl->fl_lmops->lm_lock_expirable
- 				&& (*fl->fl_lmops->lm_lock_expirable)(fl)) {
-@@ -1294,13 +1311,26 @@ static int posix_lock_inode(struct inode *inode, struct file_lock *request,
- 	if (request->c.flc_flags & FL_ACCESS)
- 		goto out;
- 
--	/* Find the first old lock with the same owner as the new lock */
--	list_for_each_entry(fl, &ctx->flc_posix, c.flc_list) {
--		if (posix_same_owner(&request->c, &fl->c))
--			break;
-+	/*
-+	 * F_UNLCK skips the conflict loop above, so locate the first existing
-+	 * lock with the same owner here.
-+	 */
-+	if (lock_is_unlock(request)) {
-+		list_for_each_entry(fl, &ctx->flc_posix, c.flc_list) {
-+			if (posix_same_owner(&request->c, &fl->c)) {
-+				first_same = fl;
-+				break;
-+			}
-+		}
+ 	blk_queue_rq_timeout(ns->queue, ctrl->io_timeout);
+-	nvme_ns_add_to_ctrl_list(ns);
++	ret = nvme_ns_add_to_ctrl_list(ns);
++	if (ret) {
++		mutex_unlock(&ctrl->namespaces_lock);
++		dev_warn(ctrl->device,
++			 "failed to add nsid %u to controller namespaces: %d\n",
++			 ns->head->ns_id, ret);
++		goto out_unlink_ns;
 +	}
-+
-+	if (!first_same) {
-+		before = &ctx->flc_posix;
-+		goto insert;
- 	}
+ 	mutex_unlock(&ctrl->namespaces_lock);
+ 	synchronize_srcu(&ctrl->srcu);
+ 	nvme_get_ctrl(ctrl);
+@@ -4444,7 +4472,7 @@ static void nvme_alloc_ns(struct nvme_ctrl *ctrl, struct nvme_ns_info *info)
+  out_cleanup_ns_from_list:
+ 	nvme_put_ctrl(ctrl);
+ 	mutex_lock(&ctrl->namespaces_lock);
+-	list_del_rcu(&ns->list);
++	nvme_ns_del_from_ctrl_list(ns);
+ 	mutex_unlock(&ctrl->namespaces_lock);
+ 	synchronize_srcu(&ctrl->srcu);
+  out_unlink_ns:
+@@ -4511,7 +4539,7 @@ static void nvme_ns_remove(struct nvme_ns *ns)
+ 	del_gendisk(ns->disk);
  
- 	/* Process locks with this owner. */
-+	fl = first_same;
- 	list_for_each_entry_safe_from(fl, tmp, &ctx->flc_posix, c.flc_list) {
- 		if (!posix_same_owner(&request->c, &fl->c))
+ 	mutex_lock(&ns->ctrl->namespaces_lock);
+-	list_del_rcu(&ns->list);
++	nvme_ns_del_from_ctrl_list(ns);
+ 	mutex_unlock(&ns->ctrl->namespaces_lock);
+ 	synchronize_srcu(&ns->ctrl->srcu);
+ 
+@@ -4637,7 +4665,7 @@ static void nvme_remove_nsid_range(struct nvme_ctrl *ctrl, u32 start, u32 end)
+ 		if (ns->head->ns_id >= end)
  			break;
-@@ -1396,6 +1426,8 @@ static int posix_lock_inode(struct inode *inode, struct file_lock *request,
- 	if (right && left == right && !new_fl2)
- 		goto out;
+ 		if (ns->head->ns_id > start) {
+-			list_del_rcu(&ns->list);
++			nvme_ns_del_from_ctrl_list(ns);
+ 			synchronize_srcu(&ctrl->srcu);
+ 			list_add_tail_rcu(&ns->list, &rm_list);
+ 		}
+@@ -4840,6 +4868,8 @@ void nvme_remove_namespaces(struct nvme_ctrl *ctrl)
+ 	nvme_change_ctrl_state(ctrl, NVME_CTRL_DELETING_NOIO);
  
-+	before = &fl->c.flc_list;
-+insert:
- 	error = 0;
- 	if (!added) {
- 		if (lock_is_unlock(request)) {
-@@ -1410,8 +1442,8 @@ static int posix_lock_inode(struct inode *inode, struct file_lock *request,
- 		}
- 		locks_copy_lock(new_fl, request);
- 		locks_move_blocks(new_fl, request);
--		locks_insert_lock_ctx(&new_fl->c, &fl->c.flc_list);
--		fl = new_fl;
-+		locks_insert_lock_ctx(&new_fl->c, before);
-+		before = &new_fl->c.flc_list;
- 		new_fl = NULL;
- 	}
- 	if (right) {
-@@ -1422,7 +1454,7 @@ static int posix_lock_inode(struct inode *inode, struct file_lock *request,
- 			left = new_fl2;
- 			new_fl2 = NULL;
- 			locks_copy_lock(left, right);
--			locks_insert_lock_ctx(&left->c, &fl->c.flc_list);
-+			locks_insert_lock_ctx(&left->c, before);
- 		}
- 		right->fl_start = request->fl_end + 1;
- 		locks_wake_up_blocks(&right->c);
+ 	mutex_lock(&ctrl->namespaces_lock);
++	/* Destroy before list_splice_init_srcu() so its SRCU GP covers xa. */
++	xa_destroy(&ctrl->namespaces_xa);
+ 	list_splice_init_srcu(&ctrl->namespaces, &ns_list, &ctrl->srcu);
+ 	mutex_unlock(&ctrl->namespaces_lock);
+ 
+@@ -5309,6 +5339,8 @@ static void nvme_free_ctrl(struct device *dev)
+ 	if (!subsys || ctrl->instance != subsys->instance)
+ 		ida_free(&nvme_instance_ida, ctrl->instance);
+ 	nvme_mpath_uninit(ctrl);
++	WARN_ON_ONCE(!xa_empty(&ctrl->namespaces_xa));
++	xa_destroy(&ctrl->namespaces_xa);
+ 	cleanup_srcu_struct(&ctrl->srcu);
+ 	nvme_auth_stop(ctrl);
+ 	nvme_auth_free(ctrl);
+@@ -5353,6 +5385,7 @@ int nvme_init_ctrl(struct nvme_ctrl *ctrl, struct device *dev,
+ 
+ 	mutex_init(&ctrl->scan_lock);
+ 	INIT_LIST_HEAD(&ctrl->namespaces);
++	xa_init(&ctrl->namespaces_xa);
+ 	ctrl->dev = dev;
+ 	ctrl->ops = ops;
+ 	ctrl->quirks = quirks;
+diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
+index 18c8c3cbf..b3e7c117b 100644
+--- a/drivers/nvme/host/nvme.h
++++ b/drivers/nvme/host/nvme.h
+@@ -17,6 +17,7 @@
+ #include <linux/wait.h>
+ #include <linux/t10-pi.h>
+ #include <linux/ratelimit_types.h>
++#include <linux/xarray.h>
+ 
+ #include <trace/events/block.h>
+ 
+@@ -409,6 +410,7 @@ struct nvme_ctrl {
+ 	struct blk_mq_tag_set *admin_tagset;
+ 	struct list_head namespaces;
+ 	struct mutex namespaces_lock;
++	struct xarray namespaces_xa;
+ 	struct srcu_struct srcu;
+ 	struct device ctrl_device;
+ 	struct device *device;	/* char device */
 
 base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
 -- 
