@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798676180;
-	b=Var1YG0/i/GClRqpKMhD2OOUHZBwEYTdpHqNeC/Iyo7mtBBnSCuOwoB19wUsHCw5Py5B
-	 ejlPIQylQEuKQT6nOEcSBV5L7twdq7wazWPt3ZrmbzM7ySe3lGneJ5L2Qco3vYhjHLmS5
-	 XgtlcRmxL3WMcYVue7/eyB4iuX0jqCi8SIeX7pGs/sZZhq9fzo5hSgKbZaFBKcBbvqZVB
-	 JTHr5bw02TXkknG5pvhkXOj2R6DhYXzvVh9Ccsi2c24Y7B2q+5RwbRb0TcyyUfihqM958
-	 S5tk3ytmOQal1shXPXDWapXPYG83qcwLmb1AhTkPHZAxyTt15Ux16v8EsdRgmgiUbPg==
+	t=1798676221;
+	b=Vo/eBnJFRMcpfa74SQasb8TQNNNDZLq58YSQworETdkB0HOBJtL2R42ErcwjXHWVea2v
+	 JmjeWrP7BExgg/AkEUoaN+yGkqXUKvkTjJ491qENqW3XTOBCT3rRsp6P4TqopT65LE9iz
+	 Vnoxxn+Yq4vvT6UULOKC0MQd4FOfvKieKJGhshiqMXQ9K9BpIw98xDk2d6QQ5P1Nnrd2f
+	 LMOJ4FrlgAHA1FGCUs2i32pBKeSjpBsqwkqifwCd3Pyh7khDCkC8gQ1sfROTw/glzG+pL
+	 bVQoH1u7t1VWYQRxfFIZaZmI01Lc/YVjH7KHD3mHLNMpeVEV2zQptWBsGwSLozXO9Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798676180;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798676221;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=yLah1MXExG5GOy5wbYH00elXeJsXoynGwAe+yfqQ2cM=;
-	b=r+7+mHhb+b1Zz+oj6CLkXotQkLWr+VuXrLH4EIrWj/vVjMcqD9sqsEjtyAOzXqBbAkPh
-	 IDqBx5n+pW5M6QQeH5atJSwO853Eoo1ZZ5uUyOaxIC0aDDCMR9Mk5ataYyyohYd0UgPw3
-	 esaaznlcdGf3Oi0oYH3kXEocRz7kLdzoYB9IAp1uefFhXlATilYeJA4GqlnVxUyTxF9T2
-	 fNwEUTOjOYG6vIl45PlM8+0I2DYoqyyBEK8ooEFDpuWyzeLiNggHwyKsplSibxXYeCv2t
-	 xwfbgfbpkkT6UyBGQDVBsFIXukFa26sNkcbYg6mazeflf6vJrg1N9Ylh7IBANEvilwA==
+	bh=QQaCFE4YjMGujpo2rU0II2+qCzxnN1ujXvTCfuqFrg4=;
+	b=NgUdlvs63i3n14Jk0XlkWArzuWWvt2l6TQPw87qa6fZYTKcmLh7wLxePQkmgqpsQW93O
+	 cspuVoRfUdEOpaSi9pdIPKKLLRZpRh0n6HoV42E5J/OXeLmUFvSHqiXf9DNlOG8+ZBHtw
+	 7Cf+1RmGq6aLFTh9+3aM1bmDIECNKJUjUDm9apcOVOl8VJ9QpRUgZ7GNaVeGRerviRTcH
+	 FVCgq5IiCpLyKTQyCWF53MCHk52vsj265kzQdJbFygAV9Pz096EkBsTdYCxCbJ3rn5O+2
+	 g+gbckpyrK44JnQFdtKTjBkDU9OSG25zMNJ3YlMJk9B/hy4PLvMu9ZtmTXljPnpTUHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fwPP3igP;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e2YIeW8K;
+	arc=none smtp.remote-ip=209.85.210.45
+Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC11C606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 00:16:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC11C606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87924606A683
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 00:17:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87924606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fwPP3igP
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso11817349c88.0
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:16:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e2YIeW8K
+Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-8665b74fb4fso4692311a34.3
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:17:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798676179; x=1799280979; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798676219; x=1799281019; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yLah1MXExG5GOy5wbYH00elXeJsXoynGwAe+yfqQ2cM=;
-        b=fwPP3igP62dfq0RWbEJwGCQlnHJSOSd358S+jw4f6Y8Ocoj+LPU36Ba04V/RS0clXX
-         aD6GhlNWuiTAqFDBJGOhpNm1pcQ1kbZ0oKUARpTRHbgPKrzkIjb5Wl7bHMdcG3NzMd4z
-         VxLNrYoTlmRhZl8dzq9998+CCjoxesDK9i58xExQM+lQ2SKQBUWCFJxRCr2SlOBDxdUF
-         OR8r49TmuQeqzTzurELefAQts1hK/oaUddzjxXkqzYB0xj9ff88tmAagKh7pdqvWVDpY
-         wSW6eUeERrxvoP0wio+wMbA/d5NZqPvWyFRlABPGjkiJi41Vr0XQdaOVVV3UW4CI5OcI
-         /jCA==
+        bh=QQaCFE4YjMGujpo2rU0II2+qCzxnN1ujXvTCfuqFrg4=;
+        b=e2YIeW8KvRK7Yq+j/5oyLgUYOletA3d4I/EPaa3KP79cyYzQgX3E6KyrbeHfJTwfp/
+         3HhEHyWaT7TonyrV3SLT3eXV1IZynP+QZFN1Wg3gwdWJovwfQ62ReyaUEUcV4E6Scsrz
+         P8JJVHAYVma8vtI7FJhWkcwHtOxg9FT5HazeyccMM0aq6TcpQLIkufZq9tzSauUpgMG5
+         WTANJF0UC888YjBjW0G6tgnNkb9Dq1xIHbADN3oaHkCl1pAFUZpz5n2wCkiuh3hMjsOe
+         /v8UqldLBby615dcVJjNRuIItNbph896m5sf+g6HxdG4gBGAPzaEDD4X4N7rdA0sgYSd
+         9sNQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798676179; x=1799280979;
+        d=1e100.net; s=20260707; t=1798676219; x=1799281019;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=yLah1MXExG5GOy5wbYH00elXeJsXoynGwAe+yfqQ2cM=;
-        b=fZ1ZX0CIkHRXL+UDeP0EoKSs2nC4CYgOo0Aw2urYdup3IFx/XegjmU6JKu7DU4PtFR
-         4uzZ6hS19hnkh8ZQ6wSNBKIO8MuFvVIR5OAKHKzJ/c4vDYDN18DcjV9ExnbzHYC6XZpn
-         IFCRfmWdsqkLL0elM4uFXBI4bZMdvp9tMealNbPhe5vjgRmhXg2O8dPBLdkpyzp0+kCm
-         h2gfVbozwDSVYfLmQcgOtnIr2kKJ+hGl3PQKBswtKO2qzYdVyZlNvUP3WHzJ33yFKCgJ
-         EhxcLgyZG1xJmUQZDogXNQc4AjsCg2YYjAbpRTIMtJIMSl8uTjXkvK17jdOVZgrz/WEX
-         WgSg==
-X-Forwarded-Encrypted: i=1; AL+hErEG+sL0DxL7yzOmAmHwhmcePs+h51DR7psipCgr29z9s21QZvY//UL/1z25KtBbNhj9q9X3ba0pCi/NWAA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHdA6XjiKZUjKBUW/kO0mhZ36jwUOOna3B0xi8pZNxydc5tDkya
-	cNjMf1a2bYxgAwVBoId4ZAafyq1sq6/s+fox7219e8OOibz03yyHC/5H
-X-Gm-Gg: AZFdTZcOcBd4eKOaP2WCcbs85DDhF2sqdvK1gsonW1kOP2lZI6Jfazkpu2ofiAtPrac
-	BzfZLRbZZaOT0u1ICcaUa2mHcf0BYIxepAc8g6PGSIUeHTP1k0cHFvECBcofx4OOkWxkoCQpj/x
-	meSgkD9QVDmwqZ1Y/0LaNKkXbWWB7ub69fFWhUVtT6UHYHCDDW9RkTbPqGW9jLyznGHotVfn59U
-	tP30z+PJvaDJ3uW9u3wyGDmyq6LrQgfYD3fdafsO1tQ7UMLahzqC28vR1VAnu7GapH0BWctgWdp
-	CwPgDxv1qeje08KnAs2U0DmulFGAcajTG3r1yAbRAylpHaOhfOqWsY+JWDMQfjCtlQp4/kFw4Zw
-	rl6lJsCbifQBtFrBFAGljfNRJxRFkULVk1Xzvfyx3FkGpsRaJT0yAQW5hyLVnKhn/GdeM/q41yh
-	i15048TjnyCCAZjGhn0vyq8UFs8qrY2cjl+SCRILYlwNZXZw41RzGG/47FNXGj+kZPlsUcBbTzH
-	US7Kx+HL6IseB+ujT0ja6E11BeNZgi6I6ljJ8hEjmXn6O/KhdaCrI3/i/uhpqEfGb+G0lX+Ny5c
-	gG0AY5XcjiQpqrUGZsPReeBD/2lX1Gs5ZF3yjrED7k6EtOqQOzBFEBubTiTL8WqZnv/KzbshTq8
-	lqQRP7eddDMRKpLQU2g3BOXrxl/RxbxjwOZryXdSOZSA=
-X-Received: by 2002:a05:701a:694c:20b0:1b5:283:79c8 with SMTP id a92af1059eb24-1c9b3640253mr29382673c88.4.1798676178989;
-        Wed, 30 Dec 2026 16:16:18 -0800 (PST)
+        bh=QQaCFE4YjMGujpo2rU0II2+qCzxnN1ujXvTCfuqFrg4=;
+        b=Nk39SlDe1eDLECYKvJ/aqGaAB7OLvfqNdtSSs1TV7R7XI/JVERFw5UrBu5lGy5u50i
+         2svHF2KyLiv6q/zOiALkCzx2HKfZ49njeF9RIssJSElxcsEvT4V1AA/ugFNI44jnrlnD
+         dOKymcY318jdoeKNN7XjClyDheS+4UkbY6PP9tRxqMas9U1EC/RJLPXBiK0Na8zGtPLC
+         W3QnTssaiaRT23etQnteeAibxdD28UzjX+Rb4FSWIWiMtp2W5y6qwJMPImUqwqbNEm71
+         CwzNSfK/31LJEqG2uG7lUHFCc4a7Z7NlHYy5aaQ5jehZwjFO4b5RoBzsebAP4zVya3iV
+         8kmA==
+X-Forwarded-Encrypted: i=1; AL+hErHrMG+PJS3q1219nh34AaQzOjUlVFVif9VvkcnKLpLgOCnpHIDdwpjbGx8vkedjnjBzEiCwTbE6LWqPWpk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG+3FrrLZvg9iZptilx5IaWAnDWsYD2isLvQH2oN+jDJpuUisdZ
+	63/Yzpm0femxoOqJuXcP/zI7r6XGQUsKK3tTBQaZXG+wvtR1ngPQtV6t
+X-Gm-Gg: AZFdTZcLD4eZ3+m57wdo2eRJZd+8i1VOJnqyWDjNBvvp4FEvDA67UoKf3PYAeRTGvNE
+	h3lZd3czQUL/3ceVQ+gcA1EJSO4HxfAGbFCX16ZWPJEghQhsBauIiA1jsbDJVskLtPuK064GVTL
+	pxIYUM3trMx9fNuBjZ9AD/uye3CXKi3g/8zYT0etrQCr3/7me0J7j0Z9hUo3csdggTPa61Kcxa3
+	0D7kwgkgkqMnwdiLAbqOd8Ywy6pEMrn9GrjUcbRkYFxOhpTh+xcEWRzk2YiWCbBDKWvIUyss7PZ
+	ezbJ7IDbwEKDTdDTPX54wS1Fh4mbUQwETdlKNpLQU1Ljh5Pfx84n6RLgxXT1mFUuUMKtggob05d
+	n3dq6b4qOKWsMXkm0stI4KLjkIs7dJ5goH/b346evN+hLgmRnbLtZYICcG2dfoglIINJMoSgo1b
+	/aIURttdCEiLqi0MoenBWp2iLy5V4HMHuedRXn0egmLG+U+5DbVYI018DuABP4jJzrUXn90k0Zr
+	2m8GyzvSP8uwCPwvAWZdcnRtYiBvbbKlaIAHUzKn5R7dLVq3heNGfGJNVKLyX1pq3NDG44VUlIo
+	NekFmHLgSLCzwgvqv6jrfCMf7219LfqtzXQGlbwQKNPZnJUWNqyZCGLF6X90piRN7zwMbtP8Mt1
+	i2H8R8eqSd9vuTHzXr+PBHmE=
+X-Received: by 2002:a05:6830:230e:b0:868:552c:c417 with SMTP id 46e09a7af769-868552cc6afmr13185790a34.6.1798676219283;
+        Wed, 30 Dec 2026 16:16:59 -0800 (PST)
 Received: from [192.168.10.3] (ip70-187-214-22.oc.oc.cox.net. [70.187.214.22])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c886csm109616124c88.10.2026.12.30.16.16.17
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665745946fsm31960059a34.14.2026.12.30.16.16.53
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 30 Dec 2026 16:16:18 -0800 (PST)
-Message-ID: <52a15cd3-6153-45e1-9c79-e8ed964426fa@gmail.com>
-Date: Wed, 30 Dec 2026 16:16:16 -0800
+        Wed, 30 Dec 2026 16:16:58 -0800 (PST)
+Message-ID: <e8f26897-172b-4a9e-88d7-4886fa707032@gmail.com>
+Date: Wed, 30 Dec 2026 16:16:52 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,8 +94,8 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v8 07/12] net: au1000: restore RX buffer addresses
- when restarting the MAC
+Subject: Re: [PATCH net v8 08/12] net: phy: smsc: wait for LAN83C183
+ power-down recovery
 To: netdev-bot+sashiko@kernel.org
 Cc: netdev@vger.kernel.org, horms@kernel.org, andrew+netdev@lunn.ch,
  davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
@@ -104,11 +104,11 @@ Cc: netdev@vger.kernel.org, horms@kernel.org, andrew+netdev@lunn.ch,
  hvr@gnu.org, danny.kukawka@bisect.de, mugunthanvnm@ti.com,
  sebastian.hesselbarth@gmail.com, linux-kernel@vger.kernel.org,
  manuel.lauss@gmail.com
-References: <20261222174133.2885567-8-f.fainelli@gmail.com>
- <179818811675.179043.8717262079110886578@kernel.org>
+References: <20261222174133.2885567-9-f.fainelli@gmail.com>
+ <179818811824.179043.1776938990309146694@kernel.org>
 Content-Language: en-US
 From: Florian Fainelli <f.fainelli@gmail.com>
-In-Reply-To: <179818811675.179043.8717262079110886578@kernel.org>
+In-Reply-To: <179818811824.179043.1776938990309146694@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
@@ -121,35 +121,51 @@ On 12/25/2026 12:41 AM, netdev-bot+sashiko@kernel.org wrote:
 > 
 > Low priority / nit picks for your consideration:
 > 
-> - [Low] In drivers/net/ethernet/amd/au1000_eth.c, the patch makes
->    au1000_init() reload each RX DMA buff_stat register with writel():…
+> - [Low] The only in-tree board config for the hardware this fix targets
+>    is arch/mips/configs/mtx1_defconfig, and it does not meet the…
 > 
 > --
 > 
-> net: au1000: restore RX buffer addresses when restarting the MAC
+> net: phy: smsc: wait for LAN83C183 power-down recovery
 > 
-> The MAC DMA engine advances each RX descriptor's address as it transfers
-> data. Before this patch, au1000_init() only set RX_DMA_ENABLE on whatever
-> address was left in the descriptor. The patch reloads each RX descriptor
-> from rx_db_inuse before enabling it.
+> This adds a LAN83C183 entry to the smsc PHY driver. Its resume callback
+> waits 500 ms after clearing BMCR_PDOWN, so the Au1000 MAC on MTX-1 does
+> not start before the PHY recovers. The ID match also binds the LSI L80227.
 > 
->> diff --git a/drivers/net/ethernet/amd/au1000_eth.c b/drivers/net/ethernet/amd/au1000_eth.c
->> index ea2766343d518..ec28ed33bf698 100644
->> --- a/drivers/net/ethernet/amd/au1000_eth.c
->> +++ b/drivers/net/ethernet/amd/au1000_eth.c
->> @@ -724,7 +724,8 @@ static int au1000_init(struct net_device *dev)
+> Link: https://pdf.dzsc.com/LAN/LAN83C183.pdf#page=44
+> Link: https://datasheet.octopart.com/L80223-LSI-datasheet-11757091.pdf#page=73
+> 
+>> diff --git a/drivers/net/phy/smsc.c b/drivers/net/phy/smsc.c
+>> index 48487149c2252..c0713017e54b0 100644
+>> --- a/drivers/net/phy/smsc.c
+>> +++ b/drivers/net/phy/smsc.c
+> 
+> [ ... ]
+> 
+>> @@ -684,8 +685,33 @@ int smsc_phy_probe(struct phy_device *phydev)
+>>   }
+>>   EXPORT_SYMBOL_GPL(smsc_phy_probe);
 >>   
->>   
->>   	for (i = 0; i < NUM_RX_DMA; i++)
->> -		aup->rx_dma_ring[i]->buff_stat |= RX_DMA_ENABLE;
->> +		writel(lower_32_bits(aup->rx_db_inuse[i]->dma_addr) |
->> +		       RX_DMA_ENABLE, &aup->rx_dma_ring[i]->buff_stat);
+>> +static int lan83c183_resume(struct phy_device *phydev)
+>> +{
+>> +	int ret;
+>> +
+>> +	ret = phy_modify_changed(phydev, MII_BMCR, BMCR_PDOWN, 0);
+>> +	if (ret < 0)
+>> +		return ret;
+>> +
+>> +	/* The PHY needs up to 500 ms to restore operation after power-down. */
+>> +	if (ret)
+>> +		msleep(500);
+>> +
+>> +	return 0;
+>> +}
 > 
 > [Severity: Low]
-> This isn't a functional bug, but should this use the same accessor as the
-> other writes to buff_stat?
+> Should the MTX-1 defconfig be updated along with this change?
 
-Ideally yes, and this can be done as a subsequent change.
+I guess I will just include the mtx1_defconfig update as well as a 
+separate change otherwise this will keep coming up.
 -- 
 Florian
 
