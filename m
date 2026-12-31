@@ -1,72 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798709202;
-	b=GWNrbv48nTtnMiESBKyqlVVm96FUVWXYvkhvxyA8oN5N8moRdBSLVfzrOOTyYUDlL2u+
-	 daGsiznBmiKt1g65rCB9j1GYc5C7j9TxKhtywvvcTTGRByR1jbsY25R0QcdvYTN6M5W6A
-	 AEIAm7rWqYktLBkGxHi+pjWH8oVJywuf57Od7DZqMm8poabqC4ojC7GaS0Hq3lP4POpUs
-	 yM4po5dITXTIHPCzNl586XpBbKOdDttf13corUie1GwhDs8/6F8it77Uw5dxW3eS36AvS
-	 UvoeoYvOt9iooKZmUXq/qkpPGAI4UXKx/gSjIqQMe/fa8FImr8ovFqeUHYq+YuXCLIA==
+	t=1798709309;
+	b=0BuDX30sBJis8VArKncjbE2p0bZCHaRKSMKg4lqnYDVtWDPv0C5D6YUJ6JGD/e1fNLpe
+	 3ICWgk+wL2oYwDlucsWAsHKKxhhSDxyqOLBmaN8PvkHSnGubZt7WkI4Qz3YZzPQSfM61L
+	 BCNEwbZWi2ajbK/cZZpK2yRqvjuJeJlfSrVKCWYVBDp9OdVy+et797ZsVcRxMcED3lyCh
+	 usjCx3fbXVYYp1Oxe0g9BOrxRg7cWGoA4O1hgMiUJABfD1Y0O/aI4eQ9RTsRlu188DSfJ
+	 x9YJznH53otVq95cVvIkEWm8nrKGEk/UsHkH2p4B63aijUtAIC6zEeMv3L+3RoeBmpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798709202;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798709309;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=BJw+Wcpkz2g04IhJOX8GS1cgpv/DfrpYpOJieN+Kd+U=;
-	b=beStk86H5Ci/R/cbxoQOTi0UHb0HmQPd6GnqLCpe4n8/MhaOZshTishq1Nk6nJqF5aiC
-	 zgO2rB9Vf6LLBoPolFwKZH877tp4AwDYFEaUIGFNk4y3mOMJYokcy1ctUbPuoo2NrTTxg
-	 udqV2euaq4MYnjaOiC0rcHHRtqw39Vwp7ctK6OILAsGInz9qK+KIkI7MxGvlbX5KrZMvh
-	 K5UOA3hPQtstb96la+XxkA47GEEL8PyZciPhngxEMxHbB3BqmZBUINcXlB+Lg2ZLyBJ3a
-	 JLwmYVIdBP6k5bOr/uV2g/xuGnwjD58qOSbHqu/6Tewqub9bnKLrY+9OGuleXScbg6Q==
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Subject:Date:X-OQ-MSGID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=QOCOoE24fw+61Y+FWUmsajvbD6Arcrp3oP4Qs6QndeY=;
+	b=I9fEMU0tkQlV7dpKeJlOj7F0JIYqYyw+vcw/7J0Ptqp846aTG4SavDNSgy7E1lEtPyuW
+	 qBehfn+qjNIXG6nn9dF/8bPlmmuKq7VwY618aj+QgtXWLi/kbvW5Vt6PZUKc65zG1eZSy
+	 g4JSxRe64Vu/dKEuL159CK7bjkM1X1d78EUGGpk452Jkz1b94xKCbLhmVzuOSfKOmung9
+	 XPtIVGTUpINjOhQ4Piv7F7SXXgLABYnwIQKVUceAH6piHxECrzl/e3tMIlJ+7yozTWeyb
+	 yHmp6FBlEhuns12sA4jA+1BFkTm6UCVUW9MPpZY5Z035gLbwTr85TFM0zy16gcdH19A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="YBHJV/NF";
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=JjAzqma7;
 	arc=none smtp.remote-ip=43.163.128.53
 Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.53])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ADCC606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 09:26:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ADCC606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CF08606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 09:28:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CF08606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=YBHJV/NF
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=JjAzqma7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798709196; bh=BJw+Wcpkz2g04IhJOX8GS1cgpv/DfrpYpOJieN+Kd+U=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YBHJV/NFNOlnEJULWXzNG0YUV1TrBZX/4QHQX0b6bojIIslxogfkzxsWjI/PzNFXD
-	 43GjL9N1vGnhJ7KaeJY2bArhwyAsu7pEvaGlSx7VLeXsI79RUyFgNwrONH4HZSyrk9
-	 amxPiKJRBq1HWXj7BewdPN9TQbf2co3BzG20FY0M=
+	t=1798709306; bh=QOCOoE24fw+61Y+FWUmsajvbD6Arcrp3oP4Qs6QndeY=;
+	h=From:To:Subject:Date:In-Reply-To:References;
+	b=JjAzqma7PLqpD9TGC9Z9YsDUVSdainMpIJLKAhSHD+hZmPjWW3U2yP1cYQhEK11Bb
+	 gnRhOommd27HqbLmQazfhdX+qZcfDvC4o+vLLKOiQF6xsTsSHB0bdY/fzn5uoNSZCQ
+	 xXlo1nliwCwIdBPJfFlFGcEFkV9r7zMhNMUsjD5g=
 Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id 6A284E18; Thu, 31 Dec 2026 17:26:34 +0800
-X-QQ-mid: xmsmtpt1798709194tzpgs58z9
-Message-ID: <tencent_4B7A85655B1EA0C91CD7428C7602C05D5805@qq.com>
-X-QQ-XMAILINFO: NwU6Bou9okj/Y1n/u2gwTvFsDAtNaEAV8cGcF46T+efSQQCR5lmj5i8yOOFey2
-	 fges5el66dEvILvOs5VZjw+sIoyi5i89r2XOv69neYXUQYchFB9dqxa5X/802n+pXMJyAMjB5vz4
-	 zPimHDJ3pwyjuE1glbqfJP4RKKpdStegzTdZnSICJ/Phw4nWASgBF3dZPVuDc21fFkWW5Vv+Gk9W
-	 EtwpAR+ZHbiURZa/sDre/i46kcdUG9bDDrGjr32BOvDLXNUPazT7qCYhbhAyC9H23AkJGeKQ9zPn
-	 MuTG3EZVcdFtFXme0UVwtVsIdYmRIvfvf8aEE7Z2ClwvoyfvIX6ivpjqU2vnQx2NgMBpamwrQCEY
-	 iXjcPGxcsAElJxAQ3jDZUsBQ8Zg/8zCylCLnCfJJqOGiysikufYtLzmNeeZUqgZyDTAwgcyFH3qd
-	 0ftQajZrhYSSyEH4fNlcqvi/dUddpKKypnYSykdD9SABnCdcjx+sssHTxuUQwqiB4sEKhWyzC6A9
-	 j07HxLrbkq/Tf7P5PAX9LmZuIsY5OG3ZsSUkmFylmI5QlsekC7dTTQP+LjO6Dyz/nf1bgUPHvyoB
-	 7G6xooqccLEDC9gkD9kv+OIKEprmhLOnYMkmsP8D0BVbYVZ1BdPT3oFpz07OLbEoOM4glYKsRxmR
-	 A8DWwnv7VxEDmEM5jkniHtVwi46xJx2N5L6SzMZU36uvJVX6c62jSnhkoZ4ErkusegXvTIxlXij8
-	 yaOKXyihm3IQwl3w5vjvMBKCx5z3VYx7EpNO98RrNacA6RwCl/sbgAU7b061wHOumjkByJ6N3+lN
-	 ufRo1mbrrq/Aq4YM09dvOVoC0diw6ze4qIxqsz/Ure97T+3MhEHayva/xLR158De46GPThuA+tYZ
-	 V+O+ZP2BOoYoCZKAN5eB4otqBejsw8+mOGBBfkJYgAAOG8pzcmLUO96TOlO/v1n/beFZzF0vNK5j
-	 CxqWCMz3AAdpGVs4TL4dPI30Bbm+tjiKwlXDuUHE2MkVZ6yQzzgvWD/FfHaqZeaqW2fF/kLsVvsh
-	 nFTMaRC6XTcsJuH1NkkHKjbDK0ZZNatuWW7mREOCH9C6KVDQXYoVDwrvItRWAH6/iNRvdErL4iWc
-	 SzinUD
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id 7188689F; Thu, 31 Dec 2026 17:28:24 +0800
+X-QQ-mid: xmsmtpt1798709304tlaffo46n
+Message-ID: <tencent_3F319ABE7037C4E626BEDCA9A5A3585EE409@qq.com>
+X-QQ-XMAILINFO: MhK4DKsBP06itsQt+U3WIhm6gUORNQnZIvSV2wmZ3Uq7dM5u4i8HEhmDAvw4QI
+	 vkTqsM56694dcSXcfnuvwSIfgGCCDWYQ77JvHb3hxfWRRfYdTlDsjkFCnespFWWFpymz/7A4Efco
+	 pmM+LYQbuLhJ1BkwD8WCS5D39yky75TTLzkiRCI2zIgGN3dfrIWQTgea0S2RIdc7qAvbKdlRH6La
+	 HBSMXj9LxjDgzuOuUEDdZMsICoVFFbTNq8PusfrNFCRVek/zYFxwO321A0Iw+WPnOmWB2oLr2XoJ
+	 ornI6BHted8VKp34UjEC2LWcxTHxiQHbq9l3gdf5WKDOwJ8afgOiTdXql+1KOiDStZGt3NLZ7GmR
+	 Y/nOFmA9cggX/6Zk0Cn2orh9SMe7425ikzcmKjvdG6EnW9mc/jh3dP0rejCcnahM7T6/TQqH0U6C
+	 iDFsPvYq4ew/hGXa0VfKCElWX0mnazgGiI2FRdXWMQNic5ZemHTpao72PCiBQC+W/Oo61qmS3rXY
+	 mWOI97jCYcO2MzdYgBIO2cCJcVY++W8l0NcHx545EUdqAJtEs0jtI9QC47ZObTXS+mUKXhQyOwJG
+	 p5Uh6jJgTgwhpIZvowZgGEYsEddiylupdAM0GzoaFZtgHycZ/a7QxiT9v45oQQYxfyEuMeHFZv5x
+	 LOk7p6RezdhSqhX2l7iUOda/uvh4MIUPp/N3O962X4TnKfuQrvKT97FeWVUBhcahKZ2Mjb8f8lK4
+	 nnH7LJwHHR9IZmWYBFPy56B+aQo8izrcoIjqW8Q/11cy2/BHcdETZ66WUvcv898/yrhSYVpTqyZE
+	 08p3TPW9UbaHIRU1KiUhS3XVCCNBmUHX+rUwuphdAkSx/SZ9VYXdNsRn/FGENPyZBrkT+X6wfmaM
+	 2QurAW8LLcnimgvDhTgGTgNbF/eA8D14LxL8//yJhxa6RvzZ6lcRv3VhNVEiUYMwxTtypkpRacZ/
+	 cVlxK04U27hqttdSGP8De7If1VbY7+ny/R175icMXAJdIPumbDp5HfODO4jO2+ihoBMTKOR8vR7Y
+	 S87UEm75QZrzhsYKPPsCejN1bCyai/9Fo+JLn962vbv6gQEJv6gk7YIsuAul+m2ZE4Nx9phg==
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
 From: Shuai Liu <847807867@qq.com>
 To: linux-kernel@vger.kernel.org
-Cc: syzbot+a00750b3a4f09c3b8092@syzkaller.appspotmail.com
-Subject: [PATCH] sched/core: Fix KMSAN infoleak in set_load_weight()
-Date: Thu, 31 Dec 2026 17:26:34 +0800
-X-OQ-MSGID: <20261231092634.1773128-1-847807867@qq.com>
+Subject: Re: [syzbot] [fs?] KMSAN: kernel-infoleak in read_kcore_iter
+Date: Thu, 31 Dec 2026 17:28:24 +0800
+X-OQ-MSGID: <20261231092824.1773806-1-847807867@qq.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <6b35f6c7.2bb10d91.2b21c9.0288.GAE@google.com>
 References: <6b35f6c7.2bb10d91.2b21c9.0288.GAE@google.com>
@@ -80,6 +77,39 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+
+Hi,
+
+My earlier post in this thread ([PATCH] sched/core: Fix KMSAN infoleak
+in set_load_weight()) accidentally went out without the maintainers in
+Cc (a --suppress-cc=all + --cc-cmd interaction swallowed them), so I'm
+resending the identical patch here with the proper recipients.
+
+Root cause: commit d32960528702 ("sched/fair: set_load_weight() must
+also call reweight_task() for SCHED_IDLE tasks") introduced a
+stack-allocated struct load_weight lw in set_load_weight() and assigns
+it to p->se.load as a whole. On 64-bit the struct has 4 bytes of
+trailing padding after inv_weight which lw never initializes. When the
+else branch runs (RT tasks updating priority via
+__sched_setscheduler(), or sched_fork()), those uninitialized bytes
+get stored into task_struct. /proc/kcore's read_kcore_iter() then
+memcpy()s the whole of current into the NT_TASKSTRUCT ELF note
+(append_kcore_note()) and copies it to userspace, leaking the bytes.
+
+Fix is a one-liner: zero-initialize lw.
+
+Verified with the syzbot C reproducer on a KMSAN kernel (QEMU,
+clang 18.1.3): unpatched triggers the infoleak 2/2 runs with the exact
+same signature as the syzbot report; patched completes cleanly with 0
+KMSAN reports.
+
+Best regards,
+Shuai Liu
+
+From bcff4fa8a5a592fa3516293b65de438efc44e02d Mon Sep 17 00:00:00 2001
+From: Shuai Liu <847807867@qq.com>
+Date: Thu, 31 Dec 2026 17:23:00 +0800
+Subject: [PATCH] sched/core: Fix KMSAN infoleak in set_load_weight()
 
 Commit d32960528702 ("sched/fair: set_load_weight() must also call
 reweight_task() for SCHED_IDLE tasks") rewrote set_load_weight() to
