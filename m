@@ -1,79 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798728752;
-	b=pI57lrhAD69PgQcdE6HywWUWD779jsbyRXxXdZLMRQ53MYkBsQAb8C9BlQ6wNCR/CooE
-	 qFihREpaY+Hud+H9+hCdStakB0WHLmSLK+yOpm2gu4Q5NYAreTkBhg/6Uci79EAAwzMuX
-	 KcpluEk3So+wRCVx+eF65OkwzlKbE4rxyynbhp7ul7828EUIqdMisW10wrRwLqQ7oquRM
-	 /z7y4EriY3dIyoas8GoTzvuXvHRP0a7Ken9z4fqAw5VKo48vc4VX7+ZOFdz5am16oK4n5
-	 OszVWNaZLkDaGx0JQas+2PBuqJG0DZhdVQNhyC1LGbbqGj6LIn0HlrLMKMBR6Jjq5mg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798728752;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2G601btQsXPBkq3PRy2MfLVfqN46vF268GFfP+/v1ag=;
-	b=zRTWfNqBQ8TUU/8pOUKtdIYRpwHvFSI11Nhuv4ui6K1qDRyJsKRDbvPAbUi2vNTd+aCt
-	 pB3HVc+DGdx5tCtwKa1TtW5kRkG5owPpDjfWTQVKkhuFSaeTlPsMCMKx8CBfwLdIZuhl9
-	 IYisgywXlaleEHxxaOS67ben4Hf7LBNZHVPS5OIdV86G3mZTvNmuI3zvHxN29AsfiKbcf
-	 z35wBfZsOdzOkH4q+i2KeihIVdbp4Ps33sjx67q7/iBR0cj9OJeZpPTTjaLkthcPBEtMf
-	 NTu1UHWi1JkgN/8cugPxf5tfQNHW2piWu2QMKDvebhkLOLyKF7ArcGp1gyhfUMtXQzQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C7FCRObq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 536D0606A68E;
-	Thu, 31 Dec 2026 14:52:32 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C7FCRObq
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798728751;
-	b=lu82KOTX0N/7ThDO5lhE+JEbiyU6a3h/guccoBkMe9L3CFSCn7+0v6D0i4QRs95Ky2MK
-	 axDKSKufiqHxNKyWlTQKLGFP/rAeE8dHrrKhUYyTNd0nykB6VlAqFe4QRqIcr7/KcSEy2
-	 f1Fqd4CL1/WFqLtg713NSASNyEoYRVHrtD7C5hRN/BOcNaOk9xs+H7tMtJpTnFqTy8SY2
-	 2SExw3sN5bsu2bIFj7GKLEOdIuHEuutqSmrOgmVPUS/wXJ3TJ5Als4zxknh87U+KFl1GQ
-	 Wx3BnjvGb5H9oUT5SQEF/XC172yqLphKgkLzzZ7GEbGswP7RwxNKw8BgRsChjuHPOEA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798728751;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2G601btQsXPBkq3PRy2MfLVfqN46vF268GFfP+/v1ag=;
-	b=qEGrdH40+e8FWvCXy4QjhfHDFeFMfUAMx/TDpWOoJKJGcmF9ITeMe58hiMw2MVlnff8p
-	 KpTDcS9dHP5e0llYLYOTynl9q6sFh/b9XSXBL3trZpsd3WY2Y0hupUegLJTOXjwokp8YM
-	 42uNKWRkJ3p4mHa+vunGWwiDuTXXnbYeKP+DIVC6X0KUwqAQV1wF4LDbxeAInlN0XW6sF
-	 ptt/ad4bU/XQow6QdiVHEsHh38QSUdTI63uIwJ9mCcdxoKWvPN7xOeVi+k1xAR6fKvx8G
-	 WlT9vrmu32sJyl1aWRbgAABdSH3BHwMeKrMg/qfoUY9GobSuG9mp+0qzNdAfPxYZMRA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.98
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798728801;
+	b=1xzmCM6NKVjlYtSQfqzZojSsXZvDfukp+svciA3TLEtat7Tu+ZEgcYkpkbgEK4R8Uxj7
+	 nUmJfnsQrn9JdbV1Cas5gPeYa5OJUKeG3SCg8NVMDuuX65y9JBMYuOugkUW+SlW1TJ4E3
+	 cg7v8ogfhe9RRLBmC6VjgmyVJUnbM+wWsSMLZle0VBYX5gPGdQwgQB4N56L4mI8pMIb3D
+	 YqF+8AF6mPKhJGd7wbE8vG85y4fmsM4bcjsqPQ/GMI6FMgjoIcJVNUAhOcq7GxUCCnB9T
+	 Z8Bd0p88Bh4mYygAA3/LOZ9UUwa/Ard+T219WPqtzdAr3+v3w1cx1eGSmE0wlvTYEJw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798728801;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:User-Agent;
+	bh=umI14Tu5LUSff/RrbGE7C3OWXzH17fjdQL79QWq1WwM=;
+	b=JZLtkfA1I3UBFP4RS6xuqTrXu8BPsqHOAYJJsQS7NON43vhLPUyh2Oyf+icwlzKcnOpB
+	 MEwyUuIoLBDCCcH6o+b0Ryu/eFaDOJgEWzDjrosSfotW8xkwpa4AeZ2qtIYDuVkKixBhp
+	 qlYFZZAty9Hbo8rW8HoxhWntsWfxMei7eZfwChQ7gPCxW9SpuxWT6euOaxA77ttctRb68
+	 XCqUrf3JFimf9g2y4/46R2NJrDhCzASTZhGwLEz2lvYMMID2eiJQKFgxTmyZg09J/cRd2
+	 2yt6pMCBsFFV44pq8+k+Kg0vJq4EET17xpf5kME5GL9vqQ/tEg6kQbqMpBcGAkX9FRQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=antgroup.com;
+	spf=pass smtp.mailfrom=antgroup.com;
+	dkim=pass header.d=antgroup.com header.i=@antgroup.com header.a=rsa-sha256 header.s=default header.b=bcu7d6mE;
+	arc=none smtp.remote-ip=115.124.28.98
+Received: from out28-98.mail.aliyun.com (out28-98.mail.aliyun.com [115.124.28.98])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 65DDD1F000DD;
-	Thu, 31 Dec 2026 14:52:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798728751;
-	bh=2G601btQsXPBkq3PRy2MfLVfqN46vF268GFfP+/v1ag=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=C7FCRObqRunB4HVe6qbQhULZ7FQHmqy2w6WDOtzPs7/Ezv211df4Ijt0LyvLOWLhi
-	 5ZtqVdx+tNDKsz0QVsoatBbVHCaGj9m/mMCW/PbeD/qa2rJzTW5IG1cV4MR0HNjfIt
-	 DQOok+XwFNRnW3TSfvOA8RMUOtdLeizTclXi9uh2QAChVfnOWX6tLgvd3tqZYDmOyK
-	 A7ehnieBgwzhiufF+JPTKL3xBfHF4KAkuF5Kyn9DeFioNmqmpOmHKK5uQOJB5f8aJm
-	 7lIYUhFzTGtFftW376cOY9ce5KvWYWH0f4eotoRf/bMUk3yRY6Yzs+P1L71NL5/CAh
-	 gr7NBaNBA7gMw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E690D58EF4;
-	Thu, 31 Dec 2026 14:52:30 +0000 (UTC)
-From: Soheyb Boulaa via B4 Relay <devnull+commits.soheyb.dev@kernel.org>
-Date: Thu, 31 Dec 2026 15:52:26 +0100
-Subject: [PATCH v4 1/3] phy: exynos5-usbdrd: power the Exynos2200 phy down
- when its init fails
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74D74606A31F;
+	Thu, 31 Dec 2026 14:53:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74D74606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=antgroup.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=antgroup.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=antgroup.com header.i=@antgroup.com header.a=rsa-sha256 header.s=default header.b=bcu7d6mE
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=antgroup.com; s=default;
+	t=1798728795; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=umI14Tu5LUSff/RrbGE7C3OWXzH17fjdQL79QWq1WwM=;
+	b=bcu7d6mEi5kRys/4QO7GzIwqF28wIQSsGufHcO//oGPZGe6Opipwx+G2fIQr+OjPJU/k6aT5oXdU4XgrWkGBs5Tz5a3rnQzvNy4jsKGEMt3IgThXClafrVo4TZxKzECYnadvlBBLBacjtP4StHxqT/6EexD1enWxiqjgQjo9AJw=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R381e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033024159255;MF=houwenlong.hwl@antgroup.com;NM=1;PH=DS;RN=33;SR=0;TI=SMTPD_---.kaaIq7F_1798728792;
+Received: from localhost(mailfrom:houwenlong.hwl@antgroup.com fp:SMTPD_---.kaaIq7F_1798728792 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Thu, 31 Dec 2026 22:53:13 +0800
+Date: Thu, 31 Dec 2026 22:53:12 +0800
+From: Hou Wenlong <houwenlong.hwl@antgroup.com>
+To: Daejun Park <pdaejun@gmail.com>
+Cc: seanjc@google.com, pbonzini@redhat.com, mingo@redhat.com,
+	mtosatti@redhat.com, avi@redhat.com, vgoyal@redhat.com,
+	borntraeger@linux.ibm.com, frankja@linux.ibm.com,
+	imbrenda@linux.ibm.com, seiden@linux.ibm.com, gra@linux.ibm.com,
+	hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com,
+	svens@linux.ibm.com, nsg@linux.ibm.com, freimuth@linux.ibm.com,
+	maz@kernel.org, david@kernel.org, tglx@kernel.org, x86@kernel.org,
+	shuah@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com,
+	hpa@zytor.com, dingel@linux.vnet.ibm.com, kvm@vger.kernel.org,
+	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, zyr_ms@outlook.com,
+	daejun7.park@samsung.com
+Subject: Re: [PATCH 0/3] KVM: Don't treat guest reads as writes in the async
+ #PF worker
+Message-ID: <20261231145312.GA47544@k08j02272.eu95sqa>
+References: <20261223-kvm-apf-read-faults-v1-0-6264215e2c1c@samsung.com>
+ <20261231035628.GA98324@k08j02272.eu95sqa>
+ <20261231144336.444400-1-pdaejun@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,82 +72,188 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-phy-exynos2200-init-v4-1-c70b649173f1@soheyb.dev>
-References: <20261231-phy-exynos2200-init-v4-0-c70b649173f1@soheyb.dev>
-In-Reply-To: <20261231-phy-exynos2200-init-v4-0-c70b649173f1@soheyb.dev>
-To: Vinod Koul <vkoul@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, 
- Ivaylo Ivanov <ivo.ivanov.ivanov1@gmail.com>, linux-phy@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Soheyb Boulaa <commits@soheyb.dev>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1722; i=commits@soheyb.dev;
- h=from:subject:message-id;
- bh=yGgkf71zllybfI4+l77/8vqLCaZo8MbP283Oi2KJq+Y=;
- b=owGbwMvMwCVm2Sc2W/aqVjjjabUkhmyzHN2qpftzClezH9Y6bF4oeGuWwK1Pd0/NeMW7Ynamb
- VGo6MyWjlIWBjEuBlkxRRbVzkPyy9pYpzSFtMjAzGFlAhnCwMUpABMpNGT4n8R47KzlAvM25vxj
- xRN6Ts+dbbmlw+VwdKPF/x2n/s6wNWT4Z61+uHulm1mRcGmDl7eYk6jp9Z4v52Yk6R0z4S1/Kn+
- fGQA=
-X-Developer-Key: i=commits@soheyb.dev; a=openpgp;
- fpr=2589C21FA68605948254841C398E169B1DD52A57
-X-Endpoint-Received: by B4 Relay for commits@soheyb.dev/default with
- auth_id=2064
-X-Original-From: Soheyb Boulaa <commits@soheyb.dev>
-Reply-To: commits@soheyb.dev
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261231144336.444400-1-pdaejun@gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
 
-From: Soheyb Boulaa <commits@soheyb.dev>
+On Thu, Dec 31, 2026 at 11:43:35PM +0900, Daejun Park wrote:
+> Resending as plain text, the lists rejected the HTML version. Sorry for
+> the noise. The question about a Fixes tag is new.
+> 
+> On Thu, Dec 31, 2026 at 11:56:28AM +0800, Hou Wenlong wrote:
+> > For a read-only memslot, kvm_vcpu_gfn_to_hva() always
+> > requests write access and thus returns KVM_HVA_ERR_RO_BAD even for a
+> > read. As a result, KVM falls back to synchronous GUP before it can
+> > queue the async page fault.
+> 
+> Thanks for catching this. You are right, the series misses that case.
+> 
+> > If you're planning to post a v2, could you include it in the series?
+> > Alternatively, I can post the fix separately first if you prefer.
+> 
+> I will include it in v2 as patch 4, with you as the author. It changes
+> the same kvm_setup_async_pf() arguments as patch 1, so it is easier to
+> keep them together.
+> 
+> I would also like to add this tag to your patch, if that is fine with
+> you:
+> 
+> Fixes: 4d8b81abc47b ("KVM: introduce readonly memslot")
+> 
+Hi Daejun,
 
-exynos2200_usbdrd_phy_init() enables the regulators of the UTMI phy and
-takes the phy out of isolation in the PMU before it enables the clocks.
-When clk_bulk_prepare_enable() fails, it returns without undoing
-either. The phy core does not count a failed init, so no exit undoes
-them later: the phy stays out of isolation, and its supplies stay
-enabled, until an init and an exit succeed.
+Thanks for including my patch in v2. The Fixes tag looks good to me.
 
-Isolate the phy again and disable the UTMI regulators when the clocks
-fail to enable.
+> Have you had a chance to test it on x86? If so, I would be happy to
+> mention that in v2.
+>
 
-Fixes: cc52a697f87e ("phy: exynos5-usbdrd: support Exynos USBDRD 3.2 4nm controller")
-Signed-off-by: Soheyb Boulaa <commits@soheyb.dev>
+I tested v1 in a nested KVM guest on an AMD EPYC 7T83 host, based on
+kvm/next (dac9b004693f). I also extended x86/async_pf_access_test to
+cover reads from a read-only memslot.
+
+The results were the same with kvm_amd.npt=1 and kvm_amd.npt=0.
+Passes per configuration:
+
+                         Original test   Extended test
+  Unpatched kernel             0/10              0/10
+  v1                          10/10              0/10
+  v1 + my read-only fix       10/10             10/10
+
+On the unpatched kernel, both tests failed in the original case.
+With v1 alone, the new read-only case consistently failed with:
+
+  Fault triggered by the vCPU, not by the async #PF worker
+
+faultin_efault_test passed 5/5 in each configuration. I saw no kernel
+warnings or oopses in L1. I also cross-compiled KVM for s390 with my
+fix on top of v1, but didn't run it on s390.
+
+For the whole series:
+
+Tested-by: Hou Wenlong <houwenlong.hwl@antgroup.com>
+
+Here's the incremental diff against patch 3/3. Feel free to fold it
+into v2.
+
+Thanks,
+Wenlong
+
 ---
- drivers/phy/samsung/phy-exynos5-usbdrd.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ .../selftests/kvm/x86/async_pf_access_test.c       | 34
++++++++++++++++-------
+ 1 file changed, 24 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/phy/samsung/phy-exynos5-usbdrd.c b/drivers/phy/samsung/phy-exynos5-usbdrd.c
-index 2186b745d..647bf3fe1 100644
---- a/drivers/phy/samsung/phy-exynos5-usbdrd.c
-+++ b/drivers/phy/samsung/phy-exynos5-usbdrd.c
-@@ -1463,7 +1463,7 @@ static int exynos2200_usbdrd_phy_init(struct phy *phy)
+diff --git a/tools/testing/selftests/kvm/x86/async_pf_access_test.c
+b/tools/testing/selftests/kvm/x86/async_pf_access_test.c
+index 114bd135e06b..3d4884153394 100644
+--- a/tools/testing/selftests/kvm/x86/async_pf_access_test.c
++++ b/tools/testing/selftests/kvm/x86/async_pf_access_test.c
+@@ -3,7 +3,8 @@
+  * Verify that KVM's async #PF worker faults in memory with the access
+  * type of
+  * the guest access, i.e. that a guest read isn't a write fault in the
+  * host.
+  * Use userfaultfd to force the fault down the async path, and to
+  * observe both
+- * the access type and the task that triggered the fault.
++ * the access type and the task that triggered the fault.  Also verify
++ * that reads from a read-only memslot use the async #PF worker.
+  */
+ #include <fcntl.h>
+ #include <pthread.h>
+@@ -19,7 +20,6 @@
  
- 	ret = clk_bulk_prepare_enable(phy_drd->drv_data->n_clks, phy_drd->clks);
- 	if (ret)
--		return ret;
-+		goto power_down;
+ #define TEST_SLOT	10
+ #define TEST_GPA	SZ_4G
+-#define NR_PAGES	2
+ #define TIMEOUT_SECS	10
  
- 	/* Set up the link controller */
- 	exynos2200_usbdrd_link_init(phy_drd);
-@@ -1477,6 +1477,14 @@ static int exynos2200_usbdrd_phy_init(struct phy *phy)
- 	clk_bulk_disable_unprepare(phy_drd->drv_data->n_clks, phy_drd->clks);
+ static pid_t vcpu_tid;
+@@ -30,7 +30,8 @@ static void guest_code(u64 *read_gva, u64 *write_gva)
+ 	sti_nop();
  
- 	return ret;
-+
-+power_down:
-+	exynos5_usbdrd_phy_isol(inst, true);
-+	if (inst->phy_cfg->id == EXYNOS5_DRDPHY_UTMI)
-+		regulator_bulk_disable(phy_drd->drv_data->n_regulators,
-+				       phy_drd->regulators);
-+
-+	return ret;
+ 	READ_ONCE(*read_gva);
+-	WRITE_ONCE(*write_gva, 1);
++	if (write_gva)
++		WRITE_ONCE(*write_gva, 1);
+ 	GUEST_DONE();
  }
  
- static int exynos2200_usbdrd_phy_exit(struct phy *phy)
-
--- 
-2.56.1
-
-
+@@ -65,7 +66,7 @@ static void handle_fault(int uffd, void *hva, size_t
+size, bool write)
+ 		    "UFFDIO_ZEROPAGE failed");
+ }
+ 
+-int main(void)
++static void run_test(bool readonly)
+ {
+ 	struct uffdio_register reg = { .mode =
+UFFDIO_REGISTER_MODE_MISSING };
+ 	struct uffdio_api api = {
+@@ -73,6 +74,7 @@ int main(void)
+ 		.features = UFFD_FEATURE_THREAD_ID,
+ 	};
+ 	struct kvm_vcpu *vcpu;
++	int nr_pages = readonly ? 1 : 2;
+ 	struct kvm_vm *vm;
+ 	pthread_t thread;
+ 	size_t size;
+@@ -84,29 +86,41 @@ int main(void)
+ 	__TEST_REQUIRE(uffd >= 0 && !ioctl(uffd, UFFDIO_API, &api),
+ 		       "userfaultfd with UFFD_FEATURE_THREAD_ID not
+available");
+ 
++	pr_info("Testing %s memslot\n", readonly ? "read-only" :
+"writable");
+ 	vm = vm_create_with_one_vcpu(&vcpu, guest_code);
+ 	size = vm->page_size;
+ 
+ 	vm_userspace_mem_region_add(vm, VM_MEM_SRC_ANONYMOUS, TEST_GPA,
+-				    TEST_SLOT, NR_PAGES, 0);
++				    TEST_SLOT, nr_pages, readonly ?
+KVM_MEM_READONLY : 0);
+ 	hva = addr_gpa2hva(vm, TEST_GPA);
+ 
+-	gva = vm_unused_gva_gap(vm, NR_PAGES * size,
+	KVM_UTIL_MIN_VADDR);
+-	virt_map(vm, gva, TEST_GPA, NR_PAGES);
+-	vcpu_args_set(vcpu, 2, gva, gva + size);
++	gva = vm_unused_gva_gap(vm, nr_pages * size,
+KVM_UTIL_MIN_VADDR);
++	virt_map(vm, gva, TEST_GPA, nr_pages);
++	vcpu_args_set(vcpu, 2, gva, readonly ? 0 : gva + size);
+ 
+ 	reg.range.start = (u64)hva;
+-	reg.range.len = NR_PAGES * size;
++	reg.range.len = nr_pages * size;
+ 	TEST_ASSERT(!ioctl(uffd, UFFDIO_REGISTER, &reg),
+"UFFDIO_REGISTER failed");
+ 
+ 	/* Fail, don't hang, if a fault or a wakeup is lost. */
+ 	alarm(TIMEOUT_SECS);
+ 	kvm_pthread_create(&thread, NULL, vcpu_thread, vcpu);
+ 	handle_fault(uffd, hva, size, false);
+-	handle_fault(uffd, hva + size, size, true);
++	if (!readonly)
++		handle_fault(uffd, hva + size, size, true);
+ 	kvm_pthread_join(thread, NULL);
+ 
++	alarm(0);
++
+ 	kvm_close(uffd);
+ 	kvm_vm_free(vm);
++}
++
++int main(void)
++{
++	run_test(false);
++	if (kvm_has_cap(KVM_CAP_READONLY_MEM))
++		run_test(true);
++
+ 	return 0;
+ }
+ 
+> Best regards,
+> Daejun
