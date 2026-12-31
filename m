@@ -1,65 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798731831;
-	b=RMKJppnjOOHFBWYuJ1HmFl5NifvOCrV9U0y9gSiXBzl8N6yizHaPeYmkd/etdqIQ0knC
-	 w1UJGcJ4FQdTeqKrDEFgZiH3jI62fiv4OyMni82f4D8sUHoOkF4rMC8YfhTclK4wVq6pw
-	 DkpMIJkzJrfk4V1Vjhk0DkFueXBrj2hfWBL3d0svlzVoZ+d7xbkaElRwrxHRleb4uJfWd
-	 aKAKL2W+tH4eiYVTOKQ/Di0ux5Gh89RxzOtksiD3nc73DdXOaXSdEMhPLVD9EOFK2SP2c
-	 kF8HFv47fa8wN9klPd2YB9b3AnN17JxBaOs/PQE32bekehkvwRmSXjWzwWh+aadKcWQ==
+	t=1798731937;
+	b=bzKrFUUuLvK7gRoBTNBjgAEw5zAfTobJzZIz6/a0Uolf1G6N8WrnNYz9qfyvXt54KjQi
+	 WHAGTAgxp66//eHqKtK3+9NBKKxvWV/3m/6oUb22t3Ts76AiPr7Plr8Z7yZ7rjOp0UXnV
+	 v+0FFWqIRXVbhaqI3xsRvZFxc5oisJ+zzN+py2NRF8EK4X57v/YD6rqYIKNjHLxPWo/L/
+	 BW8NmYK1MbyZR/xGklP47raaGGqcJxtek2Vx/kUkYXIccgwbDOzuOYMauELxlfkaRqYOX
+	 pjAtwO4c86D6t7rLK+Dsne9ZWh91m5kt63df8oM5+5JSjgjecFZv2r+L8Djjdi56qew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798731831;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 References:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=P0wF7aAeopgdKEM6ndQq3eBxTI2p820c+bSJVHZYnpg=;
-	b=h8wmdfUUK6G5BJKNJtnJzBX/toyb1sUzw22HV5scRzYLGxeqkCbRNFMql8915D43xqN1
-	 yTDKujQIvYbi/RyldFAblnVPpqPMMo14CdW84WTDH4VDjFpE9IA4MekJISXwuq1jPbxk4
-	 7nihGppWGgQO9d+pKz3sqVCHGgEk9OVeee3xDYs+ZbJHsNcTry8smbpBzczYLDtd/j3QD
-	 JFln6DjygkL9JkHcJPfCFcGcWY3fcnRk+R1nW3F6Ce7U1AAT3Zsa4qvAfkY1S3pE72TgZ
-	 CDuoPt6nibvs+yCaO0QyMPzw601iEugZg6WyFiXDbjXKOi0FKCXJrnRdNvzDA/Co2JQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798731937;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=ZwCiSqgqlxptiCFXbTR2sPsvQzBPH5BIWJIpANlSnxg=;
+	b=q3SGJK7WC8mcpreYCJFHj6gUEZ/D/VbilCMkyG0Qwq7Hs4kx9MfTD6vJAaSqtLFO/A6B
+	 e0n56feraSXnDV73STXlH+qtX+wDkiy9tv8YS0k2ZVctincos9lk0SiajUHB1GMVSdrVQ
+	 zNywkribwMonw9civV+mTNUIZvzuuNhBp+OeY/731ujnKTpRgmw/2piEcjbbopjB5gET1
+	 defhGTxLLzfCz2EIj6v3OthzQoE7X5r4BL1xmF9ibFbzQjjUG+VxfR89Vs3hQEPyYp3gP
+	 1N0hhKe4hLy8Cp+q9gAGrW0TXdrbBE2wm3dTwCfas0aGdzhLltV3OpCPoSXc8qtTmnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AfI7a8Be;
-	arc=none smtp.remote-ip=91.218.175.136
-Received: from out-136.mta0.migadu.com (out-136.mta0.migadu.com [91.218.175.136])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=CzuX6nBc;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C36C606A684
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 15:43:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C36C606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7912F606A31F;
+	Thu, 31 Dec 2026 15:45:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7912F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AfI7a8Be
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=EPa/1dpmx45BlIVgL6ko3tQOZ26MViykGuY2E3kvX3o=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798731828; v=1; x=1799336628;
- b=AfI7a8BeXk6wPAzrYFRG6r1A8zN2uDqh02YOC7oPm8GLdtWjOZSk6tsi/OArQVoiqJi0snLe
- rKA7Au4w72gzzrFjXrxzB5VJYheS6FVVc7cc7Lot/P7rOe/Vjn0mXW0IsuVr1XAiSjJRNZNsdGV
- 5ih773DRtQU49Ss7jl6wQRFs=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 19c625261a5f035f;
-	Thu, 31 Dec 2026 15:43:48 +0000
-X-Mizu-Trace-ID: 19c625261a5f035f
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 31 Dec 2026 15:43:45 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: =?ISO-8859-1?Q?Ey=FCp_Can_Akman?= <eyupcanakman@gmail.com>,
- Christian Brauner <brauner@kernel.org>, Oleg Nesterov <oleg@redhat.com>
-CC: "Eric W . Biederman" <ebiederm@xmission.com>,
- Raphael Bauer <raphael.bauer@atsec.com>,
- Alejandro Colomar <alx+linux-man@kernel.org>, linux-kernel@vger.kernel.org,
- linux-man@vger.kernel.org
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v3=5D_signal=3A_don=27t_wake_another?=
- =?US-ASCII?Q?_thread_for_a_signal_sigtimedwait=28=29_takes?=
-In-Reply-To: <BFC0DAC9-6A25-4930-A611-9A92B8895C03@linux.dev>
-References: <20261231152316.83997-1-eyupcanakman@gmail.com> <BFC0DAC9-6A25-4930-A611-9A92B8895C03@linux.dev>
-Message-ID: <36E92AEC-45A8-46E2-92FD-73A6B615AE13@linux.dev>
+	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=CzuX6nBc
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=ZwCiSqgqlxptiCFXbTR2sPsvQzBPH5BIWJIpANlSnxg=; b=CzuX6nBcw2I5YSDPbfzOPqUqin
+	NmJMAsG3W/xsWiDe3HtqnTZrZqDZhDJMPa0SiAp4Gj1PwVl0lKzH8vGBweSbuVNIHxf6HChV3YMCu
+	TG3rLCyuxesBttuzplUydKmjs2QM9Kog1BOYMNbR4axmvVH5zYxLmhczfuEXllM67cyU=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xjIKu-007k1B-Pf; Thu, 31 Dec 2026 16:45:04 +0100
+Date: Thu, 31 Dec 2026 16:45:04 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Peter Yin <peteryin.openbmc@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	Tan Siewert <tan.siewert@9elements.com>,
+	Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>,
+	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-aspeed@lists.ozlabs.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] ARM: dts: aspeed: baliisland: add Facebook
+ Baliisland BMC
+Message-ID: <c650bef6-7eb7-452e-bf89-4ddcc40de6b5@lunn.ch>
+References: <20261231141254.3381544-1-peteryin.openbmc@gmail.com>
+ <20261231141254.3381544-3-peteryin.openbmc@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,98 +71,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261231141254.3381544-3-peteryin.openbmc@gmail.com>
 
-On 31 December 2026 15:39:13 GMT, Bradley Morgan <bradley.morgan@linux.dev>
-wrote:
->On 31 December 2026 15:23:16 GMT, "Eyüp Can Akman"
-><eyupcanakman@gmail.com>
->wrote:
->>When a signal wakes do_sigtimedwait(), it restores the blocked mask
->>before it dequeues the signal. If the signal is shared,
->>__set_task_blocked() finds it still pending and newly blocked, and
->>retarget_shared_pending() wakes another thread that doesn't block it.
->>That thread finds nothing to dequeue. If it was in sigtimedwait() or
->>epoll_wait(), the syscall fails with EINTR.
->>
->>Dequeue the signal first, as the code did before commit b182801ab35f
->>("signal: do_sigtimedwait() needs retarget_shared_pending()"). Signals
->>that are still pending after that are retargeted as before.
->>
->>This is an improvement and not a bugfix. Spurious wakeups are possible
->>anyway, so epoll_wait() and other syscalls that don't handle them can
->>still falsely return EINTR. Raphael Bauer's test, with two threads in
->>sigtimedwait() and one SIGALRM, no longer fails in an arm64 VM. Oleg
->>Nesterov's variant, which sends the signal in a loop, still fails within
->>a few milliseconds.
->>
->>AI assistance: Claude Code (Claude Opus 5.6) found the cause and wrote
->>the patch, the tests and this text. I reviewed it.
->>
->>Fixes: b182801ab35f ("signal: do_sigtimedwait() needs
->retarget_shared_pending()")
+On Thu, Dec 31, 2026 at 10:12:54PM +0800, Peter Yin wrote:
+> Add initial device tree for Meta (Facebook) Baliisland BMC based on
+> ASPEED AST2600, including I2C topology, GPIO expanders, IPMI SSIF,
+> MCTP over I2C, fan board, PDB, and linking board devices.
+> 
+> mac0 uses phy-mode = "rgmii-rxid" because U-Boot configures the
+> AST2600 MAC1 TX clock delay in SCU340 and ftgmac100 does not override
+> it, so only the RX internal delay is enabled on the RTL8211F PHY to
+> avoid double TX delay.
 
-Wait, crap, sorry, forgot a small question,
+It does not matter what the bootloader does. DT describes
+hardware. Does the PCB have delays?
 
-Why is this fixes tag needed? Fixes: is for when you **FIX** something
-that is broken or buggy, not for a improvement.
+https://elixir.bootlin.com/linux/v6.15/source/Documentation/devicetree/bindings/net/ethernet-controller.yaml#L287
 
->
->I did a terrible job on V2 and didn't respond, sorry :(
->
->Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
->
->
->>Reported-by: Raphael Bauer <raphael.bauer@atsec.com>
->>Link:
->https://lore.kernel.org/lkml/e5bf3143-20f3-4eff-80de-bff8d40ffd93@atsec.com/
->>Reviewed-by: Oleg Nesterov <oleg@redhat.com>
->>Signed-off-by: Eyüp Can Akman <eyupcanakman@gmail.com>
->>---
->>v3: say that this is an improvement and not a bugfix, and use Link:
->>    instead of Closes: (Oleg). No code change.
->>v2:
->https://lore.kernel.org/lkml/20261230231401.16316-1-eyupcanakman@gmail.com/
->>v1:
->https://lore.kernel.org/lkml/20261227100942.65860-1-eyupcanakman@gmail.com/
->>
->> kernel/signal.c |   6 +++++-
->> 1 file changed, 5 insertions(+), 1 deletion(-)
->>
->>diff --git a/kernel/signal.c b/kernel/signal.c
->>index
->8539cf3aaa7c6763774355d625d7a3cc2f1171bd..e6ee15abf2ff59efd1e9fcaf82c1765174e4147c
->100644
->>--- a/kernel/signal.c
->>+++ b/kernel/signal.c
->>@@ -3850,9 +3850,13 @@ static int do_sigtimedwait(const sigset_t *which,
->kernel_siginfo_t *info,
->> 		ret = schedule_hrtimeout_range(to, tsk->timer_slack_ns,
->> 					       HRTIMER_MODE_REL);
->> 		spin_lock_irq(&tsk->sighand->siglock);
->>+		/*
->>+		 * Dequeue first, or __set_task_blocked() wakes another
->>+		 * thread for the signal we are about to take.
->>+		 */
->>+		sig = dequeue_signal(&mask, info, &type);
->
->I really like this patch for some reason, like the comment and the code,
->like how it's styled, great job.
->
->Oleg do you agree?
->
->> 		__set_task_blocked(tsk, &tsk->real_blocked);
->> 		sigemptyset(&tsk->real_blocked);
->>-		sig = dequeue_signal(&mask, info, &type);
->> 	}
->> 	spin_unlock_irq(&tsk->sighand->siglock);
->> 
->>
->>base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
->>
->
->--- Thanks!
+From what i understand, OpenBMC have sorted out this mess if you use
+their version of uboot.
 
---- Thanks!
+	Andrew
