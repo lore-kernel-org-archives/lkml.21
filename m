@@ -1,100 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798732944;
-	b=jejRVZLhvIzeti5si8ZInzoTro3sdBlxj/6x0mIjTXoDU+lGG4g1Pcn49prJn7uoQxuL
-	 ImXhyCqoVZKnIP2WG/WYacHg0+SbZZewCJck15N3RWhSQU0+Re/K4XDo/oyyRXQa8a1gY
-	 jHvjQr+A9u01Qn373W6AuxoQxTT/ToHqoDsCrAlHUd7vX8a1evBqldJyGZ6nudBpcdzGo
-	 xcw+o0T732noMKh8PT+kjVkIEdzRLgdFqwh4q0tQMoCbPmBoU9DgwV92gKdB6H78GmuWo
-	 ncosS9SQUnEAfeHOQhAn12oSMdxSVA/ZRNnWWUeB8NqSrXLc9pKt0jsVkQx3zC5fgXw==
+	t=1798732991;
+	b=jMJmHfwDI0M8yAL+cJGjsrlscJ2HwaXz8xrkX/38IOH20ybYWaow8mwKTcGnhH1ZAuoP
+	 O1tLwAmCWp15QcExQ+Z424dvrs+VXQFtP2wgQAMtuWXcUdtmxKBK9hN5ot45dfPIznr9+
+	 RbClNqxKIFDb2VmBy5YoBS22UC8xFFoZpSzNQS9xrfCQJ5Ux53s8xijmE4RmR9ceQAlZ3
+	 dyI0s5OrBOSKIPrQxu9xwVqov9Tft+9jN8GfPO+5FQ5M4TjadWVfmDaCqUVCHU6inERsZ
+	 j1G+Yv+wVlU5eJ2vqsELxrLjFoHzgKNzQn+emZGP5DME4L/OwsD32qB6Nu0adRQMX7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798732944;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=D+dJY7CqiHk+EcmmQnetAQk2RrrV79aHYHVY/ng8KVo=;
-	b=iNdxiX3Uru9K8w0oKL0htICKSDXE6irZ7cyDEOGDR1AeOvHYH0cdAzWpmypWBNnohtnQ
-	 lPqJOulV3nG84aFmscRSjdd4S5Tw9Fv8hczviw+un90wEvG7AJi3p9X9DP1WsPQSrvur1
-	 jnIt0800OZptNltSXSqGZ1i2nnUxBqnjQzPN0m5m5xQyS+xuyz7BeYLYpGSDuRZTvJDrY
-	 GeW4qU4pFvRdnB6N2bR2QPH9t5ntyYYngGZCeXrkoW3evQd09DnxUs2GdMeP/dEqntc53
-	 4XE8owqNGjKeLpdg6mCI2q8LMmB0y4Py5kbsa6o3NSY+7dUu2BA/NjMrV2v9ce0Xpng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798732991;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=sveh33jyx7FKcAnHk0UH0apdggQ9oZLvCyOPRr259OE=;
+	b=ijMtwk52jqwB/bM+EHaQAxGIIka/SgM1R7p8DsLJ/RvrcPw5SrcPiEDJZ9+U/MTrzxxz
+	 Jh27bhacyUSqAdVI9Yq8psldZlRLgYoKJz2+o6XU1OKHbbR2rQ2whxYCHYg+f83ewiKMC
+	 LsmEcAAsZ0w/sRkdPF/dRy+ru0jJJITvPaL+OPEQBmhpAfjHpWyMk28rkjkXaoegyIM5T
+	 qqeeeubF+o7K0M7jFX1KqhwSC7scTXIqEAHY9QYbuavJW21lDlZqZx/7Uafj+kr6GzGJe
+	 40oY9tg+j1MnK37y7LbX/bN8MliOZmKdI9/MfWtT1+5kbUsho5UNoNNU7iJCRCQxvHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xsIq3l2Z;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bqwn1Qpx;
+	arc=none smtp.remote-ip=91.218.175.52
+Received: from out-52.mta0.migadu.com (out-52.mta0.migadu.com [91.218.175.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBCF0606A683
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:02:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBCF0606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFC3C606A691
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:03:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CFC3C606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xsIq3l2Z
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bdd1aca7c7so51094355e9.2
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 08:02:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798732942; x=1799337742; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=D+dJY7CqiHk+EcmmQnetAQk2RrrV79aHYHVY/ng8KVo=;
-        b=xsIq3l2Zv3Df7gdwK7dJhp9R052Q863fiNgkhG27nuMB7eC73p6VkWr9bIY4nQn/EV
-         1ygQhjMzsTFe5UOvUdRIX9b7Pg6Khx8pgujrsH5Fjn3aneIkKB86dGUqjSWNAdUcP4Mh
-         OBR9ypIH6Lk11LEvVTnfwvjJWfOKQWXLPOhNIazqjAVfs8Ug4BDRv8z/UYZiNw+BKuUq
-         xAUGO8Cpvo19Ju+r+ALtMm9n+uVlU8ZdAs6yBAq7uFXLKQQr6BAWTce+Xiskp/GKnB2/
-         XOvCGgKwGmF3tvQM+W54WlzudOiKoUBk4EffVeNd2gJAzCUqbrBh2syIp3W+2X1FmgG8
-         c6Cw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798732942; x=1799337742;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=D+dJY7CqiHk+EcmmQnetAQk2RrrV79aHYHVY/ng8KVo=;
-        b=t2FhsKVe69h4Oz7wD1634uk3aZTTBe0lsdi8wTpOZYIZMNdk/X/su8363/eGEdsnwf
-         q33o2X+C0kNTCn10Uu/ZFZBjnxsT2cP7H5jpL8OoB5yb7wy6a6u8VNFEf2zna/Z2uv+t
-         Ic3r/z7x1R0rvxUbHGlvbcZ0OmQp32vnjBF7ns666Erf9r4eyCJKJ0c/L8UgJkEyS26S
-         eMr4W8MLrVRHKy7NNVImzunQootY94LIC21bfwDBCRcfYqcgrjtBKRe2opu9pbN3tsEJ
-         x8+SD+czMXMxA4JfeLFEZfb7ejiSr41QhVmUajiSkeJik1qUGOcrJHHR8nf+qKCvpBRM
-         0W5w==
-X-Forwarded-Encrypted: i=1; AL+hErE4J57sxR6y8qwJ0+NxKFs+4/UaSTMFe37Y5KKxLXTg2z3xIWrrbYfyw2U6e7xwm45rLBHSOUYSD089OxY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHaRsRFD5ta1depO5cmhzE8a0mBuI2TTs9Ym36dXTrEiBqUqQow
-	1GhIUoAQVWGqeHMeiLv0pWmymJ9AH4HNlmit/0Tm+2cc1ioRquZ+3jf+q6pczMZfWuTyjA==
-X-Gm-Gg: AZFdTZdVmFOgsaRAhOpBWuFg2pT3UdHzr+MjYIZE74HxAEkd61p5Y+Y0xZVuDUI8SFl
-	IfEkQcrnUGGxeBJdAVh6GnQ/L9Ls6DZwXYLYciSj1pEighhKqvuFartfh9W7AT0zcBkE9/v2xZU
-	vkfG+hDVE9tj0bPNJFJNdyr8/s2X0PHGcupLwsxtv4KCZx8ZvJoAIFcMtPtpbjC1T3kCTSg4o/3
-	i8mOAoSW4MlB0hbeRDWm2KyoSQKoWjBLpbxs5VfK7cwkNs/gw/VDYiea0Ub3fgiEPQKPyhdo/yy
-	H3ph17AIWtGyYDuCF/v85r2Ia5CrlwFqO4rM4CcsQxbn+DZKaOUxSGb0KfLwiO5OYaPIY2FPZ1W
-	DzDRgC7dhGisieqCgj/bXvzYoPdedk6ul8cBqSX4yVk3RQZ3oKRyznnyrg5N+1DqYmMAKxV7NP0
-	F6xD664nsiNKbWcBK+Rfn985VcYwQiQzcUAThKqDdxmyDu8MXQCHIlB43PAPVm69l6J6MVXKe5k
-	BTrdlhn8He/wAGhR6VvwluEiYHVQ3ktKVVANGcH3h1H5FIIuwVtRP97Z25Uw0u8RwAHN14uw1ax
-	Soua6IYwF9hhOUGeZ+m9UEXlkEb6Y4wueCBZrE4HYL1V+3HsamS1j9a9Chr/zgK3BuB5dZix+tP
-	wfaU7HD2MGQ9BYpuS8RrJGs1NBOLF
-X-Received: by 2002:a05:600c:468a:b0:4bd:8d8c:26cf with SMTP id 5b1f17b1804b1-4bdcf8b771cmr516530685e9.8.1798732941940;
-        Thu, 31 Dec 2026 08:02:21 -0800 (PST)
-Received: from Eyup-Cans-MBP.home ([217.131.80.72])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm934860675e9.14.2026.12.31.08.02.20
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 31 Dec 2026 08:02:21 -0800 (PST)
-From: =?UTF-8?q?Ey=C3=BCp=20Can=20Akman?= <eyupcanakman@gmail.com>
-To: Bradley Morgan <bradley.morgan@linux.dev>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Oleg Nesterov <oleg@redhat.com>,
-	"Eric W . Biederman" <ebiederm@xmission.com>,
-	Raphael Bauer <raphael.bauer@atsec.com>,
-	Alejandro Colomar <alx+linux-man@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	linux-man@vger.kernel.org
-Subject: Re: [PATCH v3] signal: don't wake another thread for a signal sigtimedwait() takes
-Date: Thu, 31 Dec 2026 18:57:30 +0300
-Message-ID: <20261231155730.29916-1-eyupcanakman@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <36E92AEC-45A8-46E2-92FD-73A6B615AE13@linux.dev>
-References: <20261231152316.83997-1-eyupcanakman@gmail.com> <BFC0DAC9-6A25-4930-A611-9A92B8895C03@linux.dev> <36E92AEC-45A8-46E2-92FD-73A6B615AE13@linux.dev>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bqwn1Qpx
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ulm/L6zAIXH2a1LD5Oeg3kbUZ+6nE9e3xXeMqGX4R1s=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798732989; v=1; x=1799337789;
+ b=bqwn1QpxW48zf07VcwRt1mifFoyIcq76AaNoT9SbjQT2TX9nMr7YejqmztQGJaGektXmSbPM
+ 7G9ZSkeGKI2fxijyHXvktgBQHxPN8elnvmPYuE0d1fuDRIjBypv8SquiiasvRkl6S41P1ExAl4L
+ LL347x1CsI0WXsKCuXwdg0vg=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 5fe2c9315ce892f9;
+	Thu, 31 Dec 2026 16:03:08 +0000
+X-Mizu-Trace-ID: 5fe2c9315ce892f9
+X-Migadu-Flow: FLOW_OUT
+From: Luka Gejak <luka.gejak@linux.dev>
+To: sashiko-reviews@lists.linux.dev
+Cc: Luka Gejak <luka.gejak@linux.dev>,
+	Trijal Saha <trijalsaha2012@gmail.com>,
+	brgl@kernel.org,
+	krzk@kernel.org,
+	s.nawrocki@samsung.com,
+	cw00.choi@samsung.com,
+	peter.griffin@linaro.org,
+	alim.akhtar@samsung.com,
+	sboyd@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	robh@kernel.org,
+	conor+dt@kernel.org,
+	p.zabel@pengutronix.de,
+	linux-pm@vger.kernel.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/4] power: sequencing: Add support for the Exynos Modems 5300 and 5400
+Date: Thu, 31 Dec 2026 17:03:07 +0100
+Message-ID: <20261231160307.127415-1-luka.gejak@linux.dev>
+In-Reply-To: <sashiko-outbox-293496@kernel.org>
+References: <20261231021553.365721-1-trijalsaha2012@gmail.com> <20261231021553.365721-4-trijalsaha2012@gmail.com> <sashiko-outbox-293496@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,12 +85,65 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On 12/31, Bradley Morgan wrote:
->
-> Why is this fixes tag needed? Fixes: is for when you **FIX** something
-> that is broken or buggy, not for a improvement.
+On December 31, 2026 2:28:14 AM GMT+00:00, <sashiko-bot@kernel.org> wrote:
 
-It's not needed, the changelog already names that commit. Christian,
-could you drop the tag when applying, or should I send a v4?
+[ ... ]
 
-Thanks, and Happy New Year!
+> Does struct pwrseq_s5300_ctx need a mutex to serialize the pwrseq, reset,
+> and shutdown paths?
+
+The locks are separate, but I don't see how the reset in the example
+can run during normal shutdown. The WWAN driver is in a separate
+series, so the ordering isn't obvious here. During crash recovery it
+issues both resets from boot_work. Its shutdown callback runs before
+the PMU's and starts by disabling that work.
+
+	disable_delayed_work_sync(&sm->boot_work);
+
+So by the time we start writing to the clock buffer, any reset from
+that work has finished and the work can't be queued again.
+
+[ ... ]
+
+> Should pwrseq_s5300_power_off() also clear ctx->dump_gpio to 0?
+
+After a dump we power cycle the modem and clear AP2CP_DUMP_NOTI
+before turning it back on. You're right that we leave it high while
+we wait for the modem and PMIC to turn off. Those two sleeps add up
+to 80 ms.
+
+I'd like to check how long the bootloader needs the signal. If we
+can clear it as soon as we assert reset, we can move that write into
+pwrseq_s5300_power_off() before we drop CP_PWR_ON.
+
+[ ... ]
+
+> Can pwrseq_s5300_reset() run either reset sequence while the modem is
+> unpowered?
+
+The boards we have all keep VSYS on, but the modem itself can be off
+when we request a power cycle. If an earlier attempt left it off, we
+need to be able to try again, so checking ctx->powered before the
+switch would break recovery.
+
+For a dump the WWAN driver only requests the warm reset once it has
+a reference to the link and has read the firmware table. I don't see
+a path there that normally asks for a dump with the modem off.
+
+[ ... ]
+
+> Does returning early when !ctx->powered leave the battery-powered clock
+> buffer out of low-power mode at shutdown?
+
+Yes, we can skip the writes that put the S5910 into low power mode.
+Disabling the PCIe target clears ctx->powered, but the S5910 still
+runs off the battery. If the modem stays off until shutdown we return
+here without doing those writes.
+
+I think we should track separately whether the S5910 still needs
+those writes. If we can still reach it over SPMI with CP_PWR_ON low,
+we can keep the one second delay in the shutdown path and avoid
+adding it to every power cycle.
+
+Best regards,
+Luka Gejak
