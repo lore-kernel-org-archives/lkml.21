@@ -1,68 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798746365;
-	b=TxZq8h97TJVRiIMXyNiUdaNviB/Zfs2ui4CfKY5Uj2A9z3zQsIeQ/4nPcHBAODFBrBZj
-	 yfWsxn+HlC3ef8ScJHZZXolC4k37kc7xaX25qt6FV2qadAZMPlvNZPOCzMbKpa2mqVDxr
-	 UQDx1arXNz4M5bw754bPbfI2zlpskaV5an2fPW6qRxH+RkNmx3RkWVmFm9TnKF9hpq2WZ
-	 eL4tajEy+ysmqD31FCd05S9kndh+R7mG79aG2TgK8FzaM8rZh+p/D74d3NCAzUjHE4A6+
-	 jt7VWDNoFp/UeSfyefbCr5kauPsUmRdgTqhvHtmAbNLfpXLrE47HvzBLdKSYyeac6gw==
+	t=1798746606;
+	b=SP64wBcuAAZox/WEG710X8k/q/2zsiGrrjQrlznChl150BABHvmXc5ds1/G/Oq78pGHx
+	 dogfuTQCCmwi5XXjMQu5HNfPbw0o+JE8WcoTNe20LWLj3nlNhl69r78+dGRkZY3iw7RIV
+	 FqPIeWf1L7h/E1latiUQvJvuoUZyw90fxbuco1iL6OXCONiiCIZ4aM9wfQwihb/G59rCH
+	 sWsMwbgCGXcmnCgFQjW7CwK9QiBv1Ub9DNgvhqXdNewJiNu1bLsJnslLZu1W8zKirtivY
+	 AqAH8K54t+OIFPVm7f/U4c3vlsxnhWsHSw84HVjH8v9oLOqNbxP5SQOFseJAFc9oc8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798746365;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=BRQCurC5SxO6DAiR7IIM5oPURcm3eZ6q1nLl+S4vBWY=;
-	b=uFHX24LbHciLRQ3Y+vTXV6fPeF/yQtRTb1AlB6vWbW87gN79smAh+9WlvZ0mhK4AKi4/
-	 j5Rd+jj8fgahul8u7fu0ZN6+eVPMHP2G1AsnUJqXy/wymxAYoT1Yk11BS388ei57OaNfQ
-	 xZWbDC3B0aKvXVWg6x/gqsD2BlKqNNEwlBruSXOrasvHy/dEqtERoudPbzDo7EAH2e+bo
-	 lRcoAqx6EVUbukcTk3P0cXk6A8Oqdd4e59rp8bkhF3NRU8QJDjEm3styDuzZpwUuxFkff
-	 wIP0AdS4VUeaq/vDVS/hNVRF0M0vb+5kyPwUuumhzjfZ3sycExLxp5ilRYK5leM9TXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798746606;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=SKGrZzjwvkHbYwsb42aTEh+2bteXSkFFoXnBnwv6264=;
+	b=p6FAuSqQS3B/1mCX3Bryz2UK909yM/vAEB7G8S4izYPZ5rXIPOmH2bYDTwqyQeKDewT7
+	 0kVNWEh+FtryaLvAeaYXiwjdrHPchy1kUblS0t0yvGqMi8yvHQ8mx8/V08r7jWDSGQc/G
+	 c9/t01G2NyI8i/Kg059z6jrO2Qt8IpMw2SK6L66wZnqDhv99TwaK+X5pTb9M6fhTCX6z9
+	 s9nCpbuQOZh+6Ym175ZtVltFd1XRiU5v85hn1EUgyTPSIpzissYeTCwGewIQzwwLUdHR2
+	 PaFAN6f4Pn705oWns4AfHngUvWjl1kfXZWq0idFnlkagkwFFzYN29RmCQXDrtN8zvpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZihOHVM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQmjjK7P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C3B606A31F;
-	Thu, 31 Dec 2026 19:46:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A215606A31F;
+	Thu, 31 Dec 2026 19:50:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VZihOHVM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E1511F000C4;
-	Thu, 31 Dec 2026 19:46:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YQmjjK7P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 449A81F000CA;
+	Thu, 31 Dec 2026 19:50:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798746365;
-	bh=BRQCurC5SxO6DAiR7IIM5oPURcm3eZ6q1nLl+S4vBWY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VZihOHVMPJGtwjc40iKT9A3mnxWW1Ib9rp/X9i4f60JWGw+aHOnbFVgnZRt1gn1Av
-	 m4x8BRZ07h5hxf9eu3RYbd2L1rNhqQ6rjJ9O6WuiI/FtnmPTLCkHY30Ljr/jrHlDK6
-	 ZP8wUQuIgwkhZNbwQ8a073D3PAn+QkpBJGg3l8dPLc+G4eFdGJ63jRee85LomcpPh8
-	 2JrS2sQE2dBToKu/Nk/zrHoavxGnB0boGzK77HjZ8PgL2qwr+pOIgFlnOgX7UJ+fEU
-	 6zwNPtkW977C5wp0XxLy7ptmaWzFCy7qPFeqMYJusYSmNpxjXR6dvBgbsLFdba+5zB
-	 yfDpuOPpfk3Qg==
-From: Danilo Krummrich <dakr@kernel.org>
-To: liupeng <liupeng01@kylinos.cn>
-Cc: lyude@redhat.com,
-	dakr@kernel.org,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	linux@roeck-us.net,
-	nouveau@karolherbst.de,
-	dri-devel@lists.freedesktop.org,
-	nouveau@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: (subset) [PATCH v4 1/2] drm/nouveau: Fix memory leak in debugfs init error path
-Date: Thu, 31 Dec 2026 20:45:59 +0100
-Message-ID: <20261231194559.2616530-1-dakr@kernel.org>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261010022006.28263-1-liupeng01@kylinos.cn>
-References: <20261010022006.28263-1-liupeng01@kylinos.cn>
-X-Patch-Reply: applied
+	s=k20260515; t=1798746606;
+	bh=SKGrZzjwvkHbYwsb42aTEh+2bteXSkFFoXnBnwv6264=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=YQmjjK7P5ODKhgVnBI/b+LUr2/9nDUDQACKTZyEhimH1orbVzhZp2SLt/PoxmjFjk
+	 MPJBXUqVrqLxKfKizDnNrkqsgeZJOG5TF32/zyuqVWZ3xW3PgFYBTVYnUfEza/0PKv
+	 1GBnqVf19o9uC/scNh15WEan9IxCV1ll/dfnEh/m3zLp6bRc0F+isBgdVRv7FdcKpg
+	 7lU8ftXHOiGhaNIGDqTW1/VnxL03hhehupZ2n4zG1ipdyBO+awuIkRvM/6lhS5zEjT
+	 ZZLQXuavtPdYurRca4YtFu4CvK3PeVQBYNj/a5twocbzPWmYRqCyWwaZC8RGh5sagM
+	 6HqHIkt39Rmiw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3CC0F380820F;
+	Thu, 31 Dec 2026 19:50:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,24 +53,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v3] virtio-net: ignore announce requests without
+ GUEST_ANNOUNCE
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179874660478.4163851.18364820307388495751.git-patchwork-notify@kernel.org>
+Date: Thu, 31 Dec 2026 19:50:04 +0000
+References: <20261226032709.7310-1-17868388227@163.com>
+In-Reply-To: <20261226032709.7310-1-17868388227@163.com>
+To: Mingshu Liu <17868388227@163.com>
+Cc: mst@redhat.com, jasowangio@gmail.com, eperezma@redhat.com,
+ netdev@vger.kernel.org, virtualization@lists.linux.dev,
+ xuanzhuo@linux.alibaba.com, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, byu@xidian.edu.cn, 26031212613@stu.xidian.edu.cn
 
-On Sat, 10 Oct 2026 10:20:05 +0800, liupeng wrote:
-> [PATCH v4 1/2] drm/nouveau: Fix memory leak in debugfs init error path
+Hello:
 
-Applied, thanks!
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-  Branch: drm-misc-next
-  Tree:   https://gitlab.freedesktop.org/drm/misc/kernel.git
+On Sat, 26 Dec 2026 11:27:09 +0800 you wrote:
+> From: Mingshu Liu <26031212613@stu.xidian.edu.cn>
+> 
+> virtnet_config_changed_work() acts on VIRTIO_NET_S_ANNOUNCE whenever
+> VIRTIO_NET_F_STATUS is negotiated. It does not check whether
+> VIRTIO_NET_F_GUEST_ANNOUNCE was negotiated.
+> 
+> A device may use this status bit for announcement only after
+> GUEST_ANNOUNCE has been negotiated. Checking the bit unconditionally
+> means the device cannot use it for any other purpose.
+> 
+> [...]
 
-[1/2] drm/nouveau: Fix NULL dereference on pstate access
-      commit: 73e21dbb0e09
+Here is the summary with links:
+  - [net,v3] virtio-net: ignore announce requests without GUEST_ANNOUNCE
+    https://git.kernel.org/netdev/net/c/8666f51d72f4
 
-      [ Reword the subject and commit message. - Danilo ]
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-The patch will appear in the next linux-next integration (typically within 24
-hours on weekdays).
 
-The patch is queued up for the upcoming merge window for the next major kernel
-release.
