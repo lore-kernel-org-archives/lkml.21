@@ -1,83 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798682348;
-	b=lrn4I/H96QU5G1viE8d/YhjOBiuAO9jz/3uBRP87Wqgl+7k+2Q6umieTByBgniWnE9UE
-	 fnitU6XCuaX6SDTdDIPFkmZM/Qy4TVHaaNNxDUb7SmA6tokILPMaaZvGYeZ3Qtqt5q34X
-	 v+1IET50bK9YEnykrW4TaIRq4Baq+vcUVdW7CbWmAn5V0M4sv6Cr07x8PtYfW4W1sdK7a
-	 cwnh9v9KLA85c3l998eaK4XNB6wLZ74PgmVJU6+ASX33k99qkYIDxAYm7TZF74cRKz583
-	 t9uXVCLEEFpAHKRdohKmnKZw70xfw/ynUeUMcCUHESWSYRus4QFu4odtq4Xs5JxQZiw==
+	t=1798682370;
+	b=DXln5gqT+Q9eObXu3ungZEebjeal03eaFaDAOVFlbwLl4wdsl4HT2SglH0cwfKWtulVb
+	 Bb6gq9CgJHq9eg4Da96U7jGhV1p9toZwRcWiM4C5CN0DoM6HKlwShVgt8RXNp+UQRLNHV
+	 lLQXPD079QBZkhRp+Pe70gdOrzejjRTPRIzqR6ms1jhyamFMAkqa0DLQtNCdzWMdjufLM
+	 UaYjlLYUkH6tdhDvWuVG33FH2tzQnZICjbzwn4Pq6kUOOXw1Vg2pb5ZgmZfnduLyPvi0W
+	 bYEERG6JhE7HSs3go95O4S/PLdHwNDnDWYm/uFKCq0idQtEGz+8G5O802pjcVZxfOIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798682348;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=rUG9gbGIxba/sghJu/QiMQE6e71M+RR75t/Ia9nAVXg=;
-	b=F53qAC8no3yR5ybKTqD0+rYBXDjo469Ee6o9DRg2jnpU8F3unc2wBgkDLDNoiT+1pUr+
-	 edcYk7LhgYqOe95n3pcCi0eOmWRZfh40oxXOAlftRjpKKzJDWUqdGgpcX0UrO6W9BoHQT
-	 akYLd/trIKJcVnhG78/xlMvy5TIYcDUUQ91YrtJLn4r8j4cMx0+LWIg6GnM6I48+WrqUz
-	 juKi5GKDJuDyWKnyF9S+yxmMSA42SSTNbryVD0hTT+xlQZANBFk0plh426mxk9OO6FhiX
-	 lBAXqgQffNrRqNNRDgEUKR+Wcbm1VgTfGruHwr5W2YHdILZXy1DQWKvNR145LImRm9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798682370;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=GlLD2qkQsoXrJyK941Q4/2WmZ7dIv9uATZJ0OcFwJBw=;
+	b=i5D+H73hCpj7iuCAFKtrd9+uzskEr693ww0DN2ttBCkNPU9uDu0lprE6Jd3UMztCWhNX
+	 irRpqUqMIeNi9ihlEAmKSz80GfVSWCUCX0CMCow3rcom4xX3XRluPi3evI1dQUMB3IdLy
+	 Uu+lkWSfwJS4q3ttxP0gqkYPHpicxt0GoFD5l7euqKupmhbwWLvuCVAgaaCdRCV5PNYqv
+	 rPeP75Ij0ttcz4qgdZFrjFNjsCLawTIZ7TcaXPKNQzSFCa5TeQsJqLJMRonfMz90QUh6v
+	 iDSgE2Gl5QqsnffPTLlha7C4LrevDYt9Fbkz/pcgcNUetv+8Z10YdpP3JfmkjrgbUtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=PWU8dxxU;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=gxrvIWa7;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E740606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 01:59:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E740606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F833606A683;
+	Thu, 31 Dec 2026 01:59:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F833606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=PWU8dxxU
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 1EE6C40E00C2;
-	Thu, 31 Dec 2026 01:59:06 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id oJuN3kERxXNc; Thu, 31 Dec 2026 01:59:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1798682342; bh=rUG9gbGIxba/sghJu/QiMQE6e71M+RR75t/Ia9nAVXg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=PWU8dxxUbxxKJLku3s/NO+7GOpkpnTa3e0i068YBEsxc3mI5hT0DB8SjHCfK4p30Y
-	 rCECK+M3oWnmaUbmyPBoz6Q1I1NhY3UzwQkqxjrTdW7QVdM27lNLjPxZ3RQybBymzb
-	 W4TN/Q4okZ8VbNiijUuiMDEbxZYsa3+SP/y58seYxBnllUwxOGxk1m427vI3dW4j/x
-	 qaGqSwnfvUzIBArXHDzTU/lngMSG0RXTMkM+G+qElfEm9gxXyBK4AV/qiEhcDdkpKL
-	 OR84MBZV/ZzgOvV+C+PHyU9pYO3smMu1GhPmf6hLDBsHKQw5qh2wmoXN1u6NT+drA1
-	 HZ5UQZnaOPuPP0ajWfcE2CnS7b1KlLEjzsV9TdZdfcbqm7eIHk6Gthk4h1QSmGxcPq
-	 4MeyaGBX/x57wD+bV8G3cGKuJrZHQWhaenAtlotkfbcFe4HZAlvW+15uQ0o9OonZrh
-	 ljhnB2uoz4f8sEnQsMehijK9pjJKmkwfSxLXPRzi87/rm8YjPXU2EVcUPdjBTR6wRQ
-	 InIyiUW+hcjKZzO2nIsLvOiBADoqAd/FxpEOV1lG3KEeVRyvrAh/x8nugb3iquLS2c
-	 j9iLO0mG8oshsv00YLNUZHzXH9ykFyuwIk+iKkr8nENTZpBDvpn1LpMSF/AS9MKLKs
-	 vUWnVRjeociF2lshTrJq2UuA=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=gxrvIWa7
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4k099X6vqSz1XMfsM;
+	Thu, 31 Dec 2026 01:59:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1798682366; x=1801274367; bh=GlLD2qkQsoXrJyK941Q4/2Wm
+	Z7dIv9uATZJ0OcFwJBw=; b=gxrvIWa7nwzO0ZEWLHMjuy5svc58L2o7epOOf2bZ
+	zaTxS0sSZEox389BkMySWAPi3X9h9bsQ8kzTEWLO2LHLfXFTUBRYpMTmmsnbWJXf
+	v6jmNsP8y4KLaVBB6uFmfJfcGvFYqjoXFbWJEUnTaLyeiOS/HYmLR/1Gp+Zmi/mM
+	JpBG6+S+hsH+RJG954mtxfP7S1MTWxDEkufex80ahZwkMmFMSlpcnrHIPpP4Sq8x
+	FFfRZlEESZnKLq87QwY+VCJVHg7kKpnugGSWyGfUzzqSk/Tc9a5GD1jCAXPpUhyQ
+	LGnwRj3a7wq/HL6Iq81aaNP0/mtzPg33fA+uC/WHKu57tQ==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id VqLnBoc-fLTi; Thu, 31 Dec 2026 01:59:26 +0000 (UTC)
+Received: from [192.168.51.14] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 32C7240E02CC;
-	Thu, 31 Dec 2026 01:58:49 +0000 (UTC)
-Date: Wed, 30 Dec 2026 17:58:46 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: "Ahmed S. Darwish" <darwi@linutronix.de>
-Cc: Dave Hansen <dave.hansen@linux.intel.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	Andrew Cooper <andrew.cooper3@citrix.com>,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Christian Ludloff <ludloff@gmail.com>,
-	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
-	Sohil Mehta <sohil.mehta@intel.com>,
-	John Ogness <john.ogness@linutronix.de>, x86@kernel.org,
-	x86-cpuid@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v7 000/120] x86: Introduce a centralized CPUID data model
-Message-ID: <20261231015846.GFazW21ohFOqKJY0ch@fat_crate.local>
-References: <20260528153923.403473-1-darwi@linutronix.de>
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4k099V2TB7z1XMYJf;
+	Thu, 31 Dec 2026 01:59:26 +0000 (UTC)
+Message-ID: <738a03ec-afed-4091-8f15-c78a80be91c9@acm.org>
+Date: Wed, 30 Dec 2026 17:59:23 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,36 +70,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20260528153923.403473-1-darwi@linutronix.de>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/3] scsi: ufs: core: serialize MCQ abort and completion
+ handling
+To: crimson1984@foxmail.com, Alim Akhtar <alim.akhtar@samsung.com>,
+ Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>,
+ Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org
+References: <20261230-ufs-mcq-qcom-fixes-v1-0-dd133bd72a8e@foxmail.com>
+ <20261230-ufs-mcq-qcom-fixes-v1-1-dd133bd72a8e@foxmail.com>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261230-ufs-mcq-qcom-fixes-v1-1-dd133bd72a8e@foxmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, May 28, 2026 at 05:37:22PM +0200, Ahmed S. Darwish wrote:
-> Hi,
-> 
-> Introduce a centralized x86 CPUID model, tables, and API.
-> 
-> Rationale for this work can be found at:
-> 
->     https://lore.kernel.org/lkml/874ixernra.ffs@tglx
->     https://gitlab.com/x86-cpuid.org/x86-cpuid-db
-> 
-> Refactor and convert ~85% of the kernel CPUID call sites to the model.
-> 
-> By the end of this series, route all X86_FEATURE queries to the CPUID
-> tables and remove x86_capability[].
+On 12/30/26 4:36 AM, Sirius Crimson via B4 Relay wrote:
+> In MCQ mode, neither blk_mq_rq_state() nor SCMD_STATE_COMPLETE reliably
+> distinguishes a timed-out request that is still owned by the MCQ
+> completion path from one that has already finished scsi_done():
 
-Btw, at the end of your series, you should not have any use for scattered.c
-anymore either, right?
+Why is this patch necessary? The SCSI core already serializes regular
+completions and error handling.
 
-So that that will be whacked then too and I don't have to do that now...
+Thanks,
 
-Or am I missing something?
-
-Thx.
-
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+Bart.
