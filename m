@@ -1,55 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798702652;
-	b=JAcBi27bpYCgA+/kx7iAlhu1Fgv9yk5k8jJ5O/U1NXJqknAmCZRRpCSapHJiMH6pbiPY
-	 nxjvP58wcLEK8ZwTkTUXfaKfqgDeOQsRjfjO5zAwNIemJnL7QWIfhGIBJf3GQZv/BI3/a
-	 ww0NJ08fnJ61v+nRah7exb3l4jjbXqfHwPmtPknPChPmlTHVQVXIt0MYFPR+5lM6V9g4T
-	 DPWRFTCE18Pr6w2Vv47bSQbiSfywjcnWYMqJy+OIkrpu/6tB0FLK4eV0x5vCflp21eEKi
-	 yvIaLbrRIWD0ZB9utjt+KwNYJCD9B8HBEWIAThZ0/+t4OxImsr/npxL9zerNTpz1iPw==
+	t=1798702700;
+	b=UdHRYZHC+NtJ3xe4b6lghMq0zr03Vx3u3Es3vT9VyUsp0zJs9hJR0LXeaOmM52LzBdkX
+	 OiJOS6xRFhEDc/GgReUXfQ5mefM8ArUhuVF/PQuRaL9QA74gvDhmFlB+/X5IibD7Ltshm
+	 MqFczsWEIvwu+DtTUzsbviifUgs/jfrL+K138RgjvIsowIm6jRdYadrT8U6Cu1qZdzrnF
+	 XBJdRBzeQ2z1Mci2DP8WW5IjAmA+JTxet5qhUW/lYOGEd7E9Ds3OYTJlG1fxOUMW+xDMK
+	 IN7QuUw+bo9BAWJw/DId7/auhlJ/BoZXI+nmvxVqBCKXk6ybN6xVEZdwLfAQKU5/nXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798702652;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
-	 Subject:X-Mailer:References:In-Reply-To:X-QQ-SENDSIZE:Feedback-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=1mbeg+dSlEGS6TRFczPcWEbfaGcim833m3juYz987kg=;
-	b=2J/AZ2afdJ05vup2biOAAME97/5sKAVm2YKmMM+PUMWJoLLgLFVcczzm6si/MZQtSriZ
-	 aTjJEb6HBsyr9KclSXhg0W1K0ycsp1Z19aRX4SA6PcdqGdxGoIkZGj3O0ZXrzLZBdM3bL
-	 iU8GNiJznIRQzxC+z0EEb8eTX9WqILvrzPPdIhgKofuWHcuwFINUEoUKSzwwOm2KxllOV
-	 vgVHwmdh39KNjol4fmYcE2iP9T9OnyuUB0ClvR8aOk8ZR9nwL+JUC/k1V2FRx440qvcgN
-	 AB8MSmXmBvar7QumgOAbPnTUqa4b2h7yK1LP8vlgOZlna/Bw5kQkUG+aTM98ub1MDNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798702700;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=YKYzj1Xv1iPW0o1ZLbb3ofE+cg3XN/eeVRqsqdNF53w=;
+	b=X2XZkzHgIdoFTqzsMEizD/y1clnGkqQwciaMP5RmYxS7zC85w6zUSMtqHz/iAKGW4b8r
+	 8zUE8xwKpXJm5+xJN0M5K6aCJunObI1FGOSGbgPeF+TmFVOjaMpxthE85tTjFSA6wF1ig
+	 JfkSiBlXEAOOQ52AY6YOHJIkz2anxfL48UGn21lK/lIbKTL8dB5FQASF+KOEi/77HJyv3
+	 EsDOrRV1ZryhmN9j4DOrO3HM0w6BweMKShnl8A/LV8T8BC1/8SmUz8jzf8P6zLy+KKJWu
+	 4ozS3EmcjPl3DXcC5+T45BUerQrVcVUeTWkMUcG52ciTjvBaMWul3FTqST02sX6NZxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux.spacemit.com;
-	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=P1AlSp5A;
-	arc=none smtp.remote-ip=54.254.200.92
-Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Ye4zaH/U";
+	arc=none smtp.remote-ip=209.85.215.170
+Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58AD1606A696
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 07:37:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58AD1606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42D19606A687
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 07:38:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42D19606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=P1AlSp5A
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1798702641;
-	bh=1mbeg+dSlEGS6TRFczPcWEbfaGcim833m3juYz987kg=;
-	h=Mime-Version:Date:Message-Id:From:To:Subject;
-	b=P1AlSp5Al7i4yhkmhWSpMziCf191waUgmM6r/JXc7Adk+S5cRKEbXLKLqBL8ari+p
-	 fCUK5hE/7+4TccsAqgY1gfia971oxfxtQXrKipc2vLYEXQrxZ3deLnf1aCpUJRoHy8
-	 XJZjNA/pRfnV2SLcRc7J0EARCkdD7qggIGx0Up5Y=
-X-QQ-mid: zesmtpgz8t1798702639tfcdb10a8
-X-QQ-Originating-IP: 0/chxjOCf2QVb0H6PGqcCeQZQaEu4yIFQD8HCzblqiw=
-Received: from localhost ( [120.237.158.181])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Thu, 31 Dec 2026 15:37:17 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 16835464174678263911
-EX-QQ-RecipientCnt: 13
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ye4zaH/U
+Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce1bc747a59so6618767a12.3
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 23:38:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798702698; x=1799307498; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YKYzj1Xv1iPW0o1ZLbb3ofE+cg3XN/eeVRqsqdNF53w=;
+        b=Ye4zaH/UuGxeEZfbFk2T3ruNwzTrJnKoTnn0aGpYCkE1lQUzpDHf4OtsN/FM7kO3dh
+         Yk6Btne3SC3eqZAg5N6VjJdIhWzgfexqFMEL67Nm+i/qrg8IqFH6GLLzqMWrXp3MijEU
+         8ZfEVI2kW9caYv4jtUHfsHYzNiveHrrvxydO2tJhoVSRe2sByXHmmOMGzgcPFedz+Rfv
+         R0gV4sG3K22YUq25oEOM7NXUEyZ3J2cA9zqwI1DEy/jVfHZa9yWIjPY0Q3DA9oNzhvHe
+         K/ugvoN+lPBSljQjnF7UAGuFeqA9ef3cRKy16AkXyZor6iPfW+UFCfKmzb0leDd0dVEs
+         KtfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798702698; x=1799307498;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YKYzj1Xv1iPW0o1ZLbb3ofE+cg3XN/eeVRqsqdNF53w=;
+        b=cNaHvEcIU87L6FORH0pAkcvtMn3JwrRzCTScrPwluwOs0b8O/1lrn/NNLJESqH13ME
+         opQ2fATUuCMPIRwb696dMrIeN30xdniPbwh5IzUCTvkYFZBsNPml+MHvGTNq/OkatwgT
+         ZrEYoz66A09Ku0oZnnQml3vxES4cgyCUZoDDrlqkPeqwjwASYi1p9D5pgbnUh3bMr0/4
+         +kSFnqWT1EIGuFpPMBfWGYynXOCuszQZYeZdnsWZWwcj3QP+HN+4Mda5zDSrcuVyD/e1
+         CL9OxL7M0LICz9cVbddZCH+drjmBEIObwtZ3lclyb2pkthh5iFzk5sffwYoYOOiXBQhd
+         H3xA==
+X-Forwarded-Encrypted: i=1; AL+hErFZ07QMtW55XZo7baaRd3KYkXQYgbnLvSOQOXLQPfiP70X6p7wgYguXd0a9perKVIsQTU1soZZ6SnMGKE8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHRb8CWHfB81w0PczlY7+rsinunB54ejSNfY0yvjSlDlUg7dm58
+	oA1QSGirav8HC+yFgcV0wz0yNkp4/zwJVxCxe/kD+KEkpK1UIC61Q0qE
+X-Gm-Gg: AZFdTZf9vuGbV+oPyHOlB9zkgsO18vav9fKg38W4/yEmlYMsxD5nYSUID2trrwPURBe
+	r5+0MMhP2JEs6HmGxiucN9vT++xoqa+mSzOlgtqkGOHedxz1j++DjF8kq+dQyCR+J5Cfup4KoV/
+	393WDKW8r+GMyrpH27/oThr+cM8EdLi1KKdPce+vsFVAw0kUJ95b302UD3Zx2h+s2vDwt/eJdaM
+	0gSOMGVIN1pjpKJ+b08KThXFWjANLNC5nvmvNB+Sa3XABM3aVOOl9q5BiF5kHKq+LN8ISsVInVG
+	yFbBNUe6Hp10/kDfqr7NFxD8xoiLQguIPHhX9i/uN/z4/AcqLbpMTCkdWCTWL3r4ynmWPs3n5OV
+	mzUE7dR9KfIqs5/HZ2nWwTlFvt21lkTs9HyN2zMmdvOjvSXUKJom5R2huMHzG96QlclzUavasMW
+	xvZXcdtbXlUxyNlt7fk6mNuw1f5o5DAKOwJzl1gRogGm5+AXBZhhyquZCDuuqA93YBQGiQB9Vn6
+	VD3Mmgr6T9n6abQfVS/i8M/2jn6FyxseYDCL8GvOtKzf82g70TIOHZh8UyS94Up7WN7gAmzjMDY
+	mGskEde385eh0GXcVeR2wEvYBEaNBKkqU/w=
+X-Received: by 2002:a05:6a20:a124:b0:430:23ae:8c7c with SMTP id adf61e73a8af0-430ddd08479mr25032938637.50.1798702698467;
+        Wed, 30 Dec 2026 23:38:18 -0800 (PST)
+Received: from dell ([82.117.226.23])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce46f97995csm10348595a12.20.2026.12.30.23.38.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 23:38:18 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Finn Thain <fthain@linux-m68k.org>,
+	Geert Uytterhoeven <geert@linux-m68k.org>
+Cc: netdev@vger.kernel.org,
+	linux-m68k@lists.linux-m68k.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net v3] net: macmace: free IRQs and DMA rings in mace_close()
+Date: Thu, 31 Dec 2026 15:38:10 +0800
+Message-ID: <20261231073810.2236865-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,107 +101,183 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 31 Dec 2026 15:37:17 +0800
-Message-Id: <DNYQVCBJ633V.27Y7XDJ4OJX7Y@linux.spacemit.com>
-From: "Baihui Liang" <liangbaihui@linux.spacemit.com>
-To: "Gyeyoung Baek" <gye976@gmail.com>
-Cc: "alessio.belle" <alessio.belle@imgtec.com>, "luigi.santivetti"
- <luigi.santivetti@imgtec.com>, "maarten.lankhorst"
- <maarten.lankhorst@linux.intel.com>, "mripard" <mripard@kernel.org>,
- "tzimmermann" <tzimmermann@suse.de>, "airlied" <airlied@gmail.com>,
- "simona" <simona@ffwll.ch>, "imagination"
- <imagination@lists.freedesktop.org>, "dri-devel"
- <dri-devel@lists.freedesktop.org>, "linux-kernel"
- <linux-kernel@vger.kernel.org>, "troy.mitchell"
- <troy.mitchell@linux.spacemit.com>, "Brajesh.Gupta"
- <Brajesh.Gupta@imgtec.com>
-Subject: Re: [PATCH v4] drm/imagination: re-check firmware idle state before
- runtime suspend
-X-Mailer: aerc 0.17.0
-References: <20261203-img-pm-autosuspend-v4-1-dfc0874198e5@linux.spacemit.com> <CAKbEznvSGVet-2BCEsZXC_wKGbcJeNBQu0mmwLXfONzyVYDVTw@mail.gmail.com> <DNW9GDTGF0SY.W15ZJPBALMR9@linux.spacemit.com> <CAKbEznsWfxcOMNviAtrtGHNbXWXj0d3Yzm6bFu3EM7gViNGL9A@mail.gmail.com>
-In-Reply-To: <CAKbEznsWfxcOMNviAtrtGHNbXWXj0d3Yzm6bFu3EM7gViNGL9A@mail.gmail.com>
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz6b-0
-X-QQ-XMAILINFO: NIzMBgenmFvt0CoXQqi4UyjvU1NoalvyO/2Cph0a8sPeN+yFMRcDOtV8
-	HCGDJ7FtUknCsDvQGnCNU7JNk9FEpvUHPQ6RZfOYEcml1kX3P7OVEwlTVq6dMk7xd3bdCTr
-	v8IAcSWhez8jGdf6JZX444ZvFfrB+p5G4G1NJIJ3bf0YAVyZYlYL1wcJUbYWhEmZCX4340f
-	/DEX4CE9BzmxJyxzlT5ja6ESmTkX57EXE5m+AOwAExMWfoq5TdHUrkXvmfYxwHFnwVohDcO
-	28MfbqHzyuwEbDGX9s2chkR/kKs9lqCp/4mqLLsSWt6thcEFlyv9R36GpUeRcMEwJt5Vwbo
-	bDVzqueFPVlSM+JFXBloTpcNWJ7N89uVYP1AwzLXlbrYnqcBSCEjhEPH1Tqd0cNpJ8QBbYS
-	GVbsKl/6WDLXT0glcQ6C7yvyD3QHthLr5v7U12hNxuzpsGZDUmoXsD8Bw6dSYNb5E9lOMqY
-	AjfyE5w6xND0IL45mcULmDMq0CVOQTx46dHQblWeUuQvqyMk0h74x1zh0Fp+B+GZW5j7Mcs
-	1PToH/42OWUwNATm5GI1t3gvR5HZDvXYrfi1yOI0HrcVn4hxrTEUWZW9ssN35kI1KDn5CvD
-	G5ojktjl52uw3igiGKdgyQYXyavEu0OJjxIJeaSmdfztjQ19C1FHcfRtPmGl9k4fCrRhUdv
-	YC1pm6kFQwq/FrhiqlMqJhpy70faWN5OnycD9B2Qt5zIl/j7Tm5ZNKfLydaNbdZGq09vdYt
-	tLWf7m7FbGemAsTh3ERVumHi/EQ3vhPHMsC7zTTutBquuYpavMVwF8j4qUWJRpXEwODKXvU
-	c0Ly5NzEtS3E015xSvce/wdQuX7IIVfWy1u6Hbhc3XEhWBfDdPNyzmwlFQqPeTnl8qOeHX9
-	jKl8G2yIVe+2A+NcOM0dRgl6pkr+20d+mChL6CsZFVfVLtgOBG46Frrx7BStmkYlB9sL/NP
-	+RN4kAEQg17WBmuKCdqFVEDQ1txSiHzZwz1VzG0rPGOL677/gb6N1Z9UuUDHTOZkCfb4cBT
-	wriMh9dpuEMEXmmK4q
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-X-QQ-RECHKSPAM: 0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi Gyeyoung,
+mace_open() requests dev->irq and mp->dma_intr and allocates mp->tx_ring
+and mp->rx_ring via dma_alloc_coherent(), but mace_close() does not free
+them. Instead, mac_mace_device_remove() unconditionally calls free_irq()
+and dma_free_coherent() for both rings.
 
-> > Agreed, and I reworked it to:
-> >
-> >         WRITE_ONCE(pvr_dev->removing, true);
-> >         pvr_watchdog_fini(pvr_dev);
-> >         drm_dev_unplug(drm_dev);
-> >         err =3D pm_runtime_suspend(drm_dev->dev);
-> >         if (err < 0)
-> >                 drm_err(drm_dev, "Failed to suspend device (%d)\n", err=
-);
-> >
-> >         pm_runtime_disable(drm_dev->dev);
-> >         pvr_device_fini(pvr_dev);
-> >         pvr_queue_device_fini(pvr_dev);
-> >         pvr_context_device_fini(pvr_dev);
-> >         pvr_power_domains_fini(pvr_dev);
-> >
-> >         xa_destroy(&pvr_dev->job_ids);
-> >         xa_destroy(&pvr_dev->free_list_ids);
-> >         pm_runtime_enable(drm_dev->dev);
-> >
->
-> I've only looked at the suspend part so far.
-> My understanding of the planned v5 is:
-> 1. The suspend callback is guarded by drm_dev_enter/exit().
-> 2. pvr_remove() unplugs the device, then calls pm_runtime_suspend().
->
-> These two seem to conflict. pm_runtime_suspend() ends up calling the
-> pvr suspend callback, which will have the enter/exit() pair. Once the
-> device is unplugged, drm_dev_enter() fails and the callback returns
-> early, so pvr_remove() would not power off the GPU.
+Removing a device that was never opened frees unrequested IRQs and NULL
+DMA buffers. If mace_open() fails to allocate mp->rx_ring, its error path
+frees mp->tx_ring and both IRQs without clearing mp->tx_ring, so
+mac_mace_device_remove() later double-frees them. Re-opening after close
+also fails request_irq() with -EBUSY.
 
-Thanks for pointing this out. My original idea was to use the
-removing flag to bypass the drm_dev_enter() check during removal.
-Sorry I didn't make that clear in my previous reply.
+Move the free_irq() and dma_free_coherent() calls back into mace_close().
+In mace_open(), move the DMA ring allocations and mace_dma_off() ahead of
+request_irq() with reverse-order error unwinding so an early interrupt
+cannot see unallocated rings. In mace_close(), move mace_dma_off() after
+free_irq() so mace_dma_intr() cannot re-enable RX DMA before the rings
+are freed. Also pair netif_start_queue() in mace_open() with
+netif_stop_queue() in mace_close() so the TX queue does not stay stopped
+across reopen if closed while a frame was in flight.
 
-> I think 1 is right. pvr_remove() is the side that always unplugs the
-> device, while the suspend callback is the side that has to check
-> whether it has been unplugged, so it needs enter/exit().
->
-> So 2 seems to be the one to change. I think having pvr_remove() call
-> pvr_power_device_off() directly, instead of going through the suspend
-> callback, might solve this. What do you think?
+This issue was discovered by static analysis and verified by manual code
+inspection; it was not dynamically triggered. The fix was compile-tested
+with m68k-linux-gnu-gcc 15.2.0 using mac_defconfig with CONFIG_MACMACE=y
+(`make ARCH=m68k W=1 drivers/net/ethernet/apple/macmace.o`, 0 warnings),
+and was not tested on physical Macintosh hardware.
 
-That would bypass the runtime PM usage-count check, though, which
-was one of Sashiko's concerns with v4.
+Fixes: 8b6aaab8c8bd ("m68k: macmace fixes")
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+---
+v3:
+  - Drop the redundant mace_dma_off() in mace_close() and instead move the
+    single mace_dma_off() call after free_irq() (Finn Thain).
+  - Drop clearing mp->*_ring and mp->*_ring_phys on teardown since nothing
+    checks or reads them while closed (Finn Thain).
+v2: https://lore.kernel.org/netdev/20261230071235.1412991-1-0xbeac@gmail.com/
+  - Add m68k maintainers (Finn Thain, Geert Uytterhoeven) and linux-m68k
+    to recipients.
+  - Move ring allocations and existing mace_dma_off() ahead of
+    request_irq() in mace_open(), with reverse-order error unwinding.
+  - Call netif_start_queue() in mace_open() and netif_stop_queue() in
+    mace_close().
+v1: https://lore.kernel.org/netdev/20261229045003.2619124-1-0xbeac@gmail.com/
 
-On second thought, I'd prefer to keep this patch focused on
-autosuspend and address the removal ordering separately.
+ drivers/net/ethernet/apple/macmace.c | 74 +++++++++++++++-------------
+ 1 file changed, 40 insertions(+), 34 deletions(-)
 
-For v5, I've kept the original removal order, with
-pm_runtime_suspend() before drm_dev_unplug(). The removing flag
-now only skips the firmware idle check, leaving the DRM guard
-and runtime PM checks intact.
-
-Does that sound reasonable?
-
-Thanks,
-Baihui
+diff --git a/drivers/net/ethernet/apple/macmace.c b/drivers/net/ethernet/apple/macmace.c
+index 8989506..c27ffb7 100644
+--- a/drivers/net/ethernet/apple/macmace.c
++++ b/drivers/net/ethernet/apple/macmace.c
+@@ -369,36 +369,38 @@ static int mace_open(struct net_device *dev)
+ {
+ 	struct mace_data *mp = netdev_priv(dev);
+ 	volatile struct mace *mb = mp->mace;
+-
+-	/* reset the chip */
+-	mace_reset(dev);
+-
+-	if (request_irq(dev->irq, mace_interrupt, 0, dev->name, dev)) {
+-		printk(KERN_ERR "%s: can't get irq %d\n", dev->name, dev->irq);
+-		return -EAGAIN;
+-	}
+-	if (request_irq(mp->dma_intr, mace_dma_intr, 0, dev->name, dev)) {
+-		printk(KERN_ERR "%s: can't get irq %d\n", dev->name, mp->dma_intr);
+-		free_irq(dev->irq, dev);
+-		return -EAGAIN;
+-	}
++	int err;
+ 
+ 	/* Allocate the DMA ring buffers */
+-
+ 	mp->tx_ring = dma_alloc_coherent(mp->device,
+ 					 N_TX_RING * MACE_BUFF_SIZE,
+ 					 &mp->tx_ring_phys, GFP_KERNEL);
+-	if (mp->tx_ring == NULL)
+-		goto out1;
++	if (!mp->tx_ring)
++		return -ENOMEM;
+ 
+ 	mp->rx_ring = dma_alloc_coherent(mp->device,
+ 					 N_RX_RING * MACE_BUFF_SIZE,
+ 					 &mp->rx_ring_phys, GFP_KERNEL);
+-	if (mp->rx_ring == NULL)
+-		goto out2;
++	if (!mp->rx_ring) {
++		err = -ENOMEM;
++		goto err_free_tx;
++	}
+ 
++	/* reset the chip */
++	mace_reset(dev);
+ 	mace_dma_off(dev);
+ 
++	if (request_irq(dev->irq, mace_interrupt, 0, dev->name, dev)) {
++		netdev_err(dev, "can't get irq %d\n", dev->irq);
++		err = -EAGAIN;
++		goto err_free_rx;
++	}
++	if (request_irq(mp->dma_intr, mace_dma_intr, 0, dev->name, dev)) {
++		netdev_err(dev, "can't get irq %d\n", mp->dma_intr);
++		err = -EAGAIN;
++		goto err_free_irq;
++	}
++
+ 	/* Not sure what these do */
+ 
+ 	psc_write_word(PSC_ENETWR_CTL, 0x9000);
+@@ -413,15 +415,18 @@ static int mace_open(struct net_device *dev)
+ 	mb->maccc = ENXMT | ENRCV;
+ 	/* enable all interrupts except receive interrupts */
+ 	mb->imr = RCVINT;
++	netif_start_queue(dev);
+ 	return 0;
+ 
+-out2:
+-	dma_free_coherent(mp->device, N_TX_RING * MACE_BUFF_SIZE,
+-	                  mp->tx_ring, mp->tx_ring_phys);
+-out1:
++err_free_irq:
+ 	free_irq(dev->irq, dev);
+-	free_irq(mp->dma_intr, dev);
+-	return -ENOMEM;
++err_free_rx:
++	dma_free_coherent(mp->device, N_RX_RING * MACE_BUFF_SIZE,
++			  mp->rx_ring, mp->rx_ring_phys);
++err_free_tx:
++	dma_free_coherent(mp->device, N_TX_RING * MACE_BUFF_SIZE,
++			  mp->tx_ring, mp->tx_ring_phys);
++	return err;
+ }
+ 
+ /*
+@@ -433,10 +438,21 @@ static int mace_close(struct net_device *dev)
+ 	struct mace_data *mp = netdev_priv(dev);
+ 	volatile struct mace *mb = mp->mace;
+ 
++	netif_stop_queue(dev);
++
+ 	mb->maccc = 0;		/* disable rx and tx	 */
+ 	mb->imr = 0xFF;		/* disable all irqs	 */
++
++	free_irq(dev->irq, dev);
++	free_irq(mp->dma_intr, dev);
++
+ 	mace_dma_off(dev);	/* disable rx and tx dma */
+ 
++	dma_free_coherent(mp->device, N_RX_RING * MACE_BUFF_SIZE,
++			  mp->rx_ring, mp->rx_ring_phys);
++	dma_free_coherent(mp->device, N_TX_RING * MACE_BUFF_SIZE,
++			  mp->tx_ring, mp->tx_ring_phys);
++
+ 	return 0;
+ }
+ 
+@@ -742,18 +758,8 @@ MODULE_ALIAS("platform:macmace");
+ static void mac_mace_device_remove(struct platform_device *pdev)
+ {
+ 	struct net_device *dev = platform_get_drvdata(pdev);
+-	struct mace_data *mp = netdev_priv(dev);
+ 
+ 	unregister_netdev(dev);
+-
+-	free_irq(dev->irq, dev);
+-	free_irq(IRQ_MAC_MACE_DMA, dev);
+-
+-	dma_free_coherent(mp->device, N_RX_RING * MACE_BUFF_SIZE,
+-	                  mp->rx_ring, mp->rx_ring_phys);
+-	dma_free_coherent(mp->device, N_TX_RING * MACE_BUFF_SIZE,
+-	                  mp->tx_ring, mp->tx_ring_phys);
+-
+ 	free_netdev(dev);
+ }
+ 
+base-commit: a522a9955927556602df5ed2d8be68cd72531f16
+-- 
+2.53.0
 
