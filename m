@@ -1,59 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798727037;
-	b=tQSYCa1dW/qy6Jxg3wrMVh/rOc7EMLW6IgTCEU1JjlFdvc3hgx2nK8mIcv093y2Z2Jg6
-	 e9RUily14UGkpI6w+YVC6qGtslsiEACORespX1jNIQLgLh10O61GNHvJ3fUByE4juq5Zl
-	 sVXTjueVilxdREkr0zH4Ih6MGYbXNYNvEIs7q3jA9wjREPieLtsHFNpJH4HQEOtiPWdbf
-	 04vNHt1NBjc7dPAo6dgtq0XfXybXYfl52uxwxIcKwmgpP97gdjm2bb7fntYABKzWk8A9F
-	 8cN2ebbOzry/NiHSDnXxGFz98Sg+MseRAHsiUEk4W7vDjPkH2YJ4fYZPb82oB3zNIzQ==
+	t=1798727225;
+	b=sGYiZmOH4+88PC+xcCu92V4RXy++2QowfERTXVWhAzpKqnzS7HW2WeQJwXzEsOONLkcq
+	 IlMYWXoNV+i+mIduCQOLNfchoEvId+jlgIZ2DrktvHIWOx1MFAxh5l9Cjg0JinYs6w709
+	 a8B0XgxawUDzlZ3RL9ewEnME2BGjVgDGzbJOGqgvGsHZsfs9iXEZhn7Wq5a2V9/zlPtOw
+	 bXfiurM1PzF5rtlmh68KrtkQN0XZf7KvAyjwLZU7P0nlWp3Y02MIFDE5vNv1wdWT0P3We
+	 IkTIF2/3B/UtvjbDF4awMpKQNeMtAs11qcXdBLUsQFXBY/I/zvBG/54jMwzXPrZFsDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798727037;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=t0Llw9N0pFc9H89HfeD6gtKPQwzOIjwkc1/ZLIv/R78=;
-	b=eEI05VqJppkZ/+Qle4CmwanImciivfEso0AXkWu4s5BST4fgsI1+K8U4bLVor5QaOftB
-	 5qnD8+4I8gUI191zuGF5gJyQQmrY4lgdY2cqWvYdS3/QmF0MkmEO1ASfAg4DxGG3J2oGy
-	 PB3HOMiQOpJ44KJTXfZBk8e5ZXiuhl1AvELeshs/tZB+w00ORieQLFE930jO+OxZR0avO
-	 nDKiCQ3ioqpBKiM26d722cMApd6CnYwKc0CXopbBGqkWAlO61B2gqHk3rJF0Sr89wdEtI
-	 KUOXeuDgQkDuhlpVrVh/Q7k+X5Lyb6T7ZcZvFqhyRCjvDHZrUVyRTP51b0/RT9KaByg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798727225;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Rspamd-Server:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=XuRDM4miMLVsGaKRyq2P/A0dW5jGI27oaEF2pKDwBsI=;
+	b=X/w9d61quoWzDm1bqBX5KZn7ChtTMfKjeeilv2sdetAojayOPY7PRwt+LjdkCl03ed++
+	 JaeS2l3uTN1k7GJZfVetRAW9uBlBWma+jpd3DoZ+IyXAjCB8tmiDnWnQmrPDRZD/xCUK/
+	 svTl9cpN5aBCmH2s5u54U5vclooIYrNMzplJK9wmBN7mbXd/6gFl5UhaJ5KwhU+bqK89w
+	 NaTFqX4J/22voeWj87Jn26RKV+LHsjCxz+HC8O6ifsxbokrZL31MS21OvqzEUwJW2DvLF
+	 NHxL/yAIiSlPT0hi/BPSc3eDRAP+2Cdv4KYSw848n6mNVYt9aMadJzDHi1EBbfwS0gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PNLRgMdZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b="lH/sTBWP";
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12C62606A31F;
-	Thu, 31 Dec 2026 14:23:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76EB7606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 14:27:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76EB7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PNLRgMdZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EBF31F000DA;
-	Thu, 31 Dec 2026 14:23:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798727036;
-	bh=t0Llw9N0pFc9H89HfeD6gtKPQwzOIjwkc1/ZLIv/R78=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=PNLRgMdZAf4/Vh/Z20V+4+6RTcq814t9VJuEjvjhUU/ofpkHq2PNwij2517qKScuX
-	 PGmOKWE3sNVUEi/SlrpNoXtgdRLarov213iH2DQhbMEM48g7O/Isb8Ypzh1spOG0+r
-	 B7r/l7B53RJKlnik5fZc6LDFvvms1MhwFOqx8mTCHHMNY1TPj9VT/ondSUs/7kHqYX
-	 fbeGqfgVIit09AbgUoX85TJkg6mlsOGybau0CGvAyHMuoPv4sQHNsA8w5yCS2OBB1X
-	 qAsUkuthdHMXACRhcah+zghSAN2/IbkLD04FdKMW9wRuX4qEVoPBV7HBHQYBOAW8IS
-	 eeSY4Q5BFrXMA==
-Date: Thu, 31 Dec 2026 08:23:49 -0600
-From: Rob Herring <robh@kernel.org>
-To: Trijal Saha <trijalsaha2012@gmail.com>
-Cc: brgl@kernel.org, krzk@kernel.org, s.nawrocki@samsung.com,
-	cw00.choi@samsung.com, peter.griffin@linaro.org,
-	alim.akhtar@samsung.com, sboyd@kernel.org, bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com, conor+dt@kernel.org,
-	p.zabel@pengutronix.de, luka.gejak@linux.dev,
-	linux-pm@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
-	linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/4] dt-bindings: power: Describe the Exynos modem PMU
-Message-ID: <20261231142349.GA387944-robh@kernel.org>
-References: <20261231021553.365721-1-trijalsaha2012@gmail.com>
- <20261231021553.365721-3-trijalsaha2012@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=lH/sTBWP
+Received: from omf19.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay09.hostedemail.com (Postfix) with ESMTP id 72139802D5;
+	Thu, 31 Dec 2026 14:27:01 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf19.hostedemail.com (Postfix) with ESMTPA id E586620025;
+	Thu, 31 Dec 2026 14:26:57 +0000 (UTC)
+Date: Thu, 31 Dec 2026 09:26:56 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Andrew Morton
+ <akpm@linux-foundation.org>, Chuck Lever <chuck.lever@oracle.com>, Daniel
+ Thompson <danielt@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Jason Wessel <jason.wessel@windriver.com>,
+ Jeff Layton <jlayton@kernel.org>, Jiri Slaby <jirislaby@kernel.org>, Joel
+ Fernandes <joelagnelf@nvidia.com>, linux-kernel@vger.kernel.org, Mark
+ Rutland <mark.rutland@arm.com>, Masami Hiramatsu <mhiramat@kernel.org>,
+ "Paul E . McKenney" <paulmck@kernel.org>, Puranjay Mohan
+ <puranjay@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, Yury Norov
+ <ynorov@nvidia.com>
+Subject: Re: [PATCH next 00/11] tracing: Remove trace_printk.h from kernel.h
+Message-ID: <20261231092656.1c359e54@gandalf.local.home>
+In-Reply-To: <20261231140511.62f38d80@pumpkin>
+References: <20261231105725.293069-1-david.laight.linux@gmail.com>
+	<azY3vdarOoutNWl-@ashevche-desk.local>
+	<20261231130355.7fd497ba@pumpkin>
+	<20261231081438.4df26d55@fedora>
+	<20261231140511.62f38d80@pumpkin>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,156 +71,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261231021553.365721-3-trijalsaha2012@gmail.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: E586620025
+X-Rspamd-Server: rspamout04
+X-Stat-Signature: 6brwfwm54ai19f45k7mydcrjoji47w1u
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+AWWlvQ2S9VzOm8Jf93+WqEqNMClHZmf4=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=XuRDM4miMLVsGaKRyq2P/A0dW5jGI27oaEF2pKDwBsI=; b=lH/sTBWPKy9z02h2FdUwnQD+mRX2X70BRIAdIGsKNV0+fsFguTBAoau0LIM+xPhUdVQDmnVhMAJ0AZI9WoWhCaPGFaslSvCJmnmzIoWAECiuGAfyGDOsU79hGh3Hhn253x7HncyQWnMVeOlVdWfTYFrjkZqfxt10/oTpz71tn78=
+X-HE-Tag: 1798727217-396003
+X-HE-Meta: U2FsdGVkX1+h+25S4Y0ckbjIXgDY8nqEN1d0IbJ3RMbpQ15OEXH+aeOiG2MZizOX+1646JWjmZLtJ6pvZBhngLOgWeN1EF+ceLQNNMnd77FFDpZgLaUL64G/7X1F+ice1v8g7W1mqr0zdSLOggwO/MT3iFHSEEdFTRJG3EbzHIyIfdXz2UWzOF4JUumC1ciDSgT+Tf2JnOaMmmXi/cj8OzndLfsIxFKYIhLP4aMeFIE5z7+7yVXWVgPVNz6Vu+zBVDxCCwjAtzgK/gw0tm3RnsU3D0fVLf5bNwlO24Mpbbm/8aa7UiEVp1vtIP1a5IyGH721Ut2okAb0G/cfl2feMJ5jPx5TVEyn3MZKaIW3XftjteDSmbiIhQ==
 
-On Wed, Dec 30, 2026 at 09:15:48PM -0500, Trijal Saha wrote:
-> The host has to power up the Exynos Modems 5300 and 5400 and release
-> them from reset before it can train the PCIe link. Describe the supply,
-> the GPIOs and the connection to the PCIe root port. Only a Modem 5400
-> needs its clock buffer to start, so the buffer is optional for a Modem
-> 5300.
-> 
-> The PMU provides two resets. A power cycle returns the modem to its boot
-> ROM. A warm reset keeps the memory of the modem, so that its bootloader
-> can report why the firmware has crashed.
-> 
-> Co-developed-by: Luka Gejak <luka.gejak@linux.dev>
-> Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
-> Signed-off-by: Trijal Saha <trijalsaha2012@gmail.com>
-> ---
->  .../bindings/power/samsung,s5300-pmu.yaml     | 119 ++++++++++++++++++
->  1 file changed, 119 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/power/samsung,s5300-pmu.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/power/samsung,s5300-pmu.yaml b/Documentation/devicetree/bindings/power/samsung,s5300-pmu.yaml
-> new file mode 100644
-> index 000000000000..867fc100dba4
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/power/samsung,s5300-pmu.yaml
-> @@ -0,0 +1,119 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/power/samsung,s5300-pmu.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Samsung Exynos Modem 5300 and 5400 power management
-> +
-> +maintainers:
-> +  - Luka Gejak <luka.gejak@linux.dev>
-> +  - Trijal Saha <trijalsaha2012@gmail.com>
-> +
-> +description:
-> +  The Exynos Modems 5300 and 5400 are PCIe endpoints that have a PMIC and a
-> +  clock buffer of their own. This node represents the signals and the supply
-> +  that turn the modem on and reset it.
-> +
-> +properties:
-> +  compatible:
-> +    enum:
-> +      - samsung,s5300-pmu
-> +      - samsung,s5400-pmu
-> +
-> +  vsys-supply:
-> +    description: Supply of the modem's PMIC
-> +
-> +  enable-gpios:
-> +    maxItems: 1
-> +    description: CP_PWR_ON, turns the modem's PMIC on
-> +
-> +  reset-gpios:
-> +    maxItems: 1
-> +    description: CP_NRESET_N, resets the modem completely
-> +
-> +  warm-reset-gpios:
-> +    maxItems: 1
-> +    description: CP_WRST_N, resets the modem but keeps its memory
-> +
-> +  pmic-reset-gpios:
-> +    maxItems: 1
-> +    description:
-> +      PM_WRST_N of the modem's PMIC. The host sets it high before it turns
-> +      the modem on, and low after it has turned the modem off. For a warm
-> +      reset it is set low while the modem has power, before CP_WRST_N is
-> +      released, and stays low until the next power cycle.
-> +
-> +  dump-gpios:
-> +    maxItems: 1
-> +    description:
-> +      AP2CP_DUMP_NOTI, tells the modem that a warm reset is for a crash
-> +      report, which the bootloader makes from the memory that was kept
-> +
-> +  samsung,clock-buffer:
-> +    $ref: /schemas/types.yaml#/definitions/phandle
-> +    description:
-> +      Phandle to the S5910 reference clock buffer on the SPMI bus. A modem 5400
-> +      needs it to turn on. A modem 5300 only needs it for the low power mode at
-> +      shutdown, so leave it out if the host cannot use the bus.
-> +
-> +  "#reset-cells":
-> +    const: 1
-> +    description: |
-> +      0: power cycles the modem
-> +      1: warm reset with AP2CP_DUMP_NOTI, which keeps the memory of the modem
-> +
-> +  port:
-> +    $ref: /schemas/graph.yaml#/properties/port
-> +    description: Connection to the PCIe root port
-> +    properties:
-> +      endpoint:
-> +        required:
-> +          - remote-endpoint
-> +    required:
-> +      - endpoint
-> +    additionalProperties: false
-> +
-> +required:
-> +  - compatible
-> +  - vsys-supply
-> +  - enable-gpios
-> +  - reset-gpios
-> +  - warm-reset-gpios
-> +  - pmic-reset-gpios
-> +  - dump-gpios
-> +  - "#reset-cells"
-> +  - port
-> +
-> +allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          const: samsung,s5400-pmu
-> +    then:
-> +      required:
-> +        - samsung,clock-buffer
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/gpio/gpio.h>
-> +
-> +    modem-pmu {
-> +        compatible = "samsung,s5400-pmu";
-> +        #reset-cells = <1>;
-> +        vsys-supply = <&vsys>;
-> +        enable-gpios = <&gpp12 2 GPIO_ACTIVE_HIGH>;
-> +        reset-gpios = <&gpp12 3 GPIO_ACTIVE_LOW>;
-> +        warm-reset-gpios = <&gpp16 3 GPIO_ACTIVE_LOW>;
-> +        pmic-reset-gpios = <&gpp8 3 GPIO_ACTIVE_HIGH>;
-> +        dump-gpios = <&gpp16 1 GPIO_ACTIVE_HIGH>;
-> +        samsung,clock-buffer = <&cp_clkbuf>;
-> +
-> +        port {
-> +            endpoint {
-> +                remote-endpoint = <&pcie_port>;
-> +            };
-> +        };
+On Thu, 31 Dec 2026 14:05:11 +0000
+David Laight <david.laight.linux@gmail.com> wrote:
 
-This is not how we handle PCI devices needing extra power/reset 
-controls. See existing QCom (and probably others now) examples. There's 
-a whole subsystem for this.
+> > trace_printk.h is no longer in kernel.h
+> > 
+> >   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=4b9cae768eff5f92c9383738e8bff21fd3cc3eb6
+> > 
+> > -- Steve  
+> 
+> Looks like I'd missed that actually getting applied.
+> I'd remembered a different (larger) set being proposed.
 
-Rob
+That commit was also in linux-next since November 26th, as I wanted to make
+sure it didn't cause any issues. Some bots did catch a few missed places
+that needed updating.
+
+-- Steve
