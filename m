@@ -1,61 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798737636;
-	b=1XDf9o/U7sglsSvx453WwUp4vAzJy73qoNQfmpv6ivl6XbeNn5cB5QMPkNyQRihJsU3x
-	 UdDdqIEFfLFrXh9/T8/eegaap7zDiGwVbGkfx2Amyd0TtnzZVzrhCyKqZv2gZA6CZ3kBv
-	 iagibv5w6zeN3gCnzEpGeLyOXsvOjszdLxQonBBbITRQ4x+7zXBr7DlGxpwOZ9fFWGbn3
-	 neQgGFPpE+roqVpwmHvErDkPmwFDomysZ9bvmI+ree3QUe+r6drvk18AzAnTEbedmE3yP
-	 IROMpCYmQDKsuaOqyxFliRRsJAK/O9gUb7fBOMgD6F/wQgTjLSLbgvRtdk+p9MRlRow==
+	t=1798737887;
+	b=TNJ5NwulpzOK7150xRUzRvjM0p6fV1Yix6ls3Xs8HhmVw72Ec6xd02wOSyXD0zJejWLJ
+	 Ts8AA39J7NnuB6nmWLWTcqb5AQeU28XmowD/3GlEtgO5S8rEMBJOpRsf4FRzRW0rVLVbE
+	 Gexo7Tw54/bVSOd7ls8lYlVKYQQBCUL5RO5KSZU3FxTjmliR0a2XqNl98DpcqDa1raFfH
+	 U3IcickKybbRgX40f+whbanHI3vd54eao+VQg1vHTtxB4UfBw1/vg6ktAYj7BSKO0VQcW
+	 5RnGLPjvft4sAnAgkdtSmcbrKT6LFaQkU6SjbpPS5+ZUdQsRNVJFs50yeXolu4zk9oA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798737636;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798737887;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Qx6WIzYAnzA02VhtUj7kz9yhFJRI8EtllqWnwDzbjTg=;
-	b=vcgka+TOZBnao5sIHK4YkcksHtZlUUksY52tunA/BdnT0Bb7MVPcnlNble+uHcOy5s6I
-	 71eF42O84QcH9AiyhaFICWi8u9mBj8GRI9ZjkYO+H+MXnl71dgJJPPZw8JbPmi7GgcIK5
-	 /gkRDnzxHTgT8iVbDWy+g+yQYNu5oBHFETxl2raZRzNo74r2Wqlo5lATWLEQFhFOurgd2
-	 aTpRka6yLTvnZ7wC3eM7kvq0fpqtGLGppeNLTb9AYARwjnd1rjndFHrZvhRssRjqqgfpE
-	 Ibp+LteWurOhVj3Zez5f9CdzGG7OYDu1UdZqlQvbywxJdH9oxLV6zPnWTeB4PA93NEw==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=LDqQxlxMW6Zi0ye1vKavhGMN2Rn2qPpzgvTiDC4MI8o=;
+	b=nusbdNKBD7aVUF4I8MmlqVzM9XbBJUYHWe1F7UQ8zriOX8f8WkNrDdga7Kxb9KA0+C5L
+	 ecuHVCIcVR22yNLfpRzSvCGKfSYrqhH55AmsLw/EMsIbsr1DdYvy0wjdMSeTwjA94jobI
+	 HBCEuHtLk53RccQpU2JtXn03CK4GqaRo2sY2U+1Nx//LT7nOpM3yVPW+BypAZF1O28gHP
+	 m3By4UmLkBxqe1HPtnG1n/5SgS284K5TK9dl2tVK+pvzUg455DYLQMLossBDVrFAi7EYV
+	 ixNR7qh3ENId16oBK4aXjbomkzEa4dWDlLgLHreNKFUJNDXimYgoogpHI2sxcBTXcVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CuCNkT6d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXTfAlbX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E94E606A31F;
-	Thu, 31 Dec 2026 17:20:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40D69606A31F;
+	Thu, 31 Dec 2026 17:24:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CuCNkT6d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA6461F000C4;
-	Thu, 31 Dec 2026 17:20:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXTfAlbX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09E991F000CA;
+	Thu, 31 Dec 2026 17:24:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798737636;
-	bh=Qx6WIzYAnzA02VhtUj7kz9yhFJRI8EtllqWnwDzbjTg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=CuCNkT6dVBSufjYHtafaDJpMlpLaPSjQfSvQOFomPypBd2TK0K5SzrmdRfwh8j+4+
-	 FY+/W2LhJEmZB6s2vfHWsnHVK0xVBglkPPyidnJ9SvLC4pqGS1qY5vT3NN7C4NjxJP
-	 1aMLVVrhMlBvXVeYOskwQM7AztFZ34+5GZIJBZ2ANlqxXZRLhW1+5iCxBBmIMmzWU3
-	 zqKt8OEjm73xfyINrMgGivBrcTy4L1QsxW+SzNBvX+5roUFkb/nPp3AlfMoBjcRSMx
-	 uXXst5weaDK4cGgJa4Bhz5np6m8q2I+WE/0NU8FX4n2vQu+XatteODSPfCEQSyUalk
-	 Jpz2WzCzWiBJw==
-Date: Thu, 31 Dec 2026 17:20:27 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Yuansheng Yang <0xbeac@gmail.com>
-Cc: Joshua Crofts <crofts@kernel.org>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v4 2/2] iio: trigger: loop: fix use-after-free on
- configfs removal
-Message-ID: <20261231172027.6e2e9bb8@jic23-hlaptop>
-In-Reply-To: <20261230094546.1519645-1-0xbeac@gmail.com>
-References: <20261230062749.1388607-1-0xbeac@gmail.com>
-	<20261230062749.1388607-3-0xbeac@gmail.com>
-	<347d97d3-6658-4c67-9b33-d7072307d9e9@kernel.org>
-	<20261230094546.1519645-1-0xbeac@gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798737886;
+	bh=LDqQxlxMW6Zi0ye1vKavhGMN2Rn2qPpzgvTiDC4MI8o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NXTfAlbXWtKJDMfMJKzmKp+1lWCPx07CHFm4xTShOgzMEBUjoWaOmXp8E1d1c/cbU
+	 N/BYFeorWCJd8WTzzKkDtjh3lk3VKWLMMnQHLLf7cwTH74RRFufFsGUMEUM0l7v2vy
+	 LCnAd9QXjfWFZKn/iO+kOpHy/kbVQuwdLNWf67BPw37JzokxNAtNAqb25XWdNKQvNV
+	 vxaG/ctwxQTTVii2Uk578odvnCxs2WzRQWvfoCrJyYfGcZMOTZIGG5yyjWnwM2+Oi5
+	 m87we83VTi2hOyIb4U+bPagqouBsqCnCgEgfxZ+o8G+RpnUAN6tyrCOTxd2vq6czLF
+	 CDYKlJeXnrtNg==
+Date: Thu, 31 Dec 2026 11:24:40 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
+Cc: peda@lysator.liu.se, vikash.bansal@nxp.com, krzk+dt@kernel.org,
+	conor+dt@kernel.org, devicetree@vger.kernel.org,
+	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org,
+	andi.shyti@kernel.org, priyanka.jain@nxp.com
+Subject: Re: [PATCH v6 1/2] dt-bindings: i2c: Add NXP PCA9641 I2C bus master
+ arbiter
+Message-ID: <179873787973.506133.10065544255092148725.robh@kernel.org>
+References: <20261231082253.1969712-1-shivprakash.gupta@nxp.com>
+ <20261231082253.1969712-2-shivprakash.gupta@nxp.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,48 +60,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261231082253.1969712-2-shivprakash.gupta@nxp.com>
 
-On Wed, 30 Dec 2026 17:45:46 +0800
-Yuansheng Yang <0xbeac@gmail.com> wrote:
 
-> On Wed, Dec 30, 2026 at 09:13:18AM +0100, Joshua Crofts wrote:
-> > On 30-Dec-26 7:27, Yuansheng Yang wrote:  
-> > >  static int iio_loop_trigger_set_state(struct iio_trigger *trig, bool state)
-> > >  {
-> > > -	struct iio_loop_info *loop_trig = iio_trigger_get_drvdata(trig);
-> > > +	struct iio_loop_info *loop_trig;
-> > > +	struct task_struct *task;
-> > > +
-> > > +	guard(mutex)(&iio_loop_lock);
-> > >
-> > > +	loop_trig = iio_trigger_get_drvdata(trig);
-> > >  	if (state) {
-> > > -		loop_trig->task = kthread_run(iio_loop_thread,
-> > > -					      trig, trig->name);
-> > > -		if (IS_ERR(loop_trig->task)) {
-> > > +		if (!loop_trig)
-> > > +			return -ENODEV;  
-> >
-> > -ENODATA is better.  
+On Thu, 31 Dec 2026 13:52:52 +0530, Shiv Prakash Gupta wrote:
+> Add device tree binding schema for the NXP PCA9641 2-to-1 I2C bus
+> master arbiter.
 > 
-> Thanks for the review. I used -ENODEV because a NULL drvdata here only
-> means the loop trigger has already been removed via configfs, which
-> matches how the IIO core reports access after unregistration
-> (indio_dev->info == NULL -> -ENODEV), whereas -ENODATA is usually for
-> missing match data or unavailable readings. I'm happy to switch if
-> Jonathan prefers -ENODATA, either in v5 or when applying.
+> The PCA9641 arbitrates between two upstream I2C masters competing for a
+> single downstream slave bus using a lock/grant ownership model. The
+> binding describes the optional INT0/INT1 interrupt output, the shared
+> RESET and VDD pins, and the INT_IN interrupt input.
 > 
-Yeah in this case it is removal of device, so -ENODEV wins out for me
-as well.
+> Signed-off-by: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
+> ---
+>  .../devicetree/bindings/i2c/nxp,pca9641.yaml  | 120 ++++++++++++++++++
+>  MAINTAINERS                                   |   6 +
+>  2 files changed, 126 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/i2c/nxp,pca9641.yaml
+> 
 
-this patch looks good to me.
-
-thanks,
-
-Jonathan
-
-> Thanks,
-> Yuansheng
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
