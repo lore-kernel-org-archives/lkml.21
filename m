@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798695924;
-	b=K+EdkcwFzsO3QB8WnJnq5J5B0UoX3I/yEXLyd2NodDGSM8+jIQAdGZDI4zbIE3um2m6p
-	 DOMwGRknam1TdVrgWGov0MMFhClbCVbTu4757+P56rI65ol5391PD+67lZFWEuxlw4gOG
-	 PplRIHChf2qEFGDct+FSkpfNDZHwS9oWy6xhh39nWPj0F+ydup/rewlQyLJQZmJFMJCag
-	 rOwOHekp1v4DJxFyD5apXyTFRE6HIWjpZo7r0Ec4L0McA5l33ra5olWGas+vYr0CnHFDY
-	 f9U0ieTtByXktbbrbCFN4l4XN1qaIOyS2Q5v3fO06/w/srUYVVS+jupmIWUzOBeGNlg==
+	t=1798696004;
+	b=RbQsQ+mt7RGqeIOhkMY7tu4+cPDFp6cgdrPg2/ZJu+FfG1iUCalS39rXcKJLpCLBvbYw
+	 gjdOQWAf0zyaW8pGGxNWwwhWsfJ21ih4wzu9DBz1fx8kOFWt48IW5C5qbq3FsKRsCwU9+
+	 +F7M71LDTHgFnx7EUkRr1bHa0Qbmnp58c4JNGywk6ZvcYX7ASMfcaAz3WIJZqShmc0Dfk
+	 YgnizvcWVuZgEKmtX/JV6jiM18Vx2S/oVzC2qXGi6x+tAp2DTVIuw1nu51W3axj77R/36
+	 0Ig9kI4r13t7kKmX04kblwf3srCCXSE03AaRNAwMEJ8dpHoa/ofUpHBgvoWwhZl9qaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798695924;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=pChWBgynB7Kqsq9B6v2YoE/RJKbRn4wo0qHfTC4WYPg=;
-	b=CC02UUze7GjkDobrql4rBR8FXSh6xLcQbqCxvqSMhgjXA1EtBvuXNUJY7XDDe4/lrr53
-	 v/5I723RTLmAc00YqHJYsimXXKML0YCWS7le47r6ibDt0h+0TpH9Mm4Qk2DH8HGGjXqQw
-	 fpG2M7LJQP2hjyRH1A06CTP6pMBJogD0YE+vhT2BdkRmMeUwKDwG5dfV9zRdelq+3Q5gE
-	 UnfjnR5y/MmIJGWAn0Orz5/t4zth4Ubgl8Ss3POF0NdpcUCifsT6Dsgf6D4C/G/I44Yxg
-	 FDOjvdxBib7qk9PgLtnicYx4RrXIIW2o5J8jTNTKYEMd7yrUhfaqf5fNk2Or8i5AX3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798696004;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=o1CyFaN1bpZ5UcF/8iyiUUP4mmh/eluzFyJlFsDEnz4=;
+	b=QOKDdrRADfLE57qArv7tN2rEk2q2Ezu4XxDuvFAJdCxCsJJakU378YZEEDYIQFQ8Ymin
+	 dgZEn4MeynBxofD/BFWtsNCeKL38QXFI53QUa1gUDDL0qTlQ4yEp4G8llvrAGZmKy0f/U
+	 FEescqHoM3tQwDtFRW2+Hrcc7ay9r8kcu+50kui/PD1UEsMD7/ErzHbx8jw3wlnynczNl
+	 LHr1qKNY1tiZB1WF46DJBt+v4+lHrzC+TkSHCa2vNSSfSdM6W6z53+7W/vk2E3rUBwt3R
+	 0ZVckxKogKxuAAwuocSabSxipzWTweqrvFfHnk9wKn3piRgkJFxGjdkCANqlr7Y8/gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="g6vaeb/s";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C795606A31F;
-	Thu, 31 Dec 2026 05:45:24 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Vu6FNB5m;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 1850B606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 05:46:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1850B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g6vaeb/s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 140391F000DA;
-	Thu, 31 Dec 2026 05:45:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798695923;
-	bh=pChWBgynB7Kqsq9B6v2YoE/RJKbRn4wo0qHfTC4WYPg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g6vaeb/sxTJgURlR3E6iiJCsASLI9uRIaJxHYPqKcyy77nVze4FQpc+PwNIeWVK3t
-	 S29wqRDvUD+OrvZOGqFeAyYiHRGGTM30H+1LFFHH///RCnAnOycMBR1lfdTKmgYJiJ
-	 YEB7tJwIRq7BXNLCdE4CYDwG0rRual1j9oNa9rorET4Sl8RhdVj+yNrUbEeqGWrH8O
-	 rtPL68eSU8uOsIPibPn60nT6dfKCIWbVnHoW05q9260VYtXIEqHYUp8twW5OGKreVa
-	 6kS2SJl+kr68pjWMjYcrX+rbCMK+Uc3wqgW1vtybwnsPUGhsq98HWNk03QXwvwoDxm
-	 tRfKJxWlOwZdQ==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Steven Rostedt <rostedt@goodmis.org>, Mark Rutland <mark.rutland@arm.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/4] ftrace: Free only the new functions when ->init() of a probe fails
-Date: Thu, 31 Dec 2026 14:45:17 +0900
-Message-ID: <undine-1798695917271389888-b787c7919eb9105c@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261229022653.1252141-3-sashal@kernel.org>
-References: <20261229022653.1252141-1-sashal@kernel.org> <20261229022653.1252141-3-sashal@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Vu6FNB5m
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 54816497;
+	Wed, 30 Dec 2026 21:46:39 -0800 (PST)
+Received: from [10.164.19.63] (unknown [10.164.19.63])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id BE2213F85F;
+	Wed, 30 Dec 2026 21:46:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798696001; bh=p7BXpDbrvUN9ZijsMYQCTBI9wQXIFlo0RvA8QSpnmrA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Vu6FNB5m97H4Zb1IKgo0JGCW2mBaC8gEzmenUh1A9gbhE3NK/551/PquESTn37wAc
+	 GQeAIbaR7N055/hYQnOfXfExaw7xi2LeGnD1Ch9Fw9XJsvnbLXlQdjGwfL3MyVUoU0
+	 ODnGU/XPdGnZXe8+mCnb8kz8ujjPljEW+nneFkwI=
+Message-ID: <bfc75517-96a8-40ba-8e92-43086d9a6fde@arm.com>
+Date: Thu, 31 Dec 2026 11:16:36 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,96 +53,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] mm/compaction: skip no-op move_freelist_head() in
+ fast_isolate_freepages()
+To: Cao Kai <ck@hitmux.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
+ Harry Yoo <harry@kernel.org>, Hui Zhu <zhuhui@kylinos.cn>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org
+References: <20261230123826.288731-1-ck@hitmux.com>
+ <20261230123826.288731-2-ck@hitmux.com>
+Content-Language: en-US
+From: Dev Jain <dev.jain@arm.com>
+In-Reply-To: <20261230123826.288731-2-ck@hitmux.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, 28 Dec 2026 21:26:51 -0500, Sasha Levin <sashal@kernel.org> wrote:
-> When ->init() fails for a function of a new function probe,
-> register_ftrace_function_probe() calls ->free() with an ip of zero,
-> which frees the data of every function of that probe_ops, and clears
-> probe->data. If ->init() fails for the first new function, it only
-> clears probe->data, and the data leaks. The functions that earlier
-> commands gave to the probe are still traced, but have lost their data.
-> 
-> A traceon or traceoff probe with a count then crashes the task that
-> calls its function. With failslab failing the allocation in
-> ftrace_func_mapper_add_ip() for a second traceoff command:
-> 
->   KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
->   RIP: 0010:ftrace_traceoff_count+0x2f/0x80
->   Call Trace:
->    function_trace_probe_call+0xb6/0xe0
->    __x64_sys_personality+0x9/0xb0
->    do_syscall_64+0x15d/0x480
-> 
-> The other probes with a count lose it. An enable_event or disable_event
-> probe no longer does anything and is no longer listed, and its event
-> stays in soft mode for good.
-> 
-> Call ->free() for the functions that were initialized instead, as is
-> done when the update of the hash fails, and leave probe->data alone.
-> release_probe() frees the data when the probe has no function left.
-> Do it with ftrace_lock held, as reading set_ftrace_filter looks at the
-> data with only that lock.
-> 
-> Found while analysing a report from slockdep, a static lock-order checker.
-> 
-> Fixes: 6e4443199e53 ("tracing/ftrace: Add a better way to pass data via the probe functions")
-> Cc: stable@vger.kernel.org # 6.1.x: db29e94eb113: tracing: Fix double free of event probe data on registration failure
-> Cc: stable@vger.kernel.org # 6.1.x
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
 
-This looks good to me. (BTW, why it has 2 Cc: stable #6.1.x ?)
 
-Reviewed-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-
-Thanks,
-
+On 30/12/26 6:08 pm, Cao Kai wrote:
+> In fast_isolate_freepages(), when the reverse scan over the
+> MIGRATE_MOVABLE freelist exhausts the list without breaking and no
+> fallback high_pfn candidate was found, freepage points to the list head
+> sentinel. Passing that sentinel to move_freelist_head() on a non-empty
+> freelist fails the list_is_first() check, so list_cut_before() cuts the
+> entire freelist into a local sublist (transiently leaving
+> freelist->next == freelist) and list_splice_tail() immediately restores
+> the exact same order.
+> 
+> Guard move_freelist_head() with !list_entry_is_head(freepage, freelist,
+> buddy_list) to avoid these redundant pointer writes under zone->lock
+> and to prevent the transient false-empty window on the freelist head
+> visible to lockless free_area_empty() readers such as
+> __compact_finished() and __zone_watermark_ok_mt().
+> 
+> Under fragmented order-9 THP direct compaction in a 1 GB 4-vCPU KVM VM
+> on linux-next (next-20261221), instrumentation confirmed this non-empty
+> head-sentinel path triggers across all tested workloads (hits / locked
+> order scans, with total fast_isolate_freepages() calls):
+> 
+>   Deterministic direct compaction (720 MB frag, 5x 1T + 5x 4T):
+>     176 /  9,993 locked scans (1.8%, across  9,778 calls)
+>   Deterministic direct compaction (760 MB frag, 5x 1T + 5x 4T):
+>     1,883 / 45,347 locked scans (4.2%, across 43,199 calls)
+>   Concurrent THP + slab churn (5 runs):
+>     614 /  8,084 locked scans (7.6%, across  7,408 calls)
+> 
+> Signed-off-by: Cao Kai <ck@hitmux.com>
 > ---
->  kernel/trace/ftrace.c | 14 ++++++++------
->  1 file changed, 8 insertions(+), 6 deletions(-)
-> 
-> diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
-> index 5b161959e7019..9655423bfa245 100644
-> --- a/kernel/trace/ftrace.c
-> +++ b/kernel/trace/ftrace.c
-> @@ -5587,11 +5587,8 @@ register_ftrace_function_probe(char *glob, struct trace_array *tr,
->  						      entry->ip, data,
->  						      &probe->data);
->  				if (ret < 0) {
-> -					if (probe_ops->free && count)
-> -						probe_ops->free(probe_ops, tr,
-> -								0, probe->data);
-> -					probe->data = NULL;
-> -					goto out;
-> +					mutex_lock(&ftrace_lock);
-> +					goto err_unlock;
->  				}
->  			}
->  			count++;
-> @@ -5634,12 +5631,17 @@ register_ftrace_function_probe(char *glob, struct trace_array *tr,
->  	if (!probe_ops->free || !count)
->  		goto out_unlock;
->  
-> -	/* Failed to do the move, need to call the free functions */
-> +	/*
-> +	 * Call the free functions for the @count new functions that were
-> +	 * initialized. The other functions of the probe still use its data.
-> +	 */
->  	for (i = 0; i < size; i++) {
->  		hlist_for_each_entry(entry, &hash->buckets[i], hlist) {
->  			if (ftrace_lookup_ip(old_hash, entry->ip))
->  				continue;
->  			probe_ops->free(probe_ops, tr, entry->ip, probe->data);
-> +			if (!--count)
-> +				goto out_unlock;
->  		}
->  	}
->  	goto out_unlock;
-> -- 
-> 2.53.0
-> 
->
 
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Makes sense to me. I think we should move the !list_entry_is_head()
+check into move_freelist_head() itself.
+
+
+>  mm/compaction.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/mm/compaction.c b/mm/compaction.c
+> index b4031348a..42e490d36 100644
+> --- a/mm/compaction.c
+> +++ b/mm/compaction.c
+> @@ -1651,7 +1651,8 @@ static void fast_isolate_freepages(struct compact_control *cc)
+>  		}
+>  
+>  		/* Reorder to so a future search skips recent pages */
+> -		move_freelist_head(freelist, freepage);
+> +		if (!list_entry_is_head(freepage, freelist, buddy_list))
+> +			move_freelist_head(freelist, freepage);
+>  
+>  		/* Isolate the page if available */
+>  		if (page) {
+
