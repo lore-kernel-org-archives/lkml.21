@@ -1,39 +1,39 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798683107;
-	b=QlnNPwiV9Vr8XNlA+2nPZVyBPphuRVizfigKqiVgEcaxZWhBJPWf6uH0xjTOULB/TFer
-	 eFxTRvU4gerDcwmeLz2KUcCIdKryzoANOYfbRfjg8Llkx1opjwmRJQC+pe+nqdam3bkZj
-	 cL+SfCGGggC8o1t0DYhBofuGuVxjPvO2h//NYgNuMbbIRrRyCTJYjOcW+k3Kn2iIYIId3
-	 PRIS1zXrLOnCuX+HNmPhhkw1ocu/fQ8gssMqN+hhUffl0yNVl9PGPpdflc0zSRs/zW46J
-	 /K114/Om4Oyu1uleh0C6ntousOMrt9bC8QYohM4EpWGIRcmhFOXpLeqLOGdbYxD4duw==
+	t=1798683108;
+	b=LId6HY9mtKxdGggcJ7RRRhyDCyEukeTqmf/iMREkBnXsREvkuf6LAN6NCQzP3gPedAE3
+	 J6QmvgSYsmFMMyAf8IYMe30sHzgTFEuFBHdDsOfcN9fHsCMJ5Vr/oDmOYzOqgZ6+/HEMU
+	 9X8X6BT5t6qb8zZ5k5qo0cgh1R3KGyiDv3/4WqNtkAODudrEXHlu02xnbe4HUUVPN6FTv
+	 nQwPe9ipc0jMiP1nxo2AFhugMqVM89uN6UdqKrsaIjz9IRxB19MQH1hnKQaDsfTlT0K/L
+	 ancqUdXnSLJB48bLrOAdbBfaVp4R0OeSuqzyR9tdjcCNI+5yN8hKbUAEiR6DOGcucMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798683107;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798683108;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=PpkmTGO+RjLJCPUzSPX7Oy1OafLQwt3xrjDvCzmgdgo=;
-	b=LAfb9Mix9xF13inN3ILdcwQycsGV2T72JZ2hP/2GMtHlZsNLgu38oRnU+huTz4HgXGWU
-	 DvOR9Lcc6bHymVZPT1g9j1sug8zO9n7SzpGCfNRDVjq6jf8TrHjHfb6XGOBItkvk1BxX9
-	 cWeh/7pGpL5ECOdegSyYQose+tFSozbaF7TEmx1+8ZHX437QblMiYkSnGO4UAF7NxAQoa
-	 wI9fwa2eq9q8KKOFi5NM1mWDYzFSK/cUXj2TpB0tqfo1uI/tl0xzFOKp31nnJ8S4VRIlu
-	 eyAu5jUBcNEOiBMEJmXtxz6sBqWbV+/8x4USPD4eGGF56nm/nudiV2efi2QDyaUeyRg==
+	bh=2/QbxZYLgXTHd60T7IwYqcOwTGVi9Ht5ulVLAl8/mtA=;
+	b=T+61i1gYHQjabVFiO+3IuohfNoMZGbmxL3pz9Jlm8p9ku1ApYrxUo8Aj5c81ZjnXInCD
+	 r2b8j8V00Qj62kMJauPmALNzEr5F7bMVnq8XPcSlAImu9YaYN1mKni34eZ3Qr5eNvYkk5
+	 jlW4ilLaM9lZnrrK35gl1wvbU3JNKwX42Oc1JweHGMVyed4fos4uTRClox6xBZPGuF4ZV
+	 ampj/g4FUCrvY3lo1xfZnnTTaFIMvyc2wnOUSx+AFxwRqFwmXu5sCEFidL28C4TKXuFyZ
+	 r/qwsqdLgMIhYzmPJIZKMvmujx8ZTLVMDrzfKXxwV+c0cSPzhzTQeYxuzwY38kLFlgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=motor-comm.com;
 	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.195
-Received: from out28-195.mail.aliyun.com (out28-195.mail.aliyun.com [115.124.28.195])
+	arc=none smtp.remote-ip=115.124.28.123
+Received: from out28-123.mail.aliyun.com (out28-123.mail.aliyun.com [115.124.28.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1D7B606A683;
-	Thu, 31 Dec 2026 02:11:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1D7B606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E27F0606A68B;
+	Thu, 31 Dec 2026 02:11:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E27F0606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436325|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.124227-0.000375399-0.875398;FP=10403079192110044820|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037033194;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.ka27rwF_1798683095;
-Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.ka27rwF_1798683095 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07960749|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.694023-0.0022859-0.303691;FP=5683992275423217041|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037028158;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.ka27ryc_1798683096;
+Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.ka27ryc_1798683096 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Thu, 31 Dec 2026 10:11:35 +0800
+          Thu, 31 Dec 2026 10:11:37 +0800
 From: Kyle Switch <kyle.switch@motor-comm.com>
 To: andrew@lunn.ch,
 	olteanv@gmail.com,
@@ -58,9 +58,9 @@ Cc: devicetree@vger.kernel.org,
 	robh@kernel.org,
 	willemb@google.com,
 	mail@tioan.org
-Subject: [RFC v22 net-next 1/5] net: dsa: motorcomm: initialize dsa_switch based on chipid
-Date: Thu, 31 Dec 2026 10:11:24 +0800
-Message-Id: <20261231021128.399744-2-kyle.switch@motor-comm.com>
+Subject: [RFC v22 net-next 3/5] dt-bindings: net: dsa: motorcomm: add YT9224 support to yt921x schema
+Date: Thu, 31 Dec 2026 10:11:26 +0800
+Message-Id: <20261231021128.399744-4-kyle.switch@motor-comm.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261231021128.399744-1-kyle.switch@motor-comm.com>
 References: <20261231021128.399744-1-kyle.switch@motor-comm.com>
@@ -75,273 +75,189 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a new struct yt92xx_series to describe the basic capabilities of
-a chip family, such as port count, LAG count, ageing time range, DSCP
-priority mapping scope, assisted learning on CPU port, and the
-switch/phylink ops tables. A series table indexed by an enum
-yt92xx_mode holds these definitions.
+The Motorcomm YT9224 is a member of the YT922x Ethernet switch family,
+and its devicetree binding is structurally identical to the existing
+YT921x binding: both describe a DSA switch with internal PHYs on an
+internal MDIO bus, an optional external MDIO bus, and ethernet-ports
+with the same required properties.
 
-Add a series_mode enum to struct yt921x_info so each chip entry in
-yt921x_infos[] identifies its series table slot. Forward-declare the
-series table before yt921x_infos[] and place its definition before
-yt921x_chip_detect(), so the function can index it when resolving
-priv->series from the matched chip info.
+Add "motorcomm,yt9224" to the compatible enum in motorcomm,yt921x.yaml.
 
-yt921x_chip_detect() now resolves priv->series directly from the
-matched chip info, and yt92xx_register_switch() derives the dsa_switch
-configuration from priv->series. This removes the need to look up the
-series by chip major in the register path.
+- Extend the compatible enum with "motorcomm,yt9224".
+- Update the title and description to cover both the YT921x and YT922x
+  families, including the YT9224 port layout (4 internal 2.5GbE PHYs on
+  Port 4-7 and 2 SerDes ports on Port 0 and 8).
+- Add a YT9224 example as a second example in the schema.
 
-Move the SMI state machine realignment and chip detection from
-yt921x_chip_reset() into yt92xx_register_switch() so detection runs
-before dsa_register_switch(), allowing struct dsa_switch to be filled
-from priv->series. Also replace the hardcoded 5000 with
-YT921X_AGEING_TIME_UNIT.
-
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: Kyle Switch <kyle.switch@motor-comm.com>
 ---
- drivers/net/dsa/motorcomm/chip.c | 89 +++++++++++++++++++++++++-------
- drivers/net/dsa/motorcomm/chip.h | 21 ++++++++
- 2 files changed, 90 insertions(+), 20 deletions(-)
+ .../bindings/net/dsa/motorcomm,yt921x.yaml    | 117 ++++++++++++++++--
+ 1 file changed, 108 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
-index 82f364986aeb..057459660183 100644
---- a/drivers/net/dsa/motorcomm/chip.c
-+++ b/drivers/net/dsa/motorcomm/chip.c
-@@ -34,45 +34,53 @@
- #include "smi.h"
- #include "tc.h"
+diff --git a/Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml b/Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml
+index 93ba5b181205..9f35aed48356 100644
+--- a/Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml
++++ b/Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml
+@@ -4,21 +4,25 @@
+ $id: http://devicetree.org/schemas/net/dsa/motorcomm,yt921x.yaml#
+ $schema: http://devicetree.org/meta-schemas/core.yaml#
  
-+static const struct yt92xx_series yt92xx_series_table[];
- static const struct yt921x_info yt921x_infos[] = {
- 	{
- 		"YT9215SC", YT9215_MAJOR, 1, 0,
-+		YT92XX_MODE_YT921X,
- 		GENMASK(4, 0),
- 		BIT(9),
- 		BIT(8) | BIT(9),
- 	},
- 	{
- 		"YT9215S", YT9215_MAJOR, 2, 0,
-+		YT92XX_MODE_YT921X,
- 		GENMASK(4, 0),
- 		BIT(9),
- 		BIT(8),
- 	},
- 	{
- 		"YT9215RB", YT9215_MAJOR, 3, 0,
-+		YT92XX_MODE_YT921X,
- 		GENMASK(4, 0),
- 		BIT(8) | BIT(9),
- 		0,
- 	},
- 	{
- 		"YT9214NB", YT9215_MAJOR, 3, 2,
-+		YT92XX_MODE_YT921X,
- 		BIT(1) | BIT(3),
- 		BIT(9),
- 		BIT(8),
- 	},
- 	{
- 		"YT9213NB", YT9215_MAJOR, 3, 3,
-+		YT92XX_MODE_YT921X,
- 		BIT(1) | BIT(3),
- 		BIT(9),
- 		BIT(9),
- 	},
- 	{
- 		"YT9218N", YT9218_MAJOR, 0, 0,
-+		YT92XX_MODE_YT921X,
- 		GENMASK(7, 0),
- 		0,
- 		0,
- 	},
- 	{
- 		"YT9218MB", YT9218_MAJOR, 1, 0,
-+		YT92XX_MODE_YT921X,
- 		GENMASK(7, 0),
- 		BIT(8) | BIT(9),
- 		BIT(8) | BIT(9),
-@@ -942,7 +950,7 @@ yt921x_dsa_set_ageing_time(struct dsa_switch *ds, unsigned int msecs)
- 	int res;
+-title: Motorcomm YT921x Ethernet switch family
++title: Motorcomm YT921x/YT922x Ethernet switch family
  
- 	/* AGEING reg is set in 5s step */
--	ctrl = clamp(msecs / 5000, 1, U16_MAX);
-+	ctrl = clamp(msecs / YT921X_AGEING_TIME_UNIT, 1, U16_MAX);
+ maintainers:
+   - David Yang <mmyangfl@gmail.com>
++  - Kyle Switch <kyle.switch@motor-comm.com>
  
- 	mutex_lock(&priv->reg_lock);
- 	res = yt921x_reg_write(priv, YT921X_AGEING, ctrl);
-@@ -2317,6 +2325,7 @@ static int yt921x_chip_detect(struct yt921x_priv *priv)
- 		 info->name, chipid, mode, extmode);
+ description: |
+-  The Motorcomm YT921x series is a family of Ethernet switches with up to 8
+-  internal GbE PHYs and up to 2 GMACs, including:
++  The Motorcomm YT921x/YT922x series is a family of Ethernet switches.
  
- 	priv->info = info;
-+	priv->series = &yt92xx_series_table[info->series_mode];
++  YT921x series (up to 8 internal GbE PHYs and up to 2 GMACs):
+     - YT9215S / YT9215RB / YT9215SC: 5 GbE PHYs (Port 0-4) + 2 GMACs (Port 8-9)
+     - YT9213NB: 2 GbE PHYs (Port 1/3) + 1 GMAC (Port 9)
+     - YT9214NB: 2 GbE PHYs (Port 1/3) + 2 GMACs (Port 8-9)
+     - YT9218N: 8 GbE PHYs (Port 0-7)
+     - YT9218MB: 8 GbE PHYs (Port 0-7) + 2 GMACs (Port 8-9)
  
- 	return 0;
- }
-@@ -2328,17 +2337,6 @@ static int yt921x_chip_reset(struct yt921x_priv *priv)
- 	u32 val;
- 	int res;
- 
--	res = yt921x_reg_mdio_reset(priv->reg_ctx);
--	if (res) {
--		dev_err(dev, "Failed to realign SMI state machine: %i\n",
--			res);
--		return res;
--	}
--
--	res = yt921x_chip_detect(priv);
--	if (res)
--		return res;
--
- 	/* Reset */
- 	res = yt921x_reg_write(priv, YT921X_RST, YT921X_RST_HW);
- 	if (res)
-@@ -2699,6 +2697,61 @@ static const struct dsa_switch_ops yt921x_dsa_switch_ops = {
- 	.setup			= yt921x_dsa_setup,
- };
- 
-+static const struct yt92xx_series yt92xx_series_table[] = {
-+	[YT92XX_MODE_YT921X] = {
-+		.name = "YT921x",
-+		.max_ports = YT921X_PORT_NUM,
-+		.num_lag_ids = YT921X_LAG_NUM,
-+		.ageing_time_min = 1U * YT921X_AGEING_TIME_UNIT,
-+		.ageing_time_max = U16_MAX * YT921X_AGEING_TIME_UNIT,
-+		.dscp_prio_mapping_is_global = true,
-+		.assisted_learning_on_cpu_port = true,
-+		.switch_ops = &yt921x_dsa_switch_ops,
-+		.mac_ops = &yt921x_phylink_mac_ops
-+	},
-+};
++  YT922x series:
++    - YT9224: 4 internal 2.5GbE PHYs (Port 4-7) + 2 SerDes ports (Port 0 and 8)
 +
-+static int yt92xx_register_switch(struct dsa_switch *ds)
-+{
-+	struct yt921x_priv *priv = dsa_to_yt921x_priv(ds);
-+	struct device *dev = yt921x_priv_to_device(priv);
-+	int res;
-+
-+	mutex_lock(&priv->reg_lock);
-+	res = yt921x_reg_mdio_reset(priv->reg_ctx);
-+	mutex_unlock(&priv->reg_lock);
-+	if (res) {
-+		dev_err(dev, "Failed to realign SMI state machine: %i\n",
-+			res);
-+		return res;
-+	}
-+
-+	mutex_lock(&priv->reg_lock);
-+	res = yt921x_chip_detect(priv);
-+	mutex_unlock(&priv->reg_lock);
-+	if (res)
-+		return res;
-+
-+	ds->assisted_learning_on_cpu_port =
-+		priv->series->assisted_learning_on_cpu_port;
-+	ds->dscp_prio_mapping_is_global =
-+		priv->series->dscp_prio_mapping_is_global;
-+	ds->ageing_time_min = priv->series->ageing_time_min;
-+	ds->ageing_time_max = priv->series->ageing_time_max;
-+	ds->num_lag_ids = priv->series->num_lag_ids;
-+	if (priv->series->max_ports > ARRAY_SIZE(priv->ports)) {
-+		dev_err(dev, "max_ports %u exceeds priv->ports array size %zu\n",
-+			priv->series->max_ports, ARRAY_SIZE(priv->ports));
-+		return -EINVAL;
-+	}
-+	ds->num_ports = priv->series->max_ports;
-+
-+	ds->ops = priv->series->switch_ops;
-+	ds->phylink_mac_ops = priv->series->mac_ops;
-+
-+	return 0;
-+}
-+
- static void yt921x_mdio_shutdown(struct mdio_device *mdiodev)
- {
- 	struct yt921x_priv *priv = mdiodev_get_drvdata(mdiodev);
-@@ -2741,6 +2794,7 @@ static int yt921x_mdio_probe(struct mdio_device *mdiodev)
- 	struct yt921x_reg_mdio *mdio;
- 	struct yt921x_priv *priv;
- 	struct dsa_switch *ds;
-+	int res;
+   Any port can be used as the CPU port.
  
- 	priv = devm_kzalloc_obj(dev, *priv);
- 	if (!priv)
-@@ -2767,15 +2821,10 @@ static int yt921x_mdio_probe(struct mdio_device *mdiodev)
+   Each port has at most 3 LEDs connected and can be declared using the standard
+@@ -26,7 +30,9 @@ description: |
  
- 	ds = &priv->ds;
- 	ds->dev = dev;
--	ds->assisted_learning_on_cpu_port = true;
--	ds->dscp_prio_mapping_is_global = true;
- 	ds->priv = priv;
--	ds->ops = &yt921x_dsa_switch_ops;
--	ds->ageing_time_min = 1 * 5000;
--	ds->ageing_time_max = U16_MAX * 5000;
--	ds->phylink_mac_ops = &yt921x_phylink_mac_ops;
--	ds->num_lag_ids = YT921X_LAG_NUM;
--	ds->num_ports = YT921X_PORT_NUM;
-+	res = yt92xx_register_switch(ds);
-+	if (res)
-+		return res;
+ properties:
+   compatible:
+-    const: motorcomm,yt9215
++    enum:
++      - motorcomm,yt9215
++      - motorcomm,yt9224
  
- 	mdiodev_set_drvdata(mdiodev, priv);
+   reg:
+     enum: [0x0, 0x1d]
+@@ -38,17 +44,18 @@ properties:
+     $ref: /schemas/net/mdio.yaml#
+     unevaluatedProperties: false
+     description:
+-      Internal MDIO bus for the internal GbE PHYs. PHY 0-7 are used for Port
+-      0-7 respectively.
++      Internal MDIO bus for the internal PHYs. For YT921x, PHY 0-7 are used for
++      Port 0-7 respectively. For YT9224, PHY 4-7 are used for Port 4-7
++      respectively.
  
-diff --git a/drivers/net/dsa/motorcomm/chip.h b/drivers/net/dsa/motorcomm/chip.h
-index fc315f1d8f87..519dfd627e28 100644
---- a/drivers/net/dsa/motorcomm/chip.h
-+++ b/drivers/net/dsa/motorcomm/chip.h
-@@ -410,6 +410,8 @@ enum yt921x_app_selector {
+   mdio-external:
+     $ref: /schemas/net/mdio.yaml#
+     unevaluatedProperties: false
+     description:
+       External MDIO bus to access external components. External PHYs for GMACs
+-      (Port 8-9) are expected to be connected to the external MDIO bus in
+-      vendor's reference design, but that is not a hard limitation from the
+-      chip.
++      (Port 8-9 on YT921x) or SerDes ports (Port 0 and 8 on YT9224) are
++      expected to be connected to the external MDIO bus in vendor's reference
++      design, but that is not a hard limitation from the chip.
  
- #define YT921X_FDB_NUM	4096
- 
-+#define YT921X_AGEING_TIME_UNIT	5000U
+ required:
+   - compatible
+@@ -188,3 +195,95 @@ examples:
+             };
+         };
+     };
 +
- enum yt921x_fdb_entry_status {
- 	YT921X_FDB_ENTRY_STATUS_INVALID = 0,
- 	YT921X_FDB_ENTRY_STATUS_MIN_TIME = 1,
-@@ -485,12 +487,18 @@ struct yt921x_reg_ops {
- 	int (*write)(void *context, u32 reg, u32 val);
- };
- 
-+enum yt92xx_mode {
-+	YT92XX_MODE_YT921X,
-+	YT92XX_MODE_MAX,
-+};
++  - |
++    mdio {
++        #address-cells = <1>;
++        #size-cells = <0>;
 +
- struct yt921x_info {
- 	const char *name;
- 	u16 major;
- 	/* Unknown, seems to be plain enumeration */
- 	u8 mode;
- 	u8 extmode;
-+	enum yt92xx_mode series_mode;
- 	/* Ports with integral GbE PHYs, not including MCU Port 10 */
- 	u16 internal_mask;
- 	/* Note: xmii_mask and serdes_mask may overlap */
-@@ -503,9 +511,22 @@ static inline u16 yt921x_info_ports_mask(const struct yt921x_info *info)
- 	return info->internal_mask | info->xmii_mask | info->serdes_mask;
- }
- 
-+struct yt92xx_series {
-+	const char *name;
-+	unsigned int max_ports;
-+	unsigned int num_lag_ids;
-+	u32 ageing_time_min;
-+	u32 ageing_time_max;
-+	u32 dscp_prio_mapping_is_global;
-+	u32 assisted_learning_on_cpu_port;
-+	const struct dsa_switch_ops *switch_ops;
-+	const struct phylink_mac_ops *mac_ops;
-+};
++        switch@1d {
++            compatible = "motorcomm,yt9224";
++            /* default 0x1d, alternate 0x0 */
++            reg = <0x1d>;
 +
- struct yt921x_priv {
- 	struct dsa_switch ds;
- 
-+	const struct yt92xx_series *series;
- 	const struct yt921x_info *info;
- 	unsigned int meter_slot_ns;
- 	unsigned int port_shape_slot_ns;
++            mdio {
++                #address-cells = <1>;
++                #size-cells = <0>;
++
++                yt9224_phy4: phy@4 {
++                    reg = <0x4>;
++                };
++
++                yt9224_phy5: phy@5 {
++                    reg = <0x5>;
++                };
++
++                yt9224_phy6: phy@6 {
++                    reg = <0x6>;
++                };
++
++                yt9224_phy7: phy@7 {
++                    reg = <0x7>;
++                };
++            };
++
++            ethernet-ports {
++                #address-cells = <1>;
++                #size-cells = <0>;
++
++                /* SerDes port 0 */
++                ethernet-port@0 {
++                    reg = <0>;
++                    label = "wan";
++                    phy-mode = "2500base-x";
++
++                    fixed-link {
++                        speed = <2500>;
++                        full-duplex;
++                    };
++                };
++
++                /* Internal PHY ports 4-7 */
++                ethernet-port@4 {
++                    reg = <4>;
++                    label = "lan1";
++                    phy-mode = "internal";
++                    phy-handle = <&yt9224_phy4>;
++                };
++
++                ethernet-port@5 {
++                    reg = <5>;
++                    label = "lan2";
++                    phy-mode = "internal";
++                    phy-handle = <&yt9224_phy5>;
++                };
++
++                ethernet-port@6 {
++                    reg = <6>;
++                    label = "lan3";
++                    phy-mode = "internal";
++                    phy-handle = <&yt9224_phy6>;
++                };
++
++                ethernet-port@7 {
++                    reg = <7>;
++                    label = "lan4";
++                    phy-mode = "internal";
++                    phy-handle = <&yt9224_phy7>;
++                };
++
++                /* SerDes port 8, CPU port */
++                ethernet-port@8 {
++                    reg = <8>;
++                    phy-mode = "usxgmii";
++                    ethernet = <&eth0>;
++
++                    fixed-link {
++                        speed = <5000>;
++                        full-duplex;
++                    };
++                };
++            };
++        };
++    };
++
 -- 
 2.25.1
 
