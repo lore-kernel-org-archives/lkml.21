@@ -1,82 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798678784;
-	b=xiTyOulIJbmK0oI8aSYxFqO39M6zKInJOG6VtJMVKUwu2k2vkD1Hh4PdZF2+69G2Vaco
-	 qGFP5mUf/gz+WtLPUOsE3/oZZ99i+iO6CcY3ElIGX7ICeBQsomQA4H8UB9a/t05BzxOkd
-	 KD14BGxPFO9xoYoZhfwshECBli4p612AOjy7QoUolmBy374o/AKvL7Qni/vGqs2CyjFBR
-	 VEZvnYGYpzeTFM7MmWcQbugnyADbWBPlC29Cj/OjftOsZPlQCGo2OFyaqfKfi59kmiQDz
-	 DJmzU+gNf1HZx1R6M+9ZhlYDfe0PSeKf0hyzSVpEZG02NWkz4TlFy8adpLrm2mDrB+A==
+	t=1798678828;
+	b=XUytrL6/gvgEUilpx1WDPPxD+mhsZL15iuAPDNvGOE4t8tpSwd/CL7y46PmJ25B17eBw
+	 oBOG64PifGVUiPzgb/5NkUmlLJQWN+TYm8c59ohGBCjMk3zFSkX5fecLrl6xU7/NOIuZZ
+	 /O9UU0rtzEShrveqY9F/USvoSmZjBzSRDOOqgMZB5FTZ8iKe5rnfaaiKw9Uuxw0OLY730
+	 2YDJDvpo7iOv6YOCjfZRUmMFBpnLKNLBk5CefKUz7lGifE5rt5vEJX/j07ESR5m+B4BNA
+	 nccJ3s/nyZLQoxYU+XmjmQUSwyWX6zRqSkz8ajQc1J/sX0ljBjtpYTI04a9EautGumA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798678784;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=9ag62UlLx2gSjWPWuTXPT36wnNZAxrLa0ihFRr5rnro=;
-	b=yZOnqw50/QNQSQ6O5VJ9m1ZIBTGPC2Je9I4T7+FwGOUG2F7w4RVucvR5hotcOq7tmS1b
-	 orfDlq9eHLCObNjS/3/zy+W1xLzmes3JcQfoNNx9ECXxgk6HvEXuYWrcnyXNnGsyM1uOO
-	 gvJBPhQZD4ZvCFip5/LYdEBHBZW93Qczjw7OTwugwck7lifHOHVCPAykNKA9bDK01jylY
-	 Uo88UlKvAi3gqhxaidol1jCwA62q4T4mH2pt+g4ysOtNqKTFOp6DfH4hBt9eLS9DW2atY
-	 LjCjSR2ZmOtzWO49361fYeZTqeIV5ZBnHW4PkckUu1w+zElgQdV4jdDlk1JotQJu3bA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798678828;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=TLBuF6ndfiZXTte1Rsr1tbmcx9VP7uFFZXGrtFa2ALg=;
+	b=QYEHm3ehzmzACIz4MiHZsyxErt835aAII3X1DPg68FbohOTDU/YPV/uNS68Tq2yb4RWA
+	 8VRkSiTBikh8AsvP7oeGXjIjTbBsSymzJe93q7dyHAZEpKgL5Q8LrKPHL6Oy+pG1nVRuM
+	 5jfZaV7dtxTgEaTbJ/uyTd/gs5s/pqgZ8ZPs124rQ8450QrQZfOR8I+hN3Z58GSH5vWil
+	 AHqYj+LWMX9s+ONkfj6yQLuvoaGTjEULfKd7dmEZmfYXgPAwdTcgt0Muqa6i7iSJGCljj
+	 pc15Cv/6JxDj0qaN/iEvHiPGcjhoupXbGBUdJwcO3x0QUHsh9itlfOTIbRSeUeTpabw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gjYxbNfA;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YcRmZhKP;
+	arc=none smtp.remote-ip=209.85.219.51
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9941606A683;
-	Thu, 31 Dec 2026 00:59:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9941606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF18606A683
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 01:00:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CF18606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gjYxbNfA
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YcRmZhKP
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-924840cd8acso59934236d6.3
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 17:00:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798678784; x=1830214784;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=9ag62UlLx2gSjWPWuTXPT36wnNZAxrLa0ihFRr5rnro=;
-  b=gjYxbNfAi3b3UVGUKwTlrW91Sr34erQoY2XbxGxir5Lw0At0qN3F4VSD
-   DbgzWsTKl7id2ulu+hYyqpaG16+ilgBEPPuxxV0Mrg731/LYYhvffp9lg
-   T/eOUywEyY/viFAqyabDIo7jAa7J/rfeFpbeGXJ4GDUcUoA2MKr/wb6jS
-   W70IFOeQQx2vlJG3NgfZfYSy7aXwhwVSmKZIrONSoSSohl0wYAD4HdIWO
-   A03bePqFXyvLHnCcfgM4K4XbCbGeaQxlFGvOsrF9uSYNrxyOIafBFJd0/
-   rozWEJt39lwXt/XkBUb6o5tefJ+Ttq9l4BOs1TbXxqzrLbfr3EMyvL3Rx
-   Q==;
-X-CSE-ConnectionGUID: EuJv9rEWRcGj4nFzkkYv8A==
-X-CSE-MsgGUID: rW4VpvV+S2GpIt2PILxpsg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7516882"
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7516882"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 16:59:43 -0800
-X-CSE-ConnectionGUID: lozoacQ+TAmnZ4Pqw0AALA==
-X-CSE-MsgGUID: F85tqHYRQrO1pUWK6TjVKQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="12369990"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by orviesa010.jf.intel.com with ESMTP; 30 Dec 2026 16:59:41 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xj4W3-000000000Ap-1Qh1;
-	Thu, 31 Dec 2026 00:59:39 +0000
-Date: Thu, 31 Dec 2026 01:59:13 +0100
-From: kernel test robot <lkp@intel.com>
-To: Olliver Schinagl <oliver+list@schinagl.nl>,
-	Olliver Schinagl <oliver@schinagl.nl>,
-	Mathias Nyman <mathias.nyman@intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] usb: xhci-pci: Power off Apple SD card reader across
- system sleep
-Message-ID: <20261231015251.KDl15GPk-lkp@intel.com>
-References: <20261230115558.28863-1-oliver+list@schinagl.nl>
+        d=gmail.com; s=20260707; t=1798678827; x=1799283627; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TLBuF6ndfiZXTte1Rsr1tbmcx9VP7uFFZXGrtFa2ALg=;
+        b=YcRmZhKPqLhnGcVD60ktTzoOS4vqDOC1nHPxjgGMXPqBmLW1IRRnqxLn43sHYlNgJi
+         TCTFyjtiqg8igW7zeoMDRlftXuBut/qLl3iE0pZNfcM36DcYb08xb+A1iwYNLVF9mzc3
+         Yo1DDI76Jw0D0mffGlQiPv1VHnSBTtgzDWVDwP5eOjsb5KwsdrxJLjLe06gCDwEFbZRH
+         b3WjUYbYdYzCVjFVk7e7fqTGAajZ27T4M9Jv5xxIQ6m8sYDC7EIXMQyOA+K5CEYgZDD1
+         A8FWCNI2zMcKQw+DSf4QfEfcu6ilYzS/YwRdrcUZ3sanInp1Vlg7CoRNaEt+JPcrJMSl
+         O8gg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798678827; x=1799283627;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TLBuF6ndfiZXTte1Rsr1tbmcx9VP7uFFZXGrtFa2ALg=;
+        b=r8Aks0x+f0guV0lXqmLGY2taimdLXs5FImOOoq3BX+ingtAye04cjNWr38q02Z112k
+         wkVWcTlxFyVhon20YLaH6+xPOjPB3SaLezRSA63zPuLMVv4O5I3VnFc2SHoTJviurDbv
+         KFb5etV5QQIw9mzwjrlz56XSyHmo7BdUOy3tku2G67wJlSyVhnfyvx79Lvj4d4/FDNAu
+         qeWvFk+EJ42A5tHB/e1nxTW9+a7r1iuM2QpTy/mGxFn2WZV/QejAKYEVz234OBqTCneb
+         gmJ98jhnm/eNJzPW5OtVfEHcd/Jar66p+8f1vc7R0HHKxncVboHuySNLj1sI3UBPYr5y
+         2uTw==
+X-Forwarded-Encrypted: i=1; AL+hErHPwkW1G6du+jnecoPki1lkoTOSPP+oPp4h1WOhqBa7DNZui/+kaiY7Y095jhYpGFtY8aw0FVM/aKhY89I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGm15I6ngvNqvb9WMYYuT0SKu9eT1yDc/WYEk8l9rwqkYoSoFZB
+	hcHsbKCCgJh96Hgwc3qsPcXwDtDOwkK8PpQzVFcFEtaIqIwE9Uw0zwiY
+X-Gm-Gg: AZFdTZdH0bmT2T0Ii7rlBIRl/J5qjYaIh3aM+Tg20W341UzOJDJ7k3TSCpgJmQv1RTN
+	eicv6qmxUSO7DVhTw7rLZYgdhUsmESLbmqO+IZXvGshhFipKiB+N6a4z95Sw5sEiIkGqw9VTtiH
+	O7SlwjUGdwJJeO6KhSoE/RohfGFqgxkl7GNzaQ0BNxDgJDO0on0bsMKnIuG4sF3BAOpc0JlUywh
+	qFNNa4NpIRlKNPhdbbUanJF15ZnyqKr29oQmx9sv/DKyTztUqTwt+qULJIkgYLhIPHL4gD2E0sq
+	yf4XNED+8uRZ+/Ao/HhkSGqYBkGHCx4Stsw4q3gIPeGz59AIkSGBmuCGzsP2I1TnRGNDydhxluc
+	IVflXI9SG4iPiRALD++phxe7GZ0YBVwPooGti8lGxXe8q9w5JXclzNIKjzA5R2cggIO0et3q+MO
+	5w/wouLVqE1NQ09X2Ba5c34HALltxgf/VVteATThN9PPCCF+V5KG7D5Sv6Wk9+6PW14nqUY42jL
+	HZ4lETkx2UrgByj1lK7jXULIP1IRwwKSZIRbhRhOjIDR/owc5+yFfzrYfHAGbBakXxoc8ex+VXC
+	mIhN6N9oYNtIKBo/N7AfdV61+GW9sQeRy0vBW96G+/Htdv2qAxLri/S9rB44baH2JVgvgLCy+gk
+	/XyGKmTeyL5OgA30FklWU+NbtXFZCt8vnq7n3KdnCXvMmaHA=
+X-Received: by 2002:ad4:5d6a:0:b0:926:4a0a:95f6 with SMTP id 6a1803df08f44-9264a0a99d9mr509154366d6.37.1798678827114;
+        Wed, 30 Dec 2026 17:00:27 -0800 (PST)
+Received: from nagaette.mynetworksettings.com (pool-108-39-211-138.pitbpa.fios.verizon.net. [108.39.211.138])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-926608ba563sm165107266d6.11.2026.12.30.17.00.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 17:00:26 -0800 (PST)
+From: Zero_Chaos <sidhayn@gmail.com>
+To: zzzccc427@gmail.com
+Cc: marcel@holtmann.org,
+	luiz.dentz@gmail.com,
+	linux-bluetooth@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	baijiaju1990@gmail.com,
+	jjzuming@gmail.com
+Subject: Re: [PATCH v3] Bluetooth: MGMT: Serialize power-on with power-off completion
+Date: Wed, 30 Dec 2026 20:00:27 -0500
+Message-ID: <20261231010027.3572018-1-sidhayn@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <pm-bluetooth-objects-candidate-0063-v15-e728a3f8014489975c69@gmail.com>
+References: <pm-bluetooth-objects-candidate-0063-v15-e728a3f8014489975c69@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,70 +102,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261230115558.28863-1-oliver+list@schinagl.nl>
+Content-Transfer-Encoding: 8bit
 
-Hi Olliver,
+Hi,
 
-kernel test robot noticed the following build errors:
+I hit this bug on real hardware, reproduced it in a VM with an emulated
+controller, and tested v3 there. It fixes the bug, but with more than one
+CPU it makes one mgmt-tester test time out. The CI did not see that, because
+test-runner starts its VM with one CPU.
 
-[auto build test ERROR on f69035c81d74357401522b7e4275fa6d7f482a85]
+On real hardware, an MT7925 (btusb) with an unpatched 7.3.10: Set Powered
+(on), sent right after the reply to Set Powered (off), is answered with
+Success at once, without Powered in the settings. The controller stays off.
+This was 1 of 1697 power cycles:
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Olliver-Schinagl/usb-xhci-pci-Power-off-Apple-SD-card-reader-across-system-sleep/20261230-125558
-base:   f69035c81d74357401522b7e4275fa6d7f482a85
-patch link:    https://lore.kernel.org/r/20261230115558.28863-1-oliver%2Blist%40schinagl.nl
-patch subject: [PATCH v2] usb: xhci-pci: Power off Apple SD card reader across system sleep
-config: powerpc-randconfig-2200-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231015251.KDl15GPk-lkp@intel.com/config)
-compiler: powerpc-linux-gcc (GCC) 8.5.0
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231015251.KDl15GPk-lkp@intel.com/reproduce)
+  @ MGMT Event: Command Complete  Set Powered      Success      51.474293
+  @ MGMT Command: Set Powered     Enabled                       51.474601
+  @ MGMT Event: Command Complete  Set Powered      Success      51.474627
+  @ MGMT Command: Start Discovery                               51.475111
+  @ MGMT Event: Command Complete  Start Discovery  Not Powered  51.475114
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261231015251.KDl15GPk-lkp@intel.com/
+In the VM: for the race I used one CPU, hci_vhci and btvirt, on bluetooth-next
+0c7c851510a2 with usleep_range(1000, 1100) added to vhci_close_dev() and
+kmalloc-96 allocations between the two commands:
 
-All errors (new ones prefixed by >>):
+  without v3   209 of 10000 power cycles leave the controller off
+  with v3        0 of 10000
 
-   drivers/usb/host/xhci-pci.c: In function 'xhci_pci_suspend':
->> drivers/usb/host/xhci-pci.c:970:21: error: 'struct dev_pm_info' has no member named 'runtime_status'
-         pdev->dev.power.runtime_status != RPM_SUSPENDING) {
-                        ^
+3000 more cycles of v3 with KASAN, lockdep and kmemleak reported nothing.
 
+The problem is mgmt-tester (BlueZ 5.88, 515 tests):
 
-vim +970 drivers/usb/host/xhci-pci.c
+                       1 CPU     2 CPUs      4 CPUs
+  without v3           passed    passed      passed
+  with v3              passed    timed out   timed out
+  with v3, changed     passed    passed      passed      (see below)
 
-   950	
-   951		if (xhci->quirks & XHCI_PME_STUCK_QUIRK)
-   952			xhci_pme_quirk(hcd);
-   953	
-   954		if (xhci->quirks & XHCI_SSIC_PORT_UNUSED)
-   955			xhci_ssic_port_unused_quirk(hcd, true);
-   956	
-   957		if (xhci->quirks & XHCI_DISABLE_SPARSE)
-   958			xhci_sparse_control_quirk(hcd);
-   959	
-   960		ret = xhci_suspend(xhci, do_wakeup);
-   961	
-   962		/* synchronize irq when using MSI-X */
-   963		xhci_msix_sync_irqs(xhci);
-   964	
-   965		if (ret && (xhci->quirks & XHCI_SSIC_PORT_UNUSED))
-   966			xhci_ssic_port_unused_quirk(hcd, false);
-   967	
-   968		/* Runtime suspend leaves the reader powered for card detection */
-   969		if (!ret && (xhci->quirks & XHCI_APPLE_SDCARD_POWER) &&
- > 970		    pdev->dev.power.runtime_status != RPM_SUSPENDING) {
-   971			xhci_apple_sdcard_disable_wake(xhci, pdev);
-   972			xhci_apple_sdcard_power(pdev, false);
-   973			xhci->apple_sdcard_off = 1;
-   974		}
-   975	
-   976		return ret;
-   977	}
-   978	
+With v3 it is always "Remove Device - Success 3", and the run stops there. To
+reproduce it: tools/test-runner -o -smp -o 4 -k bzImage -- tools/mgmt-tester
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+The test sends Add Device and then Set Powered (on) to a controller that is
+already on. Add Device makes the kernel send Write Scan Enable. With more than
+one CPU that request has already started when Set Powered arrives, and
+set_powered() now waits for it to finish in hci_req_sync_lock():
+
+  [<0>] set_powered+0x67/0xd0
+  [<0>] hci_sock_sendmsg+0x5cd/0xae0
+  [<0>] sock_write_iter+0x190/0x1a0
+
+mgmt-tester is also the emulated controller, so it cannot answer Write Scan
+Enable while it is blocked, and that command times out after 2 s:
+
+  @ MGMT Command: Add Device                             36.464619
+  @ MGMT Command: Set Powered                            36.464640
+  < HCI Command: Write Scan Enable                       36.464640
+  @ MGMT Event: Command Complete    Set Powered          38.481985
+
+A real controller would answer, but the caller would still be blocked in
+sendmsg() until the running request is done, even if the controller is
+already on. bluetoothd sends its mgmt commands from its main loop.
+
+I had written a fix before I found yours. It keeps a reference to the
+command while set_powered_sync() works on it, so that nothing can be
+allocated at its address, and returns -ECANCELED if the command was answered
+meanwhile. No lock is needed in set_powered(). It does not cover a power off
+that is still queued when something else closes the device, which your
+dequeue and opcode check do.
+
+So I also tested the two combined: v3 with that reference instead of the
+hci_req_sync_lock() in set_powered(). 0 of 10000 power cycles fail, and
+mgmt-tester passes, as in the table. KASAN, lockdep and kmemleak report
+nothing for 3000 power cycles, nor do KASAN and lockdep for mgmt-tester.
+
+So the bug is confirmed on real hardware, and the fixes in the VM only: I
+have not yet run a patched kernel with the real adapter.
+
+Would you like to use that combination for a v4? I can send the change on
+top of v3, and the reproducer.
+
+An AI assistant assisted me with the analysis, the tests and this mail. I
+have read and reviewed all of it.
+
+Thanks,
+Zero_Chaos
