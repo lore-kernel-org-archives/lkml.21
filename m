@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798719204;
-	b=eReDAFuKXGT/WKxkR3EpP1QPmk3A2MKGzNH9UTkxs0hu1ctujKWawYZKhULlYvSf6Kf7
-	 O1OjHNu/4LJBIafpYbHi4CzbUfkGkv6DuUw4tHFtVFcAk2qCVZsAQy1fZe9TKGvD3qBQ6
-	 uwWdBduyBTyZ/fXAUB9VN5oDE2odfWUxAXelSk4RU+ZxhuniTXqJ8kxRYgks/vhAHM9nT
-	 X4dKmFCRQlbnpvInHusWLoL2YBOKp4b4fFTRuYAVjeaZm4g+qJDFDaot20TLXnCQ0DW0z
-	 q+w8+s0mljDTkdIUwYEXQ6HTGP6aFp+pNsn+E9Jw/Faq8iioKEWNCabQRtdTBJU7ixw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798719204;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LHUszcbwYwtVB7aZqvu9XRBtYvWk6C6di6i7Hc/F+48=;
-	b=TJEfpmQ9c5u0zrM75oDDjf8G2ms8IiSyihpqQSMG5akWUdRQPHb4ci/+S3UvJTZq4Inu
-	 JQt8M0chs2pxyolyArHdRHMyVMld+sL0qeE0sdnync2UVlCrY4KjSaQG/ZNMGIsfjB4Ur
-	 1Mh4puwjN5KtJeLeWWq2uX1Bd0ZAkZlUZ//Wcg8TkO4yNtXmnH1W7uBqUWsuhlFKEni1L
-	 ABA/b813JwBVg3x+JD4fHU33h65ar8xaXracvpiiwdflXoR3rKXHt7eEctqn/0K4VIr0i
-	 B8bgDFdut9nIo/3B9dEecaIaLhPWjZB4njdiil8N3iOf/4wyq6/JsK4Dv08k+Vi/Fuw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gFp3pqeh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84C4F606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 12:13:24 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gFp3pqeh
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798719204;
-	b=dpVByU1NEC4x9vpqFuOMr6s9+gqRIFRA7kawCtbDR5SUqnrSRHL8AMSWtti2AxA60L6c
-	 3ci4NC8o1+FO5rnRNprJ0/WfCwy6aRQ2WExHbRf7QQu5UDjQOwnCIylTYfqqCJjudKjGY
-	 Nthy0KRBGtE1mUcgmQsMcB9kECHtRaf+Jo+WgRPfZz+Sm8o5QrxEP4dN5nvdaLtEs3YSO
-	 e+SPSM00q+kk5pytdE1/iz6wA7yMU/PCUV84qAVnyJUxkjgv/2kwZKOEk+iHI2mzLjSKJ
-	 aqUPROh2NCToa/EWFKSrTlj+uTps/lGMC4GjIoxy497fcrFPlHmougfKs68ZpEGF/0w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798719204;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LHUszcbwYwtVB7aZqvu9XRBtYvWk6C6di6i7Hc/F+48=;
-	b=t3aere9Jxb5uQuDCI2kL0NQN92nllgLs9PpgaXauLXrlP1h2ukNW4dPTqQSNBg3Bw4jL
-	 zcVAgPG1bOLjVWMphqiTlzKLoAE9v0dg9nJTPUynBwE1m9EBu+75UbdMg1kxhvBvyvR0l
-	 XjElmHvZAVVNreeP0zoMIH2eFiPcdsetT9ixtPuS/IbkTIJGabpEB3D/6QSo8rUCsWoQb
-	 4SipUVhLcpd9e/eZFVEodvixPFRkXuULmPxRlbXi9ZNvC6ZHLaX5hSTUJUI+OHxttbck2
-	 bsPFthFFmxMqmmsD6bUfVE+niqeeO8eUMsp5WKfn4KXvWk1phAQwahj/wuq2WWC6mUQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.203
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798719292;
+	b=MNt4T+XLWfX9cZj7rL5/+Rwy6tySqDr50aWhoqNggVxdcMfg0+mEUc8wqvWsOs010gvS
+	 /D7sWgxr4wvrE4FEsdFhptAnBs6bCBMas+tISARmV+YRTNiK+vY0Z5JAqHTRzVcvsu+jL
+	 fuA4fCasL5SBDvzDXIXs/euwnz0382P5BEBnJiuzNOT4gfGIjLi2euuTxkGZrpyXlBda/
+	 qOS3nIm2WFXeb9fJuHzgzAzEpZ+O0I130mZahxn5qR1XxP9ZyvIHbp6W9eSA4pqqFLeGm
+	 Eh3xiW8rGAMbHBqFU5K7Ynvt+YSkybqD/UE/FL6WYWH6tk4Kd95Fd2ZyBCMvTzkHS/A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798719292;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=AbHfYQZoZuRX4m1lQDMUu6NtWZYxVMJ1zFs4V3od880=;
+	b=iOHmPalCdcHY5+E0JynklZg4nGOXuJaamWeWibxGns+j1CvyYNmCWl43Ic5mXtxZm4T5
+	 SJCJ8UTQW6Cc/li57QF2hQuq6Mfnok3K6fYOARjo+3aMGASoQRleDoNlzP8Lb/oRSzUNX
+	 P2H6XrE18J1FWenkpPZV6hLQjE7lrYwp55ihxxhbJ+tnFCTEAEIy2SoDGoO07/2DbAjHN
+	 WruqK64l139L/mGl3BlatMWJJmsvY8UwlxYg8fGTXzhoSxsCiZ6J98//ADDspt0HdNfFI
+	 sEeRcbZ50ZSC0/UJNwwmFzwgv0KZD0QCigzzpj3eN0j81CZ+WJMVauyV6YcSRy8EOyw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.203
+Received: from mail-oi2-f11.google.com (mail-oi2-f11.google.com [74.125.231.203])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 96C551F000DA;
-	Thu, 31 Dec 2026 12:13:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798719204;
-	bh=LHUszcbwYwtVB7aZqvu9XRBtYvWk6C6di6i7Hc/F+48=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=gFp3pqehztasY6TJPVEQ++pFY0QiI3oAOJYp7ScJ39j1r5z1s8IN4Tpg8l9PwWsvm
-	 lFpA8d2chg2W/aUG4lWGroxHFwN20jH6LV5VFiFtb6GGmz8G6Ebhtd3BgP8l1R4XHX
-	 wIcIB2lqE/pzai2hdoocJ5qVxSOiK7OGKOwN7mFvxwTZVybi5LSxdFImqHvQxkHf4F
-	 NPV11ZseOUtW/yQy1wfz3DuTNTsscPP0i/Xc4G/2s6z1QYhOvjUHxvAhVzZlnq0jaE
-	 3wYC/BF0IgG39uVidOAEEWsU36FFf9qsxW5hl+VmeMbF37svVF+fvbXJIQPRwKzOpr
-	 S/CK6qBbJpEsA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E78FE58E7D;
-	Thu, 31 Dec 2026 12:13:22 +0000 (UTC)
-From: Rahul Kumar Rai via B4 Relay <devnull+learn.rahul.rai.gmail.com@kernel.org>
-Date: Thu, 31 Dec 2026 17:43:21 +0530
-Subject: [PATCH v2] drm/xe/pagefault: Wake a worker which is asleep for a
- new page fault
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D388606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 12:14:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D388606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f11.google.com with SMTP id 5614622812f47-59848c8e814so555988b6e.0
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 04:14:52 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798719291; x=1799324091;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AbHfYQZoZuRX4m1lQDMUu6NtWZYxVMJ1zFs4V3od880=;
+        b=reKO4SfzjQXy2jObaJKWCPqU7Ji0wjWrjOW/rHHozeBiJOqhF24NYOIkbMmCZ0Y9/T
+         w3MHaNPHN+BNq78fWzP9Cu1LElwNyrsmNpDfRDxXVxHKLjLn2+MfExnxTHx3NOU98SAe
+         7qBCo3KU7sK/TISV6Dh47cJ5N5REU2pllI0XG72ELfJ2gSrtqvL/ZRmPTlUqF+gFt0fy
+         ef5bvc4EvdfORsobKRU9yoNBVaXMEjeHvDvLtBzAkG62J/I/B1Md47xIzAFCV5UBOXRt
+         0/pboDrzMLbtzITl78dDsKlN3r39ZRo3wls4dTSidM+JRqpmN3W0okUpBzFaGdQfAkUy
+         jvEw==
+X-Forwarded-Encrypted: i=1; AL+hErF/UD8tY5IrtOmMDeOLE9EAzGAmy3foFbVDtQvMRFB7W6ttO9TzmIYbAa+dz68FRwMHCgkOEABy9R0mSyI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEIA85Z6hspFXMPdfivwxEN4FDwFgEOM8S+D4756csirwkwmaUe
+	r9msftP1gx/U+ebu6gpCv5SI+prOYeYldBfERmBlWfbbo6Mbf+wuOIexmvVcoKwbuMDgjHPLdZY
+	UdPiqagVW4xZLf0oiJOjhqEwgW94df5nQwuixZO10fBoGBv7p8tSUH7dr97U=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,163 +58,136 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-gift-1-1231-174212-v2-1-6f6e53567c0b@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqEMAyF4atI1hMwadEyV5FZWI0aF460KoJ4d
- 6vu3rd4/wFRgkqEb3ZAkE2j/qcE/mTQDPXUC2qbDJxzQWwIe+0WJHw2lZaJ0Vkj7E1unSshHec
- gne5PtPq9jqsfpVnuEpznBeXHRDt2AAAA
-X-Change-ID: 20261231-gift-1-1231-174212-843e2b304887
-To: Matthew Brost <matthew.brost@intel.com>, 
- =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>
-Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Rahul Kumar Rai <learn.rahul.rai@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798719202; l=4854;
- i=learn.rahul.rai@gmail.com; s=20260822; h=from:subject:message-id;
- bh=H8oD9Pc22eDAukPsZtys2+OtWlac3rxJ0QvURMbBTrc=;
- b=mxsbPwZmBbAVRnNEUinWRnQ/AoefIVTkMPIRHK0cMejODDBgbkB+OLLsD775jGCRSLT3+NgE+
- ZU2eB7/HzHQBTp5xv+oVnez0V9yYw5TrVf8GVoVkN+rjbekSZiC38Ga
-X-Developer-Key: i=learn.rahul.rai@gmail.com; a=ed25519;
- pk=FKMDyIZj21KmruJbeSaCjxqun1AusvFUl0dM21tRMF4=
-X-Endpoint-Received: by B4 Relay for learn.rahul.rai@gmail.com/20260822
- with auth_id=970
-X-Original-From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
-Reply-To: learn.rahul.rai@gmail.com
-Content-Transfer-Encoding: 7bit
+X-Received: by 2002:a05:6808:14c4:b0:57e:9c9d:d3d2 with SMTP id
+ 5614622812f47-589987a1481mr22990924b6e.0.1798719291422; Thu, 31 Dec 2026
+ 04:14:51 -0800 (PST)
+Date: Thu, 31 Dec 2026 04:14:51 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b36473b.c414113d.21e78.1371.GAE@google.com>
+Subject: [syzbot] [usb?] KMSAN: kernel-usb-infoleak in ti_set_termios
+From: syzbot <syzbot+5787ec80ee492e6a02cc@syzkaller.appspotmail.com>
+To: bence98@sch.bme.hu, dakr@kernel.org, gregkh@linuxfoundation.org, 
+	johan@kernel.org, linux-kernel@vger.kernel.org, linux-usb@vger.kernel.org, 
+	stern@rowland.harvard.edu, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+Hello,
 
-All page fault workers share one queue, but xe_pagefault_handler() wakes
-them by turn. If it is the turn of a worker which is busy, queue_work()
-only marks it pending. The new fault then waits for the unrelated one,
-even if another worker is asleep:
+syzbot found the following issue on:
 
-  IRQ                    worker 0           worker 1
-  fault A, wake 0        service A
-  fault B, wake 1        .                  service B, return
-  fault C, wake 0        .                  (asleep)
-                         A done
-                         service C
+HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=16b5c0ed580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=460eede322bee63d
+dashboard link: https://syzkaller.appspot.com/bug?extid=5787ec80ee492e6a02cc
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+userspace arch: i386
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=11b5c0ed580000
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=16e9d8ed580000
 
-Skip workers whose cache is valid, they are servicing a fault. If all of
-them are busy no wakeup is needed, each one looks at the queue again when
-it is done.
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/299566f4ffac/disk-a79543c1.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/28298482c882/vmlinux-a79543c1.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/75e07973354a/bzImage-a79543c1.xz
 
-Chained faults which don't match the serviced range are put back into the
-queue without a wakeup, so one worker ends up servicing all of them. Wake
-another worker when faults are left in the queue. With 16 such faults,
-8 workers and 20 ms per fault this takes 62 ms instead of 323 ms.
+AI-generated root cause summary:
+In `ti_set_termios()` (`drivers/usb/serial/ti_usb_3410_5052.c`), the 10-byte
+`struct ti_uart_config` buffer `config` is allocated with non-zeroing
+`kmalloc_obj(*config)`. Its `cXon` (byte 7) and `cXoff` (byte 8) fields are only
+written when software flow control is enabled (`I_IXOFF(tty) || I_IXON(tty)`).
+When neither flag is set, those two bytes remain uninitialized slab memory and
+are transmitted to the USB device via `ti_port_cmd_out()` ->
+`ti_command_out_sync()` -> `usb_control_msg()` -> `usb_submit_urb()`, triggering
+the KMSAN `kernel-usb-infoleak` report. Allocating `config` with
+`kzalloc_obj(*config)` (or initializing `cXon`/`cXoff` unconditionally)
+eliminates the uninitialized bytes.
 
-Tested by running xe_pagefault.c on User Mode Linux with a sleep instead
-of the real servicing, not on hardware. AI assistants (Claude Code) helped
-with the analysis, the test, the patch and this message.
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=5787ec80ee492e6a02cc
 
-Fixes: 6c1004142270 ("drm/xe: Use a single page-fault queue with multiple workers")
-Signed-off-by: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
----
-Changes in v2:
-- Drop pf_work->awake. Keep xe->usm.current_pf_work and move on to the
-  next worker if the cache of the chosen one is valid (Matthew Brost)
-- Link to v1: https://lore.kernel.org/r/20261223-pagefault-wake-v1-1-c4412fc147e5@gmail.com
----
- drivers/gpu/drm/xe/xe_pagefault.c | 48 +++++++++++++++++++++++++--------------
- 1 file changed, 31 insertions(+), 17 deletions(-)
+AI patch candidate, your feedback is welcome:
+USB: serial: ti_usb_3410_5052: zero-initialize ti_uart_config
+https://lore.kernel.org/all/c8a97e94-2a88-4403-a52a-c490e36e265f@mail.kernel.org/T/
 
-diff --git a/drivers/gpu/drm/xe/xe_pagefault.c b/drivers/gpu/drm/xe/xe_pagefault.c
-index 77436d7faaa7..31d5b26ce709 100644
---- a/drivers/gpu/drm/xe/xe_pagefault.c
-+++ b/drivers/gpu/drm/xe/xe_pagefault.c
-@@ -506,6 +506,31 @@ static bool xe_pagefault_queue_empty(struct xe_pagefault_queue *pf_queue)
- 	return pf_queue->head == pf_queue->tail;
- }
- 
-+/*
-+ * Workers share the queue, but a wakeup is addressed to a single worker, and
-+ * queueing the work of a worker which is servicing a fault does not run it
-+ * until that fault is done. So skip workers whose cache is valid, they are
-+ * servicing a fault. If that is true for all of them, no wakeup is needed,
-+ * since each worker looks at the queue again after its fault.
-+ */
-+static void xe_pagefault_wake_worker(struct xe_device *xe)
-+{
-+	int i;
-+
-+	lockdep_assert_held(&xe->usm.pf_queue.lock);
-+
-+	for (i = 0; i < xe->info.num_pf_work; ++i) {
-+		struct xe_pagefault_work *pf_work = xe->usm.pf_workers +
-+			xe->usm.current_pf_work++ % xe->info.num_pf_work;
-+
-+		if (pf_work->cache.start != XE_PAGEFAULT_CACHE_START_INVALID)
-+			continue;
-+
-+		queue_work(xe->usm.pagefault_wq, &pf_work->work);
-+		break;
-+	}
-+}
-+
- static bool xe_pagefault_queue_pop(struct xe_pagefault_queue *pf_queue,
- 				   struct xe_pagefault **pf, int id)
- {
-@@ -579,8 +604,11 @@ static bool xe_pagefault_queue_pop(struct xe_pagefault_queue *pf_queue,
- 			continue;
- 		}
- 
--		if (!xe_pagefault_try_chain(pf_queue, lpf))
-+		if (!xe_pagefault_try_chain(pf_queue, lpf)) {
-+			/* More to do than this worker can service at once */
-+			xe_pagefault_wake_worker(xe);
- 			break;
-+		}
- 
- 		xe_pagefault_queue_advance(pf_queue);
- 	}
-@@ -927,23 +955,12 @@ void xe_pagefault_reset(struct xe_device *xe, struct xe_gt *gt)
- 	xe_pagefault_queue_reset(xe, gt, &xe->usm.pf_queue);
- }
- 
--/*
-- * This function can race with multiple page fault producers, but worst case we
-- * stick a page fault on the same queue for consumption.
-- */
--static int xe_pagefault_work_index(struct xe_device *xe)
--{
--	lockdep_assert_held(&xe->usm.pf_queue.lock);
--
--	return xe->usm.current_pf_work++ % xe->info.num_pf_work;
--}
--
- /**
-  * xe_pagefault_handler() - Page fault handler
-  * @xe: xe device instance
-  * @pf: Page fault
-  *
-- * Sink the page fault to a queue (i.e., a memory buffer) and queue a worker to
-+ * Sink the page fault to a queue (i.e., a memory buffer) and wake a worker to
-  * service it. Safe to be called from IRQ or process context. Reclaim safe.
-  *
-  * Return: 0 on success, errno on failure
-@@ -970,10 +987,7 @@ int xe_pagefault_handler(struct xe_device *xe, struct xe_pagefault *pf)
- 			xe_pagefault_queue_advance(pf_queue);
- 		}
- 	} else {
--		int work_index = xe_pagefault_work_index(xe);
--
--		queue_work(xe->usm.pagefault_wq,
--			   &xe->usm.pf_workers[work_index].work);
-+		xe_pagefault_wake_worker(xe);
- 	}
- 
- 	return 0;
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+5787ec80ee492e6a02cc@syzkaller.appspotmail.com
+
+=====================================================
+BUG: KMSAN: kernel-usb-infoleak in usb_submit_urb+0x532/0x24a0 drivers/usb/core/urb.c:438
+ usb_submit_urb+0x532/0x24a0 drivers/usb/core/urb.c:438
+ usb_start_wait_urb+0xc5/0x440 drivers/usb/core/message.c:62
+ usb_internal_control_msg drivers/usb/core/message.c:117 [inline]
+ usb_control_msg+0x27e/0x590 drivers/usb/core/message.c:167
+ ti_command_out_sync drivers/usb/serial/ti_usb_3410_5052.c:1466 [inline]
+ ti_port_cmd_out drivers/usb/serial/ti_usb_3410_5052.c:1494 [inline]
+ ti_set_termios+0xc58/0x1af0 drivers/usb/serial/ti_usb_3410_5052.c:987
+ serial_set_termios+0x19f/0x290 drivers/usb/serial/usb-serial.c:552
+ tty_set_termios+0x107b/0x16a0 drivers/tty/tty_ioctl.c:341
+ set_termios+0x8a7/0xc80 drivers/tty/tty_ioctl.c:516
+ tty_mode_ioctl+0x608/0xc70 drivers/tty/tty_ioctl.c:-1
+ n_tty_ioctl_helper+0x147/0x6b0 drivers/tty/tty_ioctl.c:982
+ n_tty_ioctl+0x29b/0x690 drivers/tty/n_tty.c:2496
+ tty_ioctl+0xd9b/0x1a30 drivers/tty/tty_io.c:2791
+ tty_compat_ioctl+0x6a9/0xd20 drivers/tty/tty_io.c:-1
+ __do_compat_sys_ioctl fs/ioctl.c:702 [inline]
+ __se_compat_sys_ioctl fs/ioctl.c:645 [inline]
+ __ia32_compat_sys_ioctl+0x7f9/0x1250 fs/ioctl.c:645
+ ia32_sys_call+0x2163/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:55
+ do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
+ __do_fast_syscall_32+0x195/0x410 arch/x86/entry/syscall_32.c:286
+ do_fast_syscall_32+0x37/0x80 arch/x86/entry/syscall_32.c:311
+ do_SYSENTER_32+0x1f/0x30 arch/x86/entry/syscall_32.c:349
+ entry_SYSENTER_compat_after_hwframe+0x84/0x8e
+
+Uninit was created at:
+ slab_post_alloc_hook mm/slub.c:4785 [inline]
+ slab_alloc_node mm/slub.c:5093 [inline]
+ __kmalloc_cache_noprof+0x51f/0x1100 mm/slub.c:5746
+ _kmalloc_noprof include/linux/slab.h:984 [inline]
+ ti_set_termios+0x87/0x1af0 drivers/usb/serial/ti_usb_3410_5052.c:898
+ serial_set_termios+0x19f/0x290 drivers/usb/serial/usb-serial.c:552
+ tty_set_termios+0x107b/0x16a0 drivers/tty/tty_ioctl.c:341
+ set_termios+0x8a7/0xc80 drivers/tty/tty_ioctl.c:516
+ tty_mode_ioctl+0x608/0xc70 drivers/tty/tty_ioctl.c:-1
+ n_tty_ioctl_helper+0x147/0x6b0 drivers/tty/tty_ioctl.c:982
+ n_tty_ioctl+0x29b/0x690 drivers/tty/n_tty.c:2496
+ tty_ioctl+0xd9b/0x1a30 drivers/tty/tty_io.c:2791
+ tty_compat_ioctl+0x6a9/0xd20 drivers/tty/tty_io.c:-1
+ __do_compat_sys_ioctl fs/ioctl.c:702 [inline]
+ __se_compat_sys_ioctl fs/ioctl.c:645 [inline]
+ __ia32_compat_sys_ioctl+0x7f9/0x1250 fs/ioctl.c:645
+ ia32_sys_call+0x2163/0x38f0 arch/x86/include/generated/asm/syscalls_32.h:55
+ do_syscall_32_irqs_on arch/x86/entry/syscall_32.c:79 [inline]
+ __do_fast_syscall_32+0x195/0x410 arch/x86/entry/syscall_32.c:286
+ do_fast_syscall_32+0x37/0x80 arch/x86/entry/syscall_32.c:311
+ do_SYSENTER_32+0x1f/0x30 arch/x86/entry/syscall_32.c:349
+ entry_SYSENTER_compat_after_hwframe+0x84/0x8e
+
+Bytes 7-8 of 10 are uninitialized
+Memory access of size 10 starts at ffff888015cf78d0
+
+CPU: 0 UID: 0 PID: 5977 Comm: syz.0.17 Not tainted syzkaller #0 PREEMPT(lazy) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+=====================================================
+
 
 ---
-base-commit: 956b03b2ecdd6305e204079df5d78236c049da40
-change-id: 20261231-gift-1-1231-174212-843e2b304887
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-Best regards,
---  
-Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
 
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
