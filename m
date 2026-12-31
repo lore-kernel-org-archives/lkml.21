@@ -1,55 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798717765;
-	b=P+OkJ8XcsRtslXFQslrZXHO5MKoXjHkJnH5TV2/EFjpnFbmcPv0wUY/ATBeoxgReCyCK
-	 NdZQ9DrUMTyPvXfLGJeZkdJS1TUnnFu7ZsKGlQkQBUqGuD2CPyW7tjZdwoXerlXph7rre
-	 5pQFIuEhBKDoXrf3UOxJ+XD2yXdxzwhVFGL3+6dx+jR63AZrcHKyMTmtbHMsPc2MBq9xh
-	 Ud9BvLIf61ZJGIGUEBPOd5oviHSxKRXv/z9Uu58s+RNeDbTuEru9KHAwjepdVwX2i5+sZ
-	 s0UVmU3ssKITiQgJDioY+6AYypxAuAyLqnPelx6LRoa77TUC0z0FdK7/L7H/H8SX3yQ==
+	t=1798718081;
+	b=negjexcTtvgQKNMyo1K0V1D+B6UbzJjy+OSSm1Ex8nLeCoJCM0W+45vpWkAqcOSq/Y1k
+	 u8xRXq1uOpr0B7WqKhtp2MD60Rt15RxPEJgL0k0f0hBdgXQO4/wwcqz9UgD66eHl0/FU4
+	 i0xeeYS5jqromYAv0mK1qBXR/NM994fpWAXaCZDCUvTkVZaGOe8F0FH7fqRwDs7wg32J5
+	 HEchaeyt/NUq0QZ4QEIZPo1pjd/obs7701rEzdo4+II748WDOFLbL7mua1IO6b0TXNkU2
+	 vwU1VomQzYjIndQg2OQkMZkQ58+kHadVUsoCIpt7kSQvw24Ayhng4dAFdE1qfSRYULw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798717765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798718081;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ej9wzW+gp3O7ii4ZXAjmE1zaZXGXDmAxaD5SryIHD40=;
-	b=ZbHm76AR/k0EGHYVcwbhXupaYTPEKo+rlyOqczNbTi2rmJBXaPnKKBI5P3JtqYuEVgNQ
-	 CL7icZB5vlDLsiAfjOocM1PMm3S6Hbk1r7D8ftgLiemRX/zqTXLplIRROzUYwgFL70Har
-	 KyzJ94AE/GGk/YEEgeRDEKcvkMHydFcRur0v5X9gJrzMhquHH/3Hf4q+3ANO6RFoFDGjC
-	 zDALJ4RBgC3VoUudaLiHpKrVr6CgK4dg4mUNmM6jdjSwi1WAXyIXeRqMb+tOtH7dJ4Pt6
-	 f7UCs+c20RwdITk2TKBdF5Bv0W0fBQhGoUWLOMiiyq2+AxZ564Au5tnjT90yF/iKDJw==
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ZUyDj7TWCoUoXt1hK0Qd9Jy5VesYKe9XMW0BZ2CbvKg=;
+	b=hHK0Fg9yLzGvfwGuJ/7NhFF/Y6W90WaGBvJHrT3QwBArZp1X0lNivu+2ve4v9KP1Q8ey
+	 4ZwAvfLj9Jfer1WOk/hf1RIGFC91Ul22uC9nP0X1WMpyk9eMroPIujXyplgVUEthtu1fx
+	 /CPUgL0DUQJcC2qZ2u2BT0XbS2pZAdDEirmdOrrEEhKAI3qDaoIgJ6NHFnucchz//P72m
+	 O+mNdl9khrKyeyK8ummOREwpm4o30x3OyRHF8XxNPVLdO5KY1Pq9kOMilHYaQtaTILH0X
+	 g6KGpGAp5Ony+74Zs9HiPFTtZGh2giMEXV8ydhVaOHsXsOflBTR4LEcoJPfHbCAnxvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g54OHDaN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3zahaaR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 478EC606A688;
-	Thu, 31 Dec 2026 11:49:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76117606A31F;
+	Thu, 31 Dec 2026 11:54:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g54OHDaN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81F871F000DB;
-	Thu, 31 Dec 2026 11:49:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3zahaaR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 025981F000DA;
+	Thu, 31 Dec 2026 11:54:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798717764;
-	bh=Ej9wzW+gp3O7ii4ZXAjmE1zaZXGXDmAxaD5SryIHD40=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=g54OHDaN2S2TqYKXBNHes7CmgmbBWmaQgO95stAAYvW5wAbIZ+ZtGFTrZI91sODCq
-	 uo0UpV/6qFr+UF40jk+hlaBQGoBPhEhredi7Hh4uDrPvXG5Ggc4bgYpg0T0SYZnE4r
-	 JESp4AiiCbrhPeYc/gyK918E1garRBtfJ67ixWNquvcCjfGmxG78j9tyqOt6XEEv6i
-	 ek+I/wfUVVyKKvgo0UzPfvRMvjFpJ9DJdopl372XnxX1gSwQ38OUYIFOmeP67xDU7i
-	 wrpbRKPJRhHe9YeagRT9MIkkoHJJVJRsKOANANWExgWzjw+om19FwJ3cJ5htarwiME
-	 O7yLHhRgQyPIA==
-Date: Thu, 31 Dec 2026 11:49:22 +0000
-From: Harry Yoo <harry@kernel.org>
-To: kernel test robot <yi1.lai@intel.com>
-Cc: Marco Elver <elver@google.com>, oe-lkp@lists.linux.dev, lkp@intel.com, 
-	linux-kernel@vger.kernel.org, Vlastimil Babka <vbabka@kernel.org>, 
-	GONG Ruiqi <gongruiqi1@huawei.com>, linux-kbuild@vger.kernel.org, linux-mm@kvack.org, 
-	linux-hardening@vger.kernel.org, kasan-dev@googlegroups.com
-Subject: Re: [linus:master] [slab]  feb662d916:
- vmalloc_error:size#,vm_struct_allocation_failed,mode:#(GFP_KERNEL|__GFP_ZERO),nodemask=
-Message-ID: <azY8zkZDmKAxcYxy@kernel.org>
-References: <20261231040651.6009c259-lkp@intel.com>
+	s=k20260515; t=1798718081;
+	bh=ZUyDj7TWCoUoXt1hK0Qd9Jy5VesYKe9XMW0BZ2CbvKg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=E3zahaaRqCAxJvEJOQG0aFKG7ys+YHE/renavAebodRB6Z56p/TLA7xP2rySgYk8E
+	 DZfgzTwNuH4lk5TNt5ZgDkliD7lCntsk/NjdHPIzWPrPXcXJAbJI/8MNoCe6lMBDqs
+	 0skVsUa5HQqZm4EpP2xHq4LnWbgQhlTr4Var2rhcf99MyASJ0DyyGbPCOpiGus7BSs
+	 06tSTEH4OnNwieTUbqnUE77yjvL5un9xjZsdEeW9Jqb4LgQ/FcYkN1EJvMyHJ83ax9
+	 jAKbCiHX6tx2r/xp/NNo03cI8hUycFscDpyQMXOVGBJLdBuwz7JZYTXrAHVo0evUiU
+	 a8lCXF3BYwglw==
+Date: Thu, 31 Dec 2026 11:54:28 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Amit Kucheria <amitk@kernel.org>, Thara Gopinath
+ <thara.gopinath@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, Daniel
+ Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, Kamal Wadhwa
+ <kamal.wadhwa@oss.qualcomm.com>, Anjelique Melendez
+ <anjelique.melendez@oss.qualcomm.com>, Manaf Meethalavalappu Pallikunhi
+ <manaf.pallikunhi@oss.qualcomm.com>, Priyansh Jain
+ <priyansh.jain@oss.qualcomm.com>
+Subject: Re: [PATCH v3 06/10] iio: adc: qcom-spmi-adc5-gen3: Add support for
+ QCOM PMIC5 Gen4 ADC
+Message-ID: <20261231115428.3d1ce9ed@jic23-hlaptop>
+In-Reply-To: <20261231-pmic5_gen4_adc-v3-6-e0a9dd66e52a@oss.qualcomm.com>
+References: <20261231-pmic5_gen4_adc-v3-0-e0a9dd66e52a@oss.qualcomm.com>
+	<20261231-pmic5_gen4_adc-v3-6-e0a9dd66e52a@oss.qualcomm.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,115 +72,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261231040651.6009c259-lkp@intel.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 31, 2026 at 01:13:58PM +0000, kernel test robot wrote:
-> 
-> Hello,
-> 
-> kernel test robot noticed "vmalloc_error:size#,vm_struct_allocation_failed,mode:#(GFP_KERNEL|__GFP_ZERO),nodemask=" on:
-> 
-> commit: feb662d9168b63e1d4c02671ec96005410c6f3ce ("slab: support for compiler-assisted type-based slab cache partitioning") https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git master
-> 
-> [test failed on linux-next/master 7fb701e686ca2395cb196a473617499557d0e56c]
-> 
-> in testcase: trinity
-> version: 
-> with following parameters:
-> 
-> 	runtime: 300s
-> 	group: group-01
-> 	nr_groups: 5
-> 
-> 
-> config: i386-randconfig-2200-20261123
-> compiler: gcc-14
+On Thu, 31 Dec 2026 15:07:36 +0530
+Jishnu Prakash <jishnu.prakash@oss.qualcomm.com> wrote:
 
-typed-based slab cache partitioning is not supported by gcc.
-so functional change here would be minimal.
-
-the randconfig has CONFIG_KMALLOC_PARTITION_CACHES=y and
-CONFIG_KMALLOC_PARTITION_RANDOM=y.
-
-Which will turn off partitioned kmalloc caches before commit
-feb662d9168b63e1.
-
-> test machine: qemu-system-i386 -enable-kvm -cpu Haswell-noTSX,enforce,lm=off -smp 4 -m 4G
+> PMIC5 Gen4 ADC is similar to PMIC5 Gen3 ADC, with several changes made
+> for improved performance, mostly at the hardware level.
 > 
-> (please refer to attached dmesg/kmsg for entire log/backtrace)
+> One significant software change is that ratiometric conversion resolution
+> has been increased from 14 bits to 16 bits, so the maximum value of
+> these measurements needs to be updated for Gen4. This value is held in the
+> full_scale_code_raw parameter for thermistor channels which use this type
+> of conversion.
 > 
+> It is possible that the master PMIC has ADC of one generation and it needs
+> to communicate with another PMIC with ADC of a different generation. For
+> example, on SM8750, PMK8550 is the master PMIC with Gen3 ADC and it
+> communicates with PMIH0108, which has Gen4 ADC. Add a new DT property
+> "qcom,adc5-gen4" to distinguish Gen4 channels under a Gen3 master, to
+> ensure that their conversions are handled correctly.
 > 
-> If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
-> | Reported-by: kernel test robot <yi1.lai@intel.com>
-> | Closes: https://lore.kernel.org/oe-lkp/20261231040651.6009c259-lkp@intel.com
+> In the latest PMIC arbiter version (v8), there can be up to 4 buses
+> under the PMIC arbiter and 32 PMICs under each bus. In order to
+> support communication between ADC on the master PMIC and ADCs on any
+> of the other PMICs, a field of width 2 bits is added for bus index
+> and the bits for SID are extended from 4 to 5 bits, in the SID
+> register. Add support for this.
 > 
+> Co-developed-by: Anjelique Melendez <anjelique.melendez@oss.qualcomm.com>
+> Signed-off-by: Anjelique Melendez <anjelique.melendez@oss.qualcomm.com>
+> Signed-off-by: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+> ---
+>  drivers/iio/adc/qcom-spmi-adc5-gen3.c         | 98 ++++++++++++++++++++-------
+>  include/linux/iio/adc/qcom-adc5-gen3-common.h | 35 ++++++++++
+>  2 files changed, 109 insertions(+), 24 deletions(-)
 > 
-> [ 49.343168][ T1] vmalloc_node_range for size 16384 failed: Address range restricted to 0xf7bfe000 - 0xff3fe000
-> [ 49.347118][ T1] init: vmalloc error: size 8932, vm_struct allocation failed, mode:0xdc0(GFP_KERNEL|__GFP_ZERO), nodemask=(null)
+> diff --git a/drivers/iio/adc/qcom-spmi-adc5-gen3.c b/drivers/iio/adc/qcom-spmi-adc5-gen3.c
+> index ce21d8215b26..24937648776a 100644
+> --- a/drivers/iio/adc/qcom-spmi-adc5-gen3.c
+> +++ b/drivers/iio/adc/qcom-spmi-adc5-gen3.c
 
-vmalloc failed while there is plenty of low memory.
-perhaps ran out of vmalloc address space on 32bit?
+Note I'm stopping applying patches from here. So for next version to get sashiko cover
+you'll have to get the dependencies right. I'd use b4 prep but that can also be done
+by hand.
 
-I'm not really sure this is a slab issue.
-Is this test flaky?
+> @@ -433,6 +439,27 @@ static const struct adc5_channels adc5_gen3_chans_pmic[ADC5_MAX_CHANNEL] = {
+>  					SCALE_HW_CALIB_THERM_100K_PU_PM7)
+>  };
+>  
+> +static const struct adc5_channels adc5_gen4_chans_pmic[ADC5_MAX_CHANNEL] = {
+> +	[ADC5_GEN4_OFFSET_REF]		= ADC5_CHAN_VOLT(0, SCALE_HW_CALIB_DEFAULT)
+> +	[ADC5_GEN4_1P25VREF]		= ADC5_CHAN_VOLT(0, SCALE_HW_CALIB_DEFAULT)
+> +	[ADC5_GEN4_VPH_PWR]		= ADC5_CHAN_VOLT(1, SCALE_HW_CALIB_DEFAULT)
+> +	[ADC5_GEN4_VBAT_SNS_QBG]	= ADC5_CHAN_VOLT(1, SCALE_HW_CALIB_DEFAULT)
+> +	[ADC5_GEN4_USB_SNS_DIV20]	= ADC5_CHAN_TEMP(4, SCALE_HW_CALIB_DEFAULT)
+> +	[ADC5_GEN4_VIN_DIV20_MUX]	= ADC5_CHAN_TEMP(4, SCALE_HW_CALIB_DEFAULT)
 
-> [ 49.356781][ T1] CPU: 0 UID: 0 PID: 1 Comm: init Not tainted 7.1.0-rc3-00001-gfeb662d9168b #1 PREEMPT
-> [ 49.359324][ T1] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-> [ 49.362006][ T1] Call Trace:
-> [ 49.362836][ T1] dump_stack_lvl+0x32/0x64
-> [ 49.364004][ T1] dump_stack+0xd/0x14
-> [ 49.365103][ T1] warn_alloc+0x89/0xec
-> [ 49.366160][ T1] __vmalloc_node_range_noprof+0x68/0xe0
-> [ 49.367617][ T1] __vmalloc_node_noprof+0x45/0x50
+Sashiko raised what looks to be perhaps an obvious thing. Are these actually temperature
+channels?
 
-[...]
+> +	[ADC5_GEN4_DIE_TEMP]		= ADC5_CHAN_TEMP(0, SCALE_HW_CALIB_PMIC_THERM_PM7)
+> +	[ADC5_GEN4_AMUX1_THM_100K_PU]	= ADC5_CHAN_TEMP(0, SCALE_HW_CALIB_THERM_100K_PU_PM7)
+> +	[ADC5_GEN4_AMUX2_THM_100K_PU]	= ADC5_CHAN_TEMP(0, SCALE_HW_CALIB_THERM_100K_PU_PM7)
+> +	[ADC5_GEN4_AMUX3_THM_100K_PU]	= ADC5_CHAN_TEMP(0, SCALE_HW_CALIB_THERM_100K_PU_PM7)
+> +	[ADC5_GEN4_AMUX4_THM_100K_PU]	= ADC5_CHAN_TEMP(0, SCALE_HW_CALIB_THERM_100K_PU_PM7)
+> +	[ADC5_GEN4_AMUX5_THM_100K_PU]	= ADC5_CHAN_TEMP(0, SCALE_HW_CALIB_THERM_100K_PU_PM7)
+> +	[ADC5_GEN4_AMUX6_THM_100K_PU]	= ADC5_CHAN_TEMP(0, SCALE_HW_CALIB_THERM_100K_PU_PM7)
+> +	[ADC5_GEN4_AMUX1_GPIO_100K_PU]	= ADC5_CHAN_TEMP(0, SCALE_HW_CALIB_THERM_100K_PU_PM7)
+> +	[ADC5_GEN4_AMUX2_GPIO_100K_PU]	= ADC5_CHAN_TEMP(0, SCALE_HW_CALIB_THERM_100K_PU_PM7)
+> +	[ADC5_GEN4_AMUX3_GPIO_100K_PU]	= ADC5_CHAN_TEMP(0, SCALE_HW_CALIB_THERM_100K_PU_PM7)
+> +	[ADC5_GEN4_AMUX4_GPIO_100K_PU]	= ADC5_CHAN_TEMP(0, SCALE_HW_CALIB_THERM_100K_PU_PM7)
+> +	[ADC5_GEN4_AMUX5_GPIO_100K_PU]	= ADC5_CHAN_TEMP(0, SCALE_HW_CALIB_THERM_100K_PU_PM7)
+> +};
+> +
+>  static const struct adc5_data adc5_gen3_data_pmic = {
+>  	.full_scale_code_volt = 0x70e4,
+>  	.full_scale_code_raw = 0x4000,
+> @@ -448,15 +475,30 @@ static const struct adc5_data adc5_gen3_data_pmic = {
+>  			     16000, 32000, 64000, 128000 },
+>  };
+>  
+> +static const struct adc5_data adc5_gen4_data_pmic = {
+> +	.full_scale_code_volt = 0x70e4,
+> +	.full_scale_code_raw = 0xffff,
+> +	.default_decimation = ADC5_GEN4_DECIMATION_DEFAULT,
 
-> [ 49.478084][ T80] [main] 566215 iterations. [F:486394 S:79818 HI:143797]
-> [ 49.478096][ T80]
-> [ 49.509141][ T1] Mem-Info:
-> [ 49.511790][ T1] active_anon:2374 inactive_anon:19302 isolated_anon:0
-> [ 49.511790][ T1] active_file:0 inactive_file:0 isolated_file:0
-> [ 49.511790][ T1] unevictable:89077 dirty:0 writeback:0
-> [ 49.511790][ T1] slab_reclaimable:13200 slab_unreclaimable:4886
-> [ 49.511790][ T1] mapped:9132 shmem:5057 pagetables:273
-> [ 49.511790][ T1] sec_pagetables:0 bounce:0
-> [ 49.511790][ T1] kernel_misc_reclaimable:0
-> [ 49.511790][ T1] free:603082 free_pcp:0 free_cma:0
-> [ 49.511790][ T1] active_anon:2374 inactive_anon:19302 isolated_anon:0
-> [ 49.511790][ T1] active_file:0 inactive_file:0 isolated_file:0
-> [ 49.511790][ T1] unevictable:89077 dirty:0 writeback:0
-> [ 49.511790][ T1] slab_reclaimable:13200 slab_unreclaimable:4886
-> [ 49.511790][ T1] mapped:9132 shmem:5057 pagetables:273
-> [ 49.511790][ T1] sec_pagetables:0 bounce:0
-> [ 49.511790][ T1] kernel_misc_reclaimable:0
-> [ 49.511790][ T1] free:603082 free_pcp:0 free_cma:0
-> [ 49.511790][ T1] active_anon:2374 inactive_anon:19302 isolated_anon:0
-> [ 49.511790][ T1] active_file:0 inactive_file:0 isolated_file:0
-> [ 49.511790][ T1] unevictable:89077 dirty:0 writeback:0
-> [ 49.511790][ T1] slab_reclaimable:13200 slab_unreclaimable:4886
-> [ 49.511790][ T1] mapped:9132 shmem:5057 pagetables:273
-> [ 49.511790][ T1] sec_pagetables:0 bounce:0
-> [ 49.511790][ T1] kernel_misc_reclaimable:0
-> [ 49.511790][ T1] free:603082 free_pcp:0 free_cma:0
-> [ 49.540078][ T1] Node 0 active_anon:9496kB inactive_anon:77208kB active_file:0kB inactive_file:0kB unevictable:356308kB isolated(anon):0kB isolated(file):0kB mapped:36528kB dirty:0kB writeback:0kB shmem:20228kB kernel_stack:640kB pagetables:1092kB sec_pagetables:0kB all_unreclaimable? no Balloon:0kB gpu_active:0kB gpu_reclaim:0kB
-> [ 49.559797][ T1] Normal free:725372kB boost:0kB min:3456kB low:4320kB high:5184kB reserved_highatomic:0KB free_highatomic:0KB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:8168kB writepending:0kB zspages:0kB present:904816kB managed:850976kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
-> [ 49.578804][ T1] lowmem_reserve[]: 0 17503 17503
-> [ 49.583423][ T1] Normal: 174kB (UM) 58kB (UM) 516kB (UM) 432kB (M) 564kB (UME) 16128kB (UME) 13256kB (UME) 11512kB (UM) 131024kB (UM) 62048kB (UM) 168*4096kB (M) = 725372kB
-> [ 49.610167][ T1] 94107 total pagecache pages
-> [ 49.611470][ T1] 786302 pages RAM
-> [ 49.612475][ T1] 560098 pages HighMem/MovableOnly
-> [ 49.616779][ T1] 13460 pages reserved
-> [ 49.617982][ T1] ptm ptm2: ldisc open failed (-12), clearing slot 2
-> [ 49.626959][ T1] init: Failed to create pty - disabling logging for job
-> [ 49.629022][ T1] init: Temporary process spawn error: Cannot allocate memory
-> [ 49.646968][ T1] init: tty2 main process (1383) terminated with status 1
-> [ 49.649001][ T1] init: tty2 main process ended, respawning
-> [ 49.655606][ T1] init: tty6 main process (1386) terminated with status 1
-> [ 49.660402][ T1] init: tty6 main process ended, respawning
-> [ 50.484648][ T80] [main] 584268 iterations. [F:501901 S:82364 HI:148089]
+The sashiko feedback on this is interesting.  The dt binding indeed has a default
+of '2' rather than this which is defined as '1'.
 
--- 
-Cheers,
-Harry / Hyeonggon
+If that is intentional you need to update the dt-binding to reflect that.
+
+> +	.adc_chans = adc5_gen4_chans_pmic,
+> +	.info = &adc5_gen3_info,
+> +	.decimation = (unsigned int [ADC5_DECIMATION_SAMPLES_MAX])
+> +			   { 85, 340, 1360 },
+> +	.hw_settle_1 = (unsigned int [VADC_HW_SETTLE_SAMPLES_MAX])
+> +			   { 15, 100, 200, 300,
+> +			     400, 500, 600, 700,
+> +			     1000, 2000, 4000, 8000,
+> +			     16000, 32000, 64000, 128000 },
+> +};
+
