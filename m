@@ -1,57 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798706135;
-	b=HMrd4rbA+7Lj/vgCOUw+LFkGuBSQJoSSaPadMS1EekitLDf4IAEocfvgPTwsvYWJGfmf
-	 wNFAd4fzO+kRKeFmCccNdlJ+Y0cPAGhy9ZCqHoMGT2iIeMy//rlUeMYphcP7PIoiaF5K+
-	 d9wHycrlaZC5EYP8vvfZfnJHTw9mC3Tbwt6bgPFa3mf47Q+1ApUcoBmaTqRnV2vZ8QraD
-	 Dy37V8xhZ14JYEwmb0gDlfB45SsFtwWTMtF5URIrCLiN1vZ6EbT/zWK+54DLh3epKCC45
-	 MvNxCi3KG/1ARPpSRSy881yIKhTdJObage6eD6m5XTAMac6yjLOBDbX8i3TOz1rwwXA==
+	t=1798706161;
+	b=Q/YROUvLdYHN2d7+7mpqDITyeeTTcBmRMxq8TSREvpKOJOnYtUrEW6HytyoxXEXWGIns
+	 MIeWGRK8HhI/rv/nB8Kl0hRuhRM9ALMuL3YMYJRtXmGfqklV9j9G3zw9shmxI09Zos/6g
+	 XSHiYa6wAUSbM1IHnYQ3dzgTPRx6X2vMQalu28KOiy9k5NaAkvB4IL34lI45a79SOa/8k
+	 LhRLGTxDomZQZLcNNPy/WbFsz12OwfmMYjPtpRZ6TZHBtpbPfgKhve0ND6OKx5EAfu0NA
+	 SxEkTPph3wjToP3E6jixn8LteD3PuBZmEBB2/S2z3ha3AyHV2R9RLhSCnAt2+0SYmIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798706135;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=S99oPyu8zTDwnZNkZll22T+v4l84LQ7YkByVhjQ34t8=;
-	b=gZtONliPLbeo705HoVANiChEcqsp8m4qHdnOA0Yqua+irL8+lIBfrWqucWFvkrER/huS
-	 aHUF8N4tpguipA4UP1fEURVOi1v9mWoZROi5N4gPFg4uILWsyrLB0igBeDULOOngEpKiL
-	 V2n+ycYLal78B4/huZISEjCe7qHsS1oiULNzyYjiOstXC3unxE8jBGL3dPFtU/Mn8/t++
-	 RWNUUH0sHO1ovOghjeBalBUI0LtD9SCqW42NUYcB7hA63ob4XfTIzT4bC6oXwfuCG+cQh
-	 +g/+JIUM83br6psnIFfz7zZ36VfLdp2iC4CyV+hSAFsiCKMLgm3pevoF8f0tSlagd+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798706161;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=9c/5OFIf7yszNvnu11PG7teMxHFszST95ZZHdQD4WCM=;
+	b=sd6FtsvDZx/IlwMSROVCuH4FMyEIIKlWif/Z+uXCPO0DzVc5WF1uxQuLTcUzVNpoSYU4
+	 PQx3ZmTlaw/S6uiknMDXbU4cefzQDMS0z8n3B0neVRIQHP2ncvF/YAv9z3teMvYbkKGaR
+	 C3s96LpOTRA7O+rEZqbld1wY+ihlnpZjgP7rOb1GklSBW+DxKkvVaLN4Ti+fPqWzo1wC+
+	 t6l9DxdqZHsdQ0/O0VsyXsu3pDlErRI/Wf19a47/v8XsnF3xO3EJ7CYf5BJq71xdtf4A2
+	 GbTL8pjAoIp7BeTqtoozQF9O44zPdOG81qr1INK+/vYBOwcYJ5ZKYvqhWIZqvgIUnTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0rBjAM5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EPPegeiL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 504CC606A68F;
-	Thu, 31 Dec 2026 08:35:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB30606A683;
+	Thu, 31 Dec 2026 08:36:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0rBjAM5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B925C1F000DB;
-	Thu, 31 Dec 2026 08:35:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EPPegeiL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3354B1F000DB;
+	Thu, 31 Dec 2026 08:36:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798706135;
-	bh=S99oPyu8zTDwnZNkZll22T+v4l84LQ7YkByVhjQ34t8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=B0rBjAM5y2p5RWtYxVhq1T2aLHZPJ4GSTng31v3m2zd+a9dybMg0OTmhTheZyYR3H
-	 CuiuMMtlJywwWzzM70gPhe91w8eP5J+z2JmsAhW5ve2jppJmpJucSOqZD3IpTniTKy
-	 fTNsP77jWFhRJU33QBeVKIDsdeyQZ5LnQkowUFM7t39oBQD8AIsbzGqmZn0neulD/U
-	 QEF5aRhNMaUvKnUFMQ9Ek18lSqwLnQJLQuG/Jb0NyL8UrDgY1s8Q6uqtsYLrviBeiO
-	 IkMosBtCIlXXlV1VCTTXVu6Ui9mMxp5i/qFIvs5Gmi/l1PvozdXoJFDivmIhk3lwDm
-	 es8uNB7dzDdSA==
-Message-ID: <sashiko-outbox-293737@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v11 2/2] net: stmmac: fix MAC safety IRQ storm
- before handler registration
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Hongmei Xu" <hongmei.xu@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-rt-devel@lists.linux.dev, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261230-stmmac-safety-fixes-v11-2-d6d144db9c69@oss.qualcomm.com>
-References: <20261230-stmmac-safety-fixes-v11-0-d6d144db9c69@oss.qualcomm.com>
- <20261230-stmmac-safety-fixes-v11-2-d6d144db9c69@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798706160;
+	bh=9c/5OFIf7yszNvnu11PG7teMxHFszST95ZZHdQD4WCM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=EPPegeiLwO73Vr/BYxAiVrExFhz+zzqg33HdtaK3fCUZf3g2NPHDh1JziJuPHpRUq
+	 suyzr725jI7JdQozAl4Mod8V6sxuF1sMVNydC1rNWyvJ/WmJ/FZoLBqQbmOhBf8SMf
+	 bSWdL/bzouh57qHpStnseYspoKr3cK3poVX28L7MIqgGEuevGwW1pp8WZ8o77cchs6
+	 DftRIleQ0a7GSf1gQ8s4aAWL3020wp9N+afJjFa6bgMum4Rw5eclIiiw0LqRDOkFKA
+	 npamzZMS2Wda0taVepMzvzYTGSxBcucLC97Uo5XK9/dvU67R9ixGU2nedixHYYT57e
+	 VUJWMoVDhz2gQ==
+Subject: Re: [PATCH net] page_pool: fix wrong KMSAN warning for new pages
+From: netdev-bot+sashiko@kernel.org
+To: kanishk25249@iiitd.ac.in
+Cc: kuba@kernel.org, pabeni@redhat.com, davem@davemloft.net,
+ edumazet@kernel.org, hawk@kernel.org, ilias.apalodimas@linaro.org,
+ willemb@google.com, horms@kernel.org, almasrymina@google.com,
+ glider@google.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ kasan-dev@googlegroups.com,
+ syzbot+0be490756ab5ac6cbbb2@syzkaller.appspotmail.com
+Date: Thu, 31 Dec 2026 08:35:59 +0000
+Message-ID: <179870615976.2435140.11161061195093685950@kernel.org>
+In-Reply-To: <20261228083532.666909-1-kanishk25249@iiitd.ac.in>
+References: <20261228083532.666909-1-kanishk25249@iiitd.ac.in>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,194 +65,207 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 31 Dec 2026 08:35:34 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] net: stmmac: XDP reload cycles safety IRQs and races with
-  mac_link_up()
-- [Medium] net: stmmac: stmmac_xdp_open() carrier_on leaves safety
-  checkers off
-- [Medium] net: stmmac: unsynchronized safety status drain races with
-  safety ISR
-- [Medium] net: stmmac: dwxgmac3_safety_feat_config() omits DCACHE ECC
-  disable bit
+Thank you for your contribution! Sashiko AI review found 6 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 1 · Low: 5
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] page_pool: kmsan_unpoison_memory() masks DMA_BIDIRECTIONAL
+  uninit leak
+- [Low] The Fixes: tag names c153da399354 ("netdevsim: support devmem RX
+  and TX bindings", Oct 2026), but the behaviour being fixed is in…
+- [Low] In page_pool_dma_map() (net/core/page_pool.c), the patch inserts
+  the KMSAN comment and the kmsan_unpoison_memory() call between the…
+- [Low] The new comment in page_pool_dma_map()
+  (net/core/page_pool.c:558), "New pages are blank on purpose: the…
+- [Low] page_pool: redundant KMSAN unpoison for DMA_FROM_DEVICE in
+  page_pool_dma_map()
+- [Low] page_pool: unconditional page_address() call in
+  page_pool_dma_map()
+
 --
 
-commit ad0e5aeee966b15d10dec74acd205b122cf98835
-Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+page_pool: fix wrong KMSAN warning for new pages
 
-net: stmmac: fix MAC safety IRQ storm before handler registration
+This commit calls kmsan_unpoison_memory() on newly allocated pages in
+page_pool_dma_map() before they are passed to dma_map_page_attrs(). This
+avoids a KMSAN warning for DMA_BIDIRECTIONAL page pools, where the
+uninitialized contents are checked at map time.
 
-This commit disables and drains the FuSa safety checkers during
-stmmac_hw_setup() and stmmac_mac_link_down(), re-enabling them in
-stmmac_mac_link_up(), and moves phylink_start() in __stmmac_open() after
-IRQ registration.
+Closes: https://syzkaller.appspot.com/bug?extid=0be490756ab5ac6cbbb2
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h b/drivers/net=
-/ethernet/stmicro/stmmac/dwxgmac2.h
-> index 0107c15e1d390..c1db3f34b862f 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
-> @@ -279,6 +279,14 @@
->  #define XGMAC_ADDR			GENMASK(9, 0)
->  #define XGMAC_MTL_RXP_IACC_DATA		0x000010b4
->  #define XGMAC_MTL_ECC_CONTROL		0x000010c0
-> +#define XGMAC_MTL_ECC_CONTROL_MTXED	BIT(0)   /* MTL Tx FIFO ECC Checker =
-Disable */
-> +#define XGMAC_MTL_ECC_CONTROL_MRXED	BIT(1)   /* MTL Rx FIFO ECC Checker =
-Disable */
-> +#define XGMAC_MTL_ECC_CONTROL_MGCLED	BIT(2)   /* MTL GCL ECC Checker Dis=
-able */
-> +#define XGMAC_MTL_ECC_CONTROL_MRXPED	BIT(3)   /* MTL Rx Parser ECC Check=
-er Disable */
-> +#define XGMAC_MTL_ECC_CONTROL_TSOED	BIT(4)   /* TSO Memory ECC Checker D=
-isable */
-> +/* BIT(5) is reserved */
-> +#define XGMAC_MTL_ECC_CONTROL_HDMAED	BIT(6)   /* HDMA ECC Checker Disabl=
-e */
-> +#define XGMAC_MTL_ECC_CONTROL_RXFED	BIT(16)  /* MAC RXF Memory ECC Check=
-er Disable */
->  #define XGMAC_MTL_SAFETY_INT_STATUS	0x000010c4
+> Fixes: c153da399354 ("netdevsim: support devmem RX and TX bindings")
 
-[Severity: Medium]
-Does leaving BIT(5) unset in XGMAC_MTL_ECC_CONTROL leave the DMA Descriptor
-Cache (DCACHE) ECC checker enabled on DWXGMAC3 cores synthesized with it?
+[Severity: Low]
+Is this the right commit for the Fixes: tag? The behavior being fixed looks
+generic to page_pool and older than the netdevsim change.
 
-dwxgmac3_safety_feat_config() enables XGMAC_DCEIE alongside XGMAC_TCEIE in
-XGMAC_DMA_ECC_INT_ENABLE, and dwxgmac3_dma_errors[] decodes uncorrectable
-and address-mismatch DCACHE errors (DAMS, DUES) right after TSO errors.
-Because clearing XGMAC_DMA_ECC_INT_ENABLE only masks correctable errors,
-uncorrectable DCACHE faults can keep asserting the safety IRQ during
-stmmac_hw_setup() and while the link is down, defeating the IRQ-storm fix.
+The warning comes from the DMA_BIDIRECTIONAL case in
+mm/kmsan/hooks.c:kmsan_handle_dma_page(), which checks the memory before
+unpoisoning it:
 
-Synopsys coreConsultant databooks mark control bits for unsynthesized
-memories as reserved, so it may be worth checking whether BIT(5) (or
-another bit) disables the DCACHE ECC checker on DCACHE-enabled cores.
+	case DMA_BIDIRECTIONAL:
+		kmsan_internal_check_memory((void *)addr, size,
+					    /*user_addr*/ NULL, REASON_ANY);
+
+That check was added by 7ade4f10779c ("dma: kmsan: unpoison DMA mappings")
+in 2022.
+
+Any driver using PP_FLAG_DMA_MAP with DMA_BIDIRECTIONAL on a KMSAN kernel
+appears able to reach it through page_pool_dma_map(). One example is
+drivers/net/vmxnet3/vmxnet3_drv.c:vmxnet3_create_pp() with an XDP program
+attached:
+
+	.dma_dir = xdp_prog ? DMA_BIDIRECTIONAL : DMA_FROM_DEVICE,
+
+In c153da399354, the netdevsim pool was already DMA_BIDIRECTIONAL. That
+commit only added PP_FLAG_DMA_MAP | PP_FLAG_DMA_SYNC_DEV, which made the
+existing check reachable from netdevsim.
+
+Could the tag name the commit that introduced the KMSAN check, or could the
+changelog say that the problem is generic to page_pool?
+
+> diff --git a/net/core/page_pool.c b/net/core/page_pool.c
+> index 1d97e1028c6e4..8827a4ca63170 100644
+> --- a/net/core/page_pool.c
+> +++ b/net/core/page_pool.c
 
 [ ... ]
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
-net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 725479c0fdc67..02d9616b544d4 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-
-[ ... ]
-
->  static void stmmac_mac_link_down(struct phylink_config *config,
->  				 unsigned int mode, phy_interface_t interface)
->  {
->  	struct stmmac_priv *priv =3D netdev_priv(to_net_dev(config->dev));
-> =20
->  	stmmac_mac_set(priv, priv->ioaddr, false);
+> @@ -553,6 +554,11 @@ static bool page_pool_dma_map(struct page_pool *pool, netmem_ref netmem, gfp_t g
+>  	 * into page private data (i.e 32bit cpu with 64bit DMA caps)
+>  	 * This mapping is kept for lifetime of page, until leaving pool.
+>  	 */
 > +
-> +	stmmac_safety_feat_configuration(priv, false);
-> +
->  	if (priv->dma_cap.eee)
->  		stmmac_set_eee_pls(priv, priv->hw, false);
+> +	/* New pages are blank on purpose: the device fills them later. */
 
 [Severity: Medium]
-Can the W1C safety status drain in stmmac_safety_feat_configuration() race
-with the safety interrupt handler while safety IRQs are still active?
+Is this KMSAN warning really wrong? The page contents look like they can
+reach the device, so this seems to hide the report rather than address
+what it points at.
 
-stmmac_mac_link_down() (as well as stmmac_mac_link_up() when
-plat->safety_feat_cfg is non-NULL, and stmmac_resume() -> stmmac_hw_setup())
-drains the detail W1C status registers in dwmac5_safety_feat_config() and
-dwxgmac3_safety_feat_config() without a lock shared with the safety ISR or
-a synchronize_irq() barrier:
+__page_pool_alloc_page_order() and __page_pool_alloc_netmems_slow()
+don't add __GFP_ZERO, so unless init_on_alloc or init_on_free is enabled
+the pages can hold stale kernel or user data. For a DMA_BIDIRECTIONAL
+pool that data is then exposed in page_pool_dma_map():
 
-CPU0 (workqueue/process)          CPU1 (<hardirq>)
-stmmac_mac_link_down()            stmmac_safety_interrupt()
-  stmmac_safety_feat_config()       stmmac_safety_feat_irq_status()
-                                      mtl =3D readl(MTL_SAFETY_INT_STATUS)
-    val =3D readl(MTL_ECC_INT_STATUS)
-    writel(val, MTL_ECC_INT_STATUS) <-- clears detail status
-                                      handle_mtl_err()
-                                        reads 0 (no log, no sstats)
-                                      ret |=3D !corr
-                                      stmmac_global_err() <-- unlogged reset
+  - With an IOMMU, dma_info_to_prot() in drivers/iommu/dma-iommu.c
+    returns IOMMU_READ | IOMMU_WRITE, so the device can read the page
+    while it is mapped. This includes untrusted devices.
 
-When this happens during __stmmac_release() -> phylink_stop() ->
-stmmac_mac_link_down() (before stmmac_free_irq()), stmmac_reset_subtask()
-runs after rtnl_unlock() and calls dev_close() and dev_open() without
-checking netif_running(), unexpectedly reopening a closed interface.
+  - With swiotlb, swiotlb_tbl_map_single() copies the page into the
+    bounce buffer at map time, even with DMA_ATTR_SKIP_CPU_SYNC.
+    page_pool_dma_sync_for_device() can then copy up to pool->p.max_len
+    bytes again through __swiotlb_sync_single_for_device(). In a
+    confidential guest that buffer is shared with the host.
 
-If CPU0 drains a latched uncorrectable fault before a pending ISR reads the
-summary register, the fault is silently dropped without logging, sstats
-accounting, or recovery.  Without synchronize_irq(), an in-flight safety
-ISR can also keep running after stmmac_mac_link_down() returns while
-stmmac_suspend() proceeds to clock or power gating.
+The exposure itself predates this patch, and kmsan_handle_dma_page()
+already unpoisons the memory after its check, so KMSAN coverage after
+mapping doesn't change. But the map-time check is what reports the
+problem, and this call silences it for every DMA_BIDIRECTIONAL page_pool
+user, not only netdevsim.
 
-Serializing safety register accesses with an IRQ-safe spinlock shared with
-the safety ISR and synchronizing the safety IRQ before power-down would
-avoid these races.
+Is this exposure considered acceptable for page_pool? If so, could the
+changelog say that and explain why, instead of saying the contents are
+not being sent to the device? If not, would it be better to zero new
+pages for DMA_BIDIRECTIONAL pools, or to use DMA_FROM_DEVICE in pools
+that never transmit from these pages?
 
-> @@ -1190,6 +1218,8 @@ static void stmmac_mac_link_up(struct phylink_confi=
-g *config,
->  				   phy_modes(interface), speed, ERR_PTR(ret));
->  	}
-> =20
-> +	stmmac_safety_feat_configuration(priv, true);
+[Severity: Low]
+This isn't a functional problem, but is this comment in page_pool_dma_map()
+(net/core/page_pool.c) accurate?
+
+The pages are uninitialized rather than blank. __page_pool_alloc_page_order()
+and __page_pool_alloc_netmems_slow() allocate with the caller's gfp and don't
+add __GFP_ZERO, so the pages may hold stale data.
+
+The device also doesn't necessarily fill them. In the netdevsim pp_hold test,
+nsim_pp_hold_write() only allocates, holds and returns the page.
+page_pool_init() also documents that these pages can be used for sending:
+
+	/* DMA direction is either DMA_FROM_DEVICE or DMA_BIDIRECTIONAL.
+	 * DMA_BIDIRECTIONAL is for allowing page used for DMA sending,
+	 * which is the XDP_TX use-case.
+	 */
+
+The comment also doesn't mention why the call is needed, which is the KMSAN
+check done at map time for DMA_BIDIRECTIONAL. For DMA_FROM_DEVICE, the only
+other direction page_pool accepts, kmsan_handle_dma_page() already unpoisons
+without checking.
+
+Could the comment say that the contents are uninitialized, that nothing
+meaningful is being sent at map time, and that the unpoison avoids the
+DMA_BIDIRECTIONAL map-time check?
+
+> +	kmsan_unpoison_memory(page_address(netmem_to_page(netmem)),
+> +			      PAGE_SIZE << pool->p.order);
 > +
->  	stmmac_mac_set(priv, priv->ioaddr, true);
->  	if (priv->dma_cap.eee)
->  		stmmac_set_eee_pls(priv, priv->hw, true);
+>  	dma = dma_map_page_attrs(pool->p.dev, netmem_to_page(netmem), 0,
 
-[Severity: Medium]
-Can stmmac_mac_link_up() re-enable the safety checkers while
-stmmac_xdp_set_prog() has unregistered the safety IRQs?
+[Severity: Low]
+This isn't a bug, but does this add work to page_pool_dma_map() when
+CONFIG_KMSAN is disabled?
 
-stmmac_xdp_set_prog() cycles stmmac_xdp_release() and stmmac_xdp_open()
-under rtnl_lock() without stopping phylink, while phylink_resolve() runs
-stmmac_mac_link_up() asynchronously without rtnl_lock():
+The !CONFIG_KMSAN stub of kmsan_unpoison_memory() in
+include/linux/kmsan-checks.h is an empty static inline function, not a
+macro, so its arguments are still evaluated.
 
-CPU0 (rtnl_lock)                  CPU1 (phylink_resolve)
-stmmac_xdp_set_prog()
-  stmmac_xdp_release()
-    stmmac_free_irq()
-    netif_carrier_off(dev)
-                                  stmmac_mac_link_up()
-                                    stmmac_safety_feat_configuration(...,
-                                                                     true)
-                                      <-- arms checkers without safety IRQ
-  stmmac_xdp_open()
-    stmmac_request_irq()          <-- safety IRQ can storm immediately
+On 32-bit CONFIG_HIGHMEM kernels that use HASHED_PAGE_VIRTUAL,
+page_address() is an out-of-line function in mm/highmem.c. The compiler
+can't drop that call even though the result is unused, so each newly
+mapped page pays for it on architectures that don't support KMSAN at
+all.
 
-As noted in the commit message, stmmac_xdp_release() also already frees the
-safety IRQs without disabling active checkers when the link is up, and
-stmmac_xdp_open() re-requests them without masking or draining latched
-status first.
+netmem_to_page() also contains a WARN_ON_ONCE(), and it is now expanded
+twice in this function, once here and once for dma_map_page_attrs().
 
-[ ... ]
+The cost is small next to the page allocation and the DMA mapping, but
+it looks easy to avoid. Could the function do the conversion once, with
+something like struct page *page = netmem_to_page(netmem), use that for
+both calls, and put the unpoison under IS_ENABLED(CONFIG_KMSAN)?
 
-> @@ -3798,8 +3811,10 @@ static int stmmac_hw_setup(struct net_device *dev)
->  			goto clk_unblock;
->  	}
-> =20
-> -	/* Initialize Safety Features */
-> -	stmmac_safety_feat_configuration(priv);
-> +	/* Disable and drain FuSa HW before IRQ registration to prevent
-> +	 * a default-enabled safety IRQ storm during request_irq().
-> +	 */
-> +	stmmac_safety_feat_configuration(priv, false);
-> =20
->  	ret =3D stmmac_rx_ipc(priv, priv->hw);
+[Severity: Low]
+This isn't a functional problem, but does this call need to run for
+DMA_FROM_DEVICE pools?
 
-[Severity: Medium]
-Does disabling safety features in stmmac_hw_setup() cause a regression where
-all FuSa checkers stay permanently disabled after an XDP program is attached
-or detached while the link is down?
+page_pool_init() accepts both DMA_FROM_DEVICE and DMA_BIDIRECTIONAL with
+PP_FLAG_DMA_MAP, and page_pool_dma_map() now unpoisons the pages in both
+cases. For DMA_FROM_DEVICE, kmsan_handle_dma_page() never checks the
+memory and only unpoisons it:
 
-With stmmac_mac_link_up() now the sole place that enables safety checkers,
-attaching or detaching an XDP program on a running interface while the
-physical link is down runs stmmac_xdp_open(), which unconditionally calls
-netif_carrier_on(dev).  When the physical link later comes up,
-phylink_resolve() checks phylink_link_is_up() (which reads
-netif_carrier_ok(pl->netdev)), sees cur_link_state already true, and skips
-stmmac_mac_link_up(), leaving all safety checkers off until a later
-link-down/link-up transition.
+	case DMA_FROM_DEVICE:
+		kmsan_internal_unpoison_memory((void *)addr, size,
+					       /*checked*/ false);
+		break;
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-stmmac-saf=
-ety-fixes-v11-0-d6d144db9c69@oss.qualcomm.com?part=3D2
+So there is no warning to avoid in that direction, and
+kmsan_internal_set_shadow_origin() ends up writing the shadow and origin
+metadata twice for the whole PAGE_SIZE << pool->p.order range on each
+new allocation. This only costs time on CONFIG_KMSAN kernels, but
+DMA_FROM_DEVICE is the usual direction for RX-only pools.
+
+The changelog only describes a DMA_BIDIRECTIONAL problem. Could the call
+be made conditional on pool->p.dma_dir == DMA_BIDIRECTIONAL? That would
+also make it clearer in the code why the unpoison is there.
+
+[Severity: Low]
+This isn't a bug, but could the KMSAN block go above the existing "Setup DMA
+mapping: ..." comment in page_pool_dma_map() (net/core/page_pool.c)?
+
+That comment describes the dma_map_page_attrs() call and used to sit directly
+above it. With this change it is followed by a blank line, a second unrelated
+comment and the kmsan_unpoison_memory() call, and the mapping call no longer
+has a comment next to it.
+
+>  				 (PAGE_SIZE << pool->p.order), pool->p.dma_dir,
+>  				 DMA_ATTR_SKIP_CPU_SYNC |
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228083532.666909-1-kanishk25249%40iiitd.ac.in
