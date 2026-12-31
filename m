@@ -1,72 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798686954;
-	b=KIsd8v7qU9G4hUvb2NSRjRE2K/VUWnBOTMW/JhtT21k+3WEMwAwsGntcJhKgg3PjtYRf
-	 BrgbvqKsx/nzHH6cG4DCYUXQoQDYOn/snQv1+OH8Ul6RpDXFiew22miAUmJpGaTQehBPO
-	 zBnQ/ARhTSGBN/61piLTO9CeSKcKgJXw8SH6SSSuP713hNTkJr/mAcPAmgMYdVvBkpvdM
-	 kXYyVIce8hexhBHECpcF2UAnpgNcMB9lRx6MWmEzWrKlLRSug5rtmt3PVRiI4GLoOsPrw
-	 VjssPQii3qr7nr6O34HuSm9ta0DlAboEiiK4Fg5vAOOz+JoONOWK22GjWkBiEazlU+A==
+	t=1798686980;
+	b=2bMexWj4/Ssa4mJCgiACwt60OG1fYOpv3Ur+VO+TJkCS9OycL9xpoa0Eq5dxkGVjfwmj
+	 vfqh2JoUKmjNWQ5oOE/L2fZc6IS1wb0dv4UR5H7YHKBaUqJ2vgBz4uuJh7rJcTQ0UpETQ
+	 QWLbuTcgiJkKJHOQwfH8kz251hdFUHWeUX0LQV7fwBZdLtaZbz0O80A1eN7O7+iwy2aKF
+	 VWXbev3M/Tp0aZcNM82TEtitN6U8G029iC2YG0yjf9PrCnyzvci0YpB2LhupEAJIwJUog
+	 YvYZFXM81srAgu+9+reXHbqLF3R9J5qFxg0MDjyXHdvieRRfM6XqeR1VUCbkCUc7QmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798686954;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=mOqIVcu8bNDCnwjlk9M5knelQ/yrZhSJPfXiuVgxY9c=;
-	b=BBa4WwaEg2TvEAyjHuQ1Tfg9QPdWwoRO5xhAh3hfktW6GSZVsp5tqdYR4dkRRHZrrM4n
-	 0LlFjpxIbUF0CjOuz0sVikmJReP3fmOQY0rT6VrPO2T3EM9qhp1ZvQhB3m3IHtzeIj5tK
-	 92Q7CvRRYAcYLjdUAa65gIStRW1VnI0zGC5l8R+BE2SZrPNtW9RPUsFu0KbCP7w9o+YY0
-	 NrEoe2b5PMfPuKsdgHOI/rgvdtjxld2dJOUq00Ol63DkyP42BZDc+SRx8m0KQKiOzUOqd
-	 dZ4M1gcxg1HJ4x0fcXqnaortiOMsk3vM5EawVL50qHllDb8OOp1ZRez6sy1nI1W/rjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798686980;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=ULvEtl/mOVerqv1z64mLU+EbCmqTbx4gUy8HDgufDlc=;
+	b=vkO8afmAG3mCd+/XxXYmsiX9o2HAg6E4I+WFyLa6BJbZoKPXB3+MD1E7uSQM+JTk3Rph
+	 Y433O3DaYzfQY5pnICzmI8TDVi6vLzyaBxnmORXVv1Y1VG+8obEnldlENXWai8goCLmgi
+	 gZNusZbAuDukUUFjTMGpuoHwf6Tn3Xj+Vf6P5RyLj9no8iE2dMvjC1NpI3zy+vf5PTA8u
+	 yXFc8ihpUhvSw1qKnBmwPdYf1GSAuocRrdBCiFmy9G2LQ2asiwZlxnMl+tjt4vgNxIDoX
+	 0sDR2mMAilD7uszl0V7sJrWwYlM3NiaFgMQ8cK3KKl5NodrG8uKs1TvSUeJ7NDPSpvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cnhSOGK2;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=smJ9LUm1;
+	arc=none smtp.remote-ip=43.163.128.44
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.44])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1834606A683;
-	Thu, 31 Dec 2026 03:15:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1834606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67B76606A31F;
+	Thu, 31 Dec 2026 03:16:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67B76606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cnhSOGK2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798686954; x=1830222954;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=mOqIVcu8bNDCnwjlk9M5knelQ/yrZhSJPfXiuVgxY9c=;
-  b=cnhSOGK2cIjKf3W40LDT8cJDYLUXkGwggWQd87KSEERGFI6FsLPd5ua3
-   oP/ZKQ8VI6/O8BHty1tY2iVlAK5kfgHTu3+bOlSxIeIAbKM+CvDSk3V2P
-   LdGez/uEzmAAntWtj/1Gpj+M2vDJH8d7uXZERpaypugg/dbUfhXVfGczC
-   fuP9L6dGQ7HHzUOfAJT3XQZtQ48S9sNkjTEa+KmwMzz6yAa476ebh3mqV
-   GG+Ecb7jfRbxyUovIzA9joMu4zBDZAkVfuXoC0bY44rSxlgDNpBNboYAC
-   WAKARkUpIrgz89hR92gg5OjAGZWYPoTNWW9S1eoTzJUzighHqzVN+7IOX
-   w==;
-X-CSE-ConnectionGUID: rLQf/kc8SEG95rbUs6TyyQ==
-X-CSE-MsgGUID: GKNc3NkvSue1XDlgA5LgAQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7459857"
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7459857"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 19:15:53 -0800
-X-CSE-ConnectionGUID: xAnBDMBeSc+wnXm7CZXLDg==
-X-CSE-MsgGUID: tPfSL2eFSqSuG+xKLh+cbQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="20979302"
-Received: from linux.intel.com ([10.54.29.200])
-  by orviesa007.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 19:15:53 -0800
-Received: from [10.247.41.227] (unknown [10.247.41.227])
-	by linux.intel.com (Postfix) with ESMTP id 7A2EC20B8CEE;
-	Wed, 30 Dec 2026 19:15:50 -0800 (PST)
-Message-ID: <7e7ba530-3cde-4a50-82a3-9bcc493605db@linux.intel.com>
-Date: Thu, 31 Dec 2026 11:15:48 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=smJ9LUm1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798686975; bh=ULvEtl/mOVerqv1z64mLU+EbCmqTbx4gUy8HDgufDlc=;
+	h=From:To:Cc:Subject:Date;
+	b=smJ9LUm1QcT8e1+aeESNpV6tApTwz1TMsftrq8suowW127LWJZyF2FpxDN+6exntl
+	 CgLvs85wIuhz1ExXM9XiEDQgD2ieLJOLxXR27GOCV05gLaEqNozrHcVd4WH9HCkJJM
+	 NJ1I+q3wj6IkHBIEp2IL+Yu74gL90wWiNw6+b4UE=
+Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id 40CBE6D2; Thu, 31 Dec 2026 11:16:12 +0800
+X-QQ-mid: xmsmtpt1798686972tob2n63d5
+Message-ID: <tencent_DF373581E1668BC14C3CBA634AABB260C80A@qq.com>
+X-QQ-XMAILINFO: NGZp1yYNf7Y+qwyMWOja2O2MGwbgnJY36bknYzAwasZm/AKmqWLfhcJl+QCMbf
+	 zSpoj8fEBv7AoNxgaT9F6ud9QZGb9g0RijH5IbMWFphrG3WGK1Nph4vqpJqPN7GLhyoWXHVrWCuS
+	 4ZWns0+iWdZ2VZzWmVZ+Xtr6iKP8WSKjlHPBpr4EEcjxl2UUv157McDORGJeqSSGEAnrIbaDT2XX
+	 2M+3m2a1GyvaUuAeAanfgKcrBOui/cptl/b+vwmHnIgckQk+MZ/p8Klqv+0WPZwqqxmBG9fpF8Kf
+	 aZ1A+j5BfChOZtSOQY2XXfDGjV4ECL5Ta4H861nK0Bd3QVR1iAKnzwRy4pAe9XnXvxGGGBlLN1WK
+	 WFNnHXzR+6PcFrVuw4K/dYScre+JnamXpUJhQdf7RVIhL6ukNi/TMteldPx8UA6H7hFcObCPgcAx
+	 KWnLqf+INE1xpw7ezuvopldvvIlqNEjkYZoT30d+DVScGJWZeXLG08N/BIEb7fy7EUDCxm0HJyVL
+	 oez/or4FvDvDPGCHfPfNIQ8KXzKgBGdc+RVZL89vN4QwopBHYO1a+Jm9qoDxbr1fpZ3J/ZH843bp
+	 k2PjFvUjg+6N3aGLUcqVDMMLA2yAP0102450YSrKQ0SW2kEKDE5UDGapaL54ePZ8egjvkrbkroUs
+	 L4hNylfDGWOwUJF3nINkRoG0p7OL3g6DLR1DpfY6j+i7dLu/QpM1eASCS3MJvvpks9u5xKmxs0Fr
+	 Q/hNBXi4+nIidAm6WGoxHizkjRa9MHS48BrOFWo9vLjYJf7eEmmbgxdQEZXxRQuCgRxYrDFDBijp
+	 fr8sjxNHy+sNON46z8ydcG8bWDn6jrbIO0kfd6yALmy650nxJKwt46fQBWCD9+ZT0Ocoe+IxHKLD
+	 Tf+VlfJ7cqYeADr+hRwIkL0Y84jTd+WGrM19uA+cWFwT9UqPKKVy2mdiCjJVExIawLPwnLa6fXnJ
+	 RssriwSrUHQJJoLeqG4dTC0IE6XpRh3m3SXuFKJULGGbFRjt3E8G4RriTDsVAmGo+ctx80j2c8Ff
+	 d4ktIaodQXSHnVpb8p/TGmzpspTFi/YNdiKDER4qPSpOO/X13n
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+From: Shuai Liu <847807867@qq.com>
+To: linux-raid@vger.kernel.org
+Cc: song@kernel.org,
+	yukuai@fygo.io,
+	magiclinan@didiglobal.com,
+	nixiao@fygo.io,
+	neil@brown.name,
+	greg@kroah.com,
+	akpm@linux-foundation.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+d79e961d58a0236e3d78@syzkaller.appspotmail.com
+Subject: [PATCH v2] md: only compare against a reference rdev with a loaded superblock
+Date: Thu, 31 Dec 2026 11:16:12 +0800
+X-OQ-MSGID: <20261231031612.1443819-1-847807867@qq.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,117 +83,153 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/5] pps: generators: cancel TIO timer outside spinlock
-To: Rodolfo Giometti <giometti@enneenne.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Thomas Gleixner <tglx@kernel.org>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, david.zage@intel.com,
- weifeng.voon@intel.com, hong.aun.looi@intel.com,
- christopher.s.hall@intel.com, khai.wen.tan@intel.com,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261224170008.2261788-1-khai.wen.tan@linux.intel.com>
- <20261224170008.2261788-5-khai.wen.tan@linux.intel.com>
- <b01b8eab-1b16-415c-98d2-8ba3a6b9b277@enneenne.com>
-Content-Language: en-US
-From: KhaiWenTan <khai.wen.tan@linux.intel.com>
-In-Reply-To: <b01b8eab-1b16-415c-98d2-8ba3a6b9b277@enneenne.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/29/2026 8:16 PM, Rodolfo Giometti wrote:
-> On 24/12/2026 17:59, KhaiWenTan wrote:
->> From: Voon Weifeng <weifeng.voon@intel.com>
->>
->> Disabling the TIO PPS generator through sysfs or PPS_GEN_SETENABLE
->> can hang if the timer callback is running on another CPU.
->>
->> pps_tio_gen_enable() calls hrtimer_cancel() while holding tio->lock.
->> If the callback is waiting for that lock, hrtimer_cancel() waits for
->> the callback to finish, but the callback cannot proceed until the
->> caller releases the lock.
->>
->> Cancel the timer before taking tio->lock in pps_tio_gen_enable().
->> Use the same ordering in pps_gen_tio_remove() by taking the lock
->> around pps_tio_disable() after cancelling the timer.
->>
->> Fixes: c89755d1111f ("pps: generators: Add PPS Generator TIO Driver")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Voon Weifeng <weifeng.voon@intel.com>
->> Signed-off-by: KhaiWenTan <khai.wen.tan@linux.intel.com>
->> ---
->>   drivers/pps/generators/pps_gen_tio.c | 11 +++++++++--
->>   1 file changed, 9 insertions(+), 2 deletions(-)
->>
->> diff --git a/drivers/pps/generators/pps_gen_tio.c b/drivers/pps/generators/pps_gen_tio.c
->> index c6d41fb2105f4..30b5682642053 100644
->> --- a/drivers/pps/generators/pps_gen_tio.c
->> +++ b/drivers/pps/generators/pps_gen_tio.c
->> @@ -167,20 +167,24 @@ static enum hrtimer_restart hrtimer_callback(struct hrtimer *timer)
->>   static int pps_tio_gen_enable(struct pps_gen_device *pps_gen, bool enable)
->>   {
->>   	struct pps_tio *tio = container_of(pps_gen->info, struct pps_tio, gen_info);
->> +	unsigned long flags;
->>   
->>   	if (!timekeeping_clocksource_has_base(CSID_X86_ART)) {
->>   		dev_err_once(tio->dev, "PPS cannot be used as clock is not related to ART");
->>   		return -ENODEV;
->>   	}
->>   
->> -	guard(spinlock_irqsave)(&tio->lock);
->> +	if (!enable)
->> +		hrtimer_cancel(&tio->timer);
->> +
->> +	spin_lock_irqsave(&tio->lock, flags);
-> 
-> Can you keep guard() here? The diff would be smaller, which is better
-> for stable. Something like this:
-> 
-> 	if (!enable)
-> 		hrtimer_cancel(&tio->timer);
-> 
-> 	guard(spinlock_irqsave)(&tio->lock);
-> 	if (enable && !pps_gen->enabled) {
-> 
->>   	if (enable && !pps_gen->enabled) {
->>   		pps_tio_direction_output(tio);
->>   		hrtimer_start(&tio->timer, first_event(tio), HRTIMER_MODE_ABS);
->>   	} else if (!enable && pps_gen->enabled) {
->> -		hrtimer_cancel(&tio->timer);
->>   		pps_tio_disable(tio);
->>   	}
->> +	spin_unlock_irqrestore(&tio->lock, flags);
->>   
->>   	return 0;
->>   }
->> @@ -233,9 +237,12 @@ static int pps_gen_tio_probe(struct platform_device *pdev)
->>   static void pps_gen_tio_remove(struct platform_device *pdev)
->>   {
->>   	struct pps_tio *tio = platform_get_drvdata(pdev);
->> +	unsigned long flags;
->>   
->>   	hrtimer_cancel(&tio->timer);
->> +	spin_lock_irqsave(&tio->lock, flags);
->>   	pps_tio_disable(tio);
->> +	spin_unlock_irqrestore(&tio->lock, flags);
-> 
-> And here:
-> 
-> 	hrtimer_cancel(&tio->timer);
-> 	scoped_guard(spinlock_irqsave, &tio->lock)
-> 		pps_tio_disable(tio);
-> 
->>   	pps_gen_unregister_source(tio->pps_gen);
->>   }
->>
+new_dev_store() and md_add_new_disk() (in the !mddev->raid_disks path)
+pick the first entry of mddev->disks as the reference device for the
+load_super() comparison without checking that its superblock has been
+loaded.
 
-Sure, will update this in v2.
+A device added with ADD_NEW_DISK on a not-yet-started 0.90 array is
+imported by md_import_device(dev, -1, 0), which skips superblock
+loading and leaves rdev->sb_page uninitialized (it is allocated with
+alloc_page(GFP_KERNEL)).  Since bind_rdev_to_array() prepends devices
+to mddev->disks, such a device ends up at the head of the list, and a
+subsequent write to md/new_dev makes super_90_load() read the
+uninitialized superblock of the reference device:
 
-Best Regards,
-KhaiWen
-> 
-> Ciao,
-> 
-> Rodolfo
-> 
+  BUG: KMSAN: uninit-value in super_90_load
+   super_90_load+0x1c0c/0x2300
+   new_dev_store+0x967/0xd90
+  Uninit was created at:
+   md_import_device+0x2f8/0xf00
+   md_add_new_disk+0x882/0x26b0
+
+Fix by choosing the first rdev with sb_loaded set as the reference
+device, and skipping the load_super() comparison when no such device
+exists (which behaves the same as when the array is empty).
+
+The refdev selection relies on a nonzero sb_loaded meaning that sb_page
+holds initialized content.  sync_sbs() breaks this for a not-yet-loaded
+spare on a non-degraded array: the first md_update_sb() bumps
+mddev->events to 1 and the spare matches "rdev->sb_events + 1 ==
+mddev->events" (nospares && raid_disk < 0), so the skip branch marks it
+sb_loaded = 2 without calling sync_super(), leaving sb_page
+uninitialized.  An unloaded spare has no superblock on disk to be up to
+date, so only take the skip branch when the superblock has actually
+been loaded, and let sync_super() populate the page otherwise
+(super_90_sync() zeroes the in-memory image before filling it).
+
+Fixes: 6d7ff7380b2e ("[PATCH] md: support adding new devices to md arrays via sysfs")
+Reported-by: syzbot+d79e961d58a0236e3d78@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=d79e961d58a0236e3d78
+Cc: stable@vger.kernel.org
+Signed-off-by: Shuai Liu <847807867@qq.com>
+---
+
+Changes in v2:
+  - Fix sync_sbs() marking an unloaded spare as sb_loaded=2 on a
+    non-degraded array, which broke the invariant relied upon by the
+    new refdev selection and left sb_page uninitialized (Sashiko)
+  - Add the "[PATCH]" prefix to the Fixes trailer to match the cited
+    commit's subject, as requested by checkpatch (Sashiko)
+  - Add Cc: stable tag so the fix gets backported to older kernels
+    (Greg KH's patch-bot)
+
+ drivers/md/md.c | 49 +++++++++++++++++++++++++++++++------------------
+ 1 file changed, 31 insertions(+), 18 deletions(-)
+
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index 73fe58cf261b..ac5b841c6c2c 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -1035,6 +1035,17 @@ static struct md_rdev *find_rdev(struct mddev *mddev, dev_t dev)
+ 	return NULL;
+ }
+ 
++static struct md_rdev *find_sb_loaded_rdev(struct mddev *mddev)
++{
++	struct md_rdev *rdev;
++
++	rdev_for_each(rdev, mddev)
++		if (rdev->sb_loaded)
++			return rdev;
++
++	return NULL;
++}
++
+ struct md_rdev *md_find_rdev_rcu(struct mddev *mddev, dev_t dev)
+ {
+ 	struct md_rdev *rdev;
+@@ -2847,10 +2858,11 @@ static void sync_sbs(struct mddev *mddev, int nospares)
+ 	 */
+ 	struct md_rdev *rdev;
+ 	rdev_for_each(rdev, mddev) {
+-		if (rdev->sb_events == mddev->events ||
+-		    (nospares &&
+-		     rdev->raid_disk < 0 &&
+-		     rdev->sb_events+1 == mddev->events)) {
++		if (rdev->sb_loaded &&
++		    (rdev->sb_events == mddev->events ||
++		     (nospares &&
++		      rdev->raid_disk < 0 &&
++		      rdev->sb_events+1 == mddev->events))) {
+ 			/* Don't update this superblock */
+ 			rdev->sb_loaded = 2;
+ 		} else {
+@@ -5007,14 +5019,16 @@ new_dev_store(struct mddev *mddev, const char *buf, size_t len)
+ 	if (mddev->persistent) {
+ 		rdev = md_import_device(dev, mddev->major_version,
+ 					mddev->minor_version);
+-		if (!IS_ERR(rdev) && !list_empty(&mddev->disks)) {
+-			struct md_rdev *rdev0
+-				= list_entry(mddev->disks.next,
+-					     struct md_rdev, same_set);
+-			err = super_types[mddev->major_version]
+-				.load_super(rdev, rdev0, mddev->minor_version);
+-			if (err < 0)
+-				goto out;
++		if (!IS_ERR(rdev)) {
++			struct md_rdev *rdev0 = find_sb_loaded_rdev(mddev);
++
++			if (rdev0) {
++				err = super_types[mddev->major_version]
++					.load_super(rdev, rdev0,
++						    mddev->minor_version);
++				if (err < 0)
++					goto out;
++			}
+ 		}
+ 	} else if (mddev->external)
+ 		rdev = md_import_device(dev, -2, -1);
+@@ -7682,7 +7696,7 @@ static int get_disk_info(struct mddev *mddev, void __user * arg)
+ 
+ int md_add_new_disk(struct mddev *mddev, struct mdu_disk_info_s *info)
+ {
+-	struct md_rdev *rdev;
++	struct md_rdev *rdev, *rdev0;
+ 	dev_t dev = MKDEV(info->major,info->minor);
+ 
+ 	if (mddev_is_clustered(mddev) &&
+@@ -7704,12 +7718,11 @@ int md_add_new_disk(struct mddev *mddev, struct mdu_disk_info_s *info)
+ 				PTR_ERR(rdev));
+ 			return PTR_ERR(rdev);
+ 		}
+-		if (!list_empty(&mddev->disks)) {
+-			struct md_rdev *rdev0
+-				= list_entry(mddev->disks.next,
+-					     struct md_rdev, same_set);
++		rdev0 = find_sb_loaded_rdev(mddev);
++		if (rdev0) {
+ 			err = super_types[mddev->major_version]
+-				.load_super(rdev, rdev0, mddev->minor_version);
++				.load_super(rdev, rdev0,
++					    mddev->minor_version);
+ 			if (err < 0) {
+ 				pr_warn("md: %pg has different UUID to %pg\n",
+ 					rdev->bdev,
+
+base-commit: c5360480e51870c5cfea65e6f15c1b84df485406
+-- 
+2.43.0
 
