@@ -1,75 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798683978;
-	b=hQn/JFkhiwgdu6wZvRxjsq+NIA5H2XaL/oz1fX4SiLTgf8oo8xhARYRo24osfExMZ1KG
-	 ajJNoULpUN8qrIuR7Q8UgOBi9GKuTj+d506zqPCw/005sytjndZI90pYJwIvQFBSaMVw9
-	 VJebKwwNvJuvJib9/0UC5215/Smpp7R2LJiE0IP+NJhFJPqvtaaifEezlOfs0WaJAIUj6
-	 zNZunh9HVpYGZt7udqeidq1RTnd/R/A0roZHJluzyds4/wN+DvoNENZ+5J+nVSLu9IKWk
-	 cQP3kP/EEa/N0GIYk3qaJ+RGBT/MnlQgSOHQORUOwP9aMahc8Hq7L9LUcWJ33Biag6w==
+	t=1798684096;
+	b=KCdREfoETGOAFh1+tdvG2xI1npgryX8noub9Q57xK+E4AoIj+nw5kJ/pNlnlZyfHUwBN
+	 rArhmpzxn4Mjy//4vRW8ou78r5LEyla1OGqa2RsvW1NIg+sguYP/W85YKwdRrndJm36c7
+	 rZJWO90nIvoDe1aOwyi77v4EgQqdXZFZaKbfdjiVUoJcXOUxZxN4f0Pz0RRCaesRj8TAd
+	 m5lr0o6yXYj+tE807d1/Aa+6OZlMyELSSsG0qtsalRBF8aZkeTsh7OIBqiSNKuE/z66ZD
+	 XXT6ZWs+2ZYipbeej/ObEXq4J66tbNC6ZeEvZVRCsQbrRZh4rfeCUxsCaIY/O4pm+/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798683978;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=bgIs+8z+9d7pDIkcodn7UhcY0rKHjjFOke6nu74n10I=;
-	b=YYi9uK4zO8LdiMZQF1cSC8IG4vuTjthC0L4BUlnmsfgL+1h5kY8Zw0JyMTw3VEvw4QUf
-	 eVdxyRggYZljUD5eRS5f3yjrhA4KT8BTKPAcBERdZGjfcBhOzc5NudBilEKiMeZ3u0x8/
-	 yOTchjDWg7fo4X+d9x//60gxAouqb9VJ83r0M5+yPh88zdKwL/07YX8WYzTQ+MgXAhZdv
-	 bOLg6Eo2haCOVg/eehghifRIeR6AQFhB9LxNAuxsRbR0/uXUuKwkoWD2LpMJ3ZyG9Unda
-	 2nwgkq5Zw+omSPVUfQRJNh7dR2BPVrAGSwYi6YT0yfbw1pAt20oVwozGn2GglzuLULg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798684096;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=QmfnK3SBulMFPRKtKqjQaClAmECBnBIWJpYaVJnKKzQ=;
+	b=LJvh47aMBTxGd1VvRLDkFd/mYjLJlArmcuR/xeQbxuBBMgvo5CwtdlbsDYJiUGNW3/ea
+	 slHgbrzIjp55IijHd4WvZDoSPxRcRU8EMeAVBBumS8MEhpr763FoQK3niQ6OL2qPRd/VA
+	 l6qvm5qGVcAjqZmJavKSiB9ZgGHGpecfc16kGoqMMy4zTwZH8VSDt4mb+vc86qSW13AOo
+	 PDlGy4B7Eji7Ab5ANCs7k+UzAqBTIdCHgcAiwP0V7INyKEs+6vG9ArAgBA+dV/57OXqL9
+	 fWCKzCu9DUUtbqz/KlHADCpSM+XRbQiM65+6KbOgRLZcuc99qyuhe5Ox3IW/zx2+bmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="J6/b2uSZ";
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYb6re9c;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7618F606A31F;
-	Thu, 31 Dec 2026 02:26:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7618F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E811606A686;
+	Thu, 31 Dec 2026 02:28:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J6/b2uSZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798683977; x=1830219977;
-  h=date:from:to:cc:subject:message-id:mime-version:
-   content-transfer-encoding;
-  bh=bgIs+8z+9d7pDIkcodn7UhcY0rKHjjFOke6nu74n10I=;
-  b=J6/b2uSZGUhL1iyJyxb0ZkK4A4XLtgjHM6MTUwijJPxMk1b22Q8yS2AU
-   5IxP3sVgHhGAkdqVlAVeNqErbI4aE6CdH1vFx6gIFZqt92XvjG/VYAfHV
-   5Y62tJbtetxRiE6fD8ST8z3BYCqjh/FykBfjptA393UjCijqGpxrjxwny
-   La7lJHzkcaOV3hubMo/ESPw5UJ+wpvLMPEHbBj2ibsGOUo7w+D611rMX3
-   shVR19jy9moMWGztimdJEwkKhG5uthtfn4OSY6GZY8baVCwAIO7k2qxMu
-   jcxGeTdmqvNSS0KAm4Pwu9h8rA0+17RBuw7N1/Kw91lhQPNbVpbTL7cLO
-   g==;
-X-CSE-ConnectionGUID: ++q7UYneSWSrfxaFUG3SYw==
-X-CSE-MsgGUID: 5CoPhCllTS6MMf3XURgcag==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7601818"
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7601818"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 18:26:17 -0800
-X-CSE-ConnectionGUID: tvOCV2x+Tua3fLMZHKh4lg==
-X-CSE-MsgGUID: 21A76Z6pQqKzGJo+Yc8Uqg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="20676513"
-Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 18:26:16 -0800
-Date: Thu, 31 Dec 2026 10:26:12 +0800
-From: kernel test robot <yi1.lai@intel.com>
-To: Qiliang Yuan <qiliang.yuan@linux.dev>
-Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
-	Sean Christopherson <seanjc@google.com>, kvm@vger.kernel.org,
-	yi1.lai@intel.com
-Subject: [linus:master] [KVM]  288395b4d6:  stress-ng.kvm.ops_per_sec 169.8%
- improvement
-Message-ID: <20261231031947.9dd543a6-lkp@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LYb6re9c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D9DE1F000DB;
+	Thu, 31 Dec 2026 02:28:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798684096;
+	bh=QmfnK3SBulMFPRKtKqjQaClAmECBnBIWJpYaVJnKKzQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=LYb6re9cnD+wvT3MkqK1r49MNi/7gFAbvqvc5IWWH/mS0eYl3kIUowTtrfil63opn
+	 YUUL/gm9wBU0qUKCOH/Sxj7/SndI+O48C4PwCKleH/+oWLpsSvMdUriptigjXJIBh1
+	 skD//3CKY+dIwuqnYGkcnf5eN/Y73La51RQqdA5lLMRpBqjCwj+O1WQw1s+jpFg1MP
+	 HtYQNQiFBq4p4JZ/xpe/X11QE/UZsJ7bipd+7brS6zSal5VEkF3whCJml4Qhbj+m3O
+	 R7yuba9eh+aIG/TXc/rm2R/iwYjqWYjrCbQVTfXax6hMutYdQS7gnjAtckQuUszZ9c
+	 GgsjUuOg6SNKQ==
+Subject: Re: [PATCH net v3 2/2] selftests: tc-testing: add qfq reentrant
+ qlen_notify tests
+From: netdev-bot+sashiko@kernel.org
+To: pikaball@foxmail.com
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, victor@mojatatu.com, shuah@kernel.org,
+ netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Jeremy.Jean@oss.cyber.gouv.fr
+Date: Thu, 31 Dec 2026 02:28:14 +0000
+Message-ID: <179868409497.2435140.15824820272233738375@kernel.org>
+In-Reply-To: <tencent_676E2DF7C1541956F9B48EA6B52C08C45109@qq.com>
+References: <tencent_676E2DF7C1541956F9B48EA6B52C08C45109@qq.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,69 +65,190 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
+Critical: 0 Â· High: 0 Â· Medium: 2 Â· Low: 1
 
-Hello,
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-kernel test robot noticed a 169.8% improvement of stress-ng.kvm.ops_per_sec on:
+New issues:
+- [Medium] tdc case 7e33 is named 'Nested QFQ agg_dequeue preserves outer
+  active state on inner drop-on-peek', but it never checks that state.
+- [Medium] tdc cases 7e31, 7e32 and 7e33 put traffic-dependent assertions
+  in the 'setup' list ('tc -s qdisc show ... | grep -q ...' at linesâ€¦
+- [Low] tdc case 7e33 in tools/testing/selftests/tc-testing/tc-
+  tests/qdiscs/qfq.json can pass without reaching the innerâ€¦
 
+--
 
-commit: 288395b4d6b8bbc779e0b2cc5a7bf57054bb1391 ("KVM: x86/mmu: Wait for freed TDP MMU pages only before destroying caches")
-https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git master
+selftests: tc-testing: add qfq reentrant qlen_notify tests
 
-testcase: stress-ng
-config: x86_64-rhel-9.4
-compiler: gcc-14
-test machine: 192 threads 2 sockets Intel(R) Xeon(R) 6740E  CPU @ 2.4GHz (Sierra Forest) with 256G memory
-parameters:
+This commit adds three tdc regression tests to qfq.json for synchronous
+qfq_qlen_notify() reentrancy during qfq_dequeue(). Cases 7e31 and 7e32 cover
+drop-on-peek in qfq_peek_skb() with one and with multiple remaining
+aggregates. Case 7e33 covers a nested qfq where qdisc_peek_len() in the inner
+agg_dequeue() drops a trailing oversized packet.
 
-	nr_threads: 100%
-	testtime: 60s
-	test: kvm
-	cpufreq_governor: performance
+> diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json
+> index c956439298414..4785b1012a2c2 100644
+> --- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json
+> +++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json
+> @@ -276,5 +276,123 @@
+>          "teardown": [
+>              "$TC qdisc del dev $DUMMY handle 1: root qfq"
+>          ]
+> +    },
+> +    {
+> +        "id": "7e31",
+> +        "name": "QFQ dequeue handles reentrant qlen_notify with one remaining aggregate",
 
+[ ... ]
 
-Details are as below:
--------------------------------------------------------------------------------------------------->
+> +            "ping -c 1 -W 1 10.10.11.2 -I $DUMMY > /dev/null 2>&1 || true",
+> +            "$TC -s qdisc show dev $DUMMY | grep -A 3 'qdisc netem 20:' | grep -q 'backlog [1-9]'",
 
+[Severity: Medium]
+What happens to the rest of the test batch if this grep -q in the 7e31 setup
+list doesn't match?
 
-The kernel config and materials to reproduce are available at:
-https://download.01.org/0day-ci/archive/20261231/20261231031947.9dd543a6-lkp@intel.com
+The same question applies to the netem 20: and netem 30: backlog checks in the
+7e32 setup, and to the bfifo 5: 'dropped 1,' check in the 7e33 setup.
 
-=========================================================================================
-compiler/cpufreq_governor/kconfig/nr_threads/rootfs/tbox_group/test/testcase/testtime:
-  gcc-14/performance/x86_64-rhel-9.4/100%/debian-13-x86_64-20250902.cgz/lkp-srf-2sp2/kvm/stress-ng/60s
+When the expected backlog or drop count is absent, grep -q returns 1 and
+prepare_env() raises PluginMgrTestFail. run_one_test() in tdc.py has no
+try/finally around the setup call:
 
-commit: 
-  94b5cb50ab ("KVM: x86/mmu: WARN and flush TLBs if TDP MMU replaces present SPTE with MMIO SPTE")
-  288395b4d6 ("KVM: x86/mmu: Wait for freed TDP MMU pages only before destroying caches")
+    pm.call_pre_case(tidx)
+    prepare_env(tidx, args, pm, 'setup', "-----> prepare stage", tidx["setup"])
 
-94b5cb50abece622 288395b4d6b8bbc779e0b2cc5a7 
----------------- --------------------------- 
-         %stddev     %change         %stddev
-             \          |                \  
-    207180          +169.7%     558666        stress-ng.kvm.ops
-      3453          +169.8%       9316        stress-ng.kvm.ops_per_sec
-     29425 ±  5%   +1095.1%     351672 ±  3%  stress-ng.time.involuntary_context_switches
-    859100          +162.6%    2256074        stress-ng.time.minor_page_faults
-      3550          +208.6%      10956 ±  2%  stress-ng.time.percent_of_cpu_this_job_got
-      1871          +214.0%       5878 ±  3%  stress-ng.time.system_time
-    264.12          +168.2%     708.41        stress-ng.time.user_time
-   1060169          +159.9%    2755188 ±  2%  stress-ng.time.voluntary_context_switches
+so the exception skips all of this:
 
+    prepare_env(tidx, args, pm, 'teardown', '-----> teardown stage', tidx['teardown'], procout)
+    pm.call_post_case(tidx)
+    ...
+    # Restore names
+    NAMES['NS'] = ns
+    NAMES['DEV0'] = dev0
+    ...
 
-Disclaimer:
-Results have been estimated based on internal Intel analysis and are provided
-for informational purposes only. Any difference in system hardware or software
-design or configuration may affect actual performance.
+test_runner() then catches the exception and breaks out of its loop, so the
+remaining tests in the batch are reported as skipped.
 
+In multiprocess mode, a worker that picks up another batch would also keep the
+already suffixed NAMES entries. From reading the harness, the next test would
+then derive device names such as v0p1id7e31idXXXX, which are over the 15
+character limit, so device creation could fail as well.
+
+The missing cleanup is existing tdc behaviour, but these checks depend on
+packet timing and delivery rather than on configuration.
+
+Could this state be checked through verifyCmd/matchPattern instead, so that a
+mismatch is an ordinary test failure and cleanup still runs?
+
+> +            "ping -c 1 -W 1 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true"
+> +        ],
+
+[ ... ]
+
+> +    {
+> +        "id": "7e33",
+> +        "name": "Nested QFQ agg_dequeue preserves outer active state on inner drop-on-peek",
+
+[ ... ]
+
+> +            "$TC qdisc add dev $DUMMY parent 4:1 handle 5: bfifo limit 1100",
+
+[ ... ]
+
+> +            "ping -c 1 -W 1 -s 958 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true",
+> +            "ping -c 1 -W 1 -s 958 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true",
+> +            "ping -c 1 -W 1 -s 1158 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true",
+> +            "$TC qdisc change dev $DUMMY root handle 1: tbf rate 400bit burst 2600b limit 20000",
+> +            "ping -c 1 -W 1 -s 22 10.10.11.2 -I $DUMMY > /dev/null 2>&1 || true",
+> +            "$TC -s qdisc show dev $DUMMY | grep -A 2 'qdisc bfifo 5:' | grep -q 'dropped 1,'"
+
+[Severity: Low]
+Can 7e33 pass without reaching the inner agg_dequeue() drop it was written to
+cover?
+
+All the pings are masked with '|| true', and the only traffic check is that
+bfifo 5: shows 'dropped 1,'. The 1200 byte packet exceeds the 1100 byte limit
+on its own, so bfifo_enqueue() rejects it whether one or two 1000 byte packets
+came before it.
+
+>From reading the code, with both 1000 byte packets present the drop happens in
+the intended place:
+
+    inner qfq_dequeue()
+      agg_dequeue()            <- takes the second 1000 byte packet
+        qdisc_peek_len()       <- drops the 1200 byte packet
+
+If one of the two '-s 958' pings emits no packet, the drop moves to:
+
+    inner qfq_dequeue()
+      qfq_peek_skb()           <- drops the 1200 byte packet
+
+and the inner agg_dequeue() is never reached. The drop count is still 1, and
+the final match on 'qdisc qfq 2: parent 1:1' still succeeds. In that sequence
+a kernel without the fix would appear to pass too.
+
+Would it make sense to also check that both 1000 byte packets were sent, for
+example by matching 'Sent 2000 bytes 2 pkt (dropped 1,' on bfifo 5:?
+
+> +        ],
+> +        "cmdUnderTest": "$TC qdisc del dev $DUMMY parent 2:1",
+> +        "expExitCode": "0",
+> +        "verifyCmd": "$TC -s qdisc show dev $DUMMY",
+> +        "matchPattern": "qdisc qfq 2: parent 1:1",
+
+[Severity: Medium]
+Does this pattern verify the behaviour in the test name, "preserves outer
+active state on inner drop-on-peek"?
+
+It matches whenever the outer qfq is still attached, so it doesn't show
+whether class 2:1 stayed active. The test would catch the original list
+corruption oops, but a silent loss of the outer activation looks like it would
+go unnoticed.
+
+For example, suppose qfq_dequeue() went back to calling qdisc_qlen_dec()
+before agg_dequeue(), while this recheck in agg_dequeue() stayed:
+
+    else if (cl->deficit < qdisc_peek_len(cl->qdisc) &&
+             cl_is_active(cl)) {
+
+>From reading the code, the sequence would be:
+
+    outer agg_dequeue()
+      qdisc_peek_len(qfq 3:)
+        inner qfq_dequeue()        <- qlen decremented early, now 1
+          inner agg_dequeue()      <- takes the second 1000 byte packet
+            qdisc_peek_len()       <- drops the 1200 byte packet
+              qdisc_tree_reduce_backlog()
+                qfq_qlen_notify()  <- deactivates outer class 2:1
+
+The second 1000 byte packet is then stored in the gso_skb list of qfq 3:, so
+class 2:1 is inactive with a packet still queued.
+
+The later delete of parent 2:1 returns early from qfq_qlen_notify():
+
+    if (list_empty(&cl->alist))
+        return;
+
+so tc exits 0, the pattern still matches once, and the test passes.
+
+Could the test match the qfq 2: backlog after the delete instead? By my
+reading, the working case leaves the second packet held in qfq 2:, showing
+'backlog 1000b 1p', while the regressed case has no backlog there.
+
+> +        "matchCount": "1",
+
+[ ... ]
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
-
-
+Sashiko AI review Â· https://netdev-ai.bots.linux.dev/sashiko/#/patchset/tencent_6C12AC5A69314DAF5A28897FDC1AEEC3AA0A%40qq.com
