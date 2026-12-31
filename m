@@ -1,107 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798717497;
-	b=UtYrjdSX1oU1zaEU3ADBWZsGNYApWtMBD5TSk4GoaRUmto6gA62JYM+xFggyfwMaYIff
-	 tOU0Ch+o7tZV5WmqnJVRt8RsJFP8qnyhp2GyZV+5wTKuqEFk+yWlZ4JLEHfjn3KIif7Lc
-	 2rUs4VWP1WjBzdvzoVHQ/yd9GUG9HUKNfmcUHjfeNcDKQua2W00H3uvBMdcLstBFoUINk
-	 9a5rY7gD9CYaRUVeCqB78GQEErbE5pQRqcUjQwt/wgzrJIUhhhDqnx1Nowp/6whX5t1nH
-	 sgAIobAN/LYNSJ59tjg29jp/lGf7hu0OwlFvCPNXkrfNCyxtNpMRp8yuUKmBhvpldoQ==
+	t=1798717558;
+	b=yGwAykQArdng5VDGGbpvES01WE94RD39PketVgGnLM2p6QUhLLyVlY3ONye8TkIMPypt
+	 ExGzfKHYHLyivHlKtyMiWPlLtNQsqCUjb/2sYzO3TZZfbiAFo4Ksm/tT4DazATqhwDOmU
+	 NTsaHD+csT4UHjZzfe0OPax85V31KdvuIneTTr5ii2KXKMojdBMe/dkXxHaGZXHRmMq7L
+	 hC+F7LiICOtglS/KHqgbg9/g6Ca6FocW0b5rTHmP2dmbzXDmMMzmzEks/riw5/GjdzaBE
+	 UAM9AYmffRpXJcDrTH8q9CcU+m36mjjrYoJvsFIorqKQ6rNzFXe6VUox7HmqjAnqg9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798717497;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798717558;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/a2LocB154LVcu6pB9rUaAVL0Uf/CPUhZWY2UOwzMxQ=;
-	b=YdKGBk77Gw17kHmwvJ/UNVJ+hdSxJlkAylQP3OKCwQEplJwuHkEmFwIrbDedhh+kxNtG
-	 LCP0IZnb+U5h5mzyC5WupQEIFTyycjHt2IV7URftJEMdnluBe6e0kjkNko92xrRKEkjBc
-	 UoNXnjFUqVgG0VVItOqGFUfZmddKo1TrfW0Gj8Be0t02t9pktYXeu9HC3ymsrjMMfyIcx
-	 G/4auBB3X1VQL591Ol9NiMZwuFuBDv0kUR0YegpTiKNh6nWwQ8Q0JgvLEx4H/KD9Uw3i6
-	 FTQIMBSJHNe+9nKGv3wMtXsMGz4F+TlPb9lEy0yLdi6DM4+BtIIW214KA01EaoTASnA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JWRVFkVjSsWwBijuDjfa6jGJUP7skQq9WpZ85W1rJD4=;
+	b=IcDIS6GQvZGiLEBn6XgLhU21vXNW7iPllWRRUwN7/YA/2wqoeeAqMYrCYCpL7GV1Rr3f
+	 ooPJLQ4/JhCLiJuSFZ5WFndnigbVbQNjxhu4FOZEazQRCZkbSF1361sHfSEsF4mlyt5rX
+	 MjCo9kn+RXPAnfVJPduaOrISZoppxlGf+yrnZxhf26r7ar1vVmIw3UGU0cioMVJACae9A
+	 j2zDlC467WTOCXcWuWPkQKPS1Dm1glqrkHYSieEZwxLFekLapE800u7RCQEgqBzcc84lG
+	 rAF9563YQ/WUaUgkgv05AT9+0J1CFD7YIVEpTOY13sTuCqrwncBlWOv3lZALWNSNvlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="vy/2KM+e";
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eKz19QrW;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82929606A683
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 11:44:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82929606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F01606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 11:45:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2F01606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vy/2KM+e
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c5a82078eb6so285457666b.2
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 03:44:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eKz19QrW
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4f15bc78cabso3276265f8f.2
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 03:45:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798717496; x=1799322296; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/a2LocB154LVcu6pB9rUaAVL0Uf/CPUhZWY2UOwzMxQ=;
-        b=vy/2KM+e/u2sCyBpp/WJoy/Na4PT2Psfg1qsrzDmSGaEqXQXpUpD9JeJmjLSjc/zOe
-         SY5NL2D0hQUUIHrIa1KYOE4i1A285m9FsQab6PXJe4N2wI1kWnDL04OFZ6skWCk9oR5s
-         6eNQR4xbGl5IIE1s8nzGU1Wml7oCZxMndgRnXHkq6xVvYfaJK7aKRf+Oc42Mn1NsotIw
-         O1vg89b1TLH3N/oHP+SGDYXjK7//DCHpckHxTthfW1SkCPjY0OqWCVMSP+JX/MxlCrQo
-         LsM2bQlJUe2L+VOfjd16TtF49cjidjCoLHu4Mz7HDg+dqruskeij0mO0IGlZO7iYvzyt
-         sIkA==
+        d=gmail.com; s=20260707; t=1798717556; x=1799322356; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JWRVFkVjSsWwBijuDjfa6jGJUP7skQq9WpZ85W1rJD4=;
+        b=eKz19QrW/BbgtzqXM7X0K5o4mKnJjI4yfd0rAoM7BpRWmt3t3MW2Vz/gtLseZ1BisN
+         UEV2UoDRs8rA2FRVK8AR/CjbfLvFK/RW405iZhq6RMVIlVnwv5N25U9ZtIE28dOc1qDh
+         NybL/HPm9IByJkx9vmYAUvWQ1vepcu2KSe1lrJaRatjGgWKgxsqK0vXq7DvjS1OeXq8g
+         sOiMMOiubKMhEz89j6MX+h4A+9AQwACzlb/+TE+y/nhCczKaipclvxVdpFcVNzPROSOk
+         qCsveYDRtEnOtJxd/tOjrJlSjSmRu/zCIr7nDfv46/NDD9SpixyWkRt3yWy+yX3dcAoz
+         1KoA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798717496; x=1799322296;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/a2LocB154LVcu6pB9rUaAVL0Uf/CPUhZWY2UOwzMxQ=;
-        b=wkeQ2Sd6RSpXDJIDDWj8MH3THSxTP8MVPb2T4nNcZXGcWNNxJkdPuqVgFK7Vas+B1G
-         qwh/di8xzJ9i2uo41Rs+RFQr8eRx/YIlj9ra2wYmcpfTJ4nb0eD5yWTrTrHS45tu+Zv2
-         P67BS+nCA0M5rrAgvPhMHO/7dWyX3EqPf7ADQvABbMWcTpdS9zpvey+by03bz1P01E1u
-         D5XupFWRgP/YZYtI8YksU4zw9/91Uy3wEEU0ZucKSMClUc2nZXyX79l1n8JYr4J8CQXK
-         vAb6zrncEtpHH9TZbYrGor1dNB2LNVGkKndRdxbcSAtySOQj+ZKzzohwy5oIgnrL2gQS
-         xqFw==
-X-Forwarded-Encrypted: i=1; AL+hErHlQ/WtmJ1JhRCPE+qgLCrmQuFZtgoG5nCxEDXndpRY1Ze/t1s+veJbdDR/j8XHDsEW8zaPaL8195UwuPk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHoV1B1+mOwCyHCeWs0AGQ9gfZQRTGC2jElJo7XEUW5+0uCVTkI
-	LZhzlB9/kS+0ehsCIB2gny2xCsc8WZFYY+kxFgZcKHVN83Yq+VVcvDzj
-X-Gm-Gg: AZFdTZe2NowvYUv/DxDQJKWD1bClTj0RW9jaIftDWBIbFXYv0uWcFZx0hX8UvYugA2D
-	cgVJYSUtdW2FkbTgdjukzQ+ti1YN8/f27jG3N+ocPc+5q9Yv25RmSdbNGyZfcU0ASa8VGqfR9d9
-	s5F5oaOiz9ZYOAbIF1Epjs1hrr8PxPq7gZ84MsoKJX7qoYJiw7RregTrfBNROYE/bMargIpuNRt
-	uvHc4+ErKMm/sSEbbKPW3Tvvue6VUXZ7wdaLqIxvZctkneg/OyIAFrIHGUJTI09i2+UDUg6u/dV
-	mCapA2IfDR7Y79auVPasuUBa/4wabe484REgremKpBchOpOwhfUam1rm664r8VhM1k8q+g8YnDa
-	8KjVfykhFL5HD0uy9hddRSC4YrzLQGIS7O1YsjhSJ5yw4uIEjrCaMZ3KR07BFSoDZY5BKA0B7e+
-	/p9iJUOYbOWa7maxtH/oUsLkeOv6xV7lETK/sq894KVCq9SNDkBSxGVvU8gPn/D0xYtmOLeD1If
-	qZ5Dby1UqwIZ5fJoSDMsqw1ytRcrhE8O4wEQhzIpC7wN/lh283B82MTqJAO4htwUc29iBtoIvXO
-	fNFkWhzOqKo55m8PKw+MDJEG3Q0Bf8NBd5KUtqoa3QG/yrli5yceIfqkThTTMPxLh9yyIGdgOyX
-	/L9vKoorwtvPEYK8vvW9v
-X-Received: by 2002:a17:907:180a:b0:c59:a638:7769 with SMTP id a640c23a62f3a-c59ea8264e0mr1607144666b.34.1798717495411;
-        Thu, 31 Dec 2026 03:44:55 -0800 (PST)
-Received: from lfs508-Zenbook (83-238-211-118.static.ip.netia.com.pl. [83.238.211.118])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a7739e0sm1054832066b.86.2026.12.31.03.44.53
+        d=1e100.net; s=20260707; t=1798717556; x=1799322356;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JWRVFkVjSsWwBijuDjfa6jGJUP7skQq9WpZ85W1rJD4=;
+        b=uw5y7M2sGUqAVLpp8W9wTlyNMoF+xRG6mTmEQOp7wQa8XXvNyXanRK2iYAiDm3pPOy
+         LfQhTn0VKGZt3VVnEifuU87awAA+Zk8ud1HYjMCdabSx0ncv8n0XZjdCTpqFhqwNfOQr
+         i3rPRQHm0cVo/8JFCbO92h+TDLc7tyy8cVK7I66lOmrN4m+7pnAnWhJTYWDqN6g+EmmO
+         TqZppqxK0w+xWRY+iGhV0G3Z3GBn8oSwYZwA//np6WNED0s34ldCBnGfVflpH24Jdzk7
+         NThBOXEHPTErdC0J9P3mfI7aBfekMH55qm2TovP+Uu1pc7FjmGEDeSCDcAyRwisFQYW7
+         WiSQ==
+X-Forwarded-Encrypted: i=1; AL+hErFfV6kAjbbo+HWVM/wnxR6KsYKuTS6le3UsXQeckmsi+mlGpnbgXYIU88zZBQO1kyW9jpqDXLNd0708LO4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHImCVTDEdqLt8VWK7orM38FHfX6KUPdp+X4QlENwOzCIw76Qwk
+	0V5rv5y2VxDBRfx6wr1MU5AFGVHROxpkroeQ/lHrCHn6WpSJNnBkFsOz
+X-Gm-Gg: AZFdTZfhmqU994dzn/l4okwQEmo7OtzlHpX6n4yq7JRFGtAJUDywg8rqVR4f0AJ3eOH
+	0wBbVKA5O2YLXqiJlymhgmSyGISwqtI6ktSx/pH7vZ+SsMAzRAgRvj6V4hOA2PgBqldFGFMBsLl
+	EVl8IwydvU8QUpSAgWNXhwfdT6+8cP9kPddJQUvvifTamMDr8uxri/zQYADxc7dQyxN9q7YCqyr
+	o678VZV2OBynX6CdpB/7zu3Pjj0amm96tNULTSDVIlQ93+7/Kwq6Z2NQWEyc/hWYmSSnsqtRnwQ
+	eXdv06G8WFQ3zyHlYGX09RIoO7OUyrZKvChDah7kETWW4BfGFRelvmxslAhHwcVDK3uCSw9nUXH
+	o0G9ctYUC0+tUZeO9dZP3kJw96Lgvq2YDSeoD5p2Se7SQ0Wx3wzRFWjJ6aHdf4dKqDgBx2D2M0u
+	h4G5tm8+1DcolItBD6DlbmaNjfp3IkbvBu02R9Md69spwMeumfkpB4T+4ZbQUNQpVTFVwO8gXxW
+	zoTWh8lKmAtvbouaUfLkwuNqzgkA7VtYeozWp2tdEsUqdQQp+OVBCcebOGyWbnk267RATJ9OPBP
+	Yz9KnqHzryTryOXPcmVv1Argk/sHKXduZzcWlZBKX7k9
+X-Received: by 2002:a05:6000:41d1:b0:4ec:3253:79c3 with SMTP id ffacd0b85a97d-4f00e1d868emr45183436f8f.52.1798717556259;
+        Thu, 31 Dec 2026 03:45:56 -0800 (PST)
+Received: from fedora ([80.66.197.140])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff8187493sm59297038f8f.33.2026.12.31.03.45.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 03:44:54 -0800 (PST)
-From: =?UTF-8?q?=C5=81ukasz=20Sobala?= <lsobala1@gmail.com>
-To: Jaroslav Hejtmanek <hejtmanek.jaroslav@gmail.com>
-Cc: Ahmed Yaseen <yaseen@ghoul.dev>,
-	Corentin Chary <corentin.chary@gmail.com>,
-	"Luke D. Jones" <luke@ljones.dev>,
-	Denis Benato <denis.benato@linux.dev>,
-	Hans de Goede <hansg@kernel.org>,
-	=?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	platform-driver-x86@vger.kernel.org,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Mario Limonciello <superm1@kernel.org>,
-	=?utf-8?q?Fr=C3=A9d=C3=A9ric_Aime?= <frederic.aime@gmail.com>,
-	David Dietrich <d.dietrich@vortex2d.net>,
-	Armin Wolf <W_Armin@gmx.de>,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?=C5=81ukasz=20Sobala?= <lsobala1@gmail.com>
-Subject: Re: [PATCH v2] platform/asus: asus-wmi: Expose Full Speed as max-power
-Date: Thu, 31 Dec 2026 12:44:46 +0100
-Message-ID: <20261231114448.1884676-1-lsobala1@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261231-asus-wmi-vivo-fullspeed-v2-1-39a808b24b99@gmail.com>
-References: <20261231-asus-wmi-vivo-fullspeed-v2-1-39a808b24b99@gmail.com>
+        Thu, 31 Dec 2026 03:45:55 -0800 (PST)
+From: Pavel Skripkin <paskripkin@gmail.com>
+To: peterz@infradead.org,
+	mingo@redhat.com,
+	acme@kernel.org,
+	namhyung@kernel.org,
+	mark.rutland@arm.com,
+	alexander.shishkin@linux.intel.com,
+	jolsa@kernel.org,
+	=linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: Pavel Skripkin <paskripkin@gmail.com>
+Subject: [PATCH 1/2] perf/stat: Update running statistics after merging counters
+Date: Thu, 31 Dec 2026 14:45:30 +0300
+Message-ID: <20261231114530.56216-1-paskripkin@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,65 +101,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Jaroslav,
+When perf stat is invoked with both --hybrid-merge and -r, the reported
+event count includes only the contribution of first PMU.
 
-On Thu, 31 Dec 2026 01:08:16 +0000, Jaroslav Hejtmanek wrote:
-> Łukasz, could you check EC profile and power limits on the UX5406SA
-> when switching balanced -> max-power -> balanced, and note whether
-> thermald is active?
+perf_stat_process_counter() updates the running statistics for each
+evsel before perf_stat_merge_counters() merges the counts from different
+PMUs. After the last run, evlist__copy_res_stats() overwrites the merged
+count with the average computed from the first evsel alone.
 
-v2 works on the UX5406SA, max-power is offered, and both the EC profile
-and the power limits follow it and go back afterwards.
+For example, on an orangepi5 with a workload retiring about 30M
+instructions on Cortex-A55 and 90M on Cortex-A76, perf stat reports:
 
-I switched the asus-wmi platform profile device and read the state 15
-seconds after each step, on the 65 W charger, with thermald active:
+  $ perf stat --no-scale --hybrid-merge -e instructions:u ./migrate 0 10 4 30
 
-  profile     DSTS(0x00110019)   EC profile       MMIO RAPL PL1/PL2
-  balanced    0x2a070000         0 (Standard)     22/37 W
-  max-power   0x2a070003         4 (Full speed)   33/37 W
-  balanced    0x2a070000         0 (Standard)     22/37 W
+       120,113,673      instructions:u
 
-The MSR RAPL limits stayed at 200/40 W, and the EC set no limit of its
-own over PECI. As I wrote before, on this machine it is thermald that
-applies the MMIO limits. I did not repeat the test without it.
+  $ perf stat --no-scale --hybrid-merge -r 3 -e instructions:u ./migrate 0 10 4 30
 
-You mentioned that on your machine the combined profile showed "custom",
-because amd-pmf lacks max-power. That does not happen here: asus-wmi is
-the only platform profile provider on the UX5406SA, so
-/sys/firmware/acpi/platform_profile showed max-power too. This test
-therefore says nothing about machines with a second provider.
+        30,112,254      instructions:u
 
-power-profiles-daemon was running. It does not know that name and logged
-one "should not be reached" message, but it did not change the profile.
+Fix it by moving the update of running statistics to evsel__merge_stats()
+after alias merging so that both the mean and standard deviation are computed
+from the merged counts of each run.
 
-One thing I noticed: while max-power is active, Fn+F does nothing,
-because platform_profile_cycle() returns -EINVAL. It works again after I
-write another profile to sysfs. Derek: I understand from the review [1]
-of your commit 5aefbf5b6879 ("acpi: platform_profile - Add max-power
-profile option") that not cycling into max-power is intentional. Is not
-cycling out of it intentional too? Without that check, the key would
-wrap around to quiet, the same as from performance.
+Fixes: dada1a1f5fbc ("perf stat: Show average value on multiple runs")
+Signed-off-by: Pavel Skripkin <paskripkin@gmail.com>
+---
+ tools/perf/util/stat.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-The review also suggested copying what the physical button does under
-Windows. On this laptop, Fn+F on Windows does include Full speed. It
-cycles down: Standard, Whisper, Full speed, Performance, Standard.
-I am not asking to change that here, only whether the key should be able
-to leave max-power.
+diff --git a/tools/perf/util/stat.c b/tools/perf/util/stat.c
+index 2f3dce698d1f..52b5cffa359f 100644
+--- a/tools/perf/util/stat.c
++++ b/tools/perf/util/stat.c
+@@ -276,7 +276,7 @@ static void evsel__copy_res_stats(struct evsel *evsel)
+ 
+ 	/*
+ 	 * For GLOBAL aggregation mode, it updates the counts for each run
+-	 * in the evsel->stats.res_stats.  See perf_stat_process_counter().
++	 * in the evsel->stats.res_stats.  See evsel__merge_stats().
+ 	 */
+ 	*ps->aggr[0].counts.values = avg_stats(&ps->res_stats);
+ }
+@@ -496,8 +496,11 @@ int perf_stat_process_counter(struct perf_stat_config *config,
+ 		evsel__zero_per_pkg(counter);
+ 
+ 	ret = process_counter_maps(config, counter);
+-	if (ret)
++	if (ret) {
++		if (config->aggr_mode == AGGR_GLOBAL && ps->aggr)
++			ps->aggr[0].failed = true;
+ 		return ret;
++	}
+ 
+ 	if (config->aggr_mode != AGGR_GLOBAL)
+ 		return 0;
+@@ -507,7 +510,6 @@ int perf_stat_process_counter(struct perf_stat_config *config,
+ 	 * so we can use ps->aggr[0] as the actual output.
+ 	 */
+ 	count = ps->aggr[0].counts.values;
+-	update_stats(&ps->res_stats, *count);
+ 
+ 	if (verbose > 0) {
+ 		fprintf(config->output, "%s: %" PRIu64 " %" PRIu64 " %" PRIu64 "\n",
+@@ -567,8 +569,15 @@ static bool evsel__should_merge_hybrid(const struct evsel *evsel,
+ 
+ static void evsel__merge_stats(struct evsel *evsel, struct perf_stat_config *config)
+ {
++	struct perf_stat_evsel *ps = evsel->stats;
++
+ 	if (!evsel->pmu || !evsel->pmu->is_core || evsel__should_merge_hybrid(evsel, config))
+ 		evsel__merge_aliases(evsel);
++
++	/* For -r, compute the mean and variance of the merged value per run. */
++	if (config->aggr_mode == AGGR_GLOBAL && ps->aggr &&
++	    ps->aggr[0].nr && !ps->aggr[0].failed)
++		update_stats(&ps->res_stats, ps->aggr[0].counts.val);
+ }
+ 
+ /* merge the same uncore and hybrid events if requested */
+-- 
+2.56.1
 
-The kernel was mainline c912c0c963de plus a few queued patches and v2,
-with the path changed to drivers/platform/x86, because the move to
-drivers/platform/asus is not in that tree yet. I saw no freeze at
-graphical login with this kernel.
-
-An AI coding assistant (Claude Code, Claude Opus 5.6) wrote the test
-script and helped me draft this reply, which I edited later.
-
-Tested-by: Łukasz Sobala <lsobala1@gmail.com> # UX5406SA
-
-Thanks,
-Łukasz
-
-[1] https://lore.kernel.org/all/e801bef5-158e-4422-9c23-93dc2210f734@gmx.de/
