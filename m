@@ -1,119 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798707936;
-	b=3cdtNhGnE05Reupltg6Hi2w0T/LQfSngT1a38vNNUAklBYUhkUnDpe7E/l2RZz1uVjOm
-	 +BVN/Nbbf6WNKQnqcpo7TfxT6lt6cS3nsD1qCJ/VTemLYaAhLsYiZDZV7sOAAaCPAlOsA
-	 sbeTQ6IXAbXJReVPXu7hc86SApwOGRPq9lJSqgv2SkBaunbJkSk74tydu58vInXoHe6fV
-	 nNjkI/ejKLMsGWkoNOZm0AHhk/S5fSqfql8Y5mcZ6wHolhDj8w9ckVMAvhyhyv+mq4bBa
-	 2/+SfCowxLr2P8Lh3NgzOVaxI+jFGBx3KYJYZC8wI+iAJnM0ErplG24bI9wpwqFhXFg==
+	t=1798708142;
+	b=helfJprKoJ3BA9RByzE+A+hnA9JxwvicPMvsTmgZigNcncJOncSBdifneL6X0gmmV4wy
+	 hhprw+xz1O1R2k0d8Zw/KhuOfVGEjgGaTvwo+2KL+tDn4qi2/59YN1EiJrQML9SiFkzIw
+	 8UdhOX7n0WVHNYbPM1UzVJD61yfJT/I6F4qwfLR/iKzHnVxYCMpxjVPlHxJGa9BFaAjdB
+	 4WDeqSInmFT/WJ1hqvvc3rXxUWpTtqwXdxM21LblNyeeu3JhSe3UFIMTnbyXVsdGBIfUV
+	 EvvFdooDP8+t585g5sL+g82ts9bLaDX3mNDPatzK2+ik/35eNIYZUhIJ/OO+VJFR0Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798707936;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=k2A/M+4/ETWtLWjxBuevmxzH13jQ0v3Yv9an9TDCmQY=;
-	b=A35QWI6yhTj2JcFan4/jg0yHt11zvZfpXcHsf43Tgl4a9347aTHgTozojawp7bhBT7sp
-	 Qj5TdeNjXkZvGd+3Oi4mRM6TKw1TompCgi2tzpzGh3t+Fy7vMs3X8eaNjxz/FBuOhO5dI
-	 RtS0irEr3wHiy116wZpz7Wy48cq3vg0EIfOlT5KzcIe+eZVDotrp/I4ivMksvxBaY6niT
-	 Wimwj2RxPgL3siX7gpVIrWhvUowS0BqxMgAyMBIq1PDGqhyUqJm0QF/e75mLj2CmYE8Oy
-	 75ZTI4lH9qkRXG0cSz0FHTFAqjf7ak6/e/gaGtNUgSd2vCA4sDWnKr2juivMYegdRyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798708142;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=lXHhst9US8D+UNfZ6+oni3r/YeofzCJk5CUzpI/YrsA=;
+	b=Xd7+2HCIcbHbpJ/gsK4IMAQp47ows9aeYVaDTcddovi0pl79nyZPqo+UpzswkKc1BDiD
+	 uZ5HSUZWgoaaxF2dH6CWmH9m2aPNr0SvITsDuTUVY2aeEygJ+CVMW1/LmKBnLmy7WbQkK
+	 lrXQzjOh/eZaebi6KWa+UN3CQD3TGYUV9exlFNG5AbeDlDNuIyQPzXJpXXB6TOGFc0Gqd
+	 y+8wxc271QN0WV1xt4iA04rGxOEXrPnPg8rsKF1Kb6BnMOgxUVlt47XvrioClluw+WrY1
+	 2RUfdvPHE89AFNdhXOIz81p1M4VO7AZ2U7YZwpcl9sj5R+jKxYWEkPwtdVm76HbuW1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cVLVmqYx;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=V2cEhMQ7;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fvX4Vaia;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45DD7606A68B
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 09:05:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45DD7606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3133606A31F;
+	Thu, 31 Dec 2026 09:09:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3133606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=cVLVmqYx;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=V2cEhMQ7
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BV5u5Kf1117818
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 09:05:34 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=k2A/M+4/ETWtLWjxBuevmxzH
-	13jQ0v3Yv9an9TDCmQY=; b=cVLVmqYxdRHqgngiS8vquSy+eS7AC25CnaYW5R7B
-	M3hcmLgBteJ3T/N5OJDzF5FD/9vlz6k/guLXa3Is/tnecQKjY3s5t3vHyB7oIWWY
-	NuIKXj5NSDJA7s74ixI3+QIKnLApxAyzfahWbsMcPxkA0mYSDhYmR3CIclVE44RK
-	k9U9EktY64wL5m00eja1L0qg6jRzKvzLdE78Y1GCGjCq8+3hua1WfJoN1vaHZHiP
-	n6kHPAJHwM13bNufyHKJ3m9hk1DPtIYpIZVNQW/tlPXuL+7lzPRXArl914ozaXLJ
-	PckiGWvzhQtjnJgOczwcU6PDxDBMPzrBGNpT4qQPRVZunQ==
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jw3m3adee-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 09:05:34 +0000 (GMT)
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-ce3e8479190so8130347a12.2
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 01:05:34 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fvX4Vaia
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798707933; x=1799312733; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=k2A/M+4/ETWtLWjxBuevmxzH13jQ0v3Yv9an9TDCmQY=;
-        b=V2cEhMQ71WGsQulcE7PgeJI67Vh+GNQH5HD7/C+vg7dSDXscYarwbT1ELmaIJ9/Qf4
-         NY66KLUzcDtPsRTJCvYq4aDVws89mix2BhZS0CEZWK0SOmTBZRs+XjgfhrNf0L0gnu0d
-         EkhaUBsjbhmQ9MlUxOhdTyrN6oWnuLxpPFhLebRDk2Gf2C56EqiKWOkIqjHpqdznyfuJ
-         IFOEHxeaxpnFe+43qH7RdY06ScwdpS654JDhDtr+O02kut+JCO3Yk3Zo5RB+Iui+sPpP
-         ++X42Sirfa8sPb+Z5HcGNUrlnGqHyzxzAUauLJxSQ4nh/LlxHlNOS9cbrLjLJM0xCdCB
-         I43A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798707933; x=1799312733;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=k2A/M+4/ETWtLWjxBuevmxzH13jQ0v3Yv9an9TDCmQY=;
-        b=xskAewDeI/ZP+3srGkZ0u9mdOJRJkuh4yaQNl4nB60ZxfXKG8tQrv9yzMFLQ/vsb28
-         H3pnAvjEwEwXftw1t+r7JoQlcjU4Iuh8W7X9TTW1Av/u+94vbGisuvLrpA2CCTfIp5P8
-         QpyAQ7scpnt5ju1G8nSVyqVIK8RgVQ0Rf2EU/bIYq+wFJIBUCvt50owTQ9idygUrVFPt
-         S/vk/+tvcw0v37/9AgKh9nUY/rJFex+CXRUO8snXkTZ9RzqgvSplRPm5Q9k5tS+GIox/
-         tsH5LdYNYGwazDISEMAk1nYHH+bqWylw5grOXXJX9jMyo+K1DCwGwBWYfyk9NY1DZ8GF
-         Sp2w==
-X-Forwarded-Encrypted: i=1; AL+hErG6BaT5O+tmCpSTX3Jmc+vQUormlaN7CAdAxY+9SQNAbsUaS3Vs9hxgKwpfDMYxAkjJs1ZMj4We/4y+xp0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjutI5QgqTPTFX/FTpsnq04LEgBVidHLlag/GiNSyDdEuVsMYQ
-	uxvHT8NEz/ohB2Lazy9gn+73UvNAyrokxXkTaBcq8ZQjPfC6X0i/BYqWC3ucIYTxqqa/eX7vtIN
-	M3BbnrIIGijDcbgSBxBgkiXKIPHXNB81aOH4GmNS7RE5dpRTCayAC/n9oRutG9ndT398=
-X-Gm-Gg: AZFdTZdUAe1Hkt1Y0A2X7w41gwKaVRI6KrVh2BlGF/DhR3fXkCwiQ+W0ugviYRS1pyt
-	+vTFgTAw8Jz0tv6Zl+ettQ49KMY43uUx87dQP6NNfW9wJK3yedJd5N1J7fTFPhd9PxzBHzhLwsX
-	9mCRxyDMcwfoVuIJxk6wKef6jgvHqAI6P8bvqz0jPZLNPSKh7Og5QDc/SJYcaVewaPSDv7XsNCa
-	CWfB3hHnMAtuQN60oB2cgGJXRgwnwHVgUy6bsjGJwuvGWsj5aS3wwW3MB4l+xABI6F1UVPFctHo
-	d90XiuJVDTk9+p6PJDWBKWHyyo/tZcViV1SWxftZUBis5jiAp3LKCz3KZFnVWhcF43uH718S8V8
-	nHuy2m1Y6YWFMF95c0FUXegct70H8zbD/c76Mrk2EcOeF9KK4IEbnJMumR199O9IYEXj5Wy+mPX
-	v0NnbbuomdvD7UHNj6LZxYdIk=
-X-Received: by 2002:a05:6a20:3d19:b0:424:9fc7:c5cc with SMTP id adf61e73a8af0-430ddf0a3f1mr27109150637.57.1798707933201;
-        Thu, 31 Dec 2026 01:05:33 -0800 (PST)
-X-Received: by 2002:a05:6a20:3d19:b0:424:9fc7:c5cc with SMTP id adf61e73a8af0-430ddf0a3f1mr27109125637.57.1798707932759;
-        Thu, 31 Dec 2026 01:05:32 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y.na.qualcomm.com ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce472a28a66sm9952867a12.13.2026.12.31.01.05.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 01:05:32 -0800 (PST)
-Date: Thu, 31 Dec 2026 17:05:27 +0800
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
-        Bard Liao <yung-chuan.liao@linux.intel.com>,
-        Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] soundwire: qcom: Don't program port parameters that were
- never set
-Message-ID: <azYa17VJMVmUAhR5@QCOM-aGQu4IUr3Y.na.qualcomm.com>
-References: <20261216133836.242910-1-shengchao.guo@oss.qualcomm.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798708142; x=1830244142;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=lXHhst9US8D+UNfZ6+oni3r/YeofzCJk5CUzpI/YrsA=;
+  b=fvX4VaiaR6qTYdOIO84fGDnb6cA82sbjVJR/EY4sPTHLmK8FcZmVrRi8
+   oS5OAKaHNNhUNATkGmffujYk6Mhpg7g9S634xHHbz2j2RsPeO+ekiL5kH
+   F3BdGZZGXk27XfCgH8K+ZmrBK0ju7n5Zyxj10Vjw4LWfUoSAVuxq0Cw9d
+   2NwxF7H8qa8irLkeZlIkP2brimzQgEOclIZAw7TH5cDm2KeuHm/ZHwIPW
+   JFWSBvcZ0bqwliZbYWaKzJeihCSLEfYSN6othu1zzI+wev+VYtuHPhegy
+   0dn0sMePh8ngHrtS251WRwlvXX28Or2f2R9aKcYWR6Rs3XS8oW8XfGLmc
+   Q==;
+X-CSE-ConnectionGUID: VJ36snaoQliBgR0gMCz+xA==
+X-CSE-MsgGUID: S0APXo65SxSY1bWtNoHUlA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7618498"
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="7618498"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 01:09:02 -0800
+X-CSE-ConnectionGUID: 05z+vOVgS6CDqVeOCfjm3A==
+X-CSE-MsgGUID: wVCHVuh/RGKOAzGPQtJizw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="18044493"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by fmviesa001.fm.intel.com with ESMTP; 31 Dec 2026 01:08:58 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjC9Y-000000000Mx-1TAt;
+	Thu, 31 Dec 2026 09:08:56 +0000
+Date: Thu, 31 Dec 2026 10:08:09 +0100
+From: kernel test robot <lkp@intel.com>
+To: Karthik S <karthik.s@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin
+ controller driver
+Message-ID: <20261231100040.vh7os4vb-lkp@intel.com>
+References: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,60 +91,170 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216133836.242910-1-shengchao.guo@oss.qualcomm.com>
-X-Authority-Analysis: v=2.4 cv=KLTPn1Fo c=1 sm=1 tr=0 ts=6b361ade cx=c_pps
- a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=1vXn9F-OUproeNspORAA:9 a=CjuIK1q_8ugA:10
- a=x9snwWr2DeNwDh03kgHS:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAzNSBTYWx0ZWRfX+xIsScqW1aMp
- fD8qQIO26cnM0CREvhyrhd95H95u7Uvf+ZDOPa0fEJSCQC5zc3uPiasdh09mJjAUSFCnZg79DsW
- I6JauFKbPkE6f4PlWf1mGFtQ/+bGMps=
-X-Proofpoint-ORIG-GUID: sPG0eYZj5x3R5nTASr0E4WZnDOQX5mLO
-X-Proofpoint-GUID: sPG0eYZj5x3R5nTASr0E4WZnDOQX5mLO
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAzNSBTYWx0ZWRfX5ZAk+8w0q7Ap
- JhdU35fXH0+Xlo7YXK/PADMxtzeIC12Ap2wNW/5uNA3m6nscpsVr7/lD4EUnL2VA2vKhtI5zJaH
- PHhZdhePzhDz26FIg/POXah5xMgFFYNV9RiBiIefJsqze12/B09VWesjLO+BTkjWdMK7AkvceMD
- WfvG4Nrp0Ven7m3hsLnDxxnXsptkEVjIEA4Rxp+UqgmyVKFdGc8kdT3H8x3DAanrjMsJDcDGNFc
- cowtMkduhTJU49tqkOJ1JwPvaY+PxrL0KgvI7WdpZdzCs+qBmLECLltnrysELc3eM/5PTWVoQNg
- ohVJRRVslNE5MBogWqgtzE8O5X7h+UZmRD9g70c9GCLEDP4l6VofBtTTcTIiQy/KWjt+Uc5Vki3
- r6HTElIWFbSutwBe29JcSf1/q1C0lpjX21R6KCikAi+cctWOwQTcw9zGLa8OoTBdbpo6e0uOCdM
- mnvsrtDz0wtowjrHroQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-31_02,2026-12-30_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 impostorscore=0 bulkscore=0
- suspectscore=0 adultscore=0 phishscore=0 spamscore=0 clxscore=1015
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612310035
+In-Reply-To: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
 
-On Wed, Dec 16, 2026 at 09:38:36PM +0800, Shawn Guo wrote:
-> qcom_swrm_compute_params() only fills the port parameters of a master
-> port whose word length is set in the device tree, but
-> qcom_swrm_port_params() programs them for every port. For the other
-> ports, it writes bps - 1, i.e. 0xffffffff, to SWRM_DPn_BLOCK_CTRL_1() of
-> port 0, which is the register 0x100 below the block of port 1: 0x102c on
-> v2.0 controllers.
-> 
-> On X1E80100, only 2 of the 13 ports of each WSA controller have a word
-> length, so this write happens on every speaker stream. Since commit
-> 55207a5b6959 ("soundwire: qcom: add multi-master support"), it also
-> triggers:
-> 
->   WARNING: qcom.c:1234 at qcom_swrm_port_target+0x70/0x88 [soundwire_qcom]
-> 
-> No other effect has been observed.
-> 
-> Skip the ports whose parameters were never filled, which have port
-> number 0.
-> 
-> Fixes: 128eaf937adb ("soundwire: qcom: add support to missing transport params")
-> Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Hi Karthik,
 
-Please disregard this patch, as Srini's commit c447280e4d58 ("soundwire:
-qcom: always set master port_params.num") addressed the same problem.
+kernel test robot noticed the following build warnings:
 
-Shawn
+[auto build test WARNING on next-20261229]
+[also build test WARNING on linus/master]
+[cannot apply to brgl/gpio/for-next v7.4 v7.4-rc7 v7.4-rc6 v7.4]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Karthik-S/dt-bindings-pinctrl-qcom-add-QCS615-LPASS-LPI-pin-controller/20261230-121719
+base:   next-20261229
+patch link:    https://lore.kernel.org/r/20261230064720.2583405-3-karthik.s%40oss.qualcomm.com
+patch subject: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin controller driver
+config: loongarch-allyesconfig (https://download.01.org/0day-ci/archive/20261231/20261231100040.vh7os4vb-lkp@intel.com/config)
+compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231100040.vh7os4vb-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261231100040.vh7os4vb-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:31:12: warning: unused variable 'gpio8_pins' [-Wunused-variable]
+      31 | static int gpio8_pins[] = { 8 };
+         |            ^~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:32:12: warning: unused variable 'gpio9_pins' [-Wunused-variable]
+      32 | static int gpio9_pins[] = { 9 };
+         |            ^~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:33:12: warning: unused variable 'gpio10_pins' [-Wunused-variable]
+      33 | static int gpio10_pins[] = { 10 };
+         |            ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:34:12: warning: unused variable 'gpio11_pins' [-Wunused-variable]
+      34 | static int gpio11_pins[] = { 11 };
+         |            ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:35:12: warning: unused variable 'gpio19_pins' [-Wunused-variable]
+      35 | static int gpio19_pins[] = { 19 };
+         |            ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:36:12: warning: unused variable 'gpio26_pins' [-Wunused-variable]
+      36 | static int gpio26_pins[] = { 26 };
+         |            ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:37:12: warning: unused variable 'gpio27_pins' [-Wunused-variable]
+      37 | static int gpio27_pins[] = { 27 };
+         |            ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:38:12: warning: unused variable 'gpio28_pins' [-Wunused-variable]
+      38 | static int gpio28_pins[] = { 28 };
+         |            ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:39:12: warning: unused variable 'gpio29_pins' [-Wunused-variable]
+      39 | static int gpio29_pins[] = { 29 };
+         |            ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:40:12: warning: unused variable 'gpio0_pins' [-Wunused-variable]
+      40 | static int gpio0_pins[] = { 0 };
+         |            ^~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:41:12: warning: unused variable 'gpio1_pins' [-Wunused-variable]
+      41 | static int gpio1_pins[] = { 1 };
+         |            ^~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:42:12: warning: unused variable 'gpio2_pins' [-Wunused-variable]
+      42 | static int gpio2_pins[] = { 2 };
+         |            ^~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:43:12: warning: unused variable 'gpio3_pins' [-Wunused-variable]
+      43 | static int gpio3_pins[] = { 3 };
+         |            ^~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:44:12: warning: unused variable 'gpio4_pins' [-Wunused-variable]
+      44 | static int gpio4_pins[] = { 4 };
+         |            ^~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:45:12: warning: unused variable 'gpio5_pins' [-Wunused-variable]
+      45 | static int gpio5_pins[] = { 5 };
+         |            ^~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:46:12: warning: unused variable 'gpio6_pins' [-Wunused-variable]
+      46 | static int gpio6_pins[] = { 6 };
+         |            ^~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:47:12: warning: unused variable 'gpio7_pins' [-Wunused-variable]
+      47 | static int gpio7_pins[] = { 7 };
+         |            ^~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:48:12: warning: unused variable 'gpio12_pins' [-Wunused-variable]
+      48 | static int gpio12_pins[] = { 12 };
+         |            ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:49:12: warning: unused variable 'gpio13_pins' [-Wunused-variable]
+      49 | static int gpio13_pins[] = { 13 };
+         |            ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:50:12: warning: unused variable 'gpio14_pins' [-Wunused-variable]
+      50 | static int gpio14_pins[] = { 14 };
+         |            ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:51:12: warning: unused variable 'gpio15_pins' [-Wunused-variable]
+      51 | static int gpio15_pins[] = { 15 };
+         |            ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:52:12: warning: unused variable 'gpio16_pins' [-Wunused-variable]
+      52 | static int gpio16_pins[] = { 16 };
+         |            ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:53:12: warning: unused variable 'gpio17_pins' [-Wunused-variable]
+      53 | static int gpio17_pins[] = { 17 };
+         |            ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:54:12: warning: unused variable 'gpio18_pins' [-Wunused-variable]
+      54 | static int gpio18_pins[] = { 18 };
+         |            ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:55:12: warning: unused variable 'gpio20_pins' [-Wunused-variable]
+      55 | static int gpio20_pins[] = { 20 };
+         |            ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:56:12: warning: unused variable 'gpio21_pins' [-Wunused-variable]
+      56 | static int gpio21_pins[] = { 21 };
+         |            ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:57:12: warning: unused variable 'gpio22_pins' [-Wunused-variable]
+      57 | static int gpio22_pins[] = { 22 };
+         |            ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:58:12: warning: unused variable 'gpio23_pins' [-Wunused-variable]
+      58 | static int gpio23_pins[] = { 23 };
+         |            ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:59:12: warning: unused variable 'gpio24_pins' [-Wunused-variable]
+      59 | static int gpio24_pins[] = { 24 };
+         |            ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:60:12: warning: unused variable 'gpio25_pins' [-Wunused-variable]
+      60 | static int gpio25_pins[] = { 25 };
+         |            ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:61:12: warning: unused variable 'gpio30_pins' [-Wunused-variable]
+      61 | static int gpio30_pins[] = { 30 };
+         |            ^~~~~~~~~~~
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:62:12: warning: unused variable 'gpio31_pins' [-Wunused-variable]
+      62 | static int gpio31_pins[] = { 31 };
+         |            ^~~~~~~~~~~
+   32 warnings generated.
+
+
+vim +/gpio8_pins +31 drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c
+
+    30	
+  > 31	static int gpio8_pins[] = { 8 };
+  > 32	static int gpio9_pins[] = { 9 };
+  > 33	static int gpio10_pins[] = { 10 };
+  > 34	static int gpio11_pins[] = { 11 };
+  > 35	static int gpio19_pins[] = { 19 };
+  > 36	static int gpio26_pins[] = { 26 };
+  > 37	static int gpio27_pins[] = { 27 };
+  > 38	static int gpio28_pins[] = { 28 };
+  > 39	static int gpio29_pins[] = { 29 };
+  > 40	static int gpio0_pins[] = { 0 };
+  > 41	static int gpio1_pins[] = { 1 };
+  > 42	static int gpio2_pins[] = { 2 };
+  > 43	static int gpio3_pins[] = { 3 };
+  > 44	static int gpio4_pins[] = { 4 };
+  > 45	static int gpio5_pins[] = { 5 };
+  > 46	static int gpio6_pins[] = { 6 };
+  > 47	static int gpio7_pins[] = { 7 };
+  > 48	static int gpio12_pins[] = { 12 };
+  > 49	static int gpio13_pins[] = { 13 };
+  > 50	static int gpio14_pins[] = { 14 };
+  > 51	static int gpio15_pins[] = { 15 };
+  > 52	static int gpio16_pins[] = { 16 };
+  > 53	static int gpio17_pins[] = { 17 };
+  > 54	static int gpio18_pins[] = { 18 };
+  > 55	static int gpio20_pins[] = { 20 };
+  > 56	static int gpio21_pins[] = { 21 };
+  > 57	static int gpio22_pins[] = { 22 };
+  > 58	static int gpio23_pins[] = { 23 };
+  > 59	static int gpio24_pins[] = { 24 };
+  > 60	static int gpio25_pins[] = { 25 };
+  > 61	static int gpio30_pins[] = { 30 };
+  > 62	static int gpio31_pins[] = { 31 };
+    63	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
