@@ -1,117 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798683054;
-	b=ZkMD54CT5dse7yVeTjukiWNpcRjqBVL2IW2iMD2lUKWyCFkmpTjehzPjDwfbWfKL18/p
-	 k/MPR0EIROBJzkrCnig+KxfM59wpEjq1ZtC3S0vX61ArV2L92m2jiJns7JEgtyyaL7vzR
-	 DJn/jsAIIe7+GLYkqx0+BF76jEk/Vok5iJZs0zARxsKdH2BSfkyNvIa6rGyudqF0X6n60
-	 q0TLF8j05DBATVAfQfS24qVVXPXq/gBO9nvrb6coWd6Iu1bwmUe4FsOb+lWXUeObrgQ4d
-	 bcHCRL9M0c11WiPAHXCrovMwPyfaaW21grnfFQOTcJmbmSd6xd05iCHig0y7EalSx2A==
+	t=1798683106;
+	b=VzCAhrXUUg45YwnSA/zw3X4xzotKoZWyzuqKJpfKd35dDha5xhDS59cppMrCWQyozReW
+	 fj9nZJ+ja6x0JmPX3kWRvZQIFS2XBOeJDI5WPzBE47wV762q6MLRUjqDJ3S34u84F1o4D
+	 8FO95U3grnvYAPHw0MkLAInnFBUWQ6xWuvbcMrNvtczpBDLaY4SWZVgAUL0/LY/vCNkWk
+	 JGytYDRtomc8E596V7bM2JTps7pCcosNQotvQNqqweJOoYdiGDqXfnUzXnNO5aSUL1Yfh
+	 M+SP2yOQ8u/lB7v25Kdwml45k2aXb406uO4ZGWuZyMKfsgDwa4S3RrsBxILZy4R8zOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798683054;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=4tQJiE66L99OKb++ZCPhrLSJzKXvsZmomhaR76/3rSI=;
-	b=Tc0mNZOiMF7y/Lr048xkeoAVtQMZUXx66iz4Ds3FD7e/qnwy9pdhhU0eg6+lt9h0h9ZI
-	 CnvP7H8//wHZx3H/ndYMDhpjMcAs03b33mvSlkr8DAOTfb140izTLZIKS6nZ/CtVkoOb4
-	 dzFCBBAq8ixUQfJ8SZjJGd/1QaOHwhySGtViDaWgnCiwYEdwWFIb2Nw3GogQoasOdmJw4
-	 7DSXW58Q0VNE9Bm3cghhVAYC/0Ik7scnbUCsOBCu2Nx1iFlp6MozIWbpcbCPkGMZ2Svit
-	 1T0q896U6GJ23g5NRYsuvt64ML8q/iWoJ6wW/g+0HwyVbpiKt590gQguLvmSYzGPtpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798683106;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UyRAycXxwoPbmToVTAvyd4iplmE4i7rZiDc/Oec4W5k=;
+	b=RnaJiKXNDnF0BQUfCOaeHQ0uUmetBsn3TMTjK295C1AcxwX8Wvnqz75hyvk56s7wCh7y
+	 GIls0Ryq8pLXEp4uoJWW+LU7i3puYRqzAm1qpREyTvtu+ny6NIKPb46XU1vOSHVc3qXX1
+	 fWR8/sLcPwDBgWeZMZXxkTSHNgafM/SsETkfn564gdOzHHqf3B3RyLYBNYjXRFiJAPzIQ
+	 zg2J1ssuOMAtdFJkVJXQ7V32waIghyfk7FK8HEuCod4ePdqddUWnY7IkE7T3zXCKdizup
+	 Yn0ygHhLrqRtA7+9RjISkEwpKTTFPlOLotxtIxu9catHl60GvKKIkNc/kZAdv3/pdwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iDLb5Gmd;
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.169
+Received: from out28-169.mail.aliyun.com (out28-169.mail.aliyun.com [115.124.28.169])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0BD3606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 02:10:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0BD3606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iDLb5Gmd
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8f2a3f8942aso1974223b3a.1
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 18:10:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798683053; x=1799287853; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4tQJiE66L99OKb++ZCPhrLSJzKXvsZmomhaR76/3rSI=;
-        b=iDLb5GmdnKxaqEUElLdym0mn68bhu0KYO91+EN2ctEifKp9I/4+tH8L5W0EmY2zQuo
-         QtFw3N58jRbIDzBx3KesTZabxnl0zy3W9+ShnONWeaOKI5i014wk0L0hIaft20KqC7o6
-         XEQOJXqRCzeGtKY8e1CSUvP5Unm9/iQUc+4rZ7L9wDfQkGGumi6ScwV0UO1qefLsHHdo
-         VjsgYcAAma1B3l9d1uArdXau3nvza1aSGoEFzNEmBP9kytZ5wN0NzhEiNTjIZtAALIMB
-         hKtw/P7EWN3B/atbPSpYhKRFyc4zy81Iy45OJYqHfjanK6axI525HY2+8vieK33edpjQ
-         sNtA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798683053; x=1799287853;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4tQJiE66L99OKb++ZCPhrLSJzKXvsZmomhaR76/3rSI=;
-        b=WlknZRg/ToOuPjAGD2EnZr8X1NHog24oPaUAqHuymayVDy4wmOz+pj17BHpywq6krV
-         LXR6ngnU/kxSOp8A4usArcSyqRheKx8STIPLgI1L+ZuqkQkeixcSS5TSvCYo5XCJGDXz
-         Pj8Y8SULGCb30lNMVzmR+iWaxduu/d2pZEJLeYFMPa5NZOvCc+VO1Boua2/a0LBFAkdK
-         Ybo2Fi9tv5lLD7u6cWf/z4OxZA9qu1diMcamUGlKa6+Zv2FHNSCcnndcyt5GEAhlJU2t
-         EnLQXvziJEfOMjo13sRX1n4uUni/K9r8l9YzRTzq1G9tPP1S3U32eRrLcHY6Ja0NPIzv
-         w8Xw==
-X-Forwarded-Encrypted: i=1; AL+hErEdQI//2vM6lJElnKKDXc37yDTmFwaT5JxaXtyvtDAJEnD+wkl72BmAD1To3yqjnaev4QprybZxe8N2fgM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEmojMsVSiABSYCIRAG1UnwrX3v0SD3CRJb3SmnIFZ9wBtxfAL1
-	9iVVLPZ2uHL/EUVeAL+NstL3E0o6AHxOHlmqJWxfuBlxdB0oqkKrfV0C
-X-Gm-Gg: AZFdTZfX/7wv4k90dFQsqyjX1TiJOAFaB2rgfvAfuzZGnrN+haARDTj1WDL5l66uT7d
-	NDf7c5SSd2jFGXff202ye/M/m7Syrdl/aO93g6+dktsHkHUfnH9olYbpSddF+XD5HxHa4aTsy4Z
-	YzBmU6OxlLEEV5kibvxe81kP1MPiLGdpB3REWDEmto5RleFbKDSjtm633Lfo9FcvI5xt0o/T3p5
-	3ePkZ4oYU3zzWMHBGzCLQybsUgQEoxBxZE38BcBjSRWLYIrb9qrQG4wBZggJ+TKsBBsaotTNcBQ
-	rcw6h7JZXP3NJN8wf0HfKDug8S4YZJoblN+A2Kbpbrwe8Uoz4alVUNWmGMiq9wH5K5pLRQHr4iy
-	1e+CbQZXmAGAS3iHsFrwQd2uaRj8YI4K7H+XsPdYTZSJ/W0MoWqj06qz7KcpKmKS1DWfp6QoJE7
-	rAawEz2bBlWPDOw46sbCGmrHHwuiKHjrd6mFRXEGZJROOtGBbMp1u44YWB7qRpGaBqUBOHwiu3h
-	n9xf+yoe8OFNpYV0uaWxsdfrMK53lUGT1WyhBY+FFYv8bjI0P4W8ITvl/BLUJEnGapV4ph2fk49
-	R2r6Imiqkvqk+MWMTS+o8+cMm/zfUNayNWIQNTK1X3A29RO9OpAQXkJW1mDt+PvzVOocBCnPBxz
-	RW4ydHuRoAOcop8WEEx7dUD2VeseGlm64seZMP8h7nHNEVQztxWwqAIfIipwqiQPS+q5XvyX5Bh
-	Pph84weoDlhb5nNYqkpq3yTe3gMShI9xAweXY=
-X-Received: by 2002:a05:6a00:b52:b0:8f2:3cd9:c2fe with SMTP id d2e1a72fcca58-8f274c0a284mr22149071b3a.4.1798683052741;
-        Wed, 30 Dec 2026 18:10:52 -0800 (PST)
-Received: from spider.bream-herring.ts.net ([103.6.151.236])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623c3casm25619034b3a.16.2026.12.30.18.10.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 18:10:52 -0800 (PST)
-From: Matthias Goergens <matthias.goergens@gmail.com>
-To: baohua@kernel.org
-Cc: riel@surriel.com,
-	akpm@linux-foundation.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	david@kernel.org,
-	ljs@kernel.org,
-	liam@infradead.org,
-	vbabka@kernel.org,
-	harry@kernel.org,
-	lance.yang@linux.dev,
-	hannes@cmpxchg.org,
-	mhocko@kernel.org,
-	qi.zheng@linux.dev,
-	shakeel.butt@linux.dev,
-	kasong@tencent.com,
-	axelrasmussen@google.com,
-	baoquan.he@linux.dev,
-	baolin.wang@linux.alibaba.com,
-	minchan@kernel.org,
-	oleksandr@natalenko.name,
-	bgeffon@google.com,
-	steven@liquorix.net,
-	suleiman@google.com,
-	yuzhao@google.com
-Subject: Re: [PATCH 1/3] mm/vmscan: wait for a contended rmap lock before giving up on reclaim
-Date: Thu, 31 Dec 2026 10:10:44 +0800
-Message-ID: <20261231021044.3705056-1-matthias.goergens@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <CAGsJ_4y=-yAX-uNpw5GHO-CV5X89tUEQUi5vo35Kg+K_Z4rW5w@mail.gmail.com>
-References: <20261227122107.169580-1-matthias.goergens@gmail.com> <20261227122107.169580-2-matthias.goergens@gmail.com> <CAGsJ_4x4C3fZjPFKfecu+MRwJkJ2S4X3k8TLu3Qqgdq7Dj2f8Q@mail.gmail.com> <CAGsJ_4zezi+HyztTteNKD=AarNYVTPe+wdUwmy+1Gohzu=GNPg@mail.gmail.com> <cd126f77379fc97ee1c340c1cc40181202505e89.camel@surriel.com> <CAGsJ_4yRBfKiiRc=pXswLukDi2yqteCks6cB+yMije=ANFtk_g@mail.gmail.com> <2b677de36830a90ad41bd9b105f9c38c0703d939.camel@surriel.com> <CAGsJ_4xHMBc1MWgCu9_zNB-Fxsu09bGsJm9Xc4AGxyv=hiOfqQ@mail.gmail.com> <20261229114348.262919-1-matthias.goergens@gmail.com> <20261229141539.721826-1-matthias.goergens@gmail.com> <CAGsJ_4y=-yAX-uNpw5GHO-CV5X89tUEQUi5vo35Kg+K_Z4rW5w@mail.gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAF12606A31F;
+	Thu, 31 Dec 2026 02:11:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAF12606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07827824|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00918807-3.1807e-05-0.99078;FP=11707009225680670342|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.ka27rxP_1798683095;
+Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.ka27rxP_1798683095 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Thu, 31 Dec 2026 10:11:36 +0800
+From: Kyle Switch <kyle.switch@motor-comm.com>
+To: andrew@lunn.ch,
+	olteanv@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	mmyangfl@gmail.com,
+	horms@kernel.org,
+	linux@armlinux.org.uk,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: devicetree@vger.kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	david.laight.linux@gmail.com,
+	ming.xu@motor-comm.com,
+	xiaolin.xu@motor-comm.com,
+	jianmin.wang@motor-comm.com,
+	wei.zhang@gl-inet.com,
+	sijia.huang@gl-inet.com,
+	robh@kernel.org,
+	willemb@google.com,
+	mail@tioan.org
+Subject: [RFC v22 net-next 2/5] net: dsa: motorcomm: use max_ports in series for port bounds checking
+Date: Thu, 31 Dec 2026 10:11:25 +0800
+Message-Id: <20261231021128.399744-3-kyle.switch@motor-comm.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261231021128.399744-1-kyle.switch@motor-comm.com>
+References: <20261231021128.399744-1-kyle.switch@motor-comm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,50 +75,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Barry,
+Replace the hardcoded YT921X_PORT_NUM macro with the per-series
+max_ports field in port validation and in the internal mii_bus
+phy_mask setup. This removes family-specific constants from the
+common code path and simplifies adding new switch families with
+different port counts.
 
-On Thu, 31 Dec 2026, Barry Song wrote:
-> I'm not quite sure which Android version you're
-> testing, but Android is moving towards a per-PID memcg model.
+No functional change for existing YT921X devices, as their
+max_ports equals YT921X_PORT_NUM.
 
-It's Android 17, the Cuttlefish build from aosp-android-latest-release. I
-didn't check how it sets up its memcgs. If it isn't per PID yet, my numbers
-for the classic LRU are probably too low for what's coming.
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Signed-off-by: Kyle Switch <kyle.switch@motor-comm.com>
+---
+ drivers/net/dsa/motorcomm/mdio_bus.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-> So rmap lock contention doesn't seem to be much of an issue in
-> real-world workloads like Android, where we have a large number
-> of both file-backed and anonymous VMAs?
+diff --git a/drivers/net/dsa/motorcomm/mdio_bus.c b/drivers/net/dsa/motorcomm/mdio_bus.c
+index a4062e6b0f00..78836034e075 100644
+--- a/drivers/net/dsa/motorcomm/mdio_bus.c
++++ b/drivers/net/dsa/motorcomm/mdio_bus.c
+@@ -113,7 +113,7 @@ static int yt921x_mbus_int_read(struct mii_bus *mbus, int port, int reg)
+ 	u16 val;
+ 	int res;
+ 
+-	if (port >= YT921X_PORT_NUM)
++	if (port >= priv->series->max_ports)
+ 		return U16_MAX;
+ 
+ 	mutex_lock(&priv->reg_lock);
+@@ -131,7 +131,7 @@ yt921x_mbus_int_write(struct mii_bus *mbus, int port, int reg, u16 data)
+ 	struct yt921x_priv *priv = mbus->priv;
+ 	int res;
+ 
+-	if (port >= YT921X_PORT_NUM)
++	if (port >= priv->series->max_ports)
+ 		return -ENODEV;
+ 
+ 	mutex_lock(&priv->reg_lock);
+@@ -155,6 +155,7 @@ int yt921x_mbus_int_init(struct yt921x_priv *priv, struct device_node *mnp)
+ {
+ 	struct device *dev = yt921x_priv_to_device(priv);
+ 	struct mii_bus *mbus;
++	u32 max_ports;
+ 	int res;
+ 
+ 	mbus = mdiobus_alloc();
+@@ -167,7 +168,8 @@ int yt921x_mbus_int_init(struct yt921x_priv *priv, struct device_node *mnp)
+ 	mbus->read = yt921x_mbus_int_read;
+ 	mbus->write = yt921x_mbus_int_write;
+ 	mbus->parent = dev;
+-	mbus->phy_mask = (u32)~GENMASK(YT921X_PORT_NUM - 1, 0);
++	max_ports = priv->series->max_ports;
++	mbus->phy_mask = (u32)~GENMASK(max_ports - 1, 0);
+ 
+ 	res = of_mdiobus_register(mbus, mnp);
+ 	if (res) {
+-- 
+2.25.1
 
-I agree, for this workload. MGLRU hardly ever got to the low priorities there,
-so it had no chance to wait.
-
-It takes one lock that covers most of the memory, and a holder that gets
-delayed, for example a VM with one big process on a busy host. It does happen
-with MGLRU there.
-
-My changelog is wrong about swap partitions. Reclaim splits huge pages for
-them, too, if no 2 MB cluster is completely free. I tried that in KVM guests
-with MGLRU, with one 4 KB page left in every 2 MB of swap. Guests that
-panicked, with 4 vCPUs on one host CPU and patches 2 and 3 in all of them:
-
-                          without patch 1   with patch 1
-  100 ms time slices         31 of 32         0 of 32
-  3 ms time slices           32 of 224        0 of 224
-
-Some other partition setups hit a different panic, with nearly all memory
-under writeback, with or without patch 1. In emulation the cause is separate
-from this series. Direct reclaim gives up before a slow swap device has
-finished a write. I have a fix for that, but want to test it under KVM first.
-
-> It could simply be run-to-run variation?
-
-Yes, it could. I wouldn't read anything into those two numbers.
-
-> For simplicity, I still think waiting only at sc->priority == 0
-> is a good choice.
-
-Agreed, v2 will do that. I'm only waiting for your and Chris's view on patch 3
-before I send it. My mail from yesterday describes two versions.
-
-Cheers,
-Matthias
