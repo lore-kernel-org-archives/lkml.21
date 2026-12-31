@@ -1,97 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798706287;
-	b=brJ6dnoM55C/vBjtMVNgsXJjUBDGYJYz24DqGJAr7qaBVyc+7usfrgq01bWrrsPOBT8Z
-	 aVaxAmtzzmPRbEpLEpb8cT94DD1Jgq7CZXQRWK38eQ0HyTlFxDs2ImESmp1AyH3CLLoli
-	 wolKnj3Ld6bYliura75FvrE0x4b2sSqaWzNjn4bgERMVU92cIcDQCWGB1EVPr5SzITFet
-	 UhevT6gR6fa3nrNERvhxtow+ddzTS8LhkLAciCYRJb+hbwc+/ld2/JUDxQRzfpEQdbJwI
-	 NaRmKv5PrVg7XDTCG4bTOtdxmHJ0/LsigGBm3Oke42RZQHOjDvQq/AoCbzlrgNs/9mQ==
+	t=1798706474;
+	b=tKToNyIfUNZlBlyGZzZWhCmv6ZoIYYo6NrAa+qUou+FqUq4XHrCEf/Y6WcCcVW9DBHhD
+	 YPpsbGT8xna6+Cui+8Bl1KWLUTGmPSIzWuwug+wJZ688GTy1oVpF52St3ts93ZYdshmmt
+	 +LTYEHPr90BWsv2D5gmaEW5Iysr42o2L5WLc47Tv32n/l/o/dADS8ik46cMjejzEfpN/J
+	 BxG3ckywEP8UUN2qL8neP+qQXQHlJZzC3wHfpXuYIj06ooMDSPqQLu+/lmGgcIjA20OXQ
+	 O/5JoREcek4WsJw2BxmGkClZQCMmNRCHWaeN8/UIukWE633FzrE5+Fhv3QM0O4rivIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798706287;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798706474;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=QjH/WBPpjDAwlN0zVYNzdYH66Fnjwsr92jIxgIiNtnY=;
-	b=HKjGMv3IZGepiZi+5aRg9miiJdgC3Wr7s/nG0NATFzf+WhM/o1CWCBgNEukX3hXtCpYL
-	 wZB+5xE2XGEelS+T+RwKwolktjJkqlH660rhnvYPsrHUVb5AHI6QQT0+3p27d0A3czq5s
-	 q0mnEsVRkK47cxMF8dIRAvaH76Xfovx3M+4Rvge6/x8QU5Y1TSz6RLyCZ0ZskelvVTnl0
-	 ja08snNxh253x7LnJkaoRWAj86VFbC6mQKeflm9+VT0DOwTHXjvMUzLnS76TeSJruq2pS
-	 d4SOOhd3a8WFYlX76rclDPsNktAc7VnjhdSEy49s+9hVikZ6DClj6bf0jtfMy7FODGw==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=0S1NoqpD1JvOC6w4qAxxqcV1tOy3ti7Je7YEkRFJ9yw=;
+	b=L1H68WdbKIfbhExJ/wONyC915B5OcjHJTFcHhbamEWohS4qDLAL5VLuQJzjgbQZ5h2iF
+	 LjksUIP6MtDj8VAlmeeX7G8Q5+ulWaW6jz9Go0rmv25V1LvEPueSlAI785oq5Xx+xXKLp
+	 HPxAZgUCK8w/bM0xaqamN2MtXmP00YD8WRcVw5zfEJPnjM+1O991BfOVUeINa1zowHAFh
+	 7sEPl/vHsDhG3ETKdZPbMOGg5hI3XIcBP0PG95j9HpedW3rYt2kEnQDGuOAVPeKLGWggS
+	 Y9PtpTw87tNJkdDet5pVi8av3wdc+cTxmiuIlmyYj7R0Zedbk0yUKaVFNbiUA2mM6iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=c9sCLC7B;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F5rD8Q3n;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA47606A68C
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 08:38:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AA47606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF102606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 08:41:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF102606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=c9sCLC7B
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so72353995e9.1
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 00:38:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F5rD8Q3n
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4f151f8c807so4772300f8f.3
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 00:41:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798706285; x=1799311085; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=QjH/WBPpjDAwlN0zVYNzdYH66Fnjwsr92jIxgIiNtnY=;
-        b=c9sCLC7BZzDyJH/VjJ1KaUY4r1n6IC0glXGWTDmqXl8WnC9BhIbyatBTN1wzKWKyvb
-         OeswVsCpuGAzaGiOQPPfE1RrOmLvQmBfr6s0ERG8YI6dn3l18QD/1JAnZT1+2gV3IVvT
-         07zwP19pCIsb+dtq80Va6bnqu5GpbRSuTWGLXjuluKC+y74xALWHSzFb+jrYtcAU4+5u
-         mR9bAhYl23/A1Nfdk33xtefle/IeiVjRRW+maZUxEXmUd6qPE0A8DsfrLTD7XpWF+/i/
-         G0QBSeQA6IVrsjQwWsA6lgNrofSrgAxidosf1RDwj6wpQSDYgZUujdO+vjRIkpfiMWeq
-         KtZA==
+        d=gmail.com; s=20260707; t=1798706472; x=1799311272; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=0S1NoqpD1JvOC6w4qAxxqcV1tOy3ti7Je7YEkRFJ9yw=;
+        b=F5rD8Q3nbBL7hmDYiCvCZ8klHrs5q25N4JydoHKLz/aKSXjB+pGlhqFsQE/Qg5f81a
+         MW9sBaY0rGlsYjyWDjtsQiGKVRtCVrtRV0GYjfAilPECOgST8pihgjsUdTkBcWLZh4gV
+         RgkITIueR1MX0ThwdD4lw+fICL8AU3M2Yh5ahvs/CKQW7ctRs4J4qXtdXX65nKIliRus
+         bmqfjU3cf1p72TkSdOZY7N+6FUq+bi+Z/neYfm1zY2airfndxWhBETnFzdB+AN8YAH3D
+         Sdjek5z0lWaZ8UD7mjFlTrO2hUy8TasOI4OmzjrWuhSO6f5FPfh2aGNZzRnPXiJS+0kD
+         VLYA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798706285; x=1799311085;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QjH/WBPpjDAwlN0zVYNzdYH66Fnjwsr92jIxgIiNtnY=;
-        b=gQ3MERx25vEBAU8R1LBmTPUd2jtLfcB+lDFuqRgYHV4YzA7dbPoJ5cL3BXc7tYPLFo
-         Bh/t3pUNcc+ULmknu9AbKsTmcPKE5gR7A/SuVdzBHvDB/hVc1at8EtiT12a17RD/WVbf
-         x8sv2R5QgNtwbGGPGyxYvtyMUSn0G2vamqTW+6QfTj60eu5CAxF+G2vbbl43JZkljNAv
-         P5L0UrhouhAAqghPyYiBG3kZhWZFY0nPTU2qS0fIapiwXO3dBvwmzl5cNvcnDWHh2xSJ
-         pmGrU4p4cBDg30xBSaxVV+IUm7q8JpYqZf6/pmvLqMymR2SGHTjyvuT7oSost372nint
-         5anQ==
-X-Forwarded-Encrypted: i=1; AL+hErGzsrJX6VOcbUfCym4APpSQa177P8+oHop4pn6zSP87uBN/1rjdahLy4zy+iJDJ1UtMFhlCeHbIe6XVutA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGqYO53EBhapEp6nGcxlsALgi9m/gQlF68qmCLHgBpBwnHrna/h
-	yTe+xPi28PDPKwTgttB803J68eFWg0v+Zt1rCekHlCtzCPkiNl4cu1d8Y7y1Up4pTgw=
-X-Gm-Gg: AZFdTZcTFN3vZlyi83Ws56XFDfsZbVn2Ivkkco/FvcwuStpiCqTyAIfJE5wdlGPpMXw
-	1tEbOIaVOwISSuXh+FiJhypjS8ShxLN1Hw3sNXV3X3GzrzqCwpLYJUuT44DSAEwx00KNx+UtCAC
-	ylS/XmR6t5x+aDLO33hr8DWeJBxXgU9Xu0pyRuBS8lK9DWY5eE/BCC9xsEG/r/ouVGhJre7g+t6
-	rAXVjBFdbL91PWocnw52Zyt8y2A3RZpPR6UcUGBl+p0tF73RehjYks2DjKA8ld1Adn7OC8pLwes
-	Gx2VELeNLtYCaINf+fctDTnqGi0BkdzqvcA50W9xBwvzpYKdqnb1u0uKpEBohsWCBXT37uzbRjJ
-	HjAOLbUs99QHE4BLM53m7F+B8n+nbkK+PVLa3aR1VDXTKw8zNK7Rgc3vLqg9BM5B2Ed4WduxPSK
-	+Ed7UE1JLJ7FKNKDuXMxdVU6/ZY+TfZy4va1z/jozuaSSLfV85uKwPpJ8EEiOCmcfKBW3MG7I1k
-	Mgr5pL5Qv3tS+GM28bhXekZ8452mqe1C/kdEu1KucFXkRnRTUzCLf2+QNjt50gg0BSqterDtpFg
-	DHWV10XfJHRZNoDNEU8EkYwF/P3PzKI+72DPGFXjjWvVY9tiWqr0dI8somU4uQ==
-X-Received: by 2002:a05:600c:e546:b0:4bd:8494:a60a with SMTP id 5b1f17b1804b1-4bdcf8b1a80mr321519675e9.23.1798706284829;
-        Thu, 31 Dec 2026 00:38:04 -0800 (PST)
-Received: from localhost (109-81-35-19.rct.o2.cz. [109.81.35.19])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2bab3baesm538944975e9.9.2026.12.31.00.38.04
+        d=1e100.net; s=20260707; t=1798706472; x=1799311272;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=0S1NoqpD1JvOC6w4qAxxqcV1tOy3ti7Je7YEkRFJ9yw=;
+        b=H2sXzDgC0eHSgracqDrKGW3HcpngziUfJTwymAnV5CaqPfnhwUqxHUa12urlFVQPkZ
+         VfdQXJYSsTr31aQQN8HqptS5Phe9ThP40OaGCrX7CC7H5HoNEvpYNmFx1V59/6r/O1hd
+         5VlutY4Sp3Fm+vb4uFuIuk4KSuap6BP7MdjpHBpoExt0bN0hgDouyIDbQ8qUkR+GZx4w
+         XM5iVy3pM+v7ntxQVD/BCd9buINiaKg7xaHdC3MnqqRh/FEeFIaeVJKqlM0KIpDLqplU
+         ovjzLNk6TEvpNnzd7WJNnYq2rwxlg1dj183QUcRMtNrP4eX9ukn/KFla7y4EeLwgwZZ0
+         WUpA==
+X-Forwarded-Encrypted: i=1; AL+hErG8ijfw5cCf78T0GJLiLxzG896Sp4kcg/kx1Q0Vb9so/+eXq8q7g2jNh6QFKA0zQjp6cvURq7hE4ff8LgY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFNvkOPDJooKbg4JNzIOQt+inCBH00wFNObF6CAUzkASbUK7t5V
+	fUcDIy/9NDKNUKFss3UOBps0iEiHTKf8TMCJRgPOlp3cL/av1ygPnni7jpQ56kmK3wg=
+X-Gm-Gg: AZFdTZeYc+gOM057BZpjMRLH0giihr+4WvRWqNwZlvEVYCVV9Af5EvRirzsRiKt4Ts5
+	8JYwThIlXAN7jgbdAlbygAhZ8JijGHdOPRSOV85J8Ap1xGSgb1aizucgvPSkZGkwr50dkQwOxYh
+	XcwpGVQyHw6zCWW355hc3DSreyHpxIvdwHrMyY8iD1Qfhiyzs4dPk+pgKXNSFQDXpxn4Ease/E2
+	cBTmTrcQ/R/3D6SbyCeHbMCvTBiEQYUgfOsVRVtg38Y+7goGfoZ8W+qmhscIXwglE9aH8Min7K5
+	6KjCGjSfkyB03sFJTbI0xcx+WxVwxFr0seiKo5id3D9s+R+kud4/zJpu0TCAeJiSqfm9g+ZP3N7
+	hCOQJjBo1UToChvwjaUq+w++vEqqZyRVFdm3mHEoIsUQEI9V+e/p5RyzkaNsqYAcYVJw7jJuKg1
+	Fe8dgKv6i+UOBo0il1QZhxc2aWnCSw339ikiddpyko0nOM3/J5PTXfPPcc2iz9OplSb4e81flYM
+	y7aDJrX3caZY8hd2poh1jKGHaDtWrH/kuFqjsoclV6Ln1mIiYF325vAmfGcs4ew5+2f+m6Cetrp
+	qf+pd35l+uhj59jhZfhtBTAlNnFcKBoQTwAqLKSCFXPWkAjmyR7jVU66JrnTH5yzROShbf5S6ka
+	7Vw==
+X-Received: by 2002:adf:e189:0:b0:4ed:86d:59e3 with SMTP id ffacd0b85a97d-4f00e1d50eamr45175663f8f.46.1798706471862;
+        Thu, 31 Dec 2026 00:41:11 -0800 (PST)
+Received: from [192.168.1.1] ([95.179.249.152])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1413a3713sm51714920f8f.11.2026.12.31.00.41.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 00:38:04 -0800 (PST)
-Date: Thu, 31 Dec 2026 09:38:03 +0100
-From: Michal Hocko <mhocko@suse.com>
-To: linux-mm@kvack.org, Robert Kolchmeyer <rkolchmeyer@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Roman Gushchin <guroan@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Muchun Song <muchun.song@linux.dev>, regressions@lists.linux.dev,
-	LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 1/3] memcg: make MEMCG_CHARGE_BATCH page size aware
-Message-ID: <azYUa0VRsYN8Z1gg@tiehlicka>
-References: <20261228175443.1531068-1-rkolchmeyer@google.com>
- <20261230095927.237372-1-mhocko@kernel.org>
+        Thu, 31 Dec 2026 00:41:11 -0800 (PST)
+From: Oarora Etimis <oaroraetimis@gmail.com>
+Date: Thu, 31 Dec 2026 09:40:58 +0100
+Subject: [PATCH] drm/vc4: Fail async page flips on drm_crtc_vblank_get()
+ failure
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,62 +92,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261230095927.237372-1-mhocko@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261231-vc4-async-vblank-failure-v1-1-db004ba696d9@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBA0auQWTsJDIY2XsW4aMsAo6SaDjQYw
+ t2tunyL/3dQTsIKl2qHxFlUnrGgOVUQJhdHRumLgWrqGqIOczij03cMmP3s4gMHJ/OaGGuyrTH
+ eWLI9lPyVeJDtt77e/tbV3zks3x8cxwf1UIerfAAAAA==
+X-Change-ID: 20261226-vc4-async-vblank-failure-028377b7828d
+To: Dave Stevenson <dave.stevenson@raspberrypi.com>, 
+ =?utf-8?q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>, 
+ Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Oarora Etimis <oaroraetimis@gmail.com>
+X-Mailer: b4 0.15.2
 
-I have updated the changelog after Robert's confirmation this alone
-fixes his issue as follows:
+Add failure handling for drm_crtc_vblank_get() in the async page flip
+path, so a failed reference acquisition aborts the flip and cleans up.
 
-memcg: make MEMCG_CHARGE_BATCH page size aware
+Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
+---
+When WARN_ON(drm_crtc_vblank_get(crtc) != 0) was written, this call could
+not fail. Later vc4 added new paths where it can fail, so the failure
+must be handled according to the contract.
 
-Robert has noticed that their arm64 systems with many cpus cache
-excessively and this is especially noticeable with smaller memcgs. This
-causes a bigger discrepancies between memory.current and memory.stat as
-well as cause early OOMs.
+I don't think real systems would ever hit this path, and a Fixes tag
+might drag a rarely exercised change into stable kernels, so I'm leaving
+it off.
+---
+ drivers/gpu/drm/vc4/vc4_crtc.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-: Environment & workload
-: ----------------------
-: - High-CPU ARM64 nodes (72 to 352 CPUs) running 64K page kernels
-: - Standard Kubernetes containers under cgroup v2 with small memory limits
-:
-: Before / after observations (6.12 vs. 6.18)
-: -------------------------------------------
-: 1. Higher memory.current without a matching change in memory.stat:
-:    On identical hardware and workloads, system containers reported a mean
-:    memory.current of ~78 MiB on 6.12 versus ~282 MiB on 6.18, while
-:    memory.stat remained unchanged.
-:
-: 2. OOM kills on small-limit containers:
-:    - In production, a container with memory.max=50M was OOM-killed on ~96% of
-:      nodes over 24 hours on 6.18, compared to 0 OOM kills on 6.12.
-:    - In a local repro on a 72-CPU ARM64 64K page machine running 6.18, a
-:      container with memory.max=50M was OOM-killed while actual memory usage
-:      was ~29 MiB.
-:
-: Reproducer
-: ----------
-: On a 72+ CPU 64K page host, run a long-lived process in a cgroup v2 with
-: memory.max=50M using ~25-30 MiB of memory while scheduled across CPUs on a
-: lightly loaded system. memory.current climbs to 50 MiB and triggers OOM while
-: memory.stat stays near actual usage.
+diff --git a/drivers/gpu/drm/vc4/vc4_crtc.c b/drivers/gpu/drm/vc4/vc4_crtc.c
+index 4b6d4a5f7bc9..de3782c46805 100644
+--- a/drivers/gpu/drm/vc4/vc4_crtc.c
++++ b/drivers/gpu/drm/vc4/vc4_crtc.c
+@@ -1005,7 +1005,15 @@ vc4_async_page_flip_common(struct drm_crtc *crtc,
+ 	if (flip_state->old_fb)
+ 		drm_framebuffer_get(flip_state->old_fb);
+ 
+-	WARN_ON(drm_crtc_vblank_get(crtc) != 0);
++	ret = drm_crtc_vblank_get(crtc);
++	if (ret) {
++		drm_framebuffer_put(flip_state->fb);
++		if (flip_state->old_fb)
++			drm_framebuffer_put(flip_state->old_fb);
++		dma_fence_put(flip_state->fence);
++		kfree(flip_state);
++		return ret;
++	}
+ 
+ 	/* Immediately update the plane's legacy fb pointer, so that later
+ 	 * modeset prep sees the state that will be present when the semaphore
 
-They have noticed this happening especiall after f735eebe55f8 ("memcg:
-multi-memcg percpu charge cache") which allows to cache multiple memcgs
-at the same time so the cumulative effect is larger.
+---
+base-commit: 5fe591913550e288e3f19ef56d22f50481b397e8
+change-id: 20261226-vc4-async-vblank-failure-028377b7828d
 
-There is no specific reason to cache 64 pages. This turned out to work
-quite well on typical 4kB page size systems. With 64kB pages this is 4MB
-which is a lot even for systems with moderate number of CPUs.
+Best regards,
+--  
+Oarora Etimis <oaroraetimis@gmail.com>
 
-Fix this by making MEMCG_CHARGE_BATCH page size aware and keep the
-current 256kB size so there is no difference on 4kB page size systems.
-Long term we likely want to make this more dynamic.
-
-Cc: stable
-Reported-by: Robert Kolchmeyer <rkolchmeyer@google.com>
-Suggested-by: Robert Kolchmeyer <rkolchmeyer@google.com>
-Signed-off-by: Michal Hocko <mhocko@suse.com>
--- 
-Michal Hocko
-SUSE Labs
