@@ -1,98 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798757534;
-	b=WKno0rBKHNscrhpnpqjXkOKtTxe1SOpyfR4MKkKAKgkST8+54GPwgJSDfgJoCyhVooDp
-	 OC6V6aNTYi4VsQkO8pHhJTXPx4GwHXwlDu9aE2hw5k6pzgyL3/kpRTvvDwf1DAU58w+oT
-	 f+By3Zv7jFDheSXk1XyLTFpLCJqbhbiESRFuNfoD0/T/5vdc1roQd/8VIA6CR4zIk8dSI
-	 n/JV/7ev6Cyf0chJ463bReG/X8L6XoD5SFBTMIgwjR7/KbYmGxo1oiXP4oU2w+hofiUCr
-	 IHqwMAwOu2IRwfXpt5cp4stEzBiUvagmXU6zTs8FfVPtr1C6X7TG3HOgA6VfrU0+VhQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798757534;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=5GzEohh14M9+rVk9nfbayeHolH6aiciCeWpka49i1g4=;
-	b=5S9K1EhaZrMJKQd5dFGxEjgGpjGUS8jNkS1KgHqCjJKafBuOJS1U/7cLfEoNLFnBEZ3U
-	 U7dA9iGGULjTmhzCnrqy1nWkGzuEYNfLLkP4pJ5Mxqsjh4CWWvtALPAkPGaHzJGRN7T8x
-	 UPXWjWfPx4cj2yjr6Y/wDc9umYcRtzkqpeCIWnIDZ63nci/CZmNVcr3bIh0p5tO9MioM8
-	 mwaICQEprdcsAj0YVv3uibexknQ8nwH4oLgeQBwmZ/fKMf4P5iqXX9cHlA+Od2SlVyQ5x
-	 AtRFIHxJlbgISdcd7avY+xwUaBCroiIE/I4LuokwknG4tH5tJNHiI0syWCs95iUDegw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JS4+mVjr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.61.82.184
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798757560;
+	b=E/BTKLfi5CpfH3Sgjc2HcLJnDi5PvcCOoUvzAJCtTn9S3lC/HVU1SxkceyICXJ9sXXwd
+	 pWN/+5SX3tRB86iBKGNtBhdDKh9/lAyO39cjmnSls1VABHJPO3qWMjSgTBgc9uOUcIxOo
+	 KAlbQhH6QbOxbTePdfSsHa22AFaLZJObLpI672FtmFfTDz675x1Ctm4fhC9Yh7fH20mKT
+	 E3bYeo53oUZ0XwSuig/LXKIPHnz91PCcj6Lxox715ecpFcAorLI/gWkmPd9x0K+Ql21AY
+	 sb8BxjPfxywwJ2ThX2+emK8ep12TxICqvBRv6UU4JV72Ww3NyDEC5JxcOP/R8N7W1bw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798757560;
+	h=DMARC-Filter:X-UUID:DKIM-Signature:X-CID-P-RULE:X-CID-O-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-MTK;
+	bh=IEv11rlWUAQpE1WgbpUrnR2aRAVhABhUEgF4k0qz+F8=;
+	b=AsX/g+0gxEdtxcrMK4Hbzza1EDeHqb5bPX6Z1fsst2W5zCSC62wLy4wS4srbl33t6b2o
+	 DL93z5QkFbb6q05hhzbqNLLevTIj/g7qkGo6XU3LmckI+931KiPM8Zr+HoPAnUv+4Z7A9
+	 a/H+tTHjWuqUg0ft8JUNZhE7TniE6lUrg/VNd+ah8PeJTXDmRmlj2UFvxsHrVieabytio
+	 LtpE06CI46b+rsew+ZfOHUfLS+GoalUuIf+24cum/MOm5M+ypduuEpp9TggezELVdwdm2
+	 CwLwMAgH82u8mjTphLrdG/BoLGEwo1hF3j2wywMNVJmYBZeRQhJwTHarSGqomF2lM4Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mediatek.com;
+	spf=pass smtp.mailfrom=mediatek.com;
+	dkim=pass header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=m2s0lFt2;
+	arc=none smtp.remote-ip=210.61.82.184
+Received: from mailgw02.mediatek.com (unknown [210.61.82.184])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DA71606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 22:52:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DA71606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F105D606A31F;
+	Thu, 31 Dec 2026 22:52:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F105D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mediatek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mediatek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JS4+mVjr
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-930c0f9c1b1so1130651485a.1
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 14:52:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798757533; cv=none;
-        d=google.com; s=arc-20260327;
-        b=E+lVye7KcBIdamSTpo169nGpQhSe808Vr6Zgl2ZW4RnYdaYFBOIAGlAYaOYm7hLdet
-         FfyjkL47FFJRWQMz8C8t8n+jpApPdT50TEH3rdMi7s5BBKdg4XAIYoG3MF2jEYLMbB5S
-         MyazTbf+hY7WQ9I+U1MQbLCvyqlLi/sM1mHEw/oDbF1Ag+NApcnFjrXHf3bOfVTvo/wF
-         jfOQftkRuRLJTtDTwsI42RzC9A6RncgAhejhLbNKYTsMZt53rJO1/rf70n4Lojmio6LF
-         aMwlJZ0V3jrD+VOs0VdpdfcuRZD7b1NaVdeOw84KMFTcDrOiYlMGxbyUb+c3LGTfYvIQ
-         9xNw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=5GzEohh14M9+rVk9nfbayeHolH6aiciCeWpka49i1g4=;
-        fh=b/QDNCxJ9WSx2Hm1ojwrmif2A5yJ3RZeRdfu4syiKtM=;
-        b=K7aqsbCzMCyBIz495O4rrvrLG7f//TLsNB3idXo1rApXgfm6uRYSk54X8H3zYI+h4t
-         EqdJaoj3J3PLTRxlFaW6oQiVoWr59pDGudpP7qDDN/3SlCt9bzsx434EjGJ/TRmM6LmC
-         QGk9H6VQ2khgX/nvp9RmLZhVhh5pZT9zCw0YVinZmpmW+DZeWtwcO+wa5GtvIzkpmVTG
-         PxdEMmvXH8pVRGDyeANmx+Ls2GFokzDmClt7nAh/utkG8ghYWUhmfio2Wu6hdzUTGH44
-         4rERGz5sLxOCICg2C2gfBDKGtp6aeHkf2jOSyqT7IbOc9Vu1rxQMFhyG16nh0Uyq4SD0
-         /7PQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798757533; x=1799362333; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5GzEohh14M9+rVk9nfbayeHolH6aiciCeWpka49i1g4=;
-        b=JS4+mVjrVr4xzamQjBXaEDfji3xUqhtGjtwUJcFE5KG0XwH8j6tKTZdzcdJY/uOUXR
-         7XTBmuHOt/0pAM3j4t2TD673b4gXg7vwfUmuCB/pb1YDJxPdSh+UK1Qr3ddmPCJ0MSGu
-         ySZgeWxohMcNoGp6df29xZy6brDoUWRbvTddDi4n8ZysTlsY+hY5Lt1iMaVhUoi5TK4o
-         NEtxnarreBTekKG5dUfkVoMRN6GyzkNAmZOzNgElRUQJdqBHi99Ip/VTup+iKs5BSkFI
-         +aVVLmUD0pmOo0LPqfUtR3vc5WHFO2GLyidEPad/q7fM+tPAZHEJ/F/1qTERTGzpytDu
-         xyyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798757533; x=1799362333;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=5GzEohh14M9+rVk9nfbayeHolH6aiciCeWpka49i1g4=;
-        b=Q0I+R47lpbNsswv77nxS4q8sCLjHDsdJd6Rm/hJ1EJVmfvrMOkfHpRlsJeq1EZzvQ3
-         RuGuoFbdBMQqk1y6lVZsUNcPU0AKenPcAk+4RyFZ5Oho/iP9Q7Z7RLdhSa5bRm6lPHew
-         G91lGyd4rOlOvRKw4wbYUd3aDwKZW0TCAbS5giCY1WkLMQtCYvyiTruvAZVBuTdlzGOZ
-         7U2+THYaJco1rY/duXq2tgxMcmQR8gHTI8q9xh5TBMI5doDMTZy6YY9zvFcsmwiKx1M6
-         QCzTRR3zYPpaee5rJqFRt2MQJ1TuDlpyeb2jswmZCTzvKN68gQNy6e+RXaPKuW/R0Ai6
-         glig==
-X-Forwarded-Encrypted: i=1; AL+hErFXwJJKAqOtOzp3Dha8rmG/+hELow7Vxs3WPULL92utE8HZKeMzz6P35DaWIcXavFICknrTztsailF2Zrw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEmTuT5cwzEhTSspi6kLfAS46HueAG1zjYim6D64pYAuBp5ZI6e
-	B5C4f/j/23NibWXYL0MyBUB1F8PTD5IJXEAjWeADe8+TlmNwH/S1UPsHAAqm7/hfG/3Wf7SVI/Q
-	cekZOg7RisZlwZsZ6M1mqjRrP7xh7xz4=
-X-Gm-Gg: AZFdTZc/4Np9uXfbxBjkpFNBl+a2cUJyr/QvqLws0MDWLvZBGJ8FvMV8UDw8ETPHiEG
-	ql4l6WURLtfscjgI3DDNDbrG0FkWZTd070npKbXOIUd4kdzfTEtN4vOjpjxtJbvEejMMuTna6/+
-	qoBJ9wIpYGaHLDTeAeMffF5MPY16lf36s0DHuPQfIftWdTtNH0lQpJEfATlFRpDTdEpQSuRx1hy
-	xW/qu9v8G0lUUzMKD9ZEk3SWnA2i/qU8/zTw2PzS7ROhxwZNpgqKbdwOuExcO3ruL4ZLmrxyEOX
-	QDOA8atpT9ltdrLA9ANAMRKwGRFkWYQ9xJXgBnCXKaeJoqX3Na0b0W2u0LOGQzOPjYsLqYEw3ra
-	rOcY50/PPc0pce1js1e5iNgg9kSuoz9yq04ICDvq9UJCyaXyP772X+iAOQQa/3JGtk5d2vfIkZb
-	sau8ceile+YaXZPqu8kUCW4LelUXV5CJBxNlzJ+bJjRkk=
-X-Received: by 2002:a05:620a:2892:b0:96f:60c1:b10f with SMTP id
- af79cd13be357-96f60c1b22emr331112885a.83.1798757533147; Thu, 31 Dec 2026
- 14:52:13 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=m2s0lFt2
+X-UUID: de0ad0b8056c11f29f0b0db6ee6ef15c-20270101
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=IEv11rlWUAQpE1WgbpUrnR2aRAVhABhUEgF4k0qz+F8=;
+	b=m2s0lFt2cUyfyVsnX4zoGZJPt/EmisMPTyeQccw9dW2yOCXKWEWrCASE0sB8R2B+beacj/nGt7OPxzvFUlwUVuu4fQsmE5b0TivxK3hZE3heHzkq0VfRJTzF3a8WdUWh/jnMziOlZmW1DLKrzyHtbVNMvxjkCeuw6yqSx8LV6EE=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:62de42ad-5cf4-4843-9a82-4c16fc6f9d55,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:e50e0f29-3d5d-44d8-8341-7b56beda557a,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
+	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
+	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: de0ad0b8056c11f29f0b0db6ee6ef15c-20270101
+Received: from mtkmbs09n1.mediatek.inc [(172.21.101.35)] by mailgw02.mediatek.com
+	(envelope-from <ryder.lee@mediatek.com>)
+	(Generic MTA with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1058834677; Fri, 01 Jan 2027 06:52:34 +0800
+Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
+ mtkmbs11n2.mediatek.inc (172.21.101.187) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Fri, 1 Jan 2027 06:52:32 +0800
+Received: from mussdccf250.eus.mediatek.inc (10.73.250.250) by
+ mtkmbs11n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Fri, 1 Jan 2027 06:52:31 +0800
+From: Ryder Lee <ryder.lee@mediatek.com>
+To: Felix Fietkau <nbd@nbd.name>
+CC: Lorenzo Bianconi <lorenzo@kernel.org>, Shayne Chen
+	<shayne.chen@mediatek.com>, Evelyn Tsai <evelyn.tsai@mediatek.com>, Chad
+ Monroe <chad@monroe.io>, <linux-wireless@vger.kernel.org>,
+	<linux-mediatek@lists.infradead.org>, <linux-kernel@vger.kernel.org>, Ryder
+ Lee <ryder.lee@mediatek.com>
+Subject: [PATCH 2/4] wifi: mt76: mt7996: fence the NPU ring setup
+Date: Thu, 31 Dec 2026 14:52:14 -0800
+Message-ID: <20261231225217.3932381-2-ryder.lee@mediatek.com>
+X-Mailer: git-send-email 2.45.2
+In-Reply-To: <20261231225217.3932381-1-ryder.lee@mediatek.com>
+References: <20261231225217.3932381-1-ryder.lee@mediatek.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,90 +85,136 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Dave Airlie <airlied@gmail.com>
-Date: Fri, 1 Jan 2027 08:51:59 +1000
-X-Gm-Features: Aa3M54oylYZo8Ck1RyiBPsqLHF3vhDq5Vr1v96Nx4GQ9U4yq9wrszW6gu2wHVp8
-Message-ID: <CAPM=9tw16ka9eCQxqXx7_8ZFZJudd3DcBV18WHi=U91c6ka_Wg@mail.gmail.com>
-Subject: [git pull] drm fixes for 7.5-rc1
-To: Linus Torvalds <torvalds@linux-foundation.org>, Sima Vetter <sima@ffwll.ch>
-Cc: dri-devel <dri-devel@lists.freedesktop.org>, LKML <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-MTK: N
 
-Hi Linus,
+The NPU ring setup writes the ring registers with writel() and sleeps
+between the writes, so it bypasses the register accessors. Test
+mt76_bus_is_hung() in an RCU section for each write, and skip the setup
+while the bus is hung.
 
-These are fixes from the -fixes timeline, a couple of core fixes and a
-couple of driver ones.
+Signed-off-by: Ryder Lee <ryder.lee@mediatek.com>
+---
+ .../net/wireless/mediatek/mt76/mt7996/npu.c   | 31 +++++++++++++------
+ 1 file changed, 21 insertions(+), 10 deletions(-)
 
-Thanks,
-Dave.
-
-drm-fixes-2027-01-01-1:
-drm fixes for 7.5-rc1
-
-core:
-- sched: Preserve entity->rq when no schedulers are ready
-- vblank: Fix vblank count jumps
-
-amdxdna:
-- Fix several use-after-free problems
-
-vkms:
-- Do not lock up with multi-CRTC commits
-The following changes since commit 87b69755cfd30f028f8f8822a7f1ea88036f7d88:
-
-  Linux 7.4 (2026-12-20 12:38:16 -0800)
-
-are available in the Git repository at:
-
-  https://gitlab.freedesktop.org/drm/kernel.git tags/drm-fixes-2027-01-01-1
-
-for you to fetch changes up to 37f23d0c103e4c7baf8f1667e5e66150bbad4e5f:
-
-  Merge tag 'drm-misc-fixes-2026-12-23' of
-https://gitlab.freedesktop.org/drm/misc/kernel into drm-fixes
-(2027-01-01 08:47:27 +1000)
-
-----------------------------------------------------------------
-drm fixes for 7.5-rc1
-
-core:
-- sched: Preserve entity->rq when no schedulers are ready
-- vblank: Fix vblank count jumps
-
-amdxdna:
-- Fix several use-after-free problems
-
-vkms:
-- Do not lock up with multi-CRTC commits
-
-----------------------------------------------------------------
-Dave Airlie (1):
-      Merge tag 'drm-misc-fixes-2026-12-23' of
-https://gitlab.freedesktop.org/drm/misc/kernel into drm-fixes
-
-Kory Maincent (1):
-      drm: of: Fix drm_of_get_data_lanes_count_remote() return value
-documentation
-
-Li Sheng (1):
-      drm/sched: Preserve entity->rq when no schedulers are ready
-
-Oarora Etimis (1):
-      drm/vkms: fix CPU lockup when a commit spans two CRTCs
-
-Quinn Valencia Cecil (1):
-      drm/vblank: Fix vblank count jumps from early restore timestamps
-
-Ziyue Luo (2):
-      accel/amdxdna: Fix hwctx use-after-free in amdxdna_cmd_submit()
-      accel/amdxdna: Fix GEM lookup use-after-free in aie2_config_cu()
-
- drivers/accel/amdxdna/aie2_ctx.c         | 42 +++++++++++++++++++++++++++-----
- drivers/accel/amdxdna/aie2_message.c     | 34 ++++----------------------
- drivers/accel/amdxdna/amdxdna_ctx.c      |  3 ++-
- drivers/accel/amdxdna/amdxdna_ctx.h      | 12 ++++++++-
- drivers/gpu/drm/drm_of.c                 |  4 +--
- drivers/gpu/drm/drm_vblank.c             | 21 +++++++++++++---
- drivers/gpu/drm/scheduler/sched_entity.c | 14 ++++++-----
- drivers/gpu/drm/vkms/vkms_crtc.c         | 18 +++-----------
- 8 files changed, 85 insertions(+), 63 deletions(-)
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/npu.c b/drivers/net/wireless/mediatek/mt76/mt7996/npu.c
+index 9703347d3be9..7e35acd2a131 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7996/npu.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7996/npu.c
+@@ -239,6 +239,14 @@ static int mt7996_npu_offload_init(struct mt7996_dev *dev,
+ 	return 0;
+ }
+ 
++static void mt7996_npu_ring_wr(struct mt7996_dev *dev, u32 val,
++			       void __iomem *addr)
++{
++	guard(rcu)();
++	if (!mt76_bus_is_hung(&dev->mt76))
++		writel(val, addr);
++}
++
+ static int mt7992_npu_rxd_init(struct mt7996_dev *dev, struct airoha_npu *npu)
+ {
+ 	u32 val;
+@@ -251,7 +259,7 @@ static int mt7992_npu_rxd_init(struct mt7996_dev *dev, struct airoha_npu *npu)
+ 			 "failed retrieving NPU wlan rx ring0 addr\n");
+ 		return err;
+ 	}
+-	writel(val, &dev->mt76.q_rx[MT_RXQ_RRO_BAND0].regs->desc_base);
++	mt7996_npu_ring_wr(dev, val, &dev->mt76.q_rx[MT_RXQ_RRO_BAND0].regs->desc_base);
+ 
+ 	err = mt76_npu_get_msg(npu, 1, WLAN_FUNC_GET_WAIT_RXDESC_BASE,
+ 			       &val, GFP_KERNEL);
+@@ -260,7 +268,7 @@ static int mt7992_npu_rxd_init(struct mt7996_dev *dev, struct airoha_npu *npu)
+ 			 "failed retrieving NPU wlan rx ring1 addr\n");
+ 		return err;
+ 	}
+-	writel(val, &dev->mt76.q_rx[MT_RXQ_RRO_BAND1].regs->desc_base);
++	mt7996_npu_ring_wr(dev, val, &dev->mt76.q_rx[MT_RXQ_RRO_BAND1].regs->desc_base);
+ 
+ 	err = mt76_npu_get_msg(npu, 9, WLAN_FUNC_GET_WAIT_RXDESC_BASE,
+ 			       &val, GFP_KERNEL);
+@@ -269,7 +277,7 @@ static int mt7992_npu_rxd_init(struct mt7996_dev *dev, struct airoha_npu *npu)
+ 			 "failed retrieving NPU wlan rxdmad_c ring addr\n");
+ 		return err;
+ 	}
+-	writel(val, &dev->mt76.q_rx[MT_RXQ_RRO_RXDMAD_C].regs->desc_base);
++	mt7996_npu_ring_wr(dev, val, &dev->mt76.q_rx[MT_RXQ_RRO_RXDMAD_C].regs->desc_base);
+ 
+ 	return 0;
+ }
+@@ -286,7 +294,7 @@ static int mt7996_npu_rxd_init(struct mt7996_dev *dev, struct airoha_npu *npu)
+ 			 "failed retrieving NPU wlan rx ring0 addr\n");
+ 		return err;
+ 	}
+-	writel(val, &dev->mt76.q_rx[MT_RXQ_RRO_BAND0].regs->desc_base);
++	mt7996_npu_ring_wr(dev, val, &dev->mt76.q_rx[MT_RXQ_RRO_BAND0].regs->desc_base);
+ 
+ 	err = mt76_npu_get_msg(npu, 2, WLAN_FUNC_GET_WAIT_RXDESC_BASE,
+ 			       &val, GFP_KERNEL);
+@@ -295,7 +303,7 @@ static int mt7996_npu_rxd_init(struct mt7996_dev *dev, struct airoha_npu *npu)
+ 			 "failed retrieving NPU wlan rx ring2 addr\n");
+ 		return err;
+ 	}
+-	writel(val, &dev->mt76.q_rx[MT_RXQ_RRO_BAND2].regs->desc_base);
++	mt7996_npu_ring_wr(dev, val, &dev->mt76.q_rx[MT_RXQ_RRO_BAND2].regs->desc_base);
+ 
+ 	/* msdu pg ring */
+ 	err = mt76_npu_get_msg(npu, 10, WLAN_FUNC_GET_WAIT_RXDESC_BASE,
+@@ -305,7 +313,7 @@ static int mt7996_npu_rxd_init(struct mt7996_dev *dev, struct airoha_npu *npu)
+ 			 "failed retrieving NPU wlan msdu pg ring addr\n");
+ 		return err;
+ 	}
+-	writel(val, &dev->mt76.q_rx[MT_RXQ_MSDU_PAGE_BAND0].regs->desc_base);
++	mt7996_npu_ring_wr(dev, val, &dev->mt76.q_rx[MT_RXQ_MSDU_PAGE_BAND0].regs->desc_base);
+ 
+ 	err = mt76_npu_get_msg(npu, 11, WLAN_FUNC_GET_WAIT_RXDESC_BASE,
+ 			       &val, GFP_KERNEL);
+@@ -314,7 +322,7 @@ static int mt7996_npu_rxd_init(struct mt7996_dev *dev, struct airoha_npu *npu)
+ 			 "failed retrieving NPU wlan msdu pg ring addr\n");
+ 		return err;
+ 	}
+-	writel(val, &dev->mt76.q_rx[MT_RXQ_MSDU_PAGE_BAND1].regs->desc_base);
++	mt7996_npu_ring_wr(dev, val, &dev->mt76.q_rx[MT_RXQ_MSDU_PAGE_BAND1].regs->desc_base);
+ 
+ 	err = mt76_npu_get_msg(npu, 12, WLAN_FUNC_GET_WAIT_RXDESC_BASE,
+ 			       &val, GFP_KERNEL);
+@@ -323,7 +331,7 @@ static int mt7996_npu_rxd_init(struct mt7996_dev *dev, struct airoha_npu *npu)
+ 			 "failed retrieving NPU wlan msdu pg ring addr\n");
+ 		return err;
+ 	}
+-	writel(val, &dev->mt76.q_rx[MT_RXQ_MSDU_PAGE_BAND2].regs->desc_base);
++	mt7996_npu_ring_wr(dev, val, &dev->mt76.q_rx[MT_RXQ_MSDU_PAGE_BAND2].regs->desc_base);
+ 
+ 	/* ind_cmd ring */
+ 	err = mt76_npu_get_msg(npu, 8, WLAN_FUNC_GET_WAIT_RXDESC_BASE,
+@@ -333,7 +341,7 @@ static int mt7996_npu_rxd_init(struct mt7996_dev *dev, struct airoha_npu *npu)
+ 			 "failed retrieving NPU wlan ind_cmd ring addr\n");
+ 		return err;
+ 	}
+-	writel(val, &dev->mt76.q_rx[MT_RXQ_RRO_IND].regs->desc_base);
++	mt7996_npu_ring_wr(dev, val, &dev->mt76.q_rx[MT_RXQ_RRO_IND].regs->desc_base);
+ 
+ 	return 0;
+ }
+@@ -364,7 +372,7 @@ static int mt7996_npu_txd_init(struct mt7996_dev *dev, struct airoha_npu *npu)
+ 
+ 		phy_id = is_mt7996(&dev->mt76) ? band == MT_BAND0 ? 1 : 0
+ 					       : band;
+-		writel(val, &dev->mt76.phys[phy_id]->q_tx[0]->regs->desc_base);
++		mt7996_npu_ring_wr(dev, val, &dev->mt76.phys[phy_id]->q_tx[0]->regs->desc_base);
+ 
+ 		err = mt76_npu_send_msg(npu, band,
+ 					WLAN_FUNC_SET_WAIT_TX_BUF_SPACE_HW_BASE,
+@@ -522,6 +530,9 @@ int __mt7996_npu_hw_init(struct mt7996_dev *dev)
+ 	if (!npu)
+ 		return 0;
+ 
++	if (mt76_bus_is_hung(&dev->mt76))
++		return -EIO;
++
+ 	err = mt7996_npu_offload_init(dev, npu);
+ 	if (err)
+ 		return err;
