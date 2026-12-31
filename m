@@ -1,54 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798746747;
-	b=lRhmPuKErQ35CA+eGcTFSzqxm+jwwGMAbHJMdWEU0NldHovehuhlmQozFvq2QsI4uo9q
-	 lehECPVXFFyv2NxTywr1K6kTSncHuDZ9ZffAVUesO9wG3p1QjBCUQNs69sY7CsEWx6i3W
-	 ZIZnAXTne/6PUaNkod6vzhSfITo96ZUKzqbjEJ5NPE1e4HivcN3J5AIv+5BCf1RHaXo/q
-	 DIM8tu9wUvTX1IAl8jmTS+7upXk0Rl0pGtGZW0ui/z1n8oLyWKbtUK4HDumzLjPtHtUSK
-	 S2JMYotT/fmUpDtm+pct4NbekeLmvUKCPyhwjBKtWoUJ52TcErQu1roIafOVEHAXWjQ==
+	t=1798746778;
+	b=G/bO7J/sxrHhkOw5lO5tCyJUJ8s8PlcHztHl9bVnGJlIhZXxqMXJIbnlWKo2Ib+8vVWh
+	 fQ3oCwF/NxwVxeoR6wbsL06mrS74k1grgiq3trTdYpMqHtAhh44Sj2bNy5ePrh6umrM0s
+	 /g908qSu/zAZ94Q0EVXoV8cMNiqMOBz8f8QI29OcL22iaYQZvUyaEcRy+1i8DxDuH8WPz
+	 4Gs6o8VaSlUUYUEJo1u7qOwW9BANhVKcyTts/Qe24j+Nwc+hZlY+4563oVnQuLgEL+pWR
+	 DnuvjyjBDKyON10kivmQNMFaT4JOkZvaBIe1fGMwTkzaDcZnBT4PX5cOa5X98AhMrUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798746747;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=U7UP7ny1EmpaFkaX60GmZmTBX0WunWTRgDl4+Yy2pHE=;
-	b=CMT2WTjJ48Cd9Q2xjPHlZMf72JYnEnOJvCtVmJymzuaI17yGQlvCsrlZuduKavUgSCzr
-	 tSC5I6c6WvAowEyClo0Qk4az+E2NuoadpaEKftWpFXkUgxWZHBJb+6hejaINTh88LxJ13
-	 kH7B1NNcZHxgsxCKdwtnFqscej+8ATzjsS2WGM3fwmkTV5KI4ZPid4ckmj6UTt3jK+tLi
-	 Hbx1COwcXt3HmFbvQ7EtDJd4SMLQ4VQ3/+vJYgehHWoAjJMMHk435VG5mAg80khNEYZ0h
-	 9Ufj9Py4Zbsc3hsx4eh1RAkqT0MkmCUY6LbG78IYzzRxuWyTFQYCmblaf3Xb66xXYcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798746778;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=utN1qdj5ZiJFus068BEpLe5Y77js0Z0tajDlR3aC6D8=;
+	b=ClvMK4HFig7X9L8Lg00yirn9JYi/fyP0QbeSr6zwoI7sDBjPWV50lVd++nSKyrXCfNX5
+	 +awohDYkoeEJoRC+pMOH4AhuGfFUSSRpk/oXAkDU9JHeuoYV4R5aWqykgryyKHZaETdgN
+	 eFVH3O7Pv65P9fDZfI1bquhbTFTVoC8QiKKOMxiPD5b3Xc3jx7K1M5bawwvtUlOwDgPR+
+	 a8mfC8KcUarRvsiAGVcKQjGVWcHGF17av7wejwZEdgV6uP8cs3o4bNWpvGchFvScJ1Il/
+	 CEyxW8+Iw16gNQVVdp/LglIdkRso52EOEdo6ssiHzJPPS9Ln/p/kFXkNqfHjRZr/T+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.199
-Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=bDMipd6t;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50D0F606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 19:52:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50D0F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-58653e4fc00so5852970b6e.3
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 11:52:27 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798746746; x=1799351546;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=U7UP7ny1EmpaFkaX60GmZmTBX0WunWTRgDl4+Yy2pHE=;
-        b=LBhDZ2SwsWNTcKIo5eZoJvnx2drZgISjUnM0BZdeZkfTGsSltgTNa/lV0u+PGl2irX
-         MOFxjbHiyRpQnCByzm8IH76jKjnLq7Q1xq47ZTYlPC58tCP0qGYfItmENcruoqqiOdEz
-         Id6mvmH/x2miKreGi7QAFvGYnFP3tQMdz/v0oY/H/nVDcDRAoS+TFEcCnQK5cjnP+I9u
-         M5Z+u5POPTSeLTUZp8mzaYMpC3wJKfhyRFshYtP7qkK7RabKxj8K6AL/luHayoceHiOZ
-         cDePhz8wSd5vVBp+GjLBgCye+wlPluuzHM6w9dUuXIDVYEG0ROxAhq86PIPLAY6YP/5b
-         +iIg==
-X-Forwarded-Encrypted: i=1; AL+hErFgRfLK9/U0UHlaTDjF0ElS7WkdUY9oeGqB3JSVPn1DtIFjEzFJdtRkOtK52fkeX9hd84MoR5TW4w8LPpo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGnPvDorz8u/ynajkykBDdXhQDQbbd0ivRWZe1esfH1xhbVwM2a
-	qZBsa652mqaejWa7rh/AGv3vdMums4UwlIqse+8kcKut4XZiNdh9MoYFzAAxhZjzM/Z214s40VZ
-	dhU6R7j4xyel+MMZnx/JMDR9Jb0sxmqov15qj00ZbyR5zoF06sCNvU8Bnr4I=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97DD5606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 19:52:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97DD5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (4096-bit key, unprotected) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=bDMipd6t
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 34A7740E00C2;
+	Thu, 31 Dec 2026 19:52:55 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id kQ5et9bk2O0u; Thu, 31 Dec 2026 19:52:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1798746772; bh=utN1qdj5ZiJFus068BEpLe5Y77js0Z0tajDlR3aC6D8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=bDMipd6t6zuQvVoBs0eKA4K8IUaUxlOdXo25R7Ov4WUMKxehSFirW5XAcqdun6nhD
+	 cXK+woHpJ5Iu+Nn/jqZxomrp1S3Yg8TSilp6D/JE4ijA3WeQV/q4rH6ePsyJIe4bpS
+	 6506Cyf/SUe24HM3+eIpTUC/y99VQeCny+se/SXhMCGVXKRe2oaU0vN++ThbzyfYUh
+	 +XJLsI3YItkOxlbI3XoF441VUX/vAs0NYPgctVwK9nllTIm3WpAPqsCKSQPAs+KKuD
+	 wVIk7bqXxMeZXhXfjJm/n0zcHqsYxlUZcf/4O4HF5iBYxi1qdmXcVNZGn01yL8oiwu
+	 7fPPNh+KBzUVWQEUY81LWcKAjIWmkNb7o0heYIZedhzsoYgxhx3oaDg86mUdWVk/sp
+	 YW9swB5N/qZftotzT0JthbmygxJttD36xCjVszLqLonfN0luKKM9db4gwrvTsySEoS
+	 A22EQIRNg8YlxJLF5MhYkwf6P6wkYODvKwrvr4pS255yA6wYDA4JsS5YWxSPIKFSah
+	 p1+QjdjoYFiARVPhGziO9NXFq3/Nc5C0R0E6+LWuz1nz7WE8ULkLT9WFF9OkhldlzQ
+	 Z831rqZrCFk4HaipJkmrtwzZVm/QBRmc3BOxqc3pgtWG0UtPOnYNmXCWmQBqbFe9GQ
+	 ImmG5wEB4Q+sRdntLDUWF2hs=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id A080240E02CC;
+	Thu, 31 Dec 2026 19:52:43 +0000 (UTC)
+Date: Thu, 31 Dec 2026 11:52:40 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Pasha Tatashin <tatashin@kernel.org>
+Cc: dave.hansen@linux.intel.com, mingo@redhat.com, tglx@kernel.org,
+	x86@kernel.org, baoquan.he@linux.dev, hpa@zytor.com,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] x86/boot: Skip mem and huge page arguments
+ without a value
+Message-ID: <20261231195240.GAazayiPb_td5KMbU7@fat_crate.local>
+References: <20261230173409.3140822-1-tatashin@kernel.org>
+ <20261230173409.3140822-2-tatashin@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,49 +82,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1246:b0:573:30a5:f24d with SMTP id
- 5614622812f47-5899d4b85a2mr21399619b6e.17.1798746746401; Thu, 31 Dec 2026
- 11:52:26 -0800 (PST)
-Date: Thu, 31 Dec 2026 11:52:26 -0800
-In-Reply-To: <6a2c4b8f.be3f099c.2836ae.0001.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b36b27a.c414113d.21e78.1372.GAE@google.com>
-Subject: Re: [syzbot] WARNING in update_curr_idle
-From: syzbot <syzbot+e671c2192fed8645642e@syzkaller.appspotmail.com>
-To: bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com, 
-	linux-kernel@vger.kernel.org, mingo@redhat.com, peterz@infradead.org, 
-	syzkaller-bugs@googlegroups.com, tglx@kernel.org, x86@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261230173409.3140822-2-tatashin@kernel.org>
 
-This bug is marked as fixed by commit:
-c095741713d1 sched/fair: Fix newidle vs core-sched
+On Wed, Dec 30, 2026 at 12:34:08PM -0500, Pasha Tatashin wrote:
+> A bare mem argument on x86,
 
-But I can't find it in the tested trees[1] for more than 90 days.
-Is it a correct commit? Please update it by replying:
+[    0.000000] Command line: ... mem
 
-#syz fix: exact-commit-title
+...
 
-Until then the bug is still considered open and new crashes with
-the same signature are ignored.
 
-Kernel: Linux
-Dashboard link: https://syzkaller.appspot.com/bug?extid=e671c2192fed8645642e
+[    0.000000] Malformed early option 'mem'
 
----
-[1] I expect the commit to be present in:
+Works fine here.
 
-1. for-kernelci branch of
-https://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux.git
+Also:
 
-2. master branch of
-https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next.git
+" ... hugepagesz=1G hugepagesz"
 
-3. master branch of
-https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf.git
+leads to:
 
-4. main branch of
-https://git.kernel.org/pub/scm/linux/kernel/git/davem/net-next.git
+[    0.000000] Malformed early option 'hugepagesz'
 
-The full list of 11 trees can be found at
-https://syzkaller.appspot.com/upstream/repos
+-- 
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
