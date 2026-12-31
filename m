@@ -1,49 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798723788;
-	b=ID+wmk73p32lKc/K989JPkBnVKokxmH8SMagfZUPe7ZGrx3VOQgZftyjdEG0CYsWjMKi
-	 PKLrx0WgXfoV8FYbX42XhaLB4HtMW4vjAwZgcRhDYBW4DOS0O0ernmndvaZVw/n2Py3CL
-	 dSAKugUiVX0xOU2V3ZBfGg8NakCMVDtQLYxq8+HTJzOycw5jQbQioMDjnpvll2zO7rx5o
-	 AAID0Vz9EYVQIkUuVi1u3asedejrvYSHgHHtOASuPH9uqVJjonjES7yGnx4ihTZmFUznj
-	 SObkbQoZGZWxQBNnCElg95i+7BsShhrDMMYbuoi1/OmUi0m/qQhiNIWezB9LrWzkIIA==
+	t=1798723952;
+	b=g5EPKupC0cyaMzSqUtCxRAUMXlEl7feiaPovRyQNcYDaXNQX9g0910z+jaPdaw5q8+4M
+	 QLd3CE261WXh6x5Ur/jKI+Xr3YHeNwfc5GL7iAIrLpJsG5kfhqRoI/rPk20SWnJB4wxV8
+	 brfGLJcOeAc+gh1BlO/EEjBHN1OqGmKyDXRwvN4O4T/i06VcasB9qscAH8sPn5mNTE/L4
+	 6YESaXvlACamE6UmfS9Ah1HQMQrq5c1X8b6d1PcOGT8AFsst49tcaydx73dA2uG8MziOL
+	 OwvTOLZGK6Zx6SjzCk8/NL7c746wMha4x2UFwJJKVpPuW+78WKdE21CnKgKG9z2AaYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798723788;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Yp3oFhRUuMxI2TkHAu8XtOBWK9ONvm2y2We1Rk5QTw0=;
-	b=temwafUiaqkHZHpGggspKiAlcq2Hv8QiDJ5CHeCp0solaUDX+quF0Bk/6QKChbzQpNcu
-	 AMwOUssckx3mAjzSLkVnIrKIuhSXVzKzZ4HjDc4GKzW9ebCZlk5pD93yiEVcDd46rHrsS
-	 +6OQmnMvY5Ny3uqcflHpK06NYpc9roJYd5EBddkyr7jLCZLUuwLokpFQLE5sd8H/Ih4Ix
-	 6lVpWdbCtnmB3x2zIOXWmHopQ3jBmzKxs+SQwur/bXFTk2r5z28U3ZDqVq8N2o1eAYuWd
-	 vW2vj8RSynmCTLD6hqstR0MTVjbaAacxXi/J7Z6TKN4HHBAdL1lZcWY9vDU6Ed4Eh0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798723952;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4TTrQbTS4b2bNmd9CAMABDqrvcUjOYKZht/HQp7YyFA=;
+	b=VJwAxv5q/r586/LOfOm0Ze2fTt6gsOAalkbu4t9T2HXqe4+Xx2eFjTSTUfRSs3FllNOe
+	 ee5cgX9qRlSCEDVIqfAlM/Vp7cfb60vopzQN/NvT/PssKdtOatIc+fLaCi5R277mARHDT
+	 JTc4dxQF3/JwX3budvV2sIMHYIac2dbbcs01Wg0DNrYgW9UZsHtcO8Xnjm8Ca4IqH9va5
+	 lfSM7OOklSu5hfeybryncXJRvDrkbsULvw9eg/uuDMD5KKpUueiKvLNg7hp/yhG/h3EAQ
+	 F+j5bOkhnoiLf8xCCzT9K/LiLGyVCiuJ5fJSMA/d8dplzoVvOMTKtVusSbPAaF80cmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=N2r0hqek;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 93403606A683;
-	Thu, 31 Dec 2026 13:29:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93403606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gXsTUoAt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7920A606A31F;
+	Thu, 31 Dec 2026 13:32:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=N2r0hqek
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E814B497;
-	Thu, 31 Dec 2026 05:29:43 -0800 (PST)
-Received: from [10.211.55.3] (unknown [10.57.83.112])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 827F43F85F;
-	Thu, 31 Dec 2026 05:29:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798723786; bh=Get2deloRMsCh7yS+K6oPir4kaG0Gk29/c3mQUGZZBU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=N2r0hqekCesTSVs06QE90Jj2RW7sthR2t2jolA7KBrecFK+Ifxx7/2M/Ll6IhELUx
-	 mRpG/Htrujtqw0XpSPeCZqtYORHPdrCnXYj0NXHrMoYBiI3VznhqVsVmpDg2AqmJkr
-	 wI9EkxuUtDSECudb5+2MaZOKVjFgpIBh9TMZKGe0=
-Message-ID: <7226259e-058e-4db0-b7ac-b00c679f4d06@arm.com>
-Date: Thu, 31 Dec 2026 13:29:40 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gXsTUoAt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 827D01F000DA;
+	Thu, 31 Dec 2026 13:32:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798723952;
+	bh=4TTrQbTS4b2bNmd9CAMABDqrvcUjOYKZht/HQp7YyFA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gXsTUoAty7ekXytI3YNl0hx+hc8Ca7DPSujhc4D62IA2qJmRS+7y5eFsy15SS/2Um
+	 stSeo0jgx6QUCqO6MFC31aYZUDDkosvHeJqTql0/PvxVnjqp3Z27vyk6RIq6rAnbCn
+	 C+NvUeq1ICf3xDiBWcmHEmAVZN66RzQ2VJjpjMIio5k+JrT18RrHGZ3HfmNE8Uio36
+	 XV6G+cwads3Cpc20KbIfwZZtj3EW1TMRC6B1x0kD0xCvdtkgublDirzXWrLbS3YC21
+	 dst5Z8Ybx/naaY86yfFgk+wisVoVjF4UoIta5tt6PXa2wKz2Ad+FFpjAtGHQKTBVAG
+	 XcbKdmPJ8tAyQ==
+Date: Thu, 31 Dec 2026 13:32:28 +0000
+From: Sudeep Holla <sudeep.holla@kernel.org>
+To: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+Cc: Marc Zyngier <maz@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 0/5] firmware/irqchip: Add FF-A DT interrupt support for
+ donated NS SGIs
+Message-ID: <20261231-satisfied-whale-of-enhancement-ab5d65@sudeepholla>
+References: <20260412-b4-ffa_ns_sgi_gicv3-v1-0-af61243eb405@kernel.org>
+ <86cxzr1coz.wl-maz@kernel.org>
+ <fee6a6d9-1d28-4531-ab1a-94a95ac8b065@oss.qualcomm.com>
+ <20261208-premium-faithful-dog-13ecbb@sudeepholla>
+ <20261208-tested-amorphous-lemur-bbef60@sudeepholla>
+ <db016d2b-dc77-4a73-b6e4-7f1901da1864@oss.qualcomm.com>
+ <95835b6a-1445-4b94-a6c9-622d80bcdaf9@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,61 +66,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Thunderbird Daily
-Subject: Re: [PATCH v3 0/2] arm_mpam: Free per-CPU error IRQ dev_id on probe
- failure and disable
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Cc: james.morse@arm.com, reinette.chatre@intel.com, fenghuay@nvidia.com,
- gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
- johan@kernel.org, corbet@lwn.net, ruanjinjie@huawei.com,
- driver-core@lists.linux.dev, linux-doc@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- dinghao.liu@sdu.edu.cn, guoshanqing@sdu.edu.cn
-References: <20261230125919.1743252-1-liguangshuo@mail.sdu.edu.cn>
- <azVjdRdFjqLpoUVm@ashevche-desk.local>
-Content-Language: en-US
-From: Ben Horgan <ben.horgan@arm.com>
-In-Reply-To: <azVjdRdFjqLpoUVm@ashevche-desk.local>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <95835b6a-1445-4b94-a6c9-622d80bcdaf9@oss.qualcomm.com>
 
-Hi Andy,
+On Thu, Dec 17, 2026 at 01:13:41PM +0530, Kuldeep Singh wrote:
+> >>>> I would like to reinitiate this discussion on supporting FFA
+> >>>> notification atleast on the Qualcomm platforms where this feature is
+> >>>> prerequisite for multiple upcoming features like qcomtee doorbell etc.
+> >>>>
+> >>>>>
+> >>>>> I haven't looked at this in any detail, but these are the additional
+> >>>>> issues someone needs to address:
+> >>>>>
+> >>>>> - The GIC(v3) is dead, long live the GIC(v5)! SGIs don't exist in the
+> >>>>>   brave new world, so FFA needs to find new ways to signal interrupts.
+> >>>>
+> >>>> There are atleast few Qualcomm platforms which are implementing GIC v3.
+> >>>>
+> >>>>>
+> >>>>> - FFA doesn't necessarily live in secure world, and could be
+> >>>>>   implemented by a hypervisor. In the context of a single security
+> >>>>>   domain machine (that's what a VM is), the guest *owns* all SGIs. So
+> >>>>>   there is absolutely nothing to donate, and this doesn't work. FFA
+> >>>>>   also needs fixing here.
+> >>>>>
+> >>>>> - All of the above should work with the other firmware description
+> >>>>>   (Avoid Critical Periodic Interrupts). But maybe FFA is not a thing
+> >>>>>   on these machines? If not, it should be made explicit.
+> >>>>>
+> >>>>> Overall, it only indicates that FFA should behave as a device, and
+> >>>>> use interrupts that are valid for a device.
+> >>>> Any recommendation to proceed?
+> >>>> I am willing to pursue this effort further.
+> >>>>
+> >>>
+> >>> I did post GICv3 DT part[1] and ACPI needs to be addressed as well which is
+> >>> in progress.
+> >>>
+> >>
+> >> Sorry, my bad I pointed back to the same thread, I assumed it was much older
+> >> thread.
+> >>
+> > 
+> > Thanks for following up. As there was no communication on this series so
+> > I thought the thread became abandoned ;)
+> > It's better if you can continue.
+> >
 
-On 30/12/2026 20:03, Andy Shevchenko wrote:
-> On Wed, Dec 30, 2026 at 08:59:17PM +0800, Guangshuo Li wrote:
->> __setup_ppi() allocates msc->error_dev_id with alloc_percpu(), leaking
->> the per-CPU allocation both when probe fails after
->> mpam_msc_setup_error_irq() and when mpam_disable() tears down MPAM at
->> runtime while the platform driver remains bound.
->>
->> As suggested by Ben Horgan, patch 1 restores devm_free_percpu(), and
->> patch 2 switches __setup_ppi() to devm_alloc_percpu() while explicitly
->> freeing msc->error_dev_id with devm_free_percpu() in mpam_msc_destroy().
+It is not abandoned, it is still incomplete to merge.
+
+> > For the series, seems Marc argument is to have generic infra to signal
+> > interrupt rather than focusing mainly on Gic v3 based SGI donation.
+> > 
+
+Yes.
+
+> > Instead of SGI donation, a target with a reserved interrupt number(be
+> > SGI or PPI) be read by arm-ffa driver and can do
+> > platform_get_irq_optional + devm_request_irq?
+> > 
+
+No, the SGI donation must be handled at the GIC so that GIC is aware of
+such IRQ and sets up the domains so that any consumer pointed to it from
+the firmware(DT or ACPI) can use it.
+
+> > This makes more generic across Gic v5 and Gic v3 both?
+> > Or do you have other plans in mind?
+> > 
 > 
-> Can somebody explain why do we need this revert? Wouldn't be better to follow
-> the used pattern and add respective cleanup calls?
 
-You mean just keep the alloc_per_cpu() and add the required free_percpu()? Certainly doable but I don't know whether it
-is better.
-> 
-> Using devm_*() and cleaning it explicitly should be well justified. Is the
-> driver already using other devm_*() calls?
+GICv5 may need to multiplex the only one SW PPI it supports, so need more
+work there.
 
-devm_kzalloc() is used in at probe in do_mpam_msc_drv_probe() to allocate the struct mpam_msc. This allocation last for
-the whole usable lifetime of the driver. The complication is that the driver can become unusable until reboot as the
-result of an MPAM error (e.g. an MPAM error interrupt or a communication failure with the MPAM firmware). As this isn't
-a probe failure or detach the cleanup on MPAM error needs to be explicit. On MPAM error, mpam_disable() is scheduled the
-msc are added to a garbage list in mpam_msc_destroy() and then free'd with devm_free() in free_garbage(). The garbage
-handling avoids multiple waits for the srcu grace period. (The synchronize_srcu() in mpam_msc_destroy() is a mistake and
-I will remove it shortly.) This error handling strategy is more complicated then I'd like so if you have any suggestions
-on how to do it better they would be very welcome. Perhaps I could look into calling platform_unregister_driver() on
-MPAM error.
-
-Anyhow, for the moment do you think it is best to stick with alloc_per_cpu() or it is worth reinstating devm_free_per_cpu()?
-
+> Sudeep, do you have more suggestions here?
 > 
 
-Thanks,
+Sorry, seem to have missed the last 2 emails.
 
-Ben
+-- 
+Regards,
+Sudeep
