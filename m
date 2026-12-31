@@ -1,72 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798746625;
-	b=Tcijyf6CiHcFcenXt381xVgOP4clixOVtiOtparXUFviYCURdM0+2mFexj3EpcHQIgqU
-	 kSWO/B5OvBNJ3Jw0dUcp1vZaJeGIi7Shc2cWFUI4wwdpk7Nm7MFMaYhj9jNb0YEs9MUJv
-	 ecgvpcZ0TRB7WAtlGZdPhT2+I32WeHnSgZ3IQylACvXakjcuLj5ZAC+M+ScOeqo/NUt/c
-	 CFe7gnkBd7kUOTIVXBuDKpHZ2+SlbTZxNSLXPYtCFaCeFDcl1FJLb+JnqbsGpSRl7HZup
-	 /DFo1t+kWmstvM6IX2GS8vkcX8zwORqpo3QCF0LNa7DPY3B4z2zafFPf2enAY+rEvag==
+	t=1798746747;
+	b=lRhmPuKErQ35CA+eGcTFSzqxm+jwwGMAbHJMdWEU0NldHovehuhlmQozFvq2QsI4uo9q
+	 lehECPVXFFyv2NxTywr1K6kTSncHuDZ9ZffAVUesO9wG3p1QjBCUQNs69sY7CsEWx6i3W
+	 ZIZnAXTne/6PUaNkod6vzhSfITo96ZUKzqbjEJ5NPE1e4HivcN3J5AIv+5BCf1RHaXo/q
+	 DIM8tu9wUvTX1IAl8jmTS+7upXk0Rl0pGtGZW0ui/z1n8oLyWKbtUK4HDumzLjPtHtUSK
+	 S2JMYotT/fmUpDtm+pct4NbekeLmvUKCPyhwjBKtWoUJ52TcErQu1roIafOVEHAXWjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798746625;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/h7z2YXVTYdyKcfooRqGjT439ze25awQ8/bIBXb765k=;
-	b=o9JCo6R5Oh+IluNZoNN6AHH3xPLuut0r7nfl7bcO/auDXRKDpvmi9xUbSa7ow+zUangO
-	 DcdVhUCNTVACzllxxELXMMSZ7bPBtKZhjgub9UIVqXXm+1L/pFMh8jz22+dnx2Rz95rJX
-	 ++CIPvG1D8KfSDUL+ZQrLmoHiavFSAGg2n6PJ+DA5btzi3XaUZyMruje2w44LC2dCjm92
-	 e93ZhX7rtMIx3WCeKasRRzCQihwBuhOJEC3X771IS4us9AGY1rQDzDVYEBIB10L3TOd6Y
-	 oczl7icUpIbrtFmg7v7QR41Uv2Szr91V/e97Q4DqAWipdrmu+GORNYOwarkirUn77DQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798746747;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=U7UP7ny1EmpaFkaX60GmZmTBX0WunWTRgDl4+Yy2pHE=;
+	b=CMT2WTjJ48Cd9Q2xjPHlZMf72JYnEnOJvCtVmJymzuaI17yGQlvCsrlZuduKavUgSCzr
+	 tSC5I6c6WvAowEyClo0Qk4az+E2NuoadpaEKftWpFXkUgxWZHBJb+6hejaINTh88LxJ13
+	 kH7B1NNcZHxgsxCKdwtnFqscej+8ATzjsS2WGM3fwmkTV5KI4ZPid4ckmj6UTt3jK+tLi
+	 Hbx1COwcXt3HmFbvQ7EtDJd4SMLQ4VQ3/+vJYgehHWoAjJMMHk435VG5mAg80khNEYZ0h
+	 9Ufj9Py4Zbsc3hsx4eh1RAkqT0MkmCUY6LbG78IYzzRxuWyTFQYCmblaf3Xb66xXYcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AV+mHG+R;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9931606A685;
-	Thu, 31 Dec 2026 19:50:25 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AV+mHG+R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFAEB1F000D0;
-	Thu, 31 Dec 2026 19:50:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798746625;
-	bh=/h7z2YXVTYdyKcfooRqGjT439ze25awQ8/bIBXb765k=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=AV+mHG+RrPtrdog9gWIsC82Os5rEYLwI7gvkis7cu/BP7CWCyWtV2JhuJBPOcY6tk
-	 e98mRl09M+DWqxr53r689/fA8gY0ei4bMRXQJIGTtu1xdir+wICI1OkdyBQ3kpVnV0
-	 s5fWf/UVw2dkWPOUmTbmwBOZcW4lLqi3Bg8XJqasVcV1iob0QnBngtsUQc6kwY9a+U
-	 B1aaNsXUwyXUDoThANd3pcEwKwaYhGNoITobv9fI0cudCPrQM2ozlixi/gthausulE
-	 vkgCGKLlieuM1LYJdXQnAzKwDprrHsVUDNdDOktQ1cKlQhr9bjzRPumYuxMBMJgSHk
-	 85kxsYvIl/FqQ==
-Date: Thu, 31 Dec 2026 19:50:10 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Olivier Moysan <olivier.moysan@foss.st.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>, Stephen Boyd
- <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet
- <jbrunet+clk@baylibre.com>, Philipp Zabel <p.zabel@pengutronix.de>, Sumit
- Semwal <sumit.semwal@linaro.org>, Christian =?UTF-8?B?S8O2bmln?=
- <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, Arnaud
- Pouliquen <arnaud.pouliquen@foss.st.com>, "Liam Girdwood"
- <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, "Jaroslav Kysela"
- <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- <linux-iio@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
- <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
- <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
- <linaro-mm-sig@lists.linaro.org>, <linux-sound@vger.kernel.org>
-Subject: Re: [PATCH v3 08/12] iio: adc: stm32-mdf: add dma buffered
- acquisition support
-Message-ID: <20261231195010.73d232cd@jic23-hlaptop>
-In-Reply-To: <20261215-upstream_mdf_v2-v3-8-62589170d6fd@foss.st.com>
-References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
-	<20261215-upstream_mdf_v2-v3-8-62589170d6fd@foss.st.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50D0F606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 19:52:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50D0F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-58653e4fc00so5852970b6e.3
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 11:52:27 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798746746; x=1799351546;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=U7UP7ny1EmpaFkaX60GmZmTBX0WunWTRgDl4+Yy2pHE=;
+        b=LBhDZ2SwsWNTcKIo5eZoJvnx2drZgISjUnM0BZdeZkfTGsSltgTNa/lV0u+PGl2irX
+         MOFxjbHiyRpQnCByzm8IH76jKjnLq7Q1xq47ZTYlPC58tCP0qGYfItmENcruoqqiOdEz
+         Id6mvmH/x2miKreGi7QAFvGYnFP3tQMdz/v0oY/H/nVDcDRAoS+TFEcCnQK5cjnP+I9u
+         M5Z+u5POPTSeLTUZp8mzaYMpC3wJKfhyRFshYtP7qkK7RabKxj8K6AL/luHayoceHiOZ
+         cDePhz8wSd5vVBp+GjLBgCye+wlPluuzHM6w9dUuXIDVYEG0ROxAhq86PIPLAY6YP/5b
+         +iIg==
+X-Forwarded-Encrypted: i=1; AL+hErFgRfLK9/U0UHlaTDjF0ElS7WkdUY9oeGqB3JSVPn1DtIFjEzFJdtRkOtK52fkeX9hd84MoR5TW4w8LPpo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGnPvDorz8u/ynajkykBDdXhQDQbbd0ivRWZe1esfH1xhbVwM2a
+	qZBsa652mqaejWa7rh/AGv3vdMums4UwlIqse+8kcKut4XZiNdh9MoYFzAAxhZjzM/Z214s40VZ
+	dhU6R7j4xyel+MMZnx/JMDR9Jb0sxmqov15qj00ZbyR5zoF06sCNvU8Bnr4I=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,111 +58,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+X-Received: by 2002:a05:6808:1246:b0:573:30a5:f24d with SMTP id
+ 5614622812f47-5899d4b85a2mr21399619b6e.17.1798746746401; Thu, 31 Dec 2026
+ 11:52:26 -0800 (PST)
+Date: Thu, 31 Dec 2026 11:52:26 -0800
+In-Reply-To: <6a2c4b8f.be3f099c.2836ae.0001.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b36b27a.c414113d.21e78.1372.GAE@google.com>
+Subject: Re: [syzbot] WARNING in update_curr_idle
+From: syzbot <syzbot+e671c2192fed8645642e@syzkaller.appspotmail.com>
+To: bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com, 
+	linux-kernel@vger.kernel.org, mingo@redhat.com, peterz@infradead.org, 
+	syzkaller-bugs@googlegroups.com, tglx@kernel.org, x86@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, 15 Dec 2026 18:38:13 +0100
-Olivier Moysan <olivier.moysan@foss.st.com> wrote:
+This bug is marked as fixed by commit:
+c095741713d1 sched/fair: Fix newidle vs core-sched
 
-> Add optional cyclic DMA acquisition with buffer enable and disable
-> operations. Push completed DMA scans to the IIO buffer or deliver periods
-> to a registered consumer callback.
-> 
-> Add the buffer watermark callback to size a cyclic DMA buffer with two
-> periods. Limit the requested watermark to the available buffer capacity
-> and reject invalid scan sizes.
-> 
-> Set up analog IIO buffers when DMA is available, retaining direct-only
-> operation without DMA. Keep internal TRGO triggering for synchronized
-> and interleaved acquisition.
-> 
-> Stop active buffers during system suspend and restore their configuration
-> and acquisition on resume. External timer trigger support follows in a
-> separate commit.
-> 
-> Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
-A couple of quick comments as I'm running out time for 2026 ;)
+But I can't find it in the tested trees[1] for more than 90 days.
+Is it a correct commit? Please update it by replying:
 
-> +
-> +static int stm32_mdf_adc_predisable(struct iio_dev *indio_dev)
-> +{
-> +	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
-> +	int i = 0;
-> +
-> +	stm32_mdf_adc_stop_conv(indio_dev);
-> +
-> +	stm32_mdf_adc_dma_stop(indio_dev);
-> +
-> +	regmap_clear_bits(adc->regmap, MDF_DFLTIER_REG,
-> +			  MDF_DFLTIER_DOVRIE_MASK | MDF_DFLTIER_SATIE_MASK);
-> +
-> +	stm32_mdf_adc_stop_mdf(indio_dev);
-> +
-> +	while (i < indio_dev->num_channels && adc->channels[i].backend) {
-> +		iio_backend_disable(adc->channels[i].backend);
-> +		i++;
+#syz fix: exact-commit-title
 
-Smells more like a for loop with early exit.  Brings i to local scope.
+Until then the bug is still considered open and new crashes with
+the same signature are ignored.
 
-	for (int i = 0; i < indio_dev->num_channels; i++) {
-		if (!adc->channels[i].backend)
-			break;
+Kernel: Linux
+Dashboard link: https://syzkaller.appspot.com/bug?extid=e671c2192fed8645642e
 
-Same applies in other locations.
+---
+[1] I expect the commit to be present in:
 
-> +	}
-> +
-> +	return 0;
-> +}
+1. for-kernelci branch of
+https://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux.git
 
-> @@ -1499,10 +1805,64 @@ static void stm32_mdf_adc_remove(struct platform_device *pdev)
->  	}
->  }
->  
-> +static int stm32_mdf_adc_suspend(struct device *dev)
-> +{
-> +	struct iio_dev *indio_dev = dev_get_drvdata(dev);
-> +	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
-> +	int ret = 0;
-> +
-> +	if (iio_buffer_enabled(indio_dev))
-> +		ret = stm32_mdf_adc_predisable(indio_dev);
-> +
-> +	regcache_cache_only(adc->regmap, true);
-> +	regcache_mark_dirty(adc->regmap);
-> +
-> +	return ret;
-> +}
-> +
-> +static int stm32_mdf_adc_resume(struct device *dev)
-> +{
-> +	struct iio_dev *indio_dev = dev_get_drvdata(dev);
-> +	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
-> +	int ret;
-> +
-> +	regcache_cache_only(adc->regmap, false);
-> +	ret = regcache_sync(adc->regmap);
+2. master branch of
+https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf-next.git
 
-This stuff feels independent of dma buffered support.
-perhaps introduce it earlier.
+3. master branch of
+https://git.kernel.org/pub/scm/linux/kernel/git/bpf/bpf.git
 
-> +
-> +	if (!ret && iio_buffer_enabled(indio_dev)) {
-This might make sense in later patches but for now
+4. main branch of
+https://git.kernel.org/pub/scm/linux/kernel/git/davem/net-next.git
 
-	if (ret)
-		return ret;
-
-	if (iio_buffer_enabled()...
-
-> +		/* Issue TRGO once all filters have resumed and are armed */
-> +		adc->resume_trgo = true;
-> +		ret = stm32_mdf_adc_postenable(indio_dev);
-> +		if (ret)
-> +			adc->resume_trgo = false;
-> +	}
-> +
-> +	return ret;
-> +}
-
-
+The full list of 11 trees can be found at
+https://syzkaller.appspot.com/upstream/repos
