@@ -1,85 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798708142;
-	b=helfJprKoJ3BA9RByzE+A+hnA9JxwvicPMvsTmgZigNcncJOncSBdifneL6X0gmmV4wy
-	 hhprw+xz1O1R2k0d8Zw/KhuOfVGEjgGaTvwo+2KL+tDn4qi2/59YN1EiJrQML9SiFkzIw
-	 8UdhOX7n0WVHNYbPM1UzVJD61yfJT/I6F4qwfLR/iKzHnVxYCMpxjVPlHxJGa9BFaAjdB
-	 4WDeqSInmFT/WJ1hqvvc3rXxUWpTtqwXdxM21LblNyeeu3JhSe3UFIMTnbyXVsdGBIfUV
-	 EvvFdooDP8+t585g5sL+g82ts9bLaDX3mNDPatzK2+ik/35eNIYZUhIJ/OO+VJFR0Tw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798708142;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=lXHhst9US8D+UNfZ6+oni3r/YeofzCJk5CUzpI/YrsA=;
-	b=Xd7+2HCIcbHbpJ/gsK4IMAQp47ows9aeYVaDTcddovi0pl79nyZPqo+UpzswkKc1BDiD
-	 uZ5HSUZWgoaaxF2dH6CWmH9m2aPNr0SvITsDuTUVY2aeEygJ+CVMW1/LmKBnLmy7WbQkK
-	 lrXQzjOh/eZaebi6KWa+UN3CQD3TGYUV9exlFNG5AbeDlDNuIyQPzXJpXXB6TOGFc0Gqd
-	 y+8wxc271QN0WV1xt4iA04rGxOEXrPnPg8rsKF1Kb6BnMOgxUVlt47XvrioClluw+WrY1
-	 2RUfdvPHE89AFNdhXOIz81p1M4VO7AZ2U7YZwpcl9sj5R+jKxYWEkPwtdVm76HbuW1A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fvX4Vaia;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798708197;
+	b=lCpJUNG3KvrgsyCDG+ld70C53ZWku9E2BKKdY70FI0+i9AClKYD1uwwhKc2n9Cj3NM9u
+	 I5cfH3qdvqRrDyOCNlwvH8/Vf8ktp5YJT/mOH9olU/B4srNqBN+u4ZAYtHuZCWpfAu4Rk
+	 RBD2da9+ufvCoS3ef5BDb/FCmvK4xBHaF8xz5cJ7azPwDh+isVq+g9T6Ef5PjOKbIoKGM
+	 E1x/PocA0d5SlRIIDiRAoRawDl0oHsUF5/Z3L+g9Ue7fC2pwzI8t+yeSzcRGuJu5cVzqY
+	 MjqYSAcKTb7QTRh1ip9zDUXYmhcFkXfMzIQL6pIe3bPxxHKrG6h3S9Dt4YXTsiV3QvQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798708197;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=M1h3Bwbk+16YVc74N0EMaX8/baBX2M7f3bDqN7a/lwU=;
+	b=CREXdiudcJmxORz5EVkKYeYGjzCuaIfyv0X04P4i9eZIdrpmMZgZBxF7VD/gc/c/5eWt
+	 Xf0AeoP4OeDO9fo3OJMdnM0HiY0jBeTXpIx31fcfGRdOi8dltbkGb7gjjvoTJy7zvd2px
+	 92E6ChEJm5td3IELgo+oXXZ6lsBsuYO5Aw6R0yqMHheZj7mFyMpckGcwDNW6VOOP3xuQf
+	 kea2P2xGSD12eFG1o49kv4nvKwtbeKvaqs6p6BU/AwxuzJp5XE9okhd5v9UbSb2eAlON2
+	 9GGP1ax79tJ1Z8sN8KsQgQQc2yVg/fErrhO3rWkjpNCJLESS8wZOuho1uswCzEHTWQw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jTe0Dmfu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3133606A31F;
-	Thu, 31 Dec 2026 09:09:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3133606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C4FB606A688;
+	Thu, 31 Dec 2026 09:09:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fvX4Vaia
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798708142; x=1830244142;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=lXHhst9US8D+UNfZ6+oni3r/YeofzCJk5CUzpI/YrsA=;
-  b=fvX4VaiaR6qTYdOIO84fGDnb6cA82sbjVJR/EY4sPTHLmK8FcZmVrRi8
-   oS5OAKaHNNhUNATkGmffujYk6Mhpg7g9S634xHHbz2j2RsPeO+ekiL5kH
-   F3BdGZZGXk27XfCgH8K+ZmrBK0ju7n5Zyxj10Vjw4LWfUoSAVuxq0Cw9d
-   2NwxF7H8qa8irLkeZlIkP2brimzQgEOclIZAw7TH5cDm2KeuHm/ZHwIPW
-   JFWSBvcZ0bqwliZbYWaKzJeihCSLEfYSN6othu1zzI+wev+VYtuHPhegy
-   0dn0sMePh8ngHrtS251WRwlvXX28Or2f2R9aKcYWR6Rs3XS8oW8XfGLmc
-   Q==;
-X-CSE-ConnectionGUID: VJ36snaoQliBgR0gMCz+xA==
-X-CSE-MsgGUID: S0APXo65SxSY1bWtNoHUlA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7618498"
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7618498"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 01:09:02 -0800
-X-CSE-ConnectionGUID: 05z+vOVgS6CDqVeOCfjm3A==
-X-CSE-MsgGUID: wVCHVuh/RGKOAzGPQtJizw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="18044493"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa001.fm.intel.com with ESMTP; 31 Dec 2026 01:08:58 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjC9Y-000000000Mx-1TAt;
-	Thu, 31 Dec 2026 09:08:56 +0000
-Date: Thu, 31 Dec 2026 10:08:09 +0100
-From: kernel test robot <lkp@intel.com>
-To: Karthik S <karthik.s@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-arm-msm@vger.kernel.org,
-	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin
- controller driver
-Message-ID: <20261231100040.vh7os4vb-lkp@intel.com>
-References: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jTe0Dmfu
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798708197;
+	b=DmjrK7uoY084M4BTBMxEyjhPgJVHmUvS5hhaQSQhyWpNqVnFfPdpmUh9yNzzF8HfFEX6
+	 /n4i5hykfBWHhworr4CDSV1fnvIzhIBn/LTHqBfLs9BcW1AeZASxy+mg/PuD7mZSen9QF
+	 LZdCOfvhD98+pUHO2kUtpzrp0kFwxwIiOs9Lp+b2XlaA3PdopQTyy3tkg2bRJ6/gGCQMM
+	 g6MKoVvjZ8tig7Ihf+t8QmT1aqX2xqXVD0m6j86/8FMe96fFZjrmm4gjs0FUrGQn/kFSw
+	 y5l8qwWGTJoVXSEcryUeRazO/6Lpr1LsaW6UX0vqjEWgJFk96CjklacaK9Gp6G1SCtw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798708197;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=M1h3Bwbk+16YVc74N0EMaX8/baBX2M7f3bDqN7a/lwU=;
+	b=PITTHP9s9ScSrW6SUDSTYuNT/KfYP86aHEXjuHewnyFqQxowShjDR2WeEuXaLwtwxYvP
+	 W0faO8aq/0fjuBT8CoirElb90S/VPg8cqIeANUbLVZADHYUA8mErOIofhBLS6BHD24hiu
+	 Db13wPz4f8MF1YzOBxtTRjKJemLqzZd26UtTX11HrT83hyONZ/pLtYrR1yZ0o0Vrie1S9
+	 AVvAUeEVIsBC2+9DTPcYJu7P+8RBhwXQuNkbPQCVukjNft4AYb7q0fePzftpPHz9BJ0hn
+	 WxdQT0zsBKzWzwCtpDEGgt8LYJ4HBndbz0x3Q+lE5PsCawv/YLXlZ2fTyhp5Sq1dKGQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 832091F000DA;
+	Thu, 31 Dec 2026 09:09:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798708197;
+	bh=M1h3Bwbk+16YVc74N0EMaX8/baBX2M7f3bDqN7a/lwU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=jTe0Dmfu48UHzbPRXsIZSfkWyzhvlrapMROYoIlpfqDx3MEnqA83fMY6WK1bXKvUM
+	 m6usIRWSCuDu4b8bVoLtrUlItN43gSzcCsBos0zqg5dHaRDzUoTi+Ts5MUO2KG8Rn+
+	 n6Z8dwHJQXHvbM3zSPjriWamfSKVEcPuaxy89z682eTKVUYG3KhrW2VTCngHBSqQLO
+	 sztkq1FOmmDhmOAUYiJvxxasWaNGGKv+YngZI4UJTbMvpZG+lWcN3iKjJoDRRzOKZg
+	 GnK7F2bIRS35ehJj8V8K28CfX0CLF2ntSZxZwvcdUP+CeqkRO/wKJYkn+TlfDscGme
+	 VvtMLlIoHrHYA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0E6D758E0C;
+	Thu, 31 Dec 2026 09:09:56 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Date: Thu, 31 Dec 2026 09:09:54 +0000
+Subject: [PATCH net 2/2] net: dsa: mt7530: keep the rate limit of a
+ replaced TBF qdisc
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,172 +83,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261231-mt7530-tbf-net-v1-2-782ad4fb1fc8@gmail.com>
+References: <20261231-mt7530-tbf-net-v1-0-782ad4fb1fc8@gmail.com>
+In-Reply-To: <20261231-mt7530-tbf-net-v1-0-782ad4fb1fc8@gmail.com>
+To: "Chester A. Unal" <chester.a.unal@arinc9.com>, 
+ Daniel Golle <daniel@makrotopia.org>, Andrew Lunn <andrew@lunn.ch>, 
+ Vladimir Oltean <olteanv@gmail.com>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Russell King <linux@armlinux.org.uk>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798708194; l=2977;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=mZKllcFSxlJS0h9Ak2SMf/yRtU8KxNieQUOhwNG8j7U=;
+ b=hCz/P/gRk6tRB9UZ2xs+VfDAlx53GDf9v5IofOvWUFU0DQuIXPn0MCktEtI8TxivK0KJJ/pQk
+ vTeGitcRJiBCS4m9nZK2WtwAppLNY0Y/EmzBOiICARKET0BAj/p4HoW
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
+Reply-To: dormancygrace@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Karthik,
+From: Gleb Pesin <dormancygrace@gmail.com>
 
-kernel test robot noticed the following build warnings:
+When a TBF qdisc at the root of a port is replaced by one with
+another handle, the new qdisc is set up before the old one is
+destroyed. The offload takes the destruction for the removal of the
+limit and disables the one that the new qdisc has just programmed.
+The qdisc is still shown with its rate, but frames that the switch
+forwards by itself are no longer limited.
 
-[auto build test WARNING on next-20261229]
-[also build test WARNING on linus/master]
-[cannot apply to brgl/gpio/for-next v7.4 v7.4-rc7 v7.4-rc6 v7.4]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+On a ZBT-Z8102AX (MT7981B with MT7531AE), with 600 Mbit/s of UDP
+routed to lan1 through the hardware flow table:
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Karthik-S/dt-bindings-pinctrl-qcom-add-QCS615-LPASS-LPI-pin-controller/20261230-121719
-base:   next-20261229
-patch link:    https://lore.kernel.org/r/20261230064720.2583405-3-karthik.s%40oss.qualcomm.com
-patch subject: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin controller driver
-config: loongarch-allyesconfig (https://download.01.org/0day-ci/archive/20261231/20261231100040.vh7os4vb-lkp@intel.com/config)
-compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231100040.vh7os4vb-lkp@intel.com/reproduce)
+  tc qdisc add dev lan1 root handle 1: tbf rate 100mbit ...
+      register 0x0c35c20f, 95.3 Mbit/s
+  tc qdisc replace dev lan1 root handle 2: tbf rate 100mbit ...
+      register 0x0000470f, about 596 Mbit/s
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261231100040.vh7os4vb-lkp@intel.com/
+three times out of three. With this patch the second command leaves
+0x0c35c20f in the register and 95.3 Mbit/s, also three times out of
+three, and deleting the qdisc or replacing it by a pfifo removes the
+limit.
 
-All warnings (new ones prefixed by >>):
+Remember the handle of the qdisc that programmed the limit and ignore
+the destruction of any other.
 
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:31:12: warning: unused variable 'gpio8_pins' [-Wunused-variable]
-      31 | static int gpio8_pins[] = { 8 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:32:12: warning: unused variable 'gpio9_pins' [-Wunused-variable]
-      32 | static int gpio9_pins[] = { 9 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:33:12: warning: unused variable 'gpio10_pins' [-Wunused-variable]
-      33 | static int gpio10_pins[] = { 10 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:34:12: warning: unused variable 'gpio11_pins' [-Wunused-variable]
-      34 | static int gpio11_pins[] = { 11 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:35:12: warning: unused variable 'gpio19_pins' [-Wunused-variable]
-      35 | static int gpio19_pins[] = { 19 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:36:12: warning: unused variable 'gpio26_pins' [-Wunused-variable]
-      36 | static int gpio26_pins[] = { 26 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:37:12: warning: unused variable 'gpio27_pins' [-Wunused-variable]
-      37 | static int gpio27_pins[] = { 27 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:38:12: warning: unused variable 'gpio28_pins' [-Wunused-variable]
-      38 | static int gpio28_pins[] = { 28 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:39:12: warning: unused variable 'gpio29_pins' [-Wunused-variable]
-      39 | static int gpio29_pins[] = { 29 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:40:12: warning: unused variable 'gpio0_pins' [-Wunused-variable]
-      40 | static int gpio0_pins[] = { 0 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:41:12: warning: unused variable 'gpio1_pins' [-Wunused-variable]
-      41 | static int gpio1_pins[] = { 1 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:42:12: warning: unused variable 'gpio2_pins' [-Wunused-variable]
-      42 | static int gpio2_pins[] = { 2 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:43:12: warning: unused variable 'gpio3_pins' [-Wunused-variable]
-      43 | static int gpio3_pins[] = { 3 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:44:12: warning: unused variable 'gpio4_pins' [-Wunused-variable]
-      44 | static int gpio4_pins[] = { 4 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:45:12: warning: unused variable 'gpio5_pins' [-Wunused-variable]
-      45 | static int gpio5_pins[] = { 5 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:46:12: warning: unused variable 'gpio6_pins' [-Wunused-variable]
-      46 | static int gpio6_pins[] = { 6 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:47:12: warning: unused variable 'gpio7_pins' [-Wunused-variable]
-      47 | static int gpio7_pins[] = { 7 };
-         |            ^~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:48:12: warning: unused variable 'gpio12_pins' [-Wunused-variable]
-      48 | static int gpio12_pins[] = { 12 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:49:12: warning: unused variable 'gpio13_pins' [-Wunused-variable]
-      49 | static int gpio13_pins[] = { 13 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:50:12: warning: unused variable 'gpio14_pins' [-Wunused-variable]
-      50 | static int gpio14_pins[] = { 14 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:51:12: warning: unused variable 'gpio15_pins' [-Wunused-variable]
-      51 | static int gpio15_pins[] = { 15 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:52:12: warning: unused variable 'gpio16_pins' [-Wunused-variable]
-      52 | static int gpio16_pins[] = { 16 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:53:12: warning: unused variable 'gpio17_pins' [-Wunused-variable]
-      53 | static int gpio17_pins[] = { 17 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:54:12: warning: unused variable 'gpio18_pins' [-Wunused-variable]
-      54 | static int gpio18_pins[] = { 18 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:55:12: warning: unused variable 'gpio20_pins' [-Wunused-variable]
-      55 | static int gpio20_pins[] = { 20 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:56:12: warning: unused variable 'gpio21_pins' [-Wunused-variable]
-      56 | static int gpio21_pins[] = { 21 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:57:12: warning: unused variable 'gpio22_pins' [-Wunused-variable]
-      57 | static int gpio22_pins[] = { 22 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:58:12: warning: unused variable 'gpio23_pins' [-Wunused-variable]
-      58 | static int gpio23_pins[] = { 23 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:59:12: warning: unused variable 'gpio24_pins' [-Wunused-variable]
-      59 | static int gpio24_pins[] = { 24 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:60:12: warning: unused variable 'gpio25_pins' [-Wunused-variable]
-      60 | static int gpio25_pins[] = { 25 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:61:12: warning: unused variable 'gpio30_pins' [-Wunused-variable]
-      61 | static int gpio30_pins[] = { 30 };
-         |            ^~~~~~~~~~~
->> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:62:12: warning: unused variable 'gpio31_pins' [-Wunused-variable]
-      62 | static int gpio31_pins[] = { 31 };
-         |            ^~~~~~~~~~~
-   32 warnings generated.
+Claude (Fable 5.2) assisted with the analysis and the changelog.
 
+Fixes: 2e570cd187e3 ("net: dsa: mt7530: Add TBF qdisc offload support")
+Cc: Lorenzo Bianconi <lorenzo@kernel.org>
+Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+---
+ drivers/net/dsa/mt7530.c | 7 +++++++
+ drivers/net/dsa/mt7530.h | 2 ++
+ 2 files changed, 9 insertions(+)
 
-vim +/gpio8_pins +31 drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c
-
-    30	
-  > 31	static int gpio8_pins[] = { 8 };
-  > 32	static int gpio9_pins[] = { 9 };
-  > 33	static int gpio10_pins[] = { 10 };
-  > 34	static int gpio11_pins[] = { 11 };
-  > 35	static int gpio19_pins[] = { 19 };
-  > 36	static int gpio26_pins[] = { 26 };
-  > 37	static int gpio27_pins[] = { 27 };
-  > 38	static int gpio28_pins[] = { 28 };
-  > 39	static int gpio29_pins[] = { 29 };
-  > 40	static int gpio0_pins[] = { 0 };
-  > 41	static int gpio1_pins[] = { 1 };
-  > 42	static int gpio2_pins[] = { 2 };
-  > 43	static int gpio3_pins[] = { 3 };
-  > 44	static int gpio4_pins[] = { 4 };
-  > 45	static int gpio5_pins[] = { 5 };
-  > 46	static int gpio6_pins[] = { 6 };
-  > 47	static int gpio7_pins[] = { 7 };
-  > 48	static int gpio12_pins[] = { 12 };
-  > 49	static int gpio13_pins[] = { 13 };
-  > 50	static int gpio14_pins[] = { 14 };
-  > 51	static int gpio15_pins[] = { 15 };
-  > 52	static int gpio16_pins[] = { 16 };
-  > 53	static int gpio17_pins[] = { 17 };
-  > 54	static int gpio18_pins[] = { 18 };
-  > 55	static int gpio20_pins[] = { 20 };
-  > 56	static int gpio21_pins[] = { 21 };
-  > 57	static int gpio22_pins[] = { 22 };
-  > 58	static int gpio23_pins[] = { 23 };
-  > 59	static int gpio24_pins[] = { 24 };
-  > 60	static int gpio25_pins[] = { 25 };
-  > 61	static int gpio30_pins[] = { 30 };
-  > 62	static int gpio31_pins[] = { 31 };
-    63	
+diff --git a/drivers/net/dsa/mt7530.c b/drivers/net/dsa/mt7530.c
+index 07c4751566d9..f41a2e604631 100644
+--- a/drivers/net/dsa/mt7530.c
++++ b/drivers/net/dsa/mt7530.c
+@@ -3342,10 +3342,17 @@ static int mt753x_tc_setup_qdisc_tbf(struct dsa_switch *ds, int port,
+ 	switch (qopt->command) {
+ 	case TC_TBF_REPLACE:
+ 		rate = div_u64(p->rate.rate_bytes_ps, 1000) << 3; /* kbps */
++		priv->ports[port].tbf_handle = qopt->handle;
+ 		fallthrough;
+ 	case TC_TBF_DESTROY: {
+ 		u32 val, tick;
+ 
++		/* A qdisc that replaces this one is set up before this one
++		 * is destroyed. Leave its limit alone.
++		 */
++		if (qopt->handle != priv->ports[port].tbf_handle)
++			break;
++
+ 		regmap_update_bits(priv->regmap, MT753X_GERLCR, EGR_BC_MASK,
+ 				   EGR_BC_CRC_IPG_PREAMBLE);
+ 
+diff --git a/drivers/net/dsa/mt7530.h b/drivers/net/dsa/mt7530.h
+index fd87a15e216a..6897f65809a9 100644
+--- a/drivers/net/dsa/mt7530.h
++++ b/drivers/net/dsa/mt7530.h
+@@ -823,6 +823,7 @@ struct mt7530_fdb {
+  * @pm:		The matrix used to show all connections with the port.
+  * @pvid:	The VLAN specified is to be considered a PVID at ingress.  Any
+  *		untagged frames will be assigned to the related VLAN.
++ * @tbf_handle:	Handle of the TBF qdisc that last set the egress rate limit
+  * @sgmii_pcs:	Pointer to PCS instance for SerDes ports
+  * @stats:	Cached port statistics for MDIO-connected switches
+  */
+@@ -831,6 +832,7 @@ struct mt7530_port {
+ 	bool isolated;
+ 	u32 pm;
+ 	u16 pvid;
++	u32 tbf_handle;
+ 	struct phylink_pcs *sgmii_pcs;
+ 	struct rtnl_link_stats64 stats;
+ };
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.53.0
+
+
