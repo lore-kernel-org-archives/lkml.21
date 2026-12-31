@@ -1,113 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798706044;
-	b=dDjkU56VQrM+hzEG9Hld1Op9nk9ObDLMK9P58khOhOwIYqC18FTAGgBFx7IggEV5mDEg
-	 dcxuxudmZInC0ccq7SeziwLCSTtGDqYoV2w8bR3Qfd8s0ODb5Kcm3AogVdmGTZiSESow8
-	 ZzMD5XEQr8eaHF4xy7Lpr7Ab8HNYMJXaX/H+38O61H7HHPDMfUzQZhV6U2nbTMfnmk8vG
-	 zKHYlM29rSXrf2pYphLwJ3RF0FAFFzIyw9sdIqg7ddMToBL1IpOJMVe409hh2uGanNdzT
-	 BQ77KHuH8PhJntlEcSkknFddF5LjRzb+85Ko3R0LJuSM9jUQ58LFXnweZI1ZQda7SPQ==
+	t=1798706134;
+	b=NsGD3NNwCFloYzxr/bV85QdDb/x8OmYjPpgia5mq4+kTEPct1VeDdhXfK8W5r7rOYOWm
+	 QwgLJFUMz9ukpENi+UHLZhVGtxcLA82Btzv1okbKaKukdi1354agocoW0Awy2xt9ORHFk
+	 wyVBKlq9lvcy7rvKI42IV18dmLZWNGN5F4wUZrOxIsrT7tcGyOj1WPMX80e3KjZKDh2jb
+	 nrsbVZgEwYUtKP68fhgWbjgonnnQfXh8mDVjv7z6lkvtguTLPmwrkCHWdiPi85UBT8Myt
+	 KcMY/SH86TrkOU7FSW4DsOLDBgx+mTjNA9YJK8mN1vQzryBW7gBbK4fJ4oXkIfXor0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798706044;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cVjbc4m8ipGKL1f+GVItlrKX9fvVWPS6DJbOy6H29YI=;
-	b=xvtj1I8H23OYlnBYX8x5/L9FZlbviVnpJRWoJ6AHSjOmTEQ0/DSApjnLwiIMtaIFRvRn
-	 UX+s4ES+8RIUOsMJVKpnZWHH9HPgoUGRhqC5fCDyrfBEQjawlOjCBZhT00ikUZ1xkMH5U
-	 KkdD5+g2l4tV9azn7Fysp2wPnvxnZFEX6fXKjr9WX3pSnQlF7LEfShxvKNkXgYxlPE/gX
-	 fTpwgVdzngtskjVaH9bmhLxw+WMFH25RLwm3jesck8KORwIn4ZMkfBvUTZBTT6F/+sfL/
-	 NtRCPru3lL8o2lW1F7inqzebwOdXAvfSk0Qia4mXpehDj4GrI/Uh3djjJCmRw3h9qww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798706134;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=GSWMRbLC7eSRJ8qUvmjf0qLFHMnMIur0vYUuEdYohB0=;
+	b=35Gz1H7WDxYtX2BRgxWC7y3VE/vcycjwK7HD31sJ8Zs7mJM4KkdlN+fEncm/qaiCIAaP
+	 gS5QVlZdxyg9GkXdLYBB9i0D/gjLI1kx+7lUWrlfaTtyt9iqSd34U3iza+0VJNBMXC/fa
+	 3CknCyEGPuEW4yA5Lxb3EO3Ka2ROzmsm46CC5ZkSsbAWZ+GlpXSTp2nFESKbTcMSbSeGe
+	 //00l/7kafpPfScbqiT7zEmuhksJLMLV6UCm5PVab8azYReHQiuS4oT6y9YKRhA9Is+R6
+	 5Tt5bR6kwzFb06cJC4o0xpTNS22adse0r6rWTkKo2GG57aIA8315jJbBKhIUEIPL0iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=jKI5OEw2;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HdQmHMsz;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4Vy7Xvh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C18FD606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 08:34:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C18FD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B92B8606A31F;
+	Thu, 31 Dec 2026 08:35:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=jKI5OEw2;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=HdQmHMsz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798706042;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=cVjbc4m8ipGKL1f+GVItlrKX9fvVWPS6DJbOy6H29YI=;
-	b=jKI5OEw21uT+0bR7JHBn20ry/1xTV+m9dyy5OakG/EN2MxIl+ISCzZ2GFTp0xGa6v6Fgmw
-	yqjvL8/+o6Rowmmx8ebHbb8Q0k6oqQMs9HIAXAWhFfMJnYIKO4ox8u6Y8B2MDJovOi99/f
-	/b2Fbb/V2e+c3SHw2JGB3lWJuU3ujAc=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-683-LAFLXm-hMI6l-d2PLtxE9g-1; Thu, 31 Dec 2026 08:34:00 +0000
-X-MC-Unique: LAFLXm-hMI6l-d2PLtxE9g-1
-X-Mimecast-MFC-AGG-ID: LAFLXm-hMI6l-d2PLtxE9g_1798706039
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4ba01393800so47833915e9.1
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 00:34:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1798706039; x=1799310839; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cVjbc4m8ipGKL1f+GVItlrKX9fvVWPS6DJbOy6H29YI=;
-        b=HdQmHMszTYG9aIfu4f56qnl1DgcS3nZqN/mK+xH4SeidIS93CRIgPMf2+hDvlV6EPT
-         ih2KQLR15Z+ng8lVm2sLusMKWIpbdR+NyvuyWpGUfIaWhUXOEYi9MQu3rk3+cKEeicSu
-         sTErcUrLVF+MHWlCzxD9ITuMhoORaorT1GUo4pt7nKqorr8QhTtDUkop5w23VsbNzTeb
-         tJbXosvxNoAO6Y+tXh1dYuWitZ54wjz3OkXseIwJw2aDQqZTVnckK8sI3D9TJBDu8KtL
-         7EGLt9+9g9NMfjQ7OrlDCcNDCqLKMQUvol0bPZZxeqDv+oudQTeukvQBKYfDB59+U5Nf
-         EgZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798706039; x=1799310839;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cVjbc4m8ipGKL1f+GVItlrKX9fvVWPS6DJbOy6H29YI=;
-        b=jtg9uCj9bBKYG80VFZrOyDOlFIQmYD54EcyLrmr7TvJ7cCHGEWuqv34A8hwIyd49OU
-         8eUzGW6GvIY43Mk4KMZ2tk0GJZnjKRzdtNkHJy7uObNydHJVDWjwC6h3b2Eqi4NH+n7x
-         uUhoka41CJ0JwrO5Rx3IQnuMhVd2rgYmc9y+DSX0cg570OQXOY2t8SxidnNNesXbwHYT
-         K/liNKqO8nADjjdFFpc+8qrnomKaZ5etAlkYJkiDZTvSuVqgZcC7SgdiE3E66SfUWAit
-         uMifzVEkHG9OoFfNfnAfInKwYqMRV5y3lWxWiEFNlrDtEzISvddn2C3mt/nAJjMx7/pH
-         PsGw==
-X-Forwarded-Encrypted: i=1; AL+hErFDpo9ZIlAHJ7xJ1L06TnbRMGd6UyLhuXKsaK/V1OlMenAZG3CdrgAqdQ82rKAchDHz0hA/aY9FOM7CAUY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGH7fae0vAFNdNCjl1PJADRNLesJER31H3gk9BSgyvjHzvUOUL6
-	8d3hEP4tKvtZJZGzMbjcsQEoBmLyJNVp3Q1omDa7xxEUosPChoEkUWoJgrIA8LCQTKgNpV+Ezn3
-	NsZi3G9mXA5Hb/C/KnPk9Rn8rFY/dmNq+Y3md1YYqxqd86bjwieh4ewzdrpQ4ervBsQ==
-X-Gm-Gg: AZFdTZc0tIZIEfANM4bwbXKPzwexaPV/R2YxzZuPyv5lH6rgLI1R4fNwWHzik1TCi1X
-	B0l8tsHNq56jt0fv2bDO0heAsUjNHWtLA637t3xOsYFrCIqG71i5426VM1nUW4Em//SBL4ufFo5
-	oICMMQ7CBxcI1hZxBFHaHqapCq1SqfHaP1xIQFbhVUcUFsc+9pHObszFv3epZ+ytUK0tNTSwkI0
-	dqjR9wqZyW/9sDFEB1oZ0z6cxC0lcn7Nuwud7GkLlFG0NJYdYpyK4NBbM/8XWZZHXBnOR3890EO
-	o05SRGWOoxZXz4uOH60Rfl0iJ8PcbxmZtmtpmu82IYuFdGdWzpO5BR5o0OJlHy5RB0Zv8PtMDBl
-	MrCscR1WWqFppqICqhy6yDlXbKTOUMT2CRn457/D/tuzLgJsrkdYI
-X-Received: by 2002:a05:600c:8716:b0:4bd:bf26:70e1 with SMTP id 5b1f17b1804b1-4bdcf8ddc4fmr445060565e9.28.1798706039324;
-        Thu, 31 Dec 2026 00:33:59 -0800 (PST)
-X-Received: by 2002:a05:600c:8716:b0:4bd:bf26:70e1 with SMTP id 5b1f17b1804b1-4bdcf8ddc4fmr445060155e9.28.1798706038776;
-        Thu, 31 Dec 2026 00:33:58 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:1401:eb00:f6ac:f9d1:6f57:bfe])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm922088845e9.5.2026.12.31.00.33.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 00:33:58 -0800 (PST)
-Date: Thu, 31 Dec 2026 03:33:55 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Mingshu Liu <17868388227@163.com>
-Cc: jasowangio@gmail.com, eperezma@redhat.com, netdev@vger.kernel.org,
-	virtualization@lists.linux.dev, xuanzhuo@linux.alibaba.com,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	byu@xidian.edu.cn, Mingshu Liu <26031212613@stu.xidian.edu.cn>
-Subject: Re: [PATCH net] virtio-net: require CTRL_VQ for DEVICE_STATS and
- CTRL_GUEST_OFFLOADS
-Message-ID: <20261231030828-mutt-send-email-mst@kernel.org>
-References: <20261228065653.506891-1-17868388227@163.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4Vy7Xvh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E2791F000DA;
+	Thu, 31 Dec 2026 08:35:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798706134;
+	bh=GSWMRbLC7eSRJ8qUvmjf0qLFHMnMIur0vYUuEdYohB0=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=k4Vy7Xvhifa+szWjcV401q8gVvfIYsN2lJ/eWF4PdDsyoYok00jeG9LaSDQVOhUsn
+	 3xTSOf3X0JrOdL1DPu6rtv+JcJZC43YsDLS3E0YIxNOGQR+b2+0w6A2aunh/00BgNU
+	 Zs1t6sh51D5vPS9f9Xxz7oeGpQC07h2b391R5IZrBMn0m6378r5TzlBHfFYK0R/Fop
+	 sAdOVl7L3MaAEaU8KeWRQXb02LHIishuw+ruseytY2N+PfgvidrkdW7u1Pp92kPiYr
+	 zncBgTEpz7xm9yUPoZb1kDKUzg8R3tS6IH0vCYiF+gKT0ZjKknQergMSwQgCarv/qg
+	 mAAAMCsVHRqkg==
+Message-ID: <sashiko-outbox-293736@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v11 1/2] net: stmmac: dwmac-qcom-ethqos: fix DMA
+ reset timeout after safety error
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Hongmei Xu" <hongmei.xu@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-rt-devel@lists.linux.dev, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261230-stmmac-safety-fixes-v11-1-d6d144db9c69@oss.qualcomm.com>
+References: <20261230-stmmac-safety-fixes-v11-0-d6d144db9c69@oss.qualcomm.com>
+ <20261230-stmmac-safety-fixes-v11-1-d6d144db9c69@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,59 +61,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228065653.506891-1-17868388227@163.com>
+Date: Thu, 31 Dec 2026 08:35:33 +0000
 
-On Mon, Dec 28, 2026 at 02:56:53PM +0800, Mingshu Liu wrote:
-> From: Mingshu Liu <26031212613@stu.xidian.edu.cn>
-> 
-> virtnet_validate_features() requires VIRTIO_NET_F_CTRL_VQ when a
-> feature that uses the control virtqueue is offered. The check does
-> not include VIRTIO_NET_F_DEVICE_STATS or
-> VIRTIO_NET_F_CTRL_GUEST_OFFLOADS.
-> 
-> Both features send control virtqueue commands. Without CTRL_VQ,
-> those commands hit BUG_ON(!VIRTIO_NET_F_CTRL_VQ).
-> 
-> Reject devices that offer either feature without CTRL_VQ.
-> 
-> The issue was found while testing virtio-net feature combinations.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] net: stmmac: qcom-ethqos: pre_reset skips loopback if
+  phy_mode becomes NA
+--
 
-This device is out of spec anyway...
+commit f6fcce85f340816e55d9554a39de9d360024321e
+Author: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
 
-If you are bothering with this, maybe, instead of failing probe, let us
-begin to disable the features to downgrade gracefully?  You can still
-print the error.
+net: stmmac: dwmac-qcom-ethqos: fix DMA reset timeout after safety error
 
+This commit adds a pre_reset callback to plat_stmmacenet_data, invoked by
+stmmac_reset() before the DMA soft reset, and implements it in
+dwmac-qcom-ethqos to re-enable SGMII TX-to-RX loopback and
+RGMII_CONFIG_FUNC_CLK_EN.
 
-> Fixes: 3f93522ffab2 ("virtio-net: switch off offloads on demand if possible on XDP set")
-> Fixes: 941168f8b40e ("virtio_net: support device stats")
-> Cc: stable@vger.kernel.org
-> Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>
-> Cc: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Mingshu Liu <26031212613@stu.xidian.edu.cn>
-> ---
->  drivers/net/virtio_net.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> --- a/drivers/net/virtio_net.c
-> +++ b/drivers/net/virtio_net.c
-> @@ -6739,7 +6739,11 @@ static bool virtnet_validate_features(struct virtio_device *vdev)
->  	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_HASH_REPORT,
->  			     "VIRTIO_NET_F_CTRL_VQ") ||
->  	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_NOTF_COAL,
->  			     "VIRTIO_NET_F_CTRL_VQ") ||
->  	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_VQ_NOTF_COAL,
-> -			     "VIRTIO_NET_F_CTRL_VQ"))) {
-> +			     "VIRTIO_NET_F_CTRL_VQ") ||
-> +	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_DEVICE_STATS,
-> +			     "VIRTIO_NET_F_CTRL_VQ") ||
-> +	     VIRTNET_FAIL_ON(vdev, VIRTIO_NET_F_CTRL_GUEST_OFFLOADS,
-> +			     "VIRTIO_NET_F_CTRL_VQ"))) {
->  		return false;
->  	}
->  
-> -- 
-> 2.34.1
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/dr=
+ivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> index d24509a4b4d7f..48633e0a36e90 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> @@ -632,6 +632,23 @@ static void ethqos_fix_mac_speed_sgmii(void *bsp_pri=
+v,
+>  	ethqos_pcs_set_inband(ethqos, interface =3D=3D PHY_INTERFACE_MODE_SGMII=
+);
+>  }
+> =20
+> +/* The DMA soft reset needs an RX clock. When the external PHY provides
+> + * none (e.g. CDR not yet locked right after serdes_powerup()),
+> + * needs_sgmii_loopback platforms rely on the SGMII TX-to-RX loopback.
+> + * ethqos_mac_finish_serdes() disables the loopback and only a runtime
+> + * resume enables it again, which a quick close/open does not go through.
+> + * Enable it, together with the functional clock, before every DMA reset.
+> + * On other platforms this only sets RGMII_CONFIG_FUNC_CLK_EN again.
+> + */
+> +static void qcom_ethqos_dma_pre_reset(struct stmmac_priv *priv)
+> +{
+> +	struct plat_stmmacenet_data *plat =3D priv->plat;
+> +	struct qcom_ethqos *ethqos =3D plat->bsp_priv;
+> +
+> +	qcom_ethqos_set_sgmii_loopback(ethqos, true);
+> +	ethqos_set_func_clk_en(ethqos);
+> +}
+
+[Severity: Medium]
+Can qcom_ethqos_set_sgmii_loopback() silently become a no-op here if
+ethqos->phy_mode was overwritten with PHY_INTERFACE_MODE_NA?
+
+ethqos_mac_finish_serdes() unconditionally sets ethqos->phy_mode =3D
+interface, while qcom_ethqos_set_sgmii_loopback() returns early unless
+ethqos->phy_mode is PHY_INTERFACE_MODE_2500BASEX or
+PHY_INTERFACE_MODE_SGMII.
+
+On a needs_sgmii_loopback platform with an AQR115C PHY,
+aqr_gen1_read_status() sets phydev->interface to PHY_INTERFACE_MODE_NA
+when status polling times out, and phylink_phy_change() saves it in
+pl->phy_state.interface.
+
+If phylink restarts before link recovery (for example via
+stmmac_change_mtu()), phylink_mac_initial_config() passes
+PHY_INTERFACE_MODE_NA to ethqos_mac_finish_serdes() without updating
+pl->link_config.interface.
+
+When the link returns at the original interface, phylink_resolve() sees
+link_state.interface =3D=3D pl->link_config.interface and skips
+phylink_major_config(), leaving ethqos->phy_mode stuck at
+PHY_INTERFACE_MODE_NA.
+
+On the next DMA reset without an external RX clock,
+qcom_ethqos_dma_pre_reset() skips enabling loopback, dwmac4_dma_reset()
+times out, and stmmac_open() fails before phylink_start(), leaving the
+interface unable to recover without a rebind or reboot.
+
+Only updating ethqos->phy_mode in ethqos_mac_finish_serdes() for valid
+SerDes interface modes would keep the pre_reset loopback working.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230-stmmac-saf=
+ety-fixes-v11-0-d6d144db9c69@oss.qualcomm.com?part=3D1
