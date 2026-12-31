@@ -1,54 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798681112;
-	b=FPF7RkWpJnRdSkTv+WzIs49r+CAReHvnIblZjm2qdklxX2lqF8jXhKQ3DenQZW5IskJL
-	 R6ceZWZl0fuLLbWxNwW/eIWhGJRaPefrmoMTXrSaQx8s+k6X5Gfp83k0HrbKM0gDQLIfv
-	 XU5bySPwzU5WP89k13ZZrXA9TX23e3n5C7nwnIAOWrecpbdDkwy5OeWzciDatyRsaXA/m
-	 53mb5NHZOHPR7vf08mWAV8Tg9i6jhXdJraNBXa8GBav+HScaiBJIIhIKrJL6u+1yoONZi
-	 MQ7KUkL3GKpKEsjhAABrPJbeKsH6I+P9iuzuR5NzgtqUMJI7D+RcLi69lhKoFAZO38w==
+	t=1798681221;
+	b=ZmTjm/HTICcslZk7ttM2+pHkZ4RTT+ivc8IE4nt7OD+IgW9otXra7KtDtvE/P2S85syk
+	 Bw1XoeVlQyU/ew70v6pfp2Cuozi21dz50bMGp/Kh5w59t3MPQ+8CTsenHUjImn+VhHTU+
+	 vwZz6AWUdVDN7fmyeYXdbQpJHUhT3j6qL6zyqEg5V5z/v88nFNCB0WpzysXav9N4FDE5R
+	 mbGwfa3LXS9EZlpJnbluti9GwM9EggSKmwCAasZ2Icy+wn61hV9XF11mDaKp6s91brlJn
+	 2zvzSIPg1byLEAG+QhJNS+zw29LNU+VogmS9JTM9fZyCI7NJoehgexhKaUKU2wlED2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798681112;
-	h=Received:DKIM-Signature:Date:To:Cc:From:Message-Id:In-Reply-To:
-	 References:Subject;
-	bh=qCCMYJoCxpf0W0u6aHzXZ3Aziqg1HDG7jE1argGHAuA=;
-	b=iFckOSLRsNtLPIEsWBsjrdplWETmvt3+vV7wBM9vrrH5m+4rdnHXbW7542+h1YSqgK4M
-	 fP+0Q1XavJb7z2YoOvYVlOt+LgNIGWdfN7pJ4p3FJ6f+A6cxu/l/nV3VIjbb+URTLoVFf
-	 6JQcb/jqnK014D4az+99KQDVAiRYe1LFwTMXjGjINr3o1cVL1PhyClYj3ap77dwuSlnsM
-	 /TFVbbYRxqBIY7qlYt5mv2ohJjuVarnTsrrtD9lr6uj8kKo/qwrqP5361ialuPEMYbwiS
-	 Qd5Fx0UiLVLU745UWndj70CBWykXDh22TyDhizNXMNrKwiCIu+XjtESuEtlsB+72nEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798681221;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=IeS6IYQSUuenNXmQ6N83ibENdcaB2orNR+Y1HI/Dmik=;
+	b=1KUT1OTDaDS8Dsr82o5BZ+KSL76V56/hAT0dvJm3MNs/updjtdBOkmpQSKfccgPDGXTj
+	 6+2SIAcUaifBSu0SGkmroEbZ6eU1JT1nFPzZI+aDQN9Fhju2V0ceOB7cdnhjl99epJRsF
+	 wKWubQP57oh29SgDDmgx7QhRz7RPJnAn4ojyFuqMUCU2sMvBFFDuH1A9eFtdqCd4760V2
+	 otzHksU0QnUwygX2HkcOTu1e2I/YMZkhURf/zagN01G2lm6s+WnYLxsxLIDH1aBryLeUZ
+	 DNF8+WeAg0xZ+v42j3mkFIMXG3SLVYzM6I8tN6odb+/4GroiUKP59K0gErI7/awoOnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xjKo0G9v;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wk470N43;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E902606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 01:38:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF489606A684
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 01:40:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF489606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=xjKo0G9v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A5791F008B5;
-	Thu, 31 Dec 2026 01:38:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wk470N43
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce1ded16011so3976835a12.1
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 17:40:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798681111;
-	bh=qCCMYJoCxpf0W0u6aHzXZ3Aziqg1HDG7jE1argGHAuA=;
-	h=Date:To:Cc:From:In-Reply-To:References:Subject;
-	b=xjKo0G9vIVrbbGJYFf3h0Ts2r8kT0OLrLthLJaEfMgRX2IC4HMKMXjF+g6a/1OZxk
-	 ugXHtM/roogza6jexWFPTm5D/uzGx1794HqHlr4eP7dqvzbPumrpVNS7uaBI+EIFPU
-	 YYFiyc10YjlxBk3EIFf+/GIj7T8+DOx5Il9DGWMQ=
-Date: Wed, 30 Dec 2026 17:38:31 -0800
-To: Michal Hocko <mhocko@suse.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- Andrew Morton <akpm@linux-foundation.org>, Michal Hocko <mhocko@kernel.org>,
- Johannes Weiner <hannes@cmpxchg.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>,
- Robert Kolchmeyer <rkolchmeyer@google.com>, Roman Gushchin <roman@kernel.org>
-From: Andrew Morton <akpm@linux-foundation.org>
-Message-Id: <e0a356c2f0bc4db08483e21f4409601e.4@linux-foundation.org>
-In-Reply-To: <e0a356c2f0bc4db08483e21f4409601e.0@linux-foundation.org>
-References: <e0a356c2f0bc4db08483e21f4409601e.0@linux-foundation.org>
-Subject: [PATCH 4/4] mm/memcontrol: scale the memory.high delay cap with the charge size
+        d=gmail.com; s=20260707; t=1798681220; x=1799286020; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IeS6IYQSUuenNXmQ6N83ibENdcaB2orNR+Y1HI/Dmik=;
+        b=Wk470N43qgwisoeOFY1SncvadzBN3DAmaGovl4y/VNTZqvjSkhMGSs7muf/WYFTzIN
+         0DmznUkmo002Sql6OwxuvpEaeGKJK9IhwPTWjttwnnfoZSMt2sBrHA73HSZbAAj2AmK7
+         Y0W2EqvG94smxnnzwedJ56lvY+pfBM/0ihz7crFlMe+z/oagJPIOHI9JWdteqS8TLa6k
+         KA7ALblMLeYLU3nSTKky6E58uJjJHLjc1b5/Z4ThNTEMjTAQl0FTFuJr/Sqj06mDThRS
+         ZjD8nTzFfA5B0EcvESxh6Kddx9OPQZch87FTCloCbmFSsfr5C4ms7dtRDlbI8mpvAOCR
+         fdkQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798681220; x=1799286020;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IeS6IYQSUuenNXmQ6N83ibENdcaB2orNR+Y1HI/Dmik=;
+        b=eJghw1+zuOA8RclOwBXu57zitX9vK5S1GjQS+0xU8o5FWM1v5xL8pzaTwb6MaRBfjW
+         FxCoOM/TXgld+QrYhBPB7xboXViuQ+mrXeo3xYP+Aitn5pNsDdihf0bkuqetKzMTIRz6
+         22bIfe/LG0uGX6OAyRaIKfSQ3LEbCfU1X7Ur926CG6QJAxuJn+mkz4bawp7xvedXbDlD
+         ix/d9b9u2qUvNKT1afI7trkHa74xzhhns1cIgMuwex4pYP/RQFWqnLfXegj6U6rChIim
+         1EpF0wJrxUkQBErloSGL5U+0Mt3+XF69mYOf+9qUeIF3nQq6KYFrYndi3t4J+BVFYjZc
+         z+xQ==
+X-Forwarded-Encrypted: i=1; AL+hErFHIzjjDbgZASBzIjzTnaZ7pD4vombcrf8tQUOOiM0NZ+Pxn45a0evKQ8DzJrhPp07aw1lz0PtuvGPh8DE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFEoxk0/qeyB+IlyoOMbTQxg64p2Jhmn0ZHKWQg2GaGMjiucybn
+	oDh3M3rmJBoZD+fGDy7ZkH51oiIaIBHfNfjzXOmLmes/X4vBwgwLw2xe
+X-Gm-Gg: AZFdTZdAl+OVw7XsdC/ibr0MjAsi9g+/7f+XeD5LmhvOApJTMPhtees+55hLKrs7UvR
+	Oqdb0uzJJ9HwATEwJyKplEelKUjvtAKPAHMKZwgYozgklnfNoGqRG/J7ilWOHgxhUrIRas3nMPV
+	1lvR3umDFVQlUUXXvfbFKqvPHvuK+D6Zzfrp5RPmnFlg9z8F+BTq2zAbIAIVcYzUJxUtH8We+vv
+	R+l1JR5H4Bfw7CPm7c7P8W5txUJdl6rN7ZYeXJSga3z/Lk1u1ULu8jEK9lGo12t5A/3CXaua9ch
+	JX876Tl8MK9BjJ9JV9tRYRLZKCDKTrClcETI9Wb8pi9oWtMFNaxI/BpsoccJGl0LUG4xk0CX3OU
+	28Hb4U6YK6AJkX+LqhOGWbYCpgjCP+tep5uJCgVrfhwyWbY0lwxMLgGCLtOc2amt9CGGXmDsMxl
+	OPCfHFZ+/sPdTEvG5Q/rWF7voaDdaNeTVnCajeMRyxe19m8kUFTGYQVZbdjyiHYVmAba00tL0/y
+	J71T5SNC8+oM9Zl7jOKWDFh9mqHWb4TN2Bi8lwbhqG1PknzTS+o8O7JegVMKvKTBGY5vvvPeEJ2
+	C1dn7PsvQSBsDcWUvIL6jkgqrJuhwiiIKShY/Q+WB8QcTSSNTc+c5jP3UCpwpj+hDsZ+yLUHQWD
+	2X15xIkgz1hVVilLSLNL1tIr2f+FWAcKIOmMpkBFO7eEx2iSx88qRn7aH
+X-Received: by 2002:a05:6a21:6104:b0:42d:9516:274d with SMTP id adf61e73a8af0-430de1f5684mr25534672637.74.1798681219912;
+        Wed, 30 Dec 2026 17:40:19 -0800 (PST)
+Received: from localhost.localdomain ([71.18.96.12])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d142a3dsm24327060a12.12.2026.12.30.17.40.18
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 30 Dec 2026 17:40:19 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: Stefan Metzmacher <metze@samba.org>,
+	Parav Pandit <parav@nvidia.com>,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <yifan.feng@bytedance.com>,
+	stable@vger.kernel.org
+Subject: [PATCH rdma-rc] RDMA/cma: Filter CM devices by network namespace
+Date: Wed, 30 Dec 2026 17:40:12 -0800
+Message-Id: <20261231014012.37086-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,84 +99,80 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On a 64K kernel a task faulting in 16MB of anonymous memory took 45
-seconds with four-page charge batches, up from eight seconds with 64-page
-batches.  The cgroup had memory.high=8M, memory.max=50M and no swap.  With
-memory.high=max both runs took about 13ms.
+From: Yifan Feng <yifan.feng@bytedance.com>
 
-calculate_high_delay() scales the delay by the number of pages charged,
-but the two-second cap applies to each sleep.  Once the task is far enough
-over memory.high, it can sleep for two seconds every four pages instead of
-every 64 pages.  The task can return to userspace and be throttled after
-each fault that refills the stock.
+In exclusive RDMA netns mode, loopback and native IB address
+resolution can attach a CM ID to a device in another namespace.
+A wildcard listener can also create child IDs on inaccessible
+devices. This can make loopback address resolution fail in userspace even
+when a device exists in the caller's namespace.
 
-Scale the cap in proportion to the number of pages charged, up to the
-existing two seconds for 64 pages.  Use a full stock batch as the minimum
-when the charge succeeds only after retrying with the exact page count. 
-This preserves the existing cap on 4K kernels.
+Skip inaccessible devices in all three paths.
 
-This also applies to the combined memory.high and memory.swap.high delay. 
-It leaves the threshold for skipping short sleeps alone.
-
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Robert Kolchmeyer <rkolchmeyer@google.com>
-Cc: Roman Gushchin <roman@kernel.org>
+Fixes: 41c6140189af ("RDMA: Check net namespace access for uverbs, umad, cma and nldev")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yifan Feng <yifan.feng@bytedance.com>
 ---
-Testing on 72-CPU emulated arm64 with 64K pages:
-The intermediate kernel differed from the complete kernel only by
-this patch.  With memory.high=8M, memory.max=50M, swap.max=0 and
-16 MiB of anonymous faults, elapsed time was 39,256 ms before
-this patch and 3,928 ms after it.  The longest fault fell from
-2016 ms to 133 ms; these were single uninstrumented runs.
-With memory.high and memory.swap.high active, elapsed time fell
-from 133,448 ms to 8,863 ms.  The 9 MiB modest-overage test was
-235 ms on both kernels.  An exact-charge fallback completed on
-both.  On 4K-page x86 controls, the high-limit run was 65,085 ms
-before the stack and 63,033 ms after it.
+Tested in QEMU on x86-64 and arm64 with rxe in exclusive netns mode:
+loopback (IPv4, IPv6) and AF_IB address resolution and a wildcard
+listener now use only the devices of the caller's namespace.
+Found and written with the help of an AI coding assistant.
 
-The minimum sleep threshold remains unchanged.  This patch does
-not repair insufficient throttling at small overages.
+ drivers/infiniband/core/cma.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
- mm/memcontrol.c |   14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
-
---- a/mm/memcontrol.c~mm-memcontrol-scale-the-memoryhigh-delay-cap-with-the-charge-size
-+++ a/mm/memcontrol.c
-@@ -2673,6 +2673,7 @@ static u64 calculate_high_delay(unsigned
- void __mem_cgroup_handle_over_high(gfp_t gfp_mask)
+diff --git a/drivers/infiniband/core/cma.c b/drivers/infiniband/core/cma.c
+index a8723848dc83..fa24c91ab301 100644
+--- a/drivers/infiniband/core/cma.c
++++ b/drivers/infiniband/core/cma.c
+@@ -933,6 +933,7 @@ static int cma_resolve_ib_dev(struct rdma_id_private *id_priv)
  {
- 	u64 penalty_jiffies;
-+	unsigned int batch;
- 	unsigned long pflags;
- 	unsigned long nr_reclaimed;
- 	unsigned int nr_pages = current->memcg_nr_pages_over_high;
-@@ -2719,11 +2720,16 @@ retry_reclaim:
- 						swap_find_max_overage(memcg));
+ 	struct cma_device *cma_dev, *cur_dev;
+ 	struct sockaddr_ib *addr;
++	struct net *net = id_priv->id.route.addr.dev_addr.net;
+ 	union ib_gid gid, sgid, *dgid;
+ 	unsigned int p;
+ 	u16 pkey, index;
+@@ -947,6 +948,8 @@ static int cma_resolve_ib_dev(struct rdma_id_private *id_priv)
  
- 	/*
--	 * Clamp the max delay per usermode return so as to still keep the
--	 * application moving forwards and also permit diagnostics, albeit
--	 * extremely slowly.
-+	 * A task can sleep on each stock refill.  With smaller stocks,
-+	 * charging MEMCG_CHARGE_BATCH pages can incur several sleeps.
-+	 * Scale their cap just as we scale the delay, allowing at least
-+	 * one stock refill for a charge that bypassed batching.
- 	 */
--	penalty_jiffies = min(penalty_jiffies, MEMCG_MAX_HIGH_DELAY_JIFFIES);
-+	batch = clamp_t(unsigned int, nr_pages, MEMCG_STOCK_HIGH,
-+			MEMCG_CHARGE_BATCH);
-+	penalty_jiffies = min_t(u64, penalty_jiffies,
-+				DIV_ROUND_UP(MEMCG_MAX_HIGH_DELAY_JIFFIES * batch,
-+					     MEMCG_CHARGE_BATCH));
+ 	mutex_lock(&lock);
+ 	list_for_each_entry(cur_dev, &dev_list, list) {
++		if (!rdma_dev_access_netns(cur_dev->device, net))
++			continue;
+ 		rdma_for_each_port (cur_dev->device, p) {
+ 			if (!rdma_cap_af_ib(cur_dev->device, p))
+ 				continue;
+@@ -2725,6 +2728,8 @@ static int cma_listen_on_dev(struct rdma_id_private *id_priv,
+ 	lockdep_assert_held(&lock);
  
- 	/*
- 	 * Don't sleep if the amount of jiffies this memcg owes us is so low
-_
+ 	*to_destroy = NULL;
++	if (!rdma_dev_access_netns(cma_dev->device, net))
++		return 0;
+ 	if (cma_family(id_priv) == AF_IB && !rdma_cap_ib_cm(cma_dev->device, 1))
+ 		return 0;
+ 	if (id_priv->restricted_node_type != RDMA_NODE_UNSPECIFIED &&
+@@ -3447,6 +3452,7 @@ static void cma_set_loopback(struct sockaddr *addr)
+ static int cma_bind_loopback(struct rdma_id_private *id_priv)
+ {
+ 	struct cma_device *cma_dev, *cur_dev;
++	struct net *net = id_priv->id.route.addr.dev_addr.net;
+ 	union ib_gid gid;
+ 	enum ib_port_state port_state;
+ 	unsigned int p;
+@@ -3456,6 +3462,8 @@ static int cma_bind_loopback(struct rdma_id_private *id_priv)
+ 	cma_dev = NULL;
+ 	mutex_lock(&lock);
+ 	list_for_each_entry(cur_dev, &dev_list, list) {
++		if (!rdma_dev_access_netns(cur_dev->device, net))
++			continue;
+ 		if (cma_family(id_priv) == AF_IB &&
+ 		    !rdma_cap_ib_cm(cur_dev->device, 1))
+ 			continue;
+
+base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
+-- 
+2.39.3 (Apple Git-146)
+
