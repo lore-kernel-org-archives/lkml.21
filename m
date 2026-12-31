@@ -1,78 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798732990;
-	b=0okJWPYhDx21JLLHX+34m8s9ZYPe1Dt7GdmPyiFFmgyUQhTcWOw2Fl7b9eBRaUpx26lB
-	 PxUurT+6pXewJFiU5+/1mFgudBd/6H96m1tZeKu0OubUF9PQgNMiREtL2Wmy332jfCQiC
-	 /LSIYnyI9CrMMdBhtUSbDmttb8E2ClttV2xvVGLmc6XNI+L5uv8Y1suMaHvjNohaTz83q
-	 Ptw1X+MH/sEuYb2kRpm2tSJFmbvSy93dxMOkroKEeoqXWdEh+biDmzlQoLRCjD/OI4myu
-	 Pu+9OvWVwdbLc8aAFGxPdlpl5qslWbqU+uLZzetGzc3z7F3cMw7AwOpSdP1e55WXYWg==
+	t=1798733041;
+	b=dUrDfF76v9YLHkuMXWTcFBVOr82KwIJWxv89EBg8Y3RaBr8E5W8DRBjo8+oVrvgqQ+ml
+	 VDexnmyz5yEsOSxPGkRYtNOu3Qbg2Y0Wm5zwSHjh7Up0n0LnKyI3/c+P0EgKSKSSyg6rP
+	 jYiTz0armRGAzh2Sw6x/frgQEMvOerBUv/3NYYpFkvRdnGXjLnyVkUpDJHgkk4PkpRoo4
+	 jP6nuHsoe24ypb8Xr8OkMHFPH0u4dbbKCCTgNZK3yPth4wunynGT+SD/OtuNAYggFBRHZ
+	 VTG/r+iuKyLbflzclpTwgkzQuiYQOPXRghSa2NMn5qXz7lW0ijxrhptuNJgyIecjBOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798732990;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=2TRGGqdAg2RIoRpbQ2tX64iOA6VYstR62jIXOnk1NJw=;
-	b=hMt0zHZOJfsJdawopPc7PA/yhFDyp6669Yy3k/DYT6cvKV/sP635hQJaJzJ4mIyTykAR
-	 Sazm0Zw+YjeN30tcmLlxVm7YbuCdjzwaKm/XZmZnbcQu0bnZl3V14z2KLGFdy7t7msPrn
-	 uFMNoGN9VkLc2ocsf0+Te9EU4PNIU8Ijfxy/aLzfbK/yZaEiu3+QoubjFGLUysrIuAKeO
-	 oEj7+4ywYuXVyfJOP4DEvaNy3SbY2f5BfzpgP0tAUWPM3njqH2S3mTtRsdduBCwggK01y
-	 8kzSWVNrnnHSEGBpFnOY4Rk+ugW38sWUu3TvPqI61cbtfnqt8MbkV8Rbvd8Yppr5LBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798733041;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=O22K9RQpHWy+D0sWH0DjwRPdeWrboBixdP+61JrFlLE=;
+	b=Y3HioWGmSNEmXMyp6HpnFlB+0vrVf8c6wENH5paYsABdHyXYvKw1eGlkH13EllWV4uJc
+	 dT3bsi1sPMvhmaoSMQUuYx+fLAKomxCXxB6YamomQA2DylWaIuJNtBoLKW65O3vUHD6gr
+	 G/Dgxll9DDckYPwLtsXJG6kN349GMc0TUlK05onaGYPWYwVudHBO2rc+6KkIxJZ6Glseg
+	 7ieNerwQqj0cu2G3GUHGZIX36yeKQ05SgU+oAIE4wBDp/q6U0riDT/bTjXUrK3yqI2KxK
+	 xXQoDdjg0eETXXiZaAoZXDcKb9NlkNqafgfKZ4VDt/ZMBP2hdqAfQYn/bYpm1ngrVuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="VZjIx/k0";
-	arc=none smtp.remote-ip=91.218.175.41
-Received: from out-41.mta0.migadu.com (out-41.mta0.migadu.com [91.218.175.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fNrcyZHh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2968A606A683
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:03:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2968A606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5459C606A31F;
+	Thu, 31 Dec 2026 16:04:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VZjIx/k0
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=2TRGGqdAg2RIoRpbQ2tX64iOA6VYstR62jIXOnk1NJw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798732987; v=1; x=1799337787;
- b=VZjIx/k0XK8AR9F71in1o2f89kaqnhshY/E/8JQb4f/hKw8fHyDrHUmLFaoi8NdqtqgjC8hx
- gEtPiMWEEdNw5OuzVfXVFCIGbvN56oh2fP9mZrBENRNuueeSZMuVNAIDVFJe0cxO8y8YCZNciUa
- qIXLRrTleUvCOP73voBrAKN0=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2910d13c2dd730c0;
-	Thu, 31 Dec 2026 16:03:07 +0000
-X-Mizu-Trace-ID: 2910d13c2dd730c0
-X-Migadu-Flow: FLOW_OUT
-From: Luka Gejak <luka.gejak@linux.dev>
-To: sashiko-reviews@lists.linux.dev
-Cc: Luka Gejak <luka.gejak@linux.dev>,
-	Trijal Saha <trijalsaha2012@gmail.com>,
-	brgl@kernel.org,
-	krzk@kernel.org,
-	s.nawrocki@samsung.com,
-	cw00.choi@samsung.com,
-	peter.griffin@linaro.org,
-	alim.akhtar@samsung.com,
-	sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	robh@kernel.org,
-	conor+dt@kernel.org,
-	p.zabel@pengutronix.de,
-	linux-pm@vger.kernel.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/4] dt-bindings: power: Describe the Exynos modem PMU
-Date: Thu, 31 Dec 2026 17:03:04 +0100
-Message-ID: <20261231160304.127365-1-luka.gejak@linux.dev>
-In-Reply-To: <sashiko-outbox-293497@kernel.org>
-References: <20261231021553.365721-1-trijalsaha2012@gmail.com> <20261231021553.365721-3-trijalsaha2012@gmail.com> <sashiko-outbox-293497@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fNrcyZHh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A3D61F000CA;
+	Thu, 31 Dec 2026 16:04:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798733041;
+	bh=O22K9RQpHWy+D0sWH0DjwRPdeWrboBixdP+61JrFlLE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fNrcyZHhFYjlJuj+5iQocqeUSIASPeZW5qP7F/qDzzD457mnRE25Eidb8BQScS+QO
+	 jrnS2ucJRk/LiTs4sKxfvSRep2Sg97O0jJRe1KPXOLXX3IKS4LYVh+z4jzbg62l8Cx
+	 Rj56mq4IJ3Tzl17ImP84rQkOlf+WuO7CQNsmslOkxOIgJ/H0abEgjLs0l7XHBhCXot
+	 idZqlKtnSd0EO680iEF8BIBoONTw0Yc8h2tHnB78tFYZqPdedWp1pI6ZaU4HxoaaSp
+	 vKtJehgvPGXfbk524/tMhSudjdOto0jurREPyjdGGDlt0kWU+Uv+nuA7BPWj5siQzL
+	 z0GGs14Y+pcCQ==
+Subject: Re: [PATCH v1 2/3] dt-bindings: can: Add Fraunhofer IPMS CAN-CTRL
+From: netdev-bot+sashiko@kernel.org
+To: changhuang.liang@starfivetech.com
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ mkl@pengutronix.de, mailhol@kernel.org, neil.armstrong@linaro.org,
+ andersson@kernel.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-can@vger.kernel.org, kuba@kernel.org
+Date: Thu, 31 Dec 2026 16:03:59 +0000
+Message-ID: <179873303982.3130.5905551641214419592@kernel.org>
+In-Reply-To: <20261230021014.449129-3-changhuang.liang@starfivetech.com>
+References: <20261230021014.449129-3-changhuang.liang@starfivetech.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,26 +63,129 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-On December 31, 2026 2:31:29 AM GMT+00:00, <sashiko-bot@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-[ ... ]
+Low priority / nit picks for your consideration:
 
-> Should pmic-reset-gpios use GPIO_ACTIVE_LOW in the example and define
-> logical assert/deassert semantics in its description?
+- [Low] dt-bindings: can: ipms,can.yaml omits JHB100 CAN timer clock
 
-Yes, I think we should describe PM_WRST_N the same way as the other
-two resets. I'd keep the detail about the warm reset though, since
-we assert PM_WRST_N before releasing CP_WRST_N and leave it asserted
-until the next power cycle.
+--
 
-The example and the driver agree on the levels at the pin today, so
-changing just the flag would invert them. To keep the same sequence
-with GPIO_ACTIVE_LOW we need to request the GPIO with GPIOD_OUT_HIGH
-at probe and invert the four values we write to it. We'd also need
-to update the board files to match.
+> diff --git a/Documentation/devicetree/bindings/net/can/ipms,can.yaml b/Documentation/devicetree/bindings/net/can/ipms,can.yaml
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/can/ipms,can.yaml
+> @@ -0,0 +1,84 @@
+> +# SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/net/can/ipms,can.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: IPMS CAN controller
+> +
+> +maintainers:
+> +  - Changhuang Liang <changhuang.liang@starfivetech.com>
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - starfive,jhb100-can
+> +      - ipms,can
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    items:
+> +      - description: CAN protocol clock
+> +      - description: host interface clock
+> +
+> +  clock-names:
+> +    items:
+> +      - const: can
+> +      - const: host
+> +
+> +  resets:
+> +    maxItems: 1
+> +
+> +  starfive,syscon:
+> +    $ref: /schemas/types.yaml#/definitions/phandle-array
+> +    items:
+> +      - items:
+> +          - description: phandle to the system controller
+> +          - description: offset of the control register of this CAN controller
+> +    description:
+> +      Phandle to the system controller and the offset of the register which
+> +      drives the can_fd_enable input of the CAN controller. While this input
+> +      is set, the controller supports CAN FD in addition to classical CAN,
+> +      otherwise it only supports classical CAN.
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - clocks
+> +  - clock-names
+> +  - resets
+> +
+> +allOf:
+> +  - $ref: can-controller.yaml#
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: starfive,jhb100-can
+> +    then:
+> +      required:
+> +        - starfive,syscon
+> +    else:
+> +      properties:
+> +        starfive,syscon: false
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    can@11bc4000 {
+> +        compatible = "starfive,jhb100-can";
+> +        reg = <0x11bc4000 0x2000>;
+> +        interrupts = <143>;
+> +        clocks = <&per2crg 4>, <&per2crg 62>;
+> +        clock-names = "can", "host";
+> +        resets = <&per2crg 3>;
+> +        starfive,syscon = <&per2_syscon 0x50>;
+> +    };
+> +...
 
-Best regards,
-Luka Gejak
+[Severity: Low]
+Is the CAN timer clock missing from this list?
+
+include/dt-bindings/clock/starfive,jhb100-crg.h defines three PER2CRG
+clocks for each CAN instance on JHB100. For CAN0 these are
+JHB100_PER2CLK_CAN0_CORE_DIV (4), JHB100_PER2CLK_CAN0_TIMER (6) and
+JHB100_PER2CLK_MAIN_ICG_EN_CAN0 (62), with 5, 7 and 63 being the
+equivalents for CAN1. The binding only describes can and host, and the
+example only references clocks 4 and 62, so the timer clock does not
+appear anywhere.
+
+Since clocks and clock-names are fixed two-entry lists, a JHB100 device
+tree that describes the timer clock would fail schema validation. The
+binding should describe the hardware rather than only the clocks the
+initial driver requests. Adding the clock later, for example for
+hardware timestamping, would mean extending an established ABI while
+device trees without it are already in use.
+
+Is JHB100_PER2CLK_CAN0_TIMER / JHB100_PER2CLK_CAN1_TIMER wired to this
+controller? If so, can it be added to clocks and clock-names now, with
+per-compatible constraints if the generic ipms,can does not have it? If
+it is not connected to the controller, could you say so in the commit
+message or in the binding?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261230021014.449129-1-changhuang.liang%40starfivetech.com
