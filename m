@@ -1,71 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798747493;
-	b=cY0kFicEtbc55DhAuBcUlHNlNzfnnK5bFQ+WC+1Yon2nhMiiycwRlD+dDrRHY2fhrx9Y
-	 C0AW/tG3Uo/LPrpJlAm8j/Cp6p7o8fSMzqgVYtbmXUGn7NkXuliN75P43dNudWhcywUE7
-	 zqkB+D9FUhAmZHED1h1tgip4jbyVDY6Smoi7Z14SN5oROuwrxVNk3jkZYQtQWpp1+fzfd
-	 xNg9/GPD9vKWRQX3OastsZRSCVsHREUfwUmjxPOIa8STiWBOGrN1I8M8nuvcbNQU73zoA
-	 olUQc4rMfIETN04pa5HzcRYE+f+G/6M7LX7Rh+OzagM9bwpsoEHhwefOPPJXZWgtg1w==
+	t=1798748624;
+	b=4ON+Tnvb/vpEROADJ1hUYgS1Fjrl5/aQVUDn8cxH4xtngP9tGrHzC278YgsDaq8FNWJs
+	 GM2DG1BMEOLNQgvpx458x65vE04yg49wVcANYL7mS6G/ztCNY2ijSQlfINng6rXRQFOhr
+	 DcJmLhSJWwLrO8kQcP0j3OgENv2+TFUtZApGiWnZl+45rODeMurLB4clOj6u/uokniSYK
+	 Z6wxRBPC7GDzfHEVvHriJV68WBdlIWV7vz+eLuEI0KdlzdaFKQJ6uIuQ/zFTfnXY/bngD
+	 cOUGPDd5ZI21wVtVFG8CMuZmRlWvoGIgXpzGVE/lB6hLmcSkyHuVP2+/RFvyjfDeGsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798747493;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=KLj43OvrPNqFfAz/EpIgHBnspRrsqO4cKAvwk1utJH0=;
-	b=Zgf7CuCcbjZZohLg7VAhKO5NzytrxTQREAyjRfnTR4YV42tZLN0OjrELST5Zuj7Wbkhb
-	 nU1pa0pBpEpC0rmxzk2rjU55s5jaJ3sEk3nR/CrWbsSAVDVIbci6EVhpwHphJLtZvL9X7
-	 Hs8OT6TOK0B80mb7G7t+2EEP4l2Pksu9Lo6Y1UBYkiyxbUlxfd3+DI8uiD4BTIYhFkdFi
-	 w9A7tcYAkirrvuPSTfz2YD8c8zwd8NzraDYF0Ni9/YCzgvpYKp6o0l8g0yqhcic+pqCL/
-	 qUGNBThOMuL/fILtPcvpGP9SQgxeuEpvcvBuU8cuoeQw+yLQnIf1LjwP0t3pzl/V3Dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798748624;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=QTeEGQscQHZqv3HzcSqsOjyctSuyzkwB6fWIhagJUhk=;
+	b=KL5MYnRcC0esJInBmYEB/wZI5bckBS5aAyFqAO2kdJz4CpGyrddDhYOQpu2/yJHyh7DF
+	 O+3iMNz9/woXz4lbdk7hSXqs2mmjgAbHjgjWK9ND8K9ca69B4vNUGK/As7G5iYSLzkaOP
+	 KQRv0CKJAhsGvbArrZOkRJhy90WIljdEHRuhJVlx6DX+ZO+RMSZuaSb9KtWjJiVh3VBM3
+	 bEcsgzZUB4cShv4S9aZKaQiQm+JzlKtATLkMEzvRvPw6vIhEcl39BuISA53cVvUchEAQr
+	 /68+cmQHDdFm+TqSw/e2Ck0yb+zOYjnqXZYQS33fw/HsremT+/SMUlq+ixfZAfFca6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KbPvtuop;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nxWuxoz/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CE28606A31F;
-	Thu, 31 Dec 2026 20:04:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67727606A685;
+	Thu, 31 Dec 2026 20:23:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KbPvtuop
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57E431F000C4;
-	Thu, 31 Dec 2026 20:04:42 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nxWuxoz/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D1401F000C4;
+	Thu, 31 Dec 2026 20:23:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798747493;
-	bh=KLj43OvrPNqFfAz/EpIgHBnspRrsqO4cKAvwk1utJH0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=KbPvtuopgQCRo1bepO9ahyI3gJabuLHzPXdLfRjCSl/3yoVinDhHdXE/p4lUgLUqc
-	 CoCyada0vHP+F6Gc4GaYSAXB31WUUlp3hfMKaaznP5vnK28U0+jmyGzTtlz2m0pcOm
-	 V+spk8xkITarb6OFcurjt0TVua15Gd+CJ/fhte/VU7fmL/1hvWdWDz8MT8o9+7jVYd
-	 dAZcDW4SeBJZw2hS65yDd5cDk7TLNS+jgz7hgt8FHJW9YI9WKeTlHZrauP6s0zgGcR
-	 qFqy8t2HfE0NxDsE11mZ+fZE36s0M6A2iCkhSLlfrA82WMzrDET2WOqpxUN8ZLbGvs
-	 NFPfYJX54xSWg==
-Date: Thu, 31 Dec 2026 20:04:37 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Olivier Moysan <olivier.moysan@foss.st.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>, Stephen Boyd
- <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet
- <jbrunet+clk@baylibre.com>, Philipp Zabel <p.zabel@pengutronix.de>, Sumit
- Semwal <sumit.semwal@linaro.org>, Christian =?UTF-8?B?S8O2bmln?=
- <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, Arnaud
- Pouliquen <arnaud.pouliquen@foss.st.com>, "Liam Girdwood"
- <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, "Jaroslav Kysela"
- <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- <linux-iio@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
- <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
- <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
- <linaro-mm-sig@lists.linaro.org>, <linux-sound@vger.kernel.org>
-Subject: Re: [PATCH v3 11/12] ASoC: stm32: add mdf dai support
-Message-ID: <20261231200437.66367411@jic23-hlaptop>
-In-Reply-To: <20261215-upstream_mdf_v2-v3-11-62589170d6fd@foss.st.com>
-References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
-	<20261215-upstream_mdf_v2-v3-11-62589170d6fd@foss.st.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798748624;
+	bh=QTeEGQscQHZqv3HzcSqsOjyctSuyzkwB6fWIhagJUhk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=nxWuxoz/GJVDydfDHl9IzduE4vAFdWLsrs7jvi7gpXQx+iEcWKWXeUuYYTJmsJh6H
+	 iKsgWpSQA4UxXNrDQnFpCcN3Dz30fXzW9omCeReGHdlKuTuUykqCSr8QRd6w/43C+H
+	 r9ZsuC5QpmffhmA9XejL82FFkJvYLyYTU70JJEPDBQh/HaV/3RTd2XgwxsZyJTuDix
+	 iaXKyU6uH38pNUv9bBy+44cN87QmLIfLP12hCqeLD0Y1gp47cEc2pWqSHLnVKGn3Yy
+	 D1yK88IcKgyhr2PbzY/RGXd3eyMH6clXhkpE+9uFT9T8bFsD28JNTsOUy3cqxYhLLF
+	 4xONli8srjRQA==
+Subject: Re: [PATCH v3 1/2] keys, dns: reject dns_resolver keys not requested
+ by the kernel
+From: netdev-bot+sashiko@kernel.org
+To: titouan.ameline@gmail.com
+Cc: netdev@vger.kernel.org, linux-nfs@vger.kernel.org,
+ keyrings@vger.kernel.org, dhowells@redhat.com, jarkko@kernel.org,
+ trondmy@kernel.org, anna@kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, linux-kernel@vger.kernel.org,
+ wang840925@gmail.com, willemb@google.com, horms@kernel.org,
+ jlayton@kernel.org, bcodding@hammerspace.com, stfrench@microsoft.com,
+ blum@kernel.org, nibi8z@proton.me
+Date: Thu, 31 Dec 2026 20:23:42 +0000
+Message-ID: <179874862280.2435140.10879453330596674433@kernel.org>
+In-Reply-To: <20261230194743.427843-2-titouan.ameline@gmail.com>
+References: <20261230194743.427843-2-titouan.ameline@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,328 +67,281 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
 
-On Tue, 15 Dec 2026 18:38:16 +0100
-Olivier Moysan <olivier.moysan@foss.st.com> wrote:
+Thank you for your contribution! Sashiko AI review found 5 potential
+issue(s) to consider.
 
-> Add driver to handle DAI interface for PDM microphones connected
-> to MDF STM32 IP.
-> 
-> Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
-> ---
->  drivers/iio/adc/stm32-mdf-adc.c |  16 +-
->  sound/soc/stm/Kconfig           |  15 ++
->  sound/soc/stm/Makefile          |   3 +
->  sound/soc/stm/stm32_amdf.c      | 374 ++++++++++++++++++++++++++++++++++++++++
->  4 files changed, 405 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/iio/adc/stm32-mdf-adc.c b/drivers/iio/adc/stm32-mdf-adc.c
-> index dcb4ddfb06b1..a496aa1b2762 100644
-> --- a/drivers/iio/adc/stm32-mdf-adc.c
-> +++ b/drivers/iio/adc/stm32-mdf-adc.c
-> @@ -979,15 +979,20 @@ static void stm32_mdf_adc_dma_buffer_done(void *data)
->  	struct iio_dev *indio_dev = data;
->  	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
->  	int available = stm32_mdf_adc_dma_residue(adc);
-> +	unsigned int scan_bytes = indio_dev->scan_bytes;
+Critical: 0 · High: 2 · Medium: 2 · Low: 1 (1)
 
-Push this back to where the code is introduced.  Won't harm things there
-and reduce churn here.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
+New issues:
+- [High] Double put of the .dns_resolver keyring in the
+  init_dns_resolver() error path (net/dns_resolver/dns_key.c).
+- [High] The fix is incomplete: an unprivileged task in its own user,
+  mount and network namespaces can still make the kernel resolve a…
+- [Medium] The commit message misdescribes the code it changes.
+- [Medium] The patch makes a documented userspace interface unusable
+  without updating the documentation.
+- [Low] The commit message does not spell out the full user-visible
+  effect of dns_resolver_vet_description() (net/dns_resolver/dns_key.c).
 
->  	size_t old_pos;
+Pre-existing issues:
+- [Low] This problem wasn't introduced by this patch, but the Mechanism
+  section of Documentation/networking/dns_resolver.rst says…
+
+--
+
+keys, dns: reject dns_resolver keys not requested by the kernel
+
+This commit adds a .vet_description callback to key_type_dns_resolver so
+that only callers running with the kernel's dns_resolver_cache credentials
+can create dns_resolver keys. It is meant to stop a task in its own network
+namespace from having hostnames resolved in init_net through request_key(2).
+It also moves register_key_type() after dns_resolver_cache is published in
+init_dns_resolver().
+
+> It is because the problem is into request_key, there is a call to
+> key_alloc() that register the key with no ->vet_description()  and then
+> key_alloc call construct_key() that also let ->request_key be null so it
+> will let a unprivileged task create a key with the hostname it chooses and
+> the kernel then runs /sbin/request-key for resolving it which is a helper
+
+[Severity: Medium]
+Is this call chain accurate? key_alloc() doesn't call construct_key().
+
+In security/keys/request_key.c they are separate steps:
+
+construct_key_and_link()
+    construct_alloc_key()
+        key_alloc()
+            ->vet_description()
+    construct_key()
+
+An error from ->vet_description() makes construct_alloc_key() fail, so
+construct_key() and the upcall are never reached.
+
+The upcall also depends on callout_info being non-NULL, which the message
+doesn't mention. request_key_and_link() has:
+
+	key = ERR_PTR(-ENOKEY);
+	if (!callout_info)
+		goto error_free;
+
+The message later gives this reason for moving register_key_type():
+
+    "so the new vet_description cant observe a NULL cache during module
+    load"
+
+Does the move prevent any failure? dns_resolver_vet_description() only
+compares pointers, so with dns_resolver_cache == NULL it already returns
+-EPERM.
+
+Could the changelog describe the actual call chain, trigger condition and
+impact, and could the reorder be either dropped or given a different
+justification? The reorder also affects the init_dns_resolver() error path,
+as noted further down.
+
+> The fix is for me adding .vet_description to key_type_dns_resolver, so
+> only  kernel own dns_resolver_cache credentials can create a key.
+
+[Severity: Low]
+This isn't a code bug, but could the changelog spell out the full
+user-visible effect?
+
+The motivation only covers an unprivileged request_key(2) caller, but
+key_alloc() is also reached from add_key(2):
+
+add_key()
+    key_create_or_update()
+        __key_create_or_update()
+            key_alloc()
+                ->vet_description()
+
+There is no capability exception in dns_resolver_vet_description(), so
+root in the initial namespaces also gets -EPERM from both add_key(2) and
+request_key(2) when creating a dns_resolver key.
+
+Is that intended? If so, can it be stated explicitly, given that the Fixes:
+tag makes a stable backport likely?
+
+[ ... ]
+
+> diff --git a/net/dns_resolver/dns_key.c b/net/dns_resolver/dns_key.c
+> index c12bf47d63636..10a4a8dfa2298 100644
+> --- a/net/dns_resolver/dns_key.c
+> +++ b/net/dns_resolver/dns_key.c
+
+[ ... ]
+
+> @@ -34,6 +35,13 @@ const struct cred *dns_resolver_cache;
 >  
-> +	/* The audio consumer must always start on the first channel of a frame. */
-> +	if (adc->dev_data->type == STM32_MDF_AUDIO)
-> +		scan_bytes *= stm32_mdf_get_sub_channels_nb(indio_dev);
+>  #define	DNS_ERRORNO_OPTION	"dnserror"
+>  
+> +static int dns_resolver_vet_description(const char *description)
+> +{
+> +	if (current_cred() != dns_resolver_cache)
+> +		return -EPERM;
+> +	return 0;
+> +}
 > +
->  	dev_dbg(&indio_dev->dev, "pos = %d, available = %d\n", adc->bufi, available);
->  	old_pos = adc->bufi;
->  
-> -	while (available >= indio_dev->scan_bytes) {
-> +	while (available >= scan_bytes) {
->  		s32 *buffer = (s32 *)&adc->rx_buf[adc->bufi];
->  
-> -		adc->bufi += indio_dev->scan_bytes;
-> +		adc->bufi += scan_bytes;
->  		if (adc->bufi >= adc->buf_sz) {
->  			if (adc->cb)
->  				adc->cb(&adc->rx_buf[old_pos], adc->buf_sz - old_pos, adc->cb_priv);
-> @@ -996,7 +1001,7 @@ static void stm32_mdf_adc_dma_buffer_done(void *data)
->  		}
->  		if (adc->dev_data->type == STM32_MDF_IIO)
->  			iio_push_to_buffers(indio_dev, buffer);
-> -		available -= indio_dev->scan_bytes;
-> +		available -= scan_bytes;
+
+[Severity: High]
+Does this check fully close the namespace escape described in the changelog?
+
+dns_query() installs dns_resolver_cache for every caller, including callers
+that pass a user-controlled name:
+
+	scoped_with_creds(dns_resolver_cache)
+		rkey = request_key_net(&key_type_dns_resolver, desc, net, options);
+
+With kAFS available, can an unprivileged task in its own user, mount and
+network namespaces still get there while mount parameters are being parsed?
+
+fsopen("afs")
+fsconfig(FSCONFIG_SET_STRING, "source", "%attacker.example:vol")
+    vfs_fsconfig_locked()
+        vfs_parse_fs_param()
+            afs_parse_source()
+                afs_lookup_cell()
+                    [cell manager work]
+                    afs_dns_query()
+                        dns_query()
+
+The mount_capable() check is in vfs_cmd_create(), which only runs later for
+FSCONFIG_CMD_CREATE.
+
+The resolved server names and addresses can then be read from
+/proc/net/afs/<cell>/vlservers in the caller's network namespace, through
+afs_proc_cell_vlservers_show().
+
+Ceph appears to have the same pattern when CONFIG_CEPH_LIB_USE_DNS_RESOLVER
+is enabled, with ceph_parse_mon_addr() reaching ceph_dns_resolve_name() and
+dns_query() during parameter parsing. There the result is only visible
+through the return value and a pr_info() line.
+
+These paths need unprivileged user namespaces to be enabled and a
+dns_resolver rule for request-key in userspace.
+
+call_sbin_request_key() still launches the helper in the initial network
+namespace, which is the cause named in the changelog. Should the upcall
+instead run in, or be refused for, the requesting network namespace? Or
+would a capability check be needed before these parsers call dns_query()?
+
+>  /*
+>   * Preparse instantiation data for a dns_resolver key.
+>   *
+> @@ -309,6 +317,7 @@ static long dns_resolver_read(const struct key *key,
+>  struct key_type key_type_dns_resolver = {
+>  	.name		= "dns_resolver",
+>  	.flags		= KEY_TYPE_NET_DOMAIN | KEY_TYPE_INSTANT_REAP,
+> +	.vet_description = dns_resolver_vet_description,
+
+[Severity: Medium]
+Should Documentation/networking/dns_resolver.rst be updated along with this?
+The section "Reading DNS Keys from Userspace" says:
+
+    Keys of dns_resolver type can be read from userspace using
+    keyctl_read() or "keyctl read/print/pipe".
+
+With this callback in place, a process can no longer request a dns_resolver
+key into its own keyring, possess it and read it.
+
+The remaining keys are created through dns_query() and cached in the private
+.dns_resolver keyring. construct_alloc_key() grants read to possessors only:
+
+	perm = KEY_POS_VIEW | KEY_POS_SEARCH | KEY_POS_LINK | KEY_POS_SETATTR;
+	perm |= KEY_USR_VIEW;
+	if (ctx->index_key.type->read)
+		perm |= KEY_POS_READ;
+
+dns_query() then sets only KEY_USR_VIEW on the key. Apart from the upcall
+helper during construction, does that leave any userspace process, including
+root, able to read these keys?
+
+Could the document describe the new -EPERM behaviour and drop or qualify
+that section? If userspace reads are meant to stay supported, does the
+restriction need another look?
+
+>  	.preparse	= dns_resolver_preparse,
+>  	.free_preparse	= dns_resolver_free_preparse,
+>  	.instantiate	= generic_key_instantiate,
+
+[Severity: Low]
+This is a pre-existing issue and was not introduced by this patch, but the
+Mechanism section of Documentation/networking/dns_resolver.rst still says:
+
+    This then passes the data to dns_resolver_instantiate() which strips
+    off and processes any options included in the data, and then attaches
+    the remainder of the string to the key as its payload.
+
+There is no dns_resolver_instantiate() in the tree. dns_resolver_preparse()
+handles the options and prepares the payload, and generic_key_instantiate()
+attaches it.
+
+Could that text be refreshed if the document is being updated anyway?
+
+> @@ -345,10 +354,6 @@ static int __init init_dns_resolver(void)
+>  		goto failed_put_cred;
 >  	}
->  	if (adc->cb && adc->bufi != old_pos)
->  		adc->cb(&adc->rx_buf[old_pos], adc->bufi - old_pos, adc->cb_priv);
-> @@ -1378,6 +1383,11 @@ static int stm32_mdf_set_watermark(struct iio_dev *indio_dev, unsigned int val)
->  		return -EINVAL;
 >  
->  	watermark = min(val, MDF_DMA_BUFFER_SIZE / (2 * scan_bytes));
-> +	if (adc->dev_data->type == STM32_MDF_AUDIO)
-> +		watermark = rounddown(watermark, stm32_mdf_get_sub_channels_nb(indio_dev));
-> +	if (!watermark)
-> +		return -EINVAL;
+> -	ret = register_key_type(&key_type_dns_resolver);
+> -	if (ret < 0)
+> -		goto failed_put_key;
+> -
+>  	/* instruct request_key() to use this special keyring as a cache for
+>  	 * the results it looks up */
+>  	set_bit(KEY_FLAG_ROOT_CAN_CLEAR, &keyring->flags);
+> @@ -356,10 +361,15 @@ static int __init init_dns_resolver(void)
+>  	cred->jit_keyring = KEY_REQKEY_DEFL_THREAD_KEYRING;
+>  	dns_resolver_cache = cred;
+>  
+> +	ret = register_key_type(&key_type_dns_resolver);
+> +	if (ret < 0)
+> +		goto failed_put_key;
 > +
->  	adc->buf_sz = 2 * watermark * scan_bytes;
->  
+>  	kdebug("DNS resolver keyring: %d\n", key_serial(keyring));
 >  	return 0;
+>  
+>  failed_put_key:
+> +	dns_resolver_cache = NULL;
+>  	key_put(keyring);
+>  failed_put_cred:
+>  	put_cred(cred);
 
-> diff --git a/sound/soc/stm/stm32_amdf.c b/sound/soc/stm/stm32_amdf.c
-> new file mode 100644
-> index 000000000000..4646d904e851
-> --- /dev/null
-> +++ b/sound/soc/stm/stm32_amdf.c
-> @@ -0,0 +1,374 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * STM32 MDF ASoC DAI driver for digital microphone capture
-> + *
-> + * Copyright (C) 2023, STMicroelectronics.
-> + * Author: Olivier Moysan <olivier.moysan@foss.st.com>.
-> + */
-> +
-> +#include <linux/device.h>
-> +#include <linux/device-id/of.h>
-> +#include <linux/err.h>
-> +#include <linux/errno.h>
-> +#include <linux/iio/adc/stm32-mdf-adc.h>
-> +#include <linux/iio/consumer.h>
-> +#include <linux/iio/iio.h>
-> +#include <linux/module.h>
-> +#include <linux/mutex.h>
-> +#include <linux/platform_device.h>
-> +#include <linux/pm_runtime.h>
-> +#include <linux/string.h>
-> +#include <linux/types.h>
-> +
-> +#include <sound/pcm.h>
-> +#include <sound/soc.h>
-> +
-> +#define STM32_AMDF_DRV_NAME "stm32-amdf"
+[Severity: High]
+Can this put the .dns_resolver keyring twice when register_key_type() fails,
+for example with -EEXIST because a key type of the same name is already
+registered?
 
-I'd put it inline. Only used once and we know where to find it.
+By the time register_key_type() is called, init_dns_resolver() has already
+handed the only keyring reference to the cred:
 
-> +
-> +static void stm32_amdf_shutdown(struct snd_pcm_substream *substream, struct snd_soc_dai *dai)
-> +{
-> +	struct stm32_amdf_priv *priv = snd_soc_dai_get_drvdata(dai);
-> +
-> +	mutex_lock(&priv->lock);
+	cred->thread_keyring = keyring;
 
-guard().
+The failure path then does:
 
-> +	if (priv->iio_active) {
-> +		iio_channel_stop_all_cb(priv->iio_cb);
-> +		priv->iio_active = false;
-> +	}
-> +	mutex_unlock(&priv->lock);
-> +}
-> +
-> +static int stm32_amdf_dai_prepare(struct snd_pcm_substream *substream, struct snd_soc_dai *dai)
-> +{
-> +	struct stm32_amdf_priv *priv = snd_soc_dai_get_drvdata(dai);
-> +	int ret;
-> +
-> +	mutex_lock(&priv->lock);
+init_dns_resolver()
+    key_put(keyring)                       <- drops the only reference
+    put_cred(cred)
+        put_cred_rcu()
+            key_put(cred->thread_keyring)  <- same key again
 
-guard() and early returns on error.
+The first put also schedules the key garbage collector, which isn't ordered
+against the cred's RCU callback. Depending on which runs first, does the
+second key_put() underflow the refcount or write to a freed struct key?
 
+Before this patch, cred->thread_keyring was still NULL when registration
+failed, so the unwind was balanced.
 
-> +	if (priv->iio_active) {
-> +		iio_channel_stop_all_cb(priv->iio_cb);
-> +		priv->iio_active = false;
-> +	}
-> +
-> +	ret = iio_write_channel_attribute(priv->iio_ch, substream->runtime->rate, 0,
-> +					  IIO_CHAN_INFO_SAMP_FREQ);
-> +	if (ret < 0) {
-> +		dev_err(dai->dev, "%s: Failed to set %d sampling rate\n",
-> +			__func__, substream->runtime->rate);
-> +		goto out;
-> +	}
-> +
-> +	if (!priv->iio_active) {
-> +		ret = iio_channel_start_all_cb(priv->iio_cb);
-> +		if (!ret)
-> +			priv->iio_active = true;
-> +		else
-> +			dev_err(dai->dev, "%s: IIO channel start failed (%d)\n", __func__, ret);
-> +	}
-> +
-> +out:
-> +	mutex_unlock(&priv->lock);
-> +
-> +	return ret;
-> +}
+Would it work to drop the explicit key_put(keyring) once the cred owns the
+reference, or to clear cred->thread_keyring before it? Keeping the original
+ordering also looks safe, since dns_resolver_vet_description() already
+returns -EPERM while dns_resolver_cache is NULL.
 
-> +
-> +static int stm32_afsdm_pcm_cb(const void *data, size_t size, void *private)
-> +{
-> +	struct stm32_amdf_priv *priv = private;
-> +	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(priv->substream);
-> +	u8 *pcm_buff = priv->pcm_buff;
-> +	u8 *src_buff = (u8 *)data;
-
-Casting away the const is normally not the best sign. Why?
-
-> +	unsigned int old_pos = READ_ONCE(priv->pos);
-> +	unsigned int pos = old_pos;
-> +	size_t buff_size = snd_pcm_lib_buffer_bytes(priv->substream);
-> +	size_t period_size = snd_pcm_lib_period_bytes(priv->substream);
-> +	size_t cur_size, src_size = size;
-> +	snd_pcm_format_t format = priv->substream->runtime->format;
-> +
-> +	if (format == SNDRV_PCM_FORMAT_S16_LE)
-> +		src_size >>= 1;
-> +	cur_size = src_size;
-> +
-> +	dev_dbg(rtd->dev, "%s: buff_add :%p, pos = %u, size = %zu\n",
-> +		__func__, &pcm_buff[pos], pos, src_size);
-> +
-> +	if (pos + src_size > buff_size) {
-> +		if (format == SNDRV_PCM_FORMAT_S16_LE)
-> +			stm32_memcpy_32to16(&pcm_buff[pos], src_buff, buff_size - pos);
-> +		else
-> +			memcpy(&pcm_buff[pos], src_buff, buff_size - pos);
-> +		cur_size -= buff_size - pos;
-> +		pos = 0;
-> +	}
-> +
-> +	if (format == SNDRV_PCM_FORMAT_S16_LE)
-> +		stm32_memcpy_32to16(&pcm_buff[pos], &src_buff[2 * (src_size - cur_size)], cur_size);
-> +	else
-> +		memcpy(&pcm_buff[pos], &src_buff[src_size - cur_size], cur_size);
-> +
-> +	/* Publish the PCM data before advancing the pointer. */
-> +	smp_store_release(&priv->pos, (pos + cur_size) % buff_size);
-> +
-> +	if (old_pos % period_size + src_size >= period_size)
-> +		snd_pcm_period_elapsed(priv->substream);
-> +
-> +	return 0;
-> +}
->
-> +
-> +static int stm32_amdf_dummy_cb(const void *data, void *private)
-> +{
-> +	/*
-> +	 * This dummy callback is requested by iio_channel_get_all_cb() API, but the
-> +	 * stm32_mdf_get_buff_cb() API is used instead, to optimize DMA transfers.
-
-I missed that.. Will take a closer look on v4.
-
-> +	 */
-> +	return 0;
-> +}
-> +
-> +static void stm32_amdf_cleanup(void *data)
-> +{
-> +	iio_channel_release_all_cb(data);
-> +}
-
-> +static int stm32_amdf_probe(struct platform_device *pdev)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	struct stm32_amdf_priv *priv;
-> +	unsigned int channels_max;
-> +	int ret;
-> +
-> +	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
-
-devm_kzalloc_obj()
-
-> +	if (!priv)
-> +		return -ENOMEM;
-> +
-> +	priv->dev = dev;
-> +	priv->dai_drv = stm32_amdf_dai;
-> +	priv->dai_drv.name = dev_name(dev);
-> +	mutex_init(&priv->lock);
-devm_mutex_init()
-> +
-> +	dev_set_drvdata(dev, priv);
-
-Not checked carefully but might not needed with change suggested below.
-
-> +
-> +	/* Associate iio channel */
-> +	priv->iio_ch = devm_iio_channel_get_all(dev);
-> +	if (IS_ERR(priv->iio_ch)) {
-> +		dev_err(dev, "Failed to get IIO channels %ld\n", PTR_ERR(priv->iio_ch));
-> +		return PTR_ERR(priv->iio_ch);
-> +	}
-> +
-> +	priv->iio_cb = iio_channel_get_all_cb(dev, &stm32_amdf_dummy_cb, NULL);
-
-Add a devm version of this as a precursor patch. Guess it hasn't been useful until now or
-everyone is spinning their own.
-
-> +	if (IS_ERR(priv->iio_cb)) {
-> +		dev_err(dev, "Failed to get IIO callbacks %ld\n", PTR_ERR(priv->iio_cb));
-> +		return PTR_ERR(priv->iio_cb);
-
-return dev_err_probe() for this
-
-> +	}
-> +
-> +	ret = devm_add_action_or_reset(dev, stm32_amdf_cleanup, priv->iio_cb);
-> +	if (ret) {
-> +		dev_err(dev, "Unable to add action\n");
-> +		return ret;
-and this. etc...
-
-
-> +	}
-> +
-> +	channels_max = stm32_mdf_get_sub_channels_nb(priv->iio_ch->indio_dev);
-> +	priv->dai_drv.capture.channels_min = channels_max;
-> +	priv->dai_drv.capture.channels_max = channels_max;
-> +
-> +	ret = devm_snd_soc_register_component(dev, &stm32_amdf_dai_component, &priv->dai_drv, 1);
-> +	if (ret) {
-> +		dev_err(dev, "Failed to register %s\n", stm32_amdf_dai_component.name);
-> +		return ret;
-> +	}
-> +
-> +	ret = devm_snd_soc_register_component(dev, &stm32_amdf_soc_platform, NULL, 0);
-> +	if (ret) {
-> +		dev_err(dev, "Failed to register PCM platform\n");
-> +		return ret;
-> +	}
-> +
-> +	pm_runtime_enable(dev);
-
-devm_pm_runtime_enable();
-
-> +
-> +	return 0;
-> +}
-> +
-> +static void stm32_amdf_remove(struct platform_device *pdev)
-> +{
-> +	pm_runtime_disable(&pdev->dev);
-and drop remove.
-
-> +}
-> +
-> +static struct platform_driver stm32_amdf_driver = {
-> +	.driver = {
-> +		   .name = STM32_AMDF_DRV_NAME,
-> +		   .of_match_table = stm32_amdf_of_match,
-> +		   },
-> +	.probe = stm32_amdf_probe,
-> +	.remove = stm32_amdf_remove,
-> +};
-> +module_platform_driver(stm32_amdf_driver);
-> +
-> +MODULE_DESCRIPTION("stm32 MDF DAI driver");
-> +MODULE_AUTHOR("Olivier Moysan <olivier.moysan@foss.st.com>");
-> +MODULE_LICENSE("GPL");
-> +MODULE_IMPORT_NS("IIO_CONSUMER");
-> 
-
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261230194743.427843-2-titouan.ameline%40gmail.com
