@@ -1,96 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798682392;
-	b=xwOumIlJ9mpLGm+pKeOO96eArulT7aZzS3iJDgo4yEr4Xp7zjvNIkj8u82w3sEwWK78+
-	 OiFi0azm3BSDMgsLARPJe1WHHTbS7ExU48e1cnebDfSCykWp6ZZWQni7Kz6bi8odH6uTD
-	 tHRW5UrdCl2z0FGymJUvJBLaOxWZPAJR/fx3x+AUUk1Z6pGkNZgQ+MNgP0bRT884S3OSx
-	 fDK4g2kzwzXE3wUme/xM09WSJvL5mUmQzyEEMSGztCnc4KCjR78bss15TP+MoPoLXOOLh
-	 RbXvffxYo7d6TGlt3ooDD8bHDzBerRl08858gZnkzrFopatVpLhRVuLPS76VdjgMkVg==
+	t=1798682588;
+	b=e8by/j5GlS+Mk19wlQ/k9CyQfkTgPfiCPkrf8FbXkcUnettpROKZ/TTCLtj8axp5zEww
+	 71R1y+TtCyfgRdaUPVvtfk1vikN7xcUX3ZpX52W5cOVLvn8EJV4+oIwj/QDKrsEKBMYGo
+	 am3jZ1Ek8NxqsytA5Lq2BoNJMgd/q1jFnL9WmeBRQxal/yOI6m7Q63P8mfXSxeM/605Sn
+	 hmIa9gurgCtO5aYYxjGd8Fu0HQgLfiMGZoixPoutHBilwy2xicQmEDUUega12m8PbkIoD
+	 xde7uft+Xt5DyhYtwvWwKCnd0Q2adl4vzV5PFzD7V7KsGvSrOHAif58JRgd8V7NnP7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798682392;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=oP+KmYy1/fS8mW5LDUP++0/GTkCh3KWObANfni+cBYw=;
-	b=VozLyUucLL0og8j08M93uq/2/R5ltO74Xcn28aeX13Qe0c/w9vcas6BYnyJz2y2sFjnU
-	 sTEFheVkw1BpLDQ5DYAGZyK4r820DUD8/OgVP7L47NxCm8xxPvasJb9pkYcuDYDoYaZEN
-	 9OXwCnElHF/y5PJYSuhUO4sCd+S3kp4hJJIBbgsfSS5EnUomMABaPeQkrJNptLk6A0cze
-	 jVOwc4b7hrqVbvpxPvOrDPk7LmOJLYKXTV5YRqjeC+JrwwJTBTjWKuIa3FmGFcdj5BfkJ
-	 sOZp9tdD//CFahrS+lt0DMuy0nIjLAWLqYzgTZiqHH+hJuD85a4y3j3nmicX4gVTRwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798682588;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=8qy8DR4551IJ/XI775BjfADqVK9jzYH8Vvvu4WbQhmc=;
+	b=Ha3BlOs9Pj8Q06lr9YhzMVnzKhPcTgJJu9FYTfDSQMOtYUEM9c2A3T0wfS3zzzQpR/q5
+	 iGmVZ39DJPrBv6Yu+ogQv2bHeF0Aw3bF356nCLd965YgEqPNauQOpT1FwSyZNTLYtxQzr
+	 M0uCiyw0Uz15RGuckw87CAOZ9Wi57XO3acx0hrup7kCHnahiBRoIqKz6krviP+aRZMtZl
+	 2Pmh92IU5WXu9xhMCHbTgbBLCbGfHhDYEmwHJapztE+wwpY09zwX9T+ihtI+TY7CQlXu8
+	 di+RihAtN2WM2gfzobZ3l0N1D5vfoVX4Hn2SewhxzOVCB1ZCpHF3t9G20R4eAdxGWrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="F4TmqD/B";
-	arc=none smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kter9jaK;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80DD0606A685
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 01:59:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80DD0606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 196EB606A31F;
+	Thu, 31 Dec 2026 02:03:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 196EB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F4TmqD/B
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55eafee7931so109828481cf.3
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 17:59:52 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kter9jaK
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798682391; x=1799287191; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oP+KmYy1/fS8mW5LDUP++0/GTkCh3KWObANfni+cBYw=;
-        b=F4TmqD/BUO66daNy+wWCD4E/L6fME90vfRM3KjkYav6dYBYhYA0ImBWHwBwxovEwBt
-         NUMwMQLok5v0jH5if1TZJyznXO3hs2CHCqqqv3gicvcGDZdafFH40pJhP6KwPUK1CJoS
-         8Ct9LVaYY59QkgSUNSfJH1yI+GGIKJEaiTkJzUyz+xyBPuIbE0NmnfEDvGl3A1Fc2HEA
-         raa+fsZp79J4ELgeEQ54j41C6vG/+GHj2Ko+xCsHUakMdhOV/CGF7Smkki5VcD5GUnem
-         Opfd4ahDDv9ZwIOXrlAPg+EelLsotmXMzr9fKZyB7EAfcBQBJc2VgGiKMdB9ioas8iws
-         pZhA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798682391; x=1799287191;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oP+KmYy1/fS8mW5LDUP++0/GTkCh3KWObANfni+cBYw=;
-        b=eGFJ0PmYora4jJ9ccSIaKdsI28p/k8xTfcdH/H6++RtVFe8sBkmXmNjjBBdx2cpqIz
-         kh+KiC1HqdSgxC7dsyXITZmXockSuUwdNAVfazajin5DSacl1T59Ppe6fqMugOsQtOEc
-         7owbcLBbOV/NCQ65Vb6X1wI37GsM2CvPL8pxuG8ypchPg5HC9NS6A5VrPjFJrb1ohOHE
-         aEcWD3jIVy9yxsuLQ2YdCf3ripUxx6zbraIdvL7dIZYPj1+77BISHyi8DBJVMvW7ApAl
-         a9PpnP+rujDwfiDIWMsZqHR9yWPmvjJATN1FjVvQJWcRF22bFXzySBwxBEn+CfQrvK/x
-         BK1w==
-X-Forwarded-Encrypted: i=1; AL+hErEVrgOTfO3bpCa5t6irpaoWb8Jy95czwYhO4HkohsNT679sMdSBO5/OQzY8amxrgE2rer10ydvDBCwePIQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEhBxcusthYKFLjbU/xqilv/m3CPU7L1KecJh0yQYEKQhqWMyPQ
-	agd3E2y6Uo1BeFuNgXW9u2ODXBQKnU+Vj8nhqXaNrPXyZSNrHQRDJw1+1Unn
-X-Gm-Gg: AZFdTZdmQ/S1Mpsf+eBIkYBD5xbZWlq0DvN7LSP+t7b/f57CFCXyMckXPq+OukT/215
-	SDYRooGy1CVreIPqtQhiu0XvfD70YtUcOK4W1bIVddKGPSZu9OqqzbfOer+rKLsggx77OlDj/a9
-	8K6OqzFoJudhZ8wpHcORAr9V8W/CB68zraqd0q4J4cyFAHtWxgvlxYCTLKW19s2jyHhNGqKcpmp
-	InIxw3jRa2AcA4+g8oE/taf1WOGkjegQyljSbNTUTc+2WNRWImOTgfLJ5p8/9fsv7ducW6kpnU6
-	Ri8lNA+1JGVE903hEnZR0Q4b5e6hbDzeJTaW23I+0Em/9augv9FvHh4vgXknAUdZw9kubdUe6KY
-	0Ni+eBPECZIms0/Z6NMwiWE6Bw5lG0/0ldMcJgwgXNsRMa6XUHhaEdHjjKzD1F3VD7nzy781pEG
-	gxEndhjRgHNimB/oKohBD1WZlCCLdFYPPMzb7vfPXNWzxaNJN4ANQ30YQG+STAu53Y24I9GE9ZS
-	AK6ReOZ6wzfo452lkOZ/nKT49VB9kR80GHqmr/x/CDA4Rnzu9RmgjXQYToIOcsE4F1nlELfWD4Q
-	CRlCjYWNMMhZF8580xhEu96do15SstMzJy/OVad4TbTs+5fRJab+xZJDGakAqYu7/YPM2W+w8Qt
-	uA4iG/ATPx/LH/jpgTD0J0es13jp7tarZMrSRd0D/ZESrAVFRm8gpvwVe1228eefDWyptJeS6iM
-	yWm+1J/OZSYfs=
-X-Received: by 2002:ac8:5984:0:b0:560:288f:bac9 with SMTP id d75a77b69052e-5608f4c3902mr410115341cf.20.1798682391420;
-        Wed, 30 Dec 2026 17:59:51 -0800 (PST)
-Received: from localhost.localdomain ([104.39.216.13])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5621f45ad18sm143993041cf.1.2026.12.30.17.59.50
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 30 Dec 2026 17:59:50 -0800 (PST)
-From: Myeonghun Pak <mhun512@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-trace-kernel@vger.kernel.org,
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798682587; x=1830218587;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   content-transfer-encoding:in-reply-to;
+  bh=8qy8DR4551IJ/XI775BjfADqVK9jzYH8Vvvu4WbQhmc=;
+  b=kter9jaK7DuVneZdw1bEeJujO8b90xia0cdLkbqe/OQvUlhHWi5iEvQl
+   FtSKK7U8sRLsl3uGwmNyHuWCqLVVgeYZgYgVKa0OrNtlVPO7ZTmb+0rfO
+   +GLoih1b14nFp1VsRJ0PLJn5Fd3cFy/WSX6HiM+y48mZ//gXiZaXgRwKe
+   vBM5spjE+k4yufeyo/iC/Xz8JQ/O9n7VDgJt83TvtB3ZDhLqNt0OYmR76
+   FPGZ8uJgD1d37tnRcQ/TXLE+RgL2SUAgpn8loIhre1/Flte5n0MrjRn+p
+   1l8p4f9xGRZJIn5q3dxvkYjVPKKbXtXWy0AnaJ42v6ys5Gc8rlQLdBrSA
+   Q==;
+X-CSE-ConnectionGUID: QuG2TIGSQzOsiMY8UoRqTQ==
+X-CSE-MsgGUID: 6F0vdaMPTLSuvnRBgBzxHA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7519867"
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="7519867"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 18:03:06 -0800
+X-CSE-ConnectionGUID: mX8CzV/qSk+fuKQslzONFA==
+X-CSE-MsgGUID: CQng9aMtS6+QAKF/vsLr/g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="21315037"
+Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 18:03:03 -0800
+Date: Thu, 31 Dec 2026 10:02:59 +0800
+From: kernel test robot <yi1.lai@intel.com>
+To: Daejun Park via B4 Relay <devnull+daejun7.park.samsung.com@kernel.org>
+Cc: oe-lkp@lists.linux.dev, lkp@intel.com, Christoph Hellwig <hch@lst.de>,
+	linux-xfs@vger.kernel.org, Carlos Maiolino <cem@kernel.org>,
+	Dave Chinner <dgc@kernel.org>,
+	"Darrick J. Wong" <djwong@kernel.org>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Brian Foster <bfoster@redhat.com>,
+	Pankaj Raghav <pankaj.raghav@linux.dev>,
 	linux-kernel@vger.kernel.org,
-	Myeonghun Pak <mhun512@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] tracefs: Delay adding inode to tracefs_inodes until init succeeds
-Date: Wed, 30 Dec 2026 20:59:47 -0500
-Message-ID: <20261231015947.81987-1-mhun512@gmail.com>
-X-Mailer: git-send-email 2.47.1
+	Daejun Park <daejun7.park@samsung.com>, yi1.lai@intel.com
+Subject: Re: [PATCH v3] xfs: skip the fsync flush when a later flush has
+ completed
+Message-ID: <20261231025347.6fd1450b-lkp@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,124 +85,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261126-xfs-fsync-flush-seq-v3-1-830f5dd79fae@samsung.com>
 
-tracefs_alloc_inode() adds the new inode to the tracefs_inodes list
-before alloc_inode() has initialized it. If inode_init_always() then
-fails, because security_inode_alloc() returned -ENOMEM, alloc_inode()
-calls ->destroy_inode() and then i_callback() directly, without waiting
-for an RCU grace period. The VFS assumes that nobody else can see the
-inode at this point.
 
-But a remount with uid= or gid= walks tracefs_inodes under
-rcu_read_lock() and may still use the inode when it is freed:
+Hello,
 
-  CPU 0                                 CPU 1 (remount uid=)
-  -----                                 --------------------
-  alloc_inode()
-    tracefs_alloc_inode()
-      list_add_rcu(&ti->list)
-                                        tracefs_apply_options()
-                                          rcu_read_lock()
-                                          // finds ti on the list
-    inode_init_always() // -ENOMEM
-    tracefs_destroy_inode()
-      list_del_rcu(&ti->list)
-    i_callback()
-      tracefs_free_inode()
-        kmem_cache_free(ti)
-                                          ti->flags &= ~...      // UAF
-                                          ti->vfs_inode.i_uid =  // UAF
+kernel test robot noticed a 93.0% improvement of stress-ng.metamix.ops_per_sec on:
 
-tracefs_free_inode() used call_rcu() and covered this case too, until
-commit 0b6743bd60a5 ("tracefs: Use generic inode RCU for synchronizing
-freeing") removed it.
+commit: 57c0ba754c33b2bb7a3445a9549c6deb2ed74f69 ("[PATCH v3] xfs: skip the fsync flush when a later flush has completed")
+url: https://github.com/intel-lab-lkp/linux/commits/Daejun-Park-via-B4-Relay/xfs-skip-the-fsync-flush-when-a-later-flush-has-completed/20261126-172102
+patch link: https://lore.kernel.org/all/20261126-xfs-fsync-flush-seq-v3-1-830f5dd79fae@samsung.com/
+patch subject: [PATCH v3] xfs: skip the fsync flush when a later flush has completed
 
-Add the inode to the list in tracefs_get_inode() instead, after
-new_inode() has succeeded. Initialize the list entry in
-tracefs_alloc_inode(), so that the list_del_rcu() in
-tracefs_destroy_inode() is safe for an inode that was never added.
+testcase: stress-ng
+config: x86_64-rhel-9.4
+compiler: gcc-14
+test machine: 64 threads 2 sockets Intel(R) Xeon(R) Gold 6346 CPU @ 3.10GHz (Ice Lake) with 256G memory
+parameters:
 
-Found by fault-injection testing and confirmed by code inspection. The
-KASAN report below is from a separate reproducer, which creates tracing
-instances while failslab makes allocations from lsm_inode_cache fail,
-and remounts tracefs with uid=0 in a loop:
+	nr_threads: 100%
+	disk: 1HDD
+	testtime: 60s
+	fs: xfs
+	test: metamix
+	cpufreq_governor: performance
 
-  BUG: KASAN: slab-use-after-free in tracefs_apply_options.isra.0+0x51f/0x590
-  Read of size 8 at addr ffff88800a10eb70 by task tfsrace/129
-  Call Trace:
-   tracefs_apply_options.isra.0+0x51f/0x590
-   reconfigure_super+0x1ed/0xa40
-   path_mount+0x1822/0x1fc0
-   __x64_sys_mount+0x210/0x270
-  Freed by task 130:
-   kmem_cache_free+0x1d8/0x390
-   alloc_inode+0x13a/0x1f0
-   new_inode+0x18/0x180
-   tracefs_create_file+0x9b/0x6b0
-   trace_create_file+0x11/0x40
 
-The reproducer uses a test module to widen the race. It delays the
-remount by 2 ms after it loaded the first list entry, and
-security_inode_alloc() by 1 ms. With this patch the same test gives no
-report. The ftrace selftests in 00basic, instances and event give the
-same results with and without the patch.
+In addition to that, the commit also has significant impact on the following tests:
 
-The patch, the reproducer and this changelog were written with AI
-assistance.
++------------------+-------------------------------------------------------------------------------------------+
+| testcase: change | stress-ng: stress-ng.hdd.ops_per_sec 140.7% improvement                                   |
+| test machine     | 64 threads 2 sockets Intel(R) Xeon(R) Gold 6346 CPU @ 3.10GHz (Ice Lake) with 256G memory |
+| test parameters  | cpufreq_governor=performance                                                              |
+|                  | disk=1HDD                                                                                 |
+|                  | fs=xfs                                                                                    |
+|                  | hdd_opts=dsync                                                                            |
+|                  | nr_threads=100%                                                                           |
+|                  | test=hdd                                                                                  |
+|                  | testtime=60s                                                                              |
++------------------+-------------------------------------------------------------------------------------------+
 
-Fixes: 0b6743bd60a5 ("tracefs: Use generic inode RCU for synchronizing freeing")
-Cc: stable@vger.kernel.org
-Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
----
- fs/tracefs/inode.c | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/fs/tracefs/inode.c b/fs/tracefs/inode.c
-index 5020365ca..29ee1da77 100644
---- a/fs/tracefs/inode.c
-+++ b/fs/tracefs/inode.c
-@@ -40,15 +40,16 @@ static LIST_HEAD(tracefs_inodes);
- static struct inode *tracefs_alloc_inode(struct super_block *sb)
- {
- 	struct tracefs_inode *ti;
--	unsigned long flags;
- 
- 	ti = alloc_inode_sb(sb, tracefs_inode_cachep, GFP_KERNEL);
- 	if (!ti)
- 		return NULL;
- 
--	spin_lock_irqsave(&tracefs_inode_lock, flags);
--	list_add_rcu(&ti->list, &tracefs_inodes);
--	spin_unlock_irqrestore(&tracefs_inode_lock, flags);
-+	/*
-+	 * If alloc_inode() fails after this, it frees the inode without
-+	 * waiting for RCU readers. tracefs_get_inode() adds it to the list.
-+	 */
-+	INIT_LIST_HEAD(&ti->list);
- 
- 	return &ti->vfs_inode;
- }
-@@ -248,9 +249,17 @@ static const struct inode_operations tracefs_file_inode_operations = {
- struct inode *tracefs_get_inode(struct super_block *sb)
- {
- 	struct inode *inode = new_inode(sb);
-+	struct tracefs_inode *ti;
-+	unsigned long flags;
-+
- 	if (inode) {
- 		inode->i_ino = get_next_ino();
- 		simple_inode_init_ts(inode);
-+
-+		ti = get_tracefs(inode);
-+		spin_lock_irqsave(&tracefs_inode_lock, flags);
-+		list_add_rcu(&ti->list, &tracefs_inodes);
-+		spin_unlock_irqrestore(&tracefs_inode_lock, flags);
- 	}
- 	return inode;
- }
+Details are as below:
+-------------------------------------------------------------------------------------------------->
 
-base-commit: bc0a931e0dbc577a668a14e7fa02e261e81bb42a
+
+The kernel config and materials to reproduce are available at:
+https://download.01.org/0day-ci/archive/20261231/20261231025347.6fd1450b-lkp@intel.com
+
+=========================================================================================
+compiler/cpufreq_governor/disk/fs/kconfig/nr_threads/rootfs/tbox_group/test/testcase/testtime:
+  gcc-14/performance/1HDD/xfs/x86_64-rhel-9.4/100%/debian-13-x86_64-20250902.cgz/lkp-icl-2sp8/metamix/stress-ng/60s
+
+commit: 
+  5e7b6fe393 ("Merge remote-tracking branch 'xfs-linux/xfs-7.5-merge' into for-next")
+  57c0ba754c ("[PATCH v3] xfs: skip the fsync flush when a later flush has completed")
+
+5e7b6fe39324913f 57c0ba754c33b2bb7a3445a9549 
+---------------- --------------------------- 
+         %stddev     %change         %stddev
+             \          |                \  
+     26690 ±  3%     +90.8%      50928 ±  9%  stress-ng.metamix.ops
+    434.61 ±  3%     +93.0%     838.76 ±  9%  stress-ng.metamix.ops_per_sec
+   1105485 ±  3%     +87.5%    2072633 ±  9%  stress-ng.time.file_system_outputs
+    166804           +28.7%     214715 ±  4%  stress-ng.time.minor_page_faults
+     28.33 ±  5%    +164.7%      75.00 ±  8%  stress-ng.time.percent_of_cpu_this_job_got
+     15.76 ±  6%    +162.5%      41.38 ±  8%  stress-ng.time.system_time
+    341884 ±  5%     +96.9%     673092 ±  9%  stress-ng.time.voluntary_context_switches
+
+
+***************************************************************************************************
+lkp-icl-2sp8: 64 threads 2 sockets Intel(R) Xeon(R) Gold 6346 CPU @ 3.10GHz (Ice Lake) with 256G memory
+=========================================================================================
+compiler/cpufreq_governor/disk/fs/hdd_opts/kconfig/nr_threads/rootfs/tbox_group/test/testcase/testtime:
+  gcc-14/performance/1HDD/xfs/dsync/x86_64-rhel-9.4/100%/debian-13-x86_64-20250902.cgz/lkp-icl-2sp8/hdd/stress-ng/60s
+
+commit: 
+  5e7b6fe393 ("Merge remote-tracking branch 'xfs-linux/xfs-7.5-merge' into for-next")
+  57c0ba754c ("[PATCH v3] xfs: skip the fsync flush when a later flush has completed")
+
+5e7b6fe39324913f 57c0ba754c33b2bb7a3445a9549 
+---------------- --------------------------- 
+         %stddev     %change         %stddev
+             \          |                \  
+      0.24 ±  3%    +141.7%       0.58 ±  3%  stress-ng.hdd.MB/sec_read/write_combined_rate
+      0.24 ±  3%     +30.6%       0.31 ±  5%  stress-ng.hdd.MB/sec_write_rate
+     14742 ±  3%    +140.6%      35471 ±  2%  stress-ng.hdd.ops
+    245.36 ±  3%    +140.7%     590.53 ±  2%  stress-ng.hdd.ops_per_sec
+   1887061 ±  3%     +29.8%    2448682 ±  5%  stress-ng.time.file_system_outputs
+      3.00          +127.8%       6.83 ±  5%  stress-ng.time.percent_of_cpu_this_job_got
+
+
+Disclaimer:
+Results have been estimated based on internal Intel analysis and are provided
+for informational purposes only. Any difference in system hardware or software
+design or configuration may affect actual performance.
+
+
 -- 
-2.47.1
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
