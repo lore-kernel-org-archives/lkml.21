@@ -1,74 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.68.73
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798757029;
-	b=0lzQntErq2apKTuOoAzoy9dxsXkoNPSYkm1X+oHeZFL2mwHV7WMV/MKm6L6zr2vutVJu
-	 b6TWt4qRowG5UM0xeiIP0OjUgjcvfqnUg0rc1qrIEG9KRguNbI2rJFiYYTrxowFP6qOHH
-	 86MeZ7OLxW8bDfOeSyj92vkTnlhOjCsG85qOdR7mrvFyXl4DpfhG5f8Yb+4nV7i01dthU
-	 cGBL+PS1QUZCQ5PO6wE0+Im3tQS6xYPwTyH4jB/kpgGMf4jCsR+y5LHHaBh4Qzu5QDBWg
-	 S93/TYZDlEmBu9Ty1FdqoE3HU5NwtnTv4UyeteKE6ThS5MHJqHk7LUzbiZmuLWdtw3g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798757029;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Info-Out:X-JNJ;
-	bh=DijAaaB0/OOHOM30tnNEPHUDbg8YgO0gWP+RkkNn1Hw=;
-	b=sv+sxBGnJV8cXV6QMYC/Cu7l2djGgiEK/XTFie4hiqe+wCthnV9CwOT3gIi8i+gfSpRW
-	 0cFANwP2rpT1cn3sc3Mz0XEGPGYEJDV7EEMZzPWxbZWa0ZyikP9FcLRmY+0uAyuFmFDI/
-	 rtW9LnvGM17A1BXMlJbScNSBc9qg9A+1ymTRWzlxpmlHXEXu8sDufudBLiyc52BddnNKL
-	 7TECs46b6dmqVhPbWk2xs5Y/xjeG4jHNKOTm5loCG1EWdAjUf2yt+uNh62AsGcH5EtxpW
-	 rLD2WDR/pj21cAZDJw1WBwbWbyWzb70SmaVhCjaU4IEAOza50OFu/ZzUmJSN7DFwzVA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=BfjGLLVm;
-	arc=none smtp.remote-ip=57.103.68.73
-Received: from outbound.mr.icloud.com (mr-2001c-snip4-11.eps.apple.com [57.103.68.73])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798757225;
+	b=tHdnVuQENL5o1YTkK58qXEheAFVgymUiTV3M6pWqW9dUEGTeV3rfxoue3nApV1ICkg9Y
+	 9XDgaokfeeCapI6rgx1Quvh5d5YUn6A0IJKSYnbnL0qbpI5e2WI2SIFXdONw5EkweJHwB
+	 ajHAmutLBIUkg/+KgkMQTVM0tJrDpU/TO1bYnHSuDm+bdSRKlXg4KjrPWC5BQ0rBs9DrW
+	 FaQ9ARHc1VbmP/7WEDIdNNiQSdEPw0CAwrJqU6OH9aeE1mZVUJxwwqZVFKnhw9XAMhN7K
+	 SYguOLWeKPNasxey6GaBWjGaZTNNVkSH23boPQDQtvl75kfCSaAdGTIZ4w5usOYZ3hw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798757225;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=EtKuOg4VgTWqodcUrOfq0qCkbHd6rSdTDdJqxo5ck6c=;
+	b=RREG/jb6cVkEjBZ6KDv2lbo3ZViYb+oM3mlFfkXtV2YzuoLDVo8YAAlXd0ZXVK/qN83b
+	 ryDX2gquoKemG7SMdEwI3wjqIMCKDnpx1WHvNnwwUuo8zYcYsjv5jODJu/GjCx2EViaMd
+	 8+r08Yl8CMmQg+Y+isuI8b7Z5C/02EDv0JaithAsU3d7f1jKyQTUC3kyxiLXe1u2xUXzY
+	 Bj3NDdLApJqbelu6SCEkz1oMmNSCJ9V+vII//WbtW8JM4u4IxQVJtQSk47iS+DBqV43Pz
+	 LW0sLjhxdeUVyKnPsOZ+stiFxrevJEboPFQ/QDRCE9+jV7O6Jq5AZ6QgW4IeYN3CTIw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nO1EeD7T;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.170
+Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 389B4606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 22:43:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 389B4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE1D8606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 22:47:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE1D8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=BfjGLLVm
-Received: from outbound.mr.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-2a-100-percent-7 (Postfix) with ESMTPS id 3334118002C9;
-	Thu, 31 Dec 2026 22:43:45 +0000 (UTC)
-X-ICL-RepId: 01a2ce46-055b-7780-9d26-a0346fe2928d
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798757028; x=1830293028; bh=DijAaaB0/OOHOM30tnNEPHUDbg8YgO0gWP+RkkNn1Hw=; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type:x-icloud-hme; b=BfjGLLVmX9FFwIm6+z6iSfHmL8+fgdlBAl4udQwJptOAv2ChriGWd3UJrcwfWDYkoe9iF1PG7AyYAYZWRwwzkWyutXDEfYEHEfydxsdEpBpLPlWN2jXoQ/ESBdX2RmuxacUk8jcAKe8fGvDN2ugHT92d92iu/33JEpZ8bd2NT5P0NK6HROD4uA4m5Bo3vV34yhtJj89IVnmVzHJhMWZlMMX626v+VA89oe00DfZmCeLJoGOEAYuvYDJ7LNmO+Adg9BUUXFfzOW4+FWkPF7sGwy5eFqALgU8z8fy09w0HiQZTvuNlU+k8L13TLLz9dT+t6tQ/+yx3NkN1QvAySfz7KA==
-mail-alias-created-date: 1440949576000
-Received: from localhost.localdomain (unknown [17.156.200.36])
-	by p00-icloudmta-asmtp-us-west-2a-100-percent-7 (Postfix) with ESMTPSA id 42CBD18002F1;
-	Thu, 31 Dec 2026 22:43:37 +0000 (UTC)
-From: Aleksei Riapolov <tsbol@icloud.com>
-To: Oarora Etimis <oaroraetimis@gmail.com>
-Cc: Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
-	Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Iago Toral Quiroga <itoral@igalia.com>,
-	Eric Anholt <eric@anholt.net>,
-	=?UTF-8?q?Andr=C3=A9=20Almeida?= <andrealmeid@igalia.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Simon Ser <contact@emersion.fr>,
-	Mario Kleiner <mario.kleiner.de@gmail.com>,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/5] drm/vc4: Fix async page flip lifetime and validation
-Date: Fri,  1 Jan 2027 02:43:32 +0400
-Message-ID: <20261231224332.55844-1-tsbol@icloud.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261231-vc4-async-flip-fixes-v2-0-a1f55b96d443@gmail.com>
-References: <20261231-vc4-async-flip-fixes-v2-0-a1f55b96d443@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nO1EeD7T
+Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-5606ff21b94so127685491cf.0
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 14:47:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798757224; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VymjSQ1L4YhkKUWlZA7S0FYPNrCFsKQvb+sb0385U3odY0tzGYVx14oqdxJyN6XNEV
+         LqqKHXo9V7Ewucjhhy8mvxftuuDNPTv8odbjgcd71s7CBJVjsiFZI8EMJV6UOQLQWVAL
+         4NzBAFypIi1wZvRSZ6bJoUucOxbYgb7pgCyOJQxtR9DIZT50H7+1fmqz6RtM4q8uWKQE
+         vz8eQClb9LXUWv5Xudjw6BxMdfSWj9rcqY2aYyicUrtVoz19rr6bAcQIzjBehkEaS7Vg
+         knv8x5g1aiK68tej37HSkrc8u9B7ZXGhncglOwqfOiNiacgQQ9OtMiWlHnPqKQfyparY
+         DVWw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :mime-version:dkim-signature;
+        bh=EtKuOg4VgTWqodcUrOfq0qCkbHd6rSdTDdJqxo5ck6c=;
+        fh=bXHci0EOlFzRTv/kvLE89XfZ0mORlgR3Qm5uHCFwZCA=;
+        b=nEfXtfY7o3zu4NCO6xpvy8l953t1BnCQuyMi1Xe0JRzX8KOkyzR3o1iR5MC0I1lTuF
+         vDR3Gg6F+9jHHmAB7Vx+2/g0KWH9VDMjkM4+dVcJyVCHdhkwGf2ecTvv+nbSUsUp1RTC
+         Odi6hFKR9SUAZpHE1/bJhU9vijHvZ30pw8X43JWQbJqAns+K+iSuTPsoAiJZKHzH0AGC
+         5m1MZO78EDjLo60b5tfgal/0O3mx0yIpQCOR6ubVqlGJBfBwjjn7RjuSzlGSUZ+/rean
+         mTs0YJ4kVUrF6xJywpW2beL5y6ddXVQVaGOHqN+tCKIeqp02sKVH9uhn5JRCocVmXM06
+         Jb0A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798757224; x=1799362024; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EtKuOg4VgTWqodcUrOfq0qCkbHd6rSdTDdJqxo5ck6c=;
+        b=nO1EeD7TTm51DBSlnsPu4hgiEZC3dmbRMGTWtkXsmUbyEhLhYpslIseQenwyHMn/Yz
+         EwXdNOwFo7LjOrhCyqfd3Ud1ubX+liRPzRtOGZKP6XgT4EJfDLMTTS+tbMkQEbqsqVm9
+         W+hT4H2N7O+Hl/dKTvSTHFqNnBD95MVMYG0g6e1XJdxfxo3oNXsNXoxESaW6C7XJN3p5
+         7EwufIfsBs9R3IHp2kaas6WWwzdakRYEq4prYL29vA+P7gy4ZZ9Tq1Tow4zEJn5j8qCZ
+         9DKQldXgFREwtKxKd/wbDsw2RHDHpdk45v5Wi8CUhJBZLKL2WAAw4zvCeyulDqmqba1z
+         Ou/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798757224; x=1799362024;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=EtKuOg4VgTWqodcUrOfq0qCkbHd6rSdTDdJqxo5ck6c=;
+        b=VWyrpLh6ay1N/VQyMkv1n9Y3okHMjd4bPPE593YZBQ6nxS/lNvLjnzDajYtmgwJ4uG
+         pQyrwQK8inxe7uqFuSpSv8OKUEy9Ea+IM1I47c5rNd6extZVyM/duhslxFAC9ufqjpTb
+         GMepx1jNP4AutKYZAKroQpDemxE0N+wG4igLjN7Irn3An1/tHu6ojEyBzPsuUOlzaAUX
+         vZju/or7MMj1NOw63LG1CfOgZWTc89LH7rm1NGiQ77qYVfwnbsrvUA7IHti9D92BPW8J
+         DLlvtZi1KCOgC4/qv4ljJBZ3sDExdram5SwgpjYYHpAq6wbhYd0U1lvuYZQSoIsgxpN6
+         yZmg==
+X-Forwarded-Encrypted: i=1; AL+hErHeBD+2Uwkt5DbudVJIWBn0Ng0GE49vO+6oPPZbYU6a+0IuIbbU/lOXpkWk7yp2EF3v07y95KONCaVAPpM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEDEzYy0r1A9EREcQgO3JXNAS6ssqR/eSdWFu/hLF+8IcCJxIoH
+	EK6oSC3k29oiumxg5DqJ3clHLg3QgyXk5zgzA/Jzye+sxXbDl1WT4r2LL3y84qem8eV3cwphcSy
+	UeBHKAfGHdcAHilx9LorAbBcmmI+s+oxDpsxQX7U=
+X-Gm-Gg: AZFdTZeSJvXa1VpmjxcElbk5nvUVAjYG6o2SZJPEZzd9Ed7h6fs+dQFShHCsjlUBpHz
+	2vy61GqqO7/pKVbBdhnqOgMKkwjVstzQqUBRf2BmjAKKnYiz3ajcCbMeFusIX5bYX6ttk+JhTyT
+	OIP1/d9zWhMvBLaJZApJ5ZTFcC9gqX07/88haD1yVG5PQ00EN9Tst+9C59/thsrD8GR+E036WV5
+	5TXHbGgID25WjEezGoRgvzJAyqgtzDpi6Ksv4aP96V8Vb98a6zZc2nLCCXMAYkxVTa/FaASJkOE
+	CM6DyH1E9tzQP7XyNqRU18eJiluHHwFXcsGnEuHhk+DjCVuTKhqK7cgDS0gwWgB2bU/FmJolODF
+	+8wHHYIiZJURbOvQ3ICXhwdU0T7TBV4PwPU2MBdl15Vx/91zMdprg74VlNKuqAzccy/AjimrMkY
+	wSQCtv9TdPyAdb4/Bp7JcMO6fETknJHlYNS/v9EYIyFCE=
+X-Received: by 2002:a05:622a:560d:b0:533:983b:e53f with SMTP id
+ d75a77b69052e-5608f49b108mr433416801cf.59.1798757223860; Thu, 31 Dec 2026
+ 14:47:03 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,88 +104,215 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDA5MCBTYWx0ZWRfX+GlYMSwhofEZ
- ImXFBMEcT7Y39Ltqus+uiDBIT8DMtE8FV+sGiIA+bB6hWQIoU2L+LxSgYqm3YLiafrCarZOKf/3
- psbh3Hv2/tn+gHFlwYS/OGw8Qs+OjB0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDA5MCBTYWx0ZWRfX8xDCPYxCr651
- FlVLurkjAg2TQpnLuhCkwhmHUw/eZCKCjJ2jpNu7atlfb6yPdjy0sblnoJR0cvh5++NiAUXupXz
- /Xxjkk4fuuEl6NTahHw/+o58wqDtt11dbsJC3eNZy+i6omUhZX4B4fBzjfo/xV3VMD1g6nY8BzV
- 79msBpCUW1o0TinDZm+/QR3eXwmsr/kfKesZSJP/KTA1q7HEQqXZKUAHmI3OTWl6he0u0Sc3jix
- vXqYziXX8lvLakU7GqmBXcpWm6SEtqWLjjY3lBnSMHThsR8McEJHAof3WiefvSl8w9lIQz9tltG
- MoSSOLVOo3D7OKYT5NcmOg27ZEKaxQKY6qNWFcnSA4Y0goi4lE11dHvnzHdUEQ=
-X-Proofpoint-GUID: n7W8zivtkfmgVcvKci6WOcFadWd8Y1kR
-X-Proofpoint-ORIG-GUID: n7W8zivtkfmgVcvKci6WOcFadWd8Y1kR
-X-Authority-Info-Out: v=2.4 cv=FcSiV5+6 c=1 sm=1 tr=0 ts=6b36daa2
- cx=c_apl:c_pps:t_out a=9mRn2PO/+PIrVdEbaIuMPg==:117
- a=9mRn2PO/+PIrVdEbaIuMPg==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=x7bEGLp0ZPQA:10 a=RjkQatE54OUA:10 a=6gVrcd9FczAA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=wbbCu9YnSpm8ZdSLOl1R:22 a=AAKO-It69yxVJjVG_j8g:22
- a=w6eoiOq8FMKi7_Tv2IgA:9 a=QEXdDO2ut3YA:10 a=NWVoK91CQySWRX1oVYDe:22
-X-JNJ: AAAAAAABIIWLIghn5qZmsTwINMgoOSppT/sR+mvIF2EEAeZkYEVavewJJc3M1SdRg2a3lj
- 3cEv8Lzd1FK4qTEaOECUi+/AA8rWJhzrASMmc1FDbOSke0l5pKqKJD3q4nxOxhUNmBZT/1
- LooMUGlJvh8Cdw2GHVIkQ8JBjT3JHK8y1wqcZW3NIeTY+SIhypJFWnvS1sWe86FX6p3fry
- 59ks/9dib3IBzyMnFwWySmtOdibWeUBvcQVE3L81gmDUMqCIlSRgcRg7fTTcWduWFRsmVZ
- Popr1k/py2jC9b0XNYO5stLdVp3uCmjN6ZKGVCDNWZL2HhfbwU5e1Sr6p+AFsVBatxwWHr
- sIlygKe2G9ca3EaMXa31HgNJAP7TxBc7BjivOm1WeD1xhau1WLPelae3d7Sju0S1OOnFMu
- jkBd43q4YTrRvu5XFThnBt693tM0XxY+xv8Kmkr/Es97ooCP3Nh+utw5035ivUiIG0LkxD
- m0+vmjtIoEPOxPoXMwCX64RAoo9Hsrv9Kjc6I0VynQCOlguIs1To0l2PBhH3DkfdQbsODI
- yTZ4+2ehK2f68Ea46w/YJ1FRefHKNvfskPHiT6/woatZO3A7UbSipUdWLdv2lhZt7CnhUf
- nuSG3oHj3iWR57OryOudRvsP1732GLzzQ321nKlISyqUaPDyNsSPR+fb+0dn6JjpSJ4Wz0
- 4meVmbd+dhZIPbYV1G/w8CEEyOHZhJLnpQnNUjyzQIQw68LpoOXbm002hIoUrDPUYYacJ4
- 21iVSIBPj7pNes44GGBxOjuzyiHPZtRdPJVx+hhtLQqHGi8SW7q243OuS1rTTs1mvjWyyT
- ifg7fWdaGfv1r3PbIbP6bYc8hoXdXVduxrx63NaXjtz11fDogvq8WClIL60oVeVSNBMQXv
- A+bHNUCH3IdfKrJ6NqZ/yq981qlj7j8S2hQ2TXlvx6Jr7IUxF75+GlvyYeXq4Cgr1Xx1/+
- IgbLFYRvwg0mO5YiQP6CKpU7ZPpBJvV2eLZea3FlF8AD62o+MamEl702luP8u3UmkRstmy
- RE8qFfo8+2YOdUpxNFmlCRX6gYYytMPLSXRMXwyV7qYCs2+sZ4TsvqdRPdbjAa9nK+36Ic
- 3N6EYK+nO+OqRgfDuLx2dDNKwoz3bN+L0KCMjPfp1MUNpTzxVygEqp2wtgvJq8QhvIHdmd
- PHn6y57xZ/xCWbiZxRsULlTGNFCIATovLL6TPk60KhPsgYjR9TNamm949ITEDSvULBiKx7
- dxcstUUNOhSviEe0XY2qca4WZIx35YfJF8T+P07lqebP9Yjhfe+lUPE1Uy6VZkYXEo5nFj
- vtgQOWtWR+7MpJoPhN6Fu7sFA6Bbhw7zzKpiB4VvDAl7Onjr7CoE9XU82UPEmkgrZdvKdl
- hh1YZQVSYVT+8Roc76nJAxWTBWTv4vZfG4eNQK0P3S+xY5OqV4mcOYHxwdLgkvGxLHaNZb
- F5vUU0bqfsQYPSuUbaKLbHN75pVUYRdg5ufw==
+From: Dave Airlie <airlied@gmail.com>
+Date: Fri, 1 Jan 2027 08:46:50 +1000
+X-Gm-Features: Aa3M54oSaODc9p0VFJn6nQWdrtDd_vc8v9JpaNFSnHjzEHhgP96GZ9mVdls4NI8
+Message-ID: <CAPM=9tyRpr=T7hbpmSwK_6xF3TmPoP1Do2jddb7pp4=rRTxdtQ@mail.gmail.com>
+Subject: [git pull] drm next fixes for 7.5-rc1
+To: Linus Torvalds <torvalds@linux-foundation.org>, Sima Vetter <sima@ffwll.ch>
+Cc: dri-devel <dri-devel@lists.freedesktop.org>, LKML <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+Hi Linus,
 
-two async page flips crash the kernel in vc4 on BCM2712, with and without
-this series.
+Happy New Year for down under, might not have caught you yet. This is
+the I've no idea what day it is pull request for whatever was sitting
+in the queue.
 
-1. Atomic async flip of an overlay that is off. The ioctl calls
-   atomic_async_check() before atomic_check(), so patch 4 comes too late.
-   vc6_plane_mode_set() then reads state->fb->format with fb == NULL.
+It's mostly xe/i915 with a couple of patches to finally enable GV11B
+tegra support on nouveau.
 
-     NULL pointer dereference at virtual address 0000000000000048
-     pc : vc6_plane_mode_set+0x5c/0xbb0 [vc4]
-     lr : vc4_plane_atomic_async_check+0x48/0x168 [vc4]
+I've got a follow up fixes pull from the other timeline, will send it after=
+.
 
-2. Legacy async flip after two atomic commits with the primary plane off
-   screen (crtc_x >= hdisplay). dlist_count is 0, so duplicate_state()
-   sets dlist to ZERO_SIZE_PTR, and vc4_plane_async_set_fb() reads it.
-   The check in patch 2 does not look at visibility.
+Dave.
 
-     NULL pointer dereference at virtual address 0000000000000024
-     pc : vc4_plane_async_set_fb+0xb0/0x160 [vc4]
+drm-next-2027-01-01:
+drm next fixes for 7.5-rc1
 
-Proposed fix:
+xe:
+- dma-buf, prefetch and BO migration fixes
+- vm bind/unbind and user fence fixes
+- GuC PC frequency bounds fixes
+- vm/bo teardown ordering fixes
+- VF bo sleep evict fix
+- SVM get pages retry limit fix
+- parallel WQ snapshot fix
+- fix resume racing a pending suspend
 
-  vc4_plane_atomic_async_check(), before the mode_set call:
-	if (!new_plane_state->fb)
-		return -EINVAL;
+i915:
+- Sanity check GuC-reported hwconfig table size
+- Don't WARN for a missing DPLL0 override bit on SKL/derivatives
+- Validate the CPD entry offset before manifest read for huc
+- Validate the CPD entry offset before manifest read for gsc
+- Fix OOB access of reset_engine_count for compute class
+- Bump surface alignment to 32k on MTL for async flips
+- Fix error handling onion in intel_framebuffer_init()
+- Fix VSC DSP when PSR/PR is enabled
+- Avoid out of bounds access in pmdemand port clock readout
+- Fix HDR or eDP panels which use Intel AUX HDR
 
-  vc4_async_page_flip_common(), at the start:
-	if (!vc4_plane_dlist_size(plane->state))
-		return -EINVAL;
+nouveau:
+- add fuse clock enable fix for tegra
+- final tegra GV11B devicetree enable
+The following changes since commit d38fec6627e2e412506457d1c17f38a68e9bce38=
+:
 
-Tested on a Raspberry Pi 5 (BCM2712 D0) with rpi-7.4.y at 3e8f79254681
-(7.4.0), stock and with this series applied (patch 3 is already there,
-patch 4 needed a small manual rebase). Both crashes reproduce in both
-cases. With the fix on top, both requests return -EINVAL, and legacy
-async flips of a visible primary plane still work. Mainline has the same
-code, but I have not run it.
+  Merge tag 'drm-xe-next-fixes-2026-12-17' of
+https://gitlab.freedesktop.org/drm/xe/kernel into drm-next (2026-12-21
+07:14:39 +1000)
 
-Could you add the two checks to the next version? I can also send them
-as a separate patch, and share the reproducer.
+are available in the Git repository at:
 
-Regards,
-Aleksei Riapolov
+  https://gitlab.freedesktop.org/drm/kernel.git tags/drm-next-2027-01-01
+
+for you to fetch changes up to 3cdc1429d35b9986c28708010e7d5f432b37286f:
+
+  Merge tag 'drm-intel-next-fixes-2026-12-31' of
+https://gitlab.freedesktop.org/drm/i915/kernel into drm-next
+(2027-01-01 08:21:14 +1000)
+
+----------------------------------------------------------------
+drm next fixes for 7.5-rc1
+
+xe:
+- dma-buf, prefetch and BO migration fixes
+- vm bind/unbind and user fence fixes
+- GuC PC frequency bounds fixes
+- vm/bo teardown ordering fixes
+- VF bo sleep evict fix
+- SVM get pages retry limit fix
+- parallel WQ snapshot fix
+- fix resume racing a pending suspend
+
+i915:
+- Sanity check GuC-reported hwconfig table size
+- Don't WARN for a missing DPLL0 override bit on SKL/derivatives
+- Validate the CPD entry offset before manifest read for huc
+- Validate the CPD entry offset before manifest read for gsc
+- Fix OOB access of reset_engine_count for compute class
+- Bump surface alignment to 32k on MTL for async flips
+- Fix error handling onion in intel_framebuffer_init()
+- Fix VSC DSP when PSR/PR is enabled
+- Avoid out of bounds access in pmdemand port clock readout
+- Fix HDR or eDP panels which use Intel AUX HDR
+
+nouveau:
+- add fuse clock enable fix for tegra
+- final tegra GV11B devicetree enable
+
+----------------------------------------------------------------
+Alan Previn (1):
+      drm/i915: Fix OOB access of reset_engine_count for compute class
+
+Ankit Nautiyal (1):
+      drm/i915/dp: Compute VSC SDP late
+
+Arun R Murthy (1):
+      drm/i915/display: Use crtc->pipe for pmdemand port clock readout
+
+Balasubramani Vivekanandan (3):
+      drm/xe/guc_pc: Make pc_get_max_freq return u32
+      drm/xe/guc_pc: Refactor pc_adjust_freq_bounds
+      drm/xe/guc_pc: Clamp the minimum frequency to RP0
+
+Baoli Zhang (4):
+      drm/xe: Reject binding a VM-private BO into another VM
+      drm/xe/sync: Do not WARN when a user fence address is not writable
+      drm/xe: Fix notifier_lock assert when unbinding a never bound userptr
+      drm/xe: Don't add fences to the BO of a never bound VMA on unbind
+
+Bommu Krishnaiah (1):
+      drm/xe/hw_engine_group: Fix resume racing a pending suspend
+
+Dave Airlie (4):
+      Merge tag 'drm-xe-next-fixes-2026-12-22' of
+https://gitlab.freedesktop.org/drm/xe/kernel into drm-next
+      Merge tag 'drm-intel-next-fixes-2026-12-24' of
+https://gitlab.freedesktop.org/drm/i915/kernel into drm-next
+      Merge tag 'drm-misc-next-fixes-2026-12-30' of
+https://gitlab.freedesktop.org/drm/misc/kernel into drm-next
+      Merge tag 'drm-intel-next-fixes-2026-12-31' of
+https://gitlab.freedesktop.org/drm/i915/kernel into drm-next
+
+Himal Prasad Ghimiray (3):
+      drm/xe/guc: Skip unallocated LRCs in exec queue snapshot
+      drm/xe/guc: Skip parallel WQ snapshot when LRC is unallocated
+      drm/xe/svm: Limit get_pages retries in the SVM page fault handler
+
+Jesus Narvaez (2):
+      drm/i915/huc: Validate the CPD entry offset before manifest read
+      drm/i915/gsc: Validate the CPD entry offset before manifest read
+
+Matthew Auld (6):
+      drm/xe/bo: check placement before early return in xe_bo_migrate()
+      drm/xe/dma-buf: keep non-p2p imported buffers in system memory
+      drm/xe/vm: make PREFETCH to TT sticky
+      drm/xe/dma-buf: propagate xe_bo_pin_external() errors
+      drm/xe/dma-buf: reject mapping VRAM-pinned BOs for non-p2p importers
+      drm/xe/vm: fix off-by-one in prefetch region assert
+
+Mikko Perttunen (1):
+      drm/nouveau/tegra: Add device tree compatible for GV11B
+
+Sanjay Yadav (2):
+      drm/xe/vm: Do the final GPUVM put from the VM destroy worker
+      drm/xe/bo: Put the parent BO and VM last in xe_ttm_bo_destroy()
+
+Sasha Levin (1):
+      drm/nouveau/tegra: Keep the fuse clock enabled while the GPU is power=
+ed
+
+Umesh Nerlige Ramappa (1):
+      drm/i915/guc: Sanity check GuC-reported hwconfig table size
+
+Ville Syrj=C3=A4l=C3=A4 (3):
+      drm/i915/cdclk: Don't WARN for a missing DPLL0 override bit on
+SKL/derivatives
+      drm/i915: Bump surface alignment to 32k on MTL for async flips
+      drm/i915/fb: Fix error handling onion in intel_framebuffer_init()
+
+Yitian Shao (5):
+      drm/i915/dp: Drop LSPCON check from intel_dp_has_gamut_metadata_dip()
+      drm/i915/dp: Attach HDR_OUTPUT_METADATA on eDP with TCON HDR support
+      drm/i915/display: Check gamut metadata DIP support in LSPCON HDR dete=
+ction
+      drm/i915/dp: Always write the HDR content luminance
+      drm/i915/display: Force a full modeset on HDR metadata change
+
+=C5=81ukasz Sobala (1):
+      drm/xe/pm: Keep BO eviction for VFs on non-hibernation sleep
+
+ drivers/gpu/drm/i915/display/intel_atomic.c        |  19 ++-
+ drivers/gpu/drm/i915/display/intel_cdclk.c         |  16 ++-
+ drivers/gpu/drm/i915/display/intel_dp.c            |  48 ++++++--
+ .../gpu/drm/i915/display/intel_dp_aux_backlight.c  |   9 +-
+ .../gpu/drm/i915/display/intel_dp_aux_backlight.h  |   3 +
+ drivers/gpu/drm/i915/display/intel_fb.c            |   2 +-
+ drivers/gpu/drm/i915/display/intel_lspcon.c        |   5 +
+ drivers/gpu/drm/i915/display/intel_modeset_setup.c |   6 +-
+ drivers/gpu/drm/i915/display/skl_universal_plane.c |   9 ++
+ drivers/gpu/drm/i915/gt/uc/intel_gsc_fw.c          |  27 ++++-
+ drivers/gpu/drm/i915/gt/uc/intel_guc_hwconfig.c    |  18 +++
+ drivers/gpu/drm/i915/gt/uc/intel_huc_fw.c          |  14 ++-
+ drivers/gpu/drm/i915/i915_gpu_error.h              |   2 +-
+ drivers/gpu/drm/nouveau/include/nvkm/core/tegra.h  |   1 +
+ drivers/gpu/drm/nouveau/nouveau_platform.c         |   8 ++
+ drivers/gpu/drm/nouveau/nvkm/engine/device/tegra.c |  22 +++-
+ drivers/gpu/drm/xe/xe_bo.c                         | 132 +++++++++++++++++=
+++--
+ drivers/gpu/drm/xe/xe_bo.h                         |   7 ++
+ drivers/gpu/drm/xe/xe_bo_types.h                   |   7 ++
+ drivers/gpu/drm/xe/xe_dma_buf.c                    |  42 ++++---
+ drivers/gpu/drm/xe/xe_guc_pc.c                     |  38 +++---
+ drivers/gpu/drm/xe/xe_guc_submit.c                 |  64 +++++++---
+ drivers/gpu/drm/xe/xe_hw_engine_group.c            |   4 +-
+ drivers/gpu/drm/xe/xe_pm.c                         |   6 +-
+ drivers/gpu/drm/xe/xe_pt.c                         |  17 ++-
+ drivers/gpu/drm/xe/xe_svm.c                        |   5 +-
+ drivers/gpu/drm/xe/xe_sync.c                       |   2 +-
+ drivers/gpu/drm/xe/xe_vm.c                         |  89 +++++++++++---
+ drivers/gpu/drm/xe/xe_vm.h                         |   6 +-
+ drivers/gpu/drm/xe/xe_vm_types.h                   |  15 ++-
+ 30 files changed, 524 insertions(+), 119 deletions(-)
