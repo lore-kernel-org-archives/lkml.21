@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798720788;
-	b=ghjixJjjkF7ckgKwY722YRuqTtCAcOvp3WgD3wjhwLkOTeRFE147VlQmFgxJ9WRlLscv
-	 4zeR6QPm9ngBcHIu27nv/jyj1iaKKKTWHxpzdgF7fNQi12C1QvFsJpaxT1L7JYWbIzMo/
-	 /613IuqfFnH8ewurG7pZSI1i3PVVYDabm0cOBbmRdw7QCpmV8YHcHX8T1Je7jqBQ/xuxP
-	 qSxJZNPYj6qCym5eDVPVzTgdhXMtx6vl/pT6513irMHiXtEud7t6672IPvAHBS4p7Fz/r
-	 r9i2USWfPKxSjJmo1zhB8nSCAJK9nCIyzq0HH4khbp+HxCFNYJFjNvBapIt8Ylv7Ixw==
+	t=1798720804;
+	b=yP0uqxqvzVS9e5svW2JqhgC2wXPglC3JHSV9niNyLS/pI7S75tMyyX21kszkVJMJjnuX
+	 WMfspV0cnJNx23sgV5U+2bjM9ikfwFg5BoQsMBxly4DImj+x6uINAQ/hMQzHMlL5qxwb0
+	 wpCde8YT8c4lMEUY49Y5EOYVHKsgW498enuqhoIcHOrxKUwAJlzZ/Tz1N4Bj6VYaCVAhc
+	 qD6MWi24pG9cjz00njRTt6q2e/b3Eki5oTmMn/4GwJ2bcEQ0igJDxLGOgTIs838bjJ/OH
+	 1fDSp52kp0bJofDp3heiNd/FW62MXjuBY4X6d4JvnFVd4rV3VeoZcv8J++HB9So/Ipw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798720788;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798720804;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=YDnJvsprzhVvOPaPxZ+gYIlBK444B08d/abyJgtz+FY=;
-	b=uue2ssM5/zNyV1D/i+zbY3gQO8x3QbRJDRRNSInSPGFjaus2stdNGSYWFr3M0HYhfeJb
-	 MP+9KMbcES34CCUNr+8sY8nr6SGrJnEjWlYF8n/bJ2cTb4o95Kj0vuKDplYN4azWM6/0D
-	 6Q3XqvDIJMdSZ5W13olk18YoO4WSYSsZY434SgxaXKyhnjf4zs9LirQarbYMZHtija49m
-	 wxNvdw+BzH5c2ENb4HJuI+7spX+rbrAGCW7Ac2BJAZHdObT3L9/w+7pVjggdajen/dtaj
-	 2f4fCRIC0jLf3O312C+KWeUbs5INTy9evbB9j27dedasyf5CV0T1I7erVN6q2qn1Wlg==
+	bh=3aRIq9/erw5X16M4QnaHySf4YDyfQQSGIsp/QYyUuw8=;
+	b=Qv/Ar1YPxPjwDYSYYa51lK9/1dMCAGO/YH6ZCm8wSK8pK9fXTKjBWaoyNpikzV7Ym7W8
+	 u4F2s4HwAiisrOGoAZS+sx76tEdASfe9EisegZuxV+P/pEYifjTri64NPXYg5WMTSRM3O
+	 fLyiMeGtCxf4y89UQivxC2pSsFyyI9W1ijmPCKAcvIpIVcmmU2JnW+Ylq2wcyooMnQeUH
+	 h9wKfakwkabETGzUzFFaA0fRtSZxm0HKLvNo3CuQbUMaCvsiz3vIVCniiVEz7oiB5QDmk
+	 XaXm2hvXPb68jmXBaFo6AGwVMepFiMaXea9TA/gzLoLhhNat4QvUjB9xurIqlzeFejQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rd4o6LF3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GMzGvnbP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF6CD606A31F;
-	Thu, 31 Dec 2026 12:39:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D25EF606A31F;
+	Thu, 31 Dec 2026 12:40:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rd4o6LF3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29FD21F000DA;
-	Thu, 31 Dec 2026 12:39:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GMzGvnbP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 880F41F000DA;
+	Thu, 31 Dec 2026 12:40:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798720787;
-	bh=YDnJvsprzhVvOPaPxZ+gYIlBK444B08d/abyJgtz+FY=;
+	s=k20260515; t=1798720804;
+	bh=3aRIq9/erw5X16M4QnaHySf4YDyfQQSGIsp/QYyUuw8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Rd4o6LF3EZNUgLRV0mhQ4QJM+iszIbOwjDU9tXI/GgAfpfkyYVTvaAXGYQR4PTprp
-	 FHOuHg/iz9cVrWSl/VyUsG7idPvmMRvmWRqKs9Fu8Ohfkxva71c8E8aPZs4Y58G5j4
-	 yVQ9DqO6aj2WsASC/BMHOzNEE3WnVWNuLVfMmRabPxK1B5CIDF1Lgn1sa+etkPlIr1
-	 qdJcSXiOBWbawFwc/gmCFP96rgT6+HYrSGwJGQ17nRh9g+cTj5vcVYg8kfu7/H8Pz5
-	 DuJcKSyD6kDQqEQ2V6ga2sYDaAi6G4fsm4rAff+V+vfe7S7nXm3x7Ig8Y2ffrFTbGG
-	 WRpYtzt3JXqAA==
+	b=GMzGvnbPC9OA/d1HASeqDGg1vGX2wKbL89IAoJGH9Wo5tZVnS+E9uxap6QtONe0pc
+	 KwY8nxBk69ZHLrIZiVFWPyDXBtlHxYhb8tvRDOhowT8ZxfQ0kBuQeydsNu7Beiqt4S
+	 GQ5s7X0zl2AOUr9PQ52LdJm7PGTduPS5/fUpiMwlshrAK4Oqt4ss4hJR7the5UdJQ0
+	 CPrwmgBQXMRyCrSLDcYXw1kYqxmSDYPYSQIhjUMcAWdISkM/m5AnjeO+VxqNRNqVaF
+	 AxfMdKUnexrE87qx2CGA0JmqiKcMhOsezJykk1GBfdwNTMd8q2GkEHy/ouBTIlx2HM
+	 WViLG0YkjpZxg==
 From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Jiri Olsa <jolsa@kernel.org>, Song Liu <song@kernel.org>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Yifan Zhang <yfzhang23@stu.pku.edu.cn>, Kees Cook <kees@kernel.org>, Menglong Dong <menglong8.dong@gmail.com>, linux-kernel@vger.kernel.org, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: [PATCH v3 10/26] fprobe: Fix 64-bit entry_data_size truncation in fprobe_init()
-Date: Thu, 31 Dec 2026 21:39:26 +0900
-Message-ID: <20261231121228.93954-11-mhiramat@kernel.org>
+Subject: [PATCH v3 12/26] fprobe: Deduplicate ftrace location addresses on registration
+Date: Thu, 31 Dec 2026 21:39:58 +0900
+Message-ID: <20261231121228.93954-13-mhiramat@kernel.org>
 X-Mailer: UndineD 0.1
 In-Reply-To: <20261231121228.93954-1-mhiramat@kernel.org>
 References: <20261231121228.93954-1-mhiramat@kernel.org>
@@ -61,50 +61,68 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-fprobe_init() stored ALIGN(fp->entry_data_size, sizeof(long)) in a
-signed int before comparing against MAX_FPROBE_DATA_SIZE. A large
-64-bit size_t value could truncate to a small or negative int and bypass
-the check. fprobe_fgraph_entry() similarly used int for data_size.
+Neither register_fprobe() (when alias symbols resolve to the same
+function) nor register_fprobe_ips()/register_fprobe_syms() deduplicated
+normalized ftrace_location() addresses. Inserting duplicate nodes into
+fprobe_ip_table caused the same fprobe's entry and exit handlers to fire
+multiple times per function call, and could abort filter removal on the
+registration error rollback path with -ENOENT.
 
-Use size_t for size and data_size, and reject
-fp->entry_data_size > MAX_FPROBE_DATA_SIZE before calling ALIGN().
+Sort and deduplicate the normalized ftrace_location() addresses in
+fprobe_init() before storing hlist_array->size.
 
 Fixes: 4346ba160409 ("fprobe: Rewrite fprobe on function-graph tracer")
 Cc: stable@vger.kernel.org
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 ---
- kernel/trace/fprobe.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ kernel/trace/fprobe.c | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
 diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
-index d84bfefff8b3..7e12d25286db 100644
+index d2ced7ad3657..f0db25f70565 100644
 --- a/kernel/trace/fprobe.c
 +++ b/kernel/trace/fprobe.c
-@@ -626,7 +626,7 @@ static int fprobe_fgraph_entry(struct ftrace_graph_ent *trace, struct fgraph_ops
- 	ret_ip = ftrace_regs_get_return_address(fregs);
- 	used = 0;
- 	rhl_for_each_entry_rcu(node, pos, head, hlist) {
--		int data_size;
-+		size_t data_size;
- 		void *data;
+@@ -942,6 +942,18 @@ static void fprobe_fail_cleanup(struct fprobe *fp)
+ 	fp->hlist_array = NULL;
+ }
  
- 		if (node->addr != func)
-@@ -947,11 +947,14 @@ static int fprobe_init(struct fprobe *fp, unsigned long *addrs, int num)
++static int fprobe_node_addr_cmp(const void *a, const void *b)
++{
++	const struct fprobe_hlist_node *na = a;
++	const struct fprobe_hlist_node *nb = b;
++
++	if (na->addr < nb->addr)
++		return -1;
++	if (na->addr > nb->addr)
++		return 1;
++	return 0;
++}
++
+ /* Initialize the fprobe data structure. */
+ static int fprobe_init(struct fprobe *fp, unsigned long *addrs, int num)
  {
- 	struct fprobe_hlist *hlist_array;
- 	unsigned long addr;
--	int size, i;
-+	size_t size;
-+	int i;
+@@ -974,6 +986,21 @@ static int fprobe_init(struct fprobe *fp, unsigned long *addrs, int num)
+ 		hlist_array->array[i].addr = addr;
+ 	}
  
- 	if (!fp || !addrs || num <= 0)
- 		return -EINVAL;
- 
-+	if (fp->entry_data_size > MAX_FPROBE_DATA_SIZE)
-+		return -E2BIG;
- 	size = ALIGN(fp->entry_data_size, sizeof(long));
- 	if (size > MAX_FPROBE_DATA_SIZE)
- 		return -E2BIG;
++	/* Deduplicate normalized ftrace locations to avoid duplicate callbacks. */
++	if (num > 1) {
++		int unique = 1;
++
++		sort(hlist_array->array, num, sizeof(hlist_array->array[0]),
++		     fprobe_node_addr_cmp, NULL);
++		for (i = 1; i < num; i++) {
++			if (hlist_array->array[i].addr !=
++			    hlist_array->array[unique - 1].addr)
++				hlist_array->array[unique++].addr =
++					hlist_array->array[i].addr;
++		}
++		hlist_array->size = unique;
++	}
++
+ 	fp->entry_data_size = size;
+ 	fp->nmissed = 0;
+ 	fp->hlist_array = hlist_array;
 -- 
 2.53.0
 
