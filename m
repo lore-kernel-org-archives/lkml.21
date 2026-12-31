@@ -1,92 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.157
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798678841;
-	b=AesRXi/xk9nZswX3a85JlCxhaaDkt027OtkxWSSh7/S0ARbtVA0W46M/kQnlaPpbrUOL
-	 +yk/+KjHZtfNsUuE7VSv9f5rkjYlJE7mp7j32sxZyNBp4mBa5qSFXxD5sUSFk7BU92BI6
-	 Aa52PgVtdcBx90s1MoXNI0kYLcgt5gT1+M8UUzUxLhEjuYJ3WZRQjOBAgz6dP47kj6x35
-	 eKryriJC5aDQcWpHpjGQ++1nHJFKsMt48A2NAnxioTxCMPBujFcYcEygssp+cUa8S/vFU
-	 2ZBiI4y5olIrV9RFE9IxJ4NOsOWoa5Bp8VMqBVFBqvIadaDNrgwkYL3SxyZqR/V6xNA==
+	t=1798679240;
+	b=b8u2xvS6kVPteFLMUgUnOWcMWS+rPnTwESbyqR8i00Vc+OMXX15/OeUe/JEkp0F1Agdi
+	 LJVIkn6yYqGTdtYnRgJPAp58hGDTfAVNElKylOVQptP9B6rQCGSuo97mza7jL7JewT8uw
+	 VwPongdH5kWJcniZoH2cdlHG0NADjXN9eAWfjWnJFtaKy03DKZydsQNiBEUCQsGhb8MUC
+	 0ATa3z7+qUEDZOeap46UCZQzMDz7ZBYJ5k5mXYQnzDUB5G3+f3F+SZQHRYlLgkZNPyKUp
+	 Ud3KayKibfvlczeKSEWTTqCCBB9r21cWhKTMexD7aHx5/sf+MVVj+5aS6+gpsXEE6vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798678841;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:
-	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
-	 Content-Type;
-	bh=UiE7YEwPLlPsxVtfLPu3C+Nck8f8dhyU9tYxUjQ4tII=;
-	b=SonKMioBv6SAwRdeNlp1ssR8CQcJysJDt5zxU0A6gpe0FhPK+bIszn4gzJhWRqV3Rv3E
-	 P1rAdz0GxagnHPMTEhCQoejxLUnuAcTxCYMRX3drlsaVeVNzOzyleehjBDLvegjloY0ux
-	 ElUL+bSEQx0lvBpDS7hUGiDc5j15+p3xb+jXbyybaZh0rA8hK3HYE9/01v9GuYbHUbgO4
-	 i5xsxP2ovMhTbkdRaHtAsAvajbIzH+c5cxGe9koB4Hu/bXhUJy0nmEi2sWikMY/HDNLts
-	 zMVnlWD8890dAon0KZ9ZYgIQYkNCodz+ARNXBTfQ26bbBa4ijS+rDNtU9R68MAsiodw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798679240;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=qXd3atpna6kCzIzJdOgjf3dSbIVfHszHwwyP6nznra4=;
+	b=DUGmaKf67t5xYpYC0Txh+8g5ccGrsWgD1SnoZHsLK7Vr3wQF7sKnRVu7M60O0+F8xtq3
+	 S9omeRSpk0BUKBuRQyBHU8ey7FvPK7FHikXPJNd5gYif2awSzg4HM5oyuW3pglncxqZu+
+	 AP/BwMBgFLHoUWh1IOXQoU7eFAqvqYFKIcwxRp4CbYSGHlwNIYJt1b2QBq3ffK+Pn6F+z
+	 psdYBkyvw6CQIAbTlCGzFMVj6lbMBrucAn4cVd6f/mjn63hESyPig9z9HHCDgzG0yikg5
+	 fmD7MBgMYrP0h2vETqUgNLp0lgKfUFZwMaCD5G4U1ETJ45zsCo+/ji+Ki51FyAkz3IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2N6peizA;
-	arc=none smtp.remote-ip=103.168.172.157
-Received: from fhigh-a6-smtp.messagingengine.com (fhigh-a6-smtp.messagingengine.com [103.168.172.157])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AF2D606A31F;
-	Thu, 31 Dec 2026 01:00:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AF2D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=SQcxFGab;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id ADE22606A31F;
+	Thu, 31 Dec 2026 01:07:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADE22606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2N6peizA
-Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 88A9F14001A3;
-	Wed, 30 Dec 2026 20:00:39 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-08.internal (MEProxy); Wed, 30 Dec 2026 20:00:39 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798678839; x=1798765239; bh=UiE7YEwPLlPsxVtfLPu3C+Nck8f8dhyU9tY
-	xUjQ4tII=; b=2N6peizA3smvN5gOhaLiOzXACngWQo6xUJR0v24aFH7UUL/jsKc
-	NFN7gyPtk8mJKuJORwOoR9vhhtV/rs7AqFs2IRFAeDkhwotqhTRhTsUIeDqJ9bcv
-	oFHRCNJzPWhyat2hFkvfzw7HlQSqPkM+7taq24EN6cop/b+vkOnvrCzxAuB0OA0u
-	bWLxz+7jAlbV0YRqcGdcu5lAdyWdmSpb2NP1A8i/dFpo7/Jn7kFgNIhWnJjTdjoQ
-	1lqyapvUQpctfPqFw+4SL5/htib0SU/ggvwbcWhKTG16Ng4q1pfR2X4A4cnp8eiq
-	wVdojy7TdQyAgxTg2YS9o8wDGod5LgQHPQQ==
-X-ME-Sender: <xms:N6k1a37dZ6gir952o_iXrEk9539tuUjmRrCpN5Fpd_kvx2gAXE4uFA>
-    <xme:N6k1a4vtkTbSmgwwbUaUlmZl4XQjRpigFY_pQpbh2_3ielDKHfMnpDR4F_j9hT1Im
-    k74fIQfJV6Dv7tdFfljUiH5_fGt9wLiG3KwtvNpovlK3gklo-mWBGuFzQ>
-X-ME-Received: <xmr:N6k1a50_AqbnOQp18yKUeG1rPAKSZSXPHhDUhekjr1x6WcMFBlBBguxE9qIbNnEsvALqTfJkIuCzD3C8Nzi4_VfPSZFwm9tr6Y8>
-X-ME-Proxy-Cause: dmFkZTG0I0lEpRT1K2VERK7soFJ/+cYtGsSU+mZw/NE20q5JBeDeO081PlgLRAVEsoJzl6
-    X1NwK5G9X5+zXeuftWSA/GiY1d0ATiUouiypJxmfjmPKoTcW2uTZ3eiNI/sihI4S2wLgKu
-    GT+q1Gk98qRUOdCJVIUtrnTYVyvUV3c90wIve1W7G5I5byG1FJc1yRtF9v3/xWBwSIcB15
-    UCYS++7qSuOZ0tTxB88AVOArZzhHeolZKAmp9Qikelys8RXRik+goO65SVNcLXlz82nkVy
-    xoa0IQA+Mw2n5NfwCp0/F3HhRblIrtiI+jSABViWdyJG3+BFut3NxS4qF6UQLMTiZQGPda
-    oRg9aUCLMciJFRmwdK2vux9P7/hUPKzsPOlegezhHYCGbfHhDoAjeA2YJQvn9OptNSn61m
-    eHF5KpdLKRxWb012BxOf3Nf4ifDn2kOd6MUCaqMtS6Gw99glur1aHD7catoFTp0mQgmqwX
-    mPcsSp6pg/DYYH3iNOsVZ9Iwaeg3rTS7L8mpdjGfyTjU+hLN1hXT/4lumau6G1YHfZrwQ8
-    Lo0NYEA44/Li2Ra6uRvDBXYbdTJIF25u5st/7IfQuZvSLTN0GthrjWm6Nom0f+HqjoJjHH
-    Oh1WXPx0C/vynm+LOmAamEGNiobSJXbPstzRPiZ4vfCi2QpNLDbPJJ7E5bQg
-X-ME-Proxy: <xmx:N6k1axphhrGP2PDfRfD8wcdNMAIzRzFHfvSkm_FI4CMDoExkc_G6Aw>
-    <xmx:N6k1a5JK96ckvaR1jk7U4hexealnZBWIoyTdPpsaXcx2Sg5ewfGgew>
-    <xmx:N6k1a9S94DYszcG-5enKbNke6kilD5Wb78PQkfPuBK26RqesBIcKFQ>
-    <xmx:N6k1axNZRum3VUV9l8wDTZq7rSHi1LrKzn69r3IniYJ7Ox5iXY06qw>
-    <xmx:N6k1azpSlCP9IW8VFq_rY8dUv6xk2tXhy6ICmzSz9-DrGyCzLaLumXXI>
-Feedback-ID: i58a146ae:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 30 Dec 2026 20:00:37 -0500 (EST)
-Date: Thu, 31 Dec 2026 12:00:38 +1100 (AEDT)
-From: Finn Thain <fthain@linux-m68k.org>
-To: Yuansheng Yang <0xbeac@gmail.com>
-cc: Andrew Lunn <andrew+netdev@lunn.ch>, 
-    "David S. Miller" <davem@davemloft.net>, 
-    Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
-    Paolo Abeni <pabeni@redhat.com>, Geert Uytterhoeven <geert@linux-m68k.org>, 
-    netdev@vger.kernel.org, linux-m68k@lists.linux-m68k.org, 
-    linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net v2] net: macmace: free IRQs and DMA rings in
- mace_close()
-In-Reply-To: <20261230071235.1412991-1-0xbeac@gmail.com>
-Message-ID: <a365e915-a94c-bc1b-ce3d-bb627713b25d@linux-m68k.org>
-References: <20261230071235.1412991-1-0xbeac@gmail.com>
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=SQcxFGab
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=qXd3atpna6
+	kCzIzJdOgjf3dSbIVfHszHwwyP6nznra4=; b=SQcxFGabUCKjQeAy3wYXxzMLYj
+	kStBmntMF3v1tfg+MVsvchgFVwJEbZq2gzSozGajuGX15lzf/ZlQR/htYriVgzzS
+	TOjHfv4bAV3V4JC2RVJA8Ny/CEqmUK9ABl0IV2lL2vq2zYqpOkIhYf4XbGYjCOKR
+	82IHqGIgHksalmZ4Q=
+Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.188.54])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgCHEkfCqjVrv2SxAQ--.4084S2;
+	Thu, 31 Dec 2026 09:07:14 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: andersson@kernel.org,
+	konradybcio@kernel.org
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	abelvesa@kernel.org
+Subject: [PATCH 1/2] arm64: dts: qcom: sm8750-lenovo-elden: add board power and UFS
+Date: Thu, 31 Dec 2026 09:07:13 +0800
+Message-ID: <20261231010714.1304880-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,63 +63,568 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgCHEkfCqjVrv2SxAQ--.4084S2
+X-Coremail-Antispam: 1UD129KBjvAXoW3ZFW8GFW5ur4fGr45JF1UKFg_yoW8Ww1Uto
+	Z7trWFvFWUua4fGr1ktrZrAwn7Xry8XanIvFZ8Gas5uF1rAw12ka1Yy3WjqF17Wr1UKr4r
+	Jas5AFyUG347C398n29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UjIYCTnIWjp_UUUYc7k0a2IF6w1UM7kC6x804xWl14x267AKxVW8JVW5JwAFc2x0
+	x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj4
+	1l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0
+	I7IYx2IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwV
+	C2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
+	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr
+	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxkF7I0En4kS14v26r1q6r43
+	MxkIecxEwVAFwVWkMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I
+	0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWU
+	tVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcV
+	CY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAF
+	wI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJVW8JbIYCTnIWIevJa73UjIFyTuYvj
+	xU2IJPDUUUU
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARERB2s0Qqi9-AA1sH
 
+The initial board description left out the PMICs, so the RPMh regulators
+and the UFS controller had no supplies to reference.  Add the PMIC files,
+the apps_rsc regulator banks, vph_pwr, and the UFS host controller and
+PHY with their supplies and reset.
 
-On Wed, 30 Dec 2026, Yuansheng Yang wrote:
+ABL requires the chosen node to exist to boot, so add an empty one.  The
+camera PMIC inputs keep their placeholder fixed regulator because the
+board wiring is not documented.
 
-> mace_open() requests dev->irq and mp->dma_intr and allocates mp->tx_ring
-> and mp->rx_ring via dma_alloc_coherent(), but mace_close() does not free
-> them. Instead, mac_mace_device_remove() unconditionally calls free_irq()
-> and dma_free_coherent() for both rings.
-> 
-> Removing a device that was never opened frees unrequested IRQs and NULL
-> DMA buffers. If mace_open() fails to allocate mp->rx_ring, its error path
-> frees mp->tx_ring and both IRQs without clearing mp->tx_ring, so
-> mac_mace_device_remove() later double-frees them. Re-opening after close
-> also fails request_irq() with -EBUSY.
-> 
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  I
+reviewed every line, checked every quoted claim against the tree, and
+take responsibility for the content.
 
-Thanks for fixing that bug.
+ .../boot/dts/qcom/sm8750-lenovo-elden.dts     | 494 +++++++++++++++++-
+ 1 file changed, 489 insertions(+), 5 deletions(-)
 
-> Move the free_irq() and dma_free_coherent() calls back into mace_close()
-> and clear the ring pointers and DMA addresses after freeing. Allocate
-> the DMA rings and disable PSC DMA before requesting IRQs in mace_open(),
-> and call mace_dma_off() again after free_irq() in mace_close(), so an
-> in-flight or early mace_dma_intr() cannot access unallocated or freed
-> rings or re-enable RX DMA into buffers about to be freed. Also pair
-> netif_start_queue() in mace_open() with netif_stop_queue() in
-> mace_close() so the TX queue does not remain stopped across reopen if
-> closed while a frame was in flight.
-> 
-> This issue was discovered by static analysis and verified by manual code
-> inspection; it was not dynamically triggered. The fix was compile-tested
-> with m68k-linux-gnu-gcc 15.2.0 using mac_defconfig with CONFIG_MACMACE=y
-> (`make ARCH=m68k W=1 drivers/net/ethernet/apple/macmace.o`, 0 warnings),
-> and was not tested on physical Macintosh hardware.
-> 
+diff --git a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+index 73f4452f46120..bdff3573b112c 100644
+--- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
++++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
+@@ -6,13 +6,27 @@
+ /dts-v1/;
+ 
+ #include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/regulator/qcom,rpmh-regulator.h>
+ #include "sm8750.dtsi"
++#include "pm8550.dtsi"
++#define PMK8550VE_SID 8
++#include "pm8550ve.dtsi"
++#include "pmih0108.dtsi"
++#include "pmk8550.dtsi"
++#include "sm8750-pmics.dtsi"
+ 
+ / {
+ 	model = "Lenovo Legion Y700 Gen4";
+ 	compatible = "lenovo,elden", "qcom,sm8750";
+ 	chassis-type = "tablet";
+ 
++	/* ABL requires the chosen node to be present to boot. */
++	chosen {
++		#address-cells = <2>;
++		#size-cells = <2>;
++		ranges;
++	};
++
+ 	clocks {
+ 		xo_board: xo-board {
+ 			compatible = "fixed-clock";
+@@ -45,11 +59,18 @@ bi_tcxo_ao_div2: bi-tcxo-ao-div2-clk {
+ 		};
+ 	};
+ 
+-	/*
+-	 * VSYS of the camera PMIC is the always-on system rail of the tablet.
+-	 * The SPMI PMICs that generate it are not described yet, so it is
+-	 * modelled as a fixed regulator without a voltage constraint.
+-	 */
++	vph_pwr: regulator-vph-pwr {
++		compatible = "regulator-fixed";
++
++		regulator-name = "vph_pwr";
++		regulator-min-microvolt = <3700000>;
++		regulator-max-microvolt = <3700000>;
++
++		regulator-always-on;
++		regulator-boot-on;
++	};
++
++	/* Placeholder for the camera PMIC inputs; the board wiring is not documented. */
+ 	wl2868c_vsys: regulator-vsys {
+ 		compatible = "regulator-fixed";
+ 		regulator-name = "wl2868c_vsys";
+@@ -127,3 +148,466 @@ camera_pmic_default: camera-pmic-default-state {
+ 		bias-disable;
+ 	};
+ };
++
++&apps_rsc {
++	regulators-0 {
++		compatible = "qcom,pm8550-rpmh-regulators";
++
++		vdd-bob1-supply = <&vph_pwr>;
++		vdd-bob2-supply = <&vph_pwr>;
++		vdd-l1-l4-l10-supply = <&vreg_s3g_1p8>;
++		vdd-l2-l13-l14-supply = <&vreg_bob1>;
++		vdd-l3-supply = <&vreg_s7i_1p2>;
++		vdd-l5-l16-supply = <&vreg_bob1>;
++		vdd-l6-l7-supply = <&vreg_bob1>;
++		vdd-l8-l9-supply = <&vreg_bob1>;
++		vdd-l11-supply = <&vreg_s7i_1p2>;
++		vdd-l12-supply = <&vreg_s3g_1p8>;
++		vdd-l15-supply = <&vreg_s3g_1p8>;
++		vdd-l17-supply = <&vreg_bob2>;
++
++		qcom,pmic-id = "b";
++
++		vreg_bob1: bob1 {
++			regulator-name = "vreg_bob1";
++			regulator-min-microvolt = <3008000>;
++			regulator-max-microvolt = <4000000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_bob2: bob2 {
++			regulator-name = "vreg_bob2";
++			regulator-min-microvolt = <2704000>;
++			regulator-max-microvolt = <3008000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l1b_1p8: ldo1 {
++			regulator-name = "vreg_l1b_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l2b_3p0: ldo2 {
++			regulator-name = "vreg_l2b_3p0";
++			regulator-min-microvolt = <3008000>;
++			regulator-max-microvolt = <3048000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l4b_1p8: ldo4 {
++			regulator-name = "vreg_l4b_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l5b_3p1: ldo5 {
++			regulator-name = "vreg_l5b_3p1";
++			regulator-min-microvolt = <3100000>;
++			regulator-max-microvolt = <3148000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l6b_1p8: ldo6 {
++			regulator-name = "vreg_l6b_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <3008000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l7b_1p8: ldo7 {
++			regulator-name = "vreg_l7b_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <3008000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l8b_1p8: ldo8 {
++			regulator-name = "vreg_l8b_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <3008000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l9b_2p9: ldo9 {
++			regulator-name = "vreg_l9b_2p9";
++			regulator-min-microvolt = <2960000>;
++			regulator-max-microvolt = <3008000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l10b_1p8: ldo10 {
++			regulator-name = "vreg_l10b_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l14b_3p2: ldo14 {
++			regulator-name = "vreg_l14b_3p2";
++			regulator-min-microvolt = <3200000>;
++			regulator-max-microvolt = <3200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l15b_1p8: ldo15 {
++			regulator-name = "vreg_l15b_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l16b_2p8: ldo16 {
++			regulator-name = "vreg_l16b_2p8";
++			regulator-min-microvolt = <2800000>;
++			regulator-max-microvolt = <2800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l17b_2p5: ldo17 {
++			regulator-name = "vreg_l17b_2p5";
++			regulator-min-microvolt = <2504000>;
++			regulator-max-microvolt = <2504000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++
++	regulators-1 {
++		compatible = "qcom,pm8550ve-rpmh-regulators";
++
++		vdd-l1-supply = <&vreg_s7i_1p2>;
++		vdd-l2-supply = <&vreg_s1d_0p97>;
++		vdd-l3-supply = <&vreg_s1d_0p97>;
++		vdd-s1-supply = <&vph_pwr>;
++		vdd-s3-supply = <&vph_pwr>;
++		vdd-s4-supply = <&vph_pwr>;
++
++		qcom,pmic-id = "d";
++
++		vreg_s1d_0p97: smps1 {
++			regulator-name = "vreg_s1d_0p97";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <1100000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_s3d_1p2: smps3 {
++			regulator-name = "vreg_s3d_1p2";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1300000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_s4d_0p85: smps4 {
++			regulator-name = "vreg_s4d_0p85";
++			regulator-min-microvolt = <500000>;
++			regulator-max-microvolt = <1036000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l1d_1p2: ldo1 {
++			regulator-name = "vreg_l1d_1p2";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l2d_0p88: ldo2 {
++			regulator-name = "vreg_l2d_0p88";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <912000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l3d_0p88: ldo3 {
++			regulator-name = "vreg_l3d_0p88";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <920000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++
++	regulators-2 {
++		compatible = "qcom,pm8550ve-rpmh-regulators";
++
++		vdd-l1-supply = <&vreg_s1d_0p97>;
++		vdd-l2-supply = <&vreg_s7i_1p2>;
++		vdd-l3-supply = <&vreg_s3g_1p8>;
++		vdd-s5-supply = <&vph_pwr>;
++
++		qcom,pmic-id = "f";
++
++		vreg_s5f_0p5: smps5 {
++			regulator-name = "vreg_s5f_0p5";
++			regulator-min-microvolt = <500000>;
++			regulator-max-microvolt = <1000000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l1f_0p88: ldo1 {
++			regulator-name = "vreg_l1f_0p88";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <920000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l2f_1p2: ldo2 {
++			regulator-name = "vreg_l2f_1p2";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l3f_1p8: ldo3 {
++			regulator-name = "vreg_l3f_1p8";
++			regulator-min-microvolt = <1800000>;
++			regulator-max-microvolt = <1800000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++	};
++
++	regulators-3 {
++		compatible = "qcom,pm8550ve-rpmh-regulators";
++
++		vdd-l1-supply = <&vreg_s1d_0p97>;
++		vdd-l2-supply = <&vreg_s3g_1p8>;
++		vdd-l3-supply = <&vreg_s7i_1p2>;
++		vdd-s1-supply = <&vph_pwr>;
++		vdd-s3-supply = <&vph_pwr>;
++
++		qcom,pmic-id = "g";
++
++		vreg_s1g_0p5: smps1 {
++			regulator-name = "vreg_s1g_0p5";
++			regulator-min-microvolt = <300000>;
++			regulator-max-microvolt = <700000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_s3g_1p8: smps3 {
++			regulator-name = "vreg_s3g_1p8";
++			regulator-min-microvolt = <1856000>;
++			regulator-max-microvolt = <2000000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_LPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_s4g_0p75: smps4 {
++			regulator-name = "vreg_s4g_0p75";
++			regulator-min-microvolt = <300000>;
++			regulator-max-microvolt = <900000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l1g_0p91: ldo1 {
++			regulator-name = "vreg_l1g_0p91";
++			regulator-min-microvolt = <912000>;
++			regulator-max-microvolt = <936000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l2g_1p8: ldo2 {
++			regulator-name = "vreg_l2g_1p8";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1860000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l3g_1p2: ldo3 {
++			regulator-name = "vreg_l3g_1p2";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1256000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++
++	regulators-4 {
++		compatible = "qcom,pm8550ve-rpmh-regulators";
++
++		vdd-l1-supply = <&vreg_s7i_1p2>;
++		vdd-l2-supply = <&vreg_s7i_1p2>;
++		vdd-l3-supply = <&vreg_s1d_0p97>;
++		vdd-s7-supply = <&vph_pwr>;
++		vdd-s8-supply = <&vph_pwr>;
++
++		qcom,pmic-id = "i";
++
++		vreg_s7i_1p2: smps7 {
++			regulator-name = "vreg_s7i_1p2";
++			regulator-min-microvolt = <1224000>;
++			regulator-max-microvolt = <1340000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_s8i_0p9: smps8 {
++			regulator-name = "vreg_s8i_0p9";
++			regulator-min-microvolt = <900000>;
++			regulator-max-microvolt = <972000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l1i_1p2: ldo1 {
++			regulator-name = "vreg_l1i_1p2";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l2i_1p2: ldo2 {
++			regulator-name = "vreg_l2i_1p2";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l3i_0p88: ldo3 {
++			regulator-name = "vreg_l3i_0p88";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <912000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++
++	regulators-5 {
++		compatible = "qcom,pm8550vs-rpmh-regulators";
++
++		vdd-l1-supply = <&vreg_s1d_0p97>;
++		vdd-l2-supply = <&vreg_s7i_1p2>;
++		vdd-s2-supply = <&vph_pwr>;
++		vdd-s3-supply = <&vph_pwr>;
++
++		qcom,pmic-id = "j";
++
++		vreg_s2j_1p1: smps2 {
++			regulator-name = "vreg_s2j_1p1";
++			regulator-min-microvolt = <1000000>;
++			regulator-max-microvolt = <1100000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_s3j_1p1: smps3 {
++			regulator-name = "vreg_s3j_1p1";
++			regulator-min-microvolt = <1000000>;
++			regulator-max-microvolt = <1100000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l1j_0p91: ldo1 {
++			regulator-name = "vreg_l1j_0p91";
++			regulator-min-microvolt = <880000>;
++			regulator-max-microvolt = <920000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++
++		vreg_l2j_1p2: ldo2 {
++			regulator-name = "vreg_l2j_1p2";
++			regulator-min-microvolt = <1200000>;
++			regulator-max-microvolt = <1200000>;
++			regulator-initial-mode = <RPMH_REGULATOR_MODE_HPM>;
++			regulator-allow-set-load;
++			regulator-allowed-modes = <RPMH_REGULATOR_MODE_LPM
++						   RPMH_REGULATOR_MODE_HPM>;
++		};
++	};
++};
++
++&ufs_mem_phy {
++	vdda-phy-supply = <&vreg_l1j_0p91>;
++	vdda-pll-supply = <&vreg_l3g_1p2>;
++
++	status = "okay";
++};
++
++&ufs_mem_hc {
++	reset-gpios = <&tlmm 215 GPIO_ACTIVE_LOW>;
++
++	vcc-supply = <&vreg_l17b_2p5>;
++	vcc-max-microamp = <1300000>;
++	vccq-supply = <&vreg_l1d_1p2>;
++	vccq-max-microamp = <1200000>;
++
++	status = "okay";
++};
+-- 
+2.53.0
 
-I can test patches for this driver on the relevant hardware. But I have a 
-couple of questions.
-
-> Fixes: 8b6aaab8c8bd ("m68k: macmace fixes")
-> Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
-> ---
-> v2:
->   - Add m68k maintainers (Finn Thain, Geert Uytterhoeven) and linux-m68k
->     to recipients.
->   - Disable PSC DMA before request_irq() in mace_open() and again after
->     free_irq() in mace_close() so mace_dma_intr() cannot leave DMA active
->     on freed rings (Sashiko).
-
-This patch adds a redundant call to mace_dma_off() in mace_close().
-Also, the existing driver does so in mace_open(), so I'm not sure what 
-you're trying to say here. I can't find a review from sashiko-bot.
-
->   - Allocate tx_ring and rx_ring before request_irq() in mace_open() and
->     clear *_ring_phys on teardown so an early DMA IRQ cannot see stale or
->     NULL rings, and unwind in reverse order on failure.
-
-The physical addresses are used by the chip not the interrupt handlers. 
-How does clearing *_ring_phys help when there is no NULL check? I don't 
-get it.
