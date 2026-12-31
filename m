@@ -1,101 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798738880;
-	b=aTLNJB6Rz3yNSqvIS+SRZdOCZrQbePlR9yf0pVSuuaRKT0lNSiq5bcPmO033vTlgh2Xr
-	 qXIY46ydyVx645ZjJELk9kIQp3xYj5vj5PHM6nYuahR3yrybBITOduCinrIbWtQEw5Wir
-	 Zvzw6A7ImV2CKUz82Rmu5vd2IYz5R0UIZ+8CQYLd3kThEm+mwHozOnNYRAHMEMvqHxVwL
-	 mugri08+mvBFYtSshNDIgxpFxyqmg/p+FcXN8JJpi1hZTBMOuk8i+YfKwJh50adCBsw1u
-	 2LkrwIajXggFAIekRV83g7cHpuFH7sqiRu1f7XqOudJgxPQXak89Me6MQ1yOKWM88Qw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798738880;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798739022;
+	b=mXL5As1xT22UTxyWx5MjN6mpomhmK5JlHVljb4F5lXT5jtIAHmg4jv5003bBvBxsMyae
+	 /mq8NYjVz4CLcH+x3+nXz/crSryCCuaGpSpenN0MdBfsm/akVi5Voi45LhJ0LF4X9dRBT
+	 EJfxqNftQ+KpQimsBLdOJepgLSrT6IjonpgAOfuHoZblBOdP8QKYsN2Dj5F9LBw3z7vyy
+	 2SZsj50PAqOPHz/BIJeyczm66OTgZP6V8Gs0RT7NgXqfAygGXwoe1HqPQAdMkVy1Ug8jM
+	 igthv/2SzxjfeGsVT2cVB9n9l1UckMuEpjGvyzg0NqQTeFxAKYytux2sPII1gp6rnzg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798739022;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=fvw1RcCnGgLTQe7qytTKuGnLneJ2sjsWKlT5K49kvwg=;
-	b=TElRJTYBvb5J8ZJZ2cWe7lt/RwzQ8JPrsmR0R6wzrSLZV1yW/OT4kiMipeImpMywj9sE
-	 DZKt9FK6m9uOSZmLaMJLoPnz7eRnPCdPHFITJiqj1fEFSvkNI1JhYLi2RW+nWX2SyI/Hv
-	 7S8/u5jETkWwV3otqdkTi3uzZ20IoCg3MxjnROdK0+8/bRsdULbd+ZNOWnh+E9PrK5R7C
-	 qyhGt+z1Rfrz1wRIkcs9kLCXPCQNKfwKGojnegCBVbLj2qRuQH9EiNJ/oMj5wvFYjP5iP
-	 xP9xeN4h/0iDbdIqcdvMIdk20PqM889mA0Yml4FsD1S6DfyvNRG0WkWJRm+hIGA74lg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ZGA1boMpqP0NaClrTcbssstQvXzve+ebzKLcrAi0GhY=;
+	b=lMCP+f4ccF9vKMe9JEApoJiJSJSfFPwiJMwW1PRf32RICtc99OAUrKGz1yCEky2UcWP0
+	 +gZpZCRHE+qK58TPP+vvz/9LztJwRhPtCYo67Pn+5VOAfYk0aAjgghhKKP/0fUpJfdTL2
+	 t9T76yQ2hJKNOx4jJp5PoPQUn5Ep1/BYoMfMXdptx9dJ4Vu8QeTfM9QYSU9sMisbf2utE
+	 9SONrlWTt0Z3ccH9tntxuAZPkbmQm49umvIuWzCcn48Yj6ClvjNE7tsTjlZ+h0mnGZxaB
+	 4qvtf1dJBFQrv1fq9ozCnf0Y4NEgcRDFNXSEUHH/tuXS5LVcgRAwqiX1Pn7C/aZk/EQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xPo4wWJi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0VaUz7Qo;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D7BC606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 17:41:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D7BC606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 088BB606A684
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 17:43:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 088BB606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xPo4wWJi
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6e37784cd88so261432a12.1
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 09:41:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798738879; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RQvDaCAW0M9sCupkduGHlvEl+X7PSAoPYM/jcZ7eUGqSkvPAxdtGxXwUXh0mFP1ctm
-         LQoHxpGcHRwfL9c2Mal5YPgkQPZluG81V4w2FUCvhrLBLLPWxm8rj9DNNHKKOghAqvrc
-         EvO3QvG8J6knBQtxSbO9Gn9tn2dWs81p/9UdsH8vX40mpIiZG1BPE+d1ziaUvSV3ADY8
-         KO4S0OC+Jb6fXUMpZetVUHOIPN3bIyn7RYTdGk7L5ngrx6cn4kLgEgQP/r2jmlvBvcBi
-         B3CswcVV20LfllGoabu3tVNBlSC10TDfZByPEM4NwXBBff5Z46zXyK44K2FNnqT36Hvl
-         ak2Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=fvw1RcCnGgLTQe7qytTKuGnLneJ2sjsWKlT5K49kvwg=;
-        fh=imqBfxKqJqOHwvnSLvwenPXpVvOrMIF5ma3mKkFHTr8=;
-        b=B2287UI+XH1CKlqTciwo/xZvfDW/eSJIwPB6Ej/PmSYpCbCEHeq3yWru2QCVUwXYyu
-         quokIUv53vEXfYfmKlh5n8oX5XTT0uWyRkY3srtsajc9CknEgf2uLSARW7oidpD95EWD
-         /cjLG9CU4eHgHf21EF75VUNZTtWNSSzS5CeORX/XXvM/1SxsHxwhrCyI3Rl4AWh4jPLY
-         515yFNZqQd/HQzdSZ8JM6dgvieRx7ZxX+JjnamTsFdmloe4AGPNw10zNclipYn52acMg
-         QlxmjoIuh6GoXYidhcZv0gPKsz51KfbovjKqzL3M07jpBAuwZs5tqqw0Xaz4sS3vVSj9
-         IjCw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0VaUz7Qo
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4ef23c94113so4881094f8f.1
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 09:43:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798738879; x=1799343679; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fvw1RcCnGgLTQe7qytTKuGnLneJ2sjsWKlT5K49kvwg=;
-        b=xPo4wWJiFnzTOsju+G5zEluQGF3sJ43lS/QAIMpBeRkLKfGzl+a5uA08gu49KrhBVC
-         5YNPi26QNUss0V0hET0wWjGDGwIG5/t5QQJsdd/F3XxGWXQHw1wVr3YJ4CVEuWM2gq7G
-         eHLUCK+azgMw6IZaP88x3MNBytthMYLiGt0LsVxpqFKQWyd2QHuJhqwJDCL+QYHdgl8R
-         ZbMSJ1I6Dtumaf2b6GlCXQZzjmP0j/x7Nv06iS7DPdy7/H3AYfq5pTYN8XGFaNIJxMVq
-         eTDcrkVHE0CoNp7s74gwRB4UbDZQ2GAkA4GO1RySsw3nmZboLiLKrb5qSeIMKSMMXIt0
-         Up8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798738879; x=1799343679;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798739020; x=1799343820; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fvw1RcCnGgLTQe7qytTKuGnLneJ2sjsWKlT5K49kvwg=;
-        b=zUb6+d24X4MQRzHAYkMlURorSn25s/jetlycL4WVw0jIE9yboHpnGOxvJHkYpepp8C
-         DgRzzrkc1wU6V0TCkURXazhqcTFebs+LPvenSo3FF0MvdTGkd3W0EmxTVTHuRmRiX/Gn
-         5gYrW3bnwwYxNfrOHkWOAQSkLZ4ZDSijPSZ+AUQVk3pEMR8MgZr6VuvDzVCdda1kwsBQ
-         hz6cQ1WPVvFsGRcJjoUp3ICIjv4RBVY+PplFr9dqG+FzAickipbpIgeScl/yWqwZZDHi
-         +OouQpemogeTgfxxdTiim5A7Tm3ojTD1yY/Kr4u3Zjg1Ju2rWNPBa/6cazcATIpOLd7V
-         E0qQ==
-X-Forwarded-Encrypted: i=1; AL+hErFwdVSpCe8jgN/FnhN8FgoDIroGSNX8mTNA0+mfktfPfLwpgryQhPPnG/hYEpeYn64UAJm0JAvSoRB4tw8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHgF3x6FWpGMmMsIsX2UvKYEp2Z0zu2yEWYdYhw0PnChFR7hE6c
-	LHXggKA85+0cumogdMT2jlPTHTBozb4k+MaaeaMWHMMpR26lalxsJnYTSX6qf5azUS4zOUG5Iz8
-	Ia3fBdOrWJ/ODt6TpqErJR5DCiEWVEZY=
-X-Gm-Gg: AZFdTZcS6jw1Ush7/o6RSuHaHI8ZBqthpt7lR6mLzJJTAzDm4KoetZgUJfMFnsRevCy
-	+/2AHp5Vx1nPtxbVHqsBU1bkwa7vrGmpAw9oOJEV338z7WrhEhF/pfINxhRifkQz+lEb88xzWrD
-	XvvkmfKxpPcc/HwjJDnBVZfMbC1pg6Ob/FxSorOgUwwe26DEdKlDwL5TTQd9XGcriE4Wk8CTnF3
-	nAXcVkxKVtlyTEMJ1VaQx8TE80PGZhR3XOn4GS51YopNz6UOiJG3X5hJkuerX2ec519CUQtXFqa
-	V1GroGDpIBTGl/nn7pIA3svIRoahs/KmEEydj+m1GDOfLoJWlIKopHpcnGnXXWGfuGxrN23AvoE
-	F7ItdYNrtjcQzdjowk4C8qHlF4X1gXMpGLtepjdlfxEWlob7DcWOk7/nsw6N9jjtw609sNpXmqB
-	mdh/MxWYUZqLuJYh0eF7ENEIOY5g7/Zlv3EoerK4QueYIkmHeDIKfx1J9N6gEmM0Q=
-X-Received: by 2002:a05:6402:3511:b0:6d4:6896:c6cf with SMTP id
- 4fb4d7f45d1cf-6d46896c99fmr13327138a12.18.1798738878636; Thu, 31 Dec 2026
- 09:41:18 -0800 (PST)
+        bh=ZGA1boMpqP0NaClrTcbssstQvXzve+ebzKLcrAi0GhY=;
+        b=0VaUz7QoZPTXNX7Tl2IGFvNM3bMMo5F0EOAVX3674p70dZDiCbs+Rzwoc9rYn16/q+
+         5NGVrgueEXPH2QCE2vc04z3Gyo8LLbvGQ3VzoXyoFVfVZ287Vbs7jUxLQGDQrjoUjNXG
+         8d56zlhdSoMi1f+SsL/zEZjWcWFo6fyekbVK047FZuuudElJGdnrr3yG5sAaWfW1uvj+
+         aoSch+evGcPz4ad9TVqqPlFEBWD0RPnlcErUadbMNY6oY5mgowmyazdV+oiykFWpT0hj
+         eJ/MyJ27vf4FmV/9fc55IBnpY3kPb6LXE7fThq3355FvVfS18ZAf4jvQ8dx3bfUYqszv
+         FLEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798739020; x=1799343820;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ZGA1boMpqP0NaClrTcbssstQvXzve+ebzKLcrAi0GhY=;
+        b=nkI5NF+Y3gUx8kwecjkJ3l37gzh7HLtLpOziNGPPnhFZYwdg6wPBpSb2TDXH23etBa
+         k0eWof5r2jeE7pzowpDKti5OrNMMN3Rv7UfoOnxzY25tukO8TEOZp6XfErQSl1ssjMDG
+         YRB7LcAzPUPHFLlu7nutaoqhiZ7MmQCfzckX7u9ykIEO+vVS+r64/OBTD4MvhN6F88++
+         4beVzaNUtRG5ioW+uc7VG0KAjAESQUy1B7ulObcUrbJUpJmrEEGSXMeaKBt4Jfpswc0z
+         HfL6xSHDwmAQLKt4Id6e5+l0naq6PYuF3LtYMGIQI6Fu78juwCERvL/M9xiTk/+hAH4S
+         M5nQ==
+X-Forwarded-Encrypted: i=1; AL+hErEftEX1GduUvgt3CdFZ/bwQys9N4vztLANFTHk5UKT7EjYbbvsdo0js8hMjJuH3/y2jRPoEyTh3wK9sEA0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEfFkxiJMCiK16e2WYVKLBvJZjPFWpdmNeg1JhjYheEJWMyhNOD
+	U/luVCyg29O+Ii01CG5oivXS/x9pF9D1WZSabcrNtflamEfH3+kgT3kn
+X-Gm-Gg: AZFdTZc0Z95JI5chHNOfvoLPGUiPIb7ChgxFtoW2hn2KDswO+EvyJM8PjzPhjJ23EzN
+	DJqyqQ5DHrMi9bvoigZJWGnWVfHiMZPEZ0w1+FQxgNs0ZA+1DariOjHUOiwVTyJVx280PDIgknH
+	qfiQAX667ge5M+Bxy11M+Hk8v+Ns3dhDE4R9HCBxgPGGb4o2xzslZ11+J/utteBKnefactYfcrn
+	gG4bKJipDtnbh3+NCHmApJGocZVeRcSsr1nTa1OoG+nvysmaQs60JFkySy54qSQ/1ZswGBZX07v
+	2PfnzJkaD8HbTYT9wHasCKywukpQvWO5hg7bjnZkl5WXUCdj4VssqaTyz22NvFL0u06t/oUah3D
+	L7TTIrq7IdYkMlwSZFOO+Zw3kaQBMHn05NCYovH5bUV0eAehWOo0/r0eVdsWNA3MpxkkCxXB6Je
+	yKV1l1ltIypsIToR5nNtg694PFGtplD0bGD+PiFCnio6/CeQyRbOJ9INDVqSFh+9h43ci0Z0LUS
+	X5AwlVPmkJGFh8cw44KyXfN4C3AYBdkGcJPIe0Fx/6BeOGUrrPL/vbbJ/ZnaxPBF6l5XYQBjsgY
+	e9r04CCBvTVDjyv/+Zn7Re65r9uxCuiKo9540bHSRBFcH3wMPXPuOnAwjBpYwnGzqtVDvjAM2f5
+	W9/wq5HnAjwvpG+5pErE=
+X-Received: by 2002:a05:600c:1d04:b0:4bf:41d3:7491 with SMTP id 5b1f17b1804b1-4bf41d37500mr122799675e9.11.1798739020417;
+        Thu, 31 Dec 2026 09:43:40 -0800 (PST)
+Received: from DESKTOP-OSK5VOE ([2a01:e0a:d10:7e20:200c:fdec:fc4d:f3db])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf4a7bb2dcsm13669065e9.2.2026.12.31.09.43.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 09:43:40 -0800 (PST)
+From: =?UTF-8?q?St=C3=A9phane=20ANCELOT?= <sancelot88@gmail.com>
+To: linux-media@vger.kernel.org
+Cc: neil.armstrong@linaro.org,
+	mchehab@kernel.org,
+	gregkh@linuxfoundation.org,
+	khilman@baylibre.com,
+	jbrunet@baylibre.com,
+	martin.blumenstingl@googlemail.com,
+	nicolas.dufresne@collabora.com,
+	doruk@0sec.ai,
+	linux.amoon@gmail.com,
+	christianshewitt@gmail.com,
+	linux-amlogic@lists.infradead.org,
+	linux-staging@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	sancelot88@gmail.com
+Subject: [PATCH] media: meson: vdec: keep the IRQ off while a session is torn down
+Date: Thu, 31 Dec 2026 18:43:19 +0100
+Message-ID: <20261231174319.1579-1-sancelot88@gmail.com>
+X-Mailer: git-send-email 2.53.0.windows.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,23 +109,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261231222258.78200-1-muhammad.bilal@linux.dev>
-In-Reply-To: <20261231222258.78200-1-muhammad.bilal@linux.dev>
-From: Muhammad Bilal <meatuni001@gmail.com>
-Date: Fri, 1 Jan 2027 03:25:07 +0500
-X-Gm-Features: Aa3M54pSVWqvW8uyhM9rD13IHOlFW2bJ6c_MaVg6ezudvFzZ0UYJvKP6Z4naWrk
-Message-ID: <CADqcGBnQ1VuWm1RNKHG4x=M5+HQKHTJsLFf33ddzTRDurDK0rw@mail.gmail.com>
-Subject: Re: [PATCH] MAINTAINERS, mailmap: update Muhammad Bilal's email address
-To: Muhammad Bilal <muhammad.bilal@linux.dev>
-Cc: hansg@kernel.org, ilpo.jarvinen@linux.intel.com, jorge.lopez2@hp.com, 
-	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 31, 2026 at 10:39=E2=80=AFPM Muhammad Bilal
-<muhammad.bilal@linux.dev> wrote:
->
-> I now use my linux.dev address for kernel work. Update the HP BIOSCFG
-> entry and map the old address to the new one.
+vdec_poweroff() waits for 50 ms without an IRQ, then the codec and its
+buffers are freed. Nothing stops an IRQ from coming after that wait. Its
+thread then works on a codec that is being freed: it can take a CAPTURE
+buffer after the last drain and read sess->priv once it is NULL. With an
+HEVC stream stopped right after a seek:
 
-Acked-by: Muhammad Bilal <meatuni001@gmail.com>
+  videobuf2_common: driver bug: stop_streaming operation is leaving buffer 6 in active state
+  Unable to handle kernel read from unreadable memory at virtual address 0000000000000490
+
+0x490 is the offset of a list head in the private data of the codec.
+
+Disable the IRQ after the wait, which also waits for a running thread, and
+enable it again once there is no session. An IRQ raised in between is
+delivered at that point: ignore it when there is no session.
+
+The bug was found by a player stress test on a X96 Mini (Amlogic S905W).
+The analysis, the patch and this text were written with an AI assistant
+(Claude Code).
+
+Fixes: 3e7f51bd9607 ("media: meson: add v4l2 m2m video decoder driver")
+Signed-off-by: Stéphane ANCELOT <sancelot88@gmail.com>
+---
+
+Notes:
+    The oops was seen once, after about 30 min of a stress run, on 6.12.122 with
+    local meson-vdec patches: seek fixes and the HEVC codec, which is not in
+    mainline. The teardown and the IRQ handlers are the same in mainline, and
+    the VP9 codec uses its private data in the IRQ thread in the same way, but I
+    have not seen this oops with a mainline codec.
+    
+    With the same change on 6.12.122, 92 HEVC streams (1080p and 2160p) stopped
+    0 to 600 ms after a seek gave no oops. An added message showed that an IRQ
+    was ignored for lack of a session 2 times. I did not reproduce the oops with
+    this test before the change.
+    
+    On mainline (f69035c81d74), it was only built, for arm64 with W=1 and no
+    warning. It was not run there.
+    
+    Patch 04/19 of Anand Moon's series covers the same race, but calls
+    synchronize_irq() before vdec_poweroff(), so an IRQ can still come after it:
+    https://lore.kernel.org/linux-media/20260713120840.17427-5-linux.amoon@gmail.com/
+    This patch is independent of that series, and small enough to go in first.
+    Anand, feel free to take it into your series instead.
+
+ drivers/staging/media/meson/vdec/vdec.c | 16 ++++++++++++++++
+ drivers/staging/media/meson/vdec/vdec.h |  2 ++
+ 2 files changed, 18 insertions(+)
+
+diff --git a/drivers/staging/media/meson/vdec/vdec.c b/drivers/staging/media/meson/vdec/vdec.c
+index c7c755ea9..1e0c71d4e 100644
+--- a/drivers/staging/media/meson/vdec/vdec.c
++++ b/drivers/staging/media/meson/vdec/vdec.c
+@@ -119,6 +119,13 @@ static void vdec_poweroff(struct amvdec_session *sess)
+ 
+ 	sess->should_stop = 1;
+ 	vdec_wait_inactive(sess);
++
++	/*
++	 * An IRQ can still come. Its thread would run on what is freed from
++	 * here on: wait for it, and keep the IRQ off until there is no session.
++	 */
++	disable_irq(sess->core->vdec_irq);
++
+ 	if (codec_ops->drain)
+ 		codec_ops->drain(sess);
+ 
+@@ -417,6 +424,7 @@ static void vdec_stop_streaming(struct vb2_queue *q)
+ 		sess->priv = NULL;
+ 		core->cur_sess = NULL;
+ 		sess->status = STATUS_STOPPED;
++		enable_irq(core->vdec_irq);
+ 	}
+ 
+ 	if (q->type == V4L2_BUF_TYPE_VIDEO_OUTPUT_MPLANE) {
+@@ -953,6 +961,10 @@ static irqreturn_t vdec_isr(int irq, void *data)
+ 	struct amvdec_core *core = data;
+ 	struct amvdec_session *sess = core->cur_sess;
+ 
++	/* Raised while the decoder was being stopped */
++	if (!sess)
++		return IRQ_HANDLED;
++
+ 	sess->last_irq_jiffies = get_jiffies_64();
+ 
+ 	return sess->fmt_out->codec_ops->isr(sess);
+@@ -963,6 +975,9 @@ static irqreturn_t vdec_threaded_isr(int irq, void *data)
+ 	struct amvdec_core *core = data;
+ 	struct amvdec_session *sess = core->cur_sess;
+ 
++	if (!sess)
++		return IRQ_HANDLED;
++
+ 	return sess->fmt_out->codec_ops->threaded_isr(sess);
+ }
+ 
+@@ -1048,6 +1063,7 @@ static int vdec_probe(struct platform_device *pdev)
+ 	irq = platform_get_irq_byname(pdev, "vdec");
+ 	if (irq < 0)
+ 		return irq;
++	core->vdec_irq = irq;
+ 
+ 	ret = devm_request_threaded_irq(core->dev, irq, vdec_isr,
+ 					vdec_threaded_isr, IRQF_ONESHOT,
+diff --git a/drivers/staging/media/meson/vdec/vdec.h b/drivers/staging/media/meson/vdec/vdec.h
+index 7a5d8e871..0a00e7572 100644
+--- a/drivers/staging/media/meson/vdec/vdec.h
++++ b/drivers/staging/media/meson/vdec/vdec.h
+@@ -66,6 +66,7 @@ struct amvdec_session;
+  * @v4l2_dev: v4l2 device
+  * @cur_sess: current decoding session
+  * @lock: video device lock
++ * @vdec_irq: decoder interrupt, off while a session is torn down
+  */
+ struct amvdec_core {
+ 	void __iomem *dos_base;
+@@ -91,6 +92,7 @@ struct amvdec_core {
+ 
+ 	struct amvdec_session *cur_sess;
+ 	struct mutex lock;
++	int vdec_irq;
+ };
+ 
+ /**
+
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+-- 
+2.43.0
+
