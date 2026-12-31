@@ -1,47 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798723332;
-	b=McQxg8H7ecu0oMkVcf7MjSY80HAd8yRknAth4QevlafePawqe9yNKPTuy/rSdNTVbJEb
-	 OoGOuWe+B1UL5OjBsG2C97oFzlzhK0z7CVVxDw66xE2gooiLWu0+wPZdkW+lxzLuiobPP
-	 KitemDm7RV3TlO9xET4VkItr9QruOT7QImvy5FR5YbGT7ntXB/18V0/3QNssfnzIHrMg1
-	 N5tFbBk0DoFIJjtTYakYoZzyFLTglYc8W0DK1VOMIyMj3dy+YoKl4oEFLDWlH2J2x+Q7U
-	 cl7JI3TLAWpSAVKPoJTkr59+nFT/CBtCKbjVVkMfkoUETqvyldMGOi7na56mVy9UItA==
+	t=1798723478;
+	b=GQZc+Mfgd5vL7jJu/C9SD19ZcgnId9W5BCdVL30k8ShW5sZWZspzhPBEa6o/+s7htOhQ
+	 72rhus+9IZc8fzENAXLOy+9WtRQQgw46NOGmZOrm0H/3MBLZ5XE9PXUm6EEutYdq8rFUk
+	 Tti9NmdLByPWJoYdu0HPvcbsS1/qDHsIC2nXS2dQOzvhwuEH2c87oPm0TzDPDnw3koPl/
+	 VqZJZTcN7IDo4WrinlzWHZ6XPBelRB704YBdVb79yfchRvcacRr1tR2FvQdqwp5kUGC+c
+	 cZ4r4XhWVPD/xZZppis+gM/orW+/nu2CVDgCtVPK6NVyo88wLZYR/axY6bh2OL5/BMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798723332;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=xkqOYaKLLRTuG4KRCtKzp0AqgthMmKuTq4UQjcRnN3o=;
-	b=Q6bkUJzF5WZU18UU7MF2MLdKp9QxMYOhI3xFp+5R4W8SqfWGlFWFF7PZV+MptrurvLVv
-	 ExBPHhKWorkcebAjb2OjJnkzvkEMn64MQSV1u15OJgreqSWS5ShMzI6mJmbQmzpnVOZFO
-	 aVllPua5mF8nuWS1YeIobVi3sy6P3SSVbwqgqAkxoN3rpXmXnBNA9OX+skz6vNoyY067i
-	 pur+Kwq1Dxl9yM5AjB/EFtyV0aEC/SzYIKTXQJs8e9pAQ3Bi3VJ954B+FkJ2AdafSR1X1
-	 SQ+7jx+OUK4EVr8cjqwsz48cCkW8WEptRhRaCRfgwxpk1dGPNR+TC+4PIwGMULAlpiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798723478;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=HxRXPeKOidUcZgIqcOEI6ELsPLcIDtfE84CohXx/3bo=;
+	b=wPIS1/rq+xOGVoiWJ+SiJuKGXceTMze+1IAkgKryIpOeFSkGjxZFz4HaJkh+T07QG3d8
+	 vyS+Y938XojJBrfTskFnH1HgH3EFu1YLS3OFghrXriOmD8Ddv8DoVMOY/+Wl5d3xSZJz4
+	 4mJlji8BzhsCkQ1IhUhd5oam+yr5ymijI0nsJmpUppyABgAMSnrPORIXqXJowxpRJy13f
+	 fOBntnomK8gkbn4SrT38ehGAZoYxbs+l/jhB6pQd2AtEniraSsnOdR1sAkOcmq+WkfBnU
+	 ugz5AUxanTzQ2dQcPwcuusWN2XHFfgNCCV2B8T+TyYlssGe+ohMj2h80HBxx5+sxb7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=emGrlZ+S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WOXtfNGz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCFE4606A31F;
-	Thu, 31 Dec 2026 13:22:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF567606A31F;
+	Thu, 31 Dec 2026 13:24:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=emGrlZ+S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A3A01F000DA;
-	Thu, 31 Dec 2026 13:22:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WOXtfNGz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93AF61F000DA;
+	Thu, 31 Dec 2026 13:24:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798723332;
-	bh=xkqOYaKLLRTuG4KRCtKzp0AqgthMmKuTq4UQjcRnN3o=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=emGrlZ+Se8jBSImUdoaw6L8rAOtwMm8lNtgDgAOx4L92Rgyp0UC2ptX3KHlz+pQni
-	 lr83sKwJxy0jb4NzYsgW4o7O1eiIbEPIIUD1YpXeF6aW/XgAbgc85AIKc4Sm4zSNGu
-	 VBRJtbIifXWYNugAYMqUymQrpz2eepdBH89vasexyAy0G3JQFWhPmifBspWy4aTKuS
-	 VzOJT9e9El6ZlcUxFLgq2G+5URlLxs5yvB1VeuGUlOVQYEVlIgg4OGcjRl0JJGcOJB
-	 9Mw6gLJjnaoCOpHO8DY8IPZyh0De4bwId4qSgbgFZHOL31gRjiZ6RtqbfQfK0mPSzZ
-	 93xttYuPGwvsA==
-Message-ID: <e4c4ab1e-b405-4820-b346-fe66d93d83f1@kernel.org>
-Date: Thu, 31 Dec 2026 14:22:06 +0100
+	s=k20260515; t=1798723478;
+	bh=HxRXPeKOidUcZgIqcOEI6ELsPLcIDtfE84CohXx/3bo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=WOXtfNGz+zr3pJK+vgzTi7avFQtbwwSSh6rBrNenuRwOk5HO5vsfWJh3kUesd0fvK
+	 Uf+JJEql9RD4MNZEA7Wj+oAe9LlkL1njZApfpv771pjGn3rnd3Xv5rxTLkpHCmgjeX
+	 i4bUQxDRsTHztIOtsFO/wr/JnBi/lvUzOi2P/zQixpVlRTJYSRuDlg2ygZg90XjEaa
+	 fozEepsp1xcvK2OY7VuyMdZA9d0bGqmcMZ5BPm6QhP/kaMvyg5FK4OPF37H3a1AsJ/
+	 GQwzyybZbmgANZr8uhxP540rBvPmYxi4OpgK1RmRLsUjh+C0/qinEDhBVssAdoGUz1
+	 M1atjpMfaA1mQ==
+Subject:
+ Re: [PATCH v3] net: openvswitch: only use ND keys for zero ICMPv6 code
+From: netdev-bot+sashiko@kernel.org
+To: l1za0.sec@gmail.com
+Cc: aconole@redhat.com, echaudro@redhat.com, i.maximets@ovn.org,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, netdev@vger.kernel.org, dev@openvswitch.org,
+ linux-kernel@vger.kernel.org, l1zao@zju.edu.cn, stable@vger.kernel.org
+Date: Thu, 31 Dec 2026 13:24:37 +0000
+Message-ID: <179872347710.2435140.2002781925321792607@kernel.org>
+In-Reply-To: <20261230125144.4078193-1-l1za0.sec@gmail.com>
+References: <20261230125144.4078193-1-l1za0.sec@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,93 +64,240 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH nf] selftests: netfilter: nft_meta.sh: count December 31
- into the year
-Content-Language: fr
-To: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-Cc: Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
- Phil Sutter <phil@nwl.cc>, Shuah Khan <shuah@kernel.org>,
- Fabian Frederick <fabf@skynet.be>, linux-kernel@vger.kernel.org,
- netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
- linux-kselftest@vger.kernel.org, Netdev <netdev@vger.kernel.org>
-References: <20261231122709.978513-1-eva.kurchatova@virtuozzo.com>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261231122709.978513-1-eva.kurchatova@virtuozzo.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-Hi Eva,
+Thank you for your contribution! Sashiko AI review found 6 potential
+issue(s) to consider.
 
-+cc netdev
+Critical: 0 · High: 1 · Medium: 3 · Low: 2
 
-On 31/12/2026 13:27, Eva Kurchatova wrote:
-> nft_meta.sh fails on every December 31:
-> 
->   FAIL: icurrentyearcounter, want "packets 2", got
-> 
-> The year rules end at "$currentyear-12-31", which nft takes as midnight
-> at the start of that day, so the last day of the year is outside both
-> ranges. End them at 23:59:59 instead. Happy new year!
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Thank you for the fix!
+New issues:
+- [High] match_validate() (net/openvswitch/flow_netlink.c:274) decides
+  whether the ND fields and CT_ORIG_TUPLE_IPV6 conflict by calling…
+- [Medium] For ICMPv6 type 135/136 with a nonzero code, match_validate()
+  (net/openvswitch/flow_netlink.c:274-305) no longer expects…
+- [Medium] A nonzero-code NS/NA flow with a CT_ORIG_TUPLE_IPV6 mask that
+  covers the addresses but leaves ipv6_proto wildcarded loses the tuple…
+- [Medium] The patch reverses what OVS_FLOW_CMD_NEW accepts for NS/NA
+  keys with a nonzero ICMPv6 code, and the commit message does not…
+- [Low] ovs_vport_receive() (net/openvswitch/vport.c:425) now zero-
+  initializes the whole struct sw_flow_key for every packet received on…
+- [Low] The commit message says __ovs_nla_put_key() copies ipv6.nd fields
+  that were never initialized, but it never states the consequence:…
 
-For the record, the netdev CI (NIPA) is hitting this too, on both the nf
-and nf-dbg runners, since the net-next-2026-12-31--06-00 branch:
+--
 
+net: openvswitch: only use ND keys for zero ICMPv6 code
 
-https://netdev-ctrl.bots.linux.dev/logs/vmksft/nf/results/978283/34-nft-meta-sh/stdout
+This commit makes match_validate() and __ovs_nla_put_key() use
+sw_flow_key_is_nd(), so that the ND fields are only used for ICMPv6 NS/NA
+messages with code zero. An ND mask is now accepted only when both the type
+and the code are matched exactly. The packet key in ovs_vport_receive() is
+also zero-initialized.
 
-It was the same last year, and it should pass again by itself tomorrow.
+> Consequently, __ovs_nla_put_key() copies ipv6.nd for a nonzero-code NS/NA
+> message even though those fields were never initialized.
 
-The fix looks good to me. Happy new year!
+[Severity: Low]
+This isn't a bug in the code, but could the commit message state the
+consequence here, which is that kernel stack memory is disclosed to
+userspace?
 
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Before this patch, ovs_vport_receive() in net/openvswitch/vport.c left its
+on-stack key uninitialized, and parse_icmpv6() in net/openvswitch/flow.c
+cleared ipv6.nd only for code zero:
 
-Note for NIPA, this test is now temporally disabled.
-Cheers,
-Matt
+	if (icmp->icmp6_code == 0 &&
+
+For a received type 135/136 packet with a nonzero code, the upcall path
+queue_userspace_packet()->ovs_nla_put_key() then copied 28 bytes of that
+stack key into OVS_KEY_ATTR_ND. The exceptions were when a conntrack entry
+had filled the union, or when the kernel was built with automatic stack
+initialization.
+
+The subject and body mostly describe a key and mask consistency fix, so
+stable and distribution maintainers may not recognize this as an information
+leak fix.
+
+> Use sw_flow_key_is_nd() in both the serializer and match_validate().
+> Only allow an ND mask when both the type and code are matched exactly.
+
+[Severity: Medium]
+Should the changelog say that this changes which OVS_FLOW_CMD_NEW requests
+are accepted from userspace?
+
+Before the patch, match_validate() in net/openvswitch/flow_netlink.c required
+OVS_KEY_ATTR_ND for a type 135/136 key with any code. After the patch:
+
+  - A type 135/code 1 key that includes ND and has no mask fails with
+    -EINVAL ("Unexpected mask"). ovs_nla_get_match() still builds the exact
+    mask from all key attributes, including ND.
+
+  - The form that is now required, without ND, fails on older kernels with
+    "Missing key".
+
+  - A code 0 key with a nonzero ND mask and a wildcarded code was accepted
+    before and is now rejected.
+
+The rejection is only mentioned in the notes below the --- line. Since this
+is tagged for stable, can the changelog describe the change and say whether
+existing userspace is affected?
+
+> diff --git a/net/openvswitch/flow_netlink.c b/net/openvswitch/flow_netlink.c
+> index de0053f701b3a..d68d57b886cf7 100644
+> --- a/net/openvswitch/flow_netlink.c
+> +++ b/net/openvswitch/flow_netlink.c
+> @@ -271,9 +271,7 @@ static bool match_validate(const struct sw_flow_match *match,
+>  				if (match->mask && (match->mask->key.ip.proto == 0xff))
+>  					mask_allowed |= 1 << OVS_KEY_ATTR_ICMPV6;
+>  
+> -				if (match->key->tp.src ==
+> -						htons(NDISC_NEIGHBOUR_SOLICITATION) ||
+> -				    match->key->tp.src == htons(NDISC_NEIGHBOUR_ADVERTISEMENT)) {
+> +				if (sw_flow_key_is_nd(match->key)) {
+>  					key_expected |= 1 << OVS_KEY_ATTR_ND;
+
+[Severity: Medium]
+What happens in match_validate() when a type 135/136 key with a nonzero code
+still carries OVS_KEY_ATTR_ND?
+
+ND is no longer expected for such a key, but the key check only looks for
+missing attributes:
+
+	if ((key_attrs & key_expected) != key_expected) {
+
+The stray attribute is rejected only if ND also ends up in mask_attrs. With
+an explicit mask that omits ND, or has it all-zero, the request appears to be
+accepted.
+
+If the request also has a CT_ORIG_TUPLE_IPV6 key and mask, which this patch
+newly allows for these messages, can the flow end up matching the wrong
+conntrack addresses? In ovs_key_from_nlattrs(), metadata_from_nlattrs()
+stores ipv6.ct_orig first, and the ND block then writes over the same union:
+
+	if (attrs & (1 << OVS_KEY_ATTR_ND)) {
+		...
+		SW_FLOW_KEY_MEMCPY(match, ipv6.nd.target,
+
+For a flow without a UFID, the stored unmasked key also keeps the ND bytes,
+while __ovs_nla_put_key() no longer reports them. If the key also includes
+CT_MARK or CT_LABELS, the range compared by ovs_flow_cmp_unmasked_key()
+covers the union.
+
+Could a GET, SET or DEL using the key reported by the kernel then fail with
+-ENOENT?
+
+Would it make sense to reject OVS_KEY_ATTR_ND in key_attrs when an NS/NA key
+is not an ND key?
+
+>  					/* Original direction conntrack tuple
+>  					 * uses the same space as the ND fields
+> @@ -281,7 +279,9 @@ static bool match_validate(const struct sw_flow_match *match,
+>  					 * at the same time.
+>  					 */
+>  					mask_allowed &= ~(1ULL << OVS_KEY_ATTR_CT_ORIG_TUPLE_IPV6);
+
+[Severity: High]
+Can this exclusion be bypassed when the key has a nonzero code but the mask
+wildcards the code?
+
+sw_flow_key_is_nd() is called on the unmasked key only. Consider this
+request:
+
+  key:  ICMPv6 type 135, code 1, CT_ORIG_TUPLE_IPV6
+  mask: type 0xff, code 0, CT_ORIG_TUPLE_IPV6 nonzero
+
+The old type-only check rejected this with "Unexpected mask". With the patch,
+the branch is skipped and the flow is accepted. ovs_flow_cmd_new() in
+net/openvswitch/datapath.c then masks the key:
+
+	ovs_flow_mask_key(&new_flow->key, key, true, &mask);
+
+This turns tp.dst into 0, so the stored flow->key now satisfies
+sw_flow_key_is_nd().
+
+On dump, ovs_nla_put_masked_key() and ovs_nla_put_mask() pass &flow->key as
+swkey. Doesn't __ovs_nla_put_key() then emit the ct_orig bytes as
+OVS_KEY_ATTR_ND, giving a dump that match_validate() rejects if it is
+installed again?
+
+In the datapath, this flow also covers code 0 NS/NA packets. If ct_orig_proto
+is not constrained by the mask, does masked_flow_lookup() in
+net/openvswitch/flow_table.c compare their ND target/sll/tll bytes as if they
+were conntrack tuple addresses?
+
+The commit message says the change "keeps ND key and mask handling consistent
+with key extraction and conntrack", which doesn't seem to hold for a
+wildcarded code.
+
+Could the CT_ORIG_TUPLE_IPV6 mask be allowed for an exactly matched NS/NA
+type only when the code is also matched exactly and is nonzero?
+
+> -					if (match->mask && (match->mask->key.tp.src == htons(0xff)))
+> +					if (match->mask &&
+> +					    match->mask->key.tp.src == htons(0xff) &&
+> +					    match->mask->key.tp.dst == htons(0xff))
+>  						mask_allowed |= 1 << OVS_KEY_ATTR_ND;
+>  				}
+
+[Severity: Medium]
+Does the CT_ORIG_TUPLE_IPV6 mask survive a dump for nonzero-code NS/NA flows
+if the tuple mask covers the addresses but leaves ipv6_proto wildcarded?
+
+match_validate() now accepts such a mask, even with the ICMPv6 type and code
+both matched exactly. ovs_flow_mask_key() then clears flow->key.ct_orig_proto,
+and ovs_nla_put_mask() passes that masked key as swkey. In
+net/openvswitch/conntrack.c, ovs_ct_put_key() skips the whole tuple in that
+case:
+
+	if (swkey->ct_orig_proto) {
+
+The nonzero address mask would then be silently left out of the dump. An
+omitted mask attribute means wildcarded in the uapi, so would replaying the
+dump install a broader flow than the original?
+
+The check in ovs_ct_put_key() predates this patch and affects other IPv6
+protocols in the same way. However, this mask was previously rejected for all
+NS/NA types, and the commit message says the change "restores round-tripping
+of keys and masks for NS/NA messages with a nonzero code".
+
+>  			}
+
+[ ... ]
+
+> diff --git a/net/openvswitch/vport.c b/net/openvswitch/vport.c
+> index 083f7a8d9d4e4..a109445334293 100644
+> --- a/net/openvswitch/vport.c
+> +++ b/net/openvswitch/vport.c
+> @@ -422,7 +422,7 @@ u32 ovs_vport_find_upcall_portid(const struct vport *vport,
+>  int ovs_vport_receive(struct vport *vport, struct sk_buff *skb,
+>  		      const struct ip_tunnel_info *tun_info)
+>  {
+> -	struct sw_flow_key key;
+> +	struct sw_flow_key key = {};
+
+[Severity: Low]
+This isn't a functional bug, but ovs_vport_receive() now clears the whole
+struct sw_flow_key, including tun_opts, for every packet received on every
+vport.
+
+Commit 0714812134d7 ("openvswitch: Eliminate memset() from flow_extract.")
+deliberately removed this kind of full-key clearing from the receive path. It
+reported the ovs_flow_extract() profile dropping from 0.64% to 0.56% on a 10G
+link.
+
+Could the commit message mention the per-packet cost and that earlier
+decision? Alternatively, would a narrower clear be enough, such as clearing
+ipv6.ct_orig for non-ND IPv6 keys when no conntrack tuple is filled in?
+
+>  	int error;
+>  
+>  	OVS_CB(skb)->input_vport = vport;
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261230125144.4078193-1-l1za0.sec%40gmail.com
