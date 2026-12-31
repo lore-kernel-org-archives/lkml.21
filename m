@@ -1,109 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798740231;
-	b=A4QY9uwEhlqtNvpVThTpC7PdhctLu5xIfMLXbg8jCsOiEg670UKTQ38aUcQeyQsnYAwP
-	 A2NpmwkwVBepC/83zV6uq1g+ziQBaQvnK2I30ZjW52oziOGtp0NUXZKmnE5lKghf1fcPS
-	 XjpdDJZ8A1J/uR5U6DhMfUTm06Cll0hV8DmB5vyuvFlHKgRnJ8efZLKhR/t+yeH+6u/Yr
-	 jDSlYCxpp2LLkwK5CfTQgrNoNAwGQ4IFoyKRcrK2BHB4BRJWktRN/GG1vlSO/MBklSfU4
-	 tRqjpAibFUoXNQiwhvfjJbf2YsUT2SelmbN5Vc9Tb+qJQeDyJdt7hYwPh7LfdMCzt4Q==
+	t=1798740252;
+	b=GzBPiOK1KVgzLmAGVkiZVRG2N15M1ryPXgBHSKo/46mZRmLXtO7WwsmRL7FCCQjvWlfg
+	 5KSvL1vPquZDnya6AReQLfnWZYTFF8QB5yGvsbSd5TOsc6w9a49/LmqCpNs5gKRkabTD/
+	 Ikq7emInuKoDf3pdW0CJkM+K8qQE3JyhjK7uF/8RCus3GlYG2jjO8nYFtBsPQxygUU8Fa
+	 EwCrvhPOQHOVyzRsFNacFuv3rq5IDZFskPX79HuBU1rfsqYIpJrMsEg9dY4hgqLy/b2F5
+	 ceLQxgqOPQfpk0i1Q3DcuEXvV1pUUHSvKZJUJqqy/U84IjO0cmw3wtvEZJQ9Gryz8Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798740231;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=JpNM4FiZQ8jII6XmuQp/jluaRwYswo3OorGG4X4Im2U=;
-	b=m/xcfp0YbEkG9ZzF9QXPCF/thf1/KtUARRs6JnXx+EmEVpgOD5QJvmmSwJxCMQto0wsv
-	 4hHk83PZQlMQKFlOryy02oB4P+jfh7DNp1uvbNTSzhWD0hyijCeLWn162GN7YNdFLK4/s
-	 ht84UrRSCF5sRON0xkHp1FpyZxh2Y6nF8HDkwcWWC8GsLdNYepl6oWPuoiqYZ1HmUB3tp
-	 YNLtTXqWp3gadM5rqEi7qie8KbhrKz+BpsfHRETgXecqIyaQo28EcZXBZjQ4vSVpMXVp0
-	 pYIDnUnXfhBX/kh6gdEegSd59ON2soSkSeBMalFe/oyADv2qbG7RZx4Km0QxOb5W9Ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798740252;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ynUzEb5tUFSCAqoARPwqqJz6/pvQX+bvLIejS4TNsNg=;
+	b=Z8bNAs3Sip7BivGGTEAPuieI36zCMrrteEyO6003XT42804OLB4XEuB3odEM+6Y1IluD
+	 8hMzcj0ccJ9DGoPYhDUq3SHaEvSpeZCfbrf+hHeN6Rlvhk62x9NpR7lE1yy6scFv5nrKB
+	 8lLMsc4S8o3mRyf0YD2MsJNpajonobYRCCClgZ0aBlgXqM0pkMlCZsr6BICbqOW1Z9Aqz
+	 JqQQ4oIezMO5iyjyvH2GVugbhpuYrB3mzINfzddijzE7RWoGT1EqPYBTrWqxCgopqAkOW
+	 d7A2soaWUZsECDTvR1Sp5DGAd/IEn2nNti58LryQe6lDW/tlxoDYC2EVLkozzJaSmBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DUFAGNrS;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LXrYlBSF;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C455606A683
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 18:03:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C455606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 968F5606A31F;
+	Thu, 31 Dec 2026 18:04:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DUFAGNrS
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ef78b685b8so6570224f8f.3
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 10:03:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798740229; x=1799345029; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JpNM4FiZQ8jII6XmuQp/jluaRwYswo3OorGG4X4Im2U=;
-        b=DUFAGNrSX4VldS7LJj+JbzKCvNldG1h7myFz1HynZmuFCqoAxl16ZX2iRfYGQsLOQS
-         9kbnJiTltTcj/EAa3jk0rFMFtCVaryombIYrxBN6SWZvN9k0fHqfybgQzQeWRtxSChql
-         tRF6OBWY+EsjIwGtq1OmBKcXWW00GV37Pjb9XjpFFh5JC1auK+1dgDxWqeSQxyjKTkmN
-         k96EkXzflBKxSIIOcclJIDt8BNuPSJV1FyhipeDQQPTIoQB3ab7/kA36/7ZBdOY63R50
-         QAiroChYPMNI9U41gVMsH8zAx+xLL/NYXsdJyEpW3TTpglpKHkouEoeYbcZMhhXv/46e
-         Hiiw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798740229; x=1799345029;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JpNM4FiZQ8jII6XmuQp/jluaRwYswo3OorGG4X4Im2U=;
-        b=g3eg4WfMtgGtfPTi0tV6CNCcmOIAjxM2BJp4L0zDHAFfeIfMiu1WrkNjstG2OrEIxK
-         qmC1EC/kdOCp2ub64I6d42CaWGAVI84suCBYPrIq+xU+ehuvY5qLuAkCuTFWUdLFFdha
-         Cq1kbY155HoUvcIrBNJZlMW0hJaXGkaUEDW0un6u2da3WnquB/uJ56kQ2HCeELldJMW8
-         QdkSNAJ7NMCM5jDu5+Z5FpgOnptLW1Qmp4A5qrwDYRqocqGz6avhZQcdZOn9IJw1kag3
-         9nqmmKxNBAAhVE5bOqChkftUDkmjg3505IZeEMkXh9KqxID+g2ee7XYfIuHoWLJV6LnC
-         YnAA==
-X-Forwarded-Encrypted: i=1; AL+hErGsXS9DM+/6DYrOUHGJouKDVjMbGj6htBnkWmus4BmXH/JlLSlp+XDGgOd7hHFkvFDIIh+eaesId3DepLg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHuuy9yEjv1dc5VC0N+hE6m/SeLk+3K3//nMLP9Z9opFeWK7Jrs
-	W2sTGmRqNYr5NgRE7Ypl5ak7hbYRGFTqLeqedGnNIgbv+JXh0nLi/17w
-X-Gm-Gg: AZFdTZdT3Kd7v/r8TM8+hyDS8nkyNk9HhxeWmfIJoEOTn9+gFIsdOmBtiJWAc+iDo7+
-	G4iSW7f786A4QQT3cXIZ3kPb3VEFIIW10FrxELDb0reJL6uD3/IzXtzJoWKfNbUjayVwOFu61re
-	ZCELoy5fCGDuK/ES3/DyDMQNvWbjMFBvq7A6x8xdfsFDeYdwSbbKL+V4Kcm6xHHHEY3Yd4YPqw7
-	AZmPW/1fFIIl7xRXe5a3Wa8V8J029XVveBb+YVduDkzFvWQhLNAsNVPTlBctCTNHiZmpHtSV8y1
-	1iWQOutkPsia5EAVU23rtn0bsFd9kKYPwSP/bbvnm9IoF2IsMGzibpYIfQdsewx/h8efdZeb1f7
-	F864bZxgegR67Efyj8e3fcs5kOJwzuDnBKn8n9jq/ZzarUca5Su72hNivB9TXHbm6FHwP41e3Mb
-	0B/akbTfo3Fln7FjTsthg+9xhn4ARAtPyornByuXXanK73u1VBbGmU2tdGNWhY+74yirKblfkia
-	rOEefY8sA9SWM+e3I3qRhHvEQerDbN84+ucOhRf4/m1hSy6Ey8+k35Dgvh99JrcuB2uA1ZIfRzH
-	Edquya2O5zGxZEGUm3fWlWyNBLIh28Kx0HH828mavw9gl1pyTo5gbEejRHwQracZeBVg3kebCc+
-	a9ztqFsJ2izlt9bSDwQBXaOefFTpcYWe0TXTPselx7ZEskE5YrpXokKSJf3Cmc8f4AnCwU5baCs
-	JItgwIHuFyxHCO3E05
-X-Received: by 2002:a5d:5d88:0:b0:4ef:e29:3975 with SMTP id ffacd0b85a97d-4effb7a5b69mr49066981f8f.8.1798740229124;
-        Thu, 31 Dec 2026 10:03:49 -0800 (PST)
-Received: from rumirand-microsoft-surfacepro.lan (136.red-80-29-143.dynamicip.rima-tde.net. [80.29.143.136])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef86d7efacsm71560516f8f.38.2026.12.31.10.03.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 10:03:48 -0800 (PST)
-From: =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
-To: nicoangelodelacruz@gmail.com
-Cc: robin.clark@oss.qualcomm.com,
-	lumag@kernel.org,
-	akhilpo@oss.qualcomm.com,
-	konradybcio@kernel.org,
-	sean@poorly.run,
-	abhinav.kumar@linux.dev,
-	jesszhan0024@gmail.com,
-	marijn.suijten@somainline.org,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	cwabbott0@gmail.com,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
-Subject: Re: [PATCH 2/4] drm/msm: free the crash state asynchronously
-Date: Thu, 31 Dec 2026 19:03:36 +0100
-Message-ID: <20261231180336.414962-1-ramonjesusmiranda@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261101175553.53746-3-nicoangelodelacruz@gmail.com>
-References: <20261101175553.53746-1-nicoangelodelacruz@gmail.com> <20261101175553.53746-3-nicoangelodelacruz@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LXrYlBSF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DFD81F000C4;
+	Thu, 31 Dec 2026 18:04:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798740252;
+	bh=ynUzEb5tUFSCAqoARPwqqJz6/pvQX+bvLIejS4TNsNg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=LXrYlBSFnto4gal1+75GdrIU3mqsf1VWyf7dJeI+xkN72Yww+HrzYntW6CybSZVop
+	 RIs9/K55k4gBu/GcLBkKrnoIVA6sKzecwURLj97OeUjP51DtP8ANDl1XEkQpJj3XGZ
+	 qJYG9KIYN31V4Mx0fhy254qo8e1d5OJugXTWfsOqjtZvAWkWAsfhzTbo8jnA8AuSkP
+	 Zw0/M4BjCQz/qSyZFG2VJ8Ly2Y68JpUA2dKzLvtVwlVBZTUDO7SkRxNMkA3e067Qo6
+	 EKsZKEW2+o3BckTBZf7AEJm1Ze3tq+XFqwpa/gYZnnRLw45MlekuIrUwRr6OD7Qhae
+	 S7avy6fe68sdA==
+Date: Thu, 31 Dec 2026 18:04:01 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Marcelo Schmitt <marcelo.schmitt@analog.com>
+Cc: <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <devicetree@vger.kernel.org>, <linux@analog.com>,
+ <Michael.Hennerich@analog.com>, <nuno.sa@analog.com>,
+ <eblanc@baylibre.com>, <dlechner@baylibre.com>, <andy@kernel.org>,
+ <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+ <olivier.moysan@foss.st.com>, <marcelo.schmitt1@gmail.com>
+Subject: Re: [PATCH v4 0/5] Add support for ADA4355
+Message-ID: <20261231180401.342f4711@jic23-hlaptop>
+In-Reply-To: <cover.1798572990.git.marcelo.schmitt@analog.com>
+References: <cover.1798572990.git.marcelo.schmitt@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,43 +63,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 02, 2026 at 01:55:51AM +0800, Nico Angelo Dela Cruz wrote:
-> msm_gpu_devcoredump_free() then calls msm_gpu_crashstate_put(), which
-> does mutex_lock(&gpu->lock) and so recursively takes a mutex the
-> caller already holds.
+On Tue, 29 Dec 2026 16:42:59 -0300
+Marcelo Schmitt <marcelo.schmitt@analog.com> wrote:
 
-I hit this deadlock in normal use, with devcoredump enabled, on a Surface
-Pro 11 (X1E80100, Adreno X1-85) running 7.4. A game had used up the
-memory and the GPU was reporting faults. The screen froze until a reboot:
+> ADA4355 (and ADA4356) are programmable transimpedance, current to bits receivers.
+> ADA4356 main difference from ADA4355 is the set of configurable transimpedance
+> (Tz) options which result in different scaling to miliampere units.
 
-  INFO: task irq/149-arm-smm:1149 blocked for more than 122 seconds.
-   mutex_lock+0x50/0x68
-   msm_gpu_devcoredump_free+0x24/0x60 [msm]
-   devcd_dev_release+0x28/0x80
-   device_release+0x44/0xf0
-   kobject_put+0xb0/0x2c8
-   put_device+0x1c/0x40
-   dev_coredumpm_timeout+0x27c/0x2c8
-   msm_gpu_crashstate_capture+0x3c0/0x4b8 [msm]
-   msm_gpu_fault_crashstate_capture+0x148/0x1e0 [msm]
-   adreno_fault_handler+0x218/0x2a0 [msm]
-   a6xx_fault_handler+0x2e0/0x528 [msm]
-   msm_gpu_fault_handler+0x84/0xf0 [msm]
-   report_iommu_fault+0x44/0x130
-   arm_smmu_context_fault+0xac/0x1a8
-  INFO: task irq/149-arm-smm:1149 is blocked on a mutex likely owned by
-  task irq/149-arm-smm:1149.
+Silly question, but why are we now upstreaming support for two parts both of
+which are 'not recommended for new designs'.
 
-The trace goes through put_device(), so here it looks like device_add()
-failed after devcd had been allocated. The kernel was reporting page
-allocation failures at the time.
+That doesn't exclude driver support, but I would like to know a bit more
+given we have to maintain this long term.  If there is an ADI customer out there
+that cares about having this upstream then fair enough!
 
-I saw it once. My kernel has local patches, but msm_gpu.c was unmodified.
-I have not tested your patch. From reading the code, it covers this path
-too, as the free callback no longer takes gpu->lock directly.
+Jonathan
 
-Is a new version of this series planned?
+> 
+> Change log v3 -> v4:
+> [device tree]
+> - Picked up Conor's tag.
+> [IIO]
+> - Dropped explicit iio mailing list from ADA4355 MAINTAINERS file entry.
+> - Use correct gpio string for the GPIO connected to FSEL pin.
+> - Open-coded endian converted MSBybtes and LSBytes that go into device registers.
+> - Now using regmap reg_sequence instead of bulk_write.
+>   It's not much more compact compared to v3 or v2. Though, it might help regmap
+>   know these writes can be run in batch-like mode.
+> - Dropped spurious includes (debugfs.h, device.h).
+> - Indented register defines for better readability.
+> - Revised ADA4355 calibration procedures for error path improvement.
+> - Allowed recalibration at same clock rate.
+>   If clock update fails for any reason (clock change fail, device write
+>   fail, or calibration fail), rolling back to the previous clock rate
+>   might not put the device back to a proper configuration. So, return the
+>   error code and let the user retry clock/sample rate update.
+> - ada4355_state struct fields adjusted to become pahole compliant.
+> - Codestyle minor adjustments (mostly line length).
+> 
+> Previous submissions:
+>   v1: https://lore.kernel.org/linux-iio/cover.1795003864.git.marcelo.schmitt@analog.com/
+>   v2: https://lore.kernel.org/linux-iio/cover.1795816065.git.marcelo.schmitt@analog.com/
+>   v3: https://lore.kernel.org/linux-iio/cover.1797961545.git.marcelo.schmitt@analog.com/
+> 
+> With best regards,
+> Marcelo
+> 
+> Marcelo Schmitt (5):
+>   iio: backend: Add calibration source interface
+>   dt-bindings: iio: adc: Add AXI ADA4355 IP CORE
+>   iio: adc: adi-axi-adc: Support AXI ADA4355 IP core
+>   dt-bindings: iio: adc: Add ADA4355
+>   iio: adc: Add support for ADA4355 and similar ADCs
+> 
+>  .../bindings/iio/adc/adi,ada4355.yaml         | 106 +++
+>  .../bindings/iio/adc/adi,axi-adc.yaml         |   1 +
+>  MAINTAINERS                                   |   7 +
+>  drivers/iio/adc/Kconfig                       |  11 +
+>  drivers/iio/adc/Makefile                      |   1 +
+>  drivers/iio/adc/ada4355.c                     | 814 ++++++++++++++++++
+>  drivers/iio/adc/adi-axi-adc.c                 |  66 ++
+>  drivers/iio/industrialio-backend.c            |  28 +
+>  include/linux/iio/backend.h                   |  22 +
+>  9 files changed, 1056 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/iio/adc/adi,ada4355.yaml
+>  create mode 100644 drivers/iio/adc/ada4355.c
+> 
+> 
+> base-commit: 0531f18b3cf9074eba0455214951a50fda55ea2a
 
-The trace was analysed with an AI assistant (Claude).
