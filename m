@@ -1,98 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798702700;
-	b=UdHRYZHC+NtJ3xe4b6lghMq0zr03Vx3u3Es3vT9VyUsp0zJs9hJR0LXeaOmM52LzBdkX
-	 OiJOS6xRFhEDc/GgReUXfQ5mefM8ArUhuVF/PQuRaL9QA74gvDhmFlB+/X5IibD7Ltshm
-	 MqFczsWEIvwu+DtTUzsbviifUgs/jfrL+K138RgjvIsowIm6jRdYadrT8U6Cu1qZdzrnF
-	 XBJdRBzeQ2z1Mci2DP8WW5IjAmA+JTxet5qhUW/lYOGEd7E9Ds3OYTJlG1fxOUMW+xDMK
-	 IN7QuUw+bo9BAWJw/DId7/auhlJ/BoZXI+nmvxVqBCKXk6ybN6xVEZdwLfAQKU5/nXQ==
+	t=1798702711;
+	b=5c0+419+WRcuzRU7++8NCg4+86AM+45kYlWnPwDwPNSJRj7e4elIuGSrbotB8PwX/rIM
+	 bHhNIvT7mQlasDC1eHtgxIHw4KOkfh3YP/GUPFjJr5vj+Nd7Xc0xF4Vo3VWc+fft4Ayd3
+	 lPmcXy19g2MPRdMG0ghBokXjkQ4Snr7KfKhVScE1YevWWcDzZol+n9s6SelUxGi1yAvH8
+	 +h7g3wxY7ZmualFOmqy+XDSXo7w5tj1k6kCim26IRMDTsfCumRFk38hNCMxmwPl2BIsC+
+	 yKCy6B4JTSIv/6dGHNmYsXaeJY4D+Ebmlz5s4Jq+CPwuyL6mGIY5yzpCqVpl+zj8NHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798702700;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=YKYzj1Xv1iPW0o1ZLbb3ofE+cg3XN/eeVRqsqdNF53w=;
-	b=X2XZkzHgIdoFTqzsMEizD/y1clnGkqQwciaMP5RmYxS7zC85w6zUSMtqHz/iAKGW4b8r
-	 8zUE8xwKpXJm5+xJN0M5K6aCJunObI1FGOSGbgPeF+TmFVOjaMpxthE85tTjFSA6wF1ig
-	 JfkSiBlXEAOOQ52AY6YOHJIkz2anxfL48UGn21lK/lIbKTL8dB5FQASF+KOEi/77HJyv3
-	 EsDOrRV1ZryhmN9j4DOrO3HM0w6BweMKShnl8A/LV8T8BC1/8SmUz8jzf8P6zLy+KKJWu
-	 4ozS3EmcjPl3DXcC5+T45BUerQrVcVUeTWkMUcG52ciTjvBaMWul3FTqST02sX6NZxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798702711;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=NZ28Clv334qL29CcnEZHxuYDAgeXBlnrt+G35GqhwNM=;
+	b=ZgGxU2vvbIvuqCKJW3++byYdZ3pvZdLU7ZlOWqwpqcG/eghUijAr4dIWXuRTYPtRSGVx
+	 tRRCdW+omdSIYuNU5jiqjRCg0+cPgJmNBJ2/D4+wnLT4j7DCBxCTSfT+0bFzwJNwAjMl9
+	 Q14Gr81Gu9eUkJ3SVYV6lAJMMj0eSZB1985Dk3RRwWhzWvwO7TvCCygUsZeRC+7157kCT
+	 A9LwtkWm10vFng6qPcmTVnqIBahgKi9YHWiM2y4lswvXpXlEDRAZ47I7C5E+fjgeJwhOA
+	 qC8Sbh5PfzVgzKaJLZMQp2oJh5NVT62nCAKgB9+kzrUO1hbqx4ehETDps48+uHAr4mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Ye4zaH/U";
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F0/i3fUX";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42D19606A687
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 07:38:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42D19606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1284D606A31F;
+	Thu, 31 Dec 2026 07:38:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ye4zaH/U
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce1bc747a59so6618767a12.3
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 23:38:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798702698; x=1799307498; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YKYzj1Xv1iPW0o1ZLbb3ofE+cg3XN/eeVRqsqdNF53w=;
-        b=Ye4zaH/UuGxeEZfbFk2T3ruNwzTrJnKoTnn0aGpYCkE1lQUzpDHf4OtsN/FM7kO3dh
-         Yk6Btne3SC3eqZAg5N6VjJdIhWzgfexqFMEL67Nm+i/qrg8IqFH6GLLzqMWrXp3MijEU
-         8ZfEVI2kW9caYv4jtUHfsHYzNiveHrrvxydO2tJhoVSRe2sByXHmmOMGzgcPFedz+Rfv
-         R0gV4sG3K22YUq25oEOM7NXUEyZ3J2cA9zqwI1DEy/jVfHZa9yWIjPY0Q3DA9oNzhvHe
-         K/ugvoN+lPBSljQjnF7UAGuFeqA9ef3cRKy16AkXyZor6iPfW+UFCfKmzb0leDd0dVEs
-         KtfQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798702698; x=1799307498;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YKYzj1Xv1iPW0o1ZLbb3ofE+cg3XN/eeVRqsqdNF53w=;
-        b=cNaHvEcIU87L6FORH0pAkcvtMn3JwrRzCTScrPwluwOs0b8O/1lrn/NNLJESqH13ME
-         opQ2fATUuCMPIRwb696dMrIeN30xdniPbwh5IzUCTvkYFZBsNPml+MHvGTNq/OkatwgT
-         ZrEYoz66A09Ku0oZnnQml3vxES4cgyCUZoDDrlqkPeqwjwASYi1p9D5pgbnUh3bMr0/4
-         +kSFnqWT1EIGuFpPMBfWGYynXOCuszQZYeZdnsWZWwcj3QP+HN+4Mda5zDSrcuVyD/e1
-         CL9OxL7M0LICz9cVbddZCH+drjmBEIObwtZ3lclyb2pkthh5iFzk5sffwYoYOOiXBQhd
-         H3xA==
-X-Forwarded-Encrypted: i=1; AL+hErFZ07QMtW55XZo7baaRd3KYkXQYgbnLvSOQOXLQPfiP70X6p7wgYguXd0a9perKVIsQTU1soZZ6SnMGKE8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHRb8CWHfB81w0PczlY7+rsinunB54ejSNfY0yvjSlDlUg7dm58
-	oA1QSGirav8HC+yFgcV0wz0yNkp4/zwJVxCxe/kD+KEkpK1UIC61Q0qE
-X-Gm-Gg: AZFdTZf9vuGbV+oPyHOlB9zkgsO18vav9fKg38W4/yEmlYMsxD5nYSUID2trrwPURBe
-	r5+0MMhP2JEs6HmGxiucN9vT++xoqa+mSzOlgtqkGOHedxz1j++DjF8kq+dQyCR+J5Cfup4KoV/
-	393WDKW8r+GMyrpH27/oThr+cM8EdLi1KKdPce+vsFVAw0kUJ95b302UD3Zx2h+s2vDwt/eJdaM
-	0gSOMGVIN1pjpKJ+b08KThXFWjANLNC5nvmvNB+Sa3XABM3aVOOl9q5BiF5kHKq+LN8ISsVInVG
-	yFbBNUe6Hp10/kDfqr7NFxD8xoiLQguIPHhX9i/uN/z4/AcqLbpMTCkdWCTWL3r4ynmWPs3n5OV
-	mzUE7dR9KfIqs5/HZ2nWwTlFvt21lkTs9HyN2zMmdvOjvSXUKJom5R2huMHzG96QlclzUavasMW
-	xvZXcdtbXlUxyNlt7fk6mNuw1f5o5DAKOwJzl1gRogGm5+AXBZhhyquZCDuuqA93YBQGiQB9Vn6
-	VD3Mmgr6T9n6abQfVS/i8M/2jn6FyxseYDCL8GvOtKzf82g70TIOHZh8UyS94Up7WN7gAmzjMDY
-	mGskEde385eh0GXcVeR2wEvYBEaNBKkqU/w=
-X-Received: by 2002:a05:6a20:a124:b0:430:23ae:8c7c with SMTP id adf61e73a8af0-430ddd08479mr25032938637.50.1798702698467;
-        Wed, 30 Dec 2026 23:38:18 -0800 (PST)
-Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce46f97995csm10348595a12.20.2026.12.30.23.38.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 23:38:18 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Finn Thain <fthain@linux-m68k.org>,
-	Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: netdev@vger.kernel.org,
-	linux-m68k@lists.linux-m68k.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net v3] net: macmace: free IRQs and DMA rings in mace_close()
-Date: Thu, 31 Dec 2026 15:38:10 +0800
-Message-ID: <20261231073810.2236865-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F0/i3fUX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43DA91F000DA;
+	Thu, 31 Dec 2026 07:38:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798702710;
+	bh=NZ28Clv334qL29CcnEZHxuYDAgeXBlnrt+G35GqhwNM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=F0/i3fUXvjlqHeFi0VhJtfaqUqFAL4xvHDM4clHElV3EOjSHqLBE1faMoZhgzar/Z
+	 ryL97Mt1KGLBYCik1PMdB6FihkGIXAUMKOzRF+084H9fGVtfHICXm8FTvfJKjQPspN
+	 1AK/rE+2TMlrIeyamn68YkbzBMjpQPwTxzWg8KJydpjEnJmOa8zGTLQe4jhPSdB6r0
+	 Y5lceFD5ODehvC1tCGGKh/B+8JHam6Itey0u7LWu0KYYMRjmBjmEuQGacPaxtMY4Wj
+	 5izG0vX7JFjky10Rf27V15AhWwbt/v+nf6NuAsTh+Ul+HDstHaXPMfnsYkjh6WQkbq
+	 64zLLkvQifzrg==
+Date: Thu, 31 Dec 2026 07:38:27 +0000
+From: Tzung-Bi Shih <tzungbi@kernel.org>
+To: Scott Collyer <scollyer@google.com>
+Cc: Benson Leung <bleung@chromium.org>, Jonathan Cameron <jic23@kernel.org>,
+	Guenter Roeck <groeck@chromium.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Gwendal Grignou <gwendal@chromium.org>,
+	chrome-platform@lists.linux.dev, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] platform/chrome: sensorhub: Reset FIFO state on
+ EC_HOST_EVENT_INTERFACE_READY
+Message-ID: <azYGc4A2Rl1FzoEw@google.com>
+References: <20261229210923.3313101-1-scollyer@google.com>
+ <20261229210923.3313101-2-scollyer@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,182 +64,199 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261229210923.3313101-2-scollyer@google.com>
 
-mace_open() requests dev->irq and mp->dma_intr and allocates mp->tx_ring
-and mp->rx_ring via dma_alloc_coherent(), but mace_close() does not free
-them. Instead, mac_mace_device_remove() unconditionally calls free_irq()
-and dma_free_coherent() for both rings.
+On Tue, Dec 29, 2026 at 01:09:22PM -0800, Scott Collyer wrote:
+> Handle EC_HOST_EVENT_INTERFACE_READY in cros_ec_sensorhub_event() under
+> sensorhub->cmd_lock:
 
-Removing a device that was never opened frees unrequested IRQs and NULL
-DMA buffers. If mace_open() fails to allocate mp->rx_ring, its error path
-frees mp->tx_ring and both IRQs without clearing mp->tx_ring, so
-mac_mace_device_remove() later double-frees them. Re-opening after close
-also fails request_irq() with -EBUSY.
+The patch mixes several independent fixes with the reset handling.  Please
+split them into separate patches.
 
-Move the free_irq() and dma_free_coherent() calls back into mace_close().
-In mace_open(), move the DMA ring allocations and mace_dma_off() ahead of
-request_irq() with reverse-order error unwinding so an early interrupt
-cannot see unallocated rings. In mace_close(), move mace_dma_off() after
-free_irq() so mace_dma_intr() cannot re-enable RX DMA before the rings
-are freed. Also pair netif_start_queue() in mace_open() with
-netif_stop_queue() in mace_close() so the TX queue does not stay stopped
-across reopen if closed while a frame was in flight.
+> +/**
+> + * cros_ec_sensorhub_ring_fifo_enable() - Enable or disable interrupt generation
+> + *					  for FIFO events.
+> + * @sensorhub: Sensor Hub object
+> + * @on: true when events are requested.
+> + *
+> + * To be called before sleeping or when no one is listening.
+> + * Return: 0 on success, or an error when we can not communicate with the EC.
+> + *
+> + */
+> +int cros_ec_sensorhub_ring_fifo_enable(struct cros_ec_sensorhub *sensorhub,
+> +				       bool on)
+> +{
+> +	int ret;
+> +
+> +	mutex_lock(&sensorhub->cmd_lock);
+> +	ret = cros_ec_sensorhub_ring_fifo_enable_locked(sensorhub, on);
+> +	if (on || !ret)
+> +		sensorhub->fifo_enabled = on;
 
-This issue was discovered by static analysis and verified by manual code
-inspection; it was not dynamically triggered. The fix was compile-tested
-with m68k-linux-gnu-gcc 15.2.0 using mac_defconfig with CONFIG_MACMACE=y
-(`make ARCH=m68k W=1 drivers/net/ethernet/apple/macmace.o`, 0 warnings),
-and was not tested on physical Macintosh hardware.
+Why the check?  Need a code comment.
 
-Fixes: 8b6aaab8c8bd ("m68k: macmace fixes")
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
----
-v3:
-  - Drop the redundant mace_dma_off() in mace_close() and instead move the
-    single mace_dma_off() call after free_irq() (Finn Thain).
-  - Drop clearing mp->*_ring and mp->*_ring_phys on teardown since nothing
-    checks or reads them while closed (Finn Thain).
-v2: https://lore.kernel.org/netdev/20261230071235.1412991-1-0xbeac@gmail.com/
-  - Add m68k maintainers (Finn Thain, Geert Uytterhoeven) and linux-m68k
-    to recipients.
-  - Move ring allocations and existing mace_dma_off() ahead of
-    request_irq() in mace_open(), with reverse-order error unwinding.
-  - Call netif_start_queue() in mace_open() and netif_stop_queue() in
-    mace_close().
-v1: https://lore.kernel.org/netdev/20261229045003.2619124-1-0xbeac@gmail.com/
+> @@ -297,10 +313,32 @@ cros_ec_sensor_ring_ts_filter_update(struct cros_ec_sensors_ts_filter_state
+>  	/* y is the offset between AP and EC times, in ns */
+>  	y = c - b * 1000;
+>  
+> +	if (state->history_len == 0) {
+> +		dx = 0;
+> +		dy = 0;
+> +		m = 0;
+> +		goto seed_history;
+> +	}
 
- drivers/net/ethernet/apple/macmace.c | 74 +++++++++++++++-------------
- 1 file changed, 40 insertions(+), 34 deletions(-)
+This looks like an independent fix.
 
-diff --git a/drivers/net/ethernet/apple/macmace.c b/drivers/net/ethernet/apple/macmace.c
-index 8989506..c27ffb7 100644
---- a/drivers/net/ethernet/apple/macmace.c
-+++ b/drivers/net/ethernet/apple/macmace.c
-@@ -369,36 +369,38 @@ static int mace_open(struct net_device *dev)
- {
- 	struct mace_data *mp = netdev_priv(dev);
- 	volatile struct mace *mb = mp->mace;
--
--	/* reset the chip */
--	mace_reset(dev);
--
--	if (request_irq(dev->irq, mace_interrupt, 0, dev->name, dev)) {
--		printk(KERN_ERR "%s: can't get irq %d\n", dev->name, dev->irq);
--		return -EAGAIN;
--	}
--	if (request_irq(mp->dma_intr, mace_dma_intr, 0, dev->name, dev)) {
--		printk(KERN_ERR "%s: can't get irq %d\n", dev->name, mp->dma_intr);
--		free_irq(dev->irq, dev);
--		return -EAGAIN;
--	}
-+	int err;
- 
- 	/* Allocate the DMA ring buffers */
--
- 	mp->tx_ring = dma_alloc_coherent(mp->device,
- 					 N_TX_RING * MACE_BUFF_SIZE,
- 					 &mp->tx_ring_phys, GFP_KERNEL);
--	if (mp->tx_ring == NULL)
--		goto out1;
-+	if (!mp->tx_ring)
-+		return -ENOMEM;
- 
- 	mp->rx_ring = dma_alloc_coherent(mp->device,
- 					 N_RX_RING * MACE_BUFF_SIZE,
- 					 &mp->rx_ring_phys, GFP_KERNEL);
--	if (mp->rx_ring == NULL)
--		goto out2;
-+	if (!mp->rx_ring) {
-+		err = -ENOMEM;
-+		goto err_free_tx;
-+	}
- 
-+	/* reset the chip */
-+	mace_reset(dev);
- 	mace_dma_off(dev);
- 
-+	if (request_irq(dev->irq, mace_interrupt, 0, dev->name, dev)) {
-+		netdev_err(dev, "can't get irq %d\n", dev->irq);
-+		err = -EAGAIN;
-+		goto err_free_rx;
-+	}
-+	if (request_irq(mp->dma_intr, mace_dma_intr, 0, dev->name, dev)) {
-+		netdev_err(dev, "can't get irq %d\n", mp->dma_intr);
-+		err = -EAGAIN;
-+		goto err_free_irq;
-+	}
-+
- 	/* Not sure what these do */
- 
- 	psc_write_word(PSC_ENETWR_CTL, 0x9000);
-@@ -413,15 +415,18 @@ static int mace_open(struct net_device *dev)
- 	mb->maccc = ENXMT | ENRCV;
- 	/* enable all interrupts except receive interrupts */
- 	mb->imr = RCVINT;
-+	netif_start_queue(dev);
- 	return 0;
- 
--out2:
--	dma_free_coherent(mp->device, N_TX_RING * MACE_BUFF_SIZE,
--	                  mp->tx_ring, mp->tx_ring_phys);
--out1:
-+err_free_irq:
- 	free_irq(dev->irq, dev);
--	free_irq(mp->dma_intr, dev);
--	return -ENOMEM;
-+err_free_rx:
-+	dma_free_coherent(mp->device, N_RX_RING * MACE_BUFF_SIZE,
-+			  mp->rx_ring, mp->rx_ring_phys);
-+err_free_tx:
-+	dma_free_coherent(mp->device, N_TX_RING * MACE_BUFF_SIZE,
-+			  mp->tx_ring, mp->tx_ring_phys);
-+	return err;
- }
- 
- /*
-@@ -433,10 +438,21 @@ static int mace_close(struct net_device *dev)
- 	struct mace_data *mp = netdev_priv(dev);
- 	volatile struct mace *mb = mp->mace;
- 
-+	netif_stop_queue(dev);
-+
- 	mb->maccc = 0;		/* disable rx and tx	 */
- 	mb->imr = 0xFF;		/* disable all irqs	 */
-+
-+	free_irq(dev->irq, dev);
-+	free_irq(mp->dma_intr, dev);
-+
- 	mace_dma_off(dev);	/* disable rx and tx dma */
- 
-+	dma_free_coherent(mp->device, N_RX_RING * MACE_BUFF_SIZE,
-+			  mp->rx_ring, mp->rx_ring_phys);
-+	dma_free_coherent(mp->device, N_TX_RING * MACE_BUFF_SIZE,
-+			  mp->tx_ring, mp->tx_ring_phys);
-+
- 	return 0;
- }
- 
-@@ -742,18 +758,8 @@ MODULE_ALIAS("platform:macmace");
- static void mac_mace_device_remove(struct platform_device *pdev)
- {
- 	struct net_device *dev = platform_get_drvdata(pdev);
--	struct mace_data *mp = netdev_priv(dev);
- 
- 	unregister_netdev(dev);
--
--	free_irq(dev->irq, dev);
--	free_irq(IRQ_MAC_MACE_DMA, dev);
--
--	dma_free_coherent(mp->device, N_RX_RING * MACE_BUFF_SIZE,
--	                  mp->rx_ring, mp->rx_ring_phys);
--	dma_free_coherent(mp->device, N_TX_RING * MACE_BUFF_SIZE,
--	                  mp->tx_ring, mp->tx_ring_phys);
--
- 	free_netdev(dev);
- }
- 
-base-commit: a522a9955927556602df5ed2d8be68cd72531f16
--- 
-2.53.0
+>  	dx = (state->x_history[0] + state->x_offset) - x;
+>  	if (dx == 0)
+>  		return; /* we already have this irq in the history */
+>  	dy = (state->y_history[0] + state->y_offset) - y;
+> +
+> +	/*
+> +	 * Empty filter if we haven't seen any action in a while or if the EC
+> +	 * and the AP disagree on the elapsed time (dy, in ns), for instance
+> +	 * when b was unwrapped to the wrong overflow period after a long gap
+> +	 * without events. Check before computing dy * M_PRECISION to avoid
+> +	 * signed 64-bit overflow when dy is large.
+> +	 */
+> +	if (-dx > TS_HISTORY_BORED_US ||
+> +	    abs(dy) > TS_HISTORY_BORED_US * NSEC_PER_USEC) {
+> +		state->history_len = 0;
+> +		m = 0;
+> +		goto seed_history;
+> +	}
+> +
+>  	m = div64_s64(dy * M_PRECISION, dx);
+>  	/*
+>  	 * Clamp the slope to the maximum expected clock drift. Interrupt
+> @@ -323,18 +361,7 @@ cros_ec_sensor_ring_ts_filter_update(struct cros_ec_sensors_ts_filter_state
+>  			state->history_len = 0;
+>  	}
+>  
+> -	/* Empty filter if we haven't seen any action in a while. */
+> -	if (-dx > TS_HISTORY_BORED_US)
+> -		state->history_len = 0;
+> -
+> -	/*
+> -	 * Also empty it if the EC and the AP disagree on the elapsed time
+> -	 * (dy, in ns), for instance when b was unwrapped to the wrong
+> -	 * overflow period after a long gap without events.
+> -	 */
+> -	if (abs(dy) > TS_HISTORY_BORED_US * NSEC_PER_USEC)
+> -		state->history_len = 0;
+> -
+> +seed_history:
 
+Same here: this looks like an independent fix.
+
+> @@ -882,10 +909,15 @@ cros_ec_sensor_ring_spread_add_legacy(struct cros_ec_sensorhub *sensorhub,
+>   * cros_ec_sensorhub_ring_handler() - The trigger handler function
+>   *
+>   * @sensorhub: Sensor Hub object.
+> + * @info: FIFO info snapshot from the MKBP sensor FIFO event.
+> + * @new_ts: AP timestamp when the FIFO event arrived.
+>   *
+>   * Called by the notifier, process the EC sensor FIFO queue.
+>   */
+> -static void cros_ec_sensorhub_ring_handler(struct cros_ec_sensorhub *sensorhub)
+> +static void
+> +cros_ec_sensorhub_ring_handler(struct cros_ec_sensorhub *sensorhub,
+> +			       const struct ec_response_motion_sense_fifo_info *info,
+> +			       ktime_t new_ts)
+>  {
+>  	struct ec_response_motion_sense_fifo_info *fifo_info =
+>  		sensorhub->fifo_info;
+> @@ -898,6 +930,9 @@ static void cros_ec_sensorhub_ring_handler(struct cros_ec_sensorhub *sensorhub)
+>  
+>  	mutex_lock(&sensorhub->cmd_lock);
+>  
+> +	memcpy(fifo_info, info, sizeof(*fifo_info));
+> +	sensorhub->fifo_timestamp[CROS_EC_SENSOR_NEW_TS] = new_ts;
+> +
+
+Why do they need to be copied inside cros_ec_sensorhub_ring_handler()?
+
+>  	/* Get FIFO information if there are lost vectors. */
+>  	if (fifo_info->total_lost) {
+>  		int fifo_info_length =
+> @@ -998,7 +1033,6 @@ static void cros_ec_sensorhub_ring_handler(struct cros_ec_sensorhub *sensorhub)
+>  			}
+>  		}
+>  	}
+> -	mutex_unlock(&sensorhub->cmd_lock);
+>  	last_out = out;
+>  
+>  	if (out == sensorhub->ring)
+> @@ -1042,8 +1076,6 @@ static void cros_ec_sensorhub_ring_handler(struct cros_ec_sensorhub *sensorhub)
+>  
+>  ring_handler_end:
+>  	sensorhub->fifo_timestamp[CROS_EC_SENSOR_LAST_TS] = current_timestamp;
+> -	return;
+> -
+>  error:
+>  	mutex_unlock(&sensorhub->cmd_lock);
+>  }
+
+I don't understand the change.  What concurrent path can actually race
+with the reset path?  If extending cmd_lock across the whole handler is
+needed, please split it into a separate patch with the exact race explained.
+
+> @@ -1069,11 +1143,9 @@ static int cros_ec_sensorhub_event(struct notifier_block *nb,
+>  	if (queued_during_suspend)
+>  		return NOTIFY_OK;
+>  
+> -	memcpy(sensorhub->fifo_info, &ec_dev->event_data.data.sensor_fifo.info,
+> -	       sizeof(*sensorhub->fifo_info));
+> -	sensorhub->fifo_timestamp[CROS_EC_SENSOR_NEW_TS] =
+> -		ec_dev->last_event_time;
+> -	cros_ec_sensorhub_ring_handler(sensorhub);
+> +	fifo_info = ec_dev->event_data.data.sensor_fifo.info;
+> +	new_ts = ec_dev->last_event_time;
+> +	cros_ec_sensorhub_ring_handler(sensorhub, &fifo_info, new_ts);
+
+Why copy fifo_info here instead of passing
+&ec_dev->event_data.data.sensor_fifo.info directly?
+
+>  	/* Start collection samples. */
+> -	return cros_ec_sensorhub_ring_fifo_enable(sensorhub, true);
+> +	ret = cros_ec_sensorhub_ring_fifo_enable(sensorhub, true);
+> +	if (ret < 0) {
+> +		blocking_notifier_chain_unregister(&ec->ec_dev->event_notifier,
+> +						   &sensorhub->notifier);
+> +		return ret;
+> +	}
+
+This also fixes a pre-existing issue and should be sent separately.
+
+> @@ -1178,8 +1262,12 @@ void cros_ec_sensorhub_ring_remove(void *arg)
+>  	struct cros_ec_sensorhub *sensorhub = arg;
+>  	struct cros_ec_device *ec_dev = sensorhub->ec->ec_dev;
+>  
+> -	/* Disable the ring, prevent EC interrupt to the AP for nothing. */
+> -	cros_ec_sensorhub_ring_fifo_enable(sensorhub, false);
+> +	/*
+> +	 * Unregister the notifier first so no in-flight reset event can
+> +	 * re-enable FIFO interrupts after we disable them.
+> +	 */
+>  	blocking_notifier_chain_unregister(&ec_dev->event_notifier,
+>  					   &sensorhub->notifier);
+> +	/* Disable the ring, prevent EC interrupt to the AP for nothing. */
+> +	cros_ec_sensorhub_ring_fifo_enable(sensorhub, false);
+
+This looks like an independent fix.
+
+> diff --git a/include/linux/platform_data/cros_ec_sensorhub.h b/include/linux/platform_data/cros_ec_sensorhub.h
+> index 96eaad22bae2..e9ee7934b6c7 100644
+> --- a/include/linux/platform_data/cros_ec_sensorhub.h
+> +++ b/include/linux/platform_data/cros_ec_sensorhub.h
+> @@ -126,6 +126,8 @@ struct cros_ec_sensors_ts_batch_state {
+>   * @fifo_timestamp: Array for event timestamp and spreading.
+>   * @fifo_info: Copy of FIFO information coming from the EC.
+>   * @fifo_size: Size of the ring.
+> + * @fifo_enabled: True when FIFO interrupts should be enabled (tracks active
+> + *		  state across suspend/resume).
+
+Is it "across suspend/resume"?
