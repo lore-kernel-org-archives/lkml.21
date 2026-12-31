@@ -1,65 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=130.117.225.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798720100;
-	b=hIBTLimkcmEqPhWdxcWn1ZNAZCU9xmZFUkzrRmU3eQrWWjPZkNvJOqK/Tzlo6DdUOGUj
-	 PUVzD/4deAxjgPetw6Q8nHIBj/xzFS8oBcrTr9maOBu2F0SARaTh/dfjhaZBS0+P4EKoh
-	 Fzw9SmnalgELRTgri5G4K4+qEupGVmo23GqFzf0nltAIy9wZ1jvxLRz+e/eHmm1OC1upi
-	 mH28wzCveEMvqnVfy/k20/aJ5vWIK50aZ1dpRg8thv5yUGF4QgQtbuThHi53Sb4JRJw/9
-	 TfXe68emI5dq7FHGC6c1JWhCQcL5Fx44efoMzpvad+asgMZ7eT876L345D6QPpDFpgg==
+	t=1798720540;
+	b=Dk8MLun+RTHKvO7Spj/XRA3992Xf77aw+k4tpxLAk/BO9E5BG22ggaWsqo2yiLUyVpZX
+	 twgnUF9Z08EaBSAZLx4/y8v83z5co+sBpAj09iqDkR0YbpcdlnMX5BP7ttAupTDDRpIyO
+	 IFa9mgt99/SWmAbCR4PtVJdgVo1b55XbUb3+NmJ4swnCUUwBNudHpAk8sVrm7ytCEFgl/
+	 5KvP2W5IVrEiFrnmvuWSEfbcf3diTU/VHj8+R05gjj3cjxpmi1EzXIHLXva8KvjjLy2Gh
+	 htVNBAPleAQJ50Bat19o8jmO35t88q9PGAW5VEDR+E9eFfjcUHGbQLNbv+/wXBvLHxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798720100;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=hqzLiXo1tf9UkYFHhAh08X2OoU8rAbnrN/AsVeOUW3I=;
-	b=u5+V9a93qJ4VNlM9XcqAsOIZb+2x48fgSFqaXTM9Q6/2uDkVKnyezpZipSXC9yMF85nl
-	 I4q4bwF8k8MLBQi+iWeJuNKpRxJEE1SbXprajmgWRsoDCrs53rI3dbajekhGejiT/DBiq
-	 +bHOb7VkqR2nii2/UWI1rP3InGoK26t6FgVrH4WoPJ2ScTO6GSK8AIvZEYvDfFZ+FbIXS
-	 N340QmTKE4AJOVwhAkiDi4eVsi/HH8GQY2A3a5x2aprQipDPKDyaQceOh4J8W1XJv0Vm+
-	 IP4PqzcFNHWDBSwk31oxD0BxMt8tMxgmUESpyC5rL0+fdaTMlQ1ogZYZ96yLfrNy6BA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798720540;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=vWvmwSCa5fLVEUqHb0DDjNEvemT5FDxMLWw+6enie5g=;
+	b=PCf22oGxF4hL6Hcgfn9SSJ7iqg8Tov7veMAyNxvPnEAbh0mzvSON9PJ0sXZzzoXtTL9R
+	 HW1Qhdiy6teF7xeHSmnbYFM600hVDfxAGfl+eV+X4bGcy12C1itgS/xToG3HNzeJQm6rk
+	 RWVmViZFycys4o8evKTEP+Mq47KIwWZArFe0P5D0qiYRiVbz2Jg3sO0eSFzo6AmWR5YZN
+	 SYtqY0QMgushUDJHdxdM4XwnyVE4QBDRLpf5GcG6dx4kN+UPPWb9PIO6uShAZJFkhy7Ca
+	 fImqzyTQzP1w7SaRC26ASUHUFh9I+SPR7U9JIKKwwTT2YU62bGf7hN5FKKAslcg/mBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=virtuozzo.com;
-	spf=pass smtp.mailfrom=virtuozzo.com;
-	dkim=pass header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=aP26mE5O;
-	arc=none smtp.remote-ip=130.117.225.111
-Received: from relay.virtuozzo.com (relay.virtuozzo.com [130.117.225.111])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJwe4Tv2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70161606A31F;
-	Thu, 31 Dec 2026 12:28:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70161606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=virtuozzo.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=virtuozzo.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E88ED606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 12:35:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=virtuozzo.com header.i=@virtuozzo.com header.a=rsa-sha256 header.s=relay header.b=aP26mE5O
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=virtuozzo.com; s=relay; h=MIME-Version:Message-ID:Date:Subject:From:
-	Content-Type; bh=hqzLiXo1tf9UkYFHhAh08X2OoU8rAbnrN/AsVeOUW3I=; b=aP26mE5OFi/9
-	KKfXzfrg1zpy4536uQZYC2A/sBI9c08Us+J7V2WQw0+uSJ617PBIsBVn9dx6P6z3QOEHJ7HZ/gsQt
-	bn8Qh3Z/TAkYt03ZDQATHNXHliX5hJCe813+/XrO1ij1LXyeZP0YWTQ/6m3wuUICxaOHM+MHPv/R9
-	L0BSiJMd0SKr8nEJjm570an973V1k1+DQk6CBqy6LNOvVDZ41IXDgTCvWLw94jUxTAStb0dWvz88D
-	zPwzX3qwAF42Q1eOgpNindZGiw+uft/Qjcce7r7eVhIOWy5uFAKmJRmmcy6x3FYl8Wdpy4efTH7Ia
-	D0/I7ZHwmFNcrPz+xcGyBg==;
-Received: from ch-vpn.virtuozzo.com ([130.117.225.6] helo=LekKit-T14)
-	by relay.virtuozzo.com with esmtp (Exim 4.96)
-	(envelope-from <eva.kurchatova@virtuozzo.com>)
-	id 1xjFFk-00BWY6-1G;
-	Thu, 31 Dec 2026 13:27:53 +0100
-From: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
-To: Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>,
-	Shuah Khan <shuah@kernel.org>,
-	Fabian Frederick <fabf@skynet.be>
-Cc: linux-kernel@vger.kernel.org,
-	Eva Kurchatova <eva.kurchatova@virtuozzo.com>,
-	netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH nf] selftests: netfilter: nft_meta.sh: count December 31 into the year
-Date: Thu, 31 Dec 2026 14:27:04 +0200
-Message-ID: <20261231122709.978513-1-eva.kurchatova@virtuozzo.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GJwe4Tv2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63F391F000DB;
+	Thu, 31 Dec 2026 12:35:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798720539;
+	bh=vWvmwSCa5fLVEUqHb0DDjNEvemT5FDxMLWw+6enie5g=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GJwe4Tv23dP/s7FQ9cGxwNI4iIBEfC7gl7XIyFGreUWCnBDBMHfIJ0WG3kbC9yJ7C
+	 qSXH05xr18JM+6x3CN/dDGRUrB18UTDukizOOVIo6pAE5HGgYNOMnYckLktVq337LH
+	 QMHxNa+nS+1ZrQ8JsppUcre75t8EPrbGRC4VElD3lcnYmmV8TqfbYYPAXXi51A1O0G
+	 4i2bF/xfs/pXTm4npSHgvfXWpOAHspBFDvVBn5aMB5S+M08/5NqOv5mrMPGilQsoxp
+	 xXHjz0XZTETB/Tiej+TZZOgoqU1Yo5n8MGLkbL5V9J5Y4PtiLBJ4I0VT9jXiNbkDPK
+	 GK4NsWis6j9zg==
+Date: Thu, 31 Dec 2026 12:35:37 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Muchun Song <muchun.song@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, Alexander Potapenko <glider@google.com>, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, muchun.song@linux.dev
+Subject: Re: [PATCH] mm/page_ext: skip kmemleak tracking for early sections
+Message-ID: <azZLyKpvRtwPqmam@kernel.org>
+References: <20261213103641.857677-1-songmuchun@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,37 +59,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213103641.857677-1-songmuchun@bytedance.com>
 
-nft_meta.sh fails on every December 31:
+On Sun, Dec 13, 2026 at 06:36:41PM +0000, Muchun Song wrote:
+> Boot-time SPARSEMEM page extensions are allocated from memblock before
+> kmemleak_init().  memblock_alloc_try_nid() with MEMBLOCK_ALLOC_ACCESSIBLE
+> registers each allocation with kmemleak, taking one entry from the static
+> mem_pool (16000 entries by default).  One allocation is made per memory
+> section, so a machine with about 2 TiB of RAM exhausts the pool and
+> disables kmemleak permanently.
+> 
+> Allocate these sections with MEMBLOCK_ALLOC_NOLEAKTRACE, matching
+> memmap_alloc() in mm/mm_init.c, and drop the now unnecessary
+> kmemleak_free_part_phys() from free_page_ext().  kmemleak_not_leak() is
+> only needed for vmalloc-backed sections, because section->page_ext
+> stores an offset pointer that kmemleak cannot associate with the
+> allocation.
+> 
+> Fixes: e662086a66a1 ("mm/page_ext: allocate page extensions early for SPARSEMEM")
+> Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+> ---
 
-  FAIL: icurrentyearcounter, want "packets 2", got
+Acked-by: Harry Yoo (Meta) <harry@kernel.org>
 
-The year rules end at "$currentyear-12-31", which nft takes as midnight
-at the start of that day, so the last day of the year is outside both
-ranges. End them at 23:59:59 instead. Happy new year!
-
-Fixes: 48d072c4e8cd ("selftests: netfilter: add time counter check")
-Signed-off-by: Eva Kurchatova <eva.kurchatova@virtuozzo.com>
----
- tools/testing/selftests/net/netfilter/nft_meta.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/tools/testing/selftests/net/netfilter/nft_meta.sh b/tools/testing/selftests/net/netfilter/nft_meta.sh
-index 71505b6cb252..8ffe2af9eb8d 100755
---- a/tools/testing/selftests/net/netfilter/nft_meta.sh
-+++ b/tools/testing/selftests/net/netfilter/nft_meta.sh
-@@ -59,8 +59,8 @@ table inet filter {
- 		meta l4proto icmp counter name "il4protocounter"
- 		meta mark 42 counter name "imarkcounter"
- 		meta cpu 0 counter name "icpu0counter"
--		meta time "$lastyear-01-01" - "$lastyear-12-31" counter name ilastyearcounter
--		meta time "$currentyear-01-01" - "$currentyear-12-31" counter name icurrentyearcounter
-+		meta time "$lastyear-01-01" - "$lastyear-12-31 23:59:59" counter name ilastyearcounter
-+		meta time "$currentyear-01-01" - "$currentyear-12-31 23:59:59" counter name icurrentyearcounter
- 	}
- 
- 	chain output {
 -- 
-2.98.0
-
+Cheers,
+Harry / Hyeonggon
