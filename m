@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798721189;
-	b=IwOL4iAALs0JgAnySnDN8v1xkrbdIdRY4jHq6JSg7eBrWuG8B0GHUK/tto5uC8H2uypq
-	 RIeyMQig+AED3N8PijPwLK6/9BUAUw0SWbIOtmwpU6R06kKa1uAUJbiO2DuwpjcDGyfmU
-	 plKwPrexp0OOKg9h4FhXZoRN1rXAbfoSgwj2GvmeAl8N+l/IwVFrxJ7J1wuV5EjP395XS
-	 caJdjnZ+CTlV8z5wu6/qgjKhkKGCpZfYL7iO0PMAtkaAz7SkF9/+GJqGJI71dF425D7Mh
-	 eGot+3CBPAOt9e+jVVF9H40w+VLyyeaGWIPfFnkk45m9Z8PSCYZF/pJYf9LVUJOQYiA==
+	t=1798721185;
+	b=iVf5ZLBmGKcKcX2WuiZnoaJq4CfOOAZSCUOVPtA+pbOFvlHB3uzRYvnJWGQcrQCIECVT
+	 gS3kFgPusrepjvlGYn23obX8/ok/ngY+ma1CL1AtTrNx5Qq27AgkeGYA3c3CrUkDJGdlu
+	 2RhVZjg3TDVvTiJFW2nwCPMClMbaCy8kv3oDVOKdni0sZGLiVNW52RiVLTNImZ65VMB3w
+	 OfnqMKxQDSxxGZuhJtqJ4uQgJWHzCE9RoUCBzFC2RdrEt870z7LebrpQQBQbK9pk+iIWa
+	 iRRmgKh58ISiRq7Vgh2v790SwUBGrvU1DavKXl+hp9GaKhk0XnqMvUjmqnlBOLnu3bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798721189;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798721185;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=31PLra2GzzsAvb8Z6YukJWKKI42J4gFOsNCL4v1z7Dg=;
-	b=Vuqi0J8UUt7yY5p1BVfCZlkfL73fa/Ba5URTiezgnu7Y1fXqbVcgiPxXeePzrUW0iXty
-	 g8TjjyFr8XM+tOaeZdy0sgN9+mZ9E1taD/UhAzT+LgLuwVZGKoHbdBCb7Z56vIaRvqzvQ
-	 OECYZ6rWg1isU/LJYkvIMoMZRJZ8Tg2qVOSfrAPukA1EChTbdtyTz5EyU2lJ1mAlzH3lP
-	 hN2Qj0RLuuyBTNTdLoHftR3gwLG0VRgBfV4QBDK5FaCUrUAeUDH1EjFKOF4uqFCmGv03o
-	 L2qh+BB2BArp5yWHxkDFYcDo3ItIqxx0TDRrSvW1OGHwQCMx/EncY5T5VPpXeDONORQ==
+	bh=xZ8zXiRTsakv5nF/l4a+Q2Ima9JX8Cdbds6TkLFhJDM=;
+	b=wXyMjyA24+dajkYL5lGyDJJDU3ZNimJn5/cOu6R+PdDWUt56OssUKVi5THsmZSqMgp9m
+	 CovIO7VHGOVVpERVULRfvs3VvdgHVjU6gJI5lUvraHio0lrRDlgnezrpSzeiqrzK7jwHV
+	 kZ3bnOzTeUXl01gJvEHNZWkM/E2br8zhV3QvC8jvZosbqS5ColxwdzMLlN/EMSapXtUUW
+	 jn5ss3o3B70+aeWb5f1JJyBBKMzqLFyqFM/ukqlojNmQIFHLUWmj5D84QjERsNu3HomAO
+	 mkkiyhnAeBij7eW8P5c797DhhYNrAFv7VWFOMEyhNDcDSh0SawQR7xXoZYXYakAkPIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iMhT9FGA;
-	arc=none smtp.remote-ip=209.85.208.52
-Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o52xEcox;
+	arc=none smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BBE1606A687
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 12:46:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BBE1606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00D2C606A689
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 12:46:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00D2C606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iMhT9FGA
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b4bd3d98bfso8353949a12.1
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 04:46:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o52xEcox
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6da6da36764so5940109a12.0
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 04:46:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798721188; x=1799325988; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798721183; x=1799325983; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=31PLra2GzzsAvb8Z6YukJWKKI42J4gFOsNCL4v1z7Dg=;
-        b=iMhT9FGAGBXVTLVauTbBMdLWaclvk7nmnsXUW9nAUJRKCsncUHWQ0hPAtYiBYQ77fN
-         uuJ68a+czZKJoCO/bvEJbyE9EKPdePtOPQu7k40ELzbJ8s49mRjUlzGNv54e84SZeQdR
-         OI4Uu0FG3CN6ZsCFrdlpvlFY6pibQxBY6iBP+PPrqgipto+zsPW4GsIHHTgqvrAhFLT6
-         L2cXd6duNPetEsbDekCNVNLbh1x8CNup3OtqYOd284q1pZowrclJ9ZtaJNO9zxEq51Iu
-         YoVbF/qGEBkedtfM3h0+swCrvz27YZDLD1hqpSN9CyGjq0JLkgM6xSY3jL8xjXZxoLay
-         R+dw==
+        bh=xZ8zXiRTsakv5nF/l4a+Q2Ima9JX8Cdbds6TkLFhJDM=;
+        b=o52xEcoxJZ4PmpfVsIYWbeHhYwiDbeq7rL5DFvwsuMGmCkynkun/DQKrtKgcs0dXfo
+         iIT9uODYW8iKtHRxHsky2EPhSTCYrjHQ7qLa/0RL3p1p3A9qahKXyCiqEbky7VL1Mx5v
+         QoWM16iA+aI4sbER9gl2mwVY3PlbGVivi2psRueKozJ+8X90kfEJHAFW7PikBEeSYoM2
+         KtFPv9goEA8lH32SY+pVkyuRj9gHbdZhrjibE/9h1sTsOZyNlq6p54M5NlA1JC41g8p3
+         coqssFgsN7OWySsX82ywhkjZl9hft67UAZ7HuNEeOddQpmEKnnQveG/3Ppwb5/oe2d1E
+         5fMw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798721188; x=1799325988;
+        d=1e100.net; s=20260707; t=1798721183; x=1799325983;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=31PLra2GzzsAvb8Z6YukJWKKI42J4gFOsNCL4v1z7Dg=;
-        b=oFFKeNCsoMwjGmeJuGsNUFIFE+K5kY6nzndaNCLC0R2L/yT0N2Q2OZ+rNMKS5B6K8k
-         DYT/b9GYqXOqc9pNcW8Qzgg66StxPU5ztvuB4SEJdiNZ7yBxv7HdyM50zoXlsNtCe160
-         +KA8iw+vMIYwnkQVuQWlNeNjpsa/oXlRlvMMKuQIE108tBE7OhSd1ZsNHngV2SOVjB6Y
-         1TBpgztS9qWiMnFQ5yqdh6A98hK3EMU+ovASiCRqKqn8XmtEonPwwTabrD4DzXSiMKs6
-         m47HSkCMk+i8lp1tMuPJp60Ram39gggzFC1CeF5eQttc5wmYBQSHx12pdUPDGWFO4JRH
-         oBjg==
-X-Forwarded-Encrypted: i=1; AL+hErEhzpQ+N68A486r9GipmzZ50bQGDCQJy87KT7VpalJtamBkWYwrwA8yw2hLjLkaGWxqQfOuWt4srWOh0EY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHB404BN88FPaXjX1aSl7PeJu2H++SldQQHGwPG8SBZd9vdbhzo
-	zYJvbSxBW9jPp0AhkjMWEgwnX0aIXsGZCgX4Jh7jnYXRMrPsVg8nu0nI
-X-Gm-Gg: AZFdTZeeedWfeLzPyQ/2kno4M+MqdKUX1DY1Ozo/4Ip3ONj12bsyXOYKOLFwzQRzCRl
-	BVBAEG+Tx5tv5beNGwSk0N6yqN9i85oLsQ1wgCIsNLItTwoCrowAqiCcYN0uqfpslRUqxKgYD12
-	xMqE8HwK5mucWizGB7lHqEveWBP4M6cdZGzWAsQ8yscA3SGUrVRxhdYkERbHzcG8058fxJfUAmU
-	JtW7y44YMbe6yihP//vrnBkGtMAvc1F8O6Q+R5jA54CPjbhuKihTk48P5Di5zGPoDlc0MoUdELd
-	39JWBrzDtartwJnLC14ecu3umV56wr1/9Ys8iMmCgtthpHntxeTcqjkRH0FesrbboA/54j68Ay2
-	G0WZR6hFaYk7s57sC5qFREcnflqPZEN/8IsgHAZV1ei64Mx9sMGCbiLRe2Yu9KZ6k3yswXO9fjO
-	7Q08jHZwwTnAydOOCbNYxTdGsh5S83+lgy/l6PSbbRtpJAp+79vXiK3oeCQZxR9G8K98pk/MAxX
-	ZGFGF6scSGse4tXdUUbATjmJJ3T1pjzWsIHLdgpGLA3vasPPlwqAegbOyBdEoprq5pU7eDCF/8L
-	VP2dQLnWafeV6wfpWS/GU6BovewzfCxbPls6pAfSvNNdToXnvTBvkxWJ/DAz9OA1fC4T3B4aFuq
-	FpiXmTLGZzm0SIUtnHAMBUo4A89TVRy9MA+IC0Q==
-X-Received: by 2002:a17:906:730e:b0:c56:cc8e:ea46 with SMTP id a640c23a62f3a-c59ea5fc95dmr1893026966b.1.1798721187749;
-        Thu, 31 Dec 2026 04:46:27 -0800 (PST)
+        bh=xZ8zXiRTsakv5nF/l4a+Q2Ima9JX8Cdbds6TkLFhJDM=;
+        b=tqi2wl9vY22VcWTfXW5U9LrRcfgY420g7jbJXcbC0zmNesfhC76eJBt1aSCw0DZppZ
+         VQVW0delfBkT/jjy7REcGO/suiQuerFY3vrl0fhPhFVaUx/O11IVvIpdfFWqsg1bHOCu
+         vxtob/EDj8a1UELRF9lvywVWY1+pG9fO+Bk9ZHvwLkLjbuM6aHniPKz+pI0ExLu+Iuk6
+         AmWqE+v7lDbuV7HvE87YOU/gPdpV7lntDDKfy2rjgg4n/UYjREQs5I2UO+AcJPuKT/jt
+         I0EdDaR7nvu/dwjV54J2FZCJ6HTkG1vz9gZ84YYA8979G+nCUKfbisjw2IGU+CN0EhWL
+         01Dg==
+X-Forwarded-Encrypted: i=1; AL+hErG0dYkoAdpvceaOp+XZzsifA1pHD1+i0WHIAXb5y6QgGh+w0cjx0b5+yaBilCRGrPKvC6ngJ4KdB0PaAsA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHdCaFpDrrtrxAbAZnaYwnPumCajfINNDjMnNGNEULH798vy8M8
+	0jNQYGuvh2BrziXyJo6WxkRGdeONai1yyE5AhCjM23t9XKwaE9tHIW7f
+X-Gm-Gg: AZFdTZcd7wQ3m9q4K0vn06U2F0mNcMhHhY9XrYe+aaCVwkqIdeLTMt95iXGgnUqGVJN
+	K9gydE6qBHixGOW+rN+z34vHu6vzVtNegqJIOZZUNwNQhkO0R3xg44Fwf4Yt5GMrdMu+bSE0AXC
+	MewZks1+Y0yYQ8ZJPl8ThCVZfMm3ZL1dSBV0O8VdWXCQw+OYL7HahyEKYlm+Mcqe74Zdp/MNOHR
+	DKvAoW02/OWdXPUjeBdagHgV+vwL/UeT7Q09xyWVujfBTEl0O0mSFwh4PK7hmcLysmKSQwyUO9j
+	w48Ztm7Nbr7XzKAm6iUstMuMd72RuUxia1+177l7lIXGUXxkQ4QI/pZW/s8zMVzTZBQfmdJ1fod
+	v/fsiwAoTk2LrI5W4aaEpeR/EmND2w5/DsNPthOMdwyd8VOfrhlcvDsfRNSpWj7WuPGEEyAVohp
+	GOwnkfKBxRAY1NUV3OzTPLtKJxRTPt6XRbUjzJscGTD5dad2fqLHZ23q34QNS8cOWomKaiQedwh
+	lzaxUHZVGdsSrEwM9LGdW9PTQRIj9eFOVsvJntPsy52xGk/6BR/Y7Eo1YtJjIrkbZcnl1oCtOSw
+	YaASghDMggUhHw4phRuysWNhB26mXnKaIlZiep3GVzI7g6DNse14mHghCNdSIv+PiIfsNxEhpNr
+	suITzVdvApWE+tciUdy0Z2TTzBINHj7X7oMg01A==
+X-Received: by 2002:a17:907:d643:b0:c50:52b4:eb04 with SMTP id a640c23a62f3a-c59ea7f87bfmr1875668066b.16.1798721183235;
+        Thu, 31 Dec 2026 04:46:23 -0800 (PST)
 Received: from buildhost.darklands.se ([2001:9b1:ff:d701:51eb:176f:63d9:53f8])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6374basm1076528966b.63.2026.12.31.04.46.26
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6374basm1076528966b.63.2026.12.31.04.46.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 04:46:27 -0800 (PST)
+        Thu, 31 Dec 2026 04:46:22 -0800 (PST)
 From: Magnus Lindholm <linmag7@gmail.com>
 To: richard.henderson@linaro.org,
 	mattst88@gmail.com,
@@ -86,10 +86,11 @@ To: richard.henderson@linaro.org,
 	linux-alpha@vger.kernel.org,
 	linux-hardening@vger.kernel.org
 Cc: linmag7@gmail.com,
-	kees@kernel.org
-Subject: [PATCH 5/8] alpha: avoid hinting an already cleared line in __clear_user()
-Date: Thu, 31 Dec 2026 13:45:27 +0100
-Message-ID: <20261231124614.1639465-6-linmag7@gmail.com>
+	kees@kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 1/8] alpha: fix strncat() termination at quadword boundaries on EV67
+Date: Thu, 31 Dec 2026 13:45:23 +0100
+Message-ID: <20261231124614.1639465-2-linmag7@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261231124614.1639465-1-linmag7@gmail.com>
 References: <20261231124614.1639465-1-linmag7@gmail.com>
@@ -104,69 +105,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The EV6 clear loop computes the address for the next iteration's
-wh64. With fewer than three full lines left, it selects the
-current line as the fallback. By the time the hint issues, the
-loop has already zeroed that line and moved on to the next one.
+When strncat() exhausts the count at the last byte of a quadword,
+it must clear the first byte of the next quadword.  __stxncpy returns
+an address in $16 that still has the low bits of the append pointer.
+Unlike stq_u, stb uses those bits, so storing at 8($16) can leave the
+result unterminated and clear a later byte instead.
 
-WH64 can leave the contents of the entire 64-byte block
-UNPREDICTABLE (Alpha Architecture Reference Manual, section
-4.11.11). The loop must overwrite the line after issuing the hint.
+For example, appending one byte to "abc" at offset four in a
+quadword puts the appended byte at offset seven. The byte store
+then lands seven bytes past the intended terminator.
 
-Use the next line as the fallback, as the EV6 memset loops do.
-The loop repeats only when at least two full lines remain, so the
-next line is always in range when the hint issues. Compute its
-address in a spare nop slot and keep the store order and exception
-handling unchanged.
+Clear the low three address bits before the byte store. Use one of
+the existing nop slots, keeping the code size and the other paths
+unchanged.
 
-A user-space test on an ES40 and under QEMU replaced wh64 with
-stores that clobber the hinted line. Of 6,184 quadword-aligned
-clears, 4,872 failed before the change and none failed afterwards.
-With real wh64 instructions, both versions passed those cases.
+The source need not be truncated.  Appending "d" with a count of one
+uses the whole count even though the source fits. I know of no
+production caller in the tree that triggers this on EV67.
 
-Claude found the problem and proposed the fix. OpenAI Codex
-assisted with the patch and testing.
+A new string_kunit test, added separately, fails without this fix and
+passes with it on a DP264 EV67 kernel under QEMU. On an AlphaServer
+ES40, a userspace harness running the kernel code went from 57,344
+mismatches to none in 788,480 strncat() checks.
+
+OpenAI Codex assisted with the diagnosis and testing.
 
 Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
 Signed-off-by: Magnus Lindholm <linmag7@gmail.com>
 ---
- arch/alpha/lib/ev6-clear_user.S | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ arch/alpha/lib/ev67-strncat.S | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/alpha/lib/ev6-clear_user.S b/arch/alpha/lib/ev6-clear_user.S
-index af776cc45f91..35f8f8b58055 100644
---- a/arch/alpha/lib/ev6-clear_user.S
-+++ b/arch/alpha/lib/ev6-clear_user.S
-@@ -124,10 +124,10 @@ $bigalign:
-  * staggered fashion, we can still do this loop in 5 fetches
-  * The worse case will be doing two extra quads in some future execution,
-  * in the event of an interrupted clear.
-- * Assumes the wh64 needs to be for 2 trips through the loop in the future
-- * The wh64 is issued on for the starting destination address for trip +2
-- * through the loop, and if there are less than two trips left, the target
-- * address will be for the current trip.
-+ *
-+ * The next iteration issues the hint computed here.  Hint two lines
-+ * ahead if both remain to be cleared, otherwise hint the next line.
-+ * Never hint a line we have already cleared.
-  */
- 	nop			# E :
- 	nop			# E :
-@@ -146,7 +146,7 @@ $do_wh64:
- 	EX( stq_u $31, 16($16) )	# L :
- 	subq	$0, 16, $0	# E : U L L U
+diff --git a/arch/alpha/lib/ev67-strncat.S b/arch/alpha/lib/ev67-strncat.S
+index 8f313233e3a7..6c52d2a66ab6 100644
+--- a/arch/alpha/lib/ev67-strncat.S
++++ b/arch/alpha/lib/ev67-strncat.S
+@@ -81,9 +81,9 @@ $found:	cttz	$2, $3		# U0 :
+ 	ret			# L0 :
  
+ 1:	/* Here we must clear the first byte of the next DST word */
++	andnot	$16, 7, $16	# E : __stxncpy can leave $16 unaligned
+ 	stb	$31, 8($16)	# L :
+ 	nop			# E :
 -	nop			# E :
-+	addq	$16, 64, $6	# E : Fallback address for next wh64
- 	EX( stq_u $31, 24($16) )	# L :
- 	EX( stq_u $31, 32($16) )	# L :
- 	subq	$0, 168, $5	# E : U L L U : two trips through the loop left?
-@@ -155,7 +155,7 @@ $do_wh64:
- 	subq	$0, 16, $0	# E :
- 	EX( stq_u $31, 40($16) )	# L :
- 	EX( stq_u $31, 48($16) )	# L :
--	cmovlt	$5, $16, $3	# E : U L L U : Latency 2, extra mapping cycle
-+	cmovlt	$5, $6, $3	# E : U L L U : Latency 2, extra mapping cycle
+ 	ret			# L0 :
  
- 	subq	$1, 8, $1	# E :
- 	subq	$0, 16, $0	# E :
+ $zerocount:
