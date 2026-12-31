@@ -1,68 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.236.53.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798717301;
-	b=loKaNdtOJ6AZ7zXSuzpNamn8X53wmDI8Do5R1NozGb3NaHn9GSoOAagmN4Yu5LMxAm/j
-	 gxY908JHJVmhNpHUegB8jbfC5cg7pxt3AXotb/2M5tG6osEtiH0/RHNowQMuZLhTXhFqU
-	 C91hqSN2M9gtzxTtQ/qP06F+mAc7HwG60tc87MH1AESoI4oj6f9N3HV2jZ38nx0hH6pMV
-	 AshEMcdWUVozTsdGBzp05byWqeHLDezs46mbqBiHVl8XWUuUUD0I0JIjo/p4TXv90cA0t
-	 hU/aWMfrmEmHY979FbLiTr/7fq1CsigjOB3OdnnAclilTXC6xAvtT1wuABg7zzFF3HA==
+	t=1798717346;
+	b=mT/DgfwD5agEXqpFPWKCU4Qer1aT1IOuNA3oDmESuWuZ7QIS9jmTB+yVjmboBkBnhCAb
+	 oKSyyaHzUx4Vx2sG+wj3UGnVwgzlmGFztQkeJBMA+F3h33vfcXDLn7bW/c0JGuOp2hacd
+	 q9LWC/2SKmeT1fhn14PUG9Ma0uA00PS0hRiiNkdY5vZcDfs3a/afJEn2YoZSMiU86FNNQ
+	 QB2rnm8lpTW288w08WdRWelLo10YkDzcN0rEGV32LfVwPQALEfjg9K8Ot7nxR33wsCi1M
+	 ReC6kV/UH2r8B39TMXNvZNCAQzGibU000fgS5vO0v4vIupczWt4DjVcj5yTsKMwVISQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798717301;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=HsljzYmmjGaEj7ZQD5yt5tHhQxmx3y1ywd+PYVGojaU=;
-	b=Nqa/34rn9kdeiQkYDZocpQ2NmIG/gTAFma8JkBPwGlWYZXmnb4ENBaCQSTw4uaiKZaKt
-	 Y4rjRZ5r8lPzL0dH/gXlkIkVTohgr14URRNcWR5bnSbA+Z3IJSLKOZ0KxFmLM457QFb35
-	 JDqGmdmieDQYFJ6g/Lg1GujS1zbG8XNoGa9n/TsXVtm8AJf0FraUp2WquA8byE2asDigs
-	 TTcN1GaKEA41J5MMst4YbFQZ+ANK2gQc4989olmqPfSv/eNEhwdleof3pQ5MNVwODXinQ
-	 Pq1CJTPvmDrgQlJWYP3fx7v9TDw+ZxcDXJRFx2TEuzINF5fUl++DVZAmHOq9PfyKSTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798717346;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=U7EzmnGxSNBkUrDFeExdJWEy5SLWebuM1kcj5DZLLDs=;
+	b=rDAqJzFBjKpClmmMmLyOBaO52OnKaB4jxwDBrINEKIo3y00LgmJocicsFp0haWmLiaVK
+	 hk17yra7gm67rnl+1zaYjHMTZk9ntOrdouKuS3sRMkoDqRzHILj55wIGlZ5APm9r8ZyTw
+	 c/QAExoMuUVwMCXlfBZqY9L7EKevZawoDjEk8knxbBB9vqNLN9168JqKIeYcRkDeENp6S
+	 IMQ5x3vn+LI53yBFryMW1IzQzOfCtiX0DUWOi2m4WXhV1BWGtEYM8Ajgvn4nQ38ftjj45
+	 MyEyt3t3I2yfDwzMxXtQOHRFrvTNq8GUvwz91lkKhkd0/+YxYdbtXDa4kcMWdwzKMHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DdeBl/c5";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=leap-io-kernel.com;
+	spf=pass smtp.mailfrom=leap-io-kernel.com;
+	dkim=pass header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=hGHOmwdn;
+	arc=none smtp.remote-ip=160.236.53.44
+Received: from mail-m1602365344.xmail.ntesmail.com (mail-m1602365344.xmail.ntesmail.com [160.236.53.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F35A606A31F;
-	Thu, 31 Dec 2026 11:41:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C442C606A683;
+	Thu, 31 Dec 2026 11:42:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C442C606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leap-io-kernel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leap-io-kernel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DdeBl/c5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE80A1F000DB;
-	Thu, 31 Dec 2026 11:41:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798717301;
-	bh=HsljzYmmjGaEj7ZQD5yt5tHhQxmx3y1ywd+PYVGojaU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=DdeBl/c5wyXrVZDdh8boQPaZJ5yzIICLNVa9LS2vXEi+XKpiAAjaZEBVOYGFyzG0D
-	 4BO9n5VF2uCmwss1o6cXUI0bvAo097B9c076YQs7RftQpJ59PYY19/e5vaFOHTwlYA
-	 zphjgjsiDa3AE+bRlhTP5FC3hCJO3GIaHbv+r3M1fyn67l78zi/evw1/OoKYsVJWiX
-	 MPaaieTtdIkF0ZKShM9Vqpcw/fN6KqFn0AWR6Z0SlfQ1eEaidiiyk07TJjn67T0DxC
-	 NFY/A/ryPKncCKsSq+mmQ/WNNcxZxF2oEdmp6E41/qlPh+LOR+SC8iP2z2NbSoRqJt
-	 +dKZWaqZU/AdQ==
-Date: Thu, 31 Dec 2026 11:41:28 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Amit Kucheria <amitk@kernel.org>, Thara Gopinath
- <thara.gopinath@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, Daniel
- Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, Kamal Wadhwa
- <kamal.wadhwa@oss.qualcomm.com>, Anjelique Melendez
- <anjelique.melendez@oss.qualcomm.com>, Manaf Meethalavalappu Pallikunhi
- <manaf.pallikunhi@oss.qualcomm.com>, Priyansh Jain
- <priyansh.jain@oss.qualcomm.com>
-Subject: Re: [PATCH v3 04/10] iio: adc: qcom-vadc-common: add a parameter to
- qcom_adc_tm5_gen2_temp_res_scale()
-Message-ID: <20261231114128.2d086238@jic23-hlaptop>
-In-Reply-To: <20261231-pmic5_gen4_adc-v3-4-e0a9dd66e52a@oss.qualcomm.com>
-References: <20261231-pmic5_gen4_adc-v3-0-e0a9dd66e52a@oss.qualcomm.com>
-	<20261231-pmic5_gen4_adc-v3-4-e0a9dd66e52a@oss.qualcomm.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=leap-io-kernel.com header.i=@leap-io-kernel.com header.a=rsa-sha256 header.s=default header.b=hGHOmwdn
+Received: from localhost.localdomain (unknown [222.130.22.242])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 72df613dc;
+	Thu, 31 Dec 2026 19:42:13 +0800 (GMT+08:00)
+From: Dongdong Hao <doubled@leap-io-kernel.com>
+To: James.Bottomley@HansenPartnership.com,
+	mkp@kernel.org
+Cc: dlemoal@kernel.org,
+	hare@kernel.org,
+	doubled@leap-io-kernel.com,
+	yjzhang@leap-io-kernel.com,
+	kezijie@leap-io-kernel.com,
+	baikefan@leap-io-kernel.com,
+	linux-scsi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 1/5] scsi: leapraid: Reject negative poll queue counts
+Date: Thu, 31 Dec 2026 19:42:07 +0800
+Message-Id: <20261231114211.602265-2-doubled@leap-io-kernel.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261231114211.602265-1-doubled@leap-io-kernel.com>
+References: <20261231114211.602265-1-doubled@leap-io-kernel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,116 +62,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2cbe85e4d03aekunmfec901ef188a8b
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTx1KVk1JHh4dHR5CHxhMSlYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkhLVUlJVUlPSVlXWRYaDxIVHRRZQVlPS0hVSk
+	tISkpCTVVKS0tVSkJZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=hGHOmwdnYHSbPFkYTOgH9y/QvNdBK/BYhNAbZqeasqAo7V1rfLq8wktNy7xe4lC7QrMxAXUBBmal4StiDiLCM844KWfT/Bn0HY4NI8fKqsqyFNkZuIC1YWdNeXIgi7KFG/ZwNF2YDPGJt/NmYQLq0+y7HM9dJbzyvg42gpL9HEzXVKXnXUlzRgqMjv9UWZPe+7IiU82CyL1RkCZSD0UkibLpIOGpo/jD9K18jwgcqMCh7MBvLYDMsigrw2K+1+Et1SbJdG0s0uuGZiGAmj+6evCh2DPEfGgtgJNgjKioPkOm2QjmWuqAO8ZpwYBErEglRQCWEjTN1JXKs6QR1zS3Vg==; c=relaxed/relaxed; s=default; d=leap-io-kernel.com; v=1;
+	bh=U7EzmnGxSNBkUrDFeExdJWEy5SLWebuM1kcj5DZLLDs=;
+	h=date:mime-version:subject:message-id:from;
 
-On Thu, 31 Dec 2026 15:07:34 +0530
-Jishnu Prakash <jishnu.prakash@oss.qualcomm.com> wrote:
+The poll_queues module parameter accepts negative values, which
+can bypass the existing upper bound check and result in an
+invalid allocation size.
 
-> qcom_adc_tm5_gen2_temp_res_scale() hardcodes RATIO_MAX_ADC7 as the
-> full-scale code used to convert a temperature threshold into an ADC
-> raw code. This value is specific to ADC5 Gen2 and Gen3 and does not
-> apply for later ADC generations.
-> 
-> Add a scal_code parameter so that the caller can supply the right
-> full-scale code for its ADC generation. Update the only existing
-> call of this function in qcom-spmi-adc-tm5.c to pass RATIO_MAX_ADC7
-> explicitly. With this patch, there is no behavior change.
-Unlike me sashiko always reads patch descriptions.  This now updates
-a bunch of locations. Rather than list them all (which was pointless
-anyway given the code is right here) I just removed the second to last
-sentence and applied
+Use an unsigned integer for poll_queues and the corresponding
+local variables in both the MSI and MSI-X setup paths. Use
+min_t() to keep the queue count comparisons type-consistent.
 
-Thanks,
+Fixes: 5597088c9e79 ("scsi: leapraid: Add new SCSI driver")
+Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+Signed-off-by: Dongdong Hao <doubled@leap-io-kernel.com>
+---
+ drivers/scsi/leapraid/leapraid_func.c | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-Jonathan
-
-> 
-> Signed-off-by: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
-> ---
->  drivers/iio/adc/qcom-vadc-common.c            | 4 ++--
->  drivers/thermal/qcom/qcom-spmi-adc-tm5-gen3.c | 4 ++--
->  drivers/thermal/qcom/qcom-spmi-adc-tm5.c      | 4 ++--
->  include/linux/iio/adc/qcom-vadc-common.h      | 2 +-
->  4 files changed, 7 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/iio/adc/qcom-vadc-common.c b/drivers/iio/adc/qcom-vadc-common.c
-> index 14843b41d64c..65f5343ebca1 100644
-> --- a/drivers/iio/adc/qcom-vadc-common.c
-> +++ b/drivers/iio/adc/qcom-vadc-common.c
-> @@ -686,14 +686,14 @@ u16 qcom_adc_tm5_temp_volt_scale(unsigned int prescale_ratio,
->  }
->  EXPORT_SYMBOL(qcom_adc_tm5_temp_volt_scale);
->  
-> -u16 qcom_adc_tm5_gen2_temp_res_scale(int temp)
-> +u16 qcom_adc_tm5_gen2_temp_res_scale(int temp, const u32 scal_code)
->  {
->  	int64_t resistance;
->  
->  	resistance = qcom_vadc_map_temp_voltage(adcmap7_100k,
->  		ARRAY_SIZE(adcmap7_100k), temp);
->  
-> -	return div64_s64(resistance * RATIO_MAX_ADC7, resistance + R_PU_100K);
-> +	return div64_s64(resistance * scal_code, resistance + R_PU_100K);
->  }
->  EXPORT_SYMBOL(qcom_adc_tm5_gen2_temp_res_scale);
->  
-> diff --git a/drivers/thermal/qcom/qcom-spmi-adc-tm5-gen3.c b/drivers/thermal/qcom/qcom-spmi-adc-tm5-gen3.c
-> index 910b241fa94d..6ff116541ff3 100644
-> --- a/drivers/thermal/qcom/qcom-spmi-adc-tm5-gen3.c
-> +++ b/drivers/thermal/qcom/qcom-spmi-adc-tm5-gen3.c
-> @@ -252,7 +252,7 @@ static int adc_tm5_gen3_configure(struct adc_tm5_gen3_channel_props *prop,
->  	/* High temperature corresponds to low voltage threshold */
->  	prop->low_thr_en = (high_temp != INT_MAX);
->  	if (prop->low_thr_en) {
-> -		adc_code = qcom_adc_tm5_gen2_temp_res_scale(high_temp);
-> +		adc_code = qcom_adc_tm5_gen2_temp_res_scale(high_temp, RATIO_MAX_ADC7);
->  		put_unaligned_le16(adc_code, &buf[8]);
->  		buf[7] |= ADC5_GEN3_LOW_THR_INT_EN;
->  	}
-> @@ -260,7 +260,7 @@ static int adc_tm5_gen3_configure(struct adc_tm5_gen3_channel_props *prop,
->  	/* Low temperature corresponds to high voltage threshold */
->  	prop->high_thr_en = (low_temp != -INT_MAX);
->  	if (prop->high_thr_en) {
-> -		adc_code = qcom_adc_tm5_gen2_temp_res_scale(low_temp);
-> +		adc_code = qcom_adc_tm5_gen2_temp_res_scale(low_temp, RATIO_MAX_ADC7);
->  		put_unaligned_le16(adc_code, &buf[10]);
->  		buf[7] |= ADC5_GEN3_HIGH_THR_INT_EN;
->  	}
-> diff --git a/drivers/thermal/qcom/qcom-spmi-adc-tm5.c b/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
-> index 12d30affcc5d..d26b8a8aa408 100644
-> --- a/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
-> +++ b/drivers/thermal/qcom/qcom-spmi-adc-tm5.c
-> @@ -600,7 +600,7 @@ static int adc_tm5_gen2_configure(struct adc_tm5_channel *channel, int low, int
->  	/* High temperature corresponds to low voltage threshold */
->  	if (high != INT_MAX) {
->  		channel->low_thr_en = true;
-> -		adc_code = qcom_adc_tm5_gen2_temp_res_scale(high);
-> +		adc_code = qcom_adc_tm5_gen2_temp_res_scale(high, RATIO_MAX_ADC7);
->  		put_unaligned_le16(adc_code, &buf[9]);
->  	} else {
->  		channel->low_thr_en = false;
-> @@ -609,7 +609,7 @@ static int adc_tm5_gen2_configure(struct adc_tm5_channel *channel, int low, int
->  	/* Low temperature corresponds to high voltage threshold */
->  	if (low != -INT_MAX) {
->  		channel->high_thr_en = true;
-> -		adc_code = qcom_adc_tm5_gen2_temp_res_scale(low);
-> +		adc_code = qcom_adc_tm5_gen2_temp_res_scale(low, RATIO_MAX_ADC7);
->  		put_unaligned_le16(adc_code, &buf[11]);
->  	} else {
->  		channel->high_thr_en = false;
-> diff --git a/include/linux/iio/adc/qcom-vadc-common.h b/include/linux/iio/adc/qcom-vadc-common.h
-> index 81e2f77ad6d8..908a18db437f 100644
-> --- a/include/linux/iio/adc/qcom-vadc-common.h
-> +++ b/include/linux/iio/adc/qcom-vadc-common.h
-> @@ -155,7 +155,7 @@ int qcom_adc5_hw_scale(enum vadc_scale_fn_type scaletype,
->  u16 qcom_adc_tm5_temp_volt_scale(unsigned int prescale_ratio,
->  				 u32 full_scale_code_volt, int temp);
->  
-> -u16 qcom_adc_tm5_gen2_temp_res_scale(int temp);
-> +u16 qcom_adc_tm5_gen2_temp_res_scale(int temp, const u32 scal_code);
->  
->  int qcom_adc5_prescaling_from_dt(u32 num, u32 den);
->  
-> 
+diff --git a/drivers/scsi/leapraid/leapraid_func.c b/drivers/scsi/leapraid/leapraid_func.c
+index 66b43c1c72e1..1c5ba04b79ad 100644
+--- a/drivers/scsi/leapraid/leapraid_func.c
++++ b/drivers/scsi/leapraid/leapraid_func.c
+@@ -8,8 +8,8 @@
+ 
+ #include "leapraid_func.h"
+ 
+-static int poll_queues;
+-module_param(poll_queues, int, 0444);
++static unsigned int poll_queues;
++module_param(poll_queues, uint, 0444);
+ MODULE_PARM_DESC(poll_queues,
+ 		 "specifies the number of queues for io_uring poll mode.");
+ 
+@@ -7229,7 +7229,7 @@ static int leapraid_set_legacy_int(struct leapraid_adapter *adapter)
+ 
+ static int leapraid_set_msix(struct leapraid_adapter *adapter)
+ {
+-	int iopoll_qcnt = 0;
++	unsigned int iopoll_qcnt = 0;
+ 	unsigned int i;
+ 	int rc, msix_cnt;
+ 
+@@ -7268,8 +7268,9 @@ static int leapraid_set_msix(struct leapraid_adapter *adapter)
+ 		if (!adapter->notification_desc.blk_mq_poll_rqs)
+ 			return -ENOMEM;
+ 		adapter->adapter_attr.rq_cnt =
+-			min(adapter->adapter_attr.rq_cnt + iopoll_qcnt,
+-			    msix_cnt);
++			min_t(unsigned int,
++			      adapter->adapter_attr.rq_cnt + iopoll_qcnt,
++			      msix_cnt);
+ 	}
+ 
+ 	adapter->notification_desc.iopoll_qdex =
+@@ -7324,7 +7325,7 @@ static int leapraid_set_msix(struct leapraid_adapter *adapter)
+ 
+ static int leapraid_set_msi(struct leapraid_adapter *adapter)
+ {
+-	int iopoll_qcnt = 0;
++	unsigned int iopoll_qcnt = 0;
+ 	unsigned int i;
+ 	int rc, msi_cnt;
+ 
+@@ -7365,8 +7366,9 @@ static int leapraid_set_msi(struct leapraid_adapter *adapter)
+ 			return -ENOMEM;
+ 
+ 		adapter->adapter_attr.rq_cnt =
+-			 min(adapter->adapter_attr.rq_cnt + iopoll_qcnt,
+-			     msi_cnt);
++			min_t(unsigned int,
++			      adapter->adapter_attr.rq_cnt + iopoll_qcnt,
++			      msi_cnt);
+ 	}
+ 
+ 	adapter->notification_desc.iopoll_qdex =
+-- 
+2.25.1
 
