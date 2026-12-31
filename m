@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798743858;
-	b=MwHtXS1588FjjI63Y7QFBp3EKQdp+e7xZi09yBQF8iv21N3DM5ieR5cPS6l8OOC9BpxO
-	 ZuFqLPzg5gZG6UeYO2Tk4i43ZU2GO58hmWNrmT5UMI+8Mj4x8fyNvcBz2l94MenNPocef
-	 Jybc4s03t3ZTiHX+1s/jcEyypvhq/7l9liQU5hH74dotHIqT+lzlIyhlEjLf91K8enxHj
-	 GnwXApgTSqlIZScQXsELYEhjngaOnWmRv/0qP1BAbDAZI4nLjkiwNVOdrIH7nP6McqVgm
-	 V6vkGuv9LR8JKDuquqvISJl676e+eUiFBlwCsdoLhNmYHUh03Hsys8Yv1K/uynsFS3g==
+	t=1798743917;
+	b=KzjPQFSr4CLrilU4GQTUEAhDZtkl6FE45PNlxPvwKwytqinx8ENW/UCXKmLkIOofbo1U
+	 r5j2MrVIX99QBwyc0zS70v6HbfEgvpYXAsp0H0pfSt8Ra25uLmWfKrjJ4YFmJrK31qtgw
+	 xN8szTT+W0b7+X+wfml983NZmw0iiTOZ26A/GqFYuryvv0Xvf9ca4PkBW3fZdNSKD/UKh
+	 FyA6vrtEbniHGDPKMXMlt4bUretm8VBEoDuUPzyjb3yjIYtDATY/fnMQ81fAuo2ym+QVw
+	 6Zf8yVmckSje1wGHv20FtbT2Nxja7Q/zY9jIvRnLkW2DCybzX07K02aaB5uM1PAcq3w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798743858;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798743917;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EJYjILYoqpZrVsiOZ1q2ZF1WCNFTDn90or+Q8yJ/A4Y=;
-	b=mSlQ05GaW1/DZIlnf0rW+qkc+T886aN5/3drzhxkg4EmPoMspW+XLwftl+mkEBgVXOn3
-	 x4+Y5tJC5ntqcStQ9OdVJb24ilHgQSR3GKll2tDU3Caib4QYJ3gDZPeZ7jbii2halmoJy
-	 Up6BzAj4NEk4yoPK/P779hRC05HgAloGQvI/ufP497BfIF9Kn04kV6fyMatOBM2JEcv54
-	 TESq8wbZiK2M9dCbHkXvfHpMcx4VPo+CaGaaH+AJy9bolyj7qqV6ChMCl+R4illa4QdDq
-	 Kwi19PDiy3nvKO5SNpB9u/LPVO5S/KeESKdw2oD+rANbeacN0NJbI5eEW2AVJ+LFW9Q==
+	bh=/vJPMNkb8PsCvsBNt89e479HUL9gAhkdEf+9VxCtPAI=;
+	b=A/HM3ePrGdThmg/uMfVoywsYPZnT6tJ70WpszJz+UAIaq4LvPfD/3l9HojTq16TFA2ga
+	 b9JFQfLR/Jiv3L+FlT/DrgrKfQc7z8c3zatBkLe3UbpsLAnfjaK8MgghBQj8+nrPY/oGa
+	 Z+PMsixzv+W+hlnTjApW/citSS0HSN9133Fya+xN4iqGje6FElasT88xHK9dembjSkeh/
+	 ILEgVv3wD8xhFlrtV2rMP2QUGZ6cgYCMZxQIsWGe6hskVmgzagF/zLZVpas4I2LyLjhZU
+	 3/VM9Ov7L7gbibpf9Sdag26gdKfooyn4jUun8bF5CU2prewSimlwgBj7ZFJBNJkTntw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hg8qZvbS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dntV2dY7;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B337606A689;
-	Thu, 31 Dec 2026 19:04:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23554606A31F;
+	Thu, 31 Dec 2026 19:05:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hg8qZvbS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dntV2dY7
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798743858;
-	b=EqKBZ0iJVdZdUnX6bzL3XIjaLtj8bf09jN3XNs3SZFEJobpYwGAjPtcOgluDNxApM/kr
-	 UT47riteehG1qXUO1mUNdlcqdD1VP30JmmMO6vmaLHXgWt5/VzsEBcPOtG/OzSF5F2QXA
-	 ZIvCqnqnl4135UvOrr2C2fyhm5f5N3OqE+1UzN/aNwg8zrGMYujWu43ANbHWZsZ8vyM78
-	 +v6HAuaiTZpoTclz4JL9j4z+h9AGXlezWCaIqiJVXQ49/ejo8xT6aanv7qoJ1wudOFz9x
-	 ZtfabY08LCNJux9yts4XXk0yQ4G7p1dCYEhOdPYPuHFOK4UTmJGLAgOUnSXGHSyBFJQ==
+	t=1798743916;
+	b=3MSh9K+gHSfLkXGogxE3lpm9jYjPfk67Ln5YdtCKMnwDxI/N74YSURXfyoivplHwNs7n
+	 gDaPQ7hQh4a3a3Nmigjc3DD9UyfaO8QPY8eI5MxRoQo8/Dkw/f3uy4J7+ZBhaVnx6pQGc
+	 tt7zDJ+N1hVLGqgp+puKfii6tIuWGuwm+x8N9KnRG5Melu80KnCYz4KxC2knOlMaocDcR
+	 jINoYeTA6PNdRv6CJp0d6ZkJOndayHMU1A02vNKodTP8QgFR5Rm8NVVexcFvBcSj6tkCQ
+	 CdnWuU9EDHg8exUQ0iKMGh+MVoNS4zfjj4TwitQVGWqXiTyo6zT/TaGPdR6rpxbUmVg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798743858;
+	c=relaxed/relaxed; t=1798743916;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EJYjILYoqpZrVsiOZ1q2ZF1WCNFTDn90or+Q8yJ/A4Y=;
-	b=wLBl9Vr9gv4rxFqGHHWufD2o7bE7wL6qGFMTYAaKmIp4WFS62c8/sOIj78249qoXvB/n
-	 oKlI1JxMDaaAVaxfpvRWXGW9U7obvHEL5mkicZhN+1mZcnbI7HEpZcdLw6UfI9crw7Tuf
-	 ZAQ9LjUoyatYWz3y/ASMZ5kZ2ZGon3GplNwt6dC6WTH0S7XvE6jvRRiMKH7edvZwwaOE6
-	 87Op3FS9lfo9Kz7UwttZlNGU24YlMFOHsbQ4Lqov9pzvBh22Ts6eY89mc6vJgr4DuWfJA
-	 g2m8/iHCnF/MF0LXqfOlgVD+8cR/x+eu3Pc70/GJl2b3wMW6t2Ghlah+T0GUybMh8Tg==
+	bh=/vJPMNkb8PsCvsBNt89e479HUL9gAhkdEf+9VxCtPAI=;
+	b=cR0ylNa48mC63OZL68yfe6aW1SDpFQjEXzh80uj/nLobo86EYbBizl05ATr0E74E2XlL
+	 kkJeiMScJcsuJQmeJ+toCdwAcBdfs/jq44rmhKnfokaj3BOzNar6JTmcAQrIpo6fvG7Hr
+	 iEuVuE0B/jhv988lhb4CJXWqDMFhNBKoROVIgCjhdYjcjBI5p92gBzAP0pbXgNdcswbO0
+	 UGFkhLpgpcuWhJs2TTWKY9s60IZbuVMgENAlx6+XNQtVnPEQXck5stRriYvr5fRYB74EC
+	 adlEVU+ilHWQun5y9CZhWy/ftDyOisyFwCox5PfXb/AGuxaXU2HkplGs/sMWwMYDnbg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 78D701F000CA;
-	Thu, 31 Dec 2026 19:04:17 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 683ED1F000C4;
+	Thu, 31 Dec 2026 19:05:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798743858;
-	bh=EJYjILYoqpZrVsiOZ1q2ZF1WCNFTDn90or+Q8yJ/A4Y=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Hg8qZvbSWsGosxYr4IUj0ExaizNUQJgbSoWeB2Dpp9MM/3w72WuBSDhrkuUCagZK0
-	 ZCEuYnN205sQAlA/wCDjm8R9YiLQj4fWjtIX5992W7Pp8sf4FROii7RWbI+f1weie2
-	 CdumDVSk2E42Ey0VVEZp8IlVH6eXTtckqr5Xd1TnBmlWrpPWWTrlWLlL4IcPU0OyQQ
-	 ji0cziHPHPkKEMhF2iT+XrULVXRQrZBJfqcJ98eoY0qMTCs/v0a+wFkFJ4RQWE0ajn
-	 8ea5rdwqU6i3nposTgUTCwR92fmvgcQv1bltuci3CoXuFs3Z8BXJI/F4tFjQXt1t3O
-	 VLyCVUq848CHQ==
+	s=k20260515; t=1798743916;
+	bh=/vJPMNkb8PsCvsBNt89e479HUL9gAhkdEf+9VxCtPAI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=dntV2dY7ACzd6belhS7OsHFMG3A8CKltG2g/0kTAJTUQMKFw0At+AM3AqGspPEk0k
+	 8XHwIAZO/zT0Q37q2EdFb/tKkZky6YSEEpdfjLl1V6f0p1h5oS28UoOUnUk+brdRRH
+	 UEx9UgCDeOzWCXLnG6nH37FrCm2+3XoQ97zXqSwWnhb2aTMQQvL9+lVCe0/L78UDqp
+	 yV4i93mCUr9IN/ZhApuTSxSUzy/m70JHdoSfY4AD6fFtcRWuDFiNtm0xc8jpSj5RHf
+	 i/LEkimfUbxtbOL5nOYuCHjMMxS1Qab3phii0tmPdLGRF/Lkp4RBxJmZKnMRgdXoZw
+	 CZK7uPhTKigEQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0521954E4A;
-	Thu, 31 Dec 2026 19:04:17 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Thu, 31 Dec 2026 19:04:14 +0000
-Subject: [PATCH net 1/3] net: ethernet: mtk_eth_soc: remove offloaded flows
- when their block is unbound
+	by lkml.kernel.org (Postfix) with ESMTP id EDCB054E52;
+	Thu, 31 Dec 2026 19:05:15 +0000 (UTC)
+From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
+Date: Thu, 31 Dec 2026 19:05:11 +0000
+Subject: [PATCH] dlm: validate lock status in recovery messages
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,285 +83,86 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-mtk-ppe-flow-fixes-v1-1-4db1d50e6e8e@gmail.com>
-References: <20261231-mtk-ppe-flow-fixes-v1-0-4db1d50e6e8e@gmail.com>
-In-Reply-To: <20261231-mtk-ppe-flow-fixes-v1-0-4db1d50e6e8e@gmail.com>
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Pablo Neira Ayuso <pablo@netfilter.org>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- netfilter-devel@vger.kernel.org, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, Gleb Pesin <dormancygrace@gmail.com>
+Message-Id: <20261231-dlm-rcom-status-v1-1-84b4f433963a@jamessawyer.co.uk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSQ6DMAxA0asgr2uJpAyCq6AuTDBgxKQ4VJUQd
+ ydtl2/x/wnKXlihTk7w/BaVbY0wjwTcSOvAKF002NQWxj4NdvOC3m0LaqBwKDqinLOKWi5ziNX
+ uuZfP79i8/tajndiF7wau6waOWwpHcwAAAA==
+X-Change-ID: 20261231-dlm-rcom-status-caa5e49abe75
+To: Alexander Aring <aahringo@redhat.com>, 
+ David Teigland <teigland@redhat.com>
+Cc: gfs2@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798743855; l=9212;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=8F+zvNriAjrc5RXn0NqhUfQBjPHgrXB6wp+Xi++F8SQ=;
- b=Z+q1xstXQ8cLrE1ERbmdFO4wDTEYIKlHMOfHRAXuyYWak394KOyehGRszbQTUero6HteHKrnm
- sBqHKoU3a5zDx+giRk03YXo5prNOrUJs0NsER1YL9aSF/hHdUJGB6Z9
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Reply-To: dormancygrace@gmail.com
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798743915; l=2192;
+ i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
+ bh=AKuyMJQc11DopDVeNmkgweh/pVzrNDHKG8ML8O97Kxo=;
+ b=91vKdV9KIG5c1g2g0gPweCECrdeU08dCEnxWXTjhioX7p7oFFAZVfzFdagci5pHsto1V9a2G9
+ JFJ7n/OGTZMBAN74MiRrTZtC/Mn7EjMeHXs79PzIuA+OgvvLrBhTnW8
+X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
+ pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
+X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
+ auth_id=1733
+X-Original-From: James Sawyer <james@jamessawyer.co.uk>
+Reply-To: james@jamessawyer.co.uk
 Content-Transfer-Encoding: 7bit
 
-From: Gleb Pesin <dormancygrace@gmail.com>
+From: James Sawyer <james@jamessawyer.co.uk>
 
-When a netfilter flowtable with hardware offload is deleted, or the
-ruleset is flushed, the flow block is unbound from the device before
-the flows are torn down. Once the callback is gone the driver is never
-asked to destroy them, so the PPE keeps forwarding the flows from its
-own table and the entries stay in the driver's cookie table.
+dlm_recover_master_copy() passes rl_status from a received recovery
+message to add_lkb() without checking it. add_lkb() handles only the
+waiting, granted and convert states. Any other value reaches
+DLM_ASSERT(0), which calls panic().
 
-The cookie is the address of the flow tuple, which the allocator hands
-out again. A new flow that gets the cookie of a stale entry is rejected
-with -EEXIST and stays on the software path.
+Commit 7bf1aca6d626 ("dlm: validate lock modes in recovery messages")
+added checks for the lock modes in the same message. Check the status in
+the same place and return -EINVAL if it is not one of the three states.
 
-On a Zbtlink Z8102AX (MT7981) with a TCP stream running, deleting the
-flowtable leaves 4 bound entries in the PPE. After re-creating the
-flowtable repeatedly under 16 bidirectional flows, 20 to 32 entries
-remain bound with no flowtable present and the cookie table holds 146
-to 172 entries. New flows are then rejected: 32 of 57 in one round and
-427 of 427 in another, and a WAN to LAN TCP stream on a gigabit link
-drops from 934 to 172 Mbit/s. The same is seen on MT7620 with an
-out-of-tree PPE port of this driver.
+The bug was found, and the fix and this text were written, with AI
+assistance (Claude). The fix was tested in a VM.
 
-Give each block callback its own private data, record it in the flows
-it installs, and remove those flows when the last reference to the
-callback is dropped. Mark the private data dead under the offload mutex
-first, because the callback stays on the block's list until the core
-removes it and could otherwise add a flow after the purge.
-
-The flows are unlinked in a single walk and freed afterwards: releasing
-the WED reference can sleep, and stopping the walk after a removal
-makes it skip entries that share a bucket.
-
-With the change no bound entries and no cookie entries are left in any
-of the above tests, no new flow is left without a hardware rule because
-of a stale cookie and the stream stays at 934 Mbit/s. Flows that
-netfilter tries to offload right after the unbind, when there is no
-callback any more, still stay in software (27 in one run). lockdep and
-kmemleak report nothing new.
-
-Flows added through the WED path have no block of their own and are
-left alone. If a flowtable keeps some of this driver's devices and
-drops the one whose callback installed the flows, those flows are
-removed too and fall back to software.
-
-This change was written with Claude (claude-fable-5-2) and tested on
-the boards named above.
-
-Fixes: 502e84e2382d ("net: ethernet: mtk_eth_soc: add flow offloading support")
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
+Fixes: e7fd41792fc0 ("[DLM] The core of the DLM for GFS2/CLVM")
+Cc: stable@vger.kernel.org
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
 ---
- drivers/net/ethernet/mediatek/mtk_ppe.h         |   2 +
- drivers/net/ethernet/mediatek/mtk_ppe_offload.c | 113 ++++++++++++++++++++++--
- 2 files changed, 107 insertions(+), 8 deletions(-)
+Tested in a VM on mainline f69035c81d74 with a mounted GFS2. A message
+with an invalid status panics the unpatched kernel. With the patch it is
+refused with -EINVAL and the node keeps running. A message with a valid
+status works as before. Not tested with a real corosync and dlm_controld
+cluster.
 
-diff --git a/drivers/net/ethernet/mediatek/mtk_ppe.h b/drivers/net/ethernet/mediatek/mtk_ppe.h
-index ba85e39a155b..423660d17d74 100644
---- a/drivers/net/ethernet/mediatek/mtk_ppe.h
-+++ b/drivers/net/ethernet/mediatek/mtk_ppe.h
-@@ -305,6 +305,8 @@ struct mtk_flow_entry {
- 	};
- 	struct rhash_head node;
- 	unsigned long cookie;
-+	const void *owner;
-+	struct hlist_node purge_node;
- };
- 
- struct mtk_mib_entry {
-diff --git a/drivers/net/ethernet/mediatek/mtk_ppe_offload.c b/drivers/net/ethernet/mediatek/mtk_ppe_offload.c
-index 816fd1cfdc1e..a947c354a75f 100644
---- a/drivers/net/ethernet/mediatek/mtk_ppe_offload.c
-+++ b/drivers/net/ethernet/mediatek/mtk_ppe_offload.c
-@@ -274,7 +274,7 @@ mtk_flow_is_valid_idev(const struct mtk_eth *eth, const struct net_device *idev)
- 
- static int
- mtk_flow_offload_replace(struct mtk_eth *eth, struct flow_cls_offload *f,
--			 int ppe_index)
-+			 int ppe_index, const void *owner)
- {
- 	struct flow_rule *rule = flow_cls_offload_flow_rule(f);
- 	struct net_device *idev = NULL, *odev = NULL;
-@@ -505,6 +505,7 @@ mtk_flow_offload_replace(struct mtk_eth *eth, struct flow_cls_offload *f,
- 	memcpy(&entry->data, &foe, sizeof(entry->data));
- 	entry->wed_index = wed_index;
- 	entry->ppe_index = ppe_index;
-+	entry->owner = owner;
- 
- 	err = mtk_foe_entry_commit(eth->ppe[entry->ppe_index], entry);
- 	if (err < 0)
-@@ -583,15 +584,32 @@ mtk_flow_offload_stats(struct mtk_eth *eth, struct flow_cls_offload *f)
- 
- static DEFINE_MUTEX(mtk_flow_offload_mutex);
- 
--int mtk_flow_offload_cmd(struct mtk_eth *eth, struct flow_cls_offload *cls,
--			 int ppe_index)
-+/* One per flow block callback, so that the flows a block installed can be
-+ * found when the block goes away. @dead is protected by
-+ * mtk_flow_offload_mutex.
-+ */
-+struct mtk_flow_block_priv {
-+	struct net_device *dev;
-+	bool dead;
-+};
-+
-+static int __mtk_flow_offload_cmd(struct mtk_eth *eth,
-+				  struct flow_cls_offload *cls, int ppe_index,
-+				  const struct mtk_flow_block_priv *owner)
- {
- 	int err;
- 
- 	mutex_lock(&mtk_flow_offload_mutex);
- 	switch (cls->command) {
- 	case FLOW_CLS_REPLACE:
--		err = mtk_flow_offload_replace(eth, cls, ppe_index);
-+		/* The callback stays on the block's list for a moment after
-+		 * its flows were purged. Do not let it add new ones.
-+		 */
-+		if (owner && owner->dead) {
-+			err = -ENODEV;
-+			break;
-+		}
-+		err = mtk_flow_offload_replace(eth, cls, ppe_index, owner);
- 		break;
- 	case FLOW_CLS_DESTROY:
- 		err = mtk_flow_offload_destroy(eth, cls);
-@@ -608,11 +626,80 @@ int mtk_flow_offload_cmd(struct mtk_eth *eth, struct flow_cls_offload *cls,
- 	return err;
- }
- 
-+int mtk_flow_offload_cmd(struct mtk_eth *eth, struct flow_cls_offload *cls,
-+			 int ppe_index)
-+{
-+	return __mtk_flow_offload_cmd(eth, cls, ppe_index, NULL);
-+}
-+
-+static void mtk_flow_block_release(void *cb_priv)
-+{
-+	kfree(cb_priv);
-+}
-+
-+/* The core stops calling a block callback when it is unbound. Flows that are
-+ * still offloaded at that point never get a FLOW_CLS_DESTROY, so remove them
-+ * here. Otherwise the hardware keeps forwarding them and a new flow that
-+ * reuses the cookie is rejected.
-+ */
-+static void mtk_flow_block_purge(struct mtk_eth *eth,
-+				 struct mtk_flow_block_priv *owner)
-+{
-+	struct mtk_flow_entry *entry;
-+	struct rhashtable_iter iter;
-+	struct hlist_node *tmp;
-+	HLIST_HEAD(purge);
-+	bool removed;
-+
-+	mutex_lock(&mtk_flow_offload_mutex);
-+	owner->dead = true;
-+
-+	/* Unlink the flows in an uninterrupted walk. Stopping the walk after
-+	 * a removal makes it skip entries of the same bucket. Dropping the
-+	 * WED reference can sleep, so free them after the walk. A walk can
-+	 * miss entries while the table is being resized, so repeat it until
-+	 * it finds nothing. Nothing is added meanwhile: the mutex is held.
-+	 */
-+	do {
-+		removed = false;
-+		rhashtable_walk_enter(&eth->flow_table, &iter);
-+		rhashtable_walk_start(&iter);
-+		while ((entry = rhashtable_walk_next(&iter))) {
-+			if (IS_ERR(entry)) {
-+				if (PTR_ERR(entry) == -EAGAIN)
-+					continue;
-+				break;
-+			}
-+			if (entry->owner != owner)
-+				continue;
-+
-+			if (rhashtable_remove_fast(&eth->flow_table,
-+						   &entry->node,
-+						   mtk_flow_ht_params))
-+				continue;
-+
-+			hlist_add_head(&entry->purge_node, &purge);
-+			removed = true;
-+		}
-+		rhashtable_walk_stop(&iter);
-+		rhashtable_walk_exit(&iter);
-+	} while (removed);
-+
-+	hlist_for_each_entry_safe(entry, tmp, &purge, purge_node) {
-+		mtk_foe_entry_clear(eth->ppe[entry->ppe_index], entry);
-+		if (entry->wed_index >= 0)
-+			mtk_wed_flow_remove(entry->wed_index);
-+		kfree(entry);
-+	}
-+	mutex_unlock(&mtk_flow_offload_mutex);
-+}
-+
- static int
- mtk_eth_setup_tc_block_cb(enum tc_setup_type type, void *type_data, void *cb_priv)
- {
-+	struct mtk_flow_block_priv *priv = cb_priv;
- 	struct flow_cls_offload *cls = type_data;
--	struct net_device *dev = cb_priv;
-+	struct net_device *dev = priv->dev;
- 	struct mtk_mac *mac;
- 	struct mtk_eth *eth;
- 
-@@ -625,7 +712,7 @@ mtk_eth_setup_tc_block_cb(enum tc_setup_type type, void *type_data, void *cb_pri
- 	if (type != TC_SETUP_CLSFLOWER)
- 		return -EOPNOTSUPP;
- 
--	return mtk_flow_offload_cmd(eth, cls, 0);
-+	return __mtk_flow_offload_cmd(eth, cls, 0, priv);
- }
- 
- static int
-@@ -634,6 +721,7 @@ mtk_eth_setup_tc_block(struct net_device *dev, struct flow_block_offload *f)
- 	struct mtk_mac *mac = netdev_priv(dev);
- 	struct mtk_eth *eth = mac->hw;
- 	static LIST_HEAD(block_cb_list);
-+	struct mtk_flow_block_priv *priv;
- 	struct flow_block_cb *block_cb;
- 	flow_setup_cb_t *cb;
- 
-@@ -653,9 +741,17 @@ mtk_eth_setup_tc_block(struct net_device *dev, struct flow_block_offload *f)
- 			flow_block_cb_incref(block_cb);
- 			return 0;
- 		}
--		block_cb = flow_block_cb_alloc(cb, dev, dev, NULL);
--		if (IS_ERR(block_cb))
-+		priv = kzalloc_obj(*priv);
-+		if (!priv)
-+			return -ENOMEM;
-+
-+		priv->dev = dev;
-+		block_cb = flow_block_cb_alloc(cb, dev, priv,
-+					       mtk_flow_block_release);
-+		if (IS_ERR(block_cb)) {
-+			kfree(priv);
- 			return PTR_ERR(block_cb);
-+		}
- 
- 		flow_block_cb_incref(block_cb);
- 		flow_block_cb_add(block_cb, f);
-@@ -667,6 +763,7 @@ mtk_eth_setup_tc_block(struct net_device *dev, struct flow_block_offload *f)
- 			return -ENOENT;
- 
- 		if (!flow_block_cb_decref(block_cb)) {
-+			mtk_flow_block_purge(eth, block_cb->cb_priv);
- 			flow_block_cb_remove(block_cb, f);
- 			list_del(&block_cb->driver_list);
- 		}
+"dlm: fix out-of-bounds read triggered by short rcom messages" v4 [1]
+checks the length of these messages, not the status. The two do not
+overlap.
 
--- 
-2.53.0
+[1] https://lore.kernel.org/r/20261214020849.550590-1-xuehaolin@uniontech.com
+---
+ fs/dlm/lock.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/fs/dlm/lock.c b/fs/dlm/lock.c
+index 934afc93464f..02c87becc4e0 100644
+--- a/fs/dlm/lock.c
++++ b/fs/dlm/lock.c
+@@ -5560,6 +5560,12 @@ static int receive_rcom_lock_args(struct dlm_ls *ls, struct dlm_lkb *lkb,
+ 	    rl->rl_grmode < DLM_LOCK_IV || rl->rl_grmode > DLM_LOCK_EX)
+ 		return -EINVAL;
+ 
++	/* add_lkb() panics on a status that has no queue */
++	if (rl->rl_status != DLM_LKSTS_WAITING &&
++	    rl->rl_status != DLM_LKSTS_GRANTED &&
++	    rl->rl_status != DLM_LKSTS_CONVERT)
++		return -EINVAL;
++
+ 	lkb->lkb_nodeid = le32_to_cpu(rc->rc_header.h_nodeid);
+ 	lkb->lkb_ownpid = le32_to_cpu(rl->rl_ownpid);
+ 	lkb->lkb_remid = le32_to_cpu(rl->rl_lkid);
+
+---
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+change-id: 20261231-dlm-rcom-status-caa5e49abe75
+
+Best regards,
+--  
+James Sawyer <james@jamessawyer.co.uk>
 
 
