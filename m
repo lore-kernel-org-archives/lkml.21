@@ -1,72 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798695781;
-	b=CLW1tvyh4hOobLAjIfKhrm+MWz9CfiyzFsJl8UNhHFE3Rx6yqK2NLtYb1LGcsXRgA3yW
-	 9s6RCcz9UOrCCIyWI6KQ40upXwz75CK8/x1Hv/cf77BS+oRakeYiNcpWs2Cs4CLjQxkrc
-	 WVAgQ0Hq57F3wES9iX6+CAnebkZo+u+gq+7Vy2cdCWcphj0uahSGnWTBcjaSVkycCyp0M
-	 tw4VPQ6Baacv96PabCqpNy2XGORnJY1xdq/Q7QR+i0b1WmgEUoTL0BO4XIeGpiN0Kuom3
-	 kVx5QEPiI/o59GGljxB4bLM1v3rNMnpejQ0/iolg3/OamHO8l+GekQBj1HNCoFCsFOQ==
+	t=1798695924;
+	b=K+EdkcwFzsO3QB8WnJnq5J5B0UoX3I/yEXLyd2NodDGSM8+jIQAdGZDI4zbIE3um2m6p
+	 DOMwGRknam1TdVrgWGov0MMFhClbCVbTu4757+P56rI65ol5391PD+67lZFWEuxlw4gOG
+	 PplRIHChf2qEFGDct+FSkpfNDZHwS9oWy6xhh39nWPj0F+ydup/rewlQyLJQZmJFMJCag
+	 rOwOHekp1v4DJxFyD5apXyTFRE6HIWjpZo7r0Ec4L0McA5l33ra5olWGas+vYr0CnHFDY
+	 f9U0ieTtByXktbbrbCFN4l4XN1qaIOyS2Q5v3fO06/w/srUYVVS+jupmIWUzOBeGNlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798695781;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798695924;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=9QmLIIm2Y/QU5wq38XfC48n2rvxm0I8MiyFbpi7OzG8=;
-	b=lfSeM1whRnJDh/Do2jbH4DSoEGUniZrR1PFovlvK/Z/ttvvD5aWyQQL8G3ne+a53BpJL
-	 sp87yTbYdSsqbm1bO7Br12HTnMHY63WSNLqDbS66uA7B3wvHZpOA8qJC7DA/K9kSSNTVq
-	 vrcNuCZ8JMvNxye+WE+3w4NJ189Xq+/IaXpFncxjmubAnprtfxe/grpoLYcE/FIjySdB1
-	 jHr3EdY4OJuMASS4m+wloFvgBllxE+5NTadNRlUome19IYyV9ZYGfeCh6Ro4G3w6xH7mH
-	 5Qr7/mXUcVjAgePJ4x7N4iRrrck+oadtgHagXFTsohrRXNpS+l7pvP2HMxLPaDK3krA==
+	bh=pChWBgynB7Kqsq9B6v2YoE/RJKbRn4wo0qHfTC4WYPg=;
+	b=CC02UUze7GjkDobrql4rBR8FXSh6xLcQbqCxvqSMhgjXA1EtBvuXNUJY7XDDe4/lrr53
+	 v/5I723RTLmAc00YqHJYsimXXKML0YCWS7le47r6ibDt0h+0TpH9Mm4Qk2DH8HGGjXqQw
+	 fpG2M7LJQP2hjyRH1A06CTP6pMBJogD0YE+vhT2BdkRmMeUwKDwG5dfV9zRdelq+3Q5gE
+	 UnfjnR5y/MmIJGWAn0Orz5/t4zth4Ubgl8Ss3POF0NdpcUCifsT6Dsgf6D4C/G/I44Yxg
+	 FDOjvdxBib7qk9PgLtnicYx4RrXIIW2o5J8jTNTKYEMd7yrUhfaqf5fNk2Or8i5AX3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="g6vaeb/s";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5C13606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 05:42:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5C13606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 0556520e04dd11f29a56ed5b684f684d-20261231
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:838cc0a2-220a-41ba-a551-8a4ae1262f2b,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:002f948b2ca61a51db78d1b1bc604b96,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|83|102|136|865|898,TC:nil,Content:0|15|50|99
-	,EDM:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OS
-	I:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 0556520e04dd11f29a56ed5b684f684d-20261231
-X-User: xiongweimin@kylinos.cn
-Received: from xwm-tianyi510pro-14imb.. [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <xiongweimin@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 127998380; Thu, 31 Dec 2026 13:42:52 +0800
-From: Xiong Weimin <xiongweimin@kylinos.cn>
-To: akpm@linux-foundation.org,
-	david@kernel.org
-Cc: ljs@kernel.org,
-	liam@infradead.org,
-	vbabka@kernel.org,
-	rppt@kernel.org,
-	surenb@google.com,
-	mhocko@suse.com,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm/cma: use debugfs_create_u32() for order_per_bit
-Date: Thu, 31 Dec 2026 13:42:52 +0800
-Message-ID: <20261231054252.1519816-1-xiongweimin@kylinos.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261231023059.1446106-1-xiongweimin@kylinos.cn>
-References: <20261231023059.1446106-1-xiongweimin@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C795606A31F;
+	Thu, 31 Dec 2026 05:45:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g6vaeb/s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 140391F000DA;
+	Thu, 31 Dec 2026 05:45:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798695923;
+	bh=pChWBgynB7Kqsq9B6v2YoE/RJKbRn4wo0qHfTC4WYPg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=g6vaeb/sxTJgURlR3E6iiJCsASLI9uRIaJxHYPqKcyy77nVze4FQpc+PwNIeWVK3t
+	 S29wqRDvUD+OrvZOGqFeAyYiHRGGTM30H+1LFFHH///RCnAnOycMBR1lfdTKmgYJiJ
+	 YEB7tJwIRq7BXNLCdE4CYDwG0rRual1j9oNa9rorET4Sl8RhdVj+yNrUbEeqGWrH8O
+	 rtPL68eSU8uOsIPibPn60nT6dfKCIWbVnHoW05q9260VYtXIEqHYUp8twW5OGKreVa
+	 6kS2SJl+kr68pjWMjYcrX+rbCMK+Uc3wqgW1vtybwnsPUGhsq98HWNk03QXwvwoDxm
+	 tRfKJxWlOwZdQ==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Steven Rostedt <rostedt@goodmis.org>, Mark Rutland <mark.rutland@arm.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/4] ftrace: Free only the new functions when ->init() of a probe fails
+Date: Thu, 31 Dec 2026 14:45:17 +0900
+Message-ID: <undine-1798695917271389888-b787c7919eb9105c@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261229022653.1252141-3-sashal@kernel.org>
+References: <20261229022653.1252141-1-sashal@kernel.org> <20261229022653.1252141-3-sashal@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,11 +58,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for letting me know. I was unaware that the same patch had
-already been submitted and queued in mm-new.
+On Mon, 28 Dec 2026 21:26:51 -0500, Sasha Levin <sashal@kernel.org> wrote:
+> When ->init() fails for a function of a new function probe,
+> register_ftrace_function_probe() calls ->free() with an ip of zero,
+> which frees the data of every function of that probe_ops, and clears
+> probe->data. If ->init() fails for the first new function, it only
+> clears probe->data, and the data leaks. The functions that earlier
+> commands gave to the probe are still traced, but have lost their data.
+> 
+> A traceon or traceoff probe with a count then crashes the task that
+> calls its function. With failslab failing the allocation in
+> ftrace_func_mapper_add_ip() for a second traceoff command:
+> 
+>   KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
+>   RIP: 0010:ftrace_traceoff_count+0x2f/0x80
+>   Call Trace:
+>    function_trace_probe_call+0xb6/0xe0
+>    __x64_sys_personality+0x9/0xb0
+>    do_syscall_64+0x15d/0x480
+> 
+> The other probes with a count lose it. An enable_event or disable_event
+> probe no longer does anything and is no longer listed, and its event
+> stays in soft mode for good.
+> 
+> Call ->free() for the functions that were initialized instead, as is
+> done when the update of the hash fails, and leave probe->data alone.
+> release_probe() frees the data when the probe has no function left.
+> Do it with ftrace_lock held, as reading set_ftrace_filter looks at the
+> data with only that lock.
+> 
+> Found while analysing a report from slockdep, a static lock-order checker.
+> 
+> Fixes: 6e4443199e53 ("tracing/ftrace: Add a better way to pass data via the probe functions")
+> Cc: stable@vger.kernel.org # 6.1.x: db29e94eb113: tracing: Fix double free of event probe data on registration failure
+> Cc: stable@vger.kernel.org # 6.1.x
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
 
-Please disregard my duplicate submission. I will not resend this patch.
+This looks good to me. (BTW, why it has 2 Cc: stable #6.1.x ?)
 
-Sorry for the duplicate and for sending it during the holiday period.
+Reviewed-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+
+Thanks,
+
+> ---
+>  kernel/trace/ftrace.c | 14 ++++++++------
+>  1 file changed, 8 insertions(+), 6 deletions(-)
+> 
+> diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
+> index 5b161959e7019..9655423bfa245 100644
+> --- a/kernel/trace/ftrace.c
+> +++ b/kernel/trace/ftrace.c
+> @@ -5587,11 +5587,8 @@ register_ftrace_function_probe(char *glob, struct trace_array *tr,
+>  						      entry->ip, data,
+>  						      &probe->data);
+>  				if (ret < 0) {
+> -					if (probe_ops->free && count)
+> -						probe_ops->free(probe_ops, tr,
+> -								0, probe->data);
+> -					probe->data = NULL;
+> -					goto out;
+> +					mutex_lock(&ftrace_lock);
+> +					goto err_unlock;
+>  				}
+>  			}
+>  			count++;
+> @@ -5634,12 +5631,17 @@ register_ftrace_function_probe(char *glob, struct trace_array *tr,
+>  	if (!probe_ops->free || !count)
+>  		goto out_unlock;
+>  
+> -	/* Failed to do the move, need to call the free functions */
+> +	/*
+> +	 * Call the free functions for the @count new functions that were
+> +	 * initialized. The other functions of the probe still use its data.
+> +	 */
+>  	for (i = 0; i < size; i++) {
+>  		hlist_for_each_entry(entry, &hash->buckets[i], hlist) {
+>  			if (ftrace_lookup_ip(old_hash, entry->ip))
+>  				continue;
+>  			probe_ops->free(probe_ops, tr, entry->ip, probe->data);
+> +			if (!--count)
+> +				goto out_unlock;
+>  		}
+>  	}
+>  	goto out_unlock;
+> -- 
+> 2.53.0
+> 
+>
+
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
