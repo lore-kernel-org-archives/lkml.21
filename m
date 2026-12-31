@@ -1,98 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798678828;
-	b=XUytrL6/gvgEUilpx1WDPPxD+mhsZL15iuAPDNvGOE4t8tpSwd/CL7y46PmJ25B17eBw
-	 oBOG64PifGVUiPzgb/5NkUmlLJQWN+TYm8c59ohGBCjMk3zFSkX5fecLrl6xU7/NOIuZZ
-	 /O9UU0rtzEShrveqY9F/USvoSmZjBzSRDOOqgMZB5FTZ8iKe5rnfaaiKw9Uuxw0OLY730
-	 2YDJDvpo7iOv6YOCjfZRUmMFBpnLKNLBk5CefKUz7lGifE5rt5vEJX/j07ESR5m+B4BNA
-	 nccJ3s/nyZLQoxYU+XmjmQUSwyWX6zRqSkz8ajQc1J/sX0ljBjtpYTI04a9EautGumA==
+	t=1798678841;
+	b=AesRXi/xk9nZswX3a85JlCxhaaDkt027OtkxWSSh7/S0ARbtVA0W46M/kQnlaPpbrUOL
+	 +yk/+KjHZtfNsUuE7VSv9f5rkjYlJE7mp7j32sxZyNBp4mBa5qSFXxD5sUSFk7BU92BI6
+	 Aa52PgVtdcBx90s1MoXNI0kYLcgt5gT1+M8UUzUxLhEjuYJ3WZRQjOBAgz6dP47kj6x35
+	 eKryriJC5aDQcWpHpjGQ++1nHJFKsMt48A2NAnxioTxCMPBujFcYcEygssp+cUa8S/vFU
+	 2ZBiI4y5olIrV9RFE9IxJ4NOsOWoa5Bp8VMqBVFBqvIadaDNrgwkYL3SxyZqR/V6xNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798678828;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=TLBuF6ndfiZXTte1Rsr1tbmcx9VP7uFFZXGrtFa2ALg=;
-	b=QYEHm3ehzmzACIz4MiHZsyxErt835aAII3X1DPg68FbohOTDU/YPV/uNS68Tq2yb4RWA
-	 8VRkSiTBikh8AsvP7oeGXjIjTbBsSymzJe93q7dyHAZEpKgL5Q8LrKPHL6Oy+pG1nVRuM
-	 5jfZaV7dtxTgEaTbJ/uyTd/gs5s/pqgZ8ZPs124rQ8450QrQZfOR8I+hN3Z58GSH5vWil
-	 AHqYj+LWMX9s+ONkfj6yQLuvoaGTjEULfKd7dmEZmfYXgPAwdTcgt0Muqa6i7iSJGCljj
-	 pc15Cv/6JxDj0qaN/iEvHiPGcjhoupXbGBUdJwcO3x0QUHsh9itlfOTIbRSeUeTpabw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798678841;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:
+	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
+	 Content-Type;
+	bh=UiE7YEwPLlPsxVtfLPu3C+Nck8f8dhyU9tYxUjQ4tII=;
+	b=SonKMioBv6SAwRdeNlp1ssR8CQcJysJDt5zxU0A6gpe0FhPK+bIszn4gzJhWRqV3Rv3E
+	 P1rAdz0GxagnHPMTEhCQoejxLUnuAcTxCYMRX3drlsaVeVNzOzyleehjBDLvegjloY0ux
+	 ElUL+bSEQx0lvBpDS7hUGiDc5j15+p3xb+jXbyybaZh0rA8hK3HYE9/01v9GuYbHUbgO4
+	 i5xsxP2ovMhTbkdRaHtAsAvajbIzH+c5cxGe9koB4Hu/bXhUJy0nmEi2sWikMY/HDNLts
+	 zMVnlWD8890dAon0KZ9ZYgIQYkNCodz+ARNXBTfQ26bbBa4ijS+rDNtU9R68MAsiodw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YcRmZhKP;
-	arc=none smtp.remote-ip=209.85.219.51
-Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2N6peizA;
+	arc=none smtp.remote-ip=103.168.172.157
+Received: from fhigh-a6-smtp.messagingengine.com (fhigh-a6-smtp.messagingengine.com [103.168.172.157])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF18606A683
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 01:00:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CF18606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AF2D606A31F;
+	Thu, 31 Dec 2026 01:00:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AF2D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YcRmZhKP
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-924840cd8acso59934236d6.3
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 17:00:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798678827; x=1799283627; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TLBuF6ndfiZXTte1Rsr1tbmcx9VP7uFFZXGrtFa2ALg=;
-        b=YcRmZhKPqLhnGcVD60ktTzoOS4vqDOC1nHPxjgGMXPqBmLW1IRRnqxLn43sHYlNgJi
-         TCTFyjtiqg8igW7zeoMDRlftXuBut/qLl3iE0pZNfcM36DcYb08xb+A1iwYNLVF9mzc3
-         Yo1DDI76Jw0D0mffGlQiPv1VHnSBTtgzDWVDwP5eOjsb5KwsdrxJLjLe06gCDwEFbZRH
-         b3WjUYbYdYzCVjFVk7e7fqTGAajZ27T4M9Jv5xxIQ6m8sYDC7EIXMQyOA+K5CEYgZDD1
-         A8FWCNI2zMcKQw+DSf4QfEfcu6ilYzS/YwRdrcUZ3sanInp1Vlg7CoRNaEt+JPcrJMSl
-         O8gg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798678827; x=1799283627;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TLBuF6ndfiZXTte1Rsr1tbmcx9VP7uFFZXGrtFa2ALg=;
-        b=r8Aks0x+f0guV0lXqmLGY2taimdLXs5FImOOoq3BX+ingtAye04cjNWr38q02Z112k
-         wkVWcTlxFyVhon20YLaH6+xPOjPB3SaLezRSA63zPuLMVv4O5I3VnFc2SHoTJviurDbv
-         KFb5etV5QQIw9mzwjrlz56XSyHmo7BdUOy3tku2G67wJlSyVhnfyvx79Lvj4d4/FDNAu
-         qeWvFk+EJ42A5tHB/e1nxTW9+a7r1iuM2QpTy/mGxFn2WZV/QejAKYEVz234OBqTCneb
-         gmJ98jhnm/eNJzPW5OtVfEHcd/Jar66p+8f1vc7R0HHKxncVboHuySNLj1sI3UBPYr5y
-         2uTw==
-X-Forwarded-Encrypted: i=1; AL+hErHPwkW1G6du+jnecoPki1lkoTOSPP+oPp4h1WOhqBa7DNZui/+kaiY7Y095jhYpGFtY8aw0FVM/aKhY89I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGm15I6ngvNqvb9WMYYuT0SKu9eT1yDc/WYEk8l9rwqkYoSoFZB
-	hcHsbKCCgJh96Hgwc3qsPcXwDtDOwkK8PpQzVFcFEtaIqIwE9Uw0zwiY
-X-Gm-Gg: AZFdTZdH0bmT2T0Ii7rlBIRl/J5qjYaIh3aM+Tg20W341UzOJDJ7k3TSCpgJmQv1RTN
-	eicv6qmxUSO7DVhTw7rLZYgdhUsmESLbmqO+IZXvGshhFipKiB+N6a4z95Sw5sEiIkGqw9VTtiH
-	O7SlwjUGdwJJeO6KhSoE/RohfGFqgxkl7GNzaQ0BNxDgJDO0on0bsMKnIuG4sF3BAOpc0JlUywh
-	qFNNa4NpIRlKNPhdbbUanJF15ZnyqKr29oQmx9sv/DKyTztUqTwt+qULJIkgYLhIPHL4gD2E0sq
-	yf4XNED+8uRZ+/Ao/HhkSGqYBkGHCx4Stsw4q3gIPeGz59AIkSGBmuCGzsP2I1TnRGNDydhxluc
-	IVflXI9SG4iPiRALD++phxe7GZ0YBVwPooGti8lGxXe8q9w5JXclzNIKjzA5R2cggIO0et3q+MO
-	5w/wouLVqE1NQ09X2Ba5c34HALltxgf/VVteATThN9PPCCF+V5KG7D5Sv6Wk9+6PW14nqUY42jL
-	HZ4lETkx2UrgByj1lK7jXULIP1IRwwKSZIRbhRhOjIDR/owc5+yFfzrYfHAGbBakXxoc8ex+VXC
-	mIhN6N9oYNtIKBo/N7AfdV61+GW9sQeRy0vBW96G+/Htdv2qAxLri/S9rB44baH2JVgvgLCy+gk
-	/XyGKmTeyL5OgA30FklWU+NbtXFZCt8vnq7n3KdnCXvMmaHA=
-X-Received: by 2002:ad4:5d6a:0:b0:926:4a0a:95f6 with SMTP id 6a1803df08f44-9264a0a99d9mr509154366d6.37.1798678827114;
-        Wed, 30 Dec 2026 17:00:27 -0800 (PST)
-Received: from nagaette.mynetworksettings.com (pool-108-39-211-138.pitbpa.fios.verizon.net. [108.39.211.138])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-926608ba563sm165107266d6.11.2026.12.30.17.00.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 17:00:26 -0800 (PST)
-From: Zero_Chaos <sidhayn@gmail.com>
-To: zzzccc427@gmail.com
-Cc: marcel@holtmann.org,
-	luiz.dentz@gmail.com,
-	linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	baijiaju1990@gmail.com,
-	jjzuming@gmail.com
-Subject: Re: [PATCH v3] Bluetooth: MGMT: Serialize power-on with power-off completion
-Date: Wed, 30 Dec 2026 20:00:27 -0500
-Message-ID: <20261231010027.3572018-1-sidhayn@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <pm-bluetooth-objects-candidate-0063-v15-e728a3f8014489975c69@gmail.com>
-References: <pm-bluetooth-objects-candidate-0063-v15-e728a3f8014489975c69@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2N6peizA
+Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 88A9F14001A3;
+	Wed, 30 Dec 2026 20:00:39 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-08.internal (MEProxy); Wed, 30 Dec 2026 20:00:39 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1798678839; x=1798765239; bh=UiE7YEwPLlPsxVtfLPu3C+Nck8f8dhyU9tY
+	xUjQ4tII=; b=2N6peizA3smvN5gOhaLiOzXACngWQo6xUJR0v24aFH7UUL/jsKc
+	NFN7gyPtk8mJKuJORwOoR9vhhtV/rs7AqFs2IRFAeDkhwotqhTRhTsUIeDqJ9bcv
+	oFHRCNJzPWhyat2hFkvfzw7HlQSqPkM+7taq24EN6cop/b+vkOnvrCzxAuB0OA0u
+	bWLxz+7jAlbV0YRqcGdcu5lAdyWdmSpb2NP1A8i/dFpo7/Jn7kFgNIhWnJjTdjoQ
+	1lqyapvUQpctfPqFw+4SL5/htib0SU/ggvwbcWhKTG16Ng4q1pfR2X4A4cnp8eiq
+	wVdojy7TdQyAgxTg2YS9o8wDGod5LgQHPQQ==
+X-ME-Sender: <xms:N6k1a37dZ6gir952o_iXrEk9539tuUjmRrCpN5Fpd_kvx2gAXE4uFA>
+    <xme:N6k1a4vtkTbSmgwwbUaUlmZl4XQjRpigFY_pQpbh2_3ielDKHfMnpDR4F_j9hT1Im
+    k74fIQfJV6Dv7tdFfljUiH5_fGt9wLiG3KwtvNpovlK3gklo-mWBGuFzQ>
+X-ME-Received: <xmr:N6k1a50_AqbnOQp18yKUeG1rPAKSZSXPHhDUhekjr1x6WcMFBlBBguxE9qIbNnEsvALqTfJkIuCzD3C8Nzi4_VfPSZFwm9tr6Y8>
+X-ME-Proxy-Cause: dmFkZTG0I0lEpRT1K2VERK7soFJ/+cYtGsSU+mZw/NE20q5JBeDeO081PlgLRAVEsoJzl6
+    X1NwK5G9X5+zXeuftWSA/GiY1d0ATiUouiypJxmfjmPKoTcW2uTZ3eiNI/sihI4S2wLgKu
+    GT+q1Gk98qRUOdCJVIUtrnTYVyvUV3c90wIve1W7G5I5byG1FJc1yRtF9v3/xWBwSIcB15
+    UCYS++7qSuOZ0tTxB88AVOArZzhHeolZKAmp9Qikelys8RXRik+goO65SVNcLXlz82nkVy
+    xoa0IQA+Mw2n5NfwCp0/F3HhRblIrtiI+jSABViWdyJG3+BFut3NxS4qF6UQLMTiZQGPda
+    oRg9aUCLMciJFRmwdK2vux9P7/hUPKzsPOlegezhHYCGbfHhDoAjeA2YJQvn9OptNSn61m
+    eHF5KpdLKRxWb012BxOf3Nf4ifDn2kOd6MUCaqMtS6Gw99glur1aHD7catoFTp0mQgmqwX
+    mPcsSp6pg/DYYH3iNOsVZ9Iwaeg3rTS7L8mpdjGfyTjU+hLN1hXT/4lumau6G1YHfZrwQ8
+    Lo0NYEA44/Li2Ra6uRvDBXYbdTJIF25u5st/7IfQuZvSLTN0GthrjWm6Nom0f+HqjoJjHH
+    Oh1WXPx0C/vynm+LOmAamEGNiobSJXbPstzRPiZ4vfCi2QpNLDbPJJ7E5bQg
+X-ME-Proxy: <xmx:N6k1axphhrGP2PDfRfD8wcdNMAIzRzFHfvSkm_FI4CMDoExkc_G6Aw>
+    <xmx:N6k1a5JK96ckvaR1jk7U4hexealnZBWIoyTdPpsaXcx2Sg5ewfGgew>
+    <xmx:N6k1a9S94DYszcG-5enKbNke6kilD5Wb78PQkfPuBK26RqesBIcKFQ>
+    <xmx:N6k1axNZRum3VUV9l8wDTZq7rSHi1LrKzn69r3IniYJ7Ox5iXY06qw>
+    <xmx:N6k1azpSlCP9IW8VFq_rY8dUv6xk2tXhy6ICmzSz9-DrGyCzLaLumXXI>
+Feedback-ID: i58a146ae:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 30 Dec 2026 20:00:37 -0500 (EST)
+Date: Thu, 31 Dec 2026 12:00:38 +1100 (AEDT)
+From: Finn Thain <fthain@linux-m68k.org>
+To: Yuansheng Yang <0xbeac@gmail.com>
+cc: Andrew Lunn <andrew+netdev@lunn.ch>, 
+    "David S. Miller" <davem@davemloft.net>, 
+    Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+    Paolo Abeni <pabeni@redhat.com>, Geert Uytterhoeven <geert@linux-m68k.org>, 
+    netdev@vger.kernel.org, linux-m68k@lists.linux-m68k.org, 
+    linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH net v2] net: macmace: free IRQs and DMA rings in
+ mace_close()
+In-Reply-To: <20261230071235.1412991-1-0xbeac@gmail.com>
+Message-ID: <a365e915-a94c-bc1b-ce3d-bb627713b25d@linux-m68k.org>
+References: <20261230071235.1412991-1-0xbeac@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,86 +96,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
 
-Hi,
 
-I hit this bug on real hardware, reproduced it in a VM with an emulated
-controller, and tested v3 there. It fixes the bug, but with more than one
-CPU it makes one mgmt-tester test time out. The CI did not see that, because
-test-runner starts its VM with one CPU.
+On Wed, 30 Dec 2026, Yuansheng Yang wrote:
 
-On real hardware, an MT7925 (btusb) with an unpatched 7.3.10: Set Powered
-(on), sent right after the reply to Set Powered (off), is answered with
-Success at once, without Powered in the settings. The controller stays off.
-This was 1 of 1697 power cycles:
+> mace_open() requests dev->irq and mp->dma_intr and allocates mp->tx_ring
+> and mp->rx_ring via dma_alloc_coherent(), but mace_close() does not free
+> them. Instead, mac_mace_device_remove() unconditionally calls free_irq()
+> and dma_free_coherent() for both rings.
+> 
+> Removing a device that was never opened frees unrequested IRQs and NULL
+> DMA buffers. If mace_open() fails to allocate mp->rx_ring, its error path
+> frees mp->tx_ring and both IRQs without clearing mp->tx_ring, so
+> mac_mace_device_remove() later double-frees them. Re-opening after close
+> also fails request_irq() with -EBUSY.
+> 
 
-  @ MGMT Event: Command Complete  Set Powered      Success      51.474293
-  @ MGMT Command: Set Powered     Enabled                       51.474601
-  @ MGMT Event: Command Complete  Set Powered      Success      51.474627
-  @ MGMT Command: Start Discovery                               51.475111
-  @ MGMT Event: Command Complete  Start Discovery  Not Powered  51.475114
+Thanks for fixing that bug.
 
-In the VM: for the race I used one CPU, hci_vhci and btvirt, on bluetooth-next
-0c7c851510a2 with usleep_range(1000, 1100) added to vhci_close_dev() and
-kmalloc-96 allocations between the two commands:
+> Move the free_irq() and dma_free_coherent() calls back into mace_close()
+> and clear the ring pointers and DMA addresses after freeing. Allocate
+> the DMA rings and disable PSC DMA before requesting IRQs in mace_open(),
+> and call mace_dma_off() again after free_irq() in mace_close(), so an
+> in-flight or early mace_dma_intr() cannot access unallocated or freed
+> rings or re-enable RX DMA into buffers about to be freed. Also pair
+> netif_start_queue() in mace_open() with netif_stop_queue() in
+> mace_close() so the TX queue does not remain stopped across reopen if
+> closed while a frame was in flight.
+> 
+> This issue was discovered by static analysis and verified by manual code
+> inspection; it was not dynamically triggered. The fix was compile-tested
+> with m68k-linux-gnu-gcc 15.2.0 using mac_defconfig with CONFIG_MACMACE=y
+> (`make ARCH=m68k W=1 drivers/net/ethernet/apple/macmace.o`, 0 warnings),
+> and was not tested on physical Macintosh hardware.
+> 
 
-  without v3   209 of 10000 power cycles leave the controller off
-  with v3        0 of 10000
+I can test patches for this driver on the relevant hardware. But I have a 
+couple of questions.
 
-3000 more cycles of v3 with KASAN, lockdep and kmemleak reported nothing.
+> Fixes: 8b6aaab8c8bd ("m68k: macmace fixes")
+> Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+> ---
+> v2:
+>   - Add m68k maintainers (Finn Thain, Geert Uytterhoeven) and linux-m68k
+>     to recipients.
+>   - Disable PSC DMA before request_irq() in mace_open() and again after
+>     free_irq() in mace_close() so mace_dma_intr() cannot leave DMA active
+>     on freed rings (Sashiko).
 
-The problem is mgmt-tester (BlueZ 5.88, 515 tests):
+This patch adds a redundant call to mace_dma_off() in mace_close().
+Also, the existing driver does so in mace_open(), so I'm not sure what 
+you're trying to say here. I can't find a review from sashiko-bot.
 
-                       1 CPU     2 CPUs      4 CPUs
-  without v3           passed    passed      passed
-  with v3              passed    timed out   timed out
-  with v3, changed     passed    passed      passed      (see below)
+>   - Allocate tx_ring and rx_ring before request_irq() in mace_open() and
+>     clear *_ring_phys on teardown so an early DMA IRQ cannot see stale or
+>     NULL rings, and unwind in reverse order on failure.
 
-With v3 it is always "Remove Device - Success 3", and the run stops there. To
-reproduce it: tools/test-runner -o -smp -o 4 -k bzImage -- tools/mgmt-tester
-
-The test sends Add Device and then Set Powered (on) to a controller that is
-already on. Add Device makes the kernel send Write Scan Enable. With more than
-one CPU that request has already started when Set Powered arrives, and
-set_powered() now waits for it to finish in hci_req_sync_lock():
-
-  [<0>] set_powered+0x67/0xd0
-  [<0>] hci_sock_sendmsg+0x5cd/0xae0
-  [<0>] sock_write_iter+0x190/0x1a0
-
-mgmt-tester is also the emulated controller, so it cannot answer Write Scan
-Enable while it is blocked, and that command times out after 2 s:
-
-  @ MGMT Command: Add Device                             36.464619
-  @ MGMT Command: Set Powered                            36.464640
-  < HCI Command: Write Scan Enable                       36.464640
-  @ MGMT Event: Command Complete    Set Powered          38.481985
-
-A real controller would answer, but the caller would still be blocked in
-sendmsg() until the running request is done, even if the controller is
-already on. bluetoothd sends its mgmt commands from its main loop.
-
-I had written a fix before I found yours. It keeps a reference to the
-command while set_powered_sync() works on it, so that nothing can be
-allocated at its address, and returns -ECANCELED if the command was answered
-meanwhile. No lock is needed in set_powered(). It does not cover a power off
-that is still queued when something else closes the device, which your
-dequeue and opcode check do.
-
-So I also tested the two combined: v3 with that reference instead of the
-hci_req_sync_lock() in set_powered(). 0 of 10000 power cycles fail, and
-mgmt-tester passes, as in the table. KASAN, lockdep and kmemleak report
-nothing for 3000 power cycles, nor do KASAN and lockdep for mgmt-tester.
-
-So the bug is confirmed on real hardware, and the fixes in the VM only: I
-have not yet run a patched kernel with the real adapter.
-
-Would you like to use that combination for a v4? I can send the change on
-top of v3, and the reproducer.
-
-An AI assistant assisted me with the analysis, the tests and this mail. I
-have read and reviewed all of it.
-
-Thanks,
-Zero_Chaos
+The physical addresses are used by the chip not the interrupt handlers. 
+How does clearing *_ring_phys help when there is no NULL check? I don't 
+get it.
