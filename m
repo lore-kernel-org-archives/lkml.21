@@ -1,60 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.24
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798697211;
-	b=YZkbkBedZvUpM6P94FaIEb86VTFzb8GfM3I+ilugxGUTrBb/0y6/yAWXpgjhq8rAykyJ
-	 Km2XT/P6pKF+hNSN5+MVJjK+8Se83w985YpQotZeDjSvrmxm5Vucs4OQOU6/zSYXDw3XP
-	 S3T56ghWND2q0/GrZIUKV9eGgSfumtjb1KB6lgvz3P41J66DngoDSA1wrjPDP5fUuPRUC
-	 qaogzUwhII+fDP4uWpDqAo2bwHySFADHr/XnNK/O70XwBh3SRSky4lhjMlUmHoZvDLhXB
-	 /Drr8l72LXIwaFJJyeKzdlxWa1U2jjW9+3P2TZt4MHrZjne+UBunGwP5iBD3yLNtcCA==
+	t=1798697435;
+	b=TjA24pm7M7svfEAOQIpRHq2A+yf2wON0uOnJxUmlgk9gus1UKf5nQG+YwMKvsQVEMIt7
+	 cWOqm3blmYyNVUlClIOxktrXIMhs/aDrpGa9Jw4eJdRYD28v3IcPVBGgIkQ9CjTf4wwTf
+	 BOHJLtToWkyXWXvN+rs+U0A6P6TK5urps8nZeDxY3lRUgZ2ZosCXm5DpObYGmGRTiUq2U
+	 a7pfvb6/3kVde64SmuSQkAS5BGiIaaZzZgyEbs5iGthGlDycyE/Ao2QmLfKyasSEyf2cm
+	 asUIzeKdlCPqOhxUdWGWmPDGXFiKKZyu7IeopMTdTkyIWG1LlC/EIbAFQxlH6pTcjrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798697211;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=eRF8FH/uOQP2VPu4NzmqHyRFW+Zf5YY0DvJXA+1otTI=;
-	b=erVum5sOm2m2l+2MTDdqtXWRH/9oUtN2lfYvhrAYa4/Sq42eDw+Gbuif/gxP0eUNyVGX
-	 gehMSpDOfGHzRWMWxIJsJcsCiBAOnrjCYBsm+S6qoyLwr/LUYpjxidtXjqGpSYqTyrn0w
-	 OnTXpJtXVCKbULdHfUMGNW2EoNUpi5crpHaQ61w5yUg60t55YcU1pk+SmCrGd0/4y5BXO
-	 jYJ4LUus/IrzsL95chwjSUfpmbQyazOJHI9y8Mf3dZUzMgqJyNr8KcMgXqxAQlwVIRO2M
-	 czhkq0a7IxdS4zIFMN5iCFpXjsqbZqev6409G3gDss3TVWO1BOZrhExykd9UNTsLEFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798697435;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=gzPYon+Zg9LoX75my7Tjmb3pXsmYu/TYIcZdrPzL204=;
+	b=CPmNda6LAchwIE8TssHXZWxc1iPT1b+45ILkNdI+iNiQIqHJzRWetqx2twS/cj+RIiNt
+	 s1ebE8VhwtYqHTs7fufjIReciqYVFo0dswX78nTLpVEwz8Wx0oOU2EYV0yTBpsSj4LJai
+	 GBGFR6u9mDrnvJNqUaGvoX7lfwG0/lrgDGTm+qnIAq8PxAJOFblLf/UfrFY23LpmCmNWJ
+	 g8qOHHLNwgN7xw2+g3h1HyWKTo0VT30eGULlMSNNPnw44hcvH9LoaWnNRuKpg0cvz66pK
+	 CZTK3pC/WQhhnpPrSIhdcmmwXkfOVzK4QPlh43XuTI8uAJ6KvEoEhfs3knhZloFMHoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jaeyeong.cc;
-	spf=pass smtp.mailfrom=jaeyeong.cc;
-	dkim=pass header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=cqT9LABC;
-	arc=none smtp.remote-ip=79.135.106.24
-Received: from mail-10624.protonmail.ch (mail-10624.protonmail.ch [79.135.106.24])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FDE8606A683
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 06:06:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FDE8606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=jaeyeong.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jaeyeong.cc
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jaeyeong.cc header.i=@jaeyeong.cc header.a=rsa-sha256 header.s=protonmail2 header.b=cqT9LABC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jaeyeong.cc;
-	s=protonmail2; t=1798697208; x=1798956408;
-	bh=eRF8FH/uOQP2VPu4NzmqHyRFW+Zf5YY0DvJXA+1otTI=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=cqT9LABCjQCeTxI5Mc3DSGfNe1Uk0Ni0FyOMAnzto70XAci+6fE9YvwBHUFvitcBh
-	 WvomQVSXztMCFz5afjHzri2wfswgpFLleRTmNk4LQTMepSsHtlBbBXHGhBIwMH8F10
-	 IH1uMd5IRjO57fWxoaQdrcIV2b0L0VwKxsEafu8kYRz9JlHqm6uIPOXBBLbUcaMyhT
-	 BIf5sXfEiuW1xzYUQTO+j2O77X0MeHTZi26OzycKswspCDpAiO81o6aecpdG/qniWf
-	 uf+GYaG33hk5O/rR6+fs8a4Bdnawj3j0W983nDM1CP4SW+JSZNqqNag47M//IbRsE4
-	 fo0EF21eoubuw==
-Date: Thu, 31 Dec 2026 06:06:45 +0000
-To: Bernard Metzler <bernard.metzler@linux.dev>
-From: Jaeyeong Lee <lee@jaeyeong.cc>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v4 2/2] RDMA/siw: Keep listener endpoint alive until socket release on errors
-Message-ID: <20261231.siw.v4.2.10f3be2b283ad83d@jaeyeong.cc>
-In-Reply-To: <20261231.siw.v4.1.d9758d483f75bb2e@jaeyeong.cc>
-References: <20261105022253.368316-1-lee@jaeyeong.cc> <850a06b0-d77b-40a2-acb9-4b3f974aa064@linux.dev> <20261231.siw.v4.1.d9758d483f75bb2e@jaeyeong.cc>
-Feedback-ID: 177356447:user:proton
-X-Pm-Message-ID: 483c596c38184e818dde74c42ca6b17b6418b455
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 519B5606A31F;
+	Thu, 31 Dec 2026 06:10:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 519B5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: de75be3204e011f29a56ed5b684f684d-20261231
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:2a7c4017-8167-4bb7-8778-00ce542b5a8f,IP:0,U
+	RL:25,TC:0,Content:-25,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACT
+	ION:release,TS:25
+X-CID-META: VersionHash:7db8b62,CLOUDID:e4b4168ef3c4029730250dc3e457381b,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|102|865|898,TC:nil,Content:0|15|50|99,EDM:5,
+	IP:nil,URL:99|85|11|1,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,
+	OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULN
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: de75be3204e011f29a56ed5b684f684d-20261231
+X-User: liupeng01@kylinos.cn
+Received: from t14 [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <liupeng01@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1875389874; Thu, 31 Dec 2026 14:10:25 +0800
+From: liupeng <liupeng01@kylinos.cn>
+To: lyude.paul@maintainer.cc,
+	dakr@kernel.org
+Cc: maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
+	nouveau@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	liupeng <liupeng01@kylinos.cn>
+Subject: [PATCH v2] drm/nouveau/disp: use trained link config for DP SST watermarks
+Date: Thu, 31 Dec 2026 14:10:22 +0800
+Message-ID: <20261231061022.29343-1-liupeng01@kylinos.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261231030750.17890-1-liupeng01@kylinos.cn>
+References: <20261231030750.17890-1-liupeng01@kylinos.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,58 +78,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-siw_create_listen() can fail after listen() has started accepting TCP
-connections, for example when allocating id->provider_data. Unaccepted
-child sockets still inherit the listener endpoint through sk_user_data.
+nv50_sor_atomic_enable() trains the DP link with nouveau_dp_train() and
+then calls nv50_sor_dp_watermark_sst(), which computes the watermark and
+the HBlank/VBlank symbol counts for nvif_outp_dp_sst().  Those values
+describe the link that carries the stream, so they must be derived from
+the configuration training selected in outp->dp.lt.
 
-The error path disassociates only the listening socket and drops the
-endpoint reference before sock_release() tears down those children.
-A child socket callback can then access an endpoint that has already
-been freed. Pending ACCEPT work can also run as soon as the endpoint
-is marked free.
+The function uses outp->dp.link_bw and outp->dp.link_nr instead, which
+nouveau_dp_probe_dpcd() fills from the sink's DPCD MAX_LINK_RATE and
+MAX_LANE_COUNT.  When training falls back to a lower rate or lane count,
+for example with a marginal cable or an adapter, the calculation is
+sized for a link that does not exist: for 1920x1080@60 10bpc the
+function produces hblanksym 1449 and vblanksym 10241 for 4x810000, but
+960 and 6823 for 4x540000.
 
-Release the socket while the listener endpoint is still in use and its
-reference is held. Only then mark the endpoint closed and drop its
-reference, matching the order in siw_drop_listeners().
+The nvkm supervisor already computes the same quantities from the
+trained ior->dp values; the GSP-RM path added in commit 9e9944449023
+("drm/nouveau/disp/r535: initial support") is the one using the
+advertised maximum.  Use dp.lt here as well.  No extra zero check is
+needed: the mode-fits-link test below already returns false for a zero
+dp.lt, and a failed training leaves dp.lt at the last attempted
+combination, like ior->dp in the supervisor.
 
-Fixes: 6c52fdc244b5 ("rdma/siw: connection management")
-Link: https://lore.kernel.org/r/sashiko-outbox-198482@kernel.org
+Measured on a TU116 (GSP-RM 570.144, 7.3.11) with drm.debug=0x106:
+
+  Lenovo T2214sA  DP->VGA  2x270000  1080p60         22 / 266 / 3642
+  Samsung G7      DP1.2    4x540000  1080p120 10bpc  25 / 473 / 3405
+  Samsung G7      DP1.4    4x810000  1080p60 10bpc   22 / 1449 / 10241
+
+The fallback path was exercised with a test-only change (not part of
+this patch) that skips the highest rate when the next lower rate still
+satisfies the mode: 1920x1080@60 10bpc advertised 4x810000 and trained
+at 4x540000 changed from 22/1449/10241 to 22/960/6823, and
+1920x1080@120 10bpc trained at 4x540000 changed from 24/715/5114 to
+25/473/3405.
+
+An AI coding assistant (OpenAI Codex) was used for the code analysis
+and to draft this changelog.  The submitter reviewed the change, ran the
+builds and measurements above, and is responsible for the submission.
+
+Fixes: 9e9944449023 ("drm/nouveau/disp/r535: initial support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
+Signed-off-by: liupeng <liupeng01@kylinos.cn>
 ---
-LLM assistance was used for the patch and commit message.
+v1 -> v2: drop the redundant zero check on dp.lt.bw/dp.lt.nr (the
+mode-fits-link test below already covers it, and a failed training
+leaves dp.lt set anyway).  Noted by Sashiko.
+---
+ drivers/gpu/drm/nouveau/dispnv50/disp.c | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-New in v4. This addresses the listener creation error path raised
-in the v3 review; the existing Acked-by applies only to patch 1.
-
-The error path was checked by source inspection. The build and SIW
-connection tests for the combined series are listed in patch 1.
-
- drivers/infiniband/sw/siw/siw_cm.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/infiniband/sw/siw/siw_cm.c b/drivers/infiniband/sw/siw=
-/siw_cm.c
-index effb17bee..c95c6967b 100644
---- a/drivers/infiniband/sw/siw/siw_cm.c
-+++ b/drivers/infiniband/sw/siw/siw_cm.c
-@@ -1976,11 +1976,13 @@ int siw_create_listen(struct iw_cm_id *id, int back=
-log)
- =09if (cep) {
- =09=09siw_free_cm_id(cep);
- =09=09siw_socket_disassoc(s);
-+=09}
-+=09sock_release(s);
-+=09if (cep) {
- =09=09cep->state =3D SIW_EPSTATE_CLOSED;
-=20
- =09=09siw_cep_set_free_and_put(cep);
- =09}
--=09sock_release(s);
- =09dev_put(ndev);
-=20
- =09return rv;
+diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/nouveau/dispnv50/disp.c
+index 9966c02ffecc..c22422fdf75b 100644
+--- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
++++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
+@@ -1618,8 +1618,10 @@ static bool
+ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
+ 			  struct nv50_head *head, struct nv50_head_atom *asyh)
+ {
++	const u32 link_bw = outp->dp.lt.bw;
++	const u32 link_nr = outp->dp.lt.nr;
+ 	bool enhancedFraming = outp->dp.dpcd[DP_MAX_LANE_COUNT] & DP_ENHANCED_FRAME_CAP;
+-	u64 minRate = outp->dp.link_bw * 1000;
++	u64 minRate = (u64)link_bw * 1000;
+ 	unsigned tuSize = 64;
+ 	unsigned waterMark;
+ 	unsigned hBlankSym;
+@@ -1637,7 +1639,7 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
+ 	unsigned DSC_FACTOR = bEnableDsc ? 16 : 1;
+ 	u64 pixelClockHz = asyh->mode.clock * 1000;
+ 	u64 PrecisionFactor = 100000, ratioF, watermarkF;
+-	u32 numLanesPerLink = outp->dp.link_nr;
++	u32 numLanesPerLink = link_nr;
+ 	u32 numSymbolsPerLine;
+ 	u32 BlankingBits;
+ 	u32 surfaceWidthPerLink;
+@@ -1650,17 +1652,15 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
+ 		watermarkMinimum = DP_CONFIG_INCREASED_WATERMARK_LIMIT;
+ 	}
+ 
+-	if ((pixelClockHz * depth) >= (8 * minRate * outp->dp.link_nr * DSC_FACTOR))
+-	{
++	if ((pixelClockHz * depth) >= (8 * minRate * link_nr * DSC_FACTOR))
+ 		return false;
+-	}
+ 
+ 	//
+ 	// For DSC, if (pclk * bpp) < (1/64 * orclk * 8 * lanes) then some TU may end up with
+ 	// 0 active symbols. This may cause HW hang. Bug 200379426
+ 	//
+ 	if ((bEnableDsc) &&
+-	    ((pixelClockHz * depth) < div_u64(8 * minRate * outp->dp.link_nr * DSC_FACTOR, 64)))
++	    ((pixelClockHz * depth) < div_u64(8 * minRate * link_nr * DSC_FACTOR, 64)))
+ 	{
+ 		return false;
+ 	}
+@@ -1672,7 +1672,7 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
+ 	//
+ 	ratioF = div_u64((u64)pixelClockHz * depth * PrecisionFactor, DSC_FACTOR);
+ 
+-	ratioF = div64_u64(ratioF, 8 * minRate * outp->dp.link_nr);
++	ratioF = div64_u64(ratioF, 8 * minRate * link_nr);
+ 
+ 	if (PrecisionFactor < ratioF) // Assert if we will end up with a negative number in below
+ 		return false;
+@@ -1683,7 +1683,7 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
+ 	//
+ 	//  Bounds check the watermark
+ 	//
+-	numSymbolsPerLine = div_u64(surfaceWidth * depth, 8 * outp->dp.link_nr * DSC_FACTOR);
++	numSymbolsPerLine = div_u64(surfaceWidth * depth, 8 * link_nr * DSC_FACTOR);
+ 
+ 	if (WARN_ON(waterMark > 39 || waterMark > numSymbolsPerLine))
+ 		return false;
+-- 
+2.53.0
 
