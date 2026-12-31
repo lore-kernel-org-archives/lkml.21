@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.237
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798720926;
-	b=BRxhnycriM+1PcI7O3NIW6c5KzqYdQ29EVZQ9Wj2RlJV36oiI2lkZ8UxNkHYa38zzbVx
-	 zSHrPWsdMJp2eqkgoPzNXOH7edeZX6grNuDyWOS4PG7eJIrG26XIMaX9tc1N8NRTxkSvq
-	 EOkjacoxc29lAW7B/z4cuGIQrkcHV5eQsU3F1M/aVxD8lzENWhMfyRh9pcUnbvCEAvCzB
-	 JHdsklh3tyB/nNWxLDnXchcXuRGEqsX2gKcg1OfAGrTBpoHFRkc/h8vZe9xGADWmOAiwp
-	 ld8gmyZ3mrI32Rh4vo4suBitQtdDBZJ6yOQTgSeO/zfywRgp/e4cFAVYj+GzDHIiU5g==
+	t=1798720929;
+	b=M/WKofoWxKxVPDOpRN0cNJNffH4NEdY+EqzJMKptYXxAe/pLdD0/yiCRzn/Vdfu3oCXZ
+	 w+newqIvs1ZQXyQDv5vx70JOsx8nqD6njTsAF4OLD9sQpI26KJ/ScwuP5ooSOsFq2eADs
+	 ROS0EG0Fax/UXI2nfV7/GWOHw0C/Y/1gbW8hMSecCHCALrm5mfnyXIKwbH3xswkEQ8kIs
+	 JCkFqZJ5IcNePdzJlY8FSxwtnmF2ZK4Mkb08qIlKqd7qr1gkeqUoyeMHFGSTJHLGHr97v
+	 4cjf7BWE3/KV0nt8okWwE2LynIWBYSrzJ2fyG5u6BoeHqciC8Ai111zyZBobI3Z55Ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798720926;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=AuHlbjuY3nVdC210IIsqgHMqil/U+X+krkIaBEZ7JbU=;
-	b=VXQfMiDnvguTJBzj2HY+bu5491DdtX1UL6nDhkcwSqAn+WAdYVIDWKHReJf+JyVlrLxU
-	 /ZVUL5xhTmqxwDwf+/pboo+0IgxJ4YZsy2bGZM/lgOv4zRxOrrYoFoOPUCfzdRr9b66BI
-	 ZHcHJRdXOeamFshxOXtD2pGk3EJ4Tuh57V7me8IodXKmXAwoQucfGaMLaXOaNWtBVAsx+
-	 IqT6LAd31LAXPZEIcuuZcrI4ylneZ2nB6hnOTs/NXQg1BG/ycv/pCJUACFqh+Xq7zZnIw
-	 DEr8SXn9BkPj0VJPVHyWP6Az9nCxNHEoGWsu5+EiJyjXT+ogYE7K3uQGPR4bUSskE9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798720929;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Message-Id:References:In-Reply-To:Subject:Cc:To:From:
+	 Date;
+	bh=Vgt+s9YySMKTMhH9BlC1XRqznAY3yT2TN/7AxucTXxE=;
+	b=WcFB5DxvoSqZagDVK4uh5OjtcHz1pUDKWdz+pA0bDaSUh5b9tppjHdLsWPHoYfFDcvDq
+	 fjECcLRh7yR+drS6waytHb9ai9bkgF2QTR2pwJM+NqOkjBFNL/lUyrVBR/N8bzKfcGR6t
+	 VDIFQPco7v+j0ucrf5lpaLXPspoCWmDOhtJ96vCdC+d6JYi4+Y56PfhCRnNMZF7ITQ/nm
+	 Gy+7otn5Rbh1xfCWymCbCp7d0QC0c43yOXIQF+7pReYwr2IVWT707Uxvx7upIhnPro+lK
+	 hg+B906nzeT9uLrpM2E6bbOxTIKRaU4vafcdfEXsvv6zBn/+rpbe0HheWbxiO6akTiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hOx5c4nc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	arc=none smtp.remote-ip=95.215.58.237
+Received: from out-237.mta1.migadu.com (out-237.mta1.migadu.com [95.215.58.237])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50C1A606A688;
-	Thu, 31 Dec 2026 12:42:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hOx5c4nc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5F031F000DB;
-	Thu, 31 Dec 2026 12:42:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798720925;
-	bh=AuHlbjuY3nVdC210IIsqgHMqil/U+X+krkIaBEZ7JbU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hOx5c4ncremWs9e/sHg0KTustJZoaX/FZLXqBWFNBb57Zz6Gege2shELIrwsq18w7
-	 Dv3e1Ao6xY4w9ufvJxC6Y5mb8LAbV9hSS+5BvrEVLVI8nW++lO4erWak55eslxpGHP
-	 kGuW0NnC2DXM+HYsNeHcSWl3zY7gv0QWMeOiWeYUd+4g4USlU5GDjGNuZmHdI+VLzy
-	 P4AJfXG5Z8k3RtBuugWsyRjeqtY5nyPia+f80lVexV2JHX/9zt1FE87+thwhwFzyRC
-	 +i6PQtwUJbJO2UIJ3FzYFkQGHwjdCQ3oTywSEimvJH0INstwvijCu9UJfyNFCo1EXg
-	 WzUc5aIWH3MSQ==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Jiri Olsa <jolsa@kernel.org>, Song Liu <song@kernel.org>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Yifan Zhang <yfzhang23@stu.pku.edu.cn>, Kees Cook <kees@kernel.org>, Menglong Dong <menglong8.dong@gmail.com>, linux-kernel@vger.kernel.org, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: [PATCH v3 23/26] fprobe: Document in-place sorting of @syms in register_fprobe_syms()
-Date: Thu, 31 Dec 2026 21:41:57 +0900
-Message-ID: <20261231121228.93954-24-mhiramat@kernel.org>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261231121228.93954-1-mhiramat@kernel.org>
-References: <20261231121228.93954-1-mhiramat@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DFEA606A68E
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 12:41:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DFEA606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Vgt+s9YySMKTMhH9BlC1XRqznAY3yT2TN/7AxucTXxE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798720916; v=1; x=1799325716;
+ b=s2WD7q3wSb674a2/BZB7GAi5SE4M6XnyvrfLcpJnvyi2GMbpw7+nwFh/0QkJnq3clgGA2MC9
+ 53elfx0Cr1d6qu+hoCkIzSVU03QkbpiUARH6iQXQEEgX0UJ1RKSbnV3o28k1mowKZNIwU6PpKiN
+ P6oFqzq6UZJzyp/bnu6OW3xI=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 8a2613e8fbb03caf;
+	Thu, 31 Dec 2026 12:41:56 +0000
+X-Mizu-Trace-ID: 8a2613e8fbb03caf
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,51 +52,45 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Message-Id: <DNYXCLFVFOVK.2KFC5WYTV6FPS@alps1.migadu.com>
+References: <sashiko-outbox-293918@kernel.org>
+In-Reply-To: <sashiko-outbox-293918@kernel.org>
+Subject: Re: [PATCH v2 3/4] spmi: Add a GPIO bus controller
+Cc: <linux-arm-msm@vger.kernel.org>, <devicetree@vger.kernel.org>,
+ <robh@kernel.org>, <conor+dt@kernel.org>, "Stephen Boyd"
+ <sboyd@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, "David Collins"
+ <david.collins@oss.qualcomm.com>, <linux-kernel@vger.kernel.org>,
+ <trijalsaha2012@gmail.com>
+To: <sashiko-reviews@lists.linux.dev>
+From: "Luka Gejak" <luka.gejak@linux.dev>
+Date: Thu, 31 Dec 2026 12:41:56 +0000
 
-get_ftrace_locations() sorts @syms in place because
-ftrace_lookup_symbols() expects a sorted symbol array, but the
-register_fprobe_syms() kerneldoc did not mention this behavior.
+On 12/31/2026 01:21 PM, sashiko-bot@kernel.org wrote:
+> Does spmi_gpio_bus_park() release SDATA too early?
 
-Document in the register_fprobe_syms() kerneldoc that @syms is sorted in
-place and callers must pass a writable array without relying on its
-original element order.
+Google's SPMI driver [1] also releases SDATA just before pulling SCLK
+low. I couldn't verify whether the specification requires SDATA to
+remain driven low through the falling edge, so I'd prefer to leave
+that as is unless there is a reason to change it.
 
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
----
-Changes in v2:
- - Replace "Note:" with "Note that" and use "Return:" so kernel-doc
-   does not pull the return description into a Note section.
+[ ... ]
 
- kernel/trace/fprobe.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+> Is the 16-bit address byte order reversed here for extended long commands=
+?
 
-diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
-index 5b7d8cab4723..0eaf132145dc 100644
---- a/kernel/trace/fprobe.c
-+++ b/kernel/trace/fprobe.c
-@@ -1176,13 +1176,17 @@ EXPORT_SYMBOL_GPL(register_fprobe_ips);
- /**
-  * register_fprobe_syms() - Register fprobe to ftrace by symbols.
-  * @fp: A fprobe data structure to be registered.
-- * @syms: An array of target symbols.
-+ * @syms: An array of target symbols. Note that this array is sorted in place.
-  * @num: The number of entries of @syms.
-  *
-  * Register @fp to the symbols given by @syms array. This will be useful if
-  * you are sure the symbols exist in the kernel.
-  *
-- * Return 0 if @fp is registered successfully, -errno if not.
-+ * Note that @syms is sorted in place before symbol lookup, so callers must
-+ * pass a writable array and must not rely on its element order being
-+ * preserved.
-+ *
-+ * Return: 0 if @fp is registered successfully, -errno if not.
-  */
- int register_fprobe_syms(struct fprobe *fp, const char **syms, int num)
- {
--- 
-2.53.0
+I think the address order is correct. Google's driver sends the upper
+byte first for both reads and writes. For example, the S5910 driver [2]
+reads register 0x020e to check the low power mode. Swapping the bytes
+would give 0x0e02, outside the range the driver allows.
 
+[1] https://android.googlesource.com/kernel/google-modules/soc/gs/+/refs/ta=
+gs/android-16.0.0_r0.3/drivers/spmi/spmi_bit_bang.c
+[2] https://android.googlesource.com/kernel/google-modules/soc/gs/+/refs/ta=
+gs/android-16.0.0_r0.3/drivers/misc/s5910/s5910.c
+
+Best regards,
+Luka Gejak
