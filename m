@@ -1,113 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798693423;
-	b=DIginU17Gpaw6ZugyyCNNrhqYdW3rLN0lpNar/Ai11xY49ZyjFTrEmPaTxt2fn1EuIDu
-	 VA5RoAOfPCpH3iDBeQIbE2s+o90fvL/DC2PB7WC/Cd+5cOba+A35Mg9sIA5jhuKo6aYu/
-	 qLajl3R3WhB8mYZk0uvUjXpsVUyF/NtPo8pRrvAA9+uWvZEGDExX2nFkFPu88NqoLySO0
-	 quaLH8IN9+iihxTDiGNS2cXE6hUSSGAv7M6MzGccKzcoO/QPoYPTj8iyGVN+baJsfHDXR
-	 mN8cPTNPUj44d2PvYBTbywR0yFMMb8FYIkHpyUm3wh7xE6XTHJgJO1pTPRGmA9GqZmQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798693423;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798693691;
+	b=mT17SSOVC5rmr/CWF16UyMQLMepfRFM6wuXr+vLBMHS8syoa81ObPeKXRixmUPKNGelN
+	 hVWxAFn9ZenV+18EYN3rCQhpb5SorWMM2kjYHEOg2aLpaG4bbjPMP8c7W5DZ4TTpyneZi
+	 KGqqCWDFVkp1SCHR+bplyaibmLlJ29aoytcWxE11YD43/Nz2Ilk61pLzBBCRAczp6t4kp
+	 P5b05bfwKxqnXvvPMuqI3KslMLkDLuC+A8otZser9P29GU1A5hKka+lbV7EIupRJ58es9
+	 0A/OczQQvpGvvL4dxT25vOxeTEVJvT+JER+XA89rzqJF1bb4tn76uoqQuH68xIjCWmw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798693691;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=y4houGD/up6mBQ0SlgPdv+mJqR6uPRy/OpJvElkKdoc=;
-	b=whJ23JvqNfB7wL+kZWwDa33oEPfM234Za1FikC+vJI4RtdvdpW0sCAiuhX27LjKzaNLK
-	 ioiEhcf2Yuw9iEr5fUZ7ZqM1ApXO+hTnWE8wgkjTMw+6GTokajYBf8g+HH5mlvzQlXBw+
-	 PaY+OCdP4Q/OaxafXSr+EH+vgouHBXUoOkZP26y6kvfmYe5DI+phJ9ckDI9VtOtwrnuHz
-	 Z0TB91WgmYani7MrOWB2gJsq1M5DMtk6qas4wd9eEzYaIGW9PEphSmqq6l9SY6wY5b6ZC
-	 RIiQRTzhqgr37tqIpntTrPeQb7eXycWw9qyMg3ENtdUH52xBeilHX5m99GmLVC7qhWA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="rF5L/pga";
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=A4sYmNg2IM/uzercDe4+LLnZ5k+SSqFKJCYbLX6wZrA=;
+	b=oSKsce2aO98insK+I3gl/U74oYyVWGozESWFQAZgpLcEj6mT3+nVJRVoSdHkRSMjWXtY
+	 wIVNhEfXT4TkZ+mE0C+vZTqQ4HO3Ju1Mek3azoV9yHx/wzonmqtAil16bi8t5IQWhyOps
+	 wFiNBjGZ78jRwRwoPWNrf0kEcOISQEGAPQxyigpVQmabYS1Rr3MFJWiVSIu5ElabNcWiK
+	 i8cuveRWjVAfFrEBkMnvKkfqlcucZZcFiAWSTAGmRKD7l//tJ+OAkh217Gq7FNDeU88h4
+	 zRo4AcVIdF61lssRF+BjbFrEEa1fbO1jhE/LQKaQdhOO9NBImWgehIbnfDz4XcHq1YA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=null-ptr.net;
+	spf=pass smtp.mailfrom=null-ptr.net;
+	dkim=pass header.d=null-ptr.net header.i=@null-ptr.net header.a=rsa-sha256 header.s=google header.b=oaVIMHiy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.174
+Received: from mail-vk1-f174.google.com (mail-vk1-f174.google.com [209.85.221.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6613C606A68A
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 05:03:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6613C606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15906606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 05:08:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15906606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=null-ptr.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=null-ptr.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rF5L/pga
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce41378f809so5995369a12.1
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 21:03:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=null-ptr.net header.i=@null-ptr.net header.a=rsa-sha256 header.s=google header.b=oaVIMHiy
+Received: by mail-vk1-f174.google.com with SMTP id 71dfb90a1353d-5f1da282e4cso5431324e0c.0
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 21:08:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798693689; cv=none;
+        d=google.com; s=arc-20260327;
+        b=sYUD1LHtpJWyASjbMmNl8pG+GohDy/E25dxywRKH19fvEURTvoyVrUeUVCTqfUp3Xo
+         qjJVauIvZoE1TWXtIGz7yBUOX3npDMgI+IbLJBGl++TrwAjXQj4hlxm+3IkyrEE5yMAJ
+         esXvuAChsI14kkrUpB4R2v8p32GjY2AG8zZohMkkoCbEHucXuwCXc0DelDf2mbYV/+/2
+         4pZlLcX1hxqk8x8JdFoiNSKLcKSRxgN6TFI4UD9IRsf6SD7KocQ3KK2ZWOHAYVeg0Q7W
+         bBOGuVNdz51CPuSCiJwgd5fKbUshVI+CqFrRM/8w+p4weTWFbZ4YN0qf2F4QAyYGcKxT
+         VOhA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=A4sYmNg2IM/uzercDe4+LLnZ5k+SSqFKJCYbLX6wZrA=;
+        fh=fIjkLNmNrWx6CiLYYF1UcUu7MavT+lCotekJGH5tyng=;
+        b=gIrz46KJ0yMgRumyZbKDdDW2yhe9Hb6ildmJREVF6kc9Ucz+x9G8tg/Y54+Gj0aAIj
+         nZ7Wh1GMsUPHFytII1hs7VxLNaA1AVmf2EJsSJnFBzR9dRCv7RYAwq5WyzBUde7NyjCZ
+         VGlXpPBSXBb0YuxBGvLTiIAMxH3bPrX1YJgJH/huPJ92c1tdrJDaZZqo2jchLUoBuKbR
+         xjpQQOlmnM64VLx0nDiDJ9kjqnla3ObG5LQLy/Mxzar1NB3mu3XPBYxiR8d51GPDzj6x
+         BhpBCmlXIiUabgYaR+SUOpMyJSv2oDPPioD38TskT1qDKwdhhEJL5LzS1r1ZM4HUtVL1
+         lLcg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798693423; x=1799298223; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=y4houGD/up6mBQ0SlgPdv+mJqR6uPRy/OpJvElkKdoc=;
-        b=rF5L/pgajrKTxJnR9/gdG19uDjOHUM/kAiFBCjIXavr5fmvL4ZZ1Xlxsi9cuk/xpJG
-         4CMiYw9peJPueIr9n/HREXe3HSPoUbc7Rgd73rmjaOSe408TFKecWOvgofu5aZgQW2RJ
-         0+vLtNLFldGwTrt75ySKDXRjQuVw7f84pixAdFIrjkzXxJwYauD5VBJIp7leGSX0XY+w
-         VlpgEahBTI8JYwIcABeBkB8bZSmTPaaJ6lHMH/XPZU6EBbOvKhGRxapJZXn7ANe2KKea
-         pWT8dUmx1yjuZvHrPP6jQiGvOJhPk15CjQKTZ3UL9fM/1UsnHuHtc1pwLMRYuRS5r4VI
-         cEdQ==
+        d=null-ptr.net; s=google; t=1798693689; x=1799298489; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=A4sYmNg2IM/uzercDe4+LLnZ5k+SSqFKJCYbLX6wZrA=;
+        b=oaVIMHiylIcrnwiDa9BNxNyp7M+hFpFh1e4bi1gRgBlR85HENZl0W8He2hLmSnww0k
+         E9AwkeU3C4QOFfFb97K/WFkwzX6yl2t6/BufhIyAPPT5THXuazEcgCzuKv2WOfw9//H+
+         HhxTE0NpijbZFA3EMQ3RFamvxqI5eKXRtnx2r9SB8gh57nvnUdqRPXyUdfsw2pEF4jjR
+         dCmcZIZS1HZSt1Tx+W1Q55+MieK+4p2wvgaDWcVgZbv6w/MS3ovcYSwKqiJYz573dDHT
+         KVtdd1f3UKxF0dINX86W2+VWHxo44p+C9T5jQ9SZ/hiED37YuOkO6kpVlQwTe6fIDtw0
+         aS4A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798693423; x=1799298223;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=y4houGD/up6mBQ0SlgPdv+mJqR6uPRy/OpJvElkKdoc=;
-        b=fLYdMoHJMMa1+eqgEbIbUQcDAKmyDTihYqX/dmwDbgyKzZjn8yVKdH84vHLmuhsTK1
-         phfWqstdpPA7cUeS5HKLiS18ePpUAH9SV4QFomJ6fnv0v04tPKiffrXYF2G6eHQENQA7
-         k+xJ261W5jA0OlsTIumzzwo8HL0cxPUNDqNMWgdD90rVCN8vdA/H+BnBouPKQTkuHDFx
-         r6TNz2aY/8j6wrQdAmJg+lW5dOkTKJjwMDNKzhMWcUu1Abd++2ktZPNNYIz8rRzvmwuw
-         1+FnAmbPYPFpMHhAdXQ+xliB7FrH4NT1w2/2Tw58WdkpUn8gyuu++TG84pbBKtyZb8Zq
-         +vww==
-X-Forwarded-Encrypted: i=1; AL+hErEyHqmcLVblxUeaJOFUXKGucbWkgeB6LJGZlhJpxETD8Amwz1zQCeiv61jhLAaLVZK09ouwSujBdzYZ9Go=@vger.kernel.org
-X-Gm-Message-State: AB4q+uErriZVXVwyOYVeiMs5PJ3ipRZADy9l+v2LgCmr1fiD6ur54zIQ
-	jTySKASl9SkA6FnLSCckwfDh6QSCpshzV3nihXMqiYjm4z/tnDRR7RXt
-X-Gm-Gg: AZFdTZdm7nWg0aWisoU8zkSPRVLxhVruzEkjpOdZj7Ib1OXGwRMgHFWfoNsKQGHSiVt
-	phtBzFGBthVfAGPWIg2UeVUUQo3IOCBDCmbRTLF1tZP2vEFbSNKNRSoWZxJwG2/FamdFP0bDkP5
-	stmMjKZc0tDXMoVT+FwH38RafuTcNkykE2+ppmuIPMRM6C1mzg00rv3p3ZrYexwALj5fsMG2akh
-	ur8i+oSDU7Oh44cnsRrSeUb1BmK1sZ0ydQXnUc8jZ/NYdbxa1UYst9M7Bq4U0rPYZa0pP5Hz7ES
-	JI6ODdhQ8Ir8QAww49/ZqnGKsP4izBFNTwngD8cprYaaccO9gqP6Ilgayhc/oGL3BV6gyMSFGLj
-	+PTpXMi5N/1IiwdDbRQPVEUw+BfKbQ9Z4YxoNFMQBL06JIW86vKNjb8NOGpX2vQdGU1FobUXgkl
-	ENf9Z8ozrCu7154KYkZM6O4Pehn3RbiN67Z86kym4l2xmjVeDLabDJjcWr4FnBu/h+9MgvT+83F
-	dzPxVA0Fg7Lw20ZBz4CKMGJCM41NRUMbpvMYTnfHvXoV7WVMoI6L8TN3X425l6x3nvLU2ysc9IP
-	FVwzbNs4stPT/PuRZFzenVuh0mj9P1Z0n8vyL5JOFQOC8oQYke3X5UGgBETrMtVlaCL35G9aG77
-	Fve/12EVQLbsBXtNrpEjUlK1hObj5li+ipshfNY73b3L9GGXc/X8oj0twc5RuiNH5QUNXPRDzQW
-	pcyrU6fcRHwUNIZDmTz2PMzTkGTTaktGzkeWEeQFRxeriEUWg9E6Fc7JZ8ti+HatR/bnB4LYsXq
-	1hHlCXrlFZOJ5fLwzlw5aFH+m5jvoFv9Q==
-X-Received: by 2002:a17:90b:35c3:b0:3b9:53f5:da24 with SMTP id 98e67ed59e1d1-3bbbb7d8dabmr24489597a91.45.1798693422556;
-        Wed, 30 Dec 2026 21:03:42 -0800 (PST)
-Received: from desktop-ukjw9at.dns (ec2-18-136-141-157.ap-southeast-1.compute.amazonaws.com. [18.136.141.157])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd1ef9af6sm25463690a91.1.2026.12.30.21.03.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 21:03:42 -0800 (PST)
-From: Bin Luo <luob87709@gmail.com>
-To: hch@lst.de,
-	sagi@grimberg.me,
-	kch@nvidia.com,
-	cel@kernel.org,
-	kbusch@kernel.org,
-	hare@suse.de
-Cc: john.fastabend@gmail.com,
-	sd@queasysnail.net,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	corbet@lwn.net,
-	linux-nvme@lists.infradead.org,
-	kernel-tls-handshake@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 2/2] nvmet-tcp: cancel pending TLS handshakes on teardown
-Date: Thu, 31 Dec 2026 13:03:17 +0800
-Message-ID: <20261231050317.452-3-luob87709@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261231050317.452-1-luob87709@gmail.com>
-References: <20261231050317.452-1-luob87709@gmail.com>
+        d=1e100.net; s=20260707; t=1798693689; x=1799298489;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=A4sYmNg2IM/uzercDe4+LLnZ5k+SSqFKJCYbLX6wZrA=;
+        b=0ITlKVU0KOKpihqtNgSltGudP0ogJ+0k4y89tio9u6Vri1dLNJ5l0hEEEl5iKp70iE
+         7NPnFqkwEBeeqdhXuXctI8E7yU1YftTn3/tztDcSHfqsET/gp7NNy40HgJuzFUan3IUx
+         oxSxNaUmtnf+/jhju6V1ZxSjnERqHArNzja7PcKlBTLYwMDKgU07WozByXJ7IxsVfbOA
+         PV5cE+K5XwEfKJ8lgAZIw6q/7Fc+NCvzwtcqjCKBp7JN0dsuYkl1ar7PhzfkkB4UhEd7
+         7Ji43QLueJfrYo3thO1PM54cYa+3NS+h+Eta/oIwuCqI9OMngsJBgnDDn864GjJNpisD
+         6wcw==
+X-Forwarded-Encrypted: i=1; AL+hErEhLDFFu9fHYYBazWEPb+uNPtq81ptaqlfOxvRJbuaLZ5zBeNjKZ2sRwdSRAyR0sPnnB7RWpSjydceH3x4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHz+S1Tv59jTsaRxlDua0sR5FQP/S8cjwXzQvCrqJqw1lWmlZqm
+	WAz+5bYELJf3JGGp+uz/6sP2yYFSba3ArmBXIvmNwYONm6tuAOCn6uRPi4dDwgUuVQIlsS+pjLK
+	M0IdimAwOP7gaxEJWABYXxgy6lG/Q6VtgJNGmzb6daswBpMqGFnYtcQwN1A==
+X-Gm-Gg: AZFdTZfswqVeWZGsaFZwD/q864H81R1bKVPtuR67L1F2Cd73X2xIwfTvUZkp36tbIFg
+	C8NMTYZc5GvtLrcqhav1PVjkBi88N780rMfmoPhiAEOl3II+8sMAM0VchaFiOBEA32DxDzy2igh
+	SXQRmXQZzavWozJTHNU/48puSPpbdLG+eTxEAF6Kv6rDVP6njeq0FErH4VJu6Uu834hTf98RXYb
+	0hCPeLUhxE22fNIHG0ogEe7U7+1srkLtj6M/mBQDHak1aPnwzcZ+4uaQxbkO/mof6AgukJVBDx5
+	PvEe46pUxgG3jBgGVPYw0uPrHIyy2LzCW4IiJxVrqT20c4ecpP10S/k7reyUjG0gsogfZ4wP2Ro
+	qFm4ZPLXmCwLdw6Y3SDhwoGx2IX3UE84IrVNQHGRK3I5j74Um8b0vBY54jNrHHpOQCAZFLQEW7r
+	2ztpxKQrPzQiKi
+X-Received: by 2002:a05:6122:2984:b0:5f1:d88a:d905 with SMTP id
+ 71dfb90a1353d-5f1f2486341mr6702852e0c.19.1798693688954; Wed, 30 Dec 2026
+ 21:08:08 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,220 +105,151 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <cover.1794666330.git.daniel@makrotopia.org> <20261230113702.1817047-1-b2rancourt@gmail.com>
+In-Reply-To: <20261230113702.1817047-1-b2rancourt@gmail.com>
+From: Dustin Lundquist <dustin@null-ptr.net>
+Date: Wed, 30 Dec 2026 21:07:57 -0800
+X-Gm-Features: Aa3M54qiFasCC7imk23rgk4bT-Pcs5xEgt886SF1L1lStKkJT_am6Xi3E3WLQWg
+Message-ID: <CAM=UhHtsjbFM0Lo1AHZWs3MpGdQ9Y9oLZRziGWaJsH2Wo422WA@mail.gmail.com>
+Subject: Re: [RFC PATCH 0/5] media: rockchip: rkvenc: Fix and extend encoding
+ on the RK3566
+To: Benoit DE RANCOURT <b2rancourt@gmail.com>
+Cc: Daniel Golle <daniel@makrotopia.org>, 
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
+	Detlev Casanova <detlev.casanova@collabora.com>, Heiko Stuebner <heiko@sntech.de>, 
+	linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Queues waiting in NVMET_TCP_Q_TLS_HANDSHAKE do not have
-nvmet_tcp_state_change() installed and hold an extra handshake kref
-along with a delayed timeout work (tls_handshake_tmo_work) queued on
-nvmet_wq.
+Hi Benoit, Daniel,
 
-nvmet_tcp_destroy_port_queues() and nvmet_tcp_exit() only call
-kernel_sock_shutdown(), which neither cancels pending TLS handshakes
-nor disarms tls_handshake_tmo_work, allowing nvmet_tcp to unload while
-the delayed work still points into unloaded module memory.  Also,
-nvmet_tcp_tls_handshake() queues tls_handshake_tmo_work after
-tls_server_hello_psk() publishes the request without holding a local
-queue reference or rechecking queue->state, so an immediate handshake
-failure can release and free the queue before queue_delayed_work() runs.
+> Patch 1 probably matters for the RV1126 as well, as Rockchip's MPP sets t=
+he
+> bit on both variants. [...] I do not have an RV1126: could you check it
+> there? Patches 3 to 5 apply to it too, and are not tested on it either.
 
-Fix this by:
-- Calling nvmet_tcp_schedule_release_queue() after
-  kernel_sock_shutdown() in a unified nvmet_tcp_shutdown_queue() helper
-  used by both nvmet_tcp_destroy_port_queues() and nvmet_tcp_exit(),
-  and guarding nvmet_tcp_tls_key_lookup() against overwriting
-  NVMET_TCP_Q_DISCONNECTING.
-- Checking the return value of tls_handshake_cancel() in
-  nvmet_tcp_schedule_release_queue() (now reachable via
-  nvmet_tcp_shutdown_queue()) and dropping the extra handshake reference
-  only when cancellation succeeds.
-- Holding a local queue reference across tls_server_hello_psk() and
-  arming tls_handshake_tmo_work under queue->state_lock only while the
-  queue is still in NVMET_TCP_Q_TLS_HANDSHAKE, and propagating the
-  handshake submission error in nvmet_tcp_alloc_queue().
-- Holding lock_sock() around the sk_state check and callback setup in
-  nvmet_tcp_set_queue_sock() so inet_shutdown() cannot race past
-  callback installation.
-- Waiting for nvmet_tcp_queue_list to drain in nvmet_tcp_exit() via
-  wait_event() with lockless list_empty_careful() before flushing
-  nvmet_wq.
+I tested the series on an RV1126 (GL.iNet Comet, GL-RM1), on top of RFC v2
+from OpenWrt commit 5dfb7451eb7f, with a 6.18.71 kernel.
+I needed a one-line build fix, as v4l2_m2m_buf_copy_metadata() takes a thir=
+d
+argument in my tree.
 
-Fixes: 675b453e0241 ("nvmet-tcp: enable TLS handshake upcall")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- drivers/nvme/target/tcp.c | 63 ++++++++++++++++++++++++++++++++++-----
- 1 file changed, 55 insertions(+), 8 deletions(-)
+I encoded 10 generated frames at a fixed QP of 24, decoded them with ffmpeg
+and compared the luma with the source, at 640x480, 1280x720, 1920x1080 and
+2560x1440, from NV12 and UYVY, in H.264 and in HEVC.
 
-diff --git a/drivers/nvme/target/tcp.c b/drivers/nvme/target/tcp.c
-index d8c59ca..9047d37 100644
---- a/drivers/nvme/target/tcp.c
-+++ b/drivers/nvme/target/tcp.c
-@@ -246,6 +246,7 @@ struct nvmet_tcp_port {
- static DEFINE_IDA(nvmet_tcp_queue_ida);
- static LIST_HEAD(nvmet_tcp_queue_list);
- static DEFINE_MUTEX(nvmet_tcp_queue_mutex);
-+static DECLARE_WAIT_QUEUE_HEAD(nvmet_tcp_queue_wq);
- 
- static struct workqueue_struct *nvmet_tcp_wq;
- static const struct nvmet_fabrics_ops nvmet_tcp_ops;
-@@ -1484,16 +1485,33 @@ static void nvmet_tcp_release_queue(struct kref *kref)
- 
- static void nvmet_tcp_schedule_release_queue(struct nvmet_tcp_queue *queue)
- {
-+	bool canceled = false;
-+
- 	spin_lock_bh(&queue->state_lock);
- 	if (queue->state == NVMET_TCP_Q_TLS_HANDSHAKE) {
--		/* Socket closed during handshake */
--		tls_handshake_cancel(queue->sock->sk);
-+		/*
-+		 * If tls_handshake_cancel() fails, either no request is
-+		 * pending or we lost the race with
-+		 * nvmet_tcp_tls_handshake_done() or
-+		 * nvmet_tcp_tls_handshake_timeout().  Callers reaching here
-+		 * in NVMET_TCP_Q_TLS_HANDSHAKE have already shut down
-+		 * queue->sock, so a winning completion will fail in
-+		 * nvmet_tcp_set_queue_sock() and release the queue.
-+		 */
-+		if (!tls_handshake_cancel(queue->sock->sk)) {
-+			spin_unlock_bh(&queue->state_lock);
-+			return;
-+		}
-+		canceled = true;
- 	}
- 	if (queue->state != NVMET_TCP_Q_DISCONNECTING) {
- 		queue->state = NVMET_TCP_Q_DISCONNECTING;
- 		kref_put(&queue->kref, nvmet_tcp_release_queue);
- 	}
- 	spin_unlock_bh(&queue->state_lock);
-+
-+	if (canceled)
-+		kref_put(&queue->kref, nvmet_tcp_release_queue);
- }
- 
- static inline void nvmet_tcp_arm_queue_deadline(struct nvmet_tcp_queue *queue)
-@@ -1692,6 +1710,8 @@ static void nvmet_tcp_release_queue_work(struct work_struct *w)
- 
- 	mutex_lock(&nvmet_tcp_queue_mutex);
- 	list_del_init(&queue->queue_list);
-+	if (list_empty(&nvmet_tcp_queue_list))
-+		wake_up(&nvmet_tcp_queue_wq);
- 	mutex_unlock(&nvmet_tcp_queue_mutex);
- 
- 	nvmet_tcp_restore_socket_callbacks(queue);
-@@ -1813,6 +1833,7 @@ static int nvmet_tcp_set_queue_sock(struct nvmet_tcp_queue *queue)
- 		ip_sock_set_tos(sock->sk, inet->rcv_tos);
- 
- 	ret = 0;
-+	lock_sock(sock->sk);
- 	write_lock_bh(&sock->sk->sk_callback_lock);
- 	if (sock->sk->sk_state != TCP_ESTABLISHED) {
- 		/*
-@@ -1833,6 +1854,7 @@ static int nvmet_tcp_set_queue_sock(struct nvmet_tcp_queue *queue)
- 		queue_work_on(queue_cpu(queue), nvmet_tcp_wq, &queue->io_work);
- 	}
- 	write_unlock_bh(&sock->sk->sk_callback_lock);
-+	release_sock(sock->sk);
- 
- 	return ret;
- }
-@@ -1896,7 +1918,8 @@ static int nvmet_tcp_tls_key_lookup(struct nvmet_tcp_queue *queue,
- 		pr_warn("%s: queue %d failed to lookup key %x\n",
- 			__func__, queue->idx, peerid);
- 		spin_lock_bh(&queue->state_lock);
--		queue->state = NVMET_TCP_Q_FAILED;
-+		if (queue->state != NVMET_TCP_Q_DISCONNECTING)
-+			queue->state = NVMET_TCP_Q_FAILED;
- 		spin_unlock_bh(&queue->state_lock);
- 		status = PTR_ERR(tls_key);
- 	} else {
-@@ -1972,6 +1995,13 @@ static int nvmet_tcp_tls_handshake(struct nvmet_tcp_queue *queue)
- 		return -EINVAL;
- 	}
- 
-+	/*
-+	 * Take one reference for the handshake callback and one local
-+	 * reference to keep @queue alive across tls_server_hello_psk() and
-+	 * timeout arming in case completion and release finish before
-+	 * submission returns.
-+	 */
-+	kref_get(&queue->kref);
- 	kref_get(&queue->kref);
- 	pr_debug("queue %d: TLS ServerHello\n", queue->idx);
- 	memset(&args, 0, sizeof(args));
-@@ -1983,11 +2013,17 @@ static int nvmet_tcp_tls_handshake(struct nvmet_tcp_queue *queue)
- 
- 	ret = tls_server_hello_psk(&args, GFP_KERNEL);
- 	if (ret) {
-+		kref_put(&queue->kref, nvmet_tcp_release_queue);
- 		kref_put(&queue->kref, nvmet_tcp_release_queue);
- 		pr_err("failed to start TLS, err=%d\n", ret);
- 	} else {
--		queue_delayed_work(nvmet_wq, &queue->tls_handshake_tmo_work,
--				   (unsigned long)timeout * HZ);
-+		spin_lock_bh(&queue->state_lock);
-+		if (queue->state == NVMET_TCP_Q_TLS_HANDSHAKE)
-+			queue_delayed_work(nvmet_wq,
-+					   &queue->tls_handshake_tmo_work,
-+					   (unsigned long)timeout * HZ);
-+		spin_unlock_bh(&queue->state_lock);
-+		kref_put(&queue->kref, nvmet_tcp_release_queue);
- 	}
- 	return ret;
- }
-@@ -2065,7 +2101,8 @@ static void nvmet_tcp_alloc_queue(struct nvmet_tcp_port *port,
- 		sk->sk_data_ready = port->data_ready;
- 		write_unlock_bh(&sk->sk_callback_lock);
- 		if (!nvmet_tcp_try_peek_pdu(queue)) {
--			if (!nvmet_tcp_tls_handshake(queue))
-+			ret = nvmet_tcp_tls_handshake(queue);
-+			if (!ret)
- 				return;
- 			/* TLS handshake failed, terminate the connection */
- 			goto out_destroy_sq;
-@@ -2083,6 +2120,8 @@ static void nvmet_tcp_alloc_queue(struct nvmet_tcp_port *port,
- out_destroy_sq:
- 	mutex_lock(&nvmet_tcp_queue_mutex);
- 	list_del_init(&queue->queue_list);
-+	if (list_empty(&nvmet_tcp_queue_list))
-+		wake_up(&nvmet_tcp_queue_wq);
- 	mutex_unlock(&nvmet_tcp_queue_mutex);
- 	nvmet_sq_destroy(&queue->nvme_sq);
- out_free_connect:
-@@ -2221,6 +2260,12 @@ err_port:
- 	return ret;
- }
- 
-+static void nvmet_tcp_shutdown_queue(struct nvmet_tcp_queue *queue)
-+{
-+	kernel_sock_shutdown(queue->sock, SHUT_RDWR);
-+	nvmet_tcp_schedule_release_queue(queue);
-+}
-+
- static void nvmet_tcp_destroy_port_queues(struct nvmet_tcp_port *port)
- {
- 	struct nvmet_tcp_queue *queue;
-@@ -2228,7 +2273,7 @@ static void nvmet_tcp_destroy_port_queues(struct nvmet_tcp_port *port)
- 	mutex_lock(&nvmet_tcp_queue_mutex);
- 	list_for_each_entry(queue, &nvmet_tcp_queue_list, queue_list)
- 		if (queue->port == port)
--			kernel_sock_shutdown(queue->sock, SHUT_RDWR);
-+			nvmet_tcp_shutdown_queue(queue);
- 	mutex_unlock(&nvmet_tcp_queue_mutex);
- }
- 
-@@ -2369,8 +2414,10 @@ static void __exit nvmet_tcp_exit(void)
- 	flush_workqueue(nvmet_wq);
- 	mutex_lock(&nvmet_tcp_queue_mutex);
- 	list_for_each_entry(queue, &nvmet_tcp_queue_list, queue_list)
--		kernel_sock_shutdown(queue->sock, SHUT_RDWR);
-+		nvmet_tcp_shutdown_queue(queue);
- 	mutex_unlock(&nvmet_tcp_queue_mutex);
-+	wait_event(nvmet_tcp_queue_wq,
-+		   list_empty_careful(&nvmet_tcp_queue_list));
- 	flush_workqueue(nvmet_wq);
- 
- 	destroy_workqueue(nvmet_tcp_wq);
--- 
-2.43.0
+Patch 1: the RV1126 does not seem to need it. I made the bit switchable at
+run time: at all four sizes the H.264 streams from NV12 are byte-identical
+with and without it. The luma PSNR is 38 to 39 dB either way (the source ha=
+s
+noise in it), without decoding errors. So the bit does no harm here either.
 
+Patch 2: no change on the RV1126, as expected. Two runs on the same NV12
+pictures give identical streams at all four sizes, in both codecs.
+
+Patch 3: YUYV, UYVY, RGB24, BGR24 and XBGR32 work at 1280x720 in both
+codecs. I only compared the luma, not the chroma.
+
+Patch 4: the parameter sets are repeated before each IDR picture in H.264,
+and ffprobe reports constrained baseline. I did not test the repetition in
+HEVC.
+
+Patch 5: confirmed. With 1920x1080 noise and a highest QP of 32, the first =
+I
+frame fails with the default buffer size. With sizeimage set to 3110400, al=
+l
+5 frames are encoded, in both codecs.
+
+HEVC wider than 2048 pixels is fine on the RV1126: 2560x1440 decodes
+correctly, 38 dB as at the smaller sizes.
+
+These were short generated clips, I did not test live captures with the
+series.
+
+The tests were run with the help of an AI coding assistant (Claude Opus 5.6=
+).
+
+Dustin
+
+On Wed, Dec 30, 2026 at 3:37=E2=80=AFAM Benoit DE RANCOURT <b2rancourt@gmai=
+l.com> wrote:
+>
+> Hi Daniel,
+>
+> You wrote that you would test the vepu540 variant on an RK3568 board befo=
+re
+> the next version. I use your driver on an RK3566, to stream an HDMI captu=
+re
+> in H.264, and these are the changes it needed:
+>
+> - H.264 pictures are corrupted without the "cross lines" bit (patch 1);
+> - the motion search uses the RAM layout of the RV1126 (patch 2);
+> - packed YUV 4:2:2 and RGB input (patch 3);
+> - controls that applications written for other encoders expect (patch 4);
+> - the requested size of the coded buffers is ignored, so frames can still=
+ be
+>   lost when the application limits the QP (patch 5).
+>
+> Patch 1 probably matters for the RV1126 as well, as Rockchip's MPP sets t=
+he
+> bit on both variants. On the RK3566, streams up to 1920 pixels wide decod=
+e
+> without any error although they are corrupted, so the problem only shows =
+when
+> the pictures are compared with the source. I do not have an RV1126: could=
+ you
+> check it there? Patches 3 to 5 apply to it too, and are not tested on it
+> either.
+>
+> If the driver moves to the DRM side, I expect patches 1 and 2 to remain
+> relevant, as they are about the register values.
+>
+> The base is RFC v2 as found in OpenWrt (commit 5dfb7451eb7f, patches 183-=
+03
+> and 183-06 for Linux 6.18), ported to Linux 7.4. I did not find that vers=
+ion
+> on the list. Feel free to fold these changes into your next version, or t=
+ell
+> me which tree to rebase them on.
+>
+> Tested on a BigTreeTech CB2 (RK3566) with Linux 7.4, by comparing the dec=
+oded
+> streams with the source, at 640x480, 1280x720, 1920x1080 and 2560x1440 in
+> H.264 and in HEVC, and with live 1920x1080p50 captures.
+>
+> Two problems remain on the RK3566, with or without these patches:
+>
+> - HEVC pictures wider than 2048 pixels are wrong, from the first frame:
+>   2048x1152 is fine, 2304x1296 and 2560x1440 are not;
+> - for pictures wider than 1920 pixels, two runs on the same pictures give
+>   different streams. In H.264, and in HEVC up to 2048 pixels, they still
+>   decode correctly.
+>
+> This work was done with AI coding assistants: Claude Opus 5.6 and
+> GPT-6.3-Astra.
+>
+> Benoit
+>
+> Benoit DE RANCOURT (5):
+>   media: rockchip: rkvenc: Encode H.264 slices of several rows correctly
+>   media: rockchip: rkvenc: Size the motion search RAM of the vepu540
+>   media: rockchip: rkvenc: Accept packed YUV 4:2:2 and RGB pictures
+>   media: rockchip: rkvenc: Add the repeated header control and
+>     constrained baseline
+>   media: rockchip: rkvenc: Honour the requested size of the coded
+>     buffers
+>
+>  .../media/platform/rockchip/rkvenc/Kconfig    |   5 +-
+>  .../platform/rockchip/rkvenc/rkvenc-v4l2.c    | 120 ++++++++++++++----
+>  .../rockchip/rkvenc/rkvenc-vepu541-h264.c     |  48 ++++++-
+>  .../rockchip/rkvenc/rkvenc-vepu541-hevc.c     |   9 +-
+>  .../rockchip/rkvenc/rkvenc-vepu541-regs.h     |  26 ++++
+>  .../platform/rockchip/rkvenc/rkvenc-vepu541.c |  25 +++-
+>  .../platform/rockchip/rkvenc/rkvenc-vepu541.h |  21 +++
+>  .../media/platform/rockchip/rkvenc/rkvenc.h   |   5 +-
+>  8 files changed, 222 insertions(+), 37 deletions(-)
+>
+> --
+> 2.56.1
+>
