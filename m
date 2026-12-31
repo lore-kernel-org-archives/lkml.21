@@ -1,65 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=50.125.11.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798744420;
-	b=xuNBulx7nzIcBp/4Siv6KL5KGRNyv8oSnN4bN6tiJO8EdXWuC/a+C9SuhC7BIgtnocBE
-	 Tj8XeMe8/KFvcdGZoN26cjiyXdqz7OLLar4WQJWXxjVlBdc29MSuDx9kjQg7xcCEUeMQZ
-	 TmNhB/Vni/VDnnQUnT0yfIUIOzy9zzQKKyDYHhjIhRUSu9H+38ZBHo70BlXPWTAkl3txx
-	 Ub0WzoZZEbrxr9hnQS+QYlkH+vID5V5qv9GkiGDHmvu+LBGuXqIRJneR7jIPDxr6bdJKR
-	 p/JqeTOoWBH8ifKcTaQUPFGsQBOXlGp5dfThu3Gwqqw8TiFlecBbJZErfPkTT4VfwpQ==
+	t=1798744437;
+	b=TlKTzoYrffS4IRDq9KnBNod8xLr9Ih13xILLyz1mKN9retOfSFIm1GzyP7HxNJtymvvE
+	 Dm4YL9B0w6kJSz8+CryeNvsm8yNLke3L5229Oc2LIGzO5Q57n6/DmPTrIRZnkc0wFnwM/
+	 mez6WXEm6brH/ZD4ReP37UBQsCvXxkTNyv1f1fNbUWS6LXnaoVpaogqjcI1qgjEo2awH5
+	 k3Ghq+cXk7EdaJVDLWMAUWNBMNHaah5xIoPP7Ey/JnyaUFLSpq1deaCfKXcb79wVdzHZi
+	 nLzdW2ylSKip0JXUuwUpEp+tCgZ4tVL87hrCjdHLuqKwMVr9moyrzVx/Zk411BK7QnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798744420;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=hNUlEuV4afVLlJCCSryzFytYZtLd8QwRhVhq4q+SvMY=;
-	b=W0A7R0QZIOGEcRrkfUYX0uN4q+5ZsIePPdQx4mTo7dWNTHyPoz5yI4KQoPPmYUv+BMRm
-	 P1lmncs2P0OIDeTSpDyO+w3FXDckr+4qclM2txoM/vqRp7Eos0HWWnR0NvyXDdbNwCEUG
-	 dGE0AP0+7VCPfzoVGahP+Tc/llew5Su31L5Z64+4sUjv1ZEIDTK+m33Rw/btwBbA0HZGl
-	 sJBy+Rag7MQilVUEvi3VzywnIDN05yMRAkAShz9zgBshzbkBxdLNtAt5csj+/enKkDFsV
-	 jqbjmLo2zk0wN1n6XWVuSZYeVi4M1g+kFF8JiwA/IcpXzOxcMtXk6vzCNznXgPcSOjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798744437;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=XszCRQ3xz2gL14YDYa8ajchI0fa8b1w3N6bC+cTx8V0=;
+	b=LAQ3yo0S3xEB2KIZ0wGb2H6FpAr4Zj5msndzkwl1423g0+Vf6qRc8KUs2SQ3rpjJyLyI
+	 ym2I38iTKe3i3/xbPZkPeD7xtsN3ivfhR1T5nf7OxgNFNLIOOUx1KGFzvWs/GcKzw5yQ8
+	 sHl7CxvQPeFc4PUtUL9q49iZzdj98FkdkzhGd4h3KTe+XHgTT7I5a1aI88b3tjGCaIn0p
+	 USuwAvA2R4oTTjGQ6o42jYuoAzJhS1MALcy2JiD325s13cs6jwUGBx23FCbxdfgBMbH5C
+	 ApNbJ/V9x5e6zqTTw6a+gwoHbN4NXchkhipPA719/fFzMKnD/MA/Um0dzqG/n+eC2Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n2CffcVz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nathan2.com;
+	spf=pass smtp.mailfrom=nathan2.com;
+	dkim=pass header.d=nathan2.com header.i=@nathan2.com header.a=rsa-sha256 header.s=dkim header.b=knmRTcHa;
+	arc=none smtp.remote-ip=50.125.11.159
+Received: from mail.nathan2.com (unknown [50.125.11.159])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7BDF606A31F;
-	Thu, 31 Dec 2026 19:13:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1234606A31F;
+	Thu, 31 Dec 2026 19:13:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1234606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=nathan2.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nathan2.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n2CffcVz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC3BE1F000C4;
-	Thu, 31 Dec 2026 19:13:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798744420;
-	bh=hNUlEuV4afVLlJCCSryzFytYZtLd8QwRhVhq4q+SvMY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=n2CffcVzsK0zzUXmORRLW4ZQYdumJWPEcXD8/4brzTVmbhoSuQfHDpt0t3ESQqXqS
-	 I4M6N8eZAlLZzrMrBxHNIW6FCaAGkBlFR2gdahVFjQV0kxZF6G0NgoB+tvEVxQBAjX
-	 w6zpZZlKbG1Nvjnsqytn0OKfuPlaVDc5wHgs3HRPPBim10bCrnJmDhbDSekI5x6vU6
-	 s+FchswLd76ieIRttjoHUuzt0QFSleEeAblHbPTYQC5eiLrFSJPk66LC4Zxf7F4fc+
-	 SJRioqK14nhbsEv1csRkoTyYG4dty1ewWnB3LrU+AdKglbthZ8QyFsUNKso2OizPcr
-	 UGnOtsJ9pJ2tw==
-Date: Thu, 31 Dec 2026 11:13:39 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Fan Gong <gongfan1@huawei.com>
-Cc: Wu Di <wudi234@huawei.com>, Teng Peisen <tengpeisen@huawei.com>, Mingfa
- Kang <kangmingfa1@huawei.com>, <netdev@vger.kernel.org>, "David S. Miller"
- <davem@davemloft.net>, "Eric Dumazet" <edumazet@google.com>, Paolo Abeni
- <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, Andrew Lunn
- <andrew+netdev@lunn.ch>, Ioana Ciornei <ioana.ciornei@nxp.com>, "Maxime
- Chevallier" <maxime.chevallier@bootlin.com>, Mohsin Bashir
- <mohsin.bashr@gmail.com>, Dimitri Daskalakis
- <dimitri.daskalakis1@gmail.com>, Harshitha Ramamurthy
- <hramamurthy@google.com>, Larysa Zaremba <larysa.zaremba@intel.com>, Vadim
- Fedorenko <vadim.fedorenko@linux.dev>, <linux-kernel@vger.kernel.org>,
- <linux-doc@vger.kernel.org>, Zhou Shuai <zhoushuai28@huawei.com>, Wu Like
- <wulike1@huawei.com>
-Subject: Re: [PATCH net-next v02 0/3] net: hinic3: Fix resource leak on
- close and port state locking
-Message-ID: <20261231111339.11c8dc35@kernel.org>
-In-Reply-To: <cover.1798280541.git.gongfan1@huawei.com>
-References: <cover.1798280541.git.gongfan1@huawei.com>
+	dkim=pass (2048-bit key, unprotected) header.d=nathan2.com header.i=@nathan2.com header.a=rsa-sha256 header.s=dkim header.b=knmRTcHa
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A604B246928;
+	Thu, 31 Dec 2026 19:13:42 +0000 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nathan2.com; s=dkim;
+	t=1798744430; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=XszCRQ3xz2gL14YDYa8ajchI0fa8b1w3N6bC+cTx8V0=;
+	b=knmRTcHajqjF2ygHyunRLDBxdzwzuiWSep54X14EDcMEkHfq3lqxHsxfLLowKJmfmHUbEg
+	YCFYALYfnlbs5wv3yKTCbsqhKqBy51HtdXLGdPF/j4HVok0hHErulj0/e2cnNCoD2AgEpQ
+	ojTnm7yTu04n+6jxBRaRevpQgBGK8pSxKpR9ACgZkjpEAgOn7yu9IBqsLpdH/HDsWhxZVo
+	aSvkNTiKEbNYThKb5ao23gqq0mSQAnml677Jw0u+kG+YaQUXxGwtjrpuLha4AphqcZ7yfg
+	rRm6X1+zoInAbmKIUjCm+j49pyNBblrDfI4xPg9o02D/PfSf2iXufyzIJldGdg==
+From: Nathan Sawyer <nathan@nathan2.com>
+To: pbonzini@redhat.com
+Cc: bp@alien8.de,
+	chao.gao@intel.com,
+	corbet@lwn.net,
+	dave.hansen@linux.intel.com,
+	dennis@reusswig.codes,
+	hpa@zytor.com,
+	jon@nutanix.com,
+	kvm@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	mingo@redhat.com,
+	mlevitsk@redhat.com,
+	panayotis@panayotis.com,
+	rdunlap@infradead.org,
+	seanjc@google.com,
+	shuah@kernel.org,
+	skhan@linuxfoundation.org,
+	tglx@kernel.org,
+	vkuznets@redhat.com,
+	x86@kernel.org
+Subject: Re: [PATCH 05/10] KVM: nVMX: Shadow supervisor shadow-stack control of nested EPT
+Date: Thu, 31 Dec 2026 19:13:41 +0000
+Message-ID: <20261231191341.2875-1-nathan@nathan2.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214100850.34619-1-pbonzini@redhat.com>
+References: <20261214100850.34619-1-pbonzini@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,18 +82,20 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Sat, 26 Dec 2026 18:15:17 +0800 Fan Gong wrote:
-> hinic3_open() allocates the NIC I/O resources through
-> hinic3_init_nicio_res() and hinic3_setup_num_qps(): the CI table, the
-> SQ/RQ doorbell addresses and the per-queue MSI-X entry array.
-> hinic3_close() only releases the channel resources, so every open/close
-> cycle leaks these allocations and the per-queue MSI-X vectors are never
-> returned to the per-function vector pool.
+On Mon, 14 Dec 2026 11:08:49 +0100, Paolo Bonzini wrote:
+> I will review v3 once it's ready.
 
-net-next is closed until Jan 4th. But the first 2 patches are close
-enough to being fixes to apply to net during the merge window.
-I will take them and please repost patch 3 next week truly for
-net-next.
+Hi Dennis, 
+
+Just checking in, are you planning on posting v3 with KVM_PF_SS_MASK/
+ACC_SSS_MASK/permissions[32] rework soon?
+
+I have an amd  prototype with nSVM SSSCheck working on windows 11 hyper-v
+ zen3+. I was able to spin up a nested windows 11 vm on Proxmox, and I 
+would like to base my submission on your shared MMU changes.  
+
+Thanks!
+Nathan Sawyer
