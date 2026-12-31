@@ -1,69 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798735487;
-	b=fDcCXvWlBs4JrO0RvTkq9NqAJTU8xOwn5yuIWOvWLYnBO95t1wIJhP5hNPvxwZwD08qh
-	 pIgtGdQ/of6m5nXW7LydNdGuk3rVXKhbpZrInb6pm+xWdjW36biN/w0wy0cmxKoU/tuGj
-	 GaFwr2KHuZ2tPhXIIPf3Vj6K2+um5KJgrHvKOKLuZ8SWO09KkWdOQVEs+0RcLlgHOstOj
-	 hRXk3z8B5YXQg62pkOsGwudTK7AP7N8o6a03cJa9lz1UNWLjgU0aGVnG5nXTt8cBdz6xP
-	 dBsKSYb4Jo/VKmMwuP6NzioAmsIyKQwh+7c9HwqAvyI7OLmCTWh1Q1Sd3WW5apPwYWA==
+	t=1798735619;
+	b=yYu9KtlzglLKbtlyx3y3iAJ5E553z7pXVFkwmIVy2QIuy+3cRewatYbVaI/IA8rkmit9
+	 mqq+I9ZmspJ4wFialsnLsNj5kz8y10FCyvmx454Lrc4jgeS6x/4MwEa0nFsWQ/e7rUeaM
+	 aVXGXM5DsPafskHVZTH8tyP/WznVyTh6k5Hpl9lkmUCQE9uXXIxN3VBV1e+wNA627TnkG
+	 T5PLaMXYmY26ZFcwPLviyvtI/pNWagrCyGsdTYrMQx9IIOI2fcdmQ587KN6ddRiWpf6mp
+	 ONqYuGxFdl5o20NUZESuK954RbSxHfos1W38IRWBNU4IWZRO0YwVmzP3lX8ls0lHPEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798735487;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=hUPnc0RSx/oOnaZQed+5aPRx9UUw8rn01X7L431SIvM=;
-	b=sqsHQSF1kMHEhGDCfSIydganNiPiLQ6WSaUUIpxUQUhaCT7ccBiZCfdEseA8ESs4/rdr
-	 vvitNsh14Nz4jHeg50/lICMmGwKJSoXvkgKgsMotO8QbyBESK0QhDAT86NzO3AC1+GR5z
-	 jvEFjJ8wMQu5oj/ZnT7LbsBt5mJKrRQwMWVG7CW3/FHQtMWZi5y9BXjkcEwSoueZ6kjFI
-	 JdDIP04SVJpTSTbLx62PlfIA1TG8QxNBweVobeU52fMoEUhHV2rX+wzAaktgycjBximbp
-	 pgnH41qc/6qLUbg7JKzWeo2SjrBtis1XI934VKsXTzvVOzMT0u5pMbZ5+nlH49tZQMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798735619;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=lr+OQpXGS6clizGv6u+944eB38uSpmq3esSNeSFpc+I=;
+	b=Jv3HiALp49a/k98mPYRFquW3F0qui+HO7fjyQiyVspljPMYLCdiEmlU14TrBjhHiCWo3
+	 iN9zCxFBE0p4U5COZKdkQhlcrZSKk9ZMb2oeoxzfCYi6DcYdSM04vqkoq07v9n2CKJTxC
+	 dQU6Upu85TnjgdsQD7IdER0AVSE6j1aBecPNDUpoakd0SCkRd1O3jODhzDETPnw54LBZT
+	 8f75y16rHUqjet68hfTFnv/VvN3EkwfAnztWXGULO5SY/IKOZFW80pj/Ca5sPYUHy4nvC
+	 VEzRySg4SNKMUUkQ2RFG3WlfGj83y4xEvoU3ACWR7kUQyMk9YwTWwsdvEQNtQlAjTRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+wc979q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MyvX1p3t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76250606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:44:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15994606A31F;
+	Thu, 31 Dec 2026 16:46:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+wc979q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15FF51F000C4;
-	Thu, 31 Dec 2026 16:44:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MyvX1p3t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A6121F000C4;
+	Thu, 31 Dec 2026 16:46:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798735487;
-	bh=hUPnc0RSx/oOnaZQed+5aPRx9UUw8rn01X7L431SIvM=;
+	s=k20260515; t=1798735618;
+	bh=lr+OQpXGS6clizGv6u+944eB38uSpmq3esSNeSFpc+I=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Y+wc979qg1Iflf2hnGziWdm3u1REpSEGBDvgsj9VeUe56mSHWLZsihyITyHU2g5pn
-	 rHojOubWMWT89GmMurtVIAkzytiWJDLrDUZ25YUNLs7iQHRMEddz50AITgI0OlRehH
-	 cUVZpSieTq5regEcMwtKfiPdm6NKi5EkT/qauDm9iD2fBwHmIQ8a6TRZGrka2sNBah
-	 JUAPqAqLA7C8Vqpe9xj0kIlcSkHeLCr7Y2JtJkuiwKDrpMP31slCxhekreuCVW0JnG
-	 tuUj9KqOW03EwXYq8M6T8+uGsuBslVize5m8H0vUAFjV5kmkQxauVtabvDnpeJutkM
-	 WB+ffAORptM1g==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xjJGf-0000000GjIf-01q3;
-	Thu, 31 Dec 2026 16:44:45 +0000
+	b=MyvX1p3tfPd3Gw3O6YoLPYKpRfFvirPKnW2kREgVwr+E1zbA7EQj5H6dm1rsPU9+R
+	 Ssfv+p7EF4OlilpDZrJg8w8MLtWZ2dYaqX/s/RH86LMWn+Xa3zpnDondVRyuIvEPm+
+	 2KsA7Z+RSLQvZa+PkO5asYDS1auxPVoElYe3vGAxa/Hb73k01ZGJequqTGYqcjh7Ie
+	 CkRetWmXxCuFe3ylh6nU9N9nUqq7WFVOn9wyxXO+zESaMaiBjLiCQZNSng4fEAZEiW
+	 7vwF6qgyYqw/3smX7T1vZuUXVupn1VDWL9Xl86BzSvC3nwqfBfuWTicVdYoNRiPGoM
+	 cGl/FWtInDdPg==
 Date: Thu, 31 Dec 2026 16:46:49 +0000
-Message-ID: <87o6a1fldy.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Zhuowen Chen <siakmun@amazon.com>
-Cc: Thomas Gleixner <tglx@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Radu Rendec <radu@rendec.net>,
-	Narayana Murty N <nnmlinux@linux.ibm.com>,
-	<linux-arm-kernel@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>,
-	<nh-open-source@amazon.com>
-Subject: Re: [PATCH] irqchip/gic-v3-its: Release LPIs with unused PCI device MSI domains
-In-Reply-To: <20261231012016.76912-1-siakmun@amazon.com>
-References: <20261231012016.76912-1-siakmun@amazon.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+From: Jonathan Cameron <jic23@kernel.org>
+To: Jun Yan <jerrysteve1101@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 03/12] iio: accel: bmi088: clean up runtime PM on probe
+ failure
+Message-ID: <20261231164649.57cf2791@jic23-hlaptop>
+In-Reply-To: <20261230082334.1664618-4-jerrysteve1101@gmail.com>
+References: <20261230082334.1664618-1-jerrysteve1101@gmail.com>
+	<20261230082334.1664618-4-jerrysteve1101@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,45 +63,68 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: siakmun@amazon.com, tglx@kernel.org, lpieralisi@kernel.org, radu@rendec.net, nnmlinux@linux.ibm.com, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, nh-open-source@amazon.com
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+Content-Transfer-Encoding: 7bit
 
-On Thu, 31 Dec 2026 01:20:15 +0000,
-Zhuowen Chen <siakmun@amazon.com> wrote:
+On Wed, 30 Dec 2026 16:23:24 +0800
+Jun Yan <jerrysteve1101@gmail.com> wrote:
+
+> The driver enables runtime PM and autosuspend before registering the IIO
+> device, but if iio_device_register() fails it returns without disabling
+> them.  This leaves the device in an inconsistent runtime PM state after a
+> failed probe.
 > 
-> The ITS driver allocates the LPIs for the complete MSI/MSI-X table of a PCI
-> device when the per-device MSI domain is created and releases them when the
-> domain is torn down. PCI/MSI normally retains the domain after the vectors
-> are disabled, so a device which stays bound to its driver holds on to its
-> LPIs even when it is unused.
+> Add an error path that disables autosuspend and runtime PM before
+> returning the registration error.
 > 
-> When many VFs are bound to vfio-pci and assigned to guests one after the
-> other, this exhausts the LPI space and further VFs can't get interrupts.
+> Fixes: c19ae6be7555a ("iio: accel: Add support for the Bosch-Sensortec BMI088")
+> Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+
+Can we just use a devm call to achieve the equivalent?
+A little fiddly but I think we'll end up with cleaner code and I'd rather see
+that as part of the fix rather than fix it and immediately rip out the code
+added as part of the fix.
+
+1). Drop the get / put dance. That's pointless. We don't need to force that
+    cycle as the device will autosuspend anyway if probe completes and no references
+    are held. It's even odder here as the driver sets the device to suspended. Normally
+    that dance is about active devices.
+
+2) Add a devm_add_action_or_reset() call to deal with bmi088_accel_power_down(data)
+   (which is no needed due to the lack of power management put (assuming runtime pm
+   is even configured - otherwise that was buggy anyway)
+
+3) devm_pm_runtime_set_active_enabled() (or one of the other helpers).
+
+4) In a different patch, devm_iio_device_register() and drop the remove from the core
+   code and as a result from each of the drivers.
+
+
+> ---
+>  drivers/iio/accel/bmi088-accel-core.c | 9 ++++++++-
+>  1 file changed, 8 insertions(+), 1 deletion(-)
 > 
-> Require the removal of unused MSI device domains for the GICv3 ITS, so that
-> the LPIs are released when MSI/MSI-X is disabled. That was also the case
-> before the ITS driver was converted to the .msi_teardown() callback.
-> 
-> GICv5 allocates LPIs per interrupt and is not affected.
+> diff --git a/drivers/iio/accel/bmi088-accel-core.c b/drivers/iio/accel/bmi088-accel-core.c
+> index c7da90af0d2d..995eaba4784a 100644
+> --- a/drivers/iio/accel/bmi088-accel-core.c
+> +++ b/drivers/iio/accel/bmi088-accel-core.c
+> @@ -580,9 +580,16 @@ int bmi088_accel_core_probe(struct device *dev, struct regmap *regmap,
+>  	pm_runtime_put(dev);
+>  
+>  	ret = iio_device_register(indio_dev);
+> -	if (ret)
+> +	if (ret) {
+>  		dev_err(dev, "Unable to register iio device\n");
+> +		goto err_pm_cleanup;
+> +	}
+>  
+> +	return 0;
+> +
+> +err_pm_cleanup:
+> +	pm_runtime_dont_use_autosuspend(dev);
+> +	pm_runtime_disable(dev);
+>  	return ret;
+>  }
+>  EXPORT_SYMBOL_NS_GPL(bmi088_accel_core_probe, "IIO_BMI088");
 
-Is there any scheme other than allocating one LPI per interrupt?
-</eyeroll>
-
-> 
-> Fixes: 713335b6ee29 ("irqchip/gic-v3-its: Implement .msi_teardown() callback")
-
-How can this Fixes: tag be accurate, given that the quoted commit is
-not doing anything on its own? It merely introduces a helper that, at
-that particular point, is unused.
-
-Irrespective of that, how is that not breaking the nvme issue reported
-in this commit changelog?
-
-	M.
-
--- 
-Jazz isn't dead. It just smells funny.
