@@ -1,59 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798735707;
-	b=i9e7hBha8P9txrBF3GnkHt3Y18yLR7d4WMdo2OFML4Sb8/K4qFTTNZtDvtFJnXxzGHeg
-	 R789b/MXujonwMwuA8AI0ZM9uxV0qjvVEhqinmQq/DMBoI50IVm4XBBiqKTW2aJ6GBVWC
-	 G7zkhDtvYwR3hklqAK/E8JOJ08Tq3JLs0x74bBgP8XbS4i4L4pc5vvXdkmezzAltnrIvT
-	 Hcl/ubUqigEkJVHWvbC0DDKIz/E2ZQTwmVmHSO/YntUoyB8zJOe/mqvA1ciaha2YaNt5g
-	 +K7Gmc89fWxadQWAl1yRHJuiH9UDZFlFpocPYzCOn/JopOeSNTOBDs5JhuUvFKUSqCA==
+	t=1798735852;
+	b=naJVrm0XwfavFmpgNN3FDMdYikOceXU8v0GDE/teMtamHQoyH1cfbmKG+eHPRZN8NIg2
+	 fN4hwG8+xl7Y6GzzFOycVvwrXOxSLQ4kAAuo+aOf8mW+Xds8/d3qZfrzAeTUnXgWZm3US
+	 EJjTZKj0mrTN1Fh5M7yKFrDgZGYBtw+Hg7KU9g8A992+9cuOaD2wuGdYekcfTBEtPK4BP
+	 PAINdfhjeB4EJmq/mis1iDgYZhqPV8jRMfXDDyKuj7bX+QSyDBYwmIq+lbEGFXsPcMW3Z
+	 FsLGQYNVmjuj26DLTgeHHfXnZ2mY+qNcEDr5eEK2c4ZRy0E9ZnC6ZEqBfFLqDTnkzIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798735707;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=IQLFgTylLkkiZj9gm4i1BKwmrCXPZujpyP0cRw+7XI0=;
-	b=DTi3YDKVOJatBb5ypuqrhVqtw0QnNZKxaCb2J53DtmxGeU4AHMbRMQk+UXPYnpLiu9Ua
-	 5HBLFdaH1gyj20dN9A2lq5CU8R9Q4YiL4vD56sb28BTcaAFxJWCHVRCnvgHvciVZNe9O4
-	 jgP9kOVMPdMWwk4hKdhYqgFXJRoA10prlsWbzHLpwD1OuUFW7j7zfjGR5XFqNcbzPT/EM
-	 sdsr2l2E7FnxbgwCP4yscVOAy98ByVW/jMlpEv3gqGO9IJWsvwqjQmYSV4pHa2tCmioVa
-	 NKSKqASVipzllX1ojqw8rwOjTnVWzKD2pgTVlVZ1pgP/jRLk14/mDDHRay+0rcNKnfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798735852;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=R4h4ytYlHefCTRv3tjYHFiuaPPyRuUk06S7lWLkz1Zs=;
+	b=jykowTuaQ14x5PjhidUyrVnOtrwZEjmdbsjgvYaq2mjNI42md51hrvdXY/LuHWuj2VeQ
+	 oK06MjupGpCVpAGx3AGukp701+OkAyobsO1rGXlJlO2sr7NeZIurkQd9jTv2fNsbfaaiZ
+	 SjYHpXO3UodPQuvZw0qr8xiMhhjAD7AGBzpNaCC3RCVGbnBGS1PiDt931VYBuJQftEIMe
+	 FO6LzEEr+NloKhGcuekPd430AcPakpzhszy85JGGpUxEg4nVNo9Jk9NiBn+5CwHidO1qw
+	 4+hmT3ZKizOO0KirI9RnDj5usIGmYR3gWeomyduIpULAUWh8SCAyBLoGQd9gxRiWqng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KbDjVZjB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=DFWrbWdM;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C14E606A31F;
-	Thu, 31 Dec 2026 16:48:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25D1B606A31F;
+	Thu, 31 Dec 2026 16:50:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25D1B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KbDjVZjB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70CBF1F000C4;
-	Thu, 31 Dec 2026 16:48:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798735706;
-	bh=IQLFgTylLkkiZj9gm4i1BKwmrCXPZujpyP0cRw+7XI0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=KbDjVZjBnDtAQzF2tTVBjoMvjMXlVpnLZJMcgWqmvdYZ7gYRoyknp0ebNKJpqhOSv
-	 7vr1Z3mab+BqUO/2Rw5/CL02yrBIf3O/FQT5qkYSaAo6Fj8u/miKBR68eTryVCTRLI
-	 00TA1x/TFpOiltZQih4dvkr4Hex4BVa/QfsiqViL1Jl+HlDnShCcQnvxwtlnoxLZGy
-	 BLcje0ym44fV8pLB2d5O7AASNDppiI5okgfj70/LSuWn91KfIMb3r+WRwIhxWXZPZ1
-	 vzNf8AWJNKWqS1C/eg3rO5GBvKtx4XE6DLEUUlthCUr/mSF9mcLhRgRCni7ZpbHW3r
-	 /VcrOfzL9uCZw==
-Date: Thu, 31 Dec 2026 16:48:17 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Jun Yan <jerrysteve1101@gmail.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/12] iio: bmi088/bmg160: add trigger support and
- configure interrupt pins
-Message-ID: <20261231164817.7afe7617@jic23-hlaptop>
-In-Reply-To: <20261230082334.1664618-1-jerrysteve1101@gmail.com>
-References: <20261230082334.1664618-1-jerrysteve1101@gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=DFWrbWdM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1798735849;
+	bh=N4yOLsdj7TDup9X+QHM/8HshfC5Q/oTAMVasJoyqkvE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=DFWrbWdMYRJ/h+bMHoP24hee3AZ12paROTVpiYSY+lFU5ZZIM914PW0LC4JFeuELV
+	 ZLqzYYb6HEUy0Yr3/Jo4kkj78MU6lEKceRNq/qBi1OvEyZe3fUZXeHmr7lWDivfLsw
+	 6WHrpDxzd2IM8edKumV10tr+yfbYXv3RddjIKo8FYYKbiZFyNMinvxNw8DqoE83VU2
+	 zozANFpyWAYfxogmHJgY0QtwvxSSN01B5z8ICYL4ZB9LrK4Hw0zfzAvyJnvunQz7up
+	 nmakh50LJrO/FMXQCnRdAt7PLxDNe2QqxFCiADLFgt+OKlorL7OEBs8sS4OBIMVkiM
+	 bi6ws5e2ty6WQ==
+Received: from [100.64.0.241] (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 1051917E0479;
+	Thu, 31 Dec 2026 17:50:49 +0100 (CET)
+Message-ID: <c8fa0d43-fdb1-4745-bf2f-952105a427ae@collabora.com>
+Date: Thu, 31 Dec 2026 18:50:48 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,58 +61,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 06/27] drm/display: hdmi-state-helper: Support HDMI 2.1
+ FRL mode validation
+To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+Cc: Helge Deller <deller@gmx.de>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Andrzej Hajda <andrzej.hajda@intel.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Sandy Huang <hjc@rock-chips.com>,
+ Heiko Stuebner <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
+ kernel@collabora.com, linux-fbdev@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
+ <20261223-hdmi21-frl-v1-6-ec4c74878c2e@collabora.com>
+ <20261226080445.59967-1-pavone.lawyer@gmail.com>
+Content-Language: en-US
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+In-Reply-To: <20261226080445.59967-1-pavone.lawyer@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On Wed, 30 Dec 2026 16:23:21 +0800
-Jun Yan <jerrysteve1101@gmail.com> wrote:
+Hi Francesco,
 
-> This series adds triggered buffer support to the BMI088 accelerometer and
-> extends both the BMI088 accelerometer and BMG160 gyroscope drivers to
-> support either interrupt pin, configurable active-high/active-low
-> polarity, and open-drain output.
+On 12/26/26 10:04 AM, Francesco Saverio Pavone wrote:
+> Hi Cristian,
 > 
-> For BMI088, patches 1-2 update the DT binding for edge-triggered
-> interrupts and document drive-open-drain.  Patches 3-6 clean up runtime PM
-> on probe failure, add data-ready trigger and triggered buffer support, and
-> handle INT1/INT2 selection, trigger polarity and open-drain configuration.
+> On 2026-12-23, Cristian Ciocaltea wrote:
+>> +	return hdmi_frl_config_from_bandwidth(frl_gbps,
+>> +					      &conn_state->hdmi.frl_rate_per_lane,
+>> +					      &conn_state->hdmi.frl_lanes);
 > 
-> For BMG160, patches 7-9 update the DT binding for falling-edge interrupts,
-> interrupt-names and drive-open-drain.  Patches 10-12 factor out trigger
-> setup, add INT1/INT2 selection, and parse trigger polarity and open-drain
-> configuration.
+> These two can change while the mode, the bpc and the format stay the
+> same, for example when a new EDID moves a mode from TMDS to FRL.
+> drm_atomic_helper_connector_hdmi_check() doesn't compare them, so there
+> is no modeset and the link keeps its old setup. sashiko reported this as
+> well [1][2].
 > 
-> The drivers keep the existing behavior when interrupt-names is absent
-> (INT1).  Both drivers were compile-tested for arm64 with W=1, the series
-> passes checkpatch --strict, and dt_binding_check passes for both bindings.
+> I carry this on top of your branch. Feel free to fold it in:
+> 
+> @@ int drm_atomic_helper_connector_hdmi_check(struct drm_connector *connector,
+>  	if (old_conn_state->hdmi.broadcast_rgb != new_conn_state->hdmi.broadcast_rgb ||
+>  	    old_conn_state->hdmi.output_bpc != new_conn_state->hdmi.output_bpc ||
+> -	    old_conn_state->hdmi.output_format != new_conn_state->hdmi.output_format) {
+> +	    old_conn_state->hdmi.output_format != new_conn_state->hdmi.output_format ||
+> +	    old_conn_state->hdmi.frl_rate_per_lane != new_conn_state->hdmi.frl_rate_per_lane ||
+> +	    old_conn_state->hdmi.frl_lanes != new_conn_state->hdmi.frl_lanes) {
+> 
+> This comes from reading the code. I run with the change, but I haven't
+> tested that EDID switch by itself.
 
-What about runtime testing?   It's a bit odd to see mention of compile tests
-and nothing about how you checked it actually worked.
+The FRL config in the connector state is only the initial target for link
+training, while the trained rate is tracked separately.  A sink swap resets its
+SCDC FRL_Rate/Scrambling_Enable, which drm_connector_hdmi_sync_scdc() detects on
+reconnect and forces a full modeset via drm_atomic_helper_reset_crtc(),
+recomputing the FRL config from the new EDID.  
 
-Thanks,
+Hence, the scenario above should already be covered for any mode that requires
+scrambling or FRL.  However, there are additional (mostly theoretical) use cases
+which are not properly handled.  I've yet to dig into all the Sashiko findings,
+so we might eventually need to extend the atomic check, among other things.
 
-Jonathan
-
-> 
-> Jun Yan (12):
->   dt-bindings: iio: accel: bosch,bmi088: fix interrupt trigger type
->   dt-bindings: iio: accel: bosch,bmi088: document drive-open-drain
->   iio: accel: bmi088: clean up runtime PM on probe failure
->   iio: accel: bmi088: add data-ready trigger support
->   iio: accel: bmi088: support INT1/INT2 interrupt pins
->   iio: accel: bmi088: support interrupt trigger type and open-drain
->   dt-bindings: iio: gyroscope: bosch,bmg160: allow falling-edge
->     interrupts
->   dt-bindings: iio: gyroscope: bosch,bmg160: document interrupt-names
->   dt-bindings: iio: gyroscope: bosch,bmg160: document drive-open-drain
->   iio: gyro: bmg160: move trigger setup into a helper
->   iio: gyro: bmg160: add INT1/INT2 interrupt pin support
->   iio: gyro: bmg160: support interrupt trigger type and open-drain
-> 
->  .../bindings/iio/accel/bosch,bmi088.yaml      |  13 +-
->  .../bindings/iio/gyroscope/bosch,bmg160.yaml  |  20 +-
->  drivers/iio/accel/bmi088-accel-core.c         | 267 +++++++++++++++++-
->  drivers/iio/gyro/bmg160_core.c                | 234 +++++++++++----
->  4 files changed, 466 insertions(+), 68 deletions(-)
-> 
-
+Cristian
