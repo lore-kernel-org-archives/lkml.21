@@ -1,94 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798687016;
-	b=jU8/Tacnl94Ogyfla+7J75dfy6WTH7Ceb7/cscsRwpgoplxjEj6EnybIRbk+9hiLTgM9
-	 lFRiP+4ahjxgHvuZPvypZ05egJ9myHSHu7dnWzK2p1zuNBIuMzrfW3xZcpE2ObG0QHTFX
-	 41qLjH041GRKp+BJLfM+TILLFcTYg6vMphP66xXlgXG3cY1+VPYpfQokO6F+OpQLOQby+
-	 VYkm2k58PAXFQDbTp3j/+LkdtcstV+t3L6bzaH2zEmIO6Y1BRHLkLA33dVcTO1mtx6MWo
-	 7EqOt0CT+Z5UHV7lfEmikVLwbgn5MWvCc4iEzm8h2X0KYTFLE1g4sqotLdzq+8soTGQ==
+	t=1798687371;
+	b=FrXEiV7MUtp4z0b4Ul71/3+nS0XS8ebBN6Pjwsmm6N9gouQKM+JCjTKJw6KWqTiushSL
+	 H8KL24ICnpZrF7gDGj4Xu7POdAYCcB/xSboZLU0CGDQa7npCwb4UYZenknCqGZ15XFtjT
+	 1xVA/P6z9o+L1OJLIiDu8hIZSo/Po0qYKOcpyjfoq1Z6Xj1tMRjFEUnCK1Vgr7p8UMI8l
+	 Y9goSetTYuPIdNhqb+081qOCe3796fu01HqlH3ucmlAIj0MB53jAjV0XMy3OxD3ZkaAjl
+	 OzcaR1jFT+GnEHAkvdZbL6wnkt55OBaupEQyf1jJfztR8fInNnHMYBYRee23H5h95yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798687016;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=GkcGGIZ/U924stls5RgQD0I90tY2sAODz2NMG1oK5Es=;
-	b=UzOIUvbvAPc6XjwPb8YmQ+nyan70tsKmSArdNHQZex8ecIo04OGTP8bGF+fNpgzwYUJs
-	 46wzylyEViYIa+02mLy7PPGQmXDZcJ69+S1Hil5aTJ2pwCiGMt7wIUD3sNyYd24A90qyF
-	 V4Jb5mB3aFH0KtV/iUaF1+epLD0O7GgA5RkiG2z2qHXM/kSuceGHEiuyWazZWb+XYBfyI
-	 M/9wIoaHE3rYB4NLW69goFqFtEULTZvTZNcJCbMqIPG09mQ5Nj6hcKYyWlr+zkZVS3hcU
-	 3Nk32fGgNcxefKqWMJjMriVbcgBG6XfXrqZMLsoCVnnNBNrJDAItiKW7WR4XZa0eyig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798687371;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=AxSi47gVh3Jq8Kie2dLV3tuNzC4EhKA0p5ZJmAxUPOs=;
+	b=DDBD26ueh21Z4EKnyvf0RwcLD/ctOzmDhuSqQINucDG+fAfip3q/uWrufJI4MyxbVsnt
+	 FiWbIDjYpLcTsH8a6tKs+/9WyDhqYVthu0FLBA2GjxqFYPNG8XLgR3Kr9kw0z6P7ihurQ
+	 Y6+0FfpWXbpaxYo5WFlPWlaTVyEUbsd3hHdcsVfYcAJFdB8vHVJEd3PE5xz8m4ahT1g37
+	 tGtkynHT5alSJJZewppjfyVoHS4s4z2339htI0xowBU8h7c4ZKTRAui6RwDJrda3DwjJ4
+	 yU5AVbCGojyEIeX7+MrRVb1BGVT7N89dd/OWs8PQKQggtYrgVV6sRoNUs60xFlTyBQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aMhelOBT;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="BvLI1V/t";
+	arc=none smtp.remote-ip=95.215.58.22
+Received: from out-22.mta1.migadu.com (out-22.mta1.migadu.com [95.215.58.22])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E9D0606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 03:16:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E9D0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30143606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 03:22:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30143606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aMhelOBT
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38d03109f4cso4670363eec.0
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 19:16:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798687015; x=1799291815; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GkcGGIZ/U924stls5RgQD0I90tY2sAODz2NMG1oK5Es=;
-        b=aMhelOBTbGEhZg/kq/ci1gmC8JrSH/guPkobebOW6KfzfJ6ILj76Kr+NnO+mawKKTe
-         XB4d9/7ADYPa75StIzcCx5+sstzha5n9mjF3SITyFLPeI3i6aIUuKmZwWeH4kazvNVwy
-         RpIw8xAllDa5Zr9PhZjKI09UGsMRHPWIXlKi9squrbdODi/GSR6B/nlIcPiIeGu9MNBj
-         P0+gb0rl/Nv6aHN3510wxtc871Zpzi5J+9YmR4Onbg1RM1V4OP18QswbevOzeSH5i97K
-         w4YMh21ywDDsmNTQlWF2JrF032Gzfl3NOSJtvsfkraUxN0Gzldg7P0AyuVXfoKPfUNi/
-         XKzw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798687015; x=1799291815;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GkcGGIZ/U924stls5RgQD0I90tY2sAODz2NMG1oK5Es=;
-        b=v7NdFkC2de4AeCSA1Z2CB2Rx1yIlqgQ8OHcWs23u3WPsBSRbTpCpeoVQY4p+wXvZNJ
-         DlGHNxvFjt6uRE5Mr4eiC376ybC/XqgIXzsxlF3u+dU6JuJf9tdSciICZMhUfaMY4n3P
-         E+iXiB1gtoDzTlxrigAiSe0cGFwVYQo9oUgqhbWmD9fVJ3TKKxHP1aLNyct3EcORQalz
-         9W2DiK+/iaW+3HXoent9GmdrxAdGfipv+rwwvuYkH5G1KUjFTN/qRY4TntVeeHXTEpQU
-         LNCSgRV9ezLPzYl0vwsXNZOS4wDa6GzI1ccf4fkDGvQmNiEI8ZmjmqNaykwChNnr0rwQ
-         9fDw==
-X-Forwarded-Encrypted: i=1; AL+hErHmlPbQvBEG1DyEkRi3jBtWdEkC9I/YI2JCizVJjs+CVeQjIsE5ZYF659rGOJ5ei0/BkB9+sL/AKV5U8kM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFOeUinHuJYSt9kAuGyv53XnlpwLJRkWtk6MNJ3XgYLQ6I5+iiv
-	zIUg6rih6xep8mfbA5wlDAtEcPxuq6VvbWe/5lZUtSLCyos7QIjZyY7R
-X-Gm-Gg: AZFdTZeINhv72con/qWViji445ZZCfVAal7616qoeIGGrq/y/FnFaWG8YoNxn03m69i
-	USSsNe27PRX8a8aaBYxBtXZ7WIrDDMVnZ4z3TST19Ps8mecSKwxE8tMnVTfOPTl2KfsYifqZrhs
-	QfPAu6Jnibq7Yai0rMpIqBhxW8F5hAaWdjpafHlMaXb9JqEMO7GQGJP6EOkDYDJMoywqu2TrGna
-	fMI9WODhE5KCUy+vkrfuSsCcKvNHTGrDf8cIZKZGu4+HDV0Ngvq4foqiYoifZJQEcD016euS+cV
-	6h5bzBaOzfsQZWFkETbw6IA+k+WSPxcHGh4urVl3Z/wkcKKkiSvzpA4h5KNkXzvcFGZq7TIbPIY
-	7RI7ZnB2BmKczgnaTULny5Iit+bxoc2ooJv8ngTJpeIxLXCDc6wNuVsIBzAZlep1r63HYP7pGSm
-	JRo2KljNDEJJY8iWwt+kAdqfJOAmBRHSkQiN/6vKAfgPNj1QiK2UNunWvXp+qWep32zFzMON6Jt
-	d2zCda2Xli3/rYLo3mu8/ttlu0CqcpL2h/8gvDX5y99keZ8TJXp6MYaS5/ZDdDPv3ILt3/XRE0b
-	+RvIg5tZBXyljVEE1DScWppWJ7UQrmpM0Rcb9pZOkpqBcrKbPQnW58ycyyxavDJBE4QuxEQScgO
-	8Aio/eWENTmGjk5Fu
-X-Received: by 2002:a05:7301:1293:b0:38a:cc6b:bb94 with SMTP id 5a478bee46e88-38d472d5fe9mr20066203eec.6.1798687014957;
-        Wed, 30 Dec 2026 19:16:54 -0800 (PST)
-Received: from localhost.localdomain (144.34.141.108.16clouds.com. [144.34.141.108])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24c0asm49179004eec.18.2026.12.30.19.16.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 19:16:54 -0800 (PST)
-From: Yuanye Ma <yuanye.ma20@gmail.com>
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>
-Cc: Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+2dfc4df1c115e487fb87@syzkaller.appspotmail.com
-Subject: [PATCH] fs: refuse FSCONFIG_SET_FD referencing the fscontext file itself
-Date: Thu, 31 Dec 2026 11:16:49 +0800
-Message-ID: <20261231031649.448729-1-yuanye.ma20@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BvLI1V/t
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=pfZdIODVbuocDcGAemotrWoIsBHIkBFzHY+t80z6yW8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798687368; v=1; x=1799292168;
+ b=BvLI1V/tO/ej3uJbTaNDaZ5Dolp44mGWp4TQPRT0LDW2doQToGjIHLIgxXWcg7XGzfrh6Yq+
+ CkPxbJd5EO6fENJX9XnhWc/0fe/67rxO0wZuPjTEFkXmQzydyOlHsbgc49LmNAiWUVxn6jimLWs
+ 7Lo+ndMdikpNHRTmwlVcM1zQ=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 73b00636f6eec52d;
+	Thu, 31 Dec 2026 03:22:47 +0000
+X-Mizu-Trace-ID: 73b00636f6eec52d
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <fa3d4a0c-577d-4e91-a664-c1d57dba1ecc@linux.dev>
+Date: Thu, 31 Dec 2026 11:22:35 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,52 +58,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm/cma: use debugfs_create_u32() for order_per_bit
+To: Xiong Weimin <xiongweimin@kylinos.cn>
+Cc: Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>,
+ linux-kernel@vger.kernel.org, David Hildenbrand <david@kernel.org>
+References: <20261231023059.1446106-1-xiongweimin@kylinos.cn>
+Content-Language: en-US
+From: Hao Ge <hao.ge@linux.dev>
+In-Reply-To: <20261231023059.1446106-1-xiongweimin@kylinos.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Filesystems handle FSCONFIG_SET_FD by taking a reference to the passed
-fd's file and storing it in their fs_context private data, pinning the
-file until the context is freed (erofs extra devices, for example).
-The fs_context in turn is released from the release callback of its own
-fscontext file.  If userspace passes the fscontext fd itself as the fd
-to reference, the file and the context pin each other: closing the fd
-no longer releases the file, put_fs_context() never runs, and the
-fs_context along with all filesystem-private allocations (erofs sb_info
-and dev_context) leak.
 
-Reject fscontext files as FSCONFIG_SET_FD sources with -EINVAL.
 
-Reported-by: syzbot+2dfc4df1c115e487fb87@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=2dfc4df1c115e487fb87
-Fixes: 75e90557fc0d ("erofs: accept file descriptors for extra devices")
-Signed-off-by: Yuanye Ma <yuanye.ma20@gmail.com>
----
- fs/fsopen.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+On 2026/12/31 10:30, Xiong Weimin wrote:
+> The CMA debugfs getter reads an unsigned long, but order_per_bit is an
+> unsigned int. On 64-bit architectures, reading the field through the
+> generic getter can also consume adjacent bytes and report a value that
+> does not match the configured order.
+> 
+> Register order_per_bit with the u32 helper so the debugfs read uses the
+> field's actual width. Keep the existing file name, permissions and
+> decimal format.
+> 
+> Tested by building mm/cma_debug.o with CMA debugfs enabled.
+> 
+> Fixes: 28b24c1fc8c2 ("mm: cma: debugfs interface")
+> 
+> Signed-off-by: Xiong Weimin <xiongweimin@kylinos.cn>
 
-diff --git a/fs/fsopen.c b/fs/fsopen.c
-index c139cec2f1fe..2888b5fe582f 100644
---- a/fs/fsopen.c
-+++ b/fs/fsopen.c
-@@ -457,6 +457,19 @@ SYSCALL_DEFINE5(fsconfig,
- 		param.file = fget_raw(aux);
- 		if (!param.file)
- 			goto out_key;
-+		/*
-+		 * Filesystems store this file in their fs_context private
-+		 * data, pinning it until the context is freed.  Referring to
-+		 * the fscontext file itself would create an unkillable cycle:
-+		 * the context is only released from the file's release
-+		 * callback, so neither could ever be freed.
-+		 */
-+		if (param.file->f_op == &fscontext_fops) {
-+			fput(param.file);
-+			param.file = NULL;
-+			ret = -EINVAL;
-+			goto out_key;
-+		}
- 		param.dirfd = aux;
- 		break;
- 	default:
--- 
-2.98.0
+Thanks for the patch. The same patch was submitted earlier and is queued in mm-new.
+https://lore.kernel.org/all/DM5PR20MB213466DD20C3082D6CC7BC2AD25E2@DM5PR20MB2134.namprd20.prod.outlook.com/
 
+Besides, it's holiday season:
+https://lore.kernel.org/all/78c81b25-b867-4825-babe-329090390415@kernel.org/
+
+> ---
+>  mm/cma_debug.c |    3 +--
+>  1 file changed, 1 insertion(+), 2 deletions(-)
+> 
+> diff --git a/mm/cma_debug.c b/mm/cma_debug.c
+> index 523ba4a0f9f7..c25ed495cb73 100644
+> --- a/mm/cma_debug.c
+> +++ b/mm/cma_debug.c
+> @@ -170,8 +170,7 @@ static void cma_debugfs_add_one(struct cma *cma, struct dentry *root_dentry)
+>  	debugfs_create_file("alloc", 0200, tmp, cma, &cma_alloc_fops);
+>  	debugfs_create_file("free", 0200, tmp, cma, &cma_free_fops);
+>  	debugfs_create_file("count", 0444, tmp, &cma->count, &cma_debugfs_fops);
+> -	debugfs_create_file("order_per_bit", 0444, tmp,
+> -			    &cma->order_per_bit, &cma_debugfs_fops);
+> +	debugfs_create_u32("order_per_bit", 0444, tmp, &cma->order_per_bit);
+>  	debugfs_create_file("used", 0444, tmp, cma, &cma_used_fops);
+>  	debugfs_create_file("maxchunk", 0444, tmp, cma, &cma_maxchunk_fops);
+>  
