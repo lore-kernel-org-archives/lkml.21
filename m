@@ -1,74 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798677975;
-	b=s32moLxHSTEByxpfkVgId2Wt3r0ePfIT6OcDzM0F+0mZPWeiufrn5Q1WiHzy0xrDdPTk
-	 U7LPZoIN/udOmuSQ1NGCPf0xYRtMm2S3AJL8iulLcQYL0XrEDkPxfNCarNtee1GvwsbOy
-	 jNZpoO6cgsnf87upBmUjqHHIyg7GvX8N7dMaAxLhklkKz/PTUFc+i5KKmtryqN5r5Fe4I
-	 DmLy9OvZLLAL61YMLNJKmTFPK0OWkBEyhhaoMgsIL1nVAqHpdUiVbCODdtEcntQ4jO07D
-	 jSwKa0YuK5Zx2XZQVR5w1+n52o9Af3Eii1ZFNv6/1VEzi9Aqwi7poq8nqhLAy3Nwi8w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798677975;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp;
-	bh=CZeFxo3/s25SUolLvxIFWiYaZd80mtVBbbLLtwwjIBE=;
-	b=4SxFxiKsgpBKX7dXQI5A4BlV+/LOAxH0utCtEXRwGKaSZwiCEJIvCvZebFH6kDbDpQ+h
-	 gslzGyfDXl/pq/ThV+TxE3n16SiIhuW7W8CIZjETp6INqF3F6wWdtgKb90H2IHIC4U7PL
-	 tV8GRFmQ7WAGqkcROMfMw6IavzQAC7U04zGHZohSFs+wN+vE6ym7AY0DfjoaNmp8ZoiS5
-	 FkX0ossJA+wredSmPvWcXv3SVaC+X3Hu5vqs9o/JWEXzw5LTdjZwt+PPWS+x5STpRU7sw
-	 lJk2CDZABTCHSfePwA8P0BUnNlWX2NFmsBx9YG+Ci+Qe90fjrnfsJAuLFX/tntbVuMA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Y1Qk1tAb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798678139;
+	b=SQWNBCY72E4loHj5v4qA60TEVSWiGLPNHnX1AxDR8ezGs61LSdgt6xp2VbnGsu3SGzLT
+	 +bCavuvWxyPzi+OgE9Rg8g4S91EF+HfaIu7ofwMaPLDvorJKVjOtHn7gs87LR2vxmanVD
+	 epYlj+eJaS497+xrLX9AMFGdS8pgkjy2zqHwqIN0ZE8VpL8ZeX55yuxLjlKPO5DulA/X2
+	 7QPtttLalg3ciKD2iClmA1GlflbS4WxaQOmuYpnLnE35/nScPevsBUl5bLJ+epGPvR6si
+	 romRuuaIdssx2t5UQiAOu8ntT7WGrB3nm2QeW8CMwS5a5bDE9pKt8dyOCBTDD29DFWQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798678139;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=MBbg3vOSU1zrUHlcx9sYz3Agjfc4qXnaZQuzQNmy93g=;
+	b=4RrTivJqBG8PfaxlDZECP9rd5fZVIISrG3RMOr9LjguW4RI+dDwtNsTET45wfzErlyg0
+	 5kR4DIEtg4iFEKjrBfnVAzeu0DbxsMWI6Dg6L8R32KK711sNvaqJXpog1OYKZzwsuOlT6
+	 qFAJk6tpWnmEm/mIvPLCQPFRNHMLGqu2yYmC74R8ZOShWUIyqX9/2d4F7+Fswrd7erUaf
+	 zDH7qRn8anV/7jPlAcLOD7Y5H+r9ndPJ8BU86RRb+rN0PcrdVyVImLH/5hMAflp6A4tCq
+	 06yyqo1ZJc4bhVOQPXju44PkDHGwPSHbQ6tIVZxkowcd/BC5plq1c9HK1TylHpMO3eg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLvNnJNO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C24E606A31F;
-	Thu, 31 Dec 2026 00:46:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C24E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1203D606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 00:48:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=Y1Qk1tAb
-ARC-Seal: i=1; a=rsa-sha256; t=1798677942; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=XFdi5Iw8w0hxAU1B2l1h8Q7jcySlkeQnJ3vOXzPoTw+C2/3wd/sp6bWEeh8dZlOGBQVPSApMGFeO6saVVj0DKKR9zx8+pp5Wfelb8RNQ8rBPV2/W2jw8OB1XIyFZ3zrHnXZOOiJvcwAoqcL0iRMOzUvGoA3kzTwvY6Uavi74oyU=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798677942; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=CZeFxo3/s25SUolLvxIFWiYaZd80mtVBbbLLtwwjIBE=; 
-	b=dalK5NFXm1X0Kt2V0AaIddM0T8dzAX7Pa1cHBolDbf+ZxkLWVpc8zKsFl2o8HR5hcM4uWz6U0r3A0cOg50dUviUAhntZgYD7Q00HyDzCfKHWpAkQRROOSdKO8nsoPl2grHfGLUvrIJF+4Vn9mWGSzZAszQKtuyItC+NGUgOnnsk=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=deborah.brouwer@collabora.com;
-	dmarc=pass header.from=<deborah.brouwer@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=Y1Qk1tAbQkSMWViK1vOoUY2TSP9rQ75mxvTLekPZBIyNE9dsYkFDqcQwen1Q1MtbFbNGHtTSYn7ggD+FMnp9kE2QV4L0HY6xwE574TxpbeJHxiH3Jp/3maRUkh5S+YW0k9milm0vH+A3SHxDBPI9NwZioGrUND+cSW5nuoo4jSQ=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=CZeFxo3/s25SUolLvxIFWiYaZd80mtVBbbLLtwwjIBE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1798677940506234.04411555295906;
-	Wed, 30 Dec 2026 16:45:40 -0800 (PST)
-Date: Wed, 30 Dec 2026 17:45:39 -0700
-From: Deborah Brouwer <deborah.brouwer@collabora.com>
-To: Daniel Almeida <daniel.almeida@collabora.com>
-Cc: Danilo Krummrich <dakr@kernel.org>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
-	Alice Ryhl <aliceryhl@google.com>, David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>, Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Matthew Leach <matthew.leach@collabora.com>
-Subject: Re: [PATCH] rust: drm: gpuvm: store the driver data in UniqueRefGpuVm
-Message-ID: <azWls_m7NXPsYhj8@um790>
-References: <20261126-gpuvm-data-in-handle-v1-1-47b1e9928f20@collabora.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLvNnJNO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB2F51F000DA;
+	Thu, 31 Dec 2026 00:48:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798678138;
+	bh=MBbg3vOSU1zrUHlcx9sYz3Agjfc4qXnaZQuzQNmy93g=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=DLvNnJNO2tijVAkpiO90jU5bi3PmKwDbg6OjuhmdEW3DNmnajZRtLr8QBSrGvIkqT
+	 05FfBAR4T1x7ZB3d1iur8mmrlQC4xltIcXYEsQqLK45wo79c5Li3ki2zhGrHc7Qfyj
+	 U2UxPq+VnO/w24CNR7Oqva4y+e6lEuVupTX5D5xs5GB0fJy8Y/srZc3j66uUicherr
+	 g9A2+E4iNdreUH+k/LMDKFFxdzJEUuyh86MlioF0/OTXGfNyyD7Gd9JTfHOJEBcOnf
+	 KPgYTCyvUzwWATF9boQ/+MDUpBpSSLVN+vlHDCwNXmc8L1LO4uNxpGUlB9JdFiBT6q
+	 IwHci3rA/3NWw==
+From: Jaegeuk Kim <jaegeuk@kernel.org>
+To: linux-f2fs-devel@lists.sourceforge.net
+Cc: linux-kernel@vger.kernel.org
+Subject: [PATCH v2] f2fs: unify bio crypt context setup and merge checks
+Date: Thu, 31 Dec 2026 00:48:58 +0000
+Message-ID: <20261231004858.171215-1-jaegeuk@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261230192004.2433114-1-jaegeuk@kernel.org>
+References: <20261230192004.2433114-1-jaegeuk@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,152 +57,214 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126-gpuvm-data-in-handle-v1-1-47b1e9928f20@collabora.com>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/298.657.1
+Content-Transfer-Encoding: 8bit
 
-On Thu, Nov 26, 2026 at 05:44:40PM -0300, Daniel Almeida wrote:
-> GpuVm<T> keeps the driver data in an UnsafeCell<T> inside the
-> refcounted allocation, and UniqueRefGpuVm hands it out through unsafe
-> accessors. Only UniqueRefGpuVm accesses the data, so it does not need
-> to live in the shared allocation.
-> 
-> Move the data into UniqueRefGpuVm, which turns data() and data_mut()
-> into plain field accesses. GpuVm<T> keeps a PhantomData<*mut T> so that
-> it stays invariant in T without the UnsafeCell.
-> 
-> The data is now dropped with UniqueRefGpuVm rather than when the last
-> reference to the GpuVm goes away, and UniqueRefGpuVm is Unpin only if T
-> is.
-> 
-> Suggested-by: Matthew Leach <matthew.leach@collabora.com>
-> Suggested-by: Deborah Brouwer <deborah.brouwer@collabora.com>
-> Signed-off-by: Daniel Almeida <daniel.almeida@collabora.com>
+Currently, f2fs_set_bio_crypt_ctx() is duplicated right after every
+__bio_alloc() call in the page I/O paths (f2fs_submit_page_bio(),
+f2fs_merge_page_bio(), and f2fs_submit_page_write()), while
+f2fs_crypt_mergeable_bio() is checked alongside io_is_mergeable() in
+f2fs_submit_page_write(). Meanwhile, the cache I/O paths
+(f2fs_submit_cache_read() and f2fs_submit_cache_write()) bypass both
+helpers even for GC data I/O where fio->folio is populated.
 
-Hi Daniel,
-This suggestion was really Matthew's and I reviewed it.
-So, could you replace my Suggested-by tag with Reviewed-by.
+Move f2fs_set_bio_crypt_ctx() into __bio_alloc() and
+f2fs_crypt_mergeable_bio() into io_is_mergeable(), guarded by
+fio->folio so that metadata and node cache I/O are unaffected while
+all folio-backed I/O (including cache-based GC data I/O) goes through
+the same crypto context and mergeability helpers.
 
-And then pick up this patch so we don't lose it in the mix?
+No functional change.
 
-Reviewed-by: Deborah Brouwer <deborah.brouwer@collabora.com>
+Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
+---
+ fs/f2fs/data.c | 79 +++++++++++++++++++++++---------------------------
+ 1 file changed, 36 insertions(+), 43 deletions(-)
 
-> ---
->  rust/kernel/drm/gpuvm/mod.rs | 35 ++++++++++++++++-------------------
->  1 file changed, 16 insertions(+), 19 deletions(-)
-> 
-> diff --git a/rust/kernel/drm/gpuvm/mod.rs b/rust/kernel/drm/gpuvm/mod.rs
-> index 23e73da865fb..d3b11e2a39d5 100644
-> --- a/rust/kernel/drm/gpuvm/mod.rs
-> +++ b/rust/kernel/drm/gpuvm/mod.rs
-> @@ -28,7 +28,6 @@
->  };
->  
->  use core::{
-> -    cell::UnsafeCell,
->      marker::PhantomData,
->      mem::{
->          ManuallyDrop,
-> @@ -62,22 +61,21 @@
->  /// # Invariants
->  ///
->  /// * Stored in an allocation managed by the refcount in `self.vm`.
-> -/// * Access to `data` and the gpuvm interval tree is controlled via the [`UniqueRefGpuVm`] type.
-> +/// * Access to the gpuvm interval tree is controlled via the [`UniqueRefGpuVm`] type.
->  /// * Does not contain any sparse [`GpuVa<T>`] instances.
->  #[pin_data]
->  pub struct GpuVm<T: DriverGpuVm> {
->      #[pin]
->      vm: Opaque<bindings::drm_gpuvm>,
-> -    /// Accessed only through the [`UniqueRefGpuVm`] reference.
-> -    data: UnsafeCell<T>,
-> +    _invariant: PhantomData<*mut T>,
->  }
->  
->  // SAFETY: It is safe to send a `GpuVm<T>` to another thread: all data reachable through it
-> -// (`T`, `T::VmBoData`, and the GEM `T::Object`) is `Send` by the `DriverGpuVm` bounds.
-> +// (`T::VmBoData` and the GEM `T::Object`) is `Send` by the `DriverGpuVm` bounds.
->  unsafe impl<T: DriverGpuVm> Send for GpuVm<T> {}
->  // SAFETY: It is safe to share a `&GpuVm<T>` between threads: `&self` methods only alias data
-> -// that is `Sync` by the `DriverGpuVm` bounds, and any thread may drop that data, or upgrade the
-> -// reference and ultimately drop `T`, which the same bounds make `Send`.
-> +// that is `Sync` by the `DriverGpuVm` bounds, and any thread may drop that data, which the same
-> +// bounds make `Send`.
->  unsafe impl<T: DriverGpuVm> Sync for GpuVm<T> {}
->  
->  // SAFETY: By type invariants, the allocation is managed by the refcount in `self.vm`.
-> @@ -132,7 +130,7 @@ pub fn new<E, Ctx: drm::DeviceContext>(
->      {
->          let obj = KBox::try_pin_init::<E>(
->              try_pin_init!(Self {
-> -                data: UnsafeCell::new(data),
-> +                _invariant: PhantomData,
->                  vm <- Opaque::ffi_init(|vm| {
->                      // SAFETY: These arguments are valid. `vm` is valid until refcount drops to
->                      // zero. The `vm` is zeroed before calling this method by `__GFP_ZERO` flag
-> @@ -163,7 +161,7 @@ pub fn new<E, Ctx: drm::DeviceContext>(
->              )))
->          };
->          // INVARIANT: This reference is unique.
-> -        Ok(UniqueRefGpuVm(aref))
-> +        Ok(UniqueRefGpuVm { vm: aref, data })
->      }
->  
->      /// Access this [`GpuVm`] from a raw pointer.
-> @@ -298,29 +296,28 @@ fn sm_step_remap<'op, 'ctx>(
->  
->  /// The core of the DRM GPU VA manager.
->  ///
-> -/// This object is a unique reference to the VM that can access the interval tree and the Rust
-> -/// `data` field.
-> +/// This object is a unique reference to the VM that can access the interval tree. It also owns
-> +/// the Rust `data` field.
->  ///
->  /// # Invariants
->  ///
->  /// Each `GpuVm` instance has at most one `UniqueRefGpuVm` reference.
-> -// `Send`/`Sync` derive from `ARef<GpuVm<T>>`; the trait bounds make them correct for the unique
-> -// handle's `&mut T` access.
-> -pub struct UniqueRefGpuVm<T: DriverGpuVm>(ARef<GpuVm<T>>);
-> +pub struct UniqueRefGpuVm<T: DriverGpuVm> {
-> +    vm: ARef<GpuVm<T>>,
-> +    data: T,
-> +}
->  
->  impl<T: DriverGpuVm> UniqueRefGpuVm<T> {
->      /// Access the data owned by this `UniqueRefGpuVm` immutably.
->      #[inline]
->      pub fn data(&self) -> &T {
-> -        // SAFETY: By the type invariants we may access `data`.
-> -        unsafe { &*self.0.data.get() }
-> +        &self.data
->      }
->  
->      /// Access the data owned by this `UniqueRefGpuVm` mutably.
->      #[inline]
->      pub fn data_mut(&mut self) -> &mut T {
-> -        // SAFETY: By the type invariants we may access `data`.
-> -        unsafe { &mut *self.0.data.get() }
-> +        &mut self.data
->      }
->  }
->  
-> @@ -329,6 +326,6 @@ impl<T: DriverGpuVm> Deref for UniqueRefGpuVm<T> {
->  
->      #[inline]
->      fn deref(&self) -> &GpuVm<T> {
-> -        &self.0
-> +        &self.vm
->      }
->  }
-> 
-> ---
-> base-commit: 94c9ad2fd7a15f58782c50e471397d1efe6b6363
-> change-id: 20261126-gpuvm-data-in-handle-cb4041a661e6
-> 
-> Best regards,
-> --  
-> Daniel Almeida <daniel.almeida@collabora.com>
-> 
+diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
+index c5957a149cfd..5ef0a20c0b6f 100644
+--- a/fs/f2fs/data.c
++++ b/fs/f2fs/data.c
+@@ -624,6 +624,21 @@ static blk_opf_t f2fs_io_flags(struct f2fs_io_info *fio)
+ 	return op_flags;
+ }
+ 
++static void f2fs_set_bio_crypt_ctx(struct bio *bio, const struct inode *inode,
++				  pgoff_t first_idx,
++				  const struct f2fs_io_info *fio,
++				  gfp_t gfp_mask)
++{
++	/*
++	 * The f2fs garbage collector sets ->encrypted_page or ->is_cache
++	 * when it wants to read/write raw data without encryption.
++	 */
++	if (!fio || (!fio->encrypted_page && !fio->is_cache))
++		fscrypt_set_bio_crypt_ctx(bio, inode,
++				(loff_t)first_idx << inode->i_blkbits,
++				gfp_mask);
++}
++
+ static struct bio *__bio_alloc(struct f2fs_io_info *fio, int npages)
+ {
+ 	struct f2fs_sb_info *sbi = fio->sbi;
+@@ -661,33 +676,22 @@ static struct bio *__bio_alloc(struct f2fs_io_info *fio, int npages)
+ 	if (fio->io_wbc)
+ 		wbc_init_bio(fio->io_wbc, bio);
+ 
++	if (fio->folio)
++		f2fs_set_bio_crypt_ctx(bio, fio_inode(fio),
++			fio->is_cache ? 0 : F2FS_FIO_LBLK(fio),
++			fio, GFP_NOIO);
+ 	return bio;
+ }
+ 
+-static void f2fs_set_bio_crypt_ctx(struct bio *bio, const struct inode *inode,
+-				  pgoff_t first_idx,
+-				  const struct f2fs_io_info *fio,
+-				  gfp_t gfp_mask)
+-{
+-	/*
+-	 * The f2fs garbage collector sets ->encrypted_page when it wants to
+-	 * read/write raw data without encryption.
+-	 */
+-	if (!fio || (!fio->encrypted_page && !fio->is_cache))
+-		fscrypt_set_bio_crypt_ctx(bio, inode,
+-				(loff_t)first_idx << inode->i_blkbits,
+-				gfp_mask);
+-}
+-
+ static bool f2fs_crypt_mergeable_bio(struct bio *bio, const struct inode *inode,
+ 				     pgoff_t next_idx,
+ 				     const struct f2fs_io_info *fio)
+ {
+ 	/*
+-	 * The f2fs garbage collector sets ->encrypted_page when it wants to
+-	 * read/write raw data without encryption.
++	 * The f2fs garbage collector sets ->encrypted_page or ->is_cache
++	 * when it wants to read/write raw data without encryption.
+ 	 */
+-	if (fio && fio->encrypted_page)
++	if (fio && (fio->encrypted_page || fio->is_cache))
+ 		return !bio_has_crypt_ctx(bio);
+ 
+ 	return fscrypt_mergeable_bio(bio, inode,
+@@ -952,7 +956,6 @@ int f2fs_submit_page_bio(struct f2fs_io_info *fio)
+ 	struct folio *fio_folio = fio->folio;
+ 	struct folio *data_folio = fio->encrypted_page ?
+ 			page_folio(fio->encrypted_page) : fio_folio;
+-	pgoff_t fio_lblk = F2FS_FIO_LBLK(fio);
+ 	size_t bio_offset;
+ 	size_t bio_len;
+ 
+@@ -969,9 +972,6 @@ int f2fs_submit_page_bio(struct f2fs_io_info *fio)
+ 
+ 	/* Allocate a new bio */
+ 	bio = __bio_alloc(fio, 1);
+-
+-	f2fs_set_bio_crypt_ctx(bio, fio_folio->mapping->host,
+-			fio_lblk, fio, GFP_NOIO);
+ 	bio_add_folio_nofail(bio, data_folio, bio_len, bio_offset);
+ 
+ 	if (!is_read_io(fio->op))
+@@ -1025,15 +1025,21 @@ static bool io_type_is_mergeable(struct f2fs_bio_info *io,
+ 	return (io->fio.op_flags & mask) == (fio->op_flags & mask);
+ }
+ 
+-static bool io_is_mergeable(struct f2fs_sb_info *sbi, struct bio *bio,
++static bool io_is_mergeable(struct f2fs_sb_info *sbi,
+ 					struct f2fs_bio_info *io,
+ 					struct f2fs_io_info *fio,
+ 					block_t last_blkaddr,
+ 					block_t cur_blkaddr)
+ {
+-	if (!page_is_mergeable(sbi, bio, last_blkaddr, cur_blkaddr))
++	if (!page_is_mergeable(sbi, io->bio, last_blkaddr, cur_blkaddr))
++		return false;
++	if (!io_type_is_mergeable(io, fio))
+ 		return false;
+-	return io_type_is_mergeable(io, fio);
++	if (fio->folio &&
++	    !f2fs_crypt_mergeable_bio(io->bio, fio_inode(fio),
++			fio->is_cache ? 0 : F2FS_FIO_LBLK(fio), fio))
++		return false;
++	return true;
+ }
+ 
+ static void add_bio_entry(struct f2fs_sb_info *sbi, struct bio *bio,
+@@ -1093,8 +1099,7 @@ static int add_ipu_page(struct f2fs_io_info *fio, struct bio **bio,
+ 							    *fio->last_block,
+ 							    fio->new_blkaddr));
+ 			if (f2fs_crypt_mergeable_bio(*bio,
+-					fio_folio->mapping->host,
+-					fio_lblk, fio) &&
++					fio_inode(fio), fio_lblk, fio) &&
+ 			    bio_add_folio(*bio, folio, bio_len, bio_offset)) {
+ 				F2FS_BIO(*bio)->entry_cnt++;
+ 				ret = 0;
+@@ -1251,7 +1256,6 @@ int f2fs_merge_page_bio(struct f2fs_io_info *fio)
+ 	struct folio *data_folio = fio->encrypted_page ?
+ 			page_folio(fio->encrypted_page) : fio->folio;
+ 	struct folio *folio = fio->folio;
+-	pgoff_t fio_lblk = F2FS_FIO_LBLK(fio);
+ 	unsigned int fio_cnt = F2FS_FIO_BLKCNT(fio);
+ 	size_t bio_offset;
+ 	size_t bio_len;
+@@ -1272,9 +1276,6 @@ int f2fs_merge_page_bio(struct f2fs_io_info *fio)
+ alloc_new:
+ 	if (!bio) {
+ 		bio = __bio_alloc(fio, BIO_MAX_VECS);
+-		f2fs_set_bio_crypt_ctx(bio, folio->mapping->host,
+-				fio_lblk, fio, GFP_NOIO);
+-
+ 		add_bio_entry(fio->sbi, bio, data_folio, bio_len,
+ 			     bio_offset, fio->temp);
+ 	} else {
+@@ -1350,7 +1351,6 @@ void f2fs_submit_page_write(struct f2fs_io_info *fio)
+ 	struct folio *bio_folio;
+ 	struct f2fs_lock_context lc;
+ 	enum count_type type;
+-	pgoff_t fio_lblk;
+ 	unsigned int fio_cnt;
+ 	size_t bio_offset;
+ 	size_t bio_len;
+@@ -1386,24 +1386,18 @@ void f2fs_submit_page_write(struct f2fs_io_info *fio)
+ 	/* set submitted = true as a return value */
+ 	fio->submitted = 1;
+ 
+-	fio_lblk = F2FS_FIO_LBLK(fio);
+ 	fio_cnt = F2FS_FIO_BLKCNT(fio);
+ 
+ 	type = WB_DATA_TYPE(bio_folio, fio->compressed_page);
+ 	for (unsigned int i = 0; i < fio_cnt; i++)
+ 		inc_cache_count(sbi, type);
+ 
+-	if (io->bio &&
+-	    (!io_is_mergeable(sbi, io->bio, io, fio, io->last_block_in_bio,
+-			      fio->new_blkaddr) ||
+-	     !f2fs_crypt_mergeable_bio(io->bio, fio_inode(fio),
+-				fio_lblk, fio)))
++	if (io->bio && !io_is_mergeable(sbi, io, fio, io->last_block_in_bio,
++					fio->new_blkaddr))
+ 		__submit_merged_bio(io);
+ alloc_new:
+ 	if (io->bio == NULL) {
+ 		io->bio = __bio_alloc(fio, BIO_MAX_VECS);
+-		f2fs_set_bio_crypt_ctx(io->bio, fio_inode(fio),
+-				fio_lblk, fio, GFP_NOIO);
+ 		io->fio = *fio;
+ 	}
+ 
+@@ -1507,9 +1501,8 @@ void f2fs_submit_cache_write(struct f2fs_io_info *fio)
+ 	fio->submitted = 1;
+ 	inc_cache_count(sbi, F2FS_WB_CP_DATA);
+ 
+-	if (io->bio &&
+-	    (!io_is_mergeable(sbi, io->bio, io, fio, io->last_block_in_bio,
+-			      fio->new_blkaddr)))
++	if (io->bio && !io_is_mergeable(sbi, io, fio, io->last_block_in_bio,
++					fio->new_blkaddr))
+ 		__submit_merged_bio(io);
+ alloc_new:
+ 	if (io->bio == NULL) {
+-- 
+2.53.0
+
