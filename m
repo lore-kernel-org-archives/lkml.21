@@ -1,62 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.149.158.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798740269;
-	b=l+olKKr9/m4Xw7Y5DptenUY8or3pl3HcDgbfKgWTw1RLe0obR5A4+h6TCcyt15FwxmLK
-	 hsx2lQHhshUTXX/19qWrh180iUj8joWQ3ld1ZJoWXqKTJXwmhvYsyiwr6l8HoRI1VWJN+
-	 RpU1eafs9f49hwcsfalFDw+8vP6kkLaiijJLYFgqcNQNX7JVYWBxn9bX+Ug3b/mGD9qyX
-	 YjVCThESg1+b8WLmD8tepCn9rylMfBXPfbmZRPzUY+S4QYKgZIiZV4c9H/magQPOghSVF
-	 fQvnspQcxc5ZXC+gQQye5lgD9YyUWSZR5JRnaAAOmwS/jCLky25VX/BPpXyghqzFqfA==
+	t=1798740369;
+	b=rPEKLdSXeHIH/FafuEc0/56/cLmWD4fvyXZerxxYAW1KpUwnBLYCMAOvgkrzWAU97G3r
+	 V37clUTRJ5TwJ7/li3y/MZutunRx5Lx58bqPA6mLZCYVktYw36wf/zTVu08Deyzqenzu5
+	 +ZRC2jvCTc5boUPajUW/G9BJpFoa+z4kHNjHf44HC/ocZDxSYy0ujBVFrs62WBnpR0I4/
+	 +Am6F1EX5Gin3HA9uoVS8esUNiY0cCl3KsVG2BsompNa4PMuiX3ldhnpBl4HLpOkLuZNS
+	 ek6/p+8lyjrOYc2rNIgPQvNwwrU/PIhtN1clAH+QLvdUFJe46OP6YlQsOvQYpuYWAYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798740269;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Message-ID:Subject:To:
-	 Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-CMAE-Envelope;
-	bh=bETyVJ0qqTNMXOcXDyR3GxIXizqx4u59HypU/JepU6Y=;
-	b=5SygQ2twEu3VNmf1Dqe/s7eNscl2+9WTmbSysYHe/Abq+9Sk7qBC8QSatNZ2zzNsvv9u
-	 PebiZ2+GnXeX0mQeaFw1eK1yg04+B9+3S9hNJn9jj+3C3O6jJOs+aBxCMxG/akhjb7hqs
-	 YMfMl4Ul9cJyKctEUgk0QnBFx83McdHmoUfUlf+EPiXpVKFUPaFFSKu/i7o5LRY6grZ6j
-	 rjl6SHMikPARQ+wO9ReeNwQDapecI6IJXHUoEhztoxKwARMYDubAPikz03EiQnX7Iwbbh
-	 1/PG0+x3KYQj0nGYWajT6XhBXCRJrqG6NCKLQ1LUO1vDz2CMRvGn4mgihDiINY/dbFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798740369;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Date:Message-ID;
+	bh=XsZrRQO5w33f94KuIokwNFrZ4JHnmXT7oMbqd+MpN7g=;
+	b=lHAcd0Mt2Ci6Zac+EZTggrc8fVGdoGsMjMCDbnsBqUZGa7OQQ462CxmM1v0JTz3n3Pfo
+	 VPFRVuWvPX3jXza337/ULl4IkTnZ1rkhqmWCXCEhuS3N2z/8GaVPqg7jTpG+ckYUgz0p9
+	 HPCIY42cTNa09JTwDFaBRCcQU4E41G5HqrlX8U49vnkQquZWYueaBMMEurnEZ2T7EkD8S
+	 dqTiGMZezqvrhzXfqsRyXCsUqIxTu5i55JehFRhHxXHdjgGcA66Df7EuzJsrkgCASbTrV
+	 1O4apqEalAnA5Rv+665CROplZt0bFf9e28UbT1Nb5y94vafXYaZQNDDyuCK+TItoVUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=benettiengineering.com;
-	spf=pass smtp.mailfrom=benettiengineering.com;
-	dkim=pass header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=LFE4jJUG;
-	arc=none smtp.remote-ip=62.149.158.218
-Received: from smtpcmd01-sp1.aruba.it (smtpcmd01-sp1.aruba.it [62.149.158.218])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eLTqeCu2;
+	arc=none smtp.remote-ip=209.85.219.53
+Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43823606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 18:04:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43823606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=benettiengineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=benettiengineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B92D606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 18:06:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B92D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=LFE4jJUG
-Received: from beng-casa.benettiengineering.com ([87.2.175.133])
-	by Aruba SMTP with ESMTPSA
-	id jKVix12fULOpzjKVixQCoi; Thu, 31 Dec 2026 19:04:24 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
-	t=1798740265; bh=4eqXb2w2fBbLPtdU9ka0hsYmbMIqllR3nag0u36kXMs=;
-	h=From:Date:Subject:To:MIME-Version:Content-Type;
-	b=LFE4jJUGcNE8rmfKoecYNrQLtSfr0HRjiTjWS5ZDOtHKZhudKrYDSCWpSxFT860GL
-	 0Rw/MPaNhWRRQLCWR0jRF9XWYL1l0QENw4789lmwj1oHv0k8+zPwqjPUGuvYxlHq9H
-	 7vW0h33yh9sQpM8hkGS1AME96k0UgOHjKeV7AIOAmu+JWLK1yUSeDMIap2IKoa4VLK
-	 vw1/4bkEt5svsbEE9gXQRHvkSz6LqQUK9qN4cZMJhfTgIGuKVbqMmwS6sniiGyXuBb
-	 0Lel2tO/mHOrWk+AhkP4IRJTRWAv4vKv51v7gplLGveeqZmR47XpkBlMSYEDSZ51DT
-	 h7CpgnNBCdsZg==
-From: Giulio Benetti <giulio.benetti@benettiengineering.com>
-Date: Thu, 31 Dec 2026 19:04:22 +0100
-Message-ID: <179874026250.2065838.6055071206807447815@benettiengineering.com>
-Subject: [PATCH net v3] net: phy: realtek: Reset after clock enable
-To: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
- Russell King <linux@armlinux.org.uk>
-Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Detlev Casanova <detlev.casanova@collabora.com>,
- Florian Fainelli <florian.fainelli@broadcom.com>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eLTqeCu2
+Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-926854129c9so30116146d6.0
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 10:06:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798740368; x=1799345168; darn=vger.kernel.org;
+        h=message-id:date:content-transfer-encoding:content-type:mime-version
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XsZrRQO5w33f94KuIokwNFrZ4JHnmXT7oMbqd+MpN7g=;
+        b=eLTqeCu25sS6HaJ0po5m/rOUP6LMq16cTQ1miEgOtxU++f+BBT/+cHXOwpCNvq/bnU
+         nsAuiez/3kmbSeAAC+uZfZwl2e844GAHgHskIa+hlLJTh9Jpbdp1WvcVbJeVK7d2wSgG
+         m6edFk1Tmndp3CWxV9QXHSNkVOVfKVK1JXRj0BXSx0D0E2weird3n+TXzyu4eFn+cFFb
+         FA2CxFDfetyceOFhSRb5nRyRSy8sfjjlgHRATOd6ONKcWk21q82f/ThZ8ivS4OBkGseg
+         tlalupi/5KhhYhFi0tm/vXZDFbvWg+LbWWEyMx9Y6+nPUar8H7CdIZp2DCoi2e1VODuY
+         a4/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798740368; x=1799345168;
+        h=message-id:date:content-transfer-encoding:content-type:mime-version
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XsZrRQO5w33f94KuIokwNFrZ4JHnmXT7oMbqd+MpN7g=;
+        b=eWEvtE4F1z7KBv5ivKfbvRdebjOpqrr7Caiej5EjVbdDVJpu1ntA0TGO5xHeD+jocF
+         H7E34dCOJfHA1Q+TmnC9lZB+zH6ZwAlqzRybSIBZJ8FxDSllPZL15j3z3oux/HV2tFMX
+         QC72Bl+V4u2mZcDdCq0kxzUeKzA2cxdXL7lupyk6cUN06tt7bjWt6KW84lCTKrn2jmmo
+         f4fMpejiy/Aw3USFDMdvHtB//T4zLs+UPQU3BpMNcE/FbCjGaCUsgPCn+bLInrvQO2WZ
+         +0jjnTYeV+FmjLkfN8tImyojVGviSxGqs2uR8e62ML80SK0mgwfs0fvBvYiK3NpWP17I
+         uBLw==
+X-Forwarded-Encrypted: i=1; AL+hErED2iIkHA8JRFVjjNO9IuNTyUCXk5POsUOwJxXWN3PlvA4+/GEIXsWkxPjYno0YFHj5SXLyDZkYwcKBU8w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHIPMRuMOCRDA8DxpY2kKs6CqgD8WnBDMKlgnTPHDG2wPzcC+QF
+	pb3qS6HAdbDRQ6MoBYanrKjl+aMjCkTgCezuqxNSyYW2i6tQhHVwTip0
+X-Gm-Gg: AZFdTZfQuil7oAsA9sMiJ0YUVkz9LchU5yHl/h8+ABB5L92BuJu1Y097eKYyF070kte
+	Ucu9ixACEiQ7CDKDrfCvhVt7rYPyln81RtJkqE5FlwBnGygH3rjSTjkWIBCTIgCqVIvn0QCopqN
+	5/qI91FQBYEW2fnFrtlX8I/BiOKL/T2mf8V1cvSEax9YSp4DIx8X/kJCZj75wKbh10TbZNoDF4l
+	eGs5JYsuYpjhr4u2cbl/KxRkNNS7aXdgBWKR+uk67aeBhZz7kDADrhFrjTKpAO4Vz0ODRoHDYc0
+	VHg6iWN33E3S00LGkvIkUIw1okGtGCg+W7eTOQgcSwCk3+BVHLXcJ8r/uGuDLtrW6euRsdBCg9D
+	ZZZxuw4D6PeEpYqgrGO3omjHAPVEJEyDwpC4svJ3992EfPO1i27SrND63DC37gNzByfGjt+JL5e
+	o3DZ1K8iEDVUCLAsuk/YCis6Yskg66jwhMAoKLIy89jKhxFaEIUGoKzrdg/KGfr48aO2E3hkqkj
+	ov95BLzrHgUexROjDQdBFGjd7TlwBE7IxiZAsNQMO2XUQSLrvpINGNLi7Ck/uzbQDsiib7UTxVQ
+	wdyd1xIgoKL3b+9FqByTzS5zKBw/zHTheSntohU0UGei3atvlbZnu086J0ftVtzzzigYOV8zFfL
+	fsodoz0Q34Ng=
+X-Received: by 2002:a05:6214:d05:b0:924:92a8:f755 with SMTP id 6a1803df08f44-9249fd05903mr523794466d6.48.1798740368211;
+        Thu, 31 Dec 2026 10:06:08 -0800 (PST)
+Received: from [127.0.0.1] ([149.51.52.177])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9247e60325dsm300366356d6.28.2026.12.31.10.06.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 10:06:07 -0800 (PST)
+From: Ahmed Al-Mansouri <engineerahmedmansouri@gmail.com>
+To: Dave Kleikamp <shaggy@kernel.org>
+Cc: jfs-discussion@lists.sourceforge.net, linux-kernel@vger.kernel.org
+In-Reply-To: <179849221233.981.7681965869278950937@gmail.com>
+References: <179849221233.981.7681965869278950937@gmail.com>
+Subject: Re: [PATCH] jfs: hold LOG_LOCK while walking the log's superblock list
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,78 +97,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
-X-CMAE-Envelope: MS4xfA+46LRBPe/WKeOFgNM2Oj6FrTKy2CnsRQrmZc9u9OCebxhndsAlJkRhdngI0Gp/Cmk/WGDslHNnx0FFlXyK0GgaIomibVxVjAy3wUbPoWFbH7N2mTS0
- IMoD/RkWN/Vaykc3cLWWAZSONSH2SCaWG2Y1F5KjEftAS7KMxKglvDpJv1bGlFqqu+LvWjabcb9jNg9jm67aTOEX4Ll7DjSArgP5jejpvwmdcd13BurEPBiT
- si/YcE6+/uiDVcCq3QW0yJsJD59nNwzIfr4HbDWHvqhlolJeVhWIdfjRi5OLZrGqZnbrrigBTYcMLTPhFXD3uicYg3JGtWU3ap+Sl4tK6F4ur77Bls2T3LOH
- 8WseEx6S41KCsBf8pGQZk+jpomotTf9wi/z2EAkxgZAmu1GrDHMDxxHltfz7b2VflOkDHZUzRP7A7/+ceQq0KjM5byrqU2pbKJXt0H801oP3FcP0fmJNshpD
- oJ1di4nItgqaxqrVNGfGmODVmGoOWjdSdGWIIKsupJ/V5u+o0PookbdPFlEuEw2PM9q+UXgm62rGnZOku334Xl1Cp5gTxgzfL1GK5WBDF4u0oCtrvU31JosK
- JT1O6eP0gF9v6J5FQ73ZFGVI
+Date: Thu, 31 Dec 2026 20:06:07 +0200
+Message-ID: <179874036764.973.4695301144162235267@gmail.com>
 
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
+Tested result for this patch, as promised in the submission.
 
-On Radxa ROCK 4D boards we are seeing some issues with PHY detection and
-stability (e.g. link loss or not capable of transceiving packages) after
-new board revisions switched from a dedicated crystal to providing the
-25 MHz PHY input clock from the SoC instead.
+Control, same tree and same config without the patch: general protection fault
+in jfs_flush_journal at 373 s of guest time, RIP jfs_flush_journal+0x54d, with
+R15 = 0xdead000000000100 (LIST_POISON1) and KASAN reporting a wild-memory-access
+in [0xdead0000000000d8-0xdead0000000000df].
 
-This board is using a RTL8211F PHY, which is connected to an always-on
-regulator. Unfortunately the datasheet does not explicitly mention the
-power-up sequence regarding the clock, but it seems to assume that the
-clock is always-on (i.e. dedicated crystal).
+Patched, two independent runs: 2700 s each, zero faults, and the reproducer was
+still executing when the soak ended.
 
-By doing an explicit reset after enabling the clock, the issue on the
-boards could no longer be observed.
+All legs: mainline v7.4 at 87b69755cfd30f028f8f8822a7f1ea88036f7d88, KASAN,
+PREEMPT full, four CPUs, six processes mounting and unmounting no-integrity
+images on their own loop devices with this bug's C reproducer.
 
-The Rongpin PRO-T507 has the same problem: the clock of its RTL8211F
-comes from the Allwinner T507, and the PHY is out of reset before the
-driver enables it. Autonegotiation completes, but the link drops within
-a second at 100 Mbps and never comes up at 1 Gbps. With a reset while
-the clock is running the link is stable at 1 Gbps.
-
-Fixes: 7300c9b574cc ("net: phy: realtek: Add optional external PHY clock")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/r/20250724-phy-realtek-clock-fix-v2-1-ae53e341afb7@kernel.org
-Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-[only reset if there is a clock, only at probe, add the PRO-T507]
-Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
----
-Tested on the Rongpin PRO-T507 with Linux 7.4 and 7.3.11. I don't have a
-ROCK 4D.
-
-Changes in v3:
-- Only reset if there is a clock (Russell King, Florian Fainelli)
-- Back to phy_device_reset(): with PHY_RST_AFTER_CLK_EN the FEC driver
-  would also start to reset this PHY
-- Drop the reset in rtl821x_resume(): it also runs when the interface is
-  brought up, after config_init(), and would undo part of that setup
-- Add the Rongpin PRO-T507 to the commit message
-- Drop the Reviewed-by tags from Andrew Lunn and Florian Fainelli, as the
-  code changed
-- Rebase
-- Link to v2: https://lore.kernel.org/r/20250724-phy-realtek-clock-fix-v2-1-ae53e341afb7@kernel.org
-
- drivers/net/phy/realtek/realtek_main.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/drivers/net/phy/realtek/realtek_main.c b/drivers/net/phy/realtek/realtek_main.c
-index 460184e1e6d5..47839d9768c8 100644
---- a/drivers/net/phy/realtek/realtek_main.c
-+++ b/drivers/net/phy/realtek/realtek_main.c
-@@ -747,6 +747,12 @@ static int rtl821x_probe(struct phy_device *phydev)
- 		return dev_err_probe(dev, PTR_ERR(priv->clk),
- 				     "failed to get phy clock\n");
- 
-+	/* The PHY needs a reset once its input clock is running */
-+	if (priv->clk) {
-+		phy_device_reset(phydev, 1);
-+		phy_device_reset(phydev, 0);
-+	}
-+
- 	priv->enable_aldps = of_property_read_bool(dev->of_node,
- 						   "realtek,aldps-enable");
- 	priv->disable_clk_out = of_property_read_bool(dev->of_node,
-
-base-commit: 32e1a480465c3651c2afcf064910df15726ba5c6
--- 
-2.47.3
-
+Runs: https://github.com/engineerahmedmansouri-cell/fsfuzz/actions/runs/52703537575
