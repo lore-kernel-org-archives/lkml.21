@@ -1,119 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.84.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798737432;
-	b=bLKEV64eHkPax4yk09r3Xu0vvlw2Z0rJNhEy4u/Lfs066fLQ8JM3DeSlNK/E5TdlG9Sj
-	 +jmADzjTX3UY4UZvSFQcAE2wtYykWVLhFF4X4MEi+0EQ57r9WCPuUfykO+4Cj/4V8DkWT
-	 KV6NrV4AbQo2aRmQIfbZf7VHt7S1fZpMtX6Vmg5SOOUJl2lsyFzITzcox70AVD11Cjlqo
-	 QfspceYXjt2JuG2KgN8jZl/hj6lRhsusXsYEmfN9dW6HAHKPa0hAor1K9h9Ai67TW09l3
-	 2xOS0kbUu8S1fle+fVxzTur+GPK4F3j/+meEeV4KQPTB13uqU3tLQLolq2UXS9Pi/BA==
+	t=1798737538;
+	b=gPPrFA/bzjPha9QfDOWa7ZXrMIfVMw9WAdfxZcCWgHqBEMLnn4QBHRRvUEdL7B1dVgOF
+	 3cD2nDAkw1G4TJ5CCa6ybSRVaE20/o1ws962E6GN9G154hqdhAFaTmhwJsgxSGrsdtSD7
+	 mQIVEVREwsZGP9kbR0r70F80O2XkAQCFAJgBSnLf9PCQrxYgE3CavZJ6ZMa5VO+ooJCS9
+	 PJnWW9oEyM4zvuNOSGs7o+2oyoO1ssVtn147z+AxGTzvHTG0vIxq6pplAsYTnPJQSmvPZ
+	 cCwrwjst1CnLKrVR8j2+WAmvHS91z8JQZN8u1VFW0IPU6dQgf41jPeo0Yu1+dwVpC0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798737432;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
-	 DKIM2-Signature:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Ls6ApmOnn3fAWoxT0lV53txGoeo0giWwzRytIKojJWY=;
-	b=niep+Xxa7LlG35ev/ltK6uheOCAAWmy+YlnXAHLXODI/PlLLvYBVb5VSLAJi6f5R8rvi
-	 BqeF/InK+34ELCDVo39PTTv1H47Lr0g7l+GIcnBj+O9gs1mE1m1JMDw5rw+pUi1Z4F6Pk
-	 +ocWdT78Ew4/0g2Fny8K0vz1uA800oAIR3St5xDr9XzzDCwiZUxvyKsPH09Xnlqit/2i5
-	 WovjtEl4ebggPRMx6F1NUPuCcMoZaeuRp7Qur0crvwJJohincLc4hxP6EIBNIqk+k5S8n
-	 sM2gnF/gFAGkTzTYsL7Q7990G2AJEqytn5vrz1g3l5Ad5Vv0SXQuDtq6NEvC6BnpReQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798737538;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:
+	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
+	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Info-Out:X-JNJ;
+	bh=CGFpxvkTzPjWr/mM2z9BYwA14KTcZz6hL2POajem/2w=;
+	b=gFWkKnpls8/wjOjpTRCFeiuxVU2VMs7ObcmB/LSG5YRxX07a1jCdD1WxGc2H1Z/0lZNN
+	 O2hH499wOEGVkX4beMv68/UF9O7tu+W9cF5Se46pbjxgWrWhhm87zDRNrgknparfcMOhQ
+	 u+ud7T1fXxgWN0TOGD8kjaukZPmYhGt8+yFdeawuDY7EqYTsL6YBCOPzppZAXpqdc3s6t
+	 8hU0BsQO7RquspYg/MlZ3DSXx8Sq0fAX80M+tGMHyySeed5Kjsw8Z3iSo4jpF4LlBUmWY
+	 hOCyDWXzdmssmcmUZzQgYGGVKwCoGiQoz0qSoCIehwsuhsDO2iSVTewRX+CTZ0dgASA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mainlining.org;
-	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=FroMULQP;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=oKzWqKfD;
-	arc=none smtp.remote-ip=5.75.144.95
-Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=g2sXfrcq;
+	arc=none smtp.remote-ip=57.103.84.161
+Received: from outbound.qs.icloud.com (qs-2007c-snip4-11.eps.apple.com [57.103.84.161])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29519606A31F;
-	Thu, 31 Dec 2026 17:17:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29519606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 628AD606A683
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 17:18:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 628AD606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=FroMULQP;
-	dkim=pass (2048-bit key, unprotected) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=oKzWqKfD
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=From:To:Subject:Date:Message-ID; t=1798737406; bh=Ls6ApmOnn3fAWoxT0lV53tx
-	Goeo0giWwzRytIKojJWY=; b=FroMULQPQO/E4Vj6KgTkhAFnvujyNYnfNGxCH6o2qe4LywCFE7
-	5imwkr9yKi5pqKcn0uWl/4/QW1qAV38icpAg==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=From:To:Subject:Date:Message-ID; t=1798737406; bh=Ls6ApmOnn3fAWoxT0lV53tx
-	Goeo0giWwzRytIKojJWY=; b=oKzWqKfD2+npFpO1Lv+mA6oy3YNKLAXqQKUqCQ3reG4bt/j8W6
-	KHeQMzJrciWERykWmJsi6DBaxuaZ0eO3ydpElHYQ1EAVU44APJjrm2m2YsnU97DCDysffyiM8J2
-	uW9+xWYbVB9hXeWse/+kthfHDD6fSyE7lApRFKGaHP6XIVjRQLkYwIb8EsRQVC0AZKfZWgDGcax
-	eV5TzMZGWCXfLCWh0Yyhlsia0qkfziyXoLQ8wyUfT4dZTiIh2nw6rQDtHxSzOCVfsF/E5fUhvk4
-	L+5kERqsJ5ue27csQxcf1M1MX9TdHsMTG/XIqYUJbSOWKuBX5MrAC88l6uRtI1dz2BA==;
-Message-Instance: m=1; h=sha256:5vrn3KLLOIqZEGyU9zAQHYhSRfJle/SaREnv8+Lk
-	Nas=:1w9JPtyu28NkLO/ClLAhCpKr7mmad5Ym4qDyJnNyD6o=;
-DKIM2-Signature: i=1; m=1; t=1798737406; d=mainlining.org; mf=PG11emFmZmVy
-	a2FkaXJAbWFpbmxpbmluZy5vcmc+; rt=PGFiZWx2ZXNhQGtlcm5lbC5vcmc+,PGFuZGVyc3Nv
-	bkBrZXJuZWwub3JnPg==,PGFuZGkuc2h5dGlAa2VybmVsLm9yZz4=,PGJvZEBrZXJuZWwub3Jn
-	Pg==,PGNvbm9yK2R0QGtlcm5lbC5vcmc+,PGtvbnJhZHliY2lvQGtlcm5lbC5vcmc+,PGtyemsr
-	ZHRAa2VybmVsLm9yZz4=,PG1jaGVoYWJAa2VybmVsLm9yZz4=,PHJmb3NzQGtlcm5lbC5vcmc+,
-	PHJvYmhAa2VybmVsLm9yZz4=,PGJyeWFuLm9kb25vZ2h1ZUBsaW5hcm8ub3JnPg==,PHZsYWRp
-	bWlyLnphcG9sc2tpeUBsaW5hcm8ub3JnPg==,PGxvaWMucG91bGFpbkBvc3MucXVhbGNvbW0u
-	Y29tPg==,PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWFybS1tc21Admdl
-	ci5rZXJuZWwub3JnPg==,PGxpbnV4LWkyY0B2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWtlcm5l
-	bEB2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LW1lZGlhQHZnZXIua2VybmVsLm9yZz4=,PHBob25l
-	LWRldmVsQHZnZXIua2VybmVsLm9yZz4=; s=v2-ed25519-20261206:ed25519-sha256:141q
-	tkm29phO9pIPYcpCYEWMQamnEZJRop5YhzGdYAp3z4WCHTVVnMsPMpjSG+eXc/lwzYW4eqGZ
-	ZkesNcIdBw==|v2-mldsa44-20261206:mldsa44:X3YFEGT6pyrPi3HkDGYCRHGvvXmlkyxY
-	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
-	jJLT2evt8QAAAAAAAAAAABcrOEc=|v2-rsa-20261206:rsa-sha256:ayIWVyCdQCY6z0xt
-	KqFW/BXJQhNhDWD4RCslB5XYlrfHioJ8fCXCDFZsCj1usi6BfO7f11miWTwEXH3p95Sd1jq1
-	Uuq9cIVxoTpCAoorHvJE6AjSsNWRFqm1tqeOkTm5DRPDKNKcJ7tB4LWjOgKrs/eacmq5jaGY
-	mNxKI9lrWUd65VokqcArxaOzjtuoHV84jJSvhCPuq6EVZN/V4L+wCYQY1dlpMGPO4yYjzsKu
-	qxBVsBjxFuZcQ7giHJzCcPD6XSXEb4KFkpluS5e9jKZziphcYIIvfM+lnwFWK63IWUbW8SLu
-	pjjU0qPM2UUlU/z3ZjDBD0TRLMy4bXtFmS1Jdw==;
-Message-ID: <54cc536c-10c9-4299-a818-6c87f7380367@mainlining.org>
-Date: Thu, 31 Dec 2026 20:16:44 +0300
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=g2sXfrcq
+Received: from outbound.qs.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-2d-100-percent-9 (Postfix) with ESMTPS id 0BD353002C97;
+	Thu, 31 Dec 2026 17:18:53 +0000 (UTC)
+X-ICL-RepId: 01a2cd1c-9c0c-71af-8627-d31db110889f
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798737536; x=1830273536; bh=CGFpxvkTzPjWr/mM2z9BYwA14KTcZz6hL2POajem/2w=; h=Content-Type:Mime-Version:Subject:From:Date:Message-Id:To:x-icloud-hme; b=g2sXfrcqMGlH01AHmYlN/0CYV/MnPKo763GfB7CFX+T9rVEBMlos/Atc7T+O2Bq0/wg0u3Z4cXGzS3+5bnpQ4RZasauCYZtjk8B7Gj0jSYmj9oz17/1G06vqdYzrPEb7jH5wQCpQjz+6a1/gMLR4Nwq0lFIJZAHnI/2+js/3EMG9w8EY7BVPEn9MI5A8JHjHuQSfPyGDxWJ6Wkd+7yFiw852yfz3d0ufT09H6zF+TzJnaDy5dLDIH4ltIsz/NjSLp2zOfinsju1jW5s4BrtnDTI2QnOXj/9FmhsKAgFxP2U1+Lr73iZbOAW1q4+VMb3w+x22H4e25Qv7zXV3ywSSNA==
+Received: from smtpclient.apple (unknown [17.57.155.37])
+	by p00-icloudmta-asmtp-us-east-2d-100-percent-9 (Postfix) with ESMTPSA id DBF2B3003CD3;
+	Thu, 31 Dec 2026 17:18:52 +0000 (UTC)
+Content-Type: text/plain;
+	charset=utf-8
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -122,52 +53,172 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/9] media: qcom: camss: Fix data-lane check
-To: Bryan O'Donoghue <bod@kernel.org>
-Cc: Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
- Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org,
- phone-devel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261222-msm8952-camss-support-v1-0-a709c141d393@mainlining.org>
- <L6LGf1EKpr26k1OVl59WtbQEfUr7CHnj5WgY967laQN3kRjHhbTDh67MdX-Qb2MLITDyz66PcSQ1UTH_VBalAg==@protonmail.internalid>
- <20261222-msm8952-camss-support-v1-4-a709c141d393@mainlining.org>
- <a752cfc2-4247-4b25-8c1a-514940d36e81@kernel.org>
-From: Muzaffer Kadir <muzafferkadir@mainlining.org>
-Content-Language: en-US
-In-Reply-To: <a752cfc2-4247-4b25-8c1a-514940d36e81@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.300.60.1.1\))
+Subject: Re: [PATCH RFC 1/3] entry/sud: add PR_SYS_DISPATCH_TRAMPOLINE_ON core
+ plumbing
+From: alexanderjarnold@icloud.com
+In-Reply-To: <87tsjt4c4c.fsf@cartola>
+Date: Thu, 31 Dec 2026 12:18:41 -0500
+Cc: Alexander Arnold via B4 Relay <devnull+alexanderjarnold.icloud.com@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>,
+ Andy Lutomirski <luto@kernel.org>,
+ Borislav Petkov <bp@alien8.de>,
+ Peter Zijlstra <peterz@infradead.org>,
+ Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ "H. Peter Anvin" <hpa@zytor.com>,
+ Kees Cook <kees@kernel.org>,
+ Oleg Nesterov <oleg@redhat.com>,
+ Elizabeth Figura <zfigura@codeweavers.com>,
+ Paul Gofman <pgofman@codeweavers.com>,
+ x86@kernel.org,
+ linux-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org,
+ linux-doc@vger.kernel.org
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <2D40C169-6CCE-4574-B88B-29A2EB7AC49C@icloud.com>
+References: <20261231-sud-trampoline-v1-0-450f07bf57c2@icloud.com>
+ <20261231-sud-trampoline-v1-1-450f07bf57c2@icloud.com>
+ <87tsjt4c4c.fsf@cartola>
+To: Gabriel Krisman Bertazi <krisman@suse.de>
+X-Mailer: Apple Mail (2.3901.300.60.1.1)
+X-Proofpoint-ORIG-GUID: xqjJYtmAzLUCb9uXHwuxEFsa5-FsMFZc
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDA2OCBTYWx0ZWRfX+lptxlv5qz7f
+ oOaW6sCG12sRgeAkw5Eh8gHc6amh0V7UBVic6/jFPwth4vuxfoULf0Oguqbn5I7s2SbmHNUHmSG
+ 1xgh+Q3pga5E+YoSw3hKtAdnwepS6Vsjubb44R/rPRA/4NJ6Gqof3Bm6rnzFagX6Tq7WBz+EHq/
+ MX5O/6gIJaqZzZH7BfIgPG2rfgA5GLQMqhpZay60Xd5wnTDdHXnDN8DutVstbkYkqx8ru6/Ejb+
+ yexFO+Kx7Ht6HnVIi/s7cUVG4tyh75tCtaKi9eWz4A6zsASqLSjcw95O0AZdcA/Aud6YGSbTJlU
+ MKBOBE0B3ml1rs7Uo6cmN3Q/05e8+kOovGExSXq9YO5YodAhzd7sTZczJJbUUM=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDA2OCBTYWx0ZWRfX/XP6SJ5qN2tf
+ 0TsMD8r0BzuAxF1CbF3CMxkQM237kt+KQX9eNLuAgmnagqOj+/bVdwjDI4l3Gy/Wb7XRpmZoRZ/
+ 5ufvG83LL96ZgKnEfxmXVtcFQ7tpU+M=
+X-Proofpoint-GUID: xqjJYtmAzLUCb9uXHwuxEFsa5-FsMFZc
+X-Authority-Info-Out: v=2.4 cv=XeYcX455 c=1 sm=1 tr=0 ts=6b368e7f
+ cx=c_apl:c_pps:t_out a=bsP7O+dXZ5uKcj+dsLqiMw==:117
+ a=bsP7O+dXZ5uKcj+dsLqiMw==:17 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=x7bEGLp0ZPQA:10 a=HmMFWD98CSUA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=Lz8lNifEoAKVmCoaIBl5:22 a=50o8XvzfaAj-AnhJYp_H:22 a=VwQbUJbxAAAA:8
+ a=v3ZZPjhaAAAA:8 a=lE5p0aozc_fSu8YoRAoA:9 a=QEXdDO2ut3YA:10
+X-JNJ: AAAAAAAB27GZPCIkJqYwbHdq0wcH92P5/9xU7jL7b9HBTGBM676nT5+el2/+HjiAKC/Epj
+ 8e22w5L/9lDEW4JNGyGlsTtoiz6iXsUPHUNOIbz7fQwhqPS2zlXOinlJ0M+6bz3FCjIJMs
+ OcLhKwS9Z38RTP1hO5iwm7RlojQSqTgAN3tUIGbPB0qd0YNpjPP/1CKCVXPoPZcBfLAhP3
+ aWugr7eSwu4/gKGZCmGNWBX7+qRGHB30RRpHnuCRnIFweieNofRyWWv9W8fQdCnhKoYiU4
+ dU63a9kYsi4Miak9ggaT+mV4WD6WkE8hAIpjZf9qpRsRdqsFJkp8bJU3JLM6s//0Fqayg3
+ 34S+1+gX0c9fRJqY8jHY9BlCJcCkrCrHLwO540DNw1w8XiK66Th+gDqSVEIIz/dnzGBcGa
+ 6b/2GC5gg1U6uhUAa1/rD1uAFkWYisOvh8O3C+Z6BJhGhdxbWkKDpq5c4Amo3q8xwud0kq
+ tXrn8r7oYXhSSzW0GeOdB7F3cMz0As3iH9uWsloQc76yJTkAKprzcs6CHHZhoMPdXzjakf
+ m5ShkA61qXPJ0+pQc2SDpR8P3cJirJT++mOz6j0SrtQs8BoRUbLClfECjwN260oJkwI6XJ
+ yoRLwZ/n9LNtY/8viNotmsCxmSjhZXsLoVXR9BHH8EER/WQTutbeiZdFMArjFfSdXzIJa4
+ CzNQZKb4yONCB2ERDt1Ggn5Q2QFWZxIOTydJcftJsi1WnpnAlDk+jq/5VQJ3UzIgRLj5K9
+ ES+R2UFA7U9t7M8az/tZUF5qIDiQx7CzV3UeiNLRH1iJzwYhfPdCj/+JGMHdFdblinICY2
+ vFWKY/Og3xB8X2/AIC24AL72FyXERKvcvxuAr6t6ZGihqGG63YoOvE3CcR8Iqya5q0G4SG
+ 1U9btNtrxWxDYOpMG7uJDPPYCsIAaDI7EMfJXQ4LayKWGNOjFW3h1TUzBRiI9FTNeG2PFX
+ nUBgYkZKhskt0RTbITLqgmI7UsAf8C7X3Iu8qsolyXugUP1QkPeuQWvV1QoyrOci2xgTyk
+ fVv7izIIgpUs0PnMHFwSxxJ9mFhH7K4izNKaZynCGK6jxb1xoZH94tt+/0Kq+OOOyfhFd6
+ /1kTozeZ7TOOCXXy5LlYorGO/BI5V7YLTM9TsgHfkWH2CqVpYvywqrezK/RtMOmppKI8Vq
+ +or6irRe0dKnxtlXul76KPusRQHKdM765Ai04pXatmJdLtBZnbj4URE37m0W0EmeadLlV4
+ DaBju79lBUxN/KYwKpd+kXUaaYsYNVep9X5pa5GcE2ToqwCSrAjCtpd66bxl+4oiEdUlXt
+ wZO0osJpSzs9h3Z+2B1czL+FRICCijZEQmVYKuid+faoF0JK5auQU4tFJfTy6bqPGPqDie
+ RaXlHfpMyj7BgOKPFeLOivf1CjIl2J4t3M/cji2iZ11CxpFDXganQwl84TrDLeOJ5Rd3ce
+ 2TYPwsBVbBdWDTLK7i/eS1mHbWVMWt22OwC0HvSF8OQhoZYlk6FK3ODXsA7+Aue65gzYPz
+ cGA/NcLJvG6PBVs7APqfBPzwXecUpOmgHXETrNr2KX+cMny+sL9RLPjyJJkHmkLlpSv0Xc
+ 8oYUGLQw==
 
-Hi,
+Hi Gabriel,
 
-On Thu, 31 Dec 2026 11:36:26 +0000, Bryan O'Donoghue wrote:
-> On 22/12/2026 08:16, Muzaffer Kadir via B4 Relay wrote:
->> From: Muzaffer Kadir <muzafferkadir@mainlining.org>
->>
->> Some devices can use lane 4 in data-lanes.
-> This commit log needs more detail.
+Thanks for taking a look!
 
+On on_dispatch: you're right that it looks wrong there. I added it =
+because those force_exit_sig() paths happen after syscall_trace_enter() =
+was already skipped, and without on_dispatch set, PTRACE_SYSCALL emits =
+an unpaired syscall-exit stop on the way out. That's a pre-existing edge =
+case unrelated to the trampoline itself, so I'll pull it out of this =
+patch in v2 (and can send it separately if it's worth fixing).
 
-Thanks for the review. This is on v1; I sent v2 on 23 December with
-improved commit messages and fixes for some issues 
-raised by the Sashiko review:
+On fast SIGSYS vs. a trampoline: FPU/AVX save/clear is the biggest chunk =
+of the ~1.5-1.6 us entry cost, but not the only one =E2=80=94 =
+force_sig_info()/get_signal() still takes sighand->siglock, =
+queues/dequeues a signal, saves/restores sigmask, runs =
+rseq_signal_deliver(), and pushes a full rt_sigframe onto the caller's =
+stack (which on Windows x64 has no red zone and can be near a guard =
+page). Also, skipping FPU save on a SIGSYS handler would silently =
+corrupt caller vector state if anything in the handler touches XMM, =
+whereas an explicit opt-in trampoline entry point skips all of the =
+signal machinery cleanly and lets Wine handle FPU/fallback itself (and =
+avoids rt_sigreturn on exit).
 
-v2 of this patch:
-https://lore.kernel.org/all/20261223-msm8952-camss-support-v2-5-840b98d8183a@mainlining.org/
+On eBPF: that could maybe cover a few pure read-only calls like =
+NtQueryPerformanceCounter, but not general Nt* dispatch =E2=80=94 most =
+calls need wineserver IPC, blocking, user-mode state, or exact error =
+handling (for example, the The Finals regression Paul mentioned was =
+spamming invalid direct syscalls). Wine also runs unprivileged, so =
+requiring CAP_BPF wouldn't be workable on typical setups. A generic =
+trampoline handles both valid and invalid calls with no extra =
+privileges.
 
-> 
-> ---
-> bod
+Thanks, Alexander
 
-Best Regards,
-Muzaffer Kadir
+> On Dec 31, 2026, at 12:02=E2=80=AFPM, Gabriel Krisman Bertazi =
+<krisman@suse.de> wrote:
+>=20
+> Alexander Arnold via B4 Relay
+> <devnull+alexanderjarnold.icloud.com@kernel.org> writes:
+>=20
+>> From: Alexander Arnold <alexanderjarnold@icloud.com>
+>>=20
+>> On architectures with costly signal delivery (such as x86-64, where
+>> SIGSYS setup_rt_frame() saves extended FPU/AVX/AVX-512 state and =
+calls
+>> fpu__clear_user_states()), Syscall User Dispatch (SUD) incurs =
+~1.5-1.6 us
+>> of kernel entry overhead per intercepted syscall even when userspace
+>> avoids rt_sigreturn() on exit.
+>=20
+> Is the overhead solely from setup_rt_frame?  If so, could we have a
+> faster signal delivery only for SUD that doesn't save FPU/AVX/AVX-512,
+> by assuming the signal handler won't touch it?  I'd much rather we =
+make
+> signal delivery faster for SUD instead of adding the complexity of a
+> separate return path.  I understand there are other problems for games
+> with sigreturn but it is not clear to me what they are.
+>=20
+> Either way, I was asking Wine devs on another thread if Wine could
+> implement their critical Windows syscalls semantics using eBPF. If =
+that
+> is at all possible, having SUD call an eBPF hook instead of jumping =
+back
+> to userspace would be a cleaner approach.=20
+>=20
+>> static void trigger_sigsys(struct pt_regs *regs)
+>> {
+>> struct kernel_siginfo info;
+>> @@ -46,6 +62,7 @@ bool syscall_user_dispatch(struct pt_regs *regs)
+>>=20
+>> if (likely(sd->selector)) {
+>> if (unlikely(get_user(state, untagged_addr(sd->selector)))) {
+>> + sd->on_dispatch =3D true;
+>> force_exit_sig(SIGSEGV);
+>> return true;
+>> }
+>> @@ -54,6 +71,7 @@ bool syscall_user_dispatch(struct pt_regs *regs)
+>> return false;
+>>=20
+>> if (state !=3D SYSCALL_DISPATCH_FILTER_BLOCK) {
+>> + sd->on_dispatch =3D true;
+>> force_exit_sig(SIGSYS);
+>> return true;
+>> }
+>=20
+> =46rom a quick look, this looks fishy.  These checks handle
+> unexpected values in the SUD variable and the case where the pointer =
+is
+> invalid. Both cases are a bug in the application and not a dispatch
+> attempt.  Doesn't make any sense to set on_dispatch here.
+>=20
+>=20
+> --=20
+> Gabriel Krisman Bertazi
+
