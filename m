@@ -1,68 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.63
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798723107;
-	b=rKB1JdiT9llEKIp69GdyML7KSJg8TLtHd+ESJcYPqkBzIOlDJgKqfRrbkaqIfP3Gp7LZ
-	 m7+8Jx1RikPJPNyhvyE9/ja7vAWHo74XpoDgL7RqkEB58pWmxfELnE/B/B2rpT0ewiU1W
-	 P/O3IWGJDHrE1e5HEoeuW6/EglPGhvExKqvyi1guYNVkDjhTu9ujxU4kUteEDaO6qnCP6
-	 eHkwwPyVz5QCv8n1R27ZRqIZYlXuLc15WtBTHRoEfkzNEHct8jD2BlpOh33+mifOjE8eZ
-	 KgA7BWxwTliuj+m9wdJQ+LKkW9LjFES++sTHS4uljfXJSwFsZKzjXVVJlpN1a5lME2Q==
+	t=1798723148;
+	b=X+JGhDYbIXZxhI9KdvuJaj5hfW/FLWSy60Ujhzgkm4AojWzvbMGLQx6kGzut/5Nvf/BR
+	 y7INDrJPeWNC/ge28CVpSBiwjtHMk/9dUUQ7yQ01GNEAGOhparSOL/zWocvLT2hnazaXK
+	 k3Fyah5Bb9Y6UDIaMka4yrCGpbBk3y1Jp+8NtVzIY9H2QfgOcbHvwCN1p+mehAUXxQvo6
+	 TrXIbC5nZ+ROChQk+ErlYNwOKgRbJAnwfUYBVfjOzFf9rmdkInB1m2sM65HDYb8+cKemd
+	 i060bxCy+grAjhG2XhTaTDVdfCNULd9vFUML02tByLr+1ire3bHDUg1u9jy56EgTZiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798723107;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798723148;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ZP0sVCq+g6x4sLtxk6rAprPLjUxoW99A+G1pFdS989A=;
-	b=Fp9gnkElVGSta03pMIljt1IZ/tMWObaD8zheMqV3UuUcNHfrJHELAOimUyM6zBbVFnOz
-	 0MOlcBLF3tBk5926J6ZC6d72dMvtOw2c4JvcuqT3yJzkkz9RfcxviESwO16cN4AWnlheM
-	 tU9rLtpmfkPqPg0sOuoRuptEOC7EpW8oCH4mk+q9j/zJZuV7MrL6aKIacFe4LW0kCkOGT
-	 uyFIPL2SnxjG9RoAoS9S1KTs6u3po4DfrH0uV5fB2ICLxsHnyHzM6Uo/MOWixA3oRZi5d
-	 wNpqwso3qRIzAcwj2fb5W2+Gke04niZGMPwfzs5QvDw5/UBNc20YZRtNaLdMjUz+HMw==
+	bh=+CjHGAAbBIEDDbUnhIUqf4BPrv8+2iuelPOPNaqxfEA=;
+	b=1saId1UJhUpxmQWq1DpykuT3CM8JjSYKzk+ecGzXe47yCptLPei5X+8blAVevzLjcmsZ
+	 /dVFaUap3Sk1OBhX5eF9o5ZytSrbQNAvKGiG76ooJimsncUBptHKERNDbGr5yG6v8v6OM
+	 y3h5MzXQd0YVwq6PlaQtcRo2EGIj7wUUStY+vdJofLaT+t1hC1Hr39crP7rudUxG+9d12
+	 RJfB5MWtbfRKo4+hTza5U31RyMR5nzpVt8vJGAISybYLVW1el4aehD0iUu1JzIKqryy8N
+	 okX5tRdzmKZRWjaMZfg+7Fb8wht6OP0IDJAIqdsT4UC9tIQA/aLQGC5g/ub+pfzBXDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hitmux.com;
-	spf=pass smtp.mailfrom=hitmux.com;
-	dkim=pass header.d=hitmux.com header.i=@hitmux.com header.a=rsa-sha256 header.s=default header.b=h0l9Ts3K;
-	arc=none smtp.remote-ip=115.124.28.63
-Received: from out28-63.mail.aliyun.com (out28-63.mail.aliyun.com [115.124.28.63])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wu38FES6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7050F606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 13:18:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7050F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hitmux.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hitmux.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33007606A31F;
+	Thu, 31 Dec 2026 13:19:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hitmux.com header.i=@hitmux.com header.a=rsa-sha256 header.s=default header.b=h0l9Ts3K
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=hitmux.com; s=default;
-	t=1798723098; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=ZP0sVCq+g6x4sLtxk6rAprPLjUxoW99A+G1pFdS989A=;
-	b=h0l9Ts3K0fGEuogPY81lsgU9/L8A2Gag9KQuz6Twh42cX2ef6Q8KU2e2+9q1pDtMmMviv2epBCERiXuuHSCmxmYR/oQYjjfH5D6Q51V4xoc08JNaFfyMP0nh/EpYuQMTqaTrjf+0NjPG0N6bdGTzLK4CPe+E0piCqIYYjWHyVv+YGdURrpOJ16slx3PwTrZ//2E8e9Tx98c2kSEXZaGdhUVg4cCSblKqVX3srtYOa5Yd6/11xR8vtOorrNqbB5XyMzSPwhiAlF5+wO+oSpyOk/mDuLIbzjYD2LM+AAhT1hJMPjdSRqKDJ42u20Nhx76D8wjXwatV39MshabA42bUTA==
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1278297|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0860147-0.00560132-0.908384;FP=13680202191651481830|1|1|1|0|-1|-1|-1;HT=maildocker-contentspam033024148021;MF=ck@hitmux.com;NM=1;PH=DS;RN=14;RT=14;SR=0;TI=SMTPD_---.kaRzqIG_1798723092;
-Received: from hitmux.org(mailfrom:ck@hitmux.com fp:SMTPD_---.kaRzqIG_1798723092 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Thu, 31 Dec 2026 21:18:17 +0800
-From: Cao Kai <ck@hitmux.com>
-To: Vlastimil Babka <vbabka@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Dev Jain <dev.jain@arm.com>,
-	Hui Zhu <hui.zhu@linux.dev>,
-	Hui Zhu <zhuhui@kylinos.cn>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Zi Yan <ziy@nvidia.com>,
-	Harry Yoo <harry@kernel.org>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Cao Kai <ck@hitmux.com>
-Subject: [PATCH v2 1/2] mm/compaction: skip no-op list reorder in move_freelist_head()
-Date: Thu, 31 Dec 2026 21:18:01 +0800
-Message-ID: <20261231131803.567383-2-ck@hitmux.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261231131803.567383-1-ck@hitmux.com>
-References: <20261231131803.567383-1-ck@hitmux.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wu38FES6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A43C61F000DA;
+	Thu, 31 Dec 2026 13:19:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798723147;
+	bh=+CjHGAAbBIEDDbUnhIUqf4BPrv8+2iuelPOPNaqxfEA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Wu38FES6D294xme7aywpvWXjNxsUVztPutijhAshydF3yjAkMLRH5n5lp6Kca2+Ba
+	 axYUbyD0rr6gFRwufwQNVtmDo8OYrV0fXN8PdAGjxI1r7FUwgG7r6r+uAjVTBW7/Ea
+	 EXuboji6Us5tPtK3+f/u4aP89BfNaHwuwuVYNl+MCeNp9UODX1X4HphpPgF4ks0y93
+	 3ZPJWpyNsPNqW5dZBgMm8lHBIYk5xdtNjFp6asKtu3JPSok2iV3w360XSsYED220US
+	 YFsHG5Il3ebypa9Ay5tI0zyvZ/5PekF/qKfEl2jy9VqaClF5TxRqhEHaPeGRSRf+KP
+	 LYJVziLtFb44Q==
+Date: Thu, 31 Dec 2026 13:19:00 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Adrian Arjoca <ardox@axos-project.com>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
+ Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+ linux-input@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/4] HID/IIO: Support Shinetech ASUS HPD sensor and
+ harden hid-sensor-prox
+Message-ID: <20261231131900.381a36ca@jic23-hlaptop>
+In-Reply-To: <20261230133840.35156-1-ardox@axos-project.com>
+References: <20261230133840.35156-1-ardox@axos-project.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,66 +62,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-In fast_isolate_freepages(), when the reverse scan over the
-MIGRATE_MOVABLE freelist exhausts the list without breaking and no
-fallback high_pfn candidate was found, freepage points to the list head
-sentinel. Passing that sentinel to move_freelist_head() on a non-empty
-freelist fails the list_is_first() check, so list_cut_before() cuts the
-entire freelist into a local sublist (transiently leaving
-freelist->next == freelist) and list_splice_tail() immediately restores
-the exact same order.
+On Wed, 30 Dec 2026 14:38:36 +0100
+Adrian Arjoca <ardox@axos-project.com> wrote:
 
-Check !list_entry_is_head(freepage, freelist, buddy_list) inside
-move_freelist_head() before calling list_is_first() and reordering the
-list. This avoids redundant pointer writes under zone->lock and closes
-the transient false-empty window on the freelist head visible to
-lockless free_area_empty() readers such as __compact_finished() and
-__zone_watermark_ok_mt().
+The discussion on v2 and how to handle some of the values needs to resolve
+before this can move forward. For now I'll just take a very quick look at this
+version.  Right now the scheme really doesn't present the data accurately at all!
 
-Instrumented on linux-next (next-20261221) under fragmented order-9 THP
-direct compaction (2500 MiB of MADV_NOHUGEPAGE anonymous memory with
-alternating 4 KiB MADV_DONTNEED holes to drain high-order
-MIGRATE_MOVABLE blocks, plus pre-seeded tmpfs/pipe allocations to
-populate non-movable/reclaimable freelists) in a 16-vCPU 3 GiB KVM VM
-(5 runs per workload), the non-empty head-sentinel path triggered as
-follows (avoided no-op reorders / locked order scans in
-fast_isolate_freepages()):
+Thanks,
 
-  12 THP threads (64 MiB each) + 4 slab/pipe churn threads:
-    4,054 / 51,342 locked scans (7.9%, across 43,866 calls)
-  16 THP threads (48 MiB each, no background churn):
-    6,464 / 41,900 locked scans (15.4%, across 32,468 calls)
+Jonathan
 
-Signed-off-by: Cao Kai <ck@hitmux.com>
----
-Changes since v1:
-- Move !list_entry_is_head() check into move_freelist_head() itself per
-  Dev Jain's review. Audited all callers: move_freelist_head() is static
-  with a single caller (fast_isolate_freepages()); move_freelist_tail()
-  is only called from inside list_for_each_entry() in
-  fast_find_migrateblock(), where freepage cannot be the list head.
-- Replace shorthand benchmark labels with self-contained 16-vCPU
-  workload descriptions and explicit ratio definitions.
 
- mm/compaction.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/mm/compaction.c b/mm/compaction.c
-index b4031348a..6cfc3e063 100644
---- a/mm/compaction.c
-+++ b/mm/compaction.c
-@@ -1482,7 +1482,8 @@ move_freelist_head(struct list_head *freelist, struct page *freepage)
- {
- 	LIST_HEAD(sublist);
- 
--	if (!list_is_first(&freepage->buddy_list, freelist)) {
-+	if (!list_entry_is_head(freepage, freelist, buddy_list) &&
-+	    !list_is_first(&freepage->buddy_list, freelist)) {
- 		list_cut_before(&sublist, freelist, &freepage->buddy_list);
- 		list_splice_tail(&sublist, freelist);
- 	}
--- 
-2.47.3
+> This series enables out-of-the-box Human Presence Detection (HPD) on
+> laptops equipped with the Shinetech ASUS FHD webcam sensor hub
+> (3277:0059), such as the ASUS Zenbook S 16 (UM5606GA), and fixes several
+> general issues in hid-sensor-hub and hid-sensor-prox uncovered during
+> bring-up:
+> 
+> 1. Filter HID NullState out-of-range sentinels and fall back to Ordinal 1
+>    fields when top-level fields report zero/invalid values.
+> 2. Patch the 0-based enum logical bounds in the Shinetech 3277:0059 report
+>    descriptor to match its 1-based firmware values.
+> 3. Validate logical bounds, signedness, and alignment in hid-sensor-prox.
+> 4. Initialize a default low presence threshold (1200 mm) on probe and
+>    system resume when firmware leaves it at 0.
+> 
+> Tested on an ASUS Zenbook S 16 (UM5606GA) by verifying presence state and
+> distance readings via /sys/bus/iio/devices/iio:device* across cold boots
+> and s2idle suspend/resume cycles.
+> 
+> Changes in v3:
+> - Patch 3: Clamp out-of-range NullState readings to attr->logical_maximum
+>   for HID_USAGE_SENSOR_HUMAN_PROXIMITY (keeping 0 for HUMAN_PRESENCE and
+>   HUMAN_ATTENTION) in both prox_read_raw() and prox_capture_sample(), and
+>   update the commit message accordingly.
+> - Patch 4: Use pm_runtime_force_suspend() and pm_runtime_force_resume()
+>   for the system sleep PM callbacks to avoid redundant suspend/resume on
+>   already runtime-suspended devices (keeping the runtime PM callbacks
+>   separate since pm_runtime_force_*() are system-sleep helpers).
+> 
+> Changes in v2:
+> - Drop the pending buffer locking patch (already addressed by Lee Jones's
+>   "HID: sensor-hub: Serialise synchronous read teardown under data->lock").
+> - Add Fixes tag to the Ordinal 1 / NullState patch and restore block
+>   comment formatting in hid-sensor-hub.c.
+> - Clarify in the commit message that out-of-range NullState readings are
+>   reported as 0 in IIO read_raw and buffers.
+> - Use guard(mutex), devm_mutex_init(), dev_dbg(), min(), early returns in
+>   PM callbacks, and express sub-meter unit resolutions in mm in
+>   hid-sensor-prox.c.
+> - Use full legal name in From and Signed-off-by.
+> 
+> Adrian Arjoca (4):
+>   HID: hid-sensor-hub: Support Ordinal 1 fallback and filter NullState
+>     values
+>   HID: hid-sensor-hub: Fix 1-based enum bounds on Shinetech ASUS HPD
+>     sensor
+>   iio: light: hid-sensor-prox: Validate logical bounds and handle
+>     signedness
+>   iio: light: hid-sensor-prox: Initialize default low presence threshold
+> 
+>  drivers/hid/hid-sensor-hub.c        | 384 ++++++++++++++++++++++++----
+>  drivers/iio/light/hid-sensor-prox.c | 287 +++++++++++++++++++--
+>  2 files changed, 600 insertions(+), 71 deletions(-)
+> 
 
