@@ -1,54 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798696122;
-	b=hooo0Fh16rk21Xm6j0yi7CjtCESYvyIdUpZGRNDI/LY4n9fw8omwi1BNmXf/5L1c7jZj
-	 2F/PCalaXuw5X4v2MnRiLseW4xjtYb2QyEX+0rSOm9OXRiTJuTu9xw2Y/0Vp36G/P+WeG
-	 PbZf/8oXcmuR45eZAyKT9J8d6K182PmxRA10LrtrEBKrJmdzJw1MUsWdD8t9K+AIPQUCZ
-	 jD8OJkyZeWyfqnhwGQLjmqB902xHArHXPvn7H0R1e8CQs82ar5lizBpVg1a6Z5vzH11zc
-	 Z/nDT4i8M7BIxUCgMe8uYAjx/6QfG+YxZBbL1UlfJns5w7yaPDbnoLbqqw8Fs9X4EDQ==
+	t=1798696171;
+	b=ZxyX5U/wIAlz8qwXcB6+1nEdGgF8RMSblVAop+FkliEZdQwY9mN0wQhBS34lNUVrE3ML
+	 4HY9lsbVU+wADDyek7E6QOVYxdq0jp+mHKKjcEjMPtUDzOLk9cCuA3Q6flw5yRvzM8p72
+	 A9MfGuzmiCw+YhYQTzcxcSJzmLpFkvawZZ/ZH3vKnicpNzMke8WjIut1Re6/L5EtvXf0K
+	 H5VtuPY1EHiQvcgNulD+kar2Tjo/XZxLOCB2yTqcMn/qJemntDwBI/oQPQnvMJ//GwG+O
+	 ttMYT982N5YaHuxJFjyXW7zM90fawLrAVQCt/z5xeWLxRL6LmbUPhmT5mR/x60soppg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798696122;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=DEO/sB6IoH9+lyqRZQ0f58p7Hq1r3mnclJWVupfs75M=;
-	b=v+Qwb0hBFgTrs/JDeAOKcOF1vMffof6Vk7+jxPc+Ic+66yFylg20cgNmbdNlcNr3kmrP
-	 s00JHMZPWXwCORfOAh1tMBQM5NXqyIAmPXQNqIXVhG6jPV22zDobwCcvFehJl3M8J0OtS
-	 CNZsHjoixOhhv3yuai+zMInP7ofSd2hXfRTvgnrVRO09G1PnmCmccjWe5//O/LcwbyE7i
-	 rCtqydyO8GUgWKWoZhFK9ZNV9ziIvvoFbeBPahr8dM54OMDU0iLIDc4rfGwQWuWUxr4P7
-	 JGKXYKXOdnXpz4HgxDfbZXvFeYDnxPFbNE7NSFoBHF/AsRITgcHcquOM+HpiTtPF4Gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798696171;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=/AMmxXYKZNMdc+Ub+4i8bv04ex3T18TyviemLRSKEm4=;
+	b=KPcKMoa0+kdyQ/9ZB1+xtkefz7dTT5X79L10L/iGyGIQWXHgDWddKBwQD+WNcAZKCojC
+	 /2vA7uNG8moNGDVGjozpMftBILyGmS3PumkFzWj06MVa7Xq6oy8+uWddTceWY9ilXGkRU
+	 ArUWa1ugV+kgl3xRorehaep/WSZVScvTf3euZMeBm4ivLMgn/4XrIGhqBR+5VYfoExd6c
+	 3UYFSagLZ7lB1SfQ3NBuXCY3QQKB2Pc0k6VezKCKS2ZwE2itFSx+pmwsKJ5JbB9Alepoz
+	 PkytUaFDknaPpinCheAE/JS4MPxsE9FeZDg5vJZ+VDAEHlPuvjkDkBfvQktih5FEkYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HkZjy+wh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UKueRx1c;
+	arc=none smtp.remote-ip=209.85.210.200
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B49A5606A31F;
-	Thu, 31 Dec 2026 05:48:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C0D5606A684
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 05:49:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C0D5606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HkZjy+wh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83FE31F000DA;
-	Thu, 31 Dec 2026 05:48:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798696122;
-	bh=DEO/sB6IoH9+lyqRZQ0f58p7Hq1r3mnclJWVupfs75M=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HkZjy+whdPt1ScUk3vmwYfhz95tKWyQH1pXSydR5q4ADuZbbhwBSBzYdtayh/0qIq
-	 pYwzup75OTf3upp2qxbCvlo4TQkIfNfoOWunoQMhaRT2t0SkekEHt3aJG2xb5jmRW4
-	 3f9V7LW3VRWD5JcN2lffpqJDFz86VpAMrY6ZsZn1D0nU3oETz2t8Si5Hvr2GiyoxMA
-	 X/PSJO/90mn8I7FGrOKcubQP0UEW8NwSX2H+1wV+++edBI7koQ0n4ZNv8TOjGOqJVV
-	 wPPVNaspJ5tLPMobSQuzN7fcCcwNKn5m0QyIASZClKoMnjdJRqX7pI+leNP5FMNhO/
-	 MS8iEQB6/YOCg==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Steven Rostedt <rostedt@goodmis.org>, Mark Rutland <mark.rutland@arm.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/4] ftrace: Remove nothing from a function probe if the hash update fails
-Date: Thu, 31 Dec 2026 14:48:34 +0900
-Message-ID: <undine-1798696114502167013-61eb7a869e2c10c5@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261229022653.1252141-4-sashal@kernel.org>
-References: <20261229022653.1252141-1-sashal@kernel.org> <20261229022653.1252141-4-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UKueRx1c
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8f2aaf759e8so2108317b3a.1
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 21:49:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798696170; x=1799300970; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/AMmxXYKZNMdc+Ub+4i8bv04ex3T18TyviemLRSKEm4=;
+        b=UKueRx1chRh4DPpzO49M3vK5gcK3hwdtFQK+LeNwl/ZpRKkv1y9s/+DmSZAfb6OKJY
+         ykfDTG0rSdsb79cc+zLFFF+pjoH7yJQ40MZH+f7SZYW6BAZXRi5CItROtRLLjWDGl4qO
+         nMRz6iQU0fazkELV6ykVnsswN4GFIr3nCrRt6+QLF5BYRAgG+zb4O6hRfSy9lSNHIB8L
+         1NG0uvNEYiYGkDxzmsSSq7BtLg0KpbF4aOLX1AqSF6lm2n1v7WnVjmknpme4OFXZS5pF
+         5bajFNDqFU9HtYG3ThJVjfRn8vVz/vk86+EEkKA564t9WkTNY7Vcr+OZDAN2ujhGIi9p
+         yhgA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798696170; x=1799300970;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/AMmxXYKZNMdc+Ub+4i8bv04ex3T18TyviemLRSKEm4=;
+        b=xCfdb+tjuS5jkurIgPsVcynHzNgrSkMjd4+5b4DX7+h5Uphu4C+PmdQjhAjBWKQkoX
+         OUNqJV4ySqwO5JVv8H7xoxLVF67csORlfHVn2o0jRbFvY5mHd1LTXvcXWhVYPz+a0kLj
+         U0zhJvE+w9UEjELg1S+D/WDw/0x/5p0r0A/aPvAJTUZTj4jgIpsU8cgn+TFdXgsegMhh
+         rn7aRhQvratoN3jWRxAV+85B1zW3fQzuFWzazYD34SQdN7t1FwyRZfjh2qmGuO/M+Dh4
+         mUnFzuSgQPCbU5yF2tWh6zhje3kvXzwq6SIby9ZVEaWWfRTIUe3vVG+jw0tSEeZc52GG
+         w6Lw==
+X-Forwarded-Encrypted: i=1; AL+hErFjIpUFEEGuhvh2OZisx2R1BXnr0Un19wh1zDxQCpaUqntJWxO8cPbfHjQwzgV5mr+5RXRo+/EnX/Qpz4k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH14F1bSKySKAS9Eyg3NF5ltQGCpdUW9XOa9rWFLAXZb+s9PFu1
+	IqD4v8ETDSllg+fWdierTDRs+TcXOAptEPpe9XwLAOWa2AJjv1w/WLEWwX0x2eRIA5rOL75Qd+l
+	/iRT/3jhRbuq3qAxVC2EgVsRhJg00kLNSKA==
+X-Received: from pfhd28.prod.google.com ([2002:a05:6a00:cb5c:b0:8f2:2634:200])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a00:27a1:b0:898:22b4:c8c8 with SMTP id d2e1a72fcca58-8f274c0c3cbmr23917888b3a.2.1798696170109;
+ Wed, 30 Dec 2026 21:49:30 -0800 (PST)
+Date: Thu, 31 Dec 2026 05:49:29 +0000
+In-Reply-To: <20261228-amd-usb4-rp-no-msi-v3-0-d97ed5239f2a@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,102 +78,52 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261228-amd-usb4-rp-no-msi-v3-0-d97ed5239f2a@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261231054929.3641867-1-rathodpriyank@google.com>
+Subject: Re: [PATCH v3 0/3] PCI: Disable PME IRQ in D3 on AMD USB4 tunneled
+ Root Ports
+From: Priyank Rathod <rathodpriyank@google.com>
+To: "Mario Limonciello (AMD)" <superm1@kernel.org>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, Mika Westerberg <westeri@kernel.org>, 
+	Lukas Wunner <lukas@wunner.de>, Marco Sousa <marcomsousa@gmail.com>, tglx@kernel.org, 
+	mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com, 
+	x86@kernel.org, linux-pci@vger.kernel.org, linux-usb@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, 28 Dec 2026 21:26:52 -0500, Sasha Levin <sashal@kernel.org> wrote:
-> unregister_ftrace_function_probe_func() ignores a failure of
-> ftrace_hash_move_and_update_ops(), which allocates memory unless all
-> functions of the probe go. The functions then stay in the hash of the
-> probe and are still traced, but their references on the probe are
-> dropped and their data is freed. When the remaining functions are
-> removed, the probe is freed while it is still registered. With failslab
-> failing the allocation in __ftrace_hash_move() for the second command:
-> 
->   # echo '__x64_sys_set*name:traceoff:5' >> set_ftrace_filter
->   # echo '!__x64_sys_sethostname:traceoff:5' >> set_ftrace_filter
->   # echo '!__x64_sys_setdomainname:traceoff:5' >> set_ftrace_filter
-> 
->   BUG: KASAN: slab-use-after-free in is_ftrace_trampoline+0x4b/0x110
->   Read of size 8 at addr ff11000110588d68 by task python3/422
->   Call Trace:
->    is_ftrace_trampoline+0x4b/0x110
->    kernel_text_address+0xad/0x110
->    __kernel_text_address+0x12/0x40
->    unwind_get_return_address+0x52/0x90
->    arch_stack_walk+0x116/0x170
->    stack_trace_save+0x4a/0x70
->    kasan_save_track+0x3f/0x90
->    kasan_save_free_info+0x40/0x50
->    __kasan_slab_free+0x4e/0x70
->    kfree+0x195/0x500
->    release_probe+0x1bb/0x220
->    unregister_ftrace_function_probe_func+0x954/0xa20
->    ftrace_trace_onoff_callback+0xb6/0x180
-> 
->   Allocated by task 395:
->    register_ftrace_function_probe+0xf8/0xdc0
->    ftrace_trace_onoff_callback+0x114/0x180
-> 
-> Return the error before the references are dropped and ->free() is
-> called. The entries that were taken out of the copy of the hash are
-> freed as before.
-> 
-> Found while analysing a report from slockdep, a static lock-order checker.
-> 
-> Fixes: eee8ded131f1 ("ftrace: Have the function probes call their own function")
-> Fixes: 7b60f3d87615 ("ftrace: Dynamically create the probe ftrace_ops for the trace_array")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
+Hi Mario,
 
-This looks good to me.
+A few things I noticed while checking v3:
 
-Reviewed-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+- Patch 1/3: portdrv also binds to switch Upstream/Downstream Ports
+  (e.g. inside USB4/TBT docks), and pci_save_state() does not check
+  pci_dev_is_disconnected() or PCI_POSSIBLE_ERROR(). On a surprise
+  unplug after pci_pm_default_resume_early() while current_state is
+  still cached as PCI_D0, calling pci_save_state() in resume /
+  runtime_resume will snapshot 0xffffffff into saved_config_space and
+  saved_cap_space.
+
+- Patch 2/3: pci_pm_resume_noirq() unconditionally calls
+  pcie_pme_root_status_cleanup() -> pcie_clear_root_pme_status() before
+  pci_pm_resume() -> pcie_pme_resume() runs. Since portdrv doesn't set
+  DPM_FLAG_MAY_SKIP_RESUME, dev_pm_skip_resume() is false on normal
+  resume, so any PM_PME latched during sleep while PMEIE=0 is cleared
+  in resume_noirq before pcie_pme_reenable_interrupt() ever sees it.
+
+- Patch 2/3: when a no_d3_pme_irq port suspends from D0 with wakeup
+  enabled, pcie_pme_suspend() calls enable_irq_wake(srv->irq) and
+  pcie_pme_suspend_noirq() then disables PMEIE without balancing
+  disable_irq_wake(), leaving the shared port IRQ wake-armed across
+  sleep.
+
+- Patch 3/3: pci_set_acpi_fwnode() already runs in pci_setup_device()
+  before pci_fixup_header and device_add(), so setting no_d3_pme_irq in
+  a HEADER fixup (with pci_pm_init() skipping pme_poll) avoids touching
+  pci_dev bitfields concurrently with sysfs / kacpi_notify_wq after
+  registration. Also, the quirk currently runs and clears pme_poll even
+  when CONFIG_PCIE_PME=n.
 
 Thanks,
-
-> ---
->  kernel/trace/ftrace.c | 17 +++++++++++++----
->  1 file changed, 13 insertions(+), 4 deletions(-)
-> 
-> diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
-> index 9655423bfa245..f2cc36186182a 100644
-> --- a/kernel/trace/ftrace.c
-> +++ b/kernel/trace/ftrace.c
-> @@ -5741,15 +5741,24 @@ unregister_ftrace_function_probe_func(char *glob, struct trace_array *tr,
->  
->  	mutex_lock(&ftrace_lock);
->  
-> -	WARN_ON(probe->ref < count);
-> -
-> -	probe->ref -= count;
-> -
->  	if (ftrace_hash_empty(hash))
->  		ftrace_shutdown(&probe->ops, 0);
->  
->  	ret = ftrace_hash_move_and_update_ops(&probe->ops, orig_hash,
->  					      hash, 1);
-> +	if (ret < 0) {
-> +		/* The functions are still traced and keep their data */
-> +		hlist_for_each_entry_safe(entry, tmp, &hhd, hlist) {
-> +			hlist_del(&entry->hlist);
-> +			kfree(entry);
-> +		}
-> +		mutex_unlock(&ftrace_lock);
-> +		goto out_unlock;
-> +	}
-> +
-> +	WARN_ON(probe->ref < count);
-> +
-> +	probe->ref -= count;
->  
->  	/* still need to update the function call sites */
->  	if (ftrace_enabled && !ftrace_hash_empty(hash))
-> -- 
-> 2.53.0
-> 
->
-
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Priyank
