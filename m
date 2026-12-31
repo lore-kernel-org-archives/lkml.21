@@ -1,52 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798706975;
-	b=JmtpSFJJZ/KPIxO/faX8gKF7Lm5wlFbW2XF3nVT5Vm6sl/rj/6K30XHGzuF5yQxe6Fem
-	 SPDUTyN2QRZw1p8J/xvjX783k5OT1Q775kqqSKhg3JzwXXC6pe9srwNzYl9jjo0qFaGrx
-	 rg2QGMyuszmKgO5ebBcXhDFOj0aIa8TEh7S9N6YNTHwmVy0qphy/k26Jzbc0zYz6RfyfT
-	 kOn7VJhbE2xhId6d35aOoawJMNXLE5t85fZpFqEp8WAG/STYmqPR1ac8c8KslWZ+Zt9Ls
-	 fBOiYm4ht2PXa0dPGKEaKVpeOMusXCmDDKOcm8u4zU7od545wyogH7+sx/5vX9reEAg==
+	t=1798707058;
+	b=QPqhJDMywVdKD4n0ToIEc9fUeqcRh/nQ9zmDmQWXDYw6BtIynYmgDT5puZAzAKhL4oF9
+	 HI8qQDtkqvBXOxHZkGyNhEdcuRKyd7NPG9GkWV7k2LJAsr4I1S1wgtd006DJd/iN9HjLd
+	 XWd2RPFEocAzcptGnYqbUsWhw2y9IiptZwD41weBB+YC1ETlTzt0CmqnISgu/f0ppqFOa
+	 5fjTtI1iTeTMauciiGs51Hwzlxfg+z+uvTpY47Tc/gFEx0zbpQFbo9JSyNcMslkXqjmc6
+	 LqEfBnAla23ycVQbqMX/MzLKDVGbBsbcXeVsTp8Wp+UsR383vD9smq1IuoSO1T9MUhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798706975;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=2LTcDgXmLs0WIB0evkMCnJZH35367goa73AzJD0H/18=;
-	b=cSngEPlilOLQ954ZDbo/31ChvRyAPRFASxKe+yTtmuVEoU27fcxIsWJ5L7H8d8XJXxYi
-	 1IZ+ojX6M5+KTYUKhnV7B94K/tEGHj9teeX6rtc405ny4XMBru+MHEIrIttBAPZ7RlrRL
-	 cvN5F6OBsqOnPlGNbbi0BJ2zCXBN1h9oWh4cOqdZnGQCTa2XTkcNXOz1iLlMrWyZjwFhQ
-	 KaRUOEjuvW4J4iikQZy1AV4b2Xhr2F4RosN4Flpg3nZY6gsxheeDTmDiGaiJd2fFVRIDj
-	 Jl6A3t7aU+zwB8OlLzANLZ1czbDaARrn5kDF88WPgD9AytWT6HA4u66Hh45VSQzRCvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798707058;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=/EY8ox30EEteY7oXmUkMVkMR+SOG+8pd8TEomAn2mR0=;
+	b=4lPaWgvNPnI1/85SMuN1vHy6nrmPSRd2Q43F7Ywepa19+9VaNjxF7+Dskeudql5lI96x
+	 F93V8PcTk7pIbVXXsyyO+LIL0YB/00Ex88CaR31WWRarWlNux0rGxvWzlYiryp8wUWq6H
+	 eLz4FWFInLy70TDai5ZmBQVYu8PZcoE3IJ7t/0mbxrzYhDvxzlohbVSfC1n47MpDKS3yk
+	 Oy4ktUXC1HkBpItM6ynQi9xrqFxpUD8E/kgoBaEQGr1pNJlD5OihgOky9yzlJ3/A5JO4J
+	 S13/2APoMnlUuoJ4AOHqWAoGWnikKLPNoOg593HXMKtC/mrUCMIzorIBQ3pV2XrEGxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UxJWiclp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VHrrZh6B;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E00EB606A683;
-	Thu, 31 Dec 2026 08:49:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C348606A683;
+	Thu, 31 Dec 2026 08:50:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C348606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UxJWiclp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E11961F000DA;
-	Thu, 31 Dec 2026 08:49:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798706974;
-	bh=2LTcDgXmLs0WIB0evkMCnJZH35367goa73AzJD0H/18=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UxJWiclpoG/zG0xBFjXRBbpZB6Kb+Wgc/UIzI8gPgxm5NHP5cvlrJsUBlmm8vh2Pl
-	 DYn6huR8Yi+nCjWVMYNtWnbZKlaq+SVTRSl0bWsF31xavsdCG3zcaBXROV0E3r5wYn
-	 Gc82xJXtMlAfMlm5tb7Jfg29h+OefRvAL4MCnRDc=
-Date: Thu, 31 Dec 2026 09:48:49 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Peter Schneider <pschneider1968@googlemail.com>
-Cc: linux-kernel@vger.kernel.org, akpm@linux-foundation.org,
-	torvalds@linux-foundation.org, stable@vger.kernel.org, lwn@lwn.net,
-	jslaby@suse.cz, Salvatore Bonaccorso <carnil@debian.org>
-Subject: Re: Linux 6.12.124
-Message-ID: <2026123121-clubbed-conjuror-f375@gregkh>
-References: <2026123028-amusement-survey-0212@gregkh>
- <2026123052-passably-asleep-5e84@gregkh>
- <9db68607-0c52-45df-8c3c-1a08ca0c342b@googlemail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VHrrZh6B
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=/E
+	Y8ox30EEteY7oXmUkMVkMR+SOG+8pd8TEomAn2mR0=; b=VHrrZh6BDVD/EPH+BE
+	W7vufFzTKY8MXYkPswbk1mGAN7d0OthLxpkPY7ajF0DorHhE04ebMiiWI9RI45U9
+	B0HNxSqPows3spD0NZVbRsLcnLISxj6Wck0OX30CABcV+W65FpOnFGc1NFX5DOMl
+	2sSU3C0PX+fDqqHd6+t/eA8y4=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgAXnuVmFzZroofANQ--.56367S2;
+	Thu, 31 Dec 2026 16:50:47 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Leon Romanovsky <leon@kernel.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] RDMA/nldev: avoid NULL netdev deref in monitor error logs
+Date: Thu, 31 Dec 2026 16:50:45 +0800
+Message-ID: <20261231085045.2923988-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261230085538.GH20225@unreal>
+References: <20261227095433.1926044-1-zihengw03@163.com> <20261230085538.GH20225@unreal>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,87 +63,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <9db68607-0c52-45df-8c3c-1a08ca0c342b@googlemail.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PCgvCgAXnuVmFzZroofANQ--.56367S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrZrWfZr1DAw17WryUJr45trb_yoWfKrcEkr
+	y7Zw1Duw48AF40kan5KryavrykAr4vywn5twsrXr93tr95XrykurZYgr1IvF17ZFWYkF4Y
+	9wn3u34akFya9jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IUUxpntUUUUU==
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gdHl2s2F2cG2wAA3J
 
-On Wed, Dec 30, 2026 at 06:46:42PM +0100, Peter Schneider wrote:
-> Am 30.12.2026 um 14:32 schrieb Greg Kroah-Hartman:
-> 
-> [...]
-> > But for those odd users who still rely on the older
-> > LTS releases for some reason, here's some releases for these issues that
-> > you are now free to upgrade to in order to feel better (you can just
-> > ignore the other few hundred unfixed CVEs in those trees for some reason
-> > just fine allowing yourself to stick to these old kernel trees, so hey,
-> > whatever makes you sleep better...)
-> I would hesitate to call Debian Bookworm (kernel 6.1) or Trixie (kernel
-> 6.12) users "odd", especially because I am one of them.
+Hi Leon,
 
-They are "odd" in that "why have you not upgraded your system to the
-latest version of Debian already?"
+On Wed, Dec 30, 2026 at 10:55:38AM +0200, Leon Romanovsky wrote:
+> Please reproduce this on an unmodified kernel and return to us.
+> Note that rdma_nl_notify_event() first checks whether the netdev is valid.
 
-Seriously, why not?
+Thanks for taking a look.
 
-Sticking with older versions of software has never been recommended, and
-these days, it's even worse than ever before.  The older the base
-system, the harder it is for patches to be backported properly, if at
-all.
+Just to clarify the code path I was looking at: rdma_nl_notify_event()
+checks the network namespace (device->coredev.rdma_net) at the start,
+and fill_mon_netdev_association() / fill_mon_netdev_rename() still
+return 0 when ib_device_get_netdev() returns NULL. So the window would
+only be hit if a driver concurrently clears the port netdev via
+ib_device_set_netdev(dev, NULL, port) (for example mlx5 or hns_roce)
+while rdma_nl_multicast() fails with -ENOBUFS.
 
-I've always said that, nothing new here.
+I only have software RDMA (rxe/siw) in QEMU and do not have access to
+such hardware, so I cannot provide a reproduction on an unmodified
+kernel. Please drop this patch, and sorry for the synthetic test in v1.
 
-> I had the impression that the reason why LTS kernels exist is that at least
-> all fixes for very serious CVEs (i.e. those with either RCE, or LPE
-> triggerable remotely via typical web/mail hosting software stack) are
-> backported to those kernels. If not only by the upstream stable kernel team,
-> you and Sasha, then at least in cooperation with disto kernel maintainers
-> for distros known as "rock solid", like Debian and the RHEL familiy (OEL,
-> Rocky, Alma).
-> 
-> If that is NOT the case, please educate me: are there any such serious open
-> CVEs (RCE, LPE) in uptodate stable 6.1, (6.6.), 6.12 which are neither fixed
-> in stable nor in distro stable?
+Best regards,
+Ziheng
 
-Because we do not know, nor do we dictate, use.  Some people use these
-older kernel trees in systems where they _DO_ keep them up to date with
-the latest bugfixes that affect them (case in point, Android).  Remember
-you only use a small % of the overall kernel tree, AND your usage only
-means that a small % of the fixes for that % actually relate to you.
-
-So if you do rely on those older kernel trees, you "know what you are
-doing" and so all is fine and good.  If you don't, then always use the
-latest LTS kernel, OR the latest stable kernel release.  I wrote about
-this years ago here:
-	http://www.kroah.com/log/blog/2018/08/24/what-stable-kernel-should-i-use/
-
-As for "unfixed CVEs", here's the latest numbers that anyone can get
-today from our vulns.git public repo (remember, we are the only CNA that
-does all this work in public.)
-
-	$ ./scripts/strak v6.1.197 | tail -n 1
-	Total Vulnerable CVEs in 6.1.197 : 863
-
-	$ ./scripts/strak v6.6.167 | tail -n 1
-	Total Vulnerable CVEs in 6.6.167 : 653
-
-	$ ./scripts/strak v6.12.124 | tail -n 1
-	Total Vulnerable CVEs in 6.12.124 : 487
-
-It's up to you, as you know your use case, to determine if those unfixed
-CVEs are relevant for you or not.  If you don't want to do that work,
-great, just use the latest stable release in which all CVEs are fixed:
-	$ ./scripts/strak v7.3.11
-	Total Vulnerable CVEs in 7.3.11 : 0
-
-> Because if that's the case, then there is absolutely no point in having LTS
-> kernels at all, and you should declare them EOL immediately, and tell users
-> to update to the newest stable kernel available (now 7.3, next week probably
-> 7.4.1).
-
-We always tell users to update to the latest stable release, nothing new
-here.  Again, see what I wrote back in 2018, which mirrored what I have
-been saying ever since we started the LTS kernels, decades ago.
-
-thanks,
-
-greg k-h
