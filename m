@@ -1,73 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798720646;
-	b=S+1e5lO7tyaqHS8npFs0F4fK7QHijZsH21Lkyb43OagNu67AX+eYHurNgWFX1+kw5YLf
-	 93Uipm2yUj3uJQbd04i6rExwCL+k0IMNcKm2OmURKFY1YnloiQPyTKwhNoYKbPp83KvXN
-	 zB2OrzGnDTyW+y7xqOMW8L9DFZdpGbIxntg8ThUjBRuaqihYS0NYBuf6AGKfTYouKBNPD
-	 9pOiuSxGwQjQZFu82gCERFZXOvZc86FSBhGgmot04XA0lw7r1nbxrc91tEBXhx/DUP80I
-	 Y2pKH7pCZ0JvNi6/zOTVTj12gcIlPpZdDz0+LLkBzwQ0MDiijZ6u1ye38EaLWsXNUqg==
+	t=1798720647;
+	b=XTsziRlSXtcIfr6L9zdDeIXcJuEer+1zaDGl14Xb6fSKHSDhX1IHdEEGfeK+X0nI9PeV
+	 7zyOo1iyp691TMM2iGWA+HepmTSViAOxbUEhLyE6kUz+coPMlrUlRtdqr8BO+sAOOQyB5
+	 QLx5qhgrHI4KFPxZYdwE/eEggqNl8i6HYVfh0lWyfioTdwaZTerY6wP7pz7UyiHOuM+CT
+	 QnN/6lovDZddHyV/eyyXEoa6ZG1KcOAoFQmyEOvYCUtY5HUOnqWioIreX3CzqI6YYtI0b
+	 MQAlHWtKSugd9xHfbkf4Gke+C6Y5W+6cEy7FLN+XUSaCB1y179gIwfCLi1OhGxivJ9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798720646;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798720647;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=6IiQtdDxtT/Y3BQPdGXnF/fsmoegpLLtl7VW4OPrNws=;
-	b=C7Xq5CEMjtQEfafxuQEh2xjIKKShC+1qTgsBQSnnGxgdNmm9kW6XInJqHqUdMUnebvv5
-	 HhxDCOKd1hpQpGPRJH4hCTuznWoHo4Zd0LZCc4cBPJhGBkFfWLlVlfL7qviroF7UyULdf
-	 +F1wMlfo43ydQ5aaS7m6ycVDY9UmctXfimU+U1DVHWrVwuIagjNv5pmCoK8nBg0Z6zT6L
-	 wUysErBwpT+IOczguZHfcEV650Pa5etrScU1HwoowUMIx+ra4pK7uOMMtVBWmBtp+kVbK
-	 pn3nzJjRP5vOMixDAYlgnmvBnJGkTehcoAM+yyo73oy7wXcF/o7nG9Lb1aMRfotW41w==
+	bh=aL9i+Hl4bBFnDIlUfUv+IMbNXq/95+bH7PaxKQffAEo=;
+	b=pqNXdo4Wq+co3qHLr4SRrDjWj99yNlKvr+Gmkdmsq7UBYei/ST3uDD5kyNv3dUe/6vLL
+	 I4btDa32BTeMwiRlXah4rc26lG2J00Y/9aY6DQk2t68NT89fJkFaGqKUXkpJZ3lta7NU8
+	 6ibgrVubLUOUYs8dBLSPftnVpCDphJsTlmrxiXGo9ozHj662yiRmxi4QmBjyak13udKly
+	 +CDGz1Gp8nfqFZopVn7cpZC0uEZzoCKqxC1zhsAz8UVqVDkYbGK1iLTHRKJ40GKOt5mXt
+	 MaXGu5HZIY5fkQWdG+6VsQ8TEEK08Tyt2kaW2u8tA7QSv/qR8wiPwiVjmC90C25REMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=n8RkbCNM;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BxQdKLVQ;
 	arc=none smtp.remote-ip=209.85.128.69
 Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51D01606A68C
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 12:37:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51D01606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AAFB606A69A
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 12:37:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AAFB606A69A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--smostafa.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=n8RkbCNM
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bf34cce4edso28071645e9.0
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 04:37:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=BxQdKLVQ
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bc1c59895aso52898275e9.1
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 04:37:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798720645; x=1799325445; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1798720646; x=1799325446; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=6IiQtdDxtT/Y3BQPdGXnF/fsmoegpLLtl7VW4OPrNws=;
-        b=n8RkbCNMNX9ad/szMGXjfFsmrPDIy5wxeBaYS4bJX686uTTY7XBPGIKPOzFdzDNIe/
-         Y0ocVSs59o5IjXXt44JA/B7nG0smjUaUwbvp4L4Foz+QrRALkjkNV2dZxg1djpBhqffM
-         gZ1vVrZLsHkGuiqRtYfuK/uiKF9CU2LsgEVdWf0Y4tS0I52KZDduDxEzDA8RArEBb+zg
-         C7hwPD/mr7Y0Of/8Rg56swIz48WWybyJkvNq3uHYf1r49Sghn23MbT00tNKFuHzoEBEr
-         ulWELQbLnkXFj7PMjvWBzC/+s1ce2DpQTtkCZiH5r+gqhw0DjvGry2Hxr/ZxDReoF1vB
-         X4TQ==
+        bh=aL9i+Hl4bBFnDIlUfUv+IMbNXq/95+bH7PaxKQffAEo=;
+        b=BxQdKLVQFltSPJobDm6znC6iBFzwy3YEAA9viAwcuAA4Xnema2+HZfKaIrCtB7HwiJ
+         6ZtYP1yuJXyKjq4S4/BSQkOrWxsDOM2ZAn//qPaRGIfJlkg2YGpTCtLX6dx9P7at132T
+         jOVGgCyS/lWGlM9rGZZJEw+cnjWwdv2Ew8FRYanp4gKV7XEFMeK6Nj0kJ9C7DgZz1DlU
+         6myTZPRo+zJNUp4VMG1KiVs5Yt7CRxQxXUg6RrzzkXxjJcJ80GGXyaJwJvxkDJFhPiKh
+         6qn2vTHhzz2ruSbp5Marm5KuQ35LUXELoEZC9URyB0yR57bacLW8fJo2kx5/YA+WdSdj
+         NUiA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798720645; x=1799325445;
+        d=1e100.net; s=20260707; t=1798720646; x=1799325446;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6IiQtdDxtT/Y3BQPdGXnF/fsmoegpLLtl7VW4OPrNws=;
-        b=fGme53T3Xt77B0m7zitWwEj/Sc8DQFCxyg7jnDUxxfUx/mv1RYqulwavDpljPRQX6+
-         P3L+lplutbSyg8dA+BCIkYHcap6My0oxIJv0zgT1/e7XavrR/ehQX/93tTJHKR45z7Cs
-         zve6fnqYl3OT16md7F8y/h5qEhRRuATBU+Ca0cprwI8+qWqFaEAIEYJuQzwsAfK8Ysit
-         4HiR6uOzhnnkUzsc94TbFQhgE97ACcrNrXVIJX4L0qBK1Vw5Ce6LB1Q9JdLcD04PHGJT
-         BjqNmGOiO/f71++HtUTdIYV1k9MkZVz8/OINdEB1dLBCt042S/bIEOwBAbwLWQlhsYk8
-         brNg==
-X-Gm-Message-State: AB4q+uErhcdMZhkxSG0YG+2FsSSRa/dMg0nKXiadcYkdYBWyy7YXHxea
-	9XGyw7QkwsaMPYCwlCY9XHqQoISbmm6+tJV4GMvtnAK/Y0Tb7ffqSL1vg/vlgIITtNbTvPjvaqL
-	k49C2DDwDbFG4hCMaAjkp4zfMGKqvIM81kerWOc23IN1rS65Y0FGaOMUesWirPc74MHvlpVFiqJ
-	qfi12RLFA9G+LDtC7A5WSlZPh4GXB0GPI0JGUyq5mNy7aJ4bDb3zrMx7w=
-X-Received: from wmsl6.prod.google.com ([2002:a05:600c:1d06:b0:4bd:c0c0:2cd0])
+        bh=aL9i+Hl4bBFnDIlUfUv+IMbNXq/95+bH7PaxKQffAEo=;
+        b=QqBgqShQVWKOrj0EcjESf4bOk9/hYv+2CGhq0M12/WryKuJ/vpd1bN62Mcd6y4wnR6
+         n1ZlTaH8r8pOn5K29v0J4JgvM//tRZW20H9xvrfHhdmLg1dSPOFlBMmmyQ/T4z9C6ojN
+         G1svtVj7ESu37Lu6JGDPFfMM3Q9qUBMj9mSDKuj+yr75zy4Uj5VgITtqHQvTMqaSaut8
+         l+eWAKChCaO9lcst/X07YcYGB6ip4zb5E3j2tfM8SGEFJt5eMDQ4Q/87a/MMNEx+cBuq
+         D1hbnVrjlMxH/2pWmbQvjqcBdhiGLJN8ILE+1Xg1QbqnY6VJzgopaMibgFRS3/rH8/yq
+         qrVg==
+X-Gm-Message-State: AB4q+uHKIeBV9WjzS/FlARFMhFmafJwQuOH+iTegu8FPvNi8jTqgGa2B
+	gk7F6N59mLQCNO66gHXbs/bHSab6HDFncYjpWrfXTvVQQhu5//fUDwjYrMiB4OuVQNp2MozQ8PW
+	xE2enhtCrDBqSBm4/VuOejpOSNZFjO52kOJSEIyBEDasQrnA458doijqMKYQU+kHsGNgs1uT88w
+	/E8ka38Z98jN1Ivd29VDntSggPmiaK+VGrfqIuS+UDX4H0EU5XJcAWlwM=
+X-Received: from wmbz1.prod.google.com ([2002:a05:600c:c081:b0:4bd:c349:9520])
  (user=smostafa job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:8b74:b0:4bc:549a:d53 with SMTP id 5b1f17b1804b1-4bdcf8958e3mr424777485e9.5.1798720644449;
- Thu, 31 Dec 2026 04:37:24 -0800 (PST)
-Date: Thu, 31 Dec 2026 12:37:12 +0000
+ 2002:a05:600c:4e91:b0:4bd:b6b5:6a33 with SMTP id 5b1f17b1804b1-4bdcf8bd5f0mr480454505e9.7.1798720645429;
+ Thu, 31 Dec 2026 04:37:25 -0800 (PST)
+Date: Thu, 31 Dec 2026 12:37:13 +0000
 In-Reply-To: <20261231123714.2399307-1-smostafa@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -80,8 +80,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261231123714.2399307-1-smostafa@google.com>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261231123714.2399307-2-smostafa@google.com>
-Subject: [PATCH v4 1/3] dmaengine: qcom: bam_dma: Take a PM ref at remove()
+Message-ID: <20261231123714.2399307-3-smostafa@google.com>
+Subject: [PATCH v4 2/3] dmaengine: qcom: bam_dma: Do not touch remote BAM in remove()
 From: Mostafa Saleh <smostafa@google.com>
 To: linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org
 Cc: linux-arm-msm@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org, 
@@ -89,56 +89,52 @@ Cc: linux-arm-msm@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org,
 	Mostafa Saleh <smostafa@google.com>, Frank Li <Frank.Li@nxp.com>
 Content-Type: text/plain; charset="UTF-8"
 
-bam_dma_remove() calls pm_runtime_dont_use_autosuspend() and
-pm_runtime_force_suspend(), which on a BAM with its own clock disables
-bam_clk, and only then writes BAM_IRQ_SRCS_MSK_EE and terminates the
-channels, touching registers of a block whose clock has just been
-removed, causing the board to reset.
+Unbinding the crypto BAM through sysfs on X1P42100 resets the board.
+bam_dma_remove() clears BAM_IRQ_SRCS_MSK_EE unconditionally. For a BAM
+that is controlled or powered remotely the register may not be
+accessible: the clock and power of the block belong to the remote side
+or to the consumer of the BAM, which is why bam_init() already avoids
+every register access for such a BAM when the DT provides num-channels
+and qcom,num-ees.
 
-Sashiko(Locally) also reports, it then calls clk_disable_unprepare()
-on a clock that runtime suspend already disabled, which can trigger
-"already disabled" warning in clk_core_disable().
+The write is also unnecessary. On a remotely controlled BAM the driver
+only ever sets per channel bits in the EE mask, in bam_chan_init_hw(),
+and bam_free_chan() clears them again. Both run on behalf of a
+consumer, which keeps the block clocked while they do.
 
-Hold a runtime PM reference across the register accesses and the
-channel teardown. Once the hardware is quiet, disable runtime PM with
-the device still active and drop the clock exactly once, balancing the
-clk_prepare_enable() in probe.
+Skip the write for both kinds of remotely managed BAM, using the same
+condition as bam_init().
 
-Fixes: 7d2545599f5b ("dmaengine: qcom-bam-dma: Add pm_runtime support")
+Fixes: 5172c9eb89d4 ("dmaengine: qcom: bam_dma: add controlled-remotely dt property")
 Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Tested-by: Tyler Baker <tyler.baker@oss.qualcomm.com> # Nord Ride Embedded
 Signed-off-by: Mostafa Saleh <smostafa@google.com>
 ---
- drivers/dma/qcom/bam_dma.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/dma/qcom/bam_dma.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
-index e62e411dc8f8..a500e518e149 100644
+index a500e518e149..ed2261b5520a 100644
 --- a/drivers/dma/qcom/bam_dma.c
 +++ b/drivers/dma/qcom/bam_dma.c
-@@ -1403,12 +1403,10 @@ static void bam_dma_remove(struct platform_device *pdev)
- 	struct bam_device *bdev = platform_get_drvdata(pdev);
- 	u32 i;
- 
--	pm_runtime_dont_use_autosuspend(&pdev->dev);
--	pm_runtime_force_suspend(&pdev->dev);
--
- 	of_dma_controller_free(pdev->dev.of_node);
+@@ -1407,8 +1407,15 @@ static void bam_dma_remove(struct platform_device *pdev)
  	dma_async_device_unregister(&bdev->common);
  
-+	pm_runtime_get_sync(&pdev->dev);
- 	/* mask all interrupts for this execution environment */
- 	writel_relaxed(0, bam_addr(bdev, 0,  BAM_IRQ_SRCS_MSK_EE));
+ 	pm_runtime_get_sync(&pdev->dev);
+-	/* mask all interrupts for this execution environment */
+-	writel_relaxed(0, bam_addr(bdev, 0,  BAM_IRQ_SRCS_MSK_EE));
++
++	/*
++	 * Mask all interrupts for this execution environment. A remotely
++	 * controlled or powered BAM is left alone: it may be unclocked, and
++	 * bam_free_chan() already cleared the per channel bits of its mask
++	 * and reset it if it is powered remotely.
++	 */
++	if (!bdev->controlled_remotely && !bdev->powered_remotely)
++		writel_relaxed(0, bam_addr(bdev, 0,  BAM_IRQ_SRCS_MSK_EE));
  
-@@ -1428,6 +1426,8 @@ static void bam_dma_remove(struct platform_device *pdev)
- 
- 	tasklet_kill(&bdev->task);
- 
-+	pm_runtime_disable(&pdev->dev);
-+	pm_runtime_put_noidle(&pdev->dev);
- 	clk_disable_unprepare(bdev->bamclk);
- }
+ 	free_irq(bdev->irq, bdev);
  
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
