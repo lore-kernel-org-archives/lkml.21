@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798739305;
-	b=W7BYZneUcVlUHQU+bWr1EAij2fKKQCZuFluqzGhcc9L9VruJF+pkxD6gyNAqHOU7QayW
-	 0r7xjUflOfyMPvR9wsncoyYbnH/1NmTEed0J1GzgmP9xuwJ536NobbV92L3fWV3cC4bkV
-	 Tddm1fUhgui5UHaSI5xzEuVbzt8sqBScq7hNt3jMniogVN5zYF1eM3/x+nvrtCFQ728HI
-	 o9i0WkfPEdHFi8YiVWbWsoZZvR2B8ghsTb+6ZJHpdc8RAFCRAme+NwsoxJqCQQl5ZpMYN
-	 BHmQF3zCBzngGmWtzaW6wIwUmOth/ZYKW+a6qXPTO+8f5NCdLA15kf729lssuvYK5gw==
+	t=1798739344;
+	b=g2fFgr/sFvijNv0qT+/kYsmYthNrwdB+GLkuypumX63ORcqKcW8S2vUWMGgL9cr61OtN
+	 aL9jcyEFJ6MQfj7w55pB29Twfo20pTcBvK/cR1s5iZyvqoLsQEd+UxOHBu/6PmA5+wpGw
+	 5ZTp48OCm7PH49rPgUbpu0yMN6cqgJ1aVfCvtA3UgzkRDgRnCmDQrpejFptIjPnZegpt0
+	 YZObMLN+jAe8sBaSrOd56rtT27cffC2jdS3J8UALwNNAMX3wlW5zOeDIlT5ZEvdEbIncp
+	 y4GjQ+vMroOuWFlNNa/dAKllf00breWGcjhJjQzP/g3QAKYhisv/bkgrb8DJaV4Rhfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798739305;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798739344;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=izzj9fUCJUxYnyJVmVzexxRa9IkePjsvU0sPiEBpUDQ=;
-	b=U7at0fexqvVFY9vCNTjtTKf9CyFQjlNKru5iW380CQB1S9GYBBmrLuAa4mB2c7nYH+BI
-	 ruPHdCdUfzLneepk7oBz5t7R0YNwgn+mt7PRQOsUtFlQy7DCJBd+tN4FuMO7RArzSslBd
-	 qa26ULMups7VW9mISCzY7NjvqNaVgevK+ImmSzOn/Eq96j2JyzSbabzpwDzo1lXKSJzxn
-	 0St4ii8DDp1K6+/r1zdApvq3gpYDsQmRLiO6xIis1OKa2WRFjfZt0v9MWKhsvtYqtemYo
-	 GgTSFHR+WCF7uLyZWJeqTEuorjp+l14i95sXMo895eyveM39oG1sBgcOMMuZHzd0zSQ==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=tNjGcH/nZSElRpeDp+bZhDc5C9kpufXIXa5XCRmR9tI=;
+	b=AD61m0kNZ/E4XgAjslqN/sTQDCwfd5TNtbdosuWtDN8dZTiupv7tbe5Mq4K/71KhZH6f
+	 KKFWnyqzd9cHCPtZyIj4BSrqTZvs+VVlM3qkG0TQyJx2kc7nkmB2QrNiTadydqSoGIXOm
+	 2G8+ndQ1y6dv66dFP8VA+FwCauL1DwAhcPvG4AGpL+IJFXX26u3ksQzckX52J9XrBbWvR
+	 lx5m2+Nd9+dKMNc4pRYeVMUIPIXxA76fpNJc5jPf7mMXExwOmzOMp0JSq7MgyKnJMQJyV
+	 ieBQRYsH3SEMGQ2u7Qv6cyKCBUsnnC9NHorLvnl7nfBhqMs8YasbIMoIS8Oc6n5Je4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q6DSYwJa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O08lFNoP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC105606A31F;
-	Thu, 31 Dec 2026 17:48:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 196E3606A686;
+	Thu, 31 Dec 2026 17:49:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q6DSYwJa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81E741F000C4;
-	Thu, 31 Dec 2026 17:48:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O08lFNoP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09C4C1F000D1;
+	Thu, 31 Dec 2026 17:49:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798739304;
-	bh=izzj9fUCJUxYnyJVmVzexxRa9IkePjsvU0sPiEBpUDQ=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Q6DSYwJasbG8KydVS4W78XMdIR3sF+WeJb9kFRko9yM/qTp7kaogX53PQDLeGa+H1
-	 aM2YBzmWJw2meUu/ORiwEpheOTYWifLIAMb+KbzUaUGWQ1Gby7EPPAGJLGotQ8+eG0
-	 AykguMDe2nYKlLTeJh6d6CuHl2497Uui4PEwcMtwjqmu/AynLCCv1i5CDBkFtCWDaD
-	 kZ3PlT/xI44oo0d4NEYPT3LehnVHiFuRgIzCKFTTd4bzlFJcqDQdpB4e9JOgT6BG1j
-	 n8uW9ZfCD90IfaWaK9iYlq/eb/hWTsn7+U1PyHgK0AWeSkTZtUPWkU+cuA7nf4a7PM
-	 DY8LQqqzLSs4A==
-Date: Thu, 31 Dec 2026 17:48:16 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Joshua Crofts <crofts@kernel.org>
-Cc: Luciano Nery <luciano@lucianonery.dev>, ariana.lazar@microchip.com,
- vidhu.linux@gmail.com, dlechner@baylibre.com, nuno.sa@analog.com,
- andy@kernel.org, linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH v3] iio: dac: mcp47feb02: fix powerdown state read back
- at probe
-Message-ID: <20261231174816.2effb2f0@jic23-hlaptop>
-In-Reply-To: <8d8bedd8-156f-487a-b42a-f236d97c8185@kernel.org>
-References: <20261229231620.428139-1-luciano@lucianonery.dev>
-	<8d8bedd8-156f-487a-b42a-f236d97c8185@kernel.org>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798739344;
+	bh=tNjGcH/nZSElRpeDp+bZhDc5C9kpufXIXa5XCRmR9tI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=O08lFNoPWwvz2GBhfjWukzVE5SIw76QwUzRMyjuOVEEqBx0/mI7SSlJru5MEe6UpX
+	 Yo9F6nVWwqfUFuqWJ2/SFwDk2f5NHt2a7ynFw8XVfkt3fmmTWIDKQCCN+98NK1sC8A
+	 8GSPTK+egIyBzGzBWjrQPqGaUymgVPWvzg6geYilooJ0cC8d03b9SIAEfL18jBszEQ
+	 G5fG/IyIqkgoJhV6hUxSreIkJJmagsgLK1A+rErTO2rj6bDJLyOo1DF88OzAyPyT+9
+	 vCevuPWMhFb1LtXSr3wvmBmI00ofRBauYyVJfnNEmnwljinLyTKcEITXehpH0feNpu
+	 htRhndE14+rQQ==
+Date: Thu, 31 Dec 2026 11:48:59 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Florian Lohoff <f@zz.de>
+Cc: linux-gpio@vger.kernel.org, Bartosz Golaszewski <brgl@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Linus Walleij <linusw@kernel.org>, linux-mips@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/3] dt-bindings: gpio: cavium,octeon-3860: add
+ cavium,octeon-7890-gpio
+Message-ID: <179873933882.546729.1295003716512692602.robh@kernel.org>
+References: <20261231155618.2201289-1-f@zz.de>
+ <20261231155618.2201289-2-f@zz.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,34 +62,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261231155618.2201289-2-f@zz.de>
 
-On Wed, 30 Dec 2026 09:52:32 +0100
-Joshua Crofts <crofts@kernel.org> wrote:
 
-> On 30-Dec-26 0:16, Luciano Nery wrote:
-> > At probe the driver reads the power-down bits of each channel, but it
-> > derives the powerdown flag from the mode index, which is the register
-> > value minus one. For a channel that is powered down with 1 kOhm to
-> > ground, the default mode, the index is 0, so out_voltageY_powerdown reads
-> > 0 although the output is off. This happens when the driver is bound again
-> > while the chip keeps its state.
-> > 
-> > It can also happen on the first probe after power-on. store_eeprom saves
-> > the power-down register too, and the datasheet (DS20005375A, section
-> > 4.1.1) says that the nonvolatile configuration bits are latched into the
-> > volatile ones at power-on. Probe then reads 1 for a channel that was
-> > stored while powered down with 1 kOhm to ground.
-> > 
-> > Use the register value instead.
-> > 
-> > Fixes: bf394cc80369 ("iio: dac: adding support for Microchip MCP47FEB02")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Luciano Nery <luciano@lucianonery.dev>
-> > ---  
+On Thu, 31 Dec 2026 16:56:15 +0100, Florian Lohoff wrote:
+> CN73xx, CN78xx and CNF75xx boot firmware describes the GPIO controller
+> as cavium,octeon-7890-gpio. The configuration registers are laid out
+> differently than on cavium,octeon-3860-gpio, so it needs its own
+> compatible string. The properties are the same.
 > 
-> Reviewed-by: Joshua Crofts <crofts@kernel.org>
+> Signed-off-by: Florian Lohoff <f@zz.de>
+> ---
+>  .../devicetree/bindings/gpio/cavium,octeon-3860-gpio.yaml     | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
 > 
 
-Applied to the fixes-togreg branch of iio.git.
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
+
