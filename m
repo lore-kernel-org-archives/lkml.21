@@ -1,82 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798712882;
-	b=aIoOBWBnaegBfJVQKBDe0/kYxukniG5y06UAXIDrpozbxqn48pCJkZ80zarjxS05kEoR
-	 asfQooaP1aWEorVk+tCp4UU+gaAjuWKxJfN/Ia91yW22TDzmXMGZDZhMA4XD0PpuThxG8
-	 7kP185vENI0ueF0uYe6kCPlAlhHXeE6ucC9sgzuWHPVj4u9aUbw6fGs8lhVKjSggEbxFS
-	 X0VAdw9vBg/YlD1Q/yB6xer9wlofRp8pkSJ3lPi6MeiOZKgb+FrjxLrJ9gPRAPx3fJ9iO
-	 adDo2XvdjJDurTsbJ9WimUmvEVZKay5xa+wrhPIySIPkpvJJiV/gatFtCyJ0MpLXjYA==
+	t=1798712886;
+	b=krasUsuYJkatq/gGf6oA8Xy/fSGOapj1dv3IwbWsjNI0Oc16HuhJdMqbpQ5dk0t5v1L/
+	 a3Kl4NTYpWznIjODLb2qTbsAEJ0BK/p7z4AFYvPv37JtDdo8zgsMJw/3kUcxoMeonnc+3
+	 sf7PHF5DesnE54+BlsVX6tvai48+Rv1aMWdVCTIPeEBhISd7C5pcBdEq4ia3PTNwUsX4a
+	 CD2YB6+zJTMoL26l7uXge5pF8Pj9rnL4H8ipjE+6ZKIyIliQWRwTmC2bTKtZJDcrERWHS
+	 CWuWyf6rLPZtSF897adwrMXtjfBMudvJR4pX+YyMwr8BK38mJwz4VZk7t2zESLmaXjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798712882;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798712886;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=h9zaAmvibV4DBKbRsQoq5jH8+sQWsJeuwWgvv0HyUWg=;
-	b=GUQeZwFIFBGxH1QlqhdSrHJ+1G0H2oDWaWqi14abc1N+en3QcT4EBLooOY6E/yPz2a6t
-	 plxtife3HVVjt219QbjiWWde2hBq9VgVDl2GcTYLFw18huIFX2hW4QkHfnR6/vzXm4O+S
-	 UuIi6hVdP0mXxirahGy7/S80t2D7bKzYEkohAMU+0V2jl5lcLAMtHeO/HunY+Fnyg1g+/
-	 OJWeT5Lmird5bQDskPrD1dlVwEulTbVKRmDjhty2cOyDOCRiRxQNV6MKbAzVN99BSOOwf
-	 puUAClSoNAKYWNgsMi79/ppTATmrs9Cd5aR2D+2Zwit3HUwjGXI3JGP+4lNuMnF2RNQ==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=35GnlGuflTMtOxbz1cwavb0n1huRMqOVYqcYPpzQ/Ic=;
+	b=ZIIu70n9LQUeKE35Gtr2oyvVlMv4YSy4z/j4KJB7opkVOyCzKoYO4PR91AU13vt3MvDT
+	 w/czBBOWVa0aZB2kMPMxOITOOziGbHH3UmtlA3Woek9PZqgMvQnCEA0cSRfanvc+IQ9D/
+	 R0MNfnFj6dUJSOekqpv7ptZUpHptJKSQarwofOpzbVx0yEg2QR+Y7GADe5oEXI2pd61JQ
+	 ADQvgc9AXO41qRKLioyBx3R2q1ChV+FXOCvQXZOJkn4HfXsyHnN4ecFSL0bg7OVlR4Eji
+	 oY9xdd4+O8CPw/AiM9CGcXB0XyGozN+ROrx1l7odTQgPtsnsjFYHlSqtQ6L8rbRCK+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bytedance.com;
 	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=CfCp525e;
-	arc=none smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=dU2WBOH0;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9862A606A683
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 10:28:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9862A606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB3A5606A683
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 10:28:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB3A5606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=CfCp525e
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f8418cf993so23675105ad.0
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 02:28:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=dU2WBOH0
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3bbdb234b1fso3415281a91.3
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 02:28:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1798712881; x=1799317681; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=h9zaAmvibV4DBKbRsQoq5jH8+sQWsJeuwWgvv0HyUWg=;
-        b=CfCp525eTJe55ZyYt2NZhtHqrml/tx+eAc0EpA09lBke7Y+Xsfjiy0neVVcUMfmKqD
-         S8ncb6USPMHvJMwJFPxUntL8V/vuaPuLMSF5U/rjgJ8n9Zt+oxxGq+27wF/Omp9x9JOz
-         xbEV3Yl239Wb5OmK5JPbfcIOIcb01PbR1btGX5dYgetDe1rtlgvF6puhphGeytr8ASWz
-         mog1taa28Sn57oiObNjsU6qM6Fd7rwZ3V0QdHKHcAV6gX4qnRD/JgeLxif50ZiTXpgtm
-         gHHqsiOVEuZb1XVy8t1oVNyAWsPbms5eJBoqDsJNiqGtwlNctrHeMq6FLVeodZQKs4n7
-         ZoNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798712881; x=1799317681;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=bytedance.com; s=google; t=1798712885; x=1799317685; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=h9zaAmvibV4DBKbRsQoq5jH8+sQWsJeuwWgvv0HyUWg=;
-        b=H7VYjkO4U465P75HI3plawr635cYomLnIRLMM1sV1eeC1s6OhHKww1fJ2qcaCOfwKK
-         TN2rFuLPMlOZhp+sprC9BntHzX5aBHf81MHxGX3WN9ABnLxSLNEjUOIU6UU+/0t8CDpR
-         UJSq92K+DTWoERwxHMXpwkCQqFbyPS1nObZB+pIOVkd2SIrRS5GJHYRw7elt9cHDecZh
-         mUdB0L+Qw7haNXyNZFguWhfMF7er+3WvCJzExCQ9HDxfyUiC9tYWuUp+Cy6atUjdCdVN
-         qtLESaflqt4TQ+MBhD3w65pc7ZKJiMoeS6iGsejQKDqZ+hRDczlkGs5VL4Z80pv6UBI0
-         ZjUg==
-X-Forwarded-Encrypted: i=1; AL+hErHP8Ff/62oJhD4CPEPR8Ispeej0fO4akEBXcJ/x8JQ2Eqss3rQrxjCJ/IPE2qIdHQcmDGrGigAATT84e/c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFSsd4WSmN/A33Ra/nEPWeej0By5GJ2jVZUjRJCTbK309k5mVsm
-	jdEKSz4rZYsGr9Zm5E2UkSpRsB/tU37J0vavOyPwvcUNBZZn1E8m/YSpN7kMW3lqDSg=
-X-Gm-Gg: AZFdTZfDZbdloFiiTJlhG5jLYXjdXhamNeyzF1B9xMkf75JrdLuASgEWQsZUXojAqqt
-	1TpJEYMc2FHt9VsdFTyAyvg2oc1OeAz+hjUB9AKkaQYNI9OCRasG+52ndK5nlRtfJ6vv71fh86n
-	AVBkkVFXh0AIbEafzr1SKqrqqQm4RK2Hs54zDyUYiYtA6+6qPF18LyQl/OPiie3tdcMn0NQ+KK2
-	VXQcKLf3dBEDg3vBkhWni8iC+8j1z9jCZKoY8j/YRCyeZDU6eO/Pt0N7lemS18eHklbPE87QzG9
-	XyX/W4Pt3Ou9SPFLWCZaGX5MH5cc63MboFdn6ZJEAQWFvn1lvd3I4xT2luvC9txpZQf78e/H5I7
-	ol6NhXjDh5+5gCrs7OGlTWb7C2+pT9X1VpCD0gctWxS4YpUZAeU865DhBDOyxHMmZD/F28tFCZZ
-	UC0/6Rgg3A/huvuA2yRFXsoGdE32NTgv3IUPXKc053zqDDgUlzdXdQbb1ziBvTcQWutw246EtAz
-	pjOGD/ko6Mgpm4Ig2xUfwuq6hvAWqxLoeC/CHqDznAI6xRpBhrSMmpSxausKf0HgoO3Cg2oHvjZ
-	Kqe7MgUjvwB5Pfor9+KULZ7JYmKZZDqgp6loCU+kzjUhEh04K1pTugM=
-X-Received: by 2002:a17:902:c952:b0:2f7:70e4:88f5 with SMTP id d9443c01a7336-2f7722f82f5mr236977085ad.16.1798712880815;
-        Thu, 31 Dec 2026 02:28:00 -0800 (PST)
-Received: from localhost ([116.132.239.79])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad16esm248160485ad.60.2026.12.31.02.27.59
+        bh=35GnlGuflTMtOxbz1cwavb0n1huRMqOVYqcYPpzQ/Ic=;
+        b=dU2WBOH0mcSZ1EQen6S/Dv6/DUQhxqUCnlxHYbSiAdKVyXe/WnbFj5zP4bpBClLD6B
+         fyUs3GsTvp2cMuDnkCVgx+gbVgkV+rwsygrgJCfvgbSXhaSC3r+LJ+t8hrHs+eoJpPBd
+         iwinUeT+eheJuidiMDkY3iHys3Ibs66od9rfSDzOOhB4bRO4zfI8JSa+oSHYiXeExDsa
+         KwLde4TTr4aE2o2CKvyH+sH2m+f5qWxAUl56sV0UtTzl6F90mwaqhX6zvBTWHuegVBjm
+         J2z3Op2RAcd0UvgboM1qExRvLP6fD2L9vOzSfrDgKsYAWNdhOJ2K9vo2Om+LfgWapozr
+         EBYQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798712885; x=1799317685;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=35GnlGuflTMtOxbz1cwavb0n1huRMqOVYqcYPpzQ/Ic=;
+        b=h5q3E/XzHDR+JMMnYPmD6bMKIVvHlEPjvEYCywGet08j/jnQ4S6JAgh9eZZ9kzRcjX
+         0Oh8vLL+kNt+zBVZxBGYwj8zn5LXFeFPj6pk4j+vCwPN5zNHaHpyYSX2GLy6Bs8S+FBT
+         AMxGCQnwFhNNHglJiF19CaFfC03t9Cfge1qBHBoRD60k+Wvbifz4SpSNDZayKMShgaUr
+         SYEvmunb1l2ngkqxPhyr9ZhK7jfaUyR5VvfWHjn4wFuC3ml6XUmb11jfKJEIogydaUAv
+         pkTLSyDfSXB6GveGSRyJ84LxP8MgPn6MA79u9CP0bG2/HcDVYiejv1j5LLEpqfw2hgFx
+         aGZw==
+X-Forwarded-Encrypted: i=1; AL+hErH4koGpKYJVSqT5LjQCV7Bv5Q9ppO93NP53fHTpE10HwyE2cdBvgOFbfth8VqDoJlw7CctmDMkb92UvDLo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE3tFHj/N3KpkQfFZd86SnplzFlheWiDrOrT/Cz1QMx5h5c4hre
+	X4xdR3xSWDZeWReRMCgnzEWzX8gQt5OQ/CtqbVrCVm0o4JzkBNN/GuSf8TOJgO1CHq6vpUpoF/H
+	UkBLoduI=
+X-Gm-Gg: AZFdTZexgOXNT9tO4vAXlRlq633UuczRqfX8LeBrmk+Va2Qp08/q/7h53CY18iiuAyI
+	OsysN68Z1Csgn49BWfpKcq5hB294lBoCQncaQ2oEYJ6ogW2flOyjh9ZlXlT0NUNopbYiRvTrM1G
+	MOLXwKx+9RUnC8bcbFmu3F1SDTOfVQK7BaZk4KhikLDbnH3iuhiMyTaNUcoMV21F+kHKkv5lGjl
+	61BXNMq7N0perjBb/UM69bKBcJ++Tz8UFQMy/zZ8a8hSwwActONXNVfL6BwHxN6GwSnXfX+8tSn
+	i8ojah+t2Ds+QNS3K2VtoEasQXCJihi1q+Eai82M4QA9p/j6sVdjcJzKvOqHoioaw1RnlvMvgHy
+	yLKJoUHEycsvYeQC/6/aaucdqfXxCpLUWUCWReITl4lR27D9CRjWeyRLFaQ+L2ZnMpgur+f0+Rs
+	sBGCmiLSm00qkUauWM+1bGVNsvmd1r81WlYl2v4IsHA6qoMIeqIl8ko/SP4dfFvA95W/HX0mCue
+	FIEgFm1zyCdz7YRe9u3gd9y1I0M8xaqwF9beFMcwfe7Fb0i3Y1NnhA68JGlWDMC3D0sLXupABlq
+	YXdSlt2uQKoJuHzuG0R0IFliXzHKujoaufg0dJm9jEfB38X/Gnf8kVKZ
+X-Received: by 2002:a17:90b:1fc7:b0:3bb:8c11:c7ad with SMTP id 98e67ed59e1d1-3bbbbbcb534mr21956475a91.63.1798712885120;
+        Thu, 31 Dec 2026 02:28:05 -0800 (PST)
+Received: from localhost ([116.132.239.219])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9ae221f3esm65075188a91.0.2026.12.31.02.28.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 02:28:00 -0800 (PST)
+        Thu, 31 Dec 2026 02:28:04 -0800 (PST)
 From: Julian Sun <sunjunchao@bytedance.com>
 To: tytso@mit.edu,
 	linux-ext4@vger.kernel.org
@@ -86,10 +88,12 @@ Cc: vlad@drpetric.com,
 	yi.zhang@huawei.com,
 	ojaswin@linux.ibm.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] ext4: fix silent zero pages near ENOSPC under delalloc + dioread_nolock
-Date: Thu, 31 Dec 2026 18:27:54 +0800
-Message-Id: <20261231102756.2988662-1-sunjunchao@bytedance.com>
+Subject: [PATCH 1/2] ext4: do not zeroout unwritten extents during end-IO conversion
+Date: Thu, 31 Dec 2026 18:27:55 +0800
+Message-Id: <20261231102756.2988662-2-sunjunchao@bytedance.com>
 X-Mailer: git-send-email 2.39.5
+In-Reply-To: <20261231102756.2988662-1-sunjunchao@bytedance.com>
+References: <20261231102756.2988662-1-sunjunchao@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,41 +105,118 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series fixes the silent data corruption (zero pages read back after
-drop_caches with no write()/syncfs() or dmesg error) reported by Vlad
-Petric under delalloc + dioread_nolock near ENOSPC [1].
+In ext4_convert_unwritten_extents_endio(), ext4_split_convert_extents()
+enables EXT4_EXT_MAY_ZEROOUT whenever the extent is within eof_block.
+On split failure (e.g. -ENOSPC), ext4_split_extent_zeroout() zeros all
+blocks outside @map on disk and marks the entire extent written.
 
-Two independent issues combine to cause this:
+This causes silent data corruption: under dioread_nolock writeback
+(buffer_head or iomap), adjacent unwritten extents from separate io_ends
+are merged by ext4_ext_insert_extent(); parallel aligned DIO writes also
+share an unwritten extent under shared i_rwsem.  If one end-IO fails to
+split and falls back to zeroout, it overwrites another io_end's or DIO's
+already-written/in-flight data with zeros and marks the whole extent
+written, so the second end-IO succeeds silently.
 
-1. End-IO unwritten extent conversion (ext4_convert_unwritten_extents_endio())
-   falls back to zeroing surrounding blocks on split failure, silently
-   overwriting live data written by adjacent io_ends or parallel DIO
-   and marking the whole extent written.
-2. Uncommitted freed blocks (s_mb_free_pending) are added to
-   s_freeclusters_counter before transaction commit, allowing regular
-   data and non-reserved allocations to drain the physical buddy bitmaps
-   below s_resv_clusters and causing transient -ENOSPC in end-IO
-   metadata splits.
+End-IO only holds i_data_sem and cannot distinguish empty fallocate
+blocks from adjacent live io_end or DIO data in the extent tree without
+adding cross-range tracking across buffered and direct I/O.  Instead,
+pass an explicit allow_zeroout flag to ext4_split_convert_extents() and
+disable zeroout in ext4_convert_unwritten_extents_endio().  A genuine
+split failure now returns an error (recorded via mapping_set_error() for
+writeback, or returned to DIO) rather than silently corrupting adjacent
+data, while pre-IO and written-to-unwritten (ZERO_RANGE) callers keep
+their existing behavior.
 
-Please see the individual commit messages for details and design
-tradeoffs.
+Reported-by: Vlad Petric <vlad@drpetric.com>
+Closes: https://lore.kernel.org/linux-ext4/CAJuH0wCpN=QLvc-XeCst4ZKXCug0YWRMdvNxs+nttQnoT3P-BA@mail.gmail.com/
+Fixes: dee1f973ca34 ("ext4: race-condition protection for ext4_convert_unwritten_extents_endio")
+Cc: stable@vger.kernel.org
+Signed-off-by: Julian Sun <sunjunchao@bytedance.com>
+---
+ fs/ext4/extents.c | 25 +++++++++++++++++--------
+ 1 file changed, 17 insertions(+), 8 deletions(-)
 
-Tested with the reported ext4-full-repro.py script (300 MB ext4, default
-options, 25 rounds) on v7.4-rc7:
-- Unpatched: fails on rep 0 with silent zero blocks and no dmesg errors.
-- Patched (1 + 2): 25/25 rounds pass ("ok 25") with no dmesg errors.
-
-[1] https://lore.kernel.org/linux-ext4/CAJuH0wCpN=QLvc-XeCst4ZKXCug0YWRMdvNxs+nttQnoT3P-BA@mail.gmail.com/
-
-Julian Sun (2):
-  ext4: do not zeroout unwritten extents during end-IO conversion
-  ext4: preserve physical s_resv_clusters while frees are pending
-
- fs/ext4/extents.c  | 28 +++++++++++++++++++---------
- fs/ext4/indirect.c |  3 ++-
- fs/ext4/mballoc.c  | 46 ++++++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 67 insertions(+), 10 deletions(-)
-
+diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
+index b65b0261ee5c..1c048c75a82c 100644
+--- a/fs/ext4/extents.c
++++ b/fs/ext4/extents.c
+@@ -43,7 +43,8 @@
+ 					due to ENOSPC */
+ static struct ext4_ext_path *ext4_split_convert_extents(
+ 	handle_t *handle, struct inode *inode, struct ext4_map_blocks *map,
+-	struct ext4_ext_path *path, int flags, unsigned int *allocated);
++	struct ext4_ext_path *path, int flags, unsigned int *allocated,
++	bool allow_zeroout);
+ 
+ static __le32 ext4_extent_block_csum(struct inode *inode,
+ 				     struct ext4_extent_header *eh)
+@@ -3808,7 +3809,8 @@ ext4_ext_convert_to_initialized(handle_t *handle, struct inode *inode,
+ 
+ fallback:
+ 	path = ext4_split_convert_extents(handle, inode, &split_map, path,
+-					  flags | EXT4_GET_BLOCKS_CONVERT, NULL);
++					  flags | EXT4_GET_BLOCKS_CONVERT, NULL,
++					  true);
+ 	if (IS_ERR(path))
+ 		return path;
+ out:
+@@ -3852,7 +3854,8 @@ static struct ext4_ext_path *ext4_split_convert_extents(handle_t *handle,
+ 					struct inode *inode,
+ 					struct ext4_map_blocks *map,
+ 					struct ext4_ext_path *path,
+-					int flags, unsigned int *allocated)
++					int flags, unsigned int *allocated,
++					bool allow_zeroout)
+ {
+ 	ext4_lblk_t eof_block;
+ 	ext4_lblk_t ee_block;
+@@ -3880,9 +3883,11 @@ static struct ext4_ext_path *ext4_split_convert_extents(handle_t *handle,
+ 
+ 	/*
+ 	 * It is only safe to convert extent to initialized via explicit
+-	 * zeroout only if extent is fully inside i_size or new_size.
++	 * zeroout if the caller allows it and the extent is fully inside
++	 * i_size or new_size.
+ 	 */
+-	split_flag |= ee_block + ee_len <= eof_block ? EXT4_EXT_MAY_ZEROOUT : 0;
++	if (allow_zeroout && ee_block + ee_len <= eof_block)
++		split_flag |= EXT4_EXT_MAY_ZEROOUT;
+ 
+ 	/*
+ 	 * pass SPLIT_NOMERGE explicitly so we don't end up merging extents we
+@@ -3968,8 +3973,12 @@ ext4_convert_unwritten_extents_endio(handle_t *handle, struct inode *inode,
+ 	ext_debug(inode, "logical block %llu, max_blocks %u\n",
+ 		  (unsigned long long)ee_block, ee_len);
+ 
++	/*
++	 * Never zeroout during end-IO: blocks outside @map may hold live data
++	 * from another io_end or parallel direct I/O write.
++	 */
+ 	return ext4_split_convert_extents(handle, inode, map, path, flags,
+-					  NULL);
++					  NULL, false);
+ }
+ 
+ static struct ext4_ext_path *
+@@ -4000,7 +4009,7 @@ convert_initialized_extent(handle_t *handle, struct inode *inode,
+ 		  (unsigned long long)ee_block, ee_len);
+ 
+ 	path = ext4_split_convert_extents(handle, inode, map, path, flags,
+-					  NULL);
++					  NULL, true);
+ 	if (IS_ERR(path))
+ 		return path;
+ 
+@@ -6533,7 +6542,7 @@ struct ext4_ext_path *ext4_split_convert_extents_test(handle_t *handle,
+ 			unsigned int *allocated)
+ {
+ 	return ext4_split_convert_extents(handle, inode, map, path,
+-					  flags, allocated);
++					  flags, allocated, true);
+ }
+ EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_split_convert_extents_test);
+ 
 -- 
 2.39.5
 
