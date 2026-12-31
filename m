@@ -1,62 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798679240;
-	b=Rpzk2o61LqBgi82MHDNn+BklWYlHmnGjOLktdgNpuCi1xlwOl1KZ3XMSIMGY8NsPjJzM
-	 ZML5ia2LblpvyIyDBvXo7cCjigkkP8qboMgeDMzOWysPUw9U6iXi16gAB1G2+/dz3oyHr
-	 3t/TN6SQjpqhbuwwFM/EeNm5Y72vVkOKQFRdBQZvXTma2LtuVfC2psSDF2gj2CAuSwgPD
-	 ObLHnxUnhzo55va+E+QP1vnaxP3/UAcFzh2CvG8EDYv/2+vZuMnLQ+o5QSoQDGkPHW0F9
-	 6GjHYmOMEoxVHugc8F1dcZXQMNEfWkPMreeiewLj9NTDSocRJq7riLjn7GnnTUwJyiQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798679240;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=Owe91yGCmxNUVN6E3O9smQ6u4N/RUHcAAFrGoarIrXA=;
-	b=LPVBe/Lt8owX7FKZSstng31uYgt3YSf8lkb5wnktrIee/rWwnbCvHZCV5v51L2PnZbtm
-	 SHZQpNyf4NpLGt7Yy/tX+5zt6yri/kLIy5nmbXqEKXD9qBPSs2a4zZRGsSBhcDw0Bm+Sa
-	 gHp2WlbYfiGQ1I7n33ztoc+cb00YaEAhXFQ/U75ptKqMBL2D1ru3aJzFSYI23WrRQqlE9
-	 JcESJUn6DlSSO4cpwpLlusWAJTw8+3rF3RAuXn89LsM94LpO4md/CpvdP3a/v+j5cMZdb
-	 DxTq6EfS2yDc/bAX3WRosY+YMvdaFZF/v40eX1LF2Qyjs/Vy8tnxrOBwPacl0RmRcsg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b="HtnI/1Dq";
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id ADED7606A683;
-	Thu, 31 Dec 2026 01:07:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADED7606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798679267;
+	b=RgghnlcZU2h9wHJ9Tb9gHUmtukbb1KIaPxeVS1UxtVDx8/BDYO14Ul2/94kAPvz+A8ZW
+	 8N+lWoK/jSmqtpLSHYKJZGkeT6nQXp6Hk0sdGxFmvFNsugdfYfqAD6XHJXwMmuYAL56pu
+	 r/d4oyhtijqqPCi92EIl05TMCkdpbwBFsBu3RvvXRPmuVnPhiYmfrP4zYlFMFOerFF65W
+	 vDjtvLMfGjNqlnFkaA5iTPlDZazmsLXTp3JAuuGBPCc+vBSGE/TI7Wnoy1v8HOsbFH9M2
+	 KEZjQkJQS4DT1qCRK+OTbA0N3vgsogCX+XIbcnpz6891bYQr8LNKmTMrPBklQdv2Eig==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798679267;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=b0bxbgFPIewDhGYrUkUvmoiWoAi+FFqhDzkdgb4qiEE=;
+	b=3+ptlhVMbBkiX78psb8w9xmp2We6DtHKcvRAeEB0fwQ689ApGrCv4ujtJOVhOCZKebVl
+	 D85rTwGFb0RegorzeQW8/ariEgcJeTK/u6HCkE887acL3npF9BJr72nAZkWGqrtnYrVF7
+	 pCH3kPhlF9UdFONiVe7D4QjfCUnMHN8XEqYx9PRshJ4pwZhOPxs0r5rVX9AkmyqAaWRBu
+	 CwjgkcSrTd2yzizJKaaCBi/X+zXRtxUcS6pGeQP8Ijh/jGbsQn3o8KRVAd+DaHm2iSHpo
+	 JtfzKYMB5TTYlY2UCQWs+DC7pctXDXiVEQsbpNAIqanD4+u4Piq5Xzjrygn3DegDvbQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DzFug+Si;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 391C6606A684;
+	Thu, 31 Dec 2026 01:07:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=HtnI/1Dq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=Owe91yGCmxNUVN6E3O9smQ6u4N/RUHcAAF
-	rGoarIrXA=; b=HtnI/1Dq+RM7195xIt3tCk9bt907k/RD1t51Sjw80xBLKJU8WO
-	aa1Y8j9n+1D8MJs44U8ixSEzsireY463Sf4xLa96Yl1I0kzde/lBZvXm5cce2hgV
-	m+y9Y1XzoMkQz2dPjQWgmpDPza9Y+I0Zm3gkkLwrr6Plty3Uj90gDSsyY=
-Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.188.54])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgCHEkfCqjVrv2SxAQ--.4084S3;
-	Thu, 31 Dec 2026 09:07:14 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: andersson@kernel.org,
-	konradybcio@kernel.org
-Cc: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	abelvesa@kernel.org
-Subject: [PATCH 2/2] arm64: dts: qcom: sm8750-lenovo-elden: fix two DTS comments
-Date: Thu, 31 Dec 2026 09:07:14 +0800
-Message-ID: <20261231010714.1304880-2-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261231010714.1304880-1-xiaqinghuan@mail.ustc.edu.cn>
-References: <20261231010714.1304880-1-xiaqinghuan@mail.ustc.edu.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DzFug+Si
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798679266;
+	b=bras+vSdXu91MgEX+xHGhrxH4CRIohmHAqcGnxk4Gc2FVoEgjju+ZHUGGfchAbG59wI1
+	 Qx4eMkErlNnrID6fO25SZLsArwEw9I35Iesj1IHQKoguSVwwBfk58yMWExXFJ2vmPn2uf
+	 YzIZ1F9KST4iH30E/AI523iqPPP7oYm6t8nl2EHTWyZUaLo95H63q1DRtal2DgJ8UNtkO
+	 A8Hito87QDlmGbEEuR1FIYRQQyi+vTeZUoN8YF4Gk2ovLLB/V0xWzg+PtyGPVtap+OyVe
+	 yBfqlb2Cb8BltcpIdVdqNbKOkVpMshzhYfWrFs94wSmviKbRm5BUZy3BnhDRI3v8G9Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798679266;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=b0bxbgFPIewDhGYrUkUvmoiWoAi+FFqhDzkdgb4qiEE=;
+	b=x8LOBoZwsF0PbF5W6OvuujlJKq0I6TWCUpfiM2/bn5bppXNaNqHf7l3SEp+WrGRebBa8
+	 rGQi+mI5KssExnKp2cCKTU+6hQPCfKo+FfZnZUHbPNsuoNEyfOTmM3ch3juCSfzQKPJg4
+	 5RFk9zDV6MkFX7WAVzrFadOyFkSkHTfU8YAFuqGtwGpITo2FITi97UkuykjoM8gZKQFrk
+	 MGwWNUoi5DAQPGfCHk4RJWrSuG6r6EXixUzNoysdEaqX+xdsSjUYLQ94fSzbf+hlxR+hJ
+	 vLFWT7ZkwripwmdLk6qrfzLgTREQqNDOlUjtC1FtWyl2alC5brsNaZLN1FIs8ACGmgA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 419981F000DA;
+	Thu, 31 Dec 2026 01:07:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798679266;
+	bh=b0bxbgFPIewDhGYrUkUvmoiWoAi+FFqhDzkdgb4qiEE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=DzFug+SifabbmwUIszXrePyREUzi4gco+qtRSBGSDNY38de/VtdRWsxGT30LTjeIC
+	 j1wT9bUk6YQIqbMzHY2ThvstnUHVVug69RSE4TYm4Aa2+aq49OS9ePAeseLgOyz/Ie
+	 P+fCQGAG5EqDLKmvWdUZVCLHchHNocf7RSaCrgLO5XJJPr+tPVeZKo2SDU1aJAuC3p
+	 YXiqRhK+D40xohiIMbLuerqzW1CDmpPUqH6loKHafJvm3RC3eTP2VE2JYeIFs8NO5s
+	 lo9LmxSYcQQQ3q41w6kqxOn1uAsAMwnIkOkole/Skefy3Xm23rqaj17OjCDWOSNiHC
+	 7/pMNCq8OEdHg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 95E4458CFB;
+	Thu, 31 Dec 2026 01:07:45 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Thu, 31 Dec 2026 02:07:40 +0100
+Subject: [PATCH] ceph: fix error pointer dereference in
+ ceph_handle_snapdir()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,63 +83,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgCHEkfCqjVrv2SxAQ--.4084S3
-X-Coremail-Antispam: 1UD129KBjvJXoW7ArW7Kr48Zw1UGr1fur17Wrg_yoW8Jw4kpr
-	9rZr4xGFn2kF1rJ39Fq3y8uwn3uan3GrWUCrn0yFyUA3y3Xr97tF1aywnYgF17AFWrGw40
-	9r43Xr9avF1DXaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPFb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUGwA2048vs2IY020Ec7CjxVAFwI0_JFI_Gr1l8cAvFVAK0II2c7xJM28CjxkF
-	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcV
-	CY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVWxJr0_GcWl84ACjcxK6I8E87Iv
-	6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c
-	02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE
-	4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4
-	AK67AK6w4l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG
-	67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MI
-	IYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E
-	14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJV
-	W8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUc2-e
-	UUUUU
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARERB2s0Qqi9-AA2sE
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261231-ceph-snapdir-errptr-v1-1-29fc49c74299@clyso.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywrCMBBG4Vcps3bApFAvryIucvlrx0UMM1UKp
+ e/eqMtvcc5KBhUYXbuVFB8xeZUGd+goTaE8wJKbyR/94HzvOKFObCXULMpQrbNyjzGfEeMQThd
+ qZVWMsvyut/vf9o5PpPm7om3bAW0VQvl3AAAA
+X-Change-ID: 20261231-ceph-snapdir-errptr-3efd8ebb6a79
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Dan Carpenter <dan@pereq.eu>, ceph-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Xiubo Li <xiubo.li@clyso.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798679264; l=2244;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=YxyoecZg1utsQlIXxBIuzMWsA3Cp9bNyEfm1fYvPoFs=;
+ b=n/Qyq/DC7Qa+yjP2VpsTka7mu8rC/VNcTrqbjwyKmjU2/YjFId63IwQNqiO/cfPE+NKGLwNRk
+ 9KDhvSteTx9BmQZHPRdEJF9EokhMtsOASMphgYwCryGasYIVtSMSmX7
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 7bit
 
-Drop the redundant comment on the camera PMIC voltages.
+From: Xiubo Li <xiubo.li@clyso.com>
 
-Describe the reserved GPIO ranges as reserved for the secure world, as
-sm8750-mtp and sm8750-qrd do.  The consumer of these GPIOs is not
-documented.
+ceph_get_snapdir() returns an error pointer on failure, for example
+-ENOMEM when ceph_get_inode() cannot allocate the inode.
+d_splice_alias() passes that error on and the callers check for it, but
+the debug message in between uses ceph_vinop(inode), which dereferences
+the error pointer when the message is enabled.
 
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+d_splice_alias() can also fail by itself. It has then already dropped
+the inode reference, so the inode must not be used in that case either.
+
+Return the error right after d_splice_alias(), which covers both cases.
+
+Tested on a KASAN kernel with the debug message enabled:
+
+  case                                  without patch    with patch
+  stat .snap, inode allocation fails    oops             -ENOMEM
+  open .snap, inode allocation fails    oops             -ENOMEM
+  d_splice_alias() failure (simulated)  use-after-free   error returned
+
+The allocation failures were injected with failslab. For the last case
+the call was replaced with iput(), a delay with drop_caches, and -ELOOP.
+
+Fixes: 38d46409c463 ("ceph: print cluster fsid and client global_id in all debug logs")
+Reported-by: Dan Carpenter <dan@pereq.eu>
+Closes: https://lore.kernel.org/ceph-devel/azT-VdZfKlScuxwQ@stanley.mountain/
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
-*** AI-assistance disclosure ***
-This patch was prepared with the help of an LLM coding assistant.  I
-reviewed every line, checked every quoted claim against the tree, and
-take responsibility for the content.
+This fixes the Smatch warning reported by Dan Carpenter. The error
+pointer is only dereferenced when the debug message is enabled.
+---
+ fs/ceph/dir.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
- arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/fs/ceph/dir.c b/fs/ceph/dir.c
+index 08030007c26b..d104f8d6b0ab 100644
+--- a/fs/ceph/dir.c
++++ b/fs/ceph/dir.c
+@@ -746,6 +746,10 @@ struct dentry *ceph_handle_snapdir(struct ceph_mds_request *req,
+ 		struct inode *inode = ceph_get_snapdir(parent);
+ 
+ 		res = d_splice_alias(inode, dentry);
++		/* on error, inode is an ERR_PTR or its reference is gone */
++		if (IS_ERR(res))
++			return res;
++
+ 		doutc(cl, "ENOENT on snapdir %p '%pd', linking to "
+ 		      "snapdir %p %llx.%llx. Spliced dentry %p\n",
+ 		      dentry, dentry, inode, ceph_vinop(inode), res);
 
-diff --git a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
-index bdff3573b112c..188c18655158b 100644
---- a/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8750-lenovo-elden.dts
-@@ -98,7 +98,6 @@ pmic@2f {
- 		vsys-supply = <&wl2868c_vsys>;
- 
- 		regulators {
--			/* Voltages include the offsets programmed by stock firmware. */
- 			camera_ldo1: ldo1 {
- 				regulator-name = "camera_ldo1";
- 				regulator-min-microvolt = <1128000>;
-@@ -140,6 +139,7 @@ camera_ldo7: ldo7 {
- };
- 
- &tlmm {
-+	/* reserved for secure world */
- 	gpio-reserved-ranges = <39 1>, <74 1>;
- 
- 	camera_pmic_default: camera-pmic-default-state {
--- 
-2.53.0
+---
+base-commit: f5661c82a09311edac82bf05f08d74b188e8fc2f
+change-id: 20261231-ceph-snapdir-errptr-3efd8ebb6a79
+
+Best regards,
+--  
+Xiubo Li <xiubo.li@clyso.com>
+
 
