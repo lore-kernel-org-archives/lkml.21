@@ -1,67 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798756432;
-	b=eSVg8PabLqrx5Yqu1w/XO7hBbt1Y3LlwkjpMd+J3cCoRatKedtmYPvSkmQn6C5Iz5qVq
-	 If+zDywly4Y6dPImYKE6pKONkLSDcWTE/dEkdwGuyuvqCrI89j4oaZ5QTCp+SCFf5sXZB
-	 LEvl57CE3L+p1MbUP71owoN15i5viUUoLqtJ7OoaQ9PqU2gae9x787i+C2upQJWyBczgo
-	 bCj0yGHA6+FAeDVHRh3IdR/FeHcpT/YGarBfBXKlhhAWw4KVNFSMTK4LbSHap3HPV+6Kk
-	 R5uH4eD6RUxrFN6ImH1hGciYfLe7/eTa3S8Jyu879MPaWmQJXoNLuDXxijDHKd5qXbw==
+	t=1798756774;
+	b=mRP3O47X+0o5vc/Ytt5+33wBe3TuQMd5GamhSm39dUG8RN2SDK5C7WdRhu0w1HdXMPcf
+	 LDyXdmJcq4ZXbUAA5cpt7P0kDH2m87QkovHJASN6gcVSGAidLnEEPX+MhEOeywkpvwt38
+	 9g//OTs6tSczMkmLPCRYhVbdH09CTHspznx9kPRB6qSggYL2VtB2WoFRKIMn9cBK1kn8R
+	 tkvNeEu9KyHsaZs42H91cUWpXc9+YLCqZwbYJaAS8s4WcNOcniItDhSaLk2+xHjbzsSxH
+	 mUYn/OO9bPsfGDQyY15eeW2abfri4K0w7oNU+kWdyI2zjuFgxCv9MO1e3e9+CuZzgzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798756432;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=hYttthIvwfkUdaxxiZ7W2CGxtS3RHOBSbJmAa1zVd7k=;
-	b=0GcJhK6lxRjQ2MugHnWvUzwhTXHr/P2TJ0HtQLnrO+SFPniJMzxzSttlajU+adYZAMWK
-	 iPle7pjdBLYLON5XxJ0clJ0uDHkVCshEJ6Pue3TTXZibK/D7kgtc3t3BDN7bnihX0zL9x
-	 nA7rRjHWhDp9xImL/RZC0NjRHBcQctZg94oXV2A5K4d3B0dmsUhc3nS1ztv3qLTz2LCRZ
-	 kQn/GC6SFeEUHbzCA2F3hKgvSUmZmwW+PGc7MkYj+POkH7RdkOPsQF5CBKYwb6o+e0yU9
-	 HN0pPzXSYNCwefGoEksnF2BAMpJK9dImRsui8UlpRxGBLOnx0Yaryfk3FwgsoUG+LRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798756774;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ugOUc9ZdYxXm843noxasGDfzxvBGpUuFtVWhmQ1QDeY=;
+	b=bsjTATaOn0WMYCY+j8+thZi0un93+1N7KiRnha6RjiKWbiJHbv/OavdXCvDkY9HaKjS5
+	 bwsGtwPViBMDll+BYoOV3E9moBFfzfYuyfytRSguNVC5q/5FJSiVHTkNDSlm5bP7wN8sg
+	 +mWpN6YGXil+3dvyj0nQf9cMCPk0kqDhrjFS60bUUmbdBgsSn4M0fbLPnh3WctZmC5821
+	 fgXQ8sY2H5+Y+CSmJcd2+ZBc4aQrqgzRnBvZBmkdrbBB1XuWJA7sfdql8G/JbrkMD2iQ1
+	 PFJcd+9blDMZ4UeiiSPMl19yWGIP9SsgVHnIZDSyhdUdT5Wb8s1OuQRPmDnQGrrwOLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=upxv6Pa0;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 09A4A606A31F;
-	Thu, 31 Dec 2026 22:33:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09A4A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=upShTPUN;
+	arc=none smtp.remote-ip=91.218.175.171
+Received: from out-171.mta0.migadu.com (out-171.mta0.migadu.com [91.218.175.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DDDE606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 22:39:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DDDE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=upxv6Pa0
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A86F7497;
-	Thu, 31 Dec 2026 14:33:41 -0800 (PST)
-Received: from thinkpad-e142931.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9B61F3F632;
-	Thu, 31 Dec 2026 14:33:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798756424; bh=T4NT3P+D+JzM1XI0MNwj8X3t4hgvbdNqE2je1SdxG4E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=upxv6Pa04+uVvFNlJzA9f2cacDf6wE/A9BZM9wLvgfqRNFbjlRS4PY5b1v6NWdxXC
-	 zuhyJHoHIEp8zNQ/OXiS/wcmPPhrBgui87N28gnNCJ+XTTg/mbFqqho6cwl403x7NS
-	 dPJWqNgW5yzPoohuDrxJLo3tc03+xNij1fT6AGEo=
-Date: Thu, 31 Dec 2026 22:33:25 +0000
-From: Wei-Lin Chang <weilin.chang@arm.com>
-To: Steven Price <steven.price@arm.com>, kvm@vger.kernel.org, 
-	kvmarm@lists.linux.dev
-Cc: Catalin Marinas <catalin.marinas@arm.com>, 
-	Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>, 
-	Oliver Upton <oliver.upton@linux.dev>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Zenghui Yu <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
-	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
-	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
-	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
-	Vishal Annapurve <vannapurve@google.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	Kohei Enju <enju.kohei@fujitsu.com>, Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Subject: Re: [PATCH v8 07/12] KVM: arm64: CCA: Destroy RTTs
-Message-ID: <6zgryly4ky2yapmnkoj6xwlpznctwbx673ntq3rdwl4lncvarm@oa4a4zqq6fsb>
-References: <20261216161749.161009-1-steven.price@arm.com>
- <20261216161749.161009-8-steven.price@arm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=upShTPUN
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=ugOUc9ZdYxXm843noxasGDfzxvBGpUuFtVWhmQ1QDeY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798756771; v=1; x=1799361571;
+ b=upShTPUNH5yqDhuE2CGC1i5lJHiLBD2pX9dJHYktWYmrgLWm0Hoe6i5aA1+/h93XCuAh4XuJ
+ DkGIcRTAEZ8XyRPo+nBzf/lq3U4WXGmot/E5/yE/hkBqksrEChn4TIrc7ZYFGv2P3sH8Q1B+Ko9
+ M1XyGk1W5t1+9efM/3ygY690=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b9196b9f22a9029c;
+	Thu, 31 Dec 2026 22:39:31 +0000
+X-Mizu-Trace-ID: b9196b9f22a9029c
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 31 Dec 2026 22:39:29 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: Danish Khateeb <danishkhateeb03@gmail.com>
+CC: Christian Brauner <brauner@kernel.org>, Paul Moore <paul@paul-moore.com>,
+ Serge Hallyn <serge@hallyn.com>,
+ =?ISO-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+ Stephen Smalley <stephen.smalley.work@gmail.com>,
+ =?UTF-8?Q?Ondrej_Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
+ John Johansen <john.johansen@canonical.com>,
+ Georgia Garcia <georgia.garcia@canonical.com>,
+ James Morris <jmorris@namei.org>,
+ "Dr. David Alan Gilbert" <linux@treblig.org>,
+ Adam Williamson <adamwill@fedoraproject.org>,
+ linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
+ apparmor@lists.ubuntu.com, linux-fsdevel@vger.kernel.org,
+ regressions@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v3_1/2=5D_Revert?=
+ =?US-ASCII?Q?_=22userns=3A_security=3A_Infor?=
+ =?US-ASCII?Q?m_LSMs_of_capability_check_during_userns_creation=22?=
+In-Reply-To: <20261231222639.161011-1-danishkhateeb03@gmail.com>
+References: <EE1D338B-6727-40C1-AD95-4ADDC4967C20@linux.dev> <20261231222639.161011-1-danishkhateeb03@gmail.com>
+Message-ID: <A65987ED-2928-47FC-B329-D5B2B9A7C619@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,175 +78,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216161749.161009-8-steven.price@arm.com>
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 04:17:41PM +0000, Steven Price wrote:
-> The RMM owns the stage 2 page tables for a realm, and KVM must request
-> that the RMM creates/destroys entries as necessary. The physical pages
-> to store the page tables are delegated to the realm as required, and can
-> be undelegated when no longer used.
-> 
-> Creating new RTTs is the easy part, destroying them is a little more
-> tricky. The result of realm_rtt_destroy() can be used to effectively
-> walk the tree and destroy the entries (undelegating pages that were
-> given to the realm).
-> 
-> REALM_DESTROY requires no RECs, live mappings, or non-root RTTs. During
-> stage-2 teardown, mark a NEW or ACTIVE Realm DYING and unmap the protected
-> IPA half. Also unmap it when failed activation has already marked the
-> Realm DEAD. After the RECs have been destroyed, use REALM_TERMINATE to
-> move the Realm to ZOMBIE, then destroy non-root RTTs before destroying
-> the RD. Unprotected entries are not live and need no explicit unmap.
-> On successful teardown, undelegate the root RTTs only after the RD has
-> gone away. If teardown fails, retain references to root RTT pages that
-> may still be delegated while releasing host bookkeeping.
-> 
-> Signed-off-by: Steven Price <steven.price@arm.com>
-> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-> 
-> ---
-> Changes since v7:
-> - Move the DYING transition and protected IPA unmap into stage-2
->   teardown. Yield during the RTT walk and retain page-table
->   accounting for root RTT pages pinned on teardown errors.
-> - Define the protected IPA helper before its first use in this patch.
-> 
-> Changes since v6:
-> - Serialize final teardown with config_lock. On teardown errors,
->   retain references to root RTT pages that may remain delegated while
->   releasing the host stage-2 bookkeeping. Correct the RTT walk at
->   the end of a partial range.
-> 
-> Changes since v5:
-> - Place RTT teardown after the mapping helpers it calls. Use the
->   Realm unmap helper directly during destruction.
-> 
-> Changes since v4:
-> - Clarify Realm liveness and drop the stale start-level explanation.
-> - Fold the RTT destroy wrapper, use a scoped mutex guard, and unmap
->   only private mappings during teardown.
-> 
-> Changes since v3:
-> - Match VTCR's minimum of two stage-2 levels for Realm RTTs.
-> - Use explicit config_lock cleanup in Realm destruction.
-> 
-> Changes since v2:
-> - Use the actual stage-2 start level and correct the RTT skip
->   granularity. Free SRO state on final teardown errors.
-> 
-> Changes since v1:
-> - Tear down created Realms in both NEW and ACTIVE states. Fix the
->   RTT start level, page accounting on failed undelegation, and
->   handling of RTT granules returned by RMI.
-> ---
->  arch/arm64/include/asm/kvm_rmi.h |   9 ++
->  arch/arm64/kvm/mmu.c             |  16 ++-
->  arch/arm64/kvm/rmi.c             | 171 ++++++++++++++++++++++++++++++-
->  3 files changed, 192 insertions(+), 4 deletions(-)
-> 
-> diff --git a/arch/arm64/include/asm/kvm_rmi.h b/arch/arm64/include/asm/kvm_rmi.h
-> index 4e8d60d1cd7d..878c806a5513 100644
-> --- a/arch/arm64/include/asm/kvm_rmi.h
-> +++ b/arch/arm64/include/asm/kvm_rmi.h
-> @@ -59,6 +59,7 @@ enum realm_state {
->   * @state: The lifetime state machine for the realm
->   * @ia_bits: Number of valid Input Address bits in the IPA
->   * @start_level: Starting level of the Realm Translation Table
-> + * @stage2_unmapped: The Realm's protected stage-2 mappings have been removed
->   */
->  struct realm {
->  	phys_addr_t rd_phys;
-> @@ -72,12 +73,14 @@ struct realm {
->  	enum realm_state state;
->  	unsigned int ia_bits;
->  	int start_level;
-> +	bool stage2_unmapped;
->  };
->  
->  u32 kvm_rmm_ipa_limit(void);
->  
->  int kvm_init_realm(struct kvm *kvm);
->  void kvm_destroy_realm(struct kvm *kvm);
-> +void kvm_realm_unmap_stage2_all(struct kvm *kvm);
->  
->  enum kvm_gfn_range_filter;
->  
-> @@ -87,4 +90,10 @@ void kvm_realm_unmap_range_filter(struct kvm *kvm,
->  				  bool may_block,
->  				  enum kvm_gfn_range_filter attr_filter);
->  
-> +static inline bool kvm_realm_is_private_address(struct realm *realm,
-> +						unsigned long addr)
-> +{
-> +	return !(addr & BIT(realm->ia_bits - 1));
-> +}
-> +
->  #endif /* __ASM_KVM_RMI_H */
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index 36d21cee04a4..d1f5876fd071 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -1149,9 +1149,23 @@ int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long t
->  	return err;
->  }
->  
-> +static void kvm_realm_uninit_stage2(struct kvm_s2_mmu *mmu)
-> +{
-> +	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
-> +
-> +	guard(mutex)(&kvm->arch.config_lock);
-> +	if (kvm_realm_state(kvm) == REALM_STATE_NEW ||
-> +	    kvm_realm_state(kvm) == REALM_STATE_ACTIVE)
-> +		kvm_set_realm_state(kvm, REALM_STATE_DYING);
-> +	kvm_realm_unmap_stage2_all(kvm);
-> +}
+On 31 December 2026 22:26:39 GMT, Danish Khateeb
+<danishkhateeb03@gmail.com> wrote:
+>On Thu, Dec 31, 2026 at 07:11:17PM +0000, Bradley Morgan wrote:
+>> Huh?? What does this have to do with the bug??????
+>
+>Nothing, the fix is 2/2. I only reverted this because nothing uses the
+>flag
+>after that.
 
-I'm not very familiar with the guest memfd code, but why is this
-function unmapping gmem mappings in a MMU notifier path? Isn't
-kvm_gmem_release() already responsible for that?
+in the thread which either sarge or Christian commented on, I think they
+suggested a user, a good way to not nuke flags, is to add a user. Id be
+happy to review that
 
-Now it looks like:
-kvm_mmu_notifier_release()
-  kvm_flush_shadow_all()
-    kvm_arch_flush_shadow_all()
-      kvm_uninit_stage2_mmu()
-        kvm_realm_uninit_stage2()
-          kvm_realm_unmap_stage2_all
-            kvm_realm_unmap_range_filter(KVM_FILTER_PRIVATE)
 
-> +
->  void kvm_uninit_stage2_mmu(struct kvm *kvm)
->  {
-> -	kvm_free_stage2_pgd(&kvm->arch.mmu);
-> +	if (kvm_realm_is_created(kvm))
-> +		kvm_realm_uninit_stage2(&kvm->arch.mmu);
-> +	else
-> +		kvm_free_stage2_pgd(&kvm->arch.mmu);
->  	kvm_mmu_free_memory_cache(&kvm->arch.mmu.split_page_cache);
->  }
+>
+>> NAK. This will have a user later
+>
+>I can drop this patch and keep the flag if preferred.
 
-Side note, kvm_uninit_stage2_mmu() is recently removed :P
-(69d2d6dede2d ("KVM: arm64: Do not free split_page_cache in
-kvm_arch_flush_shadow_all()")
+See above :)
 
-Some more observations, though I don't have any suggestions :( :
+>
+>Thanks,
+>Danish
+>
 
-After removing kvm_uninit_stage2_mmu(), from my POV we have a pretty
-clean way of thinking things which is kvm_free_stage2_pgd() (despite its
-name) is the one function that destroys + frees an entire stage-2 of an
-s2 mmu including the root pages.
-
-Looking at the whole RTT destroy sequence, it seems like it's not
-possible to preserve this model. The main issue being we can only
-undelegate and free the root RTTs after RMI_REALM_DESTROY, and I don't
-think RMI_REALM_DESTROY belongs in kvm_free_stage2_pgd().
-
-I guess this is why realm_stage2_destroy() only frees the root RTTs
-while non-root RTTs are destroyed in kvm_destroy_realm().
-
-Thanks,
-Wei-Lin Chang
-
-[...]
+--- Thanks!
