@@ -1,56 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798680828;
-	b=BR/xZ4kMoz7Z6NrllME7YNF2YC4bKOa9EqYQVtkinCMRtd/PRlM+tLqFDD5DLwEGpNpL
-	 fleuPfv/ZSoG6aOx2I/MTu+L6QxpaV15XlCNZy5N9xAFAwbamHdCbI/Arz9o9T+HGb8Gp
-	 SZ0P7N7+/DItjupeP+pZqGC4627BxTMYHPnobwiEBB/xM+YQL29U/BjBcSMgfsfrkuJ5/
-	 QBUDsy0cjmuDR9M1Ur8z+DMD5OgHgGh6QIbhCruhj/KpRLVgjOWsvqPUjC5MELzgtt1oP
-	 ECssaGFL3ue2NPiMRUyMWNjs07HeRgxHIAHEh6FV9t5GVIljoxk6fzK5/Yve20xrfCA==
+	t=1798681017;
+	b=fyyWO1HfhcBIevXt/LZ1AlWwMNGZd8NfYgr7hCvH+cM76hQZYgA49dg2HgpPIgnsW8im
+	 OM3z/CSTsZgmR5Fzb46tB2hrz1G3mMWGaDvQpePzepUk+R+ewCEkBQjmRl+03TpPIXzKR
+	 VyvlUPdxU5lh+kHebZm2xsVSAZU43CMOkjEYz6pbv9gEYN8ZJhOIdspoKa20SIHKub56K
+	 zOsT8S6ObFD00gg9LZUnpGN4QAmsctE6iYco4yvteVTNnpFXbBR3U0S+0538HLD8b1xQK
+	 AmTcmMl05XwqNsne+f+7UIakSU5oaaBFkIUhk6vHsmf9Bjdpn2NuljS+OMtFPzX7aNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798680828;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798681017;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Qas2eE+Spi3YsXP6WIf/U3UkxRAyKSRIS0eGi5XaX/U=;
-	b=ciQDhoBLv7OklSrg3ojBUYUtbUbTAsZHHBdPpWcOxETBToTR4kZ3ownDzS/Zli2jIVLZ
-	 N3yjWV43u+gFr+LVaTimHr+6Ooo/RU6R93f5KLUR9Dx0vSwTKYg1Z4mN9pYTKHTkBPUJl
-	 g9RVq06wVjlxO4ythZesYa03LqTUz7CMsroaVjfBNXfAOgW1Aqs4aK5pLS9zV87U/fjFC
-	 u2i5WHnTW49Y4W/WqqAR5tgicqUHQ7zeEik/dooLo0pEweDgm5qFABvyQ29HpOJvIS25F
-	 KLfdKWbLpgRCx4AlWYuQmXJwg5eOW+obc+alJbRUmjUTyBa8iu+41HfjRh1l9gpXS0w==
+	bh=7BlTJFLpNbuXMUaObCDOdVSCl7xxSxGTPzw+7PC3hcs=;
+	b=tBorYkRlh/umi1sGusQekMNBec6QuqtiyAilYILFCGNiBwLlAzXAAUk1nXFxMm4jJa9h
+	 +uCVpddPCdSz8Pp+czfobL/D0Ee2oZKRwQkBF2QaUF8uVUhCSiHgoYb9XD2wlB7bp5SdR
+	 0lbGFJ+DSe62zC+vH4j30PlzHzx9Qv+UPdRY3SAxTZ4ioMiMvTR3dMGOQJr6yie87OHe5
+	 bJC8nl4GlTN/lJrHpxkaNhgnzgHrZrKoMji1XnTQt7frozqNQfwOaTe8L9xiwvMZO41Nw
+	 n5F4KDHY8GaE8/5BYrlKx4AR1Xxf9o9ympOqZYHkgoFhBKc3l55r12tbk9MLVa5cJCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EfYPhPTS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=tW+P+X4N;
+	arc=none smtp.remote-ip=115.124.30.113
+Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28FC5606A31F;
-	Thu, 31 Dec 2026 01:33:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A98D606A31F;
+	Thu, 31 Dec 2026 01:36:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A98D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=EfYPhPTS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F0931F000DA;
-	Thu, 31 Dec 2026 01:33:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798680827;
-	bh=Qas2eE+Spi3YsXP6WIf/U3UkxRAyKSRIS0eGi5XaX/U=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=EfYPhPTSwnQojnEoNxyh3vIzaBEWObTQ8U+EtL5ZW+pudIrJ+bI4pbTbjVUBPIDNf
-	 eSAFYLolYtaIoLyICn++W7YvHfhaga8zahsYsP+AwW0ETXXytjpEUkfIY5ji7uYFrp
-	 hvlQeOFdlaDgGllZKdLx6eNX3rEpf8v9xF5mFIa4=
-Date: Wed, 30 Dec 2026 17:33:46 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Michal Hocko <mhocko@kernel.org>
-Cc: <linux-mm@kvack.org>, Robert Kolchmeyer <rkolchmeyer@google.com>,
- Johannes Weiner <hannes@cmpxchg.org>, Shakeel Butt
- <shakeel.butt@linux.dev>, Roman Gushchin <guroan@gmail.com>, Muchun Song
- <muchun.song@linux.dev>, regressions@lists.linux.dev, LKML
- <linux-kernel@vger.kernel.org>, Michal Hocko <mhocko@suse.com>
-Subject: Re: [PATCH 1/3] memcg: make MEMCG_CHARGE_BATCH page size aware
-Message-Id: <20261230173346.7dbb7f2a18f90f268d453bdb@linux-foundation.org>
-In-Reply-To: <20261230095927.237372-1-mhocko@kernel.org>
-References: <20261228175443.1531068-1-rkolchmeyer@google.com>
-	<20261230095927.237372-1-mhocko@kernel.org>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=tW+P+X4N
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1798681013; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=7BlTJFLpNbuXMUaObCDOdVSCl7xxSxGTPzw+7PC3hcs=;
+	b=tW+P+X4NjSVF6f2PifVDwvM8OGn+rpRAsgfiXMlXaV/xoiaDzPsbBiliAlToVh8+LpdNZIsUKZEi8+HPz3rGz6P+OYytXKv23o0cCGeEBqu6Zhkzq6Wk8Z+7pABKKv56lmBbykLqqUwhToY/F30kq4K3NE5RLbIAVgsmdU578QU=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033032031034;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=10;SR=0;TI=SMTPD_---0XJ6XnBp_1798681012;
+Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XJ6XnBp_1798681012 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 31 Dec 2026 09:36:53 +0800
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
+To: Theodore Ts'o <tytso@mit.edu>,
+	Jan Kara <jack@suse.cz>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Heming Zhao <heming.zhao@suse.com>,
+	Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	linux-ext4@vger.kernel.org,
+	ocfs2-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Joseph Qi <joseph.qi@linux.alibaba.com>
+Subject: [PATCH] jbd2: use BH_Verified instead of NULL j_sb_buffer for superblock validity
+Date: Thu, 31 Dec 2026 09:36:41 +0800
+Message-Id: <20261231013641.1686263-1-joseph.qi@linux.alibaba.com>
+X-Mailer: git-send-email 2.39.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,81 +65,134 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Wed, 30 Dec 2026 10:59:25 +0100 Michal Hocko <mhocko@kernel.org> wrote:
+Replace the NULL j_sb_buffer sentinel with the existing jbd2 BH_Verified
+buffer bit ("metadata block has been verified ok"), as suggested by Jan
+Kara.  journal_load_superblock() sets BH_Verified once the superblock
+passes journal_check_superblock(); journal_fail_superblock() clears it
+but keeps the buffer instead of dropping it and NULLing j_sb_buffer.
 
-> From: Michal Hocko <mhocko@suse.com>
-> 
-> Robert has noticed that their arm64 systems with many cpus cache
-> excessively and this is especially noticeable with smaller memcgs. This
-> causes a bigger discrepancies between memory.current and memory.stat as
-> well as cause early OOMs.
-> 
-> There is no specific reason to cache 64 pages. This turned out to work
-> quite well on typical 4kB page size systems. With 64kB pages this is 4MB
-> which is a lot even for systems with moderate number of CPUs.
-> 
-> Fix this by making MEMCG_CHARGE_BATCH page size aware and keep the
-> current 256kB size so there is no difference on 4kB page size systems.
-> Long term we likely want to make this more dynamic.
+jbd2_write_superblock() now refuses to write an unverified buffer, which
+covers the I/O side for all callers.  It cannot cover the in-memory side:
+jbd2_journal_update_sb_errno(), jbd2_journal_update_sb_log_tail() and
+jbd2_mark_journal_empty() all modify the superblock before calling it.
 
-Some testing results.
+jbd2_journal_update_sb_errno() is the one that can run on an unverified
+buffer.  jbd2_journal_load() clears JBD2_ABORT before calling
+journal_reset(), so if reset fails because the journal is too short,
+BH_Verified is clear while the journal is not aborted.  A subsequent
+jbd2_journal_destroy() that finds a writeback error on the filesystem
+device then calls jbd2_journal_abort() -> jbd2_journal_update_sb_errno().
+Without a check there, s_errno would be updated in the cached buffer while
+jbd2_write_superblock() returns -EIO before recomputing s_checksum, and
+brelse() leaves that buffer uptodate.  A later read would see a superblock
+whose checksum no longer matches.
 
-The series addresses Robert's report.  Heavy and broad stress testing
-didn't turn up any surprises so the code is robust.
+So replace the old NULL check with a buffer_verified() check taken after
+lock_buffer() and before s_errno is modified, rather than dropping it.
+The other two writers only run on a loaded journal, and
+jbd2_journal_destroy() already checks the bit before calling
+jbd2_mark_journal_empty(), so they need no extra guard.
 
+jbd2_journal_destroy() marks the journal empty only when the buffer is
+verified, and still releases it; the init error path
+(journal_init_common()) releases the buffer instead of
+journal_fail_superblock().
 
-There are a few minor issues which required weird source-level delay
-injections to demonstrate - they're robustness concerns under extreme
-load, not described here.
+Centralizing the validity check in the writer is more robust than
+NULL-checking j_sb_buffer in every consumer, which is how the original
+NULL dereference slipped through.
 
-The remaining issues:
+Suggested-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+---
+ fs/jbd2/journal.c | 32 ++++++++++++++++++++------------
+ 1 file changed, 20 insertions(+), 12 deletions(-)
 
-1: When a reader polled memory.stat while other tasks updated a
-   cgroup, flushes rose from about 10/s to 160/s because "memcg: make
-   MEMCG_CHARGE_BATCH page size aware" reduced the statistics threshold
-   from 64 pages to four.  The extra flushes cost time, while making
-   some small allocations visible in memory.stat sooner.
+diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
+index 1351d6d012cc..7833c62aadfa 100644
+--- a/fs/jbd2/journal.c
++++ b/fs/jbd2/journal.c
+@@ -1304,15 +1304,14 @@ static unsigned long jbd2_journal_shrink_count(struct shrinker *shrink,
+ }
+ 
+ /*
+- * If the journal init or create aborts, we need to mark the journal
+- * superblock as being NULL to prevent the journal destroy from writing
+- * back a bogus superblock.
++ * Mark the journal superblock buffer as unverified so jbd2_write_superblock()
++ * and jbd2_journal_destroy() will not write back a bogus superblock.  Keep the
++ * buffer itself: it is released by the init error path or jbd2_journal_destroy().
+  */
+ static void journal_fail_superblock(journal_t *journal)
+ {
+-	struct buffer_head *bh = journal->j_sb_buffer;
+-	brelse(bh);
+-	journal->j_sb_buffer = NULL;
++	if (journal->j_sb_buffer)
++		clear_buffer_verified(journal->j_sb_buffer);
+ }
+ 
+ /*
+@@ -1492,6 +1491,7 @@ static int journal_load_superblock(journal_t *journal)
+ 		journal_fail_superblock(journal);
+ 		return err;
+ 	}
++	set_buffer_verified(bh);
+ 
+ 	journal->j_tail_sequence = be32_to_cpu(sb->s_sequence);
+ 	journal->j_tail = be32_to_cpu(sb->s_start);
+@@ -1623,6 +1623,7 @@ static journal_t *journal_init_common(struct block_device *bdev,
+ 	kfree(journal->j_wbuf);
+ 	jbd2_journal_destroy_revoke(journal);
+ 	journal_fail_superblock(journal);
++	brelse(journal->j_sb_buffer);
+ 	lockdep_unregister_key(&journal->jbd2_trans_commit_key);
+ 	kfree(journal);
+ 	return ERR_PTR(err);
+@@ -1801,7 +1802,7 @@ static int jbd2_write_superblock(journal_t *journal, blk_opf_t write_flags)
+ 	int ret = 0;
+ 
+ 	/* Buffer got discarded which means block device got invalidated */
+-	if (!buffer_mapped(bh)) {
++	if (!buffer_mapped(bh) || !buffer_verified(bh)) {
+ 		unlock_buffer(bh);
+ 		return -EIO;
+ 	}
+@@ -2053,11 +2054,17 @@ void jbd2_journal_update_sb_errno(journal_t *journal)
+ 	journal_superblock_t *sb = journal->j_superblock;
+ 	int errcode;
+ 
+-	/* j_sb_buffer is NULL after journal_fail_superblock(); nothing to write */
+-	if (!journal->j_sb_buffer)
+-		return;
+-
+ 	lock_buffer(journal->j_sb_buffer);
++
++	/*
++	 * Do not touch a superblock that failed verification: the write
++	 * would be refused and the buffer would keep a modified s_errno
++	 * with a stale checksum.
++	 */
++	if (!buffer_verified(journal->j_sb_buffer)) {
++		unlock_buffer(journal->j_sb_buffer);
++		return;
++	}
+ 	errcode = journal->j_errno;
+ 	if (errcode == -ESHUTDOWN)
+ 		errcode = 0;
+@@ -2186,7 +2193,8 @@ int jbd2_journal_destroy(journal_t *journal)
+ 	}
+ 
+ 	if (journal->j_sb_buffer) {
+-		if (!is_journal_aborted(journal)) {
++		if (!is_journal_aborted(journal) &&
++		    buffer_verified(journal->j_sb_buffer)) {
+ 			mutex_lock_io(&journal->j_checkpoint_mutex);
+ 
+ 			write_lock(&journal->j_state_lock);
+-- 
+2.39.3
 
-2: When BPF proactive reclaim was called with 32 MiB of ext4 file
-   cache present, one call reclaimed 113 pages before the series and 57
-   with it.  The first patch reduced its nominal per-call limit from 64
-   pages to four.  Users seeking the earlier amount of reclaim may need
-   more calls.
-
-3: When a task faulted in 16 MiB with memory.high=8M and
-   memory.max=50M on a 64 KiB-page guest, median completion time rose
-   from 8.07 s to 68.00 s with all three patches.  The smaller charge
-   batch caused much more frequent high-limit handling.  With
-   memory.high=max, the same allocation took about 14 ms on both
-   kernels.
-
-1: and 2: are caused by the global nature of the MEMCG_CHARGE_BATCH
-charge and are fixed by the split approach in
-https://lore.kernel.org/20261229123532.bd718769c9f2c443fb01e0f7@linux-foundation.org
-
-3: is a serious regression, partially caused by that global nature -
-~40% of the slowdown is attributable to this.
-
-The remaining slowdown occurs because reducing the charge batch from 64
-pages to four causes much more frequent calls to
-__mem_cgroup_handle_over_high() on return to userspace.
-
-calculate_high_delay() scales the delay in proportion to the number of
-pages charged.  However, the two-second upper limit on that delay is
-applied independently to each sleep.  Once the cgroup is sufficiently
-far over memory.high, a task can sleep for two seconds every four pages
-instead of every 64 pages.
-
-I made some modifications to this series
-
-- Patch 1 was altered to constrain the MEMCG_CHARGE_BATCH change to
-  just consume_stock(), refill_stock() and try_charge_memcg().  This
-  fixes 1:, 2: and 40% of 3:.
-
-- A new patch 4 fixes the remaining 60% of 3:.
-
-I'll send those 4 out now.
