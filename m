@@ -1,99 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.122
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798757609;
-	b=U9dz9EX1Ux2Tei2AO3sWW0njFG+93fvsEXlhvr3447JQxb9YBWUMgdOUSMo79doy7nUz
-	 oj+o18hgyaPWkZB8dA/KdHnpIfzUzy7bAIXOITuqZVzbiQK2fLEdu4nAFMEWtWjP4GU7H
-	 Eap8n1qqmo8kGRrw5hdVi+7newiI/UiNtmCyvDbbqJQnAM+lDXxziBhayVvg3nceNbMSh
-	 9NZcMWgUcKQ33oLqMTKXz2D3znDiWkR5Wb6HlPLfaNZnn4qBnik46J0GHefFgWesdwzFW
-	 l6EY4cztjOsEiZe8m+/Ydu6hWq9zPfTj0k6Hu0uNQNXkfomWQ3sKOjeFOqx0QJvoONQ==
+	t=1798757866;
+	b=dMXsci5Fm0BtV+QZ1h0WLdbmMBP8r5HBK58pzGr+wDkPDu8jD2JtoS84P4siWiOU1Sou
+	 GVnZ7pOvoZ7yJbQhMw83KtEAa400XMAWn9h0RKV3jM/0LBE99YBA5xG+1e0tPCmJB7jw2
+	 z8rMoLaRtm5sfyRq71OiSv+ZALA1lTjjnX5Nqh7/4ndLqYOzExD1ZdYtCJdnxTu6tj1Bi
+	 DW3oj/EzYWAaENQ094PvhZBLVf8c8WtUIgIF3cJ60zEIOdHh4rY5/F7wuy4ZulqQVNkVo
+	 ft6zBV/8I1LWNN7jsfeNTdkXULhkRzMzCQBsDeJXPJ67MUxjFomiC2MgMR+nn78xCVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798757609;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=eMFzq2/LVWHQjWme+bUax4jCE7ZGTNJPJjFSshsXZbU=;
-	b=lTnluBE4ZSBUzYEqTChtvb4V2tQmxWB2FfNSHllMtsE8T2u+b45qeQ5H6XnDLh21V8aA
-	 +Zi5qBXeeFbeYIDa2gOCye1Gb/lg3jOlDGbDqKUHxaAXkmlcIIamXjhNjMTBOHU/EdF/r
-	 tVEarU1yMheSd+3JFTkkLdewg0llju5M86HWMFEnE8XrrRAVzilnc99vI0RGIhMUd3ayz
-	 JIXwmf727ieVKo7sVv9mAd/phDvklLmu6lgjACMxkUN3HMspg7hXTFxqZcX439VFY3O17
-	 k+QR8eMMkxdysZvflP0zvELN7gM1AhTwHdRpq44gf4ropI/U+c6SWa22W9tp/eN5lag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798757866;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=6aZ85qjwyynpz5YV4A0cfY7CpOjoCBbxoOwKlb4yeFc=;
+	b=sgP5GEvIpvLGWlUuTC9YgOd/Iy6lq0czGXV5P+Utlpwsrk4R/lb5MeM3iJD1Yunbmfun
+	 cunGzKoatC4vmyU+diaF+I1uyKjUvep3jz0MpJqLI/kzKlypY4HSlR2NZjWaJBAvURISY
+	 4kEUiL5C7nif3+SbTRvecsC/CPYQxZc5DjQuHlWYSYClSwpBYrXgRJos8ige6gV72OL1k
+	 FIOKs3LQcMGcAfgufphl998b7IGowyyHfLSr6ph8AiTX/BkqgmHMQk7LJC37nIX12d5SV
+	 ieQP0Ol85fH4uQkvcSD2AdwerR48tN9sFKWo18818AuWDa3Za2FMYt1s8CKiz1aHTEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=canonical.com;
-	spf=pass smtp.mailfrom=canonical.com;
-	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=KxYF34+f;
-	arc=none smtp.remote-ip=185.125.188.122
-Received: from smtp-relay-internal-0.canonical.com (smtp-relay-internal-0.canonical.com [185.125.188.122])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="APqQmty/";
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EF21606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 22:53:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EF21606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25216606A683
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 22:57:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25216606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=KxYF34+f
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 49E5040230
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 22:53:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
-	s=20251003; t=1798757600;
-	bh=eMFzq2/LVWHQjWme+bUax4jCE7ZGTNJPJjFSshsXZbU=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type;
-	b=KxYF34+f3HO06ylEt4w5wbYGjkgVs/w5vvuftUnHafMFXSuMRVVDDlCueQrYf5xf0
-	 81q5k3lSctoibVByVyugcoRuiBdT/8dPgejMKs8Q1ijAotTHZF5xaEWP7It5ewkzmt
-	 yTTgrmeC7KAczamgi6RoiH87G6NMCcWjlLgJqHiUfSb87dfSa2n80ykdZp50yXDy2p
-	 wik4S7QQKxihAYliGhMt6R3Je2Zp9aDzB+qxd0qWiGL9RpAxTfgK48QdeH+5zZAPCl
-	 1BVInD7/IDt/uMNeWGYmCjCga35j1FEurQF/VjqoSA9FA4rQQ1qkDsCnjR5Q+qxhjT
-	 xZURb+Gp6xtuRqKactersmWCU2Q7euUG4HotPGg/jLNHkyfUTxV+zd814NBVCUCwjR
-	 gyYBx9bGmWZtAf1Av9i8OCx31+4YcygX38CduuV423WNhY3ZmZqN8ZNbHIzrZnoKhT
-	 zGit5otVu/r+p6WrjIWsj479G57W8q5wKCXQAxMAr2hPnOadtPpllD3UYGAM2zxaa2
-	 URWk808Hl6TakUPLS7WJZfwUJk/m3lLf8BqEir0DuJoC7siGd7mcV/ZUXM2Jj1Vemr
-	 BHCu1xSyKlayLfOEo1eAQoxukJXyBQmKLaTHRQXamG8Szz0T+Npi6QlHFlmAHlWE4j
-	 zy1jH3s2WfB4d6t6Jq2sRWjA=
-Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8f29f39a67bso4341533b3a.1
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 14:53:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=APqQmty/
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-89d6bd67045so4557368b3a.0
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 14:57:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798757865; x=1799362665; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6aZ85qjwyynpz5YV4A0cfY7CpOjoCBbxoOwKlb4yeFc=;
+        b=APqQmty/L8ltNAe5bbmt+6oTdIBoeLyZnN0g1LGRTQhnIn6fIO6fxWjAHvbDyyxvth
+         33gwDb5EiHaX/6N+IfOBOjuWgrfbY2Bw8ga60Sp2RE9IkE6s+oEugLP/j+XfmEgOkRU8
+         /iod48vNfJ//siAysyAreo129RB6Dz66ylvhCzCk1/VlaLbhIMCGIJpNXuOQIwuRpYf6
+         2FKWkKzp8y7w+j/AfKnNXKUWv7uy7Jblqz2oh6VPhfpfXvY+tuFLaHkr3XGJbFCbGbJk
+         kPQKZdXwd5i0zgx48+F9SbtqvSvh1Gu9L7r6FdnZR3Kcmp+CUJc5uD9fS4P/OZ36pvvM
+         RwQA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798757598; x=1799362398;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:from:content-language:references:cc:to:subject:user-agent
-         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=eMFzq2/LVWHQjWme+bUax4jCE7ZGTNJPJjFSshsXZbU=;
-        b=V3TQsLPXja8xPRNG3phBpuZU70ym1j1fmJnJTUkdt8dyPk0WGaFjt/qBl0jLSTjmCU
-         gWxWDQJaA3POOapgDA7I9DYbwBPEwZLpUfQp0HJv3XDqRIeOEtryZOW6ii8ub4fuka30
-         DjJhkO8yew7bRjS/jKe1DVBNpoOvCjv7I/dBVpsVP33cDjL6bsCVNANLQg7o8pq/am/t
-         geZ+xuHcULSU3NWtu3l2haypWEuLQ3UxaHbBX3kuX/7IBxkIRponVqK1aa1N6CDOvcNC
-         iFpmayrVh5XDhZRG5u17wzJ4E/UL78awuOSPZv9pFKfaXXOf75xx7c8FCm0urXkW7zSX
-         9rfA==
-X-Forwarded-Encrypted: i=1; AL+hErGWD32+h7Bb+0hcuq9OwYl7dhgg2kbQXrOleZWMaQI5H9Abw2CNa7pDBynllcAXu5m2KT6RqCNa6DehLrA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEEHOMduVwxerF1joYlks7LwDlRSUS3Ye3bk+FADngHL1Nu699m
-	9T1kjomzymS8gFcCsfWhkPFUELDVnwa8FqnYKn9jX/NV0mOdBc7oxjCYVPgUkzr8lsQgwCfymlc
-	jTIFpyL6+w/gBfQaefXvg8ZTXub9uqPwhRNl9Nuo6+r6qdbNAzqyuZxokPjNUKdPXvMkbaNUL/r
-	E2wafy+Q==
-X-Gm-Gg: AZFdTZf8SdWDlp3yquDa7mFJy0M8lDO0UN37YMClD9Ur2RI9/zxxjk6ih8XjnCUVmgM
-	UKwLCdzfiDCMADGtv6W4lT+poZ5KVVX3ZvygxeMgm+TmA1LOl2yb+CmzR0l5eVpMSzgJ+Km7z+b
-	hl8TN+zNR8rp8kNGI9n/ywCuIMIEXGfPLqPp2W61sJ7wMs6LctlDFDgUJDX3EK+NdpqEqXDHayB
-	lO4/NkiO6bIJAkmYpyf3dN+is6DOh5aopbumaJkIJHzb2fBTePbbWgIGvtSgIn3Z+EqxoDfBgiR
-	HegoYux4DMhhHcVG/dsr91cOecYlMEzYBuvr69+v7gIi5MLaOOccPnV7Ir3MSEStuV/b/hF/YaD
-	TnUepG3a7xIYgEFMXGdZBYwcnAsyTApmZj0ZiYGuJhxVq3ZISmvqXVlZ44DqLASqeTwE6VXr5fz
-	g=
-X-Received: by 2002:a05:6a00:430b:b0:8e1:bab1:bb7 with SMTP id d2e1a72fcca58-8f274e393fcmr22623749b3a.46.1798757598660;
-        Thu, 31 Dec 2026 14:53:18 -0800 (PST)
-X-Received: by 2002:a05:6a00:430b:b0:8e1:bab1:bb7 with SMTP id d2e1a72fcca58-8f274e393fcmr22623730b3a.46.1798757598099;
-        Thu, 31 Dec 2026 14:53:18 -0800 (PST)
-Received: from [192.168.192.72] ([50.47.133.238])
-        by smtp.googlemail.com with ESMTPSA id d2e1a72fcca58-8f2460988aasm27504253b3a.1.2026.12.31.14.53.17
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 31 Dec 2026 14:53:17 -0800 (PST)
-Message-ID: <8b597657-1547-4df4-a900-f82a18b4647a@canonical.com>
-Date: Thu, 31 Dec 2026 14:53:16 -0800
+        d=1e100.net; s=20260707; t=1798757865; x=1799362665;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6aZ85qjwyynpz5YV4A0cfY7CpOjoCBbxoOwKlb4yeFc=;
+        b=PR3mQVPrkrLJcOrpP2t2IxqpgDBrc5insQMGycKees3pBWoLWwKRATYQiuR/0toLvd
+         WEDGq+p5EikjSwwEeIwKQeDjAd43HHby0XcnvLz+rT/awZVkdj//g0Ers0TJzvLESoeZ
+         h2u2YirAOtqnZpN/jve7XCNJ6Kiv7CUb9qXIQQ00aNGduIsEc8lmtB784XJHxzG9jPL1
+         tt+N8i2crrTg3CwLFi3a5OpFEQCHDIBHOKzWcGTuysiurBv6hgoS01EUrX0OGuiBH62h
+         ti+VZr00APCNNp1bj1mw2CTFd27/ZQT9ynNGsXkZ4EjFBLqM7b7td+tfBzGVfz778Cei
+         8JyA==
+X-Forwarded-Encrypted: i=1; AL+hErGQXNvI7Wt9fepMZoOIm7WUV+D8NmP+o2kjHRg4N4gXn1vzuBAWTUglYLIDkzNl80kT3s7zDeq2ZAPUEhI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFUktIkEhmD6jNuomGVvamVfMeSKzlZfcW56k+pGGz/hyHqMUJM
+	9F1UPSp+W9KkBRLRqsMGnWRTdZVoUyAQX1NO7IItoxygCCFOi4e6d4H/
+X-Gm-Gg: AZFdTZdU627S200k6soh0+Y/D+NUeUyD/WD0i3+WBwduHF0L1RUANrmMF9ZJnIzAvPx
+	MLbmE4LTKhBxtJn+jxKe2OsnCyczIZKfRkJdSbDumfog+6GuQlz6z4n6rA/Q/45uVizA2xzmTJE
+	sh82/Gi5RozvyfnCLxl7zSkEspacVVPRSbrv7oFulR0JyhpMI75JjbNH9B6nhh7mxyStL59ehf2
+	ZPIIMMcDRvy2yAtS0AFYBkKqd645rkUuQvFLMevHQ8mYKerliKKFqVgv9h8yjAwvv4I4b3rfIi1
+	dKshOgWtKi6BShFmplCBKnFPNPMmllq4XDp56+vb3UbJXiTd7fiLpB1XXh1smqQGc0Ntj3ZQVmq
+	cL1JR1AC70XzBGVeADnvS03LRAq8uGvJuOHlJxEipS+wbs5gsP91rrK+a3ABq6OgeJFlQ6qkunB
+	ri/Y5KmzzaGnWLguOHf5Yi90OUq74eIMH6KQigi/5H634SrGmpbePnVlKBrakuGQvEk3sZg70sC
+	mT0t/9JsnyqG2PLJA5/eYUiNLqTu5sb+C6fqO+2HJDv/uzzKbXpxvfl5W/f+uhItS658vqOO+fK
+	y46y8aIX4OeJaztFUP1OMW84RGqQCF0Pk+slv4mb2m4Gz35msJfr1+DvM6A3XvO7qWXp/hw2tC2
+	P3iUkTKiK0TWdL1ErF+oAncDLZiFDR+0HUSxCJOp9xjGmwFeew7EGA4xGsXkagys1vBp0I38zZV
+	ChT2U=
+X-Received: by 2002:a05:6a00:4307:b0:8df:fc99:5018 with SMTP id d2e1a72fcca58-8f274c04a15mr17906545b3a.1.1798757865337;
+        Thu, 31 Dec 2026 14:57:45 -0800 (PST)
+Received: from localhost.localdomain ([71.18.96.12])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626801bsm27652159b3a.31.2026.12.31.14.57.44
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 31 Dec 2026 14:57:44 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Zhu Yanjun <zyjzyj2000@gmail.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: xiongweimin <xiongweimin@kylinos.cn>,
+	linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <yifan.feng@bytedance.com>
+Subject: [PATCH rdma-next] RDMA/rxe: Do not flush the QPs when the netdev is only set down
+Date: Thu, 31 Dec 2026 14:57:40 -0800
+Message-Id: <20261231225740.64644-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,172 +100,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/2] Revert "userns: Let LSMs deny the CAP_SETFCAP
- snapshot for mapping uid 0"
-To: Danish Khateeb <danishkhateeb03@gmail.com>,
- Christian Brauner <brauner@kernel.org>, Paul Moore <paul@paul-moore.com>,
- Serge Hallyn <serge@hallyn.com>, =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?=
- <mic@digikod.net>
-Cc: Bradley Morgan <bradley.morgan@linux.dev>,
- Stephen Smalley <stephen.smalley.work@gmail.com>,
- =?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>,
- Georgia Garcia <georgia.garcia@canonical.com>,
- James Morris <jmorris@namei.org>, "Dr. David Alan Gilbert"
- <linux@treblig.org>, Adam Williamson <adamwill@fedoraproject.org>,
- linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
- apparmor@lists.ubuntu.com, linux-fsdevel@vger.kernel.org,
- regressions@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261231190023.147890-1-danishkhateeb03@gmail.com>
- <20261231190023.147890-3-danishkhateeb03@gmail.com>
-Content-Language: en-US
-From: John Johansen <john.johansen@canonical.com>
-Autocrypt: addr=john.johansen@canonical.com; keydata=
- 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 lT9Q
-Organization: Canonical
-In-Reply-To: <20261231190023.147890-3-danishkhateeb03@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/31/26 11:00, Danish Khateeb wrote:
-> This reverts commit 2397c70f76451e3d6b8f85458229b8f93b1f5cb7.
-> 
-> That commit asks the LSMs for CAP_SETFCAP whenever a user namespace is
-> created, and if they deny it, the namespace can't map uid 0. Existing
-> policies never had to allow that. In Fedora, xdm_t can create user
-> namespaces but lacks cap_userns { setfcap }, so bubblewrap, which nests
-> two of them, fails there:
-> 
->    bwrap: setting up uid map: Operation not permitted
-> 
-> GTK loads images in such a sandbox, so lightdm-gtk-greeter aborts and
-> there is no login screen.
-> 
-> This reopens the gap that the commit closed. As in v7.4, a task can map
-> uid 0 in a namespace it creates even if an LSM denies it CAP_SETFCAP.
-> Fixing that needs a way that doesn't break existing policies.
-> 
+From: Yifan Feng <yifan.feng@bytedance.com>
 
-1. There are valid reasons to deny it. Mapping uid 0 is a security sensitive
-    operation, and it should be controlled.
-2. LSMs don't have to deny it. It is determined by the policy.
+Since commit 19881618ffa4 ("RDMA/rxe: Hold netdev reference for
+transmit skbs") rxe_notify() moves every QP of the device to the error
+state on NETDEV_GOING_DOWN.  That event is also sent for a plain
+"ip link set veth1 down", and nothing takes the QPs out of the error
+state when the netdev comes up again.  One of them is the GSI QP of
+the MAD layer, so the RDMA CM can no longer use the device:
 
-So why shouldn't this be done at the LSM policy level, which is possible,
-instead of taking away the ability for the LSM to mediate the usage.
+  # ip link set veth1 down; ip link set veth1 up
+  # rdma res show qp link rxe1
+  link rxe1/1 lqpn 1 type GSI state ERR sq-psn 0 comm [ib_core]
 
-The argument for the revert could be applied to almost every LSM hook.
+rping to and from this host then gets no answer until the rxe device
+is deleted and added again.
 
-Now if the argument is lets not conflate CAP_SETFCAP, and add a new LSM
-hook for this instead. That is something I can agree with.
+The flush is there to start draining the QPs before the netdev
+disappears.  Do it only when the netdev is closed as part of its
+unregistration, which sets dev->dismantle.
 
+Fixes: 19881618ffa4 ("RDMA/rxe: Hold netdev reference for transmit skbs")
+Signed-off-by: Yifan Feng <yifan.feng@bytedance.com>
+---
+On rdma for-next (3e89eb91d933). Tested in QEMU with rxe on a veth
+pair between two network namespaces, on x86-64 and on arm64. 38 steps:
+rping and the state of QP 1 around "ip link set down" and "up" of each
+device, of a device under a VLAN and of a device moved to another
+namespace; a delete or a move of the netdev during a transfer; a
+delete after a set down. Right: base 23, this patch 35, and 35 on the
+parent of the commit in the Fixes tag (arm64, on 80e90eda17fc). No
+step is right on the base and wrong with this patch, and no delete or
+move waits for the netdev. KASAN and lockdep: no report.
+Not changed here, the same on the parent (the 3 steps that fail on
+every kernel): when a connection is closed while the netdev is down,
+QP 1 ends in the error state as well.
+Found and written with the help of an AI coding assistant.
 
-> Fixes: 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP snapshot for mapping uid 0")
-> Reported-by: "Dr. David Alan Gilbert" <linux@treblig.org>
-> Closes: https://lore.kernel.org/all/ayr3aPtaYJyujvp4@gallifrey/
-> Suggested-by: Paul Moore <paul@paul-moore.com>
-> Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
-> ---
-> 
-> Notes:
->      Tested in VMs on 98540d5e5c12, with KASAN and lockdep:
->      
->                                            before    after
->        Fedora 45, SELinux enforcing:
->          lightdm login screen              missing   shown
->          in xdm_t, as user lightdm:
->            bwrap --unshare-all --dev       EPERM     ok
->            unshare -r unshare -r           EPERM     ok
->          in xdm_t, as root:
->            unshare -r                      EPERM     ok
->        AppArmor, profile without setfcap:
->          bwrap --unshare-all --dev         EPERM     ok
->          unshare -r unshare -r             EPERM     ok
->        Landlock without CAP_SETFCAP:
->          mapping uid 0                     EPERM     ok
->      
->      The root and Landlock lines are the gap that this reopens. The namespaces
->      setfcap_test selftest passes, and the results of Landlock's cap_test are
->      the same before and after.
->      
->      An LLM was used to help with this patch.
-> 
->   include/linux/user_namespace.h | 5 ++---
->   kernel/user_namespace.c        | 8 +-------
->   2 files changed, 3 insertions(+), 10 deletions(-)
-> 
-> diff --git a/include/linux/user_namespace.h b/include/linux/user_namespace.h
-> index 370961fde45f..91232053775d 100644
-> --- a/include/linux/user_namespace.h
-> +++ b/include/linux/user_namespace.h
-> @@ -86,9 +86,8 @@ struct user_namespace {
->   	kgid_t			group;
->   	struct ns_common	ns;
->   	unsigned long		flags;
-> -	/* parent_could_setfcap: true if the creator of this ns could use
-> -	 * CAP_SETFCAP in the parent ns at the child ns creation time.
-> -	 */
-> +	/* parent_could_setfcap: true if the creator if this ns had CAP_SETFCAP
-> +	 * in its effective capability set at the child ns creation time. */
->   	bool			parent_could_setfcap;
->   
->   #ifdef CONFIG_KEYS
-> diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
-> index 46e0ea2bcad0..7491dc4c05b2 100644
-> --- a/kernel/user_namespace.c
-> +++ b/kernel/user_namespace.c
-> @@ -128,13 +128,7 @@ int create_user_ns(struct cred *new)
->   	if (!ns)
->   		goto fail_dec;
->   
-> -	/*
-> -	 * verify_root_map() relies on this once the creator only has
-> -	 * capabilities in the new namespace.  Let LSMs deny it, but do not
-> -	 * audit: the creator may never map uid 0.
-> -	 */
-> -	ns->parent_could_setfcap =
-> -		!security_capable(new, parent_ns, CAP_SETFCAP, CAP_OPT_NOAUDIT);
-> +	ns->parent_could_setfcap = cap_raised(new->cap_effective, CAP_SETFCAP);
->   
->   	ret = ns_common_init(ns);
->   	if (ret)
+ drivers/infiniband/sw/rxe/rxe_net.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/infiniband/sw/rxe/rxe_net.c b/drivers/infiniband/sw/rxe/rxe_net.c
+index 9265e9b29249..9ccb5ea5b1d4 100644
+--- a/drivers/infiniband/sw/rxe/rxe_net.c
++++ b/drivers/infiniband/sw/rxe/rxe_net.c
+@@ -778,7 +778,8 @@ static int rxe_notify(struct notifier_block *not_blk,
+ 	switch (event) {
+ 	case NETDEV_GOING_DOWN:
+ 		/* Start draining TX queues before the netdev disappears. */
+-		rxe_flush_qps(rxe);
++		if (ndev->dismantle)
++			rxe_flush_qps(rxe);
+ 		break;
+ 	case NETDEV_UNREGISTER:
+ 		rxe_flush_qps(rxe);
+
+base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
+-- 
+2.39.3 (Apple Git-146)
 
