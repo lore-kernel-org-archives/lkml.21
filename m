@@ -1,87 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798687702;
-	b=UGaFicX/68KpZe/i2Dl19KX6WQOyU/n4izFn1eWMPjMG6DzAl2TI08CaEHwGjkRe6ngv
-	 wOctbzjGz4a0mUTmpi+mCC1Fxc4nuJMN6J9F1R/yNen/gBZ06lfbuFohg3WEPkVv/xT2x
-	 9PsgEVr7o6iA8yEXWI+3mp9mF/+oAnKAZdfJNNVbllQnYgHsI8MXjuG9RMvIXzeR3DQCv
-	 Xi4yKQmzxXq6TyVVK/5jMOK9Dc/mdl6rCNoc46bbRn7LB0G28cnAvbKpnEwOkc0Ch9vBy
-	 0cvnfl7Db3owYjzz6AZctGoIYAEbPsNk+RydcNdG6U5ob9uZIHGFQgaflxAs7CFe0bQ==
+	t=1798687879;
+	b=D5HrALSfE3kJQv6rkdITS0h2GFbinQ1CRtOIuxuCv31z3YA4NaGtpwquWN8GgrLvFuhN
+	 +gOH+zU7bX/QbflIKw5Ft9J7TTqtUYOxrH5MQkd6rJFbDrNnPVUkjkw+AxNpAEMht7Ir7
+	 wc1859Y7UpXDNwLJCPrqtaOEM84c4UtshzyzaWG4BzpI8FfhernupBjX0fYlKzzWMXbK2
+	 0smmDNj1U30NnrUrMqkfcPgVbbeEG6jpRbQmtP01J33BFcLRbS9kmyNWLhXccWEUbwmW+
+	 ug1bXoU4eUqMTM97k1PZkvByO3N/BxbZhCF9dmdRIp+fYWME4yKA/HANMQMTjT+dfug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798687702;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798687879;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=bP8VbQzwHOyuFqZVBuXwGK8CodSsTcr+W6hXrmMZi1Q=;
-	b=TlA6BJ+1G40n1GQHUGR+X4LPMccq2d44xIxqW1UCDE74B3VZ1bV7Z696BLEb24hrpBRO
-	 QFHivxA6txIueoMnj2rIhyCnYnQ3hJ//smnYlAurTkON1/OCbpdRJAqCvyE3abhU2wxLH
-	 +OkwkVpZlXIxcyQl+bd5q6NCTqBTVYRintev1/4cMiAqh/voHLWsSGE5v/hdX9cTw72OD
-	 yVopWJjz2lfRjuZ4VbxG7hxu/UilNmwv//4RUQx8tNhdz/Fc3F/OuSC0Xn+KjUzExXM4U
-	 11CIobhIP3zZ6lA/hiPt8slkoQq3xfsMOvwT0re+LPAYo41BHtO63AJVS78Au6vGGRg==
+	bh=rkiQc/z9MYllmmG7LkSfSGvzH3h/nk6xiP/ZZH0DsaI=;
+	b=Lk5dxZScWlWS+cxhxDtWwwxL/NZ7b10EXfTLvIBOVch/Z9CxdX7dwN2xEo23osIB7kVH
+	 BhZFoSgjIZ99GYGoPVyLUKpb2YqpANK0rmvzyWCXdFkL08BOM5FgFF++zNXSTEvYYNIJt
+	 LoRwCj43pTpanRJsBkDzSg0gv/mDCaeXgZJW6S2ZWrkmqA9T2NPVw43B+JFYviPqA+j6a
+	 2DahTQyWGgohs69njhVZ4oi8RlcVHx5xDZlSIaskZpx5FkumgcSIFgB7+SWRHWdYQAtQ2
+	 kfySG37LGv3/oAYlsf50Y6Ejwj52bacitQcddXXLUEb1/Y82oT3YG1i5p/L4T/FcCkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BOEkm1TO;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA7B6606A6B4;
-	Thu, 31 Dec 2026 03:28:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA7B6606A6B4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BOEkm1TO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798687702; x=1830223702;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=bP8VbQzwHOyuFqZVBuXwGK8CodSsTcr+W6hXrmMZi1Q=;
-  b=BOEkm1TOvNNnBcfVIzT8evJVYl0raryYypFA9737rurFKionH0BOJGJG
-   OmQPzYxpu6tui3XQzlhw+A9Esj+Et02Hvn6F8RDo9G0BBAvyUCvGJENrP
-   3qD0iBDnLew0HmlqxFjl0b+nTRWPvtXpDe4ZJL/+C9gKF9dsIskCXVhu3
-   8/vKYLkEqj6r7lafTv2sWIL4T4bhosXAW7P7X0vTOsqHfF2u4dD6Um729
-   bD/IPh3S11cvQlisR6gez711UbltxhPFeI3KEx7N9LCW1JdCjzuTUw+Q/
-   oK32EuSH9gq3QQ7++HbRRHyxxM23gwm3q2aqa4PHSUSb2QwzoyOzz0KfY
-   g==;
-X-CSE-ConnectionGUID: LiHZIBm7QAiBeuh6hkcbbQ==
-X-CSE-MsgGUID: ZbHI8bXXT/K2Vgwv0DZyHw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7522529"
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7522529"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 19:28:22 -0800
-X-CSE-ConnectionGUID: kByiPS5zS3KA9Pz8aTjM6Q==
-X-CSE-MsgGUID: sp134q7PRAyhaFFySWu22w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="21153160"
-Received: from 9cc2c43eec6b.jf.intel.com ([10.54.77.29])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 19:28:21 -0800
-From: Zide Chen <zide.chen@intel.com>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Andi Kleen <ak@linux.intel.com>,
-	Eranian Stephane <eranian@google.com>
-Cc: Chun-Tse Shao <ctshao@google.com>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3449606A31F;
+	Thu, 31 Dec 2026 03:31:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3449606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: a0b77a9204ca11f29a56ed5b684f684d-20261231
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:f056e0a0-8387-4ce4-bfc7-dee9889d7d0d,IP:0,U
+	RL:0,TC:0,Content:-5,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:20
+X-CID-META: VersionHash:7db8b62,CLOUDID:2c61657e752bc29aa88dec9faa9809ff,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|83|102|136|865|898,TC:nil,Content:0|15|50|99
+	,EDM:5|-100,IP:nil,URL:99|1,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,
+	OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: a0b77a9204ca11f29a56ed5b684f684d-20261231
+X-User: liupeng01@kylinos.cn
+Received: from t14 [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <liupeng01@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 222198913; Thu, 31 Dec 2026 11:31:12 +0800
+From: liupeng <liupeng01@kylinos.cn>
+To: Lyude Paul <lyude.paul@maintainer.cc>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Guenter Roeck <linux@roeck-us.net>,
+	dri-devel@lists.freedesktop.org,
+	nouveau@lists.freedesktop.org,
+	linux-hwmon@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	Dapeng Mi <dapeng1.mi@linux.intel.com>,
-	Zide Chen <zide.chen@intel.com>
-Subject: [PATCH 8/8] perf/x86/intel/uncore: Fix use-after-free on type init failure
-Date: Wed, 30 Dec 2026 20:16:34 -0700
-Message-ID: <20261231031634.538052-9-zide.chen@intel.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261231031634.538052-1-zide.chen@intel.com>
-References: <20261231031634.538052-1-zide.chen@intel.com>
+	liupeng <liupeng01@kylinos.cn>
+Subject: Re: [PATCH v4 0/2] drm/nouveau: Fix memory leaks in debugfs and hwmon init error paths
+Date: Thu, 31 Dec 2026 11:30:52 +0800
+Message-ID: <20261231033052.20929-1-liupeng01@kylinos.cn>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261009115151.13877-1-liupeng01@kylinos.cn>
+References: <20261009115151.13877-1-liupeng01@kylinos.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,41 +81,16 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In uncore_type_init(), type->pmus is assigned before all memory
-allocations complete. If a subsequent allocation fails, the error path
-frees pmus but leaves type->pmus pointing to freed memory, causing a
-use-after-free and double-free when uncore_types_exit() cleans up.
+Hi Lyude, Danilo,
 
-Delay assigning type->pmus until all allocations have succeeded, so
-that type->pmus remains NULL on error and cleanup never walks freed
-PMU structures.
+Gentle ping on this series. Both patches carry Lyude's Reviewed-by from
+October, but they don't seem to have made it into drm-misc yet. Is there
+anything else you need from me to get them queued, or did this fall
+through the cracks?
 
-Fixes: 629eb703d3e4 ("perf/x86/intel/uncore: Fix memory leaks on allocation failures")
-Signed-off-by: Zide Chen <zide.chen@intel.com>
----
- arch/x86/events/intel/uncore.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+No changes since v4; the patches are unchanged.
 
-diff --git a/arch/x86/events/intel/uncore.c b/arch/x86/events/intel/uncore.c
-index 5449dbd1e308..588ff5896596 100644
---- a/arch/x86/events/intel/uncore.c
-+++ b/arch/x86/events/intel/uncore.c
-@@ -1037,7 +1037,6 @@ static int __init uncore_type_init(struct intel_uncore_type *type)
- 			goto err;
- 	}
- 
--	type->pmus = pmus;
- 	type->unconstrainted = (struct event_constraint)
- 		__EVENT_CONSTRAINT(0, (1ULL << type->num_counters) - 1,
- 				0, type->num_counters, 0, 0);
-@@ -1062,6 +1061,7 @@ static int __init uncore_type_init(struct intel_uncore_type *type)
- 		type->events_group = &attr_group->group;
- 	}
- 
-+	type->pmus = pmus;
- 	type->pmu_group = &uncore_pmu_attr_group;
- 
- 	if (type->set_mapping)
--- 
-2.56.1
+Link: https://lore.kernel.org/all/20261009115151.13877-1-liupeng01@kylinos.cn/
 
+Thanks,
+liupeng
