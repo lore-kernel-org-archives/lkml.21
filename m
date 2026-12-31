@@ -1,54 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798683801;
-	b=2d87N2blur4LlZabd1jLCmhjpIiEH/VJ4QmxgZ3gbgDZxl2o8Xb460Wytdo4AmLCgEQs
-	 27XGZSGSg5S3OmaQDoHZMRt51zA/SDMvXif+rlYNKMI5pSNDWIDVYMn3e39BVC7OodGh9
-	 gTD86DAOWnS0rSTyewf38KNNCUycHZQL9kiB77c6TCjEIsFTQwgLM8f7FGWMNAnPssHFS
-	 PQKjO7rY1zZSPg3UDHcHPycePZcVW22pDlQUXlc+25kcz98w6/WHcwoltXq5kYxT6SU2+
-	 4rSPoqoNNJV87Jh66DAfB4HndHA4VgM/tlVnmjoiTte1nZuDrMylD+EdZkcRnf69FVQ==
+	t=1798683808;
+	b=v7HJ8yl1+WhOjn2UmLMFkh/eatL6/GpSeVxv2B6NYdn2D89aCa7mAlt0SgF7VjdJ1SLu
+	 k6FprN0P6P3Bk1yoFWa5Uzl5X4Utuv7jIrv9fQUcpnF7fUhrf6KQg6mvWPbqes5bz9kif
+	 JfFKPwg4X3f5TV7lM4oJsLfPYTLSghocTA2nIEcmNd4zk6T8gCMzAF1wmQplpPQuL/xay
+	 YIHVRlqpChkNQoKAd44+SyvvRckOqHvFFGEptGwoBg4b4sNzWzh348Mk7nTRugygcHg9B
+	 nh3vwGc886dc91Z6QIaKgDMkIpfvoyALcXhbjgLMXnicEA4kTAHtPq5Mdd6NS0UJkIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798683801;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=n27KmBkSKyYZZV4LF097U+mOdp7GI0t0w43Iqelw0B8=;
-	b=wb0erWM2cWrDzz0X7PrrgibMVV+Hrp61QCFQ1QnRhtTs8z+DCX0M9EX8UjDRyPGiOwpV
-	 sgiEvMkpJqPIsh4wgN6iPpEpwfiniDzIsilj9g6m2lvrI/QZ9ltl8dXy6WMo7SUTnuG/H
-	 AtHrzNmd6A11bd75fIpCzRCBWsrIcGnO/S73ikBDPnyAmJxwZQCdSGZy5wrDMSDLu4BQl
-	 CtZ04QutIZrxQAxukeXXoQzwfLqr+8+XC8AXgeOz3yMIaNBYtjGXo97fm95kBmJC5u70V
-	 0omd1FQInF5xygfyxPrzpHxU1spJYQX59dl1L2b3PPFIgCP7CRqTp0XkA2R2pNTv0xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798683808;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Tc/UA3C5t0q0mxCHKZamCQdutpsnT6/HNEi07XgkhM8=;
+	b=Xa0Q7gC8rKLIUO3JLoeFCtqrZPIMa1P2FPo32DKpCCq/9Mz5spf/aY4qj52Gy+KuFVin
+	 bwtDHU6f2KA1oWp780Vg0UmG/9UHRieqAzIXpOVMwi+jfBzFIqE5bWUVviex5pFgcwh88
+	 H2uOQ6bvCBo1u2sVf9YQ5izX0zH+DA7DH1zS4+YZIsfWw51uCaDIXY+1u+fVy5hEeny9N
+	 JTdldOUyMNZJwOH+ru5OfkXcEM3FPU2HJogipq0Ut7PiKnujHZxFZpw6smxHOqeRzr/pg
+	 hD3vRupUR8Om4kHaPLo7Fo4aFN/Cw2YLFTCH/2IOTmMmToBREubX8jKd5MSGAxhIwkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="LB/GwYC1";
-	arc=none smtp.remote-ip=91.218.175.124
-Received: from out-124.mta0.migadu.com (out-124.mta0.migadu.com [91.218.175.124])
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=KB372qk2;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7843C606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 02:23:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7843C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C50D606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 02:23:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C50D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=LB/GwYC1
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=C3PXiQBU+AwQsF/D+m1Q7KkHeNDkk+O5u22+A8ucYjE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798683798; v=1; x=1799288598;
- b=LB/GwYC1WHUBPMrFHZZVzQ1oXJKm9rJBgwm+piGFxS8spGLP3shSoCgeG+4XFNFNv2ieQ8I0
- piZBu4cF7L1dCTljG1SGG1ncOZ8Kn314gOb/bs7P1mno33esfKJwcBRBRyPfQUcGg/x4X8nPE02
- v9Jxej804RQHgPbpMKQw6B/g=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e9fb05587dc2daf4;
-	Thu, 31 Dec 2026 02:23:18 +0000
-X-Mizu-Trace-ID: e9fb05587dc2daf4
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <72dbba7a-ba5b-4b7d-84c6-3ac277ede157@linux.dev>
-Date: Thu, 31 Dec 2026 10:23:12 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=KB372qk2
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3bb70e0be6fso4943100a91.2
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 18:23:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1798683807; x=1799288607; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Tc/UA3C5t0q0mxCHKZamCQdutpsnT6/HNEi07XgkhM8=;
+        b=KB372qk2Sv3lBWDs4WISUp5xwEOrDK0b8yqA+UK18x2OeIKXH2szyxsHGhCsbT7INX
+         +Dr8HZblpuribg21PCekVMEA6TaPVRO3uwkzQNkU3Gva534en7ZaX6RnYxSGneUWIljA
+         VLf8EKELTKV917OICI8JdQngNFi+c4t5ZfVKHKqb56BYxncfesZN/xI+aJOEBvx827kR
+         4nl+/CJwBpDZXAm31yGY/WWbWF3LV2oPYQpIE+JkphhwytBvcgK35zA8rEGOooaFWlXY
+         4YL+N9H7WAsjL/ZmNWXKTSGWPCS2nCJYPL+W6kGO0yZEPiY6n9bZrLZXqguUBudpZoEy
+         HjLA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798683807; x=1799288607;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Tc/UA3C5t0q0mxCHKZamCQdutpsnT6/HNEi07XgkhM8=;
+        b=jjkIuNPMvyrw/VmT1oib/b/cKzitLabj9r09gjdXpGQD5esKfPG8Vi6U+nWqOFOPda
+         +BkKmOd4ZJrpGgkm6+FgEaRPL6EvlvYSbZ8i2T+QvdZ/gBsvAXlOhDKFIomWVQo/6ik/
+         O+zMp0JBWXddpuUQoty+lgcmt11RPdqXwohFXqVDu+g6J6TI8z3aX78poCpNjtYz3nC3
+         28+APjy4SolzGPCt4ErJ6lBuhObgWP2Lw5XRMGSrGRftjFk3WMD2jfPctzL9EOaFqp7c
+         pm8rjHuwZ/Se2CxfOouNICAA+umK44bV69tR9AzsNXvpBRYM+4pwK2JHyhu4Uuu8yV1F
+         xiUA==
+X-Forwarded-Encrypted: i=1; AL+hErEYr09BCw0WNphoyh43MDgcZVQ0nxbHTM52qrqkHZ7AJLzTMoCgQpkB0u5ELhuHBI3+6QDBE7UsMP7IRx4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uERavEjTcXBJzIW6zjp088j8hTl9V3lZvXN+/y4u8h5YmdaCtPn
+	BCkALgi9AekhNEf/pNJzt+fHCiIZss5SIcb6T2MP9e2kQAcevu8rI5OClBdEJ11ZdHM=
+X-Gm-Gg: AZFdTZejop/FgI/wrFgDv+YnanME5tvax55HLirRMVTxOUqlFroh4EJRpXUHlI0QavA
+	kH9wyuTlT4GQqjHxEetmEfBBBs/UX9sSBwphVSbh7H5LcrRYPRbm+PT2EOk6a1P4aHEXqNaGke1
+	0j1Ylx8yJ3Nv3IZQ6cTzgAKCm2I7zQey38IR15Lyc+/iSjooriUUdTkcd6RbCTx+DdwPV+vu7Iw
+	oCkU5qE9kSsfcv/k7qY+8AgjuclcppZ1QXwia3eE4Gc2tPDUXTzTRcL+YPTatRPlxIWOaeyNnXb
+	a56E8pavjbkUP8JcP/aV+sH4FXdy/qmg0812rp7ZXsBlg0E+4LwiQSf7IQQwJmdyyfLXTsVCgaf
+	4delmkXhLM6mZZSvZ502K7HUzgPND/SMm17pyv2sZzanCVZd0Q2ORUdhPrByRWDjZD6U27XmGDi
+	d5UKLPGjsyPfBt4sMzSl6EivtutNqOwgZ6zMujtu629aFaXobXb6PjZzzvWH/rx7o5HIg6LbcKf
+	Zsztl48vnnd8N0w0EUfQb2p3n7dkSfdCym6jNp2wjREUv7r8W2boVLFNA/aWs6vpAA7X1C3ba7E
+	WWPg809h2BOpyIO2H+S6KqpC/qYMPVd/TT5d8Z2uCeeDLEZfIatbHDpsrI2P52+ijcoUtkbPkv6
+	PKqXPIepZkNrLXnzhEw==
+X-Received: by 2002:a17:90b:39af:b0:3b8:d7ee:8fbf with SMTP id 98e67ed59e1d1-3bbbb6b5b45mr23656640a91.32.1798683807132;
+        Wed, 30 Dec 2026 18:23:27 -0800 (PST)
+Received: from n232-176-004.byted.org ([36.110.163.103])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd176597dsm44409143a91.11.2026.12.30.18.23.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 18:23:26 -0800 (PST)
+From: Muchun Song <songmuchun@bytedance.com>
+To: Heiko Carstens <hca@linux.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: David Hildenbrand <david@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Lance Yang <lance.yang@linux.dev>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	linux-mm@kvack.org,
+	linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] mm/sparse-vmemmap: reject unexpected PMD mappings for HVO sections
+Date: Thu, 31 Dec 2026 10:23:20 +0800
+Message-ID: <20261231022320.2555944-1-songmuchun@bytedance.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261210115613.2684136-1-hca@linux.ibm.com>
+References: <20261210115613.2684136-1-hca@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,67 +109,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (macOS/Intel)
-Subject: Re: [PATCH 0/2] mm/compaction: optimize fast search freelist handling
-To: Cao Kai <ck@hitmux.com>, Vlastimil Babka <vbabka@kernel.org>,
- Johannes Weiner <hannes@cmpxchg.org>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
- Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
- Harry Yoo <harry@kernel.org>, Hui Zhu <zhuhui@kylinos.cn>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org
-References: <20261230123826.288731-1-ck@hitmux.com>
-Content-Language: en-US
-From: Hui Zhu <hui.zhu@linux.dev>
-In-Reply-To: <20261230123826.288731-1-ck@hitmux.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Cao Kai,
+An optimizable section can span more than one PMD even when each of
+its compound pages occupies less than a PMD of vmemmap. Finding an
+existing PMD after installing shared PTEs can clear the section's
+optimization state with read-only mappings still in place. Later
+struct page initialization may then write through those mappings.
 
-2026/12/30 20:38, Cao Kai:
+Reject an existing PMD when the section or compound-page vmemmap
+covers a full PMD. A neighboring section cannot account for that
+mapping.
 
-> This two-patch series improves the list-reordering and lockless freelist
-> pre-check paths in fast_isolate_freepages() and fast_find_migrateblock():
->
->    1. Guard move_freelist_head() in fast_isolate_freepages() against
->       being called with the list head sentinel after a reverse scan
->       exhausts a non-empty freelist without finding a candidate. This
->       eliminates redundant list_cut_before() + list_splice_tail() writes
->       under zone->lock and closes the transient false-empty window on
->       the freelist head visible to lockless free_area_empty() readers.
->
->    2. Replace the lockless !data_race(area->nr_free) pre-check in both
->       fast_isolate_freepages() and fast_find_migrateblock() with
->       data_race(free_area_empty(area, MIGRATE_MOVABLE)), preserving the
->       KCSAN annotation while skipping orders whose MIGRATE_MOVABLE
->       freelist is empty even when other migrate types hold free pages.
->
-> Verified on linux-next (next-20261221) with W=1 builds (including
-> CONFIG_KCSAN=y), pahole layout inspection, and 1 GB 4-vCPU KVM
-> fragmented order-9 THP direct compaction tests: 30-run interleaved
-> non-debug SMP regression checks (baseline vs patch 1 vs patch 1+2,
-> 0 kernel splats in dmesg, no THP success-rate or latency regression),
-> plus custom instrumentation showing 28.0-56.7% lock avoidance in
-> fast_find_migrateblock(), 1.9-4.5% in fast_isolate_freepages(), and
-> redundant move_freelist_head() reorders eliminated on 1.8-7.6% of
-> locked order scans by patch 1.
->
-> Cao Kai (2):
->    mm/compaction: skip no-op move_freelist_head() in fast_isolate_freepages()
->    mm/compaction: check MIGRATE_MOVABLE freelist before taking zone->lock
->
->   mm/compaction.c | 15 ++++++++-------
->   1 file changed, 8 insertions(+), 7 deletions(-)
->
-> base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+---
+On s390, the vmemmap for one sparsemem section spans two 1 MiB PMDs
+with 64-byte struct pages. This patch will be needed when s390 gains
+HVO support.
 
-The lock-avoidance numbers are helpful, but I didn't see any end-to-end
-performance results -- only "no THP success-rate or latency regression."
-Do you have throughput/latency measurements showing the actual
-improvement, ideally on a higher-core setup where zone->lock contention
-is visible?
+ mm/sparse-vmemmap.c | 23 +++++++++++++++--------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
-Best,
-Hui
+diff --git a/mm/sparse-vmemmap.c b/mm/sparse-vmemmap.c
+index d67272e20b3b..80ce48404287 100644
+--- a/mm/sparse-vmemmap.c
++++ b/mm/sparse-vmemmap.c
+@@ -357,18 +357,25 @@ int __meminit vmemmap_populate_hugepages(unsigned long start, unsigned long end,
+ 			unsigned long nr_pages = 1UL << section_compound_order(ms);
+ 
+ 			/*
+-			 * A naturally aligned HVO compound page covering a full
+-			 * PMD-sized vmemmap range cannot share that range with
+-			 * a neighboring section. An existing PMD mapping is
+-			 * therefore unexpected.
++			 * An optimizable section is populated as a whole
++			 * section, and an HVO compound page is naturally
++			 * aligned. If the section's vmemmap or the compound
++			 * page's vmemmap spans one or more complete PMD
++			 * entries, those PMD entries cannot be shared with a
++			 * neighboring section, so an existing PMD mapping is
++			 * unexpected.
+ 			 */
+-			if (WARN_ON_ONCE(nr_pages >= PMD_SIZE / sizeof(struct page)))
++			if (WARN_ON_ONCE(section_vmemmap_optimizable(ms) &&
++					 max(nr_pages, PAGES_PER_SECTION) >=
++					 PMD_SIZE / sizeof(struct page)))
+ 				return -EOPNOTSUPP;
+ 
+ 			/*
+-			 * A PMD mapping from a neighboring section may also cover
+-			 * this section. Reuse its ordinary vmemmap backing and
+-			 * disable HVO.
++			 * Otherwise, the section is not optimizable or a PMD
++			 * can span multiple sections, so an existing PMD
++			 * mapping may be ordinary vmemmap backing from an
++			 * earlier population or a neighboring section. Reuse
++			 * it.
+ 			 */
+ 			section_set_compound_order(ms, 0);
+ 			continue;
+
+base-commit: 1d13ac1521613f14596217d28de93389b3cd2924
+-- 
+2.54.0
 
