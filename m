@@ -1,72 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798686498;
-	b=RcCeg6p1oD9MqMzMtfEyg34TKEc34HV2uPftbtEzmbZrsuCdP5NQ38FoY6EvyRMD0zJz
-	 veUkPSxjAjatYmzibkK9peKlp38wcu0CoYF+6gWaAxwdr5RHw2iG8LlOUNGdwR/hIXW9+
-	 xdpoPvzYInJsWuoY4/NMNtrfY+wLsrb/msI7GzalaR+PAkaA6W1rBiSKKSW2MVuL/8M77
-	 TuR30/ZAJ2i7B1dgxX+sb4Pcfvutt4+Lciigo2dCqzTnMAwcT1A7L6JLANrpuDDN0qWZt
-	 +18yVcRlmZlKA8bulc/8gWnpw7OSx2v1NwK6y4Ml1XlyQcItueKy9z7aaG7ZFvQZAWA==
+	t=1798686668;
+	b=Z4/o5dx1lzwYJg+AaLQbNMCS+TFuMfgncTuC/AuQSQTv2QcVvhcVAguiaSdEURF07yNk
+	 TVWjtL0ugolEZeZho8oFY45u5rYCYj1FzloflLffLKbFWdVxCRG5KM4oa8EXlHtgKCbpw
+	 ZipU4ipVsmadnlbqaZu9XY6KKLxLLI9m6lF2F2LIWIyd7DjNknxP2pUBb1f/Oe7w1CEVD
+	 pQs7Lb5tJUM1RyGWD3VQeAjeQctP0F0KBPDIiMA+wQ6FH7mDNkF5a4dvUA2YgsaEGFv61
+	 ov7OBHKB2nCoDb8wn7ASg3ciIkQVjyo3LC8e5IlugcQZ3xuvzWPlnbtE/xw+ucxYGLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798686498;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798686668;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=BtpuFlilMbj3cSv5RpOLgGQKvH0XD9F0aswBvIl7yKI=;
-	b=pXBO7V8iDU+9KLuaYxF9FteEYlCRUu5m0eiYiGnNKeTAFsJOQmTYQEOVKWnN2pWxNyYZ
-	 EoRnNrNfp++NuBLi5sZlRocFgsuHwAiz3eSVc3CIcbrpSTnMXqystaAxik0qsmLz0Rg06
-	 hFqrQs7Povz8s74SSrU5LI8XfVYJ3vZtU4juUizbF9sEHFMnkY+vxHtSuV4+0gqHp9/OX
-	 s8HxHul4f0zxjS9hdWq7Z86Vix5zX2yE1Be4GiGHcq0o1QJu8gV1WRIHFUkYj/++yOpzI
-	 EbKL8+5qLFDxyC75U+mARutglT0Z15PpDFyso5h3KQ9UKHaF+EOZ0WU/5jomB0cmQag==
+	bh=fCZuTDK3OKKk6daW6rrvHf5yONRdjQNqo8lQ1KszzUM=;
+	b=ElooIeGAG7bFaBF/BAmscm0riXZnGjX0RrpFNKxsHMx8NqUXx3eJTUm5hiaiAFLzoTXB
+	 cwYQsFg23yNVE2QA3Ry1rZTQwv7qJYwdpDWyzHTciusHlzjn0Ya3Ki7wsIRtpr6Y35tZ7
+	 orQejYUVMXN6fjzgnZfp6z30rRrOukF3J1qP2ErbGFKe01Rko1UbURaUjti0L1ITmOsZu
+	 m4BxnLZp8y/ywZtVwgaeto6oUQF16Erenoy+/eyiRi44jJTWBTpA9PvQWkaMQR/LcWCtU
+	 ZLNae7cUy9NAnm9nedTGC23hlUQEhqPdn0Dy+5t4B26m5Q+AEvi19uLlmLcujJbEDPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wm2JDWj0;
+	arc=none smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0773606A31F;
-	Thu, 31 Dec 2026 03:08:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0773606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 68e104d804c711f29a56ed5b684f684d-20261231
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:1ef116b2-4d99-4596-9213-6d0840de03da,IP:0,U
-	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:-25
-X-CID-META: VersionHash:7db8b62,CLOUDID:b270cf387fc55614809c292d13afe90a,BulkI
-	D:nil,BulkQuantity:0,SF:102|865|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:ni
-	l,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES
-	:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 68e104d804c711f29a56ed5b684f684d-20261231
-X-User: liupeng01@kylinos.cn
-Received: from t14 [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <liupeng01@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 530893059; Thu, 31 Dec 2026 11:08:10 +0800
-From: liupeng <liupeng01@kylinos.cn>
-To: Lyude Paul <lyude.paul@maintainer.cc>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org,
-	nouveau@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	liupeng <liupeng01@kylinos.cn>
-Subject: [PATCH] drm/nouveau/disp: use trained link config for DP SST watermarks
-Date: Thu, 31 Dec 2026 11:07:50 +0800
-Message-ID: <20261231030750.17890-1-liupeng01@kylinos.cn>
-X-Mailer: git-send-email 2.53.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2774F606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 03:11:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2774F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wm2JDWj0
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8f156ce1844so4455506b3a.1
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 19:11:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798686667; x=1799291467; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fCZuTDK3OKKk6daW6rrvHf5yONRdjQNqo8lQ1KszzUM=;
+        b=wm2JDWj0yezkpHxn+fmyZjkkVkR0jSgSmOBDrYVHdzWdBrvERm9CDIZFfPchW+2g5c
+         GOuYgiXEjCG7KnN/vMNVQUANAMbAKLrc2wFmHRWB4r/KmTE/DEMf2fhkNT28NcwGQ7dC
+         R8tbvwc6UG8MPbrSk6O0J7/LHlWn+KfVkaD21L5DF2jWCTeGsEOEFGBMeMBjzVSLueJZ
+         vcsGQY06B+BPfRStAuS1fzjirnlDTNnZUqrOqgKmwC800sU7i4SWYt19h/vk7Jj9Smoq
+         Dc3mBWFKWRlcq7FOiRBhylSEw5k5ez2dReOJV6hUaU4OIxt2y/BuFXRP/7gLToF4e8kU
+         o4sw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798686667; x=1799291467;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fCZuTDK3OKKk6daW6rrvHf5yONRdjQNqo8lQ1KszzUM=;
+        b=y2PQBywu12JwkJ8vn+J/y3eBcfCfME+VhEEIYfWMBlYf8v/MJGPmRFno4pyPpSjNto
+         nGkoPM5WIgOLH+MYgJ5Txt32UKtfH820rKyfiUzuBAFq20F8cHV7akiAaNcqlxFm/otQ
+         fmNKAH+M4aLG9P5yDBe36kW4klBd2Rv1IytuGpPC0p77ZKyPITZNPJFkO1VwJhLo9Bl+
+         afMVN9WmKeR2tLc8z8O3KsPuasvu5WTayXTjByK19+NmwA2kVRkyqk0r3hSAdNjQicSB
+         Y7erF2NWJ3RsuERgnh7nNrkBzwOPnlIv/7r9+oStMmeIkHCnpjO7RYpWEaH/0A2cQgpx
+         59tQ==
+X-Forwarded-Encrypted: i=1; AL+hErGMhK5AksglFNGBwvctCZcZtlGjdYhFXbwHudi0+O+Cba7VemJsB8Fvy3L0dTIjG8gAFV4bpFeuUcxmytc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEqHzYuSUEzEp2vfDzzSyUkTGcwiUhJ1Af64/c9nFTuSpXIZ59v
+	VGHY01qK2MLch+pAXS3GhKJSODDlZw1iKjKjh7yXXTVSIeiiuXFAi5rc
+X-Gm-Gg: AZFdTZfTpQpD+nvJjbLFypDNxjoO3XjBG4oH2APNoXECjGuwinyrQI6W4mEHEATPGXS
+	CT4L2ReNZVbU7TIhUl+5JccsdoHER0liZFWmOB/99UzRvz1zf/dD3nBjsiCMpCL9zTqH1oARc0t
+	89TnfImYUtu/O8ACtNqk5YftrXUY+xlZDZVY6fw6mCDrqvQ9XexR8AWxCMwlDQO1k306nxWa2HJ
+	TwUfaak+iwSCOTgttWZ+MNPrMRZ0+rIntXFBZi3zbXzLJA9veTXSLgmPtiqEVV7QNV6+F3v52aD
+	nGWlQ5vjDCQtEc5bWaZPJvHs2duWrcCSCiO9IXCrgSxl3pd8QHgebO9Wg7k8CB2MR8kkHKraLrx
+	wxN0/DtSgXEZLOND0imDG7N9CX87ira65JA14lmMldZWPd9XN6xBr/SRGzGvZTfSE/f/5ioSjst
+	CP0jwNMymomVZsdk5RyvzgLpjRNE6mrPGnHW5CIPd7lgeT6WIXp4fwdoPooUJsUSx5eYEI/bzbp
+	925wyTIDpXA4/Qp4RNyw0Hxnnm+ZHVFi6e4Hi2HA5B8ruMyLp83ZuOUl8RyQbHwgRdzRnbXR9gB
+	vDL3/WyPGBIN3ns0VGPwJzVNVz5z0UM2if6mJWZb5CLKs22NfDuVKcu5+GdO4H4l
+X-Received: by 2002:a17:90b:4a12:b0:3b9:7cd0:2eac with SMTP id 98e67ed59e1d1-3bbbb0e89bbmr20150643a91.9.1798686667219;
+        Wed, 30 Dec 2026 19:11:07 -0800 (PST)
+Received: from localhost.localdomain ([112.10.199.210])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6afbecfesm57765370a91.17.2026.12.30.19.11.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 19:11:06 -0800 (PST)
+From: Qijun Xie <xqjun0315@gmail.com>
+To: rostedt@goodmis.org,
+	mhiramat@kernel.org
+Cc: mathieu.desnoyers@efficios.com,
+	zhenwenliang@google.com,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] tracing: Fix tracer selection for boot-time instances
+Date: Thu, 31 Dec 2026 03:11:02 +0000
+Message-ID: <20261231031102.515804-1-xqjun0315@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,122 +99,103 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nv50_sor_atomic_enable() trains the DP link with nouveau_dp_train() and
-then calls nv50_sor_dp_watermark_sst(), which computes the watermark and
-the HBlank/VBlank symbol counts for nvif_outp_dp_sst().  Those values
-describe the link that carries the stream, so they must be derived from
-the configuration training selected in outp->dp.lt.
+With the following bootconfig, the graph instance stays on nop:
 
-The function uses outp->dp.link_bw and outp->dp.link_nr instead, which
-nouveau_dp_probe_dpcd() fills from the sink's DPCD MAX_LINK_RATE and
-MAX_LANE_COUNT.  When training falls back to a lower rate or lane count,
-for example with a marginal cable or an adapter, dp.lt is lower than
-dp.link_* and the calculation is sized for a link that does not exist:
-for 1920x1080@60 10bpc the function produces hblanksym 1449 and
-vblanksym 10241 for 4x810000, but 960 and 6823 for 4x540000.
+  ftrace.instance.graph.tracer = function_graph
 
-The nvkm display supervisor already computes the same quantities from
-the trained ior->dp values copied by nvkm_dp_train(); the GSP-RM path
-added in commit 9e9944449023 ("drm/nouveau/disp/r535: initial support")
-is the one that uses the advertised maximum.  Use dp.lt here as well,
-and return early when training left no configuration behind (lt.bw or
-lt.nr is zero), as commit 449c2357bad7 does in the supervisor.
+  trace_boot: Failed to set given tracer: function_graph
 
-Measured on a TU116 (GSP-RM 570.144, 7.3.11) with drm.debug=0x106:
+Since tracing_set_tracer() switched from walking trace_types to walking
+tr->tracers, it cannot find a tracer for a newly created boot instance.
+The instance's list is not populated until its tracefs directory is
+created, after bootconfig has already tried to select the tracer.
 
-  Lenovo T2214sA  DP->VGA  2x270000  1080p60         22 / 266 / 3642
-  Samsung G7      DP1.2    4x540000  1080p120 10bpc  25 / 473 / 3405
-  Samsung G7      DP1.4    4x810000  1080p60 10bpc   22 / 1449 / 10241
+Populate the list when creating an early instance and defer only the
+option files. Skip repopulating the list when tracefs becomes available.
 
-The fallback path was exercised with a test-only change (not part of this
-patch) that skips the highest rate when the next lower rate still
-satisfies the mode: 1920x1080@60 10bpc advertised 4x810000 and trained at
-4x540000 changed from 22/1449/10241 to 22/960/6823, and 1920x1080@120
-10bpc trained at 4x540000 changed from 24/715/5114 to 25/473/3405.
+An instance created by trace_instance= can also predate registration of
+the tracer itself. New instances are added at the head of the list, so
+walk it in reverse when registering a tracer to set up the global flags
+before any instance tries to inherit them.
 
-An AI coding assistant (OpenAI Codex) was used for the code analysis
-and to draft this changelog.  The submitter reviewed the change, ran the
-builds and measurements described above, and is responsible for the
-submission.
+Made with an AI coding assistant, reviewed by the submitter.
 
-Fixes: 9e9944449023 ("drm/nouveau/disp/r535: initial support")
-Cc: stable@vger.kernel.org
-Signed-off-by: liupeng <liupeng01@kylinos.cn>
-
+Fixes: 428add559b69 ("tracing: Have tracer option be instance specific")
+Signed-off-by: Qijun Xie <xqjun0315@gmail.com>
 ---
- drivers/gpu/drm/nouveau/dispnv50/disp.c | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+This patch depends on Zhenwen Liang's v2:
+https://lore.kernel.org/r/20261222102103.2478717-1-zhenwenliang@google.com/
+Please apply that first. It allocates the graph ops before tracefs is
+ready, which is required to start function_graph at boot.
 
-diff --git a/drivers/gpu/drm/nouveau/dispnv50/disp.c b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-index 9966c02ffecc..c4f7d6286991 100644
---- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-@@ -1618,8 +1618,10 @@ static bool
- nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
- 			  struct nv50_head *head, struct nv50_head_atom *asyh)
- {
-+	const u32 link_bw = outp->dp.lt.bw;
-+	const u32 link_nr = outp->dp.lt.nr;
- 	bool enhancedFraming = outp->dp.dpcd[DP_MAX_LANE_COUNT] & DP_ENHANCED_FRAME_CAP;
--	u64 minRate = outp->dp.link_bw * 1000;
-+	u64 minRate = (u64)link_bw * 1000;
- 	unsigned tuSize = 64;
- 	unsigned waterMark;
- 	unsigned hBlankSym;
-@@ -1637,7 +1639,7 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
- 	unsigned DSC_FACTOR = bEnableDsc ? 16 : 1;
- 	u64 pixelClockHz = asyh->mode.clock * 1000;
- 	u64 PrecisionFactor = 100000, ratioF, watermarkF;
--	u32 numLanesPerLink = outp->dp.link_nr;
-+	u32 numLanesPerLink = link_nr;
- 	u32 numSymbolsPerLine;
- 	u32 BlankingBits;
- 	u32 surfaceWidthPerLink;
-@@ -1645,22 +1647,23 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
- 	u64 NumBlankingLinkClocks;
- 	u32 MinHBlank;
+With v2 alone, both function and function_graph instances stayed on
+nop. With this patch on top, both recorded driver_register() before
+userspace in x86-64 QEMU with lockdep enabled. This also worked with
+the instances created earlier by trace_instance=.
+
+ kernel/trace/trace.c | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
+
+diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
+index f7c08effc6..3244ea7665 100644
+--- a/kernel/trace/trace.c
++++ b/kernel/trace/trace.c
+@@ -1511,7 +1511,8 @@ int __init register_tracer(struct tracer *type)
+ 	if (ret < 0)
+ 		goto out;
  
-+	if (!link_bw || !link_nr)
-+		return false;
+-	list_for_each_entry(tr, &ftrace_trace_arrays, list) {
++	/* Register on the global array first so instances can inherit its flags. */
++	list_for_each_entry_reverse(tr, &ftrace_trace_arrays, list) {
+ 		ret = add_tracer(tr, type);
+ 		if (ret < 0) {
+ 			/* The tracer will still exist but without options */
+@@ -8095,6 +8096,8 @@ static int add_tracer_options(struct trace_array *tr, struct tracers *t)
+ 	/* Only add tracer options after update_tracer_options finish */
+ 	if (!tracer_options_updated)
+ 		return 0;
++	if (!tr->dir && !(tr->flags & TRACE_ARRAY_FL_GLOBAL))
++		return 0;
+ 
+ 	return create_trace_option_files(tr, tracer, flags);
+ }
+@@ -8105,10 +8108,6 @@ static int add_tracer(struct trace_array *tr, struct tracer *tracer)
+ 	struct tracers *t;
+ 	int ret;
+ 
+-	/* Only enable if the directory has been created already. */
+-	if (!tr->dir && !(tr->flags & TRACE_ARRAY_FL_GLOBAL))
+-		return 0;
+-
+ 	/*
+ 	 * If this is an instance, only create flags for tracers
+ 	 * the instance may have.
+@@ -8679,6 +8678,10 @@ static int trace_array_create_dir(struct trace_array *tr)
+ 	}
+ 
+ 	init_tracer_tracefs(tr, tr->dir);
++	/* Boot-time instances already have their tracers. */
++	if (!list_empty(&tr->tracers))
++		return 0;
 +
- 	if (outp->outp.info.dp.increased_wm) {
- 		watermarkAdjust = DP_CONFIG_INCREASED_WATERMARK_ADJUST;
- 		watermarkMinimum = DP_CONFIG_INCREASED_WATERMARK_LIMIT;
- 	}
+ 	ret = __update_tracer(tr);
+ 	if (ret) {
+ 		event_trace_del_tracer(tr);
+@@ -8767,8 +8770,13 @@ trace_array_create_systems(const char *name, const char *systems,
+ 		ret = trace_array_create_dir(tr);
+ 		if (ret)
+ 			goto out_free_tracers;
+-	} else
++	} else {
++		/* Bootconfig can select a tracer before tracefs is ready. */
++		ret = __update_tracer(tr);
++		if (ret)
++			goto out_free_tracers;
+ 		__trace_early_add_events(tr);
++	}
  
--	if ((pixelClockHz * depth) >= (8 * minRate * outp->dp.link_nr * DSC_FACTOR))
--	{
-+	if ((pixelClockHz * depth) >= (8 * minRate * link_nr * DSC_FACTOR))
- 		return false;
--	}
+ 	list_add(&tr->list, &ftrace_trace_arrays);
  
- 	//
- 	// For DSC, if (pclk * bpp) < (1/64 * orclk * 8 * lanes) then some TU may end up with
- 	// 0 active symbols. This may cause HW hang. Bug 200379426
- 	//
- 	if ((bEnableDsc) &&
--	    ((pixelClockHz * depth) < div_u64(8 * minRate * outp->dp.link_nr * DSC_FACTOR, 64)))
-+	    ((pixelClockHz * depth) < div_u64(8 * minRate * link_nr * DSC_FACTOR, 64)))
- 	{
- 		return false;
- 	}
-@@ -1672,7 +1675,7 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
- 	//
- 	ratioF = div_u64((u64)pixelClockHz * depth * PrecisionFactor, DSC_FACTOR);
- 
--	ratioF = div64_u64(ratioF, 8 * minRate * outp->dp.link_nr);
-+	ratioF = div64_u64(ratioF, 8 * minRate * link_nr);
- 
- 	if (PrecisionFactor < ratioF) // Assert if we will end up with a negative number in below
- 		return false;
-@@ -1683,7 +1686,7 @@ nv50_sor_dp_watermark_sst(struct nouveau_encoder *outp,
- 	//
- 	//  Bounds check the watermark
- 	//
--	numSymbolsPerLine = div_u64(surfaceWidth * depth, 8 * outp->dp.link_nr * DSC_FACTOR);
-+	numSymbolsPerLine = div_u64(surfaceWidth * depth, 8 * link_nr * DSC_FACTOR);
- 
- 	if (WARN_ON(waterMark > 39 || waterMark > numSymbolsPerLine))
- 		return false;
--- 
-2.53.0
+
+base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
+prerequisite-patch-id: faa0ce8fa97e79b68e5aaf9a97a8ae0b953b588d
