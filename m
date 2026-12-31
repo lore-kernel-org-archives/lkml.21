@@ -1,98 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.36.144.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798758612;
-	b=rezH1y0dYEuJcdAV0zbN34XS4ywEn1pMDRCrsUEaiqfGTbav39ksFm8iq7kU9V8+dyUd
-	 bCAE9mJb2coZ36PkYpRSNHxj3tWGrXhnQO/Jnglr5ufbsHy7cMS6ITG3AopnnR+e0rxJt
-	 agYxFNFpCttOdF+UbAGYjWX2qzIjhSM9BsDR5YnsZZFs5IYaL8MXyKuOJN6pM8Z9Vkwir
-	 +HYV98zJcRsGKFCy7fqzg0oTyQ7Eio0KAWV2HA9f1eXdNSTQyuFoSxIpVz4r3jicmzrm5
-	 IARCqCf2xfJoywNtvC+QKK3wXVdhjKQU5+qsu2cU5k+XDtHKeV/MXTI1zrGS6YzATsg==
+	t=1798758792;
+	b=P53gbL36NqctmfX9DHkmR7SIF1Kbhq+AcLELlVKP5nLuf+b3f7ngH5QRZXw4Vk2ehCVv
+	 RWKi81p8vV5vEzXbkZjeucL7BKfrrzWMkOZ0tJ9UYhvEkKgftoOD8kom8j+arA+nc5S1l
+	 KrToBVceEgFhGupb83NSUYO9yr7PU/CsG7HpiIAwOSjwebqi+czDQyW/WjK3lIL6wdgyv
+	 IUXJrOwHV42XXwCe8YZsN0PfPbvWb/O0MNzWs8UNfNsk1dBPc8bgSoeIr8qksL2JAXBee
+	 1/kdBXYwfHzSnmeSXDrMxqndQiLsMnPu6eV8twHIDLJj91AxYZ3eKuy9pHrdy8D8RAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798758612;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=LV3Of3ftazqcw0vNPSGQ4t7/gpAp1ZZcvMht5mOG8Fk=;
-	b=YJF4f5w0Kdh/rcfXl5BV9/V7nn/dBH12FuJ7Fh89wsoYj+v11FZbmvNPWr18RhOgRPCk
-	 +Uqa2wM36tuRYH04KT9CzsEegZs0mLBmoismeZm1Z4fUtey/kxWEOHSojDpyDW4j+Cav+
-	 7ZCNhzlVvHw6tNLmnqDed1mPKSiRfTC6vjv4/8zJH+dlu+f8Csl9hW3mkFMalDcygpUl/
-	 MbUamfXrc0cDMzxx3Cf/NDNj+9lNisHoiNKdx94aal9x4p6GJQdw3ToYimMSG78OFmLPI
-	 /+3P4FClZ4YQ7cf10t08hOoU3ssbIBVvvCOkog8RjgCgU3ebjeDbjENO3zKB9aFxS+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798758792;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=Mh+ssy9ZGndcNzFY2hr/7EqkbbDPnXpsflnFLYzTXyk=;
+	b=Ut3wtj8vR5tWEXsmQ/WMwHVSbY+n14DlO+T3NYDay1KCz65PXTudfLwsHCYUfspzaNFr
+	 +hSVGcqmgnBgG1TMLiDaYnlK7+EV1ccpIYVZ/a3SYKEYguPh1QI7kH1MejJDPtDTpLFZv
+	 zF25dR4buYEO17Y2KypguornRmFTgw/wfp5kTL2m+g8XXGoOqZR+OKEtl1hMOQpkWO0xw
+	 9PV6Dp1LxepDtfx3li9JwSwGtVio67Tk0rFfs78wJH3btiW8TarRHnrmhQssLr5Ktizvf
+	 TeZl114W73JsptJHBf4iPNt30r98ng087nt5zX3CgKYbC1ntsjISVLpYbQxRRXxP7ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="MV2DLW/m";
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=yoxcu.de;
+	spf=pass smtp.mailfrom=yoxcu.de;
+	dkim=pass header.d=yoxcu.de header.i=@yoxcu.de header.a=rsa-sha256 header.s=dkim header.b=yMUsn+bc;
+	arc=none smtp.remote-ip=194.36.144.171
+Received: from morty.yoxcu.de (morty.yoxcu.de [194.36.144.171])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C72F606A683
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 23:10:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C72F606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3884606A31F;
+	Thu, 31 Dec 2026 23:13:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3884606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=yoxcu.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yoxcu.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MV2DLW/m
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so60663015e9.2
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 15:10:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798758610; x=1799363410; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LV3Of3ftazqcw0vNPSGQ4t7/gpAp1ZZcvMht5mOG8Fk=;
-        b=MV2DLW/m3yBjcMDR8qrOLaaXTA6CfGAdTQ0CpFpt+KASwgb/COLPSk7zUnpb5A68Oh
-         wGi6eoqdyKSPUIh7dHmUAs2auMACEbHHoaPGBRnonTxc4ZswpVBfkF7iIwjWAj1BtEBz
-         k5sOHBz5qu2yO1WUfY3kvxjs5fRRKtN2yOhSZLuojuEwBMP5Di6RFDz3WpeGubN9nF5Z
-         lxtPYdJ4bKOViMUcr6insHOLqYNhjj2+kxEJ+UjAG/+lLEd9CcVypTpwCLXgOyyHjibf
-         GPd0Dy/mlX4NZ4+EJBInnZ2V4dh9nCCtNRr5V4C7DmkIZNcFQaefVZbg1LdKx5Bod7SR
-         917w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798758610; x=1799363410;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LV3Of3ftazqcw0vNPSGQ4t7/gpAp1ZZcvMht5mOG8Fk=;
-        b=0IrDRqqRM2c3BWq+oBgxpSRyCH2P4uVRlKWqX65QCHD9KB9d4Ksd8pKPHZ2EZMB6yc
-         CYkEOw4ZUDUMlvwCPG06UOoTnStvm8owIBfuVYOHfPTUiDO5PMiw4T9PZypQYhj57yjN
-         L16JcXnqrzBj3ZUkGAqN1ssowTNouSNUyJ+NNX9jDpZ80ZVReLL++uEMIxDK/xt8kyy+
-         hiql6cJfMfn/FZsoXkv2HSD0kcwsjfgElMEIlcSijyo79J64NiGEszeWZKcwmELsfikj
-         GmbO/cCNTspSmzOiid6VmJX092zyOK91+kb8zFKFggybXOx9Ai7n9tEgQGLVg2pbZN23
-         YbKg==
-X-Forwarded-Encrypted: i=1; AL+hErE2Z0B2JXwwehZ4Own4FmL/5XdmIgnwj+4H4UYQMrH2Hjzymvec7POIa128pBz+JJIrKyLN9mDOV6aslFk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHsL17jNB3EB28biUOLikFe3XvpU2NGbagUPlSZOzLZ6SZ5UxA7
-	NQ6F+kVmTsqDzBsR6cTocNM/j04klZ0tT2Atad9fG1HpK3hc4ZSk4Q9b
-X-Gm-Gg: AZFdTZcTkZYVGWbmVmTEKFwsc3/YQMWFMezwMKIXZM6vM5+Bs8s2V0MDkt2WhjglG4R
-	IQf6eBdqjod+gQAKOsSobpJLiMzBcuKdqOvI9it09aqI3zuciFY+jBSdRjfz/lR6uyCWrrxm8PS
-	s3HHhIZu9tVy8wdHBtFnHkphcC89GO94GdVsIX+ogY3bXV22GQs5IyktLxDL3i/hMEe+f/IbmC3
-	hy+gW2SSC6DaFWXUsxWbE2aXS2hXohJbtAQ3twWkxifcskLjQT3zEaflDnoVpHplvOfLAhGjpEn
-	m0NNUFKtQxXgsbJMukaIrsEHbqhM11RohkTas6wOIbI2G4L2iPFxlP6VtHip9r6iTGtdanB5jpX
-	2yZzvmMNc7fIrSHOU2gxks3w0ZA+NEMtG0e5OGzYdCrLG9hw3czVzRflFb9ZAhUY9nSegtpjGfu
-	+W8Tu+adCBhPts6j8zTyEMmX/dXxAZVwy6tnjtJyVpb/I2NW+UzJXxSu5AduvN8zFdj6eU2CZu4
-	SLNz9Ext44Jci76CCX181k8X5jRNhiO6AV8hp8n/hR1ZcGQ3jexopD8P8qtEWDBMcf36vHnlmGw
-	7sVvDXN+Ih9dvZ+YgJogcds7SqBCZ5TIRg7YbfP20wkmfso0/XZciLRlC1xcYzlchk5X1py2h1c
-	vltHWORy2at4R1D+bsd8v6cwTPvEJyvYPIJtCEIWXJOzZ/PrP5/qlDB9Sw0aTaFsZ752QwjD0lt
-	iy
-X-Received: by 2002:a05:600c:4e08:b0:4bc:36a1:e30e with SMTP id 5b1f17b1804b1-4bdcf8bffbfmr455078645e9.31.1798758609914;
-        Thu, 31 Dec 2026 15:10:09 -0800 (PST)
-Received: from localhost.localdomain (static.160.129.13.49.clients.your-server.de. [49.13.129.160])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32b42sm624611295e9.1.2026.12.31.15.10.07
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 31 Dec 2026 15:10:09 -0800 (PST)
-From: Arsalan Yavari <arya48.yavari79@gmail.com>
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>
-Cc: Miklos Szeredi <miklos@szeredi.hu>,
-	Amir Goldstein <amir73il@gmail.com>,
-	linux-fsdevel@vger.kernel.org,
-	linux-unionfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Arsalan Yavari <arya48.yavari79@gmail.com>
-Subject: [PATCH] fs: avoid double I/O accounting in vfs_copy_file_range()
-Date: Fri,  1 Jan 2027 02:38:33 +0330
-Message-ID: <20261231230833.13752-1-arya48.yavari79@gmail.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=yoxcu.de header.i=@yoxcu.de header.a=rsa-sha256 header.s=dkim header.b=yMUsn+bc
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 983C41D82731;
+	Fri, 01 Jan 2027 00:13:08 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yoxcu.de; s=dkim;
+	t=1798758789; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=Mh+ssy9ZGndcNzFY2hr/7EqkbbDPnXpsflnFLYzTXyk=;
+	b=yMUsn+bcREo2urWXEB7CRNH9uIX6vFdcakPUrxx7CkFaD4L/s27rR0h+VpItn9R832cBrs
+	wudBYRH8p/DjyVyxBvglYZfvIaGDmgnKo9E0Istpaqz+ZPffY3jUJXEzpfWOFQgGTr4Z1C
+	pdVItpJd4yyiuIo9byv4V+VbiSdKV+46nc7PmpLadQE4yzOlTpumGBXsRfaj2Zz+wDHsY2
+	ynWIJhZDftemdtz/g8OQRrgfhx55bRb5uONhs54NQ1Expg56FFYdvArRjKCCS+bvdo8sza
+	Ehvi4BtmaVpjHb9T6fwFm95D+4x5dW05XMmSnKeUY7mau3n+vcvvATwaKYqKcw==
+From: Michael Auer <mick@yoxcu.de>
+To: Sebastian Reichel <sre@kernel.org>
+Cc: =?UTF-8?q?Pali=20Roh=C3=A1r?= <pali@kernel.org>,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] power: supply: bq27xxx: wait for the gauge to answer after resume
+Date: Fri,  1 Jan 2027 00:12:53 +0100
+Message-ID: <20261231231259.2475111-1-mick@yoxcu.de>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,47 +61,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-ovl_copyfile() calls vfs_copy_file_range() on the underlying backing
-files, so both the inner and outer calls update rchar, wchar, syscr,
-and syscw in /proc/<pid>/io. Copying a file with copy_file_range() on
-overlayfs ends up accounting twice the bytes and syscall counts.
+A bq27541 on a OnePlus 6 sometimes NAKs the first I2C read after system
+resume (twice in 2621 traced resumes, the next try 11 ms later worked).
+The driver caches the error, so for the next 5 s the battery is reported
+as missing, and the desktop starts its critical battery action.
 
-Skip task I/O accounting in vfs_copy_file_range() when the file has
-FMODE_BACKING set.
+Read the flags in the resume hook until the gauge answers, for up to
+50 ms, and only then queue the update. Normally this is one extra read.
+If the gauge does not answer, the update reports the error as before.
 
-Fixes: 8ede205541ff ("ovl: add reflink/copyfile/dedup support")
-Signed-off-by: Arsalan Yavari <arya48.yavari79@gmail.com>
+Suggested-by: Pali Rohár <pali@kernel.org>
+Signed-off-by: Michael Auer <mick@yoxcu.de>
 ---
- fs/read_write.c | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+Changes in v2:
+- Read the flags in the resume hook instead of a retry in
+  bq27xxx_read() (Pali)
+- Sent alone, it does not depend on the other two patches of v1
+- v1: https://lore.kernel.org/linux-pm/20261121204137.848173-3-mick@yoxcu.de/
 
-diff --git a/fs/read_write.c b/fs/read_write.c
-index d981e6bc6..25ef3a7af 100644
---- a/fs/read_write.c
-+++ b/fs/read_write.c
-@@ -1676,13 +1676,19 @@ ssize_t vfs_copy_file_range(struct file *file_in, loff_t pos_in,
- done:
- 	if (ret > 0) {
- 		fsnotify_access(file_in);
--		add_rchar(current, ret);
- 		fsnotify_modify(file_out);
--		add_wchar(current, ret);
- 	}
+Tested on a second OnePlus 6 with a bq27411 (7.1-rc1 based kernel,
+s2idle), not on the bq27541 that showed the NAK:
+- 34 normal resumes: one read in the hook, 2.1 ms (median)
+- first 1 or 2 reads failed by injection: the battery stays present,
+  without the patch it was reported as missing every time
+- all reads failed: the hook ends after at most 59 ms, resume goes on
+
+On for-next only build tested.
+
+The analysis, code and commit message were written with an LLM coding
+assistant (Claude Code). I reviewed all of it.
+
+ drivers/power/supply/bq27xxx_battery.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/drivers/power/supply/bq27xxx_battery.c b/drivers/power/supply/bq27xxx_battery.c
+index 26349f00ebd9..e303b84f6f04 100644
+--- a/drivers/power/supply/bq27xxx_battery.c
++++ b/drivers/power/supply/bq27xxx_battery.c
+@@ -46,6 +46,7 @@
  
--	inc_syscr(current);
--	inc_syscw(current);
-+	if (!(file_in->f_mode & FMODE_BACKING)) {
-+		if (ret > 0)
-+			add_rchar(current, ret);
-+		inc_syscr(current);
-+	}
-+	if (!(file_out->f_mode & FMODE_BACKING)) {
-+		if (ret > 0)
-+			add_wchar(current, ret);
-+		inc_syscw(current);
-+	}
+ #include <linux/device.h>
+ #include <linux/devm-helpers.h>
++#include <linux/iopoll.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
+ #include <linux/param.h>
+@@ -2373,6 +2374,15 @@ static int bq27xxx_battery_suspend(struct device *dev)
+ static int bq27xxx_battery_resume(struct device *dev)
+ {
+ 	struct bq27xxx_device_info *di = dev_get_drvdata(dev);
++	bool single_flags = di->opts & BQ27XXX_O_ZERO;
++	int flags;
++
++	/*
++	 * The gauge can NAK the first read after resume. Wait until it answers,
++	 * otherwise the update below reports the battery as missing.
++	 */
++	read_poll_timeout(bq27xxx_read, flags, flags >= 0, 10000, 50000, false,
++			  di, BQ27XXX_REG_FLAGS, single_flags);
  
- 	return ret;
- }
+ 	schedule_delayed_work(&di->work, 0);
+ 	return 0;
+
+base-commit: 0573359ca7a313cfe272982d817e128af914aac5
+-- 
+2.43.0
+
