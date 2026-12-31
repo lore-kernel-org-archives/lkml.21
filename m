@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798745413;
-	b=CIVK9z/dw6ZUpR10kBsnrwaJUXH0SjoPRP74LJY57qpxx3xyFKzCO68Qn2XmrBL8qu79
-	 Myt5+w7BdpyNa6bdx7E5UreRGqcOMIuBiOgtASsaoZQ5Xa7T37p9/oAyv431Tin6m/Sfw
-	 Br5XrjokapNBexMh6PWfAR6Of5AAAA3doNjtwrr4Gjmmp0LfZdfEfMv3BhCZk9LxdrJR1
-	 cEWEkE480kXNYamxySSN+kNzb+HKMraOcmnbTEHloQg1/Y6MMxeZt6HgK+fLME6B0HSje
-	 XzljmUVVvs71cbLd39o24PQWUnPovkqKQrmsT0gShEpMOs9W7LdKTqdqn9QxgaVar+Q==
+	t=1798745416;
+	b=mR78bMBmFKN+Z+5rHMcYKRE/xhAsIRREb7qVLMF/bPIqFhOzGYKft6EIFP4VnyNEGNZw
+	 U5kj0PUn6HY2dPeavYvxEDxEob5nnGUyag8ejOy5NTU9ZMi5uWMimzs7ikrxUeJpDvKtd
+	 jI7Jg9MnuvrQd0Tqk0ep6Rk6NGuX9FOQJE/aWyZvxsHDHe1x/ZGIYomyTTnvJVv/E9u3H
+	 /eeAnYZ3iZLPpnSVTHHOZFIc8K7fp0aL543yV77jXbO1W/MtKyzD1nT7Y2kaufKH6RKAr
+	 z+YEosthMn0Fc3l5qlMG09G7ol+u4lbmpx8asxV+d4mf7x2ZwJzAAYbJdl38QaMa1BQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798745413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798745416;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=vV/W1Z4bZIs5jqyvzn1u+Xv/ZL/Vxi5y3rKomqtVdmU=;
-	b=jUR4AWgXBMsRBwSKI/91MP7n+9Y4BqGjg1Ax2z/S8clNNdRF+/Qglmj6S51i7k12u523
-	 +NlMg5skKybHZ/AN4hd001gIE3vB3AHigoeKgHuXltBDKj6qMzMN3acJGKGfNCHRuwSih
-	 uxjuDtMdwcuI33C6h7cZGnxBPeNl9WlhTK7B376HKH3wX3aGBI2PZqiCOuirOKG/pcbbh
-	 3UuAl4ArKbTnd+Bbt/ybpVXehmT6xKHNkwf5R7uHORtLHUZXDzehoLmB4y1kvaTGZU2Ih
-	 0MDZNhhdSFY8vEJPUpblw7xD/6n9+kH/l/gZcvfpOvxU8PuThE3Ipmced4OrDEZjLrw==
+	bh=sd9PwJIq0SWtL8wR9Q3hLqrsOYoGD0L2mWMMTfHXDHM=;
+	b=A2zkEBThT6vVKWlgSHQD08jEEoLlZ243h+CzDJbFq4uQ2Hsg8GkT/wsGdvFSD28D8btF
+	 VtdAk3ntGt7Gc+5YlPGV3luBfHj9ayoWuOVS1Fs01v2QDs9DkfZ8PMjbJ6HM1QiwVg+OB
+	 +jopdUvQJxdvoyytGZpVlpW3knmniYz0jGzH2WCQIXqGCBwb2eColxPBedqEwrnJZaCyk
+	 qabcQe2Bqa9E5frjMCKbVgvolNfHNBeaL1D71TuQfl53ju1h2cJraX32LbiAjFk0ffSn7
+	 u0ndSBdnLZUiVEllcCE99xIl0s9LwpGvGxKtTL7Goo0DInvG9aXybGXxTkdp7p89dbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBBdTBnC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=auk63pIN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6859B606A31F;
-	Thu, 31 Dec 2026 19:30:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9682F606A695;
+	Thu, 31 Dec 2026 19:30:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBBdTBnC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 429F31F000CA;
-	Thu, 31 Dec 2026 19:30:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=auk63pIN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 448CC1F000C4;
+	Thu, 31 Dec 2026 19:30:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798745413;
-	bh=vV/W1Z4bZIs5jqyvzn1u+Xv/ZL/Vxi5y3rKomqtVdmU=;
+	s=k20260515; t=1798745416;
+	bh=sd9PwJIq0SWtL8wR9Q3hLqrsOYoGD0L2mWMMTfHXDHM=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=EBBdTBnC6U6OWHYKU6FQsoAHFPVHmiOO9nvJsIskAQwBYxKWrbJ8AElA/H4hSBdZl
-	 N88W99/cYtM3ivbAy+iQg721PsdXvbBZqCiQJj34lcmadOWjYMiS/TgOwrk3OWJqw6
-	 ZJuA7KYBQda1IPQSBk64Q335nKMiDCtZE2LHbqZ6/Z+FbHxsJWREHYVs3ReakqLvlS
-	 NGk4hFtee0/E/7KsYnpeA9OnObaiI+q0QeitCy5k1NpyrH4XGWuMIbK8aO+R6zZVEl
-	 u6QUXk/ZHqzE7i2f2oumoHHYDDtI0mrsc+Z4kwgl3qlx52HNDvpvJdBSD/IbODl36i
-	 ShdIO6YWXcYQw==
+	b=auk63pIN3O0JTaxD1JBgUVc/spbmiAnlLX0xFvHoGKlhhVjdbmMR9xoqD3KzUC1Uv
+	 UAyb7ASJPPXvZysOE9q4Z/lwi+T4WEgg6++dx1Wjm0lGB9uvjPwzn4tdyARp7w9w6v
+	 rCekKY90ffvbrJhz+NITnll7liBhY9RiAiZAktm6HLiI9zJxyezOQfaUry/eiJWE1F
+	 QSS3bNXZP6dsJRYVlmLeRzZ8v6h7bRH7eg5a6GhPZDKsCS4XOCZ/lf7MIutm40nDAO
+	 SUjVPc7nSrrxYgnq+X+adkmqY71PBckqhsEao9nrvW3LTulxRWMN5c/NvPOPkDaZOo
+	 kzb9xuR+EtlZA==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3D0DD380820F;
-	Thu, 31 Dec 2026 19:30:13 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 3CE50380820F;
+	Thu, 31 Dec 2026 19:30:16 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,45 +54,42 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] hv_sock: release sock lock before sock_put() in
- hvs_open_connection()
+Subject: Re: [PATCH net] net: use a bounce buffer for copying SO_RXQ_OVFL
+ dropcount
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179874541178.4157065.1760526459374522709.git-patchwork-notify@kernel.org>
-Date: Thu, 31 Dec 2026 19:30:11 +0000
-References: <20261229055841.218990-1-xyangxi5@gmail.com>
-In-Reply-To: <20261229055841.218990-1-xyangxi5@gmail.com>
-To: Yangxi Xiang <xyangxi5@gmail.com>
-Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
- sgarzare@osdev.it, bobbyeshleman@meta.com, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, linux-hyperv@vger.kernel.org,
- virtualization@lists.linux.dev, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
+ <179874541477.4157065.1313858791837502819.git-patchwork-notify@kernel.org>
+Date: Thu, 31 Dec 2026 19:30:14 +0000
+References: <20261226142601.2162702-1-i@rainchan.win>
+In-Reply-To: <20261226142601.2162702-1-i@rainchan.win>
+To: Guoping Luo <i@rainchan.win>
+Cc: edumazet@kernel.org, kuniyu@google.com, pabeni@redhat.com,
+ willemb@google.com, davem@davemloft.net, kuba@kernel.org, horms@kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
 Hello:
 
 This patch was applied to netdev/net.git (main)
 by Jakub Kicinski <kuba@kernel.org>:
 
-On Tue, 29 Dec 2026 13:58:41 +0800 you wrote:
-> In hvs_open_connection(), vsock_find_bound_socket() takes a reference on
-> sk before lock_sock(sk), but the out: path calls sock_put(sk) before
-> release_sock(sk).
+On Sat, 26 Dec 2026 14:26:01 +0000 you wrote:
+> skbuff_fclone_cache is created via kmem_cache_create() without a
+> usercopy whitelist, unlike skbuff_head_cache which whitelists the cb[]
+> field in commit 79a8a642bf05 ("net: Whitelist the skbuff_head_cache
+> "cb" field").
 > 
-> If the socket is closed via __vsock_release() between
-> vsock_find_bound_socket() and lock_sock(sk), it is removed from the
-> bound table and its other references are dropped, leaving
-> hvs_open_connection() with the last reference on sk. When jumping to
-> out: (for example on a state mismatch or vmbus_open() failure),
-> sock_put(sk) can free sk before release_sock(sk), causing a
-> use-after-free.
+> When an skb allocated from skbuff_fclone_cache (for example, a fast-
+> cloned TCP skb encapsulated into UDP over a virtual interface) is
+> queued onto a UDP socket with SO_RXQ_OVFL enabled and a non-zero
+> dropcount, sock_recv_drops() passes &SOCK_SKB_CB(skb)->dropcount
+> directly to put_cmsg().  Under CONFIG_HARDENED_USERCOPY=y this fails
+> __check_heap_object() and triggers usercopy_abort() / BUG():
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] hv_sock: release sock lock before sock_put() in hvs_open_connection()
-    https://git.kernel.org/netdev/net/c/46c4a1de2142
+  - [net] net: use a bounce buffer for copying SO_RXQ_OVFL dropcount
+    https://git.kernel.org/netdev/net/c/2f45c0174c40
 
 You are awesome, thank you!
 -- 
