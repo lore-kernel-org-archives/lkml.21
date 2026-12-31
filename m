@@ -1,60 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798739942;
-	b=RVhiGNPEDi4rk3zhd64nTn5ZpKIiGanI6ECuvZVNYu8XiEzkw16Z5qEJrie5dKsoBZPt
-	 tslIOTxUY4EyOU3QOO+drGFNHhhb0XRqxWwmiz6V9NxMCG3iVak1OlrWCl772txshXbnb
-	 FlZ0R2fPlw5uRYCF+DzJUmD3JGLhCz/fR1ZAdDjqRBB5cO4AkiXyXGVo6v7at8BgIJaC7
-	 Krln4q8Lj+U3GibwgurGv15S8w8zjugpoPCcmWpS3kDTiVxWaGl1SPNGDXmGMKwuVLWOc
-	 ukfMJFeFnx+RWDvPF7R84SrH7ulmSHPpcqLkcDoycwhZhe+esGcqlKLGNApyrfuHaog==
+	t=1798740050;
+	b=z8OvFxkw8H7iuvbg1BoyXkgKtdn6XmLk3N0+ZytljifGGDZ8twcs/VQC8YpMQaHeiXiG
+	 krKdFdeXsqdJYmOEuIzS/XqTA7rJ7IzzksH2Ek1hjo9yUokdEPYPGpP+nHxvlzCxv3lTb
+	 DPzvXmrCChCqvQhyuusczvRPFKELiEKXFmjG1bhP9h9WI8h1d//lKZ7TK2Ac0L0cCFH4l
+	 S4f7TJjhc1JehgoxW4+9tbG/i4aGpGmsXZHwkU/xr38naoyW8FLhgIpE3NRNTJnXKu2f4
+	 mvKQBsRYNCcUvaxgJ8vzK5/DTyyrkl5L3ojuxuAsNVnVqvFif6plFcZ8O6rHMiMbWpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798739942;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7vbASZyaYPwfmnCJiRcIWtjfpoPFaiSzB2UDCe5bve8=;
-	b=hG5DH/mLD9NO2sy0F5SvmmNMfknRCK2bLaRx3vS83/FLt0qKDnoS+qYRZ+unoT30hZpI
-	 1klgsSIFRjwEScfjo3goXX4TPqj75GPxeYC0pBENy/R5xlDeHuF1He6WG+BtB+fR3DU+C
-	 eeimYrwEA2pJUC9K3YQJFlk1FXqEP8FkAdiCKy6MuzJwwx34iHJARvBpy0dUQ4Ds9igba
-	 y3JW6rbWU4JXdRJIn3zcj3EihTb9ked+fVBlwqs0BP9Gp0pYtv1g9mzWPWVMqzp+8Di9T
-	 LxxOJanWykrNMntMEjqfAZ89oida8vzIvn477WlAp8LsKQEPqRHAR2ttfBfKTPfOasA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798740050;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=V/IpzsVC2GBW+bAm5x+iRVUsfAuRmdmcffueD7yh1oA=;
+	b=IwTdHuk9fc5bZx3WjeIIQs5ojuZJHhBIkppTRveSVtWk7lEDgAnEPVIMBU/fdCfRF5sg
+	 ZFWrAkkNNP+aXgX2D4X6C2ySAQMeVfFoOQZ2RJYKdEK8I6YS/aumPTdms55KQtPWup6XP
+	 fCAu1tQtjg2yabiHo12s+fr39yKTDPeGjyFgIUkhVBbfG8kmrqdNbh0/aJDkKb9KQ6ibS
+	 GnhRC/SzIkKwR5NaSSSGR6nadX+E4otLftwH1rdpLgkL3OLa3TC+1clWDE9tApKMiPMNF
+	 V0hvxq3g4QAL0gmQKPtEGw2c58yKvSyaciD4TvZ/jW4OpBRlM1+rK5CKzZkhE/z5Fjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QVH/SEkt";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ixit.cz;
+	spf=pass smtp.mailfrom=ixit.cz;
+	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=B72QgVUv;
+	arc=none smtp.remote-ip=84.42.129.46
+Received: from ixit.cz (ixit.cz [84.42.129.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13746606A31F;
-	Thu, 31 Dec 2026 17:59:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ABEB606A683;
+	Thu, 31 Dec 2026 18:00:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ABEB606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QVH/SEkt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E6921F000C4;
-	Thu, 31 Dec 2026 17:58:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798739941;
-	bh=7vbASZyaYPwfmnCJiRcIWtjfpoPFaiSzB2UDCe5bve8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=QVH/SEkt91nH8BW6+2ubzSuvKzXadatGwGVNuEvofDsW7V/NR23zn0s+M7EpFco18
-	 nOgPCILGMD10+KdJbQw4K45ejVBAzDKyDUY3qjTid/B3kAl9gvucG2K2y73phP2irI
-	 JJ8bQrRJZ+hT8sqHNMojerIT6KZ51v/rNi52H7abmL4tEeB0SETSb7wqukbBvTZIC1
-	 3eDsoA/UFKp57p+uZi63T/GDtiA6hfzyCR+nr2T56zxWSJevcNz6IWskwR/tgXD06K
-	 pQfOzGPGgPatCrNxdhYrJHF5mywveAX4F4IZLqBe1xNsdYuzWj544DWqScVa15tmgK
-	 NF9F1/omFWStw==
-Date: Thu, 31 Dec 2026 17:58:51 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Marcelo Schmitt <marcelo.schmitt@analog.com>
-Cc: <linux-iio@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <devicetree@vger.kernel.org>, <linux@analog.com>,
- <Michael.Hennerich@analog.com>, <nuno.sa@analog.com>,
- <eblanc@baylibre.com>, <dlechner@baylibre.com>, <andy@kernel.org>,
- <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
- <olivier.moysan@foss.st.com>, <marcelo.schmitt1@gmail.com>
-Subject: Re: [PATCH v4 1/5] iio: backend: Add calibration source interface
-Message-ID: <20261231175851.587f50c2@jic23-hlaptop>
-In-Reply-To: <c4c04ecb7ff46754a5265b0f74dc2b72ac363cd3.1798572990.git.marcelo.schmitt@analog.com>
-References: <cover.1798572990.git.marcelo.schmitt@analog.com>
-	<c4c04ecb7ff46754a5265b0f74dc2b72ac363cd3.1798572990.git.marcelo.schmitt@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=B72QgVUv
+Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by ixit.cz (Postfix) with ESMTPSA id 16A115340720;
+	Thu, 31 Dec 2026 19:00:47 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
+	t=1798740047;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=V/IpzsVC2GBW+bAm5x+iRVUsfAuRmdmcffueD7yh1oA=;
+	b=B72QgVUvji8fnzxKIbVrMEE0aV8j3bX+TYhPJJ2SE1DOLz7X1xxvJS7DjMroyazf6NmGPd
+	YAgLRmUR+vc6hVLHrxqlBjJpvYqkrr/xPyBpa1BpRsNAOqQybooqbOglwUvd/PoB+FoMVD
+	dA8el/UeF4MC2V2kRTkiyu5wExOilLY=
+Message-ID: <4566a906-763e-45a5-9005-d5fb10bfb1c6@ixit.cz>
+Date: Thu, 31 Dec 2026 19:00:46 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,148 +60,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v5 2/2] nfc: rawsock: avoid synchronous target
+ deactivation in rawsock_destruct()
+To: luob87709@gmail.com, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>
+Cc: oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261216031039.478-1-luob87709@gmail.com>
+ <20261216031039.478-3-luob87709@gmail.com>
+Content-Language: en-US, cs-CZ
+From: David Heidelberg <david@ixit.cz>
+Autocrypt: addr=david@ixit.cz; keydata=
+ xsFNBF5v1x4BEADS3EddwsNsvVAI1XF8uQKbdYPY/GhjaSLziwVnbwv5BGwqB1tfXoHnccoA
+ 9kTgKAbiXG/CiZFhD6l4WCIskQDKzyQN3JhCUIxh16Xyw0lECI7iqoW9LmMoN1dNKcUmCO9g
+ lZxQaOl+1bY/7ttd7DapLh9rmBXJ2lKiMEaIpUwb/Nw0d7Enp4Jy2TpkhPywIpUn8CoJCv3/
+ 61qbvI9y5utB/UhfMAUXsaAgwEJyGPAqHlC0YZjaTwOu+YQUE3AFzhCbksq95CwDz4U4gdls
+ dmv9tkATfu2OmzERZQ6vJTehK0Pu4l5KmCAzYg42I9Dy4E6b17x6NncKbcByQFOXMtG0qVUk
+ F1yeeOQUHwu+8t3ZDMBUhCkRL/juuoqLmyDWKMc0hKNNeZ9BNXgB8fXkRLWEUfgDXsFyEkKp
+ NxUy5bDRlivf6XfExnikk5kj9l2gGlNQwqROti/46bfbmlmc/a2GM4k8ZyalHNEAdwtXYSpP
+ 8JJmlbQ7hNTLkc3HQLRsIocN5th/ur7pPMz1Beyp0gbE9GcOceqmdZQB80vJ01XDyCAihf6l
+ AMnzwpXZsjqIqH9r7T7tM6tVEVbPSwPt4eZYXSoJijEBC/43TBbmxDX+5+3txRaSCRQrG9dY
+ k3mMGM3xJLCps2KnaqMcgUnvb1KdTgEFUZQaItw7HyRd6RppewARAQABzSBEYXZpZCBIZWlk
+ ZWxiZXJnIDxkYXZpZEBpeGl0LmN6PsLBlAQTAQgAPgIbAwULCQgHAgYVCgkICwIEFgIDAQIe
+ AQIXgBYhBNd6Cc/u3Cu9U6cEdGACP8TTSSByBQJl+KksBQkPDaAOAAoJEGACP8TTSSBy6IAQ
+ AMqFqVi9LLxCEcUWBn82ssQGiVSDniKpFE/tp7lMXflwhjD5xoftoWOmMYkiWE86t5x5Fsp7
+ afALx7SEDz599F1K1bLnaga+budu55JEAYGudD2WwpLJ0kPzRhqBwGFIx8k6F+goZJzxPDsf
+ loAtXQE62UvEKa4KRRcZmF0GGoRsgA7vE7OnV8LMeocdD3eb2CuXLzauHAfdvqF50IfPH/sE
+ jbzROiAZU+WgrwU946aOzrN8jVU+Cy8XAccGAZxsmPBfhTY5f2VN1IqvfaRdkKKlmWVJWGw+
+ ycFpAEJKFRdfcc5PSjUJcALn5C+hxzL2hBpIZJdfdfStn+DWHXNgBeRDiZj1x6vvyaC43RAb
+ VXvRzOQfG4EaMVMIOvBjBA/FtIpb1gtXA42ewhvPnd5RVCqD9YYUxsVpJ9d+XsAy7uib3BsV
+ W2idAEsPtoqhVhq8bCUs/G4sC2DdyGZK8MRFDJqciJSUbqA+5z1ZCuE8UOPDpZKiW6H/OuOM
+ zDcjh0lOzr4p+/1TSg1PbUh7fQ+nbMuiT044sC1lLtJK0+Zyn0GwhR82oNM4fldNsaHRW42w
+ QGD35+eNo5Pvb3We5XRMlBdhFnj7Siggp4J8/PJ6MJvRyC+RIJPGtbdMB2/RxWunFLn87e5w
+ UgwR9jPMHAstuTR1yR23c4SIYoQ2fzkrRzuazsFNBF5v1x4BEADnlrbta2WL87BlEOotZUh0
+ zXANMrNV15WxexsirLetfqbs0AGCaTRNj+uWlTUDJRXOVIwzmF76Us3I2796+Od2ocNpLheZ
+ 7EIkq8budtLVd1c06qJ+GMraz51zfgSIazVInNMPk9T6fz0lembji5yEcNPNNBA4sHiFmXfo
+ IhepHFOBApjS0CiOPqowYxSTPe/DLcJ/LDwWpTi37doKPhBwlHev1BwVCbrLEIFjY0MLM0aT
+ jiBBlyLJaTqvE48gblonu2SGaNmGtkC3VoQUQFcVYDXtlL9CVbNo7BAt5gwPcNqEqkUL60Jh
+ FtvVSKyQh6gn7HHsyMtgltjZ3NKjv8S3yQd7zxvCn79tCKwoeNevsvoMq/bzlKxc9QiKaRPO
+ aDj3FtW7R/3XoKJBY8Hckyug6uc2qYWRpnuXc0as6S0wfek6gauExUttBKrtSbPPHiuTeNHt
+ NsT4+dyvaJtQKPBTbPHkXpTO8e1+YAg7kPj3aKFToE/dakIh8iqUHLNxywDAamRVn8Ha67WO
+ AEAA3iklJ49QQk2ZyS1RJ2Ul28ePFDZ3QSr9LoJiOBZv9XkbhXS164iRB7rBZk6ZRVgCz3V6
+ hhhjkipYvpJ/fpjXNsVL8jvel1mYNf0a46T4QQDQx4KQj0zXJbC2fFikAtu1AULktF4iEXEI
+ rSjFoqhd4euZ+QARAQABwsF8BBgBCAAmAhsMFiEE13oJz+7cK71TpwR0YAI/xNNJIHIFAmX4
+ qVAFCQ8NoDIACgkQYAI/xNNJIHKN4A/+Ine2Ii7JiuGITjJkcV6pgKlfwYdEs4eFD1pTRb/K
+ 5dprUz3QSLP41u9OJQ23HnESMvn31UENk9ffebNoW7WxZ/8cTQY0JY/cgTTrlNXtyAlGbR3/
+ 3Q/VBJptf04Er7I6TaKAmqWzdVeKTw33LljpkHp02vrbOdylb4JQG/SginLV9purGAFptYRO
+ 8JNa2J4FAQtQTrfOUjulOWMxy7XRkqK3QqLcPW79/CFn7q1yxamPkpoXUJq9/fVjlhk7P+da
+ NYQpe4WQQnktBY29SkFnvfIAwqIVU8ix5Oz8rghuCcAdR7lEJ7hCX9bR0EE05FOXdZy5FWL9
+ GHvFa/Opkq3DPmFl/0nt4HJqq1Nwrr+WR6d0414oo1n2hPEllge/6iD3ZYwptTvOFKEw/v0A
+ yqOoYSiKX9F7Ko7QO+VnYeVDsDDevKic2T/4GDpcSVd9ipiKxCQvUAzKUH7RUpqDTa+rYurm
+ zRKcgRumz2Tc1ouHj6qINlzEe3a5ldctIn/dvR1l2Ko7GBTG+VGp9U5NOAEkGpxHG9yg6eeY
+ fFYnMme51H/HKiyUlFiE3yd5LSmv8Dhbf+vsI4x6BOOOq4Iyop/Exavj1owGxW0hpdUGcCl1
+ ovlwVPO/6l/XLAmSGwdnGqok5eGZQzSst0tj9RC9O0dXO1TZocOsf0tJ8dR2egX4kxM=
+In-Reply-To: <20261216031039.478-3-luob87709@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On Tue, 29 Dec 2026 16:43:20 -0300
-Marcelo Schmitt <marcelo.schmitt@analog.com> wrote:
+[...]
 
-> Some ADC front-ends group and send data from a single channel over a
-> configurable number of LVDS serial lanes and may also need to perform a
-> data frame calibration before capture can start. During a channel interface
-> calibration, the front-end device driver usually requests the channel
-> status multiple times to find out the optimal calibration point.
-> 
-> However, the backend channel status interface doesn't provide which
-> specific serial lane or data frame flagged errors when they occur. The lack
-> of error source information prevents proper calibration of channels
-> comprised of multiple serial lanes.
-> 
-> Instead, the backend may have a separate error source mask configuration to
-> restrict which digital interface source will have its errors reported
-> through iio_backend_chan_status(). With that, each serial lane can be
-> calibrated independently, enabling multiple lane LVDS channels to be
-> properly calibrated and supported.
-> 
-> Add a backend operation for selecting the calibration source (data lane or
-> data frame) so that device drivers can perform the calibration of both the
-> data frame and data lanes. Backends are expected to report every error
-> source when IIO_BACKEND_CALIB_SOURCE_NONE is selected.
-> 
-> Signed-off-by: Marcelo Schmitt <marcelo.schmitt@analog.com>
+> @@ -153,6 +179,7 @@ static void rawsock_data_exchange_complete(void *context, struct sk_buff *skb,
+>   					   int err)
+>   {
+>   	struct sock *sk = (struct sock *) context;
+> +	bool defer_deact = false;
+>   
+>   	BUG_ON(in_hardirq());
+>   
+> @@ -170,14 +197,22 @@ static void rawsock_data_exchange_complete(void *context, struct sk_buff *skb,
+>   		goto error_skb;
+>   
+>   	spin_lock_bh(&sk->sk_write_queue.lock);
+> -	if (!(sk->sk_shutdown & SEND_SHUTDOWN) &&
+> -	    !skb_queue_empty(&sk->sk_write_queue))
+> +	nfc_rawsock(sk)->tx_in_flight = false;
+> +	if (nfc_rawsock(sk)->deact_pending) {
+> +		nfc_rawsock(sk)->tx_work_scheduled = false;
+> +		defer_deact = true;
+> +	} else if (!(sk->sk_shutdown & SEND_SHUTDOWN) &&
+> +		   !skb_queue_empty(&sk->sk_write_queue)) {
+>   		schedule_work(&nfc_rawsock(sk)->tx_work);
+> -	else
+> +	} else {
+>   		nfc_rawsock(sk)->tx_work_scheduled = false;
+> +	}
 
-Like normal for backend stuff I want some review from those more familiar
-with it that I am!  Nuno for example.
+Hello Bin Luo.
 
-Some sashiko feedback below and some stuff on ordering of the binding to deal
-with as well.  Lots on the final patch that I haven't looked into.
+You changing the condition braces for code introduced in a previous patch. Pick 
+one (which checkpatch approves) and stick with it in both patches, otherwise the 
+patch LGTM.
 
-Jonathan
+David
 
-
-> ---
-> No changes in v4.
-> 
->  drivers/iio/industrialio-backend.c | 28 ++++++++++++++++++++++++++++
->  include/linux/iio/backend.h        | 22 ++++++++++++++++++++++
->  2 files changed, 50 insertions(+)
-> 
-> diff --git a/drivers/iio/industrialio-backend.c b/drivers/iio/industrialio-backend.c
-> index 7cc227818618..aaf11cceb145 100644
-> --- a/drivers/iio/industrialio-backend.c
-> +++ b/drivers/iio/industrialio-backend.c
-> @@ -869,6 +869,34 @@ int iio_backend_interface_data_align(struct iio_backend *back, u32 timeout_us)
->  }
->  EXPORT_SYMBOL_NS_GPL(iio_backend_interface_data_align, "IIO_BACKEND");
->  
-> +/**
-> + * iio_backend_calibration_source_set - Select the monitored error source.
-> + * @back: Backend device
-> + * @source: Error source to monitor.
-> + * @lane: Data lane to monitor. Only meaningful for when
-> + *	  @source == IIO_BACKEND_CALIB_SOURCE_DATA_LANE.
-> + *
-> + * Some ADC front-ends group and send data from a single channel over a
-> + * configurable number of LVDS serial lanes and may also need to perform a data
-> + * frame calibration before capture can start. However, the backend channel
-> + * status interface doesn't provide which specific serial lane or data frame has
-> + * flagged errors when they occur. Instead, the backend may have an error mask
-> + * setting to restrict which digital interface source may have errors reported
-> + * through iio_backend_chan_status(). This is useful for channels that are made
-> + * out of multiple physical data lanes so that each data lane can be calibrated
-> + * individually.
-> + *
-> + * RETURNS:
-> + * 0 on success, negative error number on failure.
-> + */
-> +int iio_backend_calibration_source_set(struct iio_backend *back,
-> +				       enum iio_backend_calib_source source,
-> +				       unsigned int lane)
-> +{
-> +	return iio_backend_op_call(back, calibration_source_set, source, lane);
-> +}
-> +EXPORT_SYMBOL_NS_GPL(iio_backend_calibration_source_set, "IIO_BACKEND");
-> +
->  /**
->   * iio_backend_num_lanes_set - Number of lanes enabled.
->   * @back: Backend device
-> diff --git a/include/linux/iio/backend.h b/include/linux/iio/backend.h
-> index 93d5f2073cc3..5a59bc1025da 100644
-> --- a/include/linux/iio/backend.h
-> +++ b/include/linux/iio/backend.h
-> @@ -76,6 +76,20 @@ enum iio_backend_interface_type {
->  	IIO_BACKEND_INTERFACE_MAX
->  };
->  
-> +/**
-> + * enum iio_backend_calib_source - Digital interface error source
-> + * @IIO_BACKEND_CALIB_SOURCE_NONE: Report every error source.
-> + * @IIO_BACKEND_CALIB_SOURCE_DATA_LANE: Report errors of a single data lane.
-> + * @IIO_BACKEND_CALIB_SOURCE_FRAME: Report errors of the frame signal.
-> + * @IIO_BACKEND_CALIB_SOURCE_MAX: Number of error sources.
-> + */
-> +enum iio_backend_calib_source {
-> +	IIO_BACKEND_CALIB_SOURCE_NONE,
-> +	IIO_BACKEND_CALIB_SOURCE_DATA_LANE,
-> +	IIO_BACKEND_CALIB_SOURCE_FRAME,
-> +	IIO_BACKEND_CALIB_SOURCE_MAX
-
-Sashiko calls out that you aren't using this MAX value and perhaps should be.
-Either use it or drop it ;)
-https://sashiko.dev/#/patchset/cover.1798572990.git.marcelo.schmitt%40analog.com
-
-> +};
-> +
->  enum iio_backend_filter_type {
->  	IIO_BACKEND_FILTER_TYPE_DISABLED,
->  	IIO_BACKEND_FILTER_TYPE_SINC1,
-> @@ -132,6 +146,8 @@ enum iio_backend_capabilities {
->   * @debugfs_reg_access: Read or write register value of backend.
->   * @filter_type_set: Set filter type.
->   * @interface_data_align: Perform the data alignment process.
-> + * @calibration_source_set: Select the error source monitored during
-> + *			    interface calibration.
->   * @num_lanes_set: Set the number of lanes enabled.
->   * @crc_enable: Enable direction-specific CRC handling.
->   * @crc_disable: Disable direction-specific CRC handling.
-> @@ -190,6 +206,9 @@ struct iio_backend_ops {
->  	int (*filter_type_set)(struct iio_backend *back,
->  			       enum iio_backend_filter_type type);
->  	int (*interface_data_align)(struct iio_backend *back, u32 timeout_us);
-> +	int (*calibration_source_set)(struct iio_backend *back,
-> +				      enum iio_backend_calib_source source,
-> +				      unsigned int lane);
->  	int (*num_lanes_set)(struct iio_backend *back, unsigned int num_lanes);
->  	int (*crc_enable)(struct iio_backend *back);
->  	int (*crc_disable)(struct iio_backend *back);
-> @@ -240,6 +259,9 @@ int devm_iio_backend_request_buffer(struct device *dev,
->  int iio_backend_filter_type_set(struct iio_backend *back,
->  				enum iio_backend_filter_type type);
->  int iio_backend_interface_data_align(struct iio_backend *back, u32 timeout_us);
-> +int iio_backend_calibration_source_set(struct iio_backend *back,
-> +				       enum iio_backend_calib_source source,
-> +				       unsigned int lane);
->  int iio_backend_num_lanes_set(struct iio_backend *back, unsigned int num_lanes);
->  int iio_backend_crc_enable(struct iio_backend *back);
->  int iio_backend_crc_disable(struct iio_backend *back);
-
+>   	spin_unlock_bh(&sk->sk_write_queue.lock);
+>   
+> -	sock_put(sk);
+> +	if (defer_deact)
+> +		queue_work(rawsock_wq, &nfc_rawsock(sk)->deact_work);
+> +	else
+> +		sock_put(sk);
+>   	return;
+>   
+>   error_skb:
+[...]
