@@ -1,105 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798691565;
-	b=YZFpYpo4OE8fTc/C3P2Y3uDxItc23JCuByz7uhxwmN6rNyLJctcKRbmaqdV54Jts5miv
-	 uZnwOAGGlR69egp0xZeJEzIuTx/q2AoFrtYfK+45tTFtUIMfxbmngjULTmalWtsTQZS+b
-	 eXqaWAsOu1j+D5FMrLy076/nsJWkMvkUdo3ByYHEiDQczrhQ9j5K8gLQaHYMZi785LEEG
-	 zTmYwnSkA9JOWsC+gFA6ijbivcGFE/Mr2SATDd/YHb5R5e1sri1pkvbBLtG7q69fOTXLw
-	 bMjm+yzsAb1AJtuXKO2sGPh7kUz0tYFgrekqVKrP34duILsW5oGfudsX+iq3oupZhFA==
+	t=1798691703;
+	b=D7xlD28QuQr5Kgu2L7ejdjJu9qwftapptnyvEJCBvYM4UVyFNSQpwdHFrl3AJNHndHE0
+	 TzC3aBIchRnc1tswgJoh2oOj6eYWip1UrU1haOOloQxM4Lo7EYpPGdmE5uVJgJ1mevxJ+
+	 JjLya3jWvPAUrBUytbWgXhcmQqEtMulU48YxJ780rhNGmdoyEjt9VmN7Hv37EaVAvzik/
+	 igimK5Ybg47VgQbovVR95sgYoaka2nO0CtZzjBwNbBcyvoIjqiHFtnV8obbgKZkCZYgFI
+	 6i8pF8K6wtlh7jEY/xSqqI2AUZWP8sJGZXYP3HOzxozJ/NRxHv/0RPzK/TXFY+CiEaw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798691565;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798691703;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Content-Type;
-	bh=IqoD+3dZVaETQDK7hLdAMOFAnNh3rY2au01ov0Dzqn4=;
-	b=SRVqb1JBJFGphMbeL6gXNDxpAYqThat/vzuRbSbOikmdSNQssCc2lmSP4kbw9DWjBogc
-	 tED9BvTBHhb7a9bbxpbAcOYGCALWxyzpS83hW20xqoumfhnO4GW4Zy4S5hcuBikIjsRiv
-	 wucdzpcsBZexum9A8gw15O3oxnpX055rQNVlAuPozq789Z/+0aU1LeJFF1Rlk7uJVe9Ql
-	 JiH1FmhuwQhTQD6QIzmvYcuieD6E2fZrTgmVzkyiB7qcPvRZa1cUtoYoe+KONUFuLay+t
-	 9aqXaXFGc6oqFIPPFWDYoe+Go29LbNo/k7qqKtybBQAsHR+ioQ7pZuNTaHdWcqwIYDg==
+	 Received:From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=BFKoiXOh0GDU9KhAXakJkpkRrUyBDWxRffHgU11Jq+g=;
+	b=pktpgeJrhKqVO0tmsOT/IgWcrBbxs5pVm1B1cjXPogeXNAzWEYD/RlPRaPD2SICPtVoJ
+	 /W6xpWdNP2U3KcfsCK8kXpNYlBNX1TH3dje0uwI5ARXzfvs7kawu65Obg/+eGlGIXB6Ol
+	 rnwPlWNmfVaNT0relimZsXgZcMsll3bDhCas2A/boSDORo81dhVJe7hA4+wO/2nGOu2dL
+	 s94dNVgnSmgMhes7bYVlQioCcuFcvYV1wMaZXP1yTsOelrGPrI2nwJAEDV09sCHK3y2lP
+	 nK7Yhf7PXjXPpg1Ikyzj9USr5/IzNzPeXQudhdkYW+gmiN227m5qWa7Kc0ngDqziJkg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tS4E4unZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iWYztIlw;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 472DB606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 04:32:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 472DB606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30EBD606A684
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 04:35:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30EBD606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tS4E4unZ
-Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b90fc39805so74343687b3.1
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 20:32:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798691564; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iWYztIlw
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3c2e8ed67acso54824241fa.2
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 20:35:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798691701; cv=none;
         d=google.com; s=arc-20260327;
-        b=deBSoxrtHPRt7kiNRJq0YDAH2o5npRS+sgkyKhYqIsWJJqRDKUkADGrE4e3Ealxqbe
-         gHT0iHjCZczdfywnR3wyX0tcY5jvr65qWS7mgVdQ0gKihd7Yq7Z9/qe6yJdZc7ASKRJl
-         GUfycGL/rFvUPrry6YCO2Xt9RsZFPjsqrWNmNAzPdPC3jxyR8qUpzOMJPpwF4TQmh6Gy
-         9oVltReNskvqiGGe047pPMB0y5EmApmLQK0K6oPIdIWDZWDYjWZa+vRd9D+W9RA9KCc5
-         Yjo9qjmekrKJY4G5gyL10lrrUYdr3+8NJ0NSMYxIpmnIe3wJDDpufi3nxf73BPvQt65o
-         zNpQ==
+        b=dc3C2XURec0s8TWTtMln0qSMpFZw+6yMqA89PiuyLYP9v74Te0QjOotu7hWRr0Hpqv
+         gvRLH1ATidX/l/J6cKF0mjZqq3unwX/Nj1OI1P64VauFsBvbSX3f2TOnHqAcjMEwB0j9
+         MPQuKZd3MSBPDICmlTC4af1GmGh3+cc43BK7wAeKlU2XQKlEaD0gXM15RmWQmrprm0rS
+         n2RU4W1TqN/1wzKduMcdnG/RC9Hd2GbhHF1H7f0QeYkxMjv8eQuXEM2mtgeZLqXznpx7
+         tOc3OEH31sRFLl5fE26t+MAlQ/i2wvYthCtEVr3kVBrUAVdqY8qCWVa95IeHF/xXaimb
+         XsWg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:references:in-reply-to
-         :dkim-signature;
-        bh=IqoD+3dZVaETQDK7hLdAMOFAnNh3rY2au01ov0Dzqn4=;
-        fh=cnF1SfO2Nyog8Iz0HrnpIeVDeqa9CgwqVFMfZTy1JqE=;
-        b=ErMa4SmGGiBIBBbTofvZ/iR47V+SzyKMGCHCVxfdvlJhAZ+2JoPUlXE91p8dF6IAmu
-         1QYZN7/S1hsF3ekhGc/Y5THv45Fpune0lreq6f0Xodo88rkoAG3L3lo2BSIdSqc3eWmw
-         TGyXkA0X0Qs+HpEaBqF1bWXtT2p/O0fHUdnWETGSeqvb/RFPn/KFOL4gSkVQ6/0EXPYG
-         Tl6Sw+XsyZpkcEp5x8b+GX0lZ6JSdzCO8OJlPpK9BB+6VMX6o2mabBM6CNUiREOk/ADY
-         p1RgpHmwYS20Zs5HqC4XSAim2TsLTPdMOdrctbiIR/u+ZQh0opuPHzTTcMQxLPrtyI7W
-         XI+g==;
+        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
+         :from:dkim-signature;
+        bh=BFKoiXOh0GDU9KhAXakJkpkRrUyBDWxRffHgU11Jq+g=;
+        fh=5apabuoPoHhBe2aEqj25qd8jIfPxpk3ojPyuZY1hu0w=;
+        b=DF2lJSwKi3R0wzHxBw4K1XCcpJSLBbMu6Md40+RHFZdVrDrHsAD7Db18B+fCQyY1Uo
+         1ASkmOrBlkOmFjcuqSlOYQp0Af3J+zuaq/uCk0C+zAaP/47E9m5rWXYZvAxbljBSrZb0
+         1l4f2LIWRHUn5A19w0wL8DTmZ7u4Y32OtE8Wbg73rapwln4v+5eO1ON9bFWohpO1dPnz
+         n1BtRu5mN/pYngse8Ot5VkE4KRbW9I2ZxGWoMCUvzUafAvqV9P8CcxWpU9jpHh6mHe3y
+         fqX2+J2gWivMGfhEFTHq6ZY5YoNKdq2BRIVtVFibWKmH+NhWaNAE9MVc3LE+lqyxB1iP
+         oqFw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798691564; x=1799296364; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798691701; x=1799296501; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=IqoD+3dZVaETQDK7hLdAMOFAnNh3rY2au01ov0Dzqn4=;
-        b=tS4E4unZPJj0Cl4Gf4GV+HbVilSc8sIdx1E7F+O009DFr/m5ydYwrOj5gs+dRhor2O
-         QtaXsH+QR4EV68JsvyhYyKNrTUpMwy1Am7PFBBkK69cwE0C0rlLul8/wc71sVmodCQ3c
-         DIvv3WpCW6LwYN5ksGD7ZfC7ucql6QI0CFBwMdGxW4fFKWcqC+TTO+HDsJU3lWkBT5ki
-         zPTXo5JRARpAe9FHcd20ChUKs8xRPW6pQGn9miI66lPg99CVJFeERKduRy8ZLwlHq/k8
-         4/3h1+NR3eN8HBB4uATLoae+K3IQCUEMCG4+SbJIfRqJvCFjsoQZ1FF5V99PIVlHwmM6
-         uWHg==
+        bh=BFKoiXOh0GDU9KhAXakJkpkRrUyBDWxRffHgU11Jq+g=;
+        b=iWYztIlwxcF6LNq4hw5ta6BM21/86ctZVK5zEmUpmcxn45mr/Ce3tBm3DUYWGCQvVk
+         /vrHmTP05gV7F7tir+ZzarmTKRV9K9LKeAkgQR5j0qSFDMFruf8dYlyrau2VD/2TFi9/
+         uJvnRgV7biK80db98ek097pokXiXGkrZdncwsIqJjnkl9Mt1VaCiHmEhw8cH68d/GicS
+         4h476Wb2Bd7nDoQ72pdDQrBiJvlR+MyPkBxP1lEa5BMmz8Pw0x+k780A9UC8EVZX7kBx
+         +vQG6U/3QYVBwQlVETyw0qOe2yyziL51FBWW9Xxb3PBviMzj/3FaN3nqGVCW69FKYVg0
+         rDnw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798691564; x=1799296364;
-        h=content-type:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=IqoD+3dZVaETQDK7hLdAMOFAnNh3rY2au01ov0Dzqn4=;
-        b=HMofHvI2AulWuIcNtN4AmKMgL/JTFx/I27K8UCobH6syBbBE/JeW2Y36kvl+TFjul7
-         jSpUT8EBNbCMYS41ALfMtVQiiqT9ppCyUBIk2E2jfMdjVu09uq11R2ZtS4H+xYC/HO4E
-         xgINW2nB/+tn/89iEYoKwYb1wDufxcs920JPuTTMWSxM/bFHApoeeLwnpGvQfKJ7vMjm
-         uodO9qnmwBSNSdiCdoVWCbj+Xh5QLXTW5xlwWLBwD/GYXML8Nl5t4IWSC5keesbeulAe
-         5XTxJfPgw7+WjIrxAHVNm8Bgnp0ZHBfiHKEZNQMSFAqsCYKXoGN6byvXn9kPT/+eCqz/
-         PaBQ==
-X-Forwarded-Encrypted: i=1; AL+hErHxUrZ0bQ1QIEbyxGwyDU0bDcSMo4xtdH6xpgCuOhYvYEGGAAAxyHRGHsO0ypjFuS/VVtzE6cANuQN9VKY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgx8bpEjaQIqZJIYUQQGrWetBOP93Qbqfa/Enj2nP5LedbDfKe
-	VAdJsPLBcsIaXvppItg71R4QXYkoLcp5fVzB8ZwfcWqaIwIo4wFeSLpmzwZL19mn5qadlTRqxR3
-	xvHj4nyxmeyiqc5231BsQJCidP9u6jOA=
-X-Gm-Gg: AZFdTZfhot1ylEHya+IWJoItTIOh7m/Ge5g++95EAs7i9XkjNOUiMUEp3XOFrsmxmSh
-	9sMNBIAyLyABjEP0NMpqIidEJVzpm6YGaysgc6GlYt1pcaI86EWDDUzz8eeZcQRizLt63Ptewyq
-	G6Zzl0jJDYMMK8IFXrvr1H7juyMZ0Bmc46nlBr+R2Em9kekyDPn9Om7PSclJk69EkPUE3GFIoKd
-	97dzWBRWAN1PG3sOXFmRrJ7xujQizj2ZBJKbcenAsTLnPSwKUlOLs/mutvNiDS3S2xQwGLpJUTI
-	frhZ0KYfuR7+1My4qKh84xwHaGWEUb3SakhF4Bvl+CGZG59umCTm1hmLYdCIxUTe2ZV3U1d2ix7
-	Z643e/ObC+CoYifSbffSalAQiPQ6XQ2UqnboIxJLD55JH80fCym0oInTW3fsPieIjly6mJL6GHs
-	EQP+L6WUBc8yQ0ZH9LoCmxES7KxQXO8TG9Vv0EAU/wppshFeuomQf7x1p6eRLLN1tIFfBiEIoyd
-	uEvSSWFFPa/me5lpxUeTI4PJRP2XcsY4IPDuoiYb/pCFQ==
-X-Received: by 2002:a05:690e:a46:b0:682:7f89:45bb with SMTP id
- 956f58d0204a3-6827f895593mr2040726d50.104.1798691564036; Wed, 30 Dec 2026
- 20:32:44 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798691701; x=1799296501;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BFKoiXOh0GDU9KhAXakJkpkRrUyBDWxRffHgU11Jq+g=;
+        b=wrA60jXD/dd73US6cFhgyklOYWF2zf5X6PDMEZkwBBvo4gx+ZgUBBNhwyBTf4DWwze
+         6SwzryFIh9oVRYkS+8mNH68kSmTNkVzdbRhKsRx4rjN+cPgYtfCdcPxg2upQbppFnI1t
+         dUUrUniLj4XmIiR5Bpm/7xMGlL3Q1perc8RRe8EltmNBP4NahXTVVnUwtpOLK6GchJqd
+         ps5Ywcci2PTSZt5E2V8RR6Lwb4sgKE0SKgQI7YViyN3YROmbCrHNIaomEx7kBKylF3nt
+         B5mbgl/+360t2yUGjxRjwoPFJkSkE4SMvCpe+7YKpXgG43OKy+IK+ZOHOIi/3hubvPVK
+         mGdw==
+X-Forwarded-Encrypted: i=1; AL+hErEKEaY0WDQdxf+jHefLItfLHqDFBQ9a8wA+fzxcCjYz3ilLFK7h3Xbvf7J4IsRDg3L2WFanO6+5dVPbUm0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEajoQQK36d2lRCjF/OyYG13vdDNIbEOEU750vvy4qmACazpoMs
+	eeM4npTeL/DnJhSAue5EtXG5vrajRwTRFZ6mUgWUv65Qcz2vciVVynPtokX1+9r/dY+G4rn7qlq
+	LYn1u6vspoYdRRo/8wCeScl0HzAYzd28=
+X-Gm-Gg: AZFdTZcqtfeJtiDNXVtlBLudfAE8KgSUJ9T73+dB1N1FX/9MQlAUgG4a7pqalqLK14S
+	9Fc4QjLOxQ2Xft7sZFMSbnjnyhxZSlniBvlSMizWEdOvfefDU8wI3BW1y/neVp9GENdDH5gXYzl
+	qqB1yizK1ORMCd6Fp3clNT7lN1LobWm4EGCGQd2NRBI9uiqJgcjBgS8hpVO2VTPjpXzetszjQlG
+	VTfSPH30SUyuDTvF0vo05M5WRXLqPQFkbT8yaPFIvk1lAO6pB6VInSoaArMmY0fl9AnXv4/sN6w
+	DWZNynpP/YL9UGjPN8IN3w9bDjTiJohRXTMVbIwuVc/iM/ByXGcFS4SWtiHo+B1q/VYKQEg50Me
+	uklI3G/DqMB586JJHRi22h55tgOPgg0wxkJ34WBeNXuHukqNYpbrx/JloCT6hyQyko2DK4SDptn
+	0+a0wbYKsyEIhoSjU+AB+MUEl5oJwJwCMqN8evuHMZBKbT8fpUmA==
+X-Received: by 2002:a05:6512:1309:b0:5c5:c4c4:c131 with SMTP id
+ 2adb3069b0e04-5c5c4c4c37dmr5269669e87.29.1798691700879; Wed, 30 Dec 2026
+ 20:35:00 -0800 (PST)
 Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 30 Dec 2026 22:32:43 -0600
-In-Reply-To: <179860588099.3287.537947483751780316@kernel.org>
-References: <20261230043921.479-1-luob87709@gmail.com> <179860588099.3287.537947483751780316@kernel.org>
+ HTTPREST; Wed, 30 Dec 2026 23:35:00 -0500
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Wed, 30 Dec 2026 23:33:27 -0500
+From: Yaohan Li <shunsheng1218@gmail.com>
+In-Reply-To: <97d0ffe6-a9b1-4e1d-9428-2ab5d4aebc4c@suse.com>
+References: <20261222084816.1993819-1-shunsheng1218@gmail.com>
+ <20261222084816.1993819-3-shunsheng1218@gmail.com> <97d0ffe6-a9b1-4e1d-9428-2ab5d4aebc4c@suse.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,51 +112,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: bin luo <luob87709@gmail.com>
-Date: Wed, 30 Dec 2026 22:32:43 -0600
-X-Gm-Features: Aa3M54qcvkGYGcXH2Cj-HrnbRe2EHA3tuOx5YqKuKOIcir6deZGBdaSAHRgJWR8
-Message-ID: <CALa7h7ESGZnywn_DNi_qErFHaDX-UoiLXf2aDNEEhn_OrdqXHQ@mail.gmail.com>
-Subject: Re: [PATCH net v2 0/2] tcp, ovpn: generalize no_ulp flag and disallow
- TCP ULP stacking on ovpn
-To: netdev-bot+sinfo@kernel.org, Bin Luo <luob87709@gmail.com>, 
-	Antonio Quartulli <antonio@openvpn.net>, Ralf Lici <ralf@mandelbit.com>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>, 
+Date: Wed, 30 Dec 2026 23:35:00 -0500
+X-Gm-Features: Aa3M54rs0VVyhPmjg5QLWpX9v8myQD7PxLUAPUOi9jXd3SjNxC5WlLkzPXGysuM
+Message-ID: <CAGTEBTYmM_9gkYE=QALkb64eE2boT-Z3W6u+nkhGFSRrbiKvOQ@mail.gmail.com>
+Subject: Re: [PATCH net v3 2/3] net: usb: usbnet: preserve EVENT_UNPLUG across usbnet_stop()
+To: Oliver Neukum <oneukum@suse.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
 	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Sabrina Dubroca <sd@queasysnail.net>, John Fastabend <john.fastabend@gmail.com>, 
-	Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
-	Simon Horman <horms@kernel.org>, Rishikesh Jethwani <rjethwani@purestorage.com>, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Simon Schippers <simon.schippers@tu-dortmund.de>, netdev@vger.kernel.org, 
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-This issue was found through static analysis and manual code review of
-ovpn's sk->sk_prot swap/restore lifecycle against TCP ULPs.
+On Wed, Dec 30, 2026 at 11:02:27AM +0100, Oliver Neukum wrote:
+> On 22.12.26 09:48, Yaohan Li wrote:
+>
+> > In addition, usbnet_open() does not reject opens once EVENT_UNPLUG is set,
+> > usbnet_start_xmit() does not check usbnet_going_away() under dev->txq.lock
+> > before submitting or anchoring a TX URB, intr_complete() does not check
+> > usbnet_going_away() before invoking ->status() or resubmitting
+> > dev->interrupt, and error-throttling in rx_complete()/tx_complete() (as
+> > well as the rx_submit() error-retry branch) can arm dev->delay or queue
+> > bh_work while the interface is closing or unplugging.
+> Hi,
+>
+> thank you for checking this.
+> usbnet is written under the assumption that unregister_netdev()
+> would make further calls to open() impossible.
+>
+> I am sorry, but is this assumption wrong, or are we talking
+> only about drivers like acq111?
+> I am afraid that is a basic distinction we have to be clear
+> about and also mention in the commit log.
+>
+> 	Regards
+> 		Oliver
 
-It was reproduced at runtime on v7.4-rc4 in a KVM guest over loopback
-by attaching an established TCP socket to an ovpn peer, installing kTLS
-via setsockopt(SOL_TCP, TCP_ULP, "tls") with TLS_TX/TLS_RX keys,
-sending a payload with MSG_MORE to leave an open TLS TX record,
-deleting the peer via OVPN_CMD_PEER_DEL (which restores sk->sk_prot to
-tcp_prot), and closing the socket.
+Hi Oliver,
 
-This bypasses tls_sk_proto_close(), leaks tls_context, and reliably
-triggers WARN_ON_ONCE(sk->sk_forward_alloc) in inet_sock_destruct():
+Thank you for the review.  That assumption is right for the normal
+netdev ndo_open() path: unregister_netdev() unlinks the device under
+RTNL, and I have not found a FLAG_AVOID_UNLINK_URBS-specific exception
+that would allow ndo_open() after unregister_netdev() returns.
 
-  ovpn0: deleting peer with id 1, reason 1
-  ------------[ cut here ]------------
-  WARNING: net/ipv4/af_inet.c:162 at inet_sock_destruct+0x5d8/0x7e0,
-CPU#0: ovpn_tls_qa/95
-  Modules linked in: ovpn
-  RIP: 0010:inet_sock_destruct+0x5d8/0x7e0
-  Call Trace:
-   <IRQ>
-   __sk_destruct+0x76/0x6d0
-   tcp_v4_rcv+0x333b/0x3d00
-   ...
+The usbnet_going_away() check I added to usbnet_open() was only looking
+at the pre-unregister window between usbnet_mark_going_away() and
+unregister_netdev() taking RTNL.  Bundling that check (along with the
+extra checks in usbnet_start_xmit(), intr_complete(), rx_submit(), and
+rx_complete()/tx_complete()) into v3 2/3 made the patch much broader
+than preserving EVENT_UNPLUG across usbnet_stop() and blurred the
+distinction you pointed out.
 
-With this v2 series applied (generalized tcp_sk(sk)->no_ulp checked in
-__tcp_set_ulp()), both stacking orders and concurrent attach vs
-setsockopt(TCP_ULP) races are rejected cleanly on both ovpn and KCM
-with zero KASAN/LOCKDEP/DEBUG_ATOMIC_SLEEP warnings in QEMU KVM.
+For v4, I plan to strip those bundled checks out of patch 2 so it only
+preserves EVENT_UNPLUG in usbnet_stop() via set_mask_bits(&dev->flags,
+~BIT(EVENT_UNPLUG), 0), and to state clearly in each commit log whether
+a change applies to generic usbnet lifecycle state or specifically to
+FLAG_AVOID_UNLINK_URBS drivers (aqc111 and the AX88179A-family driver in
+ax88179a_devices.c):
 
-Thanks,
-Bin
+- Generic usbnet state:
+  1. usbnet_stop() clearing EVENT_UNPLUG via dev->flags = 0 when called
+     from unregister_netdev() on an up interface.
+  2. Terminal shutdown of usbnet's own timer and work items
+     (dev->delay, dev->kevent, dev->bh_work) in usbnet_disconnect()
+     before freeing the netdev (for example using one-way shutdown/
+     disable APIs on final disconnect rather than open/stop-time
+     cancellation loops, while keeping unregister_netdev(net) as-is).
+
+- FLAG_AVOID_UNLINK_URBS-specific behavior (and its interaction with
+  shared queue-draining helpers):
+  1. Skipping netdev_reset_queue() in usbnet_stop() and usbnet_open()
+     when URBs are intentionally kept alive across normal ifdown (v3
+     1/3), avoiding the dql_completed() BUG_ON when those TX URBs later
+     complete.
+  2. Handling skbs left on dev->done after a normal usbnet_stop()
+     cancels dev->bh_work without unlinking URBs, while documenting any
+     effect on shared helpers such as usbnet_terminate_urbs() (also
+     used by usbnet_suspend()) separately from driver-specific stop
+     behavior.
+
+Before I finalize the v4 split and re-run verification, does separating
+the generic flag/disconnect teardown changes from the
+FLAG_AVOID_UNLINK_URBS queue-accounting and drain changes along these
+lines match what you would like to see?
+
+Best regards,
+Yaohan Li
