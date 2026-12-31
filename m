@@ -1,65 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798687699;
-	b=znEO+6vBpNfk0Dff/PQSL4ZWniTW7IZjMr4PgetoLdQT1TM6WuBwHvNAHeWBeLv6Y48H
-	 D/yVorXtRShr+HZwJn8qO5CjqC3Yfigpc4j9Z0EaDR+/6V6Dy5sLJ0KFpme4US7OUcnoD
-	 8hHxz/GkCKf0zkg/8DR/fLa8df11eezII0Yx4l8IVfrVeuRFS7Dxqk+jAEX6s7d2a73lH
-	 PU9ccWlGEvzSv85IxSgPDDZxSnbpbeje1FZNjBpSgIiG7eviAMQTKZl73Y8Y02jVu9fdI
-	 A9r0h58uwQ7AFTfCesDlscw/RidKUv0UxcnkrTb+xGqFylwC2+ZSTgVuFFNLNFKPSIA==
+	t=1798687702;
+	b=UGaFicX/68KpZe/i2Dl19KX6WQOyU/n4izFn1eWMPjMG6DzAl2TI08CaEHwGjkRe6ngv
+	 wOctbzjGz4a0mUTmpi+mCC1Fxc4nuJMN6J9F1R/yNen/gBZ06lfbuFohg3WEPkVv/xT2x
+	 9PsgEVr7o6iA8yEXWI+3mp9mF/+oAnKAZdfJNNVbllQnYgHsI8MXjuG9RMvIXzeR3DQCv
+	 Xi4yKQmzxXq6TyVVK/5jMOK9Dc/mdl6rCNoc46bbRn7LB0G28cnAvbKpnEwOkc0Ch9vBy
+	 0cvnfl7Db3owYjzz6AZctGoIYAEbPsNk+RydcNdG6U5ob9uZIHGFQgaflxAs7CFe0bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798687699;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798687702;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=su31tH/TsBSli99+TOPTHIhy9xXLsAlRgrK+LyuQJUg=;
-	b=t2xGT5EFdikZiH3zDskdmiOemjVvo4MkBLAqu3BvOFOJ5RU7oPkIq56s331AP6ne+DX0
-	 zhhsrHM6c/PiPoo2MrAE95J7fZiBVmWmSWq+WWGVBv9TQrLlUfd2cjgYyTLDbOpeRhXM6
-	 JD51bWzjAh9SAwadm3cG2NaT6TsEao2+2sKNlxmIjEDotHroqbli4TADwVSejSYcf+rxY
-	 jDDsGH7JSXzGfvT6ncv+WY4c/g2TESaHNHazwv+S98apNfzMKWBYUKiojGSk/HGgTy99E
-	 HJfRVfhYel2frMyejpHv4k55DJe7LdulzSzRnWmhGqz6ReWgVTVc4vAb7oQxIKtr6UQ==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=bP8VbQzwHOyuFqZVBuXwGK8CodSsTcr+W6hXrmMZi1Q=;
+	b=TlA6BJ+1G40n1GQHUGR+X4LPMccq2d44xIxqW1UCDE74B3VZ1bV7Z696BLEb24hrpBRO
+	 QFHivxA6txIueoMnj2rIhyCnYnQ3hJ//smnYlAurTkON1/OCbpdRJAqCvyE3abhU2wxLH
+	 +OkwkVpZlXIxcyQl+bd5q6NCTqBTVYRintev1/4cMiAqh/voHLWsSGE5v/hdX9cTw72OD
+	 yVopWJjz2lfRjuZ4VbxG7hxu/UilNmwv//4RUQx8tNhdz/Fc3F/OuSC0Xn+KjUzExXM4U
+	 11CIobhIP3zZ6lA/hiPt8slkoQq3xfsMOvwT0re+LPAYo41BHtO63AJVS78Au6vGGRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NcmX7H33;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BOEkm1TO;
 	arc=none smtp.remote-ip=192.198.163.11
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC298606A31F;
-	Thu, 31 Dec 2026 03:28:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC298606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA7B6606A6B4;
+	Thu, 31 Dec 2026 03:28:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA7B6606A6B4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NcmX7H33
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BOEkm1TO
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798687699; x=1830223699;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=su31tH/TsBSli99+TOPTHIhy9xXLsAlRgrK+LyuQJUg=;
-  b=NcmX7H33evRqjtQMWQpE7CYqOI+ILi9T7vxPsMLtUnFN94DknpCkywvB
-   sjzg73yvYERahIdu7XaEQLNw06XbYLVSAs2NNrhFHly6rHkgR9PuihbO9
-   EcTGOTmdqEKj5EJMpFgPQyZ21OXoif4uQqv70nkeXJRBWibl/wMBeMSvM
-   SVF9zxquvNqbxtHyzB6bg+3yd2vwdZCPDupuckIYacrLUyU+FvK4g9i2D
-   nzaKTpOZ6WWpxKQ6kQV+tDgcYzrFZIpKI8ukb3e2z6tZJK3MBvOcTv+B3
-   xlC/DfF7hjhcqzV1NmaV+tpfcCWo5hK9kWk/wR1wEHfzg32KhC/CNv8kc
+  t=1798687702; x=1830223702;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=bP8VbQzwHOyuFqZVBuXwGK8CodSsTcr+W6hXrmMZi1Q=;
+  b=BOEkm1TOvNNnBcfVIzT8evJVYl0raryYypFA9737rurFKionH0BOJGJG
+   OmQPzYxpu6tui3XQzlhw+A9Esj+Et02Hvn6F8RDo9G0BBAvyUCvGJENrP
+   3qD0iBDnLew0HmlqxFjl0b+nTRWPvtXpDe4ZJL/+C9gKF9dsIskCXVhu3
+   8/vKYLkEqj6r7lafTv2sWIL4T4bhosXAW7P7X0vTOsqHfF2u4dD6Um729
+   bD/IPh3S11cvQlisR6gez711UbltxhPFeI3KEx7N9LCW1JdCjzuTUw+Q/
+   oK32EuSH9gq3QQ7++HbRRHyxxM23gwm3q2aqa4PHSUSb2QwzoyOzz0KfY
    g==;
-X-CSE-ConnectionGUID: TA9Jy+SjRru8UaUriV6euA==
-X-CSE-MsgGUID: njOv+KdIRmmAYgUuFJMPZg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7522488"
+X-CSE-ConnectionGUID: LiHZIBm7QAiBeuh6hkcbbQ==
+X-CSE-MsgGUID: ZbHI8bXXT/K2Vgwv0DZyHw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7522529"
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7522488"
+   d="scan'208";a="7522529"
 Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 19:28:18 -0800
-X-CSE-ConnectionGUID: Cit+z2tvQ+qhoKyaP9xNow==
-X-CSE-MsgGUID: v59JBUOKSQitwBBDt1q2+Q==
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 19:28:22 -0800
+X-CSE-ConnectionGUID: kByiPS5zS3KA9Pz8aTjM6Q==
+X-CSE-MsgGUID: sp134q7PRAyhaFFySWu22w==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="21153110"
+   d="scan'208";a="21153160"
 Received: from 9cc2c43eec6b.jf.intel.com ([10.54.77.29])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 19:28:17 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 19:28:21 -0800
 From: Zide Chen <zide.chen@intel.com>
 To: Peter Zijlstra <peterz@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>,
@@ -75,10 +76,12 @@ Cc: Chun-Tse Shao <ctshao@google.com>,
 	linux-perf-users@vger.kernel.org,
 	Dapeng Mi <dapeng1.mi@linux.intel.com>,
 	Zide Chen <zide.chen@intel.com>
-Subject: [PATCH 0/7] perf/x86/intel/uncore: Client and server MMIO fixes
-Date: Wed, 30 Dec 2026 20:16:26 -0700
-Message-ID: <20261231031634.538052-1-zide.chen@intel.com>
+Subject: [PATCH 8/8] perf/x86/intel/uncore: Fix use-after-free on type init failure
+Date: Wed, 30 Dec 2026 20:16:34 -0700
+Message-ID: <20261231031634.538052-9-zide.chen@intel.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261231031634.538052-1-zide.chen@intel.com>
+References: <20261231031634.538052-1-zide.chen@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,38 +93,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series addresses several MMIO setup edge cases and adds sanity
-checks in the Intel Uncore PMU driver identified through code audit:
+In uncore_type_init(), type->pmus is assigned before all memory
+allocations complete. If a subsequent allocation fails, the error path
+frees pmus but leaves type->pmus pointing to freed memory, causing a
+use-after-free and double-free when uncore_types_exit() cleans up.
 
-- Drop a static specifier in MMIO init_box to ensure reentrancy.
-- Fix address calculation and alignment edge cases on client MMIO.
-- Unify client MMIO BAR reading and add sanity checks.
-- Add sanity checks to Snow Ridge IMC MMIO base.
+Delay assigning type->pmus until all allocations have succeeded, so
+that type->pmus remains NULL on error and cleanup never walks freed
+PMU structures.
 
-These fixes primarily target defensive sanity checks against unusual
-firmware configurations and address calculation edge cases. On normal
-production systems running 64-bit kernels, valid BARs are programmed,
-so these issues are not encountered during typical operation.
+Fixes: 629eb703d3e4 ("perf/x86/intel/uncore: Fix memory leaks on allocation failures")
+Signed-off-by: Zide Chen <zide.chen@intel.com>
+---
+ arch/x86/events/intel/uncore.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Extensively tested across Lunar Lake, Alder Lake, Snow Ridge, Sapphire
-Rapids, and Granite Rapids on the affected PMU boxes to verify zero
-functional regressions.
-
-base-commit: d3d51ef346fbc48a34b08a2e551a1fcb0bff7a52
-
-Zide Chen (7):
-  perf/x86/intel/uncore: Drop static specifier in MMIO init_box
-  perf/x86/intel/uncore: Fix MMIO address wrap on negative step
-  perf/x86/intel/uncore: Fix IMC BAR truncation on 32-bit PAE
-  perf/x86/intel/uncore: Check MCHBAR enable bit in IMC init
-  perf/x86/intel/uncore: Factor out uncore_read_mmio_bar()
-  perf/x86/intel/uncore: Reject invalid client MMIO base
-  perf/x86/intel/uncore: Reject invalid SNR IMC MMIO base
-
- arch/x86/events/intel/uncore_discovery.c |  2 +-
- arch/x86/events/intel/uncore_snb.c       | 73 ++++++++++++++++++-----------
- arch/x86/events/intel/uncore_snbep.c     | 14 ++++++
- 3 files changed, 60 insertions(+), 29 deletions(-)
-
+diff --git a/arch/x86/events/intel/uncore.c b/arch/x86/events/intel/uncore.c
+index 5449dbd1e308..588ff5896596 100644
+--- a/arch/x86/events/intel/uncore.c
++++ b/arch/x86/events/intel/uncore.c
+@@ -1037,7 +1037,6 @@ static int __init uncore_type_init(struct intel_uncore_type *type)
+ 			goto err;
+ 	}
+ 
+-	type->pmus = pmus;
+ 	type->unconstrainted = (struct event_constraint)
+ 		__EVENT_CONSTRAINT(0, (1ULL << type->num_counters) - 1,
+ 				0, type->num_counters, 0, 0);
+@@ -1062,6 +1061,7 @@ static int __init uncore_type_init(struct intel_uncore_type *type)
+ 		type->events_group = &attr_group->group;
+ 	}
+ 
++	type->pmus = pmus;
+ 	type->pmu_group = &uncore_pmu_attr_group;
+ 
+ 	if (type->set_mapping)
 -- 
 2.56.1
+
