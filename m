@@ -1,55 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798723637;
-	b=NXCUT/aHqGx+bCuvHLaDEy26BSqSiEdT8WAdpB9ZRZ/jmfgHFUpFrDxzG81PyCvd3gAm
-	 Ea8vxfDkohzIfADpeXvhhi8o542R1lG2MLjoCGs/v5iQZ5o4VmiPGkUK3Q3KOI5LndPjg
-	 GdyLkRJ7IVtM5zOm9oppEM3ApzjpezU5R+YkBcaLauJZbMTy4c0P93ygM044vNoT5srcZ
-	 rkUbinh9MgF4Mf4QkEM6HcWDcUCiRu1Fm1Is+Ptv8BoJ9o1UCZG1o5voRwqkDD+ka76dc
-	 Ud5NobdQZYB17DUtRcXd7KN023FiEaF/qCyous96VsGVHKlSLfi9emKEA+XqXoDO8YQ==
+	t=1798723788;
+	b=ID+wmk73p32lKc/K989JPkBnVKokxmH8SMagfZUPe7ZGrx3VOQgZftyjdEG0CYsWjMKi
+	 PKLrx0WgXfoV8FYbX42XhaLB4HtMW4vjAwZgcRhDYBW4DOS0O0ernmndvaZVw/n2Py3CL
+	 dSAKugUiVX0xOU2V3ZBfGg8NakCMVDtQLYxq8+HTJzOycw5jQbQioMDjnpvll2zO7rx5o
+	 AAID0Vz9EYVQIkUuVi1u3asedejrvYSHgHHtOASuPH9uqVJjonjES7yGnx4ihTZmFUznj
+	 SObkbQoZGZWxQBNnCElg95i+7BsShhrDMMYbuoi1/OmUi0m/qQhiNIWezB9LrWzkIIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798723637;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xEcerDR4iEcU7p6T9s7NQOiM9ZqW9/X7SeDeH/jgLvc=;
-	b=P8ql14w2Sc5nalEzheTzADsUbW1uptVh22OY4BEX1U/pBI1AvPK4vcu7P4iH/ijb/Ntz
-	 bcDsEYAHrskEwlfBemIn7RHRL60iIE1AnqClqxKvVHZK3qkbVEWFMjFLHu6OVCRptcLUd
-	 bLTyT0MghGMVwvIUntp57encrB4EV1lmYdUFZUlf4ene5lpbnuMglb4oOnzgkAP9V14PZ
-	 YuJGQ+zLXLv0QxHu5og50hTTXfiphvgwJ/+9Dl+9q/wv4qIiUASXtVP34/3MlRwfMqDYS
-	 p00VNjPfislcXEQTym3l0oGEJv7vvybh4SLIY/0Tp03XBKAijwgr5/YFhLbPk5aLrVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798723788;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Yp3oFhRUuMxI2TkHAu8XtOBWK9ONvm2y2We1Rk5QTw0=;
+	b=temwafUiaqkHZHpGggspKiAlcq2Hv8QiDJ5CHeCp0solaUDX+quF0Bk/6QKChbzQpNcu
+	 AMwOUssckx3mAjzSLkVnIrKIuhSXVzKzZ4HjDc4GKzW9ebCZlk5pD93yiEVcDd46rHrsS
+	 +6OQmnMvY5Ny3uqcflHpK06NYpc9roJYd5EBddkyr7jLCZLUuwLokpFQLE5sd8H/Ih4Ix
+	 6lVpWdbCtnmB3x2zIOXWmHopQ3jBmzKxs+SQwur/bXFTk2r5z28U3ZDqVq8N2o1eAYuWd
+	 vW2vj8RSynmCTLD6hqstR0MTVjbaAacxXi/J7Z6TKN4HHBAdL1lZcWY9vDU6Ed4Eh0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFM04QzD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C41606A31F;
-	Thu, 31 Dec 2026 13:27:17 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=N2r0hqek;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 93403606A683;
+	Thu, 31 Dec 2026 13:29:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93403606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFM04QzD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 748F11F000DA;
-	Thu, 31 Dec 2026 13:27:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798723637;
-	bh=xEcerDR4iEcU7p6T9s7NQOiM9ZqW9/X7SeDeH/jgLvc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dFM04QzDOygsBYpehkBP7Iffk8NkA52jhkyFe+yQTwBmGx9A+EAixAK7Zcfo4MrsM
-	 1PhKqigoteSq/yTpEMYyAmaq+8f9H0ywZFndXk8w5fIV4lFnKaMU+8XsH+YnZ1wvrA
-	 YbN09RW415xLUpNFBAotsRZGVmSCtuWWRYorlra+CB3N/MRezs5rPx1940DAHt54kE
-	 LgSuDweL8tgQWgvEhZgMhf0rSrEcfLr1X9RBKKHbKTbeQBFPghP4j4yRK0uNzccpwb
-	 wBmR19VOpIf92dQnuarpDbhROr8cmIhXa2lumuel8jHJbQV59ljzvRNW+6RNYh4GCL
-	 /FX3jRVNx4Ovw==
-Date: Thu, 31 Dec 2026 14:27:13 +0100
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Magnus Lindholm <linmag7@gmail.com>
-Cc: richard.henderson@linaro.org, mattst88@gmail.com, 
-	linux-kernel@vger.kernel.org, linux-alpha@vger.kernel.org, linux-hardening@vger.kernel.org, 
-	kees@kernel.org
-Subject: Re: [PATCH 2/8] lib/string_kunit: check strncat() termination across
- word boundaries
-Message-ID: <azZXVgQxXntNzMxv@devuan>
-References: <20261231124614.1639465-1-linmag7@gmail.com>
- <20261231124614.1639465-3-linmag7@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=N2r0hqek
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E814B497;
+	Thu, 31 Dec 2026 05:29:43 -0800 (PST)
+Received: from [10.211.55.3] (unknown [10.57.83.112])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 827F43F85F;
+	Thu, 31 Dec 2026 05:29:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798723786; bh=Get2deloRMsCh7yS+K6oPir4kaG0Gk29/c3mQUGZZBU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=N2r0hqekCesTSVs06QE90Jj2RW7sthR2t2jolA7KBrecFK+Ifxx7/2M/Ll6IhELUx
+	 mRpG/Htrujtqw0XpSPeCZqtYORHPdrCnXYj0NXHrMoYBiI3VznhqVsVmpDg2AqmJkr
+	 wI9EkxuUtDSECudb5+2MaZOKVjFgpIBh9TMZKGe0=
+Message-ID: <7226259e-058e-4db0-b7ac-b00c679f4d06@arm.com>
+Date: Thu, 31 Dec 2026 13:29:40 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,117 +53,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="gun72uqatli64rgf"
-Content-Disposition: inline
-In-Reply-To: <20261231124614.1639465-3-linmag7@gmail.com>
+User-Agent: Thunderbird Daily
+Subject: Re: [PATCH v3 0/2] arm_mpam: Free per-CPU error IRQ dev_id on probe
+ failure and disable
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Cc: james.morse@arm.com, reinette.chatre@intel.com, fenghuay@nvidia.com,
+ gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
+ johan@kernel.org, corbet@lwn.net, ruanjinjie@huawei.com,
+ driver-core@lists.linux.dev, linux-doc@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ dinghao.liu@sdu.edu.cn, guoshanqing@sdu.edu.cn
+References: <20261230125919.1743252-1-liguangshuo@mail.sdu.edu.cn>
+ <azVjdRdFjqLpoUVm@ashevche-desk.local>
+Content-Language: en-US
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <azVjdRdFjqLpoUVm@ashevche-desk.local>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
+Hi Andy,
 
---gun72uqatli64rgf
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Magnus Lindholm <linmag7@gmail.com>
-Cc: richard.henderson@linaro.org, mattst88@gmail.com, 
-	linux-kernel@vger.kernel.org, linux-alpha@vger.kernel.org, linux-hardening@vger.kernel.org, 
-	kees@kernel.org
-Subject: Re: [PATCH 2/8] lib/string_kunit: check strncat() termination across
- word boundaries
-Message-ID: <azZXVgQxXntNzMxv@devuan>
-References: <20261231124614.1639465-1-linmag7@gmail.com>
- <20261231124614.1639465-3-linmag7@gmail.com>
-MIME-Version: 1.0
-In-Reply-To: <20261231124614.1639465-3-linmag7@gmail.com>
+On 30/12/2026 20:03, Andy Shevchenko wrote:
+> On Wed, Dec 30, 2026 at 08:59:17PM +0800, Guangshuo Li wrote:
+>> __setup_ppi() allocates msc->error_dev_id with alloc_percpu(), leaking
+>> the per-CPU allocation both when probe fails after
+>> mpam_msc_setup_error_irq() and when mpam_disable() tears down MPAM at
+>> runtime while the platform driver remains bound.
+>>
+>> As suggested by Ben Horgan, patch 1 restores devm_free_percpu(), and
+>> patch 2 switches __setup_ppi() to devm_alloc_percpu() while explicitly
+>> freeing msc->error_dev_id with devm_free_percpu() in mpam_msc_destroy().
+> 
+> Can somebody explain why do we need this revert? Wouldn't be better to follow
+> the used pattern and add respective cleanup calls?
 
-Hi Magnus,
+You mean just keep the alloc_per_cpu() and add the required free_percpu()? Certainly doable but I don't know whether it
+is better.
+> 
+> Using devm_*() and cleaning it explicitly should be well justified. Is the
+> driver already using other devm_*() calls?
 
-> Date: 2026-12-31 13:45:24+0100
-> From: Magnus Lindholm <linmag7@gmail.com>
->
-> A zero-filled destination can hide a missing NUL when strncat()
-> appends exactly count bytes. Seed the next two bytes with nonzero
-> values and check both the terminator and the following byte.
->=20
-> Vary the starting offset so that the last character and the NUL
-> land in different words in one iteration. On Alpha with
-> CONFIG_ALPHA_EV67, offset four fails without the strncat() fix.
-> The test also passes on UML, i386 and x86_64.
->=20
-> OpenAI Codex helped develop the test and ran it on Alpha under QEMU.
->=20
-> Signed-off-by: Magnus Lindholm <linmag7@gmail.com>
+devm_kzalloc() is used in at probe in do_mpam_msc_drv_probe() to allocate the struct mpam_msc. This allocation last for
+the whole usable lifetime of the driver. The complication is that the driver can become unusable until reboot as the
+result of an MPAM error (e.g. an MPAM error interrupt or a communication failure with the MPAM firmware). As this isn't
+a probe failure or detach the cleanup on MPAM error needs to be explicit. On MPAM error, mpam_disable() is scheduled the
+msc are added to a garbage list in mpam_msc_destroy() and then free'd with devm_free() in free_garbage(). The garbage
+handling avoids multiple waits for the srcu grace period. (The synchronize_srcu() in mpam_msc_destroy() is a mistake and
+I will remove it shortly.) This error handling strategy is more complicated then I'd like so if you have any suggestions
+on how to do it better they would be very welcome. Perhaps I could look into calling platform_unregister_driver() on
+MPAM error.
 
-Reviewed-by: Alejandro Colomar <alx@kernel.org>
+Anyhow, for the moment do you think it is best to stick with alloc_per_cpu() or it is worth reinstating devm_free_per_cpu()?
 
+> 
 
-Have a lovely day!
-Alex
+Thanks,
 
-> ---
->  lib/tests/string_kunit.c | 18 ++++++++++++++++++
->  1 file changed, 18 insertions(+)
->=20
-> diff --git a/lib/tests/string_kunit.c b/lib/tests/string_kunit.c
-> index 0819ace5b027..9ecce617b843 100644
-> --- a/lib/tests/string_kunit.c
-> +++ b/lib/tests/string_kunit.c
-> @@ -595,6 +595,23 @@ static void string_test_strncat(struct kunit *test)
->  	KUNIT_EXPECT_STREQ(test, dest, "fourAB");
->  }
-> =20
-> +static void string_test_strncat_alignment(struct kunit *test)
-> +{
-> +	const char src[] __aligned(8) =3D "d";
-> +	char buf[16] __aligned(8);
-> +	int i;
-> +
-> +	/* The appended byte and its terminator can span two words. */
-> +	for (i =3D 0; i < 8; i++) {
-> +		char *dest =3D buf + i;
-> +
-> +		memcpy(dest, "abc\0!!", 6);
-> +		KUNIT_EXPECT_PTR_EQ(test, strncat(dest, src, 1 + unconst), dest);
-> +		KUNIT_EXPECT_MEMEQ_MSG(test, dest, "abcd\0!", 6,
-> +				       "destination offset %d", i);
-> +	}
-> +}
-> +
->  static void string_test_strlcat(struct kunit *test)
->  {
->  	char dest[8] =3D "";
-> @@ -902,6 +919,7 @@ static struct kunit_case string_test_cases[] =3D {
->  	KUNIT_CASE(string_test_strscpy),
->  	KUNIT_CASE(string_test_strcat),
->  	KUNIT_CASE(string_test_strncat),
-> +	KUNIT_CASE(string_test_strncat_alignment),
->  	KUNIT_CASE(string_test_strlcat),
->  	KUNIT_CASE(string_test_strtomem),
->  	KUNIT_CASE(string_test_memtostr),
->=20
-
---=20
-Alejandro Colomar
-PGP fingerprint: A9348594CE31283A826FBDD8D57633D441E25BB5
-
---gun72uqatli64rgf
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAms2WCUACgkQ64mZXMKQ
-wqkxAhAAtz5/8BYgW5+uTWoGKDRB7mhwDWPAHt7q4j/tmBlEtbTbGPA6mS8GGYB5
-uwfOxMOdHztPmKCzcNVlOduLrUgQdEbuwx4N3yLXmiPBlUP9OwpBNCV5r5N/uwPY
-gAteAteodPCJddfqP5jzGIsNe3xvlnWUzptSRg87pwDzIjW+RqtL6Yh3Unk0cqJ9
-RYDIqPgo5uPzKd20tC4NRZ5nI/VmIVznY83pMTXskk0Fp9yZ7Q68M55nr//GZ10p
-EO0x49/SlreTdBS8nRAPjvA35+5PmL2uypV0uuAxJAKkH3l/oBIeDJMkmyo/pqNf
-IECOtiG5nKt8uUNlWpC6pKxzeDTbG2LaoIOgAiPri14a1xopRw+xHuk+232wwf4W
-rCuKs0utHlr9lRXCniIDE5We3AM8It5xpVz7+NPM+s8dsHuc/aywRD2HNf0oiI7q
-8ipoo04Ju9Qt05Z0TZpNwC95xkomHPytYz7Al26ba2X6MQoxycY8XOb2nUa72kcm
-9j+Nf+tUFvE91LreENCQBegsHUb4G4+2JEIg+MlUHwX9A44xRTKEdbjnuRge+KJZ
-YgLOnScqwcndO3RSIhHmJLlLAuhaNvq90pykmnTCDJMH8HYU/QDiTcZvXUTXh/Bo
-Hq1tk22LJ9vVJ0GhD7nULNmpmTIRF3QltHBCmXQKKz4zTUxdL7o=
-=fozs
------END PGP SIGNATURE-----
-
---gun72uqatli64rgf--
+Ben
