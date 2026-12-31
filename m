@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798696635;
-	b=omJ+9ISl2o9DGvvxgohCJOD0eMfa2ZbPwh4f6eJeQXHP0js394uLgQS1iIBd9EgINzuA
-	 sa9//J0Go0UgomLvJzsklHF1lko5tZMSlbkLn1d7NpgKNor+Cb4iUJSXcOzxUtm9bl1MY
-	 0z5P1jq2cJ1g8IOF3bHRxWtKLvF5m5SegObnM0S8ORmhdW6Hdm2q9Tr6ltRTcstggYGK1
-	 ijhg1d4354q+rzpOc4klBgVwim2dpuwNymwh+J0fPNdis8MJDxtktYy5+LLLxn9jqwONZ
-	 Lybn/WS0P6nZ7lK1l0ELkQD52RTC05j4DJYdxwpgD/1wg0VzinRonQI2w/nLYNdNYjA==
+	t=1798696677;
+	b=2kIp/36EaZCajXEhPNGu9mnGqpEuYPS5GPQnZXUbpZ9KXwqjBMysR+ugjZ+ukb3YVA03
+	 SvLGHjGJPQvchCJ2/dmXZRATqHvOxrItWf8qN9waDla3bsCjQYmfl5Jby55iCv03UTALp
+	 D1IQPQtGupvuz6hR7s71l1vKWgBWxILm3q2kKObafYdsdHvH6udKZqe8DeFRYNEJDvjum
+	 z2yP9Jyc+wnvIlCWpS8qv0FHH33JoqCqDRXLdHIqlU2O3W9r67wPyWKjfvJMuoVDFYKsz
+	 CPEdtce/56eqMIN9UjVYDzzq46kMIdV78W9SjqoCh7zUBZplDYz34v/zOj1/40Ng8DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798696635;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=BOAwq4xPx0NBPal9/sJPcMPSou7rJWgDeD0RB8i+sKo=;
-	b=lSE/3oh/WVftX9vytjsEs9OykTZPSegIaIRnOMtUWj3R163JTwT0hyfBvP+ris2ruY98
-	 v1i2A+ynyI8KTZlHtD22Pt1uxUa5Bh/6S13EiUBL+4fX9hwDge+9sssDuB6fI7wFzPL02
-	 XRgWVQ5HSVrnMmkPWJttcwYhJ6qBZiymad2AQqA6tW3lljaRpUSaCxlOVdIyzcvYaXFOC
-	 D1bwWd1KMWQRH8spZBA4DwASw3Mt2Dher+cr24wMLVez9CgevfE02XILXoFKkEcjtln01
-	 xmoJXrUEizJvsxZXNiDFHKuHAY662C47AvKKINMHi1K/t9bnO4DPOWOxlrwnvS+Uo8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798696677;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:From:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version;
+	bh=4CBqeAUfDkAiUIxJQbc8o+/uvFaNMY5863NDGRyFWa0=;
+	b=drRuIOSlDmiF5ERv8+mrb+Lio4z2Z5pbp695wzapc+WlHIic5v5WVdoVjEVzolJPJWqG
+	 WABIg3ai0hC7PzrOULkzuakPeb0DWn9C3Q5vF0/RUTfD1DaraKQBr1mQXvnZ+am2GYG9w
+	 Z9iuYp+fOsIuKVuchLYcPhWr4DmvEwTI0hWg+wDN/jUG1NuAawjdVkXRIKGrRDhSuxshB
+	 oPD4AZi+up0HxZaDdalBH0hncNNGoO5xojGJwXo7x1JLqGg2kiniO23cEnBGDGQPpfvj2
+	 9J82c0OwKYpXdmOA6CXbokoJ3gTRQ0nhfFwjcwoJm5T7eGmzEceXx2vG1gDt5kNe5bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQMIutkS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DEAC606A31F;
-	Thu, 31 Dec 2026 05:57:15 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=mgvvftbg;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BC36B606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 05:57:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC36B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MQMIutkS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 581151F000E7;
-	Thu, 31 Dec 2026 05:57:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798696635;
-	bh=BOAwq4xPx0NBPal9/sJPcMPSou7rJWgDeD0RB8i+sKo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MQMIutkS8sVxb+jyHpyHU8f77lH+ZYj+y4EEXp7GvLivt21YfeLF5VQBJIHtIrSCR
-	 9N/CnGXWcNhd/YhGvRD49tvnt07UxeQVs4vdJM3CdMUWBw7DGHtyPCPXdtEtmPBZUc
-	 b4D94CJXG1UsOCf7DSHhNdeakOK2VqzZ07/UBHLJdFMLtYbhgWYirKU478XPYDClyB
-	 MRRG/dIbMKjnFIWSlStbp/5P4lcSLtliz3gt5d/twUbg8JvKCWXjXyfpg2IdBW2qWC
-	 Td/rGiWpJpmJkeNu2Rk3KxDIUFWDBRXmAAscfzk4wRfwWbPc1MTTmg/5ydInrfHrKc
-	 sl7xFy3BybDOQ==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Steven Rostedt <rostedt@goodmis.org>, Mark Rutland <mark.rutland@arm.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH 4/4] ftrace: Pass the data to the free_func of free_ftrace_func_mapper()
-Date: Thu, 31 Dec 2026 14:57:08 +0900
-Message-ID: <undine-1798696628684371165-d003f834bf982afb@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261229022653.1252141-5-sashal@kernel.org>
-References: <20261229022653.1252141-1-sashal@kernel.org> <20261229022653.1252141-5-sashal@kernel.org>
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=mgvvftbg
+Received: from [192.168.0.7] (unknown [52.172.102.253])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 6B12020B7167;
+	Wed, 30 Dec 2026 21:57:43 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 6B12020B7167
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1798696665;
+	bh=4CBqeAUfDkAiUIxJQbc8o+/uvFaNMY5863NDGRyFWa0=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To:From;
+	b=mgvvftbgXI12fYMrt67Z0uDeJaBbBRqk2SmhAccLx9SgfhysKTase8QeTHqFn8Y11
+	 r3wrKZWrXHj5XkRrT5RktWLphyjme42XJpVuJzc6zgW5JjPje+N2lLE1EFBeriy6h1
+	 eNtLgefoC0Zg3tRb5FsEhF9UFnF/qCBfPUvzMTNQ=
+Message-ID: <5052a457-6e14-497c-b638-86efe246a7be@linux.microsoft.com>
+Date: Thu, 31 Dec 2026 11:27:48 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,53 +53,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] scripts/coccinelle: add check for cpuhp state name
+ suffixes
+From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+To: "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>,
+ Julia Lawall <julia.lawall@inria.fr>
+Cc: linux-kernel@vger.kernel.org, cocci@inria.fr, nicolas.palix@imag.fr,
+ tglx@kernel.org, peterz@infradead.org
+References: <20261215071648.2139421-1-ptsm@linux.microsoft.com>
+ <b57bd4ae-79c9-a468-9d73-7ce4bf4f1228@inria.fr>
+ <c2e76410-8fc2-494c-9fff-655dbcc6a920@linux.microsoft.com>
+ <81b6ae38-72bb-dcfa-8577-9dec133550a5@inria.fr>
+ <ayzuptwQ1I2SjRke@csail.mit.edu>
+ <1126eb25-7269-481b-b0d5-fcac7aa7cf41@linux.microsoft.com>
+Content-Language: en-US
+In-Reply-To: <1126eb25-7269-481b-b0d5-fcac7aa7cf41@linux.microsoft.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-On Mon, 28 Dec 2026 21:26:53 -0500, Sasha Levin <sashal@kernel.org> wrote:
-> free_ftrace_func_mapper() is documented to call @free_func on each data
-> item, but passes the map entry that holds the item. Its only user with
-> a free function, event_enable_free(), then decrements a field of the
-> entry and not the reference count of its data. The data is never
-> released, so its event stays in soft mode and keeps its reference.
+
+
+On 31-12-2026 11:24, Prasanna Kumar T S M wrote:
 > 
-> The previous patches fix the error paths that could free a mapper which
-> still has entries, so the free function is no longer called. Pass the
-> right pointer all the same.
 > 
-> Found while analysing a report from slockdep, a static lock-order checker.
+> On 24-12-2026 15:36, Srivatsa S. Bhat wrote:
+>> On Tue, Dec 22, 2026 at 03:05:43PM +0100, Julia Lawall wrote:
+>>>
+>>>
+>>> On Tue, 22 Dec 2026, Prasanna Kumar T S M wrote:
+>>>
+>>>>
+>>>>
+>>>> On 15-12-2026 12:54, Julia Lawall wrote:
+>>>>>
+>>>>>
+>>>>> On Mon, 14 Dec 2026, Prasanna Kumar T S M wrote:
+>>>>>
+>> [...]
+>>>>>
+>>>>> Hello,
+>>>>>
+>>>>> What is all of the python code doing?  In particular, I wonder why you
+>>>>> need to use python to check for NULL.  And can't you use regexps in 
+>>>>> the
+>>>>> matching rule to take care of the various endswiths, etc?
+>>>>
+>>>> Thanks for taking the time to look into this, much appreciated.
+>>>>
+>>>> Python is not required for NULL check, it is used for
+>>>> coccilib.report.print_report in report mode. But Python is not strictly
+>>>> required.
+>>>>
+>>>> I used regexps in v1, as Nicolas pointed out it was very slow. 
+>>>> Moving away
+>>>> from regexps led to 60x reduction in time required for running this 
+>>>> script.
+>>>>
+>>>> Is Python usage not preferred for this? If so, I can redo this. I 
+>>>> would like
+>>>> to understand whether this cocci check is useful.
+>>>
+>>> It's not really in the spirit of Coccinelle to match code as strings 
+>>> using
+>>> python.  But you have a lot of relationships between different things 
+>>> and
+>>> special cases.  I think that doing anything different than what you have
+>>> done would lead to a lot of rules and a lot of redundant endswith calls.
+>>> I think that overall, what you have is probably the best one can do.
+>>>
+>>
+>> Great to see the convergence on the approach for this patch! I have 
+>> tested it
+>> with my series [1] and the coccinelle script flags the same issues 
+>> that the
+>> series aims to fix and in addition, the two predown state names (arm/ 
+>> bl:predown
+>> and kernel/nohz:predown) that I decided to leave as is for now. I'll 
+>> add my
+>> Tested-by to this patch.
 > 
-> Fixes: 41794f190780 ("ftrace: Added ftrace_func_mapper for function probe triggers")
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
-
-This also looks good to me.
-
-Reviewed-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-
-Thanks!
-
-> ---
->  kernel/trace/ftrace.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> Yes, the idea of this script came out of the series mentioned in [1].
 > 
-> diff --git a/kernel/trace/ftrace.c b/kernel/trace/ftrace.c
-> index f2cc36186182a..eaa492efce48a 100644
-> --- a/kernel/trace/ftrace.c
-> +++ b/kernel/trace/ftrace.c
-> @@ -5459,7 +5459,7 @@ void free_ftrace_func_mapper(struct ftrace_func_mapper *mapper,
->  			hhd = &mapper->hash.buckets[i];
->  			hlist_for_each_entry(entry, hhd, hlist) {
->  				map = (struct ftrace_func_map *)entry;
-> -				free_func(map);
-> +				free_func(map->data);
->  			}
->  		}
->  	}
-> -- 
-> 2.53.0
+>>
+>> Regarding Prasanna's query on "whether this cocci check is useful", I 
+>> believe
+>> that the motivation for this coccinelle script was based on this 
+>> series [1]
+>> which identified and addressed CPU hotplug callback name vs state 
+>> mismatches
+>> across the tree. I had originally used AI to identify such mismatches, 
+>> but it is
+>> certainly good to have a non-AI based script to re-check the tree for 
+>> mismatches
+>> later (say after the current merge window is over). So, I think this 
+>> script is a
+>> useful addition and I'd vote to keep it.
+>>
+>> [1]. https://lore.kernel.org/all/20261208-fix-cpuhp-state-names-v2-0- 
+>> c358f263e6de@csail.mit.edu/
+>>
+>> Regards,
+>> Srivatsa
 > 
->
+> Thanks for your testing and tested-by.
+> 
+> I think this is in a good state now and can be merged.
+> 
 
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+I just realized that this got merged. Apologize for the noise.
 
+Thanks for merging it.
