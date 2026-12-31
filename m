@@ -1,58 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.242
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798738740;
-	b=2NLn2OsIV6ld/VPeYyIKuB+ElZZhrG09zfnLNwZ+iYFQUMJA98OFfO80/bPoTAJH8Wkw
-	 3WBWQVBrragOtjE9EvpNjJ2Vt0W3CxdjpH8Ly6mbZ16HPdPMWzfDlExTHuFmlK1N/QTen
-	 xuhKg+3ejyvb7M24ac1uOz+TJDd8UF2BKGWeq3GgIHWDnHGQdaCvVK+IOT4Zgqri/+J6d
-	 LwawILK1rcBYmX+70ShK4LaXqyyzbzCNIfN4iiDvi5WVmSffPQ8fjXbVvp1hYjG5yo3IV
-	 L6Qo50iZvsN109wv0XPT1LAD+H8QOTAZe+4dG4AAbiswb0IYVj2vE1qc3s34MFhPZrA==
+	t=1798738749;
+	b=Q3GF8UtrVfRTI7g6oj1JGW5NNIp/wU37hGseHCnXbpqzl2mp8AubHYuPoxe7gTR9bBRx
+	 bjzHJ+t5QHMHnpBTpkNmdQ3oUXcBJlsUxhW1WayUpuwXHU7ywy6rvh1eEBs0zDyNn6V2r
+	 B3d0NrbZPlMu5lHHIbbNa1KPPRhp9nP8bzKejtApNgZR/MVVWWW/TxJQK1U6xt/DNYuUE
+	 mD3L98ddeQX+6n5UYHViOb6oVgzDWyIhgBYsiT3eSYCJs1hbI4w9qhTYoHtn70pTq318u
+	 fFBUHdF53S5VlRzHjSCCAeGis/J370IZWjKXsH7lS3MVSzOw1zkuMNUOMVhnk9i0ypw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798738740;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ed9n+Rnt0A7dtQvC2XhaH3Y2kMuFQ8rRQUlhT7ivn8k=;
-	b=kPocwN5hhYqnzQ4MRXwbP5EFc+7+vW+y2Bqs5mPwnefe4rdDBSl9o4L9cW1pL5gpp8eU
-	 pTzRxF5kV+sGRazw8bOQ3L/CKL5AhokEnyI5I2ac40Lc4niApuUeMZqQ2K3HXgl21ZHD3
-	 hxtor7KXQ1DBRvcRoCdtMkYxz1Elh2koM02i2eYU14msC1dX1Fq3M8Svmsos5kQVQBglI
-	 69u3Hib8ZNgbxptcVdYd3Hywea3cKn3PQbr/aGZggCYzqjm1mCtDJj9qwM3cb8Wo5NFOb
-	 oKlL8H78UXCkhN0Qa0H1wmCE9bE/J+VUCug610FHMvQg7ivooTcMHyJnwH19y+i9+vw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798738749;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=HwTTQUBeUjZ4nMok6cihlh0nj6Y4lsFlfgjC6WgqNpY=;
+	b=kHt92trqVaP/MtY5w0QR8VNtaWGu0LOyRUw0ebFTfZvMsNEBPw9VeYThC2Hl3V8JGGKs
+	 amOxfDJwPxTkzf6nJB4b5d5Ug707+ZHaDyRmz81uQK/hiQY+9LcYGUioSKL+WFs6yf58c
+	 b+SdglQsMqhchKjsU7T7RG1Fwr5hX1GAzQ3J0CaTC9lSArnfQpWGCaIP+aLmB7hyocmPb
+	 AA0E7lpXc+oUA6TderJUDN96n/LO3c5qYM+44YUNFVqEAK7oD00AFz8k80W3bYs36v5d5
+	 mXMqR94MaAg65Mo/14CO7EH5iuAFMl//Nzk6/rG3WWKhWwVNbzhcXVlyvkBqrOG2/FQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DD4KVoKF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Sdmvgdbm;
+	arc=none smtp.remote-ip=91.218.175.242
+Received: from out-242.mta0.migadu.com (out-242.mta0.migadu.com [91.218.175.242])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14248606A683;
-	Thu, 31 Dec 2026 17:38:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A91AA606A684
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 17:39:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A91AA606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DD4KVoKF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7540B1F000C4;
-	Thu, 31 Dec 2026 17:38:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798738739;
-	bh=Ed9n+Rnt0A7dtQvC2XhaH3Y2kMuFQ8rRQUlhT7ivn8k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DD4KVoKFojS8TvUAK4nHL24+Kyil8eGOm9tN2h9HQaOBWf/VISlaShQIjIwHDpuYz
-	 lInggVBwrGdQNjs9SVzsR2jxKBi5YHWFX0jjOChif24EkljFe8WFA2qh3kpjaGBrOY
-	 G2WyQPyJKbnajI8/RcbtRGn7SAZKw+B5t7fvtc/pWi6+qYu9KUolCoMzXqq0o6TXUl
-	 uy9/7ycFkd91v+LnYOCtLFV+A5U7W/zppNIKSia+8ZqJu2WG9PiHv6fdlI/KeQk979
-	 npTqMjQ+FtvbDpmE1+axppiZ+w0SfnYXx2E80WmmNm07bVKVG7flsamrU9xQt1HOlw
-	 +jpxYTN0quoJw==
-Date: Thu, 31 Dec 2026 11:38:54 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Luka Gejak <luka.gejak@linux.dev>
-Cc: David Collins <david.collins@oss.qualcomm.com>,
-	Abel Vesa <abelvesa@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Trijal Saha <trijalsaha2012@gmail.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	Stephen Boyd <sboyd@kernel.org>, devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 1/4] dt-bindings: spmi: Allow controllers without
- registers
-Message-ID: <179873873369.529969.6925330492871999182.robh@kernel.org>
-References: <20261231120937.36072-1-luka.gejak@linux.dev>
- <20261231120937.36072-2-luka.gejak@linux.dev>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Sdmvgdbm
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=uudvwFWRxAP1cMV2NIsfdDNGOQBgf/i9Vu5sRxpNpak=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798738745; v=1; x=1799343545;
+ b=Sdmvgdbm72Bab86svj6jqqWpC7y2S6qDPNlU4nxD/+j0XmH8GBM43nOaax/hcdrSS1ZmAQgb
+ 2nk4t+tRYYBQ22/oqUK5TZe0BVtDgWLVwuDcOjfACzkNAqGaSrNKAA4aiKHvXB/M4PkOu7L4KOb
+ ks3N/8ZxomveE84SVwXKQqYQ=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 39cae478ff7b903e;
+	Thu, 31 Dec 2026 17:39:05 +0000
+X-Mizu-Trace-ID: 39cae478ff7b903e
+X-Migadu-Flow: FLOW_OUT
+From: Muhammad Bilal <muhammad.bilal@linux.dev>
+To: hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com
+Cc: jorge.lopez2@hp.com,
+	meatuni001@gmail.com,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Muhammad Bilal <muhammad.bilal@linux.dev>
+Subject: [PATCH] MAINTAINERS, mailmap: update Muhammad Bilal's email address
+Date: Fri,  1 Jan 2027 03:22:58 +0500
+Message-ID: <20261231222258.78200-1-muhammad.bilal@linux.dev>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,34 +67,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261231120937.36072-2-luka.gejak@linux.dev>
+Content-Transfer-Encoding: 8bit
 
+I now use my linux.dev address for kernel work. Update the HP BIOSCFG
+entry and map the old address to the new one.
 
-On Thu, 31 Dec 2026 13:09:28 +0100, Luka Gejak wrote:
-> An SPMI controller that drives the bus through GPIOs has no registers,
-> so its node has no unit address. Allow such node names and move the
-> reg requirement to the three Qualcomm bindings that rely on it.
-> 
-> Explicitly allow device specific properties on the child nodes so
-> their own bindings can describe them.
-> 
-> Co-developed-by: Trijal Saha <trijalsaha2012@gmail.com>
-> Signed-off-by: Trijal Saha <trijalsaha2012@gmail.com>
-> Signed-off-by: Luka Gejak <luka.gejak@linux.dev>
-> ---
-> Changes in v2:
-> - New patch to allow controllers without registers while keeping reg
->   mandatory for the existing controllers.
-> - Explicitly allow device specific properties on SPMI child nodes.
-> 
->  .../devicetree/bindings/spmi/qcom,glymur-spmi-pmic-arb.yaml  | 3 +++
->  .../devicetree/bindings/spmi/qcom,spmi-pmic-arb.yaml         | 1 +
->  .../bindings/spmi/qcom,x1e80100-spmi-pmic-arb.yaml           | 3 +++
->  Documentation/devicetree/bindings/spmi/spmi.yaml             | 5 ++---
->  4 files changed, 9 insertions(+), 3 deletions(-)
-> 
+Signed-off-by: Muhammad Bilal <muhammad.bilal@linux.dev>
+---
+ .mailmap    | 1 +
+ MAINTAINERS | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+diff --git a/.mailmap b/.mailmap
+index d64d3af09c10..bfa4658f36ab 100644
+--- a/.mailmap
++++ b/.mailmap
+@@ -776,6 +776,7 @@ Morten Welinder <terra@gnome.org>
+ Morten Welinder <welinder@anemone.rentec.com>
+ Morten Welinder <welinder@darter.rentec.com>
+ Morten Welinder <welinder@troll.com>
++Muhammad Bilal <muhammad.bilal@linux.dev> <meatuni001@gmail.com>
+ Muhammad Usama Anjum <usama.anjum@arm.com> <musamaanjum@gmail.com>
+ Muhammad Usama Anjum <usama.anjum@arm.com> <usama.anjum@collabora.com>
+ Mukesh Ojha <quic_mojha@quicinc.com> <mojha@codeaurora.org>
+diff --git a/MAINTAINERS b/MAINTAINERS
+index f5e41ccacbdb..8cc74ce97145 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -12327,7 +12327,7 @@ F:	drivers/hwmon/honor-fmi.c
+ 
+ HP BIOSCFG DRIVER
+ M:	Jorge Lopez <jorge.lopez2@hp.com>
+-R:	Muhammad Bilal <meatuni001@gmail.com>
++R:	Muhammad Bilal <muhammad.bilal@linux.dev>
+ L:	platform-driver-x86@vger.kernel.org
+ S:	Maintained
+ F:	drivers/platform/x86/hp/hp-bioscfg/
+-- 
+2.98.0
 
