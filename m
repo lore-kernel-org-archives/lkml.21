@@ -1,66 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=63.250.43.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798692327;
-	b=UJyN7PtlIKwrIoJ2D+dvFFyVDeWnkUxM1Lm9kv3YiG6DfTtB0/2/wJ8igoOtCwDgYRH6
-	 6U2rK9L9eoW+ow26zYRdnrz4m96NTSakDxeOu9KQ1r96sC8nVfAX8tjKYFVaL9FuHZGnu
-	 Oes/b7XMCcMqcptTYWfSlSoux85NVg8GRaYlApvWnc6M9/ReV8wTmqBapJ7uZ1UKQQYYP
-	 gXLqi3PVyq6TkrmWx+dqEUeVLpNP8AToiQpd9x/Ex4NSwtWqngACPtlblk6zL6joz7kqC
-	 gJQXg0rXQvMvkbQd9pZOvYmZnH8wC1NATbRexfkJI6yeGY5jEiwW1RbYFRtlrdcSB2g==
+	t=1798692442;
+	b=UEFfskkYVD6rap0JvgxI0/SmKgzfEVixTrf+l1ro4gqFL1JFv9VQK2HMB8rf8nRdRgK2
+	 Lmq6MlthAkU1VhKGOkg9u2TVXOkejlkTUtXGvCFNWVOPrjDI72kjd0sIrESqPVL4Dc/h0
+	 sKyDuAtopWqsiPMXsX7JOIcu/Wa7xmi6D+AqXuA1K8GHpGlVzz85mbLIBuxyZ5+SWJpjA
+	 QXKbsGNfSaTmU7aJ9a5anJ2c3WpxzFa5WPaDCRD5xWMQLkPWdItTwyTlDIymNVfgQWrEe
+	 UsJB9Uq+owntk21dxER2WtW4O84y1QVbc7/ieh3VgUKSAj/sE8h/sx7IydDLZJS720A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798692327;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Envelope-From;
-	bh=uMGkF5DmVKGG1KM4MU3WH1XE8LdRWI6/KG2YnXjZauk=;
-	b=BkCfjgzA7WKWCiQLZ/VVRse5hx2xCqFkgGNm15HQZ8taX2yR2Cz1CH+zXypMX5CphhfY
-	 wGcnsm8z2QlRVL/AQT7srfIyd3z50h0aRYHjPridgeUfloLaoxk5LaVgSm6N51PqyG1nb
-	 tSmfseUBOlJRMEcjk0LR0eousGsAt9N+7qfIo9uaYm/c7cb2+r1x3rwkY6PiH5nKs9DwU
-	 p3vVVFHYB676aLhfZmsMqx83YMEU6AN51C1oiN+y3O5sjEEH0NU4ii6J40uESN88CHYm/
-	 CEZpvJmZe1EQJc45iTycFFKZb7mSKw+ZLGlOKjK8Z05eaVFEVXYrDNpSC0awNSOfaZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798692442;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=e0Y0ouk/cLZgZ0f4T5Zv/a0siP1QjNXhK+rWVn4U91k=;
+	b=l8CtxRT29BdMdQcZTsusqeDm2RyVkJq6jevCHhteqURjlSGLWJkun/AKnFH9F9aqrixP
+	 kn/RWgS/tHwotP+7Pekp/PGc/69XoY3Imi+llPAVv2WkFowxCTT/QyVIXlqIO4ro39Gae
+	 iBvPMu6+IB/NsCPC41cCC9NcacLMWgV5HpSdKK17KWkQB5gE38ri9Pri5LTFwiYOGqBnv
+	 tJvGEtjQYPZzih2u2f4hTlc4cUpXwfODQdPsE8ig5IztVeSnoo1IcWsRn7NtyReJsTGhU
+	 J7Wvuw4UIgiZMIZb1eOqxl6n4U8j7NDQ0lXpe96TA7u4f9DtFNkE6cs82qY9JHb4jTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=eltavine.com;
-	spf=pass smtp.mailfrom=eltavine.com;
-	arc=none smtp.remote-ip=63.250.43.108
-Received: from out-2uec-a108.jellyfish.systems (out-2uec-a108.jellyfish.systems [63.250.43.108])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=fXkboaXE;
+	arc=none smtp.remote-ip=109.224.244.28
+Received: from mail-24428.protonmail.ch (mail-24428.protonmail.ch [109.224.244.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8BA8606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 04:45:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8BA8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=eltavine.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=eltavine.com
-Received: from localhost.localdomain (unknown [185.220.236.198])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA512)
-	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4k0Drm3H9pz2x9B;
-	Thu, 31 Dec 2026 04:45:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=eltavine.com;
-	s=spacemail; t=1798692317;
-	bh=uMGkF5DmVKGG1KM4MU3WH1XE8LdRWI6/KG2YnXjZauk=;
-	h=From:To:Cc:Subject:Date:From;
-	b=tVLMm6vJMIi9h6pxHzAvxQ33C4kLLuoHAvPlvW3Lg6Dzugu5JDFZ6Nw8mq2Er+BL8
-	 tjDCzfUVGOApeZAK/P6sq3F7H7AzRydDdqi08V7jxM9/isrbEC4R/zLQINFvaN/gEt
-	 2UENfQlEauUfo8RXITKRxmhr7A27EAW8iUaYL5qQtP44pxSVhiNt1cl+VhHgIWFzJT
-	 jklQv5QU4W09wpBPpX6Agt6Z1Cv4o08W1VeGcSLqK4zfc76hVlPISh3EZFnU+/ScZG
-	 SgCG/FD8Ys6rPnw9O32SHyItjejgX1A6xDJu4NGYzVvfTeaRA+FQ8e0CJBt35Efp5v
-	 dQIAqKMBzEGNQ==
-From: eltavine <me@eltavine.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>
-Cc: Robin Murphy <robin.murphy@arm.com>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	iommu@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] iommufd: Drop viommu refcount after unlocking in veventq destroy
-Date: Thu, 31 Dec 2026 12:45:08 +0800
-Message-ID: <20261231044508.58439-1-me@eltavine.com>
-X-Mailer: git-send-email 2.56.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 473DA606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 04:47:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 473DA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=fXkboaXE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798692439; x=1798951639;
+	bh=e0Y0ouk/cLZgZ0f4T5Zv/a0siP1QjNXhK+rWVn4U91k=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=fXkboaXE13vhBtHFaH5oz1dpGOdOIpHTO2mOpaWn5yHGXQeRwBKgIkDxxMnr8B8Wj
+	 hEcTyrp9geWc+wzxPPK4RcslHsNlU+ilDhDqlxm8NMekIuxsv51Q6PVJ87Ms5/rBgr
+	 On5BVCpeiBCHMHmezMyN554s9+1/J1y5rDBkg3MKczH3LZzk2Ru+JAWe32liaMGhUK
+	 Bu2J9zp76niEfEDYYjp3gDsY/0XpRupT3cWWayQtvdhI205KLq20K15rd+FtsT6xab
+	 PGmB97jWUurQJ3deZMZn5696iZvyvdyyk1aahqmaIgqKZX2135NqM4IOP+tfKds3er
+	 ClVj1RWIWvN9w==
+Date: Thu, 31 Dec 2026 04:47:16 +0000
+To: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+From: Turritopsis Dohrnii Teo En Ming <teo.en.ming@protonmail.com>
+Cc: "ceo@teo-en-ming-corp.com" <ceo@teo-en-ming-corp.com>
+Subject: New "BunkerBuster" Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules
+Message-ID: <xGpz-PpAYSQW74yb5EAPQwwUBiRnzDS6n__oPDaMUJiq6PkBdIOg8fGd4wff40rhh-r_0aB0i-6aqr9WwLaDhIPJXMMFBtfTx37_jh_qEAQ=@protonmail.com>
+Feedback-ID: 39510961:user:proton
+X-Pm-Message-ID: bb2d5e2615959a9fa664259e89757c44e821f624
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,110 +61,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Envelope-From: me@eltavine.com
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Destroying a vEVENTQ concurrently with its parent vIOMMU can trigger a
-slab-use-after-free on struct iommufd_viommu:
+Subject: New "BunkerBuster" Linux Kernel Flaw Lets Attackers Reach Services=
+ Blocked by IPv6 Firewall Rules
 
-  BUG: KASAN: slab-use-after-free in up_write+0x5a0/0x7b0
-  Read of size 8 at addr fff0000003c41cf0 by task kunit_try_catch/51
-  Call trace:
-   up_write+0x5a0/0x7b0
-   iommufd_veventq_destroy+0x60/0x8c
-   iommufd_object_remove+0x1b0/0x360
-  Freed by task 52:
-   kfree+0x2b0/0x480
-   iommufd_object_remove+0x1b8/0x360
+Good day from Singapore,
 
-iommufd_veventq_destroy() acquires viommu->veventqs_rwsem, calls
-iommufd_veventq_abort(), and releases viommu->veventqs_rwsem. However,
-iommufd_veventq_abort() decrements viommu->obj.users before calling
-list_del(&veventq->node) and before iommufd_veventq_destroy() unlocks
-viommu->veventqs_rwsem. Once viommu->obj.users drops to 1, a concurrent
-IOMMU_DESTROY on the vIOMMU can free viommu while it is still accessed.
+Here is an article which I would like to share.
 
-Move the locked list cleanup into __iommufd_veventq_abort(). Have
-iommufd_veventq_destroy() drop viommu->obj.users only after unlocking
-viommu->veventqs_rwsem, and keep iommufd_veventq_abort() dropping
-viommu->obj.users after list_del() (where iommufd_veventq_alloc() still
-holds a reference on viommu).
+Article: New "BunkerBuster" Linux Kernel Flaw Lets Attackers Reach Services=
+ Blocked by IPv6 Firewall Rules
+Link: https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-=
+lets.html?m=3D1
+Date of article: 29 Dec 2026
 
-Fixes: e36ba5ab808e ("iommufd: Add IOMMUFD_OBJ_VEVENTQ and IOMMUFD_CMD_VEVENTQ_ALLOC")
-Cc: stable@vger.kernel.org
-Signed-off-by: eltavine <me@eltavine.com>
-Reviewed-by: Nicolin Chen <nicolinc@nvidia.com>
----
-Changes in v2:
-- Drop the unnecessary eventq local variable in
-  iommufd_veventq_abort() and iommufd_veventq_destroy(),
-  as suggested by Nicolin Chen.
-- Collect Nicolin Chen's Reviewed-by tag.
+Thank you.
 
-Link to v1:
-https://lore.kernel.org/r/20261213150706.13536-1-me@eltavine.com
+Regards,
 
- drivers/iommu/iommufd/eventq.c | 27 +++++++++++++++++----------
- 1 file changed, 17 insertions(+), 10 deletions(-)
+Mr. Turritopsis Dohrnii Teo En Ming
+Targeted Individuals Singapore
+Government-Induced Schizophrenia, Government-Induced Health and Medical Pro=
+blems (aka Slow Kill), and Government-Induced Extreme Poverty for the Past =
+20 Years (Government Persecution)
+Why is the Government SOOO ADAMANT, INSISTENT AND PERSISTENT about maintain=
+ing Absolute and Total CONTROL over all of my Android (Linux) phones for th=
+e past 20 years???
+31st December 2026 Thursday 12.44 pm Singapore Time
 
-diff --git a/drivers/iommu/iommufd/eventq.c b/drivers/iommu/iommufd/eventq.c
-index 3c3282fd5b..8726274ed8 100644
---- a/drivers/iommu/iommufd/eventq.c
-+++ b/drivers/iommu/iommufd/eventq.c
-@@ -225,15 +225,12 @@ static ssize_t iommufd_fault_fops_write(struct file *filep, const char __user *b
- 
- /* IOMMUFD_OBJ_VEVENTQ Functions */
- 
--void iommufd_veventq_abort(struct iommufd_object *obj)
-+static void __iommufd_veventq_abort(struct iommufd_veventq *veventq)
- {
--	struct iommufd_eventq *eventq =
--		container_of(obj, struct iommufd_eventq, obj);
--	struct iommufd_veventq *veventq = eventq_to_veventq(eventq);
--	struct iommufd_viommu *viommu = veventq->viommu;
-+	struct iommufd_eventq *eventq = &veventq->common;
- 	struct iommufd_vevent *cur, *next;
- 
--	lockdep_assert_held_write(&viommu->veventqs_rwsem);
-+	lockdep_assert_held_write(&veventq->viommu->veventqs_rwsem);
- 
- 	list_for_each_entry_safe(cur, next, &eventq->deliver, node) {
- 		list_del(&cur->node);
-@@ -241,18 +238,28 @@ void iommufd_veventq_abort(struct iommufd_object *obj)
- 			kfree(cur);
- 	}
- 
--	refcount_dec(&viommu->obj.users);
- 	list_del(&veventq->node);
- }
- 
-+void iommufd_veventq_abort(struct iommufd_object *obj)
-+{
-+	struct iommufd_veventq *veventq = eventq_to_veventq(
-+		container_of(obj, struct iommufd_eventq, obj));
-+
-+	__iommufd_veventq_abort(veventq);
-+	refcount_dec(&veventq->viommu->obj.users);
-+}
-+
- void iommufd_veventq_destroy(struct iommufd_object *obj)
- {
- 	struct iommufd_veventq *veventq = eventq_to_veventq(
- 		container_of(obj, struct iommufd_eventq, obj));
-+	struct iommufd_viommu *viommu = veventq->viommu;
- 
--	down_write(&veventq->viommu->veventqs_rwsem);
--	iommufd_veventq_abort(obj);
--	up_write(&veventq->viommu->veventqs_rwsem);
-+	down_write(&viommu->veventqs_rwsem);
-+	__iommufd_veventq_abort(veventq);
-+	up_write(&viommu->veventqs_rwsem);
-+	refcount_dec(&viommu->obj.users);
- }
- 
- static struct iommufd_vevent *
 
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
--- 
-2.43.0
+
+
 
