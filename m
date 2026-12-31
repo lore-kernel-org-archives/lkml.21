@@ -1,47 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798702301;
-	b=fmp2in2XCRVrs2Z7c7AgQ4+Lw/Cr98ERGt0I5GqTgbSnBH4YEw897D8x/AkJbe2BAlWm
-	 b5db1MI8XiEWWxhvFK3tano5t5L4WqtnAEt6zDpdn8fTPml5Et9zJqHCzeGkTJYhwF30f
-	 XSC/5pSS4voTxEPNLn3uEOzjxro86ciIQwwFjAu3LAIsyhE6DvzYamwSUr7tvcuCWIOeE
-	 vuLKlllYl0125RB5wbU7HpAXw0q0VwA7+se+BXVy167Rsb5w88sK6ttlAwvG1P2HmBO30
-	 DfwEFV5pq/lmbM8hJHbhiFtfCZiB9V85iSTUcPtIuJtE5iouiR2IF+MgYJvMBLLpHgg==
+	t=1798702304;
+	b=q1CfP3h4QNNqrt33272lqQ6G/rszbGTWiAZFzfXljGz8Gik1yPFMB+8VQvydPLEPf8om
+	 lvimhi/s/a/1CqRu98pwCqH5fbMvzws/uPKQzqZp2SAL+5BDoWKCtcTgTjxDBaiI2mNvY
+	 vynU21UYJLgAZbEf5yD9WsAlwsPZi5kDkeKSmFGhd+nnNO5P+t9yHZJao1svtSiajBThd
+	 TY6xbjZMCEuMzlCUb0lw6TRMzVF9fOlfGKX3Zh9rUFN0w70uNWzKQt9NCHwVJ9ZD1QU27
+	 Hxr8YYPUfOb8A95b8HDrc/9acUFNayJJxVYF3j1W7FRV63zhS4XJtTtRVqP704SiAcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798702301;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=g93nHv98sSOsdpcVLypWObvdMSAo2LJWTTOB0qgmd9k=;
-	b=Hves7zh/Qf8Lfs0eaPxT1CAYRni/uTuzmOwvOJ/7EOZZzZjpCCIQZEQMmYGa4dcocfI7
-	 Bevhb0ccxQ6W3uumUueUnGgnO5YFCIpWhGQM+YX51HmjP7qgARLxMXUzePjA4PSwMe3K3
-	 h5dWQPvNxBae20kVQsysGFZH6u7rqhI41S7W/SO1Hlbtmx7LSCq0ZgW+VO80gYxLnltLc
-	 6N/jKaXcsRBRLu7bTp3V/O+oYQydokPhENqQCrk1tgQVO32i4vysclPOHCpBKZfw/x28C
-	 7kmAsjf/QM3ezHUApMJCP11j+VXnkWvnmPZFjHaf81W1jM/shojpXpjQTydkhlqtWYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798702304;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=b9EYajnO7D+e9pUra5VTxronDECezDPGTQr4Ub+BKVE=;
+	b=VSqhthUN23EkcdhSUBxWV1q6EcILAlG/8Iovq/C4vvsoGBHELLQDbUCxm26PODc6Ebqp
+	 fh1qAZxFaj3wQZBGNk/TLXnTnRX8nr08gPOsvNMiT0RaN+BUBzXkBNuhHdDDeCWVZGzy+
+	 P7SPkgx6bk0Kk/sgHaG2QV6NP1nMIFnWGjYXV6FYHaJqZI0djcC4vrNANTPhobs91k7YV
+	 KXpxRZi7D1ifYEAyxLNjlWiyibu1BSbLS+YLoWaiCncXgEbeFR/7T4FtAaS12ctgEDzBg
+	 j3yKlTuDNzgKLtxEQ5KoVZN4dvQj1dClttPMVCaZVjkvNymNn7ybxfXgGeBUcLL/Ggw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fptD1bM8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F74D606A31F;
-	Thu, 31 Dec 2026 07:31:41 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fptD1bM8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15CF51F000DA;
-	Thu, 31 Dec 2026 07:31:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798702301;
-	bh=g93nHv98sSOsdpcVLypWObvdMSAo2LJWTTOB0qgmd9k=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=fptD1bM8nmeoN1gsQFQPG/6VTJeU/lJSS64GpxoDRXwdSIaxX+h+Gfm1hxFrPk/FI
-	 6XJbRVYxmPpuKoBp+RJoehDLDVZ7aRVhMlbtKWSlFMood5TlN5YE6P6HbGklvelYiT
-	 Kgoymq3sztcgDy4LQ7UofPJzSjjPDga0UX9D5YRrNQd6QOqS6p2BZm4dwB/Lzb3GKz
-	 AscibWPewU+oEewFMs/vNDv5w4DTX6CurJ9D28HNxWT1xsA/jt23S9O/22s7cPhLSQ
-	 jWsl9tUjECHVi0rpWCCXgShCm/HxSo7a6USb4dFvwJl1BEbWDnpCvVC5pg9Y32wcey
-	 InxlXsxDozlIw==
-Message-ID: <ee6101a3-29fc-4d31-bac8-cd7743875d5e@kernel.org>
-Date: Thu, 31 Dec 2026 08:31:33 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 041BC606A690
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 07:31:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 041BC606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e0aee413c2so2780339b3a.2
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 23:31:42 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798702302; x=1799307102;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=b9EYajnO7D+e9pUra5VTxronDECezDPGTQr4Ub+BKVE=;
+        b=q/90DT4n1PpCOS03le/QZLKYDaT36+Yl9rMFK9RL1wAY6MO2pfB5sI9vwcNS4f2MdL
+         zPIWf0vj8MJs83tW9O/ZaiooP/GSUOURQnq13u2bx0W2zaVGOZDsF+Wt0UJ+C6XigHyB
+         F5YsBCxLDCiKNRsC7TUvh9wy1U8r9amPcWlH+sy+5VIv+Hp5B0uJc1EwK/uvuNsD54+Z
+         jvcY3nUsdxYsl7V+9q1Wl0p+j3WW0dIoT9CZDZGbQGP37cz6nThtL3GfbAORB9AxE8l1
+         QGRrLOz3h4sxXdXtkR2ihToHXkCDXm2GtACRQxXZkpIzPT158R0m733ZpsEoPEy2fxsd
+         kWRw==
+X-Forwarded-Encrypted: i=1; AL+hErFtmAAxmqZaL2NgZ8rOTRl7jY5v7ottrORyjRoCZuLHFjcZMx7z5/HmvDHCOXVv5gt3/TcpSU4B4g3opFM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE/pH8u/yi6OL40X1QNHQwvmxRYfavqou9dv7/ppN0tE+wwx4d1
+	o0pKzYtN27uHBJlI7uaIS3r1CNCCiBu7heviV3dZI2vdu+HL7WELkh7l
+X-Gm-Gg: AZFdTZd1iNWnSrelEJRcemMe/M0O/U1YOjtbUq/imq5DjNPoPYyZfhZ8H9p0jDvrzy7
+	S7SNs8qKyuV1hTXKp+tbCbAsyDg8GWx4K0GovdU5Efp+icEe4AI9iysPw/Jso7qCzweUFHhJYp5
+	lCN5nUXAeCiaZM1JnPPWSNHSNREEZVbNyPL/hco1Xe8P+dSrXJuZ/6dHMpm1dPpKQYC3WqE3DDO
+	ibz4Okf0cm2EgWuKnwOT3h7GrpnA+LDnbtwr23a5uZ+Mvfjvhj/80A8G6qk1VjAPyIBVZ9Fail3
+	pSSf9BZgID408tT9dSkRQJAeS6Oi/rK/v/NJbYbQc5Xfnlti/HPjcJaKLXtnKmbcgQfr0IBy+ja
+	qctsclXw0lWlgtCI7qiu9shRiiUBHvh3eoZnPvp4HjYbpJhLufu/jLknfh9G7nL7ii7Acr25Hct
+	2zjYyNvX9ChGO4A4zNGjoEn4t+kR2+CeG2706piWsTd5st1wKD+nB8x/vnlB4nPNzut1LvX5PK1
+	fFf7Q9GfzTXrGQRtvH3KA1zjZaOCJ9nLS093YlouzZxkqaz2oX4qQVqirQAETqhAgNV0yIzwlgW
+	7UHqHueaRlzac7Udw8OJnvZYlMOkE8Py6mlejthTLZUoBhqcPmIE6H/cw8hV0tVQqZBSkPPqX32
+	R
+X-Received: by 2002:a17:90b:55ce:b0:3bb:fba6:90e5 with SMTP id 98e67ed59e1d1-3bbfba69261mr15855783a91.21.1798702301946;
+        Wed, 30 Dec 2026 23:31:41 -0800 (PST)
+Received: from localhost.localdomain ([134.195.101.30])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd176597dsm45676663a91.11.2026.12.30.23.31.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 23:31:41 -0800 (PST)
+From: Hongyu Xie <xiehongyu1@kylinos.cn>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Kees Cook <kees@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Juergen Gross <jgross@suse.com>,
+	Tony Luck <tony.luck@intel.com>,
+	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Tejun Heo <tj@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-watchdog@vger.kernel.org,
+	kvmarm@lists.linux.dev,
+	virtualization@lists.linux.dev,
+	linux-perf-users@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	rcu@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hongyu Xie <xiehongyu1@kylinos.cn>
+Subject: [PATCH v5 2/7] arm64: paravirt: implement kvm_check_and_clear_guest_paused() via PV_TIME_ST
+Date: Thu, 31 Dec 2026 15:31:06 +0800
+Message-Id: <20261231073111.22366-3-xiehongyu1@kylinos.cn>
+X-Mailer: git-send-email 2.32.0
+In-Reply-To: <20261231073111.22366-1-xiehongyu1@kylinos.cn>
+References: <20261231073111.22366-1-xiehongyu1@kylinos.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,70 +115,830 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v2 2/5] dt-bindings: perf: Add Power10 PMU example
-To: Shivani Nittor <shivani@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org
-Cc: devicetree@vger.kernel.org, mpe@ellerman.id.au, npiggin@gmail.com,
- maddy@linux.ibm.com, chleroy@kernel.org, ritesh.list@gmail.com,
- sshegde@linux.ibm.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, linux-kernel@vger.kernel.org, atrajeev@linux.ibm.com
-References: <20261230091413.516195-1-shivani@linux.ibm.com>
- <20261230091413.516195-3-shivani@linux.ibm.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261230091413.516195-3-shivani@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 30/12/2026 10:14, Shivani Nittor wrote:
-> Add a Device Tree example to the IBM Power PMU binding to
-> illustrate how PMU information can be described for a Power10
-> processor.
+On arm64 virtualized guests, arch/arm64 falls back to
+asm-generic/kvm_para.h where kvm_check_and_clear_guest_paused() always
+returns false. When a VM or vCPU experiences severe host CPU starvation
+or VM-wide suspension, guest stall detectors can emit false-positive
+softlockup, hardlockup, RCU CPU stall, or workqueue stall warnings upon
+resume.
 
-Since when this is a separate commit?
+Provide standalone arch/arm64/include/uapi/asm/kvm_para.h and
+arch/arm64/include/asm/kvm_para.h headers, and implement
+kvm_check_and_clear_guest_paused() in arch/arm64/kernel/paravirt.c under
+CONFIG_PARAVIRT when SMCCC PV_TIME_ST is active (pv_time_active):
 
-Best regards,
-Krzysztof
+- Initialize per-CPU stolen-time baselines before publishing reg->kaddr
+  under raw_spin_lock_irqsave() during CPU online (and unpublish via RCU
+  before teardown) so hotplug IRQs cannot observe lifetime steal time
+  against a zero baseline, and sample (stolen_time, monotonic_ns) pairs
+  consistently across mid-sample host preemptions.
+- Cap the active pause threshold against the shortest enabled lockup,
+  RCU CPU stall (rcu_jiffies_till_stall_check() / 2), and workqueue
+  watchdog (wq_watchdog_thresh_secs() / 2) timeout with a 1s floor, and
+  refresh baselines at 1 Hz during normal <=75% steal execution without
+  erasing unconsumed >= thresh_ns pause bursts on tickless CPUs.
+- Scope resets by pause blast radius: per-vCPU steal bursts touch only
+  the affected CPU's softlockup, hardlockup, and bound-pool workqueue
+  timestamps (without blinding global hung-task, unbound workqueue, or
+  unrelated RCU stall detection), whereas VM-wide pauses across online
+  CPUs reset global softlockup, workqueue, clocksource, hung-task, and
+  RCU stall state (and RCU-blocking vCPUs experiencing >= half-RCU-stall
+  host pauses reset the RCU stall timer).
+
+Signed-off-by: Hongyu Xie <xiehongyu1@kylinos.cn>
+---
+ arch/arm64/include/asm/kvm_para.h      |  32 ++
+ arch/arm64/include/asm/paravirt.h      |   9 +
+ arch/arm64/include/uapi/asm/Kbuild     |   2 -
+ arch/arm64/include/uapi/asm/kvm_para.h |  11 +
+ arch/arm64/kernel/paravirt.c           | 509 ++++++++++++++++++++++++-
+ include/linux/rcutiny.h                |   1 +
+ include/linux/rcutree.h                |   2 +
+ include/linux/workqueue.h              |   4 +
+ kernel/rcu/tree_stall.h                |  12 +
+ kernel/workqueue.c                     |  13 +
+ 10 files changed, 580 insertions(+), 15 deletions(-)
+ create mode 100644 arch/arm64/include/asm/kvm_para.h
+ create mode 100644 arch/arm64/include/uapi/asm/kvm_para.h
+
+diff --git a/arch/arm64/include/asm/kvm_para.h b/arch/arm64/include/asm/kvm_para.h
+new file mode 100644
+index 000000000000..deeba755d013
+--- /dev/null
++++ b/arch/arm64/include/asm/kvm_para.h
+@@ -0,0 +1,32 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef _ASM_ARM64_KVM_PARA_H
++#define _ASM_ARM64_KVM_PARA_H
++
++#include <linux/types.h>
++#include <uapi/asm/kvm_para.h>
++
++#ifdef CONFIG_PARAVIRT
++bool kvm_check_and_clear_guest_paused(void);
++#else
++static inline bool kvm_check_and_clear_guest_paused(void)
++{
++	return false;
++}
++#endif
++
++static inline unsigned int kvm_arch_para_features(void)
++{
++	return 0;
++}
++
++static inline unsigned int kvm_arch_para_hints(void)
++{
++	return 0;
++}
++
++static inline bool kvm_para_available(void)
++{
++	return false;
++}
++
++#endif /* _ASM_ARM64_KVM_PARA_H */
+diff --git a/arch/arm64/include/asm/paravirt.h b/arch/arm64/include/asm/paravirt.h
+index cb037e742372..ea2b44ce5a0b 100644
+--- a/arch/arm64/include/asm/paravirt.h
++++ b/arch/arm64/include/asm/paravirt.h
+@@ -4,8 +4,17 @@
+ 
+ #ifdef CONFIG_PARAVIRT
+ 
++#include <linux/types.h>
++
+ int __init pv_time_init(void);
+ 
++#if IS_ENABLED(CONFIG_KUNIT)
++u64 arm64_pv_steal_thresh_ns(unsigned int thresh_sec);
++bool arm64_pv_steal_check_pause(u64 now_steal, u64 now_mono,
++				u64 *last_steal, u64 *last_mono,
++				u64 *accum_ns, bool *inited, u64 thresh_ns);
++#endif
++
+ #else
+ 
+ #define pv_time_init() do {} while (0)
+diff --git a/arch/arm64/include/uapi/asm/Kbuild b/arch/arm64/include/uapi/asm/Kbuild
+index c6d141d7b7d7..517761419999 100644
+--- a/arch/arm64/include/uapi/asm/Kbuild
++++ b/arch/arm64/include/uapi/asm/Kbuild
+@@ -1,4 +1,2 @@
+ # SPDX-License-Identifier: GPL-2.0
+ syscall-y += unistd_64.h
+-
+-generic-y += kvm_para.h
+diff --git a/arch/arm64/include/uapi/asm/kvm_para.h b/arch/arm64/include/uapi/asm/kvm_para.h
+new file mode 100644
+index 000000000000..e6007867d3dc
+--- /dev/null
++++ b/arch/arm64/include/uapi/asm/kvm_para.h
+@@ -0,0 +1,11 @@
++/* SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note */
++#ifndef _UAPI__ARM64_KVM_PARA_H
++#define _UAPI__ARM64_KVM_PARA_H
++
++/*
++ * arm64 currently defines no paravirtualization UAPI constants; keep this
++ * standalone header so <uapi/asm/kvm_para.h> never collides with the kernel
++ * private <asm-generic/kvm_para.h> under LINUXINCLUDE.
++ */
++
++#endif /* _UAPI__ARM64_KVM_PARA_H */
+diff --git a/arch/arm64/kernel/paravirt.c b/arch/arm64/kernel/paravirt.c
+index ef77fcab7f61..bb58c4886c23 100644
+--- a/arch/arm64/kernel/paravirt.c
++++ b/arch/arm64/kernel/paravirt.c
+@@ -9,17 +9,30 @@
+ #define pr_fmt(fmt) "arm-pv: " fmt
+ 
+ #include <linux/arm-smccc.h>
++#include <linux/clocksource.h>
+ #include <linux/cpuhotplug.h>
++#include <linux/cpumask.h>
+ #include <linux/export.h>
+ #include <linux/io.h>
++#include <linux/irqflags.h>
++#include <linux/jiffies.h>
+ #include <linux/jump_label.h>
++#include <linux/ktime.h>
++#include <linux/kvm_para.h>
++#include <linux/limits.h>
++#include <linux/nmi.h>
+ #include <linux/printk.h>
+ #include <linux/psci.h>
++#include <linux/rcupdate.h>
+ #include <linux/reboot.h>
++#include <linux/sched.h>
++#include <linux/sched/cputime.h>
+ #include <linux/slab.h>
+-#include <linux/types.h>
++#include <linux/spinlock.h>
+ #include <linux/static_call.h>
+-#include <linux/sched/cputime.h>
++#include <linux/types.h>
++#include <linux/workqueue.h>
++#include <kunit/visibility.h>
+ 
+ #include <asm/paravirt.h>
+ #include <asm/pvclock-abi.h>
+@@ -29,7 +42,26 @@ struct pv_time_stolen_time_region {
+ 	struct pvclock_vcpu_stolen_time __rcu *kaddr;
+ };
+ 
+-static DEFINE_PER_CPU(struct pv_time_stolen_time_region, stolen_time_region);
++struct pv_steal_state {
++	raw_spinlock_t lock;
++	u64 last_steal_ns;
++	u64 last_mono_ns;
++	u64 pause_accum_ns;
++	u64 win_steal_ns;
++	u64 win_mono_ns;
++	u64 post_pause_run_ns;
++	u64 recent_pause_ns;
++	unsigned long last_refresh_jiffies;
++	unsigned long recent_pause_jiffies;
++	bool recent_pause_valid;
++	bool rcu_pause_consumed;
++	bool inited;
++};
++
++static DEFINE_PER_CPU_ALIGNED(struct pv_time_stolen_time_region,
++			      stolen_time_region);
++static DEFINE_PER_CPU_ALIGNED(struct pv_steal_state, pv_steal_state);
++static bool pv_time_active __ro_after_init;
+ 
+ static bool steal_acc __initdata = true;
+ static int __init parse_no_stealacc(char *arg)
+@@ -41,7 +73,7 @@ static int __init parse_no_stealacc(char *arg)
+ early_param("no-steal-acc", parse_no_stealacc);
+ 
+ /* return stolen time in ns by asking the hypervisor */
+-static u64 para_steal_clock(int cpu)
++static u64 __para_steal_clock(int cpu)
+ {
+ 	struct pvclock_vcpu_stolen_time *kaddr = NULL;
+ 	struct pv_time_stolen_time_region *reg;
+@@ -63,6 +95,184 @@ static u64 para_steal_clock(int cpu)
+ 
+ 	ret = le64_to_cpu(READ_ONCE(kaddr->stolen_time));
+ 	rcu_read_unlock();
++
++	return ret;
++}
++
++static bool pv_steal_sample_cpu(int cpu, u64 *steal_out, u64 *mono_out)
++{
++	struct pv_time_stolen_time_region *reg;
++	struct pvclock_vcpu_stolen_time *kaddr;
++	u64 s1, s2 = 0, mono = 0;
++	int i;
++
++	reg = per_cpu_ptr(&stolen_time_region, cpu);
++	guard(rcu)();
++	kaddr = rcu_dereference(reg->kaddr);
++	if (!kaddr)
++		return false;
++
++	s1 = le64_to_cpu(READ_ONCE(kaddr->stolen_time));
++	for (i = 0; i < 3; i++) {
++		mono = ktime_get_mono_fast_ns();
++		s2 = le64_to_cpu(READ_ONCE(kaddr->stolen_time));
++		if (s1 == s2)
++			break;
++		s1 = s2;
++	}
++	if (s1 != s2)
++		mono = ktime_get_mono_fast_ns();
++
++	*steal_out = s2;
++	*mono_out = mono;
++	return true;
++}
++
++VISIBLE_IF_KUNIT u64 arm64_pv_steal_thresh_ns(unsigned int thresh_sec)
++{
++	/*
++	 * Match one watchdog sample_period (2 * watchdog_thresh / 5, 4s at
++	 * default 10s) with a 1s floor so any host pause lasting at least
++	 * one watchdog hrtimer period is caught within a single interval.
++	 */
++	return max_t(u64, (u64)thresh_sec * NSEC_PER_SEC * 2 / 5, NSEC_PER_SEC);
++}
++EXPORT_SYMBOL_IF_KUNIT(arm64_pv_steal_thresh_ns);
++
++static u64 pv_steal_rcu_thresh_ns(void)
++{
++	int rcu_j = rcu_jiffies_till_stall_check();
++
++	if (rcu_j <= 0)
++		return U64_MAX;
++	return max_t(u64, jiffies_to_nsecs(rcu_j) / 2, NSEC_PER_SEC);
++}
++
++static u64 pv_steal_current_thresh_ns(void)
++{
++	u64 thresh_ns = U64_MAX;
++	u64 rcu_ns = pv_steal_rcu_thresh_ns();
++	unsigned long wq_sec = wq_watchdog_thresh_secs();
++
++#ifdef CONFIG_LOCKUP_DETECTOR
++	{
++		int wthresh = READ_ONCE(watchdog_thresh);
++
++		if (wthresh > 0)
++			thresh_ns = min(thresh_ns,
++					arm64_pv_steal_thresh_ns(wthresh));
++	}
++#endif
++	thresh_ns = min(thresh_ns, rcu_ns);
++	if (wq_sec > 0) {
++		u64 wq_ns = (wq_sec > U64_MAX / NSEC_PER_SEC) ?
++			    U64_MAX : (u64)wq_sec * NSEC_PER_SEC;
++
++		thresh_ns = min(thresh_ns, max_t(u64, wq_ns / 2, NSEC_PER_SEC));
++	}
++	if (thresh_ns == U64_MAX)
++		thresh_ns = arm64_pv_steal_thresh_ns(10);
++
++	return thresh_ns;
++}
++
++static void pv_steal_maybe_refresh_baseline(int cpu)
++{
++	struct pv_steal_state *st;
++	unsigned long flags, now_jiffies;
++	u64 now_steal, now_mono, dt_mono, dt_steal, dt_run, thresh_ns;
++	u64 inc_mono, inc_steal, inc_run, stale_run_ns;
++
++	st = this_cpu_ptr(&pv_steal_state);
++	if (!READ_ONCE(st->inited))
++		return;
++
++	now_jiffies = jiffies;
++	if (time_before(now_jiffies, READ_ONCE(st->last_refresh_jiffies) + HZ))
++		return;
++
++	if (!pv_steal_sample_cpu(cpu, &now_steal, &now_mono))
++		return;
++
++	if (!raw_spin_trylock_irqsave(&st->lock, flags))
++		return;
++
++	if (!st->inited)
++		goto unlock;
++
++	WRITE_ONCE(st->last_refresh_jiffies, now_jiffies);
++
++	if (now_mono < st->last_mono_ns || now_steal < st->last_steal_ns) {
++		st->last_steal_ns = now_steal;
++		st->last_mono_ns = now_mono;
++		st->win_steal_ns = now_steal;
++		st->win_mono_ns = now_mono;
++		st->pause_accum_ns = 0;
++		st->post_pause_run_ns = 0;
++		goto unlock;
++	}
++
++	dt_mono = now_mono - st->last_mono_ns;
++	if (dt_mono < NSEC_PER_SEC)
++		goto unlock;
++
++	if (now_mono >= st->win_mono_ns && now_steal >= st->win_steal_ns) {
++		inc_mono = now_mono - st->win_mono_ns;
++		inc_steal = now_steal - st->win_steal_ns;
++	} else {
++		inc_mono = dt_mono;
++		inc_steal = now_steal - st->last_steal_ns;
++	}
++	st->win_steal_ns = now_steal;
++	st->win_mono_ns = now_mono;
++	inc_run = (inc_mono > inc_steal) ? (inc_mono - inc_steal) : 0;
++
++	dt_steal = now_steal - st->last_steal_ns;
++	dt_run = (dt_mono > dt_steal) ? (dt_mono - dt_steal) : 0;
++	thresh_ns = pv_steal_current_thresh_ns();
++
++	/*
++	 * Advance the baseline at most once per second during normal
++	 * non-burst execution (dt_steal < thresh_ns and <=75% steal) so
++	 * unpolled CPUs never accumulate moderate host overcommit into a
++	 * false pause while leaving any live >= thresh_ns pause intact.
++	 * If an old unpolled pause (e.g. during idle) goes unclaimed across
++	 * >= 4 * thresh_ns of clean post-pause CPU run time, expire it so
++	 * historical steal cannot permanently pin the baseline.
++	 */
++	if (dt_steal < thresh_ns &&
++	    dt_steal <= dt_mono - (dt_mono >> 2)) {
++		st->last_steal_ns = now_steal;
++		st->last_mono_ns = now_mono;
++		st->pause_accum_ns = (st->pause_accum_ns > dt_run) ?
++				     (st->pause_accum_ns - dt_run) : 0;
++		st->post_pause_run_ns = 0;
++	} else if (inc_steal < thresh_ns &&
++		   inc_steal <= inc_mono - (inc_mono >> 2)) {
++		stale_run_ns = (thresh_ns > U64_MAX / 4) ?
++			       U64_MAX :
++			       max_t(u64, thresh_ns * 4, 30ULL * NSEC_PER_SEC);
++		st->post_pause_run_ns += inc_run;
++		if (st->post_pause_run_ns >= stale_run_ns) {
++			st->last_steal_ns = now_steal;
++			st->last_mono_ns = now_mono;
++			st->pause_accum_ns = 0;
++			st->post_pause_run_ns = 0;
++		}
++	} else {
++		st->post_pause_run_ns = 0;
++	}
++
++unlock:
++	raw_spin_unlock_irqrestore(&st->lock, flags);
++}
++
++static u64 para_steal_clock(int cpu)
++{
++	u64 ret = __para_steal_clock(cpu);
++
++	if (cpu == raw_smp_processor_id())
++		pv_steal_maybe_refresh_baseline(cpu);
+ 	return ret;
+ }
+ 
+@@ -70,14 +280,25 @@ static int stolen_time_cpu_down_prepare(unsigned int cpu)
+ {
+ 	struct pvclock_vcpu_stolen_time *kaddr = NULL;
+ 	struct pv_time_stolen_time_region *reg;
++	struct pv_steal_state *st;
++	unsigned long flags;
+ 
+ 	reg = this_cpu_ptr(&stolen_time_region);
+-	if (!reg->kaddr)
+-		return 0;
++	if (reg->kaddr) {
++		kaddr = rcu_replace_pointer(reg->kaddr, NULL, true);
++		synchronize_rcu();
++		memunmap(kaddr);
++	}
+ 
+-	kaddr = rcu_replace_pointer(reg->kaddr, NULL, true);
+-	synchronize_rcu();
+-	memunmap(kaddr);
++	st = this_cpu_ptr(&pv_steal_state);
++	raw_spin_lock_irqsave(&st->lock, flags);
++	st->pause_accum_ns = 0;
++	st->post_pause_run_ns = 0;
++	st->recent_pause_ns = 0;
++	st->recent_pause_valid = false;
++	st->rcu_pause_consumed = false;
++	st->inited = false;
++	raw_spin_unlock_irqrestore(&st->lock, flags);
+ 
+ 	return 0;
+ }
+@@ -86,7 +307,10 @@ static int stolen_time_cpu_online(unsigned int cpu)
+ {
+ 	struct pvclock_vcpu_stolen_time *kaddr = NULL;
+ 	struct pv_time_stolen_time_region *reg;
++	struct pv_steal_state *st;
+ 	struct arm_smccc_res res;
++	unsigned long flags;
++	u64 init_steal, init_mono;
+ 
+ 	reg = this_cpu_ptr(&stolen_time_region);
+ 
+@@ -99,9 +323,7 @@ static int stolen_time_cpu_online(unsigned int cpu)
+ 			      sizeof(struct pvclock_vcpu_stolen_time),
+ 			      MEMREMAP_WB);
+ 
+-	rcu_assign_pointer(reg->kaddr, kaddr);
+-
+-	if (!reg->kaddr) {
++	if (!kaddr) {
+ 		pr_warn("Failed to map stolen time data structure\n");
+ 		return -ENOMEM;
+ 	}
+@@ -109,15 +331,43 @@ static int stolen_time_cpu_online(unsigned int cpu)
+ 	if (le32_to_cpu(kaddr->revision) != 0 ||
+ 	    le32_to_cpu(kaddr->attributes) != 0) {
+ 		pr_warn_once("Unexpected revision or attributes in stolen time data\n");
++		memunmap(kaddr);
+ 		return -ENXIO;
+ 	}
+ 
++	/*
++	 * Initialize per-CPU pause tracking before publishing reg->kaddr
++	 * with IRQs disabled so a hardirq cannot observe lifetime stolen_time
++	 * against a stale zero baseline.
++	 */
++	st = this_cpu_ptr(&pv_steal_state);
++	raw_spin_lock_irqsave(&st->lock, flags);
++	init_steal = le64_to_cpu(READ_ONCE(kaddr->stolen_time));
++	init_mono = ktime_get_mono_fast_ns();
++	st->last_steal_ns = init_steal;
++	st->last_mono_ns = init_mono;
++	st->win_steal_ns = init_steal;
++	st->win_mono_ns = init_mono;
++	st->pause_accum_ns = 0;
++	st->post_pause_run_ns = 0;
++	st->recent_pause_ns = 0;
++	st->last_refresh_jiffies = jiffies;
++	st->recent_pause_jiffies = 0;
++	st->recent_pause_valid = false;
++	st->rcu_pause_consumed = false;
++	st->inited = true;
++	rcu_assign_pointer(reg->kaddr, kaddr);
++	raw_spin_unlock_irqrestore(&st->lock, flags);
++
+ 	return 0;
+ }
+ 
+ static int __init pv_time_init_stolen_time(void)
+ {
+-	int ret;
++	int cpu, ret;
++
++	for_each_possible_cpu(cpu)
++		raw_spin_lock_init(&per_cpu(pv_steal_state, cpu).lock);
+ 
+ 	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
+ 				"hypervisor/arm/pvtime:online",
+@@ -155,6 +405,7 @@ int __init pv_time_init(void)
+ 	if (ret)
+ 		return ret;
+ 
++	pv_time_active = true;
+ 	static_call_update(pv_steal_clock, para_steal_clock);
+ 
+ 	static_branch_inc(&paravirt_steal_enabled);
+@@ -165,3 +416,235 @@ int __init pv_time_init(void)
+ 
+ 	return 0;
+ }
++
++static bool __arm64_pv_steal_eval_pause(u64 now_steal, u64 now_mono,
++					u64 *last_steal, u64 *last_mono,
++					u64 *accum_ns, bool *inited,
++					u64 thresh_ns, u64 *pause_ns_out)
++{
++	u64 dt_steal, dt_mono, dt_run, accum;
++
++	if (pause_ns_out)
++		*pause_ns_out = 0;
++
++	if (!*inited || now_steal < *last_steal || now_mono < *last_mono) {
++		*last_steal = now_steal;
++		*last_mono = now_mono;
++		*accum_ns = 0;
++		*inited = true;
++		return false;
++	}
++
++	dt_steal = now_steal - *last_steal;
++	dt_mono = now_mono - *last_mono;
++	dt_run = (dt_mono > dt_steal) ? (dt_mono - dt_steal) : 0;
++	*last_steal = now_steal;
++	*last_mono = now_mono;
++
++	/*
++	 * Detect a host pause burst when:
++	 * 1) a single interval loses >= thresh_ns of steal time with less
++	 *    than 1.5 * thresh_ns of actual run time, >= 2:1 steal-to-run
++	 *    dominance, or >= 2 * thresh_ns stolen across a tickless window
++	 *    (while 1 Hz para_steal_clock() baseline refresh prevents steady
++	 *    <=75% overcommit from accumulating to thresh_ns); or
++	 * 2) consecutive >75%-steal intervals accumulate to thresh_ns
++	 *    (decayed by dt_run).
++	 */
++	if (dt_steal >= thresh_ns &&
++	    (dt_run < thresh_ns + (thresh_ns >> 1) ||
++	     dt_steal >= (dt_run << 1) ||
++	     dt_steal >= (thresh_ns << 1))) {
++		if (pause_ns_out)
++			*pause_ns_out = dt_steal;
++		*accum_ns = 0;
++		return true;
++	}
++
++	if (dt_steal > dt_mono - dt_mono / 4) {
++		accum = (*accum_ns > dt_run) ? (*accum_ns - dt_run) : 0;
++		accum += dt_steal;
++	} else {
++		accum = (*accum_ns > dt_run) ? (*accum_ns - dt_run) : 0;
++	}
++	if (accum >= thresh_ns) {
++		if (pause_ns_out)
++			*pause_ns_out = max(dt_steal, accum);
++		*accum_ns = 0;
++		return true;
++	}
++
++	*accum_ns = accum;
++	return false;
++}
++
++VISIBLE_IF_KUNIT bool arm64_pv_steal_check_pause(u64 now_steal, u64 now_mono,
++						 u64 *last_steal,
++						 u64 *last_mono,
++						 u64 *accum_ns,
++						 bool *inited, u64 thresh_ns)
++{
++	return __arm64_pv_steal_eval_pause(now_steal, now_mono, last_steal,
++					   last_mono, accum_ns, inited,
++					   thresh_ns, NULL);
++}
++EXPORT_SYMBOL_IF_KUNIT(arm64_pv_steal_check_pause);
++
++static bool pv_steal_eval_local(struct pv_steal_state *st, u64 now_steal,
++				u64 now_mono, u64 thresh_ns, u64 *pause_ns)
++{
++	return __arm64_pv_steal_eval_pause(now_steal, now_mono,
++					   &st->last_steal_ns,
++					   &st->last_mono_ns,
++					   &st->pause_accum_ns, &st->inited,
++					   thresh_ns, pause_ns);
++}
++
++static void pv_touch_hardlockup_cpu(int cpu, bool is_local)
++{
++#if defined(CONFIG_HARDLOCKUP_DETECTOR_COUNTS_HRTIMER)
++	watchdog_hardlockup_touch_cpu(cpu);
++#else
++	if (is_local)
++		arch_touch_nmi_watchdog();
++#endif
++}
++
++bool kvm_check_and_clear_guest_paused(void)
++{
++	u64 thresh_ns, rcu_thresh_ns;
++	unsigned long flags, now_j, window_j;
++	unsigned int online_cpus = 0, paused_cpus = 0;
++	bool rcu_blocker_paused = false;
++	int local_cpu, c;
++
++	if (!static_branch_unlikely(&paravirt_steal_enabled) || !pv_time_active)
++		return false;
++
++	thresh_ns = pv_steal_current_thresh_ns();
++	rcu_thresh_ns = pv_steal_rcu_thresh_ns();
++	window_j = max_t(unsigned long, nsecs_to_jiffies(thresh_ns) * 2, 2 * HZ);
++
++	local_irq_save(flags);
++	local_cpu = smp_processor_id();
++	now_j = jiffies;
++
++	for_each_online_cpu(c) {
++		struct pv_steal_state *st = per_cpu_ptr(&pv_steal_state, c);
++		bool is_local = (c == local_cpu);
++		bool cpu_paused = false;
++		bool have_sample;
++		u64 now_steal = 0, now_mono = 0, pause_ns = 0;
++
++		have_sample = pv_steal_sample_cpu(c, &now_steal, &now_mono);
++		if (!have_sample && is_local) {
++			local_irq_restore(flags);
++			return false;
++		}
++		if (have_sample)
++			online_cpus++;
++
++		raw_spin_lock(&st->lock);
++		if (have_sample && st->inited) {
++			if (is_local) {
++				cpu_paused = pv_steal_eval_local(st, now_steal,
++								 now_mono,
++								 thresh_ns,
++								 &pause_ns);
++				st->win_steal_ns = now_steal;
++				st->win_mono_ns = now_mono;
++				st->post_pause_run_ns = 0;
++				WRITE_ONCE(st->last_refresh_jiffies, now_j);
++			} else if (now_steal < st->last_steal_ns ||
++				   now_mono < st->last_mono_ns) {
++				st->last_steal_ns = now_steal;
++				st->last_mono_ns = now_mono;
++				st->win_steal_ns = now_steal;
++				st->win_mono_ns = now_mono;
++				st->pause_accum_ns = 0;
++				st->post_pause_run_ns = 0;
++			} else if (now_steal > st->last_steal_ns) {
++				u64 ls = st->last_steal_ns;
++				u64 lm = st->last_mono_ns;
++				u64 acc = st->pause_accum_ns;
++				bool ini = st->inited;
++
++				/*
++				 * Only consume a remote CPU's baseline when it
++				 * has re-entered the guest with a completed
++				 * pause burst so unpaused or still-preempted
++				 * remote vCPUs never have last_mono_ns skewed.
++				 */
++				if (__arm64_pv_steal_eval_pause(now_steal,
++								now_mono, &ls,
++								&lm, &acc, &ini,
++								thresh_ns,
++								&pause_ns)) {
++					cpu_paused = true;
++					st->last_steal_ns = ls;
++					st->last_mono_ns = lm;
++					st->win_steal_ns = now_steal;
++					st->win_mono_ns = now_mono;
++					st->pause_accum_ns = acc;
++					st->post_pause_run_ns = 0;
++					WRITE_ONCE(st->last_refresh_jiffies,
++						   now_j);
++				}
++			}
++
++			if (cpu_paused) {
++				st->recent_pause_jiffies = now_j;
++				st->recent_pause_ns = pause_ns;
++				st->recent_pause_valid = true;
++				st->rcu_pause_consumed = false;
++			}
++		}
++
++		if (have_sample && st->recent_pause_valid &&
++		    time_before_eq(now_j, st->recent_pause_jiffies + window_j)) {
++			paused_cpus++;
++			if (st->recent_pause_ns >= rcu_thresh_ns &&
++			    !st->rcu_pause_consumed &&
++			    rcu_cpu_owes_gp_qs(c)) {
++				rcu_blocker_paused = true;
++				st->rcu_pause_consumed = true;
++			}
++		}
++		raw_spin_unlock(&st->lock);
++
++		if (cpu_paused) {
++			if (is_local)
++				touch_softlockup_watchdog_sync();
++			wq_watchdog_touch_cpu(c);
++			pv_touch_hardlockup_cpu(c, is_local);
++		}
++	}
++
++	if (online_cpus > 0 && paused_cpus == online_cpus) {
++		for_each_online_cpu(c) {
++			struct pv_steal_state *st = per_cpu_ptr(&pv_steal_state,
++								c);
++
++			raw_spin_lock(&st->lock);
++			st->recent_pause_valid = false;
++			st->rcu_pause_consumed = false;
++			raw_spin_unlock(&st->lock);
++			wq_watchdog_touch(c);
++		}
++		touch_all_softlockup_watchdogs();
++		clocksource_touch_watchdog();
++		reset_hung_task_detector();
++		rcu_cpu_stall_reset();
++		local_irq_restore(flags);
++		return true;
++	}
++
++	if (rcu_blocker_paused) {
++		rcu_cpu_stall_reset();
++		local_irq_restore(flags);
++		return true;
++	}
++
++	local_irq_restore(flags);
++	return false;
++}
+diff --git a/include/linux/rcutiny.h b/include/linux/rcutiny.h
+index e56ded733b1b..3161c557ff45 100644
+--- a/include/linux/rcutiny.h
++++ b/include/linux/rcutiny.h
+@@ -113,6 +113,7 @@ static inline void rcu_request_urgent_qs_task(struct task_struct *t) { }
+ static inline void rcu_virt_note_context_switch(void) { }
+ static inline void rcu_cpu_stall_reset(void) { }
+ static inline int rcu_jiffies_till_stall_check(void) { return 21 * HZ; }
++static inline bool rcu_cpu_owes_gp_qs(int cpu) { return false; }
+ static inline void rcu_irq_exit_check_preempt(void) { }
+ static inline void exit_rcu(void) { }
+ static inline bool rcu_preempt_need_deferred_qs(struct task_struct *t)
+diff --git a/include/linux/rcutree.h b/include/linux/rcutree.h
+index e6ad4f2a475c..a7e3c463f6de 100644
+--- a/include/linux/rcutree.h
++++ b/include/linux/rcutree.h
+@@ -21,6 +21,8 @@ void rcu_softirq_qs(void);
+ void rcu_note_context_switch(bool preempt);
+ int rcu_needs_cpu(void);
+ void rcu_cpu_stall_reset(void);
++int rcu_jiffies_till_stall_check(void);
++bool rcu_cpu_owes_gp_qs(int cpu);
+ void rcu_request_urgent_qs_task(struct task_struct *t);
+ 
+ /*
+diff --git a/include/linux/workqueue.h b/include/linux/workqueue.h
+index 1caacdb5bc8e..eab63c702c26 100644
+--- a/include/linux/workqueue.h
++++ b/include/linux/workqueue.h
+@@ -895,8 +895,12 @@ static inline int workqueue_sysfs_register(struct workqueue_struct *wq)
+ 
+ #ifdef CONFIG_WQ_WATCHDOG
+ void wq_watchdog_touch(int cpu);
++void wq_watchdog_touch_cpu(int cpu);
++unsigned long wq_watchdog_thresh_secs(void);
+ #else	/* CONFIG_WQ_WATCHDOG */
+ static inline void wq_watchdog_touch(int cpu) { }
++static inline void wq_watchdog_touch_cpu(int cpu) { }
++static inline unsigned long wq_watchdog_thresh_secs(void) { return 0; }
+ #endif	/* CONFIG_WQ_WATCHDOG */
+ 
+ #ifdef CONFIG_SMP
+diff --git a/kernel/rcu/tree_stall.h b/kernel/rcu/tree_stall.h
+index 9f66cc7b6840..86865b78aee0 100644
+--- a/kernel/rcu/tree_stall.h
++++ b/kernel/rcu/tree_stall.h
+@@ -201,6 +201,18 @@ void rcu_cpu_stall_reset(void)
+ 	WRITE_ONCE(rcu_state.jiffies_stall, ULONG_MAX);
+ }
+ 
++bool rcu_cpu_owes_gp_qs(int cpu)
++{
++	struct rcu_data *rdp;
++	struct rcu_node *rnp;
++
++	if (!rcu_gp_in_progress() || (unsigned int)cpu >= nr_cpu_ids)
++		return false;
++	rdp = per_cpu_ptr(&rcu_data, cpu);
++	rnp = rdp->mynode;
++	return !!(READ_ONCE(rnp->qsmask) & rdp->grpmask);
++}
++
+ //////////////////////////////////////////////////////////////////////////////
+ //
+ // Interaction with RCU grace periods
+diff --git a/kernel/workqueue.c b/kernel/workqueue.c
+index 5f46b6e7475c..8b5db792895c 100644
+--- a/kernel/workqueue.c
++++ b/kernel/workqueue.c
+@@ -8364,6 +8364,19 @@ notrace void wq_watchdog_touch(int cpu)
+ 		WRITE_ONCE(wq_watchdog_touched, jiffies);
+ }
+ 
++notrace void wq_watchdog_touch_cpu(int cpu)
++{
++	if (cpu >= 0)
++		WRITE_ONCE(per_cpu(wq_watchdog_touched_cpu, cpu), jiffies);
++	else
++		WARN_ONCE(1, "%s should be called with valid CPU", __func__);
++}
++
++unsigned long wq_watchdog_thresh_secs(void)
++{
++	return READ_ONCE(wq_watchdog_thresh);
++}
++
+ static void wq_watchdog_set_thresh(unsigned long thresh)
+ {
+ 	wq_watchdog_thresh = 0;
+-- 
+2.39.5 (Apple Git-154)
+
