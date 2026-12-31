@@ -1,78 +1,148 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798700096;
-	b=xQJDfSeD54RaKFrg1djlzEY7mtZLWMLKOdl07aGct2gRkUZbwQC7Xs1+KOt2pOwvL4ei
-	 zpPZyBgr2pJ3CP103ZKthTJAnL9xWJH0vlFAnFVNQnx/Oep+X9DSJCr79AdJYPdnK/dnK
-	 RsHWLVdn+q7ZkIn7wjGcuZkAtimL/Cmjz3UZ8wbhAs/x3l3k4KUVIldWVsEd+Ri6Zr4m7
-	 GIXt+2AN9y5ZGF6reOShb0I0SANLdJ/NUzaGN7AHpTmfybbBHXd1isWQmEiYOWBmdKouP
-	 t1lfd/RVw9Sye8fhKjjvfbPQG0STsj8kvoheGT/0JkmXwcecPO69j181QsUsG7/X14Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798700096;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:Cc:
-	 Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=ppd/gVSQy1DMw0XW7adihP6czcesMybjfX/+LcE7F6M=;
-	b=roR4zYlh3KmKpz87D5e3D5AzvgdhkRzjykLVxJusltZqgW3JPJjyU4FM5w8AiXGydYRO
-	 CBCpjYRDH41Bh/w028I/YHOhS2ScIewGw4PFdKGo5XmN545dOJyKR7obXI3wN2O6Z46up
-	 4jSjhuNvXiyVZ/S9xYUXT19hiffptz7j4+EFaeLWnBoYFvhlOLfS1q2DgBhhjzRPHzczT
-	 GZ+nKATtTgqyHBWZvEV0nxP2hy+eOzN4X/mdaWbZ6357nf8TzKng7gI3cDF9ti5FyBYoO
-	 pWi/mFe+sZUpA6B9hqlM3Iw5JAMCLMt59dQd2qCxxQNvcH4El8FllYcnYfc6zVzCorw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GN7KNWD5;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.130
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798700245;
+	b=tr/Asi0Grq5RtpYrkeiWzJj8xLpNbDQkGBwZhlBSy7MW0J+QjVS9rycAmnAuHOZhu+0y
+	 zhU7RFHDEi5udlTnHjUL2seBrRqh8db6iVHsZ8PE1Zvp4gL0YYFmph/qGVhOYJ77+Fqrv
+	 0WCoLSErp49CQkxLGdG45F3ODRWACobyQvyyZMrGFWBvNyXI022S9amO35H8DLjD/LJzU
+	 Xy0y/kjbdE/HRfbij6qVx75oruvSL3AXSRY3tqA/Lhh69eUJXIVNWDM0Y5XpM8sS8psc8
+	 owsYJnw5gaUfgHxKgYI4pStvKJ/w0oz7Z7kio4lbvucgU9PVAoJO5GAk1kHQr/lgppQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798700245;
+	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:
+	 x-ms-exchange-antispam-messagedata-1:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=MKuvdGEsJAHrRqPTc12QPKWpMplTXyiiIujb6yPN9T0=;
+	b=0t6x92OBT56y4IQe9jPq5TAD9BP3AWAYVqAo+5p+Z06SNBTpiznO2T19AYBT70eisy2p
+	 oSFIDG5jdutlkW1soM7EKafQWy8g+3DBdMWV0aZs8iF+SmQawVbS7bvqJeDfTnDnJpyGS
+	 0oJnMC6cbu/62fQB0748wKEp1jt58B78RCgB1IbO0TjYavv2xVVkdJ3ZJFjYWBXZbEgrK
+	 JYk87d9i/eMrf4G0wXlBwv79emVQoZgO/UcElfSa2ym3jHEPue9vRLvame3gur0C06x9D
+	 0s1PmJwuCQdeA2YSk0clMFCDHwR4uwvBfuTa1kknTPbgKOXAd7F1zj1bG+a0wK/nZ1Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=atlr-engineering.com;
+	spf=pass smtp.mailfrom=atlr-engineering.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.130
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11023130.outbound.protection.outlook.com [52.101.83.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6443606A683
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 06:54:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6443606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GN7KNWD5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798700096; x=1830236096;
-  h=date:from:cc:subject:message-id:mime-version;
-  bh=ppd/gVSQy1DMw0XW7adihP6czcesMybjfX/+LcE7F6M=;
-  b=GN7KNWD5wxk3NUpyWbNFEE8aZ7iRxv9iL/9PVvsRFQlYzjI90fsGKr5T
-   4O5H126AiypL9HI7SKaMhK3Cg2vbtIPWsY5aF69X3sP1tKRyFgSXXyF6Q
-   qzkvXAQI5mUCzeLZ59+f/4LjO8MGEq6cMtwZJhNJHcqEM5MKSKE2Y7yKN
-   ex6BvrmAuQmzMbyFX8N0pZrvGEWdrS9ib54nB++5U3AXuzTq0XEfxxMJg
-   JiTfckR1jXznZJeyQAMCKckX5sVBQFobc00cFUmJjzjsSkAGvF2XdsTxs
-   sLZvPl3SImFuDhlxer/3sTOEsOSdGFPM8b85f3f4bHuhVsWC0RfjdVFUK
-   Q==;
-X-CSE-ConnectionGUID: VMI7Wi2IRLG7PLB4MFPHiQ==
-X-CSE-MsgGUID: aPHvVos1RTeKO7mk5GpVmg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7580631"
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7580631"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 22:54:56 -0800
-X-CSE-ConnectionGUID: VSN3jwqZSJG+X0uymWDt9w==
-X-CSE-MsgGUID: rKOzwn+cR5i5rUni1o+BeQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="22811037"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 30 Dec 2026 22:54:54 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjA3o-000000000K1-14YE;
-	Thu, 31 Dec 2026 06:54:52 +0000
-Date: Thu, 31 Dec 2026 07:54:27 +0100
-From: kernel test robot <lkp@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- "Piotr =?utf-8?Q?Pi=C3=B3rkowski"?= <piotr.piorkowski@intel.com>
-Subject: drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2202:1-20:
- pf_bulk_set_exec_quantum() asserts xe_gt_sriov_pf_master_mutex(gt) is held
- but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or
- __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-Message-ID: <20261231074943.MAXsKnwx-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 883FE606A31F;
+	Thu, 31 Dec 2026 06:57:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 883FE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=atlr-engineering.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atlr-engineering.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=oB/9S/02vv3ru4cS+Npz0ZvS/Q3tH73XYL7Jt7eknV2PTKK5S0GpdYV6kVIGATD33pPqjpkK5JGiLWQ1cjQA7Ez6enG30guh1vqztq3Lw3MqWS36+DcP15oSfvowjzkz2intTwxXFRAjqh7zntDw8MOjjlDX+u6j6raog4GnIzZzkH9825aglYaydzq1ffsJoTOGgEOLFKj/YYQS1UyWnJ5ehj2dOg/b7hWVzNm5gw4ca9UgKP6uJz7LrzUX4T1cXOOHPX+DZNKWuEwrTWLfiRXoUFkp/jQrVlozfMP3oGX/XK6No7xGz2Trp3J9Acik05z/j37QNioPhXhV5PCpWQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=MKuvdGEsJAHrRqPTc12QPKWpMplTXyiiIujb6yPN9T0=;
+ b=iIw2ceHUIDPrEVsAFy71sZHU62s1l/+yXEoUc0DMvzteSCvKKn9oGH9PurZ5+b81EJ2TI7Ju4pHepvmDv33Us3BgYNq8Qz+faddQvyEXZJMTnA0lKkJGQ8oKvMoDnb7JJXXvJc00GBJtirrvc/qd8j712AIJVXqYDBydWSGBNXMFxyOJDske035wJ1L33oOYPuwSGogRwGGB3PdGU3UK91AGINtQ5oD9o4dzak//Txz6EzQuH0z38sYEKQuyZhhbTUn/hsWcwftPeUKmcKh9mwue8dSmvbiQyoz7lRFAGRNKy65LIc02X8/68Mi3OllpdIxcNs6YEWhfXjnnRvhwcA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=atlr-engineering.com; dmarc=pass action=none
+ header.from=atlr-engineering.com; dkim=pass header.d=atlr-engineering.com;
+ arc=none
+Received: from VE1PR06MB7086.eurprd06.prod.outlook.com (2603:10a6:800:1b1::24)
+ by MA9PR06MB533930.eurprd06.prod.outlook.com with HTTP via P2P; Thu, 31 Dec
+ 2026 06:57:20 +0000
+Received: from VE1PR06MB7086.eurprd06.prod.outlook.com
+ ([fe80::a84:ce4c:fbd1:4704]) by VE1PR06MB7086.eurprd06.prod.outlook.com
+ ([fe80::a84:ce4c:fbd1:4704%5]) with mapi id 15.21.0755.013; Thu, 31 Dec 2026
+ 06:57:19 +0000
+From: Alexandre Rapaille <arapaille@atlr-engineering.com>
+To: Olivier Pinard <olivierpinard92@gmail.com>
+CC: Bjorn Andersson <andersson@kernel.org>, Mathieu Poirier
+	<mathieu.poirier@linaro.org>, Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Stephan Gerhold <stephan@gerhold.net>, "linux-remoteproc@vger.kernel.org"
+	<linux-remoteproc@vger.kernel.org>, "linux-arm-msm@vger.kernel.org"
+	<linux-arm-msm@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH 0/4] rpmsg: qcom_smd: Fix GPS stalls on the Fairphone 2
+Thread-Topic: [PATCH 0/4] rpmsg: qcom_smd: Fix GPS stalls on the Fairphone 2
+Thread-Index: AQHdltbtCrLAD8ekD0W0xGS1SlNX7bdyiHCAgAACU6CAACL1gIADcbcAgACa3Ro=
+Date: Thu, 31 Dec 2026 06:57:19 +0000
+Message-ID:
+ <VE1PR06MB70860622E0F44FCE258A62BB852FA@VE1PR06MB7086.eurprd06.prod.outlook.com>
+References:
+ <20261228-smd-rx-fixes-send-v1-0-fe09cb9bc14d@atlr-engineering.com>
+ <2f9e48cf-235e-42c0-b377-9f7194ccb52e@gmail.com>
+ <VE1PR06MB708658D90F034935AFA0D7718522A@VE1PR06MB7086.eurprd06.prod.outlook.com>
+ <15fc574c-88a6-4c92-8cb2-d0af74887d93@gmail.com>
+ <dfad45d1-32be-49da-b7b5-1148a8f59971@gmail.com>
+In-Reply-To: <dfad45d1-32be-49da-b7b5-1148a8f59971@gmail.com>
+Accept-Language: fr-FR, en-US
+Content-Language: fr-FR
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=atlr-engineering.com;
+x-ms-traffictypediagnostic: VE1PR06MB7086:EE_|MA9PR06MB533930:EE_
+x-ms-publictraffictype: Email
+client-request-id: 02c5202e-66b7-4693-a885-ca11f9f59a80
+request-id: 789e92e3-f542-41c2-ab53-08df670b5014
+x-ms-office365-filtering-correlation-id: 789e92e3-f542-41c2-ab53-08df670b5014
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|23010399003|1800799024|10070799003|376014|261223233116899003|366016|22082099003|18002099003|38070700021|10067099003|261026140227099003|261022105027099003|261028144727099003|261009223027099003|56012099006|4143699003;
+x-microsoft-antispam-message-info:
+ LXsYJ+ol1JyCDN8XoUUSVPg0nCbhAc2jYtTSZNmszzfHEuWgQtnJjwLtzj8/xav8mMSHba0eErW7qxMJ1B+wOOeUeTnwETkfNJT7R3URxwvtdJimQwB85yIKIBFuWEtx3goRX/HRybuijwJcBx85T0wSby6aMbkOXK2wdTGfchgqZFP8CiY5xB4KJG3Ecl4H4rpXVFOWDdOVmW0dCHTCdSZSiasQXB90tE0rRyvaUJalqhjaUs5xAjFfGdzRvM0CyWOIN+UqhHU3IgIzBrKSGZGb+tzzpNR3Bnddy6hnUz4LnoYef7Yo6JckIN8H3BmIfrv/l9T1BZwmI8XeCv4AnsGDsce9JEWtB/T8aRoIJiPusXPwAv1WeBVnMIvjbAjRZofP91di3KnbEFlEoHIcjDjKR6u073uEH07H9S3IroYS5EDjDDM6TAmnbOe5ftZ8S2q+2ypSdZ0aF0CAuEiPLH/tbkD0c+aR0jC9uC2sUzq/rQIsIOd0DtP2S3DcXBUu0tkMjTF2Vohxly2Nv4BAtCXzrpPxKn6WgpGyDoukc7JvQ9uHiWf0IQo75jUrFX0e/wPGZVTReLzmUFEiAaL+cSfLCS4VkkmbdNKn6q2L9e8m8upyedGfZZ3tJYuIsBT8swaimke/cf85rNbZyo75xYji2uwr6odfRG+d3L2d2ZU=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(10070799003)(376014)(261223233116899003)(366016)(22082099003)(18002099003)(38070700021)(10067099003)(261026140227099003)(261022105027099003)(261028144727099003)(261009223027099003)(56012099006)(4143699003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 2
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?O1cI1L7TDBe7Tbas9p+OJOVFeOXsMGFVffoDQEh+a3ggOtcpNehFJZI9tX?=
+ =?iso-8859-1?Q?78j8rPZ+8SWtzZhWwUlkDf3sbtbDDNETCH2QR5WlkHyO1R6hEE2Q5swOUs?=
+ =?iso-8859-1?Q?iJbyZ/P+TfjHpIW7lI4XgS1ssSIkiTs9pkWChMrT4R3jEaDJ7Ko8egmv08?=
+ =?iso-8859-1?Q?DCN4XlGerB7CxEB0hcR5sA5rwX2ljiNt90KF0aEpKvd8EQMyxGhysqRwh4?=
+ =?iso-8859-1?Q?WZSryiKN38cESkcPUhaaKT+My+3ezRmVn5nEyVJp6XbZ3yzrx7LfgPGNGC?=
+ =?iso-8859-1?Q?W/kB3hoOeNoLiF7NSh/+sznDdnsapQ4TK5oUIhRqU6ptD9mxr0BJD0oRhs?=
+ =?iso-8859-1?Q?lvOFNlhPY6hIEsnkHp2Jrog4WY6+WJeDUGici2af3E4w0U2MxWGS8YN4KZ?=
+ =?iso-8859-1?Q?kppOH9kXiB5kBXjD8gVagB1ofyjVXDtrS2h7yu+WJpItFkmxcOn/U58PdB?=
+ =?iso-8859-1?Q?1xMN39SmRAiAdpRZ73ho0PCX0zK1Io4J3VbtMHTiZiVsWsVPM6C7yCUnB6?=
+ =?iso-8859-1?Q?uivmCy3uHuanmlHpJDErN/p0D7ERomF1ykvYnjhMMK+cZqTBhj6M6o5w89?=
+ =?iso-8859-1?Q?I/DndNyIaoSs7ec8D40OnjEsYE4kKwKeUhGsNsjTC+MIwmBPkrjTbSpVWb?=
+ =?iso-8859-1?Q?2vS1F1OdRXT0Mz4/fwHbXFNLs79LVpQcfGxW/dbe7uV9LPjwsWmWqeXGUR?=
+ =?iso-8859-1?Q?8hOselpT39CCazxIg+VkhEAs0BLhhLiudFZzyOlnayTkzbNnJUzEcfnXup?=
+ =?iso-8859-1?Q?Gw6A4k2s8d/jAhQsFBE16aecrOQ59sD0eRzTFg9pntcPxT+qKiWvINqkXX?=
+ =?iso-8859-1?Q?Mu5EPoq7cIuHj4C4uLxr86KKSJ04pIWJLdVoM24jYFlOsdKW69gusk/wAb?=
+ =?iso-8859-1?Q?MB8BiTw76y2EcnyVd0b2saWZxTmscMHqqzhXrlve5ItQRzZx0Lx7VFpwwK?=
+ =?iso-8859-1?Q?6eKYmb3g4MxKHGlR2hMNvLk0DBW6iidkjeaOy3q9um2qDp6Ym2DiFC9HGz?=
+ =?iso-8859-1?Q?+v5xYEFt6oWnfsfC8Qn+RNXfFKZH+3nVhqL+MX7g0FfOegjipTpXPoVmA8?=
+ =?iso-8859-1?Q?kxltTU+sZG/DRV6gZMLhMX03W2JKRfN9PPxe7+EyVptcigFawmqEWtORmP?=
+ =?iso-8859-1?Q?4eOc+eugMCh7eUp4ntb3HkzRGxTxI9Ig/SM8FB2dvT/CfUvopyFmgKltbE?=
+ =?iso-8859-1?Q?kba9HlNLuX8s2gypqt7gYx5xpO/2MS/WMVghLqPqLG/QEW0OJO/awI5ane?=
+ =?iso-8859-1?Q?yODVzt+N2ZYga+6+nvxls84TyA8aeuu2eBj0AvL9ElAMbLtxjwMY0tahW8?=
+ =?iso-8859-1?Q?X2HQ+qWgGrwklsGdxf3315fwdV2w61ua6Kr25b3n822s3GnCF3rBywL2Qg?=
+ =?iso-8859-1?Q?BM1I8enj1Y7lsBB6WBLwUwUfVm65v7Fx6ZI4WsOVvrYGhwhgwB6OwQR5iR?=
+ =?iso-8859-1?Q?kliM3/qirE2+4BtdQjXhxB1zXdMiDY12n8Sas0CVwDP9EvkROTxdJJGZes?=
+ =?iso-8859-1?Q?cXcLRywK4A23RtGxjsRCnQr4WI/cHaI/rbX69aByw8FcJsh9pA/X/KPisZ?=
+ =?iso-8859-1?Q?Sb2Xqw7kOnKrJ0/lhanWA4egy3ftkLWmzPKirkwD/wECRLQopkV5qg0m9t?=
+ =?iso-8859-1?Q?xp2qfSDqVgqMV0xW/D5L+xqSTGBKsaaY9j6nMfdZTSJVvPdEdsnb1/oyp5?=
+ =?iso-8859-1?Q?TMNg57tmi3VHmgARSLjrG1ZkYfNzZQ7i36vvkmHPUaKDCLNIZBIi7tWB9E?=
+ =?iso-8859-1?Q?Jreq4CZSZhYFwaLhtO8j/eN0/h3fVw9QGdGaADYn7oChw+tRNV0MnwZ+H9?=
+ =?iso-8859-1?Q?gay1kwL4pWOvRhxSiph41WGBDfz5aIvtMwJIJ77usb4jVcAJkpIZ1Q4BzW?=
+ =?iso-8859-1?Q?ot?=
+x-ms-exchange-antispam-messagedata-1:
+ SzUm7bZk4OGrTy/Wdi9MsPWg0Nzo/AwDXu2922nPfb8WjcYsw+ck7+Ob
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,77 +152,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+X-OriginatorOrg: atlr-engineering.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: VE1PR06MB7086.eurprd06.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 789e92e3-f542-41c2-ab53-08df670b5014
+X-MS-Exchange-CrossTenant-originalarrivaltime: 31 Dec 2026 06:57:19.5250
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: ba695f87-644d-4185-a9a0-94d2dfd2f6c9
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: pmyLIYwYJiLPlTmonB6fAlPz1VT042Kh9tcfBMkF1J24cF1gjkPMBtapGA6syD7xd2qlhYxcuAK33QQNaCmwhKZ7QDnwr6YYF9z668KV/sg=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MA9PR06MB533930
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   f69035c81d74357401522b7e4275fa6d7f482a85
-commit: 4f91e3a5b79f3962acff8038dfb89394496faa7d drm/xe/pf: Extract helpers for bulk EQ/PT provisioning
-date:   9 months ago
-config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/archive/20261231/20261231074943.MAXsKnwx-lkp@intel.com/config)
-compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 4f91e3a5b79f ("drm/xe/pf: Extract helpers for bulk EQ/PT provisioning")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261231074943.MAXsKnwx-lkp@intel.com/
-
-cocci warnings: (new ones prefixed by >>)
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:254:1-20: pf_pick_vf_config() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:427:1-20: pf_push_vf_cfg() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:462:1-20: pf_get_spare_ggtt() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:474:1-20: pf_set_spare_ggtt() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:862:1-20: pf_get_spare_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:873:1-20: pf_set_spare_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:905:1-20: pf_release_config_ctxs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1210:1-20: pf_get_spare_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1221:1-20: pf_set_spare_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1252:1-20: pf_release_config_dbs() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1481:1-20: pf_get_spare_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1492:1-20: pf_set_spare_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1623:1-20: pf_release_vf_config_lmem() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1766:1-20: xe_gt_sriov_pf_config_bulk_set_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1816:1-20: xe_gt_sriov_pf_config_get_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:1835:1-20: xe_gt_sriov_pf_config_set_lmem_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2136:1-20: xe_gt_sriov_pf_config_set_exec_quantum_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2175:1-20: xe_gt_sriov_pf_config_get_exec_quantum_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
->> drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2202:1-20: pf_bulk_set_exec_quantum() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2369:1-20: xe_gt_sriov_pf_config_set_preempt_timeout_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2407:1-20: xe_gt_sriov_pf_config_get_preempt_timeout_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
->> drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2434:1-20: pf_bulk_set_preempt_timeout() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2634:1-20: xe_gt_sriov_pf_config_force_sched_priority_locked() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt)); check prototype
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2650:1-20: pf_reset_config_sched() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-   drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c:2744:1-20: pf_reset_config_thresholds() asserts xe_gt_sriov_pf_master_mutex(gt) is held but lacks __must_hold(xe_gt_sriov_pf_master_mutex(gt)) or __must_hold_shared(xe_gt_sriov_pf_master_mutex(gt))
-
-vim +2202 drivers/gpu/drm/xe/xe_gt_sriov_pf_config.c
-
-ac6598aed1b36d Michal Wajdeczko 2024-04-15  2195  
-4f91e3a5b79f39 Michal Wajdeczko 2026-04-02  2196  static int pf_bulk_set_exec_quantum(struct xe_gt *gt, u32 exec_quantum,
-4f91e3a5b79f39 Michal Wajdeczko 2026-04-02  2197  				    unsigned int first_vf, unsigned int num_vfs)
-4610da71fc3e3f Michal Wajdeczko 2025-10-30  2198  {
-4610da71fc3e3f Michal Wajdeczko 2025-10-30  2199  	unsigned int n;
-4610da71fc3e3f Michal Wajdeczko 2025-10-30  2200  	int err = 0;
-4610da71fc3e3f Michal Wajdeczko 2025-10-30  2201  
-4610da71fc3e3f Michal Wajdeczko 2025-10-30 @2202  	lockdep_assert_held(xe_gt_sriov_pf_master_mutex(gt));
-4610da71fc3e3f Michal Wajdeczko 2025-10-30  2203  
-4f91e3a5b79f39 Michal Wajdeczko 2026-04-02  2204  	for (n = first_vf; n < first_vf + num_vfs; n++) {
-4610da71fc3e3f Michal Wajdeczko 2025-10-30  2205  		err = pf_provision_exec_quantum(gt, VFID(n), exec_quantum);
-4610da71fc3e3f Michal Wajdeczko 2025-10-30  2206  		if (err)
-4610da71fc3e3f Michal Wajdeczko 2025-10-30  2207  			break;
-4610da71fc3e3f Michal Wajdeczko 2025-10-30  2208  	}
-4610da71fc3e3f Michal Wajdeczko 2025-10-30  2209  
-4f91e3a5b79f39 Michal Wajdeczko 2026-04-02  2210  	return pf_config_bulk_set_u32_done(gt, first_vf, num_vfs, exec_quantum,
-4610da71fc3e3f Michal Wajdeczko 2025-10-30  2211  					   pf_get_exec_quantum, "execution quantum",
-4610da71fc3e3f Michal Wajdeczko 2025-10-30  2212  					   exec_quantum_unit, n, err);
-4610da71fc3e3f Michal Wajdeczko 2025-10-30  2213  }
-4610da71fc3e3f Michal Wajdeczko 2025-10-30  2214  
-
-:::::: The code at line 2202 was first introduced by commit
-:::::: 4610da71fc3e3f3726dc19c9acaa054b003113d6 drm/xe/pf: Add functions to bulk configure EQ/PT on GT
-
-:::::: TO: Michal Wajdeczko <michal.wajdeczko@intel.com>
-:::::: CC: Michal Wajdeczko <michal.wajdeczko@intel.com>
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Great news, and thanks for the long runs.=0A=
+=0A=
+Could you reply to the message RAM patch with these numbers, and your Teste=
+d-by if you are happy with it? It would show that the problem is =0A=
+not only on the Fairphone 2:=0A=
+https://lore.kernel.org/r/20261218-smem-msgram-device-v1-1-7866eb6a692d@atl=
+r-engineering.com=0A=
+=0A=
+Happy New Year,=0A=
+Alexandre=
