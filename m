@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798716574;
-	b=nxEmmjCRAb2thmoRLJAxTeb328GADVUdS3ztb1fVVimouBmtxLCab3bgf5yipxcYdYEc
-	 bIsm1Tps70J42iHiamtTk6j1R/eZFmUpmwuQCQLY9H0d3dZpNYHmRPbCj29p99r7UhV/3
-	 mbA2LGGEZ+mhRDPWmuPyD6J4bPUZytA9zFvpqkCnqQI9X3y5NM/57T+iZ7tUZH4WLsunG
-	 9sNh9i26Rp4HoKfLjrDP12QgdnD2pnnNwn4sW91GtMM9YM44cg45q4dZkCDNeZNgatp2N
-	 dyOw0WUsrBebhpeIUKZEopIUOBIEx12DsKylLsN6rWiUx704YLMg1Qe8wt9qXeBTXSg==
+	t=1798716779;
+	b=cXsYAD0jUDKZQ3BcjrfgTrEp/cAEOxV9gwsEJbw0OfCfRhB3lIWocGchhVIhZcAT7CSw
+	 b6rOwG9U8ZesGw3Lsn+5nJ8G7N84feq6ZKHTibhYoJHkFeMnShAjIZZNooYhniBoc1wmX
+	 YRRW7yPgDKEhhLNFhR0i+pJrN+hWeYN3z3f3YemJhcw7v5ivabNBVs9icfa3iEogywWFh
+	 ANfQP0Ir5V93Y0oxaqhO4N7KMIOQYMiiDw/w61fpjVnBrzIAVjE+DFN/L/rfX9+bniJgw
+	 CPNPtZSscKINOHasjt0Ny2lgQuqVQ67Pih+gvpP0xpPKrnV3CC4Xr871Xjvm3QpfdlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798716574;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+0hv7xLLkYytjaxLBDwoHbHS0pcEK9s7zCpP5fzHqqA=;
-	b=zcw5fVAGs28IMaIFPuHnpJj6zknUka+Np7p+oRqdASwIyzlCrZP546YSaIbloNdaTrhO
-	 U0gjGGny05CLHTEMZdAcoxFiPsAX6IfddoRN7S0DL3tHeBdCtSzjKViRP8afTVSbh8Bb/
-	 S7RB6PgK/seW9oBYoQn9NPNhFBh1ONbpKnjiFJpQfaKH1XxLxeKXWuwFSXKc6giNNBfv1
-	 BlnoNDWvRtBJh7yJr0AWQWMRIkAs3cRB0oOTiQlU/M2QJJ7Zr9KFJT1y9UKUVptQk5P5u
-	 ITNT/pwPlbR2vBprTaHF/PbeHR1QpI/YBiuNDTrK3ygOkEIyK8XUzvyR3X5cQlJIiUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798716779;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Content-Language:
+	 From:In-Reply-To:Content-Transfer-Encoding:X-CMS-MailID:
+	 X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:X-CMS-RootMailID:
+	 References;
+	bh=fq4XU2J0TyNjuonYgUsde5gO4y6NvD/dri/WG/kNxN0=;
+	b=w1BI8bg41lZP81/V1i1Co+AkTDzLuNWsJ5Yggg0P2lAD6CdL4tB1cD4azq7IVE8V4xVC
+	 eAgBJ/mzB/0+S2ZfacH/T6NEgZuPCNWDGDBD/ATx3Jz+9SYAfsndlaKqqYVrXxeI/4CCq
+	 /24ooUZEHLxLFSWZSokUyxu9rY7Rc4ORxBZeD+/ZhpumyiKfkVP8cntm2TuMpcAQHzkru
+	 ACFXyrtD74JCwCYU0n76GhJ7iQMv/ypsz1g7R8E1fSQ875FjJKOxEj0jeItkO8pE+e94P
+	 qaCmqBEXZC0UVAipcWFW8MardwJeA0a55E/F0YXgSXWX6oRbwKq0Kg1YFmYCYqK9Gbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HL12/gqa";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=O9KvUbl2;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9959606A31F;
-	Thu, 31 Dec 2026 11:29:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CF02606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 11:32:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CF02606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HL12/gqa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 645551F000DA;
-	Thu, 31 Dec 2026 11:29:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798716573;
-	bh=+0hv7xLLkYytjaxLBDwoHbHS0pcEK9s7zCpP5fzHqqA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=HL12/gqaaoEoQ29ddQz+3B7GVkTqo5GVJOTzaBDv2nMkx3K1mzLOA6TMC3mWs9EnK
-	 cYUjKeemJ4+Ea1bdhP79bsLQcMfkmz5KuI7iolHfQVTosh2qyOZk63iOYJS0g6Sa44
-	 QjjPrL0qn22yimSfNY/GWdgJh+LA5nvA2S4fOVy35DhQnv1fTkIcCVzFNVvGyK1tjl
-	 Y6CHxlm53L7MIyiymxbWbnUiSqEJRkiNDslap4pW72Bqt6Z+O7azlnfHspjXgF7XzX
-	 IUdNbp0vOS7LcCPo1WWPl4xH59kJcEJWtuHu7kyX0e3al4nHdqpZCAs6SFfEVoEhTB
-	 XHeDHAOKGl50Q==
-Date: Thu, 31 Dec 2026 11:29:24 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Adrian Arjoca <ardox@axos-project.com>
-Cc: bentiss@kernel.org, jikos@kernel.org, linux-iio@vger.kernel.org,
- linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
- srinivas.pandruvada@linux.intel.com
-Subject: Re: [PATCH v2 4/4] iio: light: hid-sensor-prox: Initialize default
- low presence threshold
-Message-ID: <20261231112924.61c6db55@jic23-hlaptop>
-In-Reply-To: <20261230131615.28714-1-ardox@axos-project.com>
-References: <20261230131615.28714-1-ardox@axos-project.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=O9KvUbl2
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261231113256euoutp0231e8c7b42fd06e46ca6cb4591163b16c~2U2DM7s9n0479504795euoutp02j
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 11:32:56 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261231113256euoutp0231e8c7b42fd06e46ca6cb4591163b16c~2U2DM7s9n0479504795euoutp02j
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1798716776;
+	bh=fq4XU2J0TyNjuonYgUsde5gO4y6NvD/dri/WG/kNxN0=;
+	h=Date:Subject:To:From:In-Reply-To:References:From;
+	b=O9KvUbl2H3tWNEng6cwuWyMNLoI67JTY2EFUHXpeb00iQyv9fksQNsXjC7338fioI
+	 VRVnsRjJ3xG07RIegM8s8l0Q9JnA49xgrTFp5xRa0W8DHFEtwQBrCxA9d6/oGqIxHP
+	 Ixi+MfHOqd+ctMGWYiYNlMbfEJ5mfyVPYvTas6E8=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261231113255eucas1p288d42e645bfb5b24f877218aebeae16c~2U2CzpxGw0343503435eucas1p2c;
+	Thu, 31 Dec 2026 11:32:55 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261231113255eusmtip24193804d9049888548898ddb979641dc~2U2CgsvZF1290812908eusmtip2y;
+	Thu, 31 Dec 2026 11:32:55 +0000 (GMT)
+Message-ID: <7410eb5f-2cf5-48c5-9fdf-06cb8a2dbdd3@samsung.com>
+Date: Thu, 31 Dec 2026 12:32:55 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,84 +64,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH] swiotlb: handle an unset high_memory in
+ swiotlb_init_remap()
+To: lirongqing <lirongqing@baidu.com>, Robin Murphy <robin.murphy@arm.com>,
+	iommu@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <20261224111455.1715-1-lirongqing@baidu.com>
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261231113255eucas1p288d42e645bfb5b24f877218aebeae16c
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261224111507eucas1p2b69d181388418bf9e051e49d26a46670
+X-EPHeader: CA
+X-CMS-RootMailID: 20261224111507eucas1p2b69d181388418bf9e051e49d26a46670
+References: <CGME20261224111507eucas1p2b69d181388418bf9e051e49d26a46670@eucas1p2.samsung.com>
+	<20261224111455.1715-1-lirongqing@baidu.com>
 
-On Wed, 30 Dec 2026 14:16:15 +0100
-Adrian Arjoca <ardox@axos-project.com> wrote:
+On 24.12.2026 12:14, lirongqing wrote:
+> From: Li RongQing <lirongqing@baidu.com>
+>
+> swiotlb_init_remap() computes phys_limit for the SWIOTLB_ANY case from
+> high_memory, but high_memory is a derived value that is only valid after
+> free_area_init() has run; set_high_memory() is the generic place that
+> initializes it.  The function must not dereference high_memory
+> unconditionally.
+>
+> If swiotlb_init_remap() is reached before high_memory has been set,
+> high_memory - 1 underflows and virt_to_phys() stores a bogus phys_limit.
+> That limit is used by alloc_dma_pages() to reject memory which cannot be
+> addressed and by default_swiotlb_limit(), which Xen uses to implement
+> dma_supported(); a corrupted value defeats the first check and makes the
+> latter reject otherwise supported DMA masks.
+>
+> Fall back to the end of DRAM from memblock when high_memory is not
+> available yet.  memblock is populated as soon as memory is registered,
+> well before any swiotlb initialization, and on the 64-bit systems that
+> request SWIOTLB_ANY the two limits are identical.
+>
+> Fixes: ad96ce3252db ("swiotlb: determine potential physical address limit")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Signed-off-by: Li RongQing <lirongqing@baidu.com>
+I've already saw that sashiko report, but it looks that it is purely
+theoretical. All current SWIOTLB_ANY users (x86, powerpc, s390, riscv) call
+this from arch_mm_preinit(). That runs after mm_core_init_early() ->
+free_area_init() -> set_high_memory(). The XEN case is also not real,
+because XEN passes remap callback, so can_grow is false, thus phys_limit
+is not used.
 
-> On Wed, 30 Dec 2026 11:51:43 +0000
-> Jonathan Cameron <jic23@kernel.org> wrote:
-> > I'd like a bit more on how this device actually presents its data.
-> > 1) Fixed frequency output of whether presence detected or not?
-> > 2) Event on change of status e.g. 0/1 value (which should really
-> >    be going via the events interface, not the buffer).
-> > 3) Something else? (hysteresis based change detection and range 0-X values
-> >    for example).  
-> 
-> I captured raw hidraw traffic alongside the 971-byte report descriptor
-> on the UM5606GA (3277:0059) while moving in front of the sensor (distance
-> between 344 mm and 650 mm, below the 1200 mm low threshold):
-> 
-> It is closest to (3); a continuous multi-field Data Updated stream,
-> not a standalone 0/1 presence event:
-> 
-> - Feature Report ID 1 reports ReportingState = All Events (0x0841),
->   PowerState = D0 Full Power (0x0851), ReportInterval = 100 ms
->   (MinimumReportInterval = 50 ms), distance sensitivity = 0 mm,
->   THRESHOLD_LOW = 1200 mm (with MIN = 50 mm, MAX = 6000 mm), and
->   head-orientation sensitivities (az/al = 10, roll/pitch/yaw = 20).
-> 
-> - Input Report ID 2 (43 bytes) carries SensorState (0x0201), SensorEvent
->   (0x0202, consistently 4 = 0x0813 "Data Updated" in this capture),
->   global boolean human presence (0x04b1), global boolean human attention
->   (0x04bd), global distance in mm (0x04b2, 0..65534 mm, unit exp -3),
->   plus three Ordinal logical collections (1..3) tracking up to 3 targets
->   (distance, attention, head orientation angles, correlation ID).
-> 
-> - Unused Ordinal slots emit NullState sentinels: 0xFF/0xFFFF on unsigned
->   fields and logical_max + 1 on signed angle fields (e.g. 91 for
->   -90..90, 181 for -180..180).
-> 
-> - Timing: while distance/head pose were changing, asynchronous Report ID 2
->   updates arrived at a steady ~330 ms cadence (~3 Hz, likely the sensor's
->   internal CV frame rate) rather than the configured 100 ms interval.
->   During the first ~1.5 s when distance stayed at 650 mm and angles were
->   nearly static, no standalone asynchronous report fired (only cached
->   echoes from synchronous reads).
-> 
-> - In this trace a second person also briefly appeared in Ordinal 2
->   (691-791 mm, attention=0) for ~1.6 s before returning to NullState,
->   while global presence and attention stayed 1 throughout. I haven't yet
->   captured a presence 1->0 crossing past the 1200 mm threshold, so I
->   can't yet confirm whether the firmware adds hysteresis on 0x04b1.
-> 
-> So from the device side it continuously streams distance and presence/
-> attention state at ~3 Hz when active, which fits the existing buffered
-> proximity/attention channels, while THRESHOLD_LOW controls the internal
-> presence boolean (0x04b1) computed by the firmware.
-> 
+I would reword the description to point that this is only the hardening
+change, fix the braces formatting so checkpatch doesn't complain and add
+sashiko link:
 
-Good info, thanks. So that presence boolean should probably be conveyed as
-an event whilst the data output goes through the buffered path (or sysfs).
+https://sashiko.dev/#/bug/linux-ce7f0be6-cb47-4f1d-b662-bac790b2d6be
 
-The 3 targets part is trickier.  That perhaps maps to 3 channels with appropriate
-events on each?  Possibly multiple channels for each given different types of
-measurement.
 
-The presence of data on only some of those channels will have to use those
-special values.  Those are odd and we need to somehow let userspace know about that.
-Two options come to mind.
+> ---
+>  kernel/dma/swiotlb.c | 11 ++++++++---
+>  1 file changed, 8 insertions(+), 3 deletions(-)
+>
+> diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
+> index dbf2abd..338816b 100644
+> --- a/kernel/dma/swiotlb.c
+> +++ b/kernel/dma/swiotlb.c
+> @@ -560,9 +560,14 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
+>  #ifdef CONFIG_SWIOTLB_DYNAMIC
+>  	if (!remap)
+>  		io_tlb_default_mem.can_grow = true;
+> -	if (flags & SWIOTLB_ANY)
+> -		io_tlb_default_mem.phys_limit = virt_to_phys(high_memory - 1);
+> -	else
+> +	if (flags & SWIOTLB_ANY) {
+> +		if (high_memory)
+> +			io_tlb_default_mem.phys_limit =
+> +				virt_to_phys(high_memory - 1);
+> +		else
+> +			io_tlb_default_mem.phys_limit =
+> +				memblock_end_of_DRAM() - 1;
+> +	} else
+>  		io_tlb_default_mem.phys_limit = ARCH_LOW_ADDRESS_LIMIT;
+>  #endif
+>  
 
-1. Much discussed but never implemented - add meta data channels. The problem there
-   has always been how to describe the content in a generic way.
-2. Extra sysfs attributes for each channel to say what the 'no data value' is .
-
-I think 2 works better for this given they are fixed values.
-in_distance0_nodataval or something like that?  Name subject to discussion.
-
-Jonathan
-
-> Thanks,
-> Adrian
+Best regards
+-- 
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
 
