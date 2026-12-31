@@ -1,67 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798693201;
-	b=ZMDzP6K9xDqE9p4ay3LbJ5Mep9tRO3e5LmuX0Dymbph7Sy82Hh/re3YALl232U4XCsEQ
-	 rjtG4eq3nLNXTQ4zeUAb6AI/w02GP4Mi464CbRnhTPDEJIKKs9Kwhbv+SexFrxyiB/RP3
-	 hpXTfnkIDixrq8EOkVzQHv4VUitl6ZZ3PKqmAwHJ3yubrkPVBHqI2MIUop31uQmLB3bv9
-	 63isYylZFwegeV8Xx7HTmk/imkYP/zNrgP5WAPleD4Nek7ifjO+cYo2j5Yga8/nNNk0ma
-	 Lm15QQBgCTKcl05C2gx0OS2DQh8th9io2yHSUyhU1IlKjleagatOvDsPRFZ+fKhUVcA==
+	t=1798693216;
+	b=qhmJint4G+8E2tHMkRYxTy+4oy2vceI6MB2HNe2H2VZPznjH9v/SvHDRpdyr3zRKB8Xg
+	 g8uRMQf1To6l2xaNitg0jfHkDL8Co3tbAezRo0APGh3kdN8d7Br6mq+3HM8lAiZteVtO7
+	 ZZRQXNTHhLVcBvUT/2GPqul99g4BrNjZQl67p8fMd0xJzRZWru2OJ+hRO3S5qGFvyKASw
+	 sqXEXvQhbVpJXIT9nK83zgHftrwntWHJwq2DiH+avwjqHbsqVl8DNZhxQg68gIGltWPyJ
+	 X2IwSXUFphSQtmlFzfiN8/9zXNe110IytIOhwKzRKuzafYmF2y+Xcr8OiBER9hw0J2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798693201;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=IB0sK4XOFWjWmvdGkPNvp+8R7Em2Vv+p0kJyENrW2fk=;
-	b=nSZW63upuTU3r/GUWOlo+nrFIBSbIG6CcvcMIy/ayvW3mv9RruH8PNW3y5ZQ6q/H7OwO
-	 sTPI2sdgfZa4ImdRTUf0jMoTWOuHwd2t04wNIqe9Zu77jkSLBpO2PQg9MZGapdi7Bm4sZ
-	 w7qK9UgJeXGumoQAyznSgoGvtt192ZYjhUBozPmgxo4FZ60TX+DKwLf6j8UfKgnq3UQRD
-	 hZNz/gvrxvZFFlBk06xrVw/uH6Y2l4kUHSdjD1p5YP1kYM0BAoFkcA2x565SSvFDRjNY8
-	 lntWQFaegsBI6EjjQDGpbyHVZzv5HDtCwOiRGLWwXWAVkr5ScKY2Whq66zaOqknBdhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798693216;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=qx+wVRMl67PlbPe/3TUB7KuHilNqAP2oucmsHqo1aT0=;
+	b=oBYeFkgd3MBnzDKfJEuBlC9+Gd/buldGAMMpDbr3l4SJ3yWEPKBmk2NKneoeWKzHg1wF
+	 5cprySPecBugjNrCO7CFMaF5VMJacKZzZlcoQcVzhjBkd8F1q4vQjMl6Ez6abat0+45tL
+	 dT2W9K+cnmDUdS+7VcTvYBXN8gEq/zC9/JYizKX8fHlt/yQGmXNON8tPE8JWCvAGFXEG1
+	 ozF72t3AArlZqzTvX5ACQCkfshQ4QbhVBohds5lnWTqrgrgROlijyh4HJTSlqFxYnyUXc
+	 h2RKb+kWIPHWfGa+hFwMG9OmWJZiEjdP5dWTXsBDwyzt3j/dBxvxA20YSfbhO12Pbtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dv3eFDo8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6WFr35j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C5CF606A31F;
-	Thu, 31 Dec 2026 05:00:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1107606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 05:00:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dv3eFDo8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E8AD1F000DB;
-	Thu, 31 Dec 2026 04:59:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6WFr35j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88F5A1F000E4
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 05:00:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798693201;
-	bh=IB0sK4XOFWjWmvdGkPNvp+8R7Em2Vv+p0kJyENrW2fk=;
-	h=From:To:Cc:Subject:Date;
-	b=dv3eFDo85b4T4yaXCWMbejcY0hObjPnaTnpfKdUe56Z0/w540MwxjlFeljltlri3V
-	 nwv/EZp096UtZ2pucZDGR93azv4l/lpgoA7GCuo1TP5LF9QeZWzWKXsClR5e5IBgJO
-	 bqVX73La21q9csjNn8MF7pi8FzWNliFfBM20tc/W7xJY6YXYLCFl36PCXi6DJw+41Y
-	 /ZBFFzFog2BNFo3bHtNpXNBetNCLB8zQE2m+s4r5uGV8y2gkE1lgFEsnpPmzFtOc2w
-	 nZE6INj/dxp0ls7gPOAlKqt6/monX6ZfPqgFFJh2lxv3S4Fr9qX6PCiEJkC3S3wp0E
-	 hTmqzpQwnW5HA==
-From: Miguel Ojeda <ojeda@kernel.org>
-To: Josh Poimboeuf <jpoimboe@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Miguel Ojeda <ojeda@kernel.org>
-Cc: Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	patches@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: [PATCH] objtool/rust: match the generic `unwrap_failed` of Rust 1.101.0
-Date: Thu, 31 Dec 2026 05:59:49 +0100
-Message-ID: <20261231045949.48552-1-ojeda@kernel.org>
+	s=k20260515; t=1798693215;
+	bh=qx+wVRMl67PlbPe/3TUB7KuHilNqAP2oucmsHqo1aT0=;
+	h=From:Date:Subject:To:Cc;
+	b=h6WFr35jk4tOr7CCzLt24HZRFpnuL4xct4A6frZ2n0eZS/7/jaW8XIDI/nxtRzI0w
+	 e2Kt0wiiqUkVSGjNMksFjmyRupqlng6ipUrr2EjR8A7WM3vt987GMvHnhWKGSCofmV
+	 j8i1NQYjcSLeLS15oXhyrBPK/sRfg/WHI7+ITZ2cfPwg6QXvI0ail0Pu5e3iVW1Xsb
+	 sN4WS9XsDVHFkduK5zw6x7gxlNHX6xhjYOfSwbZavoBbAeLeo0PHwIpzlxSl78sZFD
+	 a+a2PxeDbWiYq2mqaqhC9H/3oVkqLWGfFyr0ZKlsD6QdwI+AcNwl/oOFVHl13Umyrl
+	 MQbWhIOsvMwLw==
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c599178442fso1135056266b.2
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 21:00:15 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH5Gq7XEBk/EIfd00FmWH5tUyXQpKPA1z64qSzrIJm5Jf5iZ9z8NT7DCzRybmtm8MqvkfpgbAuuPR7VChU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+DyNsyd2kZQXSaGsdLqTwxEKCZkwJrOy3gU+DgTMi23jJ58Cg
+	GdaWtf6qrBrI5kTs9ZmM0cxljnI/stQb6kbr+PM0LfHrfdmb5cnq2/2NBbE6OHmQwpaP7xMmmQR
+	Zn1CCnia50i03bTLBrYXcaCHfslxkcC8=
+X-Received: by 2002:a17:907:9624:b0:c55:731f:c5ff with SMTP id
+ a640c23a62f3a-c59ea5ff396mr1602814366b.1.1798693214242; Wed, 30 Dec 2026
+ 21:00:14 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,62 +59,130 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Thu, 31 Dec 2026 14:00:01 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd9djZsgs2fGXqjkaUfpWsLe68OhkuVKcJE3h28x9SHckQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rp0Rsf9Q-9OHhR6fSZW2f20_Apj6oYce-7JtBm3pqg9k_urlwhiyfkZxc
+Message-ID: <CAKYAXd9djZsgs2fGXqjkaUfpWsLe68OhkuVKcJE3h28x9SHckQ@mail.gmail.com>
+Subject: [GIT PULL] exfat update for 7.5-rc1
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Sungjong Seo <sj1557.seo@samsung.com>, "Yuezhang.Mo" <Yuezhang.Mo@sony.com>, 
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, exfat@lists.linux.dev, 
+	Chi Zhiling <chizhiling@163.com>, Chi Zhiling <chizhiling@kylinos.cn>
+Content-Type: text/plain; charset="UTF-8"
 
-Starting with Rust 1.101.0 (released 2026-12-24), under
-`CONFIG_CC_OPTIMIZE_FOR_SIZE=y`, `objtool` may report:
+Hi Linus,
 
-    lib/find_bit_benchmark_rust.o: warning: objtool: _R..._6kernel6module6Module4init()
-    falls through to next function _R..._13InPlaceModule4initBy_()
+This is exfat update pull request for v7.5-rc1. I add a description of
+this pull request below. Please pull exfat with following ones.
 
-due to calls to the `noreturn` symbol:
+Thanks!
 
-    core::result::unwrap_failed::<kernel::alloc::AllocError>
+The following changes since commit c912c0c963de8cfd561de2f7711a06eb3a623f6c:
 
-because Rust made `unwrap_failed` generic [1]. It doesn't fail when
-optimizing for performance because each crate gets its own copy of
-the function.
+  Merge tag 'for-linus' of
+git://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma (2026-12-21
+17:16:03 -0800)
 
-Thus look for the name anywhere in the symbol instead, like we already
-do for `assert_failed`, which is generic too.
+are available in the Git repository at:
 
-This covers `unwrap_failed_inner` as well, so remove its entry.
+  git://git.kernel.org/pub/scm/linux/kernel/git/linkinjeon/exfat.git
+tags/exfat-for-7.5-rc1
 
-See commit 56d680dd23c3 ("objtool/rust: list `noreturn` Rust functions")
-for more details.
+for you to fetch changes up to 5dc3ce679ee3f4328953a3c9cb9ecdb6220adddb:
 
-Cc: Josh Poimboeuf <jpoimboe@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: stable@vger.kernel.org # 6.12.x (Rust is pinned in older LTSs)
-Link: https://github.com/rust-lang/rust/pull/164059 [1]
-Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
----
- tools/objtool/check.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+  exfat: skip same-block stream lookups in exfat_readdir() (2026-12-27
+08:42:52 +0900)
 
-diff --git a/tools/objtool/check.c b/tools/objtool/check.c
-index 4ef5bf97d333..78e714fe5bb7 100644
---- a/tools/objtool/check.c
-+++ b/tools/objtool/check.c
-@@ -200,8 +200,6 @@ static bool is_rust_noreturn(const struct symbol *func)
- 	       str_ends_with(func->name, "_4core5sliceSp15copy_from_slice17len_mismatch_fail")		||
- 	       str_ends_with(func->name, "_4core6option13expect_failed")				||
- 	       str_ends_with(func->name, "_4core6option13unwrap_failed")				||
--	       str_ends_with(func->name, "_4core6result13unwrap_failed")				||
--	       str_ends_with(func->name, "_4core6result13unwrap_failed19unwrap_failed_inner")		||
- 	       str_ends_with(func->name, "_4core9panicking5panic")					||
- 	       str_ends_with(func->name, "_4core9panicking9panic_fmt")					||
- 	       str_ends_with(func->name, "_4core9panicking14panic_explicit")				||
-@@ -217,6 +215,7 @@ static bool is_rust_noreturn(const struct symbol *func)
- 	       str_ends_with(func->name, "_4core9panicking32panic_null_reference_constructed")		||
- 	       str_ends_with(func->name, "_4core9panicking36panic_misaligned_pointer_dereference")	||
- 	       str_ends_with(func->name, "_7___rustc17rust_begin_unwind")				||
-+	       strstr(func->name, "_4core6result13unwrap_failed")					||
- 	       strstr(func->name, "_4core9panicking13assert_failed")					||
- 	       strstr(func->name, "_4core9panicking11panic_const24panic_const_")			||
- 	       (strstr(func->name, "_4core5slice5index") &&
+----------------------------------------------------------------
+- Advance the valid data length (VDL) before unlocking initialized
+  folios so racing reads cannot cache zeros over newly written data.
+  Zero invalid block tails on buffered reads and fall back to buffered
+  I/O when direct reads cross an unaligned VDL.
 
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
--- 
-2.98.0
+- Serialize file expansion and extending direct writes with mmap
+  write faults so gap zeroing cannot overwrite data in flight.
+  Update i_size and VDL after direct I/O completes. Allow concurrent
+  asynchronous overwrites within the VDL.
 
+- Fix writeback races with truncate and file expansion. Read i_size
+  once per mapping and hold s_lock while updating the cluster chain.
+  Map the allocated part of ranges that cross the end of the chain
+  and report the remaining blocks as holes.
+
+- Let iomap drain dirty folios without issuing I/O after forced
+  shutdown so writers do not hang in balance_dirty_pages().
+
+- Enable RWF_DONTCACHE for buffered reads and writes to reduce
+  page cache usage during streaming I/O.
+
+- Validate the upcase table length and bounds. Check the cluster
+  count against the exFAT limit before adding reserved clusters.
+
+- Skip Vendor Extension entries when freeing clusters to prevent
+  malformed entries from freeing unrelated clusters. Free the newly
+  allocated cluster if zeroing fails during directory expansion.
+
+- Keep creation times unchanged on rename and fix the parent link
+  count when replacing sibling directories.
+
+- Use the full 64-bit directory entry position for inode hashing
+  to reduce collisions on volumes with small clusters. Skip redundant
+  stream entry lookups in exfat_readdir() when the file and stream
+  entries share the same block.
+
+- Avoid truncating the FITRIM minimum length to 32 bits. Prevent
+  volume label changes through read-only mounts, including read-only
+  bind mounts.
+
+----------------------------------------------------------------
+Andrew Stellman (1):
+      exfat: reject cluster counts above the exFAT maximum
+
+Chi Zhiling (4):
+      exfat: drain dirty pages after forced shutdown
+      exfat: increase VDL before unlocking initialized folios
+      exfat: zero invalid VDL tails in buffered and direct reads
+      exfat: hash the full i_pos in the inode hash
+
+Hengyu Liang (1):
+      exfat: do not change the volume label of a read-only mount
+
+Hungyu Lin (3):
+      exfat: preserve creation times during rename
+      exfat: fix parent link count when replacing a sibling directory
+      exfat: preserve the 64-bit FITRIM minimum length
+
+Namjae Jeon (3):
+      exfat: validate upcase table bounds and length
+      exfat: serialize file expansion with mmap write faults
+      exfat: coordinate direct writes with mmap faults
+
+Qijun Xie (1):
+      exfat: skip same-block stream lookups in exfat_readdir()
+
+Shawn Shao (1):
+      exfat: skip vendor extensions when freeing clusters
+
+Wenjie Qi (1):
+      exfat: enable buffered RWF_DONTCACHE
+
+Wesley Atwell (1):
+      exfat: free directory cluster when zeroing fails
+
+Youling Tang (3):
+      exfat: fix iomap mapping when writeback races with truncate
+      exfat: don't map EXFAT_EOF_CLUSTER as a physical cluster
+      exfat: hold s_lock for cluster-chain updates in __exfat_cont_expand()
+
+ fs/exfat/dir.c      |  14 +-
+ fs/exfat/exfat_fs.h |   2 +-
+ fs/exfat/fatent.c   |   6 +-
+ fs/exfat/file.c     | 457 +++++++++++++++++++++++++++++++++++++++-------------
+ fs/exfat/inode.c    |  42 +++--
+ fs/exfat/iomap.c    | 395 ++++++++++++++++++++++++++++++---------------
+ fs/exfat/iomap.h    |  10 +-
+ fs/exfat/namei.c    |   9 +-
+ fs/exfat/nls.c      |  38 ++---
+ fs/exfat/super.c    |   9 +-
+ 10 files changed, 687 insertions(+), 295 deletions(-)
