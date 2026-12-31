@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.235.229.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798681491;
-	b=bVO+BOWNVw99/pLbCTFqaG/4RUn89BzosQ09TE88Nhs+j4wSz2kXef1SHAjM8uXCUiCP
-	 /VscamUgm+vWWaIbQHsmvWgBgksxX7rWs0JhjRMiw+3vCcgdy+QCBWeriBnGAHXMOQXo9
-	 sYkSLyM3kT8ckTKDP32DXSbppPillcP14R2LRM9v8gPver7oJOHfXaHg+r19MJzACsVwf
-	 jDopxe7Jn0qkrYgxRS1RaF+C0lTOl4/laBXODynCSpmn0TsW587Ii8X8GxE12Xr0JrC+X
-	 3H/AUi98KQU7KpsgbE5Fd7MlVhV5avNRra30g6lPcrPYbozsbcmwZuBB9/D/ayJl8Qw==
+	t=1798682108;
+	b=xM3YU5MDl12bSYTRdU84rUxFcYV0zMhr0vOzhcRhBCvqu+3SnjjhKZwnU7Yd9JHzIIwy
+	 azZ+cebYPgEPCz8mebIYDe6q9+VWtp+tjTGThG3ElWJ7TBe6Jd7qFTPu3CEeBxUZO82k/
+	 asRwI9YjdzfTn3D8OEWsXgbcMi6iHGdZA/0+uSJF+zLnb0B7Prkbc74yfAe3tVRQU7D6X
+	 b02SMn//6Wja2VGrrfeERKm/D3rxlX4/P590jilTmiyh6T3URKgwYNSXH86o9PqZ1U2d7
+	 H3Ldj0inIzDJ3DxnxpLkw9V0Ln8i+l5UrthOXbAoQJ66JHoDRrf16ZeoJwfTrsHomSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798681491;
-	h=Received:DKIM-Signature:Date:From:To:Subject:Message-Id:In-Reply-To:
-	 References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=eGbR2bOxFBSiu3/NVtAN0vcRrG7n2TO3Ro2We2bM7Ec=;
-	b=2elAO2pPH4eGtCrL8gXklUUQZUP2mL0wcxCCaaGXOsCZeHu8ln0m3G0sp9QnchQ5GQ/m
-	 o7M46yVSWMsQBuF9/DJAvRrhNGJFiJ7hB2LgmK0UO7iuLMe3vQOUnvvrl3rG+FpHEnrNE
-	 hOZ6PKxCP7yWeKBWKqjBHfhBQP5Hsoa6SEuA+Vmn//zuiuiWOYIU1AJBHed7deiSPBQnj
-	 mvO4xczscAHPd6uN1cn1g7PxcLz5YrCBm877e4UFLEnRB8H8QIzDc7qA1J1hk8XzXIVJa
-	 FwgE7qecs85SmlrM68VOIBQw/PW4fRpLUJaseylRV5sAmJybGzDy/azBV1Z1HSDdE8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798682108;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Chocolate:X-Operating-System:X-Uptime:User-Agent;
+	bh=MokelY6kUyUdSFdpRZwhNwYoke0OA0Q5N4UvNaOOk3c=;
+	b=X4+qURyf+Sb4owEL1LXMPF+yHeCsyaG1KglUvqklgtxK/wgr3XA/sQmA4XiYzVoPCc/K
+	 LGH8UxV4lMfuqP4lN2Ym2RsVg2LMyM7nDxUYprQBdyMimMDRSzA/CabTwrHzLueHr64aw
+	 Eczp4fUaUz0t+pMJHBd4Vv9jE+wkcA8JNdX1cjd9bfb2xN3JT/TYj+VhUjK8W3WEmirHj
+	 s5GWb3IlfC2YGH6RkgoKAliOP22MfVBNnrli9mfLKAUsZItPO4tnv5uM1JPHKGRh3J/cT
+	 BBDdLcbh1dhPnE2WE49Xa9bmZhgeo4A0mTwUh13XpAjfMJcUptJLbsWrIAXZIsmlYjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="OQRWO/U8";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=treblig.org;
+	spf=pass smtp.mailfrom=treblig.org;
+	dkim=pass header.d=treblig.org header.i=@treblig.org header.a=rsa-sha256 header.s=bytemarkmx header.b=pxCcYn0O;
+	arc=none smtp.remote-ip=46.235.229.95
+Received: from mx.treblig.org (mx.treblig.org [46.235.229.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D49606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 01:44:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB073606A31F;
+	Thu, 31 Dec 2026 01:55:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB073606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=treblig.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=treblig.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=OQRWO/U8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4F221F000DA;
-	Thu, 31 Dec 2026 01:44:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1798681491;
-	bh=eGbR2bOxFBSiu3/NVtAN0vcRrG7n2TO3Ro2We2bM7Ec=;
-	h=Date:From:To:Subject:In-Reply-To:References;
-	b=OQRWO/U8VM9lcYxqkNAVMcOKW8za11R+c7x8WYvHs2LQKVnM9t8EvrgTEplIbgjzb
-	 Lqe3UAs9GRlclwoQj9SLQj4v3QTegmEDQHm7/pdSy9qiotFFvHKDuOjfHrL/4bM2vO
-	 eFw3RHaZRJN0A5UbIeSYuV17UtPWP11OUoSmDV1I=
-Date: Wed, 30 Dec 2026 17:44:50 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, Robert Kolchmeyer <rkolchmeyer@google.com>,
- Johannes Weiner <hannes@cmpxchg.org>, Shakeel Butt
- <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, Roman
- Gushchin <roman@kernel.org>, Michal Hocko <mhocko@kernel.org>, Roman
- Gushchin <roman.gushchin@linux.dev>
-Subject: Re: [PATCH 2/4] memcg: make memcg_wq WQ_MEM_RECLAIM
-Message-Id: <20261230174450.8b13b7d046f4b30995922e17@linux-foundation.org>
-In-Reply-To: <e0a356c2f0bc4db08483e21f4409601e.2@linux-foundation.org>
-References: <e0a356c2f0bc4db08483e21f4409601e.0@linux-foundation.org>
-	<e0a356c2f0bc4db08483e21f4409601e.2@linux-foundation.org>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=treblig.org header.i=@treblig.org header.a=rsa-sha256 header.s=bytemarkmx header.b=pxCcYn0O
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=treblig.org
+	; s=bytemarkmx; h=Content-Type:MIME-Version:Message-ID:Subject:From:Date:From
+	:Subject; bh=MokelY6kUyUdSFdpRZwhNwYoke0OA0Q5N4UvNaOOk3c=; b=pxCcYn0O1qzStTyP
+	BgXf6fyPzOp7oP8ZuH1pgadD8cpgEFOH26+Mb3v7/9xdF8xht16VUKMsxlNc63kkkeS/3BccSrVxz
+	CSjTbgRrz+2UMghen3ySrh0CjgKeQZjsDCji52dBclfdNgYncfJpceGt03SdK1gN/hSsw+nyzj/IT
+	kvJOB0IgngsUP+4XWemQoL5KIq7a1GgUtmXgGzJYYu5kQHgEm69x9r3hPZ/+Shqp3Lhqp74Rj/0EX
+	8GW6NRLmzMGSCylei4zuRdCQeIChKgpAdDZ40LWMRnpCYaTPIkgiW0jwAlRuOFFjBt4MzudDVsebg
+	XRzL3mGhXvBr5SpZ9g==;
+Received: from dg by mx.treblig.org with local (Exim 4.98.2)
+	(envelope-from <dg@treblig.org>)
+	id 1xj5Ng-000000005XN-3p5w;
+	Thu, 31 Dec 2026 01:55:04 +0000
+Date: Thu, 31 Dec 2026 01:55:04 +0000
+From: "Dr. David Alan Gilbert" <linux@treblig.org>
+To: Daniel Palmer <daniel@0x0f.com>
+Cc: sammy@sammy.net, geert@linux-m68k.org, linux-m68k@lists.linux-m68k.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] Make sun3 work again.
+Message-ID: <azW1-DaOvk_rYYdQ@gallifrey>
+References: <20260924111851.3501100-1-daniel@0x0f.com>
+ <azWiibkZHDtSAlSe@gallifrey>
+ <CAFr9PXk-Uv3p+dvGfbUft8_FQWWeZsmzN6qkSYfWdSL_q3kcUg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,15 +63,88 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+In-Reply-To: <CAFr9PXk-Uv3p+dvGfbUft8_FQWWeZsmzN6qkSYfWdSL_q3kcUg@mail.gmail.com>
+X-Chocolate: 70 percent or better cocoa solids preferably
+X-Operating-System: Linux/6.12.123+deb13-amd64 (x86_64)
+X-Uptime: 01:45:56 up  7:22,  3 users,  load average: 0.00, 0.00, 0.00
+User-Agent: Mutt/2.2.13 (2024-03-09)
 
-On Wed, 30 Dec 2026 17:38:25 -0800 Andrew Morton <akpm@linux-foundation.org> wrote:
+* Daniel Palmer (daniel@0x0f.com) wrote:
+> Hi David,
+> 
+> On Thu, 31 Dec 2026 at 09:32, Dr. David Alan Gilbert <linux@treblig.org> wrote:
+> > Nice! I've just booted this on one of my real Sun 3/60s (log at bottom).
+> > So,
+> >
+> > Tested-by: Dr. David Alan Gilbert <linux@treblig.org>
+> 
+> Awesome!
+> 
+> > Some questions below:
+> 
+> > > While doing the QEMU work it also fixed up some of the machines
+> > > so they work again.
+> >
+> > Is this a separate qemu from:
+> > https://github.com/MelkhiorVintageComputing/qemu-sun3
+> 
+> This is separate. It seems like everyone is burning their AI budget on
+> similar things.
 
-> Cc: Muchun Song <muchun.song@linux.dev>
-> Cc: Roman Gushchin <roman@kernel.org>
-> Cc: Michal Hocko <mhocko@kernel.org>
-> Cc: Roman Gushchin <roman.gushchin@linux.dev>
+If we keep the AIs busy on 68k then perhaps they'll be too busy to take
+over the planet.
 
-argh.  cc:stable on all four please.
+> I'll have my bot look at that tree and work out if there is anything
+> we can donate. :)
+> Hopefully some of the fixes start landing in mainline QEMU.
+
+I think the last version I'd seen on list from them was:
+https://lists.gnu.org/archive/html/qemu-devel/2026-09/msg00739.html
+
+but someone else found me their git tree.
+
+> Since it was pretty hard to get QEMU to boot some of the OSs that use
+> less exercised parts of the m68k like non-4K pages etc I've started
+> doing the same thing as I did with QEMU but now in FPGA.
+> There is a ~$100 PCIe card with a massive FPGA you can get from
+> aliexpress and that is big enough to fit a complete version of any of
+> the m68k Linux supported machines[0].
+> 
+> > Do you have a git with your other patches in - do you have just the
+> > serial or anything else?
+> 
+> Yes but it's a mess. Once my bot has finished on some FPGA things I'll
+> get it to create a clean branch for you and I'll send you a link.
+
+Thanks.
+For reference I've got a pair of 3/60s, both have colour graphics (the 3/60
+version of what I think is CG3) and I have a SCSI emulator on one which is happily
+booting SunOS.
+
+> > Now, to find a userspace!
+> 
+> I have been working on a completely static (no libc etc) userspace
+> that uses nolibc from the kernel source:
+> https://github.com/fifteenhex/smolutils
+> The shell and stuff is very limited/crude but I needed something small
+> enough to run in 4MB of RAM on a sega megadrive.
+
+Yeh 4MB has always been tricky to fit stuff into.
+
+Dave
+
+> Cheers,
+> 
+> Daniel
+> 
+> 0 - The current bitstreams are here:
+> https://github.com/fifteenhex/smol68k-bitstreams, I will make the
+> tools public later.
+-- 
+ -----Open up your eyes, open up your mind, open up your code -------   
+/ Dr. David Alan Gilbert    |       Running GNU/Linux       | Happy  \ 
+\        dave @ treblig.org |                               | In Hex /
+ \ _________________________|_____ http://www.treblig.org   |_______/
