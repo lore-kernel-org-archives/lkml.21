@@ -1,71 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798679819;
-	b=38gkTRx7OCHIFaZxZyy5bdwVqaoV+Dw7RL6kzc5lygDp3jNr4/aDX6gKGikgBiS4MXSY
-	 nm1RR1EZ+vUeHNkj5sNR1ovi0l2neWanEG+c8jkkXebcfVWJr+0x5pwQqTgc3CjSKPK3A
-	 l5ilR5QRzypv8aK1TV7wSdcFJ9LeSaEaF0+CiVyc0c7855Ugy24yatxGYdhH94T/knYWX
-	 3ryIefn3Nl1lZaX632TOb90aa7uWC0LxctmogBnVKtWZ+M9ggE3ZcRpDaMo2DEXYuOasT
-	 UUj0Fv1vAv6uAygVNj2RtedUPHJPy0PSPFaOwChojquiZQpVs8lILtLI8IQJRvB19SQ==
+	t=1798679903;
+	b=G/4vPaMPRuMJdHvpYPYIAY0sYCh0f2zn4IjNLNjW1RGBoUgQ4aDUR5mxiweFFMfjO0jv
+	 S/Lf9FlfkcKLyZUeMvDf1BYrEAqVGqVQ1YWuFHd9gVyAXmMhG8qkTGYI9HRfw3NAOkept
+	 r9FFh1+vI/5ayWWE6bec1g4u8YPrZ3Ufj698xIdAc0MFv2sTkuhmurvha0lyXMtGNgZWt
+	 fCxMlBYzsj/cweoYLvsjyrofhnKpDI8abBV91XuPs38NwjYLVaX6i7cgmFcHZYR23A69Y
+	 6KmrRD3QP7pnL7j+mor9Yc7Rkiy9wbxQAEMNf5i3ndfyIkx6r0vPSZ6E+jyUQHMCO5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798679819;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=G+X6w2ql7fH+wuckaarb+KIolsYlCtveVw7FC7baYJs=;
-	b=obMJTKhKSEG314YBod8rsjYHwWZ3wIgz3KPnC2YUFWkEAucORKa/s30OLpr6xiY64Fm6
-	 Xh/R/h7SDV5I+tIo08TT2YskaQkdLkEKZfXQN626PLo2mEjrPITUvL0K+C3OPk6K6jZNX
-	 Y6KHvDnjD8ixw2Z6GGA19lOnDo5pF+pALZif3Frn4QRFMAt8/qPQyt3Z+rUXZKDxtZ8w/
-	 5JrNhk+U3wMTPCfYlg62IuXG4ROAHBplwXwG1OcE4iWmdCDu1KMzKmk38Xb/RfIa24xd8
-	 Ke+p1uCga4j8RJjwxkdEY+UA0mLXXPGLxBxm1n55h0eLIV4yV9rAdovlXV2fZlQZB3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798679903;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=gGeu9qXMnpjP4R5sKWnsSUwiTCYbjF8EAvtKns+aizk=;
+	b=VrH19lO+L91PRXAM3LQqRDffyfGQN6OJpdDQ1tQiurwE1GKshcuLPtRbb80+Z4l2LdK6
+	 Y2VjqMNxDogS0ncU3hV+On0cbGnOST5Al/Rasws8V1/3BzlcTYQ7mZ0J7xeApvIM9DP16
+	 e1/21pSmlXnMI3eq5s8PoRCUnAeYBnzl5/UdcqATUh1x1CtkyG0Z/bM+qgIkOuyaA66Td
+	 cYLVFU6+5yg/OxrnTbB1C2p8y1RaiWeMRuJGrmtR0h0gZuAkMQ4xsPa4M+sx8omSBKMqS
+	 x1jC8KAWrhGs8Z6dboC13NtwXPCWw2eQdQ6z+974MTIFLlmONV3xnynGWtys1pf8i3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=faxBd234;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 082FF606A31F;
-	Thu, 31 Dec 2026 01:16:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 082FF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: db83b41e04b711f29a56ed5b684f684d-20261231
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:27294e10-ba33-4ef1-8d53-1f185a2303c8,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:bb7ccf2425a0317aa00b9dde41dcd7b5,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|83|102|136|865|898,TC:nil,Content:0|15|50|99
-	,EDM:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OS
-	I:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: db83b41e04b711f29a56ed5b684f684d-20261231
-X-User: huxiaoying@kylinos.cn
-Received: from thinksys.. [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <huxiaoying@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 746895290; Thu, 31 Dec 2026 09:16:51 +0800
-From: Tom Hu <huxiaoying@kylinos.cn>
-To: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
-	"Derek J . Clark" <derekjohn.clark@gmail.com>,
-	Rong Zhang <i@rong.moe>,
-	Henrique de Moraes Holschuh <hmh@hmh.eng.br>,
-	platform-driver-x86@vger.kernel.org,
-	ibm-acpi-devel@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] platform/x86: thinkpad_acpi: Preserve sensor presence on transient errors
-Date: Thu, 31 Dec 2026 09:16:46 +0800
-Message-Id: <20261231011647.3290940-1-huxiaoying@kylinos.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <179864963270.1183290.815984509013227095.b4-review@b4>
-References: <20261230131424.3285025-1-huxiaoying@kylinos.cn> <179864963270.1183290.815984509013227095.b4-review@b4>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52D7B606A683
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 01:18:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52D7B606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (4096-bit key, unprotected) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=faxBd234
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 04F6240E04AA;
+	Thu, 31 Dec 2026 01:18:14 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id VSqzsOQcmi3O; Thu, 31 Dec 2026 01:18:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1798679891; bh=gGeu9qXMnpjP4R5sKWnsSUwiTCYbjF8EAvtKns+aizk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=faxBd234WVuuYpaKMkXDGmjzuPAiyHHK3pnW6V79aoOILvC3enR4dPOfI21mkfHSM
+	 meNV9tVhQNH/Uf3PSAzdXWZDBSLKGm0Z7J8OfOETZ7zPP29rlS98Qg03CwS1pe9FJ0
+	 WlPmv5vkDoYvy0nr0932smzVCfXM7B67vcrNqTTXfAfww/6+U1LfWpKOs8M0ea9TAo
+	 Uscckq195Cs6yZD4KWyj5nypAmLz0rZAsKgBy3O5AgTyrmAH1C4XCmKTCWHgxLxfEa
+	 UB0053RDB5SmKqdRQ4bqcd/eBtx3MDInjzekQgFQYvEcPRusC6z4mrtvFLsolNyorr
+	 PzVeFVoaV7wiDpEEqqvviG7bJYNwPsn4bJsI2afe69tmtHTh/eXkt6yJAKAexXpsHL
+	 F3ap0mbXGS6dybPUy7MwD2mEgEoa+BkZcIE/rciRzDSbm4dr0I1whtYP2QwQETuXDV
+	 PRCrIPOVIeomG2gDvhnYIfGDbGZ/MR7CiFQTsVETvtGQYQRH27xAjyg3+xkF0gWE3G
+	 3m27d74+87ZSt5ZpPL1hyVeb+3jTS4LRrY17zsxoBO/+qo87CB+IWXxI4dT/rnUoDy
+	 w7bQB516UqLscvAXyEHMBusB7O7YNPTqtgro189QI5Q5PhFnr/Kp62R9UAwaIrpiAp
+	 766++GfKFA76qP+VFoUmXtbc=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 65C4440E00C2;
+	Thu, 31 Dec 2026 01:17:59 +0000 (UTC)
+Date: Wed, 30 Dec 2026 17:17:56 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: x86@kernel.org, Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	linux-kernel@vger.kernel.org, Christoph Hellwig <hch@lst.de>,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>,
+	Kan Liang <kan.liang@linux.intel.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Jiaming Zhang <r772577952@gmail.com>
+Subject: Re: [PATCH 1/4] x86/fpu: Check for missing CET_USER xstate component
+Message-ID: <20261231011756.GEazWtRBpJ0u9mGsAq@fat_crate.local>
+References: <20261206051225.298193-1-ebiggers@kernel.org>
+ <20261206051225.298193-2-ebiggers@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,7 +86,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261206051225.298193-2-ebiggers@kernel.org>
 
-Thanks for the feedback. Okay, I’ll try to handle it as follows.
+On Sat, Dec 05, 2026 at 09:12:22PM -0800, Eric Biggers wrote:
+> If the CPU enumerates shadow stack support, verify that the CET_USER
+> xstate component is also enumerated.  If not, warn and clear
+> X86_FEATURE_SHSTK.  Also make X86_FEATURE_USER_SHSTK depend on
+> X86_FEATURE_SHSTK so that X86_FEATURE_USER_SHSTK gets cleared as well
+> (both here and if XSAVE is later disabled).
+> 
+> Previously, on a buggy CPU or hypervisor that enumerated SHSTK and
+
+We can address this when such a buggy CPU appears. And if a buggy HV does
+that, then it needs to be fixed.
+
+Not the kernel's job to fix some otherwise contrived cases.
+
+Thx.
+
+-- 
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
