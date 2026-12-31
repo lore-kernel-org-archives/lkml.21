@@ -1,53 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798678139;
-	b=SQWNBCY72E4loHj5v4qA60TEVSWiGLPNHnX1AxDR8ezGs61LSdgt6xp2VbnGsu3SGzLT
-	 +bCavuvWxyPzi+OgE9Rg8g4S91EF+HfaIu7ofwMaPLDvorJKVjOtHn7gs87LR2vxmanVD
-	 epYlj+eJaS497+xrLX9AMFGdS8pgkjy2zqHwqIN0ZE8VpL8ZeX55yuxLjlKPO5DulA/X2
-	 7QPtttLalg3ciKD2iClmA1GlflbS4WxaQOmuYpnLnE35/nScPevsBUl5bLJ+epGPvR6si
-	 romRuuaIdssx2t5UQiAOu8ntT7WGrB3nm2QeW8CMwS5a5bDE9pKt8dyOCBTDD29DFWQ==
+	t=1798678266;
+	b=fZSRtILsX5i7NYNdthiPYw5222gtXnzjBWYyZmS91/SGyBQE+RgLm6phgiu7r/9VRzLV
+	 8IVmBXyQBEWqjnKK6shQ99jkNaOOk3tDy49QbsImPAFLQ6ChTPzYjCzThfegUsHeWYAVi
+	 41fMfdwLhyET+DUeWmivSYWbMa71E1xESAPfYCnJZ+92Kxb1bgRguWLfkp7xwqV6wWxwL
+	 VLv1l05wx+1ZtAFhODKI46OWP/tmeQmLi6VCneRn2t6xMhJatNON5IaOa4gVGzKHK3D3L
+	 uE3tphOucjNLaBm47V956buDwm9OO/Rd9QE7DERugGUR6rzZvMs58AYSwICNxXYAtpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798678139;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=MBbg3vOSU1zrUHlcx9sYz3Agjfc4qXnaZQuzQNmy93g=;
-	b=4RrTivJqBG8PfaxlDZECP9rd5fZVIISrG3RMOr9LjguW4RI+dDwtNsTET45wfzErlyg0
-	 5kR4DIEtg4iFEKjrBfnVAzeu0DbxsMWI6Dg6L8R32KK711sNvaqJXpog1OYKZzwsuOlT6
-	 qFAJk6tpWnmEm/mIvPLCQPFRNHMLGqu2yYmC74R8ZOShWUIyqX9/2d4F7+Fswrd7erUaf
-	 zDH7qRn8anV/7jPlAcLOD7Y5H+r9ndPJ8BU86RRb+rN0PcrdVyVImLH/5hMAflp6A4tCq
-	 06yyqo1ZJc4bhVOQPXju44PkDHGwPSHbQ6tIVZxkowcd/BC5plq1c9HK1TylHpMO3eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798678266;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=MgU92u+t79IgGagru8NjDFVOgOYXuf0eAnueoXqOcPk=;
+	b=Vj5hsjeZtupMv2gz3TgoC+RRbEaQWULrSliBx5S9q+Yffsj/Jmsv6YdNhBR3N8nOTDpq
+	 z9/XZMKci5J3qRHat+qaM3Oc+YQyNMo3oU/pOlc8lwio2ceRnp5NPKImuobhKdEQ70m2P
+	 AhcC8G3+ktz1AaiuAjG0t+9HzYoJ4u4EfpIm79Tad+zjn+HKypPyW1pTP/m3YrnI8BRtP
+	 8ur0oDdyomGaoLN8M4+VLBChj4IYO4MNDrZCNsNj3f1vH3GWVX+x/hgT6DJSRTsdOUFXL
+	 ci5R28Wzx4Hcoq4YvksJ1+rq/QUhLd9U4w4itnAnrX/QtDzWnniud6Oe48+FENhV5xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLvNnJNO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTRl01KT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1203D606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 00:48:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D4290606A31F;
+	Thu, 31 Dec 2026 00:51:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DLvNnJNO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB2F51F000DA;
-	Thu, 31 Dec 2026 00:48:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTRl01KT
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id E15571F000DA;
+	Thu, 31 Dec 2026 00:51:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798678138;
-	bh=MBbg3vOSU1zrUHlcx9sYz3Agjfc4qXnaZQuzQNmy93g=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DLvNnJNO2tijVAkpiO90jU5bi3PmKwDbg6OjuhmdEW3DNmnajZRtLr8QBSrGvIkqT
-	 05FfBAR4T1x7ZB3d1iur8mmrlQC4xltIcXYEsQqLK45wo79c5Li3ki2zhGrHc7Qfyj
-	 U2UxPq+VnO/w24CNR7Oqva4y+e6lEuVupTX5D5xs5GB0fJy8Y/srZc3j66uUicherr
-	 g9A2+E4iNdreUH+k/LMDKFFxdzJEUuyh86MlioF0/OTXGfNyyD7Gd9JTfHOJEBcOnf
-	 KPgYTCyvUzwWATF9boQ/+MDUpBpSSLVN+vlHDCwNXmc8L1LO4uNxpGUlB9JdFiBT6q
-	 IwHci3rA/3NWw==
-From: Jaegeuk Kim <jaegeuk@kernel.org>
-To: linux-f2fs-devel@lists.sourceforge.net
-Cc: linux-kernel@vger.kernel.org
-Subject: [PATCH v2] f2fs: unify bio crypt context setup and merge checks
-Date: Thu, 31 Dec 2026 00:48:58 +0000
-Message-ID: <20261231004858.171215-1-jaegeuk@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261230192004.2433114-1-jaegeuk@kernel.org>
-References: <20261230192004.2433114-1-jaegeuk@kernel.org>
+	s=k20260515; t=1798678266;
+	bh=MgU92u+t79IgGagru8NjDFVOgOYXuf0eAnueoXqOcPk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FTRl01KT6SXqAWkllfMB5SxsUp/GdfXTIEdLp0PYAuL2C2Ednt9s9mmVYgr4GXYYP
+	 O8Jdl30qc1/oNzarnmszp+KPo751aREYT52aVAOAqL6s9kmPt/ooG4BsZ95h1wUQiK
+	 hhJ77AoNzgDN/J8iKykIKwbwz95sRpGxOwyHeI0PQLqNRuAjHJPmBv6luD+dPFDwP/
+	 Bt5jY+cCseEW3t1MU+uvlTsSxqq5R7eWEPL4h53KzZt1K74WsKh6ePC2wgwfXqT9Vl
+	 XWKX6WwHVnvevF7/ivdJ1h3KpGk5xedE0oHRJGHjKlrFyK5+ALDaFlkuuHAy17aiMl
+	 JId+jISwdAUKQ==
+Date: Thu, 31 Dec 2026 02:51:02 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Lee Seong Hyeon <ihopenre@gmail.com>
+Cc: dhowells@redhat.com, paul@paul-moore.com, jmorris@namei.org,
+	serge@hallyn.com, keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] KEYS: limit the total search work while listing
+ /proc/keys
+Message-ID: <azWm9gaySBWm92wE@kernel.org>
+References: <20261230131743.1916-1-ihopenre@gmail.com>
+ <20261230131743.1916-3-ihopenre@gmail.com>
+ <azV8hZp3mq2hXsoD@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,214 +61,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <azV8hZp3mq2hXsoD@kernel.org>
 
-Currently, f2fs_set_bio_crypt_ctx() is duplicated right after every
-__bio_alloc() call in the page I/O paths (f2fs_submit_page_bio(),
-f2fs_merge_page_bio(), and f2fs_submit_page_write()), while
-f2fs_crypt_mergeable_bio() is checked alongside io_is_mergeable() in
-f2fs_submit_page_write(). Meanwhile, the cache I/O paths
-(f2fs_submit_cache_read() and f2fs_submit_cache_write()) bypass both
-helpers even for GC data I/O where fio->folio is populated.
+On Wed, Dec 30, 2026 at 11:49:57PM +0200, Jarkko Sakkinen wrote:
+> On Wed, Dec 30, 2026 at 08:17:43PM +0700, Lee Seong Hyeon wrote:
+> > For each key that its possessor may view, proc_keys_show() searches the
+> > keyrings of the reader to find out whether the reader possesses the key.
+> > This happens with key_serial_lock held. Keys that the reader may not view
+> > produce no output, so the lock can be held over any number of them.
+> > 
+> > The limit on a single search does not help much here, because it applies
+> > to each key separately. With 130 such keys and a large tree of nested
+> > keyrings, reading /proc/keys still took more than a second in a VM with
+> > 2 vCPUs, and nobody else can allocate or look up a key during that time.
+> > 
+> > Share one limit between all searches done under the same key_serial_lock
+> > section. Once it is used up, only keys linked directly to the thread,
+> > process or session keyring are still recognised as possessed. The others
+> > are listed only if the reader may view them without possession.
+> > 
+> > With this change the same read takes less than 10 ms.
+> > 
+> > Fixes: 06ec7be557a1 ("[PATCH] keys: restrict contents of /proc/keys to Viewable keys")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
+> 
+> So these changes IMHO are not a bug fix.
+> 
+> The changes kernel to a different kernel, which does not have that
+> particular regression but changes uAPI behavior. LLM eager fix would be
+> probably appropriate term for something like this.
+> 
+> Honestly I don't know how can a problem that can be stated in a single
+> sentence becomes a novel in these commit messages...
 
-Move f2fs_set_bio_crypt_ctx() into __bio_alloc() and
-f2fs_crypt_mergeable_bio() into io_is_mergeable(), guarded by
-fio->folio so that metadata and node cache I/O are unaffected while
-all folio-backed I/O (including cache-based GC data I/O) goes through
-the same crypto context and mergeability helpers.
+It comes down to this:
 
-No functional change.
+	Reproduce does not verify a bug fix.
 
-Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
----
- fs/f2fs/data.c | 79 +++++++++++++++++++++++---------------------------
- 1 file changed, 36 insertions(+), 43 deletions(-)
+It only verifies that the changed kernel tree does not carry the a
+bug that reproduces with the reproducer.
 
-diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
-index c5957a149cfd..5ef0a20c0b6f 100644
---- a/fs/f2fs/data.c
-+++ b/fs/f2fs/data.c
-@@ -624,6 +624,21 @@ static blk_opf_t f2fs_io_flags(struct f2fs_io_info *fio)
- 	return op_flags;
- }
- 
-+static void f2fs_set_bio_crypt_ctx(struct bio *bio, const struct inode *inode,
-+				  pgoff_t first_idx,
-+				  const struct f2fs_io_info *fio,
-+				  gfp_t gfp_mask)
-+{
-+	/*
-+	 * The f2fs garbage collector sets ->encrypted_page or ->is_cache
-+	 * when it wants to read/write raw data without encryption.
-+	 */
-+	if (!fio || (!fio->encrypted_page && !fio->is_cache))
-+		fscrypt_set_bio_crypt_ctx(bio, inode,
-+				(loff_t)first_idx << inode->i_blkbits,
-+				gfp_mask);
-+}
-+
- static struct bio *__bio_alloc(struct f2fs_io_info *fio, int npages)
- {
- 	struct f2fs_sb_info *sbi = fio->sbi;
-@@ -661,33 +676,22 @@ static struct bio *__bio_alloc(struct f2fs_io_info *fio, int npages)
- 	if (fio->io_wbc)
- 		wbc_init_bio(fio->io_wbc, bio);
- 
-+	if (fio->folio)
-+		f2fs_set_bio_crypt_ctx(bio, fio_inode(fio),
-+			fio->is_cache ? 0 : F2FS_FIO_LBLK(fio),
-+			fio, GFP_NOIO);
- 	return bio;
- }
- 
--static void f2fs_set_bio_crypt_ctx(struct bio *bio, const struct inode *inode,
--				  pgoff_t first_idx,
--				  const struct f2fs_io_info *fio,
--				  gfp_t gfp_mask)
--{
--	/*
--	 * The f2fs garbage collector sets ->encrypted_page when it wants to
--	 * read/write raw data without encryption.
--	 */
--	if (!fio || (!fio->encrypted_page && !fio->is_cache))
--		fscrypt_set_bio_crypt_ctx(bio, inode,
--				(loff_t)first_idx << inode->i_blkbits,
--				gfp_mask);
--}
--
- static bool f2fs_crypt_mergeable_bio(struct bio *bio, const struct inode *inode,
- 				     pgoff_t next_idx,
- 				     const struct f2fs_io_info *fio)
- {
- 	/*
--	 * The f2fs garbage collector sets ->encrypted_page when it wants to
--	 * read/write raw data without encryption.
-+	 * The f2fs garbage collector sets ->encrypted_page or ->is_cache
-+	 * when it wants to read/write raw data without encryption.
- 	 */
--	if (fio && fio->encrypted_page)
-+	if (fio && (fio->encrypted_page || fio->is_cache))
- 		return !bio_has_crypt_ctx(bio);
- 
- 	return fscrypt_mergeable_bio(bio, inode,
-@@ -952,7 +956,6 @@ int f2fs_submit_page_bio(struct f2fs_io_info *fio)
- 	struct folio *fio_folio = fio->folio;
- 	struct folio *data_folio = fio->encrypted_page ?
- 			page_folio(fio->encrypted_page) : fio_folio;
--	pgoff_t fio_lblk = F2FS_FIO_LBLK(fio);
- 	size_t bio_offset;
- 	size_t bio_len;
- 
-@@ -969,9 +972,6 @@ int f2fs_submit_page_bio(struct f2fs_io_info *fio)
- 
- 	/* Allocate a new bio */
- 	bio = __bio_alloc(fio, 1);
--
--	f2fs_set_bio_crypt_ctx(bio, fio_folio->mapping->host,
--			fio_lblk, fio, GFP_NOIO);
- 	bio_add_folio_nofail(bio, data_folio, bio_len, bio_offset);
- 
- 	if (!is_read_io(fio->op))
-@@ -1025,15 +1025,21 @@ static bool io_type_is_mergeable(struct f2fs_bio_info *io,
- 	return (io->fio.op_flags & mask) == (fio->op_flags & mask);
- }
- 
--static bool io_is_mergeable(struct f2fs_sb_info *sbi, struct bio *bio,
-+static bool io_is_mergeable(struct f2fs_sb_info *sbi,
- 					struct f2fs_bio_info *io,
- 					struct f2fs_io_info *fio,
- 					block_t last_blkaddr,
- 					block_t cur_blkaddr)
- {
--	if (!page_is_mergeable(sbi, bio, last_blkaddr, cur_blkaddr))
-+	if (!page_is_mergeable(sbi, io->bio, last_blkaddr, cur_blkaddr))
-+		return false;
-+	if (!io_type_is_mergeable(io, fio))
- 		return false;
--	return io_type_is_mergeable(io, fio);
-+	if (fio->folio &&
-+	    !f2fs_crypt_mergeable_bio(io->bio, fio_inode(fio),
-+			fio->is_cache ? 0 : F2FS_FIO_LBLK(fio), fio))
-+		return false;
-+	return true;
- }
- 
- static void add_bio_entry(struct f2fs_sb_info *sbi, struct bio *bio,
-@@ -1093,8 +1099,7 @@ static int add_ipu_page(struct f2fs_io_info *fio, struct bio **bio,
- 							    *fio->last_block,
- 							    fio->new_blkaddr));
- 			if (f2fs_crypt_mergeable_bio(*bio,
--					fio_folio->mapping->host,
--					fio_lblk, fio) &&
-+					fio_inode(fio), fio_lblk, fio) &&
- 			    bio_add_folio(*bio, folio, bio_len, bio_offset)) {
- 				F2FS_BIO(*bio)->entry_cnt++;
- 				ret = 0;
-@@ -1251,7 +1256,6 @@ int f2fs_merge_page_bio(struct f2fs_io_info *fio)
- 	struct folio *data_folio = fio->encrypted_page ?
- 			page_folio(fio->encrypted_page) : fio->folio;
- 	struct folio *folio = fio->folio;
--	pgoff_t fio_lblk = F2FS_FIO_LBLK(fio);
- 	unsigned int fio_cnt = F2FS_FIO_BLKCNT(fio);
- 	size_t bio_offset;
- 	size_t bio_len;
-@@ -1272,9 +1276,6 @@ int f2fs_merge_page_bio(struct f2fs_io_info *fio)
- alloc_new:
- 	if (!bio) {
- 		bio = __bio_alloc(fio, BIO_MAX_VECS);
--		f2fs_set_bio_crypt_ctx(bio, folio->mapping->host,
--				fio_lblk, fio, GFP_NOIO);
--
- 		add_bio_entry(fio->sbi, bio, data_folio, bio_len,
- 			     bio_offset, fio->temp);
- 	} else {
-@@ -1350,7 +1351,6 @@ void f2fs_submit_page_write(struct f2fs_io_info *fio)
- 	struct folio *bio_folio;
- 	struct f2fs_lock_context lc;
- 	enum count_type type;
--	pgoff_t fio_lblk;
- 	unsigned int fio_cnt;
- 	size_t bio_offset;
- 	size_t bio_len;
-@@ -1386,24 +1386,18 @@ void f2fs_submit_page_write(struct f2fs_io_info *fio)
- 	/* set submitted = true as a return value */
- 	fio->submitted = 1;
- 
--	fio_lblk = F2FS_FIO_LBLK(fio);
- 	fio_cnt = F2FS_FIO_BLKCNT(fio);
- 
- 	type = WB_DATA_TYPE(bio_folio, fio->compressed_page);
- 	for (unsigned int i = 0; i < fio_cnt; i++)
- 		inc_cache_count(sbi, type);
- 
--	if (io->bio &&
--	    (!io_is_mergeable(sbi, io->bio, io, fio, io->last_block_in_bio,
--			      fio->new_blkaddr) ||
--	     !f2fs_crypt_mergeable_bio(io->bio, fio_inode(fio),
--				fio_lblk, fio)))
-+	if (io->bio && !io_is_mergeable(sbi, io, fio, io->last_block_in_bio,
-+					fio->new_blkaddr))
- 		__submit_merged_bio(io);
- alloc_new:
- 	if (io->bio == NULL) {
- 		io->bio = __bio_alloc(fio, BIO_MAX_VECS);
--		f2fs_set_bio_crypt_ctx(io->bio, fio_inode(fio),
--				fio_lblk, fio, GFP_NOIO);
- 		io->fio = *fio;
- 	}
- 
-@@ -1507,9 +1501,8 @@ void f2fs_submit_cache_write(struct f2fs_io_info *fio)
- 	fio->submitted = 1;
- 	inc_cache_count(sbi, F2FS_WB_CP_DATA);
- 
--	if (io->bio &&
--	    (!io_is_mergeable(sbi, io->bio, io, fio, io->last_block_in_bio,
--			      fio->new_blkaddr)))
-+	if (io->bio && !io_is_mergeable(sbi, io, fio, io->last_block_in_bio,
-+					fio->new_blkaddr))
- 		__submit_merged_bio(io);
- alloc_new:
- 	if (io->bio == NULL) {
--- 
-2.53.0
+Do you disagree with this?
 
+Br, Jarkko
