@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798733580;
-	b=L8VJ//NU6Y7AbWuWwF33vZqMxrPzqsOMrTaOGjxiQxRwchQdjey3VC08WUEwHWl+8QES
-	 QMyquZ0hB9MRBuEqJH6FECzeqj0RTtQEbsrqq/Sqnhx5xtf6udw9lzq8KC7J+UjtCjcwY
-	 Li52yVHqA/mSpBf7DOz8DQSpdeqNXbH3soB3L0cIAvAC/DzS9szczn42DDoc4ijQzmRE+
-	 d5sAS8BnRHheHi2d3AtU/qWBsrGSCuFA1FIT8UC0YJOZqgy8sYP+OVKJmBBIbPEEMO/se
-	 v2CfJtfZ1uaI48xKSId9c1ihS2u3LwgPXmZlhNt/d3ycqqTizro4sPko4WzUzCBizig==
+	t=1798733596;
+	b=FEyv/arVaPrJBITvmtnK7vM2K8KiVfLbYdDxwK6KPFXFeAqePjp2ue7Ta3BGrvOh+094
+	 /yyH/y284f6pP0ukcAlaMPr6p76t3bJFPlOf8c/bTW8e+Vh5Ahtb/OWXeStMBEOVtxcgE
+	 cIH6wiBCeZaFTBkJA5e615XMX7RkcGytCDuna86DV8MN7am3TBAI55Bzee5ZRjU1jCYl5
+	 6NOEfygJWWeOq7oyuY27/oADlHOb1BFRO1OUcmyW53wny7DGCJT6ts/d+Fm/Z7EeH0m0p
+	 s+VsKoSkKHHMuMYslJXbVbUh4F+/Z2jaBBmRqn4SW/CWYbVmBRYiw7wSg27/OG5QjyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798733580;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798733596;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=1eQczzbZG23g50Y6ap0DhEjnisujmvMrUdCpn9xc5M4=;
-	b=fOtG2aAxMw11VVYYYFzef2JPEE9W07dLDKxpfdam64hyMJHlxiByT7xhJPcSoskLPuwS
-	 5g2y/Clz2WYF7o9H4nNfeGNBRhbzj3Rr8K4zkkSvxSfS/7RT/ymN+XmrohxAF+lzTvMyS
-	 6728AacegCc2g59j3pYE61/qsZ8B/nTLPML0Pb+XVfDsxWtdmaJ10ITW8pJyzgBSeTRRq
-	 2iSNLoG3lhrvZDHXfRwIvTF+bwyw87R6+aYOckA7H2dV2dCXwva79+Qqf1DACXjHiIDO3
-	 ZP6ejOrwJ46RbSTO0deo47qwzKFoRrp7dzkGULbAj0BCYykUHB8EIT+R1QP0Q07lT1A==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ElrU0+8X6Wg6gClIpKDsJ77EvugemuBbK4v7Itb4Qt8=;
+	b=KrPWynvksUmHl9SEWPgemqkgBzahVvjZXzvy3I3bHRlKPKdLLKTrljnugMuuKw91pwbm
+	 LPNmhR5SkQAoUzl5tGzC47aj9pyi01KRxbe0hylW00MRpWJNvwjaqX8KUjZdS8rsVWfoe
+	 v/nHmqt2q2y6QYaBeHGh1TjCGhrYrkHgaJx2s29PG+c5KoWIbYF3WFeKKSFCsj224M4u6
+	 HOq+nAgSvVbOU5fR5AbNtUP+pOFBmf8TdPrAg1BfBQW07EHHsfcpCcHYI+PJXkyrulmMh
+	 H+IGnjimYj5qFcaqJZJ0FqtXqS+1oHgoz6JbWhb67IDYfD4d+RqwLoGAnJsXzQqBy1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aqvdQzNA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U/ie5bcp";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0083606A31F;
-	Thu, 31 Dec 2026 16:12:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4438606A31F;
+	Thu, 31 Dec 2026 16:13:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aqvdQzNA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C72C11F000C4;
-	Thu, 31 Dec 2026 16:12:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U/ie5bcp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2DF11F000C4;
+	Thu, 31 Dec 2026 16:13:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798733579;
-	bh=1eQczzbZG23g50Y6ap0DhEjnisujmvMrUdCpn9xc5M4=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=aqvdQzNADXCDDGmL+HlaVIqERCHIkFBSJ5zMDPPR6Zdqteq3TgLtlKC7VFcPotqIk
-	 Is+Ldjog4X/0LcxpBVQK0ICx16+HHBIF7fdtKLH2qa+MG3trIkGQ/mEzW9fnzcy54a
-	 SU74OnxxYx53ZJU1NgH4gUvslgwvA/fo8H3OPTMcMEHEVAVI5+sFFVU57HMiHmHTLJ
-	 F2HJi5MzufRKP86AF70BELCO3ZxabdbyDmZvMCx5GnCahp0Wc/cnLHA6/xUsFgi/Om
-	 r5ohRfme+qtvuqYy5Et7z55ggNdbzVMoih6Hc8t0bZ/M8xDrSrgHqCLLX4UPYjA0Yi
-	 jPUBG8aRHjZPQ==
-Date: Thu, 31 Dec 2026 16:12:54 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Gabriel Rondon <grondon@gmail.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Maxwell Doose
- <m32285159@gmail.com>, linux-iio@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] iio: fix runtime PM leak in kxcjk-1013 and bmg160
-Message-ID: <20261231161254.397b6a7b@jic23-hlaptop>
-In-Reply-To: <20261230092615.60433-1-grondon@gmail.com>
-References: <20261230092615.60433-1-grondon@gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798733595;
+	bh=ElrU0+8X6Wg6gClIpKDsJ77EvugemuBbK4v7Itb4Qt8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=U/ie5bcpmWftsxF08eSUaENc6egyTc+67IskFHfyc1SgyNBs9/r5nfWne72lTW34u
+	 PdNryDzJNJpJMOFOuPXnKBxHrfEOsch8FLY85TsnRflYbdjMeMDyUa+6qcxIjJEPXa
+	 A145iV9D8IlfNHUp8TKuYNaXcbIcYfZwFZCc9AHc/An7AiUWXaP5pqPLb+NTWr2Vv6
+	 PkN96DdVe4SFCcWbm2jUuNupr3CpNO+U6AfRhzCNxQIKfIwRVvUDe6PSox5OPdykg7
+	 W8fCBYcRT2tH/Fi1c7aNsLZlJyrKLMbQoEDArfNI/FzePo9UMYR75OOo59aFMYy+lC
+	 Bd2PgXsudDg3w==
+Date: Thu, 31 Dec 2026 10:13:11 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
+Cc: linux@roeck-us.net, wim@linux-watchdog.org, devicetree@vger.kernel.org,
+	conor+dt@kernel.org, krzk+dt@kernel.org, linux-rtc@vger.kernel.org,
+	priyanka.jain@nxp.com, linux-hwmon@vger.kernel.org,
+	lakshay.piplani@nxp.com, linux-kernel@vger.kernel.org,
+	alexandre.belloni@bootlin.com, linux-watchdog@vger.kernel.org,
+	vikash.bansal@nxp.com
+Subject: Re: [PATCH v10 1/4] dt-bindings: rtc: Add NXP PCF8525 RTC
+Message-ID: <179873359067.450686.1992407985808532226.robh@kernel.org>
+References: <20261231082247.1969688-1-shivprakash.gupta@nxp.com>
+ <20261231082247.1969688-2-shivprakash.gupta@nxp.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,52 +61,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261231082247.1969688-2-shivprakash.gupta@nxp.com>
 
-On Wed, 30 Dec 2026 06:26:13 -0300
-Gabriel Rondon <grondon@gmail.com> wrote:
 
-> Both drivers lose a runtime PM reference whenever the motion event and the
-> any-motion trigger have been enabled at the same time. Jonathan suspected
-> this in kmx61 while reviewing a different fix [1]. kmx61 has the same early
-> return, but its power state helper also tracks per-sensor state, so I left
-> it out of this series.
+On Thu, 31 Dec 2026 13:52:44 +0530, Shiv Prakash Gupta wrote:
+> Add a Devicetree binding for the NXP PCF8525 I2C RTC. Describe the
+> optional INTA interrupt used for RTC alarm and timestamp events, and
+> the INTB interrupt used by the watchdog.
 > 
-> I do not have the hardware. This was reproduced with the real drivers in
-> QEMU, on top of i2c-stub and a simulated interrupt, reading
-> power/runtime_usage. The test kernel was v7.4 with the two drivers from
-> mainline, with the new default_trigger assignment replaced by its v7.4
-> equivalent.
+> Add properties to select the temperature-compensation crystal model
+> and the initial watchdog timeout.
 > 
-> Usage count after each step, same for both drivers:
-> 
->                                     before          after
->   enable event                      1               1
->   enable buffer (any-motion trig)   3               3
->   disable event                     3               2
->   disable buffer                    1, active       0, suspended
-> 
-> The other enable/disable orders leak one reference as well, and end at 0
-> with the fix.
-> 
-> [1] https://lore.kernel.org/r/20260512120356.40839-1-m32285159@gmail.com
-> 
-> Gabriel Rondon (2):
->   iio: accel: kxcjk-1013: fix runtime PM leak when event and trigger
->     overlap
->   iio: gyro: bmg160: fix runtime PM leak when event and trigger overlap
-> 
->  drivers/iio/accel/kxcjk-1013.c | 2 ++
->  drivers/iio/gyro/bmg160_core.c | 2 ++
->  2 files changed, 4 insertions(+)
+> Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
+> Signed-off-by: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
+> ---
+>  .../devicetree/bindings/rtc/nxp,pcf8525.yaml  | 96 +++++++++++++++++++
+>  MAINTAINERS                                   |  7 ++
+>  2 files changed, 103 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/rtc/nxp,pcf8525.yaml
 > 
 
-Applied to the fixes-togreg branch of iio.git.
-I'll be rebasing that on rc1 sometime next week so if anyone else has
-time to look that would be great.
-
-thanks,
-
-Jonathan
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
