@@ -1,59 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.120.78
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798761363;
-	b=n0MP+J3j1nONhAtLEF2ashCyctv4Kg1qplbr2gm22vt5BLzhD4VaHMBfKD7qpU4SWgvB
-	 Q59+72hmiF0BnL3tk+4sifKeaoPbW74pKSLf/RT+WUP5urdszLwQkxqdAc6NOdecTkddL
-	 Tym3SQHHXPVTJZ4jl4dGSPDyV7+3SpHNNCUWSHQTNFdKGiQbVg76096VHAhgBXoEkmzOc
-	 nSzJsKt4UT66cZZLSCEjIG6sTFGV7IP2f39/4I/geyFoRUt9aAMk6Ixwvua4iOXr8JhW4
-	 vj+IPxG6K0ebZEehfyY44tRhvExy8pMFrW324TN27w4oMBmwrOTIRnaj8qpGK9aC+ow==
+	t=1798761575;
+	b=5UR2QktpP9R0um2AirfXHB0q6dTNn/WhA/Ln9cDog3IZQt1xaEUj5bnu4vK3uITScFYL
+	 b2ErBcGszrscpaVenXzB4HjVEvvkpAxhCcC03rcMW9cSg5B5GpJdrq+sJdQAWcpFi15WS
+	 jm+c5IINn6Te4533XEjkU6X3UOLrDxVtsafY1Ay97lIJdU2ZEHyuqgWa0JgcU9oNKnaNm
+	 XrVcd5n52aH/V7QwehKza/rl2wM+PqoL58JXVrxMgIDvBDyYy668/lDpH6HQ9VRBgoxTP
+	 S4+P6l4uDCSqRZWOpaFVdI8MTixVghhAB6F2r4N5IdywgOJxYIkOZb2BQ4Z1hmhIRNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798761363;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=n+c0j0gjyifgo0tuyLnohHWNhwER819ftON9XKDIgB0=;
-	b=wHfmoWisPjOMjB0omPxGLYJqpj3ZAq16muP4iAdVOCFfot/usGGfZseXI/Erg04LJmzN
-	 PP1wFK6J74btIBdFP6de5Wp/hOb7d+iq5AlJFTADQmfOcrONrnbfeP+F+zjvECDz3nwjF
-	 mAxXPp+vMqQ1bCRT3vTjPuNaJS2CQdM1rvBlz23An4RN3QMNQ92htVlNa8FgVVqEWHSfK
-	 3oHqCTlzG5lIDobIXnOcQofPKLp1a4P/xzBUDKC81v/KjxLsulz7f6X6BczBY9ESixel6
-	 tFikdjqeP2XuDRy4Ee1ijIVssGdmij7GFivey+5fN6fvBuImExr9T//ypc9BDAv0O4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798761575;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=5ER5wXESQOIWEQs2l0YXKEtfjNEBP647rXn8X+dWblY=;
+	b=H7//UQcpe3idblWVZW2q6nL9pgdUSuLmpAaGMz7Tr0jjXto8+Uzdh0wEw1DqnhyMsUWR
+	 1XoGD0h8h5rLLWJ9XpfXpKKIYjuKGRjNMNUXHPKzqGdYnOlmKfJouaXBv+vWDJnryJ5yD
+	 D6J3RFg/vSQNOnljBJLEE+fHs0d2aZ5P6KSoY4U38qacypbkFBHvqTYzDovP0wdGHr/io
+	 e15+iqfJEng3QLvZvtrIYLLRrYKiD3k0LN3UwCAMd9JbofXpfPIiFrtfhYycKOHbmHmjN
+	 A9wtXqOj8hYHbgaa81Bq5IpfoqM/WNQhWai0y4mZWO1tIhUu3djdrszCdWXSHtI4FnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=erikinkinen.fi;
-	spf=pass smtp.mailfrom=erikinkinen.fi;
-	arc=none smtp.remote-ip=172.234.120.78
-Received: from mail.erikinkinen.fi (mail.erikinkinen.fi [172.234.120.78])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eO1veiVP;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0D4260A2605;
-	Thu, 31 Dec 2026 23:55:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0D4260A2605
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=erikinkinen.fi
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=erikinkinen.fi
-Received: from toolbx (91-152-59-168.elisa-laajakaista.fi [91.152.59.168])
-	by mail.erikinkinen.fi (Postfix) with ESMTPSA id A46B020227;
-	Thu, 31 Dec 2026 23:55:57 +0000 (UTC)
-From: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-To: Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Igor Belwon <igor.belwon@mentallysanemainliners.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-serial@vger.kernel.org,
-	linux-watchdog@vger.kernel.org
-Subject: [PATCH 0/6] arm64: mediatek: Initial MT6878 and Volla Phone Plinius support
-Date: Fri,  1 Jan 2027 01:55:43 +0200
-Message-ID: <20261231-mt6878-initial-v1-0-6f23e4566dd1@erikinkinen.fi>
-X-Mailer: git-send-email 2.98.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84C2C606A6AC
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 23:59:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84C2C606A6AC
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eO1veiVP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798761573; x=1830297573;
+  h=date:from:to:cc:subject:message-id;
+  bh=5ER5wXESQOIWEQs2l0YXKEtfjNEBP647rXn8X+dWblY=;
+  b=eO1veiVPHn1bOKf+rtCsq/UkaW4b06P40jgybu4bSuIlwW2JUUU+W/fQ
+   EbDwwxBIi2XBi106FuCF59e+v2lGQnFXNwN7iMdMmT4FpAOqTGE7EOnEg
+   qgkzSan2LiSwBJi+sAMKFrrQghQyx1mBY0ILSz/XSve/V4XmUnevzsUTV
+   UNy1KBN7VAfJgk3O+Jbv+ut3xcwTrHopPd1j7PZrbszSXyoFik2qPb7GK
+   zlQVs34MyU4LP3AT+ID7Br3Lh9tR6ZIisLo0kYUIfD7B480aaU1C1A66V
+   m2yjup+NTsBnWUJhzyDm9HXfNuhKTnE/nFazWwl0TTxMMn+IYSXIfOY4z
+   g==;
+X-CSE-ConnectionGUID: WU+S+1KiQmebDHmikCvIyA==
+X-CSE-MsgGUID: gfT6Han1TJ+2InpsUU31ZA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7589482"
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="7589482"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 15:59:33 -0800
+X-CSE-ConnectionGUID: mLySVXzvT8qLRXnDvEE2gw==
+X-CSE-MsgGUID: rHRi9m5ETW2mdZeunsL2ew==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="21024782"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by fmviesa005.fm.intel.com with ESMTP; 31 Dec 2026 15:59:31 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjQ3K-000000000iJ-3hOj;
+	Thu, 31 Dec 2026 23:59:26 +0000
+Date: Fri, 01 Jan 2027 00:58:31 +0100
+From: kernel test robot <lkp@intel.com>
+To: Paulo Alcantara <pc@manguebit.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Steve French <stfrench@microsoft.com>,
+ David Howells <dhowells@redhat.com>
+Subject: fs/smb/client/smb1ops.c:398:1-20: cifs_downgrade_oplock()
+ asserts &cinode->open_file_lock is held but lacks
+ __must_hold(&cinode->open_file_lock) or
+ __must_hold_shared(&cinode->open_file_lock)
+Message-ID: <20270101005027.kkhi6D8u-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,78 +83,36 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Dear Maintainers,
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   60033c8dd82da88b3dc7bfdd0895dfcea7017078
+commit: 4c91b67f87ac032c77650108ef9841772b9dc364 smb: client: fix data corruption due to racy lease checks
+date:   11 months ago
+config: hexagon-randconfig-r2105-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101005027.kkhi6D8u-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 98b2966e5ed3f91141d9dae4ebde87cb32d12a89)
 
-Please consider this series for initial support for the MediaTek MT6878
-and the Volla Phone Plinius (Ansuz). It describes the CPU topology,
-PSCI, GICv3, architected timer, watchdog and three UARTs.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 4c91b67f87ac ("smb: client: fix data corruption due to racy lease checks")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101005027.kkhi6D8u-lkp@intel.com/
 
-The CPU types and addresses follow the MIDR and MPIDR values read on the
-Plinius. The first four CPUs are Cortex-A55s and the other four are
-Cortex-A78s. The Plinius enables UART0 as serial0 and leaves UART1
-and UART2 disabled.
+cocci warnings: (new ones prefixed by >>)
+>> fs/smb/client/smb1ops.c:398:1-20: cifs_downgrade_oplock() asserts &cinode->open_file_lock is held but lacks __must_hold(&cinode->open_file_lock) or __must_hold_shared(&cinode->open_file_lock)
 
-The board reserves 2 MiB for Arm Trusted Firmware. Booting this DTB
-requires a bootloader that passes the RAM banks and fixed firmware
-reservations to Linux. The U-Boot revision in [1] imports these from
-the stock bootloader (LK) and preserves no-map. Direct BL33 entry
-bypasses LK and requires a separate, complete reservation map.
+vim +398 fs/smb/client/smb1ops.c
 
-I read the cache registers on each CPU. The A55s have 64 KiB of L2
-each and the A78s have 256 KiB each. All eight cores share a 2 MiB L3
-in one DynamIQ cluster.
-On the staging kernel, Linux registered the two CPU PMUs and the DSU
-PMU, and the idle counters recorded CPU power-down on both CPU types.
+   392	
+   393	static void
+   394	cifs_downgrade_oplock(struct TCP_Server_Info *server,
+   395			      struct cifsInodeInfo *cinode, __u32 oplock,
+   396			      __u16 epoch, bool *purge_cache)
+   397	{
+ > 398		lockdep_assert_held(&cinode->open_file_lock);
+   399		cifs_set_oplock_level(cinode, oplock);
+   400	}
+   401	
 
-Patches 3 and 4 can go through the watchdog tree. They add watchdog
-timeout and system restart support. On MT6878, the system power manager
-controls reset for the connectivity power domain. The individual radios
-have separate reset controls within that domain. I could not verify any
-subsystem reset assignments in the Top Reset Generation Unit (TOPRGU),
-so the watchdog node omits #reset-cells.
-
-The board binding depends on the Volla and Gigaset vendor prefixes
-introduced in patches 1 and 2 of the MT6763 series [2].
-
-I tested the device tree on the Volla Phone Plinius using an earlier
-build of my staging tree [3]. That tree also supports display, storage
-and input.
-
-The board DTB built with W=1 on next-20261229 with the prerequisites
-above and passed schema validation.
-
-Kind regards,
-Erik Inkinen
-
-[1] https://github.com/erikinkinen/u-boot/tree/55bbac9da30c3e050a78dee2fb62dbb81d0049e2
-[2] https://lore.kernel.org/r/20261231-mt6763-initial-v1-0-5511d03af302@erikinkinen.fi/
-[3] https://github.com/erikinkinen/linux/tree/b4b37d625975ff8d8d04888a45dfd29c3c993685
-
-Erik Inkinen (5):
-  dt-bindings: arm: mediatek: Add Volla Phone Plinius
-  dt-bindings: serial: mediatek: Add MT6878 UART
-  dt-bindings: watchdog: mediatek: Add MT6878 watchdog
-  watchdog: mediatek: Add MT6878 support
-  arm64: dts: mediatek: Add Volla Phone Plinius
-
-Igor Belwon (1):
-  arm64: dts: mediatek: Add initial MT6878 support
-
- .../devicetree/bindings/arm/mediatek.yaml     |   4 +
- .../bindings/serial/mediatek,uart.yaml        |   1 +
- .../bindings/watchdog/mediatek,mtk-wdt.yaml   |   1 +
- arch/arm64/boot/dts/mediatek/Makefile         |   1 +
- .../boot/dts/mediatek/mt6878-volla-ansuz.dts  |  37 ++
- arch/arm64/boot/dts/mediatek/mt6878.dtsi      | 452 ++++++++++++++++++
- drivers/watchdog/mtk_wdt.c                    |   1 +
- 7 files changed, 497 insertions(+)
- create mode 100644 arch/arm64/boot/dts/mediatek/mt6878-volla-ansuz.dts
- create mode 100644 arch/arm64/boot/dts/mediatek/mt6878.dtsi
-
-
-base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
-prerequisite-patch-id: e20e502c77977f3c60685053fa604d10b64ddde0
-prerequisite-patch-id: 5c5f77adbf428ab1d7f7d3ed4c6b37aadff03562
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
