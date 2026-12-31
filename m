@@ -1,61 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798746075;
-	b=XfGmWIHDgX/wxgOqhgNUJj5nEAJKvryf4IjsqTMEc+i8gGiMnnPpL75UIn0HIrMVMNvb
-	 W1gMbUfD/hgjlzBmAj5hR0TCvZmzmfITGTVAmqHezBCF6PUIfW4lJlYQDVlM8lHZq311f
-	 /KGAlUC1plpgKfKMjLeVGMpDdGAR9/DpsHCQzD2Pi/xezwJVQeQ14Z33vNRzz0Zi6xn18
-	 kTKP83RaGEhoG36QbqUDryT+AXNj7yF2ueEprH7GDImjio52GoXfJmlPwe/UqkyRv6mrs
-	 QmkxYa97a5lAupfLsZmIku45DddW6PvSP2389a/wP2ONtGXxdPxDmIJ4jxo7YMAgRRQ==
+	t=1798746121;
+	b=SY4HwTZqq7JL0cFxq9TRkNRc2pztCKUW8qpxU0Y2cUkwR+Hh9AqwEJUlp9d7Wv2o27NQ
+	 YmW/XUTC6efBAQ7p6frngTdjtNRbrWC3UPJR1AizoZrVRlxmtCq1Sa6G6q7F+j93nzmlJ
+	 3HvFUzuQMCjYZ8dSq1Htacj0T4KoJFdrLtYK4irPSfGi4YmSSJi9E42vAv2QPJt8zeL4I
+	 GeLZgBi0DqMRESEaxTDH4Y4wjXN+kW4/IFXkycjSbZLhwtU5z5rSgld4bkZBDewJS3vBG
+	 czeQSsIxgZFPt1XcZ1blT7gfmo6Jh+SwwWkEXM29+XF1pCUJNB4zFqDLI6mgA30VFQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798746075;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=xz26xfJbiG65tGiSmhSnhH2IjaGsz4ZpWiZ5j40T5lg=;
-	b=sn4xEhI0a7W5Qmk1gGM68O+Y0l068zNJc2KQ2jGRWTximkKwcxYFeJBVlsCc4TkQ3KLH
-	 hff79UlUpBtU8hkj3TdmSm29DsbYWoEe8gfZb+pxpNU1T7hOLX510EeiK+CQluSK/w3tI
-	 3JZlGxU+4NgyEFwRBf/ofBIyRqjT7U/IluVcA5xdaPuQDOg9Z3fHksPkVCT6nyymirNF3
-	 khDuttYeWBUnCbzFRn3evbU1V2HUISbI+q5t+VBlivwkyI7vcjZGtDj1ONcKo+eiEmfqH
-	 C+7KW+GdEiePn58u0ZtgE4kewVh9Td7H2YnUVzzYWSIxdocP8pQ0pIdPpNSPIkaeYhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798746121;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=xkCwbvWIHRSQkDoQUIaeBxQzA2h8hhkgNnDsNjezmg0=;
+	b=XkOb92kStIM1wj/Lo/01t4nlF8mx9w5ka7zcEdjSYHTGb7LEH5JIgABVqIeJB0Xl1h+F
+	 otzdNzpc3WdBYEremjCSI2zXVmB/rOMp/OwIlRZF0pe1VMuyarPyyxDo+/bQ5R/9BZMNF
+	 7lpvDmThCzt67qJQDjOTrxYzPvg+0J6Dg+n6v0GEy3WDH2neAPLVdkSkbYTbQcHZitsGk
+	 wEcjAyyjKBiW6cF7jwR7gpq/wsRKOUuoNAGt5ppOFGDADallFD7vR/cJfpHGcGttbjzIz
+	 s/+0RrjvZk1wRssst+NdJ2AQUFgVGbE5m28f9NYVbR66Z1mYpEhc2LFWiasECuVfPAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OSevE8GF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nKXCO4Gz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0130606A698;
-	Thu, 31 Dec 2026 19:41:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EB25606A31F;
+	Thu, 31 Dec 2026 19:42:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OSevE8GF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A9001F000CA;
-	Thu, 31 Dec 2026 19:41:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nKXCO4Gz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19D261F000C4;
+	Thu, 31 Dec 2026 19:41:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798746075;
-	bh=xz26xfJbiG65tGiSmhSnhH2IjaGsz4ZpWiZ5j40T5lg=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=OSevE8GFJ0BeYdXnv6G6O0xAFvSHKC4vAM1JJI7BwEwYdEhcTi+idMzCpKU/bhI/1
-	 zU/NW94MXVJ8knMaBhp6o8ckvJ5t/DxRk+D/MiwShUVB48QgxYbgAT5dSmXqo5JjSD
-	 I9Wm8OCl4355JaJH50nI9jfRVD5sNVB8n9PBn9tPVDrKGc+hLKdXpY+ix2O5nA6cEm
-	 qrvuViz0RlAoGDOqKfjNLCI+LNknfQd4bIVIhTUyBw4NkEn4+Ju00T3V9Rd21Abwek
-	 XpP/7GQ4IZEYcCOxmyD7LdKmQ8d88z9EMvRsjba+jUFg5/MGNNNkTklzTD8hGgr49B
-	 eR0JaC7SYD3QQ==
-Subject:
- Re: [PATCH net v2 1/2] tcp: generalize kcm_attached flag to disallow TCP ULPs
-From: netdev-bot+sashiko@kernel.org
-To: luob87709@gmail.com
-Cc: antonio@openvpn.net, ralf@mandelbit.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- sd@queasysnail.net, john.fastabend@gmail.com, ncardwell@google.com,
- kuniyu@google.com, horms@kernel.org, rjethwani@purestorage.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 31 Dec 2026 19:41:13 +0000
-Message-ID: <179874607395.2435140.5998632764862229325@kernel.org>
-In-Reply-To: <20261230043921.479-2-luob87709@gmail.com>
-References: <20261230043921.479-2-luob87709@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1798746121;
+	bh=xkCwbvWIHRSQkDoQUIaeBxQzA2h8hhkgNnDsNjezmg0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=nKXCO4GzAG3+EeNdcIpmV/VJXVARAicvjoFmpDal6mbyDgpvrLnGGCebvEQRPAdtD
+	 p+0JKxTzPp0JLDni/XBO0Gsgz4Sh9CugnlOtAuyxAOrKA26/az/8VXqu+7vcX2ag1C
+	 hQFHXzdVCzGvKuygCfsiw2tsY1AOg5TzimElaVxvVkNv3lifJoixaYdAYFDDqDv6DP
+	 RYQbHiqntbUemouqMBnexnHIGJZLrDE1J/yLyynBqu0QNr9Yg2LG4hDBWTxNBq4t5K
+	 IRcBRc84ZgwFiNEl5AA4BCGzq1Zr+SWY0wawMrT9YnTBz5EU3fnGq1qwHwKTCJECAC
+	 +egW+Ae0G9ABw==
+Date: Thu, 31 Dec 2026 19:41:45 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Olivier Moysan <olivier.moysan@foss.st.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, Stephen Boyd
+ <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet
+ <jbrunet+clk@baylibre.com>, Philipp Zabel <p.zabel@pengutronix.de>, Sumit
+ Semwal <sumit.semwal@linaro.org>, Christian =?UTF-8?B?S8O2bmln?=
+ <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, Arnaud
+ Pouliquen <arnaud.pouliquen@foss.st.com>, "Liam Girdwood"
+ <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, "Jaroslav Kysela"
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ <linux-iio@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+ <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+ <linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
+ <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linaro-mm-sig@lists.linaro.org>, <linux-sound@vger.kernel.org>
+Subject: Re: [PATCH v3 07/12] iio: adc: stm32-mdf: add direct iio conversion
+ support
+Message-ID: <20261231194145.394c6356@jic23-hlaptop>
+In-Reply-To: <20261215-upstream_mdf_v2-v3-7-62589170d6fd@foss.st.com>
+References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
+	<20261215-upstream_mdf_v2-v3-7-62589170d6fd@foss.st.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,200 +76,408 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+On Tue, 15 Dec 2026 18:38:12 +0100
+Olivier Moysan <olivier.moysan@foss.st.com> wrote:
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
+> Add single-conversion acquisition and the IIO accessors for raw samples,
+> scale, offset, sampling frequency and channel labels. Obtain analog scale
+> and offset information from the associated IIO backend.
+> 
+> Coordinate the MDF core, serial interface and digital filters when starting
+> and stopping conversions.
+> 
+> Initialize channel and analog IIO backends.
+> 
+> Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
+There is a bit too much churn due to rewriting stuff from earlier in the series.
+See how much you can reduce that for the next version.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+A 4000+ line series is a huge commitment for anyone to review in detail
+so be as nice to reviewers as possible.  I'd also encourage you to help
+out with other IIO reviews when time allows as that will help encourage
+others to look at your code.
 
-New issues:
-- [Medium] kcm_unattach() clears tcp_sk(csk)->no_ulp at
-  net/kcm/kcmsock.c:1398, then releases the csk socket lock around…
-- [Low] The patch fixes a user-visible side effect but has no Fixes: tag.
-- [Low] The patch adds an unconditional no_ulp member to struct tcp_sock
-  but does not add a row to…
-- [Low] Documentation/networking/kcm.rst still describes the restriction
-  on an attached transport socket as TLS-only: 'TLS cannot be enabled on…
+Thanks
 
---
+Jonathan
 
-tcp: generalize kcm_attached flag to disallow TCP ULPs
+> ---
+>  drivers/iio/adc/stm32-mdf-adc.c | 749 +++++++++++++++++++++++++++++++++++++---
+>  1 file changed, 694 insertions(+), 55 deletions(-)
+> 
+> diff --git a/drivers/iio/adc/stm32-mdf-adc.c b/drivers/iio/adc/stm32-mdf-adc.c
+> index f4435856de1a..75da6742e705 100644
+> --- a/drivers/iio/adc/stm32-mdf-adc.c
+> +++ b/drivers/iio/adc/stm32-mdf-adc.c
 
-This commit replaces the KCM-specific kcm_attached boolean in struct tcp_sock
-with an unconditional no_ulp flag. The check moves from tls_init() to
-__tcp_set_ulp(), which now returns -EBUSY for any TCP ULP before calling
-ulp_ops->init(). KCM sets the flag on attach and clears it on detach.
-
-> Other non-ULP TCP socket owners such as ovpn face the same mutual-exclusion
-> problem with TCP ULPs.  In addition, checking the flag inside tls_init()
-> runs after __tcp_set_ulp() clears SOCK_SUPPORT_ZC and after tls_init()
-> calls tls_build_proto(sk) on the socket's current sk_prot.
-
-[Severity: Low]
-This isn't a bug in the code, but should this commit carry a Fixes: tag, and
-should the message describe the user-visible effect of the old ordering?
-
-Before this patch, setsockopt(TCP_ULP, "tls") on an established KCM-attached
-socket went through:
-
-__tcp_set_ulp()
-    clear_bit(SOCK_SUPPORT_ZC, &sk->sk_socket->flags);
-    ulp_ops->init(sk)
-        tls_init()
-            if (tcp_kcm_attached(sk))
-                return -EBUSY;
-
-The bit was not restored on that error path, nor later by kcm_unattach().
-Subsequent io_uring zero-copy sends on the TCP socket would then fail in
-io_uring/net.c:io_sendmsg_zc(), even though no ULP was installed:
-
-	if (!test_bit(SOCK_SUPPORT_ZC, &sock->flags))
-		return -EOPNOTSUPP;
-
-The late rejection came from commit 746dbdc5fa60, which was itself marked for
-stable. Would this tag be appropriate?
-
-Fixes: 746dbdc5fa60 ("kcm: reject TLS on attached TCP sockets")
-
-> diff --git a/include/linux/tcp.h b/include/linux/tcp.h
-> index 3d6eb6c8681dc..e7be3e4458f93 100644
-> --- a/include/linux/tcp.h
-> +++ b/include/linux/tcp.h
-> @@ -517,9 +517,7 @@ struct tcp_sock {
->  #if IS_ENABLED(CONFIG_MPTCP)
->  	bool	is_mptcp;
->  #endif
-> -#if IS_ENABLED(CONFIG_AF_KCM)
-> -	bool	kcm_attached;
-> -#endif
-> +	bool	no_ulp;		/* Disallow TCP ULPs on this socket */
-
-[Severity: Low]
-This isn't a bug, but should no_ulp also get a row in
-Documentation/networking/net_cachelines/tcp_sock.rst?
-
-The comment at the top of struct tcp_sock asks for this:
-
-	/* Cacheline organization can be found documented in
-	 * Documentation/networking/net_cachelines/tcp_sock.rst.
-	 * Please update the document when adding new fields.
-	 */
-
-The document lists the neighbouring is_mptcp, smc_hs_congested and syn_smc
-fields, but not no_ulp, and no later patch in the series adds it. A row after
-is_mptcp with empty fast path columns would match the struct order.
-
-[ ... ]
-
-> diff --git a/net/ipv4/tcp_ulp.c b/net/ipv4/tcp_ulp.c
-> index b58045df101e5..feaa5ca856375 100644
-> --- a/net/ipv4/tcp_ulp.c
-> +++ b/net/ipv4/tcp_ulp.c
-> @@ -136,6 +136,10 @@ static int __tcp_set_ulp(struct sock *sk, const struct tcp_ulp_ops *ulp_ops)
->  	if (icsk->icsk_ulp_ops)
->  		goto out_err;
->  
-> +	err = -EBUSY;
-> +	if (tcp_sk(sk)->no_ulp)
-> +		goto out_err;
 > +
+> +static bool stm32_mdf_adc_is_sync_master(struct device *dev)
+> +{
+> +	device_for_each_child_node_scoped(dev->parent, child) {
+> +		struct fwnode_handle *ref;
+> +		bool match;
+> +
+> +		ref = fwnode_find_reference(child, "st,sync", 0);
 
-[Severity: Low]
-This isn't a bug, but could Documentation/networking/kcm.rst be updated to
-match this check in __tcp_set_ulp()?
+Use a __free for this.
 
-The section on attaching transport sockets still describes the restriction as
-TLS-only:
+> +		if (IS_ERR(ref))
+> +			continue;
+> +
+> +		match = ref == dev_fwnode(dev);
+> +		fwnode_handle_put(ref);
+> +		if (match)
+> +			return true;
+> +	}
+> +
+> +	return false;
+> +}
 
-  TLS cannot be enabled on a transport socket while it is attached to KCM.
+>  
+>  static int stm32_mdf_adc_apply_filters_config(struct stm32_mdf_adc *adc, unsigned int scale)
+> @@ -338,19 +454,17 @@ static int stm32_mdf_adc_apply_filters_config(struct stm32_mdf_adc *adc, unsigne
+>  	/* Apply conf from filter0 to interleaved filters if any */
+>  	if (MDF_IS_FILTER0(adc) && adc->mdf->nb_interleave) {
+>  		list_for_each_entry(adc_inter, &adc->mdf->filter_list, entry) {
+> -			if (MDF_IS_INTERLEAVED_FILT_NOT_0(adc_inter)) {
+If this was needed before and isn't any more, then do it as
+			if (!MDF_IS...)
+				continue;
 
-With this patch, installing any TCP ULP on an attached socket fails with
--EBUSY, and no later patch in the series updates the text. Perhaps something
-like:
+and reduced the churn here.
 
-  No TCP ULP can be installed on a transport socket while it is attached to
-  KCM; the attempt fails with EBUSY.
+> -				adc_inter->datsrc = adc->datsrc;
+> -				adc_inter->cicmode = adc->cicmode;
+> -				adc_inter->decim_cic = adc->decim_cic;
+> -				adc_inter->nbdis = adc->nbdis;
+> -				adc_inter->hpf_cutoff = adc->hpf_cutoff;
+> -				adc_inter->rsflt_bypass = adc->rsflt_bypass;
+> -
+> -				ret = stm32_mdf_adc_apply_filters_config(adc_inter, scale);
+> -				if (ret)
+> -					return ret;
+> -				cnt++;
+> -			}
+> +			adc_inter->datsrc = adc->datsrc;
+> +			adc_inter->cicmode = adc->cicmode;
+> +			adc_inter->decim_cic = adc->decim_cic;
+> +			adc_inter->nbdis = adc->nbdis;
+> +			adc_inter->hpf_cutoff = adc->hpf_cutoff;
+> +			adc_inter->rsflt_bypass = adc->rsflt_bypass;
+> +
+> +			ret = stm32_mdf_adc_apply_filters_config(adc_inter, scale);
+> +			if (ret)
+> +				return ret;
+> +			cnt++;
+>  		}
+>  		if (cnt != adc->mdf->nb_interleave - 1) {
+>  			dev_err(adc->dev, "Interleaved filter number [%d] / expected [%d]\n", cnt,
 
->  	err = -EINVAL;
->  	if (sk_has_decrypt_user(sk))
->  		goto out_err;
-> diff --git a/net/kcm/kcmsock.c b/net/kcm/kcmsock.c
-> index ca789812124e8..4f0fb793dd8c6 100644
-> --- a/net/kcm/kcmsock.c
-> +++ b/net/kcm/kcmsock.c
+> +
+> +static int stm32_mdf_adc_chan_init(struct iio_dev *indio_dev, struct iio_chan_spec *channels)
+> +{
+> +	struct fwnode_handle *child;
+> +	int chan_idx = 0, ret;
+> +
+> +	device_for_each_child_node(indio_dev->dev.parent, child) {
+> +		/* Skip the child nodes with a compatible. (e.g. DAI node for audio) */
+> +		if (fwnode_property_present(child, "compatible"))
+> +			continue;
+> +
+> +		ret = stm32_mdf_adc_chan_init_one(indio_dev, child, &channels[chan_idx], chan_idx);
+> +		if (ret < 0) {
+> +			fwnode_handle_put(child);
+Use  device_for_each_child_node_scoped.
 
-[ ... ]
+> +			return dev_err_probe(indio_dev->dev.parent, ret,
+> +					     "Channels [%d] init failed\n", chan_idx);
+> +		}
+> +
+> +		chan_idx++;
+> +	}
+> +
+> +	return chan_idx;
+> +}
 
-> @@ -1395,7 +1395,7 @@ static void kcm_unattach(struct kcm_psock *psock)
->  	WRITE_ONCE(csk->sk_write_space, psock->save_write_space);
->  	csk->sk_state_change = psock->save_state_change;
->  	strp_stop(&psock->strp);
-> -	tcp_sk(csk)->kcm_attached = false;
-> +	tcp_sk(csk)->no_ulp = false;
+> +static int stm32_mdf_adc_write_raw(struct iio_dev *indio_dev, struct iio_chan_spec const *chan,
+> +				   int val, int val2, long mask)
+> +{
+> +	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
+> +	unsigned long old_rate;
+> +	int ret = 0;
+> +
+> +	if (mask != IIO_CHAN_INFO_SAMP_FREQ || val <= 0 || val2)
+> +		return -EINVAL;
+> +
+> +	IIO_DEV_ACQUIRE_DIRECT_MODE(indio_dev, claim);
+> +	if (IIO_DEV_ACQUIRE_FAILED(claim))
+> +		return -EBUSY;
+> +
+> +	old_rate = adc->requested_sample_freq;
+> +	/* Set requested_sample_freq right now, as used by mdf_adc_set_samp_freq() */
 
-[Severity: Medium]
-Can a ULP be installed on csk while KCM is still transmitting on it?
+Could you just pass it in as an additional parameter and avoid the whole value
+being updated before it necessarily gets written? Will probably simplify the
+code here.
 
-no_ulp is cleared here, but kcm_unattach() then drops the csk lock before the
-KCM transmit side has been stopped:
 
-	/* Call strp_done without sock lock */
-	release_sock(csk);
-	strp_done(&psock->strp);
-	lock_sock(csk);
+> +	adc->requested_sample_freq = val;
+> +
+> +	if (adc->dev_data->type == STM32_MDF_IIO) {
+> +		ret = stm32_mdf_core_lock_kclk_rate(adc->mdf);
 
-During that window tx_stopped is still 0, and the psock is either on
-mux->psocks_avail or reserved through psock->tx_kcm. Could this sequence
-occur?
+If this pattern ends up turning up a lot, might be worth wrapping it up
+in an ACQUIRE()
 
-CPU0
-kcm_unattach()
-    csk->sk_user_data = NULL;
-    tcp_sk(csk)->no_ulp = false;
-    release_sock(csk);
-    strp_done(&psock->strp);        <- can sleep
+> +		if (!ret) {
+> +			ret = mdf_adc_set_samp_freq(indio_dev);
+> +			stm32_mdf_core_unlock_kclk_rate(adc->mdf);
+> +		}
+> +	}
+> +
+> +	if (ret)
+> +		adc->requested_sample_freq = old_rate;
+> +
+> +	return ret;
+> +}
+> +
+> +static int stm32_mdf_adc_read_raw(struct iio_dev *indio_dev, struct iio_chan_spec const *chan,
+> +				  int *val, int *val2, long mask)
+> +{
+> +	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
+> +	int idx = chan->scan_index;
+> +	int max = BIT(STM32_MDF_DATA_RES - 1) - 1;
+> +	int dflt_max = READ_ONCE(adc->dflt_max);
+> +	int scale, offset;
+> +	int ret;
+> +
+> +	switch (mask) {
+> +	case IIO_CHAN_INFO_RAW: {
+> +		IIO_DEV_ACQUIRE_DIRECT_MODE(indio_dev, claim);
+> +		if (IIO_DEV_ACQUIRE_FAILED(claim))
+> +			return -EBUSY;
+> +
+> +		if (adc->channels[idx].backend) {
+> +			ret = iio_backend_enable(adc->channels[idx].backend);
+> +			if (ret)
+> +				return ret;
+> +		}
+> +
+> +		ret = stm32_mdf_adc_single_conv(indio_dev, chan, val);
+> +
+> +		if (adc->channels[idx].backend)
+> +			iio_backend_disable(adc->channels[idx].backend);
+> +
+> +		return ret ? ret : IIO_VAL_INT;
+Either
+		if (ret)
+			return ret;
 
-CPU1
-setsockopt(TCP_ULP, "tls")
-    __tcp_set_ulp()                 <- no_ulp is false, succeeds
-setsockopt(SOL_TLS, TLS_TX)
+		return IIO_VAL_INT;
+or
+		return ret ?: IIO_VAL_INT;
 
-CPU2
-kcm_write_msgs()
-    reserve_psock()                 <- or psock already reserved
-    sock_sendmsg(psock->sk->sk_socket, &msg);
+> +	}
+> +	case IIO_CHAN_INFO_SAMP_FREQ:
+> +		*val = READ_ONCE(adc->sample_freq);
+> +		if (!*val)
+> +			return -EAGAIN;
+> +
+> +		return IIO_VAL_INT;
+> +
+> +	case IIO_CHAN_INFO_SCALE:
+> +		/*
+> +		 * Vconv = (raw + offset) * scale.
+> +		 * (For direct reads, raw value already includes the right shift).
+> +		 * scale = Vref * k / 2^res (denominator is managed through FRACTIONAL_LOG2 type)
+> +		 * k correspond to the ratio between max resolution and actual filter maximum
+> +		 * k = max / dflt_max
+> +		 * max = 2^(res - 1) - 1
+> +		 * max_dflt = D^N * gain_lin * gain_rsflt
+> +		 * scale = Vref * max / dflt_max
+> +		 */
+> +		if (adc->channels[idx].backend) {
+> +			if (!dflt_max)
+> +				return -EAGAIN;
+> +
+> +			ret = iio_backend_read_scale(adc->channels[idx].backend, chan, &scale,
+> +						     NULL);
+> +			if (ret < 0)
+> +				return ret;
+> +
+> +			*val = div_u64((u64)scale * max, dflt_max);
+> +
+> +			*val2 = chan->scan_type.realbits;
+> +			if (chan->differential)
+> +				*val *= 2;
+> +		} else {
+> +			return -EPERM;
+Even with the comment above, I don't understand this.  If backend isn't there
+and we can't provide a scale, then don't expose the interface. 
+If you aren't exposing it, add a note here  /* Unreachable */
+or similar.
 
-kcm_write_msgs() holds the KCM socket lock rather than the csk lock, and its
-send loop does not recheck tx_stopped. The sock_sendmsg() call would then go
-through the TLS sendmsg, so KCM message bytes would be sent as TLS
-application data on that connection.
+> +		}
+> +
+> +		return IIO_VAL_FRACTIONAL_LOG2;
+> +
+> +	case IIO_CHAN_INFO_OFFSET:
+> +		if (adc->channels[idx].backend) {
+> +			if (!chan->differential && !dflt_max)
+> +				return -EAGAIN;
+> +
+> +			ret = iio_backend_read_offset(adc->channels[idx].backend, chan, &offset,
+> +						      NULL);
+> +			if (ret < 0)
+> +				return ret;
+> +
+> +			*val = offset;
+> +			if (!chan->differential)
+> +				*val += dflt_max;
+> +		} else {
+> +			return -EPERM;
+> +		}
+> +
+> +		return IIO_VAL_INT;
+> +	}
+> +
+> +	return -EINVAL;
+> +}
 
-If the psock is still reserved when CPU0 continues, kcm_unattach() also calls:
+> +
+> +static int stm32_mdf_adc_init(struct device *dev, struct iio_dev *indio_dev)
+> +{
+> +	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
+> +	struct iio_chan_spec *ch = NULL;
+> +	struct fwnode_handle *child;
+> +	unsigned int num_ch = 0;
+> +	int ret;
+> +
+> +	device_for_each_child_node(dev, child) {
+> +		if (!fwnode_property_present(child, "compatible"))
+> +			num_ch++;
+> +	}
+> +
+> +	if (num_ch) {
 
-	kcm_abort_tx_psock(psock, EPIPE, false);
+How is a zero channel device useful?  Why not just fail the probe?
 
-Would that set sk_err on a socket that now belongs to the ULP?
 
-The early clear was carried over from kcm_attached, but the commit message
-says:
+> +		/* Filter0 may have several channels in interleaved mode */
+> +		if (num_ch > 1) {
+> +			if (!MDF_IS_FILTER0(adc)) {
+> +				dev_err(dev, "Too many channels for filter [%d]\n", adc->fl_id);
+> +				return -EINVAL;
+> +			} else if (num_ch != adc->mdf->nb_interleave) {
+> +				dev_err(dev, "Unexpected channels number for filter0: [%d]\n",
+> +					num_ch);
+> +				return -EINVAL;
+> +			}
+> +		}
+> +
+> +		ch = devm_kcalloc(dev, num_ch, sizeof(*ch), GFP_KERNEL);
 
-    This also extends KCM's exclusion to all TCP ULPs
+devm_kzalloc_obj();
 
-and that does not appear to hold for the whole detach.
+> +		if (!ch)
+> +			return -ENOMEM;
+> +
+> +		adc->channels = devm_kcalloc(dev, num_ch, sizeof(*adc->channels), GFP_KERNEL);
 
-Could the transmit side be stopped and unlinked, and any active sender
-drained, before no_ulp is cleared?
+devm_kzalloc_objs()
 
-Moving the clear after the second lock_sock(csk) would narrow the window, but
-would not cover the deferred psock->done case. It would also need to avoid
-clearing a flag set by a concurrent re-attach, since sk_user_data is already
-NULL by then.
+> +		if (!adc->channels)
+> +			return -ENOMEM;
+> +
+> +		ret = stm32_mdf_adc_chan_init(indio_dev, ch);
+> +		if (ret < 0)
+> +			return dev_err_probe(dev, ret, "Channels init failed\n");
+> +		num_ch = ret;
+> +	}
+> +
+> +	indio_dev->num_channels = num_ch;
+> +	indio_dev->channels = ch;
+> +
+> +	init_completion(&adc->completion);
+> +
+> +	return 0;
+> +}
+> +static const struct of_device_id stm32_mdf_adc_match[] = {
+> +	{
+> +		.compatible = "st,stm32mp25-mdf-adc",
+> +		.data = &stm32h7_mdf_adc_data,
+> +	},
+> +	{}
 
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261230043921.479-1-luob87709%40gmail.com
+	{ }
+
+> +};
+> +MODULE_DEVICE_TABLE(of, stm32_mdf_adc_match);
+> +
+>  static int stm32_mdf_get_sitf(struct device *dev, struct stm32_mdf_adc *adc,
+>  			      struct fwnode_handle *sitf_node)
+>  {
+> @@ -697,9 +1316,7 @@ static int stm32_mdf_get_filters_config(struct device *dev, struct stm32_mdf_adc
+>  
+>  static int stm32_mdf_adc_parse_properties(struct device *dev, struct stm32_mdf_adc *adc)
+>  {
+> -	struct stm32_mdf_adc *adcm;
+>  	struct fwnode_handle *sitf_node;
+> -	struct fwnode_handle *filt_node;
+>  	struct fwnode_reference_args args;
+>  	int ret, stream, buf_size = 1;
+>  	u32 idx, bsmx, val;
+> @@ -720,24 +1337,12 @@ static int stm32_mdf_adc_parse_properties(struct device *dev, struct stm32_mdf_a
+>  		dev_err(dev, "Wrong filter index [%d]\n", adc->fl_id);
+>  		return -EINVAL;
+>  	}
+> -	adc->node = dev_fwnode(dev);
+> -
+> -	if (device_property_present(dev, "st,sync")) {
+> -		filt_node = fwnode_find_reference(dev_fwnode(dev), "st,sync", 0);
+> -		if (IS_ERR(filt_node)) {
+> -			dev_err(dev, "Failed to get filter sync handle %ld\n", PTR_ERR(filt_node));
+> -			return PTR_ERR(filt_node);
+> -		}
+> -		adc->synced = true;
+>  
+> -		adcm = stm32_mdf_get_filter_by_handle(adc->mdf, filt_node);
+> -		fwnode_handle_put(filt_node);
+> -		if (!adcm)
+> -			return dev_err_probe(dev, -EPROBE_DEFER, "Failed to get filter synchro\n");
+> +	adc->synced = device_property_present(dev, "st,sync");
+>  
+> -		/* The Synchronized master filter is the TRGO trigger source */
+> -		adcm->trgo = true;
+> -	}
+> +	/* The Synchronized master filter is the TRGO trigger source */
+> +	if (stm32_mdf_adc_is_sync_master(dev))
+> +		adc->trgo = true;
+I'm not liking seeing signficant refactors of code that was only added in this series.
+
+Have another go at pushing stuff back to the earlier patches to minimise churn.
+You may end up with pointless look abstractions. If they are really weird put some
+comments in that you remove later. /* TODO, make this work... */ or similar.
+
+>  
+>  	if (device_property_present(dev, "st,delay")) {
+>  		ret = device_property_read_u32(dev, "st,delay", &val);
+> @@ -801,25 +1406,21 @@ static int stm32_mdf_adc_parse_properties(struct device *dev, struct stm32_mdf_a
+>  	adc->datsrc = STM32_MDF_DATSRC_BSMX;
+>  
+>  	/* Configure BSMXCR */
+> -	ret = regmap_update_bits(adc->regmap, MDF_BSMXCR_REG, MDF_BSMXCR_BSSEL_MASK,
+> -				 FIELD_PREP(MDF_BSMXCR_BSSEL_MASK, bsmx));
+> -	if (ret)
+> -		return ret;
+> -
+> -	list_add(&adc->entry, &adc->mdf->filter_list);
+> -
+> -	return 0;
+> +	return regmap_update_bits(adc->regmap, MDF_BSMXCR_REG, MDF_BSMXCR_BSSEL_MASK,
+> +				  FIELD_PREP(MDF_BSMXCR_BSSEL_MASK, bsmx));
+>  }
+
