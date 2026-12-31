@@ -1,85 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798714687;
-	b=d1wYzhNTCoJ2Tw9QepCYcTMo2c5QaWFoEoKxpXm5JQJxwpyBlk0sWuorY1FYfE/nMteu
-	 ns9fRxMyukP8rtZVLPAnPEdxQ6ywT+vnwNvjCBk0V1J4O1V0BWG2NjpHZbFXS0vqj6PaZ
-	 9essV6Kr/WKq0ImO1+caHUJLrd3m8UyaNecBS0nGonE3vUVhuOoU/IaSoU9MEDg/VnbTf
-	 0m9BtouUu3hbV/b7CkH2reMYknnR9Lh+WqLlHc7IvB7XHjycx9E/EIcPLOQLh03kjL9gU
-	 wRpq9W3s1rnWlJfF6C5DuzNMYHRLvpTOnhPfm4NEZeHLS43Wr5FMdft0av7Fpe7uqAQ==
+	t=1798714809;
+	b=ag4hvpgNE0ioDKQOKVazGHJuIAUq8tu48CHz94fNSjEEHdka5mANHLBg4EjVZkb32fE9
+	 ty69kq3SpNvLL3UVsitVPBrDBF0bVyDdJChlStpMtNZlQcnqZLFR3MfpwHMMXKzvwBiJX
+	 8ktqAze0FYHObqjuzeViN+0ZARqH7GGdrHI+482KGR3d5mr9zTO9+GFgG8uTGmD2sOBwm
+	 2NsZN+tY+JdCcHgNdqXZdetBJL0+Ce3dE20jYTMIFoUnzQd3pu5l+og+fS2jPm7TmsO0g
+	 NPL1QdKCPjz/zWNB2S8S48bS6F2yN6doPAs3rbm1v+r/1N+nE9iv/tWCX/SR7ThgYYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798714687;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2xK22sXtqEE3uIDUZ0/+EHNUdyacRxvusQqCHNmoLH8=;
-	b=ij15gr/+31ZyLohD1NMkaZplELurxZ/+2A6YPkTcBDXa0EhadT6/lKDMMA3ZrR1sKYcT
-	 uVDuFkaL8R8Sb2Oz2M7yH74XLiHsRw5RUqUwL29kGtz7VDjTCJBaO378RaWZbi4gkqW4G
-	 GYNJ3qIKWu+ucbYFjmPNS6hi72zY72jYQrqYL4o5d2Kq8xM+ZR36ReuifM7v9HucYvBsC
-	 eLX1+sajWXSN0QtooOna7Msp4Y7BMaSt02WEWBZVrmr3oN4+tO6KyoMorgYUgEOa8KgWB
-	 LNBODD9PR2pbbeS0cs4gSeDcncj5YYChVEE4RmDQlDDdlcAQeN3u2VGKGSawAs1iy3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798714809;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=IVWP0rim/bRnV6W1qZkAtClaWfBbiwX/Jp1QM6eYoqI=;
+	b=y3O53ape/pXrqZlTB7SQ6BEsNXa+5gnroChrvaiCv90wMy/Y3Qv2XMuRLpA8xCTa6he8
+	 uXCD2OaKaV9VbcgLUctVgMg6t5b6BYnpJXtTziGbBFIvHCI6YAVbpuUeMu6IcavSgk/0O
+	 8BIqlAGrT2ZFpHmcBtdqTCPkOL3evLB54ftcEtjrHelNetM9ATM+sC4IL5yPYGfBbAyXp
+	 TA8Sg9hSud5IBSGD2Z5AF8GtDZKHaqjmb+E0ANlEdJPf5Unb7PBAN3///qnPe9RjGmjW0
+	 WFD4FaPfzrEYamx1XRwFjvX6RysaBfhp7bmiOLWBqzlPRl2rXIzLyjGj+3vqmvWdR2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=gmail.com;
-	spf=pass smtp.mailfrom=runbox.com;
-	dkim=pass header.d=runbox.com header.i=@runbox.com header.a=rsa-sha256 header.s=selector1 header.b="M0o//Cxg";
-	arc=none smtp.remote-ip=185.226.149.38
-Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VPo5awTz;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BB18606A684
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 10:58:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BB18606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=runbox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DAED606A31F;
+	Thu, 31 Dec 2026 11:00:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DAED606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=runbox.com header.i=@runbox.com header.a=rsa-sha256 header.s=selector1 header.b=M0o//Cxg
-Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
-	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.93)
-	(envelope-from <david.laight.linux_spam@runbox.com>)
-	id 1xjDr8-00FZ7p-B8; Thu, 31 Dec 2026 11:58:02 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=runbox.com;
-	 s=selector1; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To
-	:Message-Id:Date:Subject:Cc:To:From;
-	bh=2xK22sXtqEE3uIDUZ0/+EHNUdyacRxvusQqCHNmoLH8=; b=M0o//Cxgh1WEMJw5isxKCCd6AT
-	7BsB8qsGtimPMu29snPd6ID2XvrzFL0/aInN9xHHlhobtdBoZRNmEvPIpwlUefIJV3vLVL/kQkpiD
-	2k4zJfuoXSZwd+nERRVpIeQxpGtq1NomJ3plVkoHNsHFzCHlwm2vIcs8EAO5XedM5A1qu7ZWTgFyR
-	BR7xQ5oLz8TzjrVAt7zuHJeY1Sq8VWGlvdAolgbMkFV9KLbuDKn7Ae/wKAA3MqQI6/+VhZUOZpP22
-	t4FHrv9pJ28Yo5QmvAxeEY9Yzt3ox7hAcbokzaiPpPYcdrRGmFbnf0lzFGXhOAYYlHfmeNVvEVsqm
-	TC7kgxgA==;
-Received: from [10.9.9.72] (helo=submission01.runbox)
-	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
-	(envelope-from <david.laight.linux_spam@runbox.com>)
-	id 1xjDqx-0007Fp-Fa; Thu, 31 Dec 2026 11:57:51 +0100
-Received: by submission01.runbox with esmtpsa  [Authenticated ID (1493616)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.95)
-	id 1xjDqp-00AKxS-Jz;
-	Thu, 31 Dec 2026 11:57:43 +0100
-From: David Laight <david.laight.linux@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Chuck Lever <chuck.lever@oracle.com>,
-	Daniel Thompson <danielt@kernel.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VPo5awTz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798714809; x=1830250809;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=IVWP0rim/bRnV6W1qZkAtClaWfBbiwX/Jp1QM6eYoqI=;
+  b=VPo5awTztsUU9zaqC6k2OLuf3VWS+WwCt+wOF8bLneLVM3UnPY0Hdvkh
+   Q3Wrx0mG6Ez9cFpMlOMS87+EiovpKQBIn44RjBvuj1WmjBTd1dx4ExzFO
+   S5daz16TAoFBpiJRMUcIuJabPJzLmhYsX32dEJcprioEpH1qlFShKrAKM
+   /GtHssN1ks0HXRFVFdIpJVZ8jLofVEL7460IUENv2qI8pIidD+lYlpTHV
+   ixvZkXi0I0l6PuiJrBedU4tSEtjyqFGL+QZVX8I9VzQbQkbAhLWOKAcD/
+   +tQJbdnTb8pEjKx8BK43glYjM/Wd28NFYk4X3k7Kf9KluZeYBc+95R01g
+   g==;
+X-CSE-ConnectionGUID: 16VkLxoHSqSPTFo13bStdg==
+X-CSE-MsgGUID: xGNvZ2kgT0202Ig8zvT1fw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7622964"
+X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
+   d="scan'208";a="7622964"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 03:00:08 -0800
+X-CSE-ConnectionGUID: zJcEqlvtRMyNwt187zGs8A==
+X-CSE-MsgGUID: mrQWvd+FS3qvOsuEtMgFow==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
+   d="scan'208";a="20733076"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.244.150])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 03:00:05 -0800
+Date: Thu, 31 Dec 2026 13:00:03 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Rodolfo Giometti <giometti@enneenne.com>
+Cc: KhaiWenTan <khai.wen.tan@linux.intel.com>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jason Wessel <jason.wessel@windriver.com>,
-	Jeff Layton <jlayton@kernel.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	linux-kernel@vger.kernel.org,
-	Mark Rutland <mark.rutland@arm.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	"Paul E . McKenney" <paulmck@kernel.org>,
-	Puranjay Mohan <puranjay@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Yury Norov <ynorov@nvidia.com>
-Cc: David Laight <david.laight.linux@gmail.com>
-Subject: [PATCH next 07/11] sys_info: Include trace_printk.h instead of ftrace.h
-Date: Thu, 31 Dec 2026 10:57:21 +0000
-Message-Id: <20261231105725.293069-8-david.laight.linux@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261231105725.293069-1-david.laight.linux@gmail.com>
-References: <20261231105725.293069-1-david.laight.linux@gmail.com>
+	Thomas Gleixner <tglx@kernel.org>, david.zage@intel.com,
+	weifeng.voon@intel.com, hong.aun.looi@intel.com,
+	christopher.s.hall@intel.com, khai.wen.tan@intel.com,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2 3/7] pps: generators: fix poll support
+Message-ID: <azY1sx4F7_hBBg7S@ashevche-desk.local>
+References: <20261231153637.3736847-1-khai.wen.tan@linux.intel.com>
+ <20261231153637.3736847-4-khai.wen.tan@linux.intel.com>
+ <azYFdCdgwdQZ6hd_@ashevche-desk.local>
+ <fc8d051c-cbbc-4a6c-841b-9a51bc7593af@enneenne.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,31 +85,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <fc8d051c-cbbc-4a6c-841b-9a51bc7593af@enneenne.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-The definitions were moved from ftrace.h a long time ago.
-Include slab.h and mm.h that were included indirectly from ftrace.h
+On Thu, Dec 31, 2026 at 11:06:55AM +0100, Rodolfo Giometti wrote:
+> On 31/12/2026 08:34, Andy Shevchenko wrote:
+> >> struct pps_gen_device {
+> > 
+> >>  	unsigned int sequence;
+> >>  
+> >>  	unsigned int last_ev;			/* last PPS event id */
+> >> +	unsigned int last_fetched_ev;		/* last fetched PPS event id */
+> >>  	wait_queue_head_t queue;		/* PPS event queue */
+> >>  
+> >>  	unsigned int id;			/* PPS generator unique ID */
+> > 
+> > Side question (mostly to Rodolfo), are we planning to switch to kernel-doc
+> > format for this (these) structure(s)?
+> 
+> Good idea, but in a separate patch, not in this series.
 
-Signed-off-by: David Laight <david.laight.linux@gmail.com>
----
- lib/sys_info.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Sure, that's why it was a "side question".
 
-diff --git a/lib/sys_info.c b/lib/sys_info.c
-index f32a06ec9ed4..57ad68bfe86e 100644
---- a/lib/sys_info.c
-+++ b/lib/sys_info.c
-@@ -5,7 +5,9 @@
- #include <linux/console.h>
- #include <linux/log2.h>
- #include <linux/kernel.h>
--#include <linux/ftrace.h>
-+#include <linux/slab.h>
-+#include <linux/mm.h>
-+#include <linux/trace_printk.h>
- #include <linux/nmi.h>
- #include <linux/sched/debug.h>
- #include <linux/string.h>
 -- 
-2.39.5
+With Best Regards,
+Andy Shevchenko
+
 
