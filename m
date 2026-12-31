@@ -1,58 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798710277;
-	b=P6c3On41G1YU54UuIQ9zPb5+nhQ+uugXTY0/hTadiK3xwaL2JviVMge02GI/w36LIhGU
-	 K/hkEoGsJzqAVEWSBni4wOBUMdeKUfB4Zi0RBsNk1wIctCqutmH7YBjX0GZ+R8aogfbna
-	 LFovwgFqhI6JEfVg6KE6tSHVuP3bcbGgDJaVPwJt9bIm/Yf30rdEaRxy2Hju5FyMSW9X8
-	 vzZMXNp2ht1PExOseggCrOAz63VLwX0G/uL6L3yUzx3unDwUk/cB7WW1WLEZPORtJdaJ9
-	 rdWikxuNY1DenQtX5a9FvQFRkwpH7fdR2LzXula9TEoCoil9D8GmhGPfrefVejWemUw==
+	t=1798710349;
+	b=FaXuWF8xf4bqvAZstuj+Ly9IXZdg6r8eaLAq8q+l/sWikjad36oZEQFz3wRnLjUHgnGQ
+	 KWfOFUqDVEBOvE1BEN4w3zGDAiaeRLMoKIONhOIn8U1ACo2DQXK/C0B9b23Y+/Pn+Bh3J
+	 TYtPJEUoXOJEeZzQ9XBVWH5WZfn4nL8qcdynF5nVOak9PCpUQ9Thw9/6HKPJSd9FnxNSK
+	 dxgdwArWRgZH/dLwEIjQs5zbF31FGYPXT/5DNg/PdotHMnpfRF+bqfDb2IbLLrfRdS/nc
+	 zPBw+JdZvRxZkzGhPGZAJf8pm64984k7jEB9rkWbPejGhSS9PGSP+7cK6w8gl0Du8gA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798710277;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=SxdoJawmDBO6MpwwcT+zKUJTtrP/ZakS/qs0oDoACqk=;
-	b=XrmotH4WNXz7pcHFM6u5zamyzpGkVgIIa63jktVXmxtCR6443IcjGelvYzYggLembQbn
-	 BvYYcjeNrErZc+mVZbuD0jKcY1oc5mJjON9DIuS2wRHyFY6IiFo47C6N/FTGf5jrVxn9R
-	 2ptaFLvQpgS4HUq+vG4Kmk3sbCY+b2YyWsI5EcOcIOaac3ThcswkAiFuCPfzHGXLqNmWv
-	 l1M7BJLyqE4wZAxzqleOKQ8z76QVHRje9COClhdSJeXQIt5OVV/7Hbiwn2yl4qfRy5qqj
-	 +7XDqxZvtHE0Cdj5QvP7v95OqPeo+QgoRG35aOxNONvOqmwND0zmrhEy5YJj7CbI3vA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798710349;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vTqLEzrBsiISVw+BIofsaRZ1YbGVOg8HdKES8bFiYLQ=;
+	b=5NiQ1FdEJLyf9flwgoA8N333y7icKxTAc87HquenFzypPujUBC+nJibdthnxsWjkcR5l
+	 p59iLsSmCYmBUL6EQl7OOPgtr1G/kFJPJHfWLBNkghntJCoVGJlMUTEJXTiqTpuCjzYCL
+	 glMbxF5NlWb95lCR2c7c/ZXeRTZUPopkI1Nbc3qfv+7RxjTcI8YrlndNeEJ+5/U52xP59
+	 U/5AJqzepiNQhq1E4W6n3L8TUZSdaZ1Z3wdyaIGxoT8r3+W/Rc//LZjo9RbvStrw1VKct
+	 hC+vhdR/fQeJb5D50rpG+BgJQ84iPgfB//YlruFNG/SYabPPL8tv2v0Wkkc7tdnfitw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="WcIjvm+/";
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=GqQDkuXZ;
+	arc=none smtp.remote-ip=74.125.82.50
+Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9CBA606A31F;
-	Thu, 31 Dec 2026 09:44:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9CBA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5008606A683
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 09:45:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5008606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WcIjvm+/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Sx
-	doJawmDBO6MpwwcT+zKUJTtrP/ZakS/qs0oDoACqk=; b=WcIjvm+/OdxrnTgqeR
-	EYxjHONMfxzFMHvekbataiPkAl3WSgvzsdFllMRyfoltz9n941MkVUSO9PdgKNdr
-	mqyFV1yEQHSIthWjyYc5fHl2GMfmveZOKtasASQSrGXIFhim7IdU5ZkH4RMLWzHC
-	YenMCzQGV+cPa1YIJLVqDUZKg=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgDXH4XsIzZrE83GNQ--.24648S2;
-	Thu, 31 Dec 2026 17:44:12 +0800 (CST)
-From: Junlin Li <junlin_0118@163.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>
-Cc: Dan Williams <djbw@kernel.org>,
-	linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] async_tx: async_memcpy: Unmap buffers before CPU fallback and check errors
-Date: Thu, 31 Dec 2026 17:44:11 +0800
-Message-ID: <20261231094411.2932640-1-junlin_0118@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=GqQDkuXZ
+Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1c00498b978so4582104c88.0
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 01:45:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1798710348; x=1799315148; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vTqLEzrBsiISVw+BIofsaRZ1YbGVOg8HdKES8bFiYLQ=;
+        b=GqQDkuXZT1q9ienfUk20LCc0OQf4mnixq/xyevbDsbJzKRloqZ1N4Fiw8s6FMMYvj9
+         M9DBOCp1szqrkTnthsfGqJpv0Ff3QPfSmmcin7cmhYmABuYv6qcRhGvBck4VFSljBgRu
+         IeFGbFtqll2XCiUsm7KblClTjx30/tc6x7VBD2kk1KxzbRcPP3h0uNVSSaTwCsEpLGJQ
+         msWeeuERlWYAENVTFh/CJtaAiZ6XrPw8E/SioDNCwO3oh4bZeQltkcc23Ttg2LaJtXI1
+         v3iYkNY3CQueFLbT7VBkHv2lWyKRqha6mwC4JYdn66PujEMTRv9wJUKPAm81Cn+OTssb
+         ccWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798710348; x=1799315148;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vTqLEzrBsiISVw+BIofsaRZ1YbGVOg8HdKES8bFiYLQ=;
+        b=FZURoHCi6j73LHiectdNw6uZLv+epcsBecMkC+yTd3k/EqIoksyQDYr0O1FEJpXp5A
+         t9DKR8RL/pHUnj/hgrCfT8KcxqGyCwEUHx6Q2vRv+KarjwvdRGQeZQawaNBmpUkMpYch
+         D5hKUQtC//9aIO9IEsq/b+bqz/GlyTHFvj2FfzmG4H/4Ylrf3NeX7Dm6C/k5OjV8Hppn
+         Lxdrf/BnYKuzfgBScFbxoRn6AKvg+8rXOMp6svs6VwgTidPRK4pVQjBTBV+R0GyiMLTq
+         GE3OjdW10TD1Y1ETBELJBOrnBCKeDRuoRpIfGD6fsUfvVjfgVRZabqnfexamH/fGgKHx
+         4nRQ==
+X-Forwarded-Encrypted: i=1; AL+hErEq9rOQPzCNAHrMBBCorOv7wWuLDh10bHDQypKQUgPdYau/9Sr3UZIU2lHIWEY+6jNA3DY8BGtI+nv79bg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEeiyR+dimk6RDBO4sqMhN0V7h3dqKm7RnoMho/jBqa1eJbtDju
+	0rS8/IiqCwoteNGkejLjnetNkyPkgyBo/8cmWJUCHf7/n5TwMIaqPsLtD0bpw9jYdgs=
+X-Gm-Gg: AZFdTZeTSaXsFj2tyf/cWuLLjkTD0bmApt8mll7W9gPH9M+V0va/ne1A2EbwR0emHNI
+	zTLMbGvpsQAZESPaByQmaZLf37VoeqlcOQXsP66dGgHa/jZ59F1lIpKWnv5B3M+IAeG7XixGEIJ
+	UFE0disJyMZCiOnPSDYQvPF356/zr3IEwUVjSjT0tJ6/ShttkezKcmlMKMYsk7WanYC1aA+pmh0
+	E3vOohYBh1JFoGcE98ep+Dcxx4WXva7veKR58sB2NlkrIEdjFEUdW3CHlh9hk6go+GDEBMppMad
+	19v/HFsfPiBnKA7hI6XT0yd6Tcewo92iO6m0NB/0TK/ZzP7FIwicFoT+LK7zw5M1aoa3IGdjfBA
+	skZ6Uw0AD4X62D58/8gTUeGPFiDxjUFYyqMo/G5vbmT9iioWmZjOzmqVveoJRdZLNEOvLf7hFGl
+	qIIn5SGxiBXOeEBzjID4T5NIpYGwP3Aqz9SJiz48bM22czWMbg27cpUcSszjNaa4nDzZBWe54+U
+	B7eK4ngiT7/Ao0BRes84U1Qk8PyqPFE/JAMlw91R151LoiFsPg2rYEY9gxmC3gWhsUTfmwB41by
+	BjYkoDIjmXIZ/y1cZemGYkKYUMfxyXM788oLq8NmJ2cSh1XcQCF+Zp+drgz9fB86CRWwQTc+bnE
+	IYQD3gfP9IQp2e7OVqcnn0R+3M7bW
+X-Received: by 2002:a05:693c:a8c2:20b0:38a:9d80:b4c4 with SMTP id 5a478bee46e88-38ad34a9506mr30343596eec.0.1798710347719;
+        Thu, 31 Dec 2026 01:45:47 -0800 (PST)
+Received: from FJ7FR2JRQ3.bytedance.net ([186.240.245.239])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm68901157eec.27.2026.12.31.01.45.43
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 31 Dec 2026 01:45:47 -0800 (PST)
+From: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
+To: Atish Patra <atish.patra@linux.dev>,
+	Anup Patel <anup@brainfault.org>
+Cc: cuiyunhui@bytedance.com,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	linux-riscv@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/7] drivers/perf: riscv: Fix PMU counter restarts after overflow and CPU PM
+Date: Thu, 31 Dec 2026 17:45:35 +0800
+Message-ID: <20261231094534.8784-9-zhangzhanpeng.jasper@bytedance.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,102 +103,78 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgDXH4XsIzZrE83GNQ--.24648S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxAFy3CF18JFy8XFW7Ww4rZrb_yoW5Zryfpr
-	95Xa90kr4ftr4F9r4xXr4F9r1F9ws5A3y3AFZ7C34fC3s8XryktFW8CFWDtr97Jr17Gry0
-	qrWkAa1rCFWkKFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jZF4iUUUUU=
-X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC2wxsAGs2I+xl1gAA3a
 
-In async_memcpy(), dma_map_page() return values are stored in
-unmap->addr[0] and unmap->addr[1] without checking dma_mapping_error(),
-and unmap->to_cnt / unmap->from_cnt are set unconditionally before the
-mappings succeed. If a mapping fails, an invalid DMA address is passed
-to device_prep_dma_memcpy() and later to dma_unmap_page().
+Happy New Year!
 
-In addition, when device_prep_dma_memcpy() returns NULL and execution
-falls back to CPU memcpy(), dmaengine_unmap_put(unmap) is called only
-after memcpy() returns. On non-coherent DMA devices or when bounce
-buffers are used, unmapping DMA_FROM_DEVICE after CPU writes can
-corrupt the destination page and violates the DMA API.
+This series fixes how the RISC-V PMU driver decides which counters
+to restart after an overflow or a CPU power transition.
 
-Set unmap->len before mapping, check dma_mapping_error() for both
-source and destination pages before recording their counts and
-preparing the DMA descriptor, and release the unmap data before
-kmap_atomic() / memcpy() in the synchronous fallback path.
+  - A throttled event keeps its counter while it is stopped.
+  - An SBI START request can fail, leaving the previous counter
+    value in place.
+  - An overflow callback can throttle an entire group or, in KVM,
+    restart a counter before returning.
+  - CPU PM should resume only the events it stopped on entry.
 
-Found by LLM-assisted static analysis.
-Compile-tested only on x86_64; not tested on real hardware.
+For example, if A and B overflow together, handling B can throttle
+the group after the driver has queued A for reload. The driver now
+checks which counters still need restarting after all callbacks
+have run.
 
-Fixes: 8971646294bd ("async_memcpy: convert to dmaengine_unmap_data")
-Cc: stable@vger.kernel.org
-Signed-off-by: Junlin Li <junlin_0118@163.com>
----
- crypto/async_tx/async_memcpy.c               |  21 +++++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+These combinations are easy to miss in routine perf stat and
+perf record runs.
 
-diff --git a/crypto/async_tx/async_memcpy.c b/crypto/async_tx/async_memcpy.c
-index c538e30e9909..dbe82d0c8982 100644
---- a/crypto/async_tx/async_memcpy.c
-+++ b/crypto/async_tx/async_memcpy.c
-@@ -50,31 +50,42 @@ async_memcpy(struct page *dest, struct page *src, unsigned int dest_offset,
- 		if (submit->flags & ASYNC_TX_FENCE)
- 			dma_prep_flags |= DMA_PREP_FENCE;
- 
--		unmap->to_cnt = 1;
-+		unmap->len = len;
- 		unmap->addr[0] = dma_map_page(device->dev, src, src_offset, len,
- 					      DMA_TO_DEVICE);
-+		if (dma_mapping_error(device->dev, unmap->addr[0]))
-+			goto sync_fallback;
-+		unmap->to_cnt = 1;
-+
-+		unmap->addr[1] = dma_map_page(device->dev, dest, dest_offset,
-+					      len, DMA_FROM_DEVICE);
-+		if (dma_mapping_error(device->dev, unmap->addr[1]))
-+			goto sync_fallback;
- 		unmap->from_cnt = 1;
--		unmap->addr[1] = dma_map_page(device->dev, dest, dest_offset, len,
--					      DMA_FROM_DEVICE);
--		unmap->len = len;
- 
- 		tx = device->device_prep_dma_memcpy(chan, unmap->addr[1],
- 						    unmap->addr[0], len,
- 						    dma_prep_flags);
- 	}
- 
-+sync_fallback:
-+
- 	if (tx) {
- 		pr_debug("%s: (async) len: %zu\n", __func__, len);
- 
- 		dma_set_unmap(tx, unmap);
- 		async_tx_submit(chan, tx, submit);
-+		dmaengine_unmap_put(unmap);
- 	} else {
- 		void *dest_buf, *src_buf;
-+
- 		pr_debug("%s: (sync) len: %zu\n", __func__, len);
- 
- 		/* wait for any prerequisite operations */
- 		async_tx_quiesce(&submit->depend_tx);
- 
-+		dmaengine_unmap_put(unmap);
-+
- 		dest_buf = kmap_atomic(dest) + dest_offset;
- 		src_buf = kmap_atomic(src) + src_offset;
- 
-@@ -86,8 +97,6 @@ async_memcpy(struct page *dest, struct page *src, unsigned int dest_offset,
- 		async_tx_sync_epilog(submit);
- 	}
- 
--	dmaengine_unmap_put(unmap);
--
- 	return tx;
- }
- EXPORT_SYMBOL_GPL(async_memcpy);
+This series applies on top of Atish Patra's v2 counter delegation
+fixes [1]. Patch 1 is liutong's snapshot restart fix. Patch 3 builds
+on my earlier throttling fix [2].
 
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
--- 
-2.43.0
+Patch 5 uses the regular counter read path if the snapshot write
+fails. On RV32 this reads both CSR halves. The current KVM handler
+subtracts CSR_CYCLE for both ranges in kvm_riscv_vcpu_pmu_read_hpm(),
+so a high-half read can raise an illegal instruction exception. This
+also affects ordinary live reads.
 
+Changes since v1 [3]
+
+Sashiko's review of v1 [4] prompted the following changes.
+
+  - Patch 2 distinguishes a failed START from a temporary stop
+    during overflow accounting when enabling user access.
+  - Patch 4 preserves the result of a callback's restart attempt,
+    including a failed START.
+  - Patch 5 uses the current overflow mask even when it is empty.
+    If KVM stops the counters but fails to write the snapshot,
+    the driver reads the counters and checks each sampling period.
+  - Patch 7 preserves counter zero's saved value when a single
+    STOP reuses the first snapshot slot.
+  - Updated Fixes tags in patches 2, 4, 5 and 6.
+
+[1] https://lore.kernel.org/r/20261228-riscv-pmu-cdeleg-fixes-v2-0-b89216655b07@meta.com
+[2] https://lore.kernel.org/r/20260415032017.10712-1-zhangzhanpeng.jasper@bytedance.com
+[3] https://lore.kernel.org/r/20261230084153.81032-8-zhangzhanpeng.jasper@bytedance.com
+[4] https://lore.kernel.org/r/sashiko-outbox-292542@kernel.org/
+
+Zhanpeng Zhang (6):
+  drivers/perf: riscv: Restore event state on SBI START failure
+  drivers/perf: riscv: Keep throttled events stopped after overflow
+  drivers/perf: riscv: Track counters rearmed by overflow callbacks
+  drivers/perf: riscv: Resume counters on an empty overflow interrupt
+  drivers/perf: riscv: Restart only counters stopped for CPU PM
+  drivers/perf: riscv: Preserve counter snapshots across single stops
+
+liutong (1):
+  perf: riscv: Fix counter_idx_base in PMU snapshot restart
+
+ drivers/perf/riscv_pmu_sbi.c | 226 +++++++++++++++++++++--------------
+ 1 file changed, 135 insertions(+), 91 deletions(-)
+
+
+base-commit: 5789f030ad976beaa78f5231fca6a6c0409853ea
+prerequisite-patch-id: 204b27315907f20b7380e5114406663192939df0
+prerequisite-patch-id: 137c0d6208e22ce0edb7d613e99ab54b5c54a14c
+prerequisite-patch-id: 27bdac83efaabbee0fc856ad6cc1457acd5ab903
+prerequisite-patch-id: a2b4c648d13ec9ff8208ec0abb66286456e91852
+prerequisite-patch-id: 002ee57a7f276b240d7f00f2ccd86365e10a4eec
+prerequisite-patch-id: 7c863ef7eb6a5f453a978b8eb72bccfbb0004ee7
+prerequisite-patch-id: e65c1846e277f31ac06ea99917b0f028c85d6807
+prerequisite-patch-id: 450c9714708f8e12bcff85f12f501f3d9b259f15
