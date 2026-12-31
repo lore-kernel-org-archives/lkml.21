@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.77.235
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.77.212
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798711461;
-	b=VELg6zx94OwAbYGo7Af5kbXEqw5TD1cnuaTt+yZc7zor+2UBO0mGQO7dgUBswHQFHGVX
-	 kH6F4SiP90KFA16lmA7xMzKxD2D9B9VXiSemflySAAWqy13BpZdSqPMw4TTjSF5u4QMx5
-	 Q0P9/caaAwVulGcrXiFh2SYvJAdcZD2Q6icilFmX8kZNEisgKUUX67t5h5kG1S+O95ezy
-	 ImaJxOylwoyLOLVpAi68jizDCAdjFY8NAWmNQZOXxBbsCvwcHyzzLXsP+BMipRKu2a2pY
-	 HicchMoGK2J1i1+6mJvB8lsz3Kp2no7vT/+aXwKd5IlO866d2lFM5KhGxmCAhbcjzHg==
+	t=1798711457;
+	b=xXDvIkFbTbvPNMiHgsTMeyKIPIGl9vEAOdszHB4NdQbiR14sgnTM41wcaCTFFnEQGqIZ
+	 i6hJ492q83WBd0Cjz8cUTaaZ+XPFkjGynVaWRSgsEFUzue8vCCfRulXH0smxad7T4q1dM
+	 MP+pz/8EtXiqISUsjgFmVvclAOhMIObKudOiSMizz5n7fRSxmsy2uU6kYfduBlgOSylnc
+	 u1ILh4YEp8TO3Mdk3DjyYydxroPc2AC63OEjnJWkDdTC6Qg6EMXe3rjVcZG+7CIZtEACo
+	 xzH50awx3zGx2HI3n5WpGW5io363SfBx6lqCiq+sNLJvDXdLChY9jgOws6mXc2tLhCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798711461;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798711457;
 	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 Content-Transfer-Encoding:X-Authority-Info-Out:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Info-Out:X-JNJ;
-	bh=EgFR0aZphj0n/fJZlc97CUpqpw13XiM9fxGGwEMsQbc=;
-	b=DqMCgbZiBRgpCwNAU9RnHAbU7BmGSwpe0YVU95LiF4Mgc7U1IbPKxyf1/0xAf44eHdOv
-	 X7zvZT+TIfsukOfETd1eexl4BP5JFeYSru0qB5+TZlj67GvQmYGTzNI5DY3AHY2GBoZ0R
-	 na0+GsfypMh7rvK5HxG4zFjy7/be3Q+eG4IKkLPfc/50C7udQ51JNYZUyVDctXLry3YPp
-	 oQpHfBA+PYy3hYygGz4PU+03jgGHKAWFCaABGBeIeFaj9CcSbHyxr156wH37JWpDGDC0X
-	 EWcaXSCDsCByPoeS7rkQdUMyuD0O8Adp2Rnz6OaX63RMzOksJZCOtoCB/ex+R6ia1IA==
+	 X-Proofpoint-Spam-Details-Enc:X-JNJ;
+	bh=bcG5SxVBfFozIKwgonprB+3HlU1yOMuS09vXLksaLQk=;
+	b=24IU8Ah6HrhCmFtooVzmybMlnF+Eehaz36coFwJpjigG9tMt054xEa7AyIrE0rnY9uvU
+	 E5YpXq7SexOomQPAoxkKQ2dg3uGAu6jod5WBrpSlno6IN+rzLzryNji6I1g+ntG2B2m1F
+	 /3kBff0lzgCzVnkXaJTyclkmoHfb8QS294GH57gJ3IR73IebnbMS6vDbbBcW40zAvFlbF
+	 sJFXbOKYuG4prnVG4LMerErC3zHYO/1YTa9U/tzu9sFj7uUOMLZApayYF5J7C0whvqd9g
+	 yjF57CB+QuPILUMC5Gr/cWG8wUbFh+KaTsEArdAXK2v8t1ffYn5viJakRtNxKHwrQ/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=icloud.com;
 	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=kFtZKGar;
-	arc=none smtp.remote-ip=57.103.77.235
-Received: from outbound.st.icloud.com (st-2003g-snip4-4.eps.apple.com [57.103.77.235])
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=EEci3mND;
+	arc=none smtp.remote-ip=57.103.77.212
+Received: from outbound.st.icloud.com (st-2003a-snip4-1.eps.apple.com [57.103.77.212])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7028B606A691
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 10:04:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7028B606A691
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C48C6606A690
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 10:04:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C48C6606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=kFtZKGar
+	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=EEci3mND
 Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-100-percent-4 (Postfix) with ESMTPS id 199E918002C2;
-	Thu, 31 Dec 2026 10:04:18 +0000 (UTC)
-X-ICL-RepId: 01a2cb8e-b91a-7f0d-a6ff-4b3d976a8feb
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798711459; x=1830247459; bh=EgFR0aZphj0n/fJZlc97CUpqpw13XiM9fxGGwEMsQbc=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=kFtZKGarNGzC9AUdTmvXPEoUAuJA0oJyDpsY/A41CtknnPqd2F3Ers/1xARJTbIVCfnaJwLCjyBVGl8HngHrNcPTDXi3BzHM1DYdZAAZGioEtsV+aFsG8cIPn12FtxPWn6xLbsZdD7WFxVfmt0MtK64w4W9DWvf8VvUbbcBSNGwoWt8MNSBt3BgjQIiKIDTK0XzYDuEMQ8Dlt5k7Vwq0WOeO/K5WHX9u/JoX+kPzhv+mV56RCPO4eajT5vZQuYGeQL7HulSnj+ayAfjzED+7NA5JgfBEATjr9JtFxe7pvbbrCVOgBhP7+0KwduF0jcZ/OMwdXBmXIchRPy1PNUZllw==
+	by p00-icloudmta-asmtp-us-east-1a-100-percent-4 (Postfix) with ESMTPS id 41D4B180054F;
+	Thu, 31 Dec 2026 10:04:13 +0000 (UTC)
+X-ICL-RepId: 01a2cb8e-a60c-7e4e-805a-bd2cb6e110d4
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798711456; x=1830247456; bh=bcG5SxVBfFozIKwgonprB+3HlU1yOMuS09vXLksaLQk=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=EEci3mNDbkeSpCVDS+WzyZxGdGxtfv+1pSEBrDUi7DTIt9z7pMxPtd91x6MaK4DogAmiK84cbFZ9COCpxg881f2tgw5pRB2C3KjwZ5490xfFaKsVq2x6QJX2Q5MTjZjzb3Rh51O5NJNowJLzUsOIoGtd/OdjlcMJsYBbQTmqGGI2ysDN/0OB7Fn/rQatDReCsl3FRuMUXffcpfC5Jeh4MfbWNyakOnG10zl32pZ0L6fidLNqlhlJn3cv8G7IfM+GwdSeempRiKLoZNb4jduCNKc+7WbPjurt88K42YhdE5c6awzvkNZ+xylmo3jvM1Dvln5m73mwBBNr4Z/EszT+DA==
 Received: from localhost.localdomain (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-100-percent-4 (Postfix) with ESMTPSA id 4ED0C180022A;
-	Thu, 31 Dec 2026 10:04:16 +0000 (UTC)
+	by p00-icloudmta-asmtp-us-east-1a-100-percent-4 (Postfix) with ESMTPSA id 3842E18002F5;
+	Thu, 31 Dec 2026 10:04:11 +0000 (UTC)
 From: Yating Zhou <tingsyscl@icloud.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
@@ -59,9 +59,9 @@ Cc: Michal Simek <michal.simek@amd.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Yating Zhou <tingsyscl@icloud.com>
-Subject: [PATCH 7/7] arm64: defconfig: enable USB_ROLES_GPIO_HS_SWITCH
-Date: Thu, 31 Dec 2026 02:03:13 -0800
-Message-ID: <20261231100313.16933-8-tingsyscl@icloud.com>
+Subject: [PATCH 4/7] dt-bindings: usb: add GPIO-controlled 2:1 USB HS switch
+Date: Thu, 31 Dec 2026 02:03:10 -0800
+Message-ID: <20261231100313.16933-5-tingsyscl@icloud.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261231100313.16933-1-tingsyscl@icloud.com>
 References: <20261231100313.16933-1-tingsyscl@icloud.com>
@@ -75,58 +75,177 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAzOSBTYWx0ZWRfX47C3xVuus+As
- Rff6oWgHZqGWCLLTDr8Gl2kEHSKp8LJWL8+KatIGfsiNWVqkjNVGi0zPaRbzNfcL5EzpEbCt8GX
- ZnExYwKohNGzkLw2Q9d7Ff302M20unw=
-X-Proofpoint-ORIG-GUID: dddHTxSbG133-vH3T8aRV4_hQW4baLqc
-X-Proofpoint-GUID: dddHTxSbG133-vH3T8aRV4_hQW4baLqc
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAzOSBTYWx0ZWRfX4bF2uuuJ2naY
- ySWh4o0n1MKn0qTZ0GhkOo4KiFHeIeDKB4+fucyiP4c6S1HXKBNfI5nebI4kv2EW1c41eAD9ygX
- fLl7SHOnsyqkF7hl6ATYXng0qtEbUckQEEhryqtoGywxpQiUCWXlgIhP+6dASmw7Azg8T5loj0J
- fJnQ9O/OkbghvatUpv/J6nPLkd1Ouli5UgLQSDWdS+mcR+O//h2TP1tTsawZw5tLjt8jAOip6YA
- sWOsf9IOkqsdGRW2tBJOJ9CwRb+/PWawlzns3a+dTJAqfkc9gXTmVgSJU57a1s1FwoI41VVQR+c
- wIQDXeqc1m6v6b7WVO0Vsu36OZfPpszRV13XEFHAmbbxii78I674aVx1iXXiAM=
-X-Authority-Info-Out: v=2.4 cv=SN/Xx+vH c=1 sm=1 tr=0 ts=6b3628a2
+X-Authority-Info-Out: v=2.4 cv=JYkpPkKV c=1 sm=1 tr=0 ts=6b36289e
  cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
  a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=0u88_lx4zrEA:10 a=VkNPw1HP01LnGYTKEx00:22 a=kibvr5HLtuNvmma_iept:22
- a=NVRLzpS9o0UsCidzZbzm:22 a=v3ZZPjhaAAAA:8 a=r6wCLnMQmBoIQa1eh_gA:9
-X-JNJ: AAAAAAABGBXD8VCLTvGvhx+GQnZw73Fley0RkRlBX0+MmSNG9wXwuaMQsMYm9/MtzDDEEm
- PlRlnmEapoAHkVehuubI8B0TtmqwY87WFFQwC+vPGImf9NTWYCRTWMVIB/XjEvmaF4pmew
- QnmYnGM6ehUeAJSHdVJR3wup1O3MAD+QFUOdrT2cwiokX8ZO5TLAfMiffky0JihwIyyBBA
- GGDHfXqhdyKYMJGq0twD0RgyYgmLqnJC2Gk3FczfsR9U04exF7I5cbczBuems++EMyYxF+
- AdgHD+yNM6y2/q3sOVQKpWa/tbJFsYKtBbZ/4XqF02SPkgbRAL8Ttgl/KYtciwO001Ie+h
- 5R29HBRMuu9OupqST4np+rrkrrKF7pSrdwkInoPWl0svTXtG0T5rA8GtrSrWMGks/FoOX3
- 6ZXQM3ODha58lPjujKZJRZbwR4SjdGt6jkXWo2Nqk2g70kFfuztgUUuquagWi+W9YfUhHv
- 33mgi+lQ7v0VTuvWYZCXj8GWiKzvKUGtC/POXUXHAMToluiVA5Uq+QUkMFuNhmg/WC0c/I
- CFyV5YayZPRLgcFORlPMqvM3dtUKxwRl1sxPfk5XG9pAtXrRE7V41VKjZSmTQocZZfEMkB
- DZdrBBrbxkuqT/AJciF3FtyZZKR6y/Al9hbBuZhts2krPAyOm4JknwpDYVA4qD1Z0faat8
- SQB+7pprp0OSR9g/gODnL23yehuKeWDv8dwlbu1oo8P44h2Id7XaO+aqp92vpazPJZUNn8
- sTokuhWNKIUeL/OilQvOX8jJ19fIB8gEGtjPLFLwhQniuvXxqZ8oblksBFOTkjn8KXlITm
- wtekZWGPwuA3suJ6F+Xg28rYpGJcdsclz88Mb6RVwj+2KzhrFrS/HdiCVZ4mzXQVJErZYb
- noSnCp/aK6/5k1Zv2uCCMxF6w1YYskKCggqnWcg5oHxzqp/kGxEJNwRU8LHg==
+ a=0u88_lx4zrEA:10 a=VkNPw1HP01LnGYTKEx00:22 a=c8vfPlyRl1mTKFn8zNL0:22
+ a=6evCNmm64C19iywaAURd:22 a=gEfo2CItAAAA:8 a=v3ZZPjhaAAAA:8
+ a=hElvy1eVAupRfXtCeH0A:9 a=sptkURWiP4Gy88Gu7hUp:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAzOSBTYWx0ZWRfX6amelog9RP1x
+ Niu975B1RxgIHgfLVBQW3TQIRKvQIbVHh2zM7GU4T1Jxbwo9h5s0EvLKylxE2L7KzLrtjYiGwRB
+ r7zeBP1ghvxzPCinFJPnDcMj/NK5wCY=
+X-Proofpoint-ORIG-GUID: qsBTuNJSfODFxecEJ1z3YHdsbitcjODb
+X-Proofpoint-GUID: qsBTuNJSfODFxecEJ1z3YHdsbitcjODb
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAzOSBTYWx0ZWRfX047EtMavFDO8
+ +PFo6VCqPYCUbSQ/OD82L1vlpPTvtM4dv4LTS5BOUf9AvmH8DVzjKyt93qPNszY93JprPfr5EeI
+ hC9CeDY4gQgWyDjlMRb//99sHd2DxGGdE0ly/tz7228mnD6qgzVlaTFlMQF3O/lezIibfVXFgyt
+ +dwSH1g3dyA9Bi/OutQsVA6v0509n2M4uoLxlWpSzACHJ7sEyoLqU54/wt0NxZMZcsrOtBFj8oP
+ 7W+0dtjf0p1m6aulbjfU7XVNpsM8+oQwIy1HY+Xj8nvRIk6ddgvWqZz1VFIV/kMBl8ViflDPQVb
+ uORMIETZVM87f6lbac05OzdhoaS5DTp/QnfSgHdw5SxR7J+ZwjQCU298yDq3zA=
+X-JNJ: AAAAAAABkBThL2OCKpsKf+38x8ppO3pkaQQbk8XnlR6qS/LQkowYOlR63+2wdn6xhEXN9x
+ pnUFATPTZAx36D3njnDre0gz6ikb+IZJPi8gsq/u7a/0crQkexqyGQn+yQPKCHkvyleUb7
+ nwQQSYVgK2rzgWTItFODhbvMtwn0oVB4DHiMfjw6sgZpRkgIX+1R/idWHSJcV5jlVdILdq
+ M2SNbzMxPmP/4qerIlX3KD9jrIE2mqSCoURHsITdx4LWlJYgDRlJi41mR+Tft7d40DMYGd
+ LBWMQmY7giuyoapgzHwvRJ5JBfBiGp7bZ62RXzOCCb8lrdn9eTLvoTiEJR+zy5ULgT8gaT
+ cyRnxUljWGRKfUa0bcsDwHususWspRic7NwFQDRrALO6JnhkVM6UCoD3bKYWxwI7aFUR4p
+ GFCAUfFUW/j6QQ2qacGf5qTqg9EqVZDu1kcEj1cDYm/itYuBcgTQ7dZ1N4hHB6D23RwXaz
+ 4WNQSklABkOufnDlQ/T0UNwRwA161fKdUKWVbEKGBSQi0Rsa+y8XJp14F9hby26a9me1Rh
+ ECmoBXAhBSg6W0Gb9apWGmuK4xOvRiY6UKdUUGF2S2Vm3EusW+EqXVoGrzDBlFzETE9IWg
+ FH1l4ZJarY10pM5JtMiiLaUPiR7H3yExQ5LsOhXmz7HzykkPO2RPjg20klMUj2g+I+Tzrr
+ MtG2CEyayibjjmIvtUNmoUgA7rft+weHje5wXkupPs0gsjCZkTXWLX/FDfciTspaIJegZ/
+ pPabFL4ReqHRqjit3wrP/3zYmXumhIoPcNhfuay06gPZr2w2YUxbJDsTicVVF6xWBksSKd
+ qSHSXxtFZVD/nReIx8BxxEuDoErgyt+1lgvILPHkqmGS+17YJs46YE/wmKnNU5UoHUcwg8
+ SnY4D1lh9Z5Ou5/Fli6nCCfU8r8t1/EsZ0ciEQi7dyrMAECsjMO+PPx/MHKFc=
 
-Enable CONFIG_USB_ROLES_GPIO_HS_SWITCH as a module for boards such as
-HiKey960 that use a GPIO-controlled 2:1 USB High-Speed switch between
-the USB controller, Type-C connector, and onboard USB hub.
+Add DT bindings for GPIO-controlled 2:1 USB 2.0 High-Speed (D+/D-) analog
+switches such as the onsemi FSUSB30, which multiplex a dual-role USB
+controller between an external USB connector and an alternate USB path
+while relaying USB role changes.
 
 Signed-off-by: Yating Zhou <tingsyscl@icloud.com>
 ---
- arch/arm64/configs/defconfig | 1 +
- 1 file changed, 1 insertion(+)
+ .../bindings/usb/gpio-usb-hs-switch.yaml      | 122 ++++++++++++++++++
+ 1 file changed, 122 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/usb/gpio-usb-hs-switch.yaml
 
-diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
-index 7b4985b29..f470e39ad 100644
---- a/arch/arm64/configs/defconfig
-+++ b/arch/arm64/configs/defconfig
-@@ -1288,6 +1288,7 @@ CONFIG_TYPEC_MUX_PS883X=m
- CONFIG_TYPEC_MUX_PTN36502=m
- CONFIG_TYPEC_MUX_WCD939X_USBSS=m
- CONFIG_TYPEC_DP_ALTMODE=m
-+CONFIG_USB_ROLES_GPIO_HS_SWITCH=m
- CONFIG_MMC=y
- CONFIG_MMC_BLOCK_MINORS=32
- CONFIG_MMC_ARMMMCI=y
+diff --git a/Documentation/devicetree/bindings/usb/gpio-usb-hs-switch.yaml b/Documentation/devicetree/bindings/usb/gpio-usb-hs-switch.yaml
+new file mode 100644
+index 000000000..41537ad12
+--- /dev/null
++++ b/Documentation/devicetree/bindings/usb/gpio-usb-hs-switch.yaml
+@@ -0,0 +1,122 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/usb/gpio-usb-hs-switch.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: GPIO-controlled 2:1 USB High-Speed (USB 2.0) switch
++
++maintainers:
++  - Yating Zhou <tingsyscl@icloud.com>
++
++description:
++  A GPIO-controlled 2:1 USB 2.0 High-Speed (D+/D-) analog switch such as the
++  onsemi FSUSB30, routing a dual-role USB controller's HS data lines between
++  an external USB connector (e.g. Type-C or micro-USB OTG) and an alternate
++  USB path (such as an onboard USB hub).
++
++  When a host or device connection is active on the external USB connector,
++  the switch routes the common port (port@0) to the connector channel. When
++  no cable is attached to the connector, the switch routes the common port to
++  the alternate channel. USB role changes are relayed to the USB controller
++  connected to port@0.
++
++properties:
++  compatible:
++    items:
++      - enum:
++          - onnn,fsusb30
++      - const: gpio-usb-hs-switch
++
++  enable-gpios:
++    maxItems: 1
++    description:
++      GPIO controlling the switch output-enable pin (e.g. /OE on FSUSB30,
++      active low).
++
++  select-gpios:
++    maxItems: 1
++    description:
++      GPIO controlling the channel select pin (e.g. S on FSUSB30). When
++      deasserted (logical 0), port@0 is connected to port@1 (HSD1). When
++      asserted (logical 1), port@0 is connected to port@2 (HSD2).
++
++  vcc-supply:
++    description: Power supply for the switch IC.
++
++  usb-role-switch:
++    $ref: /schemas/types.yaml#/definitions/flag
++    description:
++      Indicates that this switch acts as a USB role switch relay between
++      the USB connector and the USB controller.
++
++  ports:
++    $ref: /schemas/graph.yaml#/properties/ports
++
++    properties:
++      port@0:
++        $ref: /schemas/graph.yaml#/properties/port
++        description:
++          Common USB 2.0 High-Speed port (D+/D-) connected to the USB
++          controller with usb-role-switch.
++
++      port@1:
++        $ref: /schemas/graph.yaml#/properties/port
++        description:
++          Switched channel 1 (HSD1+/HSD1-), selected when select-gpios is
++          deasserted (logical 0).
++
++      port@2:
++        $ref: /schemas/graph.yaml#/properties/port
++        description:
++          Switched channel 2 (HSD2+/HSD2-), selected when select-gpios is
++          asserted (logical 1).
++
++    required:
++      - port@0
++
++    anyOf:
++      - required:
++          - port@1
++      - required:
++          - port@2
++
++required:
++  - compatible
++  - select-gpios
++  - usb-role-switch
++  - ports
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    usb-hs-switch {
++        compatible = "onnn,fsusb30", "gpio-usb-hs-switch";
++        select-gpios = <&gpio25 6 GPIO_ACTIVE_HIGH>;
++        usb-role-switch;
++
++        ports {
++            #address-cells = <1>;
++            #size-cells = <0>;
++
++            port@0 {
++                reg = <0>;
++
++                usb_hs_sw_common: endpoint {
++                    remote-endpoint = <&dwc3_role_switch>;
++                };
++            };
++
++            port@1 {
++                reg = <1>;
++
++                usb_hs_sw_typec: endpoint {
++                    remote-endpoint = <&usb_con_hs>;
++                };
++            };
++        };
++    };
++...
 -- 
 2.47.3
 
