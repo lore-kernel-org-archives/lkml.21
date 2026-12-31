@@ -1,60 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798716779;
-	b=cXsYAD0jUDKZQ3BcjrfgTrEp/cAEOxV9gwsEJbw0OfCfRhB3lIWocGchhVIhZcAT7CSw
-	 b6rOwG9U8ZesGw3Lsn+5nJ8G7N84feq6ZKHTibhYoJHkFeMnShAjIZZNooYhniBoc1wmX
-	 YRRW7yPgDKEhhLNFhR0i+pJrN+hWeYN3z3f3YemJhcw7v5ivabNBVs9icfa3iEogywWFh
-	 ANfQP0Ir5V93Y0oxaqhO4N7KMIOQYMiiDw/w61fpjVnBrzIAVjE+DFN/L/rfX9+bniJgw
-	 CPNPtZSscKINOHasjt0Ny2lgQuqVQ67Pih+gvpP0xpPKrnV3CC4Xr871Xjvm3QpfdlA==
+	t=1798716991;
+	b=V//SmcTjqUOEBTKAno2k1zN4XoHu96URWkpdwQCh5nCwSnQA6lQKlWrP2Xivw8xYRioP
+	 ulg7Oo8WBAUMZnDgsApb/TsvWJuqqcmyHYZcv7afzZj6Z/C08AaXx5K0NCEv19TRua+Hs
+	 oIvch3BAjxL4tvZFa4yj6agqMCjLsuratKONNz4RNrCXG60eG9uFkJM1kOlpgpjTg/H/B
+	 PFsNGNYZGRakRrcR2nYaW6kdBxKJRl2a2JbUOPydM+ANF/+f2+o8LmdWaDLK1F3Z6YvLA
+	 cRDn/9NGXbb4encpJtmQtnQjF7rGM5arL4STdYUiCc75X/KaDK7bXSL0ilqvMxEWI+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798716779;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Content-Language:
-	 From:In-Reply-To:Content-Transfer-Encoding:X-CMS-MailID:
-	 X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:X-CMS-RootMailID:
-	 References;
-	bh=fq4XU2J0TyNjuonYgUsde5gO4y6NvD/dri/WG/kNxN0=;
-	b=w1BI8bg41lZP81/V1i1Co+AkTDzLuNWsJ5Yggg0P2lAD6CdL4tB1cD4azq7IVE8V4xVC
-	 eAgBJ/mzB/0+S2ZfacH/T6NEgZuPCNWDGDBD/ATx3Jz+9SYAfsndlaKqqYVrXxeI/4CCq
-	 /24ooUZEHLxLFSWZSokUyxu9rY7Rc4ORxBZeD+/ZhpumyiKfkVP8cntm2TuMpcAQHzkru
-	 ACFXyrtD74JCwCYU0n76GhJ7iQMv/ypsz1g7R8E1fSQ875FjJKOxEj0jeItkO8pE+e94P
-	 qaCmqBEXZC0UVAipcWFW8MardwJeA0a55E/F0YXgSXWX6oRbwKq0Kg1YFmYCYqK9Gbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798716991;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=d11fOxI/WAIsTkryLgME0EBat63ryVht6lzy7jweE3U=;
+	b=p2oiJXyVDvriP5le9Hu4UJm8nmlRHLhXyWH6Gyrfa2mdOlVonio1L11GCqoTtWuE6NBt
+	 JV+6Fb7NULHEx/mmg9g6Gw4itGDZABjnUcmsAFhZaY/NvKcqhkVx5pORG0l5q/wJetPlJ
+	 H9YKCr5AqIOEUncRNOOzVh1XuJ4VPmU4YnO8ref5prnV3Eyv2jtrSWybkX4lWPQb7Cr9O
+	 u+E+9RuaIK8/6pG4nwkFpJlneyjeG1s/o0myDyeizmmXfk8QlZ+c7JvoFX5RZdrpdqaS7
+	 lO+1A35Nx+/amzK6UYSls+sz+oSVg99v4X+Y4nTUn7i+hWvmPgpcZilM8LsfRQlIFNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=O9KvUbl2;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yi8fr2Ta;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CF02606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 11:32:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CF02606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B75F6606A31F;
+	Thu, 31 Dec 2026 11:36:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=O9KvUbl2
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261231113256euoutp0231e8c7b42fd06e46ca6cb4591163b16c~2U2DM7s9n0479504795euoutp02j
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 11:32:56 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261231113256euoutp0231e8c7b42fd06e46ca6cb4591163b16c~2U2DM7s9n0479504795euoutp02j
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1798716776;
-	bh=fq4XU2J0TyNjuonYgUsde5gO4y6NvD/dri/WG/kNxN0=;
-	h=Date:Subject:To:From:In-Reply-To:References:From;
-	b=O9KvUbl2H3tWNEng6cwuWyMNLoI67JTY2EFUHXpeb00iQyv9fksQNsXjC7338fioI
-	 VRVnsRjJ3xG07RIegM8s8l0Q9JnA49xgrTFp5xRa0W8DHFEtwQBrCxA9d6/oGqIxHP
-	 Ixi+MfHOqd+ctMGWYiYNlMbfEJ5mfyVPYvTas6E8=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261231113255eucas1p288d42e645bfb5b24f877218aebeae16c~2U2CzpxGw0343503435eucas1p2c;
-	Thu, 31 Dec 2026 11:32:55 +0000 (GMT)
-Received: from [106.210.134.192] (unknown [106.210.134.192]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261231113255eusmtip24193804d9049888548898ddb979641dc~2U2CgsvZF1290812908eusmtip2y;
-	Thu, 31 Dec 2026 11:32:55 +0000 (GMT)
-Message-ID: <7410eb5f-2cf5-48c5-9fdf-06cb8a2dbdd3@samsung.com>
-Date: Thu, 31 Dec 2026 12:32:55 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yi8fr2Ta
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABA6B1F000DA;
+	Thu, 31 Dec 2026 11:36:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798716991;
+	bh=d11fOxI/WAIsTkryLgME0EBat63ryVht6lzy7jweE3U=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Yi8fr2TaxyOOgJRnaI1C3uQh2pS2CGttPKF3f7Aib3Incvge4We0HPDyCxB7LVm+i
+	 GyY6pOlhES3qvgglZGkiYsD6duHoaFPtiX7kYCy5TGXFSDloF88LNnHvVVNpLZleKf
+	 kqdZoukqrI3OAl1yY75U1IuI0Oq7VPdT4cgEemU4jQK5CSH7gYFdJjiSMwyysNCdIn
+	 j6VyAGQaW4jEUVwMrOFAivReT7z+UviixCcbdSWmfryxlTdtWw6LBDRFT2Mk8ejICh
+	 XZ5C65Wl+gaCYibSWrweodo6n8rWBi7SbILC8uu/1FYn+xEg9wMZ1w6eRRqKcD9x6y
+	 Oh88FUgzqYLmA==
+Message-ID: <a752cfc2-4247-4b25-8c1a-514940d36e81@kernel.org>
+Date: Thu, 31 Dec 2026 11:36:26 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,91 +51,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH] swiotlb: handle an unset high_memory in
- swiotlb_init_remap()
-To: lirongqing <lirongqing@baidu.com>, Robin Murphy <robin.murphy@arm.com>,
-	iommu@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Language: en-US
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-In-Reply-To: <20261224111455.1715-1-lirongqing@baidu.com>
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261231113255eucas1p288d42e645bfb5b24f877218aebeae16c
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261224111507eucas1p2b69d181388418bf9e051e49d26a46670
-X-EPHeader: CA
-X-CMS-RootMailID: 20261224111507eucas1p2b69d181388418bf9e051e49d26a46670
-References: <CGME20261224111507eucas1p2b69d181388418bf9e051e49d26a46670@eucas1p2.samsung.com>
-	<20261224111455.1715-1-lirongqing@baidu.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/9] media: qcom: camss: Fix data-lane check
+To: muzafferkadir@mainlining.org, Loic Poulain
+ <loic.poulain@oss.qualcomm.com>, Robert Foss <rfoss@kernel.org>,
+ Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-i2c@vger.kernel.org,
+ phone-devel@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261222-msm8952-camss-support-v1-0-a709c141d393@mainlining.org>
+ <L6LGf1EKpr26k1OVl59WtbQEfUr7CHnj5WgY967laQN3kRjHhbTDh67MdX-Qb2MLITDyz66PcSQ1UTH_VBalAg==@protonmail.internalid>
+ <20261222-msm8952-camss-support-v1-4-a709c141d393@mainlining.org>
+From: Bryan O'Donoghue <bod@kernel.org>
+Content-Language: en-GB
+Autocrypt: addr=bod@kernel.org; keydata=
+ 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
+In-Reply-To: <20261222-msm8952-camss-support-v1-4-a709c141d393@mainlining.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On 24.12.2026 12:14, lirongqing wrote:
-> From: Li RongQing <lirongqing@baidu.com>
->
-> swiotlb_init_remap() computes phys_limit for the SWIOTLB_ANY case from
-> high_memory, but high_memory is a derived value that is only valid after
-> free_area_init() has run; set_high_memory() is the generic place that
-> initializes it.  The function must not dereference high_memory
-> unconditionally.
->
-> If swiotlb_init_remap() is reached before high_memory has been set,
-> high_memory - 1 underflows and virt_to_phys() stores a bogus phys_limit.
-> That limit is used by alloc_dma_pages() to reject memory which cannot be
-> addressed and by default_swiotlb_limit(), which Xen uses to implement
-> dma_supported(); a corrupted value defeats the first check and makes the
-> latter reject otherwise supported DMA masks.
->
-> Fall back to the end of DRAM from memblock when high_memory is not
-> available yet.  memblock is populated as soon as memory is registered,
-> well before any swiotlb initialization, and on the 64-bit systems that
-> request SWIOTLB_ANY the two limits are identical.
->
-> Fixes: ad96ce3252db ("swiotlb: determine potential physical address limit")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Signed-off-by: Li RongQing <lirongqing@baidu.com>
-I've already saw that sashiko report, but it looks that it is purely
-theoretical. All current SWIOTLB_ANY users (x86, powerpc, s390, riscv) call
-this from arch_mm_preinit(). That runs after mm_core_init_early() ->
-free_area_init() -> set_high_memory(). The XEN case is also not real,
-because XEN passes remap callback, so can_grow is false, thus phys_limit
-is not used.
+On 22/12/2026 08:16, Muzaffer Kadir via B4 Relay wrote:
+> From: Muzaffer Kadir <muzafferkadir@mainlining.org>
+> 
+> Some devices can use lane 4 in data-lanes.
+This commit log needs more detail.
 
-I would reword the description to point that this is only the hardening
-change, fix the braces formatting so checkpatch doesn't complain and add
-sashiko link:
-
-https://sashiko.dev/#/bug/linux-ce7f0be6-cb47-4f1d-b662-bac790b2d6be
-
-
-> ---
->  kernel/dma/swiotlb.c | 11 ++++++++---
->  1 file changed, 8 insertions(+), 3 deletions(-)
->
-> diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
-> index dbf2abd..338816b 100644
-> --- a/kernel/dma/swiotlb.c
-> +++ b/kernel/dma/swiotlb.c
-> @@ -560,9 +560,14 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
->  #ifdef CONFIG_SWIOTLB_DYNAMIC
->  	if (!remap)
->  		io_tlb_default_mem.can_grow = true;
-> -	if (flags & SWIOTLB_ANY)
-> -		io_tlb_default_mem.phys_limit = virt_to_phys(high_memory - 1);
-> -	else
-> +	if (flags & SWIOTLB_ANY) {
-> +		if (high_memory)
-> +			io_tlb_default_mem.phys_limit =
-> +				virt_to_phys(high_memory - 1);
-> +		else
-> +			io_tlb_default_mem.phys_limit =
-> +				memblock_end_of_DRAM() - 1;
-> +	} else
->  		io_tlb_default_mem.phys_limit = ARCH_LOW_ADDRESS_LIMIT;
->  #endif
->  
-
-Best regards
--- 
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
-
+---
+bod
