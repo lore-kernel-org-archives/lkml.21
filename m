@@ -1,81 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798705038;
-	b=PpgMTWgIPzAkxPjjMLbNvb9bbDcV8XoQAgzyPCjvpiR/DqYDKkcnYn7V7oklYKcMFhyZ
-	 q6AhjK1EIVANqAu80t6BNEw9xP6k8EIYG5W9c+en4YNplOY+0RX6Jhiu3ZKGkpoTAfW5L
-	 DTtrsprvpemWlzXj3CmV0lzuS4JyCfjYETcZQhwPHiUtQdFjmfzRQIv5mhWjSpTjqgZVr
-	 vEzZ9vqOLxAjKH4XMx9uZ+hLz/NRsXqgwjAX0EEfh1iZwTAEXQ8cSLzRGQKwiJ3y5g42O
-	 7+TidIogoC9DYEGgzdDNcr5+z2FS0/nyvUXsF5vyB3e6FW/rqYzsmzer58rRre+HpiA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798705038;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=XAg8X0gIktrhBYV2vMigRCjLhvpkCTBMNSzIuQS19wg=;
-	b=BDBB4H/yfQEM/pr9GGdg92skyYKtMbc5ZyxSN6TgCVzOkgr16ak/t99+fOezAPVh3cVA
-	 3AWjLy73JMZoxv5JOiwlpBZGRVSAwwONy18qGnp7XlvUjE2kHlOx69JInKUA3y0yANJOe
-	 ycz5kdAxCQuRhFtUoyGNGxiw3DVidveEMHmXduM1QxWeIx0NsB6MXNmhDvSOcQozoaBW5
-	 PS67VVSe9RdoW+3UfMgKdapw8lwYBCbwVwCgXEBD2mfjj8inHMyW+nyF9Y9L9cF9IAlgN
-	 UuVcexfrej/VmGxfnBs6iXHoKEiEYr2bfmkWzFZwL0/JENLY8jKdgXlmSjB0H9Xom3g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=d+K59brj;
-	arc=none smtp.remote-ip=43.163.128.49
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.49])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798705243;
+	b=VtVPKiROpXNEH0zVw25se0fsOkAMyrvI94ZQdeORrq9EPNagUXq01ea8i+1+1RN+7PbH
+	 C1wmCiNWWDoA6NmIi2V1rIwQIO6cngOwycOj3YbbA18qVu81c/Ww96cVPo016PZqs8DAB
+	 9PxvWVnpkrVHq8GDNODeWppPeIwRGbmDFDhsKZ1DHMdIYRkBU4RoWZ/QJBJULdJJiQxXm
+	 JfsKtD0sGZCepkRgsjaPuICuleTqtg+Ghv5vtEMn080nCSwMBmgS9GGyLzJCJPfrubzMN
+	 R5lGbD4f2SPqJlepP3bgngVvPrklUecy1szoO/TMqy5/TZH1432JE/XkLp5E3IsOdUQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798705243;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=52YZNpNxst026rsOG6tjWlQ4EmSAORUalBmOWweOD5U=;
+	b=MIVBExEAcPFwVm7Zfe5jyS1fmsKt/ghA8ayxg8VUbPlf47h+o50WlDGrJKhYeej0WP1M
+	 2jYZYpemDqiHdHMgu5McuCjMnZP65gcXaGdm0wJ+FxjM40ulrXCxPEmqX1h/Zp8QCIG0N
+	 qMm2mLkS/+48TH/UIKNMuT63cPa34Od6fpp4DLeSOAxZ+Gwsct2xvHTJqJf7agtlmmrZs
+	 TPOeqRMjHVxIDfst7iEcLYoTl8QMCVAzc/QCMFzyLHYyWU3BAgiSCNaIi7yCw1uLpmFny
+	 pR/QQsmeBnixXVelVkgDj+PhfSMzeaJAUJ7rIAxmtKXavXrYCFwj0xuz6i+qid+VyTA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEiydxEe;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FF35606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 08:17:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FF35606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD47606A68B;
+	Thu, 31 Dec 2026 08:20:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=d+K59brj
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798705031; bh=XAg8X0gIktrhBYV2vMigRCjLhvpkCTBMNSzIuQS19wg=;
-	h=From:To:Cc:Subject:Date;
-	b=d+K59brjKDpzHHYF1KmVQYPJm7qFhbv0fN1nA/6H6LFkKYO2/pl9UaBYYDgYHmLAJ
-	 ccJj/UoiLwNq++ipygauDaw1YGWBFeAH1xQtm7P39Srk2Q/rQG2FeTiUYcShudhhlu
-	 Q9vrBcFQbdXICrZACOUBD/4qaijXpD6NSXJOJEms=
-Received: from server36.. ([2001:da8:b000:6213:af42:7ec9:af75:5c00])
-	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
-	id 4483CA99; Thu, 31 Dec 2026 16:17:08 +0800
-X-QQ-mid: xmsmtpt1798705028t8jvpz6qe
-Message-ID: <tencent_D7AF3E4BDC284A1EE47AC7BB5C53179AFA09@qq.com>
-X-QQ-XMAILINFO: M7NvI1E9FIy2lqFnlQjbXbIHRWB1pHzBcMg5QWhDUnMAlsfdefy//r0aSAhME2
-	 COex9FIgpHZ0/uPsZ/hepbuXMMx50eb17J7SPl6jFW+5oOds1AnTXxze0/z3mv1sK9GyQupsZWY5
-	 voDzD3OlX4V4yG1zH42FS7U1G4nOw0TwHss74whrcymLtjI5HwYXAfgtDtSmd6Pe2BExXO5gwJ6q
-	 BfX94XVnUQp+V6gMVZuUSbMhGWgw/ymiW/b6jbWOL7mHmKnvc04sCrc5+q77ZfxYHLyze0Rtd+WQ
-	 WvQZUzMtVomf3+iY2ncQmvdmS8C6Os9HvuSl8rJV13BMMNCMGb9Wsr2xehe6Ek1CxG6LTksE2wVt
-	 4+dhzFtsbXV6W2f5zvBAa0KT16iWVuZuqKzy0PDgxUVe4tuvy+QrJG9v0dA4awVSHGn7tSi9QIJ/
-	 EQzRc3kwRrFDJQ1inFXyIknf2NArDhGUbs+3yerGMq753CSM1Cn1yB0I9ts5bIHuHNxHFSzfwyfO
-	 MOYqtaecYcw80Bs2hDTwh1jSrrEqK7QpeU/2GhbWoIfruabc1nKi/ZjvOfzeZfDr1VhHn1FRlxnb
-	 ntENkwFpdiMFViT0PLdtW6URsPVtHTwk4Ix4BP92YYGzzzMMqbYx6cb+7KH0vMO0jpqp+sLdnsTp
-	 XCu1JaFLo3St3TJ2lzLIUiQf/aF0jNcc0JBKWpvDgAuvdZPSbDdWjqAjw89R+qQWU2V4bkK6OWPc
-	 6VNPhtzshGv5kGzXsd/mpzNHo/+25h/RSqs2pGaECtCmvDsMi2r9xtPoQori9xdpAT4eZDMGrHiG
-	 eL7A2QyOtLdCBz8nXLTYuhJFG3ygGpUJFoLI3saVNNSOIj21sbD+5AFFA5uxPCVMnDHlYwGcOeKn
-	 qkFkEOA3i0TcF8RJMhhhzrJ0/Fz8MLXkBwIBYqTe+Krl/f/3fnXjVoUW265QzB4yqT/9F9caNXZK
-	 4gTpZGsVxx/g64jWqnsU26jGtkrnm2x8hnBExPYZ50atVvBSZzntahGTpRnH/ZB9VqhPXr7E6c/8
-	 8lWGMa9FFKSH1tRgIQZIvHHAIwKooGTIHa2bwdyx/SKq9uSvbGvuD0uH9x8gcZmK6YQuV7kg==
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-From: Syh-Xiong <1850029304@qq.com>
-To: mingo@redhat.com,
-	peterz@infradead.org,
-	juri.lelli@redhat.com,
-	vincent.guittot@linaro.org
-Cc: dietmar.eggemann@arm.com,
-	rostedt@goodmis.org,
-	bsegall@google.com,
-	mgorman@suse.de,
-	vschneid@redhat.com,
-	kprateek.nayak@amd.com,
-	linux-kernel@vger.kernel.org,
-	Syh-Xiong <1850029304@qq.com>
-Subject: [PATCH] sched/core: Fix TOCTOU in sched_core_share_pid()
-Date: Thu, 31 Dec 2026 16:17:05 +0800
-X-OQ-MSGID: <20261231081705.3774968-1-1850029304@qq.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEiydxEe
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798705243;
+	b=zGHFY56i/iDzd2svxQ6/CXZAJrceAIDuHTnV6c+4uwKEgURGRB80e7xXTPgZsdcakt7c
+	 BDnVcXmZ8qg3gLE/dmwCHI0sC94RuwARCJ7DiAeRWmWz63ADUh9/LPjOdnh79PU+mvvKP
+	 QrI60eh/rG+Z4kaC9y20FAdHM8rwWu6DEuuID6qzlVtbS3PWzhENnqoJudeNghJAMT4Ew
+	 0w+o3BajjsF69K/2Mgjkg4sb7NZQ3IRIJX/VnQT0EQEdPaMnf0xE6vmltB6+8KtHuW4Al
+	 M7wygfVX1VP3ZUhp2eDvIefP8Yv4iiNzBvh/gMBVfIMD/+mPgNcrFXdlN9cGo5imBCw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798705243;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=52YZNpNxst026rsOG6tjWlQ4EmSAORUalBmOWweOD5U=;
+	b=XAWawIvBfNLufj2MnoKSY0n1T1ulbii5EauHEopnawOlqJmC8TGS4ZwzFFZpomXGh/pf
+	 71gCB5uxD0N/Ve1KtdbvkMaIcpg3fvzguoNfrU0uUn0HfxiaIhuHZvOXf9Hj3aVWG4ydA
+	 GOmtfXc3Vst3pds0u0aOOyBAkBspNc4xwR9q4k71DMayfm8UMH3qFIwiRhj0d0vEjZY7i
+	 EeltDdYW2frcxPLzzrA9Sw1d30mzsYz0zI3bV6PO/6Nl8diGaUKUpV+1fOWvey/XSPS5F
+	 DJE6nWDxfoofdTzDo3/XsgDcAVeKNKh7Ed62e0jT1DeI0vsaHGe4/6RSopUTAEp9PXA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 16D2B1F00934;
+	Thu, 31 Dec 2026 08:20:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798705243;
+	bh=52YZNpNxst026rsOG6tjWlQ4EmSAORUalBmOWweOD5U=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=aEiydxEeaHvX17x3d1F8QBjfRrqafNyIIyMEsmQNqT0ixFt4NbIpRtD5HSZjQWbaM
+	 pq1AljKvQmRk0IwsfgzxfehGX9NAJLqDKAQeppOmRQfiZXi8YXFch2Wl9PhwvJkfXe
+	 eZo51ZlgsSau2DK4K8osiBDhYKd32gMdt6WjjmRA2FhVwqqv3eVmVW3PV5VSNwYb1C
+	 Q1SNWJ6LcxIzq6EMCLeOBxleyvc9efVM2mFw4N5J891kmWwvaUznBIXSS/RSVavuTa
+	 EHX82IgXcSX2BWR7ehmQO3PRjj8huiVIE5yBeJ3GFO7LnO/YEc3WoPQQlI+vhpvOPj
+	 s5imS/p20czcw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9777C58DA5;
+	Thu, 31 Dec 2026 08:20:42 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Thu, 31 Dec 2026 09:20:30 +0100
+Subject: [PATCH 01/11] ceph: do not take i_ceph_lock to look at
+ CEPH_I_ODIRECT
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,108 +83,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261231-ceph-scalability-v1-1-75fc86bb7c08@clyso.com>
+References: <20261231-ceph-scalability-v1-0-75fc86bb7c08@clyso.com>
+In-Reply-To: <20261231-ceph-scalability-v1-0-75fc86bb7c08@clyso.com>
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xiubo Li <xiubo.li@clyso.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798705239; l=3809;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=06N11D/p39CB1ZxTnBuS+pXnEbFQ8MnTVevJjgxH+QY=;
+ b=QbAhBazGHsWDv0K4CRWycYirQ6th8PXKmFPsC2bKZL7gKUb3Fen1H2+wY44pG/UyO5IzfrT4y
+ YH8E3Sol4rqBscQT4TL+eY1soIyZeMtlJEy9oJ7ESJEYkoj1YU8z9gE
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 7bit
 
-sched_core_share_pid() checks the target with ptrace_may_access() and
-then reads or updates its core scheduling cookie without holding
-exec_update_lock. A concurrent execve() can commit new credentials
-(e.g. setuid) and change dumpability in between, so the check sees an
-unprivileged task while the cookie operation applies to a privileged,
-non-dumpable one. tasklist_lock only protects group membership and
-does not serialize commit_creds().
+From: Xiubo Li <xiubo.li@clyso.com>
 
-Hold task->signal->exec_update_lock for reading across the check and
-all cookie operations to serialize with execve().
+ceph_start_io_read() and ceph_start_io_direct() take i_ceph_lock just to
+read CEPH_I_ODIRECT, on every read and every direct I/O.  All readers of
+one file pass the lock around for it, on top of the two times they take
+it to get and put their cap references.
 
-Fixes: 7ac592aa35a6 ("sched: prctl() core-scheduling interface")
-Signed-off-by: Syh-Xiong <1850029304@qq.com>
+The bit only changes in ceph_block_o_direct() and ceph_block_buffered(),
+with i_rwsem held exclusively, and everybody who looks at it holds
+i_rwsem at least shared.  So i_rwsem alone keeps it stable and orders the
+accesses, and as i_ceph_flags is only changed with atomic bitops, the
+other bits do not need the lock either.  Drop the lock and the barriers
+in all four places.
+
+Cached and direct 4 KiB reads, 28 threads,
+latency in us, median of 5 runs, release kernel, cluster of three OSDs
+and one MDS in the same VM; "before" has the patches up to the
+previous one:
+
+                    kops/s    p50   p90   p95   p99 p99.9 p99.99    max
+read, shared before    748   34.8  49.7  58.4  63.5  68.6    113    344
+             after     885   31.2  45.6  47.1  50.2  53.8   90.1    302
+read, own    before  18697   1.47  1.55  1.58  1.66  9.34   10.6    351
+             after   18854   1.46  1.54  1.57  1.68  9.34   10.6    402
+direct read  before   62.5    422   631   696   860  1262  23593  23692
+             after    62.1    422   631   696   860  1245  24117  24273
+
+"shared" is one file for all threads, "own" and the direct reads are of
+one file per thread.  Only the first one changes by more than the runs
+differ among themselves.
+
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- kernel/sched/core_sched.c | 24 ++++++++++++++++--------
- 1 file changed, 16 insertions(+), 8 deletions(-)
+ fs/ceph/io.c | 28 ++++------------------------
+ 1 file changed, 4 insertions(+), 24 deletions(-)
 
-diff --git a/kernel/sched/core_sched.c b/kernel/sched/core_sched.c
-index d56be1c31435..36f782c33264 100644
---- a/kernel/sched/core_sched.c
-+++ b/kernel/sched/core_sched.c
-@@ -160,20 +160,25 @@ int sched_core_share_pid(unsigned int cmd, pid_t pid, enum pid_type type,
- 	get_task_struct(task);
- 	rcu_read_unlock();
+diff --git a/fs/ceph/io.c b/fs/ceph/io.c
+index 2d10f49c93a9..4b3e57804376 100644
+--- a/fs/ceph/io.c
++++ b/fs/ceph/io.c
+@@ -25,16 +25,10 @@ static void ceph_block_o_direct(struct ceph_inode_info *ci, struct inode *inode)
  
-+	if (down_read_killable(&task->signal->exec_update_lock)) {
-+		err = -EINTR;
-+		goto out;
-+	}
-+
- 	/*
- 	 * Check if this process has the right to modify the specified
- 	 * process. Use the regular "ptrace_may_access()" checks.
- 	 */
- 	if (!ptrace_may_access(task, PTRACE_MODE_READ_REALCREDS)) {
- 		err = -EPERM;
--		goto out;
-+		goto out_unlock;
- 	}
+ 	lockdep_assert_held_write(&inode->i_rwsem);
  
- 	switch (cmd) {
- 	case PR_SCHED_CORE_GET:
- 		if (type != PIDTYPE_PID || uaddr & 7) {
- 			err = -EINVAL;
--			goto out;
-+			goto out_unlock;
- 		}
- 		cookie = sched_core_clone_cookie(task);
- 		if (cookie) {
-@@ -181,13 +186,13 @@ int sched_core_share_pid(unsigned int cmd, pid_t pid, enum pid_type type,
- 			ptr_to_hashval((void *)cookie, &id);
- 		}
- 		err = put_user(id, (u64 __user *)uaddr);
--		goto out;
-+		goto out_unlock;
+-	spin_lock(&ci->i_ceph_lock);
+-	/* ensure that bit state is consistent */
+-	smp_mb__before_atomic();
++	/* only changes with i_rwsem held exclusively */
+ 	is_odirect = READ_ONCE(ci->i_ceph_flags) & CEPH_I_ODIRECT;
+-	if (is_odirect) {
++	if (is_odirect)
+ 		clear_bit(CEPH_I_ODIRECT_BIT, &ci->i_ceph_flags);
+-		/* ensure modified bit is visible */
+-		smp_mb__after_atomic();
+-	}
+-	spin_unlock(&ci->i_ceph_lock);
  
- 	case PR_SCHED_CORE_CREATE:
- 		cookie = sched_core_alloc_cookie();
- 		if (!cookie) {
- 			err = -ENOMEM;
--			goto out;
-+			goto out_unlock;
- 		}
- 		break;
+ 	if (is_odirect)
+ 		inode_dio_wait(inode);
+@@ -67,11 +61,7 @@ int ceph_start_io_read(struct inode *inode)
+ 	if (err)
+ 		return err;
  
-@@ -198,20 +203,20 @@ int sched_core_share_pid(unsigned int cmd, pid_t pid, enum pid_type type,
- 	case PR_SCHED_CORE_SHARE_FROM:
- 		if (type != PIDTYPE_PID) {
- 			err = -EINVAL;
--			goto out;
-+			goto out_unlock;
- 		}
- 		cookie = sched_core_clone_cookie(task);
- 		__sched_core_set(current, cookie);
--		goto out;
-+		goto out_unlock;
+-	spin_lock(&ci->i_ceph_lock);
+-	/* ensure that bit state is consistent */
+-	smp_mb__before_atomic();
+ 	is_odirect = READ_ONCE(ci->i_ceph_flags) & CEPH_I_ODIRECT;
+-	spin_unlock(&ci->i_ceph_lock);
+ 	if (!is_odirect)
+ 		return 0;
+ 	up_read(&inode->i_rwsem);
+@@ -135,16 +125,10 @@ static void ceph_block_buffered(struct ceph_inode_info *ci, struct inode *inode)
  
- 	default:
- 		err = -EINVAL;
--		goto out;
-+		goto out_unlock;
- 	}
+ 	lockdep_assert_held_write(&inode->i_rwsem);
  
- 	if (type == PIDTYPE_PID) {
- 		__sched_core_set(task, cookie);
--		goto out;
-+		goto out_unlock;
- 	}
+-	spin_lock(&ci->i_ceph_lock);
+-	/* ensure that bit state is consistent */
+-	smp_mb__before_atomic();
++	/* only changes with i_rwsem held exclusively */
+ 	is_odirect = READ_ONCE(ci->i_ceph_flags) & CEPH_I_ODIRECT;
+-	if (!is_odirect) {
++	if (!is_odirect)
+ 		set_bit(CEPH_I_ODIRECT_BIT, &ci->i_ceph_flags);
+-		/* ensure modified bit is visible */
+-		smp_mb__after_atomic();
+-	}
+-	spin_unlock(&ci->i_ceph_lock);
  
- 	read_lock(&tasklist_lock);
-@@ -230,6 +235,9 @@ int sched_core_share_pid(unsigned int cmd, pid_t pid, enum pid_type type,
- out_tasklist:
- 	read_unlock(&tasklist_lock);
+ 	if (!is_odirect) {
+ 		/* FIXME: unmap_mapping_range? */
+@@ -179,11 +163,7 @@ int ceph_start_io_direct(struct inode *inode)
+ 	if (err)
+ 		return err;
  
-+out_unlock:
-+	up_read(&task->signal->exec_update_lock);
-+
- out:
- 	sched_core_put_cookie(cookie);
- 	put_task_struct(task);
+-	spin_lock(&ci->i_ceph_lock);
+-	/* ensure that bit state is consistent */
+-	smp_mb__before_atomic();
+ 	is_odirect = READ_ONCE(ci->i_ceph_flags) & CEPH_I_ODIRECT;
+-	spin_unlock(&ci->i_ceph_lock);
+ 	if (is_odirect)
+ 		return 0;
+ 	up_read(&inode->i_rwsem);
+
 -- 
-2.34.1
+2.53.0
+
 
