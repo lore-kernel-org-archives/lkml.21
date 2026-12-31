@@ -1,111 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798702294;
-	b=xbB0/PWsA+lrOE1I9TIVbuVrqZXgXqU51swq/KqghG+XEBlkfyxGe3TbA2UFlrQDZ7El
-	 sygg2IrtoQKVJMI7yqcIEVJhetGNIifY3KTtKwQjG4zaJveVXRfADZpEZDZNS6OsyFqHZ
-	 TMXiIgqzxWX+wo+hgd5zBcKl2rayBDqrIYJlFwd/4Ji2NpK1EBS4Fiu1gnLvORdjc5ux3
-	 xxRobb+aG4NOG/DEmKMmmsFsopu3P1ZcSdb1nABLbZOYvFTuxvRQ+vasyCpLnq6OzXvpK
-	 hrTvF46nMZykSriI5+klqJN3r4muiWIzM6HKFXpWCknbvJ3VOhlINDfPoDv9+lXugdg==
+	t=1798702301;
+	b=fmp2in2XCRVrs2Z7c7AgQ4+Lw/Cr98ERGt0I5GqTgbSnBH4YEw897D8x/AkJbe2BAlWm
+	 b5db1MI8XiEWWxhvFK3tano5t5L4WqtnAEt6zDpdn8fTPml5Et9zJqHCzeGkTJYhwF30f
+	 XSC/5pSS4voTxEPNLn3uEOzjxro86ciIQwwFjAu3LAIsyhE6DvzYamwSUr7tvcuCWIOeE
+	 vuLKlllYl0125RB5wbU7HpAXw0q0VwA7+se+BXVy167Rsb5w88sK6ttlAwvG1P2HmBO30
+	 DfwEFV5pq/lmbM8hJHbhiFtfCZiB9V85iSTUcPtIuJtE5iouiR2IF+MgYJvMBLLpHgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798702294;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=BVDvBYM/4HMVYRe7ATcKHmdGdiuf0WFQsVbptWpMH/c=;
-	b=t/7X9NydsUAT7di0ZE+FvWarx4z3v2CrzOdzbhncWSimhfxdZLsXp+rKGFnh2jPegzZ3
-	 RU7lImJUmfCdsrOI5U2QbUjBSAxVIUItjUKbeLYLmItCnJM2G7QEymHxSJ+xKRrEE9d2X
-	 9TUuqEOEm5/B+v1sDtPZhusjXdwl1yVU7ty75FQ2beYpbuBsjERO824Ku/Mg2vzc5iL1D
-	 9SuCo8gKm+OoWtGtNPc4m5BbP4tZYmjY+6T+Bd9NISun/r28oQPQEID8IthrNLjeJi/15
-	 WL+k9wIE9GbaAnJ/QNMsVb+yyja/8RWAkzOGt9BdAvj8kort99Y+1tPtotMuqgLG+NQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798702301;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=g93nHv98sSOsdpcVLypWObvdMSAo2LJWTTOB0qgmd9k=;
+	b=Hves7zh/Qf8Lfs0eaPxT1CAYRni/uTuzmOwvOJ/7EOZZzZjpCCIQZEQMmYGa4dcocfI7
+	 Bevhb0ccxQ6W3uumUueUnGgnO5YFCIpWhGQM+YX51HmjP7qgARLxMXUzePjA4PSwMe3K3
+	 h5dWQPvNxBae20kVQsysGFZH6u7rqhI41S7W/SO1Hlbtmx7LSCq0ZgW+VO80gYxLnltLc
+	 6N/jKaXcsRBRLu7bTp3V/O+oYQydokPhENqQCrk1tgQVO32i4vysclPOHCpBKZfw/x28C
+	 7kmAsjf/QM3ezHUApMJCP11j+VXnkWvnmPZFjHaf81W1jM/shojpXpjQTydkhlqtWYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fptD1bM8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A926606A688
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 07:31:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A926606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b9515fb1b8so4923754a91.3
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 23:31:33 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798702293; x=1799307093;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=BVDvBYM/4HMVYRe7ATcKHmdGdiuf0WFQsVbptWpMH/c=;
-        b=V6V2eVyput/N+Upvw8cM1Vl80dCvNGKvQl1cKB63ky0G1MCmfG43J1XquoJFS7+0K4
-         GWJbkoWG6J4GPTAhZfbE0rACgLd0IQATcHS6wJ30IcFp5Yuy5ugzshay9pU0uA40LjEW
-         xJAvC/EEmJ6E43gvLfPsNKRHJnfbk6uJ9ph3DoIl9nleWw7l18o/B586GB0G9RHZToIw
-         Lp5MhEhX6ksfjjDxh76qScOUAvBaxa/w5DSsCHx+C2etZV+8h0I/C1bY/Otm+4ObJbFw
-         KD906Xf2wSR1S7gY1v5rXgmNiFUAPs3D84fN3YXqZtnK/mUnLk3XK9FF1iobQHECYcIi
-         YtpQ==
-X-Forwarded-Encrypted: i=1; AL+hErHY/toYZlE6x6laehs4PkFv/vSIezN2L8NzSmkce0TeushJ+z67QiL7MXmKRU5c1pZzaeGdXi8xPAqNICY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHFilHWAZC28sk/auQr3FDU4C05jCXyrUtEAja5+HBKM6QiCNyf
-	J2JHLoD0mjaqfOXGUJdJKf1YgNfgUvSI51607fUMdhtspPiqrikBiIbX
-X-Gm-Gg: AZFdTZczvmjXwJCOO7FqqJDqHn8wds+hhY96WmEeefbY+oErdSYFZgEyE0ftIl1KpMO
-	dffeXVVsYZx9ebHiKCijka7qAnnjiWB07uKbrT+ZLagqOXr42dvEt6bu4SMsETj7hF4T7xFIFA7
-	Lzg28hgLRCl6ZYnKf+Q9dBtoOFzRcMjv98f6MenIGMfJX22ZEFcVyV9PW+kVMuogVHL2o7e045Q
-	TZNb9tkeVmEPWfcVBzsNDi9SjlclSoY1G9ngJMoJ9iO/7cgaheHTfeh/mOKVSNCvnzOwrk8Ywgf
-	p7PDi+YMQBcjUnS3oiZvbBkTTtz+oHXSDFnyHAPFqEmD39i8axMFvFmG+X05lsMHHgIe4UUBuVp
-	zmNdWlq/ChjfVzGhvjrtR9cKZpPB5L7fl3wv3cyXFEROzbM/kYd+BOF+mFjRnD6tC7YWukNotRJ
-	QH4aKfVwSV7YNk+zU/QyOW7xN0BMyB6KsgIfkm2kKP0Sft6BM3/etqzByNcuZwr+aZ2YSebNzae
-	nnfG5/NaJQ3LQFd6aejtUoFZjNmi8rNn0j+SkgWWtWiuQh2aKqEPyGQglp49ozJuJWi4GgFv5Lm
-	ehznI5ES0s8VxcBswGqnaQjFqLxhyFVVKLb5ZAkYZI0fW41vuvJAQazSIhOAkwOscUop1P4uk7/
-	2
-X-Received: by 2002:a17:90b:224d:b0:3bb:af04:3f57 with SMTP id 98e67ed59e1d1-3bbbb49b6f2mr22766254a91.31.1798702292768;
-        Wed, 30 Dec 2026 23:31:32 -0800 (PST)
-Received: from localhost.localdomain ([134.195.101.30])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd176597dsm45676663a91.11.2026.12.30.23.31.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 23:31:32 -0800 (PST)
-From: Hongyu Xie <xiehongyu1@kylinos.cn>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Kees Cook <kees@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Juergen Gross <jgross@suse.com>,
-	Tony Luck <tony.luck@intel.com>,
-	"Guilherme G. Piccoli" <gpiccoli@igalia.com>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Tejun Heo <tj@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-watchdog@vger.kernel.org,
-	kvmarm@lists.linux.dev,
-	virtualization@lists.linux.dev,
-	linux-perf-users@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	rcu@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Hongyu Xie <xiehongyu1@kylinos.cn>
-Subject: [PATCH v5 1/7] watchdog: add touch budget limit to detect touch_nmi_watchdog() livelocks
-Date: Thu, 31 Dec 2026 15:31:05 +0800
-Message-Id: <20261231073111.22366-2-xiehongyu1@kylinos.cn>
-X-Mailer: git-send-email 2.32.0
-In-Reply-To: <20261231073111.22366-1-xiehongyu1@kylinos.cn>
-References: <20261231073111.22366-1-xiehongyu1@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F74D606A31F;
+	Thu, 31 Dec 2026 07:31:41 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fptD1bM8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15CF51F000DA;
+	Thu, 31 Dec 2026 07:31:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798702301;
+	bh=g93nHv98sSOsdpcVLypWObvdMSAo2LJWTTOB0qgmd9k=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=fptD1bM8nmeoN1gsQFQPG/6VTJeU/lJSS64GpxoDRXwdSIaxX+h+Gfm1hxFrPk/FI
+	 6XJbRVYxmPpuKoBp+RJoehDLDVZ7aRVhMlbtKWSlFMood5TlN5YE6P6HbGklvelYiT
+	 Kgoymq3sztcgDy4LQ7UofPJzSjjPDga0UX9D5YRrNQd6QOqS6p2BZm4dwB/Lzb3GKz
+	 AscibWPewU+oEewFMs/vNDv5w4DTX6CurJ9D28HNxWT1xsA/jt23S9O/22s7cPhLSQ
+	 jWsl9tUjECHVi0rpWCCXgShCm/HxSo7a6USb4dFvwJl1BEbWDnpCvVC5pg9Y32wcey
+	 InxlXsxDozlIw==
+Message-ID: <ee6101a3-29fc-4d31-bac8-cd7743875d5e@kernel.org>
+Date: Thu, 31 Dec 2026 08:31:33 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,555 +51,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v2 2/5] dt-bindings: perf: Add Power10 PMU example
+To: Shivani Nittor <shivani@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org
+Cc: devicetree@vger.kernel.org, mpe@ellerman.id.au, npiggin@gmail.com,
+ maddy@linux.ibm.com, chleroy@kernel.org, ritesh.list@gmail.com,
+ sshegde@linux.ibm.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, linux-kernel@vger.kernel.org, atrajeev@linux.ibm.com
+References: <20261230091413.516195-1-shivani@linux.ibm.com>
+ <20261230091413.516195-3-shivani@linux.ibm.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261230091413.516195-3-shivani@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Currently, if kernel code loops with interrupts disabled while
-repeatedly calling touch_nmi_watchdog(), watchdog_hardlockup_check()
-unconditionally resets hrtimer_interrupts_saved and returns without
-ever reporting a hardlockup. This creates a livelock blind spot where
-the detector appears active yet remains blind to stuck slow-path loops.
+On 30/12/2026 10:14, Shivani Nittor wrote:
+> Add a Device Tree example to the IBM Power PMU binding to
+> illustrate how PMU information can be described for a Power10
+> processor.
 
-Introduce a per-CPU consecutive touch exemption counter
-(watchdog_hardlockup_touch_consec) bounded by a new sysctl
-/proc/sys/kernel/watchdog_touch_budget and boot parameter
-watchdog_touch_budget= (range 0..100, default: 0 to preserve legacy
-unlimited touch_nmi_watchdog() semantics opt-in). When set to a non-zero
-value, exemptions are scaled by watchdog_hardlockup_miss_thresh so the
-budget measures full watchdog_thresh intervals consistently across both
-buddy and perf detectors, and active KGDB debugger sessions remain
-automatically exempted. The counter resets whenever real
-hrtimer_interrupts progress is observed. Once consecutive exemptions
-without hrtimer progress exceed the budget, log exhaustion and let
-standard hardlockup detection and stack dumping proceed at its normal
-cadence. In buddy mode, serialize per-CPU touch/miss state updates and
-gate buddy checking around CPU hotplug teardown to prevent races with
-hrtimer_cancel().
+Since when this is a separate commit?
 
-Signed-off-by: Hongyu Xie <xiehongyu1@kylinos.cn>
----
- .../admin-guide/kernel-parameters.txt         |   9 +
- Documentation/admin-guide/sysctl/kernel.rst   |  17 +
- include/linux/nmi.h                           |   5 +
- kernel/watchdog.c                             | 323 ++++++++++++++++--
- 4 files changed, 325 insertions(+), 29 deletions(-)
-
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 5a93e125b70e..65f504f46bfc 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -8625,6 +8625,15 @@ Kernel parameters
- 			disables both lockup detectors. Default is 10
- 			seconds.
- 
-+	watchdog_touch_budget=
-+			[KNL]
-+			Format: <uint>
-+			Maximum number of consecutive watchdog_thresh intervals
-+			exempted by touch_nmi_watchdog() without any hrtimer
-+			interrupt progress (0..100, default 0). Setting 0
-+			preserves legacy unlimited exemptions; applies when
-+			CONFIG_HARDLOCKUP_DETECTOR_COUNTS_HRTIMER is enabled.
-+
- 	workqueue.unbound_cpus=
- 			[KNL,SMP] Specify to constrain one or some CPUs
- 			to use in unbound workqueues.
-diff --git a/Documentation/admin-guide/sysctl/kernel.rst b/Documentation/admin-guide/sysctl/kernel.rst
-index 608055d7ccc4..50b3ca72c473 100644
---- a/Documentation/admin-guide/sysctl/kernel.rst
-+++ b/Documentation/admin-guide/sysctl/kernel.rst
-@@ -1741,3 +1741,20 @@ is 10 seconds.
- 
- The softlockup threshold is (``2 * watchdog_thresh``). Setting this
- tunable to zero will disable lockup detection altogether.
-+
-+
-+watchdog_touch_budget
-+=====================
-+
-+Maximum number of consecutive ``watchdog_thresh`` intervals that
-+``touch_nmi_watchdog()`` may suppress without observing any hrtimer
-+interrupt progress on the target CPU (available when
-+``CONFIG_HARDLOCKUP_DETECTOR_COUNTS_HRTIMER`` is enabled). Setting a
-+non-zero budget prevents buggy IRQ-disabled loops that repeatedly call
-+``touch_nmi_watchdog()`` from blinding the hardlockup detector
-+indefinitely.
-+
-+The counter resets automatically whenever hrtimer interrupts advance.
-+Valid values are 0 through 100 (default: 0). The default value 0
-+preserves legacy unlimited exemptions; KGDB debugger sessions are
-+exempted automatically.
-diff --git a/include/linux/nmi.h b/include/linux/nmi.h
-index af69712df5f4..493ee019d6ca 100644
---- a/include/linux/nmi.h
-+++ b/include/linux/nmi.h
-@@ -99,6 +99,11 @@ static inline void arch_touch_nmi_watchdog(void) { }
- #if defined(CONFIG_HARDLOCKUP_DETECTOR_COUNTS_HRTIMER)
- void watchdog_hardlockup_touch_cpu(unsigned int cpu);
- void watchdog_hardlockup_check(unsigned int cpu, struct pt_regs *regs);
-+#if IS_ENABLED(CONFIG_KUNIT)
-+bool watchdog_touch_budget_allow(bool hrint_advanced, unsigned int *consec,
-+				 int *missed, unsigned int miss_thresh,
-+				 unsigned int budget, bool in_debugger);
-+#endif
- #endif
- 
- #if defined(CONFIG_HARDLOCKUP_DETECTOR_PERF)
-diff --git a/kernel/watchdog.c b/kernel/watchdog.c
-index b75564260562..130083ae0ba4 100644
---- a/kernel/watchdog.c
-+++ b/kernel/watchdog.c
-@@ -17,7 +17,10 @@
- #include <linux/irq.h>
- #include <linux/irqdesc.h>
- #include <linux/kernel_stat.h>
-+#include <linux/kgdb.h>
- #include <linux/kvm_para.h>
-+#include <linux/limits.h>
-+#include <kunit/visibility.h>
- #include <linux/math64.h>
- #include <linux/mm.h>
- #include <linux/module.h>
-@@ -142,13 +145,69 @@ __setup("nmi_watchdog=", hardlockup_panic_setup);
- 
- #if defined(CONFIG_HARDLOCKUP_DETECTOR_COUNTS_HRTIMER)
- 
-+/*
-+ * Maximum number of consecutive hardlockup watchdog_thresh intervals exempted
-+ * by touch_nmi_watchdog() without any intervening hrtimer progress.
-+ * Default 0 preserves legacy unlimited touch exemptions (opt-in).
-+ */
-+static unsigned int __read_mostly sysctl_watchdog_touch_budget;
-+
-+static int __init watchdog_touch_budget_setup(char *str)
-+{
-+	unsigned int val;
-+
-+	if (!kstrtouint(str, 0, &val) && val <= 100)
-+		sysctl_watchdog_touch_budget = val;
-+	return 1;
-+}
-+__setup("watchdog_touch_budget=", watchdog_touch_budget_setup);
-+
-+static inline bool watchdog_kgdb_active(void)
-+{
-+#ifdef CONFIG_KGDB
-+	return atomic_read(&kgdb_active) != -1;
-+#else
-+	return false;
-+#endif
-+}
-+
- static DEFINE_PER_CPU(atomic_t, hrtimer_interrupts);
- static DEFINE_PER_CPU(int, hrtimer_interrupts_saved);
- static DEFINE_PER_CPU(int, hrtimer_interrupts_missed);
- static DEFINE_PER_CPU(bool, watchdog_hardlockup_warned);
- static DEFINE_PER_CPU(bool, watchdog_hardlockup_touched);
-+static DEFINE_PER_CPU(atomic_t, watchdog_hardlockup_buddy_grace);
-+static DEFINE_PER_CPU(unsigned int, watchdog_hardlockup_touch_consec);
-+static DEFINE_PER_CPU(bool, watchdog_hardlockup_budget_exhausted);
-+static DEFINE_PER_CPU(bool, watchdog_hardlockup_exhaustion_reported);
-+static DEFINE_PER_CPU(unsigned int, watchdog_hardlockup_exhausted_budget);
-+#ifdef CONFIG_HARDLOCKUP_DETECTOR_BUDDY
-+static DEFINE_PER_CPU(raw_spinlock_t, watchdog_hardlockup_check_lock) =
-+	__RAW_SPIN_LOCK_UNLOCKED(watchdog_hardlockup_check_lock);
-+static DEFINE_PER_CPU(bool, watchdog_buddy_check_enabled);
-+#endif
- static unsigned long hard_lockup_nmi_warn;
- 
-+static inline unsigned long watchdog_hardlockup_check_lock_irqsave(unsigned int cpu)
-+{
-+	unsigned long flags = 0;
-+
-+#ifdef CONFIG_HARDLOCKUP_DETECTOR_BUDDY
-+	raw_spin_lock_irqsave(per_cpu_ptr(&watchdog_hardlockup_check_lock, cpu),
-+			      flags);
-+#endif
-+	return flags;
-+}
-+
-+static inline void watchdog_hardlockup_check_unlock_irqrestore(unsigned int cpu,
-+							       unsigned long flags)
-+{
-+#ifdef CONFIG_HARDLOCKUP_DETECTOR_BUDDY
-+	raw_spin_unlock_irqrestore(per_cpu_ptr(&watchdog_hardlockup_check_lock, cpu),
-+				   flags);
-+#endif
-+}
-+
- notrace void arch_touch_nmi_watchdog(void)
- {
- 	/*
-@@ -164,60 +223,215 @@ EXPORT_SYMBOL(arch_touch_nmi_watchdog);
- 
- void watchdog_hardlockup_touch_cpu(unsigned int cpu)
- {
--	per_cpu(watchdog_hardlockup_touched, cpu) = true;
-+	unsigned long flags;
-+
-+	/*
-+	 * Internal buddy-ring hotplug handoff grace touch: grant a baseline
-+	 * reset on the next buddy check without consuming the target CPU's
-+	 * touch_nmi_watchdog() livelock budget.
-+	 */
-+	flags = watchdog_hardlockup_check_lock_irqsave(cpu);
-+	atomic_set(per_cpu_ptr(&watchdog_hardlockup_buddy_grace, cpu), 1);
-+	watchdog_hardlockup_check_unlock_irqrestore(cpu, flags);
-+}
-+
-+static void watchdog_hardlockup_update_reset_hrint(unsigned int cpu, int hrint)
-+{
-+	WRITE_ONCE(per_cpu(hrtimer_interrupts_saved, cpu), hrint);
-+	WRITE_ONCE(per_cpu(hrtimer_interrupts_missed, cpu), 0);
- }
- 
--static void watchdog_hardlockup_update_reset(unsigned int cpu)
-+static void watchdog_hardlockup_reset_touch_state(unsigned int cpu)
- {
--	int hrint = atomic_read(&per_cpu(hrtimer_interrupts, cpu));
-+	unsigned long flags;
-+	int hrint;
- 
--	/*
--	 * NOTE: we don't need any fancy atomic_t or READ_ONCE/WRITE_ONCE
--	 * for hrtimer_interrupts_saved. hrtimer_interrupts_saved is
--	 * written/read by a single CPU.
--	 */
--	per_cpu(hrtimer_interrupts_saved, cpu) = hrint;
--	per_cpu(hrtimer_interrupts_missed, cpu) = 0;
-+	flags = watchdog_hardlockup_check_lock_irqsave(cpu);
-+	hrint = atomic_read(&per_cpu(hrtimer_interrupts, cpu));
-+	WRITE_ONCE(per_cpu(watchdog_hardlockup_touched, cpu), false);
-+	atomic_set(per_cpu_ptr(&watchdog_hardlockup_buddy_grace, cpu), 0);
-+	WRITE_ONCE(per_cpu(watchdog_hardlockup_touch_consec, cpu), 0);
-+	WRITE_ONCE(per_cpu(watchdog_hardlockup_budget_exhausted, cpu), false);
-+	WRITE_ONCE(per_cpu(watchdog_hardlockup_exhaustion_reported, cpu), false);
-+	WRITE_ONCE(per_cpu(watchdog_hardlockup_exhausted_budget, cpu), 0);
-+	WRITE_ONCE(per_cpu(watchdog_hardlockup_warned, cpu), false);
-+	watchdog_hardlockup_update_reset_hrint(cpu, hrint);
-+	watchdog_hardlockup_check_unlock_irqrestore(cpu, flags);
- }
- 
- static bool is_hardlockup(unsigned int cpu)
- {
- 	int hrint = atomic_read(&per_cpu(hrtimer_interrupts, cpu));
--
--	if (per_cpu(hrtimer_interrupts_saved, cpu) != hrint) {
--		watchdog_hardlockup_update_reset(cpu);
-+	int missed;
-+
-+	if (READ_ONCE(per_cpu(hrtimer_interrupts_saved, cpu)) != hrint) {
-+		WRITE_ONCE(per_cpu(watchdog_hardlockup_touch_consec, cpu), 0);
-+		WRITE_ONCE(per_cpu(watchdog_hardlockup_budget_exhausted, cpu), false);
-+		WRITE_ONCE(per_cpu(watchdog_hardlockup_exhaustion_reported, cpu),
-+			   false);
-+		WRITE_ONCE(per_cpu(watchdog_hardlockup_exhausted_budget, cpu), 0);
-+		WRITE_ONCE(per_cpu(watchdog_hardlockup_warned, cpu), false);
-+		watchdog_hardlockup_update_reset_hrint(cpu, hrint);
- 		return false;
- 	}
- 
--	per_cpu(hrtimer_interrupts_missed, cpu)++;
--	if (per_cpu(hrtimer_interrupts_missed, cpu) % watchdog_hardlockup_miss_thresh)
-+	missed = READ_ONCE(per_cpu(hrtimer_interrupts_missed, cpu)) + 1;
-+	WRITE_ONCE(per_cpu(hrtimer_interrupts_missed, cpu), missed);
-+	if (missed % watchdog_hardlockup_miss_thresh)
- 		return false;
- 
- 	return true;
- }
- 
-+VISIBLE_IF_KUNIT bool watchdog_touch_budget_allow(bool hrint_advanced,
-+						  unsigned int *consec,
-+						  int *missed,
-+						  unsigned int miss_thresh,
-+						  unsigned int budget,
-+						  bool in_debugger)
-+{
-+	unsigned int limit, cur_missed, cost;
-+
-+	if (!miss_thresh)
-+		miss_thresh = 1;
-+
-+	if (hrint_advanced) {
-+		*consec = 0;
-+		*missed = 0;
-+		return true;
-+	}
-+
-+	if (!budget || in_debugger) {
-+		*missed = 0;
-+		return true;
-+	}
-+
-+	limit = (budget > UINT_MAX / miss_thresh) ?
-+		UINT_MAX : budget * miss_thresh;
-+	cur_missed = (*missed > 0) ? (unsigned int)*missed : 0;
-+	/*
-+	 * Any prior multiples of miss_thresh already reported a hardlockup;
-+	 * charge only unreported sub-interval misses plus the current tick.
-+	 */
-+	cost = (cur_missed % miss_thresh) + 1;
-+
-+	if (*consec < limit) {
-+		unsigned int rem = limit - *consec;
-+
-+		if (cost <= rem) {
-+			*consec += cost;
-+			*missed = 0;
-+			return true;
-+		}
-+		*consec = limit;
-+		*missed = (int)(cur_missed - rem);
-+	}
-+
-+	return false;
-+}
-+EXPORT_SYMBOL_IF_KUNIT(watchdog_touch_budget_allow);
-+
-+static bool watchdog_hardlockup_consume_touch(unsigned int cpu)
-+{
-+	int hrint = atomic_read(&per_cpu(hrtimer_interrupts, cpu));
-+	unsigned int budget = READ_ONCE(sysctl_watchdog_touch_budget);
-+	unsigned int mthresh = READ_ONCE(watchdog_hardlockup_miss_thresh);
-+	unsigned int consec = READ_ONCE(per_cpu(watchdog_hardlockup_touch_consec, cpu));
-+	int missed = READ_ONCE(per_cpu(hrtimer_interrupts_missed, cpu));
-+	bool advanced = (READ_ONCE(per_cpu(hrtimer_interrupts_saved, cpu)) != hrint);
-+	bool in_debugger = watchdog_kgdb_active();
-+
-+	WRITE_ONCE(per_cpu(watchdog_hardlockup_touched, cpu), false);
-+
-+	if (watchdog_touch_budget_allow(advanced, &consec, &missed, mthresh,
-+					budget, in_debugger)) {
-+		WRITE_ONCE(per_cpu(watchdog_hardlockup_touch_consec, cpu),
-+			   consec);
-+		WRITE_ONCE(per_cpu(watchdog_hardlockup_budget_exhausted, cpu),
-+			   false);
-+		WRITE_ONCE(per_cpu(watchdog_hardlockup_exhaustion_reported,
-+				   cpu), false);
-+		WRITE_ONCE(per_cpu(watchdog_hardlockup_exhausted_budget, cpu),
-+			   0);
-+		WRITE_ONCE(per_cpu(watchdog_hardlockup_warned, cpu), false);
-+		watchdog_hardlockup_update_reset_hrint(cpu, hrint);
-+		return true;
-+	}
-+
-+	WRITE_ONCE(per_cpu(watchdog_hardlockup_touch_consec, cpu), consec);
-+	WRITE_ONCE(per_cpu(hrtimer_interrupts_missed, cpu), missed);
-+
-+	/*
-+	 * Persist exhaustion across buddy ticks until reported once for this
-+	 * stall episode so pr_emerg() is neither lost nor spammed repeatedly.
-+	 */
-+	if (consec > 0 &&
-+	    !READ_ONCE(per_cpu(watchdog_hardlockup_exhaustion_reported, cpu))) {
-+		WRITE_ONCE(per_cpu(watchdog_hardlockup_budget_exhausted, cpu),
-+			   true);
-+		WRITE_ONCE(per_cpu(watchdog_hardlockup_exhausted_budget, cpu),
-+			   budget);
-+	}
-+	return false;
-+}
-+
- static void watchdog_hardlockup_kick(void)
- {
- 	int new_interrupts;
- 
- 	new_interrupts = atomic_inc_return(this_cpu_ptr(&hrtimer_interrupts));
-+#ifdef CONFIG_HARDLOCKUP_DETECTOR_BUDDY
-+	if (!__this_cpu_read(watchdog_buddy_check_enabled))
-+		return;
-+#endif
- 	watchdog_buddy_check_hardlockup(new_interrupts);
- }
- 
- void watchdog_hardlockup_check(unsigned int cpu, struct pt_regs *regs)
- {
- 	int hardlockup_all_cpu_backtrace;
-+	bool budget_exhausted = false;
-+	unsigned int exhausted_budget = 0;
- 	unsigned int this_cpu;
-+	unsigned long check_flags;
- 	unsigned long flags;
-+	int saved_hrint;
- 
--	if (per_cpu(watchdog_hardlockup_touched, cpu)) {
--		watchdog_hardlockup_update_reset(cpu);
--		per_cpu(watchdog_hardlockup_touched, cpu) = false;
-+	check_flags = watchdog_hardlockup_check_lock_irqsave(cpu);
-+
-+	if (atomic_xchg(per_cpu_ptr(&watchdog_hardlockup_buddy_grace, cpu), 0)) {
-+		int hrint = atomic_read(&per_cpu(hrtimer_interrupts, cpu));
-+
-+		/*
-+		 * If hrtimer_interrupts advanced prior to the hotplug handoff,
-+		 * reset touch_consec and warned so real progress is not
-+		 * swallowed; otherwise preserve them so neighbor hotplug
-+		 * cannot grant a livelocked CPU a fresh touch budget.
-+		 */
-+		if (READ_ONCE(per_cpu(hrtimer_interrupts_saved, cpu)) != hrint) {
-+			WRITE_ONCE(per_cpu(watchdog_hardlockup_touch_consec, cpu), 0);
-+			WRITE_ONCE(per_cpu(watchdog_hardlockup_budget_exhausted,
-+					   cpu), false);
-+			WRITE_ONCE(per_cpu(watchdog_hardlockup_exhaustion_reported,
-+					   cpu), false);
-+			WRITE_ONCE(per_cpu(watchdog_hardlockup_exhausted_budget,
-+					   cpu), 0);
-+			WRITE_ONCE(per_cpu(watchdog_hardlockup_warned, cpu), false);
-+		}
-+		watchdog_hardlockup_update_reset_hrint(cpu, hrint);
-+		WRITE_ONCE(per_cpu(watchdog_hardlockup_touched, cpu), false);
-+		watchdog_hardlockup_check_unlock_irqrestore(cpu, check_flags);
- 		return;
- 	}
- 
--	hardlockup_all_cpu_backtrace = (hardlockup_si_mask & SYS_INFO_ALL_BT) ?
--					1 : sysctl_hardlockup_all_cpu_backtrace;
-+	if (READ_ONCE(per_cpu(watchdog_hardlockup_touched, cpu))) {
-+		if (watchdog_hardlockup_consume_touch(cpu)) {
-+			watchdog_hardlockup_check_unlock_irqrestore(cpu,
-+								    check_flags);
-+			return;
-+		}
-+	}
-+
- 	/*
- 	 * Check for a hardlockup by making sure the CPU's timer
- 	 * interrupt is incrementing. The timer interrupt should have
-@@ -225,10 +439,16 @@ void watchdog_hardlockup_check(unsigned int cpu, struct pt_regs *regs)
- 	 * then this is a good indication the cpu is stuck
- 	 */
- 	if (!is_hardlockup(cpu)) {
--		per_cpu(watchdog_hardlockup_warned, cpu) = false;
-+		watchdog_hardlockup_check_unlock_irqrestore(cpu, check_flags);
- 		return;
- 	}
- 
-+	saved_hrint = READ_ONCE(per_cpu(hrtimer_interrupts_saved, cpu));
-+	watchdog_hardlockup_check_unlock_irqrestore(cpu, check_flags);
-+
-+	hardlockup_all_cpu_backtrace = (hardlockup_si_mask & SYS_INFO_ALL_BT) ?
-+					1 : sysctl_hardlockup_all_cpu_backtrace;
-+
- #ifdef CONFIG_SYSFS
- 	++hardlockup_count;
- #endif
-@@ -242,18 +462,36 @@ void watchdog_hardlockup_check(unsigned int cpu, struct pt_regs *regs)
- 	if (scx_hardlockup(cpu))
- 		return;
- 
--	/* Only print hardlockups once. */
--	if (per_cpu(watchdog_hardlockup_warned, cpu))
-+	check_flags = watchdog_hardlockup_check_lock_irqsave(cpu);
-+	/* Only print hardlockups once per stall episode. */
-+	if (READ_ONCE(per_cpu(hrtimer_interrupts_saved, cpu)) != saved_hrint ||
-+	    READ_ONCE(per_cpu(watchdog_hardlockup_warned, cpu))) {
-+		watchdog_hardlockup_check_unlock_irqrestore(cpu, check_flags);
- 		return;
-+	}
- 
- 	/*
- 	 * Prevent multiple hard-lockup reports if one cpu is already
- 	 * engaged in dumping all cpu back traces.
- 	 */
--	if (hardlockup_all_cpu_backtrace) {
--		if (test_and_set_bit_lock(0, &hard_lockup_nmi_warn))
--			return;
-+	if (hardlockup_all_cpu_backtrace &&
-+	    test_and_set_bit_lock(0, &hard_lockup_nmi_warn)) {
-+		watchdog_hardlockup_check_unlock_irqrestore(cpu, check_flags);
-+		return;
-+	}
-+
-+	budget_exhausted = READ_ONCE(per_cpu(watchdog_hardlockup_budget_exhausted,
-+					     cpu));
-+	exhausted_budget = READ_ONCE(per_cpu(watchdog_hardlockup_exhausted_budget,
-+					     cpu));
-+	if (budget_exhausted) {
-+		WRITE_ONCE(per_cpu(watchdog_hardlockup_budget_exhausted, cpu),
-+			   false);
-+		WRITE_ONCE(per_cpu(watchdog_hardlockup_exhaustion_reported,
-+				   cpu), true);
- 	}
-+	WRITE_ONCE(per_cpu(watchdog_hardlockup_warned, cpu), true);
-+	watchdog_hardlockup_check_unlock_irqrestore(cpu, check_flags);
- 
- 	if (hardlockup_panic)
- 		console_verbose();
-@@ -267,6 +505,9 @@ void watchdog_hardlockup_check(unsigned int cpu, struct pt_regs *regs)
- 	 * get the message about the lockup out.
- 	 */
- 	this_cpu = smp_processor_id();
-+	if (budget_exhausted)
-+		pr_emerg("CPU%u: Watchdog touch budget (%u) exhausted on cpu %u\n",
-+			 this_cpu, exhausted_budget, cpu);
- 	pr_emerg("CPU%u: Watchdog detected hard LOCKUP on cpu %u\n", this_cpu, cpu);
- 	printk_cpu_sync_get_irqsave(flags);
- 
-@@ -292,13 +533,12 @@ void watchdog_hardlockup_check(unsigned int cpu, struct pt_regs *regs)
- 	sys_info(hardlockup_si_mask & ~SYS_INFO_ALL_BT);
- 	if (hardlockup_panic)
- 		nmi_panic(regs, "Hard LOCKUP");
--
--	per_cpu(watchdog_hardlockup_warned, cpu) = true;
- }
- 
- #else /* CONFIG_HARDLOCKUP_DETECTOR_COUNTS_HRTIMER */
- 
- static inline void watchdog_hardlockup_kick(void) { }
-+static inline void watchdog_hardlockup_reset_touch_state(unsigned int cpu) { }
- 
- #endif /* !CONFIG_HARDLOCKUP_DETECTOR_COUNTS_HRTIMER */
- 
-@@ -938,9 +1178,14 @@ static void watchdog_enable(unsigned int cpu)
- 
- 	/* Initialize timestamp */
- 	update_touch_ts();
-+	watchdog_hardlockup_reset_touch_state(cpu);
- 	/* Enable the hardlockup detector */
--	if (watchdog_enabled & WATCHDOG_HARDLOCKUP_ENABLED)
-+	if (watchdog_enabled & WATCHDOG_HARDLOCKUP_ENABLED) {
- 		watchdog_hardlockup_enable(cpu);
-+#ifdef CONFIG_HARDLOCKUP_DETECTOR_BUDDY
-+		__this_cpu_write(watchdog_buddy_check_enabled, true);
-+#endif
-+	}
- }
- 
- static void watchdog_disable(unsigned int cpu)
-@@ -954,6 +1199,15 @@ static void watchdog_disable(unsigned int cpu)
- 	 * delay between disabling the timer and disabling the hardlockup
- 	 * detector causes a false positive.
- 	 */
-+#ifdef CONFIG_HARDLOCKUP_DETECTOR_BUDDY
-+	/*
-+	 * Stop checking our buddy before watchdog_hardlockup_disable() sets
-+	 * buddy_grace on next_cpu so this CPU's hrtimer cannot consume
-+	 * buddy_grace before hrtimer_cancel() completes.
-+	 */
-+	__this_cpu_write(watchdog_buddy_check_enabled, false);
-+	barrier();
-+#endif
- 	watchdog_hardlockup_disable(cpu);
- 	hrtimer_cancel(hrtimer);
- 	wait_for_completion(this_cpu_ptr(&softlockup_completion));
-@@ -1282,6 +1536,17 @@ static const struct ctl_table watchdog_sysctls[] = {
- #endif /* CONFIG_SMP */
- #endif
- #ifdef CONFIG_HARDLOCKUP_DETECTOR
-+#ifdef CONFIG_HARDLOCKUP_DETECTOR_COUNTS_HRTIMER
-+	{
-+		.procname	= "watchdog_touch_budget",
-+		.data		= &sysctl_watchdog_touch_budget,
-+		.maxlen		= sizeof(unsigned int),
-+		.mode		= 0644,
-+		.proc_handler	= proc_douintvec_minmax,
-+		.extra1		= SYSCTL_ZERO,
-+		.extra2		= SYSCTL_ONE_HUNDRED,
-+	},
-+#endif
- 	{
- 		.procname	= "hardlockup_panic",
- 		.data		= &hardlockup_panic,
--- 
-2.39.5 (Apple Git-154)
-
+Best regards,
+Krzysztof
