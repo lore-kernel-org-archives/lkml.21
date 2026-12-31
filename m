@@ -1,72 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798744964;
-	b=bRJn4jCEx3vXPn6C+ZgcszZEFVZXl0fC9rjKHfPhjmIL//otbOk8ggUeqtC0iLaDbW9p
-	 SKiMqwNGxqTU0cOCuOgv/J74PidfLpEvrBm8t/xcUQCgF2VCt1299lSSc+OdOPOj3+fdh
-	 p6Tc0VxNODMfl3+sTg32R+Cw8UiRLJVz66qz1VS1oR+Na7sqRN3vNljbtPVYFYvplc4Gg
-	 JpHlwySXUzcO0ZUE4IoKSd5djDKLOSBmBz8TSD4GLaHihPrmRuE9iAjwZV3sYnw8ed6F+
-	 qLUzIEO12Q8NDtWSen2x42UVKZXh/fs66joYBJlBhRF7HLiPN7HqtqTgKxkK8hi0N6w==
+	t=1798745412;
+	b=xzQc/+7Ba2vBe6Hw3hYAQHMmi5UiyWFI7Drxnu2dAkmcRjQ1wgiziP8pTRt69BPNGJTZ
+	 5DR5DobUVgBi0RtHsbN7Hy4iPahtFbzNN8qbhTSe2J0EZsaoO2C9Ehl5myFRyGIiDHA1N
+	 va+G+GhjCMOmJSGcTZweIkx1eyaAwP7I6McLbvpfQXo8cjN64wfMWB1rzgYHPpxF8yZNe
+	 /ksVjsRsGNXsbCqyBv82JRaXwQgKi3ceFVKisOdZJIS1sWvh263nwPdAKN3k2GzsafD6a
+	 vAo79vQER8hbk5Zn00mowaXQK1X3KFZ18AIWUXBlwhpHYW7JGADG+ZIbeO/CYd6t0Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798744964;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=hszGNk0H5AAooyxfd+s5CkAJDl0vWqp7EV/hBy6/H7w=;
-	b=ZfEwXZ3zx2VJdQjWZTsEeKlTdeDKa8NKY01TrarNWCp0GxT2gAcXOY9+4k33EQxGVuX2
-	 3Trxr2pHrNnKXAKO+xRf9Khxk7WN74CRDPhUO6SxCe1wZxRZMpv5ajTPe6LyYM32q7b3P
-	 U8RnUcM5f4GqIEuqTBuNMa1QszYpdOGDfqjQtXP1VKtxrp3ENuLfywQbi1snlKiRjh96l
-	 EF9pewfRNZceTSLlcKUaNuCnyHbqNasleoRAzsNvY0cStSrnL2plD6nvtBxj9kygTbcRd
-	 9VXHnMDMDHnIBdOb2G+tsus/mU49J/6l8rqEOY5hdKnuEw6pGMrSmqm9GotIGC8Ljsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798745412;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=g3HIsGMEBBzwuIL4yUukSQN6TfXFnoc5b4QABGdR2J8=;
+	b=L2R9WUtr+dlRW1GWpmLciQthvZevFqAisbwAm3pv2FpN+CvyhQFF77bCH2UhX04gW+9p
+	 OmGVfzdg/5+/BQroQaYIih4sj4yoarluVGfnXdIrb4Z+ms6Ahh6YwU4ccXmGwwEaWffXa
+	 ebz8fqJEzO5OY42HNoUh9ivAB+ZQMxczal3ibzsP4zSB9tsX0B4ypbR/YURiFAPapYTLN
+	 lh+Gvxa5sbwtITE050oxi0WZUUnXpz/p73spO+IqFd7gaRrBg25htd3h493cgJ+ioxkPT
+	 0gY/Pwoh9PlmbrCdR5r+hR19iZT5lEwS+4YL3aTWDTHATpbi/o6FP5bfcqPHdtQ5Y6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCDwbkKE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUn0RVry;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 035D8606A31F;
-	Thu, 31 Dec 2026 19:22:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25119606A683;
+	Thu, 31 Dec 2026 19:30:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eCDwbkKE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F4031F000CA;
-	Thu, 31 Dec 2026 19:22:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUn0RVry
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC3011F000CA;
+	Thu, 31 Dec 2026 19:30:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798744963;
-	bh=hszGNk0H5AAooyxfd+s5CkAJDl0vWqp7EV/hBy6/H7w=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=eCDwbkKEOUuYJmdrLfyl3sZXosHfeOmT0K5laGSZ+OGJs/iB2yvKZ0ASLOSRjJpgV
-	 V2dWUq9DLvZFKoaUAGed6fuxL773Wqja/xjf9XV1rn97fwzpYLidIrDE2bBbw4zH3m
-	 W0vEEzC+b6PjxUt4REBQQpFR2cVYaHp1poNKTDGy5b7JCcBsbiMZOPg4AxEYBRAhaS
-	 NIDupTgch/SLzB+WbmBd6fKhpHuyi47t3VmiU2SI3uZ3LBSE6N4W5L82OoFOspZUN/
-	 Cf3ubITFdcr9KhjyUQY5SyuBpR3spxiR0XcdY6VvXHLP0pQY1//xVkzqZYw4WIvKki
-	 hwTJI970QHycQ==
-Date: Thu, 31 Dec 2026 19:22:28 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Olivier Moysan <olivier.moysan@foss.st.com>
-Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>, Stephen Boyd
- <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet
- <jbrunet+clk@baylibre.com>, Philipp Zabel <p.zabel@pengutronix.de>, Sumit
- Semwal <sumit.semwal@linaro.org>, Christian =?UTF-8?B?S8O2bmln?=
- <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, Arnaud
- Pouliquen <arnaud.pouliquen@foss.st.com>, "Liam Girdwood"
- <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, "Jaroslav Kysela"
- <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
- <linux-iio@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
- <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
- <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
- <linaro-mm-sig@lists.linaro.org>, <linux-sound@vger.kernel.org>
-Subject: Re: [PATCH v3 06/12] iio: adc: stm32-mdf: configure cic filters and
- sample rates
-Message-ID: <20261231192228.044e2df1@jic23-hlaptop>
-In-Reply-To: <20261215-upstream_mdf_v2-v3-6-62589170d6fd@foss.st.com>
-References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
-	<20261215-upstream_mdf_v2-v3-6-62589170d6fd@foss.st.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798745411;
+	bh=g3HIsGMEBBzwuIL4yUukSQN6TfXFnoc5b4QABGdR2J8=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=oUn0RVryyVYQ8ffCU8eJnYqxSLCQEsdW55mfXFpfUQDVsJKwa63d45JvcjRi+LNs0
+	 ZmfnMC9WLaG5stVU6l2g5v+AjojtXhcOkz8L+t4AC3AjR0DZMgBiXpmzlxwvh7ikm0
+	 w5MwzsUm2VuXDO8Sz8rHl92VqbWOVfOsPXohbb1mSUVGvuw2hAP9NUkStkFJ8K9GHZ
+	 JBS2k2WklE3Rh7hJLuIWTQzPcD/o1QpQ9pepl/VM8ULAJNIZbVWvbfwpju3iFFLSYX
+	 dD7vpJgJ1NR5yeyFCV7AgPTT4jVKB5M1cR+IX8DQZ5IMRoVU5TWcpKHSTf1/h0ej29
+	 GkfjXh2paUhkQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id B6D36380820F;
+	Thu, 31 Dec 2026 19:30:11 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,270 +53,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v02 0/3] net: hinic3: Fix resource leak on close
+ and
+ port state locking
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179874541027.4157065.15499866171670211597.git-patchwork-notify@kernel.org>
+Date: Thu, 31 Dec 2026 19:30:10 +0000
+References: <cover.1798280541.git.gongfan1@huawei.com>
+In-Reply-To: <cover.1798280541.git.gongfan1@huawei.com>
+To: Fan Gong <gongfan1@huawei.com>
+Cc: wudi234@huawei.com, tengpeisen@huawei.com, kangmingfa1@huawei.com,
+ netdev@vger.kernel.org, davem@davemloft.net, edumazet@google.com,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, andrew+netdev@lunn.ch,
+ ioana.ciornei@nxp.com, maxime.chevallier@bootlin.com, mohsin.bashr@gmail.com,
+ dimitri.daskalakis1@gmail.com, hramamurthy@google.com,
+ larysa.zaremba@intel.com, vadim.fedorenko@linux.dev,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ zhoushuai28@huawei.com, wulike1@huawei.com
 
-On Tue, 15 Dec 2026 18:38:11 +0100
-Olivier Moysan <olivier.moysan@foss.st.com> wrote:
+Hello:
 
-> MDF output sample rates depend on the serial clock and the decimation
-> applied by the CIC and reshape filters. Add the calculations needed to
-> derive these settings from a requested sampling frequency.
+This series was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
+
+On Sat, 26 Dec 2026 18:15:17 +0800 you wrote:
+> hinic3_open() allocates the NIC I/O resources through
+> hinic3_init_nicio_res() and hinic3_setup_num_qps(): the CI table, the
+> SQ/RQ doorbell addresses and the per-queue MSI-X entry array.
+> hinic3_close() only releases the channel resources, so every open/close
+> cycle leaks these allocations and the per-queue MSI-X vectors are never
+> returned to the per-function vector pool.
 > 
-> Compute CIC gain and data scaling for the selected filter order and
-> decimation to maximize output signal dynamic.
-> 
-> Check serial and processing clock constraints, and configure the CCK
-> rate when needed.
-> 
-> Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
-> ---
->  drivers/iio/adc/stm32-mdf-adc.c  | 359 ++++++++++++++++++++++++++++++++++++++-
->  drivers/iio/adc/stm32-mdf-core.c |  17 ++
->  drivers/iio/adc/stm32-mdf.h      |   3 +-
->  3 files changed, 372 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/iio/adc/stm32-mdf-adc.c b/drivers/iio/adc/stm32-mdf-adc.c
-> index e906bf727257..f4435856de1a 100644
-> --- a/drivers/iio/adc/stm32-mdf-adc.c
-> +++ b/drivers/iio/adc/stm32-mdf-adc.c
-> @@ -21,6 +21,7 @@
->  #include <linux/iio/sysfs.h>
->  #include <linux/iio/trigger_consumer.h>
->  #include <linux/iio/triggered_buffer.h>
-> +#include <linux/int_log.h>
->  #include <linux/interrupt.h>
->  #include <linux/jiffies.h>
->  #include <linux/module.h>
-> @@ -39,6 +40,7 @@
->  #define STM32_MDF_DATA_RES 24
->  #define STM32_MDF_HPF_BYPASS -1
->  #define STM32_MDF_TIMEOUT_MS msecs_to_jiffies(100)
-> +#define MDF_RSFLT_DECIM_RATIO 4
->  /*
->   * Choose a default sampling ratio supported for all filter orders with RSFLT active. 32 is the
->   * maximum decimation ratio for filter order 5, with RSFLT active.
-> @@ -149,11 +151,6 @@ struct stm32_mdf_scales {
->  	int gain_lin;
->  };
->  
-> -struct stm32_mdf_log10 {
-> -	unsigned int raw;
-> -	unsigned int log;
-> -};
+> [...]
 
-You only just introduced this... Clean it up back there not here.
+Here is the summary with links:
+  - [net-next,v02,1/3] hinic3: Fix resource leak on close
+    https://git.kernel.org/netdev/net/c/becbe7b246ef
+  - [net-next,v02,2/3] hinic3: Protect vport up/down with port_state_mutex
+    https://git.kernel.org/netdev/net/c/c52b99513fe5
+  - [net-next,v02,3/3] hinic3: Fix txrxqs allocation failure message
+    (no matching commit)
 
-> -
->  enum stm32_mdf_converter_type {
->  	STM32_MDF_AUDIO,
->  	STM32_MDF_IIO,
-> @@ -194,6 +191,55 @@ static const unsigned int stm32_mdf_hpf_cutoff_ratio[] = {
->   * where N is filter order and D the CIC decimation factor.
->   * Following table gives the maximum decimation ratio for filter order [0..5].
->   */
-> +static const unsigned int stm32_mdf_cic_max_decim_sitf[] = {
-> +512, 512, 512, 322, 76, 32
-> +};
-> +
-> +/* Gain (dB) x 10 according to scale value in hex */
-> +static const struct stm32_mdf_scales stm32_mdf_scale_table[] = {
-> +	{0x20, -482, -2558},
-	{ 0x20, -482, -2558 },
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-I decided on this style for IIO a while ago. No particular reason but
-consistency is good so please use that.
-
-> +	{0x21, -446, -1706},
-...
-
-> +static int stm32_mdf_adc_check_clock_config(struct stm32_mdf_adc *adc, unsigned long sck_freq,
-> +					    unsigned int decim_cic)
-> +{
-> +	unsigned long fproc;
-> +	int error = 0, ret;
-
-Generally prefer not mixing declarations with initilization on a line with those
-without. It isn't easy to read.
-
-> +
-> +	ret = stm32_mdf_core_get_fproc(adc->mdf, &fproc);
-> +	if (ret)
-> +		return ret;
-> +
-> +	/*
-> +	 * Mode SPI:    check Fproc >= 4 * Fsck
-> +	 * Mode LF SPI: check Fproc >= 2 * Fsck
-> +	 */
-> +	if ((adc->sitf->mode == STM32_MDF_MODE_SPI && fproc < 4ULL * sck_freq) ||
-> +	    (adc->sitf->mode == STM32_MDF_MODE_LF_SPI && fproc < 2ULL * sck_freq)) {
-> +		dev_dbg(adc->dev, "Wrong Fproc/Fsck ratio [%lu/%lu]. SITF mode [%u]\n", fproc,
-> +			sck_freq, adc->sitf->mode);
-> +		error |= STM32_MDF_ERR_MODE_RATIO;
-> +	}
-> +
-> +	/* RSFLT enabled: check Fproc > 24 * Fsck / (MCICD+1) */
-> +	if (!adc->rsflt_bypass && (u64)fproc * decim_cic <= 24ULL * sck_freq)
-> +		error |= STM32_MDF_ERR_DECIM_RATIO;
-> +
-> +	return error;
-> +}
-> +
-> +static int __maybe_unused mdf_adc_set_samp_freq(struct iio_dev *indio_dev)
-
-Flow in here is a little complex. Perhaps some docs for what the function
-does and what the restore path is about?
-
-> +{
-> +	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
-> +	struct device *dev = &indio_dev->dev;
-> +	unsigned long decim_ratio;
-> +	unsigned long delta, delta_ppm, sck_freq, sample_freq;
-> +	unsigned long cck_expected_freq = stm32_mdf_core_get_cck(adc->mdf);
-> +	bool restored = false;
-> +	u64 nbdis;
-> +	int decim_cic, ret;
-Where no other strong reason, use reverse xmas tree just to have some
-order to put things in.
-
-> +
-> +retry:
-> +	sck_freq = clk_get_rate(adc->sitf->sck);
-> +	if (!sck_freq) {
-> +		dev_err(dev, "Unexpected serial clock frequency: 0Hz\n");
-> +		ret = -EINVAL;
-> +		goto err;
-
-		return -EINVAL;
-
-> +	}
-> +
-> +	/* A changed CCK can make an otherwise valid sample rate unusable. */
-> +	if (cck_expected_freq && sck_freq != cck_expected_freq) {
-> +		dev_dbg(dev, "Wrong sck_freq [%lu]Hz. Expected [%lu]Hz.\n",
-> +			sck_freq, cck_expected_freq);
-> +		ret = STM32_MDF_ERR_SCK_FREQ;
-> +		goto restore_cck;
-> +	}
-> +
-> +	/*
-> +	 * In analog use cases, the sampling frequency may not be already set in IIO sysfs.
-> +	 * (In audio use cases, the sampling frequency is always provided on stream startup)
-> +	 * If requested sampling frequency is 0, set a default frequency. The default frequency is
-> +	 * computed from the default decimation ratio. This ensures that a filter configuration can
-> +	 * be found whatever the selected filter order. (Most constrained case is order 5)
-
-Please keep comments wrapped to 80 chars unless need to go longer for readability.
-
-> +	 */
-> +	sample_freq = adc->requested_sample_freq;
-> +	if (!sample_freq)
-> +		sample_freq = sck_freq / MDF_DEFAULT_DECIM_RATIO;
-> +
-> +	if (!sample_freq || sample_freq > sck_freq) {
-> +		dev_err(dev, "Invalid sample frequency %lu Hz for serial clock %lu Hz\n",
-> +			sample_freq, sck_freq);
-> +		return -EINVAL;
-> +	}
-> +
-> +	decim_ratio = DIV_ROUND_CLOSEST(sck_freq, sample_freq);
-> +	if (decim_ratio > UINT_MAX)
-> +		return -EINVAL;
-> +
-> +	decim_cic = stm32_mdf_adc_get_cic_decim(adc, decim_ratio);
-> +	if (decim_cic < 0)
-> +		return decim_cic;
-> +
-> +	ret = stm32_mdf_adc_check_clock_config(adc, sck_freq, decim_cic);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	if (ret)
-> +		goto restore_cck;
-> +
-> +	delta = abs(sck_freq - (decim_ratio * sample_freq));
-> +	delta_ppm = (1000000 * delta) / sck_freq;
-> +	if (delta_ppm > 1000)
-> +		dev_warn(dev, "Sample rate deviation [%lu] ppm: [%lu] vs [%lu] Hz\n", delta_ppm,
-> +			 sck_freq / decim_ratio, sample_freq);
-> +	else if (delta)
-> +		dev_dbg(dev, "Sample rate deviation [%lu] ppm: [%lu] vs [%lu] Hz\n", delta_ppm,
-> +			sck_freq / decim_ratio, sample_freq);
-> +
-> +	/*
-> +	 * Convert settling time into a minimum number of output sample to discard before releasing
-> +	 * the data. This allows to drop the samples affected by the impulse response of the filter
-> +	 * and wait for stable data.
-> +	 */
-> +	nbdis = DIV_ROUND_UP_ULL((u64)adc->stu * sample_freq, 1000000);
-> +	if (nbdis > MDF_DFLTCR_NBDIS_MAX) {
-> +		dev_warn(dev, "NBDIS [%llu] too large. Force to [%lu]\n",
-> +			 nbdis, MDF_DFLTCR_NBDIS_MAX);
-> +		adc->nbdis = MDF_DFLTCR_NBDIS_MAX;
-> +	} else {
-> +		adc->nbdis = nbdis;
-> +		dev_dbg(dev, "Settling time [%u] us. NBDIS set to [%u] samples\n", adc->stu,
-> +			adc->nbdis);
-> +	}
-> +
-> +	ret = stm32_mdf_adc_set_filters_config(indio_dev, decim_cic);
-> +	if (ret < 0)
-> +		goto err;
-> +
-> +	adc->sample_freq = DIV_ROUND_CLOSEST(sck_freq, decim_ratio);
-> +	adc->decim_ratio = decim_ratio;
-> +
-> +	return 0;
-> +
-> +restore_cck:
-> +	if (restored) {
-> +		dev_err(dev, "Wrong clock configuration after recovery [0x%x]\n", ret);
-> +		return -EINVAL;
-> +	}
-> +
-> +	ret = stm32_mdf_core_restore_cck(adc->mdf);
-> +	if (!ret) {
-> +		restored = true;
-> +		goto retry;
-> +	}
-> +
-> +err:
-Direct return on error preferred to goto err.
-
-> +	return ret;
-> +}
-
-> diff --git a/drivers/iio/adc/stm32-mdf.h b/drivers/iio/adc/stm32-mdf.h
-> index 7371e4227875..511f258bca0d 100644
-> --- a/drivers/iio/adc/stm32-mdf.h
-> +++ b/drivers/iio/adc/stm32-mdf.h
-> @@ -225,7 +225,6 @@ struct stm32_mdf_sitf {
->   * @sitf_list: pointer to serial interfaces list
->   * @filter_list: pointer to filter interfaces list
->   * @kclk: kernel clock shared by the core and its children
-> - * @fproc: processing clock frequency
->   * @nbf: total number of digital filters
->   * @nb_interleave: number of interleaved filters
->   */
-> @@ -233,7 +232,6 @@ struct stm32_mdf {
->  	struct list_head sitf_list;
->  	struct list_head filter_list;
->  	struct clk *kclk;
-> -	unsigned long fproc;
-
-Seems it was never used given you don't drop references to it.
-If so drop never introduce it!
-
->  	unsigned int nbf;
->  	unsigned int nb_interleave;
->  };
-> @@ -268,6 +266,7 @@ int stm32_mdf_core_restore_cck(struct stm32_mdf *mdf);
->  int stm32_mdf_core_lock_kclk_rate(struct stm32_mdf *mdf);
->  void stm32_mdf_core_unlock_kclk_rate(struct stm32_mdf *mdf);
->  unsigned long stm32_mdf_core_get_cck(struct stm32_mdf *mdf);
-> +int stm32_mdf_core_get_fproc(struct stm32_mdf *mdf, unsigned long *fproc);
->  
->  int stm32_mdf_sitf_init(struct device *dev, struct stm32_mdf *mdf);
->  int stm32_mdf_sitf_start(struct stm32_mdf_sitf *sitf);
-> 
 
