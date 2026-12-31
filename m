@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798705245;
-	b=1jJ/vonSIbXU41EzcxD/kn4CJBe3mmWVNbklXCTSN5KZKBgGDxaa62lOTkcNUGOTGue5
-	 tA8hjUvZWe+EoGxASNGgyDi0hIvvKU5G8NckJK/uxFnQkoz5lzzPqGso2VGgT3FfqVlUW
-	 vkuCtLZX6BZXLKAtRzrtJvrFwlHKOcCjiw0fh2aa4dzB0r72nm57OiIK9PPji8mfByVj/
-	 awMaLb0mjXXlfD2A1M957g4IG9Aec7ndRBgWX2e+dv2wOofD9bi1RDMfCqjJM1l9lMuAB
-	 5TMiok682gJhoWr0hmqZ115scWHGkZA2uStDdYsIZc+pEo5Sn6m5XjavDfk2XZemLRQ==
+	t=1798705247;
+	b=p/Bv0idTjNbx6pU3kgDgy1TMcTDnyRTgizrx1EjVPFoQplLUbj+/2Hor/VCKp/2P7I9m
+	 OR/SAs13TG0Fk7dZV4U5jeQcyVgrweb31frsFo9gsamZXYNvTfpqF2LZ4+USyVXNdlXH+
+	 l1+ut32P38DEZQljS3LihrFQU1Mqn2mvFWoUxAHGwUiO/CTsKdmoP1IVZBpQHPSs26p0m
+	 ws2PCdD2kl6NQeNCW/vc6d1gmwyPa2Ov4mL+OORFjT7ufxTyEt/TEmZFUIjDeKec7taRq
+	 cnYPR57kQNPgYMcmatcn4YYXOBq0sn89zwTyyun9llUCQ3Y6LaotU5fdOiYvsp1f31A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798705245;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798705247;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7ou171bFnaezpMx9oAXDuJ7CHPPIvTLIlsyeQ0D/SCc=;
-	b=R60I1J46cWk9CJI0UDYob3h+KCYVEu8GHF6yoG3bU8C8P2rtGwrMYPJ2xY51iggoScRq
-	 O+Y8Xjg1PgNUPavIOsec4RTp04k9OPfoAtpIcUgUjncLsZ92qxIx19QyUI5IXa3W4Tal0
-	 zMBkPv5xR7/yWuAGnxE2Q0mAcNfZHmoZYaaC6h0zuQq6tSLZnblNkq73LiJiJ23w0mF2b
-	 LWDFBcIQ+gsq0py8vvl0uAHLOcjs3T+hR5XBOMerZ4vVTNyrsNCswv0jtSzHEtUXmb+tf
-	 1ZO2AN3MSQrKUnz3GIRCtKIMBFulPKNo3KWwe+KfH6Wt9+AhOxyDysHlpILiG4I/z7A==
+	bh=UebHRUarGHmcmmMi9fO0DXwUFaZRNhx71IQvzZsjZmY=;
+	b=KeYb4HqnNWuu7EiKcMJuvDG46szrEZYfYX5cMYl5um2madqZrbaatK4Daoh2sjLnhgI2
+	 8B3DWWcaxLotMqauyyvGeXUkWU1ydklP2Bjan4F+wYg6XDn5E/HY0ukxwvaFchBO6l31X
+	 6FeEY866vMk8+njKkIUBKG9Pfn3WnlITxv79yIi7fcrN48+4ucI468AoEqT+8xn8xfKCU
+	 2u/9/TSwFbjHo6aoaETjdhcOQbX5e1aATBCMWKU4F4Et6umDt2odgkFQUQobgmxpznUoW
+	 lyJAJJ9t7fVK0LMZ5gbJaRJNBvOoJQcibov2qd1dg/pirS5mkhfICVxmp8wZgIK4knQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kaGIXs1j;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kb+SW3qu;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 613F8606A6BB;
-	Thu, 31 Dec 2026 08:20:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3902E60A2634;
+	Thu, 31 Dec 2026 08:20:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kaGIXs1j
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kb+SW3qu
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798705245;
-	b=kMXz7JXHf7QAqGI0WyghljUkJbvNRDrm44hyj8jvZH5WfChZ+3E98GZKc+tJpJWwDvFw
-	 xN4r9Frz82LgUmOBlK3fH1FW3f2ZfUqjwN/ZeCIKApAV71uq2HMICbBWMiIZGDrmMk2qQ
-	 KQ/luyWtgBG/as+G17ZGRnQi0tVUWZnq6RGQK5+/rfB/nZbLGRmsAuOeuzPzV6lajbPwk
-	 CiZ5DeCEw/t6wJAwW63EJBCy+q5Li8BjhZdj80MxldvIovC6aJpOL9/otG5wdksZKHw8i
-	 en2ZxOJDI3mRncdqvo0LSRL9xEv2n0IlLaacXqv35OfOW8/mvpoqweecLq0eVL5czhw==
+	t=1798705247;
+	b=b8IRytXQu41alsuQQRckl6MeMoCTaYhkKhKe9GOH+i2uqlWB0iayBupkKkp7D/g9PJTZ
+	 apm31+TJZ/SqyA70rBmzAJu4l2N56YQe/6OnA6JBjCeaESSTiukNtw96ISg6yNn05ZeQT
+	 0ns5dBjbB0O3xouoFwBLkpvdFSLv5zmZQQ6jvdZhRpg+v6ekY7i7IN6uv6JoanHnc018y
+	 HqsNiD6ndqY5wjE1ZH46v2/Mun3NEfaMN+yEUOHkc7GoYBXfBAWTPWGh/INs0CrEfxUZ3
+	 zDBHdmOEAKu6XKJBcdoqTUpGpv4yQZ1zYBh2P/psEAX64xPoMT7yQbOn7/gyFjQtlUg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798705245;
+	c=relaxed/relaxed; t=1798705247;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7ou171bFnaezpMx9oAXDuJ7CHPPIvTLIlsyeQ0D/SCc=;
-	b=E548Ccjf0uXQ2TBgVs77clCm43290bcD/b48mEyT+PbV/3hx4JmRSDBjaD0Sc4KuhV3H
-	 zm/ZFcdM1DT95eTr+31DGzxNiHCitlJk2c0YV+ykDwt/N3V2URJbEfXG9Z/AGTnFInWHI
-	 HQ1YuVXgsDwYQkF/FVrZdPoRLNfWlHv4omwNVakZVbgN/JT5fz/smnVBy3r//sNmjm9wE
-	 Tp/tdmoUjpPQjK7/Rm+LhI6ELclL5HRSkSXxMSRDlgRXHGEGUbnPFahA4fRyeu6/orEsf
-	 VL1laK+wTC0o9Jc3SWbJvFwvTxE76okwIPHsx5KWcd0L9mz3PAEIZZwDC0kqcye/zyw==
+	bh=UebHRUarGHmcmmMi9fO0DXwUFaZRNhx71IQvzZsjZmY=;
+	b=fq9OW0L+wyv8P9URYCL/SJCePhurdAUMqtMZLp5nbwdqJbYeBjMbVjBieOpXeTnQVmjp
+	 SG2X10TFeb765U+1o/ItISK4sQuHgQQfVy6qrabDfjty0ZPHLC1gBYc60NN6MriucolHD
+	 4dEPqhDDmxpFgo8SL0IFaEOfPR7eZrg9/Bda2QGBbx1lAox/Oq4TdKEeu7fEeS/zz3uZG
+	 AzCCdjhgKNLp+WVAMdsbVQVW3k+ptmFDZJsG8ND5MW1QhPxXBb53veET/7Nw6Ogd4Li94
+	 7mcX6+tTbXWWyMfQRr7ip2dvwpUY5Wugeb2iMWvB/711gYRAh22Pbhy1oGjHclDPilQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 26F631F00934;
+	by smtp.kernel.org (Postfix) with ESMTPS id E79D01F00ACA;
 	Thu, 31 Dec 2026 08:20:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798705245;
-	bh=7ou171bFnaezpMx9oAXDuJ7CHPPIvTLIlsyeQ0D/SCc=;
+	s=k20260515; t=1798705247;
+	bh=UebHRUarGHmcmmMi9fO0DXwUFaZRNhx71IQvzZsjZmY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kaGIXs1jQSstvNWLg21I1BvzMP37pNy75MTs2PVZUoxprxw93CAvtxrnzs/vlCxg5
-	 Q8ezx3QPun6hVZCh7CUntOsDBJdGGmw/qDLbbv+OIRGsWK28uFhvpj4vr/ssmT4mkF
-	 UwOq5jkkoJNQmrJVSguhPpCoc6o1BOs7LSIM2mtYrqh2n2nKLOjOFAYyuBza2GPkXw
-	 xCXBhf0ARilGXygiUiTEEcXft4EoEdMq3omuOSu6gePo/qSvhAYvBF7HBNcGRKpLEo
-	 J7HnIjPoqyZP57wwry2LHpOtL7YBigYkndYzi+6cTF0qSCZjZ5O7Jx7aL1mtvLYVpv
-	 gGQEWXOnRi9gQ==
+	b=kb+SW3qui/baog883tZNxXACkA8BbbiK/9AVlNxXoPzX0cv0sFVJrcr/lpspjRslZ
+	 PgIHGDUFVExkYkUoegOvrEA8y8Uz6cSMikfbsQ62tWMlsiqdYY2Koj5FONElRNejtz
+	 /htDmKurIk6IjVi7EV1ScjPphzamkw1SsJ2ihcvnM2nEnih392DtxB8dM1+N4IY7gQ
+	 9lvzCse+3prF8KjH9pP8ma3Fz1MdQqO8kKQ/zUtU9Fck3RAER3EIQaJINuBDwuBOTS
+	 dWdSrSHKjx4sIds/l3KJELLNftomzhjqVKDh3dygjSq9p6WctHPamQf8lC938WXwLi
+	 n7ivhhdO582sw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A7F2A58DD3;
-	Thu, 31 Dec 2026 08:20:43 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 773D658DDD;
+	Thu, 31 Dec 2026 08:20:44 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Thu, 31 Dec 2026 09:20:34 +0100
-Subject: [PATCH 05/11] ceph: keep the writeback counters off read-mostly
- cache lines
+Date: Thu, 31 Dec 2026 09:20:37 +0100
+Subject: [PATCH 08/11] ceph: check the lease of a dentry without d_lock
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-ceph-scalability-v1-5-75fc86bb7c08@clyso.com>
+Message-Id: <20261231-ceph-scalability-v1-8-75fc86bb7c08@clyso.com>
 References: <20261231-ceph-scalability-v1-0-75fc86bb7c08@clyso.com>
 In-Reply-To: <20261231-ceph-scalability-v1-0-75fc86bb7c08@clyso.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -92,11 +91,11 @@ To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798705239; l=2673;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798705239; l=12964;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=0eXDoRfOoEjQBFlzqODpwwD4CMktyImeU68JT019KYc=;
- b=b4u0mmvmnEhjehbUJog1eaq93po2gh6L+OGXFnRpbKCIhICUF22EODJxgbqAQL3GIMbudXs1m
- KP1xQBwRzkuBFkB7KIKwywyToQGR2VpWCisJurAykuwKALgOnrgQKHD
+ bh=lJGAwJHaMzeZDI+91fxO+y/fHopmi6l8f1hC5sxMqm4=;
+ b=Puy8m1W4ZphLvIzfsAIFXLpt7nmQ65Q+eIfbhEqjzBcWDlHnamEQbL7LSwK0cKUkMFg/QzDuM
+ xR34RoeOsVTDKpfT2WP6Q997XPps4XsSP1vv647BfN664e8dfOTPWJF
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
@@ -107,78 +106,361 @@ Content-Transfer-Encoding: 7bit
 
 From: Xiubo Li <xiubo.li@clyso.com>
 
-fsc->writeback_count changes for every request (and with fscache or
-encryption every folio) under writeback, and sat right behind fsc->mdsc,
-which nearly every operation reads.  mdsc->dirty_folios changes for every
-folio that gets dirty or clean, and shared its line with mdsc->stopping,
-the session array bounds and others that are read all the time.
-quotarealms_count, which every write reads, follows it.
+For each component of a path ceph_d_revalidate() takes the d_lock of the
+dentry to look for a lease of its own, then i_ceph_lock of the parent to
+check FILE_SHARED, and d_lock again to compare lease_shared_gen.  Threads
+that work below one directory all take the locks of that directory's
+dentry.
 
-Give both a line of their own, and start a new one for quotarealms_count.
-There is one fsc and one mdsc per mount, so the size does not matter.
+Look for the directory-wide lease first, and without a lock:
 
-Cached 4 KiB writes, one file per thread, 28 threads,
-latency in us, median of 5 runs, release kernel, cluster of three OSDs
-and one MDS in the same VM; "before" has the patches up to the
+- ceph_caps_issued_mask_fast() tells if FILE_SHARED is issued;
+
+- d_seq tells if the dentry has been moved while we compared its
+  lease_shared_gen with i_shared_gen of the parent;
+
+- __ceph_dentry_dir_lease_touch() has nothing to do if the dentry is on
+  the list of the directory-wide leases and marked as referenced.  The
+  mark is cleared by __dentry_leases_walk(), and the next lookup goes
+  the old way then and sets it again.
+
+Then look for a lease of the dentry itself without a lock.  That is what
+we get if other clients change the parent.  Its session, generation and
+end change together in __update_dentry_lease() only, and get a seqcount
+for that.  Everybody else ends the lease with a single store.
+
+In any other case, also if a lease of the dentry has to be renewed, do
+what we did before.  Free ceph_dentry_info after a grace period for that.
+It grows from 104 to 128 bytes.
+
+28 threads, latency in us, median of 5 runs, release kernel, cluster of
+three OSDs and one MDS in the same VM; "before" has the patches up to the
 previous one:
 
                     kops/s    p50   p90   p95   p99 p99.9 p99.99    max
-write, own   before   1910   15.0  15.6  16.1  20.7  22.8   60.9    392
-             after    1994   14.8  16.0  16.6  20.7  22.8   59.9   1008
+stat         before   1224   25.9  31.5  32.8  35.8  38.9   78.8    299
+             after   10758   2.43  3.33  3.65  4.48  8.58   10.2    467
+stat, deep   before   1128   25.6  33.8  36.9  44.0  54.3   77.8   1018
+             after    5247   5.18  7.04  7.68  9.34  12.4   14.8    449
+open, own    before    531   52.7  69.6  73.7  77.8  84.0    166    674
+             after     891   31.2  44.0  46.6  52.2  64.5   94.2    506
+open, shared before    551   49.7  67.6  72.7  77.8  84.0    126    368
+             after     888   31.2  44.0  46.6  52.2  64.0   87.0    365
+
+"stat" and "own" are of one file per thread, each in its own directory
+below a common one, "deep" of files in one directory five levels down,
+"shared" of files in one directory.
 
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- fs/ceph/mds_client.h |  6 ++++--
- fs/ceph/super.h      | 10 +++++++---
- 2 files changed, 11 insertions(+), 5 deletions(-)
+ fs/ceph/dir.c        | 120 +++++++++++++++++++++++++++++++++++++++++++++------
+ fs/ceph/file.c       |   2 +-
+ fs/ceph/inode.c      |  17 +++++---
+ fs/ceph/mds_client.c |   8 ++--
+ fs/ceph/super.h      |   3 ++
+ 5 files changed, 126 insertions(+), 24 deletions(-)
 
-diff --git a/fs/ceph/mds_client.h b/fs/ceph/mds_client.h
-index af261a4b4a3e..ee9ed23246b6 100644
---- a/fs/ceph/mds_client.h
-+++ b/fs/ceph/mds_client.h
-@@ -509,10 +509,12 @@ struct ceph_mds_client {
- 	atomic_t                stopping_blockers;
- 	struct completion	stopping_waiter;
+diff --git a/fs/ceph/dir.c b/fs/ceph/dir.c
+index 7d4e7794e18d..90b0f56d7425 100644
+--- a/fs/ceph/dir.c
++++ b/fs/ceph/dir.c
+@@ -48,8 +48,9 @@ static int ceph_d_init(struct dentry *dentry)
+ 	di->dentry = dentry;
+ 	di->lease_session = NULL;
+ 	di->time = jiffies;
+-	dentry->d_fsdata = di;
+ 	INIT_LIST_HEAD(&di->lease_list);
++	seqcount_spinlock_init(&di->lease_seqcount, &dentry->d_lock);
++	dentry->d_fsdata = di;
  
--	atomic64_t		dirty_folios;
-+	/* changed for every folio that gets dirty or clean */
-+	atomic64_t		dirty_folios ____cacheline_aligned_in_smp;
- 	wait_queue_head_t	flush_end_wq;
+ 	percpu_counter_inc(&mdsc->metric.total_dentries);
  
--	atomic64_t		quotarealms_count; /* # realms with quota */
-+	/* read by every write */
-+	atomic64_t		quotarealms_count ____cacheline_aligned_in_smp;
- 	/*
- 	 * We keep a list of inodes we don't see in the mountpoint but that we
- 	 * need to track quota realms.
-diff --git a/fs/ceph/super.h b/fs/ceph/super.h
-index 3eb052ac0423..f0890218b39b 100644
---- a/fs/ceph/super.h
-+++ b/fs/ceph/super.h
-@@ -166,9 +166,6 @@ struct ceph_fs_client {
+@@ -862,7 +863,8 @@ static struct dentry *ceph_lookup(struct inode *dir, struct dentry *dentry,
+ 			      ceph_vinop(dir));
+ 			if (d_unhashed(dentry))
+ 				d_add(dentry, NULL);
+-			di->lease_shared_gen = atomic_read(&ci->i_shared_gen);
++			WRITE_ONCE(di->lease_shared_gen,
++				   atomic_read(&ci->i_shared_gen));
+ 			return NULL;
+ 		}
+ 		spin_unlock(&ci->i_ceph_lock);
+@@ -1599,8 +1601,8 @@ static void __dentry_dir_lease_touch(struct ceph_mds_client* mdsc,
+ 				     struct ceph_dentry_info *di)
+ {
+ 	di->flags &= ~(CEPH_DENTRY_LEASE_LIST | CEPH_DENTRY_REFERENCED);
+-	di->lease_gen = 0;
+-	di->time = jiffies;
++	WRITE_ONCE(di->lease_gen, 0);
++	WRITE_ONCE(di->time, jiffies);
+ 	list_move_tail(&di->lease_list, &mdsc->dentry_dir_leases);
+ }
  
- 	struct ceph_mds_client *mdsc;
+@@ -1801,7 +1803,7 @@ static enum lease_check_result __dir_lease_check(const struct dentry *dentry,
+ 		    (di->flags & CEPH_DENTRY_REFERENCED))
+ 			return TOUCH;
+ 		/* invalidate dir lease */
+-		di->lease_shared_gen = 0;
++		WRITE_ONCE(di->lease_shared_gen, 0);
+ 	}
+ 	return DELETE;
+ }
+@@ -1850,8 +1852,8 @@ void ceph_invalidate_dentry_lease(struct dentry *dentry)
+ {
+ 	struct ceph_dentry_info *di = ceph_dentry(dentry);
+ 	spin_lock(&dentry->d_lock);
+-	di->time = jiffies;
+-	di->lease_shared_gen = 0;
++	WRITE_ONCE(di->time, jiffies);
++	WRITE_ONCE(di->lease_shared_gen, 0);
+ 	di->flags &= ~CEPH_DENTRY_PRIMARY_LINK;
+ 	__dentry_lease_unlist(di);
+ 	spin_unlock(&dentry->d_lock);
+@@ -1881,10 +1883,46 @@ static bool __dentry_lease_is_valid(struct ceph_dentry_info *di)
+ 		    time_before(jiffies, di->time))
+ 			return true;
+ 	}
+-	di->lease_gen = 0;
++	WRITE_ONCE(di->lease_gen, 0);
+ 	return false;
+ }
  
--	atomic_long_t writeback_count;
--	bool write_congested;
--
- 	struct workqueue_struct *inode_wq;
- 	struct workqueue_struct *cap_wq;
++/*
++ * Check without d_lock if the lease of a dentry is valid.
++ *
++ * False means nothing: the caller has to look with d_lock held.  That is so
++ * as well if the lease has to be renewed.
++ */
++static bool dentry_lease_is_valid_fast(struct dentry *dentry)
++{
++	struct ceph_mds_session *session;
++	struct ceph_dentry_info *di;
++	unsigned long renew_after;
++	unsigned int seq;
++	bool valid = false;
++
++	/* di and the session are not freed before rcu_read_unlock() */
++	rcu_read_lock();
++	di = READ_ONCE(dentry->d_fsdata);
++	if (!di)
++		goto out;
++
++	seq = raw_seqcount_begin(&di->lease_seqcount);
++	session = READ_ONCE(di->lease_session);
++	if (!session)
++		goto out;
++
++	renew_after = READ_ONCE(di->lease_renew_after);
++	valid = READ_ONCE(di->lease_gen) == atomic_read(&session->s_cap_gen) &&
++		time_before(jiffies, READ_ONCE(session->s_cap_ttl)) &&
++		time_before(jiffies, READ_ONCE(di->time)) &&
++		!(renew_after && time_after(jiffies, renew_after)) &&
++		!read_seqcount_retry(&di->lease_seqcount, seq);
++out:
++	rcu_read_unlock();
++	return valid;
++}
++
+ static int dentry_lease_is_valid(struct dentry *dentry, unsigned int flags)
+ {
+ 	struct ceph_dentry_info *di;
+@@ -1911,7 +1949,7 @@ static int dentry_lease_is_valid(struct dentry *dentry, unsigned int flags)
+ 			} else {
+ 				session = ceph_get_mds_session(di->lease_session);
+ 				seq = di->lease_seq;
+-				di->lease_renew_after = 0;
++				WRITE_ONCE(di->lease_renew_after, 0);
+ 				di->lease_renew_from = jiffies;
+ 			}
+ 		}
+@@ -1955,7 +1993,62 @@ static int __dir_lease_try_check(const struct dentry *dentry)
+ 	}
  
-@@ -193,6 +190,13 @@ struct ceph_fs_client {
- #ifdef CONFIG_FS_ENCRYPTION
- 	struct fscrypt_dummy_policy fsc_dummy_enc_policy;
- #endif
+ 	if (!valid)
+-		di->lease_shared_gen = 0;
++		WRITE_ONCE(di->lease_shared_gen, 0);
++	return valid;
++}
++
++/*
++ * Check without any lock if the directory-wide lease of a dentry is valid.
++ *
++ * False means nothing: the caller has to look with the locks held.  That is
++ * so as well if __ceph_dentry_dir_lease_touch() had something to do.
++ */
++static bool dir_lease_is_valid_fast(struct inode *dir, struct dentry *dentry)
++{
++	struct ceph_inode_info *ci = ceph_inode(dir);
++	const unsigned long mask = CEPH_DENTRY_REFERENCED |
++		CEPH_DENTRY_LEASE_LIST | CEPH_DENTRY_SHRINK_LIST;
++	struct ceph_dentry_info *di;
++	unsigned long renew_after;
++	unsigned int seq;
++	int shared_gen;
++	bool valid = false;
++
++	/* __ceph_touch_fmode() has to put the inode on a delay list */
++	if (list_empty_careful(&ci->i_cap_delay_list))
++		return false;
++
++	rcu_read_lock();
++	seq = raw_seqcount_begin(&dentry->d_seq);
++	di = READ_ONCE(dentry->d_fsdata);
++	if (!di || (READ_ONCE(di->flags) & mask) != CEPH_DENTRY_REFERENCED ||
++	    list_empty(&di->lease_list))
++		goto out;
++
++	/* dentry_lease_is_valid() has to renew the lease of the dentry */
++	renew_after = READ_ONCE(di->lease_renew_after);
++	if (renew_after && time_after(jiffies, renew_after) &&
++	    time_before(jiffies, READ_ONCE(di->time)))
++		goto out;
 +
 +	/*
-+	 * Changed for every folio or request under writeback: keep them
-+	 * off the lines of the members above, which every call reads.
++	 * i_shared_gen goes up before FILE_SHARED is published again, so
++	 * if it was lost and is back we see the new value.
 +	 */
-+	atomic_long_t writeback_count ____cacheline_aligned_in_smp;
-+	bool write_congested;
- };
++	if (!ceph_caps_issued_mask_fast(ci, CEPH_CAP_FILE_SHARED))
++		goto out;
++	smp_rmb();	/* pairs with __ceph_publish_auth_cap() */
++	shared_gen = atomic_read(&ci->i_shared_gen);
++
++	/* a dentry that moves gets the i_shared_gen of its new parent */
++	valid = READ_ONCE(di->lease_shared_gen) == shared_gen &&
++		d_inode_rcu(READ_ONCE(dentry->d_parent)) == dir &&
++		!read_seqcount_retry(&dentry->d_seq, seq);
++out:
++	rcu_read_unlock();
++
++	if (valid && READ_ONCE(ci->i_last_rd) != jiffies)
++		WRITE_ONCE(ci->i_last_rd, jiffies);
+ 	return valid;
+ }
+ 
+@@ -2084,7 +2177,10 @@ static int ceph_d_revalidate(struct inode *dir, const struct qstr *name,
+ 		/* the .snap dentry itself */
+ 		valid = 1;
+ 	} else {
+-		valid = dentry_lease_is_valid(dentry, flags);
++		valid = dir_lease_is_valid_fast(dir, dentry) ||
++			dentry_lease_is_valid_fast(dentry);
++		if (!valid)
++			valid = dentry_lease_is_valid(dentry, flags);
+ 		if (valid == -ECHILD)
+ 			return valid;
+ 		if (valid || dir_lease_is_valid(dir, dentry, mdsc)) {
+@@ -2192,7 +2288,7 @@ static void ceph_d_release(struct dentry *dentry)
+ 	spin_unlock(&dentry->d_lock);
+ 
+ 	ceph_put_mds_session(di->lease_session);
+-	kmem_cache_free(ceph_dentry_cachep, di);
++	kfree_rcu(di, rcu);	/* dir_lease_is_valid_fast() */
+ }
  
  /*
+diff --git a/fs/ceph/file.c b/fs/ceph/file.c
+index 98ccdf02e176..bc3f6654ffca 100644
+--- a/fs/ceph/file.c
++++ b/fs/ceph/file.c
+@@ -551,7 +551,7 @@ static int try_prep_async_create(struct inode *dir, struct dentry *dentry,
+ 		if (!__ceph_dir_is_complete(ci))
+ 			goto no_async;
+ 		spin_lock(&dentry->d_lock);
+-		di->lease_shared_gen = atomic_read(&ci->i_shared_gen);
++		WRITE_ONCE(di->lease_shared_gen, atomic_read(&ci->i_shared_gen));
+ 		spin_unlock(&dentry->d_lock);
+ 	} else if (atomic_read(&ci->i_shared_gen) !=
+ 		   READ_ONCE(di->lease_shared_gen)) {
+diff --git a/fs/ceph/inode.c b/fs/ceph/inode.c
+index c15612eef2c4..7d2d2590408b 100644
+--- a/fs/ceph/inode.c
++++ b/fs/ceph/inode.c
+@@ -1522,7 +1522,8 @@ static void __update_dentry_lease(struct inode *dir, struct dentry *dentry,
+ 	else
+ 		di->flags &= ~CEPH_DENTRY_PRIMARY_LINK;
+ 
+-	di->lease_shared_gen = atomic_read(&ceph_inode(dir)->i_shared_gen);
++	WRITE_ONCE(di->lease_shared_gen,
++		   atomic_read(&ceph_inode(dir)->i_shared_gen));
+ 	if (!(mask & CEPH_LEASE_VALID)) {
+ 		__ceph_dentry_dir_lease_touch(di);
+ 		return;
+@@ -1532,18 +1533,20 @@ static void __update_dentry_lease(struct inode *dir, struct dentry *dentry,
+ 	    time_before(ttl, di->time))
+ 		return;  /* we already have a newer lease. */
+ 
++	write_seqcount_begin(&di->lease_seqcount);
+ 	if (di->lease_session && di->lease_session != session) {
+ 		*old_lease_session = di->lease_session;
+ 		di->lease_session = NULL;
+ 	}
+ 
+ 	if (!di->lease_session)
+-		di->lease_session = ceph_get_mds_session(session);
+-	di->lease_gen = atomic_read(&session->s_cap_gen);
++		WRITE_ONCE(di->lease_session, ceph_get_mds_session(session));
++	WRITE_ONCE(di->lease_gen, atomic_read(&session->s_cap_gen));
+ 	di->lease_seq = le32_to_cpu(lease->seq);
+-	di->lease_renew_after = half_ttl;
++	WRITE_ONCE(di->lease_renew_after, half_ttl);
+ 	di->lease_renew_from = 0;
+-	di->time = ttl;
++	WRITE_ONCE(di->time, ttl);
++	write_seqcount_end(&di->lease_seqcount);
+ 
+ 	__ceph_dentry_lease_touch(di);
+ }
+@@ -1630,8 +1633,8 @@ static int splice_dentry(struct dentry **pdn, struct inode *in)
+ 
+ 			realdn->d_op->d_prune(realdn);
+ 
+-			di->time = jiffies;
+-			di->lease_shared_gen = 0;
++			WRITE_ONCE(di->time, jiffies);
++			WRITE_ONCE(di->lease_shared_gen, 0);
+ 			di->offset = 0;
+ 
+ 			spin_unlock(&realdn->d_lock);
+diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
+index 6b9af9f29e7a..64f1ebffe30c 100644
+--- a/fs/ceph/mds_client.c
++++ b/fs/ceph/mds_client.c
+@@ -6286,7 +6286,7 @@ void __ceph_mdsc_drop_dentry_lease(struct dentry *dentry)
+ 	struct ceph_dentry_info *di = ceph_dentry(dentry);
+ 
+ 	ceph_put_mds_session(di->lease_session);
+-	di->lease_session = NULL;
++	WRITE_ONCE(di->lease_session, NULL);
+ }
+ 
+ static void handle_lease(struct ceph_mds_client *mdsc,
+@@ -6366,9 +6366,9 @@ static void handle_lease(struct ceph_mds_client *mdsc,
+ 				msecs_to_jiffies(le32_to_cpu(h->duration_ms));
+ 
+ 			di->lease_seq = seq;
+-			di->time = di->lease_renew_from + duration;
+-			di->lease_renew_after = di->lease_renew_from +
+-				(duration >> 1);
++			WRITE_ONCE(di->time, di->lease_renew_from + duration);
++			WRITE_ONCE(di->lease_renew_after,
++				   di->lease_renew_from + (duration >> 1));
+ 			di->lease_renew_from = 0;
+ 		}
+ 		break;
+diff --git a/fs/ceph/super.h b/fs/ceph/super.h
+index abffa1caf799..13fa86d17605 100644
+--- a/fs/ceph/super.h
++++ b/fs/ceph/super.h
+@@ -364,6 +364,9 @@ struct ceph_dentry_info {
+ 	unsigned long lease_renew_after, lease_renew_from;
+ 	unsigned long time;
+ 	u64 offset;
++	/* for a change of lease_session, lease_gen and time together */
++	seqcount_spinlock_t lease_seqcount;
++	struct rcu_head rcu;
+ };
+ 
+ #define CEPH_DENTRY_REFERENCED		(1 << 0)
 
 -- 
 2.53.0
