@@ -1,80 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798702375;
-	b=W3cjgVl8m5mmmcKXi6QXj45FmN4Lrq+Xe41NuMvMDSJSVTpszBbwJGg9ib2Uor2lBWLS
-	 h3MtTH4alFZodzURZMStezgnmWAbWRQqcdsOFsmEK7xXA3GwWi32BXuz+QgW0+tvcOO2L
-	 4dNLHYaIwjXPWSTT1vh60TbBd1Xf9oVWvElxwfc96zecgpu0H+HmJw7G5sM174uL6ziaD
-	 UdA3epCLHIoeJl7QlmJ7G5JmFoqrG5qhqbTlybYso9kCOcMT3AajspPixQT4dQM9+l20r
-	 2Hh4PvpDPCMhgQiDSz6aqYja9eoR++45ugwzQjuE06PyCIo94SZmR01Id0g+lf7isjA==
+	t=1798702404;
+	b=b/9UPb6ttcxrJEEjVO6TPmwPuZd7lIuSKxIudjs8rYn0tqj13rQRuu+dcOJSI8j+8N3J
+	 /jrE3jeoUwBmJrfI1GFKWF4zpGW5i6ZqxH5MjVKTy1ZSkY4nqTqdyIW2rxNlbe2nnZWE7
+	 eBGfAAl4dg6FQMKSeHl4yRiS9tGBt50tMV4IDRo4buDLMNASHQ8HRnOM9WkUgvOHxzbUO
+	 jA/oDJr90gRIYyo762GAb6asFEk4Az1Hs2WUYkwp0WuEpR77vILADGZy8xF5KB4nE8Ox5
+	 Q77CytPYvBXklZJKjJtjArC2F4T39LUR1KolTiyGJ7I/8mrsz2UCDJJSbYSZAGPCDow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798702375;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=fPo9LpkDvbhY8m/pwV4nRdCMSD2npNa4eVQOd5R3Okw=;
-	b=E9q0c8zb01khWC65P7iReDL8AGi5TykhoMfBjVme3PgDYCTrRFqd5mPG1dzoZI1O+h7x
-	 5n43jnAECGmWWLhrIANIoJgBcKlZnYXI9VUu5l0tRcnzLkdl1BT6Pg30b++LlzY9H6ftr
-	 lGaUhQQ1ZfFXsXrpp4Sz0dXO/qPCvHyFoIT4TiOzTUfCsAjf5QDltEUf6ubsqeLSmwtIR
-	 AELyxfcZNlfrV8tKl56bkrObPM6wcBvszIgXYGt036zPf3HFZBmgFRxzOMpN8afYhgbMW
-	 lwBSEQgrC4XJJfOqAwZYMd4W2TBu6rd7eNVhEzwCbbeKFXpBFp7OOxV+8lrZ7wJgTeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798702404;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ezSjy4a/FWvfy3WMILSDpE/FvHtZw6l0lHuqRQMJ3Os=;
+	b=Tu5ZSDQFYKK8d6oimegkMQBp1TRXLOF4EOLiUxkSn/CuuytfkPlZRMn/naf5x5AL2yDD
+	 fZmjEKvQTiExRnTEZEL8d70tsELm9LoYJ4Ar5qv2DzHBoWmuCo+auVYhbNNkMNaiJy7FL
+	 25TYoghR74/8tmJt0rDZs//AP+3LSP6JCKWTUGeT4iYi4nNHmbtreHoziWltmGNW8Kdar
+	 lUrSKlnf6wUEIRcJZGh8hpb8jVurgokmkEgqpg3gzh59Nxu8fln/RwSKKarUF5Omm6YOQ
+	 VzVI8VMQYFlGDIl2/HKEZVzxUmrWS4HQbM2IU9XcG5VuX9H0HzxwwJZRsqeVNdtWyQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gNXp1Uks;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DWlxL9wy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F763606A31F;
-	Thu, 31 Dec 2026 07:32:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F763606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78064606A31F;
+	Thu, 31 Dec 2026 07:33:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gNXp1Uks
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798702375; x=1830238375;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=fPo9LpkDvbhY8m/pwV4nRdCMSD2npNa4eVQOd5R3Okw=;
-  b=gNXp1UksvFkSjqmpJuPclBn56+4qkFy4M+U1+hBeALSGUM765oD+iPYM
-   KYq+4i8f4yemKGv7kDu1ldTIhKdVbkC0HfJfZkmzK+eaoCvNU40pV3CI9
-   tYl/5Yr8k7ApIhfqGOPH1JWLz5GWv9pJwfIioxP6kUMu/GPFV2AtcOeSY
-   dOBKOuANkTwYK9Prz7RpcPJQ5xZiqbpMswucPUNIqIOOj+zgnRmDKl672
-   PJhcTPS9E4x08t7BJ3S96Jg+9gkup1pVyXnTIlzknlQuWpe+9fNzP4Ft2
-   iAXOBnTawBsrwow++ZHxMtLGOU6ra684FL7NOUyrwxtCuO+lnkpW45r0J
-   Q==;
-X-CSE-ConnectionGUID: FtZZqxMFSqmqFNLBUQujlQ==
-X-CSE-MsgGUID: FcizibIEROO1HL9MniN1WQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7613827"
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7613827"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 23:32:49 -0800
-X-CSE-ConnectionGUID: vfGBibsdT1mtBoR8EewwCA==
-X-CSE-MsgGUID: LG8M4gyrQHuigMhq/Rj6KA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="18034450"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.244.114])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 23:32:46 -0800
-Date: Thu, 31 Dec 2026 09:32:43 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: KhaiWenTan <khai.wen.tan@linux.intel.com>
-Cc: Rodolfo Giometti <giometti@enneenne.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Thomas Gleixner <tglx@kernel.org>, david.zage@intel.com,
-	weifeng.voon@intel.com, hong.aun.looi@intel.com,
-	christopher.s.hall@intel.com, khai.wen.tan@intel.com,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 2/7] pps: generators: reject opens and report a hangup
- after removal
-Message-ID: <azYFG8pRFe4uJ-QK@ashevche-desk.local>
-References: <20261231153637.3736847-1-khai.wen.tan@linux.intel.com>
- <20261231153637.3736847-3-khai.wen.tan@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DWlxL9wy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A3D81F000DA;
+	Thu, 31 Dec 2026 07:33:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798702404;
+	bh=ezSjy4a/FWvfy3WMILSDpE/FvHtZw6l0lHuqRQMJ3Os=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DWlxL9wyGIFI1ER52M6R+A30PDRGFrymBZ29lemg3/T8o1XXe/h4zjx9+PuPf0GZL
+	 6Tk8+ahQIxYxnMPzkKeAuYG1os1qix8151p2LqRCLuAcCfQld7QawgzbPY822RVZ3N
+	 ZRG80TZFJ12RR5YwQEwXobz6xNovKCUpFDWrgEAZ7tu+4usc/ffNJKlq7v0sPagTga
+	 j4mEaHvWdMg02RVaai6gEFiqz6seqhSrc9IGtr4hex/J9EGq1dJxWHgngrPKNKNB4M
+	 NXOtRapeox9xoWV7vqekgWtMVI5BRyKSdY6iisj7rizVC1XYExltEghNc9q37R7wQT
+	 yE9Ix2Bnvrs4g==
+Date: Thu, 31 Dec 2026 08:33:20 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Ye He <ye.he@amlogic.com>
+Cc: Marcel Holtmann <marcel@holtmann.org>, 
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 4/5] dt-bindings: net: bluetooth: Add Amlogic w165s1-bt
+ binding
+Message-ID: <20261231-neon-upbeat-bandicoot-a1dd4e@quoll>
+References: <20261230-bt-aml-w165s1-full-v1-0-1d9da20034c4@amlogic.com>
+ <20261230-bt-aml-w165s1-full-v1-4-1d9da20034c4@amlogic.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,37 +60,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261231153637.3736847-3-khai.wen.tan@linux.intel.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <20261230-bt-aml-w165s1-full-v1-4-1d9da20034c4@amlogic.com>
 
-On Thu, Dec 31, 2026 at 11:36:12PM +0800, KhaiWenTan wrote:
+On Wed, Dec 30, 2026 at 05:43:56PM +0800, Ye He wrote:
+> Add the Bluetooth device binding for the Amlogic w165s1-bt
+> wireless chip under the Amlogic Bluetooth bindings.
 > 
-> Keep /dev/pps-genN open while unbinding the generator driver. After
-> unbind, poll() still reports the descriptor as readable even though
-> PPS_GEN_FETCHEVENT now returns -ENODEV.
+> Signed-off-by: Ye He <ye.he@amlogic.com>
+> ---
+
+A nit, subject: drop second/last, redundant "bindings". The
+"dt-bindings" prefix is already stating that these are bindings.
+See also:
+https://elixir.bootlin.com/linux/v7.1-rc7/source/Documentation/devicetree/bindings/submitting-patches.rst#L23
+
+>  Documentation/devicetree/bindings/net/bluetooth/amlogic,w155s2-bt.yaml | 1 +
+>  1 file changed, 1 insertion(+)
 > 
-> An open() racing with unbind can also reach the driver's open callback
-> after the source has been invalidated. It succeeds but returns a file
-> descriptor on which generator ioctls fail with -ENODEV.
-> 
-> Check the source under info_lock in open() and return -ENODEV if it
-> is already gone. Report EPOLLHUP | EPOLLERR from poll() when the
-> source is no longer available.
+> diff --git a/Documentation/devicetree/bindings/net/bluetooth/amlogic,w155s2-bt.yaml b/Documentation/devicetree/bindings/net/bluetooth/amlogic,w155s2-bt.yaml
+> index 6fd7557039d22eb3dbd2efd3b5ca5c59aef55d32..39f5f09adc2061f24a22d51e7a45b490d38a5445 100644
+> --- a/Documentation/devicetree/bindings/net/bluetooth/amlogic,w155s2-bt.yaml
+> +++ b/Documentation/devicetree/bindings/net/bluetooth/amlogic,w155s2-bt.yaml
+> @@ -26,6 +26,7 @@ properties:
+>        - enum:
+>            - amlogic,w155s2-bt
+>            - amlogic,w265s2-bt
+> +          - amlogic,w165s1-bt
 
-...
+Why random order?
 
-> +	guard(mutex)(&pps_gen->info_lock);
+>  
+>    clocks:
 
-Same here, please add a blank line.
-
-> +	if (!pps_gen->info)
-> +		return -ENODEV;
-
--- 
-With Best Regards,
-Andy Shevchenko
-
+Best regards,
+Krzysztof
 
