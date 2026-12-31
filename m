@@ -1,94 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.105.43.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798741582;
-	b=HvNYK2T+fm65mWJ2r3O1OgPNC+JXyFAIx1Et+V3a0AgDqNgIVsaoVYWzHk4Xkdq5GX/5
-	 EKiKG5Qj6rED6iSWqE6IHraEqZr/SJZFhdiqssSL2Nt3M8tHHSKLMf+nHwRbrIA7TeDVe
-	 aHcscqSGjayeSJP10yUr8IkvYtImke42jAntApR9zsJn89A2BLa/g0MVaPNbLtUqTc1qp
-	 tHTli9KM8sXCVPqHAjVroWX8GfPdbSNGirYrzf4KP+LA9AmqZ9DVWwLw0c+6PLSaakgCz
-	 7Mi96wWxp7UXTC1zebl+pf6zihrzC1Am4tJYAdYC5FvoR0kfN6OZoUTxOgzV9G5UeDg==
+	t=1798741600;
+	b=YZKKEbGZNa6TCug9woVamBOEIrkyq1mVsKM2VBjCRZYMpXfa/5yuZQEzrUznjQMzTNyM
+	 KUCq1K98lCAbzAFLps+Z07hH+M6ByFgba6JaFfHr4lDc3u5giz25KLRRVsQazEWzz6loY
+	 1Mncnjf99KpmET+HEAYgbnvLAFNkO6XHgY5ffmhNmnUPi1jbK4JgIWQWHCm/M7fD1sU2g
+	 p1gr/9AhzTCND/XBJSovWP+NIwAnnKUfi6SVDNIIXW08iAQ/Cvgn5YM5nQ5ZhcOv6CDbS
+	 Lr/K3d7JmlF7GxMzIVYd0+Q8t2/k1Ejjbnm0qVDLZoVmFSc+DsM6s06W4SB34TwzHxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798741582;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=mUmPv9RpgquSRfcegwElo9eu4r9i0W9dq67XOL73J+o=;
-	b=rSReLmqoMa2SoxPYKdKmMdK2VxTme8FPvTYRWhNstCFDpdLGxh1Ned6qXv6C03z2RTJZ
-	 tdNYpWXYGtx7mf2GK0jn09O74FvNwS+wS3QhD8FlmgtWSfNPn5FHIXJKFip0LvBIL5R5l
-	 roVfxDeiiqX+lrrLuiqMqq42btkmXQa9OOEYh+usdwLQKYxVpGjUQwWVKFmCzLvgG0Wms
-	 5CRZ4ScOq+XalRIgoY9xIaWLKa5kIdhqY1VWHcmZDT5FQC9XhhiOXqH8VeuD9iYw1YSvj
-	 m3e6BLdAVt3TGcUZ9VMz3TPSqwIWEiKnR/gkt2zvR+KlaghHb/KA0B7xPm1C+ixCb2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798741600;
+	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:Date:From:
+	 Subject:To:Cc:Message-Id:In-Reply-To:References:X-Mailer:MIME-Version:
+	 Content-Type:x-ovh-tracer-id:X-VR-SPAMSTATE:X-VR-SPAMSCORE:
+	 X-VR-SPAMCAUSE:DKIM-Signature;
+	bh=BNqWuNMS8F+WZ0zS+uZlYfUjhMVr9KqXpzjuWE8QDtQ=;
+	b=cGFyDpTqF8uR9LP4HOXGIXUcJQXqRLd7iFz0mL2qOWLfFQ4u+e1goWDSrzNI9Tgsu94T
+	 aTPA8oopXHtleDGcJbLxBrhwL/PTWVE4SSPK6TL2QtJ2OtJpmSaWky57XWjL+z+3QZmxK
+	 qc5FUjyxth4dpuHQMMJvFsiCqAYkuR8H5TZj8syL1lByVfhmZ7SSliJw5gp2WlbewXDrr
+	 xtPkVU9EXbDEUJeUr+7L+hVuhwvXlFsFqw9TApSPlWZvtkM/msw1XfCgYbRoKTE+baNIU
+	 jMHnuUFIE3wGYP6/NdUJKqzQx0d/UdlhSFzd69/mia0U5YrKvL5FJJBrkHlSQjbPivg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lteKrsjv;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=axos-project.com;
+	spf=pass smtp.mailfrom=axos-project.com;
+	arc=none smtp.remote-ip=46.105.43.131
+Received: from 7.mo581.mail-out.ovh.net (7.mo581.mail-out.ovh.net [46.105.43.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A701606A68C
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 18:26:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A701606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lteKrsjv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798741581; x=1830277581;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=mUmPv9RpgquSRfcegwElo9eu4r9i0W9dq67XOL73J+o=;
-  b=lteKrsjvD2rp/GcurIF2JNPpQnGstXRhScW4SLaW/8cXmbpz+LT6TKhi
-   RSOgVphLFTR3Hw9WYAIBHdrwemdxuvDCY9Ta39qMD3VvHyCGAXP8iQzvO
-   H7mErN0GDl94Tg3xF7U6WYwd8nMZrSng1rpPn5PbvoOU6xWjZmOFDo4FS
-   xS7e1XgPstcN5SFG9euF/PTBxECvl3gZz+jl8msdBigk2uPux0LxAFKt6
-   0KqcEjw20ZctW/DXnJwsHARFaZWEVh4T07N7inoLm9xlW+NzICYEEbEY7
-   6dqdoqJ9upBdV1QjA+/8dHFgJeMUsVc9nJJf9PU+TuFO2VweK8LwUB6sR
-   g==;
-X-CSE-ConnectionGUID: 8CZAmr9lRb2PuWziIaxgmA==
-X-CSE-MsgGUID: SBq/HT+7RHOHdgOq3N6RrQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7560559"
-X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="7560559"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 10:26:21 -0800
-X-CSE-ConnectionGUID: oKCDvFPNT6udSVRCyzR1KQ==
-X-CSE-MsgGUID: g+h8q1aPTbSRv9c4bhG5Ng==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="20863612"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa008.fm.intel.com with ESMTP; 31 Dec 2026 10:26:16 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjKqs-000000000Xb-3FQj;
-	Thu, 31 Dec 2026 18:26:14 +0000
-Date: Thu, 31 Dec 2026 19:25:22 +0100
-From: kernel test robot <lkp@intel.com>
-To: David Laight <david.laight.linux@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Chuck Lever <chuck.lever@oracle.com>,
-	Daniel Thompson <danielt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jason Wessel <jason.wessel@windriver.com>,
-	Jeff Layton <jlayton@kernel.org>, Jiri Slaby <jirislaby@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	linux-kernel@vger.kernel.org, Mark Rutland <mark.rutland@arm.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	"Paul E . McKenney" <paulmck@kernel.org>,
-	Puranjay Mohan <puranjay@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Yury Norov <ynorov@nvidia.com>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	David Laight <david.laight.linux@gmail.com>
-Subject: Re: [PATCH next 11/11] tracing: Remove trace_printk.h from kernel.h
-Message-ID: <20261231191509.fIqhlpxI-lkp@intel.com>
-References: <20261231105725.293069-12-david.laight.linux@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4EC2606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 18:26:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4EC2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axos-project.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axos-project.com
+Received: from director6.ghost.mail-out.ovh.net (unknown [10.109.231.181])
+	by mo581.mail-out.ovh.net (Postfix) with ESMTP id 4k0b4S16pkz5xWM
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 18:26:32 +0000 (UTC)
+Received: from ghost-submission-5ff4cb4fd7-q6slb (unknown [10.108.54.171])
+	by director6.ghost.mail-out.ovh.net (Postfix) with ESMTPS id 1AA0980191;
+	Thu, 31 Dec 2026 18:26:31 +0000 (UTC)
+Received: from axos-project.com ([37.59.142.114])
+	by ghost-submission-5ff4cb4fd7-q6slb with ESMTPSA
+	id HBMXMFaeNms/HQUAmCtBqA
+	(envelope-from <ardox@axos-project.com>); Thu, 31 Dec 2026 18:26:31 +0000
+Authentication-Results:garm.ovh; auth=pass (GARM-114S0084696b617-b1f2-496f-9527-4ea58e4fbfcf,
+                    E1AFDC45E35E22F67BE3F86402259F9F462CD13C) smtp.auth=ardox@axos-project.com
+X-OVh-ClientIp:78.123.62.154
+Date: Thu, 31 Dec 2026 19:26:46 +0100
+From: ardox@axos-project.com
+Subject: Re: [PATCH v3 0/4] HID/IIO: Support Shinetech ASUS HPD sensor and
+ harden hid-sensor-prox
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	linux-input@vger.kernel.org, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Message-Id: <MW9XQT.20S3C8NF0LGU1@axos-project.com>
+In-Reply-To: <20261231131900.381a36ca@jic23-hlaptop>
+References: <20261230133840.35156-1-ardox@axos-project.com>
+	<20261231131900.381a36ca@jic23-hlaptop>
+X-Mailer: org.gnome.Geary/46.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,84 +67,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261231105725.293069-12-david.laight.linux@gmail.com>
-
-Hi David,
-
-kernel test robot noticed the following build errors:
-
-[auto build test ERROR on cel/nfsd-next]
-[also build test ERROR on cel/nfsd-testing trondmy-nfs/linux-next rcu/rcu/dev v7.4]
-[cannot apply to next-20261229 trace/for-next akpm-mm/mm-everything tty/tty-testing tty/tty-next tty/tty-linus akpm-mm/mm-nonmm-unstable linus/master next-20261229]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/David-Laight/tracing-Fix-nested-includes-in-trace_printk-h/20261231-105715
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/cel/linux nfsd-next
-patch link:    https://lore.kernel.org/r/20261231105725.293069-12-david.laight.linux%40gmail.com
-patch subject: [PATCH next 11/11] tracing: Remove trace_printk.h from kernel.h
-config: powerpc64-randconfig-2200-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231191509.fIqhlpxI-lkp@intel.com/config)
-compiler: powerpc64-linux-gcc (GCC) 10.5.0
-smatch: v0.5.0-9187-g5189e3fb
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231191509.fIqhlpxI-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261231191509.fIqhlpxI-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   arch/powerpc/xmon/xmon.c: In function 'xmon_core':
->> arch/powerpc/xmon/xmon.c:498:21: error: implicit declaration of function 'tracing_is_on' [-Werror=implicit-function-declaration]
-     498 |   tracing_enabled = tracing_is_on();
-         |                     ^~~~~~~~~~~~~
->> arch/powerpc/xmon/xmon.c:499:3: error: implicit declaration of function 'tracing_off' [-Werror=implicit-function-declaration]
-     499 |   tracing_off();
-         |   ^~~~~~~~~~~
-   arch/powerpc/xmon/xmon.c: In function 'cmds':
->> arch/powerpc/xmon/xmon.c:1110:5: error: implicit declaration of function 'tracing_on' [-Werror=implicit-function-declaration]
-    1110 |     tracing_on();
-         |     ^~~~~~~~~~
-   arch/powerpc/xmon/xmon.c: In function 'dump_tracing':
->> arch/powerpc/xmon/xmon.c:2584:3: error: implicit declaration of function 'ftrace_dump' [-Werror=implicit-function-declaration]
-    2584 |   ftrace_dump(DUMP_ORIG);
-         |   ^~~~~~~~~~~
->> arch/powerpc/xmon/xmon.c:2584:15: error: 'DUMP_ORIG' undeclared (first use in this function)
-    2584 |   ftrace_dump(DUMP_ORIG);
-         |               ^~~~~~~~~
-   arch/powerpc/xmon/xmon.c:2584:15: note: each undeclared identifier is reported only once for each function it appears in
->> arch/powerpc/xmon/xmon.c:2586:15: error: 'DUMP_ALL' undeclared (first use in this function)
-    2586 |   ftrace_dump(DUMP_ALL);
-         |               ^~~~~~~~
-   cc1: some warnings being treated as errors
+Content-Type: text/plain; charset=us-ascii; format=flowed
+x-ovh-tracer-id: 11409869659815078460
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTEtvDm7JD1cEPJvkxWodUGlyehI6HrYrz7XkH7TGqbdO8J2sQIdyXnMRbrh/+LdXN+0hwHVR3Rj2Z7RHc7gWqIYRAqDwZJg44/w+43HS811LtJ5DgdbSJazzgK7JSf+rojVnFr1oGmtYvDrCl+GuUGUooOh2mY7iNVKptPCkYpXr8iL4q8AUl77I8YHf0uV/h/46qEDPN3GM9rpIKcZqr8/7HMjU7wDJ1mNLbucCqb2xhhYb3/0lkRAXwHKtgxkOqE7hJ+E20V0NzuTb8B7LZB9rKBOt1dRbe+4oEoVbbVgNg3SlT8yiOviIQYU2/Xac/C8WsV++DcOVPI14OoFz2JvVYbZii6G5QQIl3j7QO95SuBfHJU2EvU0CboAxUtNy/tjSmNjldjzqJsjOqMUD4OuKClMUCH/E4l0kQVxty3eB38sfjkj4pyx73IRqy10dnFyYIGcLaMuWC7frFSqqJZeGUzcfhIEOOc5cKxdKfQi/mUJmhjKjrtUDxYzrFVQY+JMEy5ydPkauG9Zt64xcFvHJlkfYuJzTCaBUTp1zIlECggJn8PUTIEzKYGNFrVc8BDMK5NH0h9rwNp6w02+RK+oMVPrx8sOrrfhiOakq/XevLGNJStNZQ/nvS1FhB1wjSjG8atfrf7KTLmrEPEVKKEg+BljpOsb/RUdQW6XSAYaRA
+DKIM-Signature: a=rsa-sha256; bh=BNqWuNMS8F+WZ0zS+uZlYfUjhMVr9KqXpzjuWE8QDtQ=;
+ c=relaxed/relaxed; d=axos-project.com; h=From; s=ovhmo-selector-1;
+ t=1798741592; v=1;
+ b=FkBEyzf/iY8rIQ74w84phV3QUVXoT3F12Y7Dt1G9L3oCZJ1HB1CGHjTI6O4oN2m86T7VPtYD
+ xUUfyA9k+GCq5tEM9YJfRTFAoRJ7J/Cuw6wWZ5H9ye5pw9vgFj23GGDBqw8Gva4czC1QafscXl7
+ jXZl4m+e3rXEeBaYXz9IZij49Jyah9nV3mUIUKRWLuXLYtmpTWEXVj2sCSwerSvpeUVBiVUj5Co
+ iZnY5Loi4cmd24nmrbvvjFbYg4d/VTwwAbW2Yh1oW2PlQDwmtrw5blI+xViDzVlPsTEnMT6Itdz
+ W2SFsz8v0blpocb8SvBOsenH9AR2su3ajbPYmhVBaNyzA==
 
 
-vim +/tracing_is_on +498 arch/powerpc/xmon/xmon.c
 
-^1da177e4c3f415 arch/ppc64/xmon/xmon.c   Linus Torvalds       2005-04-16  491  
-f13659e0b390754 arch/powerpc/xmon/xmon.c Anton Blanchard      2007-03-21  492  	local_irq_save(flags);
-a71d64b4dc40678 arch/powerpc/xmon/xmon.c Anton Blanchard      2014-08-05  493  	hard_irq_disable();
-^1da177e4c3f415 arch/ppc64/xmon/xmon.c   Linus Torvalds       2005-04-16  494  
-69393cb03ccdf29 arch/powerpc/xmon/xmon.c Christopher M. Riedl 2019-09-07  495  	locked_down = xmon_is_locked_down();
-69393cb03ccdf29 arch/powerpc/xmon/xmon.c Christopher M. Riedl 2019-09-07  496  
-aaf06665f7ea3ee arch/powerpc/xmon/xmon.c Naveen N Rao         2019-06-27  497  	if (!fromipi) {
-ed49f7fd6438dcc arch/powerpc/xmon/xmon.c Breno Leitao         2017-08-02 @498  		tracing_enabled = tracing_is_on();
-ed49f7fd6438dcc arch/powerpc/xmon/xmon.c Breno Leitao         2017-08-02 @499  		tracing_off();
-aaf06665f7ea3ee arch/powerpc/xmon/xmon.c Naveen N Rao         2019-06-27  500  	}
-ed49f7fd6438dcc arch/powerpc/xmon/xmon.c Breno Leitao         2017-08-02  501  
-^1da177e4c3f415 arch/ppc64/xmon/xmon.c   Linus Torvalds       2005-04-16  502  	bp = in_breakpoint_table(regs->nip, &offset);
-^1da177e4c3f415 arch/ppc64/xmon/xmon.c   Linus Torvalds       2005-04-16  503  	if (bp != NULL) {
-59dc5bfca0cb6a2 arch/powerpc/xmon/xmon.c Nicholas Piggin      2021-06-18  504  		regs_set_return_ip(regs, bp->address + offset);
-^1da177e4c3f415 arch/ppc64/xmon/xmon.c   Linus Torvalds       2005-04-16  505  		atomic_dec(&bp->ref_count);
-^1da177e4c3f415 arch/ppc64/xmon/xmon.c   Linus Torvalds       2005-04-16  506  	}
-^1da177e4c3f415 arch/ppc64/xmon/xmon.c   Linus Torvalds       2005-04-16  507  
-^1da177e4c3f415 arch/ppc64/xmon/xmon.c   Linus Torvalds       2005-04-16  508  	remove_cpu_bpts();
-^1da177e4c3f415 arch/ppc64/xmon/xmon.c   Linus Torvalds       2005-04-16  509  
+On Thu, 31 Dec 2026 13:19:00 +0000, Jonathan Cameron <jic23@kernel.org> 
+wrote:
+> 
+> The discussion on v2 and how to handle some of the values needs to 
+> resolve
+> before this can move forward. For now I'll just take a very quick 
+> look at this
+> version.  Right now the scheme really doesn't present the data 
+> accurately at all!
+> 
+> Thanks,
+> 
+> Jonathan
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+
+Hi Jonathan,
+
+Sorry for jumping ahead to v3 before closing out the v2 discussion.
+I'll hold off on sending v4 until we agree on the right ABI.
+
+Summarizing where things stand based on your comments:
+
+- Patch 1/4 (hid-sensor-hub): I'll split the refactor (no functional
+  change: `field` local, `ptr += sz`, inverted 
+`!callback->capture_sample`
+  check) into a precursor patch ahead of the Ordinal 1 / NullState fix,
+  use `for (int j = ...)`, drop the redundant `if (!pending->status)`
+  guard, and keep lines readable up to 100 columns.
+
+- Patch 2/4 (Shinetech 3277:0059 enum fixup): No changes planned.
+
+- Patch 3/4 (NullState sentinels): Agreed that clamping in the driver
+  loses information. Exposing a dedicated sysfs attribute (e.g.
+  `in_proximity*_nodataval` / `in_distance*_nodataval`. Happy to go
+  with whatever naming you prefer in IIO).
+
+- Patch 4/4 (presence threshold): I'll drop the hardcoded 1200 mm
+  default and rework this to expose presence as an IIO event with
+  standard event threshold controls, while keeping the logic to
+  read/restore the threshold across power-saving and resume cycles.
+
+Does that direction sound good before I start drafting v4 ?
+
+Thanks,
+Adrian
+
+
+
