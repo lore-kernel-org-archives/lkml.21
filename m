@@ -1,62 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798735191;
-	b=BZBVr1yiBYzeTVO/80xnlmgD70w2Cu2GMVTxVl4EYquy/m7LTh3zUu43lSsuPytfI1Zt
-	 IxbaQTAvE5pJvmqtWg8fd7Vim8Jkzohf2liLIMyCdBYsB1RIn4pOJwhVyfilyIqaiJ4pZ
-	 yC+c1a3XT5lpICEdviqijz3AsN2myo2O7dxTieTBof/f/cazY7j7pV3IRHSk0+VQEisgQ
-	 T1ZSvLiz3qXo7lQebVXglQMvWboUbpmsmaMiCsWOsQHoTF7exeXPe7EeH7xhW9bXgHoAR
-	 UR4BSAAm33hqq1RJ5TpXKt9hV95mNkDWDeZUgtpgvn3mdnMtxHWFVBrFC3bdd47k6wg==
+	t=1798735487;
+	b=fDcCXvWlBs4JrO0RvTkq9NqAJTU8xOwn5yuIWOvWLYnBO95t1wIJhP5hNPvxwZwD08qh
+	 pIgtGdQ/of6m5nXW7LydNdGuk3rVXKhbpZrInb6pm+xWdjW36biN/w0wy0cmxKoU/tuGj
+	 GaFwr2KHuZ2tPhXIIPf3Vj6K2+um5KJgrHvKOKLuZ8SWO09KkWdOQVEs+0RcLlgHOstOj
+	 hRXk3z8B5YXQg62pkOsGwudTK7AP7N8o6a03cJa9lz1UNWLjgU0aGVnG5nXTt8cBdz6xP
+	 dBsKSYb4Jo/VKmMwuP6NzioAmsIyKQwh+7c9HwqAvyI7OLmCTWh1Q1Sd3WW5apPwYWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798735191;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=rRN1/oISdP7ULdOhKzYvraD8wYRNt/68vgsFjlY50Lw=;
-	b=zhQ0NDglx7eXdx43L6CpwRcRvG2h3axZ1g6kLBlPW8rSFbog81QXeLa8Ycab7A5GogtE
-	 YVtXkzjS4jYzTufregu1prVUMzHROqftOIwgm7s6y+fpxLiZOPAUS55T8LszqqZM6KGWb
-	 VXVTrmHCO2mWu9STzs5svcOB1OPGZOQ8jvFRZGLyVFloAKf1SqJ46mgpWpneFk4TRTYGD
-	 kKq0YAk1zPaKcbRDHJ4Z8zXOmHKkKbc8l0oH5rBk5nn/b5uXqBZ5M3Weh+JAV2205ro06
-	 pSlqzqSZGpmI2UrA7QfFTLyw35Jt1xu5Sk/zJMpiibBlsYzDasLLndAngygD0KJDxXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798735487;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=hUPnc0RSx/oOnaZQed+5aPRx9UUw8rn01X7L431SIvM=;
+	b=sqsHQSF1kMHEhGDCfSIydganNiPiLQ6WSaUUIpxUQUhaCT7ccBiZCfdEseA8ESs4/rdr
+	 vvitNsh14Nz4jHeg50/lICMmGwKJSoXvkgKgsMotO8QbyBESK0QhDAT86NzO3AC1+GR5z
+	 jvEFjJ8wMQu5oj/ZnT7LbsBt5mJKrRQwMWVG7CW3/FHQtMWZi5y9BXjkcEwSoueZ6kjFI
+	 JdDIP04SVJpTSTbLx62PlfIA1TG8QxNBweVobeU52fMoEUhHV2rX+wzAaktgycjBximbp
+	 pgnH41qc/6qLUbg7JKzWeo2SjrBtis1XI934VKsXTzvVOzMT0u5pMbZ5+nlH49tZQMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1cHbpou;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+wc979q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15FA8606A31F;
-	Thu, 31 Dec 2026 16:39:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76250606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:44:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1cHbpou
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 214461F000C4;
-	Thu, 31 Dec 2026 16:39:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+wc979q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15FF51F000C4;
+	Thu, 31 Dec 2026 16:44:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798735190;
-	bh=rRN1/oISdP7ULdOhKzYvraD8wYRNt/68vgsFjlY50Lw=;
+	s=k20260515; t=1798735487;
+	bh=hUPnc0RSx/oOnaZQed+5aPRx9UUw8rn01X7L431SIvM=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=J1cHbpouoZF5Mf0mRZ9fwuHm/DPldaex9/6cp/f1wWx+QnadsPP2E+o4O3jue4K/C
-	 bhkr4sudqU7IaD9/ASp15WdrlXs9kNcZ5fud9xJDZqLNjpmcSJO52IWz4gA6UBBinG
-	 L/rDNshJ4bU7WbQVuIHZxorHtlVBNgUwf/YGQqsqfHy83Hct7hBWb2GJ/8mqwEpnLp
-	 BImX9F4eAvTC7oIwU1mRRWjSy0+7wZXjoTva4X9x5Wrt6cRjRVQLCSow2VEWU08Eb1
-	 24XSR4aSs3o9X4dhv/9gANQW1FJ4kmiiV12F6bDj1tybnifRzcjWXcayjA99e3SuQk
-	 YNSK8Cswf7K1w==
-Date: Thu, 31 Dec 2026 16:39:40 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Jun Yan <jerrysteve1101@gmail.com>, David Lechner
- <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
- Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Linus Walleij <linusw@kernel.org>
-Subject: Re: [PATCH 02/12] dt-bindings: iio: accel: bosch,bmi088: document
- drive-open-drain
-Message-ID: <20261231163940.6c7100ef@jic23-hlaptop>
-In-Reply-To: <20261231-vigorous-puzzling-serpent-9abb8a@quoll>
-References: <20261230082334.1664618-1-jerrysteve1101@gmail.com>
-	<20261230082334.1664618-3-jerrysteve1101@gmail.com>
-	<20261231-vigorous-puzzling-serpent-9abb8a@quoll>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	b=Y+wc979qg1Iflf2hnGziWdm3u1REpSEGBDvgsj9VeUe56mSHWLZsihyITyHU2g5pn
+	 rHojOubWMWT89GmMurtVIAkzytiWJDLrDUZ25YUNLs7iQHRMEddz50AITgI0OlRehH
+	 cUVZpSieTq5regEcMwtKfiPdm6NKi5EkT/qauDm9iD2fBwHmIQ8a6TRZGrka2sNBah
+	 JUAPqAqLA7C8Vqpe9xj0kIlcSkHeLCr7Y2JtJkuiwKDrpMP31slCxhekreuCVW0JnG
+	 tuUj9KqOW03EwXYq8M6T8+uGsuBslVize5m8H0vUAFjV5kmkQxauVtabvDnpeJutkM
+	 WB+ffAORptM1g==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xjJGf-0000000GjIf-01q3;
+	Thu, 31 Dec 2026 16:44:45 +0000
+Date: Thu, 31 Dec 2026 16:46:49 +0000
+Message-ID: <87o6a1fldy.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Zhuowen Chen <siakmun@amazon.com>
+Cc: Thomas Gleixner <tglx@kernel.org>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Radu Rendec <radu@rendec.net>,
+	Narayana Murty N <nnmlinux@linux.ibm.com>,
+	<linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>,
+	<nh-open-source@amazon.com>
+Subject: Re: [PATCH] irqchip/gic-v3-its: Release LPIs with unused PCI device MSI domains
+In-Reply-To: <20261231012016.76912-1-siakmun@amazon.com>
+References: <20261231012016.76912-1-siakmun@amazon.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,40 +72,45 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
 Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: siakmun@amazon.com, tglx@kernel.org, lpieralisi@kernel.org, radu@rendec.net, nnmlinux@linux.ibm.com, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, nh-open-source@amazon.com
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-On Thu, 31 Dec 2026 11:15:17 +0100
-Krzysztof Kozlowski <krzk@kernel.org> wrote:
-
-> On Wed, Dec 30, 2026 at 04:23:23PM +0800, Jun Yan wrote:
-> > The BMI088 accelerometer interrupt pins can be configured as open-drain
-> > outputs through the OD bits in the INT1/INT2_IO_CONF registers.  Boards
-> > that use open-drain interrupt lines need a way to describe this in the
-> > device tree, so document the drive-open-drain property.  
+On Thu, 31 Dec 2026 01:20:15 +0000,
+Zhuowen Chen <siakmun@amazon.com> wrote:
 > 
-> This looks like repeating same issue as other IIO devices - device
-> allows independent configuration but property sets both at the same
-> time. This property form pinctrl is for specific pins, so using it for
-> entire device feels inappropriate. Not sure how to solve it yet, though.
-
-Maybe we just use the bits of pinctl we want and have a pair of child nodes
-I'm not even remotely experienced with the pin control bindings but
-I think it would be something like;
-
-    int0-pins {
-        pins {
- 	    driver-open-drain;
-	}
-    int1-pins {
-        pins {
-            drive-open-drain;
-        }
-    }
-+CC Linus W
-
-> Best regards,
-> Krzysztof
+> The ITS driver allocates the LPIs for the complete MSI/MSI-X table of a PCI
+> device when the per-device MSI domain is created and releases them when the
+> domain is torn down. PCI/MSI normally retains the domain after the vectors
+> are disabled, so a device which stays bound to its driver holds on to its
+> LPIs even when it is unused.
 > 
+> When many VFs are bound to vfio-pci and assigned to guests one after the
+> other, this exhausts the LPI space and further VFs can't get interrupts.
+> 
+> Require the removal of unused MSI device domains for the GICv3 ITS, so that
+> the LPIs are released when MSI/MSI-X is disabled. That was also the case
+> before the ITS driver was converted to the .msi_teardown() callback.
+> 
+> GICv5 allocates LPIs per interrupt and is not affected.
 
+Is there any scheme other than allocating one LPI per interrupt?
+</eyeroll>
+
+> 
+> Fixes: 713335b6ee29 ("irqchip/gic-v3-its: Implement .msi_teardown() callback")
+
+How can this Fixes: tag be accurate, given that the quoted commit is
+not doing anything on its own? It merely introduces a helper that, at
+that particular point, is unused.
+
+Irrespective of that, how is that not breaking the nvme issue reported
+in this commit changelog?
+
+	M.
+
+-- 
+Jazz isn't dead. It just smells funny.
