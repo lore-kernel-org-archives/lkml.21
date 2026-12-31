@@ -1,61 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.75
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798708267;
-	b=x5plLECWUpjK3BCk+gUxlTSl9brOyd0ntWEW4UsnXwe2+r1St6IkjfXZe/rd3AnGqSEJ
-	 dhSxT+XxSVHeRqi5sPSDMbuDqGXZPHPrP0wPTXbgkLHZcXQ6r/n1D3ossGHcqN9L2yeSR
-	 SC8lmSgOueFS7iGJVvBRXOF//aRTUR/LZdj1neAQJHrabBhTOES9pFTUBokIUXrPOrbAW
-	 pu11uFtR1BbdCZAX5bpKpjmQPurIIjkGhYyfYwdekyylzobJ3jRidC2Fi5P/CfEd1Hr7H
-	 mt0OjFTWuR0IszuHI3LVXUVe+zKPpNIqQqndNcpbytGbCe1rcsjoJpqiv7imOjPl+1w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798708267;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=dq0ZYoM7U+G4cOFpcgJO5CyrXjZzvekjYze9uda/nUw=;
-	b=NzmQcWjjUHhV8yMN4GCtdUXWhWyQREiRb1OL7hGm5vychJ4ot/M/ILWpcEl/1at2UWBu
-	 noTeGVQQsHVykrU2h2rYZAHwBQxj5ImUgJnfwtW9GsyM43MGn3rKBlfESFGEnG/hWqJlq
-	 oDrwocWmjJtJQZ/46hB/C+ZBSmSSGTVhVWT+BxFpAw6idLtU92fLk24uL0cWeLd1NR3Uo
-	 Q7whSwhVXASAmxC9KXSfiW+5henGQ3WAHsjDt6UY3QFoM5W8NWEHR3+lQAFxbXQ/JuUb9
-	 iI4MXW3+SxEaORhZLfactKUbwwXiMAvrTzHZwr8AzmJpczPl6GP5HDvRXI+atZqUnUg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=motor-comm.com;
-	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.75
-Received: from out28-75.mail.aliyun.com (out28-75.mail.aliyun.com [115.124.28.75])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798708274;
+	b=3iqgcItp7YvLFsKPFpAF/OTgZ80FyPPJNOxBWHmSQ6eI1V9vA0TPkS3tHMPSOzeZMXut
+	 AKVshJCOerKM4kYt4GgXlg7QNH48kD/L0bkbRwE6229KVKbcZUMjzkG1QDm5txegtDZyE
+	 ycOhQVbqd6zJMtDTCeDZcjUx71P7vh2zr0YbehBSLvzy5x7OEE9kKeQa82xykPULdtNer
+	 I3oJoHMImHVrAvQXXphyv+5xeGpFi2ADiFzwz5p/TQiEfPzxisQ6edPxZVmiIfFEkFfXt
+	 js954FP2WokAaf9Rtz0FkwzTAu2mjbikcuXtylMVo2SCkkYUNKno9quUlJVD9qDQucQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798708274;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nQ8FSMZ3wuHQ7o6Xzy8Bv7JoTRfZy509OLfbNxxb17Y=;
+	b=DOZwXhagEIziiqUhjUvv3W8fmBIzXonwg/F9X2GbtQG3S6NSWn16MTeNTYAbfRffTKA6
+	 WYe6jU7iacUWdP5ytswb3Iukrxz+hvxkT3L8UISWY2/Lcl4OZcfwNWODM4rA3IL/Tt6AT
+	 ifCFicWDSyykpoZNP8QM4zgPTAqW/U0gwF9F3NTWmXisjKXKDegnvw+4rjHp7YgQcR8Ox
+	 sjYaO1oRxqVqnEV4Drpd9cKT6mI5lJ2dwUr8VBUWudO4btJge/lMfTvy2jOvCaaYnaPzY
+	 jNO0eWXRn1AMN8+g3oq4/HvWknwOw0jN/UOVIh4nFSoqOv7ajeCkro64Uf4s4ufjfng==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mt6OZgmB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AADE60A2638;
+	Thu, 31 Dec 2026 09:11:13 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mt6OZgmB
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798708273;
+	b=J1t1s8+C6h+fxb++Ne4qjeBu7m5N7w/sqCjvM/U+N/Dm7dNzM6OAlayQ7NV0T3HEv7fx
+	 nXF2K4Xm1PcHdXdkOpnAuKy2Oods36mUBVDemrZgcbwi8U4kPyktd9IsDYXOyXCc2uP6k
+	 3wSDYngkEbj5+z0DtdSbLTK6kMnCGKivQq8x6IqpK6cOVjleGtZVwmQuoVL97mSuqUPm9
+	 qeUbvzc1q5vmZ/7MnQ6bwDDJy99wAVj0ar3Ji2xFD8vh4upnRn+Y5EgyMVxIBwQmBrfdS
+	 ciPcOx/5MU6Zedl7fs0ilIk1p9YVBB6M5pzkcmcgsxKINVjZCw0BQ28hKpgc4GBr+WQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798708273;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=nQ8FSMZ3wuHQ7o6Xzy8Bv7JoTRfZy509OLfbNxxb17Y=;
+	b=SJo3nqyWAcCg7fW0t/J/gkvErmxYiUQzoXDb4uFnP4ic4r+G/BjMQ3513w4Px9qW0Im6
+	 xu06I55nAVl4mrT6YN9QOEn3uZyoZOdOYA57L9VQLcwBTAlRWX0JhqiFqug86BtdhmM6Q
+	 Bp++hC2BUalfziiVV0T45Y1AtcvY8KJqKdgdzRv90tc8cX4lL0b5ykAfwVOcuc8V9zb3e
+	 TXlsUiv1JsxlBXkbCsH1V055avgHGuRxtSbHzpM8f7L4UKChu8eJts8XRuMIZDZ7HVzJJ
+	 KUFGCaNwRGrW5rs6ejG45PIEX8EDMGALe5DJKcjcdGd9gA35nw02UXszWERG1tJIq2w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ED77606A686;
-	Thu, 31 Dec 2026 09:11:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ED77606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.06712908|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.306198-0.00148837-0.692313;FP=16767309023564881650|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045005058;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=18;RT=18;SR=0;TI=SMTPD_---.kaHQPTY_1798708250;
-Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kaHQPTY_1798708250 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Thu, 31 Dec 2026 17:10:56 +0800
-From: Kyle Switch <kyle.switch@motor-comm.com>
-To: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	andrew@lunn.ch,
-	hkallweit1@gmail.com,
-	linux@armlinux.org.uk,
-	Frank.Sae@motor-comm.com,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: ming.xu@motor-comm.com,
-	xiaolin.xu@motor-comm.com,
-	jianmin.wang@motor-comm.com
-Subject: [RFC net-next  0/4] net: phy: Add driver for Motorcomm Quad 2.5GbE phy
-Date: Thu, 31 Dec 2026 17:10:46 +0800
-Message-Id: <20261231091050.539312-1-kyle.switch@motor-comm.com>
-X-Mailer: git-send-email 2.25.1
+	by smtp.kernel.org (Postfix) with ESMTPS id 1356D1F000DA;
+	Thu, 31 Dec 2026 09:11:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798708273;
+	bh=nQ8FSMZ3wuHQ7o6Xzy8Bv7JoTRfZy509OLfbNxxb17Y=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=mt6OZgmBdMxJS3Ak3Tmj9IDeDgxvn2yj1abqR1+2aFFfR7ng3bS9wastoI4Bhwc5a
+	 gJEx7NfQDDJ1BQhBdvHoWDPSFKWgZwp99Wy39ACVZew+fqHP9Lu/5shkcEBa12SolZ
+	 7U7CT+V2XKqQrzJ7ejMTL32Tf52Ps699Cc3WYmkghgbI0dFXyEQte7x3/yW6ir69iK
+	 5kCCbmV/F8CXNdO2QvbxcK12PRvU0bjvNgUk5bnXPA7x4RfNlLCBnM+lMbqzVxbMj0
+	 wu+dVkUEFvIXpTCyEYUhfOb0VzEGNw4z96Dw4Hp4Pu5k6Z0WjfG6XlcXOG2AYlyre5
+	 xMGlU7MR2Nblg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8A28958E14;
+	Thu, 31 Dec 2026 09:11:09 +0000 (UTC)
+From: Zhang Yiming via B4 Relay <devnull+antioblivionis.gmail.com@kernel.org>
+Date: Thu, 31 Dec 2026 17:10:59 +0800
+Subject: [PATCH] Bluetooth: defer hci_release_dev() from bt_host_release()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,217 +82,315 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261231-fix-hci-release-dev-workqueue-v1-1-51dd21a30721@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MywqDMBBG4VeRWXcgSSUWX0W6COa3Di1eJhgF8
+ d0bXH6Lc05KUEGitjpJkSXJPBXYR0X9GKYPWGIxOeO8dU/Lgxw89sKKH0ICR2TeZ/2uGzawCfD
+ NgDo24UXlsShKcP+793X9Afoj5vlvAAAA
+X-Change-ID: 20261231-fix-hci-release-dev-workqueue-0ae67fe4d7a8
+To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
+ Marcel Holtmann <marcel@holtmann.org>
+Cc: linux-bluetooth@vger.kernel.org, Marco Elver <elver@google.com>, 
+ linux-kernel@vger.kernel.org, 
+ Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>, 
+ syzbot+9e95d1dea5e9b90e04ab@syzkaller.appspotmail.com
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798708267; l=11014;
+ i=antioblivionis@gmail.com; h=from:subject:message-id;
+ bh=2ib3vuf5Ms0VqZ9bQCEWGs81Dx55UaK/Dn3GibzPOkQ=;
+ b=7n4l0Z7OGn1hiparl3KPQPmfFsZT5fFGhAfJlIcwD6VM7qBSL5hq1ZZGOnwAxL57ephlkwL/Q
+ 2sIvCWgvha+CGO2MdgREBvcu7+eKX4g9x2Fgqif2RxfKUQPy8HjKzaT
+X-Developer-Key: i=antioblivionis@gmail.com; a=ed25519;
+ pk=wJFKhGnwqqvfKVmH/5YLEVHDsfuZPHre0mOE/nI+w/k=
+X-Endpoint-Received: by B4 Relay for antioblivionis@gmail.com/default with
+ auth_id=2060
+X-Original-From: Zhang Yiming <antioblivionis@gmail.com>
+Reply-To: antioblivionis@gmail.com
+Content-Transfer-Encoding: 7bit
 
-This patchset mainly implements the phy8824 driver. The phy8824 is
-an Ethernet PHY that provides one 10G SerDes output to four 2.5G ports.
-The driver mainly covers two application scenarios:
- 1. external PHY8824
- 2. PHY8824 embedded in a switch.
-The patchset mainly consists of three parts:
- 1. the DTS for the phy8824
- 2. a generic template testmode configuration api.
- 3. the phy8824 functional functions.
+From: Zhang Yiming <antioblivionis@gmail.com>
 
-changes in v32
-1) Fix the issue where read_poll_timeout holds the bus continuously,
-   blocking reads/writes from other devices
-2) Fix the error/exception branch handling logic for power down/up.
+When a registered hci_dev is unregistered via hci_unregister_dev(), its
+final teardown is deferred to bt_host_release() -> hci_release_dev()
+once all references to hdev->dev are dropped.
 
-changes in v31
-1) Modify the check range of the reg property in the DTS.
-2) Remove the reserved DUAL_TONE definition.
-3) Modify parameter check logic to require dual_tone for
-   TESTMODE4 only.
-4) Update the kernel-doc comments for the yt8824_soft_reset().
-5) Add helper phy_package_get_base_addr() in phylib.h.
-6) Use phy_package_get_base_addr() to identify the index of the UTPs.
-7) Fix YT8824 sibling port probe returning 1 by normalizing
-   the positive package_validated value back to 0.
+However, lingering objects can hold the final reference to hdev (either
+directly or via hci_conn / l2cap_conn / l2cap_chan) past
+hci_unregister_dev() and drop it while holding locks that sit below
+hdev->workqueue and hdev->lock in the Bluetooth lock hierarchy:
 
-changes in v30
-1) Modify the dts reg validity check in patch1.
-2) Add pma testmode4 dual selection in patch2.
-3) Move the share register to the yt8824_config_utp_top_ext_init_paged
-   interface to avoid repeated configuration in patch3.
-4) Modify the code comments to keep them consistent with the code.
+  - L2CAP sockets: commit b66774b48dd9 ("Bluetooth: L2CAP: Fix UAF in
+    channel timeout by holding conn ref") made l2cap_chan_destroy() call
+    l2cap_conn_put(chan->conn), so l2cap_chan_put() under sk_lock or
+    chan->lock (e.g. l2cap_sock_release() -> l2cap_sock_cleanup_listen(),
+    l2cap_sock_shutdown(), __l2cap_sock_kill()) can drop the final hdev
+    reference.
+  - Other Bluetooth paths holding socket or session locks while dropping
+    hdev or l2cap_conn references (e.g. sco_sock_setsockopt(),
+    iso_sock_rebind_bc(), hci_sock_bind(), bnep_add_connection(); note
+    that 6lowpan previously hit the same pattern under rtnl_lock and
+    worked around it in commit 9707a015fe8f ("Bluetooth: 6lowpan: fix
+    cyclic locking warning on netdev unregister")).
 
-changes in v29
-1) Add allOf/if-then constraints to the binding so reg is validated against
-   motorcomm,package-mode, instead of only being described in prose.
-2) Optimize the commit message for patch1.
-3) Remove GENMASK() in uapi/linux/mdio.h and replace it with plain hex.
-4) Rename genphy_c45_template_testmode() to genphy_c45_pma_test_mode().
-5) Modify the PHY8824 register layout.
-6) Add utp_shared_initialized to track whether the UTP shared register
-   initialization has completed.
-7) Add package_validated to indicate whether package initialization has
-   actually completed.
+Running hci_release_dev() synchronously from bt_host_release() invokes
+destroy_workqueue(hdev->workqueue), destroy_workqueue(hdev->req_workqueue),
+hci_dev_lock(hdev), and debugfs_remove_recursive(hdev->debugfs),
+inverting the established lock order
+(hdev->workqueue -> hdev->lock -> conn->lock -> chan->lock -> sk_lock)
+and triggering a lockdep circular locking dependency warning:
 
-changes in v28:
-1) Rebase.
+  WARNING: possible circular locking dependency detected
+  ...
+  touch_wq_lockdep_map
+  __flush_workqueue
+  drain_workqueue
+  destroy_workqueue
+  hci_release_dev
+  bt_host_release
+  ...
+  l2cap_conn_free
+  l2cap_conn_put
+  l2cap_chan_destroy
+  l2cap_chan_put
+  l2cap_sock_cleanup_listen
+  l2cap_sock_release
 
-changes in v27:
-1) Remove unuse macros and "," after yt8824_read_page() and
-   yt8824_write_page().
-2) Modify the function description for yt8824_restore_working_status()
-   and yt8824_config_init().
-3) Add UTP power up operation after init success in yt8824_config_init().
-4) Set sds_initialized to 1 in resume.
+Defer hci_release_dev() and the trailing module_put(THIS_MODULE) to a
+dedicated unbound workqueue (hci_release_wq) when bt_host_release() is
+invoked for an unregistered hci_dev. Keep the module reference held
+until hci_release_dev() finishes, and destroy hci_release_wq in
+bt_sysfs_cleanup() before class_unregister() and debugfs teardown so
+module unload always waits for any running release worker to return.
 
-changes in v26:
-1) Rebase
+Because kobject_cleanup() frees hdev->dev.kobj.name immediately after
+bt_host_release() returns, store hdev->name inline in struct hci_dev
+instead of aliasing dev_name(&hdev->dev). This keeps hdev->name valid
+for the full lifetime of hdev, including msft_release() debug logging
+and any drained work items during deferred hci_release_dev().
 
-changes in v25:
-1) Correct the naming of some register name macro definitions used for
-phy8824 initialization to follow the conventional naming style.
+To preserve the existing synchronous teardown behavior in the common
+case where no lingering socket or connection outlives
+hci_unregister_dev() (immediate hciX IDA/debugfs reclamation and
+non-EBUSY rmmod right after driver teardown), flush hci_release_wq at
+the end of hci_free_dev() when HCI_UNREGISTER was set. Because
+hci_free_dev() already executed hci_release_dev() synchronously in the
+common case and all hdev->workqueue instances share a single lockdep
+class, flushing hci_release_wq from hci_free_dev() preserves existing
+lock ordering; using WQ_UNBOUND allows release work for different
+devices to execute concurrently while flush_workqueue() waits for
+currently queued release work to complete.
 
-No functional change.
+Tested on x86_64 QEMU with vhci (no physical Bluetooth hardware):
+  - Clean SMP kernel (PREEMPT, DEBUG_PREEMPT, SLUB_DEBUG,
+    DEBUG_PAGEALLOC, DEBUG_MUTEXES, DEBUG_SPINLOCK, DEBUG_ATOMIC_SLEEP,
+    PROVE_RCU, DEBUG_OBJECTS_WORK, DEBUG_OBJECTS_RCU_HEAD, PROVE_LOCKING,
+    KASAN, DEBUG_KMEMLEAK, FTRACE, BT_SELFTEST, BT_MSFTEXT,
+    DYNAMIC_DEBUG): 10/10 immediate hci0 reuse checks and 129 iterations
+    of the syzbot reproducer passed with 0 warnings/leaks (clean runs
+    did not hit the narrow L2CAP race window).
+  - Clean UP kernel (CONFIG_SMP=n, PREEMPT_LAZY, BT_MSFTEXT,
+    DYNAMIC_DEBUG, PROVE_LOCKING, KASAN, DEBUG_KMEMLEAK): 10/10
+    immediate hci0 reuse checks and 984 reproducer iterations passed
+    with 0 warnings/leaks.
+  - Local widened-race probe (temporary msleep(300) before
+    l2cap_chan_put() in l2cap_sock_cleanup_listen(), not included in
+    this patch): unpatched mainline reproduced the exact lockdep warning
+    in iteration 1; with this patch, ftrace confirmed 46 direct hits
+    across 51 iterations through l2cap_sock_cleanup_listen ->
+    bt_host_release -> hci_release_dev_work -> hci_release_dev with 0
+    lockdep/KASAN/kmemleak reports.
+  - Modular build (CONFIG_BT=m + CONFIG_BT_HCIVHCI=m, BT_MSFTEXT,
+    DYNAMIC_DEBUG, PROVE_LOCKING, KASAN, DEBUG_KMEMLEAK, FTRACE) with a
+    lingering bound HCI socket: rmmod bluetooth returned EAGAIN while
+    pinned, 2 rounds ftrace-verified hci_sock_release -> bt_host_release
+    -> hci_release_dev_work -> hci_release_dev, and 3 concurrent
+    close(hci_sk) vs rmmod bluetooth rounds passed with 0 leaks.
+  - Build/static checks (0 warnings): full x86_64 bzImage builds
+    (allnoconfig, BT=n, BT=y, SMP=n, BT=m + modules), KCFLAGS=-W and
+    checkstack (0 functions >= 100 bytes) on modified objects, GCC W=1
+    object compiles (allmodconfig including btintel_pcie.o and
+    btusb_main.o, PM=n, INET=n, SYSFS=n), and Clang 21.1.8 LLVM=1 W=1
+    object compiles (x86_64, 32-bit i386, 64-bit big-endian powerpc).
+    Not run: sparse C=1 (distro sparse 0.6.4 lacks __typeof_unqual__),
+    CONFIG_WARN_CONTEXT_ANALYSIS (requires Clang >= 23), fault
+    injection, and linux-next.
 
-changes in v24:
-1) Fix the typo during sds init.
-2) Add priv->sds_initialized to indicate whether the SDS extended
-registers shared by the four channels have been initialized.
+Reported-by: syzbot+9e95d1dea5e9b90e04ab@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=9e95d1dea5e9b90e04ab
+Fixes: b66774b48dd9 ("Bluetooth: L2CAP: Fix UAF in channel timeout by holding conn ref")
+Fixes: 58ce6d5b271a ("Bluetooth: defer cleanup of resources in hci_unregister_dev()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhang Yiming <antioblivionis@gmail.com>
+---
+ include/net/bluetooth/hci_core.h |  4 +++-
+ net/bluetooth/hci_core.c         | 11 ++++++++-
+ net/bluetooth/hci_sysfs.c        | 49 ++++++++++++++++++++++++++++++++++++----
+ 3 files changed, 57 insertions(+), 7 deletions(-)
 
-changes in v23:
-1) Remove meaningless comments in driver.
-2) Using #define to replace magic numbers during PHY8824 init.
+diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
+index c3acafaaeb7f..1ecc709a15f2 100644
+--- a/include/net/bluetooth/hci_core.h
++++ b/include/net/bluetooth/hci_core.h
+@@ -357,7 +357,7 @@ struct hci_dev {
+ 
+ 	struct ida	unset_handle_ida;
+ 
+-	const char	*name;
++	char		name[16];
+ 	unsigned long	flags;
+ 	__u16		id;
+ 	__u8		bus;
+@@ -513,6 +513,7 @@ struct hci_dev {
+ 	struct delayed_work	power_off;
+ 	struct work_struct	error_reset;
+ 	struct work_struct	cmd_sync_work;
++	struct work_struct	release_work;
+ 	struct list_head	cmd_sync_work_list;
+ 	struct mutex		cmd_sync_work_lock;
+ 	struct mutex		unregister_lock;
+@@ -2039,6 +2040,7 @@ int hci_get_adv_monitor_offload_ext(struct hci_dev *hdev);
+ void hci_event_packet(struct hci_dev *hdev, struct sk_buff *skb);
+ 
+ void hci_init_sysfs(struct hci_dev *hdev);
++void hci_flush_release_wq(void);
+ void hci_conn_init_sysfs(struct hci_conn *conn);
+ void hci_conn_add_sysfs(struct hci_conn *conn);
+ void hci_conn_del_sysfs(struct hci_conn *conn);
+diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
+index 024960e9af66..97faad83f4e9 100644
+--- a/net/bluetooth/hci_core.c
++++ b/net/bluetooth/hci_core.c
+@@ -28,6 +28,7 @@
+ #include <linux/crypto.h>
+ #include <linux/kcov.h>
+ #include <linux/property.h>
++#include <linux/string.h>
+ #include <linux/suspend.h>
+ #include <linux/wait.h>
+ #include <linux/unaligned.h>
+@@ -2732,8 +2733,16 @@ EXPORT_SYMBOL(hci_alloc_dev_priv);
+ /* Free HCI device */
+ void hci_free_dev(struct hci_dev *hdev)
+ {
++	bool unreg = hci_dev_test_flag(hdev, HCI_UNREGISTER);
++
+ 	/* will free via device release */
+ 	put_device(&hdev->dev);
++
++	/* Preserve synchronous teardown for the common case where no lingering
++	 * socket or connection outlives hci_unregister_dev().
++	 */
++	if (unreg)
++		hci_flush_release_wq();
+ }
+ EXPORT_SYMBOL(hci_free_dev);
+ 
+@@ -2755,7 +2764,7 @@ int hci_register_dev(struct hci_dev *hdev)
+ 		return error;
+ 	}
+ 
+-	hdev->name = dev_name(&hdev->dev);
++	strscpy(hdev->name, dev_name(&hdev->dev), sizeof(hdev->name));
+ 	hdev->id = id;
+ 
+ 	BT_DBG("%p name %s bus %d", hdev, hdev->name, hdev->bus);
+diff --git a/net/bluetooth/hci_sysfs.c b/net/bluetooth/hci_sysfs.c
+index c2065abf753e..632837a7792a 100644
+--- a/net/bluetooth/hci_sysfs.c
++++ b/net/bluetooth/hci_sysfs.c
+@@ -1,7 +1,10 @@
+ // SPDX-License-Identifier: GPL-2.0
+ /* Bluetooth HCI driver model support. */
+ 
++#include <linux/container_of.h>
++#include <linux/errno.h>
+ #include <linux/module.h>
++#include <linux/workqueue.h>
+ 
+ #include <net/bluetooth/bluetooth.h>
+ #include <net/bluetooth/hci_core.h>
+@@ -92,16 +95,38 @@ void hci_conn_del_sysfs(struct hci_conn *conn)
+ 	device_unregister(&conn->dev);
+ }
+ 
++static struct workqueue_struct *hci_release_wq;
++
++static void hci_release_dev_work(struct work_struct *work)
++{
++	struct hci_dev *hdev = container_of(work, struct hci_dev, release_work);
++
++	hci_release_dev(hdev);
++	module_put(THIS_MODULE);
++}
++
++void hci_flush_release_wq(void)
++{
++	flush_workqueue(hci_release_wq);
++}
++
+ static void bt_host_release(struct device *dev)
+ {
+ 	struct hci_dev *hdev = to_hci_dev(dev);
+ 
+ 	if (hci_dev_test_flag(hdev, HCI_UNREGISTER)) {
+-		hci_release_dev(hdev);
+-	} else {
+-		cleanup_srcu_struct(&hdev->srcu);
+-		kfree(hdev);
++		/* Defer hci_release_dev() because put_device() on a lingering
++		 * hci_dev may be invoked under socket/channel/connection/rtnl
++		 * locks that sit below hdev->workqueue and hdev->lock in the
++		 * lock hierarchy. Keep the module reference until the worker
++		 * completes; bt_sysfs_cleanup() drains hci_release_wq on exit.
++		 */
++		queue_work(hci_release_wq, &hdev->release_work);
++		return;
+ 	}
++
++	cleanup_srcu_struct(&hdev->srcu);
++	kfree(hdev);
+ 	module_put(THIS_MODULE);
+ }
+ 
+@@ -136,16 +161,30 @@ void hci_init_sysfs(struct hci_dev *hdev)
+ 	dev->type = &bt_host;
+ 	dev->class = &bt_class;
+ 
++	INIT_WORK(&hdev->release_work, hci_release_dev_work);
+ 	__module_get(THIS_MODULE);
+ 	device_initialize(dev);
+ }
+ 
+ int __init bt_sysfs_init(void)
+ {
+-	return class_register(&bt_class);
++	int err;
++
++	hci_release_wq = alloc_workqueue("hci_release", WQ_UNBOUND, 0);
++	if (!hci_release_wq)
++		return -ENOMEM;
++
++	err = class_register(&bt_class);
++	if (err) {
++		destroy_workqueue(hci_release_wq);
++		return err;
++	}
++
++	return 0;
+ }
+ 
+ void bt_sysfs_cleanup(void)
+ {
++	destroy_workqueue(hci_release_wq);
+ 	class_unregister(&bt_class);
+ }
 
-changes in v22:
-1) Using motorcomm,package-mode to replace phy-mode in DTS.
-2) The corresponding parsing has also been updated, using
-   "motorcomm,package-mode".
+---
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+change-id: 20261231-fix-hci-release-dev-workqueue-0ae67fe4d7a8
 
-changes in v21:
-patch 1: 1) Add maintainer for motorcomm,yt8824.yaml.
-    2) Using 10g-qxgmii instead of usxgmii.
-patch 3: 1) Change the usxgmii space to serdes space.
-         2) Add lock operation during phy-package init in probe()
-         3) Add check for whether auto-negotiation is enabled
-         when updating the link status in read_status().
-
-changes in v20:
-patch 1: Add phy-mode description in properties in motorcomm,yt8824.yaml
-
-changes in v19:
-patch 2: Replace the int type with the u16 type for test_mode.
-patch 3: 1) Merge yt8824_utp_normal_test_mode_paged() and
-         yt8824_utp_invalid_test_mode_paged() into 
-         yt8824_utp_set_template_test_mode().
-  2) Add a fatal error return when phy-mode is missing in
-         the DTS.
-
-changes in v18:
-1. Split the template_testmode() into a small patch 
-   and optimize the implementation.
-2. Optimize the definition and initialization of 
-   interface_mode by adopting the existing approach.
-
-changes in v17:
-patch 1: Remove redundant description.
-         Use phy-mode instead of motorcomm,interface to describe the
-         interface.
-         Add the required checks.
-patch 2: Use phy-mode to get interface mode.
-         Need return after init configuration is done to avoid falling
-         into the error path.
-
-changes in v16:
-1. Add DTS documentation.
-2. Fix redundant initialization.
-
-changes in v14:
-1. Refactor the error return path to preserve and return the initial error,
-   rather than letting later errors mask it.
-
-changes in v13:
-1. Fix the lock release issue on the error path to prevent potential
-   deadlock or resource leak.
-2. Add a func yt8824_restore_defaults() to restore configuration on
-   the error path,ensuring the hardware/device is left in a known
-   good state upon failure.
-
-changes in v12:
-1. Refactor the yt8824_read_status() function to ensure proper state
-   synchronization between hardware registers and the phy_device structure.
-
-changes in v11:
-1. Clean build_clang warning.
-
-changes in v10:
-1. Within the interface that swaps to the USXGMII reg space,the lock
-   include shared_lock and mdio mutex must remain held throughout 
-   the entire operation and should only be released after all steps
-   have completed.
-2. Improve the template interface in phy-c45.c
-3. Fix the handling of some failure paths.
-
-changes in v9:
-1. Add shared_lock mutex prevents UTPs from interfering with each other 
-   due to swapping reg space.
-
-change in v8:
-1. Clean up format warning.
-2. Fix exception handling code logic based on Sashiko/Gemini.
-3. Remove interrupt/handle function
-
-changes in v7:
-1. Refactor the using of mdio lock
-  In all cases of swapping to the USXGMII side interface, lock the MDIO bus
-  at the beginning, switch to the UTP address space after the operation is
-  completed, and then release the lock.The purpose of doing this is to
-  ensure that it will not affect other UTPs operating in the UTP address
-  space.
-2. Rename YT8824_RSSR_FIBER_SPACE to YT8824_RSSR_USXGMII_SPACE.
-
-changes in v6:
-1. Add  test mode helper in phy-c45.c
-2. Refactor the using of swapping paged for utp and fiber
-
-changes in v5:
-1. Fix diffs issue which caused by unexpected whitespace.
-2. Fix "exceeding 80 columns" warning.
-
-changes in v4:
-1. Remove motorcomm,yt8xxx.yaml, will update in other patch thread
-2. Fix locking issue. Since every interface requires switching of space, 
-   the bus is already locked during the space switching process in
-   phy_select_page(), other operations within the interface cannot 
-   be locked again before unlock in phy_restore_page().
-3. Fix warning log identified during the inspection process using
-   checkpatch.pl.
-4. Fix the way of using common api in phy_package.c
-
-
-changes in v3:
-1. Using common apis defined in phy_package.c to handle shared top
-extend register space.
-2. Add dts demo in motorcomm,yt8xxx.yaml.
-3. Fix unnecessary redundant judgments.
-4. Fix BMCR registers operation using magic number.
-5. Rename function based on its approximate functionality.
-
-changes in v2:
-1. Remove duplicate code and replace it with existing api.
-
-Kyle Switch (4):
-  dt-bindings: net: Document Motorcomm YT8824 PHY package
-  net: phy: add genphy_c45_pma_test_mode() helper
-  net: phy: add phy_package_get_base_addr() helper
-  net: phy: Add driver for Motorcomm Quad 2.5GbE phy
-
- .../bindings/net/motorcomm,yt8824.yaml        |  113 +
- MAINTAINERS                                   |    2 +
- drivers/net/phy/Kconfig                       |    4 +-
- drivers/net/phy/motorcomm.c                   | 2233 ++++++++++++++++-
- drivers/net/phy/phy-c45.c                     |   54 +
- drivers/net/phy/phy_package.c                 |    6 +
- drivers/net/phy/phylib.h                      |    1 +
- include/linux/phy.h                           |    1 +
- include/uapi/linux/mdio.h                     |   19 +
- 9 files changed, 2430 insertions(+), 3 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/net/motorcomm,yt8824.yaml
-
+Best regards,
 -- 
-2.25.1
+Zhang Yiming <antioblivionis@gmail.com>
+
 
