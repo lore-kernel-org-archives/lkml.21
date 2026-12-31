@@ -1,78 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798754725;
-	b=sn7UORD2z3VQj3JSjVuqyZRII3kCfgdFh6HOniQRj8c8Ci0TI3RsWnho2O7C4ipYFmbW
-	 73KffmcXJkIW7M8xcSX/2VwFEz+IMitwgnudUGDh0fuX/8XAIsfTdtH10/LW7vqZFgkOX
-	 HNVmDBW8GdQmlSs6a+F24DpSKAZTTbi9eOUkT+loncI0BvosLLrP7Hy9/D7aLz9gCldGz
-	 4bYaV06wUviyfClkOPcUMqeQjcIc8QelN8fDrNNZ/nOoeX2W8Ifc8HZ6zHa3+kVyOZj2q
-	 NQdgTLRECGlfJXh6+fuFDmkt3LE6Pdvxg26HlhNGH/1Wn4J0nzK+s0kQTDLhcXUq99g==
+	t=1798755008;
+	b=sCzLbdUq5Lgzh0fnr981bxh5XGWqoCbori3LPiwZjwyCqwGycHmp/n6IaQWfOnzZnd7K
+	 KABJDPL7uR1MfhffZpGuV38XlE2p4y2c2OagxIdqA5iqYn51whZGtOIPSWrR6V3aRGptk
+	 Vbq+r6KhfEN5HSHnflGdn2xp6Swvy9Nml0A0A8izhYq2+/OvhZ8iyOHiv3M/yQzAJpWbm
+	 JpV7tU8cbPsVTWUi6ezjHmEBKNRVi5UW4s646PXBSo8z7ELwIT3MFcKXvl9L0k8zwic0P
+	 Tdq10yCHXd+WDFPCG2FJuQWOMKDnlNvA2pcFlNYnYiM8SGoKphGDRHDV+jej3RP8JuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798754725;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=uTieUNQv1rkezW26NcWXyWh+6m/h2rgD3iuLFQfwfRc=;
-	b=KuHDXWGX/0h3Yyzq4bMn0u/Oc/7iGHHTOLTrOd7WmEnWvJ1hMEhdNgpAdKq2ph2ume/r
-	 23e6Y76GcbA1peM2b2GTGQ5KgOdpDxKOWnuFNBdDlAexePxxMcFeACBvY4V2Cc5oWTH8v
-	 mkObktfnSN46d0LnjcL7DCUSR2SnMY8BGXQrZxfZ0Ecvex2zYOY6nJwPz/7a0ygo/G4ET
-	 9rIbY7BaJnE/CGucllfty9tR+7xi7w2wvaDEdjjWhDVW+AX5nNqIgW1xcf1GN06voN02A
-	 uXQ6LMZES9p95iZbZ5BhxUbuwI4KNZg13PheXxiWqo6kAQpz3+PKhVsAANpKjsiuxEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798755008;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:
+	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
+	 Content-Type;
+	bh=NOIkzLcC6RsXK2TE63IuAFHObrf/9hxBXoyGpBtCmnU=;
+	b=LtBXLGUJNtUHc0JLk4ViB20hh7I4JqcxgWT544+TNMs0jA19d8IATgbDwaMAWNpdrztU
+	 Hpy/L4S8UoEvHerMNH9Zgo6Ggy73soanqzRTkfwbMv3AfCSL5yTt/tgna9mpHYR35p4Dy
+	 KjesBqkyly8g6zXFU7/nwXmJHKIEkIwVvmn/W8TWVeJUGyC5QHZ+QhVkniSPAL/ztD8iO
+	 GFmuCNdOHQTtW3rVl1pPWicFunS2sQuhImoZycQ0JFAdseV9J/iAgG0sY2tRm40YSXX5Q
+	 BAR1/FAsSMMo4BjQw1R1tZPAAZm1gccu6focB76krwc3YvJsUJ/wrmmeV1rCAr1Ce0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DyJ5N6Wg;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Hn2U+Cis;
+	arc=none smtp.remote-ip=103.168.172.145
+Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6412606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 22:05:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6412606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 285E7606A31F;
+	Thu, 31 Dec 2026 22:10:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 285E7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DyJ5N6Wg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798754725; x=1830290725;
-  h=date:from:to:cc:subject:message-id;
-  bh=uTieUNQv1rkezW26NcWXyWh+6m/h2rgD3iuLFQfwfRc=;
-  b=DyJ5N6WghrAEJoVB7YM9tIhbGVai9+0WgZdNfunPBLsIhuatUUmDUl+Q
-   j2yZyg099ocQ7HTwpBl8M2m1BrpTXHjt6blPxDv+IukWbHW4JMkTR0dNM
-   NKb44byiwY3w9lXSI2VIXLot8gmcC9a2UDHGcVk3Jhz5rj7U0ozQ5qEDv
-   0Ddd50bc3RX1CNgorgZnei3JNuGzFBfo8PrNczan/Lel9pe9+ZXc0/uM1
-   xycDaQi7sdvK1DfQTDZBj37oCiv3gEBoOGN/Q4R7v+DW/VgO5s1pRyODp
-   I3RyVybcvOEvA2I/fFUolRbsN0L+qk1yTr91jEj/FknrYksJ+nLUx20Jt
-   Q==;
-X-CSE-ConnectionGUID: Vr0PovKwSUG3MzRuBt96Kg==
-X-CSE-MsgGUID: jaEKryYYTuancf8sxtMU9w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7554095"
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7554095"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 14:05:24 -0800
-X-CSE-ConnectionGUID: I4LuzXKUQ+y8L/8q2j2h7A==
-X-CSE-MsgGUID: j0JVgLNKQhCy5V5qc4pImw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="18150065"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa001.fm.intel.com with ESMTP; 31 Dec 2026 14:05:22 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjOGu-000000000d5-2uo6;
-	Thu, 31 Dec 2026 22:05:20 +0000
-Date: Thu, 31 Dec 2026 23:04:48 +0100
-From: kernel test robot <lkp@intel.com>
-To: "Maciej W. Rozycki" <macro@orcam.me.uk>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- David Laight <david.laight.linux@gmail.com.>
-Subject: arch/mips/lib/multi3.c:33:17: warning: no previous prototype
- for '__multi3'
-Message-ID: <20261231230102.yaRzMzNX-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Hn2U+Cis
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfout.phl.internal (Postfix) with ESMTP id 4B0FDEC0184;
+	Thu, 31 Dec 2026 17:10:07 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-06.internal (MEProxy); Thu, 31 Dec 2026 17:10:07 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1798755007; x=1798841407; bh=NOIkzLcC6RsXK2TE63IuAFHObrf/9hxBXoy
+	GpBtCmnU=; b=Hn2U+CisR93w21Msssvx+XrlBdgaSlknF50qqb3m+W3mHmH176F
+	3/bG5quAHf8G7VOU8Hs/dzi6l83Q1cldw2mkJN/KFb8j2tQEODcfRBXZ2Lo3S+WM
+	HkzdIjCqafLY5SRTapJLAG1as7UN8UQMETXg+jHuEWKjn/iuVdAEoQdT4OM+Nh0a
+	QEUUAXhEE02/50Sw1TMjwunaquG1R0/w0Xm1SYfCk00XglimN9gb4Xk/YAPryCZP
+	ye1lI1ldCLYpaz6YPlmRhIs5r91yN3Dhh3oSNw8wfQzQETahFt11gS7cKLsYbsYJ
+	OFydaR1SSvftxd4TrfqsMPWNj3EOLehmNLw==
+X-ME-Sender: <xms:vtI2ayb80RvyX7JRPBItUNZUDWuw9in7okcTRwy71IncF-COZdRjlA>
+    <xme:vtI2a7b3_MA5GwvHJ66ZtNKossmDPqqV10lmOVzVhGXeAbX6tDHrsywwM9eZBEEdv
+    KSszY38YYplBkCpOaIso3nDd6dDuJaPIWnUaAOPVG2FuMFrtsuanGZn>
+X-ME-Received: <xmr:vtI2a3xlyzVvyguGtAwZ1FbJ-QpfmN1ppnR3s_qwkraOx-aOBLHc4fot59RY0uFZwCfRpfU84MeL_IdG8rSKwn4HrJIo__R_Oiw>
+X-ME-Proxy-Cause: dmFkZTFWXXAAehWP8f01xMHNgHJrYYMCYCR7uG7DEw28xq7YYsQRsLCqHaMOxmANMTqWZe
+    yMN7RV3NUO4Isq6nhbtjEpHpOuamBDeXhTLpaWgvQtJXPstGICFKLKJTsF/Nc7LS++VACf
+    vdSYPpFeoD08aLaRw8JXsBk8uEOi7lp7B+jixwnXBVLCTPKUR/iAC5Tly74MFsxZeHWlu6
+    +GC5jQe/gPF00XswDGMmkw9OC6IeAUtKj8uWOQLAliu0syJy7ujyTsNpy9gJjd4nzuRchA
+    d+RYMP6SWHLlyrFQ1IhwGHgfsKG2TXvZLu+MYKSHUqTnwsBors1FSYCA21EWEgO1owsACq
+    ULbk0/LPGNf+b3uw9EPBRiZliAaqiqJlmguFqQQpYxG2yhlOBDLoUC0dt3aNDnV3L1QCxE
+    uUzkEn0yE9meMd5cPihqPOdOQyHSVL/2lg6IawtwJ9rpjtYlEI/ln0yXRBFDT7GRlmyYdx
+    f+BKpxFSm7+jVHLs7Rhpz6e0sWBHnB4ROPZsEkA2gErFFd7I6sKA8eEBUkaQyW1OLS3aTv
+    U03Xm6sZYTonGxPkD/b+3s/X2/ig6PowkilZ5qsd6OOJavHPuGfHg39UewiHLC2G/LHAOD
+    lW72ymnS36sdUVFpxX6T7j9xb79ma/lLB9iy4IbnyoXvfb5EYj7iEIIBn0OA
+X-ME-Proxy: <xmx:vtI2a3euiX1XLfdsotQVYHnr937EYaHR4RybunHspsoD6BlPKgVizw>
+    <xmx:vtI2a870jLdE2UMHaUyye81qwttJz4RWJUEsGete3mtMIvhS4PfFWw>
+    <xmx:vtI2a8LVVX-VwkA9YejOMufsx2uFqLDEcjqold9xFLERr0RdW-9syA>
+    <xmx:vtI2a0yTvpeca6A-dwcrfvU56XrtmRmfvp3bhm45lunTraP7zLIXEA>
+    <xmx:v9I2ayUdEN7EvSWlWdfRbTb_ptUqoA3G3yDgWoOe3az4mxVAi8UzTN8U>
+Feedback-ID: i58a146ae:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 31 Dec 2026 17:10:03 -0500 (EST)
+Date: Fri, 1 Jan 2027 09:10:04 +1100 (AEDT)
+From: Finn Thain <fthain@linux-m68k.org>
+To: Jakub Kicinski <kuba@kernel.org>
+cc: Yuansheng Yang <0xbeac@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+    "David S. Miller" <davem@davemloft.net>, 
+    Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+    Geert Uytterhoeven <geert@linux-m68k.org>, netdev@vger.kernel.org, 
+    linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v3] net: macmace: free IRQs and DMA rings in
+ mace_close()
+In-Reply-To: <20261231102822.55dc8de6@kernel.org>
+Message-ID: <a87ffae7-1dd5-3045-537c-192583ae4b0f@linux-m68k.org>
+References: <20261231073810.2236865-1-0xbeac@gmail.com> <20261231102822.55dc8de6@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,60 +94,21 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   60033c8dd82da88b3dc7bfdd0895dfcea7017078
-commit: ec8bf18814915460d9c617b556bf024efef26613 MIPS: Fix the GCC version check for `__multi3' workaround
-date:   9 months ago
-config: mips-randconfig-r2109-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231230102.yaRzMzNX-lkp@intel.com/config)
-compiler: mips64-linux-gcc (GCC) 8.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231230102.yaRzMzNX-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: ec8bf1881491 ("MIPS: Fix the GCC version check for `__multi3' workaround")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261231230102.yaRzMzNX-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
->> arch/mips/lib/multi3.c:33:17: warning: no previous prototype for '__multi3' [-Wmissing-prototypes]
-    ti_type notrace __multi3(ti_type a, ti_type b)
-                    ^~~~~~~~
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 
 
-vim +/__multi3 +33 arch/mips/lib/multi3.c
+On Thu, 31 Dec 2026, Jakub Kicinski wrote:
 
-ebabcf17bcd7ce James Hogan 2017-12-07  31  
-ebabcf17bcd7ce James Hogan 2017-12-07  32  /* multiply 128-bit values, low 128-bits returned */
-ebabcf17bcd7ce James Hogan 2017-12-07 @33  ti_type notrace __multi3(ti_type a, ti_type b)
-ebabcf17bcd7ce James Hogan 2017-12-07  34  {
-ebabcf17bcd7ce James Hogan 2017-12-07  35  	TWunion res, aa, bb;
-ebabcf17bcd7ce James Hogan 2017-12-07  36  
-ebabcf17bcd7ce James Hogan 2017-12-07  37  	aa.ti = a;
-ebabcf17bcd7ce James Hogan 2017-12-07  38  	bb.ti = b;
-ebabcf17bcd7ce James Hogan 2017-12-07  39  
-ebabcf17bcd7ce James Hogan 2017-12-07  40  	/*
-ebabcf17bcd7ce James Hogan 2017-12-07  41  	 * a * b =           (a.lo * b.lo)
-ebabcf17bcd7ce James Hogan 2017-12-07  42  	 *         + 2^64  * (a.hi * b.lo + a.lo * b.hi)
-ebabcf17bcd7ce James Hogan 2017-12-07  43  	 *        [+ 2^128 * (a.hi * b.hi)]
-ebabcf17bcd7ce James Hogan 2017-12-07  44  	 */
-ebabcf17bcd7ce James Hogan 2017-12-07  45  	res.s.low = dmulu(aa.s.low, bb.s.low);
-ebabcf17bcd7ce James Hogan 2017-12-07  46  	res.s.high = dmuhu(aa.s.low, bb.s.low);
-ebabcf17bcd7ce James Hogan 2017-12-07  47  	res.s.high += dmulu(aa.s.high, bb.s.low);
-ebabcf17bcd7ce James Hogan 2017-12-07  48  	res.s.high += dmulu(aa.s.low, bb.s.high);
-ebabcf17bcd7ce James Hogan 2017-12-07  49  
-ebabcf17bcd7ce James Hogan 2017-12-07  50  	return res.ti;
-ebabcf17bcd7ce James Hogan 2017-12-07  51  }
-ebabcf17bcd7ce James Hogan 2017-12-07  52  EXPORT_SYMBOL(__multi3);
-ebabcf17bcd7ce James Hogan 2017-12-07  53  
+> On Thu, 31 Dec 2026 15:38:10 +0800 Yuansheng Yang wrote:
+> > mace_open() requests dev->irq and mp->dma_intr and allocates mp->tx_ring
+> > and mp->rx_ring via dma_alloc_coherent(), but mace_close() does not free
+> > them. Instead, mac_mace_device_remove() unconditionally calls free_irq()
+> > and dma_free_coherent() for both rings.
+> 
+> Please stop sending this. It's an ancient and likely unused driver and
+> you can't get the fix right in 3 attempts.
+> 
 
-:::::: The code at line 33 was first introduced by commit
-:::::: ebabcf17bcd7ce968b1631ebe08236275698f39b MIPS: Implement __multi3 for GCC7 MIPS64r6 builds
-
-:::::: TO: James Hogan <jhogan@kernel.org>
-:::::: CC: Ralf Baechle <ralf@linux-mips.org>
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+I won't object to your "three strikes and you're out" rule for netdev.
+But wouldn't it require an actual review of v3?
