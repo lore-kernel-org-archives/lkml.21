@@ -1,95 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798739714;
-	b=0SI+7aBvduDuLFL0uxXjSbh3qX7bdLu8tLVHj5iUZ0pX56cUQ3oI2nqJkiqzlml2FbNl
-	 6NcWZ6o1rJmtOMdgBNE9aiM37+yJ+6IivR1GC0qQK8QXybcIJuaXCtzQ8Nj+qH/gmbiKz
-	 jMjIOoBxlxezWbFLoMYxRfJk2c+25tan9oDGWYtDanTsiLscB+o3ARCj4vLleK4fnZa/E
-	 WK6MQBxgpsHn3eDyaj7cCDJPrCsUb0Q1p0qvmnrvYuPlPniBJZ/6CUC3bn45KC/C3vw1D
-	 IC3g2XJwIElod03xYPm3iimrSTS8Qa1PkKeO2muGYfJjOKOC0KBrBPX3wSNvtb3tMpg==
+	t=1798739813;
+	b=kDWraz+MjgZn5tTVc473hBSlfuqCLsFcNp1IN44aVycRloW9mnTJEnKqSltwlfVsxAP2
+	 XyRWBb3Mpb1UlRDJniCbW65rHMqoe3Jpcu6RULIAnpewjcpCQMdh1adUIPp/NufnJHFMT
+	 TZQdoqcO1hiO7YbBNV2e4Vd4An0VnBMYii8v0Yt/7fmEbNDfeOZuiw0v/cyhcv5+T/Y2T
+	 TXPapHTCfyBhff2TsbAsE690/e/V/Yy8JumIKiciYcMSFo6EcMkbXKatoNRZ9e9QedK/1
+	 6LPNMdhHVOtMlSq8Qf/M2DWpCmGxajXytOLT/DdWS85D3pEAeQSbKyiAdH6DSCWZEVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798739714;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=zNI2l664f930zDpxElv7TwGRMw4mtNAoh6C5O/07SmY=;
-	b=u6a3I+0zWkRz3x1qW0TcVqyNoYtm0X0vlMD8ZxfCG2gasrrAN0xG9RgbIhxHqOtBOlWJ
-	 X63fiKyAmch+ymDFgICZrsRphayvUG++mA09tsF+crFo+k31ZGyWOjhPL+3ouHeCOgqFa
-	 N4j2WGSNyfO6L7CBqHDmyBp2Cx7rK/8JXaiJoq2bFiuWH8a5P0F9gik6phFAo5Fz0YoOE
-	 H6VJxbG3atBj2EC0vFlOxtco4vvhb4++gYy8THUgAe1XpDR26PUqDOcdk7VANR6DmmXma
-	 UZRhhunGlqmlyBYuEgKmEIwSRoa+Un5eVu0cF4npffoyBmPq8JvJUHeuaMKtxXV9sGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798739813;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=loPr85ymMGea6onsAFAhKaGq0vMH0p/lekRGy/lCEhA=;
+	b=pUGXMuOM8weAFXtbrIK5DhibkIg77FY2JMhhDEVFKrBBKxsGZIlShDwMy+c9bgxDoKlN
+	 bFHOsoDe1Gt2GavDzHpB0//Uo33cBW50QFTgz270XeZ4jS6AUdZnn5ETkWh2kGIVq/mjX
+	 eOofJmpDL2GMJ0UtxMvjgnwyHzu/c1LXzW3w2ViIlXAwfGU9jsImwftkb7CsstuSq9U9+
+	 EOh8+fG4kGtJwiXtL4sixAXOw9hMLApD9i4m+F2/HWq+sU2G+ZVF1BE9q08mHO8ffLWh1
+	 QBPqbaV8jER736DwImXkkeF/t2L0jzAvCfYi07+tqc+lmujXNDL76B6ncQORjLjN7UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oFwp61JH;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=VKYp1wKC;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10980606A683
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 17:55:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10980606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90C84606A31F;
+	Thu, 31 Dec 2026 17:56:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90C84606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oFwp61JH
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4efc3dab70bso4463511f8f.3
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 09:55:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798739712; x=1799344512; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zNI2l664f930zDpxElv7TwGRMw4mtNAoh6C5O/07SmY=;
-        b=oFwp61JHUZCuEhAyUD5Ac3BnguHI7t6gWVJGmbhegy9GIYHx3zd2KNmdA68XwWYenS
-         vGEfQQK2x9GYKkYWDIkW4GC0qZ+oQEVOhKx6yT7wuZ21gM3jtP3V4ZjweE3XTLocIyjr
-         K16GpTNkqItNegimpi2llYc/9Vg2eH8RtuzxCWyyq+f3eithFVrz5aiaWbA2q+1qF663
-         daZaJDdTQnu9U+4JL2XJGATu7Q/rPmo0GMOqdYkz3zwa+ZcfpEBHWxJ1uzK16vF2zsPZ
-         NCksbSlwbwbu15Ww1WiNxJ/Eo+/I/qWIEqK58hQlspNEQVcdPSmNeVMdmHyU40TVQrzT
-         dxmA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798739712; x=1799344512;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zNI2l664f930zDpxElv7TwGRMw4mtNAoh6C5O/07SmY=;
-        b=haOAul0td1ExpnTm7Igi0MklLP+njVxUfWigwlETwN9/o8Ya5WFf23lVgtdOTINMqT
-         xCh3NttbpGiCJeOEaINQAixNY6bxFXAlZr7hiuq9ePGrC9XU65NfWauYho8N1pAeP0m/
-         vpt+BcmBQS7aN3wKG/HBUMEB3jqvk7L61mMksniSOVHW4BuszyJnNOJeQvpvBqnLa6K9
-         UtoCRWBp3GH8xHG6Fe5TPYMZZ3hitcn66oJUdSo2nPfJtVUaEtRQn1AGyizAXGJ8hPet
-         wvJHn42hZGciDDP8SpNRdKnV1bzz5iRyj9A2+DwVlBeTdQIwYuKn08G5vj2Qx5qiNI5R
-         I++A==
-X-Forwarded-Encrypted: i=1; AL+hErFWnqx0qswp1/rxY+OEDfqESiVwYCW3dYIq94ZrywKyuSsoRS2XlfXwsrQimJW1Z1fox+gYFroJvYl4lbk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFkQTe6CevVQIeiJtSqka0rjZsGfiS6sZ4PndPI24ntsKH64zpO
-	t4Vm0vj9JPBJ8PStgVbhxyJesjG6l33h7SzptoPGau9uREucR+rPswFz
-X-Gm-Gg: AZFdTZdB7FxjamG01aWxP4zx/W+oBr02wfPEOmgXDMmWIGNyCRva+eNXmx8jt5W2rrB
-	RLWAG1FS3OqpU8TBOPVQ5p/RQxHTZlhRFQo8lvp8nBhD6ob+LhRTjFOqTUrFHVLcpKtpDB2e1zm
-	Xwv5uqebf5F84A1eetjIUseZh5rjmZiXsg13HTOUFSE9nUqz2BEknYUpTB01y4im9cj7+S+JeoC
-	BgeYqOuGizuWx8gtSDhj9c233mqfWhvOQ+KWzHQNyLUVMP2A3/lLLdHlmENOsgP9yW5ZaBiZJae
-	x5+jRMD1gVh/MaNhXhtP2tE2kfIhC6Eysf7IbtAsEKYC/NfVba9tOxQVQ6oslIOwaBIEOFY3M1c
-	JBJBUyv8eV/96PvYtJFc+7u7paRxyTEkw1s2d5/XU4fkPNqr/wG8P8n+K29rBESPJmFY3dzT5eT
-	FXpIAH1O5pTuQFZmIDJyAzTrFvC5+AUMhTERPvT+UOKtdmIqqnr3WuVw3loWiH6sE9EH99i3z2p
-	H4jEbrjsP8eknV+qPYYfxKYXR6KPJaxHvHRjD4XA8PxLcz7HlB4kZfS/BhJa4zy+ptVHB3EfJyj
-	nFtshXyIa62HUhr3j1bM3nFXm7J73m/8qnq8kvStlliejyWpGzl8n+7X
-X-Received: by 2002:a05:6000:41c2:b0:4f1:4e68:a372 with SMTP id ffacd0b85a97d-4f14e68a5b1mr37389759f8f.13.1798739712408;
-        Thu, 31 Dec 2026 09:55:12 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1863ca23asm2958868f8f.34.2026.12.31.09.55.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 09:55:10 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: Luka Gejak <luka.gejak@linux.dev>
-Cc: Ping-Ke Shih <pkshih@realtek.com>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: Re: [PATCH rtw-next v3 2/2] wifi: rtw88: keep the TIM download clear of the TBTT
-Date: Thu, 31 Dec 2026 18:55:10 +0100
-Message-ID: <20261231175510.4090431-1-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261231142308.94115-2-luka.gejak@linux.dev>
-References: <20261230144342.3746453-1-mehmet.fide@gmail.com> <20261230144342.3746453-3-mehmet.fide@gmail.com> <20261231142308.94115-2-luka.gejak@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=VKYp1wKC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1798739810;
+	bh=b42GmCH/1UuUEbxb7OEojYkCrXPKwihPNjO0pSwFpWQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=VKYp1wKCdbXZjb7+AInO6I3UOu4XcEKuHOnGxUCDNbONRIIyO/6JrFHvEYGErQgnW
+	 2I54bxNsB6UWNsKY+UBt83G8Ldiixm0EisJdbPrLBW6VaBcUVH82tQ8qrtvqBboYYj
+	 B5SIK+cwiwlGnSJVjfF9/Nm95+lFsYPb0x6AI05lhQZfc/8Zu1yRxa6VW/GBn9XKv+
+	 nr1RamTU5JaGBN2jTxAySGhp7z9vWUDUlnj9JxlZ1FGSjGA5iQ5Go55fxU19szrY8Y
+	 +07aI7cOOq7N/4x9x7gjDAY6jy6OlzUG7FTEHFGNlgADqAeIxMve1tifGMNK+gThvw
+	 Aqc0hqrtl1+SA==
+Received: from [100.64.0.241] (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id A485C17E085C;
+	Thu, 31 Dec 2026 18:56:49 +0100 (CET)
+Message-ID: <8140d5e8-28d6-406e-809e-160be1a53875@collabora.com>
+Date: Thu, 31 Dec 2026 19:56:49 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,14 +61,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 06/27] drm/display: hdmi-state-helper: Support HDMI 2.1
+ FRL mode validation
+To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+Cc: Helge Deller <deller@gmx.de>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Andrzej Hajda <andrzej.hajda@intel.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Sandy Huang <hjc@rock-chips.com>,
+ Heiko Stuebner <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
+ kernel@collabora.com, linux-fbdev@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
+ <20261223-hdmi21-frl-v1-6-ec4c74878c2e@collabora.com>
+ <20261226080445.59967-1-pavone.lawyer@gmail.com>
+ <c8fa0d43-fdb1-4745-bf2f-952105a427ae@collabora.com>
+ <286C38F7-281F-4A74-99E5-ADC93542B73C@gmail.com>
+Content-Language: en-US
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+In-Reply-To: <286C38F7-281F-4A74-99E5-ADC93542B73C@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Luka,
+On 12/31/26 7:29 PM, Francesco Saverio Pavone wrote:
+> You're right, I missed that path. If the committed state has scrambling or
+> FRL, the reconnect already does the modeset, so my hunk isn't needed for the
+> case I described. The only gap I still see is a mode that runs on TMDS at 340
+> MHz or less, without scrambling. drm_connector_hdmi_sync_scdc() returns early
+> there. > If the new sink supports FRL and its max TMDS clock is below that
+> rate, the next commit with the same mode switches the config to FRL without a
+> modeset. This is again from reading the code, and I don't know of a display
+> like that, so it probably belongs with your theoretical cases.
 
-> could we save it there and use it here and in
-> rtw_core_set_tbtt_hold()?
+Yeah, that sink would essentially advertise support for HDMI 2.1, but not for
+HDMI 2.0.
 
-Yes, v4 will keep the interval in rtwdev and use it in both places.
+> I can test the next version on my ROCK 5B+ with an LG C1.
 
-Thanks,
-Mehmet
+Thanks!
+ 
+> Happy new year!
+
+Happy new year!
+
+Cristian
