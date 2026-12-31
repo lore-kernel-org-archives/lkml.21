@@ -1,60 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798741973;
-	b=QeEXoUrrZuynI9OQmB5FqyOEFaJM9vkBTkKi9S6qdT6g9l4Afj4TALLlEDmqo2PSa9Qd
-	 lb9pbrvL2JtLmaTxPNJvVvY1kGCr/yp+iEJJvnbsxSEyXZpsLjJTGtG8/nUdBwqOxfsHC
-	 SR9mqe+/0vcQgnGBVjaQSFlVe7gs7Z6KykJdNwVRSmh6tx1mXImIBadsdt72dM5laog+T
-	 ye1t2WuIoA15lFMN0sWMwkq1U285vkl84ltig2AxRxujW7F1taioIHn3n5S6+DOMjN57k
-	 lmgmBErv1o4uis0sF2fSSXOK/ZaDY1JTAqb6woHWtKmttQQhbrzFZoAjhVDLhco1jDw==
+	t=1798741978;
+	b=osUunTurHASe/k5MDFehAjQ5FjfPZPdyl0Na68xkDBorcdAD+8Wd/+2dU8QYS/H+BcDz
+	 ww7FI2xxn+p0L0OyxRCAf6YFoQrfri5Vh/fIVVAyZBjC59k+BqkRfiKei00Y4Na/bt687
+	 mn+57k4BK4X8ttSnjQ7DqrZzPdVNvmhvrt3mfMPeWLNsG+AOBnqoWS7A7pWwyXpXyRoHD
+	 wBy+yng/TdnjqR53oEoHuxHhOaYhBBAussb1ZrnCAfwBaDLLovGXT1M/COqrzP1PyDO/c
+	 Z05yNueuTb8wQZ74uzL7TZCMgT5hyuXmlwYMlu5cwi/2QEDnR+dJZVcB/norLrkpkJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798741973;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
-	 X-Last-TLS-Session-Version;
-	bh=9sOKNALeA3jOmq598usMqqzCFT/oImRd5QWPrAQ68+I=;
-	b=VyU+SBTtKmtzdMY8CTBcEwACPZPKkiZLRbtehOGmeV7V90LnZ/tcWwfBda6jxMgh9cIF
-	 N5mRKw4ayx0H8xI2GPI6N8Mqafa73tIV+8t85/pz/88/DhJIKMTnTtkNlLuBNcRwibD+O
-	 RncBdxPTVMHhuQ1OpXeX/hhtXrPcuSjQ6l3Yz48EkQeKGBYvEEk31k2FgrvVrRlvlINoI
-	 RLJNQGEfdQxvPuTOYFJE4T9fYM96B76ztrRxSpbx13bZ8KspogNjRRLEnYvT1l49NCohT
-	 7/Ii8fft42Ef4VCNGlIau7JvcsV7DPaqfAV5/V8+F3Rlgorm44Xy3ocDM+7uo3tF5UA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798741978;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
+	 X-Mailer:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
+	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
+	bh=vn1yfECrJV23Al6J3H4nj1bSkMr/vC8/CvaYIB4CgXY=;
+	b=V5AUt/S+ohzF1noPUaDmMOnz4WpVK3ygvXWK/kRH5NmTZXoWtN+mjYb/E+33Sz3HjR+X
+	 W4CiELWQMVbZ8JhEC+HeuV6lceK84aGPqT6r8sPWYgmJx/w9+TbYgJEIfttcyjO0dG0OM
+	 lGWOglPXbYt7i/gPwfN/Gb7g/xeOKnb5yJ5MFnXUlA375Ha8DWRdVBDJtvfhWsGllt5BC
+	 rtol50imbXXCO+2XT+K4e6SMZLjKLCCeXa5dKiOhf4eDGcEOS8++WpSln56ckgjalmZMM
+	 linyEqeR9K51YIW37iMSftcAYr3UH/TKAwZvg6J3xeEk0bahvBRgpbWjJJst6qInw6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=A7gi6pSa;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=fqwqf.xyz;
+	spf=pass smtp.mailfrom=send.fqwqf.xyz;
+	dkim=pass header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=tEUtmYoM;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=Cjv13pFT;
+	arc=none smtp.remote-ip=23.251.234.53
+Received: from e234-53.smtp-out.ap-northeast-1.amazonses.com (e234-53.smtp-out.ap-northeast-1.amazonses.com [23.251.234.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8470C606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 18:32:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8470C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D92C606A686;
+	Thu, 31 Dec 2026 18:32:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D92C606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fqwqf.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.fqwqf.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=A7gi6pSa
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 73D601A021F;
-	Thu, 31 Dec 2026 18:32:49 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3AC5F608A6;
-	Thu, 31 Dec 2026 18:32:49 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4606F11550051;
-	Thu, 31 Dec 2026 19:32:42 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798741964; h=from:subject:date:message-id:to:cc:mime-version:content-type;
-	bh=9sOKNALeA3jOmq598usMqqzCFT/oImRd5QWPrAQ68+I=;
-	b=A7gi6pSaOliP4pa1X1abHOgVoXhI0bqhVJMU2gb40kW1sw8R4Cr44wrtleECXxCSq1qbKG
-	C1V7zbmFXycob6h2cQQZMXAWKfFZzMvdhZA4bqItJ+dh2VJzmM9jCAWVk2+3fo0rHoUU5k
-	zewfIUT/LsuTJpDZRd1Iu6ZxPC60KdvVe+IUd7+3e+8CFB6lkRahT2StLq5BzWLLuKZn5K
-	Ic9xCLEqC4SSycOpPgZuigu3Bcw8SLnQEsfHg8oOlaTBxoeWz2cE6ieI9/04nhM4KEZAdE
-	A20vMKr2QyGsLqjaZzedvBD1VW6jJ1D0ePGMxGBQZbHwBCZntp47IF1QlrBWhQ==
-Date: Thu, 31 Dec 2026 19:32:42 +0100
-From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [GIT PULL] I3C changes for 7.5
-Message-ID: <202612311832425cafce36@mail.local>
+	dkim=pass (1024-bit key) header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=tEUtmYoM;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=Cjv13pFT
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=fqwqf.xyz; t=1798741977;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
+	bh=CGqUKmuTNLFe7QgBuiuQhh3D7kuLYhONDUdCiL3M92w=;
+	b=tEUtmYoM/lfdxPBBODVUrMdBgtERAfT6uBD+Dosn+6N7vXKDiYYNOPuwEwni7TPX
+	y5KU9NV5hkEZLOnH4B7F52+UtYSpAnvJw7WxJsHManueMlLUKC4odCoZFATWWVVlAKf
+	zjxhSM4LMVHagnVfFge7SATNFowhdVgiPZHArSow=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1798741977;
+	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=CGqUKmuTNLFe7QgBuiuQhh3D7kuLYhONDUdCiL3M92w=;
+	b=Cjv13pFTtbWUtiBGD7QQbGSJMql848g7yinLZ2a642HYN6TCSJv+HuTRGn5zGcSe
+	E7NAi0iClUvGkERhN8+0KVfyNdAv2yCvjBjWqX3k7mXCtS0DmrIYyByrjDYYABuUhkl
+	ihc3uWGUDppRSyq4rPx41wuKKujkdqU7yQMysa4o=
+In-Reply-To:
+ <010601a2cd50e4d4-de8bba07-106b-4998-960e-898c50975ad1-000000@ap-northeast-1.amazonses.com>
+References:
+ <010601a2cd50e4d4-de8bba07-106b-4998-960e-898c50975ad1-000000@ap-northeast-1.amazonses.com>
+X-Mailer: git-send-email 2.53.0
+From: Jizhou Tong <fqwqf@fqwqf.xyz>
+To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Cc: vladimir.zapolskiy@linaro.org, loic.poulain@oss.qualcomm.com, 
+	mchehab@kernel.org, wenmeng.liu@oss.qualcomm.com, 
+	william.bright@imd-tec.com, linux-media@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [RFC PATCH 1/4] media: qcom: camss: Release VFE completion
+ mappings by owner
+Message-ID: <010601a2cd606628-325e725a-e816-4858-a26b-020081871cc7-000000@ap-northeast-1.amazonses.com>
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 31 Dec 2026 18:32:56 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,112 +74,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=utf-8
+Feedback-ID: :1.ap-northeast-1.6BGMgStFQE7EJYq5syaCRzdneEHVt/+DAaGDrqUmDs9QLO4/SllUBZ3fHvnZ8rcAX/3IjUyTRgi5JFZsWrikFHwlPJqCkqEMlxDFM4JXh+ycxH/J5Tudg5bGdz6h4331g1L1EFsGR8kuYNfGLsrxz4Nym4YXoPcZxeVkrHry4Zx21n8vEVLEjc7s+OCM8PU9:1.ap-northeast-1.DTXDV/V9GPBWozcllKo8innbNB2qs2O/3F8XZSzd9ZM=:AmazonSES
+X-SES-Outgoing: 2026.12.31-23.251.234.53
 
-Hello Linus,
+vfe_get_output_v2() maps the completion port by line ID. A PIX
+output on port 3 writing Y and UV through clients 0 and 1 would
+release the mappings for RDI0 and RDI1 and leave its own in place.
 
-Here is the i3c subsystem pull request for 7.5. On top of that usual
-fixes, we get support for two controllers in existing drivers.
+Release the entries owned by the line. This also handles dynamically
+allocated write masters on the older VFEs.
 
+Remove the mapping under the =
+same lock that stops the clients. An
+interrupt between stopping the clients=
+ and dropping the mapping
+could otherwise refill a stopped output. Drop the=
+ stream reference
+even if the subsequent reset times out.
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+Assisted-by: Codex:GPT-6
+Signed-off-by: Jizhou Tong <fqwqf@fqwqf.xyz>
+---
+ drivers/media/platform/qcom/camss/camss-vfe.c | 30 +++++++++++--------
+ 1 file changed, 17 insertions(+), 13 deletions(-)
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
-
-are available in the Git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/i3c/linux.git tags/i3c/for-7.5
-
-for you to fetch changes up to 8704e453a7451fd290345f9f3e0f53cfbf638718:
-
-  i3c: Make bus rate constants unsigned long (2026-12-26 17:28:15 +0100)
-
-----------------------------------------------------------------
-I3C for 7.5
-
-Subsystem:
- - Add helpers to get the maximum transfer size for a device so controllers
-   can report their transfer limits.
-
-Drivers:
- - dw: limit the DAT depth to DW_I3C_MAX_DEVS, fixes
- - renesas: RZ/G3L support, fixes
- - mipi-i3c-hci-pci: skip Intel bus instance whose SCL is not muxed
- - svc: Amlogic A9 support
-
-----------------------------------------------------------------
-Adrian Hunter (1):
-      i3c: mipi-i3c-hci-pci: Skip Intel bus instance whose SCL is not muxed
-
-Alexandre Belloni (2):
-      i3c: master: Release fwnode reference of I2C boardinfo at unregistration
-      i3c: master: Give I3C devices their own fwnode reference
-
-Billy Tsai (1):
-      i3c: master: mark OF bus child nodes OF_POPULATED to avoid legacy I2C rescan
-
-Defa Li (2):
-      i3c: master: Set I2C client for dynamically attached devices
-      i3c: master: Disable slave events before RSTDAA
-
-Diogo Ivo (4):
-      i3c: renesas: Fix MDYAD(x) field length
-      i3c: renesas: Fix zero I2C SCL rate on pure I3C buses
-      i3c: renesas: Drop comma after OF match table sentinel
-      dt-bindings: i3c: renesas,i3c: Add RZ/G3L support
-
-Geert Uytterhoeven (1):
-      i3c: Make bus rate constants unsigned long
-
-Joshua Crofts (2):
-      i3c: dw: remove redundant pm_runtime_dont_use_autosuspend() calls
-      i3c: master: svc: remove redundant pm_runtime_dont_use_autosuspend() calls
-
-Junyi Zhao (2):
-      dt-bindings: i3c: silvaco,i3c-master: Add Amlogic A9 support
-      i3c: master: svc: Add amlogic a9 support
-
-Karl Mehltretter (1):
-      i3c: master: Fix i2c_dev_get_master_data() reference in kernel-doc
-
-Maoyi Xie (3):
-      i3c: dw: check the response TID against the command count
-      i3c: dw: check the response data length against the receive buffer
-      i3c: dw: limit the DAT depth to DW_I3C_MAX_DEVS
-
-Rui Wang (1):
-      i3c: dw: Prevent premature transfer completion on IBI
-
-Shubham Patil (3):
-      i3c: Add helpers to get the maximum transfer size for a device
-      i3c: dw: Track the transmit and receive buffer depths separately
-      net: mctp i3c: clamp transfer lengths to the controller limits
-
-Wolfram Sang (1):
-      MAINTAINERS: add renesas-soc list for the Renesas I3C driver
-
-Zhang Yuwei (1):
-      i3c: master: Skip IDR cleanup if bus ID allocation fails
-
- .../devicetree/bindings/i3c/renesas,i3c.yaml       |  31 ++-
- .../bindings/i3c/silvaco,i3c-master.yaml           |  26 +-
- MAINTAINERS                                        |   1 +
- drivers/i3c/device.c                               |  49 ++++
- drivers/i3c/master.c                               | 118 ++++++--
- drivers/i3c/master/Kconfig                         |   1 +
- drivers/i3c/master/dw-i3c-master.c                 |  60 ++--
- drivers/i3c/master/dw-i3c-master.h                 |   3 +-
- drivers/i3c/master/mipi-i3c-hci/mipi-i3c-hci-pci.c |  32 ++-
- drivers/i3c/master/renesas-i3c.c                   |  17 +-
- drivers/i3c/master/svc-i3c-master.c                | 309 +++++++++++++++++++--
- drivers/net/mctp/mctp-i3c.c                        |   8 +-
- include/linux/i3c/device.h                         |   3 +
- include/linux/i3c/master.h                         |  23 +-
- 14 files changed, 593 insertions(+), 88 deletions(-)
-
--- 
-Alexandre Belloni, co-owner and COO, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+diff --git a/drivers/media/platform/qcom/camss/camss-vfe.c =
+b/drivers/media/platform/qcom/camss/camss-vfe.c
+index 485feb0bd7..=
+6d37ac3228 100644
+--- a/drivers/media/platform/qcom/camss/camss-vfe.c
++++ b/drivers/media/platform/qcom/camss/camss-vfe.c
+@@ -1221,22 +1221,31 @@ static void vfe_buf_flush_pending(struct vfe_output=
+ *output,
+ 	}
+ }
+=20
+-int vfe_put_output(struct vfe_line *line)
++static void vfe_put_output_locked(struct vfe_line *line)
+ {
+ 	struct vfe_device *vfe =3D to_vfe(line);
+-	struct vfe_output *output =3D =
+&line->output[0];
+-	unsigned long flags;
+ 	unsigned int i;
+=20
+-	spin_lock_irqsave(&vfe->output_lock, flags);
++	lockdep_assert_held(&vfe->=
+output_lock);
+=20
+-	for (i =3D 0; i < output->wm_num; i++)
+-		vfe_release_wm(vfe, output->wm[i].bus_client);
++	/* Fixed ports and =
+dynamically allocated WMs both record their owner. */
++	for (i =3D 0; i < ARRAY_SIZE(vfe->wm_output_map); i++)
++		if (vfe->wm_output_map[i] =3D=3D line->id)
++			vfe_release_wm(vfe, i);
+=20
+ 	for (i =3D 0; i < line->num_outputs; i++)
+ 		line->output[i].state =
+=3D VFE_OUTPUT_OFF;
++}
++
++int vfe_put_output(struct vfe_line *line)
++{
++	struct vfe_device *vfe =3D to_vfe(line);
++	unsigned long flags;
+=20
++	spin_lock_irqsave(&vfe->output_lock, flags);
++	vfe_put_output_locked(line=
+);
+ 	spin_unlock_irqrestore(&vfe->output_lock, flags);
++
+ 	return 0;
+ }
+=20
+@@ -1262,6 +1271,8 @@ static int vfe_disable_output(struct vfe_line *line)
+ 				ops->vfe_wm_stop(vfe, output->wm[i].bus_client, line);
+ 		output->gen2.active_num =3D 0;
+ 	}
++	/* A late completion must not =
+refill a stopped write master. */
++	vfe_put_output_locked(line);
+ 	spin_unlock_irqrestore(&vfe->output_lock, flags);
+=20
+ 	return vfe_reset(vfe);
+@@ -1279,18 +1290,11 @@ int vfe_disable(struct =
+vfe_line *line)
+ 	int ret;
+=20
+ 	ret =3D vfe_disable_output(line);
+-	if (ret)
+-		goto error;
+-
+-	vfe_put_output(line);
+=20
+ 	mutex_lock(&vfe->stream_lock);
+-
+ 	vfe->stream_count--;
+-
+ 	mutex_unlock(&vfe->stream_lock);
+=20
+-error:
+ 	return ret;
+ }
+=20
