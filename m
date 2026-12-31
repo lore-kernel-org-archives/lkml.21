@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798679724;
-	b=vrdkIk+Gfl0AqGc8XB0jMSIauLaYcaMIXMxECfyGKAqTvhNzgkx1iumitKz1A7mRMQhz
-	 ABTz6mXej5mM1r9QL2kNfu/eKFNPV3UCG1Dg+TmqIIwWXlDDGIcZrA1HKfUxI6XeVGGE9
-	 Qq3eji75Jbv0zPxG3iTFEuPQyklksleWpEtuMKZrIVpUWj4je8RJEK7eguX2yDB2xPsFq
-	 x8rruLEAfexZGLHtDqO+reChnUVfZri06JIK3nPAkmiLr43K/3CKiJtYT3N2pj13jbl87
-	 6hzXgqXsVdMhSdNSPq7Gbi3X0tH9HvDp0ZpfrlJR+QA/l20FnJzonrmgV1mzwfiUEaQ==
+	t=1798679725;
+	b=R1wxUntCcMlMWTxUJxjvuq+4OD+lpp4I+VcWinIuPG5XFHX//YsPfrne6bepw/1XTzW7
+	 PBEoY51L3cucHeou8yFv3lHjft7L7k5vZTlClDCHCIOBOSAqqo/az7pUA/RzTEa62YHQA
+	 ZXE8QyL3Ed4Y/y5Pb53XeNNTIqWNNcJ0nXpADtqzud9EAA9jsSLL7Yln2P3t0TY95Ud3Z
+	 iV08vCVzlk0NTeCopRF0K8V51TkUmxpdzsZLLlRpYRQweihHKKE8A7S7m2mrAcTbaaVfv
+	 S8v2gmZSIDhLo/Z1tpmJGfvSPVA9py5BlXj7ePJHk5utcFEqJVRJLIU7rEIvZlOAmRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798679724;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798679725;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=I/xdR2ZByGVBrMHXXfjWyP+cT3ks7lKKdfBVHLmcAXU=;
-	b=PiOy0L+rLlIlPLRKoyjlarZJRWdFab5NXjrR1SXt3JmnEhpyMFwCcBF+38Vn8AAeo0Ni
-	 g8FLEsso/L1qp1JiK6eES4G25dfWBBDvqTx0QWAr3UebYJ8tQRG7XbZ+y36tq28OOg+G4
-	 Sb+UsZ+gKywdOHRzTIrh7gPm7UiVqxg3KtylQQ25HpkzWkiBI3dWkcPz1zspJlJ6Z8L2Q
-	 acWJ73GOWC63dx0gtR1TIb6vI8KveiP0A19eQPOWfqXBpCrgRiamngJzua9jQuj10VjB+
-	 GGM3xCfp5MUsuNGuGxkcrLdh+RmU0JGJxRZFg8ipUc3RKd5oRiJupCj/u9LWdz/n8mw==
+	bh=mWJMPctVJHszTnLnmpXuoIDSJmDeNa7tMz//Ry21XvM=;
+	b=hfoi3d//CP56AmDem/eaJRMeKolbTrkL6q89BhWA8CJSgQwYcBCd9WmoQ6nXzTmGQ3WS
+	 4RqKNbuWMlHBmPuhAODcx/qYJmDe/ljsxkMEuebEeOpDz9zoxjW5qvGI3OOqblMxEWkLN
+	 rbRMBAkVP/ZMG9fudzyO7SPwvvh7Jbu5HYchyuMZ+Tvr8bGTtxwyNsx8b5tdYxh/n5YOR
+	 KEkjWuyLYQ2rrsN9XTkuqztqoQFVBCzgNZIn2lVEishMJPPVDcwGTGeIZu0CKpDLLe0ln
+	 +Nz14XBbJe7IHgp6co3xcD/in3NayQ1SizCcjvByShpOAbP3PU4DBsPhwD2eO9OJqSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Tcjpr8uO;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b="HYN/EI3X";
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20453606A684;
-	Thu, 31 Dec 2026 01:15:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20453606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E398606A6B0;
+	Thu, 31 Dec 2026 01:15:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E398606A6B0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Tcjpr8uO
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=HYN/EI3X
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1798679716;
-	bh=7QyTgTQZxUCG63V1L/9xziPDQzMLpxj89I+eCcpCmxY=;
+	s=mail; t=1798679717;
+	bh=laJKYUtA+CYzln67yvpiMHJ4LHXIC08Nnfhxnw9Sk0k=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Tcjpr8uOvS/CQdQy45EA5IXKUsCegPp1nodTZkSMtqCdTxN+WcLfHJ/+kKfMKdma5
-	 /CnSAthNxwM4DspcFaWkuhSlxxgvu1ga/tsn/2vH/gmb8J46qcpM5RW0bHtPLDWW2A
-	 xZX5qfqfahB4Do1d/YR9OPbbd9vHwYcMz0MXXLzYwpk5Bl3FJ8U55iQ0PDW5vrxBMq
-	 Lj3+GyNGUiBJiPIeoY4Jot1kgKuV/5PFkTzHcj46wh2Nrzb28MliURhZeZMvJJX4Xx
-	 OGh4lqvRzcSqa+rdn2dSsuhJfGuZV001jeQQG2oNUUcfzy3z0Q3rvnDs4eXoPWyqj8
-	 DDGGOIbm2ohyA==
+	b=HYN/EI3XJ0weGdjDuYVSnhtmKeypB85XwncPDtuukiAP86htkh8HbRGCzKDXzUOnC
+	 0mji+8qH7NBps7oGXtQAQixG3oXcrZYFJ4ESMAWmNEEikl7ZiPPEWRmhFMtDQpQJ1Z
+	 r+TFF/gbDDcC5mhuSA7Ic6VqPxVMa9fwYri2lDxWkqSSVogoK41Gdexj0Oi0KC0Ons
+	 oIhzgDUxc/vaUy4vF2e1HjLRdJw6gJNpC1zJd/VxNWpw8kAVnO2kzIBo9UcL6cq+Aq
+	 CufgP3BfRaxD5FmJi2rqVEVRWElbbE4D1d3hWAcGHKAeJWuC9LgfblCu5HRlcRHHnA
+	 dpyqqCSqwx16Q==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 31D4817E0EE1;
-	Thu, 31 Dec 2026 02:15:16 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id B911317E0FA1;
+	Thu, 31 Dec 2026 02:15:17 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Thu, 31 Dec 2026 03:14:13 +0200
-Subject: [PATCH 02/11] drm/edid: Add helper to build HF-VSIF from display
- mode
+Date: Thu, 31 Dec 2026 03:14:15 +0200
+Subject: [PATCH 04/11] drm/edid: Add helper to map HDMI 1.4b 4Kx2K modes to
+ CTA-861-G VIC
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,7 +65,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261231-hdmi21-allm-v1-2-e7318ba37732@collabora.com>
+Message-Id: <20261231-hdmi21-allm-v1-4-e7318ba37732@collabora.com>
 References: <20261231-hdmi21-allm-v1-0-e7318ba37732@collabora.com>
 In-Reply-To: <20261231-hdmi21-allm-v1-0-e7318ba37732@collabora.com>
 To: Helge Deller <deller@gmx.de>, 
@@ -80,92 +80,76 @@ Cc: Daniel Stone <daniel.stone@collabora.com>,
  linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-Add drm_hdmi_forum_vendor_infoframe_from_display_mode(), the HF-VSIF
-counterpart of drm_hdmi_vendor_infoframe_from_display_mode().
+The four HDMI 1.4b 4Kx2K modes (3840x2160@30, @25, @24 and 4096x2160@24)
+are normally signalled to the sink via an HDMI VIC in the legacy HDMI
+VSIF.  Whenever the HDMI VIC cannot be used, i.e. when the HDMI Forum
+VSIF is used instead of the legacy HDMI VSIF, or when 3D video is
+transmitted, those modes must be identified by their equivalent
+CTA-861-G VIC (95, 94, 93 and 98 respectively) carried in the AVI
+infoframe.
 
-The helper only populates the 3D structure fields derived from the
-display mode.  The other HF-VSIF fields (e.g. ALLM, CCBPC) depend on
-connector state and are left to be filled in by the caller.
+Introduce drm_hdmi_cta_vic_from_h14b_4k_mode() which, given a display
+mode, matches it against the HDMI 1.4b 4Kx2K mode table and returns the
+equivalent CTA-861-G VIC, or 0 if the mode is not one of those four
+modes.  The new helper will be used by the HDMI state helper to fix up
+the AVI VIC when emitting an HF-VSIF.
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- drivers/gpu/drm/drm_edid.c | 42 ++++++++++++++++++++++++++++++++++++++++++
- include/drm/drm_edid.h     |  5 +++++
- 2 files changed, 47 insertions(+)
+ drivers/gpu/drm/drm_edid.c | 30 ++++++++++++++++++++++++++++++
+ include/drm/drm_edid.h     |  1 +
+ 2 files changed, 31 insertions(+)
 
 diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
-index cb1e9e522d28..a3511e7b5214 100644
+index a3511e7b5214..31c9c3616ae8 100644
 --- a/drivers/gpu/drm/drm_edid.c
 +++ b/drivers/gpu/drm/drm_edid.c
-@@ -7823,6 +7823,48 @@ drm_hdmi_vendor_infoframe_from_display_mode(struct hdmi_vendor_infoframe *frame,
+@@ -4550,6 +4550,36 @@ static bool drm_valid_hdmi_vic(u8 vic)
+ 	return vic > 0 && vic < ARRAY_SIZE(edid_4k_modes);
  }
- EXPORT_SYMBOL(drm_hdmi_vendor_infoframe_from_display_mode);
  
++/* CTA-861-G VICs of the HDMI 1.4b 4Kx2K modes, indexed by HDMI VIC */
++static const u8 hdmi_4k_to_cta_vic[ARRAY_SIZE(edid_4k_modes)] = {
++	[1] = 95, [2] = 94, [3] = 93, [4] = 98,
++};
++
 +/**
-+ * drm_hdmi_forum_vendor_infoframe_from_display_mode() - fill an HDMI Forum
-+ * vendor infoframe with data from a DRM display mode
-+ * @frame: HDMI Forum Vendor InfoFrame
-+ * @connector: the connector
-+ * @mode: DRM display mode
++ * drm_hdmi_cta_vic_from_h14b_4k_mode() - look up the CTA-861-G VIC
++ *	equivalent of an HDMI 1.4b 4Kx2K mode
++ * @mode: display mode to match
 + *
-+ * Initializes @frame and populates the mode-derived fields, namely the
-+ * extended 3D structure / 3D_Valid fields, from @mode.
++ * The four HDMI 1.4b 4Kx2K modes are normally signalled to the sink by their
++ * HDMI VIC carried in the legacy HDMI VSIF. The HDMI VIC cannot be used when
++ * the HDMI Forum VSIF is transmitted instead of the legacy HDMI VSIF, or when
++ * 3D video is active. In those cases the sink must identify the mode through
++ * the equivalent CTA-861-G VIC carried by the AVI infoframe.
 + *
-+ * The HF-VSIF is used to signal HDMI 2.x features such as Auto Low-Latency
-+ * Mode (ALLM) and the colour content bit depth (CCBPC). Only the 3D-related
-+ * fields are derived from the display mode here; the remaining feature-specific
-+ * fields are expected to be filled in by the caller based on connector state.
-+ *
-+ * The caller is responsible for making sure the sink supports the HF-VSIF, i.e.
-+ * it advertises an HDMI Forum Sink Capability Data Structure (HF-SCDS).
-+ *
-+ * Return: 0 on success or a negative error code on failure.
++ * Return: the equivalent CTA-861-G VIC (95, 94, 93 or 98) when @mode matches
++ * one of the four HDMI 1.4b 4Kx2K modes, 0 otherwise.
 + */
-+int
-+drm_hdmi_forum_vendor_infoframe_from_display_mode(struct hdmi_forum_vendor_infoframe *frame,
-+						  const struct drm_connector *connector,
-+						  const struct drm_display_mode *mode)
++u8 drm_hdmi_cta_vic_from_h14b_4k_mode(const struct drm_display_mode *mode)
 +{
-+	int err;
++	u8 hdmi_vic = drm_match_hdmi_mode(mode);
 +
-+	if (!frame || !connector || !mode ||
-+	    !connector->display_info.has_hdmi_infoframe)
-+		return -EINVAL;
++	if (!drm_valid_hdmi_vic(hdmi_vic))
++		return 0;
 +
-+	err = hdmi_forum_vendor_infoframe_init(frame);
-+	if (err < 0)
-+		return err;
-+
-+	frame->s3d_f_struct = s3d_structure_from_display_mode(mode);
-+	frame->s3d_valid = (frame->s3d_f_struct != HDMI_3D_STRUCTURE_INVALID);
-+
-+	return 0;
++	return hdmi_4k_to_cta_vic[hdmi_vic];
 +}
-+EXPORT_SYMBOL(drm_hdmi_forum_vendor_infoframe_from_display_mode);
++EXPORT_SYMBOL(drm_hdmi_cta_vic_from_h14b_4k_mode);
 +
- static void drm_parse_tiled_block(struct drm_connector *connector,
- 				  const struct displayid_block *block)
+ static int add_alternate_cea_modes(struct drm_connector *connector,
+ 				   const struct drm_edid *drm_edid)
  {
 diff --git a/include/drm/drm_edid.h b/include/drm/drm_edid.h
-index a2617aa34edf..677f993e4f06 100644
+index 677f993e4f06..3a28eb83586d 100644
 --- a/include/drm/drm_edid.h
 +++ b/include/drm/drm_edid.h
-@@ -32,6 +32,7 @@ struct drm_display_mode;
- struct drm_edid;
- struct drm_printer;
- struct hdmi_avi_infoframe;
-+struct hdmi_forum_vendor_infoframe;
- struct hdmi_vendor_infoframe;
- struct i2c_adapter;
- 
-@@ -369,6 +370,10 @@ int
- drm_hdmi_vendor_infoframe_from_display_mode(struct hdmi_vendor_infoframe *frame,
- 					    const struct drm_connector *connector,
- 					    const struct drm_display_mode *mode);
-+int
-+drm_hdmi_forum_vendor_infoframe_from_display_mode(struct hdmi_forum_vendor_infoframe *frame,
-+						  const struct drm_connector *connector,
-+						  const struct drm_display_mode *mode);
+@@ -374,6 +374,7 @@ int
+ drm_hdmi_forum_vendor_infoframe_from_display_mode(struct hdmi_forum_vendor_infoframe *frame,
+ 						  const struct drm_connector *connector,
+ 						  const struct drm_display_mode *mode);
++u8 drm_hdmi_cta_vic_from_h14b_4k_mode(const struct drm_display_mode *mode);
  
  void
  drm_hdmi_avi_infoframe_quant_range(struct hdmi_avi_infoframe *frame,
