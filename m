@@ -1,90 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798760436;
-	b=sEm6+F6ebe896tnhEYrbsoxgXagNvZgKWI90QVvjjlllfJniXTvdfFYhnQqYqFQOb58V
-	 G5T10Xeg7KN4VGt2J6aike1BYvqT+cnjPmkAmDYMMpQCHhVWdgv5uC+mPUaYhx4jBRh4p
-	 cX5Y7oPEAgmWdrosq2kecdEpM5HeFtSrtntC0V35k/3EKAywFWkmg3rTv8JVKzKu/5Hjg
-	 5fwsm+Z2P9OFs7OpTIcEwpWGG5hdAHkUo74BoqxigoptQuzDpsDUo5QUa7jnZkJZKYTFH
-	 g6w06mXJnJQDrvA9hHHjoPPll8UDjibS69E/QBWX8RyuGA0RRQkSby6+2VbpL3spKwQ==
+	t=1798760457;
+	b=JqpnsAdnXiFvdphn/Bt1h8xoZK8GZkPUzusqLzGg8UCX8eyZv1EYywS0DzIG+mQU690O
+	 EzlN/sr8tYSv7DBSLzthJWmd6pKS39icrmEyImcSCDlNpkx883rONT63BxUB2obWUT+Tx
+	 MsieCvzUe1lXaOVMcuhUF3wXEA/bV3NGvZTk/8Xa244YccX2oLTWWqrRDHVxXnq76lg6R
+	 OXfwv8wNlc8vPlMrqKF9YC50ohE/Ziz+Vl/if4GhjV7UJUJ2avqY81fl+q2VUKRg+izPD
+	 b9ht4rYPf5NlngKu3amnWwN/gEUvTEqmr0Nben70lns8JGzhNI1vPSJ0OWqs2eucRIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798760436;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=X/WflY1ThvngDBPKvHJ14qnYGo1eEGVs6dAB4747IzI=;
-	b=glAd+Iw9sP3Tl+0rd7eAWS9W4D23oZWm1ePupiScWglawPsQwS5dxAsoCHRmIHercCiQ
-	 EL6ByZDRQwPaD3kByNwGPSHBYML0KCAdE4512wEtClJrVs0H3YERGTH8xfunlOChCwkmu
-	 STvKjdveeBAZVuj6BBoXwAEudTd8rlI4lAHl0wLZLQUYo4QVvIzAHB6OJVUg8S2OEcE2c
-	 w7ZIatjgmxhOE7N0q49xsT6hGe95wRWevP+q0IvULl3ACtcSEzn5C//u1QsuplOkk/5JX
-	 QvYOLGzKBNCEQq3bPHcCRtvBoKA6jly/ltdDmQNygjqvu+D8HNpmd9BqS69oND8Mx0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798760457;
+	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
+	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
+	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
+	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
+	bh=N4JUVnQRa1arV5Er0dxM0xyJxBj0HkdVWpymMJ7c4UY=;
+	b=Xci9cPN+yZaSoMK7ARO2w2np2LHtHdLNf+S7tB6XZfwPgUiq6HGM3GWZDng5bJi7gMDb
+	 7ArmK3teN5H2pZhF7pfBWuKdK06vtAPost/u+bShHqyxcdu1slhi3N3PMX91Tmz3USVcF
+	 o0pwBhbCL/GXyTRcHOC3tbfJiCehRnQtQbnZCsIv9kB7+KZut9hoU/dCyFTjVsR7GMiBM
+	 qFBFmLxJwFwSG2AkTu6VUm3UmbXPTy31LGSJhbJf8yOs2Evq4Z05ECgDamdQKF2C8vBQJ
+	 LgOT2K/Rcy3crfffKXEnO2AKhvrT6T+/PrCc4/pXelxZuzFR6/+45yFHVR3R/VLtUFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=KSx1ievO;
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hKu2LTic;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2F43606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 23:40:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2F43606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D53E0606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 23:40:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=KSx1ievO
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5a84b9acfaso354120266b.0
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 15:40:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1798760434; x=1799365234; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=X/WflY1ThvngDBPKvHJ14qnYGo1eEGVs6dAB4747IzI=;
-        b=KSx1ievOgSaUagLLKZj/eWzi7bA9KFCeTEWqY6IcEscNblvR/XuiXoznW/uyYUY3/4
-         CSYudIw6d/Tdz34OF5FymSY9f+wiFLrJ8Mymd2LVkIbXz3UTiS2u69J2a2VvIeLhN8pG
-         u+3Dg8JKwv/pe/la6KscQfrs3c7JbxxZ9JSH4=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798760434; x=1799365234;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=X/WflY1ThvngDBPKvHJ14qnYGo1eEGVs6dAB4747IzI=;
-        b=US7/Hr/Fn+nzCO1Yp/HrosYzkLs5V9eQ7F8oRxrU9Od+IAUDgMjJmEXjfBvcFtrof5
-         hN8S7er907VyMlbpMJ2dLZ66sRUsIWBN3dRj7BInxarj/JbH3KwKot1bt3MSMT98aNGk
-         4pM7bRQhxTuY2pSIID20NKewgzjOZl4r9D7ZsgR/3lt6fpOvOZEoCP+EV+CTVooVfObq
-         jZq93SLdcxrJq7FD4zGZkfBMBbYgo5Aw2gWBkuxLbjjG5qZEXl8KuBj1KNrFeW/fZZCM
-         fjGPl0iekEHWZZJHbiMY7tfOCXUSi0FgJpggLRpT/VXEVgCgM0pQvFKaIXIDQZLDa4OF
-         MIvw==
-X-Forwarded-Encrypted: i=1; AL+hErGRjWcez+lHtFpnM0LfLwOmi5TlofVV9djQePy963JrjvMEfPailIXzjW/3B6DCGkXlMUU/K3WCevfSXUc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHAel0UiEo4Wz5xDp3ksXRzLLlXPcqR8Qo/QTrlQ/JxTE1Q9Sa1
-	3R8xpNgXX7ZN1eDW6dLKgQ5i3hi/3f0YcPudlDS8o3vMn/eDPALSd+C9LX77ghPslbwHeM1+rV1
-	adeEJ1Js=
-X-Gm-Gg: AZFdTZeFvdhi3wxwz8/F4OkNXG2PR+1JpqyxU+bfdlSe65zNG8ePZkfuMc7a0j3L3rM
-	QCvl0yHB7PuVZ0x1ozliL9g6kjYTVZPoC2qH5LZdJ4BN5Pnh4qJdTP3TIzO9K0rCO5ldg0rwHYz
-	Wg//JsfW5vzeO3arUgLoHSaQ+suK+EQvyZUsHvD+z+QHYsqJ8nL7l5qZ+OSabHsfZ54Ta6WFNcR
-	7e+CBn2Jzuhl64yEG00w7irzHOWjEdWzEFGztgci+9rCTiduCs5xXXDhy+Q/TaXLfjtiOwI5tqI
-	Rbv0F9QhRYh1DdAvuCHrBiSoDSIvM8GmW+6FXHpV3rHP+x8ixkrs+dZ4EUApBCMguUlsSd7Na2d
-	Qcfp0CVVd/zv7G/cE/6gcj40f8mvO/fMmQ1s1gquxV0H3tIKKPgXHerqpPj3UuwctrU9GNd8Lig
-	ruBh9832W7zuQZWSMr6MO9XPCq2Indi5xoEeU4HTU1uI1ZxnLJyXvR2x87RcqrGCuVxH81YVY74
-	eBb4yxKmiFrYnSwuh1T3E/ayJIlPTpLsJlmnmIPN9IpCLvnOf68fhjpn6y5FvA+OFIogqb50Tym
-	A+6NvTfhIr0i3F/JKmWgOdOYADoiF98DFd8lsZFgI5lK1sYHn9sZTNLa4hmW+ROWnpsjhe3UUjl
-	ujOCkGy5iHktFctSZ1FDHbpff1Q==
-X-Received: by 2002:a17:907:3f09:b0:c55:8a3a:6410 with SMTP id a640c23a62f3a-c59ea804366mr1528123866b.12.1798760433985;
-        Thu, 31 Dec 2026 15:40:33 -0800 (PST)
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com. [209.85.218.52])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6374fdsm1116909466b.62.2026.12.31.15.40.33
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 31 Dec 2026 15:40:33 -0800 (PST)
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c55abbe80d3so1173575466b.3
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 15:40:33 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG5plpnwFCIwbgZv7A9Ds/LBLeYFNvBPk+nHcuZe16ZIZg3E9yMlUvmRrOPpSkAxSrU7aOb6xvRAmMK+Us=@vger.kernel.org
-X-Received: by 2002:a17:907:d40e:b0:c46:7645:861 with SMTP id
- a640c23a62f3a-c59ea5ff553mr1794367166b.7.1798760433302; Thu, 31 Dec 2026
- 15:40:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hKu2LTic
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EB6A1F000CA;
+	Thu, 31 Dec 2026 23:40:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798760457;
+	bh=N4JUVnQRa1arV5Er0dxM0xyJxBj0HkdVWpymMJ7c4UY=;
+	h=Subject:From:In-Reply-To:References:Date:To:Cc;
+	b=hKu2LTicRwRdjm2TZpVKrT6kuswJ9CiLwVMWBZTCuWHNa0cC89aYuY5iZR+dkgaJG
+	 pYRVw2x8ohYcqTiG0IoLKSb5azb1XWmXidqqkpKVDxXALGbRfIRbALRKJRQx+XRHgI
+	 vfqMdk6d+pE2Ahd+P8jUBe3AxIOsQjzUuA5t7XdXJiauZ2HIPkJzRZQMr1mX0FKkwT
+	 RRHS6jf+SlXSe6vm2lvdyGC+HCd7gGTJt2ySMAqW6hMIcgzEgXSxS5qPFuZJmbGHPm
+	 gVf8lJnGmQCKuv2JC5f+IVreLiudvabftNMPFd8S9ECnlDxao2Iw3HmnogELE5uzBt
+	 3M3sp9rVMXzyw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 79F02380820F;
+	Thu, 31 Dec 2026 23:40:57 +0000 (UTC)
+Subject: Re: [git pull] drm next fixes for 7.5-rc1
+From: pr-tracker-bot@kernel.org
+In-Reply-To: <CAPM=9tyRpr=T7hbpmSwK_6xF3TmPoP1Do2jddb7pp4=rRTxdtQ@mail.gmail.com>
+References: <CAPM=9tyRpr=T7hbpmSwK_6xF3TmPoP1Do2jddb7pp4=rRTxdtQ@mail.gmail.com>
+X-PR-Tracked-List-Id: <linux-kernel.vger.kernel.org>
+X-PR-Tracked-Message-Id: <CAPM=9tyRpr=T7hbpmSwK_6xF3TmPoP1Do2jddb7pp4=rRTxdtQ@mail.gmail.com>
+X-PR-Tracked-Remote: https://gitlab.freedesktop.org/drm/kernel.git tags/drm-next-2027-01-01
+X-PR-Tracked-Commit-Id: 3cdc1429d35b9986c28708010e7d5f432b37286f
+X-PR-Merge-Tree: torvalds/linux.git
+X-PR-Merge-Refname: refs/heads/master
+X-PR-Merge-Commit-Id: 211c637f587463fc36ceef58dbb5f204ce0317f5
+Message-Id: <179876045602.40458.1849596189661523706.pr-tracker-bot@kernel.org>
+Date: Thu, 31 Dec 2026 23:40:56 +0000
+To: Dave Airlie <airlied@gmail.com>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>, Sima Vetter <sima@ffwll.ch>, dri-devel <dri-devel@lists.freedesktop.org>, LKML <linux-kernel@vger.kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,27 +67,16 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <CAPM=9tyRpr=T7hbpmSwK_6xF3TmPoP1Do2jddb7pp4=rRTxdtQ@mail.gmail.com>
-In-Reply-To: <CAPM=9tyRpr=T7hbpmSwK_6xF3TmPoP1Do2jddb7pp4=rRTxdtQ@mail.gmail.com>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Thu, 31 Dec 2026 15:40:15 -0800
-X-Gmail-Original-Message-ID: <CAHk-=wjcGi4jkxY-SULHnBCLOH3ZJaATnwJ53VuwVPzqys1iAg@mail.gmail.com>
-X-Gm-Features: Aa3M54q40KtVMvmsm9oN5zZyotnwLPIpKC1S1-ySgiUBnjladiW5BzJgXw-Tz_M
-Message-ID: <CAHk-=wjcGi4jkxY-SULHnBCLOH3ZJaATnwJ53VuwVPzqys1iAg@mail.gmail.com>
-Subject: Re: [git pull] drm next fixes for 7.5-rc1
-To: Dave Airlie <airlied@gmail.com>
-Cc: Sima Vetter <sima@ffwll.ch>, dri-devel <dri-devel@lists.freedesktop.org>, 
-	LKML <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
 
-On Thu, 31 Dec 2026 at 14:47, Dave Airlie <airlied@gmail.com> wrote:
->
-> This is the I've no idea what day it is pull request for whatever
-> was sitting in the queue.
+The pull request you sent on Fri, 1 Jan 2027 08:46:50 +1000:
 
-Should I be worried?
+> https://gitlab.freedesktop.org/drm/kernel.git tags/drm-next-2027-01-01
 
-But it's pulled and pushed out.
+has been merged into torvalds/linux.git:
+https://git.kernel.org/torvalds/c/211c637f587463fc36ceef58dbb5f204ce0317f5
 
-              Linus
+Thank you!
+
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/prtracker.html
