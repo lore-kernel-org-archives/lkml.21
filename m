@@ -1,50 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.59.177.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.129
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798699556;
-	b=VBlZMbP+qwjM2kMtlG2RADaHfDERbjbNMuuXp59J1dIeijGBxD98j66pVlYiEGVuxjqu
-	 w8Bucc2a9d9AsE7pdfVjzqCa7jmwrQq+a04WX3REGRhZsLHqSo3kt2oisp3A7pfFjKDNw
-	 2FP4WrJ5lVnlHu8EjyyZCElCc9Q2ifEC+7xqKEY0X3kXkfn4oQSU3lDUIY0rV1RcgEyw6
-	 f+IC98o3szE+iOjvX5yrzegGnO2ox2UYm0yU0bJ6vRvwjz1wevPBh4419dapTo8eHzVZB
-	 lg6rCjxuuunt9weIwtZbgn3JHL0yyQ7G81YDe366VrCHGK6ZgiLGrkrfypWikYbt++A==
+	t=1798699554;
+	b=1nYZhDKaAaHmdkUgC3Cx+dWZc491kSjEbcqe6zquV9W9vDbih1ipxQwNBvuVkx+nQPqj
+	 fkxSEa2YKpcW5rCqSjyNP6ExCzQW4AN7HnkrAur+gf/seb3ZL1O/zaY3gmPUNjfEVFrip
+	 l1CGJFz9N/iurpR/xgMWK04MmR6Ls0WwmeBh+A+tyhUeJT1R61XWCjuyZDUye24a7a/db
+	 Z6Yd+HtJwmUx8HpE8YoDSR+juWCJdNvdRUOPAU5szneuyOZDdPFYhg8eAcrttpmJ7GYXZ
+	 q9Al0+4LTlxnRRuPpL3joeabfFP/wcEHfbP79yxMaZ73Xae2XPp8K5e9wcp/NkABEqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798699556;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798699554;
 	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
 	 X-QQ-RECHKSPAM;
-	bh=HCf47t2JeqmkwrWwKuIH41HLAKobzDp5BLZnSrAphL0=;
-	b=Rw/57GDNAw4xawJnxrCxRFOohZOkFzaqLbFWSRAPeHH+qdYHuZkwJ2aLbpgYp0cWxbhE
-	 065q3Y4262L7a1O7Wqj0ewkkKjfPk/C5zTMXaT1e6k9lhlIOrlH/pToxbcW43f+c8VFem
-	 IqYCqAUBEe8517y0kJLV1yDAVZAxx+2qR4FOQnw7HZ72cGVnnLLbD/YNEVtGLU0DjKXwh
-	 tiNJRSmVE7lRcaJiZ7MKCZTT3W/Hr8X+cCxsXZ78P/RgHbo1AQkNLqMRjfKUxpIKqlIav
-	 CfaczrQRxes6OyAJxcyxZ7ScEJvBeekEPyz+8rCFNkXiKiyObTolEnnu9f5uBIuAMow==
+	bh=RkVvtEOHCkyAgC5qNx0MGIHg/dghcgH1K3wjI6y7vjo=;
+	b=Uy9A4YXYah4ufXHmkoxQGjQY2NGsMgOqF1kztWvBTXKCNxz2CAi5i8E4BeqRBIXJ6HZv
+	 9+fyLFG7n0QlewI2HkrG1duISk8KDEoyM8G2tIOHAbSxgfxo41xf8WOR6AUXsuAsk2Cf2
+	 qFRtkdej8JdTc+A92lClq3VGaVlPHc/vk50Pw6tLtVjiOcT8K8uPKYJQ6r+pdMXcTSdcn
+	 hAqe453MW951p7JDAmc787fQ/Ol5jG4FwU7N4ejbKLhPl0ne1LmGVRuPhtYNjaUNg6mqt
+	 6ZUA4pXrPNFkw664DtqkE5XE5Qh8X2G7u1yrusbq0J3/cjlM2udpjvHswz5V9+gkC4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=radxa.com;
 	spf=pass smtp.mailfrom=radxa.com;
-	arc=none smtp.remote-ip=52.59.177.22
-Received: from smtpbgeu1.qq.com (smtpbgeu1.qq.com [52.59.177.22])
+	arc=none smtp.remote-ip=54.204.34.129
+Received: from smtpbguseast1.qq.com (smtpbguseast1.qq.com [54.204.34.129])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 488A0606A683;
-	Thu, 31 Dec 2026 06:45:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 488A0606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A6BA606A31F;
+	Thu, 31 Dec 2026 06:45:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A6BA606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=radxa.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=radxa.com
-X-QQ-mid: zesmtpip4t1798699503t045198c1
-X-QQ-Originating-IP: PBVS57U8pewdt73/2ckCVgxycuF8reBmNQyXcE6WGGQ=
+X-QQ-mid: zesmtpip4t1798699495t9fcb14a1
+X-QQ-Originating-IP: zvsTP9JSsIf9ULqFcHHejMnE9fchqHlUR6e7ZHtwIq4=
 Received: from [192.168.30.32] ( [localhost])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Thu, 31 Dec 2026 14:45:00 +0800 (CST)
+	id ; Thu, 31 Dec 2026 14:44:45 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 4524809507546982640
+X-BIZMAIL-ID: 4390782785766858356
 EX-QQ-RecipientCnt: 25
 From: Xilin Wu <sophon@radxa.com>
-Date: Thu, 31 Dec 2026 14:44:31 +0800
-Subject: [PATCH v2 2/5] drm/bridge: simple-bridge: keep CH7218A powered for
- HPD
+Subject: [PATCH v2 0/5] arm64: dts: qcom: Add support for Radxa
+ DragonStation 6
+Date: Thu, 31 Dec 2026 14:44:29 +0800
+Message-Id: <20261231-b4-ps786-dts-v2-0-c78590cc480e@radxa.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,10 +56,14 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261231-b4-ps786-dts-v2-2-c78590cc480e@radxa.com>
-References: <20261231-b4-ps786-dts-v2-0-c78590cc480e@radxa.com>
-In-Reply-To: <20261231-b4-ps786-dts-v2-0-c78590cc480e@radxa.com>
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WR3UrEMBCFX6Xk2pEkTfOziPgesheTZOJG3G23y
+ daVZd/dtoqICOLlgZnvzJxzYYXGTIVtmgsbacol94dZyJuGhR0enghynDWTXGohWw5ewVCM1RB
+ rAUVSKZ4s6eTZvDKMlPJ5xT1uP3Q5+WcKdWF8Tox0PM0+9WOM7akUXH02zd2XTQlWWn4eYAiZ4
+ DhzYRLAwcqEXnuXpNUPI8Yz3oZ+f7+g/wClF6yVDhBfQwuTBAHSJRWcpRSE+h8LTzH3Q4Qd4bD
+ cJQC15CH5zgSTfrA8FoJZ7HPdNCZ5wwVpqwPK1nXBC6dRmVYLo5zrOhM5dTqwJb5dLrUf39ZyJ
+ rGm9XsPazSmi8YrhUryb++w7fV6fQcx+XCo5wEAAA==
+X-Change-ID: 20261230-b4-ps786-dts-4e2440f8e6fb
 To: Bjorn Andersson <andersson@kernel.org>, 
  Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -76,337 +81,113 @@ Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
  Songjun Li <lisongjun@radxa.com>, Stephen Chen <stephen@radxa.com>, 
  dragon@radxa.com, Xilin Wu <sophon@radxa.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9336; i=sophon@radxa.com;
- h=from:subject:message-id; bh=Rgc2YCSRH0znM4MfZOJtaukElZI0F/09Y+BJ6xvPvnI=;
- b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNmmPx9ryNpGbhLbeWnf1oSLER1bFhhMiTz9TsUytlH0Q
- +3vS47+HaUsDGJcDLJiiiwK8Qxz2Stzrz0VK9WDmcPKBDKEgYtTACbi9J3hn9o+Y02FVb8kDySf
- y1bX5FmafSFUU0WygdHiQrb38XORbowMHVd0RG0igjzFUkVl1sxSttwhF7exW+T0/mBr/en82xU
- 5AA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3941; i=sophon@radxa.com;
+ h=from:subject:message-id; bh=FZfb95yT/oxwbUfdb3CFmqgoUhIhJTUNJqr4iDVHPeQ=;
+ b=owGbwMvMwCVmdFg0fe08Iz/G02pJDNmmP++5x/mXRcztPBlS8Z35ewQXi9vhzbNa/jxdV13ks
+ eXdv8ctHaUsDGJcDLJiiiwK8Qxz2Stzrz0VK9WDmcPKBDKEgYtTACZyUJeR4Xm1TcH/kxw1Ok3X
+ D36+ebApvTRqEu9DFzmfzqs5wiotRxgZph3fskVp05bmhw/PGbZeKDMsreO0OaZzxryDy+PbM60
+ pvAA=
 X-Developer-Key: i=sophon@radxa.com; a=openpgp;
  fpr=205F009D07796DD6E516752E32C31567AD9E324E
 X-QQ-SENDSIZE: 520
 Feedback-ID: zesmtpip:radxa.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: NJUpruR5GkPls3cegVRLbL80DB4AvpmpIzR0BLnj5IzXHDKmQuKH0I45
-	eujV4zAkDrOmBb896jL4PxEsL+eSeBZA0a+PfRibdi/mAYesYXI2OUyipHlHe64NEm6B0Am
-	4Hpwcn9fAO2utjksc0nSXcuZPkgCq9lGVuPPVShBin093JfpxwpETKMXD1m7UTwCeHoGRox
-	a/aBVJsC8jZYEaruJnj8jHTQEuy6HVTHkmp7kYe3RfP6uRqk3bokBP3zdx87ZssZY0gkQhm
-	hittTSh6AiqZEK20UNFJZnuodyUqIs4GcPUtmnOes4FgTfiMksxdwiGPp8Mecvx6gEUI98l
-	CVk05CPtr9kHoVdukeRSu55wfgPy2s+sUCnzESdNBVkVA0qmkgItPqkXNnmrR/eJHgnw5Qv
-	LBIgd1tirCarSzdP0gQNn7TNqVRos5z0YmVJVDUhPNYJRwa6ImFsueZkEbZlCUF1uxIrJiL
-	Mg8Pl2Rj4lFpIEd32wvmQgUp/CCTafIbV7lfyzdW3rL9uQLC45nLL+OuNrHtndMsRP64na5
-	ohooeQJkxwreTdnFxhI93FRrHYQKBMT9z4THwFEs9ISwTL7piiCl4NCXZ0ebeyaNobvBIor
-	9vmHt04YgrSY1PgnmecsjkjktRlroA06cKD+sTh5quX71Zr0VFf48iCQrrEs8FLXsZl7tz6
-	aqVaJ7GaO/ZqoqVde+dZW6wBfCEo5pkqCT9GQ++TKzEA+YuJQS1LahvYByC4gNIIdtrzeNQ
-	sJJ1ZUK11WA0HHBrta7Nls1TyCkWWvhKGaHKPig7fWq/TWshDb/5e6xcJy6QScCeM3xGEqQ
-	TsZ8Iy1OlLGg/uMflntk8xRA3WQ4c19u3zhuoaFMpPVNQIk6s95dhkp0WZO/sRVbnJhJmPw
-	Sp+Lm4yBFhQNjpoZUNHwWT4+00jACnZyRsCjR8fjjwqo9B39LMiXtntgGEL9Lj4nlu6yuUw
-	4L7CiYY0WdsaRWiVFyAyhmzhHkvYXcRcNPIHgWWKGdfKVC6AV5dSnWEcXEC3GqLQiW8EiVO
-	erIh7djf0p0nV/9MPYXigmvCm/+mU0Cjo+7kb54fLdHJq6iPhKb6GzBbRwY29N73z/Z1BmJ
-	A==
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+X-QQ-XMAILINFO: MSyoPQEuxKCuGE6Y67qa//G54+QNLPbR1WDaSAwjgP4p4WFngGuLTEAL
+	M4weDyPv6gLZV2E6smEz3Ct/0LbDZGyCa86A4NGV04hFfTy2g40t02Zsml309bLsvjEP2AX
+	Iwj4oq85z1qb3FFiql94xiUeSbFGRySFLzImuIRrQVmxnnRkh3VzKg97n0x8OFSe8rVe4a/
+	NJ5GTSwVmQx7yBAjgff8EDpAgotBJIT8ImN6TLqCVinGJvpDKkP7MATr1lt1SFCyw3+lmfj
+	ZdYbfgg0OXT0pLRc69odxW9AXGYBRrxExyb7GGYD5jjyMVn1UPHl77jbAN0FBBXWtV2odxR
+	1jd8OnM/g8Gf3AaTC+XQKQy6f/+FER6C88D6MHWWUUKQOYG4BBMcCy17gEBN3B3LWHV3g0R
+	6uGgPUjz859X40i6Dsej1aZU+sf/GYJlsrEVv2VzPVYHeWLV363t3mQRTSDwB/sxaUh3R8N
+	KRYThPZGoUBqi4I4fUFHnVwD7rQ8LTsa6AVga6KTya3DUTQBoVOS2bnBzVfY+Qk0jG8/8NK
+	PyezkcESEtOK8UrqpuBKewHExeEhb+wURvMB4DUtynIjzd2ewazsPQotHQlqy4TtatS13PI
+	lAH+LTrs4AziYv4vNysVS3d4CU39nA8Bob2cOd0ljnDMqZT9WSFJvsYRCBNtGfs1bgaZ4PB
+	RMuj8ykQJ4FbZMAdM5UoU98fenuyJt8v1AaGKaK0FryaXn+VVYxQLrFfvDplmhPvmAjzrVm
+	bw5hsB/z2qlEagSu4oJhqebMKE20c9wjCtDnGRLUi3PzMMMDj1qxWRHX+dmkuTimZwnJaTu
+	4vyAZVfMlRwmItIhKF/12+6bm5PzQj6eS85NsJoqcZNLaEGCQUXboC9JxTIkm4NlWcwPJth
+	ITeEt7VK+2qTAs4br8h3olwNw21WH87r/o53Dcfa9sFa5igXI/rmiTeAGzW0FvfrdxHV6Vy
+	cv4xGlrrZbKrwAPuyFJBGwu4v47Ib+xyECp4NAp8LjXUVdpDLEbwY0DxiF9qI5wQYqca2Oz
+	HkZdczGMKcl82WSb/7tUO3kDzspuZn0o5RZkd+2vNOmTONu++c
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
 X-QQ-RECHKSPAM: 0
 
-The CH7218A needs power to signal HPD and respond to DisplayPort AUX
-transactions. On the Radxa DragonStation 6, the display remains
-disconnected when the bridge supply is first enabled at modeset time.
-The source needs to detect the sink before it can select a mode.
+The Radxa DragonStation 6 [1] is an all-flash NAS designed for network
+storage and local AI workloads. It has six M.2 slots for NVMe SSDs and
+two 10GbE ports.
 
-Power the CH7218A before registering the bridge and keep it powered
-while the output is blanked. Use the regular system sleep callbacks
-so that GPIO expanders and regulator suppliers on an I2C bus are
-still accessible when the bridge powers down and back up.
+The system combines an SC8280XP-based rCore-Q8280 module [2] with a
+carrier. This series describes them separately so other carriers can reuse
+the module description.
 
-Link the display controller to the bridge so it suspends first and
-resumes after the bridge. If power-up fails on resume, retry it on
-the next atomic enable without taking a second regulator reference.
+Two TC9563 PCIe switches provide four of the six M.2 slots. This series
+uses the existing PCIe switch support. The integrated dual 10GbE Ethernet
+controllers are outside its scope.
 
-Fixes: f146c6086b79 ("drm/bridge: simple: add Chrontel CH7218A")
-Signed-off-by: Xilin Wu <sophon@radxa.com>
+The CH7218A on the HDMI path needs power for HPD before the first
+modeset. The bridge change can go through the DRM tree independently.
+The QSEECOM entry enables EFI variable access on the module.
+
+The DTS patches depend on the SC8280XP PCIe QREF series [3], the USB
+controller conversion [4] and the Audio PD remote heap reservation [5].
+
+With a monitor connected at boot, next-20261229 also needs the MSM
+DisplayPort fix [6] to read the EDID. With that fix, HDMI returned to
+3840x2160 at 60 Hz after three DPMS cycles and six platform suspend
+tests (pm_test=platform), including three with no test delay.
+
+OpenAI Codex assisted with checking Sashiko's review against the
+schematics, revising the bridge and DT patches, and running build,
+board and fault injection tests.
+
+[1] https://radxa.com/blog/DragonStation-and-DragonBay-AI-NAS-Systems/
+[2] https://radxa.com/products/rcore/rcore-q8280
+[3] https://lore.kernel.org/r/20261230-sc8280xp-pcie-qref-v1-0-82fab6b9f286@radxa.com
+[4] https://lore.kernel.org/r/20261230-sc8280xp-flatten-dwc3-v2-1-29f4c98efc14@radxa.com
+[5] https://lore.kernel.org/r/20261230-sc8280xp-audiopd-heap-v1-1-a620cfb57c7f@radxa.com
+[6] https://lore.kernel.org/r/20261210-msm-dp-prebootfix-v1-1-e41513b19782@oss.qualcomm.com
+
 ---
- drivers/gpu/drm/bridge/simple-bridge.c | 152 +++++++++++++++++++++++++++++++--
- 1 file changed, 147 insertions(+), 5 deletions(-)
+Changes in v2:
+- Use regular system sleep callbacks for the CH7218A, order them
+  against the display controller and retry power-up at modeset.
+- Bind CPU throttling to the existing 95 °C passive trip and keep
+  the PMC8280C critical trip at 115 °C.
+- Clarify why the PMIC RTC is disabled by default.
+- Keep the Ethernet PHY I/O and core supplies on.
+- Let the E-key socket control its 3.3 V supply and mux UART2.
+- Describe both USB-A connectors and the hub supply.
+- Use LED functions and enumerators instead of labels.
+- Explain why the video codec remains disabled.
+- Link to v1: https://patch.msgid.link/20261230-b4-ps786-dts-v1-0-75d7b44a4204@radxa.com
 
-diff --git a/drivers/gpu/drm/bridge/simple-bridge.c b/drivers/gpu/drm/bridge/simple-bridge.c
-index a1a1d8c4c035..107a98803a06 100644
---- a/drivers/gpu/drm/bridge/simple-bridge.c
-+++ b/drivers/gpu/drm/bridge/simple-bridge.c
-@@ -11,11 +11,13 @@
- #include <linux/of.h>
- #include <linux/of_graph.h>
- #include <linux/platform_device.h>
-+#include <linux/pm.h>
- #include <linux/regulator/consumer.h>
- 
- #include <drm/drm_atomic_helper.h>
- #include <drm/drm_bridge.h>
- #include <drm/drm_crtc.h>
-+#include <drm/drm_device.h>
- #include <drm/drm_edid.h>
- #include <drm/drm_print.h>
- #include <drm/drm_probe_helper.h>
-@@ -23,6 +25,7 @@
- struct simple_bridge_info {
- 	const struct drm_bridge_timings *timings;
- 	unsigned int connector_type;
-+	bool needs_power_for_hpd;
- };
- 
- struct simple_bridge {
-@@ -31,8 +34,12 @@ struct simple_bridge {
- 
- 	const struct simple_bridge_info *info;
- 
-+	struct device		*dev;
-+	struct device_link	*link;
- 	struct regulator	*vdd;
- 	struct gpio_desc	*enable;
-+	bool			hpd_vdd_enabled;
-+	bool			hpd_powered;
- };
- 
- static inline struct simple_bridge *
-@@ -101,6 +108,16 @@ static const struct drm_connector_funcs simple_bridge_con_funcs = {
- 	.atomic_destroy_state	= drm_atomic_helper_connector_destroy_state,
- };
- 
-+static void simple_bridge_detach(struct drm_bridge *bridge)
-+{
-+	struct simple_bridge *sbridge = drm_bridge_to_simple_bridge(bridge);
-+
-+	if (sbridge->link) {
-+		device_link_del(sbridge->link);
-+		sbridge->link = NULL;
-+	}
-+}
-+
- static int simple_bridge_attach(struct drm_bridge *bridge,
- 				struct drm_encoder *encoder,
- 				enum drm_bridge_attach_flags flags)
-@@ -108,10 +125,18 @@ static int simple_bridge_attach(struct drm_bridge *bridge,
- 	struct simple_bridge *sbridge = drm_bridge_to_simple_bridge(bridge);
- 	int ret;
- 
-+	/* Restore HPD before the display controller resumes sink detection. */
-+	if (sbridge->info->needs_power_for_hpd) {
-+		sbridge->link = device_link_add(bridge->dev->dev, sbridge->dev,
-+						DL_FLAG_STATELESS);
-+		if (!sbridge->link)
-+			return -EINVAL;
-+	}
-+
- 	ret = drm_bridge_attach(encoder, sbridge->bridge.next_bridge, bridge,
- 				DRM_BRIDGE_ATTACH_NO_CONNECTOR);
- 	if (ret < 0)
--		return ret;
-+		goto err_detach;
- 
- 	if (flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR)
- 		return 0;
-@@ -124,12 +149,63 @@ static int simple_bridge_attach(struct drm_bridge *bridge,
- 					  sbridge->bridge.next_bridge->ddc);
- 	if (ret) {
- 		DRM_ERROR("Failed to initialize connector\n");
--		return ret;
-+		goto err_detach;
- 	}
- 
- 	drm_connector_attach_encoder(&sbridge->connector, encoder);
- 
- 	return 0;
-+
-+err_detach:
-+	simple_bridge_detach(bridge);
-+	return ret;
-+}
-+
-+static int simple_bridge_disable_vdd(struct simple_bridge *sbridge)
-+{
-+	int ret;
-+
-+	if (!sbridge->hpd_vdd_enabled)
-+		return 0;
-+
-+	ret = regulator_disable(sbridge->vdd);
-+	if (!ret)
-+		sbridge->hpd_vdd_enabled = false;
-+
-+	return ret;
-+}
-+
-+static int simple_bridge_power_on_for_hpd(struct simple_bridge *sbridge)
-+{
-+	int ret;
-+
-+	if (sbridge->hpd_powered)
-+		return 0;
-+
-+	if (sbridge->vdd && !sbridge->hpd_vdd_enabled) {
-+		ret = regulator_enable(sbridge->vdd);
-+		if (ret)
-+			return ret;
-+
-+		sbridge->hpd_vdd_enabled = true;
-+	}
-+
-+	ret = gpiod_set_value_cansleep(sbridge->enable, 1);
-+	if (ret) {
-+		simple_bridge_disable_vdd(sbridge);
-+		return ret;
-+	}
-+
-+	sbridge->hpd_powered = true;
-+	return 0;
-+}
-+
-+static void simple_bridge_power_off(void *data)
-+{
-+	struct simple_bridge *sbridge = data;
-+
-+	gpiod_set_value_cansleep(sbridge->enable, 0);
-+	simple_bridge_disable_vdd(sbridge);
- }
- 
- static void simple_bridge_enable(struct drm_bridge *bridge,
-@@ -138,6 +214,14 @@ static void simple_bridge_enable(struct drm_bridge *bridge,
- 	struct simple_bridge *sbridge = drm_bridge_to_simple_bridge(bridge);
- 	int ret;
- 
-+	if (sbridge->info->needs_power_for_hpd) {
-+		/* Retry if the supply or the enable GPIO failed on resume. */
-+		ret = simple_bridge_power_on_for_hpd(sbridge);
-+		if (ret)
-+			drm_err(bridge->dev, "Failed to power on bridge: %d\n", ret);
-+		return;
-+	}
-+
- 	if (sbridge->vdd) {
- 		ret = regulator_enable(sbridge->vdd);
- 		if (ret)
-@@ -152,6 +236,9 @@ static void simple_bridge_disable(struct drm_bridge *bridge,
- {
- 	struct simple_bridge *sbridge = drm_bridge_to_simple_bridge(bridge);
- 
-+	if (sbridge->info->needs_power_for_hpd)
-+		return;
-+
- 	gpiod_set_value_cansleep(sbridge->enable, 0);
- 
- 	if (sbridge->vdd)
-@@ -163,6 +250,7 @@ static const struct drm_bridge_funcs simple_bridge_bridge_funcs = {
- 	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
- 	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
- 	.attach		= simple_bridge_attach,
-+	.detach		= simple_bridge_detach,
- 	.atomic_enable = simple_bridge_enable,
- 	.atomic_disable = simple_bridge_disable,
- };
-@@ -171,12 +259,14 @@ static int simple_bridge_probe(struct platform_device *pdev)
- {
- 	struct simple_bridge *sbridge;
- 	struct device_node *remote;
-+	int ret;
- 
- 	sbridge = devm_drm_bridge_alloc(&pdev->dev, struct simple_bridge,
- 					bridge, &simple_bridge_bridge_funcs);
- 	if (IS_ERR(sbridge))
- 		return PTR_ERR(sbridge);
- 
-+	sbridge->dev = &pdev->dev;
- 	sbridge->info = of_device_get_match_data(&pdev->dev);
- 
- 	/* Get the next bridge in the pipeline. */
-@@ -195,9 +285,11 @@ static int simple_bridge_probe(struct platform_device *pdev)
- 	/* Get the regulator and GPIO resources. */
- 	sbridge->vdd = devm_regulator_get_optional(&pdev->dev, "vdd");
- 	if (IS_ERR(sbridge->vdd)) {
--		int ret = PTR_ERR(sbridge->vdd);
--		if (ret == -EPROBE_DEFER)
--			return -EPROBE_DEFER;
-+		ret = PTR_ERR(sbridge->vdd);
-+		if (ret == -EPROBE_DEFER ||
-+		    (ret != -ENODEV && sbridge->info->needs_power_for_hpd))
-+			return dev_err_probe(&pdev->dev, ret,
-+					     "Unable to retrieve vdd regulator\n");
- 		sbridge->vdd = NULL;
- 		dev_dbg(&pdev->dev, "No vdd regulator found: %d\n", ret);
- 	}
-@@ -208,6 +300,21 @@ static int simple_bridge_probe(struct platform_device *pdev)
- 		return dev_err_probe(&pdev->dev, PTR_ERR(sbridge->enable),
- 				     "Unable to retrieve enable GPIO\n");
- 
-+	platform_set_drvdata(pdev, sbridge);
-+
-+	/* HPD must work before the first modeset and while the output is off. */
-+	if (sbridge->info->needs_power_for_hpd) {
-+		ret = devm_add_action_or_reset(&pdev->dev, simple_bridge_power_off,
-+					       sbridge);
-+		if (ret)
-+			return ret;
-+
-+		ret = simple_bridge_power_on_for_hpd(sbridge);
-+		if (ret)
-+			return dev_err_probe(&pdev->dev, ret,
-+					     "Failed to power on bridge\n");
-+	}
-+
- 	/* Register the bridge. */
- 	sbridge->bridge.of_node = pdev->dev.of_node;
- 	sbridge->bridge.timings = sbridge->info->timings;
-@@ -279,6 +386,7 @@ static const struct of_device_id simple_bridge_match[] = {
- 		.compatible = "chrontel,ch7218a",
- 		.data = &(const struct simple_bridge_info) {
- 			.connector_type = DRM_MODE_CONNECTOR_HDMIA,
-+			.needs_power_for_hpd = true,
- 		},
- 	}, {
- 		.compatible = "mstar,tsumu88adt3-lf-1",
-@@ -322,11 +430,45 @@ static const struct of_device_id simple_bridge_match[] = {
- };
- MODULE_DEVICE_TABLE(of, simple_bridge_match);
- 
-+static int simple_bridge_suspend(struct device *dev)
-+{
-+	struct simple_bridge *sbridge = dev_get_drvdata(dev);
-+	int ret;
-+
-+	if (!sbridge->info->needs_power_for_hpd)
-+		return 0;
-+
-+	ret = gpiod_set_value_cansleep(sbridge->enable, 0);
-+	if (ret)
-+		return ret;
-+
-+	sbridge->hpd_powered = false;
-+	ret = simple_bridge_disable_vdd(sbridge);
-+	if (ret)
-+		simple_bridge_power_on_for_hpd(sbridge);
-+
-+	return ret;
-+}
-+
-+static int simple_bridge_resume(struct device *dev)
-+{
-+	struct simple_bridge *sbridge = dev_get_drvdata(dev);
-+
-+	if (!sbridge->info->needs_power_for_hpd)
-+		return 0;
-+
-+	return simple_bridge_power_on_for_hpd(sbridge);
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(simple_bridge_pm_ops, simple_bridge_suspend,
-+			       simple_bridge_resume);
-+
- static struct platform_driver simple_bridge_driver = {
- 	.probe	= simple_bridge_probe,
- 	.driver		= {
- 		.name		= "simple-bridge",
- 		.of_match_table	= simple_bridge_match,
-+		.pm		= pm_sleep_ptr(&simple_bridge_pm_ops),
- 	},
- };
- module_platform_driver(simple_bridge_driver);
+---
+Songjun Li (2):
+      arm64: dts: qcom: add the Radxa rCore-Q8280 module
+      arm64: dts: qcom: add Radxa DragonStation 6
 
--- 
-2.56.1
+Xilin Wu (3):
+      dt-bindings: arm: qcom: add Radxa DragonStation 6
+      drm/bridge: simple-bridge: keep CH7218A powered for HPD
+      firmware: qcom: scm: Allow QSEECOM on Radxa rCore-Q8280
+
+ Documentation/devicetree/bindings/arm/qcom.yaml    |    5 +
+ arch/arm64/boot/dts/qcom/Makefile                  |    2 +
+ .../dts/qcom/sc8280xp-radxa-dragonstation-6.dts    | 1502 ++++++++++++++++++++
+ .../boot/dts/qcom/sc8280xp-radxa-rcore-q8280.dtsi  |  717 ++++++++++
+ drivers/firmware/qcom/qcom_scm.c                   |    1 +
+ drivers/gpu/drm/bridge/simple-bridge.c             |  152 +-
+ 6 files changed, 2374 insertions(+), 5 deletions(-)
+---
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+change-id: 20261230-b4-ps786-dts-4e2440f8e6fb
+prerequisite-message-id: <20261230-sc8280xp-pcie-qref-v1-0-82fab6b9f286@radxa.com>
+prerequisite-patch-id: 693302682a8f23631b9f2af8a7ee96a66b141be7
+prerequisite-patch-id: bfa91a2e53da909cb51a49757b6cc756417b449d
+prerequisite-message-id: <20261230-sc8280xp-flatten-dwc3-v2-1-29f4c98efc14@radxa.com>
+prerequisite-patch-id: c9ec5852c9d63a3187b800bc2ecf18b3bb60990c
+prerequisite-message-id: <20261230-sc8280xp-audiopd-heap-v1-1-a620cfb57c7f@radxa.com>
+prerequisite-patch-id: 16194a569ad62ac5645b29a64087cc4e46e1dc93
+
+Best regards,
+--  
+Xilin Wu <sophon@radxa.com>
 
