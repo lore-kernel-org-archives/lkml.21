@@ -1,88 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798713709;
-	b=uZ8i2056UcuulVcy9Z28/PLXQnLSGPcKnUc44ffZcrCNGrjQmymGTjDHz4LBdKJapQIc
-	 ygrq6bAFPB/0JY1LmeqdX40cwSsB0u86j0/fQQf3Q/vsRwVJ41tN+Fj0RKOZaXWTELaGh
-	 K0uh7rVPndGKFGU5jHOcXzax3DfdioDh9FMN5txev0WBpQF8oKpxn4F2m3K49GtAtq1PT
-	 dSr0B1RMTPjgiDuNXNqBNXH4wn5l+N2QIMA1YIG0VZmMYSdPp70+zZ7Mxicoho5VdEPd/
-	 bEdhJkv1Gvy2Cuhyxhbpapph/vYcdQC1DVqyJ8/D4HGnM0c42Th8xIUwspcV++S5yxQ==
+	t=1798713716;
+	b=2/KYQ1h52GtVp7eH/mCj0iUVYaV06Sy8/4ydqVNtjwsLnhSB8m7Ou19Xsff9fT9GDJ7k
+	 LBQm2AN19Xzf7UsmGDA1XNxpk9AOxHlMWVbnLrx9x1YRcP99gGYHcLoi584jSUTXg3uWc
+	 HENhh5XdRWMNqbpba9quMRVUaI1yeL3naJPd3mxkinRCV0cDQjiKytSkOjWV5jW13Niis
+	 2dAH8n0GAw3aFnYE4Ebl3wbW2AURuRdbTqmoDnXzB0tVT0o+WLJdK+ZtFJY/dSFF3Qq2o
+	 0eY48tiKtJ6Xj6QYU89+a7CtBjvLKOHyuUR+YF9fWV+WEFkuSH2KgGAE0jziNTqhfLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798713709;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798713716;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=7v52NytcsP4lBRtY/WzGkLWHCc9jmKCdk1lO9GkRJ1s=;
-	b=qIQCvIvelUaHW+j+/DHe9oUT5gqLFzx+tR5LVEWJMEN11Bc1InRe9j/VBNursQQ0RSzu
-	 1fl/Ky6iDUQCiD3Icz4Yo0cV8Od+U/zncex9A+s8irlgsPz/Fa4Xj+gD5LwOVAa3IIC9A
-	 PcgIcPj5kPHXeySJuKch/zWK3e9xxZq6bOelHhkdXd2/xG4UUvoJp03yPNefamMub31Dz
-	 fcg00ZpFE1DXmo0/rZrdsyCTuPjLyw0MQ6kPVtQatbDGNvN81jrN3fybG/7r9zfJO5zrn
-	 s9VAm4YLpPX2kjLCyMOXXd07ja7VVoyB2B/uvdbZKT7OhtpnrFSnaEq/eYEjKAgH9JQ==
+	bh=Sy2GUNUqskS/T68/7AJqPo3eO94lgZv5HXaMMTDYXCY=;
+	b=iq06uXdreiDJ0u6jplpSfOWn7YB2YVjGohHeugKaHdigtpysamlKnSR+lNEk03J8kRo6
+	 qa9tUL56R72YbPHzCg/ze9pU0P84WrmlDKTffUbcc2PWoaD6MiIaaiZubf0d09gtgBldM
+	 PsZE3dDv9dq36RcgyyY7qp+8pj+Hc1xdW7p6qN9jgSxLwRu+IwPZHxeyZU08Jcttqjt9b
+	 W9lzi07Wj59mlVDAT1hfU5QFpiP8IaynnGtJ4eGRmegnWRqMEZL5uFrDkJhCrGMijkYES
+	 rFEZTs+8V5VIgwEFmb6ODiWc2l5TQBbmA7x4Xw9oT7jI6+nyk5hpN7qo4XHroqhmLVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zkbrJdVL;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SNGeMEbP;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5581C606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 10:41:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5581C606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88BB8606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 10:41:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88BB8606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zkbrJdVL
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so51894825e9.3
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 02:41:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SNGeMEbP
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4f16f23042fso1937934f8f.0
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 02:41:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798713708; x=1799318508; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798713715; x=1799318515; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7v52NytcsP4lBRtY/WzGkLWHCc9jmKCdk1lO9GkRJ1s=;
-        b=zkbrJdVLdhHxOJaPNo0P3gTvxqONpxlHfMVdg9q0GrZD99otioOT68qK73LnpTmEvh
-         M+pKRAzZ9e8Mr2lWLpH4B72zOy87VJFCcq1w0sOirHJmTjpo99viclJkKeKfQiq4ha+I
-         OW0xAdKOkyEGHMYjdtWt69OAKNx/B2kVONOnViRX9HzFRb3/00uOZKlnRwFnICq+VVRH
-         Wnv4+rocew2SvWkb2ZTqbNuoXwH8ae75moGQQp3GuQThX6NY4flqHzkpCyRYx3dG7jMl
-         wcdTvrFlT+f3Ld81BRt6NUmOck4kdHESr8u5b2KtjSyz8FAudrQAnjjuvAX2Ouow7X0V
-         skhg==
+        bh=Sy2GUNUqskS/T68/7AJqPo3eO94lgZv5HXaMMTDYXCY=;
+        b=SNGeMEbPkd4voAgxIXPM+4lw7jhmpnAyDeXDqPQLwgk2XtVwnFTFAP3hPS9HEj+c1u
+         +JXe+ZTVzxky44DxDIvzfr3zqVdtApOa4vVme1cu86aM6mzvYVzgBxDWY/6HfTYsl89l
+         XqiJQjvjwUi+60XdeA//PHGUVPjDFSC+6QX7UW+e+A4ZVgvT5j8D4zByICU3C/WZBHDS
+         zXLP65zmuIS044K7wgb0kRGdP+yAl/s0bXCRbbq+b2VAK98iz6DSegWYzHRgFtPLBwso
+         1od0VH9JWU19EIijDuecizKP6oe9UaAnWG/9GRZOxc5GmeekZfvValPNPXkN7jL3OmCc
+         BZ+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798713708; x=1799318508;
+        d=1e100.net; s=20260707; t=1798713715; x=1799318515;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7v52NytcsP4lBRtY/WzGkLWHCc9jmKCdk1lO9GkRJ1s=;
-        b=Y9Ff7BgoyUtVE3GmjhUNlPZmsghzSWJR9p/IJhs+u4DBw4F0/dS6pEBDZtdjZKgaYl
-         7QqeFeyxVtgi4RqDIHw/DkXkdNaMCf/Iokh1FUQ57ImUA1Iy+qqDs0KNRB4rTV2NicEy
-         hRPv8iKI53zAU2HGEy6anc+joEPZuOjCapmcA/VANvv3gnQAq/XyJouDfoMX8M8rtRTe
-         NOI3aVyasN4yzn24EB1Qy6z9IXoDcKBQsDM8QvZV+/LNRRUusUuGaZDujMSrxoJbeKpE
-         YBCCOl9RTouPCHobzbHelkJhAQy5NFRrdzT4HwIIyvxOnop5m3EUC+gsmQmDWO1vf/bN
-         r4uA==
-X-Forwarded-Encrypted: i=1; AL+hErGMvs/2P0PhSw5GLLxhDTOqrOQsTr0vi8l//BoiJul9cbhkDldGq5trRefMnXEcUbWsaR20/evP6u0NEs4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFHyeDKQbaHxK6E5ObDmnJdn/tdjNeQI51htLAIgnWcIxPLk46N
-	zG84mkCPKMc3LapTKMFmTXpFYM0RtSIpOySidcnABg3w+b4ksD1fz2PqaplhMVxVJco=
-X-Gm-Gg: AZFdTZf43tWUR+zneTT8KXpoQ2uTCeft+VksXG64uSwaMjEHqn1e/j0MF3pI5BPD8ZR
-	YfFh5USRCwmp5orWepQmdnkvaAs4VU0jqkCZrpfdTj9deCVGrLn6fycPbSCVGIH7K7XDt2fMafy
-	n4CCRPzeGGRK9ieg4bm20UqhF0DBteQ47EN41RadXrQJzP00w73COs5KnOEIn5VaoHXLOk1uNV/
-	MUBDzxGHPswuDUquqaL5SCcibc49kbkNpJmX0P7+0yehtJ0kwQ9Cn2Qzmc3B6TAbSwEfu4ujdHq
-	Kq7P3viL9/bGBKHOaz+BluZcnCAsVBIfBukOen0w0bFUG/EUXNFVebgA0PBgTFSzOBfZ4KxPqwD
-	uvjfvxygu7trEeXMUE9npIymS3JePrG8dANce1NSdm3JbvpFoPDEul6i1XpFWK00to4q0ky4uRR
-	8HdrHXfwFTc+kmsBpQBhREo5oC546X9fYnED3BzYBvUUR3ou/TfybO68v9w+DKkA/Ne2iyvm6FB
-	Uw+C/0LVjA/Zg7zwFnsMuqBvaQqsGXTO3wcqAm1L5Zdb9ZmrNFWHL5e8Jlpypbt9ifwvzMnzCXi
-	37e2nwxH9DU9N7c/VBN5ENNRG8MinaDOzIwy0/Bsn7Fd+W8PITDOdrGS
-X-Received: by 2002:a05:600c:3e0b:b0:4bd:b730:83b7 with SMTP id 5b1f17b1804b1-4bdcf891a75mr466491965e9.5.1798713707543;
-        Thu, 31 Dec 2026 02:41:47 -0800 (PST)
+        bh=Sy2GUNUqskS/T68/7AJqPo3eO94lgZv5HXaMMTDYXCY=;
+        b=dKnPHX1DmlYZpqxDAsaRcfdpnrVSQ+SZgoHEsI+uijEVSR/82HxkAHpiCtwrl2zQhM
+         SctzXRxH1Cmh/GIrpXFhearHvV73kA6hPsEZzIhRrNkZb8ooItJj6+21s8U4PxFsq5BE
+         1OP2jxqh8b53oHaRckjB7/IuC8k0SHvAtCN5k9vuVX+J8ENLUtlLxVoq8shK22mS67EB
+         vogqC7q/T92ar1cWzrxBrFq8ZW4Gq7WROp8rI9D/515B/+MHuFNJAe7ZSfDd931oBxf3
+         fFKa90/x3EUX4EembHVz3MhFZFu+krfUiIedoVsAPd7xFU8QQfYn1GRbJA86Erx2UN1Y
+         lCeQ==
+X-Forwarded-Encrypted: i=1; AL+hErEmuFpe5FuIXAawxkvO1zNvW4DoVY4LrkuOz9xD+gAR/OmXvr5pCeSqd9eWzq1xDYG6Ol0r8U2bVKAyFxw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE9UnATkJJxSUP1jA7701M2MkpuGcGtu46cct/lomhqb0sPzbOS
+	KvclDcYlF71TP/rlyNKiT1jOyHmXGbKckO0Xg/DDJyGMcbvzHJlHW82Z
+X-Gm-Gg: AZFdTZdT8LVxzpCSmN5pRg8gIE+w9pFLQJyCDMv6v3J4sckhGOi877SIZUL4nshWY7x
+	bD6gig5BenSHD/W0a/vVYydGbG8lcptWBeAS9Tcba5sdzirqXEfslm0WvpjZREE2Mp2kUzE3v3x
+	Q8yJsK0aA7wx9HnlTOdG6wJmHmqAzS51EkWXlWeRzAzF5UjL/NNzBg6twbK5+bGnrn6uKGkWhZV
+	o90pgIyCpyLKDVIcETbPznueMX0pSObG/RTpgHYkt2/EFnQY2IsXkxmvQSrRd8P3nXvlGd0/dDi
+	Mt2aKQat+dRdPfargV8eQO7HECxH/npiSJgpcEMgyhdbwZS1oilBGtjTnd+Mk4/YN8okxF0wFBY
+	ED1HSqRPIL5blCQJo4pRlyFJvWVaY3nX8t5tR6+UIvyalFYI9QCk/03Idp2LFX4Eh23TI1OZM7R
+	gDOgE4LDxDpy99nG/ctJPTPmgWO/Dm+eKJdU59EpK4G9cQb/WupW6WBZJOepiA7/XjjAl521ZUr
+	j1YzE+Rwg3dSpzPXFatrDGwe8kra4QppWesG+QgRIYCi+NUiSZDNUvVhItjhcw0QS5rBW7U7uD3
+	rMzZAqpe90dYObTUduiItYiGAxKNRrxMTqWN7qihDXiYzfTbk3ygUeRG
+X-Received: by 2002:a05:600c:4ecd:b0:4bd:bb06:c608 with SMTP id 5b1f17b1804b1-4bdcf8b8dfemr480700285e9.27.1798713714535;
+        Thu, 31 Dec 2026 02:41:54 -0800 (PST)
 Received: from [192.168.1.1] ([95.179.249.152])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf4456d0c0sm108251355e9.13.2026.12.31.02.41.41
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf4456d0c0sm108251355e9.13.2026.12.31.02.41.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 02:41:47 -0800 (PST)
+        Thu, 31 Dec 2026 02:41:54 -0800 (PST)
 From: Oarora Etimis <oaroraetimis@gmail.com>
-Date: Thu, 31 Dec 2026 11:41:07 +0100
-Subject: [PATCH v2 3/5] drm/vc4: Fix async page flip pointer update on
- GEN_6_D
+Date: Thu, 31 Dec 2026 11:41:08 +0100
+Subject: [PATCH v2 4/5] drm/vc4: Reject atomic async page flips
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261231-vc4-async-flip-fixes-v2-3-a1f55b96d443@gmail.com>
+Message-Id: <20261231-vc4-async-flip-fixes-v2-4-a1f55b96d443@gmail.com>
 References: <20261231-vc4-async-flip-fixes-v2-0-a1f55b96d443@gmail.com>
 In-Reply-To: <20261231-vc4-async-flip-fixes-v2-0-a1f55b96d443@gmail.com>
 To: Dave Stevenson <dave.stevenson@raspberrypi.com>, 
@@ -111,31 +110,42 @@ Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
  Oarora Etimis <oaroraetimis@gmail.com>
 X-Mailer: b4 0.15.2
 
-vc4_plane_async_set_fb() only uses the two-word pointer format for
-VC4_GEN_6_C, while vc6_plane_mode_set() also uses it for VC4_GEN_6_D.
-The async update therefore writes the address into the wrong word.
+vc4 advertises async page flips, but its atomic path ignores
+crtc_state->async_flip and completes the flip at the next vblank.
 
-Use the two-word format for all generations from VC4_GEN_6_C.
+Return -EINVAL for atomic commits with async_flip set. User-space still
+sees DRM_CAP_ATOMIC_ASYNC_PAGE_FLIP as supported because the core
+derives it from mode_config.async_page_flip, which vc4 still needs for
+legacy async flips. Fixing that mismatch requires splitting the
+capability in the core.
 
-Fixes: b7b14b31c886 ("drm/vc4: plane: Add support for 2712 D-step.")
+Fixes: 4b4af74ab971 ("drm: allow DRM_MODE_PAGE_FLIP_ASYNC for atomic commits")
 Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
 ---
- drivers/gpu/drm/vc4/vc4_plane.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/vc4/vc4_kms.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/vc4/vc4_plane.c b/drivers/gpu/drm/vc4/vc4_plane.c
-index a4971024e2d5..dc8fbbf74e51 100644
---- a/drivers/gpu/drm/vc4/vc4_plane.c
-+++ b/drivers/gpu/drm/vc4/vc4_plane.c
-@@ -2268,7 +2268,7 @@ void vc4_plane_async_set_fb(struct drm_plane *plane, struct drm_framebuffer *fb)
- 	 */
- 	WARN_ON_ONCE(plane->state->crtc_x < 0 || plane->state->crtc_y < 0);
+diff --git a/drivers/gpu/drm/vc4/vc4_kms.c b/drivers/gpu/drm/vc4/vc4_kms.c
+index 82a7f2ac4c7e..291c5d893f14 100644
+--- a/drivers/gpu/drm/vc4/vc4_kms.c
++++ b/drivers/gpu/drm/vc4/vc4_kms.c
+@@ -1093,7 +1093,15 @@ vc4_core_clock_atomic_check(struct drm_atomic_commit *state)
+ static int
+ vc4_atomic_check(struct drm_device *dev, struct drm_atomic_commit *state)
+ {
+-	int ret;
++	struct drm_crtc_state *crtc_state;
++	struct drm_crtc *crtc;
++	int i, ret;
++
++	/* Atomic async page flips are not supported yet. */
++	for_each_new_crtc_in_state(state, crtc, crtc_state, i) {
++		if (crtc_state->async_flip)
++			return -EINVAL;
++	}
  
--	if (vc4->gen == VC4_GEN_6_C) {
-+	if (vc4->gen >= VC4_GEN_6_C) {
- 		u32 value;
- 
- 		value = vc4_state->dlist[vc4_state->ptr0_offset[0]] &
+ 	ret = vc4_pv_muxing_atomic_check(dev, state);
+ 	if (ret)
 
 -- 
 2.56.1
