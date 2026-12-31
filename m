@@ -1,65 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798707301;
-	b=tQ759IfrYnqdFtvzLbsdw5qqUQtLQZNSFJsQ11vWRDxPNLGorZuzUD2awj2Gytu1wpUq
-	 zCH9XCLX90NBGfJhgrRdrv3tHoiXv/iVZuFC9aiLo1gGivAsEgqVecCT6W0ujJzmils40
-	 xazbW1f1jfOlhhjWCLHoYNvVLzb+wSwLeeAaBJPIU4Rc+6Gx4oNzuoBsbHW4IngvDAcWw
-	 XLON1T2eGK48t58/+3yKzQWlCvom8RCDysbl3287qHycuw7UgMAAYMnwzmsKp3Mo0FFfN
-	 4WTZ9D7TxnUum35QONUKIBL0XBP4A2KU1q7fvnQg18sTdMJSYP13UTRR09aKnGVBKwg==
+	t=1798707340;
+	b=CXyKYQSNAfQh0xLu4Q7NI96aeTUdlfkSfNcS4oPrC1mCpHaCdrnMASH1IYIfDpJDzIrO
+	 VsXLuLUcfSATnFJLvV0g9PR8wwirkX8qt4tMAVVlMQ0waVtDazLkYO9qoxQ7L+OM9+yHB
+	 SvwERY7X4reWaS+ef7FZBOA/UHAmROyEDELU/Eyg/RUcAFHi679+cXjftyJFBKO7zqkSv
+	 B/TvB1zVOF7ySEYcErGB6yMAzZVLTvziTUC90JZcWt62kWu/MiIv4y6Vp7n5LKq+D5KKJ
+	 xx5fjvPTiuN/rcilI60WybZpuDbxoAGdheym6LU3IwSC8XK4/nvycRnHP+t4oOeO7uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798707301;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Bn5mIqd10GpEx8mw91K9XKoRloC9KrCM7oCTCYrqTOc=;
-	b=0g47bq38b+wF/6Gsvi+NEifkp1UROdh8NmONYPcstulesVep9fNKe1u0gJI2LQAesXO0
-	 QLPgjG92mPYwz0NlGfT1XtuinDDM4rOGHwLZ0BZv9WGyDIGQ3d0pKNISUV8Geg60EsFAp
-	 SP/jWakbW/PEp428od7aNaze3Gzwv/KT/vWNo4cUn3l33+B6L6/+HsXeddjOJ9BJvUl71
-	 HC/bi2uUfv6USCsVGj/nHfxOueW8z747oTJbRBBkuivk2zveuTZB9ottEX1zY9tjGc3I0
-	 97coPl9h99I+LrNVA2aBatJJQlhDSBFWSb6tx+/LdMGnFU3sLntGZb1SFhEi8OZ/x1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798707340;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=vnW9lF1G+6TQwxNGiUZNG4jlKIgogNLp+36D05xVrUE=;
+	b=t2oYfoG7Wih1T1k5rOEyu4zDVL24ntzpHez14mpXR763e64zEodIRhyn4pP6Yi5twFxr
+	 JMjMG/dXBQdpcBjdjmaFTcDtyyzgZYdPgeWIQUjaaXzc9gB2p1Jv4fAfos/yfqdQ/ICt/
+	 4ml2KJP4G9m4ZJh01s94jraU0nF1ZDDAvhkV9s018i+fpGhwKBoSgcn3kaAGF8jv+RVDW
+	 D1WkX3C9zJoZL6VMtFLS2Hc0+QjNx5enfo49cZgk8kGjl8yvV70Y8+Z2MhUrYLk5nChYs
+	 8R28VJKtYEr9A6wL5xR/kiCfxrUjgV/twCx5Q++o8UTbdrzuBGfIl8TaQ08QqSlGfcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ec2E2YgB;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=OxU0UatT;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2BFF606A31F;
-	Thu, 31 Dec 2026 08:54:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2BFF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 744B1606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 08:55:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 744B1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ec2E2YgB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Bn
-	5mIqd10GpEx8mw91K9XKoRloC9KrCM7oCTCYrqTOc=; b=Ec2E2YgBBJEjYpWkqn
-	RsGJAXMiyfwB2p+FxhiP/CuqdzYaFE2pX9QmNZzNCKUx2AhmxZctKV/J4IGmuZvJ
-	cAxk74E5c+jYRXNjbymlpRlyhQF2FAX6tehI6IHcxG3vTN/SoazIGeovPKMeW2O2
-	WTAB15L0EhHs+5fFkg69qwE58=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgAHC5UxGDZrHg_UOw--.63872S2;
-	Thu, 31 Dec 2026 16:54:10 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Tal Gilboa <talgi@nvidia.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	virtualization@lists.linux.dev
-Subject: [PATCH net v2] net: dim: clear dev->irq_moder and free after unregister_netdev
-Date: Thu, 31 Dec 2026 16:54:08 +0800
-Message-ID: <20261231085408.2924370-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=OxU0UatT
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4eff4679153so6746940f8f.2
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 00:55:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1798707339; x=1799312139; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=vnW9lF1G+6TQwxNGiUZNG4jlKIgogNLp+36D05xVrUE=;
+        b=OxU0UatT5wKxyBV5hez1kBY5dV9Gg08G3rmjEjFIUph2jE14DjbqoxTow7JfSDTOuD
+         mOlHpXSrgLW0MM2hw93/ai/7taTre5tMKtbs8VZOjbrAfabLzeNXtqD//2voYPsc+2Sp
+         3lmhK2u0FZjR7EnC7b+DdTgfyD2EG80a6jk8HifP/D7Sr6EJ0TMPxXsjNfBTJEjjpYK0
+         bD/plutFvFJ6xMcP9rac1YZzia8nGHRQUHpT4PWvt5J4Qg+E8bmaCic0exm121PbRJbB
+         wmXoDZCzgDEOtg/xkmTgw8rTN2ZMAEG0PZFnbCXnkhvGO6jl2t/+KegjNn6xtMMxMT81
+         zpWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798707339; x=1799312139;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vnW9lF1G+6TQwxNGiUZNG4jlKIgogNLp+36D05xVrUE=;
+        b=yQH1RYeZo4Xw3KUDFrmRosajDsFZK48+W5Z0kfJeyja+B4RAxu0J0bgwPOPfEbcM+K
+         EqDzDpsaYn/rhlYNpXf+kGnFq0xYDmys8Roi/oNoJ7ATZDFssayy617sjC3/vsXixLH4
+         TOQIm/u4dyWDONNH8UIFfXne3tiESJsQOSbNYdXP9/Ex1NfikOnnwiGqX03dFfGR/L/E
+         KIsi+P1q6xm/OJiRTg33IdC72UCxQX1D/sSSRmnzuJjB/7q7EqgF+dm6FuYWuQxaIlq0
+         63f+Wxk96yuOeaIq/0jJ0wH2A9aCFZeqo6Y8JqyCZb99ADh3LMjmFF4+wVnrqKJPCj2P
+         i5RA==
+X-Forwarded-Encrypted: i=1; AL+hErE612e8qIzUrqe9VlzRObhdp5dxJM62MFkJq7Dq9Ay2ynaWM43+Em6+HXFi/J2Ib3LGkoEgbBxASMfJJkc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGFCXIAOpUKYTWBlJHNNJF/m2+wsttNkLhxhB8kc65GT1AmEvrR
+	j+ApYewU6LgZkvZMmaMa5WMTaVTnSpzNKq7qp1SG5puJARgfgJJNNHqJhudj5Lk7Xx0=
+X-Gm-Gg: AZFdTZcokIfyZxCg560VA+4Eoq6EQe/cRuavMVTQiZEvUTL3rUAQfPjs7p9h8G+UTOQ
+	orp0a5kznPyKXK1SITFb0QDAT93z/CQiXXY9wxAH8SBJQz5srUmL3krEU8SgM64vKkf1bmcuUuA
+	0IDy5cEMEF+nSLtLEaa7Qkw2qmXRAWrK6GB6nIV5BfvXVf0RPb6ALv9Oue14dgAz8CuVL5QM06L
+	L2YLfUTZEme4ay4Yj2yoFKuQCLC/7OgNt9mbtLV/pBBbdQMcPeB7XUzpj8BF5JJ7o88Xy8RGYQA
+	isKrbZgcPM+YAz16NHo8VpF8SSLJSTKu/3Ed9i4XUYpRiD3mFMwfBXU0QE28+SXK9EsLadObV76
+	r5iQOwPacdLStlx1B9pVE5XJsNo4T0njxrsGehZGwEokxtmq4zNHo2bJ6MyslPswWJXg7uQ8AdJ
+	dPb4OhQZX6X31Irmxv67MD5TWEL+riP/HNBMyRPh1HY7InEM2GUweKmqu1IgpEJEXHbmqdJTNRO
+	Zqw7bAKfT08bTqvFgyS9eHDzz/QRLIQ3xVQNo8JPl7dk/2e0u3nzjHYysTq6cRHhT4VteIOCDeI
+	0Cgivq21x9pdfSWQehoi9ptU/o9xqPUr/SFVRJTWyJZg436IPsuI4gLYVlJ8eg==
+X-Received: by 2002:a05:6000:420d:b0:4f1:5e0a:4abe with SMTP id ffacd0b85a97d-4f15e0a4d33mr28522106f8f.2.1798707338840;
+        Thu, 31 Dec 2026 00:55:38 -0800 (PST)
+Received: from localhost (109-81-35-19.rct.o2.cz. [109.81.35.19])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef7e07b22fsm77058514f8f.44.2026.12.31.00.55.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 00:55:38 -0800 (PST)
+Date: Thu, 31 Dec 2026 09:55:37 +0100
+From: Michal Hocko <mhocko@suse.com>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>,
+	Robert Kolchmeyer <rkolchmeyer@google.com>,
+	Roman Gushchin <roman@kernel.org>
+Subject: Re: [PATCH 4/4] mm/memcontrol: scale the memory.high delay cap with
+ the charge size
+Message-ID: <azYYiYTyPLCPGQgn@tiehlicka>
+References: <e0a356c2f0bc4db08483e21f4409601e.0@linux-foundation.org>
+ <e0a356c2f0bc4db08483e21f4409601e.4@linux-foundation.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,127 +103,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgAHC5UxGDZrHg_UOw--.63872S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCw4fur4kCF43Kw48uF47XFb_yoWrAF4kpa
-	n8Gan5Jr48J3s0gFZ7GFy8JFy2q3y8G3WfuryUW347uFZIyrZYyryjvrW2qasFvrs5Aw4U
-	Kr4rCws7Xa4q9F7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jbzV8UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hN6yms2GDMrXwAA3P
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <e0a356c2f0bc4db08483e21f4409601e.4@linux-foundation.org>
 
-net_dim_free_irq_moder() frees dev->irq_moder without clearing it.
-net_dim_init_irq_moder() also leaves the pointer dangling on -ENOMEM.
+Shakeel is working on some changes in the high limit reclaim IIRC, so I
+will defer to him here.
 
-virtnet_remove() calls virtnet_free_irq_moder() before
-unregister_netdev(). After RTNL drops and before virtnet_close() runs,
-an RX DIM worker or ethtool coalesce request can read the freed
-dev->irq_moder or a NULL rx_profile, causing a use-after-free.
+On Wed 30-12-26 17:38:31, Andrew Morton wrote:
+> On a 64K kernel a task faulting in 16MB of anonymous memory took 45
+> seconds with four-page charge batches, up from eight seconds with 64-page
+> batches.  The cgroup had memory.high=8M, memory.max=50M and no swap.  With
+> memory.high=max both runs took about 13ms.
+> 
+> calculate_high_delay() scales the delay by the number of pages charged,
+> but the two-second cap applies to each sleep.  Once the task is far enough
+> over memory.high, it can sleep for two seconds every four pages instead of
+> every 64 pages.  The task can return to userspace and be throttled after
+> each fault that refills the stock.
+> 
+> Scale the cap in proportion to the number of pages charged, up to the
+> existing two seconds for 64 pages.  Use a full stock batch as the minimum
+> when the charge succeeds only after retrying with the exact page count. 
+> This preserves the existing cap on 4K kernels.
+> 
+> This also applies to the combined memory.high and memory.swap.high delay. 
+> It leaves the threshold for skipping short sleeps alone.
+> 
+> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+> Tested-by: Andrew Morton <akpm@linux-foundation.org>
+> Cc: Michal Hocko <mhocko@kernel.org>
+> Cc: Johannes Weiner <hannes@cmpxchg.org>
+> Cc: Roman Gushchin <roman.gushchin@linux.dev>
+> Cc: Shakeel Butt <shakeel.butt@linux.dev>
+> Cc: Muchun Song <muchun.song@linux.dev>
+> Cc: Michal Hocko <mhocko@suse.com>
+> Cc: Robert Kolchmeyer <rkolchmeyer@google.com>
+> Cc: Roman Gushchin <roman@kernel.org>
+> ---
+> Testing on 72-CPU emulated arm64 with 64K pages:
+> The intermediate kernel differed from the complete kernel only by
+> this patch.  With memory.high=8M, memory.max=50M, swap.max=0 and
+> 16 MiB of anonymous faults, elapsed time was 39,256 ms before
+> this patch and 3,928 ms after it.  The longest fault fell from
+> 2016 ms to 133 ms; these were single uninstrumented runs.
+> With memory.high and memory.swap.high active, elapsed time fell
+> from 133,448 ms to 8,863 ms.  The 9 MiB modest-overage test was
+> 235 ms on both kernels.  An exact-charge fallback completed on
+> both.  On 4K-page x86 controls, the high-limit run was 65,085 ms
+> before the stack and 63,033 ms after it.
+> 
+> The minimum sleep threshold remains unchanged.  This patch does
+> not repair insufficient throttling at small overages.
+> 
+>  mm/memcontrol.c |   14 ++++++++++----
+>  1 file changed, 10 insertions(+), 4 deletions(-)
+> 
+> --- a/mm/memcontrol.c~mm-memcontrol-scale-the-memoryhigh-delay-cap-with-the-charge-size
+> +++ a/mm/memcontrol.c
+> @@ -2673,6 +2673,7 @@ static u64 calculate_high_delay(unsigned
+>  void __mem_cgroup_handle_over_high(gfp_t gfp_mask)
+>  {
+>  	u64 penalty_jiffies;
+> +	unsigned int batch;
+>  	unsigned long pflags;
+>  	unsigned long nr_reclaimed;
+>  	unsigned int nr_pages = current->memcg_nr_pages_over_high;
+> @@ -2719,11 +2720,16 @@ retry_reclaim:
+>  						swap_find_max_overage(memcg));
+>  
+>  	/*
+> -	 * Clamp the max delay per usermode return so as to still keep the
+> -	 * application moving forwards and also permit diagnostics, albeit
+> -	 * extremely slowly.
+> +	 * A task can sleep on each stock refill.  With smaller stocks,
+> +	 * charging MEMCG_CHARGE_BATCH pages can incur several sleeps.
+> +	 * Scale their cap just as we scale the delay, allowing at least
+> +	 * one stock refill for a charge that bypassed batching.
+>  	 */
+> -	penalty_jiffies = min(penalty_jiffies, MEMCG_MAX_HIGH_DELAY_JIFFIES);
+> +	batch = clamp_t(unsigned int, nr_pages, MEMCG_STOCK_HIGH,
+> +			MEMCG_CHARGE_BATCH);
+> +	penalty_jiffies = min_t(u64, penalty_jiffies,
+> +				DIV_ROUND_UP(MEMCG_MAX_HIGH_DELAY_JIFFIES * batch,
+> +					     MEMCG_CHARGE_BATCH));
+>  
+>  	/*
+>  	 * Don't sleep if the amount of jiffies this memcg owes us is so low
+> _
 
-Clear dev->irq_moder on both paths and document that callers must hold
-RTNL on an unregistered netdev. Move virtnet_free_irq_moder() after
-unregister_netdev() so ethtool access stops and RX DIM workers finish
-before moder is freed.
-
-Found by LLM-assisted static analysis; this issue has not been triggered
-as a runtime crash. Tested in QEMU on virtio-net-pci with concurrent
-ethtool coalesce updates and PCI unbind/bind (KASAN and PROVE_LOCKING
-enabled, 0 warnings); not tested on physical hardware.
-
-Fixes: f750dfe825b9 ("ethtool: provide customized dim profile management")
-Fixes: dcb67f6a9ead ("virtio-net: support dim profile fine-tuning")
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
-v1 -> v2:
- - Use plain dev->irq_moder = NULL and kfree(moder) instead of
-   WRITE_ONCE() and kfree_rcu_mightsleep(), since dev->irq_moder is not
-   RCU-protected (Sashiko AI review).
- - Document the RTNL and unregistered-netdev preconditions in
-   include/linux/dim.h and lib/dim/net_dim.c.
- - Clarify static discovery and runtime testing status in the commit
-   message (netdev-bot+sinfo).
-
-v1: https://lore.kernel.org/r/20261230064942.2565771-1-zihengw03@163.com
- drivers/net/virtio_net.c |  4 ++--
- include/linux/dim.h      |  3 +++
- lib/dim/net_dim.c        | 17 ++++++++++-------
- 3 files changed, 15 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index ed20e76fbc4c..f042f40f0932 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -7216,10 +7216,10 @@ static void virtnet_remove(struct virtio_device *vdev)
- 	flush_work(&vi->config_work);
- 	disable_rx_mode_work(vi);
- 
--	virtnet_free_irq_moder(vi);
--
- 	unregister_netdev(vi->dev);
- 
-+	virtnet_free_irq_moder(vi);
-+
- 	net_failover_destroy(vi->failover);
- 
- 	remove_vq_common(vi);
-diff --git a/include/linux/dim.h b/include/linux/dim.h
-index 06543fd40fcc..c96900ebc440 100644
---- a/include/linux/dim.h
-+++ b/include/linux/dim.h
-@@ -253,6 +253,9 @@ int net_dim_init_irq_moder(struct net_device *dev, u8 profile_flags,
- /**
-  * net_dim_free_irq_moder - free fields for irq moderation
-  * @dev: target network device
-+ *
-+ * Must be called under RTNL lock after unregister_netdev() or on a
-+ * probe error path before register_netdev().
-  */
- void net_dim_free_irq_moder(struct net_device *dev);
- 
-diff --git a/lib/dim/net_dim.c b/lib/dim/net_dim.c
-index d8d4f6553559..29105081a954 100644
---- a/lib/dim/net_dim.c
-+++ b/lib/dim/net_dim.c
-@@ -140,28 +140,31 @@ int net_dim_init_irq_moder(struct net_device *dev, u8 profile_flags,
- free_rxp:
- 	kfree(rxp);
- free_moder:
-+	dev->irq_moder = NULL;
- 	kfree(moder);
- 	return -ENOMEM;
- }
- EXPORT_SYMBOL(net_dim_init_irq_moder);
- 
--/* RTNL lock is held. */
-+/* RTNL lock is held; @dev must not be registered. */
- void net_dim_free_irq_moder(struct net_device *dev)
- {
-+	struct dim_irq_moder *moder = dev->irq_moder;
- 	struct dim_cq_moder *rxp, *txp;
- 
--	if (!dev->irq_moder)
-+	if (!moder)
- 		return;
- 
--	rxp = rtnl_dereference(dev->irq_moder->rx_profile);
--	txp = rtnl_dereference(dev->irq_moder->tx_profile);
-+	rxp = rtnl_dereference(moder->rx_profile);
-+	txp = rtnl_dereference(moder->tx_profile);
- 
--	rcu_assign_pointer(dev->irq_moder->rx_profile, NULL);
--	rcu_assign_pointer(dev->irq_moder->tx_profile, NULL);
-+	rcu_assign_pointer(moder->rx_profile, NULL);
-+	rcu_assign_pointer(moder->tx_profile, NULL);
-+	dev->irq_moder = NULL;
- 
- 	kfree_rcu(rxp, rcu);
- 	kfree_rcu(txp, rcu);
--	kfree(dev->irq_moder);
-+	kfree(moder);
- }
- EXPORT_SYMBOL(net_dim_free_irq_moder);
- 
-
-base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
 -- 
-2.43.0
-
+Michal Hocko
+SUSE Labs
