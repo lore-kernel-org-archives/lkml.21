@@ -1,70 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798721141;
-	b=OsxjLXAC61wBJbX9Hz0azJBDr59ZY0AYcGw3c9CrRPk55S8y6LQPR5cByBXSN9pzS7G+
-	 HNiDduSQ/b3FkTqntO6QbETb3s9bxySTdRAJuzrK557CQNHhCpPB8lKkYYVjMyeUQCaIW
-	 RIpdq3JfRs6ZdYtLRh5G+SFxhHI9JDJSWU1RG16ybfKe3EbuNnT+WlW4CQmjNn3ouuPLX
-	 S0i91Hx8e9kxZOX/RBbjwc3bPN/l9ViUA5t/NI9fN56w2KBZpPbkRMn4B5xjchnLOTuXt
-	 r2zJvH8T2tOhJ9sBdK9Ld+ZivqcE+LM3mcCRpqhHeHkhUd0zCLV0q4Ld1Np1qYInPeA==
+	t=1798721185;
+	b=cS4vfePn8anL8cVXIC0sHlXfepfHxpBr0+F8ji5+wBd53PdSmWgo0CG0aFcta2m3BGO0
+	 hDAmLB+WxmdL1gxdahnBamDSpGPNuS45s1c3R/qNZfMXa9Tcqw89XbAEPZbV4hszOr4j/
+	 KVfcd+5fv9nD0F8qOXTbh+uMdcWXpxi/0D/BTmliYcFE4XjavBUfXRPu3ik3nj9A7lDIt
+	 VCyusUXGT7Qdmeou0G8bZS0YSKVqv4Ed9WyLIxqRV+weJNZ0l38F8uyKADuTXN5370tIs
+	 JZ4jc1UNIQ+FjFHJXBs2K2Bqs9qcBL1lUQHixBYt2kt0LRvmiNYJ9TDu4WQbsIKXVaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798721141;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:From:
-	 To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
-	bh=sWVfuao9j7x4IRUO5CDKYT+Hu8/BHG/BAMWGJeJJq8s=;
-	b=5VrE3nYAxLcCZalp9n+k5xq2i3zG+jRIgKg7sWbfQYRqcVQVtlHtZCw2GBgwIXMt5wJI
-	 sV/4JRV3bv4weQogOPsD1UGM9dvDK3S2nr1a2UB2HwZwEinVqnNLMzC8hZsrf1H6CsFph
-	 M1WCDeonDQroCsrkHYVbkQJkUN9c15j86iOQAw6GQufyACp88oXGKQc3kN//eiC37P3ZE
-	 qUKTAXNxa14IvZ6OYLWKw8abMYQ73w/2fcp9epP3wmdnlY+P4JcgXk3AsBuv7KJGtVwHW
-	 hakAvdmEvySksqJ0yus1Txwc7zSA+QyibprVDQ9JWaqTweKdfKdxq36cOt81AAF32KA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798721185;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VmCeGXogdxIl4npAa0yAUZBKfDZvneduW/01hjqpG4w=;
+	b=Mx6Ybtk/Ic2EojvSctq/xU3xFwD7Yo2DVEnfPR/hPsBPXAlPKtTeCuJIDbV+6dNzg3Is
+	 UymW8dw24SupWTXsMRNU4//G0FrZUtNGdnsqdTrNC0rs49tEVCliFppN2MxVUPSfSw8YE
+	 HNTRKcEDLGMF7VgHGOkqC4LRr8qVIs1T6u1t1GDiwPX/YQlwrWWZKgEf4vlEeMgKOGCy/
+	 rNIfs9Xd2Hi0XV1eKTJM8lx2UZkP3KUdfAjJuhiQR85CCrEtZZq8l9pYe0FXEps9y2a+v
+	 9uPsYsvfUDBzMr1IprseBFBJQBly02V5syLwvl5Xzq08cEz9EUssgAiEXJuFQyCBjiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=disroot.org;
-	spf=pass smtp.mailfrom=disroot.org;
-	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=HeWX9pvZ;
-	arc=none smtp.remote-ip=178.21.23.139
-Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DxlRXbFS;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B5A606A31F;
-	Thu, 31 Dec 2026 12:45:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22B5A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A2EB606A683
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 12:46:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A2EB606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=HeWX9pvZ
-Received: from mail01.layka.lan (localhost [127.0.0.1])
-	by disroot.org (Postfix) with ESMTP id 593F183305;
-	Thu, 31 Dec 2026 13:45:39 +0100 (CET)
-X-Virus-Scanned: SPAM Filter at disroot.org
-Received: from layka.disroot.org ([127.0.0.1])
- by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8tpCq8kaheUN; Thu, 31 Dec 2026 13:45:38 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
-	t=1798721138; bh=Yg5izBl0S/vFRTP7qlJpaSQVkENPbEkraigGrBIlp1w=;
-	h=From:To:Cc:Subject:Date;
-	b=HeWX9pvZsnciJX4ysueqPKJXpP9PCtoPeJijIf9T/bNxV0rVzIDsYfpubpoO9CV1W
-	 AUU6oTM3a+GBO82qwYs925EMnWPIHgAz3wiTr6fHbrZ7VS3CtlwmgQ356b/JL31vvb
-	 2jsUBwBvdIUg5PnmHkaChT7uWyF9gKZF4VMvevtDtClzFGheRCjzOC2wzn5cgr1cp6
-	 ysOSao1TEd6SOEOBxGvgpxHtw2NYmwHqYEeOm+vqq4FLps2czK7K4ZC6XlH9gqACVg
-	 zcBN3mXrMn9WFbK7Y1WpmQu2/dCKCR5jApCNpgp7IBvt25uQM04NftcrfP/+NXlC4g
-	 faSJgr1xcxNUA==
-From: Florian Maurer <fmaurer@disroot.org>
-To: Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>
-Cc: Florian Maurer <fmaurer@disroot.org>,
-	Ryder Lee <ryder.lee@mediatek.com>,
-	Shayne Chen <shayne.chen@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Sven Eckelmann <sven@narfation.org>,
-	linux-wireless@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DxlRXbFS
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c59a1620ef2so1293009966b.1
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 04:46:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798721182; x=1799325982; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VmCeGXogdxIl4npAa0yAUZBKfDZvneduW/01hjqpG4w=;
+        b=DxlRXbFSDPR5En0BxWTMhAOHVAnTbddLFKW/yIl20h+YWkt1ebHBc3jv59toAdpWfH
+         RI8HOukJsgRTK1a4qDg361mVxIQVtoialc8AWhuXkr+BUyrpGCCWMDVuKNsBb3XXVNub
+         Pov6WJOxs/M3ahO51FEZgCpO06Qh71rOcxljgMFIGUlzLOhwR27bIs5Hg6SxOSKBefwm
+         2Egmsm9BhLvOrEM0aWC0rytBPIZa4fizqO23MhSq+S6O9g8MMl9qZVkCQXeyzd3Yk8uJ
+         RiVbx/7bWPdkwpBGD8dykG5TPga3Q4aHhqvn6romI6vXCai2fwiz7R0DhJGPlpsgsXTA
+         O4Zw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798721182; x=1799325982;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VmCeGXogdxIl4npAa0yAUZBKfDZvneduW/01hjqpG4w=;
+        b=chS9uVSV2bgaLTtt08SaDz9zzEkr+UEhYuRrkJaeMtW7D6w9TmZ/LukxajTXI6QX7c
+         lV7Nb8onFFOxdj5AebLGeufMfvA3P4xlAOE0gvAO7eaPNnxc0+AuKDGnnmTMeZprobF6
+         QFFEWyyLD9b6vQX9t9U/KVPwylvEmssiJp9B9Jgdc3LHxt/kQsrTPtR7oTGyp2lHEvYC
+         fL6/EKKvNY2e79s83OACP5zvRdK7Uqycs+VGeoKTLNCjloOc6/1kp7SnYsP58lWIJqyZ
+         X9Nci0UFfZB4wQbzq+0wpyCPZxbK2BKjXUwzgH/XLCZYpEhvXJu1WSlZ1V0TN7kUoyYU
+         JSHQ==
+X-Forwarded-Encrypted: i=1; AL+hErFlq6r7u8CpP0V/6993VRj9MCO7UtAOfpsXAlN3VlXVzMgA5OBfPTD5mfTeWz5rnT3Jrouine6l9GwcNek=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHyXuLhAkW7ZGq0JrPtwIv6fpY2Ww75ayjlD0F4tWrHCb0CwKOM
+	oHv0Zia8ube69F9OMg7iHUO6LsuTgJ9iNvK8YsnDHheqn0zolKFAxnfr
+X-Gm-Gg: AZFdTZetm6/zOHODXjQjgAbxBb22+0QGbVAtR6TUfHC55CfcwcsAx6vtGKjoctmzaB7
+	n2ftXbBv6OhifYLAku0+8iZZKcxGdqP4ycTzk/FxnWOFqnFcXJjGE4TGtBgkPljSlmAdwbwhlT9
+	1IHqGM//vYfaUrJQNG5hlgnaV97LNt5kl3ESU+M8k+H7+O1FWjatx8dSIq5p25+irRqLCOVGd13
+	R0pb3jH482BPEdUJ6dtztV50gj17OiE8qDliaMq9hYtxELyMrhr0JBWbyAqiAVzQOgaeMpaRHyh
+	4Zz10jnj4bPF91HuidwHCNEyG6stkZeVuPMxdV+wwzmOVbmYkbwn6T/E3afT5F6fD1F2dm0OukC
+	ZE0zJP0+KlNOGbJjLmqVX3+eo+hMs7SsZ7IPFPw9yg4jWNNbnj15rmzOkEhW4ipVEIhEw6hARC5
+	k5QMSfbDDNpA+kJjOtgwg4kGKnyE95NPpCbGZAUSe8uwfmYrpn+9eyLzkBqzILYg7zmD19/p1oM
+	7J4hVpSPAG19NMYBqYwMSigK5ZYHrQUysvAN7Qp4E4n4O0KRKYOi9scwWr1PTJDzboNQ13N/Mhs
+	LUM79DKAeEwbW+AdndCnptrLiW8swERocPSPzNMMf8ub93Axgay1Afml4NHpnWXt3GQZBZHZRMW
+	sPif6QAVZhLWZp6gL
+X-Received: by 2002:a17:907:9411:b0:c56:7fdc:e36c with SMTP id a640c23a62f3a-c59ea7f8d24mr1828174366b.25.1798721182235;
+        Thu, 31 Dec 2026 04:46:22 -0800 (PST)
+Received: from buildhost.darklands.se ([2001:9b1:ff:d701:51eb:176f:63d9:53f8])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6374basm1076528966b.63.2026.12.31.04.46.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 04:46:21 -0800 (PST)
+From: Magnus Lindholm <linmag7@gmail.com>
+To: richard.henderson@linaro.org,
+	mattst88@gmail.com,
 	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH mt76] wifi: mt76: mt7996: fix A3 of mesh management frames
-Date: Thu, 31 Dec 2026 12:45:20 +0000
-Message-ID: <20261231124521.2001069-1-fmaurer@disroot.org>
+	linux-alpha@vger.kernel.org,
+	linux-hardening@vger.kernel.org
+Cc: linmag7@gmail.com,
+	kees@kernel.org
+Subject: [PATCH 0/8] alpha: fix strncat() and clear_user(), tune moves and fills
+Date: Thu, 31 Dec 2026 13:45:22 +0100
+Message-ID: <20261231124614.1639465-1-linmag7@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,49 +101,111 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mac80211 leaves the BSSID of a mesh interface zero. The address
-translation, which is no longer disabled for all frames, copies that
-BSSID into A3 of management frames sent to a station entry. Mesh peering
-frames then have A3 = 00:00:00:00:00:00. ath11k drops them, so no peer
-link is established.
+Hi,
 
-Use the interface address as BSSID of mesh interfaces. mac80211 puts the
-same address into A3 of mesh management frames.
+This series fixes strncat() on EV67 and __clear_user() on Alpha.
+It also speeds up overlapping moves and large fills. The fixes can
+be taken independently of the performance changes.
 
-Fixes: f0b0b239b8f3 ("wifi: mt76: mt7996: rework mt7996_mac_write_txwi() for MLO support")
-Link: https://github.com/openwrt/mt76/pull/1132
-Tested-by: Sven Eckelmann <sven@narfation.org>
-Signed-off-by: Florian Maurer <fmaurer@disroot.org>
----
-A reviewer of the pull request linked above confirms that this change
-fixes mesh between mt7996 and ath12k devices.
+Patch 1 fixes strncat() on EV67. When the count runs out at the last
+byte of a quadword, the result can be left unterminated and a byte
+farther along can be cleared instead.
 
-Tested with this change on openwrt/mt76 467ae2e3, on a Gemtek W1700K
-(MT7996) meshing with a Xiaomi AX3600 (ath11k): the peer links on 2.4
-and 5 GHz came up and stayed up during 30 minutes of iperf3.
+Patch 2 adds a KUnit test for this to lib/tests, because the strncat()
+contract is the same on every architecture. It fails on EV67 without
+patch 1. Kees and Andy, could you ack patch 2 so I can take both
+patches through the Alpha tree?
 
- drivers/net/wireless/mediatek/mt76/mt7996/mcu.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Patch 3 addresses a case where generic C beat the Alpha memmove(). When
+overlapping ranges differ in alignment, the old loop does a
+read-modify-write for each byte. The new loop combines adjacent source
+quadwords. Across 2,992 of these cases per machine, with hot buffers,
+the median speedup over the old code was 7.98x on EV67 and 6.99x on
+EV56. It costs 288 bytes of text.
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
-index 79772fc3b94b..14cbe150fad9 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7996/mcu.c
-@@ -1358,7 +1358,11 @@ mt7996_mcu_bss_basic_tlv(struct sk_buff *skb,
- 		return 0;
- 	}
- 
--	memcpy(bss->bssid, link_conf->bssid, ETH_ALEN);
-+	/* a mesh has no BSSID, but the TX address translation copies it to A3 */
-+	if (vif->type == NL80211_IFTYPE_MESH_POINT)
-+		memcpy(bss->bssid, link_conf->addr, ETH_ALEN);
-+	else
-+		memcpy(bss->bssid, link_conf->bssid, ETH_ALEN);
- 	bss->bcn_interval = cpu_to_le16(link_conf->beacon_int);
- 	bss->dtim_period = link_conf->dtim_period;
- 	bss->phymode = mt76_connac_get_phy_mode(phy, vif,
+Patch 4 moves the EV6 write hint from one to three cache lines ahead in
+memset() and memset16(). On the ES40, median time for streaming fills
+fell 33.2% at 4 KiB but rose 2.3% at 384 bytes and 7.0% at 448 bytes.
+Hot-buffer medians barely changed. The AS4000 uses a different fill
+routine, so results from another EV6-family machine would be welcome.
 
-base-commit: 238127baf88779c7d6c4656baca0882affd8276d
--- 
-2.47.3
+Patch 5 fixes a separate problem with the EV6 __clear_user() loop.
+Near the end of a clear, the loop can issue wh64 for a line it has
+already zeroed. The fix selects the line the next iteration will
+clear. With each hint modeled as clobbering its line, the number of
+failed clears fell from 4,872 to zero in 6,184 quadword-aligned tests.
 
+Patch 6 fixes the handling of an unaligned destination in the same
+routine. After a partial first quadword, the byte loop can start at
+the wrong address. This also happens without write hints. The two
+fixes touch separate parts of the routine and apply independently.
+
+Patch 7 fixes the other Alpha __clear_user(), which GENERIC kernels
+use on every CPU. The old code zeroes the byte count too early and
+leaves the trailing bytes unchanged. Even a one-byte read from
+/dev/zero can show the bug.
+
+Patch 8 adds a KUnit test for clear_user(), again in lib/tests. It
+fails on EV6 kernels without patch 6 and on GENERIC kernels without
+patch 7. Kees, could you ack this one as well?
+
+Using the generic C helpers would leave less assembly to maintain.
+Commit 4cb5e246e65c ("alpha: Remove arch-specific strncpy()
+implementation") did that for strncpy() once it had no callers left.
+strncat() still has callers, and the choice depends on the CPU and
+the size of the append.
+
+For seven short strncat() calls modeled on UART and tg3 users, C was
+faster in six on the ES40 and in one on the AS4000. For a hot 64-byte
+append to a 16-byte prefix, C took 2.14 times as long as the fixed
+EV67 code and 3.30 times as long as the EV56 code. The other ten
+overrides also had cases where assembly was faster. This series
+keeps all 11.
+
+The timings come from user-space harnesses running the kernel routines
+on an AlphaServer ES40 (EV67) and an AlphaServer 4000 (EV56). The
+distribution of calls in real workloads is unknown.
+
+I booted both machines with all eight patches applied. All 44 tests
+in the memcpy, string, string_helpers and usercopy KUnit suites
+passed on each machine. The new clear_user() test exercised
+ev6-clear_user.S on the ES40 and clear_user.S on the AS4000.
+
+In earlier runs on both machines, a separate /dev/zero test failed
+before the fixes and passed afterwards. It checks the returned
+count, the cleared range, the surrounding bytes and partial reads
+across a page boundary.
+
+All 44 tests also passed under QEMU on DP264 EV6, DP264 EV67 and
+GENERIC. Each configuration was built UP and SMP and booted as both
+vmlinux and a compressed vmlinuz, for 12 boots in all. The new
+clear_user() test also passed on UML, i386 and x86_64.
+
+I used OpenAI Codex to compare the C and assembly implementations,
+diagnose the strncat() and __clear_user() bugs, prepare the patches,
+write this cover letter, run tests and analyze the measurements.
+
+Thanks,
+Magnus
+
+Magnus Lindholm (8):
+  alpha: fix strncat() termination at quadword boundaries on EV67
+  lib/string_kunit: check strncat() termination across word boundaries
+  alpha: copy differently aligned memmove() overlaps a quadword at a
+    time
+  alpha: issue write hints earlier in the EV6 fill loops
+  alpha: avoid hinting an already cleared line in __clear_user()
+  alpha: fix unaligned clears in EV6 __clear_user()
+  alpha: clear the trailing bytes in __clear_user()
+  kunit/usercopy: check that clear_user() clears the exact range
+
+ arch/alpha/lib/clear_user.S     |   2 +-
+ arch/alpha/lib/ev6-clear_user.S |  19 +++---
+ arch/alpha/lib/ev6-memset.S     |  32 +++++-----
+ arch/alpha/lib/ev67-strncat.S   |   2 +-
+ arch/alpha/lib/memmove.S        | 106 ++++++++++++++++++++++++++++++--
+ lib/tests/string_kunit.c        |  18 ++++++
+ lib/tests/usercopy_kunit.c      |  35 +++++++++++
+ 7 files changed, 178 insertions(+), 36 deletions(-)
+
+base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
