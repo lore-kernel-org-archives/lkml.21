@@ -1,75 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798696171;
-	b=ZxyX5U/wIAlz8qwXcB6+1nEdGgF8RMSblVAop+FkliEZdQwY9mN0wQhBS34lNUVrE3ML
-	 4HY9lsbVU+wADDyek7E6QOVYxdq0jp+mHKKjcEjMPtUDzOLk9cCuA3Q6flw5yRvzM8p72
-	 A9MfGuzmiCw+YhYQTzcxcSJzmLpFkvawZZ/ZH3vKnicpNzMke8WjIut1Re6/L5EtvXf0K
-	 H5VtuPY1EHiQvcgNulD+kar2Tjo/XZxLOCB2yTqcMn/qJemntDwBI/oQPQnvMJ//GwG+O
-	 ttMYT982N5YaHuxJFjyXW7zM90fawLrAVQCt/z5xeWLxRL6LmbUPhmT5mR/x60soppg==
+	t=1798696481;
+	b=k/KG3H13NugDYZtmwCynS/PUqFypz1VBqASMahq8tNiCEI7mh/zbfuxKz3rpWNOjNPEo
+	 YHV/7lGflAU0kj/cGiltN2caqplRUsDTs+s9bzoWp9WhlI4jNUIkg3dKQQdRqt4FKiFR9
+	 Hz8bLMxYJ16QFHBJoVitR/dRzeKMe4V/o6itI++riP/OTGbenAZ5RQIaD8+fgopDB9RSD
+	 v1Ugud39jAcmTlRz4iV7QRIr1bFyxdwUSLpTQ6WjB+fqZieDF8zsZyOfBWsC+x9+0aVBD
+	 jI83HZxs0IVhNaiaOS8Vt4QMPcmGCoxEt8fI+jX05qpUy6duj4rXtQj103EIVshX32A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798696171;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=/AMmxXYKZNMdc+Ub+4i8bv04ex3T18TyviemLRSKEm4=;
-	b=KPcKMoa0+kdyQ/9ZB1+xtkefz7dTT5X79L10L/iGyGIQWXHgDWddKBwQD+WNcAZKCojC
-	 /2vA7uNG8moNGDVGjozpMftBILyGmS3PumkFzWj06MVa7Xq6oy8+uWddTceWY9ilXGkRU
-	 ArUWa1ugV+kgl3xRorehaep/WSZVScvTf3euZMeBm4ivLMgn/4XrIGhqBR+5VYfoExd6c
-	 3UYFSagLZ7lB1SfQ3NBuXCY3QQKB2Pc0k6VezKCKS2ZwE2itFSx+pmwsKJ5JbB9Alepoz
-	 PkytUaFDknaPpinCheAE/JS4MPxsE9FeZDg5vJZ+VDAEHlPuvjkDkBfvQktih5FEkYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798696481;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=dp9KNNqIdrTnzK8RzjHn0sSdXFtVNQMEspRvg9Vw4rM=;
+	b=w6dWeqRDmXWHZ4bZvp1a8/426swpjSWTw6byNM1vpZfJJtj6DGXdJkbc1zxtspa9GZop
+	 rfbk295bZjoH8MN4fblb/Eo6EZ2W5M6c2aXzVstUVKrpSQUmy41qRk/qyT/KbVndKD6He
+	 KkUYL6F0yw923r/asNL1MGkX0unPBaXGXdvrazdf63PFf4rvKSvW0Nk7d5VzYWqFLX7QY
+	 fDjnZ6Cw2RegfY+VtpOKTsTZK2k034b7u1e1aymsRANGHdJK2Va7VvzuBTFA9B0UeKAK3
+	 LMlQe4S7aPj5Vu7LdN3/TWrpuDynLGpz4TE6TlUxGLyEykk3zBuFLOMrC1wvPSV//1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UKueRx1c;
-	arc=none smtp.remote-ip=209.85.210.200
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C0D5606A684
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 05:49:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C0D5606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Qh7L8EZ0;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E42AE606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 05:54:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E42AE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UKueRx1c
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8f2aaf759e8so2108317b3a.1
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 21:49:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798696170; x=1799300970; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/AMmxXYKZNMdc+Ub+4i8bv04ex3T18TyviemLRSKEm4=;
-        b=UKueRx1chRh4DPpzO49M3vK5gcK3hwdtFQK+LeNwl/ZpRKkv1y9s/+DmSZAfb6OKJY
-         ykfDTG0rSdsb79cc+zLFFF+pjoH7yJQ40MZH+f7SZYW6BAZXRi5CItROtRLLjWDGl4qO
-         nMRz6iQU0fazkELV6ykVnsswN4GFIr3nCrRt6+QLF5BYRAgG+zb4O6hRfSy9lSNHIB8L
-         1NG0uvNEYiYGkDxzmsSSq7BtLg0KpbF4aOLX1AqSF6lm2n1v7WnVjmknpme4OFXZS5pF
-         5bajFNDqFU9HtYG3ThJVjfRn8vVz/vk86+EEkKA564t9WkTNY7Vcr+OZDAN2ujhGIi9p
-         yhgA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798696170; x=1799300970;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/AMmxXYKZNMdc+Ub+4i8bv04ex3T18TyviemLRSKEm4=;
-        b=xCfdb+tjuS5jkurIgPsVcynHzNgrSkMjd4+5b4DX7+h5Uphu4C+PmdQjhAjBWKQkoX
-         OUNqJV4ySqwO5JVv8H7xoxLVF67csORlfHVn2o0jRbFvY5mHd1LTXvcXWhVYPz+a0kLj
-         U0zhJvE+w9UEjELg1S+D/WDw/0x/5p0r0A/aPvAJTUZTj4jgIpsU8cgn+TFdXgsegMhh
-         rn7aRhQvratoN3jWRxAV+85B1zW3fQzuFWzazYD34SQdN7t1FwyRZfjh2qmGuO/M+Dh4
-         mUnFzuSgQPCbU5yF2tWh6zhje3kvXzwq6SIby9ZVEaWWfRTIUe3vVG+jw0tSEeZc52GG
-         w6Lw==
-X-Forwarded-Encrypted: i=1; AL+hErFjIpUFEEGuhvh2OZisx2R1BXnr0Un19wh1zDxQCpaUqntJWxO8cPbfHjQwzgV5mr+5RXRo+/EnX/Qpz4k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH14F1bSKySKAS9Eyg3NF5ltQGCpdUW9XOa9rWFLAXZb+s9PFu1
-	IqD4v8ETDSllg+fWdierTDRs+TcXOAptEPpe9XwLAOWa2AJjv1w/WLEWwX0x2eRIA5rOL75Qd+l
-	/iRT/3jhRbuq3qAxVC2EgVsRhJg00kLNSKA==
-X-Received: from pfhd28.prod.google.com ([2002:a05:6a00:cb5c:b0:8f2:2634:200])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:27a1:b0:898:22b4:c8c8 with SMTP id d2e1a72fcca58-8f274c0c3cbmr23917888b3a.2.1798696170109;
- Wed, 30 Dec 2026 21:49:30 -0800 (PST)
-Date: Thu, 31 Dec 2026 05:49:29 +0000
-In-Reply-To: <20261228-amd-usb4-rp-no-msi-v3-0-d97ed5239f2a@kernel.org>
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Qh7L8EZ0
+Received: from [192.168.0.7] (unknown [52.172.102.219])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 668D220B7167;
+	Wed, 30 Dec 2026 21:54:33 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 668D220B7167
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1798696475;
+	bh=dp9KNNqIdrTnzK8RzjHn0sSdXFtVNQMEspRvg9Vw4rM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Qh7L8EZ0UlrWb/Ki7PaJ2oGUaDSCAMT/JeO2lftSfb1MvmZJkWfYn0eOz+gqtvAAw
+	 KdNKbp/r6Z0v+cbkN5/5Jc8CoH3og8f8nZm9gT682x7GF6Wt40XDH9//So0gcGoQyf
+	 vKDRYsiqLcCuXB3EcNCNqYpL5KUVPfwzqaJJANc0=
+Message-ID: <1126eb25-7269-481b-b0d5-fcac7aa7cf41@linux.microsoft.com>
+Date: Thu, 31 Dec 2026 11:24:38 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,52 +52,90 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261228-amd-usb4-rp-no-msi-v3-0-d97ed5239f2a@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261231054929.3641867-1-rathodpriyank@google.com>
-Subject: Re: [PATCH v3 0/3] PCI: Disable PME IRQ in D3 on AMD USB4 tunneled
- Root Ports
-From: Priyank Rathod <rathodpriyank@google.com>
-To: "Mario Limonciello (AMD)" <superm1@kernel.org>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Mika Westerberg <westeri@kernel.org>, 
-	Lukas Wunner <lukas@wunner.de>, Marco Sousa <marcomsousa@gmail.com>, tglx@kernel.org, 
-	mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, hpa@zytor.com, 
-	x86@kernel.org, linux-pci@vger.kernel.org, linux-usb@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] scripts/coccinelle: add check for cpuhp state name
+ suffixes
+To: "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>,
+ Julia Lawall <julia.lawall@inria.fr>
+Cc: linux-kernel@vger.kernel.org, cocci@inria.fr, nicolas.palix@imag.fr,
+ tglx@kernel.org, peterz@infradead.org
+References: <20261215071648.2139421-1-ptsm@linux.microsoft.com>
+ <b57bd4ae-79c9-a468-9d73-7ce4bf4f1228@inria.fr>
+ <c2e76410-8fc2-494c-9fff-655dbcc6a920@linux.microsoft.com>
+ <81b6ae38-72bb-dcfa-8577-9dec133550a5@inria.fr>
+ <ayzuptwQ1I2SjRke@csail.mit.edu>
+Content-Language: en-US
+From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+In-Reply-To: <ayzuptwQ1I2SjRke@csail.mit.edu>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Mario,
 
-A few things I noticed while checking v3:
 
-- Patch 1/3: portdrv also binds to switch Upstream/Downstream Ports
-  (e.g. inside USB4/TBT docks), and pci_save_state() does not check
-  pci_dev_is_disconnected() or PCI_POSSIBLE_ERROR(). On a surprise
-  unplug after pci_pm_default_resume_early() while current_state is
-  still cached as PCI_D0, calling pci_save_state() in resume /
-  runtime_resume will snapshot 0xffffffff into saved_config_space and
-  saved_cap_space.
+On 24-12-2026 15:36, Srivatsa S. Bhat wrote:
+> On Tue, Dec 22, 2026 at 03:05:43PM +0100, Julia Lawall wrote:
+>>
+>>
+>> On Tue, 22 Dec 2026, Prasanna Kumar T S M wrote:
+>>
+>>>
+>>>
+>>> On 15-12-2026 12:54, Julia Lawall wrote:
+>>>>
+>>>>
+>>>> On Mon, 14 Dec 2026, Prasanna Kumar T S M wrote:
+>>>>
+> [...]
+>>>>
+>>>> Hello,
+>>>>
+>>>> What is all of the python code doing?  In particular, I wonder why you
+>>>> need to use python to check for NULL.  And can't you use regexps in the
+>>>> matching rule to take care of the various endswiths, etc?
+>>>
+>>> Thanks for taking the time to look into this, much appreciated.
+>>>
+>>> Python is not required for NULL check, it is used for
+>>> coccilib.report.print_report in report mode. But Python is not strictly
+>>> required.
+>>>
+>>> I used regexps in v1, as Nicolas pointed out it was very slow. Moving away
+>>> from regexps led to 60x reduction in time required for running this script.
+>>>
+>>> Is Python usage not preferred for this? If so, I can redo this. I would like
+>>> to understand whether this cocci check is useful.
+>>
+>> It's not really in the spirit of Coccinelle to match code as strings using
+>> python.  But you have a lot of relationships between different things and
+>> special cases.  I think that doing anything different than what you have
+>> done would lead to a lot of rules and a lot of redundant endswith calls.
+>> I think that overall, what you have is probably the best one can do.
+>>
+> 
+> Great to see the convergence on the approach for this patch! I have tested it
+> with my series [1] and the coccinelle script flags the same issues that the
+> series aims to fix and in addition, the two predown state names (arm/bl:predown
+> and kernel/nohz:predown) that I decided to leave as is for now. I'll add my
+> Tested-by to this patch.
 
-- Patch 2/3: pci_pm_resume_noirq() unconditionally calls
-  pcie_pme_root_status_cleanup() -> pcie_clear_root_pme_status() before
-  pci_pm_resume() -> pcie_pme_resume() runs. Since portdrv doesn't set
-  DPM_FLAG_MAY_SKIP_RESUME, dev_pm_skip_resume() is false on normal
-  resume, so any PM_PME latched during sleep while PMEIE=0 is cleared
-  in resume_noirq before pcie_pme_reenable_interrupt() ever sees it.
+Yes, the idea of this script came out of the series mentioned in [1].
 
-- Patch 2/3: when a no_d3_pme_irq port suspends from D0 with wakeup
-  enabled, pcie_pme_suspend() calls enable_irq_wake(srv->irq) and
-  pcie_pme_suspend_noirq() then disables PMEIE without balancing
-  disable_irq_wake(), leaving the shared port IRQ wake-armed across
-  sleep.
+> 
+> Regarding Prasanna's query on "whether this cocci check is useful", I believe
+> that the motivation for this coccinelle script was based on this series [1]
+> which identified and addressed CPU hotplug callback name vs state mismatches
+> across the tree. I had originally used AI to identify such mismatches, but it is
+> certainly good to have a non-AI based script to re-check the tree for mismatches
+> later (say after the current merge window is over). So, I think this script is a
+> useful addition and I'd vote to keep it.
+> 
+> [1]. https://lore.kernel.org/all/20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu/
+> 
+> Regards,
+> Srivatsa
 
-- Patch 3/3: pci_set_acpi_fwnode() already runs in pci_setup_device()
-  before pci_fixup_header and device_add(), so setting no_d3_pme_irq in
-  a HEADER fixup (with pci_pm_init() skipping pme_poll) avoids touching
-  pci_dev bitfields concurrently with sysfs / kacpi_notify_wq after
-  registration. Also, the quirk currently runs and clears pme_poll even
-  when CONFIG_PCIE_PME=n.
+Thanks for your testing and tested-by.
 
-Thanks,
-Priyank
+I think this is in a good state now and can be merged.
+
