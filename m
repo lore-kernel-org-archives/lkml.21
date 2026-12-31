@@ -1,70 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.251.234.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798741978;
-	b=osUunTurHASe/k5MDFehAjQ5FjfPZPdyl0Na68xkDBorcdAD+8Wd/+2dU8QYS/H+BcDz
-	 ww7FI2xxn+p0L0OyxRCAf6YFoQrfri5Vh/fIVVAyZBjC59k+BqkRfiKei00Y4Na/bt687
-	 mn+57k4BK4X8ttSnjQ7DqrZzPdVNvmhvrt3mfMPeWLNsG+AOBnqoWS7A7pWwyXpXyRoHD
-	 wBy+yng/TdnjqR53oEoHuxHhOaYhBBAussb1ZrnCAfwBaDLLovGXT1M/COqrzP1PyDO/c
-	 Z05yNueuTb8wQZ74uzL7TZCMgT5hyuXmlwYMlu5cwi/2QEDnR+dJZVcB/norLrkpkJA==
+	t=1798742001;
+	b=Rm7v2Iem5ZKFzoNSsDOZ5Zivg/ZE4GaSAkLvsXY6O7BCTFefJhRVJ6u51q6Gjm7Q+3OR
+	 4iGa4X9S+RMVeiOBjlGezeToawwVW65dQqDBv5yxP7ujiTsYxh9o0UQoytXagg7hoSiRt
+	 wC4Mo9BAYDpdVgy6GTaA0smL6LoIdITG840AgbOsbozeLNYPmCNgjRdTOLqr9FgU7zuMC
+	 quNHNfwd/1ksnLjoULzdk6gwmOgIvXOJJmCcZMFwSXx+f8f9xFu39HrFJJnsmxgfBj5xj
+	 yq2o2c2/q663Wy8VubeysQNNjV4pDHr15swGEjbUB8CJyGPKfOpPnw3S+lLD2YRGnFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798741978;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:In-Reply-To:References:
-	 X-Mailer:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:
-	 MIME-Version:Content-Type:Feedback-ID:X-SES-Outgoing;
-	bh=vn1yfECrJV23Al6J3H4nj1bSkMr/vC8/CvaYIB4CgXY=;
-	b=V5AUt/S+ohzF1noPUaDmMOnz4WpVK3ygvXWK/kRH5NmTZXoWtN+mjYb/E+33Sz3HjR+X
-	 W4CiELWQMVbZ8JhEC+HeuV6lceK84aGPqT6r8sPWYgmJx/w9+TbYgJEIfttcyjO0dG0OM
-	 lGWOglPXbYt7i/gPwfN/Gb7g/xeOKnb5yJ5MFnXUlA375Ha8DWRdVBDJtvfhWsGllt5BC
-	 rtol50imbXXCO+2XT+K4e6SMZLjKLCCeXa5dKiOhf4eDGcEOS8++WpSln56ckgjalmZMM
-	 linyEqeR9K51YIW37iMSftcAYr3UH/TKAwZvg6J3xeEk0bahvBRgpbWjJJst6qInw6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798742001;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=W/qSAhUotLUrWEtUEeknBZVUTrK8dcC4SXpN23D20cM=;
+	b=BlyPP9fyO/J5/hRkoIN1tfPpbN1MXaGPYxnAFeHRR4hVgG2J+q4KhrwJ/bJ4y78TT2r6
+	 +i1FqKAl/RxZnoIN2zkalHADa1b1WxBx1KrRxhaeTWSG2uJR0vMCvtft3a68tyG7mU0pN
+	 Whccx8VO5zYR5FVD9fPHJWzHMRIQme6DX2HxUaHvCDxcGLDQGuh915WOR+cFs7qGqSY27
+	 wmOAa6pr8hg4CZTOJaoHsM1TQ2tVAoLdsesUIDgSfHzyUOPy4TPs0C+KG0oNX8zCk9w9D
+	 NzjXaKlkyE55n9cs3w2YfJFq/yfmnjA3PxoGi3O9K00dvqYtGqedlKOgkAtsGce0Rig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fqwqf.xyz;
-	spf=pass smtp.mailfrom=send.fqwqf.xyz;
-	dkim=pass header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=tEUtmYoM;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=Cjv13pFT;
-	arc=none smtp.remote-ip=23.251.234.53
-Received: from e234-53.smtp-out.ap-northeast-1.amazonses.com (e234-53.smtp-out.ap-northeast-1.amazonses.com [23.251.234.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aY1MgThY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D92C606A686;
-	Thu, 31 Dec 2026 18:32:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D92C606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fqwqf.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=send.fqwqf.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 381BA606A31F;
+	Thu, 31 Dec 2026 18:33:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=fqwqf.xyz header.i=@fqwqf.xyz header.a=rsa-sha256 header.s=resend header.b=tEUtmYoM;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=Cjv13pFT
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
-	d=fqwqf.xyz; t=1798741977;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type;
-	bh=CGqUKmuTNLFe7QgBuiuQhh3D7kuLYhONDUdCiL3M92w=;
-	b=tEUtmYoM/lfdxPBBODVUrMdBgtERAfT6uBD+Dosn+6N7vXKDiYYNOPuwEwni7TPX
-	y5KU9NV5hkEZLOnH4B7F52+UtYSpAnvJw7WxJsHManueMlLUKC4odCoZFATWWVVlAKf
-	zjxhSM4LMVHagnVfFge7SATNFowhdVgiPZHArSow=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1798741977;
-	h=In-Reply-To:References:From:To:Cc:Subject:Message-ID:Content-Transfer-Encoding:Date:MIME-Version:Content-Type:Feedback-ID;
-	bh=CGqUKmuTNLFe7QgBuiuQhh3D7kuLYhONDUdCiL3M92w=;
-	b=Cjv13pFTtbWUtiBGD7QQbGSJMql848g7yinLZ2a642HYN6TCSJv+HuTRGn5zGcSe
-	E7NAi0iClUvGkERhN8+0KVfyNdAv2yCvjBjWqX3k7mXCtS0DmrIYyByrjDYYABuUhkl
-	ihc3uWGUDppRSyq4rPx41wuKKujkdqU7yQMysa4o=
-In-Reply-To:
- <010601a2cd50e4d4-de8bba07-106b-4998-960e-898c50975ad1-000000@ap-northeast-1.amazonses.com>
-References:
- <010601a2cd50e4d4-de8bba07-106b-4998-960e-898c50975ad1-000000@ap-northeast-1.amazonses.com>
-X-Mailer: git-send-email 2.53.0
-From: Jizhou Tong <fqwqf@fqwqf.xyz>
-To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
-Cc: vladimir.zapolskiy@linaro.org, loic.poulain@oss.qualcomm.com, 
-	mchehab@kernel.org, wenmeng.liu@oss.qualcomm.com, 
-	william.bright@imd-tec.com, linux-media@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 1/4] media: qcom: camss: Release VFE completion
- mappings by owner
-Message-ID: <010601a2cd606628-325e725a-e816-4858-a26b-020081871cc7-000000@ap-northeast-1.amazonses.com>
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 31 Dec 2026 18:32:56 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aY1MgThY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 286551F000C4;
+	Thu, 31 Dec 2026 18:33:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798742000;
+	bh=W/qSAhUotLUrWEtUEeknBZVUTrK8dcC4SXpN23D20cM=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=aY1MgThYwEAUdk4J/yv4eOuthAHF2MCtprV4s+k0wOg9l9nz8EP+fIhCN5yRMhfHg
+	 k0TIDfbMIgIlZDnn45Ho3rgtnLAl9fffBUriPEtBCPBhgPBF9WRnITg5yXNh/ETVv2
+	 Bn/NbM0Z5aJxZ6Kgn686QLuXbbGo32pIUJx2UmJPJ2NRPqU3zzIALDEYW37GNMidd/
+	 1fkUfXhcTLfoBliZgQUb+wxuqUoInuRaVpyAjb8Fv4ePd05PBrqUpMm9AEJsh18iCx
+	 TcqzP8PfiozX+RpHcNsI3/Y32L1/gPWIcD07YgxcmILp79WAaVyB8u3khLlDfkLzZk
+	 BzodqerxEyAlg==
+Date: Thu, 31 Dec 2026 18:33:09 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+Cc: Miguel Ojeda <ojeda@kernel.org>, Igor Korotin <igor.korotin@linux.dev>,
+ Danilo Krummrich <dakr@kernel.org>, David Lechner <dlechner@baylibre.com>,
+ Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko
+ <andy@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, Daniel Almeida
+ <daniel.almeida@collabora.com>, Alice Ryhl <aliceryhl@google.com>, Mark
+ Brown <broonie@kernel.org>, Joshua Crofts <crofts@kernel.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Markus Probst <markus.probst@posteo.de>, Bruce
+ Robertson <brucer42@gmail.com>, Shuai Liu <847807867@qq.com>,
+ linux-iio@vger.kernel.org, linux-i2c@vger.kernel.org,
+ rust-for-linux@vger.kernel.org, driver-core@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v9 3/4] rust: add minimal IIO subsystem abstractions
+Message-ID: <20261231183309.7008d6ab@jic23-hlaptop>
+In-Reply-To: <20261221172358.4635-4-muchamadcoirulanwar@gmail.com>
+References: <20261221172358.4635-1-muchamadcoirulanwar@gmail.com>
+	<20261221172358.4635-4-muchamadcoirulanwar@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,108 +69,187 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Feedback-ID: :1.ap-northeast-1.6BGMgStFQE7EJYq5syaCRzdneEHVt/+DAaGDrqUmDs9QLO4/SllUBZ3fHvnZ8rcAX/3IjUyTRgi5JFZsWrikFHwlPJqCkqEMlxDFM4JXh+ycxH/J5Tudg5bGdz6h4331g1L1EFsGR8kuYNfGLsrxz4Nym4YXoPcZxeVkrHry4Zx21n8vEVLEjc7s+OCM8PU9:1.ap-northeast-1.DTXDV/V9GPBWozcllKo8innbNB2qs2O/3F8XZSzd9ZM=:AmazonSES
-X-SES-Outgoing: 2026.12.31-23.251.234.53
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-vfe_get_output_v2() maps the completion port by line ID. A PIX
-output on port 3 writing Y and UV through clients 0 and 1 would
-release the mappings for RDI0 and RDI1 and leave its own in place.
+On Tue, 22 Dec 2026 00:23:56 +0700
+Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com> wrote:
 
-Release the entries owned by the line. This also handles dynamically
-allocated write masters on the older VFEs.
+> Add minimal Rust abstractions needed to register direct-mode IIO
+> devices exposing read_raw channel information, and clarify the
+> iio_info.read_raw kernel-doc in include/linux/iio/iio.h.
+> 
+> Provide a type-safe IioChanInfo selector, IioVal return types, and an
+> IioDriver trait. Add a C callback trampoline that validates the channel
+> information selector, invokes the Rust driver, and converts IioVal into
+> the representation expected by the IIO core. Access iio_dev private data
+> through a rust_helper_iio_priv() helper in rust/helpers/iio.c.
+> 
+> Use typestate to distinguish unregistered and registered devices.
+> Registration is unsafe (requiring the registered device not to be leaked
+> via mem::forget) and returns an owned registered device bound to the
+> parent lifetime, whose destructor unregisters it before destroying its
+> Rust private data and releasing the allocation reference.
+> 
+> Allow private data to borrow resources tied to the bound parent
+> lifetime. This lets drivers capture bus-specific resources during probe
+> and use them directly from subsystem callbacks without recovering them
+> from a generic parent device.
+> 
+> Accept only INDIO_DIRECT_MODE, gate the module under #[cfg(CONFIG_IIO)]
+> to support modular builds (IIO=m), and add MAINTAINERS entries for IIO
+> Rust support.
+> 
+> Suggested-by: Shuai Liu <847807867@qq.com>
+> Co-developed-by: Igor Korotin <igor.korotin@linux.dev>
+> Signed-off-by: Igor Korotin <igor.korotin@linux.dev>
+> Signed-off-by: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
+Another holiday passes and sadly the patch boom due to AI means I still
+have only a very vague grasp of rust syntax etc.
 
-Remove the mapping under the =
-same lock that stops the clients. An
-interrupt between stopping the clients=
- and dropping the mapping
-could otherwise refill a stopped output. Drop the=
- stream reference
-even if the subsequent reset times out.
+Anyhow can't see that changing soon so I'll be relying on some tags from
+the Rust community before I merge this.
 
-Assisted-by: Codex:GPT-6
-Signed-off-by: Jizhou Tong <fqwqf@fqwqf.xyz>
----
- drivers/media/platform/qcom/camss/camss-vfe.c | 30 +++++++++++--------
- 1 file changed, 17 insertions(+), 13 deletions(-)
+My main comment is I'd like to merge the c header change independently
+as it seems like a good bit of docs improvement.
 
-diff --git a/drivers/media/platform/qcom/camss/camss-vfe.c =
-b/drivers/media/platform/qcom/camss/camss-vfe.c
-index 485feb0bd7..=
-6d37ac3228 100644
---- a/drivers/media/platform/qcom/camss/camss-vfe.c
-+++ b/drivers/media/platform/qcom/camss/camss-vfe.c
-@@ -1221,22 +1221,31 @@ static void vfe_buf_flush_pending(struct vfe_output=
- *output,
- 	}
- }
-=20
--int vfe_put_output(struct vfe_line *line)
-+static void vfe_put_output_locked(struct vfe_line *line)
- {
- 	struct vfe_device *vfe =3D to_vfe(line);
--	struct vfe_output *output =3D =
-&line->output[0];
--	unsigned long flags;
- 	unsigned int i;
-=20
--	spin_lock_irqsave(&vfe->output_lock, flags);
-+	lockdep_assert_held(&vfe->=
-output_lock);
-=20
--	for (i =3D 0; i < output->wm_num; i++)
--		vfe_release_wm(vfe, output->wm[i].bus_client);
-+	/* Fixed ports and =
-dynamically allocated WMs both record their owner. */
-+	for (i =3D 0; i < ARRAY_SIZE(vfe->wm_output_map); i++)
-+		if (vfe->wm_output_map[i] =3D=3D line->id)
-+			vfe_release_wm(vfe, i);
-=20
- 	for (i =3D 0; i < line->num_outputs; i++)
- 		line->output[i].state =
-=3D VFE_OUTPUT_OFF;
-+}
-+
-+int vfe_put_output(struct vfe_line *line)
-+{
-+	struct vfe_device *vfe =3D to_vfe(line);
-+	unsigned long flags;
-=20
-+	spin_lock_irqsave(&vfe->output_lock, flags);
-+	vfe_put_output_locked(line=
-);
- 	spin_unlock_irqrestore(&vfe->output_lock, flags);
-+
- 	return 0;
- }
-=20
-@@ -1262,6 +1271,8 @@ static int vfe_disable_output(struct vfe_line *line)
- 				ops->vfe_wm_stop(vfe, output->wm[i].bus_client, line);
- 		output->gen2.active_num =3D 0;
- 	}
-+	/* A late completion must not =
-refill a stopped write master. */
-+	vfe_put_output_locked(line);
- 	spin_unlock_irqrestore(&vfe->output_lock, flags);
-=20
- 	return vfe_reset(vfe);
-@@ -1279,18 +1290,11 @@ int vfe_disable(struct =
-vfe_line *line)
- 	int ret;
-=20
- 	ret =3D vfe_disable_output(line);
--	if (ret)
--		goto error;
--
--	vfe_put_output(line);
-=20
- 	mutex_lock(&vfe->stream_lock);
--
- 	vfe->stream_count--;
--
- 	mutex_unlock(&vfe->stream_lock);
-=20
--error:
- 	return ret;
- }
-=20
+The other one is an esoteric bit of IIO that I'm not sure matter to
+rust drivers and definitely doesn't matter to I2C ones that aren't
+opting in to DMA safe buffers.
+
+Jonathan
+
+>  
+>  IIO CORE KUNIT TESTS
+> diff --git a/include/linux/iio/iio.h b/include/linux/iio/iio.h
+> index 9b63785d5aec..e2ffb2b35126 100644
+> --- a/include/linux/iio/iio.h
+> +++ b/include/linux/iio/iio.h
+> @@ -450,8 +450,10 @@ struct iio_trigger; /* forward declaration */
+>   * @read_raw:		function to request a value from the device.
+>   *			mask specifies which value. Note 0 means a reading of
+>   *			the channel in question.  Return value will specify the
+> - *			type of value returned by the device. val and val2 will
+> - *			contain the elements making up the returned value.
+> + *			type of value returned by the device. val and val2
+> + *			point to writable integer storage valid for the
+> + *			duration of the callback. The return value determines
+> + *			which outputs contain meaningful data.
+
+If you end up doing a v10, please pull this out as a separate patch. It is a good
+clarification of what is going on.
+
+>   * @read_raw_multi:	function to return values from the device.
+>   *			mask specifies which value. Note 0 means a reading of
+>   *			the channel in question.  Return value will specify the
+> diff --git a/rust/kernel/iio.rs b/rust/kernel/iio.rs
+> new file mode 100644
+> index 000000000000..43b384230137
+> --- /dev/null
+> +++ b/rust/kernel/iio.rs
+> @@ -0,0 +1,522 @@
+
+
+
+> +impl<'parent, T: IioDriver> Device<'parent, T> {
+> +    // All remaining fields are optional pointers or callback slots initialized
+> +    // to NULL via `pin_init::zeroed()`, which the IIO core checks before use.
+> +    const VTABLE: iio_info = iio_info {
+> +        read_raw: Some(read_raw_callback::<T>),
+> +        ..pin_init::zeroed()
+> +    };
+> +
+> +    /// Allocates an unregistered IIO device and initializes its driver data
+> +    /// in place.
+> +    ///
+> +    /// `parent` becomes the IIO device's parent. `name` supplies its name.
+> +    /// Only `INDIO_DIRECT_MODE` is supported.
+> +    ///
+> +    /// Returns `EINVAL` if `modes` is not `INDIO_DIRECT_MODE`, if the
+> +    /// private-data size or channel count cannot be represented by the
+> +    /// corresponding C type, if `T` is zero-sized, if the channel list is
+> +    /// empty, or if the private storage is not suitably aligned.
+> +    /// Allocation and initialization errors are propagated.
+> +    ///
+> +    /// Call [`UnregisteredDevice::register`] to register the device.
+> +    pub fn build_device<E>(
+> +        parent: &'parent device::Device<Bound>,
+> +        name: &'static CStr,
+> +        modes: u32,
+> +        init: impl PinInit<T, E>,
+> +    ) -> Result<UnregisteredDevice<'parent, T>>
+> +    where
+> +        Error: From<E>,
+> +    {
+> +        if modes != INDIO_DIRECT_MODE {
+> +            return Err(EINVAL);
+> +        }
+> +
+> +        let modes = c_int::try_from(modes).map_err(|_| EINVAL)?;
+> +
+> +        let priv_size = c_int::try_from(size_of::<T>()).map_err(|_| EINVAL)?;
+> +        if priv_size == 0 {
+> +            return Err(EINVAL);
+> +        }
+> +
+> +        // SAFETY: `parent.as_raw()` returns a valid `struct device` pointer.
+> +        // `iio_device_alloc` allocates an `iio_dev` with `sizeof(T)` bytes of
+> +        // private data. Returns NULL on failure.
+> +        let indio_dev = unsafe { iio_device_alloc(parent.as_raw(), priv_size) };
+> +        if indio_dev.is_null() {
+> +            return Err(ENOMEM);
+> +        }
+> +
+> +        // SAFETY: `indio_dev` is non-null and was allocated by
+> +        // `iio_device_alloc` with `priv_size > 0`, so `iio_priv()` returns a
+> +        // non-null pointer to zeroed memory (`kzalloc`) sized for `T`.
+> +        let priv_ptr = unsafe { iio_priv(indio_dev).cast::<T>() };
+> +        if !priv_ptr.is_aligned() {
+> +            // SAFETY: `indio_dev` was allocated by `iio_device_alloc` and `priv_`
+> +            // has not been initialized, so no destructor needs to run.
+> +            unsafe { iio_device_free(indio_dev) };
+> +            return Err(EINVAL);
+> +        }
+> +
+> +        // SAFETY: `priv_ptr` is aligned and points to exclusively owned storage
+
+Perhaps say how it is aligned. Key is it's aligned to ARCH_DMA_MINALIGN.
+Maybe that doesn't matter for how the rust use of buses will occur but it is how
+we deal with embedding DMA safe buffers in there.  I'm going to guess that might
+never be relevant for rust divers but maybe it is?
+
+> +        // large enough for `T`. The private data remains at a fixed address in
+> +        // the separate IIO allocation until it is dropped. On initialization
+> +        // failure, the error path only frees the allocation.
+> +        let init_result = unsafe { pin_init::raw_try_init(priv_ptr, init) };
+> +        if let Err(e) = init_result {
+> +            // SAFETY: `pin_init` guarantees partial-init rollback internally.
+> +            // `priv_` memory was not fully initialized, so we only free the
+> +            // container without running `T`'s destructor.
+> +            unsafe { iio_device_free(indio_dev) };
+> +            return Err(Error::from(e));
+> +        }
+> +        // SAFETY: `priv_ptr` is now fully initialized. We set up the IIO
+> +        // device fields:
+> +        // - `name` and `channels` provide static storage references.
+> +        // - The caller of `register()` must uphold the publication lifetime
+> +        //   requirements for module-backed metadata and its referenced storage.
+> +        // - The reference to `VTABLE` is promoted to static storage.
+> +        // - `modes` was checked to be `INDIO_DIRECT_MODE`, so registration
+> +        //   does not expose unsupported buffer or trigger paths.
+> +        // - `T`'s `IioDriver` safety contract guarantees that the channel
+> +        //   specifications and their referenced storage satisfy the IIO
+> +        //   core's requirements.
+> +        unsafe {
+> +            (*indio_dev).name = name.as_char_ptr();
+> +            (*indio_dev).info = &Self::VTABLE;
+> +            (*indio_dev).channels = channels.as_ptr();
+> +            (*indio_dev).num_channels = num_channels;
+> +            (*indio_dev).modes = modes;
+> +        }
+> +
+> +        Ok(UnregisteredDevice { device })
+> +    }
+> +}
+
+
