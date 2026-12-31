@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798746076;
-	b=NwL4dbMajpXUQFMcOEoT+YY16zWOT3BpQmPSF9earjFuQurSLlpnHSA3DT5vH7d7rxGk
-	 CXEi9z2540bueo5+IUk2CR/OyATAyvRQx6rYQH+TvLa9JdC7sd1bfN+oTH3yQxXnsW8h9
-	 PRmkOo38XlcFKy/8Cp9bC7vg46gOyabg0grc7bWw64RsaYTUGOflGkiKkYzqfrmeDjI1c
-	 Ix2ZOZNy4kd79b8JT2bb2J88KsfDyPDtGKrFiqFVsBl5Kg3WEmjy98kn6DRSVHTKovLUO
-	 r+Oj4qFv18pBwd1/jwZbaO55RM98Q84xPtcHzoYsJKgxfbR6PjxTFuicGPhARBsCMcg==
+	t=1798746075;
+	b=XfGmWIHDgX/wxgOqhgNUJj5nEAJKvryf4IjsqTMEc+i8gGiMnnPpL75UIn0HIrMVMNvb
+	 W1gMbUfD/hgjlzBmAj5hR0TCvZmzmfITGTVAmqHezBCF6PUIfW4lJlYQDVlM8lHZq311f
+	 /KGAlUC1plpgKfKMjLeVGMpDdGAR9/DpsHCQzD2Pi/xezwJVQeQ14Z33vNRzz0Zi6xn18
+	 kTKP83RaGEhoG36QbqUDryT+AXNj7yF2ueEprH7GDImjio52GoXfJmlPwe/UqkyRv6mrs
+	 QmkxYa97a5lAupfLsZmIku45DddW6PvSP2389a/wP2ONtGXxdPxDmIJ4jxo7YMAgRRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798746076;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798746075;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=IJaQsg3VjOsrtrzUqF/mC/WpGrsruXwv+9DjWaCbaD8=;
-	b=AI20mYlimPrhOellEuQC+t8JThu/0KNhNY6oGCOI2Wh/44+QfCW0sb6ywiNywwGL5e0n
-	 GXwneSoJZQAj2EqPJsXQi0Tmvk4Wf1YZMTfBKTu6fNzIOdHVZxq26U0mhGMBC1oO9hijF
-	 1zSNFX7N6XGCpwxldxNcpDdt4d9drftsu9n9w0mmQIAx72hyMyCPiQeH52FR7m1eMwYdn
-	 hMUO2SF8TqnkxJ4bNyPZq0qPvB5XtTTGz4N32SEnFIyex9i48dmtecUwh6q30hjjoIZ0D
-	 KegMHkzSDtf16PDMvMd/6RJtXmEfuwxHef9LgfVxrElk6+RCaQJjA2YFzG+RGt4HNJA==
+	bh=xz26xfJbiG65tGiSmhSnhH2IjaGsz4ZpWiZ5j40T5lg=;
+	b=sn4xEhI0a7W5Qmk1gGM68O+Y0l068zNJc2KQ2jGRWTximkKwcxYFeJBVlsCc4TkQ3KLH
+	 hff79UlUpBtU8hkj3TdmSm29DsbYWoEe8gfZb+pxpNU1T7hOLX510EeiK+CQluSK/w3tI
+	 3JZlGxU+4NgyEFwRBf/ofBIyRqjT7U/IluVcA5xdaPuQDOg9Z3fHksPkVCT6nyymirNF3
+	 khDuttYeWBUnCbzFRn3evbU1V2HUISbI+q5t+VBlivwkyI7vcjZGtDj1ONcKo+eiEmfqH
+	 C+7KW+GdEiePn58u0ZtgE4kewVh9Td7H2YnUVzzYWSIxdocP8pQ0pIdPpNSPIkaeYhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVzEAFgy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OSevE8GF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDBD2606A6A5;
-	Thu, 31 Dec 2026 19:41:16 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eVzEAFgy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF4E51F000C4;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0130606A698;
 	Thu, 31 Dec 2026 19:41:15 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OSevE8GF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A9001F000CA;
+	Thu, 31 Dec 2026 19:41:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798746076;
-	bh=IJaQsg3VjOsrtrzUqF/mC/WpGrsruXwv+9DjWaCbaD8=;
+	s=k20260515; t=1798746075;
+	bh=xz26xfJbiG65tGiSmhSnhH2IjaGsz4ZpWiZ5j40T5lg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=eVzEAFgytDEfS3cON082CRTH3FF6Yk1wlDH+4hnmsbYl6uDcYTXXB6WksI2HDsCBw
-	 nIJsZ7EvLRLcPlFOdqD829b612mZfg+u5z5rvzqoTCTvaRDiRFUzM6ApMxQv9MGCKd
-	 905sAWysGWt8f8QKYXTq/hpODS075r6Th3QzJ6q4nlHvTmy/7ksgY4vfXPg2j3cz9i
-	 tGF5gU0aUr87+O0UIpTUx9RnEFvVznMuTn+ek0bWkv44shdz1+ZSyrxfhT+ZZBd2Bz
-	 XF6EKaYLsPloei9pj/cPvOcCJcHBMPuerIZpTKnGhSgUmJ0uGoM9++JSE0whyvDk32
-	 1dUTplkKX8LRA==
+	b=OSevE8GFJ0BeYdXnv6G6O0xAFvSHKC4vAM1JJI7BwEwYdEhcTi+idMzCpKU/bhI/1
+	 zU/NW94MXVJ8knMaBhp6o8ckvJ5t/DxRk+D/MiwShUVB48QgxYbgAT5dSmXqo5JjSD
+	 I9Wm8OCl4355JaJH50nI9jfRVD5sNVB8n9PBn9tPVDrKGc+hLKdXpY+ix2O5nA6cEm
+	 qrvuViz0RlAoGDOqKfjNLCI+LNknfQd4bIVIhTUyBw4NkEn4+Ju00T3V9Rd21Abwek
+	 XpP/7GQ4IZEYcCOxmyD7LdKmQ8d88z9EMvRsjba+jUFg5/MGNNNkTklzTD8hGgr49B
+	 eR0JaC7SYD3QQ==
 Subject:
- Re: [PATCH net v2 2/2] ovpn: disallow TCP ULP stacking on ovpn sockets
+ Re: [PATCH net v2 1/2] tcp: generalize kcm_attached flag to disallow TCP ULPs
 From: netdev-bot+sashiko@kernel.org
 To: luob87709@gmail.com
 Cc: antonio@openvpn.net, ralf@mandelbit.com, andrew+netdev@lunn.ch,
@@ -49,11 +49,11 @@ Cc: antonio@openvpn.net, ralf@mandelbit.com, andrew+netdev@lunn.ch,
  sd@queasysnail.net, john.fastabend@gmail.com, ncardwell@google.com,
  kuniyu@google.com, horms@kernel.org, rjethwani@purestorage.com,
  netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 31 Dec 2026 19:41:15 +0000
-Message-ID: <179874607543.2435140.6114236799110885048@kernel.org>
-In-Reply-To: <20261230043921.479-3-luob87709@gmail.com>
-References: <20261230043921.479-3-luob87709@gmail.com>
-X-sashiko-severity: Low
+Date: Thu, 31 Dec 2026 19:41:13 +0000
+Message-ID: <179874607395.2435140.5998632764862229325@kernel.org>
+In-Reply-To: <20261230043921.479-2-luob87709@gmail.com>
+References: <20261230043921.479-2-luob87709@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -66,283 +66,199 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
 New issues:
-- [Low] The commit carries `Fixes: 11851cbd60ea`, but it cannot be built
-  or work without the preceding patch in the series, commit "tcp:…
-- [Low] The changelog says the patch rejects "non-TCP/UDP sockets ...
-  early in ovpn_socket_new() under lock_sock()".
-
-Pre-existing issues:
-- [Critical] This problem wasn't introduced by this patch, but
-  ovpn_tcp_close() can skip the real TCP close when close() races with…
-- [Medium] This problem wasn't introduced by this patch, but the new ULP
-  rejection is reported through it.
-- [Medium] This problem wasn't introduced by this patch, but the
-  attach/detach pair it edits is still unbalanced.
-- [Medium] This problem wasn't introduced by this patch, but
-  ovpn_tcp_poll() calls WARN() when sk_user_data is NULL, and a poll()…
-- [Low] This problem wasn't introduced by this patch, but the comment in
-  ovpn_tcp_socket_detach() says the callbacks "were saved in…
-- [Low] This problem wasn't introduced by this patch, but
-  ovpn_tcp_socket_attach() and ovpn_tcp_socket_detach() update…
+- [Medium] kcm_unattach() clears tcp_sk(csk)->no_ulp at
+  net/kcm/kcmsock.c:1398, then releases the csk socket lock around…
+- [Low] The patch fixes a user-visible side effect but has no Fixes: tag.
+- [Low] The patch adds an unconditional no_ulp member to struct tcp_sock
+  but does not add a row to…
+- [Low] Documentation/networking/kcm.rst still describes the restriction
+  on an attached transport socket as TLS-only: 'TLS cannot be enabled on…
 
 --
 
-ovpn: disallow TCP ULP stacking on ovpn sockets
+tcp: generalize kcm_attached flag to disallow TCP ULPs
 
-This patch makes ovpn_socket_new() reject TCP sockets that already have a ULP
-installed. It also sets tcp_sk(sk)->no_ulp while a TCP socket is attached to
-ovpn, so that kTLS or espintcp cannot be installed on top of it, and clears
-the flag again on detach.
+This commit replaces the KCM-specific kcm_attached boolean in struct tcp_sock
+with an unconditional no_ulp flag. The check moves from tls_init() to
+__tcp_set_ulp(), which now returns -EBUSY for any TCP ULP before calling
+ulp_ops->init(). KCM sets the flag on attach and clears it on detach.
 
-> Reject non-TCP/UDP sockets and TCP sockets that already have a ULP early
-> in ovpn_socket_new() under lock_sock(), and set/clear tcp_sk(sk)->no_ulp
-> in ovpn_tcp_socket_attach() and ovpn_tcp_socket_detach() so __tcp_set_ulp()
-> rejects subsequent ULP installation with -EBUSY before reaching
-> ulp_ops->init().
-
-[Severity: Low]
-Is this description accurate for the non-TCP/UDP case? In ovpn_socket_new()
-in drivers/net/ovpn/socket.c, the new check returns before the lock is taken:
-
-	if (!tcp && !udp)
-		return ERR_PTR(-EOPNOTSUPP);
-
-	lock_sock(sk);
-
-Only the inet_csk_has_ulp() check runs under the socket lock.
-
-The new branch also looks unreachable. The only caller,
-ovpn_nl_peer_new_doit() in drivers/net/ovpn/netlink.c, already rejects the
-same sockets since commit d17ea9ac8719 ("ovpn: validate sockets before
-attaching peer transports"):
-
-	if (!sk_is_udp(sock->sk) && !sk_is_tcp(sock->sk)) {
-		...
-		ret = -EOPNOTSUPP;
-		goto peer_release;
-	}
-
-Could the changelog say that this hunk is only defensive, or could the check
-be dropped?
-
-> Fixes: 11851cbd60ea ("ovpn: implement TCP transport")
+> Other non-ULP TCP socket owners such as ovpn face the same mutual-exclusion
+> problem with TCP ULPs.  In addition, checking the flag inside tls_init()
+> runs after __tcp_set_ulp() clears SOCK_SUPPORT_ZC and after tls_init()
+> calls tls_build_proto(sk) on the socket's current sk_prot.
 
 [Severity: Low]
-Should the changelog mention the dependency on the preceding patch in the
-series, "tcp: generalize kcm_attached flag to disallow TCP ULPs"?
+This isn't a bug in the code, but should this commit carry a Fixes: tag, and
+should the message describe the user-visible effect of the old ordering?
 
-That patch adds tcp_sock::no_ulp and the check in __tcp_set_ulp() in
-net/ipv4/tcp_ulp.c that this fix relies on:
+Before this patch, setsockopt(TCP_ULP, "tls") on an established KCM-attached
+socket went through:
 
-	if (tcp_sk(sk)->no_ulp)
-		goto out_err;
+__tcp_set_ulp()
+    clear_bit(SOCK_SUPPORT_ZC, &sk->sk_socket->flags);
+    ulp_ops->init(sk)
+        tls_init()
+            if (tcp_kcm_attached(sk))
+                return -EBUSY;
 
-It has no Fixes: or stable tag. If this patch is picked alone because of its
-Fixes: tag, the writes to tcp_sk(sk)->no_ulp in ovpn_tcp_socket_attach() and
-ovpn_tcp_socket_detach() in drivers/net/ovpn/tcp.c would fail to compile.
+The bit was not restored on that error path, nor later by kcm_unattach().
+Subsequent io_uring zero-copy sends on the TCP socket would then fail in
+io_uring/net.c:io_sendmsg_zc(), even though no ULP was installed:
 
-If those lines were dropped to make it build, installing kTLS after ovpn
-would still be possible.
+	if (!test_bit(SOCK_SUPPORT_ZC, &sock->flags))
+		return -EOPNOTSUPP;
 
-> diff --git a/drivers/net/ovpn/socket.c b/drivers/net/ovpn/socket.c
-> index 4765f4063b712..74c0c4c47243e 100644
-> --- a/drivers/net/ovpn/socket.c
-> +++ b/drivers/net/ovpn/socket.c
+The late rejection came from commit 746dbdc5fa60, which was itself marked for
+stable. Would this tag be appropriate?
+
+Fixes: 746dbdc5fa60 ("kcm: reject TLS on attached TCP sockets")
+
+> diff --git a/include/linux/tcp.h b/include/linux/tcp.h
+> index 3d6eb6c8681dc..e7be3e4458f93 100644
+> --- a/include/linux/tcp.h
+> +++ b/include/linux/tcp.h
+> @@ -517,9 +517,7 @@ struct tcp_sock {
+>  #if IS_ENABLED(CONFIG_MPTCP)
+>  	bool	is_mptcp;
+>  #endif
+> -#if IS_ENABLED(CONFIG_AF_KCM)
+> -	bool	kcm_attached;
+> -#endif
+> +	bool	no_ulp;		/* Disallow TCP ULPs on this socket */
+
+[Severity: Low]
+This isn't a bug, but should no_ulp also get a row in
+Documentation/networking/net_cachelines/tcp_sock.rst?
+
+The comment at the top of struct tcp_sock asks for this:
+
+	/* Cacheline organization can be found documented in
+	 * Documentation/networking/net_cachelines/tcp_sock.rst.
+	 * Please update the document when adding new fields.
+	 */
+
+The document lists the neighbouring is_mptcp, smc_hs_congested and syn_smc
+fields, but not no_ulp, and no later patch in the series adds it. A row after
+is_mptcp with empty fast path columns would match the struct order.
 
 [ ... ]
 
-> @@ -139,12 +140,15 @@ struct ovpn_socket *ovpn_socket_new(struct socket *sock, struct ovpn_peer *peer)
->  	struct sock *sk = sock->sk;
->  	int ret;
+> diff --git a/net/ipv4/tcp_ulp.c b/net/ipv4/tcp_ulp.c
+> index b58045df101e5..feaa5ca856375 100644
+> --- a/net/ipv4/tcp_ulp.c
+> +++ b/net/ipv4/tcp_ulp.c
+> @@ -136,6 +136,10 @@ static int __tcp_set_ulp(struct sock *sk, const struct tcp_ulp_ops *ulp_ops)
+>  	if (icsk->icsk_ulp_ops)
+>  		goto out_err;
 >  
-> +	if (!tcp && !udp)
-> +		return ERR_PTR(-EOPNOTSUPP);
+> +	err = -EBUSY;
+> +	if (tcp_sk(sk)->no_ulp)
+> +		goto out_err;
 > +
->  	lock_sock(sk);
->  
->  	/* a TCP socket can only be owned by a single peer, therefore there
-> -	 * can't be any other user
-> +	 * can't be any other user or TCP ULP
->  	 */
-> -	if (tcp && sk->sk_user_data) {
-> +	if (tcp && (sk->sk_user_data || inet_csk_has_ulp(sk))) {
->  		ovpn_sock = ERR_PTR(-EBUSY);
->  		goto sock_release;
->  	}
+
+[Severity: Low]
+This isn't a bug, but could Documentation/networking/kcm.rst be updated to
+match this check in __tcp_set_ulp()?
+
+The section on attaching transport sockets still describes the restriction as
+TLS-only:
+
+  TLS cannot be enabled on a transport socket while it is attached to KCM.
+
+With this patch, installing any TCP ULP on an attached socket fails with
+-EBUSY, and no later patch in the series updates the text. Perhaps something
+like:
+
+  No TCP ULP can be installed on a transport socket while it is attached to
+  KCM; the attempt fails with EBUSY.
+
+>  	err = -EINVAL;
+>  	if (sk_has_decrypt_user(sk))
+>  		goto out_err;
+> diff --git a/net/kcm/kcmsock.c b/net/kcm/kcmsock.c
+> index ca789812124e8..4f0fb793dd8c6 100644
+> --- a/net/kcm/kcmsock.c
+> +++ b/net/kcm/kcmsock.c
+
+[ ... ]
+
+> @@ -1395,7 +1395,7 @@ static void kcm_unattach(struct kcm_psock *psock)
+>  	WRITE_ONCE(csk->sk_write_space, psock->save_write_space);
+>  	csk->sk_state_change = psock->save_state_change;
+>  	strp_stop(&psock->strp);
+> -	tcp_sk(csk)->kcm_attached = false;
+> +	tcp_sk(csk)->no_ulp = false;
 
 [Severity: Medium]
-This is a pre-existing issue, but does the -EBUSY returned here by
-ovpn_socket_new() ever reach userspace as an errno?
+Can a ULP be installed on csk while KCM is still transmitting on it?
 
-The only caller, ovpn_nl_peer_new_doit() in drivers/net/ovpn/netlink.c,
-replaces every error from ovpn_socket_new() with -ENOTSOCK:
+no_ulp is cleared here, but kcm_unattach() then drops the csk lock before the
+KCM transmit side has been stopped:
 
-	if (IS_ERR(ovpn_sock)) {
-		NL_SET_ERR_MSG_FMT_MOD(info->extack,
-				       "cannot encapsulate socket: %ld",
-				       PTR_ERR(ovpn_sock));
-		ret = -ENOTSOCK;
-		goto peer_release;
-	}
+	/* Call strp_done without sock lock */
+	release_sock(csk);
+	strp_done(&psock->strp);
+	lock_sock(csk);
 
-When OVPN_CMD_PEER_NEW is given a valid TCP socket that has kTLS or espintcp
-installed, userspace is told that the fd is not a socket. The real error only
-appears in the extack text.
-
-The same handler returns -ENOTSOCK when sockfd_lookup() fails, so the two
-cases can't be told apart by errno. Could it return PTR_ERR(ovpn_sock)
-instead?
-
-> diff --git a/drivers/net/ovpn/tcp.c b/drivers/net/ovpn/tcp.c
-> index f6a64e04d9af9..8cfd72e165be0 100644
-> --- a/drivers/net/ovpn/tcp.c
-> +++ b/drivers/net/ovpn/tcp.c
-> @@ -225,6 +225,7 @@ void ovpn_tcp_socket_detach(struct ovpn_socket *ovpn_sock)
->  	write_unlock_bh(&sk->sk_callback_lock);
->  
->  	rcu_assign_sk_user_data(sk, NULL);
-
-[Severity: Critical]
-This isn't a bug introduced by this patch, but can clearing sk_user_data in
-ovpn_tcp_socket_detach() make a concurrent close() skip the real TCP close?
-
-inet_release() in net/ipv4/af_inet.c loads the close callback without the
-socket lock, so this ordering looks possible:
-
-CPU1
-inet_release()
-    loads sk->sk_prot->close, which is ovpn_tcp_close
+During that window tx_stopped is still 0, and the psock is either on
+mux->psocks_avail or reserved through psock->tx_kcm. Could this sequence
+occur?
 
 CPU0
-ovpn_socket_release()
-    ovpn_tcp_socket_detach()
-        sk->sk_prot = peer->tcp.sk_cb.prot;
-        rcu_assign_sk_user_data(sk, NULL);
+kcm_unattach()
+    csk->sk_user_data = NULL;
+    tcp_sk(csk)->no_ulp = false;
+    release_sock(csk);
+    strp_done(&psock->strp);        <- can sleep
 
 CPU1
-ovpn_tcp_close()
-    sock = rcu_dereference_sk_user_data(sk);
-    if (!sock) {
-        rcu_read_unlock();
-        return;
-    }
-inet_release()
-    sock->sk = NULL;
+setsockopt(TCP_ULP, "tls")
+    __tcp_set_ulp()                 <- no_ulp is false, succeeds
+setsockopt(SOL_TLS, TLS_TX)
 
-In that case tcp_close() is never called for the socket. Does this leak the
-struct sock with its connection still open?
+CPU2
+kcm_write_msgs()
+    reserve_psock()                 <- or psock already reserved
+    sock_sendmsg(psock->sk->sk_socket, &msg);
 
-The socket is also never orphaned, so sk->sk_wq and sk->sk_socket keep
-pointing into the socket inode after sock_free_inode() has freed it.
+kcm_write_msgs() holds the KCM socket lock rather than the csk lock, and its
+send loop does not recheck tx_stopped. The sock_sendmsg() call would then go
+through the TLS sendmsg, so KCM message bytes would be sent as TLS
+application data on that connection.
 
-When the remote end sends more data, the restored sock_def_readable() in
-net/core/sock.c would then do:
+If the psock is still reserved when CPU0 continues, kcm_unattach() also calls:
 
-	wq = rcu_dereference(sk->sk_wq);
-	if (skwq_has_sleeper(wq))
+	kcm_abort_tx_psock(psock, EPIPE, false);
 
-Is that a use-after-free of the wait queue?
+Would that set sk_err on a socket that now belongs to the ULP?
 
-Peer deletion can come from netlink, keepalive expiry or a transport error.
-Commit 775d8d7ad02a ("ovpn: tcp - use cached peer pointer in
-ovpn_tcp_close()") describes the same race between close() and peer removal.
+The early clear was carried over from kcm_attached, but the commit message
+says:
 
-Could ovpn_tcp_close() call the restored base close() when it finds no
-ovpn_socket?
+    This also extends KCM's exclusion to all TCP ULPs
 
-[Severity: Medium]
-This is a pre-existing issue, but can a poll() racing with peer deletion
-trigger the WARN() in ovpn_tcp_poll() in drivers/net/ovpn/tcp.c?
+and that does not appear to hold for the whole detach.
 
-sock_poll() in net/socket.c loads the ops pointer with no lock held, and may
-run sk_busy_loop() before using it:
+Could the transmit side be stopped and unlinked, and any active sender
+drained, before no_ulp is cleared?
 
-	const struct proto_ops *ops = READ_ONCE(sock->ops);
-	...
-	return ops->poll(file, sock, wait) | flag;
-
-If ovpn_tcp_socket_detach() restores ops and clears sk_user_data in between,
-the poller still enters ovpn_tcp_poll() and hits:
-
-	if (WARN(!ovpn_sock || !ovpn_sock->peer,
-		 "ovpn: null state in ovpn_tcp_poll!")) {
-		rcu_read_unlock();
-		return 0;
-	}
-
-The ops load is outside any RCU read section, so the synchronize_rcu() in
-ovpn_socket_release() doesn't seem to cover this window.
-
-Returning 0 also means that this poll call can miss readiness. Would it be
-better to drop the WARN() and fall back to the restored poll handler?
-
-[Severity: Low]
-This is a pre-existing issue, but a comment earlier in
-ovpn_tcp_socket_detach() in drivers/net/ovpn/tcp.c names a function that
-doesn't exist in the driver:
-
-	/* restore CBs that were saved in ovpn_sock_set_tcp_cb() */
-
-The callbacks are saved in ovpn_tcp_socket_attach(). Could the comment be
-updated?
-
-> +	tcp_sk(sk)->no_ulp = false;
->  }
->  
->  void ovpn_tcp_socket_wait_finish(struct ovpn_socket *sock)
-> @@ -601,6 +602,7 @@ int ovpn_tcp_socket_attach(struct ovpn_socket *ovpn_sock,
->  	/* avoid using task_frag */
->  	ovpn_sock->sk->sk_allocation = GFP_ATOMIC;
->  	ovpn_sock->sk->sk_use_task_frag = false;
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but should sk_allocation and
-sk_use_task_frag be restored on detach as well?
-
-ovpn_tcp_socket_attach() in drivers/net/ovpn/tcp.c overwrites both fields
-without saving the old values. ovpn_tcp_socket_detach() restores the
-callbacks, sk_prot, ops and now no_ulp, but not these two.
-
-If the peer is deleted while userspace keeps the fd open, the socket goes
-back to being a plain TCP socket that still allocates with GFP_ATOMIC and has
-task_frag disabled for the rest of its life.
-
-Since detach clears no_ulp, kTLS can then be installed on that socket, and it
-also allocates with sk->sk_allocation.
-
-> +	tcp_sk(ovpn_sock->sk)->no_ulp = true;
-
-[Severity: Low]
-This is a pre-existing issue, but should the stores to sk_prot,
-sk_socket->ops, sk_data_ready and sk_write_space use WRITE_ONCE()?
-
-Just above this line, ovpn_tcp_socket_attach() in drivers/net/ovpn/tcp.c
-updates a live socket with plain stores:
-
-	ovpn_sock->sk->sk_prot = &ovpn_tcp_prot;
-	ovpn_sock->sk->sk_socket->ops = &ovpn_tcp_ops;
-
-ovpn_tcp_socket_detach() restores them the same way:
-
-	sk->sk_prot = peer->tcp.sk_cb.prot;
-
-Both sk_prot and sock->ops have lockless READ_ONCE() readers, for example
-READ_ONCE(sk->sk_prot) in net/core/sock.c and READ_ONCE(sock->ops) in
-sock_poll(). A setsockopt() or poll() on the fd during peer creation or
-deletion would be an unannotated data race.
-
-TLS and espintcp use WRITE_ONCE() for the equivalent sk_prot and ops updates.
-
->  
->  	/* enqueue the RX worker */
->  	strp_check_rcv(&peer->tcp.strp);
+Moving the clear after the second lock_sock(csk) would narrow the window, but
+would not cover the deferred psock->done case. It would also need to avoid
+clearing a flag set by a concurrent re-attach, since sk_user_data is already
+NULL by then.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261230043921.479-1-luob87709%40gmail.com
