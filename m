@@ -1,78 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798708274;
-	b=3iqgcItp7YvLFsKPFpAF/OTgZ80FyPPJNOxBWHmSQ6eI1V9vA0TPkS3tHMPSOzeZMXut
-	 AKVshJCOerKM4kYt4GgXlg7QNH48kD/L0bkbRwE6229KVKbcZUMjzkG1QDm5txegtDZyE
-	 ycOhQVbqd6zJMtDTCeDZcjUx71P7vh2zr0YbehBSLvzy5x7OEE9kKeQa82xykPULdtNer
-	 I3oJoHMImHVrAvQXXphyv+5xeGpFi2ADiFzwz5p/TQiEfPzxisQ6edPxZVmiIfFEkFfXt
-	 js954FP2WokAaf9Rtz0FkwzTAu2mjbikcuXtylMVo2SCkkYUNKno9quUlJVD9qDQucQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798708274;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nQ8FSMZ3wuHQ7o6Xzy8Bv7JoTRfZy509OLfbNxxb17Y=;
-	b=DOZwXhagEIziiqUhjUvv3W8fmBIzXonwg/F9X2GbtQG3S6NSWn16MTeNTYAbfRffTKA6
-	 WYe6jU7iacUWdP5ytswb3Iukrxz+hvxkT3L8UISWY2/Lcl4OZcfwNWODM4rA3IL/Tt6AT
-	 ifCFicWDSyykpoZNP8QM4zgPTAqW/U0gwF9F3NTWmXisjKXKDegnvw+4rjHp7YgQcR8Ox
-	 sjYaO1oRxqVqnEV4Drpd9cKT6mI5lJ2dwUr8VBUWudO4btJge/lMfTvy2jOvCaaYnaPzY
-	 jNO0eWXRn1AMN8+g3oq4/HvWknwOw0jN/UOVIh4nFSoqOv7ajeCkro64Uf4s4ufjfng==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mt6OZgmB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AADE60A2638;
-	Thu, 31 Dec 2026 09:11:13 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mt6OZgmB
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798708273;
-	b=J1t1s8+C6h+fxb++Ne4qjeBu7m5N7w/sqCjvM/U+N/Dm7dNzM6OAlayQ7NV0T3HEv7fx
-	 nXF2K4Xm1PcHdXdkOpnAuKy2Oods36mUBVDemrZgcbwi8U4kPyktd9IsDYXOyXCc2uP6k
-	 3wSDYngkEbj5+z0DtdSbLTK6kMnCGKivQq8x6IqpK6cOVjleGtZVwmQuoVL97mSuqUPm9
-	 qeUbvzc1q5vmZ/7MnQ6bwDDJy99wAVj0ar3Ji2xFD8vh4upnRn+Y5EgyMVxIBwQmBrfdS
-	 ciPcOx/5MU6Zedl7fs0ilIk1p9YVBB6M5pzkcmcgsxKINVjZCw0BQ28hKpgc4GBr+WQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798708273;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.130
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798708378;
+	b=WR4Tp1QmN5qylO7IrBo4HduqzUm7XaEtKj0EfwAb+E6ahR7yu4A05HaV8ScynoF5/I1r
+	 Ekuugur3fT7Te8URv5AT06NKZ7X32xxcGAFRYBkLGsMVvWgm7O7nM5bqAcoVBbNwrU8cx
+	 +WOJ8SDGogJzuOUk/Pg1T10wVKD1XK9vTGmZlGGw8Mi2q3h3po/OtKuzqIk2dGatC9q7p
+	 XhOUXgXfZfhOho3g5AM3ihwA1uXW60ftqFs6iRcpC3tAbk3LV/zpk/RuQDlM8gwzwv1As
+	 2L5DLXfKt7ST+aB776czl4+MuYbzuXX2BqUjq6kCnMtsxYkmyWs5bkaxVgKcn3+1NNw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798708378;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nQ8FSMZ3wuHQ7o6Xzy8Bv7JoTRfZy509OLfbNxxb17Y=;
-	b=SJo3nqyWAcCg7fW0t/J/gkvErmxYiUQzoXDb4uFnP4ic4r+G/BjMQ3513w4Px9qW0Im6
-	 xu06I55nAVl4mrT6YN9QOEn3uZyoZOdOYA57L9VQLcwBTAlRWX0JhqiFqug86BtdhmM6Q
-	 Bp++hC2BUalfziiVV0T45Y1AtcvY8KJqKdgdzRv90tc8cX4lL0b5ykAfwVOcuc8V9zb3e
-	 TXlsUiv1JsxlBXkbCsH1V055avgHGuRxtSbHzpM8f7L4UKChu8eJts8XRuMIZDZ7HVzJJ
-	 KUFGCaNwRGrW5rs6ejG45PIEX8EDMGALe5DJKcjcdGd9gA35nw02UXszWERG1tJIq2w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 X-Developer-Signature:X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=gH9xLaNwOQB/2hRvTPAlOUFGJeDGeAxqtAq5yFF1J8c=;
+	b=VEXafx3nxOVwDvbf/qpeTVIpAHnc5g5d9rSUX7Z3H+V9uP0/XFKXOi/++zD0jYfNjSh6
+	 uNq0HaH3WNChP6BOlOp0mFPvW8BNyeXr8u5ClN4xprTywQn5vl7CvFRanMe418yVVfpdb
+	 /+shzpkY1M21sd4V/e6vhmPFZF1+bNoqQS1K1x0qfO+osZIY16tL8DyI8qBxen3WiovGe
+	 ZA6XCg5LSOkQR3dbd/jqIs1+zecW3HvC7jVmVkNdWVv/UP8aH3MP6m9ZgJDXROR1kqvA2
+	 DysEQMl2Gx3xTcJut4ZqbqceVol/0qPh9LvnK2pFpn6pNPumC/qye/+9XpOXGQDL8YQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=linux.spacemit.com;
+	spf=none smtp.mailfrom=linux.spacemit.com;
+	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=RaQUKgBG;
+	arc=none smtp.remote-ip=54.204.34.130
+Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1356D1F000DA;
-	Thu, 31 Dec 2026 09:11:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798708273;
-	bh=nQ8FSMZ3wuHQ7o6Xzy8Bv7JoTRfZy509OLfbNxxb17Y=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=mt6OZgmBdMxJS3Ak3Tmj9IDeDgxvn2yj1abqR1+2aFFfR7ng3bS9wastoI4Bhwc5a
-	 gJEx7NfQDDJ1BQhBdvHoWDPSFKWgZwp99Wy39ACVZew+fqHP9Lu/5shkcEBa12SolZ
-	 7U7CT+V2XKqQrzJ7ejMTL32Tf52Ps699Cc3WYmkghgbI0dFXyEQte7x3/yW6ir69iK
-	 5kCCbmV/F8CXNdO2QvbxcK12PRvU0bjvNgUk5bnXPA7x4RfNlLCBnM+lMbqzVxbMj0
-	 wu+dVkUEFvIXpTCyEYUhfOb0VzEGNw4z96Dw4Hp4Pu5k6Z0WjfG6XlcXOG2AYlyre5
-	 xMGlU7MR2Nblg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8A28958E14;
-	Thu, 31 Dec 2026 09:11:09 +0000 (UTC)
-From: Zhang Yiming via B4 Relay <devnull+antioblivionis.gmail.com@kernel.org>
-Date: Thu, 31 Dec 2026 17:10:59 +0800
-Subject: [PATCH] Bluetooth: defer hci_release_dev() from bt_host_release()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F540606A688
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 09:12:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F540606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=RaQUKgBG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
+	s=mxsw2412; t=1798708357;
+	bh=gH9xLaNwOQB/2hRvTPAlOUFGJeDGeAxqtAq5yFF1J8c=;
+	h=From:Date:Subject:MIME-Version:Message-Id:To;
+	b=RaQUKgBG7pj4+BeQqHS3YjCP2ED6fuOOXQvesb5SGzXqgFMZCWzvdt22h82QKAFHY
+	 iZl4JzRoCfGBgvpe8RSwaP3V3dlqz4WkC0viJ3+GHrg67/KaokwlvNoU74MCx9CIDf
+	 9wpwf/ARTxr+zUMg/vSx6+TGT71mp8qc0A4/aaMQ=
+X-QQ-mid: zesmtpgz7t1798708355t4474f3b6
+X-QQ-Originating-IP: Hvfs2c9Iy0hmoJo7AHOEs44pzCAQaMyX3daXY189mUI=
+Received: from LT-LIANGBAIHUI.dc.com ( [120.237.158.181])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Thu, 31 Dec 2026 17:12:33 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 13183565530235466
+EX-QQ-RecipientCnt: 14
+From: Baihui Liang <liangbaihui@linux.spacemit.com>
+Date: Thu, 31 Dec 2026 17:12:28 +0800
+Subject: [PATCH v5] drm/imagination: re-check firmware idle state before
+ runtime suspend
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,314 +65,204 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-fix-hci-release-dev-workqueue-v1-1-51dd21a30721@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MywqDMBBG4VeRWXcgSSUWX0W6COa3Di1eJhgF8
- d0bXH6Lc05KUEGitjpJkSXJPBXYR0X9GKYPWGIxOeO8dU/Lgxw89sKKH0ICR2TeZ/2uGzawCfD
- NgDo24UXlsShKcP+793X9Afoj5vlvAAAA
-X-Change-ID: 20261231-fix-hci-release-dev-workqueue-0ae67fe4d7a8
-To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>, 
- Marcel Holtmann <marcel@holtmann.org>
-Cc: linux-bluetooth@vger.kernel.org, Marco Elver <elver@google.com>, 
- linux-kernel@vger.kernel.org, 
- Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>, 
- syzbot+9e95d1dea5e9b90e04ab@syzkaller.appspotmail.com
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798708267; l=11014;
- i=antioblivionis@gmail.com; h=from:subject:message-id;
- bh=2ib3vuf5Ms0VqZ9bQCEWGs81Dx55UaK/Dn3GibzPOkQ=;
- b=7n4l0Z7OGn1hiparl3KPQPmfFsZT5fFGhAfJlIcwD6VM7qBSL5hq1ZZGOnwAxL57ephlkwL/Q
- 2sIvCWgvha+CGO2MdgREBvcu7+eKX4g9x2Fgqif2RxfKUQPy8HjKzaT
-X-Developer-Key: i=antioblivionis@gmail.com; a=ed25519;
- pk=wJFKhGnwqqvfKVmH/5YLEVHDsfuZPHre0mOE/nI+w/k=
-X-Endpoint-Received: by B4 Relay for antioblivionis@gmail.com/default with
- auth_id=2060
-X-Original-From: Zhang Yiming <antioblivionis@gmail.com>
-Reply-To: antioblivionis@gmail.com
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261231-img-pm-autosuspend-v5-1-6220bba7b48f@linux.spacemit.com>
+X-B4-Tracking: v=1; b=H4sIAHscNmsC/33Ny27DIBAF0F+JWJcIBsyjq/5H1QWBIZmqfsjYV
+ qrI/16cLtKF09ld6c65N1ZwJCzs9XBjIy5UqO9qaF4OLF5Cd0ZOqWYGAowU4Dm1Zz60PMxTX+Y
+ yYJe4tRaSU1qabFl9HEbMdL2j7x+/ucynT4zTJm2NC5WpH7/vq4vcev8OLJJLDsY10mkRlMa3L
+ +rm67EMIWJL0zH2LduWFnhY9XYtqJYGa5zPJkP2Ty31xwK7a6lqqWAaRIDkT/DU0g8LhNq1dLV
+ SjsJZLb3DZtda1/UHzMwWILMBAAA=
+X-Change-ID: 20261029-img-pm-autosuspend-7772d83416f7
+To: Alessio Belle <alessio.belle@imgtec.com>, 
+ Luigi Santivetti <luigi.santivetti@imgtec.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, gye976@gmail.com, 
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>, Brajesh.Gupta@imgtec.com, 
+ Baihui Liang <liangbaihui@linux.spacemit.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798708354; l=6409;
+ i=liangbaihui@linux.spacemit.com; s=20261015; h=from:subject:message-id;
+ bh=dSn2JL3LwBd52AVCK+86JPwlFxSo2NTpMlvfPJ0/V7I=;
+ b=k41fN1SjxzdugUBPNJdbbUGQ0ctb2+lNHWURKPfIP1UARgvmpWG17j62p62pVPbhd2oQA126f
+ 5MWsZggeOqrB7b6M4IFd2WZd3JC7+gyQQaajTGVY1OxIAicsWsgc9SZ
+X-Developer-Key: i=liangbaihui@linux.spacemit.com; a=ed25519;
+ pk=L9Pa1YBHFuJrRPNu/FfSW/likBvv9j2dUrR3r+YyJ5M=
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrgz:qybglogicsvrgz6b-0
+X-QQ-XMAILINFO: MwpepRsOQ6lv426JpJZxrdN9RtvGo+W/nSxzTiWhhYyX7RRP3kcIDrsU
+	GNqF/Bq7WC4dKA4FZzT1MhlEmCxksyqbA+pY/1UswvOXzrXS2bSjY3qTeDnuaO56lhvOgj/
+	IL30YvTQn86QjwMj35/+inKdfBi7DlqkznKym5Hw09XR3WYlTmxKOv9rKUBKFCX2jBx5TJ6
+	3Kj2qmHfHBpKjZqLIZlWRSR6I1Mhm9t3w6xHINHg8ZIAv0BnSz8xeQ4dO3jiqfdXaCeYype
+	rkwcj/z14K/JrkvjW/Yiq6HMTxFSmBvPcEtppJwP0cIZL2DaZYNrxVpdCeKrkIkBgFY8B+2
+	AIltWsnr7qB6i8aUiw42DIM+ivk0xgudyGsTlO6aE10dsEerG7Dt10NKkIJntFv5Pk2WGK5
+	I3ryL6VEjCxCqNwVRZCseE/QqRquM6YPxlMtirgKdP/3UHwPecFVfVd1LZPFKglswyG3p+R
+	rS36r9Z1i9mwwFRpRk8FEC1rbm1UEZKTu+uysjJb7dL0lzcHtX/W8+Ia3ZaUO+Gwv83xE+P
+	VdmtpkUQDEVIECOyjK8wpHEHiQDiZvdZ58WMgCpNwOCw5KOihV3+cgX2fLMKlPranZmoh76
+	obGDfTBhExAHvYehMPBpqlsv0GqR0xnI46Ke6Jml7PxpUSo0lqLc/CusgbHpWEugo7BbT0b
+	nmGs8hvMzMVW+A+a/HCPP2vpYhQ+5ILMllsKeDgLNE1GaN1uw1iLOUTL0AcaDeRU8VKfC7J
+	fnOddqirwGercXc9sdQR5pHDFV5Rc0M0fMUaPWcR1Ps/J1WgfNS56V5u3dCeRM1TWQgICyd
+	yRDTCzW10dw5Ym3rGy2pdx7Hdk7wqtxWtOx42ERFQzd5avIiNdNVEHgeEmsIgBBA1lME80m
+	UX41cDiSypbWsRELsIBS+AAqFbfha7/HPuboeC+s4Se5myM2UNTGVa5wNlQhFurOTHGwJTJ
+	OwovOkQQD2e+loZBqATOpmUu+nromTwRXFr1VJyuQlyL27z9qZqXNNfPRH1TLtjtfC1ujSR
+	FflhvY8nJFtirA/xd35582OoFQYwSajT8AHeKM+VfQMF4PA40rQ9n7ZisBPmw+WxCl0OZ/i
+	H9+IJ0NJ2pS5QZIqMp9lQvjZW6AwAWcKg==
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+X-QQ-RECHKSPAM: 0
 
-From: Zhang Yiming <antioblivionis@gmail.com>
+pvr_power_device_idle() rejects runtime suspend while the firmware
+hasn't reached ROGUE_FWIF_POW_IDLE. The PM core doesn't reschedule
+idle notification after rejection, so no further pm_runtime_put()
+arrives on an idle GPU and the device stays powered indefinitely.
 
-When a registered hci_dev is unregistered via hci_unregister_dev(), its
-final teardown is deferred to bt_host_release() -> hci_release_dev()
-once all references to hdev->dev are dropped.
+Move the idle check into pvr_power_device_suspend() and return -EBUSY
+after pm_runtime_mark_last_busy() so the PM core reschedules the
+autosuspend timer and retries until the firmware is idle.
 
-However, lingering objects can hold the final reference to hdev (either
-directly or via hci_conn / l2cap_conn / l2cap_chan) past
-hci_unregister_dev() and drop it while holding locks that sit below
-hdev->workqueue and hdev->lock in the Bluetooth lock hierarchy:
+Skip the firmware-idle check during removal so the existing synchronous
+pm_runtime_suspend() can still request forced firmware idle. This
+preserves the runtime PM usage-count check and the DRM unplug guard.
 
-  - L2CAP sockets: commit b66774b48dd9 ("Bluetooth: L2CAP: Fix UAF in
-    channel timeout by holding conn ref") made l2cap_chan_destroy() call
-    l2cap_conn_put(chan->conn), so l2cap_chan_put() under sk_lock or
-    chan->lock (e.g. l2cap_sock_release() -> l2cap_sock_cleanup_listen(),
-    l2cap_sock_shutdown(), __l2cap_sock_kill()) can drop the final hdev
-    reference.
-  - Other Bluetooth paths holding socket or session locks while dropping
-    hdev or l2cap_conn references (e.g. sco_sock_setsockopt(),
-    iso_sock_rebind_bc(), hci_sock_bind(), bnep_add_connection(); note
-    that 6lowpan previously hit the same pattern under rtnl_lock and
-    worked around it in commit 9707a015fe8f ("Bluetooth: 6lowpan: fix
-    cyclic locking warning on netdev unregister")).
-
-Running hci_release_dev() synchronously from bt_host_release() invokes
-destroy_workqueue(hdev->workqueue), destroy_workqueue(hdev->req_workqueue),
-hci_dev_lock(hdev), and debugfs_remove_recursive(hdev->debugfs),
-inverting the established lock order
-(hdev->workqueue -> hdev->lock -> conn->lock -> chan->lock -> sk_lock)
-and triggering a lockdep circular locking dependency warning:
-
-  WARNING: possible circular locking dependency detected
-  ...
-  touch_wq_lockdep_map
-  __flush_workqueue
-  drain_workqueue
-  destroy_workqueue
-  hci_release_dev
-  bt_host_release
-  ...
-  l2cap_conn_free
-  l2cap_conn_put
-  l2cap_chan_destroy
-  l2cap_chan_put
-  l2cap_sock_cleanup_listen
-  l2cap_sock_release
-
-Defer hci_release_dev() and the trailing module_put(THIS_MODULE) to a
-dedicated unbound workqueue (hci_release_wq) when bt_host_release() is
-invoked for an unregistered hci_dev. Keep the module reference held
-until hci_release_dev() finishes, and destroy hci_release_wq in
-bt_sysfs_cleanup() before class_unregister() and debugfs teardown so
-module unload always waits for any running release worker to return.
-
-Because kobject_cleanup() frees hdev->dev.kobj.name immediately after
-bt_host_release() returns, store hdev->name inline in struct hci_dev
-instead of aliasing dev_name(&hdev->dev). This keeps hdev->name valid
-for the full lifetime of hdev, including msft_release() debug logging
-and any drained work items during deferred hci_release_dev().
-
-To preserve the existing synchronous teardown behavior in the common
-case where no lingering socket or connection outlives
-hci_unregister_dev() (immediate hciX IDA/debugfs reclamation and
-non-EBUSY rmmod right after driver teardown), flush hci_release_wq at
-the end of hci_free_dev() when HCI_UNREGISTER was set. Because
-hci_free_dev() already executed hci_release_dev() synchronously in the
-common case and all hdev->workqueue instances share a single lockdep
-class, flushing hci_release_wq from hci_free_dev() preserves existing
-lock ordering; using WQ_UNBOUND allows release work for different
-devices to execute concurrently while flush_workqueue() waits for
-currently queued release work to complete.
-
-Tested on x86_64 QEMU with vhci (no physical Bluetooth hardware):
-  - Clean SMP kernel (PREEMPT, DEBUG_PREEMPT, SLUB_DEBUG,
-    DEBUG_PAGEALLOC, DEBUG_MUTEXES, DEBUG_SPINLOCK, DEBUG_ATOMIC_SLEEP,
-    PROVE_RCU, DEBUG_OBJECTS_WORK, DEBUG_OBJECTS_RCU_HEAD, PROVE_LOCKING,
-    KASAN, DEBUG_KMEMLEAK, FTRACE, BT_SELFTEST, BT_MSFTEXT,
-    DYNAMIC_DEBUG): 10/10 immediate hci0 reuse checks and 129 iterations
-    of the syzbot reproducer passed with 0 warnings/leaks (clean runs
-    did not hit the narrow L2CAP race window).
-  - Clean UP kernel (CONFIG_SMP=n, PREEMPT_LAZY, BT_MSFTEXT,
-    DYNAMIC_DEBUG, PROVE_LOCKING, KASAN, DEBUG_KMEMLEAK): 10/10
-    immediate hci0 reuse checks and 984 reproducer iterations passed
-    with 0 warnings/leaks.
-  - Local widened-race probe (temporary msleep(300) before
-    l2cap_chan_put() in l2cap_sock_cleanup_listen(), not included in
-    this patch): unpatched mainline reproduced the exact lockdep warning
-    in iteration 1; with this patch, ftrace confirmed 46 direct hits
-    across 51 iterations through l2cap_sock_cleanup_listen ->
-    bt_host_release -> hci_release_dev_work -> hci_release_dev with 0
-    lockdep/KASAN/kmemleak reports.
-  - Modular build (CONFIG_BT=m + CONFIG_BT_HCIVHCI=m, BT_MSFTEXT,
-    DYNAMIC_DEBUG, PROVE_LOCKING, KASAN, DEBUG_KMEMLEAK, FTRACE) with a
-    lingering bound HCI socket: rmmod bluetooth returned EAGAIN while
-    pinned, 2 rounds ftrace-verified hci_sock_release -> bt_host_release
-    -> hci_release_dev_work -> hci_release_dev, and 3 concurrent
-    close(hci_sk) vs rmmod bluetooth rounds passed with 0 leaks.
-  - Build/static checks (0 warnings): full x86_64 bzImage builds
-    (allnoconfig, BT=n, BT=y, SMP=n, BT=m + modules), KCFLAGS=-W and
-    checkstack (0 functions >= 100 bytes) on modified objects, GCC W=1
-    object compiles (allmodconfig including btintel_pcie.o and
-    btusb_main.o, PM=n, INET=n, SYSFS=n), and Clang 21.1.8 LLVM=1 W=1
-    object compiles (x86_64, 32-bit i386, 64-bit big-endian powerpc).
-    Not run: sparse C=1 (distro sparse 0.6.4 lacks __typeof_unqual__),
-    CONFIG_WARN_CONTEXT_ANALYSIS (requires Clang >= 23), fault
-    injection, and linux-next.
-
-Reported-by: syzbot+9e95d1dea5e9b90e04ab@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=9e95d1dea5e9b90e04ab
-Fixes: b66774b48dd9 ("Bluetooth: L2CAP: Fix UAF in channel timeout by holding conn ref")
-Fixes: 58ce6d5b271a ("Bluetooth: defer cleanup of resources in hci_unregister_dev()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhang Yiming <antioblivionis@gmail.com>
+Fixes: 727538a4bbff ("drm/imagination: Implement power management")
+Signed-off-by: Baihui Liang <liangbaihui@linux.spacemit.com>
 ---
- include/net/bluetooth/hci_core.h |  4 +++-
- net/bluetooth/hci_core.c         | 11 ++++++++-
- net/bluetooth/hci_sysfs.c        | 49 ++++++++++++++++++++++++++++++++++++----
- 3 files changed, 57 insertions(+), 7 deletions(-)
+Changes in v5:
+- Keep pvr_remove() on the runtime-PM path; skip only the firmware idle
+  check during removal.
+- Check drm_dev_enter() before the firmware idle state to avoid retrying
+  autosuspend after the device has been unplugged.
+- Link to v4: https://patch.msgid.link/20261203-img-pm-autosuspend-v4-1-dfc0874198e5@linux.spacemit.com
 
-diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
-index c3acafaaeb7f..1ecc709a15f2 100644
---- a/include/net/bluetooth/hci_core.h
-+++ b/include/net/bluetooth/hci_core.h
-@@ -357,7 +357,7 @@ struct hci_dev {
+Tested on SpacemiT K3 (PowerVR Rogue BXM-4-64) by running vulkaninfo
+repeatedly in a loop. Without this change the device intermittently
+stayed runtime-active after the last user went away, because the
+firmware had not yet reached ROGUE_FWIF_POW_IDLE when the idle check
+ran. With the change the device reliably suspends.
+
+Changes in v4:
+- Inline pvr_power_device_shutdown() into pvr_remove() and drop the
+  interface; move drm_dev_enter() into pvr_power_device_off().
+- Destroy the job and free-list ID arrays after pvr_device_fini(), so
+  they outlive the IRQ handler when power-off fails.
+- Guard the fwif_sysdata access in pvr_power_is_idle() with initialised.
+- Add the missing Fixes tag and the K3 reproduction steps.
+- Link to v3: https://patch.msgid.link/20261127-img-pm-autosuspend-v3-1-3a65ee22d9b2@linux.spacemit.com
+
+Changes in v3:
+- Factor the shared power-off sequence out of the runtime suspend callback.
+- On driver removal, disable runtime PM and bypass the firmware idle check.
+  Power off the GPU before destroying the job and free-list ID arrays.
+- Link to v2: https://patch.msgid.link/20261111-img-pm-autosuspend-v2-1-427689f6f2f9@linux.spacemit.com
+
+Changes in v2:
+- Move the pvr_power_is_idle() check into pvr_power_device_suspend()
+  and return -EBUSY after pm_runtime_mark_last_busy().
+- Drop pvr_power_device_idle() and pass NULL in RUNTIME_PM_OPS().
+- Link to v1: https://patch.msgid.link/20261029-img-pm-autosuspend-v1-1-26851840a34e@linux.spacemit.com
+---
+ drivers/gpu/drm/imagination/pvr_device.h |  3 +++
+ drivers/gpu/drm/imagination/pvr_drv.c    |  3 ++-
+ drivers/gpu/drm/imagination/pvr_power.c  | 24 ++++++++++++++----------
+ drivers/gpu/drm/imagination/pvr_power.h  |  1 -
+ 4 files changed, 19 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/gpu/drm/imagination/pvr_device.h b/drivers/gpu/drm/imagination/pvr_device.h
+index d51c57cf933..f0a1a197174 100644
+--- a/drivers/gpu/drm/imagination/pvr_device.h
++++ b/drivers/gpu/drm/imagination/pvr_device.h
+@@ -315,6 +315,9 @@ struct pvr_device {
+ 	 */
+ 	bool lost;
  
- 	struct ida	unset_handle_ida;
- 
--	const char	*name;
-+	char		name[16];
- 	unsigned long	flags;
- 	__u16		id;
- 	__u8		bus;
-@@ -513,6 +513,7 @@ struct hci_dev {
- 	struct delayed_work	power_off;
- 	struct work_struct	error_reset;
- 	struct work_struct	cmd_sync_work;
-+	struct work_struct	release_work;
- 	struct list_head	cmd_sync_work_list;
- 	struct mutex		cmd_sync_work_lock;
- 	struct mutex		unregister_lock;
-@@ -2039,6 +2040,7 @@ int hci_get_adv_monitor_offload_ext(struct hci_dev *hdev);
- void hci_event_packet(struct hci_dev *hdev, struct sk_buff *skb);
- 
- void hci_init_sysfs(struct hci_dev *hdev);
-+void hci_flush_release_wq(void);
- void hci_conn_init_sysfs(struct hci_conn *conn);
- void hci_conn_add_sysfs(struct hci_conn *conn);
- void hci_conn_del_sysfs(struct hci_conn *conn);
-diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
-index 024960e9af66..97faad83f4e9 100644
---- a/net/bluetooth/hci_core.c
-+++ b/net/bluetooth/hci_core.c
-@@ -28,6 +28,7 @@
- #include <linux/crypto.h>
- #include <linux/kcov.h>
- #include <linux/property.h>
-+#include <linux/string.h>
- #include <linux/suspend.h>
- #include <linux/wait.h>
- #include <linux/unaligned.h>
-@@ -2732,8 +2733,16 @@ EXPORT_SYMBOL(hci_alloc_dev_priv);
- /* Free HCI device */
- void hci_free_dev(struct hci_dev *hdev)
- {
-+	bool unreg = hci_dev_test_flag(hdev, HCI_UNREGISTER);
++	/** @removing: Skip the firmware idle check during device removal. */
++	bool removing;
 +
- 	/* will free via device release */
- 	put_device(&hdev->dev);
-+
-+	/* Preserve synchronous teardown for the common case where no lingering
-+	 * socket or connection outlives hci_unregister_dev().
-+	 */
-+	if (unreg)
-+		hci_flush_release_wq();
- }
- EXPORT_SYMBOL(hci_free_dev);
+ 	/**
+ 	 * @reset_sem: Reset semaphore.
+ 	 *
+diff --git a/drivers/gpu/drm/imagination/pvr_drv.c b/drivers/gpu/drm/imagination/pvr_drv.c
+index 5c965ef0274..a8204923a73 100644
+--- a/drivers/gpu/drm/imagination/pvr_drv.c
++++ b/drivers/gpu/drm/imagination/pvr_drv.c
+@@ -1475,6 +1475,7 @@ static void pvr_remove(struct platform_device *plat_dev)
+ 	xa_destroy(&pvr_dev->job_ids);
+ 	xa_destroy(&pvr_dev->free_list_ids);
  
-@@ -2755,7 +2764,7 @@ int hci_register_dev(struct hci_dev *hdev)
- 		return error;
- 	}
++	WRITE_ONCE(pvr_dev->removing, true);
+ 	pm_runtime_suspend(drm_dev->dev);
+ 	pvr_device_fini(pvr_dev);
+ 	drm_dev_unplug(drm_dev);
+@@ -1516,7 +1517,7 @@ static const struct of_device_id dt_match[] = {
+ MODULE_DEVICE_TABLE(of, dt_match);
  
--	hdev->name = dev_name(&hdev->dev);
-+	strscpy(hdev->name, dev_name(&hdev->dev), sizeof(hdev->name));
- 	hdev->id = id;
+ static const struct dev_pm_ops pvr_pm_ops = {
+-	RUNTIME_PM_OPS(pvr_power_device_suspend, pvr_power_device_resume, pvr_power_device_idle)
++	RUNTIME_PM_OPS(pvr_power_device_suspend, pvr_power_device_resume, NULL)
+ };
  
- 	BT_DBG("%p name %s bus %d", hdev, hdev->name, hdev->bus);
-diff --git a/net/bluetooth/hci_sysfs.c b/net/bluetooth/hci_sysfs.c
-index c2065abf753e..632837a7792a 100644
---- a/net/bluetooth/hci_sysfs.c
-+++ b/net/bluetooth/hci_sysfs.c
-@@ -1,7 +1,10 @@
- // SPDX-License-Identifier: GPL-2.0
- /* Bluetooth HCI driver model support. */
+ static struct platform_driver pvr_driver = {
+diff --git a/drivers/gpu/drm/imagination/pvr_power.c b/drivers/gpu/drm/imagination/pvr_power.c
+index eb4b6ecdf4f..51f5a40fccd 100644
+--- a/drivers/gpu/drm/imagination/pvr_power.c
++++ b/drivers/gpu/drm/imagination/pvr_power.c
+@@ -378,6 +378,20 @@ pvr_power_device_suspend(struct device *dev)
+ 	if (!drm_dev_enter(drm_dev, &idx))
+ 		return -EIO;
  
-+#include <linux/container_of.h>
-+#include <linux/errno.h>
- #include <linux/module.h>
-+#include <linux/workqueue.h>
- 
- #include <net/bluetooth/bluetooth.h>
- #include <net/bluetooth/hci_core.h>
-@@ -92,16 +95,38 @@ void hci_conn_del_sysfs(struct hci_conn *conn)
- 	device_unregister(&conn->dev);
- }
- 
-+static struct workqueue_struct *hci_release_wq;
-+
-+static void hci_release_dev_work(struct work_struct *work)
-+{
-+	struct hci_dev *hdev = container_of(work, struct hci_dev, release_work);
-+
-+	hci_release_dev(hdev);
-+	module_put(THIS_MODULE);
-+}
-+
-+void hci_flush_release_wq(void)
-+{
-+	flush_workqueue(hci_release_wq);
-+}
-+
- static void bt_host_release(struct device *dev)
- {
- 	struct hci_dev *hdev = to_hci_dev(dev);
- 
- 	if (hci_dev_test_flag(hdev, HCI_UNREGISTER)) {
--		hci_release_dev(hdev);
--	} else {
--		cleanup_srcu_struct(&hdev->srcu);
--		kfree(hdev);
-+		/* Defer hci_release_dev() because put_device() on a lingering
-+		 * hci_dev may be invoked under socket/channel/connection/rtnl
-+		 * locks that sit below hdev->workqueue and hdev->lock in the
-+		 * lock hierarchy. Keep the module reference until the worker
-+		 * completes; bt_sysfs_cleanup() drains hci_release_wq on exit.
++	/* Removal must still be able to request a forced firmware idle. */
++	if (!READ_ONCE(pvr_dev->removing) && READ_ONCE(pvr_dev->fw_dev.initialised) &&
++	    !pvr_power_is_idle(pvr_dev)) {
++		/*
++		 * The firmware has not drained the GPU yet. Refresh last_busy so
++		 * the PM core reschedules the autosuspend and retries this callback
++		 * until the firmware becomes idle.
 +		 */
-+		queue_work(hci_release_wq, &hdev->release_work);
-+		return;
- 	}
++		pm_runtime_mark_last_busy(dev);
++		drm_dev_exit(idx);
 +
-+	cleanup_srcu_struct(&hdev->srcu);
-+	kfree(hdev);
- 	module_put(THIS_MODULE);
- }
- 
-@@ -136,16 +161,30 @@ void hci_init_sysfs(struct hci_dev *hdev)
- 	dev->type = &bt_host;
- 	dev->class = &bt_class;
- 
-+	INIT_WORK(&hdev->release_work, hci_release_dev_work);
- 	__module_get(THIS_MODULE);
- 	device_initialize(dev);
- }
- 
- int __init bt_sysfs_init(void)
- {
--	return class_register(&bt_class);
-+	int err;
-+
-+	hci_release_wq = alloc_workqueue("hci_release", WQ_UNBOUND, 0);
-+	if (!hci_release_wq)
-+		return -ENOMEM;
-+
-+	err = class_register(&bt_class);
-+	if (err) {
-+		destroy_workqueue(hci_release_wq);
-+		return err;
++		return -EBUSY;
 +	}
 +
-+	return 0;
+ 	if (READ_ONCE(pvr_dev->fw_dev.initialised)) {
+ 		err = pvr_power_fw_disable(pvr_dev, false, true);
+ 		if (err)
+@@ -427,16 +441,6 @@ pvr_power_device_resume(struct device *dev)
+ 	return err;
  }
  
- void bt_sysfs_cleanup(void)
+-int
+-pvr_power_device_idle(struct device *dev)
+-{
+-	struct platform_device *plat_dev = to_platform_device(dev);
+-	struct drm_device *drm_dev = platform_get_drvdata(plat_dev);
+-	struct pvr_device *pvr_dev = to_pvr_device(drm_dev);
+-
+-	return pvr_power_is_idle(pvr_dev) ? 0 : -EBUSY;
+-}
+-
+ static int
+ pvr_power_clear_error(struct pvr_device *pvr_dev)
  {
-+	destroy_workqueue(hci_release_wq);
- 	class_unregister(&bt_class);
- }
+diff --git a/drivers/gpu/drm/imagination/pvr_power.h b/drivers/gpu/drm/imagination/pvr_power.h
+index c34252bda07..7d8df45c7b1 100644
+--- a/drivers/gpu/drm/imagination/pvr_power.h
++++ b/drivers/gpu/drm/imagination/pvr_power.h
+@@ -18,7 +18,6 @@ bool pvr_power_is_idle(struct pvr_device *pvr_dev);
+ 
+ int pvr_power_device_suspend(struct device *dev);
+ int pvr_power_device_resume(struct device *dev);
+-int pvr_power_device_idle(struct device *dev);
+ 
+ int pvr_power_reset(struct pvr_device *pvr_dev, bool hard_reset);
+ 
 
 ---
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
-change-id: 20261231-fix-hci-release-dev-workqueue-0ae67fe4d7a8
+base-commit: 067c5c24cef23d913b67eaaf71ae67e7169a6620
+change-id: 20261029-img-pm-autosuspend-7772d83416f7
 
 Best regards,
--- 
-Zhang Yiming <antioblivionis@gmail.com>
-
+--  
+Baihui Liang <liangbaihui@linux.spacemit.com>
 
