@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.237
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798720929;
-	b=M/WKofoWxKxVPDOpRN0cNJNffH4NEdY+EqzJMKptYXxAe/pLdD0/yiCRzn/Vdfu3oCXZ
-	 w+newqIvs1ZQXyQDv5vx70JOsx8nqD6njTsAF4OLD9sQpI26KJ/ScwuP5ooSOsFq2eADs
-	 ROS0EG0Fax/UXI2nfV7/GWOHw0C/Y/1gbW8hMSecCHCALrm5mfnyXIKwbH3xswkEQ8kIs
-	 JCkFqZJ5IcNePdzJlY8FSxwtnmF2ZK4Mkb08qIlKqd7qr1gkeqUoyeMHFGSTJHLGHr97v
-	 4cjf7BWE3/KV0nt8okWwE2LynIWBYSrzJ2fyG5u6BoeHqciC8Ai111zyZBobI3Z55Ug==
+	t=1798720935;
+	b=xml7fKNeUnYE6vimQyfziGIzeJWOP+fNv40NmmclAgcD0X/TgWUDCG3pspycmipJv3yO
+	 eIpSGlHMSI4Bf93cVVWI2+bkMHWyp8ns8gtQoChWq8TialblcYuIVS7YhwD6Nt6GTbwk7
+	 PmSH+ZjHJgwU0cbC5+xb467Nnn6kw2+7cBF94HCtc56inB5AQ/rG+8t9Fs+nP+8x6Hcjt
+	 MmusDIo3AkREm43x1kKbleF68GBgi6a7S0ip4gze2EGsampIEmIj0NBOhAp5IQUyX1Gr8
+	 nPyTbjGCHl9rcws1bc4pnh9hNS7pap2Hm1yQhIZ/v8HiERv92VS+DzVkqxuo0kKpCCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798720929;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Message-Id:References:In-Reply-To:Subject:Cc:To:From:
-	 Date;
-	bh=Vgt+s9YySMKTMhH9BlC1XRqznAY3yT2TN/7AxucTXxE=;
-	b=WcFB5DxvoSqZagDVK4uh5OjtcHz1pUDKWdz+pA0bDaSUh5b9tppjHdLsWPHoYfFDcvDq
-	 fjECcLRh7yR+drS6waytHb9ai9bkgF2QTR2pwJM+NqOkjBFNL/lUyrVBR/N8bzKfcGR6t
-	 VDIFQPco7v+j0ucrf5lpaLXPspoCWmDOhtJ96vCdC+d6JYi4+Y56PfhCRnNMZF7ITQ/nm
-	 Gy+7otn5Rbh1xfCWymCbCp7d0QC0c43yOXIQF+7pReYwr2IVWT707Uxvx7upIhnPro+lK
-	 hg+B906nzeT9uLrpM2E6bbOxTIKRaU4vafcdfEXsvv6zBn/+rpbe0HheWbxiO6akTiQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798720935;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=A4C0lMVqH+g7CpgOIDRQpom3FfV5TPkoUGlXRCaTILU=;
+	b=u5S+eMH80hSJf4gqZUmf69IPxLeFz+qfTdsLMbU1YKWf2MNlQygeI7TY1rZsj+L/F0cV
+	 ApXLJ8m6pagr3j8iifj9LzGhhESvLG+gfl1cohzquL2cVHfKefoaQwyb0oHMekpoHXWtw
+	 bkhkfO0VfWhQ7Ga/9Q3vQWXxvZqANzsvdm8wB07BnT6B+mlmcNoJykHMVZEk8Lba472Y4
+	 tf+rrM2Rout5qI6azceWSqKiPVBZAlbFMS4g6+jfewhwXcqkZUW7gCehHCCuguZGZcNfs
+	 aG+/kH97qfQOVjite5T48xKzaEjVKl1FFMq1DjF/WiMAnYUg1zFMkZvbSfW8f+r60Fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	arc=none smtp.remote-ip=95.215.58.237
-Received: from out-237.mta1.migadu.com (out-237.mta1.migadu.com [95.215.58.237])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LZigOAyc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DFEA606A68E
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 12:41:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DFEA606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Vgt+s9YySMKTMhH9BlC1XRqznAY3yT2TN/7AxucTXxE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798720916; v=1; x=1799325716;
- b=s2WD7q3wSb674a2/BZB7GAi5SE4M6XnyvrfLcpJnvyi2GMbpw7+nwFh/0QkJnq3clgGA2MC9
- 53elfx0Cr1d6qu+hoCkIzSVU03QkbpiUARH6iQXQEEgX0UJ1RKSbnV3o28k1mowKZNIwU6PpKiN
- P6oFqzq6UZJzyp/bnu6OW3xI=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 8a2613e8fbb03caf;
-	Thu, 31 Dec 2026 12:41:56 +0000
-X-Mizu-Trace-ID: 8a2613e8fbb03caf
-X-Migadu-Flow: FLOW_OUT
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E99E5606A683;
+	Thu, 31 Dec 2026 12:42:14 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LZigOAyc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D10B1F000DE;
+	Thu, 31 Dec 2026 12:42:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798720934;
+	bh=A4C0lMVqH+g7CpgOIDRQpom3FfV5TPkoUGlXRCaTILU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=LZigOAyc/28dxeRoX8igtvsEL6q59WaQB2idSwfH5D5mTxSqEhooDnDNGvexGTn8T
+	 60joc04bnqbRvI1dTcsv8ewG9mui8iREUWle8W83m6PZDs/5ynpHINGtrhz6kV1rAQ
+	 DePks1qSmmC8Y2SkSarhqLzNrplzjqp8/6bV8hoc0xLG6p/VwrKdvne8AF/cZABSc/
+	 Ijjm7ygumxsqqOlbo1qhMh6OoWI5kdtmWCygwcsp5BBumnP/8ZqI6mcbw/q7KpRgq0
+	 GKPes/zVrTzVLF8mKzb4V5f0iwNPTfokXEj5qMQnDg8Zw9j/j3ATuyKWj+minDSoD7
+	 8y4CgW829gPdw==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Jiri Olsa <jolsa@kernel.org>, Song Liu <song@kernel.org>, Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Yifan Zhang <yfzhang23@stu.pku.edu.cn>, Kees Cook <kees@kernel.org>, Menglong Dong <menglong8.dong@gmail.com>, linux-kernel@vger.kernel.org, bpf@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org
+Subject: [PATCH v3 24/26] docs: fprobe: Update shadow stack header size and nmissed description
+Date: Thu, 31 Dec 2026 21:42:08 +0900
+Message-ID: <20261231121228.93954-25-mhiramat@kernel.org>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261231121228.93954-1-mhiramat@kernel.org>
+References: <20261231121228.93954-1-mhiramat@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,45 +57,59 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Message-Id: <DNYXCLFVFOVK.2KFC5WYTV6FPS@alps1.migadu.com>
-References: <sashiko-outbox-293918@kernel.org>
-In-Reply-To: <sashiko-outbox-293918@kernel.org>
-Subject: Re: [PATCH v2 3/4] spmi: Add a GPIO bus controller
-Cc: <linux-arm-msm@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <robh@kernel.org>, <conor+dt@kernel.org>, "Stephen Boyd"
- <sboyd@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "David Collins"
- <david.collins@oss.qualcomm.com>, <linux-kernel@vger.kernel.org>,
- <trijalsaha2012@gmail.com>
-To: <sashiko-reviews@lists.linux.dev>
-From: "Luka Gejak" <luka.gejak@linux.dev>
-Date: Thu, 31 Dec 2026 12:41:56 +0000
+Content-Transfer-Encoding: 8bit
 
-On 12/31/2026 01:21 PM, sashiko-bot@kernel.org wrote:
-> Does spmi_gpio_bus_park() release SDATA too early?
+Update Documentation/trace/fprobe.rst to reflect the 64-bit shadow
+stack header size and current nmissed semantics (shadow stack
+reservation failure and FPROBE_FL_KPROBE_SHARED skips), dropping the
+obsolete reference to fprobe::ops::flags.
 
-Google's SPMI driver [1] also releases SDATA just before pulling SCLK
-low. I couldn't verify whether the specification requires SDATA to
-remain driven low through the falling edge, so I'd prefer to leave
-that as is unless there is a reason to change it.
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+---
+ Documentation/trace/fprobe.rst | 19 ++++++-------------
+ 1 file changed, 6 insertions(+), 13 deletions(-)
 
-[ ... ]
+diff --git a/Documentation/trace/fprobe.rst b/Documentation/trace/fprobe.rst
+index 72e0fd9e1808..acf96ad9e2e9 100644
+--- a/Documentation/trace/fprobe.rst
++++ b/Documentation/trace/fprobe.rst
+@@ -138,7 +138,7 @@ Since the entry data is passed via per-task stack and it has limited size,
+ the entry data size per probe is limited to `15 * sizeof(long)`. You also need
+ to take care that the different fprobes are probing on the same function, this
+ limit becomes smaller. The entry data size is aligned to `sizeof(long)` and
+-each fprobe which has exit handler uses a `sizeof(long)` space on the stack,
++each fprobe which has exit handler uses a `sizeof(u64)` header on the stack,
+ you should keep the number of fprobes on the same function as small as
+ possible.
+ 
+@@ -179,20 +179,13 @@ The `fprobe` data structure has `fprobe::nmissed` counter field as same as
+ kprobes.
+ This counter counts up when;
+ 
+- - fprobe fails to take ftrace_recursion lock. This usually means that a function
+-   which is traced by other ftrace users is called from the entry_handler.
++ - fprobe fails to reserve or fit data on the per-task shadow stack for
++   the function exit.
+ 
+- - fprobe fails to setup the function exit because of failing to allocate the
+-   data buffer from the per-task shadow stack.
++ - fprobe with `FPROBE_FL_KPROBE_SHARED` skips entry or exit execution
++   because another kprobe handler is already running on the current CPU.
+ 
+-The `fprobe::nmissed` field counts up in both cases. Therefore, the former
+-skips both of entry and exit callback and the latter skips the exit
+-callback, but in both case the counter will increase by 1.
+-
+-Note that if you set the FTRACE_OPS_FL_RECURSION and/or FTRACE_OPS_FL_RCU to
+-`fprobe::ops::flags` (ftrace_ops::flags) when registering the fprobe, this
+-counter may not work correctly, because ftrace skips the fprobe function which
+-increase the counter.
++In both cases the counter increases by 1.
+ 
+ 
+ Functions and structures
+-- 
+2.53.0
 
-> Is the 16-bit address byte order reversed here for extended long commands=
-?
-
-I think the address order is correct. Google's driver sends the upper
-byte first for both reads and writes. For example, the S5910 driver [2]
-reads register 0x020e to check the low power mode. Swapping the bytes
-would give 0x0e02, outside the range the driver allows.
-
-[1] https://android.googlesource.com/kernel/google-modules/soc/gs/+/refs/ta=
-gs/android-16.0.0_r0.3/drivers/spmi/spmi_bit_bang.c
-[2] https://android.googlesource.com/kernel/google-modules/soc/gs/+/refs/ta=
-gs/android-16.0.0_r0.3/drivers/misc/s5910/s5910.c
-
-Best regards,
-Luka Gejak
