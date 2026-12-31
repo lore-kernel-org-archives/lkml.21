@@ -1,95 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798700660;
-	b=a4JMQqNk5CkK64wXQCao31KJExPdMBilZKwwpKZ2KMFtAz1Z4eMJPeh+1O6j1mWjrZtn
-	 Lz/+7IGp210JFz841NxEuFUOW7AwxrrZe2iG6xOCrGNUme40rmW37oSOk8dihIqLnO0Gr
-	 LVF462BWpupFArTPozF3MvP/w1QFXesDA97Hhpux6nN0BDlbdmLSBb2OT3cSSFe4zTrjo
-	 0fXkBi0K8MP4sgjoPz/oAI9r7/0U0eE1IaTTUgElFkD6SFHUp/hLgwvB1BhvIlr3OI93p
-	 8KS9jOJshZ8Wsb1Cy37140/JKJcpaBZjPyNDxeYSxq/Sgsj3+je1wZKZTjoST7FfBMg==
+	t=1798700857;
+	b=oLsnyu/icWCJt9dnX1u3kR8zd+bOzrtc03ZVnmTjSTblWwOX3VwLBF8AM20GfPZ4Fsfb
+	 k9GYNXBuRQ/6TATO/I73tckEUw42ph/ZWcAJKqes7w+ap2/tAufn8owy7+LcVE+X1Lx4s
+	 0yi8gF4+7iyegMKZXuSWjtuYTF4pUhSPNYZTa4g2PqrcHEfg8uFsGYWOpdkRovgT6yieJ
+	 UhrenMDRhUJ3ubfTDiZtKWRld0msiaCn3/b9aZu25IBW9n8pb/1A3autPIDsKpUgQEl+G
+	 drW6kQQcgerKeGaVzQtdtL81D9b//8F2PJ2nsidJeXtUbRblHi/7ghDNXQzOkrYip0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798700660;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=E9lYYlReC749vYWbke6znopvD4SoZWcphKtcfWhwcxA=;
-	b=ak+/lObU420fXDnSj8wbphSht5O67PC01zVyRmbd3YqgfH0NMlBXVQC1nYTbcnuXT8Eq
-	 LmahfmTqDXYY/mhOpaLY7Ot7NYSQFEp+fq1ffmnuOx5iH5pkc0g2ZpZuGybvkFN/j95zG
-	 uupmAWZHSYby3YRKEQLap5OEAVshiBwbifQ621FWoVbOj7F0LzZBK46RWGtR6oeHz52mW
-	 yAqWzmYCl/VFAHavHWHSdG9/rO37DlBoB7aN+rC0Ojhz3+M4vscvv/QfMm7MUGD9kAQS6
-	 Aba8iYkE7DpUyc+f8cbsM8udIBBTbNc7mlfGVBHQ2hI7zyR7SfaOhIzT36mkubfW0VQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798700857;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=UBNeP5+5riDOJe51ICgYd6UetA75wVORAEjpeExD17w=;
+	b=W2bEj2QrPRVIiFBGYFCqEmJzXoUsesvwCPiTA9d5FGjJxUlk9XIwM3VU+hkIjCBgvPjz
+	 hOIvW6nz9ABFTT7QnlB7JDVwJHilaeqwal/b//l+sOwa42cKV4h9juccO7QtagQegIRbv
+	 4Qp2c1/DGjeC8Q5U69z70TYlVLIAIXFAXRfLO8r/7+pBambjq8Q1p81bIBV8W1w8mXZeO
+	 s3Xj9lngrguIY2vdFZlnHZ5OnSJ2Nyzhaj7OiOfqaosqu7VWfHEjlKUji+4Syd9gfv8X8
+	 hHALz0ZMZVMdCpoUCXeRKt/wAcEocrFhxLUT4TFpDP8jIDcA2KrOQE81439PkgBl4cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MrTBpaBD;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8D67606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 07:04:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8D67606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=RBXLISxE;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E53F5606A31F;
+	Thu, 31 Dec 2026 07:07:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E53F5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MrTBpaBD
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f59f770a06so44761055ad.1
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 23:04:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798700659; x=1799305459; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=E9lYYlReC749vYWbke6znopvD4SoZWcphKtcfWhwcxA=;
-        b=MrTBpaBDdKc4cnQwXy9fN82VrR5WQmgbEyfDiBIGBJtZQ12lG/SUkXcd/n46SJhmq5
-         iyuhCdka2iF5IMfw1wbD7K81eVfB5lRjQOlhTGue7Plj9y91EFJ5Ss7bxt+VzMk2yOhy
-         a4hnS7NUNY1FGnKnMY5tID+kN4hPedIA65EpDb8OGU57k8m8kvAiQ5XFRIcOsmC2sQ9S
-         ueNyhi6SVgVRcvAflCMP0KPWRU7Ty1F75iqCUSKE5z50caQyDgLzEX84SPVmFwmyyTxE
-         uIUSh58lbpgXIcCMe3vv7n7nhVmd+H2IW/Kkx0IFwjZhbOsDLZpsXTfQB7i6MgnJGrny
-         Q3RA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798700659; x=1799305459;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=E9lYYlReC749vYWbke6znopvD4SoZWcphKtcfWhwcxA=;
-        b=Gqr5t+zIltE4qmHKE7m3U+tVJNIfb0w4tas/XJrWI0T6EEzuWw33elF9tvGCLL3/tH
-         HoMfT6CYvdxxgEiduStkaezSUVoSdRPgrkFvu9F2R3UIKx0Lxy6y4BnsJqg03j450HBN
-         oxt9OS/tud3pcEBVHS4vNN1h22Q61oX+QqKUoDB5u2Q8DPyZhv62oF7/3EgU//ETiYkj
-         b3vj/GNMtDjdj7kZKscLOGYDGmuyu1lgBqAQsdzFyH2Z/p3eAdQ45PjYizNEBS8+zTpy
-         po6eiVrmC+Urwr9sgidGy3CowJ0cFK4uDecFbParUxa+xM9fxriUk+ps7WZcpudap0QK
-         d0BQ==
-X-Forwarded-Encrypted: i=1; AL+hErEJnymN9/QlQwfJ31ICY/O1Ag2q3Kf7pXCSOhqC9DyKmpWVtgYTg5/O6/bdCn2cIrcyUJ3PDZYPpwBb1dM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEe0l2s1J4mHObE0zMHva+oKYQpoA4zTAJx+gjV0eFMXqIKV5sl
-	CQAgm2BnGiyRgReKzBu6lk4HKr9blcarLbplinp+qHKF8yO1HxfR5gfk
-X-Gm-Gg: AZFdTZd0sLWtv5eXz7Z/3B4tSg6G3lu51Pwa9Hr6R6miCkBXL9BGVI2F+LtON5kW/iJ
-	nuHIU4F3JIkjjChp8c3vxenceshg2GswNnCD2nHdtFPOPQIpfEfD3rOcwNECa+PWM7fh5dZsjjM
-	esBHAJ18YYJc9VaIg2FxcaiNVDgmPBjT4mFPJVWMQDoW7uSwvtYEXHwajDbrvMZJubYpSlkfJIV
-	y+hPksOFeV3tX9oJVA59brsf6lVy+9sTvLzMJS6bzr7+euXN4+VVSbnV/ATSF9Ei4m2LF7ogkHk
-	mHaTsxLZQQr/1cVs+jmyPQRyfFmcg08ZeegFqNxV6ClVjPLWXOCYrIGehyOwetJ9KNb7dcJTC4m
-	WQWBud6hoyMEVBJsPWXYHnNTOUprIwaJlg6Dkzr2S17A1IHqTMObHjXZ/Wh1ikxwdKeJueT24xI
-	zeTCIfMtRWjYE6DK/z7WlLqIbUC7wZEuxbXTBXgAvRNvsDCBijLVNe+13FL6ZY20hDwlz75w86J
-	kpwf9ltdVSsGGoTBYzvlolThns9ENMJg0XXCJQnQRuzbS0iZ+doBPvVwqk2IblSKT29DeF5ubD3
-	PsmAs3KTcL2SAqhnz44G1DFoLOC7CsG+IYiRg3ZNzbWPVt9BpZ1ErDH2gGXphI7NNyd9dF3Hmkx
-	MyrTTMQlDnQrW24y9j5JqErX5KQO+lq3WexxTkrnHml4DIYGZYYIqfs3TOoJxOhdDhQzJzsUbAR
-	8O
-X-Received: by 2002:a17:903:94b:b0:2f7:672d:bc79 with SMTP id d9443c01a7336-2f77210e773mr199350645ad.15.1798700659198;
-        Wed, 30 Dec 2026 23:04:19 -0800 (PST)
-Received: from smallcat ([140.116.191.65])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7c6e22920sm125697545ad.22.2026.12.30.23.04.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 23:04:18 -0800 (PST)
-From: Chih-Chun Tsai <noiroao@gmail.com>
-To: Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>
-Cc: Jan Kara <jack@suse.cz>,
-	Nikolai Dokutovich <ndokutovich@gmail.com>,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ufs: fail a lookup at the first bad directory page
-Date: Thu, 31 Dec 2026 15:04:13 +0800
-Message-ID: <20261231070413.1550085-1-noiroao@gmail.com>
-X-Mailer: git-send-email 2.56.1.windows.2
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=RBXLISxE
+Received: from [10.26.7.43] (unknown [4.213.232.16])
+	by linux.microsoft.com (Postfix) with ESMTPSA id AEAAE20B7167;
+	Wed, 30 Dec 2026 23:07:26 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com AEAAE20B7167
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1798700851;
+	bh=UBNeP5+5riDOJe51ICgYd6UetA75wVORAEjpeExD17w=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=RBXLISxE22n1sPnbKAn/geRCzaKpFHx8EGr/HROgOIGN69IphYIsXJXxuOVFoUzvw
+	 WQLOCCNktwkUw8tVAhO4EiQ1OC1isGXZdF5u7rINAKzumx+4f5I35DrmO2AunSqKFU
+	 fn65sppspt8mCg64jc1umc7rMpq7+0x9Gg2Mg73I=
+Message-ID: <3b6d9cc2-1e44-4d2e-8616-477e4c6e435a@linux.microsoft.com>
+Date: Thu, 31 Dec 2026 12:37:29 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,231 +53,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v6] net: mana: Avoid waiting on dead HWC after device
+ reset
+To: Jakub Kicinski <kuba@kernel.org>
+Cc: haiyangz@microsoft.com, wei.liu@kernel.org, decui@microsoft.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ pabeni@redhat.com, kotaranov@microsoft.com, horms@kernel.org,
+ ernis@linux.microsoft.com, gargaditya@linux.microsoft.com,
+ mawasthi@linux.microsoft.com, kees+treewide@kernel.org,
+ schakrabarti@linux.microsoft.com, leitao@debian.org,
+ linux-hyperv@vger.kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-rdma@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261221092651.1743799-1-sahilchandna@linux.microsoft.com>
+ <20261229172046.33bc4dbf@kernel.org>
+Content-Language: en-US
+From: Sahil Chandna <sahilchandna@linux.microsoft.com>
+In-Reply-To: <20261229172046.33bc4dbf@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-ufs_find_entry() skips directory pages that cannot be read or fail
-ufs_check_folio() and goes on to the end of i_size.  i_size comes from
-the disk and nothing ties it to the blocks the directory has: with a
-size of 2^48 bytes a single lookup goes over 2^36 pages.  It holds the
-directory's i_rwsem meanwhile and does not react to SIGKILL.
-
-Stop at the first bad page and pass its error on to the callers, as
-ext2 does.  Until now they could not tell a name on a bad page from one
-that does not exist.  The price is the same as with ext2: a name on a
-good page gives an error as well if the lookup meets the bad page first.
-
-ufs_add_link() already fails at such a page, and ufs_empty_dir() since
-commit 08edfb34ee9c ("ufs: do not treat unreadable directory blocks as
-empty").
-
-Found with a coverage-guided fuzzer that mounts generated images in a
-virtual machine.  An AI coding assistant (Claude) traced the cause and
-wrote the patch and this text.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Chih-Chun Tsai <noiroao@gmail.com>
----
-
-Seen on mainline ec4bfec84a86; the four files are the same in linux-next
-as of 2026-12-29.  On the fuzzer's image a lookup was still running 60
-seconds after SIGKILL and had passed 74 GB of the directory by then.
-With the patch it ends at once with -EIO.
-
-In a UFS1 image with one directory block spoilt, a name that does not
-exist now gives -EIO instead of -ENOENT; 88 of its 300 names are found,
-212 without the patch.
-
-Four UFS1 images made by makefs (both byte orders, fragments of 512, 1024
-and 4096 bytes) and a UFS1 and a UFS2 image made by mkfs.ufs, with a
-directory of 300 long names, read back the same as their source.
-Creating, renaming and removing files in the makefs images and copying
-files into the mkfs.ufs ones works as before.  ufs_get_parent() (NFS
-export) was compiled, not run.
-
-"ufs: fix 32-bit truncation of directory page offsets" [1], on the list
-since 23 December, changes the same loop in ufs_find_entry().  It refuses
-a directory larger than s_maxbytes, and so the fuzzer's image.  With
-4096-byte blocks that limit is still 4 TiB, and up to there the lookup
-goes on over bad pages.  The two patches conflict in that loop; this one
-is against mainline.
-
-[1] https://lore.kernel.org/r/20261223225121.304-2-ndokutovich@gmail.com
-
-I can send the image to the maintainers privately.
-
- fs/ufs/dir.c   | 40 +++++++++++++++++++++-------------------
- fs/ufs/namei.c | 22 +++++++++++++---------
- fs/ufs/super.c |  7 ++++---
- fs/ufs/ufs.h   |  2 +-
- 4 files changed, 39 insertions(+), 32 deletions(-)
-
-diff --git a/fs/ufs/dir.c b/fs/ufs/dir.c
-index e96174b738b4..eceedb30d8b0 100644
---- a/fs/ufs/dir.c
-+++ b/fs/ufs/dir.c
-@@ -67,18 +67,18 @@ static int ufs_handle_dirsync(struct inode *dir)
- 	return err;
- }
- 
--ino_t ufs_inode_by_name(struct inode *dir, const struct qstr *qstr)
-+int ufs_inode_by_name(struct inode *dir, const struct qstr *qstr, ino_t *ino)
- {
--	ino_t res = 0;
- 	struct ufs_dir_entry *de;
- 	struct folio *folio;
--	
-+
- 	de = ufs_find_entry(dir, qstr, &folio);
--	if (de) {
--		res = fs32_to_cpu(dir->i_sb, de->d_ino);
--		folio_release_kmap(folio, de);
--	}
--	return res;
-+	if (IS_ERR(de))
-+		return PTR_ERR(de);
-+
-+	*ino = fs32_to_cpu(dir->i_sb, de->d_ino);
-+	folio_release_kmap(folio, de);
-+	return 0;
- }
- 
- 
-@@ -244,7 +244,8 @@ struct ufs_dir_entry *ufs_dotdot(struct inode *dir, struct folio **foliop)
-  * finds an entry in the specified directory with the wanted name. It
-  * returns the page in which the entry was found, and the entry itself
-  * (as a parameter - res_dir). Page is returned mapped and unlocked.
-- * Entry is guaranteed to be valid.
-+ * Entry is guaranteed to be valid. If there is no such entry or a page
-+ * is bad, an ERR_PTR is returned.
-  */
- struct ufs_dir_entry *ufs_find_entry(struct inode *dir, const struct qstr *qstr,
- 				     struct folio **foliop)
-@@ -271,21 +272,22 @@ struct ufs_dir_entry *ufs_find_entry(struct inode *dir, const struct qstr *qstr,
- 	do {
- 		char *kaddr = ufs_get_folio(dir, n, foliop);
- 
--		if (!IS_ERR(kaddr)) {
--			de = (struct ufs_dir_entry *)kaddr;
--			kaddr += ufs_last_byte(dir, n) - reclen;
--			while ((char *) de <= kaddr) {
--				if (ufs_match(sb, namelen, name, de))
--					goto found;
--				de = ufs_next_entry(sb, de);
--			}
--			folio_release_kmap(*foliop, kaddr);
-+		if (IS_ERR(kaddr))
-+			return ERR_CAST(kaddr);
-+
-+		de = (struct ufs_dir_entry *)kaddr;
-+		kaddr += ufs_last_byte(dir, n) - reclen;
-+		while ((char *)de <= kaddr) {
-+			if (ufs_match(sb, namelen, name, de))
-+				goto found;
-+			de = ufs_next_entry(sb, de);
- 		}
-+		folio_release_kmap(*foliop, kaddr);
- 		if (++n >= npages)
- 			n = 0;
- 	} while (n != start);
- out:
--	return NULL;
-+	return ERR_PTR(-ENOENT);
- 
- found:
- 	ui->i_dir_start_lookup = n;
-diff --git a/fs/ufs/namei.c b/fs/ufs/namei.c
-index d45347a25741..8485d41d6a12 100644
---- a/fs/ufs/namei.c
-+++ b/fs/ufs/namei.c
-@@ -51,13 +51,16 @@ static struct dentry *ufs_lookup(struct inode * dir, struct dentry *dentry, unsi
- {
- 	struct inode * inode = NULL;
- 	ino_t ino;
--	
-+	int err;
-+
- 	if (dentry->d_name.len > UFS_MAXNAMLEN)
- 		return ERR_PTR(-ENAMETOOLONG);
- 
--	ino = ufs_inode_by_name(dir, &dentry->d_name);
--	if (ino)
-+	err = ufs_inode_by_name(dir, &dentry->d_name, &ino);
-+	if (!err)
- 		inode = ufs_iget(dir->i_sb, ino);
-+	else if (err != -ENOENT)
-+		return ERR_PTR(err);
- 	return d_splice_alias(inode, dentry);
- }
- 
-@@ -212,8 +215,8 @@ static int ufs_unlink(struct inode *dir, struct dentry *dentry)
- 	int err;
- 
- 	de = ufs_find_entry(dir, &dentry->d_name, &folio);
--	if (!de)
--		return -ENOENT;
-+	if (IS_ERR(de))
-+		return PTR_ERR(de);
- 
- 	err = ufs_delete_entry(dir, de, folio);
- 	if (!err) {
-@@ -256,8 +259,8 @@ static int ufs_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
- 		return -EINVAL;
- 
- 	old_de = ufs_find_entry(old_dir, &old_dentry->d_name, &old_folio);
--	if (!old_de)
--		return -ENOENT;
-+	if (IS_ERR(old_de))
-+		return PTR_ERR(old_de);
- 
- 	if (S_ISDIR(old_inode->i_mode)) {
- 		err = -EIO;
-@@ -274,10 +277,11 @@ static int ufs_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
- 		if (dir_de && !ufs_empty_dir(new_inode))
- 			goto out_dir;
- 
--		err = -ENOENT;
- 		new_de = ufs_find_entry(new_dir, &new_dentry->d_name, &new_folio);
--		if (!new_de)
-+		if (IS_ERR(new_de)) {
-+			err = PTR_ERR(new_de);
- 			goto out_dir;
-+		}
- 		err = ufs_set_link(new_dir, new_de, new_folio, old_inode, 1);
- 		folio_release_kmap(new_folio, new_de);
- 		if (err)
-diff --git a/fs/ufs/super.c b/fs/ufs/super.c
-index ecf422e418f8..a24badd83ae3 100644
---- a/fs/ufs/super.c
-+++ b/fs/ufs/super.c
-@@ -129,10 +129,11 @@ static struct dentry *ufs_fh_to_parent(struct super_block *sb, struct fid *fid,
- static struct dentry *ufs_get_parent(struct dentry *child)
- {
- 	ino_t ino;
-+	int err;
- 
--	ino = ufs_inode_by_name(d_inode(child), &dotdot_name);
--	if (!ino)
--		return ERR_PTR(-ENOENT);
-+	err = ufs_inode_by_name(d_inode(child), &dotdot_name, &ino);
-+	if (err)
-+		return ERR_PTR(err);
- 	return d_obtain_alias(ufs_iget(child->d_sb, ino));
- }
- 
-diff --git a/fs/ufs/ufs.h b/fs/ufs/ufs.h
-index 541566f5b5fb..818f5b895915 100644
---- a/fs/ufs/ufs.h
-+++ b/fs/ufs/ufs.h
-@@ -96,7 +96,7 @@ extern void ufs_put_cylinder (struct super_block *, unsigned);
- extern const struct inode_operations ufs_dir_inode_operations;
- 
- int ufs_add_link(struct dentry *, struct inode *);
--ino_t ufs_inode_by_name(struct inode *, const struct qstr *);
-+int ufs_inode_by_name(struct inode *dir, const struct qstr *qstr, ino_t *ino);
- int ufs_make_empty(struct inode *, struct inode *);
- struct ufs_dir_entry *ufs_find_entry(struct inode *, const struct qstr *,
- 		struct folio **);
-
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
--- 
-2.56.1.windows.2
+On 30-12-2026 06:50, Jakub Kicinski wrote:
+> On Mon, 21 Dec 2026 03:26:15 -0600 Sahil Chandna wrote:
+>> After device reset is issued due to TX drain timeout in
+>> mana_dealloc_queues(), hardware channel (HWC) state is non-functional.
+>> However, the driver continues to issue HWC commands (mana_disable_vport_rx,
+>> mana_fence_rqs, mana_destroy_wq_obj) which will each wait for a
+>> completion that never arrives.
+> 
+> Bots tell me this no longer applies (besides the first sashiko report
+> looks legit at the surface). Please respin.
+Thanks for checking, I am discussing the sashiko timeout specific
+comment with hardware team, will send a v7 based on agreement on timeout.
