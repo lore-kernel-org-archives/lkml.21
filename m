@@ -1,76 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798741197;
-	b=bAlc1s+HClANv7KfOmVuxkxPfXyH4acLSC0wpP2RKpYEuvBYOQ8Q/DgrJVPK0gf75WHY
-	 fKy/LvTDWnX2tHO7OReaaaciAPxj9Tr0o9a8OdHZreSGO6zgH/L35xLKjnPBKhMIQxp1B
-	 6dtWARyO2OKH1PI87dWk+wKzsmrjxxr7B5ZDa/6POO5USVksUwOvfG4TFkaf01Eo+waE+
-	 +e5CI563q/sJ/aWplzAuCzxnBrGQvU/1WZzdPJHX00qcmcdS0MvJSQUagEFOxo5AgoXgG
-	 aB1rvcOvsWap/8PIaHU3q9EXE1pe0GccbyTIMkcZlIKhpEOTasek/jk8SkPcdpne7gA==
+	t=1798741350;
+	b=jBdBGaXzNvkVv6hjJ4UTyVOGxPamw0OSl+m6hyYPFRVF+hStCkjrlOtoIKNzt6h6YiZo
+	 VXZe81vQuVdrlfni4zh7GoqvQvDcwbiMjiwXJYdwSrNAdiAd7SLcW+S8qL7CVgFdXD35r
+	 kXHf7DvgtCmlhGCpixjJEEtI7hbX0DxgUCXpYXZOlIW2NzcGpWxe7tHusBtf8hSs8GPZS
+	 0nVH5RlIuy9/Sq4u5uLk4kNgdqMMI7JnNIzMu+2JgcErt+yG2NfWErrGVY1/WuWLGaAzv
+	 loWE89fKXqqhRPRJ/sEG1o1hL0P2IyBG5BWwXokdNtA5vlkn0qoQXeZbosSwGdP61+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798741197;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=tWtOe6sQTKGxMVb/6LkeITrUhmUlnX9G4dc7K2hNO9E=;
-	b=fzMRgfPxuI0imtbENPI7xoQtR8vb5Mi3NVh6IchsG/iwYr9WmXEKp8r9/BI++RU4JRER
-	 dtYDu01R2RzIhUUmvjePR0aD9Kq5skaHG6iBXIwbmlD06zYsGsxYLhwtFpIlFWc29llSw
-	 Q6xt3oSM49FulN+PeNjw5vi+1iZANKCoUoLfc97Z+88dUlGB8HzC6oPfQl8wtK5oBNJr6
-	 mknp+c9upbPIiuqnpNvD9/3+/BzMXn+KvSkS9+jjvH+PlJjLhQmkwOyq2MghoWvh/ekHb
-	 jvknWV3Ubg9KygLuiXQEqCvMzKPlBrsMkTFxTpEOqLDA/Aqkh1VaR9wiiPW/xiQrpQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798741350;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=FfRRxh2KpvD9BGSGpKFwiiSLbWL5gbiM1TpS5ZwWdhA=;
+	b=gxhXSnCQdeHygiDg/RmZf4ZRPeg6kIE06RTWY908afU8JjvbhomqxFpVlXr7NRE5wtPt
+	 m99xLHSqzRkiW2gdy4gHPQHxhPY948XmQVs+uMbSP6bLroAQpSBlkiFzHmeR3frbR6Uvr
+	 sq7cqeSyj3Xi18s//ueQYvxDpELBS0WFf9T/Kl/rskeQurvRBulZ8EOM/DRoLbGp5u7W+
+	 kWodQd/Qb1ebq2C4eeix0cha16ej+p+cCkl6ns7KcJFwjUQIqzddwop99O6n/vaGad5zs
+	 tk/9UU+PJtFTSg1REEq9E7g9DBwt5DD4DWusrIXLiWOX0ZnJo3OxOBp7gK1v7EvO1pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z6yTXY5e;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=f1YPmLy5;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7885D606A31F;
-	Thu, 31 Dec 2026 18:19:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7885D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A9B0606A31F;
+	Thu, 31 Dec 2026 18:22:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A9B0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Z6yTXY5e
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798741197; x=1830277197;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=tWtOe6sQTKGxMVb/6LkeITrUhmUlnX9G4dc7K2hNO9E=;
-  b=Z6yTXY5elpSaIONkun7qBNtoZBXptJrW1ZORD1ec0BRINoFUvwhJOVy6
-   /Xs/HofBu2r7bDlw9Qt5c3GlltO+y0BPujJ8gtq6yvX2Z7eU5vj0NlvaR
-   YVvF7Fo2dBHzsPousmOMXp5GIlic99Y/7Mt2NToyOODgxyxCLvz7wxvW7
-   cNwjVKk3iu6BE2PWR2yKONxPZvwUjZx4j9gg72qOwozNzTrg5P6zHoscQ
-   fAruWtH+dkw3OfCx0J7Ot8c31SqZHY23Ay8GRBqOg7KpppnXiH0ylr6eh
-   0aXtGrzGGWLftku4h7kHQOqqzb4oLjTTiQ+ymSoc5hgSwKsp3ebBSrJpf
-   Q==;
-X-CSE-ConnectionGUID: yASSm3/xQBqH9JyfS0J/eA==
-X-CSE-MsgGUID: L6tkMmMXSyCuBOU0PvHLjg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7534810"
-X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="7534810"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 10:19:56 -0800
-X-CSE-ConnectionGUID: uzYABBMYTwycds//2p/BSg==
-X-CSE-MsgGUID: EyRXaE0eQECZtpOZ9vC4jg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="20680689"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.167])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 10:19:53 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Thu, 31 Dec 2026 20:19:49 +0200 (EET)
-To: Christoph Loy <loy.christoph@gmail.com>
-cc: bhelgaas@google.com, linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org, 
-    LKML <linux-kernel@vger.kernel.org>, rathodpriyank@google.com, 
-    stable@vger.kernel.org
-Subject: Re: [PATCH 2/4] PCI: hotplug: Assign bridge windows when rescanning
- non-hotplug bridges
-In-Reply-To: <20261230183704.20702-3-loy.christoph@gmail.com>
-Message-ID: <4c20db88-672a-8ea2-90f2-4124bee97394@linux.intel.com>
-References: <20261222111803.35010-1-loy.christoph@gmail.com> <20261230183704.20702-1-loy.christoph@gmail.com> <20261230183704.20702-3-loy.christoph@gmail.com>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=f1YPmLy5
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=FfRRxh2KpvD9BGSGpKFwiiSLbWL5gbiM1TpS5ZwWdhA=; b=f1YPmLy5p1e9vy8klQBnkO25cd
+	DM+NbQQr4y9fTQP9s3zYfa1NeM/n40gPQDy8+XyoI3oH4k4Fwfwf2n12VUv4g4QpTdhSVT8CleO/7
+	3yWCtbO+mgYS6XnBLjb+nShpGmcViazKIOGUVt5AC73dhKgG30xJjxd8Wl68wwa/J9YQ=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xjKmb-007kto-9M; Thu, 31 Dec 2026 19:21:49 +0100
+Date: Thu, 31 Dec 2026 19:21:49 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Giulio Benetti <giulio.benetti@benettiengineering.com>
+Cc: Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Detlev Casanova <detlev.casanova@collabora.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v3] net: phy: realtek: Reset after clock enable
+Message-ID: <41e02dba-9777-47a1-ac8d-30914daeefbb@lunn.ch>
+References: <179874026250.2065838.6055071206807447815@benettiengineering.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,140 +68,20 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179874026250.2065838.6055071206807447815@benettiengineering.com>
 
-On Wed, 30 Dec 2026, Christoph Loy wrote:
-
-> On a Dell XPS 15 9570 with an Alpine Ridge Thunderbolt 3 controller,
-> hot-plugging a Thunderbolt dock after boot left the Thunderbolt host
-> controller (NHI, 8086:15d9) unusable: boltctl list did not show the dock
-> and the thunderbolt driver failed to probe the NHI.  Booting with the
-> dock already attached worked.
-> 
-> The root port is managed by pciehp.  The NHI sits behind 03:00.0, a
-> non-hotplug bridge that pciehp does not enumerate.  The Thunderbolt
-> firmware powers the NHI up a few seconds later and sends an ACPI Notify
-> event, which makes acpiphp_native_scan_bridge() rescan that bridge.
-> Because the bridge was empty during the initial scan, its memory window
-> had been disabled as unused:
-> 
->   pci 0000:03:00.0: disabling bridge window ... (unused)
-> 
-> acpiphp_native_scan_bridge() then only sized and assigned resources for
-> the subordinate bus:
-> 
->   pcibios_resource_survey_bus(dev->subordinate);
->   pci_bus_size_bridges(dev->subordinate);
->   pci_bus_assign_resources(dev->subordinate);
-> 
-> pci_bus_size_bridges() turns the bridge window into a request with a
-> size and alignment but no parent, and pci_bus_assign_resources()
-> allocates the NHI BAR inside that unallocated window.  The allocator
-> treats the sizing value as a real address and places the BAR at
-> 0x00100000, inside system RAM, while the bridge hardware does not
-> forward that range at all:
-> 
->   pci 0000:04:00.0: BAR 0 [mem 0x00100000-0x0013ffff]
->   thunderbolt 0000:04:00.0: BAR 0: can't reserve [mem 0x00100000-...]
->   thunderbolt 0000:04:00.0: error -EBUSY: cannot obtain PCI resources
-> 
-> Assign resources for the bridge itself as well, using the helper that
-> pciehp and shpchp already use.  pci_assign_unassigned_bridge_resources()
-> sizes the bus below the bridge, allocates the bridge window on its
-> parent bus, assigns the devices below the bridge inside that window,
-> and programs the bridge's base/limit registers.  The NHI then lands in
-> the free hole of the parent window:
-> 
->   03:00.0 window -> [mem 0xca000000-0xca0fffff]
->   04:00.0 BAR 0  -> [mem 0xca000000-0xca03ffff]
-> 
-> Calling the helper on the enclosing hotplug bridge is not an option:
-> commit 77adf9355304 ("ACPI / hotplug / PCI: Allocate resources directly
-> under the non-hotplug bridge") moved away from that because resizing
-> all hotplug bridges could reserve extra I/O space over ACPI GPE
-> registers.  Assign resources only for the non-hotplug bridge that
-> gained a new child.
-> 
-> acpiphp_sanitize_bus() only walked &bus->devices.  Since enable_slot()
-> now also assigns resources below bridges on that bus via
-> acpiphp_native_scan_bridge(), a child below such a bridge whose
-> assignment failed would never be checked, and the recursive
-> pci_bus_add_devices(bus) would add it anyway despite its required
-> resources not having been assigned.  Recurse into dev->subordinate in
-> acpiphp_sanitize_bus() so such devices are removed before they are
-> added, matching the existing cleanup for devices directly on the bus.
-> 
-> Fixes: 77adf9355304 ("ACPI / hotplug / PCI: Allocate resources directly under the non-hotplug bridge")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Christoph Loy <loy.christoph@gmail.com>
-> ---
->  drivers/pci/hotplug/acpiphp_glue.c | 18 +++++++++++++++++-
->  1 file changed, 17 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/pci/hotplug/acpiphp_glue.c b/drivers/pci/hotplug/acpiphp_glue.c
-> index fc95d5814ec..3d9af2dc6a8 100644
-> --- a/drivers/pci/hotplug/acpiphp_glue.c
-> +++ b/drivers/pci/hotplug/acpiphp_glue.c
-> @@ -465,7 +465,14 @@ static void acpiphp_native_scan_bridge(struct pci_dev *bridge)
->  		max = pci_scan_bridge(bus, dev, max, 1);
->  		if (dev->subordinate) {
->  			pcibios_resource_survey_bus(dev->subordinate);
-> -			pci_bus_size_and_assign_resources(dev->subordinate);
-> +			/*
-> +			 * The bridge may have been empty during an earlier
-> +			 * scan, leaving its windows unassigned (e.g. the
-> +			 * Thunderbolt NHI appearing after the root port was
-> +			 * hot-added).  Assign the bridge itself as well,
-> +			 * not just the devices below it.
-> +			 */
-> +			pci_assign_unassigned_bridge_resources(dev);
-
-I really hate how inconsistent all these fitting and assignment algorithm 
-entrypoints are (and how confusingly they're named). The naming problems 
-might be the cause for the first problem. I should looked at that at some 
-point (but it doesn't look the first thing as there are many higher prio 
-items than that and too much pending work that it would conflict with).
-
-Generally, it looks correct to resize the windows of the bus itself in 
-case of hotplug (except with realloc=off which is another thing that I've 
-worked to fix but that it will take many prerequisites to reach that 
-point).
-
-Could this actually use pci_assign_unassigned_slot_resources() like the 
-else branch and therefore the call be moved after the if/else?
-
->  		}
->  	}
->  }
-> @@ -736,6 +743,15 @@ static void acpiphp_sanitize_bus(struct pci_bus *bus)
->  	unsigned long type_mask = IORESOURCE_IO | IORESOURCE_MEM;
->  
->  	list_for_each_entry_safe_reverse(dev, tmp, &bus->devices, bus_list) {
-> +		/*
-> +		 * Assignment in enable_slot() also covers devices below
-> +		 * bridges on this bus, so sanitize those hierarchies too;
-> +		 * otherwise pci_bus_add_devices() would add a device
-> +		 * whose required resources were never assigned.
-> +		 */
-
-I'm not sure if this comment is really beneficial at all.
-
-Also, LLMs write overly verbose comments, so you have to contantly 
-instruct them to be brief/terse and write to experienced developers.
-Otherwise our code will soon be littered by multi-line comments that add
-no value.
-
-I think these two changes are logically separate so I don't know why you 
-put them into a single change.
-
-> +		if (dev->subordinate)
-> +			acpiphp_sanitize_bus(dev->subordinate);
+> +	/* The PHY needs a reset once its input clock is running */
+> +	if (priv->clk) {
+> +		phy_device_reset(phydev, 1);
+> +		phy_device_reset(phydev, 0);
+> +	}
 > +
->  		for (i = 0; i < PCI_BRIDGE_RESOURCES; i++) {
->  			struct resource *res = &dev->resource[i];
->  			if ((res->flags & type_mask) && !res->start &&
-> 
 
--- 
- i.
+It would be normal to have a sleep of some length after asserting the
+reset. And another sleep after clearing the reset. You need to ensure
+the PHY is actually ready to accept MDIO bus transactions, since MDIO
+has no way of determining if the PHY accepted a transaction or not.
 
+    Andrew
