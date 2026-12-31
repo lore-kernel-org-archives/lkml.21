@@ -1,78 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798734738;
-	b=u2UKrqPZqdhmrm0Rn3du6cv+efsb02HExx0JVrA3I0ZoduxJ0Mp8Ak/f/HdtuGWO3Wvt
-	 gGYztuZmHlOYDsvH6xslJnpyMJaxbFL4ZRihqS17vt7YuEf2PmOx8qsJ2NStbTDfsJzgV
-	 kHSsqWzlLe9myGeSnDwrJTiKu0aLvt6xLfxGH+p1/slxctx85fsn4AvtleJIDivXBRvRZ
-	 pVRYFtGrqShv0DZwXeCCEAVL/ldoWau1emgn+wnYHm4goqNIweJgT20obHote5NMOCbXK
-	 Nmxycq9pNLe4BuU3G2S8jayhpQrvZV9HnO7TOhxBEILHkh+MToBSuuqoLIPrb0kZUFA==
+	t=1798734854;
+	b=BrNoitclQeHYEGL7S6/Nw5z0E4kKUKC67wfMrE2lfLAHfrPNxEYRO/BBbm2zEJDebqD8
+	 ttGZntPTeUCgfvQIIEXXMvxFx1C+VfXD3RE/WMGRNYRWxNYU0hnbyO2nUcViomWhR+Hr0
+	 nxNFM4oSgnv6+lQAgvz3soXbbz7DzhIon60ZK9hPYjqxk5vLZvnQk0d0vqntYjGh5MjSy
+	 7cYBpUp4pPfTK9fbuLc/zFLhHcviRJwG0TuR5Wpr0nVBmaB3IxwlMnRAKHnQzoGyQWpvz
+	 PbLOtkGkPO+ntWnA4UTBvwAt5i9xRndezzQc2NWhu0unWTIQ3Sat3r8mhgvj+ghm/Ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798734738;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:Cc:
-	 Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=8C6EpS9SN/0+gsW4OMiYq7M0O9RwbWgtJGFovGZTiCs=;
-	b=Rj6lIWhBn03EEGBoZbuDKLuK+4gwOz5umTF3lEQ0fj6+xBRrfOlZ9xFR6u4m20WUE3Re
-	 aNWu4LakJvUvxOsispEFLtw+UI/AGwk53/D5fHnxWlxRwr4NaKznYYnSXTJQ0IpdYkApf
-	 xn+gEdogggwK9tgvtL1HW4J+SMU4NF97cFfheVZvbmyIOVwqEIumBBVi0OOPdr7Hmvrxu
-	 mcE+fyI8kkUybZbR2+zcnB7NHk1zfrQk/bHep6Jtoov+ILwoXoLvVK7ZXBCp+ihZiDrOd
-	 NiNI4i9WNb2T7CQjCxTQ2NzwQaQAi0qC5rhStmXtwPY7PDmjzHx3LwpFhxULbtCVoPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798734854;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=JBFMtiy8YbmQjo8Zm4DLv6ozFMLQAhuTQZFNFdKjeX4=;
+	b=DTFBI5aT0RSFd9vGArMtMyZ22dIbcqohW/ZlqDd+4tvAC2zyII7y7LASBbE9qPRL1IvU
+	 3rqU1gd2+oMRL8g3TIbepkvj9i/E65THNhRM22btbDYwaqDJ3zjd4f4AdPddatR7/6O4i
+	 z+nQ5ViXAqqmUVe7oE3DPFbxNfxPqvSyY175jQJO2WdNxFjnLwwYh7l7nHxim6Dl4vnrw
+	 pCR2i71Xh4PTngP7qNKHBzb754IM5nwM8aO5yqK2FVeFlI81zlke3SfAr8E4yL+5qTFGr
+	 wJn5PFnBy7CntjssVr13QdL6pijtrCJ9Eavzmn9EsT++uqhkofhy4RLAe9h7uYhKJBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ELKDYd6M;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HDpZRMUf;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jswOSnWp;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F007606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:32:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F007606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 707CB606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:34:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 707CB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ELKDYd6M
+	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HDpZRMUf;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jswOSnWp
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BVG1jfV1453933
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:34:12 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=JBFMtiy8YbmQjo8Zm4DLv6oz
+	FMLQAhuTQZFNFdKjeX4=; b=HDpZRMUf0M5hJdhi2syu6mc1v8zt1FQqrQROnou/
+	0U8VFHu0HUTm4wYPOmSyVFLR7FpbBeMURYgCn8zIFhAMBS2pmik0Ro6EbNI0E6sU
+	XzCMEWFVnaHUG0aNj3/c6u4006unUKA5pwtMfaWMbE0UWuzj9A5Il6xpk5UtGm2s
+	E5rf5mubgDmzp2lcpgjkitqnC3gR69B7h/KqNs94S5hXi0GErCJC3bzShz5WSdq/
+	sSxcny3qq3BSC9k4F5CP0/ED0SuNEXhZ4L2XV7AzTAAvqn9hkccClyIkeMRBvj55
+	ITpQjBSRcnYiXzYbSCqOIr0pKUAqhq7p9MRB3Bo3jD6xOw==
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jw9bxacs0-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:34:12 +0000 (GMT)
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-95370f75e01so1096964085a.3
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 08:34:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798734737; x=1830270737;
-  h=date:from:cc:subject:message-id:mime-version;
-  bh=8C6EpS9SN/0+gsW4OMiYq7M0O9RwbWgtJGFovGZTiCs=;
-  b=ELKDYd6Mp5WFNQ5my6LD0f30gU2u/YP246KNL3j7AB9XqqGzGDkrqD4l
-   8Sodh/GEL8B3fkrgNXiVRMBcjEpT+cFPDj0q6ohfxBvN/lu14MsUyC+jz
-   z/eYD/FlNW3EJn0zEDabSRwnKxqcRxGBoaEbJu7k7Z8zFLg/Rw3QqEjYq
-   g1endOsQ5dD8Y41Mc77gePz5575FIAp/3SvyDS/jMHe5V6NcBv9vRslXd
-   9tjuv+qYRHSF/9Vj18CztvUO2oF9imU0wVDXEIPnpKL+Ac2RGXk3dyL2s
-   ExmNE1KNINYZMN44WdgPIHspFeuTBR0+zctsLAzulI5Yy5Zcq2ThtqAiF
-   g==;
-X-CSE-ConnectionGUID: NxOGtnOoQ169sn4I1sEifw==
-X-CSE-MsgGUID: 6GdkoN3MTBaS1uAXI/oVwg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7539295"
-X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="7539295"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 08:32:16 -0800
-X-CSE-ConnectionGUID: i3WD8crGSl+sal6dgCOaZg==
-X-CSE-MsgGUID: H3kA/SSFRnimZ3ogQb8Xqw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="22889256"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 31 Dec 2026 08:32:15 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjJ4W-000000000Vb-11PU;
-	Thu, 31 Dec 2026 16:32:12 +0000
-Date: Thu, 31 Dec 2026 17:31:27 +0100
-From: kernel test robot <lkp@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- "Piotr =?utf-8?Q?Pi=C3=B3rkowski"?= <piotr.piorkowski@intel.com>
-Subject: drivers/gpu/drm/xe/xe_sriov_pf_provision.c:115:1-20:
- pf_reprovision_default() asserts xe_sriov_pf_master_mutex(xe) is held but
- lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or
- __must_hold_shared(xe_sriov_pf_master_mutex(xe))
-Message-ID: <20261231172141.KoDfIVU6-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=oss.qualcomm.com; s=google; t=1798734852; x=1799339652; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=JBFMtiy8YbmQjo8Zm4DLv6ozFMLQAhuTQZFNFdKjeX4=;
+        b=jswOSnWpHeoWRr9p5ctsjQTX2OrdHbrspPQJHba/F6G638zjzOmcmnCeylIhgdxME8
+         oG/175106Coh0QVGpGPpzCu01eynqeSOr5mXkBH+32fozxmWxAuD/0ccLadJU3v5sTM5
+         RVDrk4Qw7+wwfJUIoECxx4adKXDc4ZXvK/gBNJ4MEwA5KKUGT/QcllHOebaiAM8pk0PB
+         vPRoy40Rlu9NPMM0upSEbDDl6vPL5Ah0Y4p5WGzeAcAX3lTWfov1TzRRJsjconPnWgw+
+         wMMdU1TBWDwdRh94cDsQmQ0VEDopYRfs4nf3oVGtDkyQlt34I5byjlqZvKFRQq881yIU
+         5GHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798734852; x=1799339652;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JBFMtiy8YbmQjo8Zm4DLv6ozFMLQAhuTQZFNFdKjeX4=;
+        b=qAdhKYjV0pNmyifeci5Eh7R1MsDmBMUF2meIkRLNa8ropbueFGCS29EjIf+yDIO8Pi
+         2YssKhP7vkvSLi8cBJaeV9fQ11cutRSxaPq2DV8kn+q8S3aQuPXTL57JjVlQhLv3dQmg
+         81e9D138O3pimHvFB7XuHXQVqdCNqRPne7ZoJnltT84mIawG17xsDmZcAw5KNQXr9F4W
+         fFJOCANZaNJSI3HaSKO/yB2qQv9DTJx0aFwyh8QD9zvyhWaVKWBul2ZoeIklWiCzdrpW
+         TNrGojslC6V1SXG/unXkS02zQPqihuB0jRQUWYMtrek632l5tHxr2Xav50b1tBVRx7lg
+         MOdA==
+X-Forwarded-Encrypted: i=1; AL+hErFOcmjRGeEVrkCaC0PF2bCYiDrQJycFOUPVHEXNJW4TgD61dk7PQ5WJLzhNUqadZ0I26UzcxSBld8pwOSs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmHZePuL9x+Cg3eS3ia3iJxChoNOu/JOZMJqDRRw7u49QgXODR
+	en6G5bdKmn6e5sKpMlU7XaX0D4W8QmjUqJGvy7v6hau3sRZth5Q/byBBec+BU6LytWIH4YW5J+h
+	2cXYtr99qX9Ze8VtWlwN0cOso8kOm8Z4MuDnDYfrNyrLWnzGwc1aabrEFoT0TAZuqV+Q=
+X-Gm-Gg: AZFdTZe8LZAdqLRsgjsD7D51HvVKNx9OsqD+3G4D4xQZLd3vXK2fzVIoyjaAf1ff8Ix
+	to4uUlT55AqzBEIpbn0ygJoWiekOwYf2t6LjFHBd1oi6/av7FH5Od1lnwSU185mBhaU/DvMKqLH
+	X8K1ex4GkQXUacmNR5b3lY/kXk9CPV8sMYfv+9YWLy17/nx9dv+0rH6F+jYlTfIJV4LCq4YqmU9
+	PE+CRdqirGaq+2r6muMwZpXGN6XczNPSqeMoVAWVnzETfU2fxihYYorMKN3B5iYXZSSATpHb/WM
+	AVWF0iFdx+SZBSLc2uIrOSS/qa6h9yygKxZMB41VJRPpvEp0+/y1Y+zjA24hZQMwI0BDjENi0ud
+	pwnlaG/g6mipKRix6xomCpbhb+kaAdnRMvT758OEgTsr5XAf4sYF6tvXZR5jH0+1IAkpWFAlCyo
+	FmYS4FxprLrvxndgr7tFO9ynSt1H3i11VFozncHA6esdkiJvC26QoV6/QR0F0FGSAef9fAcOq1
+X-Received: by 2002:a05:620a:4552:b0:94c:a370:37db with SMTP id af79cd13be357-9562e0f21famr5744716485a.58.1798734851404;
+        Thu, 31 Dec 2026 08:34:11 -0800 (PST)
+X-Received: by 2002:a05:620a:4552:b0:94c:a370:37db with SMTP id af79cd13be357-9562e0f21famr5744712385a.58.1798734850941;
+        Thu, 31 Dec 2026 08:34:10 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5d1efaf93sm3937984e87.61.2026.12.31.08.34.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 08:34:09 -0800 (PST)
+Date: Thu, 31 Dec 2026 18:34:08 +0200
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+To: Jun Nie <jun.nie@linaro.org>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Neil Armstrong <neil.armstrong@linaro.org>,
+        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/8] drm/msm/dpu: support mapping framebuffer to 2
+ physical WB
+Message-ID: <hnydm3flunqrcx53f4uspxjwavin7g4rirm7jlrhbs4tinwzxg@f3um4okvky5i>
+References: <20261112-cwb-upstream-v1-0-a6a88d928aa4@linaro.org>
+ <20261112-cwb-upstream-v1-3-a6a88d928aa4@linaro.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,48 +129,131 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261112-cwb-upstream-v1-3-a6a88d928aa4@linaro.org>
+X-Proofpoint-GUID: 4n2E91WaWjuTWKDBck9EaxK-w4olFO14
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDA2NSBTYWx0ZWRfX0xiYn8kAX3dV
+ jH5ol0k7bZftn7tvFQIz6O/oAHeU0Fr5spezPrVmOEvQcNwppe3gmX7N1sotiton/JMc27Wb4bV
+ S5rp69BhWGhorjXsb9kLHE5mB+AS9gs/z0UT1hsEvgpCrgrwL5Kp8csgei9d4/M8PEF/Dy2Im+Z
+ dJjCQfppW3e629iRq2C2CadUKv9sCf2I+2b+hG8/cKXbX8xAvTx+v1JWTvMIINAwS34ozZZzWD8
+ xzGBQ8BNIXRob9D1rMkYzMHSvm0qdkyrUW3TvqpytZmgV3a8ec0HNyp0bkDzXoB8gS5E+1L+UEn
+ 2dkFwrvSm9V1xSwO6dD7TeoOiNLNOPU1q7yq0gTIqL+FCsgxyC/5w+vFwE7XfBcnXmfNqIVao9J
+ FaW4xsen5CXIB7WyqpkNb2i+L+DzG42K3jtCyhV9V8BD5927D5YGxbbiLYBbwkteOUT3H9s2HnK
+ Fbfizp8YpT38PpcHeHA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDA2NSBTYWx0ZWRfX8/9/2BXIASNd
+ 6mcfS0do7b81p0JT0BDPgI3gr0kXtcMnIe750kbYpn+SBmTpX6CGhtEQoWIIxilBDGF2XfSddLS
+ LfpKu3hgSVLG93aeGKwjh5OLZJyBXIk=
+X-Proofpoint-ORIG-GUID: 4n2E91WaWjuTWKDBck9EaxK-w4olFO14
+X-Authority-Analysis: v=2.4 cv=e9qT2qp/ c=1 sm=1 tr=0 ts=6b368404 cx=c_pps
+ a=qKBjSQ1v91RyAK45QCPf5w==:117 a=xqWC_Br6kY4A:10 a=kj9zAlcOel0A:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=KKAkSRfTAAAA:8
+ a=9BFp1FM76i3VqIGqsSoA:9 a=CjuIK1q_8ugA:10 a=NFOGd7dJGGMPyQGDc5-O:22
+ a=cvBusfyB2V15izCimMoJ:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-31_05,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 suspectscore=0 spamscore=0 clxscore=1015 malwarescore=0
+ lowpriorityscore=0 impostorscore=0 phishscore=0 priorityscore=1501
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612310065
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   f69035c81d74357401522b7e4275fa6d7f482a85
-commit: 0e7ec97519448489a01af4a87453e1e6671aba8f drm/xe/pf: Move locking to xe_sriov_pf_reprovision_default
-date:   3 months ago
-config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/archive/20261231/20261231172141.KoDfIVU6-lkp@intel.com/config)
-compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
+On Thu, Nov 12, 2026 at 03:52:04PM +0800, Jun Nie wrote:
+> Only single WB interface is supported in writeback use case currently.
+> Dual WB interfaces are required in quad-pipe topology. Map framebuffer
+> to 2 physical WBs in low level, with master physical encoder to handle
+> high level communication.
+> 
+> Signed-off-by: Jun Nie <jun.nie@linaro.org>
+> ---
+>  .../gpu/drm/msm/disp/dpu1/dpu_encoder_phys_wb.c    | 29 ++++++++++++++++++----
+>  1 file changed, 24 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_wb.c b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_wb.c
+> index 22433bfbea1e..7d3528907670 100644
+> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_wb.c
+> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_encoder_phys_wb.c
+> @@ -188,9 +188,18 @@ static void dpu_encoder_phys_wb_setup_fb(struct dpu_encoder_phys *phys_enc,
+>  		cdp_usage = DPU_PERF_CDP_USAGE_NRT;
+>  
+>  	wb_cfg->intf_mode = phys_enc->intf_mode;
+> -	wb_cfg->roi.x1 = 0;
+> -	wb_cfg->roi.x2 = phys_enc->cached_mode.hdisplay;
+> +
+> +	if (phys_enc->split_role == ENC_ROLE_SLAVE)
+> +		wb_cfg->roi.x1 = phys_enc->cached_mode.hdisplay / 2;
+> +	else
+> +		wb_cfg->roi.x1 = 0;
+>  	wb_cfg->roi.y1 = 0;
+> +
+> +	if (phys_enc->split_role == ENC_ROLE_MASTER)
+> +		wb_cfg->roi.x2 = phys_enc->cached_mode.hdisplay / 2;
+> +	else
+> +		wb_cfg->roi.x2 = phys_enc->cached_mode.hdisplay;
+> +
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 0e7ec9751944 ("drm/xe/pf: Move locking to xe_sriov_pf_reprovision_default")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261231172141.KoDfIVU6-lkp@intel.com/
+Merge these two ifs into a single one (covering all three cases).
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/gpu/drm/xe/xe_sriov_pf_provision.c:115:1-20: pf_reprovision_default() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
+>  	wb_cfg->roi.y2 = phys_enc->cached_mode.vdisplay;
+>  
+>  	if (hw_wb->ops.setup_roi)
+> @@ -206,6 +215,9 @@ static void dpu_encoder_phys_wb_setup_fb(struct dpu_encoder_phys *phys_enc,
+>  				     perf->cdp_cfg[cdp_usage].wr_enable);
+>  	}
+>  
+> +	if (phys_enc->split_role == ENC_ROLE_SLAVE)
+> +		wb_cfg->dest.plane_addr[0] +=
+> +			phys_enc->cached_mode.hdisplay * format->bpp / 2;
 
-vim +115 drivers/gpu/drm/xe/xe_sriov_pf_provision.c
++= pitch / 2?
 
-   107	
-   108	static int pf_reprovision_default(struct xe_device *xe)
-   109	{
-   110		struct xe_gt *gt;
-   111		unsigned int id;
-   112		int result = 0;
-   113		int err;
-   114	
- > 115		lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
-   116	
-   117		for_each_gt(gt, xe, id) {
-   118			err = xe_gt_sriov_pf_policy_set_sched_if_idle_locked(gt, false);
-   119			result = result ?: err;
-   120			err = xe_gt_sriov_pf_config_set_exec_quantum_locked(gt, PFID, 0);
-   121			result = result ?: err;
-   122			err = xe_gt_sriov_pf_config_set_preempt_timeout_locked(gt, PFID, 0);
-   123			result = result ?: err;
-   124		}
-   125	
-   126		return result;
-   127	}
-   128	
+>  	if (hw_wb->ops.setup_outaddress)
+>  		hw_wb->ops.setup_outaddress(hw_wb, wb_cfg);
+>  }
+> @@ -369,7 +381,12 @@ static void dpu_encoder_phys_wb_done_irq(void *arg)
+>  	atomic_add_unless(&phys_enc->pending_kickoff_cnt, -1, 0);
+>  	spin_unlock_irqrestore(phys_enc->enc_spinlock, lock_flags);
+>  
+> -	if (wb_enc->wb_conn)
+> +	/*
+> +	 * For writeback with dual HW WB, only master WB is needed to handle
+> +	 * high level task.
+> +	 */
+
+What if the master has finished writing, but the slave is still writing?
+
+> +	if (wb_enc->wb_conn &&
+> +	    phys_enc->split_role != ENC_ROLE_SLAVE)
+>  		drm_writeback_signal_completion(wb_enc->wb_conn, 0);
+>  
+>  	/* Signal any waiting atomic commit thread */
+> @@ -430,7 +447,8 @@ static void _dpu_encoder_phys_wb_handle_wbdone_timeout(
+>  	/* request a ctl reset before the next kickoff */
+>  	phys_enc->enable_state = DPU_ENC_ERR_NEEDS_HW_RESET;
+>  
+> -	if (wb_enc->wb_conn)
+> +	if (wb_enc->wb_conn &&
+> +	    phys_enc->split_role != ENC_ROLE_SLAVE)
+>  		drm_writeback_signal_completion(wb_enc->wb_conn, 0);
+>  
+>  	dpu_encoder_frame_done_callback(phys_enc->parent, phys_enc, frame_event);
+> @@ -484,7 +502,8 @@ static void dpu_encoder_phys_wb_prepare_for_kickoff(
+>  	drm_conn = &wb_enc->wb_conn->base;
+>  	state = drm_conn->state;
+>  
+> -	if (wb_enc->wb_conn && wb_enc->wb_job)
+> +	if (wb_enc->wb_conn && wb_enc->wb_job &&
+> +	    phys_enc->split_role != ENC_ROLE_SLAVE)
+>  		drm_writeback_queue_job(wb_enc->wb_conn, state);
+>  
+>  	dpu_encoder_phys_wb_setup(phys_enc);
+> 
+> -- 
+> 2.53.0
+> 
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+With best wishes
+Dmitry
