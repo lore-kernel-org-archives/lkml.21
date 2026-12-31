@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798728359;
-	b=VmkMeCsPsFIjFH7YZb+Er/YrXkS7ug5lRUCe5K/76sF15vuTE/RiZ4bJRvpx478DOJeL
-	 fv0h/+Owzxg9wkAwEQyz2tFO961+Sr34mX6WTJCwSBdXFWp8y9/k4nZ60GgPXkibxeki/
-	 zFv9sgK+HjELk7QsviGowPGSuKhUll1UbErGqfxe5w7fgj0BeGp3dwWo+pB9LgqisOnXn
-	 +8jnstbEIIlmQ+IEQaOoiCfdgNV48dOp8gIn0k9hsgKQyb8dblXF+/IcIdg8M5ogrzjBX
-	 Maf/9sAE7N6O8zmR8nUbZfO+QQzAS5BJFxCFhjb02EFAppFGqLHhQGywoHYKamxx+Iw==
+	t=1798728356;
+	b=wysEWxr4F3q81MtHE9Jq6HEtLM8sqxKtoOMkDHMJIEhd1AAXcm8Y5FZFQwpB9NbEgbDX
+	 a/Uj1VylGWFroa6J7p15SF77aEP6EmvVKTqZ2xsvklR4wh+fE1yOza8tuQYPJG+b1MDEn
+	 mj7jKvoBOvRGHL/iVLzZH7bp7Zx8CyD+5Tg94+PelstjDbZS25upZlhW7d/1rTOqEf1wz
+	 xNKb+4G45GKBh8Gdq31JPFKDWNiU+5bQgqRv5q+XZJYdKIoGD5uGPC24YUeGxkxM+yJri
+	 qlYppYv5naCPZS6IUg7KCNuFQzH+lBmSz7nX5YdB80xReS7WTmdlCsDOZEQow6Vk+ZQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798728359;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Bx27kbRivIw3+dWKdt9EBvOH1qzNGmY0+DiUo3K9QK8=;
-	b=LM32u33N8LKl1oDrCb+OBykN7ktKfEyH13jvoRGeH6VowgRycfdqnDtm8JAbB5c32uFt
-	 Be0yG438yzVnvcCN4K3Vc+/o64wwJbLbqcP6KqOrNGZ1uvww1cP+vLvpDG6gL4gTHb7Nd
-	 3Srmko0i5ttwd1iURuJIzxmLFTNAs5qYI3pC5CwdbkCl5GWMFPzyhDDvQaBjDJR3P6XVB
-	 pRrcRHN97uzkERr2wtXKbNI2vU3LktvTh7I9MZWfv0jINTBPlCRp5xC3vb6oD54tkKVpn
-	 Hwr211vfrM/JcapA9peK0gGDb1L2l2eB7ayurgZkAeVx0dTgt6KrscHSh4kJD2VjXWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798728356;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=/gl5AkScyR5mGcDlO7vCkzVDuHEL5/9eGFsw/rKJXQw=;
+	b=5FfnYedtIDwcK4qisPv3jBIcjQMOVM9CfMeI+pvM2ZMU5rxmzjzHxjXtMfqPYnmLSBeC
+	 fk7LHpCyQb4SSP0E+ldk8uSrL0kUcPyHFWWSMcd5reypkYZfvGkCDwNJo0qrW7kccBj8x
+	 uPN2g2m2nR2cmo+6u9Z8SMhbxYZsQEnvIREneUXJHZgdGtnvWKRV0KIXJdn3Nak33WUki
+	 LIqwJGenk2o3Fv0p537CpljgvjgUK+mYTHsoSqEf2LLeH25fT0CijUkISYiIHiDC+yeeY
+	 v1q2Tsm+ASX2bNUak0tTWgCRR53YGtzJ145mKW9/6PJ94vXAnagDPfj0bKdRUzRL3nw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="G8/xf62B";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dcDtKsX7;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E86B560A260B;
-	Thu, 31 Dec 2026 14:45:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C74E606A31F;
+	Thu, 31 Dec 2026 14:45:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G8/xf62B
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dcDtKsX7
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798728358;
-	b=mnx4Qywdly9/bpW9KSNHrwoz7yIRG2NjLHX6BrMJu7BgXwm/hHzhTkOinq/+yHvPbw9d
-	 LTv97S1GHNZmw9vnG6w/In503F0nS8U2uOgRh+JuZV/JQTYrE5r6Im4H+yA73WXaICxfo
-	 HUOj6KQ7BbIDHEDkZ19JsBMtJeEE6lRszg1OzvrgdfDc9+TApJ9oOIl3PkgxuqMHuasUB
-	 N3oe98BXetMnTEd4kA1NwDABOXIwE26vzEzcyiooZ+tEC4B3kB6MV7aH3HfX9WQO5zhrF
-	 HmPMeeK9R+v9UlzYYTpZ+pH13uYxDVGwDz2BeStBKmHB2Xyj/ossSehkMkkI1gxcrmA==
+	t=1798728356;
+	b=OtQoNpVx79nhR3FKA3cGBMd0MUhcQ2T5Ex+10FKBaNCWmCWl4+x8SKpGuh1lbVLfJ7II
+	 ikIQEzcb2R9d2o8hJAeasMxWHO9TuPXp1/PZGN2/58I1i5ibFARoetFPDXdOy41kC4JCE
+	 L+98xHlqpq5alBQpkVA69ju9CuLv9/50yshs4aVzeqEFUd6LuRlM1A+dsvP3ixLEYj4Im
+	 cGxdWBX5doKsv2e5k7jSyYgiJo/nrSUbtDuGAVBUGDwU6J56aO0fhAuJl4AeMejo1qAbU
+	 CknKnVqpX4vcf/cRAodER1pjCLQn4rdARHZDLVU5wkEVVgs5tBU5W25zq56ms0Bs4CA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798728358;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Bx27kbRivIw3+dWKdt9EBvOH1qzNGmY0+DiUo3K9QK8=;
-	b=Zn8oIi8tC07jOcnXe/Xi+2/ci72CWCeLZlw3kuo9U0rUs7sdUBX9fSyGgiDjPaDrrPd2
-	 zdpTFS/NuyCSR1/Ss4P9S+7aHUkA8eoGE9WXmX1OCez10P/GbHesTE7SrbfvFFgy5xTIw
-	 DXAfFl0XboKesQPGwA49VnLil9O6X9IvWPV13DuttKUQQI3jraRc/eIA/RuC1OPTN40gA
-	 9WjROBWZFzPB5zREJA4sn1vityeIJVgN+VT33K9HiQrqavC9cL40T0tvOo0MJ+xy9NhIo
-	 IqvHGpQJHfjnGKMXus/GLZDnspa+v4gavk1Vr+zI+hhJSn1EMcJVFD2UljZ/HUA0WlQ==
+	c=relaxed/relaxed; t=1798728356;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=/gl5AkScyR5mGcDlO7vCkzVDuHEL5/9eGFsw/rKJXQw=;
+	b=xT1YUYxTQYmnSnucIAJsYCF4ciUfM8sIoHmHStZguU6Lympnmn1FiFOZzLTDr/grIRq+
+	 8tK02WeYnKjtqfkQxPfEugbzJarL+Oi37FWUAQV0muBX2/m6MWIJnPvrLiKHUdv6RVbi6
+	 UdjuvwIAy4W/I8eT70FiXzpERYKg2Jg0Bj+fVCLASQuJjZinTInn1mwzGrlsiyqXg4PZJ
+	 XyR083G6cJH8ljA4nLlbXl2fou0CZgXKuxDiChfWIRZD40LRjCVX4lmMwJNl2+yIFWpBl
+	 SnMqKqUVQnRdReq8gaWvuIWzina6gEvSBenqkEZwJUCmcmRaEDTIC9scsY2rGaUCNaw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 76DE61F01D4B;
-	Thu, 31 Dec 2026 14:45:57 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 186F11F000DA;
+	Thu, 31 Dec 2026 14:45:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798728358;
-	bh=Bx27kbRivIw3+dWKdt9EBvOH1qzNGmY0+DiUo3K9QK8=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=G8/xf62BwMl4zH79UlvFR0NicToApExVN9SOFSmjRDs8DaHBAzL/Qbuaf0WcMR8sj
-	 4e2e0QzxQMU1KSr86CrrYC9mKPGVJ2gKg/6jVIoSxksmMt6nT8r2JEAl2H8ZvI73J0
-	 TuO8wOH/Vt3HmNOiR5hS9M4KZdvN7PsvlutarWJDsJdZF/hZAasX0scuWs/M2OTU3K
-	 8hspUiR4E9F664cOUbaQCMEk2QvdFCpnBE4HEpuTbnZGBGNmn7feJiVlu0Tiz/ekv2
-	 PIzLOrha0FQlcRqhGb+fjPBxZdGIvxr8NOaY3PFcmmFM+Kvk//KBClgMwL/b8pTnj5
-	 8IkLTVTQlyxrA==
+	s=k20260515; t=1798728356;
+	bh=/gl5AkScyR5mGcDlO7vCkzVDuHEL5/9eGFsw/rKJXQw=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=dcDtKsX7Xb8GZBienE5pkoMtDwCvzwug9eND0CZxmDBt8btOr+tRUviNIu+MWM2Uz
+	 knp5mIJ2LCEfoYg3ISaaVJITid1OnQXk4VA4IaWJ4EMQFeRZ6ro9uFigwulQIgY9zJ
+	 qlHfBeH2YqPJZp3nlbfh/rQbtJ0Fg0nVN1E0t4LssLw4DMoNwIyVNRc4vqa2/mo2K8
+	 6TQG5J6KqCv9qfPb4NQyoIQqTacrnrUsR/Lw/BJdQd8nU2Kxrj5Q3xc6tEQTL5xJzn
+	 QYdAQI13EIpp1J7achdi6DgzksqieiWmRFA4/kLq3KNa0K9JtFMPFoL0wavMXby/MF
+	 TKI56sfyaaQYw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id F2AF158EEC;
-	Thu, 31 Dec 2026 14:45:56 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 6917658ECF;
+	Thu, 31 Dec 2026 14:45:54 +0000 (UTC)
 From: Bruce Tsao via B4 Relay <devnull+bruce.tsao.analog.com@kernel.org>
-Date: Thu, 31 Dec 2026 22:45:45 +0800
-Subject: [PATCH v3 9/9] iio: dac: ad5758: add support for AD5413
+Subject: [PATCH v3 0/9] iio: dac: add support for AD5413
+Date: Thu, 31 Dec 2026 22:45:36 +0800
+Message-Id: <20261231-ad5413-upstream-v3-0-cdb880ce3280@analog.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,9 +84,11 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-ad5413-upstream-v3-9-cdb880ce3280@analog.com>
-References: <20261231-ad5413-upstream-v3-0-cdb880ce3280@analog.com>
-In-Reply-To: <20261231-ad5413-upstream-v3-0-cdb880ce3280@analog.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNwQ7CIBAFf6XZsxigFBtP/ofpAWG3JbGlgUo0D
+ f8u9u5xJnnzdkgYPSa4NjtEzD75sFRoTw3YySwjMu8qg+RSCy4uzLhOiZa91rRFNDOjXmtFRIr
+ cA+pqjUj+fRTvQ+XJpy3Ez3GQxc/+b2XBONOCFLc9IcnuZhbzDOPZhhmGUsoXEdctHq8AAAA=
+X-Change-ID: 20261017-ad5413-upstream-f8664fff4fdb
 To: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
  Michael Hennerich <Michael.Hennerich@analog.com>, 
  Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
@@ -95,472 +98,225 @@ To: =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
 Cc: linux@analog.com, linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Bruce Tsao <bruce.tsao@analog.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798728353; l=14286;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798728353; l=10700;
  i=bruce.tsao@analog.com; s=20261017; h=from:subject:message-id;
- bh=mtIput546NKohSpVy6xpHT2cvDqxD52mb/M22rm3VPg=;
- b=p6V8SoYCzJ/ouTtD0j+Ny8seaTlvj9Kot650bLzGxtYqpgJRCC13BSmYPASWsopfE3QrPI1Sq
- dJ6E52IwHMbDvdHi68Hbx0zWtyt3ci8XJ+biCJLAYA2880iG+gXwMWJ
+ bh=YSsZoRj6oHPXtbpb3IUQfG2ft74Ms+XIYlSWpWnbGo0=;
+ b=VespYj1AK7sPXlUYz2mwfatZ/bJBeAWWEOYJlTbxAW78M2NUBZOGGuUXFxT9PsDp9bWvJCCjl
+ HbVgKY4zjEyAHhhxSUeLT/MioHxSCteKPErTiokAap3Gw/2w1Vu2BcA
 X-Developer-Key: i=bruce.tsao@analog.com; a=ed25519;
  pk=dT7qI1i91oYvnYmY2ljmdZ0ZQoCZIzrQ8hnsyjuBedg=
 X-Endpoint-Received: by B4 Relay for bruce.tsao@analog.com/20261017 with
  auth_id=1215
 X-Original-From: Bruce Tsao <bruce.tsao@analog.com>
 Reply-To: bruce.tsao@analog.com
-Content-Transfer-Encoding: 7bit
 
-From: Bruce Tsao <bruce.tsao@analog.com>
+This series adds support for the Analog Devices AD5413 to the ad5758
+driver and binding. The AD5413 is a single-channel, 14-bit DAC with a
+voltage output (+/-10.5 V) and a current output (0 mA to 24 mA). It
+shares the register map and the SPI protocol of the AD5758 and differs
+in having 14 bits, no dc-to-dc converter, one range per output function
+and the SPI CRC enabled after reset.
 
-The AD5413 is a single-channel, 14-bit current and voltage output DAC
-with the register map and the SPI protocol of the AD5758. The
-differences handled here:
+v3 follows the review of v2. The series grew from four to nine patches
+because the preparation is now split into one patch per change:
 
-- 14-bit resolution; the DAC code is left-justified in the 16-bit
-  register field.
-- No dc-to-dc converter. The output function is selected with
-  adi,ch-func and each function has one range, +/-10.5 V or 0 mA to
-  24 mA.
-- The SPI CRC is enabled after reset and is kept enabled, so every
-  frame carries a CRC-8. The AD5758 keeps the CRC disabled as before.
-- The reset line is handled through the reset controller framework,
-  with the software reset as fallback. The reset control is requested
-  before the supplies are enabled, so that a probe deferral does not
-  switch the supplies on and off.
-- The DAC input register is written before the output is enabled, with
-  the code for 0 V or 0 mA. The data sheet asks for this write in the
-  power-up sequence; without it the output on the evaluation board was
-  -10.69 V or 25.72 mA until the first write from user space. The slew
-  rate control is enabled after this write. The data sheet lists the
-  slew rate in the step before it; in that order the write itself is
-  slewed, and with adi,slew-time-us set the output went to -10.4 V at
-  probe and took half the slew time to reach 0 V on the evaluation
-  board. The AD5758 sequence is not changed.
+- Patches 1 and 2 are the binding: the supplies of the AD5758, which
+  the binding did not describe, and then the AD5413.
+- Patches 3 to 8 prepare the driver: chip_info, the SPI frames in a
+  byte buffer, the two feature flags, the supplies, the CRC and the
+  spelling of the full scale constant.
+- Patch 9 adds the AD5413.
 
-The parsing of adi,slew-time-us moves into a helper, as the property
-applies to both devices. The helper now fails the probe when the
-property is present but cannot be read, instead of silently using the
-default. This also applies to the AD5758.
+What changes for the AD5758:
 
-The slew rate step of the AD5413 counts LSBs of the 16-bit register,
-as on the AD5758, so the full scale used for the slew time is the same
-for both devices. Measured on the evaluation board: with 16 s
-requested, half the range takes 8 s.
+- The driver now enables the supplies (patch 6). A device tree without
+  them gets dummy regulators and a warning, and dtbs_check warns
+  (patch 1). I found no users in the tree.
+- adi,slew-time-us that is present but cannot be read now fails the
+  probe instead of silently disabling the slew rate control (patch 9).
+- A debugfs register read with an address above 0xFFFF no longer ORs
+  the excess bits into the command byte (patch 4).
 
-A failing ad5758_init() is now reported with dev_err_probe(), so that a
-probe deferral is not logged as an error.
+Everything else is meant to leave the AD5758 as it is, including its
+reset GPIO handling and its power-up sequence.
+
+Reset (Jonathan, Andy, Krzysztof): the AD5413 uses the reset controller
+framework with the software reset as fallback. The AD5758 keeps its
+GPIO handling: its driver and binding example use the flag as the line
+level, so moving it to the framework would leave a device tree written
+for the current driver in reset. This was discussed in
+https://lore.kernel.org/all/20261228-rich-opalescent-yak-bad6e8@quoll/
+and
+https://lore.kernel.org/all/20261230191853.53efeff2@jic23-hlaptop/
+
+Two points from the Sashiko review of v2 were checked on hardware:
+
+- Slew rate of the AD5413: the report was right. v2 computed the slew
+  time with a full scale of 16383 codes, but the slew rate step counts
+  LSBs of the 16-bit register as on the AD5758. With
+  adi,slew-time-us = <16000000> half the range took 32 s instead of
+  8 s. v3 uses the same full scale for both devices; half the range
+  now takes 8 s.
+
+  While measuring this I found that with the slew rate control enabled
+  the output went to -10.4 V at probe and ramped to 0 V, because the
+  write of the DAC input register before the output is enabled was
+  slewed as well. The data sheet lists the slew rate before that write
+  in its power-up sequence. Patch 9 enables the slew rate control after
+  the write for the AD5413; the output then stays at 0 V at probe.
+
+- Powerdown of the AD5413 in current mode: not reproduced. After
+  powerdown and power-up without a new write the output returns to the
+  value it had (0.00 mA after probe, 11.92 mA at mid scale), so the
+  code is unchanged.
+
+Open point: adi,range-microamp. Its negative ranges do not pass the
+schema check, because -microamp is typed as an unsigned array. The
+property is unchanged from the original binding and this series does
+not touch it; the avss-supply rule of patch 1 only tests whether the
+lower limit is 0 or 4000, so it does not depend on the sign. I asked
+about this in the v2 thread and am happy to fix it in a separate patch
+if that is the preferred way.
+
+Testing:
+
+The host is an NXP i.MX93 FRDM board running the NXP 6.6.36 kernel, so
+the driver of this series was built as an out-of-tree module for that
+kernel, with two small compatibility headers (devm_mutex_init() and
+linux/unaligned.h). On iio/togreg each patch was build-tested (arm64,
+W=1), and the series was checked with dt_binding_check and
+checkpatch --strict. The outputs were measured with a multimeter. The
+measurements from 2026-12-28 through 12-30 used the office PSU and
+meter; the 2026-12-31 final check used a different PSU and meter at
+home, so I do not claim calibration between the two sets.
+
+AD5413 (EVAL-AD5413SDZ):
+- Voltage output, final check on 2026-12-31: 0.000 V after probe;
+  -10.56 V at raw 0, +10.55 V at raw 16383 and 0.000 V at raw 8192.
+  At raw 0, powerdown makes the measured output 0.000 V;
+  power-up restores the programmed -10.56 V DAC value without rewriting
+  the DAC.
+- Current output, 2026-12-30: 0.001 mA after an explicit raw 0 write;
+  5.96, 11.92, 17.89 and 23.86 mA from one quarter to full scale. Both
+  S3 cases passed: with raw 0 and with a programmed mid-scale code,
+  powerdown and power-up return the expected output without a new raw
+  write.
+- Slew rate, voltage output, adi,slew-time-us = <16000000>: 0 V after
+  probe, half the range in 32 s with v2's 16383-code full scale and in
+  8 s with the fix in this series, in both directions. DAC_OUTPUT
+  stepped at about 4100 codes per second after the fix.
+- The digital and analog diagnostic result registers read 0 after
+  probe and after the writes, except for the noted sticky flags on the
+  AD5758 current run below.
+
+AD5758 (EVAL-AD5758SDZ), final check on 2026-12-31:
+- Voltage output: after probe the existing raw-0 behaviour gives
+  -10.70 V. Raw 16384 gives -5.029 V and raw 32768 gives 0.000 V.
+  At mid scale, powerdown gives 0.002 V and power-up returns to
+  0.000 V without rewriting the DAC.
+- Current output: after probe raw 0 still gives 24.33 mA (the existing
+  behaviour); an explicit raw 0 write gives 0.001 mA, then raw 16384,
+  32768 and 65535 give 5.99, 12.00 and 23.99 mA. At mid scale,
+  powerdown gives 0.01 mA and power-up returns to 12.00 mA without a
+  new raw write.
+- During the current run the sticky ANALOG_DIAG_RESULTS bits
+  DCDC_P_PWR_ERR and IOUT_OC_ERR were set (0x15 = 0x280). The live
+  status register 0x16 remained 0 and every current point, including
+  power-up after powerdown, was correct. A reboot for the slew test
+  cleared the bits. The 24 V supply read 24.00 V, 0.004 A during the
+  measurement, and the observed output did not show an active fault.
+- Slew rate, voltage output, adi,slew-time-us = <16000000>: raw 0 to
+  mid scale took 8.13 s by stopwatch and ended at 0.000 V. DAC_OUTPUT
+  moved at about 4070 codes per second and SLEW_BUSY cleared between
+  7.78 s and 8.30 s.
+- CHIP_ID reads 0x0202 in all modes. The diagnostic registers in the
+  voltage and slew runs read 0.
+
+The observation reported with v2 still holds for the AD5758 and does
+not come from this series: between probe and the first write the
+output is at the negative limit of a bipolar voltage range, or about
+24 mA in the 0 mA to 24 mA range.
+
+Not tested:
+- The supplies. The test device trees have none, so dummy regulators
+  were used.
+- The reset of the AD5413 through reset-gpios. On the vendor kernel
+  the reset control came from a "resets" phandle to that kernel's GPIO
+  reset driver. The software reset fallback was not exercised either.
+- The slew rate control in current mode, and slew times other than
+  the one above.
+
+Use of tools: an AI coding assistant (GitHub Copilot with Claude
+models) was used throughout this series. Under my direction it wrote
+most of the driver and binding changes, the commit messages and this
+cover letter, ran the build and schema checks and ran the test
+commands on the board. I chose the design following the reviews of v1
+and v2, took the measurements above myself and reviewed the patches.
 
 Signed-off-by: Bruce Tsao <bruce.tsao@analog.com>
 ---
- drivers/iio/dac/Kconfig  |   9 +-
- drivers/iio/dac/ad5758.c | 209 ++++++++++++++++++++++++++++++++++++++++-------
- 2 files changed, 187 insertions(+), 31 deletions(-)
+Changes in v3:
+- Binding: describe the supplies of the AD5758 in a precursor patch;
+  avdd1, avdd2 and vlogic are required, avss is required for the
+  voltage output and for the current ranges with a lower limit other
+  than 0 or 4000 uA (Jonathan).
+- Binding: document the polarity expected for reset-gpios for each
+  device (Sashiko review, Krzysztof).
+- Driver: split the preparation into one patch per change; has_dcdc
+  and the CRC flag are added in a patch of their own (Andy).
+- Driver: name the CRC flag has_crc (Andy).
+- Driver: start the kernel-doc of chip_info in the patch that adds the
+  structure; use BIT() and BIT_ULL(); return -ENODATA when there is no
+  match data (Andy).
+- Driver: take the 16-bit value as u16 in the frame helper and give
+  the CRC byte of the CRC disable frame as a separate byte (Andy).
+- Driver: enable the supplies for both devices; avss is optional
+  (Jonathan).
+- Driver: fill the CRC table only once and give the polynomial at the
+  call (Jonathan, Sashiko review).
+- Driver: write the full scale constant with MICRO (Jonathan).
+- Driver: use device_property_present() for adi,slew-time-us and
+  adi,ch-func and report a property that cannot be read (Jonathan).
+- Driver: request the reset control before the supplies are enabled
+  and report a failing init with dev_err_probe() (Sashiko review).
+- Driver: sort the match tables, list the devices in Kconfig and use
+  "AD5758 and similar" in the Kconfig entry, the file header and the
+  module description (Jonathan, Andy).
+- Driver: use temporaries with their own names in the zero code
+  calculation and a local struct device pointer in the new functions
+  (Andy).
+- Driver: use the full scale of the 16-bit register for the slew time
+  of the AD5413 (Sashiko review) and enable the slew rate control
+  after the DAC input register is written (found while testing).
+- Driver: drop the "if (ret < 0)" to "if (ret)" changes in existing
+  code that v2 carried along (Jonathan, Andy).
+- Link to v2: https://lore.kernel.org/r/20261220-ad5413-upstream-v2-0-d4ec64d1431c@analog.com
 
-diff --git a/drivers/iio/dac/Kconfig b/drivers/iio/dac/Kconfig
-index 6352300db71f..ba6e2de36e7c 100644
---- a/drivers/iio/dac/Kconfig
-+++ b/drivers/iio/dac/Kconfig
-@@ -318,12 +318,15 @@ config AD5755
- 	  module will be called ad5755.
- 
- config AD5758
--	tristate "Analog Devices AD5758 DAC driver"
-+	tristate "Analog Devices AD5758 and similar single channel DAC driver"
- 	depends on SPI_MASTER
- 	select CRC8
- 	help
--	  Say yes here to build support for Analog Devices AD5758 single channel
--	  Digital to Analog Converter.
-+	  Say yes here to build support for the following Analog Devices
-+	  single channel Digital to Analog Converters:
-+
-+	  - AD5413 (14-bit)
-+	  - AD5758 (16-bit, dc-to-dc converter)
- 
- 	  To compile this driver as a module, choose M here: the
- 	  module will be called ad5758.
-diff --git a/drivers/iio/dac/ad5758.c b/drivers/iio/dac/ad5758.c
-index 7fb416f2875e..207b7d625d7d 100644
---- a/drivers/iio/dac/ad5758.c
-+++ b/drivers/iio/dac/ad5758.c
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0
- /*
-- * AD5758 Digital to analog converters driver
-+ * AD5758 and similar Digital to analog converters driver
-  *
-  * Copyright 2018 Analog Devices Inc.
-  *
-@@ -15,6 +15,7 @@
- #include <linux/once.h>
- #include <linux/property.h>
- #include <linux/regulator/consumer.h>
-+#include <linux/reset.h>
- #include <linux/spi/spi.h>
- #include <linux/unaligned.h>
- #include <linux/units.h>
-@@ -23,6 +24,8 @@
- #include <linux/iio/iio.h>
- #include <linux/iio/sysfs.h>
- 
-+#include <dt-bindings/iio/addac/adi,ad74413r.h>
-+
- /* AD5758 registers definition */
- #define AD5758_NOP				0x00
- #define AD5758_DAC_INPUT			0x01
-@@ -96,24 +99,35 @@
- 
- #define AD5758_FULL_SCALE_MICRO	(65535ULL * MICRO)
- 
-+struct ad5758_range {
-+	int reg;
-+	int min;
-+	int max;
-+};
-+
- /**
-  * struct ad5758_chip_info - chip specific information
-  * @name:		device name
-  * @realbits:		DAC resolution in bits
-  * @has_dcdc:		the device has a dc-to-dc converter
-  * @has_crc:		the SPI frames carry a CRC
-+ * @reset_use_reset_ctrl: the reset line is handled by a reset controller
-+ * @write_dac_before_enable: the DAC code is written before the output is
-+ *			enabled
-+ * @voltage_range:	fixed voltage output range, for devices without a
-+ *			dc-to-dc converter
-+ * @current_range:	fixed current output range, for devices without a
-+ *			dc-to-dc converter
-  */
- struct ad5758_chip_info {
- 	const char *name;
- 	u8 realbits;
- 	bool has_dcdc;
- 	bool has_crc;
--};
--
--struct ad5758_range {
--	int reg;
--	int min;
--	int max;
-+	bool reset_use_reset_ctrl;
-+	bool write_dac_before_enable;
-+	struct ad5758_range voltage_range;
-+	struct ad5758_range current_range;
- };
- 
- /**
-@@ -121,11 +135,13 @@ struct ad5758_range {
-  * @spi:	spi_device
-  * @lock:	mutex lock
-  * @gpio_reset:	gpio descriptor for the reset line
-+ * @reset:	reset controller for the reset line
-  * @chip:	chip specific information
-  * @out_range:	struct which stores the output range
-  * @dc_dc_mode:	variable which stores the mode of operation
-  * @dc_dc_ilim:	variable which stores the dc-to-dc converter current limit
-  * @slew_time:	variable which stores the target slew time
-+ * @ch_func:	variable which stores the output function of the channel
-  * @pwr_down:	variable which contains whether a channel is powered down or not
-  * @d8:	spi transfer buffers
-  */
-@@ -133,11 +149,13 @@ struct ad5758_state {
- 	struct spi_device *spi;
- 	struct mutex lock;
- 	struct gpio_desc *gpio_reset;
-+	struct reset_control *reset;
- 	const struct ad5758_chip_info *chip;
- 	struct ad5758_range out_range;
- 	unsigned int dc_dc_mode;
- 	unsigned int dc_dc_ilim;
- 	unsigned int slew_time;
-+	unsigned int ch_func;
- 	bool pwr_down;
- 	u8 d8[3][4] __aligned(IIO_DMA_MINALIGN);
- };
-@@ -505,6 +523,26 @@ static int ad5758_internal_buffers_en(struct ad5758_state *st, bool enable)
- 
- static int ad5758_reset(struct ad5758_state *st)
- {
-+	int ret;
-+
-+	if (st->reset) {
-+		ret = reset_control_assert(st->reset);
-+		if (ret)
-+			return ret;
-+
-+		/* Minimum RESET low pulse width is 5 us (t15) */
-+		fsleep(100);
-+
-+		ret = reset_control_deassert(st->reset);
-+		if (ret)
-+			return ret;
-+
-+		/* No SPI access within 100 us of a reset (t17) */
-+		fsleep(100);
-+
-+		return 0;
-+	}
-+
- 	if (st->gpio_reset) {
- 		gpiod_set_value(st->gpio_reset, 0);
- 		usleep_range(100, 1000);
-@@ -544,6 +582,24 @@ static int ad5758_reg_access(struct iio_dev *indio_dev,
- 	return ret;
- }
- 
-+/* DAC data is left-justified in the 16-bit register field */
-+static unsigned int ad5758_data_shift(const struct ad5758_state *st)
-+{
-+	return 16 - st->chip->realbits;
-+}
-+
-+/* DAC code for an output of 0 V or 0 mA */
-+static unsigned int ad5758_zero_code(const struct ad5758_state *st)
-+{
-+	s64 below_zero = -(s64)st->out_range.min;
-+	int span = st->out_range.max - st->out_range.min;
-+
-+	if (below_zero <= 0)
-+		return 0;
-+
-+	return div_s64(below_zero * BIT_ULL(st->chip->realbits), span);
-+}
-+
- static int ad5758_read_raw(struct iio_dev *indio_dev,
- 			   struct iio_chan_spec const *chan,
- 			   int *val, int *val2, long info)
-@@ -559,7 +615,7 @@ static int ad5758_read_raw(struct iio_dev *indio_dev,
- 		if (ret < 0)
- 			return ret;
- 
--		*val = ret;
-+		*val = ret >> ad5758_data_shift(st);
- 		return IIO_VAL_INT;
- 	case IIO_CHAN_INFO_SCALE:
- 		min = st->out_range.min;
-@@ -590,7 +646,8 @@ static int ad5758_write_raw(struct iio_dev *indio_dev,
- 			return -EINVAL;
- 
- 		mutex_lock(&st->lock);
--		ret = ad5758_spi_reg_write(st, AD5758_DAC_INPUT, val);
-+		ret = ad5758_spi_reg_write(st, AD5758_DAC_INPUT,
-+					   val << ad5758_data_shift(st));
- 		mutex_unlock(&st->lock);
- 		return ret;
- 	default:
-@@ -723,12 +780,74 @@ static int ad5758_find_out_range(struct ad5758_state *st,
- 	return -EINVAL;
- }
- 
-+static int ad5758_parse_slew_time(struct ad5758_state *st)
-+{
-+	const char *propname = "adi,slew-time-us";
-+	struct device *dev = &st->spi->dev;
-+	int ret;
-+
-+	st->slew_time = 0;
-+	if (!device_property_present(dev, propname))
-+		return 0;
-+
-+	ret = device_property_read_u32(dev, propname, &st->slew_time);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to read \"%s\"\n",
-+				     propname);
-+
-+	return 0;
-+}
-+
-+static int ad5758_parse_ch_func(struct ad5758_state *st)
-+{
-+	const char *propname = "adi,ch-func";
-+	struct device *dev = &st->spi->dev;
-+	int ret;
-+
-+	if (!device_property_present(dev, propname))
-+		return dev_err_probe(dev, -EINVAL, "Missing \"%s\" property\n",
-+				     propname);
-+
-+	ret = device_property_read_u32(dev, propname, &st->ch_func);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to read \"%s\"\n",
-+				     propname);
-+
-+	switch (st->ch_func) {
-+	case CH_FUNC_VOLTAGE_OUTPUT:
-+		st->out_range = st->chip->voltage_range;
-+		return 0;
-+	case CH_FUNC_CURRENT_OUTPUT:
-+		st->out_range = st->chip->current_range;
-+		return 0;
-+	default:
-+		return dev_err_probe(dev, -EINVAL, "Invalid \"%s\" value %u\n",
-+				     propname, st->ch_func);
-+	}
-+}
-+
-+static bool ad5758_is_voltage_out(const struct ad5758_state *st)
-+{
-+	if (st->chip->has_dcdc)
-+		return st->dc_dc_mode == AD5758_DCDC_MODE_DPC_VOLTAGE;
-+
-+	return st->ch_func == CH_FUNC_VOLTAGE_OUTPUT;
-+}
-+
- static int ad5758_parse_dt(struct ad5758_state *st)
- {
- 	unsigned int tmp, tmparray[2], size;
- 	const struct ad5758_range *range;
- 	int *index, ret;
- 
-+	ret = ad5758_parse_slew_time(st);
-+	if (ret)
-+		return ret;
-+
-+	/* Without a dc-to-dc converter the output is selected by adi,ch-func */
-+	if (!st->chip->has_dcdc)
-+		return ad5758_parse_ch_func(st);
-+
- 	st->dc_dc_ilim = 0;
- 	ret = device_property_read_u32(&st->spi->dev,
- 				       "adi,dc-dc-ilim-microamp", &tmp);
-@@ -785,14 +904,6 @@ static int ad5758_parse_dt(struct ad5758_state *st)
- 		return ret;
- 	}
- 
--	ret = device_property_read_u32(&st->spi->dev, "adi,slew-time-us", &tmp);
--	if (ret) {
--		dev_dbg(&st->spi->dev, "Missing \"slew-time-us\" property\n");
--		st->slew_time = 0;
--	} else {
--		st->slew_time = tmp;
--	}
--
- 	return 0;
- }
- 
-@@ -800,10 +911,12 @@ static int ad5758_init(struct ad5758_state *st)
- {
- 	int regval, ret;
- 
--	st->gpio_reset = devm_gpiod_get_optional(&st->spi->dev, "reset",
--						 GPIOD_OUT_HIGH);
--	if (IS_ERR(st->gpio_reset))
--		return PTR_ERR(st->gpio_reset);
-+	if (!st->chip->reset_use_reset_ctrl) {
-+		st->gpio_reset = devm_gpiod_get_optional(&st->spi->dev, "reset",
-+							 GPIOD_OUT_HIGH);
-+		if (IS_ERR(st->gpio_reset))
-+			return PTR_ERR(st->gpio_reset);
-+	}
- 
- 	/* Disable CRC checks */
- 	if (!st->chip->has_crc) {
-@@ -856,7 +969,7 @@ static int ad5758_init(struct ad5758_state *st)
- 		return ret;
- 
- 	/* Enable Slew Rate Control, set the slew rate clock and step */
--	if (st->slew_time) {
-+	if (st->slew_time && !st->chip->write_dac_before_enable) {
- 		ret = ad5758_slew_rate_config(st);
- 		if (ret < 0)
- 			return ret;
-@@ -867,6 +980,21 @@ static int ad5758_init(struct ad5758_state *st)
- 	if (ret < 0)
- 		return ret;
- 
-+	if (st->chip->write_dac_before_enable) {
-+		/* Without this write the output is wrong until the first one */
-+		ret = ad5758_spi_reg_write(st, AD5758_DAC_INPUT,
-+					   ad5758_zero_code(st) << ad5758_data_shift(st));
-+		if (ret)
-+			return ret;
-+
-+		/* Enabled after the write above, which would be slewed otherwise */
-+		if (st->slew_time) {
-+			ret = ad5758_slew_rate_config(st);
-+			if (ret < 0)
-+				return ret;
-+		}
-+	}
-+
- 	/* Enable VIOUT */
- 	return ad5758_spi_write_mask(st, AD5758_DAC_CONFIG,
- 				     AD5758_DAC_CONFIG_OUT_EN_MSK,
-@@ -911,11 +1039,18 @@ static int ad5758_probe(struct spi_device *spi)
- 	if (ret < 0)
- 		return ret;
- 
--	if (st->dc_dc_mode == AD5758_DCDC_MODE_DPC_VOLTAGE)
-+	if (ad5758_is_voltage_out(st))
- 		indio_dev->channels = ad5758_voltage_ch;
- 	else
- 		indio_dev->channels = ad5758_current_ch;
- 
-+	if (st->chip->reset_use_reset_ctrl) {
-+		st->reset = devm_reset_control_get_optional_exclusive(&spi->dev, NULL);
-+		if (IS_ERR(st->reset))
-+			return dev_err_probe(&spi->dev, PTR_ERR(st->reset),
-+					     "Failed to get reset control\n");
-+	}
-+
- 	ret = devm_regulator_bulk_get_enable(&spi->dev,
- 					     ARRAY_SIZE(ad5758_supply_names),
- 					     ad5758_supply_names);
-@@ -934,10 +1069,8 @@ static int ad5758_probe(struct spi_device *spi)
- 		DO_ONCE_SLEEPABLE(crc8_populate_msb, ad5758_crc8_table, 0x07);
- 
- 	ret = ad5758_init(st);
--	if (ret < 0) {
--		dev_err(&spi->dev, "AD5758 init failed\n");
--		return ret;
--	}
-+	if (ret < 0)
-+		return dev_err_probe(&spi->dev, ret, "AD5758 init failed\n");
- 
- 	return devm_iio_device_register(&st->spi->dev, indio_dev);
- }
-@@ -949,13 +1082,33 @@ static const struct ad5758_chip_info ad5758_chip_info = {
- 	.has_crc = false,
- };
- 
-+static const struct ad5758_chip_info ad5413_chip_info = {
-+	.name = "ad5413",
-+	.realbits = 14,
-+	.has_crc = true,
-+	.reset_use_reset_ctrl = true,
-+	.write_dac_before_enable = true,
-+	.voltage_range = {
-+		.reg = AD5758_RANGE_PLUSMINUS_10V,
-+		.min = -10500000,
-+		.max = 10500000,
-+	},
-+	.current_range = {
-+		.reg = AD5758_RANGE_0mA_24mA,
-+		.min = 0,
-+		.max = 24000,
-+	},
-+};
-+
- static const struct spi_device_id ad5758_id[] = {
-+	{ .name = "ad5413", .driver_data = (kernel_ulong_t)&ad5413_chip_info },
- 	{ .name = "ad5758", .driver_data = (kernel_ulong_t)&ad5758_chip_info },
- 	{ }
- };
- MODULE_DEVICE_TABLE(spi, ad5758_id);
- 
- static const struct of_device_id ad5758_of_match[] = {
-+	{ .compatible = "adi,ad5413", .data = &ad5413_chip_info },
- 	{ .compatible = "adi,ad5758", .data = &ad5758_chip_info },
- 	{ }
- };
-@@ -973,5 +1126,5 @@ static struct spi_driver ad5758_driver = {
- module_spi_driver(ad5758_driver);
- 
- MODULE_AUTHOR("Stefan Popa <stefan.popa@analog.com>");
--MODULE_DESCRIPTION("Analog Devices AD5758 DAC");
-+MODULE_DESCRIPTION("Analog Devices AD5758 and similar single channel DACs");
- MODULE_LICENSE("GPL v2");
+Changes in v2:
+  (unchanged from the v2 cover letter)
 
+---
+Bruce Tsao (9):
+      dt-bindings: iio: dac: adi,ad5758: add the supplies
+      dt-bindings: iio: dac: adi,ad5758: add AD5413
+      iio: dac: ad5758: add chip_info
+      iio: dac: ad5758: build SPI frames in a byte buffer
+      iio: dac: ad5758: add has_dcdc and has_crc to chip_info
+      iio: dac: ad5758: enable the supplies
+      iio: dac: ad5758: add CRC support for the SPI frames
+      iio: dac: ad5758: use MICRO for the full scale constant
+      iio: dac: ad5758: add support for AD5413
+
+ .../devicetree/bindings/iio/dac/adi,ad5758.yaml    | 144 ++++++++-
+ drivers/iio/dac/Kconfig                            |  10 +-
+ drivers/iio/dac/ad5758.c                           | 351 +++++++++++++++++----
+ 3 files changed, 433 insertions(+), 72 deletions(-)
+---
+base-commit: d0ac0ed03397698072d7b3b146b75cef734b70f9
+change-id: 20261017-ad5413-upstream-f8664fff4fdb
+
+Best regards,
 -- 
-2.53.0
+Bruce Tsao <bruce.tsao@analog.com>
 
 
