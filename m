@@ -1,62 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798756138;
-	b=H7YSqGYrdKP7nmvjPyAMUU6cva7yA9aVxUOXdBm+qAAkqD558bi2YwOeI81FYTmsMlI6
-	 XlgjOTkq9cssjp3ax9M/6zyHFQ1A8NLXSJoHFxV6h3odJDhjBsX6nDICUJjSF0zWN9HjY
-	 KiR8r1pCtVfeiAAfYyzD2YVVNXtJu5VG/eyxkm03Nyh/0x8cYlb6hnRXN8QEHGZEzYgms
-	 OkNoTd/NZzGewsI1z7uhXW2eVTWpVtQAmvV1P/zH8k1rTmRUR1SCEfNalhpAKMPg/L6f1
-	 sGCeu9HfeU/0aCSEXrsaxTVkYtjolXvE4EhVneOAr3I1GnBgfTNolHxsiAPAu1KrSTg==
+	t=1798756432;
+	b=eSVg8PabLqrx5Yqu1w/XO7hBbt1Y3LlwkjpMd+J3cCoRatKedtmYPvSkmQn6C5Iz5qVq
+	 If+zDywly4Y6dPImYKE6pKONkLSDcWTE/dEkdwGuyuvqCrI89j4oaZ5QTCp+SCFf5sXZB
+	 LEvl57CE3L+p1MbUP71owoN15i5viUUoLqtJ7OoaQ9PqU2gae9x787i+C2upQJWyBczgo
+	 bCj0yGHA6+FAeDVHRh3IdR/FeHcpT/YGarBfBXKlhhAWw4KVNFSMTK4LbSHap3HPV+6Kk
+	 R5uH4eD6RUxrFN6ImH1hGciYfLe7/eTa3S8Jyu879MPaWmQJXoNLuDXxijDHKd5qXbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798756138;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=Dk8yCONKiXvqTgsloE9Ad12RanKq6QGDc9YwNRUcRlw=;
-	b=rJy3SlqRj1RKBMlmxsU8lHfZmWrRkfWX3Ui7rC7rR2xLHGx0mKEL+b7Js6w6YFWxGW7L
-	 hdomrlEW9yPJaJFH+s+bj0hCSQz8I7TqvpVrn4G12wijrDMQI8zzyFuFcibDVyKDfCYJH
-	 +oCww6We7aQV5fx1ANEfAzbjbIfGlMBjdwb18T6dLyQsQIhEVrTBngH90VCGhdpU95FKu
-	 lQ1O3HfMiCKHlftnFKZtbR2D1ITKk6mCDFEJ1whjGfRx6eZqroVOw6qUDBsbEYShZ3hy+
-	 BlLXvnySL9ocUc36OiWjiRgYT4ETL/c9wTrB3f3GtZbregf5Zc6MVfQmYMfFntLUCNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798756432;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=hYttthIvwfkUdaxxiZ7W2CGxtS3RHOBSbJmAa1zVd7k=;
+	b=0GcJhK6lxRjQ2MugHnWvUzwhTXHr/P2TJ0HtQLnrO+SFPniJMzxzSttlajU+adYZAMWK
+	 iPle7pjdBLYLON5XxJ0clJ0uDHkVCshEJ6Pue3TTXZibK/D7kgtc3t3BDN7bnihX0zL9x
+	 nA7rRjHWhDp9xImL/RZC0NjRHBcQctZg94oXV2A5K4d3B0dmsUhc3nS1ztv3qLTz2LCRZ
+	 kQn/GC6SFeEUHbzCA2F3hKgvSUmZmwW+PGc7MkYj+POkH7RdkOPsQF5CBKYwb6o+e0yU9
+	 HN0pPzXSYNCwefGoEksnF2BAMpJK9dImRsui8UlpRxGBLOnx0Yaryfk3FwgsoUG+LRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b="tn/CgiGV";
-	arc=none smtp.remote-ip=192.134.164.83
-Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07A42606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 22:28:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07A42606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=upxv6Pa0;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 09A4A606A31F;
+	Thu, 31 Dec 2026 22:33:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09A4A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=tn/CgiGV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=Dk8yCONKiXvqTgsloE9Ad12RanKq6QGDc9YwNRUcRlw=;
-  b=tn/CgiGVd9Bi+Ve1EpY5DxInTlyGQfGGJ/1GEGjH1TQyZYUkYCoObtLj
-   DQ+6X9g37xcdt/WQ61iDTc4Yg4IqnsJikOvRowzmPWKGPX/CR+sDY41Qs
-   08kW+nLv6A5otLqzaNCdxpDlIMsO14dpSNfw8A6tvHvENkCf6QcKzXRIA
-   A=;
-X-CSE-ConnectionGUID: DRo2ZM0bRjOG67kINZmglg==
-X-CSE-MsgGUID: T9XPMCqlSsaQqGbIEGvZ8g==
-Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,139,1794870000"; 
-   d="scan'208";a="312387033"
-Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
-  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 23:28:55 +0100
-Date: Thu, 31 Dec 2026 23:28:54 +0100 (CET)
-From: Julia Lawall <julia.lawall@inria.fr>
-To: Filipe Manana <fdmanana@suse.com>
-cc: Qu Wenruo <wqu@suse.com>, Johannes Thumshirn <johannes.thumshirn@wdc.com>, 
-    David Sterba <dsterba@suse.com>, linux-kernel@vger.kernel.org, 
-    oe-kbuild-all@lists.linux.dev
-Subject: fs/btrfs/block-group.c:4758:1-20: btrfs_use_block_group_size_class()
- asserts &bg->lock is held but lacks __must_hold(&bg->lock) or
- __must_hold_shared(&bg->lock); check prototype (fwd)
-Message-ID: <23fbda78-c966-6b84-7f4c-3d6019593391@inria.fr>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=upxv6Pa0
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A86F7497;
+	Thu, 31 Dec 2026 14:33:41 -0800 (PST)
+Received: from thinkpad-e142931.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9B61F3F632;
+	Thu, 31 Dec 2026 14:33:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798756424; bh=T4NT3P+D+JzM1XI0MNwj8X3t4hgvbdNqE2je1SdxG4E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=upxv6Pa04+uVvFNlJzA9f2cacDf6wE/A9BZM9wLvgfqRNFbjlRS4PY5b1v6NWdxXC
+	 zuhyJHoHIEp8zNQ/OXiS/wcmPPhrBgui87N28gnNCJ+XTTg/mbFqqho6cwl403x7NS
+	 dPJWqNgW5yzPoohuDrxJLo3tc03+xNij1fT6AGEo=
+Date: Thu, 31 Dec 2026 22:33:25 +0000
+From: Wei-Lin Chang <weilin.chang@arm.com>
+To: Steven Price <steven.price@arm.com>, kvm@vger.kernel.org, 
+	kvmarm@lists.linux.dev
+Cc: Catalin Marinas <catalin.marinas@arm.com>, 
+	Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>, 
+	Oliver Upton <oliver.upton@linux.dev>, Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	Zenghui Yu <yuzenghui@huawei.com>, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
+	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
+	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
+	Vishal Annapurve <vannapurve@google.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+	Kohei Enju <enju.kohei@fujitsu.com>, Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Subject: Re: [PATCH v8 07/12] KVM: arm64: CCA: Destroy RTTs
+Message-ID: <6zgryly4ky2yapmnkoj6xwlpznctwbx673ntq3rdwl4lncvarm@oa4a4zqq6fsb>
+References: <20261216161749.161009-1-steven.price@arm.com>
+ <20261216161749.161009-8-steven.price@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,106 +71,175 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216161749.161009-8-steven.price@arm.com>
 
-Using __must_hold allows clang to check callers.
+On Wed, Dec 16, 2026 at 04:17:41PM +0000, Steven Price wrote:
+> The RMM owns the stage 2 page tables for a realm, and KVM must request
+> that the RMM creates/destroys entries as necessary. The physical pages
+> to store the page tables are delegated to the realm as required, and can
+> be undelegated when no longer used.
+> 
+> Creating new RTTs is the easy part, destroying them is a little more
+> tricky. The result of realm_rtt_destroy() can be used to effectively
+> walk the tree and destroy the entries (undelegating pages that were
+> given to the realm).
+> 
+> REALM_DESTROY requires no RECs, live mappings, or non-root RTTs. During
+> stage-2 teardown, mark a NEW or ACTIVE Realm DYING and unmap the protected
+> IPA half. Also unmap it when failed activation has already marked the
+> Realm DEAD. After the RECs have been destroyed, use REALM_TERMINATE to
+> move the Realm to ZOMBIE, then destroy non-root RTTs before destroying
+> the RD. Unprotected entries are not live and need no explicit unmap.
+> On successful teardown, undelegate the root RTTs only after the RD has
+> gone away. If teardown fails, retain references to root RTT pages that
+> may still be delegated while releasing host bookkeeping.
+> 
+> Signed-off-by: Steven Price <steven.price@arm.com>
+> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+> 
+> ---
+> Changes since v7:
+> - Move the DYING transition and protected IPA unmap into stage-2
+>   teardown. Yield during the RTT walk and retain page-table
+>   accounting for root RTT pages pinned on teardown errors.
+> - Define the protected IPA helper before its first use in this patch.
+> 
+> Changes since v6:
+> - Serialize final teardown with config_lock. On teardown errors,
+>   retain references to root RTT pages that may remain delegated while
+>   releasing the host stage-2 bookkeeping. Correct the RTT walk at
+>   the end of a partial range.
+> 
+> Changes since v5:
+> - Place RTT teardown after the mapping helpers it calls. Use the
+>   Realm unmap helper directly during destruction.
+> 
+> Changes since v4:
+> - Clarify Realm liveness and drop the stale start-level explanation.
+> - Fold the RTT destroy wrapper, use a scoped mutex guard, and unmap
+>   only private mappings during teardown.
+> 
+> Changes since v3:
+> - Match VTCR's minimum of two stage-2 levels for Realm RTTs.
+> - Use explicit config_lock cleanup in Realm destruction.
+> 
+> Changes since v2:
+> - Use the actual stage-2 start level and correct the RTT skip
+>   granularity. Free SRO state on final teardown errors.
+> 
+> Changes since v1:
+> - Tear down created Realms in both NEW and ACTIVE states. Fix the
+>   RTT start level, page accounting on failed undelegation, and
+>   handling of RTT granules returned by RMI.
+> ---
+>  arch/arm64/include/asm/kvm_rmi.h |   9 ++
+>  arch/arm64/kvm/mmu.c             |  16 ++-
+>  arch/arm64/kvm/rmi.c             | 171 ++++++++++++++++++++++++++++++-
+>  3 files changed, 192 insertions(+), 4 deletions(-)
+> 
+> diff --git a/arch/arm64/include/asm/kvm_rmi.h b/arch/arm64/include/asm/kvm_rmi.h
+> index 4e8d60d1cd7d..878c806a5513 100644
+> --- a/arch/arm64/include/asm/kvm_rmi.h
+> +++ b/arch/arm64/include/asm/kvm_rmi.h
+> @@ -59,6 +59,7 @@ enum realm_state {
+>   * @state: The lifetime state machine for the realm
+>   * @ia_bits: Number of valid Input Address bits in the IPA
+>   * @start_level: Starting level of the Realm Translation Table
+> + * @stage2_unmapped: The Realm's protected stage-2 mappings have been removed
+>   */
+>  struct realm {
+>  	phys_addr_t rd_phys;
+> @@ -72,12 +73,14 @@ struct realm {
+>  	enum realm_state state;
+>  	unsigned int ia_bits;
+>  	int start_level;
+> +	bool stage2_unmapped;
+>  };
+>  
+>  u32 kvm_rmm_ipa_limit(void);
+>  
+>  int kvm_init_realm(struct kvm *kvm);
+>  void kvm_destroy_realm(struct kvm *kvm);
+> +void kvm_realm_unmap_stage2_all(struct kvm *kvm);
+>  
+>  enum kvm_gfn_range_filter;
+>  
+> @@ -87,4 +90,10 @@ void kvm_realm_unmap_range_filter(struct kvm *kvm,
+>  				  bool may_block,
+>  				  enum kvm_gfn_range_filter attr_filter);
+>  
+> +static inline bool kvm_realm_is_private_address(struct realm *realm,
+> +						unsigned long addr)
+> +{
+> +	return !(addr & BIT(realm->ia_bits - 1));
+> +}
+> +
+>  #endif /* __ASM_KVM_RMI_H */
+> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+> index 36d21cee04a4..d1f5876fd071 100644
+> --- a/arch/arm64/kvm/mmu.c
+> +++ b/arch/arm64/kvm/mmu.c
+> @@ -1149,9 +1149,23 @@ int kvm_init_stage2_mmu(struct kvm *kvm, struct kvm_s2_mmu *mmu, unsigned long t
+>  	return err;
+>  }
+>  
+> +static void kvm_realm_uninit_stage2(struct kvm_s2_mmu *mmu)
+> +{
+> +	struct kvm *kvm = kvm_s2_mmu_to_kvm(mmu);
+> +
+> +	guard(mutex)(&kvm->arch.config_lock);
+> +	if (kvm_realm_state(kvm) == REALM_STATE_NEW ||
+> +	    kvm_realm_state(kvm) == REALM_STATE_ACTIVE)
+> +		kvm_set_realm_state(kvm, REALM_STATE_DYING);
+> +	kvm_realm_unmap_stage2_all(kvm);
+> +}
 
-julia
+I'm not very familiar with the guest memfd code, but why is this
+function unmapping gmem mappings in a MMU notifier path? Isn't
+kvm_gmem_release() already responsible for that?
 
----------- Forwarded message ----------
-Date: Thu, 31 Dec 2026 23:15:30 +0100
-From: kernel test robot <lkp@intel.com>
-To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: fs/btrfs/block-group.c:4758:1-20: btrfs_use_block_group_size_class()
-    asserts &bg->lock is held but lacks __must_hold(&bg->lock) or
-    __must_hold_shared(&bg->lock); check prototype
+Now it looks like:
+kvm_mmu_notifier_release()
+  kvm_flush_shadow_all()
+    kvm_arch_flush_shadow_all()
+      kvm_uninit_stage2_mmu()
+        kvm_realm_uninit_stage2()
+          kvm_realm_unmap_stage2_all
+            kvm_realm_unmap_range_filter(KVM_FILTER_PRIVATE)
 
-BCC: lkp@intel.com
-CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-TO: Filipe Manana <fdmanana@suse.com>
-CC: David Sterba <dsterba@suse.com>
-CC: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-CC: Qu Wenruo <wqu@suse.com>
+> +
+>  void kvm_uninit_stage2_mmu(struct kvm *kvm)
+>  {
+> -	kvm_free_stage2_pgd(&kvm->arch.mmu);
+> +	if (kvm_realm_is_created(kvm))
+> +		kvm_realm_uninit_stage2(&kvm->arch.mmu);
+> +	else
+> +		kvm_free_stage2_pgd(&kvm->arch.mmu);
+>  	kvm_mmu_free_memory_cache(&kvm->arch.mmu.split_page_cache);
+>  }
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   60033c8dd82da88b3dc7bfdd0895dfcea7017078
-commit: 954f3217f60277ea035d747275df0ec5c68ad65c btrfs: assert block group is locked in btrfs_use_block_group_size_class()
-date:   11 months ago
-:::::: branch date: 2 hours ago
-:::::: commit date: 11 months ago
-config: riscv-randconfig-r2100-20261230 (https://download.01.org/0day-ci/archive/20261231/20261231230548.3iNzFrGQ-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
+Side note, kvm_uninit_stage2_mmu() is recently removed :P
+(69d2d6dede2d ("KVM: arm64: Do not free split_page_cache in
+kvm_arch_flush_shadow_all()")
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 954f3217f602 ("btrfs: assert block group is locked in btrfs_use_block_group_size_class()")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20261231230548.3iNzFrGQ-lkp@intel.com/
+Some more observations, though I don't have any suggestions :( :
 
-cocci warnings: (new ones prefixed by >>)
->> fs/btrfs/block-group.c:4758:1-20: btrfs_use_block_group_size_class() asserts &bg->lock is held but lacks __must_hold(&bg->lock) or __must_hold_shared(&bg->lock); check prototype
-   fs/btrfs/block-group.c:695:1-20: load_block_group_size_class() asserts &caching_ctl->mutex is held but lacks __must_hold(&caching_ctl->mutex) or __must_hold_shared(&caching_ctl->mutex)
+After removing kvm_uninit_stage2_mmu(), from my POV we have a pretty
+clean way of thinking things which is kvm_free_stage2_pgd() (despite its
+name) is the one function that destroys + frees an entire stage-2 of an
+s2 mmu including the root pages.
 
-vim +4758 fs/btrfs/block-group.c
+Looking at the whole RTT destroy sequence, it seems like it's not
+possible to preserve this model. The main issue being we can only
+undelegate and free the root RTTs after RMI_REALM_DESTROY, and I don't
+think RMI_REALM_DESTROY belongs in kvm_free_stage2_pgd().
 
-52bb7a2166af490 Boris Burkov  2022-12-15  4734
-52bb7a2166af490 Boris Burkov  2022-12-15  4735  /*
-52bb7a2166af490 Boris Burkov  2022-12-15  4736   * Handle a block group allocating an extent in a size class
-52bb7a2166af490 Boris Burkov  2022-12-15  4737   *
-52bb7a2166af490 Boris Burkov  2022-12-15  4738   * @bg:				The block group we allocated in.
-52bb7a2166af490 Boris Burkov  2022-12-15  4739   * @size_class:			The size class of the allocation.
-52bb7a2166af490 Boris Burkov  2022-12-15  4740   * @force_wrong_size_class:	Whether we are desperate enough to allow
-52bb7a2166af490 Boris Burkov  2022-12-15  4741   *				mismatched size classes.
-52bb7a2166af490 Boris Burkov  2022-12-15  4742   *
-52bb7a2166af490 Boris Burkov  2022-12-15  4743   * Returns: 0 if the size class was valid for this block_group, -EAGAIN in the
-52bb7a2166af490 Boris Burkov  2022-12-15  4744   * case of a race that leads to the wrong size class without
-52bb7a2166af490 Boris Burkov  2022-12-15  4745   * force_wrong_size_class set.
-52bb7a2166af490 Boris Burkov  2022-12-15  4746   *
-52bb7a2166af490 Boris Burkov  2022-12-15  4747   * find_free_extent will skip block groups with a mismatched size class until
-52bb7a2166af490 Boris Burkov  2022-12-15  4748   * it really needs to avoid ENOSPC. In that case it will set
-52bb7a2166af490 Boris Burkov  2022-12-15  4749   * force_wrong_size_class. However, if a block group is newly allocated and
-52bb7a2166af490 Boris Burkov  2022-12-15  4750   * doesn't yet have a size class, then it is possible for two allocations of
-52bb7a2166af490 Boris Burkov  2022-12-15  4751   * different sizes to race and both try to use it. The loser is caught here and
-52bb7a2166af490 Boris Burkov  2022-12-15  4752   * has to retry.
-52bb7a2166af490 Boris Burkov  2022-12-15  4753   */
-52bb7a2166af490 Boris Burkov  2022-12-15  4754  int btrfs_use_block_group_size_class(struct btrfs_block_group *bg,
-52bb7a2166af490 Boris Burkov  2022-12-15  4755  				     enum btrfs_block_group_size_class size_class,
-52bb7a2166af490 Boris Burkov  2022-12-15  4756  				     bool force_wrong_size_class)
-52bb7a2166af490 Boris Burkov  2022-12-15  4757  {
-954f3217f60277e Filipe Manana 2026-01-20 @4758  	lockdep_assert_held(&bg->lock);
-52bb7a2166af490 Boris Burkov  2022-12-15  4759  	ASSERT(size_class != BTRFS_BG_SZ_NONE);
-52bb7a2166af490 Boris Burkov  2022-12-15  4760
-52bb7a2166af490 Boris Burkov  2022-12-15  4761  	/* The new allocation is in the right size class, do nothing */
-52bb7a2166af490 Boris Burkov  2022-12-15  4762  	if (bg->size_class == size_class)
-52bb7a2166af490 Boris Burkov  2022-12-15  4763  		return 0;
-52bb7a2166af490 Boris Burkov  2022-12-15  4764  	/*
-52bb7a2166af490 Boris Burkov  2022-12-15  4765  	 * The new allocation is in a mismatched size class.
-52bb7a2166af490 Boris Burkov  2022-12-15  4766  	 * This means one of two things:
-52bb7a2166af490 Boris Burkov  2022-12-15  4767  	 *
-52bb7a2166af490 Boris Burkov  2022-12-15  4768  	 * 1. Two tasks in find_free_extent for different size_classes raced
-52bb7a2166af490 Boris Burkov  2022-12-15  4769  	 *    and hit the same empty block_group. Make the loser try again.
-52bb7a2166af490 Boris Burkov  2022-12-15  4770  	 * 2. A call to find_free_extent got desperate enough to set
-52bb7a2166af490 Boris Burkov  2022-12-15  4771  	 *    'force_wrong_slab'. Don't change the size_class, but allow the
-52bb7a2166af490 Boris Burkov  2022-12-15  4772  	 *    allocation.
-52bb7a2166af490 Boris Burkov  2022-12-15  4773  	 */
-52bb7a2166af490 Boris Burkov  2022-12-15  4774  	if (bg->size_class != BTRFS_BG_SZ_NONE) {
-52bb7a2166af490 Boris Burkov  2022-12-15  4775  		if (force_wrong_size_class)
-52bb7a2166af490 Boris Burkov  2022-12-15  4776  			return 0;
-52bb7a2166af490 Boris Burkov  2022-12-15  4777  		return -EAGAIN;
-52bb7a2166af490 Boris Burkov  2022-12-15  4778  	}
-52bb7a2166af490 Boris Burkov  2022-12-15  4779  	/*
-52bb7a2166af490 Boris Burkov  2022-12-15  4780  	 * The happy new block group case: the new allocation is the first
-52bb7a2166af490 Boris Burkov  2022-12-15  4781  	 * one in the block_group so we set size_class.
-52bb7a2166af490 Boris Burkov  2022-12-15  4782  	 */
-52bb7a2166af490 Boris Burkov  2022-12-15  4783  	bg->size_class = size_class;
-52bb7a2166af490 Boris Burkov  2022-12-15  4784
-52bb7a2166af490 Boris Burkov  2022-12-15  4785  	return 0;
-52bb7a2166af490 Boris Burkov  2022-12-15  4786  }
-cb0922f264643f0 Boris Burkov  2022-12-15  4787
+I guess this is why realm_stage2_destroy() only frees the root RTTs
+while non-root RTTs are destroyed in kvm_destroy_realm().
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Thanks,
+Wei-Lin Chang
+
+[...]
