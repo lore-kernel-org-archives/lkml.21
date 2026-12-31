@@ -1,93 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798749008;
-	b=Gnaj1G0pZ3jYlGX0VM/aWbmtJsVS06Chpc4Hx/KPuhUqb0P446P19bLCJ2K66Buzjq2Z
-	 gadJcphhCGgh82ZeMfJzB2Gql+pMfDwzUcsAMThQDPPZwEEXbvfibJPSPTCldMdFPa1Wt
-	 tWK3BEqqUJhV0Q/FhN3UPfQzILOzpgvNHAcbOKwDxsIl45/wmB4ZPof10V5xQ5+JbUmBK
-	 KFfYMmTv1s4FFd5YRWkqqe/ByYkumU3DdeDQSk7qhKkbSYtc+v7aK8UhSfXbZwx8ZMXwS
-	 /SJV82AEg7hW0EU1VHkWqMZkIQjZXNncn/6MBe0jVYRfuMUKNquFBHMAe6sNrCCsASg==
+	t=1798749202;
+	b=1QebwHfPv2/73//6+V6mdVG1efsw9Cdl6TwIMn0opFIhI7WvaGnjAgnAr4ax4IFlaYLg
+	 G/grzhpDu2u6TQxJKfDwHODnXI4UkQS3Scv0OYUgqEGB1STv7aS1JoarTpcLowLlRZ78n
+	 0cb5+rPjFbF5p6T483QmozaFNHqbt/dQz0OTMAer4R8PNcZ36rAQ0dmCHnNOKRXw+rf4t
+	 Mah3xFikrH7OfyDOPH8W6c7eL1H+g4b3/D1l63d8vtsZGbkKyMlQ5rSon2oKfy9n1V7h1
+	 CvnvH50BunpP085m+xbNagJESi0J4YybhmagbcJ89MnEmHVQgTVbfsjeZjq3jkEZOvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798749008;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798749202;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=pkAMwvNaddubRNmn46u0ZyPgqSdt16S2aPFegvJLICU=;
-	b=KQl3ODhYlkU6fImN15upXXsbFaxgM4sVzEagOnlgQp6Ox1hbTwQ8TZWrEhNr7NlWieLu
-	 QrndN0Cw7VpociJqEPlR2FWRNEbjB0XsVpsKlxoubn/F7ZcJBtUzIj88rqpCNUyA0EWtN
-	 WorTA8EApBLeF9axAB1bn9QV7Hc5plrHmuMBBiWX/Tkx2yiW6zIxJSFfYv+IWUmxMYxw0
-	 Wfzl72Hp/qCUDkCfIBOlD3J6Q+5RvrGnzugQ4o/066vyHTJe88dNqY5yYK4t0HuZxL6i3
-	 haoW8NrAyGtKl149LfopCTCUle+0ya+e+tBc/jCFHQmG23HRU83xNoZywimjfq7OaVQ==
+	bh=Rk3uAKeOPUK2/AkLAYTu81dyC6dIBGWCHuaGUllN32s=;
+	b=zOdOf4XpOXmGHUDG2iEFJhpFLSfV5Plr27k+/X/s8s91eAgvg9eO4qOq0zQm7BnjRuZK
+	 mZVTlAkClbzSJIW+8L4H0+Hjk6Y9xXrRsCtj5gZPK0vMO5GP4mdyUJTJjRTFGm8V+jg4w
+	 YPtuZRHBCwXTWIFT9puTbdl2ifwQO37LD1FvcuEdROUxjU/+ioY4CtrezxAQfUsLCEGan
+	 a7jOPyLFkK+9Dp0zCaUogzTwnlPGcrgRwr3PmYmfqftl770yN3Cu1ZUbqPcj3zhDU5Wyy
+	 pxB3gxQ9f6xkTjkEqEXQUMye1WKNIrE+JCcvj5tOF6NAJ/6f+2czfKQ2Ug2O2T+S03g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C2L08kqT;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GXjraMYN;
+	arc=none smtp.remote-ip=209.85.128.176
+Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09424606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 20:30:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09424606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B997B606A683
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 20:33:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B997B606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C2L08kqT
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso15353887eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 12:30:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GXjraMYN
+Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b8fcc245baso75184367b3.0
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 12:33:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798749007; x=1799353807; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798749200; x=1799354000; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pkAMwvNaddubRNmn46u0ZyPgqSdt16S2aPFegvJLICU=;
-        b=C2L08kqTsKdWgJJL/os9kc9us49wkmoP8O3SdtduGioeeQWWJBmijU2amiNfcXuRgZ
-         1PS5JH9KAGd+iy9GYm3upTPijlc3iMRHrZLwxuE7IDDQp3f2E/G28ySHiek27edPWTb/
-         q5N1dFLcO/g1X+DSwLe27XrOIhhujo49bTWO0DuGzKzOF0L/2n3GtCU4SsdaAo3t/n8Z
-         KDzLlBFb2KD6ev/e+gDSa9FxpXBRVeYQ9cMEbD0Oqtyq9dFZvqS/VlLTQ2988TGp+pjG
-         o0oUDS41WAMPQLEgJrSyxuV/CV5Xpdqe41IHUamwjbb23xOcmmZlZ8CKGJnvN5ojfZ++
-         6TPw==
+        bh=Rk3uAKeOPUK2/AkLAYTu81dyC6dIBGWCHuaGUllN32s=;
+        b=GXjraMYNXNZCuIrwfSTVwe3b4KjXEYfkNHanKgcl4glTi9fWStcs1Jink4hkQccvI/
+         v7zOQhorHAVuCWr6Rw0ECWtMi+ervid53WBc7GuF1fsQQO5xDa0e7zMd/16OOgOLT16J
+         1+gh/C87s7zksXShKEWC7v+xEIZTvxTyDVtAmF75vcZ2Aa/ptQtO3mC2MKF+1HATsQ8B
+         mInMnuQ6H0Yh8/62Czns8LtIOrtKIfTPA9GUZDjpVmzVos1CTx+YxPJ/3gzdzeMF6UPA
+         NfSTmubdOhiWV9hGgZDNkjgc5Q4wLlFJYCEXioL2B6faHp14tFxoFPUgx+w/8K4IW1B6
+         6bkw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798749007; x=1799353807;
+        d=1e100.net; s=20260707; t=1798749200; x=1799354000;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pkAMwvNaddubRNmn46u0ZyPgqSdt16S2aPFegvJLICU=;
-        b=V0KqWy89vy/oWuut0YJH1G+0tdAhbXTFB0H0V9iCIo6WNPsm3j5oTS77pteM1gHU1r
-         UKJ2yA74eI10+hqEAIgfvDtQxEZ/1tjkXQQkhZdRne1U1ZTn5dGTuan997CF7S6ZMtxF
-         56ThvQxwX/zDWUy44dYhcwS71vSGNh8P3r5yL7IortRuhhcS1nJctqCnl56COsDon51T
-         GZH4Rwt7cYycEN69ZwVRdelTYHNeyjN/zQ4PI29CddljhutGNFU2Na4aS7ctlDnxML+2
-         cr1N9LJhNz8pi1QpN959qFPM5xGd2N7GQ+S5KU5h89yp50Mv5sG0HwVk/h6zqtELA9+F
-         bRHQ==
-X-Forwarded-Encrypted: i=1; AL+hErEzaNme3UX8qBmR+QZV9AFhS4AzjYNVO//sSgKNLjr6Sz+YXR2xVheG+sBo+2+Kkk3Xgfyfta72YGMqLPs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG0xOtBCQF0B3Y9toUVsgRmKXTjKRXF7nwtUm0jW7470ylo0tEH
-	DpAWc1rMxa4VeiEfvKJfxd+IbGZfYV1z9hYL+Dy61uUZKT413vJScOFX
-X-Gm-Gg: AZFdTZehS0BTVfGnSBjC118M8ym62nRcMXg3meiSFLtGsvbHw7b78HGZEAN6LI/AzZt
-	bVj1I9vOlG8I1fQ72z4jI4w5zLGLP3y+7sdZBHvZKRCo89eyphTfya5Ddx3ET/DSUF1SpebxSTI
-	rHHMBeAu6n1vR5ZO3/fKyWWOFMaMUjTAGPXTdaYIZneZ8VwmFGYWPDUG8fl+XBrcgskpM6n91nh
-	xOHMyo8Rj8GhftTj9tQfP2aY91N9iNNyJpgd/34uibwecMMQzjKOAOShQosS31YXGrZM+nb7S/n
-	KcdQduNavFf5NsIXykblE5jQRX0BfKUgmnVUFKdqxHZCgs+M93mPzXWQW1hDTU8XcrtRouklgzv
-	YC4lt/42bBF/mgkxe0jr9bvk+SLUSeicZfFq8Mx5SlghkpRvz1sGcmUK8oiioLpalSh9VW/pnEe
-	uE7zoHXEtp7RFy8DamoAV76In6R+7Mf/31/5WtazdNIHBdmpUcyjK+rXj4sqwh/DT0KXjoEdjxt
-	RYO1P/wef+xe2dO/PzEa80QvDqNyIlsZM0zfPkcbLR/yAxJeURsJnQRd6Z7GowxQnEoj3+yMkUm
-	sLVhdJCghU9PKWY9edHYNqmkq1HJ+KZiDuk=
-X-Received: by 2002:a05:7301:4181:b0:38a:3d57:ad5 with SMTP id 5a478bee46e88-38b2785b111mr47493174eec.11.1798749007028;
-        Thu, 31 Dec 2026 12:30:07 -0800 (PST)
-Received: from dell ([82.117.226.23])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm72740811eec.20.2026.12.31.12.30.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 12:30:06 -0800 (PST)
-From: Yuansheng Yang <0xbeac@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+        bh=Rk3uAKeOPUK2/AkLAYTu81dyC6dIBGWCHuaGUllN32s=;
+        b=MCx8JpxhmXVtOiKOaLwjXdp8NWGTciMAK4pVJi5lBQnweYMCMCuvSA84An7rWtIcwm
+         Nnf2xAeyU1FQJOK1JJ/RP8n4WLceTkbmkd5sfY6B/qsLVABDICWAfWE8bYW2tPMAdmyz
+         nJVewVoAIyqCz9io34yVmsWNrN9QBK2+ncs/Dr04HK+hhcIDNK6gGZe0iIcs5tpPAH17
+         5/g3yIgUYNL6ewNlc16DNZ7ooeTf/Wd9TbnGDZQhbtvprV/1YFURHnXDzcS395lLdluk
+         Q3D1QfLzS5jc7S9AMUtPbStc8bZuBPYPhcTKREiEP6ZCJSTyVDQ/30yyHWksdMzPnFYh
+         tDFQ==
+X-Forwarded-Encrypted: i=1; AL+hErFXt87923FQQ1KpnbE5OKbB/itDu1edtXXbpuTMiu0fi8Z/1mvQbTxMdzwiNWTVTfvhzItT6RumYjQBRzM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGyGTalm044X9zUi11inrnhoGIXuoGVDa4X49mfJNQhllHfGkMk
+	cXt0KJ+wiTRAH+2c05RE9rRwBIrfijfPOc58N1QttZz20Nm8n7gvh3V3
+X-Gm-Gg: AZFdTZdCoeAab/loK4fmDSXcp1vFJ+ztytHdoEHLhBSsfM6WZehHn/LgHhR2K4pc5s7
+	8KZ/yfiWya2gH3xP5bsARdy8BcCHX2P6WCUWbk8gwk1nrSx+y7kDKhmy57+JZx5WKePm0M5zYuH
+	IkKb+AlTO1W774kZkJCm88ynpIgd86K9FFsTNlq/Afy8yL5u+BE0gV//EJB+osinmr13BJIG4h0
+	CcyLqRK0xlmLSTq/1O8dzY5wsWnmtgJcK5mXaNikPuTgXh1m0b+XGqlEdKVRINXLup1d7w1xMZU
+	5iFN+lPrJ/vRaEWdv8tV+I4gMnyq4rdYbQtIbLLLBTinqK2qMu4OTS62E0AkQIWzY1QZpRKBqV6
+	BrLo/2JpEz4A6bA2h2/ZTso0kERdUGL6tId4fAh9DBtXwQlAK703mh/vIQ6PwZcjMfIA2Va7uWm
+	CN9tgZdeiHbC+nrEl5EFxwbqeUgGpV5W5X+/LjopaMXGzp1iQEykS6RVf7nVsENG72Zs/kw++eD
+	Ef/qnx3ZBrHTUVXwfN/cnkq40VhqPY5Ff/a4zE+R9BYq2eoIukQhRdNPZsoFvfSEuXBYKlITjJ8
+	KCy8UXyNgJAcLZLbBgV09WCEKfxtfvFEAOkIvbtNCabAoruQTbl848jYBara4RrT76edKc+NDfm
+	iNewZDk7UkZkY6OMfDNItg0GmqUdqH+CBRl/fYsfV/jLDiJH0qUQb7Vg37MIemRg9D2xcYibEbb
+	vLl4QWSXDE9PVeMV/Euq219JZQ88Vq3A==
+X-Received: by 2002:a05:690c:6e83:b0:8b8:f063:b9ef with SMTP id 00721157ae682-8b919297de3mr104093077b3.47.1798749200428;
+        Thu, 31 Dec 2026 12:33:20 -0800 (PST)
+Received: from localhost ([172.58.14.200])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e31fc2bdsm166385417b3.44.2026.12.31.12.33.19
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 31 Dec 2026 12:33:19 -0800 (PST)
+From: Dongwon Shin <dongwon.shin@gmail.com>
+To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: linux-mips@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] tracing/osnoise: use xchg for timerlat kthread release
-Date: Fri,  1 Jan 2027 04:30:02 +0800
-Message-ID: <20261231203002.3226915-1-0xbeac@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	Dongwon Shin <dongwon.shin@gmail.com>
+Subject: [PATCH] MIPS: c-r4k: Flush the icache in flush_cache_mm()
+Date: Thu, 31 Dec 2026 15:33:14 -0500
+Message-ID: <20261231203314.75512-1-dongwon.shin@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,46 +99,105 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-stop_kthread() clears per_cpu_osnoise_var.kthread with xchg_relaxed()
-and does not hold interface_lock, while timerlat_fd_release() still uses
-a non-atomic check-and-clear under interface_lock. If stop_kthread()
-runs while release is between its check and put_task_struct(), both paths
-drop the task_struct reference and release also overwrites the NULL
-written by stop_kthread(), leading to a refcount underflow.
+When a process exits, stale lines of its code can stay in the icache.
+If a page of that code is then filled with other code, a CPU may execute
+the old instructions.
 
-Use xchg_relaxed(&osn_var->kthread, NULL) in timerlat_fd_release() so
-only one path takes ownership of the task reference.
+On most CPUs nothing flushes the icache on this path:
 
-Fixes: b484a02c9ced ("tracing/timerlat: Drop interface_lock in stop_kthread()")
-Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
+ - exit_mmap() calls flush_cache_mm(), which flushes the dcache only, and
+   does nothing at all on CPUs without dcache aliases.
+
+ - exit_mmap() then unmaps with tlb->fullmm set, so tlb_start_vma()
+   returns before it calls flush_cache_range().
+
+ - When the page is mapped again, __update_cache() writes back the
+   dcache if needed, but does not invalidate the icache.
+
+R4000SC/MC and R4400SC/MC with dcache aliases are the exception, their
+scache flush covers the icache.
+
+Commit 0550d9d13e02 ("[MIPS] Remove redundant r4k_blast_icache() calls")
+removed the icache flush from flush_cache_mm() and flush_cache_range().
+Commit 2eaa7ec286db ("[MIPS] Handle I-cache coherency in
+flush_cache_range()") brought back only the second one.
+
+Blast the icache in flush_cache_mm() where the mm has a context, and the
+dcache under the same condition as flush_cache_range() does for code.
+Loongson-3, which keeps its caches coherent in hardware, overrides
+flush_cache_mm() and is not affected.
+
+This does not close the hole completely on SMP: flush_tlb_mm() can clear
+the context of another CPU without flushing its icache, and
+flush_cache_mm() then skips that CPU.
+
+A test program writes small functions to a file in tmpfs, runs them from
+a shared mapping in a child process, lets the child exit, writes other
+functions to the same pages and runs those in a new child. On a Realtek
+RTL8198C (MIPS 1074Kc, 32 byte cache lines), one core online, Linux
+6.18, old functions ran in 358 and 351 of 1000 rounds in two runs
+without a fix. If the child called munmap() before it exited, there were
+none. With this change and a second one for the SMP case above, there
+were none in three runs of 1000 rounds, with two cores online. This
+change was not run without the second one.
+
+The problem was found by reading the source with an AI assistant (Claude
+Opus 5.6), which also wrote the change, the test program and this text.
+A second one (OpenAI Codex, gpt-6.3-astra) reviewed an earlier version.
+
+Fixes: 0550d9d13e02 ("[MIPS] Remove redundant r4k_blast_icache() calls")
+Signed-off-by: Dongwon Shin <dongwon.shin@gmail.com>
 ---
- kernel/trace/trace_osnoise.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+Built, not run, on this tree: malta_defconfig changed to MIPS32R2 big
+endian, SMP and UP, W=1. The tests ran on an OpenWrt 6.18 kernel for a
+board that is not in mainline.
 
-diff --git a/kernel/trace/trace_osnoise.c b/kernel/trace/trace_osnoise.c
-index fbba422..51ad5b8 100644
---- a/kernel/trace/trace_osnoise.c
-+++ b/kernel/trace/trace_osnoise.c
-@@ -2633,10 +2633,15 @@ static int timerlat_fd_release(struct inode *inode, struct file *file)
- 
- 	/*
- 	 * We are leaving, not being stopped... see stop_kthread();
-+	 * Stop_kthread() clears kthread with xchg_relaxed() and does not
-+	 * hold interface_lock, so take ownership atomically here as well.
- 	 */
--	if (osn_var->kthread) {
--		put_task_struct(osn_var->kthread);
--		osn_var->kthread = NULL;
-+	{
-+		struct task_struct *kthread;
-+
-+		kthread = xchg_relaxed(&osn_var->kthread, NULL);
-+		if (kthread)
-+			put_task_struct(kthread);
+Not measured: the cost. exit and exec now blast the icache where the mm
+has a context, and systems with several cores send IPIs for it even
+without dcache aliases. If the dcache part is unwanted on CPUs without
+aliases, it can be limited to cpu_has_dc_aliases, I have not tested
+that. BMIPS5000 may want an exception, I cannot test that either.
+
+I have a patch for the SMP case, too (context 1 instead of 0 in
+flush_tlb_mm() and drop_mmu_context()), but have not reproduced that one
+alone, so it is not included. I can send it if you want both together.
+
+I can send the test program.
+
+ arch/mips/mm/c-r4k.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/arch/mips/mm/c-r4k.c b/arch/mips/mm/c-r4k.c
+index d15e05c51..6e059286d 100644
+--- a/arch/mips/mm/c-r4k.c
++++ b/arch/mips/mm/c-r4k.c
+@@ -517,14 +517,20 @@ static inline void local_r4k_flush_cache_mm(void * args)
+ 		return;
  	}
  
- 	mutex_unlock(&interface_lock);
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+-	r4k_blast_dcache();
++	if (cpu_has_dc_aliases || !cpu_has_ic_fills_f_dc)
++		r4k_blast_dcache();
++
++	/*
++	 * exit_mmap() does not call flush_cache_range(), so drop the code of
++	 * this mm here. Its pages may be filled with other code later, and
++	 * __update_cache() does not flush the icache then.
++	 */
++	mb(); /* cache instructions may be reordered */
++	r4k_blast_icache();
+ }
+ 
+ static void r4k_flush_cache_mm(struct mm_struct *mm)
+ {
+-	if (!cpu_has_dc_aliases)
+-		return;
+-
+ 	r4k_on_each_cpu(R4K_INDEX, local_r4k_flush_cache_mm, mm);
+ }
+ 
+
+base-commit: 98540d5e5c12be07ea1ea735db8e9f76a9eb5b51
 -- 
 2.53.0
 
