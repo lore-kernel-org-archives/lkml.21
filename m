@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.120.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798722448;
-	b=oTJuAh/NfrwwkzpoY5ZPxiJbP239iBDY933gU0eQ0t8wTLU1qyF2sqyBHNnq2UUC9u54
-	 nP5a1Es5AwmkznNNMfkKHvYKTmS+RxliAzxoiEDeU1FHQPPPxx18kU9t3uznWGn0JiRya
-	 7ZmfeD1IK2p0pCYkqJpMRxLEl/Ba5iwBwBipLYfynOluPFSmAWPVlVt4WZprnbW2nHOB6
-	 9CBeo8c7jR8wwuIbj/yunvcstGyPOMo/Kak7LOl4leQNNra1BTBUcs+bclqKDU10Iw+DM
-	 1Nm2cCmK2ICYAdhCvvuX/WK6l7bSJUh+rRk1tnrPuGVNqERKK3GfYnL+H6nOsyPD7Pw==
+	t=1798722450;
+	b=vJ69Q2Du7nThXXPV9Ab2zMKTSfDHBtwRnVf4LAlKYG3v9OlocYQ79CFISC9AH6qlNVa1
+	 C4mr+ri0C03+VapGMBgxk/KIK+DQBqcS5BjFnlLODRY8KAHPvB1kL6PBORTkI7ZBPFuvA
+	 Mq1doMWEZ73LqmBnl1oFd2hoqrNKTEqo5GKa9M7f4DinCCo+Jy4Mw0n0O4LurvPI8TAza
+	 IBXYi+Qjd7gZXR/Ium5EWe2OTKQqt5cXBONEWrYqwmAFUZCrlDaGvllP6YIMDvwRwmXDE
+	 GrogHYfbK9n2WcTANXbvcjNIXQmOqjW7Vz7DqyLcL3JjiotpsGXEnnyvnfuh8XwCSDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798722448;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798722450;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=vqQKe7anz89H1k7yA7HMlG5i6HosL4sp6/i0Z/kZVXU=;
-	b=e5au++4VkDPEFhlQuyjjaDiog3o0ouI90pxAO5UhrLADvcs5wspsiCJbp8hDnPq+HBz+
-	 iW4m0pYGuE/bEszMMhVVq7CO+za0REeu5i5yL9PwDxlf3KwnkmawlGtKurCzUPPkLHtRH
-	 7hTawxqgWz6mer1dVjw8+/wWnXXsk69G2fiVBVsui3Gqe/StstWuKRYjUiCmpOL5WTfAV
-	 W9D2i29BzzptS55PlPjKbaduZ+Hu8/BljfKJx/Q1d2JOqksUl7c66QPIniYQbzM8a/BMt
-	 PulQ962I5DKGlikdSXZr1G96O5GldkqfguNMdrvleZ1tEDeTxYVspxKjLrFIgRsrUbQ==
+	bh=9L/CwYa97dT9qJSlkDHhavZt5WEBT4H6p1y+2pI2WoU=;
+	b=vj6OWnP8NAnl5QxE7jq/Koa4enJF1z4LszLJZHTeYCcIfqLPYQalMACoZmV1lMfOkS5r
+	 MoWbbExxilPARpL+Ou1/OXp8OclKuu5mptElRKql/L1mt/Fd91rbUGfPq/lV9yvQ2GiQe
+	 p0u7Fs8pErB1haCgHgSJ9+KZpCeqg/Jo6XgsbO5F95v7nvtRh+mxcfbJUiBINr2C1uA6+
+	 KIhjBCOxVJnv8n2506O+RnIg+Q295AudQw3ri7pq06CiFeD1Ahn/roZMqqWrDiSFuB0pu
+	 RKc53NAzn2xxjA26Dv/k02e6Eid7UcSypcsXGOl3N/7wWvBkhVqpEEzMdBRbdBEJ0KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=erikinkinen.fi;
 	spf=pass smtp.mailfrom=erikinkinen.fi;
@@ -24,19 +24,18 @@ Received: from mail.erikinkinen.fi (mail.erikinkinen.fi [172.234.120.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 474D3606A683;
-	Thu, 31 Dec 2026 13:07:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 474D3606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10169606A692;
+	Thu, 31 Dec 2026 13:07:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10169606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=erikinkinen.fi
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=erikinkinen.fi
 Received: from toolbx (91-152-59-168.elisa-laajakaista.fi [91.152.59.168])
-	by mail.erikinkinen.fi (Postfix) with ESMTPSA id C745720076;
-	Thu, 31 Dec 2026 13:07:20 +0000 (UTC)
+	by mail.erikinkinen.fi (Postfix) with ESMTPSA id 9807D200C7;
+	Thu, 31 Dec 2026 13:07:22 +0000 (UTC)
 From: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-To: Roman Vivchar <rva333@protonmail.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
 Cc: Lee Jones <lee@kernel.org>,
 	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
 	Matthias Brugger <matthias.bgg@gmail.com>,
 	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
@@ -48,12 +47,12 @@ Cc: Lee Jones <lee@kernel.org>,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH 0/2] mfd: mt6370: Allow boards without indicator LEDs
-Date: Thu, 31 Dec 2026 15:06:45 +0200
-Message-ID: <20261231130658.16355-1-erik.inkinen@erikinkinen.fi>
+Subject: Re: [PATCH 1/2] dt-bindings: mfd: mediatek: Make the MT6370 indicator optional
+Date: Thu, 31 Dec 2026 15:06:46 +0200
+Message-ID: <20261231130658.16355-2-erik.inkinen@erikinkinen.fi>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <4EQNE6RgNIP748DOVLnCMX2k67ws6Ce52yqOsUV2hz3gNpehttSaKCz3seEdfN1HflKJWZj8ekbTvdrewZrbQ5arWOcufSM7DCOcaNfZr4E=@protonmail.com>
-References: <cover.1798619643.git.erik.inkinen@erikinkinen.fi> <l_QN1-_Peus6Q8ZQVCQeEjqrAfyrKgFEbjDtI29JMvL2OZYnybtf7Y2WX3nySqtw0LVFdCVtAULRI2Z0OCX4eYIthWQ444nz2CCsqzp305o=@protonmail.com> <20261230151352.19935-1-erik.inkinen@erikinkinen.fi> <4EQNE6RgNIP748DOVLnCMX2k67ws6Ce52yqOsUV2hz3gNpehttSaKCz3seEdfN1HflKJWZj8ekbTvdrewZrbQ5arWOcufSM7DCOcaNfZr4E=@protonmail.com>
+In-Reply-To: <20261231-brown-cougar-of-painting-02cafd@quoll>
+References: <cover.1798619643.git.erik.inkinen@erikinkinen.fi> <393d7461b7cdc2d3d85d5c48e870bc937ab79643.1798619643.git.erik.inkinen@erikinkinen.fi> <20261231-brown-cougar-of-painting-02cafd@quoll>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,24 +64,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Dear Roman,
+Dear Krzysztof,
 
-Thank you for clarifying. I used scripts/get_maintainer.pl and put
-ChiYuan Huang and the Devicetree maintainers in Cc. I understand your
-point about addressing the binding patch to them directly. The
-phones were indeed running our staging kernels.
+> The indicator device is still there, so I would expect node to be
+> still present, so driver can probe and shut itself down.
 
-> If I understand correctly,
-> the indicator driver failure shouldn't prevent other parts of PMIC
-> working?
+Thank you for pointing this out. I checked both Volla board DTBs
+with the indicator node present and enabled, but without any LED
+children. Both passed validation against the existing MT6370 binding.
 
-Correct. In the UML test, the MT6370 parent and the flash driver both
-remained bound when the indicator probe failed with -EINVAL.
-
-Krzysztof pointed out that the controller is present even when no
-LEDs are connected. I propose keeping the indicator node enabled with
-no LED children and handling that case in the RGB driver. That way,
-we no longer depend on the kernel retaining disabled nodes.
+I will drop the binding change and keep the controller enabled so
+that the RGB driver can probe and turn off the unused outputs.
 
 Best regards,
 Erik Inkinen
