@@ -1,66 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.90.134
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798735910;
-	b=bU9JTwfGdcwBqsNEYiQd7B8xmN6j0CycbDLc82AXoexa/CpvMKx4jz7uHTCrhKL8y5Uo
-	 QFS1KBtUtI6SkYgLlGCRNsW0H2QtSWWYnlXI3My5qkw5QotNQuh/0x6sG2J42cAfSkI8q
-	 u9UXEQEo00mlK0Pc/eXr4gBRpWSLANAE0Bnpj9eI/agMQxAiAmb5sFEeHBA2uGCKtcH+r
-	 UXo7FL088YQ/ogOSl1sDxO5zMfxRctyXPs3rCEKVCSMDs4VNRt6MqIxNO14sYFnIeCR4k
-	 sbL4wuPeeLfSpO2J/yUqtU6XR9kVgfDPwu2FCUZPc8oc9qZuvAAfzMqARe4rf4aDMnQ==
+	t=1798735964;
+	b=Wyo0ppkO1cv1w41WdqJuuRYi/dcrIzYqjNgpgr3EsaT3TBQj/lVc79u7Y+Y25kvEHWFk
+	 orwzO6jNlBFjI6biY1EtooPc0h1EwrnioUFy/mfqebVVDsWIchk3lOteI/E7pQ52NyEK1
+	 5Q+CzjjRTmgBRSCIO8m0ewHzxSo97LXln5QGIDRxVkEbBNkYyG+ZVQve4NHjuiredJz9o
+	 RqsmA7B6iz+fusBcuV8zvv98AIYExqu5WK8W42z3tyexNy6P0NHvAG9MsEZ8VT1qmF5ne
+	 0Z+H+CcwmX17Vz7PEmIuOtUXvH9GKw83LFlVdtNztWa5pJzYbAOS+i9OrzrivWdFcZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798735910;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Info-Out:X-JNJ:X-Apple-Category-Label;
-	bh=r86mR48yttoDOWAv/dg/cP2/LevgYkvMg+ritvNCOUQ=;
-	b=y8LagKdt+MyHwV1oX607byrz3lJ4w71YAW/m5+oOI4TNRfK4nVpdSPqOIs1vQOcaPF0R
-	 bjTRe4Fx3W6INHtAne/amYoPPPaHor2C3+I/Edbe54aRp5NKLAhGbqAVEZv1fJyou35Ni
-	 r9hnusTTdvutuwCto9jvlI2CNO/LBmTxUjdUpR06afyUbs01eB9NkJ3cIHcvz/Pz/mxzh
-	 IaqfCiJBdO/5v68/00AANaENcty25n9WnPi6CwBiMPGxFt57uWQ7aUdSojuKtRFWYhLWg
-	 MHdFRKAWtQC5C7j03QVVyylZNuYF0Zl3Y2vtFNYaoGD24danqz4xVYBEr8f8wIOwLiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798735964;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Content-Transfer-Encoding:From:Mime-Version:Subject:Date:
+	 Message-Id:References:Cc:In-Reply-To:To:X-Mailer;
+	bh=u/KrAVUX/I6cfJQC4z6f6i6iOYLLDoAKCvrLWEsJ00g=;
+	b=hIwO7RtZVk+gaISeOFvYT0kH7nBdoe3xTY3MuXUnm4mkATsH51Ht4Y9L6WTswlF3U2Bh
+	 aZd805NOLtHcbw9F1fmbCD9KIOQ5qAFhRzu+ruCsYDNg+T1v46zfQtQBBLTw3LaWxK/3s
+	 RWoXqiizEswTZmft1fkgDznhucUYxeREQx2fWBe93KWH9VYvGy0bdPTWfY0EOWiycqXZ/
+	 yvUV0KvlSjLHkVXSa5el1p5xUjFxNIJwlTywBY+wp+/Um//i0RBC9bQqAvpRc6F8zrlYT
+	 I3gIqZltgzUfzZz/RYmyM5L3uh2SQncg5034uNrqlDZpDtrBOideboX+2xVOWasMs5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b="qR/bd5qm";
-	arc=none smtp.remote-ip=57.103.90.134
-Received: from outbound.ci.icloud.com (ci-2006a-snip4-3.eps.apple.com [57.103.90.134])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=amacapital.net;
+	spf=pass smtp.mailfrom=amacapital.net;
+	dkim=pass header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XupB+yda;
+	arc=none smtp.remote-ip=209.85.160.54
+Received: from mail-oa1-f54.google.com (mail-oa1-f54.google.com [209.85.160.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A650606A683
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:51:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A650606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 967BE606A685
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:52:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 967BE606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amacapital.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amacapital.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=qR/bd5qm
-Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-central-1k-100-percent-1 (Postfix) with ESMTPS id 18B4A18001D1;
-	Thu, 31 Dec 2026 16:51:45 +0000 (UTC)
-X-ICL-RepId: 01a2cd03-c4f1-7262-94f0-055ca7606dcf
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798735908; x=1830271908; bh=r86mR48yttoDOWAv/dg/cP2/LevgYkvMg+ritvNCOUQ=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=qR/bd5qmcI+aaFQT9Ret1EuhpkZrXrmTwDAOTVQYZcWbdv4QNwYq2dCA9pIiMAkxi+VJ/KqHdyjkMVhw2Skt8Y5f5xG38racVSHOnxSNVOeAYyV3Ap6ZSveCKeZfvcj6FjaYxoy7UdQ6BW1ORI8CFIjDy0ktlgJw2R97C5wKMRmmuZ5i44kbtXF0jU6VviBun1hFzZYf74ojBogvp85oMLddZV7WOyiGq0RUm5y3zQsQ2xQtGHQ6IqzF0bH+e2QsqqMTls7n77v7VZBeroDpKodRyVwUikmnXMpbte/GTr9i3eM5U4Wh/GY0zqIt1Y7MloYgnsrWTlLmEwYboWQWhg==
-Received: from komputa (unknown [17.57.156.36])
-	by p00-icloudmta-asmtp-us-central-1k-100-percent-1 (Postfix) with ESMTPSA id A9CAC18001B3;
-	Thu, 31 Dec 2026 16:51:44 +0000 (UTC)
-From: Cristian Mazzotta <cmmazzo@icloud.com>
-To: i@rong.moe
-Cc: aczubak@google.com,
-	aer@tuxedocomputers.com,
-	bentiss@kernel.org,
-	ciro.pedrini@gmail.com,
-	cmmazzo@icloud.com,
-	dmitry.torokhov@gmail.com,
-	jikos@kernel.org,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	rydberg@bitmath.org
-Subject: Re: On the hid-lamparray design
-Date: Thu, 31 Dec 2026 10:51:43 -0600
-Message-ID: <20261231165143.13088-1-cmmazzo@icloud.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <65fa0d22f64e9e4bdc3de488403fa805b092a28a.camel@rong.moe>
-References: <65fa0d22f64e9e4bdc3de488403fa805b092a28a.camel@rong.moe>
+	dkim=pass (2048-bit key, unprotected) header.d=amacapital-net.20260707.gappssmtp.com header.i=@amacapital-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XupB+yda
+Received: by mail-oa1-f54.google.com with SMTP id 586e51a60fabf-513bdb69fa2so5550184fac.3
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 08:52:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amacapital-net.20260707.gappssmtp.com; s=20260707; t=1798735962; x=1799340762; darn=vger.kernel.org;
+        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
+         :from:content-transfer-encoding:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=u/KrAVUX/I6cfJQC4z6f6i6iOYLLDoAKCvrLWEsJ00g=;
+        b=XupB+ydaZQBgaZ8u7m9CQSj5duyIhgqnbWxUVNIkKXHpEvFfzUgabJJNtVPZL/jCyl
+         x11/qHyNUvIVoILrK/+YiFCLi3Sr9fglxfNhrX/3xsrZ4pYlxhDcIG21yciRgzewvuO/
+         AnsDvnLMYgx7mZxYyIMjf5GcLwsSYyz2qq9k3FT82ig/tHSzJgFBGySlU6n0Ny/8sVha
+         hQvEU2M5istbH0yoFIYSO5q7BPTlZggghG7PvlqyyrX7rZqn2XqB1KPV2BSEP49VuC2z
+         7Hz3yqQ0xlZqk0rN4MK6I3qBfD5Xl2eIyRk3ldtg2x142AFtQMTJ73EOQWWC+8/1VNdA
+         SAPw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798735962; x=1799340762;
+        h=to:in-reply-to:cc:references:message-id:date:subject:mime-version
+         :from:content-transfer-encoding:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=u/KrAVUX/I6cfJQC4z6f6i6iOYLLDoAKCvrLWEsJ00g=;
+        b=m7hsiVLpgC4kN/pyTHioRdbjPWjUNf9giZVOtTOj3yAjb0fGK88s7WonlRhQt5VTH3
+         2cdnbHQ+kq+gIQMpnIY0m+D2JxXeMF17nrd9OCYIkdP0JRzCDcjT/+su3flXNfajWe7k
+         K2MImJ6BABtmTaK2xbIbbwo4H65zaph1vlrsrZOPF/X6XnkIbqjupRc1HpvUTcidDRCg
+         Xd09BQwmXwYEU8UwLbWajgT7DWV8KDDqGSUpLJPnvMChXkbXIjMmNoteubGrFETsh70k
+         tMJwjNytdu2keoc+PlUQisaft0RNf9Tq8C9vmpWYv0BHe3PTaJvzwLzwE83u3zbJ0OaE
+         q+2w==
+X-Forwarded-Encrypted: i=1; AL+hErF1lpxdRRZxz6eL0CnLFkfqfj+6Lwewq+tiBmmAE1O1mhI3zsyJ9GqibQeJk60eKJZaPW5hKVQdOaa5BlI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGCrZlu1Zs9pI76601ob7r4ky0g/eVKNxhpj0MqpAhaTejWHZ6/
+	qe5g8AKUcEYvxyP+1CtUJj291UdTKh+xM2jFqGXs2OW2kRu7GuPG2Q2IdTiejY2jMw==
+X-Gm-Gg: AZFdTZenahu7W3l7C3Ocq6sK8vusNF2q3HoAtVBNyo5LSUngu12B54EUzi5y3xMf5BV
+	PZ7HRMNWvDuUlMLFCln3u+PpTxIvwbDBbWyKWwKh3JcfM8WfquSrk3joprBLDPlQ9EbTE69a7V2
+	ekzNGzAXIEzegRzTjNRpI65pVUk13V04UWIOEacaJt5InvUwpdQI/eamVelCtTQm84Ur3eM71dM
+	RnKZ/stv8cdN1BB1+ottIeO8kLKT0FHz+W3XSHxh2bcrj6LzRNsKMGP2l8MtKtdxPTQ4YQBla0o
+	NkIM9OOsMrkfdVmXW3kZ1jpFAo9XzSPBLeMXNNTQ1JdYKXtJQoMOvfpE3tL22THZ+IN1IEcPQGF
+	esRPi5UtbCJbYl8p9hBsxIiRnpm41TJ7PC13JDa5DZsOL8+odEO3k1KmZNOaJIzU3V2HdpLTkdU
+	QMAJDLMCcEUPX0JNc2zj6yPgmlijWyI7xJq5HIwwREDOU8sOO6bNciyW8tKl+AmlLVSUC1ZTzGm
+	VlTchfk6WCwrQnhuGXqupuOH9iZqIETLjiR6KxhhtWTz+Bi2UHyn9vYap7UIYCk+Jq0HVWz8P0U
+	GRpju3KjQQkIvKY9mpHfIPrcHqtYLoA1PvCwbXsRyNw2HA67f0Z+3X5Boycofzhal2AWTshOPPQ
+	8jp/S
+X-Received: by 2002:a05:6870:174c:b0:494:9254:5b75 with SMTP id 586e51a60fabf-51a7741b88amr24382904fac.27.1798735962538;
+        Thu, 31 Dec 2026 08:52:42 -0800 (PST)
+Received: from smtpclient.apple ([172.58.167.242])
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-51b31a3c9acsm23307754fac.3.2026.12.31.08.52.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 08:52:40 -0800 (PST)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: Andy Lutomirski <luto@amacapital.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,62 +91,90 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDA2NyBTYWx0ZWRfX1haroVWhg/dE
- JVYCf916opf+24f9h3s4h+9vpLs8CCntTt/TEXCxSQRqs+AsRoy2ghunanqbuPoYEuWsRv275GB
- +8p0jTmFDJMoll7GIUADKbCdcgPk1sJqxq7q8G1eGe/sB8ceorWJTppCF69CSKJGfMLx3CvAb4g
- hXoS54jfy4OT69V7wtMIinK9WsLJUE6zC8c5u121rspXRuB5PYvc3lDHqSROER4HV6I4qjjWotn
- zO8NEtH9kXiCGpQhg20l9D+jZyI3o85dEyzSd4Cxn0UjPTR0oC5rAlhWNGU2D+FynIPnpJx5aWB
- XfM9JboUt+jNQDeDvGgxet6T1BLptjOgWmIA1z1K4Vsd2TF+LGRaWeLNKU5/L4=
-X-Proofpoint-ORIG-GUID: ovYgZaMTjW-MomhMzKNL5UxXeAb0E6U_
-X-Proofpoint-GUID: ovYgZaMTjW-MomhMzKNL5UxXeAb0E6U_
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDA2NyBTYWx0ZWRfX+UTCQhXYjaN0
- gTtesMw/bcB4ELXvci/BYm3s7E18xLQK1vhRX3WCu8KZFJSk2+wAlWOK1I+qvD5AZvOhYTxQnse
- /FwbCUFIGY6h1ECeFCAWZzzsEs9rXRA=
-X-Authority-Info-Out: v=2.4 cv=B8osQ+tM c=1 sm=1 tr=0 ts=6b368822
- cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
- a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=zMoZyIPnO1cA:10 a=VkNPw1HP01LnGYTKEx00:22 a=c8vfPlyRl1mTKFn8zNL0:22
- a=eMOhbpYSLeWYnl47yvuz:22 a=NEAV23lmAAAA:8 a=7h0wKmvJr670wRFAWysA:9
-X-JNJ: AAAAAAABrk7Qz7yAhV4dI7rl46Pp5z596FK5TD0ZyCYUau0U30ONjEYqsARwPFIeEtEji8
- XzsMNAxSMAP3OBxSigWT1UupYLwxOGA4EQfp89Y6cuQUKVdpmzvEvhtGAdJLkAiVmK1B41
- NEEPWVJGQf6EICfTJs599IZ23iZTtk2MAUHk0Y7axiPSSaM8iP/f5c0RZNETMXsHyw+8sj
- yGqQaPlhGCCyB7Ul4BfDrnNTL5O5yyCzUX3cQOb59yiV/FatVxw+jGKxqUy6V34kSoS0LK
- jc9NyKtK7X7EUsmkmQJUf3DWamhHlVRI06S8GuNTNyZX/1mra1mydtwMImPNHrSJHlbpHd
- 9Joyo/HYDGlcenc502JOJnPQvapbJOBB8jN85IYGS3CCe9MZ7uwXwi4Kup17tse6L+zGXK
- Mdu6kTYe26X4hMSUz13JlcCqKEDm6bOpPRCvPWXXXD7OBo5EW9BP/GiUhx6/hxrntgk54d
- XuyLlhXPdu0WT8ZatoajFVn49dDucsPWjNDP5EeFuQBOVO4hnkcjXE7+H9WbXgd7CDFWPU
- LRWBxZuAdqQ6sxuYmNKOkCNSKzuIy3M/9aOy13s4nzK7M0/7DPUhHBuvO9l+vGQySrb/ci
- vwayqaMIZ94Pyqgw5Knj2XGWxaO6179jIB8eqLb1SM6YNYK+kAHKHl0oN+MYbTmmk5NYIY
- QbhbV4Df9noqqZrgFqe+dAzZr7g/xIvUaaMCFYz9UonuvQydmzV/L7UCKAnO9vku0KJcwp
- 3SNKDXavEl6+iLddqZ+JYsTi0VO8u5dl1OductT0JXBas+ICfE8R35LwS+HqQVwqvXwkwB
- hEBrE3DYLRklP+r1SccxCP9r8PNtKO4zfHKC12R6cr/US848Urt64gpw6CLXRLXEsHRHdR
- nvKTKvdfidyecTpr2JFz6rp8RedsqHhrU0u59Ma3EWbV5VmNf7QCE5I4tAe3CZeZZ/ylGV
- OAy4K1wq+WDEmkORLkMBXtTOG2vYtfBXrcsurE+XrB9vLrnOeCsunWroXrYd77zEv8/+k/
- HsbAo6k8GTswjFJsSaioV3AzKub0B/hF2A8fnIHp66EgcB+A6w6cgOgcE546zZEg79a/IZ
- lrcUsXur4h2ejv849vDt9heFFyKxTxUERrAf5xHckE+F+0VBzlKs1UvvQ7TWcEgxmlSxdX
- AAn2A9dX7zEHzOFf2+GBnrSdCa4pc32bV7VK99+blfmxeUcd8z4yrz+7Zv0KhVmCYJh1yg
- K/o67mVHUAS+/a8CZ0el43YLXYvL1l2oeC8/vBeiUt8RtSg4eGPwY2LhyDdjYyfCAIXFv1
- Toy3p4zcR0FS4ArLk=
-X-Apple-Category-Label: MTAwOTY2NDY3NDc6JGNhdGVnb3J5JF9QZXJzb25hbCw=
+Mime-Version: 1.0 (1.0)
+Subject: Re: [PATCH RFC v2 00/15] fs: add seals to open files
+Date: Thu, 31 Dec 2026 10:52:26 -0600
+Message-Id: <0B59E4AA-3E2B-4CFD-BABA-86873AD477F5@amacapital.net>
+References: <104f4309d22e1b78de64d7f2e73f2a9f9e16e91e.camel@HansenPartnership.com>
+Cc: Andy Lutomirski <luto@kernel.org>, Josef Bacik <josef@bacik.io>,
+ Christian Brauner <brauner@kernel.org>,
+ Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
+ Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>,
+ Amir Goldstein <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>,
+ Sarai Aleksa <aleksa@amutable.com>,
+ Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+ Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>,
+ =?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ =?utf-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
+ Colin Walters <walters@verbum.org>, Paul Moore <paul@paul-moore.com>,
+ Serge Hallyn <sergeh@kernel.org>, David Howells <dhowells@redhat.com>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+ Eric Dumazet <eric.dumazet@gmail.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>, Abeni Paolo <pabeni@redhat.com>,
+ Willem de Bruijn <willemb@google.com>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Simon Horman <horms@kernel.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@gmail.com>, linux-fsdevel@vger.kernel.org,
+ linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
+ keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+In-Reply-To: <104f4309d22e1b78de64d7f2e73f2a9f9e16e91e.camel@HansenPartnership.com>
+To: James Bottomley <James.Bottomley@hansenpartnership.com>
+X-Mailer: iPhone Mail (24B156)
 
-Hello Rong,
 
-I've pushed new commits that should cover all the remaining comments
-you had on my code.
+> On Dec 31, 2026, at 9:20=E2=80=AFAM, James Bottomley <James.Bottomley@hans=
+enpartnership.com> wrote:
+>=20
+> =EF=BB=BFOn Wed, 2026-12-16 at 12:31 -0800, Andy Lutomirski wrote:
+>> On Wed, Dec 16, 2026 at 12:20=E2=80=AFPM Josef Bacik <josef@bacik.io> wro=
+te:
+> [...]
+>>> - Only the process that opened a file can seal it now, instead of
+>>> everybody with the same uid.  Otherwise a child could use it
+>>> against its parent (G=C3=BCnther).
+>>=20
+>> I continue to think that this is problematic.  And I still kind of
+>> think the best solution is to make sealing be an open/reopen-time
+>> operation instead of something that one does to an existing OFD.
+>=20
+> For container managers that's not going to work because a container
+> manager likely wants to do privileged operations on the fd before
+> sealing it and passing it on to the container (say
+> creation/modification of configuration or attestation data and passing
+> it on read only).  If the system only trusts the container manager so
+> far, the latter may only have the bare fd to work with and so might not
+> have enough access to reopen ... unless we add some kind of new
+> O_REOPEN flag to openat that actually does a reopen of the underlying
+> struct file*.
 
-Link here:
-https://github.com/BoiledEggs18/linux/commits/lamparray-review/
+That=E2=80=99s more or less what I meant.  Imagine a syscall like reopen_sea=
+led(fd, seals, =E2=80=A6).  It opens a new OFD referring to the same underly=
+ing object but with seals attached.
 
-The driver now uses hid_get_feature_report(), and quirks are per
-lamparray_device with the optional collection index. I tested both on
-my laptop, including quirk strings and temporary quirk table entries.
+Windows has had DuplicateHandle, which does approximately this, since the ea=
+rly days of NT.  I grew up programming on Win32, and this is one of the thin=
+gs that I thought Windows did much better than Linux.
 
-I also noticed the quirk messages only print the first part of the
-string because strsep() cuts it up. I can fix that too if you'd like.
+FWIW, Windows has handles that have privilege masks, and multiple differentl=
+y privileged handles can refer to the same opened file (called FILE_OBJECT).=
+  We could do this too - put our =E2=80=9Cseals=E2=80=9D or privilege on the=
+ fd, cloexec-style, instead of on the struct file.
 
-I'll start on the autonomous mode bug next.
+In fact, I like that idea. I think we will also want bits like on on cwd, ro=
+ot, and the results of path-lookup operations that never create a struct fil=
+e (all the syscalls that look up a path and do something like readlink, chmo=
+d, etc).  Having a privilege mask that=E2=80=99s an independent object as op=
+posed to a field in struct file might give a cleaner implementation.
 
-Thanks,
-Cristian Mazzotta
+Sometimes a good way to design something is to find an existing system that a=
+lready did it well :)
+
+=E2=80=94Andy
+
+>=20
+> Regards,
+>=20
+> James
+>=20
