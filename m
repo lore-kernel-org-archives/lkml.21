@@ -1,58 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.90.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798735872;
-	b=3TDkqbKf93mFem+wAsR7pRyPKeOF7PSJKnPaLPRR9kCZ/8NI0M9kFkRtXVkQ8vNomAoH
-	 6hCqv1GYmEXmVLxy+MpX6TzJVSsmN3no13ApQcdCUBoHxoFqxx8K2d4180fJ7fmNcIT2y
-	 X31ennuhz1S5whH8euFDqHZdkIHCpPMP1/s/EKnRGWrjevbP3L7Pr2r/628GduM4M1Yv2
-	 RRaJ5uOLkd/1OCGjlVx+Tym6JLs7sRML4wiqW/QXbWITUk/pjcjjJgWRMeYCjapX4d7C6
-	 lz40AWW1lWjQtk410SnNeq1o7rAGni2MwcNBfo0cf9Qytr02YFhRuBuRxm3H5G1xctw==
+	t=1798735910;
+	b=bU9JTwfGdcwBqsNEYiQd7B8xmN6j0CycbDLc82AXoexa/CpvMKx4jz7uHTCrhKL8y5Uo
+	 QFS1KBtUtI6SkYgLlGCRNsW0H2QtSWWYnlXI3My5qkw5QotNQuh/0x6sG2J42cAfSkI8q
+	 u9UXEQEo00mlK0Pc/eXr4gBRpWSLANAE0Bnpj9eI/agMQxAiAmb5sFEeHBA2uGCKtcH+r
+	 UXo7FL088YQ/ogOSl1sDxO5zMfxRctyXPs3rCEKVCSMDs4VNRt6MqIxNO14sYFnIeCR4k
+	 sbL4wuPeeLfSpO2J/yUqtU6XR9kVgfDPwu2FCUZPc8oc9qZuvAAfzMqARe4rf4aDMnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798735872;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oKdtlG190uWrBuplZ3SmjE5suUcQblMoLiwAZ4TeL18=;
-	b=xRANZ7BzAGw0Cq6ty/KE/99IrTPD3Y5bmY/h42l3OiccJabtIezbvor5eXMJdzCbWiFn
-	 Ws6mc67ZzGoyTjfbDxt1R2016BpRmF7ihAGeb7gLqpsN9Sy1ZHmeieMjWIhNo5s1B1G4b
-	 bdo3+a4jAPMOZ1jSN8Gu6u7FAeAv8kB9FvM07VxRF3rAGlSIReEacHhAykqyaG8vabTHa
-	 3b5lu/fQjbBFpRM8yN49twdsb4SQ9repRssm+bS1CPcD7aKqKsmsfHiUvO91fIUtZaAne
-	 M8SYqiqp5ANxjShY0NCypLrf/yWjkxxBxANbvmouKPXEy9OKBW+SvQ1kVzi8sM1L49g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798735910;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Authority-Info-Out:X-JNJ:X-Apple-Category-Label;
+	bh=r86mR48yttoDOWAv/dg/cP2/LevgYkvMg+ritvNCOUQ=;
+	b=y8LagKdt+MyHwV1oX607byrz3lJ4w71YAW/m5+oOI4TNRfK4nVpdSPqOIs1vQOcaPF0R
+	 bjTRe4Fx3W6INHtAne/amYoPPPaHor2C3+I/Edbe54aRp5NKLAhGbqAVEZv1fJyou35Ni
+	 r9hnusTTdvutuwCto9jvlI2CNO/LBmTxUjdUpR06afyUbs01eB9NkJ3cIHcvz/Pz/mxzh
+	 IaqfCiJBdO/5v68/00AANaENcty25n9WnPi6CwBiMPGxFt57uWQ7aUdSojuKtRFWYhLWg
+	 MHdFRKAWtQC5C7j03QVVyylZNuYF0Zl3Y2vtFNYaoGD24danqz4xVYBEr8f8wIOwLiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LDlJyP4C;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=icloud.com;
+	spf=pass smtp.mailfrom=icloud.com;
+	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b="qR/bd5qm";
+	arc=none smtp.remote-ip=57.103.90.134
+Received: from outbound.ci.icloud.com (ci-2006a-snip4-3.eps.apple.com [57.103.90.134])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49013606A683;
-	Thu, 31 Dec 2026 16:51:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A650606A683
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:51:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A650606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LDlJyP4C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 728331F000C4;
-	Thu, 31 Dec 2026 16:51:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798735871;
-	bh=oKdtlG190uWrBuplZ3SmjE5suUcQblMoLiwAZ4TeL18=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LDlJyP4C5OBdDJf9TfRwFqsfMx8GPus2J1l9IB22sJLHk8Tb0S9htNsO7lWSrpzCW
-	 HS/24c8zB1ZN5RefINWe5Dya8rhIvQp60DmtSCBtdKcVDpqyOilMdGs/C5faMY9i7z
-	 1ROlgqWm0FLAEuBRAQE8z6QB8GPU8O+xSbC83O06WzmfEYceDujDhiIJtKHLk322oX
-	 o+Gj6sYKY39XC/3hNDzIPtnjL7obZQMypADd8MntbRWzjhSuYi5CD71Z1STj5s8MXT
-	 WqN4Uh1+JQMh+p4pauHccN0QLe9R1lsGwT4UflhQIdBGKkq2SCqNdaDTgx/BT+0Ye4
-	 413wXk5Oh+xgQ==
-Subject: Re: [PATCH net] net: macmace: free IRQs and DMA rings in mace_close()
-From: netdev-bot+sashiko@kernel.org
-To: 0xbeac@gmail.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Thu, 31 Dec 2026 16:51:10 +0000
-Message-ID: <179873587098.2435140.2217055208939640700@kernel.org>
-In-Reply-To: <20261229045003.2619124-1-0xbeac@gmail.com>
-References: <20261229045003.2619124-1-0xbeac@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=qR/bd5qm
+Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-central-1k-100-percent-1 (Postfix) with ESMTPS id 18B4A18001D1;
+	Thu, 31 Dec 2026 16:51:45 +0000 (UTC)
+X-ICL-RepId: 01a2cd03-c4f1-7262-94f0-055ca7606dcf
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1798735908; x=1830271908; bh=r86mR48yttoDOWAv/dg/cP2/LevgYkvMg+ritvNCOUQ=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=qR/bd5qmcI+aaFQT9Ret1EuhpkZrXrmTwDAOTVQYZcWbdv4QNwYq2dCA9pIiMAkxi+VJ/KqHdyjkMVhw2Skt8Y5f5xG38racVSHOnxSNVOeAYyV3Ap6ZSveCKeZfvcj6FjaYxoy7UdQ6BW1ORI8CFIjDy0ktlgJw2R97C5wKMRmmuZ5i44kbtXF0jU6VviBun1hFzZYf74ojBogvp85oMLddZV7WOyiGq0RUm5y3zQsQ2xQtGHQ6IqzF0bH+e2QsqqMTls7n77v7VZBeroDpKodRyVwUikmnXMpbte/GTr9i3eM5U4Wh/GY0zqIt1Y7MloYgnsrWTlLmEwYboWQWhg==
+Received: from komputa (unknown [17.57.156.36])
+	by p00-icloudmta-asmtp-us-central-1k-100-percent-1 (Postfix) with ESMTPSA id A9CAC18001B3;
+	Thu, 31 Dec 2026 16:51:44 +0000 (UTC)
+From: Cristian Mazzotta <cmmazzo@icloud.com>
+To: i@rong.moe
+Cc: aczubak@google.com,
+	aer@tuxedocomputers.com,
+	bentiss@kernel.org,
+	ciro.pedrini@gmail.com,
+	cmmazzo@icloud.com,
+	dmitry.torokhov@gmail.com,
+	jikos@kernel.org,
+	linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	rydberg@bitmath.org
+Subject: Re: On the hid-lamparray design
+Date: Thu, 31 Dec 2026 10:51:43 -0600
+Message-ID: <20261231165143.13088-1-cmmazzo@icloud.com>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <65fa0d22f64e9e4bdc3de488403fa805b092a28a.camel@rong.moe>
+References: <65fa0d22f64e9e4bdc3de488403fa805b092a28a.camel@rong.moe>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,222 +70,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDA2NyBTYWx0ZWRfX1haroVWhg/dE
+ JVYCf916opf+24f9h3s4h+9vpLs8CCntTt/TEXCxSQRqs+AsRoy2ghunanqbuPoYEuWsRv275GB
+ +8p0jTmFDJMoll7GIUADKbCdcgPk1sJqxq7q8G1eGe/sB8ceorWJTppCF69CSKJGfMLx3CvAb4g
+ hXoS54jfy4OT69V7wtMIinK9WsLJUE6zC8c5u121rspXRuB5PYvc3lDHqSROER4HV6I4qjjWotn
+ zO8NEtH9kXiCGpQhg20l9D+jZyI3o85dEyzSd4Cxn0UjPTR0oC5rAlhWNGU2D+FynIPnpJx5aWB
+ XfM9JboUt+jNQDeDvGgxet6T1BLptjOgWmIA1z1K4Vsd2TF+LGRaWeLNKU5/L4=
+X-Proofpoint-ORIG-GUID: ovYgZaMTjW-MomhMzKNL5UxXeAb0E6U_
+X-Proofpoint-GUID: ovYgZaMTjW-MomhMzKNL5UxXeAb0E6U_
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDA2NyBTYWx0ZWRfX+UTCQhXYjaN0
+ gTtesMw/bcB4ELXvci/BYm3s7E18xLQK1vhRX3WCu8KZFJSk2+wAlWOK1I+qvD5AZvOhYTxQnse
+ /FwbCUFIGY6h1ECeFCAWZzzsEs9rXRA=
+X-Authority-Info-Out: v=2.4 cv=B8osQ+tM c=1 sm=1 tr=0 ts=6b368822
+ cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
+ a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
+ a=zMoZyIPnO1cA:10 a=VkNPw1HP01LnGYTKEx00:22 a=c8vfPlyRl1mTKFn8zNL0:22
+ a=eMOhbpYSLeWYnl47yvuz:22 a=NEAV23lmAAAA:8 a=7h0wKmvJr670wRFAWysA:9
+X-JNJ: AAAAAAABrk7Qz7yAhV4dI7rl46Pp5z596FK5TD0ZyCYUau0U30ONjEYqsARwPFIeEtEji8
+ XzsMNAxSMAP3OBxSigWT1UupYLwxOGA4EQfp89Y6cuQUKVdpmzvEvhtGAdJLkAiVmK1B41
+ NEEPWVJGQf6EICfTJs599IZ23iZTtk2MAUHk0Y7axiPSSaM8iP/f5c0RZNETMXsHyw+8sj
+ yGqQaPlhGCCyB7Ul4BfDrnNTL5O5yyCzUX3cQOb59yiV/FatVxw+jGKxqUy6V34kSoS0LK
+ jc9NyKtK7X7EUsmkmQJUf3DWamhHlVRI06S8GuNTNyZX/1mra1mydtwMImPNHrSJHlbpHd
+ 9Joyo/HYDGlcenc502JOJnPQvapbJOBB8jN85IYGS3CCe9MZ7uwXwi4Kup17tse6L+zGXK
+ Mdu6kTYe26X4hMSUz13JlcCqKEDm6bOpPRCvPWXXXD7OBo5EW9BP/GiUhx6/hxrntgk54d
+ XuyLlhXPdu0WT8ZatoajFVn49dDucsPWjNDP5EeFuQBOVO4hnkcjXE7+H9WbXgd7CDFWPU
+ LRWBxZuAdqQ6sxuYmNKOkCNSKzuIy3M/9aOy13s4nzK7M0/7DPUhHBuvO9l+vGQySrb/ci
+ vwayqaMIZ94Pyqgw5Knj2XGWxaO6179jIB8eqLb1SM6YNYK+kAHKHl0oN+MYbTmmk5NYIY
+ QbhbV4Df9noqqZrgFqe+dAzZr7g/xIvUaaMCFYz9UonuvQydmzV/L7UCKAnO9vku0KJcwp
+ 3SNKDXavEl6+iLddqZ+JYsTi0VO8u5dl1OductT0JXBas+ICfE8R35LwS+HqQVwqvXwkwB
+ hEBrE3DYLRklP+r1SccxCP9r8PNtKO4zfHKC12R6cr/US848Urt64gpw6CLXRLXEsHRHdR
+ nvKTKvdfidyecTpr2JFz6rp8RedsqHhrU0u59Ma3EWbV5VmNf7QCE5I4tAe3CZeZZ/ylGV
+ OAy4K1wq+WDEmkORLkMBXtTOG2vYtfBXrcsurE+XrB9vLrnOeCsunWroXrYd77zEv8/+k/
+ HsbAo6k8GTswjFJsSaioV3AzKub0B/hF2A8fnIHp66EgcB+A6w6cgOgcE546zZEg79a/IZ
+ lrcUsXur4h2ejv849vDt9heFFyKxTxUERrAf5xHckE+F+0VBzlKs1UvvQ7TWcEgxmlSxdX
+ AAn2A9dX7zEHzOFf2+GBnrSdCa4pc32bV7VK99+blfmxeUcd8z4yrz+7Zv0KhVmCYJh1yg
+ K/o67mVHUAS+/a8CZ0el43YLXYvL1l2oeC8/vBeiUt8RtSg4eGPwY2LhyDdjYyfCAIXFv1
+ Toy3p4zcR0FS4ArLk=
+X-Apple-Category-Label: MTAwOTY2NDY3NDc6JGNhdGVnb3J5JF9QZXJzb25hbCw=
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Hello Rong,
 
-Critical: 0 · High: 0 (1) · Medium: 3 (1) · Low: 0
+I've pushed new commits that should cover all the remaining comments
+you had on my code.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Link here:
+https://github.com/BoiledEggs18/linux/commits/lamparray-review/
 
-- [Medium] If the interface is closed while a transmit is in flight, the
-  Tx queue is still stopped after the interface is re-opened.
-- [Medium] mace_close() stops the PSC DMA channels with mace_dma_off()
-  while the PSC DMA interrupt (mp->dma_intr) is still enabled, then…
-- [Medium] mace_open() enables the DMA interrupt with
-  request_irq(mp->dma_intr) before it allocates the rings and before it…
+The driver now uses hid_get_feature_report(), and quirks are per
+lamparray_device with the optional collection index. I tested both on
+my laptop, including quirk strings and temporary quirk table entries.
 
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but
-  mace_dma_rx_frame() copies a received frame using an unchecked length.
-- [Medium] This problem wasn't introduced by this patch, but mace_open()
-  ignores a failed chip reset.
+I also noticed the quirk messages only print the first part of the
+string because strsep() cuts it up. I can fix that too if you'd like.
 
---
+I'll start on the autonomous mode bug next.
 
-net: macmace: free IRQs and DMA rings in mace_close()
-
-This commit moves the free_irq() and dma_free_coherent() calls from
-mac_mace_device_remove() into mace_close(), and clears the ring pointers
-after freeing. It is intended to fix invalid frees when removing a device
-that was never opened or whose open failed, and the -EBUSY failure when
-re-opening after a close.
-
-> diff --git a/drivers/net/ethernet/apple/macmace.c b/drivers/net/ethernet/apple/macmace.c
-> index 8989506e62482..fa44c8ac874d3 100644
-> --- a/drivers/net/ethernet/apple/macmace.c
-> +++ b/drivers/net/ethernet/apple/macmace.c
-> @@ -417,7 +417,8 @@ static int mace_open(struct net_device *dev)
->  
->  out2:
->  	dma_free_coherent(mp->device, N_TX_RING * MACE_BUFF_SIZE,
-> -	                  mp->tx_ring, mp->tx_ring_phys);
-> +			  mp->tx_ring, mp->tx_ring_phys);
-> +	mp->tx_ring = NULL;
->  out1:
->  	free_irq(dev->irq, dev);
->  	free_irq(mp->dma_intr, dev);
-
-[Severity: Medium]
-This is a pre-existing issue, but should mace_open() also have an error path
-for a failed chip reset?
-
-If SWRST stays set in biucc for the whole polling loop, mace_reset() in
-drivers/net/ethernet/apple/macmace.c gives up early:
-
-	if (!i) {
-		printk(KERN_ERR "macmace: cannot reset chip!\n");
-		return;
-	}
-
-That return happens before interrupts are masked, the FIFOs are configured
-or the MAC address is programmed.
-
-Since mace_reset() returns void, mace_open() can't see the failure. It goes
-on to request the IRQs, arm PSC DMA, set ENXMT | ENRCV and return 0, so the
-interface is reported as up with a partly initialised MAC.
-
-Could mace_reset() return an error, so that mace_open() fails before
-requesting IRQs or arming DMA?
-
-> @@ -437,6 +438,16 @@ static int mace_close(struct net_device *dev)
->  	mb->imr = 0xFF;		/* disable all irqs	 */
->  	mace_dma_off(dev);	/* disable rx and tx dma */
->  
-> +	free_irq(dev->irq, dev);
-> +	free_irq(mp->dma_intr, dev);
-> +
-
-[Severity: Medium]
-Can the Tx queue be left stopped after a re-open if mace_close() runs while a
-transmit is in flight?
-
-mace_xmit_start() stops the queue for every packet because there is only one
-Tx buffer, and relies on the completion interrupts to wake it:
-
-	netif_stop_queue(dev);
-	...
-	mp->tx_count--;
-
-mace_close() turns off the transmitter, masks the MACE interrupts, stops the
-PSC Tx channel and now frees both IRQs, so that completion never arrives.
-
-On re-open, mace_open()->mace_txdma_reset() sets tx_count back to N_TX_RING,
-but mace_open() never calls netif_start_queue(), and the core open path does
-not clear __QUEUE_STATE_DRV_XOFF. sch_direct_xmit() then sees a stopped queue
-and doesn't call the driver.
-
-It looks like transmit stalls until an unrelated MACE interrupt reaches
-netif_wake_queue() in mace_interrupt(), or until the Tx watchdog calls
-mace_tx_timeout() and resets the chip. The reset in that path also clears the
-multicast filter and rewrites maccc without PROM.
-
-Before this patch the re-open failed with -EBUSY, so this path was not
-reachable.
-
-Would it make sense to call netif_stop_queue() in mace_close() and
-netif_start_queue() at the end of a successful mace_open()?
-
-> +	dma_free_coherent(mp->device, N_RX_RING * MACE_BUFF_SIZE,
-> +			  mp->rx_ring, mp->rx_ring_phys);
-
-[Severity: Medium]
-Could Rx DMA still be armed on rx_ring_phys when mace_close() frees the ring
-here?
-
-mace_dma_off() runs while the PSC DMA interrupt (mp->dma_intr) is still
-enabled. Setting mb->imr to 0xFF only masks the MACE chip's own interrupt.
-
-mace_dma_intr() re-arms Rx DMA without checking whether the device is being
-closed:
-
-	if (status & 0x2000) {
-		mace_rxdma_reset(dev);
-	} else if (status & 0x0100) {
-		...
-			psc_write_word(PSC_ENETRD_CMD + mp->rx_slot, 0x9800);
-
-If that interrupt is taken partway through mace_dma_off(), or after it but
-before free_irq(mp->dma_intr, dev), it can undo the shutdown:
-
-mace_close()
-  mace_dma_off()
-    <interrupt>
-    mace_dma_intr()
-      mace_rxdma_reset()
-        mace_load_rxdma_base()   writes rx_ring_phys, then 0x9800
-  free_irq()
-  dma_free_coherent()            Rx descriptor set may still be active
-
-I couldn't confirm whether the PSC still reports 0x0100 or 0x2000 after the
-stop writes, or whether it transfers data once ENRCV is off. If it does, the
-device could write into freed memory.
-
-Before this patch mace_close() did not free the rings.
-
-Would it be safer to clear maccc and imr, free both IRQs, then call
-mace_dma_off(), and only then free the rings?
-
-> +	dma_free_coherent(mp->device, N_TX_RING * MACE_BUFF_SIZE,
-> +			  mp->tx_ring, mp->tx_ring_phys);
-> +	mp->rx_ring = NULL;
-> +	mp->tx_ring = NULL;
-
-[Severity: Medium]
-What happens on the next mace_open() if a PSC DMA interrupt was latched while
-the source was masked?
-
-rx_ring is NULL at this point, but rx_ring_phys, rx_tail and rx_slot keep
-their old values. mace_open() then enables the DMA interrupt before it
-allocates the rings and before it calls mace_dma_off():
-
-	if (request_irq(mp->dma_intr, mace_dma_intr, 0, dev->name, dev)) {
-	...
-	mp->rx_ring = dma_alloc_coherent(mp->device,
-	...
-	mace_dma_off(dev);
-
-In arch/m68k/mac/psc.c, psc_irq_disable() and psc_irq_enable() only write
-pIER. Neither clears a pending pIFR bit, so a stale event could be delivered
-as soon as request_irq() enables the source.
-
-With status 0x0100 and rx_tail < head, mace_dma_intr() would pass an address
-based on a NULL rx_ring to mace_dma_rx_frame(). With status 0x2000,
-mace_rxdma_reset() would program the freed rx_ring_phys and start both sets.
-
-I couldn't confirm whether a DMA event can be latched after close with those
-status bits still set. The request_irq() ordering is older than this patch,
-but re-open previously failed with -EBUSY.
-
-Could mace_open() call mace_dma_off() and allocate both rings before
-requesting the IRQs, with the error unwinding reordered to match?
-
-> +
->  	return 0;
->  }
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can mace_dma_rx_frame() in
-drivers/net/ethernet/apple/macmace.c read past the end of the Rx ring?
-
-The length is built from the received frame's status bytes and can be as
-large as 4095. It is used without a bounds check:
-
-	unsigned int frame_length = mf->rcvcnt + ((frame_status & 0x0F) << 8 );
-	...
-	skb_put_data(skb, mf->data, frame_length);
-
-Each ring slot is MACE_BUFF_SIZE (2048) bytes and starts with a 16-byte
-struct mace_frame header, which leaves 2032 bytes of data.
-
-If the hardware reports a frame_length above 2032, the copy reads into the
-neighbouring slot. For the last slot, it reads past the end of the rx_ring
-allocation, in interrupt context.
-
-The earlier check of frame_status doesn't appear to filter these frames,
-since it tests an 8-bit status value against masks from 0x1000 to 0x8000.
-
-I couldn't confirm whether the MACE/PSC can report such a length, for example
-through an oversized frame or a corrupt status header.
-
-Should the frame be dropped and counted in rx_length_errors when frame_length
-exceeds MACE_BUFF_SIZE - sizeof(struct mace_frame)?
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229045003.2619124-1-0xbeac%40gmail.com
+Thanks,
+Cristian Mazzotta
