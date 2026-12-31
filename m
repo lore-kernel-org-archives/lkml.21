@@ -1,56 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798702772;
-	b=2KnjJbgPrAp2kWpXclDhnuXIoMkaDx2qJ7RCnJE9o3HN3yl6IV5Xl7pqAqKLfsya8uV+
-	 LWrOUkAa91lqhDL5u21Z3EdEAHdwicNygL2WjdwTPtzyfRaGqjy/vhnxjxZ4Ef2K7ooip
-	 1HfMmRaPo8N3pLPBlZYYh4aZjEQSMxE9HJR3V3wPIpZBLvmuaawSQF1H1GEaws4jAevNT
-	 QivVns6MCrbUB0L9F5uOESUjjIGuga8cDksLFaNYzGH7bLemnJJsTzWgSUG1HkiBxMI7a
-	 WiBy/SIZC3nc64Kyvbh1t1DI7XZcH7GSgUccds1iWhLM2Ulx0im/ekKWMarlSEpMIpw==
+	t=1798702904;
+	b=ZWKmMMNUcfTpCqmubPWa3FLM2eoaCnkvL7WsjQWj6n668Q8RbbvoacPEN/vXH3TJntsK
+	 Qu1iJcq+giYoaqpNf5qg1BZQBUBSeQ7EVSiwS6hiaPZXZpYRfQtTxjKKyJf/K9+EFT0ut
+	 bPzAK37ydV5q3VqfKIUOX0ulwZSoNa96m2uXb+knFlvpBcmMHpDLMyRiJzNiKSPSZS7l0
+	 C5A+PGIChUGIcFTOtIuFD9zFHdTJuuVXCHy63RFabXGO8+FC450rdfc7/7A+hAVCng4Xm
+	 F/EQLoy92251irM2V0Ustsypq+WM4NxDiEU2e9kqWBfjq3IvM+4p8OaPDYOEB4AI/Bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798702772;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798702904;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=y4EMzqJLRazLRCK9NmZjn7pNWr4FCGuRURM45nxdv7I=;
-	b=0F41olRsxOarfnxCl6cPeCZ04ar//wNuJ5P/xbNtncM773GCjSHlbGzZ0srkxuq+qNod
-	 W31qAmH4XSW/V1nXRp0A1+oItaMQ0lKv7Qvt10Iqo1ItzyTlpEDhL88NPsLBs+y9fhwL0
-	 14vdyLBlOPQa6FG6Lm1d07Qu/GZTaCKKc9ibeR8lKJRkgxgx+0nCfhV4vRD/zWpGj2nta
-	 9hX5JxQ70XSLfC0HDC0oPzw3LZ+PCEXCSgxqcry6C1VgJFWh3xOmBHEsBJGwacBUo/T3E
-	 TqoG07haeHVZzPDaea8qLs80qIEIx9w3XXaEuTle3tgmzoy+vnzxbzgtSW98P/G+0nA==
+	bh=gVnnJM8v0LP4mQc+7fBF/9DL8qwe3gpeSJJhDCZqewg=;
+	b=PCNSK8hj2AKHBZ3CqiiQVK4uKn8flQAeaVeDzf4ya9h/X/sk/AX1Ujmvo0RnOacikpPk
+	 l42zBfSXJ58NNMy5awH24OFP/JQ7OnYBzhYr0Ev/DKBpwlGJYc9HJSg3HiJSrOUfczyCp
+	 dTyKcmsj/Kng9AovI5oPZBwVMqhMjGPtymAVBh7cy0uQ8XQNk1CqW1Wk3zmaRlzEI2QxW
+	 g5+WUnDdKbIkkDrY5K1gPIvSHjbdGyeuraxq4ioDefpsc/mCDF5hwCO9bO1tr9ErBMTuC
+	 ulygn3yruLgnxCv+kAK0+qxWFnSFoHKHK4n2IWAPrJoLalaaN6beptBGKO0SoslFx1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MdcRBN/f";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vi+UyaFw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B915A606A31F;
-	Thu, 31 Dec 2026 07:39:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49328606A31F;
+	Thu, 31 Dec 2026 07:41:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MdcRBN/f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 419D41F000DB;
-	Thu, 31 Dec 2026 07:39:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798702772;
-	bh=y4EMzqJLRazLRCK9NmZjn7pNWr4FCGuRURM45nxdv7I=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vi+UyaFw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 552DF1F000DB;
+	Thu, 31 Dec 2026 07:41:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1798702903;
+	bh=gVnnJM8v0LP4mQc+7fBF/9DL8qwe3gpeSJJhDCZqewg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=MdcRBN/fiiVAAS+BgHdyr6WZ+f4WyZV6ZOsZRZ5ToPMCYWMcy0Pi9+WI/QkEhtSXE
-	 SMSwhcZxITOu5U3aRut7nqe/E8r+WPlOAkDQtN2Wf1iXfEhXW5rhOZrX3xUJ4xsZXz
-	 JCmXGx3r0KwuIKg4NCaDjZA7WS0CHPiWGKdvZzcKLDfSjaXmq966cg1Ou2xCFgKan8
-	 Tm/17JwkyCwHdoV1xmTIB+xk8+tDLovZFNvze9zsrToivy17R854ExtJ4cOoD4Qg/K
-	 B3k4gV/1k4kImsRylRZjefbtyEWAnljIj8zck/guwI7VLt1nkDwDvjsJFRuZHuhfRg
-	 w7fFAQ6NnS4gQ==
-Date: Thu, 31 Dec 2026 08:39:28 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Harpreet Saini <sainiharpreet29@yahoo.com>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v8 1/2] dt-bindings: input: Add PixArt PAJ7620 gesture
- sensor
-Message-ID: <20261231-tasteful-wombat-from-eldorado-2c5b5b@quoll>
-References: <20261230-paj7620-v8-0-49d10781b37f@yahoo.com>
- <20261230-paj7620-v8-1-49d10781b37f@yahoo.com>
+	b=vi+UyaFwY8JriBVvEk2b79BQ2pliFITc4ZlPbBJu1iEHuTJIaBnPiwtvQ+6a9D7yr
+	 7WDPXhrKO4igvO0S0IUcjbVjUnyCG+gaXdEc9j+uCTK/wjQRtQsTCJhz+2AmnM/bSJ
+	 uWQOOb/4Y6QF4Ji4DgwTXQdoS8OFA7KY9rkOojYM=
+Date: Thu, 31 Dec 2026 08:41:17 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Chinmay Singhania <chinmay.singhania@gmail.com>
+Cc: Oliver Neukum <oneukum@suse.com>, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v4] USB: cdc-acm: do not delay TTY write wakeups behind
+ RX error cooldown
+Message-ID: <2026123140-overheat-ludicrous-17d8@gregkh>
+References: <20261215152210.31489-1-chinmay.singhania@gmail.com>
+ <20261230224943.24900-1-chinmay.singhania@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,28 +55,15 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261230-paj7620-v8-1-49d10781b37f@yahoo.com>
+In-Reply-To: <20261230224943.24900-1-chinmay.singhania@gmail.com>
 
-On Wed, Dec 30, 2026 at 03:16:16PM -0500, Harpreet Saini wrote:
-> Add Device Tree bindings for Pixart PAJ7620 gesture sensor.
-> The sensor supports 9 hand gestures via I2C interface.
+On Wed, Dec 30, 2026 at 05:49:43PM -0500, Chinmay Singhania wrote:
+> Hi Oliver, Greg,
 > 
-> The GPIO controller properties are included to describe the
-> hardware's ability to repurpose SPI pins as GPIOs when the
-> sensor is used in I2C mode.
-> 
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> Signed-off-by: Harpreet Saini <sainiharpreet29@yahoo.com>
-> ---
->  .../devicetree/bindings/input/pixart,paj7620.yaml  | 92 ++++++++++++++++++++++
->  .../devicetree/bindings/vendor-prefixes.yaml       |  2 +
->  2 files changed, 94 insertions(+)
-> 
+> Gentle ping on v4 now that the holidays are wrapping up -- this drops
+> the EVENT_TTY_WAKEUP check in acm_suspend() as requested on v3.
 
-Feedback from Sashiko looks reasonable, please address it.
-
-Best regards,
-Krzysztof
-
+there is no context here at all.  Please don't use a LLM to write
+emails.
