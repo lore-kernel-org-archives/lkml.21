@@ -1,61 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.36.144.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798740783;
-	b=VTpezk9tg8wIB/OGDfOgOaO89B4Se4oZ9S2OQZbmpBro428Y5TA4QAVXQwspPqS888Wm
-	 sVYxUxxc7UKvNJ94h7h/SehJRe0R4uzEu0iAGFxyGlePbwWcTPivsYOZlTAiijGih8F0G
-	 GjAn4JyEe39188Yky6vjLxzdVxpbVFHIEspgmbxyA+LN6F6a1CP/Mtn1aa2WwKqSfNaJ3
-	 wUBEba/z8yG86EqofNCm6t3jX+wr0I1XlsqKw9VLMvz9uK0aDe52PqtQvG0EZ+vnx4vdv
-	 a6bfZUwRYvG8OU7qNVVpwXtD7URP9E9+UHrIH/DPCmfuggnm76Ij9euSAYOPxCs/fkg==
+	t=1798740799;
+	b=KUci+Txy24957ha9xi9KI0HVceysWQGteEUqGTX4T695ETgHEtQHJXgZjU0Ib/qYDtod
+	 Q+7EYiv/PbNuInleMuTBAN4NotatMzRFm9wgSLB7qITIfvyoTsP46Gj3vwKAcA8I4HHiV
+	 vavw9DJbzDeiq18yI/mvAuIXbne3Tfosno/wo50gf2QzcwikpuR+gc+69EwrfWYVki0J8
+	 VaEFYQ28S87SdFXWw6BoAsVV6Xr5xPPp818Eko8iqHqdDNP8eMJxk/mDQl+IL1ANjfF8i
+	 6kSw/dYjTLapuLlWkZu6pgkDb202teZQy/0sWYpdK+/KqFRnpr7ig/rHMxJvuG3eqCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798740783;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=y0GAxLE3DdjRnljLS4p2qDdVY8xiQ56IKX9OMRC5i40=;
-	b=W4scEfs0FyXIHmwR3DrGJI8PIgUUEsnrD8FDawRw6ok1by4GKtMTNeAXL6EwKSUPafSH
-	 5sDuRYf2abH9vGqQy4KdPAJtVBsbZ/x1zztixI1PajjPvofiMkEwN/fV1giGtKWTUGCnf
-	 gEcWErTYHkyV/ZkAaKASKLZLVDdz/3CaCLkM88RDnb5Rt9gSAOdXlnovaHLFzmatgPaPQ
-	 u1Lm0MdNxMRNaXKE5ieiS1Nkt0dTTTt+zQWOAogAI5NMudI32kEv+27CF7OBWKwM6e+Lv
-	 tazm4jM1fgI3iHqiQe3scz/CteLog183qnwg0ejcVcBA5gQTEPfXlqp2zIjcu8GdciA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798740799;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=PIsyU0kvVJrprhbX+d0LRN38zXZc1e+ocDKZopxTQ04=;
+	b=YiD9jzf3kv4z5foiJrJIuAMGzH0+xhSs3OZPxnMbi+yEE5Itskek7mTppw84xpdbXzw6
+	 cYKmQ/8elD0OCwQm0t40AqAoIXibR2Joy8s+UbeKMxxTo618ai128qFl36zmXyAZiTC2d
+	 4G5r77ImUDaWlpPVAtV1TmIz606HijSa5G9qkBwgMIw2NVlSPJYjDJZYs8TMfutw3OUBX
+	 qdjtm7A5L1aDNOAsklKfjD3XlwQi6nh7n1L2mfyHHrE93qZqsfqhDgShO7PwNuFmSfVS6
+	 QISTsiLx7fyI2wL/T/V5F28NCFCIdmu/sl70+/7SN/1GThSLSMRZA+o4+WcCbYx0MSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yoxcu.de;
-	spf=pass smtp.mailfrom=yoxcu.de;
-	dkim=pass header.d=yoxcu.de header.i=@yoxcu.de header.a=rsa-sha256 header.s=dkim header.b=aJIkjwoF;
-	arc=none smtp.remote-ip=194.36.144.171
-Received: from morty.yoxcu.de (morty.yoxcu.de [194.36.144.171])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Qehythg9;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A6D2606A31F;
-	Thu, 31 Dec 2026 18:13:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A6D2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=yoxcu.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yoxcu.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76E69606A31F;
+	Thu, 31 Dec 2026 18:13:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76E69606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=yoxcu.de header.i=@yoxcu.de header.a=rsa-sha256 header.s=dkim header.b=aJIkjwoF
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B0A981D80015;
-	Thu, 31 Dec 2026 19:12:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yoxcu.de; s=dkim;
-	t=1798740774; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=y0GAxLE3DdjRnljLS4p2qDdVY8xiQ56IKX9OMRC5i40=;
-	b=aJIkjwoFwA32a8zLWmzpUCui3igtlGBlv07pWSA7WxGfOOUQbLegwzrCA39cm98QYx0CMV
-	Ch+fOTCJqmSMhSjD9SxwYxi760NioS9OKkZu2ltod+kZMJIvMaC0Xi0TAGJnZxUiWQv5B3
-	+1uTljD7jvubLKRjlXxhKuc/sSHon/uzxMIAeMTELH49XZeffBJ52QgAae5xI0qr+9NsLo
-	8uwI2LR8byKyemAQvyMuojZSyeCXWHoJdyH/nkjyQPETOU5EvSy2j4UVeq1ZVfGaRX+9Gk
-	a4MGOCqk8sL6Eie8bdacNvkjmO0AFVcPu1lYcU26xmxKISMF8/+DouFUM3a1ng==
-From: yoxcu <mick@yoxcu.de>
-To: =?UTF-8?q?Pali=20Roh=C3=A1r?= <pali@kernel.org>
-Cc: Michael Auer <mick@yoxcu.de>,
-	Sebastian Reichel <sre@kernel.org>,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/3] power: supply: bq27xxx: retry a failed register read once
-Date: Thu, 31 Dec 2026 19:12:46 +0100
-Message-ID: <20261231181249.2228302-1-mick@yoxcu.de>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261220124235.ltozjuspsesmc2ep@pali>
-References: <20261121204137.848173-1-mick@yoxcu.de> <20261121204137.848173-3-mick@yoxcu.de> <20261122120341.runjq4rjjgvob5y6@pali> <20261122201650.1155371-1-mick@yoxcu.de> <20261220120940.2488152-1-mick@yoxcu.de> <20261220124235.ltozjuspsesmc2ep@pali>
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Qehythg9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1798740796;
+	bh=0Z2PZbO5Hi136g8Z5yjGssFqRRXL5eIuR1AyMVR0+uo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Qehythg9vsYcJJoFIRDLikk4Xbz1Vng3Z6qxo2wDEIYGRb87s4VcHt4MJtpgYQ+nz
+	 hy4Z0ee7hRJBI1+EX9506heNyTWxxS5zViU1ayPV+IX4MsrOWxlAEhaTxVkcunBRrq
+	 Bpd32AxszmLYNIqOho4fohQMdsznu4kfBfA2WFsOhwtNHkBQs00hUDL7/ZJiLqHaH6
+	 dMokVGi2Jx9Owvp9Yaf4hW3IvVab8HDdDu8x5LKELr51uoWB+zaaEMFOjYtrfeFO/i
+	 rwRLTH5HqWwWtc5/1guVE3hYXvyEqB0nl+YVfL4y/nL4+2dOu5tSvILpNpAIfDEcjK
+	 rYl5WwKleklUA==
+Received: from [100.64.0.241] (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519MLKEM768)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 7A47A17E082A;
+	Thu, 31 Dec 2026 19:13:15 +0100 (CET)
+Message-ID: <2463a2ef-f736-4614-a3cb-ae7a898a5a2a@collabora.com>
+Date: Thu, 31 Dec 2026 20:13:15 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,49 +61,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 16/27] drm/rockchip: dw_hdmi_qp: Wire up FRL operating
+ mode
+To: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+Cc: Helge Deller <deller@gmx.de>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Andrzej Hajda <andrzej.hajda@intel.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Sandy Huang <hjc@rock-chips.com>,
+ Heiko Stuebner <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
+ kernel@collabora.com, linux-fbdev@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
+References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
+ <20261223-hdmi21-frl-v1-16-ec4c74878c2e@collabora.com>
+ <20261226080411.59917-1-pavone.lawyer@gmail.com>
+Content-Language: en-US
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+In-Reply-To: <20261226080411.59917-1-pavone.lawyer@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 7bit
 
-From: Michael Auer <mick@yoxcu.de>
+On 12/26/26 10:04 AM, Francesco Saverio Pavone wrote:
+> Hi Cristian,
+> 
+> On 2026-12-23, Cristian Ciocaltea wrote:
+>> +	if (conn_state->hdmi.frl_rate_per_lane) {
+>> +		s->frl_enabled = true;
+>> +		mode = PHY_HDMI_MODE_FRL;
+> 
+> On a ROCK 5B+ with an LG C1, sway going from 2560x1440@120 (TMDS) to
+> 3840x2160@120 (FRL) failed every time I tried:
+> 
+>   FRL LTS:3 timed out
+>   POST_BUF_EMPTY irq err at vp0
+> 
+> I tested your branch of 12 December, not v1, but this function is the
+> same in both.
+> 
+> wlroots tests a mode with DRM_MODE_ATOMIC_TEST_ONLY before it commits
+> it. The test switches the PHY to FRL and updates hdmi->tmds_char_rate,
+> but frl_enabled is set in a state that is thrown away. The real commit
+> then finds the same rate, takes the early return above this hunk, and
+> keeps the old frl_enabled. So the frl-enable GPIO stayed off, and
+> ACLK_VOP stayed at 500 MHz.
+> 
+> What works for me is to fill in the CRTC state on every check, only call
+> phy_validate() there, and move phy_set_mode_ext() and phy_configure() to
+> atomic_mode_set(). 
 
-Hi Pali,
+This was actually one of the items on my TODO list, so I guess it's time to
+raise its priority :)
 
-On Sun, Dec 20, 2026 at 01:42:35PM +0100, Pali Rohár wrote:
-> You could also try measure how long it take normal read in average and
-> how it takes the successful one immediately after resume.
+In TMDS-only mode, this doesn't seem to cause visible issues in practice - the
+PHY keeps the config cached by the test commit, so the real commit still ends up
+with the right rate.  Hence, I'd rather handle this as part of the series to
+avoid adding new dependencies.
 
-I traced all I2C transfers to the gauge for about 66 hours, with the
-retry patch applied: 2621 resumes, 99500 register reads.
+> With that, the same switch trains at 10 Gbps on 4
+> lanes and runs at 120 Hz:
+> 
+> https://github.com/beryllium-org/linux-beryllium/commit/49cdc635ea37
+> 
+> It needs a small fix in the PHY driver, where validate() ignores
+> submode. I'll send that one separately.
 
-                                      median    p95      max
-  first read after resume             2.4 ms    4.2 ms    6.2 ms
-  first read after > 0.5 s idle       3.8 ms    8.6 ms   16.7 ms
-  reads directly after another read   1.2 ms    2.9 ms   11.3 ms
+I've seen the patch, LGTM.  I'll provide a formal review/test as soon as I
+integrate all the required changes.
 
-So a successful first read after resume is not slower than other reads
-after an idle time. I see no sign of a slow wakeup there.
-
-Two reads failed, both with -ENXIO, and both were the first read after
-a resume, 32 and 35 ms after it. The retry was sent 11 ms after the
-failure and worked both times. No other read failed.
-
-> Do you have any access to vendor datasheets or erratas?
-
-Only the public bq27541-G1 datasheet (SLUSAL6D). It has no errata. It
-says that a sleeping gauge holds the clock low, for up to 8 ms, and it
-does not mention a NAK in that case. So I do not know the cause yet,
-and it may also be on the bus side. I have not asked TI.
-
-> I think that it is better to set delay in resume hook, maybe with some
-> repeated reads instead of normal sleep, so we could finish the resume
-> hook when we know that device is up
-
-That fits these numbers. For v2 I would drop the retry from
-bq27xxx_read() and read the flags in the resume hook until the gauge
-answers, a few times with 10 ms in between, before the update is
-queued. In the normal case this costs one read. Is that what you had
-in mind?
-
-Thanks,
-Michael
+Cristian
