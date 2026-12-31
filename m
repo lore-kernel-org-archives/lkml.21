@@ -1,96 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798703214;
-	b=cvpQq+Lik3tssU8/67qBa2KS2G5hgd3k3Lh7vu0JNZkAiAh29s5TXYSZtSWTipuS1nh6
-	 rKQQOi506KZUfyQLhxW88Zl69dXideEySYaGy7RMys+1Zhs8aAb2qTMQy6kM0t2Lcm9xC
-	 eZUJU/lcQnVVpC8+HEgaPedoRIOvUBqZ7T31w5BJm0CYZW+hoiS+j49h2mYf/NUFtaCWg
-	 MC4fXq3L0MFu591PO8HpaeistJlMdr/+sJiOoXATGaIHDWx44gd4kIZsljPWSA26ZeWkr
-	 MRrngKtbLmjFnqHVrH5N7MVjdfvCBL6GIndBF1sYVwTWDt6zBRUMVimw3ggxu14GU3w==
+	t=1798703236;
+	b=1ttu1abu4JN1zFl+YmBtHFdjFJDBAmnyw6lrO3pQRXmKItkugK/w8ErdvrEHq0ifcaCT
+	 Bt6VTJK51P4eDrAgYbCztCvNMgrjfj33kcoyR23GTeaBzQbSTumAjGa0OAiZPyLvWV9Ji
+	 qGwwnnYwffdB5jGE3/LKw2k2ZdA3nIEgb+6pNzqRNUjHJkRa488iATXTIS94dXwWj1SlJ
+	 35QQQzLfjVrqtqnfhw+T/FgO+Vqz4MXslykrYaiCKfqaotxY98Gu2k6V52ntBAxDPtweT
+	 WijstoPYn+p9Bhbdk+mUF7uuL1yvUzlISneR68cN4zFmEBdS8MadjRj1KUvICRUxUZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798703214;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PbMrEan3pv6kZNXGXJCzxlKJzoQJHtPe27llY715ZNQ=;
-	b=C0lnCA6B7t838zwdJtupMgInJEpyGGAXoOFRBM1H355qQ5YsAEjXC/NB8KQggqubBiuc
-	 OcTa434WbPgD317Os9FkOg08mkwwvU0sGzV/8lEqXD1vmK2Ft8b/U3/W/uNrnXrWm8dBS
-	 byMyqhwHWnhJskC7uYvz7M/cBV58G2XCkjstuqWQar5aOoa+R9Hzh5y4UgktZ1NQ8wg9k
-	 v7I3bsn1Lc8M15Wx9AICr53Hrsw+h3XXnLvqEQSlEbh/sIl++ncyfLZfRzFjgLLrvee86
-	 5aZcbzvB0EanKMpdPOsFDJ/Emlm2jiywQmPcKdY1sKlglQH8vmVjeSeFA+hbWx1yE7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798703236;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=iU/jXJX7Szd2GhZmBy29uUdYyz8NluzLlmPT+jUHAi0=;
+	b=kuiSEsjU1iQ3Ok3gN/xwMqDpQLZyV/aSPXOWHOO4fLyqsNa1I4dnC1ce3FTZGTV4vyeY
+	 3xt7qtahSjr6nj3mF2q7fwLYZTEiaWdyTZLUl4Jeni1xBZuuOz9nf92HJ0Bul043IPP5d
+	 9T7ivGoUeFmPRanhwbmy2QZEXwgtK7zXxoGywFxrXtHO9068UbL+w5XOjdIVXKG0WO3lr
+	 GS13gl+Tu6wPWKM4I5dbZzNikuqu3cpOAiZEDMziMsbssmi+29lYP1LladmZ3i+wpSRhX
+	 VdSS5t2u3FMBIwOmn4UatHpObdvbgd4KwNlu4d4Vj+PMbmSbpLD1ZQnXMURy/gQC4kw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="droxTTw/";
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=F+tdxEB4;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TLFtg+ZL;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E826B606A686
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 07:46:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E826B606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D015606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 07:47:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D015606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=droxTTw/
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3bb81a06d39so3730780a91.2
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 23:46:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=F+tdxEB4;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TLFtg+ZL
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BV5ttZ83361612
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 07:47:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=iU/jXJX7Szd2GhZmBy29uUdY
+	yz8NluzLlmPT+jUHAi0=; b=F+tdxEB4hhnTHHdk7rk8lMpqzXsz6jZRu/3VLWuu
+	XUkLYX3g9KnU1AwVsvSQwzIya5qugoTs/7Coyrf4S0SlGO4SJwzNfHFQNhMXpnfK
+	MkGly1wwNlNCXDO6m60WLr2kWr1FXypYKNO6pmOKmWpBdZDwguEpNWndeQyv8tKQ
+	MZb7RairkpqpR08L0/G+pdyhvOwzPuYAQQa+NbUHZ8fthzOOtcP7srgcJbrq13Sg
+	UzSYIrJxp3foivPbevKvMaeNRT842/Pbst8SZx+WQQgmw+LTD54ZGebL6lkU+Dk0
+	X1EJKBwcYJYvH2zDVkz+ds/75REs3gkaSJCAneffzJkr/g==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jwdu40nsf-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 07:47:08 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f78875d311so66165685ad.0
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 23:47:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798703213; x=1799308013; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PbMrEan3pv6kZNXGXJCzxlKJzoQJHtPe27llY715ZNQ=;
-        b=droxTTw/3yaOZ1ZkniJsr4khS8tzYquQhEeqYI99ZJjVyi8m9y3c7eTa7XH7kG0aZ8
-         nFHk1LNMm/N/miVhwXpbW4jwSfXjWaheLhHsjhXg0ejcvTJZFjNyFb3xY/eC36Xc5Gvb
-         wuREI1bts2RPtCcFAqIfX/Fc0ZohRYujFfj+RMFjM9RRx0lhEj7+UsJnm1NWzwnvyIt/
-         cF7rQqdGej2AwZyQ241Fq1FFLZIecmDNZ12xmzV6Q2g3pE+iMUuQJv9MYq9tPYGr38IY
-         C0s9B7tv9g4oyqxLp4I8PjMEIrV99BjYswTHT9Pstcbx2r365qtHdKLUbuZgZFeXqzBS
-         +5zQ==
+        d=oss.qualcomm.com; s=google; t=1798703228; x=1799308028; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=iU/jXJX7Szd2GhZmBy29uUdYyz8NluzLlmPT+jUHAi0=;
+        b=TLFtg+ZLrvVT2fHcIHP2mcXP2s1EGqL4epu1vGGlkisgoPgEwhRi9JE7SJIsZgP3su
+         Tjy07l/Lw9F6qy1TFkn5ips2zvBLXGdXQOZEujQ0r3TNWFPrmsrh7v6JAxk/gtA2MWFb
+         HpZ6FE8zCInMby1n3BiJtHjcXqQYmf8aeJNH7XBQvH/pJYi7MTfLstnEtuZrKAGIcpc2
+         0ZdAIe6E2NKX4Bxvl3t+xYDJwmAkh7VCZXzSV+1QNiB9UcTY/E103Wgq5D7YdiouPAfv
+         jw7SBVthRwRoPkqjeDJXapNDDUxL51QGLTt34xvyCQLbg11JARCRFx3XkJbSFPTXqk6S
+         X44w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798703213; x=1799308013;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PbMrEan3pv6kZNXGXJCzxlKJzoQJHtPe27llY715ZNQ=;
-        b=Qp6wU7GLiFjZc737cRfZHxNIc5BWWnJplp9U5vU2rDF9S4wNFh6NRahimHdCs22JLa
-         oUDTpUMe8x0SN6atUcQxS1CF5G1ZMIqcS66M/5fKT1Xc25680md/o3JkZYJt8oAhlf+v
-         P9Q1hNOKaMBfbQztem6R982gqOu1z/ydJRyKYBbJthaVcLl1sH2xUgharKS8JT2IdZPI
-         HWpDxbq08YQMkutw0LbcT3toRKNEOfd13acsFSEJC2K0HeHiW+EcKSMBcVZ1z3QF4nPl
-         jCh7rWZRacmG4Gv0iUUFqc9ITOQ0ssqp53xn8250ntBpThVvUTZ1dauBf+FNpb/QMK5e
-         WAcw==
-X-Forwarded-Encrypted: i=1; AL+hErFNnRgZlAJINt1W50RW+cxIkFJDmWNURq7vGuxyCbbbnt4K6C7oGHNzvuwPNZ2Xib6z11aed8H0jdjiB/Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGR6o2lLS8TP8ZFfJzY+EOu+PYzdo1NMEnpoEKqN8feeRR7FOzU
-	oLvGXpCCFm96LraxKTDpmQTXdeqnan8O1fQV/7w/B61EIjzcOcST4i4=
-X-Gm-Gg: AZFdTZdhOaBS6XMj9RwzZgEEQWutBfourtTfVmdln2egPh9Lk0C4DHVEgT1IfkdcsBp
-	OdxnpksZSlRXpyQsPyFDgKK9yGKJSGF4jbjgWahBHNNv9wgR9mypH0ji29W7iEACyAcJ74wa9WS
-	97reLlrppIZVBTOv4D7B0I8m8DBGwOr6cC00zcb86YwndQUkYf72bb5BJjQuorz6VunoGBlarvr
-	ikhDUuFpsTmsmRLY3uhLVJLHzAdGGzFL2qqbKKIy8WE4LNqVkau7sVWme2qrisg5B1U3xMXskhP
-	hd84vWRbAIo3VKCX5vCB9pAzE21vmP7ShW21f2OdOHxKoc7sNm0Nus+yU2uKJeH6yOq1XuCmFW+
-	ib3Z/XHfsIW+iJ1/L8bAkSWfYX/b4NWvxvnMWLIXIRN3HRAsawOOqRAFg5eOVkNwk5FjenhI8Oh
-	YDiQ1uIcYOHz4xiXXAuNTjsckDT0PHfAiUpguu+7bKPAcUPUwIkMEzXUxKv4esKQl2XZLeTYWi3
-	AobnDYti8TTCEd6/iGkC+j7rGJPWbNI4K0u1caxmywstV86R1ldn4TCM+QOrBDtYfz9Cw3TZiZc
-	9YjgMwTOCVgq8msTvXLX5Ziw9mDAbZkoNh1ZXvoe6J6c6mCw6CcLPwRUhchbIjKxvX4zF04SIYs
-	EjkUFifFGkxKb
-X-Received: by 2002:a17:90b:3d92:b0:3ba:3145:1892 with SMTP id 98e67ed59e1d1-3bbbb48b26amr20772627a91.12.1798703213084;
-        Wed, 30 Dec 2026 23:46:53 -0800 (PST)
-Received: from MalHyuk.localdomain ([211.201.32.99])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb8c08bab0sm32789814a91.3.2026.12.30.23.46.50
+        d=1e100.net; s=20260707; t=1798703228; x=1799308028;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iU/jXJX7Szd2GhZmBy29uUdYyz8NluzLlmPT+jUHAi0=;
+        b=NbjPJIdnloaWSAZDdUvW8oAq1TYHHxkGmpIEE17uvUeUoB78up40iH0iNGecG/Jk8b
+         CR20IFKvS3xYkbeRZiab50Hk8GbL1Co9X7Nc8sUcGf2C1NXaA7nfhDyRsJ1uJBbVpT1P
+         NuFJJbDlKwEERdN62r46rljYAULge074kHv0cOgeQh1ltF4eyVRKLaEoITRdowla7VVb
+         XwSzDjfnZoSZ62TerqqRnIrli+z1/hNQB0GT5pLajDVX2kPRsSSNnhIora01a6PX5cLL
+         txHlIf3R5W0Jw7ekzIILTEnCSQMMJjKfBxx4LNUIrP5JjHrTnaeb3nOibGM86rl2xZWy
+         66CQ==
+X-Forwarded-Encrypted: i=1; AL+hErHN2zbPtpnDQ77UnZssAhCAFjEemk4G5F1CC3XGgy7z6kegdYJ4NfdMs8Pnr5z/Lb4SqPhSNTcNMuZ+vvI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGjqxjH4vOLnWdKzNljL2M1SxFsNTXpaObeMK/8R4K2K+BY9rlS
+	Bu+VBIwvSh3CGpXlXsHgVE9zeDnIN2EJpQu3SKZtm6C4z1jq3tVZho5JshtLBhBA657/Vtkx8YV
+	UE19VIL438Bj3UcrGHoGbivtKUMU4fOLq5z+3nXDhTHWhKKrpqGStiZB8dNzT/xEMAm8=
+X-Gm-Gg: AZFdTZcflXq7jOhSQT/vFgmwgjSEv0VzgiqpnMqSAZFj3pkdgSRQL1/dmRGlkM+Y9pM
+	y4TqHGgN8YdfZFxNP2Y/OH3kV5Ks9zi7tJiYFDhKOYMyrLHiF6Gd8N5jLm4vJqAehAywqzp+iLh
+	IZ1tQASb/WT8mzmPAg2xbmrojPLKoQzycJ8bvJhVHbetywTgp5I0tSI1kXpdRCC67zh47lxN0z3
+	yrCW7vbDKcTLFuW27S5JuU1g2oGHOZ1HAYg25neYqdznUmF48uynCeSNOdXVNnp3LhCvt+yqo5g
+	cMTU6HJB96t+6m/KiiiEAUbFpm/C8NgSWgJTLJYEFEiOfDK3xiTARSpQerQs27Md8ZE97yTqREY
+	MRBSmbKkLkxNT9UVWOLy4rWevi41231a8ok3zOegl51ibMKhG3vj7q036rMEbqeyU114u2eP8EU
+	FeP3NitwELHkw+RnADqVE3wrk=
+X-Received: by 2002:a17:902:e804:b0:2f5:2d2f:dc06 with SMTP id d9443c01a7336-2f772334c35mr238838605ad.42.1798703228058;
+        Wed, 30 Dec 2026 23:47:08 -0800 (PST)
+X-Received: by 2002:a17:902:e804:b0:2f5:2d2f:dc06 with SMTP id d9443c01a7336-2f772334c35mr238838445ad.42.1798703227554;
+        Wed, 30 Dec 2026 23:47:07 -0800 (PST)
+Received: from QCOM-aGQu4IUr3Y.na.qualcomm.com ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f79964a40dsm166117335ad.47.2026.12.30.23.47.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 23:46:52 -0800 (PST)
-From: "JongHyuk Kim(MalHyuk)" <malhyuk97@gmail.com>
-To: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2] netlink: don't let a socket filter trim broadcasts for other listeners
-Date: Thu, 31 Dec 2026 16:46:45 +0900
-Message-ID: <20261231074645.2739675-1-malhyuk97@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        Wed, 30 Dec 2026 23:47:07 -0800 (PST)
+Date: Thu, 31 Dec 2026 15:47:01 +0800
+From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Bartosz Golaszewski <brgl@kernel.org>,
+        Srinivas Kandagatla <srini@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Linus Walleij <linusw@kernel.org>, linux-arm-msm@vger.kernel.org,
+        linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] pinctrl: qcom: lpass-lpi: Restore pin configuration
+ after LPASS power collapse
+Message-ID: <azYIdWo-l4U7beu-@QCOM-aGQu4IUr3Y.na.qualcomm.com>
+References: <20261216131607.242430-1-shengchao.guo@oss.qualcomm.com>
+ <b8f28524-c1aa-4de9-8c58-0b25d416409d@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,101 +125,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <b8f28524-c1aa-4de9-8c58-0b25d416409d@oss.qualcomm.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAzMCBTYWx0ZWRfX97T7HBPp173w
+ UqSNnp9zckbFsS8G3mcplEoheO+IyE7Z5gvaJPaR34njYfEroNXC8ElfkcmDzaGc6xGbj7HnTMX
+ kubJmttHOO6ALOVtvjTK1Gn1eEBd6xA=
+X-Proofpoint-GUID: Uy2UdoURdy-zqu75dFBWasV3MHA95fKl
+X-Authority-Analysis: v=2.4 cv=dPYzC+Zb c=1 sm=1 tr=0 ts=6b36087c cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=EUspDBNiAAAA:8 a=OwtPhaJV3-HZa36DDScA:9 a=CjuIK1q_8ugA:10
+ a=GvdueXVYPmCkWapjIL-Q:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAzMCBTYWx0ZWRfX4/wSGBfDP3jd
+ llFyXms4UXl9BWJdJgmXuC7VMApziCJY/pugHNku1hG8rhIey4ZWlnNqvDrr9knp99wnOMi7GjW
+ ShMuj0bvn4qkb6oilJzqI3dlaW/9zawcIAX906pAt1OTQPajPz1RoFYLfSuk6ZqY0mP5UzVsoNq
+ 5QBPSDRT8PrB3I9QqwT03qK4JBHkb3UzOy7m/8ixkjJ5bnuSUDOUv4ImCXDIlDt7N/YIa1yFUTI
+ wc4zniVMkJdncb5GVSjjfDVHpzdO28p4CIkDzoG+Q29k9MqWA5Pw4jSVSMdWksUAEehvtt47pj1
+ MzxKPce+dyhbP5iymn9PgYHpM+/akMGH3Mxs5nlPC53gHiNLEqOtwsQjMIMD3pvoD/ZahbRPFeY
+ PkfiEq9oDtMidUSc2XxhBLS4+BXtM+fyMdDb7jRCi32oKMccstnL5DF1Azj+c7unqJHxTcB5WyO
+ 1ZrraVpqVFbIKfuJ6Nw==
+X-Proofpoint-ORIG-GUID: Uy2UdoURdy-zqu75dFBWasV3MHA95fKl
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-31_02,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 impostorscore=0 phishscore=0 adultscore=0 bulkscore=0
+ malwarescore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612310030
 
-do_one_broadcast() can hand the same skb to more than one socket:
+On Mon, Dec 21, 2026 at 02:18:09PM +0100, Konrad Dybcio wrote:
+> On 12/16/26 2:16 PM, Shawn Guo wrote:
+> > The LPASS LPI pin controller loses its register contents when the LPASS
+> > is power collapsed, which happens whenever the audio DSP is stopped or
+> > restarted, whether audio is playing or not. The driver never programs
+> > the pins again, so after an ADSP restart every pin is left in its reset
+> > state: an input with a pull down, muxed to function 0. On the Lenovo
+> > Yoga Slim 7x, this disconnects the clock and data pins of both speaker
+> > SoundWire buses and drives the SD_N lines of the four WSA884x amplifiers
+> > low. The amplifiers never attach again and playback stays silent.
+> > 
+> > Keep a copy of the values written to the pin configuration, pin value
+> > and slew rate registers, and write them back when the registers no
+> > longer match the copy. Write the value registers before the
+> > configuration registers, as lpi_config_set() does, so that outputs
+> > don't glitch. Also keep the value of a pin that lpi_gpio_set_mux()
+> > leaves driving as it was without writing it. The separate slew rate
+> > registers are shared between pins, so only compare and restore the
+> > fields set through this driver.
+> > 
+> > Check this on runtime resume. The consumers of the pin controller resume
+> > it through their device links before they resume themselves, so the
+> > pins are restored before the SoundWire controllers restart their links.
+> > A pin controller that stays runtime active across an ADSP restart, as
+> > during playback, isn't resumed, so also register for the LPASS SSR
+> > notifications and check an active pin controller once the DSP is back.
+> > The pin registers stay accessible while the DSP is down, they only lose
+> > their contents.
+> > 
+> > Since the runtime resume callback now takes the lock, initialize it
+> > with devm_mutex_init() before enabling runtime PM, so that it stays
+> > valid until devres has disabled runtime PM.
+> > 
+> > Tested on the Lenovo Yoga Slim 7x by stopping and starting the ADSP
+> > through the remoteproc sysfs interface during playback and while audio
+> > was idle.
+> > 
+> > Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+> > ---
+> > Changes in v2:
+> 
+> Sashiko still has a couple of grumpy points
 
- - if nobody else holds a reference, the first listener gets the original
-   skb and later listeners get clones of it;
- - if a listener's receive buffer is full, the skb prepared for it is
-   reused for the next listener.
+Indeed! I will address with v3.
 
-sk_filter() runs before that and may trim the skb, so the other listeners
-receive a message cut to the length the filter returned. Any user can join
-the rtnetlink and uevent groups, so an unprivileged process can truncate
-what root daemons receive there. With a filter that returns 20 and a full
-receive buffer, a uid 0 listener on RTNLGRP_LINK sees
-
-  recv 20 bytes, nlmsg_len 1496
-
-for every link change, and only 20 bytes of each uevent.
-
-systemd-udevd (v255) drops such uevents ("Invalid message length (20),
-ignoring message"). With a uid 1000 process doing this it handled 0 of 6
-change events in a VM, and 6 of 6 with this patch.
-
-Give the first listener a clone too, and don't reuse a trimmed clone after a
-failed delivery. Run tx_filter() before the clone, it does not modify the skb
-and a rejected listener then costs nothing.
-
-An unshared skb now needs one clone for the first listener, where before it
-needed none, and that clone can fail.
-
-Tested on mainline (f69035c81d74): with the patch the uid 0 listener gets the
-complete messages in both cases.
-
-Found with an LLM-assisted code audit.
-
-Fixes: b1153f29ee07 ("netlink: make socket filters work on netlink")
-Cc: stable@vger.kernel.org
-Signed-off-by: JongHyuk Kim(MalHyuk) <malhyuk97@gmail.com>
----
-v2: run tx_filter() before the clone, keep reusing a clone that was not
-    trimmed, mention the extra clone in the changelog
-v1: https://lore.kernel.org/netdev/20261225193259.969893-1-malhyuk97@gmail.com/
-
---- a/net/netlink/af_netlink.c
-+++ b/net/netlink/af_netlink.c
-@@ -1475,19 +1475,13 @@
- 		return;
- 	}
- 
-+	if (p->tx_filter && p->tx_filter(sk, p->skb, p->tx_data))
-+		return;
-+
- 	sock_hold(sk);
--	if (p->skb2 == NULL) {
--		if (skb_shared(p->skb)) {
--			p->skb2 = skb_clone(p->skb, p->allocation);
--		} else {
--			p->skb2 = skb_get(p->skb);
--			/*
--			 * skb ownership may have been set when
--			 * delivered to a previous socket.
--			 */
--			skb_orphan(p->skb2);
--		}
--	}
-+	/* sk_filter() may trim the skb, other sockets must not see that. */
-+	if (p->skb2 == NULL)
-+		p->skb2 = skb_clone(p->skb, p->allocation);
- 	if (p->skb2 == NULL) {
- 		netlink_overrun(sk);
- 		/* Clone failed. Notify ALL listeners. */
-@@ -1497,12 +1491,6 @@
- 		goto out;
- 	}
- 
--	if (p->tx_filter && p->tx_filter(sk, p->skb2, p->tx_data)) {
--		kfree_skb(p->skb2);
--		p->skb2 = NULL;
--		goto out;
--	}
--
- 	skb_reset_network_header(p->skb2);
- 	skb_reset_mac_header(p->skb2);
- 	if (sk_filter(sk, p->skb2)) {
-@@ -1523,6 +1511,11 @@
- 		netlink_overrun(sk);
- 		if (nlk_test_bit(BROADCAST_SEND_ERROR, sk))
- 			p->delivery_failure = 1;
-+		/* The next socket can use it unless it was trimmed. */
-+		if (p->skb2->len != p->skb->len) {
-+			kfree_skb(p->skb2);
-+			p->skb2 = NULL;
-+		}
- 	} else {
- 		p->congested |= val;
- 		p->delivered = 1;
--- 
-2.43.0
+Shawn
