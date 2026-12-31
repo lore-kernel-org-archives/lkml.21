@@ -1,78 +1,94 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798743501;
-	b=28CQuRXkKxASupGY0XgVSQWDk2DA1r+qnnIq4/cAAGZ0Hj1F6SA3jfvuJOgtu/t3q2XK
-	 /5GGoJVSnhG4gV7ZEOVQIA9FFNOGpdJlOHeFgLjcPgcVEpRrzoZGKSKwZsfZ49PZGVHA9
-	 77jBeb1xcH02UWfF/QJWLsaavPfCyK9unMoXqGPmhsMXTCMH/vSvKb5FJLA338562TM0B
-	 dvCB1XUGiJMSU/C9kw0lZrXbs2EqfdfJj0FvQ55xoXYRDFyFsi7hUN8Z7tpIrBg+jk12J
-	 01NXwlTDfs05+OUQ72hr5GAev9AbeKKXYEfcSSAuxJqM8F+f8JwcfrcIyNTfGywyarg==
+	t=1798743502;
+	b=XbwE2mTOVIioVdHbzYMKDHGT5VL+vEN9kSZyek2fmUN9nuJpI40eam0tYhRyQeT4xmnj
+	 Wi3bKos+WY0FJNx555qz1nzBsAcj99dryFN1EOfz6CwmhWd9Q7aT7mxJXO+xFdFmkvuqP
+	 KqJBMFE/TBxcJEOIVFCiJqcbZR5C+YpzKyKc62aRu0XR+ghmOlr0Y3XvafwegGSXCfa6h
+	 xDXkkb93r76uqU/E73k6h42WrhRb1thK6/K00IAtusopSzu2MpmTI2RSGkEgM8GYiuTR/
+	 lUlKvttUg0Yykf4riGFNUpnXSoG91FL9S220dl20bY8kHOjwBLSiBbbJ6f0b+qpSJfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798743501;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798743502;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=eM9g7t9TvYF3ZTvK8IOxuCY8moWSX/CPBqbObqKYlHY=;
-	b=2X7ouWk69SDfIARCwPY2Qh73LblaGI9f8x4wreDjK8xpEyBglu5VEgyXljgcMpUfLQD0
-	 D3P/GgGWf3PIIQIykynoEn+xeDrJBIB7+BlbLPYTOMyra55hYoMJgG3fgSIKdTzjMwKJc
-	 3xCte0qzRglLwn5RNu64Jhd176aXWAEIEQ7WCvItL7yLpsOp9Ve3BxOiy5aKe8onfj9h8
-	 cmAn47M5h6txyL3Lx4eRuNvo1jEoUByH4UeboMaOzPwTL9g5nI3kF6sNiXga82aCNGVUf
-	 b/O4AucZ2MpWkDuJhL30xQsy7jCByzxCct592Klfraaud//kmsAj7X60+WplZWBAqHA==
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=JDzBZC+0uqvrmY6gcPBPh4InJX8eqaly4JwKhjf0E/I=;
+	b=G6J0Q3vxTTvUtO+MAR8KMpaJt7LJuHii9kJ2fE6v1TArVIc1m2G2ciNzxR8IiTqIbq2F
+	 08zh9u4N4YYNhjd1ZT4HJ6rNUWSKPfBXEii2tx/Kns97xxtCeLNQG/Gm6vsLliWpRHBwa
+	 Yu9f1vOqPnj95yT128AAbzBe0CSIYtpti08P8QKF5i5K5E53FTa1Wn41LWNVyVX2w2NRm
+	 VY/7toMplLhRA9xeqg6URNxmwkXI10UX1Yl1zAnZxvoCJZzkAAgGj7EVevkel9di5OSTo
+	 Uwuwf3GCgqJUmn9YPwIWMJx7+mcn+xD7psdly7EatZyIN8egIn1h6lglp23hOwNIQCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="QVZ/axf1";
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IZyHtECw;
 	arc=none smtp.remote-ip=198.175.65.11
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3715606A683
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 18:58:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3715606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FB81606A68B
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 18:58:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FB81606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QVZ/axf1
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IZyHtECw
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798743500; x=1830279500;
-  h=date:from:to:cc:subject:message-id;
-  bh=eM9g7t9TvYF3ZTvK8IOxuCY8moWSX/CPBqbObqKYlHY=;
-  b=QVZ/axf1Bo0485rDTazGMLvP4pmDRW6L57jn8qj3MKDeSKnx03bezOCu
-   CiLjd+DBtcAFIFck7IrV0CwXS4lxvsK7FRWtFvSSBO+3XXIWuc3n0yFKl
-   +l1vVH8/2lI/OF7aBJqBqbWmN8joGzzn6UQ5xNYhz4VYue7XstU9Ti3zh
-   l/BRMWcf+bptnWd4QPYAIr0Xu2Fm8Zu96WjXRewkl/ID5kTScvQ5KXNHG
-   /gbBWLewu7KYkz4bDCIUhIpgdEDwdeUFWC9PQ/jdc++Z6ksRJMfNC4N7u
-   Ap7CARhbFxA9SCgngwm597gxWvRWMv7OR5qmdaddSNU/BkC19eBEUi7oV
-   g==;
-X-CSE-ConnectionGUID: vb8QNIRDQTWqSvxZFPIkeQ==
-X-CSE-MsgGUID: Nyo4BVnqRFmBmFQK34f/jw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7547085"
+  t=1798743502; x=1830279502;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=JDzBZC+0uqvrmY6gcPBPh4InJX8eqaly4JwKhjf0E/I=;
+  b=IZyHtECw9QCqP3xtb0PnXI43XzmFy2b2yBjMp9wsGcyVhkBv66nkuF28
+   oCzeoRW+jXsbaIgs1OROTl02eXcB7iMKEx5Q025gbaURlsJEqFShFiHfY
+   9qgDn1kAgEJ8un0J5SbJ/4qMFtsa70hbAbtpb9utpm+O2uXHLtD+G8zBY
+   561pnK5JPnzpT9iQui9oYs6b2BGufU7XZ0RL9EptdikjsktKxoMwMpE/8
+   o6etTo0gtijd3pv5yy/tAjyxo2uu2KwtEJv6ZNmFxdoa11F1c53t9OQLZ
+   QRXE9VuJatNLzRwxLOOIOKd4wNxhlhutJtz3JWUNH6bjpVzUZYWG4PZbW
+   A==;
+X-CSE-ConnectionGUID: 9ywQJZY8SF26jpCO1BduiQ==
+X-CSE-MsgGUID: QbUuxa9dRQyMCIQ39mmUsQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7547089"
 X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="7547085"
+   d="scan'208";a="7547089"
 Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 10:58:19 -0800
-X-CSE-ConnectionGUID: Zl7LbXJ2TLKTRoPESq+OgQ==
-X-CSE-MsgGUID: k2lUL6JGROCdzlSEAdsUeg==
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 10:58:22 -0800
+X-CSE-ConnectionGUID: mSplDr94R76xu2jqwH8dZw==
+X-CSE-MsgGUID: RbJTXRxHSx6Dz1W3HA9xEg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="21250527"
+   d="scan'208";a="21250525"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
   by orviesa001.jf.intel.com with ESMTP; 31 Dec 2026 10:58:18 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjLLr-000000000Yl-3fTT;
+	id 1xjLLr-000000000Yh-3JED;
 	Thu, 31 Dec 2026 18:58:15 +0000
-Date: Thu, 31 Dec 2026 19:57:35 +0100
+Date: Thu, 31 Dec 2026 19:57:34 +0100
 From: kernel test robot <lkp@intel.com>
-To: Hermes Wu <Hermes.wu@ite.com.tw>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Hans Verkuil <hverkuil@kernel.org>
-Subject: drivers/media/i2c/it6625.c:904:1-20:
- it6625_enable_stream_locked() asserts &it6625->it6625_lock is held but lacks
- __must_hold(&it6625->it6625_lock) or __must_hold_shared(&it6625->it6625_lock)
-Message-ID: <20261231195302.wQ6EPVVm-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+To: David Laight <david.laight.linux@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Chuck Lever <chuck.lever@oracle.com>,
+	Daniel Thompson <danielt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jason Wessel <jason.wessel@windriver.com>,
+	Jeff Layton <jlayton@kernel.org>, Jiri Slaby <jirislaby@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	linux-kernel@vger.kernel.org, Mark Rutland <mark.rutland@arm.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	"Paul E . McKenney" <paulmck@kernel.org>,
+	Puranjay Mohan <puranjay@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Yury Norov <ynorov@nvidia.com>
+Cc: oe-kbuild-all@lists.linux.dev,
+	Linux Memory Management List <linux-mm@kvack.org>,
+	David Laight <david.laight.linux@gmail.com>
+Subject: Re: [PATCH next 11/11] tracing: Remove trace_printk.h from kernel.h
+Message-ID: <20261231195105.EA7xeTO1-lkp@intel.com>
+References: <20261231105725.293069-12-david.laight.linux@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,61 +97,60 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261231105725.293069-12-david.laight.linux@gmail.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   98540d5e5c12be07ea1ea735db8e9f76a9eb5b51
-commit: 142e5f00bd57ffdc03fcec2699f95f0cc6b7e9c6 media: i2c: add driver for ITE IT6625/IT6626
-date:   4 months ago
-config: powerpc-randconfig-r2100-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231195302.wQ6EPVVm-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
+Hi David,
+
+kernel test robot noticed the following build errors:
+
+[auto build test ERROR on cel/nfsd-next]
+[also build test ERROR on cel/nfsd-testing trondmy-nfs/linux-next rcu/rcu/dev v7.4]
+[cannot apply to next-20261229 trace/for-next akpm-mm/mm-everything tty/tty-testing tty/tty-next tty/tty-linus akpm-mm/mm-nonmm-unstable linus/master next-20261229]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/David-Laight/tracing-Fix-nested-includes-in-trace_printk-h/20261231-105715
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/cel/linux nfsd-next
+patch link:    https://lore.kernel.org/r/20261231105725.293069-12-david.laight.linux%40gmail.com
+patch subject: [PATCH next 11/11] tracing: Remove trace_printk.h from kernel.h
+config: s390-randconfig-2200-20261231 (https://download.01.org/0day-ci/archive/20261231/20261231195105.EA7xeTO1-lkp@intel.com/config)
+compiler: s390-linux-gcc (GCC) 15.3.0
+smatch: v0.5.0-9187-g5189e3fb
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261231/20261231195105.EA7xeTO1-lkp@intel.com/reproduce)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 142e5f00bd57 ("media: i2c: add driver for ITE IT6625/IT6626")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261231195302.wQ6EPVVm-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261231195105.EA7xeTO1-lkp@intel.com/
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/media/i2c/it6625.c:904:1-20: it6625_enable_stream_locked() asserts &it6625->it6625_lock is held but lacks __must_hold(&it6625->it6625_lock) or __must_hold_shared(&it6625->it6625_lock)
->> drivers/media/i2c/it6625.c:924:1-20: it6625_set_mipi_config_locked() asserts &it6625->it6625_lock is held but lacks __must_hold(&it6625->it6625_lock) or __must_hold_shared(&it6625->it6625_lock)
+All errors (new ones prefixed by >>):
 
-vim +904 drivers/media/i2c/it6625.c
+   arch/s390/kernel/ipl.c: In function 'do_restart':
+>> arch/s390/kernel/ipl.c:2176:9: error: implicit declaration of function 'tracing_off' [-Wimplicit-function-declaration]
+    2176 |         tracing_off();
+         |         ^~~~~~~~~~~
+--
+   arch/s390/kernel/machine_kexec.c: In function '__machine_kexec':
+>> arch/s390/kernel/machine_kexec.c:255:9: error: implicit declaration of function 'tracing_off' [-Wimplicit-function-declaration]
+     255 |         tracing_off();
+         |         ^~~~~~~~~~~
 
-   898	
-   899	static void it6625_enable_stream_locked(struct it6625 *it6625, bool enable)
-   900	{
-   901		struct v4l2_subdev *sd = &it6625->sd;
-   902		int val;
-   903	
- > 904		lockdep_assert_held(&it6625->it6625_lock);
-   905	
-   906		v4l2_dbg(3, debug, sd, "%s: %sable",
-   907			 __func__, enable ? "en" : "dis");
-   908	
-   909		val = enable ? B_MIPI_OUTPUT : 0;
-   910		it6625_set_bits(it6625, REG_MIPI_CONTROL, B_MIPI_OUTPUT, val);
-   911		it6625_update_config(it6625);
-   912	}
-   913	
-   914	static void it6625_enable_stream(struct it6625 *it6625, bool enable)
-   915	{
-   916		guard(mutex)(&it6625->it6625_lock);
-   917		it6625_enable_stream_locked(it6625, enable);
-   918	}
-   919	
-   920	static void it6625_set_mipi_config_locked(struct it6625 *it6625, u32 cfg_val)
-   921	{
-   922		u8 mipi_data_type;
-   923	
- > 924		lockdep_assert_held(&it6625->it6625_lock);
-   925	
-   926		dev_dbg(it6625->dev, "mipi_data_type = 0x%x", cfg_val);
-   927	
-   928		mipi_data_type = cfg_val & 0xFF;
-   929		it6625_write_byte(it6625, REG_MIPI_DATA_TYPE, mipi_data_type);
-   930		it6625_update_config(it6625);
-   931	}
-   932	
+
+vim +/tracing_off +2176 arch/s390/kernel/ipl.c
+
+7dd6b3343fdc19 Michael Holzheu    2011-08-03  2173  
+b44913fceb1324 Alexander Gordeev  2021-04-06  2174  void do_restart(void *arg)
+8b646bd759086f Martin Schwidefsky 2012-03-11  2175  {
+3ab121ab186692 Michael Holzheu    2012-03-11 @2176  	tracing_off();
+3ab121ab186692 Michael Holzheu    2012-03-11  2177  	debug_locks_off();
+3ab121ab186692 Michael Holzheu    2012-03-11  2178  	lgr_info_log();
+a795eeaf851b91 Sven Schnelle      2024-07-16  2179  	smp_call_ipl_cpu(__do_restart, arg);
+8b646bd759086f Martin Schwidefsky 2012-03-11  2180  }
+8b646bd759086f Martin Schwidefsky 2012-03-11  2181  
 
 -- 
 0-DAY CI Kernel Test Service
