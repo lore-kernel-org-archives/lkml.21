@@ -1,65 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798742001;
-	b=Rm7v2Iem5ZKFzoNSsDOZ5Zivg/ZE4GaSAkLvsXY6O7BCTFefJhRVJ6u51q6Gjm7Q+3OR
-	 4iGa4X9S+RMVeiOBjlGezeToawwVW65dQqDBv5yxP7ujiTsYxh9o0UQoytXagg7hoSiRt
-	 wC4Mo9BAYDpdVgy6GTaA0smL6LoIdITG840AgbOsbozeLNYPmCNgjRdTOLqr9FgU7zuMC
-	 quNHNfwd/1ksnLjoULzdk6gwmOgIvXOJJmCcZMFwSXx+f8f9xFu39HrFJJnsmxgfBj5xj
-	 yq2o2c2/q663Wy8VubeysQNNjV4pDHr15swGEjbUB8CJyGPKfOpPnw3S+lLD2YRGnFg==
+	t=1798742055;
+	b=evWKKc2t3n9ODGGNfqLcMGO2H/X6jT/l5jiWmVpJRvXBi1qqq1Zdho4BcBnrg3pLmQoy
+	 NhNXwJzjxqi3WfrKct4ij2zshB2k8dyGYYE5yr5Gd2NDm9UKf1uANzUIP1UNkLEDyu2pv
+	 bO2qX/8UVrF6StACg4b88KuzA+WDgJZwh5Qy+2K4+wMPnb8vPSueh37D7FvShxjvAOdsl
+	 MQx4L/KmdZTjoRcl7b6ob411Tsvvse0JApDiFJt2YWTrF5xpUYV3cdLw81D7ktAmqUxCL
+	 lW/WgVzrZSttj3idCtfHqtltU2IBwHx5alF+zpt1fcBScPACba/m/PoTcjERJshc55g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798742001;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=W/qSAhUotLUrWEtUEeknBZVUTrK8dcC4SXpN23D20cM=;
-	b=BlyPP9fyO/J5/hRkoIN1tfPpbN1MXaGPYxnAFeHRR4hVgG2J+q4KhrwJ/bJ4y78TT2r6
-	 +i1FqKAl/RxZnoIN2zkalHADa1b1WxBx1KrRxhaeTWSG2uJR0vMCvtft3a68tyG7mU0pN
-	 Whccx8VO5zYR5FVD9fPHJWzHMRIQme6DX2HxUaHvCDxcGLDQGuh915WOR+cFs7qGqSY27
-	 wmOAa6pr8hg4CZTOJaoHsM1TQ2tVAoLdsesUIDgSfHzyUOPy4TPs0C+KG0oNX8zCk9w9D
-	 NzjXaKlkyE55n9cs3w2YfJFq/yfmnjA3PxoGi3O9K00dvqYtGqedlKOgkAtsGce0Rig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798742055;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:User-Agent;
+	bh=dFVlel9d1RaMaYBlrhbL+j161gbrAY7jwIsPb+sTjso=;
+	b=mQqlglDhPHB1mMxYWSZLvsywR4TB5zimKmeZ/+VnWO66EgaIzsKfZApbrS0TcLgqDvnS
+	 VzB5oi3m3bIJWy15AqnbV2qRvBBcpt2PglBWASVQYXeOX1jVmj3O6roYmJWUwDzHQlHfU
+	 ECpPSxnaBSYSwPAY+HgJA+xSULKH3LViBGQosxueNsDCtYnems5F2IljMnwsssPe3QvQl
+	 HR/I6E8MZRFlXARVZyIZQqlgy4haGQTsHxtyccb5wTNJxZ9M6aGZIbUYQfLVtETi1R/cn
+	 gCi1ze5Bx2elGiKlPetnRHgd6+kws5KDf9/+3jxin3qxATXZA+the4M+MzCwdoKxRwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aY1MgThY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kq1Dr3q1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 381BA606A31F;
-	Thu, 31 Dec 2026 18:33:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1182606A31F;
+	Thu, 31 Dec 2026 18:34:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aY1MgThY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 286551F000C4;
-	Thu, 31 Dec 2026 18:33:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kq1Dr3q1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27FCC1F000CA;
+	Thu, 31 Dec 2026 18:34:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798742000;
-	bh=W/qSAhUotLUrWEtUEeknBZVUTrK8dcC4SXpN23D20cM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=aY1MgThYwEAUdk4J/yv4eOuthAHF2MCtprV4s+k0wOg9l9nz8EP+fIhCN5yRMhfHg
-	 k0TIDfbMIgIlZDnn45Ho3rgtnLAl9fffBUriPEtBCPBhgPBF9WRnITg5yXNh/ETVv2
-	 Bn/NbM0Z5aJxZ6Kgn686QLuXbbGo32pIUJx2UmJPJ2NRPqU3zzIALDEYW37GNMidd/
-	 1fkUfXhcTLfoBliZgQUb+wxuqUoInuRaVpyAjb8Fv4ePd05PBrqUpMm9AEJsh18iCx
-	 TcqzP8PfiozX+RpHcNsI3/Y32L1/gPWIcD07YgxcmILp79WAaVyB8u3khLlDfkLzZk
-	 BzodqerxEyAlg==
-Date: Thu, 31 Dec 2026 18:33:09 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Igor Korotin <igor.korotin@linux.dev>,
- Danilo Krummrich <dakr@kernel.org>, David Lechner <dlechner@baylibre.com>,
- Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko
- <andy@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, Daniel Almeida
- <daniel.almeida@collabora.com>, Alice Ryhl <aliceryhl@google.com>, Mark
- Brown <broonie@kernel.org>, Joshua Crofts <crofts@kernel.org>, Randy Dunlap
- <rdunlap@infradead.org>, Markus Probst <markus.probst@posteo.de>, Bruce
- Robertson <brucer42@gmail.com>, Shuai Liu <847807867@qq.com>,
- linux-iio@vger.kernel.org, linux-i2c@vger.kernel.org,
- rust-for-linux@vger.kernel.org, driver-core@lists.linux.dev,
- linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v9 3/4] rust: add minimal IIO subsystem abstractions
-Message-ID: <20261231183309.7008d6ab@jic23-hlaptop>
-In-Reply-To: <20261221172358.4635-4-muchamadcoirulanwar@gmail.com>
-References: <20261221172358.4635-1-muchamadcoirulanwar@gmail.com>
-	<20261221172358.4635-4-muchamadcoirulanwar@gmail.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1798742055;
+	bh=dFVlel9d1RaMaYBlrhbL+j161gbrAY7jwIsPb+sTjso=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Kq1Dr3q144bbvNB2lHbLwHN3NJcGwWfaRQIUdEusZ4qJb3bsKP1vD8TbNdZO1yd3B
+	 WzI0aNuvo9lh8H8lrf2ir7V/OkqzzeHO+owYnmT+8tJM4J3D721idYH1UHplY+Lv2h
+	 7DtRg46Z7hdKxaE8IeYbIa5BR2aVjRt7fCQWiKaxNm+jVpxYd6RuJi5IJfUhKsaCeO
+	 TICLy+OSeE3g4VAcH/BpZ+chmzx20djflKUzKVCHp/bz6r+ypb0+FbzUYLMXRCPE77
+	 M6AI6YURYOBNRwDhcsZ94kFdmNXksgjqa4sXHsyELn5/8C07AotnhkJu+BTI7DY2AZ
+	 AdZrwt0Tyx4Tw==
+Received: by pali.im (Postfix)
+	id 288F255E; Thu, 31 Dec 2026 19:34:12 +0100 (CET)
+Date: Thu, 31 Dec 2026 19:34:12 +0100
+From: Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>
+To: yoxcu <mick@yoxcu.de>
+Cc: Sebastian Reichel <sre@kernel.org>, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/3] power: supply: bq27xxx: retry a failed register read
+ once
+Message-ID: <20261231183412.jsfzjkp66j5xjdvx@pali>
+References: <20261121204137.848173-1-mick@yoxcu.de>
+ <20261121204137.848173-3-mick@yoxcu.de>
+ <20261122120341.runjq4rjjgvob5y6@pali>
+ <20261122201650.1155371-1-mick@yoxcu.de>
+ <20261220120940.2488152-1-mick@yoxcu.de>
+ <20261220124235.ltozjuspsesmc2ep@pali>
+ <20261231181249.2228302-1-mick@yoxcu.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,187 +66,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261231181249.2228302-1-mick@yoxcu.de>
+User-Agent: NeoMutt/20180716
 
-On Tue, 22 Dec 2026 00:23:56 +0700
-Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com> wrote:
-
-> Add minimal Rust abstractions needed to register direct-mode IIO
-> devices exposing read_raw channel information, and clarify the
-> iio_info.read_raw kernel-doc in include/linux/iio/iio.h.
+On Thursday 31 December 2026 19:12:46 yoxcu wrote:
+> From: Michael Auer <mick@yoxcu.de>
 > 
-> Provide a type-safe IioChanInfo selector, IioVal return types, and an
-> IioDriver trait. Add a C callback trampoline that validates the channel
-> information selector, invokes the Rust driver, and converts IioVal into
-> the representation expected by the IIO core. Access iio_dev private data
-> through a rust_helper_iio_priv() helper in rust/helpers/iio.c.
+> Hi Pali,
 > 
-> Use typestate to distinguish unregistered and registered devices.
-> Registration is unsafe (requiring the registered device not to be leaked
-> via mem::forget) and returns an owned registered device bound to the
-> parent lifetime, whose destructor unregisters it before destroying its
-> Rust private data and releasing the allocation reference.
+> On Sun, Dec 20, 2026 at 01:42:35PM +0100, Pali Rohár wrote:
+> > You could also try measure how long it take normal read in average and
+> > how it takes the successful one immediately after resume.
 > 
-> Allow private data to borrow resources tied to the bound parent
-> lifetime. This lets drivers capture bus-specific resources during probe
-> and use them directly from subsystem callbacks without recovering them
-> from a generic parent device.
+> I traced all I2C transfers to the gauge for about 66 hours, with the
+> retry patch applied: 2621 resumes, 99500 register reads.
 > 
-> Accept only INDIO_DIRECT_MODE, gate the module under #[cfg(CONFIG_IIO)]
-> to support modular builds (IIO=m), and add MAINTAINERS entries for IIO
-> Rust support.
+>                                       median    p95      max
+>   first read after resume             2.4 ms    4.2 ms    6.2 ms
+>   first read after > 0.5 s idle       3.8 ms    8.6 ms   16.7 ms
+>   reads directly after another read   1.2 ms    2.9 ms   11.3 ms
 > 
-> Suggested-by: Shuai Liu <847807867@qq.com>
-> Co-developed-by: Igor Korotin <igor.korotin@linux.dev>
-> Signed-off-by: Igor Korotin <igor.korotin@linux.dev>
-> Signed-off-by: Muchamad Coirul Anwar <muchamadcoirulanwar@gmail.com>
-Another holiday passes and sadly the patch boom due to AI means I still
-have only a very vague grasp of rust syntax etc.
+> So a successful first read after resume is not slower than other reads
+> after an idle time. I see no sign of a slow wakeup there.
 
-Anyhow can't see that changing soon so I'll be relying on some tags from
-the Rust community before I merge this.
+Yea, there does not seem to be any correlations.
 
-My main comment is I'd like to merge the c header change independently
-as it seems like a good bit of docs improvement.
+> Two reads failed, both with -ENXIO, and both were the first read after
+> a resume, 32 and 35 ms after it. The retry was sent 11 ms after the
+> failure and worked both times. No other read failed.
+> 
+> > Do you have any access to vendor datasheets or erratas?
+> 
+> Only the public bq27541-G1 datasheet (SLUSAL6D). It has no errata. It
+> says that a sleeping gauge holds the clock low, for up to 8 ms, and it
+> does not mention a NAK in that case.
 
-The other one is an esoteric bit of IIO that I'm not sure matter to
-rust drivers and definitely doesn't matter to I2C ones that aren't
-opting in to DMA safe buffers.
+Well, if the device is sleeping then it will probably not react on the
+i2c read. So data line stay high during reading reply if nobody reacts,
+which is NAK.
 
-Jonathan
+> So I do not know the cause yet,
+> and it may also be on the bus side. I have not asked TI.
+> 
+> > I think that it is better to set delay in resume hook, maybe with some
+> > repeated reads instead of normal sleep, so we could finish the resume
+> > hook when we know that device is up
+> 
+> That fits these numbers. For v2 I would drop the retry from
+> bq27xxx_read() and read the flags in the resume hook until the gauge
+> answers, a few times with 10 ms in between, before the update is
+> queued. In the normal case this costs one read. Is that what you had
+> in mind?
+> 
+> Thanks,
+> Michael
 
->  
->  IIO CORE KUNIT TESTS
-> diff --git a/include/linux/iio/iio.h b/include/linux/iio/iio.h
-> index 9b63785d5aec..e2ffb2b35126 100644
-> --- a/include/linux/iio/iio.h
-> +++ b/include/linux/iio/iio.h
-> @@ -450,8 +450,10 @@ struct iio_trigger; /* forward declaration */
->   * @read_raw:		function to request a value from the device.
->   *			mask specifies which value. Note 0 means a reading of
->   *			the channel in question.  Return value will specify the
-> - *			type of value returned by the device. val and val2 will
-> - *			contain the elements making up the returned value.
-> + *			type of value returned by the device. val and val2
-> + *			point to writable integer storage valid for the
-> + *			duration of the callback. The return value determines
-> + *			which outputs contain meaningful data.
-
-If you end up doing a v10, please pull this out as a separate patch. It is a good
-clarification of what is going on.
-
->   * @read_raw_multi:	function to return values from the device.
->   *			mask specifies which value. Note 0 means a reading of
->   *			the channel in question.  Return value will specify the
-> diff --git a/rust/kernel/iio.rs b/rust/kernel/iio.rs
-> new file mode 100644
-> index 000000000000..43b384230137
-> --- /dev/null
-> +++ b/rust/kernel/iio.rs
-> @@ -0,0 +1,522 @@
-
-
-
-> +impl<'parent, T: IioDriver> Device<'parent, T> {
-> +    // All remaining fields are optional pointers or callback slots initialized
-> +    // to NULL via `pin_init::zeroed()`, which the IIO core checks before use.
-> +    const VTABLE: iio_info = iio_info {
-> +        read_raw: Some(read_raw_callback::<T>),
-> +        ..pin_init::zeroed()
-> +    };
-> +
-> +    /// Allocates an unregistered IIO device and initializes its driver data
-> +    /// in place.
-> +    ///
-> +    /// `parent` becomes the IIO device's parent. `name` supplies its name.
-> +    /// Only `INDIO_DIRECT_MODE` is supported.
-> +    ///
-> +    /// Returns `EINVAL` if `modes` is not `INDIO_DIRECT_MODE`, if the
-> +    /// private-data size or channel count cannot be represented by the
-> +    /// corresponding C type, if `T` is zero-sized, if the channel list is
-> +    /// empty, or if the private storage is not suitably aligned.
-> +    /// Allocation and initialization errors are propagated.
-> +    ///
-> +    /// Call [`UnregisteredDevice::register`] to register the device.
-> +    pub fn build_device<E>(
-> +        parent: &'parent device::Device<Bound>,
-> +        name: &'static CStr,
-> +        modes: u32,
-> +        init: impl PinInit<T, E>,
-> +    ) -> Result<UnregisteredDevice<'parent, T>>
-> +    where
-> +        Error: From<E>,
-> +    {
-> +        if modes != INDIO_DIRECT_MODE {
-> +            return Err(EINVAL);
-> +        }
-> +
-> +        let modes = c_int::try_from(modes).map_err(|_| EINVAL)?;
-> +
-> +        let priv_size = c_int::try_from(size_of::<T>()).map_err(|_| EINVAL)?;
-> +        if priv_size == 0 {
-> +            return Err(EINVAL);
-> +        }
-> +
-> +        // SAFETY: `parent.as_raw()` returns a valid `struct device` pointer.
-> +        // `iio_device_alloc` allocates an `iio_dev` with `sizeof(T)` bytes of
-> +        // private data. Returns NULL on failure.
-> +        let indio_dev = unsafe { iio_device_alloc(parent.as_raw(), priv_size) };
-> +        if indio_dev.is_null() {
-> +            return Err(ENOMEM);
-> +        }
-> +
-> +        // SAFETY: `indio_dev` is non-null and was allocated by
-> +        // `iio_device_alloc` with `priv_size > 0`, so `iio_priv()` returns a
-> +        // non-null pointer to zeroed memory (`kzalloc`) sized for `T`.
-> +        let priv_ptr = unsafe { iio_priv(indio_dev).cast::<T>() };
-> +        if !priv_ptr.is_aligned() {
-> +            // SAFETY: `indio_dev` was allocated by `iio_device_alloc` and `priv_`
-> +            // has not been initialized, so no destructor needs to run.
-> +            unsafe { iio_device_free(indio_dev) };
-> +            return Err(EINVAL);
-> +        }
-> +
-> +        // SAFETY: `priv_ptr` is aligned and points to exclusively owned storage
-
-Perhaps say how it is aligned. Key is it's aligned to ARCH_DMA_MINALIGN.
-Maybe that doesn't matter for how the rust use of buses will occur but it is how
-we deal with embedding DMA safe buffers in there.  I'm going to guess that might
-never be relevant for rust divers but maybe it is?
-
-> +        // large enough for `T`. The private data remains at a fixed address in
-> +        // the separate IIO allocation until it is dropped. On initialization
-> +        // failure, the error path only frees the allocation.
-> +        let init_result = unsafe { pin_init::raw_try_init(priv_ptr, init) };
-> +        if let Err(e) = init_result {
-> +            // SAFETY: `pin_init` guarantees partial-init rollback internally.
-> +            // `priv_` memory was not fully initialized, so we only free the
-> +            // container without running `T`'s destructor.
-> +            unsafe { iio_device_free(indio_dev) };
-> +            return Err(Error::from(e));
-> +        }
-> +        // SAFETY: `priv_ptr` is now fully initialized. We set up the IIO
-> +        // device fields:
-> +        // - `name` and `channels` provide static storage references.
-> +        // - The caller of `register()` must uphold the publication lifetime
-> +        //   requirements for module-backed metadata and its referenced storage.
-> +        // - The reference to `VTABLE` is promoted to static storage.
-> +        // - `modes` was checked to be `INDIO_DIRECT_MODE`, so registration
-> +        //   does not expose unsupported buffer or trigger paths.
-> +        // - `T`'s `IioDriver` safety contract guarantees that the channel
-> +        //   specifications and their referenced storage satisfy the IIO
-> +        //   core's requirements.
-> +        unsafe {
-> +            (*indio_dev).name = name.as_char_ptr();
-> +            (*indio_dev).info = &Self::VTABLE;
-> +            (*indio_dev).channels = channels.as_ptr();
-> +            (*indio_dev).num_channels = num_channels;
-> +            (*indio_dev).modes = modes;
-> +        }
-> +
-> +        Ok(UnregisteredDevice { device })
-> +    }
-> +}
-
-
+I think that this should be fine. Reading flags during resume should not
+cause issue.
