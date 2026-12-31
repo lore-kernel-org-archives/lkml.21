@@ -1,54 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798754030;
-	b=TumN3nEwH88gXpvC061yhoqqL5jU61Gz0VjEqkVK6J7YtIuy3frmZWVPpAjlE2YuEb9x
-	 dHiGzcjX2yO6/rmURqvffhEcEWb+VCXart4UnUSzWMUCAA2r356cMeiUsS9PFzUVMBJVi
-	 1xFji37fvJDDQIEK8LKHPYI+U/ahcsmUMrx3ZLR493F+0CVKwm3dvGoMQa+QInynkyVj4
-	 HL++t8uIaPvrRZgf3xl2i0UzEw/2g8s9lk4YWiIaE1x88qX/kplpCDJ669gQDeJCaHbbr
-	 pyRlgQPeABQNY3l2uO/L71ncuaznSs52soiE7eQO7jY/N+tBbCRj7D2WQ8GtmW0HRMQ==
+	t=1798754595;
+	b=ebtTxGst6JGbtwCwb51bnHijNn8UnDmicb7EBLahvwmcwdT81FNIByQ26xfDvk7PCVL2
+	 8/qXsGgoKUnzffBDrvcMfCGsFmhXjIpd1jKZTJG+TH6oZbrSpx0PHPtIxRWjhEycC0QEr
+	 jsMhWFIXIim2wC8a46PHqSqm0X+U2HrnU1Xpuy/syg+UgTIB31lwbhyZDByyadCX+0bYL
+	 M8VpYt9cIbNZzu3Zf8qanuVUqTeeltPqXxmciwpZonOW9Dyzsv+a0tbQXL3692Et9Vnzd
+	 OKUTTkNnBZMqFsL5Ov2KhZQBogow0gBDD/RnuGjGm8z/z4FKEknlwZaHbLneTIqLl0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798754030;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=3FTmdH5vvRvy/N8v9PGrrt8TaHhPeqMThmN9nrMtEnY=;
-	b=e2mmhmR3fRwe2xW8gV2w3+aKZDvhI2p1rati7N/2FCvd0dTMxfETugsHhW5UOjTE3HXi
-	 qhF/zxRgbZBt1hBuhvVpSoRGn5Bx8ChrK3F3Td85bdoD237geQUD43F87pfrNq6BWkM6e
-	 9S9H1oZHFuYnhW1crXSPTqrJw9xZYvBjs1WW6EdDnJVCEDi2eCgDI9o432ppLu2ydoHZA
-	 kBFFCHUeQvfTnlvHge2RPYYb5yyrpJ7rwvTn/Bj1mmZGO0ZhI4b3r+Nwpi1pzVS3BTZ7L
-	 7v1090p+hoDjFmEfJgdamLr/w4TRy9alNlPPb+bsL4hGVesWN2eXZ6KTz+hQrIY4JMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798754595;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=OUQvv56zAixDX3FDyg0WUmCnRMnl0ELy9yNzS94C4JI=;
+	b=0oWeiqXdXjVDUmx84Lt/AwlpVlAz06TeXK4gu4K8fUS1yil8Ue4CcLn9rDE3rURMyuG6
+	 lO6U8mfX+CuK8wFwhfTSUnVZUHOAWJ7vOLaWhdtODYVECHKa6DdpaXedv0agwims556yb
+	 QOAWt3r0JiRIvO5KSCRmLR2+dDjCzyfimoBke6fll62bY6FpF1hM/Fw5eUG0ODWVnSosP
+	 mSH//p2FloXlDg0hT6fq0Atcxk+esPSHa9UudQUfjds8Nwef8BUbqJOolnJER67hLt9Qh
+	 UVtanG7v6u4/3QBTVk0ZwXfFaqnj+MfD//wEJ34sOY7slhJhovGZRxLmygbqUP9pW6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.75
-Received: from mail-oa2-f11.google.com (mail-oa2-f11.google.com [74.125.231.75])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TkI+KTMw;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26308606A683
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 21:53:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26308606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oa2-f11.google.com with SMTP id 586e51a60fabf-4511f6a63edso1495542fac.1
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 13:53:49 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798754029; x=1799358829;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3FTmdH5vvRvy/N8v9PGrrt8TaHhPeqMThmN9nrMtEnY=;
-        b=mMiKF0QKhtwqrbu6iGCgo7/OeS++Aif83upwEJlDCyjqIrmN+qVaySLQTzjfuwDHwT
-         ffsZbwkUpgOxN4nyQq3cHALe1pnlAib8Xru4jGwQMqlagZemHwYliNm+yBOCVCQamQ/J
-         u2+awSLCZmb0JM2yrBaUV8qk5bHE3dMPm5/6qI/WMUgYLQs7+i8VfJSpXcHj6o1I/+al
-         FbC8Uka/3a22rtHf+gWKOAgYp/SFhCc6HLxjDop4EucJvZPeEgovPM6Pjub5OzbhEMgg
-         LAvQbLiu22QmNX6b/R70ex5NyFPuywejztVcJKLyVg/JpZ5VchlFr3Ypu9pCkuuIilnV
-         ZfmQ==
-X-Forwarded-Encrypted: i=1; AL+hErFcvdFOdXWnRjMp464Kv64EXzO7fRELCCCbY+jtz8z6TeVss77dwFwJKvxFaqwowd/v5q4Zeany4zoMn4U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGbU9zaWHs+lZnKFj1oik5uTiGkRCIPSoJ31WgFAYKLJSYGV/X0
-	LUMRml0EcMrJ7BIBsR7xko0LAu643NdHZgOwuBo3clKlCfY1AD1wlCTon9uIAYzXr6+xNojW1nT
-	4abU2DjhsyoDY1QiNIFHf7jsL/QWdDuUZvaiFRYFEZdBn4c/X7ApGVtq2Is8=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C930B606A31F;
+	Thu, 31 Dec 2026 22:03:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C930B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TkI+KTMw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798754594; x=1830290594;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=OUQvv56zAixDX3FDyg0WUmCnRMnl0ELy9yNzS94C4JI=;
+  b=TkI+KTMwsC25O76/1866jQ1Zxh44in5+RuHMuw+lHrUHnh7TgJfXgMfy
+   8yhz/ZHC3G983CCyEIcWdH6N2KCGEqr/RlddflcS1eWDZDl5XS2kdYL07
+   TcCWG35obWvGT8lwY9uZMZ7CdMCTEOaRAU8aUZ/Vus7VjzuVcSnMmrQ24
+   3yqDXQGMC1c7wmcgr9pSOtgVfLklncqKTF2Aza5YhA/qgnsN+qN9k5DZV
+   X5B6d0wpoIoXQ+ov3xvNFIQ1TopAccMtLOP6p2ZtyDDI7joph4sBZ966Z
+   tVDceI7E/73D+LfVC6f+CJx24P5+ClppoxKUUBe2Hy3dGXe9wEOO7iYL2
+   w==;
+X-CSE-ConnectionGUID: xWi3BCBETBS7DU8hnj6/NQ==
+X-CSE-MsgGUID: x3YNgS1LQyWAiMp5cMr+QA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7695280"
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="7695280"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 14:03:13 -0800
+X-CSE-ConnectionGUID: BGq9n7RkRnyVnU8W251qTg==
+X-CSE-MsgGUID: /GyhaX+UQ/q7NyaCQIg3Qg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="17756690"
+Received: from lkp-server01.sh.intel.com (HELO 037ba506300c) ([10.239.97.150])
+  by fmviesa003.fm.intel.com with ESMTP; 31 Dec 2026 14:03:10 -0800
+Received: from kbuild by 037ba506300c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjOEl-000000002Wd-2UuD;
+	Thu, 31 Dec 2026 22:03:07 +0000
+Date: Fri, 1 Jan 2027 06:02:37 +0800
+From: kernel test robot <lkp@intel.com>
+To: Karthik S <karthik.s@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin
+ controller driver
+Message-ID: <20270101055206.2g7J5yJl-lkp@intel.com>
+References: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,192 +89,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1a1b:b0:596:f041:7fb1 with SMTP id
- 5614622812f47-596f04193a5mr6425171b6e.4.1798754029033; Thu, 31 Dec 2026
- 13:53:49 -0800 (PST)
-Date: Thu, 31 Dec 2026 13:53:49 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b36ceed.2bb10d91.2b21c9.0290.GAE@google.com>
-Subject: [syzbot] [bpf?] kernel panic: kmsan.panic set ... (5)
-From: syzbot <syzbot+fd82807b0dcc4752d336@syzkaller.appspotmail.com>
-To: andrii@kernel.org, ast@kernel.org, bpf@vger.kernel.org, 
-	daniel@iogearbox.net, eddyz87@gmail.com, emil@etsalapatis.com, 
-	ihor.solodrai@linux.dev, john.fastabend@gmail.com, jolsa@kernel.org, 
-	kafai@fb.com, linux-kernel@vger.kernel.org, martin.lau@linux.dev, 
-	memxor@gmail.com, rdna@fb.com, song@kernel.org, 
-	syzkaller-bugs@googlegroups.com, yonghong.song@linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261230064720.2583405-3-karthik.s@oss.qualcomm.com>
 
-Hello,
+Hi Karthik,
 
-syzbot found the following issue on:
+kernel test robot noticed the following build errors:
 
-HEAD commit:    ec4bfec84a86 Merge tag 'scsi-misc' of git://git.kernel.org..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=173624ed580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=c06bae6d9b981ade
-dashboard link: https://syzkaller.appspot.com/bug?extid=fd82807b0dcc4752d336
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+[auto build test ERROR on next-20261229]
+[also build test ERROR on linus/master]
+[cannot apply to brgl/gpio/for-next v7.4 v7.4-rc7 v7.4-rc6 v7.4]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-Unfortunately, I don't have any reproducer for this issue yet.
+url:    https://github.com/intel-lab-lkp/linux/commits/Karthik-S/dt-bindings-pinctrl-qcom-add-QCS615-LPASS-LPI-pin-controller/20261230-121719
+base:   next-20261229
+patch link:    https://lore.kernel.org/r/20261230064720.2583405-3-karthik.s%40oss.qualcomm.com
+patch subject: [PATCH v3 2/2] pinctrl: qcom: add QCS615 LPASS LPI pin controller driver
+config: loongarch-allmodconfig (https://download.01.org/0day-ci/archive/20270101/20270101055206.2g7J5yJl-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project d741ce75768c1989872c791779fc91ab8fbb500a)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101055206.2g7J5yJl-lkp@intel.com/reproduce)
 
-Downloadable assets:
-disk image: https://storage.googleapis.com/syzbot-assets/56be6f6e2285/disk-ec4bfec8.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/5a5859512b47/vmlinux-ec4bfec8.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/8e5882219a87/bzImage-ec4bfec8.xz
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101055206.2g7J5yJl-lkp@intel.com/
 
-The issue was bisected by AI to:
+All errors (new ones prefixed by >>):
 
-commit 41c48f3a98231738c5ce79f6f2aa6e40ba924d18
-Author: Andrey Ignatov <rdna@fb.com>
-Date:   Fri Jun 19 21:11:43 2020 +0000
-
-    bpf: Support access to bpf map fields
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=d593ec56-3b3c-42ed-bd2b-206ce76328d2
-
-AI-generated root cause summary:
-In check_ptr_to_map_access() (kernel/bpf/verifier.c:7410), the local variable
-u32 btf_id is declared uninitialized, unlike its sibling
-check_ptr_to_btf_access() which initializes it to 0. When btf_struct_access()
-returns SCALAR_VALUE or PTR_TO_MEM (from WALK_SCALAR or WALK_PTR_UNTRUSTED), it
-does not write to *next_btf_id. check_ptr_to_map_access() then passes the
-uninitialized btf_id by value to mark_btf_ld_reg() at line 7456, triggering
-KMSAN parameter checking under CONFIG_KMSAN_CHECK_PARAM_RETVAL=y. Because
-mark_btf_ld_reg() only reads btf_id in the PTR_TO_BTF_ID case (where
-btf_struct_access() always populates *next_btf_id), the uninitialized value is
-never actually used.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=fd82807b0dcc4752d336
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+fd82807b0dcc4752d336@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 41c48f3a9823 ("bpf: Support access to bpf map fields")
-
-=====================================================
-BUG: KMSAN: uninit-value in check_ptr_to_map_access+0xe5f/0xec0 kernel/bpf/verifier.c:7456
- check_ptr_to_map_access+0xe5f/0xec0 kernel/bpf/verifier.c:7456
- check_mem_access+0x2fb6/0x3ee0 kernel/bpf/verifier.c:7990
- check_load_mem+0xfbf/0x1a60 kernel/bpf/verifier.c:8107
- do_check_insn+0x1cae/0x11f00 kernel/bpf/verifier.c:21664
- do_check_block kernel/bpf/verifier.c:23295 [inline]
- do_check kernel/bpf/verifier.c:23429 [inline]
- do_check_common+0xbc2a/0x19140 kernel/bpf/verifier.c:24785
- do_check_main kernel/bpf/verifier.c:24892 [inline]
- check_funcs+0xffb/0x2d90 kernel/bpf/verifier.c:25168
- check_pass kernel/bpf/verifier.c:25186 [inline]
- do_check_all kernel/bpf/verifier.c:25456 [inline]
- do_check_mains+0x3760/0xbb20 kernel/bpf/verifier.c:25712
- bpf_check+0x7637/0x78a0 kernel/bpf/verifier.c:27992
- bpf_prog_load+0x1f5/0xd70 kernel/bpf/syscall.c:3367
- __sys_bpf+0x16a4/0x1860 kernel/bpf/syscall.c:6764
- __do_sys_bpf kernel/bpf/syscall.c:6886 [inline]
- __se_sys_bpf kernel/bpf/syscall.c:6883 [inline]
- __x64_sys_bpf+0x111/0x310 kernel/bpf/syscall.c:6883
- x64_sys_call+0x1203/0x3350 arch/x86/include/generated/asm/syscalls_64.h:322
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-Uninit was stored to memory at:
- check_ptr_to_map_access+0xe58/0xec0 kernel/bpf/verifier.c:7456
- check_mem_access+0x2fb6/0x3ee0 kernel/bpf/verifier.c:7990
- check_load_mem+0xfbf/0x1a60 kernel/bpf/verifier.c:8107
- do_check_insn+0x1cae/0x11f00 kernel/bpf/verifier.c:21664
- do_check_block kernel/bpf/verifier.c:23295 [inline]
- do_check kernel/bpf/verifier.c:23429 [inline]
- do_check_common+0xbc2a/0x19140 kernel/bpf/verifier.c:24785
- do_check_main kernel/bpf/verifier.c:24892 [inline]
- check_funcs+0xffb/0x2d90 kernel/bpf/verifier.c:25168
- check_pass kernel/bpf/verifier.c:25186 [inline]
- do_check_all kernel/bpf/verifier.c:25456 [inline]
- do_check_mains+0x3760/0xbb20 kernel/bpf/verifier.c:25712
- bpf_check+0x7637/0x78a0 kernel/bpf/verifier.c:27992
- bpf_prog_load+0x1f5/0xd70 kernel/bpf/syscall.c:3367
- __sys_bpf+0x16a4/0x1860 kernel/bpf/syscall.c:6764
- __do_sys_bpf kernel/bpf/syscall.c:6886 [inline]
- __se_sys_bpf kernel/bpf/syscall.c:6883 [inline]
- __x64_sys_bpf+0x111/0x310 kernel/bpf/syscall.c:6883
- x64_sys_call+0x1203/0x3350 arch/x86/include/generated/asm/syscalls_64.h:322
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-Local variable btf_id created at:
- check_ptr_to_map_access+0xc8/0xec0 kernel/bpf/verifier.c:7410
- check_mem_access+0x2fb6/0x3ee0 kernel/bpf/verifier.c:7990
-CPU: 1 UID: 0 PID: 9447 Comm: syz.3.510 Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-=====================================================
-Disabling lock debugging due to kernel taint
-Kernel panic - not syncing: kmsan.panic set ...
-CPU: 1 UID: 0 PID: 9447 Comm: syz.3.510 Tainted: G    B                syzkaller #0 PREEMPT(lazy) 
-Tainted: [B]=BAD_PAGE
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-Call Trace:
- <TASK>
- __dump_stack+0x26/0x30 lib/dump_stack.c:94
- dump_stack_lvl+0x50/0x1c0 lib/dump_stack.c:120
- dump_stack+0x1e/0x25 lib/dump_stack.c:129
- vpanic+0x57b/0xee0 kernel/panic.c:662
- panic+0x15d/0x160 kernel/panic.c:788
- kmsan_report+0x32c/0x330 mm/kmsan/report.c:218
- __msan_warning+0x1b/0x30 mm/kmsan/instrumentation.c:315
- check_ptr_to_map_access+0xe5f/0xec0 kernel/bpf/verifier.c:7456
- check_mem_access+0x2fb6/0x3ee0 kernel/bpf/verifier.c:7990
- check_load_mem+0xfbf/0x1a60 kernel/bpf/verifier.c:8107
- do_check_insn+0x1cae/0x11f00 kernel/bpf/verifier.c:21664
- do_check_block kernel/bpf/verifier.c:23295 [inline]
- do_check kernel/bpf/verifier.c:23429 [inline]
- do_check_common+0xbc2a/0x19140 kernel/bpf/verifier.c:24785
- do_check_main kernel/bpf/verifier.c:24892 [inline]
- check_funcs+0xffb/0x2d90 kernel/bpf/verifier.c:25168
- check_pass kernel/bpf/verifier.c:25186 [inline]
- do_check_all kernel/bpf/verifier.c:25456 [inline]
- do_check_mains+0x3760/0xbb20 kernel/bpf/verifier.c:25712
- bpf_check+0x7637/0x78a0 kernel/bpf/verifier.c:27992
- bpf_prog_load+0x1f5/0xd70 kernel/bpf/syscall.c:3367
- __sys_bpf+0x16a4/0x1860 kernel/bpf/syscall.c:6764
- __do_sys_bpf kernel/bpf/syscall.c:6886 [inline]
- __se_sys_bpf kernel/bpf/syscall.c:6883 [inline]
- __x64_sys_bpf+0x111/0x310 kernel/bpf/syscall.c:6883
- x64_sys_call+0x1203/0x3350 arch/x86/include/generated/asm/syscalls_64.h:322
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f0d2c9a9c99
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007f0d2d902028 EFLAGS: 00000246 ORIG_RAX: 0000000000000141
-RAX: ffffffffffffffda RBX: 00007f0d2cc35fa0 RCX: 00007f0d2c9a9c99
-RDX: 0000000000000094 RSI: 0000200000000580 RDI: 0000000000000005
-RBP: 00007f0d2ca3e253 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007f0d2cc36038 R14: 00007f0d2cc35fa0 R15: 00007ffcafcd5748
- </TASK>
-Kernel Offset: disabled
-Rebooting in 86400 seconds..
+>> drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c:178:32: error: static declaration of 'lpi_pinctrl_pm_ops' follows non-static declaration; behavior is undefined
+     178 | static const struct dev_pm_ops lpi_pinctrl_pm_ops = {
+         |                                ^
+   drivers/pinctrl/qcom/pinctrl-lpass-lpi.h:149:32: note: previous declaration is here
+     149 | extern const struct dev_pm_ops lpi_pinctrl_pm_ops;
+         |                                ^
+   1 error generated.
 
 
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+vim +/lpi_pinctrl_pm_ops +178 drivers/pinctrl/qcom/pinctrl-qcs615-lpass-lpi.c
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+   177	
+ > 178	static const struct dev_pm_ops lpi_pinctrl_pm_ops = {
+   179		RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
+   180	};
+   181	
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
