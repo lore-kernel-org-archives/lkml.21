@@ -1,100 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798717588;
-	b=MQ/5VEpP3mxM2LS8dtDgOri0fx7WHFC4gHQZkKKmKpQZR8zrSZTvqbQ0rzAA+bhE2S+d
-	 T6o+YTu5JrapMSlNtJmpoKM1WVvxLOepHc+Pv5kSZ+tlGYr+QzXqkdLlqvcWOmLGysbOc
-	 cWPVZHZG444MtEeUhTR0JemGo3VOOgvGwp9dE36JDcLAaTxuItsCqVAeUssIhKhVnNJBi
-	 4ySi7Uhy2RwPsD0phWNoEBulKjIUbx2Xx70VoxO23/mbRTNfzvY/g99TqgqwQEeQ14OOE
-	 rveDvPhfoEu4Jq9jcAj/AMjJ1+eGrjzCL+GqIWXYtwRhZYIaG6T+e38u99MJ2x2nQqg==
+	t=1798717763;
+	b=EH0kwS8kx6KoGekdHgGOuHy1+98EXPxuaXin0nMOTyK1xPDuxYs04jmQupr46EhqNtEv
+	 RXtNoviSs+YqfPu630ecSQTQmT+NUm6j1QhgjnGnTcva5nywwpMtUW7xAzFfrFRRpdRT5
+	 9/bO4ZGJiPNeqgbMD+3/JjJizJGlFolcjOVfuGUlMO2umQxXxSr94SlXFDojMDlzDvpkz
+	 66Wxaw/A48BytJxMpwEsvD5MTIMxJ36DOuj8U5StoAGrbSHCskUQaCIHNCUsS0T3YjDtA
+	 2L4v6bAMXxVkHHejZXSqDyZQ7Ioy3jHjpVhHjqaSN0XQ0Xtn3zS9J8Sq2gXL8z38PAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798717588;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wBoRwfVPKNWTP6lExqJAivaKOnHxQnVdncW/H4xD5JA=;
-	b=AVsgs4rKPNxN06sl+v4YVTSsDlts0SG023wOFOLDP8K29EdcT4+205FL6zMRjsnuGGLc
-	 rJPk23WFP7/waob99mQ3heiEbUS1jEYBlPlDCcxGdkKDdv9fy29vPrQyzs2Mgmu6YND12
-	 01VklC8GxflAonqXz4LOFmV3dGvKkci6FZ7QRHw4Yc4o33mN1Qg0QkNMTXEEhmhVi0viq
-	 5PdSPCi559F3V18pAmJKAGTK5auNic/jOFeGn5KZb/LaGUpovXQSSSMrq83P/FbXTTguz
-	 cy/NYGUQ4DjIvemNHyxZaTWJFF2J9p6bYT6PHCvpP790TYimMDjW/ywmzMQc5j+p2Aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798717763;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=P81DMMwRAIN+orA+3v5rud3BVhE6R71QNBOx6A45TzI=;
+	b=ogVL2tGXgT9NOZ+8xC/wz8SEgiMBMPAhTHpSwwpSs6suOG2L9sD5BQG8hDvUVzCyST2w
+	 +4NRmEsV8eLJ0mxj9i4gY1zdvKlChbSWZQCpOk3K4lwCR8eHG8bK76/BbfU+xh6aSjHnw
+	 jkleODyFmGo3+JIENDxWr2W/6sJMEAgjYWaTBrl8JGH+o3N3RFEr/FAclzH+PktEZb6vV
+	 BixntR9lbYh8Lhj68LKhKvjmKiKASm8HQxOHl5T2/UZMWXoEW1FInmmvtQ4qDQ0AvoHIZ
+	 YL+guxFk8RDS3hV9MSK5h9aLAZ2VI+NWdLuB7ne9H44J7dSBpmUnibeZQWLdpiTgmxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yq7HBvqg;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOVUSy1w;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10FBE606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 11:46:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10FBE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D90D7606A31F;
+	Thu, 31 Dec 2026 11:49:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Yq7HBvqg
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4f16b711e33so2550410f8f.2
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 03:46:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798717586; x=1799322386; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wBoRwfVPKNWTP6lExqJAivaKOnHxQnVdncW/H4xD5JA=;
-        b=Yq7HBvqgSMoE5bykafc4zsHOlriHgGNxKv5/E/ankCQjHzvOJRUMh+BS0PugaEasPS
-         2MLXTGYKS1HBZKauf/cBzLX48FPEQ+6fke2UhvIsgwtvljBWLs0fL2u4k85OOBMLkq7n
-         +24SQzW8+V7j1spNCGkrvIO5au5szGhUMD+SEjb7bPZF6HzZyjatOvbbK4SKtdPdJVUS
-         VLh2KwUlBMfSWyhREsIdlAE9pht9oxTDi9bYlEhU0O9HshZsfpWjlHyKlvmPAYIeg/Hv
-         +o7O+ek2LZFFy5P60vZmRvoobdd7Kmm2GxC8ebfQ+FFEPIIrMjOXAd5Rdn9wYqcyi+/l
-         bkVw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798717586; x=1799322386;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wBoRwfVPKNWTP6lExqJAivaKOnHxQnVdncW/H4xD5JA=;
-        b=lHiOWVTaHtoVl89cMkDfoKtDIZCD9AtdVOcfHrScPBoLGIgTO6sMteEXy2wXm/dnyz
-         U4eJJaHQQT4Do8zT2nt0Fh1kTJ75pHwAuvEy7LrUYZcXz55LGShq/4qtzIScE/pwhxfq
-         vCChjDMec4ETY3NZbkNseM+AMv4GUrLwfGAp5xf0Hq0IUf9yX3MGSF8mcbKUyUwRKOF7
-         hxv67ws7cwhC3CXsum7xM5x0u1MdFAQ8GBX5mZ8kvFAvLaZBlgrUgcP3KpdvpPX3t288
-         PRz7Mhq4Q/rS5rttzgxhTf3l1QeM5iGB+A5USWAOlCWzZvObm4lhJMh0kJfrgPbpHOhq
-         WPBg==
-X-Forwarded-Encrypted: i=1; AL+hErHidaC03OvLsqz+LF1ITwG2Ig3zpX1KGEkgk6s0w7dHzB+FHqTwVMaGn0vH+k2tdxjyoqmfaJ+ugK+J0J8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGBCwUlUwB+Ji8TgDYA1L9Z1lXSW9FG+5OrtOBx9EyfjAIHnQqq
-	9CkCSvtulawnsI3E8xwAItsnzHvyA6RQ7rxl60sVXpS8qBipDRRwVgo0
-X-Gm-Gg: AZFdTZeGEAbkVioTafAZlyOGdkvrMaXovUhJ6l9ppPh4PNuc3Ujud9RseNOBq1lpR8d
-	fQZcgaJu2i3MfTZZVeuF/j/e9UjwLanJgQSW3TElrCWQWmFC2Sy9cIgQufgyeXn3mytbVjuovLN
-	4MClQeTkcY9iAf0tEuDlANOVpbVOPXC0WdDGILNyDeWMjxOYDRvmbAHZgVfZU4pfIfMG4oHZ9S8
-	7vwkO/ODc+ebSJFoVpmWByJSQFsFM/V0g5TYJ7CHu2bOf/wvfIiJrAdL7zieyduFQllLJqkGQDG
-	adYEuRjijkizczSsq3KnJGlnGlf4ZoK1AWkpAd/hfGU+gcqwjRQlbG6kTNo6A3UAO9Muqikir4N
-	t+5i7YLP7llZUCoy7es9PcK9qI4wdevwG5yM/K+IUIZP20w7Lqss+hYWzhu1LienxCraV/LP212
-	Bzv+5j8jWYulcgC94kakftbg5STaUHgFhOyQPmDcOowsMnQkvs6IFD3zQcNdVLPGB3fY9wTJ//I
-	MI78IJ3BQyYsLO6ilJkmSNGnbbz0CHU0CzAeiPx0kuu3wzjy6Nhv3jfn1IOYUDhN9lmoruh9/2o
-	dXKyNRgCYWpsi41UCMC7GwaHYO07v9KL1PMJ/kAtxXyTzMbs29oqbvpefpGLB356XA==
-X-Received: by 2002:a05:6000:2203:b0:4f1:3fa0:f249 with SMTP id ffacd0b85a97d-4f13fa0f2c7mr40473729f8f.55.1798717586382;
-        Thu, 31 Dec 2026 03:46:26 -0800 (PST)
-Received: from fedora ([80.66.197.140])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1379f6f89sm54044392f8f.52.2026.12.31.03.46.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 03:46:25 -0800 (PST)
-From: Pavel Skripkin <paskripkin@gmail.com>
-To: peterz@infradead.org,
-	mingo@redhat.com,
-	acme@kernel.org,
-	namhyung@kernel.org,
-	mark.rutland@arm.com,
-	alexander.shishkin@linux.intel.com,
-	jolsa@kernel.org,
-	=linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: Pavel Skripkin <paskripkin@gmail.com>
-Subject: [PATCH 2/2] perf tests: Check running statistics for merged counters
-Date: Thu, 31 Dec 2026 14:46:14 +0300
-Message-ID: <20261231114614.56463-1-paskripkin@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261231114530.56216-1-paskripkin@gmail.com>
-References: <20261231114530.56216-1-paskripkin@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOVUSy1w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABC161F000DA;
+	Thu, 31 Dec 2026 11:49:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798717763;
+	bh=P81DMMwRAIN+orA+3v5rud3BVhE6R71QNBOx6A45TzI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=oOVUSy1w7n3PoWFR83SlB7VOFO6/4zy9Fgfnxu0ZUxVBWt3OhgdEdXZy3iGyckv/K
+	 1qqLBSj6xNC3YEzh+rNDgcl9tmJ8VQvyl1A8RCPEq55JS+nWhphraoR38to1VPyvZB
+	 loP+VCv1znnPGSVn+l06675YLw0u/DgTKSWb8PJMPJBojZdsbc+F+ih2tv06FXljDU
+	 CW2QO3EVtxutAtvkqAIeWJ/vktunryEf0E6iD2g1upULTS0N7feQe+izuhEY/LPiNB
+	 eBKp9hkmhin2VzlhzsyE2TZI+mUxvvsaDJ9Lsyo2mMwKqUnAGpbF7PKs6x/O8mv7KE
+	 zl5GZT3I7Tkpw==
+Date: Thu, 31 Dec 2026 11:49:11 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Amit Kucheria <amitk@kernel.org>, Thara Gopinath
+ <thara.gopinath@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, Daniel
+ Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org, Kamal Wadhwa
+ <kamal.wadhwa@oss.qualcomm.com>, Anjelique Melendez
+ <anjelique.melendez@oss.qualcomm.com>, Manaf Meethalavalappu Pallikunhi
+ <manaf.pallikunhi@oss.qualcomm.com>, Priyansh Jain
+ <priyansh.jain@oss.qualcomm.com>
+Subject: Re: [PATCH v3 03/10] iio: adc: qcom-vadc-common: refactor code to
+ limit code duplication
+Message-ID: <20261231114911.7aa39363@jic23-hlaptop>
+In-Reply-To: <20261231-pmic5_gen4_adc-v3-3-e0a9dd66e52a@oss.qualcomm.com>
+References: <20261231-pmic5_gen4_adc-v3-0-e0a9dd66e52a@oss.qualcomm.com>
+	<20261231-pmic5_gen4_adc-v3-3-e0a9dd66e52a@oss.qualcomm.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,130 +72,133 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Check that running statistics are updated after merging event counts
-across PMUs and that the resulting mean and standard error are correct.
+On Thu, 31 Dec 2026 15:07:33 +0530
+Jishnu Prakash <jishnu.prakash@oss.qualcomm.com> wrote:
 
-Signed-off-by: Pavel Skripkin <paskripkin@gmail.com>
----
- tools/perf/tests/builtin-test.c |  1 +
- tools/perf/tests/stat.c         | 73 +++++++++++++++++++++++++++++++++
- tools/perf/tests/tests.h        |  1 +
- 3 files changed, 75 insertions(+)
+> Add new helper function adc_code_to_resistance() as well as new
+> full_scale_code_raw parameter to adc5_data struct to limit code
+> duplication when converting adc_code values to resistance/temperature.
+> 
+> Also add a default_decimation parameter to adc5_data, so that each
+> adc5_data instance carries its own default decimation ratio index.
+> This avoids having to pick between generation-specific default
+> decimation values in the caller.
+> 
+> These are needed for the upcoming Gen4 ADC support.
+> 
+> Co-developed-by: Anjelique Melendez <anjelique.melendez@oss.qualcomm.com>
+> Signed-off-by: Anjelique Melendez <anjelique.melendez@oss.qualcomm.com>
+> Signed-off-by: Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
 
-diff --git a/tools/perf/tests/builtin-test.c b/tools/perf/tests/builtin-test.c
-index d38cdaaeb299..f2298d9e07fc 100644
---- a/tools/perf/tests/builtin-test.c
-+++ b/tools/perf/tests/builtin-test.c
-@@ -164,6 +164,7 @@ static struct test_suite *generic_tests[] = {
- 	&suite__synthesize_stat_config,
- 	&suite__synthesize_stat,
- 	&suite__synthesize_stat_round,
-+	&suite__stat_merge_repeat,
- 	&suite__event_update,
- 	&suite__event_times,
- 	&suite__backward_ring_buffer,
-diff --git a/tools/perf/tests/stat.c b/tools/perf/tests/stat.c
-index d60983657bad..a996cd0cb4d3 100644
---- a/tools/perf/tests/stat.c
-+++ b/tools/perf/tests/stat.c
-@@ -1,6 +1,9 @@
- // SPDX-License-Identifier: GPL-2.0
- #include <linux/compiler.h>
- #include "event.h"
-+#include "evlist.h"
-+#include "evsel.h"
-+#include "target.h"
- #include "tests.h"
- #include "stat.h"
- #include "counts.h"
-@@ -119,3 +122,73 @@ static int test__synthesize_stat_round(struct test_suite *test __maybe_unused, i
- DEFINE_SUITE("Synthesize stat config", synthesize_stat_config);
- DEFINE_SUITE("Synthesize stat", synthesize_stat);
- DEFINE_SUITE("Synthesize stat round", synthesize_stat_round);
-+
-+static struct aggr_cpu_id global_id(struct perf_stat_config *config __maybe_unused,
-+				    struct perf_cpu cpu)
-+{
-+	return aggr_cpu_id__global(cpu, NULL);
-+}
-+
-+static int test__stat_merge_repeat(struct test_suite *test __maybe_unused,
-+				   int subtest __maybe_unused)
-+{
-+	struct perf_stat_config config = {
-+		.aggr_mode = AGGR_GLOBAL,
-+		.aggr_get_id = global_id,
-+		.run_count = 2,
-+		.output = stderr,
-+	};
-+	struct evlist *evlist = evlist__new_dummy();
-+	struct target target = {};
-+	struct evsel *first, *second;
-+	int ret = TEST_FAIL;
-+
-+	if (!evlist)
-+		return ret;
-+
-+	if (evlist__add_dummy(evlist) || evlist__create_maps(evlist, &target))
-+		goto out;
-+
-+	config.aggr_map = cpu_aggr_map__new(evlist__core(evlist)->user_requested_cpus,
-+					    aggr_cpu_id__global, NULL, false);
-+	if (!config.aggr_map || evlist__alloc_stats(&config, evlist, false))
-+		goto out;
-+
-+	/* Force merge of two counters. */
-+	first = evlist__first(evlist);
-+	second = evlist__last(evlist);
-+	second->first_wildcard_match = first;
-+
-+	/* Two runs with total 100 and 120 should give mean of 110 and stddev of 10. */
-+	for (int i = 0; i < config.run_count; i++) {
-+		evlist__reset_aggr_stats(evlist);
-+		perf_counts(first->counts, 0, 0)->val = i ? 70 : 30;
-+		perf_counts(second->counts, 0, 0)->val = i ? 50 : 70;
-+
-+		if (perf_stat_process_counter(&config, first) ||
-+		    perf_stat_process_counter(&config, second))
-+			goto out_stats;
-+
-+		perf_stat_merge_counters(&config, evlist);
-+	}
-+
-+	evlist__copy_res_stats(&config, evlist);
-+
-+	if (first->stats->aggr[0].counts.val != 110 ||
-+	    stddev_stats(&first->stats->res_stats) != 10) {
-+		pr_debug("Expected mean 110 and standard error 10, got %llu and %g\n",
-+			 (unsigned long long)first->stats->aggr[0].counts.val,
-+			 stddev_stats(&first->stats->res_stats));
-+		goto out_stats;
-+	}
-+
-+	ret = TEST_OK;
-+out_stats:
-+	evlist__free_stats(evlist);
-+out:
-+	free(config.aggr_map);
-+	evlist__put(evlist);
-+	return ret;
-+}
-+
-+DEFINE_SUITE("Repeated stat with merged counters", stat_merge_repeat);
-diff --git a/tools/perf/tests/tests.h b/tools/perf/tests/tests.h
-index 107f427773a2..3fefdd2da13a 100644
---- a/tools/perf/tests/tests.h
-+++ b/tools/perf/tests/tests.h
-@@ -176,6 +176,7 @@ DECLARE_SUITE(cpu_map);
- DECLARE_SUITE(synthesize_stat_config);
- DECLARE_SUITE(synthesize_stat);
- DECLARE_SUITE(synthesize_stat_round);
-+DECLARE_SUITE(stat_merge_repeat);
- DECLARE_SUITE(event_update);
- DECLARE_SUITE(event_times);
- DECLARE_SUITE(backward_ring_buffer);
--- 
-2.56.1
+Applied but note that you may need to change the dt-binding to reflect
+the value being different for the new devices. See sashiko comments on patch 6.
+
+
+> ---
+>  drivers/iio/adc/qcom-spmi-adc5-gen3.c    |  2 ++
+>  drivers/iio/adc/qcom-spmi-adc5.c         |  6 ++++++
+>  drivers/iio/adc/qcom-vadc-common.c       | 19 ++++++++++++++-----
+>  include/linux/iio/adc/qcom-vadc-common.h |  2 ++
+>  4 files changed, 24 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/iio/adc/qcom-spmi-adc5-gen3.c b/drivers/iio/adc/qcom-spmi-adc5-gen3.c
+> index 308d431e6217..7c3ec914f0d1 100644
+> --- a/drivers/iio/adc/qcom-spmi-adc5-gen3.c
+> +++ b/drivers/iio/adc/qcom-spmi-adc5-gen3.c
+> @@ -528,6 +528,8 @@ static int adc5_gen3_get_fw_channel_data(struct adc5_chip *adc,
+>  
+>  static const struct adc5_data adc5_gen3_data_pmic = {
+>  	.full_scale_code_volt = 0x70e4,
+> +	.full_scale_code_raw = 0x4000,
+> +	.default_decimation = ADC5_DECIMATION_DEFAULT,
+>  	.adc_chans = adc5_gen3_chans_pmic,
+>  	.info = &adc5_gen3_info,
+>  	.decimation = (unsigned int [ADC5_DECIMATION_SAMPLES_MAX])
+> diff --git a/drivers/iio/adc/qcom-spmi-adc5.c b/drivers/iio/adc/qcom-spmi-adc5.c
+> index d57ba8526e0c..6608e09028b2 100644
+> --- a/drivers/iio/adc/qcom-spmi-adc5.c
+> +++ b/drivers/iio/adc/qcom-spmi-adc5.c
+> @@ -763,6 +763,8 @@ static int adc5_get_fw_channel_data(struct adc5_chip *adc,
+>  static const struct adc5_data adc5_data_pmic = {
+>  	.full_scale_code_volt = 0x70e4,
+>  	.full_scale_code_cur = 0x2710,
+> +	.full_scale_code_raw = 0x4000,
+> +	.default_decimation = ADC5_DECIMATION_DEFAULT,
+>  	.adc_chans = adc5_chans_pmic,
+>  	.info = &adc5_info,
+>  	.decimation = (unsigned int [ADC5_DECIMATION_SAMPLES_MAX])
+> @@ -777,6 +779,8 @@ static const struct adc5_data adc5_data_pmic = {
+>  
+>  static const struct adc5_data adc7_data_pmic = {
+>  	.full_scale_code_volt = 0x70e4,
+> +	.full_scale_code_raw = 0x4000,
+> +	.default_decimation = ADC5_DECIMATION_DEFAULT,
+>  	.adc_chans = adc7_chans_pmic,
+>  	.info = &adc7_info,
+>  	.decimation = (unsigned int [ADC5_DECIMATION_SAMPLES_MAX])
+> @@ -790,6 +794,8 @@ static const struct adc5_data adc7_data_pmic = {
+>  static const struct adc5_data adc5_data_pmic_rev2 = {
+>  	.full_scale_code_volt = 0x4000,
+>  	.full_scale_code_cur = 0x1800,
+> +	.full_scale_code_raw = 0x4000,
+> +	.default_decimation = ADC5_DECIMATION_DEFAULT,
+>  	.adc_chans = adc5_chans_rev2,
+>  	.info = &adc5_info,
+>  	.decimation = (unsigned int [ADC5_DECIMATION_SAMPLES_MAX])
+> diff --git a/drivers/iio/adc/qcom-vadc-common.c b/drivers/iio/adc/qcom-vadc-common.c
+> index b03cf584b165..14843b41d64c 100644
+> --- a/drivers/iio/adc/qcom-vadc-common.c
+> +++ b/drivers/iio/adc/qcom-vadc-common.c
+> @@ -530,20 +530,29 @@ static int qcom_vadc_scale_code_voltage_factor(u16 adc_code,
+>  	return (int) voltage;
+>  }
+>  
+> +static s64 adc_code_to_resistance(u16 adc_code, int pull_up, u16 full_scale_code)
+> +{
+> +	/* Resistance = (ADC code * R_PULLUP) / (full_scale_code - ADC code) */
+> +	s64 resistance = div64_s64((s64)adc_code * pull_up, full_scale_code - adc_code);
+> +
+> +	if (resistance > INT_MAX)
+> +		resistance = INT_MAX;
+> +
+> +	return resistance;
+> +}
+> +
+>  static int qcom_vadc7_scale_hw_calib_therm(
+>  				const struct u32_fract *prescale,
+>  				const struct adc5_data *data,
+>  				u16 adc_code, int *result_mdec)
+>  {
+> -	s64 resistance = adc_code;
+> +	s64 resistance;
+>  	int ret, result;
+>  
+> -	if (adc_code >= RATIO_MAX_ADC7)
+> +	if (adc_code >= data->full_scale_code_raw)
+>  		return -EINVAL;
+>  
+> -	/* (ADC code * R_PULLUP (100Kohm)) / (full_scale_code - ADC code)*/
+> -	resistance *= R_PU_100K;
+> -	resistance = div64_s64(resistance, RATIO_MAX_ADC7 - adc_code);
+> +	resistance = adc_code_to_resistance(adc_code, R_PU_100K, data->full_scale_code_raw);
+>  
+>  	ret = qcom_vadc_map_voltage_temp(adcmap7_100k,
+>  				 ARRAY_SIZE(adcmap7_100k),
+> diff --git a/include/linux/iio/adc/qcom-vadc-common.h b/include/linux/iio/adc/qcom-vadc-common.h
+> index 3bf4c49726a7..81e2f77ad6d8 100644
+> --- a/include/linux/iio/adc/qcom-vadc-common.h
+> +++ b/include/linux/iio/adc/qcom-vadc-common.h
+> @@ -127,6 +127,8 @@ enum vadc_scale_fn_type {
+>  struct adc5_data {
+>  	const u32	full_scale_code_volt;
+>  	const u32	full_scale_code_cur;
+> +	const u32	full_scale_code_raw;
+> +	const unsigned int default_decimation;
+>  	const struct adc5_channels *adc_chans;
+>  	const struct iio_info *info;
+>  	unsigned int	*decimation;
+> 
 
