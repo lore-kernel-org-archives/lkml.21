@@ -1,84 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=206.189.79.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798701789;
-	b=g1gu/B3hj53lLAhlptFRF9DbNQJ1Km+XcSsfSnE+b/ANhYnYn3qMfHduHhrfob2SPzmn
-	 xQug5gO1R5OcaxtMNtEr8LXiP8cqmfWP2EpmYVfcWB/c8TXzdgSnEo8k5LYnt9Dqc3k6W
-	 OsrOSuqSbA/JKCAbvtpGdMAaZFZJsdrY5k33D948s8u8biOV/JNtHbuC4X4YOv6ZXiUEN
-	 oj11GqxabIZvTr85PutfoZ0wkj7Chn3QlUoqVFMjDkhHA7NPHMDZ6rYUaSQX7qE0unc3J
-	 ye4vagxkuW3fMRm8dZz2rZsvrpqIwjPgHS7XBDO5LKQbvNlJls5K3qn2DBT7p1nWzLQ==
+	t=1798701797;
+	b=dkpBVPletYSMQBS7qG8OdgD3sq1chkXRHVds6f8W9uJ/+4uHrghshxY2jQ8JMRbHcYwf
+	 vup6wZJhncHPLqPHkn56uNhTdR1GIz3eAmqno2RzQa45As3oQRsagLMPKz0mAeZydNAk2
+	 41CeuxyqTnUvk/p524EUmAGyHdFwhTZtyKoeZO+YbMWBRMdmnqhTGkpjpE2J4FK+pcwik
+	 AcriiYQ5sLRQRphL6cHoqrguvG1MqE7LCNXBkbSmJPAv4jvoshLIBnyn81YwUQZUKFtvS
+	 UK36UJ+4lXlKKxQ0syBW+e4bdubO8udBa2F7nLBs1nGIKIZ0XKVM/ZA1KZeC7Qv65Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798701789;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=v5eDx00EtiI1hjhuT0t4nuHJBzr1Zt/RJcnK60/SH6Q=;
-	b=CUi5+4G/0+yWVO8CE4cJd8EJokAhv6z2eQFBFExjFy94Y9OnM5vWRG2nDnekzhtRes/e
-	 tqm92bPT/379eu+aF/iCNCtVWO4CZhB2fCEjFCgbtq+GlbX6Ra7u2i811wm+GDoRakdvX
-	 v3vQfU4a/zY1lrzjkQVdS8w6pvZKmMc3mjHJjV6HLczNNqEJU1iel6tHU25GPLX2M9gcY
-	 mlJ/pmybzXmgwpF569wIPZd2StF/HE+ccUE53VWJWe7qHYC+H0vHq6uEH38gr2U4RI3De
-	 vX8KOCunIsR47hfYQrdXmEjaVQw2hY250oMJJwam3hnzqYEIHN5oaWRdV1tZaDlgolw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798701797;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=Abeu5ARO8UDvZoLnaRoWFw/zB5/eWu5rIiDy6nineiU=;
+	b=kKHE5u/i2wK3419fRz9OADj6lqef9mB2K+vgFFNnzZIJ0O+9Zer5gbAK8qCmCFtTHG+6
+	 mzvq7yuCYlceqT2wFjtKObNPgAMXaH1M3QehccrpFH8CwrYkVfFuYtJIXxME4cnZKJw+L
+	 LyXX/GwPtu2sKtd5g++0re6eP/w001ayT4+qS22BPwqueAZWQ8CFW6oNZq1w7v5nIlwlV
+	 XGBMdZdKvsMK6IqGc7j+D2DcNtgP/KManQOqzlEJiCO643Kchgso4XcfHd6URHWQlyqCi
+	 YzipEYlQrW7zfH6cARlDzsAxHkxnLBj4jVGoxIPiysGQOjnDXyvwG0iFkplL0kwhrBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lv4K3RSn;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 804BF606A6A5;
-	Thu, 31 Dec 2026 07:23:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 804BF606A6A5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Zx0VDArA;
+	arc=none smtp.remote-ip=206.189.79.184
+Received: from zg8tmja2lje4os43os4xodqa.icoremail.net (zg8tmja2lje4os43os4xodqa.icoremail.net [206.189.79.184])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 61A4E606A684;
+	Thu, 31 Dec 2026 07:23:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61A4E606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lv4K3RSn
+	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Zx0VDArA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798701789; x=1830237789;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=v5eDx00EtiI1hjhuT0t4nuHJBzr1Zt/RJcnK60/SH6Q=;
-  b=lv4K3RSnKS9PsIM5e1BrENvHDSw3EhrS0/LMJZ1DoGCYD+g/wp42XAEL
-   TDu0T+0WWIJJeH3Cl8xzLGzay/vTH4wEFRILrZS3GauwbPtTDLv6VAMZZ
-   KzL5ElQBmzmnB9vHr4J3Va+ztiVC1yeLGthnbIODgvRVC4rNFABH2gQnM
-   dzBBVoJ1Ewd+lTKrPDPapyafgFnxl37S/ylPY3En2PmypeqjlerfhpMiZ
-   qwiE6zbzmHFpJ1hbhW5Dv3w4kzlP6BWtikhFWZ90KhB7G+eKgeWSe+YJH
-   XizV7xtZI7dOqpg3mpOdSg0M4xEG1LmoV0MnqXuBy8JBMlqN6KWUkF5DT
-   w==;
-X-CSE-ConnectionGUID: lSb86XwTRwOszGoHDh6B8g==
-X-CSE-MsgGUID: 44GCG2lRSZ6fZRIhg/61AA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7626578"
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="7626578"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 23:23:09 -0800
-X-CSE-ConnectionGUID: FzK4Flt5RSS0URwPHa9oOg==
-X-CSE-MsgGUID: WQsa/nwOQx28T8zsGq+AMg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
-   d="scan'208";a="20888290"
-Received: from faizal-nuc12wski7.png.intel.com ([10.107.255.69])
-  by fmviesa005.fm.intel.com with ESMTP; 30 Dec 2026 23:23:06 -0800
-From: KhaiWenTan <khai.wen.tan@linux.intel.com>
-To: Rodolfo Giometti <giometti@enneenne.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Thomas Gleixner <tglx@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	david.zage@intel.com,
-	weifeng.voon@intel.com,
-	hong.aun.looi@intel.com,
-	christopher.s.hall@intel.com,
-	khai.wen.tan@intel.com,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 7/7] pps: generators: register TIO source after initialization
-Date: Thu, 31 Dec 2026 23:36:17 +0800
-Message-ID: <20261231153637.3736847-8-khai.wen.tan@linux.intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261231153637.3736847-1-khai.wen.tan@linux.intel.com>
-References: <20261231153637.3736847-1-khai.wen.tan@linux.intel.com>
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	Content-Transfer-Encoding; bh=Abeu5ARO8UDvZoLnaRoWFw/zB5/eWu5rIi
+	Dy6nineiU=; b=Zx0VDArAkOUGSKH3OUIHwi19gdgkfBpIT+DP5t9zRxA0GRWuDn
+	OnmIfLhhm5ERrvxSm5dBSeVcbYiJYm76HtHHd1kfIxIBezGtkHzo1X31zMnGlT/w
+	lVYHlxbxwo4kBvdR4p+F+EV9esctv/DZRAp0YI8q5Q/DAu1cf5mNaw9eY=
+Received: from localhost.localdomain (unknown [59.66.217.214])
+	by web2 (Coremail) with UTF8SMTPA id yQQGZQCX8LXRAjZrYz4yAA--.31886S2;
+	Thu, 31 Dec 2026 15:22:57 +0800 (CST)
+From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
+To: Arthur Kiyanovski <akiyano@amazon.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	ena-linux-upstream-maintainers@amazon.com,
+	David Arinzon <darinzon@amazon.com>,
+	Frank Liang <xiliang@redhat.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] net: ena: fix devl_lock deadlocks with PHC devlink param updates
+Date: Thu, 31 Dec 2026 15:22:52 +0800
+Message-ID: <20261231072252.15899-1-wang-p23@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <179863814902.2933.15545353804064224483.b4-review@b4>
+References: <20261229213255.9878-1-wang-p23@mails.tsinghua.edu.cn> <179863814902.2933.15545353804064224483.b4-review@b4>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,53 +69,32 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:yQQGZQCX8LXRAjZrYz4yAA--.31886S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUOb7k0a2IF6F4UM7kC6x804xWl14x267AK
+	xVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
+	A2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26w1j
+	6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK6I8E87Iv67AKxV
+	W0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw20F6cxK64vIFxWl
+	e2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI
+	8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwAC
+	jcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY02Avz4vE14v_GF4l42xK82
+	IYc2Ij64vIr41l4c8EcI0Ec7CjxVAaw2AFwI0_Jw0_GFyl4I8I3I0E4IkC6x0Yz7v_Jr0_
+	Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17
+	CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0
+	I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I
+	8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73
+	UjIFyTuYvjxU2BOJUUUUU
+X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAQERCWs1GdUqJgACsE
 
-From: Voon Weifeng <weifeng.voon@intel.com>
+On Wed, Dec 30, 2026 at 01:42:29PM +0000, Arthur Kiyanovski wrote:
+> We will send our own fix and add you as "Reported-by:".
 
-Registering the TIO source makes it accessible to userspace before
-probe has mapped the registers or initialized the timer and spinlock.
-An enable request can therefore use uninitialized resources. If the
-mapping fails, probe returns without unregistering the source, leaving
-it pointing at driver data that is about to be freed.
+Dropping the write-back looks like a simpler fix for both deadlocks.
+Thanks for taking this on, Arthur.
 
-Now that pps_tio_disable() updates hw_enabled without dereferencing
-tio->pps_gen, disable the hardware and finish initialization before
-registering the source. Return the registration result directly.
-
-Fixes: c89755d1111f ("pps: generators: Add PPS Generator TIO Driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Voon Weifeng <weifeng.voon@intel.com>
-Signed-off-by: KhaiWenTan <khai.wen.tan@linux.intel.com>
----
- drivers/pps/generators/pps_gen_tio.c | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/pps/generators/pps_gen_tio.c b/drivers/pps/generators/pps_gen_tio.c
-index c3f31d9dc7f00..24905af393bd9 100644
---- a/drivers/pps/generators/pps_gen_tio.c
-+++ b/drivers/pps/generators/pps_gen_tio.c
-@@ -214,10 +214,6 @@ static int pps_gen_tio_probe(struct platform_device *pdev)
- 	tio->gen_info.get_time = pps_tio_get_time;
- 	tio->gen_info.owner = THIS_MODULE;
- 
--	tio->pps_gen = pps_gen_register_source(&tio->gen_info);
--	if (IS_ERR(tio->pps_gen))
--		return PTR_ERR(tio->pps_gen);
--
- 	tio->dev = dev;
- 	tio->base = devm_platform_ioremap_resource(pdev, 0);
- 	if (IS_ERR(tio->base))
-@@ -229,7 +225,8 @@ static int pps_gen_tio_probe(struct platform_device *pdev)
- 	spin_lock_init(&tio->lock);
- 	platform_set_drvdata(pdev, tio);
- 
--	return 0;
-+	tio->pps_gen = pps_gen_register_source(&tio->gen_info);
-+	return PTR_ERR_OR_ZERO(tio->pps_gen);
- }
- 
- static void pps_gen_tio_remove(struct platform_device *pdev)
--- 
-2.43.0
+Best regards,
+Pei Wang
 
