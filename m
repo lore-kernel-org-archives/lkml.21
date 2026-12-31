@@ -1,57 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798712165;
-	b=Tfqzd8t+BGYQRHGDmtdnaS9/d4sHkJP6aFWyM7iz1gqIkFc7Xcby08fDGsxJIgobZKUr
-	 4BnDaq/zeWbkIRCddNQxm+zpd70vJpFr469BScDTuuqLO1aT/bLWw/ZbPIYfm4vNoy682
-	 hbOWUyhhnf6AaN3oap4PZGPUF2Pz9kFxKYFKI3AjyzU5HNMs9F49Glr8WtlK9ImtztkLk
-	 DTirLkJ3II/xs9lavMcbEVuAF2rcvzO13+tkXq91xSHXP5sfqRDEK9QifFI8fWYK2PI7V
-	 A5NNEGABi17W/1T0lEaBFUKrs7LuI7AwYBZSxmtCNDF2lfCTOE5OoG6dt8l7r5SWzVw==
+	t=1798712217;
+	b=nysOe+dWLsFgdsl1pUakGSpAbuRLu4LvtzBLffDx4ajtEILC7YkYmOaYtSDr0bjLfsxc
+	 TMThCcxTQ7yBc7Lk6frjx7m7MKLIuADgq8cF7rJuwD/OZk5AaBXzsfbj26s4jI9MXqt+n
+	 3yoMmVtiA+gp4msBL2+xYDRsY+DVxxsh2DA7czONnumpU/zkpoLrjEMq1C5Y0R6iLRfdx
+	 Nr1H8JKZY6b3+5illbzAINjxDNtN0RKwG0hCeMLZOXJZLnJJkgRBVXTxwJb5fZESscJb5
+	 qE/oXv31Fz3vF4WV6Qt8iFJqrg/tJYD0TsVEVMTMzIjfy/HzTQX1C0wms4Roh/UVaJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798712165;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oi2o6MPDdHcpN1C0sjzdJ2bMMc+bDGdG3yiZMK+eB6E=;
-	b=Juw+rrrrTuIsGrL9vlqJAAeYLA+aK9W78aARLBKI/mPKk3RzCiY9vk+TIam6Awow8M/Z
-	 O90ECbIp5MbP07NGb2p4aS2NyONLy2cJlEFmocVa4zgLYnQiNtFmVJbqllKRCeOwUd/Cd
-	 YTSysKsMgkaglepeQlKo/5QXduW0EBaMjE4b8Oo0Asy3mS/r3SF6lJSyiyvbDJ64Oresi
-	 Ne7D3mbblN6t22WF+26Quj1kbJRS89sQpoQ5ocPcI5JtXCotAnQx2J23Pdcozj0Vmss3+
-	 WrLCZMT3bXa/3IkM+TMHB0K5wShXQnuAnrQGzKxLqOr08GoDZ7oQkSEzXohf7BvPALA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798712217;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=vdA+hBZBrs/HKHtgaXDcw3X4CAYONvF2Se8VCjIvsnY=;
+	b=xMhYJUJSFNdymMK8cm4+V1QH8SvVq5mwv8uL37ElfyOUrlem/Dz10iqwNE0G1zuu2Ju/
+	 UepxGhJQCvKt/T3Tcjg8IvGN+O0e7SBAjf6FaIEwaV7YqwtDQMJZD7oEAZjwSCiBYFgjN
+	 p9IJ17f4isYTdWRZt0VhbGsUwZ/q9vbFPiCf28r2J3yIuK/Ve0jMkrj0ngdT47hTQXU4z
+	 FH3Zxnt3G4lcYkRqgdWgI0PufHI0UsoTUDnzQZCItWcViiHuWgSsoQh20OA2uzRYBil4O
+	 I1xBjNOh7CYS2z0aQ8oDoe9XEt8nr24/W1Sgue2R8Kc9l4mz59cePwtM7pmWB4P/GTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfF6GFBf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=pRVEOF4r;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8676606A31F;
-	Thu, 31 Dec 2026 10:16:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA247606A683
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 10:16:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA247606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfF6GFBf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF8F01F000DB;
-	Thu, 31 Dec 2026 10:16:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798712165;
-	bh=oi2o6MPDdHcpN1C0sjzdJ2bMMc+bDGdG3yiZMK+eB6E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LfF6GFBfplgIYXrvmB7VQ49Q8vTPuyvetj4tRdbW/n5SIOJNkjMRN5irP5jXRwc/q
-	 Azehc2IvNA3UExPpCxFLsjFuqH8yR2UgA3ffEHv7WMk2ba6szHKANAAC2cYUG9EJ5g
-	 vpDAqDmRXi6SlC4arcZH8cqD0mwchHPx9i4lSe4NvWb1YTWcqaozLLdZ1hpi2Q2Fij
-	 advPNNfS6ouCXIBneA+WMmL4iqXeQ+kd+EmrwRb0JqYALa5iPaBcRGTiESnoEq57vP
-	 f+4Bs3nyD9n7IHdZ/NO8I2yUbVOKqmp7QXQVqCfiMVxxQ0HP3S8kyHfGA5kBOmcUmx
-	 TKO5rI+Z8Ch9w==
-Date: Thu, 31 Dec 2026 11:16:01 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Jun Yan <jerrysteve1101@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>, 
-	David Lechner <dlechner@baylibre.com>, Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>, 
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 08/12] dt-bindings: iio: gyroscope: bosch,bmg160:
- document interrupt-names
-Message-ID: <20261231-vegan-calm-pegasus-a5f87b@quoll>
-References: <20261230082334.1664618-1-jerrysteve1101@gmail.com>
- <20261230082334.1664618-9-jerrysteve1101@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=pRVEOF4r
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso60970765e9.1
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 02:16:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=clyso.com; s=google; t=1798712215; x=1799317015; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vdA+hBZBrs/HKHtgaXDcw3X4CAYONvF2Se8VCjIvsnY=;
+        b=pRVEOF4rkhHHIyN+cdU2l7LC0Ktrt+Of1jEUW/fact5SSVHFahyiVbjVcUQit+z0HM
+         SZi0wvZCAdUr/mQ561P483B6ahCOWvl7xSyJmgGhYoNBE16LsP9Bsd7N3QvI4ceIMwYY
+         KM7+IL6E4mKT42v/rhl+C+FPBZOYYNLtXRlGA0o/jYAo8AYE+4azXd1IbgvpqC5emcNp
+         Ii6iMpsyCKG10HeIO4iQx2Il6mNHD793D3ngr2etMUlkFSNllgJ8wYN5cUdn7n3WzhVU
+         gql3Nopt0mCruiDJEd4lGEXeuxxATp9s97FdSN/vQRgqXd08BhhI5rdzrvmEjXHW+GEU
+         s5qA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798712215; x=1799317015;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vdA+hBZBrs/HKHtgaXDcw3X4CAYONvF2Se8VCjIvsnY=;
+        b=VtCb3Fpc5Tdg89lp9c+EtrLRRqueW06bM/jhgEsefAbYiVXcVFaLMjPpgZL/fpmRoM
+         Bq3SsdsLS9a8Mqpe+ReX6IeO56nrjnrC/2ZVEGb6nIYOORzKSUiTQQMCDwG7EOr0up7c
+         AIrU2U92aso7+CsWM5DTiye+xkiBSGxR95vZoLvxoCb99Fx0UlUS7W0IsQV/8C6xkcu4
+         7oLOPb+xJLoH4CQmPFs76nOqkxCDJwHFtLzBhoDIm7tDAQJ2q7sD6cFVi1Jz7dpdcxc2
+         0Hm5NylS8VJamJybxtg2bOHCCr+yhKefr9hXl++fPextbyuLlvdsj8mUmGHRl0SDVBdh
+         8PZA==
+X-Forwarded-Encrypted: i=1; AL+hErEopA0CI2hPKqQ4yXhgmSm9Gj9PVX1IneURcJs/DS4OZrn9BI+KCzN38SXfVzYk67uHJvrn3nc3i3HmoNI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHFV7rkjpXLOT/MnvZbDUGrA5qfSkzlk0YHYBcRU/3m23ZHYPpG
+	XSRFLT46sfJST4nnPAv3+scaUjxq2S+s0DPwOi0KHib+3Wfm+BWV0JwrFhflgiTjym4=
+X-Gm-Gg: AZFdTZcg/m0ise3Cw6EmZVjBxdzIIgwPzKIEwS11az3dmtbvcRKam/O9O9YSVHrXOkU
+	hDrFg/OE704/mBX9AVtJQ+QgcTD5L8/ScTYl99i96EqoH3ZiMy/cPLXyY2VUfSJxBY/+PblxhBA
+	jZBS2O6qoRUsuTjEEOoq0EI5Tc52Ybmm+qJC4k8505kZWr186ePtMgW98pddGOLJkp1F4hfXK1w
+	g1VI5FPyiQt8sGnRoGeNl/f+lo4HGEnmJRNgi9VsJ5fA4/EUIRLNeRvxgbnaBAIk61JxpslShkd
+	wqjSWgRN0ZnOyE7oWvtaBrrQgxflanDIPut2MQeDo53G9WN/bIOfV14QsU/lbfyfUtyrO/vzHpV
+	ob+KEaqI/IjQvNMqo4D2JIroCvCL5vUs3w8CBigShhxrZWuFISGDzdWh9vKEO8Nnhd/lOoXtAbM
+	CMEO6R+Q8vv7lA32Cfz98P+9S2LjLWNhE1pDM4PiVvLN/XiPKggfLMU+7aBOQjJ7nq5BNbjZ9V8
+	YswtHiyM8X8e52tBo3qECGdyh0v+Wr77FpY3ky2pltQ/0nHHJDiahH7tBTvbqz9R8vdQZBvTuKQ
+	VeDEuDP+CaqD61juPOuQrAe9i9ptXgK7dv3Shr21m9f65jEyKem26hGtvqv19oSS604qXf1Uq/1
+	dDkComQ==
+X-Received: by 2002:a05:600c:a08b:b0:4bc:9068:fc5a with SMTP id 5b1f17b1804b1-4bdcf8d692bmr428009665e9.19.1798712214852;
+        Thu, 31 Dec 2026 02:16:54 -0800 (PST)
+Received: from [0.0.0.0] ([2a01:4f8:c0c:e703::1])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d3a5f4sm889544045e9.15.2026.12.31.02.16.52
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 31 Dec 2026 02:16:54 -0800 (PST)
+Message-ID: <f51d65f9-318f-4ae1-aeac-b6b4e28f6fdf@clyso.com>
+Date: Thu, 31 Dec 2026 11:16:49 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,45 +92,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261230082334.1664618-9-jerrysteve1101@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 00/64] ceph: fix a split deadlock and the handling of
+ corrupt snap messages
+To: Max Kellermann <max.kellermann@ionos.com>, idryomov@gmail.com,
+ amarkuze@redhat.com, ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261221075220.308494-1-max.kellermann@ionos.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20261221075220.308494-1-max.kellermann@ionos.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 30, 2026 at 04:23:29PM +0800, Jun Yan wrote:
-> The BMG160 routes its interrupt sources to either INT1 or INT2, and
-> boards may wire either pin.  Without interrupt-names the driver cannot
-> identify the wired pin when only INT2 is described.
-> 
-> Document interrupt-names with the INT1 and INT2 values so the wired pin
-> can be selected.
-> 
-> Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
-> ---
->  .../bindings/iio/gyroscope/bosch,bmg160.yaml          | 11 ++++++++++-
->  1 file changed, 10 insertions(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/iio/gyroscope/bosch,bmg160.yaml b/Documentation/devicetree/bindings/iio/gyroscope/bosch,bmg160.yaml
-> index e298443de933..d044ba06f0ba 100644
-> --- a/Documentation/devicetree/bindings/iio/gyroscope/bosch,bmg160.yaml
-> +++ b/Documentation/devicetree/bindings/iio/gyroscope/bosch,bmg160.yaml
-> @@ -38,7 +38,16 @@ properties:
->      description:
->        Should be configured with type IRQ_TYPE_EDGE_RISING or
->        IRQ_TYPE_EDGE_FALLING.
-> -      If two interrupts are provided, expected order is INT1 and INT2.
-> +      Without interrupt-names, the first interrupt is assumed to be INT1
-> +      and the second (if present) INT2.
-> +
-> +  interrupt-names:
-> +    minItems: 1
-> +    maxItems: 2
-> +    items:
-> +      enum:
-> +        - INT1
-> +        - INT2
+Hi Max,
 
-Same comment as first patch.
+My local tests recently hit many of the problems that your series fixes,
+so I have already applied the patches without open issues to the testing
+branch: 62 of the 64.
 
-Best regards,
-Krzysztof
+Tested them for 12 hours locally and no regression found!
 
+These two are not applied yet, because of the problems we discussed in
+their threads:
+
+- 30/64 ceph: don't add caps to sessions whose caps were removed
+- 35/64 ceph: shut an inode down if its dirty auth cap can't be exported
+
+Thanks
+- Xiubo
