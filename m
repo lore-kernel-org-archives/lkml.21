@@ -1,96 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.193
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798698610;
-	b=ztEW8smGanMWAelrlPn9yl/jhSvOFIORw0SJ9yIxYIA/ho/7a8PbcR831fBA4mviWsU2
-	 wJpCdgqIp2bYHgsCS9RMZK+BuA/5SXrE2/wCLcJIjH5umlWmnL8B3TJTACX5d5hGPqZXV
-	 Da4+HQ8aP4JrhL4/PRZjh5GWieyDWrO7e1l5EI6bKuUt5xBKhp7GDjo8XIwAn7nXG1R4a
-	 nFGHjaCeLYxxuVI4728bCO+om3P9inGFathJSORxI+ItMpwKZVqox8aY76VE6MHTiL7bK
-	 /8IVktjv2HBAOF7Ls10n5ZENi9UjAKWSvvD0Exgx2SlYye6PByGA1hkHyYZUXz26waQ==
+	t=1798698697;
+	b=5mVcf9qNE/1E1t7H/1I/Ids8SEa+MSmRlCJcGzKz88XbZGMsCuO47mGqgD1mbWnSy5D4
+	 PPQ2jGUtT+RAbk2wfG2tPpDeTPGpXNxOIXImLw7riIWjwGApLVQbayFMGDcc/dx0xvxTl
+	 bQFryO+u490libzq1xiYH5kXMnk9wVmkTjmLEZm9k+eKEN98GJUJlmH2bq9K5Bvk8OmI7
+	 Z1zF8zNTSEwRJgfQGoshnR0eQfhyPk0KfTQ/yass2s5ueNHdMVpM0FLgXPZaxaCdYZ3+H
+	 0QX33g6wsb600tv22TSzJp1/sAbiCIKZG8bGabvnBXsRqlUa9vw+HGnG9tPiD1maj9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798698610;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=4zOIIkVMIVZBs13HwTlByobtKueYuCeFBzr70CpHxa8=;
-	b=qyB3RYXEaBA/mxJE6MsJKPIrmocdabX9jcSKVb+ZQ0/53g7jTIG0TXoU/7w10bmWHaK2
-	 ML0NSDr+ANPgn3bNPgvHcS3swl8j4z/fpOoeptXNwXAjFcLGOSNJDRYi89QTTuoW5+2wZ
-	 CWT6XPYFVRUfuYk8TeNW6gXVP28VJ3gnNmI2rFURfugUNAzCI9XEtM/g6PuPdBLUDH0cZ
-	 HEi3iPekAqosA9CHcwFZ5CN7bLI98o/hNYgwEoBT8svM0OJPGk2bPHd/f41WUJnxJgIfQ
-	 zmFGtqg9rJeineIr9MdTWb2IbHBmnh63eS31XM2tvuUtSqwGS4EQhpAY3cwaTDXW2HQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798698697;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=5aqKu0IhRTzPQiMWkK0JQU1MnuGx55rNlftaeonUVTE=;
+	b=px9pnu3Nqr/AzFVlaaKglteqVwvdxdNd8AsepGKJHSnM0Cm05bDyVzq4vWf1nC6lDDUV
+	 dCfoE0OntogOiVXdsJYQdPNOqu8ZFkKKmD0UlwNFIvQj1UFwMoOssvTUP7FnC3kvI371b
+	 a2olpGaaYqmvi8Vr26BmRUolHcHB2/R15Za+j/Xz9pWyZ/g2HjbYKrHpq1NWMytKzewkh
+	 3hDbYzUO0nz+cqpmyaez8agNZm/7nvqKY2qj2Q0jQgwvIIVV+wINk93n8jKAp8BT0DxnH
+	 fQIncbXUqn+S1Zjfn6rKwndH8/wsG/2x0BEmRSYgYsqgCEkOq00QpR9UdkvhYlfqY9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pjGaD4vu;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.193
+Received: from mail-oi2-f1.google.com (mail-oi2-f1.google.com [74.125.231.193])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6246606A687
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 06:30:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6246606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pjGaD4vu
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f720af013eso51190875ad.2
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 22:30:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798698609; x=1799303409; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4zOIIkVMIVZBs13HwTlByobtKueYuCeFBzr70CpHxa8=;
-        b=pjGaD4vuMzVVyawTM3nVcx0WKOSZDNbVGITEgePDy2hn3mDPq4VvIEp/ccFKBs8YEf
-         ySXriMyRFAwNMRO24SyJsxsShB1V7niUgtK1wzpu7TR4fwr+ErwnG0ynvvKomv+JswAP
-         vAOMcWK4D/IdpAZJPyIV3VZerTLmVfsCy+IYgqTVhhYK2XhN0rSFMq7trT+inDiUN5oi
-         HPXJN23h1OhJVis0WXxZJ1SvGOmkyjGVc0Q59g/jlNsubTpMqAERhQCyMgSRpxo9WgKl
-         xyb404MbhMmKX8SHggeMyzctIkpsuEMZGjPRUtlnE55WQ1O3qj1GNMD/1ZO9eSHirYWN
-         p9FA==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6980606A683
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 06:31:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6980606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi2-f1.google.com with SMTP id 5614622812f47-539d2baa897so2821385b6e.0
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 22:31:36 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798698609; x=1799303409;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4zOIIkVMIVZBs13HwTlByobtKueYuCeFBzr70CpHxa8=;
-        b=KuALWIPOztNOw4pbCaikaHEMUvFxteqniCq/V1zkxRY0VQokmkX5cyKOjO2Y2h8gM2
-         wt1B7DvGflAycLMHxMP3ofBFGtsxLHXPzUje5IRYX3jrzAatAsZFYE9PJnDOE+kWV3sE
-         BQTRxgopWKLhZ9Q8YUVQaHAaGn4bgMStpJPJiTqDc3QKw9aM6c9jah1MUiX3awks0QQc
-         f/H1nTaxlpKvAcDoCo+4y1HmUsTEP/AE3AWyLID+Czb4dAvn7pseu1QRZB8CqoSQuxRp
-         60QXWj5PFTnv9BwXyXjDKNGeA5UJy2FlzRbYN4kH+aYSlvZmjodLsJxviaIAvEf/AmT5
-         Rokw==
-X-Forwarded-Encrypted: i=1; AL+hErG24wbdOHt7pxbZC2GiEJMPyX2/2NSR0TR3vgxdhjuPQZIzbkx0xsxczvs/wG5cxRQ15ZuccJB0Mj28FAw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEHuJpEpEt+vkqzq4QyrzOg7fg1zM21zi0UZL6+QEWQl583+FQ5
-	LKY/U3VyiaLU951dRynzIyz4t8CGbr+PT/Yxpvd/Gi83IADlCfMl+yhmSLBBJC0DDrbc/4QG
-X-Gm-Gg: AZFdTZcrKxdZ1ujNDiNoYdyZT8rIuW069PilddkqJ/ewnArnvo3ShQfNMU66E+ySYPc
-	yV+lXqk02pMSyhjXWjp3GTrkcSAhKD4jvcsGCmo64QhYg+cxEyKGwXCXy2TrM5IN26L17ie1eBo
-	oIaEHHKyWjlfSaPkVrKopJLHcB39EcV96jmh5D31yXlYv5C3HGXGqcdcqsBf485GjrYBUsNAYrL
-	KTtAqDZpgukLkPljtxxQs4e6Z1BITH9ZtZMFCqkpOi95+U+nOOgbyjEL77MPu1Mm6cpJITcG6/N
-	zSV1e4gIVQGpNofw9TADMKG5A2rLoBjyVxgzJ82zGbBWiMa32Pkeqm6gHxJ1hgBJXMigaYV3LH3
-	53E1J1khZb8w8HgfIlna2BGfRA4aRdUAqo9i2QtmdM0FxiOqxipiF1vuyl4ytNW7/3epgrKCXds
-	/8M0CzwAnaxOArjrWsBqlW3oEEX/52lDLkDwYgXrZLSjvQanUbwortgoVspm4zhyyJgcY0XAH47
-	IkuCxTWuo+OmjZFsZe2dDtOe9SxFDTFGQqQy04oppMN58K3xSlPexSOFtuNZfe8fGK7/KpkjqIO
-	yp9QBv6jicB6HLleGpT1XXBbGuHMvqRSSA8k3LCt4BOHb/x7ZJPxL3MUE9ntk20JaYj29D3tpxj
-	SJhj/Ng6fCNUAHICLG2794nhGqxCfuoB1yHCxuSJEK569H5c2vJUyZNNOvWxoRjs7/Tg+pc4TiB
-	/BGN0lq307czySxpT0KC/yXw==
-X-Received: by 2002:a17:902:ecca:b0:2f7:77e7:aaed with SMTP id d9443c01a7336-2f777e7ab7amr212702655ad.53.1798698608924;
-        Wed, 30 Dec 2026 22:30:08 -0800 (PST)
-Received: from LAPTOP-OTIGOKOF ([103.172.183.78])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a1a0120sm243924195ad.2.2026.12.30.22.30.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 22:30:08 -0800 (PST)
-From: Carson White <carsonwhite060@gmail.com>
-To: sre@kernel.org
-Cc: wens@kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] power: supply: core: Report battery temperature limits in tenths of a degree
-Date: Thu, 31 Dec 2026 15:29:50 +0900
-Message-ID: <20261231062950.815-3-carsonwhite060@gmail.com>
-X-Mailer: git-send-email 2.54.0.windows.1
-In-Reply-To: <20261231062950.815-1-carsonwhite060@gmail.com>
-References: <20261231062950.815-1-carsonwhite060@gmail.com>
+        d=1e100.net; s=20260707; t=1798698695; x=1799303495;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5aqKu0IhRTzPQiMWkK0JQU1MnuGx55rNlftaeonUVTE=;
+        b=Y2m9HVIVswaIxZdeFK+5KGhBIGtADlwP+8kPoviZgiKGzr2lUotKYRB7J5gAfjRhJY
+         SddOMBXH+puG5TSaczhpQTNj/YJo6NuNBY8K0+49Zczo5QQFrSqiqYnMP621RIrKRMS1
+         q5RsGBfe69/nrg7xf+XDd5ejr2Lte3urSzwLAi8j8KsbBzoLCuCQFgf9GkMXzOc6nWZ6
+         Jl2cireXv+ZoiEUdiahDyh/uMH9w0v15AxfWfmIy2mzPtkvVSoC26WNsQSlFKxVZ/g0d
+         /gBa0C/DlsNbddREdLb0CRBhfQV/ZdbrKTLLMBjwJ8o2wqV12WcNYpGZES9XqJnQFwGC
+         KGNg==
+X-Forwarded-Encrypted: i=1; AL+hErHqySvT4BeD6nIhObwfBj24OwWDWpPpnPsNcmY++9x4ulxmP4pgHDZTV7UCuAPyTaNWQdjJkkOdAEnfJVE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE7UTwCnLt2xlTtTyoLRfA5AIqSPAxid8dgBS7PzwpBtUPkOj8g
+	X4uT0UwTsfYtx6CTArvKS2zN9rSXP8W+SUSu57dCUUvR63Kc6fRBHPYpRsHnT/ajhKyZw8R/x0Z
+	aCDOXMWkFFZDtjf471yPcaoxVoU2Xv4YLw2DNOJpHdEJBw/lJ1t+3CKjOPpI=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,78 +58,155 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6808:3c48:b0:57e:581f:f2df with SMTP id
+ 5614622812f47-5899a08c5e1mr24763870b6e.3.1798698695630; Wed, 30 Dec 2026
+ 22:31:35 -0800 (PST)
+Date: Wed, 30 Dec 2026 22:31:35 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b35f6c7.2bb10d91.2b21c9.0288.GAE@google.com>
+Subject: [syzbot] [fs?] KMSAN: kernel-infoleak in read_kcore_iter
+From: syzbot <syzbot+a00750b3a4f09c3b8092@syzkaller.appspotmail.com>
+To: linux-debuggers@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, osandov@osandov.com, peterz@infradead.org, 
+	syzkaller-bugs@googlegroups.com, tj@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-The battery info fields hold whole degrees Celsius, but temperature
-properties are expressed in tenths of a degree Celsius. A supply
-that relies on the battery info fallback exports a 45 degree
-operating limit as 45 instead of 450. The Pegatron Chagall DT has
-an operating range of 0 to 45 degrees and its battery driver does
-not provide its own TEMP_MAX property.
+Hello,
 
-Convert the six temperature limits at the property boundary. Keep
-the stored values in degrees for users of the battery info structure
-and check for overflow when converting to the property type.
+syzbot found the following issue on:
 
-Fixes: 27a2195efa8d ("power: supply: core: auto-exposure of simple-battery data")
-Signed-off-by: Carson White <carsonwhite060@gmail.com>
+HEAD commit:    902b6b938e50 Merge tag 'for-7.5/io_uring-20261221' of git:..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=1768c0ed580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=91dc2afa3484dd
+dashboard link: https://syzkaller.appspot.com/bug?extid=a00750b3a4f09c3b8092
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=166ade6b580000
+
+The issue was bisected by AI to:
+
+commit d329605287020c3d1c3b0dadc63d8208e7251382
+Author: Tejun Heo <tj@kernel.org>
+Date:   Wed Jun 26 01:29:58 2024 +0000
+
+    sched/fair: set_load_weight() must also call reweight_task() for SCHED_IDLE tasks
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=2daace7e-fa97-49c2-8281-40625d5b7620
+
+AI-generated root cause summary:
+In `set_load_weight()` (`kernel/sched/core.c`), the local stack variable `struct
+load_weight lw` is initialized field-by-field (`lw.weight` and `lw.inv_weight`),
+leaving its 4 bytes of trailing padding (offsets 12-15 of the 16-byte struct on
+64-bit) uninitialized. When `update_load && p->sched_class->reweight_task` is
+false (e.g., via `sched_setscheduler()`), the whole-struct assignment
+`p->se.load = lw;` copies those 4 uninitialized kernel stack bytes into `struct
+task_struct` at offsets 140-143. When `/proc/kcore` is subsequently read,
+`read_kcore_iter()` (`fs/proc/kcore.c`) copies the raw `current` `struct
+task_struct` into an `NT_TASKSTRUCT` ELF note via `append_kcore_note()` and
+copies it to userspace via `copy_to_iter()`, exposing those 4 uninitialized
+bytes at note-segment offsets 672-675.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=a00750b3a4f09c3b8092
+
+AI patch candidate, your feedback is welcome:
+sched/core: Avoid copying uninitialized padding in set_load_weight()
+https://lore.kernel.org/all/4e4a3f6c-f530-439e-a3e1-5fb78392643d@mail.kernel.org/T/
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+a00750b3a4f09c3b8092@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: d32960528702 ("sched/fair: set_load_weight() must also call reweight_task() for SCHED_IDLE tasks")
+
+=====================================================
+BUG: KMSAN: kernel-infoleak in instrument_copy_to_user include/linux/instrumented.h:131 [inline]
+BUG: KMSAN: kernel-infoleak in copy_to_user_iter lib/iov_iter.c:25 [inline]
+BUG: KMSAN: kernel-infoleak in iterate_ubuf include/linux/iov_iter.h:30 [inline]
+BUG: KMSAN: kernel-infoleak in iterate_and_advance2 include/linux/iov_iter.h:314 [inline]
+BUG: KMSAN: kernel-infoleak in iterate_and_advance include/linux/iov_iter.h:344 [inline]
+BUG: KMSAN: kernel-infoleak in _copy_to_iter+0xed7/0x36f0 lib/iov_iter.c:198
+ instrument_copy_to_user include/linux/instrumented.h:131 [inline]
+ copy_to_user_iter lib/iov_iter.c:25 [inline]
+ iterate_ubuf include/linux/iov_iter.h:30 [inline]
+ iterate_and_advance2 include/linux/iov_iter.h:314 [inline]
+ iterate_and_advance include/linux/iov_iter.h:344 [inline]
+ _copy_to_iter+0xed7/0x36f0 lib/iov_iter.c:198
+ copy_to_iter include/linux/uio.h:227 [inline]
+ read_kcore_iter+0x1727/0x35a0 fs/proc/kcore.c:466
+ new_sync_read fs/read_write.c:478 [inline]
+ vfs_read+0x8ea/0xf90 fs/read_write.c:559
+ ksys_read+0x1da/0x470 fs/read_write.c:701
+ __do_sys_read fs/read_write.c:710 [inline]
+ __se_sys_read fs/read_write.c:708 [inline]
+ __x64_sys_read+0x97/0xf0 fs/read_write.c:708
+ x64_sys_call+0x2bcf/0x3350 arch/x86/include/generated/asm/syscalls_64.h:1
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Uninit was stored to memory at:
+ append_kcore_note+0x1de/0x350 fs/proc/kcore.c:321
+ read_kcore_iter+0x1520/0x35a0 fs/proc/kcore.c:451
+ new_sync_read fs/read_write.c:478 [inline]
+ vfs_read+0x8ea/0xf90 fs/read_write.c:559
+ ksys_read+0x1da/0x470 fs/read_write.c:701
+ __do_sys_read fs/read_write.c:710 [inline]
+ __se_sys_read fs/read_write.c:708 [inline]
+ __x64_sys_read+0x97/0xf0 fs/read_write.c:708
+ x64_sys_call+0x2bcf/0x3350 arch/x86/include/generated/asm/syscalls_64.h:1
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Uninit was stored to memory at:
+ set_load_weight+0x238/0x2b0 kernel/sched/core.c:1585
+ __setscheduler_params kernel/sched/syscalls.c:259 [inline]
+ __sched_setscheduler+0x253e/0x2ef0 kernel/sched/syscalls.c:776
+ _sched_setscheduler kernel/sched/syscalls.c:836 [inline]
+ sched_setscheduler kernel/sched/syscalls.c:853 [inline]
+ do_sched_setscheduler+0x313/0x510 kernel/sched/syscalls.c:958
+ __do_sys_sched_setscheduler kernel/sched/syscalls.c:1031 [inline]
+ __se_sys_sched_setscheduler kernel/sched/syscalls.c:1026 [inline]
+ __x64_sys_sched_setscheduler+0x9c/0x120 kernel/sched/syscalls.c:1026
+ x64_sys_call+0x3237/0x3350 arch/x86/include/generated/asm/syscalls_64.h:145
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Local variable lw created at:
+ set_load_weight+0x48/0x2b0 kernel/sched/core.c:1568
+ __setscheduler_params kernel/sched/syscalls.c:259 [inline]
+ __sched_setscheduler+0x253e/0x2ef0 kernel/sched/syscalls.c:776
+
+Bytes 672-675 of 12292 are uninitialized
+Memory access of size 12292 starts at ffff88811e114000
+Data copied to user address 000055558a249740
+
+CPU: 1 UID: 0 PID: 6124 Comm: syz-executor376 Not tainted syzkaller #0 PREEMPT(lazy) 
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
+=====================================================
+
+
 ---
-Exercised the battery info getter with positive, zero and negative
-temperatures, the missing-property sentinels and a voltage property.
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-Found by code inspection with Coevon. Codex assisted with the fix,
-regression tests and write-up. Tested in QEMU on x86_64 and i386
-with local KUnit tests. No hardware test.
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
- drivers/power/supply/power_supply_core.c | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
-diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/power_supply_core.c
-index 4e8657f06..fcd11833b 100644
---- a/drivers/power/supply/power_supply_core.c
-+++ b/drivers/power/supply/power_supply_core.c
-@@ -10,6 +10,7 @@
-  */
- 
- #include <linux/cleanup.h>
-+#include <linux/overflow.h>
- #include <linux/module.h>
- #include <linux/types.h>
- #include <linux/init.h>
-@@ -1109,25 +1110,30 @@ int power_supply_battery_info_get_prop(struct power_supply_battery_info *info,
- 		return 0;
- 	case POWER_SUPPLY_PROP_TEMP_AMBIENT_ALERT_MIN:
- 		val->intval = info->temp_ambient_alert_min;
--		return 0;
-+		break;
- 	case POWER_SUPPLY_PROP_TEMP_AMBIENT_ALERT_MAX:
- 		val->intval = info->temp_ambient_alert_max;
--		return 0;
-+		break;
- 	case POWER_SUPPLY_PROP_TEMP_ALERT_MIN:
- 		val->intval = info->temp_alert_min;
--		return 0;
-+		break;
- 	case POWER_SUPPLY_PROP_TEMP_ALERT_MAX:
- 		val->intval = info->temp_alert_max;
--		return 0;
-+		break;
- 	case POWER_SUPPLY_PROP_TEMP_MIN:
- 		val->intval = info->temp_min;
--		return 0;
-+		break;
- 	case POWER_SUPPLY_PROP_TEMP_MAX:
- 		val->intval = info->temp_max;
--		return 0;
-+		break;
- 	default:
- 		return -EINVAL;
- 	}
-+
-+	if (check_mul_overflow(val->intval, 10, &val->intval))
-+		return -ERANGE;
-+
-+	return 0;
- }
- EXPORT_SYMBOL_GPL(power_supply_battery_info_get_prop);
- 
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
