@@ -1,82 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798736216;
-	b=xgwXZdnST+IF5qEe4pNEgy2I7LR/ik/i+GxaJF/7ym1i/rNVwdpsl09AYR/Um/w+WL5E
-	 Qy0dtn0a/sXfZrJtVToQPUFaUIJEc0JHWt47hwfjFDJrPqPo8/rEj/v9fdUcM8GQAjMJQ
-	 mfLAmzFOiQp8cAM7/pZ3DsKCjAfZ+AqcMiOM4z7NLIf4AKydQvhAvb12jv6YC4FVEm8dZ
-	 B4X0h3pGFEr7MXYyByZPPcASjYtjL85HEkgJXgEh2+5Z4Ah8wvdRHpIjWlHULmDY0bWtY
-	 HoKxnt6/ltb2JNh/215zWS6VU397qSlHRFG9r8neuZq2hLe/zgiIj03JvQ21SS4h2Bw==
+	t=1798736372;
+	b=XuAwG0okE/GMKeuO6d4RMMDZA6xVhPYmC3nYiH57Xz2pEeaJfUNLf9rPMx4ihLtyo34b
+	 4rGwiMNwUz+hMcdji5Vctizj6PiKFR+8hrOUa5AJl5BGWOx7+9ZJHVPnK3JSApUJzla7w
+	 DyilIzdeWdqLGQkZYB5dDghOBgLEL7x0JkxnU26a+/VLZONYbBA3DDJOVH06czoAIkQAt
+	 Y3/7JcAToujSb9r1RFPwtzDHtQs08/YYMDQDRf+r1Aex8Gzso59zcbFrtBRZ1iALyZpFc
+	 eT9c/2UJWWvXIJ8K5EUfdldKJg4ij+/bL8tY1OHydNgvHWcAiDs0f2Xd5+z7eSdJ9sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798736216;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=XPEI6aVhBTQ6lSH2aj6Ku00SJYC8wcfX0WJ9Pz5DlSU=;
-	b=PJZ0R4tQvGfbiDybMFSlULulC/xDn1gdzQZJDYABlPP2ZFixQhXDDWZceEbXaihpj8j9
-	 +jcP7bRoF3DB+LsAE88xcfd+EHYbLh0YYC8C3fkc3RGQ6Vg+wKdpaxLxxgVhJgsGDpPkx
-	 TzHb83UuwSHDGREczpMlIZHHpaNQBhNkKPEnRn82z4TTTbPTUsbVe2OgPQg/Srg19cH+P
-	 fxmOx0RBzCUoagVEaxkXKZ9opBLTf5fAuPpOlWVt2Dk6N3D4IeytYRsOhhqS5hgcswecg
-	 MA7amFqQpSUXqGwZeafvy0yGamYVi6lUUlxGaEul+LGBE1KbwqU3QnQe7mn3EdZSkHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798736372;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Cc:To:From:Subject:References:
+	 In-Reply-To;
+	bh=6xeYxqH6x7PxK2u9DlCHN8qdnhEiKDM4MMzhbEQPhf4=;
+	b=dl8IpRoTC2K14gROi2FpARQWXIFSZVDxB8vRAhRYrTnAC+CIOI7aKD2ZuuPXb7aTNzGA
+	 VnTlxpd+6DjlyqnNfCRpw2pU+WTTP6ddFmd+OwMNXp4izRsWYtpvTVAw5iFANj4gERrAd
+	 UL/QDI6vWNDbEFoMPw4yYxaBI28wabYltBlwC8KYLlGEhX+7wTsxbax29MnuchSZMOj3r
+	 FwyKQVhkR2Cd9KICTawe/qZUo91d+8Z0sOSAEQQ33zMNYX2p6nrbY9Bj2yNCB++UvGz5V
+	 /UGKZksB2430rVyjSppvjZOuoG8WD9TtdmFnxv5ZMPcLf6gr0DgW+AfFu5/UYHa+8LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BwGCJ1IL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4LHLSlf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4283D606A683;
-	Thu, 31 Dec 2026 16:56:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E5DA606A31F;
+	Thu, 31 Dec 2026 16:59:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BwGCJ1IL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 170231F000C4;
-	Thu, 31 Dec 2026 16:56:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W4LHLSlf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B17E1F000C4;
+	Thu, 31 Dec 2026 16:59:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798736216;
-	bh=XPEI6aVhBTQ6lSH2aj6Ku00SJYC8wcfX0WJ9Pz5DlSU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=BwGCJ1ILqhqCfi/VCaiGq4JN8kJjd2xlBcdZCVHg70F+G3Q8PyMS12mGWckUHt4uH
-	 1JGxS6fh9uO+1J35WQhfIKOuvDtWCaDNnUvz+NWtDhJfLaQJWKD5522Y6eJG7LMcNK
-	 72mLUQWoGkLjZJaV2k4xP1YZJljf1YoihObER+BNrOysy61XI+KMFM+otGlnhPj3p6
-	 Pop8nCpyNLwzu+OmN9+U306Q0sMfmR4g+0Lry7OT4oahVRr7D9+318oLrTCprn8+Tg
-	 a2+b7mK2Pwrs5EIa5X5MNwy/snF/FccY/FH+EDAjD+6SvXTbebGSe+3miZpy0gxseG
-	 5aEqTCKgc3gOg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xjJSP-0000000GjNy-2qY2;
-	Thu, 31 Dec 2026 16:56:53 +0000
-Date: Thu, 31 Dec 2026 16:59:09 +0000
-Message-ID: <87mrplfkte.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Jia He <justin.he@arm.com>
-Cc: Oliver Upton <oupton@kernel.org>,
-	nd@arm.com,
-	WeiLin.Chang@arm.com,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] KVM: selftests: arm64: Test nested GICv3 ELRSR/EISR/MISR emulation
-In-Reply-To: <20261228020945.1175235-3-justin.he@arm.com>
-References: <20261228020945.1175235-1-justin.he@arm.com>
-	<20261228020945.1175235-3-justin.he@arm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	s=k20260515; t=1798736372;
+	bh=6xeYxqH6x7PxK2u9DlCHN8qdnhEiKDM4MMzhbEQPhf4=;
+	h=Date:Cc:To:From:Subject:References:In-Reply-To;
+	b=W4LHLSlfR1NLqxOcGKQd+BPYPl9mn7SYuir4lfASLQ1nhy70+WUHu8cZQGqto9pDe
+	 j3DIPksINqjD3RmJY8iNt9qKEqcXL41YmV7v7WAgDtMJsCxvbJbbEpAz9RMs04PQPb
+	 p1FjJOcNJmaHW4+dws5COD7sZcbxRThdpq0KjjNdFmGMa3JnMgfIXtqkXjvW25yVcX
+	 WGCYAz9hsXzJLAnm4qVvo6cZtOJ+9HTe3BkFkLbW3kinvELEnrS3WabeZLYMlOC59g
+	 FUizbvaGfBnoLr/7ZmCwXL8tv+9z98aPxXXact68hOiTzR7SmAn3l20Uf/oKZtJICx
+	 vlyNVGtREH4RA==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,73 +48,66 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, nd@arm.com, WeiLin.Chang@arm.com, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 31 Dec 2026 17:59:27 +0100
+Message-Id: <DNZ2TRGD4JKN.1428FDBJNSGSX@kernel.org>
+Cc: "Matthew Brost" <matthew.brost@intel.com>,
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ "Alice Ryhl" <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>,
+ "Simona Vetter" <simona@ffwll.ch>, "Miguel Ojeda" <ojeda@kernel.org>,
+ "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
+ <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Trevor
+ Gross" <tmgross@umich.edu>, "Tamir Duberstein" <tamird@kernel.org>,
+ "Alexandre Courbot" <acourbot@nvidia.com>, =?utf-8?q?Onur_=C3=96zkan?=
+ <work@onurozkan.dev>, <dri-devel@lists.freedesktop.org>,
+ <rust-for-linux@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "Matthew
+ Leach" <matthew.leach@collabora.com>, "Deborah Brouwer"
+ <deborah.brouwer@collabora.com>
+To: "Daniel Almeida" <daniel.almeida@collabora.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+Subject: Re: [PATCH] rust: drm: gpuvm: store the driver data in
+ UniqueRefGpuVm
+References: <20261126-gpuvm-data-in-handle-v1-1-47b1e9928f20@collabora.com>
+In-Reply-To: <20261126-gpuvm-data-in-handle-v1-1-47b1e9928f20@collabora.com>
 
-On Mon, 28 Dec 2026 02:09:45 +0000,
-Jia He <justin.he@arm.com> wrote:
-> 
-> Test how KVM reports invalid LRs with a pending EOI. They must appear
-> in ICH_EISR_EL2 and stay out of ICH_ELRSR_EL2 without counting as
-> valid interrupts for underflow.
-> 
-> Each LR gets its own SPI vINTID in [32, 47]. When HW is set, LR bit 41
-> is pINTID[9] instead of EOI, so testing HW=1 with bit 41 clear and set
-> uses two SPI ranges: [32, 47] and [544, 559]. Configure the vGICv3 with
-> 576 interrupts to cover 559 while meeting the 32-interrupt alignment
-> requirement.
-> 
-> Signed-off-by: Jia He <justin.he@arm.com>
-> ---
->  tools/testing/selftests/kvm/Makefile.kvm      |   1 +
->  .../selftests/kvm/arm64/vgic_v3_nested_mi.c   | 251 ++++++++++++++++++
->  2 files changed, 252 insertions(+)
->  create mode 100644 tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
-> 
-> diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-> index 283c59d7649c..194c31363cc9 100644
-> --- a/tools/testing/selftests/kvm/Makefile.kvm
-> +++ b/tools/testing/selftests/kvm/Makefile.kvm
-> @@ -198,6 +198,7 @@ TEST_GEN_PROGS_arm64 += arm64/vgic_init
->  TEST_GEN_PROGS_arm64 += arm64/vgic_irq
->  TEST_GEN_PROGS_arm64 += arm64/vgic_its_save
->  TEST_GEN_PROGS_arm64 += arm64/vgic_lpi_stress
-> +TEST_GEN_PROGS_arm64 += arm64/vgic_v3_nested_mi
->  TEST_GEN_PROGS_arm64 += arm64/vgic_v5
->  TEST_GEN_PROGS_arm64 += arm64/vpmu_counter_access
->  TEST_GEN_PROGS_arm64 += arm64/no-vgic
-> diff --git a/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c b/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
-> new file mode 100644
-> index 000000000000..47f99cd44bbf
-> --- /dev/null
-> +++ b/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
-> @@ -0,0 +1,251 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/* Check nested GICv3 list register and maintenance interrupt status. */
-> +#include "kvm_util.h"
-> +#include "gic.h"
-> +#include "processor.h"
-> +#include "test_util.h"
-> +#include "ucall.h"
-> +#include "vgic.h"
-> +
-> +#include <asm/sysreg.h>
-> +#include <linux/bitfield.h>
-> +#include <linux/bits.h>
-> +
-> +#define MAX_LRS			16
-> +#define HCR_IE_MASK		GENMASK_ULL(7, 1)
+On Thu Nov 26, 2026 at 9:44 PM CET, Daniel Almeida wrote:
+> GpuVm<T> keeps the driver data in an UnsafeCell<T> inside the
+> refcounted allocation, and UniqueRefGpuVm hands it out through unsafe
+> accessors. Only UniqueRefGpuVm accesses the data, so it does not need
+> to live in the shared allocation.
+>
+> Move the data into UniqueRefGpuVm, which turns data() and data_mut()
+> into plain field accesses. GpuVm<T> keeps a PhantomData<*mut T> so that
+> it stays invariant in T without the UnsafeCell.
+>
+> The data is now dropped with UniqueRefGpuVm rather than when the last
+> reference to the GpuVm goes away, and UniqueRefGpuVm is Unpin only if T
+> is.
+>
+> Suggested-by: Matthew Leach <matthew.leach@collabora.com>
 
-nit: it'd be (again) far more readable to build this mask by ORing the
-individual enable bits. Other than that:
+Please add a corresponding Link: tag if available.
 
-Acked-by: Marc Zyngier <maz@kernel.org>
+>  #[pin_data]
+>  pub struct GpuVm<T: DriverGpuVm> {
+>      #[pin]
+>      vm: Opaque<bindings::drm_gpuvm>,
+> -    /// Accessed only through the [`UniqueRefGpuVm`] reference.
+> -    data: UnsafeCell<T>,
+> +    _invariant: PhantomData<*mut T>,
 
-	M.
+Can't we use PhantomData<fn(T) -> T> for this? I generally prefer this as i=
+t
+doesn't suppress autimatic Send and Sync implementations.
 
--- 
-Jazz isn't dead. It just smells funny.
+I think it would also make sense to add a PhantomInvariant type, as this is=
+ a
+repeating pattern.
+
+Please also add a brief comment why we have to require invariance.
+
+Thanks,
+Danilo
