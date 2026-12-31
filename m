@@ -1,79 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798725433;
-	b=4ZU04bC8IrIqw5t5zJY/EJXXMkilfn47XaPGLcKe12slD4H2IkCo9EMGx1u+PQoL40mD
-	 nCB846OGGM8Kckd7J//s/QmGmmPROpyeBTfSZFGtj1e5S8iLwGq+2qyUqFShtFlSSH8ba
-	 tlzUzcyYENbON6eWRdczdv74mZjN8CJ10txx5g2xQgdIpsTDrzjxoEcVhln1UeI/OhKB8
-	 0dvodl/Ytn4NuHDaAIpgUFEhCkUMi3DQ5Lhnx47adyPVBP/UyeQPo6SziKd3Ri+3xhzYG
-	 yiowwVXmsgH/xfRbo88P1OHIcrOx7wRpGPzf1HB/+wuC5nVLepd4ZRTkCgWQVFfJlIw==
+	t=1798725546;
+	b=0IfERxe5dp4R+T3NSS0cflxX8ZHqI2KLGMDBrlIKsjsGpK/h8QYeCNfujXqpu800ffg4
+	 0ZZAoyc/WmqWCm4v5aYlmHJHxJOLB2ayAZLKwV8rMs6NlMsZRm86AVHX/f5WHy31FKP7E
+	 DSCqQMsOA+QkvZnZ2k6PXTjsvzXnngB0JVQ86gWLXVGDVI+A1Scjpe1EJoaxMFiK/FyW1
+	 iw3oypjeD+LYNr/kZ5//aUvpybiR81BHqV5UvULZccfO+BV/qNQNAcw4eWYtkPW85z3m4
+	 6eaWDHPCdt330pDNzl/Vw9ahFpyTYwFiBHh+ESIskTA5/sCbpdtoLKB1YSWF4IjYn4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798725433;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=6PaWQxysyt//i7tx2GI5JFKq/wJZRixCK0suz0ARWqQ=;
-	b=qb1SfcdJG9Q/gzEDsnoqi164t6XkKI36+Y/SiGb2AWgW0SlyIhxBxbyueBz5g+KaAXlr
-	 N1gxaUHdzgTcub3ziPlJT3PMtoabXtFMNw2zv4P5d7pAhjKHs2rlluVt7RkYmSbzHkmUN
-	 1DaxjV3ZHKx2afq7z2Ff5VSzZFEgxH6rPaWX9BIVgnOCXv2s1+fr/3jhJmvZKh2lSmEJB
-	 aWBpCBd+esTbDs9HEYMVMi5xH5dRMOMvHvhXIAb5Z1Ssjy6w1UXGi2yW2zMTVtV7olr6+
-	 yj1A9LjJPsaFh3COuDONK4poFVV1teawCV+Wm/BzNTqe3zlxCbp18GlYScqAVfgVC0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798725546;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=ZQEqN87lJBFBxQPjXVcY0mPo0mzAglJSXyKLgUr/RIM=;
+	b=23I2DvO3v8m9W3J0xtuYIcwEduAb1HcwSrsPhdoW6LZAdi3lfYVBYFwwQExlzy5QbhA0
+	 1D6uJ6sHpmAETWtlcaMhOvxNzE7eXwVYFS7xl/B90yBsOD8q5toBEMDBJirySGkZZ3y7g
+	 8f/lMmZ2RriwdPRelyP/sFuzALpTz8AIJxh1Cy8YA/6cF/GNViW3kq86ZRhEHnjcppPOm
+	 TJ6hpSdEjaXrQZOwgo0a/Czx5qFQ/axqw05T3GiDrWH6WCxL1OBkEKyHBixZwSw74Xvwi
+	 oTUZjgO9bv6e8Q943DVBX0EQC8qTbsm4GQsyc8lG4PwIvT4aM6XKdCfR8Z5DfFjJz2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Y9gpx5fa;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=UziuZBye;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (unknown [213.167.242.64])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D8B9606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 13:57:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D8B9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2370C606A683;
+	Thu, 31 Dec 2026 13:59:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2370C606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Y9gpx5fa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798725433; x=1830261433;
-  h=date:from:to:cc:subject:message-id;
-  bh=EzRQUyzfXXoDJIql22GUredfQKr2YYf8DBkHvcFP76k=;
-  b=Y9gpx5faoZQhOHZesBabwLNtBwTrjJgMbl/sCxU+B1EtzCjjBRao5jOl
-   EIKkE++v92Sy7YHd+yBtkYO3ixuvBMuxYZ6dc9a4p/VsArZbDZ+hAv9o5
-   IssnXAHUyt6GjA66bwTOUJm3WJAbpwmfpFq0RkomILPQBSnvfjQZjo+oR
-   MNLnuOzpsQBZIvcnRZ1aQ/AeQgi2ucwvZNaw9dsR7Cj0HZDjCxt8qPYkE
-   NYi5k709WfPUSavT9fzv9nUBqTvfP6GR/gUcjOkRubOeu6DB9TzNKB8kN
-   Pv4SZ4VibAWubG0JFbVYTGnjgPig30dOpL2Yuyutsjv0fNpQyuHVIRpX6
-   w==;
-X-CSE-ConnectionGUID: QEL0JalTTGmKRawBBD01XQ==
-X-CSE-MsgGUID: z8GXfN1RSIWZ7mtpB/LkVA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="1279200"
-X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="1279200"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 05:57:13 -0800
-X-CSE-ConnectionGUID: 1DWQMHgHQZCCT7teggpDcg==
-X-CSE-MsgGUID: waxIg8XmQ+O57XVXvwbcJw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,138,1794902400"; 
-   d="scan'208";a="22648651"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa011.fm.intel.com with ESMTP; 31 Dec 2026 05:57:11 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjGeS-000000000Sv-1fxB;
-	Thu, 31 Dec 2026 13:57:08 +0000
-Date: Thu, 31 Dec 2026 14:57:03 +0100
-From: kernel test robot <lkp@intel.com>
-To: Yu Kuai <yukuai@fnnas.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Jens Axboe <axboe@kernel.dk>, Nilay Shroff <nilay@linux.ibm.com>,
- Ming Lei <ming.lei@redhat.com>, Hannes Reinecke <hare@suse.de>
-Subject: block/blk-mq-debugfs.c:615:1-20: debugfs_create_files()
- asserts &q->debugfs_mutex is held but lacks __must_hold(&q->debugfs_mutex) or
- __must_hold_shared(&q->debugfs_mutex)
-Message-ID: <20261231145431.aQf1qg6G-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=UziuZBye
+Received: from killaraus.ideasonboard.com (81-175-209-152.bb.dnainternet.fi [81.175.209.152])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id E180F2072;
+	Thu, 31 Dec 2026 14:55:53 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1798725354;
+	bh=EXIcXnyrOadcd+YdMbmbLvJ0WefozSVesNFLvMZ3/sk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=UziuZByeGjubpnnMrHn305gjOaim8HhR5aZu+I/5ETkbuBos05YZrRMuhBLSOea5+
+	 rW62l2uUsi0Wv3Ttw723n8PAy+nRgY5onFEEl4/iuXEIplFHBCtAezWOm04/6bt3ra
+	 6tiLnV87D3HLtSysFyU1dR81ZQgonDlFK7djlVHI=
+Date: Thu, 31 Dec 2026 15:58:53 +0200
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+Cc: Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	linux-media@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH v7 3/6] media: imx8-isi: Select MSB-aligned RAW input
+ from pixel link on i.MX95
+Message-ID: <20261231135853.GD1950581@killaraus.ideasonboard.com>
+References: <20261218-isi_imx952_v6-v7-0-f745c3c4864d@oss.nxp.com>
+ <20261218-isi_imx952_v6-v7-3-f745c3c4864d@oss.nxp.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,57 +69,82 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261218-isi_imx952_v6-v7-3-f745c3c4864d@oss.nxp.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   f69035c81d74357401522b7e4275fa6d7f482a85
-commit: 65d466b6298470ce21ab21ebfdb51309d515737d blk-mq-debugfs: warn about possible deadlock
-date:   11 months ago
-config: arm64-randconfig-r2105-20261230 (https://download.01.org/0day-ci/archive/20261231/20261231145431.aQf1qg6G-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
+On Fri, Dec 18, 2026 at 10:00:49AM +0800, Guoniu Zhou wrote:
+> The ISI receives RAW data from the Pixel Link, whose alignment is
+> determined by the SoC integration. Before i.MX93, the Pixel Link
+> provides LSB-aligned RAW data to the ISI. Starting with i.MX93, both
+> LSB and MSB alignment are supported and can be selected via
+> CHNL_CTRL_RAW_IN_MSB_ALIGN, with the default keeping LSB alignment
+> for backward compatibility.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 65d466b62984 ("blk-mq-debugfs: warn about possible deadlock")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261231145431.aQf1qg6G-lkp@intel.com/
+As far as I understand, the CHNL_CTRL_RAW_IN_MSB_ALIGN bit informs the
+ISI about the input alignment. It doesn't change how the source of the
+data aligns it. Is that right ? If so, the above text is a bit
+misleading, as setting CHNL_CTRL_RAW_IN_MSB_ALIGN then just wouldn't
+work on i.MX93.
 
-cocci warnings: (new ones prefixed by >>)
->> block/blk-mq-debugfs.c:615:1-20: debugfs_create_files() asserts &q->debugfs_mutex is held but lacks __must_hold(&q->debugfs_mutex) or __must_hold_shared(&q->debugfs_mutex)
-   block/blk-mq-debugfs.c:717:1-20: blk_mq_debugfs_register_sched() asserts &q->debugfs_mutex is held but lacks __must_hold(&q->debugfs_mutex) or __must_hold_shared(&q->debugfs_mutex); check prototype
-   block/blk-mq-debugfs.c:736:1-20: blk_mq_debugfs_unregister_sched() asserts &q->debugfs_mutex is held but lacks __must_hold(&q->debugfs_mutex) or __must_hold_shared(&q->debugfs_mutex); check prototype
-   block/blk-mq-debugfs.c:776:1-20: blk_mq_debugfs_register_rq_qos() asserts &q->debugfs_mutex is held but lacks __must_hold(&q->debugfs_mutex) or __must_hold_shared(&q->debugfs_mutex); check prototype
-   block/blk-mq-debugfs.c:793:1-20: blk_mq_debugfs_register_sched_hctx() asserts &q->debugfs_mutex is held but lacks __must_hold(&q->debugfs_mutex) or __must_hold_shared(&q->debugfs_mutex); check prototype
-   block/blk-mq-debugfs.c:814:1-20: blk_mq_debugfs_unregister_sched_hctx() asserts &hctx->queue->debugfs_mutex is held but lacks __must_hold(&hctx->queue->debugfs_mutex) or __must_hold_shared(&hctx->queue->debugfs_mutex); check prototype
+I can't test the ISI on i.MX93 as I don't have access to a test
+platform.
 
-vim +615 block/blk-mq-debugfs.c
-
-   610	
-   611	static void debugfs_create_files(struct request_queue *q, struct dentry *parent,
-   612					 void *data,
-   613					 const struct blk_mq_debugfs_attr *attr)
-   614	{
- > 615		lockdep_assert_held(&q->debugfs_mutex);
-   616		/*
-   617		 * Creating new debugfs entries with queue freezed has the risk of
-   618		 * deadlock.
-   619		 */
-   620		WARN_ON_ONCE(q->mq_freeze_depth != 0);
-   621		/*
-   622		 * debugfs_mutex should not be nested under other locks that can be
-   623		 * grabbed while queue is frozen.
-   624		 */
-   625		lockdep_assert_not_held(&q->elevator_lock);
-   626		lockdep_assert_not_held(&q->rq_qos_mutex);
-   627	
-   628		if (IS_ERR_OR_NULL(parent))
-   629			return;
-   630	
-   631		for (; attr->name; attr++)
-   632			debugfs_create_file_aux(attr->name, attr->mode, parent,
-   633					    (void *)attr, data, &blk_mq_debugfs_fops);
-   634	}
-   635	
+> From i.MX95 onwards, the CSI formatter
+> replaces the gasket and only provides MSB-aligned RAW data.
+> 
+> Set CHNL_CTRL_RAW_IN_MSB_ALIGN on i.MX95 so the ISI selects RAW
+> samples from the high bits of the Pixel Link bus.
+> 
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+> ---
+> Changes in v6:
+> - Move this patch after the i.MX95 RAW format exclusion patch (Laurent).
+> - Drop the isi_raw_in_msb() helper and inline the platform check (Laurent).
+> - Shorten the code comment (Laurent).
+> 
+> Changes in v4:
+> - New patch
+> ---
+>  drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c   | 8 ++++++++
+>  drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h | 1 +
+>  2 files changed, 9 insertions(+)
+> 
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
+> index 8a4f980124cf..ddaf9b452663 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
+> @@ -357,6 +357,14 @@ static void mxc_isi_channel_set_control(struct mxc_isi_pipe *pipe,
+>  			val |= CHNL_CTRL_VC_ID_1(vc >> 2);
+>  	}
+>  
+> +	/*
+> +	 * Starting on i.MX95, the ISI gasket is replaced by a Pixel Formatter
+> +	 * that unconditionally aligns data to the MSB. Configure the ISI to
+> +	 * select MSB-aligned data.
+> +	 */
+> +	if (pipe->isi->pdata->model == MXC_ISI_IMX95)
+> +		val |= CHNL_CTRL_RAW_IN_MSB_ALIGN;
+> +
+>  	mxc_isi_write(pipe, CHNL_CTRL, val);
+>  
+>  	mutex_unlock(&pipe->lock);
+> diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
+> index 08a70147cd47..17a7cc108f95 100644
+> --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
+> +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
+> @@ -20,6 +20,7 @@
+>  #define CHNL_CTRL_CHAIN_BUF_NO_CHAIN				0
+>  #define CHNL_CTRL_CHAIN_BUF_2_CHAIN				1
+>  #define CHNL_CTRL_SW_RST					BIT(24)
+> +#define CHNL_CTRL_RAW_IN_MSB_ALIGN				BIT(22)	/* i.MX{91,93,95} */
+>  /*
+>   * CHNL_CTRL_BLANK_PXL: i.MX8{QM,QXP} only
+>   * CHNL_CTRL_VC_ID_1, CHNL_CTRL_VC_ID_1_MASK: i.MX95 only
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Regards,
+
+Laurent Pinchart
