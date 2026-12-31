@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798739405;
-	b=z4K8DWqbK7Kd4y+WLJByUFteGlfYfJbUAIWGDN8PHgsvEYcMZ5d/hQEg5QN6mEivRVah
-	 ibHUJ5z2hvYC7kDz1Ggjl5oqWEd4NxqP8R8nOwYTRillFbGYBS6vcojcQl3nng4kulKYd
-	 +tu5LM57rG3EHs1r4n9MjI6pYcFa+TA6K2ZeNR2Bsp8Az7iE/R7OSUeYh4JUG1Wb8gXBt
-	 suusOiidykWv7Za1SocBHiTCU6+c0mc3ytRLyXyggl/Ceti7+a+Jxa3mRbXqEMU+9m+Pq
-	 kCaEo3gSkYRYr/4fICWE1BMl+GkZeaCrw1f9BEYV79xqIDpdVjO0R5sM7w3Cs4niWpA==
+	t=1798739640;
+	b=ul4tKjG7mZHqq1xDtwyuOkwMUAfjdslPfEaWFeyBxnSEPpPJbTtMalXkS9yQrMSIvVP4
+	 /ojLdgMO1JPdbGTjEe8mNRQryv3CPUjZPsIPRfmq/sPftEq921+z33coB1kaXTtNo8ZBA
+	 V9Rb1kmIKjxKp8RuVpAb0g4XfmDDNlJRhoy3c+7sTQX92bHYF85OL8j20aKNvPU2mZPr6
+	 fS7Ts3xLZvyVzXnlgWfEDb+q3XWWIkV6pJHwfSMDh4e7SeABu2tgOXYJKlQs7viuXgseT
+	 5JhvMzA+DbZXVxonbelgw8tmIcpe05w3vPhDyowl9Pnjp5f2pGNhVdMn3ihLZ6/4zWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798739405;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=bsQULt4AO+7MwnCfQhsHnu4aw8xczwbR7Wr8RC/FmAc=;
-	b=TYzW2a/pMY86rHXi6dDKC/R0W9BQGTCAL9Bvoqb7Thb4h3EMAMpu5GIeUz4a1QrODyTP
-	 uSguVP70gS041HIlv60qhZUZzVAt138S0L/N384fOtUMb71n5kbaEhSbSe+fGsC2Vw92O
-	 KSl3CrcaOey8c6WfGEgm/5cIRTvifhDbd5v6VLGXAdN7a+N17n9KnoRHMXFaE7VatMmjr
-	 iQNN83Qa4w/WKAjRvnIMcnxOntkfryxbokFLUpLnQBzqyvUVwn1OWN4aYJLP/mT6i1bUd
-	 VtX9ynK7+D4ImLyeq67ebMLcTsFQsHBQESAzB+/WZkVB1blPVNZxpYtkLVc5XgPLs5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798739640;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Ci9TyvcuqU8gb/aYij9zT/KslvRY29laDdoHE4db5DU=;
+	b=cc6ll6yoLYhta7f21bQCFD+at6dtBL3Xrjff6Oq0/RXnWHVhGlmPQKyYMDomGGlTVqFL
+	 Fp4n3v+68yMQyWK/drs4zkm2x+pIrILx2MjIwv71A+yNa4HLZdP/Brj4Hq7yN3irZg7Kq
+	 hDiSKhHNCFU7qCECalK7JV+DSzNc0wDa0tdRVgLJSw9knd8il05I/8QRjCc1n82vFNEem
+	 VJxjWRw/9X9hhTp66h/iPu8EaY4PfZp5SoxVKBDETIL2pgXCXBjXEES1vfFSJASolcsxN
+	 fG5yGKigDPgwQ8dJy7T2gTX7gYWQdakXGp63pTuxQjpbO0EznuCNFdGmWtFIPKt7rbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=AvurxUSW;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k68YHNqW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98C16606A683;
-	Thu, 31 Dec 2026 17:50:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98C16606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A266606A31F;
+	Thu, 31 Dec 2026 17:54:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=AvurxUSW
-Received: from [IPV6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd] (unknown [IPv6:2a02:830a:f787:8f00:8bb2:f125:24d:78cd])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id E01265340570;
-	Thu, 31 Dec 2026 18:49:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1798739393;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=bsQULt4AO+7MwnCfQhsHnu4aw8xczwbR7Wr8RC/FmAc=;
-	b=AvurxUSW4wfhlaYrx9jrj5KvByzO0w6wjTu9r2iCwdUh+eylGuQGRlEXb/jkw55IVRQQuU
-	Ql30BAQvYMwcX6TtZagXHjeP9+MHK+3NmIO9ti+H4xun8UxYfOUNW/9rwXsTSqV2+bKw9T
-	64eLPMK6UWFRBo173xBPimGJMJP+bm4=
-Message-ID: <9c54e93d-366c-4bea-814d-4a05aba092d7@ixit.cz>
-Date: Thu, 31 Dec 2026 18:49:52 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k68YHNqW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADCC51F000C4;
+	Thu, 31 Dec 2026 17:53:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798739639;
+	bh=Ci9TyvcuqU8gb/aYij9zT/KslvRY29laDdoHE4db5DU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=k68YHNqWNScxKngIbCWAw/UxinIdQzBtkT6i+085Jrv9Lwg+e78JojXQgQafuLWFZ
+	 gCnoJ8efnsLLgk/mXenfUvz7+HkOUeAdVyfLh9mMC5zN93Pwl4inhia0rntbFrsFN+
+	 BkZv8CBSk2/EEvJl+v1UjArYiDAOyNcjSeEstuFF1zlM4ILDKl0bfq3nKCeYGqL7ay
+	 qemycVfmy/NppmXTYZj4v9trN3kuH9R364IwZymU7SNs2ltyjUC4FfauU/yxDfxg4c
+	 syw0GSjrbaNUthYSLgdSk+UzDLMPIeXtXemjVjOo7NO1U/D1QQL6jdKYUECm3+Ijjm
+	 x9OcB5XBu8V9A==
+Date: Thu, 31 Dec 2026 17:53:52 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Salah Triki <salah.triki@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] iio: adc: ti_am335x_adc: check dmaengine_submit() error
+ and propagate DMA start failure
+Message-ID: <20261231175352.1e332d8a@jic23-hlaptop>
+In-Reply-To: <20261229213756.34264-1-salah.triki@gmail.com>
+References: <20261229213756.34264-1-salah.triki@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,107 +61,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net 1/2] nfc: llcp: free the SDRES TLV list if the netlink
- message allocation fails
-To: Cong Nguyen <congnt264@gmail.com>, "David S . Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>, oe-linux-nfc@lists.linux.dev,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261224140550.1456835-1-congnt264@gmail.com>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- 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
-In-Reply-To: <20261224140550.1456835-1-congnt264@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On 24/12/2026 15:05, Cong Nguyen wrote:
-> nfc_genl_llc_send_sdres() owns the SDRES TLV list it is given: on
-> success it unlinks and frees each entry, and on the nla_put_failure and
-> free_msg paths it calls nfc_llcp_free_sdp_tlv_list(). The nlmsg_new()
-> failure path returns -ENOMEM without freeing the list.
+On Tue, 29 Dec 2026 22:37:55 +0100
+Salah Triki <salah.triki@gmail.com> wrote:
+
+> Check dma_submit_error() on the cookie returned by dmaengine_submit() in
+> tiadc_start_dma() before issuing pending transfers, and check the return
+> value of dmaengine_slave_config().
 > 
-> Both callers, nfc_llcp_sdreq_timeout_work() and nfc_llcp_recv_snl(),
-> ignore the return value and pass an on-stack list of entries they have
-> already unlinked, so the entries and their ->tlv buffers are leaked.
+> Propagate tiadc_start_dma() errors from tiadc_buffer_postenable() and
+> reset buffer_en_ch_steps and total_ch_enabled so adc_dev is not left in an
+> inconsistent state when DMA setup fails.
 > 
-> Free the list on that path as well, like the other error exits of the
-> function.
-> 
-> Fixes: d9b8d8e19b07 ("NFC: llcp: Service Name Lookup netlink interface")
-> Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+> Fixes: f438b9da75eb ("drivers: iio: ti_am335x_adc: add dma support")
+> Signed-off-by: Salah Triki <salah.triki@gmail.com>
+
+https://sashiko.dev/#/patchset/20261229213756.34264-1-salah.triki%40gmail.com
+Suggests there is more to do here. If its wrong reply to say why.
+
+Thanks,
+
+Jonathan
+
+
 > ---
->   net/nfc/netlink.c | 4 +++-
->   1 file changed, 3 insertions(+), 1 deletion(-)
+>  drivers/iio/adc/ti_am335x_adc.c | 19 ++++++++++++++++---
+>  1 file changed, 16 insertions(+), 3 deletions(-)
 > 
-> diff --git a/net/nfc/netlink.c b/net/nfc/netlink.c
-> index 224bdfa2dd0d..8ee7da80eb7f 100644
-> --- a/net/nfc/netlink.c
-> +++ b/net/nfc/netlink.c
-> @@ -371,8 +371,10 @@ int nfc_genl_llc_send_sdres(struct nfc_dev *dev, struct hlist_head *sdres_list)
->   	int i;
->   
->   	msg = nlmsg_new(NLMSG_DEFAULT_SIZE, GFP_KERNEL);
-> -	if (!msg)
-> +	if (!msg) {
-> +		nfc_llcp_free_sdp_tlv_list(sdres_list);
->   		return -ENOMEM;
-
-Hello Cong,
-
-could you use goto and jump to the end of the function instead of returning here?
-
-With this change, LGTM.
-
-Thanks
-David
-
+> diff --git a/drivers/iio/adc/ti_am335x_adc.c b/drivers/iio/adc/ti_am335x_adc.c
+> index 79885f50f3d1..c296a9298827 100644
+> --- a/drivers/iio/adc/ti_am335x_adc.c
+> +++ b/drivers/iio/adc/ti_am335x_adc.c
+> @@ -232,6 +232,7 @@ static int tiadc_start_dma(struct iio_dev *indio_dev)
+>  	struct tiadc_device *adc_dev = iio_priv(indio_dev);
+>  	struct tiadc_dma *dma = &adc_dev->dma;
+>  	struct dma_async_tx_descriptor *desc;
+> +	int ret;
+>  
+>  	dma->current_period = 0; /* We start to fill period 0 */
+>  
+> @@ -250,7 +251,9 @@ static int tiadc_start_dma(struct iio_dev *indio_dev)
+>  				     (dma->fifo_thresh + 1) * sizeof(u16));
+>  
+>  	dma->conf.src_maxburst = dma->fifo_thresh + 1;
+> -	dmaengine_slave_config(dma->chan, &dma->conf);
+> +	ret = dmaengine_slave_config(dma->chan, &dma->conf);
+> +	if (ret)
+> +		return ret;
+>  
+>  	desc = dmaengine_prep_dma_cyclic(dma->chan, dma->addr,
+>  					 dma->period_size * 2,
+> @@ -262,6 +265,9 @@ static int tiadc_start_dma(struct iio_dev *indio_dev)
+>  	dmaengine_desc_set_callback(desc, tiadc_dma_rx_complete, NULL, indio_dev);
+>  
+>  	dma->cookie = dmaengine_submit(desc);
+> +	ret = dma_submit_error(dma->cookie);
+> +	if (ret)
+> +		return ret;
+>  
+>  	dma_async_issue_pending(dma->chan);
+>  
+> @@ -301,6 +307,7 @@ static int tiadc_buffer_postenable(struct iio_dev *indio_dev)
+>  	unsigned int irq_enable;
+>  	unsigned int enb = 0;
+>  	u8 bit;
+> +	int ret;
+>  
+>  	tiadc_step_config(indio_dev);
+>  	for_each_set_bit(bit, indio_dev->active_scan_mask, adc_dev->channels) {
+> @@ -309,8 +316,14 @@ static int tiadc_buffer_postenable(struct iio_dev *indio_dev)
+>  	}
+>  	adc_dev->buffer_en_ch_steps = enb;
+>  
+> -	if (dma->chan)
+> -		tiadc_start_dma(indio_dev);
+> +	if (dma->chan) {
+> +		ret = tiadc_start_dma(indio_dev);
+> +		if (ret) {
+> +			adc_dev->buffer_en_ch_steps = 0;
+> +			adc_dev->total_ch_enabled = 0;
+> +			return ret;
+> +		}
 > +	}
->   
->   	hdr = genlmsg_put(msg, 0, 0, &nfc_genl_family, 0,
->   			  NFC_EVENT_LLC_SDRES);
+>  
+>  	am335x_tsc_se_set_cache(adc_dev->mfd_tscadc, enb);
+>  
 
