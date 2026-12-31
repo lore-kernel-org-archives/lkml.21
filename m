@@ -1,48 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.226.244.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798713646;
-	b=q9OEF/eAe6TyWowPi3/801zJEY0wGA6Ro47grhyhcn345bl2nvasiAUvXep904BoU7Al
-	 Rz2Y3IbWwCkoffwwLf3LRe9yZ3gv4LZztBba2b7O6AwHL+88g57kljooZ6twuS2qY2kYH
-	 guEalT2urJOHbAxs5EjRpERNkMs2RGOP8+k7VKAG+FqyyEI24lb6HVoxWMWv9xRp16uxo
-	 wfOIjnI6SQ0aRldVoVgkmUqXthvzXwwQr/H/04Lsfv+Mw5AO+/5SKX5096hocGfT4i/SD
-	 odlfSjtguIPY/gTFYc+yNJDRYV+IjsAfq4olvHm6+CS7vGgBA+935BkdvdZGwiHV5XQ==
+	t=1798713687;
+	b=YU2DIQ8yAvNn5HTAPvWypXusQP5BUJZ0EHKencuFDpMXoeyBq4fH9x0DXUm5JURre20U
+	 /GyQSX+OYeLNQmf8+WYejYW6ptEy3ykoibSbvNSceRp6PfR9Fq7p9FNV05I5AaQi7rmfZ
+	 EyXhGZQY356tpafhQNeb+7621P1iD6Yons448iUESQXzZ61G3kofHZaENI9dZyJr2wjCe
+	 zUX5meOUtMlpZlAc0wmuWjNQhaNfwCDSO7Jo6bCyXe1x4o8RZo6Z2OJgYZd6YicOMNt37
+	 dUP3+o4nEvkLx+A5BmSmVdxWZRgOpKh+1l7AzMRRrPGkpreAkK7IHTEIqlYOA8rFw+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798713646;
-	h=DMARC-Filter:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:From:
-	 To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=pUhWShF9jIihmjgYeTmLjmUfKVBRhvGi4eHHiGFOBbw=;
-	b=OdHRrNcT/sdfm33wF7MlXDhgg3z+3nWFOUPeGDeaz6RpxSo2vV6+1NuSZN0i2tLOQzBS
-	 xCzFKL0Vqfn93CLTcOvTcB+i09sZIwCX9xtdAI4PPtsGSAwW55v6F49525U7G1MnWBr7U
-	 qklshS5ZAnvSam2bTjpLjLCX+ZX1FnSAbyAaTw6lxAL4Ffsd7yj0pDgZzbNoYnS4b5HlM
-	 0PJN1ZBPNBD5h107JfmQbbdBcfim2ltL5tWu2KPdE/URTzehZIB7VhQ1p3gxNcOZ4GQHA
-	 +cZsKxg6q9U9C4UV2+kHpnvbf/02ey4egJZhPoDCUelfo5EEOvL6qj98wc2CqnZJ+xA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798713687;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=n9000/mHK/i+ymcx5ZgL2UmITP0SurS4GYZpD9IPOX4=;
+	b=svHQORqBCjUqSDof1IJV77eO/YCoP2D/Z+uyc8wiOtwYoWAU1Im+dWd8CRH3o0m6JVzD
+	 x4wS2iW9dhbAQzIDmyOPsxFMc7J4Z1FjZyj6isq2mLm0AKoY4MU7svD7Loiemvg/X4QH6
+	 6OjeLg2eE1cCVRXYvtAlewxl5o9bRHHe4TDYg0EWjNo/PpvDH1BRca1kUg018pi27aI+h
+	 U4Fe3BNfQHZqM4rIyWTn5MoxyhzPUgYbkjOQy6/G+YnMkcrHMw6ORtkbYGaNSI00RVn8j
+	 CS0oUNfAXBmLa87CskVBAvJJFXRK65e2R1gPbD1QvEE2dTX5y2EqjWl6GzL0Lwbgmvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xiaomi.com;
-	spf=pass smtp.mailfrom=xiaomi.com;
-	arc=none smtp.remote-ip=207.226.244.123
-Received: from outboundhk.mxmail.xiaomi.com (outboundhk.mxmail.xiaomi.com [207.226.244.123])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3FAFA606A31F;
-	Thu, 31 Dec 2026 10:40:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FAFA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=xiaomi.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaomi.com
-X-CSE-ConnectionGUID: DdknvnFATRqH1S97KVgpjg==
-X-CSE-MsgGUID: sgzkanLJQkeWm++7OxX75w==
-X-IronPort-AV: E=Sophos;i="6.29,138,1794844800"; 
-   d="scan'208";a="201096034"
-From: zhaochunyang <zhaochunyang1@xiaomi.com>
-To: <baohua@kernel.org>, <stable@vger.kernel.org>
-CC: <akpm@linux-foundation.org>, <david@kernel.org>,
-	<lorenzo.stoakes@oracle.com>, <Liam.Howlett@oracle.com>, <vbabka@suse.cz>,
-	<rppt@kernel.org>, <surenb@google.com>, <mhocko@suse.com>,
-	<linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>, zhaochunyang
-	<zhaochunyang1@xiaomi.com>
-Subject: [PATCH 6.18.y] mm: recheck swap zeromap after swapcache claim
-Date: Thu, 31 Dec 2026 18:40:22 +0800
-Message-ID: <20261231104022.165067-1-zhaochunyang1@xiaomi.com>
-X-Mailer: git-send-email 2.43.0
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H++DJMd6;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABCCA606A685
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 10:41:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABCCA606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H++DJMd6
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4f1540b4945so2908837f8f.1
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 02:41:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798713685; x=1799318485; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=n9000/mHK/i+ymcx5ZgL2UmITP0SurS4GYZpD9IPOX4=;
+        b=H++DJMd6YZEaQipvY02FQx9E+gErTI5mFwis1F+qEFUwq4XayfQa0Uh6nn+Z7da4QZ
+         Y5z/ZThVhexcJCyiF6KUtH6AAhWEDz8ozraz4Fq4udqpEcWBRq0jCzDDr25wwu8kCXob
+         MWdZJ5DBTlChErMp6PLSuBh/pDCeLbpk+r4uh4B62piWanMxaxTBiyEbikLD0ZR+7ZQK
+         CxUrVx/8G08sWjkInrolDIg0tLpDV1SjIN63VUXGHXxgTBnSB77znYVEFpHMGTk+on2J
+         14TtvxLc1neZTX5mHaUZypLqV0Auz58F7gxMrq/IxuKCUXF6uqKoDwQcjKh9w2iGAaw5
+         WZow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798713685; x=1799318485;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=n9000/mHK/i+ymcx5ZgL2UmITP0SurS4GYZpD9IPOX4=;
+        b=C4+UTZRu3on2HPfal4lrCPYVRlpCiUAYgNyivisL5qBHmd2BDtLOzmTXwEEEVOUVu/
+         Y2YMAEYL1rXv5HR+OL3YReXLxM9Cozv6fnqDJgwBVzq6xwZLIfqLrE/JB4+GkseqmZog
+         usyC9Lg6md4kKIrF8WgD/8M78DZUxOi0lx0+yzI4bsjBUUIbUjVdMaQgayZKJhE3guqe
+         LZFOGjnotCzKwvvnukwuXtPF+IZs32PukisPM6Dpsa6nFqxW957W7D8KBIIMn3czmJDc
+         gi6eSkwA99Vg0HXN0goj78s6sCa+/on6stVzXlN3yQDzIrbBWbABrujWGgmBjBAtjQ50
+         EywA==
+X-Forwarded-Encrypted: i=1; AL+hErHNNepxQ8ehAZJhbLXZdMAVU/Mc9GO55Ap1mNNkRR/emXkETjunvWYou5SpNbd6UtmQ/1fal8MsYFxLMD0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdBmCacFMEAe5kqmWY4vtfB4FIcmu6dH8DjjW224sD5ze9PSu6
+	Vypb6xUMQG8+Jlq7ZDnDPEBT7NF4hrGw7aglYFZNa7VnDyvQhOf8U+J3miBkzaKfij0=
+X-Gm-Gg: AZFdTZfKBkD3gOpttWIhoF4iv0rasMwje7WJNsIF+WFZTFteYx1sAzOUGViQIx0Yg1s
+	2ZQ6pCUM+95ymjz+KEvCkVm37QXCipVhH35H2YJN6lNhFob9BXr3vCt87F5vIOD0s4aRGngPVPE
+	wLWMZhHXyuaQ1/whT47uMh/SSD7PtzjDpYZkYN2ZbSBjbr9lIVfDop+Xe8LA/ZAvh/7OAOkwsq7
+	Fghazvp39HZYDvqqz5gEPbznzI5ASEVw2qocckzQ8F1Juh06KqiMw9hLalolBM3G1Ut0lZrTHsk
+	+pm86xVtcgXSEKl/JBbN3Gjjx0CrBVumaFWY1dYxSB6K0NGLykyZ5F8jkwDtdvqSalnwKx98t3D
+	4kdavqWk2ioNcBSF40w2SIp8keUC2VFdpOXXSKbL6v4GtHB7sA/BKw2QWSPQlO1oJYG7VU5po31
+	oNW1s9AAMGu6hHr7oaMEwGGK5cty5Q39wkj+NAyLqMGKsxaGoUFZz5P0GAYpvF0lbqvkNHTrkAS
+	87o5yFF4zUAQCZyrQ+g/Vk7zjS0EIbpuKpTlzvldxTZ/1y/cEZN0VnuqlleN91SRowAQu0nFpY8
+	yX6CL93F4QKK807QZrqlbTgQu+akfWBblnEs09C2rjllMxDvMsflh0Ju
+X-Received: by 2002:a05:600c:3b83:b0:4bd:bae4:b9c5 with SMTP id 5b1f17b1804b1-4bdcf85bb9bmr402127205e9.4.1798713684854;
+        Thu, 31 Dec 2026 02:41:24 -0800 (PST)
+Received: from [192.168.1.1] ([95.179.249.152])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf4456d0c0sm108251355e9.13.2026.12.31.02.41.17
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 02:41:24 -0800 (PST)
+From: Oarora Etimis <oaroraetimis@gmail.com>
+Subject: [PATCH v2 0/5] drm/vc4: Fix async page flip lifetime and
+ validation
+Date: Thu, 31 Dec 2026 11:41:04 +0100
+Message-Id: <20261231-vc4-async-flip-fixes-v2-0-a1f55b96d443@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,93 +92,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain
-X-ClientProxiedBy: BJ-MBX15.mioffice.cn (10.237.8.135) To YZ-MBX06.mioffice.cn
- (10.237.88.126)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDQAyF4atI1gY0WBdeRboYZ5I2IlOZWFHEu
+ zuty4/H/w4wTsoGXXFA4lVNPzGDygL828UXo4ZsoIramohw9Q0626NHmXRG0Y0N2yCPIUjFTgh
+ yOif+D7nsn7ftO4zsl98XnOcF82o9zHgAAAA=
+X-Change-ID: 20261222-vc4-async-flip-fixes-6df5bdf0eaf2
+To: Dave Stevenson <dave.stevenson@raspberrypi.com>, 
+ =?utf-8?q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>, 
+ Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Iago Toral Quiroga <itoral@igalia.com>, Eric Anholt <eric@anholt.net>, 
+ =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, Simon Ser <contact@emersion.fr>, 
+ Mario Kleiner <mario.kleiner.de@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ Oarora Etimis <oaroraetimis@gmail.com>
+X-Mailer: b4 0.15.2
 
-During swap in, one folio can cover several swap slots, but the read
-path cannot mix zeromap and non-zeromap slots:
-swap_read_folio_zeromap() evaluates the whole folio at once, so when
-the slots disagree swap_zeromap_batch() trips WARN_ON_ONCE() and the
-swap-in fails with an I/O error.
+I was planning to complete the vc4 async page flip support, but once I
+started, some existing issues surfaced. Fixing them turned up more:
+checks were not strict enough, some behavior did not match the
+contract, and there were other problems. I decided to fix these first
+and complete async page flips after that. :)
 
-do_swap_page() validates the slots only once, in alloc_swap_folio()
-under the PTE lock.  vma_alloc_folio() may then sleep after the lock
-is dropped, and a concurrent swap-in can drive the original slots to
-refcount 0, free them and let another process reuse them, flipping
-their zeromap state before swap_read_folio() runs.
+This series:
+1. Creates the workqueue on first use so it is destroyed before the
+   vblank state.
+2. Validates that async flips match the current framebuffer layout and
+   keeps them from overtaking pending async/atomic commits.
+3. Fixes the GEN_6_D async pointer layout.
+4. Rejects atomic async page flips with -EINVAL, since an async request
+   must either complete asynchronously or be rejected.
+5. Rejects async page flips on inactive CRTCs.
 
-Fix this by rechecking swap_zeromap_batch() after swapcache_prepare()
-succeeds and before swap_read_folio().  Once the entries are claimed
-they cannot be freed or reused, so the zeromap state is stable until
-the folio is read.  On a mismatch, goto out_page: the folio is
-dropped, the swapcache claim is released, waiters on swapcache_wq are
-woken, and the fault retries with a smaller order or the regular
-swap cache path.
+The last patch was added later, after it came up in the review of the
+separate vblank failure fix:
+https://lore.kernel.org/all/sashiko-outbox-293754@kernel.org/
 
-The issue manifests as:
-
-  WARNING: CPU: 2 PID: 13449 at mm/page_io.c:535 swap_read_folio+0x814/0xc8=
-4
-  Call trace:
-   swap_read_folio+0x814/0xc84 (P)
-   do_swap_page+0xec8/0x1a08
-   handle_mm_fault+0x4a4/0x784
-   do_page_fault+0x2e4/0x6a4
-   do_translation_fault+0x40/0x114
-   do_mem_abort+0x54/0xa8
-   el0_da+0x4c/0xa4
-   el0t_64_sync_handler+0x90/0x12c
-   el0t_64_sync+0x1c4/0x1c8
-
-Note that mainline does not have this issue: Kairui's swap table
-refactoring merged zeromap into the swap table, so zeromap state is
-managed atomically with the swap entry[1].
-
-[1] https://lore.kernel.org/all/20260517-swap-table-p4-v5-0-88ae43e064c7@te=
-ncent.com/
-
-Fixes: 242d12c98174 ("mm: support large folios swap-in for sync io devices"=
-)
-Cc: <stable@vger.kernel.org> # 6.12.x
-Suggested-by: Barry Song <baohua@kernel.org>
-Signed-off-by: zhaochunyang <zhaochunyang1@xiaomi.com>
+Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
 ---
- mm/memory.c | 3 +++
- 1 file changed, 3 insertions(+)
+Oarora Etimis (5):
+      drm/vc4: Create the async page flip workqueue on first use
+      drm/vc4: Validate framebuffer layout before async page flips
+      drm/vc4: Fix async page flip pointer update on GEN_6_D
+      drm/vc4: Reject atomic async page flips
+      drm/vc4: Reject async page flips on inactive CRTCs
 
-diff --git a/mm/memory.c b/mm/memory.c
-index a1c9fbbc1..5b0aabc57 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -4772,6 +4772,9 @@ vm_fault_t do_swap_page(struct vm_fault *vmf)
-                                }
-                                need_clear_cache =3D true;
+ drivers/gpu/drm/vc4/vc4_crtc.c  | 50 ++++++++++++++++++++++++++++++++++++-----
+ drivers/gpu/drm/vc4/vc4_drv.h   |  7 ++++++
+ drivers/gpu/drm/vc4/vc4_kms.c   | 10 ++++++++-
+ drivers/gpu/drm/vc4/vc4_plane.c | 48 ++++++++++++++++++++++++++++++++++++++-
+ 4 files changed, 108 insertions(+), 7 deletions(-)
+---
+base-commit: 5fe591913550e288e3f19ef56d22f50481b397e8
+change-id: 20261222-vc4-async-flip-fixes-6df5bdf0eaf2
 
-+                               if (unlikely(swap_zeromap_batch(entry, nr_p=
-ages, NULL) !=3D nr_pages))
-+                                       goto out_page;
-+
-                                memcg1_swapin(entry, nr_pages);
+Best regards,
+--  
+Oarora Etimis <oaroraetimis@gmail.com>
 
-                                shadow =3D swap_cache_get_shadow(entry);
---
-2.43.0
-
-#/******=B1=BE=D3=CA=BC=FE=BC=B0=C6=E4=B8=BD=BC=FE=BA=AC=D3=D0=D0=A1=C3=D7=
-=B9=AB=CB=BE=B5=C4=B1=A3=C3=DC=D0=C5=CF=A2=A3=AC=BD=F6=CF=DE=D3=DA=B7=A2=CB=
-=CD=B8=F8=C9=CF=C3=E6=B5=D8=D6=B7=D6=D0=C1=D0=B3=F6=B5=C4=B8=F6=C8=CB=BB=F2=
-=C8=BA=D7=E9=A1=A3=BD=FB=D6=B9=C8=CE=BA=CE=C6=E4=CB=FB=C8=CB=D2=D4=C8=CE=BA=
-=CE=D0=CE=CA=BD=CA=B9=D3=C3=A3=A8=B0=FC=C0=A8=B5=AB=B2=BB=CF=DE=D3=DA=C8=AB=
-=B2=BF=BB=F2=B2=BF=B7=D6=B5=D8=D0=B9=C2=B6=A1=A2=B8=B4=D6=C6=A1=A2=BB=F2=C9=
-=A2=B7=A2=A3=A9=B1=BE=D3=CA=BC=FE=D6=D0=B5=C4=D0=C5=CF=A2=A1=A3=C8=E7=B9=FB=
-=C4=FA=B4=ED=CA=D5=C1=CB=B1=BE=D3=CA=BC=FE=A3=AC=C7=EB=C4=FA=C1=A2=BC=B4=B5=
-=E7=BB=B0=BB=F2=D3=CA=BC=FE=CD=A8=D6=AA=B7=A2=BC=FE=C8=CB=B2=A2=C9=BE=B3=FD=
-=B1=BE=D3=CA=BC=FE=A3=A1 This e-mail and its attachments contain confidenti=
-al information from XIAOMI, which is intended only for the person or entity=
- whose address is listed above. Any use of the information contained herein=
- in any way (including, but not limited to, total or partial disclosure, re=
-production, or dissemination) by persons other than the intended recipient(=
-s) is prohibited. If you receive this e-mail in error, please notify the se=
-nder by phone or email immediately and delete it!******/#
