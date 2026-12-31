@@ -1,61 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798706161;
-	b=Q/YROUvLdYHN2d7+7mpqDITyeeTTcBmRMxq8TSREvpKOJOnYtUrEW6HytyoxXEXWGIns
-	 MIeWGRK8HhI/rv/nB8Kl0hRuhRM9ALMuL3YMYJRtXmGfqklV9j9G3zw9shmxI09Zos/6g
-	 XSHiYa6wAUSbM1IHnYQ3dzgTPRx6X2vMQalu28KOiy9k5NaAkvB4IL34lI45a79SOa/8k
-	 LhRLGTxDomZQZLcNNPy/WbFsz12OwfmMYjPtpRZ6TZHBtpbPfgKhve0ND6OKx5EAfu0NA
-	 SxEkTPph3wjToP3E6jixn8LteD3PuBZmEBB2/S2z3ha3AyHV2R9RLhSCnAt2+0SYmIw==
+	t=1798706263;
+	b=PQeVnMwMO79dYDufxbCUNDvUvi+oAQ0UOfeF+zcN/9ljUHx3bFJ6m/wCCCXiPEPRays4
+	 Q4uKK4wM8azjeTKd0L0iuy97AA/iHLzZajxqeVn6umr8goPqsVOuNJZVW7xPkwopQaMOb
+	 WxI7Vhk4M7COwKY1LS5T1YiOrRvxn4Drjt2/aDoCQab9raygXr5SRezUeaASpVATiWy40
+	 5xz1KeUjx+xWPP834xd2gF6f3+PWygmLVdGrSjbpayMftq8saVQ3BJZRfRR8/+pccm0Kf
+	 WSxd886Gzj4+kUI7i8FRYlpX04KnBEgHxmTWB4ZpJIFZBwCr9OGB3QzcP6CnlGO13hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798706161;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=9c/5OFIf7yszNvnu11PG7teMxHFszST95ZZHdQD4WCM=;
-	b=sd6FtsvDZx/IlwMSROVCuH4FMyEIIKlWif/Z+uXCPO0DzVc5WF1uxQuLTcUzVNpoSYU4
-	 PQx3ZmTlaw/S6uiknMDXbU4cefzQDMS0z8n3B0neVRIQHP2ncvF/YAv9z3teMvYbkKGaR
-	 C3s96LpOTRA7O+rEZqbld1wY+ihlnpZjgP7rOb1GklSBW+DxKkvVaLN4Ti+fPqWzo1wC+
-	 t6l9DxdqZHsdQ0/O0VsyXsu3pDlErRI/Wf19a47/v8XsnF3xO3EJ7CYf5BJq71xdtf4A2
-	 GbTL8pjAoIp7BeTqtoozQF9O44zPdOG81qr1INK+/vYBOwcYJ5ZKYvqhWIZqvgIUnTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798706263;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=PC24piEiJThzVb0oZ63PWm+iP8EE2H0Ycfbr/J13m+w=;
+	b=cIRw2T67+ZzTpTpAMkHrWwmoBFaWApbx4pMbqigbQIRZh2vb9WQll3nAnWW8vdZ6yO20
+	 CbF3nBdFA2hrASFZCnmihCiqFRm2Xouc1DquqdWlpSDMmU/Uruz8kM2XbuXu5xx5JEUa8
+	 2Wzu6MjjNVhCao3Z8ySFVckjJnEUlW5dESqksrtswOB9NOXNDvqppUAWNQaRzUptEcETM
+	 28JuWpiagv6EKyoMASaz5vkhMGcg8sO1v2APsvVjXu200rDwYVqjoVcOpEJk6w5GHTwLf
+	 tTTywDNo6mI/FrdFOw1ELTXkXY7yaQocMMHnvQB0c9kudCjtUSZKyWd1ZSHVVxKnh6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EPPegeiL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="Z6d7nN/E";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CxNFnBGh;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB30606A683;
-	Thu, 31 Dec 2026 08:36:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4992606A684
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 08:37:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4992606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EPPegeiL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3354B1F000DB;
-	Thu, 31 Dec 2026 08:36:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798706160;
-	bh=9c/5OFIf7yszNvnu11PG7teMxHFszST95ZZHdQD4WCM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=EPPegeiLwO73Vr/BYxAiVrExFhz+zzqg33HdtaK3fCUZf3g2NPHDh1JziJuPHpRUq
-	 suyzr725jI7JdQozAl4Mod8V6sxuF1sMVNydC1rNWyvJ/WmJ/FZoLBqQbmOhBf8SMf
-	 bSWdL/bzouh57qHpStnseYspoKr3cK3poVX28L7MIqgGEuevGwW1pp8WZ8o77cchs6
-	 DftRIleQ0a7GSf1gQ8s4aAWL3020wp9N+afJjFa6bgMum4Rw5eclIiiw0LqRDOkFKA
-	 npamzZMS2Wda0taVepMzvzYTGSxBcucLC97Uo5XK9/dvU67R9ixGU2nedixHYYT57e
-	 VUJWMoVDhz2gQ==
-Subject: Re: [PATCH net] page_pool: fix wrong KMSAN warning for new pages
-From: netdev-bot+sashiko@kernel.org
-To: kanishk25249@iiitd.ac.in
-Cc: kuba@kernel.org, pabeni@redhat.com, davem@davemloft.net,
- edumazet@kernel.org, hawk@kernel.org, ilias.apalodimas@linaro.org,
- willemb@google.com, horms@kernel.org, almasrymina@google.com,
- glider@google.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- kasan-dev@googlegroups.com,
- syzbot+0be490756ab5ac6cbbb2@syzkaller.appspotmail.com
-Date: Thu, 31 Dec 2026 08:35:59 +0000
-Message-ID: <179870615976.2435140.11161061195093685950@kernel.org>
-In-Reply-To: <20261228083532.666909-1-kanishk25249@iiitd.ac.in>
-References: <20261228083532.666909-1-kanishk25249@iiitd.ac.in>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Z6d7nN/E;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CxNFnBGh
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BV5uEU4309827
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 08:37:41 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	PC24piEiJThzVb0oZ63PWm+iP8EE2H0Ycfbr/J13m+w=; b=Z6d7nN/EvnH2AwJ6
+	PlRwenKKlhFDqH66NSE6Em+YO4Cb8uS4hX1WqQBAViOvAJlRaMK47lGhIKr9hrYS
+	UuBJPU1T8xi/9wt910qBl+XpmPzypSg4CjxrBfBR+kf+lMGpDmO3ReYdLn8Rw2Kv
+	P92nIPa4pxymZqtOjorSrX2N2R1PqBnTCzly7QFHv58840q0Dbec3FaJJpOoSMQr
+	wfZVRYFCYtYsnTm+24vsQqDL13GZt7MLaastK3zR3vkJ808PF5ztJuUAJHZQ/R+y
+	ZCcG9P+dGfkwpjsGDyDNLMb+EgvHZn/RCFr9cwXu2BQYGdoj03rpAFzEqfICDxtL
+	VUL/Cw==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvsa4486m-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 08:37:41 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-95452706a02so1100475785a.2
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 00:37:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798706261; x=1799311061; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
+         :content-language:from:references:cc:to:subject:user-agent
+         :mime-version:date:message-id:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=PC24piEiJThzVb0oZ63PWm+iP8EE2H0Ycfbr/J13m+w=;
+        b=CxNFnBGh2ZzViTqoyGY7YnroAcHguGliGmcRRL76z1QNQQvblWWRhBDOL74evHT0fn
+         J+oOUXNB/5TpxL/eXyk14XKyN4PAo2sZ4FbK9+pJkUeZIsXwdSa2Q/T3htLwNiDtIVGa
+         B0vLg+HhhO9RPEGPfvVBAFOVWBczzMHPW8YzIS9cv3J23UEdv42U6nK40k13nO/Wd41R
+         ZrOwDcuD8IzSzVZqCtnMofingSm+kL6wPgW+WfMVFSjFFnoUreEn4/baCDbsfdWhosZH
+         +CpohHeiSC/EmbHzSV/+OliIAROEgPIJJfqJCAuQwFW8/6gFyP4CjVE5K6cYWK/kXYzd
+         k3LQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798706261; x=1799311061;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
+         :content-language:from:references:cc:to:subject:user-agent
+         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=PC24piEiJThzVb0oZ63PWm+iP8EE2H0Ycfbr/J13m+w=;
+        b=14oGgbjf7DiyYVZmVAE6l9lVuQgNdwYBQ4RazWaNKKda5p9iEgs1YH6zqa63Cm2E9H
+         nI68F16U2jTLxzwUrsMBFetCiw48eC9OXSYRxIzm/xYUCyumW2gER7sM+RUFZ7I41aFv
+         rtt/CgrqeWoCDxlwqygmqg58182TuytgMSR5DKDKQkFvEmdo6RuXj5eGgmzx2YKK8X4I
+         CQDD7cIWIq5+nYLXpAIZcbIOwCXanjx8WnyJHc3aES8s1ML5wvGYPCwVTXhMIxjmiloN
+         E7PukCJz7wHRIESe0y+f/dNM7R4wASZoq3dpTT1FgIKP++zicCBBZNKWkA7ZT9f/XcE1
+         j8YA==
+X-Forwarded-Encrypted: i=1; AL+hErHHqCPVqzvwn5KIfNMxwZEOJDZGNT11D4NdHqNQ8vm+jG+iz0nSRAK5TnTCk9J0T6pvzuinp5aOqjPszfU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHU8+LdezQ90NgIeFszaffZS7klmaX7i9xsJapVnbIQzohxYPbN
+	z51UrfaFHvzPOET31ZPbLElIH/uhIHwpz5b1wQQuOAAoFlvoJFVX0ZRvy+yJKljWTDvtDlh7aiX
+	sp/E/D+wS10o9FqBoEkdDqO+PBfU3bkNa+78A3dbOtzZWXJa0jBm26Vs9KuGhAlMMLq4=
+X-Gm-Gg: AZFdTZe0iKFLrcM6WIG2iS8e/ffhJOY6Ax6A7ZpGmWhZ6i9mX82u/tY9Yu1Mdk6W0lF
+	v4yGY4VM/zNgZ8/DATcoYElAvZjq+i2sQxzP88QfSACidglF9FBKvRMTjgAmWoHjX8O+MQ7PxRL
+	jcrPtpPha4A8fnxD934/YvZpOzjpodmU+hlIUHVyoJ1yJTlYMTr7sLlfO1ZakT9BBt7kmUFsv3u
+	o5k0TkLcORxPo7bnAObhmM192K4ld6XsvlQYq+PIDs/TwdQp1XrmJC+1SzNz3JK+zplELoEcr8l
+	+PMZpHOspotv9N1SGfV1n4HIOJQ87X3hLi9I4SYBjNbEVnB33RwdBYerFy338uUF0Q5T9aPab28
+	+MpBvzNJ0I9Lrbt/XtWsdyuw+V6FHtEw+UAiihJy7vEZUhR280bc+U2SECR2rSr1J8bnI9ovRs/
+	4EdA99MPT2yg==
+X-Received: by 2002:a05:620a:6786:b0:94c:b159:dd2b with SMTP id af79cd13be357-9562d467ec8mr3566130585a.78.1798706260707;
+        Thu, 31 Dec 2026 00:37:40 -0800 (PST)
+X-Received: by 2002:a05:620a:6786:b0:94c:b159:dd2b with SMTP id af79cd13be357-9562d467ec8mr3566128785a.78.1798706260141;
+        Thu, 31 Dec 2026 00:37:40 -0800 (PST)
+Received: from [192.168.1.110] ([178.197.218.7])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb7f9889fsm743233625e9.1.2026.12.31.00.37.37
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 31 Dec 2026 00:37:39 -0800 (PST)
+Message-ID: <ec2508ae-16a4-4459-be31-5980652d6a0e@oss.qualcomm.com>
+Date: Thu, 31 Dec 2026 09:37:36 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,207 +116,649 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] usb: misc: onboard_usb_dev: Avoid duplicated
+ onboard_dev_match array
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Matthias Kaehlcke <mka@chromium.org>,
+        Nathan Chancellor <nathan@kernel.org>,
+        Nick Desaulniers <ndesaulniers@google.com>,
+        Bill Wendling
+ <morbo@google.com>,
+        Justin Stitt <justinstitt@google.com>, linux-usb@vger.kernel.org,
+        llvm@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261230185032.700903-2-krzysztof.kozlowski@oss.qualcomm.com>
+ <2026123150-suffocate-ignition-e14d@gregkh>
+From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Content-Language: en-US
+Autocrypt: addr=krzysztof.kozlowski@oss.qualcomm.com; keydata=
+ xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
+ cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
+ JMp7PSyMPzpUXfU12yfcRYVEMQrmplNZssmYhiTeVicuOOypWugZKVLGNm0IweVCaZ/DJDIH
+ gNbpvVwjcKYrx85m9cBVEBUGaQP6AT7qlVCkrf50v8bofSIyVa2xmubbAwwFA1oxoOusjPIE
+ J3iadrwpFvsZjF5uHAKS+7wHLoW9hVzOnLbX6ajk5Hf8Pb1m+VH/E8bPBNNYKkfTtypTDUCj
+ NYcd27tjnXfG+SDs/EXNUAIRefCyvaRG7oRYF3Ec+2RgQDRnmmjCjoQNbFrJvJkFHlPeHaeS
+ BosGY+XWKydnmsfY7SSnjAzLUGAFhLd/XDVpb1Een2XucPpKvt9ORF+48gy12FA5GduRLhQU
+ vK4tU7ojoem/G23PcowM1CwPurC8sAVsQb9KmwTGh7rVz3ks3w/zfGBy3+WmLg++C2Wct6nM
+ Pd8/6CBVjEWqD06/RjI2AnjIq5fSEH/BIfXXfC68nMp9BZoy3So4ZsbOlBmtAPvMYX6U8VwD
+ TNeBxJu5Ex0Izf1NV9CzC3nNaFUYOY8KfN01X5SExAoVTr09ewARAQABzTpLcnp5c3p0b2Yg
+ S296bG93c2tpIDxrcnp5c3p0b2Yua296bG93c2tpQG9zcy5xdWFsY29tbS5jb20+wsGRBBMB
+ CgA7AhsDBQsJCAcCAiICBhUKCQgLAgQWAgMBAh4HAheAFiEEm9B+DgxR+NWWd7dUG5NDfTtB
+ YpsFAmnaYT0ACgkQG5NDfTtBYpvLHw/7Bmq3vH7V84rrS4okR7bohJ9vqRe/1Vi4fO3m+INI
+ XsSM0AnP7MjZxfPc7nwgGMxWiNbg1lnsMrmV9F8/Bsr5XQ/auWLQFZRU/tP95tt2UfyMDa0K
+ HhJ570k9AcEmLKko4JX3BVCvXF9q4y9w2AptQRSIWRPEQykPAuT37ReqG7kb71INWIXSu22d
+ 0QILzR67JpWXf/y3UfiRcG4DXW7GTcNhqbNzuFI3/KS2FygnlJ1WygmK1qXciYL1SxX3syKZ
+ YR6+l00hbw+IReHKuVxI12V+RToJuCKraWaXE5HbE0DyKY3a0wYA0KSV9o/7QAk5eDOyEgrU
+ 9B+tHdz0e9oeoZDozs+Xku1zxDme/8os3ov/szK/kDe5dlJBTkTM1h9oAP5rowzjXX3KumF+
+ //mBhlwHaJZq79KJImsoSQESgLImnAq132VkBtFxlLdLYQr57T8xUnAs9rbitBnoqnIczCMm
+ 4JHjnikXe1y0sLmnUHEykNNk8L4Gp3sbfGf0x+S9hXcmmDgWRI607D0WHt9vD4GCwwfWF/Mi
+ EbBJFL7nejk1a4yF+02l+iMDFc3/mgOB+ikfgDBrcxYCPJBvVLiYGqgpb3vGA9I8Cil22Vjo
+ QfRNLfu8+ys0vIesWKqexYJ4fYsIhbp1FqggfNGTkbnWlrS81QruaULy1CffA7PYl+TOwU0E
+ VUNcNAEQAM2StBhJERQvgPcbCzjokShn0cRA4q2SvCOvOXD+0KapXMRFE+/PZeDyfv4dEKuC
+ qeh0hihSHlaxTzg3TcqUu54w2xYskG8Fq5tg3gm4kh1Gvh1LijIXX99ABA8eHxOGmLPRIBkX
+ HqJYoHtCvPc6sYKNM9xbp6I4yF56xVLmHGJ61KaWKf5KKWYgA9kfHufbja7qR0c6H79LIsiY
+ qf92H1HNq1WlQpu/fh4/XAAaV1axHFt/dY/2kU05tLMj8GjeQDz1fHas7augL4argt4e+jum
+ 3NwtyupodQBxncKAUbzwKcDrPqUFmfRbJ7ARw8491xQHZDsP82JRj4cOJX32sBg8nO2N5OsF
+ JOcd5IE9v6qfllkZDAh1Rb1h6DFYq9dcdPAHl4zOj9EHq99/CpyccOh7SrtWDNFFknCmLpow
+ hct95ZnlavBrDbOV0W47gO33WkXMFI4il4y1+Bv89979rVYn8aBohEgET41SpyQz7fMkcaZU
+ +ok/+HYjC/qfDxT7tjKXqBQEscVODaFicsUkjheOD4BfWEcVUqa+XdUEciwG/SgNyxBZepj4
+ 1oVqFPSVE+Ni2tNrW/e16b8mgXNngHSnbsr6pAIXZH3qFW+4TKPMGZ2rZ6zITrMip+12jgw4
+ mGjy5y06JZvA02rZT2k9aa7i9dUUFggaanI09jNGbRA/ABEBAAHCwXYEGAEKACACGwwWIQSb
+ 0H4ODFH41ZZ3t1Qbk0N9O0FimwUCadphSQAKCRAbk0N9O0Fim1f4EACmDfYKTHA25w0SLxZ9
+ YDygqRbTLxgO5jo5Eyj0VY0aJP85PLS/ImsuhyumfzrPB+NWn54Kuyw9iHx6ol+daqZi/oAJ
+ C0c9jM9lDeZKjwf3tnTWhTEhPMLGleZmQuA8iq0M9wLYTd08z99XFzKjAzxexowD3ByxpRiu
+ 1ry2g6rZv20pyOV4ox8yubSBD27vBRxBsuTCPpMIs7C5xvTsZfMtM0X09mZoNSkoBmMyOatb
+ 6V75IW9BuFqbHSvEtY9HQ1ae1elsKf74AJyHTen8nJMFWS3EWwXIK3ulM8TWQRp65cFN79rY
+ P2JC9HFFbX0u+47Z7n3+7XBhSIf+ivPBsgLZLh0Gw8A+KEvfO05TXITzoY/JC1ITSRT7/uye
+ cu3hAaLo8KF/e3mCc2MDONRSi87yuAhz7nI3mF6rmWhgeAro5D06UfOw8c7170w5BwqUXJyz
+ WnKKMUbMPB01Sb9JyEryJZPZAClPHgAr1sJVpuhMDZPvtBiRFxElhKw7VqUZfSiZ7+EwsPV1
+ peWSs1SnUdZrcriLK0tFeMJIiitaIayf6reSuele7dMWQDyq04Vkx2ciIW6KrXItPyGm2xXn
+ GHVMDaexW9JiJoKverizgEqNL8qssNuqjHPDwhKN1SnikDzm9vpgsKZvf02CJ0P7s+YCvrmU
+ E294gXKdOCyNrWtFDg==
+In-Reply-To: <2026123150-suffocate-ignition-e14d@gregkh>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAzNCBTYWx0ZWRfX1JHj2Wj8OTqY
+ emQjS7coDeUGFqbWubAIRXkJ+qdqFg2lmlt+tZyfvXmXKKaSLIBGT1si+aG9fE0s8ieni9YF23L
+ xTGhXd331RoUUFXTfPEjQ0oGY4YZU4N/AI623BZQfWMa+31LpXIH5DyPs2KZLLR1m2mIdRVwxxU
+ ZZYkDdCnOBp2TKvTLXFelcn6omUNSbEprxPvmvanjWghVrcMN2VaqtVtzBTTJi8CMEt250+UMme
+ xEhJfWdOavGHhxhUjwM6WIxBjUZ8RYsKrfmEKGY93KWzeAoywlpUzRlWkcAjCs00MBQrrTGqEJZ
+ sWD5/KHlijcMYD0Uzx+Hv4CWS2HPD3p8MiiQ23S49d36I09NHx0YXSApRtZWx3Y2ncAMtVqsWA5
+ iWmmW3tpXM0sHMGNGv+iWK8qPEMr8obebNPFsC93wqIZT1ruIirPKrNojdFLeDJPcD9ah9pCn1c
+ QwChBx2ZzeHhSQfEesQ==
+X-Proofpoint-ORIG-GUID: 1QyC0_G41XOo7et1hV6h76ufz-YBZ-kr
+X-Authority-Analysis: v=2.4 cv=GN2dgeNK c=1 sm=1 tr=0 ts=6b361455 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=uyPgTw0bjBTS2cVxpiNm5w==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=EUspDBNiAAAA:8 a=zwU4p6JhrHj_doAI2aAA:9 a=QEXdDO2ut3YA:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAzNCBTYWx0ZWRfX28FnZAtDmTIM
+ c2/iuYbpJpoujDl3FIZFnKgG92ZtXi8Ue9v81VvdClxLmzP0IbIIqTlUWEYBx/yiPo96toXLt0y
+ UlC/I0VXV2kuGgykKSDYJJ9EG4lqPes=
+X-Proofpoint-GUID: 1QyC0_G41XOo7et1hV6h76ufz-YBZ-kr
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-31_02,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 bulkscore=0 clxscore=1015 spamscore=0 phishscore=0
+ impostorscore=0 lowpriorityscore=0 malwarescore=0 suspectscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612310034
 
-Thank you for your contribution! Sashiko AI review found 6 potential
-issue(s) to consider.
+On 31/12/2026 08:48, Greg Kroah-Hartman wrote:
+> On Wed, Dec 30, 2026 at 07:50:33PM +0100, Krzysztof Kozlowski wrote:
+>> The array 'onboard_dev_match' of 'struct of_device_id' is defined in a
+>> header included by two different units: onboard_usb_dev.c and
+>> onboard_usb_dev_pdevs.c, which means data is duplicated both on disk and
+>> memory.  The onboard_usb_dev.c needs compatibles and their match data,
+>> but onboard_usb_dev_pdevs.c uses only the compatibles, thus the match
+>> data is wasted memory.
+>>
+>> Avoid duplication of match data by:
+>> 1. Moving the match data ('struct onboard_dev_pdata') and
+>>    'onboard_dev_match' array ('struct of_device_id') onboard_usb_dev.c.
+>>
+>> 2. Defining in the shared header a helper macro ONBOARD_DEV_LIST() which
+>>    will construct the contents of 'of_device_id' array with all the
+>>    compatibles.
+>>
+>> 3. Keeping only array of compatibles, so only strings, in the
+>>    onboard_usb_dev_pdevs.c using that macro.
+>>
+>> Usage of macro allows to keep the actual compatible only in one place
+>> (the header), although it means that the header references match data
+>> from the onboard_usb_dev.c.
+>>
+>> Entire exercise reduce the sizes (built with LLVM, arm64):
+>>  - onboard_usb_dev.o: no change
+>>  - onboard_usb_dev_pdevs.o (which goes to usbcore): 24.5 -> 11.3 kB
+>>    (where .rodata: 17101 -> 3168 bytes; .data 3008 -> 3712 bytes)
+>>
+>> The replacement of_match_node()->of_device_compatible_match() in
+>> onboard_usb_dev_pdevs.c is almost complementary: both iterate under
+>> raw_spin_lock and the first calls __of_device_is_compatible() anyway.
+>>
+>> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+>>
+>> ---
+>>
+>> Both checkpatch warnings are expected:
+>> 1. "ERROR: Macros with complex values should be enclosed in parentheses"
+>>    Macro should not be called in complex cases, because it is supposed
+>>    to be part of array definition. do-while won't work, either.
+>>
+>> 2. "WARNING: Argument '_data' is not used in function-like macro"
+>>    Argument must be provided because macro takes two, although only
+>>    first driver uses it.
+>> ---
+>>  drivers/usb/misc/onboard_usb_dev.c       | 171 ++++++++++++++
+>>  drivers/usb/misc/onboard_usb_dev.h       | 272 +++++------------------
+>>  drivers/usb/misc/onboard_usb_dev_pdevs.c |   9 +-
+>>  3 files changed, 235 insertions(+), 217 deletions(-)
+>>
+>> diff --git a/drivers/usb/misc/onboard_usb_dev.c b/drivers/usb/misc/onboard_usb_dev.c
+>> index c39b9c7de78d..1f92ff90a4ea 100644
+>> --- a/drivers/usb/misc/onboard_usb_dev.c
+>> +++ b/drivers/usb/misc/onboard_usb_dev.c
+>> @@ -30,6 +30,170 @@
+>>  
+>>  #include "onboard_usb_dev.h"
+>>  
+>> +#define MAX_SUPPLIES 6
+>> +
+>> +struct onboard_dev_pdata {
+>> +	unsigned long reset_us;		/* reset pulse width in us */
+>> +	unsigned long power_on_delay_us; /* power on delay in us */
+>> +	unsigned int num_supplies;	/* number of supplies */
+>> +	const char * const supply_names[MAX_SUPPLIES];
+>> +	bool is_hub;
+>> +};
+>> +
+>> +static const struct onboard_dev_pdata microchip_usb424_data = {
+>> +	.reset_us = 1,
+>> +	.num_supplies = 1,
+>> +	.supply_names = { "vdd" },
+>> +	.is_hub = true,
+>> +};
+>> +
+>> +static const struct onboard_dev_pdata microchip_usb2514_data = {
+>> +	.reset_us = 1,
+>> +	.num_supplies = 2,
+>> +	.supply_names = { "vdd", "vdda" },
+>> +	.is_hub = true,
+>> +};
+>> +
+>> +static const struct onboard_dev_pdata microchip_usb4604_data = {
+>> +	.reset_us = 3000,
+>> +	.num_supplies = 1,
+>> +	.supply_names = { "vdd" },
+>> +	.is_hub = true,
+>> +};
+>> +
+>> +static const struct onboard_dev_pdata microchip_usb5744_data = {
+>> +	.reset_us = 0,
+>> +	.power_on_delay_us = 10000,
+>> +	.num_supplies = 2,
+>> +	.supply_names = { "vdd", "vdd2" },
+>> +	.is_hub = true,
+>> +};
+>> +
+>> +static const struct onboard_dev_pdata parade_ps5511_data = {
+>> +	.reset_us = 500,
+>> +	.num_supplies = 2,
+>> +	.supply_names = { "vddd11", "vdd33"},
+>> +	.is_hub = true,
+>> +};
+>> +
+>> +static const struct onboard_dev_pdata realtek_rts5411_data = {
+>> +	.reset_us = 0,
+>> +	.num_supplies = 1,
+>> +	.supply_names = { "vdd" },
+>> +	.is_hub = true,
+>> +};
+>> +
+>> +static const struct onboard_dev_pdata realtek_rtl8188etv_data = {
+>> +	.reset_us = 0,
+>> +	.num_supplies = 1,
+>> +	.supply_names = { "vdd" },
+>> +	.is_hub = false,
+>> +};
+>> +
+>> +static const struct onboard_dev_pdata asix_ax88179_data = {
+>> +	.reset_us = 1000,
+>> +	.num_supplies = 1,
+>> +	.supply_names = { "vdd" },
+>> +	.is_hub = false,
+>> +};
+>> +
+>> +static const struct onboard_dev_pdata prolific_pl2775_data = {
+>> +	.reset_us = 1000,
+>> +	.num_supplies = 1,
+>> +	.supply_names = { "vdd" },
+>> +	.is_hub = false,
+>> +};
+>> +
+>> +static const struct onboard_dev_pdata ti_tusb8020b_data = {
+>> +	.reset_us = 3000,
+>> +	.num_supplies = 1,
+>> +	.supply_names = { "vdd" },
+>> +	.is_hub = true,
+>> +};
+>> +
+>> +static const struct onboard_dev_pdata usbest_hidtouch_data = {
+>> +	.reset_us = 1000,
+>> +	.power_on_delay_us = 100000,
+>> +	.num_supplies = 1,
+>> +	.supply_names = { "vdd" },
+>> +	.is_hub = false,
+>> +};
+>> +
+>> +static const struct onboard_dev_pdata bison_intcamera_data = {
+>> +	.reset_us = 1000,
+>> +	.num_supplies = 1,
+>> +	.supply_names = { "vdd" },
+>> +	.is_hub = false,
+>> +};
+>> +
+>> +static const struct onboard_dev_pdata corechips_sl6341_data = {
+>> +	.reset_us = 10000,
+>> +	.num_supplies = 2,
+>> +	.supply_names = { "vdd1v1", "vdd3v3" },
+>> +	.is_hub = true,
+>> +};
+>> +
+>> +static const struct onboard_dev_pdata cypress_hx3_data = {
+>> +	.reset_us = 10000,
+>> +	.num_supplies = 2,
+>> +	.supply_names = { "vdd", "vdd2" },
+>> +	.is_hub = true,
+>> +};
+>> +
+>> +static const struct onboard_dev_pdata genesys_gl850g_data = {
+>> +	.reset_us = 3,
+>> +	.num_supplies = 1,
+>> +	.supply_names = { "vdd" },
+>> +	.is_hub = true,
+>> +};
+>> +
+>> +static const struct onboard_dev_pdata genesys_gl852g_data = {
+>> +	.reset_us = 50,
+>> +	.num_supplies = 1,
+>> +	.supply_names = { "vdd" },
+>> +	.is_hub = true,
+>> +};
+>> +
+>> +static const struct onboard_dev_pdata genesys_gl3590_data = {
+>> +	.reset_us = 50,
+>> +	.num_supplies = 2,
+>> +	.supply_names = { "vdd", "vdd12" },
+>> +	.is_hub = true,
+>> +};
+>> +
+>> +static const struct onboard_dev_pdata usb_a_conn_data = {
+>> +	.num_supplies = 1,
+>> +	.supply_names = { "vbus" },
+>> +};
+>> +
+>> +static const struct onboard_dev_pdata vialab_vl817_data = {
+>> +	.reset_us = 10,
+>> +	.num_supplies = 1,
+>> +	.supply_names = { "vdd" },
+>> +	.is_hub = true,
+>> +};
+>> +
+>> +static const struct onboard_dev_pdata wch_ch334_data = {
+>> +	.reset_us = 14000,
+>> +	.num_supplies = 2,
+>> +	.supply_names = { "vdd33", "v5" },
+>> +	.is_hub = true,
+>> +};
+>> +
+>> +static const struct onboard_dev_pdata xmos_xvf3500_data = {
+>> +	.reset_us = 1,
+>> +	.num_supplies = 2,
+>> +	.supply_names = { "vdd", "vddio" },
+>> +	.is_hub = false,
+>> +};
+>> +
+>> +static const struct onboard_dev_pdata rockchip_rk1808_data = {
+>> +	.reset_us = 25000,
+>> +	.num_supplies = 6,
+>> +	.supply_names = { "vdd", "vddlog", "vddcpu", "vdd0v8", "vcc1v8", "vccio" },
+>> +	.is_hub = false,
+>> +};
+>> +
+>>  /* USB5744 register offset and mask */
+>>  #define USB5744_CMD_ATTACH			0xAA
+>>  #define USB5744_CMD_ATTACH_LSB			0x56
+>> @@ -557,6 +721,13 @@ static void onboard_dev_remove(struct platform_device *pdev)
+>>  	onboard_dev_power_off(onboard_dev);
+>>  }
+>>  
+>> +#define ONBOARD_DEV_OF_MATCH(_compat, _data)	\
+>> +	{ .compatible = _compat, .data = &_data, },
+>> +
+>> +static const struct of_device_id onboard_dev_match[] = {
+>> +	ONBOARD_DEV_LIST(ONBOARD_DEV_OF_MATCH)
+>> +	{}
+>> +};
+>>  MODULE_DEVICE_TABLE(of, onboard_dev_match);
+>>  
+>>  static const struct dev_pm_ops __maybe_unused onboard_dev_pm_ops = {
+>> diff --git a/drivers/usb/misc/onboard_usb_dev.h b/drivers/usb/misc/onboard_usb_dev.h
+>> index ab99bf28649e..797213fa1ab0 100644
+>> --- a/drivers/usb/misc/onboard_usb_dev.h
+>> +++ b/drivers/usb/misc/onboard_usb_dev.h
+>> @@ -6,221 +6,61 @@
+>>  #ifndef _USB_MISC_ONBOARD_USB_DEV_H
+>>  #define _USB_MISC_ONBOARD_USB_DEV_H
+>>  
+>> -#define MAX_SUPPLIES 6
+>> -
+>> -struct onboard_dev_pdata {
+>> -	unsigned long reset_us;		/* reset pulse width in us */
+>> -	unsigned long power_on_delay_us; /* power on delay in us */
+>> -	unsigned int num_supplies;	/* number of supplies */
+>> -	const char * const supply_names[MAX_SUPPLIES];
+>> -	bool is_hub;
+>> -};
+>> -
+>> -static const struct onboard_dev_pdata microchip_usb424_data = {
+>> -	.reset_us = 1,
+>> -	.num_supplies = 1,
+>> -	.supply_names = { "vdd" },
+>> -	.is_hub = true,
+>> -};
+>> -
+>> -static const struct onboard_dev_pdata microchip_usb2514_data = {
+>> -	.reset_us = 1,
+>> -	.num_supplies = 2,
+>> -	.supply_names = { "vdd", "vdda" },
+>> -	.is_hub = true,
+>> -};
+>> -
+>> -static const struct onboard_dev_pdata microchip_usb4604_data = {
+>> -	.reset_us = 3000,
+>> -	.num_supplies = 1,
+>> -	.supply_names = { "vdd" },
+>> -	.is_hub = true,
+>> -};
+>> -
+>> -static const struct onboard_dev_pdata microchip_usb5744_data = {
+>> -	.reset_us = 0,
+>> -	.power_on_delay_us = 10000,
+>> -	.num_supplies = 2,
+>> -	.supply_names = { "vdd", "vdd2" },
+>> -	.is_hub = true,
+>> -};
+>> -
+>> -static const struct onboard_dev_pdata parade_ps5511_data = {
+>> -	.reset_us = 500,
+>> -	.num_supplies = 2,
+>> -	.supply_names = { "vddd11", "vdd33"},
+>> -	.is_hub = true,
+>> -};
+>> -
+>> -static const struct onboard_dev_pdata realtek_rts5411_data = {
+>> -	.reset_us = 0,
+>> -	.num_supplies = 1,
+>> -	.supply_names = { "vdd" },
+>> -	.is_hub = true,
+>> -};
+>> -
+>> -static const struct onboard_dev_pdata realtek_rtl8188etv_data = {
+>> -	.reset_us = 0,
+>> -	.num_supplies = 1,
+>> -	.supply_names = { "vdd" },
+>> -	.is_hub = false,
+>> -};
+>> -
+>> -static const struct onboard_dev_pdata asix_ax88179_data = {
+>> -	.reset_us = 1000,
+>> -	.num_supplies = 1,
+>> -	.supply_names = { "vdd" },
+>> -	.is_hub = false,
+>> -};
+>> -
+>> -static const struct onboard_dev_pdata prolific_pl2775_data = {
+>> -	.reset_us = 1000,
+>> -	.num_supplies = 1,
+>> -	.supply_names = { "vdd" },
+>> -	.is_hub = false,
+>> -};
+>> -
+>> -static const struct onboard_dev_pdata ti_tusb8020b_data = {
+>> -	.reset_us = 3000,
+>> -	.num_supplies = 1,
+>> -	.supply_names = { "vdd" },
+>> -	.is_hub = true,
+>> -};
+>> -
+>> -static const struct onboard_dev_pdata usbest_hidtouch_data = {
+>> -	.reset_us = 1000,
+>> -	.power_on_delay_us = 100000,
+>> -	.num_supplies = 1,
+>> -	.supply_names = { "vdd" },
+>> -	.is_hub = false,
+>> -};
+>> -
+>> -static const struct onboard_dev_pdata bison_intcamera_data = {
+>> -	.reset_us = 1000,
+>> -	.num_supplies = 1,
+>> -	.supply_names = { "vdd" },
+>> -	.is_hub = false,
+>> -};
+>> -
+>> -static const struct onboard_dev_pdata corechips_sl6341_data = {
+>> -	.reset_us = 10000,
+>> -	.num_supplies = 2,
+>> -	.supply_names = { "vdd1v1", "vdd3v3" },
+>> -	.is_hub = true,
+>> -};
+>> -
+>> -static const struct onboard_dev_pdata cypress_hx3_data = {
+>> -	.reset_us = 10000,
+>> -	.num_supplies = 2,
+>> -	.supply_names = { "vdd", "vdd2" },
+>> -	.is_hub = true,
+>> -};
+>> -
+>> -static const struct onboard_dev_pdata genesys_gl850g_data = {
+>> -	.reset_us = 3,
+>> -	.num_supplies = 1,
+>> -	.supply_names = { "vdd" },
+>> -	.is_hub = true,
+>> -};
+>> -
+>> -static const struct onboard_dev_pdata genesys_gl852g_data = {
+>> -	.reset_us = 50,
+>> -	.num_supplies = 1,
+>> -	.supply_names = { "vdd" },
+>> -	.is_hub = true,
+>> -};
+>> -
+>> -static const struct onboard_dev_pdata genesys_gl3590_data = {
+>> -	.reset_us = 50,
+>> -	.num_supplies = 2,
+>> -	.supply_names = { "vdd", "vdd12" },
+>> -	.is_hub = true,
+>> -};
+>> -
+>> -static const struct onboard_dev_pdata usb_a_conn_data = {
+>> -	.num_supplies = 1,
+>> -	.supply_names = { "vbus" },
+>> -};
+>> -
+>> -static const struct onboard_dev_pdata vialab_vl817_data = {
+>> -	.reset_us = 10,
+>> -	.num_supplies = 1,
+>> -	.supply_names = { "vdd" },
+>> -	.is_hub = true,
+>> -};
+>> -
+>> -static const struct onboard_dev_pdata wch_ch334_data = {
+>> -	.reset_us = 14000,
+>> -	.num_supplies = 2,
+>> -	.supply_names = { "vdd33", "v5" },
+>> -	.is_hub = true,
+>> -};
+>> -
+>> -static const struct onboard_dev_pdata xmos_xvf3500_data = {
+>> -	.reset_us = 1,
+>> -	.num_supplies = 2,
+>> -	.supply_names = { "vdd", "vddio" },
+>> -	.is_hub = false,
+>> -};
+>> -
+>> -static const struct onboard_dev_pdata rockchip_rk1808_data = {
+>> -	.reset_us = 25000,
+>> -	.num_supplies = 6,
+>> -	.supply_names = { "vdd", "vddlog", "vddcpu", "vdd0v8", "vcc1v8", "vccio" },
+>> -	.is_hub = false,
+>> -};
+>> -
+>> -static const struct of_device_id onboard_dev_match[] = {
+>> -	{ .compatible = "usb-a-connector", .data = &usb_a_conn_data, },
+>> -	{ .compatible = "usb424,2412", .data = &microchip_usb424_data, },
+>> -	{ .compatible = "usb424,2422", .data = &microchip_usb424_data, },
+>> -	{ .compatible = "usb424,2514", .data = &microchip_usb2514_data, },
+>> -	{ .compatible = "usb424,2517", .data = &microchip_usb424_data, },
+>> -	{ .compatible = "usb424,2744", .data = &microchip_usb5744_data, },
+>> -	{ .compatible = "usb424,4604", .data = &microchip_usb4604_data, },
+>> -	{ .compatible = "usb424,5744", .data = &microchip_usb5744_data, },
+>> -	{ .compatible = "usb451,8025", .data = &ti_tusb8020b_data, },
+>> -	{ .compatible = "usb451,8027", .data = &ti_tusb8020b_data, },
+>> -	{ .compatible = "usb451,8040", .data = &ti_tusb8020b_data, },
+>> -	{ .compatible = "usb451,8041", .data = &ti_tusb8020b_data, },
+>> -	{ .compatible = "usb451,8042", .data = &ti_tusb8020b_data, },
+>> -	{ .compatible = "usb451,8043", .data = &ti_tusb8020b_data, },
+>> -	{ .compatible = "usb451,8140", .data = &ti_tusb8020b_data, },
+>> -	{ .compatible = "usb451,8142", .data = &ti_tusb8020b_data, },
+>> -	{ .compatible = "usb451,8440", .data = &ti_tusb8020b_data, },
+>> -	{ .compatible = "usb451,8442", .data = &ti_tusb8020b_data, },
+>> -	{ .compatible = "usb457,817", .data = &usbest_hidtouch_data, },
+>> -	{ .compatible = "usb4b4,6504", .data = &cypress_hx3_data, },
+>> -	{ .compatible = "usb4b4,6506", .data = &cypress_hx3_data, },
+>> -	{ .compatible = "usb4b4,6570", .data = &microchip_usb424_data, },
+>> -	{ .compatible = "usb4f2,b354", .data = &bison_intcamera_data, },
+>> -	{ .compatible = "usb5e3,608", .data = &genesys_gl850g_data, },
+>> -	{ .compatible = "usb5e3,610", .data = &genesys_gl852g_data, },
+>> -	{ .compatible = "usb5e3,620", .data = &genesys_gl852g_data, },
+>> -	{ .compatible = "usb5e3,625", .data = &genesys_gl3590_data, },
+>> -	{ .compatible = "usb5e3,626", .data = &genesys_gl852g_data, },
+>> -	{ .compatible = "usb5e3,629", .data = &genesys_gl852g_data, },
+>> -	{ .compatible = "usb5e3,630", .data = &genesys_gl852g_data, },
+>> -	{ .compatible = "usb67b,2775", .data = &prolific_pl2775_data, },
+>> -	{ .compatible = "usbb95,1790", .data = &asix_ax88179_data, },
+>> -	{ .compatible = "usbbda,179", .data = &realtek_rtl8188etv_data, },
+>> -	{ .compatible = "usbbda,411", .data = &realtek_rts5411_data, },
+>> -	{ .compatible = "usbbda,5411", .data = &realtek_rts5411_data, },
+>> -	{ .compatible = "usbbda,414", .data = &realtek_rts5411_data, },
+>> -	{ .compatible = "usbbda,5414", .data = &realtek_rts5411_data, },
+>> -	{ .compatible = "usb1a40,0101", .data = &vialab_vl817_data, },
+>> -	{ .compatible = "usb1a86,8091", .data = &wch_ch334_data, },
+>> -	{ .compatible = "usb1da0,5511", .data = &parade_ps5511_data, },
+>> -	{ .compatible = "usb1da0,55a1", .data = &parade_ps5511_data, },
+>> -	{ .compatible = "usb2109,817", .data = &vialab_vl817_data, },
+>> -	{ .compatible = "usb2109,2817", .data = &vialab_vl817_data, },
+>> -	{ .compatible = "usb20b1,0013", .data = &xmos_xvf3500_data, },
+>> -	{ .compatible = "usb2207,1808", .data = &rockchip_rk1808_data, },
+>> -	{ .compatible = "usb2207,180a", .data = &rockchip_rk1808_data, },
+>> -	{ .compatible = "usb3431,6241", .data = &corechips_sl6341_data, },
+>> -	{ .compatible = "usb3431,6341", .data = &corechips_sl6341_data, },
+>> -	{ .compatible = "usb5986,1198", .data = &bison_intcamera_data, },
+>> -	{}
+>> -};
+>> +/*
+>> + * List of supported onboard USB devices: compatible and its
+>> + * struct onboard_dev_pdata. The driver uses both, while the platform device
+>> + * creation code in USB core needs only the compatibles, so let each user
+>> + * expand the list as needed instead of duplicating all the data.
+>> + */
+>> +#define ONBOARD_DEV_LIST(entry)						\
+>> +	entry("usb-a-connector", usb_a_conn_data)			\
+>> +	entry("usb424,2412", microchip_usb424_data)			\
+>> +	entry("usb424,2422", microchip_usb424_data)			\
+>> +	entry("usb424,2514", microchip_usb2514_data)			\
+>> +	entry("usb424,2517", microchip_usb424_data)			\
+>> +	entry("usb424,2744", microchip_usb5744_data)			\
+>> +	entry("usb424,4604", microchip_usb4604_data)			\
+>> +	entry("usb424,5744", microchip_usb5744_data)			\
+>> +	entry("usb451,8025", ti_tusb8020b_data)				\
+>> +	entry("usb451,8027", ti_tusb8020b_data)				\
+>> +	entry("usb451,8040", ti_tusb8020b_data)				\
+>> +	entry("usb451,8041", ti_tusb8020b_data)				\
+>> +	entry("usb451,8042", ti_tusb8020b_data)				\
+>> +	entry("usb451,8043", ti_tusb8020b_data)				\
+>> +	entry("usb451,8140", ti_tusb8020b_data)				\
+>> +	entry("usb451,8142", ti_tusb8020b_data)				\
+>> +	entry("usb451,8440", ti_tusb8020b_data)				\
+>> +	entry("usb451,8442", ti_tusb8020b_data)				\
+>> +	entry("usb457,817", usbest_hidtouch_data)			\
+>> +	entry("usb4b4,6504", cypress_hx3_data)				\
+>> +	entry("usb4b4,6506", cypress_hx3_data)				\
+>> +	entry("usb4b4,6570", microchip_usb424_data)			\
+>> +	entry("usb4f2,b354", bison_intcamera_data)			\
+>> +	entry("usb5e3,608", genesys_gl850g_data)			\
+>> +	entry("usb5e3,610", genesys_gl852g_data)			\
+>> +	entry("usb5e3,620", genesys_gl852g_data)			\
+>> +	entry("usb5e3,625", genesys_gl3590_data)			\
+>> +	entry("usb5e3,626", genesys_gl852g_data)			\
+>> +	entry("usb5e3,629", genesys_gl852g_data)			\
+>> +	entry("usb5e3,630", genesys_gl852g_data)			\
+>> +	entry("usb67b,2775", prolific_pl2775_data)			\
+>> +	entry("usbb95,1790", asix_ax88179_data)				\
+>> +	entry("usbbda,179", realtek_rtl8188etv_data)			\
+>> +	entry("usbbda,411", realtek_rts5411_data)			\
+>> +	entry("usbbda,5411", realtek_rts5411_data)			\
+>> +	entry("usbbda,414", realtek_rts5411_data)			\
+>> +	entry("usbbda,5414", realtek_rts5411_data)			\
+>> +	entry("usb1a40,0101", vialab_vl817_data)			\
+>> +	entry("usb1a86,8091", wch_ch334_data)				\
+>> +	entry("usb1da0,5511", parade_ps5511_data)			\
+>> +	entry("usb1da0,55a1", parade_ps5511_data)			\
+>> +	entry("usb2109,817", vialab_vl817_data)				\
+>> +	entry("usb2109,2817", vialab_vl817_data)			\
+>> +	entry("usb20b1,0013", xmos_xvf3500_data)			\
+>> +	entry("usb2207,1808", rockchip_rk1808_data)			\
+>> +	entry("usb2207,180a", rockchip_rk1808_data)			\
+>> +	entry("usb3431,6241", corechips_sl6341_data)			\
+>> +	entry("usb3431,6341", corechips_sl6341_data)			\
+>> +	entry("usb5986,1198", bison_intcamera_data)
+>>  
+>>  #endif /* _USB_MISC_ONBOARD_USB_DEV_H */
+>> diff --git a/drivers/usb/misc/onboard_usb_dev_pdevs.c b/drivers/usb/misc/onboard_usb_dev_pdevs.c
+>> index cdb6949e18ec..543528a11bdb 100644
+>> --- a/drivers/usb/misc/onboard_usb_dev_pdevs.c
+>> +++ b/drivers/usb/misc/onboard_usb_dev_pdevs.c
+>> @@ -24,9 +24,16 @@ struct pdev_list_entry {
+>>  	struct list_head node;
+>>  };
+>>  
+>> +#define ONBOARD_DEV_COMPATIBLE(_compat, _data)	_compat,
+>> +
+>> +static const char * const onboard_dev_compatibles[] = {
+>> +	ONBOARD_DEV_LIST(ONBOARD_DEV_COMPATIBLE)
+>> +	NULL
+>> +};
+>> +
+>>  static bool of_is_onboard_usb_dev(struct device_node *np)
+>>  {
+>> -	return !!of_match_node(onboard_dev_match, np);
+>> +	return of_device_compatible_match(np, onboard_dev_compatibles);
+>>  }
+>>  
+>>  /**
+>> -- 
+>> 2.53.0
+>>
+>>
+> 
+> Does not apply, what branch did you make this against?
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 5
+My bad, this was next and not even a fresh one (next-20261209). I'll
+resend rebased on gregkh/usb.git.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] page_pool: kmsan_unpoison_memory() masks DMA_BIDIRECTIONAL
-  uninit leak
-- [Low] The Fixes: tag names c153da399354 ("netdevsim: support devmem RX
-  and TX bindings", Oct 2026), but the behaviour being fixed is in…
-- [Low] In page_pool_dma_map() (net/core/page_pool.c), the patch inserts
-  the KMSAN comment and the kmsan_unpoison_memory() call between the…
-- [Low] The new comment in page_pool_dma_map()
-  (net/core/page_pool.c:558), "New pages are blank on purpose: the…
-- [Low] page_pool: redundant KMSAN unpoison for DMA_FROM_DEVICE in
-  page_pool_dma_map()
-- [Low] page_pool: unconditional page_address() call in
-  page_pool_dma_map()
-
---
-
-page_pool: fix wrong KMSAN warning for new pages
-
-This commit calls kmsan_unpoison_memory() on newly allocated pages in
-page_pool_dma_map() before they are passed to dma_map_page_attrs(). This
-avoids a KMSAN warning for DMA_BIDIRECTIONAL page pools, where the
-uninitialized contents are checked at map time.
-
-Closes: https://syzkaller.appspot.com/bug?extid=0be490756ab5ac6cbbb2
-
-> Fixes: c153da399354 ("netdevsim: support devmem RX and TX bindings")
-
-[Severity: Low]
-Is this the right commit for the Fixes: tag? The behavior being fixed looks
-generic to page_pool and older than the netdevsim change.
-
-The warning comes from the DMA_BIDIRECTIONAL case in
-mm/kmsan/hooks.c:kmsan_handle_dma_page(), which checks the memory before
-unpoisoning it:
-
-	case DMA_BIDIRECTIONAL:
-		kmsan_internal_check_memory((void *)addr, size,
-					    /*user_addr*/ NULL, REASON_ANY);
-
-That check was added by 7ade4f10779c ("dma: kmsan: unpoison DMA mappings")
-in 2022.
-
-Any driver using PP_FLAG_DMA_MAP with DMA_BIDIRECTIONAL on a KMSAN kernel
-appears able to reach it through page_pool_dma_map(). One example is
-drivers/net/vmxnet3/vmxnet3_drv.c:vmxnet3_create_pp() with an XDP program
-attached:
-
-	.dma_dir = xdp_prog ? DMA_BIDIRECTIONAL : DMA_FROM_DEVICE,
-
-In c153da399354, the netdevsim pool was already DMA_BIDIRECTIONAL. That
-commit only added PP_FLAG_DMA_MAP | PP_FLAG_DMA_SYNC_DEV, which made the
-existing check reachable from netdevsim.
-
-Could the tag name the commit that introduced the KMSAN check, or could the
-changelog say that the problem is generic to page_pool?
-
-> diff --git a/net/core/page_pool.c b/net/core/page_pool.c
-> index 1d97e1028c6e4..8827a4ca63170 100644
-> --- a/net/core/page_pool.c
-> +++ b/net/core/page_pool.c
-
-[ ... ]
-
-> @@ -553,6 +554,11 @@ static bool page_pool_dma_map(struct page_pool *pool, netmem_ref netmem, gfp_t g
->  	 * into page private data (i.e 32bit cpu with 64bit DMA caps)
->  	 * This mapping is kept for lifetime of page, until leaving pool.
->  	 */
-> +
-> +	/* New pages are blank on purpose: the device fills them later. */
-
-[Severity: Medium]
-Is this KMSAN warning really wrong? The page contents look like they can
-reach the device, so this seems to hide the report rather than address
-what it points at.
-
-__page_pool_alloc_page_order() and __page_pool_alloc_netmems_slow()
-don't add __GFP_ZERO, so unless init_on_alloc or init_on_free is enabled
-the pages can hold stale kernel or user data. For a DMA_BIDIRECTIONAL
-pool that data is then exposed in page_pool_dma_map():
-
-  - With an IOMMU, dma_info_to_prot() in drivers/iommu/dma-iommu.c
-    returns IOMMU_READ | IOMMU_WRITE, so the device can read the page
-    while it is mapped. This includes untrusted devices.
-
-  - With swiotlb, swiotlb_tbl_map_single() copies the page into the
-    bounce buffer at map time, even with DMA_ATTR_SKIP_CPU_SYNC.
-    page_pool_dma_sync_for_device() can then copy up to pool->p.max_len
-    bytes again through __swiotlb_sync_single_for_device(). In a
-    confidential guest that buffer is shared with the host.
-
-The exposure itself predates this patch, and kmsan_handle_dma_page()
-already unpoisons the memory after its check, so KMSAN coverage after
-mapping doesn't change. But the map-time check is what reports the
-problem, and this call silences it for every DMA_BIDIRECTIONAL page_pool
-user, not only netdevsim.
-
-Is this exposure considered acceptable for page_pool? If so, could the
-changelog say that and explain why, instead of saying the contents are
-not being sent to the device? If not, would it be better to zero new
-pages for DMA_BIDIRECTIONAL pools, or to use DMA_FROM_DEVICE in pools
-that never transmit from these pages?
-
-[Severity: Low]
-This isn't a functional problem, but is this comment in page_pool_dma_map()
-(net/core/page_pool.c) accurate?
-
-The pages are uninitialized rather than blank. __page_pool_alloc_page_order()
-and __page_pool_alloc_netmems_slow() allocate with the caller's gfp and don't
-add __GFP_ZERO, so the pages may hold stale data.
-
-The device also doesn't necessarily fill them. In the netdevsim pp_hold test,
-nsim_pp_hold_write() only allocates, holds and returns the page.
-page_pool_init() also documents that these pages can be used for sending:
-
-	/* DMA direction is either DMA_FROM_DEVICE or DMA_BIDIRECTIONAL.
-	 * DMA_BIDIRECTIONAL is for allowing page used for DMA sending,
-	 * which is the XDP_TX use-case.
-	 */
-
-The comment also doesn't mention why the call is needed, which is the KMSAN
-check done at map time for DMA_BIDIRECTIONAL. For DMA_FROM_DEVICE, the only
-other direction page_pool accepts, kmsan_handle_dma_page() already unpoisons
-without checking.
-
-Could the comment say that the contents are uninitialized, that nothing
-meaningful is being sent at map time, and that the unpoison avoids the
-DMA_BIDIRECTIONAL map-time check?
-
-> +	kmsan_unpoison_memory(page_address(netmem_to_page(netmem)),
-> +			      PAGE_SIZE << pool->p.order);
-> +
->  	dma = dma_map_page_attrs(pool->p.dev, netmem_to_page(netmem), 0,
-
-[Severity: Low]
-This isn't a bug, but does this add work to page_pool_dma_map() when
-CONFIG_KMSAN is disabled?
-
-The !CONFIG_KMSAN stub of kmsan_unpoison_memory() in
-include/linux/kmsan-checks.h is an empty static inline function, not a
-macro, so its arguments are still evaluated.
-
-On 32-bit CONFIG_HIGHMEM kernels that use HASHED_PAGE_VIRTUAL,
-page_address() is an out-of-line function in mm/highmem.c. The compiler
-can't drop that call even though the result is unused, so each newly
-mapped page pays for it on architectures that don't support KMSAN at
-all.
-
-netmem_to_page() also contains a WARN_ON_ONCE(), and it is now expanded
-twice in this function, once here and once for dma_map_page_attrs().
-
-The cost is small next to the page allocation and the DMA mapping, but
-it looks easy to avoid. Could the function do the conversion once, with
-something like struct page *page = netmem_to_page(netmem), use that for
-both calls, and put the unpoison under IS_ENABLED(CONFIG_KMSAN)?
-
-[Severity: Low]
-This isn't a functional problem, but does this call need to run for
-DMA_FROM_DEVICE pools?
-
-page_pool_init() accepts both DMA_FROM_DEVICE and DMA_BIDIRECTIONAL with
-PP_FLAG_DMA_MAP, and page_pool_dma_map() now unpoisons the pages in both
-cases. For DMA_FROM_DEVICE, kmsan_handle_dma_page() never checks the
-memory and only unpoisons it:
-
-	case DMA_FROM_DEVICE:
-		kmsan_internal_unpoison_memory((void *)addr, size,
-					       /*checked*/ false);
-		break;
-
-So there is no warning to avoid in that direction, and
-kmsan_internal_set_shadow_origin() ends up writing the shadow and origin
-metadata twice for the whole PAGE_SIZE << pool->p.order range on each
-new allocation. This only costs time on CONFIG_KMSAN kernels, but
-DMA_FROM_DEVICE is the usual direction for RX-only pools.
-
-The changelog only describes a DMA_BIDIRECTIONAL problem. Could the call
-be made conditional on pool->p.dma_dir == DMA_BIDIRECTIONAL? That would
-also make it clearer in the code why the unpoison is there.
-
-[Severity: Low]
-This isn't a bug, but could the KMSAN block go above the existing "Setup DMA
-mapping: ..." comment in page_pool_dma_map() (net/core/page_pool.c)?
-
-That comment describes the dma_map_page_attrs() call and used to sit directly
-above it. With this change it is followed by a blank line, a second unrelated
-comment and the kmsan_unpoison_memory() call, and the mapping call no longer
-has a comment next to it.
-
->  				 (PAGE_SIZE << pool->p.order), pool->p.dma_dir,
->  				 DMA_ATTR_SKIP_CPU_SYNC |
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261228083532.666909-1-kanishk25249%40iiitd.ac.in
+Best regards,
+Krzysztof
