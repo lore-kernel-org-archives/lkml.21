@@ -1,121 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798708923;
-	b=2Q5MbwJnM9+H4XUHTU9vFowF/nND/73LE1eKbFBIFaUBaMlNXO411JUdYD1EO7eaHkUW
-	 1SDUYfLRgLS5/R3eNzM4esFVbOLB1jlC/ufYGYdTL6YHGRM7YfLdSIcWRa2jWsiUW6esh
-	 IDBttNpiofZ2GkDEnv+pvd7AJ9Jkr4nnC02pD+p5J7poISWm6THEWS7QTkR7pTbbXuvX4
-	 pZBCCtsrf9Dxsa8Mq4L958UrlFR+1qUyyi96HW2qAAjtYMRGBmXdItVFoeWIAgBMNA9x9
-	 1zA/meTPik+wqg2ZSx+skvsFG23uej+27RGnvfB/ezNr/zJUrVTBjkN4/UBSXTyDfvg==
+	t=1798708998;
+	b=IzUxLgxE+msWJ/sQoJHM9HqqD5ffQHfzSY2bra7d5g/56EY97P/8R8Z8h25WAS/furtM
+	 La3NIbqP2nssI6TsIdacULPLox341BHEukfCcjzOpplsAtcZtbPn7feGrcxYryQqVioZl
+	 x47BQfd0jKFFeMSPNWQHblbnY5HU/elRPu/JEiOWeH5DBVljDPKVb44HIjDywVYl6LQSa
+	 S8htRRivHq3XbCfHB0wDFuCwuwhIDdq+HFjbaVDdu1kmC3iW69mrWC3yQ1nvQHMrlus2R
+	 tsiiTyYxaOdyqwex8qMIyQEjfh3CTAHNQJvdakQjBZk5IIcWhO2tBVqzKOCx/dhv25g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798708923;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=WKc3t9WoJ9uCmHB93j+SdNmoizats8djW7bp80MkCik=;
-	b=JTLjwZtRyiPA/A4dNbGH9zv1e6oP6zWb9KxOJm4ttMy5snzRAxc9v8in+CJtVF8WpR+e
-	 bKFKMr0FFNGSKrLoLHhWO6wV5Y/zeFAy/S/v0MogZtwVZZXdbmKrvA8RSy8bUiZN2ss4A
-	 6peLO6GpNZ6CxMmLmcirhW4VBMOhIHWG3JouXqMGBSdGpcHGbKVHD46kCt8MHPJM9afwk
-	 n8Ga8DxLQw8TcDHPJB8SrkdLxaJaQgA1iWCPldh0AEOAOrBRuIcCcr8pYAi+ZIGxLSRIs
-	 3i4SPu3jCv/sWATsdvNvgPNKuD/oOVuXpmxLQeFJjl8Mee5z3WHOzMfAcXiA2yFXNSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798708998;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=OHXOpjLuJZE5HLBtM70MNcdOGMUtvkinzgpduLOHwHA=;
+	b=EIA9tKG14CAfwwfhnHO2AbbVYJS6i6Pw20iwVObq3zYpxSwNLNAWfg65OmPhfWMnBQ6h
+	 jYBYRiQb2dzhT+1pKZl6srrf4aq52m3NyPBaIGb4d9su8C7tXfb7Y4mPHIv5vlHIoMXgI
+	 6092wbZpagcYAlASPkC3JKXFqQrjOSMNdyiUpka/cwZKlOpH8aR/Fcjf0G8F0LytIW19A
+	 lZM/pGuBZsHGaIiYSeJqZ+rZMxfEn2yl79ktb+qFJ2c80S5UsLxrpSPXv9kKJXFgtKBOj
+	 2GMzVbKnOeQYq+KLKFZOeVk4qelx1pnBru6VTVLDD44/fg2oUJMw7+EWupo3sfWTT5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Qr6WqWl+;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=acnUOLUB;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=neIcERmE;
+	arc=none smtp.remote-ip=220.197.31.7
+Received: from m16.mail.126.com (m16.mail.126.com [220.197.31.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56239606A68C
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 09:22:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56239606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30B9E606A31F;
+	Thu, 31 Dec 2026 09:23:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30B9E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Qr6WqWl+;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=acnUOLUB
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BV5toKe3361354
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 09:22:02 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=WKc3t9WoJ9uCmHB93j+SdNmo
-	izats8djW7bp80MkCik=; b=Qr6WqWl+b7gGjQcBEcdb8dRcRETclaTYdIpFfrA8
-	YMe6YqdKeRuAyzrODuCd9fMuiw98IENezFbEfzKt75o6wVv4GVcR+cealQd0cunV
-	AjTkO6DCDdF8w/DDAefF2A6DEYI/1gf1cGkaNb0sktAWcgVCFOqg1/huHLvSydCc
-	qIbtIPGMCKhUstqwoOgtoWLWs0jRAazuQi7rFHbaZr8X7mU38kjJtpXpvKoCnwnT
-	T+IsmQrX69BiudUJMLGYLOf8FokUPq3kKylG3DjaKb6Rkeot+9b/5V1XxFeYp4gV
-	SLJRt2btVORtF7U1r/VuIr/nvlHmAB/zfBevJVuDU1EpQA==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jwdu40vrx-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 09:22:02 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f69fa74768so77229605ad.2
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 01:22:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798708922; x=1799313722; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=WKc3t9WoJ9uCmHB93j+SdNmoizats8djW7bp80MkCik=;
-        b=acnUOLUB5PX3TiOB88cuA9ldMvqmEi9KCItKcAoN/omylok1MA06OBVZy/MZF/3pbV
-         o/WoMt2SdXNakz1+VMbXA0C/UtmLirESfevRLVS0olwRuNjTTkFF/6dxtLhkE+sUo2mg
-         3GOT/FoDWNeCD6mj/xZMS9K/HFIa6vzL1E/lqMG4LulRyNwAG6AlCwiIkj7dO9SQmCI6
-         Hgd5uHRXH38N9XJcmEUcyO6ujDcLZ4tYaF9p2cFDvi2meAmMxl2omUYOwjP0DU+5QnaW
-         LR5h7rY2n+lt3ueGnbgM9GyRALvbI8Ey3kPYeFgDGCvX+jfZy2Cs6kNJZz4oOkeFp7fS
-         3hQw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798708922; x=1799313722;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=WKc3t9WoJ9uCmHB93j+SdNmoizats8djW7bp80MkCik=;
-        b=XcIOQhKNggOjZBeQe+8iPJlxqYFKJvLjAwg7CWw0UWoQCVH3gKE23k3rRmKolw5QKU
-         sJr8/vSSdaAYM2HewKRLgF1HVp23DulKq9QlXr5QaK01qlcMaptbqVZsuiBSrq8ILSQR
-         JSvXHrsgZ5vVceb9ZChnilwdqd5CeJ+MBAM6TNI1FdB/2sRZ4oXyQsvXMQ9N01JlWgJt
-         KFMl9CLr6kmzI/Dsbq99fQnsAeLRizLa5y9shF86dFtxhmUAWXBXSwxMmt0/wUJ/nsVJ
-         g7JnK1zfw2cH/jJOmpgVyv9cpm0XzOrAmBZgfBGHqjUlfypjpjAnTcRfnP0ch5pKnEMw
-         G3TQ==
-X-Forwarded-Encrypted: i=1; AL+hErFiYW8ynmzIJEF9U0bBN/UmzXbwdGDT5+EOpfQWj29QS8wv1fhXVj/lLi063KnSxlEf4IiMO2+NbgZFsR0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFOzb77q9BapzngGyRjY9E96HId/Nqll3toWqW6Hv3IN0+nrrp3
-	LRbdq/17pB3rWh8EGD+/Btju4/oXKdmIKzPzNk7JcEJonVK6wewOLo9lwdz1Olv8S83/2Mt3+ES
-	WAaM4o0+zFoIiQGylvJ3/TwH1GUfK6BcEGvmFWrIBUfdgE9xBe1U+nF5A21yevYwsRIA=
-X-Gm-Gg: AZFdTZd/u1MAA6s4Z/o06epuSTXx9vHuqyyVHmX6Bi4fO+agFbeBZ3mFr0So9oRcJWS
-	nQNUT3f3Y0OZtlCCNYxXWHwk6+NoykrWRz9h36Mpmbbvrow4ozckaWw5ZAN12JmLSRMeVw9HfcX
-	oONRTtyw6qS7w4+CFuSI5AO3YWhtusm+eqkmZ6JjxAo+9IkOIYJBULwYyKIM823DCOaQ6e+f8Os
-	JTrOaSRQRLhR099CIFexO4NkN+j4Y7g3Qry3gV15F7+MFPOitpjwCH0C4ERB2e/w3xiaQgp95ix
-	AdwMY1ffd/Us2Sc0a951iQDi1/2NJQEGI0RtAVA1wlSqCzigB5BSHlXbfCTMJ0XrmJa+y5anwJ1
-	5Dhi71zfOUWyP5wyfVZYiM6us04ASyNl+lZOmmUkQtKCHZ9fRQ5GZvLDIyMm3dP46IO8UZ9bDjB
-	957zVeTsyOdsqt3gffR/wc+pg=
-X-Received: by 2002:a17:903:46c8:b0:2f7:61a8:24ef with SMTP id d9443c01a7336-2f7722fc8b7mr249429545ad.15.1798708921564;
-        Thu, 31 Dec 2026 01:22:01 -0800 (PST)
-X-Received: by 2002:a17:903:46c8:b0:2f7:61a8:24ef with SMTP id d9443c01a7336-2f7722fc8b7mr249429235ad.15.1798708920925;
-        Thu, 31 Dec 2026 01:22:00 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y.na.qualcomm.com ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7165f8cd7sm233218595ad.53.2026.12.31.01.21.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 01:22:00 -0800 (PST)
-Date: Thu, 31 Dec 2026 17:21:55 +0800
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-Cc: Vinod Koul <vkoul@kernel.org>, Srinivas Kandagatla <srini@kernel.org>,
-        Bard Liao <yung-chuan.liao@linux.intel.com>,
-        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] soundwire: qcom: Stop accessing the controller while the
- audio DSP is down
-Message-ID: <azYes4WzOgpAWiQq@QCOM-aGQu4IUr3Y.na.qualcomm.com>
-References: <20261216135802.243329-1-shengchao.guo@oss.qualcomm.com>
- <8202d8fd-763a-491d-9f95-a2d19d544440@linux.dev>
- <ayOHvwHYorjE2Ykm@QCOM-aGQu4IUr3Y>
- <9e2ac5ef-0453-43dd-8f66-26f49e539181@linux.dev>
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=neIcERmE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=OH
+	XOpjLuJZE5HLBtM70MNcdOGMUtvkinzgpduLOHwHA=; b=neIcERmEXoaJCWSmA8
+	5REQTLgUAm95EiEwKSmlVSn/xEwjcaG8hX2oDBad+q69bvxYjigKsDJY+0Zwk2mD
+	j7SF5CqgX+0Tuw2ATI/7bbb4iJvfgARIk3e0NHZHD08bfirFJevv1ZnOmp4ObQ6C
+	Fjk4i6jfAhg/f4SWUu+fziugQ=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3LwDQHjZrjO_PFw--.55515S3;
+	Thu, 31 Dec 2026 17:22:27 +0800 (CST)
+From: Linkui Xiao <xiaolinkui@126.com>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	shuah@kernel.org,
+	sd@queasysnail.net,
+	horms@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	xiaolinkui@kylinos.cn,
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH net v4 1/3] vlan: fix MTU limit and propagation over macsec
+Date: Thu, 31 Dec 2026 17:22:18 +0800
+Message-Id: <20261231092220.3157792-2-xiaolinkui@126.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261231092220.3157792-1-xiaolinkui@126.com>
+References: <20261231092220.3157792-1-xiaolinkui@126.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,113 +72,201 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <9e2ac5ef-0453-43dd-8f66-26f49e539181@linux.dev>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAzNyBTYWx0ZWRfX9yh2tEFVfTTy
- v0nlSF+ANeWWrfztMxvxulMph53BFVz/shmBURiao3hFyck8wqbctPoJvnyaDWNk7ifSQe+ZOTa
- g5EYzQ7dya+edpkwzf4KvkLf5++gZTQ=
-X-Proofpoint-GUID: AKR0gIJJkIksZrSAXuwDxqq5pTU8R5J9
-X-Authority-Analysis: v=2.4 cv=dPYzC+Zb c=1 sm=1 tr=0 ts=6b361eba cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=aNesyfuzsFiVYmhfdvYA:9 a=CjuIK1q_8ugA:10 a=324X-CrmTo6CU4MGRt3R:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAzNyBTYWx0ZWRfX1SWaDNu1k+tP
- /XsGTH79T48KzYW4bLJockfOqqk55dtjAfp1Pe3N7G8Zuhk3NPXaJ5DjMVO/N+8gSW4j0mf/sS9
- 3tW3EZbCa+SstjEWERCGUaS2Ew44YlGqGphZej3Kky9dekXn6DcXdk8pKqhT8jimeYSKX3+Gv2k
- wR+ZvZGFybkQ1tFvbQBxPlD/i5Yhew3fSv6uwnxD8a0M4a87Wx09sF985n0hKDe+w2KvyhWJFQW
- z9bu+S5AqB/jQZEvpcQgNWRgy3DDVC4feyxkqweHk6A7ELRHbi1wvCEREx0R4b6uD9HVF+HXBZ0
- 2yS1GCVXEX5iF/UCQI9hbo40HQ/Kb27YngzVVzrHD6OUNRuRC1ntwPLMdcMMbW3WnP+QTJ6NDiC
- WPQB55i1U13bSBvV7K1Fj2xT60Ff4rUUJRh6UHDY8YnxOE4dH0sEMiEIMwk6RPTBFOKxF7AIvSp
- jS81hHMSuGiS/e7DZ0Q==
-X-Proofpoint-ORIG-GUID: AKR0gIJJkIksZrSAXuwDxqq5pTU8R5J9
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-31_02,2026-12-30_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 impostorscore=0 phishscore=0 adultscore=0 bulkscore=0
- malwarescore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0
- priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612310037
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3LwDQHjZrjO_PFw--.55515S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxtrW5AF17AFW5WryxXrWxXrb_yoW3WrWrpF
+	W0kF9rKrWktasY9F1v9w48WF1Fqw4kJw4IkrnYy3WFk3y5XFyfZrW0ga9xGFy8ZFWvyFy5
+	tFsrZr4DKF4DCF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UVrWwUUUUU=
+X-CM-SenderInfo: p0ld0z5lqn3xa6rslhhfrp/xtbBlBMk+ms2HtOkVQAA34
 
-On Thu, Dec 17, 2026 at 11:20:00AM +0100, Pierre-Louis Bossart wrote:
+From: Linkui Xiao <xiaolinkui@kylinos.cn>
 
-[...]
+vlan_dev_change_mtu() and vlan_newlink() compute the largest MTU a VLAN
+may use over its lower device as real_dev->mtu - VLAN_HLEN when the
+lower device cannot offload the VLAN header (macsec). The subtraction
+is unsigned and does not saturate.
 
-> > Preventing it is the point, and the runtime PM reference does that for
-> > the access that resets the machine today, the one in runtime suspend.
-> > The check on register access is for the crash case: there, the DSP is
-> > already gone at QCOM_SSR_BEFORE_SHUTDOWN, and the stream teardown that
-> > follows when the sound card goes away still disables and deprepares the
-> > stream, which transfers on the bus. Failing those transfers is the only
-> > safe option, and the teardown carries on regardless, as the card is
-> > being removed. I'll document it as that in v2.
-> 
-> Yeah but the entire stream state machine assumes the hardware is
-> functional. It doesn't make sense to disable/deprepare a stream if the
-> hardware is gone already. Somehow you need a kill switch for the whole
-> SoundWire bus/streams, where you only deal with clock/power usage. On
-> restart you assume that it's a hardware/bus reset and work from there.
+macsec sets min_mtu to 0 and macsec_change_mtu() only checks the upper
+bound, so the lower MTU can legitimately end up at or below VLAN_HLEN:
 
-Agreed, that's a better structure than threading the restart through
-runtime PM. Let me give the hardware background first, as it's what
-made v1 look the way it does.
+  ip link set macsec0 mtu 2
+  ip link add link macsec0 name v type vlan id 10
 
-The SoundWire controllers on these SoCs sit in the LPASS, and their
-clock comes from the WSA macro, which gets its own clock from the audio
-DSP: the DSP turns the LPASS clocks on and off on request of the
-kernel, through the q6prm service. When the DSP stops or crashes, those
-requests are dropped, and once it is running again, q6prm makes them
-again when its service comes back, a little over 100 ms after remoteproc
-reports the DSP up in my traces. Until then the controller has no
-clock, and any access to its registers hard resets the SoC, without a
-kernel message. I hit that both while the DSP was down and in the
-window after it was back.
+v then gets MTU 4294967294 (0xfffffffe), above its own max_mtu of
+ETH_MAX_MTU, and "ip link set v mtu 9000" passes the -ERANGE check as
+well. Both values were confirmed on an unpatched kernel.
 
-So the two notifications remoteproc gives are both at the wrong time
-for a restart: QCOM_SSR_BEFORE_SHUTDOWN comes before the DSP stops, but
-after it is already gone on a crash, and QCOM_SSR_AFTER_POWERUP comes
-too early to touch the hardware. v1 worked around the latter by
-restarting the bus on the next runtime resume, whose clock enable only
-succeeds once the clocks are back. That is where the state variables
-and the suspend come from, and I agree it's fragile: it doesn't recover
-a bus that stays active across a restart either.
+The automatic MTU shrink propagation does not enforce the limit
+either: vlan_device_event() only schedules VLAN_WORK_MTU when
+vlandev->mtu > dev->mtu, and vlan_dev_work() clamps to real_dev->mtu.
+For a macsec lower device that target is rejected by
+vlan_dev_change_mtu() with -ERANGE, the error is ignored, and the VLAN
+device keeps an MTU that the lower device can no longer carry,
+blackholing full-size packets:
 
-For v2, I'd do what you suggest:
+  ip link add lower0 type dummy
+  ip link set lower0 up mtu 1500
+  ip link add link lower0 name macsec0 type macsec encrypt off
+  ip link set macsec0 up
+  ip link add link macsec0 name vlan10 type vlan id 10
+  ip link set vlan10 up
+  ip link set lower0 mtu 1400
+  # macsec0 clamps to 1368, vlan10 stays at 1464 instead of 1364
 
- - On power-down, a kill switch: from then on nothing on the bus is
-   accessed, the streams are torn down without bus transactions, the
-   peripherals are marked unattached, and the controller only drops its
-   interrupt and clock.
+Add a vlan_max_mtu() helper in vlan.h that performs the
+netif_reduces_vlan_mtu() check and saturates the subtraction at 0, and
+use it in vlan_dev_change_mtu(), vlan_newlink() and both propagation
+paths, so all four sites compute the limit the same way. A VLAN
+created over such a macsec device gets MTU 0, oversized manual MTU
+changes are rejected with -ERANGE, and the propagation paths clamp to
+vlan_max_mtu(real_dev) whenever the VLAN MTU exceeds it.
 
- - On power-up, a complete bus restart, as after a hardware reset:
-   initialize the controller and let the peripherals attach and be
-   enumerated again. To do that at the right time, I'd add a
-   notification from q6prm for when the LPASS clocks are available
-   again, rather than using QCOM_SSR_AFTER_POWERUP.
+When the macsec MTU drops to VLAN_HLEN or below, the saturated limit is
+0, which is a valid VLAN MTU: vlan_setup() sets min_mtu to 0. Clamping
+existing VLANs to 0 keeps creation, manual changes and propagation
+consistent, and preserves the pre-existing clamp-to-0 behavior for a
+macsec device at MTU 0. Lower devices that do not reduce the VLAN MTU
+keep following real_dev->mtu, including down to 0.
 
-For the kill switch, I don't think the SoundWire core can currently
-take a bus down without bus transactions, as the stream state machine
-assumes working hardware, as you say. Would you prefer that in the
-core, e.g. a way for a manager to mark its bus dead so that stream
-operations complete without touching it, and to start it again from
-reset, or kept in the qcom driver?
+The limit enforcement and the propagation paths are changed in a
+single patch on purpose: converting only vlan_dev_change_mtu() first
+would make the propagation clamp fail for macsec MTUs 1 to 3, which
+used to succeed through the wrapped limit, leaving a bisection window
+with an oversized VLAN MTU.
 
-> > This is the sequence the qcom driver already uses: the controller
-> > enumerates in hardware, and the driver passes the result to the core
-> > with sdw_handle_slave_status(), in probe, in the interrupt handler, and
-> > in runtime resume for buses without clock stop. The patch reuses it for
-> > a bus that was reset. A core helper for re-enumerating after a manager
-> > reset would be cleaner, and I'm happy to look at one, but it would also
-> > change the existing callers.
-> Humm, not sure what enumeration means for a controller. The enumeration
-> sequence is defined in the SoundWire spec only for peripherals.
+The netif_set_mtu() return value in vlan_dev_work() stays ignored:
+with the propagation paths and vlan_dev_change_mtu() computing the
+same limit, the -ERANGE failure described above can no longer occur.
+A clamp can still fail silently, e.g. when a notifier vetoes the change
+(netif_set_mtu() only logs errors that carry an extack message), and
+the VLAN then keeps its old MTU as before. Do not add a print here: an
+unratelimited one could be triggered repeatedly from userspace. Update
+the VLAN_WORK_MTU comment to match the new behavior.
 
-Sorry, that was sloppy wording. I meant the peripherals: the controller
-has a hardware enumerator that reads the device IDs of the attaching
-peripherals and assigns their device numbers, and the driver then
-passes the result to the core with sdw_handle_slave_status().
+Both issues were confirmed with the reproducers above on an unpatched
+kernel. The fix was developed with the help of an AI coding assistant
+(Codex CLI). Build tested; the selftest in patch 3 covers these cases
+and fails on an unpatched kernel.
 
-Shawn
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/netdev/179690193271.3148.7137054189173343652@kernel.org/
+Closes: https://lore.kernel.org/netdev/179854006632.2435140.7600000369400430933@kernel.org/
+Fixes: 18d3df3eab23 ("vlan: use a valid default mtu value for vlan over macsec")
+Signed-off-by: Linkui Xiao <xiaolinkui@kylinos.cn>
+---
+ net/8021q/vlan.c         |  7 +++++--
+ net/8021q/vlan.h         | 12 +++++++++++-
+ net/8021q/vlan_dev.c     | 13 +++++++------
+ net/8021q/vlan_netlink.c |  3 +--
+ 4 files changed, 24 insertions(+), 11 deletions(-)
+
+Tested on v7.4-rc6 (x86_64 VMware VM): the four bug-detecting selftest
+cases fail without the fix and all five cases pass with the full
+series. The full selftest output is included below the --- line of
+patch 3, and the manual verification of the legacy ioctl creation
+path in patch 2.
+
+diff --git a/net/8021q/vlan.c b/net/8021q/vlan.c
+index ec9a7cc8afc74..de146e27ba814 100644
+--- a/net/8021q/vlan.c
++++ b/net/8021q/vlan.c
+@@ -415,14 +415,17 @@ static int vlan_device_event(struct notifier_block *unused, unsigned long event,
+ 		}
+ 		break;
+ 
+-	case NETDEV_CHANGEMTU:
++	case NETDEV_CHANGEMTU: {
++		unsigned int max_mtu = vlan_max_mtu(dev);
++
+ 		vlan_group_for_each_dev(grp, i, vlandev) {
+-			if (vlandev->mtu <= dev->mtu)
++			if (vlandev->mtu <= max_mtu)
+ 				continue;
+ 
+ 			netdev_work_sched(vlandev, VLAN_WORK_MTU);
+ 		}
+ 		break;
++	}
+ 
+ 	case NETDEV_FEAT_CHANGE:
+ 		vlan_group_for_each_dev(grp, i, vlandev)
+diff --git a/net/8021q/vlan.h b/net/8021q/vlan.h
+index 4930e6e861091..a8eae98e11078 100644
+--- a/net/8021q/vlan.h
++++ b/net/8021q/vlan.h
+@@ -115,6 +115,16 @@ static inline netdev_features_t vlan_tnl_features(struct net_device *real_dev)
+ 	return 0;
+ }
+ 
++static inline unsigned int vlan_max_mtu(struct net_device *real_dev)
++{
++	unsigned int max_mtu = real_dev->mtu;
++
++	if (netif_reduces_vlan_mtu(real_dev))
++		max_mtu = max_mtu > VLAN_HLEN ? max_mtu - VLAN_HLEN : 0;
++
++	return max_mtu;
++}
++
+ #define vlan_group_for_each_dev(grp, i, dev) \
+ 	for ((i) = 0; i < VLAN_PROTO_NUM * VLAN_N_VID; i++) \
+ 		if (((dev) = __vlan_group_get_device((grp), (i) / VLAN_N_VID, \
+@@ -126,7 +136,7 @@ void vlan_filter_drop_vids(struct vlan_info *vlan_info, __be16 proto);
+ /* netdev_work events propagated from the real device, see vlan_dev_work(). */
+ enum {
+ 	VLAN_WORK_LINK_STATE	= BIT(0), /* sync up/down with real_dev */
+-	VLAN_WORK_MTU		= BIT(1), /* clamp mtu to real_dev's */
++	VLAN_WORK_MTU		= BIT(1), /* clamp mtu to vlan_max_mtu(real_dev) */
+ 	VLAN_WORK_FEATURES	= BIT(2), /* re-inherit real_dev features */
+ };
+ 
+diff --git a/net/8021q/vlan_dev.c b/net/8021q/vlan_dev.c
+index 401ae08f16f47..768a8fe1dd19a 100644
+--- a/net/8021q/vlan_dev.c
++++ b/net/8021q/vlan_dev.c
+@@ -179,11 +179,8 @@ static netdev_tx_t vlan_dev_hard_start_xmit(struct sk_buff *skb,
+ static int vlan_dev_change_mtu(struct net_device *dev, int new_mtu)
+ {
+ 	struct net_device *real_dev = vlan_dev_priv(dev)->real_dev;
+-	unsigned int max_mtu = real_dev->mtu;
+ 
+-	if (netif_reduces_vlan_mtu(real_dev))
+-		max_mtu -= VLAN_HLEN;
+-	if (max_mtu < new_mtu)
++	if (vlan_max_mtu(real_dev) < new_mtu)
+ 		return -ERANGE;
+ 
+ 	WRITE_ONCE(dev->mtu, new_mtu);
+@@ -1096,8 +1093,12 @@ static void vlan_dev_work(struct net_device *vlandev, unsigned long events)
+ 		}
+ 	}
+ 
+-	if ((events & VLAN_WORK_MTU) && vlandev->mtu > real_dev->mtu)
+-		netif_set_mtu(vlandev, real_dev->mtu);
++	if (events & VLAN_WORK_MTU) {
++		unsigned int max_mtu = vlan_max_mtu(real_dev);
++
++		if (vlandev->mtu > max_mtu)
++			netif_set_mtu(vlandev, max_mtu);
++	}
+ 
+ 	if (events & VLAN_WORK_FEATURES)
+ 		vlan_transfer_features(real_dev, vlandev);
+diff --git a/net/8021q/vlan_netlink.c b/net/8021q/vlan_netlink.c
+index 8c0c33cff4539..47fdb14fe0866 100644
+--- a/net/8021q/vlan_netlink.c
++++ b/net/8021q/vlan_netlink.c
+@@ -178,8 +178,7 @@ static int vlan_newlink(struct net_device *dev,
+ 	if (err < 0)
+ 		return err;
+ 
+-	max_mtu = netif_reduces_vlan_mtu(real_dev) ? real_dev->mtu - VLAN_HLEN :
+-						     real_dev->mtu;
++	max_mtu = vlan_max_mtu(real_dev);
+ 	if (!tb[IFLA_MTU])
+ 		dev->mtu = max_mtu;
+ 	else if (dev->mtu > max_mtu)
+-- 
+2.25.1
+
