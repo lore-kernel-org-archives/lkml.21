@@ -1,79 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798718755;
-	b=eezUbVpNlLujuxURGF421BEtuTzYptx+J6mgiWK+AGyZlS7JOlaPvm9AycmyiUQJl+/X
-	 laxTS2TDf8kMW5V7exHK5aTKqll+NuWlGrTGv9dqyyHqN+gTdvKmqapSmiWhttwn5pvL9
-	 cl6/+Fvpq6bjBG5tgJmWzMHPc8f0DBcR7PBjc9t9923rTBeCtBGzHJ1CnlvkQM1W810HX
-	 KKrVwcqnegg6etWKGIfwlne6si3AmL1lxf4+Jk1paEFpR3bUHYNCUxYMHnuawEeB/ZgjT
-	 YsAd4bpgjimIAO52Lk4KiB6pvzdl5jLUeh/1aJkdH2A9VfWarmt+kVpR4GwcLl71XTQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798718755;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=oy5H6ds5RQEpLgTEqdtg2SlZgiHoOx7JZDD6NA5NbYQ=;
-	b=NqYHJIIZLH5EGwm37q8fb9c+/tSdQhHfTR3RIZ4uE5o5Fu8qHdJ8PCQw2bBf8FLsWvyh
-	 5FBG+0wnmrJPeBtquu6djONmMyT6E6XyX65waPVEsZVEjY6Vd77N+o3LBHwVZg62oPDu7
-	 WifP8Oc5sfwW0gIbB6ynxO5WIVuryJEXYu0gdX7gAP/n0+G62Ycd1p9usoMVkKLD0QRn1
-	 Elt739wYVvuRWtQc2bMtLoD8SDSLK3hVitAwmSFke4jpNGm+o1ohhGpTzb7D74rSQJjqJ
-	 8H5HsGVL20sKVtF9OHxQygdZA+dPH9QsUDWXqziC13WPrFqYOHQNxavXRRDaIEIM0zA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIi5EQTC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA8E1606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 12:05:55 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIi5EQTC
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798718755;
-	b=22n/8N5VcHpEdFyqFbsUVdyitmMrsJZvOh9pcnyYCcXFJ4Ke6ZTZJeepEnNrEZ7eE45K
-	 mEkkRuIhocZKqQTBi1knSQDYaCFzUovU9VrUpt+Gfjhck8KZJ5pJurHdGgucuNUMm/wX1
-	 FHFQX8A3g+dEp86LpsbSZXuJuuE5TwGw0p9nIFrZ1ktL8NfQAz+WzGbSq7jys5MxAp8MQ
-	 xiM3Mv5iiBZ6h1WBQozj4h0300S0JvqsOZ0EwG67DIonGVYslbTuTe7pwMmfLUUfBB3sq
-	 f+49TSeR4+HxBpYVN8MIivwT6JaYzvppK+gET4nQ3EVOsq5XQFyEqpfjdVxbhdOXizg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798718755;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=oy5H6ds5RQEpLgTEqdtg2SlZgiHoOx7JZDD6NA5NbYQ=;
-	b=vJR8Dj3jMUYaxQlGPCsK3LFOSey132kB3Paa0KyvGatvjx/8ryqWeJLd6CbgzI7FQbSK
-	 FVoUs6M2USiApw4JSC4pJMjwhL0dUwf/sPLITRevCDov5XysuJYS9+JPpZdYw9/uZwI8W
-	 Ihw3RHaiX20MmJP1fx7ct0MEiKfF6v+N9yLW1lnvLj4r+kz7HpAN1bPsLgbYPMeiBYtIb
-	 8+jXaur9a6uO+zPZV8XjVA0N9j+7e+UdwcwymkDw2vqFba/P3kCMeUb8PvF0nWXgVOaXT
-	 NOx1bcdyYbne0lDyhqq1LktXBiL5/UY0wloJUEMMh9h6lu08TnmvS/4+PbjkU5zQ+yA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798718863;
+	b=hIqrRE3jIgj7sH3WQoBs+LKBlJFtWek72RpDjsPTEoy5dmrYC3DgcmB9fw39ojYusJQ5
+	 e/YpGLT8OSxBh7areZtY4WnsCLSiF5Vq3ZW8s8BpjwCxkhi50SWwmBlzWht3WLwFpOvJ+
+	 PaAU2PcDebfDH19YyYMJtgeKxf39yuSnc3nQnU/A6Fcy3WL+gtyeLk+PP1JzHfq1Kuhjg
+	 n6RxbOIhwF8fHv5sf0EqK9T8TcH9PyGd/1qgT6eN8RpT7014C24dQnW0RD8qONcpqE20c
+	 6Phekjyed+SQWUYAv1S044zBlY/t1tQYmyoRwkCzzE0WpbSO6L23nn/Jh5nICbRO7qQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798718863;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=jfAXcDdpJbCPDTYhLcVY+Mb3oxHCsmnGpvWwGmewTgo=;
+	b=l/j4+2997E4l0lKbrzD90ENv+/u4/yYkYMyCmZDZ5y4rqnU3rWx8k125vcS8UETvjRGI
+	 yU4EBQvh3oYJrCl99eDyxExAOH112/etVDv9iXiNmKcJe33d5Ht1IqCUw5T2QJqAW9zc3
+	 mZFWkqA/6gv25NWyPac24C1DxvxNfbHZ84mKhVQW92CEYH3cM/PRV43+D1/VnlqGPO9Q9
+	 kBTJNS8KgCRuH4my/qgjpArXy3cFwOejsf0M2KSdzKvJqxOc230HHh+/OCSyQCO9YIP0N
+	 XhoUH3TcmA4/b8/DZLOeS0za8uh/8HEnQvL14V2D2XkTFfYmE+r4WGEzvki6GxdT2Ug==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Xb0YrESV;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 92CF21F000DA;
-	Thu, 31 Dec 2026 12:05:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798718755;
-	bh=oy5H6ds5RQEpLgTEqdtg2SlZgiHoOx7JZDD6NA5NbYQ=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=eIi5EQTCKvTLf0AzDr3w1HXbXuKwAGFwbKhvNinwjzyRPs53M13KEF8tSmNuUZxtH
-	 syq7OmEJOgljmvmO/7wRnXEoWidCHrEKxtGrSxxsCCp5OTmnOAWISbwCauzttirHyY
-	 vC6u59amAw4kSuwiaSry+P7sX1X9VYC8GXg/nYCBI+CCJEWF2p5cEY6w72ySt+708X
-	 /wIldSQin5s6ZdmDnQoUF5/CA8kW2QDCj6tQ1Po6pwfCcONsLa4N+9jncSUVxtbc3S
-	 ILGfhNemoZn1w08ndWZPDb/GzSzbA3NWchO1GI6QIcsl8KaeqKL9Xcjew50vCxecB1
-	 ajK845XaukYQg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E5B6358E70;
-	Thu, 31 Dec 2026 12:05:53 +0000 (UTC)
-From: Rahul Kumar Rai via B4 Relay <devnull+learn.rahul.rai.gmail.com@kernel.org>
-Date: Thu, 31 Dec 2026 17:35:51 +0530
-Subject: [PATCH v2] drm/xe/userptr: Wait for the deferred TLB invalidation
- before unmapping
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F122606A31F;
+	Thu, 31 Dec 2026 12:07:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F122606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Xb0YrESV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=jf
+	AXcDdpJbCPDTYhLcVY+Mb3oxHCsmnGpvWwGmewTgo=; b=Xb0YrESVAw0wr3d904
+	NGYEkmz9RjcqBwaB67IPkqAjSimDNtn6c92w7PoxQs8sJgAlFDQ41xpGKecuvyca
+	dC/ngFjsS7erPoujztIvHwvfBDvh9hiJrzEmPH6AdqVkhVRbF7kneLkbXFn1Aqa+
+	v3x974L3iSkSCTIZNIro6C240=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wD3f3t9RTZrWncpSg--.20231S2;
+	Thu, 31 Dec 2026 20:07:26 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+	Ilan Peer <ilan.peer@intel.com>,
+	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	Yedidya Benshimol <yedidya.ben.shimol@intel.com>,
+	Shaul Triebitz <shaul.triebitz@intel.com>,
+	Anjaneyulu <pagadala.yesu.anjaneyulu@intel.com>,
+	Daniel Gabay <daniel.gabay@intel.com>
+Cc: stable@vger.kernel.org,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH wifi] wifi: iwlwifi: mld: free mld_link_sta with kfree_rcu() on error
+Date: Thu, 31 Dec 2026 20:07:19 +0800
+Message-ID: <20261231120725.2951980-1-junlin_0118@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,115 +66,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-gift-2-1231-173201-v2-1-e0a8d6f434e0@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMMQ6DMAyF4atEnrGEHRREr1IxtMQBM9AqSatKK
- HdvgO19w/t3SBJVEtzMDlG+mvS1VXBjYFoe2yyovhq4ZUdsCWcNGRnPTb3lltBz74PzJK4boB7
- fUYL+zuh9vJw+z1WmfJSglD/tSrchdgAAAA==
-X-Change-ID: 20261231-gift-2-1231-173201-d27df6d1e649
-To: Matthew Brost <matthew.brost@intel.com>, 
- =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>
-Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Rahul Kumar Rai <learn.rahul.rai@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798718753; l=3403;
- i=learn.rahul.rai@gmail.com; s=20260822; h=from:subject:message-id;
- bh=2FszXzLGbOcIyjWk6xI3CNd+vMvbiKymk/7duYEh3Qk=;
- b=RFV9WSEk7VLvD6KPObaQPisdC8eand7owia0jgYX7GfxN8XSN1cUt7zuCh75CuGWXZ4++pRDQ
- EzdD2i3FZhpA6nYGmgCQb3vSE6lwM87GNKUtWDQuHZPoa6sirttffUW
-X-Developer-Key: i=learn.rahul.rai@gmail.com; a=ed25519;
- pk=FKMDyIZj21KmruJbeSaCjxqun1AusvFUl0dM21tRMF4=
-X-Endpoint-Received: by B4 Relay for learn.rahul.rai@gmail.com/20260822
- with auth_id=970
-X-Original-From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
-Reply-To: learn.rahul.rai@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3f3t9RTZrWncpSg--.20231S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Ww1kJw17Cry7Jr43Zw4Dtwb_yoW8Cryrpr
+	WxCrZFgw4xXF4kZ3W8AFyfuF98Xa1UCF4DCFZ3uwn5uw1rtrsayr109a43XwnIyFs8XF1a
+	vrnrtFsxGFWUtwUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jhID7UUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC9x7YbGs2RX5QagAA3B
 
-From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+iwl_mld_add_link_sta() publishes mld_link_sta into
+mld_sta->link[link_sta->link_id] via rcu_assign_pointer() and maps
+its fw_id in mld->fw_id_to_link_sta[] before sending the firmware
+command in iwl_mld_add_modify_sta_cmd().
 
-If userptr->finish is already in use, xe_vma_userptr_do_inval() falls
-back to xe_vm_invalidate_vma(). When the owner of the finish has deferred
-its TLB wait, tile_invalidated is already set, so xe_vm_invalidate_vma()
-finds nothing to zap and returns without waiting. The pages are then
-unmapped while the owner's TLB invalidation is still in flight:
+If iwl_mld_add_modify_sta_cmd() fails, both pointers are cleared with
+RCU_INIT_POINTER(..., NULL) and mld_link_sta is freed immediately
+with kfree(). Concurrent RCU readers in
+iwl_mld_fill_stats_from_oper_notif() and
+iwl_dbgfs_link_sta_fw_id_read() dereference mld->fw_id_to_link_sta[]
+and mld_sta->link[] under rcu_read_lock() without holding wiphy->mtx,
+which can lead to a use-after-free.
 
-  invalidation A                    invalidation B, same userptr
-  zap PTEs, submit TLB inval,
-  return &finish
-                                    finish in use
-                                    xe_vm_invalidate_vma(): no wait
-                                    unmap pages, return NULL
-                                    caller frees the pages
-  (TLB inval still in flight)
-  invalidate_finish: wait
+Use kfree_rcu(mld_link_sta, rcu_head) on this error path, matching
+iwl_mld_remove_link_sta() and iwl_mld_cleanup_sta().
 
-Two threads unmapping different pages of the same userptr can hit this.
+Found by LLM-assisted static analysis.
+Compile-tested only on x86_64; not tested on real hardware.
 
-Wait for userptr->inval_batch if tlb_inval_submitted is set. If it is not
-set, pass1 took the finish because of an unsignaled bind fence and nothing
-has been zapped yet, so keep the xe_vm_invalidate_vma() call there.
-
-Found by reading the code and checked with a TLA+ model. Compile tested
-only, I don't have hardware for fault mode. AI assistants (Claude Code)
-helped with the analysis, the patch and this message.
-
-Fixes: f7093ebf612f ("drm/xe/userptr: Defer Waiting for TLB invalidation to the second pass if possible")
-Signed-off-by: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+Fixes: d1e879ec600f ("wifi: iwlwifi: add iwlmld sub-driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Junlin Li <junlin_0118@163.com>
 ---
-Changes in v2:
-- Wait for the deferred batch instead of also calling
-  xe_vm_invalidate_vma(), which has nothing to zap there and whose
-  CONFIG_PROVE_LOCKING dma-resv check could fire spuriously after the
-  wait (Matthew Brost, Sashiko)
-- Keep the call for a finish that pass1 took because of a pending bind
-  fence. Nothing has been zapped on that path yet. Say so in the code
-  and in the commit message.
-- Link to v1: https://lore.kernel.org/r/20261223-userptr-tlb-wait-v1-1-57cd101144d6@gmail.com
----
- drivers/gpu/drm/xe/xe_userptr.c | 21 +++++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
+ drivers/net/wireless/intel/iwlwifi/mld/sta.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_userptr.c b/drivers/gpu/drm/xe/xe_userptr.c
-index 39806ca9f54a..c2aed309eeb6 100644
---- a/drivers/gpu/drm/xe/xe_userptr.c
-+++ b/drivers/gpu/drm/xe/xe_userptr.c
-@@ -166,8 +166,25 @@ xe_vma_userptr_do_inval(struct xe_vm *vm, struct xe_userptr_vma *uvma, bool is_d
- 			XE_WARN_ON(err);
- 			return &userptr->finish;
- 		}
--		err = xe_vm_invalidate_vma(vma);
--		XE_WARN_ON(err);
-+		if (userptr->tlb_inval_submitted) {
-+			/*
-+			 * The owner of userptr->finish has zapped the PTEs
-+			 * and submitted the TLB invalidation, but has not
-+			 * waited for it. xe_vm_invalidate_vma() would find
-+			 * nothing to zap and return at once. Wait for the
-+			 * owner's TLB invalidation instead, or the pages
-+			 * would be unmapped while the GPU may still reach
-+			 * them through stale TLB entries.
-+			 */
-+			xe_tlb_inval_batch_wait(&userptr->inval_batch);
-+		} else {
-+			/*
-+			 * The finish was taken in pass1 because a bind fence
-+			 * was still pending. Nothing has been zapped yet.
-+			 */
-+			err = xe_vm_invalidate_vma(vma);
-+			XE_WARN_ON(err);
-+		}
+diff --git a/drivers/net/wireless/intel/iwlwifi/mld/sta.c b/drivers/net/wireless/intel/iwlwifi/mld/sta.c
+index 97f013330f06..b37ed272ba53 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mld/sta.c
++++ b/drivers/net/wireless/intel/iwlwifi/mld/sta.c
+@@ -641,7 +641,7 @@ add_to_fw:
+ 		RCU_INIT_POINTER(mld->fw_id_to_link_sta[fw_id], NULL);
+ 		RCU_INIT_POINTER(mld_sta->link[link_sta->link_id], NULL);
+ 		if (link_sta != &link_sta->sta->deflink)
+-			kfree(mld_link_sta);
++			kfree_rcu(mld_link_sta, rcu_head);
+ 		return ret;
  	}
- 
- 	if (is_deferred)
+ 	mld_link_sta->in_fw = true;
 
----
-base-commit: 956b03b2ecdd6305e204079df5d78236c049da40
-change-id: 20261231-gift-2-1231-173201-d27df6d1e649
-
-Best regards,
---  
-Rahul Kumar Rai <learn.rahul.rai@gmail.com>
-
+base-commit: aebb7274476403040d582c61478df8f4a7bf9cd3
+-- 
+2.43.0
 
