@@ -1,125 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.156
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798676248;
-	b=idVA54FzHHAlwXlmMDe35mn6QapJg5TcGiOXhXCXjBsbtIHv+aeDcb4qgIb7CDr49J1D
-	 8F0P/BtXU5ktGsQ9itsnse/VTftpPFJzS1QS999n8ougwKZUAn/Jrh83MeqFtco2lWquL
-	 H3cEyXps1T3wbhkLiR3TEmJV9t1Pxq2bzDEptCnYGkwJwofjJv0vUjyIm1mE2BwTizwmz
-	 MV0TeJ4yOum5WSfl+TxNdTVmD5TLEB3zFNuMnhjl6JZkIlTpEvxliBwVmpQ40oTThK6aM
-	 HJ8anY8P5adQ0Ms+iY8kp2wx7zuWYX+LWyYGIWosW+ACIlRtZ9oU5+Wr4mHM790r/oA==
+	t=1798676253;
+	b=fitSf/hYBPBm0wGsXc/w70GUQlg/Lgw9sg+CqT5uoOORyafKPg7Ur+be0JSuOgIArP7K
+	 A3JteJPvkz96wifW6F6DFhM5VRuSeFfW0ZnevN96a+PZiOKHyjOzSxsh7xnpd2B4tEl2r
+	 EuaYNxpuJ642xMdOH+H9j+nby2cuSQwj7uRiUqaD77i/b3JPazA40JzmBMxJYcE/0Wai2
+	 3BT1lTwI871iajiq9+p6qGbF8c8iQQuBCazY8oCKe1aa8SkoZ4aJCo4LJogdcpghsI2g8
+	 DPJQZ7cRn3i+5a+WMEpEzcvwL2TTr4IPc8JRalkhrZU1BTRphtd/FQZE5ecryJ2tkIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798676248;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=b0TJa9KrNOjv1EX/yng39poZqON2erjZuPag3/plxjI=;
-	b=Oi22L14MSEOCBZCLYHCT+PixIUQpZe6AmSW8b7Qi+5D+kaLAD0ZTlmRgjWCkx3+vX0jQ
-	 uBbhnd6o/Ohpgl+SJDk2WnWJ6VLaU+OKPMamAnOF242FuPrT3ZpV57m/L4OFiUEGG2JUI
-	 tyvkE0zwP0R8Gxt7neY+QzIZULN6kj+seTsh2LgO0bqySe3dTUkPJ30ys60GvzEzcv3LW
-	 Eo6+HuAuHyZRdYH1gsu4e1By0Dk3Ggxzyp5FE7926fjQm0xSyMBtnuCUtUzfqwCZJ4ptc
-	 xoreZOa6roMCTFNpCsYdoY8UeOOp68cRsoXZ6WgVefZKkSit7SzVsWM36e4R+2V4acQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798676253;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=I16O0rUqwmZv12iGq98ZF0qebpRMAbf/dmJdX1r/NSY=;
+	b=EcgjzNDRdI5ZTPLcdDveHuCluJxGUbG5jK9s69aFgbKtv3HhNi2xf9LWc4dlkyjxUrn9
+	 NoD7xe9H1rf+AS/IZ3YFOJxGbRsNPS+q2jSK2nP1WINomUtY1OJ7NOKp1WT5hk4YdapMu
+	 /cIxzKe6Oo5Hlf9FPOG4Y/4nGKKR8cUKBZsk3pcAdbiM+bLLhbCqNtiWvVhM4o+xrEiYA
+	 ooEVkv78ZcTaEZ0oMRplXKlTv9J/INNH90FIQa3nDGne47rZMffqIjzMGJC4auJM5W25G
+	 utJN3oWgJEce3uGGEB77uzE2rmYg4ImeUjpPdU6zorex2EoYGzn5/OLjg2XsuLnNRjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cbannister.uk;
-	spf=pass smtp.mailfrom=cbannister.uk;
-	dkim=pass header.d=cbannister.uk header.i=@cbannister.uk header.a=rsa-sha256 header.s=fm1 header.b=CfACIY6q;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="Nugb/St0";
-	arc=none smtp.remote-ip=103.168.172.156
-Received: from fhigh-a5-smtp.messagingengine.com (fhigh-a5-smtp.messagingengine.com [103.168.172.156])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DUHLOruO;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BjB9ZY06;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EE2A606A68B
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 00:17:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EE2A606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cbannister.uk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cbannister.uk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92212606A68E
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 00:17:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92212606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cbannister.uk header.i=@cbannister.uk header.a=rsa-sha256 header.s=fm1 header.b=CfACIY6q;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Nugb/St0
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id E480B14001EC
-	for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 19:17:26 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Wed, 30 Dec 2026 19:17:26 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cbannister.uk;
-	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
-	:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to; s=fm1; t=1798676246; x=1798762646; bh=b0TJa9KrNO
-	jv1EX/yng39poZqON2erjZuPag3/plxjI=; b=CfACIY6q0kp+Bqmh02pZs5th5e
-	QcZBhaU/xmIawMlh2oKCkyzV0FTzG6g/KZvxHJkDUVIhZAIxUBRrEPNXbqbyfYyQ
-	u8efk9UOLjkiuDng1VWXqT8wwzFdsAwgMILVhu49areiXukYzBoJDjxfPTpjraz3
-	GNef04bdaSZQLE8TtVe5rgLcq7vpic/9ojU5z7Bet1zsZz4PDX66Vh+IvkS4lAf9
-	v3J7KEDp1Yjv4MSMyqMHDWUEWM6anAvSNz4Y2/N7iJ2jQaeBP+gIq7ViVD8rLtZa
-	clAMBWi4hQ+ig2ty7NkBaJnJhyG4whGX0pLYNICokF0CtT+dC5tgl2+yKicg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1798676246; x=1798762646; bh=b0TJa9KrNOjv1EX/yng39poZqON2erjZuPa
-	g3/plxjI=; b=Nugb/St0jlg5hixVTtPfaStmrtOIfvKomTFs9m0+2saAgR1zsGs
-	6S7SITpJ42xlJYIirhw6H2Hh9IhqcrQjItUDJpJNlBoEg7PfxndF57J5zMuobdqM
-	03fpi8XKv7KjCPoEDSGr+8woDVtfPmDFdaS4MhcLg+fTUbDfGwCyl0p+Y8GTw7Uq
-	dKm4EefKCcBJ8weNigU0j5iZqp+ZMtb1xDrw+9a0UXs2UK72NPKUN3hhf8snMenK
-	Y7DVVnkOovfTj8zsLK24bszP1NahZMOLAf2+Ww0nana1X0F8cEiF5DwByF9LWos5
-	Fl1LJAfzB26wndNFz7R9pUyGU5ZWdqwq6IQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=cbannister.uk a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798676246; d=cbannister.uk;
-	mf=PGtlcm5lbEBjYmFubmlzdGVyLnVrPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:Qf5GkOK4eP/e00r3XB1zwX6o+OR76wgEkfBXjsKRdopuTzj
-	koVFqy8M4Mla90yEyNWcXEb0kem3xBfAeQC284hiMht5hxGeeOaGzaY5zGuDKc7v
-	2CPKqIn+Y42L9pJ0N5nmPp8vKuThTNnrko6hgbuT6U0hI24kw5S2W8dRM3cydD78
-	V68Yu50U1x3itVNQH4jOPNp9ED+OZLLVAeSunfvjBzf7ld8gj1DlKTXXoUjQyigR
-	Vq140mvDb9nbmC0LIjuHmKbbLjbsRcPOwNxKwnU/fbGSDNwQ7a21/b9zCUAyALTJ
-	2ITmHxIHURwTxX+YK4mj4ORQvhZuFKvTC3VD19g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=9;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:+3RmURwrCKqCScYKjSzKezceehSa0LSnh3BStUa+fMc=:Fu0ZSIdPPrABL23M3Vr5H2AFnAt3egjayIiZCw2n2Nc=;
-X-ME-Sender: <xms:Fp81a8r1wjX_0tK35U_qv9T0SgtoaKTSuzFl9_sxfoQRn1ieWt_JkA>
-    <xme:Fp81ax0-2Z4Z6VAuFh65uVC-f3VGbxonUJfiQbfHY6yF1PI1i90LQRnMZ-4H7PlCm
-    4RSGBEqA8usJZXhIXbL2VS_ULHCpIV0WAR6M2vfUrcP9zm1kvq9e3g>
-X-ME-Received: <xmr:Fp81az7rOvbEeBuTyVpnr2sDa4U7uFn0gE7sESlqVdfM2qrpI1WGv4GeV7HuKLNSqlljB_clo2bNRd9hXwSZo4UzIx4cmUzQgDlh>
-X-ME-Proxy-Cause: dmFkZTF0fgdMhV3mbSKsKo6pXat7bmZrCRcnwcLdICB4YnP7qwGT3IxHJU44gtXr9JoneL
-    fFQYCZNLQneeq2PVlXXmM7odpAnGldQceJQO7LiF1MpHPbwOHtQ2ZkuFc40+D/34TcaL5s
-    LzgIjljFI+bm1Ea6vihpfVpBcOWRhRBYFlHH34DlGe8pDKd9ObgHYBQBae8dGDbR7lEwQS
-    jOMTuS7yrdyILBK4QzksWVrbUpzurXOYtY8d2oK6bfu2k1y03uJCgcKnwPMnn+kAK45jUA
-    UxTmMNMw1mhaS9UsTFv6sM7+5kmIbnhZuYtHsIBrZv6YU2GEMaBaBbSrk71aBMn+28Bej0
-    hStfRndE8cCLkRWr2uEcKLQaQtlKAtOkpyV4KnT3K29eFDaZseL8etDNZHeA3/KGHlQ3E3
-    SPJoD8cdOR4GN8Jea4xPTy/S6d8jyTxtEi823Y4gJLjsFIMvFHcvWm0YWPjXEWH45XNfX5
-    UPPV0nQD4qHoIlHAMrw5fdMRq7+kcR/bq6hQyVXd1s4sn5O+c+qN+JNTMv1uVsKGMfDiGD
-    ln2zT4nnCYjC/5rvcz7fXtzb1HTu4vsNiRw6Cb5NXTqlR8ky5VV4sbGXTwfHAt/CQcvQPt
-    rDVwsVaUfjOeAp/kj90JIhp+NeLSa6fTym2DcPriQx9pb3xyRfqmNlm4znLg
-X-ME-Proxy: <xmx:Fp81a9QW6S_3WLWx2YAEsDlyleaH2Ba3C3P3oqGXGNX49oBMKVdBWA>
-    <xmx:Fp81a4Vt3-YV1Cc5GvjI2R1QBQCWd1Gwb9QpTNBPA5aG26MXKUgrEA>
-    <xmx:Fp81ayG2rZz0zfwufulA0zG-NcugPtWuh6AzNs6_cDzNi9lXV6T8iQ>
-    <xmx:Fp81a7cDA3cQ-2O-aOupozKLmfelOdWkZHOIp7cXE9yiIqU_I5iYzw>
-    <xmx:Fp81ay7INNLpC2HV7uq5yhOEpnXcNbx4X8MiQLQqmnnZDtk5iat_Diux>
-Feedback-ID: ic4a04a9c:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 30 Dec 2026 19:17:24 -0500 (EST)
-From: Chris Bannister <kernel@cbannister.uk>
-To: Harry Wentland <harry.wentland@amd.com>,
-	Leo Li <sunpeng.li@amd.com>,
-	Rodrigo Siqueira <siqueira@igalia.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Fangzhi Zuo <Jerry.Zuo@amd.com>
-Cc: amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/amd/display: Preserve HDMI FRL training success on the final retry
-Date: Thu, 31 Dec 2026 00:17:22 +0000
-Message-ID: <20261231001722.14127-1-kernel@cbannister.uk>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DUHLOruO;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BjB9ZY06
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BUIvg5Z3690235
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 00:17:31 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	I16O0rUqwmZv12iGq98ZF0qebpRMAbf/dmJdX1r/NSY=; b=DUHLOruOH0bsHrEr
+	hGENzc8zGdb47HkG4Np+/pChFKdNJEn0qOeQ2P34pbyO/00aEER7i2H4FP0XDtEP
+	VhDIUGaVo/Cz4B3ocRWyYVqbCE5gl49S/Khrjmi3Br6r0nSLFq1W7f37u/MNQ7M/
+	y3irTSKyYpj3XOlc7Yce6iNvzVOdoU0JNIBDCeeDk2ZjGVZaE2F4LrRufj8su/vc
+	RpDGMBAS7SRDsEL4RwPUQCtWLkdykt94RSEoWv3FD7NzOSmSopZ7WodMyTd9hIqX
+	daoNjIJ+JVKQUFvKhE8z4/5EZWoAChmxou8gUwjsTGMiyYledGXjXNVOt1d6E8qE
+	8rjBcA==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jvwv5jdem-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 00:17:31 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3bcaa0b4972so2106540a91.2
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 16:17:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798676250; x=1799281050; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=I16O0rUqwmZv12iGq98ZF0qebpRMAbf/dmJdX1r/NSY=;
+        b=BjB9ZY06QmKHcwiMbEkpTGleCNK8HT3LGazDMGeX57EG9Nuz81zIEIAscUm3ntTEOe
+         wki+FVauSFSrNMsrUAuOsF9E3Dm6wyASYKTNvsHzK4tB7kij+UU/qAiJoVDRwnjBhfX9
+         RCGWM/Tg8BAESzDOEUedMdrMJWSPiWZN+rsONsWgFOG6cXC08TWdttQRfHqzvOL6MH0G
+         rPJWaI/qQk/+EfzM5FTuG3QbOVL7//xcVfkUQT3eXrzjIE0PA330ea4+FWkCFuuRLHJY
+         VVbUb/vwWYTM79dnmFGSbXgrZ96tnETwiaoqyoZDVByPUyReRGOlzP7AXJg85ZaEBRnf
+         0p4w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798676250; x=1799281050;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=I16O0rUqwmZv12iGq98ZF0qebpRMAbf/dmJdX1r/NSY=;
+        b=ZGq3aEPVP7h1edbIrhC+SJZas2fNgBRe1YGNabpfdbuYhdZ4COLeh1rV/j9JeX7Nqx
+         qf78UJ+L4ZJrVNXTnEqOaxtjZ78IDP0988mD7E24YOAXNGbqq349y/Ff1e1PapguvpeT
+         XN+pQeMd2HMN3y+VjxviozxnsYMOdFhQ3hMLhFKmMet/lwjjaxekH+yIOrSEw/iGIAWY
+         lm3DNsTafPSTjyo6bsuPHH9nUzxjB1eov8606WisRfM7Z9MXYdTN0RhaiNIlwknCjDV3
+         Eew6MeVPD2A/0ML0fVHECrvHleFXQTMajUb9yj0TflIgIMIl+V2eB12tX30sVP3rqO+O
+         qypw==
+X-Forwarded-Encrypted: i=1; AL+hErH0cLwrQ8eAHxBEwT4610OngNn9TlymjxnEAS/WyB3yxCJtujlS/mOOtnXdQKrsUVZJP0o0uNJg8EDZIFI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF/f7GguGG660RvMRJGCbUFMkhPssT0euz9RJV5b6oIWySXYC1e
+	Q0b+vqeWRd5/42Wa870BB7tULenOrjKbKkeh+WRjlNvKJR0fluR6gGfBWy+U4Cy8EZMMvXi/2Pz
+	Vj80vlVCf6rFwDUKTK7uNdkXiRUkBEPw6ml4hiSbaeeHomukZ5wc2JKXkCqpoYmzozWw=
+X-Gm-Gg: AZFdTZeGUXz8C9yV/r/SORdfPPI41mnzV/fb8qqz5QnDmCVXFpdjNrPvS22x7+kQ9Ut
+	8kZkupMDZlvBv9f+OURfvFqex5ij4cHO6gc9KF9FSf08FxupSNMRHBAhUkW6DIJ7E55xmzvUHEm
+	8IuAHt0UjCbuKo3Ibqww74o4K+O2DUhC/IbKkR3mZlh4X/eD7jKcaLVVMDXZabXj7Laafgege6N
+	4LEzCttK8Kx+YFsuFh/q4Oa65MBvVaLeAA3Zyou9G7iMArRPJ7LKa6RbPOsgIvPVLn1wTlifKqb
+	mf4V41ezgYH3CNZlyDoCNovc+/8xD0zMq4NW1H9QI8XaiR1fEfGgDrc2WZEPqvW30ywOjaRxvr3
+	tBYT57Rzh8U4ZHZeCh9jnySC7ivdqY6KapjZhHH7XNXzzHr2b7R6HoJAyioQUXwzepfNLFUYzub
+	I4uViZZ1dX
+X-Received: by 2002:a17:90a:e7d0:b0:3b9:b93b:93cc with SMTP id 98e67ed59e1d1-3bbbb7bf457mr21794995a91.32.1798676250040;
+        Wed, 30 Dec 2026 16:17:30 -0800 (PST)
+X-Received: by 2002:a17:90a:e7d0:b0:3b9:b93b:93cc with SMTP id 98e67ed59e1d1-3bbbb7bf457mr21794981a91.32.1798676249515;
+        Wed, 30 Dec 2026 16:17:29 -0800 (PST)
+Received: from hu-akhilpo-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4bff3d33esm975318a12.25.2026.12.30.16.17.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 30 Dec 2026 16:17:29 -0800 (PST)
+From: Akhil P Oommen <akhilpo@oss.qualcomm.com>
+Date: Thu, 31 Dec 2026 05:47:00 +0530
+Subject: [PATCH v3 2/3] arm64: dts: qcom: nord: Add GPU cooling
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -129,116 +116,517 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Message-Id: <20261231-nord-gpu1-v3-2-85d21872d466@oss.qualcomm.com>
+References: <20261231-nord-gpu1-v3-0-85d21872d466@oss.qualcomm.com>
+In-Reply-To: <20261231-nord-gpu1-v3-0-85d21872d466@oss.qualcomm.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+        devicetree@vger.kernel.org, Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+        Aastha Pandey <aastha.pandey@oss.qualcomm.com>,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798676227; l=10660;
+ i=akhilpo@oss.qualcomm.com; s=20240726; h=from:subject:message-id;
+ bh=B1dfK4gCKZddSTL8I+olLNCWdRo6eqcn/Hw6y9cJYi4=;
+ b=NHlcLyjIoHk/lsPxfpeD7XKinHbZj4w5FAVVv0/xkDEQpFqWG9DuxL9Ti3tRZMk8+77odMCGy
+ mDmirN9gMk4B4aOjOzjERNZ7DJxhnM9crg6yo4w52YNrgi+GRd/8goe
+X-Developer-Key: i=akhilpo@oss.qualcomm.com; a=ed25519;
+ pk=lmVtttSHmAUYFnJsQHX80IIRmYmXA4+CzpGcWOOsfKA=
+X-Proofpoint-GUID: JbGV2f8edbLIjZ2msDqWTNEtlDjiJB9O
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAwMCBTYWx0ZWRfXx0fLlqTlGOUR
+ Ae1Va4xnaa9aszm7z4VDB2JnHJNsuSJrg/akOOQAq7zuxblBW70l6T4fzZfP1mK5PUSclc/sXGi
+ fOjz7D+kd8qp8VssN7SLJwwkZxS296s=
+X-Proofpoint-ORIG-GUID: JbGV2f8edbLIjZ2msDqWTNEtlDjiJB9O
+X-Authority-Analysis: v=2.4 cv=Gq/XaU1C c=1 sm=1 tr=0 ts=6b359f1b cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=EUspDBNiAAAA:8 a=yCG-QwAGxuN6-aCC_u4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAwMCBTYWx0ZWRfX+3JZfaUOA8yD
+ aqbdjTPrM8H5VgZDvPr1ggTMt3ZTu94GjpRtm4TGJ1eqRwqV7ik6eW0+eih6DuRJWkBm4RLf9ko
+ fRkjECQcn/0U9/69WG+MYmGLWgVV7JLblJvh1NqBS4BisXUtScKUrV5gq3giM+g+RuFjGw/UYet
+ fVt4o8EyeFKle3h0rxHZmmOFJtzl8ilq/+SB8ZD/wo2Spnqkdu+Qdj0uSRq4p+Q8qLkjku/vkZ2
+ 0SOxVcYxgHVET41XjTj3ISV+OvhsCBEFT6ua2IrVYUz3g3bIeYOxeg2XBPLNi/Va6Be3cjZYl6c
+ oqrUIvha0VtHSBcQ5P2FfE9Lb/YYTWqbNfnof9jEpoLoOSHrX4WgP40H/a6keffHfmTOYNh9K0s
+ bbjAYgLEaGCasN88FMKEOeYWm61MUM75FaDusBULv5YhfRpQrxCm/q2j/z4s6T/P+y8JWYkapOz
+ 20ap5voVpZ8Y8mWZ+9g==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-30_04,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 lowpriorityscore=0 impostorscore=0 clxscore=1015 phishscore=0
+ suspectscore=0 malwarescore=0 spamscore=0 priorityscore=1501 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612310000
 
-When the HDMI link activates and the driver starts FRL training, the
-link training can take longer if the display is powered off or asleep. If
-training succeeds on the final attempt, that result is discarded and the
-driver reports that FRL training failed.
+From: Aastha Pandey <aastha.pandey@oss.qualcomm.com>
 
-On my 9070 XT connected to a Dell S2725QS, the display would not wake,
-showed a black screen and did not respond to any of its buttons. I had
-to reconnect the power cable to restore the display, which then worked
-as expected.
+Unlike the CPU, the GPU does not throttle its speed automatically when
+it reaches high temperatures.
 
-With the default three retries,
-hdmi_frl_perform_link_training_with_retries() allows four attempts.
-It increments retry_count after each attempt and checks the limit
-before examining the result. On the fourth attempt this overwrites
-LINK_RESULT_SUCCESS with LINK_RESULT_FALLBACK.
+Set up GPU cooling on Nord by throttling the Adreno 753 GPU when it
+reaches 105°C. Label the passive trip points of the GPU thermal zones,
+map them to the GPU as a cooling device, and add a passive polling
+delay so the thermal framework can monitor the zones while throttling.
 
-On Linux 7.4, the first three attempts timed out waiting for FLT_READY. The
-fourth passed, but the driver reported DC_FAIL_HDMI_FRL_LINK_TRAINING and
-skipped enabling FRL output.
+The thermal zones and the GPU node are both described in nord.dtsi, so
+do it there. On the GearVM variant the GPU node stays disabled, no
+cooling device gets registered for it, and the maps are simply left
+unbound.
 
-    FRL LINK TRAINING:  PASSED
-    FRL LINK TRAINING: Retry count = 4 out of 3
-    enabling link 3 failed: 19
-
-Check the training result before consuming another retry so that
-a successful final attempt enables FRL output. A final-attempt
-LINK_RESULT_NO_TIMEOUT or LINK_RESULT_LOWER_LINKRATE is now also returned
-to the caller instead of being replaced by LINK_RESULT_FALLBACK.
-
-With this patch the display wakes on the fourth attempt and FRL output
-is enabled.
-
-Assisted-by: codex:gpt-6.3-astra
-Fixes: cbb8e2044b9e ("drm/amd/display: Add DC link support for FRL")
-Cc: stable@vger.kernel.org # 7.2+
-Signed-off-by: Chris Bannister <kernel@cbannister.uk>
+Signed-off-by: Aastha Pandey <aastha.pandey@oss.qualcomm.com>
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
 ---
- .../display/dc/link/protocols/link_hdmi_frl.c | 44 +++++++++++--------
- 1 file changed, 26 insertions(+), 18 deletions(-)
+ arch/arm64/boot/dts/qcom/nord.dtsi | 177 ++++++++++++++++++++++++++++++-------
+ 1 file changed, 145 insertions(+), 32 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/link/protocols/link_hdmi_frl.c b/drivers/gpu/drm/amd/display/dc/link/protocols/link_hdmi_frl.c
-index 235588174940..be04f51b67df 100644
---- a/drivers/gpu/drm/amd/display/dc/link/protocols/link_hdmi_frl.c
-+++ b/drivers/gpu/drm/amd/display/dc/link/protocols/link_hdmi_frl.c
-@@ -798,7 +798,6 @@ void hdmi_frl_cycle_link_on_no_timeout_rate_change(struct dc_link *link)
- enum link_result hdmi_frl_perform_link_training_with_retries(
- 	struct dc_link *link)
- {
--	enum link_result status = LINK_RESULT_UNKNOWN;
- 	unsigned int retry_count = 0;
- 	unsigned int max_retries = 3;
+diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qcom/nord.dtsi
+index ccbdf4c4381a..ca5cc3d61a6e 100644
+--- a/arch/arm64/boot/dts/qcom/nord.dtsi
++++ b/arch/arm64/boot/dts/qcom/nord.dtsi
+@@ -8,6 +8,7 @@
+ #include <dt-bindings/interrupt-controller/arm-gic.h>
+ #include <dt-bindings/mailbox/qcom-ipcc.h>
+ #include <dt-bindings/soc/qcom,gpr.h>
++#include <dt-bindings/thermal/thermal.h>
  
-@@ -808,27 +807,36 @@ enum link_result hdmi_frl_perform_link_training_with_retries(
- 		max_retries = link->preferred_hdmi_frl_settings.max_retries;
+ #include "nord-ipcc.h"
  
- 	/* FRL Link Training */
--	while (status != LINK_RESULT_FALLBACK) {
--		if (status == LINK_RESULT_SUCCESS || status == LINK_RESULT_NO_TIMEOUT) {
--			break;
--		} else if (status == LINK_RESULT_LOWER_LINKRATE) {
-+	do {
-+		enum link_result status;
-+
-+		if (retry_count > 0)
-+			msleep(200);
-+
-+		status = hdmi_frl_perform_link_training(link->ddc,
-+							&link->frl_link_settings);
-+
-+		switch (status) {
-+		case LINK_RESULT_LOWER_LINKRATE:
- 			FRL_INFO("FRL LINK TRAINING:  Sink requested lower link rate during link enable. \n");
--			break;
--		} else {
--			if (retry_count > 0)
--				msleep(200);
--			status = hdmi_frl_perform_link_training(link->ddc,
--					&link->frl_link_settings);
--		};
--		retry_count++;
--		FRL_INFO("FRL LINK TRAINING: Retry count = %u out of %u\n", retry_count, max_retries);
--		if (retry_count > max_retries) {
--			status = LINK_RESULT_FALLBACK;
-+			return status;
-+
-+		case LINK_RESULT_SUCCESS:
-+		case LINK_RESULT_NO_TIMEOUT:
-+		case LINK_RESULT_FALLBACK:
-+			return status;
-+
-+		case LINK_RESULT_TIMEOUT:
-+		case LINK_RESULT_UNKNOWN:
- 			break;
- 		}
--	}
+@@ -5680,12 +5681,12 @@ trip-point1 {
+ 		};
  
--	return status;
-+		retry_count++;
-+		FRL_INFO("FRL LINK TRAINING: Retry count = %u out of %u\n",
-+			 retry_count, max_retries);
-+	} while (retry_count <= max_retries);
-+
-+	return LINK_RESULT_FALLBACK;
- }
+ 		gpuss-0-thermal {
+-			polling-delay-passive = <0>;
++			polling-delay-passive = <10>;
+ 			polling-delay = <0>;
+ 			thermal-sensors = <&tsens6 1>;
  
- enum link_result hdmi_frl_perform_link_training_with_fallback(
+ 			trips {
+-				trip-point0 {
++				gpuss0_alert0: trip-point0 {
+ 					temperature = <105000>;
+ 					hysteresis = <10000>;
+ 					type = "passive";
+@@ -5697,15 +5698,22 @@ trip-point1 {
+ 					type = "passive";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&gpuss0_alert0>;
++					cooling-device = <&gpu_0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		gpuss-1-thermal {
+-			polling-delay-passive = <0>;
++			polling-delay-passive = <10>;
+ 			polling-delay = <0>;
+ 			thermal-sensors = <&tsens6 2>;
+ 
+ 			trips {
+-				trip-point0 {
++				gpuss1_alert0: trip-point0 {
+ 					temperature = <105000>;
+ 					hysteresis = <10000>;
+ 					type = "passive";
+@@ -5717,15 +5725,22 @@ trip-point1 {
+ 					type = "passive";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&gpuss1_alert0>;
++					cooling-device = <&gpu_0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		gpuss-2-thermal {
+-			polling-delay-passive = <0>;
++			polling-delay-passive = <10>;
+ 			polling-delay = <0>;
+ 			thermal-sensors = <&tsens6 3>;
+ 
+ 			trips {
+-				trip-point0 {
++				gpuss2_alert0: trip-point0 {
+ 					temperature = <105000>;
+ 					hysteresis = <10000>;
+ 					type = "passive";
+@@ -5737,15 +5752,22 @@ trip-point1 {
+ 					type = "passive";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&gpuss2_alert0>;
++					cooling-device = <&gpu_0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		gpu-0-0-0-thermal {
+-			polling-delay-passive = <0>;
++			polling-delay-passive = <10>;
+ 			polling-delay = <0>;
+ 			thermal-sensors = <&tsens6 4>;
+ 
+ 			trips {
+-				trip-point0 {
++				gpu_0_0_0_alert0: trip-point0 {
+ 					temperature = <105000>;
+ 					hysteresis = <10000>;
+ 					type = "passive";
+@@ -5757,6 +5779,13 @@ trip-point1 {
+ 					type = "passive";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&gpu_0_0_0_alert0>;
++					cooling-device = <&gpu_0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		gpuss-1-0-thermal {
+@@ -5900,12 +5929,12 @@ trip-point1 {
+ 		};
+ 
+ 		gpuss-0-1-1-thermal {
+-			polling-delay-passive = <0>;
++			polling-delay-passive = <10>;
+ 			polling-delay = <0>;
+ 			thermal-sensors = <&tsens6 12>;
+ 
+ 			trips {
+-				trip-point0 {
++				gpuss_0_1_1_alert0: trip-point0 {
+ 					temperature = <105000>;
+ 					hysteresis = <10000>;
+ 					type = "passive";
+@@ -5917,15 +5946,22 @@ trip-point1 {
+ 					type = "passive";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&gpuss_0_1_1_alert0>;
++					cooling-device = <&gpu_0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		gpuss-1-1-1-thermal {
+-			polling-delay-passive = <0>;
++			polling-delay-passive = <10>;
+ 			polling-delay = <0>;
+ 			thermal-sensors = <&tsens6 13>;
+ 
+ 			trips {
+-				trip-point0 {
++				gpuss_1_1_1_alert0: trip-point0 {
+ 					temperature = <105000>;
+ 					hysteresis = <10000>;
+ 					type = "passive";
+@@ -5937,15 +5973,22 @@ trip-point1 {
+ 					type = "passive";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&gpuss_1_1_1_alert0>;
++					cooling-device = <&gpu_0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		gpuss-2-1-1-thermal {
+-			polling-delay-passive = <0>;
++			polling-delay-passive = <10>;
+ 			polling-delay = <0>;
+ 			thermal-sensors = <&tsens6 14>;
+ 
+ 			trips {
+-				trip-point0 {
++				gpuss_2_1_1_alert0: trip-point0 {
+ 					temperature = <105000>;
+ 					hysteresis = <10000>;
+ 					type = "passive";
+@@ -5957,15 +6000,22 @@ trip-point1 {
+ 					type = "passive";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&gpuss_2_1_1_alert0>;
++					cooling-device = <&gpu_0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		gpu-0-1-1-thermal {
+-			polling-delay-passive = <0>;
++			polling-delay-passive = <10>;
+ 			polling-delay = <0>;
+ 			thermal-sensors = <&tsens6 15>;
+ 
+ 			trips {
+-				trip-point0 {
++				gpu_0_1_1_alert0: trip-point0 {
+ 					temperature = <105000>;
+ 					hysteresis = <10000>;
+ 					type = "passive";
+@@ -5977,6 +6027,13 @@ trip-point1 {
+ 					type = "passive";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&gpu_0_1_1_alert0>;
++					cooling-device = <&gpu_0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		amux-7-thermal {
+@@ -6000,12 +6057,12 @@ trip-point1 {
+ 		};
+ 
+ 		gpuss-0-1-0-thermal {
+-			polling-delay-passive = <0>;
++			polling-delay-passive = <10>;
+ 			polling-delay = <0>;
+ 			thermal-sensors = <&tsens7 1>;
+ 
+ 			trips {
+-				trip-point0 {
++				gpuss_0_1_0_alert0: trip-point0 {
+ 					temperature = <105000>;
+ 					hysteresis = <10000>;
+ 					type = "passive";
+@@ -6017,15 +6074,22 @@ trip-point1 {
+ 					type = "passive";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&gpuss_0_1_0_alert0>;
++					cooling-device = <&gpu_0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		gpuss-1-1-0-thermal {
+-			polling-delay-passive = <0>;
++			polling-delay-passive = <10>;
+ 			polling-delay = <0>;
+ 			thermal-sensors = <&tsens7 2>;
+ 
+ 			trips {
+-				trip-point0 {
++				gpuss_1_1_0_alert0: trip-point0 {
+ 					temperature = <105000>;
+ 					hysteresis = <10000>;
+ 					type = "passive";
+@@ -6037,15 +6101,22 @@ trip-point1 {
+ 					type = "passive";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&gpuss_1_1_0_alert0>;
++					cooling-device = <&gpu_0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		gpuss-2-1-0-thermal {
+-			polling-delay-passive = <0>;
++			polling-delay-passive = <10>;
+ 			polling-delay = <0>;
+ 			thermal-sensors = <&tsens7 3>;
+ 
+ 			trips {
+-				trip-point0 {
++				gpuss_2_1_0_alert0: trip-point0 {
+ 					temperature = <105000>;
+ 					hysteresis = <10000>;
+ 					type = "passive";
+@@ -6057,15 +6128,22 @@ trip-point1 {
+ 					type = "passive";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&gpuss_2_1_0_alert0>;
++					cooling-device = <&gpu_0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		gpu-0-1-0-thermal {
+-			polling-delay-passive = <0>;
++			polling-delay-passive = <10>;
+ 			polling-delay = <0>;
+ 			thermal-sensors = <&tsens7 4>;
+ 
+ 			trips {
+-				trip-point0 {
++				gpu_0_1_0_alert0: trip-point0 {
+ 					temperature = <105000>;
+ 					hysteresis = <10000>;
+ 					type = "passive";
+@@ -6077,6 +6155,13 @@ trip-point1 {
+ 					type = "passive";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&gpu_0_1_0_alert0>;
++					cooling-device = <&gpu_0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		gpuss-1-2-thermal {
+@@ -6220,12 +6305,12 @@ trip-point1 {
+ 		};
+ 
+ 		gpuss-0-1-thermal {
+-			polling-delay-passive = <0>;
++			polling-delay-passive = <10>;
+ 			polling-delay = <0>;
+ 			thermal-sensors = <&tsens7 12>;
+ 
+ 			trips {
+-				trip-point0 {
++				gpuss_0_1_alert0: trip-point0 {
+ 					temperature = <105000>;
+ 					hysteresis = <10000>;
+ 					type = "passive";
+@@ -6237,15 +6322,22 @@ trip-point1 {
+ 					type = "passive";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&gpuss_0_1_alert0>;
++					cooling-device = <&gpu_0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		gpuss-1-0-1-thermal {
+-			polling-delay-passive = <0>;
++			polling-delay-passive = <10>;
+ 			polling-delay = <0>;
+ 			thermal-sensors = <&tsens7 13>;
+ 
+ 			trips {
+-				trip-point0 {
++				gpuss_1_0_1_alert0: trip-point0 {
+ 					temperature = <105000>;
+ 					hysteresis = <10000>;
+ 					type = "passive";
+@@ -6257,15 +6349,22 @@ trip-point1 {
+ 					type = "passive";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&gpuss_1_0_1_alert0>;
++					cooling-device = <&gpu_0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		gpuss-2-0-1-thermal {
+-			polling-delay-passive = <0>;
++			polling-delay-passive = <10>;
+ 			polling-delay = <0>;
+ 			thermal-sensors = <&tsens7 14>;
+ 
+ 			trips {
+-				trip-point0 {
++				gpuss_2_0_1_alert0: trip-point0 {
+ 					temperature = <105000>;
+ 					hysteresis = <10000>;
+ 					type = "passive";
+@@ -6277,15 +6376,22 @@ trip-point1 {
+ 					type = "passive";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&gpuss_2_0_1_alert0>;
++					cooling-device = <&gpu_0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 
+ 		gpu-0-0-1-thermal {
+-			polling-delay-passive = <0>;
++			polling-delay-passive = <10>;
+ 			polling-delay = <0>;
+ 			thermal-sensors = <&tsens7 15>;
+ 
+ 			trips {
+-				trip-point0 {
++				gpu_0_0_1_alert0: trip-point0 {
+ 					temperature = <105000>;
+ 					hysteresis = <10000>;
+ 					type = "passive";
+@@ -6297,6 +6403,13 @@ trip-point1 {
+ 					type = "passive";
+ 				};
+ 			};
++
++			cooling-maps {
++				map0 {
++					trip = <&gpu_0_0_1_alert0>;
++					cooling-device = <&gpu_0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
+ 		};
+ 	};
+ };
 
-base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
 -- 
-2.56.1
+2.55.0
 
