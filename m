@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798705247;
-	b=EDUzZEP9RpZOIwQ8iUoNyGEIi4uTzAudWYzPrgpCsLkP8QtX+DnYXl2cbUfdPIzZe9aQ
-	 ZDQMi+hlCh8LIBLsEEnVT/moIOJ3T0ZMqi7v16v4qRtZ1SN+vbtxd3sMPuNVGkLunMSUr
-	 t8wbgbTm9R8+N17+uwYx0IcEqnXvU44zLFi8e2RwEXvhf2iOX3mtoGBFWNaZAiGM9r4yW
-	 agDkci2TEceWhV7dc+5EaXJQT6N+wAv79AENBlvXuKAV2CnkD4MazTEJd2tBrmjrzDEgu
-	 gJ2aEhsEwmXxx7ko2gUX0htQg7nMIIEZRqnead2EiinJazmWmd/yaqjXwyEPNeDzjFw==
+	t=1798705245;
+	b=1jJ/vonSIbXU41EzcxD/kn4CJBe3mmWVNbklXCTSN5KZKBgGDxaa62lOTkcNUGOTGue5
+	 tA8hjUvZWe+EoGxASNGgyDi0hIvvKU5G8NckJK/uxFnQkoz5lzzPqGso2VGgT3FfqVlUW
+	 vkuCtLZX6BZXLKAtRzrtJvrFwlHKOcCjiw0fh2aa4dzB0r72nm57OiIK9PPji8mfByVj/
+	 awMaLb0mjXXlfD2A1M957g4IG9Aec7ndRBgWX2e+dv2wOofD9bi1RDMfCqjJM1l9lMuAB
+	 5TMiok682gJhoWr0hmqZ115scWHGkZA2uStDdYsIZc+pEo5Sn6m5XjavDfk2XZemLRQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798705247;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798705245;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lFoawUwyPYGPb7cG0CfuyJyGArXq99HjaF5sZaR+D/4=;
-	b=Yu352V3EBf9kivgA9MPxDhWh2LUw1eM21y3477RVaABj/KDSNFl6cG9yC6Y77k5i6uGW
-	 xnfQ/HVCXky/nLeD5BTKv+9b0HCdsm/8Wz/o/6LV4cHxBW9Li68zwwlwG94UJYpfp8n/8
-	 KyqFhga6O3Dm4xfwyE2cbtcX+gLgOJzwAhr1sEmidSBW08t2hyv+IVAnyIAWsTg+PxKQy
-	 zFl6iZYAZy99MkipdXiN4KJLHtyHEnUEefzahyZCfGOPw/XwwXVIQ7kfhib5FW3PszPqG
-	 aP8JWAXO/Ilo7OLt6P3Hz8+/X6R/3eerUMRZZHXRF8wNsxJ0hEonO/atdDWXw3C/dBw==
+	bh=7ou171bFnaezpMx9oAXDuJ7CHPPIvTLIlsyeQ0D/SCc=;
+	b=R60I1J46cWk9CJI0UDYob3h+KCYVEu8GHF6yoG3bU8C8P2rtGwrMYPJ2xY51iggoScRq
+	 O+Y8Xjg1PgNUPavIOsec4RTp04k9OPfoAtpIcUgUjncLsZ92qxIx19QyUI5IXa3W4Tal0
+	 zMBkPv5xR7/yWuAGnxE2Q0mAcNfZHmoZYaaC6h0zuQq6tSLZnblNkq73LiJiJ23w0mF2b
+	 LWDFBcIQ+gsq0py8vvl0uAHLOcjs3T+hR5XBOMerZ4vVTNyrsNCswv0jtSzHEtUXmb+tf
+	 1ZO2AN3MSQrKUnz3GIRCtKIMBFulPKNo3KWwe+KfH6Wt9+AhOxyDysHlpILiG4I/z7A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQLBZbOO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kaGIXs1j;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0ADE60A262E;
-	Thu, 31 Dec 2026 08:20:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 613F8606A6BB;
+	Thu, 31 Dec 2026 08:20:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQLBZbOO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kaGIXs1j
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798705246;
-	b=k0hjpOOxNEqun8/lpo1Kfq3ZhsRGs7VyOuWP0NrDBytr/0Qn+CDllMmoSaf7P5XlyCOb
-	 Xu22h1klmhlUb1rO0n3/CvOgKbOT5XgM79kjO/+QXUPbwIOUxB7UzhwQyXsx8RfQSIQcg
-	 PTy+bpvJjbjH5KCSd9seGiEKQYoOch7jw5QZYNiPjCyqDwaxHbwsXSrr0gmupEDYHGm2s
-	 AIPwgo7zAvSTwHnE2QDL0PMPbJqjN7/4j/XPM0cxc+NwZ8ijkDOeTS5EITE/poz0MWeo6
-	 8s2XKIw14Il4BrJEe4s6+iVsysGXE0Ku8et4UH8502Ztoe1GkWOpRTEnoVfSLLdDi/A==
+	t=1798705245;
+	b=kMXz7JXHf7QAqGI0WyghljUkJbvNRDrm44hyj8jvZH5WfChZ+3E98GZKc+tJpJWwDvFw
+	 xN4r9Frz82LgUmOBlK3fH1FW3f2ZfUqjwN/ZeCIKApAV71uq2HMICbBWMiIZGDrmMk2qQ
+	 KQ/luyWtgBG/as+G17ZGRnQi0tVUWZnq6RGQK5+/rfB/nZbLGRmsAuOeuzPzV6lajbPwk
+	 CiZ5DeCEw/t6wJAwW63EJBCy+q5Li8BjhZdj80MxldvIovC6aJpOL9/otG5wdksZKHw8i
+	 en2ZxOJDI3mRncdqvo0LSRL9xEv2n0IlLaacXqv35OfOW8/mvpoqweecLq0eVL5czhw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798705246;
+	c=relaxed/relaxed; t=1798705245;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=lFoawUwyPYGPb7cG0CfuyJyGArXq99HjaF5sZaR+D/4=;
-	b=ZTx1ORYEx9NcKRKjiBafoRmlWiwMRPuk/FYX6zDLBT5cHCQ1vnfuxARSrrGpxjWhsEsQ
-	 hn0UdR5woMnxHho2Nii0OWwEoc/89rCbH6BErImfT0pEcDLAy6U+ZlBnxziBTECHKkFsh
-	 OtN9i50Keg24iu3NijiwYT7PxUF92XESGty0wQdaetR1UvNUUMBCn4EXqDTUoNcFcsAzh
-	 mgM/9Z6DM0RVm0uoEuARPsJEHY1Cx5HU+FnObVGgvX3hN/MxvTszUisKzdWA86X6oeXiu
-	 k+u9HvLshl01rFm74ZF56r/NK9MLHZ3GIddgwWyh9zFa93uY2Ma6sR3Wx4YumL/6xxw==
+	bh=7ou171bFnaezpMx9oAXDuJ7CHPPIvTLIlsyeQ0D/SCc=;
+	b=E548Ccjf0uXQ2TBgVs77clCm43290bcD/b48mEyT+PbV/3hx4JmRSDBjaD0Sc4KuhV3H
+	 zm/ZFcdM1DT95eTr+31DGzxNiHCitlJk2c0YV+ykDwt/N3V2URJbEfXG9Z/AGTnFInWHI
+	 HQ1YuVXgsDwYQkF/FVrZdPoRLNfWlHv4omwNVakZVbgN/JT5fz/smnVBy3r//sNmjm9wE
+	 Tp/tdmoUjpPQjK7/Rm+LhI6ELclL5HRSkSXxMSRDlgRXHGEGUbnPFahA4fRyeu6/orEsf
+	 VL1laK+wTC0o9Jc3SWbJvFwvTxE76okwIPHsx5KWcd0L9mz3PAEIZZwDC0kqcye/zyw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BC0C81F00934;
-	Thu, 31 Dec 2026 08:20:45 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 26F631F00934;
+	Thu, 31 Dec 2026 08:20:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798705246;
-	bh=lFoawUwyPYGPb7cG0CfuyJyGArXq99HjaF5sZaR+D/4=;
+	s=k20260515; t=1798705245;
+	bh=7ou171bFnaezpMx9oAXDuJ7CHPPIvTLIlsyeQ0D/SCc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jQLBZbOOnWdZCGFFHzQ1Dr9IjW1yjDk7k5MPROjK6ceP20T4JrEVQi0kPglBydEWo
-	 HGJidK+nh9k3I5r301oDwrEwMmh56vz6LONJ8ijLIci23BK4COTRCAzSDYKNXA3gO7
-	 AxAUCnZONsKhfkdZUBoao3hQhm1iIuye0IIhjhgvSEGUJbAhrhbfxPCVT/5eN8WDfK
-	 eGJfQrP2ronEZXY1LvAFj81XpRbxKkdmndF/aD37qlrGAU9OuJAkrJhL9K1ZPsaHVg
-	 HHAmMw5bI/Q909KI/9Y0QuF24IScF6S3sILBF1bIMjsGLyEnQ+Q1xhT8rIvmjxA0Rs
-	 KDC+kjQaX1mpw==
+	b=kaGIXs1jQSstvNWLg21I1BvzMP37pNy75MTs2PVZUoxprxw93CAvtxrnzs/vlCxg5
+	 Q8ezx3QPun6hVZCh7CUntOsDBJdGGmw/qDLbbv+OIRGsWK28uFhvpj4vr/ssmT4mkF
+	 UwOq5jkkoJNQmrJVSguhPpCoc6o1BOs7LSIM2mtYrqh2n2nKLOjOFAYyuBza2GPkXw
+	 xCXBhf0ARilGXygiUiTEEcXft4EoEdMq3omuOSu6gePo/qSvhAYvBF7HBNcGRKpLEo
+	 J7HnIjPoqyZP57wwry2LHpOtL7YBigYkndYzi+6cTF0qSCZjZ5O7Jx7aL1mtvLYVpv
+	 gGQEWXOnRi9gQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4CAC058DE8;
-	Thu, 31 Dec 2026 08:20:45 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id A7F2A58DD3;
+	Thu, 31 Dec 2026 08:20:43 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Thu, 31 Dec 2026 09:20:40 +0100
-Subject: [PATCH 11/11] ceph: keep i_ceph_lock from putting the last cap ref
- to ceph_check_caps()
+Date: Thu, 31 Dec 2026 09:20:34 +0100
+Subject: [PATCH 05/11] ceph: keep the writeback counters off read-mostly
+ cache lines
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-ceph-scalability-v1-11-75fc86bb7c08@clyso.com>
+Message-Id: <20261231-ceph-scalability-v1-5-75fc86bb7c08@clyso.com>
 References: <20261231-ceph-scalability-v1-0-75fc86bb7c08@clyso.com>
 In-Reply-To: <20261231-ceph-scalability-v1-0-75fc86bb7c08@clyso.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -92,11 +92,11 @@ To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798705239; l=3287;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798705239; l=2673;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=J+OM6SPsQ2CwK2+NUlTT9FdiENn2SRo2BfAkDhfHyug=;
- b=ud46u/TKYOo61ssf9Tq8OkLwwF7jMzZ+FxLugAEZmvC1mw7uQHxe/cMz8TY8B9CRtxxV60TJT
- GNbmLPACA1gCWeAjGj7TtyIM7+AbSNnh6gIMgkEL+EF42vZrR3Fb/eK
+ bh=0eXDoRfOoEjQBFlzqODpwwD4CMktyImeU68JT019KYc=;
+ b=b4u0mmvmnEhjehbUJog1eaq93po2gh6L+OGXFnRpbKCIhICUF22EODJxgbqAQL3GIMbudXs1m
+ KP1xQBwRzkuBFkB7KIKwywyToQGR2VpWCisJurAykuwKALgOnrgQKHD
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
@@ -107,96 +107,78 @@ Content-Transfer-Encoding: 7bit
 
 From: Xiubo Li <xiubo.li@clyso.com>
 
-When the last reference to a cap is put, __ceph_put_cap_refs() drops
-i_ceph_lock and calls ceph_check_caps(), which takes it again at once.
-That is what every read and write of a file with no other I/O in flight
-does.
+fsc->writeback_count changes for every request (and with fscache or
+encryption every folio) under writeback, and sat right behind fsc->mdsc,
+which nearly every operation reads.  mdsc->dirty_folios changes for every
+folio that gets dirty or clean, and shared its line with mdsc->stopping,
+the session array bounds and others that are read all the time.
+quotarealms_count, which every write reads, follows it.
 
-Let ceph_check_caps() take the lock and call __ceph_check_caps(), which
-wants it held and drops it, and call that one directly from
-__ceph_put_cap_refs().  The checks are the same, only that nothing can
-change any more between the put and the check.  The asynchronous variant
-still queues the work after dropping the lock.
+Give both a line of their own, and start a new one for quotarealms_count.
+There is one fsc and one mdsc per mount, so the size does not matter.
 
-A cached read of 4 KiB takes 2618 instead of 2640 instructions in the
-kernel.  How fast it is depends as much on where the linker puts the code:
-one and the same source gives 643 to 685 kops/s if only the link order of
-fs/ceph is shuffled.  The mean over eight such orders, one thread, release
-kernel, in kops/s, with the 95% range of the change:
+Cached 4 KiB writes, one file per thread, 28 threads,
+latency in us, median of 5 runs, release kernel, cluster of three OSDs
+and one MDS in the same VM; "before" has the patches up to the
+previous one:
 
-                 before  after
-read, own file    682.5  689.9  +1.1%  [-0.4%, +2.6%]
-read, shared      684.9  702.0  +2.5%  [+1.2%, +3.7%]
+                    kops/s    p50   p90   p95   p99 p99.9 p99.99    max
+write, own   before   1910   15.0  15.6  16.1  20.7  22.8   60.9    392
+             after    1994   14.8  16.0  16.6  20.7  22.8   59.9   1008
 
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- fs/ceph/caps.c | 25 +++++++++++++++++++------
- 1 file changed, 19 insertions(+), 6 deletions(-)
+ fs/ceph/mds_client.h |  6 ++++--
+ fs/ceph/super.h      | 10 +++++++---
+ 2 files changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
-index 8676f7f69ff6..ee4a17532db4 100644
---- a/fs/ceph/caps.c
-+++ b/fs/ceph/caps.c
-@@ -2363,8 +2363,11 @@ bool __ceph_should_report_size(struct ceph_inode_info *ci)
-  *    further delay.
-  *  CHECK_CAPS_FLUSH_FORCE - we should flush any caps immediately, without
-  *    further delay.
-+ *
-+ * Called with i_ceph_lock held, drops it.
-  */
--void ceph_check_caps(struct ceph_inode_info *ci, int flags)
-+static void __ceph_check_caps(struct ceph_inode_info *ci, int flags)
-+	__releases(&ci->i_ceph_lock)
- {
- 	struct inode *inode = &ci->netfs.inode;
- 	struct ceph_mds_client *mdsc = ceph_sb_to_mdsc(inode->i_sb);
-@@ -2381,7 +2384,8 @@ void ceph_check_caps(struct ceph_inode_info *ci, int flags)
- 	bool queue_writeback = false;
- 	struct ceph_mds_session *session = NULL;
+diff --git a/fs/ceph/mds_client.h b/fs/ceph/mds_client.h
+index af261a4b4a3e..ee9ed23246b6 100644
+--- a/fs/ceph/mds_client.h
++++ b/fs/ceph/mds_client.h
+@@ -509,10 +509,12 @@ struct ceph_mds_client {
+ 	atomic_t                stopping_blockers;
+ 	struct completion	stopping_waiter;
  
--	spin_lock(&ci->i_ceph_lock);
-+	lockdep_assert_held(&ci->i_ceph_lock);
+-	atomic64_t		dirty_folios;
++	/* changed for every folio that gets dirty or clean */
++	atomic64_t		dirty_folios ____cacheline_aligned_in_smp;
+ 	wait_queue_head_t	flush_end_wq;
+ 
+-	atomic64_t		quotarealms_count; /* # realms with quota */
++	/* read by every write */
++	atomic64_t		quotarealms_count ____cacheline_aligned_in_smp;
+ 	/*
+ 	 * We keep a list of inodes we don't see in the mountpoint but that we
+ 	 * need to track quota realms.
+diff --git a/fs/ceph/super.h b/fs/ceph/super.h
+index 3eb052ac0423..f0890218b39b 100644
+--- a/fs/ceph/super.h
++++ b/fs/ceph/super.h
+@@ -166,9 +166,6 @@ struct ceph_fs_client {
+ 
+ 	struct ceph_mds_client *mdsc;
+ 
+-	atomic_long_t writeback_count;
+-	bool write_congested;
+-
+ 	struct workqueue_struct *inode_wq;
+ 	struct workqueue_struct *cap_wq;
+ 
+@@ -193,6 +190,13 @@ struct ceph_fs_client {
+ #ifdef CONFIG_FS_ENCRYPTION
+ 	struct fscrypt_dummy_policy fsc_dummy_enc_policy;
+ #endif
 +
- 	if (ci->i_ceph_flags & CEPH_I_ASYNC_CREATE) {
- 		set_bit(CEPH_I_ASYNC_CHECK_CAPS_BIT, &ci->i_ceph_flags);
++	/*
++	 * Changed for every folio or request under writeback: keep them
++	 * off the lines of the members above, which every call reads.
++	 */
++	atomic_long_t writeback_count ____cacheline_aligned_in_smp;
++	bool write_congested;
+ };
  
-@@ -2667,6 +2671,12 @@ void ceph_check_caps(struct ceph_inode_info *ci, int flags)
- 		ceph_queue_invalidate(inode);
- }
- 
-+void ceph_check_caps(struct ceph_inode_info *ci, int flags)
-+{
-+	spin_lock(&ci->i_ceph_lock);
-+	__ceph_check_caps(ci, flags);
-+}
-+
  /*
-  * Try to flush dirty caps back to the auth mds.
-  */
-@@ -3765,16 +3775,19 @@ static void __ceph_put_cap_refs(struct ceph_inode_info *ci, int had,
- 			flushsnaps = 1;
- 		wake = 1;
- 	}
--	spin_unlock(&ci->i_ceph_lock);
- 
- 	doutc(cl, "%p %llx.%llx had %s%s%s\n", inode, ceph_vinop(inode),
- 	      ceph_cap_string(had), last ? " last" : "", put ? " put" : "");
- 
-+	/* every read ends here: do not drop the lock just to take it again */
-+	if (last && mode == PUT_CAP_REFS_SYNC)
-+		__ceph_check_caps(ci, 0);
-+	else
-+		spin_unlock(&ci->i_ceph_lock);
-+
- 	switch (mode) {
- 	case PUT_CAP_REFS_SYNC:
--		if (last)
--			ceph_check_caps(ci, 0);
--		else if (flushsnaps)
-+		if (!last && flushsnaps)
- 			ceph_flush_snaps(ci, NULL);
- 		break;
- 	case PUT_CAP_REFS_ASYNC:
 
 -- 
 2.53.0
