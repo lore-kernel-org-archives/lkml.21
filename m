@@ -1,104 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798736133;
-	b=WxO5SfrjLvgQFC/IYzJ8fC5C+8l8E2mcL2pFS40HHXHUFREyG6N0N5VaLWm0Muk3FXLO
-	 eyfUZCYtbgF4I7KfjptbBV9A/rTbUbxDdHsoWgLqgZLbU41BVzvcS75Rh21pW3q+e6ZdT
-	 uVlux0EZVKm4YSQ+aCzCC5axPR/0BIeG75KHOAF7XGR6CZ/v9Lw9InxsurLilc2po+tOS
-	 Lp51Tq/x8KXMCJxtGJnIPvZIK2A+29BeGSGh+w0lv/vna/pZCHI4Gb3Wrk6ItDeYdFcHy
-	 sFe8b4R9U39T1GVtDhY9gc+Epuy7BPvQiUqu8FBgP6Fs/aff4cRJgxwdr1b5yrJixGg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798736133;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nzSsgIWGGsw0Sze5mIhDzH3NRy5HKhkQAikNYkgPovA=;
-	b=13o4/gZQ5wyaBBWUu9Na9UPlKilkkuUJB+Ss4MEoCjfe+t4PPxah7Jb/9QzdjmYGRnP3
-	 1pIgEawpRtSKK50fuRABYyMxY7g3EtnRvlX/njhUHm/OGqajw9cV2unqcHS0l7Aiib8kG
-	 Ssf40DW/bhRA/VWM2P18VWOSB3wBoB4CRIGQyrhvYyDdRkT76+sWL7/XpaN1ZV1EhsTAe
-	 iCkbBBf7qvs7I7aRq3wnT/82djZy3pqx2lEPfwHQl87fFyP+3z2nTQwJtoyyEl2FrbVY+
-	 1l25tZfwUG79S8JtUh0PKWqtW6QB8+SsqxkjzpsaHBW+wibOgQuMWDNy0QAYdRvoiHw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=drpetric.com;
-	spf=pass smtp.mailfrom=petric.cc;
-	dkim=pass header.d=drpetric.com header.i=@drpetric.com header.a=rsa-sha256 header.s=google header.b=Mqn+ZoTa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
-Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798736216;
+	b=xgwXZdnST+IF5qEe4pNEgy2I7LR/ik/i+GxaJF/7ym1i/rNVwdpsl09AYR/Um/w+WL5E
+	 Qy0dtn0a/sXfZrJtVToQPUFaUIJEc0JHWt47hwfjFDJrPqPo8/rEj/v9fdUcM8GQAjMJQ
+	 mfLAmzFOiQp8cAM7/pZ3DsKCjAfZ+AqcMiOM4z7NLIf4AKydQvhAvb12jv6YC4FVEm8dZ
+	 B4X0h3pGFEr7MXYyByZPPcASjYtjL85HEkgJXgEh2+5Z4Ah8wvdRHpIjWlHULmDY0bWtY
+	 HoKxnt6/ltb2JNh/215zWS6VU397qSlHRFG9r8neuZq2hLe/zgiIj03JvQ21SS4h2Bw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798736216;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
+	 X-SA-Exim-Scanned;
+	bh=XPEI6aVhBTQ6lSH2aj6Ku00SJYC8wcfX0WJ9Pz5DlSU=;
+	b=PJZ0R4tQvGfbiDybMFSlULulC/xDn1gdzQZJDYABlPP2ZFixQhXDDWZceEbXaihpj8j9
+	 +jcP7bRoF3DB+LsAE88xcfd+EHYbLh0YYC8C3fkc3RGQ6Vg+wKdpaxLxxgVhJgsGDpPkx
+	 TzHb83UuwSHDGREczpMlIZHHpaNQBhNkKPEnRn82z4TTTbPTUsbVe2OgPQg/Srg19cH+P
+	 fxmOx0RBzCUoagVEaxkXKZ9opBLTf5fAuPpOlWVt2Dk6N3D4IeytYRsOhhqS5hgcswecg
+	 MA7amFqQpSUXqGwZeafvy0yGamYVi6lUUlxGaEul+LGBE1KbwqU3QnQe7mn3EdZSkHg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BwGCJ1IL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 784B4606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:55:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 784B4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=drpetric.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=petric.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4283D606A683;
+	Thu, 31 Dec 2026 16:56:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=drpetric.com header.i=@drpetric.com header.a=rsa-sha256 header.s=google header.b=Mqn+ZoTa
-Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-68264140deeso3121146d50.3
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 08:55:33 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798736132; cv=none;
-        d=google.com; s=arc-20260327;
-        b=X/QGAwiEbmIV0QXoC1E82yfD9F4riyAwPb6lpI2MkqKdNhlRrhOYwZpBVicgYc9/q6
-         5c7FVFjKQhBVdkVuLf0aY3kYRlY9nSsDie6wfuzqopGbSmbpT0aLUHxVBg4jT+QNV7jv
-         aSClnu6ihty1hQO8jEeJKZGG/eRSGfiyV65iZllZv5vsIMlAFIR0kbJlBssGCBqV/UGt
-         X8qG9FFx54mZWhtiM2zgtcRV4igVzfDe/xwVoQHyLw66JTbbJtb7lzypvs+zS8kdJs4D
-         JxgiBQv3P0wShNZz5HkbPRlVDWUdRCnu2CYWG1ZGANvH40sKVG9hvVODGZN9cXyv+uW+
-         5Kmw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=nzSsgIWGGsw0Sze5mIhDzH3NRy5HKhkQAikNYkgPovA=;
-        fh=PB7/r5IO+HUuZdQwrT0Uz7wSF2kWfDCocJpHcSpbAPg=;
-        b=js1cXmXzrLjf3panclQ89jZuN9zUGWQerRRiGjq4C2EwHQFUMKQOl6D3PpDiLLYeZ3
-         Cs/8W4nZqjOfIKxV/GEX4B1JVDZb+r2wP/6CzRD03EHHSPZGv5aKD3/IitSkFsIIiyRa
-         V5hZu9lGEzFukuUCFZhzVu8CC5jZnZQueh6m906pSjpdU5Qo4hvDKoMm6i0NNS16oNLA
-         WIT04gve1DGbRwaPTg+MUNNU6+zW15abt9THUQ5Ggl+7h5n5Fb7vccQ+Z55MeMpU3q+o
-         1mSrC1LZ18+uYaxv7/rliMt4gs/0WAWZgoK14xvYoDlpF7NkHINTq5o4uu7MV4jN4b97
-         4hXA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=drpetric.com; s=google; t=1798736132; x=1799340932; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nzSsgIWGGsw0Sze5mIhDzH3NRy5HKhkQAikNYkgPovA=;
-        b=Mqn+ZoTaLbJ13E+T+cl7Y1q+Zg4UGLZ6qd2CJhpK0s9lxRJs1W7fRiiz6Da4F14v70
-         dUkxoFdcxkruAWESVEp7PxTYnww0YpvD0/unc1bGTm9e3ToWZd9t64oQoqJXib13KpaY
-         e74ou6Oh4clLgyX2LOgKuwGWZaZjepzK2m9zoIsBHEz1LpdZ5R6oItuvjHA3YXZvJzt+
-         aBxjD4ZjcYte4N7ImLGTTtUaLPKu6s9zvrMPGJamFIv+zXkP7DXUpFGthL1jA090B353
-         aWUmlebtw6SLduwkhf/4Be3YvxReNhYARMi4haEpsuZm06gPC/pREk8S0ic5Eo0SNh/i
-         j7ig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798736132; x=1799340932;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nzSsgIWGGsw0Sze5mIhDzH3NRy5HKhkQAikNYkgPovA=;
-        b=vPQUcf71L5CgBOBPYYZrpGLb4WsFaX/s4h3xJJl0LQPFkB3+1MAHCUfOiYjE7zx7Ym
-         w0+vQANNf9qe+0f0liGmy/6oUSx8+nwWr1QriSZK6MAgZ9tiWzOIEKzvLpZNmzWoq4DR
-         VnaYzDnkgfXXdPVPhh6HDsaAJDEZjI8RW0fLIB9FvnHx661KvDQFXGFrKvk/J4zJ8uqX
-         d9c9iVPvj6akFXGHBgCOGD30G/gpGLx9Gua8pSvTCFw0Fq6X6beQbedyv3ghD/G6XMfL
-         A1B5ZNOz7DzZvSyISFxxld4jclcD9UYPSUq6zXc5xnZauRsc02aLaqRVcKmP4C0QTwug
-         mFMQ==
-X-Forwarded-Encrypted: i=1; AL+hErFtmgRaMPFJR/p+6PL+/tr5moc3E5Dy4/2EOAIuOyjHZTK8tRLQquZ/NXvMt1PIv7uUYjL3UKAUvt/RPhw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEg9vbywOCN0ze5TmyjtzCGVRsUCPTA1CY5Fdrfemla0Z2FrW1P
-	rrbxSgW5pMoCtnXKHV5EYPrJUukIQnoW45eGOh2JlozaaklCCbE5FASAB1PQU+rCkKG97HRaeEg
-	9rlYetT4n/cfcXZySLKzQt/yZ6NdYON5HF0Wuhf3b8g==
-X-Gm-Gg: AZFdTZfiwkR+qNCn7z9nnnNV6re/EQxrHxBZtuBvuioOikDt+xrakOXr2BQiendDswQ
-	boguHZ2hqDQqMMetO3eO5RpNNmZKgOWWBnmMnpJiZFzKGa5mdrJsQuU4LmrToPqnmiIMaTv1wsm
-	Bl/b8zRhm/5xBqRdynkdi2Y4pGQ5JpvChM7ezSy3AF1xlH7ynPWQIn3qLTRLbcZsk1+WpPoxSlc
-	K6ny2aH4JrvR8JAQAFy0SlQPhYHTsBi05sRiYNUZX8qJb8tke1tQ317GTV5JBVukYsRkzeP6d90
-	4iZ7IOSBQqlO8DWEhYCLqYMQFbY0neWTkOrgIa+d7xlEHDeMOQshNeobgv1GKnwyuibW7UuFVGE
-	93gNPc3QD8m8J9tzIdi+sO5CLPvxXNXO4IKuD+KCa++ut4BaErXc9wSEt60bdNo7kPC8bQTW4q7
-	PwGek664DpdAFGCtFUzccyXBhrXLiohBvvecDUlQrhNEOq9J2s8qFYIorZ6JFcXyBbSRiiJEQ/e
-	X9XpJEXRhrXVuMx9WTGThuJIPwbhO+v9ZpWfMS6mz/B3PhxD717qRB1bplT2/QmJ67j4LpHurN2
-	H1YwerknHY/3O2CpRzZ4Oh+qiGUJbHYlvFyUsj6bPwzJW/60BHTVSSSTjVkVL9UX9vmVPibqtmE
-	=
-X-Received: by 2002:a05:690e:400e:b0:682:f9d:4549 with SMTP id
- 956f58d0204a3-6820f9d54c2mr8143490d50.6.1798736132411; Thu, 31 Dec 2026
- 08:55:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BwGCJ1IL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 170231F000C4;
+	Thu, 31 Dec 2026 16:56:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798736216;
+	bh=XPEI6aVhBTQ6lSH2aj6Ku00SJYC8wcfX0WJ9Pz5DlSU=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=BwGCJ1ILqhqCfi/VCaiGq4JN8kJjd2xlBcdZCVHg70F+G3Q8PyMS12mGWckUHt4uH
+	 1JGxS6fh9uO+1J35WQhfIKOuvDtWCaDNnUvz+NWtDhJfLaQJWKD5522Y6eJG7LMcNK
+	 72mLUQWoGkLjZJaV2k4xP1YZJljf1YoihObER+BNrOysy61XI+KMFM+otGlnhPj3p6
+	 Pop8nCpyNLwzu+OmN9+U306Q0sMfmR4g+0Lry7OT4oahVRr7D9+318oLrTCprn8+Tg
+	 a2+b7mK2Pwrs5EIa5X5MNwy/snF/FccY/FH+EDAjD+6SvXTbebGSe+3miZpy0gxseG
+	 5aEqTCKgc3gOg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xjJSP-0000000GjNy-2qY2;
+	Thu, 31 Dec 2026 16:56:53 +0000
+Date: Thu, 31 Dec 2026 16:59:09 +0000
+Message-ID: <87mrplfkte.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Jia He <justin.he@arm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	nd@arm.com,
+	WeiLin.Chang@arm.com,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] KVM: selftests: arm64: Test nested GICv3 ELRSR/EISR/MISR emulation
+In-Reply-To: <20261228020945.1175235-3-justin.he@arm.com>
+References: <20261228020945.1175235-1-justin.he@arm.com>
+	<20261228020945.1175235-3-justin.he@arm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,122 +85,73 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <CAJuH0wCpN=QLvc-XeCst4ZKXCug0YWRMdvNxs+nttQnoT3P-BA@mail.gmail.com>
- <20261231103156.2993071-1-sunjunchao@bytedance.com> <31c145fd-3594-4f67-8592-b43ae75ea8c4@gmail.com>
-In-Reply-To: <31c145fd-3594-4f67-8592-b43ae75ea8c4@gmail.com>
-From: Vlad Petric <vlad@drpetric.com>
-Date: Thu, 31 Dec 2026 11:55:21 -0500
-X-Gm-Features: Aa3M54q2MlWDqnfrqpVlJeh1H9Xk9mvdoAZpniWREV1f5NAvqHA7FkIoktI6Dbs
-Message-ID: <CAJuH0wC_RM5RYb3VR63RDk7p-U-UHPeS2q7uwhtYxNdW4rzD+Q@mail.gmail.com>
-Subject: Re: ext4: silent zero pages in files written near ENOSPC (7.3.10,
- delalloc + dioread_nolock)
-To: Zhang Yi <yizhang089@gmail.com>
-Cc: Julian Sun <sunjunchao@bytedance.com>, vlad@drpetric.com, linux-ext4@vger.kernel.org, 
-	tytso@mit.edu, jack@suse.cz, libaokun@linux.alibaba.com, yi.zhang@huawei.com, 
-	ojaswin@linux.ibm.com, linux-kernel@vger.kernel.org, 
-	Zhang Yi <yi.zhang@huaweicloud.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, nd@arm.com, WeiLin.Chang@arm.com, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Hi Yi,
+On Mon, 28 Dec 2026 02:09:45 +0000,
+Jia He <justin.he@arm.com> wrote:
+> 
+> Test how KVM reports invalid LRs with a pending EOI. They must appear
+> in ICH_EISR_EL2 and stay out of ICH_ELRSR_EL2 without counting as
+> valid interrupts for underflow.
+> 
+> Each LR gets its own SPI vINTID in [32, 47]. When HW is set, LR bit 41
+> is pINTID[9] instead of EOI, so testing HW=1 with bit 41 clear and set
+> uses two SPI ranges: [32, 47] and [544, 559]. Configure the vGICv3 with
+> 576 interrupts to cover 559 while meeting the 32-interrupt alignment
+> requirement.
+> 
+> Signed-off-by: Jia He <justin.he@arm.com>
+> ---
+>  tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+>  .../selftests/kvm/arm64/vgic_v3_nested_mi.c   | 251 ++++++++++++++++++
+>  2 files changed, 252 insertions(+)
+>  create mode 100644 tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
+> 
+> diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
+> index 283c59d7649c..194c31363cc9 100644
+> --- a/tools/testing/selftests/kvm/Makefile.kvm
+> +++ b/tools/testing/selftests/kvm/Makefile.kvm
+> @@ -198,6 +198,7 @@ TEST_GEN_PROGS_arm64 += arm64/vgic_init
+>  TEST_GEN_PROGS_arm64 += arm64/vgic_irq
+>  TEST_GEN_PROGS_arm64 += arm64/vgic_its_save
+>  TEST_GEN_PROGS_arm64 += arm64/vgic_lpi_stress
+> +TEST_GEN_PROGS_arm64 += arm64/vgic_v3_nested_mi
+>  TEST_GEN_PROGS_arm64 += arm64/vgic_v5
+>  TEST_GEN_PROGS_arm64 += arm64/vpmu_counter_access
+>  TEST_GEN_PROGS_arm64 += arm64/no-vgic
+> diff --git a/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c b/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
+> new file mode 100644
+> index 000000000000..47f99cd44bbf
+> --- /dev/null
+> +++ b/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
+> @@ -0,0 +1,251 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/* Check nested GICv3 list register and maintenance interrupt status. */
+> +#include "kvm_util.h"
+> +#include "gic.h"
+> +#include "processor.h"
+> +#include "test_util.h"
+> +#include "ucall.h"
+> +#include "vgic.h"
+> +
+> +#include <asm/sysreg.h>
+> +#include <linux/bitfield.h>
+> +#include <linux/bits.h>
+> +
+> +#define MAX_LRS			16
+> +#define HCR_IE_MASK		GENMASK_ULL(7, 1)
 
-Thanks for the explanation! If I understand correctly, you and Ojaswin have
-this covered, so I'll leave it with you.
+nit: it'd be (again) far more readable to build this mask by ORing the
+individual enable bits. Other than that:
 
-In case it's useful, I ran my script on 7.4 with Ojaswin's v3: there are no
-more silent zeros, but syncfs() still fails with ENOSPC conversion errors i=
-n
-the log (your issue 2). With Julian's patch 2 on top, it's clean.
+Acked-by: Marc Zyngier <maz@kernel.org>
 
-I'm happy to test the next version. And thanks to Julian for the quick
-patches!
+	M.
 
-Happy new year as well :-)
-
-Vlad
-
-On Thu, Dec 31, 2026 at 11:19=E2=80=AFAM Zhang Yi <yizhang089@gmail.com> wr=
-ote:
->
-> On 12/31/2026 6:31 PM, Julian Sun wrote:
-> > Hi Vlad,
-> >
-> > Thanks for the clear report and reproducer.
-> >
-> > I reproduced this on v7.4-rc7 and traced it to two issues:
-> > 1. ext4_convert_unwritten_extents_endio() falls back to zeroing
-> >     surrounding blocks on split failure, silently overwriting live data
-> >     written by an adjacent io_end and marking the whole extent written.
-> > 2. Uncommitted freed blocks (s_mb_free_pending) are counted in
-> >     s_freeclusters_counter immediately, allowing regular data and
-> >     non-reserved allocations to drain the buddy bitmaps below
-> >     s_resv_clusters and trigger transient -ENOSPC during end-IO extent
-> >     splits.
-> >
-> > I just sent a 2-patch series to fix both issues:
-> >    https://lore.kernel.org/linux-ext4/20261231102756.2988662-1-sunjunch=
-ao@bytedance.com/
-> >
-> > With both patches applied, your reproducer passes 25/25 rounds cleanly
-> > with no dmesg errors. Please feel free to test if you have a chance.
-> >
->
-> Hi Vlad and Julian=EF=BC=8C
->
-> Thanks for your reports and fixes.
->
-> AFAIK, there have been quite a few regression reports on this issue [1].
-> The problem was mainly introduced by ea96cb5c4ae3 ("ext4: don't split
-> extent before submitting I/O"), specifically:
->
-> Issue 1 (i.e. the one you hit here): After ea96cb5c4ae3, when splitting
-> an extent at endio fails due to insufficient space, zeroing out the
-> extent corrupts other I/O within the same unwritten extent range,
-> causing data loss.
->
-> Ojaswin is trying to address Issue 1 by marking in-flight I/O ranges, so
-> that when endio hits ENOSPC, zeroing is avoided for unwritten extents
-> that still have in-flight I/O [2].
->
-> Once Ojaswin's fixes are merged, the probability of endio
-> unwritten-conversion failure due to ENOSPC will increase (Issue 2), and
-> this also exposes two other problems. Issue 3: It widens a pre-existing
-> problem, an inconsistency between the buffer_head and the extent status
-> after conversion failure during endio, causing subsequent writes to
-> succeed but the data still not to be persisted. Issue 4: exceeding the
-> quota hard limit also increases the probability of endio
-> unwritten-conversion failure.
->
-> I am currently working on Issues 2, by adding ENOSPC retry and by
-> deducting pending space when calculating free space, so that the space
-> reserved for metadata is not exhausted by normal allocations.
->
-> Ojaswin is also working on Issue 4 by allocating extent-split metadata
-> in nofail mode.
->
-> As for Issue 3, it is relatively independent. Yuxiang recently posted a
-> fix patch to the mailing list, which is still under review [3].
->
-> Please see the following discussions and patch sets for details:
->
-> [1]
-> https://lore.kernel.org/linux-ext4/d400205a-0d3d-4ec3-a916-6c0a085841b4@l=
-inux.dev/
->
-> https://lore.kernel.org/linux-ext4/20261230143000.417029-1-kurath0307@icl=
-oud.com/
->      https://lore.kernel.org/linux-ext4/20261225213152.13218-1-haru@ten.j=
-p/
-> [2]
-> https://lore.kernel.org/linux-ext4/20261220-ext4-endio-zero-bug-v3-0-4c55=
-cd5fb5ae@linux.ibm.com/
-> [3]
-> https://lore.kernel.org/linux-ext4/20261230064411.4064260-1-kurath0307@ic=
-loud.com/
->
-> Thanks,
-> Yi.
->
->
->
+-- 
+Jazz isn't dead. It just smells funny.
