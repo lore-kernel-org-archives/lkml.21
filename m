@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=172.234.120.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798761359;
-	b=Beb1NXrWwdYTGElZVzUh+HBR/N+AHiV/XyJvhkPqt0gZrNCoo8P7ITNPYmHDmD8AT5rw
-	 W1LWKB+b3qcj6ruFW4brQLMXjWfqjvCrZdB9GJneOmzE8xqJenfo/ptQkZWutm4bkWPw9
-	 n2gGae1iN1fdf5QB5KNbzTnGD+sCHfu5P9qv/KHIi3SusK2WnclQBRalH26vD3QyflXn9
-	 +ZuCqBvtyalmA0yaqVVdookgoJZl0NcST38qKvzu+0jYd50luJNyTPaVTNIqJdydfjHFD
-	 mE8SZ33F20bh1/c1BAY90Y7q/ZyumCF4ptlFOvi8h/T+egXU/PWWNCfKbj9n6et+q6w==
+	t=1798761362;
+	b=gIOf/sBRcf/jZEyl9EYkgq+A2CC9AdegWQxeA7MVRUy7x10drQIPF9oyfdO/JRjyhO0e
+	 y2DFuLqtEzK/llF6+bNpDnFfznYOA0PuwDRmCMdkFFJkfDNPyTu+rgT/FayZNo42IJYkU
+	 ezk0js4wUvkOjcWmps+U0x+R3aCfttWNhQcEMmvPGnVBzwDpLyRYTsuMRzQ4nc+M2uLLX
+	 ieQ2DCO8skwE/HZfzSXP/wJNiLVdAmSObvIIHbUmb9zsoHD4EHTkf18Hvovil0XIJK+vq
+	 FGWhLbaJLBZtFfYGox/1w0sJJ3wMh8g60NPnrXpu1L75kd57Chy3MPwjLXVpwd6qLVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798761359;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798761362;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=tba4c+oFi1d26vo8OeA9RAcYaIuiDjRGDV+Q1ZXik7g=;
-	b=tf4hwRFDMkIHSWG+KvkbQVFyrhfZ4Hj7+EPM17w8tIvVbtHpjrneCUqA1dovF4LMhqzg
-	 ftDrYz3bmggNpIiEtmLNobGtI1j8ZKhojS0izUjofj+24h49LbUL8IpMax882r5y3VGsa
-	 J3JQCuRTh22PXLUoJlhNFeQ8XZ7O1la0eKCelAEKYg3w25jtWXpIB0qAuLxlANfc3mm3o
-	 ySU8aCSbCcaLpHIy/E4qI+Ncc2HRl7mbTf0wXWmMDnq6CRToiWGO0ShmzVFM1+nEq1iOb
-	 +GTeGQJqdDuFx/cnLFW6tNfHhSbKCS3UzKVlDb6utXJ/lflzn3AiR/hzM5ox1s/VkEQ==
+	bh=DdDiZauIY19ZsPIpD7IUtn3k9i8dFU0ZjvtaIjZ4+JI=;
+	b=lqPN8JDr2yNdq9nAgbcOzVP8TMzEGDEydPmVO+p5PTapYLCebgjRHUg+fgevh4XEr/ik
+	 9j686VKFwiRYVJXgu562Q4zM3dI/y0wHVR3F7Z+Rm1gmtfOJAq9VQAXEEochtCr1jc2bY
+	 AIsHwp3ZdbNMmhmYhGXfBgKSk1gCHoA0p2wqc39skzOgru8tCBqSqS19f4H80rrf7PrQx
+	 u47oEiugWCA1TrgzlurPelMYe6kPOmosFzl4ldBtoTvWmFGBITUwEghWnZkh30V2wpExi
+	 Wo2tfVV5f69IQDclklr6or+U1/3wrouEM+dBTQ1chG+H6oOaXdPiuEMfAtqGVUL/0tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=erikinkinen.fi;
 	spf=pass smtp.mailfrom=erikinkinen.fi;
@@ -24,31 +24,29 @@ Received: from mail.erikinkinen.fi (mail.erikinkinen.fi [172.234.120.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73AD8606A6BF;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B034F60A2604;
 	Thu, 31 Dec 2026 23:55:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73AD8606A6BF
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B034F60A2604
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=erikinkinen.fi
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=erikinkinen.fi
 Received: from toolbx (91-152-59-168.elisa-laajakaista.fi [91.152.59.168])
-	by mail.erikinkinen.fi (Postfix) with ESMTPSA id 09B2A20231;
-	Thu, 31 Dec 2026 23:55:58 +0000 (UTC)
+	by mail.erikinkinen.fi (Postfix) with ESMTPSA id D1C5C2022B;
+	Thu, 31 Dec 2026 23:55:57 +0000 (UTC)
 From: Erik Inkinen <erik.inkinen@erikinkinen.fi>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Igor Belwon <igor.belwon@mentallysanemainliners.org>,
+To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Igor Belwon <igor.belwon@mentallysanemainliners.org>,
 	Matthias Brugger <matthias.bgg@gmail.com>,
-	Rob Herring <robh@kernel.org>,
+	Sean Wang <sean.wang@mediatek.com>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-serial@vger.kernel.org
-Subject: [PATCH 2/6] dt-bindings: serial: mediatek: Add MT6878 UART
-Date: Fri,  1 Jan 2027 01:55:45 +0200
-Message-ID: <20261231-mt6878-initial-v1-2-6f23e4566dd1@erikinkinen.fi>
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH 1/6] dt-bindings: arm: mediatek: Add Volla Phone Plinius
+Date: Fri,  1 Jan 2027 01:55:44 +0200
+Message-ID: <20261231-mt6878-initial-v1-1-6f23e4566dd1@erikinkinen.fi>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261231-mt6878-initial-v1-0-6f23e4566dd1@erikinkinen.fi>
 References: <20261231-mt6878-initial-v1-0-6f23e4566dd1@erikinkinen.fi>
@@ -63,23 +61,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Document the MT6878 UART with the MT6577 fallback so the existing 8250
-driver can handle its baud rate generator and register layout.
+The Volla Phone Plinius and the Gigaset GS6 share the same ODM design.
+List both models before the MT6878 SoC compatible.
 
 Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
 ---
- Documentation/devicetree/bindings/serial/mediatek,uart.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ Documentation/devicetree/bindings/arm/mediatek.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/serial/mediatek,uart.yaml b/Documentation/devicetree/bindings/serial/mediatek,uart.yaml
-index 25d093ae8eaa..6d8ca5abc113 100644
---- a/Documentation/devicetree/bindings/serial/mediatek,uart.yaml
-+++ b/Documentation/devicetree/bindings/serial/mediatek,uart.yaml
-@@ -35,6 +35,7 @@ properties:
-               - mediatek,mt6795-uart
-               - mediatek,mt6797-uart
-               - mediatek,mt6833-uart
-+              - mediatek,mt6878-uart
-               - mediatek,mt6893-uart
-               - mediatek,mt6895-uart
-               - mediatek,mt7622-uart
+diff --git a/Documentation/devicetree/bindings/arm/mediatek.yaml b/Documentation/devicetree/bindings/arm/mediatek.yaml
+index 26f096587631..0c9735b092b7 100644
+--- a/Documentation/devicetree/bindings/arm/mediatek.yaml
++++ b/Documentation/devicetree/bindings/arm/mediatek.yaml
+@@ -72,6 +72,10 @@ properties:
+               - archermind,mt6797-x20-dev
+               - mediatek,mt6797-evb
+           - const: mediatek,mt6797
++      - items:
++          - const: volla,ansuz
++          - const: gigaset,gs6
++          - const: mediatek,mt6878
+       - items:
+           - enum:
+               - bananapi,bpi-r64
