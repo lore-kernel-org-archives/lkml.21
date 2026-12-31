@@ -1,72 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.66.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798753336;
-	b=ocPjSIULpZ/1+9PR1UeEoaMsE7S8Hp7pEC0HZUTZfUr+lRLIANUIReqLGWnaBlZ+Rw78
-	 VTinogut0/IgqINBDK2v+iIi0+rkhvCpPyXeh8IVXtzAfMu4w9mnGGlNR36XW6q9gB0kV
-	 mY2jNvLCIGH5MwP8h9y5lkpjbtqr9Q9Pll2r0blu5DCWEJGafHxwH6NDCpYplrYTnefAL
-	 qvB8yoCE3b8Lm062weMNsHgn7kxUDfnPBitXURDJWy5e+VPeyWPK+giRVZcCvgpRHjm3U
-	 E8vfjHrorP86f7e5FrCv9wknnCe9F7zO4go4zExB5nb19CttmQpj14mUUIeIFsGAKvw==
+	t=1798753464;
+	b=xIfufLGIBb7bFroDfFa0Z9ZUVHXMUdCyNkwm2Do21mU6c5ZmrBAEq5VnHfyJsZfIUeP/
+	 /CG698w4Ry3ELez8edbPdoEAekSiMyItol7+RVtyNcfTcbnLIYw1F/8Zu5YGiMViTbEhR
+	 LGGzs8m31UaFaY3ivDQWNKWMAXUV2R4Na89IMUMWDl5uc4meBJ4VemgS3FSqzP6/z3pNX
+	 VVdG5bb8bvsm83lw42EoZewSoV/Eb+/i+C3jF3L4+4N8HNJaR+4UASGo06pLPOaYCEyAV
+	 NDxs2kzmonjLhZwGjks+lvSnlTxoLf2J2Z5n85GtUI64KHBRdnpZBOe/twFBVl7WuGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798753336;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=wzFEylZPLs01bdfdliIBqj8MVw/mH07b8+uUnp/ZTIM=;
-	b=ozcOTtnmjvrNBNXWCqR27dvPu1yUmZVNZEIUUqZ80hL1KxXewc4XYdh+QdOS5XUXiZpO
-	 9h7fCGv0EfHlOuJjZDv1kpcpHKJ5DPZ4+9Ao+yrqQ3NQ6/1R9hRnhWUKsHKWKUOu+YBR9
-	 oCbpZgqpXe1xlklyAdZRROrYL0ACq3LfyzPZ/R9UyP0RweYyJF1RIm+lX8dtfc8AAg5l/
-	 ldMOCDR7CuiCK8A5jLCWqgB520twuyRuhiB3xGprKLMK0rOY+wXdpvm8oj9KiVpoqZ6p0
-	 Pmstu0KC28N3UbQTiq3nPAE/JfacEIf0WTZPifBKia8sN0UivMQ0xyxF1RVn0U+ObTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798753464;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
+	bh=bsrpBZqLIbE7S46bvVepyW7/Qh4t/c/oxfhaSfO55jI=;
+	b=fbEjX7UmSpnNmFGJDr3nzXYnRo4hQmRSRGpbbi6a+rPN1dfxKW5LOZygZHEAw46ge2Cj
+	 hETEaKuy4xE4cS9318SlcPluMgK0EbntGKEcdbtq3JyHbT4s/OyHvlM/FKYQzginEmXup
+	 Ytx6zeVzZVomL1LXUKPvUYN7Z83xH18qrVh3pcI2yp4uIQJz0/p6IkWqkxVsJVq9wOu4H
+	 yeTFdlOUIE98/5w0BNCSqDuiO2a7qmbnzoS5RlE4tLdeGWDpoadBCOBRMlxHVXZfbiKDZ
+	 pG3vI37f9aoov4uP7gRTGpyA0zy9rDg+CVEWElBkEpn7eeNDGCuLiIWpfiYT0cfMdQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hallyn.com;
-	spf=(null) smtp.mailfrom=hallyn.com;
-	dkim=pass header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=fMcXEcPV;
-	arc=none smtp.remote-ip=178.63.66.53
-Received: from mail.hallyn.com (mail.hallyn.com [178.63.66.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=joa6D9x0;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA5BD606A683;
-	Thu, 31 Dec 2026 21:42:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA5BD606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hallyn.com
-Authentication-Results: smtp.subspace.kernel.org; spf=tempfail smtp.mailfrom=hallyn.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4428606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 21:44:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4428606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hallyn.com header.i=@hallyn.com header.a=rsa-sha256 header.s=mail header.b=fMcXEcPV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=hallyn.com; s=mail;
-	t=1798753332; bh=V4EfZKM1lnI0o7TvQmMDLP4/LmRJ3assk5hRK4drU9A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=fMcXEcPVXnHduZ24qD4l3Gtm7wSMwvti5BM9iAwoupDejjO+xUVEUEtU1awC0IWjh
-	 WLKrX0e9rNdUWID1GUhvRv7E00ufuzW3x47oTPocX9Myz2csd8eHWcbw5B7c7AaL+i
-	 6cpI+O/rza9EUJ3bgXH9yUZ7dpLpdQgxJqdRWDbu7Ql7NRGZn+eR6uSB+K4yT+Buxb
-	 4VbaSeoWkjgi4JA0+3lMt7KNtIKS9VEU5FGonrU2pWqQ0UqPCDChTXrl2SdKed22yR
-	 85bXSWkVY3NVoqWmYgbqFP//mK7HlOVgpfEF7gv5WsAw4A1BWdVqtRmsAVMY9V3x6G
-	 vyVqYHmqpH0IQ==
-Received: by mail.hallyn.com (Postfix, from userid 1001)
-	id B39B8402; Thu, 31 Dec 2026 15:42:12 -0600 (CST)
-Date: Thu, 31 Dec 2026 15:42:12 -0600
-From: "Serge E. Hallyn" <serge@hallyn.com>
-To: Bradley Morgan <bradley.morgan@linux.dev>
-Cc: Danish Khateeb <danishkhateeb03@gmail.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Paul Moore <paul@paul-moore.com>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>,
-	John Johansen <john.johansen@canonical.com>,
-	Georgia Garcia <georgia.garcia@canonical.com>,
-	James Morris <jmorris@namei.org>,
-	"Dr. David Alan Gilbert" <linux@treblig.org>,
-	Adam Williamson <adamwill@fedoraproject.org>,
-	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
-	apparmor@lists.ubuntu.com, linux-fsdevel@vger.kernel.org,
-	regressions@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] Revert "userns: security: Inform LSMs of
- capability check during userns creation"
-Message-ID: <azbMNO6vczfN6FR0@hallyn.com>
-References: <20261231190023.147890-1-danishkhateeb03@gmail.com>
- <20261231190023.147890-2-danishkhateeb03@gmail.com>
- <EE1D338B-6727-40C1-AD95-4ADDC4967C20@linux.dev>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=joa6D9x0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798753464; x=1830289464;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=bsrpBZqLIbE7S46bvVepyW7/Qh4t/c/oxfhaSfO55jI=;
+  b=joa6D9x0i8soa4F3c3C+D14eh4+5ztLeifGWCWcMLmTraK2M5Ngtgs7/
+   ZqiPsqKeXw2WG4mAdiJVIfwLbI4DMseC1GTQL5T0i88AHEGmJpJtWJvvC
+   iYewNBbUsyzSbh+n5If4RPhwHbDAd9rrFLFpRFJQPoEYqiv5I9ZePgm4n
+   wzizXWOFerPLnvF/HAZZR54M8tN87CpKKIKx3wicSBqKVrNdKwmBxPzLS
+   LKm3KsowYLhrgrq2s4bmXrwmQsBmIPf2+5qP5l4l+el+kuh1g2Rt87G3+
+   w/XLVmjVkQGj4JGc6jx+4U1ShsRqQJ4vaCITB+50ChseVsB1Wj9is2Odo
+   Q==;
+X-CSE-ConnectionGUID: gIneoqHPQa2AWu34OTdilA==
+X-CSE-MsgGUID: BaobeTlPSlKUySJCxlAg6A==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7598965"
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="7598965"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 13:44:24 -0800
+X-CSE-ConnectionGUID: 678hrf+/ToyX/e/iJwNCEw==
+X-CSE-MsgGUID: TaOvqUCbRIS75K5Rqv/klw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="20823510"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by orviesa006.jf.intel.com with ESMTP; 31 Dec 2026 13:44:21 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjNwZ-000000000cl-1Jto;
+	Thu, 31 Dec 2026 21:44:19 +0000
+Date: Thu, 31 Dec 2026 22:44:09 +0100
+From: kernel test robot <lkp@intel.com>
+To: "Piotr =?utf-8?Q?Pi=C3=B3rkowski"?= <piotr.piorkowski@intel.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
+Subject: drivers/gpu/drm/xe/xe_sriov_pf_provision.c:43:1-20:
+ pf_provision_vfs() asserts xe_sriov_pf_master_mutex(xe) is held but lacks
+ __must_hold(xe_sriov_pf_master_mutex(xe)) or
+ __must_hold_shared(xe_sriov_pf_master_mutex(xe))
+Message-ID: <20261231224310.ygcBh58B-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,65 +84,49 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <EE1D338B-6727-40C1-AD95-4ADDC4967C20@linux.dev>
 
-On Thu, Dec 31, 2026 at 07:11:17PM +0000, Bradley Morgan wrote:
-> On 31 December 2026 19:00:22 GMT, Danish Khateeb
-> <danishkhateeb03@gmail.com> wrote:
-> >This reverts commit 8db7265b44a2fcf613aaf0666573b256bb94520b.
-> >
-> >The next patch removes the only check that passes CAP_OPT_USERNS_CREATE,
-> >and no LSM looks at it.
-> 
-> Huh?? What does this have to do with the bug?????? 
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   60033c8dd82da88b3dc7bfdd0895dfcea7017078
+commit: 5fde66fb43d806709909d97382bc952d0136b544 drm/xe/pf: Provision VFs under mutex
+date:   7 weeks ago
+config: x86_64-randconfig-2100-20261228 (https://download.01.org/0day-ci/archive/20261231/20261231224310.ygcBh58B-lkp@intel.com/config)
+compiler: gcc-13 (Debian 13.3.0-16) 13.3.0
 
-This, nothing.  Except that the fn it adds a flag to isn't
-used after the next revert, and that is 100% the cause of the
-regression.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 5fde66fb43d8 ("drm/xe/pf: Provision VFs under mutex")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261231224310.ygcBh58B-lkp@intel.com/
 
-> Unless I'm dumb and this is a hidden cause
-> 
-> NAK. This will have a user later
-> 
-> >
-> >Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
-> >---
-> >
-> >Notes:
-> >    An LLM was used to help with this patch.
-> >
-> > include/linux/security.h | 2 --
-> > kernel/user_namespace.c  | 3 +--
-> > 2 files changed, 1 insertion(+), 4 deletions(-)
-> >
-> >diff --git a/include/linux/security.h b/include/linux/security.h
-> >index 16483d552be6..1b58f53cce16 100644
-> >--- a/include/linux/security.h
-> >+++ b/include/linux/security.h
-> >@@ -75,8 +75,6 @@ struct nsset;
-> > #define CAP_OPT_NOAUDIT BIT(1)
-> > /* If capable is being called by a setid function */
-> > #define CAP_OPT_INSETID BIT(2)
-> >-/* Is capable being called from the user namespace creation path? */
-> >-#define CAP_OPT_USERNS_CREATE BIT(3)
-> > 
-> > /* LSM Agnostic defines for security_sb_set_mnt_opts() flags */
-> > #define SECURITY_LSM_NATIVE_LABELS	1
-> >diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
-> >index 2a5ae7f338f9..46e0ea2bcad0 100644
-> >--- a/kernel/user_namespace.c
-> >+++ b/kernel/user_namespace.c
-> >@@ -134,8 +134,7 @@ int create_user_ns(struct cred *new)
-> > 	 * audit: the creator may never map uid 0.
-> > 	 */
-> > 	ns->parent_could_setfcap =
-> >-		!security_capable(new, parent_ns, CAP_SETFCAP,
-> >-				  CAP_OPT_NOAUDIT | CAP_OPT_USERNS_CREATE);
-> >+		!security_capable(new, parent_ns, CAP_SETFCAP, CAP_OPT_NOAUDIT);
-> > 
-> > 	ret = ns_common_init(ns);
-> > 	if (ret)
-> >
-> 
-> --- Thanks!
+cocci warnings: (new ones prefixed by >>)
+>> drivers/gpu/drm/xe/xe_sriov_pf_provision.c:43:1-20: pf_provision_vfs() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
+   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:61:1-20: pf_unprovision_vfs() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
+   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:123:1-20: pf_reprovision_default() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
+   drivers/gpu/drm/xe/xe_sriov_pf_provision.c:397:1-20: pf_bulk_apply_priority() asserts xe_sriov_pf_master_mutex(xe) is held but lacks __must_hold(xe_sriov_pf_master_mutex(xe)) or __must_hold_shared(xe_sriov_pf_master_mutex(xe))
+
+vim +43 drivers/gpu/drm/xe/xe_sriov_pf_provision.c
+
+    35	
+    36	static int pf_provision_vfs(struct xe_device *xe, unsigned int num_vfs)
+    37	{
+    38		struct xe_gt *gt;
+    39		unsigned int id;
+    40		int result = 0;
+    41		int err;
+    42	
+  > 43		lockdep_assert_held(xe_sriov_pf_master_mutex(xe));
+    44	
+    45		for_each_gt(gt, xe, id) {
+    46			err = xe_gt_sriov_pf_config_set_fair_sched_locked(gt, num_vfs);
+    47			result = result ?: err;
+    48			err = xe_gt_sriov_pf_config_set_fair_locked(gt, VFID(1), num_vfs);
+    49			result = result ?: err;
+    50		}
+    51	
+    52		return result;
+    53	}
+    54	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
