@@ -1,78 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798743917;
-	b=KzjPQFSr4CLrilU4GQTUEAhDZtkl6FE45PNlxPvwKwytqinx8ENW/UCXKmLkIOofbo1U
-	 r5j2MrVIX99QBwyc0zS70v6HbfEgvpYXAsp0H0pfSt8Ra25uLmWfKrjJ4YFmJrK31qtgw
-	 xN8szTT+W0b7+X+wfml983NZmw0iiTOZ26A/GqFYuryvv0Xvf9ca4PkBW3fZdNSKD/UKh
-	 FyA6vrtEbniHGDPKMXMlt4bUretm8VBEoDuUPzyjb3yjIYtDATY/fnMQ81fAuo2ym+QVw
-	 6Zf8yVmckSje1wGHv20FtbT2Nxja7Q/zY9jIvRnLkW2DCybzX07K02aaB5uM1PAcq3w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798743917;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/vJPMNkb8PsCvsBNt89e479HUL9gAhkdEf+9VxCtPAI=;
-	b=A/HM3ePrGdThmg/uMfVoywsYPZnT6tJ70WpszJz+UAIaq4LvPfD/3l9HojTq16TFA2ga
-	 b9JFQfLR/Jiv3L+FlT/DrgrKfQc7z8c3zatBkLe3UbpsLAnfjaK8MgghBQj8+nrPY/oGa
-	 Z+PMsixzv+W+hlnTjApW/citSS0HSN9133Fya+xN4iqGje6FElasT88xHK9dembjSkeh/
-	 ILEgVv3wD8xhFlrtV2rMP2QUGZ6cgYCMZxQIsWGe6hskVmgzagF/zLZVpas4I2LyLjhZU
-	 3/VM9Ov7L7gbibpf9Sdag26gdKfooyn4jUun8bF5CU2prewSimlwgBj7ZFJBNJkTntw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dntV2dY7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798744111;
+	b=OM/E1UZpwE1HX8Is24GuEmb2p6mDlCat8CG/TWeTBeGg3aUffyHs2jdOcDnN/CrEBwEg
+	 wm+WgHD5FBWoxT3KyX+D4RowCm+6Q0XD6ah2QcjK0A4CRRSGF8e8t/+CrnFCDoV/AP03i
+	 EpNwdayXGmDT/zk8gh+U4FRZi7VRbb3tDUyR2wuP6OzE1QCbbpi7TA1aQPcRikmZXIjcT
+	 PY40MW5mAjyLQmhZlGTDIsNU5CXoINakaIqSsx2sgnO+3ZS+tYWepYg4u629Ng0GkE7Ny
+	 G/g1d1e2/nx5O5+78m8Lt3NxHCf0wq+ZnxE8rCNH3nHBYGUshQOWyQEX5wrAnEsrxsQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798744111;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=dAD7uCCcXQQQtB4cieHtydcUkzwD22kKTpe2+GgnDAE=;
+	b=yvreNSuIbCxWqN7BDLY931ynD7zndFYG6zeJbaz4mKpPgpOS98hNhNh7hq3SQLHxhO/w
+	 9Irdkua42SGovHAQXtwZUhgWwE6BdKC1KBP2txymUszh62KhtIAg5q96GDFpD7P9/ijBn
+	 cMhb990M1EAD0IChb/HR9sa/nYLuNFv9xeD9jkmL2a7R+5vN8Srg8yDr4dsFLe3jM1Rv+
+	 GQseJ58uUZOns6HJB089FmPxfEVaatHNAucUBXuMzsurgPLUJxlVjlX2W+aEwo/qjRjH3
+	 NWduafJELA/8xNksX3CV85ycwag+UksfmFWk9GZ67N9ksAKaTTti+1K4r1Ig8X1j5+g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TPtcTnd4;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23554606A31F;
-	Thu, 31 Dec 2026 19:05:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98C21606A31F;
+	Thu, 31 Dec 2026 19:08:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dntV2dY7
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798743916;
-	b=3MSh9K+gHSfLkXGogxE3lpm9jYjPfk67Ln5YdtCKMnwDxI/N74YSURXfyoivplHwNs7n
-	 gDaPQ7hQh4a3a3Nmigjc3DD9UyfaO8QPY8eI5MxRoQo8/Dkw/f3uy4J7+ZBhaVnx6pQGc
-	 tt7zDJ+N1hVLGqgp+puKfii6tIuWGuwm+x8N9KnRG5Melu80KnCYz4KxC2knOlMaocDcR
-	 jINoYeTA6PNdRv6CJp0d6ZkJOndayHMU1A02vNKodTP8QgFR5Rm8NVVexcFvBcSj6tkCQ
-	 CdnWuU9EDHg8exUQ0iKMGh+MVoNS4zfjj4TwitQVGWqXiTyo6zT/TaGPdR6rpxbUmVg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798743916;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=/vJPMNkb8PsCvsBNt89e479HUL9gAhkdEf+9VxCtPAI=;
-	b=cR0ylNa48mC63OZL68yfe6aW1SDpFQjEXzh80uj/nLobo86EYbBizl05ATr0E74E2XlL
-	 kkJeiMScJcsuJQmeJ+toCdwAcBdfs/jq44rmhKnfokaj3BOzNar6JTmcAQrIpo6fvG7Hr
-	 iEuVuE0B/jhv988lhb4CJXWqDMFhNBKoROVIgCjhdYjcjBI5p92gBzAP0pbXgNdcswbO0
-	 UGFkhLpgpcuWhJs2TTWKY9s60IZbuVMgENAlx6+XNQtVnPEQXck5stRriYvr5fRYB74EC
-	 adlEVU+ilHWQun5y9CZhWy/ftDyOisyFwCox5PfXb/AGuxaXU2HkplGs/sMWwMYDnbg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 683ED1F000C4;
-	Thu, 31 Dec 2026 19:05:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TPtcTnd4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F0AE1F000C4;
+	Thu, 31 Dec 2026 19:08:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798743916;
-	bh=/vJPMNkb8PsCvsBNt89e479HUL9gAhkdEf+9VxCtPAI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=dntV2dY7ACzd6belhS7OsHFMG3A8CKltG2g/0kTAJTUQMKFw0At+AM3AqGspPEk0k
-	 8XHwIAZO/zT0Q37q2EdFb/tKkZky6YSEEpdfjLl1V6f0p1h5oS28UoOUnUk+brdRRH
-	 UEx9UgCDeOzWCXLnG6nH37FrCm2+3XoQ97zXqSwWnhb2aTMQQvL9+lVCe0/L78UDqp
-	 yV4i93mCUr9IN/ZhApuTSxSUzy/m70JHdoSfY4AD6fFtcRWuDFiNtm0xc8jpSj5RHf
-	 i/LEkimfUbxtbOL5nOYuCHjMMxS1Qab3phii0tmPdLGRF/Lkp4RBxJmZKnMRgdXoZw
-	 CZK7uPhTKigEQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EDCB054E52;
-	Thu, 31 Dec 2026 19:05:15 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Thu, 31 Dec 2026 19:05:11 +0000
-Subject: [PATCH] dlm: validate lock status in recovery messages
+	s=k20260515; t=1798744111;
+	bh=dAD7uCCcXQQQtB4cieHtydcUkzwD22kKTpe2+GgnDAE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=TPtcTnd4TcESv5YAIk07V2oL3BFwRxj5yUu/42loTqo310tOccsCsgb9kOSgSGHGI
+	 zsQ09YE8DOs0RvAVGy+XOvIOZ6u2VG5KYibK81RYjGjfm2LRVF94h+GWjkDqneRAYR
+	 IYZh9k7kAlqNgh8bY5mKCH3MzJU0qxV2cI5QB9A2RRvIT2HfAMgn9ibtTFcnlLECwN
+	 UErxMquOZHukCZzGRy1Tz+M0nfNiSX5b11qCZsh2u0piCHAX40dPm5j+g/r/492+0T
+	 OxgWFWygyle363qMxu2UBlEzAHyJvxAgln/2Ez3LaCZgksEnRfGmPwqd8RbVjHW3u9
+	 junGPeCazJ4IA==
+Date: Thu, 31 Dec 2026 19:08:15 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Olivier Moysan <olivier.moysan@foss.st.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, Stephen Boyd
+ <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet
+ <jbrunet+clk@baylibre.com>, Philipp Zabel <p.zabel@pengutronix.de>, Sumit
+ Semwal <sumit.semwal@linaro.org>, Christian =?UTF-8?B?S8O2bmln?=
+ <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, Arnaud
+ Pouliquen <arnaud.pouliquen@foss.st.com>, "Liam Girdwood"
+ <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, "Jaroslav Kysela"
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ <linux-iio@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+ <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+ <linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
+ <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linaro-mm-sig@lists.linaro.org>, <linux-sound@vger.kernel.org>
+Subject: Re: [PATCH v3 04/12] iio: adc: stm32-mdf: add serial interfaces
+ support
+Message-ID: <20261231190815.29ae35f8@jic23-hlaptop>
+In-Reply-To: <20261215-upstream_mdf_v2-v3-4-62589170d6fd@foss.st.com>
+References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
+	<20261215-upstream_mdf_v2-v3-4-62589170d6fd@foss.st.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,87 +76,203 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-dlm-rcom-status-v1-1-84b4f433963a@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMSQ6DMAxA0asgr2uJpAyCq6AuTDBgxKQ4VJUQd
- ydtl2/x/wnKXlihTk7w/BaVbY0wjwTcSOvAKF002NQWxj4NdvOC3m0LaqBwKDqinLOKWi5ziNX
- uuZfP79i8/tajndiF7wau6waOWwpHcwAAAA==
-X-Change-ID: 20261231-dlm-rcom-status-caa5e49abe75
-To: Alexander Aring <aahringo@redhat.com>, 
- David Teigland <teigland@redhat.com>
-Cc: gfs2@lists.linux.dev, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798743915; l=2192;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=AKuyMJQc11DopDVeNmkgweh/pVzrNDHKG8ML8O97Kxo=;
- b=91vKdV9KIG5c1g2g0gPweCECrdeU08dCEnxWXTjhioX7p7oFFAZVfzFdagci5pHsto1V9a2G9
- JFJ7n/OGTZMBAN74MiRrTZtC/Mn7EjMeHXs79PzIuA+OgvvLrBhTnW8
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-From: James Sawyer <james@jamessawyer.co.uk>
+On Tue, 15 Dec 2026 18:38:09 +0100
+Olivier Moysan <olivier.moysan@foss.st.com> wrote:
 
-dlm_recover_master_copy() passes rl_status from a received recovery
-message to add_lkb() without checking it. add_lkb() handles only the
-waiting, granted and convert states. Any other value reaches
-DLM_ASSERT(0), which calls panic().
+> The MDF serial interfaces receive the bitstreams from external sigma delta
+> modulators supporting SPI and Manchester protocols.
+> 
+> Select an external serial clock or an MDF CCK output, validate the clock
+> requirements of each mode and program the serial interface.
+> Expose reference-counted start and stop helpers so that multiple filters
+> can share an interface.
+> 
+> Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
 
-Commit 7bf1aca6d626 ("dlm: validate lock modes in recovery messages")
-added checks for the lock modes in the same message. Check the status in
-the same place and return -EINVAL if it is not one of the three states.
+A few things inline.
 
-The bug was found, and the fix and this text were written, with AI
-assistance (Claude). The fix was tested in a VM.
+> diff --git a/drivers/iio/adc/stm32-mdf-serial.c b/drivers/iio/adc/stm32-mdf-serial.c
+> new file mode 100644
+> index 000000000000..58a1c69169b0
+> --- /dev/null
+> +++ b/drivers/iio/adc/stm32-mdf-serial.c
+> @@ -0,0 +1,240 @@
 
-Fixes: e7fd41792fc0 ("[DLM] The core of the DLM for GFS2/CLVM")
-Cc: stable@vger.kernel.org
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
----
-Tested in a VM on mainline f69035c81d74 with a mounted GFS2. A message
-with an invalid status panics the unpatched kernel. With the patch it is
-refused with -EINVAL and the node keeps running. A message with a valid
-status works as before. Not tested with a real corosync and dlm_controld
-cluster.
+> +/**
+> + * stm32_mdf_sitf_start() - Enable an MDF serial interface
+> + * @sitf: Serial interface to enable
+> + *
+> + * Enable the serial interface and increment its active-user count on success. Each successful call
+> + * must be balanced by stm32_mdf_sitf_stop().
+> + *
+> + * Return: 0 on success, or a negative error code on failure.
+> + */
+> +int stm32_mdf_sitf_start(struct stm32_mdf_sitf *sitf)
+> +{
+> +	int ret;
+> +
+> +	guard(spinlock)(&sitf->lock);
+> +
+> +	ret = regmap_set_bits(sitf->regmap, MDF_SITFCR_REG, MDF_SITFCR_SITFEN);
+> +	if (!ret)
+> +		sitf->refcnt++;
+I'd prefer
+	if (ret)
+		return ret;
 
-"dlm: fix out-of-bounds read triggered by short rcom messages" v4 [1]
-checks the length of these messages, not the status. The two do not
-overlap.
+	sitf->refcnt++;
 
-[1] https://lore.kernel.org/r/20261214020849.550590-1-xuehaolin@uniontech.com
----
- fs/dlm/lock.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+	return 0;
 
-diff --git a/fs/dlm/lock.c b/fs/dlm/lock.c
-index 934afc93464f..02c87becc4e0 100644
---- a/fs/dlm/lock.c
-+++ b/fs/dlm/lock.c
-@@ -5560,6 +5560,12 @@ static int receive_rcom_lock_args(struct dlm_ls *ls, struct dlm_lkb *lkb,
- 	    rl->rl_grmode < DLM_LOCK_IV || rl->rl_grmode > DLM_LOCK_EX)
- 		return -EINVAL;
- 
-+	/* add_lkb() panics on a status that has no queue */
-+	if (rl->rl_status != DLM_LKSTS_WAITING &&
-+	    rl->rl_status != DLM_LKSTS_GRANTED &&
-+	    rl->rl_status != DLM_LKSTS_CONVERT)
-+		return -EINVAL;
-+
- 	lkb->lkb_nodeid = le32_to_cpu(rc->rc_header.h_nodeid);
- 	lkb->lkb_ownpid = le32_to_cpu(rl->rl_ownpid);
- 	lkb->lkb_remid = le32_to_cpu(rl->rl_lkid);
+as then easier to spot good and bad paths.
+Generally errors out of line is where we expect to see them.
 
----
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
-change-id: 20261231-dlm-rcom-status-caa5e49abe75
+> +
+> +	return ret;
+> +}
+> +EXPORT_SYMBOL_FOR_MODULES(stm32_mdf_sitf_start, "stm32-mdf-adc");
 
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
+...
+
+> +static const struct clk_ops stm32_mdf_sitf_clk_ops = {
+> +	.get_parent = stm32_mdf_sitf_clk_get_parent,
+> +	.set_parent = stm32_mdf_sitf_clk_set_parent,
+> +	.determine_rate = clk_hw_determine_rate_no_reparent,
+> +};
+> +
+> +static int stm32_mdf_sitf_register_clk(struct device *dev, struct stm32_mdf_sitf *sitf)
+> +{
+> +	static const char *const parents[] = { STM32_MDF_CCK0, STM32_MDF_CCK1 };
+> +
+> +	char *name __free(kfree) = NULL;
+
+See below.
+
+> +	int ret;
+> +
+> +	name = kasprintf(GFP_KERNEL, "%s-sitf%u", dev_name(dev), sitf->id);
+> +	if (!name)
+> +		return -ENOMEM;
+> +
+> +	sitf->mux.init =
+> +		CLK_HW_INIT_PARENTS(name, parents, &stm32_mdf_sitf_clk_ops, CLK_SET_PARENT_GATE);
+> +	ret = devm_clk_hw_register(dev, &sitf->mux);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to register %s\n", name);
+> +
+> +	sitf->sck = devm_clk_hw_get_clk(dev, &sitf->mux, NULL);
+> +
+> +	return PTR_ERR_OR_ZERO(sitf->sck);
+> +}
+
+
+> +int stm32_mdf_sitf_init(struct device *dev, struct stm32_mdf *mdf)
+> +{
+> +	struct stm32_mdf_sitf *sitf;
+> +	void __iomem *base;
+> +	int ret;
+> +
+> +	for_each_available_child_of_node_scoped(dev_of_node(dev), child) {
+> +		char *name __free(kfree) = NULL;
+
+See cleanup.h and follow all the comments in here on how to do this...
+
+> +
+> +		if (!of_node_name_eq(child, "sitf"))
+> +			continue;
+> +
+> +		name = kasprintf(GFP_KERNEL, "%pOFP", child);
+
+		char *name __free(kfree) = kasprintf();
+
+> +		if (!name)
+> +			return -ENOMEM;
+> +
+> +		sitf = devm_kzalloc(dev, sizeof(*sitf), GFP_KERNEL);
+
+devm_kzalloc_obj()
+
+> +		if (!sitf)
+> +			return -ENOMEM;
+> +		sitf->dev = dev;
+> +		sitf->mdf = mdf;
+> +
+> +		base = devm_of_iomap(dev, child, 0, NULL);
+> +		if (IS_ERR(base))
+> +			return PTR_ERR(base);
+> +
+> +		sitf->regmap = stm32_mdf_sitf_regmap_init(dev, mdf->kclk, base, name);
+> +		if (IS_ERR(sitf->regmap))
+> +			return dev_err_probe(dev, PTR_ERR(sitf->regmap),
+> +					     "Failed to init SITF regmap\n");
+> +
+> +		ret = stm32_mdf_sitf_parse(dev, child, sitf);
+> +		if (ret)
+> +			return ret;
+> +
+> +		ret = stm32_mdf_sitf_register_clk(dev, sitf);
+> +		if (ret)
+> +			return ret;
+> +
+> +		list_add(&sitf->entry, &mdf->sitf_list);
+> +	}
+> +
+> +	return 0;
+> +}
+> diff --git a/drivers/iio/adc/stm32-mdf.h b/drivers/iio/adc/stm32-mdf.h
+> index f870d9c81169..7371e4227875 100644
+> --- a/drivers/iio/adc/stm32-mdf.h
+> +++ b/drivers/iio/adc/stm32-mdf.h
+> @@ -11,6 +11,7 @@
+>  
+>  #include <linux/bitfield.h>
+>  #include <linux/clk.h>
+> +#include <linux/clk-provider.h>
+>  #include <linux/err.h>
+>  #include <linux/regmap.h>
+>  
+> @@ -22,6 +23,9 @@
+>  #define MDF_IPIDR_REG 0xff8
+>  #define MDF_SIDR_REG 0xffc
+>  
+> +/* Registers offsets relative to sitf base address */
+> +#define MDF_SITFCR_REG 0x00 /* 0x80 * x + offset */
+> +
+>  /* Registers offsets relative to filter base address */
+>  #define MDF_BSMXCR_REG 0x00 /* 0x84 * x + offset */
+>  #define MDF_DFLTCR_REG 0x04
+> @@ -180,8 +184,45 @@
+>  #define STM32_MDF_CCK0 "clk_cck0"
+>  #define STM32_MDF_CCK1 "clk_cck1"
+>  
+> +enum stm32_sitf_mode {
+> +	STM32_MDF_MODE_LF_SPI,
+> +	STM32_MDF_MODE_SPI,
+> +	STM32_MDF_MODE_MANCHESTER_R,
+> +	STM32_MDF_MODE_MANCHESTER_F,
+> +	STM32_MDF_MODE_NB,
+> +};
+> +
+> +/*
+I'd make all these kernel doc just for the tools coverage.
+
+> + * struct stm32_mdf_sitf - STM32 MDF serial interface data
+> + * @entry: serial interface list head
+> + * @dev: pointer to parent device
+> + * @regmap: regmap for register read/write
+> + * @mdf: mdf common data pointer
+> + * @node: serial interface node handle
+> + * @mux: serial clock mux hardware
+> + * @sck: sitf clock handle
+> + * @lock: sitf state manegement lock
+> + * @refcnt: sitf usage reference counter
+> + * @id: serial interface index
+> + * @mode: sitf mode
+> + */
+> +struct stm32_mdf_sitf {
+> +	struct list_head entry;
 
 
