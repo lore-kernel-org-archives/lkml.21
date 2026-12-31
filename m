@@ -1,54 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.203
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798692044;
-	b=siuZXzk/EuFuGnq7iMilFXgcbN1R4PkCCQNk3G+v0/TefcUy/HydJlT66v4xTE+0ViMo
-	 jCRNJb/ihmqHFKQX4g0akpwwKB02R4KG7pXTS9SDWz1rH9iJSzXlsu0uX7To9MikJeW1g
-	 evfSu3OM4oEjc5sLoFFY1T6cVdFJXkBoNM4pgQOkeAqsQaHnX1km02swxHrO3YC742BT9
-	 9S2kqV08aVonGPKs1g8kRvkMkczB4fPTi7P2+EPW0IPlau0n0X0+575xu0WTyTLm1lrBN
-	 l1rWFnq9tg0qB/xwUd683a6Bswm/p/ZshHiPU911ABwD8Tp8QSXmYAEtbZYy1m2o0+g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798692044;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=9JEfLyKt9YjLi86M4HhkTKN8grPYQG5PLGizWr01yB8=;
-	b=VI7oWKb8iW1vaILQTvZ2MheVVL+YbgahTrwY2klsuUhMK0C3TxJ3v+EMNiG9Ryb9YxLZ
-	 4OUofg49vI+Bfz9fT3n8QgGHf+Q31f/LNPSHWvKi4uJ5xJAMftyuYmvJTD37YpyoRM8N8
-	 +yhahirTIG5T5K8x9xA9KjPVx1S/GwUjCqpwShIcpAlzGaQvDf1Cv6qMvcXUuVX+yJ7Y+
-	 AtUVTDrxTihE6ObwncejcPMDk1+ebmAJl3K+LUJawMjKJKINT9Oub6GT78PNt+fKjuo/w
-	 aw0tX52qdngM3hSoEmhy3bRrxB2Zm6MBuu0Mz5GzrDGtqAPKk6Zam8mxEkykP4Hr8lg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.203
-Received: from mail-oi2-f11.google.com (mail-oi2-f11.google.com [74.125.231.203])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798692140;
+	b=bMUblqgbQBtEsEwNg3cXbSJ7TlDdChNc2Lh/GgFHLlm+C7+g+vZ36arKMTO/zfQ/0yci
+	 fERvA2UemtmrKrhZsYaDqaV3Yc9hFQJHUG/bjzFKAzDFaCoQeHJJn7TJumFJS3HkJOOxA
+	 ROeOp2UaMeMxPCiTHfrJcS3qWXIeNUF/v1v28usjE646ZgnX6JESxUF5ijmjKrc7awOMx
+	 nkyy+WTJ1ucTNQN1IVdjg5vouqs28QWQO2FF3lsX1vlrAhUG6SGM+9NrYyMwUG/0PdpId
+	 XzCgiqMerOf0CBeeURdDOdKxMU4XEvRaLxmun02aC6E3tNfWFHVr3b1TL5dJvgMrYsQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798692140;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Content-Type;
+	bh=M3f2fRgg5FPsRcTdMY1Kohq/m+g6FWyMzVMnmjg07BA=;
+	b=PMoXDCk8LzjpgaXZlbhRalRhJFck8OyGqGXDfy/DCahALXyll3sWVh/PtgRKmUEhJ2EJ
+	 GimmXGjCEMmO/ue2QyWav+9T/jr/7Rm8Jt3pB2kq0mYzr0ILMSdBkwSEMbZVZpaBQnJZh
+	 mcqXPaHxJI0hXhIUVsuMWlZQRxuVSl5AANyquhYi3OUakRkvi4Als7rQcxeFikHmsxX/O
+	 KVYTgV02mdNtgPxJULMpMpoCFmwd1wdp19/4gARi8IWZ6CTI6OAk6MTccMJrsVs4OHTH4
+	 GCwff32cSDv5i05qlH+rgD7uM6DdTDA+yPxuKXUgNq8y4fTQeDG7j8yxVyZGNAX8DCQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GEdaq2QO;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
+Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38845606A683
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 04:40:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38845606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f11.google.com with SMTP id 5614622812f47-59848c8e814so435693b6e.0
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 20:40:44 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798692043; x=1799296843;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BE09606A684
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 04:42:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BE09606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GEdaq2QO
+Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-680956596cbso5150800d50.0
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 20:42:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798692138; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VAdINnN9ozY9vrMdh+HDUhZZoNI2VP6LXtcXe8zlWAwSi4wbq8ZDqTZELLNVASe/7U
+         cFRDRYhNQJIlvdOlFXoWUKEePYw7d/JHSPnDQkOQp2/LW1z+phPN7Sz2Mj89rx+6I6rz
+         GKVB92UJx5kzklGWfUB5Sylc/rnYTWRgrmHN5gsPwQ6iJIPNqQ+0FdGunu30wPr+K4PZ
+         g/MDOeTCBL1L3/xTjalYU3CJBf4KbgcAxujmJ4wwu2TuATPAQMCqDtJdcJ613rjyzOLT
+         FwkiTDTIBSj5zYoZEc5bboWZvcxbxV7HLuJPW1LBMgkMfDtLBYtRCkjDEvQMKiTjR6p6
+         oJnA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:references:in-reply-to
+         :dkim-signature;
+        bh=M3f2fRgg5FPsRcTdMY1Kohq/m+g6FWyMzVMnmjg07BA=;
+        fh=IV0wjQ+cMuWHNFOvtJ5VUL8fK5zHOcPcltluXGQovUk=;
+        b=TCml75dCSDH68MAn2x4fdFbsN0MHjNuKbAbm6rb4eV8uQ/FR0485M47zleVweGyfQz
+         zZ2C+e4iBRggAR+GQpx5iQcS/DT2oMribUlGEjws0RmJpzqmfOrp+WbdTg4DwTsmFluT
+         mc4w3UWDUKKMeEXDE6WkvimQvoB7dqkomkRL2P2c3rRhqBIr8Ee0BabPvZUgRfdhlNMG
+         NJSNzRhLGvkU7o9yJzaEJ3CMvquvgvsISN1cFDa+bBZVzvu4759G33wI4e9rrVB6WFgr
+         kpvUv/2VqBqf9kghJc3VoY1gaRFeTfPMf3YqpDNSfYOK5GGO9M7s7UAO+FFK93lloCjE
+         q9MQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798692138; x=1799296938; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9JEfLyKt9YjLi86M4HhkTKN8grPYQG5PLGizWr01yB8=;
-        b=GvZuY8KIiI3t4AKAJIdtCJTUE92M9mz3QpbML2TiO16uLd1FWCK1bItvqJHhD96Lsi
-         ktdxwb2knTQvT75zvdBww/FgPr6188Qip1oUqzRQ66lv/uTgtyqIerJwZ1Rb23+Vs3zI
-         3hC4vuOp4K7INhtwkdPlf+jRNHJbtydJedzVw1GZGTLZ2W/utAHltOghr2EFwlVbTWdL
-         cUuLy3zeAoRNUdrO+P/OxnaDIZYh+s1xdunWOA9v151FBrXMHfqJG2yiNlwcM2xfrJDO
-         YQUK24WaehkVxtJVDw1TIeN0EBwbkdkIqbH2GhQ9rWJpJa5Np1OJmSwSfEpZCQoxs89M
-         INpA==
-X-Forwarded-Encrypted: i=1; AL+hErHvb24MIpSDTIsHkHP5yfpviWBK3+B/krQRIVwA6JnS+gp1qQKADVNYwwPJYnSotEyrubYuaSnfGv1NCxM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGGRUNyZtc1QEy2W/QNOn4Q6sIJE/Jsf1mrcJ837i9McrHzsisk
-	L/KSiOLvHCQNRYcALDP46eofOyACmRV7B1hdmT6W0ROmKap1zbM0nNhrc6XUagHl317acLPUNUs
-	rOtlFwGuu6tfB/9p5EhCuskUVhIKH3VgAZhv5l6tSPqCUoK16FkaqIEevPWk=
+        bh=M3f2fRgg5FPsRcTdMY1Kohq/m+g6FWyMzVMnmjg07BA=;
+        b=GEdaq2QO5boQo6EBwxP4dnjqDsbT1RQa75rDP8Qo7WIC+EuNJVUe+6Hggf4VDhGue3
+         vJzug0Nhkv1dUmdiayDJrXGJAKN3/CX2px6VetUlU8o6xeSQ8UUK3HIyYZFhOU4bmamc
+         KBiBA/EZwafR9YnX34/dGiv0J5rwb+3Etne2g8vN/b4f6T7tVmL/S2W0ov9K4tBCjU1p
+         4ZZuSyNN3iwOWg3c1FC4bXw9474+Tj6kuk/kU5+qcL2/TlXnWfgQCJlAodWjOsVHk0uT
+         bYbjxdFZxNLWXKTSG3KrsY2fUlzXh5tKOCmV74l10Em7FzZMkBUZVQxxRb8r50FprtnZ
+         T2ZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798692138; x=1799296938;
+        h=content-type:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=M3f2fRgg5FPsRcTdMY1Kohq/m+g6FWyMzVMnmjg07BA=;
+        b=XKLzZrQclndyEi3PIDh5RaiczlQ42cSw31/h2BHzoyclX4yzz4/r7UuHvdSd7/C5UX
+         0j5DhLCJC0oVmSjEontBZdMeZve0Cu/zj1ng8f1z6GxfclEuANJfgnjy22kRKUVL0Viz
+         G0z1DEaFrufZmDFch20NalhWclA7j1yUMTMViYSRty+0plEzlzuFXtEEIb8Lo0cDKYF2
+         LkoQ9plMqJi+b3d5PfyR0ZSVjewAAhBvKoAvCHy3imDuvy+tf7zWxNPfyZgwarmoIEat
+         KqCN4KY6wTChDjgglCxr/oaKxw1Ms2cvthmxt/wH9r2rMCEBMuPTs0PIx2g8Ln/7x768
+         xYBQ==
+X-Forwarded-Encrypted: i=1; AL+hErGsB0I2BPXdc5jLXEGCs2+qrH6XTkUtxeZveRwxu37QmcJwyJX/1buhdpR3k0kp/0w1QWTD8P127Tur/So=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEljUnjt9n/AP6Oiadx0gCBlacRn33ncd6aXkhlBwJWgwkh2Wd/
+	PuPhjBcmlv7zFu5Eg4enbTOnekRcFgPxt4JYBdJLq12A/yC+4T7bz1qEkdkeSPCrtfi7kfft9Ku
+	I3SDqOBpqKFX6eSdUDBR58WyZ6OBCSeo=
+X-Gm-Gg: AZFdTZd2BOCDSQ/NZN9bylAxqDvWaBMPBHa7+DkMcri0t+9StX3uyi7DrL3How0ShiA
+	Me99g2xnu3pAJiCgnMaYMTl22ksKRUH9Q5/lqdKgaBaLl8Fm4xYYCaozPBNdHY2E01hhz2/MENC
+	HcS/CUjWOgm7lttyPTCsQHNf+XTkYpIekYp/QMFrQk1Eug2tzA05xDPtQSOC0rDS6fQKVqtwd69
+	H9W1ATGaZdyOxQ+/IWlCiFPmys/cnPLUXd733DAM+E/Oy+6kLa+JGnIeElIOqhfuLxEqlNSNzFC
+	b165zTuEDXtMa55jx+FcnXKeo1KiCZwPTgYdgfE6HjsXQuQY9hZSWUrcKLGFFlILaNLNRuX2APH
+	q6Z7cfHeAqkg0fU/fvfo/ofTxW1+NFpJkDIdyWDSVprxJWu61a2BKZcE4+QnF48AB/isAIXvqhi
+	tdFzOhmOF9oGgSWz4mPX27O3ziKcMmflY8iborKsNC5tJKBeTCttybL9uWtqsO8Xru3mLaxkG2E
+	WnTCpsVFLHBU3KgMKxZSDnpNI8gQYx4gGxfEYfRNHuv1A==
+X-Received: by 2002:a05:690e:1349:b0:680:b7b0:1ae9 with SMTP id
+ 956f58d0204a3-6820ebb9c38mr10495121d50.101.1798692138536; Wed, 30 Dec 2026
+ 20:42:18 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Wed, 30 Dec 2026 22:42:18 -0600
+In-Reply-To: <440ea5b1-c68f-4361-9ea9-90623da8f703@gmail.com>
+References: <20261224040801.486-1-luob87709@gmail.com> <440ea5b1-c68f-4361-9ea9-90623da8f703@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,288 +109,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6808:1302:b0:580:34f2:7f6c with SMTP id
- 5614622812f47-5899ebd3af2mr24102431b6e.61.1798692043230; Wed, 30 Dec 2026
- 20:40:43 -0800 (PST)
-Date: Wed, 30 Dec 2026 20:40:43 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b35dccb.c414113d.21e78.136e.GAE@google.com>
-Subject: [syzbot] [media?] KASAN: slab-use-after-free Write in usb_free_urb (2)
-From: syzbot <syzbot+322c481fe67fc76753f1@syzkaller.appspotmail.com>
-To: crope@iki.fi, linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
-	mchehab@kernel.org, mchehab@redhat.com, syzkaller-bugs@googlegroups.com
+From: bin luo <luob87709@gmail.com>
+Date: Wed, 30 Dec 2026 22:42:18 -0600
+X-Gm-Features: Aa3M54omYJURNqKAGmjyzoPSivTlhElpGtVvvaNs7WBcsVSxy9rfCdGJX1po6W0
+Message-ID: <CALa7h7HNj2skz745wWnxTZanDhPpQr3Nf1u2kkTQ6jcaZLyYGA@mail.gmail.com>
+Subject: Re: [PATCH v2] scsi: target: tcmu: defer ring free on configure failure
+To: =?UTF-8?B?Qm9kbyBTdHLDtsOfZXI=?= <bostroesser@gmail.com>, 
+	luob87709@gmail.com, "Martin K. Petersen" <mkp@kernel.org>, linux-scsi@vger.kernel.org, 
+	target-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Hello,
+Hi Bodo,
 
-syzbot found the following issue on:
+Thank you for the careful review and the suggestion.
 
-HEAD commit:    a79543c10b20 Merge tag 'gfs2-for-7.5' of git://git.kernel...
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=1608dfbb580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=e5f22949337dd194
-dashboard link: https://syzkaller.appspot.com/bug?extid=322c481fe67fc76753f1
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=15ae5b65580000
+I checked tcmu-runner's device-add path in libtcmu.c to see whether
+holding udev->cmdr_lock across uio_register_device() and
+tcmu_send_dev_add_event() (while acquiring udev->cmdr_lock in
+tcmu_open()) would be safe, and it turns out that it would deadlock
+normal tcmu-runner device addition:
 
-The issue was bisected by AI to:
+- In kernel, tcmu_configure_device() -> tcmu_send_dev_add_event() ->
+  tcmu_netlink_event_send() waits synchronously in
+  tcmu_wait_genl_cmd_reply() for TCMU_CMD_ADDED_DEVICE_DONE.
+- In tcmu-runner (libtcmu.c: handle_netlink()), TCMU_CMD_ADDED_DEVICE
+  calls device_add() synchronously before calling
+  send_netlink_reply(..., TCMU_CMD_ADDED_DEVICE_DONE, ...).
+- Inside device_add(), device_open_shm() opens the UIO device
+  (triggering tcmu_open()), mmaps the ring, and reads dev->map->version
+  and dev->map->cmd_tail (faulting the ring pages) before returning to
+  send the netlink reply.
 
-commit 6e3a5daa6ee7a0eae3b2161ed4783fee547654c2
-Author: Antti Palosaari <crope@iki.fi>
-Date:   Fri Jun 15 03:29:36 2012 +0000
+So if tcmu_configure_device() holds udev->cmdr_lock while waiting for
+TCMU_CMD_ADDED_DEVICE_DONE, tcmu_open() from tcmu-runner will block on
+udev->cmdr_lock until tcmu_nl_cmd_timeout expires.
 
-    [media] dvb_usb_v2: try to remove all adapters on exit
+Regarding the reconfigure case after a configure failure: for normal
+tcmu-runner handler failures (dev->handler->added() != 0),
+device_add() jumps to err_closeshm and calls device_close_shm()
+(munmap + close) before sending TCMU_CMD_ADDED_DEVICE_DONE, so no
+stale VMA remains and a subsequent configure succeeds immediately.
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=d033ac97-d433-4d1f-97dd-6db3f5d62452
+Only an uncooperative userspace process that intentionally keeps the
+VMA mapped after UIO unregister can keep udev->kref > 1 and cause a
+subsequent configure to return -EBUSY until that mapping is closed.
+If you would prefer reconfigure to succeed even while a stale VMA is
+still held open by such a process, we could decouple the ring memory
+into a small refcounted object attached to vma->vm_private_data in v3
+so each configure allocates a fresh ring independently of any old VMA.
 
-AI-generated root cause summary:
-In drivers/media/usb/dvb-usb-v2/usb_urb.c, usb_urb_alloc_isoc_urbs() frees
-previously allocated URBs on usb_alloc_urb() failure without resetting
-stream->urbs_initialized to 0 or clearing the freed entries in
-stream->urb_list[]. Consequently, when the probe error path calls
-usb_urb_free_urbs() via dvb_usbv2_exit() -> usb_urb_exitv2(), it iterates over
-the stale stream->urbs_initialized count and calls usb_free_urb() on the
-already-freed struct urb objects, causing a slab-use-after-free write on
-urb->kref (at offset 0 of the freed kmalloc-1k object). The sibling function
-usb_urb_alloc_bulk_urbs() contains the exact same bug on its error path.
+Would you prefer keeping the minimal v2 approach for -stable, or would
+you like me to prepare a v3 with a separate refcounted ring object?
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=322c481fe67fc76753f1
-
-AI patch candidate, your feedback is welcome:
-media: dvb-usb-v2: fix double free of URBs on allocation failure
-https://lore.kernel.org/all/8949190a-ce6a-4aa2-a29f-46343ea4ed05@mail.kernel.org/T/
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+322c481fe67fc76753f1@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 6e3a5daa6ee7 ("[media] dvb_usb_v2: try to remove all adapters on exit")
-
-R10: 0000000000000000 R11: 0000000000000246 R12: 00007ffc8c4ee740
-R13: 0000000000000004 R14: 00000000c0105512 R15: 00007ffc8c4ee720
- </TASK>
-==================================================================
-BUG: KASAN: slab-use-after-free in instrument_atomic_read_write include/linux/instrumented.h:112 [inline]
-BUG: KASAN: slab-use-after-free in atomic_fetch_sub_release include/linux/atomic/atomic-instrumented.h:400 [inline]
-BUG: KASAN: slab-use-after-free in __refcount_sub_and_test include/linux/refcount.h:389 [inline]
-BUG: KASAN: slab-use-after-free in __refcount_dec_and_test include/linux/refcount.h:432 [inline]
-BUG: KASAN: slab-use-after-free in refcount_dec_and_test include/linux/refcount.h:450 [inline]
-BUG: KASAN: slab-use-after-free in kref_put include/linux/kref.h:64 [inline]
-BUG: KASAN: slab-use-after-free in usb_free_urb+0x24/0x120 drivers/usb/core/urb.c:96
-Write of size 4 at addr ffff888014af2000 by task syz-executor163/5665
-
-CPU: 0 UID: 0 PID: 5665 Comm: syz-executor163 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_address_description+0x55/0x1e0 mm/kasan/report.c:378
- print_report+0x58/0x70 mm/kasan/report.c:482
- kasan_report+0x117/0x150 mm/kasan/report.c:595
- check_region_inline mm/kasan/generic.c:-1 [inline]
- kasan_check_range+0x264/0x2c0 mm/kasan/generic.c:200
- instrument_atomic_read_write include/linux/instrumented.h:112 [inline]
- atomic_fetch_sub_release include/linux/atomic/atomic-instrumented.h:400 [inline]
- __refcount_sub_and_test include/linux/refcount.h:389 [inline]
- __refcount_dec_and_test include/linux/refcount.h:432 [inline]
- refcount_dec_and_test include/linux/refcount.h:450 [inline]
- kref_put include/linux/kref.h:64 [inline]
- usb_free_urb+0x24/0x120 drivers/usb/core/urb.c:96
- usb_urb_free_urbs+0x248/0x3e0 drivers/media/usb/dvb-usb-v2/usb_urb.c:128
- usb_urb_exitv2+0x2c/0x1d0 drivers/media/usb/dvb-usb-v2/usb_urb.c:349
- dvb_usbv2_adapter_stream_exit drivers/media/usb/dvb-usb-v2/dvb_usb_core.c:239 [inline]
- dvb_usbv2_adapter_exit drivers/media/usb/dvb-usb-v2/dvb_usb_core.c:829 [inline]
- dvb_usbv2_exit+0x1be/0xb80 drivers/media/usb/dvb-usb-v2/dvb_usb_core.c:844
- dvb_usbv2_probe+0x4bb/0x3950 drivers/media/usb/dvb-usb-v2/dvb_usb_core.c:994
- usb_probe_interface+0x751/0xe00 drivers/usb/core/driver.c:399
- call_driver_probe drivers/base/dd.c:-1 [inline]
- really_probe+0x277/0x9c0 drivers/base/dd.c:715
- __driver_probe_device+0x1e8/0x360 drivers/base/dd.c:877
- driver_probe_device+0x4f/0x220 drivers/base/dd.c:907
- __device_attach_driver+0x270/0x410 drivers/base/dd.c:1038
- bus_for_each_drv+0x258/0x2f0 drivers/base/bus.c:500
- __device_attach+0x2bd/0x430 drivers/base/dd.c:1142
- proc_ioctl+0x409/0x660 drivers/usb/core/devio.c:2370
- proc_ioctl_default+0xc4/0x110 drivers/usb/core/devio.c:2405
- usbdev_do_ioctl drivers/usb/core/devio.c:2769 [inline]
- usbdev_ioctl+0x139d/0x21a0 drivers/usb/core/devio.c:2829
- vfs_ioctl fs/ioctl.c:52 [inline]
- __do_sys_ioctl fs/ioctl.c:604 [inline]
- __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f0269675aeb
-Code: 00 48 89 44 24 18 31 c0 48 8d 44 24 60 c7 04 24 10 00 00 00 48 89 44 24 08 48 8d 44 24 20 48 89 44 24 10 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1c 48 8b 44 24 18 64 48 2b 04 25 28 00 00
-RSP: 002b:00007ffc8c4ee6a0 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
-RAX: ffffffffffffffda RBX: 0000000000000043 RCX: 00007f0269675aeb
-RDX: 00007ffc8c4ee730 RSI: 00000000c0105512 RDI: 0000000000000004
-RBP: 0000000000000005 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 00007ffc8c4ee740
-R13: 0000000000000004 R14: 00000000c0105512 R15: 00007ffc8c4ee720
- </TASK>
-
-Allocated by task 5665:
- kasan_save_stack mm/kasan/common.c:57 [inline]
- kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
- poison_kmalloc_redzone mm/kasan/common.c:412 [inline]
- __kasan_kmalloc+0x93/0xb0 mm/kasan/common.c:429
- kasan_kmalloc include/linux/kasan.h:268 [inline]
- __do_kmalloc_node mm/slub.c:5601 [inline]
- __kmalloc_noprof+0x366/0x720 mm/slub.c:5626
- _kmalloc_noprof include/linux/slab.h:988 [inline]
- usb_alloc_urb+0x46/0x150 drivers/usb/core/urb.c:75
- usb_urb_alloc_isoc_urbs+0x101/0xa40 drivers/media/usb/dvb-usb-v2/usb_urb.c:172
- dvb_usbv2_adapter_stream_init drivers/media/usb/dvb-usb-v2/dvb_usb_core.c:231 [inline]
- dvb_usbv2_adapter_init drivers/media/usb/dvb-usb-v2/dvb_usb_core.c:798 [inline]
- dvb_usbv2_init drivers/media/usb/dvb-usb-v2/dvb_usb_core.c:867 [inline]
- dvb_usbv2_probe+0xe26/0x3950 drivers/media/usb/dvb-usb-v2/dvb_usb_core.c:982
- usb_probe_interface+0x751/0xe00 drivers/usb/core/driver.c:399
- call_driver_probe drivers/base/dd.c:-1 [inline]
- really_probe+0x277/0x9c0 drivers/base/dd.c:715
- __driver_probe_device+0x1e8/0x360 drivers/base/dd.c:877
- driver_probe_device+0x4f/0x220 drivers/base/dd.c:907
- __device_attach_driver+0x270/0x410 drivers/base/dd.c:1038
- bus_for_each_drv+0x258/0x2f0 drivers/base/bus.c:500
- __device_attach+0x2bd/0x430 drivers/base/dd.c:1142
- proc_ioctl+0x409/0x660 drivers/usb/core/devio.c:2370
- proc_ioctl_default+0xc4/0x110 drivers/usb/core/devio.c:2405
- usbdev_do_ioctl drivers/usb/core/devio.c:2769 [inline]
- usbdev_ioctl+0x139d/0x21a0 drivers/usb/core/devio.c:2829
- vfs_ioctl fs/ioctl.c:52 [inline]
- __do_sys_ioctl fs/ioctl.c:604 [inline]
- __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Freed by task 5665:
- kasan_save_stack mm/kasan/common.c:57 [inline]
- kasan_save_track+0x3f/0x90 mm/kasan/common.c:79
- kasan_save_free_info+0x40/0x50 mm/kasan/generic.c:599
- poison_slab_object mm/kasan/common.c:267 [inline]
- __kasan_slab_free+0x70/0x90 mm/kasan/common.c:299
- kasan_slab_free include/linux/kasan.h:240 [inline]
- slab_free_hook mm/slub.c:2807 [inline]
- slab_free mm/slub.c:6704 [inline]
- kfree+0x1c7/0x650 mm/slub.c:7014
- usb_urb_alloc_isoc_urbs+0x927/0xa40 drivers/media/usb/dvb-usb-v2/usb_urb.c:177
- dvb_usbv2_adapter_stream_init drivers/media/usb/dvb-usb-v2/dvb_usb_core.c:231 [inline]
- dvb_usbv2_adapter_init drivers/media/usb/dvb-usb-v2/dvb_usb_core.c:798 [inline]
- dvb_usbv2_init drivers/media/usb/dvb-usb-v2/dvb_usb_core.c:867 [inline]
- dvb_usbv2_probe+0xe26/0x3950 drivers/media/usb/dvb-usb-v2/dvb_usb_core.c:982
- usb_probe_interface+0x751/0xe00 drivers/usb/core/driver.c:399
- call_driver_probe drivers/base/dd.c:-1 [inline]
- really_probe+0x277/0x9c0 drivers/base/dd.c:715
- __driver_probe_device+0x1e8/0x360 drivers/base/dd.c:877
- driver_probe_device+0x4f/0x220 drivers/base/dd.c:907
- __device_attach_driver+0x270/0x410 drivers/base/dd.c:1038
- bus_for_each_drv+0x258/0x2f0 drivers/base/bus.c:500
- __device_attach+0x2bd/0x430 drivers/base/dd.c:1142
- proc_ioctl+0x409/0x660 drivers/usb/core/devio.c:2370
- proc_ioctl_default+0xc4/0x110 drivers/usb/core/devio.c:2405
- usbdev_do_ioctl drivers/usb/core/devio.c:2769 [inline]
- usbdev_ioctl+0x139d/0x21a0 drivers/usb/core/devio.c:2829
- vfs_ioctl fs/ioctl.c:52 [inline]
- __do_sys_ioctl fs/ioctl.c:604 [inline]
- __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:590
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-The buggy address belongs to the object at ffff888014af2000
- which belongs to the cache kmalloc-1k of size 1024
-The buggy address is located 0 bytes inside of
- freed 1024-byte region [ffff888014af2000, ffff888014af2400)
-
-The buggy address belongs to the physical page:
-page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x14af0
-head: order:2 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
-flags: 0xfff00000000040(head|node=0|zone=1|lastcpupid=0x7ff)
-page_type: f5(slab)
-raw: 00fff00000000040 ffff88801c841dc0 dead000000000100 dead000000000122
-raw: 0000000000000000 0000000000080008 00000000f5000000 0000000000000000
-head: 00fff00000000040 ffff88801c841dc0 dead000000000100 dead000000000122
-head: 0000000000000000 0000000000080008 00000000f5000000 0000000000000000
-head: 00fff00000000002 ffffffffffffff01 00000000ffffffff 00000000ffffffff
-head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000004
-page dumped because: kasan: bad access detected
-page_owner tracks the page as allocated
-page last allocated via order 2, migratetype Unmovable, gfp_mask 0xd2040(__GFP_IO|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 5001, tgid 5001 (S35iptables), ts 57093265727
- set_page_owner include/linux/page_owner.h:33 [inline]
- post_alloc_hook+0x1f9/0x250 mm/page_alloc.c:1893
- prep_new_page+0x22/0xb0 mm/page_alloc.c:1901
- get_page_from_freelist+0x2529/0x2570 mm/page_alloc.c:4030
- __alloc_frozen_pages_noprof+0x211/0x450 mm/page_alloc.c:5577
- alloc_slab_page mm/slub.c:3432 [inline]
- allocate_slab+0x7d/0x5e0 mm/slub.c:3547
- new_slab mm/slub.c:3598 [inline]
- refill_objects+0x339/0x3e0 mm/slub.c:7632
- refill_sheaf mm/slub.c:2962 [inline]
- __pcs_replace_empty_main+0x2d2/0x6c0 mm/slub.c:4871
- alloc_from_pcs mm/slub.c:4947 [inline]
- slab_alloc_node mm/slub.c:5081 [inline]
- __do_kmalloc_node mm/slub.c:5600 [inline]
- __kmalloc_noprof+0x47e/0x720 mm/slub.c:5626
- _kmalloc_noprof include/linux/slab.h:988 [inline]
- _kzalloc_noprof include/linux/slab.h:1305 [inline]
- tomoyo_init_log+0x1a6b/0x1f60 security/tomoyo/audit.c:273
- tomoyo_supervisor+0x35f/0x1550 security/tomoyo/common.c:2232
- tomoyo_audit_env_log security/tomoyo/environ.c:37 [inline]
- tomoyo_env_perm+0x151/0x1f0 security/tomoyo/environ.c:64
- tomoyo_environ security/tomoyo/domain.c:673 [inline]
- tomoyo_find_next_domain+0x1332/0x1a90 security/tomoyo/domain.c:889
- tomoyo_bprm_check_security+0x11b/0x180 security/tomoyo/tomoyo.c:102
- security_bprm_check+0x85/0x240 security/security.c:859
- search_binary_handler fs/exec.c:1781 [inline]
- exec_binprm fs/exec.c:1823 [inline]
- bprm_execve+0x82d/0x1500 fs/exec.c:1878
- do_execveat_common+0x99f/0xbd0 fs/exec.c:1974
-page last free pid 16 tgid 16 ts 56782381531 stack trace:
- reset_page_owner include/linux/page_owner.h:26 [inline]
- __free_pages_prepare mm/page_alloc.c:1435 [inline]
- __free_frozen_pages+0xd1a/0xe10 mm/page_alloc.c:2991
- __tlb_remove_table_free mm/mmu_gather.c:236 [inline]
- tlb_remove_table_rcu+0x85/0x100 mm/mmu_gather.c:297
- rcu_do_batch kernel/rcu/tree.c:2651 [inline]
- rcu_core+0x92e/0x1230 kernel/rcu/tree.c:2920
- handle_softirqs+0x265/0x8d0 kernel/softirq.c:669
- run_ksoftirqd+0x36/0x60 kernel/softirq.c:1141
- smpboot_thread_fn+0x5f8/0xb30 kernel/smpboot.c:162
- kthread+0x38c/0x480 kernel/kthread.c:436
- ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
- ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
-
-Memory state around the buggy address:
- ffff888014af1f00: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
- ffff888014af1f80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
->ffff888014af2000: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-                   ^
- ffff888014af2080: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
- ffff888014af2100: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-==================================================================
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+Best regards,
+Bin Luo
