@@ -1,99 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798747150;
-	b=TMh64BgH1AP7gBuuztmOdmGOocZMvWa6t2DXK9IPGy1Rm/RGsWk5BqrNFBJZOj7h9SS8
-	 JVqw4YnVvlmE/BdBukEAvAR6CTS0pTP8Ct6OimgDFzSVrzAuB9ls0Ug6x/Urr0UrnbkIV
-	 zbo9DiAWMnDsDY7NqEn4TTZ+F0I5QBy7QegGFVTTusJLhefOcwXBVavsX958Z8H7YAoj8
-	 qfVJ/AXh7wp6KhEps6ms6HUgH1y1NxKrS9YqAY0Q+hNvyksyyy7TsyuokMQ8sGeGcYyn5
-	 +qKOaAMzxfOb6kKOqDA2KKqEU/K0jOIwW9l4dkbOCgTRYz6h7BkLwXX7wJUrXpYLOeA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798747150;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=HsKJ6kShSOXg56epZsCRTxv0ujhBZkIESFnHczlunrk=;
-	b=zEvYSPQQYE/khtwDSx+pzDBPXulyHqiYHOUT6pgn5yPAblc4O0uOD8InQApRGhJyMLHZ
-	 qJ87MKTY68PyMW65F7G5iyJ+sl6EPn5go1EMOzuMKf/IYPtLjWiSfysDguQB775gO3qnp
-	 2CKoIh4v4Sd4gXwtkFEG0UvKQllO0WXhroy/aoThg0iLkM/lzSq/86fK0OkHN2kTnOcnx
-	 Apdc0l6fr3a8D7moYbZyKyCKkFCNe88+qji9lqZP44U0c6hNaZGT+jeJPvsdHQt7wfzE+
-	 GUbWY84JWpoKPRUmWHx3l0INiCSItz4XPBCecSOEp1OP8xxI1u2KJNZkCnoGi5eicZA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CDuPn9VG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.42
-Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798747493;
+	b=cY0kFicEtbc55DhAuBcUlHNlNzfnnK5bFQ+WC+1Yon2nhMiiycwRlD+dDrRHY2fhrx9Y
+	 C0AW/tG3Uo/LPrpJlAm8j/Cp6p7o8fSMzqgVYtbmXUGn7NkXuliN75P43dNudWhcywUE7
+	 zqkB+D9FUhAmZHED1h1tgip4jbyVDY6Smoi7Z14SN5oROuwrxVNk3jkZYQtQWpp1+fzfd
+	 xNg9/GPD9vKWRQX3OastsZRSCVsHREUfwUmjxPOIa8STiWBOGrN1I8M8nuvcbNQU73zoA
+	 olUQc4rMfIETN04pa5HzcRYE+f+G/6M7LX7Rh+OzagM9bwpsoEHhwefOPPJXZWgtg1w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798747493;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KLj43OvrPNqFfAz/EpIgHBnspRrsqO4cKAvwk1utJH0=;
+	b=Zgf7CuCcbjZZohLg7VAhKO5NzytrxTQREAyjRfnTR4YV42tZLN0OjrELST5Zuj7Wbkhb
+	 nU1pa0pBpEpC0rmxzk2rjU55s5jaJ3sEk3nR/CrWbsSAVDVIbci6EVhpwHphJLtZvL9X7
+	 Hs8OT6TOK0B80mb7G7t+2EEP4l2Pksu9Lo6Y1UBYkiyxbUlxfd3+DI8uiD4BTIYhFkdFi
+	 w9A7tcYAkirrvuPSTfz2YD8c8zwd8NzraDYF0Ni9/YCzgvpYKp6o0l8g0yqhcic+pqCL/
+	 qUGNBThOMuL/fILtPcvpGP9SQgxeuEpvcvBuU8cuoeQw+yLQnIf1LjwP0t3pzl/V3Dg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KbPvtuop;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 453BD606A685
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 19:59:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 453BD606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CE28606A31F;
+	Thu, 31 Dec 2026 20:04:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CDuPn9VG
-Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-8688eee9e57so412400a34.3
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 11:59:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798747149; cv=none;
-        d=google.com; s=arc-20260327;
-        b=HUEOmdq6BCKyTmw5sC+RW814vqy6CYO6QfgGxeyjU+ZUlniIU2S5sqEpOXp2TzejE9
-         FcOf/C3pwCqTO02QKzp8F2+5oxr8AHO5UmZAHW7GL6BbQH9wvqSjqy6kWge3vOTI8oxR
-         Q4yQuKfYNKq9teKXo3a0BKkN3spG2X58iHrebIY3IxCQxIbt3wLsy9LdUzco3Wqhu/nh
-         MixYXxj/4zrwUBiN6nf6gYBM9OdZd1Yfumlynb6j8vUaXcM/kKg7foBwgCKpdZQ4fTd2
-         eVHYzRSL8X3PNcOxEsmTJz2j/tTwz67ZwtkkG1Btbw1rsJkv+c42As+bNk4I2KBPZwak
-         bCXA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=HsKJ6kShSOXg56epZsCRTxv0ujhBZkIESFnHczlunrk=;
-        fh=jrL85fcyBiIr/7l65UW7uCC4gOfw+CXJH0I6iUZXWto=;
-        b=j1PV330YoA0NNODw9RPU0mQR7QItCQ9mPBMVzSGYkXFY/l02wNALFqFEmg+u0a0D27
-         qfLUhr+xIFfngCsAxTOSlz28suBnPE4og/0YYHKGVtlMv5Fd7StGJT/RY/aPvPMv4jDx
-         7yNLw22P+J733hjyooysRnUprAJCqBlv+J9dgpxDW28/kiXA1/8gUnE3RrAUc6TNqPfu
-         FkWoSfU4UYewEUkGDNxXFZqk/jkZIWulHKR8TLVzI5aszQxSs/j8tts1qViKeISUVUkS
-         EuN7sf9kpJNbtyY1eUnjQTZEQUPFKpgxplPu9gaf3zwTRnimgAGxFeMLCU7eK/6QyDwN
-         mC+Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798747149; x=1799351949; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HsKJ6kShSOXg56epZsCRTxv0ujhBZkIESFnHczlunrk=;
-        b=CDuPn9VGMDwoddCMvP/J7OQnw5Tsa55RvZPrgVowKkZpq+Cyki6jTya3um22/5eTfG
-         tqw7XEV1HfpU5Iac9X08tPFGo065T2mJW/+F6uNIC0PQfhuOUDfuwCgrfSdotO90P/Kl
-         i3oi5FImTxA/ef8AiyCazfXkLMR8nciXamXrjs87Jl1hO7iYkzgwoQ66s6pCFOBCnw4+
-         xLSGqxq8rCRbLwuolC/GSOysnPxPnbfxqUYl1gO9QDZwkYjG4bUlXikHuU4ePgopuaPX
-         q5wpVPmcIcuAwaEENR7w0upzUouwbTi33L1kjRTUXAj2x96Z7FhLjK8SLJGLjSpb5jVI
-         mquA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798747149; x=1799351949;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=HsKJ6kShSOXg56epZsCRTxv0ujhBZkIESFnHczlunrk=;
-        b=aG/1UeEq9XkPYYFvWKEFf2qDgVKNNvhBnupLt8gsrJo98R8xLGdz1wl0uVT4sMwgFz
-         2RiPpgrkQbt/ngRucsM1YdRyLvGSVTW7/YY7s4yM7+0HuX5xomYt75yGHB5XTTZ3epVo
-         mfR38jP4EuTMPPSGSeFe3KALBSN5RAW1CstEvnajR08sud5lYEw/jR7OZSxM1ogegkkM
-         c96JNHsG+WsLRjSTps6bjNB6r0v5pyLN57xAp+FXYJFR+p/3hqeOy1lZCl0ZgKAnjYp1
-         8EsCc5+IcKUQWI03LUycwrOWihTWW96T+9vC+wRs1DB+TY/dHwEbbnBSdphqydK5EEYx
-         GFiQ==
-X-Forwarded-Encrypted: i=1; AL+hErGCyQE/5PR1YFnCOth2p+NApx178BHFLAVdA4CfaX8Ci0KoCZO8eL+pkWFMBgWnb3YNsEdfUnkDN9ZEK+8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGf3SG6yd2yeErleJdzMmn0FBFLh0y5B5X3NdfOSB5fm4I2fGoO
-	oUflU5NtxUVVUBVIL0BVgZvr5y9wB/4KnBQh1rn0opJ30qbbcRqMzJZne0es8C4RQXwdSQXWNBP
-	Gm5jyvZHrXyqjDgftPh+K7ds/fmYXyqY=
-X-Gm-Gg: AZFdTZdCUVyQMoEXJEOsqt5vpA2UhQV2CTodO04o/IvPB0GH6qYnBwvBXT77bn0vTMm
-	egTMrZnbMkkzQhcBoc8+vOlJCabObGDl/2aC9fGFy/k6UyvQgQ3GVivuxJJukGOUY04NDoHONKt
-	OTJHfylfrsfj9Gavhlow8zc8rtB5Bnsdpin8UxRDGOZ4SbcbjJbKzWyc8JADJpnmq+NQ0dQiF92
-	Q6f0PGrqpN2T9yLMygFWmhmIQ28lLGzOFvjqXMYzTbjbXu2OOy68K3cJv/ZJWfunLJV5jlMGIXX
-	nsrWGF7wR6uJU1stIAQPwfHhYVkh/kKhlxsSmFqwWtXScqH+MYCyofXLxRXn0vXMl+tImGGMhP6
-	rCsIoCZHnxgvWFLlkYl60wezBMaqP4XaXqQiqA/R1VbgQue8VpRcobTuiLQ==
-X-Received: by 2002:a05:6820:2221:b0:750:41de:2dc0 with SMTP id
- 006d021491bc7-75041def8c5mr13636457eaf.13.1798747149096; Thu, 31 Dec 2026
- 11:59:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KbPvtuop
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57E431F000C4;
+	Thu, 31 Dec 2026 20:04:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798747493;
+	bh=KLj43OvrPNqFfAz/EpIgHBnspRrsqO4cKAvwk1utJH0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=KbPvtuopgQCRo1bepO9ahyI3gJabuLHzPXdLfRjCSl/3yoVinDhHdXE/p4lUgLUqc
+	 CoCyada0vHP+F6Gc4GaYSAXB31WUUlp3hfMKaaznP5vnK28U0+jmyGzTtlz2m0pcOm
+	 V+spk8xkITarb6OFcurjt0TVua15Gd+CJ/fhte/VU7fmL/1hvWdWDz8MT8o9+7jVYd
+	 dAZcDW4SeBJZw2hS65yDd5cDk7TLNS+jgz7hgt8FHJW9YI9WKeTlHZrauP6s0zgGcR
+	 qFqy8t2HfE0NxDsE11mZ+fZE36s0M6A2iCkhSLlfrA82WMzrDET2WOqpxUN8ZLbGvs
+	 NFPfYJX54xSWg==
+Date: Thu, 31 Dec 2026 20:04:37 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Olivier Moysan <olivier.moysan@foss.st.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, Stephen Boyd
+ <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet
+ <jbrunet+clk@baylibre.com>, Philipp Zabel <p.zabel@pengutronix.de>, Sumit
+ Semwal <sumit.semwal@linaro.org>, Christian =?UTF-8?B?S8O2bmln?=
+ <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, Arnaud
+ Pouliquen <arnaud.pouliquen@foss.st.com>, "Liam Girdwood"
+ <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, "Jaroslav Kysela"
+ <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ <linux-iio@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
+ <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+ <linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
+ <linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <linaro-mm-sig@lists.linaro.org>, <linux-sound@vger.kernel.org>
+Subject: Re: [PATCH v3 11/12] ASoC: stm32: add mdf dai support
+Message-ID: <20261231200437.66367411@jic23-hlaptop>
+In-Reply-To: <20261215-upstream_mdf_v2-v3-11-62589170d6fd@foss.st.com>
+References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
+	<20261215-upstream_mdf_v2-v3-11-62589170d6fd@foss.st.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,39 +75,328 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261226014629.440806-1-leow149@lucidmail.xyz>
- <CAKNLDZNU=bFAip=qrxFgoOLF1PnaO0sec6-uvMm6JpcRCY3k3w@mail.gmail.com> <20261228171740.1393396-1-leow149@lucidmail.xyz>
-In-Reply-To: <20261228171740.1393396-1-leow149@lucidmail.xyz>
-From: Marc Taylor <marctaylor700@gmail.com>
-Date: Thu, 31 Dec 2026 12:58:34 -0700
-X-Gm-Features: Aa3M54oSqG8hNwUxZFpblLPJoz_bPo048A6jWSKaNOpmqpCoUp6ktRBKPucWoMs
-Message-ID: <CAKNLDZPhj6h8vH6oqH-nEwGpks41_wvxLBP2o7AE_=GZsA-i0w@mail.gmail.com>
-Subject: Re: [PATCH] mmc: pwrseq_simple: Fall back to GPIOs when no reset
- controller can be made
-To: leow149@lucidmail.xyz
-Cc: ulfh@kernel.org, linux-mmc@vger.kernel.org, linux-sunxi@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hi Leonard,
+On Tue, 15 Dec 2026 18:38:16 +0100
+Olivier Moysan <olivier.moysan@foss.st.com> wrote:
 
-On Mon, 28 Dec 2026 17:17:40 +0000, Leonard Widler wrote:
-> If you have time, it would still be good to know whether Wi-Fi probes on
-> your RG35XX Plus with plain v7.4, without my patch.
+> Add driver to handle DAI interface for PDM microphones connected
+> to MDF STM32 IP.
+> 
+> Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
+> ---
+>  drivers/iio/adc/stm32-mdf-adc.c |  16 +-
+>  sound/soc/stm/Kconfig           |  15 ++
+>  sound/soc/stm/Makefile          |   3 +
+>  sound/soc/stm/stm32_amdf.c      | 374 ++++++++++++++++++++++++++++++++++++++++
+>  4 files changed, 405 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/iio/adc/stm32-mdf-adc.c b/drivers/iio/adc/stm32-mdf-adc.c
+> index dcb4ddfb06b1..a496aa1b2762 100644
+> --- a/drivers/iio/adc/stm32-mdf-adc.c
+> +++ b/drivers/iio/adc/stm32-mdf-adc.c
+> @@ -979,15 +979,20 @@ static void stm32_mdf_adc_dma_buffer_done(void *data)
+>  	struct iio_dev *indio_dev = data;
+>  	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
+>  	int available = stm32_mdf_adc_dma_residue(adc);
+> +	unsigned int scan_bytes = indio_dev->scan_bytes;
 
-Yes, it does. I booted an unpatched v7.4 on the RG35XX Plus with the
-mainline sun50i-h700-anbernic-rg35xx-plus.dtb. The config was arm64
-defconfig cut down to sunxi, with rtw88 built in. CONFIG_RESET_GPIO=m
-was left as in defconfig, but I had no modules installed, so the
-reset-gpio driver itself was not loaded.
+Push this back to where the code is introduced.  Won't harm things there
+and reduce churn here.
 
-pwrseq_simple binds, there is no "reset control not ready" error, and
-wlan0 shows up and can scan:
 
-sunxi-mmc 4021000.mmc: allocated mmc-pwrseq
-mmc1: new high speed SDIO card at address 0001
-rtw88_8821cs mmc1:0001:1: Firmware version 24.11.0, H2C version 12
+>  	size_t old_pos;
+>  
+> +	/* The audio consumer must always start on the first channel of a frame. */
+> +	if (adc->dev_data->type == STM32_MDF_AUDIO)
+> +		scan_bytes *= stm32_mdf_get_sub_channels_nb(indio_dev);
+> +
+>  	dev_dbg(&indio_dev->dev, "pos = %d, available = %d\n", adc->bufi, available);
+>  	old_pos = adc->bufi;
+>  
+> -	while (available >= indio_dev->scan_bytes) {
+> +	while (available >= scan_bytes) {
+>  		s32 *buffer = (s32 *)&adc->rx_buf[adc->bufi];
+>  
+> -		adc->bufi += indio_dev->scan_bytes;
+> +		adc->bufi += scan_bytes;
+>  		if (adc->bufi >= adc->buf_sz) {
+>  			if (adc->cb)
+>  				adc->cb(&adc->rx_buf[old_pos], adc->buf_sz - old_pos, adc->cb_priv);
+> @@ -996,7 +1001,7 @@ static void stm32_mdf_adc_dma_buffer_done(void *data)
+>  		}
+>  		if (adc->dev_data->type == STM32_MDF_IIO)
+>  			iio_push_to_buffers(indio_dev, buffer);
+> -		available -= indio_dev->scan_bytes;
+> +		available -= scan_bytes;
+>  	}
+>  	if (adc->cb && adc->bufi != old_pos)
+>  		adc->cb(&adc->rx_buf[old_pos], adc->bufi - old_pos, adc->cb_priv);
+> @@ -1378,6 +1383,11 @@ static int stm32_mdf_set_watermark(struct iio_dev *indio_dev, unsigned int val)
+>  		return -EINVAL;
+>  
+>  	watermark = min(val, MDF_DMA_BUFFER_SIZE / (2 * scan_bytes));
+> +	if (adc->dev_data->type == STM32_MDF_AUDIO)
+> +		watermark = rounddown(watermark, stm32_mdf_get_sub_channels_nb(indio_dev));
+> +	if (!watermark)
+> +		return -EINVAL;
+> +
+>  	adc->buf_sz = 2 * watermark * scan_bytes;
+>  
+>  	return 0;
 
-Thanks for following up on this.
+> diff --git a/sound/soc/stm/stm32_amdf.c b/sound/soc/stm/stm32_amdf.c
+> new file mode 100644
+> index 000000000000..4646d904e851
+> --- /dev/null
+> +++ b/sound/soc/stm/stm32_amdf.c
+> @@ -0,0 +1,374 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * STM32 MDF ASoC DAI driver for digital microphone capture
+> + *
+> + * Copyright (C) 2023, STMicroelectronics.
+> + * Author: Olivier Moysan <olivier.moysan@foss.st.com>.
+> + */
+> +
+> +#include <linux/device.h>
+> +#include <linux/device-id/of.h>
+> +#include <linux/err.h>
+> +#include <linux/errno.h>
+> +#include <linux/iio/adc/stm32-mdf-adc.h>
+> +#include <linux/iio/consumer.h>
+> +#include <linux/iio/iio.h>
+> +#include <linux/module.h>
+> +#include <linux/mutex.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/pm_runtime.h>
+> +#include <linux/string.h>
+> +#include <linux/types.h>
+> +
+> +#include <sound/pcm.h>
+> +#include <sound/soc.h>
+> +
+> +#define STM32_AMDF_DRV_NAME "stm32-amdf"
 
-Marc
+I'd put it inline. Only used once and we know where to find it.
+
+> +
+> +static void stm32_amdf_shutdown(struct snd_pcm_substream *substream, struct snd_soc_dai *dai)
+> +{
+> +	struct stm32_amdf_priv *priv = snd_soc_dai_get_drvdata(dai);
+> +
+> +	mutex_lock(&priv->lock);
+
+guard().
+
+> +	if (priv->iio_active) {
+> +		iio_channel_stop_all_cb(priv->iio_cb);
+> +		priv->iio_active = false;
+> +	}
+> +	mutex_unlock(&priv->lock);
+> +}
+> +
+> +static int stm32_amdf_dai_prepare(struct snd_pcm_substream *substream, struct snd_soc_dai *dai)
+> +{
+> +	struct stm32_amdf_priv *priv = snd_soc_dai_get_drvdata(dai);
+> +	int ret;
+> +
+> +	mutex_lock(&priv->lock);
+
+guard() and early returns on error.
+
+
+> +	if (priv->iio_active) {
+> +		iio_channel_stop_all_cb(priv->iio_cb);
+> +		priv->iio_active = false;
+> +	}
+> +
+> +	ret = iio_write_channel_attribute(priv->iio_ch, substream->runtime->rate, 0,
+> +					  IIO_CHAN_INFO_SAMP_FREQ);
+> +	if (ret < 0) {
+> +		dev_err(dai->dev, "%s: Failed to set %d sampling rate\n",
+> +			__func__, substream->runtime->rate);
+> +		goto out;
+> +	}
+> +
+> +	if (!priv->iio_active) {
+> +		ret = iio_channel_start_all_cb(priv->iio_cb);
+> +		if (!ret)
+> +			priv->iio_active = true;
+> +		else
+> +			dev_err(dai->dev, "%s: IIO channel start failed (%d)\n", __func__, ret);
+> +	}
+> +
+> +out:
+> +	mutex_unlock(&priv->lock);
+> +
+> +	return ret;
+> +}
+
+> +
+> +static int stm32_afsdm_pcm_cb(const void *data, size_t size, void *private)
+> +{
+> +	struct stm32_amdf_priv *priv = private;
+> +	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(priv->substream);
+> +	u8 *pcm_buff = priv->pcm_buff;
+> +	u8 *src_buff = (u8 *)data;
+
+Casting away the const is normally not the best sign. Why?
+
+> +	unsigned int old_pos = READ_ONCE(priv->pos);
+> +	unsigned int pos = old_pos;
+> +	size_t buff_size = snd_pcm_lib_buffer_bytes(priv->substream);
+> +	size_t period_size = snd_pcm_lib_period_bytes(priv->substream);
+> +	size_t cur_size, src_size = size;
+> +	snd_pcm_format_t format = priv->substream->runtime->format;
+> +
+> +	if (format == SNDRV_PCM_FORMAT_S16_LE)
+> +		src_size >>= 1;
+> +	cur_size = src_size;
+> +
+> +	dev_dbg(rtd->dev, "%s: buff_add :%p, pos = %u, size = %zu\n",
+> +		__func__, &pcm_buff[pos], pos, src_size);
+> +
+> +	if (pos + src_size > buff_size) {
+> +		if (format == SNDRV_PCM_FORMAT_S16_LE)
+> +			stm32_memcpy_32to16(&pcm_buff[pos], src_buff, buff_size - pos);
+> +		else
+> +			memcpy(&pcm_buff[pos], src_buff, buff_size - pos);
+> +		cur_size -= buff_size - pos;
+> +		pos = 0;
+> +	}
+> +
+> +	if (format == SNDRV_PCM_FORMAT_S16_LE)
+> +		stm32_memcpy_32to16(&pcm_buff[pos], &src_buff[2 * (src_size - cur_size)], cur_size);
+> +	else
+> +		memcpy(&pcm_buff[pos], &src_buff[src_size - cur_size], cur_size);
+> +
+> +	/* Publish the PCM data before advancing the pointer. */
+> +	smp_store_release(&priv->pos, (pos + cur_size) % buff_size);
+> +
+> +	if (old_pos % period_size + src_size >= period_size)
+> +		snd_pcm_period_elapsed(priv->substream);
+> +
+> +	return 0;
+> +}
+>
+> +
+> +static int stm32_amdf_dummy_cb(const void *data, void *private)
+> +{
+> +	/*
+> +	 * This dummy callback is requested by iio_channel_get_all_cb() API, but the
+> +	 * stm32_mdf_get_buff_cb() API is used instead, to optimize DMA transfers.
+
+I missed that.. Will take a closer look on v4.
+
+> +	 */
+> +	return 0;
+> +}
+> +
+> +static void stm32_amdf_cleanup(void *data)
+> +{
+> +	iio_channel_release_all_cb(data);
+> +}
+
+> +static int stm32_amdf_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct stm32_amdf_priv *priv;
+> +	unsigned int channels_max;
+> +	int ret;
+> +
+> +	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
+
+devm_kzalloc_obj()
+
+> +	if (!priv)
+> +		return -ENOMEM;
+> +
+> +	priv->dev = dev;
+> +	priv->dai_drv = stm32_amdf_dai;
+> +	priv->dai_drv.name = dev_name(dev);
+> +	mutex_init(&priv->lock);
+devm_mutex_init()
+> +
+> +	dev_set_drvdata(dev, priv);
+
+Not checked carefully but might not needed with change suggested below.
+
+> +
+> +	/* Associate iio channel */
+> +	priv->iio_ch = devm_iio_channel_get_all(dev);
+> +	if (IS_ERR(priv->iio_ch)) {
+> +		dev_err(dev, "Failed to get IIO channels %ld\n", PTR_ERR(priv->iio_ch));
+> +		return PTR_ERR(priv->iio_ch);
+> +	}
+> +
+> +	priv->iio_cb = iio_channel_get_all_cb(dev, &stm32_amdf_dummy_cb, NULL);
+
+Add a devm version of this as a precursor patch. Guess it hasn't been useful until now or
+everyone is spinning their own.
+
+> +	if (IS_ERR(priv->iio_cb)) {
+> +		dev_err(dev, "Failed to get IIO callbacks %ld\n", PTR_ERR(priv->iio_cb));
+> +		return PTR_ERR(priv->iio_cb);
+
+return dev_err_probe() for this
+
+> +	}
+> +
+> +	ret = devm_add_action_or_reset(dev, stm32_amdf_cleanup, priv->iio_cb);
+> +	if (ret) {
+> +		dev_err(dev, "Unable to add action\n");
+> +		return ret;
+and this. etc...
+
+
+> +	}
+> +
+> +	channels_max = stm32_mdf_get_sub_channels_nb(priv->iio_ch->indio_dev);
+> +	priv->dai_drv.capture.channels_min = channels_max;
+> +	priv->dai_drv.capture.channels_max = channels_max;
+> +
+> +	ret = devm_snd_soc_register_component(dev, &stm32_amdf_dai_component, &priv->dai_drv, 1);
+> +	if (ret) {
+> +		dev_err(dev, "Failed to register %s\n", stm32_amdf_dai_component.name);
+> +		return ret;
+> +	}
+> +
+> +	ret = devm_snd_soc_register_component(dev, &stm32_amdf_soc_platform, NULL, 0);
+> +	if (ret) {
+> +		dev_err(dev, "Failed to register PCM platform\n");
+> +		return ret;
+> +	}
+> +
+> +	pm_runtime_enable(dev);
+
+devm_pm_runtime_enable();
+
+> +
+> +	return 0;
+> +}
+> +
+> +static void stm32_amdf_remove(struct platform_device *pdev)
+> +{
+> +	pm_runtime_disable(&pdev->dev);
+and drop remove.
+
+> +}
+> +
+> +static struct platform_driver stm32_amdf_driver = {
+> +	.driver = {
+> +		   .name = STM32_AMDF_DRV_NAME,
+> +		   .of_match_table = stm32_amdf_of_match,
+> +		   },
+> +	.probe = stm32_amdf_probe,
+> +	.remove = stm32_amdf_remove,
+> +};
+> +module_platform_driver(stm32_amdf_driver);
+> +
+> +MODULE_DESCRIPTION("stm32 MDF DAI driver");
+> +MODULE_AUTHOR("Olivier Moysan <olivier.moysan@foss.st.com>");
+> +MODULE_LICENSE("GPL");
+> +MODULE_IMPORT_NS("IIO_CONSUMER");
+> 
+
