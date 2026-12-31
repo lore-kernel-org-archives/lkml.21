@@ -1,91 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798756122;
-	b=qDHnKWsk2B8i65L2Usg9Kzb2eaGRwePcnG9EJ6aIy6N+WMWqM46ACkOav2Y3Luqev38F
-	 4crGoXWtgngpMgFIcuf8wCmhH/tDYM6qHAya5ucHgd+/MS3oxBhZDoFGGjOfXy4Tcc5tt
-	 rOQ0HX78cqPB4uXiF1mdRK3iGfGZj6+h2Um3xvmbDgiCk0GmBksHsy13m+ulheF/wm41i
-	 f31h0isv3gjS7D4kzXAayaIZHTTPtg2FYGZeXqRRYTu4oy4pFZxEO1CtySQ1NLSDiBWJb
-	 ROoTgZ90+fNo/8kmdt7zOgQW4X1aGYyCM9h6ZMyjwHJqlyYsYBfxJoYo4NEV1HA8vpg==
+	t=1798756138;
+	b=H7YSqGYrdKP7nmvjPyAMUU6cva7yA9aVxUOXdBm+qAAkqD558bi2YwOeI81FYTmsMlI6
+	 XlgjOTkq9cssjp3ax9M/6zyHFQ1A8NLXSJoHFxV6h3odJDhjBsX6nDICUJjSF0zWN9HjY
+	 KiR8r1pCtVfeiAAfYyzD2YVVNXtJu5VG/eyxkm03Nyh/0x8cYlb6hnRXN8QEHGZEzYgms
+	 OkNoTd/NZzGewsI1z7uhXW2eVTWpVtQAmvV1P/zH8k1rTmRUR1SCEfNalhpAKMPg/L6f1
+	 sGCeu9HfeU/0aCSEXrsaxTVkYtjolXvE4EhVneOAr3I1GnBgfTNolHxsiAPAu1KrSTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798756122;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=rmAJhXS2PJV8lLAXa9d38h+AQq2Ff2/fOEDelcG6jYE=;
-	b=fjOUP53NkPrBWqNXe47e2sQu82uGf7U0UPIrJY8Iun3BTwJUPdfEmkadBlcttts2U16I
-	 FajOjeUhwDqkr6Z6vPxdTGCLEvFN0NTWmI8MgD6z2Cs8BHersEXzPwAEkHQ07Rd2WxFAI
-	 BWKhGuvlJI1XOnbTq7EBlYvy8zgKyDO4raXo9lb3rsazOnltCTdVbhMotS9gt6T/w+PsQ
-	 ASGe+URIZSwoAUxtuzI5uCJ8ytu8iUPX6uvssoiKBs0gKryrsKTyWZckLCczyIf/x0KXc
-	 sCyjB78bFHxzvCSvB2MNjGpZvURfDTSI/9Wjl3iOqlLMbP1/T+KgVD4PX6v3Dt4McmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798756138;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=Dk8yCONKiXvqTgsloE9Ad12RanKq6QGDc9YwNRUcRlw=;
+	b=rJy3SlqRj1RKBMlmxsU8lHfZmWrRkfWX3Ui7rC7rR2xLHGx0mKEL+b7Js6w6YFWxGW7L
+	 hdomrlEW9yPJaJFH+s+bj0hCSQz8I7TqvpVrn4G12wijrDMQI8zzyFuFcibDVyKDfCYJH
+	 +oCww6We7aQV5fx1ANEfAzbjbIfGlMBjdwb18T6dLyQsQIhEVrTBngH90VCGhdpU95FKu
+	 lQ1O3HfMiCKHlftnFKZtbR2D1ITKk6mCDFEJ1whjGfRx6eZqroVOw6qUDBsbEYShZ3hy+
+	 BlLXvnySL9ocUc36OiWjiRgYT4ETL/c9wTrB3f3GtZbregf5Zc6MVfQmYMfFntLUCNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OFH7bF4f;
-	arc=none smtp.remote-ip=74.125.224.49
-Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b="tn/CgiGV";
+	arc=none smtp.remote-ip=192.134.164.83
+Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74072606A683
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 22:28:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74072606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07A42606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 22:28:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07A42606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OFH7bF4f
-Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-680956596cbso5544408d50.0
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 14:28:41 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=tn/CgiGV
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798756120; x=1799360920; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rmAJhXS2PJV8lLAXa9d38h+AQq2Ff2/fOEDelcG6jYE=;
-        b=OFH7bF4fbkYFtnudXU5rNKb8HyDia/v1BD2dxQmHAAkz/b1LA8QmGG0Mdas22ppDXI
-         F70Re2lGBeH0VrX+qzgLHj5nVN25yfKdljtU3/8AzusDBh0zWlapTzAAS7C7nG41X/ac
-         mEZoJzp+lWg+1QUdNYFl9kSISU6OGTRCCs6eFmybl91p83bXjXVUbKHSvkjLUmPvxBm6
-         CpfjOyIdwPW56PWPX6gXlWMg3e/64FVE1sYk1CsBk9EdjNQCsHEIukWEfWvDkqAnmUs8
-         j09aTSagO/buuleKp5YZ8zyJ58siO7uW7Kq4CvI1XWYJMo2L+EEVgkxwXrUoSOjd27kY
-         LkWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798756120; x=1799360920;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rmAJhXS2PJV8lLAXa9d38h+AQq2Ff2/fOEDelcG6jYE=;
-        b=dP0khR8AT4g+bj2Z6Qm/SOvs3RdLXG2huxSnJm7A5GszaV8vlzw2D1FedbvuJ6cnhJ
-         C/KNv7CAgOjwbKQVrjjR4WxdgPx0sIVGJdcUlpoy+uZZI6hBg1e9Y/wepJCtgfQtGsg0
-         PAU1OIGX2tbgomKA/tk8YYm48GTn2uc1ZAxDbXjii8KXBr7orR2cK+zbtn9oto8WlTWE
-         UpW3lCykLBMDucyZnqzuZFHQxZNrkHXFKPwga5j9wWok8Bpqef3/qyyoTHIT6yWioISt
-         VNKottJK40Equv1PCnoftTH1QLRbf0cZQQ25Fd2GZvjvpYjl+CgiT/4BTbtuLQ+V+Dyk
-         ujjw==
-X-Forwarded-Encrypted: i=1; AL+hErGJHD2Q5J0bO5/1PNj7B2J1ErzMHhZQI4TSGpFktgdwZb2DYbo9Y1L9MvJCIPr83wT+Bof3anZsLXYtEMc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEehq3dqxtNrYv9USmHzKls/tkIuzIB/YUQNm+XZSk02LC5FUZ1
-	868Oq5hI35Gqa0GcobizFq20DIGJV1f4KZyutWHQ4NK6bud9qeM5P9TS
-X-Gm-Gg: AZFdTZdCcVwC5Lk2AhABgY5vlRPtrLMH628gjA+uMGeNJYYhRXjScNiQ6nHkMWiszpm
-	TqOixqsOONIKz+rcbJ9ZxKvNyK928SAIxNXE3hmcJV9eUSGQmFVP8uzbI+HWHIfR2q3o+W1XGSG
-	kQXRbXzu3msqzwHA7FRWG+7TDm3F7l+rYWA3RCe1cDO0gplk3fYEgocUp932W/3tywCK/FthC66
-	pYKab7sMi3cwQ19Pvpr+6abECVK5Vb/eR8EcFZYwxGtu1ZtJJevXB18/sHteCPZYMInOgBUISqA
-	vhMYdcyfj5uc5AAvj0wRFJH1r26e877aKBhNAyVCNhO0Hu9IFY7yhAHhlh+mGw77u9r4BGWYoa2
-	jcMBXfUzD7jJQ1uv1qVdXZ9n9z+Xc8Wr0TRQAg8s3KhE9mKmSdn5/EPuLzr0vxIj34rOjaYx9y0
-	WQTifIhcWpcjmTTILz5T1ogGsBrihcolVe7M0yozFx4VM9xvWdYgp0JK9pTshz8x5ehGKVbyDr+
-	VgZ4UaEtP/KhWbSboBL+HCzdXhoyROgd+X7qU4VMrgBUO7qFWCbxv2agqT9MddLO/FJej1REwNb
-	o+R1Pbvirt6WD8Qem453rO8167vbjWuz8HCc+V07ziX9ba0=
-X-Received: by 2002:a05:690e:1183:b0:682:77e3:cb70 with SMTP id 956f58d0204a3-68277e3cdc2mr3236459d50.93.1798756120482;
-        Thu, 31 Dec 2026 14:28:40 -0800 (PST)
-Received: from enso.attlocal.net ([2600:1700:77a0:7c80::43])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94bdc0bsm16790472d50.13.2026.12.31.14.28.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 14:28:40 -0800 (PST)
-From: Anthony Picos <anthony15picos@gmail.com>
-To: dmitry.torokhov@gmail.com
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Anthony Picos <anthony15picos@gmail.com>
-Subject: [PATCH] Input: xpad - add support for LeadJoy controllers
-Date: Thu, 31 Dec 2026 17:28:11 -0500
-Message-ID: <20261231222811.180522-1-anthony15picos@gmail.com>
-X-Mailer: git-send-email 2.98.0
+  d=inria.fr; s=dc;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=Dk8yCONKiXvqTgsloE9Ad12RanKq6QGDc9YwNRUcRlw=;
+  b=tn/CgiGVd9Bi+Ve1EpY5DxInTlyGQfGGJ/1GEGjH1TQyZYUkYCoObtLj
+   DQ+6X9g37xcdt/WQ61iDTc4Yg4IqnsJikOvRowzmPWKGPX/CR+sDY41Qs
+   08kW+nLv6A5otLqzaNCdxpDlIMsO14dpSNfw8A6tvHvENkCf6QcKzXRIA
+   A=;
+X-CSE-ConnectionGUID: DRo2ZM0bRjOG67kINZmglg==
+X-CSE-MsgGUID: T9XPMCqlSsaQqGbIEGvZ8g==
+Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,139,1794870000"; 
+   d="scan'208";a="312387033"
+Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 23:28:55 +0100
+Date: Thu, 31 Dec 2026 23:28:54 +0100 (CET)
+From: Julia Lawall <julia.lawall@inria.fr>
+To: Filipe Manana <fdmanana@suse.com>
+cc: Qu Wenruo <wqu@suse.com>, Johannes Thumshirn <johannes.thumshirn@wdc.com>, 
+    David Sterba <dsterba@suse.com>, linux-kernel@vger.kernel.org, 
+    oe-kbuild-all@lists.linux.dev
+Subject: fs/btrfs/block-group.c:4758:1-20: btrfs_use_block_group_size_class()
+ asserts &bg->lock is held but lacks __must_hold(&bg->lock) or
+ __must_hold_shared(&bg->lock); check prototype (fwd)
+Message-ID: <23fbda78-c966-6b84-7f4c-3d6019593391@inria.fr>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,42 +66,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
 
-Add the USB ID 4131:3519 used by LeadJoy controllers. The device
-exposes a standard Xbox 360 interface (ff/5d/01) but is not bound
-by xpad because the vendor ID is missing from the table.
+Using __must_hold allows clang to check callers.
 
-Tested on a LeadJoy Saber Plus by binding the ID to xpad through new_id.
+julia
 
-Claude (claude-opus-5-6) was used to diagnose the problem and to
-help write this patch and changelog.
+---------- Forwarded message ----------
+Date: Thu, 31 Dec 2026 23:15:30 +0100
+From: kernel test robot <lkp@intel.com>
+To: oe-kbuild@lists.linux.dev
+Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
+Subject: fs/btrfs/block-group.c:4758:1-20: btrfs_use_block_group_size_class()
+    asserts &bg->lock is held but lacks __must_hold(&bg->lock) or
+    __must_hold_shared(&bg->lock); check prototype
 
-Signed-off-by: Anthony Picos <anthony15picos@gmail.com>
----
- drivers/input/joystick/xpad.c | 2 ++
- 1 file changed, 2 insertions(+)
+BCC: lkp@intel.com
+CC: oe-kbuild-all@lists.linux.dev
+CC: linux-kernel@vger.kernel.org
+TO: Filipe Manana <fdmanana@suse.com>
+CC: David Sterba <dsterba@suse.com>
+CC: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+CC: Qu Wenruo <wqu@suse.com>
 
-diff --git a/drivers/input/joystick/xpad.c b/drivers/input/joystick/xpad.c
-index 13a584893..2c38d265d 100644
---- a/drivers/input/joystick/xpad.c
-+++ b/drivers/input/joystick/xpad.c
-@@ -419,6 +419,7 @@ static const struct xpad_device {
- 	{ 0x366c, 0x0005, "ByoWave Proteus Controller", MAP_SHARE_BUTTON, XTYPE_XBOXONE, FLAG_DELAY_INIT },
- 	{ 0x3767, 0x0101, "Fanatec Speedster 3 Forceshock Wheel", 0, XTYPE_XBOX },
- 	{ 0x37d7, 0x2501, "Flydigi Apex 5", 0, XTYPE_XBOX360 },
-+	{ 0x4131, 0x3519, "LeadJoy Controller", 0, XTYPE_XBOX360 },
- 	{ 0x413d, 0x2104, "Black Shark Green Ghost Gamepad", 0, XTYPE_XBOX360 },
- 	{ 0xffff, 0xffff, "Chinese-made Xbox Controller", 0, XTYPE_XBOX },
- 	{ 0x0000, 0x0000, "Generic X-Box pad", 0, XTYPE_UNKNOWN }
-@@ -584,6 +585,7 @@ static const struct usb_device_id xpad_table[] = {
- 	XPAD_XBOXONE_VENDOR(0x366c),		/* ByoWave controllers */
- 	XPAD_XBOX360_VENDOR(0x37d7),		/* Flydigi Controllers */
- 	XPAD_XBOX360_VENDOR(0x3958),		/* RedOctane Games Controllers */
-+	XPAD_XBOX360_VENDOR(0x4131),		/* LeadJoy Controllers */
- 	XPAD_XBOX360_VENDOR(0x413d),		/* Black Shark Green Ghost Controller */
- 	{ }
- };
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   60033c8dd82da88b3dc7bfdd0895dfcea7017078
+commit: 954f3217f60277ea035d747275df0ec5c68ad65c btrfs: assert block group is locked in btrfs_use_block_group_size_class()
+date:   11 months ago
+:::::: branch date: 2 hours ago
+:::::: commit date: 11 months ago
+config: riscv-randconfig-r2100-20261230 (https://download.01.org/0day-ci/archive/20261231/20261231230548.3iNzFrGQ-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 954f3217f602 ("btrfs: assert block group is locked in btrfs_use_block_group_size_class()")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Reported-by: Julia Lawall <julia.lawall@inria.fr>
+| Closes: https://lore.kernel.org/r/20261231230548.3iNzFrGQ-lkp@intel.com/
+
+cocci warnings: (new ones prefixed by >>)
+>> fs/btrfs/block-group.c:4758:1-20: btrfs_use_block_group_size_class() asserts &bg->lock is held but lacks __must_hold(&bg->lock) or __must_hold_shared(&bg->lock); check prototype
+   fs/btrfs/block-group.c:695:1-20: load_block_group_size_class() asserts &caching_ctl->mutex is held but lacks __must_hold(&caching_ctl->mutex) or __must_hold_shared(&caching_ctl->mutex)
+
+vim +4758 fs/btrfs/block-group.c
+
+52bb7a2166af490 Boris Burkov  2022-12-15  4734
+52bb7a2166af490 Boris Burkov  2022-12-15  4735  /*
+52bb7a2166af490 Boris Burkov  2022-12-15  4736   * Handle a block group allocating an extent in a size class
+52bb7a2166af490 Boris Burkov  2022-12-15  4737   *
+52bb7a2166af490 Boris Burkov  2022-12-15  4738   * @bg:				The block group we allocated in.
+52bb7a2166af490 Boris Burkov  2022-12-15  4739   * @size_class:			The size class of the allocation.
+52bb7a2166af490 Boris Burkov  2022-12-15  4740   * @force_wrong_size_class:	Whether we are desperate enough to allow
+52bb7a2166af490 Boris Burkov  2022-12-15  4741   *				mismatched size classes.
+52bb7a2166af490 Boris Burkov  2022-12-15  4742   *
+52bb7a2166af490 Boris Burkov  2022-12-15  4743   * Returns: 0 if the size class was valid for this block_group, -EAGAIN in the
+52bb7a2166af490 Boris Burkov  2022-12-15  4744   * case of a race that leads to the wrong size class without
+52bb7a2166af490 Boris Burkov  2022-12-15  4745   * force_wrong_size_class set.
+52bb7a2166af490 Boris Burkov  2022-12-15  4746   *
+52bb7a2166af490 Boris Burkov  2022-12-15  4747   * find_free_extent will skip block groups with a mismatched size class until
+52bb7a2166af490 Boris Burkov  2022-12-15  4748   * it really needs to avoid ENOSPC. In that case it will set
+52bb7a2166af490 Boris Burkov  2022-12-15  4749   * force_wrong_size_class. However, if a block group is newly allocated and
+52bb7a2166af490 Boris Burkov  2022-12-15  4750   * doesn't yet have a size class, then it is possible for two allocations of
+52bb7a2166af490 Boris Burkov  2022-12-15  4751   * different sizes to race and both try to use it. The loser is caught here and
+52bb7a2166af490 Boris Burkov  2022-12-15  4752   * has to retry.
+52bb7a2166af490 Boris Burkov  2022-12-15  4753   */
+52bb7a2166af490 Boris Burkov  2022-12-15  4754  int btrfs_use_block_group_size_class(struct btrfs_block_group *bg,
+52bb7a2166af490 Boris Burkov  2022-12-15  4755  				     enum btrfs_block_group_size_class size_class,
+52bb7a2166af490 Boris Burkov  2022-12-15  4756  				     bool force_wrong_size_class)
+52bb7a2166af490 Boris Burkov  2022-12-15  4757  {
+954f3217f60277e Filipe Manana 2026-01-20 @4758  	lockdep_assert_held(&bg->lock);
+52bb7a2166af490 Boris Burkov  2022-12-15  4759  	ASSERT(size_class != BTRFS_BG_SZ_NONE);
+52bb7a2166af490 Boris Burkov  2022-12-15  4760
+52bb7a2166af490 Boris Burkov  2022-12-15  4761  	/* The new allocation is in the right size class, do nothing */
+52bb7a2166af490 Boris Burkov  2022-12-15  4762  	if (bg->size_class == size_class)
+52bb7a2166af490 Boris Burkov  2022-12-15  4763  		return 0;
+52bb7a2166af490 Boris Burkov  2022-12-15  4764  	/*
+52bb7a2166af490 Boris Burkov  2022-12-15  4765  	 * The new allocation is in a mismatched size class.
+52bb7a2166af490 Boris Burkov  2022-12-15  4766  	 * This means one of two things:
+52bb7a2166af490 Boris Burkov  2022-12-15  4767  	 *
+52bb7a2166af490 Boris Burkov  2022-12-15  4768  	 * 1. Two tasks in find_free_extent for different size_classes raced
+52bb7a2166af490 Boris Burkov  2022-12-15  4769  	 *    and hit the same empty block_group. Make the loser try again.
+52bb7a2166af490 Boris Burkov  2022-12-15  4770  	 * 2. A call to find_free_extent got desperate enough to set
+52bb7a2166af490 Boris Burkov  2022-12-15  4771  	 *    'force_wrong_slab'. Don't change the size_class, but allow the
+52bb7a2166af490 Boris Burkov  2022-12-15  4772  	 *    allocation.
+52bb7a2166af490 Boris Burkov  2022-12-15  4773  	 */
+52bb7a2166af490 Boris Burkov  2022-12-15  4774  	if (bg->size_class != BTRFS_BG_SZ_NONE) {
+52bb7a2166af490 Boris Burkov  2022-12-15  4775  		if (force_wrong_size_class)
+52bb7a2166af490 Boris Burkov  2022-12-15  4776  			return 0;
+52bb7a2166af490 Boris Burkov  2022-12-15  4777  		return -EAGAIN;
+52bb7a2166af490 Boris Burkov  2022-12-15  4778  	}
+52bb7a2166af490 Boris Burkov  2022-12-15  4779  	/*
+52bb7a2166af490 Boris Burkov  2022-12-15  4780  	 * The happy new block group case: the new allocation is the first
+52bb7a2166af490 Boris Burkov  2022-12-15  4781  	 * one in the block_group so we set size_class.
+52bb7a2166af490 Boris Burkov  2022-12-15  4782  	 */
+52bb7a2166af490 Boris Burkov  2022-12-15  4783  	bg->size_class = size_class;
+52bb7a2166af490 Boris Burkov  2022-12-15  4784
+52bb7a2166af490 Boris Burkov  2022-12-15  4785  	return 0;
+52bb7a2166af490 Boris Burkov  2022-12-15  4786  }
+cb0922f264643f0 Boris Burkov  2022-12-15  4787
+
 -- 
-2.98.0
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
