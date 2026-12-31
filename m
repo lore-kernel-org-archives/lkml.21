@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798705246;
-	b=Jqk6QCsGpw3cAjuQun/CVhh8J+py+mpwy2+vDv1MBKbkjilp3nltIHfvGIybFQLV1KAK
-	 /KuKOlVABSbYSdX0loAekIG6wl/igF6eDYgLZCbjr/sQz83w6WKkg9hehIIUt7ff5PgUZ
-	 E/pYk4O2im1AHoLjURD0e90AcYjUxACVTHcItwH5O68HXi1KOhWLTSyF/d0ucQsG2yCcW
-	 VLu5e6iV2xgqPVmz+dCMf2FlbAbWaJSNePmzZkxFwZ3DxOMF3vkx2u65+JvZfU+81+e5J
-	 jRzXCt7KXy0yfDjmEIriC1sRKvMRMdjeJZqBWvFMHqcmzuv+gBBsxB+cn99E+GXoj7A==
+	t=1798705244;
+	b=csiWqFPursp3nqTnR31hgswJuFCwO5NMszMrsuVy1q0yLmdSNT7BK+daTY9Zyh7TO/WV
+	 z0t5z692DVutMlAKV1zP5FyVo+QMFPgZxJi2BHPaxByRh8KQbBdZkR0Yus+Z6Bi8MRTpS
+	 pZ5x4RtHV0kxqx/vCu1ZLPmmzoBTtWW5lUTHqM6oZvQi7aOoZBjPnyvG68PdY29wN3znP
+	 3tq2l9hWC1aOddkaXXRnLUdMQ4PSdyhy3IP5fX1JsRRYWzBoncn1DDh4viXxI1QLK/6Ea
+	 wicYMXUeF42Zg2est8Lr79DXIs/v7sofr87NU/GM5vAm7zap8zGQ0/7nZwcMlxXWqIA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798705246;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798705244;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MoOiXEX7D7iYTXbY4rQPQaIqe+gCUGQ5Wd+OTxOC1iw=;
-	b=KNzXWxoUCyrnmFJe9EUOUwHAus2XheENrfRuVBqG8ov2+dg6kCB1vfHDZ7I/mXFUpWyb
-	 GOQ+sJ9Pby9MO9+w1AlwIRvjzOlSzgG4wPSyt/QmL4tHjWZgbpS2XSJBvfs2rhl4R/oGb
-	 DQais9x0ACmYYHeBtb5j5UogIi8Yhgp00lIo0DKECLa6rSqLRGiPOVgOAEf8IbZdM5zvl
-	 JsLj+XwDUfpZO5zdb2auNk/kYPHV+G4ZJYxVlKMWLyyy/dgpW6b5z7TDMFull48+U1qkY
-	 VKSBlnkOxYrmDZDcanmCe8Lc7glcbuSqtnRhSg2jdFeBiCP0XbqvjfTtMKpfGi5YVVQ==
+	bh=nlEeeD1CMNYvicaRJ660LwU2gt7fyTSwh2903Q3LpTo=;
+	b=wFxpyFcgKpyHDLbViLrHHOE0wD9TidoQ8KKZEU7uebGdxwl7Rv/JjxDM6t+Ys/TS38+d
+	 KK0igc31zR80jpPWt9IUuq4764lZj5y0aD0Ott0xE31oRzemlCozLB6JQ/mzsss2Ohyfp
+	 doZSwoEFnXuZfSH6QvRjxCwYEXn0N2cZ0nBK73Lv46hkeqPQSKTGaQUGh8oJ+f4qiiM9+
+	 BNlRiCWPzTYQmVUTygnv2d10d6bLm+YTAxsKNk9bAIz0qrIixeX1RRuwweAl5Ukxaed9C
+	 MNuvg0gvDKiGvRPP1KkXPQYb8TVkOQC4UAG2MZV47Frs13kRl/ESsug4S+QDXDC3nyw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6VrUC8R;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BJg/w1ra";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7328160A261E;
-	Thu, 31 Dec 2026 08:20:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A581606A693;
+	Thu, 31 Dec 2026 08:20:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O6VrUC8R
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BJg/w1ra
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798705246;
-	b=NHQiTFBQb1ZDv1Y9Bv9Ef43/yMQRdspDEZTZy3SVmDlZrIlKKktITgkTeKIr8HiMn3Cr
-	 WhP1pm4gIvvmt4yz441/tbVLEWHu9FtUPMQxwL3dTuYm7qrYoaRvPHwnwsl+NfffgP0e9
-	 3xc+0cP/hzDktfH3uJt2XfH+uaaqY3LbF1HwWD/sZ5m0iOYA3kN+ttK4vHpchg9SDPqm5
-	 dCp5GRNWXHQR5Qr1WDOYv/iBviKQFy6BOjqulCzGLj5Aa2zbmx078bSeainHBkG8ovDGA
-	 STJJhhcJ/9LYbkEKBWaut0dpdOWE/JZ4tDuJoEQ20m1yIMIklucJY8M/gHjSAsxkreQ==
+	t=1798705243;
+	b=CcfeUJT3LgqIjLY5+EBvbAfkSBPERvfNscOmNyaoGiUCJSd4VGYCJCxn8j7meAcnJTnp
+	 8QSveITI19UXX2HHlEJyVpVoQw9Q2JmymBbiXAZ3G3q949kMEiMSBTJAkvOltSLKqRRaD
+	 xJAnEcu0q7R/bADWnYLvHoTXTY58o5IVcd6Z/S4SsJ7lLiWkBF3qjcylwpSqkDcrMB/rF
+	 OYRLf/tJBGIPi9TcRurp2l6h1PxMQe77BydFAQmeSxTlsWh+AbVLP1VU6U1PxKoEjrkNM
+	 s9SjSYEpqmUMhpcoILpN+W3O+E0RW4e39nRkjwg7WUhPBeGq82EeE+Czn9SjErrAf/Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798705246;
+	c=relaxed/relaxed; t=1798705243;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=MoOiXEX7D7iYTXbY4rQPQaIqe+gCUGQ5Wd+OTxOC1iw=;
-	b=t7xX8oicJuasxiEzDOVC2W6zO7Hi2b06yC/7IGhdpx/edBTdG6NlSsWlxaaR3b8sQ4ev
-	 rbgXLmmcQDAXTn16XaFIaKL7S0hMTyTpqRTjIcn5O5LXLmSHDZxU0EvpAs+SLfGOWG4y0
-	 PMcVhJA2htKAK3u+grnT/81BOfKN45VBDOdC9jNGXSjAQLQ87PZBkcsVVzFLt5jEL2ggr
-	 Kt83GszIIcdtkXThuOQpLSam6ORzAd+Xdy2KxhX9HvpMpRw+73F9DSS033fNh0mmCdFZL
-	 deVaJFjcojMAJn7WE4mKFzR/nWbNK7XyYCeVOXYrg6YxZcjmA80twAIzPKWF1kl12FA==
+	bh=nlEeeD1CMNYvicaRJ660LwU2gt7fyTSwh2903Q3LpTo=;
+	b=VnyXqg4A4yv1mCfNioNuIMLT5AK5BZ0Glz5nebJrEGX0MLghB7wZMtdQfjTTFAUCvGcA
+	 UsNHG1c5FnaeOVIrY73qcEg50w2IeY4n7XLR2u+d4xrqepOwjiNobvaqvXvZNYA+D2MnO
+	 f7rL0r1Mt5cg2Ah/vqNM8AJLJ5iUPGOHtt5n0ShC/JfUYB8NYkM5uLlsN+Dzq3Lk4Hdmd
+	 +wH/Y3EgwJdu20xS+qqTLhti+THHGG8ZHRjIUXgOcBTkfpwU8BPMIVPAnU4oSqqcNaTqL
+	 kxW+sTfn4fIZH2BZQV19hH2MLDbXWK1An4GOSTY02icVUKUIONFXR3hQ/XAOLRLPAIA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A6F601F000E4;
-	Thu, 31 Dec 2026 08:20:44 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 563A21F000DA;
+	Thu, 31 Dec 2026 08:20:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798705246;
-	bh=MoOiXEX7D7iYTXbY4rQPQaIqe+gCUGQ5Wd+OTxOC1iw=;
+	s=k20260515; t=1798705243;
+	bh=nlEeeD1CMNYvicaRJ660LwU2gt7fyTSwh2903Q3LpTo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=O6VrUC8R+nOctnJe0ity0zKWnZIEFDDVhBMQNXPhYANEuBGfMJTP7PU+h+LcPPeQv
-	 r2CblIzYKNoxSrCo/V/QuhiyBskCv9zOYFNmZgwVKefvAqQGTs34Pew4EKOVsI4m0X
-	 VVBX3cSH8sjJ/oh/5u2+y15MW+HLE1nG2XS0WkscH44Z5+RttdHaUKyCxe7RGo2UDX
-	 cSU0xR1jybqEC93Kp0nBDZ+nR9A9+MRb+ofKnuyZOok6a1uXJAaQuJhMf3wModZyYX
-	 EZHiVZDS3NxH1f4C1wHY/KJfMoFRphPkRNTAxx9iqd4cpb7Dn7tPqNA81wbHFlRxVW
-	 gMyr/CR0/Z4yQ==
+	b=BJg/w1rap5nnbVxSOeX85U+5noTHpFmwm9KrK84kkUPAOU+P7AFzYF5KOJVAWR+Qt
+	 lNbqYeIm0mn5A+xqlvQAQW5UOshX+hvKhLOMqFXQ8yamoseqRwT3ZPRFfVtOhcSeut
+	 bYBbH7WPFC57Xd0NZAV1r3en1oUWO9P22VNxYcdgiB81D+1Mef3g4HrnP3NsAwiXfF
+	 f1ORLayRvCofF9uGSyOroCIHngdhVfC8hE6CSQnHSPU0C1PYmfUzepcP2fyE71JKb2
+	 X5xGVNyyw23AED3O1nJhJ41LcfS7hm1VMz+5U3cJsgeLtiX/ljSsplJ37bV/Tz8s69
+	 ZJZNzHu0uetHQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 35C5258DDA;
-	Thu, 31 Dec 2026 08:20:44 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D6C8C58DC8;
+	Thu, 31 Dec 2026 08:20:42 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Thu, 31 Dec 2026 09:20:36 +0100
-Subject: [PATCH 07/11] ceph: check the issued caps without i_ceph_lock
+Date: Thu, 31 Dec 2026 09:20:31 +0100
+Subject: [PATCH 02/11] ceph: make the skip counter of __touch_cap() per CPU
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-ceph-scalability-v1-7-75fc86bb7c08@clyso.com>
+Message-Id: <20261231-ceph-scalability-v1-2-75fc86bb7c08@clyso.com>
 References: <20261231-ceph-scalability-v1-0-75fc86bb7c08@clyso.com>
 In-Reply-To: <20261231-ceph-scalability-v1-0-75fc86bb7c08@clyso.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -91,11 +91,11 @@ To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798705239; l=14133;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798705239; l=2022;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=GMCd3pWdiBcJv/ptXBqZ9hx6eDiM08JSPVx1pMulIzM=;
- b=sxxgw4Kzb5Yjt+jAcuNnbEfuBhZYcxAXstQJ9+O+mQFA/4/bH8BVfCB7y38kSZKbUQ0vRDqJa
- MsJSq63nza+BrhIF89a5o+LYdtdCDjjVACfHPZl50blZaGxPbNFWM/z
+ bh=w5R55PIdKfNjm3bs5NREOSHxFqXP7UpEaEox2jUjNc8=;
+ b=ZCC7bsR7CpR5LYJjp9ZyVLvYVgstR43AjbBwyRMyQ1pFnJ8zMJTmLHwpaPauUnQORGAenAMAq
+ KB1gkVEGuLLAK7cB4V1QuIda7WX9Mp6XwrcdjHGnBDTRCGnhS8cnZ8N
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
@@ -106,381 +106,54 @@ Content-Transfer-Encoding: 7bit
 
 From: Xiubo Li <xiubo.li@clyso.com>
 
-A stat, and the permission check of each directory of a path, take
-i_ceph_lock only to see that we hold the caps for it.  For the
-directories at the top of a tree that is one lock for all threads.
+__touch_cap() moves a cap to the end of the session's LRU only once in
+256 calls, to keep s_cap_lock out of the way.  But the counter that
+decides it is one static byte: every getattr, permission check and
+directory lease check that finds its caps writes it, for all inodes of
+all mounts, and so its cache line moves between all CPUs.
 
-Publish the issued caps, the generation and the session of the auth cap
-in the inode, under a seqcount, and check these first.  If they do not
-cover what is asked for, or are stale, take the lock and look at all the
-caps as before.
-
-__ceph_publish_auth_cap() is called wherever i_auth_cap, or the issued
-bits, the generation or the session of a cap change, before i_ceph_lock
-is dropped, so before we tell the MDS that a cap is gone.  A check that
-still sees the old state is like one that took the lock just before the
-change: the callers look at the attributes without the lock anyway.
-
-New caps are published after the attributes that came with them.
-ceph_add_cap() leaves it to its callers for that: on an IMPORT,
-handle_cap_grant() sets the attributes only after the cap was added, and
-nothing is published until then.
-
-The session is not referenced but freed after a grace period, and the
-check compares s_cap_gen and s_cap_ttl like __cap_is_valid().  Move
-s_cap_lock off their cache line.  One check in 256 still takes the lock,
-for __touch_cap().
-
-ceph_is_any_caps() only returns if there is any cap at the moment, for
-which the lock does not help.  Drop it.
-
-struct ceph_inode_info grows from 1440 to 1464 bytes.
+Count per CPU.
 
 28 threads, latency in us, median of 5 runs, release kernel, cluster of
 three OSDs and one MDS in the same VM; "before" has the patches up to the
 previous one:
 
                     kops/s    p50   p90   p95   p99 p99.9 p99.99    max
-stat         before    842   33.8  49.2  51.2  55.8  67.6   99.3    324
-             after    1224   25.9  31.5  32.8  35.8  38.9   78.8    299
-stat, deep   before    812   34.8  49.2  52.2  58.4  70.7   95.2    472
-             after    1128   25.6  33.8  36.9  44.0  54.3   77.8   1018
-fstat        before   2531   14.3  16.6  17.7  20.0  22.8   43.5    468
-             after   19311   1.18  2.27  2.72  3.74  6.91   8.70    439
+stat         before    624   45.6  59.4  62.5  67.6  76.8    113    359
+             after     681   43.0  57.3  60.4  65.5  73.7    120    423
+stat, deep   before    571   49.2  62.5  66.6  74.8  85.0    109    477
+             after     622   45.6  59.9  64.0  74.8  90.1    120    482
 
 "stat" is of one file per thread, each in its own directory below a
-common one, "deep" of files in one directory five levels down, "fstat" of
-one file for all threads.
+common one, "deep" of files in one directory five levels down.
 
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- fs/ceph/caps.c       | 112 ++++++++++++++++++++++++++++++++++++++++++++-------
- fs/ceph/inode.c      |   5 +++
- fs/ceph/mds_client.c |   8 +++-
- fs/ceph/mds_client.h |   8 +++-
- fs/ceph/super.h      |  12 ++++++
- 5 files changed, 127 insertions(+), 18 deletions(-)
+ fs/ceph/caps.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
-index 634c2a3e2ebc..c63f6689f38a 100644
+index ee1a6ec684aa..617047ad2aa9 100644
 --- a/fs/ceph/caps.c
 +++ b/fs/ceph/caps.c
-@@ -731,7 +731,9 @@ void change_auth_cap_ses(struct ceph_inode_info *ci,
- /*
-  * Add a capability under the given MDS session.
-  *
-- * Caller should hold session snap_rwsem (read) and ci->i_ceph_lock
-+ * Caller should hold session snap_rwsem (read) and ci->i_ceph_lock, and has
-+ * to call __ceph_publish_auth_cap() once the inode has the attributes that
-+ * came with the cap.
-  *
-  * @fmode is the open file mode, if we are opening a file, otherwise
-  * it is < 0.  (This is so we can atomically add the cap and add an
-@@ -1066,11 +1068,85 @@ int __ceph_caps_issued_mask_metric(struct ceph_inode_info *ci, int mask,
- 	return r;
- }
- 
-+static void __set_published_auth_cap(struct ceph_inode_info *ci,
-+				     struct ceph_mds_session *session,
-+				     int issued, u32 gen)
-+{
-+	lockdep_assert_held(&ci->i_ceph_lock);
+@@ -962,14 +962,15 @@ int __ceph_caps_issued_other(struct ceph_inode_info *ci, struct ceph_cap *ocap)
+  * Move a cap to the end of the LRU (oldest caps at list head, newest
+  * at list tail).
+  */
++static DEFINE_PER_CPU(u8, ceph_touch_skip);
 +
-+	if (ci->i_auth_session == session && ci->i_auth_issued == issued &&
-+	    ci->i_auth_gen == gen)
-+		return;
-+
-+	write_seqcount_begin(&ci->i_auth_seq);
-+	WRITE_ONCE(ci->i_auth_session, session);
-+	WRITE_ONCE(ci->i_auth_issued, issued);
-+	WRITE_ONCE(ci->i_auth_gen, gen);
-+	write_seqcount_end(&ci->i_auth_seq);
-+}
-+
-+/*
-+ * Publish the state of the auth cap for ceph_caps_issued_mask_fast().
-+ *
-+ * To be called before i_ceph_lock is dropped by everybody who changed
-+ * i_auth_cap, or issued, cap_gen or session of a cap.  If caps are given
-+ * back, that is also before the message that tells the MDS so.
-+ */
-+void __ceph_publish_auth_cap(struct ceph_inode_info *ci)
-+{
-+	struct ceph_cap *cap = ci->i_auth_cap;
-+	struct ceph_mds_session *session = cap ? cap->session : NULL;
-+	int issued = cap ? cap->issued : 0;
-+	u32 gen = cap ? cap->cap_gen : 0;
-+
-+	__set_published_auth_cap(ci, session, issued, gen);
-+}
-+
-+/*
-+ * Check without i_ceph_lock if the auth cap alone covers mask.
-+ *
-+ * True means that __ceph_caps_issued_mask() would have said so as well.
-+ * False means nothing: the caller has to ask that one.
-+ */
-+bool ceph_caps_issued_mask_fast(struct ceph_inode_info *ci, int mask)
-+{
-+	struct ceph_mds_session *session;
-+	unsigned int seq;
-+	bool ret = false;
-+
-+	/* have __touch_cap() move the cap in the LRU now and then */
-+	if (this_cpu_read(ceph_touch_skip) == U8_MAX)
-+		return false;
-+
-+	rcu_read_lock();
-+	seq = read_seqcount_begin(&ci->i_auth_seq);
-+	session = READ_ONCE(ci->i_auth_session);
-+	if (session && (READ_ONCE(ci->i_auth_issued) & mask) == mask) {
-+		u32 gen = READ_ONCE(ci->i_auth_gen);
-+
-+		/* the session is not freed before rcu_read_unlock() */
-+		if (!read_seqcount_retry(&ci->i_auth_seq, seq))
-+			ret = gen >= atomic_read(&session->s_cap_gen) &&
-+			      time_before(jiffies,
-+					  READ_ONCE(session->s_cap_ttl));
-+	}
-+	rcu_read_unlock();
-+
-+	if (ret)
-+		this_cpu_inc(ceph_touch_skip);
-+	return ret;
-+}
-+
- int ceph_caps_issued_mask_metric(struct ceph_inode_info *ci, int mask,
- 				 int touch)
+ static void __touch_cap(struct ceph_inode_info *ci, struct ceph_cap *cap)
  {
- 	int r;
+ 	struct inode *inode = &ci->netfs.inode;
+ 	struct ceph_mds_session *s = cap->session;
+ 	struct ceph_client *cl = s->s_mdsc->fsc->client;
+-	static u8 skip_counter;
  
-+	if (ceph_caps_issued_mask_fast(ci, mask)) {
-+		ceph_update_cap_hit(&ceph_inode_to_fs_client(&ci->netfs.inode)->mdsc->metric);
-+		return 1;
-+	}
-+
- 	spin_lock(&ci->i_ceph_lock);
- 	r = __ceph_caps_issued_mask_metric(ci, mask, touch);
- 	spin_unlock(&ci->i_ceph_lock);
-@@ -1081,11 +1157,13 @@ int ceph_caps_issued_mask_metric(struct ceph_inode_info *ci, int mask,
- bool ceph_caps_issued_mask_hit(struct ceph_inode_info *ci, int mask)
- {
- 	struct ceph_fs_client *fsc = ceph_inode_to_fs_client(&ci->netfs.inode);
--	bool hit;
-+	bool hit = ceph_caps_issued_mask_fast(ci, mask);
- 
--	spin_lock(&ci->i_ceph_lock);
--	hit = __ceph_caps_issued_mask(ci, mask, 1);
--	spin_unlock(&ci->i_ceph_lock);
-+	if (!hit) {
-+		spin_lock(&ci->i_ceph_lock);
-+		hit = __ceph_caps_issued_mask(ci, mask, 1);
-+		spin_unlock(&ci->i_ceph_lock);
-+	}
- 	if (hit)
- 		ceph_update_cap_hit(&fsc->mdsc->metric);
- 	return hit;
-@@ -1338,14 +1416,8 @@ int __ceph_caps_mds_wanted(struct ceph_inode_info *ci, bool check)
- 
- int ceph_is_any_caps(struct inode *inode)
- {
--	struct ceph_inode_info *ci = ceph_inode(inode);
--	int ret;
--
--	spin_lock(&ci->i_ceph_lock);
--	ret = __ceph_is_any_real_caps(ci);
--	spin_unlock(&ci->i_ceph_lock);
--
--	return ret;
-+	/* only a snapshot, with or without i_ceph_lock */
-+	return !!READ_ONCE(ceph_inode(inode)->i_caps.rb_node);
- }
- 
- /*
-@@ -1377,8 +1449,10 @@ static void __ceph_remove_cap(struct ceph_inode_info *ci, struct ceph_cap *cap,
- 
- 	/* remove from inode's cap rbtree, and clear auth cap */
- 	rb_erase(&cap->ci_node, &ci->i_caps);
--	if (ci->i_auth_cap == cap)
-+	if (ci->i_auth_cap == cap) {
- 		ci->i_auth_cap = NULL;
-+		__ceph_publish_auth_cap(ci);
-+	}
- 
- 	/* remove from session list */
- 	spin_lock(&session->s_cap_lock);
-@@ -1649,6 +1723,7 @@ static void __prep_cap(struct cap_msg_args *arg, struct ceph_inode_info *ci,
- 	clear_bit(CEPH_I_FLUSH_BIT, &ci->i_ceph_flags);
- 
- 	cap->issued &= retain;  /* drop bits we don't want */
-+	__ceph_publish_auth_cap(ci);
- 	/*
- 	 * Wake up any waiters on wanted -> needed transition. This is due to
- 	 * the weird transition from buffered to sync IO... we need to flush
-@@ -4224,6 +4299,7 @@ static void handle_cap_grant(struct inode *inode,
- 		wake = true;
- 	}
- 	BUG_ON(cap->issued & ~cap->implemented);
-+	__ceph_publish_auth_cap(ci);
- 
- 	/* don't let check_caps skip sending a response to MDS for revoke msgs */
- 	if (le32_to_cpu(grant->op) == CEPH_CAP_OP_REVOKE) {
-@@ -4643,6 +4719,7 @@ static void handle_cap_export(struct inode *inode, struct ceph_mds_caps *ex,
- 				ci->i_auth_cap = tcap;
- 				change_auth_cap_ses(ci, tcap->session);
- 			}
-+			__ceph_publish_auth_cap(ci);
- 		}
- 		ceph_remove_cap(mdsc, cap, ci, false);
- 		goto out_unlock;
-@@ -4652,6 +4729,7 @@ static void handle_cap_export(struct inode *inode, struct ceph_mds_caps *ex,
- 		tcap = new_cap;
- 		ceph_add_cap(inode, tsession, t_cap_id, issued, 0,
- 			     t_issue_seq - 1, t_mseq, (u64)-1, flag, &new_cap);
-+		__ceph_publish_auth_cap(ci);
- 
- 		if (!list_empty(&ci->i_cap_flush_list) &&
- 		    ci->i_auth_cap == tcap) {
-@@ -4808,6 +4886,11 @@ static void handle_cap_import(struct ceph_mds_client *mdsc,
- 
- 	ceph_add_cap(inode, session, cap_id, caps, wanted, seq, mseq,
- 		     realmino, CEPH_CAP_FLAG_AUTH, &new_cap);
-+	/*
-+	 * The inode does not have the attributes that came with these caps
-+	 * yet.  handle_cap_grant() sets them, and then publishes the caps.
-+	 */
-+	__set_published_auth_cap(ci, NULL, 0, 0);
- 
- 	ocap = peer >= 0 ? __get_cap_for_mds(ci, peer) : NULL;
- 	if (ocap && ocap->cap_id == p_cap_id) {
-@@ -5561,6 +5644,7 @@ int ceph_encode_inode_release(void **p, struct inode *inode,
- 
- 				cap->issued &= ~drop;
- 				cap->implemented &= ~drop;
-+				__ceph_publish_auth_cap(ci);
- 				cap->mds_wanted = wanted;
- 				if (cap == ci->i_auth_cap &&
- 				    !(wanted & CEPH_CAP_ANY_FILE_WR))
-diff --git a/fs/ceph/inode.c b/fs/ceph/inode.c
-index 4f6592659dfe..c15612eef2c4 100644
---- a/fs/ceph/inode.c
-+++ b/fs/ceph/inode.c
-@@ -673,6 +673,10 @@ struct inode *ceph_alloc_inode(struct super_block *sb)
- 
- 	ci->i_caps = RB_ROOT;
- 	ci->i_auth_cap = NULL;
-+	seqcount_spinlock_init(&ci->i_auth_seq, &ci->i_ceph_lock);
-+	ci->i_auth_issued = 0;
-+	ci->i_auth_gen = 0;
-+	ci->i_auth_session = NULL;
- 	ci->i_dirty_caps = 0;
- 	ci->i_flushing_caps = 0;
- 	INIT_LIST_HEAD(&ci->i_dirty_item);
-@@ -1433,6 +1437,7 @@ int ceph_fill_inode(struct inode *inode, struct folio *locked_folio,
- 					atomic64_read(&ci->i_ordered_count));
- 			}
- 
-+			__ceph_publish_auth_cap(ci);
- 			wake = true;
- 		} else {
- 			doutc(cl, " %p got snap_caps %s\n", inode,
-diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-index 48a73ec97446..6b9af9f29e7a 100644
---- a/fs/ceph/mds_client.c
-+++ b/fs/ceph/mds_client.c
-@@ -1067,7 +1067,7 @@ void ceph_put_mds_session(struct ceph_mds_session *s)
- 			ceph_auth_destroy_authorizer(s->s_auth.authorizer);
- 		WARN_ON(mutex_is_locked(&s->s_mutex));
- 		xa_destroy(&s->s_delegated_inos);
--		kfree(s);
-+		kfree_rcu(s, s_rcu);	/* i_auth_session */
- 	}
- }
- 
-@@ -2138,8 +2138,10 @@ static int wake_up_session_cb(struct inode *inode, int mds, void *arg)
- 		spin_lock(&ci->i_ceph_lock);
- 		cap = __get_cap_for_mds(ci, mds);
- 		/* mds did not re-issue stale cap */
--		if (cap && cap->cap_gen < atomic_read(&cap->session->s_cap_gen))
-+		if (cap && cap->cap_gen < atomic_read(&cap->session->s_cap_gen)) {
- 			cap->issued = cap->implemented = CEPH_CAP_PIN;
-+			__ceph_publish_auth_cap(ci);
-+		}
- 		/*
- 		 * A revocation that ceph_check_caps() put off while the cap
- 		 * was stale (its cache was not invalidated then) is not
-@@ -3921,6 +3923,7 @@ static void __do_request(struct ceph_mds_client *mdsc,
- 			spin_unlock(&session->s_cap_lock);
- 
- 			change_auth_cap_ses(ci, session);
-+			__ceph_publish_auth_cap(ci);
- 		}
- 		spin_unlock(&ci->i_ceph_lock);
- 	}
-@@ -5139,6 +5142,7 @@ static int reconnect_caps_cb(struct inode *inode, int mds, void *arg)
- 		}
- 		cap->issued &= ~CEPH_CAP_ANY_DIR_OPS;
- 	}
-+	__ceph_publish_auth_cap(ci);
- 
- 	if (recon_state->msg_version >= 2) {
- 		rec.v2.cap_id = cpu_to_le64(cap->cap_id);
-diff --git a/fs/ceph/mds_client.h b/fs/ceph/mds_client.h
-index ee9ed23246b6..feea9376a034 100644
---- a/fs/ceph/mds_client.h
-+++ b/fs/ceph/mds_client.h
-@@ -276,8 +276,11 @@ struct ceph_mds_session {
- 	atomic_t          s_cap_gen;  /* inc each time we get mds stale msg */
- 	unsigned long     s_cap_ttl;  /* when session caps expire. protected by s_mutex */
- 
--	/* protected by s_cap_lock */
--	spinlock_t        s_cap_lock;
-+	/*
-+	 * Protected by s_cap_lock.  On another line than s_cap_gen and
-+	 * s_cap_ttl, which every check of a cap reads.
-+	 */
-+	spinlock_t        s_cap_lock ____cacheline_aligned_in_smp;
- 	refcount_t        s_ref;
- 	struct list_head  s_caps;     /* all caps issued by this session */
- 	struct ceph_cap  *s_cap_iterator;
-@@ -301,6 +304,7 @@ struct ceph_mds_session {
- 	struct list_head  s_unsafe;   /* unsafe requests */
- 	struct xarray	  s_delegated_inos;
- 	atomic_t	  s_num_deleg_inos;
-+	struct rcu_head	  s_rcu;
- };
- 
- /*
-diff --git a/fs/ceph/super.h b/fs/ceph/super.h
-index 266dadaa200e..abffa1caf799 100644
---- a/fs/ceph/super.h
-+++ b/fs/ceph/super.h
-@@ -455,6 +455,16 @@ struct ceph_inode_info {
- 	 * s_mutex. */
- 	struct rb_root i_caps;           /* cap list */
- 	struct ceph_cap *i_auth_cap;     /* authoritative cap, if any */
-+
-+	/*
-+	 * What ceph_caps_issued_mask_fast() needs to know of i_auth_cap.
-+	 * Changed by __ceph_publish_auth_cap() under i_ceph_lock.
-+	 */
-+	seqcount_spinlock_t i_auth_seq;
-+	int i_auth_issued;
-+	u32 i_auth_gen;
-+	struct ceph_mds_session *i_auth_session;	/* RCU, no reference */
-+
- 	unsigned i_dirty_caps, i_flushing_caps;     /* mask of dirtied fields */
- 
- 	/*
-@@ -907,6 +917,8 @@ struct ceph_file_info;
- extern void ceph_stride_readahead(struct file *filp, struct ceph_file_info *fi,
- 				  loff_t pos, size_t len);
- extern int __ceph_caps_issued_mask(struct ceph_inode_info *ci, int mask, int t);
-+bool ceph_caps_issued_mask_fast(struct ceph_inode_info *ci, int mask);
-+void __ceph_publish_auth_cap(struct ceph_inode_info *ci);
- extern int __ceph_caps_issued_mask_metric(struct ceph_inode_info *ci, int mask,
- 					  int t);
- extern int __ceph_caps_issued_other(struct ceph_inode_info *ci,
+-	if (data_race(++skip_counter))
++	if (this_cpu_inc_return(ceph_touch_skip))
+ 		/* skip this call most of the time to reduce lock
+ 		 * contention; the LRU list is still accurate enough
+ 		 * for ceph_trim_caps()
 
 -- 
 2.53.0
