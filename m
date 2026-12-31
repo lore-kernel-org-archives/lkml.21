@@ -1,60 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.25
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798728748;
-	b=rdCWdrLXalBQ7G7f1SCCveAJ+dONPb6nbpGe04fIvYi/tZYpCAM1o9zgH5GQQ4AsEViT
-	 Rrk4czofk7cQcDTB5uFnZM7KjV1XUczq4FnZRLKSzVIIGYn2KCbDgohAuZQQWbckWUaql
-	 Ba43oYNjUspPefCrTl6gFxhWwfLeZope93quMFqMNZv2hjzNKCkQVECo687TIpuaCFiyK
-	 wAEkjhv63HoWR0vNpz9jGosHAq/XnaCCjmvF6cLBccEpeyN6jP4DGLS/zmuyTqdm9ejYv
-	 SNMuQY09bknXpWTdjxLSSJEUfUFiEHuQsl6SfXeoy9gMVLn7uMfIr2FlpWtuT54OSwQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798728748;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=B17e+zEJBlZzoF3kAM+itXKLBr7Y/ZZSVwGWhD/8IL4=;
-	b=Shdg3rJrT9wBrvdqutOUPnlJgBWLl3tf58pyQmfYPnObJe71sb8Xfn2u9CUQzgQI3b++
-	 QqYsd0BRcTkeJuNfs4gfd29ZOfhntbbp9G5dAIru/kPYi8582ah/rZF2CfASgfGk+puQK
-	 qFOdccl6umuJ4HQ3FlkmYs4ORoscjMMwDWgOTttkGu7d561TNXmJAuuPx1vGmzsidsW7N
-	 xpLbKMUpVJYvzlyJSBR0PBiY5ToBO2CR6kFLzP57cu2Si7MicYBRI1yTQvcqaWNoHEMb9
-	 oWWNp3y0rfiXMY0hiVhZvhCaE7d6UUNrgzaWXb5HNLo9PQJx2J0zX0sh1+DZrKDPRiQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=wb4slkruhzajraxt7ghztvx4ni.protonmail2 header.b=hnc9hihS;
-	arc=none smtp.remote-ip=185.70.43.25
-Received: from mail-4325.protonmail.ch (mail-4325.protonmail.ch [185.70.43.25])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798728752;
+	b=kvSCI/Jd0+ay2MlYrK85pMJExP66s7t9o5HoPspnjNrS4o6SmsY7EX+isnEDRj9cMxUi
+	 k9ZSKYKGiDRCcXHT/C9H9URxEEvtDEogbooXkcvBwm6vrbiP2/KQLZV4G5ZjtnEKGdGmh
+	 M4mWBB3/TZv/BsbzM2638KbTm0JDgZj3P63zEc9pKFP3dDJl7WvozeOxVra9s2yTFOKY5
+	 Oi1tqRbHYJ5X8GZpHN1ETx3iPAONMUBjGBc2l7s8OCthGy10Dow1fBe6auQyC6wChHf3t
+	 t+8QLUJwPQokU7yWW4nZGxac+IKtCn9h4hV9F/IaqR+wzlfULTCzEN1hKgFwXdMjJXQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798728752;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=85UxgWozvLoE0Q14Zg84qp0tcJLcq7cgSyv2X0gtIV4=;
+	b=NbZYolRsajYtxn6CwU0tBiGHtJfxpe5y1/MgFPMg+N5LCc6ZHme2wzJcemt7cwSTclRl
+	 KJoTI/VlLrS7euQQdDkZYA53lcMbNH4mwAYPPH56Iix8wNVdhgcg6RggPvHoGVtO/1MBt
+	 mdpDRkab8NIegzWo+McLyBEoW/PjSGKAFOsvTxAPEa4GaDB4mx92YzBCfq8ueM3lpbmUY
+	 LRJrUhCwCpKKYDYC+g8e9MAUNUmVUXP329ZO4DYF++CpFv4N8GqnROuN+nRdNhPlAnwuI
+	 ptjpfg5EcnRquwnYyNufeXHwGTxaSCqJ6dApZxRhVEE7UMY3ipgnizPneSwqegfPx/Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuYj+Zn9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53700606A68F;
+	Thu, 31 Dec 2026 14:52:32 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuYj+Zn9
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798728752;
+	b=eecixVuaRpvJEmFjnRjoMzaOVkD0skXWIbYp0OMWvnulzsC+OZBlUgYAgvr1O7Hu/gNj
+	 fQZJTFzEgm1Eib82KuHMx7892mGe0TXzdJdX3CSEa38+r6hB333IxermCwUnXlmO0tXDM
+	 M+WAdcOjrpMhH3LBYT+cSBM4wJgN+BMB3BjSQKwUbKdoKe9Un9lccRWllTqTLftSSSyPx
+	 S8y47V4078oMHMD4U0tbrXuQvxFeiG2oj1kdrDiVqz4Bh+/x21+HG6wrs+/McEHYGPPjH
+	 f3MjRVCQ1IRb2ppwKZHlonvBBwkv+COpW+a5s/gXeuZjw7AYa0M73jO7GRLssietMag==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798728752;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=85UxgWozvLoE0Q14Zg84qp0tcJLcq7cgSyv2X0gtIV4=;
+	b=U/50gAGJflF5FIuY1y17SxbHhpbu3fOusjMmJFYkVOLmd7tUr9TI9jGtde9i2sWr/M1I
+	 cpiL9pXEARMDiXfaDM1pkpLM9m07LApp3zt93BTZzTA1WcOrd2WhntrcAnumoxAUOBs/3
+	 0WddVdg2WEQrvi1QeSayMkTcm6LXAKDVKROru2+hNvESUJeU0RaZTpl26KYrCdtrbQYXQ
+	 +zZlrQiMkV6gF5HITOn9m8D/Eb6dIIP1QhurNCXB36l/0LBmkPlE4JGcuCPa6EAm4X7Li
+	 1+gE4/c0pkuAHEBy8WUwRJBwTKZeeZzHU1/UcCMrlhhR/TRFXARgiAL9cflS2ZnYDkQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F36606A31F;
-	Thu, 31 Dec 2026 14:52:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0F36606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=wb4slkruhzajraxt7ghztvx4ni.protonmail2 header.b=hnc9hihS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=wb4slkruhzajraxt7ghztvx4ni.protonmail2; t=1798728745;
-	x=1798987945; bh=B17e+zEJBlZzoF3kAM+itXKLBr7Y/ZZSVwGWhD/8IL4=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=hnc9hihSb+kfq24WQ1VuFVkdF14GVWzAs/IttPo2WLona4YOWq9yubPC7CWYnnR2p
-	 C2FjLNDffrUBBcSNLTQe++qG9jd8QyHD8pzIfSFjsECtpNra1FtD4+MV54HlqoKhn4
-	 9qeQ2AG1X4f6TZ+5LeqjR65KL337SU2+B1nHY6y6dzAP35s1ARothvS07+x8O5k3+H
-	 y1e7KICehCYFqzAfTLfqxtkadf/zuyVFo266+SchV0bpLVP20kgQBFakzyseVQHbPG
-	 9yMPvFsGHWpeM6LEckw1wrNZYkv+vxFe6OKVNurK9OX8KFGgiHmpzMmUfLsNC61kwW
-	 sgsSRXuzAiJJg==
-Date: Thu, 31 Dec 2026 14:52:18 +0000
-To: Ivan Bush <zzallirog@gmail.com>
-From: 24bit192khz <24bit192khz@proton.me>
-Cc: Yu Kuai <yukuai@fygo.io>, Jens Axboe <axboe@kernel.dk>, Tejun Heo <tj@kernel.org>, Josef Bacik <josef@bacik.io>, Zheng Qixing <zhengqixing@huawei.com>, linux-block@vger.kernel.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] block, bfq: fix null pointer dereference in bfq_end_wr_async()
-Message-ID: <f31293bc-1909-4b8f-b29b-c10e6a2c247a@proton.me>
-In-Reply-To: <20261223-bfq-end-wr-null-v2-1-4f490fb279d6@gmail.com>
-References: <20261223-bfq-end-wr-null-v2-1-4f490fb279d6@gmail.com>
-Feedback-ID: 209992423:user:proton
-X-Pm-Message-ID: 4094f222a04d38add7832be68052f07fc6d192b3
+	by smtp.kernel.org (Postfix) with ESMTPS id A57641F000DE;
+	Thu, 31 Dec 2026 14:52:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798728752;
+	bh=85UxgWozvLoE0Q14Zg84qp0tcJLcq7cgSyv2X0gtIV4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=OuYj+Zn9zu8sR8joM29mq4ZgVruGx79B8S4vOw9EV3k85ueYaM6T8dQiq2K3Y29nx
+	 GmkhhSu+FvEiOCF7XQjC+UsjRf3xQs0tcIkYYHyG7dtdmn/JwLnIXdP7O0GvWyU3k0
+	 l+rdecxh3U083SQGS11I/geuAIx08rs/r4N/hanDfAfxypoXL/AOKLuHTvWRrHifBP
+	 LUbErKB5BEfnDK3O0XfN3oxIV35TDb5OdNJ8HNkibytW0mhWLcXWPct+k1qfGLNzVQ
+	 rAkcGMkeKEGL7QzKKCgdNbTNB+VTP9YL5WiD+xBXIV+D3cnsyaHe+cbX0h+NalH2vL
+	 sf0wj39J7RHdw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 339FB58EF8;
+	Thu, 31 Dec 2026 14:52:31 +0000 (UTC)
+From: Soheyb Boulaa via B4 Relay <devnull+commits.soheyb.dev@kernel.org>
+Date: Thu, 31 Dec 2026 15:52:27 +0100
+Subject: [PATCH v4 2/3] phy: exynos5-usbdrd: return the Exynos2200
+ high-speed phy init error
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,54 +83,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261231-phy-exynos2200-init-v4-2-c70b649173f1@soheyb.dev>
+References: <20261231-phy-exynos2200-init-v4-0-c70b649173f1@soheyb.dev>
+In-Reply-To: <20261231-phy-exynos2200-init-v4-0-c70b649173f1@soheyb.dev>
+To: Vinod Koul <vkoul@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, 
+ Ivaylo Ivanov <ivo.ivanov.ivanov1@gmail.com>, linux-phy@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Soheyb Boulaa <commits@soheyb.dev>, 
+ Sashiko <sashiko-bot@kernel.org>, 
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2093; i=commits@soheyb.dev;
+ h=from:subject:message-id;
+ bh=evd97yGNhrBLndep+Nhfu2KHblhwavVED9osb5AYeC4=;
+ b=owGbwMvMwCVm2Sc2W/aqVjjjabUkhmyzHN1rundFvZl7rZ5NKOhMPMPCZnpsUugB1d4TqgtlT
+ Kv980w7SlkYxLgYZMUUWVQ7D8kva2Od0hTSIgMzh5UJZAgDF6cATORCEMN/V7MYB92eG3diN7N+
+ m+pw/6vSCeN4j89zPynudn/IcMHnAMMv5t0MN/+uyOD6NDest33WLjnRabLsgWnsciLZQjc5dyp
+ zAQA=
+X-Developer-Key: i=commits@soheyb.dev; a=openpgp;
+ fpr=2589C21FA68605948254841C398E169B1DD52A57
+X-Endpoint-Received: by B4 Relay for commits@soheyb.dev/default with
+ auth_id=2064
+X-Original-From: Soheyb Boulaa <commits@soheyb.dev>
+Reply-To: commits@soheyb.dev
+Content-Transfer-Encoding: 7bit
 
-On Wed, 23 Dec 2026 10:26:40 +0200, Ivan Bush wrote:
-> Writing 0 to the low_latency attribute of bfq oopses if the queue was
-> switched to bfq while a removed cgroup had bios in flight, and these
-> bios are still not done:
+From: Soheyb Boulaa <commits@soheyb.dev>
 
-This happened to me on a real server, without trying to trigger it, so
-it is not only a theoretical case. The server runs Proxmox VE with
-kernel 7.0.14-36-pve, which carries a backport of 5e9220389920, and many
-containers. I switched a busy disk from mq-deadline to bfq and wrote 0
-to low_latency right after that:
+exynos2200_usbdrd_utmi_init() ignores the result of phy_init() on the
+high-speed phy and returns 0. When the high-speed phy fails to
+initialize, the UTMI phy thus counts as initialized, and the controller
+goes on with a high-speed phy that is not set up.
 
-  CR2: 0000000000000160
-  Call Trace:
-   <TASK>
-   bfq_end_wr_async+0x41/0x80 [bfq]
-   bfq_low_latency_store+0x1a9/0x1c0 [bfq]
-   elv_attr_store+0x85/0xa0
-   sysfs_kf_write+0x72/0x90
-   kernfs_fop_write_iter+0x153/0x200
-   vfs_write+0x274/0x490
-   ksys_write+0x6f/0xf0
+Return the result of phy_init(), so that a failed init of the
+high-speed phy fails the init of the UTMI phy, and power the UTMI phy
+down in that case, as when the clocks fail to enable. The clocks go off
+on both paths, so the result is checked after they are disabled.
 
-It was not the disk with the root file system, but the whole machine
-still hung and had to be reset.
+The next patch, which exits the high-speed phy with the UTMI phy, relies
+on the result: an exit after a failed init would otherwise take the init
+count of the high-speed phy below zero.
 
-I then reproduced it in a QEMU guest (2 CPUs, null_blk) in a slightly
-different way: a task in the child cgroup submits O_DIRECT AIO reads
-that the io.max of the parent holds back, and moves to the root cgroup.
-The child cgroup is removed, the disk is switched to bfq and 0 is
-written to low_latency.
+Fixes: cc52a697f87e ("phy: exynos5-usbdrd: support Exynos USBDRD 3.2 4nm controller")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/linux-phy/sashiko-outbox-205724@kernel.org/
+Signed-off-by: Soheyb Boulaa <commits@soheyb.dev>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+---
+ drivers/phy/samsung/phy-exynos5-usbdrd.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
- - 7.0.14-37-pve: oopses, same trace as on the server
- - 7.4 without the patch: oopses in 2 boots out of 2
- - 7.4 with the patch: 3 boots with 3 rounds each pass, no warnings with
-   PROVE_LOCKING and DEBUG_ATOMIC_SLEEP, all held back reads complete
- - control, the cgroup is not removed: 3 rounds pass on 7.0.14-37-pve
-   and on 7.4 without the patch
+diff --git a/drivers/phy/samsung/phy-exynos5-usbdrd.c b/drivers/phy/samsung/phy-exynos5-usbdrd.c
+index 647bf3fe1..2efe21811 100644
+--- a/drivers/phy/samsung/phy-exynos5-usbdrd.c
++++ b/drivers/phy/samsung/phy-exynos5-usbdrd.c
+@@ -1370,9 +1370,7 @@ static const struct phy_ops exynos7870_usbdrd_phy_ops = {
+ static int exynos2200_usbdrd_utmi_init(struct exynos5_usbdrd_phy *phy_drd)
+ {
+ 	/* Configure non-Samsung IP PHY, responsible for UTMI */
+-	phy_init(phy_drd->hs_phy);
+-
+-	return 0;
++	return phy_init(phy_drd->hs_phy);
+ }
+ 
+ static void exynos2200_usbdrd_link_init(struct exynos5_usbdrd_phy *phy_drd)
+@@ -1476,7 +1474,10 @@ static int exynos2200_usbdrd_phy_init(struct phy *phy)
+ 
+ 	clk_bulk_disable_unprepare(phy_drd->drv_data->n_clks, phy_drd->clks);
+ 
+-	return ret;
++	if (ret)
++		goto power_down;
++
++	return 0;
+ 
+ power_down:
+ 	exynos5_usbdrd_phy_isol(inst, true);
 
-So the patch fixes it for me. I can send the reproducer (one small C
-file that runs as init of the guest) if it is useful, for example for
-blktests.
+-- 
+2.56.1
 
-I write under a nickname, so I leave out a Tested-by tag. An AI
-assistant helped with the test and with this mail.
-
-Thanks for the fix,
-24bit
 
