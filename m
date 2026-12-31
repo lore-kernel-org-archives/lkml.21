@@ -1,122 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798704351;
-	b=i9+0esEpDfKyGwqUcFHvcFB5GIZz7AeJSpTSrqs3ba31EtmorN0dwT2WmWgB8EkR7075
-	 96BfHczPg8O/TU51Bq/DJTUq3nullxSiWynYA6+4uYKY7yMF3YVRaZF5h2Jh6aWCG9ZF3
-	 ZowM8zENTh0GrUJHNbHDPvNcqUzBsH6vf+q8qzEVK7siIwbheTDv+gKdh1ek9SNqU3ddQ
-	 1z32c7SMbs30ZGQm55/Kx5wC27Pn87IW5Y6CcjOZE1bwA7oQcemVLdzsgmEFZCg+kOTBQ
-	 34dh6f7hl/0hxKygiPXyE3i0hfGsBE5mwpbt8eTyiVPGl3veR0h66+XKNOrIAn+uOTA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798704351;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=thAKtyLJ1xt1cn3EYJQEgEGx0Mj3/yhi3v6hZrT+a9I=;
-	b=jWTr4fQfO8GhObZJBbTHsafHdW8D7ZKdyPl2QBRVTTls1BZOgHpezRkwMfre+2qJfcgz
-	 Ygks372FoDXws0/SYmi6YkbhF2psF1t8W48A7ZToQQ4mtHqiznmuKC5WPgpjHGx/GUfYD
-	 7j9qgqnCQGc8pbBZlV9ww16HdEJSg0xqcGe/iIK+ih0Amo8yWDUZ2i2fsBAOsytOt440m
-	 lr+VrvPVvtuRPXJUFydmLk3qbGsriPH71EHEOnMvhhmqxkX7ae5FSXC+Ja73EvTv+fblh
-	 cJeelReYanDsPwxkKKpo9hc0733G0RrrGdvSi6wZEIw8Jed4PGXaVwFt5TDBC5Q0WNg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RKLaIxXs;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VvJngueU;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798704360;
+	b=QR1cIbiyUiX+SoPv+efuNZQiu72lqLuEp+lS2njezkfq0u4TRxqG/JGjTA6UdN+DKHUH
+	 2LIzNll67kIB8gATG41SB4nbQ+qSObc9jBEWnviK9y05lIrkjU3DQy2710tgj5zX+950/
+	 e99753GBLCaURrmGgI9/0LyXpdWNSFkBNWgxcH57R9Un40bYmUj4UbjqUjB+ZinOK0Pew
+	 W4ts2pQk3qpOqa/6ib7/WeBTtITEgkNzsXgdKtc04EW8HWaxjqe1+3Yz+czKeyXGjbebX
+	 lF0VC+Mk6AovNqK9sDt0uBAAMZd72555UlbziWuJXTDL8DUKR3uBX6hA3x98T4fRSew==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798704360;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Uq9Cf5asV3ioBB/0l0/P5f4WAZ8C1A4q2gJpp2k0sNU=;
+	b=ePeTvVIwv5iXUoTfsC4HubfNYXjEBNLM8LCUChg62fzianQVbnUFhSNWd91NAnpwJXOI
+	 3G9slqUkBmB0JvtD1hizGiBiCcFAX+uUxmpN2mayRpfLVmDqWjyhzV0bLh53bwx+h36tf
+	 aAMEq6zbwlxYjCFAeVItGlPg8sSeoNoJKdySpUOLWf1P1HdYe7XuFRQKyA1THNtDGOUQg
+	 gio5rroS2rLbHFQLsTV9KeMjfBVzAxstW7U544a2ITMjHmF5WEc5oUB0HnpJNDYtwQLLr
+	 Yus7Sb14Tudf2r2EG+CmVMLfyTSnmMcUEwjTIfwwZjdl8y6Ga2XLpNNn636F2Z0mzUg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=u1exKNGJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.50
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011050.outbound.protection.outlook.com [40.93.194.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0C45606A684
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 08:05:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0C45606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E54D4606A31F;
+	Thu, 31 Dec 2026 08:05:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E54D4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RKLaIxXs;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VvJngueU
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BV5uDb02139505
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 08:05:49 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=thAKtyLJ1xt
-	1cn3EYJQEgEGx0Mj3/yhi3v6hZrT+a9I=; b=RKLaIxXsDP0/Zr0YYzwCqIAAvv8
-	fBfdTWHW/zIhYjvbYlo6TVsBAvsGPRrX4E6CB7zi5bMMuRGmu751KpaChokUIwPJ
-	XjCRJxH8Dr8nBU0lgx9fp4xIKDIj/zNcjDXFfMvfwBZ9XN+TxbM0RHiTtgKwS0Wc
-	wMnkGW/307jk+eoVvVGu3PQPQ7rVh8unwgh9d7968KNV6pIKpX7N5AhQ2wiufc6f
-	lXndOeTeF1VjpBe2eCHycUAaAVGqoM/nYY2LGIeamIUOGcWVqzbbt1iKuKbGhR6a
-	BOUyDM9ZPWdTGBQGJvuSu3KTmXvuRLzf1YtWA5v+vnbnEBfPDV4AmlOVNCw==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jwcjqruxy-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 08:05:49 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3bc6cd56a05so4734650a91.2
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 00:05:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798704348; x=1799309148; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=thAKtyLJ1xt1cn3EYJQEgEGx0Mj3/yhi3v6hZrT+a9I=;
-        b=VvJngueUk2q0wJesJ47kYzQsh7vp0I781Em0y1tGxoJuTOEzxfRevj/+AEu6kvPIuM
-         4f39IdNzYICYrw2AXWXw4l5dw+/BAwVR+WL0VZH/VrbBDAgfkMTdpbmbB0UsmseNIKb9
-         MFeyfzTvaRGNNSDMBDmdmdSya2bsT7gA4qhsnUY4mTKZXT3xTatmm9HFyV2yfRl2klaT
-         a8MN6JoHcJUNmoZsUSQqVq1YZIYCG7c1pL+qiXPwuFDnDDoSrBnaOqBvzj6fYo+bfXKG
-         YTG9CyONe3AagfsFIsyX0kJfXx2CVLLj1dBbYG9F8gWuqVKAfqIEeZHR5pil/+jb/HJ/
-         Mvyw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798704348; x=1799309148;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=thAKtyLJ1xt1cn3EYJQEgEGx0Mj3/yhi3v6hZrT+a9I=;
-        b=iUEV77shpKH9d+THbCvp3O7w3ObD7qLyBA5ZQoz7sACcf8ZtGHd2OrBwbC9EzVJ15R
-         ZY5z1goGlCcs+O0ahEpwDAbAQ0XICsR8UAr0rEKKCyXjohezwHJu/dqWKabb5yLNzsHe
-         Tsrx1XQxSlRTfhyvthfyTj8m2DFzhwMDDaZ2ixtAGlhHntYgX7m2DHMpt76KQTXwHDRe
-         sd7FNDwkVg9KFI//d+eiX32t21O/ieCzoTu8oBwpTPv8mQ6W5wnhxBqYpNqXTujY5jrs
-         /Zquesc4NwUMA7K5plIrB+KsyL1o4N5itZ6RphQPHTemXabGZLtllha1yK+06dgae/No
-         PgQw==
-X-Forwarded-Encrypted: i=1; AL+hErEQU1TPkFE68gHPFwiEEkjeJRWxw1c7lXa6yVE4cjK0woIPkqFFDcmdFD3xvRnkE8rokRdiFHRrBjR+oRY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHrGcBuJ0aIW6StfUn70HmMW4LTicgkuwwykb4tf/9EgkOu9rfP
-	EGU9/zhcncbucQWRD+zEWuZnp6gq+JmawU36SFrtjp50HVBveFcEfwvAuvf8kR3d+KAziDPdBfI
-	0w1de7s8Zj9dUKFlEkOThe61FPXIyLZf9NvuvmoSg1SIK6+mYJeDv1VSC757pkja6m5I=
-X-Gm-Gg: AZFdTZdmVw8VS6YqUkHRo/INt1PDIpQIXEhN7Gm8zVPNi4P4wtMXqHd0/o3Vc+Ky/VY
-	YepCPwVTghABWRzL/ijReMM76kZmcDydJAlXRzkMMwsql5eq/+I4Gt4t/C9CDZc022gQnTnRNBx
-	0a27RJyuojfuGRI/HozJyktpztQR5AGv5O/SMVLXi/gyZOUHdAKYNcQn2JerGzIRPPHV9/Byb0O
-	s+WRnv9Ty5jCbmUmCGENc97V+u4fpXTYXcL0ItHz9o7/QzN1mDuaI7WPvMl/blxr5kYI98UPLxP
-	rFHfs0cZdxAwQUUNp4O3y7GzYBpRDHHC2xBu/3iGzhohbMIhR/V1MojmxlsRMm+ZtwK0My3I9+3
-	ARKyWh5kiG4AK7/FFlEBomrnNeTTWfQY4WO5W3/5kiciCyR//SqsuAL5xx0+tj/HxdeuRPLPwEZ
-	RUNFTATMa2RiyxT2kXu88=
-X-Received: by 2002:a17:90b:5550:b0:3bc:20b:323b with SMTP id 98e67ed59e1d1-3bc020b3384mr18324296a91.23.1798704348211;
-        Thu, 31 Dec 2026 00:05:48 -0800 (PST)
-X-Received: by 2002:a17:90b:5550:b0:3bc:20b:323b with SMTP id 98e67ed59e1d1-3bc020b3384mr18324277a91.23.1798704347679;
-        Thu, 31 Dec 2026 00:05:47 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y.qualcomm.com ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097e7bsm26437748b3a.4.2026.12.31.00.05.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 00:05:47 -0800 (PST)
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Bartosz Golaszewski <brgl@kernel.org>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
-        Ajay Kumar Nandam <ajay.nandam@oss.qualcomm.com>,
-        Gopi Chandra Sekhar Reddy Kanala <gopi.kanala@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org,
-        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Subject: [PATCH v3 3/3] pinctrl: qcom: lpass-lpi: Restore pin configuration after LPASS power collapse
-Date: Thu, 31 Dec 2026 16:05:20 +0800
-Message-ID: <20261231080520.2256719-4-shengchao.guo@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261231080520.2256719-1-shengchao.guo@oss.qualcomm.com>
-References: <20261231080520.2256719-1-shengchao.guo@oss.qualcomm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=u1exKNGJ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=aTBBA7Uep6DOvq8uRMNsJyZ1VcGIr9xQ2qFb73JcC5Md3gBjvGaCbu/eklvHRBQWfjA/iRCZ2nmF9E/3FnZebjR8D52pjGa7QWL8lKzBBioHYRdRnuV8GQUgG6rD2b7O8jDUX874oC8AjATZnD1LjGB0+wsfGS/D+WaPUlejaP2621lXmhdjHEXUquiXU5L2nnUYEx1YIaW25zbyMC/QuBgRk1ohk5C/R0NDunqlT0UPViGkhri4nZdNpIGKAl36/pzt/qbanedWrFxZwlKn2H1dLjEmTwpqm9zT6riezY5dHAUjy9t4Y+hZgFGyVMCUBr9D+G8ttkAOehMM1v6yKw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Uq9Cf5asV3ioBB/0l0/P5f4WAZ8C1A4q2gJpp2k0sNU=;
+ b=h5sFEfySRFJeCpzbfL/XCSIQ/xUvwVplDAsnQrxbjGz36//LN4JqkqAr9w14grgkUyUopTTXe0j5aVjUdMkGZsuHt1Wz5S5tCvyE6UR3j/INkIV6AUxkxMcw64DrB7TdARMv73VjIN4ZlO0dpnGJL2sv5Q37zBgHtnCBOLVIyfuKy2+XJoZ/GnGcodW1ueo6FqZTHDVw9E2AUSNH4a2Gd3vNIQtOD9VSIytAZ+drVMrYK7UD+DR68zYbGVuqbwCPRvhM6S36vtYymNryeBDKoDZ6YDw1/q//W6Zl1l5QPJeIqqPAtAsj7WP/0CZcNGoz7DysWxd411iw2ElVq1i2kA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Uq9Cf5asV3ioBB/0l0/P5f4WAZ8C1A4q2gJpp2k0sNU=;
+ b=u1exKNGJnvz2owrf7XoF4gKSXlT1XKu+nnzz1GeimvFj9kAPeYV83gJQJhUV3gXdcIwQSz4WgOFsYaEGCljw7Kt5I5kMxmqCDAWQdwzMZUqxJsapJO9djAYbx7F9V1+CONm6bDHqdRcEJ5ph9sjeic9rnhFfJGdswa3cCsRqMKo=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH0PR12MB8150.namprd12.prod.outlook.com (2603:10b6:510:293::21)
+ by SA1PR12MB6871.namprd12.prod.outlook.com (2603:10b6:806:25f::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.9; Thu, 31 Dec
+ 2026 08:05:55 +0000
+Received: from PH0PR12MB8150.namprd12.prod.outlook.com
+ ([fe80::ac8b:a9e9:c853:2e52]) by PH0PR12MB8150.namprd12.prod.outlook.com
+ ([fe80::ac8b:a9e9:c853:2e52%6]) with mapi id 15.21.0779.008; Thu, 31 Dec 2026
+ 08:05:55 +0000
+Message-ID: <032b7ee8-83c7-4629-862b-8c664c7cba79@amd.com>
+Date: Thu, 31 Dec 2026 13:35:37 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] KVM: x86: Re-evaluate pending NMIs when entering
+ SMM
+To: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>,
+ seanjc@google.com, pbonzini@redhat.com
+Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, tglx@kernel.org,
+ mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
+ hpa@zytor.com, shuah@kernel.org, linux-kselftest@vger.kernel.org,
+ mlevitsk@redhat.com, yosry@kernel.org, jmattson@google.com,
+ amirmohammadeftekhar@gmail.com
+References: <20261222114817.2449710-1-amirmohammad.eftekhar@cispa.de>
+ <20261222114817.2449710-2-amirmohammad.eftekhar@cispa.de>
+Content-Language: en-US
+From: "Shukla, Santosh" <santosh.shukla@amd.com>
+In-Reply-To: <20261222114817.2449710-2-amirmohammad.eftekhar@cispa.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MA5P287CA0116.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:1d0::8) To PH0PR12MB8150.namprd12.prod.outlook.com
+ (2603:10b6:510:293::21)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -126,496 +102,141 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: xSxl99AN-G3uF7fQVbykUIak1bwX4FUK
-X-Proofpoint-ORIG-GUID: xSxl99AN-G3uF7fQVbykUIak1bwX4FUK
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMxMDAzMSBTYWx0ZWRfX+pcFXJLAZdde
- 4toNoSntvjEvbAuNoadGXPY42iGDTzlTxPOc4DIgCKJfCp8Q7+zAauRYCGoheVpVxIRqGsN+BTE
- sP5RbdqhT0eygpDGiHEio+0Hh9RVZlk=
-X-Authority-Analysis: v=2.4 cv=QanzLcbv c=1 sm=1 tr=0 ts=6b360cdd cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22 a=EUspDBNiAAAA:8
- a=p_4j4v65j4RaC9jSUEAA:9 a=iS9zxrgQBfv6-_F4QbHw:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMxMDAzMSBTYWx0ZWRfX7yN9NMF9H0YC
- ZJz/ujScUoXNMrK/rEp4/nJAZ+/7ei+79qFpim76DWthWq2ZW7HdTJ3ifatFieQrcHGWG/sJ1Rd
- 9JlRh0sb1RvJLfFok1yG81oJv/dzZd2IkvNXWFJVjiuItZJULC9O4GbizLaxROZqs0k5Vqxud/s
- FLsxENNvY8WLJiLd1QDNSU7XzEA4Acc5oJgzQCzKdlf4PVMDQnZe0xfJkF+KDXnYfcr4gpWf0eb
- gdjDyyZO2hCEnkHUAsnj3vfmpbnc6AUL+7fxS9lzCMVy6ASrd53MovNwerXGU2Dx2f8kgZsnrWL
- Weordg0nkZPmwpklRwawTbIHri/scVHLVW7DYn6FXOZt9qyL9zW+3a6wCDcuA+jadc1ymJq8hOi
- yh0O9TWYnAueOMINQ0mxUCxA/mmvoIOQ3xIqmlUipNt21ypK+ZyyylYxB2NTOTv8Y9ul1wI6xAE
- ez8Lx+/vlBHTajHSLGg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-31_02,2026-12-30_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 malwarescore=0 lowpriorityscore=0 impostorscore=0 suspectscore=0
- bulkscore=0 adultscore=0 clxscore=1015 spamscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612310031
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH0PR12MB8150:EE_|SA1PR12MB6871:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5176f370-26c5-4acf-b2af-08df6714e527
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|261223233116899003|366016|23010399003|7416014|1800799024|56012099006|5023799004|11063799006|4143699003|261009223027099003|18002099003|22082099003|261102123227099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|261022075727099003|261022105027099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	ujGhw3Pz2Lstt29Y3FkAeLbiI+7jOL5ZH/dqrTQQqLxCkylVGtbj/CdTTy8seRirfyYZJFeaPeOgcu0izvXkSgMbcc1GA6Qpa2i5p7CMA7g7IZgzjlLAN2BKKQ6uZCKPcyDjtq/URVAaHk3D4LFLKsn5QI0Lr2P4bt06FQq/1C/FV0RG7zm55zuIuNy1zcAYUQvplgA7YlMuK+jCAlcp6zODdVpGP8vDFbp58O4OQFB7ldTniSXqVmwxcTCCIqSHV2ihy7gtFIszn7Z1S/dCafgJpUansilpCrM7QOd12sJs3ASr3LZ1WxOkDYtVSA4jZknDBPA8HjBDdrFBt4BXfoO0reR0qIEKlts8EVmhJ+hvAPEAOV/vi8bZDz9FLnjwJMa0XoYUVFmd8An3IEnSDd677Z6lA60Ze65YYWUDIHiZL3sjCG6SIKynKpmK4wFF+CDfyA3qZImfsdAebkcyF7B3NPYShsQQHzjNJzijHzFDeMTWTma0mosv4J97aO9t2cCSrK4/ZGX0YcOVg+u5oqOaJuttIDjIVn6KElyTcj2QiK6RZ7v7AGykIWqoezIhHoDd05DDvT3snG39CCeAaeyHhZS8VzGrxdsp/uLCQzmXPdq+A9yoaSUujdgITcuva8WaGviRg8fZNAerB1xGm1IwwWdfWW5hkTV2wE3aDm8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH0PR12MB8150.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(261223233116899003)(366016)(23010399003)(7416014)(1800799024)(56012099006)(5023799004)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(261102123227099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?MUl5UzBheEJKUlBxTmhtOG5mc1pyRGZPWk4wTGc4dk5kQnNXR3hjcHhBQ1BI?=
+ =?utf-8?B?YzMwem1sUlJjSWV3aXFuY1BLaitxQlQyUGVaR1VmRnZOYVllMjBldkNpelRY?=
+ =?utf-8?B?bDlvRWZoRVBvV3NkRU1TaExWZUF0Rlp1M2p0R3VGOXNMZ2ZmKzlzdWdBM2p6?=
+ =?utf-8?B?ckI2SXQvUE8vV0hPa05EM3JHWjRPMitBdzl6Sm1Mc1pZdE5CSGZvdkNLTEdY?=
+ =?utf-8?B?Nng4RzVwZzR1bXdjODd5K1ZnSVJIM2MydHRKRUU4bk1xaXhnTkNOVUpRdXIv?=
+ =?utf-8?B?Y2dOOC9KVVhOTUgxTHI5SkcyaWNqUVBlNVpBbTVhTzJiRDdkbjJRS0pvak8r?=
+ =?utf-8?B?RXphUmtCL0FIcGczYk1jbHIvTVZydU1vbUJuOFBDWFZ3RC93RlJLbjhNVGtG?=
+ =?utf-8?B?S2tKY2FPWFhHQmRvNlVRang5MnVHbkMrdGdIUVJzSHpkWFlvcDB2aStYWEdF?=
+ =?utf-8?B?ZmZwc3Y2YW9VNUxlNkpUaWNuME1VWUhqWUtCZ1pmMkpEZ1VxTHZ5NGc1T25w?=
+ =?utf-8?B?Y0ROS0p2a2o2dnZ6ZDJLMGdsWUlNV2lkc3loa0xUZ1ZiYkhwZVZwNFZaRFdC?=
+ =?utf-8?B?TkM1c1dxTkFlQWhEd0xITC9CcTZVdCtvd2RRL044SG5DRG53dGUyNllRY1R0?=
+ =?utf-8?B?ZGJ1eDgxQzlReGJUMy9ReDAyQmNmaHBIZE1zdGU5TjNvNkVnQ1dYN2cwNnZz?=
+ =?utf-8?B?cllndEVZRDlZVEFHTXZubnl0KzRYRS9HdFhzampQcjFxUGJoNE4xNHc3WnNG?=
+ =?utf-8?B?U2NSaTZnZEVSQmhud0owTzljZWJDN1lFcDRRVnZuUmZFMXVZMmt2UEs1cmtw?=
+ =?utf-8?B?QTZrRnZWTndzblZmaFk0dllUN2M5S2xzVGxFSWoySmpVRWVjYWJQZFdPNHhH?=
+ =?utf-8?B?SGNVT3R0bU9DSlM1Z05NL1BvNGtPN2FBK3lESDFIZjByMkhHS1EvMlBxUCtG?=
+ =?utf-8?B?WFZGNExnQ0FlMThlSkJMbnJUR0poQTUzSWs2WUFpMW9rdkIrTE4vUnVkbFMr?=
+ =?utf-8?B?NHJRNXYvNEtKTG9wSXNBY3JnRGhJSG8zZHdyYmtpTGoyRWRjSVlyVGZKeWd0?=
+ =?utf-8?B?Y2RFNnpzaXdBQVJDeEI0dDZORy9ZR2o5T0tLL1hCV3JRMUp3b1dSNjBXSEFN?=
+ =?utf-8?B?UGI4RzhFRldQQmZXMnJWaUdTYnlIcXVrcFlDdFcxZ1REdks4N2hhZmZ3em5T?=
+ =?utf-8?B?WHE4UTJCQU9MV1lxSmpIb251VXJVTXVzSDY4VytqN2htajczMWplelpnZzJu?=
+ =?utf-8?B?TjByREJnVjRhTWdwRU03VEttNkxjcVhndyt6UE9HQ0svbmFBZ1hEb2d0ZHFS?=
+ =?utf-8?B?RXkrelM0Snh1cVhxbDUxMlFzbTFCTHNYRU1zMTB1d1pZazVSbEwzenNKckRL?=
+ =?utf-8?B?eFVPeHRlOG9UTkxOY2lDaVMxZ3Zua0FndjlnQUxtZWNQMVRLOHhhcHVSMEVq?=
+ =?utf-8?B?aXR3TkpocmVLVzNlRWtiOUdpTUdEaGI1ZVdHVThRUnRjSHphZzR2VHVWNWZy?=
+ =?utf-8?B?aXJFbVJWRllIZm52akZocHRsWm0wQm9BemZVOXZHWVpDeGV0Uk9GbkJYSzd5?=
+ =?utf-8?B?cDBEaVZZUTRYdDBlbm41Z1FEYlJSTjh6UWszdFg5aWIxZnZ3b2pSdGlJdGZL?=
+ =?utf-8?B?VmplTENxQjRwazdjOS9oeHF1KzBWdVEvaGFqTzdJUkVYbjFsbkxqSXd0bkJj?=
+ =?utf-8?B?d3JCK0llalRHa3ByQnFOdXJvMFM0T3FFMUpibTRYVEtvTDh4U08rWndHZWw3?=
+ =?utf-8?B?b0d4NVN1TXNzcU1nS2NaeXBtQU5ZQTNoSFNGUjd5VkN6bE43ZU1VOVIreXJx?=
+ =?utf-8?B?b0Z3Uy9xOWZxYzRoZUVwNXZobjB1NCtOb0FZVHNjTkdUbHR2cGN5Z20yaVdi?=
+ =?utf-8?B?YnFJQ0V4Q0VwUlQzaDhMTlhUaXFUL1VoMFpKaU5YRTJ1d2xqdFlFRVlMaEti?=
+ =?utf-8?B?YWtQRnd2TWVjMEJGaFdybFV6WXhxYzVZcFFBTWVraUE2VmxHelhlNkZqeENM?=
+ =?utf-8?B?K2ptN1lGcXFjcFRhZitCOWNFbkhSZnRxUkp4dHNPbm9MV1JoNDhsQUpaL2Nz?=
+ =?utf-8?B?cWdNYkxsZFVaUXVkWDRzbDJ1ZE1rMEZONUpWL3R4cW12a1lJSllpQ2J5aGgw?=
+ =?utf-8?B?WUxqcTZyaFl4cTJubmU2dWt5LzJuVjJrdDEvakNKOU9QS1pCME5iVzlQYXhm?=
+ =?utf-8?B?OUJhek1TOW9sZTRsS3RQK1Y0Zlp3ZFFUQ0ZZdmhWakI4OWdZcVg3QXVqQjkv?=
+ =?utf-8?B?UU8yL2JNcGZLek5ndTVFSlZiTHZjN3RHKzdpQ3hOZm5vUHZVeGpxN3FMVVJP?=
+ =?utf-8?B?cWREWks1c091eWg5T1NLd01hS2RkOHVLdGg0UTdPaVl5VXpNYUJkZz09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5176f370-26c5-4acf-b2af-08df6714e527
+X-MS-Exchange-CrossTenant-AuthSource: PH0PR12MB8150.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 31 Dec 2026 08:05:55.5271
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: XlhhiyVAXPUb/pA1toYnp5nDbLOFC1Nsbo6LkJwRunt5+xE99zFyzCKSw1qbX05MJZp+Us4JIdviSpcQ7IOY6Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB6871
 
-The LPASS LPI pin controller loses its register contents when the LPASS
-is power collapsed, which happens whenever the audio DSP is stopped or
-restarted, leaving the pins in their reset state. On the Lenovo Yoga
-Slim 7x, this disconnects the speaker SoundWire buses and holds the
-WSA884x amplifiers in reset, so the speakers stay silent after an ADSP
-restart.
+Hi Amirmohammad,
 
-Keep a copy of the programmed pin configuration, value and slew rate
-registers, base register updates on it, and write it back when the
-registers no longer match it. For the slew rate registers, which are
-shared between pins, only keep the fields set through this driver.
+Thanks for v2. Calling process_nmi() directly is cleaner than the
+KVM_REQ_NMI in v1, and it avoids the stale request the bot pointed out.
 
-Check the registers on runtime resume, which the consumers trigger
-through their device links before they resume themselves, and, for a
-pin controller that stays active across the restart, from the LPASS SSR
-notification once the DSP is back. The pin registers stay accessible
-while the DSP is down.
+On 12/22/2026 5:18 PM, Amirmohammad Eftekhar wrote:
+> KVM allows two NMIs to be pending while NMIs aren't blocked.  With vNMI,
+> one of them sits in V_NMI_PENDING and the other in
+> vcpu->arch.nmi_pending.  If an SMI is pending at the same time it gets
+> injected first, and enter_smm() blocks NMIs while both are still
+> pending.  On the next pass KVM can't move the software NMI into
+> V_NMI_PENDING, so it requests an NMI window with NMIs blocked and hits
+> the WARN in svm_enable_nmi_window().  After RSM the guest takes both
+> NMIs, even though only one can stay pending while NMIs are blocked.
+> 
+> A guest can get there with an SMI IPI and two NMI IPIs to a halted vCPU,
+> and userspace with KVM_NMI and KVM_SMI.
+> 
+> process_nmi() already limits pending NMIs to what the blocking state
+> allows, including a pending vNMI.  Call it right after SMM entry.  Don't
+> raise KVM_REQ_NMI instead: the request would stay pending if KVM_RUN
+> returned to userspace before the next VM-Enter, and a stale KVM_REQ_NMI
+> keeps vcpu_block() from blocking.
+> 
+> Fixes: fa4c027a7956 ("KVM: x86: Add support for SVM's Virtual NMI")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
+> ---
+>  arch/x86/kvm/x86.c | 9 +++++++++
+>  1 file changed, 9 insertions(+)
+> 
+> diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
+> index 8633f92d4d64..b7fe767263d7 100644
+> --- a/arch/x86/kvm/x86.c
+> +++ b/arch/x86/kvm/x86.c
+> @@ -7768,6 +7768,15 @@ static int kvm_check_and_inject_events(struct kvm_vcpu *vcpu,
+>  			vcpu->arch.smi_pending = false;
+>  			++vcpu->arch.smi_count;
+>  			enter_smm(vcpu);
+> +
+> +			/*
+> +			 * SMM entry blocks NMIs.  KVM allows two NMIs to be
+> +			 * pending while NMIs are unblocked, e.g. one in hardware
+> +			 * via vNMI and one in software, so trim them to what the
+> +			 * new blocking state allows; otherwise KVM would request
+> +			 * an NMI window with NMIs blocked.
+> +			 */
+> +			process_nmi(vcpu);
+>  			can_inject = false;
 
-As the runtime PM callbacks now take the lock, initialize it with
-devm_mutex_init() before enabling runtime PM, and take it in runtime
-suspend as well, so that system sleep can't turn the clocks off under
-the SSR notifier. Depend on QCOM_RPROC_COMMON when it is enabled, for
-the notifier.
+I went through the cases by reading the code. I have not run them.
+- vNMI on, two NMIs pending: get_nmi_mask() is true after enter_smm(),
+  so the limit is 1, and the V_NMI_PENDING adjustment brings the
+  software count to 0. The extra NMI is dropped and the one in
+  hardware stays pending.
+- vNMI off: nmi_pending goes from 2 to 1, and that NMI is delivered
+  after RSM.
+- SMI taken in L2: svm_enter_smm() calls nested_svm_simple_vmexit()
+  before kvm_smm_changed(), so is_guest_mode() is false when
+  process_nmi() runs and vmcb01 is the one that counts.
 
-Tested on the Lenovo Yoga Slim 7x by stopping and starting the ADSP
-during playback and while audio was idle.
+One possible gap, which the patch does not touch: KVM_SET_VCPU_EVENTS
+with nmi.masked=1 but without KVM_VCPUEVENT_VALID_NMI_PENDING. If
+V_NMI_PENDING and nmi_pending are already set, that leaves the vCPU
+masked with both NMIs still pending, and nothing re-runs process_nmi()
+before the next VM-Enter. Is that reachable from a sane VMM, or is
+userspace expected to keep these fields consistent? I have not
+reproduced it.
 
-Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
----
- drivers/pinctrl/qcom/Kconfig             |   1 +
- drivers/pinctrl/qcom/pinctrl-lpass-lpi.c | 295 ++++++++++++++++++++---
- 2 files changed, 266 insertions(+), 30 deletions(-)
-
-diff --git a/drivers/pinctrl/qcom/Kconfig b/drivers/pinctrl/qcom/Kconfig
-index 707067b9251f..c2661b7f0514 100644
---- a/drivers/pinctrl/qcom/Kconfig
-+++ b/drivers/pinctrl/qcom/Kconfig
-@@ -57,6 +57,7 @@ config PINCTRL_LPASS_LPI
- 	select GENERIC_PINCTRL_GROUPS
- 	depends on PM_CLK
- 	depends on GPIOLIB
-+	depends on QCOM_RPROC_COMMON || !QCOM_RPROC_COMMON
- 	help
- 	  This is the pinctrl, pinmux, pinconf and gpiolib driver for the
- 	  Qualcomm Technologies Inc LPASS (Low Power Audio SubSystem) LPI
-diff --git a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
-index f4237cc357a5..746fc02e1f19 100644
---- a/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
-+++ b/drivers/pinctrl/qcom/pinctrl-lpass-lpi.c
-@@ -20,6 +20,7 @@
- #include <linux/pm_clock.h>
- #include <linux/pm_domain.h>
- #include <linux/pm_runtime.h>
-+#include <linux/remoteproc/qcom_rproc.h>
- 
- #include "../pinctrl-utils.h"
- 
-@@ -40,6 +41,26 @@ struct lpi_pinctrl {
- 	DECLARE_BITMAP(ever_gpio, MAX_NR_GPIO);
- 	/* Pins in gpio-reserved-ranges, possibly protected by the firmware */
- 	DECLARE_BITMAP(reserved, MAX_NR_GPIO);
-+	/*
-+	 * Values programmed into the pin and slew registers. The LPASS loses
-+	 * its register contents when it is power collapsed, e.g. across an
-+	 * ADSP restart, so these, and not the registers, are what updates are
-+	 * based on. Protected by the lock.
-+	 */
-+	u32 cfg_shadow[MAX_NR_GPIO];
-+	u32 value_shadow[MAX_NR_GPIO];
-+	DECLARE_BITMAP(cfg_valid, MAX_NR_GPIO);
-+	DECLARE_BITMAP(value_valid, MAX_NR_GPIO);
-+	/* The slew registers are shared, only restore the fields set here */
-+	u32 slew_shadow;
-+	u32 spare_1_shadow;
-+	u32 slew_mask;
-+	u32 spare_1_mask;
-+	/* The clocks are on, so the registers can be accessed, under the lock */
-+	bool clocks_on;
-+	/* Restores the pins after an audio DSP restart */
-+	struct notifier_block ssr_nb;
-+	void *ssr_cookie;
- 	/* A pin was configured, see lpi_pinctrl_hold() */
- 	bool pins_in_use;
- 	const struct lpi_pinctrl_variant_data *data;
-@@ -69,6 +90,30 @@ static void lpi_gpio_write_reg(struct lpi_pinctrl *state,
- 			       unsigned int val)
- {
- 	iowrite32(val, lpi_gpio_reg(state, pin, addr));
-+
-+	if (addr == LPI_GPIO_CFG_REG) {
-+		state->cfg_shadow[pin] = val;
-+		__set_bit(pin, state->cfg_valid);
-+	} else if (addr == LPI_GPIO_VALUE_REG) {
-+		state->value_shadow[pin] = val;
-+		__set_bit(pin, state->value_valid);
-+	}
-+}
-+
-+/*
-+ * The configuration to update for a pin: what was programmed, as the register
-+ * may have been reset since. Called with the lock held.
-+ */
-+static u32 lpi_gpio_get_cfg(struct lpi_pinctrl *state, unsigned int pin)
-+{
-+	u32 val;
-+
-+	if (test_bit(pin, state->cfg_valid))
-+		return state->cfg_shadow[pin];
-+
-+	lpi_gpio_read_reg(state, pin, LPI_GPIO_CFG_REG, &val);
-+
-+	return val;
- }
- 
- static int lpi_gpio_read(struct lpi_pinctrl *state, unsigned int pin,
-@@ -172,7 +217,7 @@ static int lpi_gpio_set_mux(struct pinctrl_dev *pctldev, unsigned int function,
- {
- 	struct lpi_pinctrl *pctrl = pinctrl_dev_get_drvdata(pctldev);
- 	const struct lpi_pingroup *g = &pctrl->data->groups[group];
--	u32 io_val, val;
-+	u32 io_val, out_val, val;
- 	int i, pin = g->pin, ret;
- 
- 	for (i = 0; i < g->nfuncs; i++) {
-@@ -188,7 +233,7 @@ static int lpi_gpio_set_mux(struct pinctrl_dev *pctldev, unsigned int function,
- 		return ret;
- 
- 	guard(mutex)(&pctrl->lock);
--	lpi_gpio_read_reg(pctrl, pin, LPI_GPIO_CFG_REG, &val);
-+	val = lpi_gpio_get_cfg(pctrl, pin);
- 
- 	/*
- 	 * If this is the first time muxing to GPIO and the direction is
-@@ -200,16 +245,18 @@ static int lpi_gpio_set_mux(struct pinctrl_dev *pctldev, unsigned int function,
- 	    !test_and_set_bit(group, pctrl->ever_gpio)) {
- 		lpi_gpio_read_reg(pctrl, pin, LPI_GPIO_VALUE_REG, &io_val);
- 
--		if (io_val & LPI_GPIO_VALUE_IN_MASK) {
--			if (!(io_val & LPI_GPIO_VALUE_OUT_MASK))
--				lpi_gpio_write_reg(pctrl, pin,
--						   LPI_GPIO_VALUE_REG,
--						   io_val | LPI_GPIO_VALUE_OUT_MASK);
-+		if (io_val & LPI_GPIO_VALUE_IN_MASK)
-+			out_val = io_val | LPI_GPIO_VALUE_OUT_MASK;
-+		else
-+			out_val = io_val & ~LPI_GPIO_VALUE_OUT_MASK;
-+
-+		if (out_val != io_val) {
-+			lpi_gpio_write_reg(pctrl, pin, LPI_GPIO_VALUE_REG,
-+					   out_val);
- 		} else {
--			if (io_val & LPI_GPIO_VALUE_OUT_MASK)
--				lpi_gpio_write_reg(pctrl, pin,
--						   LPI_GPIO_VALUE_REG,
--						   io_val & ~LPI_GPIO_VALUE_OUT_MASK);
-+			/* Not written, but needed to restore the pin */
-+			pctrl->value_shadow[pin] = out_val;
-+			__set_bit(pin, pctrl->value_valid);
- 		}
- 	}
- 
-@@ -294,9 +341,9 @@ static int lpi_config_set_slew_rate(struct lpi_pinctrl *pctrl,
- 				    const struct lpi_pingroup *g,
- 				    unsigned int group, unsigned int slew)
- {
--	unsigned long sval;
- 	void __iomem *reg;
- 	int slew_offset, ret;
-+	u32 sval, field;
- 
- 	if (slew > LPI_SLEW_RATE_MAX) {
- 		dev_err(pctrl->dev, "invalid slew rate %u for pin: %d\n",
-@@ -320,12 +367,38 @@ static int lpi_config_set_slew_rate(struct lpi_pinctrl *pctrl,
- 	if (ret < 0)
- 		return ret;
- 
-+	field = LPI_SLEW_RATE_MASK << slew_offset;
-+
- 	mutex_lock(&pctrl->lock);
- 
--	sval = ioread32(reg);
--	sval &= ~(LPI_SLEW_RATE_MASK << slew_offset);
--	sval |= slew << slew_offset;
--	iowrite32(sval, reg);
-+	if (pctrl->data->flags & LPI_FLAG_SLEW_RATE_SAME_REG) {
-+		if (reg == lpi_gpio_reg(pctrl, group, LPI_GPIO_CFG_REG)) {
-+			sval = lpi_gpio_get_cfg(pctrl, group);
-+			sval = (sval & ~field) | (slew << slew_offset);
-+			iowrite32(sval, reg);
-+			pctrl->cfg_shadow[group] = sval;
-+			__set_bit(group, pctrl->cfg_valid);
-+		} else {
-+			sval = ioread32(reg);
-+			sval = (sval & ~field) | (slew << slew_offset);
-+			iowrite32(sval, reg);
-+		}
-+	} else {
-+		u32 *shadow = g->slew_base_spare_1 ? &pctrl->spare_1_shadow :
-+						     &pctrl->slew_shadow;
-+		u32 *mask = g->slew_base_spare_1 ? &pctrl->spare_1_mask :
-+						   &pctrl->slew_mask;
-+
-+		/* Keep the fields set here even if the register was reset */
-+		sval = ioread32(reg);
-+		sval = (sval & ~*mask) | (*shadow & *mask);
-+		sval = (sval & ~field) | (slew << slew_offset);
-+		iowrite32(sval, reg);
-+
-+		/* Only this pin's field, the others may not be set here */
-+		*shadow = (*shadow & ~field) | (slew << slew_offset);
-+		*mask |= field;
-+	}
- 
- 	mutex_unlock(&pctrl->lock);
- 
-@@ -397,7 +470,7 @@ static int lpi_config_set(struct pinctrl_dev *pctldev, unsigned int group,
- 		lpi_gpio_write_reg(pctrl, group, LPI_GPIO_VALUE_REG, val);
- 	}
- 
--	lpi_gpio_read_reg(pctrl, group, LPI_GPIO_CFG_REG, &val);
-+	val = lpi_gpio_get_cfg(pctrl, group);
- 
- 	u32p_replace_bits(&val, pullup, LPI_GPIO_PULL_MASK);
- 	u32p_replace_bits(&val, LPI_GPIO_DS_TO_VAL(strength),
-@@ -613,6 +686,9 @@ static int lpi_build_pin_desc_groups(struct lpi_pinctrl *pctrl)
- 	return ret;
- }
- 
-+static int lpi_pinctrl_ssr_notify(struct notifier_block *nb,
-+				  unsigned long action, void *data);
-+
- int lpi_pinctrl_probe(struct platform_device *pdev)
- {
- 	const struct lpi_pinctrl_variant_data *data;
-@@ -669,6 +745,14 @@ int lpi_pinctrl_probe(struct platform_device *pdev)
- 	if (ret < 0 && ret != -ENODEV)
- 		return ret;
- 
-+	/*
-+	 * Taken by the runtime resume callback, so it must stay valid until
-+	 * devres has disabled runtime PM.
-+	 */
-+	ret = devm_mutex_init(dev, &pctrl->lock);
-+	if (ret)
-+		return ret;
-+
- 	pm_runtime_set_autosuspend_delay(dev, 100);
- 	pm_runtime_use_autosuspend(dev);
- 	ret = devm_pm_runtime_enable(dev);
-@@ -698,31 +782,31 @@ int lpi_pinctrl_probe(struct platform_device *pdev)
- 	pctrl->chip.label = dev_name(dev);
- 	pctrl->chip.can_sleep = true;
- 
--	mutex_init(&pctrl->lock);
--
- 	pctrl->ctrl = devm_pinctrl_register(dev, &pctrl->desc, pctrl);
- 	if (IS_ERR(pctrl->ctrl)) {
--		ret = PTR_ERR(pctrl->ctrl);
- 		dev_err(dev, "failed to add pin controller\n");
--		goto err_pinctrl;
-+		return PTR_ERR(pctrl->ctrl);
- 	}
- 
- 	ret = lpi_build_pin_desc_groups(pctrl);
- 	if (ret)
--		goto err_pinctrl;
-+		return ret;
- 
- 	ret = devm_gpiochip_add_data(dev, &pctrl->chip, pctrl);
- 	if (ret) {
- 		dev_err(pctrl->dev, "can't add gpio chip\n");
--		goto err_pinctrl;
-+		return ret;
- 	}
- 
--	return 0;
--
--err_pinctrl:
--	mutex_destroy(&pctrl->lock);
-+	pctrl->ssr_nb.notifier_call = lpi_pinctrl_ssr_notify;
-+	pctrl->ssr_cookie = qcom_register_ssr_notifier("lpass", &pctrl->ssr_nb);
-+	if (IS_ERR(pctrl->ssr_cookie)) {
-+		dev_warn(dev, "failed to register for audio DSP restarts: %ld\n",
-+			 PTR_ERR(pctrl->ssr_cookie));
-+		pctrl->ssr_cookie = NULL;
-+	}
- 
--	return ret;
-+	return 0;
- }
- EXPORT_SYMBOL_GPL(lpi_pinctrl_probe);
- 
-@@ -731,16 +815,167 @@ void lpi_pinctrl_remove(struct platform_device *pdev)
- 	struct lpi_pinctrl *pctrl = platform_get_drvdata(pdev);
- 	int i;
- 
--	mutex_destroy(&pctrl->lock);
-+	if (pctrl->ssr_cookie)
-+		qcom_unregister_ssr_notifier(pctrl->ssr_cookie, &pctrl->ssr_nb);
- 
- 	for (i = 0; i < pctrl->data->npins; i++)
- 		pinctrl_generic_remove_group(pctrl->ctrl, i);
- }
- EXPORT_SYMBOL_GPL(lpi_pinctrl_remove);
- 
-+/* The bits lpi_gpio_set_mux() and lpi_config_set() program */
-+#define LPI_GPIO_CFG_MASK	(LPI_GPIO_PULL_MASK | LPI_GPIO_FUNCTION_MASK | \
-+				 LPI_GPIO_OUT_STRENGTH_MASK | LPI_GPIO_OE_MASK)
-+
-+static u32 lpi_gpio_cfg_mask(struct lpi_pinctrl *pctrl, unsigned int pin)
-+{
-+	const struct lpi_pingroup *g;
-+	u32 mask = LPI_GPIO_CFG_MASK;
-+
-+	/* Some variants keep the slew rate in the configuration register */
-+	if (!(pctrl->data->flags & LPI_FLAG_SLEW_RATE_SAME_REG))
-+		return mask;
-+
-+	g = lpi_pin_group(pctrl, pin);
-+	if (g && g->slew_offset != LPI_NO_SLEW)
-+		mask |= LPI_SLEW_RATE_MASK << g->slew_offset;
-+
-+	return mask;
-+}
-+
-+static bool lpi_slew_lost(struct lpi_pinctrl *pctrl, unsigned int reg,
-+			  u32 shadow, u32 mask)
-+{
-+	return mask && ((ioread32(pctrl->slew_base + reg) ^ shadow) & mask);
-+}
-+
-+static void lpi_slew_restore(struct lpi_pinctrl *pctrl, unsigned int reg,
-+			     u32 shadow, u32 mask)
-+{
-+	u32 val;
-+
-+	if (!mask)
-+		return;
-+
-+	val = ioread32(pctrl->slew_base + reg);
-+	val = (val & ~mask) | (shadow & mask);
-+	iowrite32(val, pctrl->slew_base + reg);
-+}
-+
-+static bool lpi_pinctrl_lost_context(struct lpi_pinctrl *pctrl)
-+{
-+	unsigned int pin;
-+	u32 val;
-+
-+	for_each_set_bit(pin, pctrl->cfg_valid, pctrl->data->npins) {
-+		lpi_gpio_read_reg(pctrl, pin, LPI_GPIO_CFG_REG, &val);
-+		if ((val ^ pctrl->cfg_shadow[pin]) & lpi_gpio_cfg_mask(pctrl, pin))
-+			return true;
-+	}
-+
-+	return lpi_slew_lost(pctrl, LPI_SLEW_RATE_CTL_REG, pctrl->slew_shadow,
-+			     pctrl->slew_mask) ||
-+	       lpi_slew_lost(pctrl, LPI_SPARE_1_REG, pctrl->spare_1_shadow,
-+			     pctrl->spare_1_mask);
-+}
-+
-+static void lpi_pinctrl_restore(struct lpi_pinctrl *pctrl)
-+{
-+	unsigned int pin;
-+
-+	/* As in lpi_config_set(), set the output value before enabling OE */
-+	for_each_set_bit(pin, pctrl->value_valid, pctrl->data->npins)
-+		iowrite32(pctrl->value_shadow[pin],
-+			  lpi_gpio_reg(pctrl, pin, LPI_GPIO_VALUE_REG));
-+
-+	for_each_set_bit(pin, pctrl->cfg_valid, pctrl->data->npins)
-+		iowrite32(pctrl->cfg_shadow[pin],
-+			  lpi_gpio_reg(pctrl, pin, LPI_GPIO_CFG_REG));
-+
-+	lpi_slew_restore(pctrl, LPI_SLEW_RATE_CTL_REG, pctrl->slew_shadow,
-+			 pctrl->slew_mask);
-+	lpi_slew_restore(pctrl, LPI_SPARE_1_REG, pctrl->spare_1_shadow,
-+			 pctrl->spare_1_mask);
-+}
-+
-+/* Called with the lock held and the clocks on */
-+static void lpi_pinctrl_check_restore(struct lpi_pinctrl *pctrl,
-+				      const char *when)
-+{
-+	if (lpi_pinctrl_lost_context(pctrl)) {
-+		dev_info(pctrl->dev, "lost pin configuration %s, restoring\n",
-+			 when);
-+		lpi_pinctrl_restore(pctrl);
-+	}
-+}
-+
-+static int lpi_pinctrl_runtime_suspend(struct device *dev)
-+{
-+	struct lpi_pinctrl *pctrl = dev_get_drvdata(dev);
-+	int ret;
-+
-+	/* Not while lpi_pinctrl_ssr_notify() accesses the registers */
-+	guard(mutex)(&pctrl->lock);
-+
-+	ret = pm_clk_suspend(dev);
-+	if (!ret)
-+		pctrl->clocks_on = false;
-+
-+	return ret;
-+}
-+
-+static int lpi_pinctrl_runtime_resume(struct device *dev)
-+{
-+	struct lpi_pinctrl *pctrl = dev_get_drvdata(dev);
-+	int ret;
-+
-+	ret = pm_clk_resume(dev);
-+	if (ret)
-+		return ret;
-+
-+	guard(mutex)(&pctrl->lock);
-+
-+	pctrl->clocks_on = true;
-+	lpi_pinctrl_check_restore(pctrl, "while suspended");
-+
-+	return 0;
-+}
-+
-+/*
-+ * The LPASS is power collapsed while the audio DSP is down, also when the pin
-+ * controller stays runtime active and isn't resumed to restore its pins.
-+ * Restore them right away once the DSP is back, before the other listeners
-+ * and the consumers run. A pin controller that can't be resumed yet, as its
-+ * clock votes aren't restored, restores its pins when it next resumes.
-+ */
-+static int lpi_pinctrl_ssr_notify(struct notifier_block *nb,
-+				  unsigned long action, void *data)
-+{
-+	struct lpi_pinctrl *pctrl = container_of(nb, struct lpi_pinctrl, ssr_nb);
-+	struct device *dev = pctrl->dev;
-+
-+	if (action != QCOM_SSR_AFTER_POWERUP)
-+		return NOTIFY_OK;
-+
-+	if (pm_runtime_resume_and_get(dev) < 0)
-+		return NOTIFY_OK;
-+
-+	scoped_guard(mutex, &pctrl->lock) {
-+		/* System sleep may have forced the clocks off meanwhile */
-+		if (pctrl->clocks_on)
-+			lpi_pinctrl_check_restore(pctrl, "across audio DSP restart");
-+	}
-+
-+	pm_runtime_mark_last_busy(dev);
-+	pm_runtime_put_autosuspend(dev);
-+
-+	return NOTIFY_OK;
-+}
-+
- EXPORT_GPL_DEV_PM_OPS(lpi_pinctrl_pm_ops) = {
- 	SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, pm_runtime_force_resume)
--	RUNTIME_PM_OPS(pm_clk_suspend, pm_clk_resume, NULL)
-+	RUNTIME_PM_OPS(lpi_pinctrl_runtime_suspend, lpi_pinctrl_runtime_resume,
-+		       NULL)
- };
- 
- MODULE_DESCRIPTION("QTI LPI GPIO pin control driver");
--- 
-2.47.3
+Thanks!,
+Santosh
+>  		} else
+>  			kvm_x86_call(enable_smi_window)(vcpu);
 
