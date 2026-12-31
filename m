@@ -1,60 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.235.229.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798682108;
-	b=xM3YU5MDl12bSYTRdU84rUxFcYV0zMhr0vOzhcRhBCvqu+3SnjjhKZwnU7Yd9JHzIIwy
-	 azZ+cebYPgEPCz8mebIYDe6q9+VWtp+tjTGThG3ElWJ7TBe6Jd7qFTPu3CEeBxUZO82k/
-	 asRwI9YjdzfTn3D8OEWsXgbcMi6iHGdZA/0+uSJF+zLnb0B7Prkbc74yfAe3tVRQU7D6X
-	 b02SMn//6Wja2VGrrfeERKm/D3rxlX4/P590jilTmiyh6T3URKgwYNSXH86o9PqZ1U2d7
-	 H3Ldj0inIzDJ3DxnxpLkw9V0Ln8i+l5UrthOXbAoQJ66JHoDRrf16ZeoJwfTrsHomSA==
+	t=1798682348;
+	b=lrn4I/H96QU5G1viE8d/YhjOBiuAO9jz/3uBRP87Wqgl+7k+2Q6umieTByBgniWnE9UE
+	 fnitU6XCuaX6SDTdDIPFkmZM/Qy4TVHaaNNxDUb7SmA6tokILPMaaZvGYeZ3Qtqt5q34X
+	 v+1IET50bK9YEnykrW4TaIRq4Baq+vcUVdW7CbWmAn5V0M4sv6Cr07x8PtYfW4W1sdK7a
+	 cwnh9v9KLA85c3l998eaK4XNB6wLZ74PgmVJU6+ASX33k99qkYIDxAYm7TZF74cRKz583
+	 t9uXVCLEEFpAHKRdohKmnKZw70xfw/ynUeUMcCUHESWSYRus4QFu4odtq4Xs5JxQZiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798682108;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Chocolate:X-Operating-System:X-Uptime:User-Agent;
-	bh=MokelY6kUyUdSFdpRZwhNwYoke0OA0Q5N4UvNaOOk3c=;
-	b=X4+qURyf+Sb4owEL1LXMPF+yHeCsyaG1KglUvqklgtxK/wgr3XA/sQmA4XiYzVoPCc/K
-	 LGH8UxV4lMfuqP4lN2Ym2RsVg2LMyM7nDxUYprQBdyMimMDRSzA/CabTwrHzLueHr64aw
-	 Eczp4fUaUz0t+pMJHBd4Vv9jE+wkcA8JNdX1cjd9bfb2xN3JT/TYj+VhUjK8W3WEmirHj
-	 s5GWb3IlfC2YGH6RkgoKAliOP22MfVBNnrli9mfLKAUsZItPO4tnv5uM1JPHKGRh3J/cT
-	 BBDdLcbh1dhPnE2WE49Xa9bmZhgeo4A0mTwUh13XpAjfMJcUptJLbsWrIAXZIsmlYjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798682348;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=rUG9gbGIxba/sghJu/QiMQE6e71M+RR75t/Ia9nAVXg=;
+	b=F53qAC8no3yR5ybKTqD0+rYBXDjo469Ee6o9DRg2jnpU8F3unc2wBgkDLDNoiT+1pUr+
+	 edcYk7LhgYqOe95n3pcCi0eOmWRZfh40oxXOAlftRjpKKzJDWUqdGgpcX0UrO6W9BoHQT
+	 akYLd/trIKJcVnhG78/xlMvy5TIYcDUUQ91YrtJLn4r8j4cMx0+LWIg6GnM6I48+WrqUz
+	 juKi5GKDJuDyWKnyF9S+yxmMSA42SSTNbryVD0hTT+xlQZANBFk0plh426mxk9OO6FhiX
+	 lBAXqgQffNrRqNNRDgEUKR+Wcbm1VgTfGruHwr5W2YHdILZXy1DQWKvNR145LImRm9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=treblig.org;
-	spf=pass smtp.mailfrom=treblig.org;
-	dkim=pass header.d=treblig.org header.i=@treblig.org header.a=rsa-sha256 header.s=bytemarkmx header.b=pxCcYn0O;
-	arc=none smtp.remote-ip=46.235.229.95
-Received: from mx.treblig.org (mx.treblig.org [46.235.229.95])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=PWU8dxxU;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB073606A31F;
-	Thu, 31 Dec 2026 01:55:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB073606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=treblig.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=treblig.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E740606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 01:59:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E740606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=treblig.org header.i=@treblig.org header.a=rsa-sha256 header.s=bytemarkmx header.b=pxCcYn0O
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=treblig.org
-	; s=bytemarkmx; h=Content-Type:MIME-Version:Message-ID:Subject:From:Date:From
-	:Subject; bh=MokelY6kUyUdSFdpRZwhNwYoke0OA0Q5N4UvNaOOk3c=; b=pxCcYn0O1qzStTyP
-	BgXf6fyPzOp7oP8ZuH1pgadD8cpgEFOH26+Mb3v7/9xdF8xht16VUKMsxlNc63kkkeS/3BccSrVxz
-	CSjTbgRrz+2UMghen3ySrh0CjgKeQZjsDCji52dBclfdNgYncfJpceGt03SdK1gN/hSsw+nyzj/IT
-	kvJOB0IgngsUP+4XWemQoL5KIq7a1GgUtmXgGzJYYu5kQHgEm69x9r3hPZ/+Shqp3Lhqp74Rj/0EX
-	8GW6NRLmzMGSCylei4zuRdCQeIChKgpAdDZ40LWMRnpCYaTPIkgiW0jwAlRuOFFjBt4MzudDVsebg
-	XRzL3mGhXvBr5SpZ9g==;
-Received: from dg by mx.treblig.org with local (Exim 4.98.2)
-	(envelope-from <dg@treblig.org>)
-	id 1xj5Ng-000000005XN-3p5w;
-	Thu, 31 Dec 2026 01:55:04 +0000
-Date: Thu, 31 Dec 2026 01:55:04 +0000
-From: "Dr. David Alan Gilbert" <linux@treblig.org>
-To: Daniel Palmer <daniel@0x0f.com>
-Cc: sammy@sammy.net, geert@linux-m68k.org, linux-m68k@lists.linux-m68k.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] Make sun3 work again.
-Message-ID: <azW1-DaOvk_rYYdQ@gallifrey>
-References: <20260924111851.3501100-1-daniel@0x0f.com>
- <azWiibkZHDtSAlSe@gallifrey>
- <CAFr9PXk-Uv3p+dvGfbUft8_FQWWeZsmzN6qkSYfWdSL_q3kcUg@mail.gmail.com>
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=PWU8dxxU
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 1EE6C40E00C2;
+	Thu, 31 Dec 2026 01:59:06 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id oJuN3kERxXNc; Thu, 31 Dec 2026 01:59:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1798682342; bh=rUG9gbGIxba/sghJu/QiMQE6e71M+RR75t/Ia9nAVXg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=PWU8dxxUbxxKJLku3s/NO+7GOpkpnTa3e0i068YBEsxc3mI5hT0DB8SjHCfK4p30Y
+	 rCECK+M3oWnmaUbmyPBoz6Q1I1NhY3UzwQkqxjrTdW7QVdM27lNLjPxZ3RQybBymzb
+	 W4TN/Q4okZ8VbNiijUuiMDEbxZYsa3+SP/y58seYxBnllUwxOGxk1m427vI3dW4j/x
+	 qaGqSwnfvUzIBArXHDzTU/lngMSG0RXTMkM+G+qElfEm9gxXyBK4AV/qiEhcDdkpKL
+	 OR84MBZV/ZzgOvV+C+PHyU9pYO3smMu1GhPmf6hLDBsHKQw5qh2wmoXN1u6NT+drA1
+	 HZ5UQZnaOPuPP0ajWfcE2CnS7b1KlLEjzsV9TdZdfcbqm7eIHk6Gthk4h1QSmGxcPq
+	 4MeyaGBX/x57wD+bV8G3cGKuJrZHQWhaenAtlotkfbcFe4HZAlvW+15uQ0o9OonZrh
+	 ljhnB2uoz4f8sEnQsMehijK9pjJKmkwfSxLXPRzi87/rm8YjPXU2EVcUPdjBTR6wRQ
+	 InIyiUW+hcjKZzO2nIsLvOiBADoqAd/FxpEOV1lG3KEeVRyvrAh/x8nugb3iquLS2c
+	 j9iLO0mG8oshsv00YLNUZHzXH9ykFyuwIk+iKkr8nENTZpBDvpn1LpMSF/AS9MKLKs
+	 vUWnVRjeociF2lshTrJq2UuA=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 32C7240E02CC;
+	Thu, 31 Dec 2026 01:58:49 +0000 (UTC)
+Date: Wed, 30 Dec 2026 17:58:46 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: "Ahmed S. Darwish" <darwi@linutronix.de>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	Andrew Cooper <andrew.cooper3@citrix.com>,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Christian Ludloff <ludloff@gmail.com>,
+	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
+	Sohil Mehta <sohil.mehta@intel.com>,
+	John Ogness <john.ogness@linutronix.de>, x86@kernel.org,
+	x86-cpuid@lists.linux.dev, LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v7 000/120] x86: Introduce a centralized CPUID data model
+Message-ID: <20261231015846.GFazW21ohFOqKJY0ch@fat_crate.local>
+References: <20260528153923.403473-1-darwi@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,87 +87,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <CAFr9PXk-Uv3p+dvGfbUft8_FQWWeZsmzN6qkSYfWdSL_q3kcUg@mail.gmail.com>
-X-Chocolate: 70 percent or better cocoa solids preferably
-X-Operating-System: Linux/6.12.123+deb13-amd64 (x86_64)
-X-Uptime: 01:45:56 up  7:22,  3 users,  load average: 0.00, 0.00, 0.00
-User-Agent: Mutt/2.2.13 (2024-03-09)
+In-Reply-To: <20260528153923.403473-1-darwi@linutronix.de>
 
-* Daniel Palmer (daniel@0x0f.com) wrote:
-> Hi David,
+On Thu, May 28, 2026 at 05:37:22PM +0200, Ahmed S. Darwish wrote:
+> Hi,
 > 
-> On Thu, 31 Dec 2026 at 09:32, Dr. David Alan Gilbert <linux@treblig.org> wrote:
-> > Nice! I've just booted this on one of my real Sun 3/60s (log at bottom).
-> > So,
-> >
-> > Tested-by: Dr. David Alan Gilbert <linux@treblig.org>
+> Introduce a centralized x86 CPUID model, tables, and API.
 > 
-> Awesome!
+> Rationale for this work can be found at:
 > 
-> > Some questions below:
+>     https://lore.kernel.org/lkml/874ixernra.ffs@tglx
+>     https://gitlab.com/x86-cpuid.org/x86-cpuid-db
 > 
-> > > While doing the QEMU work it also fixed up some of the machines
-> > > so they work again.
-> >
-> > Is this a separate qemu from:
-> > https://github.com/MelkhiorVintageComputing/qemu-sun3
+> Refactor and convert ~85% of the kernel CPUID call sites to the model.
 > 
-> This is separate. It seems like everyone is burning their AI budget on
-> similar things.
+> By the end of this series, route all X86_FEATURE queries to the CPUID
+> tables and remove x86_capability[].
 
-If we keep the AIs busy on 68k then perhaps they'll be too busy to take
-over the planet.
+Btw, at the end of your series, you should not have any use for scattered.c
+anymore either, right?
 
-> I'll have my bot look at that tree and work out if there is anything
-> we can donate. :)
-> Hopefully some of the fixes start landing in mainline QEMU.
+So that that will be whacked then too and I don't have to do that now...
 
-I think the last version I'd seen on list from them was:
-https://lists.gnu.org/archive/html/qemu-devel/2026-09/msg00739.html
+Or am I missing something?
 
-but someone else found me their git tree.
+Thx.
 
-> Since it was pretty hard to get QEMU to boot some of the OSs that use
-> less exercised parts of the m68k like non-4K pages etc I've started
-> doing the same thing as I did with QEMU but now in FPGA.
-> There is a ~$100 PCIe card with a massive FPGA you can get from
-> aliexpress and that is big enough to fit a complete version of any of
-> the m68k Linux supported machines[0].
-> 
-> > Do you have a git with your other patches in - do you have just the
-> > serial or anything else?
-> 
-> Yes but it's a mess. Once my bot has finished on some FPGA things I'll
-> get it to create a clean branch for you and I'll send you a link.
-
-Thanks.
-For reference I've got a pair of 3/60s, both have colour graphics (the 3/60
-version of what I think is CG3) and I have a SCSI emulator on one which is happily
-booting SunOS.
-
-> > Now, to find a userspace!
-> 
-> I have been working on a completely static (no libc etc) userspace
-> that uses nolibc from the kernel source:
-> https://github.com/fifteenhex/smolutils
-> The shell and stuff is very limited/crude but I needed something small
-> enough to run in 4MB of RAM on a sega megadrive.
-
-Yeh 4MB has always been tricky to fit stuff into.
-
-Dave
-
-> Cheers,
-> 
-> Daniel
-> 
-> 0 - The current bitstreams are here:
-> https://github.com/fifteenhex/smol68k-bitstreams, I will make the
-> tools public later.
 -- 
- -----Open up your eyes, open up your mind, open up your code -------   
-/ Dr. David Alan Gilbert    |       Running GNU/Linux       | Happy  \ 
-\        dave @ treblig.org |                               | In Hex /
- \ _________________________|_____ http://www.treblig.org   |_______/
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
