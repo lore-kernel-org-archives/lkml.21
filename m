@@ -1,87 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798736455;
-	b=Dx71YbLNK9IeX8vhh6+A2CNZ2hjFgK8d6ADtThkGPpJ7Qaca4FpYRj4yAll5PJYoYydB
-	 pJYJWpU1dGfdTs1O0GM1CmNfFLbzMSQ1zlN8gT/lN7/GMqSUf+b0L4AQDxCCSITv9HQ0q
-	 7WV4I91eBkONlRyTjwnDLFC95OjMkYeNAP23WG8jbobUTRsDJ2ukH0TcRQ7bppBxgNfiu
-	 zJXOLM3sXkujFSwlgd0l2KNfTgb7UGEdQoXDFuoVt5cazRpakoz+vnO1h+YCRM/ohilIs
-	 Gt8YxYjMBeNAjrHq3cuw0fNAcHzhrH3DY7B68w1x1A04okY1FfuieSTFDTx0wi8T1VQ==
+	t=1798736506;
+	b=o5PSr6AqrXm68CdwKPCZhzKB5paL5dBGnbONR1PbZMkbwfbuGrucedtR7CPe+hZ8GV+Z
+	 hYlO69E3wW8nbumRRUxwBG+LeVg6gXPJnMPn6RXFJr01xJ5pkQ2mRDapsOFDvO5JeyDyE
+	 /xJQS/CuoH5WJknHnHmFj2ppOnqmkbAEckfjg337pb75Ijpq1UhdbDBsKfJUbBQuT/iNm
+	 y7j/PeKO2yLdLCQbaL7ykni4hlsYOtrYjNnkIIFAbN13rbltzmLslrkHEFMY8wmqSQtIL
+	 ++W35ByNlCPK318ZXjCB8DzdpQjL0r2Ku+A/8ZlsTkGjfyh87gtXSzZRt1HWKwRALqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798736455;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
-	bh=BV2Z7LtYPs/3NVpVV74k5mguGOE2H40OVwit8vElBHY=;
-	b=lcBDFz5UatDJwVJRIJHE2fqEE6f7/CFiz8I0ucmAVkF3PtUjcYSsbYAqY50OjY5v0vhn
-	 9CHljPBflR5Y7BmNewCjwIf6wTGydk087qRFxTS6L19eTA7mO4spRkAotDUeFrUYvy6dx
-	 RUKEbitBMLz1NFEa2Al/LrHGQJrl/W39THin1cOuechBCvo12S18sbibR2lrNs6OmB+Qs
-	 UY2Qhp86BcViExNI7kP0GlboZ/8ALb7jlHeWtiVPHvfP+mCAg12altcdN0+rIy6guYUe7
-	 q2I3AEzFV8ppSgD7trlbo/BLjLpmwOQwVpAT7KrjNq+ZLUMePe/2AJRCgdXd3Ri7AJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798736506;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qXdsym4+7dZyWyBykUK8u3mwBJdZbyCOpgf3dZ9F11E=;
+	b=DX5eYa2gmToNZtia2DgKuTL+bjYWbvYlKbr3NH7w7gi7UwZ7iAg0TiMLwQDDvv+LBgD9
+	 rbwQ7Wko9O7AFqmuD4pAraUIC7GiSMVaruoDYweKuGux4NYsLJ2hW+OJCsKp5844w1VPb
+	 0bkusV6GX1XV0JdD8O74E3Dc/OOjdb9LFL8tW6SPgpin9n1ZS17d6tqRfSeyewrpWznM9
+	 YbsoejQl9rhYKD0re5Dkwp6bxyetR2mxdxSRocQ0k96KKl6STd528GSIKoUwE+IC2BRwc
+	 C1dKSt/1Kpjy1nx19Cx+cwDJ3TOotXQ+8L+q+kKx8n09OIN3lVzqOS0R1SE8WO6RMTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WMRQQDsm;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgGrTCEY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E5C0606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 17:00:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E5C0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B92B2606A31F;
+	Thu, 31 Dec 2026 17:01:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WMRQQDsm
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4efb90d8790so5284481f8f.0
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 09:00:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798736453; x=1799341253; darn=vger.kernel.org;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=BV2Z7LtYPs/3NVpVV74k5mguGOE2H40OVwit8vElBHY=;
-        b=WMRQQDsmXGMwUBEnzm67WByrSfRZk50pdvk4Ip8htBDZ8UnvVtZvga+uvPHVf0QT10
-         px0G8lL+XNI9kAJyN5tuRFZQdu/ibXDNhMoSX9ap35hr6xMzI6l23HLRrOSc9jpxvuz3
-         hKD1yuNxo5A/IkkJEdP3GLRRIAMEc7J904tAgDCbNCqnIgb2czV57gyGZlv390wbI/B1
-         27/auk8NDfHG2IgKmQGSvXlAc7w8QE/MUbjhGa6YGJsx80rP7OyDzT1muuCMmvnr8smI
-         +PFiTkCiqYL0ajs8VoRUPi2ZyP3dLfcWIcpNPtwrbhGd53gYTnKh7dB2/eCeMDOAv+uL
-         RTwQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798736453; x=1799341253;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BV2Z7LtYPs/3NVpVV74k5mguGOE2H40OVwit8vElBHY=;
-        b=ormVdlaJtr0DZgyfNPx+ygbFOLd4bGW6USSsNdqEjM/y0b1gyFNRzMZbO4Cly3vs9i
-         OBxYnIxyKkdI3mz6FFWy3eIF7GVApq9jhfEeibVXtqwhroEgtr2m1G8Msxx3j6vPgTqZ
-         H5L4d3iS9TzDF2dPXpjlsIYv1YvdK853kOFZmfWF4f4/okTr2AqfRWkMSuc3eenmh9+N
-         Ki6dnx851A46djSc6rP+sM3pWvAfyrNtbLG6I1Gjbl+Ee14CQ15rTozz0KAr1rThrTka
-         ZvjPVkcpRnhPNLJtNOKk4JfSLLZzw1wTMiN8WRw1Wwcu2a3XBFU1yhJdMindU5CBcTuL
-         qasw==
-X-Forwarded-Encrypted: i=1; AL+hErG5PHaTtABoJxs5wnH/Ae4PNl/c5BMgzHLJCwcwcQ6A7W6esFeKhPex+aQ+J9leByNux3Nw+BECmzLQSLw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE0Q1JIStVWnDHyGmwg+SGN3SIOgL99sQwQ3uNz95tOGHVpH0Fq
-	Y7VLmQBfC9aYqn9tzIWS2KRQ4DrQ9kzwrotr32om1BA5BWctN9qfIu0=
-X-Gm-Gg: AZFdTZc674JZiQK9owmbBzDoFvhAHWZgzJZ18lyE7AlvGTIkJAkx71RgCSx3WfwU+VM
-	L4gbi59jPE/1dlf4CBXVxkcqqgXbPpj0LgujTV5AEiJnO4hwyC3D5hGd4ogRXOjpLIwXu8C2Ycm
-	es0owdxx6qOdT2FnVSREiHsa/I1sBmMTTNp5AYTcuD9mIqw78T8VnBjin8TVxS0ZYWI8P9kGX9q
-	jiSGPscVzoQmNhf9dkYa9/VMofbz6rwAqbqqtXU9eTmZU5rvH89aeIPY3pIY+/2fIout1xd/7aP
-	Hnl6JxtavniHT8VAGk2PlWsFwuzfurPVpIglm+ywVIWz+9LwoGLAwXpOPc5IBhZvSS2gBbuUCcO
-	PGSiP4v8pJf5JOLJKAcoSCewD/uVjKjij76v29vIfpegF7IqZnhaVRFnNVbS/NzNGml2eOvLDeG
-	7EK/bLW8GMuYRNzOj2X+bD1oVpc9u5K4kQkWjlnWzrh7vpLmsgRwZs8BeCeFHfineAJFdVAF0+p
-	dy7bepGq2kBGAWrC9nFp8P3O8JFD964xYuLVuwJN56KIxXWIOGWO/WzW5BHCS0DuIEjomHNXiar
-	Q0OZvVHFi6HuGzzsBvQFS/HP+xcx3cdBS/YunLgUJxgj8XZGfOs8QqHKoPA2SjBT/VMdz7SBwdP
-	8soB4cnk84P0vJtVEOT4shlejOUch/6A=
-X-Received: by 2002:a05:600c:4e89:b0:4bd:b7cf:b1cb with SMTP id 5b1f17b1804b1-4bdcf8cc990mr496935795e9.20.1798736452759;
-        Thu, 31 Dec 2026 09:00:52 -0800 (PST)
-Received: from smtpclient.apple ([151.57.14.169])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1392ffdd5sm57236723f8f.51.2026.12.31.09.00.50
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Thu, 31 Dec 2026 09:00:52 -0800 (PST)
-Content-Type: text/plain;
-	charset=us-ascii
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgGrTCEY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 597A51F000C4;
+	Thu, 31 Dec 2026 17:01:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798736506;
+	bh=qXdsym4+7dZyWyBykUK8u3mwBJdZbyCOpgf3dZ9F11E=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=QgGrTCEY1OfR0XwLzSPQRsNEXjqb8PWeZFm3D8UEawGsvQdbAGltTbqrk6YZu3qc4
+	 y0kSVlGeappfhT+Cfe0R+meOsBFd9RoX+27pHjYBz62sCxR9wbZUJM174eT0CtRN+W
+	 ALMD6NSbHrsho3wdDt9SnKHyrIj4AiEsgJFfvk7m8HZPJKMMbUFaVbJatzjt5hMKBo
+	 7Nx5dJGbSQP7iJY4A5BvgTS3V0+d4UrfPr8lZrKngGlL7x+enhYmmfPnO+G13VCsYU
+	 2Kw8DVSTbb5K4B9+HLPGkCoksLJR8LKbIM6dleZO42KC2NGQsZ2LkBm2meETFliq38
+	 I14AWFQr5hSig==
+Date: Thu, 31 Dec 2026 17:01:36 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Jun Yan <jerrysteve1101@gmail.com>
+Cc: David Lechner <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 04/12] iio: accel: bmi088: add data-ready trigger
+ support
+Message-ID: <20261231170136.662abe0a@jic23-hlaptop>
+In-Reply-To: <20261230082334.1664618-5-jerrysteve1101@gmail.com>
+References: <20261230082334.1664618-1-jerrysteve1101@gmail.com>
+	<20261230082334.1664618-5-jerrysteve1101@gmail.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,70 +63,290 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2] media: rkvdec: Do not keep the clocks enabled from
- probe
-From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-In-Reply-To: <20261230-062009-re-ef6aebf6@iav.lv>
-Date: Thu, 31 Dec 2026 18:00:39 +0100
-Cc: Jiaxing Hu <gahing@gahingwoo.com>,
- Nicolas Dufresne <nicolas.dufresne@collabora.com>,
- Detlev Casanova <detlev.casanova@collabora.com>,
- Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
- Hans Verkuil <hverkuil+cisco@kernel.org>,
- Mauro Carvalho Chehab <mchehab@kernel.org>,
- Heiko Stuebner <heiko@sntech.de>,
- Diederik de Haas <diederik@cknow-tech.com>,
- Jonas Karlman <jonas@kwiboo.se>,
- linux-media@vger.kernel.org,
- linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <2AA04ED1-75C6-4187-B18A-AB8F6245384C@gmail.com>
-References: <20261030-rkvdec-runtime-pm-clocks-v2-1-8ff510a231de@iav.lv>
- <179606297701.348956.13811482124364500509.b4-ty@collabora.com>
- <20261230041724.3140293-1-gahing@gahingwoo.com>
- <20261230-062009-re-ef6aebf6@iav.lv>
-To: Igor Velkov <iav@iav.lv>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-You're right, I missed that path. If the committed state has scrambling =
-or FRL, the reconnect already does the modeset, so my hunk isn't needed =
-for the case I described.
-The only gap I still see is a mode that runs on TMDS at 340 MHz or less, =
-without scrambling. drm_connector_hdmi_sync_scdc() returns early there. =
-If the new sink supports FRL and its max TMDS clock is below that rate, =
-the next commit with the same mode switches the config to FRL without a =
-modeset. This is again from reading the code, and I don't know of a =
-display like that, so it probably belongs with your theoretical cases.
-I can test the next version on my ROCK 5B+ with an LG C1.
+On Wed, 30 Dec 2026 16:23:25 +0800
+Jun Yan <jerrysteve1101@gmail.com> wrote:
 
-Happy new year!
+> The BMI088 accelerometer driver only supported direct sysfs reads,
+> which prevents using the sensor with a triggered IIO buffer.  Add a
+> data-ready trigger and a triggered buffer so samples can be captured at
+> the sensor output data rate.
+> 
+> The data-ready interrupt is mapped to INT1 and the pin is configured as
+> an active-high push-pull output.
+> 
+> Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+Hi Jun,
 
-Sav
+This is looking like fairly dated code. Are you working against an old
+tree and forward porting to upstream?  Please check you are following
+latest upstream conventions and interfaces.
 
-> Il giorno 30 dic 2026, alle ore 05:26, Igor Velkov <iav@iav.lv> ha =
-scritto:
->=20
-> On Wed, Dec 30, 2026 at 17:17 +1300, Jiaxing Hu wrote:
->> The patch itself is fine, but it uncovers a missing clock: vdec_mmu =
-in
->> rk3576.dtsi also needs ACLK_RKVDEC_ROOT_BAK.
->=20
-> Thanks for tracking this down. Please send the DTS and binding change, =
-and
-> mark the DTS part for stable too.
->=20
->> Since this is marked for stable,
->> could you hold it until that is in, or keep the clocks on from probe =
-for
->> the RK3576?
->=20
-> Holding it is fine with me: it should not reach a release or stable =
-before
-> the DTS change.
->=20
-> Igor
+Various comments inline.
+
+Thanks,
+
+Jonathan
+
+> ---
+>  drivers/iio/accel/bmi088-accel-core.c | 174 +++++++++++++++++++++++++-
+>  1 file changed, 173 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/iio/accel/bmi088-accel-core.c b/drivers/iio/accel/bmi088-accel-core.c
+> index 995eaba4784a..ea4c4acc5eed 100644
+> --- a/drivers/iio/accel/bmi088-accel-core.c
+> +++ b/drivers/iio/accel/bmi088-accel-core.c
+> @@ -11,7 +11,11 @@
+>  #include <linux/bitfield.h>
+>  #include <linux/delay.h>
+>  #include <linux/iio/iio.h>
+> +#include <linux/iio/buffer.h>
+>  #include <linux/iio/sysfs.h>
+> +#include <linux/iio/trigger.h>
+> +#include <linux/iio/trigger_consumer.h>
+> +#include <linux/iio/triggered_buffer.h>
+>  #include <linux/interrupt.h>
+>  #include <linux/module.h>
+>  #include <linux/pm.h>
+> @@ -126,6 +130,12 @@ struct bmi088_accel_data {
+>  	struct regmap *regmap;
+>  	const struct bmi088_accel_chip_info *chip_info;
+>  	u8 buffer[2] __aligned(IIO_DMA_MINALIGN); /* shared DMA safe buffer */
+> +	struct {
+> +		__le16 chans[3];
+> +		aligned_s64 timestamp;
+> +	} scan;
+> +	struct iio_trigger *dready_trig;
+> +	bool dready_trigger_on;
+
+Look at the line above what you just added and make sure you understand
+what the __aligned(IIO_DMA_MINALIGN) is there todo.
+This breaks that.  You might never see the problem on a particular platform
+but it leads to really odd data corruption on platforms where it does
+matter.
+
+>  };
+>  
+>  static const struct regmap_range bmi088_volatile_ranges[] = {
+> @@ -443,6 +453,12 @@ static int bmi088_accel_write_raw(struct iio_dev *indio_dev,
+>  	.info_mask_shared_by_type_available = BIT(IIO_CHAN_INFO_SAMP_FREQ) | \
+>  				BIT(IIO_CHAN_INFO_SCALE), \
+>  	.scan_index = AXIS_##_axis, \
+> +	.scan_type = { \
+> +		.sign = 's', \
+> +		.realbits = 16, \
+> +		.storagebits = 16, \
+> +		.endianness = IIO_LE, \
+> +	}, \
+>  }
+>  
+>  static const struct iio_chan_spec bmi088_accel_channels[] = {
+> @@ -494,6 +510,133 @@ static const unsigned long bmi088_accel_scan_masks[] = {
+>  	0
+>  };
+>  
+> +static int bmi088_accel_set_new_data_irq(struct bmi088_accel_data *data,
+> +					 bool status)
+> +{
+> +	return regmap_update_bits(data->regmap, BMI088_ACCEL_REG_INT_MAP_DATA,
+> +				  BMI088_ACCEL_INT_MAP_DATA_BIT_INT1_DRDY,
+> +				  status ?
+> +				  BMI088_ACCEL_INT_MAP_DATA_BIT_INT1_DRDY : 0);
+
+regmap_assign_bits()
+
+though if following suggestion below, I'd just use regmap_set_bits() and regmap_clear_bits()
+in the two separate paths that will result.
+
+> +}
+
+> +
+> +static int bmi088_accel_data_rdy_trigger_set_state(struct iio_trigger *trig,
+> +						   bool state)
+> +{
+> +	struct iio_dev *indio_dev = iio_trigger_get_drvdata(trig);
+> +	struct bmi088_accel_data *data = iio_priv(indio_dev);
+> +	struct device *dev = regmap_get_device(data->regmap);
+> +	int ret;
+> +
+> +	if (state) {
+
+This suffers from normal problem of these set state that it mixes
+up too many things.  I'd just have a pair of helpers, one each
+for turning it on and off.  You'll repeat about 2 lines of code
+but loose a bunch of conditional stuff.
+
+> +		ret = pm_runtime_resume_and_get(dev);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	ret = bmi088_accel_set_new_data_irq(data, state);
+> +	if (ret) {
+> +		if (state) {
+> +			pm_runtime_mark_last_busy(dev);
+
+Look at an up to date tree. You'll find this pattern is no longer there...
+
+> +			pm_runtime_put_autosuspend(dev);
+> +		}
+> +		return ret;
+> +	}
+> +
+> +	data->dready_trigger_on = state;
+> +
+> +	if (!state) {
+> +		pm_runtime_mark_last_busy(dev);
+> +		pm_runtime_put_autosuspend(dev);
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +static const struct iio_trigger_ops bmi088_accel_trigger_ops = {
+> +	.set_trigger_state = bmi088_accel_data_rdy_trigger_set_state,
+> +};
+> +
+> +static irqreturn_t bmi088_accel_data_rdy_trig_poll(int irq, void *private)
+> +{
+> +	struct iio_dev *indio_dev = private;
+> +	struct bmi088_accel_data *data = iio_priv(indio_dev);
+> +
+> +	if (data->dready_trigger_on)
+> +		iio_trigger_poll(data->dready_trig);
+
+Why would we see an interrupt if the trigger isn't on? If it is race
+conditions on the edges then this won't help beyond narrowing those
+races.
+
+> +
+> +	return IRQ_HANDLED;
+> +}
+> +
+> +static int bmi088_accel_trigger_probe(struct bmi088_accel_data *data,
+> +				      struct iio_dev *indio_dev, int irq)
+> +{
+> +	struct device *dev = regmap_get_device(data->regmap);
+> +	int ret;
+> +
+> +	ret = bmi088_accel_config_irq(data);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = devm_request_irq(dev, irq,
+> +			       bmi088_accel_data_rdy_trig_poll,
+> +			       IRQF_TRIGGER_RISING,
+
+Why are you forcing it to be TRIGGER_RISING?
+
+> +			       "bmi088_accel_event",
+> +			       indio_dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	data->dready_trig = devm_iio_trigger_alloc(dev,
+> +						   "%s-dev%d",
+> +						   indio_dev->name,
+> +						   iio_device_id(indio_dev));
+
+wrap to 80 chars, so multiple parameters per line.
+
+> +	if (!data->dready_trig)
+> +		return -ENOMEM;
+> +
+> +	data->dready_trig->dev.parent = dev;
+> +	data->dready_trig->ops = &bmi088_accel_trigger_ops;
+> +	iio_trigger_set_drvdata(data->dready_trig, indio_dev);
+> +	ret = iio_trigger_register(data->dready_trig);
+> +	if (ret)
+> +		return ret;
+> +
+> +	indio_dev->trig = iio_trigger_get(data->dready_trig);
+> +
+
+Check the current tree. How this is done has changed.  There are a few instances
+of this pattern left because the final conversion patch set is under review.
+
+> +	return 0;
+> +}
+> +
+>  static int bmi088_accel_chip_init(struct bmi088_accel_data *data, enum bmi_device_type type)
+>  {
+>  	struct device *dev = regmap_get_device(data->regmap);
+> @@ -579,14 +722,38 @@ int bmi088_accel_core_probe(struct device *dev, struct regmap *regmap,
+>  	pm_runtime_use_autosuspend(dev);
+>  	pm_runtime_put(dev);
+>  
+> +	if (irq > 0) {
+> +		ret = bmi088_accel_trigger_probe(data, indio_dev, irq);
+
+Bunch of devm calls in here. Cleanup of those will run out of order with the cleanup of
+stuff before this point.  All fixed if you take everything over to devm.
+There are probably not bugs here but it wastes time reasoning about things that
+are avoided by ensuring simple remove that is reverse of probe ordering.
+
+> +		if (ret)
+> +			goto err_pm_cleanup;
+> +	}
+> +
+> +	ret = iio_triggered_buffer_setup(indio_dev,
+> +					 iio_pollfunc_store_time,
+> +					 bmi088_accel_trigger_handler,
+> +					 NULL);
+> +	if (ret) {
+> +		dev_err(dev, "Failed to setup triggered buffer\n");
+return dev_err_probe() will be appropriate after making other suggested changes.
+
+> +		goto err_trigger_unregister;
+> +	}
+> +
+>  	ret = iio_device_register(indio_dev);
+>  	if (ret) {
+>  		dev_err(dev, "Unable to register iio device\n");
+> -		goto err_pm_cleanup;
+> +		goto err_buffer_cleanup;
+>  	}
+>  
+>  	return 0;
+>  
+> +err_buffer_cleanup:
+All this stuff goes away if you follow the devm cleanup suggestion that
+needs to preceded this and use devm calls in this new code.
+
+> +	iio_triggered_buffer_cleanup(indio_dev);
+> +err_trigger_unregister:
+> +	if (indio_dev->trig) {
+> +		iio_trigger_put(indio_dev->trig);
+> +		indio_dev->trig = NULL;
+
+Why set it to NULL?  Probably because you shouldn't be setting it in the first place.
+Take a look at the current upstream kernel tree. How this is done has changed this
+cycle.
+
+> +	}
+> +	if (data->dready_trig)
+> +		iio_trigger_unregister(data->dready_trig);
+>  err_pm_cleanup:
+>  	pm_runtime_dont_use_autosuspend(dev);
+>  	pm_runtime_disable(dev);
+> @@ -602,6 +769,11 @@ void bmi088_accel_core_remove(struct device *dev)
+>  
+>  	iio_device_unregister(indio_dev);
+>  
+> +	iio_triggered_buffer_cleanup(indio_dev);
+> +
+> +	if (data->dready_trig)
+> +		iio_trigger_unregister(data->dready_trig);
+
+Having made the devm changes I suggest in the previous this all get simpler.
+Don't add new stuff to remove() functions in IIO drivers. There is almost
+always a cleaner solution!
+
+> +
+>  	pm_runtime_disable(dev);
+>  	pm_runtime_set_suspended(dev);
+>  	bmi088_accel_power_down(data);
 
