@@ -1,87 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798712585;
-	b=smuYhHgm8RSgFaP0e9PExqb9rGSzsIdCTrJSkAQs8ecChzvNzjoSFf1i4IHlkYu19+s4
-	 3vjxvdSwtrq3fNTdjrIXGfy8gz6XzLta9HMHYOD2gzpeyV6TQQ1AvhGyT+Ql6ULtWipJ1
-	 4h/PUfil8x8JWKRboJHagsI/5jDtnSsu49tMZhqrAw1s04tLifPte+LUqxO8O7Gp9JPaP
-	 GgFCp6OQ1Lr1x8DE0nFKdALwWgzMldbrKIOLvPuaLnLMRjm4LGiYnVOlHqTWduZIWlGaC
-	 83/yAnqxaYVSABjK2pNIad7YYKHoJYUWqHMG/FfYegt17oEMUO0s1FhOWxOMbbbBFLg==
+	t=1798712593;
+	b=o9cm9o5Vo7lGYvqFurfUX+YuiE0X/HU1WgowyG/DVSZs9lUSnLWuniHypZFqw4Y3Ben4
+	 HH+b+Vj7mZpxPFflkZFK3rPaKvKa4YHrB4lZebl/5LyIH8UMnCqWROCHxiEfekTgiYmx/
+	 +oFgUUEuQECheZW9xnnbVogvfmvAlUIJQpbQCHLi84FA/Rs/TiS/wUHbDawEj4TceEkby
+	 kDLXcntgkOzjCNYX9KKM7urLXF3YGCT6cZS7/A60Bat02OOddW7CwSajDCIAV4grn4qhP
+	 zuX/KaeQYqxCoTZG8Rrqq5/aDbfNH1Wy7cTWOB21oasEmpN8TCXzLPHrirRFIbfT5DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798712585;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=XLn1jTkz1NWFf+RZ3U3Ztp184g4QiwD4pszcAxk+KP8=;
-	b=fMNyAcZYQfBrL9Sc5lFpqBm5uWL9rMbRk7Zi7OAwaKk50PswugfIMLuIr5Ol2JP2CEVe
-	 c00ppWUG3kNlpR3ukc6WsLw3BS1GQwwIcr/67e7xdQCcQtXAzQ3v/wNwOPJnL8dXtWY/f
-	 Gew53hR0giYgG7rgGUR/LFRFORcvj86y5FtGMccZHGVLUFXOoHQmUCSAkhUFafz5hSoU9
-	 DYzoJHEYmtkbi14QMwmjzWGbdReyMCIULTkTuu5PsZraWgTOkTWX3rRijSVCt0YTh39XJ
-	 9qJdcyIFTdU8ZMI0mMxMQ69T4Iicd7jzfeV9pUbMCyEyT2P4AgYYvN0Qyfqz0rbLEBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798712593;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=/B6v1BmGJUQgIzIDR+YaJiLAM9iJJ5aDLXG/iSjKDrU=;
+	b=B9Jxx3WnN213+B2E+eOfkTy9jPFiOfSjAdWaUvuFVQpfe5zXSa1dqos0d9Ho0joo9N4J
+	 ym5dVP5cNj4Rvq/lDTSh0JHlxEIoR7dQSgNIbIbTB5yYctg6IT11Z3ss/JRr6w2SviZqC
+	 /rCkjWMa0wZX2B0llJxLbuCTZ2Nf11rvrGLIy4FIOTokpiWgOLH90zsocUOk33o3kphur
+	 jByf0kBXnnLP+gSvLfAOAx8N5NS1JL+5O3ZDZbYGEdnjecSAZJHLUnid3tNpNWtv5wVET
+	 pKxSKW18rkfqz7I8SH3NmQtGiIs3CVuBg+LnnqPS6eqz/p9ZrtBzUylw6r2MT3+e0Rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Acwucn53;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aG07srGs;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CB50606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 10:23:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CB50606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 958E9606A31F;
+	Thu, 31 Dec 2026 10:23:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Acwucn53
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f82fc810acso6046425ad.3
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 02:23:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798712584; x=1799317384; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XLn1jTkz1NWFf+RZ3U3Ztp184g4QiwD4pszcAxk+KP8=;
-        b=Acwucn53xaOAOByD/t07ud54UrKeJpSq927vtzMRUF/NQD7YNcZMYzhSowD/fZeNtE
-         SNYGV7O4UPdWQXSkcickLyBz96XpKy/AKTEzxRz+7v5SBVgtfvIkGE6Bbs8swHs8sLz4
-         /kRnxkSqW3AwDpIGOaB65SRiUIrhWHMDR39qMIl0NYbWeFoWuRiO4DFPWBFVa7dUa/f3
-         6A30d1sokv3kveAHqYtEaWHuA2cX8vMFGd8I/V13w5402yo2Jh6y8BINYo+/4BSsfN/f
-         GuDezY6UTu+EPwT8Rh6dlly5wmlXH6rZQPysS2jevUXSPuI7ZnNRZpEM3ZN4/4ox1aWY
-         C4nA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798712584; x=1799317384;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XLn1jTkz1NWFf+RZ3U3Ztp184g4QiwD4pszcAxk+KP8=;
-        b=Fpknuqip1rxl1pxtoDyGRkgRipBU6OUFiTMm6+upc7t3/1CmGhzz04/KN3fqinzF72
-         5wT9HA0RbjzEe8DMKsYPRxc1jsNvwn0r6oc6RwZASB7Pi+EbROK11Kkw4yubR4X19R2E
-         2nBY9KRoYa89T0Svy4dzD3e1RXqXn0PnqHHBSYew1ETrDGXiZtskxiGgun1/taQtJlRf
-         NOxPct2WfH0NNPVB7fxMNGFCgx9yAriT+eqMJLlUzqR6DsyHifmQKJearChYcjaSLZL0
-         PutVBw0fTU1nMrcVk2PvQwu5iVRzPgJ+Ll5y0WqBIpoMkeTe0YfQ8nr82nZ6aCip8io2
-         da6Q==
-X-Forwarded-Encrypted: i=1; AL+hErFWcwiSENwph3brLCYje3M3AIwH9GATpDH1du7SPPhGb31QoiQYvsunUxDERTHmBkN01u5I4TwC0Dq5z/w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4zb3/Si0/qD3d4e1xpe4QU/gFwUW4+Gqvl7jZno9AHs11heHp
-	tbR2Y/lCUXLw6cJtRI0Vkd3M4Mp7h76dJF3RZVXyiqS0r5E+XS1Xjic3CN2mQ42b
-X-Gm-Gg: AZFdTZeaqHZGXjD+2rUHRfJNZeSWkn7B6om2W0XubCkpcM6HA2w99m5anM396Kieet+
-	3xvnsGpUK33gK3bXbKPEGCzxgFtIDQuFyYW0y9jkVBu117mCZO+l8v6uBZL8aVkqNt0/Zvs5ZDS
-	oX/DxJ/yVhrNg07Ett2tEjwIBDoxJo/r+EhMyXRHFLQNXBm7jeOCOejIIIV/mxvjnNBM8P761tb
-	wZgENXtWzSJhFgOrOniaKsi4WaCZ0zpMyl2jtfoxZx2biH9KFg5rtB8Z4YBgcnEtpZswFxoGkQW
-	dJ9CX7OzpgaHKM5YBkW/ZogaclydgZOjUjzsE5RGLiKrIbTx5OYYxVg3e8GBCnNxktTU71uKliu
-	w2n3G1q9rAakRiPLNwJ6fXlJmjrT1jJPxKclXOJSv1aaC8zPp3WnDd3T1xLrcdjTcMEw9YZttT8
-	XJufJIEqnMx3LCmVYRUYhMF94XZi7RSMI57WcPsY+8e104m0CNKbdHED7tDUkeSwQlYHeEUZJW5
-	xfgwFcQVsfJ+hEptorPVkSdtxCaNiCgLBDgMq1ZP4GxIEwhNXRkmnK4qiewOljDhVg9cTk+G1Jh
-	Ha+qQ/PiAzp24fRFSz8L6pddxW6erYOaSGPt4sFIgl8GpOD0+Hd/sWfJgfOxchhussnVcWYACml
-	R1O8hqmQh+r/oPaxq0yNZjIR1gYQVt1KPIMnyoMhFZdg=
-X-Received: by 2002:a17:903:3d10:b0:2f0:7707:227c with SMTP id d9443c01a7336-2f772325c31mr413948065ad.4.1798712584190;
-        Thu, 31 Dec 2026 02:23:04 -0800 (PST)
-Received: from [192.168.29.105] ([49.43.117.78])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7b814c1e4sm144499355ad.65.2026.12.31.02.23.01
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 31 Dec 2026 02:23:03 -0800 (PST)
-Message-ID: <b5511139-63d6-4740-afe2-c6927fc5960f@gmail.com>
-Date: Thu, 31 Dec 2026 15:52:58 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aG07srGs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80CC71F000DA;
+	Thu, 31 Dec 2026 10:23:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798712593;
+	bh=/B6v1BmGJUQgIzIDR+YaJiLAM9iJJ5aDLXG/iSjKDrU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aG07srGswGi5h3EvFllyul8owLTH8ZFOODb98O4OtYzHPMpcxGgDV0g26Mxdc1wSo
+	 y2TEaM1sG0WvSPPOx+SlCLUS5u83np0VgiYzwaOPj2xy+nufXtUEYg/tcJKlJdrbqY
+	 2P615/gjoAANvCdIvyNCBQwC1nYKYbH2CVKn5TtDruYPaXa+PWRkewtU4Dw2161vIn
+	 M8RH2E45fstXr4ITaHDmJ3VaaKrjTvO745Rt03QurV6f9KpgqdULkj4+e2vqF+S6qp
+	 7IEuR9ruP7YTfbFHDi0Svve2CerpsIY2zQmftB5kIsgWX8GhodCosrshHRnwikimx1
+	 fZWv+cvLgz+pA==
+Date: Thu, 31 Dec 2026 11:23:09 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Erik Inkinen <erik.inkinen@erikinkinen.fi>
+Cc: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, ChiYuan Huang <cy_huang@richtek.com>, 
+	Andy Shevchenko <andy.shevchenko@gmail.com>, ChiaEn Wu <chiaen_wu@richtek.com>, mfd@lists.linux.dev, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH 2/2] mfd: mt6370: Register the indicator only when
+ described
+Message-ID: <20261231-fanatic-chowchow-of-perfection-de5ded@quoll>
+References: <cover.1798619643.git.erik.inkinen@erikinkinen.fi>
+ <ac4f5ac471bff33a6f91b9b4ac86dd1ff454a8a9.1798619643.git.erik.inkinen@erikinkinen.fi>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,38 +63,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
-Subject: Re: [PATCH] drm/xe/userptr: Wait for the deferred TLB invalidation
- before unmapping
-To: Matthew Brost <matthew.brost@intel.com>
-Cc: =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, intel-xe@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <20261223-userptr-tlb-wait-v1-1-57cd101144d6@gmail.com>
- <azLBVLRrt9vsInEe@gsse-cloud1.jf.intel.com>
-Content-Language: en-US
-In-Reply-To: <azLBVLRrt9vsInEe@gsse-cloud1.jf.intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <ac4f5ac471bff33a6f91b9b4ac86dd1ff454a8a9.1798619643.git.erik.inkinen@erikinkinen.fi>
 
-On Mon, Dec 28, 2026 at 12:06:44PM -0800, Matthew Brost wrote:
-> I think 'err = xe_vm_invalidate_vma(vma);' is actually dead code, right?
->
-> e.g., We could write this like:
->
-> xe_assert(xe, userptr->tlb_inval_submitted);
-> xe_tlb_inval_batch_wait(&userptr->inval_batch);
+On Wed, Dec 30, 2026 at 10:44:39AM +0200, Erik Inkinen wrote:
+> The MFD core still creates a platform device when it cannot find a
+> matching child node. On the Volla Phone and Volla Phone X, which have
+> no indicator LEDs, this causes the MT6370 RGB driver to probe with
+> zero LED outputs and fail with -EINVAL at boot.
+> 
+> Register the indicator separately when an available child matches
+> "mediatek,mt6370-indicator". Keep the independent flashlight in the
+> common cell array so the camera flash remains available on both phones.
+> 
+> Fixes: b2adf788e603 ("mfd: mt6370: Add MediaTek MT6370 support")
+> Signed-off-by: Erik Inkinen <erik.inkinen@erikinkinen.fi>
+> ---
+>  drivers/mfd/mt6370.c | 25 +++++++++++++++++++------
+>  1 file changed, 19 insertions(+), 6 deletions(-)
+> 
+> diff --git a/drivers/mfd/mt6370.c b/drivers/mfd/mt6370.c
+> index a7e5808b98ab..1f14d29d6323 100644
+> --- a/drivers/mfd/mt6370.c
+> +++ b/drivers/mfd/mt6370.c
+> @@ -12,6 +12,7 @@
+>  #include <linux/kernel.h>
+>  #include <linux/mfd/core.h>
+>  #include <linux/module.h>
+> +#include <linux/of.h>
+>  #include <linux/regmap.h>
+>  
+>  #include "mt6370.h"
+> @@ -137,13 +138,14 @@ static const struct mfd_cell mt6370_devices[] = {
+>  		    NULL, NULL, 0, 0, "mediatek,mt6370-charger"),
+>  	MFD_CELL_OF("mt6370-flashlight",
+>  		    NULL, NULL, 0, 0, "mediatek,mt6370-flashlight"),
+> -	MFD_CELL_OF("mt6370-indicator",
+> -		    NULL, NULL, 0, 0, "mediatek,mt6370-indicator"),
 
-We still need it when pass1 defers on an unsignaled fence.
+This looks wrong, you should create all platform devices for entire
+device. If your LED driver fails for some reason, that needs fixing, not
+MFD.
 
-In that case pass1 sets finish_inuse but doesn't zap the PTEs or
-submit a TLB invalidation. xe_vma_userptr_invalidate_finish() then
-calls xe_vma_userptr_do_inval() with is_deferred set, so the proposed
-assert would fire.
+Best regards,
+Krzysztof
 
-In v2 I wait for the batch if tlb_inval_submitted is set and call
-xe_vm_invalidate_vma() otherwise.
-
-Rahul
