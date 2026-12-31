@@ -1,62 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798714265;
-	b=rbTny9AaHqZumwG+NlO+lFWuVX8Y0d2B0c55sglpIFe2NfU+n97NTj3bH0Ona1xchOGy
-	 pydPehc6UbSaI79FNQQDGGJvOwfEN2JR2dR/Rt/uOKefpUdSabNWp3Ag0ScQX6AFkfdgQ
-	 SxMlhXbSwE+DlC0z6XwKlySoJnIQFUvgj8Q7f+me/J8RyUyOzsaRo44cVwRUKro9n2LzA
-	 R6Ohyvm1qqoADCAzoQddTKTVJmVvM7A+pUVjIT1mUdOvshAJCBTjGouj9WrR8tnQcqk6b
-	 aB+DMCjX1Fzpkb3UZLJgFWXMyRef/w2xfxx6qdepkiJ9jJr8TEsxcaBAXIps8+g9TKQ==
+	t=1798714556;
+	b=V16x4Cw8kx3BXt6fFoAOvdkXkJ8UwLrVqauFUfDdheWPStcHF9qmcEskiyPa8C3o/nSk
+	 s8TcKpdJpWS2oTL4KA1nKPfDJ22CryQLPjxByQYm83EpQZCISMUwczhEbfurQj4pvbM16
+	 0xAi+cN4stQk8wxPq048RI2ERP73sHP0BEVHSzcohdvEBjC1nVj+AARjhC56GLyejAtd4
+	 5dEd0Q1IraJo/TToNmoAXOpE74K0NuuNkoJnbGLArJ27sMa6Krf6tpq5fOULbTSCZpX41
+	 MKttdm28+GIF2aq2AenN5opfbt/4pmmZfF2DM0uuEqnuLNLbhwrbccE7DVKHdCJoTug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798714265;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=+Ys2eugHg42R36v62PnUpvG2VxzSKsbkhPENkVfioaI=;
-	b=sxkGkh3X252QxPd1nFlzUwxtHJC/BQ4UIdSREuykm8pvKNj3zQv+6AZhKt+dj54rPRkX
-	 aaFt6Xcj8FJ2RjfxqNR51zb/SYVKd0vpJDtZH3/trm/LgUCiDB9hGQrR4G0cBgKKjRhgy
-	 v86li+b0EozVHIqQIgk/F1lnUBUO9zc2yyQFPjZrXlxq6OrtzBdv9SSufyexHsq7kOcXd
-	 C5gq363IOctqVdsfstbDe0AKZN1YYOLdAGWJclwVLVtNDauZElkRnzQlL5MwPi4M0Beup
-	 3obpKdLnBbMOr7fVUAcGOWETPd4vRYF/3HS37RpAxxHJFEz/DpD18Ire0K81g4ic5JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798714556;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oU4eo2guZnNYhCMtL78ValHnRbh0uRDquGiE12j6avE=;
+	b=D8krbe1R4CSwvhCDrTTpHI5gB0cEqekOf5vCqgNFsSvaD1z+iYpnpTIemykio7pSBjGY
+	 02dNRCXmnMUUMFFoGFXUp6HIwi1xa/lDGiFK4UFunOgjeTQMQqt4CS58CFGAW/vOJ2ALL
+	 vfHLaYvkPmzhCCdq2T7084eoStcEs0o3qna8bwZOr6GiRYkERHJPH7ye1dEXpNBizQXvS
+	 5AQu11fuLlEUIITm51BwJbFQUdmURbLkbjOVY2oaed40k6CyzlcXIo04LG8mUOsbUT6xi
+	 Hr/bzE82KBvBMVGTl9nYK9BH6pU61maf1qeDNYnMvybXmbywNrCIwY10wKCWK4IaDww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wKO5AIzo;
-	arc=none smtp.remote-ip=91.218.175.232
-Received: from out-232.mta0.migadu.com (out-232.mta0.migadu.com [91.218.175.232])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DxVKM9uh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 924A9606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 10:51:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 924A9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5801B606A31F;
+	Thu, 31 Dec 2026 10:55:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wKO5AIzo
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=iMYN8x9rJUtnEjqJbm3t/336EAW9VkV0H/VEJ5l5KdM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798714261; v=1; x=1799319061;
- b=wKO5AIzoJ/7evu21Hrf6V5egdTkgpHOsadttGOtIJMScAUqzpdMhxgo03QuLUfwKKmb+ip8u
- SFzoGcnymJvbyLqcejL1GLPKKKtlqknpfw3bLJDir/voupmIP3XDkRMNzcAYektaVbDOqxicoLV
- qZrl6p+HLjktnRksARPOs6Ws=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id 6c576c79e602586c;
-	Thu, 31 Dec 2026 10:51:01 +0000
-X-Mizu-Trace-ID: 6c576c79e602586c
-X-Migadu-Flow: FLOW_OUT
-From: xu.xin@linux.dev
-To: Andrew Morton <akpm@linux-foundation.org>,
-	yang.yang29@zte.com.cn,
-	bsingharora@gmail.com
-Cc: linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	"Xu Xin (vivo)" <xu.xin@linux.dev>
-Subject: [PATCH] delayacct: support per-type delay accounting via bitmap sysctl
-Date: Thu, 31 Dec 2026 18:50:45 +0800
-Message-Id: <20261231105045.6232-1-xu.xin@linux.dev>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DxVKM9uh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4A911F000DA;
+	Thu, 31 Dec 2026 10:55:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798714556;
+	bh=oU4eo2guZnNYhCMtL78ValHnRbh0uRDquGiE12j6avE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=DxVKM9uhaRxu+32GZ9+Ds5hv5Spr4djcbFRmjjipTczWfVlhfYkyfCNjHKFvbh/On
+	 A2oxSVt9dySMyftAD1P3N0UR8G2xX4Py4MeXmW5zeiW8pGqhe0q/uStY1V2QTVm5wS
+	 EBDjQ9LJt5bC9Zzyel3ZzokSsrnHSCbbhqt6WQzYW33BBYy7udXA/OUkdVAH6mYRdG
+	 jz7wfEPr5S4bg/IyK9JTzDUl5AS642nZqO20KOU72JcxsRYhSh4YhJhTNGXnLkKV4g
+	 MNl/qK3cMQGeiG02rcbIw3xl69X10CPp1xtlHHi7FPfxYErftAZOS67R9NYPK0Jhhg
+	 AHwindtGND/YQ==
+Subject: Re: [PATCH net] net: phonet: protect GPRS socket callbacks with RCU
+From: netdev-bot+sashiko@kernel.org
+To: luob87709@gmail.com
+Cc: courmisch@gmail.com, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Thu, 31 Dec 2026 10:55:55 +0000
+Message-ID: <179871455514.2435140.7565029904359505541@kernel.org>
+In-Reply-To: <179852005539.515.13262833247922613396.phonet-gprs-rcu-v1@b4>
+References: <179852005539.515.13262833247922613396.phonet-gprs-rcu-v1@b4>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,385 +62,321 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: "Xu Xin (vivo)" <xu.xin@linux.dev>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-Currently /proc/sys/kernel/task_delayacct is a boolean switch: once
-enabled, all delay types (blkio, swapin, freepages, thrashing, compact,
-wpcopy and irq) are accounted unconditionally.  This all-or-nothing
-behavior is unfriendly to latency-sensitive or performance-critical
-systems: users who only care about one or a few delay types still pay
-the accounting overhead of every type, while disabling it completely
-loses the visibility they need.
+Critical: 0 · High: 0 · Medium: 1 (4) · Low: 2
 
-Extend /proc/sys/kernel/task_delayacct from a boolean switch to an
-8-bit bitmap so latency-sensitive systems can account only the delay
-types they care about. Bit 0 (value 1) keeps the legacy semantics and
-enables all delay types (bits 1-7, 0xfe); combining bit 0 with other
-bits is rejected with -EINVAL. Bits 1-7 select blkio, swapin,
-freepages, thrashing, compact, wpcopy and irq individually (valid
-combinations 0..254).
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Backward compatibility is preserved: the existing 0/1 semantics are
-unchanged.
+- [Medium] The smp_rmb() in gprs_write_space() is documented as pairing
+  with rcu_assign_sk_user_data() in gprs_detach(), but that call gives…
+- [Low] The patch changes the "attached" message in gprs_attach() from
+  printk(KERN_DEBUG) to netdev_dbg(), but leaves the matching "detached"…
+- [Low] The smp_wmb() added in gprs_attach() to publish sk_user_data
+  before the callbacks has no matching read barrier on the lockless…
 
-Signed-off-by: Xu Xin (vivo) <xu.xin@linux.dev>
----
- Documentation/admin-guide/sysctl/kernel.rst |  25 ++++-
- include/linux/delayacct.h                   |  38 ++++---
- kernel/delayacct.c                          | 111 +++++++++++++++++---
- 3 files changed, 141 insertions(+), 33 deletions(-)
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but while GPRS
+  is attached, gprs_write_space() and gprs_state_change() act only on…
+- [Medium] This problem wasn't introduced by this patch, but
+  gprs_attach() installs gprs_data_ready() and returns without draining…
+- [Medium] This problem wasn't introduced by this patch, but gprs_xmit()
+  charges the full skb->truesize to the PEP socket with…
+- [Medium] This problem wasn't introduced by this patch, but gprs_xmit()
+  calls netif_stop_queue(dev) and then re-checks pep_writeable(sk) with…
 
-diff --git a/Documentation/admin-guide/sysctl/kernel.rst b/Documentation/admin-guide/sysctl/kernel.rst
-index 608055d7ccc4..cae158c5f0aa 100644
---- a/Documentation/admin-guide/sysctl/kernel.rst
-+++ b/Documentation/admin-guide/sysctl/kernel.rst
-@@ -1263,9 +1263,28 @@ task_delayacct
- ===============
- 
- Enables/disables task delay accounting (see
--Documentation/accounting/delay-accounting.rst. Enabling this feature incurs
--a small amount of overhead in the scheduler but is useful for debugging
--and performance tuning. It is required by some tools such as iotop.
-+Documentation/accounting/delay-accounting.rst). The value is a bitmap
-+selecting which delay types are accounted:
-+
-+======  ================  ==========================================
-+Bit     Value             Delay type
-+======  ================  ==========================================
-+0       0x01              Legacy ``all``: expands to bits 1-7 (0xfe)
-+1       0x02              wait for synchronous block I/O completion
-+2       0x04              swapping in pages
-+3       0x08              memory reclaim
-+4       0x10              thrashing
-+5       0x20              direct compact
-+6       0x40              write-protect copy
-+7       0x80              IRQ/SOFTIRQ
-+======  ================  ==========================================
-+
-+Valid values are 0 to 255 (0xff). Writing 1 retains the original behavior
-+of enabling all delay types; reading back returns the expanded mask (0xfe).
-+Bit 0 cannot be combined with other bits, so values such as 3 or 255 are
-+rejected with ``-EINVAL``. Enabling this feature incurs a small amount
-+of overhead in the scheduler but is useful for debugging and performance
-+tuning. It is required by some tools such as iotop.
- 
- sched_schedstats
- ================
-diff --git a/include/linux/delayacct.h b/include/linux/delayacct.h
-index ecb06f16d22c..b864dce1987a 100644
---- a/include/linux/delayacct.h
-+++ b/include/linux/delayacct.h
-@@ -85,8 +85,14 @@ struct task_delay_info {
- #include <linux/jump_label.h>
- 
- #ifdef CONFIG_TASK_DELAY_ACCT
--DECLARE_STATIC_KEY_FALSE(delayacct_key);
--extern int delayacct_on;	/* Delay accounting turned on/off */
-+DECLARE_STATIC_KEY_FALSE(delayacct_blkio_key);
-+DECLARE_STATIC_KEY_FALSE(delayacct_swapin_key);
-+DECLARE_STATIC_KEY_FALSE(delayacct_freepages_key);
-+DECLARE_STATIC_KEY_FALSE(delayacct_thrashing_key);
-+DECLARE_STATIC_KEY_FALSE(delayacct_compact_key);
-+DECLARE_STATIC_KEY_FALSE(delayacct_wpcopy_key);
-+DECLARE_STATIC_KEY_FALSE(delayacct_irq_key);
-+extern unsigned int delayacct_enabled_mask;	/* Enabled delay accounting types */
- extern struct kmem_cache *delayacct_cache;
- extern void delayacct_init(void);
- 
-@@ -112,7 +118,7 @@ static inline void delayacct_tsk_init(struct task_struct *tsk)
- {
- 	/* reinitialize in case parent's non-null pointer was dup'ed*/
- 	tsk->delays = NULL;
--	if (delayacct_on)
-+	if (delayacct_enabled_mask)
- 		__delayacct_tsk_init(tsk);
- }
- 
-@@ -128,7 +134,7 @@ static inline void delayacct_tsk_free(struct task_struct *tsk)
- 
- static inline void delayacct_blkio_start(void)
- {
--	if (!static_branch_unlikely(&delayacct_key))
-+	if (!static_branch_unlikely(&delayacct_blkio_key))
- 		return;
- 
- 	if (current->delays)
-@@ -137,7 +143,7 @@ static inline void delayacct_blkio_start(void)
- 
- static inline void delayacct_blkio_end(struct task_struct *p)
- {
--	if (!static_branch_unlikely(&delayacct_key))
-+	if (!static_branch_unlikely(&delayacct_blkio_key))
- 		return;
- 
- 	if (p->delays)
-@@ -153,7 +159,7 @@ static inline __u64 delayacct_blkio_ticks(struct task_struct *tsk)
- 
- static inline void delayacct_freepages_start(void)
- {
--	if (!static_branch_unlikely(&delayacct_key))
-+	if (!static_branch_unlikely(&delayacct_freepages_key))
- 		return;
- 
- 	if (current->delays)
-@@ -162,7 +168,7 @@ static inline void delayacct_freepages_start(void)
- 
- static inline void delayacct_freepages_end(void)
- {
--	if (!static_branch_unlikely(&delayacct_key))
-+	if (!static_branch_unlikely(&delayacct_freepages_key))
- 		return;
- 
- 	if (current->delays)
-@@ -171,7 +177,7 @@ static inline void delayacct_freepages_end(void)
- 
- static inline void delayacct_thrashing_start(bool *in_thrashing)
- {
--	if (!static_branch_unlikely(&delayacct_key))
-+	if (!static_branch_unlikely(&delayacct_thrashing_key))
- 		return;
- 
- 	if (current->delays)
-@@ -180,7 +186,7 @@ static inline void delayacct_thrashing_start(bool *in_thrashing)
- 
- static inline void delayacct_thrashing_end(bool *in_thrashing)
- {
--	if (!static_branch_unlikely(&delayacct_key))
-+	if (!static_branch_unlikely(&delayacct_thrashing_key))
- 		return;
- 
- 	if (current->delays)
-@@ -189,7 +195,7 @@ static inline void delayacct_thrashing_end(bool *in_thrashing)
- 
- static inline void delayacct_swapin_start(void)
- {
--	if (!static_branch_unlikely(&delayacct_key))
-+	if (!static_branch_unlikely(&delayacct_swapin_key))
- 		return;
- 
- 	if (current->delays)
-@@ -198,7 +204,7 @@ static inline void delayacct_swapin_start(void)
- 
- static inline void delayacct_swapin_end(void)
- {
--	if (!static_branch_unlikely(&delayacct_key))
-+	if (!static_branch_unlikely(&delayacct_swapin_key))
- 		return;
- 
- 	if (current->delays)
-@@ -207,7 +213,7 @@ static inline void delayacct_swapin_end(void)
- 
- static inline void delayacct_compact_start(void)
- {
--	if (!static_branch_unlikely(&delayacct_key))
-+	if (!static_branch_unlikely(&delayacct_compact_key))
- 		return;
- 
- 	if (current->delays)
-@@ -216,7 +222,7 @@ static inline void delayacct_compact_start(void)
- 
- static inline void delayacct_compact_end(void)
- {
--	if (!static_branch_unlikely(&delayacct_key))
-+	if (!static_branch_unlikely(&delayacct_compact_key))
- 		return;
- 
- 	if (current->delays)
-@@ -225,7 +231,7 @@ static inline void delayacct_compact_end(void)
- 
- static inline void delayacct_wpcopy_start(void)
- {
--	if (!static_branch_unlikely(&delayacct_key))
-+	if (!static_branch_unlikely(&delayacct_wpcopy_key))
- 		return;
- 
- 	if (current->delays)
-@@ -234,7 +240,7 @@ static inline void delayacct_wpcopy_start(void)
- 
- static inline void delayacct_wpcopy_end(void)
- {
--	if (!static_branch_unlikely(&delayacct_key))
-+	if (!static_branch_unlikely(&delayacct_wpcopy_key))
- 		return;
- 
- 	if (current->delays)
-@@ -243,7 +249,7 @@ static inline void delayacct_wpcopy_end(void)
- 
- static inline void delayacct_irq(struct task_struct *task, u32 delta)
- {
--	if (!static_branch_unlikely(&delayacct_key))
-+	if (!static_branch_unlikely(&delayacct_irq_key))
- 		return;
- 
- 	if (task->delays)
-diff --git a/kernel/delayacct.c b/kernel/delayacct.c
-index ea1424524654..90b61ac74ab6 100644
---- a/kernel/delayacct.c
-+++ b/kernel/delayacct.c
-@@ -14,6 +14,26 @@
- #include <linux/delayacct.h>
- #include <linux/minmax.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
-+
-+/*
-+ * Bitmap of delay accounting types, used by /proc/sys/kernel/task_delayacct.
-+ *
-+ * Bit 0 (DELAYACCT_ALL) is the legacy "enable everything" bit. Writing 1 is
-+ * equivalent to enabling all delay types (DELAYACCT_MASK_ALL), preserving
-+ * the original 0/1 sysctl semantics.
-+ */
-+#define DELAYACCT_ALL		BIT(0)	/* legacy: enable all delay types */
-+#define DELAYACCT_BLKIO		BIT(1)
-+#define DELAYACCT_SWAPIN	BIT(2)
-+#define DELAYACCT_FREEPAGES	BIT(3)
-+#define DELAYACCT_THRASHING	BIT(4)
-+#define DELAYACCT_COMPACT	BIT(5)
-+#define DELAYACCT_WPCOPY	BIT(6)
-+#define DELAYACCT_IRQ		BIT(7)
-+
-+#define DELAYACCT_MASK_ALL	GENMASK(7, 1)
-+#define DELAYACCT_MAX		(DELAYACCT_MASK_ALL | DELAYACCT_ALL)
- 
- #define UPDATE_DELAY(type) \
- do { \
-@@ -29,24 +49,80 @@ do { \
- 	d->type##_count += tsk->delays->type##_count; \
- } while (0)
- 
--DEFINE_STATIC_KEY_FALSE(delayacct_key);
--int delayacct_on __read_mostly;	/* Delay accounting turned on/off */
-+static DEFINE_MUTEX(delayacct_sysctl_mutex);
-+
-+DEFINE_STATIC_KEY_FALSE(delayacct_blkio_key);
-+DEFINE_STATIC_KEY_FALSE(delayacct_swapin_key);
-+DEFINE_STATIC_KEY_FALSE(delayacct_freepages_key);
-+DEFINE_STATIC_KEY_FALSE(delayacct_thrashing_key);
-+DEFINE_STATIC_KEY_FALSE(delayacct_compact_key);
-+DEFINE_STATIC_KEY_FALSE(delayacct_wpcopy_key);
-+DEFINE_STATIC_KEY_FALSE(delayacct_irq_key);
-+unsigned int delayacct_enabled_mask __read_mostly;	/* Enabled delay types */
- struct kmem_cache *delayacct_cache;
- 
--static void set_delayacct(bool enabled)
-+struct delayacct_key_map {
-+	unsigned int bit;
-+	struct static_key_false *key;
-+};
-+
-+static const struct delayacct_key_map delayacct_keys[] = {
-+	{ DELAYACCT_BLKIO,     &delayacct_blkio_key },
-+	{ DELAYACCT_SWAPIN,    &delayacct_swapin_key },
-+	{ DELAYACCT_FREEPAGES, &delayacct_freepages_key },
-+	{ DELAYACCT_THRASHING, &delayacct_thrashing_key },
-+	{ DELAYACCT_COMPACT,   &delayacct_compact_key },
-+	{ DELAYACCT_WPCOPY,    &delayacct_wpcopy_key },
-+	{ DELAYACCT_IRQ,       &delayacct_irq_key },
-+};
-+
-+static void set_delayacct(unsigned int state)
- {
--	if (enabled) {
--		static_branch_enable(&delayacct_key);
--		delayacct_on = 1;
--	} else {
--		delayacct_on = 0;
--		static_branch_disable(&delayacct_key);
-+	unsigned int new_mask, diff;
-+	int i;
-+
-+	if (state & DELAYACCT_ALL)
-+		new_mask = DELAYACCT_MASK_ALL;
-+	else
-+		new_mask = state & DELAYACCT_MASK_ALL;
-+
-+	mutex_lock(&delayacct_sysctl_mutex);
-+	if (new_mask == delayacct_enabled_mask)
-+		goto unlock;
-+
-+	/*
-+	 * Publish the new mask before enabling keys so that tasks forked from
-+	 * now on get a task_delay_info to account into.  When disabling, clear
-+	 * it only after the keys are off.
-+	 */
-+	diff = new_mask ^ delayacct_enabled_mask;
-+	if (new_mask)
-+		delayacct_enabled_mask = new_mask;
-+
-+	/* Only flip the static keys whose bit actually changed. */
-+	for (i = 0; i < ARRAY_SIZE(delayacct_keys); i++) {
-+		unsigned int bit = delayacct_keys[i].bit;
-+
-+		if (!(diff & bit))
-+			continue;
-+
-+		if (new_mask & bit)
-+			static_branch_enable(delayacct_keys[i].key);
-+		else
-+			static_branch_disable(delayacct_keys[i].key);
- 	}
-+
-+	if (!new_mask)
-+		delayacct_enabled_mask = 0;
-+unlock:
-+	mutex_unlock(&delayacct_sysctl_mutex);
- }
- 
-+static bool delayacct_boot_enable;
-+
- static int __init delayacct_setup_enable(char *str)
- {
--	delayacct_on = 1;
-+	delayacct_boot_enable = true;
- 	return 1;
- }
- __setup("delayacct", delayacct_setup_enable);
-@@ -54,15 +130,18 @@ __setup("delayacct", delayacct_setup_enable);
- void delayacct_init(void)
- {
- 	delayacct_cache = KMEM_CACHE(task_delay_info, SLAB_PANIC|SLAB_ACCOUNT);
-+	if (delayacct_boot_enable)
-+		set_delayacct(DELAYACCT_ALL);
- 	delayacct_tsk_init(&init_task);
--	set_delayacct(delayacct_on);
- }
- 
- #ifdef CONFIG_SYSCTL
-+static const int delayacct_max = DELAYACCT_MAX;
-+
- static int sysctl_delayacct(const struct ctl_table *table, int write, void *buffer,
- 		     size_t *lenp, loff_t *ppos)
- {
--	int state = delayacct_on;
-+	int state = delayacct_enabled_mask;
- 	struct ctl_table t;
- 	int err;
- 
-@@ -74,8 +153,12 @@ static int sysctl_delayacct(const struct ctl_table *table, int write, void *buff
- 	err = proc_dointvec_minmax(&t, write, buffer, lenp, ppos);
- 	if (err < 0)
- 		return err;
--	if (write)
-+	if (write) {
-+		/* BIT(0) is the legacy "all" value and cannot be combined. */
-+		if ((state & DELAYACCT_ALL) && state != DELAYACCT_ALL)
-+			return -EINVAL;
- 		set_delayacct(state);
-+	}
- 	return err;
- }
- 
-@@ -87,7 +170,7 @@ static const struct ctl_table kern_delayacct_table[] = {
- 		.mode           = 0644,
- 		.proc_handler   = sysctl_delayacct,
- 		.extra1         = SYSCTL_ZERO,
--		.extra2         = SYSCTL_ONE,
-+		.extra2         = (void *)&delayacct_max,
- 	},
- };
- 
+--
+
+net: phonet: protect GPRS socket callbacks with RCU
+
+This commit protects sk->sk_user_data with RCU in the GPRS socket callbacks,
+so that gprs_write_space() called from sock_wfree() no longer races with
+gprs_detach(). It also moves the pn->ifindex updates, the sock_hold() and the
+detach check under lock_sock(sk).
+
+> diff --git a/net/phonet/pep-gprs.c b/net/phonet/pep-gprs.c
+> index 7f68d8662cfb0..7680c52310d32 100644
+> --- a/net/phonet/pep-gprs.c
+> +++ b/net/phonet/pep-gprs.c
+
+[ ... ]
+
+> @@ -137,23 +141,41 @@ static int gprs_recv(struct gprs_dev *gp, struct sk_buff *skb)
+
+[ ... ]
+
+>  static void gprs_write_space(struct sock *sk)
+>  {
+> -	struct gprs_dev *gp = sk->sk_user_data;
+> +	void (*write_space)(struct sock *sk) = NULL;
+> +	struct gprs_dev *gp;
+>  
+> -	if (netif_running(gp->dev))
+> -		gprs_writeable(gp);
+> +	rcu_read_lock();
+> +	gp = rcu_dereference_sk_user_data(sk);
+> +	if (gp) {
+> +		if (netif_running(gp->dev))
+> +			gprs_writeable(gp);
+
+[Severity: Medium]
+This is a pre-existing issue, but can a task already sleeping in
+pep_sendmsg() miss its wakeup while GPRS is attached?
+
+When gp is set, gprs_write_space() only wakes the netdev queue, and
+gprs_state_change() only stops the queue and drops the carrier. Neither calls
+the saved old_write_space or old_state_change callback.
+
+If one thread is waiting for credits here:
+
+net/phonet/pep.c:pep_sendmsg() {
+    ...
+	done = sk_wait_event(sk, &timeo, atomic_read(&pn->tx_credits), &wait);
+    ...
+}
+
+and another thread then enables PNPIPE_ENCAP_IP, a later credit grant or pipe
+disconnect does not wake sk_sleep(sk).
+
+gprs_detach() restores the callbacks without waking anyone, so the task would
+stay asleep after detach until a signal or another event arrives. Should these
+callbacks also forward to the saved ones, or should gprs_detach() issue a
+wakeup?
+
+> +	} else {
+> +		/* Pairs with rcu_assign_sk_user_data() in gprs_detach(). */
+> +		smp_rmb();
+> +		write_space = READ_ONCE(sk->sk_write_space);
+> +	}
+> +	rcu_read_unlock();
+> +
+> +	if (write_space && write_space != gprs_write_space)
+> +		write_space(sk);
+>  }
+>  
+>  /*
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but could gprs_xmit(), which
+follows gprs_write_space() in net/phonet/pep-gprs.c, leave the TX queue
+stopped while credits are available?
+
+net/phonet/pep-gprs.c:gprs_xmit() {
+    ...
+	netif_stop_queue(dev);
+	if (pep_writeable(sk))
+		netif_wake_queue(dev);
+    ...
+}
+
+There is no full barrier between setting the queue's XOFF bit and reading
+tx_credits. On a weakly ordered CPU this seems possible:
+
+CPU0 gprs_xmit()                    CPU1 pipe_rcv_status()
+  reads tx_credits == 0
+                                      sets tx_credits = 1
+                                      gprs_write_space()
+                                        queue not seen as stopped,
+                                        wake is skipped
+  XOFF bit becomes visible
+
+Would smp_mb__after_atomic() between the two calls close this, as
+netif_txq_try_stop() does?
+
+[Severity: Medium]
+This is a pre-existing issue, but does the gprs_xmit()->pep_write() path leave
+sk->sk_wmem_alloc elevated for skbs that carry a frag_list?
+
+gprs_xmit() charges the full truesize to the PEP socket:
+
+net/phonet/pep-gprs.c:gprs_xmit() {
+    ...
+	skb_orphan(skb);
+	skb_set_owner_w(skb, sk);
+	len = skb->len;
+	err = pep_write(sk, skb);
+    ...
+}
+
+On a pipe that is not aligned, pep_write() then reduces truesize while the
+socket still owns the skb:
+
+net/phonet/pep.c:pep_write() {
+    ...
+	skb->len -= flen;
+	skb->data_len -= flen;
+	skb->truesize -= flen;
+    ...
+}
+
+When the skb is freed, sock_wfree() uncharges only the reduced truesize, so
+flen stays charged for each such packet.
+
+gprs_setup() advertises NETIF_F_FRAGLIST, and gprs_recv() builds frag_list
+skbs for misaligned data, so forwarding between two gprs interfaces looks like
+one way to get here.
+
+After gprs_detach() and close(), would sk_wmem_alloc then never reach zero, so
+that the PEP socket is never freed?
+
+[ ... ]
+
+> @@ -273,18 +295,22 @@ int gprs_attach(struct sock *sk)
+>  		err = -EINVAL;
+>  		goto out_rel;
+>  	}
+> -	sk->sk_user_data	= gp;
+> +	sock_hold(sk);
+>  	gp->old_state_change	= sk->sk_state_change;
+>  	gp->old_data_ready	= sk->sk_data_ready;
+>  	gp->old_write_space	= sk->sk_write_space;
+> -	sk->sk_state_change	= gprs_state_change;
+> -	sk->sk_data_ready	= gprs_data_ready;
+> -	sk->sk_write_space	= gprs_write_space;
+> +	rcu_assign_sk_user_data(sk, gp);
+> +	/* Ensure sk_user_data is published before installing callbacks. */
+> +	smp_wmb();
+
+[Severity: Low]
+Which read barrier does this smp_wmb() in gprs_attach() pair with?
+
+The lockless reader does:
+
+sock_wfree()
+  sk_write_space = READ_ONCE(sk->sk_write_space);
+  sk_write_space(sk);
+    gprs_write_space()
+      gp = rcu_dereference_sk_user_data(sk);
+
+There is no read barrier between the two loads, and the smp_rmb() in
+gprs_write_space() comes after the sk_user_data load. A weakly ordered CPU
+could run the newly installed gprs_write_space() and still see the old NULL
+sk_user_data.
+
+The new NULL check makes this harmless as far as I can tell, but the comment
+describes an ordering that the reader does not get.
+
+Could gprs_write_space() use an smp_rmb() before loading sk_user_data?
+Alternatively, could the smp_wmb() be dropped, with a comment saying that NULL
+is tolerated during attach?
+
+> +	WRITE_ONCE(sk->sk_state_change, gprs_state_change);
+> +	WRITE_ONCE(sk->sk_data_ready, gprs_data_ready);
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but what happens to packets already
+in sk->sk_receive_queue when gprs_attach() installs gprs_data_ready()?
+
+gprs_attach() returns without draining the queue. With
+PN_ONE_CREDIT_FLOW_CONTROL, a data packet queued before attach has already
+used the only RX credit:
+
+net/phonet/pep.c:pipe_do_rcv() {
+    ...
+		pn->rx_credits--;
+		queue = &sk->sk_receive_queue;
+		goto queue;
+    ...
+}
+
+On the GPRS side the credit is only returned by pep_read(), which is only
+called from gprs_data_ready(). The peer has no credit to send the data packet
+that would trigger that call.
+
+Can GPRS receive stall here until a control request arrives or userspace calls
+recvmsg() on the socket?
+
+> +	WRITE_ONCE(sk->sk_write_space, gprs_write_space);
+> +
+> +	ifindex = dev->ifindex;
+> +	WRITE_ONCE(pep_sk(sk)->ifindex, ifindex);
+> +	netdev_dbg(dev, "attached\n");
+
+[Severity: Low]
+Was it intended to convert only the attached message in gprs_attach()?
+
+The matching message in gprs_detach() is still an unconditional printk:
+
+	printk(KERN_DEBUG"%s: detached\n", dev->name);
+
+Without DEBUG or an enabled dynamic debug site, the log will show
+"gprsN: detached" with no earlier "gprsN: attached". Could both sites use the
+same helper?
+
+>  	release_sock(sk);
+> -	sock_hold(sk);
+> -
+> -	printk(KERN_DEBUG"%s: attached\n", dev->name);
+> -	return dev->ifindex;
+> +	return ifindex;
+
+[ ... ]
+
+> @@ -294,14 +320,22 @@ int gprs_attach(struct sock *sk)
+>  
+>  void gprs_detach(struct sock *sk)
+>  {
+
+[ ... ]
+
+> +	WRITE_ONCE(sk->sk_state_change, gp->old_state_change);
+> +	WRITE_ONCE(sk->sk_data_ready, gp->old_data_ready);
+> +	WRITE_ONCE(sk->sk_write_space, gp->old_write_space);
+> +	rcu_assign_sk_user_data(sk, NULL);
+
+[Severity: Medium]
+Does rcu_assign_sk_user_data(sk, NULL) in gprs_detach() provide the ordering
+that the smp_rmb() in gprs_write_space() relies on?
+
+The comment there says:
+
+		/* Pairs with rcu_assign_sk_user_data() in gprs_detach(). */
+		smp_rmb();
+
+but rcu_assign_pointer() skips the release for a constant NULL:
+
+include/linux/rcupdate.h:rcu_assign_pointer() {
+    ...
+	if (__builtin_constant_p(v) && (_r_a_p__v) == (uintptr_t)NULL)
+		WRITE_ONCE((p), (typeof(p))(_r_a_p__v));
+	else
+		smp_store_release(&p, RCU_INITIALIZER((typeof(p))_r_a_p__v));
+    ...
+}
+
+The sk_user_data wrapper passes __tmp1 | __tmp2, which an optimized build is
+expected to fold to constant zero, and it adds no barrier of its own.
+
+That would leave the sk_write_space restore and the sk_user_data clear
+unordered. On a weakly ordered CPU, a concurrent sock_wfree() that already
+loaded gprs_write_space could then do:
+
+gprs_write_space()
+  gp = rcu_dereference_sk_user_data(sk);       <- NULL
+  smp_rmb();
+  write_space = READ_ONCE(sk->sk_write_space); <- still gprs_write_space
+  if (write_space && write_space != gprs_write_space)
+      write_space(sk);                         <- skipped
+
+Can the wakeup be lost this way, leaving a task waiting for send buffer space
+or EPOLLOUT on the PEP socket asleep after detach?
+
+Would an smp_wmb() before clearing sk_user_data, or clearing it with
+smp_store_release(), fix this? The pairing comment would need an update to
+match.
+
+> +	WRITE_ONCE(pep_sk(sk)->ifindex, 0);
+>  	release_sock(sk);
+>  
+>  	printk(KERN_DEBUG"%s: detached\n", dev->name);
+
+[ ... ]
+
 -- 
-2.34.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/179852005539.515.13262833247922613396.phonet-gprs-rcu-v1%40b4
