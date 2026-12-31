@@ -1,109 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798730419;
-	b=A714Y0wrFkkLxEKtCcGTkUYgQH9h0bBsn0WbhJdrowTLSaOwPptTfGzGdUFElsGwG1X9
-	 9UBLYjLb3S26ov8ZiTgsLAOvdPDrjzjeuhWpaWT9NY0oWEBI0Oyp0su5paMg3cHRs86iN
-	 S4aRAy5NSQ2ZeDZFEBmD/lYvPajXksnVOuU6MPRmNFjnI+VrD0tymf5XIYwS9aWIC2MHy
-	 rQO03TUMzG8TMkr/js1Wg+eLzMa+bNOK9ClHSxiSwCy4Av5T+QeIDSkm7iimSPshTsHd6
-	 IJPz13JeU+U69d7LhruQSObx+ukZvetTulliyGoKZBoiYonPlr5saYFA1JKKBFJpo2A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798730419;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=wBrHBoVAs3SKThSUL5Y5X6IAfXpYb0GgLMJv7EeLWFM=;
-	b=cB5P9ea0mWs4GuJTmIJczaw9B20ViWtfieh1iGrQXYuK+7QgfvCt3bSKXeIcpha6ywlw
-	 fbcHMeo+UWz3KFIgMQ/jBkvP+CNYPes92HWgp+tytFtjCxXGOAE2hzxdJaVqQXzubvnV5
-	 GBApt6zpYrlBqobZQjYX++6PY1qPN1xps0/kOJkkvGkNV3PQWHmYyCfl3DZUCb9J0jzav
-	 IvluqENRcYEYejX8Vhm2BDrIdTUdoUFx1bVKvLHHU0sNiQNVDe7eJVLsB8cflxvweuruk
-	 ephLFmFllziMkEbquKJQVI48m+4OmycfRnkFzl7Ws25TglUktGIO00W3xYXnQeUs5pw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=HansenPartnership.com;
-	spf=pass smtp.mailfrom=HansenPartnership.com;
-	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=GMDORGJC;
-	arc=none smtp.remote-ip=198.37.111.173
-Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798730551;
+	b=K1NpsDFa3bfGU+wDeGyluj+Yp/+7Mx0OHrtnDMgHQpfzJCqT+bzYcelJ65B+Om4kxarW
+	 mLsybCJnGQrdzew7b+LSRovDMHQbRKUAO/ELaJnG+jVCxI6WhC/Lt1xTm/1pDx6M21Nex
+	 /z86LG9gTX3tGj2UMNd9j3z1WoSlLAZiVu0T2xKf3kzWy3oRdCO1d5bA88omImZ5aSQi+
+	 yYJXgvTBsselT5bxeeiideE3GuU8w3ryTdyYTfj5VD9xtSLnxOHbrWAetqhh66duB3Icc
+	 o0BDGV8Yueze80yco+iin+5//KxJtioYxR2aH4+x4fXr9WE4rGmzSM9mpMISGjW/Ncg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798730551;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NCADLervjm1kartlO32hqaPFAALIduY+dCiz/C+0oI8=;
+	b=dYlxS9CfOsLJoQnWq2qIJgKeDAlEnm3lgsFXX349X3LcA0QUdsFywYUx5Rihh5ICw7iu
+	 16KaAkRUepJrIp1VMQgDGMECWpw6s+TN58wKdpH1y+1aKaRnhpByUvXC3maQRFh4E96C1
+	 OjURYBat6MSyN/sJ62VC/8CbrOaHLdfivsocbsH1uZ7PgdnOUITQJlQAxHpbFBiF/Wzlt
+	 xnMJr/02Hdgxdk62sXH/lhVjf0p9Gj87BOfbSHWLNDSrWtDwhqP6ltewRqaSz2UJajo/S
+	 wE1bSiNOFXpsJbUMm17RaVQmcwrpf9x7rHvMUsx+WsZFs5TwWpBBJMQbRhvPyxtMQIw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLAYkYw4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8032606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 15:22:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLAYkYw4
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798730551;
+	b=Ipno3tCjzm3BzXwNkaAaWDWPS1cX2hd1m/gbqASqi8oSpXGof5n37vHAoCAqUkCDQ57G
+	 zM/Xs95QXFp3nOQ4pG5UEG+h0QbR3l8zDS+xwYR6dP11Pd0U9oP618MnGnL0aobpyveR0
+	 zQHnTMhxjBxM8GLpjO1cF+W7eNs/4L0q5637L9HKyyTnoKKrAMKCigiW/767ZchPdZStY
+	 z7vExf1BoAEZQgZsoSAakTZNUlo+HAc51SRGSz8pAXIkuZTv6/2N5gM2C6PsfWfWATC9L
+	 hQx82QBzi/KOsAOx3ydNdneyh48+ZfITnZjSIr0WkdrjHUiEng3VqtSytNNO31VO6uA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798730551;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NCADLervjm1kartlO32hqaPFAALIduY+dCiz/C+0oI8=;
+	b=ULKDV1AFGqdZugTSVUGAJH6cWFpk11GMveOxv+C1nP8bYxTa14Vgy060wjfWSUkOn4wh
+	 bNcnjw3kVM2HEteRCqidiJsjZeKw6v5N3q6r/Uk1qKXwH6sxwTa7gdPaov9EYcO1hY02L
+	 +S4C4jmN7btAxgx3wG7EiGxLJL0Kc+Vucmqvmdd6HYKdBARm5gQwIpXiUoX+cV/B5Jvrm
+	 hckb40YFx/8aBWYn76tXPKtLOP0tNLIDWKe++Qg1AJBcSOpcH9fGP7T7+01PwLSqCDrVM
+	 FMF/VFoNJjsHQvOyz8lHyTHhwWmEmLkZxj+TeuHk3lJV5OQUkyntFJ+aBVMCuXpzM6Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CBCD606A684;
-	Thu, 31 Dec 2026 15:20:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CBCD606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=GMDORGJC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=hansenpartnership.com; s=20151216; t=1798730416;
-	bh=pkGWZo658Rr3XS4xVhYXnmG+9cfkv9pZHcNbpSO6flI=;
-	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
-	b=GMDORGJCLZHdANi+EoN9iJ3uLw2TshJ2hIUr++5Mj+YtukpDW6UJNGuRx70hrIYxW
-	 BbY7Iz2hKV8RWQKo1VYXMMRuGS19J1kBskH6V54RbMSzvcTYbhGhkBPUe4rxKVioro
-	 LNSML85CibFap2TvaxmK2ZOHCrbKpuRVshN51vIg=
-Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:8521::8309])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id A3B7C1C01C3;
-	Thu, 31 Dec 2026 10:20:15 -0500 (EST)
-Message-ID: <104f4309d22e1b78de64d7f2e73f2a9f9e16e91e.camel@HansenPartnership.com>
-Subject: Re: [PATCH RFC v2 00/15] fs: add seals to open files
-From: James Bottomley <James.Bottomley@HansenPartnership.com>
-To: Andy Lutomirski <luto@kernel.org>, Josef Bacik <josef@bacik.io>
-Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro	
- <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Jeff Layton	
- <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, Amir Goldstein	
- <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai	
- <aleksa@amutable.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>,
- Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>,
- =?ISO-8859-1?Q?Micka=EBl_Sala=FCn?=	 <mic@digikod.net>,
- =?ISO-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,  Colin Walters
- <walters@verbum.org>, Paul Moore <paul@paul-moore.com>, Serge Hallyn
- <sergeh@kernel.org>,  David Howells <dhowells@redhat.com>, Jarkko Sakkinen
- <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>, Eric Dumazet
- <eric.dumazet@gmail.com>, Kuniyuki Iwashima <kuniyu@google.com>, Paolo
- Abeni	 <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, "David
- S. Miller"	 <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Simon
- Horman	 <horms@kernel.org>, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, Jiri Slaby	 <jirislaby@gmail.com>,
- linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, keyrings@vger.kernel.org, 
-	netdev@vger.kernel.org, io-uring@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Thu, 31 Dec 2026 10:20:15 -0500
-In-Reply-To: <CALCETrXGmDqY9zv-e8z8=VDe=Aq9-MoHovyYXoEmc8zHhitZUA@mail.gmail.com>
-References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
-	 <CALCETrXGmDqY9zv-e8z8=VDe=Aq9-MoHovyYXoEmc8zHhitZUA@mail.gmail.com>
-Autocrypt: addr=James.Bottomley@HansenPartnership.com;
- keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
- lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
- 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
- RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
- X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
- HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
- MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
- FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
- 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
- K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
- tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
- 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
- dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
- QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
- 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
- 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
- rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
- L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
- BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
- yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
- CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
- jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
- e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
- ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
- a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
- L2jzOsA5663bw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2 
+	by smtp.kernel.org (Postfix) with ESMTPS id D61171F000C4;
+	Thu, 31 Dec 2026 15:22:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798730551;
+	bh=NCADLervjm1kartlO32hqaPFAALIduY+dCiz/C+0oI8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=nLAYkYw4UXJSEtz/LjubqPrVBHoBBhQrvWXVH7tG5WxyBMboq7WBZwJTTXuqm2hJ3
+	 pM2lZcqolW9kdY+NWaOJr/ou+NzfewUC2eur7+J+g/Z4cIrhU4mhz2sph0WUbPa0CO
+	 aN9pVldCbITZYCPGXzmy44rAQYqIVfiZ9TVv5C7fxazhSg7XGw5ETM7L1azRsmzjmz
+	 vrrJG9FSSTudOj0aSsK/LjP2pJdcEcQWW9UJn3lP7CraEXbUPOktdyqaTC+yIbawv1
+	 he2yCd93DKqPLDllViKHvDm1J16iwz/oJDskN48VN9hZcY7iNET8SZOw1r9npSE+AU
+	 ZVG+4qKKaLTWA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 620CE58F0A;
+	Thu, 31 Dec 2026 15:22:30 +0000 (UTC)
+From: Chanwoo Park via B4 Relay <devnull+pcw1658.gmail.com@kernel.org>
+Date: Fri, 01 Jan 2027 00:22:30 +0900
+Subject: [PATCH] mei: me: skip mei_csc_pg_blocked() on non-GSCFI and D0i3
+ devices
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,29 +83,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-mei-csc-pg-blocked-v1-1-4d5ee6102d65@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw6CQAxG4VchXdtkigGjr2JcDOUH6gXIVI0J4
+ d0dZfktzlnIkQxOp2KhhLe5TWOG7ArSIY492NpsKkN5CBKEHzBWV557bu6T3tByXYlUMSLiuKc
+ czgmdff7T82Wzv5or9Pk70bp+AYCsBWV2AAAA
+X-Change-ID: 20270101-mei-csc-pg-blocked-65115aaeae93
+To: Alexander Usyskin <alexander.usyskin@intel.com>, 
+ Arnd Bergmann <arnd@arndb.de>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-kernel@vger.kernel.org, Chanwoo Park <pcw1658@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798730549; l=1350;
+ i=pcw1658@gmail.com; s=20261231; h=from:subject:message-id;
+ bh=eQv9//Fl4gEntZnnsnWX+1ygUFeiSmnmJORD2Xj0488=;
+ b=u/fEhHKS3ZWIMyz72Ik4X1UkWsdnxDK+VRwUhb+zqKSa9zFFqpp6mhgt9toOlJWFH639yeiWI
+ T6z4/XVi1mrBQSXI251U8TpcqSoQQ02YhxEMSJFHztNwCyQpA12cw44
+X-Developer-Key: i=pcw1658@gmail.com; a=ed25519;
+ pk=nhPk1g8Olo1Anc9sKGQp99ThZKX06Z4+sUzzZslmvmU=
+X-Endpoint-Received: by B4 Relay for pcw1658@gmail.com/20261231 with
+ auth_id=2066
+X-Original-From: Chanwoo Park <pcw1658@gmail.com>
+Reply-To: pcw1658@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Wed, 2026-12-16 at 12:31 -0800, Andy Lutomirski wrote:
-> On Wed, Dec 16, 2026 at 12:20=E2=80=AFPM Josef Bacik <josef@bacik.io> wro=
-te:
-[...]
-> > - Only the process that opened a file can seal it now, instead of
-> > everybody with the same uid.=C2=A0 Otherwise a child could use it
-> > against its parent (G=C3=BCnther).
->=20
-> I continue to think that this is problematic.=C2=A0 And I still kind of
-> think the best solution is to make sealing be an open/reopen-time
-> operation instead of something that one does to an existing OFD.
+From: Chanwoo Park <pcw1658@gmail.com>
 
-For container managers that's not going to work because a container
-manager likely wants to do privileged operations on the fd before
-sealing it and passing it on to the container (say
-creation/modification of configuration or attestation data and passing
-it on read only).  If the system only trusts the container manager so
-far, the latter may only have the bare fd to work with and so might not
-have enough access to reopen ... unless we add some kind of new
-O_REOPEN flag to openat that actually does a reopen of the underlying
-struct file*.
+While mei_me_hw_start() already avoids calling mei_csc_pg_blocked() when
+hw->d0i3_supported is set, mei_me_irq_thread_handler() calls it
+unconditionally on every interrupt.
 
-Regards,
+PCI_CFG_HFS_2_D3_BLOCK is specific to discrete-GPU CSC/GSCFI firmware; on
+integrated PCH CSME devices (which are not GSCFI and use D0i3), reading
+PCI_CFG_HFS_2 on every IRQ is an unnecessary PCI config-space read and
+could misinterpret unrelated HFS_2 bits.
 
-James
+Guard mei_csc_pg_blocked() so it returns false when !kind_is_gscfi(dev) or
+hw->d0i3_supported is true.
+
+Signed-off-by: Chanwoo Park <pcw1658@gmail.com>
+---
+ drivers/misc/mei/hw-me.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/misc/mei/hw-me.c b/drivers/misc/mei/hw-me.c
+index 8ecd99e63..940a8fb01 100644
+--- a/drivers/misc/mei/hw-me.c
++++ b/drivers/misc/mei/hw-me.c
+@@ -230,6 +230,9 @@ static bool mei_csc_pg_blocked(struct mei_device *dev)
+ 	struct mei_me_hw *hw = to_me_hw(dev);
+ 	u32 reg = 0;
+ 
++	if (!kind_is_gscfi(dev) || hw->d0i3_supported)
++		return false;
++
+ 	hw->read_fws(dev, PCI_CFG_HFS_2, "PCI_CFG_HFS_2", &reg);
+ 	return (reg & PCI_CFG_HFS_2_D3_BLOCK) == PCI_CFG_HFS_2_D3_BLOCK;
+ }
+
+---
+base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
+change-id: 20270101-mei-csc-pg-blocked-65115aaeae93
+
+Best regards,
+--  
+Chanwoo Park <pcw1658@gmail.com>
+
+
