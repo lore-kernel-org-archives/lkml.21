@@ -1,63 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798713278;
-	b=dBiW5vi/EjEtsX4B+eROUwgtEfjdlsuwbmN7bPGi3jPaFA3UzOfg26rAIcvHeM1odQhW
-	 IAeAo8cVJy+J9P54wCrpvYYhktc+EqV92Wu5qTofzECyg+dSHGZtPgAGOdhlkK3BeB+C8
-	 BfKQhRgvNTLsCwp24wBQFpmZDipOxOM9RHlPb1pNGfK/DgD4LMpfE5bDaEthWv5IWxFky
-	 Fn7bDcgBK7uNZU9JugKlcnJSkHf5YWGNAPbeg/5nRze0Rzh+X4htX3mFcppE86LJHHRjk
-	 /FHf8xzbSJ+UJeym97wLJglkTifpmM1eSUgN5Pi1GHzS7FqW40PixIXIvb9k9rofMDw==
+	b=5lpHskMhV79Mlu6DWT2kK4nDEYR9ytsUcEYnAh/e+hZ3e8RClRlawVORNMUH5/8iHKxO
+	 xhJ9uNOVwhjhHSm5q2AzvAjf9KrSfR+szFgKolz0TYo7X098cqpfS9YRwXYZm6/rPNkfz
+	 tu8Uwnv0SubCyWu9KXqzZEwMqVK3s0a9fxwT11nTWImk/FmXxXwQGmuVBd8gIb6SdQ6pT
+	 Yc/YrQLjxBmt+8qfarggQX71zzppucWC5YKbqCy3FOjt96XOzW6AaVSXFNLMthsjImb7F
+	 MzgvDJONLVsbT3+5gU6e1oOz2JJzKargwwE+502J6hhJbTjOtrOt/MombPF91pjCSQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798713278;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=CrwIHZT9yfdVmmfUtceYkDa5zfBVZlEnlN3vAhsx7vA=;
-	b=orP+5YDfikgMk1XSLLmYUmS0PWfht7njr4CZ5VgEpMLTweyon8q49u3C1i3ZL2MWD6AS
-	 PYoBPO+cPqtiWjR8foTuimtVgvlIguwavGq8P6A1ZZsGiIiL3OgW6dRXVjvom8RfPAMqb
-	 dMxrX9YDzCcohCo5zhIyOiAgQk6DIs3yrCZKgMhhg7ntnl0JaUWK8PjCQPYePALRJk/ii
-	 YbqCIahWKp6RBmFy4fhEWyshL1kB2xl5vloK9e5wk4BuObhn0kvkBXj8F9JjErjJKPXBo
-	 EKsFS8Zxs1iVEOI+wfAcqNN4xeLWEwnQpPwkuy0jAboC56/SLeg1RYAlGr2qrKDy33g==
+	bh=tjQue3lWg/IftJNeU3JmZfwEXQk9bDJ+ciJj/Hs5sKg=;
+	b=ZS6VAwGJpcsauaFVz+2U3aChVTjq/50zu4rtKHHUKROo/3zMGXheY7jEaDXYthX/24nG
+	 w5ylRtXFYv6djsPuZyVtBskYFFBOHt9SQorCdtO6l64MChtxgriFpbBeIR/rNCK+5mcL3
+	 Nm5GvjYj+oz6MeTfqJUkgWbuJzLnxQ8HgE8nQ63NsuUNTTJEdfk+tY6QjSpewnIba/uyY
+	 2/71/45psS0ReiPY1uqOfPqoTf5yZNOSkMzikpza3EGsG4WedVzhEMVkbKTffZmwWtg4G
+	 bIjXmwjh33NkGHii0wiGSHmWUYzRL8Bc/yjzFKHwWXN6tb87g/isfGgqdGuLoTlDhKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lg9GpoT4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WWYuNZ/z";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17591606A683;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1757B606A31F;
 	Thu, 31 Dec 2026 10:34:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lg9GpoT4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF1671F000DA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWYuNZ/z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B10961F000DB;
 	Thu, 31 Dec 2026 10:34:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798713277;
-	bh=CrwIHZT9yfdVmmfUtceYkDa5zfBVZlEnlN3vAhsx7vA=;
+	bh=tjQue3lWg/IftJNeU3JmZfwEXQk9bDJ+ciJj/Hs5sKg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lg9GpoT4X8LUMNgWvod0N2kstQF+A4+3np/LHYG5BkmU1bEoYxipih07T9Z+pMoa2
-	 rCqhAUswkhTgyK2GqIstBvWz02Dvg/WzYqWQJ8MHvyCx+Mno9c8/A67f7z+z8qp76k
-	 Kl/w36zz9SPpY/2ayjaMqDqlZMTuwe0owufmmt4CxMFP1pArNbqLqz8EkicwtXIYYF
-	 vH2EY47ZQ9dSyTV39DMGajyXbCnag9EP1OSn4mI2I4gWicWoAefEk8GsxfgA73km0U
-	 58cZP7mwsr2cRRalFgPW3VLBEcQes6hC/XPRyPbCtHRc5VvWL0FP3PdyySKmp8znJa
-	 3/cZvYyFk55Bg==
+	b=WWYuNZ/zq/9LVFG0m/k3id6BUMa/ckYkdSx6b03btRnOQPR0NFPFZzOCo7Dvc2JeI
+	 heIlp0bPwJASiYkfE6GNSdkZyot83Ctr62tzy6CDGCE3b01d/srE4skd1S5o2OMqC5
+	 OlOBgd8o6kORT6opiaDY4mpYAmeJhTX2GyLuqmBv9MBJ2utdcaye/Sx27DC6Wd3wt/
+	 95CbiyEHTcgmUJolVPtm/jchBEpFm4TGOKiq88FGYmn+rmXLdvIUMf1kOD+U/jXu0P
+	 c5nIkEEtps6wHqjuo6oOsUEcnSNaRSDRpAuUD7HOce+f8i0hqTFZsOs+nCSa+vFR3X
+	 cHNzvdWOXT0iw==
 Date: Thu, 31 Dec 2026 11:34:34 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Stefano Radaelli <stefano.radaelli21@gmail.com>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	pierluigi.p@variscite.com, Rob Herring <robh@kernel.org>, 
-	Markus Niebel <Markus.Niebel@ew.tq-group.com>, Mehmet Fide <mehmet.fide@screeningeagle.com>, 
-	Conor Dooley <conor+dt@kernel.org>, Francesco Dolcini <francesco.dolcini@toradex.com>, 
-	Maud Spierings <maudspierings@gocontroll.com>, Sascha Hauer <s.hauer@pengutronix.de>, imx@lists.linux.dev, 
-	Josua Mayer <josua@solid-run.com>, devicetree@vger.kernel.org, Shawn Guo <shawnguo@kernel.org>, 
-	Daniel Baluta <daniel.baluta@nxp.com>, Stefano Radaelli <stefano.r@variscite.com>, 
-	linux-arm-kernel@lists.infradead.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Frank Li <Frank.Li@nxp.com>, linux-kernel@vger.kernel.org, 
-	Ernest Van Hoecke <ernest.vanhoecke@toradex.com>, Fabio Estevam <festevam@gmail.com>, 
-	Joseph Guo <qijian.guo@nxp.com>, Benjamin Hahn <B.Hahn@phytec.de>
-Subject: Re: [PATCH v1 1/3] dt-bindings: arm: fsl: add Variscite DART-MX952
- Boards
-Message-ID: <20261231-delicate-cornflower-wolf-fe664d@quoll>
-References: <cover.1798555375.git.stefano.r@variscite.com>
- <1318483a3819683b111d61c80915edcaaf81cd1d.1798555375.git.stefano.r@variscite.com>
+To: Jiaxing Hu <gahing@gahingwoo.com>
+Cc: devicetree@vger.kernel.org, iommu@lists.linux.dev, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Heiko Stuebner <heiko@sntech.de>, linux-kernel@vger.kernel.org, Will Deacon <will@kernel.org>, 
+	"Joerg Roedel (AMD)" <joro@8bytes.org>, linux-arm-kernel@lists.infradead.org, Igor Velkov <iav@iav.lv>, 
+	linux-rockchip@lists.infradead.org, Conor Dooley <conor+dt@kernel.org>, 
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>, Detlev Casanova <detlev.casanova@collabora.com>, 
+	Robin Murphy <robin.murphy@arm.com>, linux-media@vger.kernel.org
+Subject: Re: [PATCH 1/2] dt-bindings: iommu: rockchip: allow a third clock on
+ the RK3576
+Message-ID: <20261231-great-steel-kangaroo-bf05b2@quoll>
+References: <20261230043030.3150867-1-gahing@gahingwoo.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,24 +64,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <1318483a3819683b111d61c80915edcaaf81cd1d.1798555375.git.stefano.r@variscite.com>
+In-Reply-To: <20261230043030.3150867-1-gahing@gahingwoo.com>
 
 
-On Wed, 30 Dec 2026 17:51:47 +0100, Stefano Radaelli wrote:
-> From: Stefano Radaelli <stefano.r@variscite.com>
+On Wed, 30 Dec 2026 17:30:29 +1300, Jiaxing Hu wrote:
+> The IOMMU of the RK3576 video decoder needs a second bus clock,
+> ACLK_RKVDEC_ROOT_BAK. The other IOMMUs with this compatible have two
+> clocks, so make the third one optional.
 > 
-> Add DT compatible strings for the Variscite DART-MX952 SoM and the
-> Sonata carrier board.
-> 
-> Link: https://variscite.com/system-on-module-som/i-mx-9/i-mx-952/dart-mx952
-> Link: https://variscite.com/carrier-boards/sonata-board/
-> Signed-off-by: Stefano Radaelli <stefano.r@variscite.com>
+> Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
 > ---
->  Documentation/devicetree/bindings/arm/fsl.yaml | 6 ++++++
->  1 file changed, 6 insertions(+)
+> The binding patch for the RK3576 NPU MMU, reviewed but not applied yet,
+> touches the same lines:
+> https://lore.kernel.org/all/20261222041731.2543354-1-gahing@gahingwoo.com/
+> I will rebase whichever of the two is applied later.
+> 
+>  .../bindings/iommu/rockchip,iommu.yaml         | 18 ++++++++++++++++++
+>  1 file changed, 18 insertions(+)
 > 
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
