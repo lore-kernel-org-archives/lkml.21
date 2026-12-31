@@ -1,81 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.187.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798728955;
-	b=KpUNZkkeaJnPtA79l1059TzJgD/+a71lmKZV/NuFeRsU9HLNROkFM2rE0GUPyE4t/VkK
-	 AXqQE2iYEaL+I7BGWQ5zd21RDyrJmcrw9cR7ZzqX3F0OFNDlOjFJAzIjuwKdXCNZKdRmH
-	 t/9yD0koBIrizwu7jww19QL18Y2R/M6ONhRcyoFBExUFoqmx7GsPwNi7f15GfK/fJ2Sll
-	 qxwiY0MegvEza110JUNDdZ3dHXnE+Qfe1f9mxMx5+L0OGXbkB6B8M3wqy3qTsl+c8KFJe
-	 O2YPWlfwUroP9lVTtLjIDkysDXV4KQ9TN4Fpe36iDVbcNcuyLzCCbKlZ72Ya2iFHdNw==
+	t=1798729094;
+	b=brQt+6KcLjexwZiaulim5lo4NxA5Pls1esHH2Ah9/R3AT2nCianLatGwL9vBfDfQ2Nus
+	 ywmqHSAABVkg8iL6bxL8rP0RdLS3Np0Mb/PvGx6dlCDm3989PiB1AXO1HaTUjOx9YW5kZ
+	 lgYlZyTrEiLYsKSTV/T+jaksSs6gX2iN04ey0qCm3DdAJ5uNwY8Yt9i54WUBAypxHoVvz
+	 kvPiCQRU8v1vhDyyrN5p0GDxCRNuEASr8tiZ34KDDnHl5Yj44b7sXyncP9zNGNtd9+S+Q
+	 UXT9lb8jNhXdL+uJIqJUeMixB3sDNBao5hU1O9RUFQgqkxYxlmieAzG/04fP0nwoNrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798728955;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Scanned-By;
-	bh=F9QnVBRMcYX/4B86Fw/o1s/lfYj9f/E2+fd3UyDFh+Q=;
-	b=CgZYoVxJHUaAtCDjcnIyqaOQpLP0liOThDe6VKBrrLCOzHhjqF0GHxEdC3z3uxB2I/fC
-	 YxmvFwiodige2iSFnihqmaB8fHvbx4iXlLDb86fZ+n3ZzoM6WjUGjJK9Eq8KrJvHE1Pgo
-	 FtoCM9AuhSOwI/S1TMgcyc2jVGbvlOdxq5VSxhGfstFJVYKzr9Oa9o3rjg8zr2iAWg59l
-	 8E4PEgmIYkXUwKRrs1ZA5ytYUUcWn1l4PKmikYbnUcXgZuLdq57Zy/HMj/wGN3N0v5g3Z
-	 bfflRRq+TAL6Jr2V1p4yAJM6AbehcMO7MNnsk/FArHgPZMorZjm0Wf0LwDlh8RTRaAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798729094;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:References;
+	bh=VQo0CZVsJaArLCj+2yvD+FfhyLAqvwbMIqnmgJbAYBo=;
+	b=LjfAZmIPkbDtdUo3uMaEqvmFgJLvqZR+hJKaHwmswi9rslOq6kkQcoRht8oqXQfpYo93
+	 /4lcwTeUpHHlbQ29mYeUOaxNCxZ8W4Tdn0XAGEUXrAh9aB0gQHvQA8vVT7w0ZemtOtPfS
+	 Jz6dzKz+Bu8OZwsTJj1XcCJzr+k95gNvYR8Rhlvy1PbkUZ05nv1zKcsh1/RNJnKnSM2Xq
+	 8XVaMVq+zW1MBE1ab+0BO5AgX0FH4qeoAKyOIZ1OBwonX/Ar/DdrqBWTpQUQZ+4BSDjR6
+	 kYGgKdIYJ79aIN6ty8vDlELJU9jAKmwKc1XkRRbT4pw5D+Yv4Z7pApSbhkMCC4uvdvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OoKf9g9m;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=r6KqC+6D;
+	arc=none smtp.remote-ip=66.163.187.146
+Received: from sonic316-20.consmr.mail.ne1.yahoo.com (sonic316-20.consmr.mail.ne1.yahoo.com [66.163.187.146])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45ED5606A685
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 14:55:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45ED5606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C401606A683
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 14:58:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C401606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OoKf9g9m
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1798728954;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=F9QnVBRMcYX/4B86Fw/o1s/lfYj9f/E2+fd3UyDFh+Q=;
-	b=OoKf9g9mBx+R/MUcBOoXaYSaw5WOcbVjmD9kP6ppQRlJmjP6QZ7E/1qbjcWgqU993k6vHb
-	Nf6SFVNKZy1TeJaxxeUygJjLa0VLTSR2Fbw+lxHJttp8ljB9/LzY58xJQwiu4r/FmciyQc
-	ppcFkc4T6umFte5ShJWH499BpMjr1qM=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-507-_C1JV31mOWaxDWiP6E77iw-1; Thu,
- 31 Dec 2026 14:55:50 +0000
-X-MC-Unique: _C1JV31mOWaxDWiP6E77iw-1
-X-Mimecast-MFC-AGG-ID: _C1JV31mOWaxDWiP6E77iw_1798728948
-Received: from mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 75717180054E;
-	Thu, 31 Dec 2026 14:55:48 +0000 (UTC)
-Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id F0D491956086;
-	Thu, 31 Dec 2026 14:55:45 +0000 (UTC)
-Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
-	oleg@redhat.com; Thu, 31 Dec 2026 15:55:48 +0100 (CET)
-Date: Thu, 31 Dec 2026 15:55:44 +0100
-From: Oleg Nesterov <oleg@redhat.com>
-To: =?iso-8859-1?Q?Ey=FCp?= Can Akman <eyupcanakman@gmail.com>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Bradley Morgan <bradley.morgan@linux.dev>,
-	"Eric W . Biederman" <ebiederm@xmission.com>,
-	Raphael Bauer <raphael.bauer@atsec.com>,
-	Alejandro Colomar <alx+linux-man@kernel.org>,
-	linux-kernel@vger.kernel.org, linux-man@vger.kernel.org
-Subject: Re: [PATCH v2] signal: don't wake another thread for a signal
- sigtimedwait() takes
-Message-ID: <azZs8LzMORWFDc9o@redhat.com>
-References: <20261230231401.16316-1-eyupcanakman@gmail.com>
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=r6KqC+6D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1798729092; bh=VQo0CZVsJaArLCj+2yvD+FfhyLAqvwbMIqnmgJbAYBo=;
+ h=From:To:Cc:Subject:Date:References:From:Subject:Reply-To:Content-Type; b=r6
+ KqC+6D0BtD4LwR6JZfgUliQNnyydx2iJPFP75kwXeDcSOF0LqwiX7XoPRXVsTXXe5xW0X9Kqducfo
+ NlTgKhwb7mtnzgtGVIjvHHt723xlOkSmw/47mGloV9srUwp+FxMCL+sfGTe1K1556ej9uUOYsex2V
+ KuevItBKIJx5wTWdqKSSdrAoldQJbJjbXXKirMdZ+ONa9KDT+lDWWssP55CP786Vmwc0XUZaWYLWr
+ 2TU0uSyapD7ZSvQb1NTgSDykOfIYsHkgnKKaTptFJTjL/MMrWROWFQjDeGKl0Cdu8OMe235uhNZHj
+ 1WwqZAaN/LZHGT+xfiHvdCwO7KXWt/sA==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1798729092; bh=GzP+wyMC7xnVnViZZCMst4vQMp20Tzum8CM6VwzwuOE=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=IYONgaijgt+zzkZoYhBHpgplPJp
+ R0n5/FhJz6VfNylbex9m/DrTYZAUm5MWAUWLfOhmKTeIVpM/AFYfU68ecdKnTCFO8Fg032QJKJW/5
+ mQreiNToHUNG1P+efwGCZFWO22NtokOjC6xgQVO3egP//SH6PgP6V2TH3ONCJPsmcR79tJ1gy6rrv
+ cubEXdnYo0EYU3lhe8Mjv1ia/DP06ZE/PNsHjcZzOQbLJSTn73UZvoCPCGZPrVvV5OoODzbZcX9oY
+ bjKtJdcDxkqR7CThCsrFkvcm45mGgHNXZArKPdeMO231YF1+koOzwngqn68smmpCD1EILik54Prjx
+ C3kVUqw==
+X-YMail-OSG: VYuIpHYVM1lnVBLq6gepGCio9sA3YxyZhbdugE2NqCHJPAbasHO1ayWFrB0sysZ
+ EVhiOUWstF9G05.OHIqxJ_zp2wD3QcwPj7aJXJmNMmlMGRmzgpfKmp.mIXlyWYOiB8xtNHm0_int
+ vC7b5MDgfY.oDGoirsVntH3CqeDPb3LKq2EKPn1jZvTuhWSTY2lSxHggwMAXX0_0iYQFd0jTPEPd
+ GBLQlyjF.fyJ_evgO857jd76AxHL47kUG_MaXPPsFXY3FlTHf0zUP.KeW.OL.RwAfbpkGwgux1Qh
+ KHyy8l8s1XyIXXSERY73iUjX1aFf16qnqglHa_1hO1sEJPUTNi0dR8lbRwu2rXMaL9ZQqBcd5E7X
+ dqKYsBVa1Z1_6JdOOWle_33ln8uvy6bQEzCsbinuXeU4Yluzgntdzba2rQ5xthvPoRSZG93C81bM
+ ly0D9N0o20N4zEJANDhZ4vq2_tTRRUsh831j6mwualZFFWzwtSC6oumPDK_3A.uB9zE.k6ynX9eZ
+ 1g1DLTM3h3zSwJefR90ZVfGkOT6XAfio5NlikAnujMbPxszAPGGaJsnYnuhdFs1qRDrqz9ZsQRR0
+ zlFLNgmnp10EDvgz8gfQddub1K8few1AUeE2Bgi0ydKIf4xgQxdMthY9uv6h8dh2U92wyhmE4f5T
+ RTH6s8lE21OtuR4eS2CVO5fDKZtiZ16I3AmawS1H3uM6zL4dmq792CllvpcuE4xmF_7cQkDVMcX7
+ MCTbx.fkhKLH08ES90DA5xCEhz8KqyNvcL_i2fmr82M0h2XtJOhAGhWco6HpqN0ZcJ8fuaHexr.C
+ B61UczB0lEWcaNBtUUpKv1stT7gQjDxyYpTMejDBc7xowGpx7IcbiuSnKL_9d5CWFqFWxw5vOKZl
+ IM9sHtAEXlwsuVuXm8RzHIX5yhtksrosJDQlxSVcRDVJzwZ7yzTMLT.2uuM3PD8YhHL.iEAssgBe
+ DACrXiGbqZZUC3z6yR5LMrk5foD0UPdIGh95Urh7aCHOsY4K7AYuCLvNTdEAuYVjW5d7lq_gcO19
+ O6gCGOr85y6jZZpv0Vh_VHGrb1utwoQWFbNfC1w.YvI8alwtadjsJxVZQbUTAJOCtSoFIiI6ejPW
+ .ttUTxYvmJ6N8Rxc89taJ6rzioeQyygPQUcIkuieCeFot2oitLBqqRuTwVSRcnhTsSbsTUtcOXMi
+ r_aCcOTl5slJ22MxcSQCiVB0o4MRZ1Qdpu_BDpczl5.OuCrdhqFq8W0mp9_yzDNJbIxBlL3532WQ
+ LacQEQ9zyDaYuF8GtYsHa8mxW.c1Zet.0goGROcbmyOQDRCTZjDxSNwhvOOGTHVnqm2.Bk3KvzPn
+ NfrU5bSa_u_6SFhDXN5xkksznakOloGhzo2NrmNS5Z6x8aDkzSzwyG6k_y2dELxKSSD7puSaTw81
+ Ir0qjrIQmFxWXiytL5wEUCeULr8Ask48ql3tMR6lF9VQSpXP1_bKx2saBY5fZg.A2Ff.07OZCSCN
+ 61KXJM_VNDHkN24dJanUH.aJKs9or9KafqMhAhiyfnuixtIYPpSFpnL7dJISnfQpp.9NQQHLAXsi
+ 8bT7oGHN1mHzUQqe91P.D3W3xOIXAfU4D7oNTJVikbY5DWXgL0lqkxB668xmUjJG0ml593msqIAE
+ Igmvf3iCb4BztdSyTiD58S.0WOEKCzfpaLE0to58sofJVyGqA49s8mOR43NpGggkT7EPeTJxZblX
+ RNFm2bnjkAcHy05_3uFIWXIHwzH8NmeIBtwugb5YguGc.BDwz.hcYMQpefSoK18x2k4oSImlIjpf
+ j3cyRnuxbNXwrdYFY7Bpxbe_dVPZkG7qWxB1GnUavg.DhqGMW_7sB0HHigtzuhekfOFAYRjH6RqA
+ q6qc2qbtjVJM1QXte2KzMUczf_6ZAXucFrL_O_Iyrga3rX.HdD5ZdSTQKjxI6HX.i8OM5AX4YXWf
+ bCE1H1CPpj.nJBme4TS.C4KFT0hrJdxNaqKiT_IS1.qVt7dPmY8JqItxdOcneVK00ELY_K9HisNK
+ S6ZSaFc5ox96aQ_Hvk30R9o13.1Er5mgjFWkd7kO7_.SoRiqm5lFV5A5Ge53XLcHVLIHx3KLelpf
+ pi7KbsaHgFPFludmuvgN57XhRMPAUJtLdqWKv3ar4qykqNdDyW8Z8n.JXaCR1j0UDAPDtPdM6NR3
+ xTdH9sny46rUjV8sfoH9ijKAXWhk9OH07LI5JGHAgH.61ZfYOp5fTv2iLOVkM._SCuk_21dCNZ5b
+ lJokAeg4u1tvKCt878aw5jcSrqVYGol.7wW4w7yiVuw--
+X-Sonic-MF: <elik@yahoo.com>
+X-Sonic-ID: dc5ab277-bd6c-4d37-87f5-7d684236cf54
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic316.consmr.mail.ne1.yahoo.com with HTTP; Thu, 31 Dec 2026 14:58:12 +0000
+Received: by hermes--production-bf1-8768df57c-pmft9 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 7eb0208db4b9a01aadb36f55216f6c86;
+          Thu, 31 Dec 2026 14:58:07 +0000 (UTC)
+From: Eli Kizhnerman <elik@yahoo.com>
+To: Sukhdeep Singh <sukhdeeps@marvell.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	David Miller <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Eli Kizhnerman <elik@yahoo.com>
+Subject: [PATCH net] net: atlantic: use kvzalloc_objs() for ring buffer metadata
+Date: Thu, 31 Dec 2026 09:58:06 -0500
+Message-ID: <20261231145806.4151692-1-elik@yahoo.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,108 +108,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261230231401.16316-1-eyupcanakman@gmail.com>
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.17
+References: <20261231145806.4151692-1-elik.ref@yahoo.com>
 
-On 12/31, Eyüp Can Akman wrote:
->
-> When do_sigtimedwait() is woken by a signal, it restores the blocked
-> mask before it dequeues the signal. __set_task_blocked() then finds the
-> signal still pending and newly blocked, and retarget_shared_pending()
-> wakes another thread that doesn't block it. That thread finds nothing
-> to dequeue.
->
-> If the other thread sleeps in epoll_wait() with the signal unblocked,
-> epoll_wait() fails with EINTR although no handler ran.
+aq_ring_alloc() allocates the software descriptor metadata array
+buff_ring (struct aq_ring_buff_s, 42 bytes per entry on x86_64) using
+kzalloc_objs(). With the default 4096 TX and 2048 RX descriptors across
+8 vectors, each TX ring requires 172,032 bytes (order-6, 256 KiB) and
+each RX ring requires 86,016 bytes (order-5, 128 KiB), scaling up to
+343,728 bytes (order-7, 512 KiB) at the 8184 descriptor maximum.
 
-Or any other syscall which doesn't handle a spurios signal_wake_up().
-Not really a bug, and even with this patch epoll_wait() still can "falsely"
-return -EINTR if it races with do_sigtimedwait(), but much less likely.
+Because aq_suspend_common() frees all rings via aq_nic_deinit(),
+atl_resume_common() must reallocate them during S3 resume while
+pm_restrict_gfp_mask() limits allocations to GFP_NOIO. Under memory
+fragmentation this triggers order-6 page allocation failures and causes
+pci_pm_resume() to fail with -ENOMEM (-12), leaving the interface
+detached.
 
-See also below...
+buff_ring stores only CPU-side software metadata (DMA addresses, skb/XDP
+pointers, RX page tracking, flags) and is never passed to DMA or
+virt_to_page(). Both aq_ring_alloc() and aq_ring_free() run only in
+sleepable contexts. Switch buff_ring to kvzalloc_objs() and kvfree() so
+it still uses kmalloc when contiguous pages are available and falls back
+to vmalloc under fragmentation.
 
-But I agree, the fact that do_sigtimedwait() _always_ tries to wakeup
-another thread for no reason on success doesn't look good, this should
-be fixed, and this is what your patch does.
+Observed on a machine in real use (Lenovo ThinkStation P620 with
+Aquantia AQtion AQC107 [1d6a:07b1] rev 02, subsystem [17aa:1046],
+firmware 4.2.44). Tested on the same hardware with ethtool -G ring size
+transitions (512, 1024, 2048, 4096, and 8184 descriptors), 12 S3
+rtcwake -m mem cycles under buddy fragmentation, and 9 days of normal
+desktop usage (18 additional S3 suspend/resume cycles) with no resume
+failures.
 
-> Fixes: b182801ab35f ("signal: do_sigtimedwait() needs retarget_shared_pending()")
+Fixes: 018423e90bee ("net: ethernet: aquantia: Add ring support code")
+Signed-off-by: Eli Kizhnerman <elik@yahoo.com>
+---
+ drivers/net/ethernet/aquantia/atlantic/aq_ring.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-OK
-
-> Reported-by: Raphael Bauer <raphael.bauer@atsec.com>
-> Closes: https://lore.kernel.org/lkml/e5bf3143-20f3-4eff-80de-bff8d40ffd93@atsec.com/
-
-Well... "Closes" looks like this change fixes the reported problem. And yes,
-your patch "fixes" that particular test-case. But let me modify it a bit:
-
-	#define _GNU_SOURCE
-	#include <pthread.h>
-	#include <signal.h>
-	#include <stdio.h>
-	#include <unistd.h>
-	#include <assert.h>
-	#include <err.h>
-
-	static void *tf(void *arg)
-	{
-		sigset_t set;
-
-		sigemptyset(&set);
-		sigaddset(&set, SIGALRM);
-		for (;;) {
-			if (sigwaitinfo(&set, NULL) < 0)
-				errx(1, "ERR!! %m\n");
-		}
-	}
-
-	int main(void)
-	{
-		sigset_t set;
-		pthread_t pt;
-
-		sigfillset(&set);
-		assert(sigprocmask(SIG_BLOCK, &set, NULL) == 0);
-
-		pthread_create(&pt, NULL, tf, NULL);
-		pthread_create(&pt, NULL, tf, NULL);
-
-		for (;;) {
-			kill(getpid(), SIGALRM);
-		}
-
-		return 0;
-	}
-
-it still fails very quickly with your patch applied. You can even remove
-retarget_shared_pending() from __set_task_blocked().
-
-Let me repeat, a spurious wake_up/signal_wake_up is possible whatever we do.
-Not a bug, and this patch "fixes" nothing.
-
-So. I like this patch. But could you please send V3 with the updated changelog
-to make it more clear that this patch is (IMO very nice) improvement, not a
-bugfix?
-
-Other than that: Thank you! Reviewed-by: Oleg Nesterov <oleg@redhat.com>
-
-Oleg.
-
-> --- a/kernel/signal.c
-> +++ b/kernel/signal.c
-> @@ -3850,9 +3850,13 @@ static int do_sigtimedwait(const sigset_t *which, kernel_siginfo_t *info,
->  		ret = schedule_hrtimeout_range(to, tsk->timer_slack_ns,
->  					       HRTIMER_MODE_REL);
->  		spin_lock_irq(&tsk->sighand->siglock);
-> +		/*
-> +		 * Dequeue first, or __set_task_blocked() wakes another
-> +		 * thread for the signal we are about to take.
-> +		 */
-> +		sig = dequeue_signal(&mask, info, &type);
->  		__set_task_blocked(tsk, &tsk->real_blocked);
->  		sigemptyset(&tsk->real_blocked);
-> -		sig = dequeue_signal(&mask, info, &type);
->  	}
+diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_ring.c b/drivers/net/ethernet/aquantia/atlantic/aq_ring.c
+index 6ff916fe2..2d7b26675 100644
+--- a/drivers/net/ethernet/aquantia/atlantic/aq_ring.c
++++ b/drivers/net/ethernet/aquantia/atlantic/aq_ring.c
+@@ -20,6 +20,7 @@
+ #include <linux/netdevice.h>
+ #include <linux/etherdevice.h>
+ #include <linux/rcupdate.h>
++#include <linux/slab.h>
+ 
+ static void aq_get_rxpages_xdp(struct aq_ring_buff_s *buff,
+ 			       struct xdp_buff *xdp)
+@@ -139,7 +140,7 @@ static int aq_ring_alloc(struct aq_ring_s *self,
+ 	int err = 0;
+ 
+ 	self->buff_ring =
+-		kzalloc_objs(struct aq_ring_buff_s, self->size);
++		kvzalloc_objs(struct aq_ring_buff_s, self->size);
+ 
+ 	if (!self->buff_ring) {
+ 		err = -ENOMEM;
+@@ -991,7 +992,7 @@ void aq_ring_free(struct aq_ring_s *self)
+ 	if (!self)
+ 		return;
+ 
+-	kfree(self->buff_ring);
++	kvfree(self->buff_ring);
+ 	self->buff_ring = NULL;
+ 
+ 	if (self->dx_ring) {
+-- 
+2.98.0
 
