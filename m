@@ -1,105 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798683808;
-	b=v7HJ8yl1+WhOjn2UmLMFkh/eatL6/GpSeVxv2B6NYdn2D89aCa7mAlt0SgF7VjdJ1SLu
-	 k6FprN0P6P3Bk1yoFWa5Uzl5X4Utuv7jIrv9fQUcpnF7fUhrf6KQg6mvWPbqes5bz9kif
-	 JfFKPwg4X3f5TV7lM4oJsLfPYTLSghocTA2nIEcmNd4zk6T8gCMzAF1wmQplpPQuL/xay
-	 YIHVRlqpChkNQoKAd44+SyvvRckOqHvFFGEptGwoBg4b4sNzWzh348Mk7nTRugygcHg9B
-	 nh3vwGc886dc91Z6QIaKgDMkIpfvoyALcXhbjgLMXnicEA4kTAHtPq5Mdd6NS0UJkIA==
+	t=1798683978;
+	b=hQn/JFkhiwgdu6wZvRxjsq+NIA5H2XaL/oz1fX4SiLTgf8oo8xhARYRo24osfExMZ1KG
+	 ajJNoULpUN8qrIuR7Q8UgOBi9GKuTj+d506zqPCw/005sytjndZI90pYJwIvQFBSaMVw9
+	 VJebKwwNvJuvJib9/0UC5215/Smpp7R2LJiE0IP+NJhFJPqvtaaifEezlOfs0WaJAIUj6
+	 zNZunh9HVpYGZt7udqeidq1RTnd/R/A0roZHJluzyds4/wN+DvoNENZ+5J+nVSLu9IKWk
+	 cQP3kP/EEa/N0GIYk3qaJ+RGBT/MnlQgSOHQORUOwP9aMahc8Hq7L9LUcWJ33Biag6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798683808;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Tc/UA3C5t0q0mxCHKZamCQdutpsnT6/HNEi07XgkhM8=;
-	b=Xa0Q7gC8rKLIUO3JLoeFCtqrZPIMa1P2FPo32DKpCCq/9Mz5spf/aY4qj52Gy+KuFVin
-	 bwtDHU6f2KA1oWp780Vg0UmG/9UHRieqAzIXpOVMwi+jfBzFIqE5bWUVviex5pFgcwh88
-	 H2uOQ6bvCBo1u2sVf9YQ5izX0zH+DA7DH1zS4+YZIsfWw51uCaDIXY+1u+fVy5hEeny9N
-	 JTdldOUyMNZJwOH+ru5OfkXcEM3FPU2HJogipq0Ut7PiKnujHZxFZpw6smxHOqeRzr/pg
-	 hD3vRupUR8Om4kHaPLo7Fo4aFN/Cw2YLFTCH/2IOTmMmToBREubX8jKd5MSGAxhIwkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798683978;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding;
+	bh=bgIs+8z+9d7pDIkcodn7UhcY0rKHjjFOke6nu74n10I=;
+	b=YYi9uK4zO8LdiMZQF1cSC8IG4vuTjthC0L4BUlnmsfgL+1h5kY8Zw0JyMTw3VEvw4QUf
+	 eVdxyRggYZljUD5eRS5f3yjrhA4KT8BTKPAcBERdZGjfcBhOzc5NudBilEKiMeZ3u0x8/
+	 yOTchjDWg7fo4X+d9x//60gxAouqb9VJ83r0M5+yPh88zdKwL/07YX8WYzTQ+MgXAhZdv
+	 bOLg6Eo2haCOVg/eehghifRIeR6AQFhB9LxNAuxsRbR0/uXUuKwkoWD2LpMJ3ZyG9Unda
+	 2nwgkq5Zw+omSPVUfQRJNh7dR2BPVrAGSwYi6YT0yfbw1pAt20oVwozGn2GglzuLULg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=KB372qk2;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="J6/b2uSZ";
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C50D606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 02:23:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C50D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7618F606A31F;
+	Thu, 31 Dec 2026 02:26:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7618F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=KB372qk2
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3bb70e0be6fso4943100a91.2
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 18:23:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=J6/b2uSZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1798683807; x=1799288607; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Tc/UA3C5t0q0mxCHKZamCQdutpsnT6/HNEi07XgkhM8=;
-        b=KB372qk2Sv3lBWDs4WISUp5xwEOrDK0b8yqA+UK18x2OeIKXH2szyxsHGhCsbT7INX
-         +Dr8HZblpuribg21PCekVMEA6TaPVRO3uwkzQNkU3Gva534en7ZaX6RnYxSGneUWIljA
-         VLf8EKELTKV917OICI8JdQngNFi+c4t5ZfVKHKqb56BYxncfesZN/xI+aJOEBvx827kR
-         4nl+/CJwBpDZXAm31yGY/WWbWF3LV2oPYQpIE+JkphhwytBvcgK35zA8rEGOooaFWlXY
-         4YL+N9H7WAsjL/ZmNWXKTSGWPCS2nCJYPL+W6kGO0yZEPiY6n9bZrLZXqguUBudpZoEy
-         HjLA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798683807; x=1799288607;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Tc/UA3C5t0q0mxCHKZamCQdutpsnT6/HNEi07XgkhM8=;
-        b=jjkIuNPMvyrw/VmT1oib/b/cKzitLabj9r09gjdXpGQD5esKfPG8Vi6U+nWqOFOPda
-         +BkKmOd4ZJrpGgkm6+FgEaRPL6EvlvYSbZ8i2T+QvdZ/gBsvAXlOhDKFIomWVQo/6ik/
-         O+zMp0JBWXddpuUQoty+lgcmt11RPdqXwohFXqVDu+g6J6TI8z3aX78poCpNjtYz3nC3
-         28+APjy4SolzGPCt4ErJ6lBuhObgWP2Lw5XRMGSrGRftjFk3WMD2jfPctzL9EOaFqp7c
-         pm8rjHuwZ/Se2CxfOouNICAA+umK44bV69tR9AzsNXvpBRYM+4pwK2JHyhu4Uuu8yV1F
-         xiUA==
-X-Forwarded-Encrypted: i=1; AL+hErEYr09BCw0WNphoyh43MDgcZVQ0nxbHTM52qrqkHZ7AJLzTMoCgQpkB0u5ELhuHBI3+6QDBE7UsMP7IRx4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uERavEjTcXBJzIW6zjp088j8hTl9V3lZvXN+/y4u8h5YmdaCtPn
-	BCkALgi9AekhNEf/pNJzt+fHCiIZss5SIcb6T2MP9e2kQAcevu8rI5OClBdEJ11ZdHM=
-X-Gm-Gg: AZFdTZejop/FgI/wrFgDv+YnanME5tvax55HLirRMVTxOUqlFroh4EJRpXUHlI0QavA
-	kH9wyuTlT4GQqjHxEetmEfBBBs/UX9sSBwphVSbh7H5LcrRYPRbm+PT2EOk6a1P4aHEXqNaGke1
-	0j1Ylx8yJ3Nv3IZQ6cTzgAKCm2I7zQey38IR15Lyc+/iSjooriUUdTkcd6RbCTx+DdwPV+vu7Iw
-	oCkU5qE9kSsfcv/k7qY+8AgjuclcppZ1QXwia3eE4Gc2tPDUXTzTRcL+YPTatRPlxIWOaeyNnXb
-	a56E8pavjbkUP8JcP/aV+sH4FXdy/qmg0812rp7ZXsBlg0E+4LwiQSf7IQQwJmdyyfLXTsVCgaf
-	4delmkXhLM6mZZSvZ502K7HUzgPND/SMm17pyv2sZzanCVZd0Q2ORUdhPrByRWDjZD6U27XmGDi
-	d5UKLPGjsyPfBt4sMzSl6EivtutNqOwgZ6zMujtu629aFaXobXb6PjZzzvWH/rx7o5HIg6LbcKf
-	Zsztl48vnnd8N0w0EUfQb2p3n7dkSfdCym6jNp2wjREUv7r8W2boVLFNA/aWs6vpAA7X1C3ba7E
-	WWPg809h2BOpyIO2H+S6KqpC/qYMPVd/TT5d8Z2uCeeDLEZfIatbHDpsrI2P52+ijcoUtkbPkv6
-	PKqXPIepZkNrLXnzhEw==
-X-Received: by 2002:a17:90b:39af:b0:3b8:d7ee:8fbf with SMTP id 98e67ed59e1d1-3bbbb6b5b45mr23656640a91.32.1798683807132;
-        Wed, 30 Dec 2026 18:23:27 -0800 (PST)
-Received: from n232-176-004.byted.org ([36.110.163.103])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd176597dsm44409143a91.11.2026.12.30.18.23.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 18:23:26 -0800 (PST)
-From: Muchun Song <songmuchun@bytedance.com>
-To: Heiko Carstens <hca@linux.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Lance Yang <lance.yang@linux.dev>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	linux-mm@kvack.org,
-	linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] mm/sparse-vmemmap: reject unexpected PMD mappings for HVO sections
-Date: Thu, 31 Dec 2026 10:23:20 +0800
-Message-ID: <20261231022320.2555944-1-songmuchun@bytedance.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261210115613.2684136-1-hca@linux.ibm.com>
-References: <20261210115613.2684136-1-hca@linux.ibm.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798683977; x=1830219977;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   content-transfer-encoding;
+  bh=bgIs+8z+9d7pDIkcodn7UhcY0rKHjjFOke6nu74n10I=;
+  b=J6/b2uSZGUhL1iyJyxb0ZkK4A4XLtgjHM6MTUwijJPxMk1b22Q8yS2AU
+   5IxP3sVgHhGAkdqVlAVeNqErbI4aE6CdH1vFx6gIFZqt92XvjG/VYAfHV
+   5Y62tJbtetxRiE6fD8ST8z3BYCqjh/FykBfjptA393UjCijqGpxrjxwny
+   La7lJHzkcaOV3hubMo/ESPw5UJ+wpvLMPEHbBj2ibsGOUo7w+D611rMX3
+   shVR19jy9moMWGztimdJEwkKhG5uthtfn4OSY6GZY8baVCwAIO7k2qxMu
+   jcxGeTdmqvNSS0KAm4Pwu9h8rA0+17RBuw7N1/Kw91lhQPNbVpbTL7cLO
+   g==;
+X-CSE-ConnectionGUID: ++q7UYneSWSrfxaFUG3SYw==
+X-CSE-MsgGUID: 5CoPhCllTS6MMf3XURgcag==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7601818"
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="7601818"
+Received: from orviesa006.jf.intel.com ([10.64.159.146])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 18:26:17 -0800
+X-CSE-ConnectionGUID: tvOCV2x+Tua3fLMZHKh4lg==
+X-CSE-MsgGUID: 21A76Z6pQqKzGJo+Yc8Uqg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="20676513"
+Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 18:26:16 -0800
+Date: Thu, 31 Dec 2026 10:26:12 +0800
+From: kernel test robot <yi1.lai@intel.com>
+To: Qiliang Yuan <qiliang.yuan@linux.dev>
+Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
+	Sean Christopherson <seanjc@google.com>, kvm@vger.kernel.org,
+	yi1.lai@intel.com
+Subject: [linus:master] [KVM]  288395b4d6:  stress-ng.kvm.ops_per_sec 169.8%
+ improvement
+Message-ID: <20261231031947.9dd543a6-lkp@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,67 +79,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
 
-An optimizable section can span more than one PMD even when each of
-its compound pages occupies less than a PMD of vmemmap. Finding an
-existing PMD after installing shared PTEs can clear the section's
-optimization state with read-only mappings still in place. Later
-struct page initialization may then write through those mappings.
 
-Reject an existing PMD when the section or compound-page vmemmap
-covers a full PMD. A neighboring section cannot account for that
-mapping.
 
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
----
-On s390, the vmemmap for one sparsemem section spans two 1 MiB PMDs
-with 64-byte struct pages. This patch will be needed when s390 gains
-HVO support.
+Hello,
 
- mm/sparse-vmemmap.c | 23 +++++++++++++++--------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+kernel test robot noticed a 169.8% improvement of stress-ng.kvm.ops_per_sec on:
 
-diff --git a/mm/sparse-vmemmap.c b/mm/sparse-vmemmap.c
-index d67272e20b3b..80ce48404287 100644
---- a/mm/sparse-vmemmap.c
-+++ b/mm/sparse-vmemmap.c
-@@ -357,18 +357,25 @@ int __meminit vmemmap_populate_hugepages(unsigned long start, unsigned long end,
- 			unsigned long nr_pages = 1UL << section_compound_order(ms);
- 
- 			/*
--			 * A naturally aligned HVO compound page covering a full
--			 * PMD-sized vmemmap range cannot share that range with
--			 * a neighboring section. An existing PMD mapping is
--			 * therefore unexpected.
-+			 * An optimizable section is populated as a whole
-+			 * section, and an HVO compound page is naturally
-+			 * aligned. If the section's vmemmap or the compound
-+			 * page's vmemmap spans one or more complete PMD
-+			 * entries, those PMD entries cannot be shared with a
-+			 * neighboring section, so an existing PMD mapping is
-+			 * unexpected.
- 			 */
--			if (WARN_ON_ONCE(nr_pages >= PMD_SIZE / sizeof(struct page)))
-+			if (WARN_ON_ONCE(section_vmemmap_optimizable(ms) &&
-+					 max(nr_pages, PAGES_PER_SECTION) >=
-+					 PMD_SIZE / sizeof(struct page)))
- 				return -EOPNOTSUPP;
- 
- 			/*
--			 * A PMD mapping from a neighboring section may also cover
--			 * this section. Reuse its ordinary vmemmap backing and
--			 * disable HVO.
-+			 * Otherwise, the section is not optimizable or a PMD
-+			 * can span multiple sections, so an existing PMD
-+			 * mapping may be ordinary vmemmap backing from an
-+			 * earlier population or a neighboring section. Reuse
-+			 * it.
- 			 */
- 			section_set_compound_order(ms, 0);
- 			continue;
 
-base-commit: 1d13ac1521613f14596217d28de93389b3cd2924
+commit: 288395b4d6b8bbc779e0b2cc5a7bf57054bb1391 ("KVM: x86/mmu: Wait for freed TDP MMU pages only before destroying caches")
+https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git master
+
+testcase: stress-ng
+config: x86_64-rhel-9.4
+compiler: gcc-14
+test machine: 192 threads 2 sockets Intel(R) Xeon(R) 6740E  CPU @ 2.4GHz (Sierra Forest) with 256G memory
+parameters:
+
+	nr_threads: 100%
+	testtime: 60s
+	test: kvm
+	cpufreq_governor: performance
+
+
+Details are as below:
+-------------------------------------------------------------------------------------------------->
+
+
+The kernel config and materials to reproduce are available at:
+https://download.01.org/0day-ci/archive/20261231/20261231031947.9dd543a6-lkp@intel.com
+
+=========================================================================================
+compiler/cpufreq_governor/kconfig/nr_threads/rootfs/tbox_group/test/testcase/testtime:
+  gcc-14/performance/x86_64-rhel-9.4/100%/debian-13-x86_64-20250902.cgz/lkp-srf-2sp2/kvm/stress-ng/60s
+
+commit: 
+  94b5cb50ab ("KVM: x86/mmu: WARN and flush TLBs if TDP MMU replaces present SPTE with MMIO SPTE")
+  288395b4d6 ("KVM: x86/mmu: Wait for freed TDP MMU pages only before destroying caches")
+
+94b5cb50abece622 288395b4d6b8bbc779e0b2cc5a7 
+---------------- --------------------------- 
+         %stddev     %change         %stddev
+             \          |                \  
+    207180          +169.7%     558666        stress-ng.kvm.ops
+      3453          +169.8%       9316        stress-ng.kvm.ops_per_sec
+     29425 ±  5%   +1095.1%     351672 ±  3%  stress-ng.time.involuntary_context_switches
+    859100          +162.6%    2256074        stress-ng.time.minor_page_faults
+      3550          +208.6%      10956 ±  2%  stress-ng.time.percent_of_cpu_this_job_got
+      1871          +214.0%       5878 ±  3%  stress-ng.time.system_time
+    264.12          +168.2%     708.41        stress-ng.time.user_time
+   1060169          +159.9%    2755188 ±  2%  stress-ng.time.voluntary_context_switches
+
+
+Disclaimer:
+Results have been estimated based on internal Intel analysis and are provided
+for informational purposes only. Any difference in system hardware or software
+design or configuration may affect actual performance.
+
+
 -- 
-2.54.0
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
+
 
