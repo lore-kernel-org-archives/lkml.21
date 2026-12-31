@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798705247;
-	b=Ng0x/OCDg/9fl7e0QryhEbiUkZsiweCmRzQvQqxN9zD/z1gyA8EMjZuqdOxmpHfTKjuZ
-	 K4jZO//mRXEX55bBV3KqcYBIEUsveXgkR+0Tgj/HuAHUtObacN1TpZMUM09a0ezMcW3fY
-	 SZoD9G4Y4iEfOKkuyCLnZ+jxbV1rsrONHKwfOjQoNO2WrxlDN2dn8mJKx7YATKlgG6Tjb
-	 s+K819/17LFiMPQ/5ljmnTcLxGI1GpR0uasQDppEvftyZU1zi3cCBwTus23LKB7AK3eVe
-	 jn07KKy4guskZzJcVfROwRH7UoTsUebQBm0nwfLwmOeeCO1y4nILC+JSkY+drJay/oA==
+	t=1798705245;
+	b=KlMkxlC782tcXXxtx90Eg0RAnQncfofJaZz1wlSVAWy9I7NdsfM2gDssQb8HQwlHFb36
+	 B28Cz2jBSRGcPtj+zsrMzM7RVpYx56dMUb6Zi/RSZ79oGNW8gBI+73U1dKKZqONhmspNV
+	 YOZTrdH5Ck+s0M5XrO7vCeC6pkAw6Agl5+G862xG+V2s8eR5nuQbVwm06Rtg0t8Q8vvpY
+	 26g2pJzEV0GXiDdzgDl28NmF/0KS69NTBWwx6johhJPaW5RY27/QtLGTL0FGMh1D0VSJG
+	 kZR0FI5gd8epKKjnpyRlaLUuUq+Burgd5cYnjl6f7gcWuX4kV/lmXBGwhVLNt3Z8izQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798705247;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798705245;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SZkg2GnTLZ1CennJf5xOEWYc6H3J2KhjKLpRuWWgjAQ=;
-	b=3HNmCjvUg54FQ99/cY8gXfwabT15DZZBEWubKg5nZLXIDcihXZsPSbx8Aa1J6pMYIAPw
-	 SDlZC9r0/jvUYCikAS0W/c+ljsDdcXBUq99kdVWERct4W3ijJE2YEsD0owRprPfnDq3nw
-	 11106EDlyXAwwtqJBWEnJCCBSDueH0YwcSjInOFUdlWHkBQfQAOVielAbMftUhhYXyLZ+
-	 TEaX9lOEBMbLMNOr6ewidJQazCK6OaJqGxBQShS77u6IQfCEvTG8JiSJdQi/xQ07Dr5j5
-	 wOh+l/NZcjb8mdh1ncNRJwJ7CwotO1kNh4+FgWQRbgir2Rqvfb3l6lEmiJsK2tQHClQ==
+	bh=T6FaNkPEzWxHVJ+FY6NUb/WVZ/kzLxoTUkVOsDjxC6E=;
+	b=mldTB/khxuz74OTcvZEMmHzFDK7LFwO+f/JmolT4AVSN3PNV5MfpqpXMtATUAqkMoNmN
+	 CgrTp/E39v+M7rXnqC0eECZ9SB6qOApJqcTsh/8WvWJmlW0EEh3N+XN3aigqs46RnP2ro
+	 31mXpkZSjJrwPpgvBXEAuy+OAqc6tWK0qzw6wGopZEtK4GecL2i/uNtBjwjDjZoFn8+z6
+	 avIw1Jf/nleL0g+L4Lv4Lshbc7oqFvMDxxim1ecpRYUUHOarW989ofznfy9jWvjhdqyri
+	 Tne/My1X7QZZdFJAi6X8KNiJ5DOuLJXVcXkeWfzI+OdCVAkUtlTbxmLWk8UB5/OtrSg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HWsDddK2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtjSWzPb;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FD85606A684;
-	Thu, 31 Dec 2026 08:20:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77122606A6BD;
+	Thu, 31 Dec 2026 08:20:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HWsDddK2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtjSWzPb
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798705246;
-	b=RQ45zD5BOXhinUh1ze+lvrxDfSBYfUsu4qdw7zBYOEN6c8HLwmWtxdrf83yI7YXAuS4D
-	 T1jPRySoorzEzBhqwZWwLNlztrXFk69LmhBda9Pp78WN+JNX8vkeG7e/VFRo+zIfggISs
-	 h5Cz6CdetXmHBb8UouEE0hwkhhPf6e/d+ERmsDyW9xIldEMeci8C8RXk8aQ8qe5ZeNUVY
-	 CqxLNdRmXUg2qYnJ49Af1zl7Ilsayo2PPXWKMjeQvC7KsgnBI26aw1HWQpWvffH2FsJvf
-	 9wWvs/+bBdA/wPOZl6WqaA+ea/TCANmr5z4XHUXhnnlAAhF7C0O4Xj3xbpu6wrgIUyw==
+	t=1798705245;
+	b=Y7wOB19BsRPovL9CBKwdY0v3h2Bf8dPUAVmRbzyNU2x/9MStP6R6njst+CPLKOLDb42s
+	 2IgTAe55twCRYMDqMOd/70iteRR1U0+uGnuoysDQb7wwRCo4n0NQE8yEMwubgd5F/EUXz
+	 eznMB3OgPrYk6bljJ9/VPAvinWkWsLZ5HzaJ2bfMC1aqGYsRkKs1QQa59rALMBdSj9MOT
+	 9l9ZaZfMvJu1E43lTbp1tDTNwT5TZS/Bgtm4hd/anOChyq92Sy1FxOZToQFL8ISwC3E7E
+	 Y9q4f3FZBEyET8JyS2L0I6CxXsvRyNTpE5NVAe/CXdfLq0AWNvdEJXZZU7/r+h7ug1Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798705246;
+	c=relaxed/relaxed; t=1798705245;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SZkg2GnTLZ1CennJf5xOEWYc6H3J2KhjKLpRuWWgjAQ=;
-	b=cLvojbaHfjNnGkW/Q6RLr7iCjDAE5a5q8rnfkNBreAkOb4Tx0Uk+L6IzKw0RHUJkt3W9
-	 C+tcFD/HIxiptJKuDuAG2c7PbxZVdY+uHTVrde2fzxUMstWpe5GprHhd8G4M9PVLq3zPi
-	 z9QJnkSEv8MPmREyd4dQEcBTX2BOCKseGknkOtaXLzuJ9/i6vip3aYEyMDgazt3hLlPlC
-	 eeQwH8sGDDebsXo36MQH146vsqSzd5JVC9wnY2m8Fs/cCtyZtvcXCE5uJEUfHU3W/zc+9
-	 mruzdJGi7I1sD5nieeAzN5CJTKWG6/d68qRpW8mvkpilJTV9tOuXbAGSQ8x9sLMg0fg==
+	bh=T6FaNkPEzWxHVJ+FY6NUb/WVZ/kzLxoTUkVOsDjxC6E=;
+	b=p9YYnd1rzZt9M07NhfpsG0wZJgrF/KN4TUKrZMsSliLVxvcLsvlbHS3tpKc6nV5V3ZKj
+	 spPZPCcjc18ZRMZxcgGrZE7yoN21GYur+Uqrk9fjvF1+ccCr0zYfXD03Dt9TXJ9/SXY9h
+	 rL3jCGt7S3IzhzHKB+BD39mjPh8XiffrQlJLZTNX+1frl/YgHe07jHfeBfpmtyOOdCOm2
+	 oT3F5FTtpSZcgKFjegGB70eO/AkdPgsq2W6yeILzbuhOqeEhXFQ4F2v6iEA4t6H2idEgm
+	 8GnQfrZj4z6i8LstYzhpv0vPGu5AUjrrlToz+98ZNEOa9rafIHwgfMaDse25qIsdCWA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3CBD81F00AE7;
-	Thu, 31 Dec 2026 08:20:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798705246;
-	bh=SZkg2GnTLZ1CennJf5xOEWYc6H3J2KhjKLpRuWWgjAQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HWsDddK2TRu5SY5p1TkxTmkCQDi7W0xQBWgORg9TEHt+dSOmFIsOMXDCVzQ0V1Y/s
-	 iAnblsb8AXBN0dstc0FqkJ6df0HK0XIQ+CyR5IqZFU0BUbc609y+R7N5r0srWl2wfp
-	 UlFcRiIig5JByVmsF8/zGY6BGhySJpilCib32vVoBTjTCE7ZhKuCMeIaa3hb6w59Ol
-	 AEmjZ3fC+RJqUeMrDUlw7YF6HjolT1969bMfbglyH9wrYjl8DGejfHuhn12Iw8BuY0
-	 uG9iacq+Hcr4ZS3UmDuHeAX0oHddb43OvDJSa0XCZ2EzzaqcVCYQcEVxR7AQNgtEE+
-	 caWz2LzE0WLwA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BD42458DE1;
+	by smtp.kernel.org (Postfix) with ESMTPS id 630451F000DA;
 	Thu, 31 Dec 2026 08:20:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798705245;
+	bh=T6FaNkPEzWxHVJ+FY6NUb/WVZ/kzLxoTUkVOsDjxC6E=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=dtjSWzPbFqsuI6RR9iLyGVjXP/jSltxF82ffB7PtMkkX6bdpVNdv5IuMwXQ0v2eZt
+	 5J/1fTfXywm61pgI8VXxdh7CvvNpkO9fIbviJoPeHXm5ftHIxIo6bAwxmNec86PK5c
+	 YYZ9V5d5lC5+aok9FtrNNJlrglBFSWj6CLBtA89rCEz0RyZUH9GTyfQC1D9l072vzN
+	 jgu0+ot7TIOFmET2i8zzr4r/7iXH/qu9Wl+YQtRi5LYMGWyuiYgciGT1zFl08jPN6P
+	 lBqQMY364y3j/59175TeJi8GgBLZ0eh6Gn3H1j1M32VcxszOoEq/Do7bILen6v0Q4E
+	 L6GtMEiUGrF1Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E715858DD7;
+	Thu, 31 Dec 2026 08:20:43 +0000 (UTC)
 From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Date: Thu, 31 Dec 2026 09:20:38 +0100
-Subject: [PATCH 09/11] ceph: do not build the path if the MDS auth caps
- cannot deny access
+Date: Thu, 31 Dec 2026 09:20:35 +0100
+Subject: [PATCH 06/11] ceph: check permissions in RCU path walk mode
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +83,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-ceph-scalability-v1-9-75fc86bb7c08@clyso.com>
+Message-Id: <20261231-ceph-scalability-v1-6-75fc86bb7c08@clyso.com>
 References: <20261231-ceph-scalability-v1-0-75fc86bb7c08@clyso.com>
 In-Reply-To: <20261231-ceph-scalability-v1-0-75fc86bb7c08@clyso.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -92,11 +91,11 @@ To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
 Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xiubo Li <xiubo.li@clyso.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798705239; l=11277;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798705239; l=5497;
  i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=irK/FaxKo+OS2f9DIar/uh0kuKK8HwhtHkqZWQkpQo4=;
- b=NX/ZOJBWXl8Ftym+1w3hcWA51aiwAznHlBPN5NQQBTO809cLkMR3ArHSXk5raDMql3DaQWbjF
- Zj70FCfjvCsDoZzQ83RItot4LAbluoyyNpvzhLtxQRNi+37Sxxy6lmY
+ bh=kljlfKKF/Jg0P4gaRCr8mC/eFkFgyiLqhBqovRXwwSc=;
+ b=mzelgOWoQLTYPMQnOqD/dQU/yCL9tBrdfOU6/Ny3mOZxImSnLwLarkj1xKP2SldnW/IKnYLpY
+ EWigmb+fuAAA4eS16gzwjcHIYR2D9byHwFylNLoUw6GfNUTP9njZ6BB
 X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
  pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
 X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
@@ -107,353 +106,153 @@ Content-Transfer-Encoding: 7bit
 
 From: Xiubo Li <xiubo.li@clyso.com>
 
-ceph_open(), ceph_atomic_open(), ceph_unlink() and __ceph_setattr() check
-the MDS auth caps.  For that they build the path of the inode, which takes
-the d_lock of each dentry up to the root and changes its reference count,
-and then take mdsc->mutex.  All threads that open files, whichever these
-are, meet there.
+ceph_permission() returns -ECHILD for MAY_NOT_BLOCK, so that no path walk
+on CephFS gets past its first directory in RCU mode, although
+ceph_d_revalidate() can handle it: each walk starts over in ref mode and
+takes and drops a reference to every dentry on the way.  Threads that
+work below one directory all change the lockref of that dentry and its
+parents.
 
-ceph_mds_check_access() can only return -EACCES for an auth cap that is
-not readable, not writeable, or that has root_squash.  Most clients have
-none of that sort, whether or not their caps are for one path only: then
-the path does not matter.  Remember if there is one when a session is
-opened, and return early if not.  A file that has no name any more, for
-which no path can be built, is still left to the MDS.
+With AUTH_SHARED, which is what the ref walk asks for as well,
+generic_permission() can check the mode, the owner and a cached ACL in
+RCU mode: it returns -ECHILD itself if it would need an ACL that is not
+cached.  Do that, and return -ECHILD only if the cap is missing.
+ceph_caps_issued_mask_metric() moves to caps.c for that, and takes
+i_ceph_lock itself.
 
-Put the four copies of the check into one function for that.
+The check needs the inode, which is freed after a grace period, and fsc
+and mdsc, which ceph_kill_sb() frees after bdi_unregister() has waited
+for one.
 
-Open and close, 28 threads,
-latency in us, median of 5 runs, release kernel, cluster of three OSDs
-and one MDS in the same VM; "before" has the patches up to the
+ceph_d_revalidate() is now called in RCU mode for each component.  Do not
+print the dentry's offset in its debug message: ceph_d_release() may have
+cleared d_fsdata already.
+
+28 threads, latency in us, median of 5 runs, release kernel, cluster of
+three OSDs and one MDS in the same VM; "before" has the patches up to the
 previous one:
 
                     kops/s    p50   p90   p95   p99 p99.9 p99.99    max
-open, own    before    891   31.2  44.0  46.6  52.2  64.5   94.2    506
-             after    1222   25.3  28.2  29.4  32.5  35.8   63.5    362
-open, shared before    888   31.2  44.0  46.6  52.2  64.0   87.0    365
-             after    1223   25.3  28.2  29.2  32.5  35.8   71.7    327
+stat         before    670   43.5  57.9  60.4  66.6  73.7    127    399
+             after     842   33.8  49.2  51.2  55.8  67.6   99.3    324
+stat, deep   before    606   46.1  61.4  66.6  76.8  93.2    123    615
+             after     812   34.8  49.2  52.2  58.4  70.7   95.2    472
+open, own    before    395   71.7  90.1  95.2   104   116    176   1096
+             after     539   51.2  68.6  73.7  78.8  88.1    152    472
+open, shared before    386   73.7  91.1  96.3   105   115    166    368
+             after     516   55.3  71.7  75.8  80.9  87.0    152    302
 
-"own" is one file per thread, each in its own directory below a common
-one, "shared" are files in one directory.
+"stat" and "own" are of one file per thread, each in its own directory
+below a common one, "deep" of files in one directory five levels down,
+"shared" of files in one directory.
 
 Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- fs/ceph/dir.c        | 28 ++++-----------------
- fs/ceph/file.c       | 69 ++++++++++++----------------------------------------
- fs/ceph/inode.c      | 28 ++++-----------------
- fs/ceph/mds_client.c | 52 ++++++++++++++++++++++++++++++++++++++-
- fs/ceph/mds_client.h |  5 ++--
- 5 files changed, 79 insertions(+), 103 deletions(-)
+ fs/ceph/caps.c  | 25 +++++++++++++++++++++++++
+ fs/ceph/dir.c   |  3 +--
+ fs/ceph/inode.c | 15 +++++++++++++--
+ fs/ceph/super.h | 12 +++---------
+ 4 files changed, 42 insertions(+), 13 deletions(-)
 
-diff --git a/fs/ceph/dir.c b/fs/ceph/dir.c
-index 90b0f56d7425..2140d290fcb4 100644
---- a/fs/ceph/dir.c
-+++ b/fs/ceph/dir.c
-@@ -1371,10 +1371,8 @@ static int ceph_unlink(struct inode *dir, struct dentry *dentry)
- 	struct ceph_inode_info *ci = ceph_inode(inode);
- 	struct ceph_mds_request *req;
- 	bool try_async = ceph_test_mount_opt(fsc, ASYNC_DIROPS);
--	struct dentry *dn;
- 	int err = -EROFS;
- 	int op;
--	char *path;
- 
- 	if (ceph_snap(dir) == CEPH_SNAPDIR) {
- 		/* rmdir .snap/foo is RMSNAP */
-@@ -1389,28 +1387,12 @@ static int ceph_unlink(struct inode *dir, struct dentry *dentry)
- 	} else
- 		goto out;
- 
--	dn = d_find_alias(dir);
--	if (!dn) {
-+	err = ceph_mds_check_inode_access(mdsc, dir, MAY_WRITE);
-+	if (err < 0)
-+		return err;
-+	if (err) {
- 		try_async = false;
--	} else {
--		struct ceph_path_info path_info = {0};
--		path = ceph_mdsc_build_path(mdsc, dn, &path_info, 0);
--		if (IS_ERR(path)) {
--			try_async = false;
--			err = 0;
--		} else {
--			err = ceph_mds_check_access(mdsc, path, MAY_WRITE);
--		}
--		ceph_mdsc_free_path_info(&path_info);
--		dput(dn);
--
--		/* For none EACCES cases will let the MDS do the mds auth check */
--		if (err == -EACCES) {
--			return err;
--		} else if (err < 0) {
--			try_async = false;
--			err = 0;
--		}
-+		err = 0;
- 	}
- 
- retry:
-diff --git a/fs/ceph/file.c b/fs/ceph/file.c
-index bc3f6654ffca..3e51ff4b57ad 100644
---- a/fs/ceph/file.c
-+++ b/fs/ceph/file.c
-@@ -368,8 +368,6 @@ int ceph_open(struct inode *inode, struct file *file)
- 	struct ceph_file_info *fi = file->private_data;
- 	int err;
- 	int flags, fmode, wanted;
--	struct dentry *dentry;
--	char *path;
- 	bool do_sync = false;
- 	int mask = MAY_READ;
- 
-@@ -408,28 +406,12 @@ int ceph_open(struct inode *inode, struct file *file)
- 
- 	if (fmode & CEPH_FILE_MODE_WR)
- 		mask |= MAY_WRITE;
--	dentry = d_find_alias(inode);
--	if (!dentry) {
-+	err = ceph_mds_check_inode_access(mdsc, inode, mask);
-+	if (err < 0)
-+		return err;
-+	if (err) {
- 		do_sync = true;
--	} else {
--		struct ceph_path_info path_info = {0};
--		path = ceph_mdsc_build_path(mdsc, dentry, &path_info, 0);
--		if (IS_ERR(path)) {
--			do_sync = true;
--			err = 0;
--		} else {
--			err = ceph_mds_check_access(mdsc, path, mask);
--		}
--		ceph_mdsc_free_path_info(&path_info);
--		dput(dentry);
--
--		/* For none EACCES cases will let the MDS do the mds auth check */
--		if (err == -EACCES) {
--			return err;
--		} else if (err < 0) {
--			do_sync = true;
--			err = 0;
--		}
-+		err = 0;
- 	}
- 
- 	/* snapped files are read-only */
-@@ -803,9 +785,8 @@ int ceph_atomic_open(struct inode *dir, struct dentry *dentry,
- 	struct dentry *dn;
- 	struct ceph_acl_sec_ctx as_ctx = {};
- 	bool try_async = ceph_test_mount_opt(fsc, ASYNC_DIROPS);
--	int mask;
-+	int fmode, mask;
- 	int err;
--	char *path;
- 
- 	doutc(cl, "%p %llx.%llx dentry %p '%pd' %s flags %d mode 0%o\n",
- 	      dir, ceph_vinop(dir), dentry, dentry,
-@@ -823,36 +804,16 @@ int ceph_atomic_open(struct inode *dir, struct dentry *dentry,
- 	 */
- 	flags &= ~O_TRUNC;
- 
--	dn = d_find_alias(dir);
--	if (!dn) {
-+	fmode = ceph_flags_to_mode(flags);
-+	mask = MAY_READ;
-+	if (fmode & CEPH_FILE_MODE_WR)
-+		mask |= MAY_WRITE;
-+	err = ceph_mds_check_inode_access(mdsc, dir, mask);
-+	if (err < 0)
-+		return err;
-+	if (err) {
- 		try_async = false;
--	} else {
--		struct ceph_path_info path_info = {0};
--		path = ceph_mdsc_build_path(mdsc, dn, &path_info, 0);
--		if (IS_ERR(path)) {
--			try_async = false;
--			err = 0;
--		} else {
--			int fmode = ceph_flags_to_mode(flags);
--
--			if (fsc->mount_options->flags & CEPH_MOUNT_OPT_LAZYIO)
--				fmode |= CEPH_FILE_MODE_LAZY;
--
--			mask = MAY_READ;
--			if (fmode & CEPH_FILE_MODE_WR)
--				mask |= MAY_WRITE;
--			err = ceph_mds_check_access(mdsc, path, mask);
--		}
--		ceph_mdsc_free_path_info(&path_info);
--		dput(dn);
--
--		/* For none EACCES cases will let the MDS do the mds auth check */
--		if (err == -EACCES) {
--			return err;
--		} else if (err < 0) {
--			try_async = false;
--			err = 0;
--		}
-+		err = 0;
- 	}
- 
- retry:
-diff --git a/fs/ceph/inode.c b/fs/ceph/inode.c
-index 7d2d2590408b..813ff3e8a31d 100644
---- a/fs/ceph/inode.c
-+++ b/fs/ceph/inode.c
-@@ -2714,32 +2714,14 @@ int __ceph_setattr(const struct mnt_idmap *idmap, struct inode *inode,
- 	bool lock_snap_rwsem = false;
- 	bool fill_fscrypt;
- 	int truncate_retry = 20; /* The RMW will take around 50ms */
--	struct dentry *dentry;
--	char *path;
- 	bool do_sync = false;
- 
--	dentry = d_find_alias(inode);
--	if (!dentry) {
-+	err = ceph_mds_check_inode_access(mdsc, inode, MAY_WRITE);
-+	if (err < 0)
-+		return err;
-+	if (err) {
- 		do_sync = true;
--	} else {
--		struct ceph_path_info path_info = {0};
--		path = ceph_mdsc_build_path(mdsc, dentry, &path_info, 0);
--		if (IS_ERR(path)) {
--			do_sync = true;
--			err = 0;
--		} else {
--			err = ceph_mds_check_access(mdsc, path, MAY_WRITE);
--		}
--		ceph_mdsc_free_path_info(&path_info);
--		dput(dentry);
--
--		/* For none EACCES cases will let the MDS do the mds auth check */
--		if (err == -EACCES) {
--			return err;
--		} else if (err < 0) {
--			do_sync = true;
--			err = 0;
--		}
-+		err = 0;
- 	}
- 
- retry:
-diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-index 64f1ebffe30c..98c78bac66f0 100644
---- a/fs/ceph/mds_client.c
-+++ b/fs/ceph/mds_client.c
-@@ -4578,6 +4578,7 @@ static void handle_session(struct ceph_mds_session *session,
- 	void *end = p + msg->front.iov_len;
- 	struct ceph_mds_session_head *h;
- 	struct ceph_mds_cap_auth *cap_auths = NULL;
-+	bool deny = false;
- 	u32 op, cap_auths_num = 0;
- 	u64 seq, features = 0;
- 	int wake = 0;
-@@ -4704,6 +4705,9 @@ static void handle_session(struct ceph_mds_session *session,
- 			ceph_decode_8_safe(&p, end, cap_auths[i].match.root_squash, bad);
- 			ceph_decode_8_safe(&p, end, cap_auths[i].readable, bad);
- 			ceph_decode_8_safe(&p, end, cap_auths[i].writeable, bad);
-+			if (cap_auths[i].match.root_squash ||
-+			    !cap_auths[i].readable || !cap_auths[i].writeable)
-+				deny = true;
- 			doutc(cl, "uid %lld, num_gids %u, path %s, fs_name %s, root_squash %d, readable %d, writeable %d\n",
- 			      cap_auths[i].match.uid, cap_auths[i].match.num_gids,
- 			      cap_auths[i].match.path, cap_auths[i].match.fs_name,
-@@ -4725,6 +4729,7 @@ static void handle_session(struct ceph_mds_session *session,
- 		}
- 		mdsc->s_cap_auths_num = cap_auths_num;
- 		mdsc->s_cap_auths = cap_auths;
-+		WRITE_ONCE(mdsc->s_cap_auths_deny, deny);
- 
- 		session->s_features = features;
- 		if (test_bit(CEPHFS_FEATURE_METRIC_COLLECT,
-@@ -6856,7 +6861,8 @@ static int ceph_mds_auth_match(struct ceph_mds_client *mdsc,
- 	return 1;
+diff --git a/fs/ceph/caps.c b/fs/ceph/caps.c
+index 60c6dacde55d..634c2a3e2ebc 100644
+--- a/fs/ceph/caps.c
++++ b/fs/ceph/caps.c
+@@ -1066,6 +1066,31 @@ int __ceph_caps_issued_mask_metric(struct ceph_inode_info *ci, int mask,
+ 	return r;
  }
  
--int ceph_mds_check_access(struct ceph_mds_client *mdsc, char *tpath, int mask)
-+static int ceph_mds_check_access(struct ceph_mds_client *mdsc, char *tpath,
-+				 int mask)
- {
- 	const struct cred *cred = get_current_cred();
- 	u32 caller_uid = from_kuid(&init_user_ns, cred->fsuid);
-@@ -6916,6 +6922,50 @@ int ceph_mds_check_access(struct ceph_mds_client *mdsc, char *tpath, int mask)
- 	return -EACCES;
- }
- 
-+/*
-+ * Check the MDS auth caps for an access to an inode.
-+ *
-+ * Returns 0 if they allow it, -EACCES if they do not, and 1 if we cannot
-+ * tell and have to leave it to the MDS.
-+ */
-+int ceph_mds_check_inode_access(struct ceph_mds_client *mdsc,
-+				struct inode *inode, int mask)
++int ceph_caps_issued_mask_metric(struct ceph_inode_info *ci, int mask,
++				 int touch)
 +{
-+	bool deny = READ_ONCE(mdsc->s_cap_auths_deny);
-+	struct ceph_path_info path_info = {0};
-+	struct dentry *dentry;
-+	char *path;
-+	int err;
++	int r;
 +
-+	/* a directory that has a dentry always has an alias */
-+	if (!deny && S_ISDIR(inode->i_mode) && !hlist_empty(&inode->i_dentry))
-+		return 0;
++	spin_lock(&ci->i_ceph_lock);
++	r = __ceph_caps_issued_mask_metric(ci, mask, touch);
++	spin_unlock(&ci->i_ceph_lock);
++	return r;
++}
 +
-+	/* leave a file without a name, e.g. an unlinked one, to the MDS */
-+	dentry = d_find_alias(inode);
-+	if (!dentry)
-+		return 1;
++/* Like the above with touch set, but only count a hit, not a miss. */
++bool ceph_caps_issued_mask_hit(struct ceph_inode_info *ci, int mask)
++{
++	struct ceph_fs_client *fsc = ceph_inode_to_fs_client(&ci->netfs.inode);
++	bool hit;
 +
-+	/* no need for the path if no match can deny anything */
-+	if (!deny) {
-+		dput(dentry);
-+		return 0;
-+	}
-+
-+	path = ceph_mdsc_build_path(mdsc, dentry, &path_info, 0);
-+	if (IS_ERR(path))
-+		err = PTR_ERR(path);
-+	else
-+		err = ceph_mds_check_access(mdsc, path, mask);
-+	ceph_mdsc_free_path_info(&path_info);
-+	dput(dentry);
-+
-+	/* for none EACCES cases will let the MDS do the mds auth check */
-+	if (IS_ERR(path) || (err && err != -EACCES))
-+		return 1;
-+	return err;
++	spin_lock(&ci->i_ceph_lock);
++	hit = __ceph_caps_issued_mask(ci, mask, 1);
++	spin_unlock(&ci->i_ceph_lock);
++	if (hit)
++		ceph_update_cap_hit(&fsc->mdsc->metric);
++	return hit;
 +}
 +
  /*
-  * called before mount is ro, and before dentries are torn down.
-  * (hmm, does this still race with new lookups?)
-diff --git a/fs/ceph/mds_client.h b/fs/ceph/mds_client.h
-index feea9376a034..63253691f2f2 100644
---- a/fs/ceph/mds_client.h
-+++ b/fs/ceph/mds_client.h
-@@ -615,6 +615,7 @@ struct ceph_mds_client {
- 	/* protected by mutex */
- 	u32			 s_cap_auths_num;
- 	struct ceph_mds_cap_auth *s_cap_auths;
-+	bool			 s_cap_auths_deny; /* one of them can deny */
+  * Return true if mask caps are currently being revoked by an MDS.
+  */
+diff --git a/fs/ceph/dir.c b/fs/ceph/dir.c
+index 4a6eed65a8e3..7d4e7794e18d 100644
+--- a/fs/ceph/dir.c
++++ b/fs/ceph/dir.c
+@@ -2063,8 +2063,7 @@ static int ceph_d_revalidate(struct inode *dir, const struct qstr *name,
  
- 	char nodename[__NEW_UTS_LEN + 1];
- };
-@@ -699,8 +700,8 @@ extern void ceph_queue_cap_unlink_work(struct ceph_mds_client *mdsc);
- extern int ceph_iterate_session_caps(struct ceph_mds_session *session,
- 				     int (*cb)(struct inode *, int mds, void *),
- 				     void *arg);
--extern int ceph_mds_check_access(struct ceph_mds_client *mdsc, char *tpath,
--				 int mask);
-+int ceph_mds_check_inode_access(struct ceph_mds_client *mdsc,
-+				struct inode *inode, int mask);
+ 	inode = d_inode_rcu(dentry);
  
- extern void ceph_mdsc_pre_umount(struct ceph_mds_client *mdsc);
+-	doutc(cl, "%p '%pd' inode %p offset 0x%llx nokey %d\n",
+-	      dentry, dentry, inode, ceph_dentry(dentry)->offset,
++	doutc(cl, "%p '%pd' inode %p nokey %d\n", dentry, dentry, inode,
+ 	      !!(dentry->d_flags & DCACHE_NOKEY_NAME));
  
+ 	mdsc = ceph_sb_to_fs_client(dir->i_sb)->mdsc;
+diff --git a/fs/ceph/inode.c b/fs/ceph/inode.c
+index cdb4622bd463..4f6592659dfe 100644
+--- a/fs/ceph/inode.c
++++ b/fs/ceph/inode.c
+@@ -3223,8 +3223,19 @@ int ceph_permission(const struct mnt_idmap *idmap, struct inode *inode,
+ {
+ 	int err;
+ 
+-	if (mask & MAY_NOT_BLOCK)
+-		return -ECHILD;
++	if (mask & MAY_NOT_BLOCK) {
++		/*
++		 * RCU path walk: the inode may be going away, but it and
++		 * the mds client stay until the end of the grace period.
++		 * Without the cap the walk starts over in ref mode, which
++		 * then counts the miss.
++		 */
++		if (ceph_snap(inode) != CEPH_SNAPDIR &&
++		    !ceph_caps_issued_mask_hit(ceph_inode(inode),
++					       CEPH_CAP_AUTH_SHARED))
++			return -ECHILD;
++		return generic_permission(idmap, inode, mask);
++	}
+ 
+ 	err = ceph_do_getattr(inode, CEPH_CAP_AUTH_SHARED, false);
+ 
+diff --git a/fs/ceph/super.h b/fs/ceph/super.h
+index f0890218b39b..266dadaa200e 100644
+--- a/fs/ceph/super.h
++++ b/fs/ceph/super.h
+@@ -921,15 +921,9 @@ static inline int ceph_caps_issued(struct ceph_inode_info *ci)
+ 	return issued;
+ }
+ 
+-static inline int ceph_caps_issued_mask_metric(struct ceph_inode_info *ci,
+-					       int mask, int touch)
+-{
+-	int r;
+-	spin_lock(&ci->i_ceph_lock);
+-	r = __ceph_caps_issued_mask_metric(ci, mask, touch);
+-	spin_unlock(&ci->i_ceph_lock);
+-	return r;
+-}
++int ceph_caps_issued_mask_metric(struct ceph_inode_info *ci, int mask,
++				 int touch);
++bool ceph_caps_issued_mask_hit(struct ceph_inode_info *ci, int mask);
+ 
+ static inline int __ceph_caps_dirty(struct ceph_inode_info *ci)
+ {
 
 -- 
 2.53.0
