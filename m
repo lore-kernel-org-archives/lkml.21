@@ -1,54 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.193
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798698697;
-	b=5mVcf9qNE/1E1t7H/1I/Ids8SEa+MSmRlCJcGzKz88XbZGMsCuO47mGqgD1mbWnSy5D4
-	 PPQ2jGUtT+RAbk2wfG2tPpDeTPGpXNxOIXImLw7riIWjwGApLVQbayFMGDcc/dx0xvxTl
-	 bQFryO+u490libzq1xiYH5kXMnk9wVmkTjmLEZm9k+eKEN98GJUJlmH2bq9K5Bvk8OmI7
-	 Z1zF8zNTSEwRJgfQGoshnR0eQfhyPk0KfTQ/yass2s5ueNHdMVpM0FLgXPZaxaCdYZ3+H
-	 0QX33g6wsb600tv22TSzJp1/sAbiCIKZG8bGabvnBXsRqlUa9vw+HGnG9tPiD1maj9Q==
+	t=1798698730;
+	b=jSyczSlgmRXhdKoUUAyhjX0phVe0lyR5iG8WesI+bNEM3GZHdkfIB46LxXEXRx+a6Vzq
+	 WzyqUSjv2pqQ/XvK0zsC5i+jMZjxNkm6vmIPHzb1dlTXU4YV1pcasZinKDvAH4qbqMmad
+	 03XqJE/RZhG75e6+ba2vu+3lPqygyx2ESBfDErE3FsCwYxbT7HI3L+BcvIHmb5a14Tb1F
+	 7dQxT7eZ1FUPAVI+d4dqpGsdUgGr4NxZi2FHMUZM8ZR2teJA5BsGiFZhOihnxN8zwiPsJ
+	 FSyj2ChlfouR14q09DOAGqIcbvfkSIlQcjh0cc2ivZm0BPO0e+r8nyeWbjgFsdf1/0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798698697;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=5aqKu0IhRTzPQiMWkK0JQU1MnuGx55rNlftaeonUVTE=;
-	b=px9pnu3Nqr/AzFVlaaKglteqVwvdxdNd8AsepGKJHSnM0Cm05bDyVzq4vWf1nC6lDDUV
-	 dCfoE0OntogOiVXdsJYQdPNOqu8ZFkKKmD0UlwNFIvQj1UFwMoOssvTUP7FnC3kvI371b
-	 a2olpGaaYqmvi8Vr26BmRUolHcHB2/R15Za+j/Xz9pWyZ/g2HjbYKrHpq1NWMytKzewkh
-	 3hDbYzUO0nz+cqpmyaez8agNZm/7nvqKY2qj2Q0jQgwvIIVV+wINk93n8jKAp8BT0DxnH
-	 fQIncbXUqn+S1Zjfn6rKwndH8/wsG/2x0BEmRSYgYsqgCEkOq00QpR9UdkvhYlfqY9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798698730;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=w3VGhHdq1lHWQdR1zK5qUeNYOGvUtSZpyI8IXfL+Gh8=;
+	b=EFCf6mtiuiG8b5171k1Hf7f+yXKc+32toIVYLjw8CNVjdthHaFzIkoFgP5oMI8fv2bS3
+	 oTg17CbLi4p0esX8TLZyMR45brAB/eRQS8AVPZu11f0me9lXrYXS19YH27kPiuDXeQN35
+	 I0SS4Z9yrk12G8LEgNx6qsFCD7Nd2XLEgBAeWzhYbvqrSmKwrPqY2cejuxi0L9bSdX3Cj
+	 wACv+4/HHoHkRn0agE5ZVGPXMsA+gup+j5VRilx4V4MhfKTr55CNjsW64whmPh32OdaSE
+	 FwSyutoVcqDcTmmRxMQo0XkqYgjF4mGBkwm0TiSE91aMB927aMKdrg3yuieRbTbepcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=74.125.231.193
-Received: from mail-oi2-f1.google.com (mail-oi2-f1.google.com [74.125.231.193])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RjWzTIwx;
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6980606A683
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 06:31:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6980606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi2-f1.google.com with SMTP id 5614622812f47-539d2baa897so2821385b6e.0
-        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 22:31:36 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798698695; x=1799303495;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81F2B606A31F
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 06:32:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81F2B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RjWzTIwx
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3bc73849f6fso3285508a91.3
+        for <linux-kernel@vger.kernel.org>; Wed, 30 Dec 2026 22:32:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1798698730; x=1799303530; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5aqKu0IhRTzPQiMWkK0JQU1MnuGx55rNlftaeonUVTE=;
-        b=Y2m9HVIVswaIxZdeFK+5KGhBIGtADlwP+8kPoviZgiKGzr2lUotKYRB7J5gAfjRhJY
-         SddOMBXH+puG5TSaczhpQTNj/YJo6NuNBY8K0+49Zczo5QQFrSqiqYnMP621RIrKRMS1
-         q5RsGBfe69/nrg7xf+XDd5ejr2Lte3urSzwLAi8j8KsbBzoLCuCQFgf9GkMXzOc6nWZ6
-         Jl2cireXv+ZoiEUdiahDyh/uMH9w0v15AxfWfmIy2mzPtkvVSoC26WNsQSlFKxVZ/g0d
-         /gBa0C/DlsNbddREdLb0CRBhfQV/ZdbrKTLLMBjwJ8o2wqV12WcNYpGZES9XqJnQFwGC
-         KGNg==
-X-Forwarded-Encrypted: i=1; AL+hErHqySvT4BeD6nIhObwfBj24OwWDWpPpnPsNcmY++9x4ulxmP4pgHDZTV7UCuAPyTaNWQdjJkkOdAEnfJVE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE7UTwCnLt2xlTtTyoLRfA5AIqSPAxid8dgBS7PzwpBtUPkOj8g
-	X4uT0UwTsfYtx6CTArvKS2zN9rSXP8W+SUSu57dCUUvR63Kc6fRBHPYpRsHnT/ajhKyZw8R/x0Z
-	aCDOXMWkFFZDtjf471yPcaoxVoU2Xv4YLw2DNOJpHdEJBw/lJ1t+3CKjOPpI=
+        bh=w3VGhHdq1lHWQdR1zK5qUeNYOGvUtSZpyI8IXfL+Gh8=;
+        b=RjWzTIwxJak5YAzxd6W2DipndarVnjLz0ZxDr0A5DHFhV7hvfPxh3yRQbTCHFOAi1Y
+         NLoDQ6+paXYc2iHnt9CzQgM1TPaV87mQQofESLj2sdyaZp2xGPzQ6pMMIpi14x7ssoxy
+         Nc7SnNPJhHKa4yZvXwEggkhOjBmu8HOWbynJ5JIXyfZsQa1Fg94PKa2auhJgSdqu1fOh
+         mN0wxrABMlBq1w0qWQNQCvsd7mXVMzt4SwIb+vgG9RhXbi/1XtKz0l7tjGOoXK9q01hh
+         3Yvv0DiUWCisiM6r05EHq9C9PiRjdFU9jnBGkGXstRX1oxR9uNFwg6C7TiWG9dEkq4fG
+         8HUA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798698730; x=1799303530;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=w3VGhHdq1lHWQdR1zK5qUeNYOGvUtSZpyI8IXfL+Gh8=;
+        b=bt6GFSQS6nGwYjV79wIYYOiLwikVTjJZBjhPcrTDVU1NhpQ62otc+cPjP5xjT8RJE4
+         ZZJ2OAWaftW6PscFIzpPIA/rW1hcttLByjnWclQJLvcLGgF74KLfUB0Ma6NQg8Ddhujq
+         fo1GfegoxKUGIaX0GAJCf0mL2WDcDXafeNXpWn8ucQM+wRB2lQXXDle1+A1ISeEcghzm
+         ogOFVpzrtLLwGpdUTwkMrQw6XRd/kttCNW4fc1W8InHDvMn8J7UQwRygx7ZFjqKGZHYK
+         aSDQmCV1Dv/wRu7VlKx8IDkKVdw/Q6sO/85d5eyYoUGPQ88j+IMKsopNZooD9dLvcDSN
+         zwrQ==
+X-Forwarded-Encrypted: i=1; AL+hErHMwoXqlWvLsyJtgsaEycQWR0hHOYzHs0JQtHHJfvriWM6096/qXKGXnPj3GJjQa0zK8OzKfhRDD08dhyk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFaYFfj1PWl0vbT10sfxUblPQ4sqNSbqBdsNrCTMtuSvzvEYEG1
+	TebedP/NHdV+HNACTOr78vj8hHskquzYEWh5vLd3Cf0gL8vP7PrwxhkIFKUr/x6UkZYDumfzADV
+	nhBT1GGrkrAPICIX0Kg/aScAwhyEB2kamMw==
+X-Received: from pjbgm22.prod.google.com ([2002:a17:90b:1016:b0:3b8:cf9:88fd])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:4c92:b0:3b3:8094:3221 with SMTP id 98e67ed59e1d1-3bbbb9d8dc8mr22500606a91.59.1798698729624;
+ Wed, 30 Dec 2026 22:32:09 -0800 (PST)
+Date: Thu, 31 Dec 2026 06:32:08 +0000
+In-Reply-To: <20261230114054.18269-1-oliver+list@schinagl.nl>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,156 +78,32 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-Received: by 2002:a05:6808:3c48:b0:57e:581f:f2df with SMTP id
- 5614622812f47-5899a08c5e1mr24763870b6e.3.1798698695630; Wed, 30 Dec 2026
- 22:31:35 -0800 (PST)
-Date: Wed, 30 Dec 2026 22:31:35 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b35f6c7.2bb10d91.2b21c9.0288.GAE@google.com>
-Subject: [syzbot] [fs?] KMSAN: kernel-infoleak in read_kcore_iter
-From: syzbot <syzbot+a00750b3a4f09c3b8092@syzkaller.appspotmail.com>
-To: linux-debuggers@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, osandov@osandov.com, peterz@infradead.org, 
-	syzkaller-bugs@googlegroups.com, tj@kernel.org
+Mime-Version: 1.0
+References: <20261230114054.18269-1-oliver+list@schinagl.nl>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261231063209.3705806-1-rathodpriyank@google.com>
+Subject: Re: [PATCH v2] PCI/PM: Restore bridge bus numbers before platform power-up
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Olliver Schinagl <oliver+list@schinagl.nl>, Olliver Schinagl <oliver@schinagl.nl>, 
+	Bjorn Helgaas <bhelgaas@google.com>
+Cc: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, linux-pci@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Hello,
+Hi Olliver,
 
-syzbot found the following issue on:
+One small edge case I noticed for v3: if a bridge was surprise-removed
+during suspend (pci_dev_is_disconnected(pci_dev)),
+pci_pm_restore_busnrs() still issues a pci_read_config_dword() before
+pci_power_up() bails out on pci_dev_is_disconnected(). Guarding on
+pci_dev_is_disconnected(pci_dev) early alongside PCI_D3cold avoids
+touching config space on a gone bridge.
 
-HEAD commit:    902b6b938e50 Merge tag 'for-7.5/io_uring-20261221' of git:..
-git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
-console output: https://syzkaller.appspot.com/x/log.txt?x=1768c0ed580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=91dc2afa3484dd
-dashboard link: https://syzkaller.appspot.com/bug?extid=a00750b3a4f09c3b8092
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=166ade6b580000
+Also worth noting, pci_pm_restore_noirq() shares the same
+pci_pm_default_resume_early() ordering on hibernation restore, though the
+boot kernel usually leaves bus numbers programmed there.
 
-The issue was bisected by AI to:
+Otherwise the approach looks good to me.
 
-commit d329605287020c3d1c3b0dadc63d8208e7251382
-Author: Tejun Heo <tj@kernel.org>
-Date:   Wed Jun 26 01:29:58 2024 +0000
-
-    sched/fair: set_load_weight() must also call reweight_task() for SCHED_IDLE tasks
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=2daace7e-fa97-49c2-8281-40625d5b7620
-
-AI-generated root cause summary:
-In `set_load_weight()` (`kernel/sched/core.c`), the local stack variable `struct
-load_weight lw` is initialized field-by-field (`lw.weight` and `lw.inv_weight`),
-leaving its 4 bytes of trailing padding (offsets 12-15 of the 16-byte struct on
-64-bit) uninitialized. When `update_load && p->sched_class->reweight_task` is
-false (e.g., via `sched_setscheduler()`), the whole-struct assignment
-`p->se.load = lw;` copies those 4 uninitialized kernel stack bytes into `struct
-task_struct` at offsets 140-143. When `/proc/kcore` is subsequently read,
-`read_kcore_iter()` (`fs/proc/kcore.c`) copies the raw `current` `struct
-task_struct` into an `NT_TASKSTRUCT` ELF note via `append_kcore_note()` and
-copies it to userspace via `copy_to_iter()`, exposing those 4 uninitialized
-bytes at note-segment offsets 672-675.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=a00750b3a4f09c3b8092
-
-AI patch candidate, your feedback is welcome:
-sched/core: Avoid copying uninitialized padding in set_load_weight()
-https://lore.kernel.org/all/4e4a3f6c-f530-439e-a3e1-5fb78392643d@mail.kernel.org/T/
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+a00750b3a4f09c3b8092@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: d32960528702 ("sched/fair: set_load_weight() must also call reweight_task() for SCHED_IDLE tasks")
-
-=====================================================
-BUG: KMSAN: kernel-infoleak in instrument_copy_to_user include/linux/instrumented.h:131 [inline]
-BUG: KMSAN: kernel-infoleak in copy_to_user_iter lib/iov_iter.c:25 [inline]
-BUG: KMSAN: kernel-infoleak in iterate_ubuf include/linux/iov_iter.h:30 [inline]
-BUG: KMSAN: kernel-infoleak in iterate_and_advance2 include/linux/iov_iter.h:314 [inline]
-BUG: KMSAN: kernel-infoleak in iterate_and_advance include/linux/iov_iter.h:344 [inline]
-BUG: KMSAN: kernel-infoleak in _copy_to_iter+0xed7/0x36f0 lib/iov_iter.c:198
- instrument_copy_to_user include/linux/instrumented.h:131 [inline]
- copy_to_user_iter lib/iov_iter.c:25 [inline]
- iterate_ubuf include/linux/iov_iter.h:30 [inline]
- iterate_and_advance2 include/linux/iov_iter.h:314 [inline]
- iterate_and_advance include/linux/iov_iter.h:344 [inline]
- _copy_to_iter+0xed7/0x36f0 lib/iov_iter.c:198
- copy_to_iter include/linux/uio.h:227 [inline]
- read_kcore_iter+0x1727/0x35a0 fs/proc/kcore.c:466
- new_sync_read fs/read_write.c:478 [inline]
- vfs_read+0x8ea/0xf90 fs/read_write.c:559
- ksys_read+0x1da/0x470 fs/read_write.c:701
- __do_sys_read fs/read_write.c:710 [inline]
- __se_sys_read fs/read_write.c:708 [inline]
- __x64_sys_read+0x97/0xf0 fs/read_write.c:708
- x64_sys_call+0x2bcf/0x3350 arch/x86/include/generated/asm/syscalls_64.h:1
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Uninit was stored to memory at:
- append_kcore_note+0x1de/0x350 fs/proc/kcore.c:321
- read_kcore_iter+0x1520/0x35a0 fs/proc/kcore.c:451
- new_sync_read fs/read_write.c:478 [inline]
- vfs_read+0x8ea/0xf90 fs/read_write.c:559
- ksys_read+0x1da/0x470 fs/read_write.c:701
- __do_sys_read fs/read_write.c:710 [inline]
- __se_sys_read fs/read_write.c:708 [inline]
- __x64_sys_read+0x97/0xf0 fs/read_write.c:708
- x64_sys_call+0x2bcf/0x3350 arch/x86/include/generated/asm/syscalls_64.h:1
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Uninit was stored to memory at:
- set_load_weight+0x238/0x2b0 kernel/sched/core.c:1585
- __setscheduler_params kernel/sched/syscalls.c:259 [inline]
- __sched_setscheduler+0x253e/0x2ef0 kernel/sched/syscalls.c:776
- _sched_setscheduler kernel/sched/syscalls.c:836 [inline]
- sched_setscheduler kernel/sched/syscalls.c:853 [inline]
- do_sched_setscheduler+0x313/0x510 kernel/sched/syscalls.c:958
- __do_sys_sched_setscheduler kernel/sched/syscalls.c:1031 [inline]
- __se_sys_sched_setscheduler kernel/sched/syscalls.c:1026 [inline]
- __x64_sys_sched_setscheduler+0x9c/0x120 kernel/sched/syscalls.c:1026
- x64_sys_call+0x3237/0x3350 arch/x86/include/generated/asm/syscalls_64.h:145
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x12b/0x360 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Local variable lw created at:
- set_load_weight+0x48/0x2b0 kernel/sched/core.c:1568
- __setscheduler_params kernel/sched/syscalls.c:259 [inline]
- __sched_setscheduler+0x253e/0x2ef0 kernel/sched/syscalls.c:776
-
-Bytes 672-675 of 12292 are uninitialized
-Memory access of size 12292 starts at ffff88811e114000
-Data copied to user address 000055558a249740
-
-CPU: 1 UID: 0 PID: 6124 Comm: syz-executor376 Not tainted syzkaller #0 PREEMPT(lazy) 
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 12/15/2026
-=====================================================
-
-
----
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
-
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
-
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
-
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
-
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
-
-If you want to undo deduplication, reply with:
-#syz undup
+Thanks,
+Priyank
