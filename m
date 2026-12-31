@@ -1,96 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798757866;
-	b=dMXsci5Fm0BtV+QZ1h0WLdbmMBP8r5HBK58pzGr+wDkPDu8jD2JtoS84P4siWiOU1Sou
-	 GVnZ7pOvoZ7yJbQhMw83KtEAa400XMAWn9h0RKV3jM/0LBE99YBA5xG+1e0tPCmJB7jw2
-	 z8rMoLaRtm5sfyRq71OiSv+ZALA1lTjjnX5Nqh7/4ndLqYOzExD1ZdYtCJdnxTu6tj1Bi
-	 DW3oj/EzYWAaENQ094PvhZBLVf8c8WtUIgIF3cJ60zEIOdHh4rY5/F7wuy4ZulqQVNkVo
-	 ft6zBV/8I1LWNN7jsfeNTdkXULhkRzMzCQBsDeJXPJ67MUxjFomiC2MgMR+nn78xCVg==
+	t=1798758612;
+	b=rezH1y0dYEuJcdAV0zbN34XS4ywEn1pMDRCrsUEaiqfGTbav39ksFm8iq7kU9V8+dyUd
+	 bCAE9mJb2coZ36PkYpRSNHxj3tWGrXhnQO/Jnglr5ufbsHy7cMS6ITG3AopnnR+e0rxJt
+	 agYxFNFpCttOdF+UbAGYjWX2qzIjhSM9BsDR5YnsZZFs5IYaL8MXyKuOJN6pM8Z9Vkwir
+	 +HYV98zJcRsGKFCy7fqzg0oTyQ7Eio0KAWV2HA9f1eXdNSTQyuFoSxIpVz4r3jicmzrm5
+	 IARCqCf2xfJoywNtvC+QKK3wXVdhjKQU5+qsu2cU5k+XDtHKeV/MXTI1zrGS6YzATsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798757866;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798758612;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=6aZ85qjwyynpz5YV4A0cfY7CpOjoCBbxoOwKlb4yeFc=;
-	b=sgP5GEvIpvLGWlUuTC9YgOd/Iy6lq0czGXV5P+Utlpwsrk4R/lb5MeM3iJD1Yunbmfun
-	 cunGzKoatC4vmyU+diaF+I1uyKjUvep3jz0MpJqLI/kzKlypY4HSlR2NZjWaJBAvURISY
-	 4kEUiL5C7nif3+SbTRvecsC/CPYQxZc5DjQuHlWYSYClSwpBYrXgRJos8ige6gV72OL1k
-	 FIOKs3LQcMGcAfgufphl998b7IGowyyHfLSr6ph8AiTX/BkqgmHMQk7LJC37nIX12d5SV
-	 ieQP0Ol85fH4uQkvcSD2AdwerR48tN9sFKWo18818AuWDa3Za2FMYt1s8CKiz1aHTEQ==
+	bh=LV3Of3ftazqcw0vNPSGQ4t7/gpAp1ZZcvMht5mOG8Fk=;
+	b=YJF4f5w0Kdh/rcfXl5BV9/V7nn/dBH12FuJ7Fh89wsoYj+v11FZbmvNPWr18RhOgRPCk
+	 +Uqa2wM36tuRYH04KT9CzsEegZs0mLBmoismeZm1Z4fUtey/kxWEOHSojDpyDW4j+Cav+
+	 7ZCNhzlVvHw6tNLmnqDed1mPKSiRfTC6vjv4/8zJH+dlu+f8Csl9hW3mkFMalDcygpUl/
+	 MbUamfXrc0cDMzxx3Cf/NDNj+9lNisHoiNKdx94aal9x4p6GJQdw3ToYimMSG78OFmLPI
+	 /+3P4FClZ4YQ7cf10t08hOoU3ssbIBVvvCOkog8RjgCgU3ebjeDbjENO3zKB9aFxS+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="APqQmty/";
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="MV2DLW/m";
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25216606A683
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 22:57:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25216606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C72F606A683
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 23:10:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C72F606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=APqQmty/
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-89d6bd67045so4557368b3a.0
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 14:57:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MV2DLW/m
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so60663015e9.2
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 15:10:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798757865; x=1799362665; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798758610; x=1799363410; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6aZ85qjwyynpz5YV4A0cfY7CpOjoCBbxoOwKlb4yeFc=;
-        b=APqQmty/L8ltNAe5bbmt+6oTdIBoeLyZnN0g1LGRTQhnIn6fIO6fxWjAHvbDyyxvth
-         33gwDb5EiHaX/6N+IfOBOjuWgrfbY2Bw8ga60Sp2RE9IkE6s+oEugLP/j+XfmEgOkRU8
-         /iod48vNfJ//siAysyAreo129RB6Dz66ylvhCzCk1/VlaLbhIMCGIJpNXuOQIwuRpYf6
-         2FKWkKzp8y7w+j/AfKnNXKUWv7uy7Jblqz2oh6VPhfpfXvY+tuFLaHkr3XGJbFCbGbJk
-         kPQKZdXwd5i0zgx48+F9SbtqvSvh1Gu9L7r6FdnZR3Kcmp+CUJc5uD9fS4P/OZ36pvvM
-         RwQA==
+        bh=LV3Of3ftazqcw0vNPSGQ4t7/gpAp1ZZcvMht5mOG8Fk=;
+        b=MV2DLW/m3yBjcMDR8qrOLaaXTA6CfGAdTQ0CpFpt+KASwgb/COLPSk7zUnpb5A68Oh
+         wGi6eoqdyKSPUIh7dHmUAs2auMACEbHHoaPGBRnonTxc4ZswpVBfkF7iIwjWAj1BtEBz
+         k5sOHBz5qu2yO1WUfY3kvxjs5fRRKtN2yOhSZLuojuEwBMP5Di6RFDz3WpeGubN9nF5Z
+         lxtPYdJ4bKOViMUcr6insHOLqYNhjj2+kxEJ+UjAG/+lLEd9CcVypTpwCLXgOyyHjibf
+         GPd0Dy/mlX4NZ4+EJBInnZ2V4dh9nCCtNRr5V4C7DmkIZNcFQaefVZbg1LdKx5Bod7SR
+         917w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798757865; x=1799362665;
+        d=1e100.net; s=20260707; t=1798758610; x=1799363410;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6aZ85qjwyynpz5YV4A0cfY7CpOjoCBbxoOwKlb4yeFc=;
-        b=PR3mQVPrkrLJcOrpP2t2IxqpgDBrc5insQMGycKees3pBWoLWwKRATYQiuR/0toLvd
-         WEDGq+p5EikjSwwEeIwKQeDjAd43HHby0XcnvLz+rT/awZVkdj//g0Ers0TJzvLESoeZ
-         h2u2YirAOtqnZpN/jve7XCNJ6Kiv7CUb9qXIQQ00aNGduIsEc8lmtB784XJHxzG9jPL1
-         tt+N8i2crrTg3CwLFi3a5OpFEQCHDIBHOKzWcGTuysiurBv6hgoS01EUrX0OGuiBH62h
-         ti+VZr00APCNNp1bj1mw2CTFd27/ZQT9ynNGsXkZ4EjFBLqM7b7td+tfBzGVfz778Cei
-         8JyA==
-X-Forwarded-Encrypted: i=1; AL+hErGQXNvI7Wt9fepMZoOIm7WUV+D8NmP+o2kjHRg4N4gXn1vzuBAWTUglYLIDkzNl80kT3s7zDeq2ZAPUEhI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFUktIkEhmD6jNuomGVvamVfMeSKzlZfcW56k+pGGz/hyHqMUJM
-	9F1UPSp+W9KkBRLRqsMGnWRTdZVoUyAQX1NO7IItoxygCCFOi4e6d4H/
-X-Gm-Gg: AZFdTZdU627S200k6soh0+Y/D+NUeUyD/WD0i3+WBwduHF0L1RUANrmMF9ZJnIzAvPx
-	MLbmE4LTKhBxtJn+jxKe2OsnCyczIZKfRkJdSbDumfog+6GuQlz6z4n6rA/Q/45uVizA2xzmTJE
-	sh82/Gi5RozvyfnCLxl7zSkEspacVVPRSbrv7oFulR0JyhpMI75JjbNH9B6nhh7mxyStL59ehf2
-	ZPIIMMcDRvy2yAtS0AFYBkKqd645rkUuQvFLMevHQ8mYKerliKKFqVgv9h8yjAwvv4I4b3rfIi1
-	dKshOgWtKi6BShFmplCBKnFPNPMmllq4XDp56+vb3UbJXiTd7fiLpB1XXh1smqQGc0Ntj3ZQVmq
-	cL1JR1AC70XzBGVeADnvS03LRAq8uGvJuOHlJxEipS+wbs5gsP91rrK+a3ABq6OgeJFlQ6qkunB
-	ri/Y5KmzzaGnWLguOHf5Yi90OUq74eIMH6KQigi/5H634SrGmpbePnVlKBrakuGQvEk3sZg70sC
-	mT0t/9JsnyqG2PLJA5/eYUiNLqTu5sb+C6fqO+2HJDv/uzzKbXpxvfl5W/f+uhItS658vqOO+fK
-	y46y8aIX4OeJaztFUP1OMW84RGqQCF0Pk+slv4mb2m4Gz35msJfr1+DvM6A3XvO7qWXp/hw2tC2
-	P3iUkTKiK0TWdL1ErF+oAncDLZiFDR+0HUSxCJOp9xjGmwFeew7EGA4xGsXkagys1vBp0I38zZV
-	ChT2U=
-X-Received: by 2002:a05:6a00:4307:b0:8df:fc99:5018 with SMTP id d2e1a72fcca58-8f274c04a15mr17906545b3a.1.1798757865337;
-        Thu, 31 Dec 2026 14:57:45 -0800 (PST)
-Received: from localhost.localdomain ([71.18.96.12])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626801bsm27652159b3a.31.2026.12.31.14.57.44
+        bh=LV3Of3ftazqcw0vNPSGQ4t7/gpAp1ZZcvMht5mOG8Fk=;
+        b=0IrDRqqRM2c3BWq+oBgxpSRyCH2P4uVRlKWqX65QCHD9KB9d4Ksd8pKPHZ2EZMB6yc
+         CYkEOw4ZUDUMlvwCPG06UOoTnStvm8owIBfuVYOHfPTUiDO5PMiw4T9PZypQYhj57yjN
+         L16JcXnqrzBj3ZUkGAqN1ssowTNouSNUyJ+NNX9jDpZ80ZVReLL++uEMIxDK/xt8kyy+
+         hiql6cJfMfn/FZsoXkv2HSD0kcwsjfgElMEIlcSijyo79J64NiGEszeWZKcwmELsfikj
+         GmbO/cCNTspSmzOiid6VmJX092zyOK91+kb8zFKFggybXOx9Ai7n9tEgQGLVg2pbZN23
+         YbKg==
+X-Forwarded-Encrypted: i=1; AL+hErE2Z0B2JXwwehZ4Own4FmL/5XdmIgnwj+4H4UYQMrH2Hjzymvec7POIa128pBz+JJIrKyLN9mDOV6aslFk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHsL17jNB3EB28biUOLikFe3XvpU2NGbagUPlSZOzLZ6SZ5UxA7
+	NQ6F+kVmTsqDzBsR6cTocNM/j04klZ0tT2Atad9fG1HpK3hc4ZSk4Q9b
+X-Gm-Gg: AZFdTZcTkZYVGWbmVmTEKFwsc3/YQMWFMezwMKIXZM6vM5+Bs8s2V0MDkt2WhjglG4R
+	IQf6eBdqjod+gQAKOsSobpJLiMzBcuKdqOvI9it09aqI3zuciFY+jBSdRjfz/lR6uyCWrrxm8PS
+	s3HHhIZu9tVy8wdHBtFnHkphcC89GO94GdVsIX+ogY3bXV22GQs5IyktLxDL3i/hMEe+f/IbmC3
+	hy+gW2SSC6DaFWXUsxWbE2aXS2hXohJbtAQ3twWkxifcskLjQT3zEaflDnoVpHplvOfLAhGjpEn
+	m0NNUFKtQxXgsbJMukaIrsEHbqhM11RohkTas6wOIbI2G4L2iPFxlP6VtHip9r6iTGtdanB5jpX
+	2yZzvmMNc7fIrSHOU2gxks3w0ZA+NEMtG0e5OGzYdCrLG9hw3czVzRflFb9ZAhUY9nSegtpjGfu
+	+W8Tu+adCBhPts6j8zTyEMmX/dXxAZVwy6tnjtJyVpb/I2NW+UzJXxSu5AduvN8zFdj6eU2CZu4
+	SLNz9Ext44Jci76CCX181k8X5jRNhiO6AV8hp8n/hR1ZcGQ3jexopD8P8qtEWDBMcf36vHnlmGw
+	7sVvDXN+Ih9dvZ+YgJogcds7SqBCZ5TIRg7YbfP20wkmfso0/XZciLRlC1xcYzlchk5X1py2h1c
+	vltHWORy2at4R1D+bsd8v6cwTPvEJyvYPIJtCEIWXJOzZ/PrP5/qlDB9Sw0aTaFsZ752QwjD0lt
+	iy
+X-Received: by 2002:a05:600c:4e08:b0:4bc:36a1:e30e with SMTP id 5b1f17b1804b1-4bdcf8bffbfmr455078645e9.31.1798758609914;
+        Thu, 31 Dec 2026 15:10:09 -0800 (PST)
+Received: from localhost.localdomain (static.160.129.13.49.clients.your-server.de. [49.13.129.160])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32b42sm624611295e9.1.2026.12.31.15.10.07
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 31 Dec 2026 14:57:44 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: Zhu Yanjun <zyjzyj2000@gmail.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>
-Cc: xiongweimin <xiongweimin@kylinos.cn>,
-	linux-rdma@vger.kernel.org,
+        Thu, 31 Dec 2026 15:10:09 -0800 (PST)
+From: Arsalan Yavari <arya48.yavari79@gmail.com>
+To: Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>
+Cc: Miklos Szeredi <miklos@szeredi.hu>,
+	Amir Goldstein <amir73il@gmail.com>,
+	linux-fsdevel@vger.kernel.org,
+	linux-unionfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Yifan Feng <yifan.feng@bytedance.com>
-Subject: [PATCH rdma-next] RDMA/rxe: Do not flush the QPs when the netdev is only set down
-Date: Thu, 31 Dec 2026 14:57:40 -0800
-Message-Id: <20261231225740.64644-1-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+	Arsalan Yavari <arya48.yavari79@gmail.com>
+Subject: [PATCH] fs: avoid double I/O accounting in vfs_copy_file_range()
+Date: Fri,  1 Jan 2027 02:38:33 +0330
+Message-ID: <20261231230833.13752-1-arya48.yavari79@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,62 +104,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Yifan Feng <yifan.feng@bytedance.com>
+ovl_copyfile() calls vfs_copy_file_range() on the underlying backing
+files, so both the inner and outer calls update rchar, wchar, syscr,
+and syscw in /proc/<pid>/io. Copying a file with copy_file_range() on
+overlayfs ends up accounting twice the bytes and syscall counts.
 
-Since commit 19881618ffa4 ("RDMA/rxe: Hold netdev reference for
-transmit skbs") rxe_notify() moves every QP of the device to the error
-state on NETDEV_GOING_DOWN.  That event is also sent for a plain
-"ip link set veth1 down", and nothing takes the QPs out of the error
-state when the netdev comes up again.  One of them is the GSI QP of
-the MAD layer, so the RDMA CM can no longer use the device:
+Skip task I/O accounting in vfs_copy_file_range() when the file has
+FMODE_BACKING set.
 
-  # ip link set veth1 down; ip link set veth1 up
-  # rdma res show qp link rxe1
-  link rxe1/1 lqpn 1 type GSI state ERR sq-psn 0 comm [ib_core]
-
-rping to and from this host then gets no answer until the rxe device
-is deleted and added again.
-
-The flush is there to start draining the QPs before the netdev
-disappears.  Do it only when the netdev is closed as part of its
-unregistration, which sets dev->dismantle.
-
-Fixes: 19881618ffa4 ("RDMA/rxe: Hold netdev reference for transmit skbs")
-Signed-off-by: Yifan Feng <yifan.feng@bytedance.com>
+Fixes: 8ede205541ff ("ovl: add reflink/copyfile/dedup support")
+Signed-off-by: Arsalan Yavari <arya48.yavari79@gmail.com>
 ---
-On rdma for-next (3e89eb91d933). Tested in QEMU with rxe on a veth
-pair between two network namespaces, on x86-64 and on arm64. 38 steps:
-rping and the state of QP 1 around "ip link set down" and "up" of each
-device, of a device under a VLAN and of a device moved to another
-namespace; a delete or a move of the netdev during a transfer; a
-delete after a set down. Right: base 23, this patch 35, and 35 on the
-parent of the commit in the Fixes tag (arm64, on 80e90eda17fc). No
-step is right on the base and wrong with this patch, and no delete or
-move waits for the netdev. KASAN and lockdep: no report.
-Not changed here, the same on the parent (the 3 steps that fail on
-every kernel): when a connection is closed while the netdev is down,
-QP 1 ends in the error state as well.
-Found and written with the help of an AI coding assistant.
+ fs/read_write.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
- drivers/infiniband/sw/rxe/rxe_net.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/infiniband/sw/rxe/rxe_net.c b/drivers/infiniband/sw/rxe/rxe_net.c
-index 9265e9b29249..9ccb5ea5b1d4 100644
---- a/drivers/infiniband/sw/rxe/rxe_net.c
-+++ b/drivers/infiniband/sw/rxe/rxe_net.c
-@@ -778,7 +778,8 @@ static int rxe_notify(struct notifier_block *not_blk,
- 	switch (event) {
- 	case NETDEV_GOING_DOWN:
- 		/* Start draining TX queues before the netdev disappears. */
--		rxe_flush_qps(rxe);
-+		if (ndev->dismantle)
-+			rxe_flush_qps(rxe);
- 		break;
- 	case NETDEV_UNREGISTER:
- 		rxe_flush_qps(rxe);
-
-base-commit: 3e89eb91d933d52e6d160df46d26516103537b7d
--- 
-2.39.3 (Apple Git-146)
-
+diff --git a/fs/read_write.c b/fs/read_write.c
+index d981e6bc6..25ef3a7af 100644
+--- a/fs/read_write.c
++++ b/fs/read_write.c
+@@ -1676,13 +1676,19 @@ ssize_t vfs_copy_file_range(struct file *file_in, loff_t pos_in,
+ done:
+ 	if (ret > 0) {
+ 		fsnotify_access(file_in);
+-		add_rchar(current, ret);
+ 		fsnotify_modify(file_out);
+-		add_wchar(current, ret);
+ 	}
+ 
+-	inc_syscr(current);
+-	inc_syscw(current);
++	if (!(file_in->f_mode & FMODE_BACKING)) {
++		if (ret > 0)
++			add_rchar(current, ret);
++		inc_syscr(current);
++	}
++	if (!(file_out->f_mode & FMODE_BACKING)) {
++		if (ret > 0)
++			add_wchar(current, ret);
++		inc_syscw(current);
++	}
+ 
+ 	return ret;
+ }
