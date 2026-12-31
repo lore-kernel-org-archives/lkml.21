@@ -1,57 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798733596;
-	b=FEyv/arVaPrJBITvmtnK7vM2K8KiVfLbYdDxwK6KPFXFeAqePjp2ue7Ta3BGrvOh+094
-	 /yyH/y284f6pP0ukcAlaMPr6p76t3bJFPlOf8c/bTW8e+Vh5Ahtb/OWXeStMBEOVtxcgE
-	 cIH6wiBCeZaFTBkJA5e615XMX7RkcGytCDuna86DV8MN7am3TBAI55Bzee5ZRjU1jCYl5
-	 6NOEfygJWWeOq7oyuY27/oADlHOb1BFRO1OUcmyW53wny7DGCJT6ts/d+Fm/Z7EeH0m0p
-	 s+VsKoSkKHHMuMYslJXbVbUh4F+/Z2jaBBmRqn4SW/CWYbVmBRYiw7wSg27/OG5QjyA==
+	t=1798733656;
+	b=T5bSCiyhD9houiMrbWgm+4oyRbJRXqPWrvwlXYtGecvFWfTRXTVSNwFmC3o8+xLwCj9m
+	 aVT2EqospEdIBZmGjJMIhyrOXf/eTCny2OcPMS21HW+6ektdNkBVuYjUs9hEJE2wofg8v
+	 ygtj3ypKU5KQfGWCo2hnuSAWMnFHYpnUTY9ibHSWjvKZJOnuJ501ri5X3cCHGXxDWXUyq
+	 05x1sTt/qfKJUH9cQKyOSrPrt1ndYthKP250iMws/s4Eq2vg7mmYrIq2LXAJ/hCg/uh4a
+	 TSKKbieFtV1YM2NZpIvQXVkDmYWg2x1MnNc2XmLpOJ7snqMQJbXLwZV+5u2MDxwg8Dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798733596;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798733656;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ElrU0+8X6Wg6gClIpKDsJ77EvugemuBbK4v7Itb4Qt8=;
-	b=KrPWynvksUmHl9SEWPgemqkgBzahVvjZXzvy3I3bHRlKPKdLLKTrljnugMuuKw91pwbm
-	 LPNmhR5SkQAoUzl5tGzC47aj9pyi01KRxbe0hylW00MRpWJNvwjaqX8KUjZdS8rsVWfoe
-	 v/nHmqt2q2y6QYaBeHGh1TjCGhrYrkHgaJx2s29PG+c5KoWIbYF3WFeKKSFCsj224M4u6
-	 HOq+nAgSvVbOU5fR5AbNtUP+pOFBmf8TdPrAg1BfBQW07EHHsfcpCcHYI+PJXkyrulmMh
-	 H+IGnjimYj5qFcaqJZJ0FqtXqS+1oHgoz6JbWhb67IDYfD4d+RqwLoGAnJsXzQqBy1A==
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=HqksniGF7KZpAtT9knrF3pnzWUfCgL31035UAdnx5o0=;
+	b=do887ycUIpZoiraxOQrEJWHK1UMSTssRCu2mj68QVAsBeSh4/NKQaNx8V9V5tOVBy0Hx
+	 76BQLAWkSELlL838j+oQAA4A3pjw6NRlPClL1E1VKNLsMYtT2WciPPkmtyhS7VSAbyM1T
+	 7ERI8ZVOAMsKwOt8RcVkQoenLGMUWKRu8J1I68qr1ySSFD6NbML7jVaFJ3yrAiB1zRaOe
+	 HLLYV7mKsbNJxa14VmFUvL5YzEyFBexfZaITqtdVriIC11+sbg6QEQHhyGKZugMhARMIb
+	 EgIgwrFDbTLS9J18Ru5jyQgLEJSz8CBGqAae8p+fcUHanap3UZnmgPJOzdDDq5+wM3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U/ie5bcp";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="k4ghJx/T";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4438606A31F;
-	Thu, 31 Dec 2026 16:13:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A59F606A31F;
+	Thu, 31 Dec 2026 16:14:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U/ie5bcp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2DF11F000C4;
-	Thu, 31 Dec 2026 16:13:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4ghJx/T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CCEF1F000CA;
+	Thu, 31 Dec 2026 16:14:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798733595;
-	bh=ElrU0+8X6Wg6gClIpKDsJ77EvugemuBbK4v7Itb4Qt8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=U/ie5bcpmWftsxF08eSUaENc6egyTc+67IskFHfyc1SgyNBs9/r5nfWne72lTW34u
-	 PdNryDzJNJpJMOFOuPXnKBxHrfEOsch8FLY85TsnRflYbdjMeMDyUa+6qcxIjJEPXa
-	 A145iV9D8IlfNHUp8TKuYNaXcbIcYfZwFZCc9AHc/An7AiUWXaP5pqPLb+NTWr2Vv6
-	 PkN96DdVe4SFCcWbm2jUuNupr3CpNO+U6AfRhzCNxQIKfIwRVvUDe6PSox5OPdykg7
-	 W8fCBYcRT2tH/Fi1c7aNsLZlJyrKLMbQoEDArfNI/FzePo9UMYR75OOo59aFMYy+lC
-	 Bd2PgXsudDg3w==
-Date: Thu, 31 Dec 2026 10:13:11 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-Cc: linux@roeck-us.net, wim@linux-watchdog.org, devicetree@vger.kernel.org,
-	conor+dt@kernel.org, krzk+dt@kernel.org, linux-rtc@vger.kernel.org,
-	priyanka.jain@nxp.com, linux-hwmon@vger.kernel.org,
-	lakshay.piplani@nxp.com, linux-kernel@vger.kernel.org,
-	alexandre.belloni@bootlin.com, linux-watchdog@vger.kernel.org,
-	vikash.bansal@nxp.com
-Subject: Re: [PATCH v10 1/4] dt-bindings: rtc: Add NXP PCF8525 RTC
-Message-ID: <179873359067.450686.1992407985808532226.robh@kernel.org>
-References: <20261231082247.1969688-1-shivprakash.gupta@nxp.com>
- <20261231082247.1969688-2-shivprakash.gupta@nxp.com>
+	s=k20260515; t=1798733655;
+	bh=HqksniGF7KZpAtT9knrF3pnzWUfCgL31035UAdnx5o0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=k4ghJx/TTR/2tLZT/tMucCCgRW4Z/xo9A2U/o6Zj0I/t1ZXble1G6tE+nZR6hwqaM
+	 pfILhqJff+/CXwQ1lC6RsZ52WmSXyAlylViUy2+4ZFZsKDMpgyJA6O7quYplN7QZrN
+	 38DHO7loTlyYYWqMGapFy9pQQQtJJevkTy/paLijn6bakVfiN7rXvx1Z9IMHnyboZw
+	 caxXTOIUyQe3tDIyxTtUuvhfa/KdtkJXJeKuSU25DOyZ0UrSe6Vcydal1vGknYa2i2
+	 kFRB0eI7W25o8WP2IambAOyPzhxGlFH3DeHUKOTPQCpQo25AVAfXcZExvS6vLIfVeE
+	 Z6klSFWIvEIYg==
+Date: Thu, 31 Dec 2026 16:14:09 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Joshua Crofts <crofts@kernel.org>
+Cc: Gabriel Rondon <grondon@gmail.com>, David Lechner
+ <dlechner@baylibre.com>, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy
+ Shevchenko <andy@kernel.org>, Maxwell Doose <m32285159@gmail.com>,
+ linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org, Stepan Ionichev
+ <sozdayvek@gmail.com>, Yash Suthar <yashsuthar983@gmail.com>,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v5 2/3] iio: accel: bmc150: take the lock before
+ checking ev_enable_state
+Message-ID: <20261231161409.593beb41@jic23-hlaptop>
+In-Reply-To: <22d1ca51-fc62-4232-b197-9505add80e8f@kernel.org>
+References: <20261230092048.59286-1-grondon@gmail.com>
+	<20261230092048.59286-3-grondon@gmail.com>
+	<22d1ca51-fc62-4232-b197-9505add80e8f@kernel.org>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,27 +66,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261231082247.1969688-2-shivprakash.gupta@nxp.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
+On Wed, 30 Dec 2026 12:50:17 +0100
+Joshua Crofts <crofts@kernel.org> wrote:
 
-On Thu, 31 Dec 2026 13:52:44 +0530, Shiv Prakash Gupta wrote:
-> Add a Devicetree binding for the NXP PCF8525 I2C RTC. Describe the
-> optional INTA interrupt used for RTC alarm and timestamp events, and
-> the INTB interrupt used by the watchdog.
+> On 30-Dec-26 10:20, Gabriel Rondon wrote:
+> > bmc150_accel_write_event_config() compares the requested state against
+> > data->ev_enable_state before acquiring data->mutex. Each axis has its own
+> > event enable attribute, but all of them share ev_enable_state, so two
+> > concurrent writes of the same value can both pass the check and then both
+> > call bmc150_accel_set_interrupt(), which counts users.
+> > 
+> > After two such enables the count is 2 while ev_enable_state is 1. The next
+> > disable only drops the count to 1 and clears ev_enable_state, further
+> > disables return early, and the interrupt is left enabled.
+> > 
+> > Do the check with the lock held.
+> > 
+> > Fixes: 3e825ec98d36 ("iio: bmc150: introduce bmc150_accel_interrupt")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Gabriel Rondon <grondon@gmail.com>
+> > ---  
+> Reviewed-by: Joshua Crofts <crofts@kernel.org>
 > 
-> Add properties to select the temperature-compensation crystal model
-> and the initial watchdog timeout.
-> 
-> Signed-off-by: Lakshay Piplani <lakshay.piplani@nxp.com>
-> Signed-off-by: Shiv Prakash Gupta <shivprakash.gupta@nxp.com>
-> ---
->  .../devicetree/bindings/rtc/nxp,pcf8525.yaml  | 96 +++++++++++++++++++
->  MAINTAINERS                                   |  7 ++
->  2 files changed, 103 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/rtc/nxp,pcf8525.yaml
-> 
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-
+Fixes need to come before changes like header reorganization. 
