@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.193
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.215
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798726996;
-	b=fBUPqE6nPlsKH7vHun3GCXl6jwPuIPvq5xtTm62+gIgwhvwO8y7srNJprtXV2/ggx3wb
-	 eD46gRzn7nVNGzOoudS5b7zAgm600fr3SZZsIFbNptp9hlOmDpVZ+DAEug904EoncgwLF
-	 DhAK4xAxR9QfNs4U2i0a+701+TFGBu2EnyN4wAuJxM781IKXIji8oGCSyUVHnV2kAU0DK
-	 UocXpac77L2QhvI7EPPg76+drnTnMwlBYA6JtyBT9q7LTkkhCl5zkrqZeeN6odClPzD7U
-	 Ykfm94YwX1nnkTe4Gd6/fZ1bA2jYJkwiLNlM5UQ+UV2JPaxkbZKpoa4TckAmC8JtqZg==
+	t=1798727000;
+	b=12ryxPdPh8uXPVf++d1FNYH9njzFZ1/Pzwq97x/6u1EMqUeD7GGk36vnuI8QCsfvrVwr
+	 B8wL8vlqon7kFdjIWl74suvW4g3+/f3BcLN5g2BF94vyTHpuJrUfdVDnOH5ysS4hP/EIl
+	 mJhZwrjY7Gq1z02aQAzcFNJCEuTin/yvNkuLCMcRN9e/bV8HLiq0iFLOc+0UaFmpE8Ggd
+	 mF+7NSozkKF26XVBZFJbpp9w3mK+odUhhHtwKY9guHWgIggTlp7qK7H/vKuKjFwrL7ai+
+	 llFhk3tBLuUilmG086T9ioaj05G7SstvMHG4LAS9KVsb5TE+PpWmcXgf38Z5Fwf1v6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798726996;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798727000;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=B47kJZtCrvRdgjp/eE/SUl8yUuP68s1V24B006tG1DE=;
-	b=gqCBj20RxMKnbawH/F+zYYDTkuYkWHlpm7fT2mEbfT8m/tCTVhQNS1Kp1QHY4AHzuQ4X
-	 m0sDNvTMnXWIDW7HhPA5DMOkzPoUybLDVGWoMvKjbdLvfX6D0Q9RWlEulakI772x2f/Ua
-	 kzbif0Xt3HCS3QLAy99XpYz3IGhrxjCiwfiHiVAYwiPA3JyTx3JcZi2w5MrUWIHRY1ZOZ
-	 N2D2X1ZGGrT7C9p55yWjdANgv53DIvIga/4yFEoYDlsak9cYrhaTA0LB+PrHRpvGtzfL2
-	 lG68tT4nvsPUti71nCqL0zCbX90zY2yOBU/Y8RjlE0++CvFth+RsH0jK3wKrSDwYxSw==
+	bh=WBwplz2wBkqRHjZ6fgXA0ZZQ1c196sDmGdctU4H0gI8=;
+	b=0r+Ot57wHXRhVaM0ue5nikfmB24Z8baBYKDdVbXOkAIhVyRrjA7DuYDpIXwA/eaws7Un
+	 i68euRLmnvvJFZhnqu1BvofPlS9lJP8SlAftC78TfPb/v6TCDfjG3p0eUyoev55qXtjEz
+	 l+bg5B92P4nwXqdNrTKic1nv0w9XyZzP7eRC8rabc0Ya3t17u2NFx0/JMlk5z5NamsNfz
+	 oCTrOQNuNbzbsUR+IjZTwAqYU9pXgWzmlfvqFaewhLmX3AzAi7lwS5g+BzdXLEom2dxFY
+	 Ciefnxe708QuscjGo68pmJDAGcft4U8EtlalwKjLJYIrUKLQj/Ih1LLKFO80lhKBwvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XTv5M3tU;
-	arc=none smtp.remote-ip=95.215.58.193
-Received: from out-193.mta1.migadu.com (out-193.mta1.migadu.com [95.215.58.193])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=n9ZUBAv6;
+	arc=none smtp.remote-ip=91.218.175.215
+Received: from out-215.mta0.migadu.com (out-215.mta0.migadu.com [91.218.175.215])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF25606A31F
-	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 14:23:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEF25606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FA4B606A684
+	for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 14:23:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FA4B606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XTv5M3tU
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=n9ZUBAv6
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=jxz/5y9x8vZu4ywrsxAQgmW8lRaUbdRpF3SdS9tOc8g=;
+DKIM-Signature: a=rsa-sha256; bh=f/EPEqsiafVq8332v1FHdXutNgsdp9TOl1zOA9a82lg=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798726993; v=1; x=1799331793;
- b=XTv5M3tUdiwgBXhPzzkATqepJ5JELQL/lqe7TXGPLnKhbVm/uYY5DN2sgAg2ZjiOzJJdc+FD
- PoE9IN3UesyL2EAUdXurntWIGyMdG8hVckOiFRt8iI8Zs5Ep9F1AOx/ig+ij7VYjKYInTaHFOQV
- u6CXd7myAb/jlO8hoC/v9VFg=
+ t=1798726997; v=1; x=1799331797;
+ b=n9ZUBAv6nGWH/+yyNj4j22cK1A/ny+3vNFlbH4PQu7ywL4BZd85OvY+R+7bDz/Nwn0icEvS+
+ GwH6sE2UhRI1/HAMlR7lcpgmY6ESjaV4dm7pvJyQ7QjoeZ9JC1zqpJTll7uOwTF/J8e25qHxp4c
+ AkIsFyhFyf4KTdG1LV7C7pxw=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 9e37af7f5ff47502;
-	Thu, 31 Dec 2026 14:23:12 +0000
-X-Mizu-Trace-ID: 9e37af7f5ff47502
+Received: by smtp.migadu.com with ESMTPS id ce87dec978231b1f;
+	Thu, 31 Dec 2026 14:23:17 +0000
+X-Mizu-Trace-ID: ce87dec978231b1f
 X-Migadu-Flow: FLOW_OUT
 From: Luka Gejak <luka.gejak@linux.dev>
 To: Mehmet Fide <mehmet.fide@gmail.com>
@@ -53,11 +53,11 @@ Cc: Ping-Ke Shih <pkshih@realtek.com>,
 	linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	mehmet.fide@screeningeagle.com
-Subject: Re: [PATCH rtw-next v3 1/2] wifi: rtw88: raise the TBTT hold time while beaconing
-Date: Thu, 31 Dec 2026 15:23:07 +0100
-Message-ID: <20261231142308.94115-1-luka.gejak@linux.dev>
-In-Reply-To: <20261230144342.3746453-2-mehmet.fide@gmail.com>
-References: <20261230144342.3746453-1-mehmet.fide@gmail.com> <20261230144342.3746453-2-mehmet.fide@gmail.com>
+Subject: Re: [PATCH rtw-next v3 2/2] wifi: rtw88: keep the TIM download clear of the TBTT
+Date: Thu, 31 Dec 2026 15:23:08 +0100
+Message-ID: <20261231142308.94115-2-luka.gejak@linux.dev>
+In-Reply-To: <20261230144342.3746453-3-mehmet.fide@gmail.com>
+References: <20261230144342.3746453-1-mehmet.fide@gmail.com> <20261230144342.3746453-3-mehmet.fide@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,31 +72,24 @@ Content-Transfer-Encoding: 8bit
 
 Hi Mehmet,
 
-Thanks for running the extra tests. One comment below.
+Thanks for picking this up. One comment below.
 
-On December 30, 2026 3:43:40 PM GMT+01:00, Mehmet Fide
+On December 30, 2026 3:43:41 PM GMT+01:00, Mehmet Fide
 <mehmet.fide@gmail.com> wrote:
 
 [ ... ]
 
->  			rtw_write16(rtwdev, REG_MBSSID_BCN_SPACE,
->  				    conf->beacon_int);
-> +			if (conf->enable_beacon)
-> +				rtw_core_set_tbtt_hold(rtwdev, true);
+> +	interval = rtw_read16(rtwdev, REG_MBSSID_BCN_SPACE);
+> +	interval = ieee80211_tu_to_usec(interval);
+> +	hold = interval ? rtw_fw_bcn_dl_hold(rtwdev, interval) : 0;
 
-[ ... ]
+On USB, reading REG_MBSSID_BCN_SPACE takes a control transfer. If we
+put the TIM download off, we read the interval again on every retry.
 
-> +		rtw_core_set_tbtt_hold(rtwdev, conf->enable_beacon);
-
-I think we end up setting the hold twice here when starting an AP.
-ieee80211_start_ap() passes both BSS_CHANGED_BEACON_INT and
-BSS_CHANGED_BEACON_ENABLED in the same notification with enable_beacon
-set. Each call reads the interval back and then reads and writes
-REG_TBTT_PROHIBIT.
-
-Maybe skip this second call if we already set the hold above? That
-would save three USB control transfers and still set the hold before
-the first beacon download.
+Since we already have the interval in rtw_ops_bss_info_changed() when
+we write REG_MBSSID_BCN_SPACE, could we save it there and use it here
+and in rtw_core_set_tbtt_hold()? As far as I can see, both readers and
+the write are under rtwdev->mutex.
 
 Best regards,
 Luka Gejak
