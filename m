@@ -1,78 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798818108;
-	b=Xs2/40yf+gjChDnuNxIA0c7b/3s4GiRTXm1mxirAZXvr9PVK/uiapV2I+a5V/9qnHxzT
-	 KGIkmtCXXbxvm6lafWRV1INrHkrJ7KqMEpAR29/oTv2bgvd3GsX48BKrBANTZDRPU+o8H
-	 Md4O5of6Q5U+fFFyjaH/9DGHuh/N+5nR5x0YJojpSGt1RXzgQQakIt6rG7sh6SQTtRZyr
-	 A58XNbPri4eVM0ZlZcVeQ0nQ7nZ3afDHxMbLofaLUoRbZLIMg9oaw34xscb6aBDquHOYo
-	 Tz030lzY3JqxCnXJDTD4WYsfQbbw5SDKS/b+HDwLodywoDQBDPqGKlSR3XCBlsNW3uA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798818108;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EJs8K1uG6NWSZCRL412sFEQPlKsohRMSUhfaXp2FIwY=;
-	b=cI0fr3XYcaVn1mP/CTVrgx2Im9JsYHsUmI0XmbiNuIAiZ8jeWvtEKBXepSqCHhzJJxEK
-	 q8e3MaxL6AQmj0OLK+t35s13X6ebieBfcsAlAaCeepPQTLmlHWgM1cKmwplPWaMz1avxx
-	 +9vmMHKvnOH8c/4YdCorOK6JLCIR2opM7RNaoaRs17hpO8xyM+XvsT23S88jo7KwHE/dd
-	 fRpjlhG7J1JqlmGEJQvNPIvy8U6J3uG8v2pZPpt+hoOOvM8BcuXEBiFIxRmGOPeISGXPy
-	 Q+mziXY906HYg7Jx0gkYYSeKzYLg0grJtH2cyKQgi7qXx5DMCcF0mP/xr8PxK+L908Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d3qVaLXI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D24AF606A31F;
-	Fri,  1 Jan 2027 15:41:48 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d3qVaLXI
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798818108;
-	b=MzuPWUOX9AfiO9Zwek3Lp/WW8pj87UJDuWL0iun7nQ+sRZDpSJR1VueEj+mkWL8RgUMh
-	 NIxYKfATer5zCkVCnUyaHYiDKKYSqipqEzMHmWZJKRH37ekO+lRuk0zL1JdSylcDLatfP
-	 uJ3KlDtRauKrL04o7l0XEo6BLert3l3UdB3oAVONyVqbtTCoxK9LJBQ5WaEks6dkE/kZU
-	 AAms90WsTpOMJ2q5v4+AAhSY3ODmJPNekRr4R4Fxy3MMYnbZnTFeNnErDaWh+HPT1TGHs
-	 DwhYMSrNuoa7omA3/lZTOkO9tSCiFk5gpxIJcXeTKznASxqrD5IkKRojlMsRCMM1aqw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798818108;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EJs8K1uG6NWSZCRL412sFEQPlKsohRMSUhfaXp2FIwY=;
-	b=r/KleBMVUuG8yroEbMgfcPKnbFBiHYWGwwHpABxivIPyx1jtMmUQNNMTQhFyH0gb7Xe7
-	 riWNDyN29MqUDbT3L+Ol+BVf+iKyGeaZdJXmaR7OB33lDDGZ/RcK1r2/jbWop5xT9Reot
-	 Fb/7TYLB+4S36Z/atCGalam1gaZ+9egAPalcp34n0w8LZ7GiLlJtjJDhUwZyjMys9g5MO
-	 m2WIXwJVYRIlHLycOB055ZOh17frXE4out57byXUqXs/OMmCJ24bFJ7O9QqXxOun/L7+i
-	 5ENEhZrnivAOrNR/j1nR45xrUhJIOTYR9lGo0Zu5NlEZ+bw71EfRIKj/PERONaM8MnA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798818152;
+	b=oYVssh447sOcw41bd/3a9W8koqQzPdLsqSBZQKfpTYXN+Aka8+HyYc6O7dz9Vpc51R4D
+	 9Yudn0u84KAkOauvgEkEjutm7t9nVkXCdfFSgaLUn2Elql/t6N0jAe5CwJsFvia/wqrEh
+	 hhb/QL4XjJhZVWyKzNQpDiwNZ/RwnZUmL3McXbL0Rd9dGaSvsa0GxpbM/n1eFdB2smA4/
+	 TnSLc/uOYt2pXoxC5D26cerzfqgS2wdEl48oH/ACnlPsBsW9BAhoGiDK7cv7/CAx4nQf6
+	 fhUqXZn1yNcPWsXIBobFD9fTCcGoHvIFh5SqSCy2MfN2SIXs1BDgv1zSCF4pdkjmmBg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798818152;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=aUaPfGJUvOdzxVT+pHOWllKmDZFSmGBmvtcuz8cV0/M=;
+	b=iE0GE+UcAZNPOkWMjM6fPeEW0/o7ZT3fTrA87A27A7Jdtpe1l3kI1/lXqCgxYp+nxhtN
+	 mBRZj3fmYlZgJ7CwNhzEXF0z5ae3WNDn9K4nevv+hlcjblw2s+T4oYIAs7HrQ5dql5oGo
+	 +sfWibJXqMaMuvjhFxnUtqg/9AbcN3C1IliFA+hnmwAbM/A7a9177pzDUKCOyjogI7cVT
+	 dL09MkUL9s1xJeDULjhmiOdiJKEeCNHrKORJdMllmJUEcVadz5YeFzBl/dG584RLdaGdf
+	 NWOQjZWFqzEVoM77DyaKlhbdz+93UEvYcF13r1v74vOpbSIx1BGTjHLuD9effcWS5gw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=otcaix.iscas.ac.cn;
+	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.25
+Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C92BE1F000C4;
-	Fri,  1 Jan 2027 15:41:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798818108;
-	bh=EJs8K1uG6NWSZCRL412sFEQPlKsohRMSUhfaXp2FIwY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=d3qVaLXI6h7kJ2Pn7xCWx9SDzgdnS2ll5Y027aKPwj4sf8G+HljqgArUKZy9nkV2r
-	 YNgd0nMody3u7GBwvoYh5WuNQF8nJj6kuzBXQyJQ6KERPfwz9MCtythuEl1agH623Y
-	 MUKRIceoK/rdruoS8oH6ga3ZsERLsLN1zVvnk1xZeIddQYBPByZ/cTGTGJAL1Ol12x
-	 6gH9EAi7xCsKnXOd8ih72n9289ypOXg3lmSdYlFPKdOAPC/jK6EdU1dqy6SHrcDSwk
-	 PEc2hvyapVPzHcLOvWF0rG1eI1d1plnuF91zvQXGVkR38opDC6PrVWQLEmheLFwhSG
-	 /3gwP1BbjR4ig==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 26749550CB;
-	Fri,  1 Jan 2027 15:41:47 +0000 (UTC)
-From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
-Date: Fri, 01 Jan 2027 23:41:45 +0800
-Subject: [PATCH] riscv: dts: spacemit: k3: Fix the GPIO register range
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DE87606A31F;
+	Fri,  1 Jan 2027 15:42:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DE87606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
+Received: from [127.0.1.1] (unknown [124.16.137.194])
+	by APP-05 (Coremail) with SMTP id zQCowAB32EFjyTdrgZOWAQ--.28048S2;
+	Fri, 01 Jan 2027 23:42:27 +0800 (CST)
+From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
+To: johannes@sipsolutions.net
+Cc: linux-wireless@vger.kernel.org,linux-kernel@vger.kernel.org
+Subject:
+ [PATCH] wifi: cfg80211: add smp_mb() before wake_up_var() in wdev_put()
+Date: Fri, 01 Jan 2027 23:42:27 +0800
+Message-ID: <179881814708.715276.4332065934513149466@otcaix.iscas.ac.cn>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,70 +51,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-spacemit-k3-gpio-reg-v1-1-cf20c53e24c0@iscas.ac.cn>
-X-B4-Tracking: v=1; b=H4sIADjJN2sC/x3MTQqAIBBA4avErBtQ+6OuEi3EJhsiE40IxLsnL
- b/FewkiBaYIU5Ug0MORL1cg6wrMrp0l5LUYlFCDkEJi9NrQyTceDVrPFway2HZakhHdqsYeSuo
- Dbfz+23nJ+QOFvkU5ZgAAAA==
-X-Change-ID: 20270101-spacemit-k3-gpio-reg-45a1ec05d296
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>, Yixun Lan <dlan@kernel.org>, 
- Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Cc: Han Gao <rabenda.cn@gmail.com>, devicetree@vger.kernel.org, 
- linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
- linux-kernel@vger.kernel.org, Han Gao <gaohan@iscas.ac.cn>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798818105; l=1382;
- i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
- bh=tEcHp7HFr1KXC2iClM46kalJvfeWBP1ElyJ+HHNv09Q=;
- b=2nsJAriAGmuXub3DrPHmiDgf/6LsQuhuqXWp26mje3EhdB6KZkeu3kIxbCeMT/71WBkhcuzrz
- 1C6/s6h8vc0AhntxsackdclzhBWwOwQYGU5+RhS2+edZEt7Mm3MQeky
-X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
- pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
-X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
- auth_id=1262
-X-Original-From: Han Gao <gaohan@iscas.ac.cn>
-Reply-To: gaohan@iscas.ac.cn
-Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:zQCowAB32EFjyTdrgZOWAQ--.28048S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7ArW7CrWxKFyfZrWxWFyDKFg_yoW8ZFWkpr
+	yruF9Yqr1rGF48Zr4rJ3W7WFyrZF1YyFZ3urW0k3y3Wr98Jw1rtr15KFyjyryrtFZYy398
+	Zw4UXrWFkFWq9aDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUv0b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15Mc
+	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc2xS
+	Y4AK67AK6ryrMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
+	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUXVWU
+	AwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x
+	0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_
+	Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU5
+	Aku3UUUUU==
+X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-From: Han Gao <gaohan@iscas.ac.cn>
+wdev_put() calls wake_up_var(&wdev->refcnt) immediately after
+refcount_dec_and_test(&wdev->refcnt) returns true. Unlike
+atomic_dec_and_test(), refcount_dec_and_test() performs
+atomic_fetch_sub_release() followed by smp_acquire__after_ctrl_dep()
+(dmb ishld on ARM64, fence r,r on RISC-V), neither of which orders the
+store of 0 before waitqueue_active() inside wake_up_var().
 
-The GPIO controller occupies 0x800 bytes, but reg covers only 0x100 and
-leaves out bank 3 at offset 0x100.
+When _cfg80211_unregister_wdev() tears down a pure wdev (!wdev->netdev)
+while holding RTNL and rdev->wiphy.mtx, it can enqueue in
+wait_var_event(&wdev->refcnt, !refcount_read(&wdev->refcnt)) and sleep
+in TASK_UNINTERRUPTIBLE after wdev_put()'s waitqueue_active() check
+returned false. With refcnt already at 0, no further wdev_put() runs,
+hanging unregister indefinitely while holding RTNL and wiphy.mtx.
 
-Fixes: 20b779268642 ("riscv: dts: spacemit: k3: add GPIO support")
-Link: https://github.com/spacemit-com/docs-chip/blob/ac1d1b2c32f9aa82131684c261f76d834a5ca408/en/key_stone/k3/k3_docs/k3_usermanual/06_address_map.md#L96-L97
-Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+Add smp_mb() before wake_up_var(&wdev->refcnt) in wdev_put(), as
+documented above __wake_up_bit() in kernel/sched/wait_bit.c.
+
+Fixes: 13c20e8be327 ("wifi: nl80211: prepare for unlocked wdev-only ops")
+Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
 ---
-Boot-tested on K3 CoM260 IFX and Pico-ITX.
-
-K1 fix: https://lore.kernel.org/r/20261219-fix-k1-gpio-reg-9addt5p1-v1-1-26595e1fa49a@gmail.com
----
- arch/riscv/boot/dts/spacemit/k3.dtsi | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/arch/riscv/boot/dts/spacemit/k3.dtsi b/arch/riscv/boot/dts/spacemit/k3.dtsi
-index e89d2cc5ca8cc28a77e0024ea24bcc536e6a3188..596530ade346a78a68c861a5c37e235f6a16fb68 100644
---- a/arch/riscv/boot/dts/spacemit/k3.dtsi
-+++ b/arch/riscv/boot/dts/spacemit/k3.dtsi
-@@ -910,7 +910,7 @@ i2c6: i2c@d4018800 {
+Verified against torvalds/linux 4282ca8931bb and checked under an
+AArch64 ordering model (before: missed wakeup reachable; after:
+prevented). Not reproduced on ARM64/RISC-V hardware.
+diff --git a/net/wireless/core.h b/net/wireless/core.h
+index ef1a428..b00af8f 100644
+--- a/net/wireless/core.h
++++ b/net/wireless/core.h
+@@ -283,8 +283,15 @@ static inline void wdev_put(struct wireless_dev *wdev)
+ {
+ 	if (wdev->netdev)
+ 		dev_put(wdev->netdev);
+-	else if (refcount_dec_and_test(&wdev->refcnt))
++	else if (refcount_dec_and_test(&wdev->refcnt)) {
++		/*
++		 * Order the refcnt drop to zero before waitqueue_active() inside
++		 * wake_up_var(); pairs with prepare_to_wait_event() in
++		 * _cfg80211_unregister_wdev().
++		 */
++		smp_mb();
+ 		wake_up_var(&wdev->refcnt);
++	}
+ }
  
- 		gpio: gpio@d4019000 {
- 			compatible = "spacemit,k3-gpio";
--			reg = <0x0 0xd4019000 0x0 0x100>;
-+			reg = <0x0 0xd4019000 0x0 0x800>;
- 			clocks = <&syscon_apbc CLK_APBC_GPIO>,
- 				 <&syscon_apbc CLK_APBC_GPIO_BUS>;
- 			clock-names = "core", "bus";
-
----
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
-change-id: 20270101-spacemit-k3-gpio-reg-45a1ec05d296
-
-Best regards,
--- 
-Han Gao <gaohan@iscas.ac.cn>
-
+ static inline bool cfg80211_has_monitors_only(struct cfg80211_registered_device *rdev)
 
