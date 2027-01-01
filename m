@@ -1,71 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.75.44.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798823939;
-	b=poPW5xvZjaKee7U78grdhe1Fwmm1EAcW0RFmYH4EJEPeKtF+725AXu5K/IhaoOd6WqUq
-	 lHPPbgbiRDJjYgvT+sMhTraJlgGpq/eIDk4gzkZWq6BkUd/Ci/y5cIkvSl7291VfuuVne
-	 Z9BZB6iZc+/WSZcmtrzdnlKjlXCjJoP9LEHY3kNHKHn3Pw/s8t6I818hrVInpV5/X0lDk
-	 sBRIzuQFyEj0y1fPdklB+wc8a/f3UzGE3P9qneL3kTIVKwM1h7zskSD6jc4ZrKpOz1HST
-	 5juSnP2Cbga259OPmz0tfYkzllLfyu3HB25u8sYoSpQKmqq3Hg5G6tFGMCfXSfpnpAw==
+	t=1798824414;
+	b=GUUpVj/0qVxBnZV5XGm3rOUx9sLPCfy5AQLO3JzKHXLMHHxW3eXAS4AJOGdRufocceqV
+	 PV0IMtM6NZKQbPwrfBJDA/fFe/SUjpwFVw/0wH6dl7HJhUwZXQwgsxy6y0ByKS/jjNQSa
+	 lHLV2UAzEZ06pPLPUbgN8QzYtAZBOM+fsEdrKhQ2ySF0z0p8irkhscnwmjPWtPX6a99cB
+	 OLHYtpiNeIcdKKNYAKcZz5ul094c8su7l3i6kq+Pr4+e5mfth146ENhgAetN2PXOrXLlq
+	 jL2vAIbt7KoLvKA+tvx+Tx38din/Y9i7J/geF9ON74NED8UwiOXKue0wDJqgDUIMQ9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798823939;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=/Htp2KieJ6/cgAX682/ab3lBfaST2beGNSQVIctYNZI=;
-	b=CGhhiLchoyqCU2mSl0KxP2FwNNksudMKo0aAKHPaW/HacszgTe/dTLmaUngksRQJswUA
-	 qoTNwZQbBNoNxtMxvWY9ErIA+Auw+/Tzhd3wlvRBNwzjiGkL+Y9MxrqE1d+gMYBlFUzh0
-	 4T1R0I0wOKQp1Uhg5hpWTfxMPszWPgr3RJWBXybH5NuhtBMpzmr5VYOVoGnnhQgN9po3L
-	 18rTeC0mmZuqiE+UD5tsvzZ1uVNoi6d9ZpIjCmNdoY8K7Gj9q1UITBDgSGkB26q+KSo7i
-	 zIquhxOvG2uN2sRMCxdtVdtogCdeeLLO5lVBkrQO8eGlZBOGLt12KM+f5250MCXIbDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798824414;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=OKBqHmSgo5G1zxhy5JFBQG4llswTjhH8J/kVE6NJLeo=;
+	b=4U7wndbZGTpl3POsOuwY6EKphWf/3VHGY30/s2va8KPC7QSz8JTB4Zpj5qzKwa5PsMsq
+	 /gBtke1KyGiJR1nbpkThcl+llpnh5c4Lbxw32eoUCokHwFlvkK+bJMLkO00RRRwnhzp5Q
+	 qSLIr9zcvhaWZvWFxkOFn5P9yjT06O+bI4KZ1mHfJ5MVj2FT6niNU6b6BshxFurb3REwg
+	 zqPkv2U8UkU9hy0zWc/e1UyOb20iUrORhfvbagdLh2weykL+x/p5wZR75hmu/obtGZPxV
+	 uNaa7GMBYfRE5vnhnUrx6S17ufKQWcbmna13FMbVloKWWuHLb+wo5nLTM5aLsp49M9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=VeEogsPX;
-	arc=none smtp.remote-ip=13.75.44.102
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.75.44.102])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9A436606A683;
-	Fri,  1 Jan 2027 17:18:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A436606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lOlzXe1M;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92140606A683
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 17:26:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92140606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=VeEogsPX
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lOlzXe1M
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:MIME-Version:Content-Type:
-	Content-Transfer-Encoding; bh=/Htp2KieJ6/cgAX682/ab3lBfaST2beGNS
-	QVIctYNZI=; b=VeEogsPXbQwniURyOxHk01AJaMHQ/McNRUZtDmAhNQneodgilb
-	Cpmi3v3bHrvaS1VIrkxishoxKEcUklwTDCZwLZIWzA/arbtOAQik07fCJFMZ3xBr
-	RDA/tRJ0pdb8Rs7fVxcRM6inZdOi8/uAA8ZnKjJliuKPTh6sWZlH/rTY8=
-Received: from localhost.localdomain (unknown [59.66.217.214])
-	by web4 (Coremail) with UTF8SMTPA id ywQGZQBnNjr23zdr3NlTAA--.56350S2;
-	Sat, 02 Jan 2027 01:18:46 +0800 (CST)
-From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
-To: Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Sujuan Chen <sujuan.chen@mediatek.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Ryder Lee <ryder.lee@mediatek.com>,
-	Shayne Chen <shayne.chen@mediatek.com>,
-	Sean Wang <sean.wang@kernel.org>,
-	Gleb Pesin <dormancygrace@gmail.com>,
-	netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [BUG] net: ethernet: mtk_wed: AB-BA deadlock between rtnl_mutex and hw_lock
-Date: Sat,  2 Jan 2027 01:18:41 +0800
-Message-ID: <20270101171841.14544-1-wang-p23@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.54.0
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798824413; x=1830360413;
+  h=date:from:to:cc:subject:message-id;
+  bh=OKBqHmSgo5G1zxhy5JFBQG4llswTjhH8J/kVE6NJLeo=;
+  b=lOlzXe1M7aM9SEVzm67m8oCBQlw03Gh1RVo+13RfeGpoZftwpRhEvZKZ
+   13CNzmU07dz83JGYowN8znn2ynbsQIBlH5uDbEd/Nw7XTq1ArktCtzEok
+   HPsZAf1UtFIdDRelFhWsgTqwoy1vGcW1Ix/yash9HwSJARYby23T3tGsn
+   TpZg+btagMG0ciL4QyP6hdv9Psn6blei9hh56Htt5u4EBLnpXuqF4J8KR
+   rfmQuFaK0OYGqi4x408z9Z7zEGjuMntmDCvcGTcngsgOlct+E1EY7fR6R
+   IY7Os187op+PiV8tyOx5ZEl/e/VKSRwPwpr2jcebitrisAbwz801jLj2Q
+   g==;
+X-CSE-ConnectionGUID: +CoBizRaT/WBHUy48DBILg==
+X-CSE-MsgGUID: Cw2gk4v+Rgiz56YEXz8Z/g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7674909"
+X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
+   d="scan'208";a="7674909"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 09:26:52 -0800
+X-CSE-ConnectionGUID: IB6UR8y9RJ20KDWv83DRBA==
+X-CSE-MsgGUID: YjJw064vTFuDQI0siCjcrg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
+   d="scan'208";a="21014968"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by fmviesa008.fm.intel.com with ESMTP; 01 Jan 2027 09:26:51 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjgOu-000000000zP-45k0;
+	Fri, 01 Jan 2027 17:26:48 +0000
+Date: Fri, 01 Jan 2027 18:26:29 +0100
+From: kernel test robot <lkp@intel.com>
+To: Shawn Lin <shawn.lin@rock-chips.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Ulf Hansson <ulfh@kernel.org>
+Subject: drivers/mmc/host/dw_mmc.c:97:1-20: dw_mci_wd_arm() asserts
+ &host->irq_lock is held but lacks __must_hold(&host->irq_lock) or
+ __must_hold_shared(&host->irq_lock)
+Message-ID: <20270101182359.yV7AoEPU-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,95 +81,59 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:ywQGZQBnNjr23zdr3NlTAA--.56350S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxWr17ZrW3JFW7ZFyxZr1fZwb_yoW5ZF1DpF
-	1fur47GFyUWrykXr4Uuw48ZFyUWw4Ygr47Wrn5Cr1rCFy5ZF4FvrW0q3WfZayxKrZrG3s0
-	qF17X3ykWa1jyFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBKb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r
-	17McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
-	r41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_GFv_Wrylc2xSY4AK67AK6r
-	4l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWU
-	JVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6rW5MIIYrxkI7V
-	AKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26F4j
-	6r4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIx
-	AIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IUYpxRPUUUUU=
-	=
-X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAgETCWs21LCXGAAAsv
 
-Hi maintainers,
+Hi Shawn,
 
-A static concurrency/deadlock analysis tool flagged an AB-BA lock-order
-inversion between rtnl_mutex and WED hw_lock in
-drivers/net/ethernet/mediatek/mtk_wed.c and mtk_eth_soc.c (inspected on
-mainline commit ec4bfec84a86), which we confirmed by manual inspection
-and reproduced in QEMU.
+FYI, the error/warning was bisected to this commit, please ignore it if it's irrelevant.
 
-Note on Prior Discussion
-------------------------
-An automated review of patch 5/8 in Gleb Pesin's v3 mtk_eth_soc
-cleanup series identified this pre-existing lock inversion.
-  https://lore.kernel.org/r/179825201336.179043.13233003784945196985@kernel.org
-Gleb split two fixes out of that series on Dec 30. Patch 1/2 handles
-clock cleanup on reset failure. Patch 2/2 drains reset work on
-teardown. Neither changes the RTNL and hw_lock ordering.
-  https://lore.kernel.org/r/20261230-mtk-eth-reset-fixes-v1-1-6c2f84c7ce3a@gmail.com
-  https://lore.kernel.org/r/20261230-mtk-eth-reset-fixes-v1-2-6c2f84c7ce3a@gmail.com
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
+commit: ce0043b9a302876cbef06c1d82811899df1e4699 mmc: dw_mmc: add central watchdog and convert CTO onto it
+date:   4 months ago
+config: sparc64-randconfig-r2102-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101182359.yV7AoEPU-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
 
-Because fixing this spans Ethernet (mtk_eth_soc/mtk_wed) and WLAN
-(mt76) callbacks as well as multi-WED DMA device selection, we are
-reporting the full evidence here to coordinate across both sides.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: ce0043b9a302 ("mmc: dw_mmc: add central watchdog and convert CTO onto it")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101182359.yV7AoEPU-lkp@intel.com/
 
-Root Cause & Locking Cycle
---------------------------
-Since commits 804775dfc288 ("net: ethernet: mtk_eth_soc: add support for
-Wireless Ethernet Dispatch (WED)") and 08a764a7c51b ("net: ethernet:
-mtk_wed: add reset/reset_complete callbacks"):
+cocci warnings: (new ones prefixed by >>)
+>> drivers/mmc/host/dw_mmc.c:97:1-20: dw_mci_wd_arm() asserts &host->irq_lock is held but lacks __must_hold(&host->irq_lock) or __must_hold_shared(&host->irq_lock)
 
-- mtk_pending_work() acquires rtnl_lock() and calls mtk_wed_fe_reset()
-  and mtk_wed_fe_reset_complete(), both of which acquire hw_lock
-  (rtnl_mutex -> hw_lock). In addition, mtk_wed_fe_reset() invokes
-  dev->wlan.reset(dev) while holding hw_lock, and WLAN handlers such as
-  mt7915_mmio_wed_reset() drop and re-acquire rtnl_lock().
-- Conversely, mtk_wed_attach() and mtk_wed_detach() acquire hw_lock and
-  call mtk_eth_set_dma_device(), which acquires rtnl_lock()
-  (hw_lock -> rtnl_mutex):
+vim +97 drivers/mmc/host/dw_mmc.c
 
-  mtk_pending_work() [holds rtnl_mutex]
-    -> mtk_wed_fe_reset()
-      -> mutex_lock(&hw_lock) [blocks]
+    85	
+    86	/*
+    87	 * Arm a new watch for @events valid while host->state is one of @states,
+    88	 * expiring after @ms milliseconds.  @already lists bits whose delivery
+    89	 * makes the watch pointless before it is even armed: arming is skipped
+    90	 * when any of them has been posted concurrently.  Must be called with
+    91	 * irq_lock held.
+    92	 */
+    93	static void dw_mci_wd_arm(struct dw_mci *host, unsigned long ms,
+    94				  unsigned long already, unsigned long events,
+    95				  unsigned long states)
+    96	{
+  > 97		lockdep_assert_held(&host->irq_lock);
+    98	
+    99		if (host->pending_events & already) {
+   100			/*
+   101			 * The event was delivered concurrently; no need for a
+   102			 * watch anymore.
+   103			 */
+   104			host->wd_events = 0;
+   105			hrtimer_try_to_cancel(&host->wd_timer);
+   106			return;
+   107		}
+   108	
+   109		host->wd_events = events;
+   110		host->wd_states = states;
+   111		hrtimer_start(&host->wd_timer, ms_to_ktime(ms), HRTIMER_MODE_REL);
+   112	}
+   113	
 
-  mtk_wed_attach() / mtk_wed_detach() [holds hw_lock]
-    -> mtk_eth_set_dma_device()
-      -> rtnl_lock() [blocks]
-
-Controlled QEMU Observation
----------------------------
-In a 5-vCPU x86_64 SMP QEMU VM (CONFIG_PROVE_LOCKING=y) on ec4bfec84a86,
-an out-of-tree module populated hw_list[0] with a dummy eth/WED device,
-added a 180 ms delay at mtk_eth_set_dma_device() during
-mtk_wed_attach(), and called mtk_wed_fe_reset() under rtnl_lock().
-Lockdep reported the circular locking dependency between rtnl_mutex and
-hw_lock, and both tasks blocked across our 4.5s watchdog window.
-
-The test covered attach and front-end reset. We examined detach and
-the WLAN callbacks by inspection. We did not run kernel selftests or
-test on physical MediaTek Ethernet or mt76 WED hardware.
-
-Design Question
----------------
-How would the maintainers prefer to enforce a consistent rtnl_mutex ->
-hw_lock ordering across mtk_eth_set_dma_device() (including multi-WED
-DMA device selection), dev->wlan.reset(dev) callbacks, and
-mtk_wed_detach() / mtk_wed_exit() synchronization?
-
-Best regards,
-Pei Wang
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
