@@ -1,64 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798813574;
-	b=1IBRjULYR8o1npgPEVwKM6P3SAv0EJDQW1QvIWf7+9DWeHjG16Vdc612m2YQJXTr/zMY
-	 2xou1FP8td2CQ+6YE3R0pokbJBpP3AwZQ9kHHhAyv4h06+hUNq61kGkKGWZl8Qy91La7y
-	 RDAmV8aVqMA//eEiq6AIknKhaZnoSqy2stoS7SVl79v5Kg5hNOTaj0UI5CUYOEQo5uL00
-	 dU3ADRnug74hjQmvFvMTAx4rYHD1rwnQaPj9xlrcNKeB87J1fgolR3WYE9otYuWTK0+ss
-	 mj9pgQXfjNTE3ZykhdOKhTS12qzlucbcl8amXGL0ogvfLb6sU6WNPyfv0w+GfvdpcdA==
+	t=1798813584;
+	b=4L6cGXWZqiCG6sZ8AdwaFY0Ss8p8P+G1O4OTzVd8cc7uLcuTqvpAVPFR7SymuycgxHk+
+	 BO8kRZFXYeIrRB7htYAOBwEgjwAQVad8MLmceiCdXDoT2oMCaiklpX7knbD82FQPlUi/n
+	 6oUIF9eDezhju1wGl9qcKRP7uSJIeWzjwGz617AND85S5fietDQ6400evFYty3h1iEgOK
+	 eaBng/a0bEqrVnQs45GUeS/rzHBKuqyxvbhp7uj7QTKCaz7SlvNqbOJWvEuAGQFrvsmQO
+	 UvDRq+NP23Y6wqL7K3nKD6w/W5E18gouyRTzNnmNFZcCbEyGZD1b1b9dUKSAiEsOXtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798813574;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=aK8yEzYlR7O6qq/OaGAT/elz9lG9e3rsWLq+B6OPbdA=;
-	b=hgPMp5QANKrZ4Y2Rp+PY9BBSn+gz2lOifg/38So0iifinj+F8lnAUQDI++RNtgeQYG63
-	 pd4y01iqjaKkAbk9Ld7Ft+j0z19dBA+18Q5EcUMoi8q3072ltwt2Y3Y2bvKBdahQ+WpkN
-	 OJNQO/ZviMceAw/ax4pSsKX7quZGwxZsaDxJkolDsgcXaiCHbeMhXBF4sNg+6N/McZ9yr
-	 MJTV9wyfQALwQTLE54pDg27/S0yf9dxJniuFXeWnF3+2kfHaEtzaAZWyDXYKDh/z/E0Gn
-	 w25faOZoS+oJyeuXOMVORzG9sN53w9w+huiqTSMq7SsuGxquXkWgOGFjDZY4Lo1A5mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798813584;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=iQbWPeKhpwkVgzn/zohbeSg8hn8pBHl4aTFSUk1jLVc=;
+	b=YIwuyt0TAlN7q5pM4Pqgu2R5r5VEXhrgFHTlTfjKw3TwZrdiCg6MlteOfpVkDpHnT7Ea
+	 lECXt72vXttI3SjKQYhdbTkz8Zap4OssIySNIuOSO3BVG4FPpUqtNYh/nJWfEtmx7wzz3
+	 D36U86Ef8fm+Ev2RqzscjcezS5skLbDy7X73RHd7vers77/pmWjm4Y6JDIeBv0AT9U4aM
+	 2T0trDt9VkWJCpWsJ3QRPNEwgfZsgoOQx287dQkBR2oysImy/4ceIXTMaJrNs+8Y4RjQa
+	 0QSqoOVeFQYd7dr0lq7dqRj8DKJua/9rE5zxsRJCdQXDFzf47OAnEPyBBr+Tn9/jEDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=A0m7MwVZ;
-	arc=none smtp.remote-ip=95.215.58.198
-Received: from out-198.mta1.migadu.com (out-198.mta1.migadu.com [95.215.58.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zqy6eUIU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4AF0606A31F
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 14:26:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4AF0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA562606A31F;
+	Fri,  1 Jan 2027 14:26:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=A0m7MwVZ
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=bISE9OHC/lQZQ8IlWThOa2MyvF8EeuqOpUa2JO4fREw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798813571; v=1; x=1799418371;
- b=A0m7MwVZJ3908uLJFgWdj+4ERpZRKNo7hDsa8PDcLsaxxMlDFT2MjOphgULB1ocOt2FM8NBV
- RRaca2BPKxOqBrbxSPKlv1kNaa1A5IQ2pXIT4FgZcaNhpfy+8MP160iTsgBw1HwKAQiu35Rd/D+
- PD5GOphrRTbprSJ86i5xzo7w=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id fd42f959a1fc589f;
-	Fri, 01 Jan 2027 14:26:10 +0000
-X-Mizu-Trace-ID: fd42f959a1fc589f
-X-Migadu-Flow: FLOW_OUT
-From: Sreeraj S Kurup <sreeraj.kurup@linux.dev>
-To: hare@kernel.org,
-	hch@lst.de,
-	kbusch@kernel.org,
-	kch@nvidia.com,
-	sagi@grimberg.me
-Cc: sreeraj.kurup@linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-nvme@lists.infradead.org
-Subject: [PATCH] nvmet: trace the Set Features Save bit correctly
-Date: Fri,  1 Jan 2027 14:25:07 +0000
-Message-ID: <20270101142508.3237-1-sreeraj.kurup@linux.dev>
-X-Mailer: git-send-email 2.55.0
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zqy6eUIU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B8D41F000D0;
+	Fri,  1 Jan 2027 14:26:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1798813583;
+	bh=iQbWPeKhpwkVgzn/zohbeSg8hn8pBHl4aTFSUk1jLVc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=zqy6eUIUobo2869oF39tFIl92JaTnZxKgAm0ukTX6G9a/Z4hN68oKjE253+C0R08D
+	 +ZKv4m/hKt7GIF4rkwTKRdvNAT+QTm8DqBQPJtD55rfJyodcM9xUUt5HAGFLWPZsG2
+	 8v4hUhKeahgOtTXNLj+cYL+/nOhjGTbcAb7MFPFI=
+Date: Fri, 1 Jan 2027 15:26:07 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Junlin Li <junlin_0118@163.com>
+Cc: krzk@kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] w1: use sysfs_emit_at() in
+ w1_master_attribute_show_slaves()
+Message-ID: <2027010102-estimator-duffel-102e@gregkh>
+References: <20270101140402.3171297-1-junlin_0118@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,33 +53,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20270101140402.3171297-1-junlin_0118@163.com>
 
-The Save (SV) bit of the Set Features command is bit 31 of
-CDW10. However, nvmet_trace_admin_set_features() currently
-masks byte 3 with 0x8, which checks reserved bit 27 instead.
+On Fri, Jan 01, 2027 at 10:04:02PM +0800, Junlin Li wrote:
+> w1_master_attribute_show_slaves() tracks remaining sysfs buffer space
+> in a signed int c initialized to PAGE_SIZE and decrements it by the
+> return value of snprintf() for each slave in md->slist.
+> 
+> Because snprintf() returns the length that would have been written
+> rather than the bytes actually written and each slave entry is 16
+> bytes, attaching PAGE_SIZE / 16 slaves (256 on 4 KiB pages, possible
+> via w1_master_add or raising w1_master_max_slave_count) brings c to
+> zero and returns PAGE_SIZE, triggering WARN() in sysfs_kf_seq_show().
+> The next slave makes c negative (-16), and a further slave passes an
+> out-of-bounds buffer pointer and a negative size converted to size_t
+> to snprintf(), triggering WARN_ON_ONCE() in vsnprintf().
 
-Use 0x80 to extract the correct SV bit.
+But it's impossible to hit this in a real system, right?  How did you
+duplicate this?
 
-Fixes: 8d84f9de69ca ("nvmet: add set feature tracing support")
-Signed-off-by: Sreeraj S Kurup <sreeraj.kurup@linux.dev>
----
- drivers/nvme/target/trace.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Use sysfs_emit_at() and sysfs_emit() and stop iterating once the
+> sysfs page is full.
 
-diff --git a/drivers/nvme/target/trace.c b/drivers/nvme/target/trace.c
-index 6dbc7036f2e4..5f83825be51f 100644
---- a/drivers/nvme/target/trace.c
-+++ b/drivers/nvme/target/trace.c
-@@ -54,7 +54,7 @@ static const char *nvmet_trace_admin_set_features(struct trace_seq *p,
- {
- 	const char *ret = trace_seq_buffer_ptr(p);
- 	u8 fid = cdw10[0];
--	u8 sv = cdw10[3] & 0x8;
-+	u8 sv = cdw10[3] & 0x80;
- 	u32 cdw11 = get_unaligned_le32(cdw10 + 4);
- 
- 	trace_seq_printf(p, "fid=0x%x, sv=0x%x, cdw11=0x%x", fid, sv, cdw11);
--- 
-2.55.0
+sysfs files should NEVER get to this size at all, sysfs files should be
+"one value per file".
 
+> Found by LLM-assisted static analysis.
+> Tested in x86_64 QEMU (KASAN + lockdep) by attaching 260 slaves via
+> w1_master_add and reading w1_master_slaves (vsnprintf and sysfs WARNs
+> before vs. 0 errors after).
+
+Are 260 w1 devices in any real system?
+
+What uses this file?  Shouldn't it be moved to debugfs instead if it is
+only for debugging?
+
+thanks,
+
+greg k-h
