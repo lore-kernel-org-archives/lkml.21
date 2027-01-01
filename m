@@ -1,60 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.235.229.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798763456;
-	b=nUO8MmNWpL/f8FBFMghIp9PRD9Vfse96+UYZ0sA9wkUI4sa/yW7jIamV5aopCWS5oerf
-	 3P/x6Wz26oSlt/XfZE9hjw7OfhGOTDI2SK29T7ijLfQexU2kUELYF1UaKzPxjd63nrQQb
-	 i1MJSbH+zlOr7OL+BKIQKyy1Fs2hidSJtTfFE0Tk6VgVHJ4saDIcwg7ulg+ktBfMGRvLe
-	 O+65Gqs7ZRgB85ji758dM0PESXdiC3CpYIHSjvyOBnIH0jH7hqfT81SBJny9GxOn5xh3t
-	 UHjf07/VRwirPZNK3nomuMZ/tyIcoUcVQnh6qQyD2KNpAJmBioHm+qJ2ozz/Nq7kSfQ==
+	t=1798763493;
+	b=XLxvAb/sW121zZcRSkqiq9M1/pTHwRs84NCD6ShVM6Q7HpuYGo2nkSG2krUwrqD/th0C
+	 9JZl/kAS9Mpq1CzA3mJBkucQOjUyYTUu9sfT1JmRU31n2OCYGPQr0PohQsAuj+DkgdmKh
+	 uF5GyEkUt5pcKVpsg/s7Cz+lIhZZ5QnCQKQ5ua1XclPRoYikERNC5A2m3KfnDedPbqjkJ
+	 3j+RmvDVskPbof/wLLYfGZpen73erLDtYe8MMEo9OPzfMTi0sDC9ReRFujDT4oHX7rCO2
+	 KFHDR8KCAmQCVpPXoUNhb4aWCmYUw+703FmP1sbsV7XrluS/iIQys7pI4kULdBJl99g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798763456;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=kPKt+k+8rtOkXyiVIBZBomne4W3awxtPAKcLqDPgIeE=;
-	b=LAPZUAtMQjitD+Weftf9nHsS6dq280v1lQvQH35/sEyPSczmMm3C1/pdD++/5byPMAZn
-	 6Kp5elD/YaYYVO0k+X8cR7KN1RTNqPgsnY988yKe0cWxIjvC+hSLeqWql0tNmP8J44hoe
-	 S77Rdn5WYTSS4yQqaZk3TGjrUdl0OSnUsjOss1XZxRXGVtokBtvaU1LMeCa3CIMVQwCxf
-	 grc31STO8GaihQ+lXYpi7mC0A6EM5FDa+lga4C3ZY+70kCisCXhM8NZTnROElo48EMP01
-	 0NuUBqM7zZ0YZcJKEBxYuhLBejnw4tjLwYEe86l7NTWo+h8QzZzfcALvSvwr0YXamFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798763493;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Chocolate:X-Operating-System:X-Uptime:User-Agent;
+	bh=Hck9RnsPaW3FobllPWhZ7x0L1mbbgwU0rgHKql3juSk=;
+	b=4nY6NLgihz7pIrzh2f1tqbRQKzClcbiLiJa5UXGPLeskMReouYQ2lwpCqwWv5XoKkG+7
+	 kDuk8UgDTK3owAu+J1jA5wG/pvK1lSTDRXgdlILy5CUy8Y/K5/SvAElFaFAtaS90Cl0Hp
+	 BGg8KvgCdYN2UAyc3YjkLE8rSqh0FmC6unMep2RKMAJKMdW1GV7e/NIGxq8mn5n1LJZhr
+	 0Vy81HbBzJPG6470eTC3Bvnmeb87DJq8X9SxHlcrVQLQgBmRyTe48WI15QtJ8WejPAmHO
+	 0LJDuD/GRWQfwmMM7IomWdlarw8UvqE4qTprRB6a9678DPO257GbwZWPG62ChRdi4FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKBhFMhI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=treblig.org;
+	spf=pass smtp.mailfrom=treblig.org;
+	dkim=pass header.d=treblig.org header.i=@treblig.org header.a=rsa-sha256 header.s=bytemarkmx header.b=WD2M5bmr;
+	arc=none smtp.remote-ip=46.235.229.95
+Received: from mx.treblig.org (mx.treblig.org [46.235.229.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14FDB606A31F;
-	Fri,  1 Jan 2027 00:30:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40F25606A31F;
+	Fri,  1 Jan 2027 00:31:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40F25606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=treblig.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=treblig.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UKBhFMhI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95CD81F000C4;
-	Fri,  1 Jan 2027 00:30:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798763455;
-	bh=kPKt+k+8rtOkXyiVIBZBomne4W3awxtPAKcLqDPgIeE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=UKBhFMhIsRfvIgA4EFHfr0eOGfaXedHn3qXVvnCsJdn6NEBQEMSofSYhLPX3NBqB7
-	 gLsnfMePsYfGGsIHt+5G4L2RsKwnGgifrcDxsgjbeyfiFOCNKdIqIh6DeWq9IR22a4
-	 /TDtxvER3WGxmEWeVklQhnxpSLTX03RK7/MuNqvmlEwTXVfyyPWr35xAwpPHTJmZzw
-	 w419ny/Is/VoGtyHDByFgi0ZSzD1kvn578n4Mzh0a83wykjXG/IRKn8w6i3iMr3iG2
-	 aeFeQUCNu8SoUmKyRhzBy2XYw9x2O5M36E9k/ECzpumMyjUWdINz98fcz2x7jjQIzf
-	 iGLONyRkQsopQ==
-Subject: Re: [PATCH net] net: qualcomm: rmnet: Drop packets if the checksum
- field is cut off
-From: netdev-bot+sashiko@kernel.org
-To: kernel@phwe.de
-Cc: subash.a.kasiviswanathan@oss.qualcomm.com,
- sean.tranchetti@oss.qualcomm.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Fri, 01 Jan 2027 00:30:54 +0000
-Message-ID: <179876345411.2435140.4279717236518038956@kernel.org>
-In-Reply-To: <20261229-rmnet-ingress-trim-v1-1-kernel@phwe.de>
-References: <20261229-rmnet-ingress-trim-v1-1-kernel@phwe.de>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=treblig.org header.i=@treblig.org header.a=rsa-sha256 header.s=bytemarkmx header.b=WD2M5bmr
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=treblig.org
+	; s=bytemarkmx; h=Content-Type:MIME-Version:Message-ID:Subject:From:Date:From
+	:Subject; bh=Hck9RnsPaW3FobllPWhZ7x0L1mbbgwU0rgHKql3juSk=; b=WD2M5bmrgJLzzkQ1
+	RalAKq8YkwcOMQRfWLKeQZx7ZtC8p4qPUZuXWLrD1eACGlABrh1ngzpO2qlAX1R3MBNcnavQAdwDE
+	2OlLDHw2VwQAcbVXcuSqNoO502+gjz4Aa2a4Ac44MVf/tjKUZmCjSJ41ew5sDLHmkirAPVDVnZ0Ut
+	J6l0hRXuCiHTaLsKrAv3J2K1AYKqGLb2Gw0sD5GkoGhA7wRWplEJ1rr8xdntL6OmK4ZsoIWRG7FpN
+	z0jwi7jchX0Xln+KM8Tio+ECCfYwpgItZ8sB4Zit7dNj2oI2FajulSR+rNFMP5egmKHods15CnKQP
+	rytDpq/GQ7hK2Nb9EA==;
+Received: from dg by mx.treblig.org with local (Exim 4.98.2)
+	(envelope-from <dg@treblig.org>)
+	id 1xjQYC-00000000J7q-3KiY;
+	Fri, 01 Jan 2027 00:31:20 +0000
+Date: Fri, 1 Jan 2027 00:31:20 +0000
+From: "Dr. David Alan Gilbert" <linux@treblig.org>
+To: John Johansen <john.johansen@canonical.com>
+Cc: Danish Khateeb <danishkhateeb03@gmail.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Paul Moore <paul@paul-moore.com>, Serge Hallyn <serge@hallyn.com>,
+	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
+	Bradley Morgan <bradley.morgan@linux.dev>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>,
+	Georgia Garcia <georgia.garcia@canonical.com>,
+	James Morris <jmorris@namei.org>,
+	Adam Williamson <adamwill@fedoraproject.org>,
+	linux-security-module@vger.kernel.org, selinux@vger.kernel.org,
+	apparmor@lists.ubuntu.com, linux-fsdevel@vger.kernel.org,
+	regressions@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/2] Revert "userns: Let LSMs deny the CAP_SETFCAP
+ snapshot for mapping uid 0"
+Message-ID: <azbz2NP8DM9r5wCs@gallifrey>
+References: <20261231190023.147890-1-danishkhateeb03@gmail.com>
+ <20261231190023.147890-3-danishkhateeb03@gmail.com>
+ <8b597657-1547-4df4-a900-f82a18b4647a@canonical.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,214 +76,122 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+In-Reply-To: <8b597657-1547-4df4-a900-f82a18b4647a@canonical.com>
+X-Chocolate: 70 percent or better cocoa solids preferably
+X-Operating-System: Linux/6.12.123+deb13-amd64 (x86_64)
+X-Uptime: 00:29:13 up 1 day,  6:05,  3 users,  load average: 0.02, 0.01, 0.00
+User-Agent: Mutt/2.2.13 (2024-03-09)
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+* John Johansen (john.johansen@canonical.com) wrote:
+> On 12/31/26 11:00, Danish Khateeb wrote:
+> > This reverts commit 2397c70f76451e3d6b8f85458229b8f93b1f5cb7.
+> > 
+> > That commit asks the LSMs for CAP_SETFCAP whenever a user namespace is
+> > created, and if they deny it, the namespace can't map uid 0. Existing
+> > policies never had to allow that. In Fedora, xdm_t can create user
+> > namespaces but lacks cap_userns { setfcap }, so bubblewrap, which nests
+> > two of them, fails there:
+> > 
+> >    bwrap: setting up uid map: Operation not permitted
+> > 
+> > GTK loads images in such a sandbox, so lightdm-gtk-greeter aborts and
+> > there is no login screen.
+> > 
+> > This reopens the gap that the commit closed. As in v7.4, a task can map
+> > uid 0 in a namespace it creates even if an LSM denies it CAP_SETFCAP.
+> > Fixing that needs a way that doesn't break existing policies.
+> > 
+> 
+> 1. There are valid reasons to deny it. Mapping uid 0 is a security sensitive
+>    operation, and it should be controlled.
+> 2. LSMs don't have to deny it. It is determined by the policy.
+> 
+> So why shouldn't this be done at the LSM policy level, which is possible,
+> instead of taking away the ability for the LSM to mediate the usage.
+> 
+> The argument for the revert could be applied to almost every LSM hook.
 
-Critical: 0 (1) · High: 2 · Medium: 0 (1) · Low: 0 (1)
+I think the argument for the revert is it's broken existing userspace
+and it takes some thinking to figure out a clean fix.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> Now if the argument is lets not conflate CAP_SETFCAP, and add a new LSM
+> hook for this instead. That is something I can agree with.
 
-- [High] The fix is incomplete: rmnet_map_send_ack() in
-  drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c has the same…
-- [High] The fix covers only a checksum field cut off at the tail.
+I don't know the LSM detail; but generally if you're adding a new check
+you can't break existing (sane) userspace. This is of course a pain,
+especially with multiple LSMs which interact in random ways.
 
-Pre-existing issues:
-- [Critical] This problem wasn't introduced by this patch, but the uplink
-  checksum code can write behind the end of the packet.
-- [Medium] This problem wasn't introduced by this patch, but skb->csum is
-  not kept correct for CHECKSUM_COMPLETE packets on the ingress path.
-- [Low] This problem wasn't introduced by this patch, but
-  __rmnet_map_ingress_handler() computes 'len =…
+Dave
 
---
-
-net: qualcomm: rmnet: Drop packets if the checksum field is cut off
-
-This commit replaces skb_trim() with pskb_trim_rcsum() in
-__rmnet_map_ingress_handler(). Packets whose CHECKSUM_PARTIAL checksum field
-is cut off by the trim to the MAP length are now dropped instead of being
-delivered with a stale checksum position.
-
-> diff --git a/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c b/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
-> index aa5523f4618eb..3abda89a39cfe 100644
-> --- a/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
-> +++ b/drivers/net/ethernet/qualcomm/rmnet/rmnet_handlers.c
-> @@ -98,7 +98,9 @@ __rmnet_map_ingress_handler(struct sk_buff *skb,
->  			skb->ip_summed = CHECKSUM_UNNECESSARY;
->  	}
->  
-> -	skb_trim(skb, len);
-> +	if (pskb_trim_rcsum(skb, len))
-> +		goto free_skb;
-
-[Severity: High]
-Should the trim in rmnet_map_send_ack() be converted as well?
-
-MAP command frames leave __rmnet_map_ingress_handler() early, so they never
-reach this new check:
-
-	if (data_format & RMNET_FLAGS_INGRESS_MAP_COMMANDS)
-		return rmnet_map_command(skb, port, data_format);
-
-For a flow enable or disable command on a valid endpoint, rmnet_map_command()
-passes the received skb on to the ack path:
-
-drivers/net/ethernet/qualcomm/rmnet/rmnet_map_command.c:rmnet_map_send_ack() {
-	...
-	if (data_format & RMNET_FLAGS_INGRESS_MAP_CKSUMV4)
-		skb_trim(skb,
-			 skb->len - sizeof(struct rmnet_map_dl_csum_trailer));
-	...
-	dev->netdev_ops->ndo_start_xmit(skb, dev);
-	...
-}
-
-If deaggregation is off, the skb keeps the csum_start and csum_offset chosen
-by the sender. When the checksum field is in the last 8 bytes, skb_trim()
-removes it and ip_summed stays at CHECKSUM_PARTIAL.
-
-The direct ndo_start_xmit() call also bypasses validate_xmit_skb(). Can the
-lower device then get a checksum position behind the end of the packet, as
-described in the commit message?
-
-Could this use pskb_trim_rcsum() too and free the skb on failure, or set
-ip_summed to CHECKSUM_NONE for the ack? If this site is left out on purpose,
-could the commit message say why?
-
-[Severity: High]
-Can the same warning still be reached when csum_start lies in the headers
-that were pulled before this trim?
-
-Both branches of __rmnet_map_ingress_handler() remove the MAP header with a
-plain skb_pull():
-
-	skb_pull(skb, sizeof(*map_header));
-
-and rmnet_map_process_next_hdr_packet() in rmnet_map_data.c does the same for
-the MAPv5 checksum header:
-
-	/* Pull csum v5 header */
-	skb_pull(skb, sizeof(*next_hdr));
-
-If csum_start is inside the pulled bytes, ip_summed stays at CHECKSUM_PARTIAL
-and skb_checksum_start_offset() becomes negative.
-
-pskb_trim_rcsum() does not catch this. It returns 0 without a check when
-len >= skb->len. When it does trim, pskb_trim_rcsum_slow() only checks the end
-of the checksum field, so a start of -2 with a csum_offset of 16 passes.
-
-If the packet is then forwarded to an L3 device without checksum offload,
-skb_checksum_help() compares the negative offset as unsigned:
-
-	if (unlikely(offset >= skb_headlen(skb))) {
-
-and would hit the warning quoted in the commit message. With an rmnet egress
-device using MAPv4 uplink checksum offload, the hardware would get a wrapped
-csum_start_offset such as 0xfffe.
-
->From reading the code, one way to get there is a tap lower device changed to a
-non-Ethernet type, with RMNET_FLAGS_INGRESS_MAP_CKSUMV5 set, deaggregation off
-and csum_start = 20. The 14 bytes from eth_type_trans() plus the 4 + 4 bytes
-pulled by rmnet give a start offset of -2. This setup was not executed.
-
-Would skb_pull_rcsum() work for these header pulls? It resets ip_summed to
-CHECKSUM_NONE when the checksum start is before skb->data.
-
-[Severity: Critical]
-This is a pre-existing issue and was not introduced by this patch, but can the
-uplink checksum code write behind the end of a packet that passes this check?
-
-pskb_trim_rcsum() only validates csum_start + csum_offset, which a tun writer
-can choose independently of the IP header. On egress with
-RMNET_FLAGS_EGRESS_MAP_CKSUMV4 and tx checksum offload enabled, the position
-is derived from the IP header instead:
-
-drivers/net/ethernet/qualcomm/rmnet/rmnet_map_data.c:
-rmnet_map_complement_ipv4_txporthdr_csum_field() {
-	...
-	txphdr = (void *)ip4h + ip4h->ihl * 4;
-
-	if (ip4h->protocol == IPPROTO_TCP || ip4h->protocol == IPPROTO_UDP) {
-		csum = (u16 *)rmnet_map_get_csum_field(ip4h->protocol, txphdr);
-		*csum = ~(*csum);
-	}
-}
-
-This position is not compared with skb->len or skb->csum_start.
-rmnet_map_complement_ipv6_txporthdr_csum_field() does the same based on
-nexthdr.
-
-For example, take a forwarded 60-byte IPv4 packet with ihl = 15, protocol UDP
-and a csum_start/csum_offset inside the packet. The two bytes at offset 66
-would be inverted, 6 bytes behind skb->tail. If there is too little tailroom,
-does this write land in skb_shared_info?
-
-The MAPv4 uplink header can also name a different position than the one that
-was modified, because csum_start_offset comes from skb_network_header_len().
-
-With MAPv5 there is no write, but rmnet_map_v5_checksum_uplink_packet() sets
-MAPV5_CSUMINFO_VALID_FLAG for an L4 header that is not in the packet.
-
-Could the code check that the derived field is inside the packet and matches
-csum_start/csum_offset, and otherwise fall back to software or drop?
-
-The patch notes link a separate uplink checksum fix, which was not available
-for this review and may already cover this:
-https://lore.kernel.org/netdev/20261228121530.1107-1-sbfmt06@gmail.com/
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but is skb->csum still correct here
-for CHECKSUM_COMPLETE packets?
-
-pskb_trim_rcsum() subtracts only the trimmed tail from skb->csum. The earlier
-header changes on this path do not adjust it:
-
-rmnet_map_ingress_handler(), for ARPHRD_ETHER devices:
-	skb_push(skb, ETH_HLEN);
-
-__rmnet_map_ingress_handler():
-	skb_pull(skb, sizeof(*map_header));
-
-rmnet_map_process_next_hdr_packet():
-	skb_pull(skb, sizeof(*next_hdr));
-
-If the lower device reports CHECKSUM_COMPLETE, deaggregation is off and
-downlink checksum validation does not set CHECKSUM_UNNECESSARY, the packet is
-delivered with a wrong skb->csum. The stack then recomputes the checksum in
-software and may report a hw csum failure through netdev_rx_csum_fault().
-
-The old skb_trim() had the same result. Would skb_pull_rcsum() and
-skb_push_rcsum(), or setting CHECKSUM_NONE, avoid this?
-
-[Severity: Low]
-This is a pre-existing issue and was not introduced by this patch, but can len
-wrap before it is passed to pskb_trim_rcsum()?
-
-In __rmnet_map_ingress_handler(), len is a u16 computed from two fields of the
-received MAP header:
-
-	pad = map_header->flags & MAP_PAD_LEN_MASK;
-	len = ntohs(map_header->pkt_len) - pad;
-
-rmnet_map_validate_packet_len() checks pkt_len against skb->len, but never
-against the pad length.
-
-For a malformed frame with pkt_len = 1 and pad = 3, len becomes 65534.
-pskb_trim_rcsum() then returns 0 without trimming, and the frame is delivered
-with its padding and any trailer.
-
-No out-of-bounds access was found from the wrapped value. Could frames with
-pad >= pkt_len be dropped before the trim?
-
-> +
->  	rmnet_deliver_skb(skb);
->  	return;
->
-
+> 
+> > Fixes: 2397c70f7645 ("userns: Let LSMs deny the CAP_SETFCAP snapshot for mapping uid 0")
+> > Reported-by: "Dr. David Alan Gilbert" <linux@treblig.org>
+> > Closes: https://lore.kernel.org/all/ayr3aPtaYJyujvp4@gallifrey/
+> > Suggested-by: Paul Moore <paul@paul-moore.com>
+> > Signed-off-by: Danish Khateeb <danishkhateeb03@gmail.com>
+> > ---
+> > 
+> > Notes:
+> >      Tested in VMs on 98540d5e5c12, with KASAN and lockdep:
+> >                                            before    after
+> >        Fedora 45, SELinux enforcing:
+> >          lightdm login screen              missing   shown
+> >          in xdm_t, as user lightdm:
+> >            bwrap --unshare-all --dev       EPERM     ok
+> >            unshare -r unshare -r           EPERM     ok
+> >          in xdm_t, as root:
+> >            unshare -r                      EPERM     ok
+> >        AppArmor, profile without setfcap:
+> >          bwrap --unshare-all --dev         EPERM     ok
+> >          unshare -r unshare -r             EPERM     ok
+> >        Landlock without CAP_SETFCAP:
+> >          mapping uid 0                     EPERM     ok
+> >      The root and Landlock lines are the gap that this reopens. The namespaces
+> >      setfcap_test selftest passes, and the results of Landlock's cap_test are
+> >      the same before and after.
+> >      An LLM was used to help with this patch.
+> > 
+> >   include/linux/user_namespace.h | 5 ++---
+> >   kernel/user_namespace.c        | 8 +-------
+> >   2 files changed, 3 insertions(+), 10 deletions(-)
+> > 
+> > diff --git a/include/linux/user_namespace.h b/include/linux/user_namespace.h
+> > index 370961fde45f..91232053775d 100644
+> > --- a/include/linux/user_namespace.h
+> > +++ b/include/linux/user_namespace.h
+> > @@ -86,9 +86,8 @@ struct user_namespace {
+> >   	kgid_t			group;
+> >   	struct ns_common	ns;
+> >   	unsigned long		flags;
+> > -	/* parent_could_setfcap: true if the creator of this ns could use
+> > -	 * CAP_SETFCAP in the parent ns at the child ns creation time.
+> > -	 */
+> > +	/* parent_could_setfcap: true if the creator if this ns had CAP_SETFCAP
+> > +	 * in its effective capability set at the child ns creation time. */
+> >   	bool			parent_could_setfcap;
+> >   #ifdef CONFIG_KEYS
+> > diff --git a/kernel/user_namespace.c b/kernel/user_namespace.c
+> > index 46e0ea2bcad0..7491dc4c05b2 100644
+> > --- a/kernel/user_namespace.c
+> > +++ b/kernel/user_namespace.c
+> > @@ -128,13 +128,7 @@ int create_user_ns(struct cred *new)
+> >   	if (!ns)
+> >   		goto fail_dec;
+> > -	/*
+> > -	 * verify_root_map() relies on this once the creator only has
+> > -	 * capabilities in the new namespace.  Let LSMs deny it, but do not
+> > -	 * audit: the creator may never map uid 0.
+> > -	 */
+> > -	ns->parent_could_setfcap =
+> > -		!security_capable(new, parent_ns, CAP_SETFCAP, CAP_OPT_NOAUDIT);
+> > +	ns->parent_could_setfcap = cap_raised(new->cap_effective, CAP_SETFCAP);
+> >   	ret = ns_common_init(ns);
+> >   	if (ret)
+> 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261229-rmnet-ingress-trim-v1-1-kernel%40phwe.de
+ -----Open up your eyes, open up your mind, open up your code -------   
+/ Dr. David Alan Gilbert    |       Running GNU/Linux       | Happy  \ 
+\        dave @ treblig.org |                               | In Hex /
+ \ _________________________|_____ http://www.treblig.org   |_______/
