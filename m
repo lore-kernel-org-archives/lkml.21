@@ -1,64 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.105.73.241
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798813177;
-	b=ARGqpr+UMI933sVUNkFWPT0JTAHJx1emOUfNd9ihtsfucKjFMIsRoos10u9JUYVlvAYS
-	 hJ1PxunMNV6P8c/syHGo3IM3nR6gELe2GKDzS8FweJ1h3ZApj773aAqe3bY1RIDlzMOKI
-	 Ma1eGmvV8jIXNTunhi2CNpF24tCIFeZayUgNpcBQ/r6bWU5DJjiq00W0gqQ3FFzjAbfFC
-	 mBoOP5rAhz9uJyeyoKE55/98TAzk+ySGzFoFMZPEOrtZIamd3l3pGR/N0OA0YWSoD7rUv
-	 x/qwQ/7xlefhO4y//bAlu0g4HW7yOXeFdezmJ2Cz3ZaIVWmhPUN6sY8nggj+VgItpPA==
+	t=1798813252;
+	b=ae+xxRECtsZ/UVmkfMpcudp2DgAzIk7rZZ8ylIHQwWxPZTIptl5id4Y8gVW22GXE6GFM
+	 3MMuZmkcpsECizWudQTSKfVNciwRqkVpa4mCW581EKEks6XOxHvvat8jjWjhlgQbMf5EZ
+	 wbLts/mNYDrL280gpLevLnLliUoLsIM/Wg3acatv8ockQ8DsNSKDe//IXfFKuOf/+cV/A
+	 m3fbmPzI9PxelUf8CksxsP0RiiGC2BT+RJagsUYAmX1qexa2b7FbhsnKlPML4Ss1/bhji
+	 fWIpvSIvzWBw1/sPhNd21pdk8bPn2z95ZdMErnlMp7ttGRXVGyJsBGg9mUEFOLFqWWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798813177;
-	h=DMARC-Filter:Received:Received:Received:X-OVh-ClientIp:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:x-ovh-tracer-id:X-VR-SPAMSTATE:
-	 X-VR-SPAMSCORE:X-VR-SPAMCAUSE:DKIM-Signature;
-	bh=ISdPvx9246bVe0DqBgId6UuuK+x5Wrq6S0XuPuXF2t8=;
-	b=jpikbGwUAYal+5P4jld6BWHVjgmQbWTckh6EdSTvGCGEtHJtOSbr16+1s3lwPfLVQ6aI
-	 MlROX6usC3M5tD3qFsLWnfPqWX4idyN60SFsuYDGE1Ur5NMQKWsDSgWiAbW88cXcwZcoY
-	 HTWBwocdZDY0Msu0c/qEBZozuSlPGaPvI4LitxKQ+L6ycRvqullLQefC5w/3rFfIx9O6G
-	 tc7tgs0YnWR8CQT9e/IYNJZWmalXpKUIt4BF20P8EdPbG0T81jpQzoWa8+Rq4eTTg+ngW
-	 eiJnTk4ooStXUjJSs+TIRs3hTx8FppUDg7IxlNRWvUaQ3HUuD8ly7FMiXiGc8XEWZVA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798813252;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:Cc:
+	 Subject:Message-ID:User-Agent;
+	bh=G94RxodY/ww0h+u5VwLdNx1aS+LXmv4FIubbaO299D8=;
+	b=BXdNyTqK+1uMVOTQ6LBBxSZFb+ks6rEjeL8XM+kDqXW8XUWaoRhG1UpV8V95mi8ENz7O
+	 nIY7KxuAmLM5a8cOxdoyuZSegz1EzyiK9Mbv+rR0lgmUccFcufYU02FGQoP7eu+lWDcgG
+	 Sfm9Z4mK45+I5YQ9V+IMRaO29mVjuzwxzJfbUvle9xPAkvo5LxWTIbBkJdhHjrQMWMp24
+	 zt5a6U04CbfXv5d0zzwVKkdlH3czWQOXvqEjSlCfHsNe+rNObIJdPrwN9hFQON6vtro59
+	 3Ue/fINPxolANFTXvEVKaSR0ZIV9pXU624Vj4haszaOOQ+qcOmpmT/CPBrRyIv3wZYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=axos-project.com;
-	spf=pass smtp.mailfrom=axos-project.com;
-	arc=none smtp.remote-ip=46.105.73.241
-Received: from 10.mo576.mail-out.ovh.net (10.mo576.mail-out.ovh.net [46.105.73.241])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ExEZPS0c;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B16606A695
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 14:19:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86B16606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=axos-project.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=axos-project.com
-Received: from director4.ghost.mail-out.ovh.net (unknown [10.110.37.210])
-	by mo576.mail-out.ovh.net (Postfix) with ESMTP id 4k15Xw4Z5Tz5y8G
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 14:19:28 +0000 (UTC)
-Received: from ghost-submission-5ff4cb4fd7-94qxv (unknown [10.110.58.234])
-	by director4.ghost.mail-out.ovh.net (Postfix) with ESMTPS id 684BEC24E7;
-	Fri,  1 Jan 2027 14:19:28 +0000 (UTC)
-Received: from axos-project.com ([37.59.142.96])
-	by ghost-submission-5ff4cb4fd7-94qxv with ESMTPSA
-	id 05kaO+61N2uhWwYA2SdpGw:T5
-	(envelope-from <ardox@axos-project.com>); Fri, 01 Jan 2027 14:19:28 +0000
-Authentication-Results:garm.ovh; auth=pass (GARM-96R0015290b5a0-9264-4ec0-b94e-37e153472fc4,
-                    C0AE4B5A74269D7861B7958D6CE7F1C8C7669332) smtp.auth=ardox@axos-project.com
-X-OVh-ClientIp:78.123.62.154
-From: Adrian Arjoca <ardox@axos-project.com>
-To: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-Cc: linux-input@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Adrian Arjoca <ardox@axos-project.com>
-Subject: [PATCH v4 4/5] iio: light: hid-sensor-prox: Handle signedness, alignment, and expose NullState nodataval
-Date: Fri,  1 Jan 2027 15:19:38 +0100
-Message-ID: <20270101141939.61434-5-ardox@axos-project.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20270101141939.61434-1-ardox@axos-project.com>
-References: <20270101141939.61434-1-ardox@axos-project.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B6D7606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 14:20:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B6D7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ExEZPS0c
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798813251; x=1830349251;
+  h=date:from:cc:subject:message-id;
+  bh=G94RxodY/ww0h+u5VwLdNx1aS+LXmv4FIubbaO299D8=;
+  b=ExEZPS0cvHBAIgDgpcPvyF3d0r58Fv3nV0/F+kGr7MhhJqlRREA8Luft
+   v8riJ6ZoFYEbWRwNN7XnmennVI7cdwfrJcdxdifoMemYskICorCXvflFS
+   jc9VOcKMOm5yP92kWwY9H+QLaozrHBiZBBcI6dVjS6V5Bmnwy7cdYplED
+   0/VbVZOqgV8RATuzF6GPSLlVSDMa9nbGglXP9KTc0q06R1aiaujUdm1AS
+   PFr2SS5hUF0V8ml2c74KSNoit+TsOs4+2UfV/93ykhrDPpSp3CA6ZWHQU
+   DfS1w0y5IEKftHzd0PBhtnkf/PIfFg1Dwq2Uzc8sx0ZWm+HCtkz2w6RZC
+   w==;
+X-CSE-ConnectionGUID: 0uaDHa/wRE6sB2M1CHWROg==
+X-CSE-MsgGUID: XhRhq0/KRmqKmkM9uyf+6w==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7593437"
+X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
+   d="scan'208";a="7593437"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 06:20:51 -0800
+X-CSE-ConnectionGUID: 9NwuBIwmSF2EkOqDNz6+Jw==
+X-CSE-MsgGUID: YH8yzwXsSA+Nfh5JadgwFQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
+   d="scan'208";a="21045270"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by fmviesa004.fm.intel.com with ESMTP; 01 Jan 2027 06:20:49 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjdUt-000000000xN-1QV8;
+	Fri, 01 Jan 2027 14:20:47 +0000
+Date: Fri, 01 Jan 2027 15:20:12 +0100
+From: kernel test robot <lkp@intel.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Xu Yilun <yilun.xu@linux.intel.com>,
+ Jonathan Cameron <jonathan.cameron@huawei.com>
+Subject: drivers/pci/tsm.c:283:1-20: __pci_tsm_unbind() asserts
+ &pci_tsm_rwsem is held but lacks __must_hold(&pci_tsm_rwsem) or
+ __must_hold_shared(&pci_tsm_rwsem)
+Message-ID: <20270101151351.mOzhqLUf-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,280 +81,58 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-x-ovh-tracer-id: 13109978517000415978
-X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: dmFkZTGlg5tQQtGrs/N5YVU0wAZoS7LybuhxEoNSTIBCgoBhGaLosiW8+Zrs1fJY7GMEnUlxM5H7QJ2ifx3Kkdtx8PI1m2qa+QNjTaZbLaQtif4PJwTcFnEyGj8hkPm6qR5J+ZkwqHCTEqcWjJEgrAeoVFZFdEXfjr+yV+f3DiwTo9co37pJwinbWw43D9tMpKpg5zQHU8rAyBJkvcgHWgjIVHGMU0prV7hk3aWuMFp0hfgwJ9yv4C4w0mo61aOHS0q6E340w/9SsPRs0UmyC3TFeh14y+RYvHR2uK+XrrPo65j7c6d3jGZrTLnETLGVQwiu4y91Bxo9u805QfZW8SH+5HEAQhBcH2kYs//Wf4WjIblFsKRxcfnco7S5kT4gtvEG7+m2gCuhFqJCpJPcRPKaf2bdxCzbkv9dGo0f0ZbPyQ+2NpkZbcT5sKi1v02dLjkhBbYjozt2PDzV7VjPMlAFp0ppnutbyUWeJd64DW5lSmQK0d9iK5Yxlv500jxrb5HpbEFQmK2FJk0VLKBrv/Yaq+IR8mcRAMg6/d1QfNyltcEXsLhlpG5uQelikC2tPzu4oN6clucWOran74EVHsfB2nzvZuUiJ2azvs2t32sXlRq6zKC2jHWGU1FwcgzgSdVnxW9XeM6LtWB96QArtlOdxwNWN/0fnN81tOkswcs++dVP8g
-DKIM-Signature: a=rsa-sha256; bh=ISdPvx9246bVe0DqBgId6UuuK+x5Wrq6S0XuPuXF2t8=;
- c=relaxed/relaxed; d=axos-project.com; h=From; s=ovhmo-selector-1;
- t=1798813168; v=1;
- b=ivMs/Vz84LVsWqWXAv2s/sFMDIetGX9BbtRsL48MUwllFpi9RRdbS+kZWzI30SIAGdYUoX9i
- nlFoNk503dCTSLvuKfGJ2DV1VEUlGOGCSlkXKgjWI4haZ2ssjF6SGvKxbykU2nT20XdoZYjaneU
- QX2ZpUUiS92e4bcN/etBh1v0+P7TOnbq/MAgpN3FrXvbVEz3K3adkhaUc/jdtb9zRx51JgYzW77
- 9/s1+sCtIWXGGhZQTwCROoNXTRyhyOhPyzbtqb14Dor+BFyLJAATukRaYqdTTccaqGdlLEl6wnq
- JlcIAvRBoZGe8OPwb3OTjBT9RM7XguE5LhiNjzWfg2fNA==
 
-Proximity and human presence sensors can report out-of-range NullState
-sentinels (such as 0xFF/0xFFFF) when no target is detected or the sensor
-is uninitialized, and may declare either signed or unsigned logical
-ranges.
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
+commit: 50cbec192f5317e29be993e2a634bbbdfcf0230e PCI/TSM: Add pci_tsm_bind() helper for instantiating TDIs
+date:   1 year, 2 months ago
+config: powerpc-randconfig-r2100-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101151351.mOzhqLUf-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
 
-Instead of clamping out-of-range NullState readings to 0 or
-logical_maximum, normalize them to a deterministic per-channel sentinel
-value (all-ones for unsigned fields, minimum representable value for
-signed fields) and expose that sentinel to userspace via a new
-in_proximity*_nodataval sysfs attribute whenever the declared logical
-range is narrower than the sample storage width.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 50cbec192f53 ("PCI/TSM: Add pci_tsm_bind() helper for instantiating TDIs")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101151351.mOzhqLUf-lkp@intel.com/
 
-Also respect attribute signedness and alignment using
-get_unaligned_le*(), set the IIO scan_type format accordingly, add
-HID_USAGE_SENSOR_HUMAN_PROXIMITY to prox_sensitivity_addresses, and
-document the nodataval ABI.
+cocci warnings: (new ones prefixed by >>)
+   drivers/pci/tsm.c:173:1-26: pci_tsm_connect() asserts &pci_tsm_rwsem is held but lacks __must_hold(&pci_tsm_rwsem)
+>> drivers/pci/tsm.c:283:1-20: __pci_tsm_unbind() asserts &pci_tsm_rwsem is held but lacks __must_hold(&pci_tsm_rwsem) or __must_hold_shared(&pci_tsm_rwsem)
+   drivers/pci/tsm.c:368:1-26: __pci_tsm_disconnect() asserts &pci_tsm_rwsem is held but lacks __must_hold(&pci_tsm_rwsem)
+   drivers/pci/tsm.c:659:1-26: __pci_tsm_destroy() asserts &pci_tsm_rwsem is held but lacks __must_hold(&pci_tsm_rwsem)
 
-Signed-off-by: Adrian Arjoca <ardox@axos-project.com>
----
- Documentation/ABI/testing/sysfs-bus-iio |  13 +++
- drivers/iio/light/hid-sensor-prox.c     | 139 +++++++++++++++++++++---
- 2 files changed, 135 insertions(+), 17 deletions(-)
+vim +283 drivers/pci/tsm.c
 
-diff --git a/Documentation/ABI/testing/sysfs-bus-iio b/Documentation/ABI/testing/sysfs-bus-iio
-index a4f559572..5d4732aa2 100644
---- a/Documentation/ABI/testing/sysfs-bus-iio
-+++ b/Documentation/ABI/testing/sysfs-bus-iio
-@@ -1655,6 +1655,19 @@ Description:
- 		indicate closer objects, and vice versa. Units after
- 		application of scale and offset are meters.
- 
-+What:		/sys/bus/iio/devices/iio:deviceX/in_proximity_nodataval
-+What:		/sys/bus/iio/devices/iio:deviceX/in_proximityY_nodataval
-+What:		/sys/bus/iio/devices/iio:deviceX/in_distance_nodataval
-+What:		/sys/bus/iio/devices/iio:deviceX/in_distanceY_nodataval
-+KernelVersion:	7.6
-+Contact:	linux-iio@vger.kernel.org
-+Description:
-+		Sentinel raw value reported by the channel (via read_raw or
-+		buffered samples) when no valid measurement is available, such
-+		as HID NullState out-of-range sentinels when no target is
-+		detected. Only present on channels whose valid logical range is
-+		narrower than the sample storage width.
-+
- What:		/sys/.../iio:deviceX/in_illuminance_input
- What:		/sys/.../iio:deviceX/in_illuminance_raw
- What:		/sys/.../iio:deviceX/in_illuminanceY_input
-diff --git a/drivers/iio/light/hid-sensor-prox.c b/drivers/iio/light/hid-sensor-prox.c
-index 63fd3eff1..713045c06 100644
---- a/drivers/iio/light/hid-sensor-prox.c
-+++ b/drivers/iio/light/hid-sensor-prox.c
-@@ -9,6 +9,8 @@
- #include <linux/module.h>
- #include <linux/slab.h>
- #include <linux/hid-sensor-hub.h>
-+#include <linux/sysfs.h>
-+#include <linux/unaligned.h>
- #include <linux/iio/iio.h>
- #include <linux/iio/buffer.h>
- #include "../common/hid-sensors/hid-sensor-trigger.h"
-@@ -44,6 +46,7 @@ struct prox_state {
- static const u32 prox_sensitivity_addresses[] = {
- 	HID_USAGE_SENSOR_HUMAN_PRESENCE,
- 	HID_USAGE_SENSOR_DATA_PRESENCE,
-+	HID_USAGE_SENSOR_HUMAN_PROXIMITY,
- };
- 
- #define PROX_CHANNEL(_is_proximity, _channel) \
-@@ -67,6 +70,75 @@ static const struct iio_chan_spec prox_channels[] = {
- 	PROX_CHANNEL(false, 0),
- };
- 
-+static bool prox_value_in_range(const struct hid_sensor_hub_attribute_info *attr,
-+				s32 raw_val)
-+{
-+	if (attr->logical_minimum < 0)
-+		return raw_val >= attr->logical_minimum &&
-+		       raw_val <= attr->logical_maximum;
-+
-+	return (u32)raw_val >= (u32)attr->logical_minimum &&
-+	       (u32)raw_val <= (u32)attr->logical_maximum;
-+}
-+
-+static bool prox_nodataval(const struct hid_sensor_hub_attribute_info *attr,
-+			   s32 *nodata)
-+{
-+	u64 max_unsigned;
-+	s64 min_signed;
-+
-+	if (attr->size <= 0 || attr->size > 4)
-+		return false;
-+
-+	if (attr->logical_minimum < 0) {
-+		min_signed = -(1LL << (BYTES_TO_BITS(attr->size) - 1));
-+		if (attr->logical_minimum > min_signed) {
-+			*nodata = (s32)min_signed;
-+			return true;
-+		}
-+		return false;
-+	}
-+
-+	max_unsigned = GENMASK_ULL(BYTES_TO_BITS(attr->size) - 1, 0);
-+	if ((u32)attr->logical_maximum < max_unsigned) {
-+		*nodata = (s32)(u32)max_unsigned;
-+		return true;
-+	}
-+
-+	return false;
-+}
-+
-+static ssize_t prox_read_nodataval(struct iio_dev *indio_dev,
-+				   uintptr_t private,
-+				   const struct iio_chan_spec *chan,
-+				   char *buf)
-+{
-+	struct prox_state *prox_state = iio_priv(indio_dev);
-+	const struct hid_sensor_hub_attribute_info *attr;
-+	s32 nodata;
-+
-+	if (chan->scan_index >= prox_state->num_channels)
-+		return -EINVAL;
-+
-+	attr = &prox_state->prox_attr[chan->scan_index];
-+	if (!prox_nodataval(attr, &nodata))
-+		return -ENODATA;
-+
-+	if (attr->logical_minimum < 0)
-+		return sysfs_emit(buf, "%d\n", nodata);
-+
-+	return sysfs_emit(buf, "%u\n", (u32)nodata);
-+}
-+
-+static const struct iio_chan_spec_ext_info prox_ext_info[] = {
-+	{
-+		.name = "nodataval",
-+		.shared = IIO_SEPARATE,
-+		.read = prox_read_nodataval,
-+	},
-+	{ }
-+};
-+
- /* Channel read_raw handler */
- static int prox_read_raw(struct iio_dev *indio_dev,
- 			 struct iio_chan_spec const *chan,
-@@ -74,9 +146,12 @@ static int prox_read_raw(struct iio_dev *indio_dev,
- {
- 	struct prox_state *prox_state = iio_priv(indio_dev);
- 	struct hid_sensor_hub_device *hsdev;
-+	const struct hid_sensor_hub_attribute_info *attr;
- 	int report_id;
- 	u32 address;
- 	int ret_type;
-+	s32 raw_val;
-+	s32 nodata;
- 	s32 min;
- 
- 	*val = 0;
-@@ -89,17 +164,23 @@ static int prox_read_raw(struct iio_dev *indio_dev,
- 		address = prox_state->channel2usage[chan->scan_index];
- 		report_id = prox_state->prox_attr[chan->scan_index].report_id;
- 		hsdev = prox_state->common_attributes.hsdev;
--		min = prox_state->prox_attr[chan->scan_index].logical_minimum;
-+		attr = &prox_state->prox_attr[chan->scan_index];
-+		min = attr->logical_minimum;
- 		hid_sensor_power_state(&prox_state->common_attributes, true);
--		*val = sensor_hub_input_attr_get_raw_value(hsdev,
--							   hsdev->usage,
--							   address,
--							   report_id,
--							   SENSOR_HUB_SYNC,
--							   min < 0);
--		if (prox_state->channel2usage[chan->scan_index] ==
--		    HID_USAGE_SENSOR_HUMAN_ATTENTION)
--			*val *= 100;
-+		raw_val = sensor_hub_input_attr_get_raw_value(hsdev,
-+							      hsdev->usage,
-+							      address,
-+							      report_id,
-+							      SENSOR_HUB_SYNC,
-+							      min < 0);
-+		if (!prox_value_in_range(attr, raw_val) &&
-+		    prox_nodataval(attr, &nodata)) {
-+			*val = nodata;
-+		} else {
-+			*val = raw_val;
-+			if (address == HID_USAGE_SENSOR_HUMAN_ATTENTION)
-+				*val *= 100;
-+		}
- 		hid_sensor_power_state(&prox_state->common_attributes, false);
- 		ret_type = IIO_VAL_INT;
- 		break;
-@@ -184,7 +265,10 @@ static int prox_capture_sample(struct hid_sensor_hub_device *hsdev,
- {
- 	struct iio_dev *indio_dev = platform_get_drvdata(priv);
- 	struct prox_state *prox_state = iio_priv(indio_dev);
-+	const struct hid_sensor_hub_attribute_info *attr;
- 	int multiplier = 1;
-+	s32 raw_val;
-+	s32 nodata;
- 	int chan;
- 
- 	for (chan = 0; chan < prox_state->num_channels; chan++)
-@@ -196,19 +280,32 @@ static int prox_capture_sample(struct hid_sensor_hub_device *hsdev,
- 	if (usage_id == HID_USAGE_SENSOR_HUMAN_ATTENTION)
- 		multiplier = 100;
- 
-+	attr = &prox_state->prox_attr[chan];
- 	switch (raw_len) {
- 	case 1:
--		prox_state->human_presence[chan] = *(u8 *)raw_data * multiplier;
--		return 0;
-+		raw_val = attr->logical_minimum < 0 ?
-+			  *(s8 *)raw_data : *(u8 *)raw_data;
-+		break;
- 	case 2:
--		prox_state->human_presence[chan] = *(u16 *)raw_data * multiplier;
--		return 0;
-+		raw_val = attr->logical_minimum < 0 ?
-+			  (s16)get_unaligned_le16(raw_data) :
-+			  (u16)get_unaligned_le16(raw_data);
-+		break;
- 	case 4:
--		prox_state->human_presence[chan] = *(u32 *)raw_data * multiplier;
-+		raw_val = (s32)get_unaligned_le32(raw_data);
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	if (!prox_value_in_range(attr, raw_val) &&
-+	    prox_nodataval(attr, &nodata)) {
-+		prox_state->human_presence[chan] = nodata;
- 		return 0;
- 	}
- 
--	return -EINVAL;
-+	prox_state->human_presence[chan] = raw_val * multiplier;
-+	return 0;
- }
- 
- /* Parse report which is specific to an usage id*/
-@@ -235,8 +332,16 @@ static int prox_parse_report(struct platform_device *pdev,
- 		st->scan_mask[0] |= BIT(index);
- 		channels[index] = prox_channels[i];
- 		channels[index].scan_index = index;
-+		if (channels[index].type == IIO_PROXIMITY) {
-+			s32 nodata;
-+
-+			if (prox_nodataval(&st->prox_attr[index], &nodata))
-+				channels[index].ext_info = prox_ext_info;
-+		}
- 		channels[index].scan_type = (struct iio_scan_type) {
--			.format = 's',
-+			.format = st->prox_attr[index].logical_minimum < 0 ?
-+				  IIO_SCAN_FORMAT_SIGNED_INT :
-+				  IIO_SCAN_FORMAT_UNSIGNED_INT,
- 			.realbits = BYTES_TO_BITS(st->prox_attr[index].size),
- 			.storagebits = BITS_PER_TYPE(u32),
- 		};
+   272	
+   273	/*
+   274	 * Note, this helper only returns an error code and takes an argument for
+   275	 * compatibility with the pci_walk_bus() callback prototype. pci_tsm_unbind()
+   276	 * always succeeds.
+   277	 */
+   278	static int __pci_tsm_unbind(struct pci_dev *pdev, void *data)
+   279	{
+   280		struct pci_tdi *tdi;
+   281		struct pci_tsm_pf0 *tsm_pf0;
+   282	
+ > 283		lockdep_assert_held(&pci_tsm_rwsem);
+   284	
+   285		if (!pdev->tsm)
+   286			return 0;
+   287	
+   288		tsm_pf0 = to_pci_tsm_pf0(pdev->tsm);
+   289		guard(mutex)(&tsm_pf0->lock);
+   290	
+   291		tdi = pdev->tsm->tdi;
+   292		if (!tdi)
+   293			return 0;
+   294	
+   295		to_pci_tsm_ops(pdev->tsm)->unbind(tdi);
+   296		pdev->tsm->tdi = NULL;
+   297	
+   298		return 0;
+   299	}
+   300	
+
 -- 
-2.56.1
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
