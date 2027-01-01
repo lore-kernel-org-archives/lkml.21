@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798783970;
-	b=fARVqI+x08VUevWdUPFSEaCx8MXSerDwhnYGTJpuzZvty3y2+/XLEfda4b9Kyllsxr8J
-	 wp7kgQPz+TQMBobmRu6bg16+HeVuD3R3Sg24eBZWkZZsfvm3OFe9yT+ipujjVX55ysHxz
-	 HR0BqRd/imVlKAxgNdmrio402fyFnPFtqzzNSD4hVt1RMDdrMGe4gHnV6lQV3i24fE6o8
-	 ZJgvWzxqLnJwFLL1mR6HmVTkZYJf8egXpoU/O1gQFRRQShcow4lu4WnWx9e0QbplV7Jh6
-	 e72F9bUJjIdwElJfyE67bkBwmbOup6jTIrq/vyi0xZRYTuwf8WNPpUjP5oMvSEUjC3A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798783970;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Y/Dnr4mRXPOcBpWrj96329onOX93D0msd4g+e+GR+9k=;
-	b=uCW3DC0a3zrPZ9Od3HEok6G0LMk6S5CLs2Ctf/SYD/lCv1hwyFJmzDxrubH57eJkK/IG
-	 CzOOpYeV106tZFw5YTxNLhLwmb4zhG+4dIZYF879q+pMyFDoYskv6lU993FeiSG4tLxlI
-	 iEi9Lbo8Q6HqWZGP9zkMemrcOZRxLETyT3oQ8Rg1NaerdoK1ud1wD7kw3BG8JwWPbWJZ2
-	 OfWYsXTX0twT+jpOkpjFmNogeWHTaBEhCpyA5T77OjRVy/fG6mGbyP5UsAG/T6N2Kr5J3
-	 ZdZ67hMbu81XtKaBZMltOvc1xxdsPaF7GmpvqafXRVz061NyEIj5ZQ0K+FIt75iQObw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FoT9RyyR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798784079;
+	b=Ov/d8C30vny4Ew5KwyJSAG+VaPvgeKCFYgHfs9nAiT4j7iYtqTAII8HjPg37byZtnqbp
+	 8cEISyxnkqUsJzKR10c5AjCSkp24+I6bFRNPqoLXET0p08BhRCgCiJ51KKllQOC11LIY/
+	 LaYPZGcVq8Hteu5PzCNASZVWBSBVofcLrf8qwoxRI+fKxZ4w70vwQt1gj8oFhtNH3yUB+
+	 Rofh5mjmaX5RzoCva0IeGkcErKqSFZsUh3BDFEe+Ru0eF6y8UqM2bGM3lQCyzOnKdWcTC
+	 KCdD1hYbRtD1Z+I9zb/gr0yb5Jfgn7XsLV5iUzGEVHlvDaY1tN3vcYpn1OJnBRWjMHg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798784079;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=Ab6nTWYQDhTSkxRPKteHYw+k+4zvpDQo5oUo+idJpTo=;
+	b=4xHuWh61yvsErHU89HET7faaVhkTMia5WzdgdYRIAYdDNKPxzAUqhdEWpj6YTNClFNRI
+	 GrMIWKs212Dvxh0kraNXBz5S6pizT2w2XWrcV7QrZfX3teP5TkSja/NaB1PGOJgClFo3U
+	 2YW0cnFbrtRsiePPYDJnTTWX8PfV0vXevN21L/xat8FS1x/srDriWtj2gaKcH0bCfyRwL
+	 03NZ0FCaej26x1quTJb1dKubFW71P85CdXhPssvBXNmtYxK1UkXDlV1DkVu+e8ezK98Mf
+	 kp2KsuSXgZ2V7lm6UlIO9BqDcNZSQTySWPn9tETeh9caJLLPf7i5dOQQ5Nwb8s59Enw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Muqj+W/9";
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69DD4606A31F;
-	Fri,  1 Jan 2027 06:12:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86898606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 06:14:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86898606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FoT9RyyR
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798783970;
-	b=C+P9XdBClT0JscFtByycbGLN2fqQrSn9HN8pxPAP1P6HHYvc16bNdnaS0w6Ej45KSdR6
-	 HEmfhox0HDNo23schmPBxPaoxm+3hLwpDxBOD44IHkebUaa3ylJ3Gmx+kKGXUmevaCs6l
-	 ajX+uHTiY5FGt9H8CqvxjJsC7Qp/POLuN9+LdXaRHVLTkjNEcAffzw84NtWSqd9nlNP7p
-	 afte0TEC54KvaLZxxvTjDkUr7qlh+grrDQ9qVGArkucUNYk8ZL7IawDqJC2cOnv7HBqcI
-	 /RcmV+QYzb+oSHjQ60q5A88ZIwmHUkhYabQj/DYPijS38ILlp16QnhDv+9rDE6zK6Hg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798783970;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Y/Dnr4mRXPOcBpWrj96329onOX93D0msd4g+e+GR+9k=;
-	b=NKbMusKiCaO8yTQLAA5Wv/3B26pc+DoTKX3Rb4i0RR3ZWI4ieT0g8memMM0X7S1J4TgR
-	 bT63alNmNaUNw9sUMclkuJYRgW+9+/5W6B00W9PWHBHxTFuWHY+Jy0jE1sFGEWZl717C7
-	 vPlrWR9MUk2HlGcj+mT4o0ERq2YZdyILsSZKv3kJaAn9xa4jmZDaDha+fkBDp9Gm41Pgk
-	 38ClfbrFxLebuk68HaMeZdElwurtMrjo+/BfGEoEwFKv2rIyXlk5QqQCIVwmlDI6tNBLT
-	 oLIyHO6DD+IquCu7Z2EuC1dh2f4j+OKoXy39jr8vvBU/HYwXsaQgu5NA0PB7dQ0ppJw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 80E881F000CA;
-	Fri,  1 Jan 2027 06:12:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798783969;
-	bh=Y/Dnr4mRXPOcBpWrj96329onOX93D0msd4g+e+GR+9k=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=FoT9RyyRzJRfZqqlZwF117qWrcwkNtIXWU65Rbscfm7HyVsKRGeDxoUVcV7jaM6C3
-	 Nt0O2CXhFCdfWsY91grPMUh6D4NGycsu6QMkiHOfZ4ftO4h1cfUlTLqpmlj1KgTgb8
-	 Hv/RLIC7bNGtl216v35uaFiapFQ2aXD8RMdDRzMRj3Ip9iH4tvcUYbxrTj+ewwMfT0
-	 Ibl7KoblLRDNb1TQqFWF1HugBtLUKvGvMA67VWfkkdnHe2aEcY3jdUgtMXuuUtHXd/
-	 qFmBCI0I2UfD6K9Y/AeywCTUzmRJEdWKJRuYjT8pCDbVJt72Q6V9ZZ+xHwhYjxT80j
-	 nrmN8iZD2WEVQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CE9B054FDE;
-	Fri,  1 Jan 2027 06:12:48 +0000 (UTC)
-From: Rahul Kumar Rai via B4 Relay <devnull+learn.rahul.rai.gmail.com@kernel.org>
-Date: Fri, 01 Jan 2027 11:42:47 +0530
-Subject: [PATCH] cgroup/dmem: Respect protection if only the root cgroup is
- shared
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Muqj+W/9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798784079; x=1830320079;
+  h=date:from:to:cc:subject:message-id;
+  bh=CMiBnwbRXhHaDzD5QsFK8PPHoiqpAeH06Z9UzW1IsSM=;
+  b=Muqj+W/9RZ8Ye11OXJk6SKkq3CkJtq88kXWhedrzH8jjgAu0CS9i9gpE
+   v8vH9pJKcypJ8PMjHpeWyBxdeRcSm//+FkNUPlnXlwTd74XFSwCeC7pYs
+   VwCusXMZ+OCkrYRudU6dC+v+OlXqFrjqvvbBNoTRU1N6bsX3CkupNZiwb
+   /HwAACAX5y2DYAzenSGJl/HXVLH0HUJFwCcqZgl/Ig9GjKX4qwkYkGfT1
+   26tBnsZysjJyOe26hRBXWB2PQLqK7RlYnwExVjSoux7ICMcreUcinSHtf
+   fWF0scyCBJLB5Yp1yktwVlEYuut5N78W6yor/RNNdrgHX5UGnQik8B2R5
+   g==;
+X-CSE-ConnectionGUID: WkQuquWMS6eP+tL/ql0wMw==
+X-CSE-MsgGUID: s25u0Z5vT0GoSaXBhsNLgg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="2414852"
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="2414852"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 22:14:38 -0800
+X-CSE-ConnectionGUID: R783Jl2XQF+AHtuqoCa+Cw==
+X-CSE-MsgGUID: 09R2YrgqSwm9OLseVwXq8w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="17704355"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by fmviesa002.fm.intel.com with ESMTP; 31 Dec 2026 22:14:36 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjVuL-000000000pT-2czh;
+	Fri, 01 Jan 2027 06:14:33 +0000
+Date: Fri, 01 Jan 2027 07:13:50 +0100
+From: kernel test robot <lkp@intel.com>
+To: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ mptcp@lists.linux.dev, matthieu.baerts@tessares.net,
+ Jakub Kicinski <kuba@kernel.org>, Mat Martineau <martineau@kernel.org>
+Subject: net/mptcp/pm.c:235:1-20: mptcp_pm_addr_send_ack_avoid_list()
+ asserts &msk->pm.lock is held but lacks __must_hold(&msk->pm.lock) or
+ __must_hold_shared(&msk->pm.lock)
+Message-ID: <20270101070437.M7ncKQlv-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,83 +82,76 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-gift-61-0101-113931-v1-1-c70e2a329dc1@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQ5EMBCA4VeROe8kHd0QXkX2YHQwDkiLSBrvr
- svxO/x/hCBeJUCdRfByaNBlTqBPBt3YzoOgumTITV4aMoSD9hsWhA+IbGUJmSourTC7r4NUrl5
- 6PZ9r83sddp6k2/4ruK4bNl9Jk3cAAAA=
-X-Change-ID: 20270101-gift-61-0101-113931-b19b73ebbd4d
-To: Maarten Lankhorst <dev@lankhorst.se>, 
- Maxime Ripard <mripard@kernel.org>, Natalie Vock <nat@pixelcluster.dev>, 
- Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
- =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
-Cc: cgroups@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Rahul Kumar Rai <learn.rahul.rai@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798783967; l=1742;
- i=learn.rahul.rai@gmail.com; s=20260822; h=from:subject:message-id;
- bh=VgAvhbCt+b3tIh6yYz3XoTGk3VSPfkUsbHdz63z6a0U=;
- b=XDsg7+W26UpkJw1uNCw0okynrO5uCesRvz53TASllHAZIYlq649HuEWt04+pX/B/YHttk5kzD
- zyX5hMIcQz7DIMKY8KiVKuyKhSdLoMa55tpwNROArh097SqeFONlHlj
-X-Developer-Key: i=learn.rahul.rai@gmail.com; a=ed25519;
- pk=FKMDyIZj21KmruJbeSaCjxqun1AusvFUl0dM21tRMF4=
-X-Endpoint-Received: by B4 Relay for learn.rahul.rai@gmail.com/20260822
- with auth_id=970
-X-Original-From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
-Reply-To: learn.rahul.rai@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
+commit: fb8d0bccb221080630efcd9660c9f9349e53cc9e mptcp: pm: avoid sending RM_ADDR over same subflow
+date:   10 months ago
+config: m68k-randconfig-r2111-20270101 (https://download.01.org/0day-ci/archive/20270101/20270101070437.M7ncKQlv-lkp@intel.com/config)
+compiler: m68k-linux-gcc (GCC) 13.5.0
 
-dmem_cgroup_state_evict_valuable() ignores dmem.min and dmem.low if the
-limit pool belongs to the root cgroup. Since commit 3d33e9c726d6 ("drm/ttm:
-Use common ancestor of evictor and evictee as limit pool") that is the case
-whenever evictor and evictee are in different top-level cgroups.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: fb8d0bccb221 ("mptcp: pm: avoid sending RM_ADDR over same subflow")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101070437.M7ncKQlv-lkp@intel.com/
 
-On Renoir with 512M of VRAM, a cgroup with dmem.min = 384M uses 307M. After
-a process in another top-level cgroup allocates 409M, it has left:
+cocci warnings: (new ones prefixed by >>)
+   net/mptcp/pm.c:141:1-20: mptcp_lookup_anno_list_by_saddr() asserts &msk->pm.lock is held but lacks __must_hold(&msk->pm.lock) or __must_hold_shared(&msk->pm.lock)
+>> net/mptcp/pm.c:235:1-20: mptcp_pm_addr_send_ack_avoid_list() asserts &msk->pm.lock is held but lacks __must_hold(&msk->pm.lock) or __must_hold_shared(&msk->pm.lock)
+   net/mptcp/pm.c:411:1-20: mptcp_pm_alloc_anno_list() asserts &msk->pm.lock is held but lacks __must_hold(&msk->pm.lock) or __must_hold_shared(&msk->pm.lock); check prototype
+   net/mptcp/pm.c:469:1-20: mptcp_pm_announce_addr() asserts &msk->pm.lock is held but lacks __must_hold(&msk->pm.lock) or __must_hold_shared(&msk->pm.lock); check prototype
 
-  7.0-rc4                     307M
-  v7.4                        0M to 59M (3 runs)
-  v7.4 with this change       307M (livepatch)
+vim +235 net/mptcp/pm.c
 
-Remove the check. The code below it handles the root cgroup as well.
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  227) 
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  228) static void
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  229) mptcp_pm_addr_send_ack_avoid_list(struct mptcp_sock *msk,
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  230) 				  const struct mptcp_rm_list *rm_list)
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  231) {
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  232) 	struct mptcp_subflow_context *subflow, *stale = NULL, *same_id = NULL;
+e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  233) 
+e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  234) 	msk_owned_by_me(msk);
+e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07 @235) 	lockdep_assert_held(&msk->pm.lock);
+e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  236) 
+e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  237) 	if (!mptcp_pm_should_add_signal(msk) &&
+e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  238) 	    !mptcp_pm_should_rm_signal(msk))
+e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  239) 		return;
+e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  240) 
+e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  241) 	mptcp_for_each_subflow(msk, subflow) {
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  242) 		if (!__mptcp_subflow_active(subflow))
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  243) 			continue;
+e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  244) 
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  245) 		if (unlikely(subflow->stale)) {
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  246) 			if (!stale)
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  247) 				stale = subflow;
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  248) 		} else if (unlikely(rm_list &&
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  249) 				    subflow_in_rm_list(subflow, rm_list))) {
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  250) 			if (!same_id)
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  251) 				same_id = subflow;
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  252) 		} else {
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  253) 			goto send_ack;
+e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  254) 		}
+e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  255) 	}
+e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  256) 
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  257) 	if (same_id)
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  258) 		subflow = same_id;
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  259) 	else if (stale)
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  260) 		subflow = stale;
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  261) 	else
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  262) 		return;
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  263) 
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  264) send_ack:
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  265) 	mptcp_pm_send_ack(msk, subflow, false, false);
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  266) }
+fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  267) 
 
-Found, tested and written with the help of Claude Code.
+:::::: The code at line 235 was first introduced by commit
+:::::: e4c28e3d5c09097b5ca7bc5690e01f48adb33811 mptcp: pm: move generic PM helpers to pm.c
 
-Fixes: 3d33e9c726d6 ("drm/ttm: Use common ancestor of evictor and evictee as limit pool")
-Cc: stable@vger.kernel.org # v7.3+
-Signed-off-by: Rahul Kumar Rai <learn.rahul.rai@gmail.com>
----
-Parallel evictions can still overwrite each other's emin and elow. I have a
-separate fix for that. I can also send the test program.
----
- kernel/cgroup/dmem.c | 3 ---
- 1 file changed, 3 deletions(-)
+:::::: TO: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+:::::: CC: Jakub Kicinski <kuba@kernel.org>
 
-diff --git a/kernel/cgroup/dmem.c b/kernel/cgroup/dmem.c
-index d49ed5d4a923..ad143f45da42 100644
---- a/kernel/cgroup/dmem.c
-+++ b/kernel/cgroup/dmem.c
-@@ -365,9 +365,6 @@ bool dmem_cgroup_state_evict_valuable(struct dmem_cgroup_pool_state *limit_pool,
- 		return true;
- 
- 	if (limit_pool) {
--		if (!parent_dmemcs(limit_pool->cs))
--			return true;
--
- 		for (pool = test_pool; pool && limit_pool != pool; pool = pool_parent(pool))
- 			{}
- 
-
----
-base-commit: 956b03b2ecdd6305e204079df5d78236c049da40
-change-id: 20270101-gift-61-0101-113931-b19b73ebbd4d
-
-Best regards,
---  
-Rahul Kumar Rai <learn.rahul.rai@gmail.com>
-
-
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
