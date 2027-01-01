@@ -1,77 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798828134;
-	b=wUBlrdT0YKFKu1bz9jqFHOrDN12/C8+R9nC8+Q4EPa2Wy4fiUMxn1Zlf5FKTjvv3NiS2
-	 4o82TE24QioBg40CfkPsonIhP1JOZda3lp/+Dqc0NpbVXV2xOvDEsC5FaYtjRMA+TTPep
-	 Ezg1l88gH4BYaJGTnRYVVIXCJBoxe0kn8/oIW9E+lCFVhHoQKFOPF1HRpLYBT5gLR1hAq
-	 STf25QCF+XwohUpEHv2e7RhWpU4X1BrGN/xfCs+tC6GQeaCTnkzOP4HaHAbM+wz68mLD5
-	 gVCx/HCnmSLyRsU0qHZ3XJcOlb0cvWfRNJRCTZFO3i9orepks8VcQuMNs7RKh4SuzMg==
+	t=1798828796;
+	b=KS/9nRHydVt20ifEo47UOIXGmLQgr7lpgCEmG4jhWtjAwvxMbusjGFFB3M+RVZ4TAulD
+	 EFrOMp08MxFqhDvqE9Q/rvhDgTvUBeMh5Sn1EFmKhQUJWXAK+lLWP82wMki6ebRcKLvzm
+	 7KKcgUcwkrPkuDpzNwTVj5s7Hw9wscZo05ISPtYI5e1G4Zk1r58BdJtEZxATmj3f6A9xw
+	 u9vXD2kPsoEDkr9S1Oomw9kOnNDfiDKzcO5MrSDmc+a1IoqAWYvKiWEURX8djeCOu7QtX
+	 fzLs9PxXdUbPiQy1BoMlcQYLb2H7UpRsUzCRZfVPLs79E2Gbp/JIQGcgA1PK8mpNv9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798828134;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798828796;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=14q2tQOvFmWrsFfCH7+hxoifxDnpxOo3agaWEFbezCE=;
-	b=UUpEbcrSgCzro8MachiZHo67gA+GFM6JuI5bM9iW9Q8E5rjJDp0/EUzn7quTnVbqIvy4
-	 YGA2C1DbdZrp/baBgZsQKZzXpdWbqljPdiH3iapCpQ3D3G9nc7QKQspouWdTWQPAftNiN
-	 UoKImKjImTBeqVet/0GtrvosU+d9+TeqIxvqW+3w3uiynTxdBgAMPNVUTup8WofLEliYE
-	 qqnPCMSA9j7p9mW+haylu0GdlNo45Tz7J4Yl/70OfxHrKeTc2uNbyrlY/mQK68cKG0MGg
-	 bNwWRx9qp3HpRTLqxRcNSMddrtyvcf2WS6Z4o/KtM28Bl6NlLF0AiTLrzcdNqf1iexA==
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=svGT3+pU19AD2+XpDOyXwvEJ6HqwMyHVuRlu7HLVJes=;
+	b=cvwgE2T6r/Tz9J7M/+yXUPSms9F2SlvbmJFKbWIwOTI7kYxUTnC3U/sgV/vh2v5GcQyb
+	 SwigSChj/Yi6Z+C/4ihApEqa8zVcSsdtaegGzRZk5GkeFJLvrVv9lLjJiJb/BqUbhMl1H
+	 ic4ZTnIrioqS20M6b9qq/tTiPXvQYmWXwpbOjm6keoTKTby7bWnkGG+sx4O8kNQxt0faL
+	 1M8pI2c+GAxBANNohI9YwM9M7kNY927T2ugy7lu8eaXTgNU3Z+K+z1HNeA9iS3J0C9rfe
+	 cjvfXrPXqg4cuJzdaWclUTHonVLNh7PX+lxZaYi9mMCdbeQE1OGnISgq0CntQYRihig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dljVX8rC;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KDua1wCx;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBA0E606A31F
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 18:28:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBA0E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D09B4606A683
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 18:39:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D09B4606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dljVX8rC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KDua1wCx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798828134; x=1830364134;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=FtrpJXCFVPpBVRR9cBEKLI8x+OrtbrqOUuMFrmN8zh4=;
-  b=dljVX8rCrpVn+JFCoftRe2tTBjXwY/OWsneD/EfYfbYXzTfuiy+KkIyo
-   p4GEEq0pAd+FRQPhJVR3ouRE3wh+QQdb+RsB5CmsIzD1/Z6GrRrxbFuQb
-   vzGOZ/d+FXmIEda42iejDXNjmTSaXmN2XWDidAybPG2izNcp7fbzZ9GJz
-   mIMfyus/OT30IWhOAjH2y/Ip4tvR6iOg1gmt+5yYenPa/9XxaReAOUXfz
-   FkUIRLngAnwsTBXy92RkRdzJnjHGC2YzYQHeerTF10fyCaPU1Ol58g1y/
-   k0Saa/0TDoVVDJcLco9mce0UMQpFZRgUfMfPgu+3H+o/CVsPPda1duRL8
-   g==;
-X-CSE-ConnectionGUID: ALtWMgmYTACQ2PjIPQSrGQ==
-X-CSE-MsgGUID: ZcNUeRAnQsWJUj3PcyFQww==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="1335319"
+  t=1798828794; x=1830364794;
+  h=date:from:to:cc:subject:message-id;
+  bh=svGT3+pU19AD2+XpDOyXwvEJ6HqwMyHVuRlu7HLVJes=;
+  b=KDua1wCx/5FckTVGNPmDPU60JuRibUhy6wFuoIYepe8woGsR9QXHXDFz
+   hWGJafbTU8yovPLQ6+t2UK+UNUzkOwAH8vzAEEG9RNyFrlYs10/boUewv
+   24hGV4syfkO7omJgfzM28fgKMcNncMthyhqnqjPlfCnbtLdGapik6Z1PV
+   KV08VvVVDsmTtz3Yv1dBmeKXXVOuJbxYd7JHVKYRkCcNbNAW8tYmUYiY1
+   krIEEx0+qhFBHyBQRtiayOdYEtgoq3f1Wk9+3pl8KNPNiScq/kgFJYou8
+   AFxKodhcObdGG/sSBbrhoop7WSZAG5ioZU34bQXFXZyHeJTTcFlDm6dK0
+   Q==;
+X-CSE-ConnectionGUID: TcuPDE5DTzadvwluURFzgQ==
+X-CSE-MsgGUID: GahNGriHTPWSSISRejRU7w==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7543146"
 X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="1335319"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 10:28:53 -0800
-X-CSE-ConnectionGUID: 6Wz2l0LPQYuItPnu8HV+TA==
-X-CSE-MsgGUID: KAbaIJwySJipfxOBf4HF8g==
+   d="scan'208";a="7543146"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 10:39:54 -0800
+X-CSE-ConnectionGUID: oEXFjPHmRlyKT7xgU9s6lQ==
+X-CSE-MsgGUID: jFA9pdqVRGuVYi2tRm1nyA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="21603027"
+   d="scan'208";a="12659993"
 Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa006.fm.intel.com with ESMTP; 01 Jan 2027 10:28:51 -0800
+  by orviesa010.jf.intel.com with ESMTP; 01 Jan 2027 10:39:52 -0800
 Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xjhMv-00000000107-2Xhb;
-	Fri, 01 Jan 2027 18:28:49 +0000
-Date: Fri, 01 Jan 2027 19:28:26 +0100
+	id 1xjhXZ-0000000010F-30zO;
+	Fri, 01 Jan 2027 18:39:49 +0000
+Date: Fri, 01 Jan 2027 19:38:58 +0100
 From: kernel test robot <lkp@intel.com>
-To: =?utf-8?Q?"Micha=C5=82?= Winiarski" <michal.winiarski@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: drivers/gpu/drm/xe/xe_sriov_packet.c:27:1-20:
- pf_pick_pending() asserts pf_migration_mutex(xe,vfid) is held but lacks
- __must_hold(pf_migration_mutex(xe,vfid)) or
- __must_hold_shared(pf_migration_mutex(xe,vfid))
-Message-ID: <20270101192202.GUeUGZpm-lkp@intel.com>
+To: Yu Kuai <yukuai@fnnas.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Jens Axboe <axboe@kernel.dk>, Nilay Shroff <nilay@linux.ibm.com>,
+ Ming Lei <ming.lei@redhat.com>, Hannes Reinecke <hare@suse.de>
+Subject: block/blk-mq-debugfs.c:615:1-20: debugfs_create_files()
+ asserts &q->debugfs_mutex is held but lacks __must_hold(&q->debugfs_mutex) or
+ __must_hold_shared(&q->debugfs_mutex)
+Message-ID: <20270101193816.EGfgiQFd-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,58 +82,56 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
 head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: 1ed30397c0b92b97381dbd11362fdbbf93e046d2 drm/xe/pf: Add support for encap/decap of bitstream to/from packet
-date:   1 year, 2 months ago
-config: s390-randconfig-r2101-20261230 (https://download.01.org/0day-ci/archive/20270101/20270101192202.GUeUGZpm-lkp@intel.com/config)
+commit: 65d466b6298470ce21ab21ebfdb51309d515737d blk-mq-debugfs: warn about possible deadlock
+date:   11 months ago
+config: arm64-randconfig-r2105-20261230 (https://download.01.org/0day-ci/archive/20270101/20270101193816.EGfgiQFd-lkp@intel.com/config)
 compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 68037a5bb333d0ecb0f62b846df2a4e34bf10160)
 
 If you fix the issue in a separate patch/commit (i.e. not just a new version of
 the same patch/commit), kindly add following tags
-| Fixes: 1ed30397c0b9 ("drm/xe/pf: Add support for encap/decap of bitstream to/from packet")
+| Fixes: 65d466b62984 ("blk-mq-debugfs: warn about possible deadlock")
 | Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101192202.GUeUGZpm-lkp@intel.com/
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101193816.EGfgiQFd-lkp@intel.com/
 
 cocci warnings: (new ones prefixed by >>)
->> drivers/gpu/drm/xe/xe_sriov_packet.c:27:1-20: pf_pick_pending() asserts pf_migration_mutex(xe,vfid) is held but lacks __must_hold(pf_migration_mutex(xe,vfid)) or __must_hold_shared(pf_migration_mutex(xe,vfid))
->> drivers/gpu/drm/xe/xe_sriov_packet.c:37:1-20: pf_pick_descriptor() asserts pf_migration_mutex(xe,vfid) is held but lacks __must_hold(pf_migration_mutex(xe,vfid)) or __must_hold_shared(pf_migration_mutex(xe,vfid))
->> drivers/gpu/drm/xe/xe_sriov_packet.c:46:1-20: pf_pick_trailer() asserts pf_migration_mutex(xe,vfid) is held but lacks __must_hold(pf_migration_mutex(xe,vfid)) or __must_hold_shared(pf_migration_mutex(xe,vfid))
+>> block/blk-mq-debugfs.c:615:1-20: debugfs_create_files() asserts &q->debugfs_mutex is held but lacks __must_hold(&q->debugfs_mutex) or __must_hold_shared(&q->debugfs_mutex)
+   block/blk-mq-debugfs.c:717:1-20: blk_mq_debugfs_register_sched() asserts &q->debugfs_mutex is held but lacks __must_hold(&q->debugfs_mutex) or __must_hold_shared(&q->debugfs_mutex); check prototype
+   block/blk-mq-debugfs.c:736:1-20: blk_mq_debugfs_unregister_sched() asserts &q->debugfs_mutex is held but lacks __must_hold(&q->debugfs_mutex) or __must_hold_shared(&q->debugfs_mutex); check prototype
+   block/blk-mq-debugfs.c:776:1-20: blk_mq_debugfs_register_rq_qos() asserts &q->debugfs_mutex is held but lacks __must_hold(&q->debugfs_mutex) or __must_hold_shared(&q->debugfs_mutex); check prototype
+   block/blk-mq-debugfs.c:793:1-20: blk_mq_debugfs_register_sched_hctx() asserts &q->debugfs_mutex is held but lacks __must_hold(&q->debugfs_mutex) or __must_hold_shared(&q->debugfs_mutex); check prototype
+   block/blk-mq-debugfs.c:814:1-20: blk_mq_debugfs_unregister_sched_hctx() asserts &hctx->queue->debugfs_mutex is held but lacks __must_hold(&hctx->queue->debugfs_mutex) or __must_hold_shared(&hctx->queue->debugfs_mutex); check prototype
 
-vim +27 drivers/gpu/drm/xe/xe_sriov_packet.c
+vim +615 block/blk-mq-debugfs.c
 
-    22	
-    23	static struct xe_sriov_packet **pf_pick_pending(struct xe_device *xe, unsigned int vfid)
-    24	{
-    25		xe_assert(xe, IS_SRIOV_PF(xe));
-    26		xe_assert(xe, vfid <= xe_sriov_pf_get_totalvfs(xe));
-  > 27		lockdep_assert_held(pf_migration_mutex(xe, vfid));
-    28	
-    29		return &xe->sriov.pf.vfs[vfid].migration.pending;
-    30	}
-    31	
-    32	static struct xe_sriov_packet **
-    33	pf_pick_descriptor(struct xe_device *xe, unsigned int vfid)
-    34	{
-    35		xe_assert(xe, IS_SRIOV_PF(xe));
-    36		xe_assert(xe, vfid <= xe_sriov_pf_get_totalvfs(xe));
-  > 37		lockdep_assert_held(pf_migration_mutex(xe, vfid));
-    38	
-    39		return &xe->sriov.pf.vfs[vfid].migration.descriptor;
-    40	}
-    41	
-    42	static struct xe_sriov_packet **pf_pick_trailer(struct xe_device *xe, unsigned int vfid)
-    43	{
-    44		xe_assert(xe, IS_SRIOV_PF(xe));
-    45		xe_assert(xe, vfid <= xe_sriov_pf_get_totalvfs(xe));
-  > 46		lockdep_assert_held(pf_migration_mutex(xe, vfid));
-    47	
-    48		return &xe->sriov.pf.vfs[vfid].migration.trailer;
-    49	}
-    50	
+   610	
+   611	static void debugfs_create_files(struct request_queue *q, struct dentry *parent,
+   612					 void *data,
+   613					 const struct blk_mq_debugfs_attr *attr)
+   614	{
+ > 615		lockdep_assert_held(&q->debugfs_mutex);
+   616		/*
+   617		 * Creating new debugfs entries with queue freezed has the risk of
+   618		 * deadlock.
+   619		 */
+   620		WARN_ON_ONCE(q->mq_freeze_depth != 0);
+   621		/*
+   622		 * debugfs_mutex should not be nested under other locks that can be
+   623		 * grabbed while queue is frozen.
+   624		 */
+   625		lockdep_assert_not_held(&q->elevator_lock);
+   626		lockdep_assert_not_held(&q->rq_qos_mutex);
+   627	
+   628		if (IS_ERR_OR_NULL(parent))
+   629			return;
+   630	
+   631		for (; attr->name; attr++)
+   632			debugfs_create_file_aux(attr->name, attr->mode, parent,
+   633					    (void *)attr, data, &blk_mq_debugfs_fops);
+   634	}
+   635	
 
 -- 
 0-DAY CI Kernel Test Service
