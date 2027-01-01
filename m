@@ -1,61 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798818432;
-	b=FPzA0tZoRY/+fTbZ3GptLCcgGAvpot88O10Nf9CoGRMi2+xxHXe3JalTxjmdMF7DvY26
-	 9sEDhHTYwgiXxvnGY50qCYJUmuEIt38xnkp3u1a4ejxJs8XWg/Pg5mJDa8DU1qJ869IvV
-	 O8WxD8SkENTY0p4qlcyB+3CWRMOCiDWnGgAgnotoz5IemkQHMlNeh+HX3hlHlndVDz3VH
-	 00miKs6gZ5prGKBaAGz7GWQuYz9cJOEznvYxMr0IUwbvwCBRdG4mZpn4KhBmGut76NsLy
-	 91NC0vz+E4nd+7RvN9J2YKCf9blAWsCYdjw54U7tFgZxynl2q0mQQ9FUiMLduZmL6Mw==
+	t=1798818450;
+	b=XVVNNbx5saamD6XkvyTHz/3OhzCT3MKpFO0Y8psWORSSwgnWp97pFTjAU97ZJv3I1c8M
+	 +QtFJ7Sf7LmnS0yO00wo8svKRKASQNHBNe7EB5QULldFkP2ZshqLRRrvJsKY/h0HNEwIG
+	 jhsWde7GQrMaSkRheqSyJo0ucx65/ZqBF3sfg1pOie05AjjkMj4FtUHpADuNLyjk2TkLB
+	 o8lqChGpQDcKpvzwF0yvkk+9xS7SPFihJy0U4OswOdE7V/pY00HjM5J18DOea24+ignJP
+	 tY8/U0gDvvDVcMwFLa3mBEO4vn0Xrmd/ZIVOa6X6F++kzuGU/n5kDBkIPadtZmhX9hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798818432;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ufqC3K5B8adOslpqH5nYQ5DSFpQ0GWVt3OcPMX0oNDA=;
-	b=Ee5fpXRkCrpR/apa4em9HL3U3vTyrFnVWvQ2gURmwt7b6IYAVBTpEYrDSWRNLsT+taGg
-	 lEkl+Fgc20jqCUcgaxbx8fs+MNIKi6/1EzA4KhfFcsemOWVKRbAxIxdEKduMR8eCOGcyE
-	 YsHLhsCssplJBJSWL7PGPJSUm6I8hHfGywyfu85b6k4fUQjyfdwO8RdV6oCzACbhW8qgE
-	 LyMP8UU/Y86cFvq1PL3NSXqyWsierosGEFT34b0s5VIs4eM5kQW/QHxlDbe7gkrjwhu29
-	 6e41Lt57mGGMZXktVsGeMIGSiqxphz24XIGyfq53FPWU+/teXk5PxHRE8bVXbJ1dTBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798818450;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Eii/wbSOuLPJfmXkdcBvKEdSt/Xi6MwBmABaQ/8wUbM=;
+	b=LggxOi/ZLbLDWN3wRGqF9K8xeZqx42NEBjr8WKIDYFLoGnx27baNGGzkWeK573k1U5pY
+	 Su+8SQIioQuY1cRefRfkhCkuBMwXm6Zyicc49Un4XNIe/RsA0K8aBa4hKiHZb2X9tL0mJ
+	 wctSgoWPYARGPLMuCVu8PGwh97Z7W6bV8WEp2Bw4Ft0+VIu+LP24RCr59s4Cb9CydSc0m
+	 9oszHuWShzoyJv+kkJ3RgrsiY0MvgeiK8wd69PHYfZSBXeVOeuhrvYavxUZ/He4HHUfSD
+	 c9DR9W3vqYQ7RBPp9wC+9M7vqFJV+swNbogtg8ld2twwA5hnzbVqC1Siv6LRM45k1cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JlMc8AkC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EC4C606A31F;
-	Fri,  1 Jan 2027 15:47:11 +0000 (UTC)
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=NFh4ac2m;
+	arc=none smtp.remote-ip=52.187.6.220
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2F650606A31F;
+	Fri,  1 Jan 2027 15:47:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F650606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JlMc8AkC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C8E31F000C4;
-	Fri,  1 Jan 2027 15:47:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798818431;
-	bh=ufqC3K5B8adOslpqH5nYQ5DSFpQ0GWVt3OcPMX0oNDA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=JlMc8AkCIDbP1Wd0v4JVIZgcPU+bTVdYgUj3+R/Rvb2PSA3b6ieSg7jYQ0P2+kODL
-	 j7eGaZ3MtUsgGZSkCsKV8OSwt6f9lmaqiZDBenHQ4hCsa9NjZzS94CnRtyDo9B+W24
-	 s6Q9F57MjMhls8YMe2PtV4EhvpWtCZ5Z7ixxeRle6LANOdNGCAan8K7eGySgztf1KG
-	 dzEl4fJUn5uVr22H90medG64LXtLcRFxsNkPKhfoOZdZRj0pA0+r9KeO7JSZ/xHErL
-	 iXowhjbhW41aYxAth6nFfIzYByQCeYGZEHtDyGsCkOYGy0Ewdwk7+iLR2sdRj1H7AD
-	 cmSD/0Ag7pG3g==
-Date: Fri, 1 Jan 2027 15:47:00 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Bruce Tsao via B4 Relay <devnull+bruce.tsao.analog.com@kernel.org>
-Cc: bruce.tsao@analog.com, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>,
- Michael Hennerich <Michael.Hennerich@analog.com>, David Lechner
- <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
- linux@analog.com, linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 9/9] iio: dac: ad5758: add support for AD5413
-Message-ID: <20270101154700.58ffe425@jic23-hlaptop>
-In-Reply-To: <20261231-ad5413-upstream-v3-9-cdb880ce3280@analog.com>
-References: <20261231-ad5413-upstream-v3-0-cdb880ce3280@analog.com>
-	<20261231-ad5413-upstream-v3-9-cdb880ce3280@analog.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=NFh4ac2m
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=Eii/w
+	bSOuLPJfmXkdcBvKEdSt/Xi6MwBmABaQ/8wUbM=; b=NFh4ac2mRpcpwuOq397Gv
+	Has+Xy2CDMBgUtJRRWzvRFSArSib/we4BiQGqwpDGI4a7qEM0ZZZ9+iwO+kBMNpV
+	lLGBtzVX6HnG2b72SV8xFRKcpQnJJtIeLTiXTzO6FbB1kf1vF3hXn2dvBW0yO2bN
+	zvC69J+5d20LiDyQ0B4waM=
+Received: from localhost.localdomain (unknown [59.66.217.214])
+	by web1 (Coremail) with UTF8SMTPA id yAQGZQB3_7qMyjdr8GxkAA--.63210S2;
+	Fri, 01 Jan 2027 23:47:24 +0800 (CST)
+From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
+To: Valentina Manea <valentina.manea.m@gmail.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Hongren Zheng <i@zenithal.me>,
+	Niels Dossche <dossche.niels@gmail.com>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] usbip: stub: fix device lock deadlock in tweak_set_configuration_cmd()
+Date: Fri,  1 Jan 2027 23:47:20 +0800
+Message-ID: <20270101154720.5889-1-wang-p23@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,84 +61,133 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:yAQGZQB3_7qMyjdr8GxkAA--.63210S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxZF1ktF4kJFy5XFy3tF13urg_yoWrCFyxpa
+	9rXFWYyryUXF1Y9r4kJFW8Gw18Zws2k3yfAry7K347CrsxA3yvyFy8tw1Sqr4xurZ7J3yU
+	WrWvgan8u34Uu3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU92b7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28I
+	cVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx
+	0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCY
+	1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_XrWl42xK82IYc2Ij64vIr41l4I8I3I0E4I
+	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
+	WwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
+	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYx
+	BIdaVFxhVjvjDU0xZFpf9x07jcJ5rUUUUU=
+X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAgITCWs21LB0lwABsB
 
-On Thu, 31 Dec 2026 22:45:45 +0800
-Bruce Tsao via B4 Relay <devnull+bruce.tsao.analog.com@kernel.org> wrote:
+tweak_set_configuration_cmd() runs in the stub_rx kthread and acquires
+sdev->udev's device lock unconditionally via usb_lock_device(). When the
+exported USB device is disconnected or unbound from usbip-host, the
+driver core invokes usb_unbind_device() -> stub_disconnect() while
+holding udev->dev.mutex (usb_lock_device(udev)), creating a three-thread
+deadlock:
 
-> From: Bruce Tsao <bruce.tsao@analog.com>
-> 
-> The AD5413 is a single-channel, 14-bit current and voltage output DAC
-> with the register map and the SPI protocol of the AD5758. The
-> differences handled here:
-> 
-> - 14-bit resolution; the DAC code is left-justified in the 16-bit
->   register field.
-> - No dc-to-dc converter. The output function is selected with
->   adi,ch-func and each function has one range, +/-10.5 V or 0 mA to
->   24 mA.
-> - The SPI CRC is enabled after reset and is kept enabled, so every
->   frame carries a CRC-8. The AD5758 keeps the CRC disabled as before.
-> - The reset line is handled through the reset controller framework,
->   with the software reset as fallback. The reset control is requested
->   before the supplies are enabled, so that a probe deferral does not
->   switch the supplies on and off.
-> - The DAC input register is written before the output is enabled, with
->   the code for 0 V or 0 mA. The data sheet asks for this write in the
->   power-up sequence; without it the output on the evaluation board was
->   -10.69 V or 25.72 mA until the first write from user space. The slew
->   rate control is enabled after this write. The data sheet lists the
->   slew rate in the step before it; in that order the write itself is
->   slewed, and with adi,slew-time-us set the output went to -10.4 V at
->   probe and took half the slew time to reach 0 V on the evaluation
->   board. The AD5758 sequence is not changed.
-> 
-> The parsing of adi,slew-time-us moves into a helper, as the property
-> applies to both devices. The helper now fails the probe when the
-> property is present but cannot be read, instead of silently using the
-> default. This also applies to the AD5758.
-> 
-> The slew rate step of the AD5413 counts LSBs of the 16-bit register,
-> as on the AD5758, so the full scale used for the slew time is the same
-> for both devices. Measured on the evaluation board: with 16 s
-> requested, half the range takes 8 s.
-> 
-> A failing ad5758_init() is now reported with dev_err_probe(), so that a
-> probe deferral is not logged as an error.
-> 
-> Signed-off-by: Bruce Tsao <bruce.tsao@analog.com>
+  stub_disconnect() [holds udev->dev.mutex]
+    -> shutdown_busid()
+      -> usbip_event_add(&sdev->ud, SDEV_EVENT_REMOVED)
+      -> usbip_stop_eh(&sdev->ud) [waits on ud->eh_waitq]
 
-There is one new (I think) sashiko comment that I'll be looking for
-a response to.
+  event_handler() [on usbip_event workqueue]
+    -> stub_shutdown_connection()
+      -> kthread_stop_put(ud->tcp_rx) [waits for stub_rx exit]
 
-One trivial thing below.  I guess I don't mind that much about
-that given it's just 1 case of it, but generally all cleaning up like
-that should be in different patches to adding new stuff.
+  stub_rx_loop() [ud->tcp_rx]
+    -> stub_recv_cmd_submit()
+      -> tweak_special_requests()
+        -> tweak_set_configuration_cmd()
+          -> usb_lock_device(sdev->udev) [blocks on udev->dev.mutex]
 
-> diff --git a/drivers/iio/dac/ad5758.c b/drivers/iio/dac/ad5758.c
-> index 7fb416f2875e..207b7d625d7d 100644
-> --- a/drivers/iio/dac/ad5758.c
-> +++ b/drivers/iio/dac/ad5758.c
+Replace usb_lock_device() with usb_lock_device_for_reset(sdev->udev,
+NULL), matching tweak_reset_device_cmd() and stub_device_reset().
+Because usb_lock_device_for_reset() polls usb_trylock_device() with
+disconnect/suspend checks and a bounded timeout, stub_rx breaks out with
+-ENODEV, -EBUSY, or -EHOSTUNREACH instead of blocking teardown.
 
+Propagate negative errors from tweak_special_requests() for
+SET_CONFIGURATION requests (both lock-acquisition failures and
+usb_set_configuration() failures after locking) and complete the URB via
+stub_complete() with that error status instead of returning 0 (not
+tweaked); otherwise errors would fall through to usb_submit_urb() and
+send a raw unlocked USB_REQ_SET_CONFIGURATION transfer directly to the
+device.
 
+A static concurrency/deadlock analysis tool flagged this issue. I
+confirmed the locking dependency by inspecting the code.
 
-> @@ -934,10 +1069,8 @@ static int ad5758_probe(struct spi_device *spi)
->  		DO_ONCE_SLEEPABLE(crc8_populate_msb, ad5758_crc8_table, 0x07);
->  
->  	ret = ad5758_init(st);
-> -	if (ret < 0) {
-> -		dev_err(&spi->dev, "AD5758 init failed\n");
-> -		return ret;
-> -	}
-> +	if (ret < 0)
-> +		return dev_err_probe(&spi->dev, ret, "AD5758 init failed\n");
+Fixes: d088fabace2c ("usb: usbip: add missing device lock on tweak configuration cmd")
+Signed-off-by: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
+---
+An out-of-tree module reproduced the three-task hang in a 5-vCPU SMP
+QEMU VM by feeding a SET_CONFIGURATION submit PDU to stub_rx_loop()
+while invoking stub_disconnect() under usb_lock_device(). With the fix
+applied, error propagation (-ENODEV / -EBUSY) and disconnection
+completed cleanly without hangs or warnings. No physical USB hardware
+was tested.
 
-That's not related to the new device being added so precursor patch preferred.
+ drivers/usb/usbip/stub_rx.c | 22 ++++++++++++++--------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
->  
->  	return devm_iio_device_register(&st->spi->dev, indio_dev);
->  }
-> @@ -949,13 +1082,33 @@ static const struct ad5758_chip_info ad5758_chip_info = {
->  	.has_crc = false,
->  };
+diff --git a/drivers/usb/usbip/stub_rx.c b/drivers/usb/usbip/stub_rx.c
+index 0ccc05b76c5a..e1dd4d0f8cad 100644
+--- a/drivers/usb/usbip/stub_rx.c
++++ b/drivers/usb/usbip/stub_rx.c
+@@ -138,9 +138,11 @@ static int tweak_set_configuration_cmd(struct urb *urb)
+ 	req = (struct usb_ctrlrequest *) urb->setup_packet;
+ 	config = le16_to_cpu(req->wValue);
+ 
+-	usb_lock_device(sdev->udev);
+-	err = usb_set_configuration(sdev->udev, config);
+-	usb_unlock_device(sdev->udev);
++	err = usb_lock_device_for_reset(sdev->udev, NULL);
++	if (!err) {
++		err = usb_set_configuration(sdev->udev, config);
++		usb_unlock_device(sdev->udev);
++	}
+ 	if (err && err != -ENODEV)
+ 		dev_err(&sdev->udev->dev, "can't set config #%d, error %d\n",
+ 			config, err);
+@@ -168,7 +170,8 @@ static int tweak_reset_device_cmd(struct urb *urb)
+ 
+ /*
+  * clear_halt, set_interface, and set_configuration require special tricks.
+- * Returns 1 if request was tweaked, 0 otherwise.
++ * Returns 1 if request was tweaked, < 0 on set_configuration error, or 0
++ * otherwise.
+  */
+ static int tweak_special_requests(struct urb *urb)
+ {
+@@ -199,6 +202,9 @@ static int tweak_special_requests(struct urb *urb)
+ 		return 0;
+ 	}
+ 
++	if (err < 0 && is_set_configuration_cmd(urb))
++		return err;
++
+ 	return !err;
+ }
+ 
+@@ -626,11 +632,11 @@ static void stub_recv_cmd_submit(struct stub_device *sdev,
+ 			}
+ 		} else {
+ 			/*
+-			 * An identical URB was already submitted in
+-			 * tweak_special_requests(). Skip submitting this URB to not
+-			 * duplicate the request.
++			 * The request was already handled or failed in
++			 * tweak_special_requests(). Skip submitting this URB
++			 * and complete it with the resulting status.
+ 			 */
+-			priv->urbs[i]->status = 0;
++			priv->urbs[i]->status = is_tweaked < 0 ? is_tweaked : 0;
+ 			stub_complete(priv->urbs[i]);
+ 		}
+ 	}
+-- 
+2.25.1
+
