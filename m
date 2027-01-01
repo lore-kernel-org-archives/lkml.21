@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798796075;
-	b=2yeUtYyXTSSlpuoka2HvFnpXzY6lYXA5QcR01iw8IOJ7R3IIpCJU07Hk/6kU/4YZvylU
-	 6bkI46Ct4mbKy+1CouCD5+pe5e2xBS8IiuRzgHxuDANml0BCzL55KG46mZ3dhQvWXZ5Ew
-	 WAgCOxkzse1WY5tR3jhIvc+w4W4vRhHyppTZwVS6RtcUa1rofAgpooYMHe8jbuHLPyxzy
-	 79JkgYxYJdvC+uaieV2Pnu94RSKCQm5ae5rLFUCYskcQXnYXpONOd1pU9i6JBNK5t+nrP
-	 obhHtHSje6YTGZCTjky3IDJrwWZlzuzD2Mi6huCO2qWNiC4t4IFR+TN+sTuTqRGUhlA==
+	t=1798796078;
+	b=GysJrkbPgDbplATDQGZ185lCCqnZDcuBFa4CzYym60BlbO/ogQ3AGEE/jm9Vg98rIStu
+	 ZZdWu4xjblYhNs9uOR62yCiMlDybAwC/kd149gnCL7yheVoOfAjl2j13AMGmQuUlTuBLF
+	 VrdSbpSCoA+hrnK72r3excgniW7PKEFXQvcP1qYIrdB9kpLtcj6Jv4fNiY3+eTuZd7dze
+	 aO+7nj6Vp4Mo2IBZTfig6pBjPAYHKdJf/ny8PHNzJo/2Rz3w1NB32yS0SKDbARKOzPcoJ
+	 QhmVP3Ba63M4jL/YFly6YkT50PDlflOOr2RGSIPwcLizLoKE1HSkAaQNu/cFzd4RBHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798796075;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798796078;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=J3DkZwboIsFsSNygzG6sO9GZqHQc1qqOXc2esJ4mG1Q=;
-	b=dXx84Q47NznulG/6OLDaAhnIiWaRxIEsJmM0r2vVBWlwxCc1NwZpl9ZBaZtIZppJmwRm
-	 /2dbPCAbrjjx+e6NL8i4cQuf2xPmhWTPTfN4p00k3DZwKKXM0hd7E4GVASx6RtsNYfwC5
-	 0a6Qqfli3nBuRNQxwBCijQJxwfwsVqSPbrFcRZTGp3ufCa36CF7EZEXp7DpnxixtE8AIt
-	 TJBvUmDICfDlYFIoXxcTbxdgQKYkyE+fDHgvAhiV+pRmxRANX/zda4jGSaqF+5eBz+oZf
-	 zDlAotA+O9btfZ3BX0r1n9pMq9skVi9cb9dUZ6UrO1U7JwO4cDA+As5FNEFlQgioxWg==
+	bh=V7iEe61UDryFIE1JNxsr5Uo2KRxmCMWloJjWH+/ELn4=;
+	b=M3wif1IOzDf478G3lhKIhi9ozuHQnXFK7VJ/D59Na72maFdaxuatLfrFRxboDzLqpV+U
+	 7RgB7zx6nSo4YhY7oLWyJ1aDp7rXjocGOK2n386MTwUeWtUMJsZ/uBODoQ0ctilqbfOIa
+	 0qBIUf6a0tGVUJ+jB4s3ZFg6C3KEJmn2MU/ooYQ55BAqGFIW85wLR6fuiUbbJGYygSw8Y
+	 K3SEpqnrgGh+cJ7IDlhuAjyAMZpG9aDS0LqnLodL4xrvZz3SQv7X42Uvc221yo+k/KuJP
+	 /YUL8PLM9LRRETfy4aF1SdWYoAUwU1LpFCfTRtWQP3o0MGVErIn76BpUVEdQBFezvdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="agrV3Z/H";
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d7AZA870;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64480606A689
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 09:34:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64480606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E3B7606A690
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 09:34:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E3B7606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=agrV3Z/H
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38aa42d64daso14513873eec.0
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 01:34:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d7AZA870
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38abd922fc3so13851456eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 01:34:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798796073; x=1799400873; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798796077; x=1799400877; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=J3DkZwboIsFsSNygzG6sO9GZqHQc1qqOXc2esJ4mG1Q=;
-        b=agrV3Z/H3i/EUI88ef1msZMbZy3FGFq0zpLenXqD8YnZxK1vPNst1Y8PlnDpZxzBAo
-         FGUct2+1UzAg2iAVhaaurBSr96J3v4zRdtSzXGAMpEL3T5o1tL3/AvRAxmTUMW57cr+m
-         eKbhJOPfvVR5vN65Z8rCjIAdv0oBgWqITQZrZqupgIG/WVdjaphVDC8mDgphsuryema1
-         NdRnD6+1T3QSmc4008+ozkhC/j4R4jKlQqSSSlGBmTnRsmLveCHSAyo1/CRZG03eP8RC
-         iOONHvSYREUBauT2mxOmEEDE3BZI3ybHaCHChY8rO1aFAYgZObdNUw2uDhNUa1Y/bOyO
-         fwvA==
+        bh=V7iEe61UDryFIE1JNxsr5Uo2KRxmCMWloJjWH+/ELn4=;
+        b=d7AZA870+vypmOFMxCMfiiUNT5YmY60KT49vT+IDsrLeqXkRJj2VwGp0WE4guZ4Esm
+         owqW1CzRIHUeVxwx8nLC4Qbsp8IHNjQMBKeeu2vy8Rm92Pbg8DDMgwW0792l8Emv/asZ
+         /iJtHSgDgknfEM3wLCIXPBZp654qwQRFek1WH8JOjtJFSyFPg74GseNYerwSube/aZj1
+         onG2yfhMCV97AZT7mtB8TwUkEMC8m28Wsge0A+UGsLK5upgjxr/h5AIPRZTJlPoEY3nC
+         Z7aDGbPzFuR6IwXkgxMTFpgy9ZWnGat3djeXPGvSIi6RWDSnK/qedxErYuNME9A+kx3B
+         kKaA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798796073; x=1799400873;
+        d=1e100.net; s=20260707; t=1798796077; x=1799400877;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=J3DkZwboIsFsSNygzG6sO9GZqHQc1qqOXc2esJ4mG1Q=;
-        b=xXCXVCS7b7VDhYl4SAGIXH2ppAsdDTZ7pjDmN3ebxG2aF0UohEZT43L9DmuozdrHjE
-         FDj33VIcZQ0HOKnX+5h/b7a6wiuqSW69jhKWPrQ2MLPPdl3WTxDyq4G0QH6DrI0lj/bz
-         l4yFRTHfz//isU05BH7cwibbywxM6QKoyZLKGyex8wQDXyJLYmosps++Mj3Zk7f7OHyG
-         4Nk0Gz4SOYoyTXDueLExpEpoid4vjk75cTenK7wBC/eXPDM0aVKqosZzd9t+BC+uExkB
-         e5HPdUVUUYZYMR9X5re/nupsYtA2sIcgbLncPUmvzDh31l2qCCTEaiu1AhGYVaxAph49
-         yTDQ==
-X-Forwarded-Encrypted: i=1; AL+hErEQHp0sX+XxPiiTVuQNElWDlWrdmJIFSW39ktcIYBnRr1aI2XuwhpFW0JrYLACSupg/I6lQwOFQs/uD65w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHLQ69msemI8N8P3tAyRMGrlEyvmoQJRHUrcqTgmsSl0mCcLzMJ
-	HZbCNprhIKLl3Ih4OOWyhlEdUrsVBX5fAPwZYMo/bSnSule1BN0OENnR
-X-Gm-Gg: AZFdTZfhYYF6qRtzy9ZWgPIaQHr/FcDLjTu52vK4hHTj+hUknv3fqsNR6s77/q6xS/8
-	CLTHXYL4VxuGOWMOrjimObKYC6rkOe35Ib97whQTv1zE08/ktZ3uVPfnXFJ2oWK82kyw7kvmdw7
-	vO1JE8jkzOFU/9gq7rmTJynVKw87i3de1Iv/MzDjgo8puga2R9/3j+tMVbmvVeLr4AhDAniw5LV
-	bzhYldVwW7e3DtPr4ixFHHxDirUVguRUJwP6+XoN0x4s+3xQ5Q2ti9bHk5Fve2hCOIG7WcV5HD1
-	oqJ1MQcAxkssebVHz8MF9S4B0k6hbtHwpCpXagPy0hoagpkygJ/hmbuRkuEYtjBiAj9+41YOim/
-	CKKMKlFYztW9jDCYxbaJ9VC01LX0JJtW/5bu5cQMiJ8Ijz9n33lNvBXCpV6r9iTpbVN3k+AQF7t
-	HYcTFstQ7Sefon9uV7mi8bDxhP4GvNiJNYC43BWPjaYMT3NtdgavS4lE/uvAcXULTnFVVjceltM
-	RZP7+agIN+Sxx9YPd//65ZDoL9Z5clrKXF7fkeT3GJ/GJVA/QL2BEoa1w2nLwOJyKGfMHonPEn1
-	AeL39hH2VUXQE+86mdUH47EOjjtIk4F2JQYKT8aF4aa6Mg==
-X-Received: by 2002:a05:7300:7486:b0:386:a8de:2bfc with SMTP id 5a478bee46e88-38b182d1fc9mr44880603eec.6.1798796073346;
-        Fri, 01 Jan 2027 01:34:33 -0800 (PST)
+        bh=V7iEe61UDryFIE1JNxsr5Uo2KRxmCMWloJjWH+/ELn4=;
+        b=u0mGBzXxmpP7AZxs0Vnyfr6SJpdZp/DCCNlESvCMYG6QQY8d62kmlVkYZT2a2HhXQo
+         iCwdyoTcnC1shjmO0FuhsaJ5tyP4NYNMdhJu1hJ9QJ9IqeULWWd2CZUfKhgH2lq0yOGJ
+         DR9E4RwY8koWNOrbmOJLiIUiCiiRgnvRd4eLYzl/NmQpx+XUg+doWJKfgIszOFASUCBJ
+         KbJDDNCwFpEVeuhg0+hvDZ9RApReHoyAGzDDxVZlzetFnGan/XTROsDJNRL/mNMGmAyY
+         OxcSkoXZqjxDlNbmtHll/Tw1Fp/+uaqBu9TWlqme1pzikUP21h7FW7UMMsgOJO3StNrb
+         gVLw==
+X-Forwarded-Encrypted: i=1; AL+hErF00NVyj4sANcC+RoGUndS1A0FYDVqeZIUPoppvhYqI8k9yO0Glpfp+41kt3QKwzZyu7KcjgdZ6nK69SdM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE5Zy/EliVkPIh9liuqPfvxQ98toYfFeiPBRIzK/X9vYtpA3Sci
+	pSA4EGWJLc6K8pNuCVsYylrED2hncgR+O5HCF2+VI5acM07PbE2bwHtp
+X-Gm-Gg: AZFdTZfn1g0zn7YN5oOkIYxejo6aMM9plTDf1xIxfBk2/AtzxE2ympVH4+uSDuH9s7b
+	yg84yJrFKwq4aA3ZAo6QbF7K/0atxAGuIRClf8aSOqwN0+nKItPCJlbwd/lBYMVwj6pQ3j5y79t
+	aHQirYIgOh0MVLuAXEcDF4NwE+gQgBulF6pBmwPPZOO0YTCkIc2WxkS6DJsxoPmoLLnRWC4nE4U
+	5ciIpsHaqYFxezhu9WewYERA88rFOd++EFhm9L6qNgaYypXmDhg9n8ltFwChNAlCxSqrmK1McfA
+	bJLiJSdYQCNe61wmm7OeTRe5DWQ15yenQRsHtN9b5l4uX4Dm+HjZNlRk3oVSDdVZ0uYiv/f5Mde
+	nXCviQn3+ENHbkoSwUJThNKE+HxUQUb/IQNQR23ErThhUHOy6uIoC1wNGNGc0bQVnfK8qkq/3h9
+	CUYn5FXroY9PWS8kufbRDMMQYE3QMtEiBZcfRqU7UrFYO5UjhYQohe1dEiwBhYiB2fo0ZSwLZXZ
+	ZSdZpTv4aRQPpQoeaASKeJ1l3Ew4T96PcETUKKra5BTpde9ZkOKldgc0fv6yFbPHE7mXHX3SPFv
+	H5s8GJ1hXGHxQPq1lkx6vmap+4eUuoMrNdf3y4CMZUTtUw==
+X-Received: by 2002:a05:7301:1691:b0:384:3123:a0cb with SMTP id 5a478bee46e88-38b278ff3camr46139997eec.27.1798796077129;
+        Fri, 01 Jan 2027 01:34:37 -0800 (PST)
 Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm81897232eec.8.2027.01.01.01.34.29
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm81897232eec.8.2027.01.01.01.34.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 01:34:33 -0800 (PST)
+        Fri, 01 Jan 2027 01:34:36 -0800 (PST)
 From: Cong Nguyen <congnt264@gmail.com>
 To: Masami Hiramatsu <mhiramat@kernel.org>,
 	Steven Rostedt <rostedt@goodmis.org>
@@ -89,9 +89,9 @@ Cc: Seokwoo Chung <seokwoo.chung130@gmail.com>,
 	linux-doc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 1/5] fprobe: Support comma-separated filters in register_fprobe()
-Date: Fri,  1 Jan 2027 16:34:18 +0700
-Message-Id: <20270101093422.1854878-2-congnt264@gmail.com>
+Subject: [PATCH v7 2/5] selftests/ftrace: Loosen fprobe README requires checks
+Date: Fri,  1 Jan 2027 16:34:19 +0700
+Message-Id: <20270101093422.1854878-3-congnt264@gmail.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20270101093422.1854878-1-congnt264@gmail.com>
 References: <20270101093422.1854878-1-congnt264@gmail.com>
@@ -106,69 +106,145 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: "Seokwoo Chung (Ryan)" <seokwoo.chung130@gmail.com>
+Existing fprobe selftests check tracefs README for the exact string
+"f[:[<group>/][<event>]] <func-name>[%return] [<args>]", which causes
+them to report UNSUPPORTED once the README documents ":entry|:exit"
+instead of "%return".
 
-register_fprobe() passes its filter and notfilter strings directly to
-glob_match(), which only understands shell-style globs (*, ?, [...]).
-Comma-separated symbol lists such as "vfs_read,vfs_open" never match
-any symbol because no kernel symbol contains a comma.
+Match "f[:[<group>/][<event>]] <func-name>" instead, consistent with
+fprobe_entry_arg.tc, so existing tests remain supported across the
+README update.
 
-Add glob_match_comma_list() that splits the filter on commas and
-checks each entry individually with glob_match(). The existing
-single-pattern fast path is preserved (no commas means the loop
-executes exactly once).
-
-Signed-off-by: Seokwoo Chung (Ryan) <seokwoo.chung130@gmail.com>
 Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 ---
- kernel/trace/fprobe.c | 30 ++++++++++++++++++++++++++++--
- 1 file changed, 28 insertions(+), 2 deletions(-)
+ .../selftests/ftrace/test.d/dynevent/add_remove_btfarg.tc       | 2 +-
+ .../selftests/ftrace/test.d/dynevent/add_remove_fprobe.tc       | 2 +-
+ .../ftrace/test.d/dynevent/add_remove_fprobe_module.tc          | 2 +-
+ .../ftrace/test.d/dynevent/add_remove_fprobe_repeat.tc          | 2 +-
+ .../ftrace/test.d/dynevent/add_remove_multiple_fprobe.tc        | 2 +-
+ .../selftests/ftrace/test.d/dynevent/btf_typecast_accepted.tc   | 2 +-
+ .../selftests/ftrace/test.d/dynevent/dynevent_limitations.tc    | 2 +-
+ .../testing/selftests/ftrace/test.d/dynevent/fprobe_args_vfs.tc | 2 +-
+ .../selftests/ftrace/test.d/dynevent/fprobe_syntax_errors.tc    | 2 +-
+ 9 files changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
-index 7b34a0fc8e6c..b2c039ef8b7e 100644
---- a/kernel/trace/fprobe.c
-+++ b/kernel/trace/fprobe.c
-@@ -816,12 +816,38 @@ struct filter_match_data {
- 	struct module **mods;
- };
+diff --git a/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_btfarg.tc b/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_btfarg.tc
+index c0cdad4c400e..30bcd1ab8473 100644
+--- a/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_btfarg.tc
++++ b/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_btfarg.tc
+@@ -10,7 +10,7 @@ FIELDS=
+ if grep -qF "p[:[<group>/][<event>]] <place> [<args>]" README ; then
+   KPROBES=yes
+ fi
+-if grep -qF "f[:[<group>/][<event>]] <func-name>[%return] [<args>]" README ; then
++if grep -qF "f[:[<group>/][<event>]] <func-name>" README ; then
+   FPROBES=yes
+ fi
+ if grep -qF "<argname>[->field[->field|.field...]]" README ; then
+diff --git a/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_fprobe.tc b/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_fprobe.tc
+index 47067a5e3cb0..bed943fe337f 100644
+--- a/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_fprobe.tc
++++ b/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_fprobe.tc
+@@ -1,7 +1,7 @@
+ #!/bin/sh
+ # SPDX-License-Identifier: GPL-2.0
+ # description: Generic dynamic event - add/remove fprobe events
+-# requires: dynamic_events "f[:[<group>/][<event>]] <func-name>[%return] [<args>]":README
++# requires: dynamic_events "f[:[<group>/][<event>]] <func-name>":README
  
-+/*
-+ * Check if @name matches any comma-separated glob pattern in @list.
-+ * If @list contains no commas, this is equivalent to glob_match().
-+ */
-+static bool glob_match_comma_list(const char *list, const char *name)
-+{
-+	const char *cur = list;
-+
-+	while (*cur) {
-+		const char *sep = strchr(cur, ',');
-+		size_t len = sep ? (size_t)(sep - cur) : strlen(cur);
-+		char pat[KSYM_NAME_LEN];
-+
-+		if (len > 0 && len < KSYM_NAME_LEN) {
-+			memcpy(pat, cur, len);
-+			pat[len] = '\0';
-+			if (glob_match(pat, name))
-+				return true;
-+		}
-+		if (!sep)
-+			break;
-+		cur = sep + 1;
-+	}
-+	return false;
-+}
-+
- static int filter_match_callback(void *data, const char *name, unsigned long addr)
- {
- 	struct filter_match_data *match = data;
+ echo 0 > events/enable
+ echo > dynamic_events
+diff --git a/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_fprobe_module.tc b/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_fprobe_module.tc
+index 89660a9adf44..e6acedddb032 100644
+--- a/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_fprobe_module.tc
++++ b/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_fprobe_module.tc
+@@ -1,7 +1,7 @@
+ #!/bin/sh
+ # SPDX-License-Identifier: GPL-2.0
+ # description: Generic dynamic event - add/remove fprobe events on module
+-# requires: dynamic_events "f[:[<group>/][<event>]] <func-name>[%return] [<args>]":README enabled_functions
++# requires: dynamic_events "f[:[<group>/][<event>]] <func-name>":README enabled_functions
  
--	if (!glob_match(match->filter, name) ||
--	    (match->notfilter && glob_match(match->notfilter, name)))
-+	if (!glob_match_comma_list(match->filter, name) ||
-+	    (match->notfilter && glob_match_comma_list(match->notfilter, name)))
- 		return 0;
+ rmmod trace-events-sample ||:
+ if ! modprobe trace-events-sample ; then
+diff --git a/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_fprobe_repeat.tc b/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_fprobe_repeat.tc
+index b4ad09237e2a..a5f63c22588a 100644
+--- a/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_fprobe_repeat.tc
++++ b/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_fprobe_repeat.tc
+@@ -1,7 +1,7 @@
+ #!/bin/sh
+ # SPDX-License-Identifier: GPL-2.0
+ # description: Generic dynamic event - Repeating add/remove fprobe events
+-# requires: dynamic_events "f[:[<group>/][<event>]] <func-name>[%return] [<args>]":README
++# requires: dynamic_events "f[:[<group>/][<event>]] <func-name>":README
  
- 	if (!ftrace_location(addr))
+ echo 0 > events/enable
+ echo > dynamic_events
+diff --git a/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_multiple_fprobe.tc b/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_multiple_fprobe.tc
+index f2cbf2ffd29b..51e8ba6bc27d 100644
+--- a/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_multiple_fprobe.tc
++++ b/tools/testing/selftests/ftrace/test.d/dynevent/add_remove_multiple_fprobe.tc
+@@ -1,7 +1,7 @@
+ #!/bin/sh
+ # SPDX-License-Identifier: GPL-2.0
+ # description: Generic dynamic event - add/remove multiple fprobe events on the same function
+-# requires: dynamic_events "f[:[<group>/][<event>]] <func-name>[%return] [<args>]":README enabled_functions
++# requires: dynamic_events "f[:[<group>/][<event>]] <func-name>":README enabled_functions
+ 
+ echo 0 > events/enable
+ echo > dynamic_events
+diff --git a/tools/testing/selftests/ftrace/test.d/dynevent/btf_typecast_accepted.tc b/tools/testing/selftests/ftrace/test.d/dynevent/btf_typecast_accepted.tc
+index dd5552727054..741759a030da 100644
+--- a/tools/testing/selftests/ftrace/test.d/dynevent/btf_typecast_accepted.tc
++++ b/tools/testing/selftests/ftrace/test.d/dynevent/btf_typecast_accepted.tc
+@@ -9,7 +9,7 @@ FPROBES=
+ if grep -qF "p[:[<group>/][<event>]] <place> [<args>]" README ; then
+   KPROBES=yes
+ fi
+-if grep -qF "f[:[<group>/][<event>]] <func-name>[%return] [<args>]" README ; then
++if grep -qF "f[:[<group>/][<event>]] <func-name>" README ; then
+   FPROBES=yes
+ fi
+ 
+diff --git a/tools/testing/selftests/ftrace/test.d/dynevent/dynevent_limitations.tc b/tools/testing/selftests/ftrace/test.d/dynevent/dynevent_limitations.tc
+index f656bccb1a14..46f4bdf1b998 100644
+--- a/tools/testing/selftests/ftrace/test.d/dynevent/dynevent_limitations.tc
++++ b/tools/testing/selftests/ftrace/test.d/dynevent/dynevent_limitations.tc
+@@ -48,7 +48,7 @@ if grep -q "kprobe_events" README; then
+ fi
+ 
+ # Fprobe max args limitation
+-if grep -q "f[:[<group>/][<event>]] <func-name>[%return] [<args>]" README; then
++if grep -q "f[:[<group>/][<event>]] <func-name>" README; then
+   check_max_args "f vfs_read"
+ fi
+ 
+diff --git a/tools/testing/selftests/ftrace/test.d/dynevent/fprobe_args_vfs.tc b/tools/testing/selftests/ftrace/test.d/dynevent/fprobe_args_vfs.tc
+index c6a9d2466a71..ceedc0099e72 100644
+--- a/tools/testing/selftests/ftrace/test.d/dynevent/fprobe_args_vfs.tc
++++ b/tools/testing/selftests/ftrace/test.d/dynevent/fprobe_args_vfs.tc
+@@ -1,7 +1,7 @@
+ #!/bin/sh
+ # SPDX-License-Identifier: GPL-2.0
+ # description: Fprobe event VFS type argument
+-# requires: dynamic_events "%pd/%pD":README "f[:[<group>/][<event>]] <func-name>[%return] [<args>]":README
++# requires: dynamic_events "%pd/%pD":README "f[:[<group>/][<event>]] <func-name>":README
+ 
+ 
+ : "Test argument %pd with name for fprobe"
+diff --git a/tools/testing/selftests/ftrace/test.d/dynevent/fprobe_syntax_errors.tc b/tools/testing/selftests/ftrace/test.d/dynevent/fprobe_syntax_errors.tc
+index 70751573e8de..2ca3280a883a 100644
+--- a/tools/testing/selftests/ftrace/test.d/dynevent/fprobe_syntax_errors.tc
++++ b/tools/testing/selftests/ftrace/test.d/dynevent/fprobe_syntax_errors.tc
+@@ -1,7 +1,7 @@
+ #!/bin/sh
+ # SPDX-License-Identifier: GPL-2.0
+ # description: Fprobe event parser error log check
+-# requires: dynamic_events "f[:[<group>/][<event>]] <func-name>[%return] [<args>]":README
++# requires: dynamic_events "f[:[<group>/][<event>]] <func-name>":README
+ 
+ check_error() { # command-with-error-pos-by-^
+     ftrace_errlog_check 'trace_fprobe' "$1" 'dynamic_events'
 -- 
 2.25.1
 
