@@ -1,49 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798787806;
-	b=d3W99l5YD8+JytiC8pCrMYHC/nD+WEIUr9KfKPsF+t4WYt0819GNrRy9lRYdaB2Td1dw
-	 HJDAaDXQsu0YjGax8Grpy5saR9aWalzfmfahYbV02eOM7Gae5Awbrt3RK/coi7i0kXB9i
-	 RyDWBzLahFJ2GQEYn6cWVhMlWwfTcZvuqWpI+GfOUSw6ex8KR1gowNa4pBMcX2r7Olm1r
-	 4PJltZmOPL98kQuS9feeRl1JDdbvjElUNl9Mhlj1+NOAjMw3vKZt0uyOkD/bw/VKFzZ7V
-	 s/tWkFyj6u1bHC4inNpOi6z35ta4eCW//NUW/zx+KFD6PbzFdym7USS9Y/rPWW2yZmw==
+	t=1798787939;
+	b=B/GwA0CCp/EhK65Vf8kAGkepAPxulb8iXHLQm3wvsXMvzAErP7eRQ+wGNYz2OhUGpGxX
+	 kKQNBwMt9SIpujRUSbtpz3WFZA3LgEGJdP559ZGgvoViXuDSbPiYi0mz9YiYlpUpcpgO/
+	 +N7xDNcfjvikgSS8RK1SWCeuTtF6lMI3/u7tOE+3STtTEIaMrGmT4wPU27fWRqcucO7K4
+	 xtKonNKMo2d4RrfJqFiAtrJSWMWmwyPhYU/gBI4uho9ubjHWrFPkXQQ1qLE0R4+UFxJAg
+	 3UF4Mn8ihN3weXfQd45Am9ycF/HFBn1UY03ut2epTvCGWSFn/8aIUpMak7mW3mE+9Qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798787806;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bRtifgFzCG2EsubUtv4NCV1Akan1/FKCx18DiihijgY=;
-	b=Ole/vq4AldDJ1puwEvnuZ+r8z9uMcayfHeqEOb/AbkMtdlMUY51M4zUouFOyz9qc4VNl
-	 DBdg7FCyU3gf1PEvmxSh8ed/nbXWcoKQ+iFfq/PaFMqaGKiv2oTrtSq/qZtfL4H3XXCOD
-	 yf3crabaCsnYdTuI8b16YLvHt5OmRDFWT+sgyP3EVVZbpau0C2HFJZRiR0lt/iY7F2aDV
-	 DBelNhxUcz7mPhcDLieEZ6S3E4UjozbUpApRVCel+0BKsM0LoZO+gKKD7QEgARsmj8lT7
-	 vrYzeAXNq/eukgdBg19kxb2jDcm78CNlya9mBhjkQ6Z4V734F7k1HexZw+Ijaltv/Uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798787939;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=CsxA+YUCSykery0pDD1wV4jh35GPvhKSt17CgRyK3Q0=;
+	b=xC2X7tBbYmR+X5Jtn993BRkyv5j1gQKK5zZCXoq4m49DLWdbZrFL0cU8UWHvnHz1gcHP
+	 ijt43Bc70pwP0lHW7P88uljgNGI1AHEb0XuTtpI7UIdSO9NSA31xVWITAa2wLys/eVtyj
+	 Qi7Hxe+en4UeoylkKuBlubGfEn0jZhI0yjBTUr2BsVa30OjVX8eq0jBTFN24DZqZtXiIp
+	 EpIV1k48mp+y8gCTDoLPxQr1VD7NqR/l9Kbd0Fr0pIGMMGB94MTJLgOxme5yixzt89vRz
+	 mq0BUFo3mGPvOmy2rmZzuHl4NHbL11mOB2EWEY9IJIDhjO6TenykoT1tnjB6+stsLBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="v/0trFSO";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PB2bXqPy;
+	arc=none smtp.remote-ip=95.215.58.174
+Received: from out-174.mta1.migadu.com (out-174.mta1.migadu.com [95.215.58.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00BF0606A683;
-	Fri,  1 Jan 2027 07:16:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D111606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 07:18:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D111606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v/0trFSO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10BF11F000D1;
-	Fri,  1 Jan 2027 07:16:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1798787805;
-	bh=bRtifgFzCG2EsubUtv4NCV1Akan1/FKCx18DiihijgY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=v/0trFSOLBmo68QZqIWtyswqfrSFaSWkmlbV5Y2WTdWTDdz+8MjrseiIf2B89vQVK
-	 QZZd/aWC8DdgwYWXjJXPormsOmPZJ08KeG5uJpnK85s0MTSIrHx1JMyKkvFZL0Ozri
-	 oSTReMu48+LoJiZEwqS5kcuqLT31j6MMSFQ+ciuo=
-Date: Fri, 1 Jan 2027 08:16:31 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: rogue <walkerffx@gmail.com>
-Cc: linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [BUG] staging: static review findings in nvec, most, sm750fb,
- and axis-fifo (7.4.0)
-Message-ID: <2027010158-error-bulge-5779@gregkh>
-References: <CAD1RACTYhH0CbpB36GoovS32kt9pdV8eiZ0kz9K48OVPcGL_Fw@mail.gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=PB2bXqPy
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=nkPyQcsRh6LXAS+9Vj21wtp5jGw1bipt5+wEx5vj7/I=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798787936; v=1; x=1799392736;
+ b=PB2bXqPyl5ruYTO+S5IIm5dHpLvl9xXBMgnMakQE7LUsHYD0PBAGTkjXlqnwVNUtoktTlUC7
+ 5OX64wjSJ3jN11HxS6JlIf62CibX+BJ0gcMUCEA1JTVr+L+qg8yBt179QPy+X+BwSJA/fBytWBV
+ KRfxSLiQIr74k6GOGsGE/7Z0=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 46075e212e173b31;
+	Fri, 01 Jan 2027 07:18:56 +0000
+X-Mizu-Trace-ID: 46075e212e173b31
+X-Migadu-Flow: FLOW_OUT
+From: Sreeraj S Kurup <sreeraj.kurup@linux.dev>
+To: kbusch@kernel.org,
+	hare@kernel.org,
+	hch@lst.de,
+	kch@nvidia.com,
+	sagi@grimberg.me
+Cc: linux-kernel@vger.kernel.org,
+	linux-nvme@lists.infradead.org,
+	Sreeraj S Kurup <sreeraj.kurup@linux.dev>
+Subject: [PATCH] nvmet: Clear changed namespace list only after successful transfer
+Date: Fri,  1 Jan 2027 07:15:52 +0000
+Message-ID: <20270101071552.2852-1-sreeraj.kurup@linux.dev>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,20 +68,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAD1RACTYhH0CbpB36GoovS32kt9pdV8eiZ0kz9K48OVPcGL_Fw@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Jan 01, 2027 at 12:39:10PM +0530, rogue wrote:
-> Hello,
-> 
-> I ran a static source code review on four drivers under drivers/staging/
-> in torvalds/linux commit 4282ca8 (7.4.0) and have attached the full
-> report (linux_staging_bug_report.md) with exact line references, root
-> causes, and suggested fixes.
+Currently, the changed namespace list is cleared even if copying
+the log data to the host fails.
 
-Nice, but was this really all that helpful to anyone?  Please just send
-real fixes, we all have access to free tokens, no need for you to "burn"
-your own for no real result :(
+This can cause the controller to lose pending namespace change
+information before the host receives it.
 
-greg k-h
+Fix this by clearing the changed namespace list and the associated
+asynchronous event notification only when the log data is copied
+successfully.
+
+This ensures that pending namespace changes are not lost when the
+transfer fails.
+
+Signed-off-by: Sreeraj S Kurup <sreeraj.kurup@linux.dev>
+---
+ drivers/nvme/target/admin-cmd.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/nvme/target/admin-cmd.c b/drivers/nvme/target/admin-cmd.c
+index e0be6eb0fa04..ee5e7924339d 100644
+--- a/drivers/nvme/target/admin-cmd.c
++++ b/drivers/nvme/target/admin-cmd.c
+@@ -485,8 +485,10 @@ static void nvmet_execute_get_log_changed_ns(struct nvmet_req *req)
+ 	status = nvmet_copy_to_sgl(req, 0, ctrl->changed_ns_list, len);
+ 	if (!status)
+ 		status = nvmet_zero_sgl(req, len, req->transfer_len - len);
+-	ctrl->nr_changed_ns = 0;
+-	nvmet_clear_aen_bit(req, NVME_AEN_BIT_NS_ATTR);
++	if (!status) {
++		ctrl->nr_changed_ns = 0;
++		nvmet_clear_aen_bit(req, NVME_AEN_BIT_NS_ATTR);
++	}
+ 	mutex_unlock(&ctrl->lock);
+ out:
+ 	nvmet_req_complete(req, status);
+-- 
+2.55.0
+
