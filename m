@@ -1,78 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798827535;
-	b=22AGBcWejeR22G61/hWbNRGhkUzCOFNIryGc8iOwzLI57GaA/RXhHp7BdSHxych+29zb
-	 nKyaAhrugJY2uTVpNNH5NHB+LpWAT/zT92hi1xDa9NVBk8uacsh8VWWvEu/JF8KbKDz42
-	 Se1nLtpqp1+ns0ZtRmdby0QJnM95FVLQ9b/KxNacloxArYXXtwr1kIy89Ad0U6mb40ijT
-	 b+byZcSuvXIo9kNoL6ZJcEWcfCn5udyptLZ1cXJ4P61qJLvCguEuZR/5w60X/9fuv/AIi
-	 DI4KwGcq3Gw5WJdwWUKXMj0hOQYEyRBswvFCdVoWyRnDlnkTusmhnV2C8MKG8dy88xw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798827535;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=W5xGXgQxNZ79BAvXk0sHPxmHKNxWtYKEpmhd2zW0DSM=;
-	b=1dIY0Q76IUzPDh4avXN6vXOHwbVFfCesQFfG7uNt0KWoBHzyBYlf5AYxxShWWmMHTSF/
-	 JOpiKuBPvT6cqhDxfq3bBGIfXp/6kOmjJool6oIJrZIIsCmYRvFQ5El3hW/yNoFxy9X8Z
-	 P57HxBpqEJJrAj7gYPPg/+XbOWubsKGPVpM7QJPlAJGwpmIIShEockrPz3n6cGCLwTxDy
-	 FHNSapAMGS5Ezrj0W9USnxRTSERbbEaAH+eN4VW8hi5GGpcd/NvqhuAThngFz/680TCkO
-	 PwNjuaby74FhlI4ZLG1WBtHtR3wR9vJm9aJppDEsTjl+oSGV225OKJ1r8ktuxcAhUMA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K5mQGoAF;
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798827593;
+	b=t+RgqtNfjGUE5Ge1I0WA5ZY6kVKcjXi+tosiwg8r7mcueW0lvWAEj/Tr8m/ihaGbsCDW
+	 oZtfTvKX3e8DmIVot6OGHmTqS+qMCXTLwXljxU9tDBkjsU0M0ny2rmtWhfBHclV5Wn+ea
+	 br66dCPHN+ohPxl/41V6EtmT5Tu3Y3vfjey1IJiYIOZ9TnPMZsG7c09iMvKbn4ORvLMHY
+	 DuM9aHgT7FD4NcA+/ZnLNwjfm2271tekEjxlL+BMFohoNqymyZI/ph+GQ6p8SQ6giyqKp
+	 3cdX7HpZOlf1MFI9yBid+OUWpvg7PEN6qbMLmxJHLP3+4fXcKzT3RfD2D3ghr8qVmGA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798827593;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=6HW2OSBgxAude+8MuC3r0XNdVDZX9J5YWaVhPimeD14=;
+	b=f0Q8PJ+KYuBlXz4Z9rr8V/6jp0YftggRBIOakweaFvDPUXGhvrk6d4eVulnh4PtsoCfi
+	 jsH07Y3p8BAxb8G00CjS/Bruy0aHc7TBV0v1wipFJqI0P7bZyQCyO68PBZdjLRri62NZL
+	 x2Y6bQvu4v8mAVf3/qL17AN7Fjz0h9bDyz28kn5y+YK+7ct+McdqYmaaJGJfebdwkn5YU
+	 7UK1VBI5f1KZV14LhXgZ5GRC7bwzr64JU0CJq6HpzqCFQV0ypUrTIwkBUbc0lM9svHKB1
+	 QC42/+aEKCV5u5R5btpyNt5NIx6CWzQ+lspWvjTZjNslurP2Df0rcrk1fyBRfbpiFHQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JH3Byr+k;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11575606A698
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 18:18:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11575606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDE64606A68F;
+	Fri,  1 Jan 2027 18:19:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K5mQGoAF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798827534; x=1830363534;
-  h=date:from:to:cc:subject:message-id;
-  bh=W5xGXgQxNZ79BAvXk0sHPxmHKNxWtYKEpmhd2zW0DSM=;
-  b=K5mQGoAFhU7Mu/i72Dj0aIqpwOCgkwICB1Kd8HnwtWWXEOogDWnHNMNS
-   7gLve+wGlT248yNUrBX7W6kSeyDVFlt4p64UDBDVBn3sYQ2lelLJkeFbc
-   aeS9nqlGx5R0Se6VkBQpbWpXzWdGGKmcEq+6JHUwJBUCOGsKzFppAOQ5A
-   yTRo4AMfKjhtmIxYpQu7rUc4YzMy054UIDwf2rpJL/kGmWonhWHUl08tj
-   GW53mfrWu4RA2drOO8tlKZ0XbIljWcWwWT9dAZ9o+39YfGOttzhfrB1eQ
-   eVQu8YJt8SVrFpxPnCtW/yYogATpKoFk/vGkMWNpWiXmkXUmzvYEzPH8E
-   Q==;
-X-CSE-ConnectionGUID: J65QNoxySQuYLW0X+jXnRw==
-X-CSE-MsgGUID: 3Ixb2vH+SEKdvaFxRMj5pQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7685193"
-X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="7685193"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 10:18:53 -0800
-X-CSE-ConnectionGUID: 6oMLM1e8R2yQinWDyJml9g==
-X-CSE-MsgGUID: PTs/SwaHREOIpyyoAY111w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="21408640"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by orviesa001.jf.intel.com with ESMTP; 01 Jan 2027 10:18:51 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjhDF-00000000103-2GfT;
-	Fri, 01 Jan 2027 18:18:49 +0000
-Date: Fri, 01 Jan 2027 19:17:53 +0100
-From: kernel test robot <lkp@intel.com>
-To: Petr Pavlu <petr.pavlu@suse.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Aaron Tomlin <atomlin@atomlin.com>
-Subject: kernel/module/dups.c:70:1-20: kmod_dup_request_lookup()
- asserts &kmod_dup_mutex is held but lacks __must_hold(&kmod_dup_mutex) or
- __must_hold_shared(&kmod_dup_mutex)
-Message-ID: <20270101191505.r1xaXWZj-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JH3Byr+k
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798827592;
+	b=B+4XKuG+NqA5M+hPI0agxxSvzH49Kzel4ytX4i/Jt8ANFp7qcFbwxYNoWixR1WJ444it
+	 Sa4yrvlX8BzAmFLpCBKg6bXtk3uGhdkVAltzGczfKHFaaKJTGY+pZiFbN10l546ZWMLLq
+	 x/o/sIm9RMfKn5fhaSPBxHczkHTYq5pGr4SAdQ4GPDmmWXawnAIbgS6QCgggVu7iQA/Nw
+	 t0HEqi5cKGSM9LNsczl6dc5Vj+4Q44rV59pLO/SSxe+qXvD0O4K42HHNgq3o572Q0tSR/
+	 qhOUNDB3ed4rJdL+8D+ypNEv/19hCbbMqEEod+OqXIbQcaofOSt+ueSO5ckImGdPhZA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798827592;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=6HW2OSBgxAude+8MuC3r0XNdVDZX9J5YWaVhPimeD14=;
+	b=fwRQqVKFha2MlZ5v5YZsjs57NT/GTqJoPVQjzl2wfbTYCPY+yDPZYFMGfQbCJQezJHDQ
+	 g4357gfV+tcQOLN2/rmi9Zy9S/mXosYGdh63BHANWV95dIishdClJXICaEI6TP7eYuIGQ
+	 tPcBguzXsBwFDQKkgcv/4ndSyVuqe/fcaYjJKrI/mOBl99o881MFggvkFRSIyxqcDUHih
+	 xb/N4B3pJtZTYnPxsJBxJmXSKWHdPuBLGjd7YRJS5uvnv9Ffh/KRs+9KYlpPqOvA1y/Sr
+	 qaX+ZWOA6GqOUzEMa3DtMBQKNZRWf9Eg1Nx1QckHn5k6nzBoUOk6O864Qqal2o1NT/g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A32DB1F000D1;
+	Fri,  1 Jan 2027 18:19:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798827592;
+	bh=6HW2OSBgxAude+8MuC3r0XNdVDZX9J5YWaVhPimeD14=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=JH3Byr+kiYlVfHUjXO/vu4CU9cdDof7G1CTQG5c4R/M/uO4S5lyv0nXZKU7JOctLz
+	 mY25/cFi+xPefbF7sCveGyhjUXsO+QEpNK2pe0LESSHmEQdzmS62+5gGu/G8D/bgvf
+	 zXUUKARjyG8c36HEeDjhLRG97Xqd2ZYLPp3Vgyt0m+28gv0fyYryeRAx9jky+UehcS
+	 ZHYhNf7VbR539w/Y6hxCgO3JYomAhEX7kKQKPA33DbBbvcUrQyzBYot2UDQtJXDDLN
+	 nK1fQPmDu4xyngyqFx2QxeH/DfdPOuKmWi1AH+Uj/EcvBveaK8xq4vShVcaSG5wlQA
+	 2JcSp9Ek/NB8A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2F0705511C;
+	Fri,  1 Jan 2027 18:19:51 +0000 (UTC)
+From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
+Date: Fri, 01 Jan 2027 18:19:29 +0000
+Subject: [PATCH v4 02/30] libceph: hold a write while the pool it is sent
+ to is full
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,43 +82,152 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-libceph-ec-direct-reads-pool-migration-v4-2-21712ffd582b@uk.ibm.com>
+References: <20270101-libceph-ec-direct-reads-pool-migration-v4-0-21712ffd582b@uk.ibm.com>
+In-Reply-To: <20270101-libceph-ec-direct-reads-pool-migration-v4-0-21712ffd582b@uk.ibm.com>
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>, 
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+ Alejandro Pacheco <ale@alepacheco.dev>, 
+ Daolong Zhang <dlzhangak@isoftstone.com>, ceph-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
+ Alex Ainscow <aainscow@uk.ibm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798827587; l=4940;
+ i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
+ bh=8Ehz6PRYpn+dNdTBhkxfwlx3Kypx7BpPw0VXN0f22PA=;
+ b=V89NOR0Ft0ayQvVf6d9f6Aklkbm59UoocqQcgdC+Ig68ZWYPLq+OdBFxcmXqRyzn3Lbd+Hf1t
+ JWIlsqbjSZyCpCsb7vtub7upuOzd5pPLtA0LN18rhH9jfh/5p6p+pBZ
+X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
+ pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
+X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
+ auth_id=1568
+X-Original-From: Alex Ainscow <aainscow@uk.ibm.com>
+Reply-To: aainscow@uk.ibm.com
+Content-Transfer-Encoding: 7bit
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: 5eecb11b543f9f417bcf0dea239ff99c6af65dbd module/dups: Fix use-after-free in kmod_dup_req lifetime handling
-date:   5 months ago
-config: hexagon-randconfig-r2105-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101191505.r1xaXWZj-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 98b2966e5ed3f91141d9dae4ebde87cb32d12a89)
+From: Alex Ainscow <aainscow@uk.ibm.com>
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 5eecb11b543f ("module/dups: Fix use-after-free in kmod_dup_req lifetime handling")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101191505.r1xaXWZj-lkp@intel.com/
+calc_target() pauses a write on the full flag of the pool the write is
+sent to, the cache tier of a pool that has one, but __submit_request(),
+abort_on_full_fn() and scan_requests() looked only at the pool the
+request was made for.  A write to a full pool that isn't the one it was
+made for was sent all the same, for the OSD to drop, and with
+abort_on_full it was not failed with -ENOSPC.  The other way round, a
+write that __submit_request() held for the pool it was made for went out
+with the next osdmap, as calc_target() found nothing to hold it for.
 
-cocci warnings: (new ones prefixed by >>)
->> kernel/module/dups.c:70:1-20: kmod_dup_request_lookup() asserts &kmod_dup_mutex is held but lacks __must_hold(&kmod_dup_mutex) or __must_hold_shared(&kmod_dup_mutex)
+Look at both pools in all four.  A write waits for the pool it was made
+for, as Objecter's does, and for the pool it is sent to.  Keeping a
+paused write back when an OSD lifts a backoff is left to "libceph: don't
+send a paused request when a backoff is lifted".
 
-vim +70 kernel/module/dups.c
+Written with the help of Claude Code, an AI coding assistant.
 
-    65	
-    66	static struct kmod_dup_req *kmod_dup_request_lookup(char *module_name)
-    67	{
-    68		struct kmod_dup_req *kmod_req;
-    69	
-  > 70		lockdep_assert_held(&kmod_dup_mutex);
-    71	
-    72		list_for_each_entry(kmod_req, &dup_kmod_reqs, list) {
-    73			if (strlen(kmod_req->name) == strlen(module_name) &&
-    74			    !memcmp(kmod_req->name, module_name, strlen(module_name))) {
-    75				return kmod_req;
-    76	                }
-    77	        }
-    78	
-    79		return NULL;
-    80	}
-    81	
+Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
+Tested-by: Xiubo Li <xiubo.li@clyso.com>
+Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
+---
+ net/ceph/osd_client.c | 32 ++++++++++++++++++++++++++------
+ 1 file changed, 26 insertions(+), 6 deletions(-)
+
+diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
+index fd587dbb6c0a..5b789078f720 100644
+--- a/net/ceph/osd_client.c
++++ b/net/ceph/osd_client.c
+@@ -1530,6 +1530,17 @@ static bool pool_full(struct ceph_osd_client *osdc, s64 pool_id)
+ 	return __pool_full(pi);
+ }
+ 
++/*
++ * A write waits for the pool it was made for and for the pool it is sent
++ * to, which is another one for an object that has migrated.
++ */
++static bool target_pool_full(struct ceph_osd_client *osdc,
++			     const struct ceph_osd_request_target *t)
++{
++	return pool_full(osdc, t->base_oloc.pool) ||
++	       pool_full(osdc, t->target_oloc.pool);
++}
++
+ /*
+  * Returns whether a request has to wait (or fail, with abort_on_full)
+  * while the cluster or its pool is full.
+@@ -1552,7 +1563,7 @@ static bool target_should_be_paused(struct ceph_osd_client *osdc,
+ 	bool pauserd = ceph_osdmap_flag(osdc, CEPH_OSDMAP_PAUSERD);
+ 	bool pausewr = ceph_osdmap_flag(osdc, CEPH_OSDMAP_PAUSEWR);
+ 	bool full = ceph_osdmap_flag(osdc, CEPH_OSDMAP_FULL) ||
+-		    __pool_full(pi);
++		    target_pool_full(osdc, t);
+ 
+ 	WARN_ON(pi->id != t->target_oloc.pool);
+ 	return ((t->flags & CEPH_OSD_FLAG_READ) && pauserd) ||
+@@ -2522,7 +2533,7 @@ static void __submit_request(struct ceph_osd_request *req, bool wrlocked)
+ 		maybe_request_map(osdc);
+ 	} else if (target_respects_full(&req->r_t) &&
+ 		   (ceph_osdmap_flag(osdc, CEPH_OSDMAP_FULL) ||
+-		    pool_full(osdc, req->r_t.base_oloc.pool))) {
++		    target_pool_full(osdc, &req->r_t))) {
+ 		dout("req %p full/pool_full\n", req);
+ 		if (ceph_test_opt(osdc->client, ABORT_ON_FULL)) {
+ 			err = -ENOSPC;
+@@ -2531,7 +2542,9 @@ static void __submit_request(struct ceph_osd_request *req, bool wrlocked)
+ 				pr_warn_ratelimited("cluster is full (osdmap FULL)\n");
+ 			else
+ 				pr_warn_ratelimited("pool %lld is full or reached quota\n",
+-						    req->r_t.base_oloc.pool);
++						    pool_full(osdc, req->r_t.base_oloc.pool) ?
++						    req->r_t.base_oloc.pool :
++						    req->r_t.target_oloc.pool);
+ 			req->r_t.paused = true;
+ 			maybe_request_map(osdc);
+ 		}
+@@ -2749,7 +2762,7 @@ static int abort_on_full_fn(struct ceph_osd_request *req, void *arg)
+ 
+ 	if (target_respects_full(&req->r_t) &&
+ 	    (ceph_osdmap_flag(osdc, CEPH_OSDMAP_FULL) ||
+-	     pool_full(osdc, req->r_t.base_oloc.pool))) {
++	     target_pool_full(osdc, &req->r_t))) {
+ 		if (!*victims) {
+ 			update_epoch_barrier(osdc, osdc->osdmap->epoch);
+ 			*victims = true;
+@@ -4061,6 +4074,13 @@ static bool pool_cleared_full(struct ceph_osd_client *osdc, s64 pool_id)
+ 	return pi->was_full && !__pool_full(pi);
+ }
+ 
++static bool target_pool_cleared_full(struct ceph_osd_client *osdc,
++				     const struct ceph_osd_request_target *t)
++{
++	return pool_cleared_full(osdc, t->base_oloc.pool) ||
++	       pool_cleared_full(osdc, t->target_oloc.pool);
++}
++
+ static enum calc_target_result
+ recalc_linger_target(struct ceph_osd_linger_request *lreq)
+ {
+@@ -4109,7 +4129,7 @@ static void scan_requests(struct ceph_osd *osd,
+ 		case CALC_TARGET_NO_ACTION:
+ 			force_resend_writes = cleared_full ||
+ 			    (check_pool_cleared_full &&
+-			     pool_cleared_full(osdc, lreq->t.base_oloc.pool));
++			     target_pool_cleared_full(osdc, &lreq->t));
+ 			if (!force_resend && !force_resend_writes)
+ 				break;
+ 
+@@ -4144,7 +4164,7 @@ static void scan_requests(struct ceph_osd *osd,
+ 		case CALC_TARGET_NO_ACTION:
+ 			force_resend_writes = cleared_full ||
+ 			    (check_pool_cleared_full &&
+-			     pool_cleared_full(osdc, req->r_t.base_oloc.pool));
++			     target_pool_cleared_full(osdc, &req->r_t));
+ 			if (!force_resend &&
+ 			    (!(req->r_flags & CEPH_OSD_FLAG_WRITE) ||
+ 			     !force_resend_writes))
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Git-155)
+
+
