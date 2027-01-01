@@ -1,59 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798818312;
-	b=za8JScmRP/SKnnjNM9wL2Msw4i527Z1qsXc9XFg6LfS8OXErdd6UE+jgsalMrmHhko2T
-	 Fiyot0Mh68GlB3uaaXutHikJa72NcxCYIEvh5q6KJRmtjQfJCw5SnpZ631/yuVs+JJUdG
-	 ePSDVilmIMVxQO6nDvPwngzC0u8iY8CTJOJMjhifnTUQ+5jPY6Z3a47TTObWhpV2Br7jo
-	 cI6QQoDw/QVc6gyhPiCvuNSzsNAtP9ANUPSWwet+tVbMe+3YDtS6GVl7HHyFQFABi90YY
-	 gAKVjW2DZMACvSDdUi3jka8/wq0r1WJ3cgfCJgrTgElAhhFU8diu9m+a4Rt+/oWmT/g==
+	t=1798818432;
+	b=FPzA0tZoRY/+fTbZ3GptLCcgGAvpot88O10Nf9CoGRMi2+xxHXe3JalTxjmdMF7DvY26
+	 9sEDhHTYwgiXxvnGY50qCYJUmuEIt38xnkp3u1a4ejxJs8XWg/Pg5mJDa8DU1qJ869IvV
+	 O8WxD8SkENTY0p4qlcyB+3CWRMOCiDWnGgAgnotoz5IemkQHMlNeh+HX3hlHlndVDz3VH
+	 00miKs6gZ5prGKBaAGz7GWQuYz9cJOEznvYxMr0IUwbvwCBRdG4mZpn4KhBmGut76NsLy
+	 91NC0vz+E4nd+7RvN9J2YKCf9blAWsCYdjw54U7tFgZxynl2q0mQQ9FUiMLduZmL6Mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798818312;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Date:From:To:cc:Subject:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=654mIDAf9jAJDeFR2aDUO9ZIc78BbfegSVkN7m9Zd2w=;
-	b=dZ2kcPmVXwFWAoO2rhHV+T4qMHuMttnGdMvByt0rI6f/+A7hLFXZMniq+lz40TtFzRlu
-	 YUS0VgVndRrLN8B8bA/ExLJA0gHbwHoEI388R3OOTntRgDJyQF46WaHeCimx8WQN305pJ
-	 CZWsNB8l7m35VsP8cKru8nPL7muWAZDx3OXNkb84OdSWJYBBZnFj+hRwCgHgsJ3MTwoNH
-	 FMmXTdBbxqAY5HXMuL3Fltreergq415LYzrOmoff6Yzl8hti/4G/Yd/wK2SjNyR/J25LQ
-	 VNJTRRDnNg4gPtCkRyVH+KCkX4f6qaHOuT2uxjaWcidSb3Az/YrhNbSrF1/UXJYFG5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798818432;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ufqC3K5B8adOslpqH5nYQ5DSFpQ0GWVt3OcPMX0oNDA=;
+	b=Ee5fpXRkCrpR/apa4em9HL3U3vTyrFnVWvQ2gURmwt7b6IYAVBTpEYrDSWRNLsT+taGg
+	 lEkl+Fgc20jqCUcgaxbx8fs+MNIKi6/1EzA4KhfFcsemOWVKRbAxIxdEKduMR8eCOGcyE
+	 YsHLhsCssplJBJSWL7PGPJSUm6I8hHfGywyfu85b6k4fUQjyfdwO8RdV6oCzACbhW8qgE
+	 LyMP8UU/Y86cFvq1PL3NSXqyWsierosGEFT34b0s5VIs4eM5kQW/QHxlDbe7gkrjwhu29
+	 6e41Lt57mGGMZXktVsGeMIGSiqxphz24XIGyfq53FPWU+/teXk5PxHRE8bVXbJ1dTBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=inria.fr;
-	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=vpKz3nwY;
-	arc=none smtp.remote-ip=192.134.164.104
-Received: from mail3-relais-sop.national.inria.fr (mail3-relais-sop.national.inria.fr [192.134.164.104])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JlMc8AkC;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C158606A686
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 15:45:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C158606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EC4C606A31F;
+	Fri,  1 Jan 2027 15:47:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=vpKz3nwY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=inria.fr; s=dc;
-  h=date:from:to:cc:subject:message-id:mime-version;
-  bh=654mIDAf9jAJDeFR2aDUO9ZIc78BbfegSVkN7m9Zd2w=;
-  b=vpKz3nwY76etWN/XKlx9XzPMrzQY/vawk8YNFEUaBMAh1+/HSeDcVXcv
-   ZyiIiPr5uF13MAMAi+2AfRcyZ0UBpgADDcmT/qU/3ysvz0WiXmpxUjxp5
-   3XxXIBEVT1paGsxuXGD4Y3/bXej7nTslymmcuLazsBiR0qxlDapMWL0u1
-   w=;
-X-CSE-ConnectionGUID: 9jMJg3LwRaKcEl8ZTGBjuw==
-X-CSE-MsgGUID: +T0z0aJET3Covn9QDvmW9A==
-Authentication-Results: mail3-relais-sop.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=julia.lawall@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
-X-IronPort-AV: E=Sophos;i="6.29,140,1794870000"; 
-   d="scan'208";a="166835255"
-Received: from 88-188-149-159.subs.proxad.net (HELO hadrien.home) ([88.188.149.159])
-  by mail3-relais-sop.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 16:45:10 +0100
-Date: Fri, 1 Jan 2027 16:45:09 +0100 (CET)
-From: Julia Lawall <julia.lawall@inria.fr>
-To: Jai Luthra <jai.luthra@ideasonboard.com>
-cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c:282:1-7:
- preceding lock on line 242 (fwd)
-Message-ID: <d94b1e50-9129-79f-e868-b2fa8da8d21f@inria.fr>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JlMc8AkC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C8E31F000C4;
+	Fri,  1 Jan 2027 15:47:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798818431;
+	bh=ufqC3K5B8adOslpqH5nYQ5DSFpQ0GWVt3OcPMX0oNDA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=JlMc8AkCIDbP1Wd0v4JVIZgcPU+bTVdYgUj3+R/Rvb2PSA3b6ieSg7jYQ0P2+kODL
+	 j7eGaZ3MtUsgGZSkCsKV8OSwt6f9lmaqiZDBenHQ4hCsa9NjZzS94CnRtyDo9B+W24
+	 s6Q9F57MjMhls8YMe2PtV4EhvpWtCZ5Z7ixxeRle6LANOdNGCAan8K7eGySgztf1KG
+	 dzEl4fJUn5uVr22H90medG64LXtLcRFxsNkPKhfoOZdZRj0pA0+r9KeO7JSZ/xHErL
+	 iXowhjbhW41aYxAth6nFfIzYByQCeYGZEHtDyGsCkOYGy0Ewdwk7+iLR2sdRj1H7AD
+	 cmSD/0Ag7pG3g==
+Date: Fri, 1 Jan 2027 15:47:00 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Bruce Tsao via B4 Relay <devnull+bruce.tsao.analog.com@kernel.org>
+Cc: bruce.tsao@analog.com, Nuno =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>,
+ Michael Hennerich <Michael.Hennerich@analog.com>, David Lechner
+ <dlechner@baylibre.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>,
+ linux@analog.com, linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 9/9] iio: dac: ad5758: add support for AD5413
+Message-ID: <20270101154700.58ffe425@jic23-hlaptop>
+In-Reply-To: <20261231-ad5413-upstream-v3-9-cdb880ce3280@analog.com>
+References: <20261231-ad5413-upstream-v3-0-cdb880ce3280@analog.com>
+	<20261231-ad5413-upstream-v3-9-cdb880ce3280@analog.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,143 +65,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323329-234156931-1798818309=:3925"
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+On Thu, 31 Dec 2026 22:45:45 +0800
+Bruce Tsao via B4 Relay <devnull+bruce.tsao.analog.com@kernel.org> wrote:
 
---8323329-234156931-1798818309=:3925
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8BIT
+> From: Bruce Tsao <bruce.tsao@analog.com>
+> 
+> The AD5413 is a single-channel, 14-bit current and voltage output DAC
+> with the register map and the SPI protocol of the AD5758. The
+> differences handled here:
+> 
+> - 14-bit resolution; the DAC code is left-justified in the 16-bit
+>   register field.
+> - No dc-to-dc converter. The output function is selected with
+>   adi,ch-func and each function has one range, +/-10.5 V or 0 mA to
+>   24 mA.
+> - The SPI CRC is enabled after reset and is kept enabled, so every
+>   frame carries a CRC-8. The AD5758 keeps the CRC disabled as before.
+> - The reset line is handled through the reset controller framework,
+>   with the software reset as fallback. The reset control is requested
+>   before the supplies are enabled, so that a probe deferral does not
+>   switch the supplies on and off.
+> - The DAC input register is written before the output is enabled, with
+>   the code for 0 V or 0 mA. The data sheet asks for this write in the
+>   power-up sequence; without it the output on the evaluation board was
+>   -10.69 V or 25.72 mA until the first write from user space. The slew
+>   rate control is enabled after this write. The data sheet lists the
+>   slew rate in the step before it; in that order the write itself is
+>   slewed, and with adi,slew-time-us set the output went to -10.4 V at
+>   probe and took half the slew time to reach 0 V on the evaluation
+>   board. The AD5758 sequence is not changed.
+> 
+> The parsing of adi,slew-time-us moves into a helper, as the property
+> applies to both devices. The helper now fails the probe when the
+> property is present but cannot be read, instead of silently using the
+> default. This also applies to the AD5758.
+> 
+> The slew rate step of the AD5413 counts LSBs of the 16-bit register,
+> as on the AD5758, so the full scale used for the slew time is the same
+> for both devices. Measured on the evaluation board: with 16 s
+> requested, half the range takes 8 s.
+> 
+> A failing ad5758_init() is now reported with dev_err_probe(), so that a
+> probe deferral is not logged as an error.
+> 
+> Signed-off-by: Bruce Tsao <bruce.tsao@analog.com>
 
-Maybe the goto on line 246 needs an unlock.
+There is one new (I think) sashiko comment that I'll be looking for
+a response to.
 
-julia
+One trivial thing below.  I guess I don't mind that much about
+that given it's just 1 case of it, but generally all cleaning up like
+that should be in different patches to adding new stuff.
 
----------- Forwarded message ----------
-Date: Fri, 01 Jan 2027 15:09:30 +0100
-From: kernel test robot <lkp@intel.com>
-To: oe-kbuild@lists.linux.dev
-Cc: lkp@intel.com, Julia Lawall <julia.lawall@inria.fr>
-Subject: drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c:282:1-7:
-    preceding lock on line 242
+> diff --git a/drivers/iio/dac/ad5758.c b/drivers/iio/dac/ad5758.c
+> index 7fb416f2875e..207b7d625d7d 100644
+> --- a/drivers/iio/dac/ad5758.c
+> +++ b/drivers/iio/dac/ad5758.c
 
-BCC: lkp@intel.com
-CC: oe-kbuild-all@lists.linux.dev
-CC: linux-kernel@vger.kernel.org
-TO: Jai Luthra <jai.luthra@ideasonboard.com>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: aa125180c673881f88b528600b57865dc158b3a7 platform/raspberrypi: Destage VCHIQ interface
-date:   1 year, 2 months ago
-:::::: branch date: 15 hours ago
-:::::: commit date: 1 year, 2 months ago
-config: sparc64-randconfig-r2102-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101150245.Ay6LtO5t-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: aa125180c673 ("platform/raspberrypi: Destage VCHIQ interface")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Reported-by: Julia Lawall <julia.lawall@inria.fr>
-| Closes: https://lore.kernel.org/r/20270101150245.Ay6LtO5t-lkp@intel.com/
+> @@ -934,10 +1069,8 @@ static int ad5758_probe(struct spi_device *spi)
+>  		DO_ONCE_SLEEPABLE(crc8_populate_msb, ad5758_crc8_table, 0x07);
+>  
+>  	ret = ad5758_init(st);
+> -	if (ret < 0) {
+> -		dev_err(&spi->dev, "AD5758 init failed\n");
+> -		return ret;
+> -	}
+> +	if (ret < 0)
+> +		return dev_err_probe(&spi->dev, ret, "AD5758 init failed\n");
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c:282:1-7: preceding lock on line 242
+That's not related to the new device being added so precursor patch preferred.
 
-vim +282 drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c
-
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  203
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  204  static int vchiq_ioc_dequeue_message(struct vchiq_instance *instance,
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  205  				     struct vchiq_dequeue_message *args)
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  206  {
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  207  	struct user_service *user_service;
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  208  	struct vchiq_service *service;
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  209  	struct vchiq_header *header;
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  210  	int ret;
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  211
-42a2f6664e1887 drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Umang Jain       2024-04-12  212  	DEBUG_INITIALISE(instance->state->local);
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  213  	DEBUG_TRACE(DEQUEUE_MESSAGE_LINE);
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  214  	service = find_service_for_instance(instance, args->handle);
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  215  	if (!service)
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  216  		return -EINVAL;
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  217
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  218  	user_service = (struct user_service *)service->base.userdata;
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  219  	if (user_service->is_vchi == 0) {
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  220  		ret = -EINVAL;
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  221  		goto out;
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  222  	}
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  223
-12cc5f92c159e9 drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Umang Jain       2024-04-12  224  	spin_lock(&service->state->msg_queue_spinlock);
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  225  	if (user_service->msg_remove == user_service->msg_insert) {
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  226  		if (!args->blocking) {
-12cc5f92c159e9 drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Umang Jain       2024-04-12  227  			spin_unlock(&service->state->msg_queue_spinlock);
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  228  			DEBUG_TRACE(DEQUEUE_MESSAGE_LINE);
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  229  			ret = -EWOULDBLOCK;
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  230  			goto out;
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  231  		}
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  232  		user_service->dequeue_pending = 1;
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  233  		ret = 0;
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  234  		do {
-12cc5f92c159e9 drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Umang Jain       2024-04-12  235  			spin_unlock(&service->state->msg_queue_spinlock);
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  236  			DEBUG_TRACE(DEQUEUE_MESSAGE_LINE);
-8757f705d936ad drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Gaston Gonzalez  2021-09-12  237  			if (wait_for_completion_interruptible(&user_service->insert_event)) {
-55e23aa95b1073 drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Umang Jain       2023-12-05  238  				dev_dbg(service->state->dev, "arm: DEQUEUE_MESSAGE interrupted\n");
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  239  				ret = -EINTR;
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  240  				break;
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  241  			}
-12cc5f92c159e9 drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Umang Jain       2024-04-12 @242  			spin_lock(&service->state->msg_queue_spinlock);
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  243  		} while (user_service->msg_remove == user_service->msg_insert);
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  244
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  245  		if (ret)
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  246  			goto out;
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  247  	}
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  248
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  249  	if (WARN_ON_ONCE((int)(user_service->msg_insert -
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  250  			 user_service->msg_remove) < 0)) {
-12cc5f92c159e9 drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Umang Jain       2024-04-12  251  		spin_unlock(&service->state->msg_queue_spinlock);
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  252  		ret = -EINVAL;
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  253  		goto out;
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  254  	}
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  255
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  256  	header = user_service->msg_queue[user_service->msg_remove &
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  257  		(MSG_QUEUE_SIZE - 1)];
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  258  	user_service->msg_remove++;
-12cc5f92c159e9 drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Umang Jain       2024-04-12  259  	spin_unlock(&service->state->msg_queue_spinlock);
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  260
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  261  	complete(&user_service->remove_event);
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  262  	if (!header) {
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  263  		ret = -ENOTCONN;
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  264  	} else if (header->size <= args->bufsize) {
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  265  		/* Copy to user space if msgbuf is not NULL */
-8757f705d936ad drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Gaston Gonzalez  2021-09-12  266  		if (!args->buf || (copy_to_user(args->buf, header->data, header->size) == 0)) {
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  267  			ret = header->size;
-14780bb174266e drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Adrien Thierry   2022-05-18  268  			vchiq_release_message(instance, service->handle, header);
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  269  		} else {
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  270  			ret = -EFAULT;
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  271  		}
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  272  	} else {
-e70f17ed997cb7 drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Umang Jain       2023-12-05  273  		dev_err(service->state->dev,
-96622d58f50b8f drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Thomas Weißschuh 2025-03-11  274  			"arm: header %p: bufsize %x < size %x\n",
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  275  			header, args->bufsize, header->size);
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  276  		WARN(1, "invalid size\n");
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  277  		ret = -EMSGSIZE;
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  278  	}
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  279  	DEBUG_TRACE(DEQUEUE_MESSAGE_LINE);
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  280  out:
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  281  	vchiq_service_put(service);
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21 @282  	return ret;
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  283  }
-f05916281fd75d drivers/staging/vc04_services/interface/vchiq_arm/vchiq_dev.c Ojaswin Mujoo    2021-07-21  284
-
-:::::: The code at line 282 was first introduced by commit
-:::::: f05916281fd75db2fe32294e26c04d666c762370 staging: vchiq: Move vchiq char driver to its own file
-
-:::::: TO: Ojaswin Mujoo <ojaswin98@gmail.com>
-:::::: CC: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
---8323329-234156931-1798818309=:3925--
+>  
+>  	return devm_iio_device_register(&st->spi->dev, indio_dev);
+>  }
+> @@ -949,13 +1082,33 @@ static const struct ad5758_chip_info ad5758_chip_info = {
+>  	.has_crc = false,
+>  };
