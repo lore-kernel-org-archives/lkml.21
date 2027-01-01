@@ -1,90 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798790090;
-	b=0AfGrZmDaf5hz+Jdob5NSaIvheboH2WW+c6DHC2/UkoLCtE47mXqEFvOwBaJ7/BGUKCu
-	 ONI0W/6Cg2p2d3x0GFB6Jd0JhlQJoiTUxTdPzm7Kk7EO2hLyhK5P60IMiBPFH6pC/rXdx
-	 p+OEsHgAUzlX6NUJOZ6K3WBY4ISUMXeW3hyxsylqF1x87rQhlp/t+/3fTG9pGGyGy8I2E
-	 Hahr4hVrrfU/i2+RbexCoMXvNlxkNbaa4DiiDKkGhoHVk5uMjBQoaFJP5+v527xDAFqMX
-	 HZCyb4t7sCU41TILRbWqSD8t8EuggEwLQxlh6StecTii0quLswGdAUp2OYekqlymgqQ==
+	t=1798790102;
+	b=yJStwOyhm6MK68SVqpi/MqKhsjYyzq6cbbrOcBKgYLHtjmYUxOzIe9YGy/swMi4xvkbt
+	 Lr5gKOXvmJzcVjF/3UuL9eHC1sBRzJgXoT7Hr23CttdpD/TY21D735KchXW51M6y+pPP2
+	 pk9cVcrClIjeOxLE6QlPVqbq5psV6Bnpm4Typg/NlGqeAilNUbvGXfX+a+D1TB7CKTFD/
+	 wkdHz6OkmTscBv1nNy/bOPECA2+r1nTw6cVGsiZF51uHAwF2oda5DjVhdIdJuIjQwMAf0
+	 jGjRjQ2IzkHniEmpfgFH4VfXSxOkOjrpg0Ey+GyIw6z5TML/LFM/un9s8FqoObO7ztw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798790090;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798790102;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=WXe2nm2mv+R8mOoootUmjdfkPCwabHQaulYQa8S5jwI=;
-	b=TrfhulzC9ZEbgIdpoFEaKQLEdxzryooE0EBuOpO7NT0UUp0X/QPgipfTGajs0CiPbdDy
-	 I4Lp1mzAYDhjDI24zshNqfWHQ2fdblk2Gbm8uf9Tcd5moxCU5viYKEkjXLQe2OdcrW1dE
-	 lj41gKEHMxs6yJMQUsodfPmBK/gLywMQtrzSweQOgrJY24E2qMFsW9BAlW3lU847Ci/Hf
-	 u7p/vWsWkB6cEYoZOX8Pmf+ShyrLC1B3eRUl/8WeaHdEgUwdPhn/BWs/12MwRnvVOFaak
-	 kqlVtYPexiSwh5XLUe5/kovGg7f5ek0zIeH/r/mlnf4C5FxkzsUue5VFrfUE14/ZioA==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=1hMa2BBNG7R1DZq9X64pBGKQxWXGB18RzmNEIvg4sVc=;
+	b=Vz/T5SMHil5FnID+cfPWjjfQg0J6iGHhjHyGo0IM9GGUCZUAoRNNEA4OpUzDmDuvy2ML
+	 Ejba1+WZ2ZV7ep3bcZniJOQs7WqjYUDMrd6nrcHG0haM1PaBqUMQAT7T77xSpVaNz37JT
+	 0DAGv23vOrD1k9cB4bwTvNBxuzY4NX6L04lYOSBRIPMmC70zBGMg1Vr/plsQpwT8JFyRT
+	 2XtzcB/1d/mFgeBT88DbZls1zPZPLU8wXiWPs6JTD9rkURT9C2MxKkeWhwiTCeZex4att
+	 FF+Ri6YKhiVHql9DpdTKphFkcw5E22dsdBVZ44wIer4REqwcfz9hfPc1G/XIHb4i9yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O+aKVVbp;
-	arc=none smtp.remote-ip=209.85.167.48
-Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pejy+QDQ;
+	arc=none smtp.remote-ip=209.85.208.179
+Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62BC6606A31F
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 07:54:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62BC6606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24E46606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 07:55:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24E46606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O+aKVVbp
-Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c5aefeaf05so7023341e87.3
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 23:54:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pejy+QDQ
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3bca49451cdso75026811fa.0
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 23:55:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798790089; x=1799394889; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=WXe2nm2mv+R8mOoootUmjdfkPCwabHQaulYQa8S5jwI=;
-        b=O+aKVVbpFhS0cOZ/at+/uLBcIPuU7pW7C4/hYU57PIXtYy88WGrd1uFU8aLbDyKZVx
-         +Wd+9ljGykYG9yEY+xxIVE0Ab3mJbSEvF5kqsHNnyMUj++dBRCPjK4VIg5IbwNSUs1r2
-         zN3hhMqCQpwa5WNM1F2dDzCdqHFcdO9b0rsCuBUwEgv2g8EW+zUUECRM7o1K+1b0ZHMy
-         /b3Ue/YemkWPG4wV6KNIxxHD1WhaDWhaE+YsPjgOjHIBe6KEXkSo59yGwDvL0H7YCgOJ
-         3/tmCrWvEcynG74pudBd0C8knFqvl9G9TaSNjAtw+3A1K+vimv//r1mfCTKGHKropjP0
-         6vnw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798790089; x=1799394889;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798790100; x=1799394900; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WXe2nm2mv+R8mOoootUmjdfkPCwabHQaulYQa8S5jwI=;
-        b=KKSXFM8XKPkdw9kdj35/8n0/uykiTA7Oijrwhl9NfhFP88AfyAD8qZDvFhYdpKujoP
-         s49WP6K96nweJ7T+DDL9OTAst8jFZappd2bkrKWLw1D4lijNAES7MwFQp8VbVUADEJJP
-         hlWmz1hP08wigAP85bUxxmtTZR38VsUkDB+i5pxyhMMRe2L3hpn/ssP+W23vqYy2n6CF
-         QJudqhuTgATNKq2Ti++LeTPtaY4ht3CFiuIoP0oJJdSl32y/IIdvPtq7GNMvQmhd861T
-         +HkaDnOljLCR1sCHzBCh8lV8xGBM1+Y/7uXqlsAoFfL29QNS2prvlwBfXU/2XIGJtbIb
-         espw==
-X-Forwarded-Encrypted: i=1; AL+hErGkPtDSnLTJ7wy9vNn9VN/sOQrGi/PRpXJBrsSj7pO8fgf0XxU7hyvmsXoU8t270nM/taNpwWscyuVA4A4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEAWQkNDNkILiltDBXXrAaN5zAKZ87IPujC/o2k4XYVcCoHnTDr
-	8ub4uKAc4iyFXohC0pUNkJ6LRbgrVm0QE3x/aH/1VHqnnNaNPsQIOqYTwpAKYCppQ17ISw==
-X-Gm-Gg: AZFdTZeqdQPGFQ3j0ceudjiMsYLQfVGYsZ6iXpnx36SmNuTIYYCA9KCFMHIbO/4Y1tE
-	1dxNVGvFWe0VTPJxXBBPnCoT5/MzNcgfhMciBtEIGl3hLBPvvxwhdm75wZpHvBA/4vXjyaOm0x2
-	5VheoZtA0kwWvCRccVR0olniYZ2BFkDhPdS/NiJOgFhveM9MnRQ/KSp5dIAUNiDxhrsqfG9cB9c
-	NX5Wg7YDh6Zy22ZgWgLRU+lc9gyLnzUv10Z6P3O3fxp93oIEvyTtjruYtdlnm20O+LY/p6d/j52
-	3teAE9RMtRKeFIKBIJ3fZ0F0Fn61Kffevtv1RYOlBLkpAu01Ywn1OegTHFHm5/tYOHEz4mvP7Zq
-	ZsgwVnZwkZk3A86Zca+cPZu+BnwEqvNZn9VbpGdit0GE4h/Lw6kZdmUC6REoQ4/9SpiQ0V+NMIX
-	wmbC9t6xvQ0aEHwI2Yg9d9fBIccVMksSenfZ68iaHxFCcSg6KBbUMRvo/bxsTcgtATSvLFRLsRS
-	xJ+3lctaxpWw6C7STeDmX9qZNwGbnjmmd+SGgBu3onkeVBkfHkeyZi+kmCop4m5RmO1xEikdrW9
-	hg4N2WRq87T0fXudl9CbarSk4H6sUdgm9NNlAHeLJmc0ftmzKzzM
-X-Received: by 2002:a05:6512:a352:b0:5c5:dc1c:d4a6 with SMTP id 2adb3069b0e04-5c5dc1cd71fmr2969826e87.11.1798790088481;
-        Thu, 31 Dec 2026 23:54:48 -0800 (PST)
+        bh=1hMa2BBNG7R1DZq9X64pBGKQxWXGB18RzmNEIvg4sVc=;
+        b=pejy+QDQHBfxAigiv8+DiMGQXI9IR3Vb/tJ0TEnpKoWDMXNrvr0G+3Luf2U2ZKXiIa
+         4yxf/qHK9KmK7DgC2Kg5B82RXe6xnb+B/CD4EqpOtoT4FpvCWEIPNpWUuV2Zn7WdALkj
+         ca996YrcajBq2FP+AIObaLrCRkUXlm8FkQnvRjrP8ks7+CQDfi+JBF80FHk7atlJAV+d
+         60H6z5qI1xKnytsaz6Z4we3mI/fjhkdeSD3azO71DDojfHm3/6/7Dq6xOorRNshE05Pu
+         n1hCkxIgkuv2PbdrlP7+siJBLjMj+1w8UioItY2YAM06UUZIqKnsHLELwgBcEXokxFQG
+         twnw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798790100; x=1799394900;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1hMa2BBNG7R1DZq9X64pBGKQxWXGB18RzmNEIvg4sVc=;
+        b=IZnRKbx2v21NnVlTqhbZCDIWNQaYJXofmxkM+K58MArYd0Qw6eObprJSjU2J0uFnqs
+         ARriOYarl7gNMaF+w8JneSTeB2L21M2LmDSi/DoDQx3Mg9cCQwzUA+/V/dtKhQTEriNP
+         i6Y0KcaQ4eR/VCVd2GUu3604jiy4jljs7H8/k4zID06o0yvCfm/taY+YIYt6dlXL1w92
+         SdexglPRTULva4dkEN+JWB7g1jyd51TJ3tida7t1qGaGTH9Kq+yqJXUABe9z42D7lQcX
+         gLsuyWLXOqIJ14n6PADKdi27TJ/pz1qoLfvIE/YPoYBDT5eyXMrGaKYW10lFFgkBKXbF
+         P9/g==
+X-Forwarded-Encrypted: i=1; AL+hErEBik+mqJg+0deT/cIDqJyGweH4coMOhGINIJH/X3+SiCN+szgRyvV3x33+sffAxzLkV+mLTj6zLHmpw5w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE1rc+88A6v6quZWFzwWbR5xJZXQVjcZaf+0LAT47jse7xVn5sU
+	lORyaCdRjiNRHjOPzaVLyQrKALGD6W6y1uAYkBc5fUSeA+n4HciP3HKvm5SI5PnQKkUOyg==
+X-Gm-Gg: AZFdTZeeUe0XwvfxfyHkNPalqrFQ0TYooecMVwbi5pEV/AjDImmF/HILXBtyIvw3QrS
+	ssp3luIKyUhkp1X4et+KxEo57YnGgyfznorJXGZhH0Mp6ICfEkQA8m6jkQ6eHXZur/GC5YsXOle
+	16kZG2i3rVwJKHKaI8ai9Kbg80s0mbztQa7LYRfvxrLvfQGMQIV9wHbwVjbSKVkMdqmEOo4u0YS
+	WrbK8P3DBzgug9+QzhdidqI70b7blHooXFmoDgH+TRx7GUWUDeC6L5J2grOWqbkncycIy92tMzR
+	qBOisQa5KUuMMchTsiYbPus7Y9kp2cGdieB43hSgsm/MAnJDQymZ4i3bx9VBv8OH9cuv+ooC48X
+	2uc81emwlxGga9Tg1clGYOKkyaoj/ETItur0npYDugqMtleXNxFy+0Ye8mZxv2rW+pnEADUNw0D
+	m0zVGYaqzboYg0h7zKehLUKMhwDkHiyvSiBDRbQ1WsADXBTAms1mTSy6aWeKRkUpS/0qsrguqcx
+	NRLYokHVSnxP1jK/urfS+SoSsvttVacaPm7HdQzeak4+bHQoa3IQdF2sDMcIUDqVBdD8tVgf7T8
+	rjJ3bPVGv8xlcvwraisVPvCuOxGJO5sm1cAkK+5G54ZV6hAaVE4=
+X-Received: by 2002:a2e:a98b:0:b0:3ce:5ca1:c55d with SMTP id 38308e7fff4ca-3ce5ca1ca66mr15169091fa.20.1798790100187;
+        Thu, 31 Dec 2026 23:55:00 -0800 (PST)
 Received: from [127.0.1.1] ([5.195.0.145])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.54.47
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.54.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 23:54:48 -0800 (PST)
+        Thu, 31 Dec 2026 23:54:59 -0800 (PST)
 From: Jiawen Liu <liu1298662399@gmail.com>
 To: Mark Brown <broonie@kernel.org>
 Cc: Liam Girdwood <lgirdwood@gmail.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] regulator: report mode read errors from two PMIC drivers
-Date: Fri,  1 Jan 2027 11:45:53 +0400
-Message-Id: <20270101074555.88-1-liu1298662399@gmail.com>
+Subject: [PATCH 1/2] regulator: cpcap: return invalid mode on read error
+Date: Fri,  1 Jan 2027 11:45:54 +0400
+Message-Id: <20270101074555.88-2-liu1298662399@gmail.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20270101074555.88-1-liu1298662399@gmail.com>
+References: <20270101074555.88-1-liu1298662399@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,13 +99,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-CPCAP and Hi6421v600 get_mode() can use an uninitialized value after a
-failed register read. Both patches return REGULATOR_MODE_INVALID instead.
-Hi6421v600 also skips the read for LDOs without an ECO mode bit.
+CPCAP's get_mode() uses value after a failed SPI-backed regmap
+read. It can report NORMAL or STANDBY although the mode is unknown.
+Return REGULATOR_MODE_INVALID when the read fails.
 
-The affected PMICs are enabled on in-tree boards.
-AI helped review and draft the changes. QEMU injected read errors; no
-PMIC was tested.
+AI helped review and draft the changes. QEMU injected a regmap read
+error without CPCAP hardware.
+
+Fixes: 0ad4c07edd41 ("regulator: cpcap: Add basic regulator support")
+Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 ---
-base-commit: ec4bfec84a86f7dc056c3d44d7bf27e394e2c2d7
+
+diff --git a/drivers/regulator/cpcap-regulator.c b/drivers/regulator/cpcap-regulator.c
+index de34f73dcc32..ea78e0a2111e 100644
+--- a/drivers/regulator/cpcap-regulator.c
++++ b/drivers/regulator/cpcap-regulator.c
+@@ -220,7 +220,8 @@ static unsigned int cpcap_regulator_get_mode(struct regulator_dev *rdev)
+ {
+ 	int value;
+ 
+-	regmap_read(rdev->regmap, rdev->desc->enable_reg, &value);
++	if (regmap_read(rdev->regmap, rdev->desc->enable_reg, &value))
++		return REGULATOR_MODE_INVALID;
+ 
+ 	if (value & CPCAP_BIT_AUDIO_LOW_PWR)
+ 		return REGULATOR_MODE_STANDBY;
 
