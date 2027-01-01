@@ -1,78 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798819494;
-	b=Zh26FFM700evCAgcVikcKzF086C7ejatN8u5DrZdU9VRAqMu1Crz0sEuyi2yIOWK4Vnq
-	 Hvn/8NbCXHyC0azaFSDryrkPvenNIGe1bmnA8bCGCbfyIonLCbZ/ZU/X7OuoEqbicu7sV
-	 BA15LuMIH1DrAFrMksdo3zPIlxe4YSj4ldzbJZrEYiIW5edJLhIXgDap6nf9d59H2xhXm
-	 ppzo5ApgbvYBdw5O7mzk6zDU5CngfCdLggcId6n5sBppWtfhHG2qJuZAxVE/xt01uXNKb
-	 TPyhcOEfDSGPjUl8n6Z3XhLngqKDw6+Sx2Px0AaVeWcPSoA6zZv8z7SH1uzkLhF38rg==
+	t=1798819588;
+	b=PInEkfBk+3WNd8YZSmqv6DSw73ourczhnDLInxer0+G4OtlMoNEpO3slEzcmZhqVaQ0D
+	 UPqkOxFaBm3dxlJQJMNrRUdFjmeKfoIsL4NeCENbTqO1TPSy3rgAnM8xvV1maySjSy5og
+	 4Ajj2Pch5ysalrbVKNOqOUPbvuWnyMNHyREGAAEGPZAPtU8ZXMagjRzEOBE2PNMclolRQ
+	 71mnZf9vSPuaApJmFDfOoLxDBYZBQQ82Os8dSegZqxIVZu66hFxdMQt6+j2eSwmd34L66
+	 xgfcv+JV7G/6BmljUBV8BBe1GRlLMQN4AcyCAgcpQeWUQgzQgadxrJcLWH07FvllXpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798819494;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=F2DvmeWjilMzfmRJPLS7icGPyzcrGbI+4KvrpN5kQnc=;
-	b=NGBQFmseabYMshWaT4bgwjbwmgQmEN4Mzebr1j4v3zlLxdCJD9K/LpJ5IPQz4W/eVard
-	 DVAknlB01UNDTUyidkDqfhGfNUV5uiepAPJEBdIORPs9TadREkraFzGksdDk1Yxjuf0gV
-	 BLRoNd55BVuGAU2PQUyGLvPhuc3tYHkaCdLS4EUGB2AKiGGxaeFqbklPZJV2MS5q2JP+N
-	 v3tKwWtN8cDVwmrv/m90XQxHaBnUKMcv2GfPR6TJM9jL/4zyuTVUoKYNm9AtCSqzMgV+u
-	 V2n3FwCPckTT7sUg2LBjCIayybidx5FZxP2KBDue5P3dqbkLWNt45ajBaXcUwvTns7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798819588;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fThQNL4NnxvbM+Usoo/B8aP/J8D/F+694Z4JiFtnl0E=;
+	b=tskDP1aIfi9VilNarXyfYJU+olyHSuTIserd5lZt7fJUn9r5IH+om4UQynp8fBHofmKC
+	 5Y7mtTjO89VpzRK6BRl/GKPSyGPN+Lr1gEYUTWN4quCumUT1FdeIWaqKEIbbiaFNlomNN
+	 k9fEZl5qnRil0NEW5M1TLovnAWD8PANn2kEW9/jTN/HfBnw5YsBKRl/1lsJWAHRm3q2H+
+	 QNmkTEhdjie7F2qobpsntebCifSpJlDEA3dyIDciwSEfySU6jSE17n75Y94cOZT8TU1Yw
+	 kw5EwDZUa1SSjL8+fMq5F+NXcfet0qMZXggdj9nWBlIzhgOmLxOtRZz9HyJnrShs4kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Pc7gjN+s;
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=stellman-greene.com;
+	spf=pass smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene.com header.i=@stellman-greene.com header.a=rsa-sha256 header.s=google header.b=HrKsQqFM;
+	arc=none smtp.remote-ip=209.85.222.180
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 829D9606A31F
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 16:04:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 829D9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8B19606A683
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 16:06:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8B19606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Pc7gjN+s
+	dkim=pass (2048-bit key, unprotected) header.d=stellman-greene.com header.i=@stellman-greene.com header.a=rsa-sha256 header.s=google header.b=HrKsQqFM
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-9528b562a48so1048206785a.1
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 08:06:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798819492; x=1830355492;
-  h=date:from:to:cc:subject:message-id;
-  bh=F2DvmeWjilMzfmRJPLS7icGPyzcrGbI+4KvrpN5kQnc=;
-  b=Pc7gjN+sqTVL7aOK/OL32/aUkND7DfCCm2HNrHf9rU/EMFRf6R2a+aeB
-   D/e5BKwNAwY8/dSFEcIw5CVf/0USsLVzMNY5EGkaUZz12L40xNYHATDO1
-   HO4OAJ+F8K4a3F8xofak2/Q4Gqn6PTNkWe5h/UjpFALREcVjaBA2gIqlI
-   InWE16CmVP3gqPjuq4PyHH8Y31ep7sF7+b452QaxvpqKVn88T/SXP8ntS
-   sZVp3FlJ3HPHJXFgL1deG2Knwn9QFuE5n90fcuYYYDPlGRgFqDo91AjLM
-   Gou2q7YvKrS9WhrZmKMV0XndYmyKg9fupLtaurCUfc/nH81wGK/q6j7Dy
-   w==;
-X-CSE-ConnectionGUID: mHQAO4hYQL6uKgivxnwyxA==
-X-CSE-MsgGUID: pbW+964BTEWLF6wNIFoGXQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7613693"
-X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="7613693"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 08:04:52 -0800
-X-CSE-ConnectionGUID: tcvFnb3HSRGHu1ENxZWctg==
-X-CSE-MsgGUID: T4GnYbzqTGGnGiUJ/fKa7g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="20747116"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by orviesa005.jf.intel.com with ESMTP; 01 Jan 2027 08:04:51 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjf7Y-000000000yV-0qz2;
-	Fri, 01 Jan 2027 16:04:48 +0000
-Date: Fri, 01 Jan 2027 17:04:01 +0100
-From: kernel test robot <lkp@intel.com>
-To: Kuniyuki Iwashima <kuniyu@google.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Paolo Abeni <pabeni@redhat.com>, Ido Schimmel <idosch@nvidia.com>
-Subject: net/core/fib_rules.c:396:1-20: call_fib_rule_notifiers()
- asserts &ops->lock is held but lacks __must_hold(&ops->lock) or
- __must_hold_shared(&ops->lock)
-Message-ID: <20270101170221.arBKD9qD-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+        d=stellman-greene.com; s=google; t=1798819586; x=1799424386; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=fThQNL4NnxvbM+Usoo/B8aP/J8D/F+694Z4JiFtnl0E=;
+        b=HrKsQqFMgSbu6UMoxtbtA+J9SvBqp4CBRSrhE9g4/kP0olalDgtcKcCqsaEu3CO8Ql
+         JkDlmf7wo+Pmf5ifNa4ktGLMzIjRDwbRypGZMDpuo2Oac8aZetMHXbY2KkEkzdxQvHo8
+         EpaAxQaJlAExvQjnxxP2HPcsFApgCCBlfvkzeiVhRvOV0U8+4Q//awTU3baDwYTy9/aK
+         dxu5XVNbgghccyl9ajQ/Jr5GD4J2fvXoJXbV7WF0UzueNCqoXtM7sTU5QyeyS3Y2D1gl
+         6gumDtXqNgSTn+QAxo/N602yAm3rNlOIp6uwSdHgiqoqVW5CHTuphx6mUm5kHekGNi5T
+         hY9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798819586; x=1799424386;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fThQNL4NnxvbM+Usoo/B8aP/J8D/F+694Z4JiFtnl0E=;
+        b=HHJe/HZhnuw5hnqzD/4gk2eHLfcVaABmy9tQsVXwexdfzVqrra+UWqeMD2fFeWmCQB
+         0Szni3y2cr8ydhYwcifLqW96tTrfx4d4syHvjCZ8gkC0BgjwHnk/ecVaCb6Ewez0KM7j
+         GDnhYuZR4w3t2Y/GG8n/EArqNpXLxvGQUKh2pxv00vmboQf+NYq7HlEYRwfIgcjam0Hb
+         gyjd5SWNgysViPa0Y5YrhjS43xztBN1c9j8ucXlM3GCRxAf5AZ1GeJM+Ebx0n7XmCv3K
+         3wtAaNZ7jO66cnT/buaKag0ZpCzmhFu+xGoPxjCEuhSLfsSYMyvQ3oiQqiqQfcuoHHXk
+         fxSw==
+X-Forwarded-Encrypted: i=1; AL+hErFJWgRk1oI5Gug+qvAT5wNKXliP+CpuL6qjLZ9qhbNC0ldRAFXb3tBVnlHbH/yUixlQxNX5RHcgI7beLvE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG7sp8MZQMNabBEWyb6RI70Pg52JR8Z+d0LoO8v3LT7PVVZpQzE
+	p5BX6nNaxRmK93AwT1D9rd44J1m0wNMURpl1NAYPqnu74QSNzNsy0QQE6kwZRVcXaGI=
+X-Gm-Gg: AZFdTZdeqkJeQZ50MIOx8Pb9SqQagtH2PhuciD5+O2fI5jHxaqxCQfNC9+9dgFPmgVA
+	8KkLtDzIDw4utcNJFS2aQXBjkhwygp2LO+JXXfANs1Crztap2XUff4nZwzX/Wu0P0rvuYk0H31+
+	LAYyWXVijtjuiT5e/hrLDU1pRIBDlo76uBHabcoA4AlGi5hZpA8IYWGzcnnnCGDQYitCshATgye
+	VnZmCMPqv5FWNdtx4rDspOK7xXbEB8EsPXMOhbgjuRRts7gzwRnNwGQWy25kbJ60MJBCrMRgaR/
+	mxssi4oZfhwMysOZ5TmT3upJc9jGtiTK3aKNtf0Ol0E2esahSUYCMxpxZvtbEM2216TtL45PjYW
+	HxJBxfxBxcCZGBGo+XtMAoOjjFbIlEyYr0wZy1fntvEdsXMHFsVzQw6HrOqZDlcV/U9qzovSPMy
+	ucMGwjoZEWzga14HlFs5Izph+n9MADjZnUcg950dxfz+fDh+AyOlPfMh/kBt2nihQz2lEyv/IfI
+	/myJ9e9UECvlwZV022rdXpOElRo7JjlciCsUx5DoluDguowilI1sAloePdT1K1trVGv1iGCvWuY
+	oSANJ66MOpW9rc2GitFr3Wf1IXzJdNEEkNY+MWCVeq1CuRqi6oUGjo/spn4GCR+RMpjXti+NsL2
+	QgDtMxNFYquqtIWjFUVooeGlfx7yjKWL3Q5m42FfVDw==
+X-Received: by 2002:a05:620a:44d1:b0:94c:c657:1a65 with SMTP id af79cd13be357-9562c002a24mr6302860185a.57.1798819586615;
+        Fri, 01 Jan 2027 08:06:26 -0800 (PST)
+Received: from localhost.localdomain ([2605:d580:1408:89ec:f9e4:54ba:f382:9dff])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951dffe2adasm3041515485a.35.2027.01.01.08.06.26
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 01 Jan 2027 08:06:26 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] usb: gadget: composite: skip functions without speed descriptors
+Date: Fri,  1 Jan 2027 11:06:25 -0500
+Message-ID: <20270101160625.44487-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,47 +95,57 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: 8e133ba99cd83e70495554f5e51b8062ffe5ba6b net: fib_rules: Add fib_rules_ops.lock.
-date:   6 months ago
-config: hexagon-randconfig-r2105-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101170221.arBKD9qD-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 98b2966e5ed3f91141d9dae4ebde87cb32d12a89)
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 8e133ba99cd8 ("net: fib_rules: Add fib_rules_ops.lock.")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101170221.arBKD9qD-lkp@intel.com/
+FunctionFS can bind a function with only high-speed descriptors. At full
+speed, SET_CONFIGURATION makes set_config() dereference the function's
+NULL descriptor list. With only set_config() guarded, SET_INTERFACE
+still crashes in config_ep_by_speed() if the function has endpoints.
+Skip such a function in set_config() and stall SET_INTERFACE for it.
 
-cocci warnings: (new ones prefixed by >>)
->> net/core/fib_rules.c:396:1-20: call_fib_rule_notifiers() asserts &ops->lock is held but lacks __must_hold(&ops->lock) or __must_hold_shared(&ops->lock)
+The issue was found by Claude Opus 5.5 running Quality Playbook, an
+LLM-driven code review tool:
+https://github.com/andrewstellman/quality-playbook
+The fix was drafted with OpenAI GPT-6 (Codex), and this changelog with
+OpenAI GPT-6 (Codex) and Claude Sonnet 5.6; I reviewed both of them.
 
-vim +396 net/core/fib_rules.c
+Fixes: 5242658d1b97 ("USB gadget: Handle endpoint requests at the function level")
+Cc: stable@vger.kernel.org
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+---
+Tested on ec4bfec84a86, arm64 QEMU, KASAN, full-speed dummy_hcd, HS-only
+FunctionFS: no more panic; a privileged test module's SET_INTERFACE stalls.
 
-   382	
-   383	static int call_fib_rule_notifiers(struct net *net,
-   384					   enum fib_event_type event_type,
-   385					   struct fib_rule *rule,
-   386					   struct fib_rules_ops *ops,
-   387					   struct netlink_ext_ack *extack)
-   388	{
-   389		struct fib_rule_notifier_info info = {
-   390			.info.family = ops->family,
-   391			.info.extack = extack,
-   392			.rule = rule,
-   393		};
-   394	
-   395		ASSERT_RTNL_NET(net);
- > 396		lockdep_assert_held(&ops->lock);
-   397	
-   398		/* Paired with READ_ONCE() in fib_rules_seq() */
-   399		WRITE_ONCE(ops->fib_rules_seq, ops->fib_rules_seq + 1);
-   400		return call_fib_notifiers(net, event_type, &info.info);
-   401	}
-   402	
+A reproducer is available on request.
 
+ drivers/usb/gadget/composite.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/usb/gadget/composite.c b/drivers/usb/gadget/composite.c
+index aab72dc06436a..adfdaec7ff8da 100644
+--- a/drivers/usb/gadget/composite.c
++++ b/drivers/usb/gadget/composite.c
+@@ -1001,6 +1001,8 @@ static int set_config(struct usb_composite_dev *cdev,
+ 		 * configuration's setup callback.
+ 		 */
+ 		descriptors = function_descriptors(f, gadget->speed);
++		if (!descriptors)
++			continue;
+ 
+ 		for (; *descriptors; ++descriptors) {
+ 			struct usb_endpoint_descriptor *ep;
+@@ -1920,6 +1922,8 @@ composite_setup(struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
+ 		f = cdev->config->interface[intf];
+ 		if (!f)
+ 			break;
++		if (!function_descriptors(f, gadget->speed))
++			break;
+ 
+ 		/*
+ 		 * If there's no get_alt() method, we know only altsetting zero
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.53.0
+
