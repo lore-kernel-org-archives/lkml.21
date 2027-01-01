@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798810277;
-	b=ZeQOOmIEAkWoqwKf+PrmqLfrt/y1efbYdJSu5DF2pEUmi7moJ16ZpFfvFPUnHrjcY+DK
-	 VjYObrj4ArY/SLbmPs+HUiiTzTllOiN9teShLM0ATQj2Dx/pJIB85w8ZRsKcytnWVbJyk
-	 lI1UrsMkFMthJOTPUwOC2Cm6r2p7zRT2Vl3bBS+cIDkypPUxIL/ociUUYJwTOKSiwfCS1
-	 QwGbdao0+/DEotuDiVub9D+VjuZB0hAu1+ETFYpNy3OJfc5vyJzkDiUsy1Ho0nQO3zCW0
-	 sROujNSigRVC8fVGhMaTGaDc9GJZfM1YOiKCmqzRIf/zKfCiQEmfrUVH9+y0aJADrUw==
+	t=1798810283;
+	b=WZUcfRqm9PuMZbrA9xLkMrb7QP80slfH4LVws7/TXqKFzLNiRfGVraVyxdjO68vBKn60
+	 WxdVekUYFr7KpvP8tzvhIU89WVq+V8jSX5ND751uE1/MnolxyWmYOlJiM/NNGATTGXzvr
+	 UtThtWv6IYilbLV6Y1EF7DXIa2w/AHT2io2TaLxgDT+6twNDgtb1mBIntoXzCBBe/A/E1
+	 01eKDdNuzYdlXFMZV1T11W83F4Dt+gu7ITcqOj31qsWtF+cXGQrBZpUCnTBOG04gJuNsL
+	 FRAvi1pses3n/8/LlcXTFILozrRMS5ERjlBOLGcRErzKfKvcmKOXcMbJc6PU9ykdY/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798810277;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798810283;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ko8xp0Sp7RWIUayOy7+sdfjNi4dsGaWokZ87XhENFPI=;
-	b=gkkvy3aDDyHI4vftcYervQ9dRf3/wmeYSL+bpRpC+vGoP9y4mBKjlPOm1AQK/yHjtb+h
-	 A9c2HsxZ8RdhQ0rO4zxMQt/D1QIJ26H43nDXxyoqhkZudJYnMKVgvgoyyEgshEuEWCZ+n
-	 xPHbOsiSCwVjhGvDN8Ul72gMJKHVDfJGGRhg/Tkrbc1vIVBaExj57Oica/MeZjXIr9QsW
-	 8OZQEdsuBDrNGKz2GtiMcXgjW56XAh4Iz8Mokpuuxl2I3QanFkGaIdHwDSJCBTRmYkTnW
-	 qUPufIvfoxYU6/fH6/IudYfRyAyuXPDJhaybstwSErBbdOi0Cl4z0YnrtaAqHSiu7GQ==
+	bh=/Q11TtPUO7L6JPRwQNZl8r8hpxR7ZVXnYVNHWJorPko=;
+	b=IxUIqhU2QrBNk8etrHQ9v4vFxStmogneeTPN+49IwxM2kV8o8M+Afo5r1B2w1qsdbOQi
+	 Hr7uTgrh7JbUUo/Z6ebE8e8b+kdP7yd3oLj2w5uAs+B1UQt4YfSUfySpB9AbwaWdqBvRy
+	 ogD1MTNheJpllPzxkegh1b9xWF3oSwWpRfIK2dxQ9HNq7YyEXx4agZwzy76N5CJXjm0I5
+	 tSwTXVHTfnyQ+fHSPydj899anxRyfhHf/HDAsujecoWCSJ6okVvdoR1ZlHb7chrxOXO+P
+	 dMmoKJvH5GKvkG4uf1qBcO5lgWh+SCmAbpd/w5s3FwVgvwF4hmtR+H372UaOdYqkTEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R4cyKDAs;
-	arc=none smtp.remote-ip=209.85.216.49
-Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZQCoHHIq;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1593606A31F
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 13:31:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1593606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C505606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 13:31:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C505606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R4cyKDAs
-Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3bb73409ab1so5917695a91.3
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 05:31:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZQCoHHIq
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3bb81a06d39so4074118a91.2
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 05:31:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798810276; x=1799415076; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798810283; x=1799415083; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ko8xp0Sp7RWIUayOy7+sdfjNi4dsGaWokZ87XhENFPI=;
-        b=R4cyKDAsRcKUhj8a5z/U28iUqcMpeMRhSyO5fPuWlqYgIs8LnWOUVJn1GUBkzn0LCz
-         JsETZWE+ZYr1mbNlcL0hX78OWnJsgQZHqrhyYWlQHliY0LTWwxzfCsgUNcw0y5B01xnM
-         lZv625TzCXV64ypuaTq2DKtZinugXQA9sjqh0JeEVPqpYvSOoH654x5frOUs9w8L5wzg
-         kgjO4YjMZ9Iqc9MIYUvvAOsEX7VW0TtPJG912a8Ika4fKCf2jxBVcBoKpofsVD9FnEqv
-         fHWt22gNa3kXATVJAdXHo3tAD2+JjHP88K+7/xb1ANbShU8Txju9oNQ0VM3tHBlMC4mg
-         vs8g==
+        bh=/Q11TtPUO7L6JPRwQNZl8r8hpxR7ZVXnYVNHWJorPko=;
+        b=ZQCoHHIqP+6/a7gI+ouol0yarCEkX26YPL2kGWf/FcTg6KtmLbfHMzn5qoJEToSfyJ
+         ijn/nI052tOp8A4vOZaLQ8Lr7eSKZcQBGh9Sk8qJWrzNpuQrW2RYw1LRfBi9mZBJS8x8
+         lEl2VpHI0/if9rr6NpF9Byla8drZsz+QmxNnxWp1CWeCxr5G18Ui/9O5h1c+ONGVKOjI
+         BB1ZZPfvjIFQfQt4t7HJwhOGeJs3nrSMW/+eRuMZzAirfH4wqqZSrEU1s+CstGtTlWmN
+         Kc9ctNd5U4kbybdHVpqra9j2tv0FRONSs5QuDo6aXbEgKaCrMbwG6RrcytxVWjxl5Fs5
+         TxpA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798810276; x=1799415076;
+        d=1e100.net; s=20260707; t=1798810283; x=1799415083;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ko8xp0Sp7RWIUayOy7+sdfjNi4dsGaWokZ87XhENFPI=;
-        b=rrZLjM3cZsaBYq2ld6YnI7CKwEkA6t4w8ZOkDDbb2xUsfBIa0vhqURWBrDcbYQ4ijk
-         zDaTQB47QJHAXaq3oqMA8dFPLPBM0gCrAf/vVAmuUM+fsfPwshk2Y+5l/Yxxrj0a//c/
-         yV8QmvhNiGWy5IcqUkss8IlYCIVJj7FljCfl4VHsDKopK59izB5oMwsf08URTUCGFYJc
-         EmNdr/+tG+mpFBGFJew4NjQNMioExK7EX47d+v0Hoz+x01H9bCwj5NaxDJYSF2tYgT/z
-         AsZCyvbe1I8AdfCuyqVLw3QULhaY+FPw5JlqbdxAvoqo43t4ZcH35MvIiGJFpcwttYpT
-         KK7A==
-X-Forwarded-Encrypted: i=1; AL+hErGIKBug1bToveOLYD+bZwZCSurqfJki33NAiTmkcl7nxp2ZKzBosDNnfoX+chnVQShnO6YlcRMeDIqJSo8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHW1VTjmEn++3QVuTKZq1NQ+E/iIL3deIqR66h9DX1yvHnp9l5u
-	uVDa+uilgaVelygFZtwtG8r//8ezEuVcDCpGJc7CuOYRgodMcpN1VmKi
-X-Gm-Gg: AZFdTZcU/G8Xmx02ETqnHLnEdeu+vxXWnJ2d79Hvw+idIctwjMOE58WmBO3/OXVyW0N
-	tMWfD7aEYUiRbUNUaGdOOMA9mpmg5tCj2u3dqGu3pvO608jeZOMyJD1aCaWiLUiycAqulnPPz1Q
-	toJNeuS0Y/cKJ7138+uz64LAJ8HqvDmTRKs752qhphnXaQo3X9pIp4DkRoBcKKRt7AHJkJB2yvz
-	psW1hOpkQ3lc5et3wARuHTyS20Swn+KQ9rgPIvN60LFIqUT2t2CZ7PxWiG4pR+2pga4O28RioHb
-	7ke7IarOVgxS3AHylOkUl82VzJ42OWHpygvE5h7e2tUuvVRXiH2AnqNvQ89+VhtJW99AV19KX0q
-	Ir+AOdMF9BhtsWeWtP/TixQRHg0Dcp4bQnE5/d0PcJo8+pK3BT3Nh8x+Byw163yPIA+o6b9hsRW
-	RXnwKrP07bK39cA5dnIsTxkRFg0FADYYedV2RNZsGllfbzTZyuU20A5DrqTB/+qKDaowDUKmRsR
-	TGAUAcli47WIe/pLncP1O1N+TuhznHz/Wd/ynMtkKyV/PBOyyrba+rXPJf3r23SaWhwmdY8jJcK
-	BXjYr88x2mLxOlRtCAOBZjRR85SmYYZuj6AMth5vf8BykLpIdWwYP7V7nQuTdQ==
-X-Received: by 2002:a17:90b:268a:b0:3b4:bef:9bc7 with SMTP id 98e67ed59e1d1-3bbbaf8e1c3mr25291382a91.7.1798810276077;
-        Fri, 01 Jan 2027 05:31:16 -0800 (PST)
+        bh=/Q11TtPUO7L6JPRwQNZl8r8hpxR7ZVXnYVNHWJorPko=;
+        b=sFZK5aQASeQ39l2hGyLfk7iZb23dVKgult2TFW6bNxz8ZzOW4it3Msu8TGGZGKwdGl
+         K54Nq2C+Xd00REqztcx2+9FUMKVAmnhULJaEdmzxILBXy+2T1HCTlrub/J6yF6Wo/XeA
+         +O69oHtb2J8VL05iKutelQwmfNUEgJQPPlb0C5s7ik3QwX4tRldiXkdoIC4F+Rmw7Lf1
+         9DHvYwyzvzyZha0wI6UU8+L8vIGrmJHWCW/xjeBJUTXxUrnVZKpFps26i5jTDLeCmzbS
+         8ILt1++Pz/Or7MYhHXN31Z96EAqs7nxollHGiP9Yh9h5cjw6m69j14KPoMWUHNp6sADU
+         ZUaw==
+X-Forwarded-Encrypted: i=1; AL+hErHJ6a2Z3NYCi+aj6UuFSOcgaWTAv3E4yZ7y+hSzv4Eg41KBsYTbQPhms4mf3r47aeDQmyIlfPup8T6V9d8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGhSIXxnuRytPyMeDbYt01+AYv+kCqHhJd0Efm9EfGkCzhgK1In
+	XOgYMVQUsULtd3XanTQHJkHegKRsPcPP/mruqCOEm4PWoUo0Ui9HKFKq
+X-Gm-Gg: AZFdTZdf9QXNRI841ODHRhNZEzCj6TqdF7k12/RNd6sOZxgwm5qs0zS9X2z9GMQPQg9
+	eihrmwOGkzIJ+R17qIozcXLATZnde8pDfTIxt1nbRXMeUcgJNfHMHXTvJBt1urh+8v1vtJSoDen
+	bmqfhxL4PcMaD0RV8d/EuGyx83r2P7Rom+xS2sgqTBXVNTH6kOPR9q7jrj+WOxRUzM/4Nm/91u1
+	XUz7USLJLYX0RR63DuSDf9TziACkcDmEYiuSEaqTsRY9mBTsdwS0CGPTH2z9FEdTCTCsVTu2gTm
+	dIKXoOLosaiU67JoHBxw+lERoHuQi1fGFDu2KiI2cnA7KhhHnbt5tTBGSUU9SPB/Q6cYg2hLXuX
+	3mWTvwvyhAEzrWMDuQ3nHqkUPq7muUTnwhjF0biDc632ennicTxYPCo9ylboo1gbJCSr+Yl+izK
+	8o85S7hXrzpoG3m80oDSoCzBP28Sz4YR39KibLwJzzvIa9EwZf03kjz9r2mmgxQ7pX2xdokQdGO
+	d1H/Kjyw2n7azj2UES4HWIhsM3QYnHLQQwSYDwvNOtUNTN/GVTK4VDqhff00cVtIFi7MsNUfTVs
+	IoVhOSqz33vC38Ss6Z+NKAFEWKMiq98im5+ASxJ4QeO3Ih3bgiMPrsZpST13
+X-Received: by 2002:a17:90b:5110:b0:3bc:97c0:c3b4 with SMTP id 98e67ed59e1d1-3bc97c0c8c0mr11307159a91.21.1798810282904;
+        Fri, 01 Jan 2027 05:31:22 -0800 (PST)
 Received: from vineet-kernel.. ([27.7.107.200])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbbae813c7sm55923050a91.8.2027.01.01.05.31.12
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcdd41d7d7sm16073957a91.16.2027.01.01.05.31.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 05:31:15 -0800 (PST)
+        Fri, 01 Jan 2027 05:31:22 -0800 (PST)
 From: Vineet Thakran <vineet789thakran@gmail.com>
 To: Catalin Marinas <catalin.marinas@arm.com>
 Cc: Andrew Morton <akpm@linux-foundation.org>,
@@ -88,12 +88,12 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	Vineet Thakran <vineet789thakran@gmail.com>
-Subject: Re: [PATCH 1/5] mm: kmemleak: ignore the KASAN tags when splitting an object
-Date: Fri,  1 Jan 2027 13:31:09 +0000
-Message-ID: <20270101133109.748899-1-vineet789thakran@gmail.com>
+Subject: Re: [PATCH 2/5] mm: kmemleak: do not block the scan thread on scan_mutex
+Date: Fri,  1 Jan 2027 13:31:16 +0000
+Message-ID: <20270101133116.749214-1-vineet789thakran@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261222161059.2390225-2-catalin.marinas@arm.com>
-References: <20261222161059.2390225-1-catalin.marinas@arm.com> <20261222161059.2390225-2-catalin.marinas@arm.com>
+In-Reply-To: <20261222161059.2390225-3-catalin.marinas@arm.com>
+References: <20261222161059.2390225-1-catalin.marinas@arm.com> <20261222161059.2390225-3-catalin.marinas@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,25 +105,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 22, 2026 at 04:10:52PM +0000, Catalin Marinas wrote:
-> Strip the tags before calculating the sizes, as already done for the
-> object look-up and insertion.
+On Tue, Dec 22, 2026 at 04:10:53PM +0000, Catalin Marinas wrote:
+> Writing "scan=off" or "scan=N" stops the scan thread while holding
+> scan_mutex. If the scan thread has passed its stop check and waits on
+> that mutex, kthread_stop() never returns and both tasks hang.
 
 Reproduced and fixed. Tested on arm64 QEMU with KASAN_SW_TAGS and
-KASAN_VMALLOC, on the mm-new commits, before (343afb039e11) and after
-(7fb4c4ab7631).
+lockdep, on the mm-new commits, before (7fb4c4ab7631) and after
+(ea31b177dffb).
 
-A test module does vmalloc() of 16 pages, vrealloc() to one page and
-keeps the pointer, then I run "echo scan":
+A manual scan takes 5 to 6 s here. With "scan=1" set, I start "echo
+scan" and, 0.3 s later, "echo scan=off":
 
-  before  oops in __kmemleak_scan(), unable to handle kernel paging
-          request
-  after   three scans complete, no splats
+  before  the scan=off writer was still blocked after 60 s, first round
+  after   10 rounds, no hang
 
-The change looks right to me.
+The change looks right to me. -EINTR just takes the loop back to
+kthread_should_stop().
 
-Not covered: a partial free from the middle of an object, the physical
-address objects, and HW_TAGS.
+Not covered: the "scan=N" variant of the writer.
 
 Reviewed-by: Vineet Thakran <vineet789thakran@gmail.com>
 Tested-by: Vineet Thakran <vineet789thakran@gmail.com>
