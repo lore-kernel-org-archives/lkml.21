@@ -1,44 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=47.251.158.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798767900;
-	b=h4O/dORC6rfMBhSulX9WxueXaLbJylnMbgaF6w9Cf1zO9hyTCgDfzMDFNhamG0EHUJtT
-	 rgSfoLqIJthkqujkPA/mpoNaRRvim2VjzeUOlq9DJphEtShXFlIe76/cYOMwQeZlq3aC3
-	 QdvhgwbDLtCv8GQJMYiBupCBSgmKBKxPAL4Nu0o7bj0jE7MIu97rbKATzlAow7Y/u3FpM
-	 XsAA2cgUPhG0Ztfmmlh0hLs+yX9S6p5yl4GDz7T71aRbGHgcLNwR7/rLjnlqa2Q1CtMIO
-	 9lL30hbgYW99h5ddo9b9J2i1xWaHpAV9Coc+6DI7+kBQ2BlKI3ldWiH6rD2Je8xNlBA==
+	t=1798767953;
+	b=w6KenWjeZCji7Mj6Zojywqmo+bhcbhANVzoO6dtOGPry1lUhSCwRJVmyEV6mZNm5HW/l
+	 m1lGRdaRbyz2Mg4leRIAyMeS6kHrVtjlc71C944j1credYaoByUXqz2hiVrJjbKxB/ufh
+	 1x6UaMVf4k1+7lusO1GiQgGJ2lpfdoCEorRoBnztkWPXy574UvPU6Jw6li4y9h0pYdVbE
+	 ywakQLulV11QyaU7Smz8VLm+Lf30l8sO+czv+QmQVrz47U7R/NeJSGzvFG/Wp9cglEpSt
+	 Z0yhRFaZMR5PHKErt05Hqb0rzl/LR5PbXQHmwV77P1oENXH/9VKkif95lrF5hap700Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798767900;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:From:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798767953;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:X-HM-Spam-Status:
-	 DKIM-Signature;
-	bh=kZ+Nq7ElgOKlrnbZ1we9QDcgY8Op1KVVDSnjL4a87b0=;
-	b=HEzWe+vHttxJLWPfduj5r7mVjd22vvPkhje56Ksg+iW7mhd/9twziR032jt7XEox63Gx
-	 Mb2Suyc0ENg2370/knsjOmUJkUna5rxtz82Se37XPgKGteD3vBnV/uHvB6J+URaZ6RbPL
-	 4xtKr89Xqz5Qw6Kpxq/Kcqap1CIkLLHrgedzP4rWYB4Vofz/YhmxiLRDPvpm8AtifpugE
-	 nsrXQQWH0WtJ24hALOOhDepkjnrWzXMKt4EaFYRk2p9v2D0p3dGO8ERfheKaDNlSGKfRq
-	 BIYaizuKI5Yk/ndizCUKJoprUEFf+zoqH2F68RAOl3M8w5Daen/Hboi74no/0uqt+Bw==
+	 Content-Transfer-Encoding;
+	bh=Ja5A9pMusPPmcWbVA9AnOhgYMXWM7RdgSzeYcLGX50Y=;
+	b=wWFXY9vfo0VNVCN7kss86XrouMXe1iNK3dxS/3govntIOcvfXa/rQP6qpbxdQb1MqazQ
+	 lXm5ExV7RMnKN2sHU44Z1unI6X4+9rllcWEdzxcoP3wRqsmDdcIGBGIFSV9xLYES+xsas
+	 RbnvwRC7M5jjC8IxH598c3vojKj5A0EqfB33hqVcyBUjQU4e+MsgDEpxOmzeKx4ogps1J
+	 5rqZ1b3lFqU8fze41Oqovp4I1dgQX4HKQdjMfuJ0mAQPHFHARRY+z86aqht1d+phl562k
+	 VWvSavpxTYc836tq/svoo1qlf2a2W+jO0DovOyVYGfQJIk/10KOpMb6nZrcHTdCEAig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=KE33CZqa;
-	arc=none smtp.remote-ip=47.251.158.174
-Received: from mail-m158174.netease.com (mail-m158174.netease.com [47.251.158.174])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wU1v2yJP;
+	arc=none smtp.remote-ip=209.85.222.172
+Received: from mail-qk1-f172.google.com (mail-qk1-f172.google.com [209.85.222.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 606B2606A31F;
-	Fri,  1 Jan 2027 01:44:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 606B2606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43EE9606A683
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 01:45:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43EE9606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=KE33CZqa
-Received: from [172.16.12.74] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 72ea74a3d;
-	Fri, 1 Jan 2027 09:44:46 +0800 (GMT+08:00)
-Message-ID: <0eeb0cb6-4117-4cbd-9ba3-aa3faf7ec709@rock-chips.com>
-Date: Fri, 1 Jan 2027 09:44:45 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wU1v2yJP
+Received: by mail-qk1-f172.google.com with SMTP id af79cd13be357-952863b7614so1305336685a.2
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 17:45:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798767952; x=1799372752; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:user-agent:mime-version:date:message-id
+         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ja5A9pMusPPmcWbVA9AnOhgYMXWM7RdgSzeYcLGX50Y=;
+        b=wU1v2yJPSTUPle/oX1ICm4XPmDUysLJbAbt9tk4H8gHcUnxHe2fK6auNklrD8efRVD
+         6j9xLx/xm+NMG7AWBxkXiZJGAmQJ2OJNG53QcBP6vklRsX5/t1oxZWOlq/3PxflF24Hb
+         8I4esGFRBLtPyAFRdz1cyYYBISjgq55to9q28lT2u+nsanqMjvY36h9sRjVyOYNHeqdf
+         +s6pJ/nJL8U3eoa6aBt2T4xhV07/HP56SZjN57k9HLgCbDkFlAvoLfllRggAQgDjEvvd
+         zArCJMrDEcF0sCQmAUnT4ICPFQRTFl7UpMmVOpOV0/gEtm5f2igsoXLEmrADGfMFHSph
+         D02Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798767952; x=1799372752;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:user-agent:mime-version:date:message-id
+         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Ja5A9pMusPPmcWbVA9AnOhgYMXWM7RdgSzeYcLGX50Y=;
+        b=N32KXDFWlot2TfsLlft3uyGf3gHKteR8M06E6ES5IQ+6YliEq32dOQSy/3h460jE5k
+         Poeti6bN4BglRNJz/H4q4a86cEXlQ/XRWZswPu7CchdzsSw3uItcoWlxwc/f4TIuOu05
+         Xw1zgOhUhEmrcbIK8DDxHqiMSHn9LWumapdXQZOB+v+aq/cweoC9yapLPX6nqzVwcBAN
+         ntZOF9lE1ng7PXywmWnvvulMX3dmk4omzl6MilWNdUwfe7YX9dICEenrJ7m6Vi5xdTqp
+         5qRDeCWEexVsFADY+hoJAXnjxt/lf6dMllXAOlTSfIy8V4IG1UsAoIfNZBeXWhc5kQzE
+         0kbg==
+X-Forwarded-Encrypted: i=1; AL+hErHjuTU5C24NiGWETK3fUTU5A8vFarcL9bgu7ozIkGLFNUL+21I3c/4pecmybBnStioUDStcTY02BBWZWl8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHLxbIspfoibMcEFoia3tVx5kpgJxSDwzAYIvahVNGN3IeUYEQW
+	WadQRvAdWGKyp4+JVWMWmf3X++zNiJSsDtB5oDy7JBrSOU7ZoZbCKMJb
+X-Gm-Gg: AZFdTZd1UjfJZiz6kxvFMrvCa3a3rIjCe++aRd45wHAjoM0MXsf1hPEGVjXSz7moy1H
+	7OocZHHGU3ZOvj5rg5UvGd5YP7fID2c3MCJe6v5FRblbQLMfZSo7d48gRpUjH+FJBIJ0MnYuQkv
+	fVZOgprOrBKADmbRmrGlgM4uMz0Y7PbgZXY2B0q328s9T0VgE1yFQ49rSZiBJqpeLCO9kOHX2wY
+	vwY28cMAtLV4eI4Mgjmf3eOGUz/fLoltjMjlaH/gBZY3lfSvNL9ID0FJipqQbR8863JAb7Dl/6o
+	0Pmbb+QK3Ix9pdg8AK43I+85pIU37Upi/GLp+MGVE0FWLamGIfc4OorZNZtopx2FuQUJfQkwcA5
+	rcNpDs82v7YSME0djslZndbICwhyZN6N/66G2jXYvGV97jLaFKKli/tWs3/1/CV2AfqvVy4kLL9
+	TV5t3QKDGCJavUmr7LxusQ8GVJbyl6crH4R6M2nFXxXpHc3lNWSZBuuWtHYy4bjNYmnKJ1ywimK
+	LGdzLomQ1rSUSvxl3VosgMiO9G7XgbTZ20nP9C6MdPBkHrfoMblZSVdwfuylljuGQ0kqaakbOcL
+	wy9nshGOCjujjFr+nUmR8sn4owMjfVGeUjgyNFzK+mHOTifL2UnbFvTZ0cq6k6yrBkY4Bc/9BBk
+	W+2SPZpuflquEJOmXuY/sYT+aeGZRnCft+qji9NcTMSqpmhG/s37EgPi39xKXE4XqwdL4yI+UzN
+	rNiBEMgU645A9oZ8ukpatPlqhv+a6GIRjzOPWkqt9qh+kbSA/yWa0t
+X-Received: by 2002:a05:620a:2986:b0:949:6b50:417e with SMTP id af79cd13be357-9562b5548f1mr6011571685a.27.1798767952152;
+        Thu, 31 Dec 2026 17:45:52 -0800 (PST)
+Received: from [192.168.0.30] (modemcable047.139-175-137.mc.videotron.ca. [137.175.139.47])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-9525d587ff0sm2876436485a.21.2026.12.31.17.45.51
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 31 Dec 2026 17:45:51 -0800 (PST)
+From: Olivier Pinard <olivierpinard92@gmail.com>
+X-Google-Original-From: Olivier Pinard <OlivierPinard92@gmail.com>
+Message-ID: <f9233949-f60b-4d7c-b193-441a410cf01e@gmail.com>
+Date: Thu, 31 Dec 2026 20:45:19 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,150 +96,36 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-From: Damon Ding <damon.ding@rock-chips.com>
-Subject: Re: [PATCH v13 00/23] Synopsys DisplayPort Controller improvements
- for Rockchip platforms
-To: Sebastian Reichel <sebastian.reichel@collabora.com>,
- Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
- <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
- Dmitry Baryshkov <lumag@kernel.org>, Alexey Charkov <alchark@flipper.net>,
- dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- kernel@collabora.com, linux-arm-kernel@lists.infradead.org,
- Sashiko <sashiko-bot@kernel.org>, Igor Paunovic <royalnet026@gmail.com>,
- Ricardo Pardini <ricardo@pardini.net>,
- Chaoyi Chen <chaoyi.chen@rock-chips.com>,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
- Yury Smirnov <yurymonzon@gmail.com>
-References: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
+Subject: Re: [PATCH 0/4] rpmsg: qcom_smd: Fix GPS stalls on the Fairphone 2
+To: Alexandre Rapaille <arapaille@atlr-engineering.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+ Mathieu Poirier <mathieu.poirier@linaro.org>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Stephan Gerhold <stephan@gerhold.net>, linux-remoteproc@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261228-smd-rx-fixes-send-v1-0-fe09cb9bc14d@atlr-engineering.com>
+ <dfad45d1-32be-49da-b7b5-1148a8f59971@gmail.com>
+ <VE1PR06MB70860622E0F44FCE258A62BB852FA@VE1PR06MB7086.eurprd06.prod.outlook.com>
 Content-Language: en-US
-In-Reply-To: <20261212-synopsys-dw-dp-improvements-v13-0-0570a9844237@collabora.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+In-Reply-To: <VE1PR06MB70860622E0F44FCE258A62BB852FA@VE1PR06MB7086.eurprd06.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-HM-Tid: 0aa2ceebbea403a8kunm3129277116bcdb
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTBpDVh1MSh9OS0JJSUlJH1YVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=KE33CZqa7HFAnfYiEa1/6ZRzq3Ab/4/m8PxvmtbuVtznDcM+jW1+1cy+Xyja8qqdRFFSrMht7dMZTffglBr7zWx2SaR++VSMuKPpe6f7pmyaMOM+ocA7P6Xdp6v2aOUWV4R1vkOlb97KW8n/lhnKk7UCc/g/HB2WyzHN43HDRpo=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=kZ+Nq7ElgOKlrnbZ1we9QDcgY8Op1KVVDSnjL4a87b0=;
-	h=date:mime-version:subject:message-id:from;
 
-Hi Sebastian,
+Hi Alexandre,
 
-On 12/13/2026 2:25 AM, Sebastian Reichel wrote:
-> This patch series updates the Synopsys Designware DisplayPort bridge
-> together with the only existing user: The Rockchip RK3576/RK3588:
-> 
->   1. Follow-up bridges (PHY, USB-C connector)
->      This is needed to get USB-C DP AltMode working; I've followed
->      the Qualcomm driver as reference
-> 
->   2. Runtime PM
->      The initial driver has been upstreamed without RPM; add it to
->      avoid wasting power when nothing is plugged
-> 
->   3. Audio
->      The initial driver has been upstreamed without audio support;
->      this adds all missing bits for audio with single stream transport
-> 
-> There is a soft-dependency on these two USBDP series, which are needed
-> to get sensible USB-C DP AltMode on RK3588/RK3576:
-> 
->   * https://lore.kernel.org/linux-phy/20261114-b4-rockchip-dwc3-rockchip-glue-v19-0-b79fb5f4b42a@collabora.com/
->     (queued to usb-testing, expected to land in v7.5)
->   * https://lore.kernel.org/linux-phy/20261114-b4-rockchip-usbdp-cleanup-part3-v17-0-1af5f566408e@collabora.com/
-> 
-> For testing with pre-attached cable this patch is also relevant:
-> 
->   * https://lore.kernel.org/all/20260821-drm-connector-oob-hotplug-cache-v1-1-e92e146fdc7b@collabora.com/
-> 
-> Boards using the DP controller for native DP connectors (or HDMI
-> bridges), currently directly link to the connector/hdmi bridge. These
-> are not affected by the USBDP changes and should keep working in any
-> case. The difference is, that with this series the DRM side is aware of
-> the link. I don't have any of those boards, so this code path is
-> untested. This becomes relevant for boards having on-board DP2HDMI
-> chips and exposing an HDMI connector as the port will be properly
-> named "card<number>-HDMI-A-<number>" when properly described.
-> 
-> I added a dedicated bridge callback for out-of-band hotplug events,
-> which is separate from the hotplug_notify. I have a feeling, that
-> there might be a better solution, but haven't found it. Please comment.
-> 
-> Heiko and Igor also reported some problems with VOP ACLK on 4K output.
-> I think fixing that independent and out of scope; the series is already
-> quite big.
-> 
-> 
+> Could you reply to the message RAM patch with these numbers, and your
+> Tested-by if you are happy with it?
 
-I tested this series on my RK3576 IOTEST board using its full-size DP
-connector. 1080p display output, HPD and basic SPDIF audio playback
-work.
+Done, I replied there with the numbers and my Tested-by.
 
-This board intentionally modifies the DP lane mux and polarity to test
-both features, so the additional patch [0] is required. Relevant DTS
-configuration:
+I have also proposed that patch, with you as the author, for the kernel
+tree of Omamobile, the Linux distribution I run on this phone. It is
+waiting for review there.
 
-&spdif_tx3 {
-     status = "okay";
-};
+If you send a new version of it or of this series, I can test it on the
+Galaxy S5 again.
 
-dp_sound: dp-sound {
-     compatible = "simple-audio-card";
-     simple-audio-card,name = "RK3576 DP";
-     #address-cells = <1>;
-     #size-cells = <0>;
-
-     simple-audio-card,dai-link@0 {
-         reg = <0>;
-         mclk-fs = <512>;
-
-         cpu {
-             sound-dai = <&spdif_tx3>;
-         };
-
-         codec {
-             sound-dai = <&dp 1>;
-         };
-     };
-};
-
-&dp {
-     #sound-dai-cells = <1>;
-     pinctrl-0 = <&dpm0_pins>;
-     pinctrl-names = "default";
-     status = "okay";
-};
-
-&usbdp_phy {
-     rockchip,dp-lane-mux = <1 0>;
-     rockchip,dp-lane-polarity-inverse;
-     status = "okay";
-};
-
-I did not test the USB-C DP AltMode path, so please feel free to add my
-Tested-by tag to the patches not related to USB-C:
-
-Tested-by: Damon Ding <damon.ding@rock-chips.com>
+Thanks for finding this bug, and Happy New Year!
 
 Best regards,
-Damon
-
-[0] 
-https://lore.kernel.org/all/20261230090012.347079-1-damon.ding@rock-chips.com/
+Olivier
