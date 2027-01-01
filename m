@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798790363;
-	b=ksPcA0pPQKYhF+DemH/QLuu58+K0wDgIBpSf8XEeRznEVyEOf3tayvo/5yeagETH2vRM
-	 72dI2y6aawGSi70IOAZR4SEiaBGD8nVCeyZV72F5s7GyCewiABJEp3FbUWnz1hG83kyEA
-	 XrmJzQ3U1racF3Of/E5d2ovGAei+V0NKwEEdipBgLfASLnB8hjt0AQEgG21Tt8SI2B1qV
-	 Nv6N7MYJNBbdlgvVj4YKFEeKsNHziQMi///hr7dwWeKeLdldHFkzUuXapzRpl8fbpl07w
-	 +qKhLzbvunKFSeViXQbJiwjifhShkvciiAGuG9wA3M3PCBhkjlurN4U9ssDDAtgQUPw==
+	t=1798790387;
+	b=1Rmv1We/2fYt22lvW02DIHRB0R3MVmh0qR4RnXnixW6/5Edx6IDJ/I3oe7se9xldV8bE
+	 qHWrapf/VF7OYvM8Bk06MrapkfJhu2zeh3uSpoLai1f56pViqqPLSwcPXi642Djm91dq1
+	 64LTC7ig0dlJUd+tU+TGfLmb5fYjOUgbPnU4Y+USqbFVRxzdBO5Tmh2ubHB6JzNIUJaxP
+	 EBDHTNPnprUZi+UzRvJjVazGduHB5bEeTg+bciWQ2Iw0U3YjhiWXqssAdL9N29GPtE+IU
+	 scof9giXKchn8H7vRkCDDwaz+Lz+94KG5euoJMdnJaG5usNfcj1xVC5l2MgErmLvZjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798790363;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798790387;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/kUS6EqPLrI+vJmM7+uBq5PCMjEbyvRbFmtdJWiqTYI=;
-	b=QYlV8PxOQeBcR9PJKfHN4Dv8WjRizR7tmpvzscrLU2raRuWcQFEUgBlNGVVNTwQ71Hbd
-	 6cAC67JqcZh3AzxfuoP9NdjOagaWRRsn4yIhREdDWaLowC62cNvbDUiPKW8zMm8dedDlG
-	 s00HJllyxulX4okraTP8yuq8PlygdIOJ/OBHY869CipLzaypid1DWXEGODub1N7NZIeEw
-	 kWv/FcWlqIIaijt+Jv3zKPS4wveGBZW/4kzE2lLn2rKrgVJMOM+ErzlsgLbtj4s2eK7pr
-	 kSWxd7oYKduski7WYqiSBn+mlLoVcB1X2iOG8TUih/XTTaKoV3gBkYf0bPZmPe89VHg==
+	bh=PgzZsAKfBWRjAFrygND+28ippvSbng55TBEoJdse+SE=;
+	b=488H2SB7knAbMIAk4xlrGGMfHC2cFRS79tZdL+tqC3tBLTTqcESa6qchNtFUjLYLvDDV
+	 g26X70kDxGQPLHlcU10PWs4wt0fWZsw9pi7k+HryPLY/54SsD/GkgzJZ/C140tdTVvMlU
+	 YuWLBBO9uZGcBPDntVC4s3dgtuQNVFEHVEY0domjyACuICXNZtmkKQgbkRpZZDyYtDwLV
+	 Io4fqMVnuV3+HtWS0WFTM1dTbyac1psK1NEBN8chjDSLEemiFpf/t+7d2HnaOm7+/Nu4x
+	 Ew22V1SbA/XfmrAdzTAynF353I6XYfpTJ8V6fQBYm2khKbOKsT1eqfpNpoJ90xzxJ0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gbwTdj0u;
-	arc=none smtp.remote-ip=209.85.208.169
-Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e31jRY9O;
+	arc=none smtp.remote-ip=209.85.167.46
+Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 110AD606A31F
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 07:59:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 110AD606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6FCF606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 07:59:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6FCF606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gbwTdj0u
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3c9b204179cso39237541fa.1
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 23:59:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e31jRY9O
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c5a63083acso6579337e87.1
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 23:59:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798790361; x=1799395161; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798790384; x=1799395184; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/kUS6EqPLrI+vJmM7+uBq5PCMjEbyvRbFmtdJWiqTYI=;
-        b=gbwTdj0uAzCyIaZK3k0lHYPYwGNuHGkimHuniya08R7QmKPV97eZ599mjxZrdltRTF
-         THksOhbUPhXqls5hxypYrKAz5eWbMfbtcRDueYlzqIbGswghd23GlcYeMO9JsQqx6jbV
-         d2q7aoL8+UqjqVkYApg0jjwAw/Qa6FxN4vNyzPJY/b9nhrB2KyCK7UAE3L/tqByskuQ1
-         FBXUeHdiB85q8EcBLGoydG1iodEyoTw78Y+AAepJMIqISvAKQGJeSUe+zYuzP6nBZFwQ
-         W6g3LNDRBf1U/ennN56X1QOxxrn9Q0uZlYTIBDZODm66vQrLBXvczPcHyJ89D3pU963z
-         os5w==
+        bh=PgzZsAKfBWRjAFrygND+28ippvSbng55TBEoJdse+SE=;
+        b=e31jRY9OgHxq9aBEGskcxaDhcjDdqJ5AlYUNSolE1ptWAm5JIIB29D+mAqhAEaf3Vq
+         Y4yz2n37UHwYFbHuauEXhhpZCXreT41Rg5WNYH7yn97CTfdpC3773HJ+Pq4vlrFY1BMZ
+         Avc/XB2T7GAs5kPd06aQOo05/gZYbBsAbp7VJjbwEa7Nqomny+tIyT2H1jN2T2IkBaPz
+         V2jWBnGOMkR0rQFP70apq/sMUe4fvtWSVNnWod6kHvTiz3f6CWdJ232Y0A+PwdbzUIzF
+         y4iFhRLhZN4G02UkztPS51p5D7OsbNfrVUjgKFgpt0t5P7lnWX4Bp/V6ar17+SaZZ7KJ
+         raXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798790361; x=1799395161;
+        d=1e100.net; s=20260707; t=1798790384; x=1799395184;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/kUS6EqPLrI+vJmM7+uBq5PCMjEbyvRbFmtdJWiqTYI=;
-        b=LT+mvuL5wWAeXssM0j2DuIHmUme5A4EvrDSWrvlUCSi3ljItXdYA9o82Xoon5qJRdA
-         IwTkviHMYzoy05E4bGKVwxQMP4mxu+4IPIvfS4WgCkBWXFIigs325E6SQREoet5iU3Fr
-         O0PuuvZ0P3PfWeK+fYkqmxBesbxLU15wwAqlCP00qTcH0GtudogQw99kpCegVqJnmnAZ
-         zeWzo0UmzdXQcntpjkc3mZyifAWO47G1OsS/yL3ZEBBFkj6bKCpSybA/w5bdUeYq8OpT
-         lE1aat+s1iA2dInmSmvvktH8HlXiyOPfS2rzPVg9hG9nY1Z5I5OAB38VX6DPwjjNK2D+
-         z5sQ==
-X-Forwarded-Encrypted: i=1; AL+hErF6YQ2efLSn8Eak0YMn5mpR4uCycPMFXGLoZ8ZqcbXwQrsTZhPYtvvbO+jmzzj6RUa7dXBSUhBRYfw6ask=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3i7AVOIjLc2ka7Iexr1dTAnId0vAqWOgX+2dwiJDXBfFnNKGu
-	LJaHfEa35WmcSjZ8ekdM0MgTrIxdcnRdKFLYeUHaGnbV0UrP4fbndVXa
-X-Gm-Gg: AZFdTZfzOWcZLnEQvzm+MVmHnRua2vZZfbSIpCeE6tod9n4OYhMyEYKmbWjYzD1MMEf
-	eh/gMtBZXWcMDPDaAUxTSbElNn58cSlnajO4HUsX99NDw6dTBGmEsqg/jIUeSp1PRgCvMgWRaw1
-	ytCYZSDvSkuAbchjje4H43NpAX9KdqfYw48PvoQFu+/qI1JIpLMQWshYIi4P/AZuYLbbpVG4es4
-	dg9gO2pu2JLSxSc6VJtONfGdxPLtT+bkKoD+CpbbuXGfz0PXKEhvNKFMO6oC3YznnkSdAJMp+XE
-	8s5dK/aKkwxMtPm5uYRC7WgwjmKPlNBwlqF+CQGxqCmkkItrPumU7pyeLd7yngI4p8GPwUoURHg
-	ha5Xktfxh7nKXxQJbajiSE0QUTsvR9y1PJkeiDRdkqsjNKQg8owEwVSqYtsUpirCJWfi85jm/Pi
-	t9wuTPmGAiCBIZL6QQFuswggHRX48x8RE8Q8gTVLDY52ivCdoVu8Fuigt892jmg7dyXorZos/jB
-	vnNto4g7/aYOta4gArBOG99EFQtJf8eZg1dl5X77EOAx0+65l6TOymOKphIkaPbdJa0DXlMc6KM
-	JssNKQKfYrLBTz20r6R6BVjPs1IaSDik0LJyR7QoUtcA7qZyqNg=
-X-Received: by 2002:a05:651c:506:b0:3bd:87f0:60 with SMTP id 38308e7fff4ca-3c1ea46ba68mr62463131fa.0.1798790361117;
-        Thu, 31 Dec 2026 23:59:21 -0800 (PST)
+        bh=PgzZsAKfBWRjAFrygND+28ippvSbng55TBEoJdse+SE=;
+        b=qKr50Bb0MjaUFWTMwgQuFXpz5OfwxWWa6LNGJmNeEQlqC0+yGODIg8AhGq2Dn1uLG9
+         kP6sozCH+CsW1H3kUUyy9D84Tsj5Z7jL+qQvEPBPfi+WPo9Q+ykcQ65IY0fAJKCcKMHf
+         DYCKQaE5pZqOSVX0OAzDUGRHEleyzrwqbCdWssaOwSovJkLo6l2uwNJCAn7l0TD1KV93
+         t6x+vZxAwYQupiDpwFM0J+4gkE0iVkuI47p4KYHgujRyZha8U8e7De5SFKrosM7ACDNe
+         c8AdfK0I+CN2JKwT4V1aK7JFBNN8JmJIvUt3v77AytM6iacq3NdbSyMqTnef06FSnGVf
+         eCvQ==
+X-Forwarded-Encrypted: i=1; AL+hErHn5HXRZEkRflAm05xl+/EEID1KkF5pTxN0tXmdvP3L7e0WzLjxwX+O9Qy8r1A+RyrTn92YKirdlNb19jU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEaV/RKYZP/U99t4z9PkjceUQV6i2FsJ8j4SM4XiJpnBFMx48Fz
+	+w2QYDtVqnomHIcTyDZbhCFOlZP2Bv2F4Ak7qehxtJgJ82CqWX+QHPZNJTf9Phhy3xyHhQ==
+X-Gm-Gg: AZFdTZdAfhUh6Hj430OycjhkEzOIqkNuePBCf4x4shmhatm7nlmMCV3/rYcTRl3q+Hb
+	Qxq8RZx+Fsnmat6IWPGg9vmJLJDpAzg2PPV5TXGh5/d33iCz0AyQZ9S2uMjjXxtj79sCyxRsl7V
+	8XTb81D8EREGY0nbqkHA7uVgizG+MLhznBScxZsXqMbGIambxZus5oQd5XCTfcDPPNkiCQjoGhL
+	pJPXxCdReV1TZCG7iO8GqXfZQ6dz/oHe8h729xtwnd9kTLPOpYQ6acO3IDA7MERJ2wZDvsBl94k
+	cTCcqbQuZNkO3XPYr4cupXTjtzIvRj96BxRT/n3YtgjIu7NPbQIyPK2AUljlQPdFvbIyyX4FU7t
+	YywkFLMQ3e5lBlS5tVeVfJ9wo4LYO11H8+EQw22M6dC9J8H1fOH08mrxP6iY6A1bmfGinhTGkiD
+	L1N4yr7xFc1ez8mrWUWrPBG0bEKmqrsuWWCIc+S/bPdsyc5I+AGydiLafq+L0FLMBpmVBo6ADzx
+	AdBtG70XAwZgQcGQI7IRh93btJ/9j9+wCITAcBHjCvmwt7GioTTCY2HB6SU5m6I1oEM931Sxij3
+	H0pNnmJIxZgVZJimDMd/EsgQLHE/8lrKz3uxR39wP0MtF+R3+4E=
+X-Received: by 2002:a05:6512:4207:b0:5c5:ac2e:df1 with SMTP id 2adb3069b0e04-5c5ac2e11cbmr5719454e87.17.1798790384451;
+        Thu, 31 Dec 2026 23:59:44 -0800 (PST)
 Received: from [127.0.1.1] ([5.195.0.145])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.59.19
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.59.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 23:59:20 -0800 (PST)
+        Thu, 31 Dec 2026 23:59:44 -0800 (PST)
 From: Jiawen Liu <liu1298662399@gmail.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Chen-Yu Tsai <wens@kernel.org>,
+To: Sebastian Reichel <sre@kernel.org>
+Cc: linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] regulator: axp20x: fail probe on polyphase read error
+Subject: [PATCH] power: supply: rt5033_charger: report charger property read errors
 Date: Fri,  1 Jan 2027 11:45:56 +0400
-Message-Id: <20270101074556.296-1-liu1298662399@gmail.com>
+Message-Id: <20270101074556.324-1-liu1298662399@gmail.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -97,157 +96,123 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On the Pine64's AXP803, the polyphase setting determines whether a
-DCDC output is a slave. The driver treats a failed RSB read as zero,
-which can register a slave output as an independent regulator.
+RT5033 charger property helpers do not check I2C read errors for
+status, charge type, current limit or charge voltage. They can use an
+uninitialized register value while get_property() returns success.
 
-Read the setting before registering regulators and stop probe on a
-read error. Pass the checked value to the slave detection helper.
+Return each read error through get_property() instead of reporting a
+value from the failed transfer.
 
-AI helped review and draft the changes. QEMU failed the read before
-registration; no PMIC was used.
+AI helped review and draft the changes. QEMU injected read errors into
+get_property() without charger hardware.
 
-Fixes: 2ca342d391e3 ("regulator: axp20x: Support AXP806 variant")
+Fixes: b7653853d5b1 ("power: supply: rt5033_charger: Add RT5033 charger device driver")
 Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 ---
 
-diff --git a/drivers/regulator/axp20x-regulator.c b/drivers/regulator/axp20x-regulator.c
-index c291d76df2f0..7e4de7554311 100644
---- a/drivers/regulator/axp20x-regulator.c
-+++ b/drivers/regulator/axp20x-regulator.c
-@@ -1768,19 +1768,14 @@ static int axp20x_set_dcdc_workmode(struct regulator_dev *rdev, int id, u32 work
-  * This function checks whether a regulator is part of a poly-phase
-  * output setup based on the registers settings. Returns true if it is.
-  */
--static bool axp20x_is_polyphase_slave(struct axp20x_dev *axp20x, int id)
-+static bool axp20x_is_polyphase_slave(struct axp20x_dev *axp20x, int id, u32 reg)
+diff --git a/drivers/power/supply/rt5033_charger.c b/drivers/power/supply/rt5033_charger.c
+index 5d5419807970..3dd88bee3116 100644
+--- a/drivers/power/supply/rt5033_charger.c
++++ b/drivers/power/supply/rt5033_charger.c
+@@ -44,12 +44,14 @@ static int rt5033_get_charger_state(struct rt5033_charger *charger)
  {
--	u32 reg = 0;
--
- 	/*
--	 * Currently in our supported AXP variants, only AXP803, AXP806,
--	 * AXP813 and AXP15060 have polyphase regulators.
-+	 * Only some AXP variants have polyphase regulators.
- 	 */
- 	switch (axp20x->variant) {
- 	case AXP803_ID:
- 	case AXP813_ID:
--		regmap_read(axp20x->regmap, AXP803_POLYPHASE_CTRL, &reg);
--
- 		switch (id) {
- 		case AXP803_DCDC3:
- 			return !!(reg & AXP803_DCDC23_POLYPHASE_DUAL);
-@@ -1790,8 +1785,6 @@ static bool axp20x_is_polyphase_slave(struct axp20x_dev *axp20x, int id)
- 		break;
+ 	struct regmap *regmap = charger->regmap;
+ 	unsigned int reg_data;
+-	int state;
++	int state, ret;
  
- 	case AXP806_ID:
--		regmap_read(axp20x->regmap, AXP806_DCDC_MODE_CTRL2, &reg);
--
- 		switch (id) {
- 		case AXP806_DCDCB:
- 			return (((reg & AXP806_DCDCABC_POLYPHASE_MASK) ==
-@@ -1807,8 +1800,6 @@ static bool axp20x_is_polyphase_slave(struct axp20x_dev *axp20x, int id)
- 		break;
+ 	if (!regmap)
+ 		return POWER_SUPPLY_STATUS_UNKNOWN;
  
- 	case AXP15060_ID:
--		regmap_read(axp20x->regmap, AXP15060_DCDC_MODE_CTRL1, &reg);
--
- 		switch (id) {
- 		case AXP15060_DCDC3:
- 			return !!(reg & AXP15060_DCDC23_POLYPHASE_DUAL_MASK);
-@@ -1818,8 +1809,6 @@ static bool axp20x_is_polyphase_slave(struct axp20x_dev *axp20x, int id)
- 		break;
+-	regmap_read(regmap, RT5033_REG_CHG_STAT, &reg_data);
++	ret = regmap_read(regmap, RT5033_REG_CHG_STAT, &reg_data);
++	if (ret)
++		return ret;
  
- 	case AXP323_ID:
--		regmap_read(axp20x->regmap, AXP323_DCDC_MODE_CTRL2, &reg);
--
- 		switch (id) {
- 		case AXP313A_DCDC2:
- 			return !!(reg & BIT(1));
-@@ -1827,8 +1816,6 @@ static bool axp20x_is_polyphase_slave(struct axp20x_dev *axp20x, int id)
- 		break;
+ 	switch (reg_data & RT5033_CHG_STAT_MASK) {
+ 	case RT5033_CHG_STAT_DISCHARGING:
+@@ -79,9 +81,11 @@ static int rt5033_get_charger_type(struct rt5033_charger *charger)
+ {
+ 	struct regmap *regmap = charger->regmap;
+ 	unsigned int reg_data;
+-	int state;
++	int state, ret;
  
- 	case AXP318_ID:
--		regmap_read(axp20x->regmap, AXP318_DCDC_MODE_CTRL1, &reg);
--
- 		switch (id) {
- 		case AXP318_DCDC3:
- 			return !!(reg & AXP318_DCDC23_POLYPHASE_CTRL);
-@@ -1855,7 +1842,8 @@ static int axp20x_regulator_probe(struct platform_device *pdev)
- 		.driver_data = axp20x,
- 	};
- 	int ret, i, nregulators;
--	u32 workmode;
-+	int polyphase_reg = -1;
-+	u32 workmode, polyphase = 0;
- 	const char *dcdc1_name = axp22x_regulators[AXP22X_DCDC1].name;
- 	const char *dcdc5_name = axp22x_regulators[AXP22X_DCDC5].name;
- 	const char *aldo1_name = axp15060_regulators[AXP15060_ALDO1].name;
-@@ -1878,10 +1866,13 @@ static int axp20x_regulator_probe(struct platform_device *pdev)
- 	case AXP323_ID:
- 		regulators = axp313a_regulators;
- 		nregulators = AXP313A_REG_ID_MAX;
-+		if (axp20x->variant == AXP323_ID)
-+			polyphase_reg = AXP323_DCDC_MODE_CTRL2;
+-	regmap_read(regmap, RT5033_REG_CHG_STAT, &reg_data);
++	ret = regmap_read(regmap, RT5033_REG_CHG_STAT, &reg_data);
++	if (ret)
++		return ret;
+ 
+ 	switch (reg_data & RT5033_CHG_STAT_TYPE_MASK) {
+ 	case RT5033_CHG_STAT_TYPE_FAST:
+@@ -101,8 +105,11 @@ static int rt5033_get_charger_current_limit(struct rt5033_charger *charger)
+ {
+ 	struct regmap *regmap = charger->regmap;
+ 	unsigned int state, reg_data, data;
++	int ret;
+ 
+-	regmap_read(regmap, RT5033_REG_CHG_CTRL5, &reg_data);
++	ret = regmap_read(regmap, RT5033_REG_CHG_CTRL5, &reg_data);
++	if (ret)
++		return ret;
+ 
+ 	state = (reg_data & RT5033_CHGCTRL5_ICHG_MASK)
+ 		 >> RT5033_CHGCTRL5_ICHG_SHIFT;
+@@ -117,8 +124,11 @@ static int rt5033_get_charger_const_voltage(struct rt5033_charger *charger)
+ {
+ 	struct regmap *regmap = charger->regmap;
+ 	unsigned int state, reg_data, data;
++	int ret;
+ 
+-	regmap_read(regmap, RT5033_REG_CHG_CTRL2, &reg_data);
++	ret = regmap_read(regmap, RT5033_REG_CHG_CTRL2, &reg_data);
++	if (ret)
++		return ret;
+ 
+ 	state = (reg_data & RT5033_CHGCTRL2_CV_MASK)
+ 		 >> RT5033_CHGCTRL2_CV_SHIFT;
+@@ -520,32 +530,36 @@ static int rt5033_charger_get_property(struct power_supply *psy,
+ 			union power_supply_propval *val)
+ {
+ 	struct rt5033_charger *charger = power_supply_get_drvdata(psy);
++	int result;
+ 
+ 	switch (psp) {
+ 	case POWER_SUPPLY_PROP_STATUS:
+-		val->intval = rt5033_get_charger_state(charger);
++		result = rt5033_get_charger_state(charger);
  		break;
- 	case AXP318_ID:
- 		regulators = axp318_regulators;
- 		nregulators = AXP318_REG_ID_MAX;
-+		polyphase_reg = AXP318_DCDC_MODE_CTRL1;
+ 	case POWER_SUPPLY_PROP_CHARGE_TYPE:
+-		val->intval = rt5033_get_charger_type(charger);
++		result = rt5033_get_charger_type(charger);
  		break;
- 	case AXP717_ID:
- 		regulators = axp717_regulators;
-@@ -1890,12 +1881,14 @@ static int axp20x_regulator_probe(struct platform_device *pdev)
- 	case AXP803_ID:
- 		regulators = axp803_regulators;
- 		nregulators = AXP803_REG_ID_MAX;
-+		polyphase_reg = AXP803_POLYPHASE_CTRL;
- 		drivevbus = of_property_read_bool(pdev->dev.parent->of_node,
- 						  "x-powers,drive-vbus-en");
+ 	case POWER_SUPPLY_PROP_CURRENT_MAX:
+-		val->intval = rt5033_get_charger_current_limit(charger);
++		result = rt5033_get_charger_current_limit(charger);
  		break;
- 	case AXP806_ID:
- 		regulators = axp806_regulators;
- 		nregulators = AXP806_REG_ID_MAX;
-+		polyphase_reg = AXP806_DCDC_MODE_CTRL2;
+ 	case POWER_SUPPLY_PROP_CONSTANT_CHARGE_VOLTAGE:
+-		val->intval = rt5033_get_charger_const_voltage(charger);
++		result = rt5033_get_charger_const_voltage(charger);
  		break;
- 	case AXP809_ID:
- 		regulators = axp809_regulators;
-@@ -1904,12 +1897,14 @@ static int axp20x_regulator_probe(struct platform_device *pdev)
- 	case AXP813_ID:
- 		regulators = axp813_regulators;
- 		nregulators = AXP813_REG_ID_MAX;
-+		polyphase_reg = AXP803_POLYPHASE_CTRL;
- 		drivevbus = of_property_read_bool(pdev->dev.parent->of_node,
- 						  "x-powers,drive-vbus-en");
- 		break;
- 	case AXP15060_ID:
- 		regulators = axp15060_regulators;
- 		nregulators = AXP15060_REG_ID_MAX;
-+		polyphase_reg = AXP15060_DCDC_MODE_CTRL1;
+ 	case POWER_SUPPLY_PROP_MODEL_NAME:
+ 		val->strval = RT5033_CHARGER_MODEL;
+-		break;
++		return 0;
+ 	case POWER_SUPPLY_PROP_MANUFACTURER:
+ 		val->strval = RT5033_MANUFACTURER;
+-		break;
++		return 0;
+ 	case POWER_SUPPLY_PROP_ONLINE:
+-		val->intval = charger->online;
++		result = charger->online;
  		break;
  	default:
- 		dev_err(&pdev->dev, "Unsupported AXP variant: %d\n",
-@@ -1917,6 +1912,13 @@ static int axp20x_regulator_probe(struct platform_device *pdev)
  		return -EINVAL;
  	}
++	if (result < 0)
++		return result;
++	val->intval = result;
  
-+	if (polyphase_reg >= 0) {
-+		ret = regmap_read(axp20x->regmap, polyphase_reg, &polyphase);
-+		if (ret)
-+			return dev_err_probe(&pdev->dev, ret,
-+					     "Failed to read polyphase configuration\n");
-+	}
-+
- 	/* This only sets the dcdc freq. Ignore any errors */
- 	axp20x_regulator_parse_dt(pdev);
- 
-@@ -1929,7 +1931,7 @@ static int axp20x_regulator_probe(struct platform_device *pdev)
- 		 * skip it, as its controls are bound to the master
- 		 * regulator and won't work.
- 		 */
--		if (axp20x_is_polyphase_slave(axp20x, i))
-+		if (axp20x_is_polyphase_slave(axp20x, i, polyphase))
- 			continue;
- 
- 		/* Support for AXP813's FLDO3 is not implemented */
+ 	return 0;
+ }
 
