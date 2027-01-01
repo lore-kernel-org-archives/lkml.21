@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798810291;
-	b=sqOCTGDU71L2iKB/5hXLrvCC1rh8aJeAF6nD+6/q7MbaIWJbKwaw2JPmGbzUCdiCdl91
-	 CTpLDd4uEcs6Ly8xPvrwA8edIZ+hJp+/ngNDO2ixzfJ+9IOt5uI9a4zQyWOkKhU9Tvtvb
-	 Z/2+i/w/ZSh1gko5Xve0qALG3YbgN19xZuAwxU9Gu7aOR4kxK8aD7rNkQsxkmQY+8sfeX
-	 Heb7JPbVydRt9eYKgAlkVatKrFcOOGHUa4Ph8SMOcJ10Aa/khE+Yjs2aZvBBRbhIGx4Da
-	 iZHgEUEGRQSx3NEgqrTKmKHO2Ndet4+MTFnPrdJgKzAnO0RPXn93F37Ys684il4CCew==
+	t=1798810298;
+	b=S/wKkgP/15SBchWYNUBuVJLlFaqvXOTmR9kmjbSfFzkpJcMVGfkhpsIioUf+yqMPstVd
+	 Fq14vCIejPqGHhRBKQUdVJngFxmQRB51Fflte5QlIPL9orx4ftgBIGI8IYh6dYq6pPV6j
+	 hRYts3PwjzQ4f+/jOzhwEamalulrV92woILYln37ydQZC4z1nrwIL/OCrL3wBECw2Wr7d
+	 Tvw2co0ZHSv1MV7hUMaL3ImLB6NEvDZ15xyFY6flIU5DqmsDhQGgt16i/eprcAxsxbI1k
+	 Gw2kqrqrK9xyUCMgSOLcyXOf8YSkWKhdFG1KSxX1tOMFs/UebR+jJmR+pjCbKJPhyqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798810291;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798810298;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1oRrz90xBWEqn9lbBB42oea2D08yg5jyNYrMatSQwRU=;
-	b=fA+MeYozujfOlqpbRPQGJRq3EF9hOq7cJiui/y/+cwtJxEzQsRBCvVA47riJvfK+SKya
-	 uuV/MH/nGSsvCrIJD+JYNLzR79bX6n7pVsIBZKmuCJv7VLumA25gogHF/dxuvfpmDMG88
-	 +7VIZKSPLkIKlzaNfbxRKrKlU+smwd4J2+gnfXvpvRcPw3dmaFfS1dfjhh3/H7sp5+Yf7
-	 Dj4gZGp7f6ex69JQoUBQ6IyaW0Ggb+X/AenpNA+/lNhPL0jStWXEkR+sK3Z1wfeUk4ZkQ
-	 LAJfKdy0pVy56TWilnLjSLh1+pFQ2rI8ZpGBx5N3xqnTFCGJJ0yKhIShPNZE5SgiwMA==
+	bh=Jgh6lhYVjdeagYC0uNcT4uhKpWwYrwpM7gSP/UDdW+A=;
+	b=X90dWq0n0MkrHNen1+/RaJPnaIo6x/CDfXI741P8JXAuYMhnEQd54fzDnYGxPNceIKdL
+	 MdURVkSepZihI9+SxLn2GXM0RNC+zYO1yxJZVq8MTUkH4yBsnQexKBgAJw+1qi2PjZ+hp
+	 dYAsVLL3aCUmxHqq5Gr9ybIZsXv17Ozk9y5aejvLmRY8EqYtds8uWUa3kxsNy3XpmaK07
+	 hRHtT393hPlMHbo1pg3HMkzL6EEg8mjCQPJnNu4iQnZAZeDU913bOmw0zPOlZUgHmD+RU
+	 JJ4B7DKdfH/MNkU5zYHe7Cfoz6wfMs/TtJQCW0RLt2BOIsz8FUAeFHHMv3ckidBWBcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vaPkjojA;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RX+L89pH;
+	arc=none smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA4B606A683
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 13:31:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AA4B606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 343F3606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 13:31:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 343F3606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vaPkjojA
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3bb815fec7bso3745740a91.2
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 05:31:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RX+L89pH
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f71330bc20so74853855ad.0
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 05:31:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798810291; x=1799415091; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798810297; x=1799415097; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1oRrz90xBWEqn9lbBB42oea2D08yg5jyNYrMatSQwRU=;
-        b=vaPkjojAEuLchQF8e/+1Xv8IdaUYZo+Vrl4OfLU8QvtmqNPp/PLVXMC5u/af7RkyRZ
-         Syfy0V5RTcgmKolyoZfqQq4Y0pSdzIj2hGUOEIGXWIFixapYIEuPtxhAqlZKvFQ1XhEJ
-         RF1EFkTTgSyOFQxQzKZ/adUHFfUq8c/1PQgs3Y822J54g/YwGxJFxIdKqfAqkRwKbFXW
-         b3LSfRs/dLw0v72DIpuYqQDZyd/ZAnc4GIpFQdZ3G+Ck3kyao2/+n0xGaIRgmnHWLpGw
-         h0FR+muRch705bxfflFp1/q6KJVHbgEldK3yKeYY8CM5lcmMtKyAnscLbXaQNvDqK1CQ
-         bf4A==
+        bh=Jgh6lhYVjdeagYC0uNcT4uhKpWwYrwpM7gSP/UDdW+A=;
+        b=RX+L89pHRrun9MsPpPQsWa2Aa/dW92lHxcDt98/8VTGc7nKYLBpy3eM4nZ2znBmI8h
+         0C47XbrF3Ma0ZlkJ0jFgZg5wdIAdnwaeKPICvrsn2RSkyh3ZZQX2TBtzd9cmZSCS/FuM
+         rWLGPSXpWOt3U1HQW14ZT7OaDy7QKbF4r7XR9To1EogHNaj6M/1WsXj39I2/HK3w8Wy+
+         +9H1qTWqahfkyiQUkyfhUepEQC4kzETG48CV+65O0k+rY8wTvZyQeM80CVIb0cyyHdPQ
+         3zVzVeYzd2v7wzrt9YgflBXEkZ8iqtz6pl9rWdc3sALUkkixWj//yVabd2vXP9QsnHOr
+         r4bw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798810291; x=1799415091;
+        d=1e100.net; s=20260707; t=1798810297; x=1799415097;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1oRrz90xBWEqn9lbBB42oea2D08yg5jyNYrMatSQwRU=;
-        b=jpE+hu2YBM66RLce631KUuuVF4h5KtQtCFiRy0cezq4p+o1jU7Bd8adf91rLmOWAqc
-         irtQlUFEDeZevafF6p0HTqq6l/YSkyXvZqPqDYHRdyahI/geeLYB6JBGJURGZIPmgehY
-         bDbhnWfC5O08lR8HSaxk8YR4cAx38sl6bbO0KIyZuXyJ8TIIOjSkPDU8WIPZqd2Jsp2R
-         CyTjVQ1zZzDktDKXT9EWZTUBZAgKV7KbLst+1V8TlFhWil3Jg6ngJye7xG2SX/qJ5zOp
-         V0E1qp1bpQ8E4Iu6IncAkehJYImOqbcdJ7KbW5kEMDjo0K9NBSfkqhmGoup6sXx+HN5L
-         5v7A==
-X-Forwarded-Encrypted: i=1; AL+hErEJNtvCgAhq4vbSiIOzLEwdrRC+vaaL/AE1DImtFtQSkZq/ZmbSfi6U3JLi+zYCyrsyxyOgPUn910ueqWY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFPAMu0H5pBlOxDYbhhpi8IT0EEJo8q4TtPzCrYJl4C7NhJlof0
-	pLY6lsp0Va1+cbCzvOR0i9M8QMPXPKNS3/AtxAQsdKWoQwfjd+ciRmkW
-X-Gm-Gg: AZFdTZeY7tLqxToNPugucHwEMjitoUjBho6hzPhHVsp+Tg68z3wK0++7L8y4ea+pG0k
-	lELSFvuDZOJNtPVrZF8rnXoOu17+2kFBsiO54RzXDNPZFoqCY1eOauZPdQu4ZeSouc8UxBI9IXD
-	s8Yo9Pcp3AtjQ6Jiv6vCktVngnRMKE2wHUgv2CRMvECTpob+4cvxewNgIR2DrptVQIxY2vHmkMz
-	HJpo4UrlnloUMszl12lhgQREQzoSOK1OZVye1WglR++d9s5Pg2aAAcXYGRmwLDuh9bJf/pU617V
-	7pZHn8RlhWe2HXIwXgkaOphGEwq35bzuVNh8snbSPF2fcsu1Ms4MtTKoIx7IruCGLq5Zlz+4JH5
-	6egnDTNnB5nH4KYCaz4MajiSma6neO4rPnrewb4WGpv92A4YBkCJDWOOizkSz5AuP+ePxhxzBw+
-	ABEeBTJtgdPDxeSQH42zTZ+t9WnY4fLwRHCy0jpn1etG6IhNj8Xpk2NmB1XasBXebhxdk1Xu8PD
-	S9S9rVQ6L2jr/Z8BhS4OCJNUwbD0/LjwPae0EM32OyR9yDjgiyNR3D1mwlVL1IUdFuy6A/lKIjJ
-	QrY1SLghQ7nC1meZJI7GomCmfxP3SMhSEnYRU2qvmabOOyabvNenoyaIojuaIZG+ZLvBhVTrgnU
-	wQntUPw==
-X-Received: by 2002:a17:90a:c2c5:b0:3b9:48dd:29b7 with SMTP id 98e67ed59e1d1-3bbbaeb582amr27205503a91.5.1798810290692;
-        Fri, 01 Jan 2027 05:31:30 -0800 (PST)
+        bh=Jgh6lhYVjdeagYC0uNcT4uhKpWwYrwpM7gSP/UDdW+A=;
+        b=0KngHcRwOqeYCy997NDHGVdioos52HMOVTsw0Et2JIMdU26s+bxx26bNGH1bf6R3xG
+         Duyb5isfRqrtbHLXu5YywBxzrA5XHzjgb3Urs2wUGc32cJDt1pltK0NNEQkmyQAwpXOX
+         z3WtVyVLhQPayBhQLPN798iNyjpfyDHlZWu7iG8JmETNz2jxmPXU51QJBo2QXQJ+GV9p
+         gp3eFSsyuCDZ3rE5lJfCH97Q4szfDTmbyWxAiRS7HXyut0pz2ERMI/uJQflnn+2EvoeQ
+         X+883ATabi4BcdywpETCbYyERSxsnuaNZwBDnNh41WLQ3UrWpgsSmQPA8IpbOzaIffr2
+         +6rg==
+X-Forwarded-Encrypted: i=1; AL+hErHDbA8X0Yz00iYV2Rsu86i0co4ILjsuSsiaVZTMv0kqTJ0AAAtw1z5N3YG8+LVkAQhKe8aqTdOk7w+g41U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHi68Ux1c5B3YRqU3VEocnJhG35l4PGJpG3hgxzeAymBj2JGwja
+	H5FjcuQlMA00qH0jqGQKhy5VFEwD9g2p0dJ+ItYJGQVfOsVULsXSSm8c
+X-Gm-Gg: AZFdTZf7y2vGcvYASi36zXqgDFQ6fmqNjnPKbc1cd7CfA/Kpg430tlUt+OLYpN3Gv6B
+	ShEnywuzS90WYitLfZQfksERqKJfd0lc32JQ73qth6vXEg+K3vyCxqfGWQyCDEIkn9BwVRLYro8
+	Db4aUcyUfzN2p/VHXK5NNgxdqWayC43ZDAaFKYgfAgScOHMy2hajUC5Db5+4fORCW9B7B5nsJBG
+	gZ9aT5RRm4EInyfNpb17PhiVSjKvlEWawth+WqMmsy4olc1sckrtwZt0vilIAM4NVag7+qXesej
+	ZhR+qw9L9Cfd7xyvs8extcKzHigb33QxDTouWfqkpisj5+XcC4k2dFvoHJyL0Ke0aLXfowz9kMC
+	Ib+stU5DOHPAbW3iiSdeb9cyPDjgkdfa1zLc5XbEZqIp+wf1UJuJF5NfsgHVeMya+xWmNNfSmmE
+	a4HvQQ4vkMbsSfGMOx/cnCvrhXn0ZX8ot+FScWvIPmxIpOgvrYkh4Uss/ofIs8A71AVo99fi8ag
+	BlmKU1JHFTUg3D6rnieqhF0wWj+PhldadWdRQICPx5E5TxSJM7ElGXBFGVe6sO25ngRt5Cc4FeZ
+	vpEz8BpR679AltivoAb6AG1suBEsXwd8suTwJ+45eQ8kdkejQW3EbFxcR9Kr
+X-Received: by 2002:a17:903:1a6f:b0:2f7:159e:1b95 with SMTP id d9443c01a7336-2f77233b3fdmr308422355ad.26.1798810297433;
+        Fri, 01 Jan 2027 05:31:37 -0800 (PST)
 Received: from vineet-kernel.. ([27.7.107.200])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb190f8c1sm21629960a91.1.2027.01.01.05.31.26
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7fcc0bb6esm130939995ad.4.2027.01.01.05.31.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 05:31:29 -0800 (PST)
+        Fri, 01 Jan 2027 05:31:37 -0800 (PST)
 From: Vineet Thakran <vineet789thakran@gmail.com>
 To: Catalin Marinas <catalin.marinas@arm.com>
 Cc: Andrew Morton <akpm@linux-foundation.org>,
@@ -89,12 +88,12 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	Vineet Thakran <vineet789thakran@gmail.com>
-Subject: Re: [PATCH 3/5] mm: kmemleak: hold scan_mutex while freeing the kmemleak objects
-Date: Fri,  1 Jan 2027 13:31:23 +0000
-Message-ID: <20270101133123.749383-1-vineet789thakran@gmail.com>
+Subject: Re: [PATCH 4/5] mm: kmemleak: stop the scan thread with scan_mutex held
+Date: Fri,  1 Jan 2027 13:31:31 +0000
+Message-ID: <20270101133131.749660-1-vineet789thakran@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261222161059.2390225-4-catalin.marinas@arm.com>
-References: <20261222161059.2390225-1-catalin.marinas@arm.com> <20261222161059.2390225-4-catalin.marinas@arm.com>
+In-Reply-To: <20261222161059.2390225-5-catalin.marinas@arm.com>
+References: <20261222161059.2390225-1-catalin.marinas@arm.com> <20261222161059.2390225-5-catalin.marinas@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,23 +105,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 22, 2026 at 04:10:54PM +0000, Catalin Marinas wrote:
-> Keep scan_mutex, also taken by the readers, held until the objects have
-> been freed.
+On Tue, Dec 22, 2026 at 04:10:55PM +0000, Catalin Marinas wrote:
+> A "scan=on" or
+> "scan=N" write that passed its kmemleak_enabled check before the disable
+> can also start a new thread after the old one has been stopped
 
-Looks right to me: kmemleak_seq_start() takes scan_mutex, so a reader
-can no longer walk object_list while __kmemleak_do_cleanup() frees the
-objects.
+Reproduced this case and confirmed the fix. Tested on arm64 QEMU with
+KASAN_SW_TAGS and lockdep, on the mm-new commits, before (216bb802c3d7)
+and after (902e31654).
 
-I only checked for regressions, on arm64 QEMU with KASAN_SW_TAGS and
-lockdep, on the mm-new commits before and after (216bb802c3d7). "echo
-off" with concurrent readers and "echo scan" writers, followed by "echo
-clear", behaved the same on both, with no splats or lockdep reports.
+The window is narrow, so both kernels had two test-only msleep(5000)
+calls: before start_scan_thread() in the "scan=on" branch, and after
+kthread_stop() in stop_scan_thread(). A module then registers one object twice with
+kmemleak_alloc(), so that kmemleak disables itself from outside
+scan_mutex:
 
-Not covered: the race itself, where kmemleak is disabled before
-kmemleak_init() sets up object_cache.
+  before  a new scan thread starts after "detector disabled" and stays
+  after   no scan thread left
+
+"echo off" with concurrent readers and writers gave no splats or lockdep
+reports.
+
+"echo off" alone does not reach this case, as the writer checks
+kmemleak_enabled under scan_mutex. It needs a disable from an error
+path.
+
+Not covered: the double kthread_stop() case and kmemleak_late_init().
 
 Reviewed-by: Vineet Thakran <vineet789thakran@gmail.com>
+Tested-by: Vineet Thakran <vineet789thakran@gmail.com>
 
 Thanks,
 Vineet
