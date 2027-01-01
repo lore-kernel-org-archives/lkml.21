@@ -1,56 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798843714;
-	b=seZ+Mlvm7ssjvSV/aJl1DiVJ2DG/sL31Qw05dlkE1HAD7QaMTbrJ0ZNjQ8wmp2dfYk6z
-	 Dp53GmgrDjOtRm6rCiaxTmCn1xzczmm185uGnQ12vT6uhu/Zpw48tHofwKcLzJg8gx81Z
-	 oputCqm9lRq7dvrdkCf5YO9O9PX/mf+H8v8CePJqgSHuLj6aNRDnSP5JaqAf0IeEUlr75
-	 IOL+38qQzKUrhJHT8Z3bdf0a6s4gCcb8zonusdmiouw/9UWAyVYm0yYe+0GDZBjWHHt2n
-	 kjE/w3duaZTUuAPYCD0othQH5f7KP0fHx1bTQ1FRo1F8trDXsb1E4JAjqei6Vujdubw==
+	t=1798844044;
+	b=Q+obvk/2aTN2qUZkLMqKF8lrb5KUCn+uNK70bTehMlQ7d/YMi1WJTQ6M5tfwEthZ8jIk
+	 IQ6kX+P5zfd6seQRMq4z/8qR53LInxBCoFDQQWq64kQ4U8boqC9Wte74Ps1TgBa4n/51/
+	 A/j6HbyDBauJIhiW4I16yKZ8iUnoQtgNRhNUkvl5HUmHQn++koeD88k0Tn52srjbif+Lu
+	 FSu8BhLOClMdFx9FCKPBZPw7X4YqH6sd/ZV253zrsfyvS4ajUVjVkwPzNYSkCbAn4iRQt
+	 aHLO0ISjlBkV2Q2VecbHWTnKxR0glDDzvx1TTYb8bXZU2jS+yYJcb8XzIGlbRGiFRiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798843714;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=sNaqmwnYLrlyVRbforkafhNXd563waG1S2t7Ek1E2Ss=;
-	b=miPTG20PCUkjn5jWyr63aDy0o7fLVL7xrPp5QiUKbSbfXfbcEYHQQuQltR5OgPKhgqSY
-	 vwVnDU+NiGEjQfzJAjMbZD2zo9hE9BbMmstPWitpnrGmrykekQyB1i9EDbnZIj5l1q9RQ
-	 MlnyOYu9pjtPDuyT8UgGEa2rdcbEAOSV0uKMNK7ELgcRkKzD1MhwZuMKjPTzfB++T+mLg
-	 eLohtjHNoiBY0GH1ARrWoc5JeSd1ZymdkJcfLuQOmnb13Usrg0nfqyN0AlW+4eJu7aYdf
-	 D/Ll0KaebK9oHJQolzwBUQPwMOIuLfcSsboxj+cpuPg4GPR5lM91jtX+ggdmJ2r+c6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798844044;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
+	 X-Google-Original-From:Date:To:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Disposition;
+	bh=1IV80BO4okH+oKZ+fR3DkPfAaoNu1EWGhI/oZBhg844=;
+	b=OqDugcMZ9mPioj39CzbsvonoL2V5TAeaHUKfMIxdXS78kp+RnWiFTKoQFa7TRaX/VqlB
+	 op50UqQ0HIV8qYQZSbJS3VyKGd1//+htPuZeIjJ+0/9RYTks+j7OR4y9lbq4kBGlYMt7O
+	 NiknPZb+2XeV7VdE+HK+RYe0gAf7sShX63sd9PZiYqfLe2gf4fpZG9xiTMl/j7MZJCSuA
+	 rUSOujV72C4gqdDmXdL5PTzdGzy9DVb5519RTFb4UN4RCT18FeYh/t0Ebu87WCtUG5U9H
+	 R2IUeeDlt08FlTwUQOXDoGEIF6zlhOtGjtk+GKnJ8M3695x0vD8lffUMvn/fXeWkE3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ci3dT/31";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kudzu.us;
+	spf=pass smtp.mailfrom=kudzu.us;
+	dkim=pass header.d=kudzu.us header.i=@kudzu.us header.a=rsa-sha256 header.s=google header.b=eBWl6+fg;
+	arc=none smtp.remote-ip=209.85.160.173
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38AD1606A31F;
-	Fri,  1 Jan 2027 22:48:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DED61606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 22:54:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DED61606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kudzu.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kudzu.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ci3dT/31
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB9721F000C4;
-	Fri,  1 Jan 2027 22:48:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798843713;
-	bh=sNaqmwnYLrlyVRbforkafhNXd563waG1S2t7Ek1E2Ss=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ci3dT/31gBldEztLR9+JmuLxNgG7rAx/9aGtJiPtQa0sQpz6Odk1v4OXvZrkkKnf+
-	 msLiSEcTBdLuarNpLsKDNM9BOgPyeL63PCRY0DRlRy8IdmPEyNyBhZPcUviPcCAktV
-	 yucK43JQWH7ji+RD6NzurmdCOjDZ1dzTg7xyTMDIC5u2KBxSk8itrZgj6NgmzKfZpL
-	 uJ4AJaflzytRGeYj9rYkVYYnEAy4cCOMEZCiVg5tfOQkQ4+xa6qmj8zgtb8MP/TY0d
-	 jPKvOakTeYam8IDqyNecseiwc3RGv4H+KJUmGe7NjD/Cm7CXE/HIcdR88Rr33fYVpN
-	 yoOwnfw1HtoXQ==
-Message-ID: <sashiko-outbox-295071@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v3] net: apply the xmit recursion limit to devices
- with a qdisc
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Minjun Choi" <sbfmt06@gmail.com>
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261231224818.317-1-sbfmt06@gmail.com>
-References: <20261231224818.317-1-sbfmt06@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kudzu.us header.i=@kudzu.us header.a=rsa-sha256 header.s=google header.b=eBWl6+fg
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55f5dd35dd8so93275821cf.2
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 14:54:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kudzu.us; s=google; t=1798844042; x=1799448842; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:date:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1IV80BO4okH+oKZ+fR3DkPfAaoNu1EWGhI/oZBhg844=;
+        b=eBWl6+fgQAlepoeFd1vpv3C86eSRivVxf4vMv8OAyFLmsV+6PWvPiYT2z35G75LRQn
+         YACA/Mq9EzV5haZSbwYaKh/Xqfm+lS51qGEnB0bpMpGYIpS928q1gpWD1H0oqkYgnOkJ
+         /iYSKV6jasc3gRnKckGVE6xNHC2BUsdI7Ipty7rbK8YSy+meLLLQqrQiUemkiNkMAlv6
+         2a2xTmgrtB624P9dTXA+zvf+/fNSlJ4/c98uLU14tnewcp7O7q+uxtwnRpEjZk3+7P9F
+         g5G8JQM8xgyEYH1+f4kdIxeevzcZHfGsGGvQYI+3x5gUS32dhZ2Sb3MXia0msZ+NIxfQ
+         0TRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798844042; x=1799448842;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:date:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1IV80BO4okH+oKZ+fR3DkPfAaoNu1EWGhI/oZBhg844=;
+        b=wZP+jFxd24wR3cyjx25zhDPv4Tl5nAdCZaJ1vA2j/f+SOKmuG6tq6+lqrBmSBSo2oI
+         MXqfLvm0EA77duyUw6wf+Bu3th/mogdzoybSGLL6VhaTV9KXGlsdpbaWMimokFCJTK5o
+         jKgAs+dmKhj3N93OfN7vVukGHMBH9sOPyyR8LClZO+IKA9T5Fw6NuseECxS0a26NZDpL
+         GCEccfCwtfcj17Q28Gpzs8BbU+NSHofa9EfqDJMr+Ar0boj27w1F9JRkAEiEWu65++xW
+         muoUHpKfpeLpjoEzWAeAbhMGfWujJ15z8tZVm6+AxgOTIHi5bopugerpFFYPsRJ0osMk
+         Ttlw==
+X-Gm-Message-State: AB4q+uH2r6RzQVQrWEgV/DmqK7oqU1TgLx7UecTPGMtCgxY6awJ2Pp/j
+	+3tUF51/W/DM5OLTg8kK6h7UryzE2nR1XfLUBuUZuh9SHXgRnHMheDuYWVn39iYKsbzd4K5iNCE
+	QfLrMAQ==
+X-Gm-Gg: AZFdTZdumoQKqyT8dEWnc8+OXPzrUKZW/amC7UEPzIp1AQ30CWTiRRra/NQvWgqSOz8
+	zP6CctzbuQfdNKQQfhF1xls+NocNGIJfIA2sB3YKWuvJNlCKzzAEGZt1BmY4uM8L6LTMNN5D7fP
+	RIXQmHJ1P9a5lerEHFxlpqCFsK0xFgdmoowCAQfNaebWaSjrhLVhTNAIqRao4VVGJHTz7IvAMP/
+	5YGe7aDXNz5d2vT1y6pMcazF3xX0u1ja14kmR4EsE+PpXcZIE/nRrzUaxnaypnTUsfxZjolAJi3
+	6rMZCOLqx0VbRWpdV9FvethqAJyH1DLG71bBAsjbPqMVo/aelcy8FL+KYTi7IL6IRes7XjqjaHC
+	Y7ZY+siQCbB4WCflysXL4sZxdTOOtYpix2kJA2SXn8L+2ibRbuMNCjtq1uTtqWnZmtqgTyj/iRJ
+	3Z4Q1BtpEvmuNirhq1JVis7gvHtMYogc+RKqA9HEfgm2X1LfLD3TEus0nrtZv8X/s+1VPem8e7T
+	vTvcrpjA6wiX9sB4wwd4RPUNi77RL4aSArpYmTo3iIsgatOupu+iVEI7qWauarL0MhxAwNVlEis
+	4+hzILjeWbREFakkPtVeKidY9XseSm5OU/JQaGIj
+X-Received: by 2002:ac8:5756:0:b0:55d:2e60:886c with SMTP id d75a77b69052e-5608f458d31mr558690951cf.16.1798844041703;
+        Fri, 01 Jan 2027 14:54:01 -0800 (PST)
+Received: from localhost ([136.56.27.188])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-560971e9d30sm238389331cf.16.2027.01.01.14.54.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 14:54:01 -0800 (PST)
+From: Jon Mason <jdmason@kudzu.us>
+X-Google-Original-From: Jon Mason <jdm@athena.kudzu.us>
+Date: Fri, 1 Jan 2027 17:54:00 -0500
+To: torvalds@linux-foundation.org
+Cc: linux-kernel@vger.kernel.org, ntb@lists.linux.dev
+Subject: [GIT PULL] NTB bug fixes for 7.5
+Message-ID: <azguiP1HLrtJvPri@athena.kudzu.us>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,57 +94,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 22:48:33 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] net: pptp_xmit() lacks dev_xmit_nest accounting around
-  ip_local_out()
---
+Hello Linus,
 
-commit 17f9e493cca06d6ca5ec3a1221eecaaca9e491b7
-Author: Minjun Choi <sbfmt06@gmail.com>
+Please consider pulling this tag for v7.5. It is all bug fixes, mostly
+Koichiro's series closing races, use-after-frees and a deadlock in
+ntb_transport link setup, cleanup and removal. The rest are smaller fixes
+to the EPF driver, the MSI library and the NTB test modules. All of the
+patches are in linux-next.
 
-net: apply the xmit recursion limit to devices with a qdisc
+Also, my email should no longer be flagged as spam. Please let me know if
+this one was.
 
-This commit adds a second per-CPU nesting counter for qdisc-backed lltx
-drivers, redirects, IPsec, socket-based tunnels, and ingress bridges, and
-enforces the combined recursion limit before qdisc enqueue as well.
+Thanks,
+Jon
 
-> diff --git a/net/l2tp/l2tp_core.c b/net/l2tp/l2tp_core.c
-> index aec84c8893b6b..a321c87a8af09 100644
-> --- a/net/l2tp/l2tp_core.c
-> +++ b/net/l2tp/l2tp_core.c
-> @@ -1328,7 +1328,9 @@ static int l2tp_xmit_core(struct l2tp_session *sess=
-ion, struct sk_buff *skb, uns
->  		break;
->  	}
-> =20
-> +	dev_xmit_nest_inc();
->  	ret =3D l2tp_xmit_queue(tunnel, skb, &inet->cork.fl);
-> +	dev_xmit_nest_dec();
-> =20
->  out_unlock:
->  	spin_unlock(&sk->sk_lock.slock);
 
-[Severity: Medium]
-Should pptp_xmit() in drivers/net/ppp/pptp.c also wrap ip_local_out() with
-dev_xmit_nest_inc() and dev_xmit_nest_dec()?
+The following changes since commit 87b69755cfd30f028f8f8822a7f1ea88036f7d88:
 
-The commit message lists PPTP among tunnels without a recursion limit and
-assumes tunnels other than L2TP and OpenVPN over TCP already count their IP
-output through iptunnel_xmit() or ip6tunnel_xmit().  However, pptp_xmit()
-builds the GRE and IPv4 headers inline and calls ip_local_out() directly.
+  Linux 7.4 (2026-12-20 12:38:16 -0800)
 
-Because ppp_setup() sets dev->lltx =3D true with a default qdisc, each
-ppp+PPTP hop only adds 2 half-levels in sch_direct_xmit() instead of 4,
-allowing up to 9 nested PPTP IP outputs on a single kernel stack rather than
-capping at 5 like L2TP and OpenVPN over TCP.
+are available in the Git repository at:
 
-When PPP channels are bridged (ppp_channel_bridge_input() ->
-ppp_bridge_xmit() -> pptp_xmit()), no ppp net_device or sch_direct_xmit()
-runs at all, so pptp_xmit() adds nothing to softnet_data.xmit.nest.
+  https://github.com/jonmason/ntb tags/ntb-7.5
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261231224818.317-=
-1-sbfmt06@gmail.com?part=3D1
+for you to fetch changes up to ecdd9b5c6ac7c4d7a36b577c64ca48d3850b3a38:
+
+  ntb: ntb_tool: accept hexadecimal addresses in peer_mw_trans again (2026-12-28 15:14:50 +0000)
+
+----------------------------------------------------------------
+NTB bug fixes for ntb_transport link setup, link cleanup and device
+removal, addressing several use-after-frees, races and a deadlock.
+Also, fix MW command handling in the EPF driver, error cleanup in the
+MSI library, and a use-after-free on remove in both ntb_tool and
+ntb_msi_test. Finally, restore hexadecimal address parsing in
+ntb_tool, which had broken the NTB selftest.
+
+----------------------------------------------------------------
+Avi Weiss (2):
+      NTB: epf: serialize memory window parameter writes
+      NTB: epf: propagate MW command errors while status is reliable
+
+Fan Wu (1):
+      NTB: ntb_msi_test: Cancel setup work on remove
+
+Koichiro Den (15):
+      NTB: ntb_transport: Remove the device debugfs directory
+      NTB: ntb_transport: Start TX offload thread after queue setup
+      NTB: ntb_transport: Make link setup flags atomic
+      NTB: ntb_transport: Avoid deadlock when cancelling link work
+      NTB: ntb_transport: Publish link state after QP setup
+      NTB: ntb_transport: Avoid losing QP link-up requests
+      NTB: ntb_transport: Clear link state before QP cleanup
+      NTB: ntb_transport: Stop QP work before freeing a queue
+      NTB: ntb_transport: Stop RX tasklet scheduling before freeing a queue
+      NTB: ntb_transport: Drain RX tasklets during link cleanup
+      NTB: ntb_transport: Wait for RX completions before resetting a QP
+      NTB: ntb_transport: Prepare remote RX info accesses for MW teardown
+      NTB: ntb_transport: Clear QP pointers when freeing an MW
+      NTB: ntb_transport: Abort link setup on QP MW allocation failure
+      NTB: ntb_transport: Remove clients before freeing transport resources
+
+Oguzhan KAYNAK (2):
+      ntb: ntb_tool: fix use-after-free of memory window debugfs files on remove
+      ntb: ntb_tool: accept hexadecimal addresses in peer_mw_trans again
+
+zhang jiao (1):
+      NTB/msi: fix error cleanup mw index in ntb_msi_setup_mws()
+
+ drivers/ntb/hw/epf/ntb_hw_epf.c |  37 ++++--
+ drivers/ntb/msi.c               |   2 +-
+ drivers/ntb/ntb_transport.c     | 245 +++++++++++++++++++++++++++-------------
+ drivers/ntb/test/ntb_msi_test.c |   4 +-
+ drivers/ntb/test/ntb_tool.c     |  35 +++++-
+ 5 files changed, 233 insertions(+), 90 deletions(-)
