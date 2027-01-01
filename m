@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798818166;
-	b=d6idL/iQK0q2bHBk0ZzL4wO/h2DOhzH/SRW769ab/xm2aJmWJTjHHkSiik2N8YjZICbI
-	 ZmyspQGaLSLHlyp8NrIce9Hp1S5iS6UlbEeFHspTUIEUBneeRfKYSowaduO/oyjO/4seY
-	 g+72/UpsD10y56U5gEBeQWPgvN+fE+EmPEsYMXjsmLcZsmtQiEoJ1kHFFgvk2DT4WAtnQ
-	 MgKtrTVNWBHmkWHSmybP2ShBcBEQ1P0ywb+XeQ4pdud+T4lCtqOneww8AECZdFc6PbkKC
-	 VsKQlVUDCMSxKzm7kaSdAWPtXoZVglQYO1NrKRIJHmVaEvh0zUD31D4EJVeMC3R5ZOg==
+	t=1798818168;
+	b=pb1rWAFbncB407auscRHp5lEjnpeit3r4ANrZrOHAy2gxbi+fElyp6cODET7cNBkvMkr
+	 y5JdR4aiXNhnzWze63JQA7aQvExFu3kwNkV9F2yhbN6d3ypqOBkdSfkPEDWgADgGrFJY+
+	 wrXAKcu7mwDtCDjV5fajFJUUXHNfEkYn/fDo8AJArLLATL4qKhDcEjp1iLvLWL/khiLJT
+	 NZ81EdiJtWkpdrY0krp4FqpyYuKER/77Kp5gm1JE1eQC+QHw9oFjW8G58nEoB0ZnHnwqp
+	 andGRbWT38usRwg1QxMkiQNaKkGvTSMFp6Ls2IiYaOhjc7PZp6g63UA12zyptY51xBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798818166;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798818168;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:
 	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
 	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=RTkl7SKLGNcgxOFHrgQ+l1OwS8VvKd6Gr1LiVUDUhz8=;
-	b=fo2CJAdjFjnwy010M3JJjRiiT6dqqBrzsNtXfZwf+tD8boI47pFmXjGWvs7hy6N4YhAA
-	 geWHNQV2zNcT9qLUhqb4Cv/ITBvtF/8v+YLLQoomyy65eKJD6BBggE6+NdFaJcpyKQEe3
-	 woMGa/qA7gVnLbN2Jpx7RpHkQg9M0lvluAhHa3BT0D0fdWS71l1399l17yGGrPU4iAjID
-	 32dBue34DRVErH7TGJb6E+FB3R5ILHAeSFpYEFgohN0tdEPUf8/q7a+uc3TXBGHV/WGfl
-	 q3MAUaatwDwQOsaOWo/da8lQhP5RD6kDzRKqQCLScz0u7hSrpgaSx61nUDUDeErGT9A==
+	bh=MGKgGM7BvptNTNeOMPzqTXRixfFKlP1saJsmgj+QX/8=;
+	b=sHqtkei3htUIMhO0q/IPEBdhyA825y9VE+3aJRn3KG/K/YhyA9FdJCZVBRfQGdQlHVot
+	 5nioFf0ZVMNCBkt7icKfcIWMKd9yopfTdfKfN05Cvt9d6u8RtArxUvGYsKDCWGzFW3jFw
+	 3qd5/yvrIzzdxFkA04dnkZq7EewUAu0aQ3arUuFqvoNcOtKIeqFvoqV3CtvFDeReFdsXf
+	 4krSzGAOo87azdFRiAciqWu0sDWjW60sgqj533fI1PpIUPCid2juiuZqkkkGQaA7HOopX
+	 O8Q4gKk5536z/2PYKr+Qa0+9yFjCHZF2Zpld+4AN+hviwbwLJzlA2m5PaVF0di3ZRfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=otcaix.iscas.ac.cn;
 	spf=pass smtp.mailfrom=otcaix.iscas.ac.cn;
@@ -25,20 +25,21 @@ Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E786C606A692;
-	Fri,  1 Jan 2027 15:42:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E786C606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 563B6606A688
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 15:42:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 563B6606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=otcaix.iscas.ac.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=otcaix.iscas.ac.cn
 Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-05 (Coremail) with SMTP id zQCowAB32EFjyTdrgZOWAQ--.28048S10;
-	Fri, 01 Jan 2027 23:42:43 +0800 (CST)
+	by APP-05 (Coremail) with SMTP id zQCowAB32EFjyTdrgZOWAQ--.28048S8;
+	Fri, 01 Jan 2027 23:42:39 +0800 (CST)
 From: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
-To: brauner@kernel.org
-Cc: ptikhomirov@virtuozzo.com,alexander@mihalicyn.com,linux-fsdevel@vger.kernel.org,linux-kernel@vger.kernel.org
-Subject: [PATCH] pid_namespace: publish pid_cachep with smp_store_release()
+To: vishal.l.verma@intel.com,djbw@kernel.org,dave.jiang@intel.com
+Cc: alison.schofield@intel.com,iweiny@kernel.org,nvdimm@lists.linux.dev,linux-kernel@vger.kernel.org
+Subject:
+ [PATCH] nd/btt: use proper memory barriers for arena->rtt synchronization
 Date: Fri, 01 Jan 2027 23:42:27 +0800
-Message-ID: <179881814720.715276.8335016370368324361@otcaix.iscas.ac.cn>
+Message-ID: <179881814718.715276.17538961117874005715@otcaix.iscas.ac.cn>
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -50,10 +51,10 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:zQCowAB32EFjyTdrgZOWAQ--.28048S10
-X-Coremail-Antispam: 1UD129KBjvJXoW7ZF1kCrykArW7Xr48Cw1kGrg_yoW8AF1fpr
-	WxK3s3Kr4xJw4kZrs8Jr18WrWrX3s5KF47J398W3W0yF4UZw4Svry7Gr17ZFWUZ3y8K3yj
-	qr4YgF409rWDGFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+X-CM-TRANSID:zQCowAB32EFjyTdrgZOWAQ--.28048S8
+X-Coremail-Antispam: 1UD129KBjvJXoWxCw4fGrWDuFyfKFyrJF13Arb_yoW5KF48pr
+	Z8KFWDZFZ8XF1UZr4DXFyDuFWSkan5CFy3WryFka4I9F45Jr13ZFWkAFyvvrWUCr1vqrW8
+	Zw4jkrWDt34DJaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
 	9KBjDU0xBIdaVrnRJUUUmIb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
 	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
 	8067AKxVWUAVCq3wA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28C
@@ -70,40 +71,90 @@ X-Coremail-Antispam: 1UD129KBjvJXoW7ZF1kCrykArW7Xr48Cw1kGrg_yoW8AF1fpr
 	WIevJa73UjIFyTuYvjxUyOB_DUUUU
 X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 
-In create_pid_cachep(), lockless callers load *pkc with READ_ONCE(*pkc)
-while the initializing path stores *pkc = kmem_cache_create(...) with a
-plain assignment before mutex_unlock(&pid_caches_mutex). Inside
-__kmem_cache_create_args(), mutex_unlock(&slab_mutex) provides only
-one-way release ordering, which does not keep cache initialization
-ordered before the plain store to *pkc under LKMM or on ARM64, and the
-plain write racing with READ_ONCE(*pkc) is also a data race.
+btt_read_pg() publishes arena->rtt[lane] = RTT_VALID | postmap and uses
+a compiler-only barrier() to keep that store ahead of the verifying
+btt_map_read(), which does not prevent store-load reordering on x86-64
+TSO, ARM64, or RISC-V. btt_write_pg() reads arena->rtt[i] without
+READ_ONCE() or an acquire barrier, and on weakly ordered architectures
+neither pmem_wmb() (store-store only) nor mutex_lock() in
+nd_region_acquire_lane() (acquire-only) orders the prior map update
+before reading arena->rtt[i].
 
-Readers already have an address dependency into kmem_cache_alloc() (and
-Alpha embeds mb() in __READ_ONCE()), so only the publisher needs
-smp_store_release(). This executes once per nested PID namespace depth.
+If btt_read_pg()'s verification read executes before its RTT store
+drains while btt_write_pg() finishes remapping and observes RTT_INVALID,
+btt_write_pg() can overwrite the block mid-read and expose another
+sector's data. Clearing arena->rtt[lane] to RTT_INVALID on exit also
+lacks release ordering after btt_data_read() and btt_rw_integrity().
 
+Replace barrier() with WRITE_ONCE() and smp_mb(), clear arena->rtt[lane]
+with smp_store_release() on both exit paths, and place smp_mb() plus
+smp_load_acquire() around the arena->rtt[i] wait loop in btt_write_pg().
+
+Fixes: 5212e11fde4d ("nd_btt: atomic sector updates")
 Signed-off-by: Yang Wang <wangyang25@otcaix.iscas.ac.cn>
 ---
-Verified against torvalds/linux 4282ca8931bb and checked under an
-AArch64 ordering model (before: reader sees non-NULL *pkc with
-uninitialized field; after: prevented). Not run under KCSAN or on ARM64
-hardware.
-diff --git a/kernel/pid_namespace.c b/kernel/pid_namespace.c
-index 53b0793..d58910d 100644
---- a/kernel/pid_namespace.c
-+++ b/kernel/pid_namespace.c
-@@ -54,8 +54,11 @@ static struct kmem_cache *create_pid_cachep(unsigned int level)
- 	mutex_lock(&pid_caches_mutex);
- 	/* Name collision forces to do allocation under mutex. */
- 	if (!*pkc)
--		*pkc = kmem_cache_create(name, len, 0,
--					 SLAB_HWCACHE_ALIGN | SLAB_ACCOUNT, NULL);
-+		/* Pairs with address dependency on READ_ONCE(*pkc). */
-+		smp_store_release(pkc,
-+				  kmem_cache_create(name, len, 0,
-+						    SLAB_HWCACHE_ALIGN | SLAB_ACCOUNT,
-+						    NULL));
- 	mutex_unlock(&pid_caches_mutex);
- 	/* current can fail, but someone else can succeed. */
- 	return READ_ONCE(*pkc);
+Verified against torvalds/linux 4282ca8931bb and checked the
+store-buffering interleaving under x86-TSO (before: both sides miss;
+after: prevented). Not tested on NVDIMM hardware.
+diff --git a/drivers/nvdimm/btt.c b/drivers/nvdimm/btt.c
+index d7d2268..fde8cad 100644
+--- a/drivers/nvdimm/btt.c
++++ b/drivers/nvdimm/btt.c
+@@ -1241,12 +1241,9 @@ static int btt_read_pg(struct btt *btt, struct bio_integrity_payload *bip,
+ 				goto out_lane;
+ 			}
+ 
+-			arena->rtt[lane] = RTT_VALID | postmap;
+-			/*
+-			 * Barrier to make sure this write is not reordered
+-			 * to do the verification map_read before the RTT store
+-			 */
+-			barrier();
++			WRITE_ONCE(arena->rtt[lane], RTT_VALID | postmap);
++			/* Order RTT store before map_read(); pairs with btt_write_pg(). */
++			smp_mb();
+ 
+ 			ret = btt_map_read(arena, premap, &new_map, &new_t,
+ 						&new_e, NVDIMM_IO_ATOMIC);
+@@ -1278,7 +1275,8 @@ static int btt_read_pg(struct btt *btt, struct bio_integrity_payload *bip,
+ 				goto out_rtt;
+ 		}
+ 
+-		arena->rtt[lane] = RTT_INVALID;
++		/* Order data/integrity reads before clearing RTT. Pairs with btt_write_pg(). */
++		smp_store_release(&arena->rtt[lane], RTT_INVALID);
+ 		nd_region_release_lane(btt->nd_region, lane);
+ 
+ 		len -= cur_len;
+@@ -1289,7 +1287,8 @@ static int btt_read_pg(struct btt *btt, struct bio_integrity_payload *bip,
+ 	return 0;
+ 
+  out_rtt:
+-	arena->rtt[lane] = RTT_INVALID;
++	/* Order data/integrity reads before clearing RTT. Pairs with btt_write_pg(). */
++	smp_store_release(&arena->rtt[lane], RTT_INVALID);
+  out_lane:
+ 	nd_region_release_lane(btt->nd_region, lane);
+ 	return ret;
+@@ -1354,10 +1353,17 @@ static int btt_write_pg(struct btt *btt, struct bio_integrity_payload *bip,
+ 
+ 		new_postmap = arena->freelist[lane].block;
+ 
+-		/* Wait if the new block is being read from */
+-		for (i = 0; i < arena->nfree; i++)
+-			while (arena->rtt[i] == (RTT_VALID | new_postmap))
++		/*
++		 * Order the preceding map update before reading arena->rtt[].
++		 * Pairs with smp_mb() in btt_read_pg().
++		 */
++		smp_mb();
++		/* Wait if the new block is being read from. */
++		for (i = 0; i < arena->nfree; i++) {
++			/* Pairs with smp_store_release() in btt_read_pg(). */
++			while (smp_load_acquire(&arena->rtt[i]) == (RTT_VALID | new_postmap))
+ 				cpu_relax();
++		}
+ 
+ 
+ 		if (new_postmap >= arena->internal_nlba) {
 
