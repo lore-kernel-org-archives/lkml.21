@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798762725;
-	b=KjGcmSLocsSp69wbsoMjEZ/+cOSwYS9KkCJ99Rw8rQVM0XuVGQUjH5kE8ogJAVv0jz9g
-	 Ig1nRwC+sgJjz+NrBUvX7ju3SogMbSsORkrH/OP+Iq7FtQUeWASqH+wRuhWj5Y5bG8/oN
-	 JhCdgHYIiRy8ifVk27LPzCC2jLvfuaO+nXEPkXdT0MCghoo5+DLC7SRcVxamie6DiZtMD
-	 FLs6/Omrp3XtBsy9YJbtqOy8lbcsChiPoHnAyU4hTOyiccC/aK5J0T3T4+QugnrtwwEqo
-	 Hd5Xvzsyl46f5RpnFu7kVbZ2IfdELe1hEwIGAsJdrAkpJpnpXJNX2nTuXnHI+PWvR3w==
+	t=1798762741;
+	b=OSL+wKrnc9RoicnFxh+Bhfccy16vwSyvN8Zfb7rP4dNx48IJ804tsX6dhqu3XHlomMIq
+	 XAIMQ6tUS5MymuKOw5sOOY1x8cPG0h/oTUPy+9YKZUBP+3rY8rfgI/iFmvOJWEQey9wyz
+	 XJvENkIXbN36XFpMfPZbdUvW2Opygt1180xbYvXzh0lC3TxZ3Uo+jPUV6/97Cn1HYrwLZ
+	 5bTfP2ajFOjJfhvGCrjF3PooF7thAGHKuaPYJC6C+foBTngPPhwWMSWC+vTcayWBKXApc
+	 DtecvQSNFYhbkXGwODtvkxcewfwAT9zAWF+PnbZHaPzKd5iKW+HO/mc8VCBI3FklJPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798762725;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798762741;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=RuTmR+eFlJEYiVB1GbEDertRbHRE+a6BCSMZcIAnAiY=;
-	b=OgzP6uT3E81JAW4K0xqRlbKTzcP+OSZ6WMXDx3DVv/7nRCa+9sQHqkRezqdeEzGeUKMB
-	 JGx2V7iloNgrtDHlLi4SiKQ3DRygHbIxsTYJA3xQ+V1vtZfEFxiZLZ8OtA4AcJV5enpyi
-	 ecEStgfB0CyWW8B7vFM4C2lgikMKzWZWQNkSLOQTJwEAkL+ZutdaAYi37p95I/GntBzDj
-	 HPpTqCujQ+Dm0iYCaX3rQAJaIdsJ1zEcfWcXy++ANzq62tiPXzopF1COneV+ChmygcMyY
-	 4PGz5gUhxNkFIkCQ1UdRL2PbROgD1xNkcb+3OUwMaqkJzXcwae0j7kXNFq8NBlVRP2A==
+	bh=61JTjAZQY+TAlRPmWFvU/rHl5+e2YdqFnK2GUQVWQhA=;
+	b=Hd/GkO245WT95DJC7k4vMcaC1Med40m2e2rBgXQbxoRa/1kXh1+KuMfcJ3H19IJNvY7V
+	 iw/4koQj7+LK2ls44fQWujVVBPclen0HRCa0wM8Q6bI670Cviocr+RfDwkwZkMeskHbUG
+	 E4+//rAObPYt2WnYa5oFvTqefeeRiYt3mdpy/xCpKb4mkYYRwmRQYu3pUo6d2KN1y4GQQ
+	 lqW2utVKjFJqNLQBzYLyTA199nb1h2smzIdJs87wQMjrZcTcy4MXlOdgh6PYQ0NOk5L1c
+	 p4d+xHz0po/z6ypHzJcr0oJv3WRn0dX1C5heMjDAv/0v5Bo+Ugds9CFjW/tEaZKefrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vAY4M+iw;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ig2hWWAo;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBEA0606A684
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:18:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBEA0606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD649606A688
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:19:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD649606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vAY4M+iw
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bf48982fa0so6657195e9.0
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:18:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ig2hWWAo
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bf379eea15so27148365e9.2
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:19:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798762723; x=1799367523; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=RuTmR+eFlJEYiVB1GbEDertRbHRE+a6BCSMZcIAnAiY=;
-        b=vAY4M+iw92uNbPC0X1nBpBcnqQBKnxBfaeFr5GdxXvouEcTxLk+uG0inoL6e29TDKf
-         oPdydICTtIKjL8ZSwzbqoUIFG3il1hgu40YPJb1XK/OXvoUv0IJJ+Se+w9SgPHwWYyq/
-         JVCusd9XQzk5cE9AVJ2p81co6vDMzAOmkXuaAmlHy2VB87bUale/DnTXcauC3wN1tfdF
-         pehZkUGG2Zr9Q6aQe7ezR98nrnSHwyR1Iusa2XTFbOhJctRmdr790WvnQ1TA06KQ/5LZ
-         96F/YEH8P1+LTH5DGsUEeq5V+dbGeI7rTLlzrzuxzzMM666Y6atWOq7b3pQVtFQVznsr
-         obVQ==
+        d=gmail.com; s=20260707; t=1798762739; x=1799367539; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=61JTjAZQY+TAlRPmWFvU/rHl5+e2YdqFnK2GUQVWQhA=;
+        b=ig2hWWAonGq6x2W3YWYfD87Fdv6fkovWVspVcuCifIVkR0QgXXFbu7GBOoGhOHOdfO
+         cAsvi7iiXAZoHvlFh6RWaAMMAMNAEfvCksWMMjth/sGjHCDKrarVC3HfvH1QzyUzEyXF
+         XvDNnLx9l5GpAkz9xPOAz1a1UPHEjt9OT7WLfyQDb4ItAQ6Q6eu4ibzRM4JOs/GkgEBa
+         QAwmEUyjXDffR2ZJTO+/6so6bw4S7J+1v0BlVu0hcJx5hGTrxTdPoCqgs297/UFnUqH4
+         g25sea1+Zu+LSAyvfc9bw+av1APwRqyGmw+RJWCFsEoiMoX0l4KU+rmfQDkSv1VPGCuv
+         osxQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798762723; x=1799367523;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=RuTmR+eFlJEYiVB1GbEDertRbHRE+a6BCSMZcIAnAiY=;
-        b=hIZg4viZa2gSfPymkSa6FHSjoH6DhamhEzjaHr4861hrsoUenwJRG8U4GLO7YqWHK7
-         74VCB349mZrIc2DatSH/9lTipIA6soIGMV0ge78DEsvIDobKSuGAGP7cs36XXs1RJXM2
-         3iTilWMfMN9q+FTil9ssBwgKtFkMUTjlNnhCGXw/0dfCGUfyIrjlzKff1krWRjktzSzt
-         jiDHMNXJ2GEM5ioqqa9sV0pUFfErz9wyUwQLnp9bLTVZiOuGBpvY7xJCJ0Q78n/OBw0D
-         NHmyIBDSr9H1f2Q1Kku3o3St/pMYpzgFoTQ9mnKgiTwLDyHl/bQRl/O4wTEZiB7tAsAh
-         pfKw==
-X-Forwarded-Encrypted: i=1; AL+hErHNHbcNaLxi8V5WFC//06CeEYtd9LA4EBuyl9UPHkeuXQEWD/1+60C5BZUpa/4qPcUGI8dP9AmljCHUaTY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHZYOg/6svExiq1yesGwdQurGu/y6xdUm6jdWeJmBje2tnO+2VL
-	3Q8A/KkunDg/KPqxw5RK9G+hYr1xnY8tE54DvQnvcWQZyl4g4ugy1lv1
-X-Gm-Gg: AZFdTZfxz+Bvlz0n85Ol3K/T0WJ3dOCc1RunIEEyyMTSJmcK5Ng0Z6TZhLCEI6dhl33
-	OCYXU7CM/aDcEd8XOcUyGnnWTI3Vx+l38CeGKbFRYJmULRTpqaP7W/njf/O9J98AzsnKLPW488c
-	JGBKb4aKAnoK+MNMT1S2uMSJ8SE3FRrehKGJY/z87ZUqdyIsDrKHz3LURoYXihdFf0H+Q2DUhDs
-	yav811BCqneLfttWuElkKvZJrXVYx0lCNZu3PfuCNlZ1T1h0vNMqAmuyUZtMZU8j1X1MuC6tEsl
-	60TaZjRNvUZzBU1MbUdwFU58HmsLSi5k3C64l6SaZEVQgZO/J6kDDM7zrcJqg+vg0Ewbj66kedm
-	ks6P8QC8Zl8pB+3xvTSSV4ebK5x21hwykZrO1Q70xGwdmuSaKkf5cO2cQx1Lu91qdJ00tzwXjeF
-	6H8tfz+wwTj4sYcRjESzH0eKCJtsiQVKvrFz88+8vrk1KnyG1xDHzGpb3dpWUEiKBKaUEo60LO/
-	IJZXGU6abfWRx3kW5Yaw8uMu1unt2hYIgOL2HFTzvYtX/jnFl3H6nuhyuKlfURFB4ynodKyS7XI
-	QUdug2qKIM9tPcWFTv2gDPUCrwiBOHwHL81ToxA4wRul4Wxq/dRJhAGXqQ==
-X-Received: by 2002:a05:600c:3e0b:b0:4bd:a1f2:6145 with SMTP id 5b1f17b1804b1-4bdcf8911b6mr487136075e9.10.1798762723112;
-        Thu, 31 Dec 2026 16:18:43 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798762739; x=1799367539;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=61JTjAZQY+TAlRPmWFvU/rHl5+e2YdqFnK2GUQVWQhA=;
+        b=GA3QBs+qm0HEEloZRw2GqQ0+35pc2hd9qQissktQSIPiH9T4TheeqeCYusAQePdcFP
+         SMtxVaRXMXTQckVORHoqRNqI9wzH1KtOFinLYF1RJEv9TXqQwFF5AhOF+3zsNeKAb2Ih
+         +i+pQKzsb3ePX3aP7yavoePwS27yvbOksbP1Yapk/WwvNV+tXmYzLBoucXMiI1sXA/Cy
+         tRW5d81ebMw5/KAvidafYbA+4bmOg7WOlBcNIYVm62kxjt8GaoAB0KosTyUXCSyNCcL9
+         KSjySr4Rl97N/ijTfUKkZFZ2iUxr4v6GQmFMyHhW0Wn9+DfdQOrBE8Arn4Q542l2WYHj
+         +4hQ==
+X-Forwarded-Encrypted: i=1; AL+hErGKPt5HcVinFDZR7VSgb1t2BGOe5Cmoc0ytWwReR/MWrs7ONZ4eGH+zECHwArR+NECYwPHnOPUudEi6Kwo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0zqqwsOU0w+bWhdw74nAeSS2iJblZmevVxmH4YHHx2eClXYHd
+	gzi2H2JlZa817cZKZxROvukgqVtV7uGFZgM+hnPQYi3QjqcxkUrAPwD0+vfpIlpO
+X-Gm-Gg: AZFdTZdgVGnCKNby16KzzbXK3w0wDzm5PTEPB/KJSxxN//2ckM+Km9CNG+KnTB7HR7M
+	/mRAvbAtXhU+YLdUSlmJSFMWDA09dBDAPntaCb1wPU8z42ExqQ0gxD2tRLcqsJ9QaSOHEkpZBGs
+	oIVz/x2Vf2DwbDM/afR9qnakZTPsRcKl9+GLwNSU2+eZTbcKlFn4oMwnQ6g7QZ9e/gxDeZl9SJ8
+	TR/DGu2yp0lpG74ttiR3sEQ8PK/epwqIlrLsJ8L/H5W9v6+TlYRh6fcPy5dIXwb7vh4wI8xKQNP
+	1+JGOAfBwyOuNS2Qna4xBON67bjlecpWyjFKADMwRFZpQJn154UMwjhs0R54hO356VynSzgL2Fc
+	lrP+911TmwvOGMvqF8FsE1VGFW8J5mNkJH5IvszaVP2Vp7q6CLAsWjIIOVMuQFJQTbWSh03loCa
+	I3UELDtv5BvqQKubE7/sbEiGgtpJlhrhdL1yXineqNgfjcOafElQ0ocpVjd7InYbQbxJanrNon+
+	3XiXEOVMy3LHD4/aAXdSC+JGaCOgbG6mfyoTkaaaadU6Kg8UF6IJbRFSVi6FZoahZvld5u/sZAN
+	gZD4VMUe25/wRusdRVhVexf9xd9HuuUIrPEObr0y5CWaR7TS/QyX/H80dA==
+X-Received: by 2002:a05:600c:8b41:b0:4bf:379e:e89b with SMTP id 5b1f17b1804b1-4bf379eeb06mr220496175e9.12.1798762739095;
+        Thu, 31 Dec 2026 16:18:59 -0800 (PST)
 Received: from [192.168.0.13] ([24.133.120.15])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda84c0980sm419587815e9.1.2026.12.31.16.18.41
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm975646145e9.5.2026.12.31.16.18.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 16:18:42 -0800 (PST)
+        Thu, 31 Dec 2026 16:18:58 -0800 (PST)
 From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Date: Fri, 01 Jan 2027 03:18:37 +0300
-Subject: [PATCH] IB/rdmavt: bound num_sge of receive WQEs from user space
+Date: Fri, 01 Jan 2027 03:18:51 +0300
+Subject: [PATCH 1/2] drm/v3d: Reject imported BOs in CPU jobs
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,174 +94,101 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-rdmavt-rwqe-num-sge-v1-1-8b8a9a42e190@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI2MD3aKU3MSyEt2i8sJU3bzSXN1ioJIUw0RLS8skY4OkRFMloM6CotS
- 0zAqwqdGxEH5xaVJWanIJyCil2loA+BbjGHcAAAA=
-X-Change-ID: 20261230-rdmavt-rwqe-num-sge-d1a999b30ba5
-To: Dennis Dalessandro <dennis.dalessandro@cornelisnetworks.com>, 
- Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
-Cc: linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
+Message-Id: <20270101-v3d-cpu-job-vmap-v1-1-e7332258d572@gmail.com>
+References: <20270101-v3d-cpu-job-vmap-v1-0-e7332258d572@gmail.com>
+In-Reply-To: <20270101-v3d-cpu-job-vmap-v1-0-e7332258d572@gmail.com>
+To: Melissa Wen <mwen@igalia.com>, 
+ =?utf-8?q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>
+Cc: Michael Bommarito <michael.bommarito@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
  stable@vger.kernel.org, 
  =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762721; l=5481;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762736; l=2575;
  i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=uVpUryVNeAUVc1er0kmHBx8AlRzSD/u0Va3ytG21QTg=;
- b=RuPgc7pAWaC/VQ6bRFSaTAcyHmJZ1h4ysvwb4su04XKQ3yySH/vBfcYxs9wRiOLYAkRGUSerA
- dKESraGPGSpA0yof+bbioZa0BDTXnfh9h1XhhRqp91aNk7ajx/7wVlo
+ bh=yV5HpCxzsGPuwCXX91cVxKL5eIk0YA9YBZkRSl0zk64=;
+ b=vUpZhOmb3g421TGjCLfJsKglkti+qBE0qtji5mQMS3U+1W+Mkts5NTLbqHexAwoufVNDBm9Tg
+ lDpVFMoICr0AJuOd/DPkVvbGzq+ib8KvWJrfP6WmGTHJQacennvfB5I
 X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
  pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
 
-For a QP or SRQ created from user space, the receive queue is a
-vmalloc_user() ring that rvt_mmap() maps writable, and the provider
-library posts receive WQEs straight into it. init_sge() then walks
-wqe->num_sge entries of such a WQE and fills qp->r_sg_list, which has
-room for max_sge - 1 entries, without checking num_sge. num_sge is a
-u8, so a user can make the receive path write up to 254 struct rvt_sge
-past r_sg_list. The SGEs are also re-read from the ring after
-rvt_lkey_ok() has checked them.
+The CPU job executors in v3d_sched.c map their BOs through
+v3d_get_bo_vaddr(), which calls vmap() on bo->base.pages. A BO imported
+from another device through PRIME is created by
+drm_gem_shmem_prime_import_sg_table(). It only has the exporter's
+sg_table, and its pages array stays NULL. drm_gem_shmem_get_pages_sgt()
+in v3d_bo_create_finish() returns that sg_table early and never fills
+the pages.
 
-rvt_modify_srq() copies the same num_sge entries from the old ring into
-the new one when an SRQ is resized, writing past the slot and up to
-several KB past the end of the new ring.
+The CPU job ioctl accepts any GEM handle. A render node client can import
+a dma-buf from another device and pass it as a timestamp, copy or
+indirect CSD buffer. When the job runs, vmap() walks the NULL pages array
+and the kernel oopses in the scheduler work item.
 
-Read num_sge and the SGEs once and reject WQEs with more SGEs than the
-queue was created with. rvt_post_recv() already does this for kernel
-QPs.
+Check the job's BOs, including the indirect CSD BO, at submit time and
+reject imported ones with -EINVAL. These jobs crash today, so no working
+userspace depends on them.
 
-Fixes: 832369fa6410 ("IB/{hfi1, qib, rdmavt}: Move logic to allocate receive WQE into rdmavt")
-Fixes: b8f881b913f3 ("IB/rdmavt: Add srq functionality to rdmavt")
+Fixes: 18b8413b25b7 ("drm/v3d: Create a CPU job extension for a indirect CSD job")
 Cc: stable@vger.kernel.org
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
 ---
-Any process that can open the uverbs device of an hfi1 port can reach
-this through the receive ring it posts to. Based on current mainline
-(f69035c81d). No reproducer was run and I have no OPA hardware.
-Build-tested with LLVM=1 W=1 and INFINIBAND_HFI1=m.
+ drivers/gpu/drm/v3d/v3d_submit.c | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
 
-The rvt_cast_sge() helper loses its last user and is dropped; the SGE
-is now copied field by field into a local struct ib_sge.
----
- drivers/infiniband/sw/rdmavt/qp.c  | 47 +++++++++++++++++++-------------------
- drivers/infiniband/sw/rdmavt/srq.c | 12 +++++++---
- 2 files changed, 32 insertions(+), 27 deletions(-)
-
-diff --git a/drivers/infiniband/sw/rdmavt/qp.c b/drivers/infiniband/sw/rdmavt/qp.c
-index 3602b9ff21..43e91e4ecb 100644
---- a/drivers/infiniband/sw/rdmavt/qp.c
-+++ b/drivers/infiniband/sw/rdmavt/qp.c
-@@ -2239,29 +2239,14 @@ int rvt_post_srq_recv(struct ib_srq *ibsrq, const struct ib_recv_wr *wr,
- 	return 0;
+diff --git a/drivers/gpu/drm/v3d/v3d_submit.c b/drivers/gpu/drm/v3d/v3d_submit.c
+index e45f781a6c..7c37b226fa 100644
+--- a/drivers/gpu/drm/v3d/v3d_submit.c
++++ b/drivers/gpu/drm/v3d/v3d_submit.c
+@@ -1494,6 +1494,32 @@ v3d_cpu_job_bounds_check(struct v3d_cpu_job *job)
+ 	return -EINVAL;
  }
  
--/*
-- * rvt used the internal kernel struct as part of its ABI, for now make sure
-- * the kernel struct does not change layout. FIXME: rvt should never cast the
-- * user struct to a kernel struct.
-- */
--static struct ib_sge *rvt_cast_sge(struct rvt_wqe_sge *sge)
--{
--	BUILD_BUG_ON(offsetof(struct ib_sge, addr) !=
--		     offsetof(struct rvt_wqe_sge, addr));
--	BUILD_BUG_ON(offsetof(struct ib_sge, length) !=
--		     offsetof(struct rvt_wqe_sge, length));
--	BUILD_BUG_ON(offsetof(struct ib_sge, lkey) !=
--		     offsetof(struct rvt_wqe_sge, lkey));
--	return (struct ib_sge *)sge;
--}
--
- /*
-  * Validate a RWQE and fill in the SGE state.
-  * Return 1 if OK.
-  */
--static int init_sge(struct rvt_qp *qp, struct rvt_rwqe *wqe)
-+static int init_sge(struct rvt_qp *qp, struct rvt_rwqe *wqe, u32 max_sge)
- {
--	int i, j, ret;
-+	u32 i, num_sge;
-+	int j, ret;
- 	struct ib_wc wc;
- 	struct rvt_lkey_table *rkt;
- 	struct rvt_pd *pd;
-@@ -2273,16 +2258,30 @@ static int init_sge(struct rvt_qp *qp, struct rvt_rwqe *wqe)
- 	ss = &qp->r_sge;
- 	ss->sg_list = qp->r_sg_list;
- 	qp->r_len = 0;
--	for (i = j = 0; i < wqe->num_sge; i++) {
--		if (wqe->sg_list[i].length == 0)
-+	j = 0;
-+	/*
-+	 * The WQE of a user QP or SRQ is in a ring that user space maps
-+	 * writable, so read each field once and bound num_sge by the size
-+	 * of r_sg_list.
-+	 */
-+	num_sge = READ_ONCE(wqe->num_sge);
-+	if (unlikely(num_sge > max_sge))
-+		goto bad_lkey;
-+	for (i = 0; i < num_sge; i++) {
-+		struct ib_sge sge = {
-+			.addr = READ_ONCE(wqe->sg_list[i].addr),
-+			.length = READ_ONCE(wqe->sg_list[i].length),
-+			.lkey = READ_ONCE(wqe->sg_list[i].lkey),
-+		};
++/*
++ * The CPU job executors map their BOs with vmap() on the shmem pages. A BO
++ * imported from another device has no shmem pages, only the exporter's
++ * sg_table, so reject it here instead of crashing in vmap() later.
++ */
++static int
++v3d_cpu_job_check_imported(struct v3d_cpu_job *job)
++{
++	u32 i;
 +
-+		if (sge.length == 0)
- 			continue;
- 		/* Check LKEY */
- 		ret = rvt_lkey_ok(rkt, pd, j ? &ss->sg_list[j - 1] : &ss->sge,
--				  NULL, rvt_cast_sge(&wqe->sg_list[i]),
--				  IB_ACCESS_LOCAL_WRITE);
-+				  NULL, &sge, IB_ACCESS_LOCAL_WRITE);
- 		if (unlikely(ret <= 0))
- 			goto bad_lkey;
--		qp->r_len += wqe->sg_list[i].length;
-+		qp->r_len += sge.length;
- 		j++;
++	for (i = 0; i < job->base.bo_count; i++) {
++		if (drm_gem_is_imported(job->base.bo[i]))
++			goto err_imported;
++	}
++
++	if (job->indirect_csd.indirect &&
++	    drm_gem_is_imported(job->indirect_csd.indirect))
++		goto err_imported;
++
++	return 0;
++
++err_imported:
++	drm_dbg(&job->base.v3d->drm, "CPU job BOs can't be imported dma-bufs.\n");
++	return -EINVAL;
++}
++
+ /**
+  * v3d_submit_cpu_ioctl() - Submits a CPU job to the V3D.
+  * @dev: DRM device
+@@ -1561,6 +1587,10 @@ v3d_submit_cpu_ioctl(struct drm_device *dev, void *data,
+ 		ret = v3d_cpu_job_bounds_check(cpu_job);
+ 		if (ret)
+ 			goto fail;
++
++		ret = v3d_cpu_job_check_imported(cpu_job);
++		if (ret)
++			goto fail;
  	}
- 	ss->num_sge = j;
-@@ -2400,7 +2399,7 @@ int rvt_get_rwqe(struct rvt_qp *qp, bool wr_id_only)
- 		RDMA_WRITE_UAPI_ATOMIC(wq->tail, tail);
- 	else
- 		kwq->tail = tail;
--	if (!wr_id_only && !init_sge(qp, wqe)) {
-+	if (!wr_id_only && !init_sge(qp, wqe, rq->max_sge)) {
- 		ret = -1;
- 		goto unlock;
- 	}
-diff --git a/drivers/infiniband/sw/rdmavt/srq.c b/drivers/infiniband/sw/rdmavt/srq.c
-index 8122b46ed4..83003da374 100644
---- a/drivers/infiniband/sw/rdmavt/srq.c
-+++ b/drivers/infiniband/sw/rdmavt/srq.c
-@@ -194,12 +194,18 @@ int rvt_modify_srq(struct ib_srq *ibsrq, struct ib_srq_attr *attr,
- 		p = tmp_rq.kwq->curr_wq;
- 		while (tail != head) {
- 			struct rvt_rwqe *wqe;
--			int i;
-+			u32 i, num_sge;
  
- 			wqe = rvt_get_rwqe_ptr(&srq->rq, tail);
-+			/* the old ring is user writable */
-+			num_sge = READ_ONCE(wqe->num_sge);
-+			if (num_sge > srq->rq.max_sge) {
-+				ret = -EINVAL;
-+				goto bail_unlock;
-+			}
- 			p->wr_id = wqe->wr_id;
--			p->num_sge = wqe->num_sge;
--			for (i = 0; i < wqe->num_sge; i++)
-+			p->num_sge = num_sge;
-+			for (i = 0; i < num_sge; i++)
- 				p->sg_list[i] = wqe->sg_list[i];
- 			n++;
- 			p = (struct rvt_rwqe *)((char *)p + sz);
+ 	if (cpu_job->job_type == V3D_CPU_JOB_TYPE_INDIRECT_CSD) {
 
----
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
-change-id: 20261230-rdmavt-rwqe-num-sge-d1a999b30ba5
-
-Best regards,
---  
-Orkun Emin Sarı <sariorkunemin@gmail.com>
+-- 
+2.98.0
 
