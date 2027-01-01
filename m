@@ -1,56 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798818521;
-	b=Jstr7W5JSz+uJeiZn2clTOB6qWTMDOhWFPK+TJ20TJr/HpTCiLiT0TczjXLkQOyhI35O
-	 7LX6BijLYyWjpvWLFLKqvYL9cf7/9ZgkX4+u/kkm9fIODLsWpLpEapn5qCVM/D8+ItgJl
-	 H9xG7VHBN/U77tbrRZzaiKcrVUoXRW/ttDW36EIgA31ezZLOLa/WPGogxR531vAaWYW6t
-	 Vqh0SoBA6BXH/4h7Yz0XVs8QWN9yVN6gp7Fl+5eMv1MYt6tb75XlSWk1ID/ERTwPjOh11
-	 gcI7nVgDnYSe/SIUsYuGKuERYQjO05/RxiqnLhOXJkJct3uK1R/s557/Uj6g3vfsQaA==
+	t=1798818529;
+	b=awQYniifrCjsRL4T469VLyLYj2nU6w3zHw8BZMUwTdd31baQr6raT2NfhdyLoHMuWdC1
+	 oPDhK6LJgHUX7qfYPfuplJXBmved64cTuDEX1w3lNT56B7D/IVdoPapOyiGpizqL3wnf5
+	 FfQbPfQzOzmrkUXlwuQN654FzP6r0jmk50H7/rQqoTAOG9OFxNwyrefG5XKgAqofGCpAE
+	 KwdmJUJuCLN+/VP+ld/3qBDRHPhuwIKC5eCwd/840bFk/TdvVG3kUfhMFzGWQT1fYfTUP
+	 Qbb3L+DXple1moFSXvArtxZRiytrJ3j/dtGFk80mbtd5XUBYRSnz3U4adasHZBWDdOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798818521;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798818529;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=aH5XxqeWLZt8SWwXDa0gBeQqSKHL92eGW8d5c1W5UeI=;
-	b=5jeezl9fSp3Dytn+k6wlIrzGRpZHEElMKf39cDxowcPBbGYM3P+GmAygnf3zU3bvxjAs
-	 pU3VXx2yQ256yaxH184rQyIyknUiN8+giH3fnn1Vh4zf7myLnXiRgwl0FpLTvbpVBzbSw
-	 ULfMvRXeg9GP7V8ji4Gfs7e8/l9qayMjmzEFJDBYjdNuiFO89rBL//bv2dGJpQGMZ8djY
-	 peEjDsTfndQJ4PW6A7iljoswplA8Mkc7kskaQr0zR1xc7dZsuPYt7MU2H+Vx//FBPQdGg
-	 NsQbCMT1S9qPHpAY7NwqcrVK+kTslmFuCgETVIsuhF9pnRamj/qQAGA82Y+IcAoCgEg==
+	bh=HFDAxjh4pUfURXBRFRoSBrIrTQP+VbOfAdP3+eQO/5g=;
+	b=J8soRXBWpvMPE7/BT9zsnGl/8Y3YUGB6cs13MrXleNq+5aiMB0BrrYDf4Nafse3DcN9R
+	 bwThqzDEW/Y7SfqMxNYdzGZbyh9I0cMpj0Nlkqj9oML/HXwCY4NqWeX2A5STaSev3LBE6
+	 nuI/+boiqyTQe3dDBz6/TVU7jlFIKL2QtHsOV/NPDjHnykTFQykx2+diw6cvIaarWI33t
+	 y3aW/CgffROezVmPMCzNPyFDhuPtTMiP4pzIRWOBuHGXCgLnX6rG2kSigzKxowkRc0yxh
+	 VXdo+BemSDCD3O+HSPnnrnHn5HTyxgP/Wm6RL34vnG1UnS97fjaSWwy95k+JoMqzqBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mails.tsinghua.edu.cn;
 	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=G9mZ7Cuv;
-	arc=none smtp.remote-ip=207.46.229.174
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E77E3606A685;
-	Fri,  1 Jan 2027 15:48:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E77E3606A685
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=mUxDsCS8;
+	arc=none smtp.remote-ip=46.101.248.176
+Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 158FD606A31F;
+	Fri,  1 Jan 2027 15:48:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 158FD606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=G9mZ7Cuv
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=mUxDsCS8
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
 	Date:Message-ID:MIME-Version:Content-Type:
-	Content-Transfer-Encoding; bh=aH5XxqeWLZt8SWwXDa0gBeQqSKHL92eGW8
-	d5c1W5UeI=; b=G9mZ7Cuv4HKapnckVYrcKtq8ei5ImFjEfgwqmDAxHs1UgzyBN8
-	cyNCYQsNNDWaBxLpGVDEC2oqi0zfyBw6CVp3DPHkM818b03y/p4fVRWjupq4RB5j
-	w/KpJArZlnakwuvU04gVcvkHTB99yxZQ7Cwue4VE+rmToVKMf5EndFNGA=
+	Content-Transfer-Encoding; bh=HFDAxjh4pUfURXBRFRoSBrIrTQP+VbOfAd
+	P3+eQO/5g=; b=mUxDsCS82AooVjbUTDfvK5GEbSzDXwx6uhQiPtBlDtlOa4+iKb
+	UdrYzUo37kZHzHOSJV5d+/QOaJBD5rHOVSprWODXyQo2fAeNiZRk387lk8wmnu4A
+	i9NA2yz/fgQj27U5PrNgSDLoUHq7BwssSA+t41xO+Yk/H/bNfXrko0EFE=
 Received: from localhost.localdomain (unknown [59.66.217.214])
-	by web2 (Coremail) with UTF8SMTPA id yQQGZQD3ULbTyjdrGj41AA--.14185S2;
-	Fri, 01 Jan 2027 23:48:35 +0800 (CST)
+	by web1 (Coremail) with UTF8SMTPA id yAQGZQD3fLjXyjdrpW1kAA--.62889S2;
+	Fri, 01 Jan 2027 23:48:39 +0800 (CST)
 From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
-To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: Zhang Lixu <lixu.zhang@intel.com>,
-	linux-input@vger.kernel.org,
+To: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>
+Cc: Zhang Rui <rui.zhang@intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	linux-pm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [BUG] HID: intel-ish-hid: device_lock deadlock between _ish_hw_reset() and PCI unbind
-Date: Fri,  1 Jan 2027 23:48:35 +0800
-Message-ID: <20270101154835.6150-1-wang-p23@mails.tsinghua.edu.cn>
+Subject: [BUG] thermal: int340x: processor_thermal: tz->lock deadlock in sys_set_trip_temp()
+Date: Fri,  1 Jan 2027 23:48:37 +0800
+Message-ID: <20270101154837.6181-1-wang-p23@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -63,11 +65,11 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yQQGZQD3ULbTyjdrGj41AA--.14185S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7WrWrXryxWw1ftrW3Zr1UWrg_yoW8Kw1fpa
-	9agFWakr4UWF18K3yqga18AFyrua10ka45Gr1rGryfKFW5A3WSyw40qF18JrWUK3s3Aan8
-	Wr42qw109F4jya7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_KF4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
+X-CM-TRANSID:yAQGZQD3fLjXyjdrpW1kAA--.62889S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxAFy8ur4DJry8Gr1rCw45KFg_yoW5XF48pa
+	y3Wr9IyrW8XF4rX348ZF48XFWktw1ktrWUZrs7Gr95Gr45Ary3tFyrtF1rAFW8CrZxJa43
+	AF1qqrW0yF1DZFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
 	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
 	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
 	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
@@ -76,63 +78,65 @@ X-Coremail-Antispam: 1UD129KBjvJXoW7WrWrXryxWw1ftrW3Zr1UWrg_yoW8Kw1fpa
 	Av7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48J
 	MxkF7I0En4kS14v26r126r1DMxkIecxEwVAFwVW5WwCF04k20xvY0x0EwIxGrwCFx2IqxV
 	CFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r10
-	6r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxV
+	6r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxV
 	WUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0
 	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
-	4UJbIYCTnIWIevJa73UjIFyTuYvjxUIQzVUUUUU
-X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAQETCWs204CAWQAAsN
+	4UJbIYCTnIWIevJa73UjIFyTuYvjxUyg10UUUUU
+X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAgMTCWs21LCAZwAAsF
 
 Hi maintainers,
 
-A static concurrency/deadlock analysis tool flagged a potential deadlock
-in drivers/hid/intel-ish-hid/ on mainline commit ec4bfec84a86, which we
-confirmed by manual code inspection and reproduced in a controlled QEMU
-environment. Because changing the reset retry timing and teardown policy
-affects hardware/firmware recovery behavior that we cannot validate on
-real ISH hardware, we are reporting the issue first for your guidance.
+A static concurrency/deadlock analysis tool flagged a remaining AB-BA
+deadlock in
+drivers/thermal/intel/int340x_thermal/processor_thermal_device_pci.c
+(inspected on mainline commit ec4bfec84a86), which we confirmed by
+manual code inspection and reproduced in QEMU.
 
 Root Cause & Locking Cycle
 --------------------------
-Since commit 0d30dae38fe0 ("HID: intel-ish-hid: Use dedicated unbound
-workqueues to prevent resume blocking"), PCI unbind holds
-device_lock(&pdev->dev) across ish_remove() and devres_release_all(),
-destroying dev->unbound_wq and waiting for active work items on that
-workqueue to finish.
+Since commit 05eeee2b51b4 ("thermal/core: Protect sysfs accesses to
+thermal operations with thermal zone mutex"), trip_point_temp_store()
+holds tz->lock via guard(thermal_zone)(tz) across tz->ops.set_trip_temp()
+-> sys_set_trip_temp().
 
-Concurrently, an HBM worker running on dev->unbound_wq (for example,
-bh_hbm_work_fn() handling HOST_STOP_RES_CMD) can call _ish_hw_reset()
--> pci_reset_function(pdev), which attempts to acquire
-device_lock(&pdev->dev) (and the upstream bridge device lock if a bus
-reset is needed):
+Commits 52f04f10b900 ("thermal: intel: int340x: processor_thermal: Fix
+deadlock") and a57cc2dbb373 ("thermal: intel: int340x: processor_thermal:
+Fix additional deadlock") removed thermal_zone_device_enable() and
+thermal_zone_device_disable() from sys_set_trip_temp(), but left
+cancel_delayed_work_sync(&pci_info->work) in the temp <= 0 branch while
+tz->lock is held. Concurrently, proc_thermal_threshold_work_fn() calls
+thermal_zone_device_update(), which acquires tz->lock:
 
-  PCI unbind [holds device_lock(&pdev->dev)]
-    -> ish_remove() / devres_release_all()
-      -> destroy_workqueue(dev->unbound_wq) [waits for HBM worker]
+  trip_point_temp_store() [holds tz->lock]
+    -> sys_set_trip_temp(temp <= 0)
+      -> cancel_delayed_work_sync(&pci_info->work) [waits for work]
 
-  bh_hbm_work_fn() [on dev->unbound_wq]
-    -> _ish_hw_reset()
-      -> pci_reset_function(pdev)
-        -> device_lock(&pdev->dev) [blocks]
+  proc_thermal_threshold_work_fn()
+    -> thermal_zone_device_update(tzone, THERMAL_TRIP_VIOLATED)
+      -> guard(thermal_zone)(tz) [blocks on tz->lock]
 
 Controlled QEMU Observation
 ---------------------------
 In a 5-vCPU x86_64 SMP QEMU VM (CONFIG_PROVE_LOCKING=y) on ec4bfec84a86,
-an out-of-tree module simulating a PCI device and a HOST_STOP_RES_CMD
-response raced bh_hbm_work_fn() on dev->unbound_wq against
-devres_release_all() under device_lock(&pdev->dev). Both tasks blocked
-in mutual wait across our 4.5s watchdog window and triggered the kernel
-hung-task / blocked-task trace. No physical Intel ISH hardware or real
-firmware was tested.
+an out-of-tree module raced trip_point_temp_store() (temp <= 0) against
+proc_thermal_threshold_work_fn(). Lockdep reported a circular locking
+dependency between tz->lock and (work_completion)(&pci_info->work), and
+both tasks blocked across our 4.5s watchdog window. No physical Intel
+processor thermal PCI hardware was tested.
 
-Design Question
----------------
-Could the maintainers advise on the preferred fix strategy? For example:
-1. Using non-blocking PCI reset trylocks in _ish_hw_reset() with a
-   delayed retry work on system_dfl_wq (cancelled via
-   disable_delayed_work_sync() in ish_device_disable(), ish_shutdown(),
-   and devres before dev->unbound_wq); or
-2. Skipping or aborting hardware reset once device teardown/unbind has
-   started.
+Design Questions
+----------------
+Simply switching to non-blocking cancel_delayed_work() raises hardware
+and concurrency semantics we cannot validate without real silicon:
+1. If proc_thermal_threshold_work_fn() has already started when a trip
+   is disabled (temp <= 0), how should its in-flight
+   thermal_zone_device_update() and subsequent INT_ENABLE_0 re-enable
+   interact with trip disabling and re-enabling?
+2. Because PROC_THERMAL_MMIO_THRES_0 and PROC_THERMAL_MMIO_INT_ENABLE_0
+   share the same MMIO register (also written in
+   proc_thermal_pci_resume()), what synchronization and shared-IRQ
+   status clearing behavior is expected across firmware pre-enabled
+   boot thresholds, 1-second debouncing, and system resume?
 
 Best regards,
 Pei Wang
