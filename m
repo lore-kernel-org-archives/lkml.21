@@ -1,74 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.27.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798793914;
-	b=vrq1XQfJILHRljIA2LjXMZ1Hs6gOkK+pNTwNXEUWSthEc517Tj2/lYMjfrWyFBtKodKX
-	 bRSzDJ1LnM6SuYyqXfCgo0pGdF9MCkmS/sSyxHFAjF+7YJd+t7pwxRXZJPLs/29E8Zmbu
-	 K84VJX+jjwp+jMR9NaWjSrZgpEF+qdA54mgoPB+GF17w9TAH1yFSqDj1LN9tCkmxQrBic
-	 oK3jnEzfwpvx6VfyOPu2K1rtiPgrHEyBOycTxY56vwIcVIjVFwr1lzQ0iB8kwsw00pvJm
-	 OXNJUHVD4UVL7NDDFlrwUoyben4zwtXV2rYrjyPd4WOh+lW7cffxqOHZ43agwuyyq2A==
+	t=1798794745;
+	b=FX6dmzQ6dUtA0yQ09ZUat7YqT2ex3gB+Cl3NHWKaQpBDvMepjSu6zYcce3hbs82GoYAf
+	 VYsM/RTlEQZyarOaPoSjjFyDHjzYQj3ozT716LK+TxDSCQ1baywDP8+ayZfilrwRj4cCT
+	 zHXkztrpd5bkjaxpsRjBCdH6YuRMCzGyt80VGpuyewtG6EelqD68UyoIt+gP8CBylsVV/
+	 LoKds4RT95Fh7fJOBNr2Wzuks8cNrzncRGL7+7duPHlp7rhx7tIidheTTRKdU7V2HWI03
+	 ljtgvVRrXvXIiCXg5JhL8p/H8keyeCfoasFyozxSl7JjDBBY8Q3LqGROH7URgVllHow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798793914;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-Virus-Scanned:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Feedback-ID:X-SES-Outgoing;
-	bh=FsdYNh6pi/1hEuYBsB/cuFyoa4CE0R/zzfoRa2N3QQ4=;
-	b=5ni8j4K6jvHhI+YDz8K5CQwvD4lKqKwCPGVgt1Y84jb2TXa96YnqlZmiNpQVxQa+OeH6
-	 IJ4HMz/SCOzmPvBvGTuzNWCvVEodZuajtOQUnRWz6vLq6roDN8mEOGl1zIveV5yRsnDza
-	 wbTQloM4D5cjUkMaj5uoD3luYtusVVodFbJvGyu7OL+ZuDQbwPvSBsSE6H7Fi30uSSP9r
-	 ziQEiqwrm3RjxDJVbNymtGi93WQFttL+HQQSsJcefnwbZcsy6pBzXZKbfCu4rsjtOw/M7
-	 dVEoFkIYlsNFWV3QgPSBAUQMDK2sBTndjLjGdqdDWqpuwENpulj628d3qAKhlV/QN5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798794745;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Xx4jrKzgLSy+ZQ//xz0Er6ISm6lTUP3cuBwTkQ5Wl/A=;
+	b=zQttKsjZn4lczf33uhgcAP5qO8L6wvNey++HBHLw2g08/AyVCISx6vhwNyCYsd9f7Md4
+	 +UeHZyMxnZ1uIG3HNQRFKi+kJHxzzhQj/jz8pxxBo4tjfw+IiMIvyV+i9MGtqZyeqlJSn
+	 1k9HBPy7wdY3BPq/AzTrSKPqiODyBoTKiMzMhKT09W2NlOsURDoFpuTS9Bj8O3mDCvFh3
+	 3Y1xO4USN3z4NvxW/zSKD/isWQxMRIQxhklMK2Dfea2mtz9Wq30LYPxv3haAYs46JkIff
+	 rXKVoJ8EQjvaUIK4gLybhKMz9PoHM/ujE/+sjQPuhFKvX7yZDAoD0MRvPK2yCiVhzkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=retsim.com;
-	spf=pass smtp.mailfrom=us-west-2.amazonses.com;
-	dkim=pass header.d=retsim.com header.i=@retsim.com header.a=rsa-sha256 header.s=abaygg6onarqet2uti4t4yyiczbpngnf header.b=HJcgpGmf;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=nHFscEok;
-	arc=none smtp.remote-ip=54.240.27.34
-Received: from a27-34.smtp-out.us-west-2.amazonses.com (a27-34.smtp-out.us-west-2.amazonses.com [54.240.27.34])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Cz7UceDl;
+	arc=none smtp.remote-ip=91.218.175.180
+Received: from out-180.mta0.migadu.com (out-180.mta0.migadu.com [91.218.175.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA773606A683;
-	Fri,  1 Jan 2027 08:58:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA773606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=retsim.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=us-west-2.amazonses.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E449606A685
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 09:12:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E449606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=retsim.com header.i=@retsim.com header.a=rsa-sha256 header.s=abaygg6onarqet2uti4t4yyiczbpngnf header.b=HJcgpGmf;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=nHFscEok
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=abaygg6onarqet2uti4t4yyiczbpngnf; d=retsim.com; t=1798793913;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=FsdYNh6pi/1hEuYBsB/cuFyoa4CE0R/zzfoRa2N3QQ4=;
-	b=HJcgpGmfrVaYoeBo/qLaNJaw8ZLPvBq7cummfw1VV+gCNpZLHRyEo5z9LRM+ja/m
-	mBxNxLjqB89Vw9h0WeWJr0IBPGv/NYx8dOcawDM/TjVSxOAzWiRQIDSxmf6+EEgWN7P
-	9IIYDLLFNTATZGy3MgjkQ9YUqFKtbX6vwNTUZZuA=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798793913;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:Feedback-ID;
-	bh=FsdYNh6pi/1hEuYBsB/cuFyoa4CE0R/zzfoRa2N3QQ4=;
-	b=nHFscEok1FOcKACE5oe7f0ZNToGZ2Dq6zGHA6cTYpbFcc3iGHxw6aSDB5RQUBRou
-	VBtpDlu0qBmji3HhSGhEM9/dw4jQmg40GVl23vJY+WMbR6SW5X3fTpAJ1TjYRthl2N/
-	4HfBI5jrygOe0uktzwVT72UebWHYgvDbhSycw7A8=
-X-Virus-Scanned: Debian amavis at 
-From: Lewis Lakerink <lewis@retsim.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Lewis Lakerink <lewis@retsim.com>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
-	Takashi Iwai <tiwai@suse.com>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Darren Ye <darren.ye@mediatek.com>, 
-	Cyril Chao <Cyril.Chao@mediatek.com>, 
-	Venkat Yadlapati <venkat.yadlapati@yahoo.com>, 
-	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH 1/2] ASoC: mediatek: common: Handle a failed resume in mtk_afe_resume()
-Date: Fri, 1 Jan 2027 08:58:33 +0000
-Message-ID: <010101a2d078e29d-28ac24e9-dc09-4463-91a9-fbec3bcbf2a0-000000@us-west-2.amazonses.com>
-X-Mailer: git-send-email 2.53.0.697.g625c4fb2daa
-In-Reply-To: <sashiko-outbox-294549@kernel.org>
-References: <20270101-upstream-mt8196-afe-v1-0-77616eb9d3d5@retsim.com> <20270101-upstream-mt8196-afe-v1-1-77616eb9d3d5@retsim.com> <sashiko-outbox-294549@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Cz7UceDl
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=DrTy5IE5jLBdEltOOjD9rNmuYFpSTTt3WBrAQoA55Xo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798794740; v=1; x=1799399540;
+ b=Cz7UceDl3t9LfseIFkDGdV0hWWNPJmcyOxcWhZcVNsW5crHeldGISVSt6/Kcjky9M/jNZL/Y
+ Qqqh6EO9/sjXFWcYtT3MPkPmObJVCwawnMlyzfU+b4KPZeoW9xGxxfJzicqn3vYq+PJkzcPTje4
+ aPFYenp7Hz+HUpq3UFCo5Y2U=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id b90deb4df51d8c45;
+	Fri, 01 Jan 2027 09:12:20 +0000
+X-Mizu-Trace-ID: b90deb4df51d8c45
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <60aa1c3f-97e1-4fc9-8146-888531689793@linux.dev>
+Date: Fri, 1 Jan 2027 17:12:13 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,27 +58,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] ppp: pptp: fix out-of-bounds read on short
+ payload_len in pptp_rcv_core()
+To: "R. A. Yin" <ryingp@gmail.com>
+Cc: Paolo Abeni <pabeni@redhat.com>, Jakub Kicinski <kuba@kernel.org>,
+ Eric Dumazet <edumazet@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, Hui Peng <benquike@gmail.com>,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, linux-ppp@vger.kernel.org
+References: <20261230-pptp-short-payload-v2-1-ryingp@gmail.com>
+ <e7da0c26-9ec7-4e8f-aecd-27b08766059e@linux.dev>
+ <CAJZZNz2e=b=BzGUS=XFs5+2ZNJfM0K_CNZRiXzMN86zLfd=tsA@mail.gmail.com>
+Content-Language: en-US
+From: Qingfang Deng <qingfang.deng@linux.dev>
+In-Reply-To: <CAJZZNz2e=b=BzGUS=XFs5+2ZNJfM0K_CNZRiXzMN86zLfd=tsA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Feedback-ID: ::1.us-west-2.jZ+gdeR9TqNTaB6Dq50UPG8S0IjuYZETsFsi7SlhF6Q=:AmazonSES
-X-SES-Outgoing: 2027.01.01-54.240.27.34
 
-On Fri, 01 Jan 2027 07:40:32 +0000, sashiko-bot@kernel.org wrote:
-> Does calling pm_runtime_set_suspended() here leak the generic PM domain
-> on drivers attached to a genpd, such as mt8173-afe-pcm?
+On 1/1/2027 1:46 AM, R. A. Yin wrote:
+> On Wed, Dec 30, 2026 at 8:48 PM Qingfang Deng <qingfang.deng@linux.dev> wrote:
+>
+> Hi Qingfang,
+> 
+> Thanks for looking. Yes, you are right, and it is a pre-existing issue. I
+> had not tested PFC and ACFC with alignment in mind.
+> 
+> I tested v7.4 with and without this patch on QEMU Malta (24Kf, MIPS32r2,
+> big endian). For each case, 10 UDP packets go out through ppp0 without
+> MPPE and are fed back in through a tap device. These are the unaligned
+> accesses per packet, from unaligned_instructions in debugfs:
+> 
+>    PFC  ACFC   send   receive
+>     0    0       0       0
+>     1    0      24      26
+>     0    1      15      17
+>     1    1      24      26
+> 
+> The numbers are the same with and without the patch. With
+> unaligned_action set to 2, the register dumps are mostly from
+> ip_send_check() on send, and from ip_rcv_core(), ip_rcv_finish_core() and
+> udp_rcv() on receive. None are from pptp_rcv() or pptp_rcv_core().
+> 
+> There is no panic: MIPS emulates the accesses, and all packets arrive. So
+> on MIPS it costs performance. I did not measure how much, and I did not
+> test other architectures.
+> 
+> I also reran the tests for this patch on MIPS with unaligned_action set
+> to 2. The reproducer panics the unpatched kernel and has no effect on the
+> patched one, and the 24 test packets are delivered the same by both.
+> 
+> This patch only adds length checks in front of byte reads, so I would
+> keep it as it is and fix the alignment separately. Would you like to do
+> that, or should I?
+You can keep it as-is, and post the alignment fix separately.
 
-From reading the code, only if nothing is playing or recording, and then
-only until the AFE is next used. There's more on that in my reply to
-patch 2.
-
-> Can toggling pm_runtime_disable() and pm_runtime_enable() here race with
-> a concurrent snd_pcm_open() on another stream?
-
-In theory, but only around the moment the resume fails. Without this
-patch runtime PM thinks the AFE is on until every stream is closed, so
-any stream opened in that time is left with the AFE off too.
-
-pm_runtime_set_suspended() needs runtime PM to be disabled, so I'll
-leave it as it is.
-
-Thanks,
-Lewis
+Best regards,
+Qingfang
