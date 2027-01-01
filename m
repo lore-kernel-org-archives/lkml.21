@@ -1,51 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798808190;
-	b=5oiJOKVJU8LbTvP/R8Uoh8SWAAh4xXzSsqihwukL4AybNmMJ4er7vbpauXa2tEP9M0pj
-	 BbkP4OaH7nRlroCPl1VepGVk62aZGeiysUnGWGDzfUF7FRZ92vf3nIy+UzpuL4r1WE0Nh
-	 iNP5uycMDC4Bal+9+1exKtJQbPNcNJaya0IjGWRFlWT5a+4O0J4vYBjm//hKWqz3sjSha
-	 SioLgyA8vL7w7b6tDqwdl6TmClx3lDBdmZb4FALLum1ocBBfAE2YnUppFdw+ErbzZ4+vm
-	 dWueGEJriHNB3Vgh9ZqyTD1Yh18R5UtrpVkLEz3kab9cX9wzDM7U1sZmP7iukltNBtA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798808190;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=Kc6OC8MuIttukBMuLc5ZE295T6CTcSy++8AseHGRgPo=;
-	b=GVrKBXJJ4ZhvxlRwa1RxCGuQr0ztkUITSNTymtG5zzBoU0u+tw7Oq1CMHWvmqtfNlo2v
-	 lvAVku704f0+p1+Rt7nBqpjJH5FVanuDuCS3m5jwAjimGxEEJAhF6PqF2s4HuJX+6IfWF
-	 rTnuH91Y3QGa4NlG/yT7gCTb2IuVD30y6EZwAtQ3k3kv7Bi1C6uihm/HY64Wl5vGs+z/7
-	 M1wrmV6Ru8Hrx3Ki08f8OqBabX2zX2MlC6EUYhFEyALmk7JA/gAoJsNawKq2WyugOj4D+
-	 pkdkCr1p5bOAF4FIQFJ9nYsS9oC+qCmYsJJvrhLMYL1QlWXO/cfl9RPQ4SNu+LfVRig==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cuc.edu.cn;
-	spf=pass smtp.mailfrom=cuc.edu.cn;
-	dkim=pass header.d=cuc.edu.cn header.i=@cuc.edu.cn header.a=rsa-sha256 header.s=default header.b=G3UbztM3;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798808266;
+	b=O4FDLZHrdONGCqplRnHl+N8IrZgJZlSm9DSgeCV5EEi5yZ69N7tEcI1iTtF3bQ4GiIyr
+	 FDe1YCcfCBSxD3lDH6d7QeojR2U9xVqVlI5MUzkcUKPIP3A+95XbD3q28tCtdbZtxNcsB
+	 M+CFooHkrzRjHMwtq+/3mwCLRbqWKLICE/PUiknHct3hfJcKUFvY2LBrfSThFEdW21vkh
+	 idk/lR2OkvOF/VBIwzkB0MclG330yqWzwtDzEJ8aMlWtH10Qg14wW48MFO1aGQ3g0Dq/i
+	 PCCs8Wc0QnjlgbbryJnFolrwwOC6YC56iu4Xbs43OPHiDj08+WN/yi5YzkG71yltjHw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798808266;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=07Q+Z99IALQbKrOy29bQFr4FxVf70ZAdeTEKSVHS77s=;
+	b=AaIcsitYczSXui1Cfm75STU/JXzivt9Z6IjtwfLGiRz24IhbUK7bJsiD64osFiN5axV8
+	 3fXA0G4u4dA+hWQ3pwrUV2NiXgiAUQ6zLE0lmo9aZU398w6+KFZMIVhKnnf5R3yymWkOH
+	 ZqlRoB4FmWPkkqWVjVkPQeijKtS4jCSMHPYEMMaXvx+1rkscjbyM8Ra5kdeXmlOCezR5o
+	 yLLGvOKOt2+ac7T2Wczu87qf9Ir5tneLWOjdfpVjHEFAAr9WKXWKdtP0w83MdjV1Q8zax
+	 zFoGrABNDVEV4xHxC3NE1DOse0TXDfglaEloZMZypMGgxcO1qQpRj30qDmtqNxh8GKg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niEytztq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D2A2606A683
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 12:56:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D2A2606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cuc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cuc.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95999606A31F;
+	Fri,  1 Jan 2027 12:57:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cuc.edu.cn header.i=@cuc.edu.cn header.a=rsa-sha256 header.s=default header.b=G3UbztM3
-Received: from zyh-syzfuzzing.b903.lab (unknown [36.112.162.225])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 72f38d841;
-	Fri, 1 Jan 2027 20:56:25 +0800 (GMT+08:00)
-From: Yihuai Zhang <ptilopsis@cuc.edu.cn>
-To: Alexander Aring <aahringo@redhat.com>,
-	David Teigland <teigland@redhat.com>
-Cc: gfs2@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Yihuai Zhang <ptilopsis@cuc.edu.cn>
-Subject: [PATCH] dlm: avoid WARN_ON on invalid userspace lock conversion arguments
-Date: Fri,  1 Jan 2027 12:56:25 +0000
-Message-Id: <20270101125625.903761-1-ptilopsis@cuc.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niEytztq
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798808266;
+	b=0L1dC4B4DxeS+jsbxqHUZ5kuL+7pZKpwpnT8RriW7CicLhS1IDx/JG7Mh2Ue8H4gmHHt
+	 02GXyW7ym1WFu71BcazC9fSApIOcinhBGS1GalehkcZsAX7rR7f6fq3jCL+ain0jM+V1M
+	 piDja4yjAq6ftbQeXxbrC7dcV/4lIK62No49Y7n0JkkHsxnyXI5bP2++5sh7duCUQqktu
+	 KSONggKm/V4ky/h/213v+27VTzSTV0tzXScaVvn7zPd07YuxFNfY6bBOLUl8kDrfq4hVr
+	 Zys7xpWUo+hIdIjB4pReUglqOD2D5QVtDBoF8D0hZ5lyIaHdvUPVMV6mDh5kS/k3JnQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798808266;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=07Q+Z99IALQbKrOy29bQFr4FxVf70ZAdeTEKSVHS77s=;
+	b=rc2ehObGJM9wo8vBYkpzWPX+76H5/YeAnw15MDiWcqWAt9+GKBPKSjkGxiaWJPHeij82
+	 NwIk65+vUd9b4+BKKQEPlC1iX20BrQGQH3vHqf4LljeEWlDGHsLWp1EMfYQTUNLMvUp3C
+	 HReHPogH4/rZ7oPQTc4vJFtX5UwYowpWn+ZPafe0y+VLeAQ1eJcYP1fLY6cHP3PJnxL3T
+	 RHCmbGC7yWn7KeuH/JTD/jXsYOBAFG61pmeBWQgiXhy/obBdzuG5ia6pAUWiCSLnZFAlD
+	 2iHcjCkcPxLn0Ww++XI4fd6EJx534YlLxZzaAn4ylRkEVdzwbUddRYzP7DItDnREA/g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id BD4DB1F000C4;
+	Fri,  1 Jan 2027 12:57:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798808266;
+	bh=07Q+Z99IALQbKrOy29bQFr4FxVf70ZAdeTEKSVHS77s=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=niEytztqNWjoFdnaoK+p6u1PEnWbjWoE5zmJKnaVC2WKCME9bNp09UPcKukGs7UGd
+	 UAmYMepmVTjfNPXg8x8io4mS0qrl9HjqBeX1exGHARlZbZLKxz8M6fkWlnnSFNS2wf
+	 E+SywS4bMGk3KIzq16Q5gSBF4Lf9JnmMYkZXxcEwcCxenOUNI4mhDc3tjM2CLTPB2D
+	 iFO39AdRQwM5ejmSHrqL/zuN+1WKeV3KxfGsAMBiqaNxUNNeGjSZGcMwItcHINtENM
+	 StIDwr/rrw+Rq3/DoudiT+vBqSIM1/i7aNXnRG3CO6PBysODQJqafeFATnImDhBVZW
+	 7/xWYcRq8MLOg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 42BEA55090;
+	Fri,  1 Jan 2027 12:57:45 +0000 (UTC)
+From: Yaqoub Dabyaza via B4 Relay <devnull+24bit192khz.proton.me@kernel.org>
+Date: Fri, 01 Jan 2027 12:57:40 +0000
+Subject: [PATCH] ACPI: battery: Do not call a battery with unknown design
+ capacity full
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,80 +83,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2d152ac3103a2kunmf502a2dbaee86
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQkNJVk9OTB5PH0NJHxpPHlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlITVVKSklVSk1JVUlJTllXWRYaDxIVHRRZQVlPS0hVSktJSE
-	5DQ1VKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=G3UbztM3i0z9GbkdEvJvGqVG6EpaMwRGWm9yK8XUIguE2Hy7yv7okZf9evbgfBi7HTM6kHB//AEjANDrfNqk6cHXxuYnXo927WEkkEBARFu4uFcmrSRuC5GpFp2avYck+ZJsnX83d4L9mX18ycl0/Vxr+XHJ9M97XNZwXWYkIFw=; s=default; c=relaxed/relaxed; d=cuc.edu.cn; v=1;
-	bh=Kc6OC8MuIttukBMuLc5ZE295T6CTcSy++8AseHGRgPo=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-battery-full-v1-1-11f53513a419@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QrCMAxFf2Xk2UAzlIG/Ij40Xeois0rTDWXs3
+ 2318VzuORuYZBWDc7dBllVNn6kCHToIk083QR0rQ+/6wZEjZF+K5A/GZZ5RZDzSQCeOxFCVV5a
+ o71/ucv2zLXyXUFqjPdibIGefwtSmh7dag33/AowRPFSJAAAA
+X-Change-ID: 20270101-battery-full-eed41715bf1b
+To: rafael@kernel.org
+Cc: linux-kernel@vger.kernel.org, lenb@kernel.org, 
+ linux-acpi@vger.kernel.org, Yaqoub Dabyaza <24bit192khz@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798808264; l=1999;
+ i=24bit192khz@proton.me; s=24bit; h=from:subject:message-id;
+ bh=lvFojRzSICBe9wxEH0fQte8UlI4zz9H2lZnkrvsZkKQ=;
+ b=qwFQRIsc231/BIi15ArzISH0+7gT4dyKk6+W67uIV66eIABYwvkOhszT0DP6xpnv46xCfa6oy
+ 3Mikpb6eo8FB+t5hBcIZI7mXHNpZ/8pinMPjEY6IGP+FNvBpdgcksg9
+X-Developer-Key: i=24bit192khz@proton.me; a=ed25519;
+ pk=s2P2PdTm+lEwqqr+WIyy3Z8WFGguaY7NAOn0x8bVLy8=
+X-Endpoint-Received: by B4 Relay for 24bit192khz@proton.me/24bit with
+ auth_id=2074
+X-Original-From: Yaqoub Dabyaza <24bit192khz@proton.me>
+Reply-To: 24bit192khz@proton.me
+Content-Transfer-Encoding: 7bit
 
-Commit 9ac8ba46a701 ("fs: dlm: handle -EINVAL as log_error()") added
-WARN_ON(1) to the -EINVAL path in validate_lock_args() to catch buggy
-in-kernel DLM callers.
+From: Yaqoub Dabyaza <24bit192khz@proton.me>
 
-However, userspace lock conversions via dlm_user_convert() also flow
-into validate_lock_args() once the rsb is locked, where DLM_LKF_QUECVT
-compatibility against lkb->lkb_grmode is checked via
-__quecvt_compat_matrix. Any userspace caller holding a lock can send a
-DLM_LKF_CONVERT | DLM_LKF_QUECVT request with an incompatible target
-mode and directly trigger WARN_ON(1) (panicking the kernel when
-panic_on_warn=1 is set).
+If the charge is not equal to the last full charge, acpi_battery_is_full()
+falls back to "design capacity <= current capacity". A design capacity
+that the firmware does not know is 0xffffffff, which is -1 in the int it
+is stored in and thus less than any charge. A design capacity of 0 is
+less than any charge as well. The battery is then reported as "Full" at
+every charge level as soon as it is idle.
 
-Restrict the WARN_ON(1) and log_error() in validate_lock_args() to
-in-kernel locks (!DLM_DFL_USER_BIT).
+Use the fallback only with a valid design capacity.
 
-Fixes: 9ac8ba46a701 ("fs: dlm: handle -EINVAL as log_error()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yihuai Zhang <ptilopsis@cuc.edu.cn>
+Seen on a ThinkPad X380 Yoga with coreboot. Reproduced in QEMU with an
+SSDT that describes an idle battery at 49 %: if the design capacity is
+0xffffffff or 0, the status is "Full" without this patch and "Not
+charging" with it. The status of batteries with a valid design capacity
+does not change, also if the charge is over the design capacity.
+
+The problem was found, and the fix, the test and this text were written,
+with the help of an AI coding assistant (Claude Code).
+
+Fixes: 2835f327bd12 ("ACPI: battery: Accept charges over the design capacity as full")
+Signed-off-by: Yaqoub Dabyaza <24bit192khz@proton.me>
 ---
-Discovered with a customized syzkaller instance on mainline 72b3a0e6557f.
-An LLM assistant was used to help minimize the standalone C reproducer
-and draft the fix/changelog; all changes were manually reviewed and
-verified in QEMU/KVM by the author (reproducer available upon request):
+The patch is based on Linus' tree of 1 January 2027.
+---
+ drivers/acpi/battery.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-  WARNING: fs/dlm/lock.c:2875 at validate_lock_args+0x391/0xb80
-  Call Trace:
-   <TASK>
-   convert_lock+0xf6/0x1a0
-   dlm_user_convert+0x403/0x670
-   device_write+0x17db/0x1f90
-   </TASK>
+diff --git a/drivers/acpi/battery.c b/drivers/acpi/battery.c
+index ab1a7a0db..cac9e7c53 100644
+--- a/drivers/acpi/battery.c
++++ b/drivers/acpi/battery.c
+@@ -175,7 +175,8 @@ static bool acpi_battery_is_full(struct acpi_battery *battery)
+ 		return true;
+ 
+ 	/* fallback to using design values for broken batteries */
+-	return battery->design_capacity <= battery->capacity_now;
++	return ACPI_BATTERY_CAPACITY_VALID(battery->design_capacity) &&
++	       battery->design_capacity <= battery->capacity_now;
+ }
+ 
+ static int acpi_battery_is_charged(struct acpi_battery *battery)
 
- fs/dlm/lock.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+---
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+change-id: 20270101-battery-full-eed41715bf1b
 
-diff --git a/fs/dlm/lock.c b/fs/dlm/lock.c
-index c715e17..3fa6f17 100644
---- a/fs/dlm/lock.c
-+++ b/fs/dlm/lock.c
-@@ -2871,12 +2871,16 @@ static int validate_lock_args(struct dlm_ls *ls, struct dlm_lkb *lkb,
- 	case 0:
- 		break;
- 	case -EINVAL:
--		/* annoy the user because dlm usage is wrong */
--		WARN_ON(1);
--		log_error(ls, "%s %d %x %x %x %d %d", __func__,
--			  rv, lkb->lkb_id, dlm_iflags_val(lkb), args->flags,
--			  lkb->lkb_status, lkb->lkb_wait_type);
--		break;
-+		if (!test_bit(DLM_DFL_USER_BIT, &lkb->lkb_dflags)) {
-+			/* annoy the user because dlm usage is wrong */
-+			WARN_ON(1);
-+			log_error(ls, "%s %d %x %x %x %d %d", __func__,
-+				  rv, lkb->lkb_id, dlm_iflags_val(lkb),
-+				  args->flags, lkb->lkb_status,
-+				  lkb->lkb_wait_type);
-+			break;
-+		}
-+		fallthrough;
- 	default:
- 		log_debug(ls, "%s %d %x %x %x %d %d", __func__,
- 			  rv, lkb->lkb_id, dlm_iflags_val(lkb), args->flags,
--- 
-2.34.1
+Best regards,
+--  
+Yaqoub Dabyaza <24bit192khz@proton.me>
+
 
