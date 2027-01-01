@@ -1,90 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798844044;
-	b=Q+obvk/2aTN2qUZkLMqKF8lrb5KUCn+uNK70bTehMlQ7d/YMi1WJTQ6M5tfwEthZ8jIk
-	 IQ6kX+P5zfd6seQRMq4z/8qR53LInxBCoFDQQWq64kQ4U8boqC9Wte74Ps1TgBa4n/51/
-	 A/j6HbyDBauJIhiW4I16yKZ8iUnoQtgNRhNUkvl5HUmHQn++koeD88k0Tn52srjbif+Lu
-	 FSu8BhLOClMdFx9FCKPBZPw7X4YqH6sd/ZV253zrsfyvS4ajUVjVkwPzNYSkCbAn4iRQt
-	 aHLO0ISjlBkV2Q2VecbHWTnKxR0glDDzvx1TTYb8bXZU2jS+yYJcb8XzIGlbRGiFRiA==
+	t=1798844457;
+	b=mYlZ0BXtRcoOrcjTolNEXqg503LCVuQgnt13mBcYdaXLG1pmSCK8JA/oYeDW1dgOSf0W
+	 po39EWdTzO92uYfUIbSVivOiyzYXzoIw8XvNEDJrb650FtMPHQmxpdhAJ0uf2W40YlI0K
+	 +LlQGhs5hBqukFZ0SdhTKx3lqNTncehS0v5xcpMITqZIwHc9PUFHdEDy26weBrWEJLa2B
+	 w0zSfxKy1acbzPMJ1C+b2kfnQ5tY+kNg1WmoAefxOCMzvxXCu4qZmisjlwInZIvUTGIu9
+	 ydyclETY5TIww8B3W90bdHdq78fe+ti4YYDuRuJL+PFOb/74BuSdAimSXtWKWmfHlfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798844044;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798844457;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:Date:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Disposition;
-	bh=1IV80BO4okH+oKZ+fR3DkPfAaoNu1EWGhI/oZBhg844=;
-	b=OqDugcMZ9mPioj39CzbsvonoL2V5TAeaHUKfMIxdXS78kp+RnWiFTKoQFa7TRaX/VqlB
-	 op50UqQ0HIV8qYQZSbJS3VyKGd1//+htPuZeIjJ+0/9RYTks+j7OR4y9lbq4kBGlYMt7O
-	 NiknPZb+2XeV7VdE+HK+RYe0gAf7sShX63sd9PZiYqfLe2gf4fpZG9xiTMl/j7MZJCSuA
-	 rUSOujV72C4gqdDmXdL5PTzdGzy9DVb5519RTFb4UN4RCT18FeYh/t0Ebu87WCtUG5U9H
-	 R2IUeeDlt08FlTwUQOXDoGEIF6zlhOtGjtk+GKnJ8M3695x0vD8lffUMvn/fXeWkE3g==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=HWZsGgkzjpBvDXuoXSIl2vNmOE9ZjCTAKMc797URHiM=;
+	b=ltDTCufNYxN4VcIYeRuzHmijLcxpCIQd592vuPkDTk8iIOB2KYIQ8SqhSzqxGX3awDFR
+	 YZwncAzBP9JV1wf7Hn7PxYYq04PVPW/BnR2y8QityYvsBgbwFv7wSOE590Zp4j1yY3LMA
+	 ZNVSeREeTxhuc0Cis70pYc17j4jD9Xt/Uf8Z3jXA7NFHYqosAAVDKDrQtWwe+Tz6ofTHI
+	 pGT1ioZTrYfuDJ6Ax1fyBnRY83XTdPlXHeQ/y/TYAjjUKaFca86JWecSz2lDfuDFtILYw
+	 FNaQcU6Sbatgx74aDlS3FAp3KrD3kbkXwp/3bxN5zWzmAfKQ9Gnm34ZUiz+dGDN94ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kudzu.us;
-	spf=pass smtp.mailfrom=kudzu.us;
-	dkim=pass header.d=kudzu.us header.i=@kudzu.us header.a=rsa-sha256 header.s=google header.b=eBWl6+fg;
-	arc=none smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YilVHWkf;
+	arc=none smtp.remote-ip=209.85.222.171
+Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DED61606A31F
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 22:54:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DED61606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kudzu.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kudzu.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F21B606A684
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 23:00:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F21B606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kudzu.us header.i=@kudzu.us header.a=rsa-sha256 header.s=google header.b=eBWl6+fg
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-55f5dd35dd8so93275821cf.2
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 14:54:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YilVHWkf
+Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-95302c86c24so1143201685a.0
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 15:00:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kudzu.us; s=google; t=1798844042; x=1799448842; darn=vger.kernel.org;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:date:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1IV80BO4okH+oKZ+fR3DkPfAaoNu1EWGhI/oZBhg844=;
-        b=eBWl6+fgQAlepoeFd1vpv3C86eSRivVxf4vMv8OAyFLmsV+6PWvPiYT2z35G75LRQn
-         YACA/Mq9EzV5haZSbwYaKh/Xqfm+lS51qGEnB0bpMpGYIpS928q1gpWD1H0oqkYgnOkJ
-         /iYSKV6jasc3gRnKckGVE6xNHC2BUsdI7Ipty7rbK8YSy+meLLLQqrQiUemkiNkMAlv6
-         2a2xTmgrtB624P9dTXA+zvf+/fNSlJ4/c98uLU14tnewcp7O7q+uxtwnRpEjZk3+7P9F
-         g5G8JQM8xgyEYH1+f4kdIxeevzcZHfGsGGvQYI+3x5gUS32dhZ2Sb3MXia0msZ+NIxfQ
-         0TRw==
+        d=gmail.com; s=20260707; t=1798844456; x=1799449256; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HWZsGgkzjpBvDXuoXSIl2vNmOE9ZjCTAKMc797URHiM=;
+        b=YilVHWkfinsmJZ+ea/9Ek4tPxV7+d5r3scWg9CEuMJPx1oT17+DZGXjCWZF6bjdROa
+         KMlBZDG4DHHCatljHp/sIk9sSKuX4qdUIyaDAZUfYNREugBI3euLVIwQdqGnWwT3wfDc
+         gss3ek2tE1FxXG/IY5wHdNoEF3pWvJIKeVNVMrZz9jlHK1/kfKIjwMow5c86/SvVJ8/s
+         xa06YcO9VR5YXQODGc702RXrirpsT9FqztUJpikGQgX/ZY37S1uKUb53yv7Ox7A7qHZt
+         2oh0UJS1pX5elDxY5AxKMM5pNOCQ1sASB4kpI6vuma+HoQprTzkDgI3c5wqoR/wHXai5
+         0cfg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798844042; x=1799448842;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:date:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1798844456; x=1799449256;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1IV80BO4okH+oKZ+fR3DkPfAaoNu1EWGhI/oZBhg844=;
-        b=wZP+jFxd24wR3cyjx25zhDPv4Tl5nAdCZaJ1vA2j/f+SOKmuG6tq6+lqrBmSBSo2oI
-         MXqfLvm0EA77duyUw6wf+Bu3th/mogdzoybSGLL6VhaTV9KXGlsdpbaWMimokFCJTK5o
-         jKgAs+dmKhj3N93OfN7vVukGHMBH9sOPyyR8LClZO+IKA9T5Fw6NuseECxS0a26NZDpL
-         GCEccfCwtfcj17Q28Gpzs8BbU+NSHofa9EfqDJMr+Ar0boj27w1F9JRkAEiEWu65++xW
-         muoUHpKfpeLpjoEzWAeAbhMGfWujJ15z8tZVm6+AxgOTIHi5bopugerpFFYPsRJ0osMk
-         Ttlw==
-X-Gm-Message-State: AB4q+uH2r6RzQVQrWEgV/DmqK7oqU1TgLx7UecTPGMtCgxY6awJ2Pp/j
-	+3tUF51/W/DM5OLTg8kK6h7UryzE2nR1XfLUBuUZuh9SHXgRnHMheDuYWVn39iYKsbzd4K5iNCE
-	QfLrMAQ==
-X-Gm-Gg: AZFdTZdumoQKqyT8dEWnc8+OXPzrUKZW/amC7UEPzIp1AQ30CWTiRRra/NQvWgqSOz8
-	zP6CctzbuQfdNKQQfhF1xls+NocNGIJfIA2sB3YKWuvJNlCKzzAEGZt1BmY4uM8L6LTMNN5D7fP
-	RIXQmHJ1P9a5lerEHFxlpqCFsK0xFgdmoowCAQfNaebWaSjrhLVhTNAIqRao4VVGJHTz7IvAMP/
-	5YGe7aDXNz5d2vT1y6pMcazF3xX0u1ja14kmR4EsE+PpXcZIE/nRrzUaxnaypnTUsfxZjolAJi3
-	6rMZCOLqx0VbRWpdV9FvethqAJyH1DLG71bBAsjbPqMVo/aelcy8FL+KYTi7IL6IRes7XjqjaHC
-	Y7ZY+siQCbB4WCflysXL4sZxdTOOtYpix2kJA2SXn8L+2ibRbuMNCjtq1uTtqWnZmtqgTyj/iRJ
-	3Z4Q1BtpEvmuNirhq1JVis7gvHtMYogc+RKqA9HEfgm2X1LfLD3TEus0nrtZv8X/s+1VPem8e7T
-	vTvcrpjA6wiX9sB4wwd4RPUNi77RL4aSArpYmTo3iIsgatOupu+iVEI7qWauarL0MhxAwNVlEis
-	4+hzILjeWbREFakkPtVeKidY9XseSm5OU/JQaGIj
-X-Received: by 2002:ac8:5756:0:b0:55d:2e60:886c with SMTP id d75a77b69052e-5608f458d31mr558690951cf.16.1798844041703;
-        Fri, 01 Jan 2027 14:54:01 -0800 (PST)
-Received: from localhost ([136.56.27.188])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-560971e9d30sm238389331cf.16.2027.01.01.14.54.01
+        bh=HWZsGgkzjpBvDXuoXSIl2vNmOE9ZjCTAKMc797URHiM=;
+        b=AZo9c0mprpHpKJYE5hM66kC+qeg4SRI8TIIVHxqtiME/3wQ1VJSlp7fVAVALJo3yzz
+         MYUigsY+gxsFW6iSorVkO97b/752aEaHLtCNzYBUmizaTiVPy/SmW+tWx+/14IbQmvbr
+         zkWJ1UP6QYpJFU29pSCQmZo2+TZ1pH+J2hBCFRvdHI1yPwkVBuwZeql35Nhb3A5ptR+8
+         blb1cYxm3vUFIuloLSg3EzQU3oCaaw1YT1XWhO6FjqVEf7FGeJp9Lv2h64YueRXmlKCQ
+         BdBhZjEQLOQ5skI6otuuqQFgURVRALBYq7FPavE6d/TQXf9aqmVXKJKcLnR8wa15Y35t
+         fDig==
+X-Forwarded-Encrypted: i=1; AL+hErFbhoa1K7Okq2geCGHKvFddr4AueGreeST0RpOtYfHS7xdFWR77Kv31YiUnlbL97/3EQZkc7qSKljXRYz4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF9TqvrnDYZTE4jAwKG6VVmzD1QHfU/XZmzqsrlCC56san7m/t+
+	iW3hYnjEV8rhnhrprsJEIS184/SbJ5jRCJkyDtX+7Qmh5PeJKwfMQIvh
+X-Gm-Gg: AZFdTZeR5+U9NycDTdV077WnD0CxM+93lbDBs6CycZCmEK3bYiJhxLwytZ4pTO/CHpS
+	/DheDXfp/G6DbgGmlqWhI7bSRy6Cge4DH0+1ffEL9XYTl9+Lm3/XIoPmKbGxC2Imq8HVUpy51dJ
+	oD93tbuBmDCEOujwwtfOjq1PvrTksVJuTE36hWjxUQ/ZXsTAX3c/dFkF/IByRiAAcR14XU0RFoF
+	AtJdoiX4+j1Y+8Om45W5iMgBQvIvJcBWomlC+Ohh2ciuSZRcuR+8txpoeOr+V91ATiDqC9f27h7
+	xaBAWx3F3rOxQZHK+QQgAqvY0bTPu2yIhVDX8Z3WE13ZO9uz/3mj2Fba+JOqQ+b2+JRVEHmKgME
+	HZmTHD2gbvHTT4+3+E2CYI4bGCDNKKbKhwun7rpRkMlhWQtkRjoZ+1LU8nmtLr45GqLyNnVe3qD
+	2Xd0Vfwo/dq4YKagERmQMi98Mog3ZamhOzVx5Fa/OFsQuwQJtfaMI28Of0uOTqbVfgWVJCfKUXA
+	vFjzZ4c9+ouCm2wip2frzr31SIAG05bLQKwdR/lERoFf9CvNrI4caztJ6nXqyvO0v2EkUGqWiQv
+	TLWvxeZtrepikz1n1WnPtjjkQWzzKpw8TSnSHKL0XQlPSyWeJKFhasRs3DWnmfGXo6PMiDGwcfR
+	r+sV3BLtzuJcwFqFk/PbcktIGagfshlnQwGoSuqUvTfevQ8hC34yE+zS3DXx62ddL3tiS1KEQ8C
+	8S4D8wemBqT45Op6YewMfhspsfuP0=
+X-Received: by 2002:a05:620a:4449:b0:949:70ec:7e9d with SMTP id af79cd13be357-9562c002b9amr6187291485a.14.1798844456086;
+        Fri, 01 Jan 2027 15:00:56 -0800 (PST)
+Received: from battlestation.varone.cloud (pool-100-38-106-31.nycmny.fios.verizon.net. [100.38.106.31])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-928e79646a0sm1186346d6.9.2027.01.01.15.00.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 14:54:01 -0800 (PST)
-From: Jon Mason <jdmason@kudzu.us>
-X-Google-Original-From: Jon Mason <jdm@athena.kudzu.us>
-Date: Fri, 1 Jan 2027 17:54:00 -0500
-To: torvalds@linux-foundation.org
-Cc: linux-kernel@vger.kernel.org, ntb@lists.linux.dev
-Subject: [GIT PULL] NTB bug fixes for 7.5
-Message-ID: <azguiP1HLrtJvPri@athena.kudzu.us>
+        Fri, 01 Jan 2027 15:00:55 -0800 (PST)
+From: Richard Varone <rich.varone271@gmail.com>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: liubaolin12138@163.com,
+	liubaolin@kylinos.cn,
+	ntfs@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [BUG] ntfs: old files lost if power fails while a folder grows
+Date: Fri,  1 Jan 2027 18:00:52 -0500
+Message-ID: <20270101230052.206241-1-rich.varone271@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,79 +99,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-Hello Linus,
+Hi,
 
-Please consider pulling this tag for v7.5. It is all bug fixes, mostly
-Koichiro's series closing races, use-after-frees and a deadlock in
-ntb_transport link setup, cleanup and removal. The rest are smaller fixes
-to the EPF driver, the MSI library and the NTB test modules. All of the
-patches are in linux-next.
+If the power fails while new files are being added to a folder, files
+that were in that folder long before, and were safely on the disk, can
+no longer be opened afterwards.
 
-Also, my email should no longer be flagged as spam. Please let me know if
-this one was.
+ntfs_ib_split() moves half of an index block to a new block and puts
+the way to it into the parent, which is the index root or another index
+block. The blocks are written with the $INDEX_ALLOCATION inode. The
+index root and the size of $INDEX_ALLOCATION are in the folder's mft
+record, which is written with the folder's own inode. I see nothing in
+normal writeback that orders the two. In between, the disk can have
+
+ - a record that leads to a block which is not written yet, or
+ - cut blocks, and a record that does not cover the new blocks yet.
+
+ntfs_inode_sync_filename() can also cause the second one. When a file
+is written back, it writes the index block with the file's name at
+once, also when the other half of a split is only in memory.
+
+I have a short script that shows the second one. The log then says:
+
+ntfs: (device loop1): ntfs_lookup_inode_by_name(): Child node vcn 16 is outside $INDEX_ALLOCATION in directory inode 0x1b.
+
+I saw the first one in a recording with fsync() on the folder.
+
+I recorded all writes with dm-log-writes on Ubuntu's 7.3.0-27 kernel and
+the ntfs module that comes with it: 300 old files in a folder and 300 in
+its subfolder, then 2500 new files, no fsync. In 3439 of the 5067 disk
+states some old files could not be opened. The longest such period was
+25.6 s. That is not a vanilla kernel. I have not checked whether chkdsk
+brings the files back.
+
+The script puts 300 files into a new folder, unmounts, mounts again,
+adds 600 files, and copies the image every 1.7 s. A copy is the disk as
+a power failure would leave it. On ntfs-next 8f2594c03330, in copies 3
+to 5, 147 of the 300 old files cannot be read, for 3 to 7 seconds. From
+copy 6 on all are back. Two runs gave the same numbers. The script first
+adds a line to 15 of the old files, so that their writeback calls
+ntfs_inode_sync_filename() after the splits, and it shortens the
+writeback times. I can send you the script, .config and dmesg.
+
+Mainline 4282ca8931bb has the same code.
+
+Baolin's patch "ntfs: flush directory index allocation in
+ntfs_dir_fsync()" [1] is about fsync() on the folder. It does not
+change the normal writeback, which is the case here.
+
+In my own copy of the driver I changed the order of these writes, and
+the script then loses no file (on kernel 7.3.0-27). That is not ported
+to ntfs-next. Would you like a patch, or do you prefer another way?
+
+An AI assistant (Claude) read the code, ran the tests and drafted this
+mail.
 
 Thanks,
-Jon
+Richard
 
-
-The following changes since commit 87b69755cfd30f028f8f8822a7f1ea88036f7d88:
-
-  Linux 7.4 (2026-12-20 12:38:16 -0800)
-
-are available in the Git repository at:
-
-  https://github.com/jonmason/ntb tags/ntb-7.5
-
-for you to fetch changes up to ecdd9b5c6ac7c4d7a36b577c64ca48d3850b3a38:
-
-  ntb: ntb_tool: accept hexadecimal addresses in peer_mw_trans again (2026-12-28 15:14:50 +0000)
-
-----------------------------------------------------------------
-NTB bug fixes for ntb_transport link setup, link cleanup and device
-removal, addressing several use-after-frees, races and a deadlock.
-Also, fix MW command handling in the EPF driver, error cleanup in the
-MSI library, and a use-after-free on remove in both ntb_tool and
-ntb_msi_test. Finally, restore hexadecimal address parsing in
-ntb_tool, which had broken the NTB selftest.
-
-----------------------------------------------------------------
-Avi Weiss (2):
-      NTB: epf: serialize memory window parameter writes
-      NTB: epf: propagate MW command errors while status is reliable
-
-Fan Wu (1):
-      NTB: ntb_msi_test: Cancel setup work on remove
-
-Koichiro Den (15):
-      NTB: ntb_transport: Remove the device debugfs directory
-      NTB: ntb_transport: Start TX offload thread after queue setup
-      NTB: ntb_transport: Make link setup flags atomic
-      NTB: ntb_transport: Avoid deadlock when cancelling link work
-      NTB: ntb_transport: Publish link state after QP setup
-      NTB: ntb_transport: Avoid losing QP link-up requests
-      NTB: ntb_transport: Clear link state before QP cleanup
-      NTB: ntb_transport: Stop QP work before freeing a queue
-      NTB: ntb_transport: Stop RX tasklet scheduling before freeing a queue
-      NTB: ntb_transport: Drain RX tasklets during link cleanup
-      NTB: ntb_transport: Wait for RX completions before resetting a QP
-      NTB: ntb_transport: Prepare remote RX info accesses for MW teardown
-      NTB: ntb_transport: Clear QP pointers when freeing an MW
-      NTB: ntb_transport: Abort link setup on QP MW allocation failure
-      NTB: ntb_transport: Remove clients before freeing transport resources
-
-Oguzhan KAYNAK (2):
-      ntb: ntb_tool: fix use-after-free of memory window debugfs files on remove
-      ntb: ntb_tool: accept hexadecimal addresses in peer_mw_trans again
-
-zhang jiao (1):
-      NTB/msi: fix error cleanup mw index in ntb_msi_setup_mws()
-
- drivers/ntb/hw/epf/ntb_hw_epf.c |  37 ++++--
- drivers/ntb/msi.c               |   2 +-
- drivers/ntb/ntb_transport.c     | 245 +++++++++++++++++++++++++++-------------
- drivers/ntb/test/ntb_msi_test.c |   4 +-
- drivers/ntb/test/ntb_tool.c     |  35 +++++-
- 5 files changed, 233 insertions(+), 90 deletions(-)
+[1] https://lore.kernel.org/ntfs/20261224151735.665840-1-baolin.liu@linux.dev/
