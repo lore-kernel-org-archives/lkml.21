@@ -1,55 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798842717;
-	b=px44zhxV13GWZ/FfI+T1JBKW4APLDadt2Jpbavauwleafe8ogJadV7LDggcN9gvUvK4b
-	 29M3N18wd2iZbC5cCh8BB5cDPBAdSsdTUUaNPqUDkABZBaJiFULwULRRsosjiy76225+J
-	 ybxJ3yk1FAgkpAPdQvmhPBUfQ8zS9iR4I2YMe+6ScU/5eQ4CotwkYsIEBgBLunJ9hMiYz
-	 NzVT2RufykCL+X7SgdTnzb477wHtOGcv4jIl/janaq45oP60oaMBTUTKO9GxPJ9GbOKBA
-	 Kn5rw+Zm35cRTGrNVRWwLRNRE7qyqzZs2hxzMitFJj9X0kla8aFwLYPC/ULrwGXYc8w==
+	t=1798842754;
+	b=KlEwqWyPPWoH/gJ0PLsm/Mhcd6LxyMeXS3ZhB1DV5fGEbxbD+EhZRuigN86aNHAgHFEP
+	 Prt45QjKz5NzvMazL3/Qg/T8wrppeniQy3lk4MM59mFqpthoNw8YLuwyECQc5ylkuqqxR
+	 eFnEqsqNm+jm+KUUlPA3wQu13tYkvdYEj7NvXQbXyZJe+JNK9FEuCmQ7tFJCKc4LLlhrV
+	 2xb/iHEgM/9KNXuYEkvIS41EsPr47ONtzqtSclV04NrJ7QBDQ6MfY2Mm7x56+7Lle/iML
+	 yJgJ6zG6tswpOyjWrPFG9mM5bQBsisfYIZ51xWODFwn/OG7ka0j+Z5kJDNUa1giyM3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798842717;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=QuU28tTXovFMMx6/t/pp7QftPD975jGGWlddwsgXD5U=;
-	b=A2kJFQTBu8fDn/4gyMoSg+JLFwGgi7oX/qYvlR3CqnfXONdQJufxIg+mMx3aYjRE9Zyp
-	 2Fehw2foQ+pZle6gNU2bFiGUsmcnzecOEuNseJsTHgSHV5OlVuvx0RjGpMuIZpwO0xvNw
-	 YmYy8lgbwx2x54b30pjoVld62tP3He9cuFb3UaQL2j99scIGnubFF48vx0vrIW0y8M1Vh
-	 Ocnhmu2I3Lr2Zlx8rKrQmzucy1PJ1mnCVvQYghzC/UywjZGRW/TgdMqcuLYFPU4/LYdfH
-	 o/jarx7E96g16OA8qNRZKOj+smlSHPjZKHuPujU42TPdly1QYdUsESTBPA8HmcVTJBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798842754;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=TvbMq228nsepVQ+LyspucCbmyb924LiNlr3UvjPY47I=;
+	b=t6sECv6H830ozQcVegA0N6gSvg/m0MdHbWQ/knFkk9vvJT3LcYGQp0KlGjQXe7quVK2G
+	 7vsQrK3hHYiCwZ1jTW29tVQjUEWQuZ53WkqTWNL8r1u1Mvemx3Sz2dNlmFQmBWjRZANLG
+	 s4S+3LWJnu+p+HpZlpiMy7pVHHMtenxrQAAT09Cb8ve+DP6gtaHVHM92qK6brsrzYI5jU
+	 M+LyU9ly29voZ66uf68p4Gqk8C8ClXNMm5GhPD4Sns6VeH3fQbXTxq7Lcc6AExMt3u59Z
+	 TnOUNzatDX0/+YDg9eqfA1ugbYs6dePkUX3ncpr1kUslgFTvit52yQpP2Pcoby7TZog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6jwGjaJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=zhwt620z;
+	arc=none smtp.remote-ip=109.224.244.17
+Received: from mail-24417.protonmail.ch (mail-24417.protonmail.ch [109.224.244.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD503606A687
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 22:31:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C379606A31F;
+	Fri,  1 Jan 2027 22:32:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C379606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6jwGjaJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7795A1F000D8
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 22:31:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798842717;
-	bh=QuU28tTXovFMMx6/t/pp7QftPD975jGGWlddwsgXD5U=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=f6jwGjaJuEskqIzN9hOyqXYaYpD4uC+MTVEfZa13pgTwTs//mMyv5lWHu/Ytux2jG
-	 wK1leepIQig0j3nuvUaOGqgKK9w6RXsBxrB1nx0Ou/eQQFejHzGYIB5EDMGIWt6Pqd
-	 bZLYp7cWzimlZ58Siewv/FImVOv3MmqyeApz6CXlo3O05MahKVaLBa7A1kgB6B/hbD
-	 4AdYndIQfcPqGf+POkmFR6KEPUrKgwTFR6vcMZJfEObGrQ9FCwQ4whJLUSjP0B8Nyw
-	 rJzLb02XtBWoBkfe9YIunbIECj8VJ+/L/YNGXuJSo77go5SA/8JN+DFe2Z4/V95GtT
-	 SG8+g701gKNrQ==
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3bed8664bbcso75728571fa.1
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 14:31:57 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHB0YUi59CuKLx3dAPHAht8f/n1eh76T+pV0KZVK5C3e+YjCd2suwWy+3fRUwLdFTOjw9FQAELRPIwhIc0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFMcSqDJCNEqU+A8w2BP7+yO1db+VFbYekAUC959O3odiSwhHaW
-	DpreJL9xM8CbknytD1qX96nOE/SWVH0ya0H+kWVGnIMaB+GkKa+cSbrSJ0kRKuXZ+n6j2r9ZOEI
-	4SHhZ7kgrlL0Dvr6ke8rGQqHq/xUMTwM=
-X-Received: by 2002:a05:6512:4017:b0:5c5:c0d2:6853 with SMTP id
- 2adb3069b0e04-5c5c0d26a5emr7028199e87.50.1798842716143; Fri, 01 Jan 2027
- 14:31:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=zhwt620z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1798842752; x=1799101952;
+	bh=TvbMq228nsepVQ+LyspucCbmyb924LiNlr3UvjPY47I=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=zhwt620zBPOEuYnjz9LVGf4sjnW7TTn7DIbIMg/LbzGEMDyIZ4xKZ1ZIG/0Kyy4uc
+	 jJngMrM4LPrrmXwiYtk3ZEgefAE6VqgZFMPFJ8rNeheMK7bXyDHXVyvQOVGUkIUTp5
+	 vT4dwdqBFupWANIpkNtZgVng2+JbR3/okLHPn221+G2bicxWgz09Qxp1Zkjf88c1V2
+	 0khgxiSDi49gYL5O4TAjWTw0cZ8FkqgrG3koX7agQJnVp86R+bITPeLc4v3Q30in8+
+	 ESP9v1ILcmXF9kOZ2aSlUG7UXLrjnNZg/23V/KebFEdP0hdERR5BJcCUVL+wVgC0Xy
+	 /KjfXCejeh/NQ==
+Date: Fri, 01 Jan 2027 22:32:27 +0000
+To: Paul Menzel <pmenzel@molgen.mpg.de>
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Chaotian Jing <chaotian.jing@mediatek.com>, Ulf Hansson <ulfh@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Wenbin Mei <wenbin.mei@mediatek.com>, Pin-yen Lin <treapking@chromium.org>, linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH] mmc: mtk-sd: Do not warn about expected timeouts of card detection
+Message-ID: <eoW4kTsQorZJNs0RBWid6WygadNhHS9-KoSiyf8qGs14XTt3-Y11hZ-AjI9FHlENdQe_eHcU1gk-m2nPXnL16v8gLdarCnALw2coAL4JuQc=@protonmail.com>
+In-Reply-To: <20270101222334.160331-1-pmenzel@molgen.mpg.de>
+References: <20270101222334.160331-1-pmenzel@molgen.mpg.de>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: 5a4c4be9240f4c38b401ecaf3e4deda0bcfbeaae
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,65 +64,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20270101-ntc-wm474-v1-0-fee10c8b1ae1@gmail.com> <20270101-ntc-wm474-v1-1-fee10c8b1ae1@gmail.com>
-In-Reply-To: <20270101-ntc-wm474-v1-1-fee10c8b1ae1@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Fri, 1 Jan 2027 23:31:44 +0100
-X-Gmail-Original-Message-ID: <CAD++jLnOBVLQ0Z_3QVOU4gD2qNY75=KRhG2uZbL8KqyrrSnCpw@mail.gmail.com>
-X-Gm-Features: Aa3M54pf1_vPVH-b6LSQSIqpBN1BAFqAbEUQd8DfiF7f5tdo5frqkdAk4iLxgQg
-Message-ID: <CAD++jLnOBVLQ0Z_3QVOU4gD2qNY75=KRhG2uZbL8KqyrrSnCpw@mail.gmail.com>
-Subject: Re: [PATCH 1/2] fixp-arith: Fix overflow in fixp_linear_interpolate()
-To: mikhail.nezhinsky@gmail.com
-Cc: Guenter Roeck <linux@roeck-us.net>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
-	Sebastian Reichel <sre@kernel.org>, Emil Dahl Juhl <juhl.emildahl@gmail.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, linux-hwmon@vger.kernel.org, 
-	linux-pm@vger.kernel.org, linux-input@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Jan 1, 2027 at 1:18=E2=80=AFAM Mikhail Nezhinsky via B4 Relay
-<devnull+mikhail.nezhinsky.gmail.com@kernel.org> wrote:
+Hi,
 
-> From: Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
->
-> fixp_linear_interpolate() multiplies the two differences in 32 bits.
-> Two callers have tables with larger products, so they get a wrong value
-> between some neighbouring entries:
->
-> - ntc_thermistor multiplies millidegrees by ohms. With entries 5 degrees
->   apart this overflows when they differ by more than 429 kOhm. That
->   happens with ncpXXwb473, ncpXXwl333, ncpXXwf104 and ncpXXwm474 in
->   parts of the range below -4 degrees C, depending on the sensor. The
->   temperature is then wrong by up to 10 degrees. For example, an
->   NCP03WF104 at -29 degrees C is reported as -21.9.
->
-> - power_supply_vbat2ri() multiplies microvolts by microohms. All
->   voltage-to-resistance tables in samsung-sdi-battery.c overflow in a
->   part of their voltage range. For example, eb585157lu at 3.43 V while
->   discharging gives 388 mOhm instead of 203. ab8500_fg uses this
->   resistance to estimate the charge.
->
-> Do the multiplication in 64 bits. Values that did not overflow stay the
-> same.
->
-> In ntc_thermistor the same product was open-coded before it moved to
-> this helper in commit bd56c1e9603a ("hwmon: (ntc_thermistor) Use
-> library interpolation").
->
-> AI agents found the problem and prepared the change and this text.
-> I have read both changes and take responsibility for them.
-> The old and the new function were run outside the kernel with the tables
-> of both drivers. ntc_thermistor and power_supply_core were compiled for
-> x86_64 and 32-bit arm. Not tested on hardware.
->
-> Fixes: 8d502ef682fd ("fixp-arith: add a linear interpolation function")
-> Fixes: c8aee3f41cb8 ("power: supply: Static data for Samsung batteries")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Mikhail Nezhinsky <mikhail.nezhinsky@gmail.com>
+On Saturday, January 2nd, 2027 at 12:24 AM, Paul Menzel <pmenzel@molgen.mpg=
+.de> wrote:
 
-This checks out to me:
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+> To find out if an SDIO, SD or (e)MMC card is present, the MMC core sends
+> commands which only some of these types answer. The timeouts of the
+> others are expected, and the core handles them. Since
+> commit 9463571b29bf ("mmc: mtk-sd: Increase the verbosity of msdc_track_c=
+md_data")
+> the driver warns about each of them, for example on the Acer Chromebook
+> R13 (MT8173) with a working eMMC (11230000) and a working SDIO Wi-Fi
+> card (11260000):
+>=20
+>     mtk-msdc 11230000.mmc: msdc_track_cmd_data: cmd=3D52 arg=3D00000C00; =
+host->error=3D0x00000002
+>     mtk-msdc 11230000.mmc: msdc_track_cmd_data: cmd=3D52 arg=3D80000C08; =
+host->error=3D0x00000002
+>     mtk-msdc 11230000.mmc: msdc_track_cmd_data: cmd=3D8 arg=3D000001AA; h=
+ost->error=3D0x00000002
+>     mtk-msdc 11230000.mmc: msdc_track_cmd_data: cmd=3D5 arg=3D00000000; h=
+ost->error=3D0x00000002
+>     mtk-msdc 11230000.mmc: msdc_track_cmd_data: cmd=3D55 arg=3D00000000; =
+host->error=3D0x00000002
+>     mtk-msdc 11260000.mmc: msdc_track_cmd_data: cmd=3D52 arg=3D00000C00; =
+host->error=3D0x00000002
+>     mtk-msdc 11260000.mmc: msdc_track_cmd_data: cmd=3D52 arg=3D80000C08; =
+host->error=3D0x00000002
+>     mtk-msdc 11260000.mmc: msdc_track_cmd_data: cmd=3D8 arg=3D000001AA; h=
+ost->error=3D0x00000002
+>=20
+> Device tree properties like `no-sdio` cannot avoid all of them. A slot
+> for SDIO cards needs the CMD52 reset, and mmc_sdio_pre_init() repeats it
+> and CMD8 each time it powers up the card again.
+>=20
+> So, do not warn if the only error is a command timeout (REQ_CMD_TMO),
+> and the command is either a broadcast command with response
+> (MMC_CMD_BCR), which no card has to answer, or the CMD52 of
+> sdio_reset(). The type tells CMD5, CMD8 and CMD55 apart from
+> MMC_SLEEP_AWAKE, MMC_SEND_EXT_CSD and the CMD55 to a selected card,
+> which have the same opcodes. CRC errors, a busy controller, and timeouts
+> of all other commands are still reported, and if no card can be
+> initialized in the end, the MMC core says so. The debug message in
+> msdc_cmd_done() still covers the expected timeouts.
+>=20
+> Tested on the Acer Chromebook R13: The warnings above are gone, and eMMC
+> (HS400) and Wi-Fi card (SDR104) work, also after suspend. An occasional
+> timeout of another CMD52, which wakes the Wi-Fi chip, is still reported:
+>=20
+>     mtk-msdc 11260000.mmc: msdc_track_cmd_data: cmd=3D52 arg=3D90000002; =
+host->error=3D0x00000002
+>=20
+> Fixes: 9463571b29bf ("mmc: mtk-sd: Increase the verbosity of msdc_track_c=
+md_data")
 
-Yours,
-Linus Walleij
+Is this really a fix and not cosmetic change?
+
+> Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+> ---
+>=20
+> Notes:
+>     Code and commit message were written by an LLM (Claude Opus 5.6 in Cl=
+aude
+>     Code), which also ran the tests. The tested kernel was commit 4282ca8=
+931bb8
+>     with this patch, further fixes, and an out-of-tree GPU driver.
+>=20
+>  drivers/mmc/host/mtk-sd.c | 20 ++++++++++++++++++++
+>  1 file changed, 20 insertions(+)
+>=20
+> diff --git a/drivers/mmc/host/mtk-sd.c b/drivers/mmc/host/mtk-sd.c
+> index b7a45d56d897f..755dda5cbaa8e 100644
+> --- a/drivers/mmc/host/mtk-sd.c
+> +++ b/drivers/mmc/host/mtk-sd.c
+> @@ -1345,8 +1345,28 @@ static void msdc_recheck_sdio_irq(struct msdc_host=
+ *host)
+>  =09}
+>  }
+>=20
+> +/*
+> + * To find out which type of card is present, the MMC core sends command=
+s which
+> + * only some types answer. No response to these is not an error.
+> + */
+> +static bool msdc_cmd_is_probe(struct mmc_command *cmd)
+> +{
+> +=09/* Broadcast, for example CMD5, CMD8, and CMD55 without a card addres=
+s */
+> +=09if (mmc_cmd_type(cmd) =3D=3D MMC_CMD_BCR)
+> +=09=09return true;
+> +
+> +=09/* sdio_reset() reads CCCR_ABORT of function 0, and writes it with RE=
+S */
+> +=09return cmd->opcode =3D=3D SD_IO_RW_DIRECT &&
+> +=09       (cmd->arg & GENMASK(30, 9)) =3D=3D SDIO_CCCR_ABORT << 9 &&
+> +=09       (!(cmd->arg & BIT(31)) || (cmd->arg & BIT(3)));
+
+What are these nameless BITs and GENMASK? Perhaps use #define?
+
+Best regards,
+Roman
