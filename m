@@ -1,103 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798817214;
-	b=uLqHC/em1AOqxSilyBTBK9nch6N2d/13OrLGLzbmrm4J+rhrIqim7LvAEH32Tx/r1pH4
-	 lzDPFXefiLPyPt1JO1s45GOVMMcixQ0k7RpzohpUV+/Jn5CLsWLZiml4dM4uGJhGwuE4L
-	 9xPsZ9VkS2pZ7AeDevHrWb7OJua7nR2S0Y2YtrYQuPzLAEszZx7nh36z9GfKEI0axs5nF
-	 i7FOXanZepD1AF59Z17FGSw7yK+QrZiBh8iZr8XtCzPWj7O/DlBAuwffkR1fhNvkuDZww
-	 GUi5uGsRLj+s67Md8TU8eDFI/xqlVt457cZ2hj706SIFPThdm6ZV4vjUSe3ZrcZtzDg==
+	t=1798817535;
+	b=NOP9HZ+1VeGO6gsiptzrRgsyIkyk1wFe/jt1IG1Bdm8+/r9jD6wtKO335Fuq2Oll7YHc
+	 7hTBlEzUsoYKsz2mMuAzliSKZb+KEjSKuQMLzGHnjC/tJTcZYmxYldBzwEtQ+H1YTzlyZ
+	 EHqYJ1fWukyu63voZa+RaQFQn+sL5CfKrAXmnux8i2gUMoDjOr+9BUAZKXCzZLurAbjxB
+	 6QAKnm8+WsmPWm+WRajOvznRaKSlCWEl4le705aT6sndQjZ3Eyu+n3oKp8lEC28fVgv24
+	 fp5bZnxZTmWJe1FcSW0frZUD/eP8jYxbfMN5uqsTyaGzGbcPfXotHCsIj8fMGKH7x4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798817214;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=nnX/ZGed1JS4Rq6yb+f81RrZ26ZkkFvZbj+g5wxHCEE=;
-	b=ndwLFAglVW6qHQ+yS+0TcfpmQbnfNJmVxor+lwY1uss9xZw1WsrHl6HvWaOH+Q+nia8W
-	 pPocJ6qVeRsGXebRo35HFud+ZpY6UDv8H9Xf9fTGW+ngRlyZkJ1TKlV7q7Wn7yr/SHFft
-	 WB9udYrRUB2r2venobHg8KuBkuIPcAnNnwXkxtknhgEQidhCLDAIjiA/pmEj5J4p07gIO
-	 UZtTgcUwBdZXliL5BS1f142ENjNCKjwvonMVnb4ro3TH1Wns8G4Rpurxh06rTuNddGtFF
-	 06GCHRcleSup368gLJAXI9mUcPMCzPyJDL4cimaOIhieUIKmb+lRIISgHyQeCqcPgwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798817535;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TwzKtjxsEf5KzCkqMn1ACAh/SZ53TOf33Azyi/4yqVA=;
+	b=XP46uBXO7iws6dJypDhFwsD+ImpqhslfV9mmsyXDHqHPD/eWrYOTyuOqlQDWNCQaO5/G
+	 htYB3EIUwr9lDnThihkr+76uPIlJxqM7LUIjqeoUAIMVhN4Os+GYvfajlM0n0IwSuHQfj
+	 AIj90M2YQnKw3Noy65fqf72al2Fm7NcR19eIl5+VWQ0TJl2j2yeB26Wz++mmHl7yV+8Us
+	 9TYTljyWWAf3DzIci651c1CVJv+s7u+jgD3RC9gSmPMs4xflTBOUvL3pNISkRr9gQUMWv
+	 pzjydnMLPjdw5VEwnW5lwx+bp/L0Qyl0KC8l+Q2LggjdNuHpl+pxO8BdGJQ3l9nGklA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bbzm9B+X;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8dduzzR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B5D6606A684
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 15:26:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B5D6606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B320A606A31F;
+	Fri,  1 Jan 2027 15:32:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bbzm9B+X
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38af265f23cso19588302eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 07:26:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798817213; x=1799422013; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nnX/ZGed1JS4Rq6yb+f81RrZ26ZkkFvZbj+g5wxHCEE=;
-        b=bbzm9B+XdLHPHsYri1gfrGaLS1dRITZnLW5BJ64o+ldP6KLMudgTdAoqr7izREIRDQ
-         wKYZAZF1d0SN+L4r9BLU5z2iLu8MOE661YGuga7uDV/yTIIGTRPA27aa8PyQe0upVC6Z
-         ZDmqnvjpawt34CKX8c/q3BBoyPSxiMXERm4VBXWhd16Me89tbydbxNNwbMfCujN6FNBF
-         BdIhjlP3AsVpvxP8zYN3bW/m8nRgeS5pz2nUKSnyrZ3fa+8Cixh9LGqIpO5Uml3HkggF
-         BlEJasVH/PJS29GDbfcDh8N2KzEi18pifS4axhr/Le8EruZK+rUnvMfn3pBztI4PGMNf
-         Jyww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798817213; x=1799422013;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nnX/ZGed1JS4Rq6yb+f81RrZ26ZkkFvZbj+g5wxHCEE=;
-        b=SJzjjcia3bDFJ1M3R80KWif9/Gm/HGj7xJl1Pxzyg22rbkSOo22QF5a/vQhAYyy9q9
-         jDCIhNDab8P90GOL6wmH5BuG9nljyvSBUuzv41MgiO1qlYEXYG5SB1Pgrw5N+/Uws0HM
-         5Y2OkbevDN10qmrLNBnIDPzl6+Jlex+db+aGTGBs+Xq5tau0FyGTPhoqwSEtZZm4QPEP
-         jzwB9iZUXckwTsb68VG9y8Mrw2ZdciF6LzgoO1Of8/cSo9IjqgTZ+ej+6k1KM/maLXXi
-         oFaOgd561LRyn1ku6mJG71XpUKvr7fT+wNQbYMe/MsBcA56ZsaMa53hoxHvEX/OYZp/3
-         ei5w==
-X-Forwarded-Encrypted: i=1; AL+hErEeaANGRUdQKsdoa7qY8SPFOtaqInm76BVDGZ6p12n9qwrXEfu3tDfAvAOE2WntzgGpUJBzXvzDSdWEbiI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFGuqiOGFKAunUUg5Ai+VuS5TaOTlecWUaklzxPq5VBtel05Se+
-	GNBRKlcU6GVR0lGqvOimswFupDYp2ssv3KZ+Nb70zzV8Ogci9quAecNP
-X-Gm-Gg: AZFdTZe6UCR50lIglfPf78aXJ9shgLSU1n9tg3rXdeXAT0z3MkoRVAvQC23DFWnCPeG
-	SXxwWOeZWJmKpK1hpEuye+bKYKFb6j1oizI2fAbF92+6UISfUg+tbVye6Cs56Ss8zRMescbC6Km
-	SrAx7HvTcM0IudRdQSYXEhTZeZXZiig87TeAVa0INpSXFld2wX/tvxZHUnvsxFy0h8l4wmdVmvs
-	AP0TrYARCy8OXlWhHnVXhZLVt31MJPD5e7pwLat9cH4zrypaVCDp0FLbT4VmY7v4gGF955F03nP
-	z8PPO/DbLIKv054plPbgh25PnWjhJZF8wkFYm0Ug5mzEz3st3jcaW/f870qlmN7yQVt206o3Ne/
-	KexD52Ukjk5WiQsZKuhlXZqE7wB3iVQrdPJ6MrHWNw85+lZE6sXgmLuISO4pn7ZORRock6z1XWA
-	WQkwOoc3EdPf7gb6a9JCmqcBtLk87BAJhjj0YGFeSSafv0Qq5okGewZ2lvHMOODthOBuLwJ0WQP
-	IDHexzxq7l+RuYgcPgkOEHw4qpp0wmRuvoMFVqbUDfpbHiAzZw3ELlYyohRke04u2TTfafv5Siy
-	nqC1Pj/PZW9flu+3tPo/eCDqxXkR7Sx2mlNS5V4qmqFd2uASAuCXhgETpi1HFNDleyBeZSpDeiU
-	Ml4Sas0nZedjDZdYZ9ptM4dg6kq4ckARfUta8hg==
-X-Received: by 2002:a05:7300:6d23:b0:38d:19f9:e12f with SMTP id 5a478bee46e88-38d19f9e351mr36787760eec.23.1798817213322;
-        Fri, 01 Jan 2027 07:26:53 -0800 (PST)
-Received: from distiller-vi0m.tail560161.ts.net ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d153e04ddsm100863253eec.1.2027.01.01.07.26.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 07:26:52 -0800 (PST)
-From: Utsav Balar <utsavbalar1231@gmail.com>
-To: Sidong Yang <sidong.yang@furiosa.ai>
-Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
-	Oded Gabbay <ogabbay@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Igor Paunovic <royalnet026@gmail.com>,
-	Arun Iyengar <aiyengar1990@gmail.com>,
-	Gyeyoung Baek <gye976@gmail.com>,
-	Jiaxing Hu <gahing@gahingwoo.com>,
-	dri-devel@lists.freedesktop.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] accel/rocket: Tear the device down after the devres of the last core
-Date: Fri,  1 Jan 2027 20:56:45 +0530
-Message-ID: <20270101152618.a614ac682bdf78c4@lapis-mainline>
-In-Reply-To: <20261231140309.521956-1-sidong.yang@furiosa.ai>
-References: <20261230104711.12a127184be9-utsavbalar1231@gmail.com> <20261231140309.521956-1-sidong.yang@furiosa.ai>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8dduzzR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC8551F000C4;
+	Fri,  1 Jan 2027 15:32:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798817535;
+	bh=TwzKtjxsEf5KzCkqMn1ACAh/SZ53TOf33Azyi/4yqVA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=n8dduzzRf9H3vAULmCy2VHxmbdbSLSkfbA3dN/lKuIfoQpycUn9ji2CZ2T3M6k2xy
+	 08HBsUGNIITW5ZLA6rVcZZQkB8TR9oou0/5ocrWho9c7iwAbUxNAzKA31kk/HDpjZx
+	 hwKDfHYhCBUVkBbVCr63kgF2CI1xvHFaI2PeqZf0D1mJrezdZmo7qd6v7+1H4Et0cl
+	 BcvfPOAIHAPjI6dgeLOTyKv9SyrG/tVi4eI5TzP4loEvTUKtz5NDVIaxbuVYG0KApx
+	 tstAykJCrvBQp7YQNusTuUotexZEpfDL/0EE2Saj3z8Fd/gdRYZhlyKDcRsT2vtAt0
+	 jHqKw4NKgD6zA==
+Date: Fri, 1 Jan 2027 16:32:12 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Sean Young <sean@mess.org>, linux-pwm@vger.kernel.org, 
+	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, Linus Walleij <linusw@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Vincent Whitchurch <vincent.whitchurch@axis.com>, 
+	Stefan Wahren <wahrenst@gmx.net>, Andy Shevchenko <andy@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH] pwm: gpio: Don't mark the chip as atomic
+Message-ID: <azfGx-9WRGuboKa8@monoceros>
+References: <20261228181942.662708-1-sashal@kernel.org>
+ <azQevfW7S56jJ7cP@extorris.mess.org>
+ <20261230001118.1580405-1-sashal@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,30 +60,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="aqnxyu3gtedohxy4"
+Content-Disposition: inline
+In-Reply-To: <20261230001118.1580405-1-sashal@kernel.org>
 
-Hi Sidong,
 
-Thanks for looking.
+--aqnxyu3gtedohxy4
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH] pwm: gpio: Don't mark the chip as atomic
+MIME-Version: 1.0
 
-On Thu, Dec 31, 2026 at 11:03:09PM +0900, Sidong Yang wrote:
-> On top of it, this function has to take
-> rocket_cores_lock as well. rocket_probe() already holds that lock, so
-> devm_add_action_or_reset() would then deadlock if it fails and calls the
-> action directly.
+Hello,
 
-Right. v2 has no devres action. Each core's devres go into a group that
-rocket_probe() releases on error and rocket_remove() releases, both
-under the lock, so nothing takes it a second time. The lock follows
-Arun's and is now patch 1, because Sashiko also found that two cores
-unbinding at once can tear the device down twice.
+On Tue, Dec 29, 2026 at 07:11:18PM -0500, Sasha Levin wrote:
+> On Tue, Dec 29, 2026 at 08:57:33PM +0000, Sean Young wrote:
+> >On Mon, Dec 28, 2026 at 01:19:42PM -0500, Sasha Levin wrote:
+> >> Don't mark the chip as atomic. pwm-ir-tx and clk-pwm then use their
+> >> sleeping variants, which is less accurate for pwm-ir-tx. No board in t=
+he
+> >> tree uses either of them with pwm-gpio.
+> >
+> >That's really disastrous for pwm-ir-tx; the signal it generates is unrel=
+iable,
+> >specially under load.
+>=20
+> The flag was wrong from the start though. 7f61257cd6e1 ("pwm: Add GPIO PWM
+> driver") set chip->atomic and called gpiod_direction_output() from .apply=
+() in
+> the same commit, and that call could already sleep back then. So .apply()=
+ was
+> never really atomic.
+>=20
+> >How about moving the gpiod_direction_output() out of pwm_gpio_apply() to=
+ the
+> >pwm_gpio_probe() function?
+>=20
+> My first version was close to that, but did it in .request(), so the pin =
+is
+> left alone until somebody uses the PWM:
+>=20
+> +static int pwm_gpio_request(struct pwm_chip *chip, struct pwm_device *pw=
+m)
+> +{
+> +	struct pwm_gpio *gpwm =3D pwmchip_get_drvdata(chip);
+> +	int level, ret;
+> +
+> +	/* The PWM may still be running if it is requested again. */
+> +	if (gpwm->is_output)
+> +		return 0;
+> +
+> +	/* Keep the current level, some chips can't read it back. */
+> +	level =3D gpiod_get_value(gpwm->gpio);
+> +	if (level < 0)
+> +		level =3D 0;
+> +
+> +	ret =3D gpiod_direction_output(gpwm->gpio, level);
+> +	if (ret)
+> +		return ret;
+> +
+> +	gpwm->is_output =3D true;
+> +
+> +	return 0;
+> +}
+>=20
+> .apply() then only sets the value, and the chip can stay atomic. Would you
+> prefer that?
 
-> My "Count a core only after it is initialized" [2] conflicts here too.
+In the absense of a reply by Sean: Yes please.
 
-With v2 that is one hunk in the error path of rocket_probe(): your lines
-stay, plus the devres_release_group() call before the num_cores check. I
-will rebase if yours goes in first.
+Best regards
+Uwe
 
-Thanks,
-Utsav
+--aqnxyu3gtedohxy4
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAms3xvkACgkQj4D7WH0S
+/k4mtwf/bJhvy90mVwH4tRWIN09GYn3PMWfewns1vCgQ0FLUM2kV9vlc89zVWVv/
+CgiQ+HOXnTC9YtBYTOijJmL5yqrzgBv/w+RIB7pZ4nIT9Cms1U3KS6ZRl1Ul1XmR
+s4Fyenr3M790zpRRKupoxUxS2PvbiyBB5/9v3T4Ktm0/aAkAhCu9FgfwkxZ3VgzX
+nIWHoI1z81KmtNn4damroCQGo5DsxHk2MSor3Ru/W6TYcKBp/xKsDo76d1B9xe8A
+l6Oh/ppUD7D0RNRQAzsfpc6vdTmKzE4lrQxqnChZtCyocjF9mpDeXimoCOOxwnMN
+Uy9U6qzD8AENQm3HC7BEYaBknwVfFA==
+=KeHM
+-----END PGP SIGNATURE-----
+
+--aqnxyu3gtedohxy4--
