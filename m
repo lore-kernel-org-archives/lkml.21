@@ -1,98 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798810270;
-	b=zvO7S652yy0rnZqcWarS9O88z9waMjRz5KqQ2dAkv9Iz5YRnrTA5Nudro4RPgTVN9Gbm
-	 qRa2tLqBuWb3tRq1JgtiMdwrf1FCjBv4O+D8md/I9l94iub8KCuAz+5wMQutO+OZtaoW+
-	 g+2xTaw21Ln79+23MOAC6gSURoKTVeudlCCj1tBgV7rNeQCehI6a1eBSNurlHDeSaKPtN
-	 EAiUXAyTaNII/Bng68iPwDh5+NpDL5j7wdKXEGopX8JE3eeDdrXT5ViRyC4dHgpYNfVl+
-	 lQAaQp4eu8xQWceT45/DgX13efdTXfbC4rjOORUh1m3y98yXXtuPw4EqCUVLHQtBkCg==
+	t=1798810277;
+	b=ZeQOOmIEAkWoqwKf+PrmqLfrt/y1efbYdJSu5DF2pEUmi7moJ16ZpFfvFPUnHrjcY+DK
+	 VjYObrj4ArY/SLbmPs+HUiiTzTllOiN9teShLM0ATQj2Dx/pJIB85w8ZRsKcytnWVbJyk
+	 lI1UrsMkFMthJOTPUwOC2Cm6r2p7zRT2Vl3bBS+cIDkypPUxIL/ociUUYJwTOKSiwfCS1
+	 QwGbdao0+/DEotuDiVub9D+VjuZB0hAu1+ETFYpNy3OJfc5vyJzkDiUsy1Ho0nQO3zCW0
+	 sROujNSigRVC8fVGhMaTGaDc9GJZfM1YOiKCmqzRIf/zKfCiQEmfrUVH9+y0aJADrUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798810270;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798810277;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tDccTI8xYKP0ihfPQY3/veFvE99PUV25ZY/GtwnmxWg=;
-	b=SR/SKZ1zRGH4a67Fm5eHK71ADHSqZWC45RLAcCpRrhBDIJM4ksnGjmun4R0V5HIv9aRi
-	 HqslM3sjgaBJM+bUVdHbBXKKC1dvoFOQk//7VsvNleOfS28Z172IYcVJ/ZCflczKTJtSr
-	 HUzkFRLELdTWF9MGrceFhdsqcYQ8dDFO4antv+BxBXsjKqJEglNvaz7JczfyvA1356Qjb
-	 USEeNwjFoBhD7RfnLCgTmKWchTh6pbBjl8EoNZbVQoEmaDD52gC2mG5PoiFsMBO7WJbPX
-	 yxvvXir9Uqyp31dsjMqo1Ln+hPh0K1caF+mt/Ou0w5tMsrlrnk32rPNhV9VGVq5CSJA==
+	bh=ko8xp0Sp7RWIUayOy7+sdfjNi4dsGaWokZ87XhENFPI=;
+	b=gkkvy3aDDyHI4vftcYervQ9dRf3/wmeYSL+bpRpC+vGoP9y4mBKjlPOm1AQK/yHjtb+h
+	 A9c2HsxZ8RdhQ0rO4zxMQt/D1QIJ26H43nDXxyoqhkZudJYnMKVgvgoyyEgshEuEWCZ+n
+	 xPHbOsiSCwVjhGvDN8Ul72gMJKHVDfJGGRhg/Tkrbc1vIVBaExj57Oica/MeZjXIr9QsW
+	 8OZQEdsuBDrNGKz2GtiMcXgjW56XAh4Iz8Mokpuuxl2I3QanFkGaIdHwDSJCBTRmYkTnW
+	 qUPufIvfoxYU6/fH6/IudYfRyAyuXPDJhaybstwSErBbdOi0Cl4z0YnrtaAqHSiu7GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FPsqSU2C;
-	arc=none smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R4cyKDAs;
+	arc=none smtp.remote-ip=209.85.216.49
+Received: from mail-pj1-f49.google.com (mail-pj1-f49.google.com [209.85.216.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EDE4606A684
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 13:31:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EDE4606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1593606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 13:31:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1593606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FPsqSU2C
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce1a8387e58so7710406a12.0
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 05:31:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R4cyKDAs
+Received: by mail-pj1-f49.google.com with SMTP id 98e67ed59e1d1-3bb73409ab1so5917695a91.3
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 05:31:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798810269; x=1799415069; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798810276; x=1799415076; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tDccTI8xYKP0ihfPQY3/veFvE99PUV25ZY/GtwnmxWg=;
-        b=FPsqSU2CFG2mJYaH4MCeRxbVMk5Niey8xNYcKbytoPWW+WVz/NnTfy80ApfvG8j9ih
-         dohqy93Og2XSZ3Pxyyn4manoUhfrS0whKgSUsGyh48VVeNnKpxokBVcIzEMzCWZ/v2Fo
-         M1GF7g0Uh5X1TzdEdwNFK2VCPkVKJaf+LsdBVTE6SdSR9k+vkJ9/B0GwackEo67mB/b9
-         KCxXnN+D9g0jqvfP568HNvNccFMgvcFGRb3tp54dS9PDdgLG/nRNzZoX2+E1zOe/ovGr
-         iXHDpQgiXcY3Jr8pEt8UIn2I4GZbnOA2gDw0VDmGR55z8H8dP4Fdq64/Dd4aC+juE/nl
-         WTug==
+        bh=ko8xp0Sp7RWIUayOy7+sdfjNi4dsGaWokZ87XhENFPI=;
+        b=R4cyKDAsRcKUhj8a5z/U28iUqcMpeMRhSyO5fPuWlqYgIs8LnWOUVJn1GUBkzn0LCz
+         JsETZWE+ZYr1mbNlcL0hX78OWnJsgQZHqrhyYWlQHliY0LTWwxzfCsgUNcw0y5B01xnM
+         lZv625TzCXV64ypuaTq2DKtZinugXQA9sjqh0JeEVPqpYvSOoH654x5frOUs9w8L5wzg
+         kgjO4YjMZ9Iqc9MIYUvvAOsEX7VW0TtPJG912a8Ika4fKCf2jxBVcBoKpofsVD9FnEqv
+         fHWt22gNa3kXATVJAdXHo3tAD2+JjHP88K+7/xb1ANbShU8Txju9oNQ0VM3tHBlMC4mg
+         vs8g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798810269; x=1799415069;
+        d=1e100.net; s=20260707; t=1798810276; x=1799415076;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tDccTI8xYKP0ihfPQY3/veFvE99PUV25ZY/GtwnmxWg=;
-        b=x4sBq5CsVczjvkgMMJfsero164hxaI8ELAh3X5CxBIWs/+ismEJEleEZM2mRYgJxIm
-         YbGlR0ogc0C4ml+fWDcOgnfBUu7MuNuI+k0dUpyko18WqJZQ6Vmvar4Fhzgkz/X255ma
-         MkdsWkNp3PDAc8edUw71OMFz/IOSMdX9MvSJTsyiXez1Y81Uu69VLKsldJCTZ2bhn2Pd
-         lXN1w4IrWu55Vfpmj/qkxtzYVayCf1oE+tjrDCkrZJhyWgke5W6rW+fdwQmJ1Eebvk3Q
-         yAQ0b49t9RUe9iwrwt1XdkyY/jT2Eygy7bCHTTWvnOnrsS6OTsZf7VWjnzl3GXODxhl6
-         /6fw==
-X-Forwarded-Encrypted: i=1; AL+hErFHe3Jt1uLwVANvxW8wlRhD6fxEZAMgqahpTgDPUtgzipmYRWm5ZXe50EcSV/Kv3nKMrR0jBwAPcuJAuDw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFoM5t2c7/zvSyHFNo0Uu8HoLm2Hx0jAEpLnKTP6Q3w7JfRJRMJ
-	TsHEOlLnxtXOK9+62NS2/kyUKG4FmxT1+A4z5jO2grWq0BmmItYV8aZd
-X-Gm-Gg: AZFdTZf2tD70p4TngxSlfQ3XhlCy2SsTH4f1N8orMuLOsTUi69C9XVhA4UvGscsvI42
-	52d/zezRTxxtl6uYUZKC4qPyGklrzIWzfn6NLFPLNn9B45UKqunFrwnvQqgEj8BCY6TfT1nBnZ8
-	d+7bDUwMXjes6+dBQMuDripXuJB4xLUAd4j17bUpyRKtOY7KUFWAL7dkTo0QPoWUVURo5XgxBgZ
-	iEk4fQox0RdBIfqTZaBwZCJFJByCejdltreEwFKjZ3Zan6VddjuxNNo70cKoShhCiAFqxYM4Rc+
-	Fs2K/XUZlP2W6GBaQGv/cOafhDXy0Sw8igpfAkcmI3yIVU9ebplhfDebYuNagVMoYDHB/oV68B+
-	1nVYkb2qcXYDpMzOn7Xj7oq7t577nc5RocFjSzi5OC+dvBC/u8vcJ3i8OAV3PnL9eWFObfJ+ZvI
-	OqvHrSJ9WycCjKHlH0DYfSQV84pSPXP3wgvLTYmBvh0Ow0B+zuyui47JpnS/Zqka6CmJ0j18ma3
-	04Te294yyGMnq19qVPniuFEG29eIFBIazCzkuirFrr9J0AVPV/xCXndFWH7eXXt50WSUAqXYMA0
-	GTzPAWlUgKqtBAc1BbuRFKwmLk1WS6Xu9GYu7tf9M+fyniU8nMpmbynDk9Kb
-X-Received: by 2002:a17:90b:4c52:b0:3b9:a815:81dc with SMTP id 98e67ed59e1d1-3bbbaeb8447mr25541263a91.6.1798810269243;
-        Fri, 01 Jan 2027 05:31:09 -0800 (PST)
+        bh=ko8xp0Sp7RWIUayOy7+sdfjNi4dsGaWokZ87XhENFPI=;
+        b=rrZLjM3cZsaBYq2ld6YnI7CKwEkA6t4w8ZOkDDbb2xUsfBIa0vhqURWBrDcbYQ4ijk
+         zDaTQB47QJHAXaq3oqMA8dFPLPBM0gCrAf/vVAmuUM+fsfPwshk2Y+5l/Yxxrj0a//c/
+         yV8QmvhNiGWy5IcqUkss8IlYCIVJj7FljCfl4VHsDKopK59izB5oMwsf08URTUCGFYJc
+         EmNdr/+tG+mpFBGFJew4NjQNMioExK7EX47d+v0Hoz+x01H9bCwj5NaxDJYSF2tYgT/z
+         AsZCyvbe1I8AdfCuyqVLw3QULhaY+FPw5JlqbdxAvoqo43t4ZcH35MvIiGJFpcwttYpT
+         KK7A==
+X-Forwarded-Encrypted: i=1; AL+hErGIKBug1bToveOLYD+bZwZCSurqfJki33NAiTmkcl7nxp2ZKzBosDNnfoX+chnVQShnO6YlcRMeDIqJSo8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHW1VTjmEn++3QVuTKZq1NQ+E/iIL3deIqR66h9DX1yvHnp9l5u
+	uVDa+uilgaVelygFZtwtG8r//8ezEuVcDCpGJc7CuOYRgodMcpN1VmKi
+X-Gm-Gg: AZFdTZcU/G8Xmx02ETqnHLnEdeu+vxXWnJ2d79Hvw+idIctwjMOE58WmBO3/OXVyW0N
+	tMWfD7aEYUiRbUNUaGdOOMA9mpmg5tCj2u3dqGu3pvO608jeZOMyJD1aCaWiLUiycAqulnPPz1Q
+	toJNeuS0Y/cKJ7138+uz64LAJ8HqvDmTRKs752qhphnXaQo3X9pIp4DkRoBcKKRt7AHJkJB2yvz
+	psW1hOpkQ3lc5et3wARuHTyS20Swn+KQ9rgPIvN60LFIqUT2t2CZ7PxWiG4pR+2pga4O28RioHb
+	7ke7IarOVgxS3AHylOkUl82VzJ42OWHpygvE5h7e2tUuvVRXiH2AnqNvQ89+VhtJW99AV19KX0q
+	Ir+AOdMF9BhtsWeWtP/TixQRHg0Dcp4bQnE5/d0PcJo8+pK3BT3Nh8x+Byw163yPIA+o6b9hsRW
+	RXnwKrP07bK39cA5dnIsTxkRFg0FADYYedV2RNZsGllfbzTZyuU20A5DrqTB/+qKDaowDUKmRsR
+	TGAUAcli47WIe/pLncP1O1N+TuhznHz/Wd/ynMtkKyV/PBOyyrba+rXPJf3r23SaWhwmdY8jJcK
+	BXjYr88x2mLxOlRtCAOBZjRR85SmYYZuj6AMth5vf8BykLpIdWwYP7V7nQuTdQ==
+X-Received: by 2002:a17:90b:268a:b0:3b4:bef:9bc7 with SMTP id 98e67ed59e1d1-3bbbaf8e1c3mr25291382a91.7.1798810276077;
+        Fri, 01 Jan 2027 05:31:16 -0800 (PST)
 Received: from vineet-kernel.. ([27.7.107.200])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbbae813c7sm55922717a91.8.2027.01.01.05.31.06
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbbae813c7sm55923050a91.8.2027.01.01.05.31.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 05:31:08 -0800 (PST)
+        Fri, 01 Jan 2027 05:31:15 -0800 (PST)
 From: Vineet Thakran <vineet789thakran@gmail.com>
-To: Jay Wang <wanjay@amazon.com>
-Cc: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	linux-trace-kernel@vger.kernel.org,
-	Mark Rutland <mark.rutland@arm.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+To: Catalin Marinas <catalin.marinas@arm.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Weilin Tong <tongweilin@linux.alibaba.com>,
+	Keqin Zhang <2024302183046@whu.edu.cn>,
+	Breno Leitao <leitao@debian.org>,
+	David Hildenbrand <david@kernel.org>,
+	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	Vineet Thakran <vineet789thakran@gmail.com>
-Subject: Re: [PATCH] ftrace: Show all saved module init functions in /proc/kallsyms
-Date: Fri,  1 Jan 2027 13:31:03 +0000
-Message-ID: <20270101133103.748700-1-vineet789thakran@gmail.com>
+Subject: Re: [PATCH 1/5] mm: kmemleak: ignore the KASAN tags when splitting an object
+Date: Fri,  1 Jan 2027 13:31:09 +0000
+Message-ID: <20270101133109.748899-1-vineet789thakran@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261230225926.32422-1-wanjay@amazon.com>
-References: <20261230225926.32422-1-wanjay@amazon.com>
+In-Reply-To: <20261222161059.2390225-2-catalin.marinas@arm.com>
+References: <20261222161059.2390225-1-catalin.marinas@arm.com> <20261222161059.2390225-2-catalin.marinas@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,33 +105,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 30, 2026 at 10:59:26PM +0000, Jay Wang wrote:
-> Index 0 and index 1 both return the first
-> entry, and every later index returns the entry before the one asked for.
+On Tue, Dec 22, 2026 at 04:10:52PM +0000, Catalin Marinas wrote:
+> Strip the tags before calculating the sizes, as already done for the
+> object look-up and insertion.
 
-Reproduced and fixed, on a79543c10b20 under arm64 QEMU with KASAN.
+Reproduced and fixed. Tested on arm64 QEMU with KASAN_SW_TAGS and
+KASAN_VMALLOC, on the mm-new commits, before (343afb039e11) and after
+(7fb4c4ab7631).
 
-Note that this cannot show up on a stock arm64 kernel:
-module_init_section() there keeps .init.text in the core region, so
-ftrace_free_mem() has no records to save. For the test only, I removed
-that exception from arch/arm64/kernel/module.c, in both the before and
-after kernels.
+A test module does vmalloc() of 16 pages, vrealloc() to one page and
+keeps the pointer, then I run "echo scan":
 
-A module with four __init functions plus module_init(), loaded with the
-function tracer on:
+  before  oops in __kmemleak_scan(), unable to handle kernel paging
+          request
+  after   three scans complete, no splats
 
-            before                        after
-  listed    init twice, two() missing     all five, once each
+The change looks right to me.
 
-The same with a second such module loaded. 60 load/unload rounds while
-reading /proc/kallsyms gave no WARNING or KASAN report, and the saved
-entries were gone after rmmod.
-
-The release/acquire pair on num_funcs looks right to me.
-
-Not covered: x86 or another architecture that frees module init text
-without the test change, and I did not hit the WARN_ON() window by
-itself.
+Not covered: a partial free from the middle of an object, the physical
+address objects, and HW_TAGS.
 
 Reviewed-by: Vineet Thakran <vineet789thakran@gmail.com>
 Tested-by: Vineet Thakran <vineet789thakran@gmail.com>
