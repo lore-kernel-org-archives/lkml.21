@@ -1,98 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798821221;
-	b=jM84nbf27ENtuDSm4in8AwQWVsWucMUWiGe9zFkbjWEdZ7C8+fkH/C9tmkKpJzGkDV/7
-	 mYvwAVw1GMnqKx0djJ2EVaZihtWGtEbfjm5MnA3EFvvZcOB0DHYErrqzlZ+K0LLZlyeSI
-	 PiiZImDWs+ID/KdZJM9MHSbtgZxzZU4xhehSg94igir6kZAhi55RWemxEAtt5BrNItmb5
-	 tmK43lbyZRJed1QJhVz0OrRfVYK4Xs3TyLA7NYgRxD7SSuUvhnyapTG6gG86RAhh8itor
-	 RxeI1NfNtc94/QAg06fqOElK7q0qAZnw4WoLJ01vBYme/0AeFNb64Fo1ZknbMJCKy2A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798821221;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798821361;
+	b=K4UN/DEeY87Knolsl6yvkrFZO7mHdc65YrIJHJErdfMne9avVz5WDWzSe42onvYVHQts
+	 YHFZrMgJLzqfSn9LLIpUE1/+sCBzB0w1sVk49D7kMOnsSiqhJ9ZFOfNSCkRTKFhK3DNPj
+	 Xfmme4Fz5Hsq4lQ8OHCdKS8x3ung7Ps/mbV7gzlNJInpYoka0OA1iUCDC6A02uJAe2sCp
+	 aOAE6Ctz+x36fiRCtAuIFPaIVDX6RF/9d1U4rs0gHt8hYLP4KYBmSQQZmGB44xTEJyRUy
+	 rXtqzkq82zm0W64qOARXV4V6oCIUfWLHE3DSfna37C8QLugak7O87ZXMdMKaEuPgAZQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798821361;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=NTUXSFlM6Ydeh17/7HmfHF7shNR3kbrA4hpEaM7ox6k=;
-	b=hXMSctWNTuc5k0kdWh92WWnhO6O4nFbyDrYDDbRkoCg+duj4sEd+/2dBEHxroFh6Z0Rm
-	 JUuJd+F49Nt3ta7dn7Etz+3vtH1r6Qyjt8xLLB3md0R6hkv4Qq7op3Av5EkYEMu0EC+74
-	 5MtVdIswD2m11H148RWjBZQIF72Ca1WpWKJmp0+o+8Cv0zg6dr/yZN5GGPUNtpKd/LF2a
-	 c24cK3GsdMvJs9bG93ofK28QhYwDcxGmceVXgV6ZcGERQOetK2vzIhbSjA5DzNQG9cQ+i
-	 5sC+n04nisiiY231utflswWETGg4FGLHs9RKIFrquSOgfvhTWIPzmryFn9Oe0SvQORQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=EWwBsJm/jDmm3q5cStr9f7XB1YQIyVvJ2k+K+iGSA8M=;
+	b=35AxdfxoDfhKCyp3U2CwGph3NiYuEIP0s0/RoFhO6fezjE60SbPcDQ78nOqQlYhu+caG
+	 dfiES9vNMXM7LuIVj3E/6zYn8zz/xoYgktaUr0X3AXUDFR87jrftTRX9jC38ADcZzlLXQ
+	 qboKtTyFm74eyJms0dSAbamMSf1LRZecq7r7N5nTWVjnT4zQm7eivz8KLAFTHELPGLP9F
+	 ZLKU/9XQqdZ8T6ZL/hiQ1lGUI0eDz7NzZVQvi7f5WnbL/LNRM4C9bZQAl5l+9vQ0N8l+1
+	 ebuSmecLyDTB++zit3DgREhs2wggSBiVSrWPQnkbs867FDm8/YiwurosNW+V5KS0lnA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="k/iZjG02";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GgeC2SOd;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADB42606A683
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 16:33:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADB42606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54793606A684
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 16:36:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54793606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k/iZjG02
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso5685575f8f.3
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 08:33:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798821219; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hqPB6g4Y10g3w0i+63ENja5B1bkXvpwCGQi9Din16xRdaBqKLIMq3PDYebrw9Y9ah3
-         pJBK2uPxf2iOcm0eRBQZCXj9TzPmt7O72LycVqxBvQ1TPe1oQUuGKWo6edAX7phEjcIO
-         9u7xtf1t0+FOsTSe57rwwAycPyxzO0C27PUqFhIdn/Rfi+U2gSRT8i/SdNafxfRqe7hZ
-         s/Wmmh4DHOSrtuW0aiU6Nkxdf5Yy4XmHf1YxysIFV4C0dYZnOqkTQl2VqHcgVoCJtSVB
-         DdUvLZtPFIV6k+dizFiTR0r+nJltSIIqWGbEwNr2YKrfdUYyGiL2kqQMlzzh7dkztemg
-         d9Pg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=NTUXSFlM6Ydeh17/7HmfHF7shNR3kbrA4hpEaM7ox6k=;
-        fh=26zUsWar3IzssbrW4A/Es5isLTXGorhT+Cl2KQb5AuE=;
-        b=P2zzTZe2NPl54lX45x3gsvWXULwXI5fQLLQYnR7Yu8KRCM3hZLSww3hHjAM9gTzKk+
-         HlGJVQ2FZmhcRH+MAK3Z3LAwcYdevXpJ/rwTV71qTKNU3JtAAVKDaYiB3uEtJQyhQjIX
-         J3zWKQ9cMq8ypKQ1zgGiuasfxWhrmL7VCHCC5kv0GQe+9E3ff166HNqSXwjKJg9PkVAj
-         iv8FRAqrH5Q6r4x9GDWhi+wMnS4MeryrXpbhPBHIYZ7jMUsPBQfVR67xk+cMAhYm5GKr
-         Dh2t37PM94P3LMd6hpr4XWMs2UfkVTSeGSi+vZxea+Qxgjrt23MvdMXhhsKLvEQIz47U
-         z/GA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GgeC2SOd
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4f21e863430so70681f8f.2
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 08:36:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798821219; x=1799426019; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NTUXSFlM6Ydeh17/7HmfHF7shNR3kbrA4hpEaM7ox6k=;
-        b=k/iZjG02oOugMPNw39ja2A3Z86mNcJsEfAAHbN+LoblCOIBDbQHZM50icwSPyIS9pX
-         GUwoVTnk8nvL9proxtl+0v4lsxwuPCDxr+FNkubdAoiD2y0QJGIQQQKodLHb3laEwEyF
-         Qg2vrk/q4RRhI50EQ3K1oEo6FV6iqfKd3Npukmf8hpSy/IiX5vfl8yEl/yokC0rZNao5
-         jIXzGEtSA6kNKWK2uBW4vfpSm8+rEJdwRSJVghyWMm74y9I8hjV3mxPsQASS11H6HDCT
-         qSe4C1+0wLYcStloYkAcWPW14/AkNifjhbVKVfKotDm7yede026Ge71gSECDuml4+v4K
-         /V/w==
+        d=gmail.com; s=20260707; t=1798821359; x=1799426159; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=EWwBsJm/jDmm3q5cStr9f7XB1YQIyVvJ2k+K+iGSA8M=;
+        b=GgeC2SOd+Hamm71OIZkRmyAzHyjyAaQC5jo6VEh8dP5BqmQRtbQ7xNeOh0qPZAip61
+         zSUw9fNs/gJnj97/PqnwWkAu1xz7aSvYCmZc52GX9e9+zQ3qB5gxf1qa1Fu9FJD0A+bQ
+         K0FRwqVW6fZUD9NWNwcvuKxJnbDKXBupnw4xYm6WYT/9XYU/LwZAucZm+zSuZcwaFr9t
+         2FbotaBPzgSMmTLvolxwKFlcdLGQ+aLg9/j0UaHDl09jAhg9+jYrv0lkYK3veyGi8kyK
+         RCK+KMH1PV5moMNFkAYZdusFan3CxmF1W+p0m0CU6z2Ogbg4M9JA05aDKLAdU3R7PMr9
+         4WAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798821219; x=1799426019;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=NTUXSFlM6Ydeh17/7HmfHF7shNR3kbrA4hpEaM7ox6k=;
-        b=GgYYjl/jmGqv2D5YTs7X+dMJi4Tlu0EUt6WYn5RAts+6kcIFPHlZabGcPWmk47PZM4
-         OM1uYbohbEvzA0L3TF9UuaGC67Mw9RKL2OQ5tpYRTkP9MJqeSqFoybcrNDYldp/lYKzz
-         i0sqcSjOVqEbD+w4i2oT0lAliK1XlbFzyVJXSYoHauODuKiFI3VmD1g9ZXRJ5wf5gTu3
-         C21ps8GRtJ7oR2H+I4EP8H5QuQ+M6jBxBJdAfW9nYfeLVtI1gE/N8LQbMQa7vaJ3QmmA
-         rETvuejaYMBab91OduR5VhkC1l76xhwyq8djaraSdPNVJx1gqz2PDrYfUZYHJrMzOixv
-         EGHQ==
-X-Forwarded-Encrypted: i=1; AL+hErEXIhPLZ7/0xBeEp3N0Hdw55SpRKDtYFdUs2fdwfHp+PBV945X4nmZE7EsC6embVUqrtLhrCAXPIeXwSKw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGjUxfLp6aOT4xPGKplmx13NyoXjL3oMJRlZl1a3F9mn4D4f4rz
-	RFoq73FE5KleHkn0tjEUemE3A0J2rARIB4lLMJFnwfTtRWhEJZF1dfczs0LA451j8AaAmGtmNcJ
-	42oAaGdm+0BZfvbhLRHnny2ZMMcqnZ6w=
-X-Gm-Gg: AZFdTZeRM1VyXla5+PqMFftdichiSN+tFdQaGuhABsDoXnJdia7spOg4VI19x0RiEN1
-	IxEoARzXzRFBKse3/9rWPXabnjJ4QGGR7YL4eJ/WjEJQanPNRGGGaIUDXw28dfvFiQ78XBHCcqQ
-	+uiPQOjIrKmmhnWDbhlVydVDbJPjmbQRaB5A9KUolC1Ak/9aCB93VqLnkmablPydUl8BbI2XMtZ
-	9x1eO8Fxp9nx6PJh4WMaxeAVScl8KemHsmKsjSQxU+UT1VFyXeiKAlQP5qU/A6mlA2VF/IVyAIC
-	CC2UGIdas2CkAAVdrtMGkG1MRiONNljLIkI+pl/qFG21WE9rCzLlkp4Q3DXBXLsrxFRNPmVkuOq
-	+7l2b+n6UT+E2xqcAf139LCVWgg8E+Ua+gNrXs467Cjr+MmendfGEy2mtjiRYWAyPNER9ikqcIS
-	vs0OemgYceRfo0kA==
-X-Received: by 2002:a05:6000:2002:b0:4f1:4fab:1c56 with SMTP id
- ffacd0b85a97d-4f14fab2089mr39529695f8f.21.1798821218846; Fri, 01 Jan 2027
- 08:33:38 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798821359; x=1799426159;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=EWwBsJm/jDmm3q5cStr9f7XB1YQIyVvJ2k+K+iGSA8M=;
+        b=jqMLXVbKsjvv6ArBSRtFGsBTFu2mBT5sp8Yav+n50FRCwuk1GTTsmWepqA861XYHDW
+         RNoTDr9MtO3RJL83BLXSh3HrG5yne/UzyD7X5o1QmHbz3MzvHgwu0wdoJ/wBq/gAFOOD
+         wpAurCvKY300gcUCiCPQJZEQFOCwiKd4cvj81XmrzvB/CD25lvJi3rezxMmV6/QdB1r3
+         dSrjVOKGxIAzXZzgmlcpJBbSDlHpzQWcHEX2fx0up8M8X7J00CDZ8MeArWti2hxyuwDX
+         BBWr/9ylT7wpB8fTR8bKJjFAmwzF2Zq+5nfl36S/F7pONS7KH9Pc05tP/Lcr0MMtWuQT
+         89NA==
+X-Forwarded-Encrypted: i=1; AL+hErE9Uxf5l4uXveYzq6Zp2FaxfPrZSVl1jtnq5hEzvVwRKUEK0X/7/w4aHRSZSjKCM+86fOv1XuswFf1Mt+Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHpPdKu550kgCPA8cG1l2hNVuMnZSc7zYVTy085/5/90vkWcw+L
+	WsImoAetUq8/JZrTZrM1wwa6icAoY63O5iruJ2kWZdKbtBBsvw0veGwF
+X-Gm-Gg: AZFdTZfhpg7K+bJ8XV7zUnCf5oWxDv+rGYCnZluieoZpEqjQ4TOIce4sH8oQAvNbgH1
+	I3R+TtxhTPM9PU1qrgjdrBGx1NKiWCMRqm/kHsJ+ymS+tYnhvF7NbEx0FfwU967g/aR/9mKBCk4
+	hPiQv9JNzR5M5Txi59wPm+9+UAC4Haulxqyts/dHvn8A49VeGV0bIjrWaeRAyrtO28XvG85Z3TJ
+	0wcVqe8Qjf+fNLtxk6tYbrNbl0oKf/FgI85VsweJRYBj6Q6P0naVprnTIOleuQgG37Fp4Uj5JDb
+	is8Qxrild916UdyGNSNBbXZ/HZ0g9Ur/R/i8WS/JR65xWz6iZgvIFNNnNspHpwV4iFiZgKD2J0X
+	DBOa8Py+LdV9SnOwz4skNCIBt27nqe9zy0zlOZLUx0E4+a5dEoFklZx2TqXo8WlQqOQXHO3wZ0d
+	rbbr9T0W92J9XfOmZMzFReaEiZdVCG75e/zwSBtf850NKxcAP16xW+zGsQATjazbA27PTzzZVN4
+	TQgt5ED5dt9mWgLOo0SQlUBqhVge8A2HpAk5gFo2WP1diwYaIYult5+VgmyFYRomJzHElp56vml
+	7UqoQgq1H+B2xd38JkT8Bm09FYyQgSaUfKVpSuTRz16BCICHItESNIGmFyiNNyOKFCluLLV58sk
+	TxBO+wAFmLm0LeCs=
+X-Received: by 2002:a05:6000:290a:b0:4e4:7bb0:8ffe with SMTP id ffacd0b85a97d-4effee7c909mr53492303f8f.12.1798821359334;
+        Fri, 01 Jan 2027 08:35:59 -0800 (PST)
+Received: from omen ([196.189.157.57])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efd74898d5sm75413551f8f.25.2027.01.01.08.35.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 08:35:59 -0800 (PST)
+From: Kirubel Yonas <picasothedealer.com@gmail.com>
+To: Jon Maloy <jmaloy@redhat.com>,
+	Tung Quang Nguyen <tung.quang.nguyen@est.tech>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	tipc-discussion@lists.sourceforge.net,
+	syzbot+297acaecb19717d7cc1b@syzkaller.appspotmail.com,
+	Kirubel Yonas <picasothedealer.com@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH net] tipc: reject discovery messages that lack the node identity
+Date: Fri,  1 Jan 2027 19:35:46 +0300
+Message-ID: <20270101163546.145210-1-picasothedealer.com@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,49 +105,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Fatih Karatay <karatayy61@gmail.com>
-Date: Fri, 1 Jan 2027 19:33:27 +0300
-X-Gm-Features: Aa3M54p4XKLyOwYgoTlL02uLwQtdNODw30pOyl2SGitHCx6mA2bMt3UgXc0w7-w
-Message-ID: <CAAuFm2K8ZCas5+Oy6N07bAHsiodh6pzbLdDJyogUxjCMX6i=Cg@mail.gmail.com>
-Subject: Re: [PATCH v2] ALSA: hda/conexant: Fix speaker and headphone on
- Huawei MateBook 16s
-To: christophm30@gmail.com
-Cc: tiwai@suse.com, perex@perex.cz, xiedada@xiedada.net, qbarabanov@gmail.com, 
-	linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-[In reply to https://lore.kernel.org/linux-sound/20261217194131.6491-1-christophm30@gmail.com/
-]
+tipc_disc_rcv() copies a 16-byte node identity out of an incoming
+LINK_CONFIG discovery message when the TIPC_NODE_ID128 capability bit is
+set:
 
-Hi Christoph,
+	if (caps & TIPC_NODE_ID128)
+		memcpy(peer_id, msg_node_id(hdr), NODE_ID_LEN);
 
-I tested your v2 on my MateBook 16s (CREF-XX, BIOS 1.25, PCI SSID
-19e5:3e5f, codec SSID 19e5:3281) and it works.
+tipc_msg_validate() only guarantees that the message header is present;
+it does not guarantee that the NODE_ID_LEN (16) bytes of node identity
+following the header are there. A peer on the bearer media can send a
+discovery message that sets TIPC_NODE_ID128 but declares a total size
+equal to the header size, so msg_data_sz(hdr) is 0. The memcpy() then
+reads 16 bytes past the end of the message data. The uninitialised bytes
+are stored into the new node's peer_id and later consumed by
+tipc_nodeid2string(), which syzbot flagged with KMSAN.
 
-Setup: Fedora 45, kernel 7.3.11, SOF driver, PipeWire 1.6.12 with the
-ALSA UCM profile (Auto-Mute Mode off).  I built the 7.3.11 conexant
-driver as an out-of-tree module, with the MateBook 14 fixup
-(b57f5571a3e8) and your patch applied.
+A conforming peer advertising a 128-bit identity sets the size to
+MAX_H_SIZE + NODE_ID_LEN, so msg_data_sz(hdr) is NODE_ID_LEN, and
+tipc_msg_validate() has already dropped any message shorter than its
+declared size. Drop a message that advertises the node identity but does
+not carry it. Peers that do not use 128-bit identities leave the
+capability bit clear and take the other branch, so they are unaffected.
 
-These all played from the expected output only:
+Reported by syzbot. I prepared this fix with help from an AI assistant
+(Claude) and reviewed it myself. I tested it on v7.4 with the syzbot
+reproducer: without the patch the copy runs with msg_data_sz() == 0,
+and with the patch the message is dropped before the copy. I could not
+build a KMSAN kernel locally, so I did not reproduce the original KMSAN
+splat.
 
-- boot without a headphone, and boot with one plugged in
-- plugging and unplugging the headphone
-- selecting the speaker while the headphone is plugged in, and going
-  back to the headphone
-- starting playback again after 30 seconds of silence, with and without
-  the headphone
-- suspend/resume (s2idle), with and without the headphone
+Fixes: 25b0b9c4e835 ("tipc: handle collisions of 32-bit node address hash values")
+Reported-by: syzbot+297acaecb19717d7cc1b@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=297acaecb19717d7cc1b
+Cc: stable@vger.kernel.org
+Signed-off-by: Kirubel Yonas <picasothedealer.com@gmail.com>
+---
+ net/tipc/discover.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-The connection select of pin 0x16, GPIO1 and the EAPD of pin 0x17 in
-/proc/asound matched your description in each of these cases.
+diff --git a/net/tipc/discover.c b/net/tipc/discover.c
+index b9d06595b067..693430c05d6e 100644
+--- a/net/tipc/discover.c
++++ b/net/tipc/discover.c
+@@ -219,10 +219,15 @@ void tipc_disc_rcv(struct net *net, struct sk_buff *skb,
+ 	}
+ 	hdr = buf_msg(skb);
+ 
+-	if (caps & TIPC_NODE_ID128)
++	if (caps & TIPC_NODE_ID128) {
++		if (unlikely(msg_data_sz(hdr) < NODE_ID_LEN)) {
++			kfree_skb(skb);
++			return;
++		}
+ 		memcpy(peer_id, msg_node_id(hdr), NODE_ID_LEN);
+-	else
++	} else {
+ 		sprintf(peer_id, "%x", src);
++	}
+ 
+ 	err = b->media->msg2addr(b, &maddr, msg_media_addr(hdr));
+ 	kfree_skb(skb);
+-- 
+2.56.1
 
-I did not test snd_hda_intel or a 7.4 kernel.
-
-Tested-by: Fatih Karatay <karatayy61@gmail.com>
-
-I did the listening tests myself.  The test script and this mail were
-written with the help of an AI assistant (Claude).
-
-Thanks,
-Fatih
