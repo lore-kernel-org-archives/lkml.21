@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798796071;
-	b=GledyA2at7e7Q4Wfi+pMinnUAAojuQPXvCP/JXOevIE1RkPRFNp/0BLb+ksINsGMEp31
-	 zRzsdqROUnVfGclYzbqxnnh6xZs9R1VnI4dSmo9891DOWxg6qg80avAZffIu7S3uiBttZ
-	 v4k2e+R+n0C58yybfKTqIR1OS6WHbXcYnJ96HW6l8ZYm9zsK8oMwpt5+F852PNRrB4fUR
-	 rH9luyeOWXCmSduB3/gBeN009mZiNNdQ7B8QAIfAyjbaLvc1nELLB0+PAL5fDKGQiM4Jn
-	 63AxoLlLvHhTtzFt9dQO9olhpG0nscBN8vyJyvnmBBqt2ISlNmdoMyZBs8rnjyXQOfQ==
+	t=1798796075;
+	b=2yeUtYyXTSSlpuoka2HvFnpXzY6lYXA5QcR01iw8IOJ7R3IIpCJU07Hk/6kU/4YZvylU
+	 6bkI46Ct4mbKy+1CouCD5+pe5e2xBS8IiuRzgHxuDANml0BCzL55KG46mZ3dhQvWXZ5Ew
+	 WAgCOxkzse1WY5tR3jhIvc+w4W4vRhHyppTZwVS6RtcUa1rofAgpooYMHe8jbuHLPyxzy
+	 79JkgYxYJdvC+uaieV2Pnu94RSKCQm5ae5rLFUCYskcQXnYXpONOd1pU9i6JBNK5t+nrP
+	 obhHtHSje6YTGZCTjky3IDJrwWZlzuzD2Mi6huCO2qWNiC4t4IFR+TN+sTuTqRGUhlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798796071;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798796075;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=wGUz5PrB9VYZFZBczjRKugXwZLvSgxBQeNWc0rIG67w=;
-	b=hpCl3h5fDCj45JRI42RNS7xFPPF1CAxPUrojewwEDZJqMJkOqkVUqwekwqMjkYxAKGp4
-	 6CCYZ92CZQzCDZHvroAj9O6+aJyu2qLTTJ/3KM444p5tihgcltqgDnVh6Tu/wDvtFygCv
-	 KjQqVGndXXQQpll+lD6aAZY/VNr06zU6c9DLc5GgQ9kcOigDlo0jK2JuLZL7RZKDlVf54
-	 vywpb/b6IuZ9tZfHc1GcevNRvuUQGZsJu5FHzjijCmb8KACDJAO86G1ENZG0RUK9C3tZk
-	 z239/kkR0L0/Q7/23PIxb6FShJ+m57EZZEAa8yIl99UnX/7ByMB0FciQsqnSlS6877w==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=J3DkZwboIsFsSNygzG6sO9GZqHQc1qqOXc2esJ4mG1Q=;
+	b=dXx84Q47NznulG/6OLDaAhnIiWaRxIEsJmM0r2vVBWlwxCc1NwZpl9ZBaZtIZppJmwRm
+	 /2dbPCAbrjjx+e6NL8i4cQuf2xPmhWTPTfN4p00k3DZwKKXM0hd7E4GVASx6RtsNYfwC5
+	 0a6Qqfli3nBuRNQxwBCijQJxwfwsVqSPbrFcRZTGp3ufCa36CF7EZEXp7DpnxixtE8AIt
+	 TJBvUmDICfDlYFIoXxcTbxdgQKYkyE+fDHgvAhiV+pRmxRANX/zda4jGSaqF+5eBz+oZf
+	 zDlAotA+O9btfZ3BX0r1n9pMq9skVi9cb9dUZ6UrO1U7JwO4cDA+As5FNEFlQgioxWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lpKINTNG;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="agrV3Z/H";
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3194606A684
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 09:34:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3194606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64480606A689
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 09:34:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64480606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lpKINTNG
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-386bd881d39so14616514eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 01:34:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=agrV3Z/H
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38aa42d64daso14513873eec.0
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 01:34:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798796070; x=1799400870; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wGUz5PrB9VYZFZBczjRKugXwZLvSgxBQeNWc0rIG67w=;
-        b=lpKINTNGY2eemAf7Sg0bN58VE5wUSLFwpd+sQUrAs1+DT/f//X7D4EoQlq76Od2Yuw
-         ptiu12mClciIQFQ2Qf53CZKhheO14Gtl3uJJxNWiehbl2uOOsqtgKL0FAVDbkOs9KkhT
-         5YAlRJLjxBBf1QVh7J1kWDNTcnXGhfjeYweUe9Vx0b9gl2Po+HLFSWw1XwoLtJn1gDzR
-         37Pwk61ML09wDKiBkRrndngKCIoa38kDuBWjaoyc7XM2wZXrW5GnZCWb5bwyQWrHgpFK
-         UAuxVsKC5ZLf3/T8IuSJ5tsMrWFyKHEX25dPL7cyasU74Wq6xsqPz/U3dWtfLmSEh6cI
-         sLvw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798796070; x=1799400870;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798796073; x=1799400873; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wGUz5PrB9VYZFZBczjRKugXwZLvSgxBQeNWc0rIG67w=;
-        b=vCxEGezN60ArlC4KfGbgFef1EbVjGhUjzT80INvOu9foVvtmIy5NoF0HqBIJcnPvK5
-         bbJ1vROIKOXTB5vF+bcYoxeuQg4F9F2zC8m4tOah59kd/LZKjZ+DrWN3+Wk37mrCYaUW
-         7+rqxDkt4LX6D68qfnejPZx4mxtdwHhnOl5cTPfHhJnvLUuQ9SYBuFqGjL2fuIdR7nl7
-         ZbRQ+5oBQrr0ZHN5OcFlUZeVeSEixpCVx4De8JmZNXUIzGVXyLqOIiWAzuvCWTmld7Ao
-         Z0gB3cM2rnnDGBFzHKFud7cxPk+tSqg6SQ95uYYwMelmpgjO1ETLcpcK4Bcx1COtVPI7
-         VhOg==
-X-Forwarded-Encrypted: i=1; AL+hErEgTiqMbC69//FRgGvvngeQ1DM80XV6v5qMzSc23yzEsuQY/RCi/NudxfFtvXNgbuwu6zUg25MLUlIWecM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF3kGrLMlrzbie8/hb9Q2WmBPOHblfwbvoCE5gCM9KkdW9fSP0H
-	FMEyy5TFTlW/NPYL6YO++sM3RRa+kmEOGwAU5XFLoGR8HYvHtqQ/UAui
-X-Gm-Gg: AZFdTZcjKEewAKljFLhPjJ7J213mb59NxBAA4lsWTSaL/+yShoWUcfEa9OOjKzUU1wj
-	OZyMGb+f558YzPyMylFfaX/wXp5FHfzIOu02z9+Z+aXtSH91zLg547a/8vCne3nWd/Qy2j3ilCl
-	eHEAEIxGFOIb/6c/VvPuspQ/j3IicTNHp3Cm9x/UA1S5g0cZKiz3IoZShe61WWMMUXo1HheO/lx
-	qFPN7yNNwI09jFld3YcURbIPgzRsAGEX5o0bvWy6rRKeNPgRBKlALBE+YbeANUXnEIF2XzhtvZQ
-	8XMz4fcwTFXKVbqtndNioWveOMbXtz43ShJuKvQyvt4mQ5OEOLKgPkCPE8n3dEW3GjTgUT/xi+4
-	U9/Sa12yKGpRs/JH5AUAHBawfWFsL6ijv/mPh0g06bJXjhT0wdgZQaB/YnuvCdHWKkTSSL86rc3
-	uqG4B8KmCtRbgBX9Um84bu5h3Pt9gU72W567PGQHT6w4t6du+ObCrBB+NQxQ3qb9ii2EfjBNMt3
-	0i0FxqAyc8/zsTBU6Yj1a6sINhx5xrrYXdunslkhNBojKwTFabeduyxkZKKt18pPihSiy2Pd0ut
-	gNT0czzkV+GwLIX9g1CzwmbQWbJoWho+sYg8QjkWyrzAiin9CvmnDFNG4DFpLfziCF4=
-X-Received: by 2002:a05:7300:5b83:b0:38a:55e5:5aa2 with SMTP id 5a478bee46e88-38b27893c5amr47221387eec.13.1798796069576;
-        Fri, 01 Jan 2027 01:34:29 -0800 (PST)
+        bh=J3DkZwboIsFsSNygzG6sO9GZqHQc1qqOXc2esJ4mG1Q=;
+        b=agrV3Z/H3i/EUI88ef1msZMbZy3FGFq0zpLenXqD8YnZxK1vPNst1Y8PlnDpZxzBAo
+         FGUct2+1UzAg2iAVhaaurBSr96J3v4zRdtSzXGAMpEL3T5o1tL3/AvRAxmTUMW57cr+m
+         eKbhJOPfvVR5vN65Z8rCjIAdv0oBgWqITQZrZqupgIG/WVdjaphVDC8mDgphsuryema1
+         NdRnD6+1T3QSmc4008+ozkhC/j4R4jKlQqSSSlGBmTnRsmLveCHSAyo1/CRZG03eP8RC
+         iOONHvSYREUBauT2mxOmEEDE3BZI3ybHaCHChY8rO1aFAYgZObdNUw2uDhNUa1Y/bOyO
+         fwvA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798796073; x=1799400873;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=J3DkZwboIsFsSNygzG6sO9GZqHQc1qqOXc2esJ4mG1Q=;
+        b=xXCXVCS7b7VDhYl4SAGIXH2ppAsdDTZ7pjDmN3ebxG2aF0UohEZT43L9DmuozdrHjE
+         FDj33VIcZQ0HOKnX+5h/b7a6wiuqSW69jhKWPrQ2MLPPdl3WTxDyq4G0QH6DrI0lj/bz
+         l4yFRTHfz//isU05BH7cwibbywxM6QKoyZLKGyex8wQDXyJLYmosps++Mj3Zk7f7OHyG
+         4Nk0Gz4SOYoyTXDueLExpEpoid4vjk75cTenK7wBC/eXPDM0aVKqosZzd9t+BC+uExkB
+         e5HPdUVUUYZYMR9X5re/nupsYtA2sIcgbLncPUmvzDh31l2qCCTEaiu1AhGYVaxAph49
+         yTDQ==
+X-Forwarded-Encrypted: i=1; AL+hErEQHp0sX+XxPiiTVuQNElWDlWrdmJIFSW39ktcIYBnRr1aI2XuwhpFW0JrYLACSupg/I6lQwOFQs/uD65w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHLQ69msemI8N8P3tAyRMGrlEyvmoQJRHUrcqTgmsSl0mCcLzMJ
+	HZbCNprhIKLl3Ih4OOWyhlEdUrsVBX5fAPwZYMo/bSnSule1BN0OENnR
+X-Gm-Gg: AZFdTZfhYYF6qRtzy9ZWgPIaQHr/FcDLjTu52vK4hHTj+hUknv3fqsNR6s77/q6xS/8
+	CLTHXYL4VxuGOWMOrjimObKYC6rkOe35Ib97whQTv1zE08/ktZ3uVPfnXFJ2oWK82kyw7kvmdw7
+	vO1JE8jkzOFU/9gq7rmTJynVKw87i3de1Iv/MzDjgo8puga2R9/3j+tMVbmvVeLr4AhDAniw5LV
+	bzhYldVwW7e3DtPr4ixFHHxDirUVguRUJwP6+XoN0x4s+3xQ5Q2ti9bHk5Fve2hCOIG7WcV5HD1
+	oqJ1MQcAxkssebVHz8MF9S4B0k6hbtHwpCpXagPy0hoagpkygJ/hmbuRkuEYtjBiAj9+41YOim/
+	CKKMKlFYztW9jDCYxbaJ9VC01LX0JJtW/5bu5cQMiJ8Ijz9n33lNvBXCpV6r9iTpbVN3k+AQF7t
+	HYcTFstQ7Sefon9uV7mi8bDxhP4GvNiJNYC43BWPjaYMT3NtdgavS4lE/uvAcXULTnFVVjceltM
+	RZP7+agIN+Sxx9YPd//65ZDoL9Z5clrKXF7fkeT3GJ/GJVA/QL2BEoa1w2nLwOJyKGfMHonPEn1
+	AeL39hH2VUXQE+86mdUH47EOjjtIk4F2JQYKT8aF4aa6Mg==
+X-Received: by 2002:a05:7300:7486:b0:386:a8de:2bfc with SMTP id 5a478bee46e88-38b182d1fc9mr44880603eec.6.1798796073346;
+        Fri, 01 Jan 2027 01:34:33 -0800 (PST)
 Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm81897232eec.8.2027.01.01.01.34.26
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm81897232eec.8.2027.01.01.01.34.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 01:34:29 -0800 (PST)
+        Fri, 01 Jan 2027 01:34:33 -0800 (PST)
 From: Cong Nguyen <congnt264@gmail.com>
 To: Masami Hiramatsu <mhiramat@kernel.org>,
 	Steven Rostedt <rostedt@goodmis.org>
@@ -88,10 +89,12 @@ Cc: Seokwoo Chung <seokwoo.chung130@gmail.com>,
 	linux-doc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 0/5] tracing/fprobe: Support comma-separated symbol lists and :entry/:exit
-Date: Fri,  1 Jan 2027 16:34:17 +0700
-Message-Id: <20270101093422.1854878-1-congnt264@gmail.com>
+Subject: [PATCH v7 1/5] fprobe: Support comma-separated filters in register_fprobe()
+Date: Fri,  1 Jan 2027 16:34:18 +0700
+Message-Id: <20270101093422.1854878-2-congnt264@gmail.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20270101093422.1854878-1-congnt264@gmail.com>
+References: <20270101093422.1854878-1-congnt264@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,84 +106,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Take over Seokwoo Chung's fprobe list-syntax series [1] per Masami's
-suggestion, rebased onto probes/for-next and updated to address all v6
-review comments.
+From: "Seokwoo Chung (Ryan)" <seokwoo.chung130@gmail.com>
 
-Extend the fprobe event interface to accept comma-separated symbol lists
-and wildcard patterns with ! exclusion prefix, and :entry/:exit suffixes
-as an alternative to %return. Single-symbol probes retain full backward
-compatibility with %return.
+register_fprobe() passes its filter and notfilter strings directly to
+glob_match(), which only understands shell-style globs (*, ?, [...]).
+Comma-separated symbol lists such as "vfs_read,vfs_open" never match
+any symbol because no kernel symbol contains a comma.
 
-Example usage:
-  f:mygroup/myevent vfs_read,!vfs_write,vfs_open:entry
-  f:mygroup/myexit  vfs_read,vfs_open:exit
-  f:mygroup/mywild  vfs_read*,!vfs_read
+Add glob_match_comma_list() that splits the filter on commas and
+checks each entry individually with glob_match(). The existing
+single-pattern fast path is preserved (no commas means the loop
+executes exactly once).
 
-Changes since v6:
-  - Reorder "fprobe: Support comma-separated filters in register_fprobe()"
-    to [1/5] and drop the forward-reference paragraph from its commit log.
-  - Add [2/5] loosening the README requires string in existing fprobe
-    selftests before the README update so bisect stays clean.
-  - In [3/5] (trace_fprobe.c):
-    * Place filter right before nofilter and keep struct trace_probe tp
-      as the last field of struct trace_fprobe.
-    * Remove list_mode (use filter || nofilter instead).
-    * Rename parsed_filter/parsed_nofilter to filter/nofilter.
-    * Move the $retval check back inside parse_fprobe_spec().
-    * Report NO_EVENT_NAME (instead of NO_GROUP_NAME) when event name is
-      omitted for a list or wildcard.
-    * Pass filter/nofilter ownership into alloc_trace_fprobe() without
-      extra kstrdup().
-    * Preserve full symbol string in parse_fprobe_list() (parse on a copy
-      so dynamic_events shows the full list), reject exclusion-only lists
-      and empty tokens after !, fix error offset on trailing commas, and
-      preserve BAD_ADDR_SUFFIX error reporting for invalid %/: suffixes.
-    * Remove stray trailing whitespace.
-  - In [4/5] (fprobetrace.rst):
-    * Document (SYM|PATTERN)[%return] for single target, require EVENT1
-      for multiple-function syntax, clarify EVENT1/SYM, and add PATTERN.
-  - In [5/5] (fprobe_list.tc):
-    * Add wildcard pattern with exclusion test (Test 4) and drop the
-      obsolete UNSUPPORTED note now that [2/5] fixes existing tests.
+Signed-off-by: Seokwoo Chung (Ryan) <seokwoo.chung130@gmail.com>
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+---
+ kernel/trace/fprobe.c | 30 ++++++++++++++++++++++++++++--
+ 1 file changed, 28 insertions(+), 2 deletions(-)
 
-Testing:
-  - Compiled kernel/trace/{fprobe,trace_fprobe,trace}.o with W=1
-    (0 warnings).
-  - Booted an x86_64 kernel with CONFIG_FPROBE_EVENTS=y and CONFIG_KASAN=y
-    in QEMU and verified all 25 test assertions (list entry/exit,
-    explicit :entry/:exit, wildcard with exclusion, legacy %return,
-    dynamic_events output, and all negative/error_log cases) pass with
-    0 KASAN splats.
-
-[1] https://lore.kernel.org/all/20260205135842.20517-1-seokwoo.chung130@gmail.com/
-
-Cong Nguyen (1):
-  selftests/ftrace: Loosen fprobe README requires checks
-
-Seokwoo Chung (Ryan) (4):
-  fprobe: Support comma-separated filters in register_fprobe()
-  tracing/fprobe: Support comma-separated symbols and :entry/:exit
-  docs: tracing/fprobe: Document list filters and :entry/:exit
-  selftests/ftrace: Add accept cases for fprobe list syntax
-
- Documentation/trace/fprobetrace.rst           |  17 +-
- kernel/trace/fprobe.c                         |  30 ++-
- kernel/trace/trace.c                          |   3 +-
- kernel/trace/trace_fprobe.c                   | 209 ++++++++++++++----
- .../test.d/dynevent/add_remove_btfarg.tc      |   2 +-
- .../test.d/dynevent/add_remove_fprobe.tc      |   2 +-
- .../dynevent/add_remove_fprobe_module.tc      |   2 +-
- .../dynevent/add_remove_fprobe_repeat.tc      |   2 +-
- .../dynevent/add_remove_multiple_fprobe.tc    |   2 +-
- .../test.d/dynevent/btf_typecast_accepted.tc  |   2 +-
- .../test.d/dynevent/dynevent_limitations.tc   |   2 +-
- .../ftrace/test.d/dynevent/fprobe_args_vfs.tc |   2 +-
- .../ftrace/test.d/dynevent/fprobe_list.tc     | 116 ++++++++++
- .../test.d/dynevent/fprobe_syntax_errors.tc   |   2 +-
- 14 files changed, 332 insertions(+), 61 deletions(-)
- create mode 100644 tools/testing/selftests/ftrace/test.d/dynevent/fprobe_list.tc
-
+diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
+index 7b34a0fc8e6c..b2c039ef8b7e 100644
+--- a/kernel/trace/fprobe.c
++++ b/kernel/trace/fprobe.c
+@@ -816,12 +816,38 @@ struct filter_match_data {
+ 	struct module **mods;
+ };
+ 
++/*
++ * Check if @name matches any comma-separated glob pattern in @list.
++ * If @list contains no commas, this is equivalent to glob_match().
++ */
++static bool glob_match_comma_list(const char *list, const char *name)
++{
++	const char *cur = list;
++
++	while (*cur) {
++		const char *sep = strchr(cur, ',');
++		size_t len = sep ? (size_t)(sep - cur) : strlen(cur);
++		char pat[KSYM_NAME_LEN];
++
++		if (len > 0 && len < KSYM_NAME_LEN) {
++			memcpy(pat, cur, len);
++			pat[len] = '\0';
++			if (glob_match(pat, name))
++				return true;
++		}
++		if (!sep)
++			break;
++		cur = sep + 1;
++	}
++	return false;
++}
++
+ static int filter_match_callback(void *data, const char *name, unsigned long addr)
+ {
+ 	struct filter_match_data *match = data;
+ 
+-	if (!glob_match(match->filter, name) ||
+-	    (match->notfilter && glob_match(match->notfilter, name)))
++	if (!glob_match_comma_list(match->filter, name) ||
++	    (match->notfilter && glob_match_comma_list(match->notfilter, name)))
+ 		return 0;
+ 
+ 	if (!ftrace_location(addr))
 -- 
 2.25.1
 
