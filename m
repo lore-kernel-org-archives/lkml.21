@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798784079;
-	b=Ov/d8C30vny4Ew5KwyJSAG+VaPvgeKCFYgHfs9nAiT4j7iYtqTAII8HjPg37byZtnqbp
-	 8cEISyxnkqUsJzKR10c5AjCSkp24+I6bFRNPqoLXET0p08BhRCgCiJ51KKllQOC11LIY/
-	 LaYPZGcVq8Hteu5PzCNASZVWBSBVofcLrf8qwoxRI+fKxZ4w70vwQt1gj8oFhtNH3yUB+
-	 Rofh5mjmaX5RzoCva0IeGkcErKqSFZsUh3BDFEe+Ru0eF6y8UqM2bGM3lQCyzOnKdWcTC
-	 KCdD1hYbRtD1Z+I9zb/gr0yb5Jfgn7XsLV5iUzGEVHlvDaY1tN3vcYpn1OJnBRWjMHg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798784079;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=Ab6nTWYQDhTSkxRPKteHYw+k+4zvpDQo5oUo+idJpTo=;
-	b=4xHuWh61yvsErHU89HET7faaVhkTMia5WzdgdYRIAYdDNKPxzAUqhdEWpj6YTNClFNRI
-	 GrMIWKs212Dvxh0kraNXBz5S6pizT2w2XWrcV7QrZfX3teP5TkSja/NaB1PGOJgClFo3U
-	 2YW0cnFbrtRsiePPYDJnTTWX8PfV0vXevN21L/xat8FS1x/srDriWtj2gaKcH0bCfyRwL
-	 03NZ0FCaej26x1quTJb1dKubFW71P85CdXhPssvBXNmtYxK1UkXDlV1DkVu+e8ezK98Mf
-	 kp2KsuSXgZ2V7lm6UlIO9BqDcNZSQTySWPn9tETeh9caJLLPf7i5dOQQ5Nwb8s59Enw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Muqj+W/9";
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798784232;
+	b=FkGU3A1pDZp1lVGoGc4qtKGgA+2J+K6a+DsJqk/W0yAxIYEN+aSnimV3IOLBBf3d0UQ9
+	 M11yl6xN9J/EV2X0Wjrv3PWL36sQUHxCC6mRb5yQh25r9+MR2RiWxfGRHj+PSVjgRNR7F
+	 12ALD+iLa4Isq0EWIiAxv3jHj/KNrTE38LZrAeXfCh8niGVdRVhJaCnjFIk/MnfYCcs+T
+	 KJT5KiFeCMbAyY1SXSLhJG4fxPxAA/ME4iIy1aCf4O45DgAgIvZJfiVAhpEvNpr2Tymf6
+	 PXrB3GHtgMW7tybORvLi8uNpvTtTtJZmkoc0E8KuCqSkk0eAOGnrZlb5P4bZcOp3o9Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798784232;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=yctrz5PUQoQSEjnT5i2/+M5aoQCy4luHTnlNRJbtYeQ=;
+	b=zTj7dfLGsMPfqs7SjO17qDMTGBnG7u0Yhek+l3uDVZ5oiCr2258itC4RMUO9eInXYZLV
+	 9HYe01OEaf1aDeVJwPWPNguYhn+9S//XsxqWj+cJfCAmGynWbctdqeuYFxFCEGuFFwXi8
+	 bJJTaI+sq271i49HGOmUVCyQsfcZmszy6x/ZbF6roHXSQ/Sd+4wjomXDvO0cKE0iBtAgM
+	 /FPppJ85G0GMXrA9D1fg3u1LQb/0t7BBT/xec2M2Zbro9FupHvhO9rDi9NHJUmXAg8jnC
+	 3SAx7Vd0EYW4iBnLn6sNCrvxLTTgLFpWdrqyX90FkdASfJX5Mh/au3bOM1+kMDkwJfg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5RSNq+A;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86898606A31F
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 06:14:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86898606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C5A0606A31F;
+	Fri,  1 Jan 2027 06:17:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Muqj+W/9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798784079; x=1830320079;
-  h=date:from:to:cc:subject:message-id;
-  bh=CMiBnwbRXhHaDzD5QsFK8PPHoiqpAeH06Z9UzW1IsSM=;
-  b=Muqj+W/9RZ8Ye11OXJk6SKkq3CkJtq88kXWhedrzH8jjgAu0CS9i9gpE
-   v8vH9pJKcypJ8PMjHpeWyBxdeRcSm//+FkNUPlnXlwTd74XFSwCeC7pYs
-   VwCusXMZ+OCkrYRudU6dC+v+OlXqFrjqvvbBNoTRU1N6bsX3CkupNZiwb
-   /HwAACAX5y2DYAzenSGJl/HXVLH0HUJFwCcqZgl/Ig9GjKX4qwkYkGfT1
-   26tBnsZysjJyOe26hRBXWB2PQLqK7RlYnwExVjSoux7ICMcreUcinSHtf
-   fWF0scyCBJLB5Yp1yktwVlEYuut5N78W6yor/RNNdrgHX5UGnQik8B2R5
-   g==;
-X-CSE-ConnectionGUID: WkQuquWMS6eP+tL/ql0wMw==
-X-CSE-MsgGUID: s25u0Z5vT0GoSaXBhsNLgg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="2414852"
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="2414852"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 22:14:38 -0800
-X-CSE-ConnectionGUID: R783Jl2XQF+AHtuqoCa+Cw==
-X-CSE-MsgGUID: 09R2YrgqSwm9OLseVwXq8w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="17704355"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa002.fm.intel.com with ESMTP; 31 Dec 2026 22:14:36 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjVuL-000000000pT-2czh;
-	Fri, 01 Jan 2027 06:14:33 +0000
-Date: Fri, 01 Jan 2027 07:13:50 +0100
-From: kernel test robot <lkp@intel.com>
-To: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- mptcp@lists.linux.dev, matthieu.baerts@tessares.net,
- Jakub Kicinski <kuba@kernel.org>, Mat Martineau <martineau@kernel.org>
-Subject: net/mptcp/pm.c:235:1-20: mptcp_pm_addr_send_ack_avoid_list()
- asserts &msk->pm.lock is held but lacks __must_hold(&msk->pm.lock) or
- __must_hold_shared(&msk->pm.lock)
-Message-ID: <20270101070437.M7ncKQlv-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f5RSNq+A
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798784232;
+	b=BZrFNmEI1h33qEaffg3bciGTn0o0e8MzOAZY22C7ooe1hwqrBr4UdRMNRIbPcq7OREym
+	 OPt8pcLrKt9ltwgzfmn7ncBkDpM9+m92lBiIC9xITROzqBvnALF+IuJfDm+T7Hsrh6eHr
+	 Oi3cLt6ABzWkfCTEaPdn6vr91Thg0izJI7lhkM9ImDsAooE/W8rlXMWl8zIiz4yB1TXUp
+	 tBhsfxlp4ZZ0gKP0FzlqtEm5CPOdCPGOpwh2z36vpuptLOq0izcKgkscZfiKPKbjg2Yuw
+	 6SBsJAna/L0e3yfDoVAebGvxacHChR7eMlpqk0HdPpd1/F3Lscu1fMiiTeZWpvGzPYQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798784232;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=yctrz5PUQoQSEjnT5i2/+M5aoQCy4luHTnlNRJbtYeQ=;
+	b=LhOQ/3SMBmpiFiN9RU2DET/Y/KEtupr8INHe2Q3t333J7BfSTjL2eoVAoNyHX9ZyLF+K
+	 iiGd8G+aV5zhmZhCWsqJgwuBhaS//DO1Iu7IVhLxeTRbGVvVK+nhmqkCuHcIA/RnsGoLF
+	 LqjxSNd1KLWWkDcrPxsLGV/nVWhJ7TA9nDLCwfJUpFrSHKy/NMStWz+bLXTqRMxVl29bB
+	 jdm+IHe9asUvmjMf3ZYfL4epWzblaB6qZLEjevOwPUi+D2uF97TIe48zaFnU84WTkZ+Vv
+	 h+Qh2nP/WhyXgfYgNpniSG4tDY7UkNDyNWdq9CsQriEEx1EzNb23ZZvZgZD2dg7dzig==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 55F271F000C4;
+	Fri,  1 Jan 2027 06:17:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798784232;
+	bh=yctrz5PUQoQSEjnT5i2/+M5aoQCy4luHTnlNRJbtYeQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=f5RSNq+ASTQZIIaVM0pbZk2PTk7qeOphpLcNh7dfmrfrCikMK0/h/5DrxS6Ene0iB
+	 r5BepvscqxTqATIG9YTYWhnZOD0N/r6WxfAVkTCxXXjURJQAuck+1nyWRWXc71YONu
+	 40esUh4HsKqdvpntRYHKaWkGIb9l1IiulKWn71KLR94DKkTlIgmLZW23g8WiwJ/MbK
+	 oaEZsY3gBFL+DSqRVzdgMxetzGoMdl5bLoYOKehYpVDwnsCy4qSYhMuf1Ja8yNLRB+
+	 IB6M/faHvUwpnlClvSYzjBeNHCdNJJ46rxWT6E/AsyU7doqEoys5udqb878lem3bYt
+	 oazwxl/6SgyAA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A0AA254FF1;
+	Fri,  1 Jan 2027 06:17:10 +0000 (UTC)
+From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
+Date: Fri, 01 Jan 2027 01:17:10 -0500
+Subject: [PATCH net] net/smc: recheck a connection after the failover's
+ wait for a send slot
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,76 +82,270 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-b4-disp-c8aa3180-v1-1-1888b6accfc1@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQqDMBAAvyJ77kI2UZR+pfQQk42uh1SyWgri3
+ 5vW4wzMHKBchBXuzQGF36LyyhXo1kCYfZ4YJVYGa2xvyBCOLUbRFcPgvaPBoE1tdJ0jSsFCzdb
+ CST7/5QMyb/C8pO7jwmH7zeA8v+Lgyct5AAAA
+X-Change-ID: 20270101-b4-disp-c8aa3180-2f4d35311fc2
+To: Mahanta Jambigi <mjambigi@linux.ibm.com>, 
+ Willem de Bruijn <willemb@google.com>, 
+ "D. Wythe" <alibuda@linux.alibaba.com>, Jakub Kicinski <kuba@kernel.org>, 
+ Sidraya Jayagond <sidraya@linux.ibm.com>, 
+ Eric Dumazet <edumazet@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
+ Paolo Abeni <pabeni@redhat.com>, Dust Li <dust.li@linux.alibaba.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Tony Lu <tonylu@linux.alibaba.com>, Simon Horman <horms@kernel.org>, 
+ linux-rdma@vger.kernel.org, Wen Gu <guwen@linux.alibaba.com>, 
+ Hidayath Khan <hidayath@linux.ibm.com>, Wenjia Zhang <wenjia@linux.ibm.com>, 
+ linux-s390@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798784230; l=12177;
+ i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
+ bh=asTqrPiksUMUAoT8+RnrkZw4hkbQAluGyiorhathFf0=;
+ b=P3HEtj/jeSAJ8e62lOxj1o4DkHSvWlV8faRL94aYyjGD+Uy8+ZNB/URNMfgi+5x8DpZt6KAYT
+ QZBKquVY71vCZmoRxz4hRPyn3u2t8Nn1ahir90X/tBAINaiYBNF6lgj
+X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
+ pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
+X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
+ auth_id=893
+X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
+Reply-To: hexlabsecurity@proton.me
+Content-Transfer-Encoding: 7bit
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: fb8d0bccb221080630efcd9660c9f9349e53cc9e mptcp: pm: avoid sending RM_ADDR over same subflow
-date:   10 months ago
-config: m68k-randconfig-r2111-20270101 (https://download.01.org/0day-ci/archive/20270101/20270101070437.M7ncKQlv-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 13.5.0
+From: Bryam Vargas <hexlabsecurity@proton.me>
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: fb8d0bccb221 ("mptcp: pm: avoid sending RM_ADDR over same subflow")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101070437.M7ncKQlv-lkp@intel.com/
+In a link failover, smc_switch_conns() drops conns_lock and waits up to 10
+seconds for a send slot on the new link, holding only a socket reference.
+The connection can be freed during that wait, or killed just after it. The
+switch can then move a link reference or a connection count that the
+connection no longer owns. That can put the old link twice and leave the
+new link with a hold that nothing drops, or make the new link lose its last
+reference while the switch uses it. The switch can also read a freed send
+buffer descriptor, and post a validation CDC that completes after the
+socket is freed.
 
-cocci warnings: (new ones prefixed by >>)
-   net/mptcp/pm.c:141:1-20: mptcp_lookup_anno_list_by_saddr() asserts &msk->pm.lock is held but lacks __must_hold(&msk->pm.lock) or __must_hold_shared(&msk->pm.lock)
->> net/mptcp/pm.c:235:1-20: mptcp_pm_addr_send_ack_avoid_list() asserts &msk->pm.lock is held but lacks __must_hold(&msk->pm.lock) or __must_hold_shared(&msk->pm.lock)
-   net/mptcp/pm.c:411:1-20: mptcp_pm_alloc_anno_list() asserts &msk->pm.lock is held but lacks __must_hold(&msk->pm.lock) or __must_hold_shared(&msk->pm.lock); check prototype
-   net/mptcp/pm.c:469:1-20: mptcp_pm_announce_addr() asserts &msk->pm.lock is held but lacks __must_hold(&msk->pm.lock) or __must_hold_shared(&msk->pm.lock); check prototype
+Set conn->freed and conn->killed under send_lock, and check the connection
+again under conns_lock and send_lock before the move. If it has left the
+link group, move only its link reference. If conn->freed is set too, move
+nothing. If the connection is freed or killed but still in the link group,
+move it without switching its cursors or sending anything.
 
-vim +235 net/mptcp/pm.c
+Fixes: c6f02ebeea3a ("net/smc: switch connections to alternate link")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+---
+Tested on a v7.4-rc5 KASAN kernel in an x86 KVM guest, with net/smc from
+net 32e1a480465c built as a module and Soft-RoCE (rxe) on veth between
+two network namespaces. Test hooks in the module pause the failover
+right before or right after smc_cdc_get_free_slot(), while a close(), an
+abort or a failover validation (smc_cdc_msg_validate()) runs on the
+connection. The peer does not send that validation: a hook calls
+smc_cdc_msg_validate() on the server. Each test in the list below ran
+on net and with the patch.
 
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  227) 
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  228) static void
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  229) mptcp_pm_addr_send_ack_avoid_list(struct mptcp_sock *msk,
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  230) 				  const struct mptcp_rm_list *rm_list)
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  231) {
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  232) 	struct mptcp_subflow_context *subflow, *stale = NULL, *same_id = NULL;
-e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  233) 
-e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  234) 	msk_owned_by_me(msk);
-e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07 @235) 	lockdep_assert_held(&msk->pm.lock);
-e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  236) 
-e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  237) 	if (!mptcp_pm_should_add_signal(msk) &&
-e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  238) 	    !mptcp_pm_should_rm_signal(msk))
-e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  239) 		return;
-e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  240) 
-e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  241) 	mptcp_for_each_subflow(msk, subflow) {
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  242) 		if (!__mptcp_subflow_active(subflow))
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  243) 			continue;
-e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  244) 
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  245) 		if (unlikely(subflow->stale)) {
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  246) 			if (!stale)
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  247) 				stale = subflow;
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  248) 		} else if (unlikely(rm_list &&
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  249) 				    subflow_in_rm_list(subflow, rm_list))) {
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  250) 			if (!same_id)
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  251) 				same_id = subflow;
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  252) 		} else {
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  253) 			goto send_ack;
-e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  254) 		}
-e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  255) 	}
-e4c28e3d5c09097 Matthieu Baerts (NGI0  2025-03-07  256) 
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  257) 	if (same_id)
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  258) 		subflow = same_id;
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  259) 	else if (stale)
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  260) 		subflow = stale;
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  261) 	else
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  262) 		return;
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  263) 
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  264) send_ack:
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  265) 	mptcp_pm_send_ack(msk, subflow, false, false);
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  266) }
-fb8d0bccb221080 Matthieu Baerts (NGI0  2026-03-03  267) 
+- Freed and out of the link group: on net, the old link ends with a
+  connection count of -1 and one reference short. The new link ends with
+  a count of 1 and a reference that no connection owns. After a hook
+  terminates that link group, the new link's RDMA device still shows 3
+  links: the client's 2 and the new link. With the patch, the counts are
+  0 and the device shows 2.
+- Moved to the new link by a validation, killed by that validation's
+  abort, then freed, with no other connection on that link: on net, the
+  switch puts the link's last reference. refcount_t warns "addition on
+  0; use-after-free", KASAN reports a slab-use-after-free in
+  smc_wr_tx_put_slot(), and the kernel oopses there. With the patch, the
+  link keeps its own reference and nothing is reported.
+- Freed, and its sndbuf descriptor freed too (a vmalloc sndbuf that a
+  hook marked is_reg_err). Before the free, a hook failed the completion
+  of the connection's last CDC, so that the cursor catch-up in
+  smc_switch_cursor() runs. On net, KASAN reports a slab-use-after-free
+  in smc_switch_conns(). No report with the patch.
+- Killed, still in the link group, with a hook pausing the kill before
+  it unregisters the connection: on net, the switch posts a validation
+  CDC after smc_conn_kill() has waited for the pending CDCs. With the
+  patch, nothing is posted and smc_switch_conns() returns the new link.
+  The result is the same when smc_cdc_msg_validate() moved the
+  connection first and its abort did the kill.
+- Killed while on the old link, and out of the link group: on net, the
+  old link's connection count ends one too low and the new link's count
+  ends one too high. With the patch, the counts balance.
+- Killed and out of the link group, with a hook holding back the
+  completion of the switch's CDC until the socket is freed: on net,
+  KASAN reports a slab-use-after-free in smc_cdc_tx_handler(). With the
+  patch, no CDC is posted and nothing is reported.
+- Moved by a validation and still live: the switch moves it and posts
+  its CDC, on net and with the patch. Since commit a8817b06b348
+  ("net/smc: update link references in smc_cdc_msg_validate()"), the
+  connection owns its reference and count on the link it was moved to,
+  so the second move is balanced.
 
-:::::: The code at line 235 was first introduced by commit
-:::::: e4c28e3d5c09097b5ca7bc5690e01f48adb33811 mptcp: pm: move generic PM helpers to pm.c
+Eleven more builds each had one piece of the patch taken out: a check, a
+slot put, the reference move or its hold, conns_lock, or one of the
+send_lock sections. Every one of them failed its test. With the patch,
+lockdep ran on a plain failover and on five of the close and kill tests,
+and was quiet in all of them.
 
-:::::: TO: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-:::::: CC: Jakub Kicinski <kuba@kernel.org>
+A live connection is switched as on net, but now with conns_lock held
+for reading around the move and the post. The store to conn->killed is a
+WRITE_ONCE() because smc_cdc_get_free_slot() and other paths read it
+without send_lock; conn->freed keeps the plain store it has on net.
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+What changes for the peer: it now gets no validation CDC for a
+connection killed between the check in smc_cdc_get_free_slot() and the
+new check. On net, that CDC makes the peer abort its side if the peer
+missed at least the last two CDCs that completed on this side without an
+error. Below, a peer is "N CDCs behind" if it missed the last N of these
+CDCs. A CDC that completed with an error does not count, because it does
+not raise the sequence number in the validation CDC. In a test (this
+side is the server, the peer is the client), a hook in the peer's
+smc_cdc_rx_handler() dropped the last two CDCs before the failover. On
+net, the peer's socket got ECONNABORTED right after the failover. With
+the patch, it saw no error for 41 s, and got ECONNABORTED when a hook
+terminated this side's link group. With only the last CDC dropped, the
+peer did not abort on net either. A peer in sync was watched for 40 s:
+its socket showed no event on net (where the validation CDC arrived) or
+with the patch.
+
+When the connection is on a working link, the abort from smc_conn_kill()
+still reaches the peer. In the test where a validation had moved the
+connection first, a peer in sync saw that abort on net and with the
+patch. When the connection is still on the old link, no abort is sent.
+(In the code: the link is already inactive, so the send returns
+-ENOLINK.) In that case, a peer that is two or more CDCs behind now
+keeps its connection, and nothing tells the peer that it missed CDCs. In
+the code, the peer gets no SMC message about it until one of the two
+link groups ends, this side's or the peer's. If this side's link group
+ends while one of its links can still send, the peer is told at once
+that the group ended. If none can, the peer finds out by itself. In the
+code, a failed send takes its link down, and so does a TEST_LINK with no
+answer: a link sends one after 30 s (the default) with no rx, and waits
+2 s for the answer. The times in the last test below fit the TEST_LINK,
+and the peer's application sent nothing there. The TEST_LINK itself was
+not recorded. Not run when none of this side's links can send: a peer
+that is behind, and a peer whose send fails.
+
+If the killed connection was the only one in its link group, nothing is
+scheduled to free that group. In a test, the group's free work was
+pending before the connection was made, and the connection cancelled it.
+The work was not pending after the kill, after the close() or 5 s later.
+(In the code: smc_conn_free() does not schedule the free work, because
+smc_conn_kill() already took the connection out of the group.) On net,
+the result was the same. But there, a peer that is two or more CDCs
+behind has already aborted, if it got the validation CDC. Read in the
+code, not run: this side's group stays until something else ends it. For
+example, its last link fails, the peer ends its own link group, or a
+later connection in the group is freed, which schedules the free work
+again.
+
+In the tests, a hook queues the connection's abort work, which kills it.
+How a connection is killed without a hook was read in the code, not run.
+It is killed when its link group ends, or by its abort work. Only a
+failover validation from the peer queues that work.
+smc_cdc_msg_validate() first moves the connection to the link that the
+validation came in on, if that link is usable. So when the link group
+stays, a connection is killed while still on the old link only if the
+validation came in on the old link, or on a link that is not usable.
+
+If a connection is killed before smc_cdc_get_free_slot() checks
+conn->killed, the slot request still fails and the switch exits through
+err_out, as on net. err_out also takes the new link down. A test with
+one connection gave the same result on net and with the patch. This
+side's link group lost both links and was terminated. The peer, which
+was in sync, got no SMC message about it. The peer had two links, with
+the connection on the first. In the code, no message but the TEST_LINK
+goes over the second link after its setup. The peer removed that link
+32.5 s (net) and 32.4 s (patch) after it came up. The peer found no
+other link to switch to (its two links were on one device and port) and
+terminated its link group. The peer's socket got ECONNABORTED at that
+moment, and had shown no event before that.
+---
+ net/smc/smc_core.c | 42 ++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 36 insertions(+), 6 deletions(-)
+
+diff --git a/net/smc/smc_core.c b/net/smc/smc_core.c
+index b204c5e1ff70..690e5a5d68c2 100644
+--- a/net/smc/smc_core.c
++++ b/net/smc/smc_core.c
+@@ -1117,6 +1117,7 @@ void smc_switch_link_and_count(struct smc_connection *conn,
+ struct smc_link *smc_switch_conns(struct smc_link_group *lgr,
+ 				  struct smc_link *from_lnk, bool is_dev_err)
+ {
++	struct smc_wr_tx_pend_priv *priv;
+ 	struct smc_link *to_lnk = NULL;
+ 	struct smc_cdc_tx_pend *pend;
+ 	struct smc_connection *conn;
+@@ -1171,11 +1172,34 @@ struct smc_link *smc_switch_conns(struct smc_link_group *lgr,
+ 		/* pre-fetch buffer outside of send_lock, might sleep */
+ 		rc = smc_cdc_get_free_slot(conn, to_lnk, &wr_buf, NULL, &pend);
+ 		if (!rc) {
+-			/* avoid race with smcr_tx_sndbuf_nonempty() */
+-			spin_lock_bh(&conn->send_lock);
+-			smc_switch_link_and_count(conn, to_lnk);
+-			rc = smc_switch_cursor(smc, pend, wr_buf);
+-			spin_unlock_bh(&conn->send_lock);
++			priv = (struct smc_wr_tx_pend_priv *)pend;
++			/* smc_conn_free() and smc_conn_kill() can run before
++			 * conns_lock is taken again. Both set their flag under
++			 * send_lock and unregister under conns_lock. send_lock
++			 * also avoids the race with smcr_tx_sndbuf_nonempty().
++			 */
++			read_lock_bh(&lgr->conns_lock);
++			spin_lock(&conn->send_lock);
++			if (!conn->alert_token_local) {
++				/* unregistered: move only the link reference;
++				 * smc_conn_free() puts it if conn->freed is set
++				 */
++				if (!conn->freed) {
++					smcr_link_put(conn->lnk);
++					conn->lnk = to_lnk;
++					smcr_link_hold(conn->lnk);
++				}
++				smc_wr_tx_put_slot(to_lnk, priv);
++			} else if (conn->freed || conn->killed) {
++				/* like the closed states above, send nothing */
++				smc_switch_link_and_count(conn, to_lnk);
++				smc_wr_tx_put_slot(to_lnk, priv);
++			} else {
++				smc_switch_link_and_count(conn, to_lnk);
++				rc = smc_switch_cursor(smc, pend, wr_buf);
++			}
++			spin_unlock(&conn->send_lock);
++			read_unlock_bh(&lgr->conns_lock);
+ 		}
+ 		sock_put(&smc->sk);
+ 		if (rc)
+@@ -1286,7 +1310,10 @@ void smc_conn_free(struct smc_connection *conn)
+ 		return;
+ 
+ 	spin_lock_bh(&smc->sk.sk_lock.slock);
++	/* smc_switch_conns() checks conn->freed under send_lock */
++	spin_lock(&conn->send_lock);
+ 	conn->freed = 1;
++	spin_unlock(&conn->send_lock);
+ 	spin_unlock_bh(&smc->sk.sk_lock.slock);
+ 	if (!smc_conn_lgr_valid(conn))
+ 		/* Connection has already unregistered from
+@@ -1558,7 +1585,10 @@ static void smc_conn_kill(struct smc_connection *conn)
+ 		conn->local_tx_ctrl.conn_state_flags.peer_conn_abort = 1;
+ 	else
+ 		smc_close_abort(conn);
+-	conn->killed = 1;
++	/* smc_switch_conns() checks conn->killed under send_lock */
++	spin_lock_bh(&conn->send_lock);
++	WRITE_ONCE(conn->killed, 1);
++	spin_unlock_bh(&conn->send_lock);
+ 	smc->sk.sk_err = ECONNABORTED;
+ 	smc_sk_wake_ups(smc);
+ 	if (conn->lgr->is_smcd) {
+
+---
+base-commit: 32e1a480465c3651c2afcf064910df15726ba5c6
+change-id: 20270101-b4-disp-c8aa3180-2f4d35311fc2
+
+Best regards,
+--  
+Bryam Vargas <hexlabsecurity@proton.me>
+
+
