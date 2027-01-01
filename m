@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798796082;
-	b=GNnnDbM8eWj/5639fnW7OZKrfhf8ADFh/ExRSgapmjoojlZAzuYq3RZWIprfwCoKXuA1
-	 0m5tNZyaBrpwHZbsaiuRbeSPQpk3pUniQkYBj3IGtsM3tSwRXdU1lagpiVxYV9RChk2nc
-	 NlpbDV0u8c98iqpn2hcFih1Ys4y+frOGT/raN3Pxwt+PPwach+YbpNqUifHeCDQcO/Nsx
-	 C847lyEtNSS+EWaZ857hWlLNLh8hD18ZU3U6PEQVYlLf7/0b/b6K5bYoUpXJV/S41W1v6
-	 ssSaaKB7NITsoywHqFeZK4x/kjDhU7tnNMp0CJrYikLG4IMqYJUjyiinfIy3gKYKvBA==
+	t=1798796086;
+	b=5ZPUWMU9SMligeIeAggb8eI2Me5zt0g/paR7gOugGg651/QKLkVNz4Nc4Pxvm4Z1Co2z
+	 F8kUljDq5XTqisrSe6RRdVIXPj3MkWTvNq1FsqpZYFeyRQqRj94pecRJsvqdHlPFYGEiR
+	 Q9ngvPlnEaqV9nY8BRxK2y/ealuA43PeL6Xv0Mrvan+l8L6bS5jd3cSJLtjUANXSkY2Q7
+	 YpRWhMoroGRpGSYKoFyFYwpHLLrTSBZjK+mq7Ti5I0fOgD/90JbqYdokf3fBTUYICLnrf
+	 2ItRlWL62q0hLY1n6MjJSedk+fD3EzAYLd9OyADPDRPOcak4odFEUN6/oaLQxH4NClw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798796082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798796086;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=87gZHWRSx9C4nBhf2bKD2KVkfO5XpIfYmQxii7TFZZ0=;
-	b=suBEyQKMIYA/kJls+yEYwUmZGVwJBuNCOku4lhYQ/yDEVp7sWeu2WSwAxKSeeIlBZeJ/
-	 dlc3MCPzoyGHDXMW64I2okJYsdQnvmjWl/KRXuBbLC00gWunUbll4w999MqHLLRLyBwVJ
-	 QFfBvgA+pZWcg1CZjZXVcIfNXxfuRMFa/GzQ54Cyua3tBF4ctWTBRQw0j4MY3VxgQdUoi
-	 ROWMAivxQVXzrchG3OB4VTRf8NbKnqvReuNK/Rfli7ufgyEz2rQy59JPf5XY8qhrJzGZy
-	 4pCEcEzptz6TdghlM3fu/gRCnjigWKnf120q2MKjPrlJklxvdAO9lX/AwnwtbY6wfww==
+	bh=TNdwbs4Ek2CLtsm2OGskgD4j7bzpfE5WATrC1zykrFs=;
+	b=YBiZXXwd4NFoOnEV20uNsr8TGAvaE798uUy6D3Tz1/ltGQmf1m8iL09d20UwxMErFeL0
+	 86kiJrwEkBnh1tOfL9rPEVNr6Zkz8CBnH3qpie8BbygWhY7y/yRuAvtTuT22GVVM9eF3M
+	 mJtSLvagifnODl/Sm/EQGEVues2cNYSNIsZebZ/uzMyEx82y0+HTzGkgHC89NPiRk5Q57
+	 Ar3qQI8FJtQXX239GVqmEVkwTrTIOO2M0nW4DX0ukjY8wyJNcKaivQJd+JCXwvOTvqUSD
+	 RuoG4Kewwv/x8GpPZswR2CNghnlIZEYCTbTRW8d8oxEQIHdSBm9Yt9pqSOYgQ1nxF5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FMt1xefS;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KZssNoGT;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9B38606A689
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 09:34:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9B38606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E775606A689
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 09:34:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E775606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FMt1xefS
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-33fb4680717so18010319eec.1
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 01:34:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KZssNoGT
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38aa699ce1cso14861081eec.1
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 01:34:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798796081; x=1799400881; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798796085; x=1799400885; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=87gZHWRSx9C4nBhf2bKD2KVkfO5XpIfYmQxii7TFZZ0=;
-        b=FMt1xefStpbjdxoAWEZCwsK1T22M43oDCS1b45yY6IloESXSWPgsG29tddi9Zfgd/S
-         4yQsaT66dlqDxDqJVyHefASk436midtWXOId6K3AXCFRS+Ll2lL8Cv8PgtBD2aMnoixe
-         InKnpwvsmHWAg+I2JNd4NGt+ct8ML63mk+vKFx/X6+XcuI4W1EBet8mbvbaBJIep1En2
-         VLE/ZEy6kvtPiUUsKolI1VV0BPr4mFkzsnoyZapo3rzYwOzfWCanBXUi6mTGfA1lIYPM
-         L/ryeQ8e+M+ksoMy8FfVgQaXLaVnYErYBi4FPFxe5EwiYB8tX/faHq3Ggy+WVEsS+11Y
-         T1bg==
+        bh=TNdwbs4Ek2CLtsm2OGskgD4j7bzpfE5WATrC1zykrFs=;
+        b=KZssNoGTfLzH8Brq3jkfeHBol2yLqU7fHfwz5GpRMGKx1CNOmZJQpQCsPjdt2m926Z
+         qsgvPr2EuJlyf+uZxtnsluN0xWw9cX3tE9wzKBinfGr5I3JiTCjcgyMXX8z/flKBsfVb
+         GTm/XsvUcB2HngbCLRilnUcjYe1dwbZQi+4p/rFWF18diM1Ns0kR8ZL+lnadxudGzQhM
+         xA1zf1eFGjuUYVN7xfBkLeqkvezi5GXWVjyt9Y6uimRVLIU5vl5OGt0gpGn7qTxP1P0K
+         vLMNrWw64kpp8tQC1A6Bv6OmyCxF4i6ebyT21b8XRE5zw9Gfw499UEApOQHFZgLVdC+F
+         jgEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798796081; x=1799400881;
+        d=1e100.net; s=20260707; t=1798796085; x=1799400885;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=87gZHWRSx9C4nBhf2bKD2KVkfO5XpIfYmQxii7TFZZ0=;
-        b=pAJCew3sIEiHrMgpvFE281tsK+aa0O9Ycx/IhMZ7mFbEbcqMXGXzueD2n1e2JwFQsh
-         sxj1dSauU/GqK8X8PY1wsUO/eHSVfFQQ5cNMDtUo6ZmG1MYyYezeMf5EBmKdzhrMfPYa
-         aq1QgaqyKw3LiBtUiH5dp/Nk766zi5yM/gI+YjGw73V7fvQmbmL3nObHVS1vNHW5f9Xc
-         NW11kHFzh/c6L2uEPQlp0GMs4xClqqTHbGZh8rog4xKpvQENTIEZYuSY+zIhqXvCbc9P
-         c2W8p7QPTylQLRnuO68WBudELND31tLHWPNjowZ8ZuYDe61xkD7efEYxKQVc35pa9j3o
-         WrpQ==
-X-Forwarded-Encrypted: i=1; AL+hErEdUF6yVcENjDoiiL8wdYh1MKJ7zzIqJoqtAdS4PD0Pzcf/71Armw97Wf/U1pZo8UL+A3YQjDNL5PH5CNY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHNXJ/laz5gpO3Ye3a4cv5fSGqvmM/RHUnn+AlzNrkkaqkjUqER
-	e8+/OcGl2mXK6tFdqdCl+bKfBRUC2wfqhjSxpBTiSJw7cB90yX+NLEQc
-X-Gm-Gg: AZFdTZeOd19Qz3Y07st5s9vZ6VF7qUN1fqIYHLagej13/SYIY4DUP2+1JPP+0zAOLqv
-	CfosRLEvV/gAnlG7QCl9X3jhlryBH3UI5ErJ/A1WW46QNodIFLCg5ik5wKiQsHuq9+Z4TgK+ZGz
-	A4fbY6smIHKCNyatMbB8wM6eZgejo9/VuQNM+PYmcjZBaAGOxt1SQ83RPNLPbZLi0/Q2CzP7DKv
-	andvOlg07un5CQEGhfEA/CaVwYBSro1+wE0hoKJkst5e4LN7IKzV3okgxzguL+8rTcIL7bk5plu
-	bt8uyQ29xntOmcT/DcRQdv+RRecHYpYE2v8mIe4h2Sw3FS43TG8TRtDycHehD7J5/17OaYVvfMR
-	bBQ2I87S/E/OFCkt4fJR3UIM+CUS2YW8y0PGeklRtUwR2oKOHkhv0jpD3f7vnWeHbajBwl+RvBE
-	0sQnwRpfirYKIJzxq7jeszRuOvEZoJVSXpn0s3wZeWPOhjSjGswyxuP95+kPlW7GaV/iAX6tc2Q
-	inbrBATWIHcXcEvnXMCimyytMbYJ0Zi8NEpLXg1nm/Jyz46QOrMd28Sp8FttvERb+N5bGBkf1Pg
-	pq0YhHGDlkm11E2nOESsCOm0yZ0OHWyLqODTGM9yzrruCQ==
-X-Received: by 2002:a05:7301:6181:20b0:38d:5dd4:c83f with SMTP id 5a478bee46e88-38d5dd4c882mr12903856eec.6.1798796080929;
-        Fri, 01 Jan 2027 01:34:40 -0800 (PST)
+        bh=TNdwbs4Ek2CLtsm2OGskgD4j7bzpfE5WATrC1zykrFs=;
+        b=mNA3NN8fJxcEenEPc6cwGmdBMr3JDVzUSrn6i2OVG68FFUvJr6Lfcj3kWE8Y2Saki+
+         N6bh1zWkjUS23A2qrH9b6+snIfDYbWmcAj4xw5bZ30P91lTzjkrWikQWsigYKrau6OuM
+         s0vzW/gF1Y3D+2fbjMVtYJIWutQFblUFHdPmQFUZLzDZgbqEFJAhA7t4INMd0+44Yyby
+         dAOXCohIGIoRyy4zzz3/Ea8pa9tLKliF1H5sFWGc+bD/h4FKV60+dIXcfZcY4jJgJGbt
+         NlIRcGF4utuZcLDgexxjIm+lCqZf13l0dj0XwwYPBB6KAP1YqiHBAalC1s0pPMPfi7zS
+         h+ZQ==
+X-Forwarded-Encrypted: i=1; AL+hErFhlm/bYArGUPcKVGUB6eUn7Ojxd8r7bgIo9HFAeWW7nl4vbxlsCsGFMm1gnmdCsjoJ37ipS05G8ZswpNQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF7IlJ7ZN0Ugsr4loJK1FgqQMj/3Ph+i0SIvlQe3u/TS8zGLBsV
+	SwpYN6OFf8TCyMV1SQqP2DvzN4Li2YIHC8AobucnjGuI8RHxwIoZyGvg
+X-Gm-Gg: AZFdTZc/GV9ueHLc1/XW7GtdjMax60w3RdobtiKx7+SSKp1bo8AVgP3EiEAM7Stl5Q/
+	hTUTKyhAtzqzzGiNwJWyltv4+Jo9aCcux6hG2GBwNion00ENLD9dcutdowzsqu+5iQr7YCcBcUI
+	bR1zmQN3dFrbU2kweYXhc8pFSi9zgQ5vJQ6QTluP+ML/pI7p1J1k4kxfvk7igdWpjaVdYEW0csr
+	qGjKCRg5jCAXxE8JLYMavOl/j6+QjWmNk6AMYSViZGTXDEnJkfUY1p41CpYdI/9p4TTb3Ulh0UT
+	O5isjkFLjgT2IkqExn95g/D5k7RQqIFlWGfPzah00IQJkwzpKFxQKRcNgHrm3V2HJNlqMfczsgC
+	idY+Ukt16/n66Ct1+12tym/Fp6UnsFpW80H4QiX3/cj20TuT91TkvwSKtmKxN/5ueby+5hLHD4e
+	73NCsm2OSIcTSMLxO6BObqscYKcEqZegtpSmM12siJD08PQHP9wFmhJN+/+ckyNBlaweuELQF7Y
+	LnjrNnKL/PiJwYNUZ3oj7a2Av/TYMQ5hVeNVEhmePxAPgW94jnFSzSZwu4MoO45Yo4xIQFV4anO
+	CF2WDfHzf8XkdIQcZeQvk8YNlkl58JwE+rhnNWHa44yYlw==
+X-Received: by 2002:a05:7300:6da4:b0:386:d0f0:5f75 with SMTP id 5a478bee46e88-38b2783baf8mr40886786eec.6.1798796084629;
+        Fri, 01 Jan 2027 01:34:44 -0800 (PST)
 Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm81897232eec.8.2027.01.01.01.34.37
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d10adacf8sm81897232eec.8.2027.01.01.01.34.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 01:34:40 -0800 (PST)
+        Fri, 01 Jan 2027 01:34:44 -0800 (PST)
 From: Cong Nguyen <congnt264@gmail.com>
 To: Masami Hiramatsu <mhiramat@kernel.org>,
 	Steven Rostedt <rostedt@goodmis.org>
@@ -89,9 +89,9 @@ Cc: Seokwoo Chung <seokwoo.chung130@gmail.com>,
 	linux-doc@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 3/5] tracing/fprobe: Support comma-separated symbols and :entry/:exit
-Date: Fri,  1 Jan 2027 16:34:20 +0700
-Message-Id: <20270101093422.1854878-4-congnt264@gmail.com>
+Subject: [PATCH v7 4/5] docs: tracing/fprobe: Document list filters and :entry/:exit
+Date: Fri,  1 Jan 2027 16:34:21 +0700
+Message-Id: <20270101093422.1854878-5-congnt264@gmail.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20270101093422.1854878-1-congnt264@gmail.com>
 References: <20270101093422.1854878-1-congnt264@gmail.com>
@@ -108,359 +108,55 @@ Content-Transfer-Encoding: 8bit
 
 From: "Seokwoo Chung (Ryan)" <seokwoo.chung130@gmail.com>
 
-Extend the fprobe event interface to support:
-  - Comma-separated symbol lists: "func1,func2,func3"
-  - Exclusion prefix: "func1,!func2,func3"
-  - Explicit :entry and :exit suffixes (replacing %return for lists)
-
-Single-symbol probes retain backward compatibility with %return.
-
-The list parsing is factored into a dedicated parse_fprobe_list()
-helper that splits comma-separated input into filter (included) and
-nofilter (excluded) strings. Tracepoint validation reports the error
-position via trace_probe_log_err() so users can see what went wrong in
-tracefs/error_log.
-
-Update tracefs/README to reflect the new syntax.
+Update fprobe event documentation to describe comma-separated symbol
+lists, wildcard patterns, exclusions, and explicit :entry/:exit
+suffixes.
 
 Signed-off-by: Seokwoo Chung (Ryan) <seokwoo.chung130@gmail.com>
 Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 ---
- kernel/trace/trace.c        |   3 +-
- kernel/trace/trace_fprobe.c | 209 ++++++++++++++++++++++++++++--------
- 2 files changed, 166 insertions(+), 46 deletions(-)
+ Documentation/trace/fprobetrace.rst | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index f3d603b80a6e..da76f59bb4d9 100644
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -4324,7 +4324,8 @@ static const char readme_msg[] =
- 	"\t           r[maxactive][:[<group>/][<event>]] <place> [<args>]\n"
- #endif
- #ifdef CONFIG_FPROBE_EVENTS
--	"\t           f[:[<group>/][<event>]] <func-name>[%return] [<args>]\n"
-+	"\t           f[:[<group>/][<event>]] <func-name>[:entry|:exit] [<args>]\n"
-+	"\t\t(single symbols still accept %return)\n"
- 	"\t           t[:[<group>/][<event>]] <tracepoint> [<args>]\n"
- #endif
- #ifdef CONFIG_HIST_TRIGGERS
-diff --git a/kernel/trace/trace_fprobe.c b/kernel/trace/trace_fprobe.c
-index 15cb6f3dd5e1..172d7ad67cd4 100644
---- a/kernel/trace/trace_fprobe.c
-+++ b/kernel/trace/trace_fprobe.c
-@@ -189,6 +189,8 @@ struct trace_fprobe {
- 	struct dyn_event	devent;
- 	struct fprobe		fp;
- 	const char		*symbol;
-+	char			*filter;
-+	char			*nofilter;
- 	bool			tprobe;
- 	struct tracepoint_user	*tuser;
- 	struct trace_probe	tp;
-@@ -565,6 +567,8 @@ static void free_trace_fprobe(struct trace_fprobe *tf)
- 		trace_probe_cleanup(&tf->tp);
- 		if (tf->tuser)
- 			tracepoint_user_put(tf->tuser);
-+		kfree(tf->filter);
-+		kfree(tf->nofilter);
- 		kfree(tf->symbol);
- 		kfree(tf);
- 	}
-@@ -579,6 +583,7 @@ DEFINE_FREE(free_trace_fprobe, struct trace_fprobe *, if (!IS_ERR_OR_NULL(_T)) f
- static struct trace_fprobe *alloc_trace_fprobe(const char *group,
- 					       const char *event,
- 					       const char *symbol,
-+					       char *filter, char *nofilter,
- 					       int nargs, bool is_return,
- 					       bool is_tracepoint)
- {
-@@ -604,6 +609,9 @@ static struct trace_fprobe *alloc_trace_fprobe(const char *group,
- 	if (ret < 0)
- 		return ERR_PTR(ret);
+diff --git a/Documentation/trace/fprobetrace.rst b/Documentation/trace/fprobetrace.rst
+index 3439bc9bd351..96e62eaec53f 100644
+--- a/Documentation/trace/fprobetrace.rst
++++ b/Documentation/trace/fprobetrace.rst
+@@ -25,14 +25,17 @@ Synopsis of fprobe-events
+ -------------------------
+ ::
  
-+	tf->filter = filter;
-+	tf->nofilter = nofilter;
-+
- 	dyn_event_init(&tf->devent, &trace_fprobe_ops);
- 	return_ptr(tf);
- }
-@@ -844,7 +852,8 @@ static int __register_trace_fprobe(struct trace_fprobe *tf)
- 	if (trace_fprobe_is_tracepoint(tf))
- 		return __register_tracepoint_fprobe(tf);
+-  f[:[GRP1/][EVENT1]] SYM [FETCHARGS]                       : Probe on function entry
+-  f[MAXACTIVE][:[GRP1/][EVENT1]] SYM%return [FETCHARGS]     : Probe on function exit
++  f[:[GRP1/][EVENT1]] (SYM|PATTERN)[%return] [FETCHARGS]    : Single target
++  f:[GRP1/]EVENT1 SYM[,[!]SYM[,...]][:entry|:exit] [FETCHARGS] : Multiple function
+   t[:[GRP2/][EVENT2]] TRACEPOINT [FETCHARGS]                : Probe on tracepoint
  
--	/* TODO: handle filter, nofilter or symbol list */
-+	if (tf->filter || tf->nofilter)
-+		return register_fprobe(&tf->fp, tf->filter, tf->nofilter);
- 	return register_fprobe(&tf->fp, tf->symbol, NULL);
- }
+  GRP1           : Group name for fprobe. If omitted, use "fprobes" for it.
+  GRP2           : Group name for tprobe. If omitted, use "tracepoints" for it.
+- EVENT1         : Event name for fprobe. If omitted, the event name is
+-                  "SYM__entry" or "SYM__exit".
++ EVENT1         : Event name for fprobe.
++                  - For a single literal symbol, if omitted, the event name is
++                    "SYM__entry" or "SYM__exit".
++                  - For a list or any wildcard, an explicit EVENT1 is required
++                    (group name can be omitted); otherwise the parser rejects it.
+  EVENT2         : Event name for tprobe. If omitted, the event name is
+                   the same as "TRACEPOINT", but if the "TRACEPOINT" starts
+                   with a digit character, "_TRACEPOINT" is used.
+@@ -40,6 +43,12 @@ Synopsis of fprobe-events
+                   can be probed simultaneously, or 0 for the default value
+                   as defined in Documentation/trace/fprobe.rst
  
-@@ -1163,59 +1172,153 @@ static struct notifier_block tprobe_event_module_nb = {
- };
- #endif /* CONFIG_MODULES */
- 
--static int parse_symbol_and_return(int argc, const char *argv[],
--				   char **symbol, bool *is_return,
--				   bool is_tracepoint)
-+static bool has_wildcard(const char *s)
- {
--	char *tmp = strchr(argv[1], '%');
--	int i;
-+	return s && (strchr(s, '*') || strchr(s, '?'));
-+}
- 
--	if (tmp) {
--		int len = tmp - argv[1];
-+static int parse_fprobe_list(const char *b, char **filter, char **nofilter)
-+{
-+	char *copy __free(kfree) = NULL;
-+	char *f __free(kfree) = NULL;
-+	char *nf __free(kfree) = NULL;
-+	char *tmp, *tok;
-+	size_t sz;
- 
--		if (!is_tracepoint && !strcmp(tmp, "%return")) {
--			*is_return = true;
--		} else {
--			trace_probe_log_err(len, BAD_ADDR_SUFFIX);
--			return -EINVAL;
--		}
--		*symbol = kmemdup_nul(argv[1], len, GFP_KERNEL);
--	} else
--		*symbol = kstrdup(argv[1], GFP_KERNEL);
--	if (!*symbol)
-+	sz = strlen(b) + 1;
-+	copy = kstrdup(b, GFP_KERNEL);
-+	f = kzalloc(sz, GFP_KERNEL);
-+	nf = kzalloc(sz, GFP_KERNEL);
-+	if (!copy || !f || !nf)
- 		return -ENOMEM;
- 
--	if (*is_return)
--		return 0;
-+	tmp = copy;
-+	while ((tok = strsep(&tmp, ",")) != NULL) {
-+		bool neg = (*tok == '!');
-+		char *dst;
- 
--	if (is_tracepoint) {
--		tmp = *symbol;
--		while (*tmp && (isalnum(*tmp) || *tmp == '_'))
--			tmp++;
--		if (*tmp) {
--			/* find a wrong character. */
--			trace_probe_log_err(tmp - *symbol, BAD_TP_NAME);
--			kfree(*symbol);
--			*symbol = NULL;
-+		if (neg)
-+			tok++;
-+		if (*tok == '\0') {
-+			trace_probe_log_err(tok - copy, BAD_PROBE_ADDR);
- 			return -EINVAL;
- 		}
-+		dst = neg ? nf : f;
-+		if (dst[0] != '\0')
-+			strcat(dst, ",");
-+		strcat(dst, tok);
-+	}
-+
-+	if (f[0] == '\0') {
-+		trace_probe_log_err(0, BAD_PROBE_ADDR);
-+		return -EINVAL;
- 	}
- 
--	/* If there is $retval, this should be a return fprobe. */
--	for (i = 2; i < argc; i++) {
--		tmp = strstr(argv[i], "$retval");
--		if (tmp && !isalnum(tmp[7]) && tmp[7] != '_') {
--			if (is_tracepoint) {
--				trace_probe_log_set_index(i);
--				trace_probe_log_err(tmp - argv[i], RETVAL_ON_PROBE);
--				kfree(*symbol);
--				*symbol = NULL;
-+	*filter = no_free_ptr(f);
-+	if (nf[0] != '\0')
-+		*nofilter = no_free_ptr(nf);
-+
-+	return 0;
-+}
-+
-+static int parse_fprobe_spec(int argc, const char *argv[],
-+			     bool is_tracepoint, char **base,
-+			     bool *is_return, char **filter, char **nofilter)
-+{
-+	char *work __free(kfree) = NULL;
-+	char *b __free(kfree) = NULL;
-+	char *f __free(kfree) = NULL;
-+	char *nf __free(kfree) = NULL;
-+	bool legacy_ret = false;
-+	const char *in = argv[1];
-+	char *p;
-+	int i, ret = 0;
-+
-+	if (!in || !base || !is_return || !filter || !nofilter)
-+		return -EINVAL;
-+
-+	*base = NULL;
-+	*filter = NULL;
-+	*nofilter = NULL;
-+	*is_return = false;
-+
-+	if (is_tracepoint) {
-+		const char *c;
-+
-+		for (c = in; *c; c++) {
-+			if (!isalnum(*c) && *c != '_') {
-+				trace_probe_log_err(c - in, BAD_TP_NAME);
- 				return -EINVAL;
- 			}
--			*is_return = true;
--			break;
-+		}
-+		b = kstrdup(in, GFP_KERNEL);
-+		if (!b)
-+			return -ENOMEM;
-+	} else {
-+		work = kstrdup(in, GFP_KERNEL);
-+		if (!work)
-+			return -ENOMEM;
-+
-+		p = strchr(work, '%');
-+		if (p) {
-+			if (!strcmp(p, "%return")) {
-+				*is_return = true;
-+				legacy_ret = true;
-+				*p = '\0';
-+			} else {
-+				trace_probe_log_err(p - work, BAD_ADDR_SUFFIX);
-+				return -EINVAL;
-+			}
-+		} else {
-+			p = strrchr(work, ':');
-+			if (p) {
-+				if (!strcmp(p, ":exit")) {
-+					*is_return = true;
-+					*p = '\0';
-+				} else if (!strcmp(p, ":entry")) {
-+					*p = '\0';
-+				} else {
-+					trace_probe_log_err(p - work, BAD_ADDR_SUFFIX);
-+					return -EINVAL;
-+				}
-+			}
-+		}
-+
-+		if (strchr(work, ',')) {
-+			if (legacy_ret) {
-+				trace_probe_log_err(strlen(work), BAD_ADDR_SUFFIX);
-+				return -EINVAL;
-+			}
-+			ret = parse_fprobe_list(work, &f, &nf);
-+			if (ret)
-+				return ret;
-+		}
-+
-+		b = no_free_ptr(work);
-+	}
-+
-+	if (!*is_return) {
-+		/* If there is $retval, this should be a return fprobe. */
-+		for (i = 2; i < argc; i++) {
-+			char *tmp = strstr(argv[i], "$retval");
-+
-+			if (tmp && !isalnum(tmp[7]) && tmp[7] != '_') {
-+				if (is_tracepoint) {
-+					trace_probe_log_set_index(i);
-+					trace_probe_log_err(tmp - argv[i],
-+							    RETVAL_ON_PROBE);
-+					return -EINVAL;
-+				}
-+				*is_return = true;
-+				break;
-+			}
- 		}
- 	}
-+
-+	*base = no_free_ptr(b);
-+	*filter = no_free_ptr(f);
-+	*nofilter = no_free_ptr(nf);
-+
- 	return 0;
- }
- 
-@@ -1250,6 +1353,8 @@ static int trace_fprobe_create_internal(int argc, const char *argv[],
- 	const char *event = NULL, *group = FPROBE_EVENT_SYSTEM;
- 	struct module *mod __free(module_put) = NULL;
- 	const char **new_argv __free(kfree) = NULL;
-+	char *nofilter __free(kfree) = NULL;
-+	char *filter __free(kfree) = NULL;
- 	char *symbol __free(kfree) = NULL;
- 	char *ebuf __free(kfree) = NULL;
- 	char *gbuf __free(kfree) = NULL;
-@@ -1280,7 +1385,8 @@ static int trace_fprobe_create_internal(int argc, const char *argv[],
- 	trace_probe_log_set_index(1);
- 
- 	/* a symbol(or tracepoint) must be specified */
--	ret = parse_symbol_and_return(argc, argv, &symbol, &is_return, is_tracepoint);
-+	ret = parse_fprobe_spec(argc, argv, is_tracepoint, &symbol, &is_return,
-+				&filter, &nofilter);
- 	if (ret < 0)
- 		return ret;
- 
-@@ -1296,6 +1402,15 @@ static int trace_fprobe_create_internal(int argc, const char *argv[],
- 	}
- 
- 	if (!event) {
-+		/*
-+		 * Event name rules:
-+		 * - For list/wildcard: require explicit [GROUP/]EVENT
-+		 * - For single literal: autogenerate symbol__entry/symbol__exit
-+		 */
-+		if (filter || nofilter || has_wildcard(symbol)) {
-+			trace_probe_log_err(0, NO_EVENT_NAME);
-+			return -EINVAL;
-+		}
- 		ebuf = kmalloc(MAX_EVENT_NAME_LEN, GFP_KERNEL);
- 		if (!ebuf)
- 			return -ENOMEM;
-@@ -1331,7 +1446,7 @@ static int trace_fprobe_create_internal(int argc, const char *argv[],
- 							NULL, NULL, NULL, sbuf);
- 		}
- 	}
--	if (!ctx->funcname)
-+	if (!ctx->funcname && !filter && !nofilter && !has_wildcard(symbol))
- 		ctx->funcname = symbol;
- 
- 	abuf = kmalloc(MAX_BTF_ARGS_LEN, GFP_KERNEL);
-@@ -1357,13 +1472,16 @@ static int trace_fprobe_create_internal(int argc, const char *argv[],
- 		return ret;
- 
- 	/* setup a probe */
--	tf = alloc_trace_fprobe(group, event, symbol, argc, is_return, is_tracepoint);
-+	tf = alloc_trace_fprobe(group, event, symbol, filter, nofilter, argc,
-+				is_return, is_tracepoint);
- 	if (IS_ERR(tf)) {
- 		ret = PTR_ERR(tf);
- 		/* This must return -ENOMEM, else there is a bug */
- 		WARN_ON_ONCE(ret != -ENOMEM);
- 		return ret;
- 	}
-+	filter = NULL;
-+	nofilter = NULL;
- 
- 	/* parse arguments */
- 	for (i = 0; i < argc; i++) {
-@@ -1451,8 +1569,9 @@ static int trace_fprobe_show(struct seq_file *m, struct dyn_event *ev)
- 	seq_printf(m, ":%s/%s", trace_probe_group_name(&tf->tp),
- 				trace_probe_name(&tf->tp));
- 
--	seq_printf(m, " %s%s", trace_fprobe_symbol(tf),
--			       trace_fprobe_is_return(tf) ? "%return" : "");
-+	seq_printf(m, " %s", trace_fprobe_symbol(tf));
-+	if (!trace_fprobe_is_tracepoint(tf) && trace_fprobe_is_return(tf))
-+		seq_puts(m, ":exit");
- 
- 	for (i = 0; i < tf->tp.nr_args; i++)
- 		seq_printf(m, " %s=%s", tf->tp.args[i].name, tf->tp.args[i].comm);
++ SYM            : Function name (or entry in a comma-separated list).
++                  - Entries prefixed with "!" are exclusions.
++                  - ":entry" suffix probes entry of given symbols (default).
++                  - ":exit" suffix probes exit of given symbols.
++                  - "%return" suffix probes exit of a single symbol.
++ PATTERN        : Function name pattern with wildcards (You can use "*" or "?").
+  FETCHARGS      : Arguments. Each probe can have up to 128 args.
+   ARG           : Fetch "ARG" function argument using BTF (only for function
+                   entry or tracepoint.) (\*1)
 -- 
 2.25.1
 
