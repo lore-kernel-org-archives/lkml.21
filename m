@@ -1,65 +1,146 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798807727;
-	b=Rt2YU9c/899R8TiPAg9pPa1ljav5koJ38uwAxoX3cBRia+bpuZgz4tteqsoQlei8BrfP
-	 Ceq3Areqdj2HUGMzA2V1GIm6Bi9xQz1IToRttRt9OO1WadJDM1JrbOm5vU88wZ5A174mO
-	 9fqDILYrJ0zoh2WAVaJA+PJhZzDljjvFxwvLRepSmFg23PkPcf/dk82AMIoQpQOWcB3dc
-	 OiQTFk7MYv7LVdq7s0xJYS7fHfJdFg+WTmvxzcHXVVunse+JjW63h6Qa/Z0g84/8BMlF/
-	 uLPTH76KhayUar5AYf3xCjsXIuDsRBK+ZZ8za3Y8AnkV+Bd5SobJRqc3eQtS6xNmn2A==
+	t=1798807842;
+	b=O16VrBfqeHwcWE0Vh6OZ02k9WIaMDpNCF8bUab5pfcZt1e5/cq/yvzMfTjLXEtMq5W+m
+	 9rMXcaRIhSVnl5UZl+tki8Ly91rT3c8NKIYyXIJ1BZ2b/PZ4K9VziLGE6CK7edG4CiwT0
+	 GWuVKGBW8ww1ObR10ubbQuKdXauHLTG64Ng8/xbg4QCIWPO+kSeeptvToJBxnzX/xNNTF
+	 SPUHm/k2cLzNbpImrTdCsXBYMSfBlErHan3o6nbTho+tMi39d7Pbi47X9WfEQBox62uOD
+	 RLYRmRhaPcTP54fpqPAx57pdtuNCaCR2o5lbEB8O5Mz+smaLvp0mFXir8qt+4XTI1kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798807727;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:In-Reply-To:References:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=x23fGRiurJRvMw+d/jO7WO3NOnqlAtvyvC9w47/LNdk=;
-	b=m7kacZZKEsFDCHHdPfg/DROOep4bLQh9ElsuyLivScDxUNeb8WrTeYE4SYEXAqDzue9W
-	 2ph0bpKgZpmlxbk7Ht6gFlmBQwoo2CIiFk0VAqZlwbrRBcckLyZEAPf6Q3xv1Ryq4hwAp
-	 jER4KzeErXR6im7KCIA1VOGMUDp8gbKba4bMDRCcMWvbrggPWUMhSztmpnIvJ8xwhwGOV
-	 0iJnSMwgTaAEz10Sl9oWLfhQ7phx6Eb66rrAsgWpQlMWfS0HJy0E88alHEW2w6Uo7ww5l
-	 iY1bweAvWdpsdovBDNu2xd5gDKscQo43NkpMO3YGr4w7XF3+OyBGLnER/3hjP1mYRIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798807842;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 Date:Message-ID:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=yGfXoRWUSU5VlJW6TWd6TY/HBv8uBuRyICOKFZ7HuwU=;
+	b=0mz5QqcI7VR6i/mXowspLObTnfVE5l5MgkR2hFQDQBduJMgYiWH5WRwHxVkiR26AnSlF
+	 MVleyC2HzdbefDe/Q/K9+zlFHZnGjbrTO7GOiNsuIkIR51Mu9Hro2rJ8SLIzpv7yDg18T
+	 9YKPKuMTTvOsVf2Ljh1UKvI8KcqRGgdgcexB/xPD5QehguqjUEgnJnd8OeBuBVFgx3B4f
+	 5BR0NCrFXyBmtKjnHZNmfoH6G27erx5gVz2NQoCbulKATQuaklwURlivMPGP2r9deeUPI
+	 oojIDvDrsIQkD3j+ii22c8nB5cF358FlljxBiJqAgJOd76EXGDXikYM7KP4YhNrul7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=WuIePJhY;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (unknown [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 054DA606A68E;
-	Fri,  1 Jan 2027 12:48:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 054DA606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ROb6nvQJ;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ud7wvH1j;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC742606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 12:50:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC742606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=WuIePJhY
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ROb6nvQJ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ud7wvH1j
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 701AmWgY3809445
+	for <linux-kernel@vger.kernel.org>; Fri, 1 Jan 2027 12:50:35 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:references:subject:to; s=qcppdkim1; bh=yGfXoRWUSU5Vl
+	JW6TWd6TY/HBv8uBuRyICOKFZ7HuwU=; b=ROb6nvQJt6p8PH5rOh/WmT2mk6Fhl
+	KDWQSfG+sdfALhbCeSRuKpDhYO4Szg4GHihZ5YWN4BZXCm3bjPHIEo3VTl0wRlCE
+	g4LYsMuL8b5UV7u9sD06buE1cZw0+OtwcjKig2bKsrV6qOtzDz9gpzKyElHp77fq
+	RTpsZm5qzBq0EgkEiuvFcAq5O3R8ptn4jkgkuYVfaKSuThUWt19iMXpAJYNP8TAM
+	TqM3oYTro72p4gvnqSIViN0qhTWw0nluyRjgXnVlsw0ro38PBqw5ITKiF3tclpid
+	I2+fRnF/YvYW+QSgBvsFNfec3vwVvl2sLeCf9X3gzIu2fsinEerjAVlPw==
+Received: from mail-yw1-f198.google.com (mail-yw1-f198.google.com [209.85.128.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jw9bxc7t1-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 12:50:35 +0000 (GMT)
+Received: by mail-yw1-f198.google.com with SMTP id 00721157ae682-8b922e41f4fso101069527b3.2
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 04:50:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=WuIePJhYuoJs1xCbmGb+f0l0SDJ+VLm/bh/6r+tKcw3OafixwapJzLc/5oGKQcTXcgELkBlQi+7HM
-	 WiZkiZ+dqu6zfQLUv40Dr8SC1mMVqSUCftQvu2kow8z+qb2gziYRGiqb0SU7KUHwWNvb8HtiTyCPHj
-	 d4KI9qaCfNx0OqOs=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app01-12001 (RichMail) with SMTP id 2ee16b37a099e19-7829a;
-	Fri, 01 Jan 2027 20:48:25 +0800 (CST)
-X-RM-TRANSID:2ee16b37a099e19-7829a
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from [198.18.0.60] (unknown[112.23.106.205])
-	by rmsmtp-syy-appsvr01-12001 (RichMail) with SMTP id 2ee16b37a098efb-efd9f;
-	Fri, 01 Jan 2027 20:48:25 +0800 (CST)
-X-RM-TRANSID:2ee16b37a098efb-efd9f
-From: Xia Yan <yanxia@cmss.chinamobile.com>
-To: bpf@vger.kernel.org, Quentin Monnet <qmo@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>
-Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, Shuah Khan <shuah@kernel.org>, "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, "Daniel T. Lee" <danieltimlee@gmail.com>, Gyutae Bae <gyutae.bae@navercorp.com>, Siwan Kim <siwan.kim@navercorp.com>, Tianyi Chen <hi@tychen.cc>, yana06070@163.com
-Subject: [PATCH bpf-next v2 4/4] selftests/bpf: Check TCX attach order with bpftool
-In-Reply-To: <20270101124817.822fd55ae1d04112.cover@cmss.chinamobile.com>
-References: <20270101124817.822fd55ae1d04112.cover@cmss.chinamobile.com>
-Date: Fri, 01 Jan 2027 20:48:26 +0800
-Message-ID: <20270101124826.822fd55ae1d04112.selftest@cmss.chinamobile.com>
-Content-Type: text/plain; charset="us-ascii"
+        d=oss.qualcomm.com; s=google; t=1798807835; x=1799412635; darn=vger.kernel.org;
+        h=message-id:date:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=yGfXoRWUSU5VlJW6TWd6TY/HBv8uBuRyICOKFZ7HuwU=;
+        b=Ud7wvH1jshA2TLeKz6hp0vPZmUz7isj4lbnUJoDIZ4sdCAQ/BRA78ecj1inrEN3kmt
+         oTOwzAYdpr1lQUIjS2s5r8YXsAt+58oZy70up0NUmYNj1yerwhdYwx5iIBSx9HqPVZh3
+         Gg0nKY203ogeHLWPNTPJl0ky7jOUFkKkwSSBugyLNZZuLxfCwhVk4PTtTLl0iep2kMjP
+         bradcpAIqO6qLo4qKKINniIqbIjpKQEZLncUpEkUtXF6888aUZY3R2vsA9oE969wf+Pi
+         RAOqfkUNy6+s9fmTQgx3UUG9g33YoNX5y/A6PyoTkB8JrnO+N1u9xJd7RmdoE6PLgS72
+         WkDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798807835; x=1799412635;
+        h=message-id:date:content-transfer-encoding:content-type:references
+         :in-reply-to:subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=yGfXoRWUSU5VlJW6TWd6TY/HBv8uBuRyICOKFZ7HuwU=;
+        b=OBSkYxT2PD2unL1we1HayjOSXp31HxwKJbUSJyV5bwezbmDjgtqkP9QX32vDPtYOGO
+         4YJjKPomEBGpwINSOy1kaP8xq3XXMxkvoABAYefItPvC98lNriOIOKzLYN4vX3Kpd9J2
+         3PVYB9Czjjxzp7KY3MAJJi9wVcZzB+yk2qS00EWCPnvhvr7PvTWrwfm3BfaXpNlhkfKh
+         eGQ+N6sJH7HqcPVqK7r+VvvYOakqLl7wiZMSJLyDp1rcTEo0/+5LxTwyN6WsIyHE2DAO
+         41KH5JWlyNutp7UghZb6ADR6EG4qPdwm4Ir3yYsjYM6Um6ffAFbNMnztd8T0/wsym480
+         25sw==
+X-Forwarded-Encrypted: i=1; AL+hErFepAgoSJITvfoCqXtGK5lq5BUkbucdj+ZPh0jx9XKbrkOXByEzTHqM382WaCExGsWi0E30rhKiKutt1+4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgEgnrlto1esE88ZF3j+xfA1Gn8GK0PrRuJhnbJh8V6FleIfsm
+	kBS/01CTGqyywG4KDzNDred8W751VQyp3pY91d6jYs06GXz09KNo2mX6uexNo6kdGfT1KQp9wkz
+	mLuv/LlQ8QMbzsbv2a2A1F8pGrWUAogrQMlwyFVwwbXb24YLvSsZaGAweO0f0uN3YlqLydu9Fm+
+	I=
+X-Gm-Gg: AZFdTZdDdQgaOiejIFDoXPR6cvwya1iYaxL07hBmK+0xSuDJc7W4PQ9zNpyDNVorFkY
+	Qb7Ou+HqNIaKgcNmrWpxbZOz8v0UeF5tqYYUt6lnFEoGzx4kIk/7xU+YVsawvJpDr/U2aWnL34f
+	GKLeZ5bjCyuzFzYuJLn59V9dowgC1MPfRhWY+rOLufkhZ4ds4KIAlAbIPEnd4vn/DMsSCTUGDEO
+	XsspphXjBK0L05GUKjLF2Q6zqzW/zw75yvyiC4m6zxbNLI75NkYnE9Q5WljLMiiQAP394z7HKSA
+	RL2w8TS1sp5WLGSj9UMx9vwBI7YlHHBObQFv22QIu9ry85gKruIoZGvL5SJOp3JrHfBHvV0b6/x
+	DUpiIkNwMXWYxYpdFSTwcVeMahr4jgxEfl/wqmIuiV87Lq0jJwH8A//bZaWVSw3TNsS06f67QAW
+	d71f9bTB8uk5CbtVBbI2myG0TSFPwyPghf4NtX7ubKhwYu3xu4mfPQbCWPXQ==
+X-Received: by 2002:a05:690c:7108:b0:8b9:49c6:d2f0 with SMTP id 00721157ae682-8b949c6e9e2mr61484867b3.64.1798807834820;
+        Fri, 01 Jan 2027 04:50:34 -0800 (PST)
+X-Received: by 2002:a05:690c:7108:b0:8b9:49c6:d2f0 with SMTP id 00721157ae682-8b949c6e9e2mr61484837b3.64.1798807834265;
+        Fri, 01 Jan 2027 04:50:34 -0800 (PST)
+Received: from [100.117.202.52] (108-208-224-205.lightspeed.gnbonc.sbcglobal.net. [108.208.224.205])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d9418392sm17302859d50.3.2027.01.01.04.50.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 04:50:33 -0800 (PST)
+From: Tyler Baker <tyler.baker@oss.qualcomm.com>
+To: Ramon Jesus Miranda <ramonjesusmiranda@gmail.com>, srini@kernel.org
+Cc: ekansh.gupta@oss.qualcomm.com, arnd@arndb.de, gregkh@linuxfoundation.org,
+        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] misc: fastrpc: do not use the DMA API after the channel is removed
+In-Reply-To: <20261224220647.289033-1-ramonjesusmiranda@gmail.com>
+References: <20261224220647.289033-1-ramonjesusmiranda@gmail.com>
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 7bit
+Date: Fri, 01 Jan 2027 07:50:27 -0500
+Message-ID: <179880782715.805945.1762672129112989336@oss.qualcomm.com>
+X-Proofpoint-GUID: VMywYAN9mTEePwzyESSMULGi6gY5TRxY
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDA1MSBTYWx0ZWRfXwTaZNIN177rO
+ LmpnhKHyzBPZX+LwmXKVk6r4T616pmMY1u56SE8nSio2bUXMdkB/kKD0nPkYVii195E1cF32dRk
+ Q/HgaIAu2ZbSY8TdVXcRAA7uTC/eixvoGpef2Y4VaKbAH05un1nlZpqQrXFuNfKzooHaxHa3jU4
+ cHi3lYHkNOv/d6A1/RYJ1zAbWs0gJEPxXeoOCw9Fi95PW0Jc4JU/2IGsJvZEaYnTfpfDPhTada0
+ 21WQ2cwieVxsaZJXbG0izlsJAanZHmSPxl1H0Wu95UkxxzhB7KCud95gihR7GC9405ZiI+PUV0i
+ 0Ih2Dy5p/8dayuQalrGxM6QAB1lmw7X/LtBRDipfzF5EwxocN178QdozhUdv+Squa7UUolzppxi
+ ifW1prcFrfCvdOuwbgU3s7woeIeiID00lMEjtQHn6BtRNrjLmPqP3KGCc3vkKc2yBuzZvMAN4BQ
+ oGapOkAiPtipCZCpDtg==
+X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDA1MSBTYWx0ZWRfX9L3Y5jjewNm5
+ +YPyQXCnRyVPmtVccxkugpWoKaBIcvlx35ROJiYllHyBLiA6+BTTlwWiZ+FArF+LITBV49u+Lta
+ qan5vmcv2gCclEZt3Pj95NksvJ3Y4Nk=
+X-Proofpoint-ORIG-GUID: VMywYAN9mTEePwzyESSMULGi6gY5TRxY
+X-Authority-Analysis: v=2.4 cv=e9qT2qp/ c=1 sm=1 tr=0 ts=6b37a11b cx=c_pps
+ a=g1v0Z557R90hA0UpD/5Yag==:117 a=PFxtTy0squD/fJwW5Be2sw==:17
+ a=SneaQWK73k8xkoA2:21 a=IkcTkHD0fZMA:10 a=YY_-XKmoFe4A:10 a=s4-Qcg_JpJYA:10
+ a=6gVrcd9FczAA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=_glEPmIy2e8OvE2BGh3C:22 a=EUspDBNiAAAA:8 a=JS8U3uj1XcDpNDs9vDYA:9
+ a=QEXdDO2ut3YA:10 a=MFSWADHSvvjO3QEy5MdX:22 a=NWVoK91CQySWRX1oVYDe:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2027-01-01_03,2026-12-30_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 suspectscore=0 spamscore=0 clxscore=1015 malwarescore=0
+ lowpriorityscore=0 impostorscore=0 phishscore=0 priorityscore=1501
+ bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2701010051
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,160 +149,16 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
 
-Given a TCX chain A B C, inserting P before C should give A B P C.
-Inserting P after A should give A P B C. Use bpf_prog_query()
-to check both orders on ingress and egress.
+On Thu, Dec 24, 2026 at 10:06:47PM +0000, Ramon Jesus Miranda wrote:
+> A fastrpc_user outlives the channel while its file is open. Its maps and
+> buffers are then released through session devices that
+> fastrpc_rpmsg_remove() has already removed and that have lost their
+> IOMMU
+> [...]
 
-On ingress, first try to insert P before C while C is loaded but
-not yet attached. Verify that the command fails, then attach C
-through a BPF link and retry with the same program ID.
+I tried this on a Maili MTP. Crashing the CDSP while fastrpc still holds
+buffers used to oops in fastrpc_buf_free every time, and with your patch
+the kernel survives it.
 
-Also try an empty string in place of "dev", a zero ID, an ID that
-would truncate to A's ID, and conflicting options. Check the chain
-and the JSON error on failure so a missing bpftool binary can't
-make a negative test pass.
-
-Signed-off-by: Xia Yan <yanxia@cmss.chinamobile.com>
----
- .../selftests/bpf/prog_tests/bpftool_tcx.c    | 128 ++++++++++++++++++
- 1 file changed, 128 insertions(+)
- create mode 100644 tools/testing/selftests/bpf/prog_tests/bpftool_tcx.c
-
-diff --git a/tools/testing/selftests/bpf/prog_tests/bpftool_tcx.c b/tools/testing/selftests/bpf/prog_tests/bpftool_tcx.c
-new file mode 100644
-index 000000000000..3f7018e22f27
---- /dev/null
-+++ b/tools/testing/selftests/bpf/prog_tests/bpftool_tcx.c
-@@ -0,0 +1,128 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+#include <test_progs.h>
-+#include "bpftool_helpers.h"
-+
-+#define LOOPBACK 1
-+
-+enum { A, B, C, P, NR_PROGS };
-+
-+static void check_attach(enum bpf_attach_type type, int prog_fd, char *cmd,
-+			 const char *error, const __u32 *expected, __u32 nr)
-+{
-+	__u32 ids[NR_PROGS], count = ARRAY_SIZE(ids);
-+	int err, ret, i;
-+
-+	if (error) {
-+		char output[256] = {};
-+
-+		ret = get_bpftool_command_output(cmd, output, sizeof(output));
-+		ASSERT_NEQ(ret, 0, cmd);
-+		ASSERT_HAS_SUBSTR(output, "\"error\"", cmd);
-+		ASSERT_HAS_SUBSTR(output, error, cmd);
-+	} else {
-+		ret = run_bpftool_command(cmd);
-+		ASSERT_OK(ret, cmd);
-+	}
-+
-+	err = bpf_prog_query(LOOPBACK, type, 0, NULL, ids, &count);
-+	if (ASSERT_OK(err, "prog_query") && ASSERT_EQ(count, nr, cmd)) {
-+		for (i = 0; i < count; i++)
-+			ASSERT_EQ(ids[i], expected[i], cmd);
-+	}
-+
-+	/* Also clean up if an invalid command unexpectedly succeeded. */
-+	if (!ret) {
-+		err = bpf_prog_detach2(prog_fd, LOOPBACK, type);
-+		ASSERT_OK(err, "detach_p");
-+	}
-+}
-+
-+static void test_tcx_attach(enum bpf_attach_type type, const char *name,
-+			    const int *fd, const __u32 *id)
-+{
-+	const __u32 before[] = { id[A], id[B], id[P], id[C] };
-+	const __u32 after[] = { id[A], id[P], id[B], id[C] };
-+	char attach[96], cmd[MAX_BPFTOOL_CMD_LEN];
-+	int link_fd, err;
-+
-+	err = bpf_prog_attach(fd[A], LOOPBACK, type, 0);
-+	if (!ASSERT_OK(err, "attach_a"))
-+		return;
-+	err = bpf_prog_attach(fd[B], LOOPBACK, type, 0);
-+	if (!ASSERT_OK(err, "attach_b"))
-+		goto detach_a;
-+
-+	snprintf(attach, sizeof(attach), "net attach %s id %u dev lo",
-+		 name, id[P]);
-+
-+	/* C is loaded but not yet on the chain. */
-+	if (type == BPF_TCX_INGRESS) {
-+		snprintf(cmd, sizeof(cmd), "-j %s before id %u", attach, id[C]);
-+		check_attach(type, fd[P], cmd, "attach failed", id, 2);
-+	}
-+
-+	/* Refer to C by program ID even though it is attached by link. */
-+	link_fd = bpf_link_create(fd[C], LOOPBACK, type, NULL);
-+	if (!ASSERT_OK_FD(link_fd, "link_c"))
-+		goto detach_b;
-+
-+	snprintf(cmd, sizeof(cmd), "%s before id %u", attach, id[C]);
-+	check_attach(type, fd[P], cmd, NULL, before, ARRAY_SIZE(before));
-+	snprintf(cmd, sizeof(cmd), "%s after id %u", attach, id[A]);
-+	check_attach(type, fd[P], cmd, NULL, after, ARRAY_SIZE(after));
-+
-+	/* Both directions use the same parser. */
-+	if (type == BPF_TCX_INGRESS) {
-+		snprintf(cmd, sizeof(cmd),
-+			 "-j net attach %s id %u '' lo prepend", name, id[P]);
-+		check_attach(type, fd[P], cmd, "expected 'dev'", id, 3);
-+
-+		snprintf(cmd, sizeof(cmd), "-j %s before id 0", attach);
-+		check_attach(type, fd[P], cmd, "invalid program ID", id, 3);
-+
-+		/* Truncating the ID to 32 bits would select A. */
-+		snprintf(cmd, sizeof(cmd), "-j %s after id %llu", attach,
-+			 (1ULL << 32) + id[A]);
-+		check_attach(type, fd[P], cmd, "invalid program ID", id, 3);
-+
-+		snprintf(cmd, sizeof(cmd), "-j %s prepend before id %u",
-+			 attach, id[C]);
-+		check_attach(type, fd[P], cmd, "unexpected argument", id, 3);
-+
-+		snprintf(cmd, sizeof(cmd), "-j %s before id %u prepend",
-+			 attach, id[C]);
-+		check_attach(type, fd[P], cmd, "unexpected argument", id, 3);
-+	}
-+
-+	close(link_fd);
-+detach_b:
-+	ASSERT_OK(bpf_prog_detach2(fd[B], LOOPBACK, type), "detach_b");
-+detach_a:
-+	ASSERT_OK(bpf_prog_detach2(fd[A], LOOPBACK, type), "detach_a");
-+}
-+
-+void test_ns_bpftool_tcx(void)
-+{
-+	const struct bpf_insn insns[] = {
-+		BPF_MOV64_IMM(BPF_REG_0, TCX_NEXT),
-+		BPF_EXIT_INSN(),
-+	};
-+	int fd[NR_PROGS], i;
-+	__u32 id[NR_PROGS];
-+
-+	for (i = 0; i < NR_PROGS; i++) {
-+		fd[i] = bpf_prog_load(BPF_PROG_TYPE_SCHED_CLS, NULL, "GPL",
-+				      insns, ARRAY_SIZE(insns), NULL);
-+		if (!ASSERT_OK_FD(fd[i], "prog_load"))
-+			goto out;
-+		id[i] = id_from_prog_fd(fd[i]);
-+	}
-+
-+	if (test__start_subtest("ingress"))
-+		test_tcx_attach(BPF_TCX_INGRESS, "tcx_ingress", fd, id);
-+	if (test__start_subtest("egress"))
-+		test_tcx_attach(BPF_TCX_EGRESS, "tcx_egress", fd, id);
-+out:
-+	while (i--)
-+		close(fd[i]);
-+}
-
-
+Tested-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
