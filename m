@@ -1,64 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=4.193.249.245
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798823906;
-	b=JlA59H7pAAs71mmDVJKQx1GUdzwIo+YwuQmT8Tw3Pl51WuqKsyIvg5bpxFYniy4W6X32
-	 /xwaIrJgHtpNWj3VVwQl2w4txV0n0vodRCkENjjJFw/Rv74SSXhvnO0Zvz2CaqwQajgwX
-	 FXmAIUvgHrS7WCRfGOc61lmZTrOpMjiKSgRCc9kO66zS/mhMpGJBgsv7byZJ/KgqGPOJh
-	 +/PY068Uinv6iRGUHJtMZ3ryk2bN4YrcflleoJRA9yIyXvNRXOnv6e1ckDXGMpAEjuW/F
-	 2E4Zn9EMqRcKU4IBofDzjfS5zgF2v42sDPH2QhLpctFqdMx1hyEwhVe5zlBoPwFMFtA==
+	t=1798823921;
+	b=frTCdeLCDemuhoNq3K0EdoH1FM9DcWk1Z8eg6IgrIBeRWCYQ6PxMJPf+gxWnURRauTcj
+	 bmGYITIEIM4+wiNKGPDNzoAnnTK6HsePJ6O+AmtTw4pGL3m87gSMOVidzASXr1DU1nJBZ
+	 JPzHarctcidm12bMk/1Xi5XCr9iFQdPhnskps9qcnXS6gqlPFhHCpDF7UCQoBITWavtgG
+	 vZHxFr7spjNdVjBGd65/dWoKnboE8lh9r4oVtbtcPe9yg6xdIGi8BriDOLk1e0fRBTfHY
+	 XJSPLGcBotOoAFi+BMKQ4U9CojsHhfZH90j3YcSKISRY9OaJDsHmwNi5IfrCOPeDJqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798823906;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798823921;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-CM-SenderInfo;
-	bh=fq5poSL1oCK2BIrZRNldq8wD6a7iGXbF8ug1GP35RwY=;
-	b=P+M4zZSaznzCeWba3Xn6aeKDfvtbkdi2coWgVpgDLSQQ6UeTZsLp4611ba3aED0kcM//
-	 HaFgNp+gU5BVHTVZ7BWwsZNCnwHltVUD07tK7pzut5B6YbCzuXu+nd2EoCAsAwJrDaBrS
-	 vZq58dPkHc4NiIYh5jgD4iKBzYGc2Vi2GvnpI0wv8pALzVEo2vNWr6HsHADuo4kIHRJqC
-	 TzRVE57SFq51gA51bNTWGYlsSIFvlkAzkcS40JKhucP72F1KPegRwznVY8Wicfaqa0eiQ
-	 9hlew4VcetumIX/86zn70mbb4VFTQV3J8p9wp6IEhog4kUg6pLvN3mKWTd2t+ocfzDA==
+	bh=rmLt0q+sV7R72w9BTnU/Xt0hK4KjkScuOTKdCTxed4Q=;
+	b=C4Q3B2lkEnammQrDSqvdwxbGfik2Di4qis+TIfnGTF+aqlU/PMVIJcD1xsWu8Nr3w5Lf
+	 VNWLFs7enbPKhKOY4rG9hrUaIGhls8Bb5qjbEmvQzeNXS6WnhvSWY7QPh+RzdjPDbeaxK
+	 GQKgOXduxNcHygOVFjbBGSqek7fRXTuvWrm1yHqAR/O+ceL/Mf6pff8ZOs8gCZ7cWqOXB
+	 3U/cNasq0GVOnMcK8yrPe1NQHLVbotRF1IZs9HZVyim62JYltvWOqMwXw1Z75mZ9IoW6r
+	 KB7A+MruUyV+Sv0RA9UbzcBqUn/b/AhAFf23O4DDfUrVCwyLoKDYcrl887P1D2z45Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mails.tsinghua.edu.cn;
 	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=C8eU35LX;
-	arc=none smtp.remote-ip=4.193.249.245
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [4.193.249.245])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2A231606A31F;
-	Fri,  1 Jan 2027 17:18:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A231606A31F
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=MLhDyLF6;
+	arc=none smtp.remote-ip=162.243.161.220
+Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2448F606A31F;
+	Fri,  1 Jan 2027 17:18:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2448F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=C8eU35LX
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=MLhDyLF6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
 	Date:Message-ID:MIME-Version:Content-Type:
-	Content-Transfer-Encoding; bh=fq5poSL1oCK2BIrZRNldq8wD6a7iGXbF8u
-	g1GP35RwY=; b=C8eU35LXj2wUodKEqhy8y7O2Jj/IDU54+Rr1J80ouieUy0//uR
-	ODuFvJxCbhhsY+KG0NLUHNGMPpMKtJBqqgaJIfqvNv58qX4QRGXtOGHBN1kDXiKe
-	MpS/sWZt4TB6A7oS804cJVHQABR5iA1Np8wDwd7yVv/yNcXo6cLrAkZlA=
+	Content-Transfer-Encoding; bh=rmLt0q+sV7R72w9BTnU/Xt0hK4KjkScuOT
+	KdCTxed4Q=; b=MLhDyLF6n8ldqlIzbmhPy063GOiwHMO+G11Gx784PtQgxk03SM
+	RK8Ce+QnJh0tNk4fzzUD4HnQWQ9LPpJ3SOhrVil7CpaMnNPNuwHeVN6gB5qiqLrc
+	eMreM/kV7pHSXwoooMGfOUl0X0BVuvn/WmXulYj2bLCw/CsffSTLwT2CY=
 Received: from localhost.localdomain (unknown [59.66.217.214])
-	by web1 (Coremail) with UTF8SMTPA id yAQGZQA3vbjV3zdrW6FkAA--.62815S2;
-	Sat, 02 Jan 2027 01:18:13 +0800 (CST)
+	by web2 (Coremail) with UTF8SMTPA id yQQGZQBnxbrn3zdrbV81AA--.14859S2;
+	Sat, 02 Jan 2027 01:18:32 +0800 (CST)
 From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
-To: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Sergey Ryazanov <ryazanov.s.a@gmail.com>,
+To: Saeed Mahameed <saeedm@nvidia.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Mark Bloch <mbloch@nvidia.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>
-Cc: Liu Haijun <haijun.liu@mediatek.com>,
-	Ricardo Martinez <ricardo.martinez@linux.intel.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jinjian Song <jinjian.song@fibocom.com>,
+Cc: Moshe Shemesh <moshe@nvidia.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
 	netdev@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [BUG] net: wwan: t7xx: device_lock deadlock between RGU reset and removal (!CONFIG_ACPI)
-Date: Sat,  2 Jan 2027 01:18:09 +0800
-Message-ID: <20270101171809.14432-1-wang-p23@mails.tsinghua.edu.cn>
+Subject: [BUG] net/mlx5e: devl_lock deadlock between priv->wq health works and channel teardown
+Date: Sat,  2 Jan 2027 01:18:26 +0800
+Message-ID: <20270101171826.14495-1-wang-p23@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -71,80 +73,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yAQGZQA3vbjV3zdrW6FkAA--.62815S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxGF4fXFW8GryxArW3Xr13Jwb_yoW5GFy3pr
-	WftFy3tr18Xr1UWr4UZw48CFykWr40kFWUXry0gr1rC395AayIqFy09F48JFyUAas7J3yU
-	XFyftr1rZF4qkaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBGb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+X-CM-TRANSID:yQQGZQBnxbrn3zdrbV81AA--.14859S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxuryrJF18WF18CFWkAFWrKrg_yoW5WrWDpF
+	W3Xr9rGry8JFyFqFnrXrs5AFZrtw4rJa1UXF1fKrn3Awn8Ar1vvrn5tasaqFW5ur9Fg3yq
+	vwnYqFyvq3yDAaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBKb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
 	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
 	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I
-	8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
-	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_Jr
-	ylYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxG
-	rwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_Gw
-	CF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j
-	6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64
-	vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_
-	Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0x
-	vEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07br385UUUUU=
-X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAQATCWs204CXHwAAsd
+	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r
+	17McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r
+	4l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWU
+	JVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r4a6rW5MIIYrxkI7V
+	AKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26F4j
+	6r4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIx
+	AIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU5t-PUUUUUU=
+	=
+X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAQQTCWs204CXMQAAs3
 
 Hi maintainers,
 
-A static concurrency/deadlock analysis tool flagged a potential deadlock
-in drivers/net/wwan/t7xx/ when CONFIG_ACPI is disabled (inspected on
-mainline commit ec4bfec84a86), which we confirmed by manual inspection
-and reproduced in QEMU with CONFIG_ACPI=n. Because a complete fix touches
-reset serialization, sysfs error reporting, PCI state save/restore, and
-ACPI vs non-ACPI behavior, we are reporting the issue first for your
-design feedback.
+A static concurrency/deadlock analysis tool flagged an AB-BA deadlock in
+drivers/net/ethernet/mellanox/mlx5/core/ (inspected on mainline commit
+ec4bfec84a86), which we confirmed by manual inspection and reproduced in
+a controlled QEMU setup. Because decoupling all six health work items
+from devl_lock spans multiple queue/reporter paths and recovery
+semantics, we would appreciate your advice on the design of a fix.
 
 Root Cause & Locking Cycle
 --------------------------
-Since commit d785ed945de6 ("net: wwan: t7xx: PCIe reset rescan"), PCI
-unbind holds device_lock(&pdev->dev) while invoking t7xx_pci_remove(),
-which frees the RGU IRQ via free_irq() and waits in __synchronize_irq()
-for the threaded handler t7xx_rgu_isr_thread() to exit.
+Since commit c90005b5f75c ("devlink: Hold the instance lock in health
+callbacks"), manual devlink health recovery
+(devlink_nl_health_reporter_recover_doit() ->
+mlx5e_{tx,rx}_reporter_recover() -> mlx5e_health_recover_channels() ->
+mlx5e_safe_reopen_channels()) holds the mlx5e devlink instance lock
+across channel deactivation and queue closure, synchronously waiting via
+cancel_work_sync() on six work items queued on single-threaded priv->wq:
+  - priv->tx_timeout_work
+  - sq->recover_work
+  - ptpsq->report_unhealthy_work
+  - rq->recover_work
+  - rq->rx_timeout_work
+  - c->icosq.recover_work
 
-When CONFIG_ACPI is disabled, t7xx_rgu_isr_thread() calls
-t7xx_reset_device() -> t7xx_acpi_reset() -> pci_reset_function(), which
-attempts to acquire the same device_lock(&pdev->dev) (and the upstream
-bridge device lock when a bus reset is selected):
+Concurrently, those six work items execute on priv->wq and call
+mlx5e_health_report() -> devlink_health_report(). Because
+mlx5_tx_reporter_ops and mlx5_rx_reporter_ops provide .dump and .recover
+callbacks, auto_dump and auto_recover are enabled by default, so
+devlink_health_report() acquires the same devlink instance lock:
 
-  PCI unbind [holds device_lock(&pdev->dev)]
-    -> t7xx_pci_remove()
-      -> free_irq() -> __synchronize_irq() [waits for RGU IRQ thread]
+  devlink_nl_health_reporter_recover_doit() [holds devl_lock]
+    -> mlx5e_safe_reopen_channels()
+      -> mlx5e_deactivate_priv_channels() / queue close
+        -> cancel_work_sync(...) [waits on priv->wq]
 
-  t7xx_rgu_isr_thread() [threaded IRQ]
-    -> t7xx_reset_device()
-      -> t7xx_acpi_reset() [!CONFIG_ACPI]
-        -> pci_reset_function(t7xx_dev->pdev)
-          -> device_lock(&pdev->dev) [blocks]
+  health work on priv->wq (e.g. mlx5e_tx_timeout_work())
+    -> mlx5e_health_report()
+      -> devlink_health_report()
+        -> devl_lock() [blocks]
 
-Similarly, a concurrent reset initiated through the t7xx_mode sysfs
-attribute can block sysfs_remove_group() during t7xx_pci_remove() while
-waiting on device_lock(&pdev->dev).
+Controlled QEMU Observation
+---------------------------
+In a 5-vCPU x86_64 SMP QEMU VM (CONFIG_PROVE_LOCKING=y) on ec4bfec84a86,
+an out-of-tree module registered a port TX reporter, held devl_lock(),
+queued mlx5e_tx_timeout_work() on priv->wq, waited 60 ms, and called
+mlx5e_deactivate_priv_channels(). Lockdep reported the circular locking
+dependency between devl_lock and priv->wq work completion, and both
+tasks blocked across our 4.5s watchdog window.
 
-Controlled QEMU Observation & Scope Limits
-------------------------------------------
-An out-of-tree module reproduced the deadlock in a 5-vCPU x86_64 SMP
-QEMU VM built with CONFIG_ACPI=n (CONFIG_PROVE_LOCKING=y) on
-ec4bfec84a86 by simulating a PCI device, selecting PLDR, holding
-device_lock(&pdev->dev), waking t7xx_rgu_isr_thread(), waiting 80 ms,
-and calling free_irq(). The test thread simulating removal blocked in
-__synchronize_irq() while t7xx_rgu_isr_thread() blocked in
-pci_reset_function() across our 4.5s watchdog window.
-
-The test covered only the RGU path with CONFIG_ACPI=n. We did not
-exercise sysfs reset or a full PCI unbind, run kernel selftests, or
-test on physical MediaTek T7xx modem hardware.
+We exercised only the TX timeout work in QEMU. We checked the other
+five work items by inspection. We did not run kernel selftests or
+test on physical Mellanox ConnectX hardware.
 
 Design Question
 ---------------
-How would the maintainers prefer to divide reset serialization, aborting
-in-flight resets on removal/shutdown, and PCI state save/restore between
-the CONFIG_ACPI=y and CONFIG_ACPI=n paths?
+How would the maintainers prefer to break the devl_lock dependency
+between priv->wq health reporting and channel teardown (e.g., offloading
+devlink_health_report() off priv->wq, or restructuring health recovery
+locking around channel reopen)?
 
 Best regards,
 Pei Wang
