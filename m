@@ -1,97 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798827487;
-	b=i9+Y3pGvZKAxHhr3ahDWqktoQ2bOSs8jB0ZlHtx3XvOayk8AJNvuAZXDPXI2qhB7Gweo
-	 Ua/Svfhy/ytof88PWf5J//Q73cjxJ//9CtFDMAIXDzJtoCz0ISAH2htxvLNYBNu/6zjc9
-	 p4p2x+ma8vac4x0z4gpkgu9C0YOwuWiIr1pcIenMHm7/cq1rzHXM+uTrz9NE8HhNuXgBT
-	 2vmm/yf2lBwOmlbCbNDr2F4+Xg+VI4ovewynXK69V29yb8IlSmzd5fHWp86axLVuVbIvy
-	 Go96jNnhasaao4SQ/UZsAdnr7tc8gTpglIEHGElUtjRbYEc6hLx4h/uPWnYSWQD8CzQ==
+	t=1798827535;
+	b=22AGBcWejeR22G61/hWbNRGhkUzCOFNIryGc8iOwzLI57GaA/RXhHp7BdSHxych+29zb
+	 nKyaAhrugJY2uTVpNNH5NHB+LpWAT/zT92hi1xDa9NVBk8uacsh8VWWvEu/JF8KbKDz42
+	 Se1nLtpqp1+ns0ZtRmdby0QJnM95FVLQ9b/KxNacloxArYXXtwr1kIy89Ad0U6mb40ijT
+	 b+byZcSuvXIo9kNoL6ZJcEWcfCn5udyptLZ1cXJ4P61qJLvCguEuZR/5w60X/9fuv/AIi
+	 DI4KwGcq3Gw5WJdwWUKXMj0hOQYEyRBswvFCdVoWyRnDlnkTusmhnV2C8MKG8dy88xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798827487;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=lB0jN/B113r9EovEcf43NdJws12fwJ8WnAeSVo+3rKg=;
-	b=U0lmC0p2kJhsTKLGnjlZuqt7HIOHbh5JPbt4/FsVnNa1mU2v4Zy20uYgdI32e25ZFUYG
-	 +VIu/4qJ5uoGSenPbQ/10GalIkPu9XucKaaiM3b4Nd4v1u4wFSsww+xnXXputUz2PgPpd
-	 MwqcSHoHWUkXKipqOAN+wFM4z0Xdx/34G28cooi4+Z/MumpmiOOi6mGCgOy/Ckyy2/QLv
-	 wzagGf46YIt3FloNK020/nt0TG9Q6U1Mbsgs7Nn0aw0lenXbFgPcUkzSiNnZscTXUm+GN
-	 Yulfle3vLf6yz6UU5QPp5M3+aBAvMiareHrPfYqTIS6oZh//0fbUcAtxI6CtA4Qejiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798827535;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=W5xGXgQxNZ79BAvXk0sHPxmHKNxWtYKEpmhd2zW0DSM=;
+	b=1dIY0Q76IUzPDh4avXN6vXOHwbVFfCesQFfG7uNt0KWoBHzyBYlf5AYxxShWWmMHTSF/
+	 JOpiKuBPvT6cqhDxfq3bBGIfXp/6kOmjJool6oIJrZIIsCmYRvFQ5El3hW/yNoFxy9X8Z
+	 P57HxBpqEJJrAj7gYPPg/+XbOWubsKGPVpM7QJPlAJGwpmIIShEockrPz3n6cGCLwTxDy
+	 FHNSapAMGS5Ezrj0W9USnxRTSERbbEaAH+eN4VW8hi5GGpcd/NvqhuAThngFz/680TCkO
+	 PwNjuaby74FhlI4ZLG1WBtHtR3wR9vJm9aJppDEsTjl+oSGV225OKJ1r8ktuxcAhUMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="KhIueka/";
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K5mQGoAF;
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D49AB606A698
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 18:18:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D49AB606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11575606A698
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 18:18:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11575606A698
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KhIueka/
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bf379eea15so30164575e9.2
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 10:18:04 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=K5mQGoAF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798827483; x=1799432283; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lB0jN/B113r9EovEcf43NdJws12fwJ8WnAeSVo+3rKg=;
-        b=KhIueka/3Qcav56Zy+xsNNTY99dDsI1KNccfA0GZ+ZHss+tTmX5B2g0sr77LbKQHlZ
-         +YofHCxUlNGA9IEMgEJb6A1bWTfJHsUIb3jBg49lWZH5Jpp/Grw9IQO6M3bqt4YmgTfe
-         vt4JUHxGzMENlzXwoJYJh4Fz7fer2kmzR5zMTcYuY4TJEgt0J0X/rV7m4ywWLhi5zJk+
-         D7bX4yYVzB90S5O5L+IXrBKJ3i4Q8+9p1XGMHZtAwBEyUD10C5skca0WQ4DYQPEViKyQ
-         QAw2IusB4JyoXwl9EU8RUnck9JnLru/2p6RiNIExcvwZrzrf+sMobbM+c9i0OSRvIvm1
-         Pzig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798827483; x=1799432283;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lB0jN/B113r9EovEcf43NdJws12fwJ8WnAeSVo+3rKg=;
-        b=LD1ss7bWh9VQTb5uLkIhciOrg/i4QiabVjnM1Qx3DCzQXXNJW56ZO5W7fvcoMBHN3A
-         t3HAnWqqMii8ZXyozekDURaP63ZsIUdxN9VqGfRBOIHUakNUVlYWMKiaZoMEC+kR5OlR
-         2R1RliHM3JuYWqHYPRmtIzfGoxvldjvTAvM104y5palj6qX8++jmDaJ3iwYBsfVJVeA5
-         o6RdVyVSwqT+z01tVhd79+tt0j7d/Q2x53CL2VrsMvv+bsfMqV2KRP6d4YeIbzqLXMcj
-         iDsmv81colFPiuD0TErP8jg1JNnU4DSoYVKf3UF+ZAWHBDK37IJoRFfucQ+OZYS5O06H
-         dtQQ==
-X-Forwarded-Encrypted: i=1; AL+hErEH+KLXMgrfNd0XkP5K7XXvbp8/7JFEZZR+vjgXUAQx3VdyO33qQ454Clqd7Wmx5TEOUPDnA9rvxKv1HbI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFGFWow7grd1t7XhYxZaY42rd55f4ekMLtGi4hUZ5OETqLQgw/U
-	Ct/t8TeGzdRG1HBXa8aunScFx//RQhvmvbeWyptGDDrAk00pwv5FYPsv
-X-Gm-Gg: AZFdTZeHzt+tUpwrL117nRiSyQZ4XPIMFyU+Vt0787pkI6ZjiOaTnT/hEj5yKN6xz87
-	yP8T8/jBdB4DwpKiE8xiECJk6gZgQerSRSQzGjGNrp+66iY1Zicr8V/v5Jn1lLdCpNlXpjQxU+V
-	Q0j2guT4rcxH250R9p+uSgQTroZ7jPlxQlO9+5r40DmccZnIP4/BxOe9O+aL/kW3bWr5Vt7O8ey
-	llrW8Ho4CYk86wckun1avEdrwsE03ex5IicsjGyj9f7KTGqMYlablVDx7z3amyB6bL/zLAOwfCa
-	wYcc3uEbHYzvV2EJ4HwV3LJeW/mFPwBT6rh5np6jTY83V71IEB3Sr/VsldP4aHRrC8n5Mxr2l+v
-	0bsPVP77vhCQnbngemG1PnfjhBxouQPP7KtCqzIXvVpAfPu36J9xEqZSGc7FpPwOqsfgCNyagZ4
-	iJzdHTHRneac2tqFnIw/GlMaOILwnNeyehB2lbO8n6ZCtLWGfFBrEZDxwRCC0SunMICpAtnFdUL
-	qciGoj/K0B4ffW8OSHCa3LefSFfHdX2WMj2XjFiVNC73MFIt7BdBmUDGSZpwPaE9vDl/L6oIeS4
-	o8CfyHNHBq1mk7xWnMR0mjnC2Khx2KqCSSwhuPKLk3fnrwNBl3uyB1cBRJHz3nQ=
-X-Received: by 2002:a05:600c:c107:b0:4bd:c0ee:2035 with SMTP id 5b1f17b1804b1-4bdcf8bdd54mr391546795e9.30.1798827483196;
-        Fri, 01 Jan 2027 10:18:03 -0800 (PST)
-Received: from ADRIAN-PC.lan ([171.22.87.31])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb7f9889fsm845248955e9.1.2027.01.01.10.18.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 10:18:02 -0800 (PST)
-From: =?UTF-8?q?Adri=C3=A1n=20Garc=C3=ADa=20Casado?= <adriangarciacasado42@gmail.com>
-To: agruenba@redhat.com
-Cc: gfs2@lists.linux.dev,
-	cucdylandeng@gmail.com,
-	aisec@cuc.edu.cn,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Adri=C3=A1n=20Garc=C3=ADa=20Casado?= <adriangarciacasado42@gmail.com>
-Subject: [PATCH] gfs2: check buffer status after waiting in gfs2_meta_ra()
-Date: Fri,  1 Jan 2027 19:17:55 +0100
-Message-ID: <20270101181755.515322-1-adriangarciacasado42@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261224080916.3325498-1-cucdylandeng@gmail.com>
-References: <20261224080916.3325498-1-cucdylandeng@gmail.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798827534; x=1830363534;
+  h=date:from:to:cc:subject:message-id;
+  bh=W5xGXgQxNZ79BAvXk0sHPxmHKNxWtYKEpmhd2zW0DSM=;
+  b=K5mQGoAFhU7Mu/i72Dj0aIqpwOCgkwICB1Kd8HnwtWWXEOogDWnHNMNS
+   7gLve+wGlT248yNUrBX7W6kSeyDVFlt4p64UDBDVBn3sYQ2lelLJkeFbc
+   aeS9nqlGx5R0Se6VkBQpbWpXzWdGGKmcEq+6JHUwJBUCOGsKzFppAOQ5A
+   yTRo4AMfKjhtmIxYpQu7rUc4YzMy054UIDwf2rpJL/kGmWonhWHUl08tj
+   GW53mfrWu4RA2drOO8tlKZ0XbIljWcWwWT9dAZ9o+39YfGOttzhfrB1eQ
+   eVQu8YJt8SVrFpxPnCtW/yYogATpKoFk/vGkMWNpWiXmkXUmzvYEzPH8E
+   Q==;
+X-CSE-ConnectionGUID: J65QNoxySQuYLW0X+jXnRw==
+X-CSE-MsgGUID: 3Ixb2vH+SEKdvaFxRMj5pQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7685193"
+X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
+   d="scan'208";a="7685193"
+Received: from orviesa001.jf.intel.com ([10.64.159.141])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 10:18:53 -0800
+X-CSE-ConnectionGUID: 6oMLM1e8R2yQinWDyJml9g==
+X-CSE-MsgGUID: PTs/SwaHREOIpyyoAY111w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
+   d="scan'208";a="21408640"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by orviesa001.jf.intel.com with ESMTP; 01 Jan 2027 10:18:51 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjhDF-00000000103-2GfT;
+	Fri, 01 Jan 2027 18:18:49 +0000
+Date: Fri, 01 Jan 2027 19:17:53 +0100
+From: kernel test robot <lkp@intel.com>
+To: Petr Pavlu <petr.pavlu@suse.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Aaron Tomlin <atomlin@atomlin.com>
+Subject: kernel/module/dups.c:70:1-20: kmod_dup_request_lookup()
+ asserts &kmod_dup_mutex is held but lacks __must_hold(&kmod_dup_mutex) or
+ __must_hold_shared(&kmod_dup_mutex)
+Message-ID: <20270101191505.r1xaXWZj-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,118 +81,43 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-gfs2_meta_ra() waits for the first buffer in the extent via
-wait_on_buffer(first_bh) and returns it unconditionally without
-checking whether the read succeeded or whether the filesystem has
-been withdrawn.
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
+commit: 5eecb11b543f9f417bcf0dea239ff99c6af65dbd module/dups: Fix use-after-free in kmod_dup_req lifetime handling
+date:   5 months ago
+config: hexagon-randconfig-r2105-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101191505.r1xaXWZj-lkp@intel.com/config)
+compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 98b2966e5ed3f91141d9dae4ebde87cb32d12a89)
 
-After a failed read I/O (such as reading past end of device on a
-loop device), callers receive a non-uptodate buffer_head containing
-stale or uninitialized data. In gfs2_quota_init(), this leads to
-mark_buffer_dirty() being called on a non-uptodate buffer (triggering
-WARN_ON_ONCE(!buffer_uptodate(bh)) in fs/buffer.c) and stale quota
-entries triggering the !qd->qd_change assertion in gfs2_qd_dispose().
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 5eecb11b543f ("module/dups: Fix use-after-free in kmod_dup_req lifetime handling")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101191505.r1xaXWZj-lkp@intel.com/
 
-Check gfs2_withdrawn(sdp) before reading and replace
-wait_on_buffer(first_bh) with gfs2_meta_wait(sdp, first_bh),
-matching gfs2_meta_read()'s error handling (calling gfs2_io_error_bh()
-only when a transaction is active and TR_TOUCHED). On failure, drop
-the buffer reference with brelse() and return NULL.
+cocci warnings: (new ones prefixed by >>)
+>> kernel/module/dups.c:70:1-20: kmod_dup_request_lookup() asserts &kmod_dup_mutex is held but lacks __must_hold(&kmod_dup_mutex) or __must_hold_shared(&kmod_dup_mutex)
 
-gfs2_quota_init() already sets error = -EIO and checks if (!bh).
-Update the other two callers to handle a NULL return properly:
-- gfs2_dir_read_data(): set error = -EIO and jump to fail to avoid
-  dereferencing a NULL bh in gfs2_metatype_check().
-- gfs2_replay_read_block(): return -EIO when !*bh (and return 0
-  otherwise); all callers already propagate non-zero errors.
+vim +70 kernel/module/dups.c
 
-Reported-by: Yifan Deng <cucdylandeng@gmail.com>
-Closes: https://lore.kernel.org/gfs2/20261224080916.3325498-1-cucdylandeng@gmail.com/
-Signed-off-by: Adrián García Casado <adriangarciacasado42@gmail.com>
----
-Notes:
-- Build-tested with W=1 on x86_64 defconfig (CONFIG_GFS2_FS=m); no new
-  warnings in meta_io.o, dir.o or recovery.o.
-- scripts/checkpatch.pl --strict reports 0 errors, 0 warnings, 0 checks.
-- C=1 (sparse) was skipped by scripts/checker-valid.sh because Debian
-  13's sparse 0.6.4-5 lacks support for __typeof_unqual__.
-- Not runtime-tested against the syzkaller/loop0 reproducer.
+    65	
+    66	static struct kmod_dup_req *kmod_dup_request_lookup(char *module_name)
+    67	{
+    68		struct kmod_dup_req *kmod_req;
+    69	
+  > 70		lockdep_assert_held(&kmod_dup_mutex);
+    71	
+    72		list_for_each_entry(kmod_req, &dup_kmod_reqs, list) {
+    73			if (strlen(kmod_req->name) == strlen(module_name) &&
+    74			    !memcmp(kmod_req->name, module_name, strlen(module_name))) {
+    75				return kmod_req;
+    76	                }
+    77	        }
+    78	
+    79		return NULL;
+    80	}
+    81	
 
- fs/gfs2/dir.c      |  4 ++++
- fs/gfs2/meta_io.c  | 10 ++++++++--
- fs/gfs2/recovery.c |  4 +++-
- 3 files changed, 15 insertions(+), 3 deletions(-)
-
-diff --git a/fs/gfs2/dir.c b/fs/gfs2/dir.c
-index 89a52b07a..553b33dcc 100644
---- a/fs/gfs2/dir.c
-+++ b/fs/gfs2/dir.c
-@@ -305,6 +305,10 @@ static int gfs2_dir_read_data(struct gfs2_inode *ip, __be64 *buf,
- 				goto fail;
- 			BUG_ON(extlen < 1);
- 			bh = gfs2_meta_ra(gl, dblock, extlen);
-+			if (!bh) {
-+				error = -EIO;
-+				goto fail;
-+			}
- 		} else {
- 			error = gfs2_meta_read(gl, dblock, DIO_WAIT, 0, &bh);
- 			if (error)
-diff --git a/fs/gfs2/meta_io.c b/fs/gfs2/meta_io.c
-index 63591a4be..faa6a2d13 100644
---- a/fs/gfs2/meta_io.c
-+++ b/fs/gfs2/meta_io.c
-@@ -473,7 +473,7 @@ int gfs2_meta_buffer(struct gfs2_inode *ip, u32 mtype, u64 num,
-  * @dblock: the starting disk block
-  * @extlen: the number of blocks in the extent
-  *
-- * returns: the first buffer in the extent
-+ * returns: the first buffer in the extent, or NULL on error
-  */
- 
- struct buffer_head *gfs2_meta_ra(struct gfs2_glock *gl, u64 dblock, u32 extlen)
-@@ -485,6 +485,9 @@ struct buffer_head *gfs2_meta_ra(struct gfs2_glock *gl, u64 dblock, u32 extlen)
- 
- 	BUG_ON(!extlen);
- 
-+	if (gfs2_withdrawn(sdp))
-+		return NULL;
-+
- 	if (max_ra < 1)
- 		max_ra = 1;
- 	if (extlen > max_ra)
-@@ -510,7 +513,10 @@ struct buffer_head *gfs2_meta_ra(struct gfs2_glock *gl, u64 dblock, u32 extlen)
- 			goto out;
- 	}
- 
--	wait_on_buffer(first_bh);
-+	if (unlikely(gfs2_meta_wait(sdp, first_bh))) {
-+		brelse(first_bh);
-+		return NULL;
-+	}
- out:
- 	return first_bh;
- }
-diff --git a/fs/gfs2/recovery.c b/fs/gfs2/recovery.c
-index 84db5bb7d..e9bba4b7f 100644
---- a/fs/gfs2/recovery.c
-+++ b/fs/gfs2/recovery.c
-@@ -49,8 +49,10 @@ int gfs2_replay_read_block(struct gfs2_jdesc *jd, unsigned int blk,
- 	}
- 
- 	*bh = gfs2_meta_ra(gl, dblock, extlen);
-+	if (!*bh)
-+		return -EIO;
- 
--	return error;
-+	return 0;
- }
- 
- int gfs2_revoke_add(struct gfs2_jdesc *jd, u64 blkno, unsigned int where)
 -- 
-2.47.3
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
