@@ -1,91 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798763166;
-	b=ox0u+y3PBMWQVAOJAY0nIGYsfJ4od7VgfK9yw7SMUqG4sfMSIfuKTiQ6vrCBgjJypwHj
-	 Z9xTDCkuctBFjlvcdv2H+bYYe+czaNeMLKX+crDG4jUmxKG1h6UqY6Uf6hdo+I0OBKRLH
-	 4othaE7sE4Lnkffis0EB/RS+MybrYpE72Qo0DbzH/C0JMveZB1eif2XQOO7CxQoEXQuIW
-	 EZykVBxVIvonqXYUlrYBVl+jFdkw1znF4AqsSrcASarhrAuFfwETeUyhkZPL1biSZccp8
-	 QuZuJxGnNCASFJo25VNFvqmFWDrbOv5PUFXh4lt9Rsk7FIzpQZaM0jAijVzH7qCtfTw==
+	t=1798763359;
+	b=rI5RbvONr8s7kMN9gz3tdB9H83xB2gIhgTI0UNAtVh8yr2UKL0D3MZBxvt5blujRvOhR
+	 EQIyU0LR/HTNL9HaSL9VCfaId7KbKHJBWFyAvEXUOi8PlrG5th+3yf5YSU6Fs+hPxv/HQ
+	 ieiS8QQG1swBXecpjWnXvrZPy+SKU/+H37FQ95WDT/teOgwcTU1nxA6AZ6d5duRJxtrkD
+	 BB2ZXxSqwGqRus61A9N6aFf5Em36elKat1avbut5ixfYlSsQmdnO4RTg4zA8kUseAfOai
+	 qWoAeYQe57rEHAx/40LpkdiJaJ0EDUwgHiS5pSLjtI/1j/Xkqr1ipdvngeZB7uHr/pA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798763166;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798763359;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=tt9IefM4tIyt0rYzfETf6dSET06kpBL+hK0Y7ldd6uo=;
-	b=qmqQ+P3/rp8fk49RHOpOFI48z844KIbwtbWAKLt1McwtMazLMz17OaRGF0KV77VDO9/c
-	 oQFg2Bl7EQClr8/5tJbOAezYTlGdGm3+0dSQwwlxhZxacl65ED5LqMGRonbM/+X4ymKdS
-	 y+n+xi/spwopifUDhxkEZziYAwOLIGJsfqpiT7fDgU0nKR1gmflLvxkCQp7E/a5WJrWdo
-	 4OY28OkZJzx5XcyMzvspJMHkbxkDq6f0RFj4m3zLpxCe/IlCLccPkdFhyP+5qtqLGLMe5
-	 LodDijyAWQo0k1rcs26UOYFMhkyFY4a4q9qw2dVIdgAVxtaogKqu1HbY+HAM57U2kLQ==
+	bh=HX0J7sJx/pAM9Y1nLbps+NkwhC435AGXKjXs0sNDMjc=;
+	b=aY8M59tl2a4QXLakq8yja0VMWtXgNxzRTUfBupyJfbyf6DKjn4wZBurd+oVwBNnsfUxG
+	 qcpbG9FJQmsarVVE+0UuhfsS/G1J35MwOEGu0xYjZ0WcWHmnQVSE9G/fCSGu4PrJSQ68O
+	 qYBXanuw4bNgPNlA9JAZUwiAA8uRAWw1vWIg/uZsSpiSa2CVUJ2WLnWnet16e1TbhAa9P
+	 +OVyvMpucMQ6y5S79qt+ZaHC19mWrLZpKTJSx1A94CIqPyLsWSJVJVXEAJR4oJbc2SkOp
+	 AtXi2HF0Cz0SZbCP7Na8E71jMyVNk708kDgFtZk7xrGR1+j0JgBmu8x+A0Afu3o/GVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HtkqPsXe;
-	arc=none smtp.remote-ip=209.85.219.53
-Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZQG9ueap;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B96AF606A683
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:26:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B96AF606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50667606A31F
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:29:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50667606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HtkqPsXe
-Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-924a08243a5so55906176d6.1
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:26:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZQG9ueap
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bf4d6d11e4so306475e9.2
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:29:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798763164; x=1799367964; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:user-agent:mime-version:date:message-id
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=tt9IefM4tIyt0rYzfETf6dSET06kpBL+hK0Y7ldd6uo=;
-        b=HtkqPsXe37AZx8EoIfAFnsGWYrF5ECJnJwsNEGaHBCx/TdDBxACUGFCvUGo89e+ZLS
-         IIv5bVkCab8UcYEqYOGjfvEqxa75Htp5M4R5TeP11WUEi4/HwtO/iTCXFSblbZJbZH0p
-         Hwwd+itmixHaDW5oLyW1KjA3ASLiLkamIyoeKeHvtxgrCZ69883HrbRz1Vx6sEgewQDs
-         phxER7bP05rBozax73lCrJ3+2pQNwYK9H7ZOqdB7/oOMwDkYR47R1K7+zjZV5qFWRoRl
-         DItwzviFk8nGAL+tkZBdgIWbFcUWAbOBCS1rXfvwtjHItS4mhwZ+OiiFr3EOx7SUCUGv
-         UQlQ==
+        d=gmail.com; s=20260707; t=1798763358; x=1799368158; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HX0J7sJx/pAM9Y1nLbps+NkwhC435AGXKjXs0sNDMjc=;
+        b=ZQG9ueapo2HrW/WHtuXyLxtvB1R8hZ5z33+ajzrR9lNb4wVbMKcdg7bDuY+gH6V0iL
+         tNTJISrSPbk5miMLdCHMyzKBlix+6HJLSX0Vumu8jYJUpVCC/UeqY2UzBzdRDTru3VR8
+         aKFW2yIrDwEyDm/WHaYbaMwHBtoZ6ytU+Rvfi0Mxtsr+5xKlICMll+r5+qKyq8eXTsFj
+         fky4mPh0yPZ276XVayJ9kFzIJ0OXc6PvCbIMl9xoTFPyfRo/BIHVFNh71yjvOIBTsSN2
+         dcYWcb3n0S04LnuPUv9xfCo3n2kxul2lgjfgEA4Xp4PfrpnVSqK8Lf+mqMJSlMRSloNF
+         LYGA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798763164; x=1799367964;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:user-agent:mime-version:date:message-id
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=tt9IefM4tIyt0rYzfETf6dSET06kpBL+hK0Y7ldd6uo=;
-        b=vw704jef0SAzU1IBZ7mEIClN0LJ9OhSaB0M4kaXQcYqvvZfi1sQF7LNjznE9nUhzIv
-         jxo899JY1BryWsHhPvJJOeQA7Mv3vSGcAdUnAvgpZePS05gBbLXjdWMPnBvqN3p9Rxdr
-         IrI5q0ysere3+NTIZOSo8fqbmx6ybDGGm45ZQIOlQjo+rpl27tRxsM3sFx0XOczMBKG/
-         HWMTxElZbyKXIOJIrZ7bgOKv0dBtSrmGJRHhZZyesoewsirAq5fh9Qda8qGmp+UZ/WCm
-         Ii5A9wOv3zaqX82OxzxKjUZK9MOiy0nUYZ9XDwgiVVvkixXkHKnv5OTVQYjjSL6mtVhr
-         Kj+A==
-X-Forwarded-Encrypted: i=1; AL+hErGzCALuVMyryonlZ4KVfn4YYPqkNmkbWG23xkAYZuVjVljpRbWk62pGPeEXE2O6b5F6PuRbNcnu34/UjA8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGroa3mTrcs+vpIfPf3KEEd2ugnlCf1uI9m7c50GVIPgPIsg8J5
-	FI4uj1317TXOYvtL/Hc8o8jshUCncbZb8Hhy78+vi1seluEBZ/dJlOY+
-X-Gm-Gg: AZFdTZey7XD/BwFYLJeZyquOz3doX8FW3aBAiZI4ydRPCOBqWziRyxtePg8ivuWmO3G
-	T21m3cv0jUt0VqnzhdFyW/04RE/qphucjnNviw/sbU5ecXeAUSzTUv448LlOn33Noy3dnBtsebI
-	s+Cl58rrjoolqlvjZfjhO4WwxZhrz+04Zf/KeGYhUWr9XcOr0ksSQMCs3kAOYCe6DYV7ETTVNi3
-	3yZywAcfVZ/iW18WpQBrEaSKvWAIEEKasVQohVXoTc9miDhE7IIrlnKoDh+rUFC/RJYqtpkDlaa
-	HATJSG9xeZYHCoPCftikIHcROQznXhWLLSVIGUYpOIQohW3mGqUByZueqDw6eDd0aI9atsgfUFP
-	ensD0y6H7QjJ4/22wZth3UrrxSOl3a/m3bSUWMgQH8KkCv9kq/TpnqbihsOVAl/OGhF2JlmlEst
-	dAAe3YusNrrMR8LXogzxzPHOn9ZgSyoy5HM0K3+0N2Y1gL47iLOCvv82JTQzxpQbe6giufL8htn
-	xB6yO8v9BGHWz9MOpfuK4r2vGbFmq40AEupnC4y2YKNvQCg7GTrYxBgyTDW82q1UzGnhCNELfuE
-	7Rx0c8RnsYKi1ApQQADzsEa8A1dnvbRDgscAzmJENV0lTEkL3xpoa02QE//0HShan6sGc9W1DKK
-	tZVhQoNBbuIozPQfx64mfc7Je9WCcmgzsbtqecRKjiES865YEMGYHB3baszdGWGfY9OUlIxYI9z
-	BmKCS1uHKNV7es0T7O6tl3SRIztDLBhsd8YB+DNcrevaDVtiPe0VVd
-X-Received: by 2002:a05:6214:19ec:b0:926:acb2:8919 with SMTP id 6a1803df08f44-926acb2897fmr54572256d6.50.1798763164570;
-        Thu, 31 Dec 2026 16:26:04 -0800 (PST)
-Received: from [192.168.0.30] (modemcable047.139-175-137.mc.videotron.ca. [137.175.139.47])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92660890250sm182305186d6.7.2026.12.31.16.26.03
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 31 Dec 2026 16:26:04 -0800 (PST)
-From: Olivier Pinard <olivierpinard92@gmail.com>
-X-Google-Original-From: Olivier Pinard <OlivierPinard92@gmail.com>
-Message-ID: <110e6dde-ed74-478a-9d8a-41a1aa558ff5@gmail.com>
-Date: Thu, 31 Dec 2026 19:25:32 -0500
+        d=1e100.net; s=20260707; t=1798763358; x=1799368158;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HX0J7sJx/pAM9Y1nLbps+NkwhC435AGXKjXs0sNDMjc=;
+        b=r0AyeOCjC6196tNSNmHH0IimS32sfF2GzVKV56anfS+aY+/P4Co3oYdOKZLTa8TpY4
+         lnr7CSM82vOE48vgXKe/Je140XKH6avvtylkWrNspVzBjPs7k4l7Rrn6sT6F4kZ83KfX
+         ujDlTu2jS8yHM93Ix3Vw7MFBM/XHazncYMpwQNGjd9rggiDKCnSN6EnrYa8kBUdsZajP
+         0OkkP6Wku+xyHLZkP7hxxX4UUmwsLAb7x+Q8omxyCSEBJ/z4h2huFPQCL0HKfrGtOm33
+         Ms6kPit6xUHk6cSQeZ1fXLv522Vkx/vRhyF2D+W2opLA543TxGSWb1DmO8+0/5XiIcIF
+         kIyw==
+X-Forwarded-Encrypted: i=1; AL+hErGCz/2jbUuSaW7DcbtCJI5e6hIdKvinq8VcvlYUtHz3aTcpWJxRVaZthbA9RO/kTjAujzyqMhsfOT3ritA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE7h6X9/e2KEsXqT+xrta9OBW4gp9iQAkjpHhxaYPyk1JSfFzgV
+	xO15X/Uq1Ftos/RdLRWhUdMSaMI6sEN7UvewinKJGLdHYoEJEyJDUHW5PCFurcRR
+X-Gm-Gg: AZFdTZfuUzvWtJNBCGWM84z/m8GKU++alrku5PR2AltNdIqoioKLV1SgG24o/1Q+1vX
+	FWNb79mFkcAQk3nDrHafh46N6pYXSsck8VvolYejUYWS+8r0YoeZ+bTrsBX2jypF+hgK+hWQXu7
+	ZOh5k7CLF+AHpKc35JufhZimOZmae905SMr/RibltELy1Lhi3LnOYbJ5EzDVgMFEDLmxPFV3t3F
+	nFApmKpLjz/czThQnBKKhglFuyZpsg3jrR4vqwc0GhkfABdtXb5VrBKrkwLsuhIUsEwHqcFs6Ee
+	2r+3A4mUkGK650PNFTxVBASIrO36sLwnQ99phUB9SJM0zvJEyMpnM0Gc20pRzvuRoG1442PsMmz
+	c4x74wc/2Co/b4lohRZFDMEhQFAtLgSgpnQ2B9bRZSTs/vcT2XwxRxScjuSssXH96upIe6RnLJg
+	DHSITRyBJffV6JR8gZsXcHpCDxUZL799f4To7JMbgsey/+OtK+51hNzkmfBgJrXNohYBieNz9LA
+	OmYFdDkTQUaImmx9dYBRE2u1KUFxCdzisTRMoN/tYFSQYOSrMlSQxss87o2FukAjhKcrS4SA1iR
+	1o26stZqaj+DespJdWGCcnRJpXYAR2YA9VXtd7CYxj3jb/QbA/NwxgQtOmmSDIYrsd5BeEAe4BQ
+	=
+X-Received: by 2002:a05:600c:8709:b0:4bd:cf90:1525 with SMTP id 5b1f17b1804b1-4bdcf9018eamr476895025e9.13.1798763357619;
+        Thu, 31 Dec 2026 16:29:17 -0800 (PST)
+Received: from archlinux.tail29d403.ts.net ([24.133.120.15])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2a5171sm1200636115e9.2.2026.12.31.16.29.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 16:29:17 -0800 (PST)
+From: =?UTF-8?q?Orkun=20Emin=20Sar=C4=B1?= <sariorkunemin@gmail.com>
+To: Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>
+Cc: x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Andrei Vagin <avagin@google.com>,
+	"Chang S. Bae" <chang.seok.bae@intel.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	linux-kernel@vger.kernel.org
+Subject: x86/fpu: sigreturn can spin forever with a compacted APX xstate frame
+Date: Fri,  1 Jan 2027 03:29:15 +0300
+Message-ID: <20270101002915.350007-1-sariorkunemin@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,39 +102,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] soc: qcom: smem: map the RPM message RAM as Device memory
-To: Alexandre Rapaille <arapaille@atlr-engineering.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261218-smem-msgram-device-v1-1-7866eb6a692d@atlr-engineering.com>
-Content-Language: en-US
-In-Reply-To: <20261218-smem-msgram-device-v1-1-7866eb6a692d@atlr-engineering.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Alexandre,
+Hi,
 
-This patch also helps on a Samsung Galaxy S5 (SM-G900W8, MSM8974Pro),
-so the problem is not only on the Fairphone 2. This phone sometimes
-froze early in the boot, when the RPM stopped answering.
+From reading the code and the SDM (not tested, I don't have APX
+hardware): the sigreturn fault-in loop that d877550eaf2d ("x86/fpu: Stop
+relying on userspace for info to fault in xsave buffer") closed seems to
+be reachable again on APX machines, because a compacted XSAVE header can
+move APX further out than the size the kernel faults in.
 
-Restarts, all with my other local changes for this phone:
+Since fd14edd82077 ("x86/fpu: Pre-fault only required size of xstate
+buffer"), check_xstate_in_sigframe() shrinks fx_sw->xstate_size to
+xstate_calculate_size(xfeatures, false), the size of the standard
+(non-compacted) layout, and restore_fpregs_from_user() does:
 
-  older kernels without this patch:   3 freezes in 43 restarts
-  7.3.10 with this patch:             0 freezes in 500 restarts
-  7.3-rc6 with this patch:            0 freezes in 100 restarts
+	if (!fault_in_readable(buf, xstate_size))
+		goto retry;
 
-There were no RPM timeouts in the runs with the patch.
+But the XRSTOR there runs on the user buffer as given, and the user can
+set XCOMP_BV[63] in the XSAVE header to ask for the compacted layout.
+The kernel doesn't look at the header on the 64-bit path (XRSTOR does
+its own checks, and a compacted header is valid), and the kernel never
+writes compacted frames itself.
 
-An earlier run with the patch on 7.3.10 stopped after 36 restarts, when
-the phone hung once while shutting down. The log showed nothing. It
-looks different from the boot freeze, and I don't know the cause.
+In the standard layout APX sits in the old MPX slot at offset 960. In
+the compacted layout it comes after every lower component set in
+XCOMP_BV, and XCOMP_BV may contain components that are not in the
+restore mask. For every other user component the compacted offset is
+never larger than the standard one, so the standard size covers it.
+APX is the exception. For example:
 
-Tested-by: Olivier Pinard <OlivierPinard92@gmail.com> # Samsung Galaxy S5
+  - fx_sw.xfeatures = FP | SSE | APX, xstate_size = 1088 (960 + 128),
+    so the magic2 check and the fault-in cover only [buf, buf + 1092);
+  - the header has XSTATE_BV = FP | SSE | APX and XCOMP_BV = BIT(63) |
+    FP | SSE | AVX | OPMASK | ZMM_Hi256 | Hi16_ZMM | PKRU | APX, which
+    puts APX at about 2440;
+  - the page after buf + 1092 is not mapped.
 
-Happy New Year!
+Then fault_in_readable() succeeds every time, XRSTOR takes #PF every
+time on the APX data, and the retry loop has no fatal_signal_pending()
+check. The task spins in the kernel and can't be killed. It burns a CPU
+but doesn't corrupt memory.
 
-Best regards,
-Olivier
+Going back to fpstate->user_size would not be a full fix either, as far
+as I can tell. XCR0 is fpu_user_cfg.max_features, which includes
+XTILE_DATA on AMX machines, and as I read the SDM XFD only faults for
+components in the restore mask. So a task without AMX permission can
+put XTILE_CFG and XTILE_DATA in XCOMP_BV and move APX to about 10.7 KB,
+while its user_size is only the default size (under 3 KB). That variant
+would need a CPU with both AMX and APX, and it would predate
+fd14edd82077.
+
+I didn't send a patch because I can't test it and I'm not sure which fix
+you'd prefer. Some options:
+
+  - when XCOMP_BV[63] is set, compute the fault-in size from the raw
+    XCOMP_BV (not masked by user_xfeatures, because of the case above);
+  - reject compacted sigframes, since the kernel never writes them;
+  - make the loop killable with a fatal_signal_pending() check. This is
+    probably worth having anyway: another thread can change the header
+    between a size check and the XRSTOR.
+
+Andrei's "Allow restoring signal frames with larger xstate_size" series
+touches the same code, so it may be easiest to handle it there.
+
+Thanks,
+Orkun
+
+Assisted-by: Claude:claude-opus-5-5
