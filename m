@@ -1,101 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798821794;
-	b=S7lUddMTakNGRHyz2WEC7bhpCOF1LydYTCuNuJzC/vPq9283ZXoYUecXDIXyXBCrHEOL
-	 O5Y5Dra9LD6d41TFM2iA4TzVNo6aKjFmrKcJGCdhNq501/kKcDjLWSeg98+dKao5VunzO
-	 f+2KFzxTwMR8hKc58Vztvm2WjIEuuwL1XZ9IL7d7PN3ABkT3ZrQ8f2gk941kkarvuC6oZ
-	 NQWmFn9lxoWp6O9pavN4fIPO3o1qJn2k83YBeLOKxtTFvaF4Xs3ddO2gGbJbCG/7CyXLO
-	 W4uroJEvkdHJUcZju3Uhgj+ob3L7BeGp2VvsHFzIK/OTbnyg7y0EnYfeJZrX02hx88Q==
+	t=1798821824;
+	b=QkQQLi9wmCsVgI9xOqvoY0tOYgPWqizs+IWw09OhOLJpn4Ebr2vpfVpE8oXGE/JrTP7R
+	 EypnrvgO0KmJrR7VRWXiAsoCtv3jDWQ+MxZoCo04efANwChOy76frr/SKeWUD9gDMbqIh
+	 yGEwkA4wTJU1GMhugBtWbEudNWmV6IQQT1JBusLf7u1PF1/nx0thv0Q9TNzVFX71Iw/vb
+	 UIiCq8YHfPuD7SOgbHDd2zNm40TlyeqJ1lufc2TE0ze3Bwu/0hUyNi5fESCvGgSacXxot
+	 AtgIMh//7HwCUbePXnSiOofCWSxBRL4gRs41UMSbBquIcn6wfaNFL1ezHZt+hF3E+MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798821794;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798821824;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=W34Le+fAkKOVr+9Zyr7x8CSg4E3k34xRwuDhxjlbdAI=;
-	b=oLb53fLQup7bEKoWuObr8uDKfqXDoWpFaIH+qWTl2WmrCy6un4XSRJttMrFcLPyT9HVp
-	 wmEQoB7qWYEyUSmp5xV4rY7capgxCRVa8J2gjW2Q+xrvs6eRw+fPUiS+/SPqGXwsfHBPL
-	 lavUsdUDTC4EKQxiWrSWbqPH8cbfAKY5964sMiCyAHQCcAQWT8Lr1KVMOHSYZ/DBEa/+u
-	 cl1KBcAr6lgLcPVVxbk0DPL5+4N2ahEScrUeJkKq7iw2oeVAf8SCUAskaDKZN8v1xwc2d
-	 9h4UhdsTfeqSs/cApjIn6tPnO5R3JPBFV2AVGOBKh1OgeIdjL53VYF7kmDavnOd3GpQ==
+	bh=O8lacNLk2V46a6keQvyOV930R8LILO1HzR3ywGD3UwM=;
+	b=gXC/eendDSmpJBo/MMPx2O4iHLveCqFQC5GV21C2STpeUyAy9JnyK+Av7jIABY1QyuuG
+	 shId+Ag2kvUfH7ooi6fCyh76GFfc9JjHgy3Z8iq8hLDkeZb8Bqud4610v7lf5Ha1Sb1CL
+	 gI702Q7dovMziVWrwkm8PhKMnDNPIwfv4WzEDwfQCScmIIgR8U7kb6ndQ64x2bT5RG+v4
+	 S6meoiTMHDr6rmBY9CM+mQBYC0GV7hthjsNH/UbVucxpWwjPA6kuVc1hCRMPkJr3Ow3hO
+	 VSsoWdqs0T2mEtACnfNaCPw9zvnVvT1g5SQgjoIyjUEGhHKnsePx8BlBowx9JaBJOfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VZE5Z2cE;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OCqBP0Uu;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C409606A688
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 16:43:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C409606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 783E1606A68B
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 16:43:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 783E1606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VZE5Z2cE
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4efce145bdbso5316314f8f.0
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 08:43:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OCqBP0Uu
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4f1507310a7so4044831f8f.0
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 08:43:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798821793; x=1799426593; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798821823; x=1799426623; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=W34Le+fAkKOVr+9Zyr7x8CSg4E3k34xRwuDhxjlbdAI=;
-        b=VZE5Z2cEz4v7MPuWt2di3YS5a9im50Q2GnMHW7n6UdDGAOgULSYT5b6IW84ZOoaiij
-         MPOOwKGMxXK0dzLQeMlo6eqlzTqk80kKals6/e3LVTw6Ze8a3yltjpme1dWxV1uE3N1N
-         3RTEuXb0BsUSF0LZY6udsRNZz4+tsBiy0+N36+A01txh7cqbX3yQCLhnD/mAx+HtsQ+t
-         ss7n2GXXyhzfEXdOYNrNRRnkvJUehw6ZeSTftRUv97gESpkp6wTFLQZFToRI8kEB2f74
-         VA/wwXAwZ7Q3i2TyXvFLN84fXVl/AfV8DwKmjHh2w5Oi7YJuZj1Ulkkd8JQgXVKPDmjX
-         doBQ==
+        bh=O8lacNLk2V46a6keQvyOV930R8LILO1HzR3ywGD3UwM=;
+        b=OCqBP0UuMyEJPgf851pO/TMX9MqpGodT6LDXhH5Qp18Bf93juVZNo5rJ1pPu2/Qeyu
+         fhJYq8+kl8BqVGlmgInqBrhMmsI8YeKAQgRH1N5WBk2obKYvryat23fX4yT+b/oxSpHx
+         NUzQ4hgy9oZIp/eglJM0WpKCGOfJO9cd/UEuGSe8fXScLSoNfwUXtUtMcy2DElsm+E1O
+         G6SKEGAgJge+oY6Ux77wDVYvqnSX5YpT/hG9lBXwFjVv8R4slNVrSkIGQ8dHUaGSThT9
+         GJhosbuXzAWJ6gDp6yrPS3LY/xqV7wA/5qYQXmrQ5wBugfNCm4uvyaEHe88CDu/QK7Be
+         bH+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798821793; x=1799426593;
+        d=1e100.net; s=20260707; t=1798821823; x=1799426623;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=W34Le+fAkKOVr+9Zyr7x8CSg4E3k34xRwuDhxjlbdAI=;
-        b=oiA1xDZI/3A9CPJr+J6AL3ia+dyiKUggmByUISmL+MjPMYzOIoTGu852+s6sbQKFNx
-         Rj0p/X2kvwIoXwCQ98EdB/7vgU5GYyU0L4qEUPoJdhI7nJ8MuUqvHR1+xXowonk0Q31I
-         RBH3Fppu7AedzXR4YIl2neeNafpHgpEN8KQnZo31qCRFNY6NRIYUlIm0jsyyPk85ILLL
-         JaM62NFIehxiHvvsjeSWocK1nFwu7dYJO8pK+W1lCDb+YCbrcFrOusz73hP6/BkTuDPP
-         IuMqyUj27ZjtAwqSWuGA3D8gKZAv1OBQVVok7WcxGd9dDwpVtn2rtVEXHQYTK9HWmoAp
-         S28Q==
-X-Forwarded-Encrypted: i=1; AL+hErH/iE2jczYbw7fNdZ4Vdp4wltQ+W0aX4o07jSIEdejx4A0ynzo/j6l/K9fQp/A+mTEFzU7NCNW25e9nHsw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4ZQPEitzKZbekKG5vPx9km71TsguReub5VmzCXth2K5OI+Tnr
-	xiExFWp1cSg4PtVtDx8oqE791y0hDwmgMRWnvjh08X0ma/+R6BlEjzaS
-X-Gm-Gg: AZFdTZcBKDIDLbrTxTeutWilGNEGDy0C1yz6YqQdk2oISROaTWiFDtESaKHGUw2x1zj
-	ypVNEcj+igk+Q3qdhkzxiL0jWeHt0GDhmMnaSGV7DzpLkXvpVLyyTy9UXD5HOXuidlajM8o7V03
-	IC0wvIYMCdvMczP+fFUi4ipB31NYdfQg66zt8rXcLnmQIOV7FoIHar8y8FC9/zTOZz3kaGivXFA
-	OTsOhrvJZxo+qn5D8ZRor73xbAvtQA7k+n//nYThp/d6h7t17jlA1v/V6AAdD0IPoWhJIwXfTm7
-	KnjTNQ5Jjm3q62+3shfNIQ/fjF8lZh1A/fwRKJtKTELNzAupK/VHyBUlDEOVIEn1xhwdqhcuyfm
-	Dey+LAYoYrmvq2fsuwXTYdsAGPtLyWp//BNnJJsodopGeamnG8AIPTrMmuz5+YHVF0vr+Xp1IH3
-	goAbYZ7jEWLAxbNMyYF4v2q/sihkDuMqWl30JndAteZsgaapLrNBP3Y7bA7XfOojCZU4tixdWwI
-	PmU+LkGCUaBiIckx8aGduC8USeDQud2PtAtVyFbr+mmLhDq4VASzdbsVWR4mcnJCOy3cN9Gu7AV
-	YM4Oq3wPJ0EJ4DEXR6C25WUVY57JSAUst9KSUQ6Hzj6+9dHRM0H74O9HsgbnnC0=
-X-Received: by 2002:a05:6000:240f:b0:4f1:5c53:aceb with SMTP id ffacd0b85a97d-4f15c53af0cmr35294038f8f.44.1798821792663;
-        Fri, 01 Jan 2027 08:43:12 -0800 (PST)
+        bh=O8lacNLk2V46a6keQvyOV930R8LILO1HzR3ywGD3UwM=;
+        b=KGgGpt71xyzepj/j92HEGcXaNFy9B9oPQEj48Z4FUJ4928W+o9A2WuctxC6wGzWyo5
+         FnS2JqP0SGLcsWxlGdatJGM9xRFuYaNnQX4661hNLo+tmjE3rAXZX531YYaDSJl0eI5j
+         abxU9i1RVFQQEt+vUttfI0oMgZABPBJ0OgfNDvHP/c8F0RwxID1VdBPp7g6Ch3kLv4xw
+         segJ8W8B1BogMWsTOQjMsRnuqSWkPF5BVCOfjJbOm11+4MOR4Fl2QXtbo0M5ugay6Xay
+         tgtBXRZh62MkbbHsDswg/Y8/tf0OLQY9sagWCaPTc6R9EARZ9f+5ePvgMFWWSH8vLtBN
+         STpw==
+X-Forwarded-Encrypted: i=1; AL+hErGmhwXQ42TYFk88NZshgcdY7bEmAgeDv9RIiSmRYZ3dWkD3VZ5MV2PsP8Jbuf6ioumtI1Dwt8aaR/Pt6m0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEGxrArs1zHWiuhrD8c18QzZviF7OAL8+RE2DOKY2bZA14Ufc7O
+	mlGiqb3WkniW/OmAa4SeBD/vwFvBF2G+ef9HLthXqKETbdUTV7OLqnKD
+X-Gm-Gg: AZFdTZeSJub1ul1zHoIl9LJSQP11wYdyP7MShl1QKZ7cDrK19CQcCXi3YdnAz/hC8Cu
+	BqfNIyvitvRn7rZwHgTemRUb8bZHOpzynzQak6TNLNq6NHZYINm9UZnnKjFofjWBZ/QBlaPDbI1
+	6Gg/N9NhAI3HTmK9AA1j2QmgfNPi1C3v4Hddf3S0TDzxtFRlyCQy8hmrbzFXhCvhGj5/COxi134
+	SB9hr9SnIpYsSc/ZSVs70+ENfVINyECRTsLi8YG+Z1E2HL/XcgqY0DSbBK+SrZIlfhiwruqI7aG
+	GyXHYLKStFB1bQeCWn/6m3FU2Gs460IJJRIiaThtk2LhdWkeo+CRMUz0/0jbEIt0Mj9fcW7+JVj
+	XkCEXFAcrXpT5/qqxSXVzuWRBuBmdXv9cG1jNEBr9h61SkP3bv3DZGMaYdcECEXVeK9P76JSdVH
+	nufG78BPixaB/7DmsZFJ9cZl+nAk5qhHNTJkwjOsp6f0BFMMZBwQJPixZeGjcN1o1iZsh2WqjE/
+	lZBprh90rCkEd1muL3nSeKzSGrKObDeS2SlNBZVo1r1K+fXqNG3uu5txFCDuEK7el8AH1TYoR6H
+	0uV+XhZTAhfgcPV6daKACaqYwDLQxdRe1oPIJsj51JPswPGpoH+rK8atVVCnFo0=
+X-Received: by 2002:a5d:5c03:0:b0:4f1:43f3:7956 with SMTP id ffacd0b85a97d-4f143f379f5mr44992379f8f.16.1798821822799;
+        Fri, 01 Jan 2027 08:43:42 -0800 (PST)
 Received: from LENOVO.localdomain ([185.81.140.122])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f134463fdesm59811226f8f.18.2027.01.01.08.43.10
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef02241455sm80906173f8f.23.2027.01.01.08.43.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 08:43:12 -0800 (PST)
+        Fri, 01 Jan 2027 08:43:42 -0800 (PST)
 From: Karim Al Houssam al Jobeily <karimjobeily@gmail.com>
-To: Theodore Ts'o <tytso@mit.edu>,
-	Andreas Dilger <adilger.kernel@dilger.ca>
-Cc: Jan Kara <jack@suse.cz>,
-	Zhang Yi <yi.zhang@huawei.com>,
-	Baokun Li <libaokun@linux.alibaba.com>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Jingbo Fan <fanjingbo1@gmail.com>,
-	linux-ext4@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] ext4: zero stale pagecache data over a hole when zeroing the EOF block
-Date: Fri,  1 Jan 2027 18:43:04 +0200
-Message-ID: <20270101164304.472307-3-karimjobeily@gmail.com>
+To: Hengyu Liang <hengyul@cs.unc.edu>
+Cc: Jaegeuk Kim <jaegeuk@kernel.org>,
+	Chao Yu <chao@kernel.org>,
+	linux-f2fs-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [f2fs-dev] [PATCH] f2fs: fix data loss when zeroing post-EOF data of a compressed file
+Date: Fri,  1 Jan 2027 18:43:39 +0200
+Message-ID: <20270101164339.472348-1-karimjobeily@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20270101164304.472307-1-karimjobeily@gmail.com>
-References: <20270101164304.472307-1-karimjobeily@gmail.com>
+In-Reply-To: <20261117023917.1583819-1-hengyul@cs.unc.edu>
+References: <20261117023917.1583819-1-hengyul@cs.unc.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,119 +102,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a file grows, ext4_block_zero_eof() zeroes the part of the old EOF
-block that lies beyond EOF. If that block is a hole or a clean
-unwritten block, ext4_load_tail_bh() returns NULL and nothing is done,
-as there is nothing to zero on disk.
+Hi Hengyu, Jaegeuk, Chao,
 
-With blocksize < PAGE_SIZE the folio can still hold data in that range:
-a store through a shared mapping beyond EOF can land in any block of
-the folio that straddles EOF, and a later truncate can move EOF into
-such a block without allocating it. pagecache_isize_extended() only
-zeroes up to the new EOF, so the rest of that block keeps the stale
-data. The next size extension makes it file content, and it reaches
-the disk once the block is allocated:
+I ran into the same corruption independently and found this patch when I
+went to report it. Three things that may help it along:
 
-	pwrite(fd, buf, 1000, 0);		/* 1k blocksize */
-	p = mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
-	memset(p + 1000, 0xee, 3096);
-	munmap(p, 4096);
-	ftruncate(fd, 3500);
-	ftruncate(fd, 8192);
-	pread(fd, buf, 4096, 0);
+1. It is now in mainline with default mount options. fda0c0dcefc2 ("f2fs:
+   do f2fs_zero_post_eof_page for all the time") came in with the
+   f2fs-for-7.5-rc1 pull (merge 29cdc8230e13), so on f69035c81d74 a
+   compressed file loses data on extension without fsync_mode=strict:
 
-Bytes 3500..4095 read back as 0xee instead of zeroes. The same happens
-when the second extension is a write or fallocate() beyond EOF.
+     mkfs.f2fs -q -f -O extra_attr,compression /dev/vdb
+     mount -o compress_extension=txt /dev/vdb /mnt
+     yes | head -c 16000 > /mnt/a.txt
+     umount /mnt; mount -o compress_extension=txt /dev/vdb /mnt
+     md5sum < /mnt/a.txt; echo end >> /mnt/a.txt
+     head -c 16000 /mnt/a.txt | md5sum          # differs
 
-Zero the range in the folio in that case. Nothing has to be written,
-so the buffer is left alone and did_zero is not set.
+   5eced87b7d19 itself is in v7.3 and v7.4 and was also picked up by
+   6.6.y, 6.12.y and 6.18.y (6882d458d2e4, 32c7f11a2426, 91ec55ddc097),
+   where fsync_mode=strict is still needed to hit it.
 
-Found with a randomized file operation tester that compares every read
-with an in-memory model and stores data beyond EOF through mmap, run
-on User Mode Linux; the sequence above was reduced from its failures.
-An AI coding assistant (Claude) was used to write the tester, to
-analyse the failures and to prepare this patch.
+2. The damage is not always zeros. fill_zero() reads the block the slot
+   points to. When the old EOF is in the last block of a cluster and that
+   slot holds one of the cluster's compressed blocks (easy to get with
+   lz4), the page is filled with those raw compressed bytes and written
+   back as file data. When the slot is NULL_ADDR it is zeros, as in your
+   report. fsck.f2fs finds nothing wrong in either case.
 
-Signed-off-by: Karim Al Houssam al Jobeily <karimjobeily@gmail.com>
----
-No Fixes tag: I could not pin this on one commit.
+3. The patch no longer applies to mainline, but only because of context:
+   "index" is now "bidx" in do_zero_post_eof_page(). With that renamed it
+   builds without warnings. (I also wrote sbi->log_blocksize instead of
+   PAGE_SHIFT for the cluster start; same value on my 4k setup, your
+   call which is right.)
 
-"[PATCH -v2 27/32] ext4: zero dirty EOF folio tail before raising i_size
-in ext4_setattr()" (20261119191719.1943298-28-tytso@mit.edu) zeroes the
-folio from the old to the new EOF in ext4_truncate_up(). That is the
-same folio, but not this case: here the stale data lies beyond the new
-EOF of the first extension, in a block that is a hole, and it is the
-next extension that exposes it. The two do not conflict as far as I can
-see; I have not tested them together.
+Tested the rebased patch on f69035c81d74 (User Mode Linux, x86-64, 4k
+blocks, lz4 and zstd):
 
-Not covered: inodes on the iomap buffered path (buffered_iomap).
-ext4_block_iomap_zero_range() ends in iomap_zero_range(), which skips
-holes in the same way, and the sequence above still fails there. The
-other place to do this would be pagecache_isize_extended(), whose
-zeroing sits behind the early return for a block that ends at a page
-boundary; that would cover both paths. Tell me which you prefer and I
-will send it.
+ - 37 scripted sequences that extend a compressed file by write,
+   O_DIRECT write, truncate and fallocate, with cached and uncached
+   tails, each followed by a full compare: 19 fail before, 0 fail
+   after, the same with lz4 and with zstd.
+ - a randomized single-file exerciser that compares every read with an
+   in-memory model (buffered, direct and mmap I/O, truncate, fallocate
+   modes, remounts): 75 runs of 2500 operations, lz4 and zstd, no
+   mismatch. One of 40 runs fails without the patch.
 
- fs/ext4/inode.c | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+Not tested: real hardware, xfstests, the stable trees.
 
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index e15b4b001..69c2d8872 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -4740,9 +4740,11 @@ EXPORT_SYMBOL_FOR_EXT4_TEST(ext4_set_aops);
-  *
-  * Return the loaded bh if it actually needs zeroing - in written, dirty
-  * unwritten, or delalloc state. Return NULL if it's clean (i.e., a hole or
-- * a clean unwritten block).
-+ * a clean unwritten block). In that case the range is zeroed here in the
-+ * folio, if it is uptodate, and nothing needs to be written.
-  */
--static struct buffer_head *ext4_load_tail_bh(struct inode *inode, loff_t from)
-+static struct buffer_head *ext4_load_tail_bh(struct inode *inode, loff_t from,
-+					     loff_t length)
- {
- 	unsigned int offset, blocksize, pos;
- 	ext4_lblk_t iblock;
-@@ -4783,13 +4785,18 @@ static struct buffer_head *ext4_load_tail_bh(struct inode *inode, loff_t from)
- 		if (err < 0)
- 			goto unlock;
- 		/*
--		 * It's a hole or a clean unwritten block - nothing to do.
--		 * Note that a lookup-only get_block (without
-+		 * It's a hole or a clean unwritten block - nothing to do on
-+		 * disk. Note that a lookup-only get_block (without
- 		 * EXT4_GET_BLOCKS_CREATE) never sets BH_Mapped for clean
- 		 * unwritten extents.
-+		 *
-+		 * The folio can still hold data in this range that was
-+		 * stored through mmap beyond EOF, so zero it in memory.
- 		 */
- 		if (!buffer_mapped(bh)) {
- 			BUFFER_TRACE(bh, "still unmapped");
-+			if (folio_test_uptodate(folio))
-+				folio_zero_range(folio, offset, length);
- 			goto unlock;
- 		}
- 	}
-@@ -4818,7 +4825,7 @@ static int ext4_block_do_zero_range(struct inode *inode, loff_t from,
- 	struct buffer_head *bh;
- 	struct folio *folio;
- 
--	bh = ext4_load_tail_bh(inode, from);
-+	bh = ext4_load_tail_bh(inode, from, length);
- 	if (IS_ERR_OR_NULL(bh))
- 		return PTR_ERR_OR_ZERO(bh);
- 
-@@ -4849,7 +4856,7 @@ static int ext4_block_journalled_zero_range(struct inode *inode, loff_t from,
- 	if (IS_ERR(handle))
- 		return PTR_ERR(handle);
- 
--	bh = ext4_load_tail_bh(inode, from);
-+	bh = ext4_load_tail_bh(inode, from, length);
- 	if (IS_ERR_OR_NULL(bh)) {
- 		err = PTR_ERR_OR_ZERO(bh);
- 		goto out_handle;
--- 
-2.43.0
+Tested-by: Karim Al Houssam al Jobeily <karimjobeily@gmail.com>
 
+For transparency: I used an AI coding assistant (Claude) to write the
+test programs and to analyse the failures. The results above are from
+runs made with it on my machine, and I can share the test programs.
+
+#regzbot ^introduced: 5eced87b7d19
+
+Thanks,
+Karim
