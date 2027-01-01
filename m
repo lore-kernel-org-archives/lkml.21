@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798762930;
-	b=KhfmaQ70BGP7shRmBsPRV2MQhkkf2HV+ZTOXjZJosnTwRAI1yFx1HMq7SZDJb2LtTtNh
-	 GYJF8ljLcGh3pJPx1MRqH8VDjMaYBxQzgc6Fr6kqVE24INL8sY6Ei0M9SP+SXptyq/7vq
-	 VPw9kJUrUYr3UKhv3vjlOMphTb6hOnszfafp8rUipij8FWT62AxdFho6k+jlQcVTLllSB
-	 RcL0JTENqK+UXWtI5TnQ8QdxQDnXpQmzI3P8482n0V0gd7YooRVg/dEhVHoJ6z9lRo8ZX
-	 yo7Tf9wYgKdG3fXPF+5T9PT3DKN3oZg+N6lcxt5Qx9T4beIzlwnb8TFg5pH+rXZ8OLw==
+	t=1798762974;
+	b=qll9JnWjnTQKM9KFEksTnxXv4GwIrAIYFYfevem6nNhOiVoiwwJUa4cuKZqOp//kJSS4
+	 uIxtlZ2VLsgWmmLw04tqjag7fWvPVkCAiiH2vX3SJojrZuOkg1iVurcIe7eqXUwdh8q9e
+	 SRt8qUE7kq08al5Oc1zTVbW004wrpGZO4ULTa1jAKnz4AwZq1nSn/TOrt4XP/LPwNfPvo
+	 OzIRVxt9x91mb5fsV/leu3vcCZDRR6QilnAxcWJxMv2M2mt1KPWtKLuynsDzbxaCg7Anm
+	 xl9hee7nUlO5rR6K2lH89uXUiGTtHBXvjuWAThA/Hf9h2WhtNa4O11tPkCDogfFoo7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798762930;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798762974;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=ifkAVFnKH9InhejiEFbcEonZVmc5dS6cM/8GisRP1zQ=;
-	b=jecBFLarZw6ZLKlgB19ICRivPkrOnDC4mx8nJmlcgBXWNrY6YZWXYdy9+0tnvnWxo05n
-	 uXMOt+IouUFcZRNNbBFWNZO3ytY3bNky94kxZMFDotI8MLWmqlvsCsdh1tJMhSeBP/ySk
-	 pSnVC6dj0H8ieye/ZsK8KZL8lDq1SzCb7SiM7UC2gzVi8/VY3jsw7XBgCKLc5DE27RSCj
-	 RkMZGXSv1e7V/W0sBVLE5VYfTIBFOaoJ9OlhHDHsPwwZhdnZ5OfTAcGTQatyxbJdgboTC
-	 1y/2Fbiw54ubHAYrdBMkIfR0zL23B3Xed16JvN8qHPdSvBia0x6BAx3PoZpexHkTv6Q==
+	bh=FiiAJi7QHOGTgVSgN6GZP6peNpvbSiF5ElQyB3tQUSc=;
+	b=31l9wke09TjSlgY+DGyU8Sc+QEX8kyUDtPFWLHFLi0gnV+Xno+92KywJdXfZ8mPEvrJV
+	 6UFBGxpd3XKkZVahJLELDQbo25gJPNzv9cbTNjVxZFOrojaIZwSta1rETJaRCPNRoHXso
+	 dwpCR51HOJnzkm1EFww2QmjDhI36XlhKxcUZ6RXlICrao/xpNdVEmwvM2ncBsfN39gDTN
+	 PvcUwdGbppzwxyhpH4bkFOXwMNIhE3qOldhQltGr8kg9Tj7GKn64LkD0rEmnmvlYkXVDr
+	 pVq7gUZ3kFZY2ltt34nL0oZWq5NnegGgnLGUdyNqIEfMWKOt0gksW0JQU3xJBpJJ49w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D4Kmiupd;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BSy0IKZd;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85D7C606A31F
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:22:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85D7C606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A144606A683
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 00:22:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A144606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D4Kmiupd
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso72043715e9.3
-        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:22:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BSy0IKZd
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bdc22dc8efso80388815e9.1
+        for <linux-kernel@vger.kernel.org>; Thu, 31 Dec 2026 16:22:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798762929; x=1799367729; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798762972; x=1799367772; darn=vger.kernel.org;
         h=cc:to:message-id:content-transfer-encoding:content-type
          :mime-version:subject:date:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=ifkAVFnKH9InhejiEFbcEonZVmc5dS6cM/8GisRP1zQ=;
-        b=D4Kmiupd1LQwTFw+jKIB0papjyxGhGysVKbLhXHfFkPUGKB+DDS+RIdDyKL4hap/Xx
-         UN4MMpSULN3oD5F638teL/oJ1cdHsKOsGW/IIZBEbJ6A70IRJW3QCVmvmTQv4nZsUXrR
-         fubAma98fd2qgk7WNjvD6/2lh0s72W+qZP9U6cmvHmVk0lqi5Y1JLMJyZHs30sXv0Mhk
-         7hkxcQw13QeghvEOzETrsZ6C60jxwoVgVGG7CaUfWbRcxXt8KyHKzy323LFmbnz8Rip3
-         d9D5DpN5cxL6ECTcrDA9PSi31GW5Do3GmKdYQFcbZbbiO+/+ukRXWyYFSIEhB6s9ZLzv
-         v1CA==
+        bh=FiiAJi7QHOGTgVSgN6GZP6peNpvbSiF5ElQyB3tQUSc=;
+        b=BSy0IKZd8Yu/UGZbO8tKxGAxqYwdpkKuvGPQ808LxqSXsyC0hPQhZVPhKyvOClMIbC
+         m5Vosz01gs90ALLkCw4fwISy5urZ5uIq+rK2VOcg73B74cp0cMU9rHZq1ZWkqNnxYAZx
+         nB1ApdzqmgPrXz9ZuLgfckQD+x47RR9Q8bBkwfHd8MChCfD6jwTvtVvLMhj3HAVSshu1
+         ckiUHJHpzsTu5DBS5YSCqmoTclA85vL6s8ghsZ5ngqdA+9zCdRtl93/OhNZ9nJX5oXuJ
+         Q9XgyubyY6vnOaH3Us1lz7KDiZMyyMpd8CAJO16ZrSMPoqLX+WI3OR6we6uj/yWRhU5R
+         TNuQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798762929; x=1799367729;
+        d=1e100.net; s=20260707; t=1798762972; x=1799367772;
         h=cc:to:message-id:content-transfer-encoding:content-type
          :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=ifkAVFnKH9InhejiEFbcEonZVmc5dS6cM/8GisRP1zQ=;
-        b=RTEyiHitXlOnT4B4JlBms1vkSUgZMhVj7mMwHaH6hyNDtuaudu8nFISFo6iv2uwlaN
-         T4uascs/Y+y5XiNGygJLny7nB8DUW4QB2ytBLkmIa9Htojmu2psE49VsrudG1k8Gs96l
-         22g0rtHCUpVe0SjTwAoFWgS5WCjE3reyvuN8AxP37k7WKdvtV9np8yeV4sRiy4JphxMc
-         Db45PhRa+b+q7ummkbPJR1s9suOKmO1zvNplfKm7NRUfQR6igGT5rd9QLy0XMSym2LxU
-         Zvpwr6Uq/UEspAjH86g7s7UAIbqKF3P0WZUxrXmNq/9V4YOZ7wwz39bBTH9GyLNvg+lQ
-         vlTA==
-X-Forwarded-Encrypted: i=1; AL+hErEKavpMc1pVP15F6s1YEoIDiPqxL9wkEfXwGcKzkQbsVjsor5L0oySRRJeo+rVlOk8Z8Cadgf3Ls+3L2ic=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFTWqiNb3Juy5RCmef/1mTJZgqEbyvh7bjh7icRLcp6pNAb003b
-	ilj1RWGpVaH5S9wFGb6iZKrn1j7I7H9qAixyf0sWwP5Hhfe6ZZLignpGp/IxZrqX
-X-Gm-Gg: AZFdTZe+jGD66lYeU57F4Sq8FruiTqpAPHtSpRR8NjJR+lOBTgSJyS1Kj821QBwjqKU
-	VRh8DncAMh2hwckE7h0MnHHlzu1T8+cRtkaHrUIggR6wElgXiv+bU0lCkG/A/TMIafzhT5gRmsZ
-	tbP4lpTWqh9OjwegwohRs+J2TRbbn6Evala24UYxpY13WwlCCC8IiJLnvgwpM9hJt9h8x+kc6WP
-	zNhhrWN4XuZoowM84dXrskgM/l+7mC7cQEoARNLQdVL0qf4ukjUhTdIMoFHISNTh3JqnZDIrZpP
-	QgaYxKXehdbfJEZwdyhxg58ZUjmOE/r38A2TKNiTI/SZ+8fRy5J4omDfDHxuxfsOkF9MiJxr3R/
-	RgLan8UVrOxGKXcWZLd3py0GPbS2XQUP0QuBpVHzXOXtQcodZN72emzg3FtMNWkrfDdDeezaCVs
-	p+aA4RUGA5p6rcGHGH4Zwlj5yaf79G5CqpgBbG3ouc011nE4GKXHoeUCyyGSXbqAiV2FHWhwhSc
-	9+ZL8p8QeXtmfM/rC/xDIHjftlfM9dVR5uZnHS2kZELtElhmEzCO91dCcl8IMlLK5jbLZL67KL/
-	Rfd+HEr0EYI1R4VeuWvW/CeDIxMmk0pI1G1/7QHzi23YxdPHJoWyV3X1tA==
-X-Received: by 2002:a05:600c:6708:b0:4bd:940b:dfa0 with SMTP id 5b1f17b1804b1-4bdcf8e3473mr466533825e9.25.1798762929004;
-        Thu, 31 Dec 2026 16:22:09 -0800 (PST)
+        bh=FiiAJi7QHOGTgVSgN6GZP6peNpvbSiF5ElQyB3tQUSc=;
+        b=MCvL9n2kf80l46r/ABE+8fevmlSGqdH+vUs9YZn18ha4Jq1vHlKGGlRvk+KYDSP/Vk
+         gjjU8nfFvZpvo608Q65QriJdIk0/IzFqypl8tMPilMUOg377hoG592rbvxnhNdeHu0bZ
+         cpXGFcadBkjR1ZIrA8X/gldq5fASr16owCUWz/vk2S1DOlIqPVOaano+ui9PgGxNiLaj
+         +ltTdbY0yyDJA/e57xg5laxNUx0ZL4l8b6DJ8ymq8fvq/C8R/i4X3iQ3tlIfnL7suiyo
+         Av5ObuqZSE6EjyoYGew09xZjVdo8X0mV1cuZFnMBnsjdn5oZL86PVJmtyjRdiPMZ8fT3
+         Qbyg==
+X-Forwarded-Encrypted: i=1; AL+hErG4DLXGeoRjMmlgYk+Bfw5Lo8YEh5l6hGGQivJrB1Dwz6RXNi1EODzch8trTAIrojeArUImLAWzwUVJFEk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE1iQ7DMXLJM7oRODijmsptRii8AfnhG4NoP+sKVpxAFQy0GZdz
+	g7v5krFHvsxRhi8dlk8iQjGABDKIy8wneI/RjGwTYmzdsSlHD7Np4QD2
+X-Gm-Gg: AZFdTZdqyxoQrgjesO/Qcmdr2zN2p3zKL05fjkAzKHvGKSMQiq5el8DJOtL0gzO9eHS
+	fd/jTmdl+jF9mElvEFHeeH3m1jhyguLiO82EegAFPvTq6UvekSB8tOXETzuVTBnyOSngGO8p6Y0
+	va8ilnrpXFShqa7iJ+zXzsigweRiA8KnaDhP/2y9yoQlzOcPXU55Iv3AdeJY9nREx1q82ASol4r
+	wJ0sGuJYOJCplEZO0WxwuA7ERpfnpcb+iJVSZVjryHXshFgfilu+tbwxzzbWozZ98MBV6keHUJj
+	VD3l4ysrDnff6m3ZEkH2jKxUM7zfs2FHU9Vm6UQ3nhfHtCtTIaH1C/2TAdkQlD4XGUli9vvLP3E
+	fr3Q5uhYv/UCE3v80P90Pimglvy2U0HYb66MwWYHu/IrbqcFC6gLUeMD6sbAy7t4+5qa3vqiFhV
+	Gp74Ko7rRuniecASlSbZeqzXBRJpwBOT/zZYf53z3sDpQhxE1HcgkPSWdP3F13FkqZIbAZS0PAe
+	Z2IzF2nbP4jwA7EBhrl3TL9KHixicV0cJKpK4L/slIZsNZXmn1QC+MRsbayB8JpcslVqqXco+nD
+	EenOuFYdES2oXdjVRDCZyhAZm3577eti2GkdmkHbgDOzwv+5iwZyrc0m8Q==
+X-Received: by 2002:a05:600c:870e:b0:4bd:8248:bb01 with SMTP id 5b1f17b1804b1-4bdcf8ce606mr453850155e9.20.1798762972400;
+        Thu, 31 Dec 2026 16:22:52 -0800 (PST)
 Received: from [192.168.0.13] ([24.133.120.15])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef44748f1dsm74800524f8f.21.2026.12.31.16.22.08
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f71f3sm978755785e9.12.2026.12.31.16.22.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 16:22:08 -0800 (PST)
+        Thu, 31 Dec 2026 16:22:52 -0800 (PST)
 From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Date: Fri, 01 Jan 2027 03:22:03 +0300
-Subject: [PATCH] Bluetooth: L2CAP: Don't delete ECRED channels whose
- response is pending
+Date: Fri, 01 Jan 2027 03:22:46 +0300
+Subject: [PATCH] HID: asus: Don't take a runtime PM reference in the
+ reset_resume handshake
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,91 +94,152 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-bt-ecred-disconn-v1-1-5f19bff8f00c@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBG4auQWTsJUxqIXIW4kPYXxkUhHTQmh
- Ltbcfkt3tvJkBVGfbVTxltNl1Qgl4rCfE8TWGMxudq14hrhcWOEjMhRLSwpMa6+k7bx8CJUsjX
- joZ9zOdz+ttf4RNh+HzqOL4KHS410AAAA
-X-Change-ID: 20261231-bt-ecred-disconn-e9471634e411
-To: Marcel Holtmann <marcel@holtmann.org>, 
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, 
+Message-Id: <20270101-hid-asus-reset-resume-v1-1-6f38fd933980@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQ6CMBCE4Vche3YTuiJGX8V4KO0AayKaLjUmh
+ Hen6GWS7zD/QoakMLpWCyV81PQ1FbhDRWH00wDWWExSS+vk6HjUyN6ycYJh3jc/wYJT9M350gU
+ JVL7vhF6/v+7t/rfl7oEw7zFa1w2xZAZheQAAAA==
+X-Change-ID: 20261231-hid-asus-reset-resume-2e5da479bc2c
+To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>
+Cc: Hans van Essen <hans@kilurion.com>, linux-input@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
  =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762928; l=3135;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762971; l=5249;
  i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=Ex214oEbFWKEGjRXRyoBuDVqbrBS20fao4MQJlmEbO4=;
- b=yZV1QDDlaEyFhF2Pf5xIwWDUH+ZjkWPo895gjt3GzFSwNSx7bcl6n5k/KITECe2CzUb/98MxM
- jJgPSDCf0efBvBGz5u+sqedH0TKzez+cH1LLqGPMhZbDqP1GdBXOopX
+ bh=oY/H5KfrpLDTBtND+fwlk8jab8qNYPkkm72or/6B4tg=;
+ b=YI5c5YHLbXJJ39/kbpXEz0fG/TLjYjxftzkbH9GWHGOVdn79mhX1yHMttCkgxCEshAmyrZZf1
+ 5vqcrUWWa6YAp/zBNTZ2wKlG11vPawLjqEzztjxsiDkDqruEk7lbc8T
 X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
  pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
 
-The response to an L2CAP_CREDIT_BASED_CONNECTION_REQ is only sent once
-all of its deferred channels have been accepted or refused, and
-__l2cap_chan_close() takes care not to delete a channel of the request
-before that. l2cap_disconnect_req() does not: it looks the channel up by
-the destination CID alone and deletes it, even though the peer can't
-know that CID yet. The CIDs are allocated in order, so the peer can
-guess it.
+Since commit 7c2f5e907f23 ("HID: asus: Resume the device before sending
+feature reports"), asus_kbd_set_report() calls hid_hw_power(), which for
+usbhid is usb_autopm_get_interface(). asus_reset_resume() sends the
+handshake through asus_initialize_reports() -> asus_kbd_init() ->
+asus_kbd_set_report().
 
-If another channel of the request has already been accepted, nothing
-sends the response afterwards. That channel then stays connected with
-FLAG_DEFER_SETUP set and the ident of the request, with its timer
-already stopped since commit 943c69260f00 ("Bluetooth: L2CAP: Fix
-deferred LE channels being disconnected once accepted"), until its
-owner closes it. Because the duplicate ident check in
-l2cap_ecred_conn_req() only counts channels still in BT_CONNECT2, the
-peer can then send a new request with the same ident and five more
-channels. l2cap_ecred_rsp_defer() walks all six, includes the stale
-channel in the response and reaches the WARN_ON_ONCE() that is meant to
-be unreachable.
+When a runtime resume of the USB device ends in a reset-resume (the
+RESET_RESUME quirk, the port no longer being enabled, or the device not
+answering GET_STATUS after resume), ->reset_resume() runs from
+usb_runtime_resume() while the USB device is RPM_RESUMING. The interface
+has no runtime PM callbacks and is still suspended, so rpm_resume() on
+it resumes the parent, and rpm_resume() on the parent waits for the
+RPM_RESUMING transition to finish. That transition is the one that
+called ->reset_resume(), so the task hangs. This is the same problem
+commit 2dc4e4317684 ("HID: apple-touchbar: avoid nested runtime PM in
+PM callbacks") fixed for the Touch Bar.
 
-Reject the disconnection with an invalid CID command reject, as for a
-channel that doesn't exist, while its response is still pending.
+Split the request into asus_kbd_set_report_active(), which expects the
+device to be awake, and use it for the handshake. Take the reference
+around asus_initialize_reports() in probe instead, where the device can
+be autosuspended if hid-asus binds after usbhid, and leave
+->reset_resume() without one. asus_kbd_set_report() keeps the reference
+for the deferred backlight writes the commit above was about.
 
-Fixes: 15f02b910562 ("Bluetooth: L2CAP: Add initial code for Enhanced Credit Based Mode")
+Fixes: 7c2f5e907f23 ("HID: asus: Resume the device before sending feature reports")
+Cc: stable@vger.kernel.org
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
 ---
-The peer needs an ECRED listener with BT_DEFER_SETUP and two or more
-channels in one request, one of them already accepted by userspace.
-The result is a stuck channel and a WARN; I found no memory corruption.
+The hang needs autosuspend enabled for the keyboard (power/control set
+to auto, as TLP and powertop do) and a runtime resume that ends in a
+reset-resume. A USB device that claims an ASUS ID can force the latter
+by not answering GET_STATUS after resume. Resumes that don't reset are
+not affected, because asus_resume() only queues the backlight write.
 
-The duplicate ident check in l2cap_ecred_conn_req() could also count
-accepted channels whose response is still pending, but with this change
-such a channel can no longer be left behind, so I kept it minimal.
+I only followed the runtime resume path. I haven't checked whether a
+system resume of a keyboard that was already runtime suspended can end
+up in the same wait.
+
+7c2f5e907f23 was also queued by AUTOSEL for 7.3, hence the stable tag.
 
 Based on current mainline (f69035c81d). Build-tested with LLVM=1 W=1 on
 x86_64. Not tested with real hardware.
 ---
- net/bluetooth/l2cap_core.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ drivers/hid/hid-asus.c | 38 ++++++++++++++++++++++++++++----------
+ 1 file changed, 28 insertions(+), 10 deletions(-)
 
-diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
-index c2e3327e6c..a247f1ffc0 100644
---- a/net/bluetooth/l2cap_core.c
-+++ b/net/bluetooth/l2cap_core.c
-@@ -5035,6 +5035,17 @@ static inline int l2cap_disconnect_req(struct l2cap_conn *conn,
+diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
+index e41874df54..5d1fc9b0b6 100644
+--- a/drivers/hid/hid-asus.c
++++ b/drivers/hid/hid-asus.c
+@@ -629,9 +629,10 @@ static int asus_raw_event(struct hid_device *hdev,
+ 	return 0;
+ }
  
- 	lockdep_assert_held(&chan->conn->lock);
+-static int asus_kbd_set_report(struct hid_device *hdev, const u8 *buf, size_t buf_size)
++/* The device must not be runtime suspended */
++static int asus_kbd_set_report_active(struct hid_device *hdev, const u8 *buf,
++				      size_t buf_size)
+ {
+-	int ret;
+ 	struct hid_report *report;
  
-+	/* The peer can't know the CID of a channel whose Enhanced Credit
-+	 * Based connection response hasn't been sent yet, and deleting it
-+	 * here would leave the response for the rest of its request unsent.
+ 	/*
+@@ -649,17 +650,24 @@ static int asus_kbd_set_report(struct hid_device *hdev, const u8 *buf, size_t bu
+ 	if (!dmabuf)
+ 		return -ENOMEM;
+ 
++	/*
++	 * The report ID should be set from the incoming buffer due to LED and key
++	 * interfaces having different pages
 +	 */
-+	if (l2cap_chan_ecred_rsp_pending(chan)) {
-+		l2cap_chan_unlock(chan);
-+		l2cap_chan_put(chan);
-+		cmd_reject_invalid_cid(conn, cmd->ident, dcid, scid);
-+		return 0;
-+	}
++	return hid_hw_raw_request(hdev, buf[0], dmabuf, buf_size, HID_FEATURE_REPORT,
++				  HID_REQ_SET_REPORT);
++}
 +
- 	rsp.dcid = cpu_to_le16(chan->scid);
- 	rsp.scid = cpu_to_le16(chan->dcid);
- 	l2cap_send_cmd(conn, cmd->ident, L2CAP_DISCONN_RSP, sizeof(rsp), &rsp);
++static int asus_kbd_set_report(struct hid_device *hdev, const u8 *buf, size_t buf_size)
++{
++	int ret;
++
+ 	/* The device may be runtime suspended, e.g. for a deferred backlight change */
+ 	ret = hid_hw_power(hdev, PM_HINT_FULLON);
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	/*
+-	 * The report ID should be set from the incoming buffer due to LED and key
+-	 * interfaces having different pages
+-	 */
+-	ret = hid_hw_raw_request(hdev, buf[0], dmabuf, buf_size, HID_FEATURE_REPORT,
+-				 HID_REQ_SET_REPORT);
++	ret = asus_kbd_set_report_active(hdev, buf, buf_size);
+ 	hid_hw_power(hdev, PM_HINT_NORMAL);
+ 	return ret;
+ }
+@@ -674,7 +682,11 @@ static int asus_kbd_init(struct hid_device *hdev, u8 report_id)
+ 		     0x65, 0x63, 0x68, 0x2e, 0x49, 0x6e, 0x63, 0x2e, 0x00 };
+ 	int ret;
+ 
+-	ret = asus_kbd_set_report(hdev, buf, sizeof(buf));
++	/*
++	 * Runtime PM is up to the caller: ->reset_resume() can't take a
++	 * reference, as that would wait for the resume that called it.
++	 */
++	ret = asus_kbd_set_report_active(hdev, buf, sizeof(buf));
+ 	if (ret < 0) {
+ 		hid_err(hdev, "Asus handshake %02x failed to send: %d\n",
+ 			report_id, ret);
+@@ -1702,8 +1714,14 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
+ 		return ret;
+ 	}
+ 
+-	if (!drvdata->tp)
++	if (!drvdata->tp) {
++		/* The device may be autosuspended if hid-asus was bound late */
++		int pm = hid_hw_power(hdev, PM_HINT_FULLON);
++
+ 		asus_initialize_reports(hdev);
++		if (pm >= 0)
++			hid_hw_power(hdev, PM_HINT_NORMAL);
++	}
+ 
+ 	if (asus_has_report_id(hdev, FEATURE_KBD_REPORT_ID) &&
+ 	    ((hdev->product == USB_DEVICE_ID_ASUSTEK_XGM_2022) ||
 
 ---
 base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
-change-id: 20261231-bt-ecred-disconn-e9471634e411
+change-id: 20261231-hid-asus-reset-resume-2e5da479bc2c
 
 Best regards,
 --  
