@@ -1,55 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798835434;
-	b=AWSFe7eps5cN/kSjIrnuKaOiyrpwFd+fijB0TfJbFM72ZIl02FeD/glfK2oqBvnKxTdu
-	 5r9QcBQ8fmcSPkuK4JG88Bwga7f5H2fKH0hQlm3wkc0vjmWeWvuhkxWVsOqAVD1eE8gT3
-	 UyTJFgl/I2GFTHksZBuGDJCd2ig04TaHa8PvCSeiYy1oKmVkM0DfC7R5QifDnXt5cunzS
-	 2M6r+cdNaKXVP6Dgn/SSnmY48oOz2p5RTEm1FsCYLjwAhUKCP3LArwWPtZ4XLoh1gQ4vW
-	 uo6uiHJgNATb7jfg1v6FGSqMzYYa8BQ6dZFJnu/55xC8OvdAh1x9bnwfvD+8Bc4XPWg==
+	t=1798835508;
+	b=qAuPq8Oty4TGVB0VEE0B2dOt6+c+y6l3X6+45QU0Tmoiaxu7bFgnX98riHUZ114mqCLD
+	 j08nDRfJwDBY5qwlZntGynbslZ3+CGeMaLWKYD4uCbIc6JBvbIVRgTS9Cv9ts1iNaJOsv
+	 rTWZc1Irxxud63EQEZbjgmuW2WzbOFMd3/7PXI1aretzwZoT3q2S2IFkSDjXrzyIUv2Np
+	 5i6AO7XLRKV4WM+pv/maXATChkc8IkOnORTDsAHICjo2QpfpW3oRoniHo62DZy4a5Mu29
+	 5TAQRhQfjEKLwtbBoqqTbPQIlGpxPWJOc8TceNBnYSYsYUaca5kTJB22ZfdGtKIXMiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798835434;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=gEcjh0qgwQMHNmgldyXUwIxqDIXPlImww2z9jvz0/uU=;
-	b=h16Ctcse13d6zdEUzL3AmPSndysBf+xPm+lSDg0Dw78pMG+Q1fh922gGWGndZfR2Mtqh
-	 8rXzbq1DXreVbUlPgCWJrG85t+GAf+veDrYwFPZiB7L8Sap73XHZVCaaFsK34FG0MXor7
-	 XqHK+HvxYV429qJsNOs38ZSlbrCZ0GD6mLvT8ZDO9QU2zGaMVIjaRv2eaiQY98eJoYLAK
-	 /z+JqwWFIMzVqQ634qkU4FIdUaNtc5JMsmJrkz7OblsCyDpXHqKSqWk+VDvrdFszVyRhC
-	 eRU5egYVENozUn6SDiHPnfBCz8kh2yZlnUHZL8UGVlZ4JzUwF/6bChUYQakKuNyFCaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798835508;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=be6wz/kblydEqi4pyrY9V9orlx1ya50j/L1OQemfQKQ=;
+	b=mkhsnoq+StOUZm9b4wrrt0vCNyKMQcCaEhjD8EiQpuXmvQJLByCZPcHsTLih7wEdXjIO
+	 nN6lYMUiYmdiTsZmmRqsHTWxlo5q+55QOfXhNB/JbgO86980LPzWQnT+Spg9457ytXw3/
+	 2zYsR2kVxwGbTbZr8isOlUmsqXXXsVCnleDRsZHlLW68ljGAMDpnoLywd4nUBHesn0WtJ
+	 UQKP0GyiDq6/jBUNCcLDyASl7ceFbOH7Kw5iHmYqCtRv8fjq1zuCa4o+pFjq7s2e0CeS+
+	 q8CFoV82M7OxDZD3oDxFfNONlckxK7feLD5xtvpzEglUoSGLacNXMQeKtkinpiYeW7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=reusswig.codes;
-	spf=pass smtp.mailfrom=reusswig.codes;
-	dkim=pass header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=hICv2O0m;
-	arc=none smtp.remote-ip=79.135.106.111
-Received: from mail-106111.protonmail.ch (mail-106111.protonmail.ch [79.135.106.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aJ0f43Eu;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30A59606A31F;
-	Fri,  1 Jan 2027 20:30:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30A59606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=reusswig.codes
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=reusswig.codes
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E5DA606A683
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 20:31:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E5DA606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=reusswig.codes header.i=@reusswig.codes header.a=rsa-sha256 header.s=protonmail3 header.b=hICv2O0m
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=reusswig.codes;
-	s=protonmail3; t=1798835432; x=1799094632;
-	bh=gEcjh0qgwQMHNmgldyXUwIxqDIXPlImww2z9jvz0/uU=;
-	h=From:Date:Subject:Message-Id:References:In-Reply-To:To:Cc:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=hICv2O0mVKdh/Uk7Rcyrnjyfo9X85QC9tKJzxtyDWj8GAQNqBWB/x+/s6ho/m7md3
-	 zkRGcPvbg5ABiyIPxkZjwNT6ng63ECCY4lQn8qset7padcVdvFSbjK59OW/gr9Y8HJ
-	 Ae9UnB+Py8f6Sf9j2kFKjhVMeag1TpHgrBgLx2swO29FrM5g2bGtvXU6i1tPRID8G4
-	 obz4lJPLnylp9nQ0fOXHlhCetA1tl0X6Qc6wFOkV0k1ejETMAE9SpXOUROqnl2cEgn
-	 hsJH/8FXf04B19z5OHHxQ3Wgl2TNvSVzm2ku3qzBUQAJlpEfWs1co4foo5xUQy73GG
-	 aajpgIwOw8+3Q==
-X-Pm-Submission-Id: 4k1Fmz2SdQz1DDWb
-From: =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
-Date: Fri, 01 Jan 2027 21:29:11 +0100
-Subject: [PATCH v3 12/12] KVM: selftests: Check VMX capabilities for CET in
- L2 with MBEC
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aJ0f43Eu
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4f221208eb4so117773f8f.1
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 12:31:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798835506; x=1799440306; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=be6wz/kblydEqi4pyrY9V9orlx1ya50j/L1OQemfQKQ=;
+        b=aJ0f43Euat/Y3nvTtK1E7mEKXhz4n2YXuyul3MvClKDL3ztijcteiRnY+D5OWOMDca
+         ow1G1TbrtfxykTazU0NPDg8dZLQ6x1XQ9TLFAvt7euDZxa5Q7Uqryh7BmApxECap8Yqo
+         brVzyhis3USQI1SasHFSu44mQHcannA27EQcYF0Gvz1jbPYvLUM1bBbrCFBtBYcfETRF
+         Nda6Ki67T47q2EUWvs3iUbe1E5bnCaEjp3dTxNCdnOWUqjFEEbwZnS3Z9kQLLvc3Q8wu
+         rTYAX0bhk1+1NeXUuVsYDiMPDHOi7cisZssqRiVmlMQu866iaUcb5K1cLdbq04EnylOD
+         bgMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798835506; x=1799440306;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=be6wz/kblydEqi4pyrY9V9orlx1ya50j/L1OQemfQKQ=;
+        b=tfuTdeFy6lffNJN9+RSq5ChM+D6nPOaXcfyjtYtDZa3zU2jR5xxNJCMJ9/tiX1bLq0
+         wlpurN+T69oO8ip0gM7tdEkHesIY/m4FkrxF+BawrRaRtUb0JWWwar8IdDEW1aqqRwVh
+         8k7rJp7ORPRYe/r11nPzyKTmmqAR5V28VVao0+NifgA8HWW9OQ6u9jxs8oXLCJNYMx1F
+         7GHCuMkpOF6eG0FELTOIjNwB32/mVgTUb2V4+wNQemF23ODBnPbzD2JAb0wD75riZ+o4
+         J5Kh7pLgTso0o0tUZpruSbvjXF4Gcu/s7Tr3Eo1jpKAF+F8Ew/3bgHV9A3pH5UPj2xZQ
+         Ry0A==
+X-Forwarded-Encrypted: i=1; AL+hErEzGRHMI411V1vpvShDQmtWUUU6LtS0DY+Y4hadO6i12T/mLhgL2wzu7Q26IXX8aYtyiUwD1uYa6o3PdBk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHjOKZu2psC06OqQuO0XxK+3tCYNU9+tn3UlnGVdcTgGu3K3lx/
+	LozKlnhKp4CSDhDq29teTdG8f1bxI0ujMLWiiyWwSpyLWaEuIb8EXSLMP0T45ly9RqjTmw==
+X-Gm-Gg: AZFdTZfVgaEp+PjvjkfgPqEs9zmS5ECrVgduEvVnrKJuoXihzF5samrqvf/qK1SnsTE
+	v3/TQZbY2e9TMvxpcpGYV18v5ilS/VF9PwACd+/tcnFr4PZDQrK9ICr4AnB3c2tGqCodA4guV0U
+	W/apKMV55zF68P816R4aE7Lg6EpnVxU1PcwTI/4q30ymrqv8ohb8Sst05/aZRhS1UKlFfOB2ysl
+	lGMR2x71ReSms5Hm5CTtWUTaACKFjAE6Vrdvy+143hXWwYZgBjjoStBjRT87/QjDHlsqbLpf7Tu
+	aNeTGTFTppkc5tvRAVTMCy07TafzL4pnrQUGo6pO+pXeEdPHBO1pdAm4WKBetpo2xp7CLkc4In3
+	h4tEJ6uN5XF2nM4Q3JGgtXFlslozyzZws9xynEH5QB/8g0QJbsfgMty+I2625EXTz0uPiGTkVL8
+	2jCzeUPMHJpuxbwPnNRI91uPglG8NZUzC4UbOmC9WTHWNNAYjU1r1OyW13qAbaVqA6fCC9vYFVd
+	MOLzBCkJnIPfYtL/vuwXKA84AflnqF06EyrPmHDtsFfpMvbelbSqA0fcbAjqpR2GKsJgHI/HjGX
+	oCH3ccBAGgZUpMVtFbO77QDXxOLm9Or1ppteY8IhsWKuuk1bHtJxLHBXlnKQ0NJJjeWdL8VRwd1
+	fzt+1HIWP5xcgz0V17rLMATJjtJiSrQI1yV3Uhv53NxjWG2ZTmEoV1VnE3FlbWZhjk7mtSc78kK
+	NnT9xEAzqiDQfjfbbF
+X-Received: by 2002:a05:6000:184b:b0:4ef:df90:e8a0 with SMTP id ffacd0b85a97d-4f00dee902emr48531180f8f.26.1798835506401;
+        Fri, 01 Jan 2027 12:31:46 -0800 (PST)
+Received: from rumirand-microsoft-surfacepro.lan (136.red-80-29-143.dynamicip.rima-tde.net. [80.29.143.136])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm75876479f8f.6.2027.01.01.12.31.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 Jan 2027 12:31:46 -0800 (PST)
+From: =?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
+To: tyler.baker@oss.qualcomm.com,
+	srini@kernel.org
+Cc: ekansh.gupta@oss.qualcomm.com,
+	shengchao.guo@oss.qualcomm.com,
+	dmitry.baryshkov@oss.qualcomm.com,
+	arnd@arndb.de,
+	gregkh@linuxfoundation.org,
+	linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Ram=C3=B3n=20Jes=C3=BAs=20Miranda?= <ramonjesusmiranda@gmail.com>
+Subject: Re: [PATCH] misc: fastrpc: do not use the DMA API after the channel is removed
+Date: Fri,  1 Jan 2027 21:31:30 +0100
+Message-ID: <20270101203130.632944-1-ramonjesusmiranda@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <179880782715.805945.1762672129112989336@oss.qualcomm.com>
+References: <20261224220647.289033-1-ramonjesusmiranda@gmail.com> <179880782715.805945.1762672129112989336@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,235 +107,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20270101-nested-sss-v3-12-ec62e7267cd1@reusswig.codes>
-References: <20270101-nested-sss-v3-0-ec62e7267cd1@reusswig.codes>
-In-Reply-To: <20270101-nested-sss-v3-0-ec62e7267cd1@reusswig.codes>
-To: Sean Christopherson <seanjc@google.com>, 
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>, 
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
- "H. Peter Anvin" <hpa@zytor.com>, Jon Kohler <jon@nutanix.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>
-Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- Chao Gao <chao.gao@intel.com>, Maxim Levitsky <mlevitsk@redhat.com>, 
- Vitaly Kuznetsov <vkuznets@redhat.com>, 
- Panayotis Katsaloulis <panayotis@panayotis.com>, 
- Nathan Sawyer <nathan@nathan2.com>, 
- =?utf-8?q?Dennis_Reu=C3=9Fwig?= <dennis@reusswig.codes>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7188; i=dennis@reusswig.codes;
- h=from:subject:message-id; bh=s9IC3BC3qK50FJXNVLh4qDZrxIPZehXU0RjtuR5PvFo=;
- b=owEBbQKS/ZANAwAIAWBucoRlTGuCAcsmYgBrOAy9U7YEWfyYYCD2SMRFs6t4NFQ3g4/heY2h6
- kkDjalExG+JAjMEAAEIAB0WIQS59eJ1vy/tsv/LkIBgbnKEZUxrggUCazgMvQAKCRBgbnKEZUxr
- gqxLD/4mNa+qh/ROs9DsMSmvJ/QheLp3rO1HIdP7nx8VaXsNKYZIebPLVdMw7A/xwpPBriYf5rl
- gsMvGziNpS/VRa8jck3bFxBzVzre/IkJXaMkHMhJRi/nojb/j1wEL+Wm1zDfuI+QXfrjHNJY4n2
- FXHqDHjJ8gJ4PTeEmOZWlV9/GBH3WZ671me/2ayqbZ9/sS4qEflg99NyiVKa9mveZ2pD66En22V
- 3gXF+16VJPoX2yXGuRVGbrGvgxchDubn43DDAAsSEup6rexwi7znLtAKUoOteB9ZQ1hC4DGWbgB
- j9uaIqBjt3l3Ukoyt4kfNtVyL3IYj7r4SzBDYOule7d/doVHN7BKUhiVwtyCKY0izNbFH+SkuEJ
- MxEGsH4caRWw/jIsmG+w4XPJxY88vGAyJFeeM2LGs504EP8tBMoJqOTE8/Gy4NNNrkD0LX6msvV
- l8li3Pj5ObUHkITIGFDPkba+aJVdZEI2WeJEX7QmF9qlihpwqpCVgYekobn+cGwxd8ifAYFuinz
- ssKG/TK7owDhRBADqmnyGi2TDeE3aDoXhO907rcczJc66M3TU35r2XdY2DsliRNCxuzYTpnbqBg
- u+XC3bMAcw9g4iSzujp90FvoU9uy5+4T1l+RkYFvxWGbjSESpZ0nVfi2OSR/7DgJdd+OonN8O3m
- vm2CV5uf3HKOFbA==
-X-Developer-Key: i=dennis@reusswig.codes; a=openpgp;
- fpr=D8E955E3BCD7A0A0DEDE55D1B92D668A3A02E8CA
 
-Hyper-V enables CET for its guests when L1 is offered mode-based
-execute control.  It then needs supervisor shadow-stack control for
-nested EPT and the VM-entry and VM-exit controls that load CET state,
-with and without the enlightened VMCS.  Read the capabilities from L1,
-once without and once with eVMCS, since KVM filters the control MSRs
-for eVMCS only for reads by the guest.
+On Fri, Jan 01, 2027 at 07:50:27AM -0500, Tyler Baker wrote:
+> I tried this on a Maili MTP. Crashing the CDSP while fastrpc still holds
+> buffers used to oops in fastrpc_buf_free every time, and with your patch
+> the kernel survives it.
 
-KVM can offer them only if the host has them, so take the expectations
-from the host's VMX capability MSRs through /dev/cpu/N/msr, and skip if
-they cannot be read.  This keeps the test from failing where the host
-itself is a guest of a hypervisor that does not offer them.  The CET
-controls and supervisor shadow-stack control are separate subtests.
+Thank you for testing it, Tyler.
 
-Without the fixes in this series the test fails: supervisor
-shadow-stack control is missing, and with eVMCS also the CET controls.
+Shawn had already posted a series that fixes the same problem:
 
-Signed-off-by: Dennis Reußwig <dennis@reusswig.codes>
----
- tools/testing/selftests/kvm/Makefile.kvm           |   1 +
- .../selftests/kvm/x86/vmx_nested_cet_caps_test.c   | 151 +++++++++++++++++++++
- 2 files changed, 152 insertions(+)
+  https://lore.kernel.org/all/20261213144138.99522-1-shengchao.guo@oss.qualcomm.com/
 
-diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 05b92a086670..9bf08f1601a7 100644
---- a/tools/testing/selftests/kvm/Makefile.kvm
-+++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -150,6 +150,7 @@ TEST_GEN_PROGS_x86 += x86/vmx_invalid_nested_guest_state
- TEST_GEN_PROGS_x86 += x86/vmx_nested_la57_state_test
- TEST_GEN_PROGS_x86 += x86/vmx_nested_mbec_test
- TEST_GEN_PROGS_x86 += x86/vmx_nested_sss_test
-+TEST_GEN_PROGS_x86 += x86/vmx_nested_cet_caps_test
- TEST_GEN_PROGS_x86 += x86/apic_bus_clock_test
- TEST_GEN_PROGS_x86 += x86/apic_id_routing_test
- TEST_GEN_PROGS_x86 += x86/xapic_ipi_test
-diff --git a/tools/testing/selftests/kvm/x86/vmx_nested_cet_caps_test.c b/tools/testing/selftests/kvm/x86/vmx_nested_cet_caps_test.c
-new file mode 100644
-index 000000000000..70af93eff684
---- /dev/null
-+++ b/tools/testing/selftests/kvm/x86/vmx_nested_cet_caps_test.c
-@@ -0,0 +1,151 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * VMX capabilities that L1 needs to run L2 guests with CET.
-+ *
-+ * Hyper-V enables CET for its guests when L1 is offered mode-based execute
-+ * control (MBEC).  It then needs supervisor shadow-stack control for nested
-+ * EPT (IA32_VMX_EPT_VPID_CAP bit 23) and the VM-entry/VM-exit controls that
-+ * load CET state, with and without the enlightened VMCS.  KVM can offer them
-+ * only if the host has them, so the expectations come from the host's VMX
-+ * capability MSRs, read through /dev/cpu/N/msr.  KVM filters the control
-+ * MSRs for eVMCS only when the guest reads them, so L1 reads them itself.
-+ */
-+#include <fcntl.h>
-+#include <sched.h>
-+#include <unistd.h>
-+
-+#include "test_util.h"
-+#include "kvm_util.h"
-+#include "processor.h"
-+#include "hyperv.h"
-+#include "vmx.h"
-+
-+static void guest_code(u64 expect_cet_ctls, u64 expect_sss)
-+{
-+	u64 ctls2 = rdmsr(MSR_IA32_VMX_PROCBASED_CTLS2);
-+	u64 ept_cap = rdmsr(MSR_IA32_VMX_EPT_VPID_CAP);
-+	u64 exit_ctls = rdmsr(MSR_IA32_VMX_TRUE_EXIT_CTLS);
-+	u64 entry_ctls = rdmsr(MSR_IA32_VMX_TRUE_ENTRY_CTLS);
-+
-+	/* KVM has MBEC, see main(), and must also offer it with eVMCS. */
-+	__GUEST_ASSERT((ctls2 >> 32) & SECONDARY_EXEC_MODE_BASED_EPT_EXEC,
-+		       "MBEC is not offered, secondary controls 0x%lx", ctls2);
-+
-+	if (expect_cet_ctls) {
-+		__GUEST_ASSERT((exit_ctls >> 32) & VM_EXIT_LOAD_CET_STATE,
-+			       "MBEC offered but the VM-exit control to load CET state is not, exit controls 0x%lx",
-+			       exit_ctls);
-+		__GUEST_ASSERT((entry_ctls >> 32) & VM_ENTRY_LOAD_CET_STATE,
-+			       "MBEC offered but the VM-entry control to load CET state is not, entry controls 0x%lx",
-+			       entry_ctls);
-+	}
-+
-+	if (expect_sss)
-+		__GUEST_ASSERT(ept_cap & VMX_EPT_VPID_CAP_SSS,
-+			       "MBEC offered but supervisor shadow-stack control is not, EPT capabilities 0x%lx",
-+			       ept_cap);
-+
-+	GUEST_DONE();
-+}
-+
-+static bool read_host_msr(int fd, u32 msr, u64 *val)
-+{
-+	return pread(fd, val, sizeof(*val), msr) == sizeof(*val);
-+}
-+
-+/* Returns false if the host's VMX capability MSRs cannot be read. */
-+static bool host_expectations(u64 *expect_cet_ctls, u64 *expect_sss)
-+{
-+	u64 ept_cap, exit_ctls, entry_ctls;
-+	char path[32];
-+	bool ok;
-+	int fd;
-+
-+	/* All CPUs have the same capabilities, so use the current one. */
-+	snprintf(path, sizeof(path), "/dev/cpu/%d/msr", sched_getcpu());
-+	fd = open(path, O_RDONLY);
-+	if (fd < 0)
-+		return false;
-+
-+	ok = read_host_msr(fd, MSR_IA32_VMX_EPT_VPID_CAP, &ept_cap) &&
-+	     read_host_msr(fd, MSR_IA32_VMX_TRUE_EXIT_CTLS, &exit_ctls) &&
-+	     read_host_msr(fd, MSR_IA32_VMX_TRUE_ENTRY_CTLS, &entry_ctls);
-+	close(fd);
-+	if (!ok)
-+		return false;
-+
-+	*expect_cet_ctls = ((exit_ctls >> 32) & VM_EXIT_LOAD_CET_STATE) &&
-+			   ((entry_ctls >> 32) & VM_ENTRY_LOAD_CET_STATE);
-+	*expect_sss = (ept_cap & VMX_EPT_VPID_CAP_SSS) &&
-+		      (ept_cap & VMX_EPT_VPID_CAP_ADVANCED_VMEXIT_INFO);
-+	return true;
-+}
-+
-+static void run_test(bool evmcs, u64 expect_cet_ctls, u64 expect_sss)
-+{
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	struct ucall uc;
-+
-+	vm = vm_create_with_one_vcpu(&vcpu, guest_code);
-+	if (evmcs) {
-+		vcpu_set_hv_cpuid(vcpu);
-+		vcpu_enable_evmcs(vcpu);
-+	}
-+
-+	vcpu_args_set(vcpu, 2, expect_cet_ctls, expect_sss);
-+	vcpu_run(vcpu);
-+	TEST_ASSERT_KVM_EXIT_REASON(vcpu, KVM_EXIT_IO);
-+
-+	switch (get_ucall(vcpu, &uc)) {
-+	case UCALL_ABORT:
-+		REPORT_GUEST_ASSERT(uc);
-+		break;
-+	case UCALL_DONE:
-+		break;
-+	default:
-+		TEST_FAIL("Unexpected ucall %lu", uc.cmd);
-+	}
-+
-+	kvm_vm_free(vm);
-+}
-+
-+static void report(bool expected, const char *check, const char *mode)
-+{
-+	if (expected)
-+		ksft_test_result_pass("%s, %s\n", check, mode);
-+	else
-+		ksft_test_result_skip("%s, %s: the host does not have it\n", check, mode);
-+}
-+
-+int main(int argc, char *argv[])
-+{
-+	const char *cet_ctls = "VM-entry/exit controls for CET state with MBEC";
-+	const char *sss = "supervisor shadow-stack control with MBEC";
-+	u64 expect_cet_ctls, expect_sss;
-+
-+	TEST_REQUIRE(kvm_cpu_has(X86_FEATURE_VMX));
-+	TEST_REQUIRE(kvm_cpu_has_ept());
-+	TEST_REQUIRE(kvm_cpu_has(X86_FEATURE_SHSTK));
-+	TEST_REQUIRE(kvm_cpu_has_secondary_exec_control(SECONDARY_EXEC_MODE_BASED_EPT_EXEC));
-+	__TEST_REQUIRE(host_expectations(&expect_cet_ctls, &expect_sss),
-+		       "Cannot read the host's VMX capabilities from /dev/cpu/N/msr");
-+
-+	ksft_print_header();
-+	ksft_set_plan(4);
-+
-+	run_test(false, expect_cet_ctls, expect_sss);
-+	report(expect_cet_ctls, cet_ctls, "without eVMCS");
-+	report(expect_sss, sss, "without eVMCS");
-+
-+	if (kvm_has_cap(KVM_CAP_HYPERV_ENLIGHTENED_VMCS)) {
-+		run_test(true, expect_cet_ctls, expect_sss);
-+		report(expect_cet_ctls, cet_ctls, "with eVMCS");
-+		report(expect_sss, sss, "with eVMCS");
-+	} else {
-+		ksft_test_result_skip("%s, with eVMCS: eVMCS not supported\n", cet_ctls);
-+		ksft_test_result_skip("%s, with eVMCS: eVMCS not supported\n", sss);
-+	}
-+
-+	ksft_finished();
-+}
+I think it is the better fix. It keeps the compute-cb devices, so buffers
+and maps can still be released properly after the channel is removed. My
+patch leaks the buffers, skips the unmap, and still passes the removed
+device to dma_buf_detach(), as the Sashiko review points out.
 
--- 
-2.53.0
+Srinivas, please ignore my patch and take Shawn's series instead. I have
+not tested that series on my Surface Pro 11.
 
+I checked the review comments with the help of an AI assistant (Claude).
