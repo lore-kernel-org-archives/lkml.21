@@ -1,83 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798771536;
-	b=J10JalMyIk+Cliyevj3aubsrdups1ldGGI2pDUKk/jK5gmmulye6bod2OVBuUN9o4IQs
-	 r8vgrgz++PnqiQRjHO1FsW4hckPHBF9k9U8SnGxjg3KVFCUySLfqzJUfTQdb3//bPsQ5+
-	 cQrzNGloATTv1czz8FtP+Wsv/mLgUIlIPS7HSR205Og6KEpXZUGVIMdyTOQbzpiGhaak7
-	 5/AlKNIsZ2Mgyuxgt2rQ2OzMhc7jj+IWIoIc+FSTqPssM7RKEdNC3qH1tlsp8px9JZxs8
-	 QYwmiduBtDhWsuLdIgbPPQbkh1W1Q81hpXu96YAb2ffP2ps7mAqugZPmWNX8Sp9jVoQ==
+	t=1798771558;
+	b=ordqJSjn59dvWGhrp/nrEc+67NJAGfDym7jn7/diSuIc7bl3GA+rMGsBa0Syy1GDUGAi
+	 QMKmKgnBf1jHm2GQF+yKprBWmSHlrY6mN0Bqid4NCchltV3USMvvNobuCWdtMl8eZxNY2
+	 cyR2toThaIgM3UxXIxvXvU+TGfwXaNuXeOmemiWbdcoouncrNqR6tmkOFrU+D7xCQ3+qL
+	 Q1cvNYOgvClR/SXFHmcL9oV0miMkz5DqNCqR+/FoeQMtWOfDpSSbP8WoKA2of640CEQ/Q
+	 jLGDMB/yYd0vDMQRPTVWwMtwyeoYmaaBsXGE7EKQ5pioKUrFKELVqmYBTF7PJlUYV1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798771536;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=yPcL+Q+tojrBKRqlFzv+cJfC5NLTNcRXSEnQq9mV0AY=;
-	b=zIufi7kSTgREjLilEWg25aRBgpOsjoGQFf9JXMKA5GzBqWSnMVA9ZiHETIA7oyL1g/vb
-	 NFxFkPFeDtAEgaMx447lOStpHx95qpRJD2vCV/nicEynRD6EuUj5L+FmYJrth/WnptLXr
-	 Icgmp2UM7I/DNWAs89wMgIYSa7pQt2S7tHi0SDgiN25Ks08l+LmFbjocU4mlQVT63xPRN
-	 iFfl85Az0ZL3ex+PFYnrY4gG7tomo4B0NugwcpYgm3TQQf+1Un0vAQTgz0wDgjTZ4sbyC
-	 5sBCsosOJ0dOiKhsm5v6PoNEtP8KG37pygMLe05U51czciKzkHoNsaZd4lQC2AOYK8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798771558;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oTR/CmLHj+x4PgtrNxePt5T5M5OqC0gRqhGQJL+mtSw=;
+	b=mYazZ4t3OJ4g1JSuzVQF/pIwqtydWlty4KR5tPt+HlSWfgGtbc5OSTIPIAMt+89RcQSo
+	 qSq26vQ2RsBtAciI/77WlA5fbUG1NAfci+9I3pZYrKpIWTpHIZ9WgmSz1vetVnhgiGBaa
+	 qXfPTd1kw1ifPbEfutHblXNbJusCHugcdD3JkcKbzoYPGbrlsQWjuZIuupdKBe7Dlr+u5
+	 y4IYwFQQnTj2XxrCMMynESQzPxsFosMnRbcVLQjNXAxZYnrzhZb5z43ZUW7luxkZSOP82
+	 PcUoohpgCwBZiU46+dO6X+XdxKI3kRqNlJWRevt6IZyZCqh5mdXtfkTUZqXuzuKBTjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DmAAAwgg;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lllg62gL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3CA6606A31F
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 02:45:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3CA6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31914606A31F;
+	Fri,  1 Jan 2027 02:45:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DmAAAwgg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798771536; x=1830307536;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=yPcL+Q+tojrBKRqlFzv+cJfC5NLTNcRXSEnQq9mV0AY=;
-  b=DmAAAwggH+Jo/vMA/Jfxg9F8LZIfPDw+IKFbVWq/23WIC7EA3WfoBxhw
-   pEQ/wRGg6cybzH+qUJ/ufgvrqoy826p6qiOOv+gmeQYaxm/WK5DYSFmVF
-   +QfdYu7k5eITMDS6o9Wg8h0Jt3z0HRUVnXpACpsA2uepQCaOijbrAFbzO
-   jt9MpXU0J06/W9LhkJ8SfT2GFcIraLU/sz5wDb+V/8aSfoRj1DmQ79NFe
-   3KSP/NHDTlhIhW3FvGpkuCLaNIZS+n7sxzYlm7gKeBDH23Mze/gePensT
-   M9jWrQyAViCi6duOT5DAxcuXA+cMJPa3Y9KK1apBPHy7DTiZxawUBe8nm
-   A==;
-X-CSE-ConnectionGUID: en9yuU8qQPisB8pllFMYiA==
-X-CSE-MsgGUID: eBz9EEWRTVCzIajDKyLDvA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7704028"
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7704028"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 18:45:35 -0800
-X-CSE-ConnectionGUID: n2UydWVvTaaQ0a50B3Q4rw==
-X-CSE-MsgGUID: ooUMmgusSn+lJEOqtnbj6w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="20860845"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by orviesa006.jf.intel.com with ESMTP; 31 Dec 2026 18:45:32 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjSe2-000000000ln-1E3l;
-	Fri, 01 Jan 2027 02:45:30 +0000
-Date: Fri, 1 Jan 2027 03:44:47 +0100
-From: kernel test robot <lkp@intel.com>
-To: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Drew Fustini <fustini@kernel.org>,
-	Kornel =?utf-8?Q?Dul=C4=99ba?= <mindal@semihalf.com>
-Cc: oe-kbuild-all@lists.linux.dev, Han Gao <rabenda.cn@gmail.com>,
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] riscv: cpufeature: Disable Ssqosid when srmcfg is not
- accessible
-Message-ID: <20270101033826.bgoWnVZl-lkp@intel.com>
-References: <20261231-riscv-ssqosid-probe-v1-1-0de6118995a2@iscas.ac.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lllg62gL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 521F21F000C4;
+	Fri,  1 Jan 2027 02:45:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798771558;
+	bh=oTR/CmLHj+x4PgtrNxePt5T5M5OqC0gRqhGQJL+mtSw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=lllg62gLcbinSExY1ltK8DqTY0KkxWVmzIOmB1x65AY7wmR+fgMsWNbtFfl8kAbI5
+	 XPwhS+SJzgi0Tbh9b0jx8rRkjdsR7VtoFE/vrtEp+mJCu7NEl5eh3YwJK4ixeQeeOW
+	 P5Nqsq6VOeDtcL5o8qmY21cMtUwbwCXS5hcfP2T1OHpc3NEM+bo/QO7H6il8udkHwQ
+	 DBBtGdyTMNFTh63lJt1vxt5wT4CQIw4eiA32CdAhXYoVoNp2k9EOIg6iopuQu8AlCD
+	 XO6F8dYuI6Wxqdd8y5YoSjJu7l9gyuUHI9ejjWbTUV3VWcctNnd9p3anfNzSxcXjdN
+	 Z98xmGgQs2fCQ==
+Subject: Re: [PATCH net v4 2/2] selftests: tc-testing: add qfq reentrant
+ qlen_notify tests
+From: netdev-bot+sashiko@kernel.org
+To: pikaball@foxmail.com
+Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, victor@mojatatu.com, shuah@kernel.org,
+ netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Jeremy.Jean@oss.cyber.gouv.fr
+Date: Fri, 01 Jan 2027 02:45:56 +0000
+Message-ID: <179877155693.2435140.2148419491057981611@kernel.org>
+In-Reply-To: <tencent_D6DD9AEF93ABF2ACCA68B54E475B848BE70A@qq.com>
+References: <tencent_D6DD9AEF93ABF2ACCA68B54E475B848BE70A@qq.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,70 +65,185 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261231-riscv-ssqosid-probe-v1-1-0de6118995a2@iscas.ac.cn>
 
-Hi Han,
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-kernel test robot noticed the following build errors:
+Critical: 0 · High: 0 · Medium: 4 · Low: 0
 
-[auto build test ERROR on f69035c81d74357401522b7e4275fa6d7f482a85]
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Han-Gao-via-B4-Relay/riscv-cpufeature-Disable-Ssqosid-when-srmcfg-is-not-accessible/20261231-233009
-base:   f69035c81d74357401522b7e4275fa6d7f482a85
-patch link:    https://lore.kernel.org/r/20261231-riscv-ssqosid-probe-v1-1-0de6118995a2%40iscas.ac.cn
-patch subject: [PATCH] riscv: cpufeature: Disable Ssqosid when srmcfg is not accessible
-config: riscv-randconfig-2002-20270101 (https://download.01.org/0day-ci/archive/20270101/20270101033826.bgoWnVZl-lkp@intel.com/config)
-compiler: riscv64-linux-gcc (GCC) 9.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101033826.bgoWnVZl-lkp@intel.com/reproduce)
+New issues:
+- [Medium] Test 7e33 (tools/testing/selftests/tc-testing/tc-
+  tests/qdiscs/qfq.json) can pass without reaching the path it was…
+- [Medium] Test 7e33 is named "Nested QFQ agg_dequeue preserves outer
+  active state on inner drop-on-peek", but it never checks the outer…
+- [Medium] Tests 7e31, 7e32 and 7e33 put runtime pass/fail checks (`... |
+  grep -q ...`) in the "setup" array.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101033826.bgoWnVZl-lkp@intel.com/
+Unanswered issues:
+- [Medium] Tests 7e31 and 7e32 claim that "QFQ dequeue handles reentrant
+  qlen_notify" with remaining aggregates, but they verify only that…
 
-All error/warnings (new ones prefixed by >>):
+--
 
-   arch/riscv/kernel/cpufeature.c: In function 'riscv_ext_ssqosid_validate':
->> arch/riscv/kernel/cpufeature.c:392:25: error: expected ':' before '_ASM_EXTABLE'
-     392 |  asm goto("1: csrr t0, " __stringify(CSR_SRMCFG) "\n"
-         |                         ^
-         |                         :
-     393 |    "2: csrw " __stringify(CSR_SRMCFG) ", t0\n"
-     394 |    _ASM_EXTABLE(1b, %l[fault])
-         |    ~~~~~~~~~~~~          
->> arch/riscv/kernel/cpufeature.c:394:17: error: invalid suffix "b" on integer constant
-     394 |    _ASM_EXTABLE(1b, %l[fault])
-         |                 ^~
->> arch/riscv/kernel/cpufeature.c:395:17: error: invalid suffix "b" on integer constant
-     395 |    _ASM_EXTABLE(2b, %l[fault])
-         |                 ^~
->> arch/riscv/kernel/cpufeature.c:399:1: warning: label 'fault' defined but not used [-Wunused-label]
-     399 | fault:
-         | ^~~~~
+selftests: tc-testing: add qfq reentrant qlen_notify tests
 
+This commit adds three tdc regression tests to qfq.json covering synchronous
+qfq_qlen_notify() reentrancy during qfq_dequeue(). Tests 7e31 and 7e32 cover a
+drop-on-peek in qfq_peek_skb() with one or more remaining aggregates, and 7e33
+covers a nested qfq where the qdisc_peek_len() call in the inner agg_dequeue()
+drops a trailing oversized packet.
 
-vim +392 arch/riscv/kernel/cpufeature.c
+> diff --git a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json
+> index c956439298414..4785b1012a2c2 100644
+> --- a/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json
+> +++ b/tools/testing/selftests/tc-testing/tc-tests/qdiscs/qfq.json
+> @@ -276,5 +276,123 @@
+>          "teardown": [
+>              "$TC qdisc del dev $DUMMY handle 1: root qfq"
+>          ]
+> +    },
+> +    {
+> +        "id": "7e31",
+> +        "name": "QFQ dequeue handles reentrant qlen_notify with one remaining aggregate",
 
-   387	
-   388	static int riscv_ext_ssqosid_validate(const struct riscv_isa_ext_data *data,
-   389					      const unsigned long *isa_bitmap)
-   390	{
-   391		/* Firmware may list Ssqosid without setting mstateen0.SRMCFG */
- > 392		asm goto("1:	csrr	t0, " __stringify(CSR_SRMCFG) "\n"
-   393			 "2:	csrw	" __stringify(CSR_SRMCFG) ", t0\n"
- > 394			 _ASM_EXTABLE(1b, %l[fault])
-   395			 _ASM_EXTABLE(2b, %l[fault])
-   396			 : : : "t0" : fault);
-   397	
-   398		return 0;
- > 399	fault:
-   400		pr_warn_once("Ssqosid detected in ISA string, disabling as srmcfg is not accessible\n");
-   401		return -EINVAL;
-   402	}
-   403	
+[ ... ]
+
+> +            "ping -c 1 -W 1 10.10.11.2 -I $DUMMY > /dev/null 2>&1 || true",
+> +            "$TC -s qdisc show dev $DUMMY | grep -A 3 'qdisc netem 20:' | grep -q 'backlog [1-9]'",
+
+[Severity: Medium]
+Can a miss in this grep cause unrelated tests to be skipped?
+
+The check is in the setup array, where prepare_env() in tdc.py treats a
+non-zero exit status as fatal:
+
+        if proc and (proc.returncode not in exit_codes):
+            ...
+            raise PluginMgrTestFail(
+
+test_runner() catches that exception, breaks out of its loop and records all
+remaining tests in the run or batch as skipped.
+
+One way to get here is a ping that is missing or cannot send. The || true
+hides that error, and the grep that follows then aborts the batch.
+
+The same pattern is used in the 7e32 setup for netem 20: and netem 30:, and in
+the 7e33 setup for the bfifo 5: drop check.
+
+Could these checks move to verifyCmd/matchPattern, so that a miss fails only
+the test concerned? Tool availability could be handled through dependsOn.
+
+> +            "ping -c 1 -W 1 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true"
+> +        ],
+> +        "cmdUnderTest": "$TC qdisc del dev $DUMMY parent 1:2",
+> +        "expExitCode": "0",
+> +        "verifyCmd": "$TC -s qdisc show dev $DUMMY",
+> +        "matchPattern": "qdisc pfifo 11: parent 10:1 limit 0p\\s+Sent 0 bytes 0 pkt \\(dropped 1,",
+
+[Severity: Medium]
+Is this pattern enough to show that qfq_dequeue() handled the reentrant
+qlen_notify? The same matchPattern is used in 7e32.
+
+pfifo 11: has limit 0, so it always drops the packet handed to it by
+netem_dequeue(). That drop is counted before control returns to qfq_dequeue()
+and reaches the revalidation there:
+
+		skb = qfq_peek_skb(in_serv_agg, &cl, &len);
+		if (q->in_serv_agg != in_serv_agg || !cl_is_active(cl))
+			goto retry;
+
+The surviving classes, 1:2 in 7e31 and 1:2 and 1:3 in 7e32, all sit behind
+netem delay 10000ms. None of their packets is ready to send during the test,
+and nothing checks that these classes are still scheduled or served.
+
+Would the tests still pass if the remaining aggregates stalled, for example if
+the goto retry were a return NULL instead?
+
+A regression that only triggers DEBUG_NET_WARN_ON_ONCE(sch->q.qlen) in
+qfq_dequeue() would also pass. The tests do not look for the warning, and
+tools/testing/selftests/tc-testing/config does not enable CONFIG_DEBUG_NET.
+
+Could a surviving class with an immediately sendable packet be added, with a
+check on its sent counter?
+
+> +        "matchCount": "1",
+
+[ ... ]
+
+> +    {
+> +        "id": "7e33",
+> +        "name": "Nested QFQ agg_dequeue preserves outer active state on inner drop-on-peek",
+
+[ ... ]
+
+> +            "$TC qdisc add dev $DUMMY parent 4:1 handle 5: bfifo limit 1100",
+
+[ ... ]
+
+> +            "ping -c 1 -W 1 -s 958 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true",
+> +            "ping -c 1 -W 1 -s 958 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true",
+> +            "ping -c 1 -W 1 -s 1158 10.10.11.1 -I $DUMMY > /dev/null 2>&1 || true",
+> +            "$TC qdisc change dev $DUMMY root handle 1: tbf rate 400bit burst 2600b limit 20000",
+> +            "ping -c 1 -W 1 -s 22 10.10.11.2 -I $DUMMY > /dev/null 2>&1 || true",
+> +            "$TC -s qdisc show dev $DUMMY | grep -A 2 'qdisc bfifo 5:' | grep -q 'dropped 1,'"
+
+[Severity: Medium]
+Can 7e33 pass without reaching the qdisc_peek_len() call in the inner
+agg_dequeue()?
+
+The -s 1158 ping produces a 1200 byte packet, which exceeds the bfifo limit of
+1100 on its own. It is dropped whichever peek pulls it out of netem 4:, so
+'dropped 1,' does not identify the path that was taken.
+
+The targeted call in agg_dequeue() needs a successful dequeue that leaves the
+child queue non-empty:
+
+	else if (cl->deficit < qdisc_peek_len(cl->qdisc)) {
+
+If one or both of the -s 958 pings fail to transmit, the oversized packet is
+instead dropped from qfq_peek_skb() in the inner qfq_dequeue(). The || true
+hides the ping failure, the drop count is still 1, the delete still succeeds
+and the final pattern still matches.
+
+Could the test also check that the two smaller packets went through bfifo 5:,
+for example using its sent counter or the netem/qfq counters?
+
+> +        ],
+> +        "cmdUnderTest": "$TC qdisc del dev $DUMMY parent 2:1",
+> +        "expExitCode": "0",
+> +        "verifyCmd": "$TC -s qdisc show dev $DUMMY",
+> +        "matchPattern": "qdisc qfq 2: parent 1:1",
+
+[Severity: Medium]
+Does this pattern verify the outer active state mentioned in the 7e33 test
+name?
+
+The "qdisc qfq 2: parent 1:1" line is present from the moment setup creates
+the outer qfq, and deleting the child qdisc at parent 2:1 does not remove it.
+
+The exit code of the delete does not appear to help either. If class 2:1 had
+already been wrongly deactivated, qfq_qlen_notify() would return early:
+
+	if (list_empty(&cl->alist))
+		return;
+
+The delete would then still exit 0 and the pattern would still match. The
+original crash on teardown should still be caught, but would a regression that
+loses the outer state without crashing go unnoticed?
+
+Could the test check that the packet left under 2:1 is served afterwards, or
+compare the qlen, backlog and sent counters of qfq 2: and qfq 3: before the
+delete?
+
+> +        "matchCount": "1",
+
+[ ... ]
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/tencent_C04E4758648883DD6AED07A946AC726B350A%40qq.com
