@@ -1,79 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798840701;
-	b=VMbGH1SQLHyYP6mJRRVNFmFUiKmxGGn395TO1cIqmXdd7+abcqmiXnyEWdTK5A6jk8eQ
-	 hqrq8mSbGXeY0Sl/+dCspMnPzYDtIa15SLMLH3VDIKgSbvAqvsN7tbsFjG1NI317mXaAz
-	 fFxhrwBLtN6B18jSc/gWqrrqkEra2CmI+w+zDgnJK9dXnDWNBR079gyA8Owr2WkQAYj4l
-	 pDnYJ/sFmM+3g3U04UdiNcbPU4gk207P0H4Hros5hY0t7UUyvq7RA/31gq29nNHQYeyJ5
-	 tlafNkwIV5sO9I6t9ofFxQp2qxQbm3x8/9gGpiO3dYwVvje81OjkujfJ2tg3K0Egw1w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798840701;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1wJ+lwq9+hAbnccspafMshN0YxPYXR0fiDOoJGkYZRs=;
-	b=qqRItIvos4tAHz+ezZzdHb+d50uLsIpJhLStHLVUhsJ8/ZpQZu3VPzEojKrLkk14MzMt
-	 4fwf70q5FKYq8sFlyk1vnGXcr1/dbscOsAJnH+xG6L5NKW3Ev2psFQEnqqBYXXeeG6D6F
-	 RiiZhrKOvJ8Zfd5mT1WwcKMvbAsfK1HleZ5VbP4QcWbxkltqF1FKVlX9UCCNATlpX0sgq
-	 boY5eJP7tkBhW+e5f7pvGBLkY2cs7KKYHpU7DD4HK5ZXUfs9KOa4DH9t+P+WCsMoDcQZi
-	 mF/CJIx67YILup6Fzonl64Rcaqq7VGNz2QTgY2FMlgcfTrC0K1HNyfTyBcvSa2E1Pug==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fav93zgJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EBF1606A31F;
-	Fri,  1 Jan 2027 21:58:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fav93zgJ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798840701;
-	b=F8OAZ666tZ6DFJ2bEa1aTALtzk7ryryCd8ocao4ICpkebxp5CbT4TN22JaE5BPxkSMHI
-	 i8yRCK6UaDOlzbtrSMl67730cf1NSmhI59YzBFkxpVviMtF7ubKoeScD+yAG6m9A/jxiM
-	 kzg+9QHShUVqQekEt2Hd1DM281/4b9Z92zD99eqFFNr5BUNfXQ0MAfu8RykknNI69Y1E9
-	 OiCQMCvKsA3fZkBGTIriUt9yQJbPUqsPLr4vFdEuw580Wp5wW4wL59BWK1K1i5Ra7IrDa
-	 DTl99wUF5GpPEi2xm1UQh5xYdBSOy4DH7ZPSdnaxlW2gBJJvxRCeIGHdJg3TUwZ3vfA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798840701;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1wJ+lwq9+hAbnccspafMshN0YxPYXR0fiDOoJGkYZRs=;
-	b=eJQT1DFbNh8MVoP+DIo+UT0nBxk4N5SZ80FiLgeC60MYqWgy7OZPIdCWj8pzWY2ZI7j9
-	 pMj7xjbUakusKRJS6VL5L/44tIY4ZtHThm30oy5O7mGy9Q4khrLU2+7Le3IdlzD/EICeR
-	 0dh/iyTt3I/wDH1YwloOEjB4QNnWuww4q6B6ljHr4T2B9iH/aSxh/MDO4BeCN8LBEjPdX
-	 zlxyHk2h2R3hXZeQYIA4j2rU0h5CWE9biYwEXPGY0q1moSsXjp8HnvypHans6oYU4ePUQ
-	 C0v9Bf/G6VRUSBiqhhjGV1M3HikUvvUFYbGD5vMXF6bToeGkZxP0ib16hbvFczuEEyg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=202.18.120.239
+ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798840726;
+	b=jfK1vJmPAm3rKVT9Rpg95tISUew7sHO20w9LE6yl/zHwyIwuvJNEB75PwdK/DsVa6PHW
+	 nHo2AUWdAGIr+SXgrRbpkSVQA4qZaG+S6NcDO0qfF1KEf1oyesFYK7L4PtbWFMB74x7hF
+	 NLA0nYMit4MP6vGeU5/yCfjj7y9H5FWmAsPTr381bPjSO/W6t/hFgCReF2u7pUFXbGQfX
+	 juzu6uiIFPBkm9/GUeL/t9NnoQwEunrHVFaNY0uPaRv+rSIx1Yot9VoTJHZ5wflbnH950
+	 NzoJn75Ryn0F0bONnRAAp9ZLNNdtBzpl8KBXF2X5NjQrkiWSh6N6VXku+UMz++MMASA==
+ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798840726;
+	h=DMARC-Filter:DKIM-Signature:CBR:Received:Received:DKIM-Signature:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=bQW7iOwt+vSoGXRR5WFJWGfjBY5B4b0l/sEscyXmQSE=;
+	b=4ReC7FXEOx6ibMqw5T4ILs9M9JIaFYFyv1TUa2FKnDvbOEudNF/KPE75hFTDjSdB4HoH
+	 89x0G6ECdrEdPSBqEH2NyW8JICPacaZHbRoZR7mEwEwmfYmOsRehZyiHBbOjs3WQQBqbR
+	 OVG6vZWyU8qUr64C+3JE4ZgtnI6FXpJPUl+oBILX6jGcAfm5HV/tB2dbT4KzOObMGGC3j
+	 RpYNRkIM1ErkxTg/rOJYb+GIImfGLGoinSh10FcHms/gOyz69iyA6mBhMl4HL9voP//zu
+	 4Spl5nbQ0u2LbWLEM+Pl+DTY7eMy+Qkq/C8taLjAFIo4StmkaVLKUBBXmhnpXxCrgyA==
+ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=shibaura-it.ac.jp;
+	spf=pass smtp.mailfrom=shibaura-it.ac.jp;
+	dkim=pass header.d=shibaura-it.ac.jp header.i=@shibaura-it.ac.jp header.a=rsa-sha256 header.s=shibaura-it.ac.jp header.b=D50mPT22;
+	dkim=pass header.d=shibaura-it.ac.jp header.i=@shibaura-it.ac.jp header.a=rsa-sha256 header.s=google header.b="bJb/IH6F";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=202.18.120.239
+Received: from maildeliv2d.shibaura-it.ac.jp (maildeliv2d.shibaura-it.ac.jp [202.18.120.239])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A655B1F000C4;
-	Fri,  1 Jan 2027 21:58:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798840701;
-	bh=1wJ+lwq9+hAbnccspafMshN0YxPYXR0fiDOoJGkYZRs=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Fav93zgJaIn20CQoeD5TFpvSZb2wf+noBPMHSGKFxUmfrpWnBegdY3s6OL6u8tO1S
-	 D9Gtd5l+2yHDvY3uioNdXRIwJfEs1Dc3Y7t6xv/UM9NuAEyyhQYJqYKZU7d0kmLCIc
-	 f1m8s0NLVsZrhSBPHETcyMfkxrzjOqFPJwCRWOkfiADtqgoUraeJ0FPyXldqVxw7EQ
-	 uyxwEfR6WXBymX2cR0d0BaH0H4efpyp1FzxFhu4ota8C0R5qIZvJGICRGCb7kNo4l/
-	 cJPH5/j9fCohb23v0R5w6dmK4AQvkmUxFNMh2USTgBEvnL+xoyc9XlOCVN+YT4kuJl
-	 SQzMchPomnCNQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 01BF456E1B;
-	Fri,  1 Jan 2027 21:58:20 +0000 (UTC)
-From: Peter Favrholdt via B4 Relay <devnull+linux.how.dk@kernel.org>
-Date: Fri, 01 Jan 2027 22:58:19 +0100
-Subject: [PATCH v2] arm64: hibernate: clean and invalidate pages to PoC
- across snapshot and restore
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2B0A606A683
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 21:58:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2B0A606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=shibaura-it.ac.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shibaura-it.ac.jp
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=shibaura-it.ac.jp header.i=@shibaura-it.ac.jp header.a=rsa-sha256 header.s=shibaura-it.ac.jp header.b=D50mPT22;
+	dkim=pass (1024-bit key, unprotected) header.d=shibaura-it.ac.jp header.i=@shibaura-it.ac.jp header.a=rsa-sha256 header.s=google header.b=bJb/IH6F
+Authentication-Results: maildeliv2a.shibaura-it.ac.jp; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.197
+ARC-Seal: i=2; d=shibaura-it.ac.jp; s=shibaura-it.ac.jp; a=rsa-sha256;
+	cv=pass; t=1798840724;
+	b=N8P7b5FXOecY0CnsV+z6HeKf8JOXNE7b7ee2LoqehAD0JBiDGstMGgau+O0kY8ocEAPz
+	 KRWbWx/47p5QIUEPxsf69PDuWXQtTyrCapRF9Ljl2PVx/+GSPuR2anDkKk5Eyiwn5/ICv
+	 Y3IwG9WNNNSZpoEFOo9w2SN98gxrlSsaKk=
+ARC-Message-Signature: i=2; d=shibaura-it.ac.jp; s=shibaura-it.ac.jp;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798840724;
+	h=DKIM-Signature:DKIM-Signature:MIME-Version:From:Date:Message-ID:
+	 Subject:To;
+	bh=bQW7iOwt+vSoGXRR5WFJWGfjBY5B4b0l/sEscyXmQSE=;
+	b=gvkU039qyMzI/ckRmnQLEJ/Wms+z/nMi4z1tk7IDZbZhy9ciMNZ8mM0pidc+rfigkyL+
+	 f5W4OYnwan3HOW7AS7B6HAjP9oOhkYxSnbbc45FFwAPL4+BwfyWVYX+XPBJLfZ/YPT4aP
+	 CS0Ub3xNnX3dwKhiktmjQ41tGBbZ4MJE4g=
+ARC-Authentication-Results: i=2; maildeliv2a.shibaura-it.ac.jp; 
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.197
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=shibaura-it.ac.jp;
+	s=shibaura-it.ac.jp; t=1798840723;
+	bh=t4LsLaf9PlTmC0RJKxxpzVuJam6wyyAcmON4PjubYAE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc:From;
+	b=D50mPT22yiTJZT6cYYJbP7hzGEpjJLgxXAUAqp1hE+0MiwmzLrmVFt/GR/IP3fQPm
+	 hlLbj8rtsyaj0eR757UZHXFONjzzzktnzrvpYIgmWoKoCvzt4+4yVLNr03xfrrgq9s
+	 Erz7TvK7ey8/Q1wLUowWwPEk2bwyoQk+Pkxab/gE=
+CBR: GWALL_O365
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	by maildeliv2d.shibaura-it.ac.jp (Postfix) with ESMTP id E30055A00FF
+	for <linux-kernel@vger.kernel.org>; Sat,  2 Jan 2027 06:58:43 +0900 (JST)
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-59542d21b00so3878518b6e.3
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 13:58:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798840722; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Yk/Xv52CbuN60x2hEXD9fVIBfWwbfgSWzTPm177YAY+AC10Y2zOi/U4kEtYbOKWvCh
+         q0oxo10IZ1lamahsCaz6iihDDiP04CvNqDtHP7FQZz7nooKNH6tLwozZc1b6utrh+hhA
+         kIVHrF12yqcdWmjyw23az2n4M/ZTYIwgQsRHO2z/Xs30QslfAGFDdsbnLe//ex/dXFS5
+         TDGtROBPYdo830Qrw7wJY+951/j5atMSWvrtGkvo/PDdpCh/EZ36wN3/HT7tMAneJsY1
+         WhmuOLpTScP2nwGS6bsHUEtlXKgvZXUo4xr89TVsAvkHeLKvr+SCXTC9wuCQEMV69Mhb
+         s/IQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=bQW7iOwt+vSoGXRR5WFJWGfjBY5B4b0l/sEscyXmQSE=;
+        fh=y5E6qkQjbB7sCLGTEPOj5tdelXHKQz+1HmrDsFhu3X8=;
+        b=IEk7xzVVn6NWZx9VWAM4Ikx9LsJsplBjLVSWB3H4k8jjhDmrSYM27hRCq5Obr7sbDx
+         5i/ke2yO/E03A9YSDGOjVC5s9BNdSLEOe8g9CDvWPeCAYjPke7mLR0fCf7lfiatYfcxh
+         S9GvXOKoMT77DjuDmoJ/Kk8cf7oIa9Jb3EjlDi8faf2Nzs1A9LFdWoaurRMR60ZHlrKL
+         wW4wduXFt0cw6wx7wuf3ZjifcDoWbd4ZlZQwShJzEWYJWojBfm3EfnCHlJTfp4RKWusT
+         rSzU+oKYXMKhvtSObQX6iy4ZAG3LQbyeNapu4lTj+nPhc1BYvBjckGPwO5vOAQbh8znk
+         gJag==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=shibaura-it.ac.jp; s=google; t=1798840722; x=1799445522; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bQW7iOwt+vSoGXRR5WFJWGfjBY5B4b0l/sEscyXmQSE=;
+        b=bJb/IH6Faobm1BjpXtvFJR/2rHCvlKYGKS1jp6lVyg3jH8LT3+5TMHsjcn3dbFZzBl
+         Ce9MwvA8idnyu8h1bJFiMRvxHJZCa6MK1Hb7jtsZu39fTgB2UEJDm21pz9mwMrAe+Gtu
+         cCIXcjEebNk//h8cnhrQ7Oic5D3u8ZyV7P7w8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798840722; x=1799445522;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=bQW7iOwt+vSoGXRR5WFJWGfjBY5B4b0l/sEscyXmQSE=;
+        b=CZLOHYr1WDbWrsSWGt4RSipnHZnaNW3uOqcsmx9Ez60QUpQty8RtC9lTBnEBe3P/vu
+         Xo+2EpJSRy9xPMPL+87JGL/UzK6gMOefCUtSp1Q36N01mddNXzkKZ2LDONtevAhV0xUs
+         FJt6YDBe3oh+dgW8mACNYf9VevrOYk7YwApw9A4TlNHqMc8u+iZhuS9l30tjpFoGDxpk
+         5RCfU+fPdazQOFXsjFPgs8EiKwBDqU/FnlO1diVx+QBr3TyrTVOYjX2TQVK4UGIXp+6l
+         PeHhEqhp0tV+TqIBErVEovaWUEwzxEljlQKtmWww7wz3w/rqJqc4HFWv3NgAhy3UDRBW
+         Wmlw==
+X-Forwarded-Encrypted: i=1; AL+hErFi6HuSOKAytrbmfAM2hITLOmu5Hk9OyBGEWOa5rFcI6ULLRmhNsEeEpL/1AmZ6puBXlxYxar82L6nnQbQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFh2LeoNki/X64VfJCE747e57W6L2s4x32Fqqjpwdd3IHRJalzU
+	r0uPxLdTS8XNq6GgICkNBy9tZXui6oIinZ6fIQNZzrr9ci+WYqbjzHHZeF54anNafyEf6uCwUOe
+	kBR1Amb9FMNKafPfOZXAT/lnIeIdVkqEACEkFPPsR82n4GH8+Q/iVrEMMrDvZx7bjnvNFjkPeVo
+	V0AJjgbnilTUnlWWckkmyAPbMBJWVK5TpELo6ZFAD/nhj3I2urSYXrDRUYrMdlSzU=
+X-Gm-Gg: AZFdTZfGKO78rJeOkfrIpJZLc+6pY3yBLUJB4KbH3kaKWB3tk+7lBsUeLQgPhHhB3kW
+	Iq80re5FtUff8pkoORkZNxMmYJUmCOxQGuMXkEnofFKPbm3Z3sBmqz0KjdKxGyRvcoDpEObLLsc
+	smVMt2i1R1VVRTUE3aOQTcaEc4ZbBpl/JqmDj6t9L31sk5sBgRWEmH7sfMKkyKBpD2UmoUi4V9k
+	g/3Cz3FC0waQkb7xnCM1gIhZNI=
+X-Received: by 2002:a05:6808:15a4:b0:571:846e:6f06 with SMTP id 5614622812f47-5899c4bfaa4mr29055549b6e.21.1798840722394;
+        Fri, 01 Jan 2027 13:58:42 -0800 (PST)
+X-Received: by 2002:a05:6808:15a4:b0:571:846e:6f06 with SMTP id
+ 5614622812f47-5899c4bfaa4mr29055538b6e.21.1798840721936; Fri, 01 Jan 2027
+ 13:58:41 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,336 +130,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-arm64-hibernate-poc-v2-1-911d982416e7@how.dk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBG4auQWTtJqYLWqxAWpfzImFjIFIwJ4
- e5WXH6L9zZKUEGie7GR4i1JpphhTwWF0ccHWPpsssZeTWlK9vqqLzxKB41+Ac9TYAdT1e7c35w
- bKJezYpDPcW3av9PaPRGW34r2/QtBRfYwdwAAAA==
-X-Change-ID: 20270101-arm64-hibernate-poc-9e05693d899f
-To: Catalin Marinas <catalin.marinas@arm.com>, 
- Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Arnd Bergmann <arnd@arndb.de>, "Rafael J. Wysocki" <rafael@kernel.org>, 
- Len Brown <lenb@kernel.org>, Pavel Machek <pavel@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, linux-arch@vger.kernel.org, 
- linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Peter Favrholdt <linux@how.dk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798840699; l=12136;
- i=linux@how.dk; s=20261224; h=from:subject:message-id;
- bh=HgW3BotQIdNRsMFLJHJEssHYNaCXeSofYlrghyGNW68=;
- b=lTxBKwgasZuhi+/xDtWYvufeFfP38tCDadVmiKyivFkrcKzMCB/wEAMI1+37xVJjzkTpaTgrK
- vlJ/Guje+eoDvnPvjL9hOyslD1PJwq5qOWxHghmh3Gt4LBt3GvUeGsw
-X-Developer-Key: i=linux@how.dk; a=ed25519;
- pk=cbkfs6tFdODedO7bUx/BY9J8nSjRKU9ajNzIcwblsC8=
-X-Endpoint-Received: by B4 Relay for linux@how.dk/20261224 with
- auth_id=1987
-X-Original-From: Peter Favrholdt <linux@how.dk>
-Reply-To: linux@how.dk
-Content-Transfer-Encoding: 7bit
+References: <CAO+_YLVa4CEa28ZYPji0Y+BY39Gt_uSM+kh-duZCnKrZf9dUHQ@mail.gmail.com>
+ <4f0dc891-3826-4b92-a58f-eaa3962d7f8c@infradead.org>
+In-Reply-To: <4f0dc891-3826-4b92-a58f-eaa3962d7f8c@infradead.org>
+From: "Tasuku, ARAI" <mf20005@shibaura-it.ac.jp>
+Date: Sat, 2 Jan 2027 06:58:31 +0900
+X-Gm-Features: Aa3M54q8UrB0_a2_vMSkGN5G7dceHCmTj9f-CO1lQAGXdJkD4fOZwiKua8kLXvE
+Message-ID: <CAO+_YLWjPWZxeNHw8t8cAcmd-R8YKW6ZxY94k36WLyd2k5Ftjw@mail.gmail.com>
+Subject: Re: [PATCH] gen_compile_commands: Drop *.o from the help text
+To: Randy Dunlap <rdunlap@infradead.org>
+Cc: Nathan Chancellor <nathan@kernel.org>, nsc@kernel.org, linux-kbuild@vger.kernel.org, 
+	llvm@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: multipart/mixed; boundary="0000000000003d3cec0664093e3c"
 
-From: Peter Favrholdt <linux@how.dk>
+--0000000000003d3cec0664093e3c
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On arm64, pages mapped as Normal Non-Cacheable (MT_NORMAL_NC /
-pgprot_noncached, such as non-coherent DMA allocations and GPU firmware
-or page-table buffers) remain mapped as cacheable Normal memory in the
-kernel linear map. Across hibernation snapshot and restore, accessing
-image pages through the linear map causes two coherency hazards:
+Hi Randy,
 
-1. Snapshot creation (copy_data_pages()): reading saveable pages through
-   the cacheable linear map can hit stale speculative cache lines sitting
-   above recent non-coherent device writes in DRAM.
-2. Image restore: pages restored either via restore_pblist in
-   swsusp_arch_suspend_exit() (previously cleaned only to PoU) or
-   written directly into free target page frames (including zero pages)
-   leave dirty or clean cache lines in the linear map, shadowing DRAM or
-   later evicting stale lines over subsequent non-coherent device writes.
+Thank you for pointing this out.
 
-Add dcache_clean_inval_poc_nosync() and arch_hibernate_flush_page_nosync()
-/ arch_hibernate_flush_sync() hooks so hibernate_flush_pages() batches
-per-page PoC clean+invalidate operations with a single trailing dsb(sy):
-- before copying saveable pages in copy_data_pages(), and
-- in snapshot_write_finalize() for pages restored directly into their
-  target page frames (including zero pages).
+I apologize for omitting the actual patch in my previous email.
+The intended change was as follows:
 
-In swsusp_arch_suspend_exit(), hoist raw_dcache_line_size out of the
-restore_pblist loop and clean+invalidate each copied page to PoC via
-dcache_by_myline_op_nosync civac (preserving ARM64_WORKAROUND_4311569)
-followed by dsb sy.
+diff --git a/scripts/clang-tools/gen_compile_commands.py
+b/scripts/clang-tools/gen_compile_commands.py
+index 8d14b81..858a859 100644
+--- a/scripts/clang-tools/gen_compile_commands.py
++++ b/scripts/clang-tools/gen_compile_commands.py
+@@ -57,6 +57,6 @@ def parse_arguments():
+     parser.add_argument('-a', '--ar', type=3Dstr, default=3D'llvm-ar',
+help=3Dar_help)
 
-Fixes: 82869ac57b5d ("arm64: kernel: Add support for hibernate/suspend-to-disk")
-Signed-off-by: Peter Favrholdt <linux@how.dk>
----
-Changes in v2:
-- Batch per-page PoC clean+invalidate operations via dcache_clean_inval_poc_nosync()
-  with a single trailing dsb(sy) instead of issuing a barrier per page.
-- Flush pages restored directly into free target page frames (including zero
-  pages) in snapshot_write_finalize(), not only restore_pblist bounce pages.
-- Use dcache_by_myline_op_nosync civac (preserving ARM64_WORKAROUND_4311569)
-  and hoist raw_dcache_line_size out of the restore_pblist loop in
-  swsusp_arch_suspend_exit().
-- Add Fixes: 82869ac57b5d ("arm64: kernel: Add support for hibernate/suspend-to-disk").
-- Link to v1: https://lore.kernel.org/r/20261227-arm64-hibernate-poc-v1-1-244055d0b6b0@how.dk
----
- arch/arm64/include/asm/cacheflush.h | 14 ++++++++++
- arch/arm64/kernel/hibernate-asm.S   | 28 +++++++++-----------
- arch/arm64/mm/cache.S               | 16 +++++++++++
- include/asm-generic/cacheflush.h    | 12 +++++++++
- kernel/power/snapshot.c             | 53 ++++++++++++++++++++++++++++++++++++-
- 5 files changed, 107 insertions(+), 16 deletions(-)
-
-diff --git a/arch/arm64/include/asm/cacheflush.h b/arch/arm64/include/asm/cacheflush.h
-index 382b4ac373..26dce0f263 100644
---- a/arch/arm64/include/asm/cacheflush.h
-+++ b/arch/arm64/include/asm/cacheflush.h
-@@ -72,6 +72,7 @@
- extern void caches_clean_inval_pou(unsigned long start, unsigned long end);
- extern void icache_inval_pou(unsigned long start, unsigned long end);
- extern void dcache_clean_inval_poc(unsigned long start, unsigned long end);
-+void dcache_clean_inval_poc_nosync(unsigned long start, unsigned long end);
- extern void dcache_inval_poc(unsigned long start, unsigned long end);
- extern void dcache_clean_poc(unsigned long start, unsigned long end);
- extern void dcache_inval_poc_nosync(unsigned long start, unsigned long end);
-@@ -141,6 +142,19 @@ static __always_inline void icache_inval_all_pou(void)
- 	dsb(ish);
- }
- 
-+#define arch_hibernate_flush_page_nosync arch_hibernate_flush_page_nosync
-+static inline void arch_hibernate_flush_page_nosync(void *addr)
-+{
-+	dcache_clean_inval_poc_nosync((unsigned long)addr,
-+				      (unsigned long)addr + PAGE_SIZE);
-+}
-+
-+#define arch_hibernate_flush_sync arch_hibernate_flush_sync
-+static inline void arch_hibernate_flush_sync(void)
-+{
-+	dsb(sy);
-+}
-+
- #include <asm-generic/cacheflush.h>
- 
- #endif /* __ASM_CACHEFLUSH_H */
-diff --git a/arch/arm64/kernel/hibernate-asm.S b/arch/arm64/kernel/hibernate-asm.S
-index ef8c0b926d..51339b5b04 100644
---- a/arch/arm64/kernel/hibernate-asm.S
-+++ b/arch/arm64/kernel/hibernate-asm.S
-@@ -25,8 +25,8 @@
-  *
-  * Because this code has to be copied to a 'safe' page, it can't call out to
-  * other functions by PC-relative address. Also remember that it may be
-- * mid-way through over-writing other functions. For this reason it contains
-- * code from caches_clean_inval_pou() and uses the copy_page() macro.
-+ * mid-way through over-writing other functions. For this reason it uses
-+ * dcache_by_myline_op_nosync and the copy_page() macro.
-  *
-  * This 'safe' page is mapped via ttbr0, and executed from there. This function
-  * switches to a copy of the linear map in ttbr1, performs the restore, then
-@@ -36,9 +36,9 @@
-  *
-  * All of memory gets written to, including code. We need to clean the kernel
-  * text to the Point of Coherence (PoC) before secondary cores can be booted.
-- * Because the kernel modules and executable pages mapped to user space are
-- * also written as data, we clean all pages we touch to the Point of
-- * Unification (PoU).
-+ * Because kernel modules, user executable pages, and non-cacheable DMA /
-+ * driver buffers are also written via the cacheable linear map, we clean and
-+ * invalidate all pages we touch to the Point of Coherence (PoC).
-  *
-  * x0: physical address of temporary page tables
-  * x1: physical address of swapper page tables
-@@ -62,6 +62,7 @@ SYM_TYPED_FUNC_START(swsusp_arch_suspend_exit)
- 
- 	/* walk the restore_pblist and use copy_page() to over-write memory */
- 	mov	x19, x3
-+	raw_dcache_line_size x11, x2
- 
- 1:	ldr	x10, [x19, #HIBERN_PBE_ORIG]
- 	mov	x0, x10
-@@ -69,20 +70,17 @@ SYM_TYPED_FUNC_START(swsusp_arch_suspend_exit)
- 
- 	copy_page	x0, x1, x2, x3, x4, x5, x6, x7, x8, x9
- 
-+	/*
-+	 * Clean and invalidate the copied page to PoC so non-cacheable DMA /
-+	 * driver mappings (MT_NORMAL_NC, pgprot_noncached) see restored data
-+	 * in DRAM without stale or dirty linear-map cache aliases.
-+	 */
- 	add	x1, x10, #PAGE_SIZE
--	/* Clean the copied page to PoU - based on caches_clean_inval_pou() */
--	raw_dcache_line_size x2, x3
--	sub	x3, x2, #1
--	bic	x4, x10, x3
--2:	/* clean D line / unified line */
--alternative_insn "dc cvau, x4",  "dc civac, x4",  ARM64_WORKAROUND_CLEAN_CACHE
--	add	x4, x4, x2
--	cmp	x4, x1
--	b.lo	2b
-+	dcache_by_myline_op_nosync civac, x10, x1, x11, x2
- 
- 	ldr	x19, [x19, #HIBERN_PBE_NEXT]
- 	cbnz	x19, 1b
--	dsb	ish		/* wait for PoU cleaning to finish */
-+	dsb	sy		/* wait for PoC cleaning to finish */
- 
- 	/* switch to the restored kernels page tables */
- 	break_before_make_ttbr_switch	x25, x21, x6, x8
-diff --git a/arch/arm64/mm/cache.S b/arch/arm64/mm/cache.S
-index ab75c050f5..df513da73d 100644
---- a/arch/arm64/mm/cache.S
-+++ b/arch/arm64/mm/cache.S
-@@ -114,6 +114,22 @@ SYM_FUNC_START(__pi_dcache_clean_inval_poc)
- SYM_FUNC_END(__pi_dcache_clean_inval_poc)
- SYM_FUNC_ALIAS(dcache_clean_inval_poc, __pi_dcache_clean_inval_poc)
- 
-+/*
-+ *	dcache_clean_inval_poc_nosync(start, end)
-+ *
-+ *	Issue the instructions to clean and invalidate D-cache lines for the
-+ *	interval [start, end) to the PoC. Not necessarily completed until an
-+ *	explicit dsb sy afterward.
-+ *
-+ *	- start   - virtual start address of region
-+ *	- end     - virtual end address of region
-+ */
-+SYM_FUNC_START(__pi_dcache_clean_inval_poc_nosync)
-+	dcache_by_line_op_nosync civac, x0, x1, x2, x3
-+	ret
-+SYM_FUNC_END(__pi_dcache_clean_inval_poc_nosync)
-+SYM_FUNC_ALIAS(dcache_clean_inval_poc_nosync, __pi_dcache_clean_inval_poc_nosync)
-+
- /*
-  *	dcache_clean_pou(start, end)
-  *
-diff --git a/include/asm-generic/cacheflush.h b/include/asm-generic/cacheflush.h
-index 7ee8a179d1..34db32c9e6 100644
---- a/include/asm-generic/cacheflush.h
-+++ b/include/asm-generic/cacheflush.h
-@@ -103,6 +103,18 @@ static inline void flush_cache_vunmap(unsigned long start, unsigned long end)
- }
- #endif
- 
-+#ifndef arch_hibernate_flush_page_nosync
-+static inline void arch_hibernate_flush_page_nosync(void *addr)
-+{
-+}
-+#endif
-+
-+#ifndef arch_hibernate_flush_sync
-+static inline void arch_hibernate_flush_sync(void)
-+{
-+}
-+#endif
-+
- #ifndef copy_to_user_page
- #define copy_to_user_page(vma, page, vaddr, dst, src, len)	\
- 	do { \
-diff --git a/kernel/power/snapshot.c b/kernel/power/snapshot.c
-index 69e526319f..9ada99b88a 100644
---- a/kernel/power/snapshot.c
-+++ b/kernel/power/snapshot.c
-@@ -33,6 +33,7 @@
- #include <linux/set_memory.h>
- #include <linux/kfence.h>
- 
-+#include <linux/cacheflush.h>
- #include <linux/uaccess.h>
- #include <asm/mmu_context.h>
- #include <asm/tlbflush.h>
-@@ -1503,6 +1504,40 @@ static inline int copy_data_page(unsigned long dst_pfn, unsigned long src_pfn,
- }
- #endif /* CONFIG_HIGHMEM */
- 
-+#ifdef arch_hibernate_flush_page_nosync
-+static void hibernate_flush_pages(struct memory_bitmap *bm)
-+{
-+	unsigned long pfn;
-+
-+	memory_bm_position_reset(bm);
-+	for (;;) {
-+		struct page *page;
-+
-+		pfn = memory_bm_next_pfn(bm);
-+		if (unlikely(pfn == BM_END_OF_MAP))
-+			break;
-+
-+		page = pfn_to_page(pfn);
-+		if (PageHighMem(page) || hibernate_map_page(page))
-+			continue;
-+
-+		arch_hibernate_flush_page_nosync(page_address(page));
-+		if (unlikely(is_kfence_address(page_address(page))))
-+			arch_hibernate_flush_sync();
-+		hibernate_unmap_page(page);
-+	}
-+	arch_hibernate_flush_sync();
-+}
-+
-+static inline void hibernate_mark_non_direct_page(struct memory_bitmap *bm)
-+{
-+	memory_bm_clear_current(bm);
-+}
-+#else
-+static inline void hibernate_flush_pages(struct memory_bitmap *bm) {}
-+static inline void hibernate_mark_non_direct_page(struct memory_bitmap *bm) {}
-+#endif
-+
- /*
-  * Copy data pages will copy all pages into pages pulled from the copy_bm.
-  * If a page was entirely filled with zeros it will be marked in the zero_bm.
-@@ -1531,6 +1566,12 @@ static int copy_data_pages(struct memory_bitmap *copy_bm,
- 			if (page_is_saveable(zone, pfn))
- 				memory_bm_set_bit(orig_bm, pfn);
- 	}
-+	/*
-+	 * Clean and invalidate saveable linear-map pages to PoC before copying
-+	 * so non-cacheable DMA / driver pages do not capture stale speculative
-+	 * cache lines over device DRAM writes.
-+	 */
-+	hibernate_flush_pages(orig_bm);
- 	memory_bm_position_reset(orig_bm);
- 	memory_bm_position_reset(copy_bm);
- 	copy_pfn = memory_bm_next_pfn(copy_bm);
-@@ -2752,8 +2793,10 @@ static void *get_buffer(struct memory_bitmap *bm, struct chain_allocator *ca)
- 		return ERR_PTR(-EFAULT);
- 
- 	page = pfn_to_page(pfn);
--	if (PageHighMem(page))
-+	if (PageHighMem(page)) {
-+		hibernate_mark_non_direct_page(bm);
- 		return get_highmem_page_buffer(page, ca);
-+	}
- 
- 	if (swsusp_page_is_forbidden(page) && swsusp_page_is_free(page))
- 		/*
-@@ -2766,6 +2809,7 @@ static void *get_buffer(struct memory_bitmap *bm, struct chain_allocator *ca)
- 	 * The "original" page frame has not been allocated and we have to
- 	 * use a "safe" page frame to store the loaded page.
- 	 */
-+	hibernate_mark_non_direct_page(bm);
- 	pbe = chain_alloc(ca, sizeof(struct pbe));
- 	if (!pbe)
- 		return ERR_PTR(-ENOMEM);
-@@ -2899,6 +2943,13 @@ int snapshot_write_finalize(struct snapshot_handle *handle)
- 	error = hibernate_restore_protect_page(handle->buffer);
- 	/* Do that only if we have loaded the image entirely */
- 	if (handle->cur > 1 && handle->cur > nr_meta_pages + nr_copy_pages + nr_zero_pages) {
-+		/*
-+		 * Pages restored via restore_pblist are cleaned and invalidated
-+		 * to PoC in swsusp_arch_suspend_exit(). Flush pages that were
-+		 * restored directly into their target page frames (including
-+		 * zero pages) so non-cacheable mappings observe restored DRAM.
-+		 */
-+		hibernate_flush_pages(&orig_bm);
- 		memory_bm_recycle(&orig_bm);
- 		free_highmem_data();
- 	}
-
----
-base-commit: 47c288728a64eb14e1a8f739bcb6309dcb0173e7
-change-id: 20270101-arm64-hibernate-poc-9e05693d899f
+     paths_help =3D ('directories to search or files to parse '
+-                  '(files should be *.o, *.a, or modules.order). '
++                  '(files should be *.a or modules.order). '
+                   'If nothing is specified, the current directory is searc=
+hed')
+     parser.add_argument('paths', type=3Dstr, nargs=3D'*', help=3Dpaths_hel=
+p)
 
 Best regards,
---  
-Peter Favrholdt <linux@how.dk>
+Tasuku Arai
 
+2027=E5=B9=B41=E6=9C=882=E6=97=A5(=E5=9C=9F) 1:57 Randy Dunlap <rdunlap@inf=
+radead.org>:
+>
+> Hi,
+>
+> On 1/1/27 2:20 AM, Tasuku, ARAI wrote:
+> > Commit 321648455061 ("kbuild: use obj-y instead extra-y for objects
+> > placed at the head") removed support for passing individual object
+> > files, but the help text still lists *.o. Such paths are rejected
+> > with "unknown file type".
+> >
+> > Update the help text to match the accepted inputs without changing
+> > input processing or compilation database generation.
+> >
+> > ChatGPT assisted with the source and history review, reproduction
+> > tests, and preparation of this change. Claude assisted in reviewing
+> > the proposed fix.
+> >
+> > Fixes: 321648455061 ("kbuild: use obj-y instead extra-y for objects
+> > placed at the head")
+> > Reported-by: Omer Zalman <omerzalman42@gmail.com>
+> > Closes: https://lore.kernel.org/all/CAGLNFZfd65P3C7wd=3DShsG3BwVqx56-3F=
+TXRARvFXVoXEJmj6Lg@mail.gmail.com/
+> > Signed-off-by: Tasuku Arai mf20005@shibaura-it.ac.jp
+> > ---
+> > Omer proposed restoring *.o support in the original report. This
+> > patch instead corrects the help text, since support was removed
+> > intentionally in the 2022 change.
+> >
+>
+> Where is the patch? I dont' see it...
+>
+> --
+> ~Randy
+>
 
+--0000000000003d3cec0664093e3c
+Content-Type: text/plain; charset="US-ASCII"; name="gen_compile_commands_v2_body.txt"
+Content-Disposition: attachment; filename="gen_compile_commands_v2_body.txt"
+Content-Transfer-Encoding: base64
+Content-ID: <f_mydjb4560>
+X-Attachment-Id: f_mydjb4560
+
+Q29tbWl0IDMyMTY0ODQ1NTA2MSAoImtidWlsZDogdXNlIG9iai15IGluc3RlYWQgZXh0cmEteSBm
+b3Igb2JqZWN0cwpwbGFjZWQgYXQgdGhlIGhlYWQiKSByZW1vdmVkIHN1cHBvcnQgZm9yIHBhc3Np
+bmcgaW5kaXZpZHVhbCBvYmplY3QKZmlsZXMsIGJ1dCB0aGUgaGVscCB0ZXh0IHN0aWxsIGxpc3Rz
+ICouby4gU3VjaCBwYXRocyBhcmUgcmVqZWN0ZWQKd2l0aCAidW5rbm93biBmaWxlIHR5cGUiLgoK
+VXBkYXRlIHRoZSBoZWxwIHRleHQgdG8gbWF0Y2ggdGhlIGFjY2VwdGVkIGlucHV0cyB3aXRob3V0
+IGNoYW5naW5nCmlucHV0IHByb2Nlc3Npbmcgb3IgY29tcGlsYXRpb24gZGF0YWJhc2UgZ2VuZXJh
+dGlvbi4KCkNoYXRHUFQgYXNzaXN0ZWQgd2l0aCB0aGUgc291cmNlIGFuZCBoaXN0b3J5IHJldmll
+dywgcmVwcm9kdWN0aW9uCnRlc3RzLCBhbmQgcHJlcGFyYXRpb24gb2YgdGhpcyBjaGFuZ2UuIENs
+YXVkZSBhc3Npc3RlZCBpbiByZXZpZXdpbmcKdGhlIHByb3Bvc2VkIGZpeC4KCkZpeGVzOiAzMjE2
+NDg0NTUwNjEgKCJrYnVpbGQ6IHVzZSBvYmoteSBpbnN0ZWFkIGV4dHJhLXkgZm9yIG9iamVjdHMg
+cGxhY2VkIGF0IHRoZSBoZWFkIikKUmVwb3J0ZWQtYnk6IE9tZXIgWmFsbWFuIDxvbWVyemFsbWFu
+NDJAZ21haWwuY29tPgpDbG9zZXM6IGh0dHBzOi8vbGttbC5pdS5lZHUvMjYwOS4zLzEwODY3Lmh0
+bWwKU2lnbmVkLW9mZi1ieTogVGFzdWt1IEFyYWkgPG1mMjAwMDVAc2hpYmF1cmEtaXQuYWMuanA+
+Ci0tLQp2MjogSW5jbHVkZSB0aGUgYWN0dWFsIGRpZmYgb21pdHRlZCBmcm9tIHYxIGFuZCBjb3Jy
+ZWN0IHRoZSBzaWduLW9mZgogICAgZm9ybWF0dGluZy4gVGhhbmtzIHRvIFJhbmR5IER1bmxhcCBm
+b3IgcG9pbnRpbmcgb3V0IHRoZSBvbWlzc2lvbi4KCk9tZXIgcHJvcG9zZWQgcmVzdG9yaW5nICou
+byBzdXBwb3J0IGluIHRoZSBvcmlnaW5hbCByZXBvcnQuIFRoaXMKcGF0Y2ggaW5zdGVhZCBjb3Jy
+ZWN0cyB0aGUgaGVscCB0ZXh0LCBzaW5jZSBzdXBwb3J0IHdhcyByZW1vdmVkCmludGVudGlvbmFs
+bHkgaW4gdGhlIDIwMjIgY2hhbmdlLgoKIHNjcmlwdHMvY2xhbmctdG9vbHMvZ2VuX2NvbXBpbGVf
+Y29tbWFuZHMucHkgfCAyICstCiAxIGZpbGUgY2hhbmdlZCwgMSBpbnNlcnRpb24oKyksIDEgZGVs
+ZXRpb24oLSkKCmRpZmYgLS1naXQgYS9zY3JpcHRzL2NsYW5nLXRvb2xzL2dlbl9jb21waWxlX2Nv
+bW1hbmRzLnB5IGIvc2NyaXB0cy9jbGFuZy10b29scy9nZW5fY29tcGlsZV9jb21tYW5kcy5weQpp
+bmRleCA4ZDE0YjgxLi44NThhODU5IDEwMDY0NAotLS0gYS9zY3JpcHRzL2NsYW5nLXRvb2xzL2dl
+bl9jb21waWxlX2NvbW1hbmRzLnB5CisrKyBiL3NjcmlwdHMvY2xhbmctdG9vbHMvZ2VuX2NvbXBp
+bGVfY29tbWFuZHMucHkKQEAgLTU3LDcgKzU3LDcgQEAgZGVmIHBhcnNlX2FyZ3VtZW50cygpOgog
+ICAgIHBhcnNlci5hZGRfYXJndW1lbnQoJy1hJywgJy0tYXInLCB0eXBlPXN0ciwgZGVmYXVsdD0n
+bGx2bS1hcicsIGhlbHA9YXJfaGVscCkKIAogICAgIHBhdGhzX2hlbHAgPSAoJ2RpcmVjdG9yaWVz
+IHRvIHNlYXJjaCBvciBmaWxlcyB0byBwYXJzZSAnCi0gICAgICAgICAgICAgICAgICAnKGZpbGVz
+IHNob3VsZCBiZSAqLm8sICouYSwgb3IgbW9kdWxlcy5vcmRlcikuICcKKyAgICAgICAgICAgICAg
+ICAgICcoZmlsZXMgc2hvdWxkIGJlICouYSBvciBtb2R1bGVzLm9yZGVyKS4gJwogICAgICAgICAg
+ICAgICAgICAgJ0lmIG5vdGhpbmcgaXMgc3BlY2lmaWVkLCB0aGUgY3VycmVudCBkaXJlY3Rvcnkg
+aXMgc2VhcmNoZWQnKQogICAgIHBhcnNlci5hZGRfYXJndW1lbnQoJ3BhdGhzJywgdHlwZT1zdHIs
+IG5hcmdzPScqJywgaGVscD1wYXRoc19oZWxwKQogCg==
+--0000000000003d3cec0664093e3c--
