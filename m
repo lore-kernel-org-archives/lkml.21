@@ -1,78 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798820093;
-	b=U65wXLkWuwuhSYPm1MVVSbIlGIzxVQCVyIXwv6P/8jNzdlgk6txhxmpIXS32nthpRJqx
-	 +piPvfGghKy0QeQJhd4mYvO06qwYsDyPYqgcDn2FNL6FiV6GciNX0mG3C+p6UDpcX+wyJ
-	 dv5vymLI+46OHoGCzWHtTBrBP2esf5u/iETxMGbn4VV3SaleMnMZMN73WkjFKUmzcfd6A
-	 pHAgnoYPMijSuj+3bw7Svk/StphiH8t8e8M8ygfYx9sIGx1XNPKmcwOuJ/Sxi4GgJEd+k
-	 evS7RgB1mQxVe0BfOWUcK1GVRT9nEi+YI8joXRszKFXhtdh96LqJR53354ef1wc5CJQ==
+	t=1798820210;
+	b=gXMcBMaMFfidCuR8b1VEsSZCvW32ZsaALryVzRzjM6dFo2CEehb+9iJ23BTY5Uqcu1VH
+	 yDU4JvGfqWdgOppoyC3FikN5tbKa+efxc1SdInb+3v3KoFXYm+Yj6EvESrHVQNXLAbkUC
+	 6KdB0BLLVR8nEDIwSQrmBZA6LaYJpBsXCRUCcDAphgdHyVx3POuQ3oN+6u0HZ8/ciGHgH
+	 OCvpJRVzwH6DFmRVlE7lOMh3ixGbAxTzeQLqDXcv3Zj8n9yDFv4GvIJagx1BxmV3Qx+Yq
+	 M4YKBfRKtHW+eCx1VbUVWFBpcoB+nBM+4gsujZLidNj9B9rFv32jfnoXvEPxz9omCfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798820093;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=sPS/WZFIYb1IVgxrKLw9Si3VbESIEui5i2WuFCtZOdA=;
-	b=x+jnPDEW8BrmMhoo8dHWLZDNwSlDp0586UZhBORqyEiein7MyiAKZDhtXsNCHZjpkFj9
-	 TS33S1WCAwovfJdd2pYcddcE7tWZOTzeHGJbPZmsPVYQTpvRJCUxkZmtadNQk+9HWAjYL
-	 rpY6uzFUf4Gwv2gBbY2MOaQ/i3me+taYiHW9tFsP8AV9+Ng8jubgWYClZv7F33xSUVUSD
-	 V465n/4Em6k/Vt9N7x1Gr0aBbTWDf6OxBwUQ6Vn8uR6a4XJJ5en9WPeyHDzJ5SmVxhwYw
-	 hVAPeR0kdH3kvgyTJeQM40TWQEB9P9sUHvOc/v1zDbcAUhfHUWs5yYhOi/TJNx6q5IQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798820210;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:User-Agent;
+	bh=r38sRCb0MHDxnQ5+hNY8qvSMKY0LYpcHssekNu5t9uE=;
+	b=p1XVm7qjpwXgKiaeKkZuABSTKWi3gn1yki/XIGNUPU8DFBqWxnzSnVGsuayrTQ9xl9Se
+	 J+3MSS+ccOQbotnpLnHLnJStjRt1NPSCMT4zE6y5daEgVlP0BSyRrx+nalNDGHaR9BsEu
+	 E9S6BwiY7buKHP1OcaoQ7mrirk2n15NM6hzPYlKL25l/zXiGDZw+8/3ZnoN5WIv+/lk/l
+	 hmh+lZnr1sGcBnXH+My42s2YaQ88w8L9mtqLfy5HJ29Xhus+U8l2+B4Q4rZVm/5be1QCZ
+	 QYrvZfrQAVWUfHXfddrY5kfP6A2wBg50ygJW2IvCrU/b1Sm5S5HHB7e6uSLafW11pMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UeyK8ZQe;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VFK+08u1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97FDA606A68B
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 16:14:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97FDA606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AD73606A685;
+	Fri,  1 Jan 2027 16:16:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UeyK8ZQe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798820093; x=1830356093;
-  h=date:from:to:cc:subject:message-id;
-  bh=sPS/WZFIYb1IVgxrKLw9Si3VbESIEui5i2WuFCtZOdA=;
-  b=UeyK8ZQeH6xaKGxeFF4+UnCWpG8cUXIRNIfyNVrm61qOKeoXsfv5onI5
-   tUmPfgxyuGS3GQVUKtnV6vj2Vy3zOrqFxR38mysLXeIOiuCbaxEpNjsvZ
-   5B4Ip/ZQW1+B33WI4TbXGpfbKoKd6Z9QGCxmFVLyaiQP6aMcDwWMrL0HJ
-   evJbS7pQ4cWYzxhsj/+rN7b9GNzNf0tA4HXRQ9ijQytUn+mpjrsTrkYpf
-   s6YjNB+rLLjsWuhEsuCRX6/yv1G4uoPSaUquUOtFpebjgNza8BN9y5PLe
-   ptWzEtV5xrssJ/gLo3l2e5CAVxEslae6oBFBUF2zuz5CjF+EpUHcwp9Oj
-   A==;
-X-CSE-ConnectionGUID: h1hBxLy+QmCku8FMbHgd0Q==
-X-CSE-MsgGUID: Bl7x5TL2T3WKF+eKWQ85OQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7681766"
-X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="7681766"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 08:14:52 -0800
-X-CSE-ConnectionGUID: dFSTP89ERaiZe278DqYC/g==
-X-CSE-MsgGUID: 9pk+TUZhRYy09kkEvwKydQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,140,1794902400"; 
-   d="scan'208";a="17771459"
-Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
-  by fmviesa002.fm.intel.com with ESMTP; 01 Jan 2027 08:14:50 -0800
-Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjfHE-000000000yh-1hVv;
-	Fri, 01 Jan 2027 16:14:48 +0000
-Date: Fri, 01 Jan 2027 17:14:35 +0100
-From: kernel test robot <lkp@intel.com>
-To: Hermes Wu <Hermes.wu@ite.com.tw>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Hans Verkuil <hverkuil@kernel.org>
-Subject: drivers/media/i2c/it6625.c:904:1-20:
- it6625_enable_stream_locked() asserts &it6625->it6625_lock is held but lacks
- __must_hold(&it6625->it6625_lock) or __must_hold_shared(&it6625->it6625_lock)
-Message-ID: <20270101171208.4FI0MDhR-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VFK+08u1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C9561F000C4;
+	Fri,  1 Jan 2027 16:16:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798820209;
+	bh=r38sRCb0MHDxnQ5+hNY8qvSMKY0LYpcHssekNu5t9uE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VFK+08u1CMIYC36/vb8GebGCgOx2nGInA6eX1udcThtt9os+v3mSHv9DXoIVp+HBI
+	 tk9NlV5/WufjdNLl4JfQrqFrqS3NmEAdXS9blbsiJzeRPhRR482rCHdHLU3Lgk51B/
+	 WdmrUHpaS2H/R2NnZZ6mBW6kC188D8Kf6EVFUvae3pfth8eshECVLocGWbxA/vMIpu
+	 mfeuJSoTkMvgeXbk8irPW1Vvv1szfCjm74oB3dn4O2Qt+7mXCsnyHZHGxfkVW2Z2NY
+	 OlOsYIYBgJ33s/GB72EGStW3rV4GknKvU3dodOwkgF5y0xT49qz9p/5V/ijRKtrDUW
+	 DpinXAt56DJ0Q==
+Received: by pali.im (Postfix)
+	id 354A389D; Fri,  1 Jan 2027 17:16:46 +0100 (CET)
+Date: Fri, 1 Jan 2027 17:16:46 +0100
+From: Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>
+To: Michael Auer <mick@yoxcu.de>
+Cc: Sebastian Reichel <sre@kernel.org>, linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] power: supply: bq27xxx: wait for the gauge to answer
+ after resume
+Message-ID: <20270101161646.d7f4gngticittu74@pali>
+References: <20261231231259.2475111-1-mick@yoxcu.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,62 +59,85 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261231231259.2475111-1-mick@yoxcu.de>
+User-Agent: NeoMutt/20180716
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   4282ca8931bb8199f569bb2bb46752b22b6b31f4
-commit: 142e5f00bd57ffdc03fcec2699f95f0cc6b7e9c6 media: i2c: add driver for ITE IT6625/IT6626
-date:   4 months ago
-config: powerpc-randconfig-r2100-20261231 (https://download.01.org/0day-ci/archive/20270101/20270101171208.4FI0MDhR-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 6fb355030bceb5b8d6740700b9202e2f3864d9a0)
+On Friday 01 January 2027 00:12:53 Michael Auer wrote:
+> A bq27541 on a OnePlus 6 sometimes NAKs the first I2C read after system
+> resume (twice in 2621 traced resumes, the next try 11 ms later worked).
+> The driver caches the error, so for the next 5 s the battery is reported
+> as missing, and the desktop starts its critical battery action.
+> 
+> Read the flags in the resume hook until the gauge answers, for up to
+> 50 ms, and only then queue the update. Normally this is one extra read.
+> If the gauge does not answer, the update reports the error as before.
+> 
+> Suggested-by: Pali Rohár <pali@kernel.org>
+> Signed-off-by: Michael Auer <mick@yoxcu.de>
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: 142e5f00bd57 ("media: i2c: add driver for ITE IT6625/IT6626")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101171208.4FI0MDhR-lkp@intel.com/
+Looks good for me.
 
-cocci warnings: (new ones prefixed by >>)
->> drivers/media/i2c/it6625.c:904:1-20: it6625_enable_stream_locked() asserts &it6625->it6625_lock is held but lacks __must_hold(&it6625->it6625_lock) or __must_hold_shared(&it6625->it6625_lock)
->> drivers/media/i2c/it6625.c:924:1-20: it6625_set_mipi_config_locked() asserts &it6625->it6625_lock is held but lacks __must_hold(&it6625->it6625_lock) or __must_hold_shared(&it6625->it6625_lock)
+Acked-by: Pali Rohár <pali@kernel.org>
 
-vim +904 drivers/media/i2c/it6625.c
+Ideally somebody else should look at this change if we are not going to
+break something other which is not obvious from the first look.
 
-   898	
-   899	static void it6625_enable_stream_locked(struct it6625 *it6625, bool enable)
-   900	{
-   901		struct v4l2_subdev *sd = &it6625->sd;
-   902		int val;
-   903	
- > 904		lockdep_assert_held(&it6625->it6625_lock);
-   905	
-   906		v4l2_dbg(3, debug, sd, "%s: %sable",
-   907			 __func__, enable ? "en" : "dis");
-   908	
-   909		val = enable ? B_MIPI_OUTPUT : 0;
-   910		it6625_set_bits(it6625, REG_MIPI_CONTROL, B_MIPI_OUTPUT, val);
-   911		it6625_update_config(it6625);
-   912	}
-   913	
-   914	static void it6625_enable_stream(struct it6625 *it6625, bool enable)
-   915	{
-   916		guard(mutex)(&it6625->it6625_lock);
-   917		it6625_enable_stream_locked(it6625, enable);
-   918	}
-   919	
-   920	static void it6625_set_mipi_config_locked(struct it6625 *it6625, u32 cfg_val)
-   921	{
-   922		u8 mipi_data_type;
-   923	
- > 924		lockdep_assert_held(&it6625->it6625_lock);
-   925	
-   926		dev_dbg(it6625->dev, "mipi_data_type = 0x%x", cfg_val);
-   927	
-   928		mipi_data_type = cfg_val & 0xFF;
-   929		it6625_write_byte(it6625, REG_MIPI_DATA_TYPE, mipi_data_type);
-   930		it6625_update_config(it6625);
-   931	}
-   932	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+> ---
+> Changes in v2:
+> - Read the flags in the resume hook instead of a retry in
+>   bq27xxx_read() (Pali)
+> - Sent alone, it does not depend on the other two patches of v1
+> - v1: https://lore.kernel.org/linux-pm/20261121204137.848173-3-mick@yoxcu.de/
+> 
+> Tested on a second OnePlus 6 with a bq27411 (7.1-rc1 based kernel,
+> s2idle), not on the bq27541 that showed the NAK:
+> - 34 normal resumes: one read in the hook, 2.1 ms (median)
+> - first 1 or 2 reads failed by injection: the battery stays present,
+>   without the patch it was reported as missing every time
+> - all reads failed: the hook ends after at most 59 ms, resume goes on
+> 
+> On for-next only build tested.
+> 
+> The analysis, code and commit message were written with an LLM coding
+> assistant (Claude Code). I reviewed all of it.
+> 
+>  drivers/power/supply/bq27xxx_battery.c | 10 ++++++++++
+>  1 file changed, 10 insertions(+)
+> 
+> diff --git a/drivers/power/supply/bq27xxx_battery.c b/drivers/power/supply/bq27xxx_battery.c
+> index 26349f00ebd9..e303b84f6f04 100644
+> --- a/drivers/power/supply/bq27xxx_battery.c
+> +++ b/drivers/power/supply/bq27xxx_battery.c
+> @@ -46,6 +46,7 @@
+>  
+>  #include <linux/device.h>
+>  #include <linux/devm-helpers.h>
+> +#include <linux/iopoll.h>
+>  #include <linux/module.h>
+>  #include <linux/mutex.h>
+>  #include <linux/param.h>
+> @@ -2373,6 +2374,15 @@ static int bq27xxx_battery_suspend(struct device *dev)
+>  static int bq27xxx_battery_resume(struct device *dev)
+>  {
+>  	struct bq27xxx_device_info *di = dev_get_drvdata(dev);
+> +	bool single_flags = di->opts & BQ27XXX_O_ZERO;
+> +	int flags;
+> +
+> +	/*
+> +	 * The gauge can NAK the first read after resume. Wait until it answers,
+> +	 * otherwise the update below reports the battery as missing.
+> +	 */
+> +	read_poll_timeout(bq27xxx_read, flags, flags >= 0, 10000, 50000, false,
+> +			  di, BQ27XXX_REG_FLAGS, single_flags);
+>  
+>  	schedule_delayed_work(&di->work, 0);
+>  	return 0;
+> 
+> base-commit: 0573359ca7a313cfe272982d817e128af914aac5
+> -- 
+> 2.43.0
+> 
