@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798813118;
-	b=PQThu/yk1NdWWs2lhmXybEECy3WRYhV/0vRwuFRRaCMK3YG7PLOA9o6/lcEgQanND2qS
-	 +B5Enxlva8LGJV3uViRHhV0IKdynal8RJ6UyFwYMKOlaFgH0LbbuWX1/VnYCC15eE/fkV
-	 j3wA8v8QA0uAZX+7aJXJFNrzvI3CNZskX4dczul2TyihPHS67K4X0u3o6DSg5d8Dy+IFT
-	 Td+lgTKRcUgGMfRfHSAqQzLoGxer/I50NBsvaXxMgG05WlaJmwm9KuQhINpnLFMpE60ox
-	 6o9CSC/bDmUVU6l7C+kPsG/63H/ZTvmEvQnPH97Rcgg8cgj81gBkZ+/XRr/4fFwDgSQ==
+	t=1798813122;
+	b=YIeWTPzUu/T1UwMol7Qq7+ju4jQxlwTTJcSXwW5uMGi0WoBmGHuHqwhhXi/qq8YMGspn
+	 Bw/sW8VrdcfPeF5j1b5Djuw0xFWffRHKOqCT+rA+fBmdcaDwXGfTl93knE4f6/Uy9FxEP
+	 digL3Upg+VYxkTm2YgACIpwyN1GFYlazLtVWIdNnyDasH6H+KzWsFOs7GyEKDjsQ8wPuW
+	 9EWGvWP0pD4nAvVs0Ex3QqmkPc6AROIhfHKF5l0NddYrjIigpWOUJMDg+zMfiQeJNtM/O
+	 6CwDaGLFvtcT2D72mjN/cHs/P7K9ziZ17GunCD4wB38fZIls5Y2Ar9pcaRPKsj9BtUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798813118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798813122;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Hpn6PzGxBizxg8uDhDB1XmRwVeNDaqFJzXNq0NYoEpg=;
-	b=GAgIllV+Zq6J2WXCJ0P/yxsH1h+pSKZ7+S6ltyH+HWCo8fZ3NEitbSlDvBJYandapg8u
-	 2odt4sz+uK6n4FHzb0C2ZcG0Xxk9/LTaXNlIRTxxOleNnwsiJhXH90Y2A/7RJZ8KhNwID
-	 oTNHTs/z0Gp/Hw/AftVkyqCCljhjhcBMzOZk7hhgE5MYNPCRXNqRw4FS0Lj5YA5/PoOwr
-	 R5BKSQ4FCNNKJpuKBob1flMXS0IbRu0S7urnERdHwzHlTfZ2NFl6UXxa//P3VGdId4vhA
-	 lLiBw4JCU7xHYO0lZdygM+lVP09HNvFkgQTS/cThMyv7Bsv+yz5z2jsZGQ2Nlt4G9kw==
+	bh=+7vyw/mSvEUPULfETfaGJQOxsoJaislHRjLds4WjiNM=;
+	b=SHIiuTMJz6j20j+OV1tLY5kM7fKTvh76SBqge6VuVg0RimaftdWLuU7Y4r9wdQYAi0eW
+	 t41+OsJmhW9u0mObhMPWfFq0Ku6l8miUCw/9zAsbsd1iGem+hqG4/gAEZvYIOmiPc0hcr
+	 JEGn/aCo2Nw2DsuC77RiRcDa7o0pVd2yq8oRW62NRLWyjd25fQhQKmAOBMAamxvFDpqgZ
+	 W4QZvwU4ZlIa62y5tNV0uHB2wrR6pamOaBUmgVTVkV01Cu0jKHE/7IvfOWAt6ARMMwnOU
+	 Pjds9qbUT5OVOIe8X/4nSDjg0LBoUxe7SeMaO+8d8ENhUQAGZr78LRisiZouE6s58sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vlpeX88G;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NwM5T7XP;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B4DB606A685
-	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 14:18:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B4DB606A685
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B79AD606A687
+	for <linux-kernel@vger.kernel.org>; Fri,  1 Jan 2027 14:18:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B79AD606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vlpeX88G
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f743644693so49260635ad.3
-        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 06:18:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NwM5T7XP
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f59f770a06so49703645ad.1
+        for <linux-kernel@vger.kernel.org>; Fri, 01 Jan 2027 06:18:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798813117; x=1799417917; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798813121; x=1799417921; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Hpn6PzGxBizxg8uDhDB1XmRwVeNDaqFJzXNq0NYoEpg=;
-        b=vlpeX88GYEoPitW7tF+mMmlEz/qGZ///SJArcKEWvLHojY1/vyT4zkbqov5yAsTiGt
-         taFpcGzbF6O4B+aXWGkXP9XrMxsVwYzSoRsvv8C9HjNsl2H2AQugYn/+2ufC1mI153BR
-         3hGcbYMfRHbraaETWIhcEDf4UseuXI7Khp+EKFm5bWXoDwOCVjHDztv34UR+LEKv7AD4
-         B9RpT+hJVcD4UI6Raf9+DuLAcGeWcG9gDXdxCbW4rzLQi2pLr0V0rSDUqooi1LZv1o3S
-         VcILARGaNW4OAiQRMjmkhqaNORhDQOry0SVVoyidbrSjaerRz0HUGrJLFyRcuQvfPFrl
-         oJrg==
+        bh=+7vyw/mSvEUPULfETfaGJQOxsoJaislHRjLds4WjiNM=;
+        b=NwM5T7XPVvVbg5cQUQi35WBAj3k2KRArJOltk/YLt3WTkpU/ImefHlARBwpHnMQ09T
+         h/eazQYzoWE2+uG1OLeh955tHzZXL9TD+KNNKSn8wBq8hMGDDw+1qDVcZesayLGRFkdq
+         de7oYNcKlwVDVKuszTPyEzSiaJqV5FctrDt9ila3oszAdL3Q9uEsjERy4CPOhC6oeL+1
+         BrFpEb4DdRdAoRN3viaZm9dC+Fk73BbaEiOLhdXOTlJIP1VeZ3ZCvpDwPX9NY69APiV5
+         e0Tsp1nw+5CBIXfy6nPsbS/iSnrPxdIiqI+79HYlj4WvzVDn1SNfZqzVhkUne8TVbq6X
+         DoEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798813117; x=1799417917;
+        d=1e100.net; s=20260707; t=1798813121; x=1799417921;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Hpn6PzGxBizxg8uDhDB1XmRwVeNDaqFJzXNq0NYoEpg=;
-        b=Z3d/6z/5hqRDFPloHpzBK1ZRICmJs6kxDERpXURE4Ewn15fwMzVRcmm4DHdq/7L1ph
-         +Qjvxd5XYwRPubCalzzdWP8k3VxaHyY2E9Npc6alniKjWyCWZ5dm9sxwidy85k0F/2Ox
-         /UVNJd7HTN2iy9teaEqlzWVZ3TQpUwzAVD0fdUXoAM+2kw4oSjhard0kxr4vp47luteQ
-         6sUatXk0YhqjC2J3XJYQ6h7xVU5nWoxq7O1yea6h+KCTu0zZMZ/Rk6puweQYqjHix4k9
-         hoGxpNO6ckoh18vzE6rXnwVvsO7J4PMa7CDVzqzmVZvViVRjmqYILthUNtAMJ/biDVe8
-         W5XA==
-X-Forwarded-Encrypted: i=1; AL+hErGvpD1dwzYsrqzPJ8BZpV1qmriix3L2KJdEt1oEYDij3nSk6XPOK/5A6qfu5bvWkA8ze82vx2ewLwQVpdU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG1UfdqeFDR3CCNvFxIFBHgHV5U2VANuu9Mgh2G1PG/TY/5Bp8u
-	ljD3aY9f5J5qyzh6hRvBwqHfuBTuHNXS8VzyMX+czYvr1Ndsr5WkexiqlnD/Ig==
-X-Gm-Gg: AZFdTZdI49AQidZKBhpvEgUNE9QhwBrTH12YTNjdH03suMBu5Y8sC79RdQ75w/U1JRo
-	SnGKGHRQMfrfb6eXqYUWl1GwEKc5Zl1SPVr2EQp22KqH9/ClFHU/f5g+yizZ/L/K/u19+MiKqW8
-	qEtDEcQ1lA8hFX/34ebiRcdfnmXBsMtLOjs3QmCWKdELj6QMz57LPi1mhb6xYsue+W5/8ImGR3X
-	FfP34wjqzDhJSQQtXzqpkzHGAxrZI8HsHHZ6arIqevm7WI5atzePFNxlUJYpnAR+oiNtKGZREKF
-	1lhHJ5ITLQeZrx+BPKKI7mrXKw7Pi3lD/VMH9plgVnblyME1Gd8SHpsEzJaBLHf5g5Ppl31JVFd
-	6lG6ZWlY2YS7NYBskBjlBqHa8mM+hOGFIhSaQExRAQRBKmPoC6PUSiwXCb3ozSCXBVEdk9Vl8e4
-	/gl479pv2Z3ZRNh3rPgCdLWl1VIzYbqQDz1qRGwmiv2wjly/1aaMuhyD/mjgkzjJLR+j3d3re9B
-	76JHv4YK1EkoDx+I4edtaQr2XstE+787LQqZRwyTYRGzxiGGGVUWOgjLDPhCFoX55qD4R16ZL3o
-	69f2MdPMsYihGRu5EcgfBSTReR8Xc20L0aDUJg8x7NJ6kw==
-X-Received: by 2002:a17:902:e804:b0:2f5:2d2f:dc06 with SMTP id d9443c01a7336-2f772334c35mr271183015ad.42.1798813117481;
-        Fri, 01 Jan 2027 06:18:37 -0800 (PST)
+        bh=+7vyw/mSvEUPULfETfaGJQOxsoJaislHRjLds4WjiNM=;
+        b=jikWyzGzkZw1SMoYTkzO/W2qmPjEN3rKzDlxxtqn3NMsk56DQcxBzRLEtAYXo+kfTI
+         fjIW/NjusVYV666cf0rPHyDxC+gM6PF0IDderXzcCNu3efIZSuy3KMfTN3uyfGRt8zB3
+         5a1CxLUGypzP3DKxD8tOuHTxUR9TT1FF58mNkT0I6ygjk+ENolYqoIh8kbLwa5nLmuB6
+         82C0lEQ2WRCgtL4IaRQXxyQwgiaAmyOLI7Ry23kFjDALhCKsmSRfu2i2c4GlWJnmRnnM
+         Yrqx1WcO4M4P4r6LOTQbJpW4koTxWIun5TB1KFag/CU2KkRNM+RYENzKFo+L1Mzqdj8U
+         J3Jw==
+X-Forwarded-Encrypted: i=1; AL+hErGqOVqxhti66PSGfvHJnZG7whTfNPmMR0h7WoIMD79GFFk/gZ2TxPAZ9OSAVKpwKxr77DWGn6MmAdT3AvU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF/kr0vSfrrwD5J9dBNGGEq3vLjfaUgzoGcv2q/htGJrDdkSnWk
+	LjALzWrWqUV7BrJsEinYIaPoH+9/cterFIeCgHGmm4OZHqNeNeMuGl3N
+X-Gm-Gg: AZFdTZfD+fapPoQVzxrW1BR0qwgsSQpgd1VeiaD7qNmGIwfygE7BH8AkW2gCV2/58Bz
+	vjLvvh3NoSJLY8iEnpDfjqsSgi0bqoNAhdgtqdDKiZts9Lse5tqWSwvP4ykwLdS+nB9S6+FHebK
+	uDUgFo3fKmM3+lqbLwTQpomhDcrvcQT4VSvzV/cNdZnXJjMUUOuRqabkriU2u4trwWj//9klHMP
+	AJW+LwjX9PFH3caydB2sCG3V8F/zVj6ItopFCB32JGL2ys1bYGrYEjdFK5FCkzQcesoEcDO9AEz
+	xLALltkPrabbyP0h9yRhM1IuLDSQKA1fGUDvnDwR4MFAjp/N/SgJouvaWGf08QT8KqPslr30LkS
+	VXbP+XiqbTtPxDVNSF8qLw+km328ZlOfSHdT3BQFwpi4UDPdPRxiSL1z1L/gHBOCBPF4Vb38OZG
+	f5k+sIsQ6MapDo4iZTa0h+JlfDlDGapoGAvcoakFW8pCTwI4As9UdCAqn7eeJkDygiXR6i2dR5X
+	gvqvPi0HzZwxaVPJstkqj2nuwne0crB/LA1NXOXMVXmHQeZQ6rPcGo6pcQS1dqiM/vXOSO2xV52
+	FPHsz11TjNjKhtCw9NdpQRqF9vv9Ic3wX4b/onWj6f0/NQ==
+X-Received: by 2002:a17:903:41c5:b0:2ed:83f9:bba7 with SMTP id d9443c01a7336-2f7722705e8mr250597665ad.68.1798813121075;
+        Fri, 01 Jan 2027 06:18:41 -0800 (PST)
 Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad179sm270260345ad.67.2027.01.01.06.18.34
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad179sm270260345ad.67.2027.01.01.06.18.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 06:18:37 -0800 (PST)
+        Fri, 01 Jan 2027 06:18:40 -0800 (PST)
 From: Cong Nguyen <congnt264@gmail.com>
 To: David Heidelberg <david@ixit.cz>,
 	"David S . Miller" <davem@davemloft.net>,
@@ -89,9 +89,9 @@ Cc: Willem de Bruijn <willemb@google.com>,
 	oe-linux-nfc@lists.linux.dev,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net v2 1/2] nfc: llcp: free the SDRES TLV list if the netlink message allocation fails
-Date: Fri,  1 Jan 2027 21:18:25 +0700
-Message-Id: <20270101141826.1960754-2-congnt264@gmail.com>
+Subject: [PATCH net v2 2/2] nfc: llcp: free the SDRES TLV list if the SNL skb allocation fails
+Date: Fri,  1 Jan 2027 21:18:26 +0700
+Message-Id: <20270101141826.1960754-3-congnt264@gmail.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20270101141826.1960754-1-congnt264@gmail.com>
 References: <20270101141826.1960754-1-congnt264@gmail.com>
@@ -106,55 +106,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nfc_genl_llc_send_sdres() owns the SDRES TLV list it is given: on
-success it unlinks and frees each entry, and on the nla_put_failure and
-free_msg paths it calls nfc_llcp_free_sdp_tlv_list(). The nlmsg_new()
-failure path returns -ENOMEM without freeing the list.
+nfc_llcp_send_snl_sdres() consumes the TLV list it is given: it copies
+each entry into the SNL PDU, unlinks it and frees it. The exception is
+the nfc_llcp_allocate_snl() failure path, which returns the error with
+the list untouched.
 
-Both callers, nfc_llcp_sdreq_timeout_work() and nfc_llcp_recv_snl(),
-ignore the return value and pass an on-stack list of entries they have
-already unlinked, so the entries and their ->tlv buffers are leaked.
+Its only caller, nfc_llcp_recv_snl(), ignores the return value and
+passes an on-stack list, so every entry built while parsing the received
+SNL PDU is leaked, together with its ->tlv buffer.
 
-Set rc = -ENOMEM and jump to the shared error exit to free the list on
-that path as well, like the other error exits of the function. Found by
-code inspection and compile-tested.
+Free the list on that path as well, matching nfc_genl_llc_send_sdres().
+nfc_llcp_send_snl_sdreq() is left alone: on success it moves its entries
+to local->pending_sdreqs, so the list stays owned by its caller. Found
+by code inspection and compile-tested.
 
-Fixes: d9b8d8e19b07 ("NFC: llcp: Service Name Lookup netlink interface")
+Fixes: e0ae7bac06cc ("NFC: llcp: Service Name Lookup SDRES aggregation")
 Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 ---
 v1 -> v2:
-  - Set rc = -ENOMEM and jump to a free_list label at the shared error
-    exit instead of returning directly (David Heidelberg).
+  - No code changes (resent as part of the v2 series).
 
- net/nfc/netlink.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ net/nfc/llcp_commands.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/net/nfc/netlink.c b/net/nfc/netlink.c
-index 224bdfa2dd0d..900efd0f0ad5 100644
---- a/net/nfc/netlink.c
-+++ b/net/nfc/netlink.c
-@@ -371,8 +371,10 @@ int nfc_genl_llc_send_sdres(struct nfc_dev *dev, struct hlist_head *sdres_list)
- 	int i;
+diff --git a/net/nfc/llcp_commands.c b/net/nfc/llcp_commands.c
+index 80a00938c869..972deef4515b 100644
+--- a/net/nfc/llcp_commands.c
++++ b/net/nfc/llcp_commands.c
+@@ -574,8 +574,10 @@ int nfc_llcp_send_snl_sdres(struct nfc_llcp_local *local,
+ 	struct sk_buff *skb;
  
- 	msg = nlmsg_new(NLMSG_DEFAULT_SIZE, GFP_KERNEL);
--	if (!msg)
--		return -ENOMEM;
-+	if (!msg) {
-+		rc = -ENOMEM;
-+		goto free_list;
+ 	skb = nfc_llcp_allocate_snl(local, tlvs_len);
+-	if (IS_ERR(skb))
++	if (IS_ERR(skb)) {
++		nfc_llcp_free_sdp_tlv_list(tlv_list);
+ 		return PTR_ERR(skb);
 +	}
  
- 	hdr = genlmsg_put(msg, 0, 0, &nfc_genl_family, 0,
- 			  NFC_EVENT_LLC_SDRES);
-@@ -420,7 +422,7 @@ int nfc_genl_llc_send_sdres(struct nfc_dev *dev, struct hlist_head *sdres_list)
- nla_put_failure:
- free_msg:
- 	nlmsg_free(msg);
--
-+free_list:
- 	nfc_llcp_free_sdp_tlv_list(sdres_list);
- 
- 	return rc;
+ 	hlist_for_each_entry_safe(sdp, n, tlv_list, node) {
+ 		skb_put_data(skb, sdp->tlv, sdp->tlv_len);
 -- 
 2.25.1
 
