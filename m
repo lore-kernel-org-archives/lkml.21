@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798798480;
-	b=PAJFDErjMjVm/9UnXR0uOXv65usDQ1RQ5b09pSZxXYSMOOnV/fWYNw8Q1TaGwJMi8AMV
-	 wMN2N6eQ3KRO+9gKmbHdS0MoT1EHzpf7DXaBRLDMiVRnzGZc8l9fnlvScZRjzCKdkwP44
-	 nAb9TTu4pyH2nvfEO/z+WPSjPuONt6xUwm3Os02STDVj/OKbVddyanq7P4U3fJxQDq7uv
-	 fuo3z6wYcI63I5/vr3Km+vzzF2ntamfPyp9Jmsy8ultUYty+yPQCRkSOljrXishnrVcWw
-	 AqvMIpnGI5j8vIMZtZS46q9fbmEqTNPP68NsfGWzAcDPTLdy9Bv5rdMqKXnvnbr/GEQ==
+	t=1798798479;
+	b=EWviufzTjEslfCyCOuhaIUUHYEwUqGQrFfUakHvQs9G/xDtcjBRZi8ZQvauYgfnJUpQf
+	 tGn6+0HTSI5UCur8THqNRj4InE7trMtf9BqeTr/E4ir3vU6dqWXsuPMNl+dsVdf5aaBEH
+	 t9SiuMiYBeryyXqeYKms98BHxht9JOO3kS/EakfBxeGvOo/I+oTPKIpG4aVeaFtgptfJo
+	 LjQGyYYnv+SyGvrMWxS3JLm5SSlpQtvF/1oLG5rc3Q6wj8ZV9qWRU4Ozid8bGTQE9qQ84
+	 M/69JWVWOBH/lWEdRJIALM9C1/I5DUbpYkwsDghqIEBP+peRO0wClUIKUUHTXk+g68A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798798480;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NDrDRu2Ta9QZNJ+O1vl0RH8gEbB5rHF9Es3PUzd3aWk=;
-	b=HiBkt+s8J4sJsbklKweFcSwcVXetvem/yikuy8TcRdXMsFUCM6KZDXvIxxa+dXkXaXj9
-	 Pybi/uaHGaKoBR7BOgfenn9wY21NWRfh6mN7eEF53rwpwcpD7F5KRQk1511rA/chwb17D
-	 2E2tqC81iHu1DvF6zmRSeXvpc92UpwLfp78Y+xh/ZnDpFlvAJ/UuximolEpkDOE/bzj2M
-	 bULuo3BuMcV7B7z4cbZe/d2JUgYIj7Eq6f3U6MBy9x7FN+oW8E9C/qS8BnjobBXhg4MRP
-	 TrpvqQRU/fQWAoK6MklWRIrMNX2ct9+fTuJCN5VyzQ3kilK/dETzBaVM+Fxxr6iMqew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798798479;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=+xaCnI5T9NdtoN6zuCtVqE7Dui7DLjyIDbl3VOgKF28=;
+	b=TNsBCbXZCQqTKHkNJ7Ox03w8PXPN8jVEW5Cdgq0RcS1Oq6hNbb3w3MmBghtB2elqMQuD
+	 w8bYi2Wi5Da33hLTvMvzvM2B9cPJdLlJeahqjpevixLuVm7KOQ7wh7bKd9Z6SBOy4EEoB
+	 QEgaP4PYNCAXNkyyiKHVgvEZ5KWs3zhTlA9QkAFZyo0fwiQOqFlGqR68nEkRPg2K7tptp
+	 SmCjyox4zK8VPhhkXu4Fzt6bGBocbvD1l19pWN3X1wmjOGZ3GSWuwAVV+HIUy0gTy6PJA
+	 t9BZEUVhY7SCNKZ2LTvAgIxncMFRb2M552NBDlrlTxY+4dO3z5gd9UmR3s2YUz02OyQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lwry7Alw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="REX/CFHN";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5836E606A69A;
-	Fri,  1 Jan 2027 10:14:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E7BC606A31F;
+	Fri,  1 Jan 2027 10:14:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lwry7Alw
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=REX/CFHN
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798798479;
-	b=1Tb7gDGxd5XY4lYxB/NpkvUWDJv4pOpN3pPWXKizO6yuHXqVgjFK5A+eJQREj3LqR336
-	 rxO5Ak77dP5RUTAsrSCUHsNY4ObyuxLryomVsPaLNdYN2e1aTS0Dw5e95E6512qR2fZC+
-	 f8l0SPCPhtIE9PbMlq35LpzITxAAlkpEXcerwAMInZ8HaM0YwIeAUx7vor2uhvkRRc1Lb
-	 /E/AEnA9QGng04tRNVWu9/hWBjLc50IM3815jX9S6DNqD3jpVGLVoglLceYu9rDuaSmxr
-	 WTOIwhBX3jgepyAAGJh4IVT8VogkE2B5YbZqCdRd02BEY5jtKNqFAWN70wpNv3KyVZA==
+	t=1798798478;
+	b=M0+f2hUXoNPQm2AAG/s2tWhMs0+cUHiKL83t8HbbecR0Q0qc+4Ugw7LY5yvsgzZaspJy
+	 atspkaA+46VtS/mDuxAu5kt6WZrHIKW5OkPAhdqXvj27kKHsHU1K5XBDIMp/sXSAi5Pix
+	 etrizrUF+BJSebVoi8CqJjA6uP7Xm1YVWVmMhXHB8KuWXugFkMSvMdCXczrDGmHNFJvp+
+	 J+tK0ap61K3oVkrRiylBXz43cKE7R2PuE6m2RSkFu+vhwqXZh3CKZuc3bOJcKu+GwEj4S
+	 klYIIK/U8SH7NRzOIm+DgsfmufjrLyaea6a7Hy61J+w2KugtK7qeXNXHqz23rOrHkyQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798798479;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=NDrDRu2Ta9QZNJ+O1vl0RH8gEbB5rHF9Es3PUzd3aWk=;
-	b=AVL7b6e9gdYazdTeIQbeVGweOY6gEJYnVFt3gnEvDTEUikMk3wPhbDF0reCRhXkRue2H
-	 fKOEIgU36D5sCNUl2RRrcVRW6uKSvHFYH/5t1XT2Pnl+M8mCzNmAu0NQ/oGj5h3PP2jj7
-	 PavyQGetNNeqGun93QRyhsRzaNynw1wY3ytbS/w2dCWp97F14etky9MR5cJ6hdxgNKn09
-	 T1HExsOAOKapI8raUozdixbhKjL6alliuwPqJbDlQRnXhinRA9U0g0afnE0F7ygLAjmbi
-	 egEJkXhJSBzo6xOd9qDk0N3j4W4NUhQ8jaVlFoUXXHOxc2TNKXbcbn2hR3S1CCHdgbw==
+	c=relaxed/relaxed; t=1798798478;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=+xaCnI5T9NdtoN6zuCtVqE7Dui7DLjyIDbl3VOgKF28=;
+	b=WmNthqcw+zzTDvlmZcedu7BONRnKFnvLNHRPx1cJNgIyr+Eo5eGw36taEUG8nJ/It83c
+	 zZpCJckwelT+FC29J//anmQrJ8wSoh4ki7Qnesr8hhqkauYjLIXU/StrE3gDIUTRD3Yc+
+	 Q2uqTs9crcf6PY1iwoX5otSN5vv9LTyxl/NIWe1K7WGC7ZwTmRonjYWkvndRcIWuY20Tp
+	 nRpPmCgdJhQO8DSlzgFhzPRN4UpJdLd7eFQpZ32bjKA7+kXXz42XElbnYlfqaFT0S/0YT
+	 dkGYKRo3YXhz+tfyzSpUp8gDv99jnp6L4s61zcEv8DsyXwx3BV2AcL7FyO7xN58eHIA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 04BB31F000D0;
-	Fri,  1 Jan 2027 10:14:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798798479;
-	bh=NDrDRu2Ta9QZNJ+O1vl0RH8gEbB5rHF9Es3PUzd3aWk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=lwry7AlwAX6/efEPgrOSGTRwnZbuZHIZxbH1WfhzVVU7xUDoMQhEgnIoCO2wUprEd
-	 6KtHy4lKjYsYD2IAnfrwLAGgRyxyEuEeDHtb/czKKDjtrO3dqEgff96qzn8JWnepQY
-	 fH+1TXB/RbWE/bzj4qW2Fjd9xQLtyJFl43G+bIvjLyXf9uS5+K9Cu8m3f6bQ5y4esH
-	 zAHQX99+gxL7n/Psrjn5GO214ePsdIkKPSBEEF0QNH8ORlr2wTRLU0RI99/iwIgrdW
-	 fGIRUycXE12iOKHJfZOodcKhL6rc08Y+SvF0bpHyz9HUgz9QUcJWe+NSMyByRmMtX7
-	 /HnsAW9nulTvg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 81F315505A;
+	by smtp.kernel.org (Postfix) with ESMTPS id 20CC51F000C4;
 	Fri,  1 Jan 2027 10:14:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798798478;
+	bh=+xaCnI5T9NdtoN6zuCtVqE7Dui7DLjyIDbl3VOgKF28=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=REX/CFHNAgIvg/p4QszizpQGqcN0YOU5sSJepFTwk02gTtnnRJCZmFtv3LZNdoQ84
+	 YCCEYSUktpD0BD54Q5N3iSfr8sfrgGRQacMv92wDY2z/cpnfYpWijzxzooMtO2J71j
+	 B50zY5AADXOc1jhPhyYxf6XwrRRXNQd648j0a9DD4ylROi6qaUIWpgKbj5mO1WxEFf
+	 jOdeTUjec3mIV7uXLRY0SqttBduxAnTfYgtuQJZilBc+tiDqtXq6O/197t580T5nb4
+	 fq3S6BwftPcxcYCM2HNFCHZHjcQ5pNc6ipVOOFd5bdWFoYNReryV0h1NFLxTUoXWk0
+	 hiPilNejreh2A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6D34B55056;
+	Fri,  1 Jan 2027 10:14:37 +0000 (UTC)
 From: Albert Wong via B4 Relay <devnull+nanami.yosoro.hk@kernel.org>
-Date: Fri, 01 Jan 2027 18:14:24 +0800
-Subject: [PATCH 2/3] iio: adc: canaan-k230: Add Canaan Kendryte K230 SAR
- ADC driver
+Subject: [PATCH 0/3] iio: adc: Add Canaan Kendryte K230 SAR ADC driver
+Date: Fri, 01 Jan 2027 18:14:22 +0800
+Message-Id: <20270101-k230-adc-v1-v1-0-44bda47fdd35@yosoro.hk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,9 +84,11 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-k230-adc-v1-v1-2-44bda47fdd35@yosoro.hk>
-References: <20270101-k230-adc-v1-v1-0-44bda47fdd35@yosoro.hk>
-In-Reply-To: <20270101-k230-adc-v1-v1-0-44bda47fdd35@yosoro.hk>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MUQqDMAwG4KuE/9lAUtFhrzJ8KDXVMNDRggji3
+ Qf7DvDdaFbdGiLdqHZ682NHJO0IeUv7auwLIiFIeImK8if0wmnJfCpPYygly6BlSOgI32rFr//
+ 2np/nB9ykjHhdAAAA
+X-Change-ID: 20270101-k230-adc-v1-962ffc051f5a
 To: Albert Wong <nanami@yosoro.hk>, Jonathan Cameron <jic23@kernel.org>, 
  David Lechner <dlechner@baylibre.com>, 
  =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
@@ -99,407 +101,72 @@ To: Albert Wong <nanami@yosoro.hk>, Jonathan Cameron <jic23@kernel.org>,
 Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798798472; l=11794;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798798472; l=2643;
  i=nanami@yosoro.hk; h=from:subject:message-id;
- bh=yUBtgrib4X6EdLga5orZqMP3lYfDOFr6aQRYBgM7W6o=;
- b=aUrskv69RC6coi/SdV3Vxwt6XyJV+fIb39HxbCbO+b/H0dz9XDA2BJzycd6w0yTj/AdTZk/mU
- wALrKii6xmjD1h97RChn0iUMMDTyt01YKBRw7XjQROOKkB3ipmP528Z
+ bh=ckiH5wKL4VGxr5/sEqkp1PahWmfCMFZ45StfXl+US10=;
+ b=xk0ak4oN0MjBHQvxtDQuGSodS9p0mF2we/XkxVBLSYlTLcxeeXwagl2oPHhW8MQFjDe34reGT
+ efyFFkY4y+KCRBINbsk2PUpQR2AlGrkbtBrFX1+el6AezXgDU5y6SUU
 X-Developer-Key: i=nanami@yosoro.hk; a=ed25519;
  pk=547Q2jsqEWm9bjQGtAn/OBVUeMr6sXvlFoaDP8VMPnc=
 X-Endpoint-Received: by B4 Relay for nanami@yosoro.hk/default with
  auth_id=1742
 X-Original-From: Albert Wong <nanami@yosoro.hk>
 Reply-To: nanami@yosoro.hk
-Content-Transfer-Encoding: 7bit
 
-From: Albert Wong <nanami@yosoro.hk>
+This series adds the Device Tree binding, IIO driver, and SoC DT node
+for the 6-channel 12-bit low-speed SAR ADC (LSADC) in the Canaan
+Kendryte K230 SoC.
 
-Add an IIO driver for the 6-channel 12-bit low-speed SAR ADC integrated
-in the Canaan Kendryte K230 SoC, supporting single-shot direct reads and
-voltage scaling from the external AVDD1P8_ADC reference supply.
+Mainline has no Canaan/Kendryte IIO ADC driver, and the K230 LSADC is a
+Canaan in-house IP block with its own register layout and calibration
+sequence, so it is added as a standalone driver. This v1 intentionally
+supports single-shot direct mode only (raw and scale from avdd-supply);
+continuous/DMA modes, threshold interrupts, and runtime PM are left for
+follow-up work.
 
-Datasheet: https://kendryte-download.canaan-creative.com/developer/k230/HDK/K230%E7%A1%AC%E4%BB%B6%E6%96%87%E6%A1%A3/K230_Technical_Reference_Manual_V0.3.1_20241118.pdf
-Signed-off-by: Albert Wong <nanami@yosoro.hk>
+Two observed hardware behaviors differ from TRM V0.3.1:
+- TRIM_REG.OSCAL_DONE (BIT(24)) was not observed to assert on tested
+  hardware (consistent with vendor SDK and RT-Smart drivers), so probe
+  waits the documented 2064-cycle calibration window (+ 100 us margin)
+  via fsleep() before clearing OSCAL_EN.
+- CFG_REG status flags (OUTEN, EOC, BUSY) are latched read-to-clear and
+  not cleared by writes; the driver flushes stale flags with a dummy
+  read before asserting SOC and polls OUTEN alone.
+
+Tested on a 01Studio CanMV-K230 board (AVDD1P8_ADC wired to VDD_1V8)
+using an out-of-tree board DTS; mainline k230-canmv.dts is left
+untouched as that board was not available for testing. Verified probe
+with clk-k230 (16 MHz adc / 100 MHz apb), reset-k230, and 1.8 V
+avdd-supply, rmmod/insmod reload, 60 alternating reads across all
+6 channels without errors, in_voltage_scale = 0.439453125 mV, and raw
+readings at GND (0) and 3.3 V via a 1:2 board divider (3768..3774,
+~1.65 V nominal at the chip pin).
+
+All referenced clock and reset IDs in canaan,k230-clk.h and
+canaan,k230-rst.h are already upstream, so there are no cross-tree
+build dependencies. Checked on this base with checkpatch.pl --strict,
+dt_binding_check, CHECK_DTBS on canaan/k230-canmv.dtb, and ARCH=riscv
+W=1 C=1.
+
 ---
- MAINTAINERS                       |   7 +
- drivers/iio/adc/Kconfig           |  13 ++
- drivers/iio/adc/Makefile          |   1 +
- drivers/iio/adc/canaan-k230-adc.c | 311 ++++++++++++++++++++++++++++++++++++++
- 4 files changed, 332 insertions(+)
+Albert Wong (3):
+      dt-bindings: iio: adc: Add Canaan Kendryte K230 SAR ADC
+      iio: adc: canaan-k230: Add Canaan Kendryte K230 SAR ADC driver
+      riscv: dts: canaan: k230: Add SAR ADC node
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 0b3fecac6..7652e8c56 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -6208,6 +6208,13 @@ F:	Documentation/devicetree/bindings/mfd/canaan,k210-sysctl.yaml
- F:	drivers/soc/canaan/
- F:	include/soc/canaan/
- 
-+CANAAN/KENDRYTE K230 ADC DRIVER
-+M:	Albert Wong <nanami@yosoro.hk>
-+L:	linux-iio@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/iio/adc/canaan,k230-adc.yaml
-+F:	drivers/iio/adc/canaan-k230-adc.c
-+
- CAPABILITIES
- M:	Serge Hallyn <serge@hallyn.com>
- L:	linux-security-module@vger.kernel.org
-diff --git a/drivers/iio/adc/Kconfig b/drivers/iio/adc/Kconfig
-index 560f7c16d..fd57253ea 100644
---- a/drivers/iio/adc/Kconfig
-+++ b/drivers/iio/adc/Kconfig
-@@ -739,6 +739,19 @@ config BERLIN2_ADC
- 	  Marvell Berlin2 ADC driver. This ADC has 8 channels, with one used for
- 	  temperature measurement.
- 
-+config CANAAN_K230_ADC
-+	tristate "Canaan Kendryte K230 SAR ADC driver"
-+	depends on ARCH_CANAAN || COMPILE_TEST
-+	depends on HAS_IOMEM
-+	depends on REGULATOR || COMPILE_TEST
-+	depends on RESET_CONTROLLER || COMPILE_TEST
-+	help
-+	  Say yes here to build support for the 6-channel 12-bit low-speed SAR
-+	  ADC integrated in the Canaan Kendryte K230 SoC.
-+
-+	  This driver can also be built as a module. If so, the module will be
-+	  called canaan-k230-adc.
-+
- config CC10001_ADC
- 	tristate "Cosmic Circuits 10001 ADC driver"
- 	depends on HAS_IOMEM && HAVE_CLK && REGULATOR
-diff --git a/drivers/iio/adc/Makefile b/drivers/iio/adc/Makefile
-index 341b78eff..3d2f3c2ac 100644
---- a/drivers/iio/adc/Makefile
-+++ b/drivers/iio/adc/Makefile
-@@ -61,6 +61,7 @@ obj-$(CONFIG_AXP20X_ADC) += axp20x_adc.o
- obj-$(CONFIG_AXP288_ADC) += axp288_adc.o
- obj-$(CONFIG_BCM_IPROC_ADC) += bcm_iproc_adc.o
- obj-$(CONFIG_BERLIN2_ADC) += berlin2-adc.o
-+obj-$(CONFIG_CANAAN_K230_ADC) += canaan-k230-adc.o
- obj-$(CONFIG_CC10001_ADC) += cc10001_adc.o
- obj-$(CONFIG_CPCAP_ADC) += cpcap-adc.o
- obj-$(CONFIG_CROS_EC_PWRMON) += cros_ec_pwrmon.o
-diff --git a/drivers/iio/adc/canaan-k230-adc.c b/drivers/iio/adc/canaan-k230-adc.c
-new file mode 100644
-index 000000000..2e9a55c4e
---- /dev/null
-+++ b/drivers/iio/adc/canaan-k230-adc.c
-@@ -0,0 +1,311 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Canaan Kendryte K230 Low-Speed SAR ADC driver
-+ *
-+ * Copyright (C) 2026 Albert Wong <nanami@yosoro.hk>
-+ *
-+ * Datasheet: K230 Technical Reference Manual V0.3.1
-+ * https://kendryte-download.canaan-creative.com/developer/k230/HDK/K230%E7%A1%AC%E4%BB%B6%E6%96%87%E6%A1%A3/K230_Technical_Reference_Manual_V0.3.1_20241118.pdf
-+ */
-+
-+#include <linux/array_size.h>
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
-+#include <linux/cleanup.h>
-+#include <linux/clk.h>
-+#include <linux/delay.h>
-+#include <linux/err.h>
-+#include <linux/io.h>
-+#include <linux/iopoll.h>
-+#include <linux/math.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/platform_device.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/reset.h>
-+#include <linux/time64.h>
-+#include <linux/types.h>
-+#include <linux/units.h>
-+
-+#include <linux/iio/iio.h>
-+
-+#define K230_ADC_TRIM_REG		0x00
-+#define   K230_ADC_TRIM_OSCAL_EN	BIT(20)
-+#define   K230_ADC_TRIM_INTREFSEL	BIT(4)
-+#define   K230_ADC_TRIM_ENADC		BIT(0)
-+
-+#define K230_ADC_CFG_REG		0x04
-+#define   K230_ADC_CFG_OUTEN		BIT(16)
-+#define   K230_ADC_CFG_SOC		BIT(4)
-+#define   K230_ADC_CFG_INSEL		GENMASK(2, 0)
-+
-+#define K230_ADC_MODE_REG		0x08
-+#define   K230_ADC_MODE_SEL		GENMASK(1, 0)
-+#define   K230_ADC_MODE_SINGLE		0
-+
-+#define K230_ADC_DATA_REG(ch)		(0x14 + (ch) * 4)
-+#define   K230_ADC_DATA_MASK		GENMASK(11, 0)
-+
-+#define K230_ADC_RESOLUTION_BITS	12
-+
-+/*
-+ * TRM V0.3.1 12.7.7 init timing: >= 1 LSADC cycle (2 us at min 500 kHz) before
-+ * deasserting reset, >= 100 us before starting offset calibration, and
-+ * 2048-2064 LSADC cycles for offset calibration.
-+ */
-+#define K230_ADC_RESET_DELAY_US		10
-+#define K230_ADC_CALIB_DELAY_US		100
-+#define K230_ADC_CALIB_CYCLES		2064UL
-+#define K230_ADC_CALIB_MARGIN_US	100
-+#define K230_ADC_CONV_POLL_US		10
-+#define K230_ADC_CONV_TIMEOUT_US	(10 * USEC_PER_MSEC)
-+
-+#define K230_ADC_CHANNEL(index)						\
-+	{								\
-+		.type = IIO_VOLTAGE,					\
-+		.indexed = 1,						\
-+		.channel = (index),					\
-+		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),		\
-+		.info_mask_shared_by_type = BIT(IIO_CHAN_INFO_SCALE),	\
-+		.datasheet_name = "ADCIN" #index,			\
-+	}
-+
-+struct k230_adc {
-+	void __iomem *base;
-+	/* Serializes single-shot conversions across channels. */
-+	struct mutex lock;
-+	int vref_mv;
-+};
-+
-+static const struct iio_chan_spec k230_adc_channels[] = {
-+	K230_ADC_CHANNEL(0),
-+	K230_ADC_CHANNEL(1),
-+	K230_ADC_CHANNEL(2),
-+	K230_ADC_CHANNEL(3),
-+	K230_ADC_CHANNEL(4),
-+	K230_ADC_CHANNEL(5),
-+};
-+
-+static int k230_adc_read_channel(struct k230_adc *priv, unsigned int channel,
-+				 int *val)
-+{
-+	u32 reg;
-+	int ret;
-+
-+	guard(mutex)(&priv->lock);
-+
-+	/*
-+	 * CFG_REG status bits (OUTEN, EOC, BUSY) are latched read-to-clear and
-+	 * are not cleared by writes; flush any stale flags before starting.
-+	 */
-+	readl(priv->base + K230_ADC_CFG_REG);
-+
-+	writel(FIELD_PREP(K230_ADC_CFG_INSEL, channel) | K230_ADC_CFG_SOC,
-+	       priv->base + K230_ADC_CFG_REG);
-+
-+	/*
-+	 * Because BUSY stays latched alongside OUTEN until CFG_REG is read,
-+	 * poll OUTEN alone so a completed conversion is not discarded.
-+	 */
-+	ret = readl_poll_timeout(priv->base + K230_ADC_CFG_REG, reg,
-+				 reg & K230_ADC_CFG_OUTEN,
-+				 K230_ADC_CONV_POLL_US,
-+				 K230_ADC_CONV_TIMEOUT_US);
-+	if (ret)
-+		return ret;
-+
-+	*val = FIELD_GET(K230_ADC_DATA_MASK,
-+			 readl(priv->base + K230_ADC_DATA_REG(channel)));
-+
-+	return 0;
-+}
-+
-+static int k230_adc_read_raw(struct iio_dev *indio_dev,
-+			     struct iio_chan_spec const *chan,
-+			     int *val, int *val2, long mask)
-+{
-+	struct k230_adc *priv = iio_priv(indio_dev);
-+	int ret;
-+
-+	switch (mask) {
-+	case IIO_CHAN_INFO_RAW:
-+		ret = k230_adc_read_channel(priv, chan->channel, val);
-+		if (ret)
-+			return ret;
-+
-+		return IIO_VAL_INT;
-+	case IIO_CHAN_INFO_SCALE:
-+		*val = priv->vref_mv;
-+		*val2 = K230_ADC_RESOLUTION_BITS;
-+		return IIO_VAL_FRACTIONAL_LOG2;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static const struct iio_info k230_adc_info = {
-+	.read_raw = k230_adc_read_raw,
-+};
-+
-+static void k230_adc_power_down(void *data)
-+{
-+	struct k230_adc *priv = data;
-+	u32 val;
-+
-+	val = readl(priv->base + K230_ADC_TRIM_REG);
-+	val &= ~K230_ADC_TRIM_ENADC;
-+	writel(val, priv->base + K230_ADC_TRIM_REG);
-+}
-+
-+static void k230_adc_reset_assert(void *data)
-+{
-+	struct reset_control *rst = data;
-+
-+	/* Best-effort reset assert on device detach */
-+	reset_control_assert(rst);
-+}
-+
-+static int k230_adc_init(struct device *dev, struct k230_adc *priv,
-+			 struct reset_control *adc_rst,
-+			 unsigned long adc_rate)
-+{
-+	unsigned long calib_us;
-+	u32 val;
-+	int ret;
-+
-+	ret = reset_control_assert(adc_rst);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to assert adc reset\n");
-+
-+	/* Power cycle analog block and select external AVDD1P8_ADC reference. */
-+	val = readl(priv->base + K230_ADC_TRIM_REG);
-+	val &= ~(K230_ADC_TRIM_ENADC | K230_ADC_TRIM_INTREFSEL);
-+	writel(val, priv->base + K230_ADC_TRIM_REG);
-+
-+	val |= K230_ADC_TRIM_ENADC;
-+	writel(val, priv->base + K230_ADC_TRIM_REG);
-+
-+	ret = devm_add_action_or_reset(dev, k230_adc_power_down, priv);
-+	if (ret)
-+		return ret;
-+
-+	fsleep(K230_ADC_RESET_DELAY_US);
-+
-+	ret = reset_control_deassert(adc_rst);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to deassert adc reset\n");
-+
-+	ret = devm_add_action_or_reset(dev, k230_adc_reset_assert, adc_rst);
-+	if (ret)
-+		return ret;
-+
-+	fsleep(K230_ADC_CALIB_DELAY_US);
-+
-+	val |= K230_ADC_TRIM_OSCAL_EN;
-+	writel(val, priv->base + K230_ADC_TRIM_REG);
-+
-+	/*
-+	 * OSCAL_DONE was not observed to assert on the K230 hardware tested.
-+	 * Wait for the full calibration duration instead of relying on it.
-+	 */
-+	calib_us = DIV_ROUND_UP(K230_ADC_CALIB_CYCLES * USEC_PER_SEC, adc_rate) +
-+		   K230_ADC_CALIB_MARGIN_US;
-+	fsleep(calib_us);
-+
-+	val &= ~K230_ADC_TRIM_OSCAL_EN;
-+	writel(val, priv->base + K230_ADC_TRIM_REG);
-+
-+	writel(FIELD_PREP(K230_ADC_MODE_SEL, K230_ADC_MODE_SINGLE),
-+	       priv->base + K230_ADC_MODE_REG);
-+
-+	/* Flush any latched read-to-clear status bits in CFG_REG. */
-+	readl(priv->base + K230_ADC_CFG_REG);
-+
-+	return 0;
-+}
-+
-+static int k230_adc_probe(struct platform_device *pdev)
-+{
-+	struct reset_control *apb_rst, *adc_rst;
-+	struct device *dev = &pdev->dev;
-+	struct iio_dev *indio_dev;
-+	unsigned long adc_rate;
-+	struct k230_adc *priv;
-+	struct clk *clk;
-+	int ret;
-+
-+	indio_dev = devm_iio_device_alloc(dev, sizeof(*priv));
-+	if (!indio_dev)
-+		return -ENOMEM;
-+
-+	priv = iio_priv(indio_dev);
-+
-+	priv->base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(priv->base))
-+		return PTR_ERR(priv->base);
-+
-+	clk = devm_clk_get_enabled(dev, "apb");
-+	if (IS_ERR(clk))
-+		return dev_err_probe(dev, PTR_ERR(clk),
-+				     "failed to get apb clock\n");
-+
-+	clk = devm_clk_get_enabled(dev, "adc");
-+	if (IS_ERR(clk))
-+		return dev_err_probe(dev, PTR_ERR(clk),
-+				     "failed to get adc clock\n");
-+
-+	adc_rate = clk_get_rate(clk);
-+	if (!adc_rate)
-+		return dev_err_probe(dev, -EINVAL, "invalid adc clock rate\n");
-+
-+	ret = devm_regulator_get_enable_read_voltage(dev, "avdd");
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret, "failed to get avdd voltage\n");
-+
-+	priv->vref_mv = ret / (MICRO / MILLI);
-+
-+	apb_rst = devm_reset_control_get_exclusive_deasserted(dev, "apb");
-+	if (IS_ERR(apb_rst))
-+		return dev_err_probe(dev, PTR_ERR(apb_rst),
-+				     "failed to get apb reset\n");
-+
-+	adc_rst = devm_reset_control_get_exclusive(dev, "adc");
-+	if (IS_ERR(adc_rst))
-+		return dev_err_probe(dev, PTR_ERR(adc_rst),
-+				     "failed to get adc reset\n");
-+
-+	ret = devm_mutex_init(dev, &priv->lock);
-+	if (ret)
-+		return ret;
-+
-+	ret = k230_adc_init(dev, priv, adc_rst, adc_rate);
-+	if (ret)
-+		return ret;
-+
-+	indio_dev->name = "k230-adc";
-+	indio_dev->info = &k230_adc_info;
-+	indio_dev->modes = INDIO_DIRECT_MODE;
-+	indio_dev->channels = k230_adc_channels;
-+	indio_dev->num_channels = ARRAY_SIZE(k230_adc_channels);
-+
-+	return devm_iio_device_register(dev, indio_dev);
-+}
-+
-+static const struct of_device_id k230_adc_of_match[] = {
-+	{ .compatible = "canaan,k230-adc", },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, k230_adc_of_match);
-+
-+static struct platform_driver k230_adc_driver = {
-+	.probe = k230_adc_probe,
-+	.driver = {
-+		.name = "canaan-k230-adc",
-+		.of_match_table = k230_adc_of_match,
-+	},
-+};
-+module_platform_driver(k230_adc_driver);
-+
-+MODULE_AUTHOR("Albert Wong <nanami@yosoro.hk>");
-+MODULE_DESCRIPTION("Canaan Kendryte K230 Low-Speed SAR ADC driver");
-+MODULE_LICENSE("GPL");
+ .../bindings/iio/adc/canaan,k230-adc.yaml          |  84 ++++++
+ MAINTAINERS                                        |   7 +
+ arch/riscv/boot/dts/canaan/k230.dtsi               |  14 +
+ drivers/iio/adc/Kconfig                            |  13 +
+ drivers/iio/adc/Makefile                           |   1 +
+ drivers/iio/adc/canaan-k230-adc.c                  | 311 +++++++++++++++++++++
+ 6 files changed, 430 insertions(+)
+---
+base-commit: 7fb701e686ca2395cb196a473617499557d0e56c
+change-id: 20270101-k230-adc-v1-962ffc051f5a
 
+Best regards,
 -- 
-2.56.1
+Albert Wong <nanami@yosoro.hk>
 
 
